@@ -329,7 +329,8 @@ await ca("tạo chuyên mục / tác giả qua API không gửi slug → slug t�
 // ---------------- CG-6 kiểm trùng nội dung
 const vanChep = "Người mang số chủ đạo bảy thường thích đọc sách, tự tìm hiểu bản chất của sự việc, ít khi tin ngay lời "
   + "người khác và cần những khoảng lặng một mình để nạp lại năng lượng sau mỗi tuần làm việc căng thẳng. Họ quan sát lâu "
-  + "rồi mới nói, ghét bị thúc ép, và thường chỉ mở lòng với vài người bạn đã chứng tỏ được sự tin cậy qua nhiều năm.";
+  + "rồi mới nói, ghét bị thúc ép, và thường chỉ mở lòng với vài người bạn đã chứng tỏ được sự tin cậy qua nhiều năm. "
+  + Array.from({ length: 460 }, (_, i) => `chep${i}`).join(" ");   // BLOG-12: bài phải ≥ 450 chữ mới xuất bản được
 const baiChep = (slug: string, van: string) => {
   const x = baiSach(slug);
   x.noi_dung.root.children.splice(2, 1, doan(chu(van)) as never);
