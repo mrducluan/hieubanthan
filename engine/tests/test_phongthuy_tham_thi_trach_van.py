@@ -24,7 +24,7 @@ def test_kb_dat_chuan_luat_tom_y_va_sach_giong_van():
     assert do_tin.muc("phongthuy_tham_thi_trach_van.json") == "luat_tom_y"
     data = pt_kb.tai()
     qts = data["quy_tac"]
-    assert len(qts) == 10
+    assert len(qts) == 11
     for q in qts:
         assert re.search(r"tr\.\s*\d+", q["trang"]), f"Thiếu số trang: {q['ma']}"
         for k in ("ten", "mat_tich_cuc", "mat_tieu_cuc_can_chu_y", "nghia_doi_thuong", "ten_en", "en_tich_cuc", "en_tieu_cuc"):
@@ -93,3 +93,25 @@ def test_tich_hop_phongthuy_doi_song_song_ngu_va_tam_mau_nha():
             co_nam += 1
     assert co_nha >= 6
     assert co_nam >= 3
+
+
+def test_nguyet_hoang_tao_soi_bep_va_song_ngu():
+    """Kiểm định soi sao tháng Ngũ Hoàng (5) / Nhị Hắc (2) bay trùng cung Bếp (Trạch Vận Tân Án tr. 390)."""
+    sinh = {"nam": 1990, "gioi_tinh": "nam"}
+    # Ngày 2026-11-29 (tháng 10 Hợi): Khôn (Tây Nam)=5, Cấn (Đông Bắc)=2, Tốn (Đông Nam)=7
+    for phuong_bep, ky_vong_co in (("Tây Nam", True), ("Đông Bắc", True), ("Đông Nam", False)):
+        nha = {"huong_do": 180.0, "nam_xay": 2024, "bo_cuc": {"vi_tri": {"bep": phuong_bep}}}
+        bc_vi = ptds.luan_giai(sinh, nha, ngay_xem=NGAY_XEM)
+        with ngon_ngu.dung("en"):
+            bc_en = ptds.luan_giai(sinh, nha, ngay_xem=NGAY_XEM)
+        c3_vi = next(c for c in bc_vi["chuong"] if c["ma"] == "tung_phong")
+        c3_en = next(c for c in bc_en["chuong"] if c["ma"] == "tung_phong")
+        assert len(c3_vi["can_cu"]) == len(c3_en["can_cu"])
+        hits_vi = [x for x in c3_vi["can_cu"] if "tr. 390" in x and "bếp" in x]
+        hits_en = [x for x in c3_en["can_cu"] if "p. 390" in x and "kitchen" in x]
+        assert bool(hits_vi) is ky_vong_co
+        assert bool(hits_en) is ky_vong_co
+        if hits_vi:
+            assert not tim_cum_cam(hits_vi[0])
+            assert not VIET.search(hits_en[0])
+

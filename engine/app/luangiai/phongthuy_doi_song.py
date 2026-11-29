@@ -1010,7 +1010,7 @@ def luan_giai(sinh: dict | None, nha: dict, thanh_vien: list[dict] | None = None
         c["can_cu"] = list(c.get("can_cu") or []) + kbp.sach_xua(mang, viet=ngon_ngu.la_viet())
     # Thẩm Thị Huyền Không Học (1933) & Trạch Vận Tân Án (1928) — lớp Thực Chứng Dương Trạch & Khí Khẩu Động Vận 9 (≤1 dòng/chương).
     from app.luangiai import phongthuy_tham_thi_trach_van as pttv  # noqa: PLC0415
-    pttv.ap_phongthuy(c2, c4, b, huong, do, ngay_xem)
+    pttv.ap_phongthuy(c2, c4, b, huong, do, ngay_xem, c_phong=c3, bo_cuc_in=nha.get("bo_cuc"), bc_luan=bc_luan)
     chuong = [{k: v for k, v in c.items() if v is not None} for c in (c1, c2, c3, c4, c5)]
     da_tinh["veto_da_xac_nhan"] = [{"ma": d["ma"], "tieu_de": d["tieu_de"]} for d in veto]
     da_tinh["goc_nhin"] = goc_nhin

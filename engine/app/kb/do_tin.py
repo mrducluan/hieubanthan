@@ -162,7 +162,7 @@ SO: dict[str, dict] = {
     },
     "phongthuy_tham_thi_trach_van.json": {
         "mang": "phongthuy", "muc": "luat_tom_y",
-        "ghi_chu": "10 quy tắc thực chứng Dương Trạch & Khí Khẩu Động Vận 9 rút ý từ Thẩm Thị Huyền Không Học (1933 / Bạch Hạc Minh chú) và Trạch Vận Tân Án (Vưu Tích Âm, 1928 — fengshui-xuankong-kb); mọi quy tắc có số trang in thật",
+        "ghi_chu": "11 quy tắc thực chứng Dương Trạch & Khí Khẩu Động Vận 9 (gồm Nguyệt Hoàng táo tại bếp) rút ý từ Thẩm Thị Huyền Không Học (1933 / Bạch Hạc Minh chú) và Trạch Vận Tân Án (Vưu Tích Âm, 1928 — fengshui-xuankong-kb); mọi quy tắc có số trang in thật",
     },
     "phongthuy_doi_song.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_do_thi.json": {"mang": "phongthuy", "muc": "bien_tap"},

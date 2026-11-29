@@ -138,11 +138,58 @@ def phat_hien_nam_nay(b: dict | None, huong: str | None, ngay_xem: dt.date) -> s
     return None
 
 
-def ap_phongthuy(c_nha: dict, c_nam: dict, b: dict | None, huong: str | None, do: float | None, ngay_xem: dt.date) -> None:
-    """Gắn tối đa 1 dòng căn cứ vào `ngoi_nha` và 1 dòng vào `nam_nay` (không đổi mức / hộp / mã mẫu)."""
+def _phuong_bep(bo_cuc_in: dict | None, bc_luan: dict | None) -> str | None:
+    """Lấy phương đặt bếp (`Bắc`..`Tây Bắc`) từ kết quả luận bố cục hoặc dữ liệu đầu vào `bo_cuc`."""
+    if isinstance(bc_luan, dict):
+        for p in bc_luan.get("phong") or []:
+            if isinstance(p, dict) and p.get("phong") == "bep" and p.get("phuong"):
+                return p["phuong"]
+        vt_bc = bc_luan.get("vi_tri")
+        if isinstance(vt_bc, dict) and vt_bc.get("bep"):
+            return vt_bc["bep"]
+    if isinstance(bo_cuc_in, dict):
+        vt = bo_cuc_in.get("vi_tri")
+        if isinstance(vt, dict) and vt.get("bep"):
+            return vt["bep"]
+    return None
+
+
+def phat_hien_bep_thang(bo_cuc_in: dict | None, bc_luan: dict | None, ngay_xem: dt.date) -> str | None:
+    """Soi Nguyệt Hoàng táo (Trạch Vận Tân Án tr. 390): sao tháng Ngũ Hoàng (5) hoặc Nhị Hắc (2) bay trùng cung Bếp."""
+    phuong = _phuong_bep(bo_cuc_in, bc_luan)
+    cung_bep = _HUONG_CUNG.get(phuong or "")
+    if not cung_bep:
+        return None
+    ln_thang = hk.luu_nguyet_tai(ngay_xem)
+    sao_thang = (ln_thang.get("cung") or {}).get(cung_bep)
+    if sao_thang not in (2, 5):
+        return None
+    th = ln_thang.get("thang")
+    sk_vi = f"Tháng tiết khí {th} sao {_TEN_SAO_VI[sao_thang]} bay trùng vào cung đặt bếp ({phuong} · {cung_bep})"
+    sk_en = f"In solar month {th}, monthly {_TEN_SAO_EN[sao_thang]} visits the kitchen sector ({_CUNG_EN[cung_bep]})"
+    return _dinh_dang("nguyet_hoang_tao_bep", sk_vi, sk_en, "tieu_cuc")
+
+
+def ap_phongthuy(
+    c_nha: dict,
+    c_nam: dict,
+    b: dict | None,
+    huong: str | None,
+    do: float | None,
+    ngay_xem: dt.date,
+    c_phong: dict | None = None,
+    bo_cuc_in: dict | None = None,
+    bc_luan: dict | None = None,
+) -> None:
+    """Gắn tối đa 1 dòng căn cứ vào `ngoi_nha`, 1 dòng vào `tung_phong` (nếu bếp gặp Nguyệt Hoàng táo)
+    và 1 dòng vào `nam_nay` (không đổi mức / hộp / mã mẫu)."""
     d_nha = phat_hien_ngoi_nha(b, huong, do, ngay_xem.year)
     if d_nha:
         c_nha["can_cu"] = list(c_nha.get("can_cu") or []) + [d_nha]
+    if c_phong is not None:
+        d_bep = phat_hien_bep_thang(bo_cuc_in, bc_luan, ngay_xem)
+        if d_bep:
+            c_phong["can_cu"] = list(c_phong.get("can_cu") or []) + [d_bep]
     d_nam = phat_hien_nam_nay(b, huong, ngay_xem)
     if d_nam:
         c_nam["can_cu"] = list(c_nam.get("can_cu") or []) + [d_nam]
