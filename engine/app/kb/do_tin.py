@@ -160,6 +160,10 @@ SO: dict[str, dict] = {
                              "Thành Môn Quyết + Hạ Quái/Thế Quái đối chiếu đồ bàn Thẩm Thị (huyen_khong_tham_thi.json)"),
         },
     },
+    "phongthuy_tham_thi_trach_van.json": {
+        "mang": "phongthuy", "muc": "luat_tom_y",
+        "ghi_chu": "10 quy tắc thực chứng Dương Trạch & Khí Khẩu Động Vận 9 rút ý từ Thẩm Thị Huyền Không Học (1933 / Bạch Hạc Minh chú) và Trạch Vận Tân Án (Vưu Tích Âm, 1928 — fengshui-xuankong-kb); mọi quy tắc có số trang in thật",
+    },
     "phongthuy_doi_song.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_do_thi.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_hoi_gi_kb.json": {"mang": "phongthuy", "muc": "bien_tap"},
