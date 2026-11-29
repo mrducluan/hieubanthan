@@ -1,62 +1,62 @@
 {
-  "_nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (《增廣沈氏玄空學》, Thẩm Trúc Nhưng nguyên tác; Thẩm Điệt Dân, Vương Tắc Tiên, Giang Vu Sinh biên hiệu, bản in thạch ấn Dân Quốc năm 22 / 1933, phạm vi công cộng).",
-  "source_id": "tham_thi_huyen_khong_1933",
-  "ban_quyen": "public_domain",
-  "nam_xuat_ban": 1933,
-  "can_doi_chieu": true,
-  "sach": {
-    "ZENGGUANG_SHENSHI_1933": {
-      "ten": "Tăng Quảng Thẩm Thị Huyền Không Học 〔增廣沈氏玄空學 · 民國二十二年 1933〕",
-      "so_muc": 9,
-      "noi_dung": [
-        {
-          "muc": "Q1_LUAN_HUYEN_KHONG_THIEN_TAM",
-          "quyen": "卷一",
-          "van": "楊子法言曰玄者一也此係的解至空之一字尤為難解然空非真空空中亦有所憑藉然空之憑藉即竅也竅有九故曰九竅是玄空二字自一至九之謂然一至九非定數也有錯綜參伍存乎其間故以玄空二字代之九宮之中心為天心其實天心即日月為易之意一陰一陽之謂也"
-        },
-        {
-          "muc": "Q1_LUAN_PHU_PHU_HOP_THAP",
-          "quyen": "卷一",
-          "van": "一白坎與九紫離對二黑坤與八白艮對三碧震與七赤兌對四綠巽與六白乾對顛之倒之均得合十坎一離九合為十中藏戊己五共成十五類推之乾六巽四坤二艮八震三兌七合而為十通戊己之數均成十五先天后天其揆一也"
-        },
-        {
-          "muc": "Q1_LUAN_AM_DUONG_LINH_CHINH",
-          "quyen": "卷一",
-          "van": "正神即當元之旺神零神即出元之衰神如上元一運以一為正神九為零神下元以九為正神一為零神此以陰陽對待為零正也山上排龍要旺星排到實地高山即為正神正位裝向上排龍要旺星排到水裏低處即為撥水入零堂以無定飛星加臨於固定零正則相得而益彰反之而與零正相背縱得旺山旺向而無形中究不免減色耳"
-        },
-        {
-          "muc": "Q1_LUAN_HA_QUAI",
-          "quyen": "卷一",
-          "van": "經曰二十四龍管三卦即運星為一卦山向飛星各一卦故曰管三卦此挨星之法也"
-        },
-        {
-          "muc": "Q1_AI_TINH_KHAU_QUYET_THE_QUAI",
-          "quyen": "卷一",
-          "van": "挨輔星之法即替卦一挨立向消水之用即收山出煞其法亦與替卦同挨星口訣子癸並甲申貪狼一路行壬卯乙未坤五位為巨門乾亥辰巽巳連戌武曲名酉辛丑艮丙天星說破軍寅午庚丁上右弼四星臨本山星作主翻向逐爻行廉貞歸五位諸星順逆輪凶吉隨時轉貪輔不同論"
-        },
-        {
-          "muc": "Q1_LUAN_THANH_MON",
-          "quyen": "卷一",
-          "van": "城門維何即向首一星之旁二卦也如天元龍之山向旁二卦天元爻中見有水光即為城門若與時相合則吉與時相違則凶若山向正逢旺運城門又吉則旺上加旺總之城門一訣四山缺口多者不能用但用此訣亦須將生剋挨排小心為要"
-        },
-        {
-          "muc": "Q1_LUAN_THAT_TINH_DA_KIEP_TAM_BAN",
-          "quyen": "卷一",
-          "van": "天玉經云識得父母三般卦便是真神路北斗七星去打劫離宮要相合總之真能打劫者要在所立之山向處處合吉耳父母三般卦即一四七也二五八也三六九也至三般卦一二三也二三四也三四五也四五六也五六七也六七八也七八九也八九一也此三般卦適用於零正兩神"
-        },
-        {
-          "muc": "Q2_LUAN_TAM_NGUYEN_NGUY_PHAP",
-          "quyen": "卷二",
-          "van": "一誤用起星者起星與下卦截然分為兩事不能相混"
-        },
-        {
-          "muc": "Q3_KET_NGU_HINH_KHI_TICH_DUC",
-          "quyen": "卷三",
-          "van": "以上斷語陰陽二宅皆須心靈目巧形氣兼觀若拘拘呆法者不足語於玄空之道也但求地必先積德不善之家須慎用之"
-        }
-      ]
+ "_nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (《增廣沈氏玄空學》, Thẩm Trúc Nhưng nguyên tác; Thẩm Điệt Dân, Vương Tắc Tiên, Giang Vu Sinh biên hiệu, bản in thạch ấn Dân Quốc năm 22 / 1933, phạm vi công cộng).",
+ "source_id": "tham_thi_huyen_khong_1933",
+ "ban_quyen": "public_domain",
+ "nam_xuat_ban": 1933,
+ "can_doi_chieu": true,
+ "sach": {
+  "ZENGGUANG_SHENSHI_1933": {
+   "ten": "Tăng Quảng Thẩm Thị Huyền Không Học 〔增廣沈氏玄空學 · 民國二十二年 1933〕",
+   "so_muc": 9,
+   "noi_dung": [
+    {
+     "muc": "Q1_LUAN_HUYEN_KHONG_THIEN_TAM",
+     "quyen": "卷一",
+     "van": "楊子法言曰玄者一也此係的解至空之一字尤為難解然空非真空空中亦有所憑藉然空之憑藉即竅也竅有九故曰九竅是玄空二字自一至九之謂然一至九非定數也有錯綜參伍存乎其間故以玄空二字代之九宮之中心為天心其實天心即日月為易之意一陰一陽之謂也"
+    },
+    {
+     "muc": "Q1_LUAN_PHU_PHU_HOP_THAP",
+     "quyen": "卷一",
+     "van": "一白坎與九紫離對二黑坤與八白艮對三碧震與七赤兌對四綠巽與六白乾對顛之倒之均得合十坎一離九合為十中藏戊己五共成十五類推之乾六巽四坤二艮八震三兌七合而為十通戊己之數均成十五先天后天其揆一也"
+    },
+    {
+     "muc": "Q1_LUAN_AM_DUONG_LINH_CHINH",
+     "quyen": "卷一",
+     "van": "正神即當元之旺神零神即出元之衰神如上元一運以一為正神九為零神下元以九為正神一為零神此以陰陽對待為零正也山上排龍要旺星排到實地高山即為正神正位裝向上排龍要旺星排到水裏低處即為撥水入零堂以無定飛星加臨於固定零正則相得而益彰反之而與零正相背縱得旺山旺向而無形中究不免減色耳"
+    },
+    {
+     "muc": "Q1_LUAN_HA_QUAI",
+     "quyen": "卷一",
+     "van": "經曰二十四龍管三卦即運星為一卦山向飛星各一卦故曰管三卦此挨星之法也"
+    },
+    {
+     "muc": "Q1_AI_TINH_KHAU_QUYET_THE_QUAI",
+     "quyen": "卷一",
+     "van": "挨輔星之法即替卦一挨立向消水之用即收山出煞其法亦與替卦同挨星口訣子癸並甲申貪狼一路行壬卯乙未坤五位為巨門乾亥辰巽巳連戌武曲名酉辛丑艮丙天星說破軍寅午庚丁上右弼四星臨本山星作主翻向逐爻行廉貞歸五位諸星順逆輪凶吉隨時轉貪輔不同論"
+    },
+    {
+     "muc": "Q1_LUAN_THANH_MON",
+     "quyen": "卷一",
+     "van": "城門維何即向首一星之旁二卦也如天元龍之山向旁二卦天元爻中見有水光即為城門若與時相合則吉與時相違則凶若山向正逢旺運城門又吉則旺上加旺總之城門一訣四山缺口多者不能用但用此訣亦須將生剋挨排小心為要"
+    },
+    {
+     "muc": "Q1_LUAN_THAT_TINH_DA_KIEP_TAM_BAN",
+     "quyen": "卷一",
+     "van": "天玉經云識得父母三般卦便是真神路北斗七星去打劫離宮要相合總之真能打劫者要在所立之山向處處合吉耳父母三般卦即一四七也二五八也三六九也至三般卦一二三也二三四也三四五也四五六也五六七也六七八也七八九也八九一也此三般卦適用於零正兩神"
+    },
+    {
+     "muc": "Q2_LUAN_TAM_NGUYEN_NGUY_PHAP",
+     "quyen": "卷二",
+     "van": "一誤用起星者起星與下卦截然分為兩事不能相混"
+    },
+    {
+     "muc": "Q3_KET_NGU_HINH_KHI_TICH_DUC",
+     "quyen": "卷三",
+     "van": "以上斷語陰陽二宅皆須心靈目巧形氣兼觀若拘拘呆法者不足語於玄空之道也但求地必先積德不善之家須慎用之"
     }
-  },
-  "phien_am_ai": true,
-  "ghi_chu_ban_quyen": "Chỉ trích phần chính văn của Thẩm Trúc Nhưng (沈竹礽, 1849–1906, đã mất >120 năm — phạm vi công cộng); không chép lời án ngữ của biên tập viên 1933. Đọc từ ảnh bản in thạch ấn 1933 bằng VLM nên giữ can_doi_chieu=true chờ soát thủ công."
+   ]
+  }
+ },
+ "phien_am_ai": true,
+ "ghi_chu_ban_quyen": "Chỉ trích phần chính văn của Thẩm Trúc Nhưng 〔沈竹礽 1849–1906 đã mất >120 năm  phạm vi công cộng〕 không chép lời án ngữ của biên tập viên 1933 Đọc từ ảnh bản in thạch ấn 1933 bằng VLM nên giữ can_doi_chieu=true chờ soát thủ công"
 }

@@ -25,16 +25,16 @@ def test_moi_cau_khop_nguyen_van_1933():
     nguon = _ghep_nguon()
     kb = json.loads(HK_KB.read_text(encoding="utf-8"))
 
-    # 1. the_quai & thanh_mon
+    # 1. the_quai & thanh_mon (nằm trong nguyen_tac_tham_thi_1933 để không đổi khung API hiện hành)
     for k in ("the_quai", "thanh_mon"):
-        nv = kb[k]["nguyen_van"]
+        nv = kb["nguyen_tac_tham_thi_1933"][k]
         assert nv["han"] in nguon, f"{k}.nguyen_van.han không khớp kho nguồn 1933"
         assert nv["y_doi_thuong"].strip()
         assert not _BM1_BAD.search(json.dumps(nv, ensure_ascii=False))
 
-    # 2. 5 nguyên tắc cốt lõi
+    # 2. 7 nguyên tắc cốt lõi (the_quai, thanh_mon + 5 nguyên tắc)
     nt = kb["nguyen_tac_tham_thi_1933"]
-    assert len(nt) == 5
+    assert len(nt) == 7
     for ma, item in nt.items():
         assert item["han"] in nguon, f"{ma}.han không khớp kho nguồn 1933"
         assert item["y_doi_thuong"].strip()

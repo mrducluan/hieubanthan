@@ -156,12 +156,7 @@
     "y": "Khi nhà kiêm hướng (lưng nhà lệch tâm sơn quá 3°), khí không còn thuần một sơn. Thẩm thị dùng thế quái: sao nhập trung của sơn bàn và hướng bàn được thay bằng 'thế tinh' theo khẩu quyết, chiều bay thuận nghịch vẫn theo âm dương của sơn gốc. Vận bàn không đổi.",
     "khau_quyet": "Tý Quý tịnh Giáp Thân, Tham Lang nhất lộ hành; Nhâm Mão Ất Mùi Khôn, ngũ vị vi Cự Môn; Càn Hợi Thìn Tốn Tỵ, liên Tuất Vũ Khúc danh; Dậu Tân Sửu Cấn Bính, thiên tinh thuyết Phá Quân; Dần Ngọ Canh Đinh thượng, Hữu Bật tứ tinh lâm.",
     "luu_y": "Các phái khác nhau ở ngưỡng độ (3° hay 4,5°), ở chiều bay sau khi thay sao và ở trường hợp sao 5. Hệ thống theo Thẩm thị và chưa có nguồn đối chiếu độc lập, nên luôn xem kèm hạ quái và đo lại la bàn.",
-    "nguon": "Thẩm Thị Huyền Không Học, quyển 2 (Thế quái) — cổ thư công cộng; diễn giải là nháp AI.",
-    "nguyen_van": {
-      "han": "子癸並甲申貪狼一路行壬卯乙未坤五位為巨門乾亥辰巽巳連戌武曲名酉辛丑艮丙天星說破軍寅午庚丁上右弼四星臨",
-      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
-      "y_doi_thuong": "Khẩu quyết gốc 24 Sơn dùng khi nhà kiêm hướng sát ranh giới: Tý·Quý·Giáp·Thân dùng sao 1; Nhâm·Mão·Ất·Mùi·Khôn dùng sao 2; Càn·Hợi·Thìn·Tốn·Tỵ·Tuất dùng sao 6; Dậu·Tân·Sửu·Cấn·Bính dùng sao 7; Dần·Ngọ·Canh·Đinh dùng sao 9."
-    }
+    "nguon": "Thẩm Thị Huyền Không Học, quyển 2 (Thế quái) — cổ thư công cộng; diễn giải là nháp AI."
   },
   "sao_doi_thuong": {
     "1": {
@@ -3146,14 +3141,19 @@
     "chinh": "Chính Thành Môn dùng được trong vận này — lực đón khí mạnh hơn phó thành môn.",
     "phu": "Phó Thành Môn dùng được trong vận này — có thể tận dụng làm lối mở, cửa phụ thoáng.",
     "khong_dung": "Trong vận xây dựng này, cả hai cung kề hướng đều chưa đón được sao đương vận nên không dùng phép Thành Môn.",
-    "luu_y": "Theo Thẩm Thị Huyền Không Học, Thành Môn chỉ dùng khi nhà thực sự có cửa phụ, lối rẽ hoặc khoảng thoáng ở đúng phía đó; nếu bị che kín hoặc nhiều khe trống xung quanh thì không tính.",
-    "nguyen_van": {
+    "luu_y": "Theo Thẩm Thị Huyền Không Học, Thành Môn chỉ dùng khi nhà thực sự có cửa phụ, lối rẽ hoặc khoảng thoáng ở đúng phía đó; nếu bị che kín hoặc nhiều khe trống xung quanh thì không tính."
+  },
+  "nguyen_tac_tham_thi_1933": {
+    "the_quai": {
+      "han": "子癸並甲申貪狼一路行壬卯乙未坤五位為巨門乾亥辰巽巳連戌武曲名酉辛丑艮丙天星說破軍寅午庚丁上右弼四星臨",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Khẩu quyết gốc 24 Sơn dùng khi nhà kiêm hướng sát ranh giới: Tý·Quý·Giáp·Thân dùng sao 1; Nhâm·Mão·Ất·Mùi·Khôn dùng sao 2; Càn·Hợi·Thìn·Tốn·Tỵ·Tuất dùng sao 6; Dậu·Tân·Sửu·Cấn·Bính dùng sao 7; Dần·Ngọ·Canh·Đinh dùng sao 9."
+    },
+    "thanh_mon": {
       "han": "城門維何即向首一星之旁二卦也如天元龍之山向旁二卦天元爻中見有水光即為城門若與時相合則吉與時相違則凶若山向正逢旺運城門又吉則旺上加旺",
       "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
       "y_doi_thuong": "Thành Môn là hai cung kề hai bên cung Hướng; gặp sao đương vận thì mở cửa phụ/lối thoáng ở đó sẽ tăng mạnh sinh khí, còn gặp sao suy thì không nên dùng."
-    }
-  },
-  "nguyen_tac_tham_thi_1933": {
+    },
     "hop_thap": {
       "han": "一白坎與九紫離對二黑坤與八白艮對三碧震與七赤兌對四綠巽與六白乾對顛之倒之均得合十",
       "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
