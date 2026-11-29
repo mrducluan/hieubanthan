@@ -32,6 +32,10 @@ _LUC_XUNG = {
     frozenset(("Tý", "Ngọ")), frozenset(("Sửu", "Mùi")), frozenset(("Dần", "Thân")),
     frozenset(("Mão", "Dậu")), frozenset(("Thìn", "Tuất")), frozenset(("Tỵ", "Hợi")),
 }
+_LUC_HOP = {
+    frozenset(("Tý", "Sửu")), frozenset(("Dần", "Hợi")), frozenset(("Mão", "Tuất")),
+    frozenset(("Thìn", "Dậu")), frozenset(("Tỵ", "Thân")), frozenset(("Ngọ", "Mùi")),
+}
 _TEN_TRU = ("năm", "tháng", "ngày", "giờ")
 
 
@@ -276,12 +280,90 @@ def phat_hien_quy_tac(tru: list[dict], than: str = "can_bang", ngoai_cach: dict 
     return ket_qua
 
 
-def battu_dong(pt: dict, gioi_han: int = 2) -> dict[str, list[str]]:
-    """Sinh `{ma_chuong: [dong_can_cu]}` cho báo cáo Bát tự từ `pt` (tối đa 1 dòng/chương, tối đa `gioi_han` dòng)."""
+def _tach_can_chi(cung: str | tuple[str, str] | None) -> tuple[str, str] | None:
+    if not cung:
+        return None
+    if isinstance(cung, (tuple, list)) and len(cung) == 2:
+        return str(cung[0]), str(cung[1])
+    parts = str(cung).strip().split()
+    if len(parts) == 2:
+        return parts[0], parts[1]
+    return None
+
+
+def phat_hien_tue_van(
+    tru: list[dict],
+    dai_van_cung: str | tuple[str, str] | None = None,
+    luu_nien_cc: str | tuple[str, str] | None = None,
+) -> list[tuple[str, str, str, tuple[str, ...]]]:
+    """Phát hiện tương tác Tuế Vận động theo thiên *Tuế Vận* (Quyển 3, tr. 223–225):
+    - Đại vận lục hợp giúp giải thế lục xung kề vị sẵn có trong nguyên cục (`van_han`).
+    - Lưu niên năm xem lục xung trực tiếp với trụ Tháng hoặc trụ Ngày (`nam_nay`).
+    """
+    if len(tru) != 4:
+        return []
+    chis = [t["chi"] for t in tru]
+    dv = _tach_can_chi(dai_van_cung)
+    ln = _tach_can_chi(luu_nien_cc)
+    ket: list[tuple[str, str, str, tuple[str, ...]]] = []
+
+    # 1. Đại vận giải xung kề vị của nguyên cục (tr. 223–225)
+    if dv:
+        dv_can, dv_chi = dv
+        xung_ke = [(i, i + 1) for i in range(3) if frozenset((chis[i], chis[i + 1])) in _LUC_XUNG]
+        for i0, j0 in xung_ke:
+            hop_voi = [chis[k] for k in (i0, j0) if frozenset((dv_chi, chis[k])) in _LUC_HOP]
+            if hop_voi:
+                ket.append((
+                    "tue_van_dai_van_giai_xung_hoa_hop",
+                    "van_han",
+                    f"Nguyên cục có cặp {chis[i0]}–{chis[j0]} xung kề nhau, nhưng đại vận {dv_can} {dv_chi} mang chi {dv_chi} lục hợp với {hop_voi[0]} giúp làm dịu thế xung",
+                    ("tich_cuc",),
+                ))
+                break
+
+    # 2. Lưu niên chiến xung trụ Tháng (công việc) hoặc trụ Ngày (bản thân/gia đạo)
+    if ln:
+        ln_can, ln_chi = ln
+        bi_xung = []
+        if frozenset((ln_chi, chis[1])) in _LUC_XUNG:
+            bi_xung.append(f"trụ tháng ({chis[1]})")
+        if frozenset((ln_chi, chis[2])) in _LUC_XUNG:
+            bi_xung.append(f"trụ ngày ({chis[2]})")
+        if bi_xung:
+            dv_hoa = bool(dv and frozenset((dv[1], ln_chi)) in _LUC_HOP)
+            if dv_hoa:
+                ket.append((
+                    "tue_van_luu_nien_chien_xung_goc",
+                    "nam_nay",
+                    f"Lưu niên {ln_can} {ln_chi} xung vào {' và '.join(bi_xung)}, nhưng đại vận {dv[0]} {dv[1]} lục hợp với lưu niên giúp giảm va chạm",
+                    ("tich_cuc", "tieu_cuc"),
+                ))
+            else:
+                ket.append((
+                    "tue_van_luu_nien_chien_xung_goc",
+                    "nam_nay",
+                    f"Lưu niên {ln_can} {ln_chi} xung trực tiếp vào {' và '.join(bi_xung)}, cần chủ động giữ biên an toàn khi thay đổi kế hoạch",
+                    ("tieu_cuc",),
+                ))
+
+    return ket
+
+
+def battu_dong(
+    pt: dict,
+    gioi_han: int = 2,
+    dai_van_cung: str | tuple[str, str] | None = None,
+    luu_nien_cc: str | tuple[str, str] | None = None,
+) -> dict[str, list[str]]:
+    """Sinh `{ma_chuong: [dong_can_cu]}` cho báo cáo Bát tự từ `pt` (tối đa 1 dòng/chương, tối đa `gioi_han` dòng).
+    Ưu tiên chèn tối đa 1 dòng Tuế Vận động (nếu khớp năm/đại vận) + các dòng nguyên cục nổi bật."""
     tru = _lay_tru(pt)
     if len(tru) != 4:
         return {}
-    ket = phat_hien_quy_tac(tru, than=pt.get("than", "can_bang"), ngoai_cach=pt.get("ngoai_cach"))
+    ket_dong = phat_hien_tue_van(tru, dai_van_cung=dai_van_cung, luu_nien_cc=luu_nien_cc)
+    ket_tinh = phat_hien_quy_tac(tru, than=pt.get("than", "can_bang"), ngoai_cach=pt.get("ngoai_cach"))
+    ket = ket_dong + ket_tinh
     ra: dict[str, list[str]] = {}
     dem = 0
     for ma, ch, sk, mat in ket:
@@ -297,9 +379,15 @@ def battu_dong(pt: dict, gioi_han: int = 2) -> dict[str, list[str]]:
     return ra
 
 
-def ap_battu(ds: list[dict], pt: dict, gioi_han: int = 2) -> None:
+def ap_battu(
+    ds: list[dict],
+    pt: dict,
+    gioi_han: int = 2,
+    dai_van_cung: str | tuple[str, str] | None = None,
+    luu_nien_cc: str | tuple[str, str] | None = None,
+) -> None:
     """Nối dòng căn cứ *Trích Thiên Tủy Bổ Chú* vào cuối `can_cu` của các chương khớp điều kiện."""
-    dong = battu_dong(pt, gioi_han=gioi_han)
+    dong = battu_dong(pt, gioi_han=gioi_han, dai_van_cung=dai_van_cung, luu_nien_cc=luu_nien_cc)
     for c in ds:
         if c["ma"] in dong:
             c["can_cu"] = list(c.get("can_cu") or []) + dong[c["ma"]]

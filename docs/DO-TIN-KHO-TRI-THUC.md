@@ -90,7 +90,7 @@
 | Bát tự | `battu_ngay_gio.json` |  | Có nguyên văn đối chiếu | TK-2: 120 bài ca chung «六X日Y時斷» quyển 8–9, mỗi câu đúng mục can ngày × giờ |
 | Bát tự | `battu_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: câu Tam Mệnh Thông Hội + Uyên Hải Tử Bình (thần sát, thập thần, lục thân, tính nết, thân thể) khớp kho nguồn |
 | Bát tự | `battu_thien_ly_menh_cao.json` |  | Tập quán / truyền khẩu phổ thông | Đợt 3: 6 quy tắc Thập Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1934 — bazi-kb). Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi tên thiên (Nhân Nguyên / Lục Thần / Cách Cục), chưa ghi số trang |
-| Bát tự | `battu_trich_thien_tuy_bo_chu.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 12 quy tắc 2 chiều + 14 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, không chép nguyên văn chữ Hán |
+| Bát tự | `battu_trich_thien_tuy_bo_chu.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận động) + 14 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, không chép nguyên văn chữ Hán |
 | Bát tự | `bo_sung_nhat_chu.json` |  | Ban biên tập soạn |  |
 | Bát tự | `bo_sung_thap_than.json` |  | Ban biên tập soạn |  |
 | Bát tự | `doanh_chu_gop_von_kb.json` |  | Ban biên tập soạn | GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ |

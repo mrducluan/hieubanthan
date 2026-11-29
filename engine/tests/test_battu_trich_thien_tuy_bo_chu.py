@@ -47,7 +47,7 @@ def test_kb_cau_truc_va_do_tin_luat_tom_y():
     assert not HAN.search(raw), "tệp mức luat_tom_y không được chứa nguyên văn chữ Hán"
     data = json.loads(raw)
     rules = data["quy_tac_bo_chu"]
-    assert len(rules) == 12
+    assert len(rules) == 14
     cum_cam = kh.cum_cam_chung()
     for ma, r in rules.items():
         assert r.get("ten") and r.get("ten_en") and r.get("chuong_ap_dung")
@@ -62,7 +62,7 @@ def test_kb_cau_truc_va_do_tin_luat_tom_y():
             assert not tim_cum_cam(r[field], cum_cam), (ma, field)
             assert not any(tok in r[field] for tok in NOI_BO_BM1), (ma, field)
     m = kb.meta()
-    assert m["so_quy_tac"] == 12 and m["so_ca_mau"] == 14
+    assert m["so_quy_tac"] == 14 and m["so_ca_mau"] == 14
 
 
 def test_tam_ca_mau_thuc_chung_khop_hoa_giap_va_quy_tac():
@@ -148,4 +148,24 @@ def test_ty_le_kich_hoat_khong_nhieu_tren_40_la():
     assert dem_rule, "Ít nhất phải có quy tắc khớp trên 40 lá"
     for ma, so in dem_rule.items():
         assert so <= 16, f"Quy tắc {ma} kích hoạt quá rộng: {so}/40 (>40%)"
+
+
+def test_tue_van_dong_giai_xung_va_luu_nien_xung():
+    """Kiểm định lớp Tuế Vận động (tr. 223–225): đại vận lục hợp giải xung kề vị & lưu niên xung trụ tháng/ngày."""
+    # Ca có cặp Mão-Dậu lục xung kề vị (Kỷ Mùi · Quý Dậu · Kỷ Mão · Ất Hợi)
+    tru = [{"can": "Kỷ", "chi": "Mùi"}, {"can": "Quý", "chi": "Dậu"}, {"can": "Kỷ", "chi": "Mão"}, {"can": "Ất", "chi": "Hợi"}]
+    # Đại vận Bính Thìn (Thìn lục hợp Dậu → giải xung Mão-Dậu), Lưu niên Đinh Dậu (Dậu xung trụ ngày Mão)
+    hits = bbc.phat_hien_tue_van(tru, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"))
+    mas = [m for m, _, _, _ in hits]
+    assert "tue_van_dai_van_giai_xung_hoa_hop" in mas
+    assert "tue_van_luu_nien_chien_xung_goc" in mas
+    dong = bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"))
+    assert "van_han" in dong and "nam_nay" in dong
+    assert "tr. 223–225" in dong["van_han"][0] and "tr. 223–225" in dong["nam_nay"][0]
+    with ngon_ngu.dung("en"):
+        dong_en = bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"))
+        assert set(dong_en) == set(dong)
+        for line in (x for v in dong_en.values() for x in v):
+            assert line.startswith(kb.NHAN_BO_CHU_EN) and not VIET.search(line)
+
 
