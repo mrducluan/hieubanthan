@@ -410,6 +410,7 @@ test("BLOG-7: khung Chuẩn hoá SEO bài NotFair luôn hiện (không cần kho
       muc("Thần số học là gì?"), doan("Thần số học là hệ thống gán ý nghĩa cho các con số từ 1 đến 9 và các số bậc thầy, giúp mỗi người tự soi bản thân."),
       muc("Cách tính số Đường đời ra sao?"), doan("Cộng mọi chữ số của ngày, tháng, năm sinh rồi rút gọn về một chữ số, giữ lại 11, 22, 33 nếu gặp."),
       muc("Số bậc thầy có gì khác?"), doan("Số bậc thầy thường được mô tả là mang hai mặt: tiềm năng lớn đi kèm áp lực lớn, nên cần nhịp sống cân bằng."),
+      doan(Array.from({ length: 470 }, (_, i) => `vidu${i}`).join(" ")),   // BLOG-12: bài phải ≥ 450 chữ mới xuất bản được
     ] } },
   } });
   expect(tao.ok(), await tao.text()).toBeTruthy();
