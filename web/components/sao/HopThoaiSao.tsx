@@ -31,6 +31,8 @@ import { useMucSao } from "@/lib/muc-sao";
 import { loiKhachHetLuot, soBanCanMoi, soCau } from "@/lib/loi-sao";
 import { ThanhVi, TheHoiVien, TheMoiBan } from "@/components/sao/LoiMoSao";
 import { DaiUuDaiHop } from "@/components/sao/UuDai";
+import { ChuyenKhoanQr, TheDonCho, useDonCho } from "@/components/sao/ChuyenKhoanQr";
+import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 
 type Goi = GoiHienThi;
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`;
@@ -139,6 +141,7 @@ function DangNhapNhan({ y }: { y: YeuCauSao }) {
 function HopNap({ y, xong }: { y: YeuCauSao; xong: () => void }) {
   const [them, setThem] = useState(0);   // Sao vừa nhận trong hộp (quà) → gói gợi ý chỉ bù phần còn thiếu
   const [quaXong, setQuaXong] = useState(false);
+  const [dangQr, setDangQr] = useState(false);   // NAP-QR: đang ở bước chuyển khoản → chỉ còn hộp QR
   const gia = y.gia ?? 0;
   const co = (y.so_du ?? 0) + them;
   // Quà chào mừng chỉ cách một cú bấm → gói gợi ý + số bạn cần mời tính phần thiếu SAU quà (không gợi nạp dư).
@@ -147,12 +150,12 @@ function HopNap({ y, xong }: { y: YeuCauSao; xong: () => void }) {
   const hoi = y.nguon === "hoi";
   return (
     <div className="space-y-4">
-      <ThanhVi co={co} can={gia} />
-      {y.chao_mung ? <NhanChaoMung y={y} xong={xong} daNhan={(n) => { setThem(n); setQuaXong(true); }} /> : null}
+      {!dangQr && <ThanhVi co={co} can={gia} />}
+      {!dangQr && y.chao_mung ? <NhanChaoMung y={y} xong={xong} daNhan={(n) => { setThem(n); setQuaXong(true); }} /> : null}
       {/* Quà một chạm đã đủ giá → chỉ một nút, không bày thêm lối trả tiền / mời bạn. */}
       {quaCho > 0 && gia - co - quaCho <= 0 ? null : <>
-      <p className="text-sm font-medium text-fg">{hoi ? `Mỗi câu ${gia} Sao — chọn một cách:` : "Chọn một cách để đọc tiếp:"}</p>
-      <NapNhanh can={thieu} kind={y.can} nguon={y.nguon} giaCau={hoi ? gia : undefined}
+      {!dangQr && <p className="text-sm font-medium text-fg">{hoi ? `Mỗi câu ${gia} Sao — chọn một cách:` : "Chọn một cách để đọc tiếp:"}</p>}
+      <NapNhanh can={thieu} kind={y.can} nguon={y.nguon} giaCau={hoi ? gia : undefined} xong={xong} khiQr={setDangQr}
         moiBan={<TheMoiBan nguon={y.nguon} gia={gia} thieu={thieu} kind={y.can} />} />
       </>}
     </div>
@@ -267,11 +270,19 @@ function XacNhan({ y, dong }: { y: YeuCauSao; dong: (v: boolean) => void }) {
  *  bán) + nút QR, các gói khác gập trong "Chọn gói khác"; thẻ "Miễn phí — mời bạn" (`moiBan`, nơi gọi đưa vào); thẻ hội
  *  viên năm khi công tắc bật. Chưa từng nạp + công tắc bật → một dòng "Lần nạp đầu tặng thêm X% Sao". Sau khi trả tiền,
  *  /nap-sao/ket-qua đưa về đây. */
-export function NapNhanh({ can = 0, kind = "nap", nguon = "luan_giai", giaCau, moiBan }: {
+export function NapNhanh({ can = 0, kind = "nap", nguon = "luan_giai", giaCau, moiBan, xong, khiQr }: {
   can?: number; kind?: string; nguon?: YeuCauSao["nguon"]; /** nguon = hoi: giá mỗi câu → "N câu hỏi" */ giaCau?: number; moiBan?: React.ReactNode;
+  /** NAP-QR: tiền đã về trong hộp → mở tiếp phần đang khoá (không có thì chuyển về trang đang xem). */
+  xong?: () => void;
+  /** NAP-QR: báo hộp cha đang ở bước chuyển khoản (để ẩn ví, quà, mời bạn). */
+  khiQr?: (dang: boolean) => void;
 }) {
-  const [ds, setDs] = useState<Goi[] | null>(null);
+  const [ck, setCkTho] = useState<ThongTinChuyenKhoan | null>(null);
+  const setCk = (v: ThongTinChuyenKhoan | null) => { setCkTho(v); khiQr?.(!!v); };
   const [cong, setCong] = useState<string | null>(null);
+  // NAP-QR: đơn đang chờ còn hạn → mời tiếp tục đúng mã QR cũ thay vì tạo đơn mới (tránh chuyển hai lần).
+  const { don: donCho, huyDon: huyDonCho } = useDonCho(!!cong);
+  const [ds, setDs] = useState<Goi[] | null>(null);
   const [giaBaoCao, setGiaBaoCao] = useState(0);
   const [napDau, setNapDau] = useState<NapDau | null>(null);
   const [hoiVien, setHoiVien] = useState<HoiVien | null>(null);   // SAO-HV: thẻ hội viên năm khi công tắc bật
@@ -307,12 +318,22 @@ export function NapNhanh({ can = 0, kind = "nap", nguon = "luan_giai", giaCau, m
       const r = await fetch("/api/thanh-toan/tao-don", {
         method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ goi: chon, meta: metaDongY(), google: layMaGoogle() }),
       });
-      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
+      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string; chuyen_khoan?: ThongTinChuyenKhoan | null };
       if (!r.ok || !j.checkoutUrl) throw new Error(j.error ?? "Chưa tạo được đơn.");
+      // NAP-QR: có thông tin chuyển khoản → ở lại trong hộp; không có (mã ngân hàng lạ) → trang Pay2S như cũ.
+      if (j.chuyen_khoan) { setCk(j.chuyen_khoan); setDang(false); return; }
       window.location.href = j.checkoutUrl;
     } catch (e) { setLoi(e instanceof Error ? e.message : "Chưa tạo được đơn."); setDang(false); }
   }
 
+  const daTraXong = () => {
+    let ve: string | null = null;
+    try { ve = sessionStorage.getItem(QUAY_VE); sessionStorage.removeItem(QUAY_VE); } catch { /* bỏ qua */ }
+    if (xong) { xong(); return; }
+    window.location.href = ve && /^\/(?![/\\])[^\s\\]*$/.test(ve) ? ve : "/tai-khoan#sao";
+  };
+
+  if (ck) return <ChuyenKhoanQr ck={ck} nguon={nguon} quayLai={() => setCk(null)} xong={daTraXong} />;
   if (!ds) return <p className="inline-flex items-center gap-2 text-sm text-fg-muted"><Loader2 className="size-4 animate-spin" aria-hidden /> Đang tải gói…</p>;
   if (!cong) {
     return (
@@ -329,6 +350,7 @@ export function NapNhanh({ can = 0, kind = "nap", nguon = "luan_giai", giaCau, m
   const nangCap = giaBaoCao > 0 ? goiNangCap(ds, chon, giaBaoCao) : null;   // GIA-99: một dòng đổi sang gói đích, số chênh thật
   return (
     <div className="grid gap-3">
+      {donCho && <TheDonCho don={donCho} tiep={() => setCk(donCho)} huy={() => void huyDonCho()} />}
       <div className="space-y-3 rounded-2xl border border-gold/50 bg-gold/[0.06] p-4" data-testid="nap-nhanh">
         <p className="flex items-center gap-2 font-medium text-fg">
           <Zap className="size-4 text-gold" aria-hidden /> {nguon === "hoi" ? "Hỏi ngay" : "Đọc ngay"}

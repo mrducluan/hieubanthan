@@ -11,6 +11,9 @@ import { ghi } from "@/lib/do-luong";
 import { datGiaTriMeta, metaDongY } from "@/lib/meta-pixel";
 import { lopCot } from "@/lib/luoi";
 import { supabase } from "@/lib/supabase/trinh-duyet";
+import { ChuyenKhoanQr, TheDonCho, useDonCho } from "@/components/sao/ChuyenKhoanQr";
+import { QUAY_VE } from "@/lib/sao-client";
+import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 import {
   dongNapDau, giaMoiLanXem, locGoiLanDau, goiMacDinh, hienNapDau, saoTangLanDau, soBaoCao, thuocTinhNap, tietKiemPhanTram, type GoiHienThi, type NapDau,
 } from "@/lib/thanh-toan/nap-dau";
@@ -31,6 +34,8 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
   const [daHoi, setDaHoi] = useState(false);   // đã hỏi "lần đầu" của tài khoản đang đăng nhập (tránh hiện rồi tắt)
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
+  const [ck, setCk] = useState<ThongTinChuyenKhoan | null>(null);   // NAP-QR: bước chuyển khoản ngay trên trang
+  const { don: donCho, huyDon } = useDonCho(!!cong && !!token);
 
   useEffect(() => {
     ghi("checkout_viewed", { kind: cong ?? "chua_mo", mien_phi: mienPhi ? 1 : 0 });
@@ -59,8 +64,9 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
         method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ goi: chon, meta: metaDongY(), google: layMaGoogle() }),
       });
-      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
+      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string; chuyen_khoan?: ThongTinChuyenKhoan | null };
       if (!r.ok || !j.checkoutUrl) throw new Error(j.error ?? "Chưa tạo được đơn.");
+      if (j.chuyen_khoan) { setCk(j.chuyen_khoan); setDang(false); window.scrollTo({ top: 0 }); return; }
       window.location.href = j.checkoutUrl;
     } catch (e) {
       setLoi(e instanceof Error ? e.message : "Chưa tạo được đơn.");
@@ -68,11 +74,24 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
     }
   }
 
+  if (ck) {
+    const ve = () => {
+      let v: string | null = null;
+      try { v = sessionStorage.getItem(QUAY_VE); sessionStorage.removeItem(QUAY_VE); } catch { /* bỏ qua */ }
+      window.location.href = v && /^\/(?![/\\])[^\s\\]*$/.test(v) ? v : "/tai-khoan#sao";
+    };
+    return (
+      <div className="glass mt-8 rounded-2xl p-4 sm:p-6">
+        <ChuyenKhoanQr ck={ck} nguon="trang_nap" quayLai={() => setCk(null)} xong={ve} tieuDeXong="Sao đã vào ví của bạn." />
+      </div>
+    );
+  }
   const g = goi.find((x) => x.ma === chon);
   // Chỉ hiện khi cổng nạp đang mở; người đăng nhập thì đợi biết "đã từng nạp chưa" rồi mới hiện.
   const nd = cong && hienNapDau(napDau) && (token === null || (token && daHoi)) ? napDau : null;
   return (
     <div className="mt-8 space-y-6" data-testid="nap-sao">
+      {donCho && <TheDonCho don={donCho} tiep={() => setCk(donCho)} huy={() => void huyDon()} />}
       {nd && (
         <p className="flex items-start gap-2 text-sm text-fg-muted" data-testid="nap-dau">
           <Gift className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{dongNapDau(nd)}

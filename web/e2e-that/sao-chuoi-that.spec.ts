@@ -118,10 +118,22 @@ test("báo cáo: khách đọc chương 1 → mở khoá → đăng nhập OTP �
   expect(maMoi).toHaveLength(1);
   expect(chep).toContain(`gt=${maMoi[0]!.ma}`);
   expect(chep).not.toMatch(/1990|17\/0?5/);                       // không lộ ngày sinh người mời
+  // NAP-QR: nạp ngay trong hộp — mã VietQR + chép tay, không sang trang cổng; tiền về → hộp tự mở tiếp báo cáo.
   await page.getByTestId("nap-nhanh-nut").click();
-  await page.getByRole("button", { name: "Giả lập đã trả" }).click();
-  await expect(page.getByTestId("ket-qua-nap")).toHaveAttribute("data-trang-thai", "da_tra");
-  await expect(page).toHaveURL(/\/bat-tu/, { timeout: 30_000 });
+  const ckQr = hop(page).getByTestId("chuyen-khoan-qr");
+  await expect(ckQr).toBeVisible();
+  await expect(page).toHaveURL(/\/bat-tu/);
+  const maDon = Number(await ckQr.getAttribute("data-ma-don"));
+  await expect(ckQr.getByTestId("ck-noi-dung")).toHaveText(`HBT${String(maDon).padStart(7, "0")}`);
+  expect(await ckQr.getByTestId("ck-qr").getAttribute("data-qr")).toContain(`HBT${String(maDon).padStart(7, "0")}`);
+  // Đóng hộp rồi mở lại → mời tiếp tục đúng đơn đang chờ (không tạo đơn thứ hai).
+  await page.keyboard.press("Escape");
+  await page.getByTestId("lg-mo-khoa").click();
+  await expect(hop(page).getByTestId("don-cho")).toBeVisible();
+  await hop(page).getByTestId("don-cho-tiep").click();
+  await expect(hop(page).getByTestId("chuyen-khoan-qr")).toHaveAttribute("data-ma-don", String(maDon));
+  await hop(page).getByTestId("ck-gia-lap").click();
+  await expect(hop(page).getByTestId("ck-da-tra")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 90_000 });
   await expect(page.getByTestId("lg-phan-khoa")).toHaveCount(0);
   v = await so(EMAIL);
@@ -260,4 +272,34 @@ test("KV-THANG: nhật ký ghé theo tài khoản, tổng kết tháng trước 
   await expect(page.getByTestId("tong-ket-thang")).toHaveAttribute("data-nguon", "tai_khoan", { timeout: 30_000 });
   const soDong = (await (await fetch(`${SB}/rest/v1/nhat_ky_ghe?user_id=eq.${id}&select=ngay`, { headers: H })).json()) as unknown[];
   expect(soDong).toHaveLength(13);
+});
+
+test("NAP-QR: nạp ngay trong trang — mã VietQR, chép tay, đơn chờ mở lại đúng mã, tiền về tự báo", async ({ page }) => {
+  const email = `qr${Date.now()}@thu.local`;
+  await page.goto("/dang-nhap?tiep=/nap-sao");
+  await dangNhap(page, email);
+  await expect(page).toHaveURL(/\/nap-sao/);
+  await page.getByTestId("nut-nap").click();
+  const ck = page.getByTestId("chuyen-khoan-qr");
+  await expect(ck).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/\/nap-sao$/);                       // không rời site
+  const ma = Number(await ck.getAttribute("data-ma-don"));
+  const nd = `HBT${String(ma).padStart(7, "0")}`;
+  await expect(ck.getByTestId("ck-noi-dung")).toHaveText(nd);
+  const qr = (await ck.getByTestId("ck-qr").getAttribute("data-qr"))!;
+  expect(qr).toMatch(/^000201010212/);
+  expect(qr).toContain(nd);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await ck.getByTestId("chep-noi-dung").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(nd);
+  // Tải lại trang → đơn đang chờ hiện lại đúng mã (không tạo đơn thứ hai).
+  await page.reload();
+  await page.getByTestId("don-cho-tiep").click();
+  await expect(page.getByTestId("chuyen-khoan-qr")).toHaveAttribute("data-ma-don", String(ma));
+  const don = (await (await fetch(`${SB}/rest/v1/don_nap?user_id=eq.${await uid(email)}&select=ma_don`, { headers: H })).json()) as unknown[];
+  expect(don).toHaveLength(1);
+  await page.getByTestId("ck-gia-lap").click();
+  await expect(page.getByTestId("ck-da-tra")).toBeVisible({ timeout: 15_000 });
+  await expect(page).toHaveURL(/\/tai-khoan/, { timeout: 15_000 });
+  expect((await so(email)).dem("mua")).toBe(1);
 });
