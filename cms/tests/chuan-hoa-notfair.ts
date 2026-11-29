@@ -9,6 +9,7 @@ import { htmlSangKhoi } from "../src/lib/html-lexical";
 import { chuanHoaMotBai, dsBaiNotFairCms, NGUON_ANH_BLOG7 } from "../src/lib/chuan-hoa-notfair";
 import { NGUON_ANH_NOTFAIR } from "../src/lib/notfair";
 
+const DAI = (k: string) => `<p>${Array.from({ length: 470 }, (_, i) => `${k}${i}`).join(" ")}</p>`;
 const payload = await getPayload({ config });
 const dau = `bl7${Date.now().toString(36)}`;
 const SLUG_CU = `${dau}-cach-tinh-va-đoc-ho-so-than-so-hoc`;
@@ -17,7 +18,6 @@ const HTML = `<p>Thần số học là cách đọc tính cách qua con số rú
 <h2>Cách tính số Đường đời ra sao?</h2><p>Cộng mọi chữ số của ngày, tháng, năm sinh rồi rút gọn về một chữ số, giữ lại 11, 22, 33 nếu gặp.</p>
 <h2>Số bậc thầy có gì khác?</h2><p>Số bậc thầy thường được mô tả là mang hai mặt: tiềm năng lớn đi kèm áp lực lớn, nên cần nhịp sống cân bằng.</p>
 <p>Nguồn tham khảo: <a href="https://doi-tac.example/bai">đối tác hòa bình</a>.</p>${DAI("a")}`;
-const DAI = (k: string) => `<p>${Array.from({ length: 470 }, (_, i) => `${k}${i}`).join(" ")}</p>`;
 const xoa: { collection: "bai-viet" | "media"; id: number | string }[] = [];
 
 try {
