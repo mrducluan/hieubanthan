@@ -36,7 +36,7 @@ def test_la_kinh_thau_giai_co_du_5_muc_va_can_doi_chieu():
 def test_la_kinh_thau_giai_cau_truc_toan_hoc_pt_ng3():
     """Khóa toán học 240 Phân Số & 120 Phân Kim khớp nguyên văn Tầng 19–20–35 (3° Nhị Bát vs 4,5° Tam Thất)."""
     d = _tai()
-    qt = d["quy_tac_cau_truc"]
+    qt = d["quy_doi_toan_hoc_bien_tap"]
     assert qt["so_son"] == 24
     assert qt["phan_moi_son"] == 10
     assert qt["so_son"] * qt["phan_moi_son"] == qt["tong_phan_so"] == 240
