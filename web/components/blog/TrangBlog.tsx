@@ -42,7 +42,8 @@ export async function TrangBlog({ n }: { n: number }) {
   // mỗi bài chỉ một link trên trang) → danh sách gọn những bài của trang chưa có link nào phía trên.
   const nhom = nhomTheoMang(tatCa);
   // BLOG-14: kệ theo mùa (trang 1, chỉ khi đang trong mùa) đứng trước; bài đã lên kệ không lặp ở lưới dưới.
-  const km = n === 1 ? keMuaHienTai(kmCms, ngayVN()) : null;
+  const homNay = ngayVN();
+  const km = n === 1 ? keMuaHienTai(kmCms, homNay) : null;
   const baiKe = km ? chonBaiKe(tatCa, km) : [];
   const daHien = new Set(baiKe.map((b) => b.slug));
   const dau = ds.filter((b) => !daHien.has(b.slug)).slice(0, 7);
@@ -73,7 +74,7 @@ export async function TrangBlog({ n }: { n: number }) {
         <p className="glass mt-8 rounded-2xl p-6 text-fg-muted">Chưa có bài viết. Trong lúc chờ, mời bạn đọc <Link href="/kien-thuc" className="text-gold underline underline-offset-4">thư viện kiến thức</Link>.</p>
       ) : n > 1 ? <LuoiBai ds={ds} noiBat={false} /> : (
         <>
-          {km && <KeMuaBlog k={km} ds={baiKe} />}
+          {km && <KeMuaBlog k={km} ds={baiKe} homNay={homNay} />}
           <LuoiBai ds={dau} />
           <LuoiChuDe ds={ke} />
           {con.length > 0 && <DanhSachGon ds={con} tieuDe="Các bài khác" />}

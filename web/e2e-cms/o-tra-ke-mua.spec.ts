@@ -23,9 +23,11 @@ test("Thần số: ô tra nằm giữa thân bài, gõ ngày sinh ra số chủ 
   const y = (await o.boundingBox())!.y;
   expect(y).toBeGreaterThan((await page.locator("#than-bai h2").first().boundingBox())!.y);
   expect(y).toBeLessThan((await page.locator("#than-bai h2").last().boundingBox())!.y);
-  await o.locator('input[type="date"]').fill("1990-05-12");
+  await o.getByLabel("Ngày", { exact: true }).fill("12");
+  await o.getByLabel("Tháng").fill("5");
+  await o.getByLabel("Năm sinh").fill("1990");
   await o.getByRole("button", { name: "Xem ngay" }).click();
-  await expect(o).toContainText("Số chủ đạo (đường đời) của bạn:");
+  await expect(o).toContainText("Số chủ đạo (đường đời) của bạn là");
   await expect(o.getByRole("link", { name: /Đọc số chủ đạo \d+/ })).toHaveAttribute("href", /\/than-so\/y-nghia-so\/so-\d+$/);
 });
 
@@ -37,7 +39,19 @@ test("Có hồ sơ trên máy → tự tra, không phải gõ", async ({ page })
   const o = page.getByTestId("o-tra");
   await o.scrollIntoViewIfNeeded();
   await expect(o).toContainText("Kim Ngưu");
-  await expect(o.getByRole("link", { name: "Đọc về cung Kim Ngưu →" })).toHaveAttribute("href", "/chiem-tinh/cung-hoang-dao/kim-nguu");
+  await expect(o).toContainText("Theo hồ sơ của");
+  await expect(o.getByRole("link", { name: "Đọc về cung Kim Ngưu" })).toHaveAttribute("href", "/chiem-tinh/cung-hoang-dao/kim-nguu");
+});
+
+test("Ngày sinh sai → báo lỗi, không gọi engine", async ({ page }) => {
+  await dat(page, { mang: "than_so" });
+  await page.goto(BAI);
+  const o = page.getByTestId("o-tra");
+  await o.getByLabel("Ngày", { exact: true }).fill("31");
+  await o.getByLabel("Tháng").fill("2");
+  await o.getByLabel("Năm sinh").fill("1990");
+  await o.getByRole("button", { name: "Xem ngay" }).click();
+  await expect(o.getByRole("alert")).toContainText("Ngày sinh chưa đúng");
 });
 
 test("Ô CMS: Tắt thì không có ô; Bát tự (không có ô mặc định) chọn tay thì có", async ({ page }) => {
@@ -70,6 +84,7 @@ test("Kệ theo mùa: tự đặt → kệ đầu /blog gom bài khớp từ kho
 
   await page.goto(BAI);
   await expect(page.getByTestId("dai-mua")).toContainText("Mùa thử");
+  await expect(page.getByTestId("moc-mua")).toHaveCount(0);           // kệ không phải Tết → không đếm ngày
 
   await dat(page, { keMua: { ...keMua, che_do: "tat" } });
   await page.goto("/blog");
@@ -77,4 +92,14 @@ test("Kệ theo mùa: tự đặt → kệ đầu /blog gom bài khớp từ kho
   await expect(page.getByTestId("ke-mua")).toHaveCount(0);
   await page.goto(BAI);
   await expect(page.getByTestId("dai-mua")).toHaveCount(0);
+});
+
+test("Kệ tên 'Mùa Tết 2027': đếm ngày thật tới Tết + dòng 'của riêng' theo hồ sơ trên máy", async ({ page }) => {
+  await dat(page, { keMua: { che_do: "tu_dat", ten: "Mùa Tết 2027", tu_ngay: "2000-01-01T00:00:00Z", den_ngay: "2099-12-31T00:00:00Z",
+    tu_khoa: "than so", lien_ket: [{ nhan: "Tuổi xông đất Tết 2027", duong: "/tuoi-xong-dat/2027" }] } });
+  await page.addInitScript(() => localStorage.setItem("hbt.hoso.v1", JSON.stringify(
+    { v: 1, ho_ten: "Nguyễn An", ngay: 12, thang: 5, nam: 1990, tao_luc: "2026-11-01T00:00:00Z" })));
+  await page.goto("/blog");
+  await expect(page.getByTestId("moc-mua")).toContainText(/Tết|Mùng|mùng/);
+  await expect(page.getByTestId("ke-mua-cua-ban")).toHaveAttribute("href", "/nam/2027/tuoi-1990");
 });

@@ -57,3 +57,20 @@ test("bài thuộc mùa: trọn từ, không dấu, ghim trước", () => {
   assert.deepEqual(chonBaiKe(ds, k).map((b) => b.slug), ["b", "a"]);
   assert.deepEqual(chonBaiKe(ds, { ...k, ghim: ["c"] }).map((b) => b.slug), ["c", "b", "a"]);
 });
+
+test("mốc Tết: đếm ngày thật, sang Tết thì gọi mùng", async () => {
+  const { dongMoc } = await import("./ke-mua.ts");
+  const k = keTet(2027);
+  assert.equal(dongMoc(k, "2026-12-01"), "Còn 67 ngày tới Tết (6/2/2027)");
+  assert.equal(dongMoc(k, "2027-02-06"), "Hôm nay mùng 1 Tết");
+  assert.equal(dongMoc(k, "2027-02-10"), "Mùng 5 Tết");
+  assert.equal(dongMoc({ ...k, ngayTet: undefined }, "2026-12-01"), null);
+});
+
+test("kệ tự đặt tên 'Tết 2027' vẫn có mốc Tết; tên khác thì không", () => {
+  const co = keMuaHienTai({ che_do: "tu_dat", ten: "Mùa Tết 2027", tu_ngay: "2026-11-01T00:00:00Z", den_ngay: "2027-03-01T00:00:00Z" }, "2026-12-10");
+  assert.equal(co.ngayTet, "2027-02-06");
+  assert.equal(co.namTet, 2027);
+  const khong = keMuaHienTai({ che_do: "tu_dat", ten: "Valentine", tu_ngay: "2027-02-01T00:00:00Z", den_ngay: "2027-02-14T00:00:00Z" }, "2027-02-10");
+  assert.equal(khong.ngayTet, undefined);
+});

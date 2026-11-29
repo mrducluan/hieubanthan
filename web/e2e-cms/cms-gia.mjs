@@ -56,7 +56,8 @@ http.createServer((req, res) => {
     const mang = u.searchParams.get("where[mang][equals]");
     const slug = u.searchParams.get("where[slug][equals]");
     if (slug) return json(res, { docs: slug === "bat-tu-la-gi" ? [BAI_DAY()] : [] });
-    return json(res, { docs: mang ? BAI.filter((b) => b.mang === mang) : BAI });
+    const ds = [...(tt.baiThem ?? []), ...BAI];
+    return json(res, { docs: mang ? ds.filter((b) => b.mang === mang) : ds });
   }
   if (u.pathname === "/api/noi-dung-trang") {
     const d = u.searchParams.get("where[duong][equals]");

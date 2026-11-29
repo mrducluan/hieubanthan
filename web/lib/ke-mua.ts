@@ -7,6 +7,8 @@ export type LienKetMua = { nhan: string; duong: string };
 export type KeMua = {
   ten: string; moTa: string; tu: string; den: string;
   tuKhoa: string[]; ghim: string[]; daiTrongBai: boolean; lienKet: LienKetMua[];
+  /** Kệ Tết mặc định: năm Tết + ngày mùng 1 (đếm ngày thật, không phải đồng hồ giả) — kệ tự đặt ở CMS không có. */
+  namTet?: number; ngayTet?: string;
 };
 export type KeMuaCms = {
   che_do?: "mac_dinh" | "tu_dat" | "tat" | null;
@@ -50,7 +52,7 @@ export function keTet(nam: number): KeMua | null {
   if (!tet) return null;
   const thang = Number(tet.slice(5, 7));
   return {
-    ten: `Mùa Tết ${nam}`,
+    ten: `Mùa Tết ${nam}`, namTet: nam, ngayTet: tet,
     moTa: `Tuổi xông đất, sao hạn, Tam tai, ngày tốt đầu năm — gom một chỗ để chuẩn bị Tết ${nam}.`,
     tu: `${nam - 1}-12-01`, den: congNgay(tet, 9),
     tuKhoa: ["tet", "xong dat", "tam tai", "kim lau", "hoang oc", "sao han", "la hau", "ke do", "li xi", "giao thua",
@@ -90,7 +92,10 @@ export function keMuaHienTai(cms: KeMuaCms, ngay: string): KeMua | null {
   const lienKet = (cms?.lien_ket ?? [])
     .map((l) => ({ nhan: (l.nhan ?? "").trim().slice(0, 60), duong: (l.duong ?? "").trim() }))
     .filter((l) => l.nhan && DUONG_TRONG_SITE.test(l.duong)).slice(0, 6);
-  return { ten: ten.slice(0, 60), moTa: (cms?.mo_ta ?? "").trim().slice(0, 200), tu, den, tuKhoa, ghim, daiTrongBai: cms?.dai_trong_bai !== false, lienKet };
+  // Kệ tự đặt mà tên là "… Tết 2027" vẫn được đếm ngày tới Tết và có dòng "của riêng bạn".
+  const namTet = Number(/T[eế]t\s+(\d{4})/i.exec(ten)?.[1]);
+  const tet = NGAY_TET[namTet] ? { namTet, ngayTet: NGAY_TET[namTet] } : {};
+  return { ten: ten.slice(0, 60), moTa: (cms?.mo_ta ?? "").trim().slice(0, 200), tu, den, tuKhoa, ghim, daiTrongBai: cms?.dai_trong_bai !== false, lienKet, ...tet };
 }
 
 type BaiMua = { slug: string; tieuDe: string; moTa?: string | null; the?: string[] | null };
@@ -108,4 +113,18 @@ export function chonBaiKe<T extends BaiMua & { ngay?: string | null }>(ds: T[], 
   const con = ds.filter((b) => !k.ghim.includes(b.slug) && baiThuocMua(b, k))
     .sort((a, b) => (b.ngay ?? "").localeCompare(a.ngay ?? ""));
   return [...ghim, ...con].slice(0, toiDa);
+}
+
+/** Số ngày từ `ngay` tới `toi` (cả hai YYYY-MM-DD); âm = đã qua. */
+export function soNgayToi(ngay: string, toi: string): number {
+  return Math.round((Date.parse(`${toi}T00:00:00Z`) - Date.parse(`${ngay}T00:00:00Z`)) / 86_400_000);
+}
+
+/** Dòng mốc của kệ Tết: "Còn 69 ngày tới Tết (6/2/2027)" · "Hôm nay mùng 1 Tết" · "Mùng 5 Tết". */
+export function dongMoc(k: KeMua, ngay: string): string | null {
+  if (!k.ngayTet) return null;
+  const n = soNgayToi(ngay, k.ngayTet);
+  const [y, m, d] = k.ngayTet.split("-").map(Number);
+  if (n > 0) return `Còn ${n} ngày tới Tết (${d}/${m}/${y})`;
+  return n === 0 ? "Hôm nay mùng 1 Tết" : `Mùng ${1 - n} Tết`;
 }

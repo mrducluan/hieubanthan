@@ -22,7 +22,7 @@ import { locHtmlCms } from "@/lib/cms-html";
 import { OTraBlog } from "@/components/blog/OTraBlog";
 import { DaiMua } from "@/components/blog/KeMua";
 import { chenMocOTra, loaiOTra } from "@/lib/o-tra-blog";
-import { baiThuocMua, type KeMua } from "@/lib/ke-mua";
+import { baiThuocMua, ngayVN as homNayVN, type KeMua } from "@/lib/ke-mua";
 import { goiLd, ldDuongDan, ldHoiDap, siteUrl, urlDayDu } from "@/lib/seo";
 import nf from "@/app/blog/notfair-article.module.css";
 import st from "@/app/blog/cms-bai.module.css";
@@ -177,7 +177,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       {/* BLOG-8: chữ ký biên soạn ở CUỐI bài, thu gọn 2–3 dòng, bấm xổ ra (chủ dự án 2026-10-26). */}
       <KhungKyBai ky={ky} ngayThamDinh={bai.ngay_tham_dinh} />
 
-      {muaBai && <DaiMua k={muaBai} />}
+      {muaBai && <DaiMua k={muaBai} homNay={homNayVN()} />}
 
       {tn.keu_goi_cong_cu && <CtaBlog mang={mang} className="mt-12" />}
 
