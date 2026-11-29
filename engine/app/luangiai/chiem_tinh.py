@@ -467,7 +467,11 @@ def doc_hop_doi_synastry(
         ns = p["ngay_sinh"]
         tuoi = hn.year - ns.year - ((hn.month, hn.day) < (ns.month, ns.day))
         if tuoi < config.TUOI_NGUOI_LON:
-            raise ValueError("Cả hai người cần đủ 16 tuổi trở lên.")
+            raise ValueError(
+                "Cả hai người cần đủ 16 tuổi trở lên."
+                if ngon_ngu.la_viet()
+                else "Both people must be at least 16 years old."
+            )
 
     kb_ht = _kb_ht()
     kb_nha = _kb_nha()

@@ -37,6 +37,10 @@ def _loi_noi_sinh(e: LoiNoiSinh) -> HTTPException:
     return HTTPException(422, detail=vi if ngon_ngu.la_viet() else en)
 
 
+def _loi_nn(vi: str, en: str) -> HTTPException:
+    return HTTPException(422, detail=vi if ngon_ngu.la_viet() else en)
+
+
 class BanDoSaoIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ngay_sinh: dt.date
@@ -57,6 +61,7 @@ class NguoiSynastryIn(BaseModel):
     ngay_sinh: dt.date
     gio_sinh: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     noi_sinh: str | None = Field(default=None, max_length=60)
+    vung_vn: Literal["north", "south"] = "north"
 
 
 class HopDoiSaoIn(BaseModel):
@@ -70,9 +75,9 @@ class HopDoiSaoIn(BaseModel):
 @router.post("/ban-do")
 def api_ban_do_chiem_tinh(inp: BanDoSaoIn) -> dict:
     if not (1926 <= inp.ngay_sinh.year <= 2049):
-        raise HTTPException(422, detail="Năm sinh cần nằm trong phạm vi 1926–2049.")
+        raise _loi_nn("Năm sinh cần nằm trong phạm vi 1926–2049.", "Birth year must be within 1926–2049.")
     if inp.ngay_xem and not (1926 <= inp.ngay_xem.year <= 2049):
-        raise HTTPException(422, detail="Năm xem cần nằm trong phạm vi 1926–2049.")
+        raise _loi_nn("Năm xem cần nằm trong phạm vi 1926–2049.", "Target year must be within 1926–2049.")
     try:
         kq = ct.doc_ban_do_chiem_tinh(
             ngay_sinh=inp.ngay_sinh,
@@ -97,10 +102,15 @@ def api_ban_do_chiem_tinh(inp: BanDoSaoIn) -> dict:
 @router.post("/hop-doi")
 def api_hop_doi_chiem_tinh(inp: HopDoiSaoIn) -> dict:
     if not inp.dong_y_tu_nguyen:
-        raise HTTPException(422, detail="Cần xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh.")
+        raise _loi_nn(
+            "Cần xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh.",
+            "Please confirm that the other person voluntarily consented to sharing their birth date.",
+        )
     for ng in (inp.nguoi_a, inp.nguoi_b):
         if not (1926 <= ng.ngay_sinh.year <= 2049):
-            raise HTTPException(422, detail="Năm sinh cần nằm trong phạm vi 1926–2049.")
+            raise _loi_nn("Năm sinh cần nằm trong phạm vi 1926–2049.", "Birth year must be within 1926–2049.")
+    if inp.ngay_xem and not (1926 <= inp.ngay_xem.year <= 2049):
+        raise _loi_nn("Năm xem cần nằm trong phạm vi 1926–2049.", "Target year must be within 1926–2049.")
     try:
         kq = ct.doc_hop_doi_synastry(
             nguoi_a=inp.nguoi_a.model_dump(),

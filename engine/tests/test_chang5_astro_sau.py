@@ -80,3 +80,90 @@ def test_api_ban_do_va_composite_song_ngu_day_du_du_lieu_bieu_do():
     assert "1992-03-28" not in str(hd_vi) and "1994-09-25" not in str(hd_vi)
     assert dr.khung(hd_vi) == dr.khung(hd_en)
     assert not _VIET.search(str(hd_en))
+
+
+def test_loi_422_chiem_tinh_ban_anh_khong_ro_tieng_viet_va_ho_tro_vung_vn_hop_doi():
+    h_en = {"X-Ngon-Ngu": "en"}
+    cases = [
+        ("/v1/chiem-tinh/ban-do", {"ngay_sinh": "1920-01-01", "noi_sinh": "ha-noi"}),
+        ("/v1/chiem-tinh/ban-do", {"ngay_sinh": "1994-09-10", "noi_sinh": "ha-noi", "ngay_xem": "2055-01-01"}),
+        (
+            "/v1/chiem-tinh/hop-doi",
+            {
+                "nguoi_a": {"ngay_sinh": "1992-03-18", "noi_sinh": "ha-noi"},
+                "nguoi_b": {"ngay_sinh": "1994-09-25", "noi_sinh": "tp-ho-chi-minh"},
+                "dong_y_tu_nguyen": False,
+            },
+        ),
+        (
+            "/v1/chiem-tinh/hop-doi",
+            {
+                "nguoi_a": {"ngay_sinh": "1992-03-18", "noi_sinh": "ha-noi"},
+                "nguoi_b": {"ngay_sinh": "2015-09-25", "noi_sinh": "tp-ho-chi-minh"},
+                "dong_y_tu_nguyen": True,
+            },
+        ),
+        (
+            "/v1/chiem-tinh/hop-doi",
+            {
+                "nguoi_a": {"ngay_sinh": "1992-03-18", "noi_sinh": "ha-noi"},
+                "nguoi_b": {"ngay_sinh": "1994-09-25", "noi_sinh": "tp-ho-chi-minh"},
+                "dong_y_tu_nguyen": True,
+                "ngay_xem": "2055-01-01",
+            },
+        ),
+    ]
+    for url, body in cases:
+        r = _C.post(url, json=body, headers=h_en)
+        assert r.status_code == 422, (url, r.status_code, r.text)
+        assert not _VIET.search(r.text), f"Rò chữ Việt trong lỗi 422 EN tại {url}: {r.text}"
+
+    # Hỗ trợ vung_vn="south" cho hồ sơ miền Nam trước 1975 trong Hợp đôi / Composite
+    r_70 = _C.post(
+        "/v1/chiem-tinh/hop-doi",
+        json={
+            "nguoi_a": {"ngay_sinh": "1970-06-15", "gio_sinh": "08:00", "noi_sinh": "tp-ho-chi-minh", "vung_vn": "south"},
+            "nguoi_b": {"ngay_sinh": "1972-04-20", "gio_sinh": "14:30", "noi_sinh": "ha-noi", "vung_vn": "north"},
+            "dong_y_tu_nguyen": True,
+            "ngay_xem": "2026-11-29",
+        },
+        headers=h_en,
+    )
+    assert r_70.status_code == 200 and not _VIET.search(r_70.text)
+
+
+def test_kb_chiem_tinh_va_su_vu_sach_cum_cam_chung():
+    import json
+    from pathlib import Path
+    from app.luangiai import doi_song_khuon
+
+    cam = sorted(doi_song_khuon.cum_cam_chung())
+    kb_dir = Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
+    ds_tep = [
+        "su_vu_chien_thuat_kb.json",
+        "chiem_tinh_hanh_tinh_cung_kb.json",
+        "chiem_tinh_nha_kb.json",
+        "chiem_tinh_goc_chieu_kb.json",
+        "chiem_tinh_van_han_kb.json",
+        "chiem_tinh_hop_doi_kb.json",
+        "astro_east_west_bridge_kb.json",
+    ]
+    vi_pham: list[tuple[str, str, str]] = []
+
+    def quet(tep: str, obj: object, path: str = "") -> None:
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if not k.startswith("_") and k not in ("source_id", "school_id", "trang_thai", "trich_nguyen_van", "sach_ghi"):
+                    quet(tep, v, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                quet(tep, v, f"{path}[{i}]")
+        elif isinstance(obj, str):
+            low = obj.lower()
+            for w in cam:
+                if re.search(rf"(?<!\w){re.escape(w.lower())}(?!\w)", low):
+                    vi_pham.append((tep, w, f"{path}: {obj[:70]}"))
+
+    for tep in ds_tep:
+        quet(tep, json.loads((kb_dir / tep).read_text(encoding="utf-8")))
+    assert not vi_pham, f"Từ cấm trong KB Chặng 3–5: {vi_pham}"

@@ -11,7 +11,7 @@
     "nhan_ky_mon": "Góc nhìn 1 · Kỳ Môn Thời Gia (chọn giờ & hướng hành sự)",
     "nhan_luc_hao": "Góc nhìn 2 · Lục Hào Nạp Giáp (soi hào đại diện & nhịp ứng kỳ)",
     "chua_co_gio_tot": "Trong ngày đang xem các khung giờ ban ngày đều vướng cách cục cần chậm lại; ưu tiên chuẩn bị hồ sơ kỹ hoặc dời sang ngày kế tiếp nếu không gấp.",
-    "ung_ky_ghi_chu": "Ứng kỳ là mốc ngày can chi gần nhất khi hào đại diện được tháo gỡ (xuất không, xung động hoặc gặp ngày sinh trợ) — dùng để canh nhịp nhắc tin, không phải lời hẹn chắc chắn.",
+    "ung_ky_ghi_chu": "Ứng kỳ là mốc ngày can chi gần nhất khi hào đại diện được tháo gỡ (xuất không, xung động hoặc gặp ngày sinh trợ) — dùng để canh nhịp nhắc tin, không phải lời hẹn ấn định tuyệt đối.",
     "ly_do_dung_than": "Việc này lấy {ten} làm hào chính ({chinh}){phu}.",
     "ly_do_phu": "; xem thêm {ten} ({lt})",
     "ly_do_ky": "; để ý {ten} ({lt})",

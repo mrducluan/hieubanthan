@@ -56,9 +56,39 @@ function toaDo(cx: number, cy: number, r: number, gocDeg: number): { x: number; 
   };
 }
 
-function khoangCachGoc(a: number, b: number): number {
-  const d = Math.abs(a - b) % 360;
-  return d > 180 ? 360 - d : d;
+function chuanGoc(deg: number): number {
+  return ((deg % 360) + 360) % 360;
+}
+
+/**
+ * Tách góc hiển thị theo lực đẩy vòng tròn (xử lý trọn vẹn cả ranh giới 359° ↔ 0° và chùm sao 4–6 hành tinh):
+ * mỗi hành tinh giữ một vạch dẫn tia mảnh trỏ đúng kinh độ thiên văn thật trên vành hoàng đạo.
+ */
+function tachGocChumSao(ds: { ma: string; kinh_do: number }[], minDeg: number): Map<string, number> {
+  if (ds.length === 0) return new Map();
+  const goc = ds.map((p) => ({ ma: p.ma, a: chuanGoc(p.kinh_do) }));
+  goc.sort((x, y) => x.a - y.a);
+  const n = goc.length;
+  for (let pass = 0; pass < 24; pass++) {
+    let doi = false;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const cur = goc[i]!;
+      const nxt = goc[j]!;
+      let diff = nxt.a - cur.a;
+      if (j === 0) diff += 360;
+      if (diff < minDeg) {
+        const day = (minDeg - diff) / 2 + 0.05;
+        cur.a = chuanGoc(cur.a - day);
+        nxt.a = chuanGoc(nxt.a + day);
+        doi = true;
+      }
+    }
+    if (!doi) break;
+  }
+  const out = new Map<string, number>();
+  for (const x of goc) out.set(x.ma, x.a);
+  return out;
 }
 
 export function BanDoSaoSvg({
@@ -102,54 +132,34 @@ export function BanDoSaoSvg({
   const rNhaTrong = coVongNgoai ? 92 : 98;
   const gocGoc = ascKinhDo ?? 0;
 
-  // Tách bán kính nhẹ khi nhiều hành tinh đứng sát nhau (< 7.5°) để ký hiệu không đè chữ
+  // Tách chùm sao bằng đẩy góc vòng tròn (không bao giờ đè nhau dù 5–6 hành tinh tụ cùng cung) + vạch dẫn đúng độ thật
   const viTriHanhTinh = useMemo(() => {
-    const sx = [...hanhTinh].sort((a, b) => a.kinh_do - b.kinh_do);
-    const mapTang = new Map<string, number>();
-    let tang = 0;
-    for (let i = 0; i < sx.length; i++) {
-      const cur = sx[i]!;
-      const prev = i > 0 ? sx[i - 1] : null;
-      if (prev && khoangCachGoc(cur.kinh_do, prev.kinh_do) < 7.5) {
-        tang = (tang + 1) % 3;
-      } else {
-        tang = 0;
-      }
-      mapTang.set(cur.ma, tang);
-    }
+    const gocHien = tachGocChumSao(hanhTinh, 10.5);
     return hanhTinh.map((p) => {
-      const t = mapTang.get(p.ma) ?? 0;
-      const r = rHanhTinhChinh - t * 17;
-      const goc = doiGocSvg(p.kinh_do, gocGoc);
-      return { ...p, gocSvg: goc, pos: toaDo(cx, cy, r, goc), posTam: toaDo(cx, cy, rNhaTrong, goc) };
+      const gocThat = doiGocSvg(p.kinh_do, gocGoc);
+      const gocHienSvg = doiGocSvg(gocHien.get(p.ma) ?? p.kinh_do, gocGoc);
+      return {
+        ...p,
+        gocSvg: gocThat,
+        pos: toaDo(cx, cy, rHanhTinhChinh, gocHienSvg),
+        posVanhThat: toaDo(cx, cy, rCungTrong, gocThat),
+        posTam: toaDo(cx, cy, rNhaTrong, gocThat),
+      };
     });
-  }, [hanhTinh, gocGoc, cx, cy, rHanhTinhChinh, rNhaTrong]);
+  }, [hanhTinh, gocGoc, cx, cy, rHanhTinhChinh, rCungTrong, rNhaTrong]);
 
   const viTriVongNgoai = useMemo(() => {
     if (!vongNgoai || vongNgoai.length === 0) return [];
-    const sx = [...vongNgoai].sort((a, b) => a.kinh_do - b.kinh_do);
-    const mapTang = new Map<string, number>();
-    let tang = 0;
-    for (let i = 0; i < sx.length; i++) {
-      const cur = sx[i]!;
-      const prev = i > 0 ? sx[i - 1] : null;
-      if (prev && khoangCachGoc(cur.kinh_do, prev.kinh_do) < 8) {
-        tang = (tang + 1) % 2;
-      } else {
-        tang = 0;
-      }
-      mapTang.set(cur.ma, tang);
-    }
+    const gocHien = tachGocChumSao(vongNgoai, 8.8);
     return vongNgoai.map((p) => {
-      const t = mapTang.get(p.ma) ?? 0;
-      const r = 232 - t * 14;
-      const goc = doiGocSvg(p.kinh_do, gocGoc);
+      const gocThat = doiGocSvg(p.kinh_do, gocGoc);
+      const gocHienSvg = doiGocSvg(gocHien.get(p.ma) ?? p.kinh_do, gocGoc);
       return {
         ...p,
-        gocSvg: goc,
-        pos: toaDo(cx, cy, r, goc),
-        posVanh: toaDo(cx, cy, rNgoai, goc),
-        posTam: toaDo(cx, cy, rNhaTrong, goc),
+        gocSvg: gocThat,
+        pos: toaDo(cx, cy, 227, gocHienSvg),
+        posVanh: toaDo(cx, cy, rNgoai, gocThat),
+        posTam: toaDo(cx, cy, rNhaTrong, gocThat),
       };
     });
   }, [vongNgoai, gocGoc, cx, cy, rNgoai, rNhaTrong]);
@@ -342,13 +352,25 @@ export function BanDoSaoSvg({
         {/* Các thiên thể Vòng trong (Natal / Người A / Composite) */}
         {viTriHanhTinh.map((p) => {
           const isSel = laDiemChon(p.ma);
+          const moTa = `${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`;
           return (
             <g
               key={p.ma}
+              role="button"
+              tabIndex={0}
+              aria-label={moTa}
               onClick={() => onChonHanhTinh?.(p.ma)}
-              className="cursor-pointer"
+              onKeyDown={(ev) => {
+                if (ev.key === "Enter" || ev.key === " ") {
+                  ev.preventDefault();
+                  onChonHanhTinh?.(p.ma);
+                }
+              }}
+              className="cursor-pointer focus:outline-none"
             >
-              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.2)" strokeWidth={0.8} pointerEvents="none" />
+              <title>{moTa}</title>
+              <line x1={p.posVanhThat.x} y1={p.posVanhThat.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.38)" strokeWidth={0.9} pointerEvents="none" />
+              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.16)" strokeWidth={0.7} pointerEvents="none" />
               <circle
                 data-testid={`svg-ht-${p.ma}`}
                 cx={p.pos.x}
@@ -359,7 +381,6 @@ export function BanDoSaoSvg({
                 strokeWidth={isSel ? 1.8 : 1}
               />
               <text x={p.pos.x} y={p.pos.y} textAnchor="middle" dominantBaseline="central" fill="#F8FAFC" fontSize="12" pointerEvents="none">
-                <title>{`${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`}</title>
                 {p.ky_hieu}
               </text>
             </g>
@@ -371,19 +392,30 @@ export function BanDoSaoSvg({
           viTriVongNgoai.map((p) => {
             const isSel = dangChon === p.ma;
             const nhan = nhanVongNgoai ?? (laAnh ? "Outer Ring" : "Vòng ngoài");
+            const moTa = `[${nhan}] ${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`;
             return (
               <g
                 key={`outer-${p.ma}`}
+                role="button"
+                tabIndex={0}
+                aria-label={moTa}
                 onClick={() => onChonHanhTinh?.(p.ma)}
-                className="cursor-pointer"
+                onKeyDown={(ev) => {
+                  if (ev.key === "Enter" || ev.key === " ") {
+                    ev.preventDefault();
+                    onChonHanhTinh?.(p.ma);
+                  }
+                }}
+                className="cursor-pointer focus:outline-none"
               >
+                <title>{moTa}</title>
                 <line
                   x1={p.posVanh.x}
                   y1={p.posVanh.y}
                   x2={p.pos.x}
                   y2={p.pos.y}
-                  stroke="rgba(125, 211, 252, 0.35)"
-                  strokeWidth={0.85}
+                  stroke="rgba(125, 211, 252, 0.42)"
+                  strokeWidth={0.9}
                   pointerEvents="none"
                 />
                 <circle
@@ -404,7 +436,6 @@ export function BanDoSaoSvg({
                   fontSize="11"
                   pointerEvents="none"
                 >
-                  <title>{`[${nhan}] ${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`}</title>
                   {p.ky_hieu}
                 </text>
               </g>

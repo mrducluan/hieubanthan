@@ -51,16 +51,23 @@ def test_tai_du_lieu_supabase_khong_doc_pii_va_phan_loai_5_nhom(tmp_path: Path):
             return httpx.Response(200, json=[
                 {"loai": "doi_song", "mau": "ds.phongthuy.bep_cua", "so_phieu": 20, "da_lam": 12, "tot_hon": 5, "nhu_cu": 13},
             ])
-        if p.endswith("/nhat_ky_hoi"):
-            # Đảm bảo query select KHÔNG BAO GIỜ yêu cầu cột cau_hoi, user_id hay khoa
+        if p.endswith("/thanso_hoi_nhat_ky"):
             sel = request.url.params.get("select", "")
-            assert "cau_hoi" not in sel
-            assert "user_id" not in sel
-            assert "khoa" not in sel
+            for cot_cam in ("cau_hoi", "cau_tra_loi", "user_id", "khoa"):
+                assert cot_cam not in sel
             return httpx.Response(200, json=[
-                {"mo_dun": "chiem_tinh", "chu_de": "composite_doi_tac", "y_dinh": "hop_doi", "do_phu": "khong_phu", "huu_ich": False}
+                {"linh_vuc": "su_nghiep", "y_dinh": "doi_nghe", "do_phu": "khong_phu", "can_them": ["nghe_2027"], "huu_ich": False}
+                for _ in range(5)
+            ])
+        if p.endswith("/huyenhoc_hoi_nhat_ky"):
+            sel = request.url.params.get("select", "")
+            for cot_cam in ("cau_hoi", "cau_tra_loi", "user_id", "khoa"):
+                assert cot_cam not in sel
+            return httpx.Response(200, json=[
+                {"mo_dun": "tuvi", "loai": "hop_doi_gia_dao", "do_phu": "khong_phu", "can_them": [], "huu_ich": False}
                 for _ in range(6)
             ])
+        assert not p.endswith("/nhat_ky_hoi"), "Không được gọi bảng nhat_ky_hoi không tồn tại trong schema Supabase"
         return httpx.Response(404, json={})
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
@@ -68,7 +75,7 @@ def test_tai_du_lieu_supabase_khong_doc_pii_va_phan_loai_5_nhom(tmp_path: Path):
     kq = mod.tong_hop_ung_vien(du_lieu)
     md = mod.xuat_markdown(kq)
 
-    assert len(yeu_cau_ghi_nhan) == 3
+    assert len(yeu_cau_ghi_nhan) == 4
     assert len(kq["can_viet_lai"]) == 1
     assert kq["can_viet_lai"][0]["tep_kb_goi_y"] == "battu_doi_song_kb.json"
     assert kq["can_viet_lai"][0]["duong_quan_tri"] == "/quan-tri/tri-thuc/battu_doi_song_kb"
@@ -76,10 +83,10 @@ def test_tai_du_lieu_supabase_khong_doc_pii_va_phan_loai_5_nhom(tmp_path: Path):
     assert kq["can_doi_hanh_dong_30_ngay"][0]["tep_kb_goi_y"] == "phongthuy_doi_song.json"
     assert len(kq["lech_song_ngu"]) == 1
     assert kq["lech_song_ngu"][0]["tep_en_can_ra"] == "en/tuvi_doi_song_kb.json"
-    assert len(kq["cum_to_mo_moi"]) == 1
-    assert kq["cum_to_mo_moi"][0]["tep_kb_goi_y"] == "chiem_tinh_hanh_tinh_cung_kb.json"
+    assert len(kq["cum_to_mo_moi"]) == 2
+    assert {c["mo_dun"] for c in kq["cum_to_mo_moi"]} == {"thanso", "tuvi"}
     assert len(kq["thuc_chung_cao"]) == 0  # tổng 40/58 = 69.0% (< 75%)
-    assert kq["tong_can_xu_ly"] == 4
+    assert kq["tong_can_xu_ly"] == 5
     assert "## 1. Ưu tiên biên tập lại trong tuần" in md
     assert "## 3. Độ vênh bản phủ Song ngữ VI ↔ EN" in md
     assert "## 4. Cụm chủ đề người dùng hỏi nhiều nhưng KB chưa phủ sâu" in md

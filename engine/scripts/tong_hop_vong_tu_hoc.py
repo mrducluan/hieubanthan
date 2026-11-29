@@ -8,7 +8,7 @@ Hỗ trợ 2 chế độ đầu vào hoàn toàn tất định & KHÔNG CHỨA P
   2. `--tu-supabase`: đọc trực tiếp qua PostgREST / RPC bằng `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`:
      - RPC `ty_le_kiem_chung_ngon_ngu(p_toi_thieu=15)` (`0017` + `0034`: chỉ mã hộp, ngôn ngữ, số đúng/chưa đúng).
      - RPC `ty_le_kiem_chung_sau(p_toi_thieu=15)` (`0022`: chỉ mã hộp, số phiếu sau 30 ngày, tốt hơn / như cũ).
-     - Bảng `nhat_ky_hoi` chỉ chọn các cột mã phân loại (`mo_dun,chu_de,y_dinh,do_phu,huu_ich` — TUYỆT ĐỐI KHÔNG đọc cột `cau_hoi`).
+     - Hai bảng nhật ký thật `thanso_hoi_nhat_ky` (`0004`) và `huyenhoc_hoi_nhat_ky` (`0005`), chỉ chọn cột mã phân loại (`linh_vuc,y_dinh,mo_dun,loai,do_phu,can_them,huu_ich` — TUYỆT ĐỐI KHÔNG đọc `cau_hoi_da_loc` hay `cau_tra_loi`).
 """
 from __future__ import annotations
 
@@ -36,8 +36,11 @@ ANH_XA_MO_DUN_KB: dict[str, str] = {
     "chiem_tinh": "chiem_tinh_hanh_tinh_cung_kb.json",
 }
 
-# Cột được phép đọc từ nhat_ky_hoi: chỉ mã phân loại tất định, cấm tuyệt đối cột văn bản tự do `cau_hoi` hay định danh.
-COT_NHAT_KY_AN_TOAN = "mo_dun,chu_de,y_dinh,do_phu,huu_ich"
+# Cột được phép đọc từ 2 bảng nhật ký thật (`0004_thanso_hoi_nhat_ky.sql` & `0005_huyenhoc_hoi_nhat_ky.sql`):
+# CHỈ đọc mã phân loại tất định — cấm tuyệt đối cột văn bản tự do `cau_hoi_da_loc`, `cau_tra_loi` hay định danh.
+COT_NHAT_KY_THANSO_AN_TOAN = "linh_vuc,y_dinh,do_phu,can_them,huu_ich"
+COT_NHAT_KY_HUYENHOC_AN_TOAN = "mo_dun,loai,do_phu,can_them,huu_ich"
+_COT_CAM_PII = ("cau_hoi", "cau_hoi_da_loc", "cau_tra_loi", "user_id", "khoa")
 
 
 def suy_mo_dun_tu_ma(mau: str, loai: str = "") -> str:
@@ -170,40 +173,56 @@ def tai_du_lieu_supabase(
                     "so_nang_hon": con_lai,
                 })
 
-        # 3. Bảng nhat_ky_hoi: CHỈ đọc cột phân loại mã tất định (TUYỆT ĐỐI không đọc cột `cau_hoi`)
-        r_nk = http.get(
-            f"{goc}/rest/v1/nhat_ky_hoi",
-            headers=headers,
-            params={
-                "select": COT_NHAT_KY_AN_TOAN,
-                "order": "id.desc",
-                "limit": str(gioi_han_nhat_ky),
-            },
-        )
+        # 3. Hai bảng nhật ký thật (`0004_thanso_hoi_nhat_ky`, `0005_huyenhoc_hoi_nhat_ky`):
+        # CHỈ đọc các cột mã phân loại tất định — TUYỆT ĐỐI không đọc `cau_hoi_da_loc` hay `cau_tra_loi`.
         cum_cau_hoi_chua_phu: list[dict[str, Any]] = []
-        if r_nk.status_code == 200 and isinstance(r_nk.json(), list):
-            dem_cum: dict[tuple[str, str], list[float]] = defaultdict(list)
+        dem_cum: dict[tuple[str, str], list[float]] = defaultdict(list)
+        moi_bang = max(1, gioi_han_nhat_ky // 2)
+
+        def _tinh_diem_phu(do_phu: str, huu_ich: Any) -> float:
+            if do_phu in ("khong_phu", "thieu", "ngoai_pham_vi") or huu_ich is False:
+                return 0.25 if do_phu in ("khong_phu", "thieu") else 0.40
+            if do_phu in ("mot_phan", "chung"):
+                return 0.50
+            return 0.85
+
+        for bang, cot_chon in (
+            ("thanso_hoi_nhat_ky", COT_NHAT_KY_THANSO_AN_TOAN),
+            ("huyenhoc_hoi_nhat_ky", COT_NHAT_KY_HUYENHOC_AN_TOAN),
+        ):
+            r_nk = http.get(
+                f"{goc}/rest/v1/{bang}",
+                headers=headers,
+                params={
+                    "select": cot_chon,
+                    "order": "id.desc",
+                    "limit": str(moi_bang),
+                },
+            )
+            if r_nk.status_code != 200 or not isinstance(r_nk.json(), list):
+                continue
             for row in r_nk.json():
-                assert "cau_hoi" not in row, "Cấm đọc cột văn bản tự do cau_hoi"
-                mo_dun = str(row.get("mo_dun") or "chung").strip().lower()
-                chu_de = str(row.get("chu_de") or row.get("y_dinh") or "chua_phan_loai").strip().lower()
-                do_phu = str(row.get("do_phu") or "").strip().lower()
-                huu_ich = row.get("huu_ich")
-                # Quy đổi mức độ phủ tất định sang điểm khớp [0..1]
-                if do_phu in ("khong_phu", "thieu", "ngoai_pham_vi") or huu_ich is False:
-                    diem = 0.25 if do_phu in ("khong_phu", "thieu") else 0.40
-                elif do_phu in ("mot_phan", "chung"):
-                    diem = 0.50
+                for cot_cam in _COT_CAM_PII:
+                    assert cot_cam not in row, f"Cấm đọc cột văn bản tự do/định danh {cot_cam}"
+                if bang == "thanso_hoi_nhat_ky":
+                    mo_dun = "thanso"
+                    lv = str(row.get("linh_vuc") or "chung").strip().lower()
+                    yd = str(row.get("y_dinh") or "chua_phan_loai").strip().lower()
+                    chu_de = f"{lv}/{yd}"
                 else:
-                    diem = 0.85
+                    mo_dun = str(row.get("mo_dun") or "chung").strip().lower()
+                    chu_de = str(row.get("loai") or "chua_phan_loai").strip().lower()
+                do_phu = str(row.get("do_phu") or "").strip().lower()
+                diem = _tinh_diem_phu(do_phu, row.get("huu_ich"))
                 dem_cum[(mo_dun, chu_de)].append(diem)
-            for (mo_dun, chu_de), ds_diem in sorted(dem_cum.items()):
-                cum_cau_hoi_chua_phu.append({
-                    "mo_dun": mo_dun,
-                    "chu_de": chu_de,
-                    "so_luot": len(ds_diem),
-                    "diem_khop_tb": sum(ds_diem) / len(ds_diem),
-                })
+
+        for (mo_dun, chu_de), ds_diem in sorted(dem_cum.items()):
+            cum_cau_hoi_chua_phu.append({
+                "mo_dun": mo_dun,
+                "chu_de": chu_de,
+                "so_luot": len(ds_diem),
+                "diem_khop_tb": sum(ds_diem) / len(ds_diem),
+            })
 
         return {
             "kiem_chung_phieu": kiem_chung_phieu,

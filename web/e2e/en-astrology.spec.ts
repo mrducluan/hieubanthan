@@ -58,6 +58,45 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     expect(await chuVietTrongMain(page)).toEqual([]);
   });
 
+  test("/en/astrology có trong sitemap-en.xml (hreflang 2 chiều), 0 cuộn ngang ở 390px & chùm sao không chồng lấp", async ({ page, request }) => {
+    const sm = await (await request.get("/sitemap-en.xml")).text();
+    expect(sm).toMatch(/<loc>[^<]*\/en\/astrology<\/loc>/);
+    expect(sm).toMatch(/hreflang="vi" href="[^"]*\/chiem-tinh"/i);
+
+    const htmlVi = await (await request.get("/chiem-tinh")).text();
+    expect(htmlVi).toMatch(/hrefLang="en" href="[^"]*\/en\/astrology"/i);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en/astrology");
+    // Chùm sao lớn Ma Kết / Bảo Bình (1990-01-15: 6 thiên thể tụ sát nhau) — kiểm chống chồng lấp + 0 cuộn ngang
+    await page.getByTestId("ct-ngay-sinh").fill("1990-01-15");
+    await page.getByTestId("ct-gio-sinh").fill("12:00");
+    await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+    await page.getByTestId("ct-nut-lap").click();
+
+    await expect(page.getByTestId("ban-do-sao-svg")).toBeVisible({ timeout: 15_000 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+
+    // Kiểm tra các vòng tròn hành tinh không đè tâm lên nhau (khoảng cách ≥ 18px) & có role="button" + tabIndex=0
+    const khoangCachMin = await page.evaluate(() => {
+      const circles = Array.from(document.querySelectorAll('[data-testid^="svg-ht-"]')).filter(
+        (el) => !el.getAttribute("data-testid")?.startsWith("svg-ht-ngoai-"),
+      );
+      const pts = circles.map((c) => ({ x: Number(c.getAttribute("cx")), y: Number(c.getAttribute("cy")) }));
+      let min = Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i]!.x - pts[j]!.x, pts[i]!.y - pts[j]!.y);
+          if (d < min) min = d;
+        }
+      }
+      return { count: pts.length, min };
+    });
+    expect(khoangCachMin.count).toBeGreaterThanOrEqual(10);
+    expect(khoangCachMin.min).toBeGreaterThanOrEqual(18);
+  });
+
   test("/co-van hiển thị Sơ đồ Tam Tài trực giao & /ky-mon chuyển đổi La bàn 8 hướng mượt mà", async ({ page }) => {
     await page.goto("/co-van");
     await page.getByTestId("co-van-o-cau-hoi").fill("Tôi dự định đổi việc sang vai trò quản lý dự án vào quý tới");

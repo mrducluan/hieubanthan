@@ -256,6 +256,11 @@ export function KhungChiemTinh() {
       }
       const duLieu = body as KetQuaBanDo;
       setKq(duLieu);
+      // Xoá kết quả Hợp đôi cũ nếu người dùng vừa đổi hồ sơ gốc A (tránh lệch dữ liệu giữa Tab 1 và Tab 3)
+      if (!ngayXemTuyChon) {
+        setKqSyn(null);
+        setVaoSyn(null);
+      }
       setVaoBanDo({
         nguoi: { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: ma, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) },
         gioiTinh,
@@ -296,8 +301,8 @@ export function KhungChiemTinh() {
           ...(en ? { "x-ngon-ngu": "en" } : {}),
         },
         body: JSON.stringify({
-          nguoi_a: { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: maA },
-          nguoi_b: { ngay_sinh: nsDoiTac, gio_sinh: gioDoiTac || null, noi_sinh: maB },
+          nguoi_a: { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: maA, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) },
+          nguoi_b: { ngay_sinh: nsDoiTac, gio_sinh: gioDoiTac || null, noi_sinh: maB, ...(noiDoiTac.vung ? { vung_vn: noiDoiTac.vung } : {}) },
           dong_y_tu_nguyen: true,
         }),
       });
@@ -308,8 +313,8 @@ export function KhungChiemTinh() {
       }
       setKqSyn(body as KetQuaSynastry);
       setVaoSyn({
-        a: { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: maA },
-        b: { ngay_sinh: nsDoiTac, gio_sinh: gioDoiTac || null, noi_sinh: maB },
+        a: { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: maA, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) },
+        b: { ngay_sinh: nsDoiTac, gio_sinh: gioDoiTac || null, noi_sinh: maB, ...(noiDoiTac.vung ? { vung_vn: noiDoiTac.vung } : {}) },
       });
     } catch {
       setLoiSyn(en ? "Temporary connection issue." : "Mất kết nối tạm thời.");
