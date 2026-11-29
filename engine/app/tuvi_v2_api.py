@@ -270,3 +270,27 @@ def api_ban_do_tuvi(inp: BanDoTVInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
+
+
+# ------------------------------------------------------------------ Trung Châu: Đối tinh tầm ngẫu & VCD bất đối xứng
+class DoiTinhTVInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    la_so: TuanTrietInput
+    cung: str = Field(default="Mệnh", max_length=24)
+
+
+@router.post("/doi-tinh-tam-ngau")
+def api_doi_tinh_tam_ngau(inp: DoiTinhTVInput) -> dict:
+    from app.calc import tuvi_doi_tinh  # noqa: PLC0415
+
+    if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
+        from app.luangiai import tuvi_ban_do  # noqa: PLC0415
+        raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
+    dv = _DauVao(inp.la_so)
+    try:
+        la = _la(_sinh(dv, inp.la_so.gender))
+        kq = tuvi_doi_tinh.phan_tich_doi_tinh_va_vcd(la, inp.cung)
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
