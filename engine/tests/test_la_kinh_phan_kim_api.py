@@ -74,12 +74,35 @@ def test_hai_vi_du_goc_1823_noi_ngoai_luong_ban_va_wrap_around():
     assert r_wrap["toa_dia_ban"]["phan_kim"]["ky_hieu_han"] == "戊子"
     assert r_wrap["vung_nguong"] == "chinh_son_1_5"
 
-    # Đại Không Vong giữa Càn (307.5..322.5) và Tân (292.5..307.5)? Tân-Tuất là Can-Chi (Tiểu KV);
-    # Nhâm (337.5..352.5) và Hợi là Can-Chi; Càn (315) và Hợi (330) là Duy-Chi;
-    # Giữa Cấn (45: 37.5..52.5) và Dần (60) là Duy-Chi; giữa Quý (15) và Sửu (30) là Can-Chi;
-    # Kiểm biên 7.4° (toạ 7.4° sát biên Tý-Quý = 7.5°) -> Tiểu Không Vong
+    # Đại Không Vong quái giới (ranh Khảm–Cấn tại toạ 22.5° -> hướng Khôn–Đinh 202.4°)
+    r_dkv = lk.tra_phan_kim_do(202.4)
+    assert r_dkv["vung_nguong"] == "dai_khong_vong"
+
+    # Chính trung Tứ Duy (toạ Càn 315.0° -> hướng Tốn 135.2°): Huyền Không giữ chính sơn Hạ Quái, có phụ chú Tầng 35 (72 Long)
+    r_can_tam = lk.tra_phan_kim_do(135.2)
+    assert r_can_tam["toa_dia_ban"]["son"] == "Càn"
+    assert r_can_tam["vung_nguong"] == "chinh_son_1_5"
+    assert "72 Long" in r_can_tam["so_sanh_nguong"]["giai_thich"]
+
+    # Tiểu Không Vong nội quái (biên 7.4° sát ranh Tý–Quý = 7.5° trong quái Khảm)
     r_kv = lk.tra_phan_kim_do(187.4)
     assert r_kv["vung_nguong"] == "tieu_khong_vong"
+
+    # Kiểm biên wrap-around chính xác 0°/360°, ranh 1.5°/3.0°/4.5° và +7.5° Thiên bàn
+    assert lk.tra_phan_kim_do(180.0)["do_toa"] == 0.0
+    assert lk.tra_phan_kim_do(540.0)["do_toa"] == 0.0
+    assert lk.tra_phan_kim_do(172.5)["toa_dia_ban"]["son"] == "Tý"   # do_toa = 352.5° (mép đầu sơn Tý)
+    assert lk.tra_phan_kim_do(187.5)["toa_dia_ban"]["son"] == "Quý"  # do_toa = 7.5° (mép đầu sơn Quý)
+    assert lk.tra_phan_kim_do(180.0)["toa_thien_ban"]["son"] == "Tý" # do_toa = 0.0° (mép đầu Thiên bàn Tý)
+    assert lk.tra_phan_kim_do(181.5)["toa_dia_ban"]["phan_kim"]["o_thu"] == 4  # +1.5° bước sang Canh Tý (ô 4)
+    assert lk.tra_phan_kim_do(184.5)["toa_dia_ban"]["phan_kim"]["o_thu"] == 5  # +4.5° bước sang Nhâm Tý (ô 5)
+
+    # Đối chiếu trực tiếp với nguyên văn chữ Hán trong fixtures/nguon/la_kinh_thau_giai.json
+    from pathlib import Path
+    nguon = json.loads((Path(__file__).resolve().parents[1] / "fixtures" / "nguon" / "la_kinh_thau_giai.json").read_text("utf-8"))
+    van_gop = "".join(m["van"] for m in nguon["sach"]["LA_KINH_THAU_GIAI_1823"]["noi_dung"])
+    for cum_goc in ("丙丁為旺", "庚辛為相", "甲乙為孤", "壬癸為虛", "戊己為煞曜", "四維八干正中一度為大空亡", "縫中一度為小空亡"):
+        assert cum_goc in van_gop, cum_goc
 
 
 def test_api_la_kinh_phan_kim_song_ngu_va_sach_bm1():

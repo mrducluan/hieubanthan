@@ -138,14 +138,24 @@ def _tra_ban(do: float, lech_ban: float, viet: bool) -> dict:
     }
 
 
-def _loai_khong_vong(son_idx: int, lech_tam: float) -> str | None:
-    """Kiểm tra sát ranh hai sơn (±0,5° quanh ±7,5°): Đại Không Vong hay Tiểu Không Vong."""
+# 8 vạch giao giới Hậu Thiên Bát Quái (22.5° + k*45°): ranh giữa hai quái khác nhau trên vòng 24 sơn
+_RANH_BAT_QUAI_DO = (22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5)
+
+
+def _loai_khong_vong(d_toa: float, lech_tam: float) -> str | None:
+    """Kiểm tra sát ranh giới hai sơn (±0,5° quanh ±7,5°, trùng vạch phùng 72 Long «縫中一度»):
+    - Nếu trùng 1 trong 8 ranh giới Hậu Thiên Bát Quái (22,5° + k×45°): `dai_khong_vong` (Quái giới Không Vong).
+    - Nếu trùng 16 ranh sơn còn lại trong nội bộ một quái: `tieu_khong_vong` («縫中一度為小空亡»).
+    Lưu ý học thuật: câu «四維八干正中一度為大空亡» ở Tầng 35 chỉ 12 ô chính không của tầng Xuyên Sơn 72 Long
+    tại tâm sơn Tứ Duy / Bát Can (trùng ô Mậu/Kỷ Quy Giáp Sát ở tâm sơn), được thuyết minh riêng trong `chinh_son_1_5`
+    để không gây nhầm lẫn với Hạ Quái chính hướng của Huyền Không Phi Tinh.
+    """
     if 7.5 - abs(lech_tam) > 0.5:
         return None
-    tet_ke = (son_idx + 1) % 24 if lech_tam >= 0 else (son_idx - 1) % 24
-    s_nay, s_ke = hk.SON_24[son_idx], hk.SON_24[tet_ke]
-    if s_nay in _TU_DUY_BAT_CAN and s_ke in _TU_DUY_BAT_CAN:
-        return "dai_khong_vong"
+    for goc_quai in _RANH_BAT_QUAI_DO:
+        chenh = abs(((d_toa - goc_quai + 180.0) % 360.0) - 180.0)
+        if chenh <= 0.55:
+            return "dai_khong_vong"
     return "tieu_khong_vong"
 
 
@@ -240,35 +250,54 @@ def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0) -> dict:
     toa_db = _tra_ban(d_toa, 0.0, viet)
     toa_tb = _tra_ban(d_toa, 7.5, viet)
 
-    rel_toa = (d_toa + 7.5) % 360.0
-    son_toa_idx = int(rel_toa // 15.0) % 24
     lech_abs = round(abs(toa_db["lech_tam_do"]), 2)
-    kv = _loai_khong_vong(son_toa_idx, toa_db["lech_tam_do"])
+    kv = _loai_khong_vong(d_toa, toa_db["lech_tam_do"])
     luong_ban_cat = bool(toa_db["phan_kim"]["cat"] and toa_tb["phan_kim"]["cat"])
+    la_tam_can_duy = toa_db["son"] in _TU_DUY_BAT_CAN and lech_abs <= 0.5
 
-    if kv is not None:
+    if kv == "dai_khong_vong":
         vung = kv
         tom_tat = (
-            f"Sát ranh giới hai sơn (±0,5° — {'Đại Không Vong giữa Tứ Duy/Bát Can' if kv == 'dai_khong_vong' else 'Tiểu Không Vong'}): "
-            "cổ pháp khuyên tuyệt đối đo lại nhiều lần trước khi lập bàn."
+            "Sát vạch giao giới giữa hai quái Bát Quái (±0,5° — Quái giới Không Vong theo quy ước 24 sơn thông dụng; "
+            "ghi chú biên tập: nguyên văn Tầng 35 gán «Đại Không Vong» cho 1° chính trung Tứ Duy/Bát Can của tầng 72 Long): "
+            "cần đo kiểm chứng lại nhiều lần."
             if viet else
-            f"Within ±0.5° of mountain boundary ({'Major Void between Stems/Trigrams' if kv == 'dai_khong_vong' else 'Minor Void'}): "
+            "Within ±0.5° of an Eight-Trigram boundary (Major Void seam by common 24-mountain convention; "
+            "editorial note: verbatim Layer 35 assigns Major Void to the central 1° of Stems/Corners on the 72-Dragon ring): "
+            "re-measure carefully."
+        )
+    elif kv == "tieu_khong_vong":
+        vung = kv
+        tom_tat = (
+            "Sát ranh giới hai sơn trong cùng một quái (±0,5° — vạch giao giới sơn trùng điểm phùng 72 Long; "
+            "ghi chú biên tập: nguyên văn Tầng 35 «thất thập nhị long phùng trung nhất độ» tính trên lưới 5° của 72 Long): "
+            "cổ pháp khuyên đo lại nhiều lần trước khi lập bàn."
+            if viet else
+            "Within ±0.5° of an intra-trigram mountain seam (coinciding with a 72-Dragon seam; "
+            "editorial note: verbatim Layer 35 '1° seam void' applies across the 5° 72-Dragon grid): "
             "re-measure carefully before casting a chart."
         )
     elif lech_abs < 1.5:
         vung = "chinh_son_1_5"
+        phu_chu_72 = (
+            " (Lưu ý Tầng 35: ở hệ Xuyên Sơn 72 Long, 1° chính trung sơn Tứ Duy/Bát Can còn gọi là Chính trung Không Vong vì không nạp Lục Giáp)."
+            if (viet and la_tam_can_duy) else
+            " (Layer 35 note: in the 72-Dragon ring, the central 1° of a Stem/Corner mountain is an un-stemmed void slot)."
+            if (not viet and la_tam_can_duy) else
+            ""
+        )
         tom_tat = (
             f"Lệch tâm sơn {lech_abs}° (< 1,5° = trong 1 phần tâm sơn): cả Huyền Không (ngưỡng 3°) lẫn hệ 4,5° đều lập Hạ Quái chính hướng; "
-            f"riêng 120 Phân Kim tránh đặt đúng vạch tâm ({toa_db['phan_kim']['ky_hieu_han']} — Quy Giáp Sát) mà nhích nhẹ sang cung Vượng/Tướng."
+            f"riêng 120 Phân Kim tránh đặt đúng ô tâm ({toa_db['phan_kim']['ky_hieu_han']} — Quy Giáp Sát) mà nhích nhẹ sang ô Vượng/Tướng.{phu_chu_72}"
             if viet else
             f"Offset {lech_abs}° from mountain center (< 1.5°): both 3.0° and 4.5° conventions cast a pure normal chart (Xia Gua); "
-            f"in 120 Fen-Jin, the exact ±1.5° center ({toa_db['phan_kim']['ky_hieu_han']}) is Tortoise-Shell Sha."
+            f"in 120 Fen-Jin, the ±1.5° center slot ({toa_db['phan_kim']['ky_hieu_han']}) is Tortoise-Shell Sha.{phu_chu_72}"
         )
     elif lech_abs <= 3.0:
         vung = "nhi_bat_1_5_3_0"
         tom_tat = (
             f"Lệch tâm sơn {lech_abs}° (1,5°–3,0°, vùng Nhị Bát 2 phần): vẫn thuộc Hạ Quái chính hướng ở cả hai ngưỡng (≤ 3,0°), "
-            f"đồng thời đắc cung Phân Kim Địa Bàn {toa_db['phan_kim']['can_chi']} ({toa_db['phan_kim']['ky_hieu_han']} · {toa_db['phan_kim']['nhan']})."
+            f"đồng thời rơi vào ô Phân Kim Địa Bàn {toa_db['phan_kim']['can_chi']} ({toa_db['phan_kim']['ky_hieu_han']} · {toa_db['phan_kim']['nhan']})."
             if viet else
             f"Offset {lech_abs}° (1.5°–3.0°, 2/8 inner zone): remains a pure normal chart under both 3.0° and 4.5° thresholds, "
             f"landing on Earth-Plate Fen-Jin {toa_db['phan_kim']['can_chi']} ({toa_db['phan_kim']['ky_hieu_han']} · {toa_db['phan_kim']['nhan']})."
@@ -276,13 +305,13 @@ def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0) -> dict:
     elif lech_abs < 4.5:
         vung = "giao_hoi_3_0_4_5"
         tom_tat = (
-            f"Lệch tâm sơn {lech_abs}° (nằm đúng hành lang 3,0°–4,5° giữa Nhị Bát 2 phần và Tam Thất 3 phần): "
+            f"Lệch tâm sơn {lech_abs}° (quy đổi toán học biên tập: dải 3,0°–4,5° giữa Nhị Bát 2 phần và Tam Thất 3 phần): "
             f"Huyền Không Thẩm thị (> 3,0°) đã chuyển sang lập THẾ QUÁI, trong khi các hệ lấy mốc > 4,5° vẫn giữ Hạ Quái. "
-            f"Trong La Kinh 1823, đây chính là dải 1,5° giao thoa đắc Vượng/Tướng trên cả Địa Bàn ({toa_db['phan_kim']['ky_hieu_han']}) lẫn Thiên Bàn ({toa_tb['phan_kim']['ky_hieu_han']})."
+            f"Theo phép «nội ngoại lưỡng bàn kiêm tham» (Tầng 20), dải 1,5° này đồng thời trúng ô Vượng/Tướng trên Địa Bàn ({toa_db['phan_kim']['ky_hieu_han']}) và Thiên Bàn ({toa_tb['phan_kim']['ky_hieu_han']})."
             if viet else
-            f"Offset {lech_abs}° (inside the 3.0°–4.5° corridor between 2/8 and 3/7): "
+            f"Offset {lech_abs}° (editorial degree mapping: 3.0°–4.5° band between 2/8 and 3/7): "
             f"Shen-school Xuan Kong (> 3.0°) switches to Replacement Star (Ti Gua), whereas > 4.5° systems keep normal Xia Gua. "
-            f"In the 1823 Luo Jing, this 1.5° band simultaneously hits auspicious Fen-Jin on both Earth Plate ({toa_db['phan_kim']['ky_hieu_han']}) and Heaven Plate ({toa_tb['phan_kim']['ky_hieu_han']})."
+            f"Per Layer 20 dual-plate matching, this 1.5° band aligns Wang/Xiang (Prosperous/Prime) Fen-Jin on both Earth Plate ({toa_db['phan_kim']['ky_hieu_han']}) and Heaven Plate ({toa_tb['phan_kim']['ky_hieu_han']})."
         )
     else:
         vung = "ngoai_4_5_co_hu"
