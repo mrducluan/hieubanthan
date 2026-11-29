@@ -144,6 +144,9 @@
 | Phong thuỷ | `phongthuy_hoi_gi_kb.json` |  | Ban biên tập soạn |  |
 | Phong thuỷ | `phongthuy_huyen_khong.json` |  | Tóm ý cổ thư, chưa khớp từng câu |  |
 | Phong thuỷ | `phongthuy_huyen_khong.json` | to_hop_81 | Có nguyên văn đối chiếu | Chặng 1 (đã soát nghĩa từng câu): 61/81 tổ hợp sao có câu nguyên văn Huyền Không Bí Chỉ / Tử Bạch Quyết / Phi Tinh Phú qua bộ kiểm SX-C3 (20 cặp còn lại giữ lời biên tập trung thực); Thành Môn Quyết + Hạ Quái/Thế Quái đối chiếu đồ bàn Thẩm Thị (huyen_khong_tham_thi.json) |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | the_quai | Nháp AI chờ chủ dự án duyệt | Khẩu quyết 挨星口訣 24 sơn trích từ ảnh bản in 1933 (tham_thi_huyen_khong_1933.json, chỉ chính văn Thẩm Trúc Nhưng 1849–1906); đọc bằng VLM, can_doi_chieu=true chờ chủ dự án soát thủ công |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | thanh_mon | Nháp AI chờ chủ dự án duyệt | Trích 論城門 bản in 1933 (tham_thi_huyen_khong_1933.json); đọc bằng VLM, can_doi_chieu=true chờ soát thủ công |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | nguyen_tac_tham_thi_1933 | Nháp AI chờ chủ dự án duyệt | 5 nguyên tắc cốt lõi (Hợp Thập, Linh–Chính Thần, Tam Ban Quái, Thất Tinh Đả Kiếp, Hình Khí & Tích Đức) trích từ ảnh bản in 1933 (chỉ chính văn Thẩm Trúc Nhưng); đọc bằng VLM, can_doi_chieu=true chờ soát thủ công |
 | Phong thuỷ | `phongthuy_kb.json` |  | Tóm ý cổ thư, chưa khớp từng câu | KT-PT1: 7 dấu hiệu `bo_tri` có câu nguyên văn (`sach`); phần còn lại chưa khớp từng câu |
 | Phong thuỷ | `phongthuy_kb.json` | du_nien | Có nguyên văn đối chiếu | KT-PT1: 8 du niên có câu «吉星三 / 凶星五» của Dương Trạch Thập Thư; phép tính du niên + bảng cung phi 180 năm khớp sách (test_dai_du_nien_ca_khop_phep_tinh, test_bang_cung_phi_180_nam_khop_phep_tinh); lời ý nghĩa vẫn là tóm ý |
 | Phong thuỷ | `phongthuy_kb.json` | sach_xua_nha | Có nguyên văn đối chiếu | WS-3: câu Dương Trạch Thập Thư cho khối «Sách xưa nói gì về nhà của bạn»; lời Việt là tóm ý |
