@@ -17,6 +17,8 @@ import { layMaGoogle } from "@/lib/google-qc";
 import { QUAY_VE } from "@/lib/sao-client";
 import { BaoLiXi3D } from "@/components/li-xi/BaoLiXi3D";
 import { NutVideoLiXi } from "@/components/li-xi/NutVideoLiXi";
+import { HopChuyenKhoan } from "@/components/sao/HopChuyenKhoan";
+import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 import {
   DANH_SACH_HOA_TIET,
   DANH_SACH_KHUNG_SOCIAL,
@@ -79,6 +81,7 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
   const [phatLai, setPhatLai] = useState(0);
   const [moThu, setMoThu] = useState(false);
   const [dang, setDang] = useState(false);
+  const [ck, setCk] = useState<ThongTinChuyenKhoan | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [daTang, setDaTang] = useState<BaoLiXiCuaToi[]>([]);
   const [daChep, setDaChep] = useState<string | null>(null);
@@ -197,7 +200,7 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
           google: layMaGoogle() ?? undefined,
         }),
       });
-      const j = (await r.json().catch(() => ({}))) as { error?: string; can?: string; checkoutUrl?: string };
+      const j = (await r.json().catch(() => ({}))) as { error?: string; can?: string; checkoutUrl?: string; chuyen_khoan?: ThongTinChuyenKhoan | null };
       if (!r.ok) {
         if (j.can === "dang_nhap") { router.push("/dang-nhap?tiep=%2Fli-xi-tet-2027"); return; }
         setLoi(j.error ?? "Chưa tạo được đơn LÌ XÌ TẾT 2027.");
@@ -206,6 +209,8 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
       // Đơn đã tạo (chưa trả) — CRO-1: PostHog không nhận số tiền. Trả xong trang kết quả đưa về danh sách bao.
       ghi("checkout_started", { kind: "li_xi", so_bao: soBao, mau_thiep: mau, tu_viet: !LOI_CHUC_MAU.includes(chuc.trim()) });
       try { sessionStorage.removeItem(KHOA_NHAP); sessionStorage.setItem(QUAY_VE, "/li-xi-tet-2027#bao-da-tao"); } catch { /* bỏ qua */ }
+      // NAP-QR: chuyển khoản ngay trên trang lì xì (không sang Pay2S); không dựng được mã thì dùng trang Pay2S như cũ.
+      if (j.chuyen_khoan) { setCk(j.chuyen_khoan); return; }
       if (j.checkoutUrl) { window.location.href = j.checkoutUrl; return; }
       setLoi("Chưa nhận được liên kết thanh toán.");
     } catch {
@@ -213,6 +218,18 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
     } finally {
       setDang(false);
     }
+  }
+
+  /** Tiền đã về: tải lại danh sách bao rồi cuộn tới "Bao bạn đã tạo" — người tặng chép link ngay tại trang. */
+  async function daTraLiXi() {
+    setCk(null);
+    try { sessionStorage.removeItem(QUAY_VE); } catch { /* bỏ qua */ }
+    if (token) {
+      const d = await fetch("/api/li-xi/cua-toi", { headers: { authorization: `Bearer ${token}` }, cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null) as { da_tang?: BaoLiXiCuaToi[] } | null;
+      if (Array.isArray(d?.da_tang)) setDaTang(d.da_tang);
+    }
+    setTimeout(() => document.getElementById("bao-da-tao")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
   }
 
   function linkBao(ma: string, hoaBao?: HoaTietTet) {
@@ -596,6 +613,7 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
           </div>
         </section>
       )}
+      <HopChuyenKhoan ck={ck} nguon="li_xi" tieuDe="Chuyển khoản để tạo bao lì xì" dong={() => setCk(null)} xong={() => void daTraLiXi()} />
     </div>
   );
 }

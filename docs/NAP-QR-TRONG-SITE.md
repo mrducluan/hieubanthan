@@ -26,5 +26,9 @@ Mất ưu đãi + đồng hồ + giao diện đúng lúc trả tiền; khách đ
   trong_site}` (Meta / Google purchase ghi chung một hàm `ghiDaTra` với trang kết quả, mỗi đơn một lần).
 
 ## Chưa làm
-- Hội viên năm, Lì xì, Hỏi chuyên gia vẫn sang trang Pay2S (cùng route, chỉ khác giao diện — làm sau khi số đo nạp Sao tốt).
+- NAP-QR2 (2026-11-29): Hội viên năm (/hoi-vien, cả gia hạn + nâng hạng), Lì xì Tết 2027 (/li-xi-tet-2027, cả lối từ /nam/2027)
+  và Hỏi chuyên gia (/hoi-chuyen-gia) cũng trả bằng mã VietQR ngay trên trang (`components/sao/HopChuyenKhoan.tsx`, chữ theo
+  loại đơn ở `chuLoai`). Trả xong: hội viên → /tai-khoan#hoi-vien; lì xì → danh sách "Bao bạn đã tạo" ngay trên trang;
+  câu hỏi → /tai-khoan/cau-hoi?don=…. Mã ngân hàng lạ → vẫn sang trang Pay2S như cũ. Không còn luồng mua nào tự đưa
+  khách sang trang Pay2S khi cổng dựng được mã.
 - Nút mở thẳng app ngân hàng (cần dịch vụ ngoài dl.vietqr.io — hỏi trước khi thêm).

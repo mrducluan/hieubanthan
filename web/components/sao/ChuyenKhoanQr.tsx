@@ -13,6 +13,32 @@ import { ghiDaTra } from "@/lib/thanh-toan/ghi-da-tra";
 import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`;
+
+/** Chữ theo loại đơn — cùng một hộp chuyển khoản cho nạp Sao, hội viên, lì xì, hỏi chuyên gia. */
+export function chuLoai(ck: Pick<ThongTinChuyenKhoan, "loai" | "sao" | "ten_goi">) {
+  switch (ck.loai) {
+    case "hoi_vien": return {
+      dau: `Hội viên năm · ${ck.ten_goi}`, xong: "Hội viên đã kích hoạt", nut: "Xem thẻ hội viên",
+      cho: "Đang chờ tiền về — hội viên tự kích hoạt, không cần báo.", het: "Mã đã quá 15 phút. Nếu bạn đã chuyển, hội viên vẫn tự kích hoạt.",
+      buoc3: "Quay lại đây — hội viên tự kích hoạt.", ghiChu: "Bạn có thể đóng hộp này: hội viên vẫn tự kích hoạt khi ngân hàng báo. Mua một lần, không tự gia hạn.",
+    };
+    case "li_xi": return {
+      dau: ck.ten_goi, xong: "Bao lì xì đã sẵn sàng", nut: "Lấy link bao lì xì",
+      cho: "Đang chờ tiền về — bao lì xì tự sẵn sàng, không cần báo.", het: "Mã đã quá 15 phút. Nếu bạn đã chuyển, bao lì xì vẫn tự sẵn sàng.",
+      buoc3: "Quay lại đây — link bao lì xì hiện ngay.", ghiChu: "Bạn có thể đóng hộp này: bao lì xì vẫn sẵn sàng khi ngân hàng báo, xem lại ở mục “Bao bạn đã tạo”.",
+    };
+    case "chuyen_gia": return {
+      dau: ck.ten_goi, xong: "Đã nhận tiền, câu hỏi đã gửi chuyên gia", nut: "Xem câu hỏi của tôi",
+      cho: "Đang chờ tiền về — câu hỏi tự chuyển cho chuyên gia, không cần báo.", het: "Mã đã quá 15 phút. Nếu bạn đã chuyển, câu hỏi vẫn tự chuyển cho chuyên gia.",
+      buoc3: "Quay lại đây — câu hỏi tự chuyển cho chuyên gia.", ghiChu: "Bạn có thể đóng hộp này: câu hỏi vẫn tự chuyển cho chuyên gia khi ngân hàng báo. Quá hạn trả lời, bạn được hoàn tiền.",
+    };
+    default: return {
+      dau: `Gói ${ck.ten_goi} · ${ck.sao} Sao`, xong: `Đã nhận ${ck.sao} Sao`, nut: "Đọc tiếp ngay",
+      cho: "Đang chờ tiền về — Sao tự vào ví, không cần báo.", het: "Mã đã quá 15 phút. Nếu bạn đã chuyển, Sao vẫn tự vào ví.",
+      buoc3: "Quay lại đây — phần đang khoá tự mở.", ghiChu: "Bạn có thể đóng hộp này: Sao vẫn tự vào ví khi ngân hàng báo. Sao mua không hết hạn, không tự gia hạn.",
+    };
+  }
+}
 const HOI_MOI = 3000;
 const HOI_THEM_SAU_HAN = 10 * 60_000;   // đơn hết hạn vẫn được cộng khi tiền về → hỏi thêm 10 phút
 
@@ -30,7 +56,7 @@ async function veAnh(ck: ThongTinChuyenKhoan): Promise<Blob | null> {
   x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#0A0A17"; x.textAlign = "center";
   x.font = "600 34px system-ui, sans-serif";
-  x.fillText(`Nạp ${ck.sao} Sao · ${vnd(ck.so_tien)}`, W / 2, 78);
+  x.fillText(`${ck.loai === "sao" || !ck.loai ? `Nạp ${ck.sao} Sao` : chuLoai(ck).dau} · ${vnd(ck.so_tien)}`.slice(0, 48), W / 2, 78);
   x.font = "24px system-ui, sans-serif"; x.fillStyle = "#555";
   x.fillText("Hiểu Bản Thân · hieuban.com", W / 2, 118);
   const qr = maHoaQr(ck.qr);
@@ -99,6 +125,7 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
   const [coChiaSe, setCoChiaSe] = useState(false);
   const qr = useMemo(() => { try { return maHoaQr(ck.qr); } catch { return null; } }, [ck.qr]);
   const xongRef = useRef(xong); xongRef.current = xong;
+  const chu = chuLoai(ck);
 
   useEffect(() => {
     ghi("qr_shown", { nguon, gia: ck.gia ? 1 : 0 });
@@ -172,9 +199,9 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
     return (
       <div className="space-y-4 py-4 text-center" data-testid="ck-da-tra">
         <CheckCircle2 className="mx-auto size-14 text-jade" aria-hidden />
-        <p className="font-serif text-2xl text-fg">Đã nhận {ck.sao} Sao</p>
-        <p className="text-sm text-fg-muted">{tieuDeXong ?? "Đang mở tiếp phần bạn đang đọc…"}</p>
-        <Button className="w-full" onClick={() => xong()} data-testid="ck-doc-tiep">Đọc tiếp ngay</Button>
+        <p className="font-serif text-2xl text-fg">{chu.xong}</p>
+        <p className="text-sm text-fg-muted">{tieuDeXong ?? (ck.loai && ck.loai !== "sao" ? "Đang chuyển tới trang tiếp theo…" : "Đang mở tiếp phần bạn đang đọc…")}</p>
+        <Button className="w-full" onClick={() => xong()} data-testid="ck-doc-tiep">{chu.nut}</Button>
         <p className="text-xs text-fg-faint">Mã đơn {ck.ma_don} · dùng khi cần hỗ trợ</p>
       </div>
     );
@@ -187,14 +214,14 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
     <div className="space-y-3" data-testid="chuyen-khoan-qr" data-ma-don={ck.ma_don}>
       <div className="flex items-center gap-2">
         {quayLai && (
-          <button type="button" onClick={quayLai} aria-label="Quay lại chọn gói" data-testid="ck-quay-lai"
+          <button type="button" onClick={quayLai} aria-label="Quay lại" data-testid="ck-quay-lai"
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-fg/15 text-fg-muted hover:text-fg">
             <ChevronLeft className="size-5" aria-hidden />
           </button>
         )}
         <div className="min-w-0">
           <p className="font-serif text-xl text-fg">Chuyển khoản {vnd(ck.so_tien)}</p>
-          <p className="text-xs text-fg-muted">Gói {ck.ten_goi} · {ck.sao} Sao</p>
+          <p className="text-xs text-fg-muted">{chu.dau}</p>
         </div>
       </div>
 
@@ -202,7 +229,7 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
         className="flex items-center gap-2 rounded-xl border border-jade/30 bg-jade/10 px-3 py-2 text-[13px] text-fg">
         {loiDonHong ? <span>{loiDonHong}</span> : <>
           <Loader2 className="size-3.5 shrink-0 animate-spin text-jade motion-reduce:animate-none" aria-hidden />
-          <span className="flex-1">{hetHan ? "Mã đã quá 15 phút. Nếu bạn đã chuyển, Sao vẫn tự vào ví." : "Đang chờ tiền về — Sao tự vào ví, không cần báo."}</span>
+          <span className="flex-1">{hetHan ? chu.het : chu.cho}</span>
           {!hetHan && <span className="text-xs tabular-nums text-fg-muted">còn {phut}:{giay}</span>}
         </>}
       </div>
@@ -231,7 +258,7 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
           <ol className="list-decimal space-y-0.5 rounded-xl border border-fg/10 bg-white/[0.03] py-2.5 pl-8 pr-3 text-[13px] leading-relaxed text-fg-muted sm:hidden">
             <li>Mở app ngân hàng → <b className="text-fg">Quét QR</b> → chọn <b className="text-fg">ảnh</b> vừa lưu.</li>
             <li>Kiểm số tiền, nội dung rồi chuyển.</li>
-            <li>Quay lại đây — phần đang khoá tự mở.</li>
+            <li>{chu.buoc3}</li>
           </ol>
           <p className="text-[11px] uppercase tracking-wider text-fg-faint sm:hidden">Hoặc chuyển khoản tay</p>
           <div className="divide-y divide-fg/[0.07] overflow-hidden rounded-xl border border-fg/10">
@@ -244,8 +271,7 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
             <DongChep nhan="Nội dung (ghi đúng)" giaTri={ck.noi_dung} noiBat ma="noi-dung" />
           </div>
           <p className="text-[11.5px] leading-snug text-fg-faint">
-            Tiền vào tài khoản {ck.ngan_hang} của Hiểu Bản Thân, hệ thống xác nhận tự động. Bạn có thể đóng hộp này: Sao vẫn
-            tự vào ví khi ngân hàng báo. Sao mua không hết hạn, không tự gia hạn.
+            Tiền vào tài khoản {ck.ngan_hang} của Hiểu Bản Thân, hệ thống xác nhận tự động. {chu.ghiChu}
           </p>
           {ck.gia && (
             <Button variant="secondary" className="w-full" onClick={() => void giaLapDaTra()} disabled={dangGia} data-testid="ck-gia-lap">

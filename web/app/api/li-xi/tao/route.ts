@@ -9,6 +9,7 @@ import { ghiMetaDon } from "@/lib/meta-capi";
 import { ghiGoogleDon } from "@/lib/google-offline";
 import { dangThuSao } from "@/lib/luan-giai-sao";
 import { kiemLoiChuc, kiemTen, MAU_THIEP } from "@/lib/li-xi-tet";
+import { thongTinChuyenKhoan } from "@/lib/thanh-toan/chuyen-khoan";
 
 const Vao = z.object({
   so_bao: z.union([z.literal(1), z.literal(3), z.literal(5)]),
@@ -59,9 +60,14 @@ export async function POST(req: Request) {
 
   await ghiMetaDon(khachDichVu(), d.ma_don, req, meta === true);
   await ghiGoogleDon(khachDichVu(), d.ma_don, google as never, meta === true);
+  // NAP-QR: mã VietQR để trang lì xì hiện hộp chuyển khoản ngay tại chỗ (trình duyệt cũ vẫn dùng checkoutUrl).
+  const hetHan = (await nm.sb.from("don_nap").select("het_han").eq("ma_don", d.ma_don).maybeSingle()).data?.het_han
+    ?? new Date(Date.now() + 15 * 60_000).toISOString();
+  const chuyen_khoan = thongTinChuyenKhoan({ ma_don: d.ma_don, so_tien: d.so_tien, sao: 0, het_han: hetHan, loai: "li_xi",
+    ten_goi: `Lì xì Tết 2027 · ${so_bao} bao` }, cong);
   if (cong === "gia") {
     return NextResponse.json({ ma_don: d.ma_don, so_tien: d.so_tien, so_bao: d.so_bao, cong, loai: "li_xi",
-      checkoutUrl: `/nap-sao/gia?ma=${d.ma_don}` });
+      checkoutUrl: `/nap-sao/gia?ma=${d.ma_don}`, chuyen_khoan });
   }
   const c = cauHinhPay2s();
   if (!c) {
@@ -77,7 +83,7 @@ export async function POST(req: Request) {
       ipnUrl: `${siteUrl()}/api/thanh-toan/webhook/pay2s`,
     });
     await khachDichVu()?.rpc("gan_link_don", { p_ma_don: d.ma_don, p_link_id: ma });
-    return NextResponse.json({ ma_don: d.ma_don, so_tien: d.so_tien, so_bao: d.so_bao, cong, loai: "li_xi", checkoutUrl: link.payUrl });
+    return NextResponse.json({ ma_don: d.ma_don, so_tien: d.so_tien, so_bao: d.so_bao, cong, loai: "li_xi", checkoutUrl: link.payUrl, chuyen_khoan });
   } catch {
     await nm.sb.rpc("huy_don_nap", { p_ma_don: d.ma_don });
     return NextResponse.json({ error: "Cổng thanh toán đang bận, thử lại sau ít phút." }, { status: 502 });
