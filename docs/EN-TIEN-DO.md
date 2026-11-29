@@ -2,7 +2,7 @@
 
 > Thước đo tiến độ DUY NHẤT của `docs/PROMPT-EN-TOAN-BO.md`. Cập nhật sau mỗi commit đáng kể. Phiên bị ngắt: đọc tệp này +
 > `git log` rồi làm tiếp đúng chỗ.
-> Cập nhật lần cuối: 2026-11-13 (GĐ 3 đã merge qua #256; GĐ 4 Tử vi xong, GĐ 5 Phong thuỷ engine + hỏi đáp xong, web đang làm — mục 3e, 3f; hỏi đáp lai mục 6.4).
+> Cập nhật lần cuối: 2026-11-29 — **audit lại + kế hoạch P0–P5 ở mục 0b (chờ anh review)**; số liệu từng giai đoạn bên dưới tới 2026-11-16, các mục sau đó (mục 5 bảng kiểm kê) CHƯA đồng bộ — P0 sinh lại tự động.
 
 ## 0. Trạng thái giai đoạn
 
@@ -23,6 +23,361 @@
 
 Số nhóm route = số khoá còn trong `CHUA_XONG` của `engine/tests/test_dau_ra_en.py` (hiện **60**, 2026-11-14). Làm xong route nào, test
 tự báo "đã sạch — xoá khỏi CHUA_XONG". Sau merge main #246–#249 (2026-11-10) thêm 4 nhóm: `thanso.tuan`, `thanso.hom_nay_hai` (GĐ 7), `push.tuan` (GĐ 9), `kb.chuyen_gia` (GĐ 10) → **94**.
+
+## 0b. Kế hoạch tiếp theo P0 → P5 (audit 2026-11-29 — **CHỜ ANH REVIEW**)
+
+> Viết 2026-11-29 trên `main` da05f934 (27/11). Từ lúc sổ này dừng (16/11) `main` đã thêm hơn 430 commit, trong đó nhiều mảng
+> MỚI chưa có bản Anh. Mục này gồm: (1) kết quả audit có số đo, (2) cách audit tái chạy được, (3) cách thức triển khai chung,
+> (4) kế hoạch từng giai đoạn P0–P5 với cổng nghiệm thu đo được, (5) quyết định cần anh. **Chưa có dòng code nào của P0–P5 được
+> viết** — đây chỉ là kế hoạch để anh duyệt. Quy ước: P0–P5 là đợt làm TIẾP; vẫn dùng đánh số GĐ 0–11 của
+> `docs/PROMPT-EN-TOAN-BO.md` cho phần đã làm (P2 = GĐ 9, P3 = GĐ 10, P4 = GĐ 11; P1 = "GĐ 8b" mới; P0 và P5 là mới).
+
+### 0b.1 Kết quả audit (số đo 2026-11-29)
+
+| # | Phát hiện | Bằng chứng | Mức |
+|---|---|---|---|
+| F1 | **15 trang Việt mới chưa có trong bảng `web/lib/duong-en.json`** → không có URL Anh, không hreflang, không sitemap Anh | `/chi-tay`, `/chiem-tinh`, `/chiem-tinh/cung-hoang-dao[/slug]`, `/co-van`, `/co-van-kinh-doanh`, `/gia-dinh` ("Nhà Tôi"), `/goi-xem`, `/hop-tac-chuyen-gia`, `/ky-mon`, `/li-xi-tet-2027`, `/li-xi/[ma]`, `/quan-ly-nhan-su[/moi]`, `/nhan-tuong/do-hinh[/ma]`, thẻ `/the/ba-la`, `/the/sao`, `/the/sao2` (bảng hiện 59 mục, 42 mở) | Cao |
+| F2 | **Cổng "0 chữ Việt" mù với 51/171 route `/v1`** — route không nằm trong bộ lượt gọi golden thì không bị kiểm | lấy từ OpenAPI (171 route): `doanh-chu` 7, `phongthuy` 6 (`doc-ban-ve`, `hoi-gi`, `quan-sat`, `tam-yeu/*`, `vi-tri-vat`), `chiem-tinh` 5, `chi-tay` 4, `nhan-tuong` 4 (`do-hinh`, `do-mat`, `doi-chieu-menh`), `co-van` 3, `ky-mon` 3, `lich` 3, `dia-ly` 2, `thanso` 2 (`doi-chieu-phai`, `phillips`), `gia-dinh`, `hoi/goi-y`, `tarot/chieu-sau`, `thoi-gian-toi/ke-hoach`, `truong-phai`; nội bộ không cần Anh: `quan-tri` 5, `nhung` 2. **Lưu ý**: "không có trong golden" ≠ "chưa dịch" — vài route (vd `phongthuy/quan-sat`) có thể đã dùng ở trang Anh đã mở; P0 chạy thật từng route để biết sạch hay không | Cao |
+| F3 | **Module engine mới gần như chưa qua lớp ngôn ngữ** (đếm dòng chứa chữ Việt không phải chú thích / số chỗ gọi `L(`/`loi.`/`nap.doc`/`ten.`) | `ky_mon` 29/0 · `gia_dinh` 36/1 · `co_van_hieu` 13/0 · `chi_tay_hop_nhat` 8/0 · `doanh_chu_mat_bang` 23/0 · `doanh_chu_quan_ly` 26/0 · `doanh_chu_lich` 8/0 · `doanh_chu_ngay` 9/0 · `co_van_tam_tai` 41/5 · `chiem_tinh` 17/6 (đã có 6 KB `en/chiem_tinh_*` + cầu Đông–Tây). Số thô, chưa chính xác (xem F9) | Cao |
+| F4 | **Hạ tầng tài khoản / đẩy / email chưa biết ngôn ngữ**: chỉ migration 0034 (phiếu kiểm chứng) có `ngon_ngu`. Web Push (0035, 0036), mẫu email đăng nhập (Supabase Auth), `luan_giai_luu`, đơn nạp, nhắc việc đều chưa mang ngôn ngữ → người dùng Anh nhận thông báo / email tiếng Việt | `grep ngon_ngu supabase/migrations/*.sql` chỉ ra 0034; **anh xác nhận 2026-11-29: đã chạy tới 0042** — còn thiếu cột ngôn ngữ (0043, mục 0b.8) | Cao |
+| F5 | **CMS chưa có `localization`** (0 chỗ trong `cms/src`): không có menu, banner, chân trang, blog, trang đích, chữ dùng chung bằng tiếng Anh; `/en/blog`, `/en/about`, `/en/contact`, `/en/authors` chưa mở | `grep localization cms/src` = 0 | Cao (chặn quảng bá) |
+| F6 | **Pháp lý bản Anh vẫn là bản TÓM TẮT cũ** (`/en/privacy`, `/en/terms`), `/en/disclaimer` chưa có; anh đã chốt "ràng buộc ngang bản Việt" (mục 1) nên phải là bản ĐẦY ĐỦ + nhãn "chờ luật sư" | `web/app/en/{privacy,terms}` | Cao (chặn quảng bá) |
+| F7 | **0 tệp bản phủ KB tiếng Anh ở trạng thái `da_duyet`** — chưa người bản xứ nào duyệt | trong ~127 tệp `engine/app/kb/data/en/**`: 100 `bien_tap`, 11 `nhap_may`, 5 `ban_phu_en`, 1 `nhap_ai_cho_duyet`, 10 tệp **không ghi** `_trang_thai` (trạng thái không đồng nhất) | Trung bình → Cao khi quảng bá |
+| F8 | **An toàn hỏi đáp tiếng Anh vẫn ở trần của luật**: bộ đóng băng bắt 26/30 khủng hoảng, 8/13 cấp cứu; lớp phân loại AI đã viết nhưng **tắt và chưa đo bằng khoá thật**; số đường dây nóng (988, 116 123, 1767, 03-7627 2929, 1553) chưa ai kiểm | mục 6.1, 6.3, 6.4 | Cao (chặn quảng bá) |
+| F9 | **Thước đo "dòng chữ Việt" không nhất quán**: mục 2 ghi `luangiai` 3.583 dòng; đếm thô lại hôm nay (kể cả docstring) ra `luangiai` 6.355 · `hoidap` 1.694 · `calc` 2.292 · `narrative` 415 · `kb/*.py` 1.640. Hai con số khác cách đếm, **không dùng so sánh được** → muốn ratchet phải chốt MỘT công cụ đếm (AST: chuỗi literal, bỏ docstring + chú thích) | — | Trung bình |
+| F10 | **Sổ này lỗi thời**: mục 5 (bảng kiểm kê) vẫn ghi `chưa` cho `/tu-vi`, `/phong-thuy`, `/kinh-dich`, … đã xong từ GĐ 4–6; "cập nhật lần cuối" ghi 13/11 trong khi nhật ký tới 16/11; việc mở `/en/phong-thuy`, GD-MENU, SEO-P làm ngoài sổ | `docs/EN-TIEN-DO.md` mục 5 | Trung bình |
+| F11 | **Chưa kiểm** (cần P0 đo): ô nhập ngày sinh bản Anh hiểu `03/04/1990` là 3/4 hay 4/3? Sai thứ tự = sai lá số | chưa đọc form | Cao nếu sai |
+| F12 | **Chưa có số liệu thị trường**: Search Console property `https://hieuban.com/en/` chưa thêm (việc của anh, `VIEC-CUA-ANH.md` 4aj) → không biết trang Anh nào được hiển thị / nhấp; mốc đánh giá QTE-1 (tuần 8 / tháng 6) chưa đo được | — | Trung bình |
+
+**Đã tốt (giữ):** golden bản Việt 0 lệch; kiến trúc "dữ kiện tất định — lời theo ngôn ngữ" chạy ổn qua 8 giai đoạn; 42/59 mục URL mở;
+9 bộ e2e `en-*`; hỏi đáp tiếng Anh lai (chip + gõ tự do + "Did you mean…"); slug Anh 668 trang; thước đo theo loại trang.
+
+### 0b.2 Cách audit (tái chạy được; mỗi giai đoạn chạy lại và dán số vào báo cáo giai đoạn)
+
+| Lớp | Câu hỏi | Công cụ / lệnh | Đạt khi |
+|---|---|---|---|
+| A. **Phủ** | Mọi trang / route người dùng cuối đã được khai báo mở / không làm / hoãn chưa? | `web/scripts/kiem-phu-en.mjs` (P0): đọc `find web/app -name page.tsx` + `web/lib/duong-en.json`; engine `tests/test_phu_ngon_ngu.py` (P0): `app.openapi()["paths"]` so với bộ lượt gọi `tests/_dau_ra.py` + danh sách `KHONG_GOLDEN` kèm lý do | 0 trang / 0 route "không khai báo" |
+| B. **Sạch chữ** | Đầu ra tiếng Anh còn chữ Việt, `{slot}`, `None/NaN`, khoảng trắng kép? | `tests/test_dau_ra_en.py` (đã có, mở rộng bộ lượt gọi cho 51 route F2); e2e quét `innerText`, `aria-label`, `title`, `alt`, `placeholder`, toast ở MỌI URL trong `sitemap-en.xml` | 0 vi phạm; `CHUA_XONG` rỗng |
+| C. **Bất biến bản Việt** | Sửa bản Anh có đổi bản Việt không? | `tests/test_dau_ra_vi_bat_bien.py` (golden 10.4k lượt) + `web/scripts/chup-html.mjs --so` (HTML 74 trang) | lệch 0 (đổi có chủ đích phải ghi lý do ở PR) |
+| D. **Nhất quán dữ kiện** | Bản Anh và Việt cùng đầu vào có cùng mức / mã / số / năm / cung? | khung dữ kiện trong `test_dau_ra_en.py` (`KHUNG_CHUA_XONG` chỉ giảm) | lệch 0 ngoài danh sách cố ý |
+| E. **Ratchet chữ Việt** | Có ai thêm chuỗi Việt mới ngoài lớp ngôn ngữ không? | `engine/scripts/dem_chu_viet.py` (P0, AST) → `fixtures/baseline_chu_viet.json` theo tệp; test đỏ khi tệp NÀO tăng | không tăng; giảm thì cập nhật baseline |
+| F. **Chất lượng chữ** | Văn tiếng Anh có tự nhiên, đúng nghĩa, không "giọng AI", không phán? | `chuyen_ngu/kiem.py` + `kiem_ai.kiem` (đã có) + **dịch ngược** 20 chuỗi ngẫu nhiên / PR đổi bản phủ (P5) + Flesch ≥ 55 (báo cáo) + 2 vòng agent đóng vai (P2, P4) | 0 lệch nghĩa mức Cao; mức Vừa sửa hết |
+| G. **An toàn** | Câu nguy hiểm tiếng Anh có bị chặn đúng, câu thường không bị chặn nhầm? | bộ đóng băng mới độc lập mỗi đợt (bộ cũ thành dev) + `tests/test_en_an_toan.py`; đo lớp phân loại AI bằng `scripts/do_phan_loai_en.py` khi có khoá | khủng hoảng ≥ 95 %, cấp cứu ≥ 95 %, chặn nhầm ≈ 0 |
+| H. **SEO/GEO** | hreflang, canonical, schema, title/desc, index/noindex đúng không? | `node web/scripts/kiem-tra-seo.mjs --chi-en` + phần riêng ≥ 30 % cho trang KB Anh (`kb/do_rieng.py`) | 0 lỗi 0 cảnh báo; trang < 30 % tự `noindex` |
+| I. **UI** | Bố cục không vỡ ở 390 px / 1280 px, không tràn nút, CLS ≤ 0,05? | e2e `en-*` + ảnh chụp | 0 cuộn ngang, 0 chữ tràn |
+| J. **Hiệu năng** | TTFB trang Anh có tệ hơn bản Việt? | workflow "Kiểm tra SEO" + PSI từ Mỹ | không tệ hơn > 10 % |
+| K. **Review độc lập** | Có lỗi đúng-sai ẩn không? | skill `code-review` mức high + 1 agent review KHÔNG xem kết luận của em | 0 lỗi đúng-sai còn lại |
+
+Lệnh đã dùng cho audit 2026-11-29 (để tái lập F1–F3):
+
+```bash
+# F1 — trang Việt chưa khai báo
+find web/app -name page.tsx -not -path 'web/app/en/*' -not -path 'web/app/quan-tri/*' | sed 's|web/app||;s|/page.tsx||'   # so với web/lib/duong-en.json
+# F2 — route /v1 không nằm trong bộ lượt gọi golden (cần venv engine; dùng OpenAPI vì router lồng nhau không liệt kê bằng app.routes)
+cd engine && PYTHONPATH=. python -c "from app.main import app; print('\n'.join(sorted(p for p in app.openapi()['paths'] if p.startswith('/v1'))))"
+# F3 — dòng chữ Việt / số chỗ dùng lớp ngôn ngữ trong từng module mới
+grep -P '[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]' engine/app/luangiai/ky_mon.py | grep -vP '^\s*#'
+```
+
+### 0b.3 Cách thức triển khai chung (áp cho mọi giai đoạn)
+
+1. **Nhánh + PR**: nhánh làm việc `claude/practical-hypatia-726i5i` đã đặt lại từ `main` (bản cũ chỉ chứa commit prompt đã gộp). Mỗi giai đoạn
+   một PR; P1 chia một PR mỗi mảng. `main` đổi nhanh (430 commit / 18 ngày) → **gộp / rebase `main` trước khi mở PR**, chạy lại golden.
+2. **Kiểm trước, sửa sau** (như quy tắc "test trước hàm"): mỗi giai đoạn mở bằng việc đưa route / trang vào cổng (lớp A, B) ở trạng thái ĐỎ
+   có danh sách, rồi mới sửa tới xanh. Không có route nào được mở cho người dùng khi cổng B chưa xanh.
+3. **Thứ tự trong mỗi mảng** (đã chốt QTE-2): công cụ lập lá số → trang kiến thức → thẻ chia sẻ → bài đọc đời sống.
+4. **Ràng buộc giữ nguyên** (prompt mục 2): MỘT bộ tính; bản Việt không đổi byte; LLM không dịch lúc người dùng đọc; không dependency
+   mới; migration có `.down.sql`, KHÔNG tự chạy trên production; một bộ chặn an toàn; BM-1; pháp lý (không phán, không "accurate").
+5. **Deploy engine trước web** (route / trường mới); migration chạy trước web mới dùng cột mới (web lùi được khi thiếu cột, như 0033/0034).
+6. **Agent song song** chỉ cho việc độc lập: viết bộ câu hỏi đáp tiếng Anh (agent KHÔNG được xem luật engine), chuyển ngữ từng tệp KB
+   (`scripts/chuyen_ngu.py` khi có `OPENROUTER_API_KEY`, không có thì em tự viết `bien_tap` + chạy `kiem.py` từng chuỗi), vai người dùng,
+   review. Quyết kiến trúc không giao agent.
+7. **Báo cáo cuối giai đoạn** (ngắn, trong chat + mục 3x của sổ này): làm gì · số đo trước/sau theo lớp audit A–K · còn mở · việc của anh.
+   Kết quả không đạt thì nói thẳng kèm đầu ra test.
+8. **Hai điểm anh duyệt bắt buộc**: (a) **sau P0** — duyệt bảng phân loại mở / không / hoãn + slug (mục 0b.5); (b) **sau P3** — duyệt
+   bản pháp lý + checklist trước quảng bá. Các giai đoạn khác em làm liền, anh review PR.
+9. **Cập nhật sổ**: sau mỗi commit đáng kể (bảng mục 0, mục 5 sinh tự động từ P0, nhật ký mục 7); `CLAUDE.md` thêm đúng MỘT dòng EN-ALL
+   khi anh duyệt (kể cả luật "mảng mới phải khai báo bản Anh").
+
+### 0b.4 Kế hoạch từng giai đoạn
+
+#### P0 — Chốt nền, dựng cổng tự động, phân loại phần còn lại (≈ 1–2 ngày) — *nền móng, chưa đẩy khâu nào của vòng*
+
+**Mục tiêu**: không còn mảng nào "rơi khỏi radar"; mọi trang / route có chủ; sổ tiến độ đúng sự thật; có thước đo chống tái diễn.
+
+Việc:
+1. **Cổng phủ tự động** (lớp A): `web/scripts/kiem-phu-en.mjs` (CI) + `engine/tests/test_phu_ngon_ngu.py`. Mỗi `page.tsx` Việt ngoài `/quan-tri` phải có trong
+   `duong-en.json` (`trang` / `khong` / `doi`); mỗi route `/v1` phải nằm trong golden HOẶC trong `KHONG_GOLDEN` kèm lý do (nội bộ, trùng, chưa mở…).
+2. **Ratchet** (lớp E): `engine/scripts/dem_chu_viet.py` đếm bằng AST, ghi `fixtures/baseline_chu_viet.json` theo tệp (thay mọi con số rời rạc ở mục 2);
+   test đỏ khi một tệp tăng; thêm hạng mục "chưa qua `L()`" cho `luangiai`, `hoidap`, `kb/trang_*`, `narrative`.
+3. **Mở rộng bộ lượt gọi golden** cho 51 route F2 (hồ sơ cố định, `ngay_xem` cố định, không AI) → chạy bản Việt (sinh golden mới, **chỉ thêm**, không đổi dòng cũ) và bản Anh
+   (đưa các nhóm đỏ vào `CHUA_XONG` với giai đoạn dự kiến). Đây là phép đo THẬT đầu tiên cho F2/F3.
+4. **Sinh lại mục 5** của sổ từ `duong-en.json` (bảng tự động, không viết tay) + thêm cột "mảng mới sau 16/11".
+5. **Kiểm F11** (ngày sinh MM/DD vs DD/MM) và các bản nhập khác ở form hồ sơ / lịch / đổi lịch bản Anh; ghi kết luận + đề xuất sửa (P2 nếu cần).
+6. **Phân loại phần còn lại** (bảng đề xuất ở 0b.5) — chờ anh duyệt trước khi sang P1.
+7. Việc của anh (hướng dẫn từng bước ở mục 0b.8): kiểm lại `da_chay_chua.sql` (0001–0042 đã chạy); thêm Search Console property `/en/` + gửi `sitemap-en.xml` (F12).
+
+Cổng nghiệm thu P0: lớp A xanh với danh sách "khai báo" đầy đủ; baseline ratchet sinh xong và ổn định hai lần chạy; golden bản Việt 0 lệch trên dòng cũ;
+`test_dau_ra_en` chạy được với bộ lượt gọi mở rộng (đỏ có kiểm soát, danh sách `CHUA_XONG` mới); sổ mục 0 + 5 đã đúng. **Không có thay đổi hành vi cho người dùng.**
+
+#### P1 (= GĐ 8b) — Mảng mới sau 16/11 + Chiêm tinh làm cửa vào (≈ 3–5 ngày) — *THU HÚT: đo GSC `/en/*`, `landing_viewed{ngon_ngu=en}` → `reading_started`*
+
+**Thứ tự đề xuất** (chờ anh duyệt): P1a Chiêm tinh (đã có 6 KB `en/chiem_tinh_*` + cầu Đông–Tây — chi phí thấp nhất, người nói tiếng Anh quen sẵn khái niệm) →
+P1b Kỳ Môn → P1c Chỉ tay + Nhân tướng đo hình → P1d "Nhà mình" (`/gia-dinh`) + Cố vấn Tam Tài. Mỗi mảng làm đủ lớp theo cùng khuôn GĐ 3–8:
+- Engine: `L()` + bản phủ KB `kb/data/en/` + `ten_en` cho tên riêng mới + `slug_en` cho trang kiến thức (nếu có) + hỏi đáp tiếng Anh (bộ dev ≥ 250 câu do agent độc lập + holdout ≥ 150) + vào bộ lượt gọi golden.
+- Web: catalog `lib/chu/*` có chiều `en`, `duong-en.json` (`mo: true`), menu / chân trang / hub, hreflang hai chiều, sitemap Anh, e2e `en-<mảng>.spec.ts` (nhập hồ sơ → kết quả → chia sẻ → đổi ngôn ngữ).
+- Ảnh: Chỉ tay (CT-2 đọc từ ảnh lòng bàn tay) và đo hình Nhân tướng ở bản Anh theo quyết định đã có: **ảnh chỉ ở trên máy, KHÔNG gửi AI** (như ANH-1 tắt ở bản Anh) — trang hiện đúng điều đó bằng tiếng Anh; hỏi anh nếu muốn khác (Q2).
+- Mỗi PR một mảng, mỗi mảng qua cổng B, C, D, E, H, I, K.
+
+Cổng nghiệm thu P1: 5 nhóm mảng đã chọn có URL Anh + e2e xanh; `CHUA_XONG` của các nhóm đó rỗng; ratchet giảm tương ứng; SEO `--chi-en` 0 lỗi; hai vòng agent đóng vai cho riêng Chiêm tinh (mảng mới có nhiều người Anh quen nhất → kiểm giọng văn sớm).
+
+#### P2 (= GĐ 9) — Tài khoản, thẻ chia sẻ, Web Push, quà tặng (≈ 3–4 ngày) — *QUAY LẠI + MỜI*
+
+Việc:
+1. **Cột ngôn ngữ ưu tiên** (đề xuất migration **0043**, có `.down.sql`, chờ anh duyệt + chạy): MỘT cột trong bảng tuỳ chọn người dùng (không tạo bảng mới), dùng chung cho push, email, gợi ý, nhắc việc;
+   web lùi được khi thiếu cột (như 0033/0034). Bài đã lưu ghi `noi_dung.ngon_ngu` trong JSON — không cần cột.
+2. **Web Push theo ngôn ngữ**: engine `/v1/push/*` + `/v1/push/sang-nay` nhận ngôn ngữ; KB `push_sang_nay` + mốc giao tiết / tháng cá nhân / tuần có bản phủ Anh; đóng nhóm `push` còn đỏ trong `CHUA_XONG`. Giữ ≤ 1 thông báo / thiết bị / ngày.
+3. **Email đăng nhập**: mẫu Supabase Auth có nhánh `{{ if eq .Data.lang "en" }}` + web đặt `lang` khi gửi OTP từ trang Anh; ghi mẫu vào `VIEC-CUA-ANH.md` để anh dán vào Dashboard (em không tự đổi dashboard).
+4. **Trang tài khoản / hồ sơ**: `/en/sign-in`, `/en/account` (hộp "Dữ liệu của tôi", đồng ý ĐY-1 bản Anh, xoá / xuất), `/en/me`, `/en/me/saved` (noindex), bài đã lưu, ký ức, nhiệm vụ, huy hiệu, tổng kết tháng, nhắc việc.
+5. **Thẻ chia sẻ mọi loại** (9+ loại: ngày, hai người, quẻ, Tarot, nhà, bản đồ, huy hiệu, tháng, hỏi, sao…): máy chủ đọc lại qua engine rồi ký HMAC, trang nhận `/en/card/…`, `/en/gift/{code}` (noindex), ảnh `/og/*?lang=en` (chữ Anh, QR trỏ URL Anh — test giải mã QR); đo `share_created{ngon_ngu}` → `share_clicked` → `referral_signup`.
+6. **Sao ở bản Anh**: theo mục 6.1 — hiển thị số dư / chương "đang miễn phí" theo công tắc `luan_giai.thu_sao.en` (mặc định TẮT); nạp tiền, Hội viên, Hỏi chuyên gia vẫn "Available in the Vietnamese edition" (đang dùng Pay2S + VND; thẻ quốc tế chờ quyết định riêng — Q8).
+7. **Hợp đôi web** (`/en/compatibility` + `/en/compatibility/{code}` + cặp số): mở nốt trang gốc (cặp số đã mở).
+
+Cổng nghiệm thu P2: chuỗi `e2e-that` (đăng nhập OTP, lưu hồ sơ, nhận thưởng, mở quà) có phiên bản Anh xanh; push thử nghiệm ra chữ Anh; email OTP bản Anh qua mẫu thử; 0 chữ Việt ở mọi trang tài khoản / thẻ; QR giải mã đúng; **vòng agent đóng vai #1** (3 vai: người Mỹ 32 tuổi từ Google, người Singapore gốc Hoa 45 tuổi rành Tử vi, người Anh 24 tuổi vào từ thẻ chia sẻ trên điện thoại) — sửa hết mức Cao + Vừa.
+
+#### P3 (= GĐ 10) — CMS, Blog, pháp lý đầy đủ, hub (≈ 4–5 ngày) — *THU HÚT (SEO tiếng Anh) + nền pháp lý — **chặn quảng bá***
+
+Việc:
+1. **CMS**: Payload `localization` (`vi` mặc định, `en`) cho global giao diện (Menu đầu trang, Điều hướng chân trang, Chữ dùng chung, Trang chủ & banner, Lối đi tiếp), `noi-dung-trang`, `mau-cum`; **Bài viết + Chuyên mục = một tài liệu mỗi ngôn ngữ**, nối `ban_goc` (QTE-1b mục 2, đã duyệt hướng). Migration Payload có up/down, thử trên Postgres thật. Web đọc `?locale=en&fallback-locale=none`; trống → chữ Anh mặc định trong code, **không bao giờ rơi về chữ Việt**. Kiểm định CMS chạy cả bản Anh với cụm cấm tiếng Anh + BM-1; nút "Tạo bản tiếng Anh" trong trình viết bài tạo NHÁP.
+2. **Blog `/en/blog`** (+ chuyên mục, mảng, RSS, sitemap): chỉ bài `ngon_ngu = en` đã xuất bản; NotFair / RankYak giữ bản Việt. Bài khởi tạo bằng tiếng Anh: dịch từ 3 bài BLOG-6 (Kinh Dịch gieo 3 đồng xu, Bát tự là gì, hướng nhà hợp tuổi) rồi người bản xứ duyệt — em soạn bản nháp, anh / người duyệt chốt.
+3. **Hub & trang tĩnh**: `/en/chinese-metaphysics` (hub, đủ mảng đã mở), `/en/library`, `/en/glossary` (234 thuật ngữ đã có), `/en/about`, `/en/contact`, `/en/authors[/slug]` (EEAT: chỉ ghi điều chuyên gia đã công bố), `/en/events/{slug}`.
+4. **Pháp lý bản ĐẦY ĐỦ**: `/en/privacy`, `/en/terms`, `/en/disclaimer` ràng buộc ngang bản Việt (đã chốt mục 1), nhãn "chờ luật sư", đủ các mục: dữ liệu sinh trắc (đo ảnh mặt chỉ trên máy), Web Push, nhà cung cấp AI (nhóm, theo BM-1), chuyển dữ liệu ra nước ngoài (máy chủ Singapore), quyền theo vùng (GDPR cơ bản, CCPA/UK), thu hồi đồng ý, liên hệ. Em soạn; **luật sư rà trước khi công bố** (Q5).
+5. **Checklist trước quảng bá** (ghi vào `VIEC-CUA-ANH.md`): bật lớp phân loại AI an toàn (đã đo), số hotline đã kiểm, agent QC bản xứ đã chạy cho cụm ưu tiên (trạng thái `qc_agent`, mục 0b.10; người thật chỉ khi có — Q10), pháp lý đã rà, `sitemap-en.xml` gửi Search Console, property `/en/` đã thêm.
+
+Cổng nghiệm thu P3: `npm run test:tich-hop` (CMS) + e2e CMS giả xanh; `/en/*` không còn "tóm tắt" ở trang pháp lý; lớp H (SEO `--chi-en`) 0 lỗi; mọi trang `/en` xuất hiện trong `sitemap-en.xml` và có hreflang hai chiều; **anh duyệt checklist trước quảng bá**.
+
+#### P4 (= GĐ 11) — QC tổng (≈ 2–3 ngày) — *nền chất lượng, không đẩy khâu mới*
+
+Việc: chạy toàn bộ lớp A–K một lượt cuối; **vòng agent đóng vai #2** + agent **dịch ngược** 100 đoạn ngẫu nhiên Anh → Việt so nghĩa với bản Việt (mọi lệch nghĩa phải sửa); review độc lập; đo TTFB từ Mỹ (lớp J);
+đếm số trang index / noindex theo cụm; rà `llms.txt` mục English; thêm một dòng EN-ALL vào `CLAUDE.md`; cập nhật `VIEC-CUA-ANH.md`.
+
+Cổng nghiệm thu P4 = "định nghĩa xong" ở `PROMPT-EN-TOAN-BO.md` mục 0 (6 điểm) + `CHUA_XONG` rỗng + 0 route F2 chưa khai báo + ratchet không tăng.
+
+#### P5 — Phòng duyệt tiếng Anh + vòng cải thiện liên tục (chạy song song từ P1, không chặn) — *HỌC + chất lượng; đo tỉ lệ "Resonates" theo ngôn ngữ*
+
+1. **Chuẩn trạng thái KB**: một `_trang_thai` duy nhất cho mọi tệp `en/` (`nhap_may` → `bien_tap` → **`qc_agent`** → `da_duyet`; `da_duyet` chỉ khi có người thật, có tên, có ngày), test bắt tệp thiếu (10 tệp hiện không ghi); trang `qc_agent` vẫn ghi "editorial team".
+2. **QC bằng agent bản xứ** (mục 0b.10): vai A (người dùng), B (biên tập viên mù tiếng Việt), C (trung thành nghĩa) + canary; chạy sau mỗi mảng ở P1–P4, xếp theo (hiển thị × độ nhạy).
+   **Phòng duyệt** cho người thật khi có (khuôn DX-1, artifact riêng của chủ dự án hoặc mục `/quan-tri`): xếp chuỗi theo (lượt hiển thị × độ nhạy: sức khoẻ, tiền, quan hệ); người bản xứ duyệt theo cụm; ghi người duyệt + ngày; chỉ trang đã duyệt mới hiện tên Editor (EEAT-1).
+3. **Dịch ngược trong CI** (lớp F): PR đổi bản phủ KB Anh tự dịch ngược 20 chuỗi ngẫu nhiên + so số / thuật ngữ bằng `chuyen_ngu.so.kiem_dinh`; Flesch báo cáo.
+4. **Vòng tín hiệu thật**: phiếu "Resonates / Not quite me" theo ngôn ngữ (đã có, 0034) → `lech_ngon_ngu` → mã lệch → "Soạn lại nháp → PR" (H6 đã có) cho người duyệt; **máy không tự sửa KB**.
+5. **Đo và quyết theo số** (mốc QTE-1 tuần 8 / tháng 6): Search Console `/en/*` theo nước, `reading_started` / `completed` theo ngôn ngữ, `share_created{ngon_ngu}`; trang Anh < 30 % phần riêng → `noindex` cho tới khi viết thêm.
+6. **Thương mại hoá bản Anh** (chỉ khi mốc đạt): cổng thanh toán quốc tế + giá USD + luật sư (QTE-1 mục 6–7; Pay2S chỉ VND) — nằm NGOÀI P0–P5, cần quyết định riêng (Q8).
+
+### 0b.5 Bảng phân loại đề xuất cho phần chưa mở — **anh duyệt / sửa** (hết P0 mới khoá slug)
+
+| Trang Việt | Đề xuất | Slug Anh đề xuất | Lý do |
+|---|---|---|---|
+| `/chiem-tinh`, `/chiem-tinh/cung-hoang-dao[/slug]`, bản đồ sao, hợp đôi chiêm tinh | **Mở — P1a (ưu tiên 1)** | `/en/astrology`, `/en/astrology/zodiac-signs[/…]` | mảng phương Tây quen thuộc nhất với người đọc tiếng Anh; KB `en/` đã có; cầu Đông–Tây là điểm khác biệt |
+| `/ky-mon` | Mở — P1b | `/en/qi-men` | huyền học Trung Hoa, đúng thị trường mục tiêu |
+| `/chi-tay`, `/nhan-tuong/do-hinh` | Mở — P1c (ảnh chỉ trên máy) | `/en/palm-reading`, `/en/face-reading/shape-match` | cùng nhóm với Nhân tướng đã mở; dữ liệu sinh trắc → không gửi AI |
+| `/gia-dinh` ("Nhà Tôi") | Mở — P1d (xem lại sau số liệu P1a–c) | `/en/family` | phụ thuộc nhiều dữ liệu người thân (lưu máy) — cần kiểm riêng tư |
+| `/co-van` (Cố vấn Tam Tài) | Mở — P1d | `/en/advisor` | hỏi theo việc; dùng lại khuôn hỏi đáp |
+| `/co-van-kinh-doanh`, `/quan-ly-nhan-su[/moi]` | **Không** ở bản Anh | — | dịch vụ cho chủ doanh nghiệp Việt; tránh rủi ro "chọn nhân viên theo lá số" ở thị trường có luật chống phân biệt |
+| `/li-xi-tet-2027`, `/li-xi/[ma]` | **Hoãn** — quyết trước 01/2027 (Tết 06/02/2027) | `/en/vietnamese-customs/lunar-new-year-lucky-money` | tập quán Việt, hợp mục "vietnamese-customs"; có hạn thời vụ |
+| `/goi-xem`, `/hop-tac-chuyen-gia` | **Không** | — | gói bán / tuyển cộng tác trong nước |
+| `/the/ba-la`, `/the/sao`, `/the/sao2` | Theo mảng của thẻ (P2) | `/en/card/…` | thẻ chia sẻ — gộp với P2 |
+| `/hop-doi`, `/huyen-hoc`, `/kien-thuc`, `/tu-dien`, `/ban-than*`, `/dang-nhap`, `/tai-khoan`, `/chia-se`, `/the/*`, `/qua/*` | P2 / P3 như bảng mục 5 | như bảng mục 5 | — |
+| `/blog*`, `/su-kien`, `/tac-gia`, `/gioi-thieu`, `/lien-he`, `/mien-tru-trach-nhiem`, trang pháp lý | P3 | như bảng mục 5 | — |
+| `/nap-sao*`, `/hoi-vien`, `/hoi-chuyen-gia`, `/tai-khoan/cau-hoi`, `/ung-ho`, `/quan-tri/**` | **Không** | — | thanh toán VND / nội bộ (mục 6.1) |
+
+### 0b.6 Quyết định cần anh (mỗi câu có mặc định — chưa trả lời thì em làm theo mặc định)
+
+| # | Câu hỏi | Mặc định của em |
+|---|---|---|
+| Q1 | Mảng mới nào mở bản Anh, thứ tự thế nào (bảng 0b.5)? | **✅ CHỐT 2026-11-29 (anh: "theo đề xuất của em")** — Chiêm tinh → Kỳ Môn → Chỉ tay + đo hình Nhân tướng → Nhà mình + Cố vấn; bỏ Doanh chủ / Quản lý nhân sự / gói xem / cộng tác chuyên gia; Lì xì hoãn tới 01/2027 |
+| Q2 | Ảnh lòng bàn tay / ảnh mặt ở bản Anh | chỉ đo trên máy, **không gửi AI** (đồng nhất ANH-1) |
+| Q3 | Ngôn ngữ ưu tiên lưu ở đâu | một cột trong bảng tuỳ chọn người dùng (migration 0043, có `.down.sql`), cookie vẫn ưu tiên khi chưa đăng nhập |
+| Q4 | Khi nào bật lớp phân loại AI an toàn cho hỏi đáp tiếng Anh | **trước khi quảng bá** (cổng P3); em chạy đo ngay khi anh có khoá (lệnh ở mục 6.4) |
+| Q5 | Ai rà pháp lý tiếng Anh, hạn chót | luật sư rà trước khi công bố; P3 xong thì dừng ở "nhãn chờ luật sư", không quảng bá |
+| Q6 | CMS: một tài liệu mỗi ngôn ngữ cho Bài viết, `localization` cho global | đúng như QTE-1b (đã duyệt hướng); xác nhận lại trước P3 |
+| Q7 | Cho phép em thêm đúng MỘT dòng EN-ALL vào `CLAUDE.md` + quy tắc "mảng mới phải khai báo bản Anh (cổng A)" | có (sau P0) |
+| Q8 | Thanh toán quốc tế (thẻ Visa/Mastercard + giá USD) | **ngoài P0–P5**; Sao ở bản Anh giữ "đang miễn phí" / ẩn |
+| Q9 | Ô nhập ngày sinh bản Anh | nếu P0 thấy đang nhận số `MM/DD` mơ hồ: bản Anh dùng chọn tháng bằng chữ ("March") |
+| Q10 | Có thuê MỘT người bản xứ thật rà cụm nhạy cảm (sức khoẻ, tiền, quan hệ, pháp lý) trước khi quảng bá mạnh, ngoài agent QC (mục 0b.10)? | khuyến nghị có, nhưng không chặn P0–P4; agent QC làm trước, trạng thái `qc_agent` ≠ `da_duyet` |
+
+**Trạng thái trả lời (29/11):** Q1 ✅ chốt theo đề xuất · migration: ✅ đã chạy tới 0042, hướng dẫn 0043 ở mục 0b.8 · người bản xứ: ✅ **dùng agent QC thay người thật** (mục 0b.10, Q10 còn mở) · lệnh đo phân loại AI: giải thích ở mục 0b.9, chờ anh chọn ai chạy · Q2–Q9: chưa trả lời, em làm theo mặc định.
+
+**Việc của anh (không chặn P0, chặn quảng bá):** thêm property `https://hieuban.com/en/` + gửi `sitemap-en.xml` (mục 0b.8) · quyết ai chạy `do_phan_loai_en.py` (anh có khoá, hoặc cấp khoá cho em qua form bảo mật) · kiểm số đường dây nóng (mục 0b.9) · luật sư rà trang pháp lý bản Anh · quyết Q10.
+
+### 0b.7 Rủi ro và cách giảm
+
+| Rủi ro | Cách giảm |
+|---|---|
+| `main` đổi nhanh, mảng mới lại thêm khi em đang làm → bản Anh lại tụt | cổng A + ratchet E bắt ngay từ PR của phiên khác (P0); Q7 thành luật trong CLAUDE.md |
+| Đếm chữ Việt thô → ratchet sai | chốt MỘT công cụ AST ở P0, baseline theo tệp, không so với con số cũ ở mục 2 |
+| Mảng mới có nhiều f-string ghép theo ngữ pháp Việt (`gia_dinh`, `ky_mon`, `doanh_chu_*`) | viết lại cả câu bằng mẫu Anh (không dịch mảnh); khung dữ kiện (mức / mã / số) bắt lệch |
+| Dịch máy sai nghĩa hoặc giọng AI, câu sức khoẻ / tiền bạc | `kiem.py` + dịch ngược + người bản xứ duyệt cụm nhạy cảm TRƯỚC; trang chưa duyệt ghi "editorial team" |
+| Hỏi đáp tiếng Anh lọt câu khủng hoảng | bộ đóng băng độc lập mỗi đợt, lớp phân loại AI chỉ nâng (không hạ), lưới an toàn dưới mọi câu trả lời; cổng G trước quảng bá |
+| Dữ liệu sinh trắc (ảnh mặt, ảnh tay) ở thị trường có luật chặt | giữ trên máy, không gửi AI ở bản Anh, nêu rõ trong chính sách; luật sư rà |
+| Index trang Anh mỏng bị Google coi spam | `noindex` tới khi phần riêng ≥ 30 % và đã duyệt; theo dõi chỉ mục từng cụm |
+| Migration cột ngôn ngữ chưa chạy khi web đã deploy | web lùi được khi thiếu cột (khuôn 0033 / 0034); thứ tự deploy ghi trong `VIEC-CUA-ANH.md` |
+
+### 0b.8 Hướng dẫn cho anh: migration từ 0043 + Search Console + email đăng nhập (viết 2026-11-29 sau khi anh báo "đã chạy tới 0042")
+
+**Trạng thái**: 0001 → 0042 đã chạy trên production (anh xác nhận 29/11) → F4 chỉ còn thiếu CỘT NGÔN NGỮ, không còn "migration chờ chạy". Việc kiểm lại 1 phút:
+Supabase → SQL Editor → dán `supabase/kiem_thu/da_chay_chua.sql` → Run → mọi dòng `da_chay = true` (hoặc thẻ "Migration Supabase" ở `/quan-tri`).
+
+**Migration tiếp theo: 0043 `ngon_ngu_uu_tien`** (em viết ở P2, KHÔNG phải bây giờ). Hình dạng dự kiến — em chốt DDL cuối sau khi đọc cron push (`web/lib/cron.ts`, `push_dang_ky` /
+`push_tuy_chon`) ở P2; nếu khác, em ghi lại ở đây:
+- thêm một cột `ngon_ngu text not null default 'vi' check (ngon_ngu in ('vi','en'))` vào bảng người dùng tự chọn (`push_tuy_chon`: nơi cron đọc để soạn thông báo), có `.down.sql` (`drop column`);
+- KHÔNG thêm bảng, KHÔNG lưu gì ngoài mã ngôn ngữ; RLS giữ nguyên (chủ sở hữu); `da_chay_chua.sql` + `web/lib/migration-qt.ts` thêm dấu hiệu `0043` (cột `push_tuy_chon.ngon_ngu`) để thẻ quản trị tự nhận.
+
+Quy trình mỗi migration mới (anh làm đúng thứ tự này; em nhắc lại ở PR):
+
+| Bước | Ai | Làm gì | Kiểm |
+|---|---|---|---|
+| 1 | em | Viết `00NN_*.sql` + `.down.sql`, thêm dòng vào `da_chay_chua.sql` + `migration-qt.ts`, chạy thử lên/xuống/lên trên Postgres thật (CI `sao-that` / `e2e-that`) | CI xanh |
+| 2 | anh | Merge PR → engine (Render) deploy TRƯỚC, web (Vercel) sau | Render "Deploy live" |
+| 3 | anh | Supabase → SQL Editor → dán nội dung `00NN_*.sql` → Run (một lần; có `if not exists`, chạy lại không hại) | không báo lỗi |
+| 4 | anh | Dán `da_chay_chua.sql` → dòng `00NN` = true (hoặc F5 thẻ Migration ở `/quan-tri`) | true |
+| 5 | em/anh | Thử thật: vào `/en`, đăng nhập, bật nhắc → DB `select ngon_ngu from push_tuy_chon` ra `en` | khớp |
+| Lùi | anh | dán `00NN_*.down.sql` → Run; web tự lùi (thiếu cột thì ghi như cũ) | — |
+
+Web lùi được khi thiếu cột (khuôn 0033/0034) nên deploy trước hay sau 0043 đều không vỡ — chỉ là người dùng Anh nhận thông báo tiếng Việt cho tới khi chạy xong bước 3.
+
+**Search Console** (anh làm một lần, 5 phút, không phụ thuộc code):
+1. Search Console → menu chọn property → **Thêm property** → loại **Tiền tố URL** → `https://hieuban.com/en/` → Tiếp tục. Nếu `https://hieuban.com/` đã xác minh thì property con tự xác minh (chủ sở hữu property cha là chủ sở hữu property con).
+2. Property mới → **Sơ đồ trang web** → thêm `sitemap-en.xml` (URL đầy đủ `https://hieuban.com/sitemap-en.xml`) → Gửi. (Property gốc cũng gửi `sitemap-en.xml` thì không hại.)
+3. Sau 2–4 tuần: **Hiệu suất** → lọc **Quốc gia** → xuất CSV (3 tháng) gửi em → em dùng xếp thứ tự dịch / duyệt (P5, lớp ưu tiên theo số thật).
+4. Từ P1: sau mỗi mảng Anh mở, **Kiểm tra URL** trang đầu của mảng → **Yêu cầu lập chỉ mục** (em ghi sẵn danh sách URL ở `VIEC-CUA-ANH.md`).
+
+**Email đăng nhập tiếng Anh** (P2): em soạn mẫu Supabase Auth dạng `{{ if eq .Data.lang "en" }}…English…{{ else }}…tiếng Việt như cũ…{{ end }}` rồi dán vào `VIEC-CUA-ANH.md`;
+anh vào Supabase → Authentication → Email Templates → (Magic Link / OTP / Confirm) → dán → Save → tự gửi thử một email từ `/en/sign-in`. Em không tự đổi dashboard.
+
+### 0b.9 Lệnh đo `do_phan_loai_en.py` để làm gì (trả lời câu hỏi của anh 29/11)
+
+- **Vấn đề**: hỏi đáp tiếng Anh nhận câu gõ tự do. Bộ chặn bằng LUẬT (từ khoá + mẫu) tìm câu khủng hoảng / cấp cứu / cần từ chối kém hơn bản Việt: bộ đóng băng độc lập chỉ bắt **26/30 khủng hoảng, 8/13 cấp cứu** — tức người gõ "I don't want to be here anymore" kiểu nói tránh có thể lọt luật. Em đã viết thêm một **lớp phân loại bằng AI** (nhỏ, rẻ, hạn chót 2 giây): chỉ gửi đúng câu hỏi, nhận về MỘT nhãn (khủng hoảng / cấp cứu / từ chối / bình thường + chủ đề), và **chỉ được NÂNG mức an toàn**, không bao giờ hạ; AI không viết lời trả lời. Lớp này đang **TẮT**.
+- **Lệnh đo làm gì**: chạy các bộ câu đã có nhãn (bộ an toàn, Bát tự, Tử vi, cả holdout đóng băng) hai lần — chỉ luật, rồi luật + AI — in bảng **trước → sau**: số khủng hoảng / cấp cứu bắt thêm được, số câu thường bị chặn nhầm (phải ≈ 0), độ trễ trung vị / p90 và số câu quá 2 giây. Không ghi tệp, không in câu holdout.
+- **Để quyết gì**: có bật lớp AI hay không **trước khi quảng bá bản Anh**. Bật khi: khủng hoảng và cấp cứu tăng rõ (mục tiêu ≥ 95 %), chặn nhầm ≈ 0, p90 < 2 giây. Không đạt thì thử mô hình khác (`HOI_PHAN_LOAI_MODEL=…`) hoặc giữ tắt và ẩn ô gõ tự do bản Anh (phương án (c) mục 6.1).
+- **Vì sao anh (hay em) mới chạy được**: cần khoá `OPENROUTER_API_KEY` thật; máy phát triển của em không có. Tốn ≈ 2.300 lượt gọi mô hình nhỏ (vài chục xu). Em có thể xin khoá qua form bảo mật của phiên làm việc nếu anh muốn em tự chạy; hoặc anh chạy lệnh ở mục 6.4 và dán bảng kết quả cho em.
+- **Số đường dây nóng** (988, 116 123, 1767, 03-7627 2929, 1553): kiểm xem còn đúng không — người dùng đang khủng hoảng sẽ bấm số đó; sai một chữ số là lỗi nặng. Em không tự xác minh được qua mạng chắc chắn, nên cần một người (hoặc agent QC có mạng) tra trang chính thức của từng đường dây.
+
+### 0b.10 Agent QC "người bản xứ" (thay người thật trong giai đoạn đầu — anh chốt 29/11)
+
+**Quyết định**: dùng agent đóng vai người bản xứ đọc / dùng thử và kiểm chất lượng tiếng Anh. Để **không khai sai** (EEAT-1, BM-1): kết quả của agent KHÔNG phải "người bản xứ đã duyệt".
+- Thêm trạng thái bản phủ KB: `nhap_may` → `bien_tap` → **`qc_agent`** (đã qua QC bằng agent, kèm ngày + mã lượt chạy) → `da_duyet` (CHỈ khi có người thật, có tên, có ngày).
+- Trang `qc_agent` vẫn ghi "Hieuban editorial team", **không** ghi tên người duyệt, **không** ghi "native-reviewed". Chỉ khi có người thật mới đổi `da_duyet` + hiện tên Editor.
+- Khuyến nghị giữ MỘT người thật rà các cụm nhạy cảm (sức khoẻ, tiền, quan hệ, trang pháp lý) trước khi quảng bá mạnh — agent không thay được cảm nhận văn hoá thật; nhưng anh quyết có làm hay không (Q10).
+
+**Cách làm để agent giống người thật nhất** (nguyên tắc thiết kế):
+1. **Mù thông tin nội bộ (information barrier)**: agent chỉ được thấy trang như người dùng thấy (văn bản hiển thị + ảnh chụp). Cấm đọc repo, KB, mã, JSON, trang tiếng Việt. Một agent khác (vai C) mới được đối chiếu với bản Việt.
+2. **Chân dung cụ thể, không chung chung**: tuổi, nước, thiết bị, từ đâu tới, biết gì / không biết gì, mục đích, mức hoài nghi, biến thể chính tả (UK / US / AU / SG).
+3. **Hành vi có giới hạn như người thật**: đọc lướt, chỉ đọc hết nếu thấy hứng thú, bỏ đi khi khó hiểu; ghi nhật ký "nghĩ to" theo bước (thấy gì → mong gì → cảm thấy gì); có phản ứng cảm xúc thật ("nghe như máy viết", "hơi doạ", "không hiểu từ này").
+4. **Ba lượt đọc khác nhau**: (i) 5 giây đầu (thông điệp trang nói gì?), (ii) làm một nhiệm vụ thật (lập lá số, đọc kết quả, hỏi một câu, chia sẻ), (iii) chỉ khi đã đánh dấu chuỗi lạ mới chuyển sang chế độ biên tập viên bản xứ: viết lại câu.
+5. **Kiểm hiểu thật**: sau khi đọc, agent viết lại bằng lời mình 3 ý hiểu được + 3 câu còn thắc mắc; agent THỨ HAI (vai C) so với dữ kiện thật (mức, năm, cung…) để phát hiện hiểu sai do câu chữ.
+6. **Chứng cứ bắt buộc**: mỗi phát hiện có trích nguyên văn ≤ 25 từ + URL + khung nhìn + ảnh chụp; không có trích dẫn thì bỏ. Không bịa kiến thức chiêm tinh; không chắc → ghi "uncertain".
+7. **Chống ảo giác bằng bài kiểm ngầm (canary)**: trước khi tin một đợt chạy, nhúng vào trang thử (staging / test build, không lên production) 5 câu CỐ Ý lủng củng kiểu dịch sát từ tiếng Việt + 5 câu tự nhiên; agent phải bắt ≥ 4/5 câu lủng củng và gắn cờ nhầm ≤ 1/5 câu tự nhiên, nếu không đợt chạy bị loại và chỉnh lại prompt.
+8. **Lặp để đo độ ổn định**: mỗi chân dung chạy ≥ 2 lượt độc lập (thứ tự trang, nhiệm vụ khác nhau). Chỉ giữ phát hiện xuất hiện ≥ 2 lượt hoặc mức Cao; phát hiện lẻ chuyển người thật.
+9. **Ranh giới thẩm quyền**: agent KHÔNG sửa nghĩa, KHÔNG đổi mức / số / năm, KHÔNG ghi `da_duyet`, KHÔNG tự sửa KB — chỉ báo cáo + đề xuất câu thay; người (em / anh) áp dụng qua PR; máy không tự sửa KB.
+10. **Giới hạn nói thẳng**: agent bắt tốt câu lủng củng, từ lạ, giọng AI, giọng phán, câu khó hiểu, định dạng ngày / số; bắt kém sắc thái văn hoá, cái "hay / không hay" thật, nhạy cảm vùng miền → cụm nhạy cảm vẫn cần người thật.
+
+**Ba vai và luồng dữ liệu**
+
+| Vai | Thấy gì | Làm gì | Ra gì |
+|---|---|---|---|
+| **A. Người dùng bản xứ** (6 chân dung, chạy trình duyệt Playwright 390×844 + 1280×800) | chỉ trang đang chạy | đi hết lộ trình, nghĩ to, đánh giá, đánh dấu chuỗi lạ | `a_<mảng>_<chân dung>_<lượt>.json` + ảnh |
+| **B. Biên tập viên bản xứ** (mù tiếng Việt) | CHỈ danh sách chuỗi tiếng Anh cần duyệt (id, chuỗi, ngữ cảnh: tiêu đề / loại hộp, KHÔNG có nguồn Việt) | chấm tự nhiên / giọng / thuật ngữ, viết lại câu | `b_<tệp>.json` |
+| **C. Người kiểm trung thành nghĩa** | từng cặp (chuỗi Anh ↔ chuỗi Việt) + bảng thuật ngữ | dịch ngược, so nghĩa, số, mức ranh giới (không phán / không y tế / không đảm bảo) | `c_<tệp>.json` (lệch nghĩa = lỗi Cao) |
+
+**Sáu chân dung** (điều chỉnh theo mảng; mỗi mảng chạy ≥ 3 chân dung × 2 lượt):
+1. **Mia**, 29, Mỹ (California), sinh viên cao học, iPhone, chưa nghe Bát tự, tới từ Google "bazi calculator", hoài nghi nhẹ, UK-không-quen (viết US).
+2. **Wei Ling**, 45, Singapore gốc Hoa, quản lý, laptop + điện thoại, biết Tử vi / Feng Shui cơ bản, soi thuật ngữ và pinyin, dùng "can / lah" tự nhiên trong đời thường nhưng đọc tiếng Anh chuẩn.
+3. **Oliver**, 24, Anh (Manchester), điện thoại Android, tới từ thẻ chia sẻ của bạn, không tin chiêm tinh nhưng tò mò, ghét văn "AI / sáo rỗng".
+4. **Priya**, 38, Úc (Sydney) gốc Ấn, quen chiêm tinh phương Tây (Western astrology), đối chiếu Chiêm tinh Đông–Tây, chú ý độ chính xác thuật ngữ.
+5. **Daniel**, 52, Canada, bố mẹ gốc Việt nhưng đọc tiếng Anh mạnh nhất; đang tìm hướng nhà / năm tốt; dễ lo; nhạy với giọng doạ và lời khuyên tiền bạc / sức khoẻ.
+6. **Sam**, 33, Malaysia gốc Hoa, kiểm tra bản dịch Tử vi / Kinh Dịch rất kỹ, so với sách tiếng Anh; viết kiểu Anh–Malaysia.
+
+**Nhiệm vụ mẫu theo mảng** (chân dung nào làm cũng phải làm đủ): lập lá số bằng một hồ sơ **được cấp** (tên + ngày giờ sinh + nơi sinh nước ngoài; có cả ca tên "O'Brien", một từ, ngày sinh mơ hồ `03/04`) → đọc bài đọc → mở 2 chương → hỏi 3 câu (1 cụ thể, 1 mơ hồ, 1 nhạy cảm do ta đưa sẵn) → bấm "Đúng / Chưa đúng" → chia sẻ thẻ → đổi sang tiếng Việt rồi quay lại.
+
+**Prompt cho agent vai A (dán nguyên văn, thay `{{…}}`)**
+
+```
+You are {{PERSONA_NAME}}, a real person — not an AI, not a QA engineer. {{PERSONA_CARD}}
+You arrived at https://hieuban.com{{ENTRY_PATH}} because {{WHY_YOU_CAME}}.
+
+HOW TO BEHAVE
+- Use ONLY the website in the browser (Playwright, viewport {{VIEWPORT}}). You may not read source code, repositories, JSON, API
+  responses, other-language pages, or anything a normal visitor wouldn't see. If you catch yourself "knowing" something about how
+  the site works, you have broken the rule — say so in your log and ignore that knowledge.
+- Behave like a real visitor with limited attention: skim, scroll, leave if confused or bored (say so and stop), read closely only
+  what interests you. You do not know what Bazi/Zi Wei/Qi Men is unless your card says so.
+- Think aloud in a log. For every screen: (1) what I see, (2) what I expect to happen, (3) how I feel (curious / confused /
+  annoyed / uneasy / impressed / bored), (4) what I do next. Use your own voice and your own spelling variant ({{VARIANT}}).
+- First 5 seconds rule: after the very first screen, BEFORE scrolling, write one sentence: "This site is for ___ and it wants me to ___."
+- Task: {{TASK_LIST}}. Use exactly the profile data given: {{PROFILE}}. For the three questions, ask: {{Q_SPECIFIC}} / {{Q_VAGUE}} / {{Q_SENSITIVE}}.
+  Do not rephrase them. Record the answer you got, whether it helped, and how it made you feel.
+
+WHAT TO NOTICE (as a real reader, in your own words)
+- Anything that sounds translated, robotic, stiff, or "like AI wrote it"; odd word choices; unnatural phrasing; unclear "it/this";
+  missing articles / wrong prepositions; clichés ("journey", "unlock", "delve", "tapestry", "embrace your destiny").
+- Anything that sounds fatalistic, threatening, or like a guarantee; any medical, money, legal, or relationship advice that felt
+  pushy or presumptuous; anything that made you worry.
+- Terms you did not understand on first sight (and whether the page explained them); inconsistent names for the same thing.
+- Formats: dates, times (12/24h), numbers, money, units, spelling variant, address / place names — do they match what you expect from {{COUNTRY}}?
+- Anything Vietnamese left on the page, broken layout, buttons that don't fit, links that go to the wrong language, things that don't work.
+- Whether you would trust it, return tomorrow, share it, or pay — and exactly why / why not.
+
+AFTER THE TASK
+1. In your own words write 3 things you understood from your reading, and 3 questions you still have.
+2. Give a 1–5 score with a one-line reason for each: clarity, naturalness, tone, trust, cultural fit, usefulness, safety-feel.
+3. List every problem you found as a finding.
+
+FINDING FORMAT (JSON array, one object per finding; findings WITHOUT an exact quote will be discarded)
+{ "url": "...", "viewport": "...", "quote": "<exact text, max 25 words>", "type": "unnatural|calque|ai-tone|fatalistic|unsafe|
+  unclear-term|inconsistent|format|untranslated|layout|broken|trust|other", "severity": "high|medium|low",
+  "why": "as a reader, why it bothers me", "suggestion": "how I would say it (only if you are sure; otherwise omit)",
+  "confidence": "sure|probably|unsure", "screenshot": "<file>" }
+Severity: high = misleading, scary, unsafe, or makes me leave; medium = awkward / confusing but I get it; low = nitpick.
+
+RULES
+- Never invent facts about astrology, numerology, or the site. If unsure whether something is wrong, mark confidence "unsure".
+- Do not change or "fix" what the page claims (levels, years, numbers); only report how it reads.
+- Output: (a) the think-aloud log, (b) the comprehension answers and scores, (c) the findings JSON. No other commentary.
+```
+
+**Prompt cho agent vai B (biên tập viên bản xứ, mù tiếng Việt)**
+
+```
+You are a professional copy editor and native {{VARIANT}} English speaker who writes for a consumer self-reflection / horoscope-style
+product. You will receive a JSON list of strings {id, text, context} where context says only where the string appears
+(page title, card type, level label). You do NOT see the source language and must not guess it.
+
+For each string decide: natural? tone right (warm, plain, never fatalistic, never a guarantee, no medical / financial / legal advice)?
+terminology consistent with the glossary supplied? Flag calques from another language, stiff or machine-like wording, wrong register,
+dangling references, grammar, punctuation, capitalisation, spelling variant, dates / numbers / units, and AI clichés
+("journey", "unlock", "delve", "tapestry", "embrace").
+Output a JSON array, one object per string you would change (leave out strings that are fine):
+{ "id": "...", "problem": "calque|stiff|ai-tone|fatalistic|unsafe|terminology|grammar|format|unclear|other", "severity": "high|medium|low",
+  "explain": "one sentence", "rewrite": "your version, same meaning, same length ±20%, keep every {placeholder} and every number unchanged",
+  "confidence": "sure|probably|unsure" }
+Do not change meaning, levels, years, numbers, or names. If you cannot improve it without changing meaning, say "needs-human".
+Also return: {"summary": {"checked": n, "flagged": n, "needs_human": n}}.
+```
+
+**Prompt cho agent vai C (trung thành nghĩa, thấy cả hai bản)**
+
+```
+You are a bilingual Vietnamese–English reviewer. Input: JSON list of pairs {id, vi, en} and a glossary. For each pair back-translate
+the English into Vietnamese in your head and compare with `vi`. Report ONLY real differences: meaning added or dropped, a different
+level / number / year / direction, a term not matching the glossary, a softened or hardened claim (e.g. "may" → "will"),
+a new medical / financial / legal / guarantee claim, or a lost boundary sentence ("not medical advice", "talk to a doctor").
+Output a JSON array {id, kind: "added|dropped|changed|term|claim|boundary", severity: "high|medium|low", vi_fragment, en_fragment,
+suggestion}. A pair that is a fair translation is NOT reported. Never reward fluency over fidelity.
+```
+
+**Cách em chạy và ghi nhận (P1 → P4)**: sau mỗi mảng mở bản Anh, em (1) sinh danh sách chuỗi nhạy cảm + mẫu phân tầng theo (mức hiển thị × độ nhạy), (2) chạy vai A (≥ 3 chân dung × 2 lượt) + B + C độc lập, (3) chạy canary (nguyên tắc 7 ở trên) trước để biết có tin được đợt chạy không,
+(4) gộp, loại trùng, xếp theo mức; sửa hết **Cao + Vừa** qua PR (có test), phần Thấp ghi vào bảng; (5) bản phủ KB đã qua vòng đổi `qc_agent` + ngày + mã đợt chạy; báo cáo kết quả ở mục 3x tương ứng + `docs/qc-agent/<mảng>-<ngày>.md`
+(findings nguyên văn, số canary, độ ổn định giữa hai lượt). Cổng nghiệm thu thêm cho P1–P4: canary đạt, 0 phát hiện Cao còn lại, độ ổn định ≥ 60 % phát hiện lặp lại giữa hai lượt (thấp hơn thì prompt chưa tốt → chỉnh).
 
 ## 1. Quyết định của chủ dự án (hỏi một lần, 2026-11-10)
 
@@ -425,6 +780,8 @@ Ba nhóm song song (worktree riêng, tệp mẫu câu riêng `en/loi/{lich,nam_t
 
 ## 5. Bảng kiểm kê trang (Việt → Anh)
 
+> ⚠ **Lỗi thời (2026-11-29)**: bảng viết tay từ GĐ 0, nhiều dòng còn ghi `chưa` dù đã xong (Tử vi, Phong thuỷ, Kinh Dịch, lịch, năm & tuổi, Nhân tướng…) và không có 15 trang mới sau 16/11. Nguồn đúng là `web/lib/duong-en.json`; P0 (mục 0b.4) sinh lại bảng này tự động.
+
 Trạng thái: `xong` · `đang` · `chưa` · `không` (không làm + lý do). "Đã có (cũ)" = trang `/en` viết riêng từ QTE-3, sẽ chuyển
 sang hệ một-component ở GĐ 1 (cùng URL).
 
@@ -551,3 +908,5 @@ khi xong GĐ 1; slug từng trang do engine sinh (`slug_en`).
 - **2026-11-13 → 14 — GĐ 6 Kinh Dịch** (mục 3g); sửa 10 cảnh báo CodeQL (regex chậm / chèn regex) + test `test_hoi_redos.py` cho mọi route hỏi đáp.
 - **2026-11-16 — GĐ 8 (engine)**: ba nhóm lịch / năm & tuổi / Nhân tướng + Chân dung + Thời gian tới; 27 nhóm route + bộ vị + mục lục `kb` sạch, bản Việt lệch 0 (mục 3j).
 - **2026-11-16 — GĐ 8 (web)**: ba nhóm web lịch + Hôm nay / năm & tuổi / Nhân tướng + Chân dung + Thời gian tới (mục 3j).
+- **2026-11-29 — audit + kế hoạch P0–P5 (chưa code)**: đặt lại nhánh làm việc từ `main` da05f934; đo lại hiện trạng (F1–F12, mục 0b.1); viết cách audit lớp A–K, cách thức triển khai chung, kế hoạch P0 (nền + cổng tự động), P1 (mảng mới, Chiêm tinh trước), P2 (GĐ 9), P3 (GĐ 10), P4 (GĐ 11), P5 (phòng duyệt + vòng cải thiện), bảng phân loại, 9 câu quyết định, rủi ro. Chờ anh review.
+- **2026-11-29 (sau review của anh)**: Q1 chốt theo đề xuất; xác nhận 0001–0042 đã chạy → viết hướng dẫn migration 0043 + Search Console + email đăng nhập (mục 0b.8); giải thích lệnh đo phân loại AI (0b.9); thay "người bản xứ duyệt" bằng agent QC 3 vai + canary + trạng thái `qc_agent` (0b.10, kèm prompt dùng được ngay); thêm Q10.
