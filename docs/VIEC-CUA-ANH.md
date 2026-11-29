@@ -12,6 +12,17 @@
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0q. NAP-QR — nạp Sao ngay trong hieuban.com (29/11/2026, `docs/NAP-QR-TRONG-SITE.md`)
+- [ ] **Hỏi Pay2S một câu**: "Khách chuyển khoản bằng mã VietQR do website tự tạo (đúng số tài khoản, số tiền, nội dung
+  `HBT…` như trang Pay2S) thì Pay2S có bắn IPN về `/api/thanh-toan/webhook/pay2s` không?" — không bắn thì Sao vẫn vào nhờ
+  webhook ngân hàng + đối soát, chỉ chậm hơn vài giây.
+- [ ] Kiểm Pay2S → Hook giao dịch ngân hàng đã bật và Vercel (web) có `PAY2S_HOOK_TOKEN` (≥ 16 ký tự). Đây là đường báo tiền
+  chính khi khách quét mã của website.
+- [ ] Vercel (web) thêm `PAY2S_TEN_CHU_TK` = tên chủ tài khoản in hoa không dấu (vd `NGUYEN DUC LUAN`) để hộp nạp ghi tên chủ
+  tài khoản như app ngân hàng hiện (không đặt thì hộp chỉ ghi tên ngân hàng). Redeploy.
+- [ ] Sau deploy: nạp thử 1 gói nhỏ bằng điện thoại thật — bấm "Lưu ảnh QR", mở app ngân hàng → Quét QR → chọn ảnh, chuyển;
+  quay lại tab: hộp phải báo "Đã nhận … Sao" và tự mở chương. Kiểm app ngân hàng hiện đúng số tiền + nội dung.
+
 ### 00a. PR #371 (CHANG-0-1-V2) — sau khi merge
 
 - [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** (web mới đọc `chuoi_chuyen_ky.ma_mau`, `ung_dung_co_dien.diem_hoc_thuat`, `go_nut_doi_song.du_kien_la_so` và gửi `gio` tuỳ chọn ở `/quan-ly-nhan-su`).

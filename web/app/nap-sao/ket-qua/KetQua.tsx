@@ -4,9 +4,7 @@ import Link from "@/components/khung/Lien";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ghi } from "@/lib/do-luong";
-import { metaPurchase } from "@/lib/meta-pixel";
-import { googlePurchase } from "@/lib/google-qc";
+import { ghiDaTra } from "@/lib/thanh-toan/ghi-da-tra";
 import { supabase } from "@/lib/supabase/trinh-duyet";
 import { QUAY_VE } from "@/lib/sao-client";
 import { maDonQuayVe } from "@/lib/thanh-toan/ma-don";
@@ -47,16 +45,7 @@ export function KetQua() {
       const d = (await r.json()) as Don;
       setDon(d);
       if (d.trang_thai === "da_tra") {
-        // Mỗi đơn ghi một lần (tải lại trang kết quả không đếm thêm).
-        const k = `nap:da-ghi:${d.ma_don}`;
-        let daGhi = false;
-        try { daGhi = localStorage.getItem(k) === "1"; localStorage.setItem(k, "1"); } catch { /* bỏ qua */ }
-        if (!daGhi) {
-          ghi("payment_succeeded", { so_sao: d.sao, kind: d.loai ?? "sao" });
-          metaPurchase(d.so_tien, d.ma_don, d.loai ?? "sao");   // Meta Pixel: Purchase (mỗi đơn một lần, cùng khoá với payment_succeeded)
-          googlePurchase(d.so_tien, d.ma_don, d.loai ?? "sao");   // QC-G: dataLayer → GA4 purchase + thẻ Google Ads
-          if (d.loai === "hoi_vien") ghi("membership_activated", { kind: "hoi_vien" });
-        }
+        ghiDaTra(d);   // mỗi đơn ghi một lần (dùng chung hộp nạp trong site)
         return;
       }
       if (d.trang_thai !== "cho" || dung) return;

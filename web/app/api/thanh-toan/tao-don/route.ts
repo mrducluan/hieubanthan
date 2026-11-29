@@ -9,6 +9,7 @@ import { cauHinhPay2s, maPay2s, taoLink } from "@/lib/thanh-toan/pay2s";
 import { siteUrl } from "@/lib/seo";
 import { ghiMetaDon } from "@/lib/meta-capi";
 import { ghiGoogleDon } from "@/lib/google-offline";
+import { thongTinChuyenKhoan } from "@/lib/thanh-toan/chuyen-khoan";
 
 const Vao = z.union([
   z.object({ goi: z.string().regex(/^[a-z0-9_]{2,30}$/) }),
@@ -54,9 +55,11 @@ export async function POST(req: Request) {
   await ghiGoogleDon(khachDichVu(), d.ma_don, (tho as { google?: unknown } | null)?.google as never, dongYMeta);
   const ketQua = `${siteUrl()}/nap-sao/ket-qua?ma=${d.ma_don}`;
   const loai = hoiVien ? "hoi_vien" : "sao";
+  // NAP-QR: thông tin để hộp nạp tự hiện mã VietQR ngay trong site (trình duyệt cũ vẫn dùng checkoutUrl).
+  const chuyen_khoan = thongTinChuyenKhoan({ ...d, loai }, cong);
   if (cong === "gia") {
     return NextResponse.json({ ma_don: d.ma_don, so_tien: d.so_tien, sao: d.sao, cong, loai, hang: d.hang, nang_hang: d.nang_hang,
-      checkoutUrl: `/nap-sao/gia?ma=${d.ma_don}` });
+      checkoutUrl: `/nap-sao/gia?ma=${d.ma_don}`, chuyen_khoan });
   }
   const c = cauHinhPay2s()!;
   try {
@@ -68,7 +71,7 @@ export async function POST(req: Request) {
     });
     await khachDichVu()?.rpc("gan_link_don", { p_ma_don: d.ma_don, p_link_id: ma });
     return NextResponse.json({ ma_don: d.ma_don, so_tien: d.so_tien, sao: d.sao, cong, loai, hang: d.hang, nang_hang: d.nang_hang,
-      checkoutUrl: link.payUrl });
+      checkoutUrl: link.payUrl, chuyen_khoan });
   } catch {
     await nm.sb.rpc("huy_don_nap", { p_ma_don: d.ma_don });
     return NextResponse.json({ error: "Cổng thanh toán đang bận, thử lại sau ít phút." }, { status: 502 });
