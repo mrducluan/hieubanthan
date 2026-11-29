@@ -126,8 +126,9 @@ test("A mời B → B lưu hồ sơ → thưởng hai phía ngay · bật hoa h�
   await b.goto("/nap-sao");
   await expect(b.getByTestId("minh-bach-loi-moi")).toBeVisible();
   await b.getByTestId("nut-nap").click();
-  await b.getByRole("button", { name: "Giả lập đã trả" }).click();
-  await expect(b.getByTestId("ket-qua-nap")).toHaveAttribute("data-trang-thai", "da_tra", { timeout: 30_000 });
+  // NAP-QR: nạp ngay trên trang /nap-sao (mã VietQR), cổng giả có nút giả lập trong khung chuyển khoản.
+  await b.getByTestId("ck-gia-lap").click();
+  await expect(b.getByTestId("ck-da-tra")).toBeVisible({ timeout: 30_000 });
   const don = (await (await fetch(`${SB}/rest/v1/don_nap?user_id=eq.${await uid(EMAIL_B)}&trang_thai=eq.da_tra&select=sao`, { headers: H })).json()) as { sao: number }[];
   expect(don).toHaveLength(1);
   const hh = Math.floor((don[0]!.sao * 20) / 100);
