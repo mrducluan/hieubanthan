@@ -171,7 +171,9 @@ def test_battu_mat_theo_than():
     assert muc["mat_tieu_cuc_can_chu_y"] in d
     d = t.battu_dong({**pt, "than": "can_bang"})["hoc_tap"][0]
     assert muc["mat_tich_cuc"] not in d and muc["mat_tieu_cuc_can_chu_y"] not in d
-    assert t.battu_dong({**pt, "cach_2": {"ma": "chinh_quan", "ten": "Chính Quan cách"}}) == {}
+    d = t.battu_dong({**pt, "cach_2": {"ma": "chinh_quan", "ten": "Chính Quan cách"}})
+    assert "su_nghiep" in d and d["su_nghiep"][0].startswith(t.NHAN_THIEN_LY)
+    assert t.battu_dong({**pt, "cach_2": {"ma": "khong_co", "ten": "Khác"}}) == {}
 
 
 def test_battu_ban_anh():

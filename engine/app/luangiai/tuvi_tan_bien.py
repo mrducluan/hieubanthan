@@ -1,0 +1,169 @@
+# -*- coding: utf-8 -*-
+"""Tầng LUẬN GIẢI — Đánh giá điều kiện tất định theo *Tử Vi Đẩu Số Tân Biên* (Thái Thứ Lang, 1956).
+
+Thuần, tất định, KHÔNG đổi mức / hộp / `ma_mau` / cốt lõi.
+Chỉ nối tối đa 1 dòng căn cứ nổi bật nhất toàn báo cáo để giữ dung lượng gọn nhẹ (không chạm trần 200 KB)
+và giữ nguyên số dòng căn cứ giữa bản Việt và bản Anh."""
+from __future__ import annotations
+
+from app import ngon_ngu
+from app.kb import tuvi_tan_bien_kb as kb
+
+_EN_DUOI = "editorial summary available in Vietnamese"
+_TU_MO = {"Thìn", "Tuất", "Sửu", "Mùi"}
+_TPVT = {"Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"}
+_CNDL = {"Thiên Cơ", "Thái Âm", "Thiên Đồng", "Thiên Lương"}
+_SPLT = {"Thất Sát", "Phá Quân", "Liêm Trinh", "Tham Lang"}
+
+
+def _dong(ma: str, su_kien: str, mat: tuple[str, ...]) -> str:
+    muc = kb.tra_quy_tac(ma)
+    if not muc:
+        return ""
+    if not ngon_ngu.la_viet():
+        return f"{kb.NHAN_TAN_BIEN_EN} — {muc['ten_en']} ({_EN_DUOI})"
+    loi = [muc["nghia_doi_thuong"].strip()]
+    if "tich_cuc" in mat:
+        loi.append(muc["mat_tich_cuc"].strip())
+    if "tieu_cuc" in mat:
+        loi.append(muc["mat_tieu_cuc_can_chu_y"].strip())
+    trang = (muc.get("sach_ghi") or {}).get("trang") or ""
+    nguon_trang = f" ({trang})" if trang else ""
+    return f"{kb.NHAN_TAN_BIEN}{nguon_trang} — {muc['ten']}: {su_kien}. " + " ".join(loi)
+
+
+def _cung_theo_ten(ls: dict, ten: str) -> tuple[int, dict] | tuple[None, None]:
+    for i, c in enumerate(ls.get("cung") or []):
+        if c.get("ten") == ten:
+            return i, c
+    return None, None
+
+
+def _ten_sao(ds: list | None) -> set[str]:
+    ra: set[str] = set()
+    for x in ds or []:
+        if isinstance(x, dict):
+            ten = x.get("ten") or x.get("sao")
+            if ten:
+                ra.add(str(ten))
+        elif x:
+            ra.add(str(x))
+    return ra
+
+
+def phat_hien_nam_phai(ls: dict) -> list[tuple[str, str, str, tuple[str, ...]]]:
+    """Phát hiện các cách cục đặc trưng Nam Phái (Thái Thứ Lang, 1956) khớp trên lá số Tử Vi `ls`."""
+    cung = ls.get("cung") or []
+    if len(cung) != 12:
+        return []
+    ket: list[tuple[str, str, str, tuple[str, ...]]] = []
+
+    i_menh, c_menh = _cung_theo_ten(ls, "Mệnh")
+    i_tai, c_tai = _cung_theo_ten(ls, "Tài Bạch")
+    i_quan, c_quan = _cung_theo_ten(ls, "Quan Lộc")
+    if i_menh is None or c_menh is None:
+        return []
+
+    ct_menh = _ten_sao(c_menh.get("chinh_tinh"))
+    ct_tai = _ten_sao((c_tai or {}).get("chinh_tinh"))
+    ct_quan = _ten_sao((c_quan or {}).get("chinh_tinh"))
+    ct_mtq = ct_menh | ct_tai | ct_quan
+
+    # 1. Kim Sán Quang Huy: Thái Dương thủ Mệnh hoặc Tài Bạch tại Ngọ (tr. 229)
+    if ("Thái Dương" in ct_menh and c_menh.get("chi") == "Ngọ") or (
+        c_tai and "Thái Dương" in ct_tai and c_tai.get("chi") == "Ngọ"
+    ):
+        vi_tri = "Mệnh" if ("Thái Dương" in ct_menh and c_menh.get("chi") == "Ngọ") else "Tài Bạch"
+        ket.append((
+            "kim_san_quang_huy_ngo",
+            "tong_quan",
+            f"Thái Dương tọa thủ tại cung {vi_tri} (đóng ở Ngọ)",
+            ("tich_cuc",),
+        ))
+
+    # 2. Cự Cơ Mão Dậu tại Mệnh hoặc Quan Lộc (tr. 230)
+    if ({"Cự Môn", "Thiên Cơ"} <= ct_menh and c_menh.get("chi") in ("Mão", "Dậu")) or (
+        c_quan and {"Cự Môn", "Thiên Cơ"} <= ct_quan and c_quan.get("chi") in ("Mão", "Dậu")
+    ):
+        ket.append((
+            "cu_co_mao_dau",
+            "su_nghiep",
+            "Cự Môn và Thiên Cơ đồng cung tại vị trí Mão hoặc Dậu trên trục Mệnh – Quan",
+            ("tich_cuc",),
+        ))
+
+    # 3. Tham Hỏa Tương Phùng tại Tứ Mộ ở Mệnh hoặc Quan Lộc (tr. 230)
+    for ten_c, c_obj in (("Mệnh", c_menh), ("Quan Lộc", c_quan)):
+        if c_obj and c_obj.get("chi") in _TU_MO:
+            if "Tham Lang" in _ten_sao(c_obj.get("chinh_tinh")) and "Hỏa Tinh" in _ten_sao(c_obj.get("phu_tinh")):
+                ket.append((
+                    "tham_hoa_tuong_phung_tu_mo",
+                    "tien_bac",
+                    f"Tham Lang và Hỏa Tinh đồng cung tại {ten_c} ({c_obj.get('chi')})",
+                    ("tich_cuc",),
+                ))
+                break
+
+    # 4. Tài Ấm Giáp Ấn: Thiên Tướng thủ Mệnh hoặc Tài Bạch, cung kề có Thiên Lương (tr. 229)
+    for idx_c, ten_c, c_obj in ((i_menh, "Mệnh", c_menh), (i_tai, "Tài Bạch", c_tai)):
+        if idx_c is not None and c_obj and "Thiên Tướng" in _ten_sao(c_obj.get("chinh_tinh")):
+            ke_a = _ten_sao(cung[(idx_c - 1) % 12].get("chinh_tinh"))
+            ke_b = _ten_sao(cung[(idx_c + 1) % 12].get("chinh_tinh"))
+            if "Thiên Lương" in (ke_a | ke_b):
+                ket.append((
+                    "tai_am_giap_an_phu_cuc",
+                    "tien_bac",
+                    f"Thiên Tướng tọa thủ tại cung {ten_c} có Thiên Lương kề bên nâng đỡ",
+                    ("tich_cuc",),
+                ))
+                break
+
+    # 5. Bộ tam phương chính tinh: TPVT (tr. 226), CNDL (tr. 226), SPLT (tr. 227) — yêu cầu hội đủ >=3 sao trong trục Mệnh-Tài-Quan
+    if len(ct_mtq & _TPVT) >= 3:
+        ket.append((
+            "tu_phu_vu_tuong_hoi_hop",
+            "tong_quan",
+            "Trục Mệnh – Tài – Quan hội bộ Tử Phủ Vũ Tướng",
+            ("tich_cuc",),
+        ))
+    elif len(ct_mtq & _CNDL) >= 3:
+        ket.append((
+            "co_nguyet_dong_luong_hoi_hop",
+            "su_nghiep",
+            "Trục Mệnh – Tài – Quan hội bộ Cơ Nguyệt Đồng Lương",
+            ("tich_cuc",),
+        ))
+    elif len(ct_mtq & _SPLT) >= 3:
+        ket.append((
+            "sat_pha_liem_tham_hoi_hop",
+            "su_nghiep",
+            "Trục Mệnh – Tài – Quan hội bộ Sát Phá Liêm Tham",
+            ("tich_cuc",),
+        ))
+
+    return ket
+
+
+def tuvi_dong(ls: dict, gioi_han: int = 1) -> dict[str, list[str]]:
+    """Sinh `{ma_chuong: [dong_can_cu]}` cho báo cáo Tử Vi (mặc định tối đa 1 dòng/bài để giữ ngân sách dung lượng)."""
+    ket = phat_hien_nam_phai(ls)
+    ra: dict[str, list[str]] = {}
+    dem = 0
+    for ma, ch, sk, mat in ket:
+        if ch in ra:
+            continue
+        dong = _dong(ma, sk, mat)
+        if not dong:
+            continue
+        ra[ch] = [dong]
+        dem += 1
+        if dem >= gioi_han:
+            break
+    return ra
+
+
+def ap_tuvi(ds: list[dict], ls: dict, gioi_han: int = 1) -> None:
+    dong = tuvi_dong(ls, gioi_han=gioi_han)
+    for c in ds:
+        if c["ma"] in dong:
+            c["can_cu"] = list(c.get("can_cu") or []) + dong[c["ma"]]

@@ -17,8 +17,8 @@
 
 | Mảng | Có nguyên văn đối chiếu | Tóm ý cổ thư, chưa khớp từng câu | Tiên đề logic sách hiện đại (ghi trang) | Tập quán / truyền khẩu phổ thông | Ban biên tập soạn | Nháp AI chờ chủ dự án duyệt | Tệp kỹ thuật |
 |---|---|---|---|---|---|---|---|
-| Bát tự | 3 | 1 |  | 1 | 8 |  |  |
-| Tử vi | 1 | 3 | 3 | 4 | 8 |  |  |
+| Bát tự | 3 | 1 | 1 |  | 8 |  |  |
+| Tử vi | 1 | 3 | 4 | 4 | 8 |  |  |
 | Kinh Dịch | 4 | 2 |  | 1 | 2 |  |  |
 | Phong thuỷ | 2 | 2 |  | 1 | 5 |  |  |
 | Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
@@ -89,7 +89,7 @@
 | Bát tự | `battu_luan_hoi_kb.json` |  | Ban biên tập soạn | lớp Luận theo câu hỏi Bát tự (LH-2) |
 | Bát tự | `battu_ngay_gio.json` |  | Có nguyên văn đối chiếu | TK-2: 120 bài ca chung «六X日Y時斷» quyển 8–9, mỗi câu đúng mục can ngày × giờ |
 | Bát tự | `battu_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: câu Tam Mệnh Thông Hội + Uyên Hải Tử Bình (thần sát, thập thần, lục thân, tính nết, thân thể) khớp kho nguồn |
-| Bát tự | `battu_thien_ly_menh_cao.json` |  | Tập quán / truyền khẩu phổ thông | Đợt 3: 6 quy tắc Thập Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1934 — bazi-kb). Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi tên thiên (Nhân Nguyên / Lục Thần / Cách Cục), chưa ghi số trang |
+| Bát tự | `battu_thien_ly_menh_cao.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 10 quy tắc Thập Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1934–1935 — đối chiếu số trang in thật bản 168 trang PDF & bazi-kb BAZI_QLMG_HANS), nâng lại mức luat_tom_y |
 | Bát tự | `bo_sung_nhat_chu.json` |  | Ban biên tập soạn |  |
 | Bát tự | `bo_sung_thap_than.json` |  | Ban biên tập soạn |  |
 | Bát tự | `doanh_chu_gop_von_kb.json` |  | Ban biên tập soạn | GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ |
@@ -117,6 +117,7 @@
 | Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); không nguyên văn, giữ trang để đối chiếu |
 | Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: 434 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 | Tử vi | `tuvi_sao_luu_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
+| Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 8 quy tắc & cách cục trọng tâm Tử Vi Nam Phái rút ý từ Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang, NXB Tín Đức Thư Xã 1956 — ziwei-tanbien-kb); mọi quy tắc có số trang in thật |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang |
 | Tử vi | `tuvi_tu_van_thai_tue.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb) |
 | Tử vi | `tuvi_y_bo_sung.json` |  | Tập quán / truyền khẩu phổ thông | rút ý lời giảng hiện đại, viết lại (TV-YBS) |

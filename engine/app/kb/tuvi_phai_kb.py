@@ -13,9 +13,15 @@ _SAO_VI_HAN = {
 
 _THAP_THAN_RULE = {
     "Thất Sát": "that_sat_che_kiep_cuu_tai",
+    "Chính Quan": "chinh_quan_thuan_chinh",
     "Thực Thần": "thuc_than_tuoc_tho",
+    "Thương Quan": "thuong_quan_phoi_an_tai",
     "Chính Ấn": "chinh_thien_an_ho_than",
     "Thiên Ấn": "chinh_thien_an_ho_than",
+    "Chính Tài": "chinh_thien_tai_tu_than",
+    "Thiên Tài": "chinh_thien_tai_tu_than",
+    "Tỷ Kiên": "kien_loc_nguyet_kiep_dung_than",
+    "Kiếp Tài": "kien_loc_nguyet_kiep_dung_than",
 }
 
 

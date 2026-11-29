@@ -33,8 +33,12 @@ _TEN_EN = {"thai_tue_nhap_quai": "placing the other person's Tai Sui on your cha
            "phu_the_va_phuc_duc": "reading the Spouse palace together with the Fortune palace",
            "chuyen_hoa_nang_luong_thuc_te": "turning the decade's energy into concrete work",
            "that_sat_che_kiep_cuu_tai": "Seven Killings structure",
+           "chinh_quan_thuan_chinh": "Direct Officer structure",
            "thuc_than_tuoc_tho": "Eating God structure",
+           "thuong_quan_phoi_an_tai": "Hurting Officer structure",
            "chinh_thien_an_ho_than": "Resource (Seal) structure",
+           "chinh_thien_tai_tu_than": "Wealth structure",
+           "kien_loc_nguyet_kiep_dung_than": "Establishing Fortune / Monthly Rob Wealth structure",
            "hoa_khi_cach_dieu_kien": "transformation (hua qi) structure"}
 
 # Cặp sao kẹp hai bên (một sao mỗi bên). Cát: Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn + Hoá Lộc năm sinh (song Lộc giáp).
@@ -49,8 +53,18 @@ _SAT = ("Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", 
 _CAT_HOA = ("Lộc", "Quyền", "Khoa")
 
 # Bát tự: mã cách cục (calc.battu.TEN_CACH) → (thập thần tra KB, chương hiện dòng).
-CACH_BT = {"that_sat": ("Thất Sát", "su_nghiep"), "thuc_than": ("Thực Thần", "tien_bac"),
-           "chinh_an": ("Chính Ấn", "hoc_tap"), "thien_an": ("Thiên Ấn", "hoc_tap")}
+CACH_BT = {
+    "that_sat": ("Thất Sát", "su_nghiep"),
+    "chinh_quan": ("Chính Quan", "su_nghiep"),
+    "thuc_than": ("Thực Thần", "tien_bac"),
+    "thuong_quan": ("Thương Quan", "su_nghiep"),
+    "chinh_an": ("Chính Ấn", "hoc_tap"),
+    "thien_an": ("Thiên Ấn", "hoc_tap"),
+    "chinh_tai": ("Chính Tài", "tien_bac"),
+    "thien_tai": ("Thiên Tài", "tien_bac"),
+    "kien_loc": ("Tỷ Kiên", "tong_quan"),
+    "nguyet_kiep": ("Kiếp Tài", "tong_quan"),
+}
 
 
 def _nt(ma: str) -> dict:
