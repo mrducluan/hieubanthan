@@ -47,7 +47,7 @@ def test_kb_cau_truc_va_do_tin_luat_tom_y():
     assert not HAN.search(raw), "tệp mức luat_tom_y không được chứa nguyên văn chữ Hán"
     data = json.loads(raw)
     rules = data["quy_tac_bo_chu"]
-    assert len(rules) == 10
+    assert len(rules) == 12
     cum_cam = kh.cum_cam_chung()
     for ma, r in rules.items():
         assert r.get("ten") and r.get("ten_en") and r.get("chuong_ap_dung")
@@ -62,30 +62,34 @@ def test_kb_cau_truc_va_do_tin_luat_tom_y():
             assert not tim_cum_cam(r[field], cum_cam), (ma, field)
             assert not any(tok in r[field] for tok in NOI_BO_BM1), (ma, field)
     m = kb.meta()
-    assert m["so_quy_tac"] == 10 and m["so_ca_mau"] == 8
+    assert m["so_quy_tac"] == 12 and m["so_ca_mau"] == 14
 
 
 def test_tam_ca_mau_thuc_chung_khop_hoa_giap_va_quy_tac():
     cases = kb.lay_ca_mau()
-    assert len(cases) == 8
+    assert len(cases) == 14
     rules = kb.lay_tat_ca_quy_tac()
+    so_co_quy_tac = 0
     for c in cases:
         assert TRANG.search(c["trang"]), c["ma"]
-        assert c["quy_tac_lien_quan"] in rules, c["ma"]
         tru = c["tru"]
         assert len(tru) == 4
         for p in tru:
             ic = bt_calc.CAN.index(p["can"])
             iz = bt_calc.CHI.index(p["chi"])
             assert (ic % 2) == (iz % 2), f"Trụ {p} không thuộc 60 Hoa Giáp trong {c['ma']}"
-        hits = [m for m, _, _, _ in bbc.phat_hien_quy_tac(tru)]
-        assert c["quy_tac_lien_quan"] in hits, f"{c['ma']}: chờ {c['quy_tac_lien_quan']}, nhận {hits}"
-        dong = bbc.battu_dong({"tru": tru}, gioi_han=2)
-        assert 1 <= sum(len(v) for v in dong.values()) <= 2
-        for line in (x for v in dong.values() for x in v):
-            assert line.startswith(kb.NHAN_BO_CHU)
-            assert not HAN.search(line)
-            assert not any(tok in line for tok in NOI_BO_BM1)
+        if c["quy_tac_lien_quan"] is not None:
+            so_co_quy_tac += 1
+            assert c["quy_tac_lien_quan"] in rules, c["ma"]
+            hits = [m for m, _, _, _ in bbc.phat_hien_quy_tac(tru)]
+            assert c["quy_tac_lien_quan"] in hits, f"{c['ma']}: chờ {c['quy_tac_lien_quan']}, nhận {hits}"
+            dong = bbc.battu_dong({"tru": tru}, gioi_han=2)
+            assert 1 <= sum(len(v) for v in dong.values()) <= 2
+            for line in (x for v in dong.values() for x in v):
+                assert line.startswith(kb.NHAN_BO_CHU)
+                assert not HAN.search(line)
+                assert not any(tok in line for tok in NOI_BO_BM1)
+    assert so_co_quy_tac >= 12
 
 
 def test_tich_hop_bao_cao_khong_doi_muc_hop_ma_va_sach_giong_van():

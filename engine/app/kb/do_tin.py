@@ -49,7 +49,7 @@ SO: dict[str, dict] = {
                                      "ghi_chu": "Đợt 3: 6 quy tắc Thập Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1934 — bazi-kb). "
                                                 "Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi tên thiên (Nhân Nguyên / Lục Thần / Cách Cục), chưa ghi số trang"},
     "battu_trich_thien_tuy_bo_chu.json": {"mang": "battu", "muc": "luat_tom_y",
-                                          "ghi_chu": "10 quy tắc 2 chiều + 8 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, không chép nguyên văn chữ Hán"},
+                                          "ghi_chu": "12 quy tắc 2 chiều + 14 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, không chép nguyên văn chữ Hán"},
     "battu_kb.json": {"mang": "battu", "muc": "tom_y_co_thu", "phan": {
         "co_tho": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_tho_nhat_chu_khop_nguyen_van_uyen_hai"),
         "co_van_thap_than": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_van_thap_than_khop_nguyen_van_uyen_hai"),

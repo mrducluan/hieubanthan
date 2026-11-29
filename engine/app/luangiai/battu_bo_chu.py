@@ -28,6 +28,10 @@ _TAM_HOP = {
 _CHI_DONG = ("Hợi", "Tý", "Sửu")
 _CHI_HA = ("Tỵ", "Ngọ", "Mùi")
 _CHI_KHO = ("Tỵ", "Ngọ", "Mùi", "Tuất")
+_LUC_XUNG = {
+    frozenset(("Tý", "Ngọ")), frozenset(("Sửu", "Mùi")), frozenset(("Dần", "Thân")),
+    frozenset(("Mão", "Dậu")), frozenset(("Thìn", "Tuất")), frozenset(("Tỵ", "Hợi")),
+}
 _TEN_TRU = ("năm", "tháng", "ngày", "giờ")
 
 
@@ -246,6 +250,28 @@ def phat_hien_quy_tac(tru: list[dict], than: str = "can_bang", ngoai_cach: dict 
                 f"Nhật chủ {nc} (Thổ) sinh tháng {chi_thang} thiên lạnh ẩm" + (", có Hỏa ấm cân bằng" if co_am else ", thiếu Hỏa sưởi khô"),
                 ("tich_cuc",) if co_am else ("tieu_cuc",),
             ))
+
+    # 10. Luận Địa Chi: Địa Chi kề vị lục xung (tr. 25 — ca Hòa Thân, Càn Long)
+    xung_ke = [(i, i + 1) for i in range(3) if frozenset((chis[i], chis[i + 1])) in _LUC_XUNG]
+    if xung_ke:
+        i0, j0 = xung_ke[0]
+        ket_qua.append((
+            "can_khac_nhe_chi_xung_nang",
+            "van_han",
+            f"Địa Chi trụ {_TEN_TRU[i0]} ({chis[i0]}) và trụ {_TEN_TRU[j0]} ({chis[j0]}) đứng kề nhau tạo thế lục xung",
+            ("tieu_cuc",),
+        ))
+
+    # 11. Tổng Luận Can Chi: Tứ trụ thuần dương hoặc thuần âm (tr. 48 — ca Viên Thế Khải)
+    cuc_tinh = {CAN.index(c) % 2 for c in cans}
+    if len(cuc_tinh) == 1:
+        loai = "thuần dương" if 0 in cuc_tinh else "thuần âm"
+        ket_qua.append((
+            "thuan_am_thuan_duong_xet_phoi_hop",
+            "tong_quan",
+            f"Cả bốn trụ đều mang tính {loai}, cần xét cân bằng ngũ hành và nhịp vận thay vì kết luận một chiều",
+            ("tich_cuc", "tieu_cuc"),
+        ))
 
     return ket_qua
 

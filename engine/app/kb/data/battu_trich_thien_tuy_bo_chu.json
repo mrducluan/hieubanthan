@@ -137,6 +137,32 @@
         "trang": "tr. 204",
         "tom_y": true
       }
+    },
+    "can_khac_nhe_chi_xung_nang": {
+      "ten": "Luận Địa Chi: Thiên Can va chạm nhẹ, Địa Chi xung kích nặng",
+      "ten_en": "Earthly Branches: stem tension is lighter than adjacent branch clashes",
+      "chuong_ap_dung": "van_han",
+      "mat_tich_cuc": "Khi Thiên Can có va chạm nhưng gốc rễ ở Địa Chi vững và có hội hợp nâng đỡ, những bất đồng bề mặt dễ được hóa giải nhanh, nền tảng cốt lõi vẫn giữ được ổn định.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi hai Địa Chi đứng kề nhau rơi vào thế lục xung (như Tý – Ngọ, Mão – Dậu, Dần – Thân), tác động thường chạm tới gốc rễ công việc hoặc nhịp sống — nên chuẩn bị phương án dự phòng và giữ một yếu tố trung gian điều hòa.",
+      "nghia_doi_thuong": "Tranh luận ngoài mặt ít đáng ngại bằng việc nền tảng bên dưới bị xáo trộn; khi gặp biến động mạnh ở phần gốc, sự bình tĩnh và một điểm tựa điều hòa sẽ giúp bạn đứng vững.",
+      "sach_ghi": {
+        "nguon": "Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937) — Quyển 1, thiên Luận Địa Chi, tr. 25",
+        "trang": "tr. 25",
+        "tom_y": true
+      }
+    },
+    "thuan_am_thuan_duong_xet_phoi_hop": {
+      "ten": "Tổng Luận Can Chi: Tứ trụ thuần dương hoặc thuần âm phải xét phối hợp dụng thần",
+      "ten_en": "Pure Yin or Pure Yang pillars: evaluate overall balance rather than judging by polarity alone",
+      "chuong_ap_dung": "tong_quan",
+      "mat_tich_cuc": "Tứ trụ thuần dương hay thuần âm mang một luồng khí tinh thuần, quyết đoán hoặc sâu sắc nhất quán; khi phối hợp ngũ hành cân đối và gặp vận bổ trợ đúng chỗ, dễ tạo phong thái riêng rõ nét.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: bản thân thế thuần âm hay thuần dương không tự quyết định thành bại — nếu chỉ nhìn một cực mà bỏ qua cân bằng ngũ hành và nhịp vận trình, dễ nghiêng quá đà về cứng nhắc hoặc khép kín.",
+      "nghia_doi_thuong": "Cá tính rất rõ nét và nhất quán là lợi thế lớn, nhưng hiệu quả lâu dài vẫn phụ thuộc vào cách bạn phối hợp với hoàn cảnh và tự cân bằng khi thấy mình đi quá một chiều.",
+      "sach_ghi": {
+        "nguon": "Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937) — Quyển 1, thiên Tổng Luận Can Chi, tr. 48",
+        "trang": "tr. 48",
+        "tom_y": true
+      }
     }
   },
   "ca_mau_thuc_chung": [
@@ -251,6 +277,90 @@
       "quy_tac_lien_quan": "tu_tru_ho_hoan_quy_khi",
       "trang": "tr. 204",
       "tom_tat_bo_chu": "Hợi tàng Nhâm Thực đắc lộc, Mão là Ất Tài đắc lộc, Ngọ tàng Đinh Quan đắc lộc; Can Chi tương ứng hỗ hoán tạo thế cân đối."
+    },
+    {
+      "ma": "dts_xlw_09_hoa_than",
+      "ten": "Mệnh tạo Hòa Thân (Luận Địa Chi · Tý Ngọ lục xung chiến cục)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Canh", "chi": "Ngọ"},
+        {"can": "Ất", "chi": "Dậu"},
+        {"can": "Canh", "chi": "Tý"},
+        {"can": "Nhâm", "chi": "Ngọ"}
+      ],
+      "quy_tac_lien_quan": "can_khac_nhe_chi_xung_nang",
+      "trang": "tr. 25",
+      "tom_tat_bo_chu": "Từ Lạc Ngô đính chính nhật trụ là Canh Tý; Địa Chi Tý Ngọ tương xung kề vị tạo chiến cục, cần Ấn vận điều hòa mới giữ vững được thế."
+    },
+    {
+      "ma": "dts_xlw_10_doan_ky_thuy",
+      "ten": "Mệnh tạo Đoạn Kỳ Thụy (Tổng Luận Can Chi · Khúc Trực Nhân Thọ cách có vi tỳ)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Ất", "chi": "Sửu"},
+        {"can": "Kỷ", "chi": "Mão"},
+        {"can": "Ất", "chi": "Hợi"},
+        {"can": "Quý", "chi": "Mùi"}
+      ],
+      "quy_tac_lien_quan": null,
+      "trang": "tr. 45",
+      "tom_tat_bo_chu": "Hợi Mão Mùi toàn cục sinh tháng Mão (Khúc Trực Nhân Thọ cách), nhưng trụ năm Sửu tàng Tân Kim và can tháng Kỷ Thổ là điểm vi tỳ nhỏ."
+    },
+    {
+      "ma": "dts_xlw_11_duong_tu_boi",
+      "ten": "Mệnh tạo Đường Tử Bồi (Tổng Luận Can Chi · Hỏa Kim tương thành phú cách)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Đinh", "chi": "Sửu"},
+        {"can": "Kỷ", "chi": "Dậu"},
+        {"can": "Bính", "chi": "Ngọ"},
+        {"can": "Kỷ", "chi": "Sửu"}
+      ],
+      "quy_tac_lien_quan": null,
+      "trang": "tr. 45",
+      "tom_tat_bo_chu": "Dậu Sửu hội Kim cục, hai Kỷ Thổ Thương Quan dẫn khí sinh Tài nên Kiếp Tài không tranh Tài, thuận toại tinh túy."
+    },
+    {
+      "ma": "dts_xlw_12_vien_the_khai",
+      "ten": "Mệnh tạo Viên Thế Khải (Tổng Luận Can Chi · Tứ trụ thuần âm)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Kỷ", "chi": "Mùi"},
+        {"can": "Quý", "chi": "Dậu"},
+        {"can": "Đinh", "chi": "Tỵ"},
+        {"can": "Đinh", "chi": "Mùi"}
+      ],
+      "quy_tac_lien_quan": "thuan_am_thuan_duong_xet_phoi_hop",
+      "trang": "tr. 48",
+      "tom_tat_bo_chu": "Bốn trụ đều thuần âm mang khí tinh thuần, nhưng Từ Lạc Ngô nhấn mạnh vẫn phải xét phối hợp dụng thần và vận trình bổ thiên cứu tệ."
+    },
+    {
+      "ma": "dts_xlw_13_can_long",
+      "ten": "Mệnh tạo Càn Long (Tổng Luận Can Chi · Sát Nhận tứ phương củng hiệp)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Tân", "chi": "Mão"},
+        {"can": "Đinh", "chi": "Dậu"},
+        {"can": "Canh", "chi": "Ngọ"},
+        {"can": "Bính", "chi": "Tý"}
+      ],
+      "quy_tac_lien_quan": "can_khac_nhe_chi_xung_nang",
+      "trang": "tr. 65",
+      "tom_tat_bo_chu": "Tứ trụ hội đủ Tý Ngọ Mão Dậu tứ chính, hai cặp lục xung kề nhau nhưng tinh thần đoàn kết thành Sát Nhận cách."
+    },
+    {
+      "ma": "dts_xlw_14_ngu_trieu_khu",
+      "ten": "Mệnh tạo Ngũ Triều Khu (Bát Cách · Tài Quan Ấn toàn, trọng tâm ở Ấn)",
+      "gioi_tinh": "nam",
+      "tru": [
+        {"can": "Đinh", "chi": "Hợi"},
+        {"can": "Bính", "chi": "Ngọ"},
+        {"can": "Nhâm", "chi": "Dần"},
+        {"can": "Kỷ", "chi": "Dậu"}
+      ],
+      "quy_tac_lien_quan": "han_noan_dieu_hau_vi_cap",
+      "trang": "tr. 84",
+      "tom_tat_bo_chu": "Sinh tháng Ngọ Tài Quan đều vượng (Đinh Kỷ cùng lộ), thân nhược nhờ trụ giờ Dậu Chính Ấn làm trọng tâm nâng đỡ."
     }
   ]
 }
