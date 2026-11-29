@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { tenTheo } from "@/lib/ten-hien";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
+import { traPhanKimDo, type KetQuaPhanKimDo } from "@/lib/la-kinh/phan-kim";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
 import { MatLaBan, oHuong, type LaBanCaNhan } from "@/lib/la-kinh/mat-la-ban";
@@ -74,6 +75,8 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const [doGiu, setDoGiu] = useState<number | null>(null);
   const [nhap, setNhap] = useState("");
   const [kq, setKq] = useState<KetQuaDoHuong | null>(null);
+  const [chiTietPk, setChiTietPk] = useState<KetQuaPhanKimDo | null>(null);
+  const [moPk, setMoPk] = useState(false);
   /** Kết quả engine của lần đo vừa rồi, CHƯA chốt. */
   const [phieu, setPhieu] = useState<KetQuaMau | null>(null);
   const [buoc, setBuoc] = useState<1 | 2>(1);
@@ -116,6 +119,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   /** Kết quả engine đã được chấp nhận → hiện, báo trang, lưu hồ sơ nhà trên máy. */
   const apDung = (r: KetQuaDoHuong) => {
     setKq(r); setDoTay(doHienThi(r.do_huong)); setLoi(null);
+    setMoPk(Boolean(r.canh_bao));
     onChot?.(r);
     // KC-2 · PT-NHA: lưu số độ + TÊN hướng engine vừa trả (thẻ "Nhà của tôi" hiện tên, web không tự chia ô 45°); bỏ toạ
     // sơn chọn tay cũ ở Huyền Không để mọi khối cùng một hướng.
@@ -280,6 +284,14 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     window.requestAnimationFrame(() => banDoRef.current?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "nearest" }));
   };
 
+  useEffect(() => {
+    if (!kq) { setChiTietPk(null); return; }
+    let huy = false;
+    const saiSoUocTinh = kcBanDo != null && kcBanDo >= 15 ? 1.0 : 4.0;
+    traPhanKimDo(kq.do_huong, saiSoUocTinh, en).then((d) => { if (!huy) setChiTietPk(d); });
+    return () => { huy = true; };
+  }, [kq, kcBanDo, en]);
+
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
   return (
@@ -425,6 +437,59 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
             )}
           </p>
           {kq.canh_bao_y && <p className="rounded-xl border border-moon/40 bg-moon/10 px-4 py-2.5 text-sm text-moon" data-testid="canh-bao-do">{kq.canh_bao_y}</p>}
+          {chiTietPk && (
+            <div className="rounded-xl border border-line/80 bg-surface/50 p-3.5 text-xs" data-testid="la-kinh-phan-kim-hop">
+              <button
+                type="button"
+                aria-expanded={moPk}
+                data-testid="la-kinh-phan-kim-nut"
+                onClick={() => setMoPk((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left font-medium text-gold hover:underline">
+                <span>{t(moPk ? "dh.pk_nut_dong" : "dh.pk_nut_mo")}</span>
+                <span className="shrink-0 font-mono text-[11px] text-fg-muted">
+                  {chiTietPk.toa_dia_ban.phan_kim.ky_hieu_han} · {chiTietPk.toa_dia_ban.lech_tam_do > 0 ? `+${chiTietPk.toa_dia_ban.lech_tam_do}` : chiTietPk.toa_dia_ban.lech_tam_do}°
+                </span>
+              </button>
+              {moPk && (
+                <div className="mt-3 space-y-2.5 border-t border-line/60 pt-3 text-fg-muted" data-testid="la-kinh-phan-kim-chi-tiet">
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="rounded-lg border border-line/70 bg-bg/40 p-2.5">
+                      <p className="text-[11px] uppercase tracking-wider text-fg-faint">{t("dh.pk_dia_ban")}</p>
+                      <p className="mt-0.5 text-sm text-fg">
+                        <b>{chiTietPk.toa_dia_ban.phan_kim.can_chi}</b> ({chiTietPk.toa_dia_ban.phan_kim.ky_hieu_han}) ·{" "}
+                        <span className={chiTietPk.toa_dia_ban.phan_kim.cat ? "text-jade" : "text-moon"}>
+                          {chiTietPk.toa_dia_ban.phan_kim.nhan}
+                        </span>
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-fg-faint">
+                        {t("dh.pk_phan_so", { so: String(chiTietPk.toa_dia_ban.phan_thu_10), hanh: chiTietPk.toa_dia_ban.chinh_ngu_hanh })}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-line/70 bg-bg/40 p-2.5">
+                      <p className="text-[11px] uppercase tracking-wider text-fg-faint">{t("dh.pk_thien_ban")}</p>
+                      <p className="mt-0.5 text-sm text-fg">
+                        <b>{chiTietPk.toa_thien_ban.phan_kim.can_chi}</b> ({chiTietPk.toa_thien_ban.phan_kim.ky_hieu_han}) ·{" "}
+                        <span className={chiTietPk.toa_thien_ban.phan_kim.cat ? "text-jade" : "text-moon"}>
+                          {chiTietPk.toa_thien_ban.phan_kim.nhan}
+                        </span>
+                      </p>
+                      {chiTietPk.luong_ban_vuong_tuong && (
+                        <p className="mt-0.5 text-[11px] font-medium text-jade">{t("dh.pk_luong_ban")}</p>
+                      )}
+                    </div>
+                  </div>
+                  <p className="leading-relaxed text-fg">{chiTietPk.so_sanh_nguong.giai_thich}</p>
+                  <p className={cn("rounded-lg border px-2.5 py-2 leading-relaxed",
+                    chiTietPk.do_tin_cam_bien.du_phan_giai_3_do ? "border-jade/30 bg-jade/10 text-fg" : "border-moon/30 bg-moon/10 text-moon")}>
+                    {chiTietPk.do_tin_cam_bien.canh_bao_thuc_te}
+                  </p>
+                  <p className="text-[11px] text-fg-faint">
+                    {chiTietPk.nguon_co_thu.ten_sach} — {chiTietPk.nguon_co_thu.ghi_chu_nguon}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
           <p className="text-xs text-fg-faint">{kq.luu_y}</p>
           <div className="flex flex-wrap gap-2">
             {onDungToa && (
