@@ -238,7 +238,7 @@ await ca("cộng tác viên gửi duyệt được, tự 'Đã duyệt' thì b�
 
 await ca("gửi duyệt bài có lỗi chặn → bị từ chối", async () => {
   const x = baiSach(`${dau}-ctv-cam`);
-  x.noi_dung.root.children.push(doan(chu("Gọi hotline 0912 345 678 để xem thêm.")) as never);
+  x.noi_dung.root.children.push(doan(chu("Tuổi này dễ mắc ung thư nếu không giải hạn.")) as never);
   await nem(() => payload.create({ collection: "bai-viet", user: ctv, overrideAccess: false, draft: true,
     data: { ...x, trang_thai_duyet: "cho_duyet", _status: "draft" } as never }), /Chưa gửi duyệt được/);
 });

@@ -119,7 +119,7 @@ function hoaTiet(mang: MangAnh, canh: number): ReactElement {
 
 // ------------------------------------------------------------------ khung chung
 
-function khung(con: ReactElement[]): ReactElement {
+export function khung(con: ReactElement[]): ReactElement {
   return h("div", {
     style: {
       width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Sans", color: MAU_SANG.muc,
@@ -134,7 +134,7 @@ export const TEN_MIEN = "hieuban.com";
 
 /** Chân ảnh: link đầy đủ tới bài + mã QR về đúng bài (chủ dự án 2026-10-26: "bổ sung link web, QR code web cho hình ảnh bài
  *  viết") — ảnh bị lưu / đăng lại nơi khác vẫn quét về được bài. Không có `duong` (vd ảnh vẽ thử) → chỉ tên miền như cũ. */
-function chanTrang(duong?: string | null): ReactElement {
+export function chanTrang(duong?: string | null): ReactElement {
   if (!duong?.startsWith("/")) {
     return h("div", { key: "chan",
       style: { display: "flex", position: "absolute", left: 72, bottom: 44, fontSize: 28, color: MAU_SANG.vang, letterSpacing: 1 },
@@ -155,7 +155,7 @@ function chanTrang(duong?: string | null): ReactElement {
     h("div", { style: { display: "flex", fontSize: 18, color: MAU_SANG.mo, marginTop: 6 } }, "Quét để đọc bài")));
 }
 
-async function veAnh(goc: ReactElement): Promise<Buffer> {
+export async function veAnh(goc: ReactElement): Promise<Buffer> {
   const { ImageResponse } = await import("next/og.js");
   const fonts = await napPhong();
   const r = new ImageResponse(goc, { ...CO_ANH, ...(fonts.length ? { fonts } : {}) });
@@ -219,7 +219,7 @@ export function veAnhLoTrinh({ tieuDe, muc, mang, duong }: { tieuDe: string; muc
 
 /** Ảnh "Câu hỏi thường gặp": tối đa 3 câu hỏi của bài trong thẻ có dấu "?" (câu trả lời nằm ở bài). PNG 1600×900. */
 export function veAnhCauHoi({ tieuDe, hoi, mang, duong }: { tieuDe: string; hoi: string[]; mang: MangAnh; duong?: string | null }): Promise<Buffer> {
-  const ds = hoi.slice(0, 3).map((s) => catChu(s, 96));
+  const ds = hoi.slice(0, 3).map((s) => catChu(s, 72));   // ít chữ: câu trả lời nằm ở bài, ảnh chỉ nêu câu hỏi
   return veAnh(khung([
     h("div", { key: "chinh", style: { display: "flex", flexDirection: "column", flex: 1 } },
       h("div", { style: { display: "flex", fontSize: 26, letterSpacing: 6, color: MAU_SANG.vang, textTransform: "uppercase" } },

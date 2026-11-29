@@ -37,7 +37,8 @@ test("đường dẫn trong site", () => {
 
 test('"trùng số" (hai số trùng nhau) KHÔNG bị khớp nhầm với cụm cấm "trúng số" (RankYak, 2026-11-27)', () => {
   assert.deepEqual(chan("Khi số biểu đạt trùng số chủ đạo, tên khuếch đại những nét sẵn có."), []);
-  assert.deepEqual(chan("Họ hứa chắc chắn trúng số."), ["vung_cam"]);
+  assert.deepEqual(chan("Họ hứa chắc chắn trúng số."), []);   // RY-3: thuật lại lời hứa của người khác = cảnh báo
+  assert.deepEqual(chan("Bạn sẽ trúng số."), ["vung_cam"]);
   assert.deepEqual(chan("Đã trúng số rồi."), ["vung_cam"]);
   assert.deepEqual(chan("Bùa hộ mệnh."), ["vung_cam"]);
   assert.deepEqual(chan("Bữa tối nay ăn gì."), []);

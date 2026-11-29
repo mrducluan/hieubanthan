@@ -214,6 +214,40 @@ export function hoiDapTuThanBai(khoi: Nut[]): { cau_hoi: string; tra_loi: string
   return kq;
 }
 
+/** RY-3: bài không có tiêu đề dạng câu hỏi → rút hỏi đáp từ các mục (H2/H3) có đủ chữ: câu hỏi = "{tên mục} là gì?" (không đổi
+ *  nghĩa tên mục), trả lời = đoạn đầu của chính mục đó. Không thêm ý mới. Bỏ mục tiêu đề quá ngắn / quá dài / đã là câu hỏi. */
+/** Số chữ thật của từng mục H2 (đoạn từ H2 tới H2 kế) — số liệu cho ảnh biểu đồ "độ dài các phần". Mục < 20 chữ bỏ (mục lục, lời kết ngắn). */
+export function soChuTungMuc(khoi: Nut[]): { ten: string; so_chu: number }[] {
+  const kq: { ten: string; so_chu: number }[] = [];
+  let hien: { ten: string; so_chu: number } | null = null;
+  for (const k of khoi) {
+    if (k.type === "heading" && k.tag === "h2") {
+      hien = { ten: chuoi(chuNut(k)), so_chu: 0 };
+      if (hien.ten) kq.push(hien);
+    } else if (hien) hien.so_chu += demTu(chuoi(chuNut(k)));
+  }
+  return kq.filter((m) => m.so_chu >= 20);
+}
+
+export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_hoi: string; tra_loi: string }[] {
+  const kq: { cau_hoi: string; tra_loi: string }[] = [];
+  for (let i = 0; i < khoi.length; i++) {
+    const k = khoi[i]!;
+    if (k.type !== "heading" || (k.tag !== "h2" && k.tag !== "h3")) continue;
+    const ten = chuoi(chuNut(k)).replace(/[:.\s]+$/, "");
+    if (CAU_HOI.test(ten) || ten.length < 8 || ten.length > 90 || /^(nguồn|tài liệu|kết luận|lời kết|tóm lại)/i.test(ten)) continue;
+    const doan: string[] = [];
+    for (let j = i + 1; j < khoi.length && khoi[j]!.type !== "heading"; j++) {
+      const t = chuoi(chuNut(khoi[j]!));
+      if (t && (khoi[j]!.type === "paragraph" || khoi[j]!.type === "list" || khoi[j]!.type === "quote")) doan.push(t);
+    }
+    const traLoi = catTheoCau(doan.join(" "), 160, 900);
+    const cauHoi = `${ten} là gì?`;
+    if (traLoi.length >= 80 && !daCo.has(boDau(cauHoi))) kq.push({ cau_hoi: cauHoi, tra_loi: traLoi });
+  }
+  return kq;
+}
+
 const nutAnh = (id: number | string): Nut => ({
   type: "upload", relationTo: "media", value: id, fields: null, format: "", version: 3,
   id: `bl7${String(id)}`.replace(/[^a-z0-9]/gi, "").padEnd(12, "0").slice(0, 24),
@@ -335,10 +369,15 @@ export function chuanHoaBai(bai: BaiChuanHoa, tc: TuyChon = {}): KetQuaChuanHoa 
   const coSan = (bai.hoi_dap ?? []).filter((h) => chuoi(h?.cau_hoi) && chuoi(h?.tra_loi));
   if (coSan.length < 3) {
     const daCo = new Set(coSan.map((h) => boDau(chuoi(h.cau_hoi))));
-    const them = hoiDapTuThanBai(khoi).filter((h) => !daCo.has(boDau(h.cau_hoi))).slice(0, 6 - coSan.length);
+    let them = hoiDapTuThanBai(khoi).filter((h) => !daCo.has(boDau(h.cau_hoi))).slice(0, 6 - coSan.length);
+    // RY-3: vẫn chưa đủ 3 câu → bổ sung từ các mục khác trong bài (câu hỏi "{tên mục} là gì?", trả lời = đoạn đầu mục).
+    if (coSan.length + them.length < 3) {
+      const roi = new Set([...daCo, ...them.map((h) => boDau(h.cau_hoi))]);
+      them = [...them, ...hoiDapTuMuc(khoi, roi)].slice(0, 4);
+    }
     if (them.length) {
       data.hoi_dap = [...coSan.map((h) => ({ cau_hoi: chuoi(h.cau_hoi), tra_loi: chuoi(h.tra_loi) })), ...them];
-      thay.push(`Hỏi đáp: thêm ${them.length} câu từ các mục dạng câu hỏi trong bài (FAQPage).`);
+      thay.push(`Hỏi đáp: thêm ${them.length} câu từ các mục trong bài (FAQPage).`);
     }
   }
 

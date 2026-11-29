@@ -220,13 +220,25 @@ const CAU_HOI = /\?\s*$|là gì|thế nào|như nào|tại sao|vì sao|bao nhiê
 const thoatRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Cụm cấm mà bài CẢNH BÁO người đọc cũng dùng ("nếu nơi nào bắt bạn mua vật phẩm giải hạn, hãy dừng lại", "không cần mua vật
 // phẩm"): bỏ qua khi ngay trước nó (cách tối đa 2 chữ) là lời ngăn / ép buộc. Chỉ áp cho cụm khai báo ở đây — cụm khác khớp như cũ.
-const LOI_NGAN = "(?:bắt|ép|buộc|không|đừng|chẳng|tránh|khỏi)";
-const BO_QUA_KHI_NGAN: Record<string, string> = {
-  "mua vật phẩm": `(?<!(?:^|[^\\p{L}\\p{N}])${chuanCum(LOI_NGAN)}(?:\\s+\\p{L}+){0,2}\\s+)`,
-};
+// Cụm cấm mà bài CẢNH BÁO người đọc cũng nhắc tới ("họ hứa chắc chắn giàu lên, trúng số", "nếu nơi nào bắt bạn mua vật phẩm giải hạn,
+// hãy dừng lại"). RY-3 (2026-11-29): bỏ qua khi trong CÙNG CÂU, ngay trước cụm đó (≤ 90 ký tự) có lời cảnh báo / ngăn / thuật lại lời
+// hứa của người khác. Lời mời làm theo ("hãy mua vật phẩm này", "chợ hợp với người muốn mua vật phẩm") vẫn bị chặn.
+const KHI_CANH_BAO = new Set(["xổ số", "lô đề", "số đề", "trúng số", "bùa", "cúng sao", "dâng sao", "mua vật phẩm", "chữa bệnh", "chữa khỏi"]);
+const LOI_CANH_BAO = new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${[
+  "bắt", "ép", "buộc", "không", "đừng", "chẳng", "tránh", "khỏi", "hứa", "hứa hẹn", "cam kết", "quảng cáo", "khoe", "tự xưng", "tự nhận",
+  "lừa", "thổi phồng", "rao", "chiêu trò", "dấu hiệu", "cảnh báo", "cảnh giác", "đừng tin", "nói rằng", "tuyên bố", "mời chào",
+].map((c) => thoatRe(chuanCum(c))).join("|")})(?![\\p{L}\\p{N}])`, "u");
 const timCum = (van: string, ds: string[]) => {
   const v = chuanCum(van);
-  return ds.filter((c) => new RegExp(`${BO_QUA_KHI_NGAN[c] ?? ""}(?<![\\p{L}\\p{N}])${thoatRe(chuanCum(c))}(?![\\p{L}\\p{N}])`, "u").test(v));
+  return ds.filter((c) => {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${thoatRe(chuanCum(c))}(?![\\p{L}\\p{N}])`, "gu");
+    for (const m of v.matchAll(re)) {
+      if (!KHI_CANH_BAO.has(c)) return true;
+      const truoc = v.slice(Math.max(0, m.index! - 90), m.index!).split(/[.!?;\n]/).pop() ?? "";
+      if (!LOI_CANH_BAO.test(truoc)) return true;
+    }
+    return false;
+  });
 };
 
 // ------------------------------------------------------------------ kiểm định
@@ -398,7 +410,8 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
     phan.length ? `Giọng phán quyết: ${phan.map((c) => `"${c}"`).join(", ")} — viết giọng tham khảo ("thường được mô tả là").`
       : "Giọng tham khảo, không phán.");
   const lienHe = LIEN_HE_CHU.test(toanVan) || d.lienKetNgoai.some((u) => /^(mailto|tel|sms):/i.test(u) || /zalo\.me/i.test(u));
-  if (lienHe) them("lien_he", "noi_dung", "loi", "Có số điện thoại, email, Zalo hoặc link liên hệ riêng.", true);
+  // RY-3 (2026-11-29, chủ dự án): bài được phép có email / số điện thoại / Zalo (vd bài giới thiệu nơi tư vấn) — chỉ nhắc đọc lại.
+  if (lienHe) them("lien_he", "noi_dung", "canh_bao", "Có số điện thoại, email, Zalo hoặc link liên hệ riêng — kiểm tra thông tin đúng và còn dùng được.");
   if (d.van.includes("[Ảnh chưa nhập")) them("anh_chua_nhap", "noi_dung", "loi",
     "Còn đoạn \"[Ảnh chưa nhập …]\" (ảnh bài NotFair chưa vào Thư viện ảnh) — tải ảnh lên rồi chèn thay đoạn đó.", true);
   const noiBo = TEN_NOI_BO.flatMap((r) => toanVan.match(new RegExp(r.source, r.flags + "g")) ?? []);
