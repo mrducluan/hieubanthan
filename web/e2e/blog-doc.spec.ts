@@ -13,7 +13,13 @@ test("mangCuaBai: CMS chọn mảng thì theo đó; không có thì luật từ 
   expect(mangCuaBai({ mang: "tu_vi", tieuDe: "Phong thuỷ phòng ngủ" })).toBe("tu_vi");
   expect(mangCuaBai({ mang: "chung", tieuDe: "Numerology là gì? Cách hiểu và sử dụng các con số" })).toBe("than_so");
   expect(mangCuaBai({ tieuDe: "Phong thuỷ nhà ở cho người mới", the: ["phong thuy"] })).toBe("phong_thuy");
-  expect(mangCuaBai({ tieuDe: "Astrology là gì? Cách đọc bản đồ sao và hiểu giới hạn của chiêm tinh" })).toBe("tu_vi");
+  expect(mangCuaBai({ tieuDe: "Astrology là gì? Cách đọc bản đồ sao và hiểu giới hạn của chiêm tinh" })).toBe("chiem_tinh");
+  // BLOG-13: bốn mảng mới + Lịch & tuổi nhận bài Tam tai / Kim lâu / xông đất (trước rơi vào "chung").
+  expect(mangCuaBai({ tieuDe: "Xem Tướng: Cách hiểu nét mặt theo truyền thống" })).toBe("nhan_tuong");
+  expect(mangCuaBai({ tieuDe: "Trải bài Tarot 3 lá cho người mới" })).toBe("tarot");
+  expect(mangCuaBai({ tieuDe: "Kỳ Môn Độn Giáp là gì?" })).toBe("ky_mon");
+  expect(mangCuaBai({ tieuDe: "Tam tai là gì? Cách tự tính Tam tai" })).toBe("xem_ngay");
+  expect(mangCuaBai({ tieuDe: "Cách chọn người xông đất đầu năm" })).toBe("xem_ngay");
   expect(mangCuaBai({ tieuDe: "Bát tự là gì", slug: "bat-tu-la-gi" })).toBe("bat_tu");
   expect(mangCuaBai({ tieuDe: "Gieo quẻ Kinh Dịch khi nào", slug: "gieo-que-kinh-dich" })).toBe("kinh_dich");
   expect(mangCuaBai({ tieuDe: "Chọn ngày tốt cưới hỏi theo hoàng lịch" })).toBe("xem_ngay");
