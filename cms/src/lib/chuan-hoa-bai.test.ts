@@ -16,7 +16,7 @@ const HTML = `<p>Thần số học là phương pháp đọc tính cách qua con
 const BAI = {
   tieu_de: "Xem thần số học (Numerology): cách tính và đọc hồ sơ tinh tế cho người mới bắt đầu",
   slug: "xem-than-so-hoc-numerology-cach-tinh-va-đoc-ho-so-tinh-tao",
-  noi_dung: lex(HTML), the: ["thần số học", "numerology", "số đường đời"], mang: "chung", loai_bai: "bai_viet",
+  noi_dung: lex(HTML + `<p>${Array.from({ length: 470 }, () => "ví dụ").join(" ")}</p>`), the: ["thần số học", "numerology", "số đường đời"], mang: "chung", loai_bai: "bai_viet",
   meta: { title: "", description: "" },
 };
 

@@ -66,7 +66,7 @@ const baiSach = (slug: string) => ({
   noi_dung: goc(
     doan(chu("Số chủ đạo 7 là con số của người thích tìm hiểu.")),
     h("h2", "Số chủ đạo 7 là gì?"),
-    doan(chu(tuRieng(slug, 120))),
+    doan(chu(tuRieng(slug, 480))),
     khoi({ blockType: "ghi_chu", kieu: "tu_soi", noi_dung: "Bạn thấy mình giống ở điểm nào?" }),
     khoi({ blockType: "keu_goi", cong_cu: "/than-so", loi_moi: "Xem số của bạn", nut: "Xem ngay" }),
     khoi({ blockType: "trich_dan", cau: "Biết người là trí, biết mình là sáng.", nguon: "Đạo Đức Kinh, chương 33" }),
@@ -329,7 +329,8 @@ await ca("tạo chuyên mục / tác giả qua API không gửi slug → slug t�
 // ---------------- CG-6 kiểm trùng nội dung
 const vanChep = "Người mang số chủ đạo bảy thường thích đọc sách, tự tìm hiểu bản chất của sự việc, ít khi tin ngay lời "
   + "người khác và cần những khoảng lặng một mình để nạp lại năng lượng sau mỗi tuần làm việc căng thẳng. Họ quan sát lâu "
-  + "rồi mới nói, ghét bị thúc ép, và thường chỉ mở lòng với vài người bạn đã chứng tỏ được sự tin cậy qua nhiều năm.";
+  + "rồi mới nói, ghét bị thúc ép, và thường chỉ mở lòng với vài người bạn đã chứng tỏ được sự tin cậy qua nhiều năm. "
+  + Array.from({ length: 460 }, (_, i) => `chep${i}`).join(" ");   // BLOG-12: bài phải ≥ 450 chữ mới xuất bản được
 const baiChep = (slug: string, van: string) => {
   const x = baiSach(slug);
   x.noi_dung.root.children.splice(2, 1, doan(chu(van)) as never);

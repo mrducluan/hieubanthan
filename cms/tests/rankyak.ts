@@ -38,11 +38,12 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   return fetchGoc(input, init);
 }) as typeof fetch;
 
+const DAI = (k: string) => `<p>${Array.from({ length: 470 }, (_, i) => `${k}${i}`).join(" ")}</p>`;
 const THAN = (chu: string) => `<h1>Bỏ dòng này</h1>
 <p>${chu} Thần số học là cách đọc tính cách qua con số rút từ ngày sinh và họ tên. Bài này hướng dẫn từng bước để bạn tự kiểm lại kết quả của chính mình.</p>
 <h2>Số chủ đạo là gì?</h2><p>Số chủ đạo là tổng các chữ số của ngày sinh rút gọn về một chữ số, giữ 11, 22, 33 nếu gặp.</p>
 <h2>Cách tính ra sao?</h2><p>Cộng ngày, tháng, năm sinh rồi rút gọn. Ví dụ ngày 24/10/1988 cho ra 33 hoặc 6 tuỳ cách cộng.</p>
-<h2>Nên dùng kết quả thế nào?</h2><p>Hãy đọc như một gợi ý để tự soi, không phải lời phán định cho cuộc đời bạn.</p>`;
+<h2>Nên dùng kết quả thế nào?</h2><p>Hãy đọc như một gợi ý để tự soi, không phải lời phán định cho cuộc đời bạn.</p>${DAI("t")}`;
 const bai = (id: number, tieuDe: string, chu = "") => ({
   id, slug: `ry-${dau}-${id}-so-chu-dao-la-gi`, title: tieuDe, excerpt: "Số chủ đạo cho biết điều gì về bạn.",
   meta_title: tieuDe, meta_description: "Cách tính số chủ đạo trong thần số học và cách đọc kết quả, có ví dụ cụ thể từng bước.",
@@ -135,7 +136,7 @@ try {
   const b5 = { ...bai(ID5, "Số tên và số chủ đạo trùng nhau thì đọc thế nào"), html: `<p>Số tên là con số rút từ các chữ cái trong họ tên, còn số chủ đạo rút từ ngày sinh. Khi hai số trùng số với nhau, người đọc thường thấy nét tính cách đó đậm hơn. Bài này nói cách đọc hai trường hợp, kèm ví dụ cụ thể để bạn tự đối chiếu.</p>
 <h2>Số tên là gì?</h2><p>Mỗi chữ cái ứng với một số từ 1 đến 9 theo bảng Pitago, cộng lại rồi rút gọn về một chữ số, giữ 11, 22 và 33 khi gặp.</p>
 <h2>Khi hai số trùng nhau thì sao?</h2><p>Tên khuếch đại những nét sẵn có, cả mặt mạnh lẫn mặt dễ vấp, nên bạn cần để ý cả hai mặt khi tự đọc.</p>
-<h2>Nên làm gì với kết quả?</h2><p>Hãy đọc như gợi ý để tự soi, ghi lại điều thấy đúng và điều chưa đúng, không dùng như lời phán định.</p>` };
+<h2>Nên làm gì với kết quả?</h2><p>Hãy đọc như gợi ý để tự soi, ghi lại điều thấy đúng và điều chưa đúng, không dùng như lời phán định.</p>${DAI("u")}` };
   const n5 = await nhapBaiRankYak(payload, { payload } as never, b5);
   await payload.update({ collection: "bai-viet", id: n5.id, draft: true, overrideAccess: true, context: { giuSlugGoc: true, boQuaLamMoi: true },
     data: { ghi_chu_duyet: "BLOG-10: chưa tự xuất bản: lỗi chặn: Ngoài ranh giới nội dung: \"trúng số\". — sửa rồi bấm Xuất bản tay." } as never });

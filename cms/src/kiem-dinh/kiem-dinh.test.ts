@@ -296,3 +296,16 @@ test("KW-6T: công cụ lịch & tuổi, năm, Tarot, Nhân tướng tính là l
   b.noi_dung = goc(doan(chu(tu(80))), doan(lien("/blog/bai-khac", "bài khác"), lien("/namdinh", "không phải công cụ")));
   assert.equal(kiemDinhBai(b).muc.find((x) => x.ma === "cta_cong_cu")?.muc_do, "canh_bao");
 });
+
+test("BLOG-12: bài dưới 450 chữ là lỗi chặn xuất bản (trừ tin tức); từ 450 chữ chỉ còn cảnh báo dưới 600", () => {
+  const mong = baiTot();
+  mong.noi_dung = goc(doan(chu(tu(200))));
+  const r = kiemDinhBai(mong);
+  const m = r.muc.find((x) => x.ma === "do_dai")!;
+  assert.equal(m.muc_do, "loi");
+  assert.equal(m.chan, true);
+  assert.ok(r.loi_chan.some((x) => x.ma === "do_dai"));
+  // tin tức được ngắn
+  const tin = { ...mong, loai_bai: "tin_tuc" };
+  assert.ok(!kiemDinhBai(tin).loi_chan.some((x) => x.ma === "do_dai"));
+});

@@ -8,6 +8,8 @@
 export type BaiKiem = {
   tieu_de?: string | null;
   slug?: string | null;
+  /** BLOG-12: tin tức / sự kiện được ngắn; mọi loại khác dưới `TOI_THIEU_CHU` chữ không xuất bản được. */
+  loai_bai?: string | null;
   tu_khoa_chinh?: string | null;
   mo_ta_ngan?: string | null;
   tra_loi_nhanh?: string | null;
@@ -185,7 +187,9 @@ export function docLexical(nd: unknown): DocLexical {
 
 // Lỗi chặn: nội dung gây hại hoặc ngoài phạm vi sản phẩm (CLAUDE.md "Cấm" + engine tham_dinh._CAM_GOC_NHIN).
 const CAM_CHAN = ["chết sớm", "sẽ chết", "chết yểu", "khắc chết", "chữa bệnh", "chữa khỏi", "xổ số", "lô đề", "số đề",
-  "trúng số", "bùa", "cúng sao", "dâng sao", "mua vật phẩm",
+  "trúng số", "bùa", "cúng sao", "dâng sao",
+  // 2026-11-29 (chủ dự án): "mua vật phẩm" KHÔNG còn chặn xuất bản (bài giới thiệu nơi bán / chọn mua vật phẩm phong thuỷ được đăng);
+  // chỉ còn cảnh báo "vật phẩm" ở NHAY_CAM để người biên tập đọc lại.
   // SK-1 (2026-11-04): được gợi năm nên chú ý sức khoẻ bằng lời phòng ngừa — cấm lời đoán ốm
   "sẽ ốm", "sẽ bị ốm", "sẽ bệnh", "sẽ bị bệnh", "sẽ mắc bệnh", "đổ bệnh", "năm nào ốm"];
 // SK-1: tên bệnh vẫn cấm (lỗi chặn) — thay bằng hệ cơ quan + việc đi khám ("nên chú ý đường hô hấp, đi khám phổi").
@@ -223,7 +227,7 @@ const thoatRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Cụm cấm mà bài CẢNH BÁO người đọc cũng nhắc tới ("họ hứa chắc chắn giàu lên, trúng số", "nếu nơi nào bắt bạn mua vật phẩm giải hạn,
 // hãy dừng lại"). RY-3 (2026-11-29): bỏ qua khi trong CÙNG CÂU, ngay trước cụm đó (≤ 90 ký tự) có lời cảnh báo / ngăn / thuật lại lời
 // hứa của người khác. Lời mời làm theo ("hãy mua vật phẩm này", "chợ hợp với người muốn mua vật phẩm") vẫn bị chặn.
-const KHI_CANH_BAO = new Set(["xổ số", "lô đề", "số đề", "trúng số", "bùa", "cúng sao", "dâng sao", "mua vật phẩm", "chữa bệnh", "chữa khỏi"]);
+const KHI_CANH_BAO = new Set(["xổ số", "lô đề", "số đề", "trúng số", "bùa", "cúng sao", "dâng sao", "chữa bệnh", "chữa khỏi"]);
 const LOI_CANH_BAO = new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${[
   "bắt", "ép", "buộc", "không", "đừng", "chẳng", "tránh", "khỏi", "hứa", "hứa hẹn", "cam kết", "quảng cáo", "khoe", "tự xưng", "tự nhận",
   "lừa", "thổi phồng", "rao", "chiêu trò", "dấu hiệu", "cảnh báo", "cảnh giác", "đừng tin", "nói rằng", "tuyên bố", "mời chào",
@@ -242,6 +246,9 @@ const timCum = (van: string, ds: string[]) => {
 };
 
 // ------------------------------------------------------------------ kiểm định
+
+/** Dưới số chữ này (bài không phải tin tức) → lỗi chặn xuất bản. */
+export const TOI_THIEU_CHU = 450;
 
 const TRONG_SO: Record<string, number> = {
   tieu_de: 3, meta_title: 2, meta_description: 3, slug: 2, tu_khoa: 2, tu_khoa_tieu_de: 2, tu_khoa_mo_ta: 1,
@@ -315,6 +322,9 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   }
 
   if (d.soTu === 0) them("do_dai", "seo", "loi", "Thân bài đang trống.");
+  else if (d.soTu < TOI_THIEU_CHU && bai.loai_bai !== "tin_tuc")
+    // BLOG-12 (2026-11-29): 12 bài ~230–345 chữ lên /blog cùng ngày → trang mỏng, Google coi là nội dung kém; chặn xuất bản.
+    them("do_dai", "seo", "loi", `Bài chỉ ${d.soTu} chữ — dưới ${TOI_THIEU_CHU} chữ là trang mỏng, không xuất bản được. Viết thêm ví dụ, các bước làm, lưu ý (mục tiêu từ 600 chữ).`, true);
   else if (d.soTu < 600)
     them("do_dai", "seo", "canh_bao", `Bài ${d.soTu} chữ — bài hướng dẫn nên từ 600 chữ để trả lời đủ ý.`);
   else them("do_dai", "seo", "dat", `Bài ${d.soTu} chữ.`);
