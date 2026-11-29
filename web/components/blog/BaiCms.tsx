@@ -10,7 +10,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBen, CtaBlog } from "@/components/blog/CtaBlog";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 import { KhungKyBai, nguoiKy } from "@/components/blog/KhungKyBai";
-import { lienKetKienThuc, mangCuaBai } from "@/lib/blog-mang";
+import { lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
+import { altAnhBia } from "@/lib/alt-anh-blog";
 import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
 import { TheLap } from "@/components/khung/TheLap";
 import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
@@ -121,7 +122,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms }: {
 
       {anh && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={anh.src} alt={anh.alt} width={anh.w} height={anh.h} fetchPriority="high"
+        <img src={anh.src} alt={altAnhBia({ alt: anh.alt, tieuDe: bai.tieu_de, mon: THONG_TIN_MANG[mang].ten })} width={anh.w} height={anh.h} fetchPriority="high"
           className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
       )}
 

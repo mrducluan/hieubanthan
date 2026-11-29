@@ -7,6 +7,7 @@ import { duongBlog, type BaiBlog } from "@/lib/blog-gop";
 import { NHAN_LOAI, type ChuyenMucCms } from "@/lib/cms";
 import { duongMangBlog, mangCuaBai, THONG_TIN_MANG, type MangBlog } from "@/lib/blog-mang";
 import { HinhMang } from "@/components/blog/HinhMang";
+import { altAnhBia } from "@/lib/alt-anh-blog";
 
 export const duongChuyenMuc = (slug: string) => `/blog/chuyen-muc/${encodeURIComponent(slug)}`;
 const ngayVn = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : null);
@@ -46,25 +47,28 @@ export function ChipChuyenMuc({ ds, dangChon }: { ds: (ChuyenMucCms & { so?: num
 
 function AnhBai({ p, uuTien, lon }: { p: BaiBlog; uuTien: boolean; lon?: boolean }) {
   if (!p.anh) return null;
+  // BLOG-12: alt chuẩn SEO (mô tả + chủ đề, ≤ 125 ký tự) — alt CMS rỗng / chỉ lặp tiêu đề được thay bằng "{tiêu đề} — ảnh bìa bài viết {môn}".
+  const alt = altAnhBia({ alt: p.anh.alt, tieuDe: p.tieuDe, mon: THONG_TIN_MANG[mangBai(p)].ten });
   // BLOG-7: ảnh thẻ bài sáng nhẹ để không chìm vào nền tối của trang.
   const cls = `aspect-video w-full object-cover brightness-[1.12] contrast-[1.04] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${lon ? "sm:aspect-auto sm:h-full" : ""}`;
   return p.nguon === "notfair" ? (
-    <Image src={p.anh.src} alt={p.anh.alt} width={p.anh.w} height={p.anh.h} priority={uuTien}
+    <Image src={p.anh.src} alt={alt} width={p.anh.w} height={p.anh.h} priority={uuTien}
       sizes={lon ? "(max-width: 640px) 100vw, 640px" : "(max-width: 640px) 100vw, 480px"} className={cls} />
   ) : (
     // Ảnh CMS đã có cỡ webp sẵn (nhỏ/vừa) → thẻ img thường, không qua /_next/image.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={p.anh.src} alt={p.anh.alt} width={p.anh.w} height={p.anh.h} loading={uuTien ? "eager" : "lazy"}
+    <img src={p.anh.src} alt={alt} width={p.anh.w} height={p.anh.h} loading={uuTien ? "eager" : "lazy"}
       fetchPriority={uuTien ? "high" : undefined} className={cls} />
   );
 }
 
 const mangBai = (p: BaiBlog): MangBlog => mangCuaBai({ mang: p.mang, tieuDe: p.tieuDe, slug: p.slug, moTa: p.moTa });
 
-/** UI-BLOG: ảnh thật (chưa in chữ) → ảnh; bìa đã in tiêu đề / chưa có ảnh → hình mảng (không lặp tiêu đề, không tải ảnh). */
+/** BLOG-12: bài CMS luôn dùng ẢNH BÌA THẬT (thẻ `<img>` có alt → Google Hình ảnh lập chỉ mục được thumbnail; trước đây bìa ban biên
+ *  tập vẽ bị thay bằng SVG trang trí nên cả /blog không có ảnh nào). Chỉ bản NotFair thô (chữ in sẵn hay sai dấu) và bài chưa có ảnh dùng hình mảng. */
 function HinhThe({ p, i, lon }: { p: BaiBlog; i: number; lon?: boolean }) {
   const m = mangBai(p);
-  if (p.anh && !p.anh.coChu) return <div className="overflow-hidden"><AnhBai p={p} uuTien={i < 2} lon={lon} /></div>;
+  if (p.anh && !(p.nguon === "notfair" && p.anh.coChu)) return <div className="overflow-hidden"><AnhBai p={p} uuTien={i < 2} lon={lon} /></div>;
   return <HinhMang mang={m} className={lon ? "aspect-video sm:aspect-auto sm:h-full sm:min-h-72" : "aspect-[16/9]"} />;
 }
 

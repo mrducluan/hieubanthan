@@ -16,7 +16,8 @@ const HTML = `<p>Thần số học là cách đọc tính cách qua con số rú
 <h2>Thần số học là gì?</h2><p>Thần số học là hệ thống gán ý nghĩa cho các con số từ 1 đến 9 và các số bậc thầy, giúp mỗi người tự soi bản thân.</p>
 <h2>Cách tính số Đường đời ra sao?</h2><p>Cộng mọi chữ số của ngày, tháng, năm sinh rồi rút gọn về một chữ số, giữ lại 11, 22, 33 nếu gặp.</p>
 <h2>Số bậc thầy có gì khác?</h2><p>Số bậc thầy thường được mô tả là mang hai mặt: tiềm năng lớn đi kèm áp lực lớn, nên cần nhịp sống cân bằng.</p>
-<p>Nguồn tham khảo: <a href="https://doi-tac.example/bai">đối tác hòa bình</a>.</p>`;
+<p>Nguồn tham khảo: <a href="https://doi-tac.example/bai">đối tác hòa bình</a>.</p>${DAI("a")}`;
+const DAI = (k: string) => `<p>${Array.from({ length: 470 }, (_, i) => `${k}${i}`).join(" ")}</p>`;
 const xoa: { collection: "bai-viet" | "media"; id: number | string }[] = [];
 
 try {
@@ -150,7 +151,7 @@ try {
 <h2>Mai Hoa Dịch Số là gì?</h2><p>Đây là phép bói của Thiệu Khang Tiết, dùng năm, tháng, ngày, giờ âm lịch chia cho tám để ra quẻ thượng, quẻ hạ và hào động.</p>
 <h2>Lập quẻ theo thời điểm thế nào?</h2><p>Cộng số năm, tháng, ngày chia tám lấy dư ra quẻ trên; cộng thêm giờ chia tám ra quẻ dưới; tổng chia sáu ra hào động.</p>
 <h2>Đọc thể dụng ra sao?</h2><p>Quẻ không có hào động là thể, quẻ có hào động là dụng; dụng sinh thể là thuận, thể khắc dụng là việc còn trong tầm tay.</p>
-<h2>Nên tự soi điều gì?</h2><p>Ghi lại câu hỏi, ngày giờ lập quẻ và điều xảy ra sau đó; đối chiếu sau một tháng để biết cách đọc của mình đúng tới đâu.</p>`;
+<h2>Nên tự soi điều gì?</h2><p>Ghi lại câu hỏi, ngày giờ lập quẻ và điều xảy ra sau đó; đối chiếu sau một tháng để biết cách đọc của mình đúng tới đâu.</p>${DAI("b")}`;
   const taoNhap = async (duoi: string, html: string) => {
     const b = await payload.create({
       collection: "bai-viet", overrideAccess: true, draft: true, context: { giuSlugGoc: true, boQuaKiemDinh: true, boQuaLamMoi: true },
@@ -198,7 +199,7 @@ try {
 <h2>Tứ trụ gồm những gì?</h2><p>Bốn trụ năm, tháng, ngày, giờ, mỗi trụ một thiên can và một địa chi; trụ ngày là nhật chủ, đại diện cho chính người xem.</p>
 <h2>Đọc nhật chủ mạnh yếu thế nào?</h2><p>Xét tháng sinh có sinh trợ nhật chủ không, rồi đếm các can chi cùng hành hoặc sinh cho nhật chủ trong bốn trụ.</p>
 <h2>Ngũ hành thiếu có sao không?</h2><p>Thiếu một hành không phải điềm xấu; sách xưa xem cả cân bằng chung và mùa sinh, nguyên văn có ở <a href="https://ctext.org/book-of-changes">kho sách cổ</a>.</p>
-<h2>Nên bắt đầu tự học ra sao?</h2><p>Lập lá số của chính mình, ghi lại những năm đã qua và đối chiếu, xem thêm tổng quan ở <a href="https://www.britannica.com/topic/Yijing">Britannica</a>.</p>`;
+<h2>Nên bắt đầu tự học ra sao?</h2><p>Lập lá số của chính mình, ghi lại những năm đã qua và đối chiếu, xem thêm tổng quan ở <a href="https://www.britannica.com/topic/Yijing">Britannica</a>.</p>${DAI("c")}`;
   const taoCu = async (duoi: string, them: Record<string, unknown> = {}, html = HTML_CU) => {
     const b = await payload.create({
       collection: "bai-viet", overrideAccess: true, draft: true, context: { giuSlugGoc: true, boQuaKiemDinh: true, boQuaLamMoi: true },

@@ -8,6 +8,8 @@
 export type BaiKiem = {
   tieu_de?: string | null;
   slug?: string | null;
+  /** BLOG-12: tin tức / sự kiện được ngắn; mọi loại khác dưới `TOI_THIEU_CHU` chữ không xuất bản được. */
+  loai_bai?: string | null;
   tu_khoa_chinh?: string | null;
   mo_ta_ngan?: string | null;
   tra_loi_nhanh?: string | null;
@@ -245,6 +247,9 @@ const timCum = (van: string, ds: string[]) => {
 
 // ------------------------------------------------------------------ kiểm định
 
+/** Dưới số chữ này (bài không phải tin tức) → lỗi chặn xuất bản. */
+export const TOI_THIEU_CHU = 450;
+
 const TRONG_SO: Record<string, number> = {
   tieu_de: 3, meta_title: 2, meta_description: 3, slug: 2, tu_khoa: 2, tu_khoa_tieu_de: 2, tu_khoa_mo_ta: 1,
   tu_khoa_doan_dau: 2, tu_khoa_h2: 1, mat_do_tu_khoa: 1, do_dai: 3, tieu_de_phu: 2, h1_than_bai: 1,
@@ -317,6 +322,9 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   }
 
   if (d.soTu === 0) them("do_dai", "seo", "loi", "Thân bài đang trống.");
+  else if (d.soTu < TOI_THIEU_CHU && bai.loai_bai !== "tin_tuc")
+    // BLOG-12 (2026-11-29): 12 bài ~230–345 chữ lên /blog cùng ngày → trang mỏng, Google coi là nội dung kém; chặn xuất bản.
+    them("do_dai", "seo", "loi", `Bài chỉ ${d.soTu} chữ — dưới ${TOI_THIEU_CHU} chữ là trang mỏng, không xuất bản được. Viết thêm ví dụ, các bước làm, lưu ý (mục tiêu từ 600 chữ).`, true);
   else if (d.soTu < 600)
     them("do_dai", "seo", "canh_bao", `Bài ${d.soTu} chữ — bài hướng dẫn nên từ 600 chữ để trả lời đủ ý.`);
   else them("do_dai", "seo", "dat", `Bài ${d.soTu} chữ.`);

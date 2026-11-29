@@ -66,7 +66,7 @@ const baiSach = (slug: string) => ({
   noi_dung: goc(
     doan(chu("Số chủ đạo 7 là con số của người thích tìm hiểu.")),
     h("h2", "Số chủ đạo 7 là gì?"),
-    doan(chu(tuRieng(slug, 120))),
+    doan(chu(tuRieng(slug, 480))),
     khoi({ blockType: "ghi_chu", kieu: "tu_soi", noi_dung: "Bạn thấy mình giống ở điểm nào?" }),
     khoi({ blockType: "keu_goi", cong_cu: "/than-so", loi_moi: "Xem số của bạn", nut: "Xem ngay" }),
     khoi({ blockType: "trich_dan", cau: "Biết người là trí, biết mình là sáng.", nguon: "Đạo Đức Kinh, chương 33" }),
