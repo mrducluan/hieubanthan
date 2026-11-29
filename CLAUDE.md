@@ -113,7 +113,7 @@ tầng**; "nghiện" = thói quen quay lại vì có giá trị mới mỗi ngà
 
 ## Nhắc việc chủ dự án
 Đầu mỗi phiên: đọc `docs/VIEC-CUA-ANH.md`, nhắc ngắn các mục chưa `[x]` (biến env bắt buộc, Search Console, pháp lý,
-hạ tầng…). Chủ dự án báo xong mục nào → đánh `[x]` trong file đó.
+hạ tầng…). Chủ dự án báo xong mục nào → đánh `[x]` trong file đó. Đọc thêm `docs/TIEN-DO-AICOWORKER.md` để nắm các nhánh/PR đang mở và tiến độ kho tri thức từ AICoworker (tránh làm trùng hoặc đè nhánh).
 
 ## Cấm tuyệt đối
 - Không refactor ngoài phạm vi task được giao
