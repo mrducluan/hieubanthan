@@ -11,7 +11,9 @@
 import { boDau, docLexical, slugViet } from "../kiem-dinh/kiem-dinh.ts";
 import { htmlSangKhoi, LA_GHI_CONG, type NutLexical } from "./html-lexical.ts";
 
-export type MangCms = "than_so" | "tu_vi" | "bat_tu" | "kinh_dich" | "phong_thuy" | "chung";
+// BLOG-13: thêm bốn mảng Huyền học có công cụ riêng + Hợp đôi, Lịch & tuổi (cùng bảng với web lib/blog-mang.ts).
+export type MangCms = "than_so" | "tu_vi" | "bat_tu" | "kinh_dich" | "phong_thuy" | "nhan_tuong" | "tarot" | "ky_mon" | "chiem_tinh"
+  | "hop_doi" | "xem_ngay" | "chung";
 
 export type BaiChuanHoa = {
   tieu_de?: string | null; slug?: string | null; mo_ta_ngan?: string | null; tra_loi_nhanh?: string | null;
@@ -107,12 +109,21 @@ export function kieuDauMoi(s: string): string {
 const TU_KHOA: Record<Exclude<MangCms, "chung">, [string, number][]> = {
   than_so: [["than so hoc", 3], ["than so", 3], ["numerology", 3], ["so chu dao", 3], ["duong doi", 2], ["so linh hon", 2], ["so su menh", 2],
     ["pitago", 2], ["pythagoras", 2], ["chaldea", 2], ["con so", 1], ["bieu do ngay sinh", 2], ["nam ca nhan", 2], ["no nghiep", 2]],
-  tu_vi: [["tu vi dau so", 3], ["tu vi", 3], ["la so", 2], ["chinh tinh", 2], ["tu hoa", 2], ["dai han", 2], ["cung menh", 2], ["luu nien", 1],
-    ["astrology", 2], ["chiem tinh", 2], ["cung hoang dao", 2], ["horoscope", 2], ["ban do sao", 1]],
+  tu_vi: [["tu vi dau so", 3], ["tu vi", 3], ["la so", 2], ["chinh tinh", 2], ["tu hoa", 2], ["dai han", 2], ["cung menh", 2], ["luu nien", 1]],
   bat_tu: [["bat tu", 3], ["tu tru", 3], ["bazi", 3], ["nhat chu", 2], ["thap than", 2], ["dung than", 2], ["dai van", 1], ["can chi", 1], ["menh gi", 1]],
   kinh_dich: [["kinh dich", 3], ["i ching", 3], ["gieo que", 3], ["mai hoa", 2], ["luc hao", 2], ["64 que", 2], ["que dich", 2], ["hao dong", 2]],
   phong_thuy: [["phong thuy", 3], ["feng shui", 3], ["bat trach", 2], ["huyen khong", 2], ["phi tinh", 2], ["huong nha", 2], ["huong ban", 1],
     ["la ban", 1], ["cung phi", 2], ["ban tho", 1], ["phong ngu", 1], ["phong bep", 1], ["nha o", 1]],
+  nhan_tuong: [["nhan tuong", 3], ["xem tuong", 3], ["tuong mat", 3], ["chi tay", 3], ["van tay", 2], ["duong chi", 2], ["not ruoi", 2],
+    ["ngu quan", 2], ["an duong", 2], ["face reading", 3], ["palmistry", 3], ["tuong so", 2]],
+  tarot: [["tarot", 3], ["la bai", 2], ["trai bai", 3], ["rider waite", 3], ["major arcana", 3]],
+  ky_mon: [["ky mon", 3], ["don giap", 3], ["qimen", 3], ["bat mon", 2], ["cua sinh", 1], ["cua khai", 1]],
+  chiem_tinh: [["chiem tinh", 3], ["astrology", 3], ["cung hoang dao", 3], ["horoscope", 3], ["ban do sao", 2], ["cung moc", 2],
+    ["zodiac", 3], ["natal chart", 3], ["sao thuy nghich hanh", 3]],
+  hop_doi: [["hop doi", 3], ["hop nhau", 2], ["cap doi", 2], ["tuong hop", 2], ["doi lua", 2], ["tinh yeu", 1], ["nguoi ay", 1], ["hon nhan", 1]],
+  xem_ngay: [["ngay tot", 3], ["xem ngay", 3], ["hoang dao", 2], ["ngay lanh", 2], ["cuoi hoi", 1], ["khai truong", 1], ["dong tho", 1], ["xuat hanh", 1],
+    ["lich am", 1], ["tam tai", 3], ["kim lau", 3], ["hoang oc", 3], ["xong dat", 3], ["muon tuoi", 2], ["tuoi lam nha", 3], ["sao han", 3],
+    ["la hau", 2], ["ke do", 2], ["nam tuoi", 1]],
 };
 
 export function doanMang(van: string): MangCms {
@@ -133,10 +144,16 @@ export const LOI_MANG: Record<MangCms, { cong_cu: string; ten_cong_cu: string; k
   bat_tu: { cong_cu: "/bat-tu", ten_cong_cu: "xem Bát tự (Tứ trụ) của bạn", kien_thuc: "/bat-tu/nhat-chu", ten_kien_thuc: "10 nhật chủ" },
   kinh_dich: { cong_cu: "/kinh-dich", ten_cong_cu: "gieo quẻ Kinh Dịch cho việc đang băn khoăn", kien_thuc: "/kinh-dich/que", ten_kien_thuc: "64 quẻ Kinh Dịch" },
   phong_thuy: { cong_cu: "/phong-thuy", ten_cong_cu: "xem hướng nhà hợp tuổi bạn", kien_thuc: "/phong-thuy/huong-hop-tuoi", ten_kien_thuc: "hướng hợp từng tuổi" },
+  nhan_tuong: { cong_cu: "/nhan-tuong", ten_cong_cu: "xem tướng mặt của bạn", kien_thuc: "/nhan-tuong/bo-vi", ten_kien_thuc: "bộ vị trên gương mặt" },
+  tarot: { cong_cu: "/tarot", ten_cong_cu: "rút bài Tarot cho câu hỏi của bạn", kien_thuc: "/tarot/la-bai", ten_kien_thuc: "ý nghĩa 78 lá bài Tarot" },
+  ky_mon: { cong_cu: "/ky-mon", ten_cong_cu: "xem giờ và hướng thuận theo Kỳ Môn", kien_thuc: "/xem-ngay-tot", ten_kien_thuc: "xem ngày tốt" },
+  chiem_tinh: { cong_cu: "/chiem-tinh", ten_cong_cu: "xem bản đồ sao của bạn", kien_thuc: "/chiem-tinh/cung-hoang-dao", ten_kien_thuc: "12 cung hoàng đạo" },
+  hop_doi: { cong_cu: "/hop-doi", ten_cong_cu: "xem hợp đôi hai người", kien_thuc: "/hop-doi/cap-so", ten_kien_thuc: "cặp số chủ đạo hợp nhau" },
+  xem_ngay: { cong_cu: "/xem-ngay-tot", ten_cong_cu: "xem ngày tốt cho việc của bạn", kien_thuc: "/xem-tuoi-lam-nha", ten_kien_thuc: "xem tuổi làm nhà" },
   chung: { cong_cu: "/than-so", ten_cong_cu: "tra cứu thần số học của bạn", kien_thuc: "/kien-thuc", ten_kien_thuc: "thư viện kiến thức" },
 };
 
-const CONG_CU = /^(https?:\/\/(www\.)?hieuban\.com)?\/(than-so|tu-vi|bat-tu|kinh-dich|phong-thuy|hop-doi|hom-nay)(\/|$|\?)/;
+const CONG_CU = /^(https?:\/\/(www\.)?hieuban\.com)?\/(than-so|tu-vi|bat-tu|kinh-dich|phong-thuy|hop-doi|hom-nay|nhan-tuong|chi-tay|tarot|ky-mon|chiem-tinh|xem-ngay-tot)(\/|$|\?)/;
 const CAU_HOI = /\?\s*$/;
 const LA_HUONG_DAN = /^(cách|hướng dẫn|làm sao|làm thế nào)\b|\b(cách (tính|xem|đọc|gieo|lập|chọn|đặt|bố trí)|từng bước)\b/iu;
 

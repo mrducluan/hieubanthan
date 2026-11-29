@@ -4,6 +4,7 @@ import type { MangBlog } from "@/lib/blog-mang";
 
 const MAU: Record<MangBlog, string> = {
   than_so: "#B8862B", tu_vi: "#7A5BB5", bat_tu: "#3E8A6B", kinh_dich: "#5A6472", phong_thuy: "#2F7A8C",
+  nhan_tuong: "#8C5A3C", tarot: "#6B4FA0", ky_mon: "#3D6E5A", chiem_tinh: "#2E5C9A",
   hop_doi: "#B5576E", xem_ngay: "#B0702B", chung: "#3F7FE0",
 };
 
@@ -30,6 +31,26 @@ function Hoa({ mang, c }: { mang: MangBlog; c: string }) {
       return <g><circle cx={100} cy={100} r={62} {...n} /><circle cx={100} cy={100} r={40} {...n} strokeOpacity={0.5} />
         {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <line key={i} x1={100 + 40 * Math.cos(a)} y1={100 + 40 * Math.sin(a)} x2={100 + 62 * Math.cos(a)} y2={100 + 62 * Math.sin(a)} {...n} />; })}
         <path d="M100 66 L108 100 L100 134 L92 100 Z" fill={c} /></g>;
+    case "nhan_tuong":
+      // gương mặt: viền mặt, hai mắt, sống mũi, miệng + ba vạch tam đình
+      return <g><ellipse cx={100} cy={102} rx={48} ry={62} {...n} />
+        {[74, 102, 130].map((y) => <line key={y} x1={56} y1={y} x2={144} y2={y} stroke={c} strokeOpacity={0.25} strokeDasharray="3 4" />)}
+        <ellipse cx={82} cy={92} rx={9} ry={4.5} {...n} /><ellipse cx={118} cy={92} rx={9} ry={4.5} {...n} />
+        <path d="M100 96 L96 118 L104 118" {...n} /><path d="M86 136 Q100 144 114 136" {...n} /></g>;
+    case "tarot":
+      // ba lá bài xoè quạt, lá giữa có ngôi sao
+      return <g>{[-14, 0, 14].map((g, i) => <rect key={g} x={76} y={50} width={48} height={84} rx={6} transform={`rotate(${g} 100 150)`}
+        {...n} fill={i === 1 ? "#fffaf0" : `${c}22`} />)}
+        <path d="M100 76 L105 90 L119 92 L108 101 L111 115 L100 108 L89 115 L92 101 L81 92 L95 90 Z" fill={c} /></g>;
+    case "ky_mon":
+      // bàn chín cung 3×3, ô giữa đậm
+      return <g>{Array.from({ length: 9 }, (_, i) => <rect key={i} x={55 + (i % 3) * 31} y={55 + Math.floor(i / 3) * 31} width={27} height={27} rx={3}
+        {...n} fill={i === 4 ? `${c}44` : i % 2 ? `${c}14` : "none"} />)}</g>;
+    case "chiem_tinh":
+      // vòng hoàng đạo 12 vạch + Mặt Trời ở tâm
+      return <g><circle cx={100} cy={100} r={64} {...n} /><circle cx={100} cy={100} r={48} {...n} strokeOpacity={0.5} />
+        {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={100 + 48 * Math.cos(a)} y1={100 + 48 * Math.sin(a)} x2={100 + 64 * Math.cos(a)} y2={100 + 64 * Math.sin(a)} {...n} />; })}
+        <circle cx={100} cy={100} r={12} fill={c} /><circle cx={100} cy={100} r={20} {...n} strokeOpacity={0.4} /></g>;
     case "hop_doi":
       return <g><circle cx={80} cy={100} r={42} {...n} /><circle cx={120} cy={100} r={42} {...n} /><path d="M100 70 A42 42 0 0 1 100 130 A42 42 0 0 1 100 70" fill={`${c}33`} /></g>;
     case "xem_ngay":

@@ -6,7 +6,7 @@
 // đó; chưa có → câu chung + 3 điều sẽ nhận. Dưới cùng dùng lại CtaCuoiBai (gợi mở chéo · luận giải/Sao · rủ bạn · ủng hộ).
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
-import { ArrowRight, BookOpenText, Check } from "lucide-react";
+import { ArrowRight, BookOpenText, Check, Compass, Layers, Orbit, ScanFace } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BieuTuongManh } from "@/components/chia-se/TheBanDo";
 import { CtaCuoiBai } from "@/components/khung/CtaCuoiBai";
@@ -20,6 +20,10 @@ import { cn } from "@/lib/utils";
 function BieuTuong({ mang, className }: { mang: MangBlog; className?: string }) {
   const ma = mang === "tu_vi" ? "sao" : mang === "bat_tu" ? "nhat_chu" : mang === "phong_thuy" ? "phi" : mang === "kinh_dich" ? "que" : "so";
   if (mang === "hop_doi" || mang === "xem_ngay") return <BookOpenText className={className} aria-hidden />;
+  if (mang === "nhan_tuong") return <ScanFace className={className} aria-hidden />;
+  if (mang === "tarot") return <Layers className={className} aria-hidden />;
+  if (mang === "ky_mon") return <Compass className={className} aria-hidden />;
+  if (mang === "chiem_tinh") return <Orbit className={className} aria-hidden />;
   return <BieuTuongManh ma={ma} className={className} />;
 }
 
@@ -41,7 +45,7 @@ function useTheRieng(mang: MangBlog): { the: TheGoiY | null; coHoSo: boolean; te
   const [the, setThe] = useState<TheGoiY | null>(null);
   const dich = THONG_TIN_MANG[mang].mangGoiY;
   useEffect(() => {
-    if (!hs) { setThe(null); return; }
+    if (!hs || !dich) { setThe(null); return; }
     let huy = false;
     // Engine trả thẻ cho MỌI mảng khác "mảng hiện tại" → khai mảng hiện tại là một mảng khác đích để chắc chắn có thẻ đích.
     const hienTai = dich === "hom_nay" ? "than_so" : "hom_nay";
