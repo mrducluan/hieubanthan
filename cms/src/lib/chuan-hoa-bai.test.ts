@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { kiemDinhBai } from "../kiem-dinh/kiem-dinh.ts";
-import { catTheoCau, chuanHoaBai, doanMang, kieuDauMoi, slugChuan, tieuDeSeo } from "./chuan-hoa-bai.ts";
+import { catTheoCau, chuanHoaBai, doanMang, hoiDapTuMuc, kieuDauMoi, slugChuan, tieuDeSeo } from "./chuan-hoa-bai.ts";
 import { htmlSangKhoi } from "./html-lexical.ts";
 
 const lex = (html: string) => ({ root: { type: "root", direction: "ltr", format: "", indent: 0, version: 1, children: htmlSangKhoi(html) } });
@@ -135,4 +135,15 @@ test("BLOG-10: nguồn tham khảo lấy từ link tới trang uy tín có sẵn
   // Đã có nguồn biên tập ghi → không đè; bài không có link uy tín → không bịa nguồn.
   assert.equal(chuanHoaBai({ ...BAI, noi_dung: lex(HTML + html), nguon: [{ ten: "Chu Dịch" }] }).data.nguon, undefined);
   assert.equal(chuanHoaBai(BAI).data.nguon, undefined);
+});
+
+test("RY-3: bài không có mục dạng câu hỏi → rút hỏi đáp từ tên mục, trả lời lấy từ chính mục, không thêm ý", () => {
+  const khoi = htmlSangKhoi(`<h2>Dấu hiệu nên dừng lại</h2><p>Người tư vấn doạ tai hoạ để bán vật phẩm hoặc nghi lễ. Họ hứa chắc chắn giàu lên và không chịu ghi báo giá bằng văn bản cho bạn xem.</p>`
+    + `<h2>Cách tự kiểm tra trước khi trả tiền</h2><p>Hãy xin báo giá bằng văn bản, so sánh ít nhất hai nơi và hỏi rõ phạm vi công việc trước khi đặt cọc bất kỳ khoản nào.</p>`
+    + `<h2>Kết luận</h2><p>Chỉ một đoạn ngắn.</p>`);
+  const kq = hoiDapTuMuc(khoi as never);
+  assert.equal(kq.length, 2);
+  assert.equal(kq[0]!.cau_hoi, "Dấu hiệu nên dừng lại là gì?");
+  assert.ok(kq[0]!.tra_loi.includes("Người tư vấn doạ tai hoạ"));
+  assert.ok(!kq.some((h) => /Kết luận/.test(h.cau_hoi)));
 });
