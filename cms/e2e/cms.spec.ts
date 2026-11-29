@@ -142,7 +142,7 @@ test("viết bài: Kiểm định chấm khi gõ, lỗi chặn không cho xuất
   await page.keyboard.press("Enter");
   await page.keyboard.type("## Số chủ đạo 7 là gì?");
   await page.keyboard.press("Enter");
-  await page.keyboard.type("Người số 7 thường đặt câu hỏi về bản chất sự việc. ".repeat(60));
+  await page.keyboard.type("Người số chủ đạo 7 trong thần số học hợp nghề nghiên cứu, thích tìm hiểu bản chất sự việc. ".repeat(40));
   await page.keyboard.press("Enter");
   await page.keyboard.type("## Số 7 trong công việc");
   await page.keyboard.press("Enter");
