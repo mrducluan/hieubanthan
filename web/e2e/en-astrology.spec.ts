@@ -66,6 +66,21 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     const htmlVi = await (await request.get("/chiem-tinh")).text();
     expect(htmlVi).toMatch(/hrefLang="en" href="[^"]*\/en\/astrology"/i);
 
+    // Kiểm tra proxy /api/chiem-tinh/hop-doi chuyển tiếp lỗi 422 hoàn toàn bằng tiếng Anh khi năm xem vượt 2049
+    const r422 = await request.post("/api/chiem-tinh/hop-doi", {
+      headers: { "x-ngon-ngu": "en" },
+      data: {
+        nguoi_a: { ngay_sinh: "1992-03-18", noi_sinh: "ha-noi" },
+        nguoi_b: { ngay_sinh: "1994-09-25", noi_sinh: "tp-ho-chi-minh" },
+        dong_y_tu_nguyen: true,
+        ngay_xem: "2055-01-01",
+      },
+    });
+    expect(r422.status()).toBe(422);
+    const body422 = await r422.json();
+    expect(String(body422.error)).toContain("1926");
+    expect(VIET.test(String(body422.error))).toBe(false);
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/astrology");
     // Chùm sao lớn Ma Kết / Bảo Bình (1990-01-15: 6 thiên thể tụ sát nhau) — kiểm chống chồng lấp + 0 cuộn ngang

@@ -105,3 +105,41 @@ def test_cli_cho_phep_thieu_env_va_workflow_hop_le(tmp_path: Path, monkeypatch):
     assert wf["permissions"] == {"contents": "write", "pull-requests": "write"}
     steps = wf["jobs"]["tong-hop-tu-hoc"]["steps"]
     assert steps[0]["with"]["persist-credentials"] is False
+
+
+def test_cot_va_rpc_khop_chinh_xac_migration_supabase_that():
+    """Khoá cứng schema: mọi cột chọn & RPC trong script phải tồn tại nguyên văn trong migration SQL thật."""
+    import re
+
+    mod = _nap_script()
+    mig_dir = ROOT / "supabase" / "migrations"
+
+    def cot_cua_bang(sql_file: str, ten_bang: str) -> set[str]:
+        noi_dung = (mig_dir / sql_file).read_text(encoding="utf-8")
+        m = re.search(rf"create\s+table\s+if\s+not\s+exists\s+{ten_bang}\s*\((.*?)\n\);", noi_dung, re.S | re.I)
+        assert m, f"Không thấy CREATE TABLE {ten_bang} trong {sql_file}"
+        cols: set[str] = set()
+        for line in m.group(1).splitlines():
+            s = line.strip()
+            if not s or s.startswith("--"):
+                continue
+            cols.add(s.split()[0].strip('"'))
+        return cols
+
+    cot_ts = cot_cua_bang("0004_thanso_hoi_nhat_ky.sql", "thanso_hoi_nhat_ky")
+    for c in mod.COT_NHAT_KY_THANSO_AN_TOAN.split(","):
+        assert c in cot_ts, f"Cột {c} không tồn tại trong 0004_thanso_hoi_nhat_ky.sql"
+        assert c not in mod._COT_CAM_PII
+
+    cot_hh = cot_cua_bang("0005_huyenhoc_hoi_nhat_ky.sql", "huyenhoc_hoi_nhat_ky")
+    for c in mod.COT_NHAT_KY_HUYENHOC_AN_TOAN.split(","):
+        assert c in cot_hh, f"Cột {c} không tồn tại trong 0005_huyenhoc_hoi_nhat_ky.sql"
+        assert c not in mod._COT_CAM_PII
+
+    sql_0034 = (mig_dir / "0034_kiem_chung_ngon_ngu.sql").read_text(encoding="utf-8")
+    assert "function ty_le_kiem_chung_ngon_ngu(p_toi_thieu integer" in sql_0034
+    assert "to service_role" in sql_0034
+
+    sql_0022 = (mig_dir / "0022_kiem_chung_sau_de_xuat_luat.sql").read_text(encoding="utf-8")
+    assert "function ty_le_kiem_chung_sau(p_toi_thieu integer" in sql_0022
+    assert "to service_role" in sql_0022
