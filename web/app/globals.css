@@ -426,3 +426,6 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
   .cg-tho { transform-box: fill-box; transform-origin: 50% 90%; animation: cg-tho 4.2s ease-in-out infinite; }
 }
 @keyframes cg-tho { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.05) translateY(-0.4px) } }
+
+/* BLOG-14: chỗ giữ sẵn cho ô tra giữa bài (vẽ sau khi hydrate) — tránh xô chữ phía dưới. */
+.o-tra-moc { min-height: 12rem; }
