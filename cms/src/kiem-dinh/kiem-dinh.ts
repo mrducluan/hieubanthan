@@ -185,7 +185,9 @@ export function docLexical(nd: unknown): DocLexical {
 
 // Lỗi chặn: nội dung gây hại hoặc ngoài phạm vi sản phẩm (CLAUDE.md "Cấm" + engine tham_dinh._CAM_GOC_NHIN).
 const CAM_CHAN = ["chết sớm", "sẽ chết", "chết yểu", "khắc chết", "chữa bệnh", "chữa khỏi", "xổ số", "lô đề", "số đề",
-  "trúng số", "bùa", "cúng sao", "dâng sao", "mua vật phẩm",
+  "trúng số", "bùa", "cúng sao", "dâng sao",
+  // 2026-11-29 (chủ dự án): "mua vật phẩm" KHÔNG còn chặn xuất bản (bài giới thiệu nơi bán / chọn mua vật phẩm phong thuỷ được đăng);
+  // chỉ còn cảnh báo "vật phẩm" ở NHAY_CAM để người biên tập đọc lại.
   // SK-1 (2026-11-04): được gợi năm nên chú ý sức khoẻ bằng lời phòng ngừa — cấm lời đoán ốm
   "sẽ ốm", "sẽ bị ốm", "sẽ bệnh", "sẽ bị bệnh", "sẽ mắc bệnh", "đổ bệnh", "năm nào ốm"];
 // SK-1: tên bệnh vẫn cấm (lỗi chặn) — thay bằng hệ cơ quan + việc đi khám ("nên chú ý đường hô hấp, đi khám phổi").
@@ -223,7 +225,7 @@ const thoatRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Cụm cấm mà bài CẢNH BÁO người đọc cũng nhắc tới ("họ hứa chắc chắn giàu lên, trúng số", "nếu nơi nào bắt bạn mua vật phẩm giải hạn,
 // hãy dừng lại"). RY-3 (2026-11-29): bỏ qua khi trong CÙNG CÂU, ngay trước cụm đó (≤ 90 ký tự) có lời cảnh báo / ngăn / thuật lại lời
 // hứa của người khác. Lời mời làm theo ("hãy mua vật phẩm này", "chợ hợp với người muốn mua vật phẩm") vẫn bị chặn.
-const KHI_CANH_BAO = new Set(["xổ số", "lô đề", "số đề", "trúng số", "bùa", "cúng sao", "dâng sao", "mua vật phẩm", "chữa bệnh", "chữa khỏi"]);
+const KHI_CANH_BAO = new Set(["xổ số", "lô đề", "số đề", "trúng số", "bùa", "cúng sao", "dâng sao", "chữa bệnh", "chữa khỏi"]);
 const LOI_CANH_BAO = new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${[
   "bắt", "ép", "buộc", "không", "đừng", "chẳng", "tránh", "khỏi", "hứa", "hứa hẹn", "cam kết", "quảng cáo", "khoe", "tự xưng", "tự nhận",
   "lừa", "thổi phồng", "rao", "chiêu trò", "dấu hiệu", "cảnh báo", "cảnh giác", "đừng tin", "nói rằng", "tuyên bố", "mời chào",

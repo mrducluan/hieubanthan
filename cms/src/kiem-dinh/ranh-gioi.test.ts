@@ -44,10 +44,10 @@ test('"trùng số" (hai số trùng nhau) KHÔNG bị khớp nhầm với cụm
   assert.deepEqual(chan("Bữa tối nay ăn gì."), []);
 });
 
-test('"mua vật phẩm" trong lời CẢNH BÁO / ngăn không bị chặn; lời mời mua vẫn bị chặn', () => {
+test('"mua vật phẩm" không còn là lỗi chặn (chủ dự án 2026-11-29): cả lời cảnh báo lẫn lời giới thiệu nơi mua', () => {
   assert.deepEqual(chan("Nếu một nơi bắt bạn mua vật phẩm giải hạn sau khi đọc lá số, hãy dừng lại."), []);
   assert.deepEqual(chan("Bạn không cần mua vật phẩm để làm theo bài này."), []);
   assert.deepEqual(chan("Giải pháp có bắt buộc mua vật phẩm không, và vì sao?"), []);
-  assert.deepEqual(chan("Hãy mua vật phẩm này để chuyển vận."), ["vung_cam"]);
-  assert.deepEqual(chan("Chợ hợp với người muốn mua vật phẩm cho bàn làm việc."), ["vung_cam"]);
+  assert.deepEqual(chan("Hãy mua vật phẩm này để chuyển vận."), []);
+  assert.deepEqual(chan("Chợ hợp với người muốn mua vật phẩm cho bàn làm việc."), []);
 });
