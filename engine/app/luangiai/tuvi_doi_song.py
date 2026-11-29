@@ -1539,9 +1539,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     # thêm trường `sach` của hộp; mức, nội dung, mã kiểm chứng không đổi.
     from app.luangiai import sach_hop  # noqa: PLC0415
     sach_hop.gan_tuvi(ds, ls, hc.tuoi_tron(sinh["ngay"], ngay_xem))
-    if tan_bien:  # Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956 — tóm ý có trang): tối đa 1 dòng căn cứ Nam Phái; không đổi mức / mã.
+    if tan_bien:  # Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956 — tóm ý có trang): lớp Vận Hạn động & cách cục Nam Phái; không đổi mức / mã.
         from app.luangiai import tuvi_tan_bien as tvtb  # noqa: PLC0415
-        tvtb.ap_tuvi(ds, ls, gioi_han=1)
+        tvtb.ap_tuvi(ds, ls, gioi_han=1, tgb=tgb, dong=dong)
     if tom_y_phai:    # RS-3: nguyên tắc Tử Vân (tóm ý) khớp lá số → một dòng "Vì sao nói vậy"; không đổi mức / hộp / mã.
         from app.luangiai import tu_van_thien_ly as tvtl  # noqa: PLC0415
         tvtl.ap_tuvi(ds, ls, nam_am_xem, nam_am_sinh)

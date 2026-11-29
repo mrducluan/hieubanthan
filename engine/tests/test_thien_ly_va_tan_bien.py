@@ -102,3 +102,62 @@ def test_tuvi_tan_bien_tich_hop_khong_doi_ma_mau_va_song_ngu():
                 for x in [u for u in b["can_cu"] if u not in b0["can_cu"]]:
                     assert x.startswith(tb_kb.NHAN_TAN_BIEN_EN) and not VIET.search(x)
     assert co_dong >= 3
+
+
+def test_van_han_dong_nam_phai_ba_kich_ban_va_song_ngu():
+    """Kiểm định lớp Vận Hạn động Nam Phái (tr. 249–250): Đại hạn cứu Tiểu hạn, Tiểu hạn sáng trên Đại hạn chậm, cùng chậm."""
+    ls_gia = {"cung": [{"ten": "Phúc Đức", "chi": "Thìn", "chinh_tinh": [], "phu_tinh": ["Thiên Khôi"]}]
+              + [{"ten": f"C{i}", "chi": "Tý", "chinh_tinh": [], "phu_tinh": []} for i in range(11)]}
+    for muc_dh, muc_nam, tu_khoa in (
+        ("thuan", "can_chu_dong", "cứu giải"),
+        ("can_chu_dong", "thuan", "vừa sức"),
+        ("can_chu_dong", "can_chu_dong", "nhịp chậm"),
+    ):
+        tgb = [{"hien_tai": True, "muc": muc_dh}]
+        dong = [{"nam": 2026, "muc": muc_nam}]
+        res = tvtb.tuvi_dong(ls_gia, gioi_han=1, tgb=tgb, dong=dong)
+        assert "van_han" in res and tu_khoa in res["van_han"][0] and "tr. 249–250" in res["van_han"][0]
+        assert not tim_cum_cam(res["van_han"][0], kh.cum_cam_chung())
+        with ngon_ngu.dung("en"):
+            res_en = tvtb.tuvi_dong(ls_gia, gioi_han=1, tgb=tgb, dong=dong)
+            assert "van_han" in res_en and res_en["van_han"][0].startswith(tb_kb.NHAN_TAN_BIEN_EN)
+            assert not VIET.search(res_en["van_han"][0])
+
+
+def test_doi_chieu_dong_thuan_tuvi_battu_bon_trang_thai_va_thoi_gian_toi():
+    """Kiểm định tầng Đối Chiếu Đồng Thuận Tử Vi ↔ Bát Tự (Cross-System Confidence) 4 trạng thái & tích hợp thoi_gian_toi."""
+    from app.luangiai import dong_thuan_tuvi_battu as dt_tb
+    from app.luangiai import thoi_gian_toi as tgt
+
+    def _bc(muc: str) -> dict:
+        return {"chuong": [{"ma": "van_han", "dong_nam": [{"nam": 2026, "muc": muc}], "can_cu": []}]}
+
+    for m_tv, m_bt, tt in (
+        ("thuan", "thuan", "cung_thuan"),
+        ("can_chu_dong", "can_chu_dong", "cung_than_trong"),
+        ("thuan", "can_chu_dong", "lech_nhip"),
+        ("can_bang", "thuan", "can_bang"),
+    ):
+        kq = dt_tb.doi_chieu_nam(_bc(m_tv), _bc(m_bt), 2026)
+        assert kq and kq["trang_thai"] == tt
+        assert kq["dong"].startswith(dt_tb.NHAN_VI)
+        assert not tim_cum_cam(kq["dong"], kh.cum_cam_chung())
+        with ngon_ngu.dung("en"):
+            kq_en = dt_tb.doi_chieu_nam(_bc(m_tv), _bc(m_bt), 2026)
+            assert kq_en and kq_en["trang_thai"] == tt
+            assert kq_en["dong"].startswith(dt_tb.NHAN_EN) and not VIET.search(kq_en["dong"])
+
+    assert dt_tb.doi_chieu_nam(_bc("thuan"), None, 2026) is None
+
+    # Tích hợp thật qua thoi_gian_toi.lap (có giờ sinh → phải xuất hiện dòng đối chiếu trong chương 3 "nam")
+    tv_s = {"ngay": dt.date(1990, 5, 15), "ti": 4, "gioi_tinh": "nam"}
+    bt_s = {"lich": dt.datetime(1990, 5, 15, 8, 0), "gioi_tinh": "nam"}
+    bc_tgt = tgt.lap(dt.date(1990, 5, 15), NGAY_XEM, nam=2026, gioi_tinh="nam", tv_sinh=tv_s, bt_sinh=bt_s)
+    c3 = next(c for c in bc_tgt["chuong"] if c["ma"] == "nam")
+    assert any(x.startswith(dt_tb.NHAN_VI) for x in c3["can_cu"])
+    with ngon_ngu.dung("en"):
+        bc_en = tgt.lap(dt.date(1990, 5, 15), NGAY_XEM, nam=2026, gioi_tinh="nam", tv_sinh=tv_s, bt_sinh=bt_s)
+        c3_en = next(c for c in bc_en["chuong"] if c["ma"] == "nam")
+        dong_en = [x for x in c3_en["can_cu"] if x.startswith(dt_tb.NHAN_EN)]
+        assert len(dong_en) == 1 and not VIET.search(dong_en[0])
+

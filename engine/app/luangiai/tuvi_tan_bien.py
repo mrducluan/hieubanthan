@@ -166,26 +166,94 @@ def phat_hien_nam_phai(ls: dict) -> list[tuple[str, str, str, tuple[str, ...]]]:
     return ket
 
 
-def tuvi_dong(ls: dict, gioi_han: int = 1) -> dict[str, list[str]]:
-    """Sinh `{ma_chuong: [dong_can_cu]}` cho báo cáo Tử Vi (mặc định tối đa 1 dòng/bài để giữ ngân sách dung lượng)."""
-    ket = phat_hien_nam_phai(ls)
+def phat_hien_van_han_dong(
+    ls: dict,
+    tgb: list[dict] | None = None,
+    dong: list[dict] | None = None,
+) -> list[tuple[str, str, str, tuple[str, ...]]]:
+    """Lớp Vận Hạn động Nam Phái theo *Tử Vi Đẩu Số Tân Biên* (Thái Thứ Lang, 1956 — tr. 249–250):
+    Đọc tương quan Đại Hạn 10 năm (`tgb`) với Lưu Niên năm xem (`dong[0]`) cùng gốc cung Phúc Đức:
+    - Đại hạn thuận + năm chậm → Đại hạn cứu giải Tiểu hạn.
+    - Đại hạn chậm + năm thuận → Tiểu hạn khởi sắc trên nền Đại hạn chậm (đi vừa sức).
+    - Cả Đại hạn và năm cùng chậm → giữ nền tảng tinh thần và sức khỏe là ưu tiên số một.
+    """
+    if not tgb or not dong:
+        return []
+    dh = next((g for g in tgb if g.get("hien_tai")), None)
+    nam_nay = dong[0] if dong else None
+    if not dh or not nam_nay:
+        return []
+    muc_dh = dh.get("muc")
+    muc_nam = nam_nay.get("muc")
+    nam = nam_nay.get("nam")
+    la_dh_cham = muc_dh in ("can_chu_dong", "cham")
+    la_nam_cham = muc_nam in ("can_chu_dong", "cham")
+    _, c_phuc = _cung_theo_ten(ls, "Phúc Đức")
+    ghi_phuc = ""
+    if c_phuc:
+        phu_p = _ten_sao(c_phuc.get("phu_tinh"))
+        if phu_p & _CAT_TINH:
+            ghi_phuc = ", gốc cung Phúc Đức có cát tinh nâng đỡ"
+        elif len(phu_p & _SAT_TINH) >= 2:
+            ghi_phuc = ", gốc cung Phúc Đức có sát tinh nên càng cần giữ tâm thế vững"
+
+    if muc_dh == "thuan" and la_nam_cham:
+        return [(
+            "phuc_duc_menh_than_van_han",
+            "van_han",
+            f"Đại hạn mười năm đang ở nhịp thuận nhưng năm {nam} cần chủ động giữ nhịp — đại hạn có lực cứu giải giảm nhẹ trắc trở trong năm{ghi_phuc}",
+            ("tich_cuc",),
+        )]
+    if la_dh_cham and muc_nam == "thuan":
+        return [(
+            "phuc_duc_menh_than_van_han",
+            "van_han",
+            f"Năm {nam} có tín hiệu khởi sắc nhưng đặt trên nền đại hạn mười năm cần giữ thế thủ — nên tận dụng ở mức vừa sức thay vì bung mạnh{ghi_phuc}",
+            ("tieu_cuc",),
+        )]
+    if la_dh_cham and la_nam_cham:
+        return [(
+            "phuc_duc_menh_than_van_han",
+            "van_han",
+            f"Cả đại hạn mười năm lẫn năm {nam} đều nghiêng nhịp chậm — ưu tiên bảo toàn nền tảng và sức khỏe{ghi_phuc}",
+            ("tieu_cuc",),
+        )]
+    return []
+
+
+def tuvi_dong(
+    ls: dict,
+    gioi_han: int = 1,
+    tgb: list[dict] | None = None,
+    dong: list[dict] | None = None,
+) -> dict[str, list[str]]:
+    """Sinh `{ma_chuong: [dong_can_cu]}` cho báo cáo Tử Vi.
+    Ưu tiên lớp Vận Hạn động Nam Phái (tr. 249–250) nếu khớp, trong giới hạn `gioi_han` (mặc định 1 dòng/bài)
+    để không làm phình dung lượng 40 lá Tử Vi."""
+    ket = phat_hien_van_han_dong(ls, tgb=tgb, dong=dong) + phat_hien_nam_phai(ls)
     ra: dict[str, list[str]] = {}
     dem = 0
     for ma, ch, sk, mat in ket:
         if ch in ra:
             continue
-        dong = _dong(ma, sk, mat)
-        if not dong:
+        dong_txt = _dong(ma, sk, mat)
+        if not dong_txt:
             continue
-        ra[ch] = [dong]
+        ra[ch] = [dong_txt]
         dem += 1
         if dem >= gioi_han:
             break
     return ra
 
 
-def ap_tuvi(ds: list[dict], ls: dict, gioi_han: int = 1) -> None:
-    dong = tuvi_dong(ls, gioi_han=gioi_han)
+def ap_tuvi(
+    ds: list[dict],
+    ls: dict,
+    gioi_han: int = 1,
+    tgb: list[dict] | None = None,
+    dong: list[dict] | None = None,
+) -> None:
+    ket_dong = tuvi_dong(ls, gioi_han=gioi_han, tgb=tgb, dong=dong)
     for c in ds:
-        if c["ma"] in dong:
-            c["can_cu"] = list(c.get("can_cu") or []) + dong[c["ma"]]
+        if c["ma"] in ket_dong:
+            c["can_cu"] = list(c.get("can_cu") or []) + ket_dong[c["ma"]]

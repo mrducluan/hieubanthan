@@ -576,6 +576,11 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
                 x = cyn.hop_nam_dich(h_cy, nam)
                 if x:
                     hop3.append(_gan(x, nguon))
+    if tv and bt:  # Đối chiếu đồng thuận Tử Vi ↔ Bát Tự theo năm (Cross-System Confidence) — không đổi hộp / ma_mau.
+        from app.luangiai import dong_thuan_tuvi_battu as dt_tb  # noqa: PLC0415
+        dong_dt = dt_tb.dong_doi_chieu_nam(tv, bt, nam)
+        if dong_dt:
+            can_cu3.append(dong_dt)
     # CY-1: năm cá nhân của năm đích có chủ đề một mảng đời (KB chu_y_kb) → lời nhắc chủ động (không cần giờ sinh)
     from app.luangiai import chu_y_nam as cyn  # noqa: PLC0415
     # TUOI-1: tuổi tròn tại đầu năm đích (trước: hiệu năm — người chưa qua sinh nhật thứ 18 vẫn nhận hộp chú ý)
