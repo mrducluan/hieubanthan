@@ -6,7 +6,7 @@ import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import Link from "@/components/khung/Lien";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, HeartHandshake, Moon, Orbit, ScrollText, SlidersHorizontal, Waypoints } from "lucide-react";
+import { ArrowDown, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, HeartHandshake, Moon, Orbit, ScrollText, SlidersHorizontal, Sparkles, Waypoints } from "lucide-react";
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
 import { HanhDongTrucQuan } from "@/components/hoi/TrucQuan";
@@ -31,6 +31,7 @@ import { HopThamTuVi } from "@/components/huyen-hoc/HopThamTuVi";
 import { ChonNguoiXem, XemNguoiThanCtx } from "@/components/huyen-hoc/NguoiThan";
 import { ChonYDinh, XacNhanYDinh, type GoiYVec } from "@/components/huyen-hoc/XacNhanYDinh";
 import { BanDoTuVi } from "@/components/huyen-hoc/BanDoTuVi";
+import { DoiTinhTrungChau } from "@/components/huyen-hoc/DoiTinhTrungChau";
 import { LaSoTuVi, type PhaiDoSang } from "@/components/huyen-hoc/LaSoTuVi";
 import { KhungLaSo } from "@/components/huyen-hoc/KhungLaSo";
 import { ChanLaSo } from "@/components/huyen-hoc/ChanLaSo";
@@ -307,6 +308,14 @@ export function TuVi() {
                   onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "phi_hoa" })}>
                   <PhiHoa laSo={laSoGoc} namXem={namXem} onChonCung={xemCung} onHoi={hoi} />
                 </KhoiMoLuoi>
+                {!khongBietGio && (
+                  <KhoiMoLuoi id="doi-tinh-tam-ngau" Icon={Sparkles}
+                    tieuDe={en ? "Zhongzhou 8 Star Pairs & Flanking" : "Đối tinh tầm ngẫu (8 cặp sao đôi & Giáp cung)"}
+                    moTa={en ? "Check matched auxiliary pairs, flanking palaces (±1), and isolated singletons for any palace" : "Kiểm tra 8 cặp Phụ/Tá/Tạp diệu đủ đôi, thế Giáp cung hai bên và đơn tinh lẻ cho cung đang chọn"}
+                    onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "doi_tinh_tam_ngau" })}>
+                    <DoiTinhTrungChau laSo={laSoGoc} cungMacDinh={ls.cung.find((k) => k.chi === chiChon)?.ten ?? "Mệnh"} />
+                  </KhoiMoLuoi>
+                )}
                 <KhoiMoLuoi id="nhip-3-thang" Icon={CalendarClock} tieuDe={ct("khoi.nhip.tieu_de")}
                   moTa={ct("khoi.nhip.mo_ta")}
                   onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "nhip_3_thang" })}>

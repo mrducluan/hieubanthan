@@ -1,17 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Tử Vi Trung Châu phái — Đối tinh tầm ngẫu (對星尋偶) & Tá cung hội chiếu (借宮安星) trên 8 cặp sao đôi + Bất đối xứng VCD.
+"""Tử Vi Trung Châu phái — Đối tinh tầm ngẫu (對星尋偶), Giáp cung (夾宮) & Tá cung mở khóa cặp sao đôi.
 
 Tính thuần, tất định trên đầu ra `iztro` (`an_sao_tho`), lời giải thích do ban biên tập tự viết (sạch bản quyền PR #320,
 không gán tỷ lệ % giả định cho tác giả):
-- Tam đại kỹ pháp Trung Châu (`An Tinh Pháp Cập Suy Đoán Thực Lệ` — mục Suy đoán yếu lĩnh):
-  1. Tá cung an tinh: cung Vô Chính Diệu (Mệnh hoặc cung tam hợp Tài/Quan) mượn sao cung đối để hội chiếu.
-  2. Đối tinh tầm ngẫu («kiến tinh tầm đối»): 8 cặp Phụ/Tá/Tạp diệu gặp đủ đôi mới thành lực triều củng bền vững
-     (≥ 3 cặp hội về Mệnh, nhất là khi có Tử Vi / Thái Dương / Thiên Phủ tọa hoặc chiếu → thế «Bách quan triều củng»);
-     nếu chỉ gặp đơn tinh (lẻ một sao không thấy sao kia, nhất là kèm Hỏa/Linh hoặc Hóa Kỵ) thì trợ lực dễ đứt quãng
-     hoặc phải đổi môi trường / hai dòng dẫn dắt.
-  3. Bất đối xứng địa chi khi Vô Chính Diệu mượn sao: cùng một tinh hệ cung đối nhưng hai đầu địa chi đối xung cho
-     hội chiếu Nhật–Nguyệt trái ngược (tiêu biểu Mùi mượn Đồng Cự Sửu đắc Minh Châu Xuất Hải, còn Sửu mượn Đồng Cự Mùi
-     thì Nhật Dậu – Nguyệt Tỵ lạc hãm không nhập cách).
+- Kiểm tra trọn bộ 8 cặp Phụ/Tá/Tạp diệu Trung Châu cho BẤT KỲ cung nào trong 12 cung:
+  1. Hội đủ trực tiếp trong Tam phương tứ chính (`+0, +4, +6, +8`): `du_cap_truc_tiep`.
+  2. Kẹp hai bên cung đang xét (`-1` và `+1`, phép **Giáp cung** — vd. Tả Hữu giáp Mệnh, Xương Khúc giáp Mệnh, Khôi Việt giáp): `du_cap_giap_cung`.
+  3. Mở khóa đủ đôi nhờ **Tá cung an tinh** (khi cung bản/tam hợp Vô Chính Diệu mượn sao cung đối): `du_cap_nho_ta_cung`.
+  4. Đơn tinh lẻ bóng (chỉ có 1 sao trong cặp, đặc biệt lưu ý khi bản cung đồng thời gặp Hỏa/Linh hoặc Hóa Kỵ): `don_tinh_le_bong`.
+- Đánh giá điều kiện **Bách quan triều củng** (`≥ 3` cặp hội đủ + có Tử Vi / Thái Dương / Thiên Phủ làm chủ tinh).
 """
 from __future__ import annotations
 
@@ -21,6 +18,11 @@ _CUNG_EN = {
     "Mệnh": "Life", "Phụ Mẫu": "Parents", "Phúc Đức": "Mental/Karma", "Điền Trạch": "Property",
     "Quan Lộc": "Career", "Nô Bộc": "Peers", "Thiên Di": "Travel", "Tật Ách": "Health",
     "Tài Bạch": "Wealth", "Tử Nữ": "Children", "Phu Thê": "Spouse", "Huynh Đệ": "Siblings",
+}
+_CUNG_SLUG = {
+    "Mệnh": "menh", "Phụ Mẫu": "phu_mau", "Phúc Đức": "phuc_duc", "Điền Trạch": "dien_trach",
+    "Quan Lộc": "quan_loc", "Nô Bộc": "no_boc", "Thiên Di": "thien_di", "Tật Ách": "tat_ach",
+    "Tài Bạch": "tai_bach", "Tử Nữ": "tu_nu", "Phu Thê": "phu_the", "Huynh Đệ": "huynh_de",
 }
 _CHI_EN = {
     "Tý": "Zi", "Sửu": "Chou", "Dần": "Yin", "Mão": "Mao", "Thìn": "Chen", "Tỵ": "Si",
@@ -41,14 +43,12 @@ _SAO_EN = {
     "Thất Sát": "Qi Sha", "Phá Quân": "Po Jun",
 }
 
-# 8 cặp sao đôi cốt lõi của Trung Châu phái:
-# (ma, nhom_cap, sao_a_tap, sao_b_tap, ten_vi, ten_en, du_cap_vi, du_cap_en, don_tinh_vi, don_tinh_en)
 _CAP_8 = (
     (
         "ta_huu", "phu_dieu",
         frozenset({"Tả Phù"}), frozenset({"Hữu Bật"}),
         "Tả Phù – Hữu Bật", "Zuo Fu – You Bi",
-        "Đủ đôi Tả–Hữu hội chiếu: có cộng sự đồng hành hai phía, việc lớn dễ phân công và giữ nhịp ổn định.",
+        "Đủ đôi Tả–Hữu: có cộng sự đồng hành hai phía, việc lớn dễ phân công và giữ nhịp ổn định.",
         "Complete Zuo–You pair: balanced peer support from two sides makes delegation and execution steadier.",
         "Chỉ gặp một sao Tả hoặc Hữu lẻ bóng: có người phụ việc từng chặng nhưng dễ phải tự gánh khâu quyết định cuối.",
         "Single Zuo or You without its mate: partial assistance appears, yet final coordination still rests on you.",
@@ -118,53 +118,8 @@ _CAP_8 = (
     ),
 )
 
-# Bất đối xứng địa chi trọng điểm khi cung Vô Chính Diệu mượn sao đối cung (tóm ý biên tập từ Thâm Tạo Giảng Nghĩa)
-_VCD_BAT_DOI_XUNG: dict[tuple[str, tuple[str, ...]], tuple[str, str, str, str, str]] = {
-    ("Mùi", ("Cự Môn", "Thiên Đồng")): (
-        "vuot_chinh_toa", "Minh Châu Xuất Hải", "Pearl Emerging from the Sea",
-        "Mệnh VCD tại Mùi mượn Đồng Cự ở Sửu, tam hợp được Thái Dương Mão (Nhật chiếu Lôi Môn) và Thái Âm Hợi (Nguyệt lãng Thiên Môn) sáng rực giải hết nét u ẩn của Cự Môn — đắc cách Minh Châu Xuất Hải, sáng sủa hơn cả chính tọa.",
-        "Empty palace at Wei borrowing Tong–Ju from Chou receives bright Sun at Mao and bright Moon at Hai, dispelling Ju Men's gloom into the 'Pearl Emerging from the Sea' pattern — outperforming direct placement.",
-    ),
-    ("Sửu", ("Cự Môn", "Thiên Đồng")): (
-        "yeu_hon_chinh_toa", "Nhật Nguyệt Tỵ Dậu lạc hãm", "Dimmed Luminaries at Si–You",
-        "Mệnh VCD tại Sửu mượn Đồng Cự ở Mùi thì tam hợp rơi vào Thái Dương Dậu và Thái Âm Tỵ đều kém sáng, không giải được áp lực nội tâm của Đồng Cự (không nhập Minh Châu Xuất Hải); cần dựa vào chuyên môn thực chứng và tránh tranh biện.",
-        "Empty palace at Chou borrowing Tong–Ju from Wei meets dimmed Sun at You and Moon at Si, failing to form 'Pearl Emerging from the Sea'; lean on concrete technical skill rather than debate.",
-    ),
-    ("Mùi", ("Thái Âm", "Thái Dương")): (
-        "toa_bat_nhu_huong", "Nhật Nguyệt chiếu Bích (tọa bất như hướng)", "Luminaries Illuminating the Wall",
-        "Mệnh VCD tại Mùi mượn Nhật Nguyệt ở Sửu («tọa bất như hướng»): tránh được thế hai sao sáng tranh lực trực tiếp tại bản cung, lại đón luồng chiếu điều hòa từ cung đối nên nhịp phát triển chín chắn hơn.",
-        "Empty palace at Wei receiving Sun–Moon from Chou ('receiving beats sitting'): avoids direct dual-luminary tension in the native palace while drawing balanced external illumination.",
-    ),
-    ("Sửu", ("Thái Âm", "Thái Dương")): (
-        "toa_bat_nhu_huong", "Nhật Nguyệt đối chiếu Sửu cung", "Opposite Luminaries from Wei",
-        "Mệnh VCD tại Sửu mượn Nhật Nguyệt ở Mùi («tọa bất như hướng»): giảm bớt tính gánh vác ôm đồm của Nhật Nguyệt đồng cung, thuận lợi khi làm vai trò điều phối hoặc cố vấn độc lập.",
-        "Empty palace at Chou borrowing Sun–Moon from Wei softens the overextension of co-located luminaries, suiting advisory or coordinating roles.",
-    ),
-    ("Thân", ("Cự Môn", "Thái Dương")): (
-        "can_ngoai_luc", "Mượn Dương Cự Dần cung (Thái Dương ban mai)", "Borrowing Rising-Sun Yang–Ju from Yin",
-        "Cung VCD tại Thân mượn Thái Dương – Cự Môn ở Dần (mặt trời đang lên): sức lan tỏa và tiếng nói ở môi trường bên ngoài mạnh, hợp phát triển xa quê hoặc làm việc với đối tác khác vùng.",
-        "Empty palace at Shen borrowing rising-Sun Yang–Ju from Yin gains outward reach, suiting cross-regional work or external partnerships.",
-    ),
-    ("Dần", ("Cự Môn", "Thái Dương")): (
-        "nhay_sat_ky", "Mượn Dương Cự Thân cung (Thái Dương xế bóng)", "Borrowing Afternoon Yang–Ju from Shen",
-        "Cung VCD tại Dần mượn Thái Dương – Cự Môn ở Thân (nắng chiều): đà khởi phát tốt nhưng dễ hao sức về cuối chặng, rất nhạy nếu gặp thêm Tứ Sát hoặc Hóa Kỵ giáp chiếu nên cần giữ sức bền.",
-        "Empty palace at Yin borrowing late-day Yang–Ju from Shen starts briskly yet tires later, requiring pacing if Sha stars or Hua Ji converge.",
-    ),
-    ("Thân", ("Thiên Cơ", "Thái Âm")): (
-        "on_dinh_hon", "Mượn Cơ Nguyệt Dần cung", "Borrowing Ji–Yue from Yin",
-        "Cung VCD tại Thân mượn Thiên Cơ – Thái Âm ở Dần: giữ được độ nhạy quan sát và hoạch định sắc sảo, thích hợp vai trò tham mưu chiến lược.",
-        "Empty palace at Shen borrowing Ji–Yue from Yin preserves keen observation and planning, fitting strategic advisory work.",
-    ),
-    ("Dần", ("Thiên Cơ", "Thái Âm")): (
-        "nhay_cam_bien_dong", "Mượn Cơ Nguyệt Thân cung", "Borrowing Ji–Yue from Shen",
-        "Cung VCD tại Dần mượn Thiên Cơ – Thái Âm ở Thân: tâm thế linh hoạt cao nhưng dễ phân tán khi nhiều ngã rẽ cùng mở, nên chốt một trục nghề chính.",
-        "Empty palace at Yin borrowing Ji–Yue from Shen brings agility alongside a tendency to scatter across options; anchor one primary track.",
-    ),
-}
-
 
 def _tat_ca_sao_cung(p: dict) -> tuple[set[str], list[str], set[str]]:
-    """Trả `(tap_sao_va_hoa, chinh_tinh, sat_va_khong)` của 1 cung raw `iztro`."""
     tap: set[str] = set()
     chinh: list[str] = []
     for k in ("majorStars", "minorStars", "adjectiveStars"):
@@ -197,17 +152,25 @@ def _ten_chi(chi: str, viet: bool) -> str:
 
 
 def phan_tich_doi_tinh_va_vcd(la: dict, cung_muc_tieu: str = "Mệnh") -> dict:
-    """Phân tích toàn diện Đối tinh tầm ngẫu (8 cặp sao đôi trực tiếp vs có Tá cung an tinh) & Bất đối xứng VCD."""
+    """Phân tích Đối tinh tầm ngẫu (8 cặp sao đôi: Tam phương, Giáp cung ±1 & Tá cung mở khóa) cho cung `cung_muc_tieu`."""
     viet = ngon_ngu.la_viet()
     palaces = la.get("palaces") or []
     if len(palaces) != 12:
         raise ValueError("Lá số không đủ 12 cung")
 
-    p_goc = next((p for p in palaces if p.get("name") == cung_muc_tieu), palaces[0])
+    # Hỗ trợ cả tên Việt lẫn đồng danh Tử Tức/Tử Nữ hoặc tên tiếng Anh
+    cung_chuan = "Tử Nữ" if cung_muc_tieu == "Tử Tức" else cung_muc_tieu
+    en_to_vi = {v.lower(): k for k, v in _CUNG_EN.items()}
+    cung_chuan = en_to_vi.get(cung_chuan.lower(), cung_chuan)
+
+    p_goc = next((p for p in palaces if p.get("name") == cung_chuan), palaces[0])
     idx_goc = int(p_goc["index"])
     idx_tam_phuong = [idx_goc, (idx_goc + 4) % 12, (idx_goc + 8) % 12, (idx_goc + 6) % 12]
+    p_trai = palaces[(idx_goc - 1) % 12]
+    p_phai = palaces[(idx_goc + 1) % 12]
+    tap_trai, _, _ = _tat_ca_sao_cung(p_trai)
+    tap_phai, _, _ = _tat_ca_sao_cung(p_phai)
 
-    # Tập hợp sao trực tiếp (4 cung Tam phương tứ chính) và có Tá cung (khi cung bản/tam hợp VCD mượn đối cung)
     sao_truc_tiep: dict[str, list[str]] = {}
     sao_co_ta_cung: dict[str, list[str]] = {}
     cung_da_muon: list[dict] = []
@@ -229,8 +192,7 @@ def phan_tich_doi_tinh_va_vcd(la: dict, cung_muc_tieu: str = "Mệnh") -> dict:
         p = palaces[idx]
         _, chinh, _ = _tat_ca_sao_cung(p)
         if not chinh:
-            idx_doi = (idx + 6) % 12
-            p_doi = palaces[idx_doi]
+            p_doi = palaces[(idx + 6) % 12]
             tap_doi, chinh_doi, _ = _tat_ca_sao_cung(p_doi)
             if chinh_doi:
                 nhan_muon = (
@@ -250,9 +212,9 @@ def phan_tich_doi_tinh_va_vcd(la: dict, cung_muc_tieu: str = "Mệnh") -> dict:
                     if nhan_muon not in sao_co_ta_cung[s]:
                         sao_co_ta_cung[s].append(nhan_muon)
 
-    # Đánh giá 8 cặp Đối tinh tầm ngẫu
     ket_qua_8_cap = []
     so_cap_truc_tiep = 0
+    so_cap_giap_cung = 0
     so_cap_ta_cung = 0
     so_don_tinh = 0
 
@@ -265,20 +227,29 @@ def phan_tich_doi_tinh_va_vcd(la: dict, cung_muc_tieu: str = "Mệnh") -> dict:
         b_tt = sorted(s for s in tap_b if s in sao_truc_tiep)
         du_tt = bool(a_tt and b_tt)
 
+        # Kiểm tra thế Giáp cung (±1): một sao nằm cung kề trái, sao còn lại nằm cung kề phải
+        giap_ab = bool((tap_a & tap_trai) and (tap_b & tap_phai))
+        giap_ba = bool((tap_b & tap_trai) and (tap_a & tap_phai))
+        du_giap = (giap_ab or giap_ba) and not du_tt
+
         a_tc = sorted(s for s in tap_a if s in sao_co_ta_cung)
         b_tc = sorted(s for s in tap_b if s in sao_co_ta_cung)
         du_tc = bool(a_tc and b_tc)
-        co_mot = bool(a_tc or b_tc) and not du_tc
+        co_mot = bool(a_tc or b_tc) and not du_tc and not du_giap
 
         if du_tt:
             so_cap_truc_tiep += 1
-        if du_tc:
+        if du_giap:
+            so_cap_giap_cung += 1
+        if du_tt or du_giap or du_tc:
             so_cap_ta_cung += 1
         if co_mot:
             so_don_tinh += 1
 
         if du_tt:
             trang_thai = "du_cap_truc_tiep"
+        elif du_giap:
+            trang_thai = "du_cap_giap_cung"
         elif du_tc:
             trang_thai = "du_cap_nho_ta_cung"
         elif co_mot:
@@ -287,109 +258,118 @@ def phan_tich_doi_tinh_va_vcd(la: dict, cung_muc_tieu: str = "Mệnh") -> dict:
             trang_thai = "vang_mat"
 
         vi_tri = []
-        for s in a_tc + b_tc:
-            vi_tri.append(f"{_ten_sao(s, viet)}: {', '.join(sao_co_ta_cung[s])}")
-
-        # Tinh chỉnh lời khi đơn tinh gặp Hỏa/Linh hoặc Hóa Kỵ (đúng ví dụ Phổ Nghi trong An Tinh Pháp)
-        loi = (
-            (du_vi if viet else du_en) if du_tc else
-            (don_vi if viet else don_en) if co_mot else
-            ("Không hội về tam phương cung đang xét." if viet else "Not converging on this palace triad.")
-        )
-        if co_mot and (sat_goc & {"Hỏa Tinh", "Linh Tinh", "Hóa Kỵ"}):
-            loi += (
-                " Bản cung đồng thời vướng Hỏa/Linh hoặc Hóa Kỵ nên càng cần hợp đồng/nguyên tắc rõ ràng để tránh đứt gánh giữa chừng."
+        if du_giap:
+            s_trai = sorted((tap_a | tap_b) & tap_trai)
+            s_phai = sorted((tap_a | tap_b) & tap_phai)
+            vi_tri.append(
+                f"Giáp trái ({_ten_cung(p_trai['name'], viet)}): {', '.join(_ten_sao(s, viet) for s in s_trai)}"
                 if viet else
-                " Native palace also carries Mars/Bell or Hua Ji, so clear agreements help prevent mid-course disruption."
+                f"Left flank ({_ten_cung(p_trai['name'], False)}): {', '.join(_ten_sao(s, False) for s in s_trai)}"
             )
+            vi_tri.append(
+                f"Giáp phải ({_ten_cung(p_phai['name'], viet)}): {', '.join(_ten_sao(s, viet) for s in s_phai)}"
+                if viet else
+                f"Right flank ({_ten_cung(p_phai['name'], False)}): {', '.join(_ten_sao(s, False) for s in s_phai)}"
+            )
+        else:
+            for s in a_tc + b_tc:
+                vi_tri.append(f"{_ten_sao(s, viet)}: {', '.join(sao_co_ta_cung[s])}")
+
+        du_tong = du_tt or du_giap or du_tc
+        if du_giap:
+            loi = (
+                f"Thế Giáp cung ({_ten_cung(p_trai['name'], True)} – {_ten_cung(p_phai['name'], True)} kẹp hai bên): " + du_vi
+                if viet else
+                f"Flanking pair ({_ten_cung(p_trai['name'], False)} & {_ten_cung(p_phai['name'], False)}): " + du_en
+            )
+        elif du_tong:
+            loi = du_vi if viet else du_en
+        elif co_mot:
+            loi = don_vi if viet else don_en
+            if sat_goc & {"Hỏa Tinh", "Linh Tinh", "Hóa Kỵ"}:
+                loi += (
+                    " Bản cung đồng thời vướng Hỏa/Linh hoặc Hóa Kỵ nên càng cần nguyên tắc/thỏa thuận rõ để tránh đứt gánh giữa chừng."
+                    if viet else
+                    " Native palace also carries Mars/Bell or Hua Ji, so clear agreements help prevent mid-course disruption."
+                )
+        else:
+            loi = "Không hội hoặc giáp quanh cung đang xét." if viet else "Neither converging on nor flanking this palace."
 
         ket_qua_8_cap.append({
             "ma": ma,
             "nhom": nhom_cap,
             "ten_cap": ten_vi if viet else ten_en,
             "trang_thai": trang_thai,
-            "du_cap": du_tc,
-            "mo_khoa_nho_ta_cung": bool(du_tc and not du_tt),
-            "sao_hien_dien": [_ten_sao(s, viet) for s in (a_tc + b_tc)],
+            "du_cap": du_tong,
+            "mo_khoa_nho_ta_cung": bool(du_tc and not du_tt and not du_giap),
+            "giap_cung": du_giap,
+            "sao_hien_dien": [_ten_sao(s, viet) for s in (a_tc + b_tc)] if not du_giap else [_ten_sao(s, viet) for s in sorted((tap_a | tap_b) & (tap_trai | tap_phai))],
             "vi_tri_hoi": vi_tri,
             "nhan_xet": loi,
         })
 
     co_chu_tinh_trieu = bool(set(chinh_chu_dao) & {"Tử Vi", "Thái Dương", "Thiên Phủ"})
     bach_quan = so_cap_ta_cung >= 3 and co_chu_tinh_trieu
+    so_mo_khoa = max(0, so_cap_ta_cung - so_cap_truc_tiep - so_cap_giap_cung)
 
-    # Quét toàn bộ các cung Vô Chính Diệu trên lá số để chỉ rõ bất đối xứng địa chi
-    ds_vcd = []
-    for p in palaces:
-        tap_ban, chinh_ban, sat_ban = _tat_ca_sao_cung(p)
-        if chinh_ban:
-            continue
-        p_doi = palaces[(int(p["index"]) + 6) % 12]
-        tap_doi, chinh_doi, _ = _tat_ca_sao_cung(p_doi)
-        khoa_vcd = (p["earthlyBranch"], tuple(sorted(chinh_doi)))
-        dac_thu = _VCD_BAT_DOI_XUNG.get(khoa_vcd)
-        if dac_thu:
-            muc_so, cach_vi, cach_en, luan_vi, luan_en = dac_thu
-            ten_cach = cach_vi if viet else cach_en
-            luan = luan_vi if viet else luan_en
-        else:
-            muc_so = "phu_thuoc_hoi_chieu"
-            ten_cach = "Mượn tinh hệ đối cung theo hội chiếu" if viet else "Opposite-Palace Borrowing by Convergence"
-            luan = (
-                f"Cung {p['name']} tại {p['earthlyBranch']} Vô Chính Diệu, mượn {', '.join(chinh_doi)} từ cung {p_doi['name']} ({p_doi['earthlyBranch']}): "
-                "cần môi trường bên ngoài kích hoạt và nhạy trực tiếp với cát/sát tinh đóng ngay tại bản cung."
-                if viet else
-                f"Empty {_ten_cung(p['name'], False)} palace at {_ten_chi(p['earthlyBranch'], False)} borrows {', '.join(_ten_sao(x, False) for x in chinh_doi)} "
-                f"from {_ten_cung(p_doi['name'], False)} ({_ten_chi(p_doi['earthlyBranch'], False)}): activated externally and sensitive to native modifiers."
-            )
-
-        bien_dong: list[str] = []
-        if tap_ban & {"Địa Không", "Địa Kiếp"}:
-            bien_dong.append("khong_kiep_ban_cung")
-        if (tap_ban | tap_doi) >= {"Thiên Mã"} and ((tap_ban | tap_doi) & {"Lộc Tồn", "Hóa Lộc"}):
-            bien_dong.append("loc_ma_giao_tri")
-        if tap_ban & {"Tuần Không", "Triệt Lộ"}:
-            bien_dong.append("tuan_triet_dieu_tiet")
-        if sat_ban & {"Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh"}:
-            bien_dong.append("tu_sat_kich_ung")
-
-        ds_vcd.append({
-            "cung": _ten_cung(p["name"], viet),
-            "chi": _ten_chi(p["earthlyBranch"], viet),
-            "muon_tu_cung": _ten_cung(p_doi["name"], viet),
-            "chi_doi": _ten_chi(p_doi["earthlyBranch"], viet),
-            "chinh_tinh_muon": [_ten_sao(x, viet) for x in chinh_doi],
-            "so_voi_chinh_toa": muc_so,
-            "ten_cach": ten_cach,
-            "bien_so_kich_hoat": bien_dong,
-            "nhan_xet": luan,
-        })
+    if bach_quan:
+        loi_khuyen = (
+            f"Cung {_ten_cung(p_goc['name'], True)} đủ thế Bách quan triều củng ({so_cap_ta_cung}/8 cặp sao đôi): "
+            "đừng ôm việc một mình — hãy dựng quy trình, chia vai rõ để tận dụng tối đa hệ thống trợ lực."
+            if viet else
+            f"{_ten_cung(p_goc['name'], False)} reaches 'Court of Officials' convergence ({so_cap_ta_cung}/8 pairs): "
+            "avoid doing everything solo—delegate through clear team roles to unlock full leverage."
+        )
+    elif so_cap_ta_cung >= 2:
+        loi_khuyen = (
+            f"Cung {_ten_cung(p_goc['name'], True)} có {so_cap_ta_cung}/8 cặp sao đôi nâng đỡ"
+            + (f" (gồm {so_cap_giap_cung} cặp Giáp cung kẹp hai bên)" if so_cap_giap_cung else "")
+            + ": hãy tựa vào đúng các mảng có đủ đôi và giữ ranh giới rõ ở các đơn tinh lẻ."
+            if viet else
+            f"{_ten_cung(p_goc['name'], False)} is backed by {so_cap_ta_cung}/8 matched pairs"
+            + (f" (including {so_cap_giap_cung} flanking pair(s))" if so_cap_giap_cung else "")
+            + ": lean on the paired strengths while managing isolated singletons deliberately."
+        )
+    elif so_don_tinh >= 2:
+        loi_khuyen = (
+            f"Cung {_ten_cung(p_goc['name'], True)} thiên về đơn tinh lẻ ({so_don_tinh} sao đơn): "
+            "tự lực và chủ động chốt mốc bàn giao rõ ràng sẽ bền hơn là kỳ vọng người khác gánh hộ."
+            if viet else
+            f"{_ten_cung(p_goc['name'], False)} leans on isolated singletons ({so_don_tinh}): "
+            "self-reliance and explicit handoff milestones work better than assuming continuous backing."
+        )
+    else:
+        loi_khuyen = (
+            f"Cung {_ten_cung(p_goc['name'], True)} ít phụ tinh đôi tụ hội: chất lượng quyết định chủ yếu nằm ở chính tinh và nhịp đại vận."
+            if viet else
+            f"{_ten_cung(p_goc['name'], False)} has few auxiliary pairs converging: outcomes depend primarily on the main stars and decade cycle."
+        )
 
     ket_luan = (
         f"Tại trục {_ten_cung(p_goc['name'], True)} ({p_goc['earthlyBranch']}): hội đủ {so_cap_ta_cung}/8 cặp sao đôi "
-        f"(trong đó {so_cap_ta_cung - so_cap_truc_tiep} cặp mở khóa nhờ phép Tá cung an tinh) và {so_don_tinh} đơn tinh lẻ bóng."
-        + (" Đủ điều kiện «Bách quan triều củng» theo Trung Châu phái: nên phát huy sức mạnh hệ thống và đội ngũ." if bach_quan else "")
+        f"({so_cap_truc_tiep} trực tiếp, {so_cap_giap_cung} Giáp cung, {so_mo_khoa} mở khóa nhờ Tá cung) và {so_don_tinh} đơn tinh lẻ bóng."
         if viet else
-        f"On the {_ten_cung(p_goc['name'], False)} ({_ten_chi(p_goc['earthlyBranch'], False)}) axis: {so_cap_ta_cung}/8 matched star pairs converge "
-        f"({so_cap_ta_cung - so_cap_truc_tiep} unlocked via Zhongzhou opposite-palace borrowing) alongside {so_don_tinh} unpaired singletons."
-        + (" Meets Zhongzhou 'Court of Officials' convergence: leverage team structure and institutional backing." if bach_quan else "")
+        f"On the {_ten_cung(p_goc['name'], False)} ({_ten_chi(p_goc['earthlyBranch'], False)}) axis: {so_cap_ta_cung}/8 matched pairs "
+        f"({so_cap_truc_tiep} direct, {so_cap_giap_cung} flanking, {so_mo_khoa} unlocked via borrowing) and {so_don_tinh} singletons."
     )
 
     return {
         "cung_xet": _ten_cung(p_goc["name"], viet),
+        "cung_ma": _CUNG_SLUG.get(p_goc["name"], "menh"),
         "chi_cung_xet": _ten_chi(p_goc["earthlyBranch"], viet),
         "chinh_tinh_chu_dao": [_ten_sao(x, viet) for x in chinh_chu_dao],
         "so_cap_truc_tiep": so_cap_truc_tiep,
+        "so_cap_giap_cung": so_cap_giap_cung,
         "so_cap_co_ta_cung": so_cap_ta_cung,
         "so_don_tinh": so_don_tinh,
         "bach_quan_trieu_cung": bach_quan,
+        "loi_khuyen_doi_song": loi_khuyen,
         "cung_ta_cung_an_tinh": cung_da_muon,
         "doi_tinh_8_cap": ket_qua_8_cap,
-        "cung_vo_chinh_dieu": ds_vcd,
         "ket_luan": ket_luan,
         "nguon": (
-            "Theo Tử vi Trung Châu phái (Vương Đình Chi — kỹ pháp Tá cung an tinh & Đối tinh tầm ngẫu, ban biên tập tóm ý)"
+            "Theo Tử vi Trung Châu phái (Vương Đình Chi — kỹ pháp Đối tinh tầm ngẫu, Giáp cung & Tá cung an tinh, ban biên tập tóm ý)"
             if viet else
-            "Zhongzhou Zi Wei school (Wang Tingzhi — Opposite-Palace Borrowing & Star-Pair Matching, editorial summary)"
+            "Zhongzhou Zi Wei school (Wang Tingzhi — Star-Pair Matching, Flanking & Opposite-Palace Borrowing, editorial summary)"
         ),
     }
