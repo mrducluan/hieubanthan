@@ -11,6 +11,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     const qs = new URLSearchParams();
     const doHuong = u.searchParams.get("do_huong");
     const saiSo = u.searchParams.get("sai_so_do");
+    const nguonDo = u.searchParams.get("nguon_do");
     if (doHuong !== null && doHuong !== "") {
       const n = Number(doHuong);
       if (!Number.isFinite(n) || n < 0 || n >= 360) {
@@ -24,6 +25,9 @@ export async function GET(req: Request): Promise<NextResponse> {
         return NextResponse.json({ error: "Sai số độ không hợp lệ." }, { status: 422 });
       }
       qs.set("sai_so_do", String(s));
+    }
+    if (nguonDo === "cam_bien" || nguonDo === "ban_do" || nguonDo === "nhap_tay") {
+      qs.set("nguon_do", nguonDo);
     }
     const goc = qs.toString() ? `/v1/phongthuy/la-kinh-phan-kim?${qs.toString()}` : "/v1/phongthuy/la-kinh-phan-kim";
     const nn = engineTheoReq(req, goc);

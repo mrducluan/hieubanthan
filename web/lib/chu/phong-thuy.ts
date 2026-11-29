@@ -77,6 +77,7 @@ export const CHU_PHONG_THUY_UI = {
   "dh.pk_thien_ban": m(DH, "Đối chiếu Thiên Bàn Phùng Châm (+7,5°)", "Heaven Plate (+7.5° Seam Needle)"),
   "dh.pk_luong_ban": m(DH, "Đắc Vượng/Tướng cả Nội & Ngoại bàn (hành lang 3,0°–4,5°)", "Auspicious on both Earth & Heaven Plates (3.0°–4.5° corridor)"),
   "dh.pk_phan_so": m(DH, "Phần {so}/10 · Chính ngũ hành: {hanh}", "Division {so}/10 · Classical element: {hanh}"),
+  "dh.pk_so_sanh_hk": m(DH, "So sánh Hạ Quái & Thế Quái ở Huyền Không ↓", "Compare Xia Gua & Ti Gua in Xuan Kong ↓"),
   // ---------------------------------------------------------------- Tra nhanh Cửa – Chủ – Bếp (components/phong-thuy/TamYeuCuaChuBep)
   "ty.nhan": m(TY, "Dương Trạch Tam Yếu · ba chỗ cốt yếu của nhà", "Three Essentials of the Home (a Qing-dynasty classic)"),
   "ty.ten": m(TY, "Cửa chính, phòng chính và bếp có đỡ nhau không?", "Do your main door, main room and stove support each other?"),

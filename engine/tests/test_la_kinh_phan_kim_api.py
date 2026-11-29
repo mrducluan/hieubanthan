@@ -74,9 +74,11 @@ def test_hai_vi_du_goc_1823_noi_ngoai_luong_ban_va_wrap_around():
     assert r_wrap["toa_dia_ban"]["phan_kim"]["ky_hieu_han"] == "戊子"
     assert r_wrap["vung_nguong"] == "chinh_son_1_5"
 
-    # Đại Không Vong quái giới (ranh Khảm–Cấn tại toạ 22.5° -> hướng Khôn–Đinh 202.4°)
+    # Đại Không Vong quái giới (ranh Khảm–Cấn tại toạ 22.5° -> hướng Khôn–Đinh 202.4°; cũng trùng vạch phùng 5° của 72 Long)
     r_dkv = lk.tra_phan_kim_do(202.4)
     assert r_dkv["vung_nguong"] == "dai_khong_vong"
+    assert r_dkv["trung_phung_72_long"] is True
+    assert r1["trung_phung_72_long"] is False
 
     # Chính trung Tứ Duy (toạ Càn 315.0° -> hướng Tốn 135.2°): Huyền Không giữ chính sơn Hạ Quái, có phụ chú Tầng 35 (72 Long)
     r_can_tam = lk.tra_phan_kim_do(135.2)
@@ -109,8 +111,9 @@ def test_api_la_kinh_phan_kim_song_ngu_va_sach_bm1():
     client = dr.may_khach()
     for url in (
         "/v1/phongthuy/la-kinh-phan-kim",
-        "/v1/phongthuy/la-kinh-phan-kim?do_huong=183.75&sai_so_do=4.0",
-        "/v1/phongthuy/la-kinh-phan-kim?do_huong=180.0&sai_so_do=0.8",
+        "/v1/phongthuy/la-kinh-phan-kim?do_huong=183.75&sai_so_do=4.0&nguon_do=cam_bien",
+        "/v1/phongthuy/la-kinh-phan-kim?do_huong=183.75&sai_so_do=0.5&nguon_do=nhap_tay",
+        "/v1/phongthuy/la-kinh-phan-kim?do_huong=180.0&sai_so_do=0.8&nguon_do=ban_do",
         "/v1/phongthuy/la-kinh-phan-kim?do_huong=187.4&sai_so_do=4.0",
     ):
         sv, bv = dr.goi(client, ("lk", "GET", url, None), "vi")
@@ -121,3 +124,7 @@ def test_api_la_kinh_phan_kim_song_ngu_va_sach_bm1():
         dv, de = json.loads(s_vi), json.loads(s_en)
         assert dr.khung(dv) == dr.khung(de), f"Lệch khung VI/EN tại {url}"
         assert not dr.loi_en(de), f"Rò chữ Việt bản Anh tại {url}: {dr.loi_en(de)}"
+        if "do_huong=" in url:
+            assert len(dv["nam_phan_kim_son_toa"]) == 5
+            assert dv["ket_luan_doi_song"] and de["ket_luan_doi_song"]
+            assert isinstance(dv["trung_phung_72_long"], bool)

@@ -716,12 +716,13 @@ def api_tam_yeu_la_ban_24_son() -> dict:
 def api_la_kinh_phan_kim(
     do_huong: float | None = Query(default=None, ge=0.0, lt=360.0),
     sai_so_do: float = Query(default=4.0, ge=0.2, le=15.0),
+    nguon_do: Literal["cam_bien", "ban_do", "nhap_tay"] = Query(default="cam_bien"),
 ) -> dict:
     """La Kinh Thấu Giải (1823) — trọn vòng 120 Phân Kim / 240 Phân Số hoặc tra chi tiết tại `do_huong` (web chỉ vẽ)."""
     from app.calc import la_kinh_phan_kim as lk  # noqa: PLC0415
     if do_huong is None:
         return {"engine_version": ENGINE_VERSION, "pham_vi": "vong_120_phan_kim", **lk.vong_120_phan_kim()}
-    return {"engine_version": ENGINE_VERSION, "pham_vi": "tra_phan_kim_do", **lk.tra_phan_kim_do(do_huong, sai_so_do)}
+    return {"engine_version": ENGINE_VERSION, "pham_vi": "tra_phan_kim_do", **lk.tra_phan_kim_do(do_huong, sai_so_do, nguon_do)}
 
 
 # --------------------------------------------------------------------------- #

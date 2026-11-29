@@ -239,19 +239,25 @@ def _nguon_meta(viet: bool) -> dict:
     }
 
 
-def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0) -> dict:
+def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0, nguon_do: str = "cam_bien") -> dict:
     """Tra cứu Phân Kim, Phân Số, đối chiếu Địa Bàn / Thiên Bàn và ngưỡng 3,0° vs 4,5° tại `do_huong`."""
     viet = ngon_ngu.la_viet()
     d_huong = round(do_huong % 360.0, 2)
     d_toa = round((d_huong + 180.0) % 360.0, 2)
     sai_so = max(0.2, min(15.0, round(float(sai_so_do), 2)))
+    nguon = nguon_do if nguon_do in ("cam_bien", "ban_do", "nhap_tay") else "cam_bien"
 
     huong_db = _tra_ban(d_huong, 0.0, viet)
     toa_db = _tra_ban(d_toa, 0.0, viet)
     toa_tb = _tra_ban(d_toa, 7.5, viet)
 
+    rel_toa = (d_toa + 7.5) % 360.0
+    son_toa_idx = int(rel_toa // 15.0) % 24
+    nam_pk_son_toa = [_phan_kim_slot(son_toa_idx, s, viet) for s in range(5)]
     lech_abs = round(abs(toa_db["lech_tam_do"]), 2)
     kv = _loai_khong_vong(d_toa, toa_db["lech_tam_do"])
+    du_5 = (d_toa - 2.5) % 5.0
+    trung_phung_72_long = min(du_5, 5.0 - du_5) <= 0.5
     luong_ban_cat = bool(toa_db["phan_kim"]["cat"] and toa_tb["phan_kim"]["cat"])
     la_tam_can_duy = toa_db["son"] in _TU_DUY_BAT_CAN and lech_abs <= 0.5
 
@@ -338,25 +344,65 @@ def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0) -> dict:
             cac_son_trong_sai_so.append(tb["son_hien"])
 
     du_phan_giai = sai_so <= 1.2
+    nguon_nhan = (
+        {"cam_bien": "la bàn điện thoại", "ban_do": "hai điểm vệ tinh", "nhap_tay": "số độ nhập tay / bản vẽ"}[nguon]
+        if viet else
+        {"cam_bien": "phone compass", "ban_do": "satellite baseline", "nhap_tay": "manual / blueprint degree"}[nguon]
+    )
     loi_sai_so = (
-        f"Sai số ước tính ±{sai_so}° đủ nhỏ để tham chiếu trực tiếp cung Phân Kim 3° (phù hợp đo trên bản vẽ kỹ thuật / ảnh vệ tinh dài cạnh)."
+        f"Nguồn đo ({nguon_nhan}, sai số ước tính ±{sai_so}°) đủ nét để tham chiếu trực tiếp ô Phân Kim 3,0°."
         if du_phan_giai else
-        f"Lưu ý trung thực: với sai số la bàn điện thoại khoảng ±{sai_so}°, tia đo thực tế có thể trải qua {len(cac_pk_trong_sai_so)} ô Phân Kim "
+        f"Lưu ý trung thực ({nguon_nhan}, sai số ±{sai_so}°): tia đo thực tế có thể trải qua {len(cac_pk_trong_sai_so)} ô Phân Kim "
         f"({', '.join(cac_pk_trong_sai_so[:4])}). Một ô Phân Kim chỉ rộng 3,0°, nên chỉ chốt Phân Kim khi đã đối chiếu bản vẽ hoặc 2 điểm vệ tinh xa nhau."
     ) if viet else (
-        f"Estimated ±{sai_so}° margin is tight enough to reference a 3.0° Fen-Jin division (blueprint / long-baseline satellite)."
+        f"Source ({nguon_nhan}, ±{sai_so}° margin) is tight enough to reference a 3.0° Fen-Jin division directly."
         if du_phan_giai else
-        f"Accuracy note: at ±{sai_so}° phone-compass uncertainty, the true bearing spans {len(cac_pk_trong_sai_so)} Fen-Jin divisions "
-        f"({', '.join(cac_pk_trong_sai_so[:4])}). Because each Fen-Jin is only 3.0° wide, confirm via architectural plan or satellite baseline before relying on Fen-Jin."
+        f"Accuracy note ({nguon_nhan}, ±{sai_so}° margin): the true bearing spans {len(cac_pk_trong_sai_so)} Fen-Jin divisions "
+        f"({', '.join(cac_pk_trong_sai_so[:4])}). Because each Fen-Jin is only 3.0° wide, confirm via blueprint or long satellite baseline first."
     )
+
+    if kv is not None:
+        ket_luan_ds = (
+            f"Hướng đang sát vạch ranh giới sơn ({toa_db['son']}): nên đo lại bằng 2 điểm vệ tinh trước khi chốt bàn phong thủy."
+            if viet else
+            f"Bearing sits right on a mountain boundary ({SON_EN[toa_db['son']]}): re-check on satellite imagery before locking the chart."
+        )
+    elif not du_phan_giai:
+        ket_luan_ds = (
+            f"Dùng trước sơn chính {toa_db['son']}–{huong_db['son']} để xem bố cục nhà; chưa nên chốt Phân Kim 3° từ {nguon_nhan} (±{sai_so}°)."
+            if viet else
+            f"Use main axis {SON_EN[toa_db['son']]}–{SON_EN[huong_db['son']]} for room layout first; ±{sai_so}° from {nguon_nhan} is too wide to lock a 3° Fen-Jin."
+        )
+    elif 3.0 < lech_abs <= 4.5:
+        ket_luan_ds = (
+            f"Hướng rơi đúng dải giao thoa 3,0°–4,5°: nên mở Huyền Không xem song song cả Hạ Quái lẫn Thế Quái để đối chiếu thực tế ngôi nhà."
+            if viet else
+            "Bearing falls in the 3.0°–4.5° corridor: compare both Xia Gua (normal) and Ti Gua (replacement) charts against your actual home."
+        )
+    elif toa_db["phan_kim"]["cat"]:
+        ket_luan_ds = (
+            f"Tọa {toa_db['son']} hướng {huong_db['son']} gọn trong vùng thuận lợi ({toa_db['phan_kim']['can_chi']} · {toa_db['phan_kim']['nhan']}), có thể dùng thẳng để lập bàn."
+            if viet else
+            f"Sitting {SON_EN[toa_db['son']]} facing {SON_EN[huong_db['son']]} sits cleanly in an auspicious Fen-Jin ({toa_db['phan_kim']['can_chi']}), ready for charting."
+        )
+    else:
+        ket_luan_ds = (
+            f"Tọa {toa_db['son']} hướng {huong_db['son']} vẫn lập bàn bình thường; nếu đang thiết kế nhà mới theo La Kinh cổ thì thường tránh ô {toa_db['phan_kim']['nhan'].lower()}."
+            if viet else
+            f"Sitting {SON_EN[toa_db['son']]} facing {SON_EN[huong_db['son']]} charts normally; classical Luo Jing new-build practice typically avoids the {toa_db['phan_kim']['nhan'].lower()} slot."
+        )
 
     return {
         "do_huong": d_huong,
         "do_toa": d_toa,
+        "ket_luan_doi_song": ket_luan_ds,
         "huong_dia_ban": huong_db,
         "toa_dia_ban": toa_db,
         "toa_thien_ban": toa_tb,
+        "nam_phan_kim_son_toa": nam_pk_son_toa,
         "luong_ban_vuong_tuong": luong_ban_cat,
+        "trung_phung_72_long": trung_phung_72_long,
+        "chinh_trung_tu_duy_bat_can_1823": la_tam_can_duy,
         "vung_nguong": vung,
         "so_sanh_nguong": {
             "huyen_khong_3_do": "the_quai" if lech_abs > 3.0 else "ha_quai",
@@ -365,6 +411,7 @@ def tra_phan_kim_do(do_huong: float, sai_so_do: float = 4.0) -> dict:
             "giai_thich": tom_tat,
         },
         "do_tin_cam_bien": {
+            "nguon_do": nguon,
             "sai_so_do": sai_so,
             "du_phan_giai_3_do": du_phan_giai,
             "so_phan_kim_trong_dai": len(cac_pk_trong_sai_so),

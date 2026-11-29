@@ -40,9 +40,12 @@ export interface Vong120PhanKim {
   nguon_co_thu: { ma_nguon: string; ten_sach: string; trang_thai_doi_chieu: string; ghi_chu_nguon: string };
 }
 
+export type NguonDoHuong = "cam_bien" | "ban_do" | "nhap_tay";
+
 export interface KetQuaPhanKimDo {
   do_huong: number;
   do_toa: number;
+  ket_luan_doi_song: string;
   huong_dia_ban: {
     son: string; son_hien: string; ky_hieu_han: string;
     chinh_ngu_hanh: string; chinh_ngu_hanh_han: string;
@@ -61,7 +64,9 @@ export interface KetQuaPhanKimDo {
     do_tam_son: number; lech_tam_do: number; phan_thu_10: number;
     phan_kim: MucPhanKim;
   };
+  nam_phan_kim_son_toa: MucPhanKim[];
   luong_ban_vuong_tuong: boolean;
+  trung_phung_72_long: boolean;
   vung_nguong: string;
   so_sanh_nguong: {
     huyen_khong_3_do: "ha_quai" | "the_quai";
@@ -70,6 +75,7 @@ export interface KetQuaPhanKimDo {
     giai_thich: string;
   };
   do_tin_cam_bien: {
+    nguon_do: NguonDoHuong;
     sai_so_do: number;
     du_phan_giai_3_do: boolean;
     so_phan_kim_trong_dai: number;
@@ -101,9 +107,13 @@ export function taiVong120PhanKim(en = false): Promise<Vong120PhanKim | null> {
   return _dangTaiVong[k]!;
 }
 
-export async function traPhanKimDo(doHuong: number, saiSoDo = 4.0, _en = false): Promise<KetQuaPhanKimDo | null> {
+export async function traPhanKimDo(
+  doHuong: number,
+  saiSoDo = 4.0,
+  nguonDo: NguonDoHuong = "cam_bien",
+): Promise<KetQuaPhanKimDo | null> {
   try {
-    const qs = `?do_huong=${encodeURIComponent(String(doHuong))}&sai_so_do=${encodeURIComponent(String(saiSoDo))}`;
+    const qs = `?do_huong=${encodeURIComponent(String(doHuong))}&sai_so_do=${encodeURIComponent(String(saiSoDo))}&nguon_do=${encodeURIComponent(nguonDo)}`;
     const r = await fetch(urlTheoNgonNgu(`/api/phongthuy/la-kinh-phan-kim${qs}`));
     if (!r.ok) return null;
     const d = await r.json();

@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
 import { tenTheo } from "@/lib/ten-hien";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
-import { traPhanKimDo, type KetQuaPhanKimDo } from "@/lib/la-kinh/phan-kim";
+import { traPhanKimDo, type KetQuaPhanKimDo, type NguonDoHuong } from "@/lib/la-kinh/phan-kim";
+import { ThuocPhanKim15 } from "@/lib/la-kinh/thuoc-phan-kim";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
 import { MatLaBan, oHuong, type LaBanCaNhan } from "@/lib/la-kinh/mat-la-ban";
@@ -77,6 +78,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const [kq, setKq] = useState<KetQuaDoHuong | null>(null);
   const [chiTietPk, setChiTietPk] = useState<KetQuaPhanKimDo | null>(null);
   const [moPk, setMoPk] = useState(false);
+  const [nguonDoPk, setNguonDoPk] = useState<{ nguon: NguonDoHuong; saiSo: number }>({ nguon: "cam_bien", saiSo: 4.0 });
   /** Kết quả engine của lần đo vừa rồi, CHƯA chốt. */
   const [phieu, setPhieu] = useState<KetQuaMau | null>(null);
   const [buoc, setBuoc] = useState<1 | 2>(1);
@@ -162,6 +164,9 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const chotPhieu = () => {
     if (!phieu || !chotDuoc(phieu)) return;
     const r = phieu;
+    const doRung = Math.max(r.do.rung ?? 0, r.hai_lan?.lech ?? 0);
+    const ssCam = Math.min(15, Math.max(3.0, Math.round(doRung * 10) / 10));
+    setNguonDoPk({ nguon: "cam_bien", saiSo: ssCam });
     cam.dung(); boPhieu();
     apDung(r);
     ghi("chart_interacted", { mo_dun: "phongthuy", kind: "la_ban_dien_thoai", hai_lan: r.hai_lan ? 1 : 0 });
@@ -175,6 +180,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     try {
       const r = await postJson<KetQuaDoHuong>("/api/phongthuy/do-huong", { do_huong: doHuong, ...(sinh ? { sinh } : {}) });
       if (g !== luot.current || !conSong.current) return;
+      setNguonDoPk({ nguon: "nhap_tay", saiSo: 0.5 });
       apDung(r);
       ghi("chart_interacted", { mo_dun: "phongthuy", kind: "nhap_do_huong" });
     } catch (e) {
@@ -254,6 +260,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const apDungBanDo = (r: KetQuaDoHuong & { khoang_cach_m: number }) => {
     cam.dung(); boPhieu();
     setKcBanDo(r.khoang_cach_m);
+    setNguonDoPk({ nguon: "ban_do", saiSo: r.khoang_cach_m >= 15 ? 1.0 : 2.5 });
     apDung(r);
   };
   const chotBanDo = async () => {
@@ -287,10 +294,9 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   useEffect(() => {
     if (!kq) { setChiTietPk(null); return; }
     let huy = false;
-    const saiSoUocTinh = kcBanDo != null && kcBanDo >= 15 ? 1.0 : 4.0;
-    traPhanKimDo(kq.do_huong, saiSoUocTinh, en).then((d) => { if (!huy) setChiTietPk(d); });
+    traPhanKimDo(kq.do_huong, nguonDoPk.saiSo, nguonDoPk.nguon).then((d) => { if (!huy) setChiTietPk(d); });
     return () => { huy = true; };
-  }, [kq, kcBanDo, en]);
+  }, [kq, nguonDoPk]);
 
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
@@ -452,6 +458,10 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
               </button>
               {moPk && (
                 <div className="mt-3 space-y-2.5 border-t border-line/60 pt-3 text-fg-muted" data-testid="la-kinh-phan-kim-chi-tiet">
+                  <p className="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-2 font-medium leading-relaxed text-fg" data-testid="la-kinh-ket-luan-doi-song">
+                    {chiTietPk.ket_luan_doi_song}
+                  </p>
+                  <ThuocPhanKim15 data={chiTietPk} en={en} />
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div className="rounded-lg border border-line/70 bg-bg/40 p-2.5">
                       <p className="text-[11px] uppercase tracking-wider text-fg-faint">{t("dh.pk_dia_ban")}</p>
@@ -479,6 +489,14 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
                     </div>
                   </div>
                   <p className="leading-relaxed text-fg">{chiTietPk.so_sanh_nguong.giai_thich}</p>
+                  {chiTietPk.so_sanh_nguong.khac_biet_hai_phai && onDungToa && (
+                    <button
+                      type="button"
+                      onClick={() => onDungToa(kq.do_toa)}
+                      className="rounded-lg border border-gold/50 bg-gold/15 px-3 py-1.5 text-xs font-medium text-gold hover:bg-gold/25">
+                      {t("dh.pk_so_sanh_hk")}
+                    </button>
+                  )}
                   <p className={cn("rounded-lg border px-2.5 py-2 leading-relaxed",
                     chiTietPk.do_tin_cam_bien.du_phan_giai_3_do ? "border-jade/30 bg-jade/10 text-fg" : "border-moon/30 bg-moon/10 text-moon")}>
                     {chiTietPk.do_tin_cam_bien.canh_bao_thuc_te}
