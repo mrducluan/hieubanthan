@@ -31,6 +31,12 @@ export const MANG = [
   { label: "Bát tự", value: "bat_tu" },
   { label: "Kinh Dịch", value: "kinh_dich" },
   { label: "Phong thuỷ", value: "phong_thuy" },
+  { label: "Nhân tướng & chỉ tay", value: "nhan_tuong" },
+  { label: "Tarot", value: "tarot" },
+  { label: "Kỳ Môn Độn Giáp", value: "ky_mon" },
+  { label: "Chiêm tinh", value: "chiem_tinh" },
+  { label: "Hợp đôi", value: "hop_doi" },
+  { label: "Lịch & tuổi (ngày tốt, Tam tai, Kim lâu, xông đất)", value: "xem_ngay" },
   { label: "Chung / văn hoá", value: "chung" },
 ];
 

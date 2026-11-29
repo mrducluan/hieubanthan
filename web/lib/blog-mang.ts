@@ -5,7 +5,10 @@
 import { CHU_DE } from "@/lib/kien-thuc";
 import type { MangTrang } from "@/lib/goi-y-cheo";
 
-export const MANG_BLOG = ["than_so", "tu_vi", "bat_tu", "kinh_dich", "phong_thuy", "hop_doi", "xem_ngay", "chung"] as const;
+// BLOG-13 (2026-11-29): thêm bốn mảng Huyền học mới có công cụ riêng — Nhân tướng (+ chỉ tay), Tarot, Kỳ Môn, Chiêm tinh;
+// "xem_ngay" mở rộng thành "Lịch & tuổi" (Tam tai, Kim lâu, Hoang ốc, xông đất, sao hạn…) — trước các bài này lạc vào "chung".
+export const MANG_BLOG = ["than_so", "tu_vi", "bat_tu", "kinh_dich", "phong_thuy", "nhan_tuong", "tarot", "ky_mon", "chiem_tinh",
+  "hop_doi", "xem_ngay", "chung"] as const;
 export type MangBlog = (typeof MANG_BLOG)[number];
 
 const boDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
@@ -14,14 +17,21 @@ const boDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(
 const TU_KHOA: Record<Exclude<MangBlog, "chung">, [string, number][]> = {
   than_so: [["than so hoc", 3], ["than so", 3], ["numerology", 3], ["so chu dao", 3], ["duong doi", 2], ["so linh hon", 2], ["so su menh", 2],
     ["pitago", 2], ["pythagoras", 2], ["chaldea", 2], ["con so", 1], ["bieu do ngay sinh", 2], ["nam ca nhan", 2], ["no nghiep", 2]],
-  tu_vi: [["tu vi dau so", 3], ["tu vi", 3], ["la so", 2], ["chinh tinh", 2], ["tu hoa", 2], ["dai han", 2], ["cung menh", 2], ["luu nien", 1],
-    ["astrology", 2], ["chiem tinh", 2], ["cung hoang dao", 2], ["horoscope", 2], ["ban do sao", 1]],
+  tu_vi: [["tu vi dau so", 3], ["tu vi", 3], ["la so", 2], ["chinh tinh", 2], ["tu hoa", 2], ["dai han", 2], ["cung menh", 2], ["luu nien", 1]],
   bat_tu: [["bat tu", 3], ["tu tru", 3], ["bazi", 3], ["nhat chu", 2], ["thap than", 2], ["dung than", 2], ["dai van", 1], ["can chi", 1], ["menh gi", 1]],
   kinh_dich: [["kinh dich", 3], ["i ching", 3], ["gieo que", 3], ["mai hoa", 2], ["luc hao", 2], ["64 que", 2], ["que dich", 2], ["hao dong", 2]],
   phong_thuy: [["phong thuy", 3], ["feng shui", 3], ["bat trach", 2], ["huyen khong", 2], ["phi tinh", 2], ["huong nha", 2], ["huong ban", 1],
     ["la ban", 1], ["cung phi", 2], ["ban tho", 1], ["phong ngu", 1], ["phong bep", 1], ["nha o", 1]],
+  nhan_tuong: [["nhan tuong", 3], ["xem tuong", 3], ["tuong mat", 3], ["chi tay", 3], ["van tay", 2], ["duong chi", 2], ["not ruoi", 2],
+    ["ngu quan", 2], ["an duong", 2], ["face reading", 3], ["palmistry", 3], ["tuong so", 2]],
+  tarot: [["tarot", 3], ["la bai", 2], ["trai bai", 3], ["rider waite", 3], ["major arcana", 3]],
+  ky_mon: [["ky mon", 3], ["don giap", 3], ["qimen", 3], ["bat mon", 2], ["cua sinh", 1], ["cua khai", 1]],
+  chiem_tinh: [["chiem tinh", 3], ["astrology", 3], ["cung hoang dao", 3], ["horoscope", 3], ["ban do sao", 2], ["cung moc", 2],
+    ["zodiac", 3], ["natal chart", 3], ["sao thuy nghich hanh", 3]],
   hop_doi: [["hop doi", 3], ["hop nhau", 2], ["cap doi", 2], ["tuong hop", 2], ["doi lua", 2], ["tinh yeu", 1], ["nguoi ay", 1], ["hon nhan", 1]],
-  xem_ngay: [["ngay tot", 3], ["xem ngay", 3], ["hoang dao", 2], ["ngay lanh", 2], ["cuoi hoi", 1], ["khai truong", 1], ["dong tho", 1], ["xuat hanh", 1], ["lich am", 1]],
+  xem_ngay: [["ngay tot", 3], ["xem ngay", 3], ["hoang dao", 2], ["ngay lanh", 2], ["cuoi hoi", 1], ["khai truong", 1], ["dong tho", 1], ["xuat hanh", 1], ["lich am", 1],
+    ["tam tai", 3], ["kim lau", 3], ["hoang oc", 3], ["xong dat", 3], ["muon tuoi", 2], ["tuoi lam nha", 3], ["sao han", 3],
+    ["la hau", 2], ["ke do", 2], ["nam tuoi", 1]],
 };
 
 export function mangCuaBai(b: { mang?: string | null; tieuDe: string; slug?: string | null; the?: string[] | null; moTa?: string | null }): MangBlog {
@@ -38,7 +48,8 @@ export function mangCuaBai(b: { mang?: string | null; tieuDe: string; slug?: str
 }
 
 export type ThongTinMang = {
-  ten: string; duong: string; /** mã mô-đun của khối CtaCuoiBai */ moDun: string; /** mã mảng engine gợi chéo */ mangGoiY: MangTrang;
+  ten: string; duong: string; /** mã mô-đun của khối CtaCuoiBai */ moDun: string;
+  /** mã mảng engine gợi chéo (null = engine chưa có thẻ "luận giải nhỏ" cho mảng này → CTA dùng lời chung) */ mangGoiY: MangTrang | null;
   tieuDe: string; loi: string; nut: string; ngan: string; diem: [string, string, string];
   /** khoá cụm kiến thức (lib/kien-thuc CHU_DE) + link thêm → hàng "Kiến thức {mảng}" */
   cum: string[]; them: { ten: string; duong: string }[];
@@ -86,6 +97,38 @@ export const THONG_TIN_MANG: Record<MangBlog, ThongTinMang> = {
     cum: ["dau-hieu"], them: [{ ten: "Tuổi nào hợp hướng nào", duong: "/phong-thuy/huong-hop-tuoi" }, { ten: "Hướng cần tránh năm nay", duong: "/phong-thuy/huong-xau-nam" },
       { ten: "Xem tuổi làm nhà", duong: "/xem-tuoi-lam-nha" }],
   },
+  nhan_tuong: {
+    ten: "Nhân tướng & chỉ tay", duong: "/nhan-tuong", moDun: "nhantuong", mangGoiY: null,
+    tieuDe: "Bài này nói về tướng mặt. Gương mặt bạn thì sao?",
+    loi: "Tự soi gương theo 6 bước, hoặc để máy đánh dấu điểm mốc trên ảnh — ảnh không rời máy bạn. Đọc 12 cung trên mặt, bộ vị theo tuổi và câu sách xưa đi kèm.",
+    nut: "Xem tướng mặt của tôi", ngan: "Tự soi gương 6 bước, 12 cung trên mặt, bộ vị theo tuổi — ảnh không rời máy.",
+    diem: ["Bản đồ 22 vùng trên mặt, vùng năm nay sáng", "Chỉ tay: 67 hình vân sách xưa + ba đường lớn", "Tướng tuỳ tâm sinh — không phán số phận"],
+    cum: ["bo-vi"], them: [{ ten: "Xem chỉ tay", duong: "/chi-tay" }, { ten: "Đồ hình tướng mặt", duong: "/nhan-tuong/do-hinh" }],
+  },
+  tarot: {
+    ten: "Tarot", duong: "/tarot", moDun: "tarot", mangGoiY: null,
+    tieuDe: "Bài này nói về Tarot. Bạn đang muốn hỏi điều gì?",
+    loi: "Gõ câu hỏi của chính bạn, xáo và rút lá trên bàn — bài đọc trả lời đúng câu hỏi, lá ngược đọc theo nghĩa ngược, không phán điềm xấu.",
+    nut: "Rút bài Tarot", ngan: "Hỏi một việc của chính bạn, rút lá, đọc theo từng vị trí trên bàn.",
+    diem: ["Tranh Rider–Waite 1909, 78 lá", "Trả lời đúng câu hỏi, có điều cần gỡ trước", "Câu hỏi không lưu, không gửi đi đâu khác"],
+    cum: ["la-bai"], them: [{ ten: "Lá của ngày hôm nay", duong: "/hom-nay" }],
+  },
+  ky_mon: {
+    ten: "Kỳ Môn Độn Giáp", duong: "/ky-mon", moDun: "kymon", mangGoiY: null,
+    tieuDe: "Bài này nói về Kỳ Môn. Hôm nay giờ nào, hướng nào thuận cho việc của bạn?",
+    loi: "Chọn việc (gặp đối tác, ra mắt, đi xa…) → bàn Kỳ Môn của giờ này chỉ ra hướng thuận và các khung giờ hợp trong ngày, có câu sách gốc làm căn cứ.",
+    nut: "Xem giờ và hướng thuận", ngan: "Bàn Kỳ Môn theo giờ: hướng thuận, giờ hợp việc trong ngày.",
+    diem: ["Tám cửa, chín sao, tám thần — lời đời thường", "Không điểm số, không cần ngày sinh", "Đánh dấu hướng hợp mệnh nếu bạn đã có hồ sơ nhà"],
+    cum: [], them: [{ ten: "Giờ thuận hôm nay", duong: "/hom-nay" }, { ten: "Xem ngày tốt", duong: "/xem-ngay-tot" }],
+  },
+  chiem_tinh: {
+    ten: "Chiêm tinh", duong: "/chiem-tinh", moDun: "chiemtinh", mangGoiY: null,
+    tieuDe: "Bài này nói về chiêm tinh. Bản đồ sao của bạn thì sao?",
+    loi: "Nhập ngày, giờ, nơi sinh: cung Mặt Trời, Mặt Trăng, cung Mọc, 12 nhà và góc chiếu — tính bằng lịch thiên văn, lời viết riêng từng vị trí.",
+    nut: "Xem bản đồ sao của tôi", ngan: "Mặt Trời, Mặt Trăng, cung Mọc, 12 nhà — tính theo lịch thiên văn.",
+    diem: ["Sinh ngày giáp ranh: báo đúng giờ vào cung", "Hợp đôi theo bản đồ sao, không chấm điểm", "Cầu nối với cung Mệnh Tử vi của bạn"],
+    cum: ["cung-hoang-dao"], them: [],
+  },
   hop_doi: {
     ten: "Hợp đôi", duong: "/hop-doi", moDun: "hop_doi", mangGoiY: "hop_doi",
     tieuDe: "Bài này nói về hai người. Bạn và người ấy thì sao?",
@@ -95,12 +138,13 @@ export const THONG_TIN_MANG: Record<MangBlog, ThongTinMang> = {
     cum: ["hop-so", "tinh-yeu"], them: [],
   },
   xem_ngay: {
-    ten: "Xem ngày tốt", duong: "/xem-ngay-tot", moDun: "xem_ngay", mangGoiY: "xem_ngay",
-    tieuDe: "Bài này nói về chọn ngày. Việc của bạn thì ngày nào?",
+    ten: "Lịch & tuổi", duong: "/xem-ngay-tot", moDun: "xem_ngay", mangGoiY: "xem_ngay",
+    tieuDe: "Bài này nói về lịch và tuổi. Việc của bạn thì ngày nào, năm nào?",
     loi: "Xem ngày tốt theo hoàng lịch cho cưới hỏi, khai trương, về nhà mới, động thổ — giờ hoàng đạo và tuổi hợp ngay trong trang.",
     nut: "Xem ngày tốt", ngan: "Ngày tốt theo việc, giờ hoàng đạo, tuổi hợp ngay trong trang.",
     diem: ["6 việc hay cần chọn ngày", "Giờ hoàng đạo từng ngày", "Đối chiếu tuổi của bạn"],
-    cum: [], them: [{ ten: "Lịch âm năm nay", duong: `/lich-am/${new Date().getFullYear()}` }, { ten: "Tuổi xông đất", duong: "/tuoi-xong-dat" }],
+    cum: [], them: [{ ten: "Xem tuổi làm nhà", duong: "/xem-tuoi-lam-nha" }, { ten: "Tuổi xông đất", duong: "/tuoi-xong-dat" },
+      { ten: "Sao hạn theo tuổi", duong: "/xem-sao-han" }, { ten: "Lịch âm năm nay", duong: `/lich-am/${new Date().getFullYear()}` }],
   },
   chung: {
     ten: "Hiểu bản thân", duong: "/than-so", moDun: "thanso", mangGoiY: "than_so",
@@ -131,10 +175,12 @@ export function baiCungMang<T extends { slug: string; tieuDe: string; moTa?: str
 // cùng tên silo công cụ để người đọc và Google hiểu đây là cụm bài của mảng đó.
 export const SLUG_MANG_BLOG: Record<MangBlog, string> = {
   than_so: "than-so-hoc", tu_vi: "tu-vi", bat_tu: "bat-tu", kinh_dich: "kinh-dich", phong_thuy: "phong-thuy",
-  hop_doi: "hop-doi", xem_ngay: "xem-ngay-tot", chung: "hieu-ban-than",
+  nhan_tuong: "nhan-tuong", tarot: "tarot", ky_mon: "ky-mon", chiem_tinh: "chiem-tinh",
+  hop_doi: "hop-doi", xem_ngay: "lich-va-tuoi", chung: "hieu-ban-than",
 };
 /** Thứ tự kệ trên /blog: mảng Huyền học trước, "chung" cuối. */
-export const THU_TU_MANG_BLOG: MangBlog[] = ["than_so", "tu_vi", "bat_tu", "kinh_dich", "phong_thuy", "hop_doi", "xem_ngay", "chung"];
+export const THU_TU_MANG_BLOG: MangBlog[] = ["than_so", "tu_vi", "bat_tu", "kinh_dich", "phong_thuy", "nhan_tuong", "tarot", "ky_mon",
+  "chiem_tinh", "hop_doi", "xem_ngay", "chung"];
 
 export const duongMangBlog = (m: MangBlog) => `/blog/mang/${SLUG_MANG_BLOG[m]}`;
 export const mangTuSlug = (slug: string): MangBlog | null =>

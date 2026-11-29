@@ -42,6 +42,10 @@
     [
       "/doanh-chu",
       "/quan-ly-nhan-su"
+    ],
+    [
+      "/blog/mang/xem-ngay-tot",
+      "/blog/mang/lich-va-tuoi"
     ]
   ],
   "tuoi_huong": "/phong-thuy/huong-hop-tuoi"

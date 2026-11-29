@@ -256,7 +256,19 @@ export interface BaiViet {
   /**
    * Quyết định công cụ được mời cuối bài và bài liên quan.
    */
-  mang: 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung';
+  mang:
+    | 'than_so'
+    | 'tu_vi'
+    | 'bat_tu'
+    | 'kinh_dich'
+    | 'phong_thuy'
+    | 'nhan_tuong'
+    | 'tarot'
+    | 'ky_mon'
+    | 'chiem_tinh'
+    | 'hop_doi'
+    | 'xem_ngay'
+    | 'chung';
   /**
    * Tin tức → schema NewsArticle (Google News/Discover), ghi rõ ngày giờ đăng và cập nhật.
    */

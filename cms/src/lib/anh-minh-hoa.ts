@@ -14,10 +14,13 @@ export const MAU_SANG = {
   tim: "#4b3f8f",
 } as const;
 
-export type MangAnh = "than_so" | "tu_vi" | "bat_tu" | "kinh_dich" | "phong_thuy" | "chung";
+export type MangAnh = "than_so" | "tu_vi" | "bat_tu" | "kinh_dich" | "phong_thuy" | "nhan_tuong" | "tarot" | "ky_mon" | "chiem_tinh"
+  | "hop_doi" | "xem_ngay" | "chung";
 
 export const TEN_MANG: Record<MangAnh, string> = {
-  than_so: "Thần số học", tu_vi: "Tử vi", bat_tu: "Bát tự", kinh_dich: "Kinh Dịch", phong_thuy: "Phong thuỷ", chung: "Hiểu Bản Thân",
+  than_so: "Thần số học", tu_vi: "Tử vi", bat_tu: "Bát tự", kinh_dich: "Kinh Dịch", phong_thuy: "Phong thuỷ",
+  nhan_tuong: "Nhân tướng", tarot: "Tarot", ky_mon: "Kỳ Môn Độn Giáp", chiem_tinh: "Chiêm tinh", hop_doi: "Hợp đôi", xem_ngay: "Lịch & tuổi",
+  chung: "Hiểu Bản Thân",
 };
 
 type Phong = { name: string; data: ArrayBuffer; weight: 500 | 600; style: "normal" };
