@@ -253,9 +253,9 @@ def battu_dong(pt: dict) -> dict[str, list[str]]:
         ma = tuvi_phai_kb._THAP_THAN_RULE[tt]   # noqa: SLF001 — bảng thập thần → quy tắc của chính kho
         muc = _thien_ly(ma)
         than = pt["than"]
-        an = tt in ("Chính Ấn", "Thiên Ấn")
+        nguoc = tt in ("Chính Ấn", "Thiên Ấn", "Tỷ Kiên", "Kiếp Tài")
         mat = (() if than == "can_bang" else
-               ("tich_cuc",) if (than == "manh") != an else ("tieu_cuc",))
+               ("tich_cuc",) if (than == "manh") != nguoc else ("tieu_cuc",))
         sk = f"Lá số thuộc {cc['ten']} (theo tháng sinh), thân {'mạnh' if than == 'manh' else 'yếu' if than == 'yeu' else 'trung hoà'}"
         ra.setdefault(ch, []).append(_dong(NHAN_THIEN_LY, NHAN_THIEN_LY_EN, ma, muc, sk, mat))
     ng = pt.get("ngoai_cach")

@@ -14,6 +14,22 @@ _TU_MO = {"Thìn", "Tuất", "Sửu", "Mùi"}
 _TPVT = {"Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"}
 _CNDL = {"Thiên Cơ", "Thái Âm", "Thiên Đồng", "Thiên Lương"}
 _SPLT = {"Thất Sát", "Phá Quân", "Liêm Trinh", "Tham Lang"}
+_SAT_TINH = {"Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"}
+_CAT_TINH = {"Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Lộc Tồn"}
+
+
+def _mat_theo_cat_sat(ls: dict, c_obj: dict, bo_qua_hoa: bool = False) -> tuple[tuple[str, ...], str]:
+    """Đọc cát/sát tinh & Hoá Kỵ tại cung `c_obj` theo nguyên tắc Thượng/Trung cách (Thái Thứ Lang, tr. 226–227)."""
+    phu = _ten_sao(c_obj.get("phu_tinh"))
+    sat = {s for s in phu if s in _SAT_TINH and not (bo_qua_hoa and s == "Hỏa Tinh")}
+    cat = phu & _CAT_TINH
+    co_ky = any(x.get("hoa") == "Kỵ" and x.get("cung") == c_obj.get("ten") for x in (ls.get("tu_hoa") or []))
+    co_tuan_triet = bool(c_obj.get("tuan") or c_obj.get("triet") or (phu & {"Tuần", "Triệt"}))
+    if len(sat) >= 2 or co_ky or (sat and co_tuan_triet):
+        return ("tich_cuc", "tieu_cuc"), " (có sát tinh hoặc Hoá Kỵ/Tuần Triệt tác động nên cần giữ nhịp thận trọng)"
+    if cat:
+        return ("tich_cuc",), " (có cát tinh phụ trợ)"
+    return ("tich_cuc",), ""
 
 
 def _dong(ma: str, su_kien: str, mat: tuple[str, ...]) -> str:
@@ -73,34 +89,38 @@ def phat_hien_nam_phai(ls: dict) -> list[tuple[str, str, str, tuple[str, ...]]]:
     if ("Thái Dương" in ct_menh and c_menh.get("chi") == "Ngọ") or (
         c_tai and "Thái Dương" in ct_tai and c_tai.get("chi") == "Ngọ"
     ):
-        vi_tri = "Mệnh" if ("Thái Dương" in ct_menh and c_menh.get("chi") == "Ngọ") else "Tài Bạch"
+        c_chon = c_menh if ("Thái Dương" in ct_menh and c_menh.get("chi") == "Ngọ") else c_tai
+        mat, ghi = _mat_theo_cat_sat(ls, c_chon)
         ket.append((
             "kim_san_quang_huy_ngo",
             "tong_quan",
-            f"Thái Dương tọa thủ tại cung {vi_tri} (đóng ở Ngọ)",
-            ("tich_cuc",),
+            f"Thái Dương tọa thủ tại cung {c_chon.get('ten')} (đóng ở Ngọ){ghi}",
+            mat,
         ))
 
     # 2. Cự Cơ Mão Dậu tại Mệnh hoặc Quan Lộc (tr. 230)
     if ({"Cự Môn", "Thiên Cơ"} <= ct_menh and c_menh.get("chi") in ("Mão", "Dậu")) or (
         c_quan and {"Cự Môn", "Thiên Cơ"} <= ct_quan and c_quan.get("chi") in ("Mão", "Dậu")
     ):
+        c_chon = c_menh if ({"Cự Môn", "Thiên Cơ"} <= ct_menh and c_menh.get("chi") in ("Mão", "Dậu")) else c_quan
+        mat, ghi = _mat_theo_cat_sat(ls, c_chon)
         ket.append((
             "cu_co_mao_dau",
             "su_nghiep",
-            "Cự Môn và Thiên Cơ đồng cung tại vị trí Mão hoặc Dậu trên trục Mệnh – Quan",
-            ("tich_cuc",),
+            f"Cự Môn và Thiên Cơ đồng cung tại {c_chon.get('chi')} trên trục Mệnh – Quan{ghi}",
+            mat,
         ))
 
     # 3. Tham Hỏa Tương Phùng tại Tứ Mộ ở Mệnh hoặc Quan Lộc (tr. 230)
     for ten_c, c_obj in (("Mệnh", c_menh), ("Quan Lộc", c_quan)):
         if c_obj and c_obj.get("chi") in _TU_MO:
             if "Tham Lang" in _ten_sao(c_obj.get("chinh_tinh")) and "Hỏa Tinh" in _ten_sao(c_obj.get("phu_tinh")):
+                mat, ghi = _mat_theo_cat_sat(ls, c_obj, bo_qua_hoa=True)
                 ket.append((
                     "tham_hoa_tuong_phung_tu_mo",
                     "tien_bac",
-                    f"Tham Lang và Hỏa Tinh đồng cung tại {ten_c} ({c_obj.get('chi')})",
-                    ("tich_cuc",),
+                    f"Tham Lang và Hỏa Tinh đồng cung tại {ten_c} ({c_obj.get('chi')}){ghi}",
+                    mat,
                 ))
                 break
 
@@ -110,35 +130,37 @@ def phat_hien_nam_phai(ls: dict) -> list[tuple[str, str, str, tuple[str, ...]]]:
             ke_a = _ten_sao(cung[(idx_c - 1) % 12].get("chinh_tinh"))
             ke_b = _ten_sao(cung[(idx_c + 1) % 12].get("chinh_tinh"))
             if "Thiên Lương" in (ke_a | ke_b):
+                mat, ghi = _mat_theo_cat_sat(ls, c_obj)
                 ket.append((
                     "tai_am_giap_an_phu_cuc",
                     "tien_bac",
-                    f"Thiên Tướng tọa thủ tại cung {ten_c} có Thiên Lương kề bên nâng đỡ",
-                    ("tich_cuc",),
+                    f"Thiên Tướng tọa thủ tại cung {ten_c} có Thiên Lương kề bên nâng đỡ{ghi}",
+                    mat,
                 ))
                 break
 
-    # 5. Bộ tam phương chính tinh: TPVT (tr. 226), CNDL (tr. 226), SPLT (tr. 227) — yêu cầu hội đủ >=3 sao trong trục Mệnh-Tài-Quan
+    # 5. Bộ tam phương chính tinh: TPVT (tr. 226), CNDL (tr. 226), SPLT (tr. 227)
+    mat_m, ghi_m = _mat_theo_cat_sat(ls, c_menh)
     if len(ct_mtq & _TPVT) >= 3:
         ket.append((
             "tu_phu_vu_tuong_hoi_hop",
             "tong_quan",
-            "Trục Mệnh – Tài – Quan hội bộ Tử Phủ Vũ Tướng",
-            ("tich_cuc",),
+            f"Trục Mệnh – Tài – Quan hội bộ Tử Phủ Vũ Tướng{ghi_m}",
+            mat_m,
         ))
     elif len(ct_mtq & _CNDL) >= 3:
         ket.append((
             "co_nguyet_dong_luong_hoi_hop",
             "su_nghiep",
-            "Trục Mệnh – Tài – Quan hội bộ Cơ Nguyệt Đồng Lương",
-            ("tich_cuc",),
+            f"Trục Mệnh – Tài – Quan hội bộ Cơ Nguyệt Đồng Lương{ghi_m}",
+            mat_m,
         ))
     elif len(ct_mtq & _SPLT) >= 3:
         ket.append((
             "sat_pha_liem_tham_hoi_hop",
             "su_nghiep",
-            "Trục Mệnh – Tài – Quan hội bộ Sát Phá Liêm Tham",
-            ("tich_cuc",),
+            f"Trục Mệnh – Tài – Quan hội bộ Sát Phá Liêm Tham{ghi_m}",
+            mat_m,
         ))
 
     return ket
