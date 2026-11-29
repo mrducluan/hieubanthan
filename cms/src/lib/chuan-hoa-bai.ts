@@ -216,6 +216,19 @@ export function hoiDapTuThanBai(khoi: Nut[]): { cau_hoi: string; tra_loi: string
 
 /** RY-3: bài không có tiêu đề dạng câu hỏi → rút hỏi đáp từ các mục (H2/H3) có đủ chữ: câu hỏi = "{tên mục} là gì?" (không đổi
  *  nghĩa tên mục), trả lời = đoạn đầu của chính mục đó. Không thêm ý mới. Bỏ mục tiêu đề quá ngắn / quá dài / đã là câu hỏi. */
+/** Số chữ thật của từng mục H2 (đoạn từ H2 tới H2 kế) — số liệu cho ảnh biểu đồ "độ dài các phần". Mục < 20 chữ bỏ (mục lục, lời kết ngắn). */
+export function soChuTungMuc(khoi: Nut[]): { ten: string; so_chu: number }[] {
+  const kq: { ten: string; so_chu: number }[] = [];
+  let hien: { ten: string; so_chu: number } | null = null;
+  for (const k of khoi) {
+    if (k.type === "heading" && k.tag === "h2") {
+      hien = { ten: chuoi(chuNut(k)), so_chu: 0 };
+      if (hien.ten) kq.push(hien);
+    } else if (hien) hien.so_chu += demTu(chuoi(chuNut(k)));
+  }
+  return kq.filter((m) => m.so_chu >= 20);
+}
+
 export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_hoi: string; tra_loi: string }[] {
   const kq: { cau_hoi: string; tra_loi: string }[] = [];
   for (let i = 0; i < khoi.length; i++) {

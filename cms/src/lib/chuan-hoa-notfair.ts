@@ -8,8 +8,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Payload, PayloadRequest } from "payload";
 import { kiemDinhBai } from "../kiem-dinh/kiem-dinh";
-import { veAnhBia, veAnhCauHoi, veAnhLoTrinh, veAnhTomTat, type MangAnh } from "./anh-minh-hoa";
-import { chuanHoaBai, type BaiChuanHoa } from "./chuan-hoa-bai";
+import { veAnhBia, veAnhCauHoi, veAnhTomTat, type MangAnh } from "./anh-minh-hoa";
+import { altAnh, chuThichAnh, veAnhBieuDo, veAnhSoDo } from "./anh-bieu-do";
+import { chuanHoaBai, soChuTungMuc, type BaiChuanHoa } from "./chuan-hoa-bai";
 import { NGUON_ANH_NOTFAIR } from "./notfair";
 
 export const NGUON_ANH_BLOG7 = "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-7, nền sáng)";
@@ -62,14 +63,14 @@ async function doSang(payload: Payload, id: number | string): Promise<number | n
   } catch { return null; }
 }
 
-async function taiAnh(payload: Payload, req: PayloadRequest | undefined, ten: string, data: Buffer, alt: string, kho: { loi: string | null }) {
+async function taiAnh(payload: Payload, req: PayloadRequest | undefined, ten: string, data: Buffer, alt: string, kho: { loi: string | null }, chuThich?: string) {
   if (kho.loi) return null;
   try {
     // Không truyền `req`: ảnh tạo trong giao dịch riêng (lỗi kho không huỷ cả lượt — như nhập bài NotFair).
     const m = await payload.create({
       collection: "media", overrideAccess: true, user: req?.user,
       file: { data, mimetype: "image/png", name: `${ten}-${Date.now().toString(36)}.png`, size: data.length },
-      data: { alt: alt.slice(0, 160), nguon_anh: NGUON_ANH_BLOG7 },
+      data: { alt: alt.slice(0, 160), ...(chuThich ? { chu_thich: chuThich.slice(0, 200) } : {}), nguon_anh: NGUON_ANH_BLOG7 },
     });
     return m.id;
   } catch (e) {
@@ -130,7 +131,9 @@ export async function chuanHoaMotBai(payload: Payload, req: PayloadRequest | und
   let anhBia: number | string | null = null, anhTomTat: number | string | null = null;
   let anhLoTrinh: number | string | null = null, anhHoiDap: number | string | null = null;
   const duKien: string[] = [];
-  if (ve || !ghi) {
+  // BLOG-11: bài RankYak đã có ảnh (bìa + ảnh trong bài) từ RankYak → KHÔNG vẽ thêm. Chỉ bài NotFair / viết tay mới được vẽ.
+  const laRankYak = bai.nguon_goc === "rankyak";
+  if ((ve || !ghi) && !laRankYak) {
     const bia = idCua(bai.anh_bia);
     const sang = bia != null ? await doSang(payload, bia) : null;
     const biaNotFair = bia != null && await laBiaNotFair(payload, bia);
@@ -158,24 +161,31 @@ export async function chuanHoaMotBai(payload: Payload, req: PayloadRequest | und
       if (canLoTrinh) { anhLoTrinh = "du-kien"; duKien.push(`Sẽ vẽ + chèn ảnh "Lộ trình bài viết" (${Math.min(6, thu.muc.length)} phần).`); }
       if (canHoiDap) { anhHoiDap = "du-kien"; duKien.push(`Sẽ vẽ + chèn ảnh "Câu hỏi thường gặp" (${Math.min(3, hoi.length)} câu).`); }
     } else {
+      const tenTep = String(thu.data.slug ?? bai.slug ?? "bai");
+      // BLOG-11: ảnh ít chữ — bìa chỉ nhãn mảng + tiêu đề (bỏ sapo); chữ chuẩn SEO nằm ở alt + chú thích + tên tệp theo slug.
       if (canBia) {
-        const png = await veAnhBia({ tieuDe, phu: bai.mo_ta_ngan || String(thu.data.mo_ta_ngan ?? ""), mang, duong: duongBai });
-        anhBia = await taiAnh(payload, req, `bia-${String(thu.data.slug ?? bai.slug ?? "bai").slice(0, 50)}`, png, tieuDe, kho);
+        const png = await veAnhBia({ tieuDe, mang, duong: duongBai });
+        anhBia = await taiAnh(payload, req, `bia-${tenTep.slice(0, 50)}`, png, altAnh("bia", { tieuDe, mang }), kho, chuThichAnh("bia"));
       }
       if (canTomTat) {
-        const png = await veAnhTomTat({ tieuDe, y: thu.muc, mang, duong: duongBai });
-        anhTomTat = await taiAnh(payload, req, `tom-tat-${String(thu.data.slug ?? bai.slug ?? "bai").slice(0, 44)}`, png,
-          `Tóm tắt nhanh: ${tieuDe}`, kho);
+        // Biểu đồ số chữ từng phần (số liệu thật của bài); bài có < 3 phần đủ dài thì giữ ảnh tóm tắt chữ như cũ.
+        const dem = soChuTungMuc((((bai.noi_dung as { root?: { children?: unknown[] } } | null)?.root?.children) ?? []) as never);
+        const dungBieuDo = dem.length >= 3;
+        const png = dungBieuDo ? await veAnhBieuDo({ tieuDe, muc: dem, mang, duong: duongBai })
+          : await veAnhTomTat({ tieuDe, y: thu.muc, mang, duong: duongBai });
+        anhTomTat = await taiAnh(payload, req, `tom-tat-${tenTep.slice(0, 44)}`, png,
+          dungBieuDo ? altAnh("bieu_do", { tieuDe, muc: dem.map((m) => m.ten), mang }) : `Tóm tắt nhanh: ${tieuDe}`, kho,
+          dungBieuDo ? chuThichAnh("bieu_do") : undefined);
       }
       if (canLoTrinh) {
-        const png = await veAnhLoTrinh({ tieuDe, muc: thu.muc, mang, duong: duongBai });
-        anhLoTrinh = await taiAnh(payload, req, `lo-trinh-${String(thu.data.slug ?? bai.slug ?? "bai").slice(0, 44)}`, png,
-          `Lộ trình bài viết: ${tieuDe}`, kho);
+        const png = await veAnhSoDo({ tieuDe, muc: thu.muc, mang, duong: duongBai });
+        anhLoTrinh = await taiAnh(payload, req, `lo-trinh-${tenTep.slice(0, 44)}`, png,
+          altAnh("so_do", { tieuDe, muc: thu.muc, mang }), kho, chuThichAnh("so_do", { muc: thu.muc }));
       }
       if (canHoiDap) {
         const png = await veAnhCauHoi({ tieuDe, hoi, mang, duong: duongBai });
-        anhHoiDap = await taiAnh(payload, req, `hoi-dap-${String(thu.data.slug ?? bai.slug ?? "bai").slice(0, 44)}`, png,
-          `Câu hỏi thường gặp: ${tieuDe}`, kho);
+        anhHoiDap = await taiAnh(payload, req, `hoi-dap-${tenTep.slice(0, 44)}`, png,
+          altAnh("hoi_dap", { tieuDe, hoi, mang }), kho, chuThichAnh("hoi_dap"));
       }
     }
   }
