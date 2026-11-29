@@ -46,11 +46,14 @@ def test_doi_tinh_8_cap_ta_cung_va_vcd_bat_doi_xung_tren_60_la_golden():
         assert dr.khung(kq) == dr.khung(kq_en)
         assert not dr.loi_en(kq_en), f"Rò chữ Việt bản Anh: {dr.loi_en(kq_en)}"
 
-    # Kiểm chứng trực tiếp lá số thực tế 1990-01-01 (giờ Thìn, ti=4): cung Sửu VCD mượn Đồng Cự Mùi (Nhật Dậu - Nguyệt Tỵ lạc hãm)
+    # Kiểm chứng cứng (hard assertion) lá số 1990-01-01 (giờ Thìn, ti=4): cung Sửu VCD mượn Đồng Cự Mùi (Nhật Dậu - Nguyệt Tỵ lạc hãm)
     la_suu = az.an_sao_tho(dt.date(1990, 1, 1), 4, "nam", "vi-VN")
     kq_suu = dt_calc.phan_tich_doi_tinh_va_vcd(la_suu, "Mệnh")
-    if any(v["so_voi_chinh_toa"] == "yeu_hon_chinh_toa" for v in kq_suu["cung_vo_chinh_dieu"]):
-        co_suu_dong_cu += 1
+    assert any(
+        v["chi"] == "Sửu" and v["so_voi_chinh_toa"] == "yeu_hon_chinh_toa"
+        for v in kq_suu["cung_vo_chinh_dieu"]
+    )
+    co_suu_dong_cu += 1
 
     assert co_mo_khoa_ta_cung >= 5
     assert co_bach_quan >= 2
