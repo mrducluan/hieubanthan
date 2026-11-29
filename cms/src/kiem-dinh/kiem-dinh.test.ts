@@ -164,10 +164,27 @@ test("E-E-A-T: ký thẩm định thiếu người/ngày/xác nhận là lỗi c
   assert.ok(kiemDinhBai(b).loi_chan.some((m) => m.ma === "tac_gia"));
 });
 
-test("Nội dung: vùng cấm, liên hệ, tên nội bộ là LỖI CHẶN xuất bản", () => {
+test("RY-3: bài được có email / số điện thoại / Zalo — chỉ cảnh báo, không chặn", () => {
+  for (const cau of ["Liên hệ zalo 0912 345 678 để xem thêm.", "Thư: ban@vidu.vn"]) {
+    const b = baiTot();
+    b.noi_dung = goc(doan(chu(cau)));
+    const kq = kiemDinhBai(b);
+    assert.ok(!kq.loi_chan.some((m) => m.ma === "lien_he"), cau);
+    assert.equal(ma(b).get("lien_he"), "canh_bao", cau);
+  }
+});
+
+test("RY-3: lời cảnh báo nhắc 'trúng số' không bị chặn; lời mời / dự đoán vẫn chặn", () => {
+  const chan = (cau: string) => { const b = baiTot(); b.noi_dung = goc(doan(chu(cau))); return kiemDinhBai(b).loi_chan.map((m) => m.ma); };
+  assert.ok(!chan("Họ hứa chắc chắn giàu lên, trúng số, hết bệnh.").includes("vung_cam"));
+  assert.ok(!chan("Đừng tin lời quảng cáo bùa hộ mệnh giúp bạn trúng số.").includes("vung_cam"));
+  assert.ok(chan("Năm nay bạn sẽ trúng số nhờ lá số này.").includes("vung_cam"));
+  assert.ok(chan("Hãy đánh lô đề theo con số này.").includes("vung_cam"));
+});
+
+test("Nội dung: vùng cấm, tên nội bộ là LỖI CHẶN xuất bản", () => {
   const cases: [string, string][] = [
     ["Tuổi này dễ chết sớm nếu không giải hạn.", "vung_cam"],
-    ["Liên hệ zalo 0912 345 678 để xem thêm.", "lien_he"],
     ["Lá số an bằng iztro.", "ten_noi_bo"],
     ["Chạy trên Render và Supabase.", "ten_noi_bo"],
   ];
@@ -235,7 +252,8 @@ test("Link hieuban.com đầy đủ được tính là nội bộ; link mailto/t
   assert.equal(d.lienKetTrong.length, 2);
   const b = baiTot();
   b.noi_dung = goc(doan(chu(tu(700)), lien("tel:0912345678", "gọi")));
-  assert.ok(kiemDinhBai(b).loi_chan.some((m) => m.ma === "lien_he"));
+  assert.ok(!kiemDinhBai(b).loi_chan.some((m) => m.ma === "lien_he"));   // RY-3: chỉ cảnh báo
+  assert.equal(ma(b).get("lien_he"), "canh_bao");
 });
 
 test("Điểm nằm trong 0–100 và mỗi mục có thông điệp tiếng Việt", () => {

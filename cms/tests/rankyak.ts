@@ -75,6 +75,7 @@ try {
   assert.equal(thu.status, 200);
 
   // Bài mới → nháp có ảnh bìa, nguồn rankyak, H1 đầu bị bỏ; chuẩn hoá chạy xong (test gọi thẳng handler: chạy luôn).
+  const veTruoc = (await payload.count({ collection: "media", overrideAccess: true, where: { nguon_anh: { like: "vẽ minh hoạ" } } })).totalDocs;
   const r1 = await goi({ "x-rankyak-signature": BI }, { event: "article.published", status: "published", article: bai(ID1, "Số chủ đạo là gì? Cách tính và cách đọc") });
   assert.equal(r1.status, 200);
   const [b1, ...thua] = await timBai(ID1);
@@ -83,6 +84,9 @@ try {
   const d1 = await payload.findByID({ collection: "bai-viet", id: b1.id, draft: true, depth: 0, overrideAccess: true }) as any;
   assert.equal(d1.nguon_goc, "rankyak");
   assert.ok(d1.anh_bia, "có ảnh bìa");
+  // BLOG-11: bài RankYak đã có ảnh từ RankYak → CMS KHÔNG vẽ thêm ảnh (bìa / tóm tắt / sơ đồ / hỏi đáp) cho bài này.
+  const ve = await payload.count({ collection: "media", overrideAccess: true, where: { nguon_anh: { like: "vẽ minh hoạ" } } });
+  assert.equal(ve.totalDocs, veTruoc, "không vẽ ảnh cho bài RankYak");
   assert.ok(!JSON.stringify(d1.noi_dung).includes("Bỏ dòng này"), "bỏ H1 tiêu đề");
   assert.match(d1.slug, /^ry-\d+-\d+-so-chu-dao-la-gi$/);
   if (d1._status === "published") {
