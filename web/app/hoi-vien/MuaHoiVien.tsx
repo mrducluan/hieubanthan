@@ -14,12 +14,15 @@ import { ghi } from "@/lib/do-luong";
 import { metaDongY } from "@/lib/meta-pixel";
 import { supabase } from "@/lib/supabase/trinh-duyet";
 import { QUAY_VE } from "@/lib/sao-client";
+import { HopChuyenKhoan } from "@/components/sao/HopChuyenKhoan";
+import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 import { docHoiVien, giaMoiThang, ngayVn, TEN_HANG, thuocTinhHoiVien, vnd, type HangHoiVien, type HoiVien } from "@/lib/thanh-toan/hoi-vien";
 
 export interface HangBan { hang: HangHoiVien; bat: boolean; gia: number; cauHoi: number; hanGio: number | null }
 
 export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | "gia"; hang: HangBan[]; hanChung: number }) {
   const [token, setToken] = useState<string | null | undefined>(undefined);
+  const [ck, setCk] = useState<ThongTinChuyenKhoan | null>(null);
   const [hv, setHv] = useState<HoiVien | null | undefined>(undefined);
   const [dang, setDang] = useState<HangHoiVien | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -47,8 +50,10 @@ export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | 
         method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ loai: "hoi_vien", hang: h, meta: metaDongY(), google: layMaGoogle() }),
       });
-      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
+      const j = (await r.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string; chuyen_khoan?: ThongTinChuyenKhoan | null };
       if (!r.ok || !j.checkoutUrl) throw new Error(j.error ?? "Chưa tạo được đơn.");
+      // NAP-QR: chuyển khoản ngay trên trang (không sang Pay2S); không dựng được mã thì dùng trang Pay2S như cũ.
+      if (j.chuyen_khoan) { setCk(j.chuyen_khoan); setDang(null); return; }
       window.location.href = j.checkoutUrl;
     } catch (e) {
       setLoi(e instanceof Error ? e.message : "Chưa tạo được đơn.");
@@ -127,6 +132,8 @@ export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | 
       <p className="text-xs text-fg-faint">Quét QR bằng app ngân hàng hoặc ví bất kỳ có VietQR. Kích hoạt trong vài giây sau khi tiền về, rồi bạn về thẻ hội viên ở Tài khoản.</p>
       {cong === "gia" && <p className="text-xs text-fg-faint">Đang chạy cổng THỬ: không thu tiền thật.</p>}
       {loi && <p role="alert" className="text-sm text-red-300">{loi}</p>}
+      <HopChuyenKhoan ck={ck} nguon="hoi_vien" tieuDe="Chuyển khoản để kích hoạt hội viên" dong={() => setCk(null)}
+        xong={() => { try { sessionStorage.removeItem(QUAY_VE); } catch { /* bỏ qua */ } window.location.href = "/tai-khoan#hoi-vien"; }} />
     </div>
   );
 }

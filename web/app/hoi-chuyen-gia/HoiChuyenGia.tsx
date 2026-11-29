@@ -7,6 +7,8 @@ import { SapCo } from "@/components/khung/SapCo";
 import Link from "@/components/khung/Lien";
 import { useRouter } from "next/navigation";
 import { HeartHandshake, Loader2, QrCode, Sparkles } from "lucide-react";
+import { HopChuyenKhoan } from "@/components/sao/HopChuyenKhoan";
+import type { ThongTinChuyenKhoan } from "@/lib/thanh-toan/vietqr";
 import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/input";
 import { ghi } from "@/lib/do-luong";
@@ -44,6 +46,7 @@ export function HoiChuyenGia({ banDau, nguoi }: { banDau: ThongTinCg; nguoi?: Re
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [hoTro, setHoTro] = useState<string | null>(null);
+  const [ck, setCk] = useState<ThongTinChuyenKhoan | null>(null);
 
   useEffect(() => {
     try {
@@ -99,7 +102,8 @@ export function HoiChuyenGia({ banDau, nguoi }: { banDau: ThongTinCg; nguoi?: Re
         method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ mang, cau_hoi: cau.trim(), dong_y: dongY, ...(chupHoSo ? { ho_so: chupHoSo } : {}), dung_hoi_vien: dungHoiVien }),
       });
-      const j = (await r.json().catch(() => ({}))) as { error?: string; loai?: string; can?: string; checkoutUrl?: string; mien_phi?: boolean };
+      const j = (await r.json().catch(() => ({}))) as { error?: string; loai?: string; can?: string; checkoutUrl?: string; mien_phi?: boolean;
+        chuyen_khoan?: ThongTinChuyenKhoan | null };
       if (!r.ok) {
         if (j.loai === "an_toan") { setHoTro(j.error ?? ""); return; }
         if (j.can === "dang_nhap") { router.push("/dang-nhap?tiep=%2Fhoi-chuyen-gia"); return; }
@@ -108,6 +112,8 @@ export function HoiChuyenGia({ banDau, nguoi }: { banDau: ThongTinCg; nguoi?: Re
       }
       try { sessionStorage.removeItem(KHOA_NHAP); } catch { /* bỏ qua */ }
       if (j.mien_phi) { router.push("/tai-khoan/cau-hoi?moi=1"); return; }
+      // NAP-QR: chuyển khoản ngay trên trang (không sang Pay2S); không dựng được mã thì dùng trang Pay2S như cũ.
+      if (j.chuyen_khoan) { setCk(j.chuyen_khoan); return; }
       if (j.checkoutUrl) { window.location.href = j.checkoutUrl; return; }
       setLoi("Chưa tạo được đơn thanh toán.");
     } catch {
@@ -229,6 +235,8 @@ export function HoiChuyenGia({ banDau, nguoi }: { banDau: ThongTinCg; nguoi?: Re
         </div>
       </div>
     </section>
+    <HopChuyenKhoan ck={ck} nguon="chuyen_gia" tieuDe="Chuyển khoản để gửi câu hỏi" dong={() => setCk(null)}
+      xong={() => { const m = ck?.ma_don; setCk(null); router.push(`/tai-khoan/cau-hoi?don=${m ?? ""}`); }} />
     </>
   );
 }

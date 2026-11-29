@@ -5,6 +5,7 @@
 //   3. Tạo câu hỏi + đơn don_nap loai 'chuyen_gia' (giá + giảm lần đầu do SQL tính, KHÔNG tin trình duyệt) → link thanh toán
 //      Pay2S (quay về /tai-khoan/cau-hoi) hoặc cổng giả. Hồ sơ chỉ gửi khi dong_y = true (SQL lọc lại khoá).
 import { NextResponse } from "next/server";
+import { thongTinChuyenKhoan } from "@/lib/thanh-toan/chuyen-khoan";
 import { z } from "zod";
 import { congDangBat, khachDichVu, khachNguoiMua } from "@/lib/thanh-toan/cong";
 import { cauHinhPay2s, maPay2s, taoLink } from "@/lib/thanh-toan/pay2s";
@@ -71,8 +72,11 @@ export async function POST(req: Request) {
   if (mienPhi || !d.ma_don) return NextResponse.json({ id: d.id, trang_thai: d.trang_thai, han_tra_loi: d.han_tra_loi, mien_phi: true });
 
   const ve = `${siteUrl()}/tai-khoan/cau-hoi?don=${d.ma_don}`;
+  // NAP-QR: mã VietQR để trang hỏi chuyên gia hiện hộp chuyển khoản ngay tại chỗ (trình duyệt cũ vẫn dùng checkoutUrl).
+  const chuyen_khoan = thongTinChuyenKhoan({ ma_don: d.ma_don, so_tien: d.so_tien!, sao: 0, loai: "chuyen_gia",
+    het_han: d.het_han ?? new Date(Date.now() + 15 * 60_000).toISOString(), ten_goi: "Hỏi chuyên gia · 1 câu hỏi" }, cong!);
   if (cong === "gia") {
-    return NextResponse.json({ id: d.id, ma_don: d.ma_don, so_tien: d.so_tien, lan_dau: d.lan_dau, cong,
+    return NextResponse.json({ id: d.id, ma_don: d.ma_don, so_tien: d.so_tien, lan_dau: d.lan_dau, cong, chuyen_khoan,
       checkoutUrl: `/nap-sao/gia?ma=${d.ma_don}&ve=${encodeURIComponent("/tai-khoan/cau-hoi")}` });
   }
   const c = cauHinhPay2s()!;
@@ -83,7 +87,7 @@ export async function POST(req: Request) {
       redirectUrl: ve, ipnUrl: `${siteUrl()}/api/thanh-toan/webhook/pay2s`,
     });
     await khachDichVu()?.rpc("gan_link_don", { p_ma_don: d.ma_don, p_link_id: ma });
-    return NextResponse.json({ id: d.id, ma_don: d.ma_don, so_tien: d.so_tien, lan_dau: d.lan_dau, cong, checkoutUrl: link.payUrl });
+    return NextResponse.json({ id: d.id, ma_don: d.ma_don, so_tien: d.so_tien, lan_dau: d.lan_dau, cong, checkoutUrl: link.payUrl, chuyen_khoan });
   } catch {
     await nm.sb.rpc("huy_cau_hoi", { p_id: d.id });
     return NextResponse.json({ error: "Cổng thanh toán đang bận, thử lại sau ít phút." }, { status: 502 });

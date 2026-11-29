@@ -75,11 +75,17 @@ test("mua hội viên (cổng giả) → báo cáo mở trọn không trừ Sao 
   await dangNhap(page, EMAIL);
   await expect(page).toHaveURL(/\/hoi-vien/);
 
-  // 2. Mua qua cổng giả → trang kết quả báo kích hoạt (không phải "nhận 0 Sao") → về thẻ hội viên.
+  // 2. NAP-QR: mua → hộp chuyển khoản NGAY trên /hoi-vien (không sang trang Pay2S / trang kết quả), mã VietQR đúng số tiền,
+  //    chữ nói về hội viên (không "nhận 0 Sao") → cổng giả báo đã trả → về thẻ hội viên ở Tài khoản.
   await page.getByTestId("nut-mua-hoi-vien").click();
-  await page.getByRole("button", { name: "Giả lập đã trả" }).click();
-  await expect(page.getByTestId("ket-qua-nap")).toHaveAttribute("data-trang-thai", "da_tra", { timeout: 30_000 });
-  await expect(page.getByTestId("hoi-vien-kich-hoat")).toBeVisible();
+  const hop = page.getByTestId("hop-chuyen-khoan");
+  await expect(hop).toHaveAttribute("data-loai", "hoi_vien");
+  await expect(page).toHaveURL(/\/hoi-vien/);
+  await expect(hop.getByTestId("ck-so-tien")).toHaveText("399.000 ₫");
+  await expect(hop).not.toContainText("0 Sao");
+  await hop.getByTestId("ck-gia-lap").click();
+  await expect(hop.getByTestId("ck-da-tra")).toContainText("Hội viên đã kích hoạt", { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/tai-khoan/, { timeout: 15_000 });
   const id = await uid(EMAIL);
   const hv = (await (await fetch(`${SB}/rest/v1/hoi_vien?user_id=eq.${id}&select=tu_ngay,den_ngay,trang_thai,cau_hoi_da_dung`, { headers: H })).json()) as
     { tu_ngay: string; den_ngay: string; trang_thai: string; cau_hoi_da_dung: number }[];
@@ -146,8 +152,8 @@ test("mua hội viên (cổng giả) → báo cáo mở trọn không trừ Sao 
   expect(giaNang).toBeGreaterThan(1000);
   expect(giaNang).toBeLessThan(1990000);   // đã trừ phần còn lại của gói thường
   await page.getByTestId("nut-nang-hang").click();
-  await page.getByRole("button", { name: "Giả lập đã trả" }).click();
-  await expect(page.getByTestId("ket-qua-nap")).toHaveAttribute("data-trang-thai", "da_tra", { timeout: 30_000 });
+  await page.getByTestId("hop-chuyen-khoan").getByTestId("ck-gia-lap").click();
+  await expect(page.getByTestId("ck-da-tra")).toBeVisible({ timeout: 30_000 });
   const hv2 = (await (await fetch(`${SB}/rest/v1/hoi_vien?user_id=eq.${id}&select=hang,trang_thai,cau_hoi_nam,han_gio,den_ngay,tu_ngay&order=id`, { headers: H })).json()) as
     { hang: string; trang_thai: string; cau_hoi_nam: number; han_gio: number | null; den_ngay: string; tu_ngay: string }[];
   expect(hv2.map((x) => `${x.hang}:${x.trang_thai}`)).toEqual(["thuong:nang_hang", "chuyen_gia:hieu_luc"]);
