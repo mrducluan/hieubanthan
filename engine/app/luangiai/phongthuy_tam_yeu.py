@@ -13,6 +13,7 @@ from app.calc import huyen_khong as hk
 from app.calc import phongthuy as pt
 from app.calc import phongthuy_lop as _lop
 from app.kb import nap
+from app.kb import sach_ghi
 from app.kb import ten as _ten
 from app.luangiai import sach_ghi_mon
 
@@ -135,6 +136,7 @@ def so_do(cua: str, chu: str | None = None, bep: str | None = None, tuoi: int | 
         ra["nhieu_lop"] = nhieu_lop(cua, chu, so_lop, lop_chu, cua_lech)
     if ngon_ngu.la_viet():
         ra.update(_them_tam_yeu(cua, chu, bep, goi_y))
+        ra["cau_goc"] = cau_goc()
     if an_c > 0 and tuoi is None:
         # Người chưa đủ 18 (tuổi đã biết) không được mời mở; chỉ người chưa cho biết tuổi mới thấy lời mời xác nhận.
         ra["nhom_c_an"] = {"so": an_c, "loi": cc["nhom_c_an"].format(n=an_c)}
@@ -385,6 +387,16 @@ UU_TIEN_NGUYEN_TAC = ("cua_gon_mot_phia", "nha_ba_tot", "sao_tot_dung_cho", "du_
                       "hai_nhom_dong_tay", "menh_nguoi_o", "cua_sau_phia_xau", "du_nien_hop_nhom", "truoc_nha",
                       "bep_theo_dieu_can", "bon_cho_phu", "bon_du_nien_tot", "bep_nuoi_nguoi", "tam_yeu")
 TOI_DA_MINH_KINH = 8
+
+
+def cau_goc() -> dict | None:
+    """Câu mở đầu của sách — định nghĩa "ba điều cốt yếu" là Cửa – Chủ – Bếp (nhóm A). Chỉ bản Việt.
+    Mục KB theo đúng khuôn SX-C (test chạy `sach_ghi.kiem_muc`); lời dựng bằng MỘT khuôn `sach_ghi.loi`.
+    `ban_khac` có khi câu đã được soát theo bản khắc gỗ (test khoá với `doi_chieu_ban_khac` của kho nguồn)."""
+    m = next((x for x in nap.doc(TEP).get("nguyen_van_doi_chieu", []) if x["ma"] == "tam_yeu_mon_chu_tao"), None)
+    if not m or m.get("nhom") != "A" or not m.get("y"):
+        return None
+    return {"loi": sach_ghi.loi(m), "vi_sao": m.get("vi_sao"), "ban_khac": m.get("ban_khac")}
 
 
 def nhom_sach(cua: str, chu: str | None = None, bep: str | None = None, *, ve_sinh: str | None = None,

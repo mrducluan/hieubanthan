@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { cookies, headers } from "next/headers";
@@ -12,6 +12,7 @@ import { GhiVaoTrang } from "@/components/khung/GhiVaoTrang";
 import { ChanTrang, ChanTrangEn, KhungChanTrang } from "@/components/khung/ChanTrang";
 import { menuEn } from "@/lib/khung-en";
 import { MENU_DAU_TRANG } from "@/lib/menu-dau-trang";
+import { namThoiGianToi } from "@/lib/nam";
 import { banVietTrangEn } from "@/lib/kien-thuc";
 import { COT_CHAN_TRANG } from "@/lib/menu-chan-trang";
 import { ThanhTren, TabDuoi } from "@/components/khung/DieuHuong";
@@ -103,6 +104,18 @@ async function XemNhap() {
   return (await dangXemNhap()) ? <DaiXemNhap /> : null;
 }
 
+/** Menu bản Anh có năm (NAM-1) — một lượt đọc năm cho cả thanh trên và tab dưới trong cùng yêu cầu. */
+const menuEnCoNam = cache(async () => {
+  const n = await namThoiGianToi(1_500);
+  return menuEn(MENU_DAU_TRANG, n.mac_dinh ?? n.cac_nam[0] ?? null);
+});
+async function ThanhTrenEn({ banViet }: { banViet: { cho: string; ve: string } }) {
+  return <ThanhTren muc={await menuEnCoNam()} banViet={banViet} />;
+}
+async function TabDuoiEn() {
+  return <TabDuoi muc={await menuEnCoNam()} />;
+}
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // CSP-2: nonce của lượt tải (proxy.ts) — đọc header cũng khiến mọi trang render động, bắt buộc để nonce khớp từng lượt.
   const hd = await headers();
@@ -112,7 +125,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // localization ở GĐ 10), Sao / ví / hộp nạp (mục 6.1: chưa có cổng thanh toán quốc tế), mời cài app (manifest bản Việt).
   const maNn = hd.get("x-ngon-ngu") ?? "vi";
   if (LA_MA_EN.test(maNn)) {
-    const menu = menuEn(MENU_DAU_TRANG);
+    // NAM-1: "{nam}" trong menu → năm đang mời xem (như MenuCms bản Việt), bọc Suspense: engine chậm thì khung chờ dùng
+    // bản bỏ "{nam}" — không giữ byte đầu của trang, không bao giờ lộ "Year {nam}".
+    const menuCho = menuEn(MENU_DAU_TRANG, null);
     // Trang Việt tương đương cho nút "Tiếng Việt" (trang con cụm kiến thức: slug Anh → slug Việt, không qua 308).
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
     const banVietEn = await banVietTrangEn(hienThi);
@@ -126,11 +141,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-bg">Skip to content</a>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
             <ChuChung chu={{}}>
-              <ThanhTren muc={menu} banViet={{ cho: hienThi, ve: banVietEn }} />
+              <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
+                <ThanhTrenEn banViet={{ cho: hienThi, ve: banVietEn }} />
+              </Suspense>
               <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
               <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
               <ChanTrangEn banViet={banVietEn} />
-              <TabDuoi muc={menu} />
+              <Suspense fallback={<TabDuoi muc={menuCho} />}><TabDuoiEn /></Suspense>
               <HoiDongYCookie />
             </ChuChung>
           </NgonNguProvider>

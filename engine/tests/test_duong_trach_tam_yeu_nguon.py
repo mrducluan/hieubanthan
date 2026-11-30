@@ -57,14 +57,30 @@ def test_tam_yeu_nguyen_van_doi_chieu_khop_kho_nguon():
         assert not RE_DAU_CAU.search(m["han"]), m["ma"]
 
 
-def test_tam_yeu_nguyen_van_doi_chieu_khop_kho_nguon():
-    muc = TAM_YEU["nguyen_van_doi_chieu"]
-    assert len(muc) == 10
-    for m in muc:
-        so = m["nguon_thien"]
-        assert so in FLAT_BY_SO, m["ma"]
-        assert m["han"] in FLAT_BY_SO[so], (m["ma"], m["han"])
-        assert not RE_DAU_CAU.search(m["han"]), m["ma"]
+def _bang_dinh_chinh():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("nap_tam_yeu", GOC / "scripts" / "nap_nguon_duong_trach_tam_yeu.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_dinh_chinh_ban_khac_1787_da_ap_vao_kho_nguon():
+    """Mọi dòng của bảng đính chính (script nạp là nguồn) phải có mặt trong kho nguồn: chữ sai không còn, chữ đúng có
+    đúng ở đoạn đã ghi — chạy lại script nạp cũng không làm mất các chữ đã sửa."""
+    mod = _bang_dinh_chinh()
+    assert mod.DINH_CHINH_BAN_KHAC_1787
+    for sai, dung, so, _ in mod.DINH_CHINH_BAN_KHAC_1787:
+        assert sai not in TOAN_VAN, f"còn chữ OCR sai {sai!r}"
+        assert dung in FLAT_BY_SO[so], f"đoạn {so} thiếu chữ đã sửa {dung!r}"
+    dc = NGUON["doi_chieu_ban_khac"]
+    assert dc["doan_da_soat"] == mod.DOAN_DA_SOAT_1787
+    assert "1787" in dc["ban"] and NGUON["can_doi_chieu"] is True
+
+
+def test_cau_trich_kb_dung_chu_da_sua():
+    m = next(x for x in TAM_YEU["nguyen_van_doi_chieu"] if x["ma"] == "tam_yeu_mon_chu_tao")
+    assert m["han"].startswith("三要者何門") and "主乃居之所" in m["han"]
 
 
 def test_fixture_khong_mang_cau_truc_ban_in_hien_dai():
@@ -188,3 +204,22 @@ def test_la_ban_24_son():
         assert hk.son_tu_do(x["do_tam"])["son"] == x["son"]
         assert pt.do_huong(x["do_tam"])["son_huong"] == x["son"]
     _sach(d)
+
+
+def test_cau_goc_tam_yeu_ra_nguoi_doc_chi_ban_viet():
+    """Câu mở đầu của sách (đã soát theo bản khắc) hiện trong công cụ Cửa – Chủ – Bếp: mục KB qua bộ kiểm SX-C chung,
+    lời theo khuôn "Sách xưa ghi «…» (âm) — …", nghĩa đời thường (không thuật ngữ), không lộ mã ảnh; bản Anh không có."""
+    from app.kb import sach_ghi
+    muc = next(x for x in TAM_YEU["nguyen_van_doi_chieu"] if x["ma"] == "tam_yeu_mon_chu_tao")
+    assert sach_ghi.kiem_muc(muc) == []
+    assert muc["nhom"] == "A" and muc["nguon"] == "duong_trach_tam_yeu"
+    r = client.get("/v1/phongthuy/tam-yeu/so-do", params={"cua": "Ly", "chu": "Khảm"}).json()
+    cg = r["cau_goc"]
+    assert cg["loi"] == sach_ghi.loi(muc) and cg["loi"].startswith("Sách xưa ghi «三要者何門主竈是也")
+    for thuat_ngu in ("du niên", "dương trạch", "tương sinh", "Đông/Tây"):
+        assert thuat_ngu not in muc["y"] + cg["vi_sao"]
+    assert "1787" in cg["ban_khac"] and "ZJSLib" not in json.dumps(r, ensure_ascii=False)
+    # Có ghi "đã soát theo bản khắc" thì đoạn gốc phải nằm trong danh sách đoạn đã soát của kho nguồn.
+    assert muc["nguon_thien"] in NGUON["doi_chieu_ban_khac"]["doan_da_soat"]
+    en = client.get("/v1/phongthuy/tam-yeu/so-do", params={"cua": "Ly", "chu": "Khảm"}, headers={"x-ngon-ngu": "en"}).json()
+    assert "cau_goc" not in en
