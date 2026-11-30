@@ -92,12 +92,18 @@ def _duyet_chu_hien_thi(obj: Any, duong: str = "$") -> list[tuple[str, str]]:
     return ra
 
 
+_KHOA_HIEN_THI_DON = frozenset({"ten", "tieu_de", "tom_tat", "ket_luan", "noi_dung", "dau_hieu", "ung_ky"})
+
+
 def kiem_lo_ma_noi_bo(bao_cao: dict, bo_qua: set[str] | None = None) -> list[str]:
-    """Cửa 1 (fail-closed): Bắt mã nội bộ `snake_case` lọt vào bất kỳ trường chữ nào (kể cả field mới tương lai)."""
+    """Cửa 1 (fail-closed): Bắt mã nội bộ `snake_case` lọt vào câu chữ hiển thị (và cả giá trị đơn ở `ten`/`tieu_de`/`dau_hieu`...)."""
     cho_phep = _BASELINE_SLUG_CU | (bo_qua or set())
     loi: list[str] = []
     for duong, txt in _duyet_chu_hien_thi(bao_cao):
-        if " " not in txt or "http://" in txt or "https://" in txt or txt.startswith("/"):
+        if "http://" in txt or "https://" in txt or txt.startswith("/"):
+            continue
+        khoa_cuoi = duong.rsplit(".", 1)[-1].split("[", 1)[0]
+        if " " not in txt and khoa_cuoi not in _KHOA_HIEN_THI_DON:
             continue
         for m in _RE_SLUG_NOI_BO.findall(txt):
             if m in cho_phep:

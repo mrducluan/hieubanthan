@@ -27,10 +27,16 @@ def test_red_fail_closed_bat_lo_ma_noi_bo_ke_ca_field_moi():
             "can_cu": ["Theo Tử Vi Đẩu Số Tân Biên (tr. 227) — Lá số ứng cách sat_pha_tham."],
         }],
         "truong_moi_tuong_lai": {"mo_ta_moi": "Cách cục tu_phu_vu_tuong chưa đổi tên."},
+        "doc_que": {"goc_nhin": {"luc_hao": {"thuc_chien_luu_y": {"nguyen_tac": {
+            "ten": "hoi_dau_khac",
+            "dau_hieu": "Trùng dấu hiệu phuc_than_phi_than trên quẻ.",
+        }}}}},
     }
     loi = kp.kiem_lo_ma_noi_bo(bc_loi)
     assert any("sat_pha_tham" in x for x in loi), loi
     assert any("tu_phu_vu_tuong" in x for x in loi), loi
+    assert any("hoi_dau_khac" in x for x in loi), loi
+    assert any("phuc_than_phi_than" in x for x in loi), loi
 
 
 def test_red_bat_giong_phan_hung_moi_ke_ca_kinhdich_va_bd1b_nam_thuan():
