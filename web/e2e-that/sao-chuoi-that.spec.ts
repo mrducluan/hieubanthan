@@ -70,6 +70,12 @@ test("báo cáo: khách đọc chương 1 → mở khoá → đăng nhập OTP �
   for (const c of khoa) { expect(c.doan).toBeUndefined(); expect(c.van_ai).toBeUndefined(); expect(c.moi_xem?.cau_hoi).toBeTruthy(); }
   expect(bc.chuong[0]!.doan!.length).toBeGreaterThan(0);
   await expect(page.getByTestId("lg-chuong-khoa")).toHaveCount(khoa.length);
+  // CD-C2 — thẻ "Các cách đọc khác" tải riêng: khách gọi THẲNG route thẻ cũng không nhận được chương khoá (SAO-2).
+  const thanLaSo = (await xemTruoc).request().postDataJSON() as { la_so: unknown };
+  const maKhoa = new Set((bc.chuong as { ma: string; khoa?: boolean }[]).filter((c) => c.khoa).map((c) => c.ma));
+  const theKhach = (await (await page.request.post("/api/tuvi/luan-giai/cach-doc", { data: thanLaSo })).json()) as { chuong: { ma: string }[] };
+  expect(theKhach.chuong.length).toBeGreaterThan(0);                      // chương miễn phí vẫn có thẻ
+  for (const c of theKhach.chuong) expect(maKhoa.has(c.ma)).toBe(false);
 
   // 2. Chưa đăng nhập → bấm "Mở toàn bộ" đi thẳng tới /dang-nhap (không qua hộp thoại), mở ở đầu trang.
   await page.getByTestId("lg-mo-khoa").click();
@@ -96,6 +102,10 @@ test("báo cáo: khách đọc chương 1 → mở khoá → đăng nhập OTP �
   await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });   // CRO-2: Tử vi tự mở chương 1 (không còn nút)
   await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 90_000 });
   await expect(page.getByTestId("lg-phan-khoa")).toHaveCount(0);
+  expect((await so(EMAIL)).dem("dung")).toBe(1);
+  // CD-C2 — đã mở báo cáo: route thẻ trả cả chương trước đó khoá, và đọc thẻ không trừ thêm Sao.
+  const theDaMo = (await (await page.request.post("/api/tuvi/luan-giai/cach-doc", { data: thanLaSo })).json()) as { chuong: { ma: string }[] };
+  expect(theDaMo.chuong.some((c) => maKhoa.has(c.ma))).toBe(true);
   expect((await so(EMAIL)).dem("dung")).toBe(1);
 
   // 5. Bát tự: ví 0, đã nhận quà → nạp nhanh (cổng giả) → /nap-sao/ket-qua → tự về /bat-tu → tự mở, trừ 10.

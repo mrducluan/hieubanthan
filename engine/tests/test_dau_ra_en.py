@@ -61,6 +61,7 @@ KHUNG_BO_QUA = {
     # GĐ 6: lớp CHỈ có bản Việt (Ngô Tất Tố: Trình Di, Chu Hy, Tiểu tượng; loại tượng Thuyết Quái) + `so_trong_goi` (số rút từ
     # CHỮ của lời đáp, khác theo ngôn ngữ) — mọi khoá khác (mã, mức, số hộp, quẻ) giống bản Việt.
     "kinhdich.hoi",
+    "tuvi.cach_doc", "battu.cach_doc",   # CD-C2: thẻ "Các cách đọc khác" CHỈ bản Việt (KB phái hiện đại chưa có bản Anh) → bản Anh trả danh sách rỗng
     "tarot.doc_bai",     # QTE-3: bản phủ tắt `truong_phai` / `viec_lv` (null) → ít hộp hơn; khôi phục ở GĐ 7
 }
 # Khung lệch CHƯA giải thích — phải sửa ở giai đoạn ghi kèm (ngôn ngữ không được đổi dữ kiện).

@@ -182,6 +182,22 @@ export function BaoCaoDoiSongView({ bc, ten, goc = false, hanhDong, phanKhoa, ch
           </p>
         )}
 
+        {!en && (() => {
+          // Dòng đầu bài: chỉ ghép NHÃN chiều của các cách đọc (engine đếm `cung_chieu`), không suy ý mới; chỉ chương đang đọc được.
+          const SO_CHU: Record<number, string> = { 2: "hai", 3: "ba", 4: "bốn" };
+          let tot: { ten: string; n: number } | null = null;
+          for (const ch of doc) {
+            const n = ch.cach_doc?.cung_chieu ?? 0;
+            if (n >= 2 && (!tot || n > tot.n)) tot = { ten: ch.tieu_de, n };
+          }
+          if (!tot) return null;
+          return (
+            <p role="note" className="mt-4 rounded-xl border border-line/70 bg-surface/30 px-4 py-2.5 text-sm text-fg-muted" data-testid="tom-tat-cach-doc">
+              {chu("cd2.cung_chieu_bai", { chuong: tot.ten, so: SO_CHU[tot.n] ?? String(tot.n) })}
+            </p>
+          );
+        })()}
+
         {cotLoi.length > 0 && (
           <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
             <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
@@ -350,7 +366,7 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
           </div>
         )}
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
-        {c.cach_doc && c.cach_doc.the.length > 0
+        {c.cach_doc && ((c.cach_doc.the?.length ?? 0) > 0 || (c.cach_doc.tai && (c.cach_doc.so_the ?? 0) > 0))
           ? <CachDoc cd={c.cach_doc} gnk={c.goc_nhin_khac} chuong={c.ma} moDun={moDun} thuatNgu={c.thuat_ngu} />
           : c.goc_nhin_khac && c.goc_nhin_khac.y.length > 0 && <GocNhinKhac g={c.goc_nhin_khac} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
         {thamChieuDs.length > 0 && (

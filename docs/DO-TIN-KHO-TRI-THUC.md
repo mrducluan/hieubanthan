@@ -18,7 +18,7 @@
 | Mảng | Có nguyên văn đối chiếu | Tóm ý cổ thư, chưa khớp từng câu | Tiên đề logic sách hiện đại (ghi trang) | Tập quán / truyền khẩu phổ thông | Ban biên tập soạn | Nháp AI chờ chủ dự án duyệt | Tệp kỹ thuật |
 |---|---|---|---|---|---|---|---|
 | Bát tự | 3 | 1 | 2 |  | 8 |  |  |
-| Tử vi | 1 | 3 | 3 | 6 | 8 |  |  |
+| Tử vi | 1 | 3 | 4 | 5 | 8 |  |  |
 | Kinh Dịch | 4 | 2 |  | 1 | 2 |  |  |
 | Phong thuỷ | 2 | 2 | 1 | 1 | 5 |  |  |
 | Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
@@ -37,6 +37,8 @@
 | `battu_doi_song_kb.json` | ngoai_cach | `tu_binh_chan_thuyen.json` | `test_trich_la_nguyen_van` | câu hỷ / kỵ khớp nguyên văn; lời đời thường là tóm ý |
 | `battu_kb.json` | co_tho | `uyen_hai_tu_binh.json` | `test_co_tho_nhat_chu_khop_nguyen_van_uyen_hai` |  |
 | `battu_kb.json` | co_van_thap_than | `uyen_hai_tu_binh.json` | `test_co_van_thap_than_khop_nguyen_van_uyen_hai` |  |
+| `battu_kb.json` | co_van_phu_uc | `trich_thien_tuy.json` | `test_co_van_phu_uc_khop_trich_thien_tuy` | Việc C2: 3 câu nguyên văn Trích Thiên Tủy («衰旺», «中和») theo sức thân mạnh / yếu / cân bằng |
+| `battu_kb.json` | cach_cuc_tbct | `tu_binh_chan_thuyen.json` | `test_cach_cuc_tbct_trich_khop_kho_nguon` | Việc C1: 11/11 cách cục có câu nguyên văn đúng thiên Tử Bình Chân Thuyên + nghĩa Việt biên tập |
 | `battu_ngay_gio.json` | (cả tệp) | `tam_menh_thong_hoi_du_bo.json` | `test_han_la_chuoi_con_kho_nguon_dung_muc` | TK-2: 120 bài ca chung «六X日Y時斷» quyển 8–9, mỗi câu đúng mục can ngày × giờ |
 | `battu_sach_ghi.json` | (cả tệp) | `tam_menh_thong_hoi.json` | `test_moi_muc_qua_bo_kiem` | SX-C: câu Tam Mệnh Thông Hội + Uyên Hải Tử Bình (thần sát, thập thần, lục thân, tính nết, thân thể) khớp kho nguồn |
 | `chi_tay_kb.json` | (cả tệp) | `than_tuong_toan_bien.json` | `test_moi_cau_la_nguyen_van` | Chỉ tay: 67 bài thơ vân tay quyển 10 + câu đồ hình tám cung («根基所屬», Luận thủ) khớp kho nguồn; CT-2: câu theo số đo bàn tay (`sach_do_tay`: «論手», «相指掌») + vai và lựa chọn từng cung (`cung_tay`: «根基所屬») qua bộ kiểm SX-C (tests/test_chi_tay_do.py); ngưỡng đo `do_tay` là giả định nhân trắc, can_doi_chieu; lời Việt nói giảm theo SX-C; 5 hình sách đoán về người vợ không đưa vào |
@@ -68,7 +70,7 @@
 | `thanso_chaldean.json` | kep | `thanso_cheiro_book_of_numbers_1926.json` | `test_moi_so_kep_co_cau_sach` | TK-2: 43/43 số kép có câu Cheiro (OCR, can_doi_chieu); bảng chữ 23/26 khớp; lời Việt là tóm ý trung tính |
 | `tuvi_co_thu.json` | cau | `tu_vi_dau_so_toan_thu.json` | `test_nguyen_van_khop_kho_nguon_toan_thu_tung_chu` | 84 câu Cốt Tuỷ Phú khớp từng chữ (giản ↔ phồn); phiên âm, nghĩa là nháp; chưa so bản khắc 1600 |
 | `tuvi_kb.json` | phu_tinh_cung | `tu_vi_dau_so_toan_thu.json` | `test_phu_tinh_cung_khop_nguyen_van_toan_thu` |  |
-| `tuvi_sach_ghi.json` | (cả tệp) | `tu_vi_dau_so_toan_thu.json` | `test_moi_muc_qua_bo_kiem` | SX-C: 434 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
+| `tuvi_sach_ghi.json` | (cả tệp) | `tu_vi_dau_so_toan_thu.json` | `test_moi_muc_qua_bo_kiem` | SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 
 ## Toàn bộ sổ
 
@@ -83,6 +85,8 @@
 | Bát tự | `battu_kb.json` |  | Tóm ý cổ thư, chưa khớp từng câu |  |
 | Bát tự | `battu_kb.json` | co_tho | Có nguyên văn đối chiếu |  |
 | Bát tự | `battu_kb.json` | co_van_thap_than | Có nguyên văn đối chiếu |  |
+| Bát tự | `battu_kb.json` | co_van_phu_uc | Có nguyên văn đối chiếu | Việc C2: 3 câu nguyên văn Trích Thiên Tủy («衰旺», «中和») theo sức thân mạnh / yếu / cân bằng |
+| Bát tự | `battu_kb.json` | cach_cuc_tbct | Có nguyên văn đối chiếu | Việc C1: 11/11 cách cục có câu nguyên văn đúng thiên Tử Bình Chân Thuyên + nghĩa Việt biên tập |
 | Bát tự | `battu_kb.json` | nap_am | Tập quán / truyền khẩu phổ thông |  |
 | Bát tự | `battu_kb.json` | mau | Ban biên tập soạn |  |
 | Bát tự | `battu_kb.json` | giai_thich | Ban biên tập soạn |  |
@@ -115,12 +119,12 @@
 | Tử vi | `tuvi_kb.json` | doc_tung_buoc | Ban biên tập soạn |  |
 | Tử vi | `tuvi_luan_hoi_kb.json` |  | Ban biên tập soạn | lớp Luận theo câu hỏi (LH-1); tập quán dân gian ghi theo phong tục, không phải cổ thư |
 | Tử vi | `tuvi_phi_hoa_kb.json` |  | Tập quán / truyền khẩu phổ thông | phi tinh tứ hoá — trường phái hiện đại |
-| Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); không nguyên văn, giữ trang để đối chiếu |
-| Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: 434 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
+| Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 + Việc D toàn bộ 576 tượng (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát đủ 576/576 tượng (12 cung) đối chiếu bản in gốc Đài Loan (sửa 13 mục vòng mẫu 60 + 88 mục vòng soát toàn bộ = 101/576 mục lệch ý/hướng); không nguyên văn, giữ trang |
+| Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 | Tử vi | `tuvi_sao_luu_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tập quán / truyền khẩu phổ thông | TẠM TẮT khỏi bài luận (2026-11-30, chủ dự án) — 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/ |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang |
-| Tử vi | `tuvi_trung_chau_cung.json` |  | Tập quán / truyền khẩu phổ thông | Phương án C (2026-11-30): kho tinh hệ Trung Châu theo CUNG (ngoài Mệnh) — đang rỗng, chờ nạp (docs/YEU-CAU-NAP-SACH-CACH-DOC.md); nạp xong có trang từng mục thì chuyển luat_tom_y |
+| Tử vi | `tuvi_trung_chau_cung.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Việc A (2026-11-30): 660 tinh hệ theo 11 cung ngoài Mệnh — tóm ý từ Thâm tạo giảng nghĩa (Vương Đình Chi, bản lưu hành chữ Giản thể, tr. 366–595); chủ dự án đọc và duyệt 2026-11-30 → luat_tom_y |
 | Tử vi | `tuvi_tu_van_thai_tue.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb) |
 | Tử vi | `tuvi_y_bo_sung.json` |  | Tập quán / truyền khẩu phổ thông | rút ý lời giảng hiện đại, viết lại (TV-YBS) |
 | Kinh Dịch | `bo_sung_que.json` |  | Ban biên tập soạn |  |
