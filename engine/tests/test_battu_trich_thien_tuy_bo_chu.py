@@ -200,3 +200,51 @@ def test_dai_van_chua_khoi_khong_noi_van_do_xung():
         bc = btd.lap(s, NGAY_XEM)
         assert not any("lục hợp với" in m["su_kien"] and c["ma"] == "van_han"
                        for c in bc["chuong"] for m in c.get("can_cu_sach", []))
+
+
+# ---- Tứ Trụ hỗ hoán (tr. 204): "đắc lộc" theo đúng ca Tống Tử Văn của sách — mỗi sao ngồi một chi LỘC riêng.
+def _tru(*cap):
+    return [{"can": c, "chi": z} for c, z in cap]
+
+
+def _co_ho_hoan(tru):
+    return any(s.ma == "tu_tru_ho_hoan_quy_khi" for s in bbc.phat_hien_quy_tac(tru))
+
+
+def test_ho_hoan_ca_sach_tong_tu_van_van_khop():
+    # Nhật chủ Canh: Thực = Thủy lộc ở Hợi, Tài = Mộc lộc ở Mão, Quan = Hỏa lộc ở Ngọ
+    assert _co_ho_hoan(_tru(("Giáp", "Ngọ"), ("Ất", "Hợi"), ("Canh", "Thìn"), ("Kỷ", "Mão")))
+
+
+def test_ho_hoan_ban_khi_khong_phai_loc_thi_khong_khop():
+    # Nhật chủ Canh, Quan = Hỏa chỉ có ở Tỵ đã bị thay bằng Mùi (bản khí Thổ): thiếu chi Lộc của Quan
+    assert not _co_ho_hoan(_tru(("Giáp", "Mùi"), ("Ất", "Hợi"), ("Canh", "Thìn"), ("Kỷ", "Mão")))
+    # Nhật chủ Giáp: Tài = Thổ. Thìn, Tuất là bản khí Thổ nhưng KHÔNG phải chi Lộc (Lộc của Mậu Kỷ ở Tỵ, Ngọ)
+    assert not _co_ho_hoan(_tru(("Bính", "Thìn"), ("Mậu", "Tuất"), ("Giáp", "Ngọ"), ("Canh", "Thân")))
+
+
+def test_ho_hoan_mot_chi_khong_ganh_hai_sao():
+    # Nhật chủ Giáp: Thực = Hỏa, Tài = Thổ cùng lộc ở Tỵ / Ngọ — chỉ MỘT chi Ngọ thì không đủ cho cả hai
+    assert not _co_ho_hoan(_tru(("Bính", "Ngọ"), ("Mậu", "Thân"), ("Giáp", "Tý"), ("Canh", "Dần")))
+    assert _co_ho_hoan(_tru(("Bính", "Ngọ"), ("Mậu", "Thân"), ("Giáp", "Tý"), ("Kỷ", "Tỵ")))
+
+
+def test_ho_hoan_hiem_tren_ba_bo_la_khac_nhau():
+    """Cách "quý khí" phải hiếm: đo 4–5 % trên ba bộ 1.000 lá dựng khác nhau, trần 6 % (trước ~10 % — sát trần 10 %, đỏ xanh theo bộ lá)."""
+    import random
+
+    def dem(sinh):
+        n = 0
+        for s in sinh:
+            pt = btd.phan_tich(btd._la_so(s))
+            n += any(x.ma == "tu_tru_ho_hoan_quy_khi"
+                     for x in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach")))
+        return n
+
+    bo_1 = [{"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 29, hours=(i * 7) % 24), "gioi_tinh": "nam"} for i in range(1000)]
+    ket = [dem(bo_1)]
+    for hat in (20261130, 7):
+        r = random.Random(hat)
+        ket.append(dem([{"lich": dt.datetime(r.randint(1955, 2010), r.randint(1, 12), r.randint(1, 28), r.randint(0, 23)),
+                         "gioi_tinh": r.choice(("nam", "nu"))} for _ in range(1000)]))
+    assert all(0 < n <= 60 for n in ket), ket

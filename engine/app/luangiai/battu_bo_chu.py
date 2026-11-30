@@ -8,7 +8,7 @@ Chuẩn hóa theo khuôn chung `can_cu_sach.py`:
 - Lời VI & EN đều đọc qua `nap.doc` + bản phủ `kb/data/en/battu_trich_thien_tuy_bo_chu.json`."""
 from __future__ import annotations
 
-from app.calc.battu import CAN, CAN_NH, KHAC, SINH, TANG_CAN, thap_than
+from app.calc.battu import CAN, CAN_NH, KHAC, LOC, SINH, TANG_CAN, thap_than
 from app.kb import battu_bo_chu_kb as kb
 from app.kb.loi import L
 from app.kb.ten import ten
@@ -69,6 +69,18 @@ def _sinh_ra(h: str) -> str:
 
 def _khac_toi(h: str) -> str:
     return next(a for a, b in KHAC.items() if b == h)
+
+
+def _chi_loc(hanh: str) -> set[str]:
+    """Chi Lộc của một hành = chi Lộc của hai can thuộc hành ấy (bảng `calc.battu.LOC`; Thổ theo Mậu Kỷ: Tỵ, Ngọ)."""
+    return {LOC[c] for c in CAN if _nh(c) == hanh}
+
+
+def _moi_sao_mot_chi_loc(hanh: tuple[str, ...], chis: list[str]) -> bool:
+    """Mỗi hành trong `hanh` có một chi Lộc RIÊNG trong bốn chi (ghép một – một, thử mọi cách xếp)."""
+    from itertools import permutations  # noqa: PLC0415
+
+    return any(all(chis[i] in _chi_loc(h) for h, i in zip(hanh, vt)) for vt in permutations(range(len(chis)), len(hanh)))
 
 
 def _lay_tru(pt: dict) -> list[dict]:
@@ -209,8 +221,10 @@ def phat_hien_quy_tac(
                  ("tich_cuc",))
             break
 
-    # 9. Tứ Trụ hỗ hoán (tr. 204 — ca Tống Tử Văn): Thực + Tài + Quan có gốc bản khí và ≥ 2 can thuộc bộ này
-    if {h_con, h_tai, h_quan} <= set(nh_chi_bk) and sum(1 for h in (nh_can[0], nh_can[1], nh_can[3]) if h in (h_con, h_tai, h_quan)) >= 2:
+    # 9. Tứ Trụ hỗ hoán (tr. 204 — ca Tống Tử Văn: Hợi – Mão – Ngọ là chi LỘC của Thực – Tài – Quan): ba sao MỖI sao ngồi
+    #    một chi Lộc riêng (không tính chi chỉ có bản khí như Thìn Tuất Sửu Mùi, một chi không gánh hai sao) và ≥ 2 can
+    #    lộ thuộc bộ này. Bản trước nhận mọi bản khí → ~10 % lá số, quá rộng cho một cách "quý khí".
+    if _moi_sao_mot_chi_loc((h_con, h_tai, h_quan), chis) and sum(1 for h in (nh_can[0], nh_can[1], nh_can[3]) if h in (h_con, h_tai, h_quan)) >= 2:
         them("tu_tru_ho_hoan_quy_khi", "tien_bac",
              L("ccs.bt.ho_hoan", "Thực Thương, Tài tinh và Quan Sát đều có gốc trong bốn chi và lộ trên Thiên Can"), ("tich_cuc",))
 
