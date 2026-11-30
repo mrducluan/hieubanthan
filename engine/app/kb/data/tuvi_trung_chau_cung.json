@@ -4444,6 +4444,1170 @@
       ],
       "huong": "can_chu_y",
       "trang": "tr. 467"
+    },
+    {
+      "ma": "TCC_THIEN_DI_01",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Ra ngoài phát triển dễ được nể trọng và có người nâng đỡ nếu xây dựng được mạng lưới tin cậy, nhưng thiếu sự hỗ trợ sẽ dễ cảm thấy đơn độc hoặc chịu áp lực cạnh tranh. Nên chủ động kết nối với người có kinh nghiệm trước khi mở rộng sang địa bàn mới.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 487–488"
+    },
+    {
+      "ma": "TCC_THIEN_DI_02",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Rời quê lập nghiệp thường gặp nhiều xáo trộn và vất vả, dễ rơi vào cảnh đi xa mà khó bám rễ ổn định nếu thiếu nền tảng vững. Nên trau dồi một nghề chuyên môn thật chắc và chuẩn bị kỹ phương án dự phòng trước khi chuyển đi xa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 502–503"
+    },
+    {
+      "ma": "TCC_THIEN_DI_03",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa làm ăn hoặc công tác có xu hướng phát triển ổn định, dễ gặp sẵn cơ hội tốt tại môi trường mới nếu biết giữ chữ tín và nền tảng tài chính rõ ràng. Hãy ưu tiên chọn đối tác minh bạch và từng bước mở rộng địa bàn hoạt động.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 494"
+    },
+    {
+      "ma": "TCC_THIEN_DI_04",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Tính cách ôn hoà giúp bạn dễ được người phương xa đón nhận và tạo thiện cảm, đặc biệt thuận lợi khi đi học tập hoặc làm việc ở nơi có nhịp sống nhẹ nhàng. Nên giữ phong thái mềm mỏng, tránh tranh đoạt gay gắt khi mới đặt chân tới môi trường lạ.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 495–496"
+    },
+    {
+      "ma": "TCC_THIEN_DI_05",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Ra ngoài có nhiều dịp giao lưu, tiệc tùng và mở rộng quan hệ xã hội, dễ được bạn bè phương xa quý mến nếu biết chọn lọc môi trường phù hợp. Nên phân biệt rõ giao tế hữu ích với cuộc vui tốn kém để không hao hụt thời gian và tiền bạc.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 496"
+    },
+    {
+      "ma": "TCC_THIEN_DI_06",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Đi xa làm việc dễ gặp lời ra tiếng vào hoặc bận tâm chuyện tình cảm nơi đất khách, nhưng chịu khó bỏ công sức vẫn tạo được thu nhập tốt. Nên giữ ranh giới rõ ràng trong quan hệ cá nhân và trao đổi bằng văn bản khi hợp tác ở xa.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 492"
+    },
+    {
+      "ma": "TCC_THIEN_DI_07",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Môi trường bên ngoài mang lại nhiều cơ hội bất ngờ trong kinh doanh và dễ được cấp trên hoặc đối tác cất nhắc, song áp lực công việc cũng không nhỏ. Nên giữ tinh thần cầu thị, cẩn trọng khâu tài chính và tránh chủ quan khi đi lại xa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_08",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Rất thuận lợi cho việc rời quê đi học nâng cao, nghiên cứu chuyên môn hoặc làm đại diện thương hiệu ở thị trường ngoài, dễ tạo dựng uy tín cá nhân. Hãy tập trung xây dựng năng lực chuyên sâu thay vì chạy theo lợi nhuận ngắn hạn.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_09",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Ra ngoài thể hiện rõ bản lĩnh và uy tín, có thể tự tạo vị thế trong lĩnh vực kỹ thuật, sản xuất hoặc công việc cần tính kỷ luật cao. Nên kiểm soát nóng nảy, biết dừng đúng lúc khi đạt mục tiêu để tránh rủi ro bất ngờ.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 501"
+    },
+    {
+      "ma": "TCC_THIEN_DI_10",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Hợp với nhịp sống năng động, các công việc phải di chuyển thường xuyên như vận tải, dịch vụ hoặc thay đổi môi trường làm việc để mở rộng tầm nhìn. Nên lập kế hoạch di chuyển rõ ràng, tránh đổi hướng liên tục khiến công sức bị phân tán.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 488–489"
+    },
+    {
+      "ma": "TCC_THIEN_DI_11",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài dễ tạo được tiếng nói và vị thế riêng trong một lĩnh vực cụ thể, nhưng đi kèm cả sự trợ giúp lẫn sức ép cản trở từ người xung quanh. Nên kiên định mục tiêu dài hạn, tránh ôm đồm quá nhiều dự án khi mới chuyển sang môi trường mới.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 487"
+    },
+    {
+      "ma": "TCC_THIEN_DI_12",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Di chuyển hoặc lập nghiệp ở xa có xu hướng đi lên từng bước vững vàng, dễ được người địa phương tôn trọng nếu giữ phong cách đĩnh đạc. Hãy kiểm tra kỹ giấy tờ, công nợ và bảo quản tài sản cá nhân cẩn thận trong mỗi chuyến đi.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 494–495"
+    },
+    {
+      "ma": "TCC_THIEN_DI_13",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa có thể mở rộng nhân duyên nhưng dễ phải bôn ba vất vả, tránh vội vàng đầu tư lớn ở nơi mình chưa nắm rõ luật chơi và con người. Nên tìm hiểu kỹ thị trường bản địa và giữ khoản dự phòng an toàn trước khi xuống tiền.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 495–496"
+    },
+    {
+      "ma": "TCC_THIEN_DI_14",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài giao tiếp rộng nhưng quan hệ dễ dừng ở mức xã giao, cần trải qua nhiều thử thách mới gặt hái thành quả thực chất. Nên tránh sa đà vào tiệc tùng, giữ kỷ luật công việc để không bị người khác tranh mất phần lợi.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 494"
+    },
+    {
+      "ma": "TCC_THIEN_DI_15",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Thuận lợi cho các công việc dùng lời nói, thuyết trình, giảng dạy hoặc đàm phán thương mại ở môi trường mới, nhưng cần tiết chế cái tôi để tránh va chạm. Nên lắng nghe kỹ bối cảnh địa phương và nói năng chừng mực khi mới làm quen.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 497–498"
+    },
+    {
+      "ma": "TCC_THIEN_DI_16",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài dễ gần gũi người có vị thế và hợp làm vai trò phối hợp, hỗ trợ hoặc quản trị vận hành hơn là đứng mũi chịu sào một mình. Nên giữ thái độ khiêm nhường, chọn cộng sự đáng tin để tránh bị cô lập hay đố kỵ.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 498–499"
+    },
+    {
+      "ma": "TCC_THIEN_DI_17",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Rời quê đi làm hoặc công tác dễ gặp sẵn cơ hội và được người đi trước nâng đỡ, dù đôi khi phải thay đổi chỗ ở vài lần mới ổn định. Hãy chủ động nắm bắt lời mời hợp tác từ người có uy tín và giữ liên hệ bền chặt với quê nhà.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 492–493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_18",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Môi trường bên ngoài tiềm ẩn nhiều áp lực, thị phi và nguy cơ va chạm giao thông nên cần đặc biệt thận trọng khi đi xa. Nên kiểm tra phương tiện kỹ trước mỗi chuyến đi, giữ thái độ bình tĩnh và tránh tranh chấp nơi đất khách.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_19",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Xu hướng rời quê để học tập, nâng cao vị thế xã hội rõ nét, nhưng cần tránh nóng vội vì đi xa dễ thiên về danh tiếng hơn là tích luỹ tiền bạc ngay. Nên đặt mục tiêu học hỏi và xây dựng uy tín trước khi tính chuyện sinh lời nhanh.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 489–490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_20",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Rời khỏi nơi quen thuộc giúp mở ra nhiều cơ hội mới và giảm bớt vướng bận cũ, hợp với công việc đòi hỏi sự linh hoạt và đổi mới liên tục. Hãy chuẩn bị kỹ năng thích nghi và tránh để chuyện tình cảm làm chệch kế hoạch dài hạn.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 488–489"
+    },
+    {
+      "ma": "TCC_THIEN_DI_21",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Chuyển đi nơi khác không tự nhiên thuận lợi ngay mà thường phải vượt qua giai đoạn thử thách, sóng gió ban đầu rồi mới ổn định được. Nên chuẩn bị nguồn lực tài chính đủ dày và sức khoẻ tốt trước khi quyết định định cư ở xa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 487"
+    },
+    {
+      "ma": "TCC_THIEN_DI_22",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Dễ hoà nhập với môi trường mới nhờ sự khéo léo và tinh tế, thuận lợi cho học tập, làm quản lý tài chính hoặc công việc cần sự tin cậy. Nên tránh cạnh tranh gay gắt trực diện và giữ cẩn trọng trong các giao dịch tiền bạc nơi xa.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 495–496"
+    },
+    {
+      "ma": "TCC_THIEN_DI_23",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa kinh doanh hoặc giao tế có cơ hội gặp bước ngoặt tài chính bất ngờ nếu nắm đúng thời cơ, nhưng cũng dễ sa vào thú vui tốn kém. Nên giữ kỷ luật chi tiêu, tránh đầu cơ mạo hiểm và sớm chốt lợi nhuận khi đạt kế hoạch.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 497"
+    },
+    {
+      "ma": "TCC_THIEN_DI_24",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Rời quê phát triển dễ gặp áp lực giao tiếp, hiểu lầm hoặc phải bỏ nhiều công sức thuyết phục mới được công nhận. Nên giữ phong thái điềm đạm, tránh tranh luận hơn thua và chỉ mở rộng sang thị trường mới khi đã có người quen dẫn đường.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 497–498"
+    },
+    {
+      "ma": "TCC_THIEN_DI_25",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Khá hợp với công việc hành chính, quản trị ở tổ chức lớn hoặc mở rộng sự nghiệp song song hai nơi, nhưng dễ gặp rắc rối pháp lý nếu thiếu cẩn trọng. Nên tuân thủ chặt quy định địa phương và hạn chế dính líu vào tranh chấp lợi ích.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_26",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài thường được người xung quanh che chở, kính nể và có nhiều cơ hội học thuật hoặc chuyên môn, dù có thể nảy sinh bất đồng nhỏ nếu quá cứng nhắc. Nên giữ tinh thần cởi mở, lắng nghe góp ý để nhận thêm sự trợ giúp.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 500–501"
+    },
+    {
+      "ma": "TCC_THIEN_DI_27",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Đi xa làm việc có sức bật mạnh, dễ khẳng định uy tín trong môi trường cần sự quyết đoán và tay nghề cao, nhưng khó tránh cảnh bận rộn. Nên chú ý an toàn giao thông và phân bổ thời gian nghỉ ngơi hợp lý giữa các chuyến công tác.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 501"
+    },
+    {
+      "ma": "TCC_THIEN_DI_28",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Xuất hành hoặc chuyển môi trường sống thường gặp điều lành, dễ được người tử tế giúp đỡ và tìm thấy sự an ổn sau giai đoạn thích nghi. Hãy chủ động xây dựng quan hệ chân thành và bảo quản kỹ tư trang khi đi du lịch hay công tác.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 492"
+    },
+    {
+      "ma": "TCC_THIEN_DI_29",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Ra ngoài làm ăn thường tất bật, phải trực tiếp xông xáo mới có thành quả, nếu thiếu định hướng rõ dễ rơi vào cảnh đi nhiều mà mệt mỏi. Nên xác định mục tiêu kinh doanh cụ thể và ưu tiên hợp tác với đối tác có nền tảng vững.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 490–491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_30",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Đi xa thuận lợi cho việc mở rộng tầm nhìn, học hỏi và xây dựng tên tuổi, song cần đề phòng cảnh bôn ba nhiều mà hiệu quả chưa tương xứng. Nên đánh giá kỹ chi phí cơ hội trước khi thay đổi chỗ ở hay công việc lớn.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 489–490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_31",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Có thể lập nghiệp nơi đất khách nhờ tay nghề chuyên biệt hoặc mô hình kinh doanh mang bản sắc riêng, nhưng cần giữ chữ tín để đứng vững. Nên tránh thay đổi kế hoạch đột ngột và chăm lo sức khoẻ khi phải di chuyển nhiều.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 502–503"
+    },
+    {
+      "ma": "TCC_THIEN_DI_32",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Đời sống bên ngoài gắn liền với sự dịch chuyển và biến đổi, hợp các ngành nghề năng động nhưng dễ mệt mỏi nếu thiếu điểm dừng rõ ràng. Nên sắp xếp lịch trình khoa học, giữ thói quen ghi chép để tránh sơ sót khi làm việc xa nhà.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 488–489"
+    },
+    {
+      "ma": "TCC_THIEN_DI_33",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Rất hợp rời khỏi nơi sinh trưởng để mở rộng kinh doanh, giao thương và khai thác thị trường mới nhờ khả năng giao tiếp linh hoạt. Hãy giữ ranh giới tỉnh táo trong các mối quan hệ xã giao để tập trung cho mục tiêu sự nghiệp.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 487–488"
+    },
+    {
+      "ma": "TCC_THIEN_DI_34",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa có thể dùng năng lực diễn đạt và chuyên môn để tạo chỗ đứng, nhưng dễ gặp thị phi hoặc bị cản trở bởi người thiếu thiện chí. Nên làm việc minh bạch, tránh phô trương quá sớm và giữ thái độ mềm mỏng khi đàm phán.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 497–498"
+    },
+    {
+      "ma": "TCC_THIEN_DI_35",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài làm việc dễ gặp biến động lên xuống, cần có năng lực thực chất và sự kiên trì mới biến thách thức thành chỗ đứng bền vững. Nên tránh vay mượn mạo hiểm nơi xa và luôn có người tư vấn đáng tin trước quyết định lớn.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 499"
+    },
+    {
+      "ma": "TCC_THIEN_DI_36",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Đi xa mang lại nhiều cơ hội gặp người nâng đỡ và phát triển trong lĩnh vực nghiên cứu, tư vấn hoặc chuyên môn, nhưng dễ bị soi xét nếu quá nổi bật. Nên giữ phong cách khiêm tốn, làm việc bài bản và tuân thủ đúng quy tắc chung.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 500–501"
+    },
+    {
+      "ma": "TCC_THIEN_DI_37",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Môi trường bên ngoài có thể giúp tạo dựng tiếng tăm nhưng tiềm ẩn nhiều thị phi và rủi ro va quệt khi di chuyển đường dài. Nên đặt an toàn đi lại lên hàng đầu, tránh tranh cãi nóng nảy và kiểm tra kỹ sức khoẻ trước chuyến đi.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_38",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Ra ngoài có cơ hội hưởng cuộc sống dễ chịu và gặp người thiện chí hỗ trợ, song đôi lúc vẫn bận tâm lo lắng trước thay đổi mới. Nên giữ tâm thế bình tĩnh, tránh tin người quá nhanh khi giao dịch tài chính trên đường đi.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 492"
+    },
+    {
+      "ma": "TCC_THIEN_DI_39",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Đi xa lập nghiệp đòi hỏi sức bền cao vì dễ gặp trắc trở tài chính hoặc tâm lý bất an trong giai đoạn đầu gây dựng. Nên chuẩn bị quỹ dự phòng cẩn thận, giữ tay nghề vững và tránh dồn toàn bộ vốn vào một nơi xa lạ.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_40",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Rời quê phát triển dễ tạo dấu ấn và danh tiếng rõ rệt, đặc biệt hợp với việc du học, tu nghiệp hoặc đảm nhận vị trí đại diện. Nên tránh phô trương quá mức để khỏi gây đố kỵ và chú ý cân bằng giữa danh tiếng với lợi ích thực tế.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 489–490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_41",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Di chuyển đến nơi mới thường diễn ra êm ả, thuận lợi xây dựng sự nghiệp ổn định lâu dài nếu có nền tảng tài chính và quan hệ tốt. Hãy cẩn trọng khi ký kết hợp đồng ở xa và giữ phòng ngừa rủi ro mất cắp lúc đi lại.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 494–495"
+    },
+    {
+      "ma": "TCC_THIEN_DI_42",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Đi xa kiếm tiền có cơ hội phát triển nhưng lịch trình rất bận rộn, dễ phải thay đổi công việc hoặc chỗ ở nhiều lần mới tìm thấy điểm dừng. Nên giữ sự tập trung vào một hướng chính và tránh do dự quá lâu trước cơ hội tốt.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 489"
+    },
+    {
+      "ma": "TCC_THIEN_DI_43",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Ra ngoài dễ nhận được sự tôn trọng và thuận lợi dựng nghiệp, nhưng cần giữ gìn sức khoẻ khi thay đổi khí hậu và tránh vướng chuyện thị phi. Nên chú ý chế độ ăn nghỉ lúc công tác xa và giữ thái độ ôn hoà với đồng nghiệp mới.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 488"
+    },
+    {
+      "ma": "TCC_THIEN_DI_44",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Đời sống bên ngoài có tính dịch chuyển cao, dễ đi qua nhiều nơi hoặc theo đuổi công việc lưu động mang tính nghệ thuật, chuyên môn. Nên xây dựng nguồn thu ổn định và giữ kết nối với gia đình để tránh cảm giác chơi vơi nơi đất khách.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 500"
+    },
+    {
+      "ma": "TCC_THIEN_DI_45",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Ra ngoài dễ tạo uy tín và có khả năng mở lối đi riêng khi chuyển sang môi trường mới, nhất là các công việc đòi hỏi sự dứt khoát và kỹ thuật. Nên tránh quá mạo hiểm khi thắng lợi bước đầu và luôn có kế hoạch kiểm soát rủi ro.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 501–502"
+    },
+    {
+      "ma": "TCC_THIEN_DI_46",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Rất hợp rời quê đi học, thi cử hoặc làm việc ở tổ chức quy mô lớn, dễ tạo thiện cảm và gặp cơ hội thăng tiến tại môi trường mới. Nên tránh tiệc tùng quá đà, giữ kỷ luật giao thông và đề phòng tranh chấp tiền bạc nơi xa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_47",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa thuận lợi hơn khi bạn mang theo một tay nghề chuyên môn rõ rệt và làm việc theo kiểu linh hoạt, lưu động thay vì cố định quá sớm. Nên đầu tư nâng cao kỹ năng thực hành và tránh va chạm không cần thiết với người bản địa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 502–503"
+    },
+    {
+      "ma": "TCC_THIEN_DI_48",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Rời quê đi làm hay du lịch thường gặp người tốt hỗ trợ, giúp giảm bớt vất vả, song cần đề phòng mất mát nhỏ hoặc lo âu vô cớ. Nên chuẩn bị đồ đạc gọn gàng, giữ giấy tờ cẩn thận và tránh đầu tư theo lời rủ rê vội vàng.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 492–493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_49",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Môi trường bên ngoài có độ ổn định cao, phù hợp phát triển kinh doanh đường dài nếu biết chọn thời điểm chuyển dịch hợp lý. Nên giữ cẩn trọng trong các mối quan hệ thân tình và chú ý an toàn giao thông khi đi công tác xa.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_50",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Nhịp sống bên ngoài nhiều biến động và dịch chuyển, hợp các ngành nghề di động như vận tải, thương mại liên vùng nhưng dễ mệt sức. Nên tránh đầu tư dàn trải ở xa và sắp xếp thời gian nghỉ ngơi xen kẽ sau mỗi chuyến đi dài.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_51",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Ra ngoài giao lưu sôi nổi, dễ gây ấn tượng bằng sự khéo léo và tài năng, có cơ hội phát triển tốt nếu giữ được sự tỉnh táo. Nên hạn chế vui chơi quá mức, tránh đỏ đen và bảo vệ quyền lợi rõ ràng trong các thương vụ hợp tác.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 497"
+    },
+    {
+      "ma": "TCC_THIEN_DI_52",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Rất hợp rời quê kinh doanh các ngành cần tiếp xúc rộng như tiếp thị, truyền thông, du lịch và dễ thích nghi với cuộc sống nơi đất khách. Nên tránh cạnh tranh thiếu lành mạnh, giữ uy tín lời nói để xây dựng tệp khách hàng bền vững.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 489"
+    },
+    {
+      "ma": "TCC_THIEN_DI_53",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Ra ngoài có phong thái quyết đoán, dễ thuyết phục tập thể và tạo được thành quả lớn, nhưng nếu chuyển đi trong thế bị động sẽ dễ hao tổn. Nên chủ động chuẩn bị kế hoạch di chuyển từ sớm thay vì chờ đến khi bị ép thay đổi.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 488"
+    },
+    {
+      "ma": "TCC_THIEN_DI_54",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Đi xa kinh doanh thường gặp khó khăn trong việc mở rộng khách hàng mới và tiềm ẩn rủi ro va chạm giao thông nếu vội vàng. Nên ưu tiên làm việc chuyên môn ổn định, kiểm tra an toàn phương tiện kỹ lưỡng trước mỗi chuyến đi.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 493"
+    },
+    {
+      "ma": "TCC_THIEN_DI_55",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Thiên Di",
+      "y_chinh": "Rời quê phát triển có khả năng vươn xa, thậm chí tạo dựng vị thế vững chắc ở thị trường ngoài nhờ sự chín chắn và đáng tin cậy. Hãy giữ chặt kỷ luật tài chính, tránh cho vay mượn lỏng lẻo để bảo toàn thành quả nơi đất khách.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 494–495"
+    },
+    {
+      "ma": "TCC_THIEN_DI_56",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Thiên Di",
+      "y_chinh": "Ra ngoài lập nghiệp có thể tự tay gây dựng cơ đồ từ đầu, đặc biệt thuận lợi khi biết kiên trì đi qua giai đoạn bôn ba ban đầu. Nên tránh đầu tư mạo hiểm ở nơi mới đến và luôn giữ khoản tiết kiệm dự phòng cho gia đình.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 492"
+    },
+    {
+      "ma": "TCC_THIEN_DI_57",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Thiên Di",
+      "y_chinh": "Rất thuận lợi cho việc đi xa kinh doanh, buôn bán quy mô lớn và có cơ hội tăng trưởng tài sản nhanh nếu nắm đúng thời điểm. Nên giữ tỉnh táo trước lợi nhuận nóng, tránh sa vào tiệc tùng hay rủi ro pháp lý để giữ bền thành quả.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 490–491"
+    },
+    {
+      "ma": "TCC_THIEN_DI_58",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Thiên Di",
+      "y_chinh": "Đi xa làm thương mại dễ được đối tác ngoài vùng hoặc người nước ngoài đánh giá cao, song cần bỏ nhiều tâm sức giải trình và điều phối. Nên giao tiếp rõ ràng, tránh nhận trách nhiệm thay người khác khi điều khoản chưa minh bạch.",
+      "linh_vuc": [
+        "di_lai",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 490"
+    },
+    {
+      "ma": "TCC_THIEN_DI_59",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Thiên Di",
+      "y_chinh": "Ra ngoài dễ cảm thấy thiếu chỗ dựa hoặc khó hoà nhập ngay nếu thiếu sự chuẩn bị kỹ về mạng lưới quan hệ và nguồn lực. Nên tìm người cộng sự tin cậy và bắt đầu từ những dự án nhỏ trước khi cam kết gắn bó lâu dài ở nơi mới.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 499"
+    },
+    {
+      "ma": "TCC_THIEN_DI_60",
+      "cung": "Thiên Di",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Thiên Di",
+      "y_chinh": "Đi xa thường có người nâng đỡ và gặp cơ hội sẵn có, hợp với công việc cần tay nghề, sáng tạo hoặc di chuyển giữa nhiều địa phương. Nên giữ sự kiên định trước cạnh tranh và duy trì mối liên kết ấm áp với gia đình, quê nhà.",
+      "linh_vuc": [
+        "di_lai",
+        "ban_be"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 489"
     }
   ]
 }
