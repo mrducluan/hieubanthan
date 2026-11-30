@@ -12,6 +12,7 @@ import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { tenTheo } from "@/lib/ten-hien";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
+import { PhanKimLaKinh, type CachDo } from "@/components/huyen-hoc/PhanKimLaKinh";
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
@@ -74,6 +75,8 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const [doGiu, setDoGiu] = useState<number | null>(null);
   const [nhap, setNhap] = useState("");
   const [kq, setKq] = useState<KetQuaDoHuong | null>(null);
+  /** LK-2: lần đo vừa chốt bằng cách nào và sai số ước lượng (để khối phân kim không chốt một ô 3° từ số đo rộng). */
+  const [cachDo, setCachDo] = useState<{ cach: CachDo; saiSo: number }>({ cach: "nhap_tay", saiSo: 3 });
   /** Kết quả engine của lần đo vừa rồi, CHƯA chốt. */
   const [phieu, setPhieu] = useState<KetQuaMau | null>(null);
   const [buoc, setBuoc] = useState<1 | 2>(1);
@@ -159,6 +162,8 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     if (!phieu || !chotDuoc(phieu)) return;
     const r = phieu;
     cam.dung(); boPhieu();
+    // La bàn điện thoại: không bao giờ chặt hơn ±3° (nhiễu từ), rộng hơn khi độ rung / hai lần đo lệch nhiều.
+    setCachDo({ cach: "cam_bien", saiSo: Math.min(15, Math.max(3, r.do?.rung ?? 0, r.hai_lan?.lech ?? 0)) });
     apDung(r);
     ghi("chart_interacted", { mo_dun: "phongthuy", kind: "la_ban_dien_thoai", hai_lan: r.hai_lan ? 1 : 0 });
   };
@@ -171,6 +176,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     try {
       const r = await postJson<KetQuaDoHuong>("/api/phongthuy/do-huong", { do_huong: doHuong, ...(sinh ? { sinh } : {}) });
       if (g !== luot.current || !conSong.current) return;
+      setCachDo({ cach: "nhap_tay", saiSo: 3 });
       apDung(r);
       ghi("chart_interacted", { mo_dun: "phongthuy", kind: "nhap_do_huong" });
     } catch (e) {
@@ -250,6 +256,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const apDungBanDo = (r: KetQuaDoHuong & { khoang_cach_m: number }) => {
     cam.dung(); boPhieu();
     setKcBanDo(r.khoang_cach_m);
+    setCachDo({ cach: "ban_do", saiSo: r.khoang_cach_m >= 15 ? 1 : 2.5 });
     apDung(r);
   };
   const chotBanDo = async () => {
@@ -425,6 +432,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
             )}
           </p>
           {kq.canh_bao_y && <p className="rounded-xl border border-moon/40 bg-moon/10 px-4 py-2.5 text-sm text-moon" data-testid="canh-bao-do">{kq.canh_bao_y}</p>}
+          <PhanKimLaKinh doHuong={kq.do_huong} saiSo={cachDo.saiSo} cachDo={cachDo.cach} />
           <p className="text-xs text-fg-faint">{kq.luu_y}</p>
           <div className="flex flex-wrap gap-2">
             {onDungToa && (

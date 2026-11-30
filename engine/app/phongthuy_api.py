@@ -712,6 +712,15 @@ def api_tam_yeu_la_ban_24_son() -> dict:
     return {"engine_version": ENGINE_VERSION, "pham_vi": "la_ban_24_son", **ty.la_ban_24_son()}
 
 
+@router.get("/la-kinh-phan-kim")
+def api_la_kinh_phan_kim(do_huong: float = Query(ge=0.0, lt=360.0),
+                         sai_so_do: float = Query(default=3.0, ge=0.2, le=15.0)) -> dict:
+    """LK-2: phân số / phân kim (La Kinh Thấu Giải, phái Tam Hợp) của toạ một hướng nhà đã đo. `sai_so_do` do web gửi theo
+    cách đo (la bàn điện thoại ≥ 3°, ảnh vệ tinh hai điểm ≥ 15 m ~1°…) — chỉ chốt một ô khi khoảng sai số nằm gọn trong ô."""
+    from app.luangiai import la_kinh_phan_kim as lk  # noqa: PLC0415
+    return {"engine_version": ENGINE_VERSION, **lk.doc(do_huong, sai_so_do)}
+
+
 # --------------------------------------------------------------------------- #
 # HG-1 — "Hỏi gì xem nấy": sáu câu hỏi → câu trả lời riêng từ hồ sơ nhà (RULES `luangiai/phongthuy_hoi_gi.py`)
 
