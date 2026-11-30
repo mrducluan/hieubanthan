@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """Tầng KB — Kỳ Môn Độn Giáp: tám cửa, chín sao, tám thần, tam kỳ lục nghi, cách cục, việc ↔ cửa.
 
-Chỉ TRA `ky_mon_kb.json` (git là nguồn). Câu trích là nguyên văn kho nguồn `ky_mon_co_kim_do_thu` theo khuôn SX-C
-(`sach_ghi`); lời đời thường do ban biên tập viết (nháp). Không sinh nghĩa."""
+Chỉ TRA `ky_mon_kb.json` (git là nguồn). Câu trích là nguyên văn kho nguồn `ky_mon_co_kim_do_thu` và
+`ky_mon_phu_ung_tong_tong` theo khuôn SX-C (`sach_ghi`); lời đời thường do ban biên tập viết. Không sinh nghĩa."""
 from __future__ import annotations
 
 from app.kb import nap, sach_ghi
 
 TEP = "ky_mon_kb.json"
-NGUON_HIEN_THI = "sách Kỳ Môn Độn Giáp xưa (Yên Ba Điếu Tẩu Ca, Độn Giáp Phù Ứng Kinh)"   # BM-1: kiểu sách, không nơi lấy
+NGUON_HIEN_THI = "sách Kỳ Môn Độn Giáp xưa (Yên Ba Điếu Tẩu Ca, Độn Giáp Phù Ứng Kinh, Kỳ Môn Độn Giáp Thống Tông)"   # BM-1: kiểu sách, không nơi lấy
 
 
 @nap.nho

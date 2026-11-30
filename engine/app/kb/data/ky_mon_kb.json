@@ -360,7 +360,15 @@
    "ten": "Trực Phù",
    "han": "直符",
    "tom": "Chỗ dựa",
-   "loi": "Thần đứng đầu của giờ. Phía này có sự che chở và người đứng ra bảo lãnh."
+   "loi": "Thần đứng đầu của giờ. Phía này có sự che chở và người đứng ra bảo lãnh.",
+   "sach": {
+    "han": "六甲六儀互為直符天之貴神也",
+    "am": "Lục Giáp lục nghi hỗ vi Trực Phù, thiên chi quý thần dã",
+    "y": "Sáu Giáp và sáu Nghi lần lượt làm Trực Phù, là quý thần đứng đầu tám thần.",
+    "nhom": "A",
+    "chu_de": "tong_quan",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "xa": {
    "ten": "Đằng Xà",
@@ -1020,7 +1028,15 @@
    "khai_niem": [
     "kien_quy"
    ],
-   "linh_vuc": "kinh_doanh"
+   "linh_vuc": "kinh_doanh",
+   "sach": {
+    "han": "生門宜見貴人營造事始",
+    "am": "Sinh Môn nghi kiến quý nhân, doanh tạo sự thủy",
+    "y": "Cửa Sinh hợp gặp gỡ người có thể nâng đỡ và mở đầu việc mới.",
+    "nhom": "A",
+    "chu_de": "cong_viec",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "ky_ket": {
    "ten": "Buôn bán, ký kết, mở hàng",
@@ -1034,7 +1050,15 @@
    "khai_niem": [
     "kien_quy"
    ],
-   "linh_vuc": "kinh_doanh"
+   "linh_vuc": "kinh_doanh",
+   "sach": {
+    "han": "欲求財利往生方",
+    "am": "Dục cầu tài lợi vãng Sinh phương",
+    "y": "Muốn cầu tài lợi và giao dịch làm ăn thì hướng về cửa Sinh.",
+    "nhom": "A",
+    "chu_de": "tien_bac",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "di_xa": {
    "ten": "Đi xa, xuất phát",
@@ -1049,7 +1073,15 @@
    "khai_niem": [
     "chinh_thao"
    ],
-   "linh_vuc": "ke_hoach"
+   "linh_vuc": "ke_hoach",
+   "sach": {
+    "han": "開門宜遠行征討所向通達",
+    "am": "Khai Môn nghi viễn hành chinh thảo, sở hướng thông đạt",
+    "y": "Cửa Khai hợp đi xa và khởi hành, hướng tới đều thông suốt.",
+    "nhom": "A",
+    "chu_de": "di_lai",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "giay_to": {
    "ten": "Giấy tờ, thi cử, trình bày",
@@ -1062,7 +1094,15 @@
    "khai_niem": [
     "thuong_thu"
    ],
-   "linh_vuc": "hoc_hanh"
+   "linh_vuc": "hoc_hanh",
+   "sach": {
+    "han": "景門宜上書獻策招賢謁貴",
+    "am": "Cảnh Môn nghi thượng thư hiến sách, chiêu hiền yết quý",
+    "y": "Cửa Cảnh hợp trình văn bản, đề xuất kế hoạch và tiếp kiến người trọng trách.",
+    "nhom": "A",
+    "chu_de": "giay_to",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "hoa_giai": {
    "ten": "Họp mặt, hoà giải, nghỉ ngơi",
@@ -1075,7 +1115,15 @@
    "khai_niem": [
     "tri_binh"
    ],
-   "linh_vuc": "gia_dinh"
+   "linh_vuc": "gia_dinh",
+   "sach": {
+    "han": "休門宜和築萬事",
+    "am": "Hưu Môn nghi hòa trúc vạn sự",
+    "y": "Cửa Hưu hợp hòa giải, họp mặt và vun đắp mọi việc êm ấm.",
+    "nhom": "A",
+    "chu_de": "ban_be",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "thu_no": {
    "ten": "Thu hồi, đòi lại",
@@ -1089,7 +1137,18 @@
    "khai_niem": [
     "ngu_liep"
    ],
-   "linh_vuc": "tien_bac"
+   "linh_vuc": "tien_bac",
+   "sach": {
+    "han": "傷門宜漁獵討捕索債",
+    "am": "Thương Môn nghi ngư liệp thảo bộ sách trái",
+    "y": "Sách ghi cửa Thương hợp việc thu hồi, đòi lại phần công nợ đã đến hạn.",
+    "nhom": "B",
+    "chu_de": "tien_bac",
+    "nguon": "ky_mon_phu_ung_tong_tong",
+    "ham_y": "Nên chú ý giữ lời lẽ chừng mực, rõ giấy tờ để thu hồi êm thấm tránh căng thẳng.",
+    "viec": "Soạn sẵn đối chiếu số liệu và mốc thanh toán rõ ràng trước khi trao đổi.",
+    "sat": true
+   }
   },
   "tinh_tam": {
    "ten": "Làm việc sâu, giữ kín",
@@ -1102,7 +1161,15 @@
    "khai_niem": [
     "an_phuc"
    ],
-   "linh_vuc": "ca_nhan"
+   "linh_vuc": "ca_nhan",
+   "sach": {
+    "han": "杜門無事好逃藏",
+    "am": "Đỗ Môn vô sự hảo đào tàng",
+    "y": "Cửa Đỗ hợp thu mình làm việc sâu, giữ kín kế hoạch khi chưa cần công bố.",
+    "nhom": "A",
+    "chu_de": "cong_viec",
+    "nguon": "ky_mon_phu_ung_tong_tong"
+   }
   },
   "mo_thi_truong": {
    "ten": "Mở thị trường, tìm khách mới",
