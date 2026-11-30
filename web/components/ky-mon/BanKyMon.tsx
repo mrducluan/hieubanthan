@@ -184,7 +184,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             <div className="rounded-2xl border border-gold/40 bg-gold/5 p-4" data-testid="km-viec">
               <p className="eyebrow">{d.viec.ten}</p>
               <p className="mt-1.5 leading-relaxed">{d.viec.loi}</p>
-              {d.viec.sach && <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-viec-sach">{d.viec.sach}</p>}
+              {d.viec.sach && <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-viec-sach" lang="vi">{d.viec.sach}</p>}
               {ngay.viec && ngay.viec.gio_tot.length > 0 && (
                 <>
                   <p className="mt-3 text-sm text-fg-muted">Giờ hợp việc này trong ngày {docNgay(ngay.ngay)}:</p>
