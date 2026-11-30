@@ -64,7 +64,9 @@ Bốc Dịch, Dương Trạch Thập Thư, Thần Tướng Toàn Biên, Book T (
 "Cung hoàng đạo và cung Mệnh Tử vi của bạn nói giống hay khác" (dẫn về `/chiem-tinh` có cầu nối Đông–Tây) ·
 "Hỏi một quyết định: vì sao ba cách xem có thể nói khác nhau" (dẫn về `/co-van`).
 
-## 4. Đề xuất sản phẩm cho blog (cần anh duyệt — chưa làm)
+## 4. Đề xuất sản phẩm cho blog
+
+> Mục 1 và 2 đã làm ở BLOG-14 (29/11/2026): ô tra **tự cài theo mảng** (CMS chỉ để tắt / đổi loại) và **kệ theo mùa** dùng lại được mọi mùa + dải cuối bài cùng mùa. Xem CLAUDE.md dòng BLOG-14.
 
 1. **Khối "Công cụ nhúng" trong CMS**: chèn vào giữa bài ô tra nhỏ (ngày sinh → số chủ đạo; ngày sinh → cung hoàng đạo;
    năm sinh → Tam tai / Kim lâu). Người đọc thử ngay giữa bài, không phải đi tìm nút cuối bài. Cần code web + khối CMS

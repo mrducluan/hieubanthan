@@ -106,6 +106,7 @@ export interface Config {
     'menu-dau-trang': MenuDauTrang;
     'dieu-huong': DieuHuong;
     'loi-di-tiep': LoiDiTiep;
+    'ke-mua': KeMua;
     'tinh-nang': TinhNang;
     'chu-chung': ChuChung;
     'payload-jobs-stats': PayloadJobsStat;
@@ -115,6 +116,7 @@ export interface Config {
     'menu-dau-trang': MenuDauTrangSelect<false> | MenuDauTrangSelect<true>;
     'dieu-huong': DieuHuongSelect<false> | DieuHuongSelect<true>;
     'loi-di-tiep': LoiDiTiepSelect<false> | LoiDiTiepSelect<true>;
+    'ke-mua': KeMuaSelect<false> | KeMuaSelect<true>;
     'tinh-nang': TinhNangSelect<false> | TinhNangSelect<true>;
     'chu-chung': ChuChungSelect<false> | ChuChungSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
@@ -270,6 +272,10 @@ export interface BaiViet {
     | 'xem_ngay'
     | 'chung';
   /**
+   * Tự động = theo mảng (Thần số → số chủ đạo, Chiêm tinh → cung hoàng đạo, Lịch & tuổi / Tử vi → năm theo tuổi, Phong thuỷ → hướng hợp tuổi). Chọn Tắt cho bài không hợp.
+   */
+  o_tra: 'tu_dong' | 'tat' | 'so_chu_dao' | 'cung_hoang_dao' | 'nam_theo_tuoi' | 'huong_hop_tuoi';
+  /**
    * Tin tức → schema NewsArticle (Google News/Discover), ghi rõ ngày giờ đăng và cập nhật.
    */
   loai_bai: 'bai_viet' | 'tin_tuc' | 'huong_dan';
@@ -315,6 +321,8 @@ export interface Media {
    * Ảnh tự vẽ/tự chụp ghi "Hiểu Bản Thân". Ảnh lấy nơi khác phải có quyền dùng.
    */
   nguon_anh?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1674,6 +1682,7 @@ export interface BaiVietSelect<T extends boolean = true> {
   ghi_chu_duyet?: T;
   nguoi_tao?: T;
   mang?: T;
+  o_tra?: T;
   loai_bai?: T;
   chuyen_muc?: T;
   the?: T;
@@ -1735,6 +1744,8 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   chu_thich?: T;
   nguon_anh?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2906,6 +2917,35 @@ export interface LoiDiTiep {
   createdAt?: string | null;
 }
 /**
+ * Kệ bài theo mùa ở đầu /blog và dải "Chuẩn bị …" cuối bài cùng mùa. Mặc định web tự chạy Mùa Tết 2027 (1/12 – 15/2).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ke-mua".
+ */
+export interface KeMua {
+  id: number;
+  che_do: 'mac_dinh' | 'tu_dat' | 'tat';
+  ten?: string | null;
+  mo_ta?: string | null;
+  tu_ngay?: string | null;
+  den_ngay?: string | null;
+  ghim?: (number | BaiViet)[] | null;
+  /**
+   * Bài có từ khoá này trong tiêu đề / thẻ / mô tả được đưa lên kệ và có dải cuối bài. Vd: tết, xông đất, tam tai, lì xì.
+   */
+  tu_khoa?: string | null;
+  dai_trong_bai?: boolean | null;
+  lien_ket?:
+    | {
+        nhan: string;
+        duong: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Bật/tắt các phần nội dung trên hieuban.com. Có hiệu lực trong vòng vài giây.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3110,6 +3150,30 @@ export interface LoiDiTiepSelect<T extends boolean = true> {
               hinh?: T;
               id?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ke-mua_select".
+ */
+export interface KeMuaSelect<T extends boolean = true> {
+  che_do?: T;
+  ten?: T;
+  mo_ta?: T;
+  tu_ngay?: T;
+  den_ngay?: T;
+  ghim?: T;
+  tu_khoa?: T;
+  dai_trong_bai?: T;
+  lien_ket?:
+    | T
+    | {
+        nhan?: T;
+        duong?: T;
         id?: T;
       };
   updatedAt?: T;

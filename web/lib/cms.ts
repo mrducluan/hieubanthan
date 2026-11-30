@@ -38,6 +38,8 @@ export type BaiCms = BaiCmsTomTat & {
   ky_ten?: "ban_bien_tap" | "tac_gia" | "tham_dinh" | null;
   tac_gia?: NguoiCms | null; nguoi_tham_dinh?: NguoiCms | null; ngay_tham_dinh?: string | null;
   bai_lien_quan?: BaiCmsTomTat[] | null; slug_cu?: string[] | null;
+  /** BLOG-14: ô tra giữa bài — "tu_dong" (theo mảng) | "tat" | một loại ô (lib/o-tra-blog.ts). */
+  o_tra?: string | null;
   _status?: "draft" | "published";
 };
 export type TinhNangCms = {
@@ -324,6 +326,12 @@ export async function chuChungCms(): Promise<Record<string, string>> {
   const { locChu } = await import("@/lib/chu-trang");
   const { CHU_CHUNG } = await import("@/lib/chu/chung");
   return locChu(CHU_CHUNG, g?.chu);
+}
+
+/** BLOG-14: global "Kệ theo mùa" (ke-mua). CMS chưa nối / lỗi → null (web dùng lịch mùa có sẵn trong lib/ke-mua.ts). */
+export async function keMuaCms(): Promise<import("@/lib/ke-mua").KeMuaCms> {
+  if (!coCms()) return null;
+  return goiCms<NonNullable<import("@/lib/ke-mua").KeMuaCms>>("/api/globals/ke-mua?depth=1", { hanMs: HAN_KHUNG });
 }
 
 export async function trangChuCms(): Promise<TrangChuCms | null> {

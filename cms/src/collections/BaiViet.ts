@@ -25,7 +25,15 @@ import { docSuKien, dungBiMatRankYak, nhapBaiRankYak, tenHeader, tuDongRankYak, 
 import { after } from "next/server";
 import { dungBiMatChung } from "../lib/bi-mat-chung";
 
-export const MANG = [
+export const O_TRA = [
+  { label: "Tự động theo mảng", value: "tu_dong" },
+  { label: "Tắt", value: "tat" },
+  { label: "Số chủ đạo (ngày sinh)", value: "so_chu_dao" },
+  { label: "Cung hoàng đạo (ngày sinh)", value: "cung_hoang_dao" },
+  { label: "Năm tới theo tuổi (năm sinh)", value: "nam_theo_tuoi" },
+  { label: "Hướng hợp tuổi (năm sinh + giới tính)", value: "huong_hop_tuoi" },
+];
+const MANG = [
   { label: "Thần số học", value: "than_so" },
   { label: "Tử vi", value: "tu_vi" },
   { label: "Bát tự", value: "bat_tu" },
@@ -460,6 +468,11 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     {
       name: "mang", label: "Mảng", type: "select", required: true, defaultValue: "chung", options: MANG,
       admin: { position: "sidebar", description: "Quyết định công cụ được mời cuối bài và bài liên quan." },
+    },
+    {
+      // BLOG-14: ô tra nhỏ giữa bài (web tự chọn theo mảng; web chỉ gọi engine, không lưu ngày sinh).
+      name: "o_tra", label: "Ô tra giữa bài", type: "select", required: true, defaultValue: "tu_dong", options: O_TRA,
+      admin: { position: "sidebar", description: "Tự động = theo mảng (Thần số → số chủ đạo, Chiêm tinh → cung hoàng đạo, Lịch & tuổi / Tử vi → năm theo tuổi, Phong thuỷ → hướng hợp tuổi). Chọn Tắt cho bài không hợp." },
     },
     {
       name: "loai_bai", label: "Loại bài", type: "select", required: true, defaultValue: "bai_viet", options: LOAI_BAI,

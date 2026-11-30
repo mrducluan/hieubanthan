@@ -19,6 +19,10 @@ import { theLapBlog, type TuyChonLap } from "@/lib/the-lap";
 import { CHUYEN_GIA, ldNguoi, ngayVN } from "@/lib/chuyen-gia";
 import { anhCms, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
 import { locHtmlCms } from "@/lib/cms-html";
+import { OTraBlog } from "@/components/blog/OTraBlog";
+import { DaiMua } from "@/components/blog/KeMua";
+import { chenMocOTra, loaiOTra } from "@/lib/o-tra-blog";
+import { baiThuocMua, ngayVN as homNayVN, type KeMua } from "@/lib/ke-mua";
 import { goiLd, ldDuongDan, ldHoiDap, siteUrl, urlDayDu } from "@/lib/seo";
 import nf from "@/app/blog/notfair-article.module.css";
 import st from "@/app/blog/cms-bai.module.css";
@@ -40,12 +44,13 @@ function ldNguoiCms(n: NguoiCms) {
   };
 }
 
-export function BaiCms({ bai, tn, lienQuan, nhap, lapCms }: {
+export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
   bai: Bai; tn: TinhNangCms; lienQuan: BaiCmsTomTat[]; nhap: boolean;
+  /** BLOG-14: năm của ô "năm theo tuổi" (năm menu) + kệ mùa đang mở (null = ngoài mùa). */ namXem?: number; keMua?: KeMua | null;
   /** CTA-2: cấu hình "Lối đi tiếp" CMS + tỉ lệ bấm cho thẻ bù ở "Đọc tiếp" */ lapCms?: Pick<TuyChonLap, "cauHinh" | "tiLe">;
 }) {
   const duong = duongBlog(bai.slug);       // cùng dạng với canonical (audit P2)
-  const { html, mucLuc } = locHtmlCms(bai.noi_dung_html);
+  const { html: htmlGoc, mucLuc } = locHtmlCms(bai.noi_dung_html);
   const anh = anhCms(bai.anh_bia, "vua");
   const anhOg = anhCms(bai.meta?.image ?? bai.anh_bia, "og");
   const ky = nguoiKy(bai);
@@ -53,6 +58,11 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms }: {
   const nguon = (bai.nguon ?? []).filter((n) => n.ten);
   // CTA chân bài + thẻ bên lề đổi theo mảng: ban biên tập chọn `mang` thì theo đó; "chung" → đoán theo tiêu đề/thẻ.
   const mang = mangCuaBai({ mang: bai.mang, tieuDe: bai.tieu_de, slug: bai.slug, the: bai.the, moTa: bai.mo_ta_ngan });
+  // BLOG-14: ô tra giữa bài (theo mảng / ô CMS) — mốc rỗng chèn ở máy chủ, ô vẽ sau khi hydrate.
+  const loaiO = namXem ? loaiOTra(bai.o_tra, mang) : null;
+  const coMoc = loaiO ? chenMocOTra(htmlGoc) : null;
+  const html = coMoc ?? htmlGoc;
+  const muaBai = keMua && keMua.daiTrongBai && baiThuocMua({ slug: bai.slug, tieuDe: bai.tieu_de, moTa: bai.mo_ta_ngan, the: bai.the }, keMua) ? keMua : null;
   const xb = ngayIso(bai.publishedAt), sua = ngayIso(bai.updatedAt);
   const coChuyenGiaNoiBo = ky && ky.n.slug && CHUYEN_GIA[ky.n.slug];
   const cm = cacChuyenMuc(bai)[0];
@@ -136,6 +146,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms }: {
       {tn.muc_luc && <MucLucGon mucLuc={mucLuc} tieuDe={bai.tieu_de} phut={phutDoc(bai.noi_dung_html)} />}
 
       <div id={THAN_BAI_ID} className={`mt-8 ${nf.articleContent} ${st.noiDung}`} dangerouslySetInnerHTML={{ __html: html }} />
+      {coMoc && loaiO && namXem && <OTraBlog loai={loaiO} namXem={namXem} />}
       {!nhap && <MocDocXong moDun="blog" them={{ mang }} />}
 
       {hd.length > 0 && (
@@ -165,6 +176,8 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms }: {
 
       {/* BLOG-8: chữ ký biên soạn ở CUỐI bài, thu gọn 2–3 dòng, bấm xổ ra (chủ dự án 2026-10-26). */}
       <KhungKyBai ky={ky} ngayThamDinh={bai.ngay_tham_dinh} />
+
+      {muaBai && <DaiMua k={muaBai} homNay={homNayVN()} />}
 
       {tn.keu_goi_cong_cu && <CtaBlog mang={mang} className="mt-12" />}
 

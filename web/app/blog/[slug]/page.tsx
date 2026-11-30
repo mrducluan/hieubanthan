@@ -18,7 +18,9 @@ import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog } from "@/lib/the-lap";
 import { MANG_HINH } from "@/app/og/hinh";
 import { boLap } from "@/lib/the-lap-cms";
-import { anhCms, baiCms, baiLienQuan, coCms, tinhNangCms } from "@/lib/cms";
+import { anhCms, baiCms, baiLienQuan, coCms, keMuaCms, tinhNangCms } from "@/lib/cms";
+import { keMuaHienTai, ngayVN } from "@/lib/ke-mua";
+import { namTuoiSeo } from "@/lib/nam";
 import { ganIdMucLuc } from "@/lib/muc-luc";
 import { sanitizeNotFairArticleHtml } from "@/lib/notfair-article";
 import { duocXemNhap } from "@/lib/noi-dung-trang";
@@ -99,8 +101,9 @@ export default async function Page({ params }: Props) {
   const c = await baiCms(slug, nhap);
   if (c && "chuyen" in c) permanentRedirect(duongBlog(c.chuyen));
   if (c && "bai" in c) {
-    const [tn, lienQuan] = await Promise.all([tinhNangCms(), baiLienQuan(c.bai)]);
-    return <BaiCms bai={c.bai} tn={tn} lienQuan={lienQuan} nhap={nhap} lapCms={await boLap()} />;
+    const [tn, lienQuan, kmCms, namXem] = await Promise.all([tinhNangCms(), baiLienQuan(c.bai), keMuaCms(), namTuoiSeo()]);
+    return <BaiCms bai={c.bai} tn={tn} lienQuan={lienQuan} nhap={nhap} lapCms={await boLap()}
+      namXem={namXem} keMua={keMuaHienTai(kmCms, ngayVN())} />;
   }
   const p = await baiBlog(slug);
   if (!p) notFound();

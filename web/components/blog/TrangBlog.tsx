@@ -14,6 +14,9 @@ import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { catTrang, duongTrangSo, soTrang } from "@/lib/phan-trang";
+import { KeMuaBlog } from "@/components/blog/KeMua";
+import { keMuaCms } from "@/lib/cms";
+import { chonBaiKe, keMuaHienTai, ngayVN } from "@/lib/ke-mua";
 
 const MO_TA = "Bài viết về hiểu bản thân, thần số học, Tử vi, Kinh Dịch, Bát tự, phong thuỷ và đời sống — đọc thêm ngoài thư viện kiến thức.";
 const TIEU_DE = "Blog thần số học, Tử vi, phong thuỷ, Kinh Dịch";
@@ -30,7 +33,7 @@ export function metaTrangBlog(n: number): Metadata {
 }
 
 export async function TrangBlog({ n }: { n: number }) {
-  const [tatCa, nd] = await Promise.all([dsBaiTongHop(), layNoiDungTrang(DUONG)]);
+  const [tatCa, nd, kmCms] = await Promise.all([dsBaiTongHop(), layNoiDungTrang(DUONG), n === 1 ? keMuaCms() : null]);
   const tong = soTrang(tatCa.length);
   if (n > tong) notFound();
   const ds = catTrang(tatCa, n);
@@ -38,8 +41,13 @@ export async function TrangBlog({ n }: { n: number }) {
   // Trang 1: 7 bài mới nhất (1 nổi bật + 6) → "Đọc theo chủ đề" (mỗi môn một ô: số bài + ≤ 3 tiêu đề CHƯA hiện phía trên,
   // mỗi bài chỉ một link trên trang) → danh sách gọn những bài của trang chưa có link nào phía trên.
   const nhom = nhomTheoMang(tatCa);
-  const dau = ds.slice(0, 7);
-  const daHien = new Set(dau.map((b) => b.slug));
+  // BLOG-14: kệ theo mùa (trang 1, chỉ khi đang trong mùa) đứng trước; bài đã lên kệ không lặp ở lưới dưới.
+  const homNay = ngayVN();
+  const km = n === 1 ? keMuaHienTai(kmCms, homNay) : null;
+  const baiKe = km ? chonBaiKe(tatCa, km) : [];
+  const daHien = new Set(baiKe.map((b) => b.slug));
+  const dau = ds.filter((b) => !daHien.has(b.slug)).slice(0, 7);
+  for (const b of dau) daHien.add(b.slug);
   const ke = nhom.map((g) => ({ mang: g.mang, tong: g.bai.length, bai: g.bai.filter((b) => !daHien.has(b.slug)).slice(0, 3) }));
   for (const k of ke) for (const b of k.bai) daHien.add(b.slug);
   const con = ds.filter((b) => !daHien.has(b.slug));
@@ -66,6 +74,7 @@ export async function TrangBlog({ n }: { n: number }) {
         <p className="glass mt-8 rounded-2xl p-6 text-fg-muted">Chưa có bài viết. Trong lúc chờ, mời bạn đọc <Link href="/kien-thuc" className="text-gold underline underline-offset-4">thư viện kiến thức</Link>.</p>
       ) : n > 1 ? <LuoiBai ds={ds} noiBat={false} /> : (
         <>
+          {km && <KeMuaBlog k={km} ds={baiKe} homNay={homNay} />}
           <LuoiBai ds={dau} />
           <LuoiChuDe ds={ke} />
           {con.length > 0 && <DanhSachGon ds={con} tieuDe="Các bài khác" />}
