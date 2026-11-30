@@ -3340,6 +3340,1110 @@
       ],
       "huong": "trung_tinh",
       "trang": "tr. 381"
+    },
+    {
+      "ma": "TCC_TAT_ACH_01",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Thiên hướng thể chất xoay quanh hệ tỳ vị và khả năng hấp thu dinh dưỡng, dễ đầy bụng, rối loạn tiêu hoá hoặc mệt mỏi khi ăn uống thất thường. Nên ăn uống điều độ, tránh bỏ bữa hay ăn quá no và đi khám định kỳ hệ tiêu hoá.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 465"
+    },
+    {
+      "ma": "TCC_TAT_ACH_02",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Cơ thể dễ tiêu hao sức lực nhanh, nhạy cảm về răng lợi, da liễu hoặc khả năng chuyển hoá đường huyết khi lao lực kéo dài. Nên giữ nếp sinh hoạt đều đặn, bổ sung dinh dưỡng cân đối và chủ động đi khám định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 477"
+    },
+    {
+      "ma": "TCC_TAT_ACH_03",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Cần lưu ý sự phối hợp giữa dạ dày và đường hô hấp, dễ nóng trong, viêm dạ dày hoặc ho kéo dài khi thời tiết thay đổi. Nên ăn thanh đạm, hạn chế đồ cay nóng, tránh thức khuya và đi khám định kỳ tiêu hoá lẫn hô hấp.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 471–472"
+    },
+    {
+      "ma": "TCC_TAT_ACH_04",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Thể chất nhạy cảm với giấc ngủ, hệ thần kinh và khả năng cân bằng nước trong cơ thể, dễ mỏi mắt hoặc uể oải khi thiếu nghỉ ngơi. Nên ngủ đủ giấc, giữ ấm vùng bụng và đi khám tổng quát định kỳ để theo dõi nội tiết.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 472–473"
+    },
+    {
+      "ma": "TCC_TAT_ACH_05",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Hệ gan mật và thận tiết niệu dễ chịu áp lực nếu sinh hoạt phóng khoáng, ăn uống nhiều dầu mỡ hoặc thức khuya triền miên. Nên tiết chế rượu bia, giữ nhịp nghỉ ngơi hợp lý và đi khám định kỳ chức năng gan thận.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 473–474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_06",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Các đường dẫn trong cơ thể như thực quản, khí quản, ruột và dây thần kinh cơ xương khớp dễ bị kích ứng hoặc đau nhức khi ngồi lâu. Nên tập giãn cơ đều đặn, giữ ấm cổ họng và đi khám sớm khi thấy đau tê kéo dài.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_07",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Cần để ý các vết xây xát ngoài da vùng mặt, răng miệng, đường ruột nhỏ và sức khoẻ phụ khoa khi làm việc căng thẳng. Nên cẩn trọng lúc vận động mạnh, chăm sóc răng miệng kỹ và đi khám định kỳ mỗi năm.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 469"
+    },
+    {
+      "ma": "TCC_TAT_ACH_08",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Cơ thể nhạy cảm về nội tiết, tuyến giáp, tuần hoàn tim mạch và vùng đầu cổ, dễ đau đầu hoặc mệt mỏi khi áp lực dồn nén. Nên giữ tâm lý thư thái, kiểm soát ăn uống sạch sẽ và đi khám định kỳ nội tiết lẫn tim mạch.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 468"
+    },
+    {
+      "ma": "TCC_TAT_ACH_09",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Đường hô hấp, răng xương và nguy cơ va chạm nhẹ khi di chuyển là những điểm cần lưu tâm, nhất là lúc làm việc quá sức. Nên bảo hộ cẩn thận khi lao động, tập thở sâu và đi khám định kỳ phổi cùng cơ xương khớp.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_10",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Hệ gan mật, tay chân và thần kinh dễ căng thẳng do suy nghĩ nhiều, đôi khi gây khó ngủ, mỏi khớp hoặc kém ăn. Nên giảm lo âu trước giờ ngủ, vận động nhẹ nhàng mỗi ngày và đi khám sớm khi thấy cơ thể suy nhược.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 466"
+    },
+    {
+      "ma": "TCC_TAT_ACH_11",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Cần chú ý sự cân bằng giữa hệ tiêu hoá, da liễu và đường tiết niệu sinh dục, dễ dị ứng da hoặc mệt mỏi khi sinh hoạt thiếu điều độ. Nên giữ vệ sinh sạch sẽ, ăn chín uống sôi và đi khám định kỳ để theo dõi sức khoẻ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 465"
+    },
+    {
+      "ma": "TCC_TAT_ACH_12",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Hệ dạ dày và đường tiêu hoá là trọng tâm, dễ đầy hơi, dư axit hoặc ăn uống kém ngon miệng khi giờ giấc sinh hoạt đảo lộn. Nên ăn đúng bữa, nhai kỹ, hạn chế đồ sống lạnh và đi khám định kỳ tiêu hoá.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 471–472"
+    },
+    {
+      "ma": "TCC_TAT_ACH_13",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Thể chất thiên về âm hàn, dễ tích ẩm gây nặng người, rối loạn tiêu hoá nhẹ hoặc suy giảm thị lực, thính lực khi tuổi cao. Nên tăng cường vận động ra mồ hôi nhẹ, giữ ấm cơ thể và đi khám mắt, tai cùng nội tiết định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 472–473"
+    },
+    {
+      "ma": "TCC_TAT_ACH_14",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Hệ huyết dịch, thận tiết niệu và sức khoẻ sinh sản rất nhạy cảm với lối sống thất thường hoặc căng thẳng kéo dài. Nên duy trì sinh hoạt lành mạnh, uống đủ nước, tránh làm việc quá sức và đi khám định kỳ thận và máu.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 471"
+    },
+    {
+      "ma": "TCC_TAT_ACH_15",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Hệ tiêu hoá trên, thực quản, vòm họng và đường hô hấp dễ viêm nhẹ, nhiệt miệng hoặc khó tiêu khi ăn đồ cay nóng, khô cứng. Nên uống nước ấm thường xuyên, giữ vệ sinh răng họng và đi khám sớm khi khàn tiếng hay đau họng lâu ngày.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_16",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Hệ tiết niệu, da liễu và đường ruột dễ nhạy cảm với độ ẩm và chế độ ăn uống, có thể gây mẩn ngứa, đầy hơi hoặc đau khớp khi trời ẩm. Nên giữ không gian sống khô thoáng, uống đủ nước và đi khám định kỳ hệ bài tiết.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 474–475"
+    },
+    {
+      "ma": "TCC_TAT_ACH_17",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Cần lưu ý hệ tiêu hoá dưới, bài tiết và tuần hoàn tim mạch, dễ đầy bụng, tiêu hoá chậm hoặc tức ngực khi ăn đồ lạnh, béo. Nên giữ ấm bụng, tập thể dục nhẹ hàng ngày và đi khám định kỳ tim mạch lẫn tiêu hoá.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_18",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Đường hô hấp, phế quản và các chấn thương cơ học do vật sắc nhọn hoặc va đập là điểm cần đề phòng. Nên tránh môi trường khói bụi, cẩn trọng khi dùng dụng cụ kim loại và đi khám phổi định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 468–469"
+    },
+    {
+      "ma": "TCC_TAT_ACH_19",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Thị lực, huyết áp và đường ruột đại tràng dễ biến động, đặc biệt khi làm việc dưới ánh sáng mạnh hoặc thức khuya liên tục. Nên cho mắt nghỉ ngơi theo chu kỳ, ăn nhiều chất xơ và đi khám mắt, đo huyết áp định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 467"
+    },
+    {
+      "ma": "TCC_TAT_ACH_20",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Hệ gan mật và thần kinh trung ương dễ bị quá tải khi suy nghĩ căng thẳng, dẫn đến mất ngủ, chóng mặt nhẹ hoặc kém hấp thu. Nên duy trì giờ ngủ cố định, hạn chế chất kích thích và đi khám định kỳ chức năng gan.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 466"
+    },
+    {
+      "ma": "TCC_TAT_ACH_21",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Hệ tỳ vị và dạ dày dễ quá tải nếu ăn uống dư thừa chất béo, ngọt hoặc ăn không đúng giờ, đôi khi gây viêm loét dạ dày. Nên kiểm soát khẩu phần, tăng rau xanh, vận động sau ăn và đi khám định kỳ hệ tiêu hoá.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 465"
+    },
+    {
+      "ma": "TCC_TAT_ACH_22",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Cơ thể dễ mệt mỏi về thần kinh, ngủ không sâu giấc, mỏi mắt hoặc da nhạy cảm khi thời tiết nồm ẩm. Nên giữ tinh thần thoải mái, bổ sung nước và dưỡng chất nhẹ nhàng, đồng thời đi khám tổng quát định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 472–473"
+    },
+    {
+      "ma": "TCC_TAT_ACH_23",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ gan mật, tiêu hoá và da liễu dễ nóng trong, nổi mẩn hoặc đau đầu nhẹ nếu sinh hoạt thiếu điều độ và căng thẳng kéo dài. Nên ăn uống thanh mát, hạn chế thức khuya và đi khám định kỳ gan mật.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 473–474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_24",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Đường họng, thực quản và khí quản dễ bị kích ứng khi thay đổi thời tiết hoặc tiếp xúc khói bụi, kèm theo cảm giác khó tiêu. Nên súc miệng nước muối ấm, tránh đồ quá nóng hay quá lạnh và đi khám tai mũi họng định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_25",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Hệ bài tiết, chuyển hoá đường huyết, túi mật và làn da là những vùng nhạy cảm, dễ dị ứng da hoặc rối loạn chuyển hoá nếu ăn nhiều đồ ngọt. Nên giảm đường và muối, uống đủ nước và đi khám định kỳ đường huyết, thận mật.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 471"
+    },
+    {
+      "ma": "TCC_TAT_ACH_26",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Nền tảng sức khoẻ nhìn chung khá vững, nếu có mệt mỏi thường liên quan đến dạ dày, xoang mũi hoặc căng cơ khớp nhẹ và hồi phục tốt. Nên giữ thói quen ăn uống lành mạnh, giữ ấm mũi họng và đi khám định kỳ mỗi năm.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 475–476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_27",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Hệ đường ruột, tiêu hoá dưới và đường hô hấp dễ phát sinh viêm nhẹ hoặc khó chịu khi ăn đồ cay nóng, uống ít nước. Nên tăng cường chất xơ, tránh ngồi một chỗ quá lâu và đi khám định kỳ tiêu hoá lẫn hô hấp.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_28",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Hệ bài tiết, bàng quang và khí quản dễ nhạy cảm khi nhiễm lạnh hoặc nhịn tiểu, đôi khi gây mệt mỏi và rối loạn tiêu hoá nhẹ. Nên uống đủ nước ấm, không nhịn tiểu, giữ ấm cổ ngực và đi khám định kỳ đường tiết niệu.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 469–470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_29",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ hô hấp, phế quản và mũi họng dễ nhạy cảm với bụi mịn và gió lạnh, có xu hướng ho kéo dài hoặc chảy máu cam nhẹ khi cơ thể nóng khô. Nên đeo khẩu trang nơi bụi bặm, tập hít thở sâu và đi khám hô hấp định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 468–469"
+    },
+    {
+      "ma": "TCC_TAT_ACH_30",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Thị lực, huyết áp và đường hô hấp dễ chịu tác động bởi nhịp sinh hoạt thất thường, hay hoa mắt hoặc mỏi mắt khi nhìn màn hình lâu. Nên phân bổ thời gian làm việc hợp lý, bảo vệ mắt và đi khám mắt, tim mạch định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 467"
+    },
+    {
+      "ma": "TCC_TAT_ACH_31",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Cơ thể dễ gặp tình trạng hao tổn sức lực, nhạy cảm về chuyển hoá, răng miệng và da khi thay đổi môi trường đột ngột. Nên giữ nếp ăn ngủ ổn định, tránh thức khuya liên tiếp và đi khám tổng quát định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 477"
+    },
+    {
+      "ma": "TCC_TAT_ACH_32",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Hệ thần kinh, gan mật và các khớp tay chân dễ mỏi khi làm việc trí óc cường độ cao hoặc vận động sai tư thế. Nên xen kẽ nghỉ ngắn giữa giờ làm, tập giãn khớp nhẹ và đi khám sớm khi thấy đau mỏi kéo dài.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 466"
+    },
+    {
+      "ma": "TCC_TAT_ACH_33",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Sức khoẻ thận tiết niệu, sinh lý và hệ gan dễ suy giảm nếu sinh hoạt thiếu tiết độ hoặc lạm dụng chất kích thích. Nên duy trì lối sống điều độ, ngủ sớm, tập thể thao đều và đi khám định kỳ chức năng gan thận.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 465"
+    },
+    {
+      "ma": "TCC_TAT_ACH_34",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ tiêu hoá, dạ dày và đường hô hấp trên dễ khó chịu, hay ợ hơi, nhiệt miệng hoặc viêm họng khi chịu áp lực công việc. Nên ăn chậm, tránh bỏ bữa, giữ ấm vùng cổ và đi khám sớm nếu triệu chứng lặp lại.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_35",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Cần lưu ý hệ bài tiết, xương khớp và sức đề kháng khi thời tiết ẩm lạnh, dễ mỏi lưng, đau khớp hoặc dị ứng ngoài da. Nên giữ ấm cơ thể, vận động đều đặn và đi khám định kỳ xương khớp cùng hệ tiết niệu.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 474–475"
+    },
+    {
+      "ma": "TCC_TAT_ACH_36",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Thể chất có sức đề kháng khá ổn định, điểm cần quan tâm chủ yếu là dạ dày, vùng xoang mũi và nội tiết khi làm việc quá sức. Nên ăn uống thanh đạm, tránh dùng thuốc tuỳ tiện và đi khám sức khoẻ định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 475–476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_37",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Đường hô hấp trên, mũi xoang, phổi và xương khớp dễ nhạy cảm, hay viêm mũi dị ứng hoặc đau nhức khi va chạm mạnh. Nên giữ sạch mũi họng, cẩn trọng lúc đi lại và đi khám tai mũi họng cùng hô hấp định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 471"
+    },
+    {
+      "ma": "TCC_TAT_ACH_38",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ tiết niệu, thận khí và khả năng giữ nước của cơ thể dễ rối loạn khi làm việc căng thẳng hoặc uống ít nước. Nên duy trì thói quen uống nước đều trong ngày, ngủ đủ giấc và đi khám định kỳ đường tiết niệu.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 469–470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_39",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Cần chú ý sức khoẻ răng lợi, nha chu, đường hô hấp và nguy cơ trầy xước ngoài da khi thao tác nhanh. Nên chăm sóc răng miệng kỹ, lấy cao răng đều đặn, cẩn thận khi vận động và đi khám nha khoa lẫn tổng quát định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 469"
+    },
+    {
+      "ma": "TCC_TAT_ACH_40",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Thị lực và huyết áp dễ tăng giảm thất thường, dễ đau đầu, choáng nhẹ hoặc nóng trong khi phơi nắng lâu hay làm việc căng thẳng. Nên hạn chế nắng gắt, giảm muối trong bữa ăn và đi khám mắt, đo huyết áp định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 467"
+    },
+    {
+      "ma": "TCC_TAT_ACH_41",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Hệ dạ dày và tiêu hoá là điểm cần giữ gìn, dễ đầy bụng, lạnh bụng hoặc trào ngược nhẹ khi ăn uống thất thường. Nên ăn thức ăn ấm nóng, chia bữa hợp lý và đi khám tiêu hoá định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 471–472"
+    },
+    {
+      "ma": "TCC_TAT_ACH_42",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Hệ thần kinh, giấc ngủ và nội tiết dễ mất cân bằng, hay mệt mỏi âm ỉ, giảm tập trung hoặc rối loạn chu kỳ sinh học khi lo nghĩ nhiều. Nên giữ nhịp ngủ nghỉ đều, thư giãn tinh thần và đi khám định kỳ nội tiết.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 466–467"
+    },
+    {
+      "ma": "TCC_TAT_ACH_43",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ bài tiết, bàng quang và da liễu dễ bị ảnh hưởng bởi độ ẩm và chế độ ăn uống, có thể gây mẩn ngứa hoặc khó tiêu nhẹ. Nên uống nhiều nước lọc, giữ vệ sinh da sạch thoáng và đi khám định kỳ hệ tiết niệu.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 466"
+    },
+    {
+      "ma": "TCC_TAT_ACH_44",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Cần để ý hệ tiêu hoá, thần kinh ngoại biên và các cơn đau nhức âm ỉ khi trời trở lạnh, dù khả năng hồi phục chung khá tốt. Nên giữ ấm tay chân, tránh tự ý dùng thuốc và đi khám định kỳ khi thấy cơ thể mệt kéo dài.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 475–476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_45",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Hệ hô hấp, phế quản và các chấn thương nhẹ khi vận động mạnh là điểm cần phòng ngừa, nhất là lúc thời tiết giao mùa. Nên khởi động kỹ trước khi tập thể thao, giữ ấm phổi và đi khám hô hấp định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 476"
+    },
+    {
+      "ma": "TCC_TAT_ACH_46",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Hệ huyết dịch, tuần hoàn và đường hô hấp dễ nhạy cảm với áp lực và nhiệt độ, đôi khi nổi mụn nóng, chảy máu cam hoặc mệt mỏi khi thiếu ngủ. Nên ăn mát, uống đủ nước, giữ tinh thần bình tĩnh và đi khám máu định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 470–471"
+    },
+    {
+      "ma": "TCC_TAT_ACH_47",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Thể chất dễ tiêu hao năng lượng nhanh, nhạy cảm với các vấn đề răng lợi, xương khớp và rối loạn chuyển hoá khi sinh hoạt thất thường. Nên ăn đủ chất, nghỉ ngơi kịp lúc và đi khám tổng quát định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 477"
+    },
+    {
+      "ma": "TCC_TAT_ACH_48",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Hệ tiết niệu, thận khí và đường tiêu hoá dễ suy yếu khi làm việc kéo dài không nghỉ, gây mệt mỏi, tiểu đêm hoặc rối loạn tiêu hoá nhẹ. Nên giảm đồ uống kích thích buổi tối, giữ ấm lưng bụng và đi khám định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 469–470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_49",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Đường hô hấp, phế quản và dạ dày có sự liên đới chặt chẽ, dễ ho có đờm hoặc khó thở nhẹ khi trời ẩm lạnh hay ăn uống không hợp. Nên tránh khói thuốc, tập thở đều mỗi sáng và đi khám định kỳ hô hấp lẫn tiêu hoá.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 469"
+    },
+    {
+      "ma": "TCC_TAT_ACH_50",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Cần chú ý sự cân bằng nội tiết, thị lực và chứng đau nửa đầu, dễ mất ngủ hoặc mệt mỏi khi nhịp sinh học bị xáo trộn. Nên điều chỉnh giờ ngủ cố định, hạn chế thức khuya và đi khám mắt cùng nội tiết định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 468"
+    },
+    {
+      "ma": "TCC_TAT_ACH_51",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Hệ gan mật, tiêu hoá và chức năng thận dễ chịu tải nặng nếu ăn uống nhiều đạm béo hoặc sinh hoạt thiếu giờ giấc. Nên duy trì thực đơn cân bằng, tập thể dục thường xuyên và đi khám định kỳ gan mật.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 473–474"
+    },
+    {
+      "ma": "TCC_TAT_ACH_52",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Hệ gan và dạ dày dễ mất hoà hợp, hay đầy hơi, tức ngực, đau thượng vị hoặc choáng nhẹ khi căng thẳng tâm lý. Nên ăn uống nhẹ nhàng, giữ tinh thần thư giãn sau bữa ăn và đi khám sớm khi đau dạ dày tái diễn.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 467"
+    },
+    {
+      "ma": "TCC_TAT_ACH_53",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Hệ tiêu hoá và đường hô hấp có mối liên hệ chặt, ăn uống kém hoặc quá tải đều dễ kéo theo mệt phổi và rối loạn đại tràng. Nên ăn chín uống sôi, chia nhỏ bữa và đi khám định kỳ cả tiêu hoá lẫn hô hấp.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 466"
+    },
+    {
+      "ma": "TCC_TAT_ACH_54",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Cần lưu ý vùng đầu mặt khi đi lại, sức khoẻ đường tiết niệu, sỏi mật hoặc da liễu khi uống ít nước và làm việc căng thẳng. Nên cẩn thận lúc tham gia giao thông, uống đủ nước mỗi ngày và đi khám định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 471"
+    },
+    {
+      "ma": "TCC_TAT_ACH_55",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Tật Ách",
+      "y_chinh": "Dạ dày và khả năng tiêu hoá thức ăn là trọng tâm, dễ đầy chướng hoặc khó hấp thu khi ăn vội vàng, bỏ bữa. Nên duy trì giờ ăn cố định, chọn thực phẩm dễ tiêu và đi khám tiêu hoá định kỳ.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 471–472"
+    },
+    {
+      "ma": "TCC_TAT_ACH_56",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Tật Ách",
+      "y_chinh": "Cơ thể dễ tích ẩm, phù nhẹ, mỏi tứ chi hoặc giảm thị lực nhẹ khi thiếu vận động và thức khuya kéo dài. Nên đi bộ đều đặn mỗi ngày, giảm đồ ăn mặn và đi khám định kỳ thận, mắt cùng gan.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 470"
+    },
+    {
+      "ma": "TCC_TAT_ACH_57",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Tật Ách",
+      "y_chinh": "Cần để ý sự cân bằng giữa hệ hô hấp và gan mật, dễ nóng trong, ho khan hoặc chấn thương nhẹ khi vận động quá sức. Nên tránh làm việc kiệt sức, bảo vệ đường thở và đi khám định kỳ phổi và gan.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 473"
+    },
+    {
+      "ma": "TCC_TAT_ACH_58",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Tật Ách",
+      "y_chinh": "Huyết áp, đường huyết, vùng miệng họng và đường hô hấp dễ dao động tuỳ theo thể trạng nóng hay lạnh. Nên theo dõi chỉ số huyết áp thường xuyên, ăn uống điều độ và đi khám định kỳ tim mạch cùng tai mũi họng.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 468"
+    },
+    {
+      "ma": "TCC_TAT_ACH_59",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Tật Ách",
+      "y_chinh": "Hệ bài tiết, da liễu và đường tiêu hoá dễ chịu tác động từ môi trường ẩm và chế độ ăn uống, có thể gây đau lưng nhẹ hoặc nổi mẩn. Nên uống đủ nước, giữ ấm khớp và đi khám định kỳ sức khoẻ tổng quát.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 474–475"
+    },
+    {
+      "ma": "TCC_TAT_ACH_60",
+      "cung": "Tật Ách",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Tật Ách",
+      "y_chinh": "Hệ tiêu hoá, dạ dày, tay chân và nội tiết dễ nhạy cảm khi lo nghĩ quá mức hoặc thay đổi sinh hoạt đột ngột. Nên giữ nhịp sống khoan thai, tránh để bụng đói quá lâu và đi khám định kỳ tiêu hoá cùng nội tiết.",
+      "linh_vuc": [
+        "suc_khoe"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 467"
     }
   ]
 }
