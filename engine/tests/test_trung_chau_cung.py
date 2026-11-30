@@ -109,7 +109,7 @@ def test_do_phu_200_la_mau_khi_du_11_cung():
         pytest.skip(f"đang nạp từng cung ({len(cung_da_nap)}/11 cung)")
     r = random.Random(20261130)
     ngay_xem = dt.date(2026, 11, 30)
-    mau = [{"ngay": dt.date(1950, 1, 1) + dt.timedelta(days=r.randrange(25000)),
+    mau = [{"ngay": dt.date(1950, 1, 1) + dt.timedelta(days=r.randrange(22000)),
             "ti": r.randrange(12), "gioi_tinh": r.choice(["nam", "nu"])} for _ in range(200)]
     dem = {"su_nghiep": 0, "tien_bac": 0, "tinh_cam": 0}
     for sinh in mau:

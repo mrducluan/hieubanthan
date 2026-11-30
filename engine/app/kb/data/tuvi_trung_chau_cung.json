@@ -11391,6 +11391,1110 @@
       ],
       "huong": "trung_tinh",
       "trang": "tr. 368"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_01",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn có khí chất cao và giàu tự trọng, dễ được nể trọng nhưng cũng dễ tự thấy cô đơn hoặc quá chủ quan khi thiếu người sẻ chia. Nên mở lòng đón nhận góc nhìn khác và dành thời gian tĩnh tâm mỗi ngày để bớt tự tạo áp lực.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 566"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_02",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn có thói quen tự tay lo liệu mọi việc, ít khi yên tâm giao phó cho người khác nên tâm trí hay bận rộn và dễ đổi ý khi căng thẳng. Nên tập buông bớt việc nhỏ, chia sẻ trách nhiệm và dành khoảng nghỉ cố định vào cuối tuần.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 580"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_03",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có khả năng tìm thấy sự thư thái ngay cả giữa lịch trình bận rộn, bề ngoài dễ gần nhưng bên trong rất coi trọng lòng tự trọng. Nên duy trì một thú vui tao nhã như đọc sách hoặc vẽ để nuôi dưỡng sự an ổn tinh thần.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_04",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn yêu sự yên tĩnh, có khả năng lập kế hoạch kín đáo và tìm được góc bình yên giữa chốn ồn ào, dù sức cạnh tranh không quá quyết liệt. Nên dành thời gian thiền nhẹ hoặc đi bộ yên tĩnh để đầu óc luôn sáng rõ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 575–576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_05",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu sức sống, ham trải nghiệm và dễ say mê một sở thích nổi bật như nghệ thuật, giao lưu hoặc khẳng định danh tiếng, song cũng dễ sa vào hưởng thụ quá đà. Nên chọn thú vui lành mạnh và đặt giới hạn giờ nghỉ ngơi rõ ràng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_06",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Cảm xúc của bạn dễ có khoảng trầm kín đáo, đôi khi vướng vào những nỗi buồn khó nói hoặc chuyện tình cảm day dứt làm hao tổn tinh thần. Nên viết nhật ký hoặc trò chuyện với người tin cậy để giải toả thay vì giữ kín một mình.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 573"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_07",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Tâm lý bạn đôi lúc dễ bị cuốn theo nhịp xung quanh hoặc hay suy nghĩ nhiều hơn là bắt tay hành động ngay, nhưng biết tận dụng thời cơ khi đủ tỉnh táo. Nên lập danh sách ba việc ưu tiên mỗi sáng để giữ đầu óc tập trung.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 572"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_08",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu lòng tự trọng, thích suy ngẫm sâu về học thuật hoặc các vấn đề xã hội, nhưng nếu quá cố chấp hoặc hay đứng ra lo thay người khác lại dễ tự chuốc phiền muộn. Nên giữ vai trò tư vấn nhẹ nhàng và dành thời gian thư giãn đầu óc.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_09",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có lý tưởng riêng nhưng hay tất bật, khó ngồi yên và đôi khi cảm thấy công sức chưa được nhìn nhận xứng đáng nên dễ sinh bực dọc. Nên chậm lại trước các quyết định lớn và giữ thói quen vận động nhẹ để xả căng thẳng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 579–580"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_10",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Tâm trí bạn rất linh hoạt, nhiều mối quan tâm nhưng dễ phân tán hoặc suy nghĩ quẩn quanh thành lo âu nếu làm quá nhiều việc cùng lúc. Nên tập trung làm trọn từng việc một và tắt thiết bị điện tử trước giờ ngủ để dễ an giấc.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 568"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_11",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu óc sáng tạo và thích tự tay tạo dựng điều mới mẻ, nhưng lại ít yên tâm giao việc và dễ thấy tù túng khi mọi thứ đi vào lối mòn. Nên đặt lịch nghỉ ngắn giữa các chặng làm việc và học cách tin tưởng người cộng sự.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 566–567"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_12",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bề ngoài bạn có vẻ thong thả nhưng trong lòng vẫn hay suy tính, coi trọng chữ tín và danh dự nên đôi khi tự làm mình mệt mỏi vì quá cẩn trọng. Nên thả lỏng bớt tiêu chuẩn hoàn hảo và dành thời gian nghỉ ngơi thật sự vào buổi tối.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 574–575"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_13",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có tư duy linh hoạt, biết xoay xở trong hoàn cảnh thay đổi và vẫn giữ được nét trầm tĩnh bên trong, nhưng khi bất an lại dễ bồn chồn khó yên. Nên duy trì lịch sinh hoạt đều đặn và chọn không gian sống gọn gàng, yên ả.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 575–576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_14",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn biết tự tạo niềm vui tinh thần qua nghệ thuật hoặc giao tiếp xã hội, nhưng khi căng thẳng dễ chạy theo những cuộc hẹn xã giao vô bổ làm kiệt sức. Nên lọc bớt lịch gặp gỡ không cần thiết và dành buổi tối cho sở thích riêng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_15",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bạn thường hao tâm tổn sức vì hay tự tay kiểm soát từ việc lớn đến việc nhỏ, đôi lúc quyết định hơi vội rồi lại hối tiếc và suy nghĩ mãi không dứt. Nên dừng lại kiểm tra kỹ trước khi chốt việc và tập bỏ qua những chi tiết vụn vặt.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 577"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_16",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu tinh thần trách nhiệm, sẵn lòng gánh vác nhưng khi đứng trước lựa chọn lớn lại dễ do dự hoặc chịu tác động từ ý kiến người ngoài. Nên rèn thói quen tự ghi ra ưu nhược điểm của từng phương án trước khi quyết định.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 577–578"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_17",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn vốn hướng đến sự an nhàn, khéo léo ngoài mềm trong cứng và có đầu óc quyết đoán khi cần, song cũng cần tránh tâm lý ỷ lại hoặc chần chừ quá lâu. Nên giữ nhịp làm việc vừa phải kết hợp đọc sách hoặc nghe nhạc thư giãn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 573"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_18",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn năng động, thích bận rộn và có thể có gu thưởng thức ẩm thực tinh tế, nhưng nếu cứ chạy theo việc liên tục sẽ dễ rơi vào trạng thái vừa mệt thân vừa mỏi trí. Nên sắp xếp ngày nghỉ trọn vẹn không công việc để hồi phục sức lực.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 571"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_19",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có tính cách cởi mở, thích hoạt động hơn ngồi yên và hay muốn mọi việc phải thật trọn vẹn nên dễ tự tạo sự bận rộn cho mình. Nên cho phép bản thân nghỉ ngơi sớm hơn mỗi tối và học cách chấp nhận mức vừa đủ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 569–570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_20",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Đầu óc bạn xoay chuyển nhanh và nhạy bén, nhưng dễ nảy sinh lo nghĩ triền miên, hay tự hỏi đi hỏi lại một vấn đề đến mức mệt mỏi. Nên giới hạn thời gian suy nghĩ cho mỗi quyết định và đi dạo ngoài trời khi thấy đầu óc quá tải.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 568"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_21",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn có nền tảng tinh thần rộng rãi, độ lượng khi tâm thế vững vàng, nhưng nếu thiếu sự tự tin lại dễ do dự, lo xa hoặc chỉ nghĩ đến phần an toàn của mình. Nên rèn thói quen ra quyết định dứt khoát và chia sẻ nhiều hơn với người thân.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 567"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_22",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn có khả năng suy tính, sắp xếp kế hoạch chu đáo và yêu sự thanh tịnh, nhưng khi tâm trạng đi xuống dễ rơi vào cảm giác cô đơn hoặc hời hợt. Nên giữ kết nối với vài người bạn tâm giao và duy trì một thú vui sáng tạo nhẹ nhàng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 575–576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_23",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn ưa cảm giác mới mẻ, thích nắm bắt cơ hội nhanh và dễ bị cuốn theo nhịp sống sôi động, nhưng về lâu dài lại tìm thấy sự bình yên ở lối sống giản dị. Nên tránh quyết định bốc đồng vì hưng phấn và tập thói quen đi ngủ đúng giờ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_24",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn dễ tốn nhiều tâm sức cho những chuyện vụn vặt và hay lo âu kéo dài khi mọi việc không đúng như kỳ vọng ban đầu. Nên học cách uỷ thác phần việc nhỏ, giảm bớt soi xét và dành ít nhất nửa giờ mỗi ngày để thư giãn hoàn toàn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 577"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_25",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn điềm đạm, có gu thẩm mỹ tinh tế và hay quan tâm đến đời sống xã hội, nhưng khi chịu áp lực tâm lý lại dễ thu mình hoặc có phản ứng khó đoán. Nên giữ môi trường sống nhẹ nhàng và duy trì hoạt động nghệ thuật yêu thích.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_26",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn coi trọng đời sống tinh thần thanh cao, thích sự thong dong và hay suy ngẫm về triết lý sống, nhưng khi rơi vào lo lắng dễ mất phương hướng. Nên giữ lịch sinh hoạt điều độ và tránh ôm đồm những việc không thuộc trách nhiệm của mình.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 578–579"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_27",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu nhiệt huyết, thích bận rộn và sẵn lòng tính toán giúp người khác, nhưng cũng dễ vội vàng ra quyết định rồi mới thấy bất an. Nên tập thói quen suy nghĩ kỹ qua một đêm trước việc lớn và dành thời gian nghỉ ngơi yên tĩnh.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 579–580"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_28",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Đời sống tinh thần của bạn khá phong phú, yêu thích âm nhạc và những thú vui tao nhã, nhưng khi thiếu định hướng lại dễ mơ mộng xa rời thực tế. Nên kết hợp sở thích nghệ thuật với nếp sinh hoạt ngăn nắp để tâm trạng luôn ổn định.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 572"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_29",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có xu hướng gắn sự an tâm tinh thần với nền tảng vật chất vững chắc, nên dù cuộc sống khá đủ đầy đôi khi vẫn hay lo xa và khó thật sự thả lỏng. Nên tách bạch giá trị bản thân với con số tài chính và dành thời gian tận hưởng hiện tại.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 571"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_30",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn giàu nhiệt tình và dễ được ghi nhận nhờ khả năng diễn đạt, nhưng cũng hay bận tâm quá mức khiến tinh thần khó yên tĩnh, dễ chạnh lòng khi lý tưởng chưa thành. Nên tập hít thở sâu khi căng thẳng và chia sẻ áp lực cùng người thân.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 569–570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_31",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Khi tinh thần vững, bạn rất quyết đoán và giàu sáng kiến, nhưng lúc bất ổn lại dễ bảo thủ, tự làm mình mệt vì cứ muốn thay đổi liên tục. Nên giữ một nguyên tắc sống đơn giản, tránh tự gây áp lực và chăm sóc giấc ngủ đều đặn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 580"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_32",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Đầu óc bạn thích suy ngẫm sâu, có duyên với các chủ đề triết lý hoặc quản lý, nhưng nếu suy nghĩ quá mức rất dễ rơi vào mất ngủ hoặc cảm giác trống rỗng. Nên giảm bớt lo toan vào buổi tối và duy trì thói quen vận động nhẹ hằng ngày.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 568–569"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_33",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn có tư duy năng động, thích cái đẹp, cập nhật xu hướng và biết cách tận hưởng cuộc sống, nhưng khi thiếu quyết đoán dễ hối tiếc hoặc tự làm mình mệt vì kỳ vọng quá cao. Nên đặt mục tiêu vừa sức và chọn thú vui tinh thần thanh lịch.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 567"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_34",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn thường hay để tâm đến từng chi tiết nhỏ và khó chấp nhận cách làm khác với ý mình, nên dễ tự tạo áp lực và mệt mỏi tinh thần. Nên tập lắng nghe ý kiến khác một cách cởi mở và dành thời gian rời khỏi công việc vào cuối ngày.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 577"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_35",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn có lòng trắc ẩn và tinh thần công bằng rất rõ, nhưng khi đứng giữa cảm xúc và lý trí đôi lúc dễ dao động hoặc mang tâm lý lo âu kéo dài. Nên tránh để chuyện của người khác chiếm hết tâm trí và giữ thói quen thư giãn cuối ngày.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 577–578"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_36",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bạn có phong thái điềm đạm, yêu đời sống tinh thần tao nhã và hợp với việc nghiên cứu, đọc sách hoặc tìm hiểu triết lý, nhưng đôi lúc lại dễ tự ái hoặc ngại việc vụn vặt. Nên giữ sự cởi mở với đời sống thường ngày và vận động nhẹ đều đặn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 578–579"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_37",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn hay suy nghĩ miên man dù đôi khi chưa tìm ra hướng giải quyết rõ ràng, dễ nhìn sự việc theo chiều hướng lo lắng và căng thẳng vì chuyện nhỏ. Nên viết rõ vấn đề ra giấy để nhìn khách quan hơn và tìm một bộ môn nghệ thuật giúp thư giãn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_38",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn vốn yêu sự nhẹ nhàng và dễ tìm thấy niềm vui từ âm nhạc, nghệ thuật, nhưng đôi lúc lại suy nghĩ quá nhiều hoặc hay mơ mộng khiến tâm trạng thiếu ổn định. Nên giữ nếp sinh hoạt đều đặn và tránh thức khuya suy nghĩ chuyện chưa tới.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 572"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_39",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn hay trăn trở, khó yên vị lâu một chỗ và đôi lúc thấy thiếu mục tiêu rõ ràng, nhưng bù lại có góc nhìn sắc sảo, biết phá vỡ bế tắc khi cần. Nên chọn một hướng đi dài hạn cụ thể và dành thời gian nghỉ ngơi tách khỏi công việc.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 571"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_40",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bạn có tinh thần nhiệt huyết, tự trọng cao nhưng khó ngồi yên, dễ lo âu vì những chuyện nhỏ nhặt hoặc tự tạo áp lực khi muốn mọi thứ thật hoàn hảo. Nên dành thời gian sinh hoạt ngoài trời nhẹ nhàng và tập buông bớt việc không cần thiết.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 569–570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_41",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn sống cẩn trọng, có lòng nhân hậu và biết suy tính sâu xa, nhưng đôi khi hơi bốc đồng muốn thay đổi quyết định giữa chừng rồi lại tự thấy bất an. Nên giữ vững kế hoạch đã chọn và dành thời gian yên tĩnh mỗi tối để ổn định tinh thần.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 574–575"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_42",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn có trực giác nhạy bén, vừa hoà đồng khi giao tiếp vừa cần một khoảng trời riêng để nạp lại năng lượng, sở thích đa dạng và giàu chất nghệ sĩ. Nên chọn một hai sở thích chính để theo đuổi sâu và tránh để đầu óc bị quá tải thông tin.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 569"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_43",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có tấm lòng rộng rãi, thích đóng góp cho cộng đồng và có năng lực sáng tạo tốt, nhưng đôi khi lòng tự trọng cao lại khiến bạn dễ đa nghi hoặc tự áp lực. Nên giữ tâm thế cởi mở, tham gia hoạt động thiện nguyện nhẹ nhàng để thấy bình an.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 567"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_44",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn thích tự do, dễ thấy chán nản khi bị gò bó lâu trong một khuôn khổ nên tâm trí hay muốn dịch chuyển hoặc đổi hướng giữa chừng. Nên tạo thói quen hoàn thành từng chặng nhỏ rõ ràng và nghỉ ngơi điều độ để giữ sự tập trung.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 578–579"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_45",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bạn có hoài bão lớn nhưng hay vội vàng ra quyết định rồi sau đó lại băn khoăn, đôi lúc cảm thấy bồn chồn và khó tận hưởng sự nhàn rỗi. Nên rèn thói quen lắng nghe cảm xúc trước khi hành động và dành thời gian thư giãn cùng gia đình.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 579"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_46",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn thường tìm thấy hứng thú từ sự bận rộn, có năng khiếu thẩm mỹ như hội hoạ hoặc nhiếp ảnh, nhưng khi căng thẳng dễ lo âu quá mức dẫn đến khó ngủ. Nên sắp xếp giờ nghỉ ngơi khoa học và nuôi dưỡng sở thích nghệ thuật để xả stress.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 573–574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_47",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có nhiều ý tưởng mới và lòng tự tin cao, nhưng đôi khi hơi tự đề cao góc nhìn của mình hoặc thấy áp lực muốn thay đổi hiện trạng mà chưa kịp hành động. Nên lắng nghe phản hồi xung quanh và giải toả căng thẳng bằng thể thao nhẹ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 580"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_48",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn phóng khoáng, dễ cảm nhận cái đẹp và yêu sự nhẹ nhàng, nhưng đôi lúc hay chần chừ hoặc chạy theo cảm hứng nhất thời nên tâm trạng thiếu ổn định. Nên lập thời gian biểu sinh hoạt gọn gàng và ưu tiên giấc ngủ đủ mỗi đêm.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 572–573"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_49",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Bề ngoài cuộc sống của bạn khá ổn định nhưng bên trong đầu óc vẫn hay bận rộn với công việc, quản lý và tính toán thực tế nên ít khi thật sự thư thái. Nên đặt ranh giới giờ làm việc rõ ràng và dành buổi tối cho gia đình, sở thích riêng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 571"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_50",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn có khả năng tìm thấy sự thư giãn ngay giữa lịch trình bận rộn, có gu sống tinh tế và biết tận hưởng khoảnh khắc bình yên, chỉ cần tránh lúc tự ti hoặc chùn bước. Nên giữ nếp sinh hoạt điều độ và tự ghi nhận nỗ lực mỗi ngày.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_51",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn yêu thích sự sôi nổi, có khiếu thưởng thức nghệ thuật và dễ đặt nặng mục tiêu thực tế, nhưng nếu chạy theo quá nhiều cuộc giao lưu sẽ dễ kiệt sức. Nên chọn lọc hoạt động giải trí lành mạnh và dành thời gian tĩnh lặng cho bản thân.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 576"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_52",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Tâm trí bạn rất sắc bén nhưng dễ dao động, hay thay đổi quyết định giữa chừng hoặc tự làm mình mệt vì suy nghĩ quá nhiều chiều. Nên chốt kế hoạch bằng văn bản ngắn gọn, tránh nghe quá nhiều luồng ý kiến và nghỉ ngơi đúng giờ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 568"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_53",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn có chủ kiến rất mạnh, yêu ghét phân minh và làm việc quyết liệt, nhưng nếu quá căng thẳng hoặc chạy theo quyền lực dễ thấy trống rỗng vào trung niên. Nên giữ thái độ mềm mỏng hơn, trau dồi thú vui thanh nhã và nghỉ ngơi đều đặn.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 567–568"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_54",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn chăm chỉ, không ngại vất vả và có sức bật tốt khi gặp việc đúng sở trường, nhưng đầu óc lại ít khi chịu nghỉ và dễ nảy sinh ý muốn thay đổi liên tục. Nên cho phép mình chậm lại giữa các dự án để nạp lại năng lượng tinh thần.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 574"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_55",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Phúc Đức",
+      "y_chinh": "Bạn có tinh thần cầu tiến, độ lượng và giàu năng lực tổ chức khi tự tin vào bản thân, chỉ cần tránh để những lúc thiếu điểm tựa làm giảm nhuệ khí. Nên duy trì thói quen đọc sách, vận động đều để giữ tinh thần vững vàng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 575"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_56",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Phúc Đức",
+      "y_chinh": "Nội tâm bạn hướng đến sự bình yên, nhẹ nhàng và dễ hài lòng với những niềm vui giản dị, nhưng đôi khi hơi vô tư quá mức hoặc dễ bị cảm xúc làm mờ lý trí. Nên giữ thói quen nhìn lại việc trong ngày một cách tỉnh táo trước khi đi ngủ.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 573"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_57",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Phúc Đức",
+      "y_chinh": "Bạn thích tận hưởng đời sống vật chất và các cuộc gặp gỡ vui vẻ, có gu thẩm mỹ khá tốt nếu biết tiết chế, nhưng dễ chạy theo niềm vui ngắn hạn mà quên chăm sóc chiều sâu tinh thần. Nên giữ chừng mực trong chi tiêu và giải trí.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 571–572"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_58",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Phúc Đức",
+      "y_chinh": "Bạn hay suy nghĩ nhiều về công việc và dễ được hài lòng tinh thần khi khả năng ăn nói, ngoại ngữ của mình được ghi nhận, song khi căng thẳng lại dễ tự ti hoặc thấy bị áp lực. Nên tập thả lỏng sau giờ làm và tránh ôm việc về nhà.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 570"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_59",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Phúc Đức",
+      "y_chinh": "Bạn có góc nhìn phản biện sắc bén và tinh thần trách nhiệm cao khi giữ được sự điềm tĩnh, nhưng nếu nóng vội dễ trở nên cực đoan hoặc tự chuốc thêm phiền phức. Nên rèn thói quen lắng nghe hai chiều và thư giãn bằng các hoạt động nhẹ nhàng.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 577–578"
+    },
+    {
+      "ma": "TCC_PHUC_DUC_60",
+      "cung": "Phúc Đức",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Phúc Đức",
+      "y_chinh": "Bạn có khả năng tự tìm thấy niềm vui tinh thần, hợp suy nghĩ về kế hoạch, quản lý hoặc triết lý sâu sắc, nhưng khi áp lực lại dễ rơi vào mất ngủ hoặc suy nghĩ lệch hướng. Nên giữ giờ đi ngủ cố định và tập thở thư giãn mỗi tối.",
+      "linh_vuc": [
+        "tinh_net"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 568–569"
     }
   ]
 }
