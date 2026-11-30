@@ -1,0 +1,19 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { baoCaoTuanMd, tepKbCuaMa } from "./kb-cua-ma.ts";
+
+test("mã hộp → tệp KB đúng mảng (sửa lỗi script cũ gán mọi mã lạ về Tử vi)", () => {
+  assert.equal(tepKbCuaMa("doi_song", "ds.bt.su_nghiep.vap.x", "battu"), "battu_doi_song_kb.json");
+  assert.equal(tepKbCuaMa("doi_song", "ds.cong_viec.hoi.nghe", "tuvi"), "tuvi_doi_song_kb.json");
+  assert.equal(tepKbCuaMa("doi_song", "ds.tarot.tra_loi.x", "tarot"), "tarot_kb.json");
+  assert.equal(tepKbCuaMa("phi_hoa", "mau.ky_xung.menh", "tuvi"), "tuvi_phi_hoa_kb.json");
+  assert.equal(tepKbCuaMa("hai_nguoi", "hn.menh.hop.nguoi_yeu", "tuvi"), "tuvi_hai_nguoi_kb.json");
+  assert.equal(tepKbCuaMa("la", "x.y", "tuvi"), null);
+});
+
+test("báo cáo tuần chỉ có mã + số, có đường sửa KB", () => {
+  const md = baoCaoTuanMd([{ mau: "ds.bt.tien_bac.vap.a", loai: "doi_song", mang: "battu", tong: 120, ti_le_dung: 0.31, ly_do: "dưới 40% đúng" }], "2026-11-30");
+  assert.match(md, /ds\.bt\.tien_bac\.vap\.a/);
+  assert.match(md, /\/quan-tri\/tri-thuc\/battu_doi_song_kb/);
+  assert.match(md, /31% đúng/);
+});
