@@ -408,10 +408,11 @@ def main() -> int:
 
     if args.tan_suat > 0:
         from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415
-        _, vuot = kiem_tan_suat_1000_la(
-            lambda pt: [x.get("ma", "") for x in (bbc.phat_hien_quy_tac(pt) or []) if isinstance(x, dict)],
+        ty_le, vuot = kiem_tan_suat_1000_la(
+            lambda pt: [s.ma for s in bbc.phat_hien_quy_tac(pt["ls"]["tru"], pt["than"])],
             so_la=args.tan_suat,
         )
+        print(f"Cửa 5 ({args.tan_suat} lá): {len(ty_le)} luật bắn, cao nhất={max(ty_le.values(), default=0.0)*100:.1f}%")
         loi_chan.extend(vuot)
 
     if canh_bao:
