@@ -234,5 +234,114 @@
     30
    ]
   ]
- }
+ },
+ "_ly_do": {
+  "sao_cung": {
+   "duong.2.15": {
+    "gio": "己卯",
+    "sach": 2,
+    "dung": 3,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.3.52": {
+    "gio": "丙辰",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.6.59": {
+    "gio": "癸亥",
+    "sach": 1,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.7.41": {
+    "gio": "乙巳",
+    "sach": 4,
+    "dung": 6,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.4.16": {
+    "gio": "庚辰",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.4.27": {
+    "gio": "辛卯",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.3.5": {
+    "gio": "己巳",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   }
+  },
+  "cua_cung": {
+   "duong.1.13": {
+    "gio": "丁丑",
+    "sach": 2,
+    "dung": 5,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần; ghi theo lệ cung 5 gửi Khôn (2) — không sai nghĩa, các dòng khác của bảng ghi 五"
+   },
+   "duong.2.30": {
+    "gio": "甲午",
+    "sach": 4,
+    "dung": 5,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.4.42": {
+    "gio": "丙午",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.7.23": {
+    "gio": "丁亥",
+    "sach": 2,
+    "dung": 3,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.7.48": {
+    "gio": "壬子",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.12": {
+    "gio": "丙子",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.52": {
+    "gio": "丙辰",
+    "sach": 5,
+    "dung": 6,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.59": {
+    "gio": "癸亥",
+    "sach": 5,
+    "dung": 4,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "am.5.57": {
+    "gio": "辛酉",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "am.1.49": {
+    "gio": "癸丑",
+    "sach": 5,
+    "dung": 6,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   }
+  }
+ },
+ "_ghi_chu_ly_do": "Lý do từng ô ghim, tính lại bằng chính bảng sách (tests/test_ky_mon_ban.py): sao_cung = cung khác mọi giờ cùng can của cục (can giờ nằm cố định một chỗ trên địa bàn); cua_cung = chỗ gãy chuỗi một bước mỗi giờ. \"dung\" là chữ số bảng sách tự suy ra từ các ô quanh nó, không lấy từ engine."
 }

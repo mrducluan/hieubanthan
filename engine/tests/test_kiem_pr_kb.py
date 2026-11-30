@@ -137,33 +137,73 @@ def test_green_khong_false_positive_tren_origin_main_4_mon_vi_en():
         assert not kp.kiem_web_khong_regex_van_ban(p)
 
 
-def test_cua_7_han_phai_do_duoc_loi_viet(tmp_path):
+def _ghi(tmp_path, ten: str, muc: list[dict]):
     import json
-    p = tmp_path / "kb_lech.json"
-    p.write_text(json.dumps({
-        "nguyen_tac": [
-            {
-                "ma": "du_nien_hop_nhom",
-                "han": "凡是夫婦正配俱是延年純陰純陽俱系天醫",
-                "y": "Sinh Khí thuộc mộc nên hợp nhà nhóm Đông.",
-            },
-            {
-                "ma": "giu_tom_y",
-                "tom_y": True,
-                "han": "三要者何門主竈是也",
-                "y": "Sinh Khí và nhóm Đông được tóm ý riêng.",
-            },
-            {
-                "ma": "khop_chuan",
-                "han": "休門宜和集萬事",
-                "y": "Cửa Hưu hợp hòa tập mọi việc.",
-            },
-        ]
-    }, ensure_ascii=False), encoding="utf-8")
+    p = tmp_path / ten
+    p.write_text(json.dumps({"nguyen_tac": muc}, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+def test_cua_7_bat_loi_viet_khong_do_duoc_boi_cau_han(tmp_path):
+    p = _ghi(tmp_path, "phongthuy_thu.json", [
+        {"ma": "lech", "han": "凡是夫婦正配俱是延年純陰純陽俱系天醫", "y": "Sinh Khí thuộc mộc nên hợp nhà nhóm Đông."},
+        {"ma": "giu_tom_y", "tom_y": True, "han": "三要者何門主竈是也", "y": "Sinh Khí và nhóm Đông được tóm ý riêng."},
+        {"ma": "ten_khac", "han": "門宜走東南巽方天乙門正北福德門", "y": "Cửa nên mở phía Đông Nam (Thiên Y) và Bắc (Phục Vị)."},
+    ])
     loi = kp.kiem_han_do_loi_viet(p)
-    assert any("sinh khí" in x and "nhóm đông" not in x for x in loi)
-    assert any("nhóm đông" in x for x in loi)
-    assert all("giu_tom_y" not in x and "khop_chuan" not in x for x in loi)
+    assert any("«sinh khí»" in x for x in loi) and any("«nhóm đông»" in x for x in loi)
+    assert all("giu_tom_y" not in x for x in loi)
+    assert not [x for x in loi if "ten_khac" in x or "nguyen_tac[2]" in x]     # 天乙 = Thiên Y, 福德 = Phục Vị
+
+
+def test_cua_7_cua_sinh_khong_duoc_sinh_khi_lap_cho(tmp_path):
+    p = _ghi(tmp_path, "ky_mon_thu.json", [
+        {"ma": "sai", "han": "生氣門上吉", "y": "Cửa Sinh hợp cầu tài."},
+        {"ma": "dung", "han": "欲求財利往生方", "y": "Muốn cầu tài lợi thì hướng về phương cửa Sinh."},
+    ])
+    loi = kp.kiem_han_do_loi_viet(p)
+    assert len(loi) == 1 and "nguyen_tac[0]" in loi[0]
+
+
+def test_cua_7_chi_ap_cho_mang_cua_luat(tmp_path):
+    """"sinh khí" ở Nhân tướng là sức sống, không phải du niên — không xét."""
+    p = _ghi(tmp_path, "nhan_tuong_thu.json", [{"ma": "x", "han": "黃如蟹膏者生", "y": "Sắc vàng tươi còn sinh khí."}])
+    assert kp.kiem_han_do_loi_viet(p) == []
+
+
+def test_cua_7_bat_duoc_loi_cu_cua_pr_409():
+    """Bản đầu PR #409 ghép câu Hán với lời tóm ý nói chuyện khác. Cửa 7 phải bắt ít nhất 4/5 ca (ca "Cửa chính là gốc"
+    lệch NGHĨA nhưng không có tên riêng nào để so — giới hạn của luật tên riêng, cần người đọc)."""
+    from pathlib import Path
+    import json
+    goc = {x["ma"]: x for x in json.loads((Path(kp.ENGINE) / "app/kb/data/phongthuy_tam_yeu.json").read_text("utf-8"))["nguyen_tac"]}
+    cau_409 = {"du_nien_hop_nhom": "凡是夫婦正配俱是延年純陰純陽俱系天醫有陰有陽俱屬生氣",
+               "bep_cung_nhom": "故竈宜安生氣天醫延年三吉之方",
+               "bon_du_nien_xau": "五爲五鬼廉貞火星凶禍爲禍害祿存土星凶",
+               "bep_theo_dieu_can": "再各照宅主命宮天醫方安牀安竈口大吉",
+               "cua_la_goc": "陽宅先看大門次看主房"}
+    bat = 0
+    for ma, han in cau_409.items():
+        d = {**goc[ma], "han": han}
+        d.pop("tom_y", None)
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            if kp.kiem_han_do_loi_viet(_ghi(Path(t), "phongthuy_x.json", [d])):
+                bat += 1
+    assert bat >= 4
+
+
+def test_cua_7_toan_bo_kho_tri_thuc_sach():
+    """Chạy trong job engine của CI: kho tri thức hiện có không có mục nào lời Việt nêu tên mà câu Hán không có."""
+    from pathlib import Path
+    loi = [x for p in sorted((Path(kp.ENGINE) / "app" / "kb" / "data").rglob("*.json")) for x in kp.kiem_han_do_loi_viet(p)]
+    assert not loi, loi[:10]
+
+
+def test_cua_1_2_tren_moi_mau_golden():
+    """Lộ mã nội bộ / giọng phán hung trên ~540 mẫu đầu ra golden (mọi mảng), trừ 3 nợ cũ đã soát không tới người dùng."""
+    loi = kp.kiem_mau_golden()
+    assert not loi, loi[:10]
 
 
 def test_cua_3_except_pass_chi_chan_dong_moi(tmp_path):

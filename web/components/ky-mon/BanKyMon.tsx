@@ -184,7 +184,6 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             <div className="rounded-2xl border border-gold/40 bg-gold/5 p-4" data-testid="km-viec">
               <p className="eyebrow">{d.viec.ten}</p>
               <p className="mt-1.5 leading-relaxed">{d.viec.loi}</p>
-              {d.viec.sach && <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-viec-sach" lang="vi">{d.viec.sach}</p>}
               {ngay.viec && ngay.viec.gio_tot.length > 0 && (
                 <>
                   <p className="mt-3 text-sm text-fg-muted">Giờ hợp việc này trong ngày {docNgay(ngay.ngay)}:</p>
@@ -200,11 +199,17 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 </>
               )}
               {ngay.viec?.loi && <p className="mt-3 text-sm text-fg-muted">{ngay.viec.loi}</p>}
-              {(d.viec.chuyen_nghia?.length ?? 0) > 0 && (
+              {((d.viec.chuyen_nghia?.length ?? 0) > 0 || d.viec.sach) && (
                 <details className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3 text-sm" data-testid="km-chuyen-nghia">
                   <summary className="cursor-pointer text-fg">Sách xưa nói gì về việc này?</summary>
                   <ul className="mt-2 space-y-3">
-                    {d.viec.chuyen_nghia!.map((c) => (
+                    {d.viec.sach && (
+                      <li data-testid="km-viec-sach">
+                        <p className="text-fg">Câu sách nói thẳng về việc này</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">{d.viec.sach}</p>
+                      </li>
+                    )}
+                    {(d.viec.chuyen_nghia ?? []).map((c) => (
                       <li key={c.ma}>
                         <p className="text-fg">{c.ten_co}</p>
                         <p className="mt-0.5 text-xs text-fg-faint"><span lang="zh-Hant" className="font-serif">{c.sach.han}</span> — {c.sach.y}</p>

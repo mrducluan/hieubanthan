@@ -173,24 +173,98 @@ def test_dau_vao_sai():
         km.lap_ban(dt.datetime(1500, 1, 1, 10), phep="tri_nhuan")
 
 
-def test_o_lech_cua_cung_pha_chuoi_tu_than_cua_sach():
-    """Chứng minh bằng chính bảng sách (1725, không phụ thuộc engine): trong cùng một tuần 10 giờ,
-    cung Trực Sử (`cua_cung`) phải tiến +1 (Dương Độn) hoặc lùi -1 (Âm Độn) theo vòng 1..9 mỗi giờ.
-    Mọi ô ghim ở `LECH['cua_cung']` đều tự phá chuỗi ±1 cung với giờ liền trước/sau của chính bảng sách."""
-    buoc_ke = lambda cung, duong: (cung % 9) + 1 if duong else ((cung - 2) % 9) + 1
-    theo_cuc = {
-        (c["duong"], c["cuc"]): {h["gio"]: h["cua_cung"] for h in c["hang"]}
-        for c in GOLDEN["cuc"]
-    }
-    for duong, cuc, gio in LECH["cua_cung"]:
-        bang = theo_cuc[(duong, cuc)]
-        hien_tai = bang[gio]
-        tuan_dau = (gio // 10) * 10
-        pha_chuoi = False
-        if gio > tuan_dau and (gio - 1) in bang:
-            if buoc_ke(bang[gio - 1], duong) != hien_tai:
-                pha_chuoi = True
-        if gio < tuan_dau + 9 and (gio + 1) in bang:
-            if buoc_ke(hien_tai, duong) != bang[gio + 1]:
-                pha_chuoi = True
-        assert pha_chuoi, f"Ô {(duong, cuc, gio)} không phá chuỗi ±1 cung của chính bảng sách — cần soát lại engine!"
+# ---- Chứng minh các ô ghim là chữ chép lệch bằng CHÍNH bảng sách (không dựa vào engine), hai chiều.
+CAN_HAN, CHI_HAN = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
+
+
+def _can_chi(gio: int) -> str:
+    return CAN_HAN[gio % 10] + CHI_HAN[gio % 12]
+
+
+def _ke(cung: int, duong: bool, buoc: int = 1) -> int:
+    """Cung kế tiếp trên vòng 1..9 (dương tiến, âm lùi)."""
+    return (cung - 1 + (buoc if duong else -buoc)) % 9 + 1
+
+
+def _du_kien_sao_cung(c: dict) -> dict[int, int]:
+    """Cung trực phù = chỗ của can giờ trên địa bàn, cố định trong cả cục; giờ Giáp ẩn dưới nghi của tuần
+    (Mậu, Kỷ, Canh, Tân, Nhâm, Quý = can 4..9). → cung đa số của mọi giờ cùng "can hiện" trong bảng sách."""
+    nhom: dict[int, list[int]] = {}
+    for h in c["hang"]:
+        can = h["gio"] % 10 or 4 + h["gio"] // 10
+        nhom.setdefault(can, []).append(h["sao_cung"])
+    da_so = {k: max(set(v), key=v.count) for k, v in nhom.items()}
+    return {h["gio"]: da_so[h["gio"] % 10 or 4 + h["gio"] // 10] for h in c["hang"]}
+
+
+def _cung_bang(a: int, b: int) -> bool:
+    return a == b or {a, b} == {2, 5}          # Thiên Cầm ở cung giữa gửi Khôn
+
+
+def test_o_lech_sao_cung_trai_cac_gio_cung_can_cua_chinh_bang_sach():
+    """Ô ghim sao_cung ⇔ ô ghi cung khác với mọi giờ cùng can của cục (hai chiều: không ô nào khác lệch)."""
+    pin = {tuple(k) for k in LECH["sao_cung"]}
+    lech = set()
+    for c in GOLDEN["cuc"]:
+        dk = _du_kien_sao_cung(c)
+        for h in c["hang"]:
+            if not _cung_bang(h["sao_cung"], dk[h["gio"]]):
+                lech.add((c["duong"], c["cuc"], h["gio"]))
+    assert lech == pin
+
+
+def _pha_chuoi_cua_cung(c: dict) -> set[tuple[int, int]]:
+    """Cặp giờ liền nhau trong cùng tuần mà cung trực sử không đi đúng một bước (dương +1, âm −1)."""
+    bang = {h["gio"]: h["cua_cung"] for h in c["hang"]}
+    return {(g, g + 1) for g in bang if g % 10 < 9 and g + 1 in bang and _ke(bang[g], c["duong"]) != bang[g + 1]}
+
+
+def test_o_lech_cua_cung_la_dung_cac_cho_pha_chuoi_cua_chinh_bang_sach():
+    """Cung trực sử đi đúng một bước mỗi giờ trong một tuần. Hai chiều: mỗi ô ghim làm gãy chuỗi, và mỗi chỗ gãy chuỗi
+    đều chạm một ô ghim (không có chỗ gãy nào chưa giải thích)."""
+    pin = {tuple(k) for k in LECH["cua_cung"]}
+    for c in GOLDEN["cuc"]:
+        gay = _pha_chuoi_cua_cung(c)
+        ghim = {g for d, cu, g in pin if (d, cu) == (c["duong"], c["cuc"])}
+        for g in ghim:
+            assert any(g in cap for cap in gay), (c["duong"], c["cuc"], g)
+        for cap in gay:
+            assert ghim & set(cap), (c["duong"], c["cuc"], cap)
+
+
+def _du_kien_cua_cung(c: dict, gio: int) -> int:
+    bang = {h["gio"]: h["cua_cung"] for h in c["hang"]}
+    pin = {g for d, cu, g in LECH["cua_cung"] if (d, cu) == (c["duong"], c["cuc"])}
+    if gio % 10 and gio - 1 in bang and gio - 1 not in pin:
+        return _ke(bang[gio - 1], c["duong"])
+    return _ke(bang[gio + 1], c["duong"], -1)
+
+
+def _ly_do_tinh() -> dict:
+    theo = {(c["duong"], c["cuc"]): c for c in GOLDEN["cuc"]}
+    ra: dict = {"sao_cung": {}, "cua_cung": {}}
+    for d, cu, g in LECH["sao_cung"]:
+        c = theo[(d, cu)]
+        sach = next(h["sao_cung"] for h in c["hang"] if h["gio"] == g)
+        ra["sao_cung"][f"{'duong' if d else 'am'}.{cu}.{g}"] = {
+            "gio": _can_chi(g), "sach": sach, "dung": _du_kien_sao_cung(c)[g],
+            "ly_do": "khác cung của mọi giờ cùng can trong cục"}
+    for d, cu, g in LECH["cua_cung"]:
+        c = theo[(d, cu)]
+        sach = next(h["cua_cung"] for h in c["hang"] if h["gio"] == g)
+        ra["cua_cung"][f"{'duong' if d else 'am'}.{cu}.{g}"] = {
+            "gio": _can_chi(g), "sach": sach, "dung": _du_kien_cua_cung(c, g),
+            "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+            + ("; ghi theo lệ cung 5 gửi Khôn (2) — không sai nghĩa, các dòng khác của bảng ghi 五"
+               if {sach, _du_kien_cua_cung(c, g)} == {2, 5} else "")}
+    return ra
+
+
+def test_ly_do_tung_o_ghim_khop_tinh_lai():
+    """`_ly_do` trong tệp ghim (đọc cho người) phải trùng phép tính trên chính bảng sách — không để lời ghi trôi."""
+    ly_do = json.loads((Path(__file__).parent.parent / "fixtures" / "golden" / "ky_mon_18_cuc_lech.json")
+                       .read_text("utf-8"))["_ly_do"]
+    assert ly_do == _ly_do_tinh()
+    for loai in ly_do.values():
+        for o in loai.values():
+            assert o["sach"] != o["dung"]

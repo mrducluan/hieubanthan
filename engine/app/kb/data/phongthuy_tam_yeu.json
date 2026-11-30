@@ -13,11 +13,13 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "三要者何門主竈是也門乃由之路主乃居之所竈乃食之方",
     "am": "Tam yếu giả hà, môn chủ táo thị dã; môn nãi do chi lộ, chủ nãi cư chi sở, táo nãi thực chi phương",
     "y": "Ba điều cốt yếu là cửa chính, phòng chủ và bếp; cửa là lối đi vào, chủ là chỗ ở, bếp là nơi ăn uống.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 1,
+    "ban_khac": "bản khắc gỗ Càn Long năm Đinh Mùi (1787)"
    }
   },
   {
@@ -37,11 +39,13 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
-    "han": "而主房卻無定位高大者即是只要門主相生即以吉斷",
-    "am": "Nhi chủ phòng khước vô định vị, cao đại giả tức thị, chỉ yếu môn chủ tương sinh tức dĩ cát đoán",
+   "cau_sach": {
+    "han": "主房卻無定位高大者即是只要門主相生即以吉斷",
+    "am": "Chủ phòng khước vô định vị, cao đại giả tức thị, chỉ yếu môn chủ tương sinh tức dĩ cát đoán",
     "y": "Phòng chủ không có vị trí cố định, gian nào cao rộng hơn thì là chủ; chỉ cần cửa và chủ tương sinh thì đoán là tốt.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 1,
+    "ban_khac": "bản khắc gỗ Càn Long năm Đinh Mùi (1787)"
    }
   },
   {
@@ -52,11 +56,12 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "竈乃養命之原",
     "am": "Táo nãi dưỡng mệnh chi nguyên",
     "y": "Bếp là nguồn nuôi dưỡng sự sống.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 26
    }
   },
   {
@@ -67,11 +72,12 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "陽宅有靜動變化四宅",
     "am": "Dương trạch hữu tĩnh động biến hóa tứ trạch",
     "y": "Nhà ở chia thành bốn loại: tĩnh trạch, động trạch, biến trạch và hóa trạch.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 25
    }
   },
   {
@@ -82,11 +88,12 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "東四宅門主竈不混西四宅俱系木水相生木火通明",
     "am": "Đông tứ trạch môn chủ táo bất hỗn Tây tứ trạch, câu hệ Mộc Thủy tương sinh, Mộc Hỏa thông minh",
     "y": "Nhà nhóm Đông giữ cửa, chủ, bếp không lẫn với nhà nhóm Tây; đều theo thế Mộc Thủy tương sinh và Mộc Hỏa thông minh.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 8
    }
   },
   {
@@ -106,11 +113,12 @@
    "nhom": "A",
    "chu_de": "tong_quan",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "延年生氣主吉祥",
     "am": "Diên Niên, Sinh Khí chủ cát tường",
     "y": "Diên Niên và Sinh Khí đều chủ điềm lành, cát tường.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 30
    }
   },
   {
@@ -132,11 +140,12 @@
    "nhom": "A",
    "chu_de": "tong_quan",
    "nguon": "duong_trach_tam_yeu",
-   "cau_goc": {
+   "cau_sach": {
     "han": "生氣貪狼木在坎離震爲得位發福攸久",
     "am": "Sinh Khí Tham Lang Mộc tại Khảm Ly Chấn vi đắc vị, phát phúc du cửu",
     "y": "Sao Sinh Khí Tham Lang thuộc Mộc đóng ở Khảm, Ly, Chấn là đúng chỗ, phát phúc lâu dài.",
-    "nguon": "duong_trach_tam_yeu"
+    "nguon": "duong_trach_tam_yeu",
+    "nguon_thien": 31
    }
   },
   {

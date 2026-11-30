@@ -460,6 +460,19 @@ def luot_goi(client=None) -> list[Luot]:
         p(f"chiem_tinh.hop_doi.hs{a:02d}_{b:02d}", "/v1/chiem-tinh/hop-doi",
           {"nguoi_a": _sao(HO_SO[a]), "nguoi_b": _sao(HO_SO[b]), "dong_y_tu_nguyen": True, "ngay_xem": XEM})
 
+    # ---- Kỳ Môn (Đợt 3A): bàn giờ × mọi việc (câu sách của việc), phép trí nhuận, hướng hợp mệnh, 13 khung giờ, danh mục.
+    VIEC_KM = (None, "gap_go", "ky_ket", "di_xa", "giay_to", "hoa_giai", "thu_no", "tinh_tam",
+               "mo_thi_truong", "ra_mat", "canh_tranh", "chinh_doi_ngu")
+    for k, gio in enumerate(("2026-11-10T09:30:00", "2026-06-21T23:30:00", "2027-02-06T05:10:00")):
+        for viec in VIEC_KM:
+            p(f"ky_mon.ban.{k}.{viec or 'chung'}", "/v1/ky-mon/ban", {"thoi_diem": gio, **({"viec": viec} if viec else {})})
+    p("ky_mon.ban.tri_nhuan", "/v1/ky-mon/ban", {"thoi_diem": "2026-06-10T13:00:00", "phep": "tri_nhuan", "viec": "ky_ket"})
+    p("ky_mon.ban.huong_hop", "/v1/ky-mon/ban", {"thoi_diem": THOI_DIEM, "viec": "gap_go",
+                                                 "huong_hop": ["Đông", "Nam", "Bắc", "Đông Nam"]})
+    for viec in (None, "gap_go", "thu_no"):
+        p(f"ky_mon.ngay.{viec or 'chung'}", "/v1/ky-mon/ngay", {"ngay": XEM, **({"viec": viec} if viec else {})})
+    g("ky_mon.danh_muc", "/v1/ky-mon/danh-muc")
+
     # ---- Danh mục + trang kiến thức (cần client để đọc mục lục)
     if client is not None:
         ml = client.get("/v1/kb/trang").json().get("trang", [])

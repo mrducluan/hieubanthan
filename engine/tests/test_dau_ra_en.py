@@ -49,6 +49,8 @@ CHUA_XONG: dict[str, int] = {
     # sinh_nuoc_ngoai, nhan_tuong, nhan_tuong.hoi, nhan_tuong.luan_giai, kb.trang.bo_vi, chan_dung, thoi_gian_toi.
     # GĐ 9 — Web Push theo ngôn ngữ
     "push": 9, "push.sang_nay": 9, "push.thang_hai_la_so": 9,
+    # Kỳ Môn (KM-2) chỉ có bản Việt, chưa vào kế hoạch EN-ALL — lượt gọi thêm vào golden ở Đợt 3A (2026-11-30).
+    "ky_mon": 11, "ky_mon.ban": 11, "ky_mon.ngay": 11,
     # GĐ 10 — tác giả / EEAT tiếng Anh
 }
 # Route mà khung dữ kiện vi ↔ en CỐ Ý khác (đầu vào là CHỮ theo ngôn ngữ, hoặc quyết định đã ghi):

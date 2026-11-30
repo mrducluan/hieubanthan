@@ -49,28 +49,46 @@ _KHOA_KY_THUAT = frozenset({
     "mau_sac", "nhan_tag", "linh_vuc", "phan_loai_ma", "loai_cau",
 })
 
-# Cửa 7: bảng đối chiếu tên riêng/thuật ngữ trong lời Việt -> chữ Hán bắt buộc có mặt trong `han`
-_THUAT_NGU_HAN: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("sinh khí", ("生氣", "生气")),
-    ("diên niên", ("延年",)),
-    ("thiên y", ("天醫", "天医")),
-    ("phục vị", ("伏位",)),
-    ("ngũ quỷ", ("五鬼",)),
-    ("lục sát", ("六煞",)),
-    ("họa hại", ("禍害", "祸害")),
-    ("hoạ hại", ("禍害", "祸害")),
-    ("tuyệt mệnh", ("絕命", "绝命")),
-    ("nhóm đông", ("東", "东")),
-    ("nhóm tây", ("西",)),
-    ("cửa hưu", ("休",)),
-    ("cửa sinh", ("生",)),
-    ("cửa thương", ("傷", "伤")),
-    ("cửa đỗ", ("杜",)),
-    ("cửa cảnh", ("景",)),
-    ("cửa tử", ("死",)),
-    ("cửa kinh", ("驚", "惊")),
-    ("cửa khai", ("開", "开")),
+# Cửa 7: tên riêng trong lời Việt `y` → chữ Hán (regex) bắt buộc có trong `han` của CÙNG mục. Mỗi bảng chỉ áp cho tệp
+# của mảng nó (tiền tố tên tệp): "sinh khí" ở Nhân tướng / Kinh Dịch / Huyền Không là nghĩa thường (sức sống, vận khí),
+# không phải du niên Bát trạch. Sách gọi một du niên bằng nhiều tên (Thiên Y = 天乙 / 巨門; Phục Vị = 伏唫 / 福德 / 輔弼…)
+# — bảng nhận đủ tên ấy để không báo sai.
+_DU_NIEN_HAN: tuple[tuple[str, str], ...] = (
+    ("sinh khí", r"生[氣气]|貪狼"),
+    ("diên niên", r"延年|武曲"),
+    ("thiên y", r"天[醫医乙]|巨門"),
+    ("phục vị", r"伏[位唫吟]|福德|輔弼|左輔"),
+    ("ngũ quỷ", r"五鬼|廉貞"),
+    ("lục sát", r"六[煞殺]|文曲"),
+    ("họa hại", r"[禍祸]害|祿存"),
+    ("hoạ hại", r"[禍祸]害|祿存"),
+    ("tuyệt mệnh", r"[絕绝]命|破軍"),
+    ("nhóm đông", r"[東东]"),
+    ("nhóm tây", r"西"),
 )
+_CUA_HAN: tuple[tuple[str, str], ...] = (
+    ("cửa hưu", r"休"),
+    ("cửa sinh", r"生(?![氣气])"),        # 生 của 生氣 (du niên) không thay được cửa Sinh
+    ("cửa thương", r"[傷伤]"),
+    ("cửa đỗ", r"杜"),
+    ("cửa cảnh", r"景"),
+    ("cửa tử", r"死"),
+    ("cửa kinh", r"[驚惊]"),
+    ("cửa khai", r"[開开]"),
+)
+# (tiền tố tệp, tiền tố tệp loại trừ, bảng luật)
+_THUAT_NGU_THEO_MANG: tuple[tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]], ...] = (
+    ("phongthuy_", ("phongthuy_huyen_khong", "phongthuy_tham_thi"), _DU_NIEN_HAN),
+    ("ky_mon_", (), _CUA_HAN),
+)
+
+
+def _luat_cho_tep(ten: str) -> tuple[tuple[str, str], ...]:
+    ra: list[tuple[str, str]] = []
+    for dau, tru, bang in _THUAT_NGU_THEO_MANG:
+        if ten.startswith(dau) and not ten.startswith(tru):
+            ra.extend(bang)
+    return tuple(ra)
 
 # Nợ kỹ thuật lịch sử có sẵn trên origin/main (f9485795) — ghi nhận tường minh để chặn mọi vi phạm MỚI
 _BASELINE_SLUG_CU = frozenset({"dang_di", "sap_toi", "da_qua"})
@@ -276,6 +294,9 @@ def kiem_web_khong_regex_van_ban(duong_dan: Path) -> list[str]:
 def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
     """Cửa 7 (deterministic, 0 AI): Với mỗi mục KB có `han` và `y` (không gắn `tom_y`),
     mỗi tên riêng/thuật ngữ đặc thù trong lời Việt `y` phải có chữ Hán tương ứng trong `han`."""
+    luat = _luat_cho_tep(duong_dan.name)
+    if not luat:
+        return []
     data = json.loads(duong_dan.read_text(encoding="utf-8"))
     loi: list[str] = []
 
@@ -285,10 +306,10 @@ def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
             y = obj.get("y")
             if isinstance(han, str) and han.strip() and isinstance(y, str) and y.strip() and not obj.get("tom_y"):
                 low = y.lower()
-                for thuat_ngu, han_can in _THUAT_NGU_HAN:
-                    if thuat_ngu in low and not any(h in han for h in han_can):
+                for thuat_ngu, mau in luat:
+                    if thuat_ngu in low and not re.search(mau, han):
                         loi.append(
-                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu}» nhưng câu Hán «{han[:32]}» thiếu {'/'.join(han_can)}"
+                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu}» nhưng câu Hán «{han[:32]}» không có {mau}"
                         )
             for k, v in obj.items():
                 _duyet(v, f"{duong}.{k}")
@@ -337,6 +358,42 @@ def _tep_thay_doi(base: str) -> tuple[str, list[Path]]:
         text=True,
     )
     return ref, [ROOT / ln.strip() for ln in out.splitlines() if ln.strip() and (ROOT / ln.strip()).exists()]
+
+
+# Nợ cũ đã soát (2026-11-30) khi quét mẫu golden: chuỗi có mã nhưng KHÔNG tới mắt người dùng.
+# (tiền tố mã lượt gọi, regex đường dẫn JSON, lý do)
+_BASELINE_MAU: tuple[tuple[str, str, str], ...] = (
+    ("thanso.do_nhay.", r"^\$\.canh_bao\[\d+\]$", "route nội bộ, web không gọi"),
+    ("tuvi.an_sao.", r"^\$\.co_canh_bao\[\d+\]\.chi_tiet$", "web thay cờ nam_phai bằng chữ catalog co.nam_phai"),
+    ("tuvi.hop_tham.", r"^\$\.diem\.tieu_chi\[\d+\]\.ket_luan$", "mã mức; web đổi ra chữ bằng MAU_KET_LUAN"),
+)
+MAU_GOLDEN = ENGINE / "fixtures" / "golden" / "dau_ra_vi" / "mau.json.gz"
+
+
+def _trong_baseline_mau(ma: str, thong_bao: str) -> bool:
+    m = re.search(r" tại (\$\S*?):", thong_bao)
+    duong = m.group(1) if m else ""
+    return any(ma.startswith(dau) and re.match(mau, duong) for dau, mau, _ in _BASELINE_MAU)
+
+
+def kiem_mau_golden(duong_dan: Path = MAU_GOLDEN) -> list[str]:
+    """Cửa 1 + 2 trên MỌI mẫu đầu ra golden bản Việt (~540 lượt gọi đủ các mảng) thay vì một lá mẫu mỗi môn.
+    Golden chỉ sinh lại khi cố ý đổi lời, nên lỗi mới trong lời hiện ra ở đây ngay lượt sinh lại."""
+    import gzip  # noqa: PLC0415
+
+    mau = json.loads(gzip.open(duong_dan).read())
+    loi: list[str] = []
+    for ma, noi_dung in sorted(mau.items()):
+        try:
+            bc = json.loads(noi_dung)
+        except ValueError:
+            continue
+        if not isinstance(bc, (dict, list)):
+            continue
+        for x in kiem_lo_ma_noi_bo(bc) + kiem_giong_phan_hung_va_bd1b(bc if isinstance(bc, dict) else {"_": bc}):
+            if not _trong_baseline_mau(ma, x):
+                loi.append(f"[{ma}] {x}")
+    return loi
 
 
 def _kiem_bao_cao_mau() -> list[str]:
@@ -402,6 +459,7 @@ def main() -> int:
             loi_chan.extend(kiem_phu_en_kb(ENGINE / "app" / "kb" / "data", chi_tep=en_changed))
 
     if args.all or not args.diff:
+        loi_chan.extend(kiem_mau_golden())
         loi_chan.extend(_kiem_bao_cao_mau())
         for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
             loi_chan.extend(kiem_web_khong_regex_van_ban(p))
