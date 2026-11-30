@@ -15,7 +15,7 @@ from app.kb.loi import L
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.luangiai import hoan_canh, sach_ghi_mon, sach_xua
+from app.luangiai import cach_doc_tai, hoan_canh, sach_ghi_mon, sach_xua
 from app.calc import battu, battu_mo_rong
 from app.kb import tu_dien
 from app import nhat_ky
@@ -201,4 +201,16 @@ def api_luan_giai(inp: LuanGiaiBTInput) -> dict:
     if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
         bc = toan_bo.gan_gio_tam(bc, "battu")
     bc = luan_giai_van.gan_thuat_ngu(luan_giai_van.dien_dat(bc, toi_da=inp.dien_dat_toi_da))
+    cach_doc_tai.thu_gon(bc)          # CD-C: thẻ "Các cách đọc khác" tải khi mở (route bên dưới)
     return {"engine_version": ENGINE_VERSION, **bc, "co_canh_bao": flags}
+
+
+@router.post("/luan-giai/cach-doc")
+def api_luan_giai_cach_doc(inp: LuanGiaiBTInput) -> dict:
+    """CD-C: thẻ đầy đủ của khối "Các cách đọc khác" — cùng đầu vào, cùng bộ tính với /luan-giai (không diễn đạt AI)."""
+    from app.luangiai import toan_bo
+    sinh, _ = _sinh(inp.la_so)
+    sinh["tinh_trang"] = inp.la_so.tinh_trang
+    trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
+    bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
+    return {"engine_version": ENGINE_VERSION, "chuong": cach_doc_tai.chi_the(bc)}

@@ -30,7 +30,7 @@ test("Góc nhìn khác gập sẵn, mở ra có ghi chú tham khảo + kiểm ch
   const ch = page.getByTestId(`lg-chuong-${c!.ma}`);
   if ((await ch.getAttribute("data-mo")) !== "1") await ch.getByTestId("lg-mo-chuong").click();
   // Phương án C: chương có khối "Các cách đọc khác" thì ý Góc nhìn khác nằm trong khối ấy (một chỗ, gập sẵn).
-  const gop = Boolean((c as C & { cach_doc?: { the: unknown[] } }).cach_doc?.the.length);
+  const gop = Boolean((c as C & { cach_doc?: { so_the?: number } }).cach_doc?.so_the);
   const vo = gop ? ch.getByTestId("cach-doc") : ch;
   const khung = vo.getByTestId("goc-nhin-khac");
   await expect(khung.getByTestId("goc-nhin-khac-y").first()).toBeHidden();          // gập sẵn

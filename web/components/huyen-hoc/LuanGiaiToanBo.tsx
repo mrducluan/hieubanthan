@@ -6,7 +6,7 @@
 // Báo cáo `phien_ban: "doi_song_1"` (Tử vi LG-ĐS + Bát tự BT-ĐS, docs/LUAN-GIAI-DOI-SONG.md) hiện bằng
 // components/luan-giai/BaoCaoDoiSong; báo cáo khác (Bản đồ con số thần số) giữ cách hiện cũ bên dưới.
 import Link from "@/components/khung/Lien";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BookOpenText, Clock, Gift, LockKeyhole, Printer, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,9 @@ import { useHoSo } from "@/lib/hoso";
 import type { MoiXem } from "@/lib/sao-xem-truoc";
 import { doanCoThuatNgu, KhungGiaiNghia, type ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
+import { TaiCachDoc } from "@/components/luan-giai/CachDoc";
+import type { CachDoc as CachDocT } from "@/components/luan-giai/kieu";
+import { gopTheVaoBai } from "@/lib/cach-doc-gop";
 import { LuuBaiLuan } from "@/components/luan-giai/LuuBaiLuan";
 import { laBaoCaoDoiSong } from "@/components/luan-giai/kieu";
 import { ChuQua } from "@/components/luan-giai/ChuQua";
@@ -148,6 +151,23 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   // Bản lưu: bỏ khối phí/ví (không thuộc nội dung bài). Cùng đối tượng cho mỗi báo cáo → tự lưu đúng một lần.
   const banLuu = useMemo(() => (bc ? { ...bc, phi: undefined } : null), [bc]);
 
+  // CD-C · tải thẻ khi mở: một lượt gọi cho cả bài (máy chủ kiểm quyền chương), nhớ theo báo cáo đang hiện — mở khoá
+  // xong (báo cáo mới) thì gọi lại; lỗi thì lượt sau thử lại. Chỉ Tử vi / Bát tự có khối này.
+  const coTaiThe = /\/api\/(tuvi|battu)\/luan-giai$/.test(duongDan);
+  const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null }>({ bc: null, p: null });
+  const taiTatCaThe = useCallback((): Promise<Record<string, CachDocT>> => {
+    const hien = bcRef.current;
+    if (theRef.current.bc === hien && theRef.current.p) return theRef.current.p;
+    const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[] }>(`${duongDan}/cach-doc`, { la_so: laSo })
+      .then((d) => Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc])));
+    theRef.current = { bc: hien, p };
+    p.catch(() => { if (theRef.current.p === p) theRef.current.p = null; });
+    return p;
+  }, [duongDan, laSo]);
+  const taiMotChuong = useCallback(async (ma: string) => (await taiTatCaThe())[ma] ?? null, [taiTatCaThe]);
+  const chuanBiLuu = useCallback(async () => (banLuu ? gopTheVaoBai(banLuu, await taiTatCaThe().catch(() => ({}))) : banLuu),
+    [banLuu, taiTatCaThe]);
+
   if (!bc) {
     return (
       <div className="glass flex flex-col items-start gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
@@ -191,7 +211,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     // KC-1: một khuôn cho mọi mảng — Tử vi, Bát tự, Bản đồ con số cùng component; chỉ Tử vi lưu bài (LG-ĐS).
     const tenLuu = { tuvi: "Luận giải Tử vi", battu: "Luận giải Bát tự", thanso: "Bản đồ con số" }[bc.mo_dun] ?? "Luận giải";
     const ud = (bc as unknown as BaoCao).phi?.uu_dai;
-    return (<TenHienProvider ten={[bc.ten_hien]}>
+    return (<TenHienProvider ten={[bc.ten_hien]}><TaiCachDoc.Provider value={coTaiThe ? taiMotChuong : null}>
       {dau?.(bc)}
       {/* CRO-1: không có đợt ưu đãi thì vẫn có lối mở sớm — thanh nhỏ dính đáy màn hình sau khi đọc qua đầu bài
           (trước đây nút mua chỉ hiện ở cuối, ~màn thứ 11 trên điện thoại). */}
@@ -230,12 +250,12 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
         chanTrang={!en && !bc.so_khoa && banLuu ? (
           <div className="mt-6">
             <LuuBaiLuan moDun={bc.mo_dun} tieuDe={`${tenLuu} — ${hs?.ho_ten ?? "hồ sơ của bạn"}`} noiDung={banLuu}
-              dangNhap={bc.phi?.dang_nhap} />
+              chuanBi={coTaiThe ? chuanBiLuu : undefined} dangNhap={bc.phi?.dang_nhap} />
             {tang}
           </div>
         ) : tang}
       />
-    </TenHienProvider>);
+    </TaiCachDoc.Provider></TenHienProvider>);
   }
   return (
     <article className="glass rounded-2xl p-5 sm:p-8 print:bg-white print:text-black" data-testid="luan-giai-toan-bo">

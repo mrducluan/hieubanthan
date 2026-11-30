@@ -22,7 +22,7 @@ from app.narrative import phan_loai_en
 from app.kb import ten as _ten
 from app.kb.loi import L
 from app.kb import tu_dien
-from app.luangiai import hoan_canh, sach_ghi_mon, sach_xua
+from app.luangiai import cach_doc_tai, hoan_canh, sach_ghi_mon, sach_xua
 from app.calc import can_chi, dia_ly, lunar, mui_gio, tuvi_cach_cuc, tuvi_do_sang_vn, timebase, tuan_triet_vendor, tuvi_an_sao, tuvi_thai_tue_vn
 from app.calc import tuvi_luu_nguyet as calc_luu_nguyet
 from app.hoidap import tuvi as hoidap_tv
@@ -658,7 +658,25 @@ def api_luan_giai(inp: LuanGiaiInput) -> dict:
         bc = luan_giai_van.gan_thuat_ngu(luan_giai_van.dien_dat(bc, toi_da=inp.dien_dat_toi_da))
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
+    cach_doc_tai.thu_gon(bc)          # CD-C: thẻ "Các cách đọc khác" tải khi mở (route bên dưới)
     return {"engine_version": ENGINE_VERSION, **bc, "co_canh_bao": list(dv.flags)}
+
+
+@router.post("/luan-giai/cach-doc")
+def api_luan_giai_cach_doc(inp: LuanGiaiInput) -> dict:
+    """CD-C: thẻ đầy đủ của khối "Các cách đọc khác" — cùng đầu vào, cùng bộ tính với /luan-giai (không diễn đạt AI).
+    Web lọc chương theo quyền đọc (SAO-2) trước khi trả trình duyệt."""
+    from app.luangiai import toan_bo
+    dv = _DauVao(inp.la_so)
+    cal = dv.tb.calendar_dt
+    sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
+            "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, "tinh_trang": inp.la_so.tinh_trang}
+    trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
+    try:
+        bc = toan_bo.tuvi(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    return {"engine_version": ENGINE_VERSION, "chuong": cach_doc_tai.chi_the(bc)}
 
 
 # ------------------------------------------------------------------ MAU6: lá số minh hoạ đọc từng bước

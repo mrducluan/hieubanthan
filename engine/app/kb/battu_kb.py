@@ -5,6 +5,7 @@ mẫu). Nguồn: app/kb/data/battu_kb.json (nháp AI, `can_doi_chieu`). Không c
 from __future__ import annotations
 
 from pathlib import Path
+from app import ngon_ngu
 from app.kb import nap
 
 _F = Path(__file__).parent / "data" / "battu_kb.json"
@@ -62,8 +63,13 @@ def cach_cuc_tbct(ma: str) -> dict | None:
     """KB-3b: nghĩa + hỷ/kỵ của cách theo Tử Bình Chân Thuyên, kèm nguồn."""
     k = _d()["cach_cuc_tbct"]
     c = k["cach"].get(ma)
-    return {**c, "nguon": k["_nguon"], "nguyen_tac": k["nguyen_tac"], "trang_thai": k["trang_thai"],
-            "can_doi_chieu": k["can_doi_chieu"]} if c else None
+    if not c:
+        return None
+    ra = {**c, "nguon": k["_nguon"], "nguyen_tac": k["nguyen_tac"], "trang_thai": k["trang_thai"],
+          "can_doi_chieu": k["can_doi_chieu"]}
+    if not ngon_ngu.la_viet() and ra.get("trich"):
+        ra["trich"] = [{**t, "y": ""} if "y" in t else dict(t) for t in ra["trich"]]
+    return ra
 
 
 def giai_thich_tat_ca() -> dict:
@@ -97,6 +103,6 @@ def dieu_hau(can: str, chi_thang: str) -> dict | None:
     if ds is None:
         return None
     return {"can": list(ds), "trich": (d.get("trich") or {}).get(can, {}).get(chi_thang),
-            "y": (d.get("y") or {}).get(can, {}).get(chi_thang),          # nghĩa Việt của ô (chờ nạp — phương án C việc C3)
+            "y": (d.get("y") or {}).get(can, {}).get(chi_thang) if ngon_ngu.la_viet() else None,
             "nguon": d["_nguon"], "trang_thai": d["trang_thai"],
             "can_doi_chieu": d["can_doi_chieu"], "source_id": d["source_id"], "school_id": d["school_id"]}

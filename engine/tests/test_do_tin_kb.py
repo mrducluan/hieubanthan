@@ -56,7 +56,11 @@ _HAN = re.compile(r"[㐀-鿿]+")
 # Tên sách / tác giả được phép viết bằng chữ Hán (nơi dẫn nguồn, KHÔNG phải câu sách). Câu sách dài ngoài danh sách này → test đỏ.
 _TEN_HAN_CHO_PHEP = {"紫雲", "斗數論命", "韋千里", "千里命稿", "王虎應", "增刪卜易評釋", "六爻分類預測斷語", "邵偉華", "周易預測學"}
 # Quy tắc TỔNG HỢP cấp tệp (rút từ cả cuốn, không ứng một trang) — được miễn dòng trang; mọi mục cụ thể khác bắt buộc có trang.
-_TONG_HOP_CAP_TEP = {"tuvi_phi_hoa_luong_672.json": {"quy_tac_hai_chieu"}, "tuvi_trung_chau_60_tinh_he.json": {"nguyen_tac_luan"}}
+_TONG_HOP_CAP_TEP = {
+    "tuvi_phi_hoa_luong_672.json": {"quy_tac_hai_chieu"},
+    "tuvi_trung_chau_60_tinh_he.json": {"nguyen_tac_luan"},
+    "tuvi_trung_chau_cung.json": {"_khuon_muc"},
+}
 _KHOA_NOI_DUNG = ("y_chinh", "mat_tich_cuc", "huong_chuyen_hoa", "mat_tieu_cuc_can_chu_y")
 
 
@@ -113,5 +117,6 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
         "chiem_tinh_hop_doi_kb.json",
         "astro_east_west_bridge_kb.json",
         "trach_nhat_hiep_ky_kb.json",
+        "tuvi_trung_chau_cung.json",
     }, ai   # thêm / bớt tệp = quyết định có chủ đích
     assert not ai & set(_tep_luat_tom_y())

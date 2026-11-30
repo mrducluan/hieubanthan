@@ -15,8 +15,10 @@ async function docJson(r: Response): Promise<Record<string, unknown> | null> {
   try { return (await r.json()) as Record<string, unknown>; } catch { return null; }
 }
 
-export function LuuBaiLuan({ moDun, tieuDe, noiDung, dangNhap }: {
+export function LuuBaiLuan({ moDun, tieuDe, noiDung, chuanBi, dangNhap }: {
   moDun: string; tieuDe: string; /** báo cáo đầy đủ để lưu */ noiDung: unknown;
+  /** CD-C: dựng bản lưu ngay trước khi gửi (gộp thẻ "Các cách đọc khác" tải khi mở) — bài lưu không có lá số để tải lại. */
+  chuanBi?: () => Promise<unknown>;
   /** máy chủ đã báo người xem đang đăng nhập (vd `phi.dang_nhap` của báo cáo) */ dangNhap?: boolean;
 }) {
   const nguoi = useNguoiDung();
@@ -43,7 +45,7 @@ export function LuuBaiLuan({ moDun, tieuDe, noiDung, dangNhap }: {
     try {
       const r = await fetch("/api/luan-giai/luu", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ mo_dun: moDun, tieu_de: tieuDe, noi_dung: noiDung }),
+        body: JSON.stringify({ mo_dun: moDun, tieu_de: tieuDe, noi_dung: chuanBi ? await chuanBi() : noiDung }),
       });
       const d = await docJson(r);
       if (d?.ok === false && d.ly_do === "chua_bat") { setChuaBat(true); return; }

@@ -5,7 +5,9 @@
 // Bát tự: chưa chọn thì theo "cách chính" BT-DC. Không đổi mức, không đổi hộp. Mỗi thẻ có "Đúng với mình" (mã + phái riêng).
 // Khung "Góc nhìn khác" (TV-YBS) của cùng chương gộp vào đây làm phần cuối — một chỗ cho mọi cách đọc ngoài lời chính.
 // Đo `chart_interacted{kind: cach_doc_mo | cach_doc_dau}` chỉ kèm mã chương / mã phái (không chữ).
-import { useContext, useEffect, useId, useMemo, useState } from "react";
+// Tải khi mở (2026-11-30): bài vừa tải chỉ mang phần tóm (`cd.tai`) — bấm mở khối mới gọi hàm `TaiCachDoc` của trang báo cáo
+// (một lượt cho cả bài, máy chủ kiểm quyền chương). Bài đã lưu mang sẵn thẻ nên không gọi.
+import { createContext, useContext, useEffect, useId, useMemo, useState } from "react";
 import { BookOpen, ChevronDown } from "lucide-react";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
@@ -23,48 +25,80 @@ function docDau(moDun: string): string | null {
   try { return localStorage.getItem(KHOA_DAU(moDun)); } catch { return null; }
 }
 
-/** Thứ tự hiển thị: phái được chọn lên đầu; thẻ "đang xem lại" và thẻ người xem đã bấm "chưa đúng" giữ ở cuối (engine
- *  đã xếp); còn lại giữ thứ tự engine. */
+const TOI_DA_HIEN = 3;
+
+/** Hàm tải thẻ của một chương (trang báo cáo cung cấp). null = không tải được / chương chưa có quyền. */
+export type TaiCachDocFn = (ma: string) => Promise<CachDocT | null>;
+export const TaiCachDoc = createContext<TaiCachDocFn | null>(null);
+
+function _uuTienKhacMuc(t: TheCachDoc): number {
+  if (t.so_voi_muc === "dan_ky_hon") return 0;
+  if (t.so_voi_muc === "nhe_hon") return 1;
+  return 2;
+}
+
+/** Thứ tự hiển thị: phái được chọn lên đầu; trong phần bình thường ưu tiên thẻ nói khác mức chương ("dặn kỹ hơn",
+ *  rồi "nhẹ hơn") vì mang thông tin mới; thẻ "đang xem lại" và thẻ người xem đã bấm "chưa đúng" giữ ở cuối. */
 export function xepThe(the: TheCachDoc[], dau: string | null): TheCachDoc[] {
-  if (!dau) return the;
-  const len = the.filter((t) => t.phai === dau && !t.xem_lai && !t.chua_dung);
-  return [...len, ...the.filter((t) => !len.includes(t))];
+  const cuoi = the.filter((t) => t.xem_lai || t.chua_dung);
+  const thuong = the.filter((t) => !t.xem_lai && !t.chua_dung);
+  const len = dau ? thuong.filter((t) => t.phai === dau) : [];
+  const conLai = thuong
+    .filter((t) => !len.includes(t))
+    .map((t, i) => ({ t, i, u: _uuTienKhacMuc(t) }))
+    .sort((a, b) => a.u - b.u || a.i - b.i)
+    .map((x) => x.t);
+  return [...len, ...conLai, ...cuoi];
 }
 
 export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   cd?: CachDocT; gnk?: GocNhinKhacT; chuong: string; moDun: string; thuatNgu?: ThuatNgu[];
 }) {
   const [mo, setMo] = useState(false);
+  const [hienHet, setHienHet] = useState(false);
   const [dauLuu, setDauLuu] = useState<string | null>(null);
   const id = useId();
   const { c } = useChuBaoCao();
   const { tyLe, phai, tat } = useContext(KiemChungBai);
   const { cach } = useCachChinhBaoCao();
+  const taiFn = useContext(TaiCachDoc);
+  const [daTai, setDaTai] = useState<CachDocT | null>(null);
+  const [trangThai, setTrangThai] = useState<"cho" | "dang" | "loi">("cho");
+  const canTai = Boolean(cd?.tai && !cd.the && taiFn);
+  const taiThe = () => {
+    if (!canTai || !taiFn || trangThai === "dang" || daTai) return;
+    setTrangThai("dang");
+    taiFn(chuong).then((x) => { if (x?.the) { setDaTai(x); setTrangThai("cho"); } else setTrangThai("loi"); })
+      .catch(() => setTrangThai("loi"));
+  };
   useEffect(() => {
     setDauLuu(docDau(moDun));
     const nghe = () => setDauLuu(docDau(moDun));
     window.addEventListener(SU_KIEN, nghe);
     return () => window.removeEventListener(SU_KIEN, nghe);
   }, [moDun]);
-  const the = cd?.the ?? [];
+  const the = cd?.the ?? daTai?.the ?? [];
   const yThem = (gnk?.y ?? []).filter((x) => !x.dang_xem_lai);
   const cacPhai = useMemo(() => [...new Map(the.map((t) => [t.phai, t.nhan])).entries()], [the]);
   const dau = (dauLuu && cacPhai.some(([p]) => p === dauLuu) ? dauLuu : null)
     ?? (cach && cd?.cach_phai?.[cach]) ?? null;
-  if (!the.length && !yThem.length) return null;
+  const soThe = cd?.the ? the.length : daTai ? the.length : canTai ? (cd?.so_the ?? 0) : 0;
+  if (!soThe && !yThem.length) return null;
   const ds = xepThe(the, dau);
+  const dsHien = hienHet ? ds : ds.slice(0, TOI_DA_HIEN);
+  const conAn = Math.max(0, ds.length - dsHien.length);
   const chonDau = (p: string) => {
     try { localStorage.setItem(KHOA_DAU(moDun), p); } catch { /* chế độ riêng tư */ }
     setDauLuu(p);
     window.dispatchEvent(new Event(SU_KIEN));
     ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_dau", phai: p });
   };
-  const so = the.length + yThem.length;
+  const so = soThe + yThem.length;
   return (
     <section className="mt-4 rounded-2xl border border-line/80 bg-surface/20 px-4 py-3" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
       <button type="button" aria-expanded={mo} aria-controls={id} data-testid="cach-doc-mo"
         onClick={() => {
-          if (!mo) ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_mo", chuong, so_the: so });
+          if (!mo) { ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_mo", chuong, so_the: so }); taiThe(); }
           setMo((v) => !v);
         }}
         className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-medium text-fg hover:text-gold print:hidden">
@@ -87,8 +121,17 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
             ))}
           </div>
         )}
+        {canTai && !daTai && trangThai === "dang" && (
+          <p className="mt-3 text-sm text-fg-faint" role="status" data-testid="cach-doc-dang-tai">{c("cd2.dang_tai")}</p>
+        )}
+        {canTai && !daTai && trangThai === "loi" && (
+          <p className="mt-3 text-sm text-fg-muted" role="status" data-testid="cach-doc-loi">
+            {c("cd2.loi_tai")}{" "}
+            <button type="button" onClick={taiThe} className="underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
+          </p>
+        )}
         <ul className="mt-3 space-y-3">
-          {ds.map((t) => (
+          {dsHien.map((t) => (
             <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", t.xem_lai && "opacity-70")}
               data-testid="cach-doc-the" data-phai={t.phai}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -128,6 +171,12 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
             </li>
           ))}
         </ul>
+        {conAn > 0 && (
+          <button type="button" onClick={() => setHienHet(true)} data-testid="cach-doc-xem-them"
+            className="mt-3 min-h-9 rounded-full border border-line px-3.5 text-xs text-fg-muted hover:border-gold hover:text-gold print:hidden">
+            {c("cd2.xem_them", { so: String(conAn) })}
+          </button>
+        )}
         {yThem.length > 0 && gnk && (
           <div className="mt-4 border-t border-dashed border-line/80 pt-3" data-testid="goc-nhin-khac">
             <p className="text-sm font-medium text-fg-muted">{c("cd2.y_them")}</p>

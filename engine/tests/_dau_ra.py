@@ -255,6 +255,8 @@ def luot_goi(client=None) -> list[Luot]:
         p(f"battu.la_so.{k}", "/v1/battu/la-so", ls)
         p(f"tuvi.luan_giai.{k}", "/v1/tuvi/luan-giai", {"la_so": ls, "ngay_xem": XEM})
         p(f"battu.luan_giai.{k}", "/v1/battu/luan-giai", {"la_so": ls, "ngay_xem": XEM})
+        p(f"tuvi.cach_doc.{k}", "/v1/tuvi/luan-giai/cach-doc", {"la_so": ls, "ngay_xem": XEM})      # CD-C: thẻ tải khi mở
+        p(f"battu.cach_doc.{k}", "/v1/battu/luan-giai/cach-doc", {"la_so": ls, "ngay_xem": XEM})
         p(f"tuvi.van_han.{k}", "/v1/tuvi/van-han", {"la_so": ls, "ngay_xem": XEM})
         p(f"tuvi.luu_nguyet.{k}", "/v1/tuvi/luu-nguyet", {"la_so": ls, "nam_am": 2027})
         p(f"tuvi.nhip_3_thang.{k}", "/v1/tuvi/nhip-3-thang", {"la_so": ls, "ngay_xem": XEM})

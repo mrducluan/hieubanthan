@@ -89,9 +89,16 @@ export interface TheCachDoc {
   ty_le_dung?: number; so_phieu?: number; xem_lai?: boolean;
   /** Người xem đã bấm "chưa đúng" thẻ này — engine xếp cuối; chọn "Đọc trước" cũng không đưa lên. */
   chua_dung?: boolean;
+  /** Trung Châu phái (借星安宮): cung không có chính tinh, mượn sao cung đối diện. */
+  muon_sao?: boolean;
 }
 export interface CachDoc {
-  the: TheCachDoc[]; gap_nhau?: string | null;
+  /** Thẻ đầy đủ. Bài vừa tải chỉ mang phần tóm (`tai: true`) — thẻ tải khi mở khối qua /api/<mảng>/luan-giai/cach-doc;
+   *  bài đã lưu mang sẵn thẻ (gộp lúc lưu). */
+  the?: TheCachDoc[]; gap_nhau?: string | null;
+  tai?: boolean; so_the?: number; phai?: string[];
+  /** Số trường phái cùng nói một chiều (≥ 2) — dòng đầu bài. */
+  cung_chieu?: number;
   /** Bát tự: "cách chính" (BT-DC) → phái của thẻ đưa lên trước. */
   cach_phai?: Partial<Record<"cach_1" | "cach_2", string>>;
 }

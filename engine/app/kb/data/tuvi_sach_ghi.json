@@ -86,6 +86,24 @@
      "viec": "Hẹn một buổi tối trong tuần chỉ để hai người nói chuyện, không điện thoại.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天府同谐老",
+     "am": "Thiên Phủ đồng hài lão",
+     "y": "Tử Vi cùng Thiên Phủ ở cung Phu Thê có nét gắn bó lâu bền tới tuổi già.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天相同年少",
+     "am": "Thiên Tướng đồng niên thiếu",
+     "y": "Tử Vi cùng Thiên Tướng ở cung Phu Thê thường gặp bạn đời trẻ trung hoặc kém tuổi.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -136,6 +154,24 @@
      "viec": "Đặt một khoản chuyển tự động nhỏ vào tài khoản để dành ngay đầu tháng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同财帛蓄积",
+     "am": "Thiên Tướng đồng tài bạch súc tích",
+     "y": "Tử Vi cùng Thiên Tướng ở cung Tài Bạch thuận cho việc tích luỹ của cải đều đặn.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天府同富足终身保守",
+     "am": "Thiên Phủ đồng phú túc chung thân bảo thủ",
+     "y": "Tử Vi cùng Thiên Phủ ở cung Tài Bạch thì nguồn tài chính đủ đầy, giữ được bền lâu.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -185,6 +221,24 @@
      "viec": "Trước chuyến đi sắp tới, viết ra ba việc cần chốt: chỗ ở, người liên hệ, khoản dự phòng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天府同出入通达",
+     "am": "Thiên Phủ đồng xuất nhập thông đạt",
+     "y": "Tử Vi cùng Thiên Phủ ở cung Thiên Di thì đi lại, giao dịch bên ngoài thông suốt, thuận lợi.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天相同在外发财",
+     "am": "Thiên Tướng đồng tại ngoại phát tài",
+     "y": "Tử Vi cùng Thiên Tướng ở cung Thiên Di hợp ra ngoài phát triển, dễ tạo thu nhập ở môi trường rộng.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -212,6 +266,15 @@
      "viec": "Chọn một cộng sự và nói lời cảm ơn cụ thể về một việc họ đã làm tốt.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同得力",
+     "am": "Thiên Tướng đồng đắc lực",
+     "y": "Tử Vi cùng Thiên Tướng ở cung Nô Bộc dễ gặp cộng sự, người giúp việc đắc lực.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -235,6 +298,24 @@
      "viec": "Viết ra một kỹ năng muốn giỏi hẳn trong năm và dành hai buổi tuần này cho nó.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "破军同闹中安身",
+     "am": "Phá Quân đồng náo trung an thân",
+     "y": "Tử Vi cùng Phá Quân ở cung Quan Lộc thì lại yên thân giữa nơi bận rộn, náo nhiệt.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "sang",
+     "han": "紫微庙旺遇左右昌曲魁钺轩胜位至封候伯",
+     "am": "Tử Vi miếu vượng ngộ Tả Hữu Xương Khúc Khôi Việt hiên thắng vị chí phong hầu bá",
+     "y": "Tử Vi ở thế sáng lại gặp nhiều sao phò tá thì sự nghiệp rộng mở, vị thế công danh rất cao.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -258,6 +339,15 @@
      "viec": "Soát lại giấy tờ nhà đất đang đứng tên; thiếu gì thì ghi ra để bổ sung.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同有见成家业",
+     "am": "Thiên Tướng đồng hữu kiến thành gia nghiệp",
+     "y": "Tử Vi cùng Thiên Tướng ở cung Điền Trạch thuận thừa hưởng hoặc giữ vững cơ ngơi sẵn có.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -390,6 +480,24 @@
      "viec": "Nhắn cho người ấy một điều mình trân trọng ở họ trong tuần này.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同宜年长",
+     "am": "Thiên Lương đồng nghi niên trưởng",
+     "y": "Thiên Cơ cùng Thiên Lương ở cung Phu Thê hợp người bạn đời chững chạc hoặc lớn tuổi hơn.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "太阴同内助美容",
+     "am": "Thái Âm đồng nội trợ mỹ dung",
+     "y": "Thiên Cơ cùng Thái Âm ở cung Phu Thê thường gặp bạn đời khéo vun vén gia đình và ưa nhìn.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -442,6 +550,24 @@
      "viec": "Lần tới có khoản thu ngoài dự kiến, chuyển ngay một nửa vào để dành.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "巨门同闹中求取",
+     "am": "Cự Môn đồng náo trung cầu thủ",
+     "y": "Thiên Cơ cùng Cự Môn ở cung Tài Bạch hợp kiếm tiền giữa nơi giao thương nhộn nhịp, dùng lời nói và sự nhanh nhạy.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同机关巧计生外财",
+     "am": "Thiên Lương đồng cơ quan xảo kế sinh ngoại tài",
+     "y": "Thiên Cơ cùng Thiên Lương ở cung Tài Bạch hay xoay xở được nguồn thu thêm nhờ đầu óc tính toán khéo léo.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -491,6 +617,24 @@
      "viec": "Tuần này thử một ngày không bàn về người vắng mặt.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "巨门同动中则吉",
+     "am": "Cự Môn đồng động trung tắc cát",
+     "y": "Thiên Cơ cùng Cự Môn ở cung Thiên Di càng năng động, di chuyển và giao tiếp bên ngoài càng thuận.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同出外称意",
+     "am": "Thiên Lương đồng xuất ngoại xứng ý",
+     "y": "Thiên Cơ cùng Thiên Lương ở cung Thiên Di đi xa làm việc hay giao tiếp bên ngoài dễ gặp điều vừa ý.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -540,6 +684,15 @@
      "viec": "Cập nhật lại hồ sơ nghề nghiệp, ghi rõ ba việc mình làm được mà không cần chức vụ.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "sang",
+     "han": "天机入庙权贵会文曲为良",
+     "am": "Thiên Cơ nhập miếu quyền quý hội Văn Khúc vi lương",
+     "y": "Thiên Cơ vào thế sáng thì có uy tín, quyền vị; gặp thêm sao văn chương lại càng thuận lợi.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -741,6 +894,18 @@
      "viec": "Liệt kê các nguồn thu và gạch một việc tốn sức nhất mà thu ít nhất.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "巨门同早年成败中未充盈",
+     "am": "Cự Môn đồng tảo niên thành bại, trung vị sung doanh",
+     "y": "Sách ghi: Thái Dương cùng Cự Môn ở cung Tài Bạch thì thuở trẻ có lúc lên xuống, đến trung niên trở đi mới đầy đủ.",
+     "nhom": "B",
+     "chu_de": "tien_bac",
+     "sat": true,
+     "ham_y": "Nên chú ý tích luỹ bền bỉ từ sớm thay vì sốt ruột khi giai đoạn đầu chưa dư dả.",
+     "viec": "Đặt mục tiêu tiết kiệm một tỷ lệ cố định hằng tháng và giữ đều trong ba tháng tới.",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -794,6 +959,15 @@
      "viec": "Sau chuyến đi tới, để trống hẳn một ngày không hẹn ai.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阴同出外忙中吉",
+     "am": "Thái Âm đồng xuất ngoại mang trung cát",
+     "y": "Thái Dương cùng Thái Âm ở cung Thiên Di tuy đi lại bận rộn nhưng trong cái bận lại có điều thuận.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -828,6 +1002,15 @@
      "nhom": "A",
      "chu_de": "cong_viec",
      "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "sang",
+     "han": "左右昌曲魁钺同更君科禄权定居一品之贵",
+     "am": "Tả Hữu Xương Khúc Khôi Việt đồng cánh quân Khoa Lộc Quyền định cư nhất phẩm chi quý",
+     "y": "Gặp nhiều sao phò tá và hội đủ tốt lành thì vị thế trong công việc, sự nghiệp rất nổi bật.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -851,6 +1034,15 @@
      "viec": "Nếu sắp ký giấy tờ liên quan nhà đất, nhờ một người hiểu luật đọc trước.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "巨门同在寅宫旺盛在申宫退祖不为无田产",
+     "am": "Cự Môn đồng tại Dần cung vượng thịnh, tại Thân cung thoái tổ bất vi vô điền sản",
+     "y": "Thái Dương cùng Cự Môn ở cung Điền Trạch: tuỳ vị trí mà vượng sẵn hoặc phải tự lập lại, nhưng vẫn có chỗ an cư.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -1035,6 +1227,33 @@
      "viec": "Cài lệnh tự chuyển một phần lương sang tài khoản tiết kiệm ngay ngày nhận lương.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同财帛丰盈遇贵生财成家",
+     "am": "Thiên Tướng đồng tài bạch phong doanh, ngộ quý sinh tài thành gia",
+     "y": "Vũ Khúc cùng Thiên Tướng ở cung Tài Bạch thì tiền bạc đầy đặn, gặp người nâng đỡ mà gây dựng cơ nghiệp.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "七杀同白手生财成家",
+     "am": "Thất Sát đồng bạch thủ sinh tài thành gia",
+     "y": "Vũ Khúc cùng Thất Sát ở cung Tài Bạch thiên về tự lập tay trắng gây dựng tài chính và cơ ngơi.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "贪狼同三十年后方发财",
+     "am": "Tham Lang đồng tam thập niên hậu phương phát tài",
+     "y": "Vũ Khúc cùng Tham Lang ở cung Tài Bạch có nét phát muộn, càng về sau tích luỹ càng rõ rệt.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -1084,6 +1303,15 @@
      "viec": "Lần hợp tác tới, viết lại thoả thuận bằng tin nhắn hoặc văn bản thay vì nói miệng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "武曲闹忙中进少不宜静守",
+     "am": "Vũ Khúc náo mang trung tiến thiểu, bất nghi tĩnh thủ",
+     "y": "Vũ Khúc ở cung Thiên Di hợp chủ động ra ngoài xoay xở hơn là ngồi yên một chỗ chờ cơ hội.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -1111,6 +1339,15 @@
      "viec": "Trong lần giao việc tới, hỏi trước \"bạn cần gì để làm tốt việc này\".",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同得力",
+     "am": "Thiên Tướng đồng đắc lực",
+     "y": "Vũ Khúc cùng Thiên Tướng ở cung Nô Bộc dễ có cộng sự, cấp dưới làm việc chắc tay.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -1134,6 +1371,24 @@
      "viec": "Đặt một mục tiêu nghề cho quý này đo bằng kết quả, không đo bằng chức danh.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "破军同军旅内出身",
+     "am": "Phá Quân đồng quân lữ nội xuất thân",
+     "y": "Vũ Khúc cùng Phá Quân ở cung Quan Lộc hợp môi trường kỷ luật chặt, hành động quyết đoán.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "七杀同横立功名",
+     "am": "Thất Sát đồng hoành lập công danh",
+     "y": "Vũ Khúc cùng Thất Sát ở cung Quan Lộc có khí thế mở đường, tạo nên bước tiến công danh mạnh mẽ.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -1161,6 +1416,39 @@
      "viec": "Lập danh sách tài sản lớn của nhà và người đứng tên, cất cùng giấy tờ gốc.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "ham",
+     "han": "陷地退后方成",
+     "am": "Hãm địa thoái hậu phương thành",
+     "y": "Sách ghi: Vũ Khúc ở thế hãm trong cung Điền Trạch thì cơ ngơi ban đầu dễ hao hụt rồi về sau mới gây dựng lại được.",
+     "nhom": "B",
+     "chu_de": "nha_cua",
+     "sat": true,
+     "ham_y": "Nên chú ý tính kỹ sức tài chính trước khi vay mua nhà đất.",
+     "viec": "Lập bảng so sánh chi phí vay và khoản dự phòng ít nhất sáu tháng trước khi xuống tiền.",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天府同守见成家业",
+     "am": "Thiên Phủ đồng thủ kiến thành gia nghiệp",
+     "y": "Vũ Khúc cùng Thiên Phủ ở cung Điền Trạch thuận giữ vững nhà cửa, sản nghiệp sẵn có.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天相同先见破后方有",
+     "am": "Thiên Tướng đồng tiên kiến phá hậu phương hữu",
+     "y": "Sách ghi: Vũ Khúc cùng Thiên Tướng ở cung Điền Trạch thường trải qua hao hụt trước rồi sau mới tạo dựng được nhà cửa.",
+     "nhom": "B",
+     "chu_de": "nha_cua",
+     "sat": true,
+     "ham_y": "Nên chú ý tích luỹ từng bước và kiểm tra kỹ giấy tờ pháp lý nhà đất.",
+     "viec": "Lưu gọn toàn bộ hồ sơ, hợp đồng nhà ở vào một thư mục dễ tra cứu.",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -1296,6 +1584,24 @@
      "viec": "Tuần này nói ra một điều nhỏ đang để trong lòng với người ấy, bằng giọng bình thường.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阴同助美容",
+     "am": "Thái Âm đồng trợ mỹ dung",
+     "y": "Thiên Đồng cùng Thái Âm ở cung Phu Thê thường gặp bạn đời dịu dàng, ưa nhìn và biết hỗ trợ.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同极美夫妇",
+     "am": "Thiên Lương đồng cực mỹ phu phụ",
+     "y": "Thiên Đồng cùng Thiên Lương ở cung Phu Thê có nét vợ chồng hoà hợp, biết nương tựa nhau.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -1345,6 +1651,15 @@
      "viec": "Tính chi tiêu tối thiểu một tháng và đặt mục tiêu để dành đủ ba tháng như vậy.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同财大旺",
+     "am": "Thiên Lương đồng tài đại vượng",
+     "y": "Thiên Đồng cùng Thiên Lương ở cung Tài Bạch thì nguồn tài chính vượng phát, vững vàng.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -1394,6 +1709,15 @@
      "viec": "Trước khi nhận một việc ở xa, ghi ra điều tối thiểu mình cần đạt để thấy đáng đi.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同贵人见爱",
+     "am": "Thiên Lương đồng quý nhân kiến ái",
+     "y": "Thiên Đồng cùng Thiên Lương ở cung Thiên Di ra ngoài dễ được người có uy tín quý mến, nâng đỡ.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -1417,6 +1741,15 @@
      "viec": "Viết ra hai điều mình không chấp nhận trong công việc chung và nói với người làm cùng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同助主",
+     "am": "Thiên Lương đồng trợ chủ",
+     "y": "Thiên Đồng cùng Thiên Lương ở cung Nô Bộc dễ gặp bạn bè, cộng sự biết nâng đỡ mình.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -1432,6 +1765,15 @@
       "o": "sang",
       "khac": "Sách xưa nói việc chữ nghĩa hay điều hành đều hợp — tức là bạn đứng được cả vai cần quyết đoán; lời ở trên nói bạn ngại việc khó, ngại vị trí có áp lực."
      }
+    },
+    {
+     "khi": "sang",
+     "han": "太阳昌曲科权禄吉美",
+     "am": "Thái Dương Xương Khúc Khoa Quyền Lộc cát mỹ",
+     "y": "Gặp sao văn chương và các dấu hiệu tốt lành hội về thì đường công việc êm thuận, sáng sủa.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -1455,6 +1797,24 @@
      "viec": "Tính khoản trả góp tối đa mình chịu được mỗi tháng mà không phải vay thêm.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阴同入庙大富",
+     "am": "Thái Âm đồng nhập miếu đại phú",
+     "y": "Thiên Đồng cùng Thái Âm ở thế sáng tại cung Điền Trạch thì nhà cửa, đất đai rất vượng.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天梁同先退后进",
+     "am": "Thiên Lương đồng tiên thoái hậu tiến",
+     "y": "Thiên Đồng cùng Thiên Lương ở cung Điền Trạch có nhịp chậm lúc đầu, về sau mới tăng dần sản nghiệp.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -1650,6 +2010,24 @@
      "viec": "Gom hợp đồng, biên nhận quan trọng vào một chỗ và chụp lưu bản sao.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同富足仓箱",
+     "am": "Thiên Tướng đồng phú túc thương sương",
+     "y": "Liêm Trinh cùng Thiên Tướng ở cung Tài Bạch thì của cải đầy kho, tích luỹ khá vững.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "七杀同闹中取",
+     "am": "Thất Sát đồng náo trung thủ",
+     "y": "Liêm Trinh cùng Thất Sát ở cung Tài Bạch hợp kiếm tiền giữa nơi cạnh tranh, sôi động.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -1699,6 +2077,15 @@
      "viec": "Trước chuyến đi xa, kiểm tra xe, báo lịch trình cho người nhà và không lái khi buồn ngủ.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天相同动中则吉",
+     "am": "Thiên Tướng đồng động trung tắc cát",
+     "y": "Liêm Trinh cùng Thiên Tướng ở cung Thiên Di càng chủ động dịch chuyển và kết nối bên ngoài càng thuận.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -1745,6 +2132,24 @@
      "nhom": "A",
      "chu_de": "cong_viec",
      "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "贪狼同闹中权贵",
+     "am": "Tham Lang đồng náo trung quyền quý",
+     "y": "Liêm Trinh cùng Tham Lang ở cung Quan Lộc dễ tạo vị thế giữa môi trường giao tế sôi động.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "七杀同军旅出身",
+     "am": "Thất Sát đồng quân lữ xuất thân",
+     "y": "Liêm Trinh cùng Thất Sát ở cung Quan Lộc hợp môi trường kỷ luật cao, dám đương đầu thử thách.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -1765,6 +2170,15 @@
      "han": "天府同守见成家业天相同先无后有",
      "am": "Thiên Phủ đồng thủ hiện thành gia nghiệp, Thiên Tướng đồng tiên vô hậu hữu",
      "y": "Cùng Thiên Phủ thì giữ được cơ nghiệp sẵn có; cùng Thiên Tướng thì trước chưa có, sau tự tạo được.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "七杀同自置",
+     "am": "Thất Sát đồng tự trí",
+     "y": "Liêm Trinh cùng Thất Sát ở cung Điền Trạch thiên về tự tay mua sắm, dựng nhà cửa riêng.",
      "nhom": "A",
      "chu_de": "nha_cua",
      "nguon": "tu_vi_dau_so_toan_thu"
@@ -2022,6 +2436,15 @@
      "viec": "Với một việc đang giao trọn cho người khác, đặt một mốc kiểm tra giữa chừng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同助主天家",
+     "am": "Tử Vi đồng trợ chủ thiên gia",
+     "y": "Thiên Phủ cùng Tử Vi ở cung Nô Bộc dễ có đội ngũ, bạn bè hỗ trợ đắc lực cho việc lớn.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -2045,6 +2468,15 @@
      "viec": "Chia mục tiêu công việc năm nay thành các mốc từng tháng và ghi mốc tháng này.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同文武声名廉贞武曲同权贵",
+     "am": "Tử Vi đồng văn võ thanh danh, Liêm Trinh Vũ Khúc đồng quyền quý",
+     "y": "Thiên Phủ đi cùng các chính tinh mạnh ở cung Quan Lộc thì dễ có tiếng tăm và vị thế vững vàng.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -2068,6 +2500,15 @@
      "viec": "Xác định tài sản nào là \"chỗ ở gốc\" của nhà mình, ghi rõ là không đem thế chấp.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同大富",
+     "am": "Tử Vi đồng đại phú",
+     "y": "Thiên Phủ cùng Tử Vi ở cung Điền Trạch thì nhà cửa, điền sản rất sung túc.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -2197,6 +2638,24 @@
      "viec": "Tuần này dành một buổi tối không điện thoại để hai người nói về một việc đang vướng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同谐老",
+     "am": "Thái Dương đồng hài lão",
+     "y": "Thái Âm cùng Thái Dương ở cung Phu Thê có nét cùng nhau đi đường dài, gắn bó lâu bền.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同美好宜少年",
+     "am": "Thiên Cơ đồng mỹ hảo nghi thiếu niên",
+     "y": "Thái Âm cùng Thiên Cơ ở cung Phu Thê có nét êm đẹp, hợp bạn đời trẻ trung, lanh lợi.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -2246,6 +2705,33 @@
      "viec": "Tuần này đặt lệnh tự chuyển một khoản nhỏ vào tài khoản để dành ngay ngày nhận lương.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同先少后多",
+     "am": "Thái Dương đồng tiên thiểu hậu đa",
+     "y": "Thái Âm cùng Thái Dương ở cung Tài Bạch có nhịp thu nhập ban đầu ít, về sau tăng dần.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同白手生财成家",
+     "am": "Thiên Cơ đồng bạch thủ sinh tài thành gia",
+     "y": "Thái Âm cùng Thiên Cơ ở cung Tài Bạch thiên về tự tay gây dựng tài chính và cơ nghiệp.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天同同财旺生身",
+     "am": "Thiên Đồng đồng tài vượng sinh thân",
+     "y": "Thái Âm cùng Thiên Đồng ở cung Tài Bạch thì nguồn tiền dồi dào, đủ nuôi sống bản thân thoải mái.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -2295,6 +2781,15 @@
      "viec": "Tuần này gặp chuyện bàn tán thì nghe, không thêm lời; việc quan trọng thì xác nhận lại bằng tin nhắn.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同极美",
+     "am": "Thái Dương đồng cực mỹ",
+     "y": "Thái Âm cùng Thái Dương ở cung Thiên Di ra ngoài dễ gặp môi trường thuận hoà, sáng sủa.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -2318,6 +2813,15 @@
      "viec": "Tuần này cảm ơn cụ thể một người đã giúp mình, nói rõ họ giúp việc gì.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天同同旺主",
+     "am": "Thiên Đồng đồng vượng chủ",
+     "y": "Thái Âm cùng Thiên Đồng ở cung Nô Bộc dễ gặp bạn bè, cộng sự hiền hoà giúp mình thêm vững.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -2341,6 +2845,24 @@
      "viec": "Tuần này hỏi một đồng nghiệp tin được: \"Tôi nên sửa điều gì trong cách làm việc?\" rồi chỉ ghi lại, không cãi.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天同同文武皆宜",
+     "am": "Thiên Đồng đồng văn võ giai nghi",
+     "y": "Thái Âm cùng Thiên Đồng ở cung Quan Lộc thì làm việc bàn giấy hay điều hành thực tế đều thuận.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同闹中进身吏员立脚",
+     "am": "Thiên Cơ đồng náo trung tiến thân, lại viên lập cước",
+     "y": "Thái Âm cùng Thiên Cơ ở cung Quan Lộc hợp tiến thân trong môi trường bận rộn, vững ở mảng hành chính chuyên môn.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -2364,6 +2886,24 @@
      "viec": "Tuần này soát lại giấy tờ nhà, hợp đồng thuê hoặc khoản vay mua nhà xem còn thiếu gì.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天机同自创置",
+     "am": "Thiên Cơ đồng tự sáng trí",
+     "y": "Thái Âm cùng Thiên Cơ ở cung Điền Trạch thiên về tự lực tạo dựng nhà cửa mới.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天同同白手自置",
+     "am": "Thiên Đồng đồng bạch thủ tự trí",
+     "y": "Thái Âm cùng Thiên Đồng ở cung Điền Trạch thiên về tự tay gây dựng nhà cửa từ hai bàn tay trắng.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -2502,6 +3042,15 @@
      "viec": "Tuần này hẹn với người ấy một giờ cố định để gọi hoặc ngồi nói chuyện, không làm việc khác.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同年长方可对",
+     "am": "Tử Vi đồng niên trưởng phương khả đối",
+     "y": "Tham Lang cùng Tử Vi ở cung Phu Thê hợp bạn đời lớn tuổi, chín chắn thì dễ xứng đôi.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -2551,6 +3100,15 @@
      "viec": "Tuần này ghi lại mọi khoản chi trong bảy ngày để thấy tiền đi đâu.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同守现成家计自后更丰盈",
+     "am": "Tử Vi đồng thủ hiện thành gia kế, tự hậu cánh phong doanh",
+     "y": "Tham Lang cùng Tử Vi ở cung Tài Bạch thuận giữ nền tảng sẵn có rồi dần mở rộng thêm dư dả.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Thiên Di": [
@@ -2615,6 +3173,15 @@
      "viec": "Tuần này soát lại một khoản thu chi liên quan công việc xem đã đủ chứng từ chưa.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同文武之职权贵非小",
+     "am": "Tham Lang Tử Vi đồng văn võ chi chức quyền quý phi tiểu",
+     "y": "Tham Lang cùng Tử Vi ở cung Quan Lộc thì làm chuyên môn hay quản lý đều dễ có vị thế đáng kể.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -2638,6 +3205,15 @@
      "viec": "Tuần này tính xem mỗi tháng để được bao nhiêu cho mục tiêu nhà ở và ghi con số đó ra.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同有祖业",
+     "am": "Tử Vi đồng hữu tổ nghiệp",
+     "y": "Tham Lang cùng Tử Vi ở cung Điền Trạch có nền tảng nhà cửa từ gia đình để lại.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -2784,6 +3360,15 @@
      "viec": "Tuần này nói với người ấy một lời cảm ơn cụ thể về việc họ đã làm cho nhà.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天同同性聪之妻并头",
+     "am": "Thiên Đồng đồng tính thông chi thê tịnh đầu",
+     "y": "Cự Môn cùng Thiên Đồng ở cung Phu Thê thường gặp bạn đời thông minh, gắn bó sánh đôi.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -2833,6 +3418,24 @@
      "viec": "Tuần này có khoản cho vay hay góp chung nào chưa có giấy thì viết lại và hai bên cùng ký.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同入庙守见成家计",
+     "am": "Thái Dương đồng nhập miếu thủ kiến thành gia kế",
+     "y": "Cự Môn cùng Thái Dương ở thế sáng tại cung Tài Bạch thuận giữ vững cơ ngơi tài chính.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同财气生身所作不一",
+     "am": "Thiên Cơ đồng tài khí sinh thân sở tác bất nhất",
+     "y": "Cự Môn cùng Thiên Cơ ở cung Tài Bạch dễ kiếm tiền từ nhiều đầu việc khác nhau thay vì một nguồn duy nhất.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -2935,6 +3538,24 @@
      "viec": "Tuần này đọc lại một lượt trước khi gửi mọi thư, tin nhắn công việc quan trọng.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同有进退入庙久长",
+     "am": "Thái Dương đồng hữu tiến thoái, nhập miếu cửu trường",
+     "y": "Cự Môn cùng Thái Dương ở cung Quan Lộc có lúc tiến lúc lùi, nhưng ở thế sáng thì giữ được đường dài.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同在卯宫吉美在酉宫虽美无始终",
+     "am": "Thiên Cơ đồng tại Mão cung cát mỹ, tại Dậu cung tuy mỹ vô thuỷ chung",
+     "y": "Cự Môn cùng Thiên Cơ ở cung Quan Lộc cần giữ sự bền bỉ: thuận lúc mở đầu nhưng chớ bỏ dở giữa chừng.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -2958,6 +3579,15 @@
      "viec": "Tuần này kiểm tra tên đứng trên giấy tờ nhà đất, hợp đồng thuê xem đã đúng và đủ chưa.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "太阳同先无后有",
+     "am": "Thái Dương đồng tiên vô hậu hữu",
+     "y": "Cự Môn cùng Thái Dương ở cung Điền Trạch lúc đầu chưa có sẵn nhà đất, về sau tự tích luỹ mà có.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [
@@ -3090,6 +3720,15 @@
      "viec": "Tuần này chọn một việc nhà hay gây cãi nhau và cùng nhau chia lại cho rõ.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同谐老",
+     "am": "Tử Vi đồng hài lão",
+     "y": "Thiên Tướng cùng Tử Vi ở cung Phu Thê có nét bền chặt, đi cùng nhau dài lâu.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -3139,6 +3778,15 @@
      "viec": "Tuần này mở một tài khoản hoặc một ngăn riêng chỉ để tiền dành, không gắn thẻ.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "廉贞同商贾生财",
+     "am": "Liêm Trinh đồng thương cổ sinh tài",
+     "y": "Thiên Tướng cùng Liêm Trinh ở cung Tài Bạch hợp đường buôn bán, thương mại để tạo thu nhập.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -3188,6 +3836,15 @@
      "viec": "Tuần này kế hoạch nào chưa xong thì chỉ nói với người trực tiếp liên quan.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "武曲同在外发财",
+     "am": "Vũ Khúc đồng tại ngoại phát tài",
+     "y": "Thiên Tướng cùng Vũ Khúc ở cung Thiên Di hợp ra ngoài mở rộng công việc, dễ sinh tài lộc.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -3234,6 +3891,36 @@
      "viec": "Tuần này lưu lại gọn gàng các thư, biên bản xác nhận những việc mình đã làm xong.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "ham",
+     "han": "陷地成败",
+     "am": "Hãm địa thành bại",
+     "y": "Sách ghi: Thiên Tướng ở thế hãm trong cung Quan Lộc thì công việc dễ có lúc thành lúc bại.",
+     "nhom": "B",
+     "chu_de": "cong_viec",
+     "sat": true,
+     "ham_y": "Nên chú ý chuẩn bị phương án dự phòng khi công việc đổi nhịp.",
+     "viec": "Rà lại các đầu việc đang chạy và tách rõ phần ưu tiên chính trong tuần.",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同权贵",
+     "am": "Tử Vi đồng quyền quý",
+     "y": "Thiên Tướng cùng Tử Vi ở cung Quan Lộc dễ tạo dựng uy tín và vị thế trong công việc.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "廉贞同峥嵘权贵",
+     "am": "Liêm Trinh đồng tranh vanh quyền quý",
+     "y": "Thiên Tướng cùng Liêm Trinh ở cung Quan Lộc dễ nổi bật về năng lực và quyền trách.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -3381,6 +4068,15 @@
      "nhom": "A",
      "chu_de": "tinh_duyen",
      "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机招美淑",
+     "am": "Thiên Cơ chiêu mỹ thục",
+     "y": "Thiên Lương cùng Thiên Cơ ở cung Phu Thê thường gặp bạn đời hiền thục, khéo léo.",
+     "nhom": "A",
+     "chu_de": "tinh_duyen",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tử Nữ": [
@@ -3430,6 +4126,15 @@
      "viec": "Tuần này liệt kê ba việc mình làm được để có thêm thu nhập và thử bước đầu của một việc.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天同同白手生财胜祖",
+     "am": "Thiên Đồng đồng bạch thủ sinh tài thắng tổ",
+     "y": "Thiên Lương cùng Thiên Đồng ở cung Tài Bạch thiên về tự lập tay trắng gây dựng tài chính khá hơn nền cũ.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Thiên Di": [
@@ -3500,6 +4205,24 @@
      "viec": "Tuần này ghi ra một kỹ năng muốn giỏi hơn trong ba tháng tới và bước đầu tiên để học.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "天同同权贵不小",
+     "am": "Thiên Đồng đồng quyền quý bất tiểu",
+     "y": "Thiên Lương cùng Thiên Đồng ở cung Quan Lộc dễ có vị thế vững vàng, không nhỏ.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同峥嵘贵显",
+     "am": "Thiên Cơ đồng tranh vanh quý hiển",
+     "y": "Thiên Lương cùng Thiên Cơ ở cung Quan Lộc sáng về mưu lược, dễ nổi danh bằng chuyên môn.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -3517,6 +4240,15 @@
      "han": "天同同先难后易",
      "am": "Thiên Đồng đồng tiên nan hậu dị",
      "y": "Khi đi cùng sao Thiên Đồng, sách ghi chuyện nhà cửa lúc đầu khó, về sau dễ.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "天机同不见羊陀火铃空劫终有田宅",
+     "am": "Thiên Cơ đồng bất kiến Dương Đà Hoả Linh Không Kiếp chung hữu điền trạch",
+     "y": "Thiên Lương cùng Thiên Cơ ở cung Điền Trạch, nếu không bị sao xấu phá thì sau cùng vẫn có nhà cửa vững vàng.",
      "nhom": "A",
      "chu_de": "nha_cua",
      "nguon": "tu_vi_dau_so_toan_thu"
@@ -3710,6 +4442,15 @@
      "viec": "Tuần này dù ở đâu cũng giữ một giờ ngủ cố định và gọi về nhà một lần.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同在外多遂志",
+     "am": "Tử Vi đồng tại ngoại đa toại chí",
+     "y": "Thất Sát cùng Tử Vi ở cung Thiên Di ra ngoài dễ gặp đất dụng võ, nhiều việc được như ý.",
+     "nhom": "A",
+     "chu_de": "di_lai",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Nô Bộc": [
@@ -3932,6 +4673,15 @@
      "viec": "Tuần này liệt kê các khoản nợ, khoản trả góp đang có và chọn một khoản để trả dứt trước.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "廉贞同劳碌生财先难后遂",
+     "am": "Liêm Trinh đồng lao lục sinh tài, tiên nan hậu toại",
+     "y": "Phá Quân cùng Liêm Trinh ở cung Tài Bạch phải bỏ nhiều công sức lúc đầu, vượt qua rồi mới dần hanh thông.",
+     "nhom": "A",
+     "chu_de": "tien_bac",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Tật Ách": [
@@ -4007,6 +4757,15 @@
      "viec": "Tuần này khi cần góp ý cho ai, nói riêng với họ và bắt đầu bằng điều họ làm được.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同得力",
+     "am": "Tử Vi đồng đắc lực",
+     "y": "Phá Quân cùng Tử Vi ở cung Nô Bộc dễ thu hút được cộng sự mạnh mẽ, làm được việc.",
+     "nhom": "A",
+     "chu_de": "ban_be",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Quan Lộc": [
@@ -4030,6 +4789,24 @@
      "viec": "Tuần này nếu đang muốn nghỉ việc, viết ra ba lý do và ba thứ cần có trước khi nghỉ.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同宫名振扬",
+     "am": "Tử Vi đồng cung danh chấn dương",
+     "y": "Phá Quân cùng Tử Vi ở cung Quan Lộc dễ tạo tiếng vang lớn nhờ công việc.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
+    },
+    {
+     "khi": "chung",
+     "han": "廉贞同文人不耐久胥吏最美",
+     "am": "Liêm Trinh đồng văn nhân bất nại cửu, tư lại tối mỹ",
+     "y": "Phá Quân cùng Liêm Trinh ở cung Quan Lộc hợp việc điều hành thực vụ, hành chính cụ thể hơn là thuần chữ nghĩa.",
+     "nhom": "A",
+     "chu_de": "cong_viec",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Điền Trạch": [
@@ -4057,6 +4834,15 @@
      "viec": "Tuần này nếu đang tính bán hoặc cầm cố tài sản, hỏi ý ít nhất hai người có kinh nghiệm trước.",
      "nguon": "tu_vi_dau_so_toan_thu",
      "sat": true
+    },
+    {
+     "khi": "chung",
+     "han": "紫微同有见成家业",
+     "am": "Tử Vi đồng hữu kiến thành gia nghiệp",
+     "y": "Phá Quân cùng Tử Vi ở cung Điền Trạch thuận tiếp quản hoặc giữ được cơ ngơi sẵn có.",
+     "nhom": "A",
+     "chu_de": "nha_cua",
+     "nguon": "tu_vi_dau_so_toan_thu"
     }
    ],
    "Phúc Đức": [

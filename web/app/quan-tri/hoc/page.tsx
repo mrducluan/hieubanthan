@@ -12,7 +12,7 @@ import { SoanLaiLech } from "./SoanLaiLech";
 import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
-import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, type DongKiemChung } from "@/lib/kiem-chung";
+import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, tinhTheoPhaiCachDoc, type DongKiemChung } from "@/lib/kiem-chung";
 import { goiEngineDaKiem } from "@/lib/proxy";
 import { tinhTrangMigration } from "@/lib/migration-qt";
 import { gomRadarToMo, MIGRATION_TRUC_HOC, tongKetMigrationHoc, type CauHoiNhatKy } from "@/lib/radar-to-mo";
@@ -286,6 +286,30 @@ function KhungTuvi({ d, ttVec, tt }: { d: HocTuvi | null; ttVec: string; tt: str
         <Card><p className="text-xs text-fg-muted">Bài luận đã lưu · người</p><p className="text-2xl">{d.luan_giai_luu.bai} · {d.luan_giai_luu.nguoi}</p></Card>
         <Card><p className="text-xs text-fg-muted">Bật tự lưu</p><p className="text-2xl">{d.tu_luu}</p></Card>
       </div>
+      {(() => {
+        const theoPhaiCd = tinhTheoPhaiCachDoc(d.kiem_chung);
+        if (!theoPhaiCd.length) return null;
+        return (
+          <Card data-testid="qt-cach-doc-theo-phai">
+            <h3 className="text-base font-medium">Các cách đọc — tỉ lệ &ldquo;Đúng với mình&rdquo; theo từng trường phái</h3>
+            <p className="mt-0.5 text-xs text-fg-muted">Gom từ mã <code>*.cd.&lt;phái&gt;.*</code> để theo dõi phái nào người dùng thấy sát thực tế nhất.</p>
+            <table className="mt-2 w-full text-sm">
+              <thead><tr className="text-left text-xs text-fg-muted"><th className="py-1">Trường phái</th><th className="text-right">Đúng</th><th className="text-right">Chưa đúng</th><th className="text-right">Tổng phiếu</th><th className="text-right">Tỉ lệ đúng</th></tr></thead>
+              <tbody>
+                {theoPhaiCd.map((p) => (
+                  <tr key={p.ma} className="border-t border-line">
+                    <td className="py-1">{p.ten}</td>
+                    <td className="text-right">{p.dung}</td>
+                    <td className="text-right">{p.chua_dung}</td>
+                    <td className="text-right">{p.tong}</td>
+                    <td className={`text-right font-medium ${p.tong >= 30 && p.ti_le_dung < 0.4 ? "text-cinnabar" : ""}`}>{Math.round(p.ti_le_dung * 100)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        );
+      })()}
       {kc.du.length === 0 ? (
         <p className="text-sm text-fg-muted">Chưa mã nào đủ 30 phiếu ({kc.chuaDu} mã đang gom phiếu).</p>
       ) : (
