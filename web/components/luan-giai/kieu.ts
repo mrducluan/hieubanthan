@@ -82,6 +82,8 @@ export interface TheCachDoc {
   ma_mau: string; hanh?: string[]; cung?: string;
   /** Tử vi Sách xưa: câu Toàn Thư (khuôn SX-C). Bát tự: câu nguyên văn kèm sách. */
   sach?: SachHop; trich?: { han: string; sach: string; y?: string };
+  /** Chế độ 2: nguyên văn sách hiện đại — engine CHỈ gửi khi sách có giấy phép hợp lệ (kho riêng ngoài repo). */
+  nguyen_van?: { van_ban: string; trang?: string | null; giay_phep: string };
   /** Căn cứ của thẻ (thuật ngữ, số đo) — hiện trong "Vì sao nói vậy" nhỏ của thẻ. */
   can_cu?: string[];
   ty_le_dung?: number; so_phieu?: number; xem_lai?: boolean;

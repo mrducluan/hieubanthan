@@ -8,6 +8,14 @@
 
 ---
 
+
+## 0t. Bật chế độ nguyên văn khi giấy phép sách hiện đại về (2026-11-30)
+
+- [ ] Gửi em (hoặc luật sư) bản giấy phép để đối chiếu: số hoá, đăng trực tuyến, thương mại, bản gốc hay bản dịch, thời hạn,
+      cấp cho đơn vị nào (cần là đơn vị vận hành hieuban.com).
+- [ ] Đạt thì tạo kho riêng theo khuôn ở `docs/YEU-CAU-NAP-SACH-CACH-DOC.md` mục 2b (không đưa vào GitHub), đặt lên Render
+      bằng Secret Files và đặt biến `KB_RIENG_DIR` trỏ tới thư mục ấy. Không cần sửa code; hết hạn thì engine tự tắt.
+
 ## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 30/11/2026)
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.

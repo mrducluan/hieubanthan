@@ -111,6 +111,13 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                   {t.trich.y && <p className="mt-0.5">{t.trich.y}</p>}
                 </div>
               )}
+              {t.nguyen_van && (
+                <details className="mt-2 border-t border-line/60 pt-2 text-sm text-fg-muted" data-testid="cach-doc-nguyen-van">
+                  <summary className="cursor-pointer text-xs font-semibold text-fg-faint">{c("cd2.nguyen_van")}</summary>
+                  <p className="mt-1 whitespace-pre-line leading-relaxed">{t.nguyen_van.van_ban}</p>
+                  <p className="mt-1 text-xs text-fg-faint">{t.nguyen_van.giay_phep}{t.nguyen_van.trang ? ` · ${t.nguyen_van.trang}` : ""}</p>
+                </details>
+              )}
               {t.can_cu && t.can_cu.length > 0 && <ViSao canCu={t.can_cu} thuatNgu={thuatNgu} nho />}
               {!tat && (
                 <div className="pt-2">

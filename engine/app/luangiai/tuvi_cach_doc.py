@@ -26,7 +26,7 @@ import re
 
 from app import config, ngon_ngu
 from app.calc import tuvi_phi_hoa as phi_calc
-from app.kb import tuvi_phai_kb
+from app.kb import ban_quyen, tuvi_phai_kb
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai.doi_song_chung import slug
 from app.luangiai import sach_ghi_mon as sm
@@ -124,8 +124,10 @@ def the_to_hop(chuong: str, ls: dict) -> dict | None:
         th = (tuvi_phai_kb.tra_tinh_he_trung_chau(sao, c.get("chi")) if cung == "Mệnh"
               else tuvi_phai_kb.tra_trung_chau_cung(cung, sao, c.get("chi")))
         if th and set(th.get("linh_vuc") or []) & LINH_VUC_CHUONG[chuong]:
+            nv = ban_quyen.nguyen_van("tuvi_trung_chau_60_tinh_he" if cung == "Mệnh" else "tuvi_trung_chau_cung", th["ma"])
             return {"phai": "to_hop", "cung": cung, "tieu_de": th["ten"], "loi": th["y_chinh"], "huong": th.get("huong"),
                     "nguon": th["nhan"], "trang": th.get("trang"),
+                    **({"nguyen_van": nv} if nv else {}),          # chế độ 2: chỉ khi sách có giấy phép hợp lệ
                     "ma_mau": _ma(chuong, "to_hop", th["ma"])}
     return None
 
@@ -148,8 +150,9 @@ def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]]) -> li
             tieu = (f"Cung {cung} tự hoá {hoa} ({x['sao']})" if x["den_cung"] == cung else
                     f"Hoá {hoa} ({x['sao']}) từ cung {cung} bay vào cung {x['den_cung']}")
             da_co.add((cung, hoa, x["den_cung"]))      # một đường một lần trong cả bài
+            nv = ban_quyen.nguyen_van("tuvi_phi_hoa_luong_672", f"{cung}|{hoa}|{x['den_cung']}")
             ra.append({"phai": "duong_bay", "cung": cung, "tieu_de": tieu, "loi": lp["y_chinh"], "huong": lp.get("huong"),
-                       "nguon": lp["nhan"], "trang": lp.get("trang"),
+                       "nguon": lp["nhan"], "trang": lp.get("trang"), **({"nguyen_van": nv} if nv else {}),
                        "ma_mau": _ma(chuong, "duong_bay", cung, _HOA_MA[hoa], x["den_cung"])})
             break                                    # mỗi loại hoá một thẻ
     return ra[:TOI_DA_PT]
