@@ -171,3 +171,16 @@ PR ghi rõ: số mục nạp, độ phủ trước / sau, số mã kiểm chứn
 | — | Xác nhận bằng văn bản: giấy phép có cho **đăng công khai** nguyên văn sách hiện đại không | Một dòng trả lời là đủ |
 
 Việc B và C không cần gửi gì: kho nguồn cổ thư đã có trong repo.
+
+## 9. Bản 2 — các điều kiện bổ sung bắt buộc (rút từ đợt soát PR #410)
+
+Mọi đợt nạp sách mới cho khối "Các cách đọc" phải tuân thủ thêm 7 điều sau:
+
+1. **Quy tắc cho bản tiếng Anh (`test_dau_ra_en.py`)**: trường nghĩa Việt mới thêm vào KB Bát tự / Tử vi (như `cach_cuc_tbct.cach.<mã>.trich[].y`, `battu_dieu_hau.y`) không được rò chữ Việt sang route `/en`. Bản Anh giữ câu Hán (nguyên văn) và để trống/bỏ nghĩa Việt nếu chưa có bản phủ `kb/data/en/`, đồng thời giữ đúng khung dữ kiện (`khung(dv) == khung(de)`).
+2. **Ngân sách byte mỗi thẻ & đỉnh bài Tử vi**: đỉnh bài Tử vi trên 40 lá golden phải **< 210.000 B** (`TRAN_DINH_TUVI = 210_000` trong `tests/test_ky_luat_v2.py`). Mỗi thẻ mới nạp giữ `y_chinh` gọn ~160–240 ký tự; tổng số thẻ toàn bài bị chặn bởi `TOI_DA_PT_BAI = 5` và `TOI_DA_TC_BAI = 5` (ưu tiên 3 mảng chính Công việc / Tiền bạc / Tình cảm và thẻ khác mức chương).
+3. **Luật dừng khi soát mẫu**: khi soát mẫu ngẫu nhiên (như 60 mục ở Việc D) mà tỉ lệ lệch **> 10 %**, không dừng ở bản mẫu — phải mở rộng soát toàn bộ tập dữ liệu (chia lô theo cung/nhóm) để chốt sạch.
+4. **Quy trình hai bước tách người rút ý và người viết**: với sách hiện đại còn bản quyền, bước 1 rút bảng ý chính/điều kiện trung lập (không giữ câu gốc), bước 2 người/lượt khác viết `y_chinh` bằng lời đời thường Việt Nam từ bảng ý đó để tránh dịch sát.
+5. **Nộp bảng số đo độ trùng (chỉ con số)**: chạy `KB_RIENG_DIR=<kho_riêng> PYTHONPATH=. python scripts/kiem_viet_lai.py` và đính kèm bảng tổng hợp **chỉ gồm con số** (`so_muc`, `vuot_nguong`, `chuoi_max`, `ty_le_cum_max`) vào mô tả PR — tuyệt đối không dán nguyên văn sách.
+6. **Mức độ tin mặc định (Kỷ luật Thép 1c)**: tệp KB mới do AI biên soạn từ sách hiện đại phải bắt đầu ở mức `nhap_ai_cho_duyet` trong `engine/app/kb/do_tin.py` (và thêm vào danh sách kiểm trong `tests/test_do_tin_kb.py`); chỉ nâng sang `luat_tom_y` sau khi chủ dự án duyệt mẫu và kiểm số trang.
+7. **Kiểm kiểu dấu chính tả thống nhất (`hoà, thuỷ`)**: toàn bộ chuỗi tiếng Việt mới nạp tuân thủ kiểu đặt dấu cũ của dự án (`hoà`, `hoá`, `hoả`, `khoá`, `toả`, `thoả`, `thuỷ`, `tuỳ`, `huỷ`, `khoẻ`) — không trộn `hòa`, `thủy`, `khóa`, `khỏe`.
+

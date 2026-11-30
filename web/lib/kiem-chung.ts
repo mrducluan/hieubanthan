@@ -151,6 +151,42 @@ export const MAU_KIEM_CHUNG = 30;
 export interface DongKiemChung { loai: string; mau: string; dung: number; chua_dung: number }
 export interface KetQuaBangKiemChung { du: (DongKiemChung & { tong: number; ti_le_dung: number; nhan: string })[]; chuaDu: number; tongPhieu: number }
 
+export const TEN_PHAI_CACH_DOC: Record<string, string> = {
+  sx: "Sách xưa (Toàn Thư)",
+  tc: "Tổ hợp sao (Trung Châu)",
+  pt: "Đường bay (Phi tinh Lương)",
+  cs: "Cân sức (Trích Thiên Tuỷ)",
+  ts: "Theo tháng sinh (Tử Bình Chân Thuyên)",
+  tm: "Theo mùa sinh (Cùng Thông Bảo Giám)",
+};
+
+/** Mã kiểm chứng khối "Các cách đọc" (`ds.<chương>.cd.<sx|tc|pt>.*` hoặc `ds.bt.ngu_hanh.cd.<cs|ts|tm>.*`) → mã phái ngắn. */
+export function phaiCuaMaCachDoc(mau: string): string | null {
+  const m = mau.match(/\.cd\.(sx|tc|pt|cs|ts|tm)\./);
+  return m ? m[1]! : null;
+}
+
+export interface DongTheoPhaiCachDoc { ma: string; ten: string; dung: number; chua_dung: number; tong: number; ti_le_dung: number }
+
+/** Gom tỉ lệ "Đúng với mình" theo từng trường phái của khối Các cách đọc (để chọn phái đứng đầu bằng số thật). */
+export function tinhTheoPhaiCachDoc(ds: DongKiemChung[]): DongTheoPhaiCachDoc[] {
+  const gop: Record<string, { dung: number; chua_dung: number }> = {};
+  for (const d of ds) {
+    if (d.loai !== "doi_song") continue;
+    const p = phaiCuaMaCachDoc(d.mau);
+    if (!p) continue;
+    const o = (gop[p] ??= { dung: 0, chua_dung: 0 });
+    o.dung += d.dung;
+    o.chua_dung += d.chua_dung;
+  }
+  return Object.entries(gop)
+    .map(([ma, v]) => {
+      const tong = v.dung + v.chua_dung;
+      return { ma, ten: TEN_PHAI_CACH_DOC[ma] ?? ma, dung: v.dung, chua_dung: v.chua_dung, tong, ti_le_dung: tong ? v.dung / tong : 0 };
+    })
+    .sort((a, b) => b.ti_le_dung - a.ti_le_dung || b.tong - a.tong);
+}
+
 /** Lọc + xếp: chỉ mã đủ mẫu mới có tỉ lệ; xếp tỉ lệ "đúng" thấp lên đầu (KB cần xem lại trước). */
 export function tinhKiemChung(ds: DongKiemChung[], nguong = MAU_KIEM_CHUNG): KetQuaBangKiemChung {
   const du = ds.map((d) => ({ ...d, tong: d.dung + d.chua_dung }))

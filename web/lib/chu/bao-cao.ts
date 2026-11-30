@@ -128,6 +128,7 @@ export const CHU_BAO_CAO = {
   "cd2.dan_ky_hon": { nhom: K, nhan: "Các cách đọc: thẻ dặn kỹ hơn", mac_dinh: "Dặn kỹ hơn mức chung", en: "More cautious than the level" },
   "cd2.nhe_hon": { nhom: K, nhan: "Các cách đọc: thẻ nhẹ hơn", mac_dinh: "Nhẹ hơn mức chung", en: "Lighter than the level" },
   "cd2.xem_lai": { nhom: K, nhan: "Các cách đọc: thẻ nhiều người thấy chưa đúng", mac_dinh: "Nhiều người thấy chưa đúng — đang xem lại", en: "Many readers found this off — under review" },
+  "cd2.xem_them": { nhom: K, nhan: "Các cách đọc: nút xem thêm thẻ ẩn ({so})", mac_dinh: "Xem thêm ({so} cách đọc)", en: "Show {so} more reading(s)" },
   "cd2.nguyen_van": { nhom: K, nhan: "Các cách đọc: nút mở nguyên văn sách (chỉ khi có giấy phép)", mac_dinh: "Đọc nguyên văn của sách", en: "Read the original text" },
   "cd2.y_them": { nhom: K, nhan: "Các cách đọc: tiêu đề phần ý bổ sung (Góc nhìn khác)", mac_dinh: "Ý bổ sung của một trường phái khác", en: "Extra points from another school" },
   "gnk.so_y": { nhom: K, nhan: "Góc nhìn khác — số ý ({so})", mac_dinh: "· {so} ý tham khảo", en: "· {so} point(s) for reference" },

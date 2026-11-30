@@ -182,6 +182,26 @@ export function BaoCaoDoiSongView({ bc, ten, goc = false, hanhDong, phanKhoa, ch
           </p>
         )}
 
+        {!en && (() => {
+          const SO_CHU: Record<number, string> = { 2: "hai", 3: "ba", 4: "bốn" };
+          let tot: { ten: string; n: number } | null = null;
+          for (const ch of doc) {
+            const co = (ch.cach_doc?.the ?? []).filter((t) => t.huong === "thuan" || t.huong === "can_chu_y");
+            const phai = [...new Set(co.map((t) => t.phai))];
+            if (phai.length < 2) continue;
+            const huong = new Set(co.map((t) => t.huong));
+            if (huong.size === 1 && (!tot || phai.length > tot.n)) {
+              tot = { ten: ch.tieu_de, n: phai.length };
+            }
+          }
+          if (!tot) return null;
+          return (
+            <p role="note" className="mt-4 rounded-xl border border-line/70 bg-surface/30 px-4 py-2.5 text-sm text-fg-muted" data-testid="tom-tat-cach-doc">
+              Ở mảng <span className="font-medium text-fg">{tot.ten}</span>, {SO_CHU[tot.n] ?? String(tot.n)} cách đọc cùng chiều.
+            </p>
+          );
+        })()}
+
         {cotLoi.length > 0 && (
           <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
             <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>

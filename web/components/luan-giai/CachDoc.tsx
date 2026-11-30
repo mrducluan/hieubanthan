@@ -23,18 +23,33 @@ function docDau(moDun: string): string | null {
   try { return localStorage.getItem(KHOA_DAU(moDun)); } catch { return null; }
 }
 
-/** Thứ tự hiển thị: phái được chọn lên đầu; thẻ "đang xem lại" và thẻ người xem đã bấm "chưa đúng" giữ ở cuối (engine
- *  đã xếp); còn lại giữ thứ tự engine. */
+const TOI_DA_HIEN = 3;
+
+function _uuTienKhacMuc(t: TheCachDoc): number {
+  if (t.so_voi_muc === "dan_ky_hon") return 0;
+  if (t.so_voi_muc === "nhe_hon") return 1;
+  return 2;
+}
+
+/** Thứ tự hiển thị: phái được chọn lên đầu; trong phần bình thường ưu tiên thẻ nói khác mức chương ("dặn kỹ hơn",
+ *  rồi "nhẹ hơn") vì mang thông tin mới; thẻ "đang xem lại" và thẻ người xem đã bấm "chưa đúng" giữ ở cuối. */
 export function xepThe(the: TheCachDoc[], dau: string | null): TheCachDoc[] {
-  if (!dau) return the;
-  const len = the.filter((t) => t.phai === dau && !t.xem_lai && !t.chua_dung);
-  return [...len, ...the.filter((t) => !len.includes(t))];
+  const cuoi = the.filter((t) => t.xem_lai || t.chua_dung);
+  const thuong = the.filter((t) => !t.xem_lai && !t.chua_dung);
+  const len = dau ? thuong.filter((t) => t.phai === dau) : [];
+  const conLai = thuong
+    .filter((t) => !len.includes(t))
+    .map((t, i) => ({ t, i, u: _uuTienKhacMuc(t) }))
+    .sort((a, b) => a.u - b.u || a.i - b.i)
+    .map((x) => x.t);
+  return [...len, ...conLai, ...cuoi];
 }
 
 export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   cd?: CachDocT; gnk?: GocNhinKhacT; chuong: string; moDun: string; thuatNgu?: ThuatNgu[];
 }) {
   const [mo, setMo] = useState(false);
+  const [hienHet, setHienHet] = useState(false);
   const [dauLuu, setDauLuu] = useState<string | null>(null);
   const id = useId();
   const { c } = useChuBaoCao();
@@ -53,6 +68,8 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
     ?? (cach && cd?.cach_phai?.[cach]) ?? null;
   if (!the.length && !yThem.length) return null;
   const ds = xepThe(the, dau);
+  const dsHien = hienHet ? ds : ds.slice(0, TOI_DA_HIEN);
+  const conAn = Math.max(0, ds.length - dsHien.length);
   const chonDau = (p: string) => {
     try { localStorage.setItem(KHOA_DAU(moDun), p); } catch { /* chế độ riêng tư */ }
     setDauLuu(p);
@@ -88,7 +105,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
           </div>
         )}
         <ul className="mt-3 space-y-3">
-          {ds.map((t) => (
+          {dsHien.map((t) => (
             <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", t.xem_lai && "opacity-70")}
               data-testid="cach-doc-the" data-phai={t.phai}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -128,6 +145,12 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
             </li>
           ))}
         </ul>
+        {conAn > 0 && (
+          <button type="button" onClick={() => setHienHet(true)} data-testid="cach-doc-xem-them"
+            className="mt-3 min-h-9 rounded-full border border-line px-3.5 text-xs text-fg-muted hover:border-gold hover:text-gold print:hidden">
+            {c("cd2.xem_them", { so: String(conAn) })}
+          </button>
+        )}
         {yThem.length > 0 && gnk && (
           <div className="mt-4 border-t border-dashed border-line/80 pt-3" data-testid="goc-nhin-khac">
             <p className="text-sm font-medium text-fg-muted">{c("cd2.y_them")}</p>

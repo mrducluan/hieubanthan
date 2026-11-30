@@ -120,3 +120,17 @@ def test_do_phu_200_la_mau_khi_du_11_cung():
                 dem[ch] += 1
     for ch, so in dem.items():
         assert so >= 160, f"chương {ch} chỉ đạt {so}/200 (< 80%)"
+
+
+def test_cung_vo_chinh_dieu_muon_sao_doi_dien():
+    """Trung Châu phái (借星安宮): cung trống chính tinh mượn sao cung đối diện, ghi rõ '(mượn sao cung đối diện)'."""
+    ls_gia = {"cung": [
+        {"ten": "Điền Trạch", "chi": "Tý", "chinh_tinh": []},
+        {"ten": "Tử Nữ", "chi": "Ngọ", "chinh_tinh": [{"ten": "Tử Vi"}]},
+    ]}
+    th = tcd.the_to_hop("nha_cua", ls_gia)
+    assert th is not None
+    assert th["muon_sao"] is True
+    assert "(mượn sao cung đối diện)" in th["tieu_de"]
+    assert th["ma_mau"].endswith(".muon")
+

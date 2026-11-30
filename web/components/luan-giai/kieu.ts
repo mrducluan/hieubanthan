@@ -89,6 +89,8 @@ export interface TheCachDoc {
   ty_le_dung?: number; so_phieu?: number; xem_lai?: boolean;
   /** Người xem đã bấm "chưa đúng" thẻ này — engine xếp cuối; chọn "Đọc trước" cũng không đưa lên. */
   chua_dung?: boolean;
+  /** Trung Châu phái (借星安宮): cung không có chính tinh, mượn sao cung đối diện. */
+  muon_sao?: boolean;
 }
 export interface CachDoc {
   the: TheCachDoc[]; gap_nhau?: string | null;
