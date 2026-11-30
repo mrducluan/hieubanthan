@@ -64,6 +64,10 @@ _VIET_TAT = {"sach_xua": "sx", "to_hop": "tc", "duong_bay": "pt"}
 _HOA_MA = {"Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky"}
 TOI_DA_PT = 1           # tối đa thẻ đường bay một chương (chương "Cần lưu ý" ưu tiên Kỵ, chương khác ưu tiên Lộc)
 TOI_DA_PT_BAI = 5       # tối đa thẻ đường bay cả bài (ngân sách dung lượng + đọc không ngợp)
+TOI_DA_TC_BAI = 5       # tối đa thẻ Tổ hợp sao cả bài (ưu tiên mảng chính & thẻ khác mức chương; giữ ngân sách < 210 KB)
+_CHI_12 = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_DOI_CHI = {c: _CHI_12[(i + 6) % 12] for i, c in enumerate(_CHI_12)}
+_CHUONG_UU_TIEN_TC = frozenset({"su_nghiep", "tien_bac", "tinh_cam"})
 # `huong` của KB → so với mức chương
 _HUONG_MUC = {"thuan": "thuan", "can_chu_y": "can_chu_dong"}
 _LOI_HUONG = {"thuan": "thấy thuận", "can_chu_y": "dặn chú ý", "trung_tinh": "nói trung tính"}
@@ -117,21 +121,33 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
 
 
 def the_to_hop(chuong: str, ls: dict) -> dict | None:
-    """Tinh hệ Trung Châu của cung chương: cung Mệnh (60 tinh hệ) cho chương "Con người bạn"; cung khác qua kho theo cung."""
+    """Tinh hệ Trung Châu của cung chương: cung Mệnh (60 tinh hệ) cho chương "Con người bạn"; cung khác qua kho theo cung.
+    Cung không có chính tinh (Vô Chính Diệu): mượn sao cung đối diện theo phép 借星安宮 của Trung Châu phái và ghi rõ là mượn."""
     theo_cung = {c["ten"]: c for c in ls["cung"]}
+    theo_chi = {c.get("chi"): c for c in ls["cung"] if c.get("chi")}
     for cung in cung_chuong()[chuong]:
         c = theo_cung.get(cung)
-        if not c or not c.get("chinh_tinh"):
+        if not c:
             continue
-        sao = [s["ten"] for s in c["chinh_tinh"]]
-        th = (tuvi_phai_kb.tra_tinh_he_trung_chau(sao, c.get("chi")) if cung == "Mệnh"
-              else tuvi_phai_kb.tra_trung_chau_cung(cung, sao, c.get("chi")))
+        muon = False
+        if c.get("chinh_tinh"):
+            sao, chi_tra = [s["ten"] for s in c["chinh_tinh"]], c.get("chi")
+        else:
+            doi = theo_chi.get(_DOI_CHI.get(c.get("chi") or "", ""))
+            if not doi or not doi.get("chinh_tinh"):
+                continue
+            sao, chi_tra, muon = [s["ten"] for s in doi["chinh_tinh"]], doi.get("chi"), True
+        th = (tuvi_phai_kb.tra_tinh_he_trung_chau(sao, chi_tra) if cung == "Mệnh"
+              else tuvi_phai_kb.tra_trung_chau_cung(cung, sao, chi_tra))
         if th and set(th.get("linh_vuc") or []) & LINH_VUC_CHUONG[chuong]:
             nv = ban_quyen.nguyen_van("tuvi_trung_chau_60_tinh_he" if cung == "Mệnh" else "tuvi_trung_chau_cung", th["ma"])
-            return {"phai": "to_hop", "cung": cung, "tieu_de": th["ten"], "loi": th["y_chinh"], "huong": th.get("huong"),
+            tieu_de = f"{th['ten']} (mượn sao cung đối diện)" if muon else th["ten"]
+            ma_mau = _ma(chuong, "to_hop", th["ma"], "muon") if muon else _ma(chuong, "to_hop", th["ma"])
+            return {"phai": "to_hop", "cung": cung, "tieu_de": tieu_de, "loi": th["y_chinh"], "huong": th.get("huong"),
                     "nguon": th["nhan"], "trang": th.get("trang"),
+                    **({"muon_sao": True} if muon else {}),
                     **({"nguyen_van": nv} if nv else {}),          # chế độ 2: chỉ khi sách có giấy phép hợp lệ
-                    "ma_mau": _ma(chuong, "to_hop", th["ma"])}
+                    "ma_mau": ma_mau}
     return None
 
 
@@ -228,10 +244,24 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
     n = 0
     con_pt = TOI_DA_PT_BAI
     tre = tuoi is None or tuoi < config.TUOI_NGUOI_LON
+    # Chọn trước tối đa TOI_DA_TC_BAI thẻ Tổ hợp sao cho cả bài: ưu tiên 3 mảng chính (Công việc / Tiền bạc / Tình cảm),
+    # kế đến thẻ nói khác mức chương (dặn kỹ hơn / nhẹ hơn), cuối cùng các chương còn lại.
+    ung_tc: list[tuple[int, int, str, dict]] = []
+    for idx, c in enumerate(ds):
+        ma = c.get("ma")
+        if ma not in cung_chuong() or (tre and ma == "tinh_cam"):
+            continue
+        tc = the_to_hop(ma, ls)
+        if not tc or (tre and _NGUOI_LON.search(tc["loi"])):
+            continue
+        sv = so_voi_muc(tc.get("huong"), c.get("muc"))
+        uu = (0 if ma in _CHUONG_UU_TIEN_TC else 1 if sv == "dan_ky_hon" else 2 if sv == "nhe_hon" else 3)
+        ung_tc.append((uu, idx, ma, tc))
+    tc_chon = {ma: tc for _, _, ma, tc in sorted(ung_tc, key=lambda x: (x[0], x[1]))[:TOI_DA_TC_BAI]}
     for c in ds:
         if c.get("ma") not in cung_chuong() or (tre and c["ma"] == "tinh_cam"):
             continue
-        the = [t for t in (the_sach_xua(c["ma"], ls, tuoi, da_dung), the_to_hop(c["ma"], ls)) if t]
+        the = [t for t in (the_sach_xua(c["ma"], ls, tuoi, da_dung), tc_chon.get(c["ma"])) if t]
         if con_pt > 0:
             pt = the_duong_bay(c["ma"], ls, da_co, c.get("muc"))
             con_pt -= len(pt)

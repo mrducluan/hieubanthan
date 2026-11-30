@@ -37,13 +37,15 @@ function guiMayChu(loai: string, mau: string, phai: string, ket_qua: KetQuaKiemC
 /** HTT-1: chữ của nút theo ngôn ngữ (bản Anh không có CMS "Chữ dùng chung"). */
 export interface NhanKiemChung { hoi: string; dung: string; chua_dung: string; da_ghi: string }
 
-export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, theoDoi, ngonNgu: nnVao, nhan }: {
+export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, theoDoi, ngonNgu: nnVao, nhan, gon = false }: {
   loai: LoaiKiemChungWeb; mau: string; phai: string; /** định danh thẻ trong phiên (mặc định = mã mẫu) */ khoa?: string; cauHoi?: string;
   /** HTT-1: ngôn ngữ trang (ghi kèm phiếu) + chữ nút khi không có CMS (bản /en). */ ngonNgu?: "vi" | "en"; nhan?: NhanKiemChung;
   /** Số phiếu công khai tải về (route tỉ lệ). */ tyLe?: TyLe;
   /** Số engine gắn sẵn vào hộp — ưu tiên hơn `tyLe`. */ tyLeEngine?: { ty_le_dung?: number; so_phieu?: number };
   /** Q7: nhãn hộp đáng hỏi lại sau 30 ngày (hộp Nên để ý / Lời khuyên) — bấm "Đúng với mình" thì máy nhớ để Hôm nay hỏi lại. */
   theoDoi?: string;
+  /** Một dòng: câu hỏi bên trái, hai nút nhỏ bên phải (thẻ phụ như "Các cách đọc khác" — không làm thẻ dài gấp đôi). */
+  gon?: boolean;
 }) {
   const k = `${loai}.${khoa ?? mau}`;
   const c = useChuChung();
@@ -107,6 +109,19 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
           {!nhan && <span className="sr-only"> — {c("kiem_chung.cam_on")}</span>}
         </p>
       ) : (
+        gon ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 print:hidden">
+            <p className="w-full text-fg-muted sm:w-auto sm:flex-1">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
+            <div className="flex gap-1.5">
+              {([["dung", nhan?.dung ?? c("kiem_chung.dung")], ["chua_dung", nhan?.chua_dung ?? c("kiem_chung.chua_dung")]] as const).map(([gt, chuNut]) => (
+                <button key={gt} type="button" onClick={() => bam(gt)}
+                  className="min-h-10 rounded-full border border-line px-3 text-xs leading-tight text-fg-muted transition-colors hover:border-gold/60 hover:text-fg active:bg-surface">
+                  {chuNut}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="print:hidden">
           <p className="text-fg-muted">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
           <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -118,6 +133,7 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
             ))}
           </div>
         </div>
+        )
       )}
     </div>
   );

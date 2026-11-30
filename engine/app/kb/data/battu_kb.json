@@ -464,7 +464,7 @@
   "xac_nhan": "Hệ thống không nhận xét lời người khác đã nói với bạn — phần trên chỉ đọc lại từ tứ trụ của chính bạn. Nếu hai bên nói khác nhau, hãy tin điều nào khớp với trải nghiệm thật của bạn."
  },
  "cach_cuc_tbct": {
-  "_nguon": "Tử Bình Chân Thuyên (子平真詮, Thẩm Hiếu Chiêm, đời Thanh) — thiên Luận dụng thần, Luận thành bại, và các thiên từng cách. Tóm ý, không chép nguyên văn; nháp AI chờ đối chiếu.",
+  "_nguon": "Tử Bình Chân Thuyên (子平真詮, Thẩm Hiếu Chiêm, đời Thanh) — thiên Luận dụng thần, Luận thành bại, và các thiên từng cách: mỗi cách dẫn câu nguyên văn đối chiếu kho nguồn kèm lời giải thích của ban biên tập.",
   "source_id": "tu_binh_chan_thuyen",
   "school_id": "tu_binh",
   "trang_thai": "nhap_ai",
@@ -473,58 +473,135 @@
   "cach": {
    "chinh_quan": {
     "y": "Quan là khuôn phép đè lên thân một cách có tình (âm dương khác nhau): người hợp trật tự, trọng danh dự.",
+    "doi_thuong": "Bạn hợp với trật tự và khuôn phép rõ ràng, coi trọng danh dự và chữ tín.",
     "hy": "Tài sinh Quan, Ấn hộ Quan; Quan thanh (một Quan, không lẫn Sát).",
-    "ky": "Thương Quan khắc Quan, Quan Sát hỗn tạp, hình xung nguyệt lệnh."
+    "ky": "Thương Quan khắc Quan, Quan Sát hỗn tạp, hình xung nguyệt lệnh.",
+    "trich": [
+     {
+      "han": "以刑冲破害为忌则以生之护之为喜矣存其喜而去其忌则贵",
+      "y": "Sách trọng sự ngay ngắn, ổn định và kỵ xáo trộn hay va chạm làm hỏng nề nếp; nên giữ môi trường làm việc rõ ràng, nuôi dưỡng nguồn lực bền và tránh tranh cãi trực diện."
+     }
+    ]
    },
    "that_sat": {
     "y": "Sát là áp lực khắc thân cùng âm dương: người chịu được sức ép, dám xông pha, cần được kiềm chế.",
+    "doi_thuong": "Bạn chịu được sức ép, dám nhận việc khó; càng giữ kỷ luật thì sức ấy càng thành lợi thế.",
     "hy": "Thực Thần chế Sát, hoặc Ấn hoá Sát; thân đủ sức gánh.",
-    "ky": "Tài sinh Sát mà thân yếu, Sát không chế, Sát lẫn Quan."
+    "ky": "Tài sinh Sát mà thân yếu, Sát không chế, Sát lẫn Quan.",
+    "trich": [
+     {
+      "han": "煞以攻身似非美物而大贵之格多存七煞盖控制得宜煞为我用",
+      "y": "Áp lực lớn dồn lên bản thân thoạt nhìn tưởng bất lợi, nhưng nhiều người làm nên việc lớn lại nhờ rèn trong sức ép ấy; hãy giữ kỷ luật và rèn năng lực đủ vững để biến thử thách thành sức bật."
+     }
+    ]
    },
    "chinh_tai": {
     "y": "Tài là cái nhật chủ khắc được và nắm giữ: thực tế, giỏi quản lý.",
+    "doi_thuong": "Bạn thực tế, giỏi giữ và quản lý những gì mình làm ra.",
     "hy": "Thân vượng gánh Tài; Thực Thương sinh Tài; Quan hộ Tài khỏi Tỷ Kiếp.",
-    "ky": "Tỷ Kiếp đoạt Tài; Tài nhiều mà thân yếu."
+    "ky": "Tỷ Kiếp đoạt Tài; Tài nhiều mà thân yếu.",
+    "trich": [
+     {
+      "han": "财喜根深不宜太露然透一位以清用格所最喜",
+      "y": "Của cải cần có nền gốc tích luỹ sâu bền, không nên phô bày dàn trải; hãy tập trung quản lý một nguồn thu rõ ràng, mạch lạc để giữ thành quả lâu dài."
+     }
+    ]
    },
    "thien_tai": {
     "y": "Thiên Tài là của ngoài, cơ hội: nhạy bén, hợp giao thương.",
+    "doi_thuong": "Bạn nhạy với cơ hội bên ngoài, hợp việc buôn bán, giao dịch và xoay vòng nguồn lực.",
     "hy": "Thân vượng; Thực Thương sinh Tài; có Quan bảo vệ.",
-    "ky": "Tỷ Kiếp tranh đoạt; thân nhược không gánh nổi Tài."
+    "ky": "Tỷ Kiếp tranh đoạt; thân nhược không gánh nổi Tài.",
+    "trich": [
+     {
+      "han": "财为我克使用之物也以能生官所以为美为财帛为妻妾为才能为驿马皆财类也",
+      "y": "Nguồn lực mình chủ động xoay xở gồm cả tiền bạc, năng lực thực tế lẫn cơ hội từ việc đi lại, mở rộng bên ngoài; nên cho dòng tiền vận động đúng khuôn khổ thay vì giữ yên một chỗ."
+     }
+    ]
    },
    "chinh_an": {
     "y": "Ấn sinh thân, có tình: ham học, được che chở, trọng nền tảng.",
+    "doi_thuong": "Bạn ham học, trọng nền tảng và thường có người che chở, nâng đỡ.",
     "hy": "Quan Sát sinh Ấn; thân nhược dùng Ấn là đẹp.",
-    "ky": "Tài phá Ấn; Ấn quá nhiều làm thân lười, thiếu chỗ phát."
+    "ky": "Tài phá Ấn; Ấn quá nhiều làm thân lười, thiếu chỗ phát.",
+    "trich": [
+     {
+      "han": "印绶喜其生身正偏同为美格",
+      "y": "Điểm quý của cách này là có nền tảng học vấn, sự che chở và chỗ dựa tinh thần bồi đắp cho bản thân; hãy kiên trì bồi dưỡng tri thức và giữ nếp sống điềm tĩnh."
+     }
+    ]
    },
    "thien_an": {
     "y": "Thiên Ấn (Kiêu) sinh thân nhưng lệch: tư duy riêng, độc đáo, chuyên môn hẹp mà sâu.",
+    "doi_thuong": "Bạn nghĩ theo lối riêng, hợp đi sâu vào một chuyên môn hẹp mà kỹ.",
     "hy": "Tài chế Kiêu khi Kiêu quá nặng; Quan Sát sinh Ấn.",
-    "ky": "Kiêu đoạt Thực (gặp Thực Thần không có Tài cứu)."
+    "ky": "Kiêu đoạt Thực (gặp Thực Thần không có Tài cứu).",
+    "trich": [
+     {
+      "han": "有印而用伤食者身强印旺恐其太过泄身以为秀气",
+      "y": "Khi nội lực và suy nghĩ bên trong quá đầy, giữ mãi trong lòng dễ thành ứ đọng; nên chủ động biến ý tưởng riêng thành sản phẩm, bài viết hoặc tay nghề cụ thể."
+     }
+    ]
    },
    "thuc_than": {
     "y": "Thực Thần là khí thân toả ra ôn hoà: tài hoa, biết hưởng, khéo tạo ra giá trị.",
+    "doi_thuong": "Bạn có tài hoa ôn hoà, biết tận hưởng và khéo biến việc mình làm thành giá trị.",
     "hy": "Thực Thần sinh Tài; Thực chế Sát; thân đủ khí.",
-    "ky": "Kiêu Ấn đoạt Thực; thân quá yếu bị Thực tiết khí."
+    "ky": "Kiêu Ấn đoạt Thực; thân quá yếu bị Thực tiết khí.",
+    "trich": [
+     {
+      "han": "食神本属泄气以其能生正财所以喜之故食神生财美格也",
+      "y": "Sức sáng tạo và sự chăm chỉ toả ra một cách ôn hoà sẽ tự chuyển hoá thành thu nhập thực tế; hãy đều đặn trau dồi chuyên môn để nuôi dưỡng nguồn lộc bền."
+     }
+    ]
    },
    "thuong_quan": {
     "y": "Thương Quan là khí thân toả ra sắc bén: sáng tạo, phá khuôn, giỏi biểu đạt.",
+    "doi_thuong": "Bạn sắc sảo, giỏi diễn đạt, hay phá lối mòn để làm khác đi.",
     "hy": "Thương Quan sinh Tài, hoặc Thương Quan bội Ấn (dùng Ấn chế).",
-    "ky": "Thương Quan gặp Quan (khắc Quan) khi không có Ấn hay Tài hoá giải."
+    "ky": "Thương Quan gặp Quan (khắc Quan) khi không có Ấn hay Tài hoá giải.",
+    "trich": [
+     {
+      "han": "伤官虽非吉神实为秀气故文人学士多于伤官格内得之",
+      "y": "Cá tính sắc sảo, hay phá lối mòn tuy dễ gây va chạm nhưng lại chứa nét tài hoa tinh anh; nên dồn sức vào học thuật, sáng tạo hoặc chuyên môn sâu và giữ lời nói chừng mực."
+     }
+    ]
    },
    "kien_loc": {
     "y": "Chi tháng là Lộc của nhật chủ: tự lực, đứng vững trên sức mình.",
+    "doi_thuong": "Bạn tự lực, đứng vững bằng sức của chính mình.",
     "hy": "Có Tài, Quan, Sát hoặc Thực lộ ra để dùng (thân đã vững thì cần chỗ phát).",
-    "ky": "Không có Tài Quan để dùng, Tỷ Kiếp chồng chất."
+    "ky": "Không có Tài Quan để dùng, Tỷ Kiếp chồng chất.",
+    "trich": [
+     {
+      "han": "故建禄与月劫可同一格不必另分皆以透干支别取财官煞食为用",
+      "y": "Người có nền tự lực vững vàng thì không đóng khung một lối duy nhất, mà nhìn xem quanh mình đang sáng ở công việc, tài chính hay tay nghề để chọn hướng dồn sức."
+     }
+    ]
    },
    "duong_nhan": {
     "y": "Chi tháng là Dương Nhận của can dương: khí thế cực mạnh, quyết đoán.",
+    "doi_thuong": "Bạn có khí thế mạnh, quyết đoán; nên biết lúc nào cần dừng.",
     "hy": "Quan Sát chế Nhận (Nhận gặp Sát là cách đẹp trong Chân Thuyên).",
-    "ky": "Không có Quan Sát chế; Tài lộ ra bị Nhận đoạt."
+    "ky": "Không có Quan Sát chế; Tài lộ ra bị Nhận đoạt.",
+    "trich": [
+     {
+      "han": "刃宜伏制官煞皆宜财印相随尤为贵显",
+      "y": "Khí thế quyết liệt rất cần khuôn phép, trách nhiệm và thử thách xứng tầm để rèn giũa; hãy đặt mình vào môi trường có kỷ luật rõ và chuẩn bị đủ nguồn lực hỗ trợ."
+     }
+    ]
    },
    "nguyet_kiep": {
     "y": "Chi tháng mang Kiếp Tài: tự lực, cạnh tranh, dễ tranh đoạt.",
+    "doi_thuong": "Bạn tự lực và ưa cạnh tranh; nên rạch ròi chuyện tiền bạc với người cùng làm.",
     "hy": "Quan Sát chế Kiếp, hoặc Thực Thương tiết khí rồi sinh Tài.",
-    "ky": "Tài lộ mà không có Quan bảo vệ, dễ bị đoạt."
+    "ky": "Tài lộ mà không có Quan bảo vệ, dễ bị đoạt.",
+    "trich": [
+     {
+      "han": "禄劫用财须带食伤盖月令为劫而以财作用二者相克必以伤食化之始可转劫生财",
+      "y": "Muốn gây dựng tài chính bền khi xung quanh nhiều cạnh tranh, không nên tranh phần trực diện mà hãy lấy tay nghề, dịch vụ và giá trị tạo ra làm cầu nối sinh lời."
+     }
+    ]
    }
   }
  },
@@ -879,6 +956,20 @@
     "印綬主多智慧、丰身自在心慈。"
    ],
    "y": "Sách viết: Ấn là thứ \"sinh ra mình\", còn gọi là sinh khí — sự nâng đỡ có sẵn. Sách tả người có Ấn: nhiều trí tuệ, thân tâm thư thái, lòng hiền. Sách cũng dặn Ấn ngại Tài quá mạnh. Ý sách: bạn có chỗ dựa; đừng để chuyện tiền bạc làm mất nếp học và sự điềm tĩnh."
+  }
+ },
+ "co_van_phu_uc": {
+  "manh": {
+   "han": "旺則宜洩宜傷",
+   "y": "Khi nội lực đang dồi dào, sách khuyên nên mở lối cho sức lực toả ra qua hành động, sáng tạo sản phẩm và kỷ luật làm việc, tránh dồn nén một chỗ."
+  },
+  "yeu": {
+   "han": "衰則喜幫喜助子平之理也",
+   "y": "Khi sức tự thân còn mỏng, nguyên lý của sách là ưu tiên bồi đắp nền tảng, tìm người trợ sức và điểm tựa vững trước khi gánh việc lớn."
+  },
+  "can_bang": {
+   "han": "中而且和子平之要法",
+   "y": "Giữ được sự cân bằng và ôn hoà là nguyên tắc trọng tâm của sách; khi các mặt đã tương đối đều, hãy duy trì nhịp sinh hoạt và làm việc ổn định."
   }
  }
 }
