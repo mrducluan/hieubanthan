@@ -13,6 +13,7 @@ from app.calc import huyen_khong as hk
 from app.calc import phongthuy as pt
 from app.calc import phongthuy_lop as _lop
 from app.kb import nap
+from app.kb import sach_ghi
 from app.kb import ten as _ten
 from app.luangiai import sach_ghi_mon
 
@@ -389,12 +390,13 @@ TOI_DA_MINH_KINH = 8
 
 
 def cau_goc() -> dict | None:
-    """Câu mở đầu của sách — định nghĩa "ba điều cốt yếu" là Cửa – Chủ – Bếp (nhóm A, chỉ mô tả). Chỉ bản Việt.
-    `ban_khac` có khi câu đã được soát theo bản khắc gỗ (khoá bằng test với `doi_chieu_ban_khac` của kho nguồn)."""
+    """Câu mở đầu của sách — định nghĩa "ba điều cốt yếu" là Cửa – Chủ – Bếp (nhóm A). Chỉ bản Việt.
+    Mục KB theo đúng khuôn SX-C (test chạy `sach_ghi.kiem_muc`); lời dựng bằng MỘT khuôn `sach_ghi.loi`.
+    `ban_khac` có khi câu đã được soát theo bản khắc gỗ (test khoá với `doi_chieu_ban_khac` của kho nguồn)."""
     m = next((x for x in nap.doc(TEP).get("nguyen_van_doi_chieu", []) if x["ma"] == "tam_yeu_mon_chu_tao"), None)
-    if not m or not m.get("nghia"):
+    if not m or m.get("nhom") != "A" or not m.get("y"):
         return None
-    return {"han": m["han"], "nghia": m["nghia"], "vi_sao": m.get("vi_sao"), "ban_khac": m.get("ban_khac")}
+    return {"loi": sach_ghi.loi(m), "vi_sao": m.get("vi_sao"), "ban_khac": m.get("ban_khac")}
 
 
 def nhom_sach(cua: str, chu: str | None = None, bep: str | None = None, *, ve_sinh: str | None = None,

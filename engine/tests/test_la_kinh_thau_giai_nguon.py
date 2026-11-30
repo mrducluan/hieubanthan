@@ -69,6 +69,11 @@ def test_120_phan_kim_dung_tu_quy_tac_khop_chu_sach():
     qt = d["quy_doi_toan_hoc_bien_tap"]
     pk = _phan_kim_theo_quy_tac()
     assert "每支之下有五個分金" in van
+    # Can tốt / cần tránh rút từ chính câu sách, rồi mới so với khối quy đổi của ban biên tập.
+    assert "獨取丙丁為旺庚辛為相避甲乙為孤壬癸為虛戊己為煞曜" in van
+    assert set(qt["can_cat"]) == set("丙丁庚辛") and set(qt["can_hung"]) == set("甲乙壬癸戊己")
+    # Gấp đôi 60 → 120 có chữ sách: «一百二十分金重一六十甲子».
+    assert "一百二十分金重一六十甲子" in van
     assert all(len(v) == 5 for v in pk.values())
     # Ví dụ chính sách nêu: «亥山一宮有乙亥丁亥己亥辛亥癸亥».
     assert "".join(pk["亥"]) == "乙亥丁亥己亥辛亥癸亥" and "乙亥丁亥己亥辛亥癸亥" in van

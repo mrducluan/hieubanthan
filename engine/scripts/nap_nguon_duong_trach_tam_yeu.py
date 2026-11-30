@@ -140,7 +140,9 @@ def build_fixture(db_path: Path, out_path: Path) -> dict:
             van = van.replace(bad, good)
         for sai, dung, so, _ in DINH_CHINH_BAN_KHAC_1787:
             if so == len(thien) + 1:
-                van = re.sub("\n?".join(map(re.escape, sai)), dung, van, count=1)
+                van, n = re.subn("\n?".join(map(re.escape, sai)), dung, van, count=1)
+                if n != 1:   # chữ OCR đã đổi → bảng đính chính lệch, phải soát lại chứ không bỏ qua im lặng
+                    raise SystemExit(f"Đính chính {sai!r} không khớp đoạn {so} — soát lại bảng DINH_CHINH_BAN_KHAC_1787")
         q_label = QUYEN_MAP.get(volume or "", volume or "")
         if q_label == "導讀卷":
             # Phần "dẫn đọc" là cách xếp của bản in hiện đại, không phải quyển của Triệu Cửu Phong → không ghi quyển.

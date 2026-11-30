@@ -800,8 +800,8 @@ test("Dương Trạch Tam Yếu: vòng 24 sơn + Cửa–Chủ–Bếp chạm tr
   const cg = ty.getByTestId("tam-yeu-cau-goc");
   await expect(cg).not.toHaveAttribute("open", "");
   await cg.locator("summary").click();
+  await expect(cg).toContainText("Sách xưa ghi «三要者何門主竈是也");
   await expect(cg).toContainText("Cửa là lối người ra vào");
-  await expect(cg.locator('[lang="zh-Hant"]')).toHaveText(/^三要者何門主竈是也/);
   await expect(cg).toContainText("bản khắc gỗ Càn Long năm Đinh Mùi (1787)");
   await expect(ty).not.toContainText(/YZ_SY_|trang_pdf|fengshui-yangzhai-kb|Vượng khí|đã thẩm định/i);
   // TY-2 đợt 3: nhà nhiều lớp — 8 lớp, nhà chính lớp 6 → engine đếm sao từng lớp (biến trạch), web chỉ vẽ.

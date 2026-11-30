@@ -207,16 +207,19 @@ def test_la_ban_24_son():
 
 
 def test_cau_goc_tam_yeu_ra_nguoi_doc_chi_ban_viet():
-    """Câu mở đầu của sách (đã soát theo bản khắc) hiện trong công cụ Cửa – Chủ – Bếp: nguyên văn khớp kho nguồn,
-    lời nghĩa đời thường (không thuật ngữ), không lộ mã ảnh / mã nội bộ; bản Anh không có."""
+    """Câu mở đầu của sách (đã soát theo bản khắc) hiện trong công cụ Cửa – Chủ – Bếp: mục KB qua bộ kiểm SX-C chung,
+    lời theo khuôn "Sách xưa ghi «…» (âm) — …", nghĩa đời thường (không thuật ngữ), không lộ mã ảnh; bản Anh không có."""
+    from app.kb import sach_ghi
+    muc = next(x for x in TAM_YEU["nguyen_van_doi_chieu"] if x["ma"] == "tam_yeu_mon_chu_tao")
+    assert sach_ghi.kiem_muc(muc) == []
+    assert muc["nhom"] == "A" and muc["nguon"] == "duong_trach_tam_yeu"
     r = client.get("/v1/phongthuy/tam-yeu/so-do", params={"cua": "Ly", "chu": "Khảm"}).json()
     cg = r["cau_goc"]
-    assert cg["han"] in FLAT_BY_SO[1]
-    assert cg["han"].startswith("三要者何")
+    assert cg["loi"] == sach_ghi.loi(muc) and cg["loi"].startswith("Sách xưa ghi «三要者何門主竈是也")
     for thuat_ngu in ("du niên", "dương trạch", "tương sinh", "Đông/Tây"):
-        assert thuat_ngu not in cg["nghia"] + cg["vi_sao"]
+        assert thuat_ngu not in muc["y"] + cg["vi_sao"]
     assert "1787" in cg["ban_khac"] and "ZJSLib" not in json.dumps(r, ensure_ascii=False)
     # Có ghi "đã soát theo bản khắc" thì đoạn gốc phải nằm trong danh sách đoạn đã soát của kho nguồn.
-    assert 1 in NGUON["doi_chieu_ban_khac"]["doan_da_soat"]
+    assert muc["nguon_thien"] in NGUON["doi_chieu_ban_khac"]["doan_da_soat"]
     en = client.get("/v1/phongthuy/tam-yeu/so-do", params={"cua": "Ly", "chu": "Khảm"}, headers={"x-ngon-ngu": "en"}).json()
     assert "cau_goc" not in en
