@@ -7,12 +7,6 @@ from app.kb import nap
 
 _TEP = "phongthuy_tham_thi_trach_van.json"
 
-NHAN_THAM_THI_VI = "Theo Thẩm Thị Huyền Không Học (1933) — ban biên tập tóm ý"
-NHAN_TRACH_VAN_VI = "Theo Trạch Vận Tân Án (Vưu Tích Âm, 1928) — ban biên tập tóm ý"
-NHAN_THAM_THI_EN = "Per Shen's Xuan Kong Studies (1933) — editorial summary"
-NHAN_TRACH_VAN_EN = "Per Zhai Yun Xin An (You Xiyin, 1928) — editorial summary"
-
-
 def tai() -> dict:
     return nap.doc(_TEP)
 
@@ -26,8 +20,7 @@ def quy_tac(ma: str) -> dict | None:
     return theo_ma().get(ma)
 
 
-def nhan_sach(sach: str, viet: bool = True) -> str:
-    la_tv = "Trạch Vận" in sach
-    if viet:
-        return NHAN_TRACH_VAN_VI if la_tv else NHAN_THAM_THI_VI
-    return NHAN_TRACH_VAN_EN if la_tv else NHAN_THAM_THI_EN
+def ten_sach(sach: str) -> tuple[str, str]:
+    """(tên đầy đủ, tên ngắn) của sách ghi ở quy tắc, theo ngôn ngữ của lượt gọi (KB `ten_sach`)."""
+    t = tai()["ten_sach"]["trach_van" if "Trạch Vận" in sach else "tham_thi"]
+    return t["day_du"], t["ngan"]

@@ -56,7 +56,7 @@ def test_tuvi_trung_chau_60_tinh_he():
 def test_battu_thien_ly_menh_cao():
     p = _DATA / "battu_thien_ly_menh_cao.json"
     kb = json.loads(p.read_text("utf-8"))
-    assert len(kb["quy_tac_thap_than_va_cach_cuc"]) == 6
+    assert len(kb["quy_tac_thap_than_va_cach_cuc"]) == 10
     for ma, muc in kb["quy_tac_thap_than_va_cach_cuc"].items():
         assert muc.get("mat_tich_cuc") and muc.get("mat_tieu_cuc_can_chu_y")
         sgh = muc.get("sach_ghi") or {}

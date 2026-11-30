@@ -15,6 +15,7 @@ from app.kb import do_tin
 from app.kb.tuvi_doi_song_kb import tim_cum_cam
 from app.luangiai import battu_bo_chu as bbc
 from app.luangiai import battu_doi_song as btd
+from app.luangiai import can_cu_sach as ccs
 from app.luangiai import doi_song_khuon as kh
 
 NGAY_XEM = dt.date(2026, 11, 20)
@@ -65,7 +66,21 @@ def test_kb_cau_truc_va_do_tin_luat_tom_y():
     assert m["so_quy_tac"] == 14 and m["so_ca_mau"] == 14
 
 
-def test_tam_ca_mau_thuc_chung_khop_hoa_giap_va_quy_tac():
+def _cac_muc(dong: dict) -> list[dict]:
+    return [m for v in dong.values() for m in v]
+
+
+def _kiem_muc(m: dict, viet: bool = True) -> None:
+    """Một mục `can_cu_sach`: đủ trường, không chữ Hán, không tên nội bộ, bản Anh không dấu Việt."""
+    assert set(m) == {"nguon", "nguon_ngan", "trang", "ten", "su_kien", "loi"}
+    t = ccs.chuoi(m)
+    assert not HAN.search(t) and not any(tok in t for tok in NOI_BO_BM1), t
+    assert m["trang"] and TRANG.search(m["trang"].replace("p.", "tr.")), t
+    if not viet:
+        assert not VIET.search(t), f"Bản EN còn chữ Việt: {t}"
+
+
+def test_ca_mau_thuc_chung_khop_hoa_giap_va_quy_tac():
     cases = kb.lay_ca_mau()
     assert len(cases) == 14
     rules = kb.lay_tat_ca_quy_tac()
@@ -75,103 +90,100 @@ def test_tam_ca_mau_thuc_chung_khop_hoa_giap_va_quy_tac():
         tru = c["tru"]
         assert len(tru) == 4
         for p in tru:
-            ic = bt_calc.CAN.index(p["can"])
-            iz = bt_calc.CHI.index(p["chi"])
-            assert (ic % 2) == (iz % 2), f"Trụ {p} không thuộc 60 Hoa Giáp trong {c['ma']}"
-        if c["quy_tac_lien_quan"] is not None:
-            so_co_quy_tac += 1
-            assert c["quy_tac_lien_quan"] in rules, c["ma"]
-            # Kiểm tra ca mẫu với thân vượng hoặc nhược phù hợp (Tòng Sát cần thân nhược)
-            than_ca = "nhuoc" if c["quy_tac_lien_quan"] == "tong_sat_hop_an_hoa_vuong" else "vuong"
-            hits = [sk.ma for sk in bbc.phat_hien_quy_tac(tru, than=than_ca)]
-            assert c["quy_tac_lien_quan"] in hits, f"{c['ma']}: chờ {c['quy_tac_lien_quan']}, nhận {hits}"
-            dong = bbc.battu_dong({"tru": tru, "than": than_ca}, gioi_han=2)
-            assert 1 <= sum(len(v) for v in dong.values()) <= 2
-            for line in (x for v in dong.values() for x in v):
-                assert line.startswith(kb.NHAN_BO_CHU)
-                assert not HAN.search(line)
-                assert not any(tok in line for tok in NOI_BO_BM1)
+            assert bt_calc.CAN.index(p["can"]) % 2 == bt_calc.CHI.index(p["chi"]) % 2, f"{p} không thuộc 60 Hoa Giáp ({c['ma']})"
+        if c["quy_tac_lien_quan"] is None:
+            continue
+        so_co_quy_tac += 1
+        assert c["quy_tac_lien_quan"] in rules, c["ma"]
+        # ca mẫu thuần âm / thuần dương cần thân nghiêng rõ — giá trị đúng của báo cáo là "manh" / "yeu"
+        hits = [sk.ma for sk in bbc.phat_hien_quy_tac(tru, than="manh")]
+        assert c["quy_tac_lien_quan"] in hits, f"{c['ma']}: chờ {c['quy_tac_lien_quan']}, nhận {hits}"
+        muc = _cac_muc(bbc.battu_dong({"tru": tru, "than": "manh"}, gioi_han=2))
+        assert 1 <= len(muc) <= 2
+        for m in muc:
+            _kiem_muc(m)
     assert so_co_quy_tac >= 12
 
 
-def test_tich_hop_bao_cao_khong_doi_muc_hop_ma_va_sach_giong_van():
+def test_than_dung_ma_cua_bao_cao():
+    """Lỗi cũ của #405: so `than` với "vuong"/"nhuoc" trong khi báo cáo dùng "manh"/"yeu" → hai nhánh không bao giờ chạy."""
+    tru = [{"can": "Giáp", "chi": "Tý"}, {"can": "Bính", "chi": "Dần"}, {"can": "Mậu", "chi": "Ngọ"}, {"can": "Canh", "chi": "Thân"}]
+    assert "thuan_am_thuan_duong_xet_phoi_hop" in [sk.ma for sk in bbc.phat_hien_quy_tac(tru, than="manh")]
+    assert "thuan_am_thuan_duong_xet_phoi_hop" not in [sk.ma for sk in bbc.phat_hien_quy_tac(tru, than="can_bang")]
+
+
+def test_tich_hop_bao_cao_khong_doi_muc_hop_ma_va_khong_vao_can_cu():
     co_dong = 0
     for i in range(25):
         s = _bt(i)
         co = btd.lap(s, NGAY_XEM, bo_chu=True)
         khong = btd.lap(s, NGAY_XEM, bo_chu=False)
-        assert _bo_can_cu(co) == _bo_can_cu(khong)
+        bo = [{k: v for k, v in c.items() if k != "can_cu_sach"} for c in co["chuong"]]
+        assert bo == khong["chuong"], "lớp Bổ Chú chỉ được thêm trường can_cu_sach"
         assert _ma_mau(co) == _ma_mau(khong)
-        tong_moi = 0
-        for a, b in zip(co["chuong"], khong["chuong"]):
-            diff = [x for x in a["can_cu"] if x not in b["can_cu"]]
-            assert len(diff) <= 1
-            for d in diff:
-                assert d.startswith(kb.NHAN_BO_CHU)
-                assert not HAN.search(d)
-                assert not tim_cum_cam(d, kh.cum_cam_chung())
-                assert not any(tok in d for tok in NOI_BO_BM1)
-                tong_moi += 1
-        assert tong_moi <= 2
-        co_dong += bool(tong_moi)
+        muc = [m for c in co["chuong"] for m in c.get("can_cu_sach", [])]
+        assert len(muc) <= 2 and all(len(c.get("can_cu_sach", [])) <= 1 for c in co["chuong"])
+        for m in muc:
+            _kiem_muc(m)
+            assert not tim_cum_cam(ccs.chuoi(m), kh.cum_cam_chung())
+        co_dong += bool(muc)
         assert not kh.kiem_giong_van(co, mo_dun="battu")
-    assert co_dong >= 10
+    assert co_dong >= 5
 
 
-def test_song_ngu_vi_en_cung_so_dong_khong_dau_viet():
-    for i in range(10):
+def test_song_ngu_vi_en_cung_khung_khong_dau_viet():
+    for i in range(12):
         s = _bt(i)
-        vi = btd.lap(s, NGAY_XEM, bo_chu=True)
+        vi = btd.lap(s, NGAY_XEM)
         with ngon_ngu.dung("en"):
-            en = btd.lap(s, NGAY_XEM, bo_chu=True)
-            en0 = btd.lap(s, NGAY_XEM, bo_chu=False)
-        for a, b, b0 in zip(vi["chuong"], en["chuong"], en0["chuong"]):
-            assert len(a["can_cu"]) == len(b["can_cu"])
-            diff_en = [x for x in b["can_cu"] if x not in b0["can_cu"]]
-            for d in diff_en:
-                assert d.startswith(kb.NHAN_BO_CHU_EN)
-                assert not VIET.search(d), f"Bản EN còn chữ có dấu tiếng Việt: {d}"
-                assert not HAN.search(d)
+            en = btd.lap(s, NGAY_XEM)
+        for a, b in zip(vi["chuong"], en["chuong"]):
+            assert len(a.get("can_cu_sach", [])) == len(b.get("can_cu_sach", []))
+            for m in b.get("can_cu_sach", []):
+                _kiem_muc(m, viet=False)
 
 
-def test_ty_le_kich_hoat_khong_nhieu_tren_1000_la():
-    """Bảo vệ chống nhiễu: trên 1.000 lá phân bố đều, MỖI quy tắc nguyên cục phải ≤ 10%,
-    và mỗi báo cáo chỉ nhận tối đa 1 dòng/chương, tối đa 2 dòng toàn bài."""
+def test_ty_le_kich_hoat_moi_luat_duoi_10_phan_tram_tren_1000_la_bang_than_that():
+    """Đo bằng `phan_tich` thật (sức thân "manh"/"yeu"/"can_bang" của báo cáo) — bản #405 truyền sai đường nên luôn "cân bằng"."""
     from collections import Counter
-    dem_rule = Counter()
+    dem = Counter()
     for i in range(1000):
-        d = dt.date(1960, 1, 1) + dt.timedelta(days=i * 23)
-        ls = bt_calc.la_so(dt.datetime(d.year, d.month, d.day, (i * 7) % 24, 0), "nam")
-        tru = [{"can": ls["tru"][k]["can"], "chi": ls["tru"][k]["chi"]} for k in ("nam", "thang", "ngay", "gio")] if isinstance(ls.get("tru"), dict) else ls["tru"]
-        than = (ls.get("than") or {}).get("ket_luan", "can_bang")
-        for sk in bbc.phat_hien_quy_tac(tru, than=than):
-            dem_rule[sk.ma] += 1
-    assert dem_rule, "Ít nhất phải có quy tắc khớp trên 1.000 lá"
-    for ma, so in dem_rule.items():
-        assert so <= 100, f"Quy tắc {ma} kích hoạt quá rộng: {so}/1000 (>10%)"
-
-    for i in range(40):
-        pt = btd.phan_tich(btd._la_so(_bt(i)))
-        dong = bbc.battu_dong(pt)
-        assert sum(len(v) for v in dong.values()) <= 2
-        assert all(len(v) <= 1 for v in dong.values())
+        s = {"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 29, hours=(i * 7) % 24), "gioi_tinh": "nam" if i % 2 else "nu"}
+        pt = btd.phan_tich(btd._la_so(s))
+        for sk in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach")):
+            dem[sk.ma] += 1
+    assert len(dem) >= 10, dem
+    for ma, so in dem.items():
+        assert so <= 100, f"Quy tắc {ma} kích hoạt quá rộng: {so}/1000"
 
 
-def test_tue_van_dong_giai_xung_va_luu_nien_xung_bd1b():
-    """Kiểm định lớp Tuế Vận động (tr. 223–225) & BD-1b: đại vận giải xung, lưu niên xung KHÔNG nói ngược năm thuận."""
+def test_tue_van_theo_muc_nam_bd1b():
+    """Lưu niên chạm trụ gốc: năm thuận → vế tích cực, năm cần lưu ý → vế lưu ý, cân bằng → chỉ nêu sự kiện."""
     tru = [{"can": "Kỷ", "chi": "Mùi"}, {"can": "Quý", "chi": "Dậu"}, {"can": "Kỷ", "chi": "Mão"}, {"can": "Ất", "chi": "Hợi"}]
-    hits = bbc.phat_hien_tue_van(tru, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"), muc_nam="thuan")
-    mas = [sk.ma for sk in hits]
-    assert "tue_van_dai_van_giai_xung_hoa_hop" in mas
-    assert "tue_van_luu_nien_chien_xung_goc" in mas
-    dong_thuan = bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"), muc_chuong={"nam_nay": "thuan"})
-    assert "van_han" in dong_thuan and "nam_nay" in dong_thuan
-    assert "tr. 223–225" in dong_thuan["van_han"][0] and "tr. 223–225" in dong_thuan["nam_nay"][0]
-    assert "giữ biên an toàn" not in dong_thuan["nam_nay"][0]
+    q = kb.tra_quy_tac("tue_van_luu_nien_chien_xung_goc")
+
+    def nam(muc):
+        return bbc.battu_dong({"tru": tru}, luu_nien_cc=("Đinh", "Dậu"), muc_nam=muc)["nam_nay"][0]
+
+    assert q["mat_tich_cuc"] in nam("thuan")["loi"] and q["mat_tieu_cuc_can_chu_y"] not in nam("thuan")["loi"]
+    assert q["mat_tieu_cuc_can_chu_y"] in nam("can_chu_dong")["loi"]
+    assert nam("can_bang")["loi"] == ""
+    dv = bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn")
+    assert dv["van_han"][0]["trang"] == "tr. 223–225"
     with ngon_ngu.dung("en"):
-        dong_en = bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"), muc_chuong={"nam_nay": "thuan"})
-        assert set(dong_en) == set(dong_thuan)
-        for line in (x for v in dong_en.values() for x in v):
-            assert line.startswith(kb.NHAN_BO_CHU_EN) and not VIET.search(line)
+        for m in _cac_muc(bbc.battu_dong({"tru": tru}, dai_van_cung="Bính Thìn", luu_nien_cc=("Đinh", "Dậu"), muc_nam="thuan")):
+            _kiem_muc(m, viet=False)
 
 
+def test_bao_cao_nam_thuan_khong_nhan_loi_luu_y():
+    """BD-1b trên 120 lá: năm đang xem chấm thuận ở chương Mười năm tới → dòng Tuế Vận không mang vế lưu ý."""
+    for i in range(120):
+        s = {"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 67, hours=(i * 7) % 24), "gioi_tinh": "nam" if i % 2 else "nu"}
+        bc = btd.lap(s, NGAY_XEM)
+        vh = next(c for c in bc["chuong"] if c["ma"] == "van_han")
+        if vh["dong_nam"][0]["muc"] != "thuan":
+            continue
+        q = kb.tra_quy_tac("tue_van_luu_nien_chien_xung_goc")
+        for c in bc["chuong"]:
+            for m in c.get("can_cu_sach", []):
+                assert q["mat_tieu_cuc_can_chu_y"] not in m["loi"]

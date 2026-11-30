@@ -7,6 +7,10 @@
     "ten": "Trích Thiên Tủy Bổ Chú (4 quyển)",
     "tac_gia": "Từ Lạc Ngô (1937, bản thạch ấn Dân Quốc)"
   },
+  "ten_sach": {
+    "day_du": "Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937)",
+    "ngan": "Trích Thiên Tủy"
+  },
   "quy_tac_bo_chu": {
     "tong_sat_hop_an_hoa_vuong": {
       "ten": "Tòng Sát khi Ấn bị hợp hóa và phương cục hội vượng",
@@ -178,12 +182,12 @@
       }
     },
     "tue_van_luu_nien_chien_xung_goc": {
-      "ten": "Tuế Vận: Lưu niên chiến xung trụ gốc cần giữ nhịp chủ động",
+      "ten": "Tuế Vận: Lưu niên chạm trụ gốc",
       "ten_en": "Annual Transit (Sui Yun): year branch clashing natal month or day pillar",
       "chuong_ap_dung": "nam_nay",
       "mat_tich_cuc": "Năm gặp lưu niên xung vào trụ Tháng hoặc trụ Ngày thường tạo cú hích thay đổi rõ rệt; nếu đại vận đang đi có điểm hòa hợp nâng đỡ, biến động năm nay có thể trở thành dịp chủ động đổi mới, thoát khỏi trạng thái trì trệ.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi lưu niên xung thẳng vào trụ Tháng (công việc) hoặc trụ Ngày (bản thân, gia đạo) mà thiếu điểm hòa giải, dễ phát sinh thay đổi đột ngột về môi trường hoặc kế hoạch — nên chừa biên an toàn tài chính và tránh quyết định nóng vội.",
-      "nghia_doi_thuong": "Năm có nhịp va chạm trực diện với phần gốc thường mang theo dịch chuyển rõ rệt; càng chuẩn bị sớm phương án dự phòng và giữ tâm thế bình tĩnh, bạn càng biến biến động thành lợi thế.",
+      "nghia_doi_thuong": "Năm chạm vào trụ gốc thường đi kèm một thay đổi: ở việc làm, môi trường (trụ tháng) hoặc ở chuyện riêng, chỗ ở (trụ ngày). Đó là dịp đổi mới hay lúc nên đi chậm thì xem mức của năm ấy trong chương Mười năm tới.",
       "sach_ghi": {
         "nguon": "Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937) — Quyển 3, thiên Tuế Vận, tr. 223–225",
         "trang": "tr. 223–225",

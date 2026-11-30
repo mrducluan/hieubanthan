@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """Kiểm định #397 (Thiên Lý Mệnh Cảo + Tử Vi Đẩu Số Tân Biên 1956):
 - Thiên Lý Mệnh Cảo: 10 quy tắc luat_tom_y có trang thật (tr. 26–90).
-- Tân Biên: đọc cách cục từ `ls["cach_cuc"]` (không tính lại 3 bộ tam phương),
-  Tài Ấm Giáp Ấn BẮT BUỘC có Thiên Lương + Hóa Lộc/Lộc Tồn kẹp 2 bên Thiên Tướng,
-  không có lớp ghép mức giả danh tr. 249–250, song ngữ VI ↔ EN qua `nap.doc` + `kb/data/en/`."""
+- Tân Biên: chỉ bốn cách hiếm; Cự Cơ / Tham Hoả đọc từ `ls["cach_cuc"]`, Tài Ấm Giáp Ấn BẮT BUỘC Thiên Lương + Lộc kẹp,
+  không nhắc lại ba bộ tam phương (đã có hộp cách cục), không lộ mã nội bộ, song ngữ VI ↔ EN."""
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 
 from app import ngon_ngu
@@ -47,23 +47,31 @@ def test_tai_am_giap_an_khong_ban_khi_thieu_hoa_loc_hoac_loc_ton():
 def test_tan_bien_doc_tu_ls_cach_cuc_va_song_ngu_vi_en():
     ls = _cung_mau(0, co_loc_ben_kia=False)
     ls["cung"][0]["chi"] = "Mão"
-    ls["cach_cuc"] = [{"ma": "cu_co_dong_lam", "ten": "Cự Cơ đồng lâm"}]
-    vi = tvtb.tuvi_dong(ls, gioi_han=1)
-    assert "su_nghiep" in vi and tb_kb.NHAN_TAN_BIEN in vi["su_nghiep"][0]
+    ls["cach_cuc"] = [{"ma": "cu_co_dong_lam", "cung": ["Mệnh"]}]
+    vi = tvtb.tuvi_dong(ls, gioi_han=1)["su_nghiep"][0]
+    assert vi["nguon"] == tb_kb.nguon() and "Cự Môn" in vi["su_kien"] and "Mão" in vi["su_kien"]
+    assert "_" not in vi["su_kien"], "không lộ mã cách cục ra lời"
     with ngon_ngu.dung("en"):
-        en = tvtb.tuvi_dong(ls, gioi_han=1)
-    assert set(en) == set(vi)
-    assert en["su_nghiep"][0].startswith(tb_kb.NHAN_TAN_BIEN_EN)
-    assert not VIET.search(en["su_nghiep"][0])
+        en = tvtb.tuvi_dong(ls, gioi_han=1)["su_nghiep"][0]
+    assert not VIET.search(json.dumps(en, ensure_ascii=False))
+    # cách ở cung khác Mệnh hoặc sai địa chi → không có dòng
+    ls["cach_cuc"] = [{"ma": "cu_co_dong_lam", "cung": ["Quan Lộc"]}]
+    assert tvtb.tuvi_dong(ls) == {}
 
 
-def test_tich_hop_tuvi_doi_song_khong_doi_muc_va_vi_en_doi_xung():
-    sinh = {"ngay": dt.date(1990, 5, 15), "ti": 5, "gioi_tinh": "nam"}
+def test_khong_nhac_ba_bo_tam_phuong():
+    ls = _cung_mau(5, co_loc_ben_kia=False)
+    ls["cach_cuc"] = [{"ma": m, "cung": ["Mệnh"]} for m in ("tu_phu_vu_tuong", "co_nguyet_dong_luong", "sat_pha_tham")]
+    assert tvtb.tuvi_dong(ls) == {}
+
+
+def test_tich_hop_tuvi_doi_song_khong_doi_gi_ngoai_can_cu_sach_va_tan_suat():
     ngay = dt.date(2026, 6, 1)
-    co = tvd.lap(sinh, ngay, tan_bien=True)
-    khong = tvd.lap(sinh, ngay, tan_bien=False)
-    assert [c["muc"] for c in co["chuong"]] == [c["muc"] for c in khong["chuong"]]
-    with ngon_ngu.dung("en"):
-        en = tvd.lap(sinh, ngay, tan_bien=True)
-    for a, b in zip(co["chuong"], en["chuong"]):
-        assert len(a["can_cu"]) == len(b["can_cu"])
+    co_dong = 0
+    for i in range(60):
+        sinh = {"ngay": dt.date(1960, 1, 5) + dt.timedelta(days=i * 97), "ti": i % 12, "gioi_tinh": "nam" if i % 2 else "nu"}
+        co = tvd.lap(sinh, ngay, tan_bien=True)
+        khong = tvd.lap(sinh, ngay, tan_bien=False)
+        assert [{k: v for k, v in c.items() if k != "can_cu_sach"} for c in co["chuong"]] == khong["chuong"]
+        co_dong += any(c.get("can_cu_sach") for c in co["chuong"])
+    assert co_dong <= 6, f"Tân Biên chỉ dành cho cách hiếm, {co_dong}/60 báo cáo có dòng"

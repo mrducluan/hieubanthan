@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from app.kb.nap import doc, nho
 
-NHAN_BO_CHU = "Theo Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937) — ban biên tập tóm ý"
-NHAN_BO_CHU_EN = "Di Tian Sui Bu Zhu (Xu Lewu, 1937)"
 
 
 @nho
@@ -38,3 +36,12 @@ def meta() -> dict:
         "so_quy_tac": len(kb.get("quy_tac_bo_chu") or {}),
         "so_ca_mau": len(kb.get("ca_mau_thuc_chung") or {}),
     }
+
+
+def nguon() -> str:
+    """Tên sách đầy đủ theo ngôn ngữ của lượt gọi (KB `ten_sach`, bản phủ `en/`)."""
+    return _kb()["ten_sach"]["day_du"]
+
+
+def nguon_ngan() -> str:
+    return _kb()["ten_sach"]["ngan"]

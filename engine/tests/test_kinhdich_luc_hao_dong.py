@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 
 from app import ngon_ngu
@@ -35,7 +36,7 @@ def _pt_mau(**kw) -> dict:
 
 def test_chon_nguyen_tac_du_9_nhanh_va_khong_fallback_mac_dinh():
     # Quẻ bình thường (không rơi vào 9 dấu hiệu đặc trưng) → trả None, KHÔNG nối fallback mặc định!
-    ma0, _, _ = lhd.chon_nguyen_tac(_pt_mau())
+    ma0, _ = lhd.chon_nguyen_tac(_pt_mau())
     assert ma0 is None
     # 1. Phục Thần
     assert lhd.chon_nguyen_tac(_pt_mau(dung_than={"ten": "Thê Tài", "vi_tri": [], "phuc_than": {"vi_tri": 3, "phi_than": "Huynh Đệ"}}))[0] == "phuc_than_phi_than"
@@ -77,11 +78,12 @@ def test_que_that_da_nhanh_va_song_ngu_vi_en():
             out_en = hd.tra_loi(ch, "tu_dong", gia_tri_hao=gt, thoi_diem=td)
         lh_vi = out_vi["doc_que"]["goc_nhin"]["luc_hao"]
         lh_en = out_en["doc_que"]["goc_nhin"]["luc_hao"]
-        assert len(lh_vi["can_cu"]) == len(lh_en["can_cu"]), f"Lệch số dòng can_cu ở câu: {ch}"
-        en_lines = [x for x in lh_en["can_cu"] if x.startswith("Six-Lines Practical Note")]
-        for ln in en_lines:
-            assert not VIET.search(ln), f"Lọt dấu tiếng Việt ở bản EN: {ln}"
+        # khung có cấu trúc ở cả hai bản; không chèn thêm dòng can_cu lặp lại khung
+        assert lh_vi["can_cu"] == [x for x in lh_vi["can_cu"] if "Thực chiến" not in x]
+        assert (lh_vi.get("thuc_chien_luu_y") is None) == (lh_en.get("thuc_chien_luu_y") is None)
+        assert not VIET.search(json.dumps(lh_en.get("thuc_chien_luu_y"), ensure_ascii=False)), ch
         nt = (lh_vi.get("thuc_chien_luu_y") or {}).get("nguyen_tac")
         if nt:
             cac_ma.add(nt["ma"])
-    assert len(cac_ma) >= 4, f"Kỳ vọng phân hóa >=4 nguyên tắc trên 8 quẻ thật, thực tế: {cac_ma}"
+            assert "hung" not in (nt.get("ung_ky") or "").lower().split(), "lời ứng kỳ không phán hung"
+    assert len(cac_ma) >= 4, f"Kỳ vọng phân hoá >= 4 nguyên tắc trên 8 quẻ thật, thực tế: {cac_ma}"

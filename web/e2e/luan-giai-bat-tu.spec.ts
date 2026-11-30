@@ -132,3 +132,32 @@ test("Bát tự SAO-2: chương 1 đọc được (kèm thanh sức tự thân),
   await expect(page.getByTestId("lg-phan-khoa")).toContainText(sau[0]!.moi_xem.cau_hoi);
   await expect(page.getByTestId("luu-bai-luan")).toHaveCount(0);
 });
+
+// Đợt 2 (PR #405): căn cứ theo sách là trường có cấu trúc `can_cu_sach` — web chỉ vẽ (chip "Theo {sách}" + thẻ sách),
+// không tách chuỗi bằng regex, không còn nhãn "cổ thư" cho sách hiện đại.
+test("Bát tự: căn cứ theo sách (can_cu_sach) hiện chip + thẻ sách dưới 'Vì sao nói vậy'", async ({ page }) => {
+  const sach = {
+    nguon: "Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937)", nguon_ngan: "Trích Thiên Tủy", trang: "tr. 172–173",
+    ten: "Thông Quan: Tài Ấn giao tranh lấy Quan Sát làm cầu nối",
+    su_kien: "Tài tinh và Ấn tinh cùng hiện, có Quan Sát lộ trên Thiên Can làm cầu nối",
+    loi: "Giữa thực tế tiền bạc và nguyên tắc chuyên môn, cần một vai trò rõ ràng đứng giữa.",
+  };
+  const bc = { ...BC, chuong: BC.chuong.map((c) => (c.ma === "su_nghiep" ? { ...c, can_cu_sach: [sach] } : c)) };
+  await moBaoCao(page, bc);
+  await page.getByTestId("lg-mo-het").click();
+  const ch = page.getByTestId("lg-chuong-su_nghiep");
+  const visao = ch.getByTestId("vi-sao").last();
+  const chip = visao.getByTestId("vi-sao-chip-sach");
+  await expect(chip).toHaveText("Theo Trích Thiên Tủy");
+  await chip.click();
+  const the = visao.getByTestId("can-cu-sach");
+  await expect(the).toHaveCount(1);
+  await expect(the).toContainText(sach.nguon);
+  await expect(the).toContainText(sach.trang);
+  await expect(the).toContainText(sach.ten);
+  await expect(the).toContainText(`${sach.su_kien}.`);
+  await expect(the).toContainText("Ban biên tập tóm ý");
+  await expect(visao).not.toContainText("cổ thư");
+  await the.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: test.info().outputPath("can-cu-sach.png") });
+});

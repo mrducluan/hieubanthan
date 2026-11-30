@@ -1,12 +1,16 @@
 {
   "_trang_thai": "ban_phu_en",
-  "quy_tac": [
-    {
-      "ten": "Direct Spirit (South) and Indirect Spirit (North) in Period 9",
-      "nghia_doi_thuong": "In Period 9, calm structure suits the South (Li) while open airflow and light suit the North (Kan).",
-      "mat_tich_cuc": "Open, uncluttered North access captures Period 9 supportive qi.",
-      "mat_tieu_cuc_can_chu_y": "Heavy noise or clutter directly on the South side weakens Period 9 steadiness."
+  "ten_sach": {
+    "tham_thi": {
+      "day_du": "Shen's Xuan Kong Studies (1933)",
+      "ngan": "Shen's Xuan Kong"
     },
+    "trach_van": {
+      "day_du": "Zhai Yun Xin An (You Xiyin, 1928)",
+      "ngan": "Zhai Yun Xin An"
+    }
+  },
+  "quy_tac": [
     {
       "ten": "Four Natal Mountain-Facing Structures",
       "nghia_doi_thuong": "Each Period chart falls into one of four mountain-facing balances guiding how rooms and entrances work together.",
@@ -26,40 +30,16 @@
       "mat_tieu_cuc_can_chu_y": "Keep central walkways open so circulation is not blocked."
     },
     {
-      "ten": "Form and Qi Together in Residential Layout",
-      "nghia_doi_thuong": "Real daylight, airflow, and surroundings form the foundation before star timing is layered on top.",
-      "mat_tich_cuc": "Clean, bright, well-ventilated spaces amplify favorable timing.",
-      "mat_tieu_cuc_can_chu_y": "Do not ignore practical layout issues in favor of abstract star formulas."
-    },
-    {
       "ten": "Boundary Bearing Verification (Ti Gua)",
       "nghia_doi_thuong": "When a compass bearing sits near a 24-mountain boundary, verify measurements carefully.",
       "mat_tich_cuc": "Accurate measurement prevents applying the wrong natal chart.",
       "mat_tieu_cuc_can_chu_y": "Re-measure away from metal frames before making major renovation plans."
     },
     {
-      "ten": "Annual Five Yellow or Two Black at Entrance",
-      "nghia_doi_thuong": "Annual 5 or 2 visiting the entrance calls for keeping that sector calm and tidy.",
-      "mat_tich_cuc": "Routine upkeep and calm pacing keep the year smooth.",
-      "mat_tieu_cuc_can_chu_y": "Avoid noisy drilling or heavy disturbance directly at the entrance sector this year."
-    },
-    {
       "ten": "Double-Trigger 2-5 Overlap at Entrance",
       "nghia_doi_thuong": "When annual 5 or 2 overlaps natal 2-5 stars at the main door, keeping the entrance calm and clutter-free is top priority.",
       "mat_tich_cuc": "Early maintenance and quiet routines easily keep daily life steady.",
       "mat_tieu_cuc_can_chu_y": "Avoid major demolition or heavy renovation right at the entrance during this year."
-    },
-    {
-      "ten": "Period 9 Auspicious Stars 9 or 1 at Entrance",
-      "nghia_doi_thuong": "Annual 9 or 1 arriving at the entrance brings timely vitality in Period 9.",
-      "mat_tich_cuc": "Keep the doorway bright, clean, and welcoming to benefit from active airflow.",
-      "mat_tieu_cuc_can_chu_y": "Avoid letting clutter block the entryway."
-    },
-    {
-      "ten": "Compact Homes Capturing Live Entrance Qi",
-      "nghia_doi_thuong": "Smaller homes and shops rely heavily on clean entrance and desk placement.",
-      "mat_tich_cuc": "Focused layout tweaks deliver clear day-to-day comfort.",
-      "mat_tieu_cuc_can_chu_y": "Avoid overcrowding the main entry."
     },
     {
       "ten": "Monthly Five Yellow or Two Black at Kitchen",

@@ -1,24 +1,10 @@
 {
   "_trang_thai": "ban_phu_en",
+  "ten_sach": {
+    "day_du": "Tu Vi Dau So Tan Bien (Thai Thu Lang, 1956)",
+    "ngan": "Tan Bien"
+  },
   "quy_tac_nam_phai": {
-    "tu_phu_vu_tuong_hoi_hop": {
-      "ten": "Zi Wei, Tian Fu, Wu Qu & Tian Xiang Alignment",
-      "nghia_doi_thuong": "A classic Southern-school executive formation emphasizing coordination, steady stewardship, and structured growth.",
-      "mat_tich_cuc": "Strong capacity to organize people, resources, and long-term plans.",
-      "mat_tieu_cuc_can_chu_y": "When harsh stars intrude, keep decisions grounded and avoid over-extending commitments."
-    },
-    "co_nguyet_dong_luong_hoi_hop": {
-      "ten": "Tian Ji, Tai Yin, Tian Tong & Tian Liang Alignment",
-      "nghia_doi_thuong": "A Southern-school advisory and specialist formation suited to planning, governance, and steady professional mastery.",
-      "mat_tich_cuc": "Excels in analysis, strategy, and stable career progression.",
-      "mat_tieu_cuc_can_chu_y": "Watch for hesitation under pressure; verify details before making abrupt pivots."
-    },
-    "sat_pha_liem_tham_hoi_hop": {
-      "ten": "Qi Sha, Po Jun, Lian Zhen & Tan Lang Alignment",
-      "nghia_doi_thuong": "A bold pioneering formation built for breakthroughs, transformation, and active hands-on execution.",
-      "mat_tich_cuc": "High drive and resilience when turning change into new opportunities.",
-      "mat_tieu_cuc_can_chu_y": "Channel momentum with clear pacing so rapid shifts do not erode prior gains."
-    },
     "tai_am_giap_an_phu_cuc": {
       "ten": "Wealth and Shade Flanking the Seal (Tian Xiang)",
       "nghia_doi_thuong": "Tian Xiang flanked on one side by Tian Liang and on the other by Hua Lu or Lu Cun indicates steady backing and reliable stewardship.",
@@ -42,12 +28,6 @@
       "nghia_doi_thuong": "A dynamic breakthrough formation in Chen, Xu, Chou, or Wei associated with timely surges of opportunity.",
       "mat_tich_cuc": "Strong upside when prepared to act swiftly on openings.",
       "mat_tieu_cuc_can_chu_y": "Pair rapid gains with disciplined risk limits to preserve results."
-    },
-    "phuc_duc_menh_than_van_han": {
-      "ten": "Weighing Fortune Palace Alongside Life and Cycles",
-      "nghia_doi_thuong": "Reading ten-year and annual cycles alongside the Fortune palace keeps long-term resilience in view.",
-      "mat_tich_cuc": "Steady mindset helps smooth out short-term fluctuations.",
-      "mat_tieu_cuc_can_chu_y": "Protect core reserves and avoid rushing major commitments during slower stretches."
     }
   }
 }

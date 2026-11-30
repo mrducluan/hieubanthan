@@ -18,7 +18,7 @@
 | Mảng | Có nguyên văn đối chiếu | Tóm ý cổ thư, chưa khớp từng câu | Tiên đề logic sách hiện đại (ghi trang) | Tập quán / truyền khẩu phổ thông | Ban biên tập soạn | Nháp AI chờ chủ dự án duyệt | Tệp kỹ thuật |
 |---|---|---|---|---|---|---|---|
 | Bát tự | 3 | 1 | 2 |  | 8 |  |  |
-| Tử vi | 1 | 3 | 4 | 4 | 8 |  |  |
+| Tử vi | 1 | 3 | 3 | 5 | 8 |  |  |
 | Kinh Dịch | 4 | 2 |  | 1 | 2 |  |  |
 | Phong thuỷ | 2 | 2 | 1 | 1 | 5 |  |  |
 | Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
@@ -90,7 +90,7 @@
 | Bát tự | `battu_ngay_gio.json` |  | Có nguyên văn đối chiếu | TK-2: 120 bài ca chung «六X日Y時斷» quyển 8–9, mỗi câu đúng mục can ngày × giờ |
 | Bát tự | `battu_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: câu Tam Mệnh Thông Hội + Uyên Hải Tử Bình (thần sát, thập thần, lục thân, tính nết, thân thể) khớp kho nguồn |
 | Bát tự | `battu_thien_ly_menh_cao.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 10 quy tắc Thập Thần, Dụng Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1935 — bazi-kb BAZI_QLMG_HANS); mọi quy tắc đã đối chiếu số trang bản in thật (tr. 26–90), không chép nguyên văn chữ Hán |
-| Bát tự | `battu_trich_thien_tuy_bo_chu.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận động) + 14 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, bản phủ en/ chuẩn nap.doc |
+| Bát tự | `battu_trich_thien_tuy_bo_chu.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận) + 14 ca mẫu rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937); số trang do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn trong fixtures/nguon); mỗi luật ≤ 10 % trên 1.000 lá (test); bản phủ en/ |
 | Bát tự | `bo_sung_nhat_chu.json` |  | Ban biên tập soạn |  |
 | Bát tự | `bo_sung_thap_than.json` |  | Ban biên tập soạn |  |
 | Bát tự | `doanh_chu_gop_von_kb.json` |  | Ban biên tập soạn | GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ |
@@ -118,7 +118,7 @@
 | Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); không nguyên văn, giữ trang để đối chiếu |
 | Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C: 434 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 | Tử vi | `tuvi_sao_luu_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
-| Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 8 quy tắc cách cục Nam Phái 2 chiều rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956 — ziwei-tanbien-kb); số trang in thật (tr. 226–250), đọc từ ls['cach_cuc'], Tài Ấm Giáp Ấn yêu cầu Hóa Lộc/Lộc Tồn, bản phủ en/ chuẩn nap.doc |
+| Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tập quán / truyền khẩu phổ thông | 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/ |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang |
 | Tử vi | `tuvi_tu_van_thai_tue.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb) |
 | Tử vi | `tuvi_y_bo_sung.json` |  | Tập quán / truyền khẩu phổ thông | rút ý lời giảng hiện đại, viết lại (TV-YBS) |
@@ -156,7 +156,7 @@
 | Phong thuỷ | `phongthuy_tam_yeu.json` |  | Tập quán / truyền khẩu phổ thông | SX-C: tóm ý Dương Trạch Tam Yếu + Bát Trạch Minh Kính qua BẢN DỊCH Việt hiện đại; du niên 64 nhà + 64 bếp khớp phép tính |
 | Phong thuỷ | `phongthuy_tam_yeu.json` | nguyen_van_doi_chieu | Tóm ý cổ thư, chưa khớp từng câu | 10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng từ bản in hiện đại (can_doi_chieu), chưa so bản khắc đời Thanh nên CHƯA phải mức nguyên văn |
 | Phong thuỷ | `phongthuy_tam_yeu.json` | cong_cu | Ban biên tập soạn | Rà soát 2026-11-21: mức + lời công cụ Cửa – Chủ – Bếp; du niên tính bằng calc.phongthuy.cua_chu_bep (một bộ tính) |
-| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 11 quy tắc thực chứng Dương Trạch, Khí Khẩu 2–5 trùng điệp & Nguyệt Hoàng táo Vận 9 rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928 — fengshui-xuankong-kb); có số trang in thật, bản phủ en/ chuẩn nap.doc, tách Đời sống vs Học thuật (ung_dung_co_dien) |
+| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` |  | Tiên đề logic sách hiện đại (ghi trang) | 6 quy tắc rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928): 4 cho chế độ Học thuật (thế quái, Hợp Thập · Tam Ban, Thành Môn, bốn cục), 2 cho bản Đời sống (2–5 trùng điệp ở cung cửa, Nguyệt Hoàng táo); số trang do người nạp ghi, chưa kiểm được bằng test; bản phủ en/ |
 | Nhân tướng | `chi_tay_kb.json` |  | Có nguyên văn đối chiếu | Chỉ tay: 67 bài thơ vân tay quyển 10 + câu đồ hình tám cung («根基所屬», Luận thủ) khớp kho nguồn; CT-2: câu theo số đo bàn tay (`sach_do_tay`: «論手», «相指掌») + vai và lựa chọn từng cung (`cung_tay`: «根基所屬») qua bộ kiểm SX-C (tests/test_chi_tay_do.py); ngưỡng đo `do_tay` là giả định nhân trắc, can_doi_chieu; lời Việt nói giảm theo SX-C; 5 hình sách đoán về người vợ không đưa vào |
 | Nhân tướng | `chi_tay_tay_kb.json` |  | Có nguyên văn đối chiếu | TK-2 chỉ tay phương Tây: câu trích tiếng Anh Cheiro 1894 + Benham 1900 (kho nguồn lớp chữ nhận dạng, can_doi_chieu) khớp từng câu; lời Việt ban biên tập; ngưỡng số đo `do_tay` giả định, can_doi_chieu; không nhóm C |
 | Nhân tướng | `chitay_phuong_tay_kinh_dien.json` |  | Có nguyên văn đối chiếu | RS-3: 4 đường chính + 7 gò; 11 câu trích tiếng Anh khớp kho nguồn Cheiro, Palmistry for All (1916) và Dale, Indian Palmistry (1895) (chi_tay_dale_indian_palmistry.json, bản Gutenberg); lời Việt hai mặt ban biên tập viết, nháp |

@@ -7,46 +7,11 @@
     "ten": "Tử Vi Đẩu Số Tân Biên (NXB Tín Đức Thư Xã, 1956)",
     "tac_gia": "Vân Đằng Thái Thứ Lang"
   },
+  "ten_sach": {
+    "day_du": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956)",
+    "ngan": "Tử Vi Tân Biên"
+  },
   "quy_tac_nam_phai": {
-    "tu_phu_vu_tuong_hoi_hop": {
-      "ten": "Tử Phủ Vũ Tướng hội hợp tại Mệnh",
-      "ten_en": "Zi Wei - Tian Fu - Wu Qu - Tian Xiang triad at Life",
-      "chuong_ap_dung": "tong_quan",
-      "mat_tich_cuc": "Bộ Tử Phủ Vũ Tướng hội về trục Mệnh – Tài – Quan thể hiện phong thái chững chạc, khả năng tổ chức, quản lý nguồn lực và giữ chữ tín tốt; khi gặp cát tinh trợ lực dễ xây dựng sự nghiệp nền nếp, lâu bền.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi thiếu cát tinh nâng đỡ hoặc vướng sát tinh, Tuần Triệt, tính cầu toàn và cái tôi tự trọng cao dễ khiến bạn chậm xoay chuyển trước thay đổi đột ngột.",
-      "nghia_doi_thuong": "Điểm tựa lớn của bạn là năng lực tổ chức bài bản và chữ tín cá nhân; cứ giữ kỷ luật ổn định thì càng đi đường dài càng có lợi thế.",
-      "sach_ghi": {
-        "nguon": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956) — Phụ luận Mệnh Thân, tr. 226",
-        "trang": "tr. 226",
-        "tom_y": true
-      }
-    },
-    "co_nguyet_dong_luong_hoi_hop": {
-      "ten": "Cơ Nguyệt Đồng Lương hội hợp tại Mệnh",
-      "ten_en": "Tian Ji - Tai Yin - Tian Tong - Tian Liang triad at Life",
-      "chuong_ap_dung": "su_nghiep",
-      "mat_tich_cuc": "Bộ Cơ Nguyệt Đồng Lương thiên về mưu lược, chuyên môn sâu, khả năng tham mưu và xây dựng hệ thống ổn định; rất hợp vai trò quản lý dự án, tư vấn, tài chính hoặc làm việc trong tổ chức quy củ.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: tính cẩn trọng và ưa an toàn có thể khiến bạn bỏ lỡ thời điểm quyết định nhanh khi thị trường biến động — cần đặt mốc thời gian chốt phương án rõ ràng.",
-      "nghia_doi_thuong": "Bạn mạnh ở tư duy kế hoạch, chuyên môn bền và khả năng giữ nhịp ổn định; đừng để sự cân nhắc quá lâu làm chậm bước hành động cần thiết.",
-      "sach_ghi": {
-        "nguon": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956) — Phụ luận Mệnh Thân, tr. 226",
-        "trang": "tr. 226",
-        "tom_y": true
-      }
-    },
-    "sat_pha_liem_tham_hoi_hop": {
-      "ten": "Sát Phá Liêm Tham hội hợp tại Mệnh – Thân",
-      "ten_en": "Qi Sha - Po Jun - Lian Zhen - Tan Lang dynamic triad",
-      "chuong_ap_dung": "su_nghiep",
-      "mat_tich_cuc": "Bộ Sát Phá Liêm Tham đại diện cho tinh thần tiên phong, dám mở lối mới và chịu được áp lực thay đổi lớn; khi gặp thời vận thuận dễ tạo bước chuyển nghề nghiệp hoặc mở rộng quy mô rõ rệt.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: nhịp sống nhiều biến động dễ kéo theo tâm lý nóng vội hoặc đổi hướng quá nhanh khi chưa kịp tích lũy gốc — nên giữ một nguyên tắc kiểm soát rủi ro cố định.",
-      "nghia_doi_thuong": "Bạn hợp với môi trường năng động, có thử thách để mở đường mới; nhưng mỗi lần xoay hướng cần chừa sẵn phương án dự phòng để không hao sức.",
-      "sach_ghi": {
-        "nguon": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956) — Phụ luận Mệnh Thân, tr. 227",
-        "trang": "tr. 227",
-        "tom_y": true
-      }
-    },
     "tai_am_giap_an_phu_cuc": {
       "ten": "Tài Ấm Giáp Ấn tại Mệnh hoặc Tài Bạch",
       "ten_en": "Tian Xiang flanked by Tian Liang (Wealth and Shade flanking the Seal)",
@@ -96,19 +61,6 @@
       "sach_ghi": {
         "nguon": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956) — Phân Cục (Quý cục), tr. 230",
         "trang": "tr. 230",
-        "tom_y": true
-      }
-    },
-    "phuc_duc_menh_than_van_han": {
-      "ten": "Cân nhắc Phúc Đức – Mệnh – Thân khi đọc Đại Hạn và Tiểu Hạn",
-      "ten_en": "Weighing Fortune, Life and Body palaces when reading decade and annual cycles",
-      "chuong_ap_dung": "van_han",
-      "mat_tich_cuc": "Khi đại hạn mười năm đang vững vàng và gốc cung Phúc Đức sáng sủa, những trắc trở nhỏ trong từng năm riêng lẻ thường được giảm nhẹ đáng kể, dễ vượt qua êm ái hơn dự kiến.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: ngược lại, nếu đại hạn đang vào nhịp trầm thì dù một năm có tín hiệu thuận cũng nên đi từng bước vừa sức, ưu tiên giữ nền tảng tinh thần và sức khỏe thay vì dồn toàn lực mạo hiểm.",
-      "nghia_doi_thuong": "Đừng nhìn một năm thuận hay chậm một cách tách rời — hãy đặt nó trong bối cảnh chặng mười năm hiện tại để chọn tốc độ tiến hay thủ cho vừa tầm.",
-      "sach_ghi": {
-        "nguon": "Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956) — Luận đoán Vận Hạn, tr. 249–250",
-        "trang": "tr. 249–250",
         "tom_y": true
       }
     }

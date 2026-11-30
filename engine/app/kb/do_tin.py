@@ -48,7 +48,7 @@ SO: dict[str, dict] = {
     "battu_thien_ly_menh_cao.json": {"mang": "battu", "muc": "luat_tom_y",
                                      "ghi_chu": "10 quy tắc Thập Thần, Dụng Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1935 — bazi-kb BAZI_QLMG_HANS); mọi quy tắc đã đối chiếu số trang bản in thật (tr. 26–90), không chép nguyên văn chữ Hán"},
     "battu_trich_thien_tuy_bo_chu.json": {"mang": "battu", "muc": "luat_tom_y",
-                                          "ghi_chu": "14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận động) + 14 ca mẫu mệnh lệ thực chứng rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, bản thạch ấn 1937 — bazi-kb BAZI_DTS_XLW); mọi quy tắc có số trang đối chiếu thật, bản phủ en/ chuẩn nap.doc"},
+                                          "ghi_chu": "14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận) + 14 ca mẫu rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937); số trang do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn trong fixtures/nguon); mỗi luật ≤ 10 % trên 1.000 lá (test); bản phủ en/"},
     "battu_kb.json": {"mang": "battu", "muc": "tom_y_co_thu", "phan": {
         "co_tho": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_tho_nhat_chu_khop_nguyen_van_uyen_hai"),
         "co_van_thap_than": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_van_thap_than_khop_nguyen_van_uyen_hai"),
@@ -95,8 +95,8 @@ SO: dict[str, dict] = {
                                         "ghi_chu": "PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang"},
     "tuvi_tu_van_thai_tue.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                   "ghi_chu": "Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb)"},
-    "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "luat_tom_y",
-                                    "ghi_chu": "8 quy tắc cách cục Nam Phái 2 chiều rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956 — ziwei-tanbien-kb); số trang in thật (tr. 226–250), đọc từ ls['cach_cuc'], Tài Ấm Giáp Ấn yêu cầu Hóa Lộc/Lộc Tồn, bản phủ en/ chuẩn nap.doc"},
+    "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "truyen_thong",
+                                    "ghi_chu": "4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/"},
     "tuvi_sao_luu_kb.json": {"mang": "tuvi", "muc": "truyen_thong"},
     "tuvi_y_bo_sung.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "rút ý lời giảng hiện đại, viết lại (TV-YBS)"},
     "tuvi_doi_song_kb.json": {"mang": "tuvi", "muc": "bien_tap"},
@@ -173,7 +173,7 @@ SO: dict[str, dict] = {
     "phongthuy_do_thi.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_hoi_gi_kb.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_tham_thi_trach_van.json": {"mang": "phongthuy", "muc": "luat_tom_y",
-                                          "ghi_chu": "11 quy tắc thực chứng Dương Trạch, Khí Khẩu 2–5 trùng điệp & Nguyệt Hoàng táo Vận 9 rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928 — fengshui-xuankong-kb); có số trang in thật, bản phủ en/ chuẩn nap.doc, tách Đời sống vs Học thuật (ung_dung_co_dien)"},
+                                          "ghi_chu": "6 quy tắc rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928): 4 cho chế độ Học thuật (thế quái, Hợp Thập · Tam Ban, Thành Môn, bốn cục), 2 cho bản Đời sống (2–5 trùng điệp ở cung cửa, Nguyệt Hoàng táo); số trang do người nạp ghi, chưa kiểm được bằng test; bản phủ en/"},
     "bo_sung_dau_hieu.json": {"mang": "phongthuy", "muc": "bien_tap"},
     # ---- Nhân tướng · Tarot
     "nhan_tuong_sach_ghi.json": {"mang": "nhantuong", **_nv("than_tuong_toan_bien.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
