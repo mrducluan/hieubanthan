@@ -149,6 +149,8 @@ SO: dict[str, dict] = {
                                "phan": {
                                    "nguyen_van_doi_chieu": {"muc": "tom_y_co_thu",
                                                             "ghi_chu": "10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng từ bản in hiện đại (can_doi_chieu), chưa so bản khắc đời Thanh nên CHƯA phải mức nguyên văn"},
+                                   "nguyen_tac": {"muc": "tom_y_co_thu",
+                                                  "ghi_chu": "Đợt 3B (phủ một phần 7/20 nguyên tắc qua trường phụ cau_goc có nghĩa sát riêng, giữ tom_y=true cho lời tóm ý): khớp kho nguồn duong_trach_tam_yeu.json (OCR can_doi_chieu, chưa so đủ bản khắc đời Thanh nên CHƯA phải mức nguyên văn)"},
                                    "cong_cu": {"muc": "bien_tap",
                                                "ghi_chu": "Rà soát 2026-11-21: mức + lời công cụ Cửa – Chủ – Bếp; du niên tính bằng calc.phongthuy.cua_chu_bep (một bộ tính)"},
                                }},
