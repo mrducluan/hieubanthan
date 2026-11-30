@@ -102,7 +102,8 @@ test.describe("trên trình duyệt", () => {
     const tab = page.locator("[data-thanh-duoi]");
     // MENU-TS: Numerology thuộc mục cha Huyền học ("Metaphysics"), không còn dưới "Me".
     await expect(tab.getByRole("link", { name: "Metaphysics", exact: true })).toHaveAttribute("aria-current", "page");
-    await page.getByTestId("nut-menu").click();
+    // Lúc trang đang tải dần, nút của khung dự phòng (Suspense) và nút thật có thể cùng nằm trong DOM — bấm nút đang hiện.
+    await page.locator("[data-testid=nut-menu]:visible").click();
     const dd = page.getByTestId("menu-di-dong");
     await expect(dd.getByRole("link", { name: "Tarot" })).toBeVisible();
     expect(await dd.innerText()).not.toMatch(VIET);
