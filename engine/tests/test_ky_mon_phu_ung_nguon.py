@@ -1,51 +1,46 @@
 # -*- coding: utf-8 -*-
-"""PR 3A — Khoá nguyên văn Kỳ Môn Độn Giáp từ Cảnh Hựu Độn Giáp Phù Ứng Kinh (Tống, 1035)
-và Kỳ Môn Độn Giáp Thống Tông (1925) trong `ky_mon_kb.json`.
-
-- 8 mục mới (`than.phu` + 7 việc cổ thư `di_xa`, `gap_go`, `ky_ket`, `giay_to`, `hoa_giai`, `thu_no`, `tinh_tam`)
-  phải khớp từng ký tự với `fixtures/nguon/ky_mon_phu_ung_tong_tong.json` và vượt qua bộ kiểm SX-C (`sach_ghi.kiem_tep`).
-- 4 việc quản trị hiện đại (`mo_thi_truong`, `ra_mat`, `canh_tranh`, `chinh_doi_ngu`) và 3 thần chưa có câu định nghĩa
-  độc lập (`xa`, `tran`, `tuoc`) giữ trung thực không ép gán sách."""
+"""Đợt 3A — Khoá tính đúng nguyên văn (SX-C) & chuẩn BM-1 cho `ky_mon_kb.json` và `ky_mon_phu_ung_tong_tong.json`."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from app.kb import ky_mon_kb, sach_ghi
+from app.kb import sach_ghi
 
 ROOT = Path(__file__).resolve().parents[1]
 KM_KB = ROOT / "app" / "kb" / "data" / "ky_mon_kb.json"
+PU_NGUON = ROOT / "fixtures" / "nguon" / "ky_mon_phu_ung_tong_tong.json"
 
-VIEC_CO_THU = ("di_xa", "gap_go", "ky_ket", "giay_to", "hoa_giai", "thu_no", "tinh_tam")
-VIEC_HIEN_DAI = ("mo_thi_truong", "ra_mat", "canh_tranh", "chinh_doi_ngu")
-THAN_KHONG_EP = ("xa", "tran", "tuoc")
+VIEC_CO_THU = {"gap_go", "giay_to", "hoa_giai", "thu_no", "ky_ket", "tinh_tam"}
+VIEC_HIEN_DAI = {"mo_thi_truong", "ra_mat", "canh_tranh", "chinh_doi_ngu"}
 
 
-def test_moi_cau_phu_ung_thong_tong_khop_nguyen_van():
+def test_ky_mon_kb_sx_c_va_khong_trung_cua_khai():
     n, loi = sach_ghi.kiem_tep(KM_KB)
-    assert n >= 60
-    assert not loi, f"ky_mon_kb.json vi phạm khuôn SX-C: {loi}"
+    assert n >= 59
+    assert not loi, f"ky_mon_kb.json vi phạm SX-C: {loi}"
 
-    van = sach_ghi.van_nguon("ky_mon_phu_ung_tong_tong")
     d = json.loads(KM_KB.read_text(encoding="utf-8"))
+    # Trực Phù có nguyên văn Phù Ứng Kinh; 3 thần xa/tran/tuoc giữ biên tập
+    assert d["than"]["phu"]["sach"]["han"] == "六甲六儀互為直符天之貴神也"
+    for ma in ("xa", "tran", "tuoc"):
+        assert "sach" not in d["than"][ma]
 
-    # 1. Trực Phù (than.phu)
-    s_phu = d["than"]["phu"].get("sach")
-    assert s_phu and s_phu["nguon"] == "ky_mon_phu_ung_tong_tong"
-    assert sach_ghi.chuan(s_phu["han"]) in van
-    assert ky_mon_kb.loi_sach(s_phu)
-
-    # 2. 7/11 Việc cổ thư nói trực tiếp
+    # 6 việc cổ thư khớp nguồn (hoa_giai dùng chữ 集 chuẩn Cổ Kim Đồ Thư, không phải chữ OCR sai 築)
+    assert d["viec"]["hoa_giai"]["sach"]["han"] == "休門宜和集萬事"
+    assert d["viec"]["hoa_giai"]["sach"]["nguon"] == "ky_mon_co_kim_do_thu"
+    assert "sach" not in d["viec"]["di_xa"]  # tránh trùng câu cửa Khai trên UI
     for ma in VIEC_CO_THU:
-        s = d["viec"][ma].get("sach")
-        assert s and s["nguon"] == "ky_mon_phu_ung_tong_tong", f"Thiếu sach cho viec.{ma}"
-        assert sach_ghi.chuan(s["han"]) in van, f"viec.{ma}.han không khớp kho nguồn Phù Ứng / Thống Tông"
-        assert ky_mon_kb.loi_sach(s)
-
-
-def test_giu_trung_thuc_khong_ep_gan_sach_cho_viec_hien_dai_va_3_than():
-    d = json.loads(KM_KB.read_text(encoding="utf-8"))
+        assert "sach" in d["viec"][ma] and sach_ghi.loi(d["viec"][ma]["sach"])
     for ma in VIEC_HIEN_DAI:
-        assert "sach" not in d["viec"][ma], f"Không ép gán nguyên văn cho việc quản trị hiện đại: {ma}"
-    for ma in THAN_KHONG_EP:
-        assert "sach" not in d["than"][ma], f"Không ép gán câu bùa chú/cách cục cho thần: {ma}"
+        assert "sach" not in d["viec"][ma]
+
+
+def test_kho_nguon_phu_ung_dat_bm1():
+    raw = PU_NGUON.read_text(encoding="utf-8")
+    meta = json.loads(raw)
+    assert meta.get("school_id") == "ky_mon_chuyen_ban"
+    assert meta.get("ban")
+    assert meta.get("can_doi_chieu") is True
+    for cam in ("qimen-fuying-kb", "qimen-tongzong-kb", "qimen_fuying_kb", "qimen_tongzong_kb"):
+        assert cam not in raw, f"Lọt tên kho cục bộ `{cam}` trong {PU_NGUON.name}"

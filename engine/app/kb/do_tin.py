@@ -71,7 +71,7 @@ SO: dict[str, dict] = {
         "than": {"muc": "tom_y_co_thu",
                  "ghi_chu": "Đợt 3A (phủ một phần 5/8 thần): 4 thần từ Cổ Kim Đồ Thư + Trực Phù (than.phu) đối chiếu Cảnh Hựu Độn Giáp Phù Ứng Kinh 1035 (test_ky_mon_phu_ung_nguon.py); 3 thần xa/tran/tuoc giữ biên tập trung thực"},
         "viec": {"muc": "tom_y_co_thu",
-                 "ghi_chu": "Đợt 3A (phủ một phần 7/11 việc): 7 việc cổ thư (di_xa, gap_go, ky_ket, giay_to, hoa_giai, thu_no, tinh_tam) đối chiếu Phù Ứng Kinh 1035 & Thống Tông 1925 qua SX-C (test_ky_mon_phu_ung_nguon.py); 4 việc quản trị hiện đại giữ biên tập"}}},
+                                          "ghi_chu": "Đợt 3A (phủ một phần 6/11 việc): 4 việc từ Cổ Kim Đồ Thư (gap_go, giay_to, hoa_giai, thu_no) + 2 việc từ Thống Tông (ky_ket, tinh_tam); di_xa không lặp câu cửa Khai; 4 việc quản trị hiện đại giữ biên tập"}}},
     "ky_mon_bi_kip_cuu_don.json": {"mang": "kymon", "muc": "tom_y_co_thu",
                                    "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21; câu sách đi kèm "
                                               "(`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json "
