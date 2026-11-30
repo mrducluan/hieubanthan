@@ -12,7 +12,7 @@ khối ấy dày lên. Đọc hết mục 1–3 trước khi làm.
 
 | Thẻ | Trường phái | Mô-đun engine | Kho KB | Đã có | Còn thiếu |
 |---|---|---|---|---|---|
-| Sách xưa (Tử vi) | Tử Vi Đẩu Số Toàn Thư | `luangiai/tuvi_cach_doc.py` `the_sach_xua` | `tuvi_sach_ghi.json` | 434 câu nguyên văn | Thẻ chỉ hiện khi còn câu chưa gắn vào hộp — trung bình 2 thẻ / bài |
+| Sách xưa (Tử vi) | Tử Vi Đẩu Số Toàn Thư | `luangiai/tuvi_cach_doc.py` `the_sach_xua` | `tuvi_sach_ghi.json` | 434 câu nguyên văn | Thẻ chỉ hiện khi còn câu chưa gắn vào hộp — trung bình 2 thẻ / bài, nhiều chương không có |
 | Tổ hợp sao (Tử vi) | Trung Châu phái — Vương Đình Chi | `the_to_hop` | `tuvi_trung_chau_60_tinh_he.json` (cung Mệnh) + **`tuvi_trung_chau_cung.json` (cung khác, đang RỖNG)** | 60 tinh hệ cung Mệnh | **Toàn bộ 11 cung còn lại** → hiện chỉ chương "Con người bạn" có thẻ này |
 | Đường bay (Tử vi) | Phi tinh — Lương Nhược Du | `the_duong_bay` | `tuvi_phi_hoa_luong_672.json` | 576 tượng (đủ 12 cung × 4 hoá × 12 đích) | Không thiếu dữ liệu; chỉ cần soát lời (mục 6) |
 | Cân sức (Bát tự) | Trích Thiên Tủy — phù ức | `luangiai/battu_cach_doc.py` `the_can_suc` | `battu_kb.json` → **`co_van_phu_uc` (chưa có)** | lời dựng từ số sức thân | Câu nguyên văn theo sức thân |
@@ -67,10 +67,13 @@ nguồn. PDF có lớp chữ là tốt nhất; ảnh quét vẫn dùng được.
 
 - `cung`: tên Việt, một trong 11 cung ngoài Mệnh. `chinh_tinh`: **đúng bộ** chính tinh đứng ở cung (khớp bằng tập hợp).
   `cung_chi`: các địa chi tinh hệ đứng — engine khớp cung + bộ sao + chi, không khớp thì không hiện.
+- Lời cho mục cung Phu Thê / Tử Nữ: báo cáo của người chưa đủ 16 tuổi không hiện chương Tình cảm và bỏ thẻ nói chuyện
+  vợ chồng, cờ bạc, đầu cơ — vẫn viết bình thường cho người lớn.
 - `linh_vuc` phải chứa ít nhất một giá trị chương nhận (bảng `LINH_VUC_CHUONG` trong `tuvi_cach_doc.py`):
   Quan Lộc → `cong_viec`/`hoc_hanh` · Tài Bạch, Điền Trạch (chương tiền) → `tien_bac` · Phu Thê → `tinh_cam` ·
   Phụ Mẫu, Tử Nữ, Huynh Đệ → `gia_dao`/`con_cai` · Tật Ách → `suc_khoe` · Thiên Di, Nô Bộc → `ban_be`/`di_lai`/`cong_viec` ·
-  Điền Trạch (chương nhà) → `nha_cua`/`gia_dao`. Sai lĩnh vực thì thẻ bị bỏ.
+  Điền Trạch (chương nhà) → `nha_cua`/`gia_dao` · Phúc Đức (đọc ở chương "Con người bạn") → `tinh_net`.
+  Sai lĩnh vực thì thẻ bị bỏ (test `test_tu_vung_linh_vuc_cua_khuon_kb_khop_ma` bắt từ lạ).
 - `huong`: `thuan` | `trung_tinh` | `can_chu_y` — theo ý chính của sách cho tinh hệ ở cung ấy (không theo cảm nhận).
 - **Thứ tự nạp** (theo số người đọc chương): Quan Lộc → Tài Bạch → Phu Thê → Tật Ách → Thiên Di → Điền Trạch → Nô Bộc →
   Tử Nữ → Phụ Mẫu → Huynh Đệ → Phúc Đức. Mỗi cung khoảng 60 tinh hệ × 2 chi (như kho cung Mệnh).
@@ -82,7 +85,7 @@ nguồn. PDF có lớp chữ là tốt nhất; ảnh quét vẫn dùng được.
 
 ## 4. Việc B — Toàn Thư: thêm câu cho thẻ "Sách xưa" (ưu tiên vừa)
 
-Hiện câu Toàn Thư của chính tinh thường đã gắn vào hộp nên thẻ "Sách xưa" chỉ hiện ở chương 1. Muốn thẻ này hiện đều:
+Câu Toàn Thư của chính tinh thường đã gắn vào hộp trước, nên thẻ "Sách xưa" chỉ hiện ở khoảng 2 chương mỗi bài. Muốn thẻ này hiện đều:
 
 - Nạp thêm câu Toàn Thư (quyển 1–3, phần luận chính tinh ở từng cung) vào `tuvi_sach_ghi.json` theo đúng khuôn SX-C của tệp
   (`khi`, `han`, `am`, `y`, `nhom`, `chu_de`, `nguon`; nhóm B / C có `ham_y`, `viec`). Kho nguồn: `tu_vi_dau_so_toan_thu` đã có.

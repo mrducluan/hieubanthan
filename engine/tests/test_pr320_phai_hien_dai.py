@@ -99,7 +99,7 @@ def test_trung_chau_thanh_the_to_hop_o_chuong_con_nguoi():
         tq = next(c for c in bc["chuong"] if c["ma"] == "tong_quan")
         assert not [x for x in tq["can_cu"] if "Trung Châu" in x]
         the = [t for t in (tq.get("cach_doc") or {}).get("the", []) if t["phai"] == "to_hop"]
-        assert len(the) <= 1 and all("tinh hệ" not in t["loi"] or True for t in the)
+        assert len(the) <= 1
         assert all(t["nguon"].startswith("Theo Tử vi Trung Châu phái") and not HAN.search(t["loi"]) for t in the)
         co += len(the)
     assert co >= 1

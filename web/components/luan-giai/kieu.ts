@@ -82,7 +82,11 @@ export interface TheCachDoc {
   ma_mau: string; hanh?: string[]; cung?: string;
   /** Tử vi Sách xưa: câu Toàn Thư (khuôn SX-C). Bát tự: câu nguyên văn kèm sách. */
   sach?: SachHop; trich?: { han: string; sach: string; y?: string };
+  /** Căn cứ của thẻ (thuật ngữ, số đo) — hiện trong "Vì sao nói vậy" nhỏ của thẻ. */
+  can_cu?: string[];
   ty_le_dung?: number; so_phieu?: number; xem_lai?: boolean;
+  /** Người xem đã bấm "chưa đúng" thẻ này — engine xếp cuối; chọn "Đọc trước" cũng không đưa lên. */
+  chua_dung?: boolean;
 }
 export interface CachDoc {
   the: TheCachDoc[]; gap_nhau?: string | null;

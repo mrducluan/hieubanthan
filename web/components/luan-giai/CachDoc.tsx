@@ -23,10 +23,11 @@ function docDau(moDun: string): string | null {
   try { return localStorage.getItem(KHOA_DAU(moDun)); } catch { return null; }
 }
 
-/** Thứ tự hiển thị: phái được chọn lên đầu, thẻ "đang xem lại" xuống cuối (engine đã xếp), còn lại giữ thứ tự engine. */
+/** Thứ tự hiển thị: phái được chọn lên đầu; thẻ "đang xem lại" và thẻ người xem đã bấm "chưa đúng" giữ ở cuối (engine
+ *  đã xếp); còn lại giữ thứ tự engine. */
 export function xepThe(the: TheCachDoc[], dau: string | null): TheCachDoc[] {
   if (!dau) return the;
-  const len = the.filter((t) => t.phai === dau && !t.xem_lai);
+  const len = the.filter((t) => t.phai === dau && !t.xem_lai && !t.chua_dung);
   return [...len, ...the.filter((t) => !len.includes(t))];
 }
 
@@ -110,6 +111,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                   {t.trich.y && <p className="mt-0.5">{t.trich.y}</p>}
                 </div>
               )}
+              {t.can_cu && t.can_cu.length > 0 && <ViSao canCu={t.can_cu} thuatNgu={thuatNgu} nho />}
               {!tat && (
                 <div className="pt-2">
                   <KiemChung loai="doi_song" mau={t.ma_mau} phai={t.phai_phieu} tyLe={tyLe[t.ma_mau]}

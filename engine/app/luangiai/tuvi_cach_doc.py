@@ -21,7 +21,10 @@ Luật:
 """
 from __future__ import annotations
 
-from app import ngon_ngu
+import functools
+import re
+
+from app import config, ngon_ngu
 from app.calc import tuvi_phi_hoa as phi_calc
 from app.kb import tuvi_phai_kb
 from app.luangiai import doi_song_khuon as kh
@@ -29,18 +32,18 @@ from app.luangiai.doi_song_chung import slug
 from app.luangiai import sach_ghi_mon as sm
 from app.luangiai import sach_hop
 
-# Chương → cung đọc (thứ tự = ưu tiên). Chương không có cung riêng (giai đoạn, đường bay, năm, vận hạn, lời khuyên) không
+# Chương có cung riêng (thứ tự cung = ưu tiên, lấy từ CHUONG). Chương không có cung riêng (giai đoạn, đường bay, năm, vận hạn, lời khuyên) không
 # có khối này.
-CUNG_CHUONG: dict[str, tuple[str, ...]] = {
-    "tong_quan": ("Mệnh", "Phúc Đức"),
-    "su_nghiep": ("Quan Lộc",),
-    "tien_bac": ("Tài Bạch", "Điền Trạch"),
-    "tinh_cam": ("Phu Thê",),
-    "gia_dinh": ("Phụ Mẫu", "Tử Nữ", "Huynh Đệ"),
-    "suc_khoe": ("Tật Ách",),
-    "quan_he": ("Thiên Di", "Nô Bộc"),
-    "nha_cua": ("Điền Trạch",),
-}
+_CO_CUNG = ("tong_quan", "su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "suc_khoe", "quan_he", "nha_cua")
+
+
+@functools.cache
+def cung_chuong() -> dict[str, tuple[str, ...]]:
+    """Chương → cung, lấy thẳng từ `tuvi_doi_song.CHUONG` (một nguồn, cùng thứ tự)."""
+    from app.luangiai.tuvi_doi_song import CHUONG  # noqa: PLC0415 — tuvi_doi_song gọi mô-đun này lúc chạy
+    return {ma: tuple(cung) for ma, _, _, cung in CHUONG if ma in _CO_CUNG}
+
+
 # Chương → lĩnh vực KB (`linh_vuc` của tượng Lương / tinh hệ Trung Châu) được nhận: thẻ nói chuyện khác chương thì bỏ
 # (vd tượng Mệnh → Phụ Mẫu nói về cha mẹ, không đặt ở "Con người bạn").
 LINH_VUC_CHUONG: dict[str, frozenset[str]] = {
@@ -87,7 +90,7 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
     """Một câu Toàn Thư của chính tinh ở cung của chương, chưa gắn vào hộp nào (bộ chọn chung `chon_tuvi_sao`)."""
     kb = sm._kb("tuvi_sach_ghi.json")["muc"]
     theo_cung = {c["ten"]: c for c in ls["cung"]}
-    for cung in CUNG_CHUONG[chuong]:
+    for cung in cung_chuong()[chuong]:
         c = theo_cung.get(cung)
         if not c:
             continue
@@ -100,7 +103,9 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
                     continue
                 da_dung.add(m["han"])
                 muc = sach_hop.muc_hop(m, ve)
-                huong = {"A": "thuan", "B": "can_chu_y", "C": "can_chu_y"}.get(m["nhom"])
+                # A = sách khen / mô tả → thuận; B = sách chê tiền, việc, tính nết → chú ý. C chỉ cho biết CHỦ ĐỀ (thọ,
+                # bệnh, người thân…) — câu có thể tốt ("không khắc cha mẹ") → không gán hướng.
+                huong = {"A": "thuan", "B": "can_chu_y"}.get(m["nhom"])
                 i = (kb.get(s["ten"]) or {}).get(cung, []).index(m)
                 return {"phai": "sach_xua", "cung": cung, "tieu_de": ve, "loi": muc["loi"], "huong": huong,
                         "nguon": muc["sach"], "trang": None, "sach": muc,
@@ -111,7 +116,7 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
 def the_to_hop(chuong: str, ls: dict) -> dict | None:
     """Tinh hệ Trung Châu của cung chương: cung Mệnh (60 tinh hệ) cho chương "Con người bạn"; cung khác qua kho theo cung."""
     theo_cung = {c["ten"]: c for c in ls["cung"]}
-    for cung in CUNG_CHUONG[chuong]:
+    for cung in cung_chuong()[chuong]:
         c = theo_cung.get(cung)
         if not c or not c.get("chinh_tinh"):
             continue
@@ -130,7 +135,7 @@ def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]]) -> li
     ra: list[dict] = []
     theo_cung = {c["ten"]: c for c in ls["cung"]}
     for hoa in ("Lộc", "Kỵ"):
-        for cung in CUNG_CHUONG[chuong]:
+        for cung in cung_chuong()[chuong]:
             c = theo_cung.get(cung)
             if not c or not c.get("can"):
                 continue
@@ -152,21 +157,24 @@ def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]]) -> li
 
 # ───────────────────────── ghép ─────────────────────────
 
-def gap_nhau(the: list[dict]) -> str | None:
-    """Câu ghép NHÃN hướng (không suy ý mới). < 2 thẻ có hướng thuận / chú ý → None."""
+_GIU_MUC = " Mức của chương vẫn theo phép chấm chung."
+
+
+def gap_nhau(the: list[dict], muc: str | None = None) -> str | None:
+    """Câu ghép NHÃN hướng (không suy ý mới). < 2 thẻ có hướng thuận / chú ý → None. Hướng chung khác mức của chương
+    → nói rõ mức chương giữ nguyên (BD-1b: không để câu ghép đứng một mình nói ngược mức)."""
     co = [(t["phai"], t["huong"]) for t in the if t.get("huong") in ("thuan", "can_chu_y")]
     phai_co = list(dict.fromkeys(p for p, _ in co))
     if len(phai_co) < 2:
         return None
     huong_phai = {p: {h for q, h in co if q == p} for p in phai_co}
     if all(v == {"thuan"} for v in huong_phai.values()):
-        return "Các cách đọc ở đây cùng thấy thuận."
+        return "Các cách đọc ở đây cùng thấy thuận." + (_GIU_MUC if muc in ("can_chu_dong", "can_bang") else "")
     if all(v == {"can_chu_y"} for v in huong_phai.values()):
-        return "Các cách đọc ở đây cùng dặn chú ý."
+        return "Các cách đọc ở đây cùng dặn chú ý." + (_GIU_MUC if muc in ("thuan", "can_bang") else "")
     phan = [f"{NHAN[p]} {' và '.join(_LOI_HUONG[h] for h in ('thuan', 'can_chu_y') if h in huong_phai[p])}"
             for p in phai_co]
-    return ("Các cách đọc nghiêng khác nhau: " + "; ".join(phan)
-            + ". Mức của chương vẫn theo phép chấm chung; hai mặt này cùng đáng để ý.")
+    return "Các cách đọc nghiêng khác nhau: " + "; ".join(phan) + "." + _GIU_MUC + " Hai mặt này cùng đáng để ý."
 
 
 def _hoc(the: list[dict], trong_so: dict | None, ca_nhan: dict | None) -> list[dict]:
@@ -178,7 +186,9 @@ def _hoc(the: list[dict], trong_so: dict | None, ca_nhan: dict | None) -> list[d
             t["ty_le_dung"], t["so_phieu"] = dg[0], dg[1]
             if dg[2]:
                 t["xem_lai"] = True
-        (cuoi if ca_nhan.get(t["ma_mau"]) == "chua_dung" or t.get("xem_lai") else giu).append(t)
+        if ca_nhan.get(t["ma_mau"]) == "chua_dung":
+            t["chua_dung"] = True              # web không đưa thẻ người xem đã bấm "chưa đúng" lên đầu khi chọn "Đọc trước"
+        (cuoi if t.get("chua_dung") or t.get("xem_lai") else giu).append(t)
     return giu + cuoi
 
 
@@ -195,6 +205,10 @@ def duong_da_co(ds: list[dict]) -> set[tuple[str, str, str]]:
     return ra
 
 
+# Người chưa đủ 16 tuổi (bài viết cho cha mẹ đọc hộ — TUOI-16): bỏ chương tình cảm và thẻ nói chuyện của người lớn.
+_NGUOI_LON = re.compile(r"cờ bạc|đầu cơ|bạn đời|vợ chồng|người khác giới|hôn nhân|kết hôn|ngoại tình|cưới")
+
+
 def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None, ca_nhan: dict | None = None) -> int:
     """Gắn `cach_doc` vào các chương có cung riêng. Chạy SAU `sach_hop.gan_tuvi` (để không lặp câu Toàn Thư).
     → số chương có khối."""
@@ -203,11 +217,14 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
     da_dung = {s["han"] for c in ds for h in c.get("hop") or [] for s in (h.get("sach") or []) if s.get("han")}
     da_co = duong_da_co(ds)
     n = 0
+    tre = tuoi is None or tuoi < config.TUOI_NGUOI_LON
     for c in ds:
-        if c.get("ma") not in CUNG_CHUONG:
+        if c.get("ma") not in cung_chuong() or (tre and c["ma"] == "tinh_cam"):
             continue
         the = [t for t in (the_sach_xua(c["ma"], ls, tuoi, da_dung), the_to_hop(c["ma"], ls)) if t]
         the += the_duong_bay(c["ma"], ls, da_co)
+        if tre:
+            the = [t for t in the if not _NGUOI_LON.search(t["loi"])]
         if not the:
             continue
         muc = c.get("muc")
@@ -215,6 +232,6 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
             t["nhan"] = NHAN[t["phai"]]
             t["phai_phieu"] = PHAI_PHIEU[t["phai"]]
             t["so_voi_muc"] = so_voi_muc(t.get("huong"), muc)
-        c["cach_doc"] = {"the": _hoc(the, trong_so, ca_nhan), "gap_nhau": gap_nhau(the)}
+        c["cach_doc"] = {"the": _hoc(the, trong_so, ca_nhan), "gap_nhau": gap_nhau(the, muc)}
         n += 1
     return n

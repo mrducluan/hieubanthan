@@ -38,17 +38,26 @@ def _ds(ds: list[str]) -> str:
     return ", ".join(ds)
 
 
+_SUC_LOI = {"manh": "khá mạnh", "yeu": "khá yếu", "can_bang": "vừa phải"}
+
+
 def the_can_suc(ls: dict, pt: dict) -> dict:
+    """CHỈ phần phù ức của Trích Thiên Tủy (cân mạnh yếu) — "cách 1" của báo cáo còn gộp điều hậu, phần ấy đã có thẻ
+    "Theo mùa sinh" riêng nên không đếm hai lần. Lời không thuật ngữ; số đo + tên phép ở `can_cu`."""
     th = ls["than"]
-    h1 = pt["cach_1"]["hanh"]
-    loi = (f"Sức tự thân của bạn {th['ket_luan']} (tỉ lệ trợ lực {th['ti_le']:.2f}). ".replace("0.", "0,")
-           + (f"Theo cách này, nên dựa thêm vào {_ds(h1)}." if h1 else "Theo cách này, sức đã khá cân, chưa cần bù hành nào rõ."))
-    ra = {"phai": "can_suc", "tieu_de": "Cân sức mạnh yếu của ngày sinh", "loi": loi, "hanh": list(h1),
-          "nguon": "Trích Thiên Tủy — phép phù ức (thang điểm của hệ thống)", "trang": None,
-          "ma_mau": _ma("can_suc", "+".join(h1) or "can")}
+    pu = ls["dung_than"]["phu_uc"]
+    h = list(pu["hanh"])
+    suc = _SUC.get(th["ket_luan"], "can_bang")
+    loi = (f"Ngày sinh của bạn có sức {_SUC_LOI[suc]}. "
+           + (f"Cân theo sức ấy, nên dựa thêm vào {_ds(h)}." if h else "Cân theo sức ấy, chưa cần bù hành nào rõ."))
+    ra = {"phai": "can_suc", "tieu_de": "Cân sức mạnh yếu của ngày sinh", "loi": loi, "hanh": h,
+          "nguon": "Trích Thiên Tủy — phép phù ức", "trang": None,
+          "can_cu": [f"Thân {th['ket_luan']}: tỉ lệ trợ lực {th['ti_le']:.2f}".replace(".", ","),
+                     f"Phù ức: {pu.get('giai_thich') or ''}".rstrip(": ")],
+          "ma_mau": _ma("can_suc", "+".join(h) or "can")}
     # Câu nguyên văn Trích Thiên Tủy theo sức thân (KB `battu_kb.co_van_phu_uc.<manh|yeu|can_bang>`, chờ nạp —
     # docs/YEU-CAU-NAP-SACH-CACH-DOC.md việc C2). Chưa có → thẻ không có dòng trích.
-    cv = (battu_kb._d().get("co_van_phu_uc") or {}).get(_SUC.get(th["ket_luan"], ""))
+    cv = (battu_kb._d().get("co_van_phu_uc") or {}).get(suc)
     if cv and cv.get("han"):
         ra["trich"] = {"han": cv["han"], "sach": "Trích Thiên Tủy", "y": cv.get("y")}
     return ra
@@ -59,12 +68,13 @@ def the_thang_sinh(ls: dict, pt: dict) -> dict | None:
     kbc = battu_kb.cach_cuc_tbct(cc["ma"]) or {}
     h2 = pt["cach_2"]["hanh"]
     phan = [x for x in (kbc.get("y"),
-                        f"Sách dặn nên có: {kbc['hy'].rstrip('.')}." if kbc.get("hy") else None,
-                        f"Nên tránh: {kbc['ky'].rstrip('.')}." if kbc.get("ky") else None,
                         f"Với lá số của bạn, cách này gợi ý dựa vào {_ds(h2)}." if h2 else None) if x]
     if not phan:
         return None
+    can_cu = [x for x in (f"Sách dặn nên có: {kbc['hy'].rstrip('.')}" if kbc.get("hy") else None,
+                          f"Nên tránh: {kbc['ky'].rstrip('.')}" if kbc.get("ky") else None) if x]
     ra = {"phai": "thang_sinh", "tieu_de": f"Lá số thuộc {cc['ten']}", "loi": " ".join(phan), "hanh": list(h2),
+          "can_cu": can_cu,
           "nguon": "Tử Bình Chân Thuyên — ban biên tập tóm ý", "trang": None, "ma_mau": _ma("thang_sinh", cc["ma"])}
     # Ưu tiên câu Tử Bình Chân Thuyên của đúng cách (KB `cach_cuc_tbct.<ma>.trich`, chờ nạp — việc C1); chưa có thì câu
     # Uyên Hải Tử Bình về thập thần của cách (đã khớp kho nguồn).
@@ -84,13 +94,14 @@ def the_theo_mua(ls: dict) -> dict | None:
         return None
     d = battu_mo_rong.dieu_hau_ctbg(ls, b["can"])
     # Lời chỉ dựng từ THỨ TỰ can của chính ô sách (không mượn câu mùa chung của nhật chủ — có ô sách chọn khác câu ấy).
-    can = [f"{x['can']} ({x['hanh']}, {x['thap_than']}; lá số của bạn "
-           + ("đã lộ ra" if x["thau"] else "có ẩn trong địa chi" if x["tang"] else "chưa có") + ")" for x in d["chi_tiet"]]
     hanh = list(dict.fromkeys(x["hanh"] for x in d["chi_tiet"]))
-    loi = ("Sách điều hậu chọn cho đúng ngày và tháng sinh của bạn, theo thứ tự: " + "; rồi ".join(can) + ". "
-           + "Can đứng trước là can sách coi trọng nhất.")
+    co = [x["hanh"] for x in d["chi_tiet"] if x["thau"] or x["tang"]]
+    loi = ("Với người sinh đúng ngày và tháng như bạn, sách chọn trước hết " + ", rồi ".join(hanh) + ". "
+           + (f"Lá số của bạn đã có sẵn {_ds(list(dict.fromkeys(co)))}." if co else "Lá số của bạn chưa có hành nào trong số ấy."))
+    can_cu = [f"{x['can']} ({x['hanh']}, {x['thap_than']}): "
+              + ("lộ ra thiên can" if x["thau"] else "tàng trong địa chi" if x["tang"] else "không có") for x in d["chi_tiet"]]
     return {"phai": "theo_mua", "tieu_de": f"Sinh tháng {chi}, {_MUA[d['mua']]}", "loi": loi, "hanh": hanh,
-            "nguon": "Cùng Thông Bảo Giám", "trang": None,
+            "nguon": "Cùng Thông Bảo Giám", "trang": None, "can_cu": can_cu,
             # `y` = nghĩa Việt của chính ô sách (KB `battu_dieu_hau.y.<can>.<chi>`, chờ nạp — việc C3).
             "trich": ({"han": b["trich"], "sach": "Cùng Thông Bảo Giám", **({"y": b["y"]} if b.get("y") else {})}
                       if b.get("trich") else None),
@@ -104,7 +115,7 @@ def gap_nhau(the: list[dict]) -> str | None:
         return None
     chung = [h for h in co[0]["hanh"] if all(h in t["hanh"] for t in co[1:])]
     if chung:
-        return f"Các cách đọc cùng nhắc tới {_ds(chung)}: đây là phần nên ưu tiên trước."
+        return f"Các cách đọc cùng nhắc tới {_ds(chung)}."
     hai = []
     for i, a in enumerate(co):
         for b in co[i + 1:]:
@@ -112,7 +123,7 @@ def gap_nhau(the: list[dict]) -> str | None:
             if g:
                 hai.append(f"{NHAN[a['phai']].lower()} và {NHAN[b['phai']].lower()} cùng nhắc {_ds(g)}")
     if hai:
-        return "Các cách đọc không trùng hết: " + "; ".join(hai) + ". Phần hai cách cùng nhắc nên thử trước."
+        return "Các cách đọc không trùng hết: " + "; ".join(hai) + ". Hệ thống không chọn thay."
     return ("Mỗi cách đọc gợi ý một hướng khác: " + "; ".join(f"{NHAN[t['phai']].lower()} — {_ds(t['hanh'])}" for t in co)
             + ". Hệ thống không chọn thay; thử từng hướng trong vài tuần và giữ hướng bạn thấy hợp.")
 

@@ -70,7 +70,7 @@ def test_tuvi_the_hop_le_tren_60_la():
         duong, ma = [], []
         for c, t in _the_tv(bc):
             co_phai.add(t["phai"])
-            assert c["ma"] in tcd.CUNG_CHUONG
+            assert c["ma"] in tcd.cung_chuong()
             assert MA_RE.match(t["ma_mau"]) and len(t["ma_mau"]) <= 60 and t["ma_mau"].startswith(f"ds.{c['ma']}.cd.")
             assert PHAI_RE.match(t["phai_phieu"]) and t["nguon"] and t["loi"] and t["tieu_de"]
             assert t["so_voi_muc"] == tcd.so_voi_muc(t.get("huong"), c.get("muc"))
@@ -94,7 +94,7 @@ def test_tuvi_the_dung_linh_vuc_chuong():
             if t["phai"] == "duong_bay":
                 cung, hoa, den = t["ma_mau"].split(".cd.pt.")[1].split(".")
                 lp = next(x for x in tuvi_phai_kb._luong()["tuong"].values() if x["tu_cung"] == {
-                    tcd.slug(k): k for k in tcd.CUNG_CHUONG[c["ma"]]}[cung] and tcd.slug(x["hoa"]) == hoa
+                    tcd.slug(k): k for k in tcd.cung_chuong()[c["ma"]]}[cung] and tcd.slug(x["hoa"]) == hoa
                     and tcd.slug(x["den_cung"]) == den)
                 assert set(lp["linh_vuc"]) & tcd.LINH_VUC_CHUONG[c["ma"]]
 
@@ -147,8 +147,9 @@ def test_battu_the_theo_mua_dung_thu_tu_can_cua_sach():
     ls = bt._la_so({"lich": dt.datetime(1990, 3, 15, 9, 30), "gioi_tinh": "nu"})
     t = bcd.the_theo_mua(ls)
     can = battu_kb.dieu_hau("Kỷ", "Mão")["can"]
-    vt = [t["loi"].index(f"{c} (") for c in can]
-    assert vt == sorted(vt) and t["trich"]["han"] == battu_kb.dieu_hau("Kỷ", "Mão")["trich"]
+    assert [x.split(" (")[0] for x in t["can_cu"]] == can               # căn cứ giữ đúng thứ tự can của ô sách
+    assert t["hanh"] == ["Mộc", "Thủy", "Hỏa"] and "Mộc, rồi Thủy, rồi Hỏa" in t["loi"]
+    assert t["trich"]["han"] == battu_kb.dieu_hau("Kỷ", "Mão")["trich"]
 
 
 def test_ban_anh_khong_co_khoi():
@@ -156,3 +157,37 @@ def test_ban_anh_khong_co_khoi():
     with ngon_ngu.dung("en"):
         assert not any(c.get("cach_doc") for c in tv.lap(sinh, NGAY_XEM)["chuong"])
         assert not any(c.get("cach_doc") for c in bt.lap(_mau_bt(1)[0], NGAY_XEM)["chuong"])
+
+
+def test_tu_vung_linh_vuc_cua_khuon_kb_khop_ma():
+    """Khuôn trong tệp KB nói từ vựng nào thì mã phải nhận đúng từ ấy (agent nạp theo khuôn không bị bỏ thẻ âm thầm)."""
+    import json as _j
+    from pathlib import Path
+    kho = _j.loads((Path(__file__).resolve().parents[1] / "app/kb/data/tuvi_trung_chau_cung.json").read_text("utf-8"))
+    tu = set(re.findall(r"[a-z_]+", kho["_khuon_muc"]["linh_vuc"].split("[")[1].split("]")[0]))
+    assert tu == set().union(*tcd.LINH_VUC_CHUONG.values())
+    for m in kho["tinh_he_cung"]:
+        assert set(m["linh_vuc"]) <= tu and re.match(r"tr\. \d", m["trang"]) and m["huong"] in ("thuan", "trung_tinh", "can_chu_y")
+
+
+def test_duoi_16_khong_co_the_chuyen_nguoi_lon():
+    for sinh in [{"ngay": dt.date(2016, 3, 5), "ti": 4, "gioi_tinh": "nu"}] + [
+            {"ngay": dt.date(2014, 1, 1) + dt.timedelta(days=37 * i), "ti": i % 12, "gioi_tinh": "nam"} for i in range(8)]:
+        bc = tv.lap(sinh, NGAY_XEM)
+        for c, t in _the_tv(bc):
+            assert c["ma"] != "tinh_cam"
+            assert not tcd._NGUOI_LON.search(t["loi"]), t["loi"]
+
+
+def test_gap_nhau_noi_ro_khi_huong_chung_khac_muc():
+    a = {"phai": "sach_xua", "huong": "thuan"}
+    b = {"phai": "duong_bay", "huong": "thuan"}
+    assert tcd.gap_nhau([a, b], "can_chu_dong").endswith("Mức của chương vẫn theo phép chấm chung.")
+    assert tcd.gap_nhau([a, b], "thuan") == "Các cách đọc ở đây cùng thấy thuận."
+
+
+def test_cau_nhom_c_khong_gan_huong():
+    for sinh in _mau_tv(40, hat=9):
+        for _, t in _the_tv(tv.lap(sinh, NGAY_XEM)):
+            if t["phai"] == "sach_xua" and t["sach"]["nhom"] == "C":
+                assert t.get("huong") is None and t["so_voi_muc"] is None
