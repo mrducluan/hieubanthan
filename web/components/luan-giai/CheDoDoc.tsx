@@ -92,7 +92,7 @@ export function KhungUngDungCoDien({ u, moKhoa }: { u?: UngDungCoDien; moKhoa?: 
       ) : (
         <>
           {u.diem_hoc_thuat && u.diem_hoc_thuat.length > 0 && (
-            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="lg-diem-hoc-thuat">
+            <div className={cn("mt-4 grid grid-cols-1 gap-3", u.diem_hoc_thuat.length > 1 && "md:grid-cols-2")} data-testid="lg-diem-hoc-thuat">
               {u.diem_hoc_thuat.map((d) => (
                 <div key={d.nhan} className="rounded-xl border border-line/70 bg-bg/60 p-3.5 text-sm">
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold">{d.nhan}</p>

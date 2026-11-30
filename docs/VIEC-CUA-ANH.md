@@ -3,14 +3,22 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-11-25 (việc mới nhất ở ngay dưới — soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-11-30 (việc mới nhất ở ngay dưới — PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
-## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 26/11/2026)
+## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 30/11/2026)
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
+
+### 0s. Đợt 2 kho sách (PR #405 thay #391 #396 #397 #399 #400) — sau khi merge (30/11/2026)
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** (web mới đọc trường `can_cu_sach` của chương; engine cũ thì khối "Theo sách" tự ẩn).
+- [ ] **Đóng 5 PR cũ** #391, #396, #397, #399, #400 (PR #405 đã gồm phần dùng được và sửa lỗi).
+- [ ] **Xác nhận giấy phép đăng CÔNG KHAI** nguyên văn các sách hiện đại (Trích Thiên Tủy Bổ Chú bản Từ Lạc Ngô, Tử Vi Tân Biên, Thẩm Thị bản chú Bạch Hạc Minh, Trạch Vận Tân Án, sách Lục Hào của Thiệu Vĩ Hoa / Vương Hổ Ứng). Repo đang public: giấy phép chỉ cho dùng nội bộ thì em để nguyên văn ở kho riêng, repo chỉ giữ mã băm từng đoạn.
+- [ ] **Gửi văn bản nguồn** của các sách trên (thư mục Drive các kho `bazi-kb`, `ziwei-tanbien-kb`, `iching-kb`, `fengshui-xuankong-kb`). Có văn bản thì em viết test kiểm từng số trang đang ghi trong lời (hiện là số người nạp ghi, chưa kiểm được — đã ghi rõ ở sổ độ tin).
+- [ ] **Soát chữ khẩu quyết 1933** (`engine/fixtures/nguon/tham_thi_huyen_khong_1933.json`, đọc bằng máy): soát xong câu «廉貞歸五位» thì em đóng được mục "sao 5 thế quái chưa đối chiếu nguyên văn" (RS-1).
+- [ ] Mở `/bat-tu` một lá thử: dưới "Vì sao nói vậy" có chip "Theo Trích Thiên Tủy" → bấm mở thấy thẻ sách (tên luật, sự kiện, lời, số trang). `/kinh-dich` gieo một quẻ: khung "Lục Hào thực chiến" không còn dòng lặp bên dưới.
 
 ### 0r. CHANG-5b — Chiêm tinh (PR #383 đã gộp lại) — sau khi merge (30/11/2026)
 - [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** (web đọc trường mới: `moc_chu_ky_doi.tu_ngay`, `ban_do_composite.quy_uoc`…; engine cũ thì web vẫn hiện bản cũ).

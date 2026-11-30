@@ -370,7 +370,7 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
             <span className="mt-0.5 block italic">{c.cau_tu_soi}</span>
           </p>
         )}
-        <ViSao canCu={c.can_cu} thuatNgu={c.thuat_ngu} />
+        <ViSao canCu={c.can_cu} thuatNgu={c.thuat_ngu} canCuSach={c.can_cu_sach} />
         <div className="mt-3 print:hidden"><KhungGiaiNghia ds={c.thuat_ngu} /></div>
         <div ref={cuoiRef} aria-hidden className="h-px" />
         {tiep && (

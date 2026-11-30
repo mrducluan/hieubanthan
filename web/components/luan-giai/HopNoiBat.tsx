@@ -11,7 +11,7 @@ import type { BangTyLe } from "@/lib/ty-le-kiem-chung";
 import { cn } from "@/lib/utils";
 import { useChuBaoCao } from "./chu-bao-cao";
 import { useCheDoDoc } from "./CheDoDoc";
-import { TEN_CHI_PHI, type HangLop, type Hop, type LoaiHop, type SachHop } from "./kieu";
+import { TEN_CHI_PHI, type CanCuSach, type HangLop, type Hop, type LoaiHop, type SachHop } from "./kieu";
 
 /** Nhãn bản Việt (giữ để nơi khác dùng); hiển thị đọc theo ngôn ngữ qua `useChuBaoCao` (khoá loai.<loại>). */
 export const LOAI_HOP: Record<LoaiHop, { nhan: string; Icon: LucideIcon }> = {
@@ -34,7 +34,9 @@ export function ngayDuong(iso: string): string {
   return m ? `${Number(m[3])}/${Number(m[2])}/${m[1]}` : iso;
 }
 
-export function ViSao({ canCu, thuatNgu, nho = false, sach }: { canCu?: string[]; thuatNgu?: ThuatNgu[]; nho?: boolean; sach?: SachHop[] }) {
+export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach }: {
+  canCu?: string[]; thuatNgu?: ThuatNgu[]; nho?: boolean; sach?: SachHop[]; canCuSach?: CanCuSach[];
+}) {
   const [cheDo] = useCheDoDoc();
   const [mo, setMo] = useState(false);
   useEffect(() => {
@@ -42,17 +44,39 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach }: { canCu?: string[]
   }, [cheDo]);
   const id = useId();
   const c = useChuChung();
-  if (!canCu?.length && !sach?.length) return null;
+  if (!canCu?.length && !sach?.length && !canCuSach?.length) return null;
+  const ngan = [...new Set((canCuSach ?? []).map((x) => x.nguon_ngan))];
   return (
     <div className="mt-2" data-testid="vi-sao">
-      <button type="button" aria-expanded={mo} aria-controls={id} onClick={() => setMo((v) => !v)}
-        className={cn("inline-flex items-center gap-1 rounded-full text-fg-muted underline-offset-4 hover:text-fg hover:underline print:hidden",
-          nho ? "text-xs" : "text-sm")}>
-        {c("doc.vi_sao")} <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />
-      </button>
-      <div id={id} hidden={!mo} className="mt-1.5 space-y-1 border-l-2 border-line pl-3 text-xs leading-relaxed text-fg-faint print:block"
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <button type="button" aria-expanded={mo} aria-controls={id} onClick={() => setMo((v) => !v)}
+          className={cn("inline-flex items-center gap-1 rounded-full text-fg-muted underline-offset-4 hover:text-fg hover:underline",
+            nho ? "text-xs" : "text-sm")}>
+          {c("doc.vi_sao")} <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />
+        </button>
+        {!mo && ngan.length > 0 && (
+          <button type="button" onClick={() => setMo(true)}
+            className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] font-medium text-gold transition-colors hover:bg-gold/15"
+            data-testid="vi-sao-chip-sach">
+            {c("doc.theo_sach", { ten: ngan.join(" · ") })}
+          </button>
+        )}
+      </div>
+      <div id={id} hidden={!mo} className="mt-1.5 space-y-2 border-l-2 border-line pl-3 text-xs leading-relaxed text-fg-faint print:block"
         data-testid="can-cu">
         {canCu?.length ? doanCoThuatNgu(canCu.join("\n\n"), thuatNgu) : null}
+        {canCuSach?.map((x) => (
+          <div key={`${x.nguon}|${x.ten}`} className="rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-fg-muted" data-testid="can-cu-sach">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="text-[11px] font-semibold text-gold">{x.nguon}</span>
+              {x.trang && <span className="rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">{x.trang}</span>}
+            </div>
+            <p className="mt-1 font-semibold text-fg">{x.ten}</p>
+            <p className="mt-0.5 text-fg">{x.su_kien}.</p>
+            {x.loi && <div className="mt-1 leading-relaxed">{doanCoThuatNgu(x.loi, thuatNgu)}</div>}
+            <p className="mt-1 text-[10px] text-fg-faint">{c("doc.tom_y_bbt")}</p>
+          </div>
+        ))}
         {sach?.map((x) => <CauSach key={x.han ?? x.loi} x={x} />)}
       </div>
     </div>

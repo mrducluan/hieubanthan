@@ -18,6 +18,11 @@ export interface HangLop {
   muc?: Muc | null;
 }
 
+/** Đợt 2 (#405): một căn cứ theo sách của chương — engine dựng sẵn, web chỉ vẽ (không tách chuỗi). */
+export interface CanCuSach {
+  nguon: string; nguon_ngan: string; trang: string | null; ten: string; su_kien: string; loi: string;
+}
+
 export interface SachHop {
   ve: string; sach: string; loi: string; nhom: "A" | "B" | "C"; chu_de: string;
   han?: string; am?: string; tom_y?: boolean; viec?: string; khac?: string; cau_ket?: string;
@@ -107,7 +112,7 @@ export interface ThanDo { ti_le: number; vuong_tu: number; nhuoc_duoi: number; m
 export interface ChuongDoiSongMo {
   ma: string; tieu_de: string; khoa?: false;
   cau_hoi?: string; muc?: Muc; nhan_muc?: string; tom_tat?: string;
-  hop?: Hop[]; doan: string[]; can_cu?: string[]; cau_tu_soi?: string;
+  hop?: Hop[]; doan: string[]; can_cu?: string[]; can_cu_sach?: CanCuSach[]; cau_tu_soi?: string;
   /** TR-4: lời kể (đoạn) đứng trước các hộp. */ doan_truoc?: boolean;
   /** EN-2 mục 5: lời theo tuổi + hoàn cảnh (dòng "Với bạn lúc này", ngoài danh sách hộp — không tranh trần 6 hộp). */
   loi_hoan_canh?: Hop;

@@ -63,7 +63,7 @@ def test_kinhdich_luc_hao_thuc_chien_du_muc_va_giong_van():
     from app.kb import kinhdich_kb
     p = _DATA / "kinhdich_luc_hao_thuc_chien.json"
     kb = kinhdich_kb.luc_hao_thuc_chien()
-    assert len(kb["nguyen_tac"]) == 8
+    assert len(kb["nguyen_tac"]) == 10
     assert set(kb["luc_than_thuc_chien"].keys()) == {"Quan Quỷ", "Thê Tài", "Phụ Mẫu", "Tử Tôn", "Huynh Đệ"}
     for nhom in ("nguyen_tac", "luc_than_thuc_chien"):
         for ma, muc in kb[nhom].items():

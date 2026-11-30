@@ -1,0 +1,93 @@
+{
+  "_trang_thai": "ban_phu_en",
+  "ten_sach": {
+    "day_du": "Di Tian Sui Bu Zhu (Xu Lewu, 1937)",
+    "ngan": "Di Tian Sui"
+  },
+  "quy_tac_bo_chu": {
+    "tong_sat_hop_an_hoa_vuong": {
+      "ten": "Follow-Killings Structure When Seal Combines Away",
+      "nghia_doi_thuong": "When the chart gathers overwhelmingly around one authoritative element and supporting Seal is combined away, aligning with the dominant trend works better than resisting it.",
+      "mat_tich_cuc": "Decisive momentum in structured environments when acting in sync with the dominant trend.",
+      "mat_tieu_cuc_can_chu_y": "Going against the main current or over-relying on weak side supports drains energy quickly."
+    },
+    "ngu_hanh_nguyen_luu_thuan_sinh": {
+      "ten": "Origin and Flow (Continuous Generating Chain)",
+      "nghia_doi_thuong": "An unbroken generating chain from the year pillar into the Day Master keeps effort and outcomes connected.",
+      "mat_tich_cuc": "Steady compounding progress when plans follow a clear sequence.",
+      "mat_tieu_cuc_can_chu_y": "Interrupting the sequence with abrupt pivots reduces the natural flow."
+    },
+    "thong_quan_tai_an_giao_tranh": {
+      "ten": "Bridging Wealth and Seal via Officer",
+      "nghia_doi_thuong": "When practical gain and cautious reflection pull apart, clear roles and structure turn tension into coordination.",
+      "mat_tich_cuc": "Balanced judgment between stability and tangible results.",
+      "mat_tieu_cuc_can_chu_y": "Without clear priorities, overthinking can stall execution."
+    },
+    "thong_quan_quan_thuong_dung_tai": {
+      "ten": "Mediating Officer and Output via Wealth",
+      "nghia_doi_thuong": "When innovation clashes with rules, focusing on concrete deliverables bridges both sides.",
+      "mat_tich_cuc": "Creative initiative translates smoothly into measurable outcomes.",
+      "mat_tieu_cuc_can_chu_y": "Unfiltered friction with formal rules can slow recognition."
+    },
+    "kim_thuy_thuong_quan_dieu_hau_thanh": {
+      "ten": "Metal-Water Hurting Officer Climate Balance",
+      "nghia_doi_thuong": "A winter Metal Day Master with active Water expression benefits from warmth and clear direction.",
+      "mat_tich_cuc": "Sharp intellect paired with warm expression brings clarity and steady progress.",
+      "mat_tieu_cuc_can_chu_y": "Excessive cool detachment may slow collaboration; lean into warm communication."
+    },
+    "chan_gia_than_am_tam": {
+      "ten": "True Seasonal Root vs Surface Strength",
+      "nghia_doi_thuong": "An element rooted in the birth season carries deeper staying power than one appearing only on the surface.",
+      "mat_tich_cuc": "Reliable core stamina when leaning on well-rooted strengths.",
+      "mat_tieu_cuc_can_chu_y": "Avoid over-committing based on short-lived surface signals."
+    },
+    "co_ban_cach_vi_hop_bat_khu": {
+      "ten": "Separated Stem Combination (Ji Ban)",
+      "nghia_doi_thuong": "When combining stems sit separated across pillars, their bond stays mild and does not cancel each other's primary role.",
+      "mat_tich_cuc": "Each pillar retains its own usefulness without losing core focus.",
+      "mat_tieu_cuc_can_chu_y": "Mild pull between priorities calls for clear boundaries."
+    },
+    "han_noan_dieu_hau_vi_cap": {
+      "ten": "Cold and Warmth Climate Balance",
+      "nghia_doi_thuong": "Extreme seasonal cold or heat places climate-balancing adjustment at the top of priorities.",
+      "mat_tich_cuc": "Restoring balance unlocks smoother pace and steadier energy.",
+      "mat_tieu_cuc_can_chu_y": "Extreme pacing without counterbalance increases fatigue; keep routines steady."
+    },
+    "tao_thap_can_bang_tho_khi": {
+      "ten": "Dryness and Dampness Earth Balance",
+      "nghia_doi_thuong": "Earth born in parched heat or damp cold performs best when moderated by moisture or warmth.",
+      "mat_tich_cuc": "Balanced Earth stays grounded and resilient under pressure.",
+      "mat_tieu_cuc_can_chu_y": "Avoid extremes of rigidity or sluggishness; pace workload evenly."
+    },
+    "tu_tru_ho_hoan_quy_khi": {
+      "ten": "Mutual Support Across Four Branches",
+      "nghia_doi_thuong": "When Output, Wealth, and Officer each hold a primary root in the branches, skills and results reinforce one another.",
+      "mat_tich_cuc": "Well-rounded execution from idea to delivery.",
+      "mat_tieu_cuc_can_chu_y": "Keep focus so broad capability does not scatter effort."
+    },
+    "can_khac_nhe_chi_xung_nang": {
+      "ten": "Direct Month-Day Branch Clash",
+      "nghia_doi_thuong": "A direct clash between the month and day branches highlights a sharper pivot between career rhythm and personal pace.",
+      "mat_tich_cuc": "Conscious pacing turns dynamic tension into timely adjustment.",
+      "mat_tieu_cuc_can_chu_y": "Direct month-day friction rewards leaving buffer room during transitions."
+    },
+    "thuan_am_thuan_duong_xet_phoi_hop": {
+      "ten": "Pure Yin or Pure Yang Pillars",
+      "nghia_doi_thuong": "All-Yin or all-Yang stems reflect a focused temperament that should be read through elemental balance rather than polarity alone.",
+      "mat_tich_cuc": "Clear, decisive consistency when aligned with overall balance.",
+      "mat_tieu_cuc_can_chu_y": "Watch for one-sided intensity; leave room for complementary viewpoints."
+    },
+    "tue_van_dai_van_giai_xung_hoa_hop": {
+      "ten": "Major Cycle Easing Natal Clash",
+      "nghia_doi_thuong": "A harmonizing decade branch softens an existing branch clash in the natal chart.",
+      "mat_tich_cuc": "A steadier ten-year backdrop makes long-term coordination easier.",
+      "mat_tieu_cuc_can_chu_y": "Maintain consistent habits to lock in the calmer rhythm."
+    },
+    "tue_van_luu_nien_chien_xung_goc": {
+      "ten": "Annual Branch Meeting the Natal Pillars",
+      "nghia_doi_thuong": "A year that meets a natal pillar usually brings a change: in work and surroundings (month pillar) or in private life and home (day pillar). Whether it is a chance to renew or a time to slow down depends on that year's level in the ten-year chapter.",
+      "mat_tich_cuc": "Active movement can be channeled into constructive updates.",
+      "mat_tieu_cuc_can_chu_y": "Pace major changes thoughtfully and keep a practical margin."
+    }
+  }
+}

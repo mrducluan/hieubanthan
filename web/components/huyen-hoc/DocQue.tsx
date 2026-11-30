@@ -21,9 +21,11 @@ import { useChuKD } from "@/components/kinh-dich/chu-kinh-dich";
 export interface GocNhin { muc: Muc; nhan: string; tom_tat?: string; can_cu: string[] }
 export interface ThucChienLucHaoMuc {
   ten?: string;
+  dau_hieu?: string;
   nghia_doi_thuong?: string;
   mat_tich_cuc?: string;
   mat_tieu_cuc_can_chu_y?: string;
+  ung_ky?: string;
   sach_ghi?: { nguon?: string; tom_y?: boolean };
 }
 export interface GocNhinLucHao extends GocNhin {
@@ -31,7 +33,7 @@ export interface GocNhinLucHao extends GocNhin {
   hao: { vi_tri: number; dia_chi: string; ngu_hanh: string; luc_than: string; the_ung: string | null; luc_thu: string; dong: boolean; tong: string;
     hoa?: { dia_chi: string; loai: string } | null; phuc?: { luc_than: string; dia_chi: string } }[];
   ung_ky: { chi: string; ly_do: string; ngay_gan_nhat: string; sau_bao_nhieu_ngay: number }[];
-  thuc_chien_luu_y?: { dung_than?: ThucChienLucHaoMuc; nguyen_tac?: ThucChienLucHaoMuc & { ma?: string } } | null;
+  thuc_chien_luu_y?: { dung_than_ten?: string; dung_than?: ThucChienLucHaoMuc; nguyen_tac?: ThucChienLucHaoMuc & { ma?: string } } | null;
 }
 export interface GocNhinMaiHoa extends GocNhin { the: string; dung: string; ho: { thuong: string; ha: string }; bien: string; luu_y?: string | null }
 export interface DocQueKq {
@@ -124,13 +126,13 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
       )}
       <div className="prose-vn space-y-2 text-[0.95rem] leading-relaxed text-fg-muted">{doanCoThuatNgu(dq.doan.join("\n\n"), thuatNgu)}</div>
 
-      {!en && gn.luc_hao?.thuc_chien_luu_y && (
+      {gn.luc_hao?.thuc_chien_luu_y && (
         <section className="rounded-2xl border border-gold/30 bg-surface/50 p-4 text-sm" data-testid="luc-hao-thuc-chien">
           <div className="flex flex-wrap items-center gap-2">
             <span className="eyebrow text-gold">{c("dq.lh_thuc_chien")}</span>
             {gn.luc_hao.dung_than && (
               <span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold">
-                {c("dq.lh_dung_than", { ten: gn.luc_hao.dung_than })}
+                {c("dq.lh_dung_than", { ten: gn.luc_hao.thuc_chien_luu_y.dung_than_ten ?? gn.luc_hao.dung_than })}
               </span>
             )}
             {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ten && (
@@ -139,23 +141,44 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               </span>
             )}
           </div>
+          {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.dau_hieu && (
+            <p className="mt-2 text-xs font-medium text-gold" data-testid="luc-hao-dau-hieu">
+              ▸ {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.dau_hieu}
+            </p>
+          )}
           {(gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.nghia_doi_thuong || gn.luc_hao.thuc_chien_luu_y.dung_than?.nghia_doi_thuong) && (
-            <p className="mt-2.5 text-sm leading-relaxed text-fg">
+            <p className="mt-2 text-sm leading-relaxed text-fg">
               {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.nghia_doi_thuong ?? gn.luc_hao.thuc_chien_luu_y.dung_than?.nghia_doi_thuong}
             </p>
           )}
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-jade/35 bg-jade/10 p-3 text-xs leading-relaxed text-fg">
-              <p className="font-semibold text-jade">{c("dq.lh_thuan_loi")}</p>
-              {gn.luc_hao.thuc_chien_luu_y.dung_than?.mat_tich_cuc && <p className="mt-1 text-fg-muted">{gn.luc_hao.thuc_chien_luu_y.dung_than.mat_tich_cuc}</p>}
-              {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.mat_tich_cuc && <p className="mt-1.5 border-t border-jade/20 pt-1.5 text-fg-muted">{gn.luc_hao.thuc_chien_luu_y.nguyen_tac.mat_tich_cuc}</p>}
-            </div>
-            <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed text-fg">
-              <p className="font-semibold text-[#f0b35c]">{c("dq.lh_nen_chu_y")}</p>
-              {gn.luc_hao.thuc_chien_luu_y.dung_than?.mat_tieu_cuc_can_chu_y && <p className="mt-1 text-fg-muted">{gn.luc_hao.thuc_chien_luu_y.dung_than.mat_tieu_cuc_can_chu_y}</p>}
-              {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.mat_tieu_cuc_can_chu_y && <p className="mt-1.5 border-t border-[rgb(245_170_80/0.2)] pt-1.5 text-fg-muted">{gn.luc_hao.thuc_chien_luu_y.nguyen_tac.mat_tieu_cuc_can_chu_y}</p>}
-            </div>
-          </div>
+          {(() => {
+            // Engine bỏ vế nói ngược mức của cách đọc (BD-1b) → chỉ vẽ ô có chữ.
+            const tc = gn.luc_hao.thuc_chien_luu_y;
+            const tot = [tc.dung_than?.mat_tich_cuc, tc.nguyen_tac?.mat_tich_cuc].filter((x): x is string => !!x);
+            const luuY = [tc.dung_than?.mat_tieu_cuc_can_chu_y, tc.nguyen_tac?.mat_tieu_cuc_can_chu_y].filter((x): x is string => !!x);
+            if (!tot.length && !luuY.length) return null;
+            return (
+              <div className={cn("mt-3 grid gap-3", tot.length && luuY.length && "sm:grid-cols-2")}>
+                {tot.length > 0 && (
+                  <div className="rounded-xl border border-jade/35 bg-jade/10 p-3 text-xs leading-relaxed text-fg">
+                    <p className="font-semibold text-jade">{c("dq.lh_thuan_loi")}</p>
+                    {tot.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-jade/20 pt-1.5" : "mt-1")}>{x}</p>)}
+                  </div>
+                )}
+                {luuY.length > 0 && (
+                  <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed text-fg">
+                    <p className="font-semibold text-[#f0b35c]">{c("dq.lh_nen_chu_y")}</p>
+                    {luuY.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-[rgb(245_170_80/0.2)] pt-1.5" : "mt-1")}>{x}</p>)}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+          {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ung_ky && (
+            <p className="mt-2.5 rounded-xl border border-moon/30 bg-moon/10 px-3 py-2 text-xs leading-relaxed text-fg" data-testid="luc-hao-ung-ky">
+              <span className="font-semibold text-moon">{c("dq.lh_ung_ky")}:</span> {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.ung_ky}
+            </p>
+          )}
           {(gn.luc_hao.thuc_chien_luu_y.dung_than?.sach_ghi?.nguon || gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.sach_ghi?.nguon) && (
             <p className="mt-3 text-[11px] text-fg-faint">
               {c("dq.lh_nguyen_van")}:{" "}

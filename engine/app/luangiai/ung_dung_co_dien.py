@@ -396,6 +396,8 @@ def tu_bao_cao_phongthuy(bc: dict, bc_luan: dict | None = None, mq: dict | None 
                 "cach_dung_hoa": dh[ma_dh] if isinstance(dh, dict) else dh,
             }
 
+    from app.luangiai import phongthuy_tham_thi_trach_van as pttv  # noqa: PLC0415
+    diem_ht = pttv.diem_hoc_thuat_huyen_khong(b_hk, huong_nha, dt_info.get("do_huong"))
     ra = {
         "ma": "phongthuy_co_dien",
         "tieu_de": k["tieu_de"]["phongthuy"],
@@ -403,5 +405,6 @@ def tu_bao_cao_phongthuy(bc: dict, bc_luan: dict | None = None, mq: dict | None 
         **({"ghi_chu_so_do": kb_pt["chua_khai_phong"]} if chua_khai else {}),
         "khu_vuc_van_9": ds_kv,
         **({"doi_chieu_hai_phai": doi_chieu} if doi_chieu else {}),
+        **({"diem_hoc_thuat": diem_ht} if diem_ht else {}),
     }
     return ra
