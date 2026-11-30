@@ -7,7 +7,7 @@
 // Đo `chart_interacted{kind: cach_doc_mo | cach_doc_dau}` chỉ kèm mã chương / mã phái (không chữ).
 // Tải khi mở (2026-11-30): bài vừa tải chỉ mang phần tóm (`cd.tai`) — bấm mở khối mới gọi hàm `TaiCachDoc` của trang báo cáo
 // (một lượt cho cả bài, máy chủ kiểm quyền chương). Bài đã lưu mang sẵn thẻ nên không gọi.
-import { createContext, useContext, useEffect, useId, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown } from "lucide-react";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
@@ -26,6 +26,12 @@ function docDau(moDun: string): string | null {
 }
 
 const TOI_DA_HIEN = 3;
+
+/** Tách câu đầu (đọc lướt) khỏi phần còn lại — chỉ cắt ở dấu kết câu (. ! ?); câu đầu quá dài thì không tách. */
+export function tachCau(loi: string): [string, string] {
+  const m = /^(.{24,200}?[.!?])\s+(\S[\s\S]*)$/.exec(loi.trim());
+  return m ? [m[1]!, m[2]!] : ["", loi.trim()];
+}
 
 /** Hàm tải thẻ của một chương (trang báo cáo cung cấp). null = không tải được / chương chưa có quyền. */
 export type TaiCachDocFn = (ma: string) => Promise<CachDocT | null>;
@@ -65,6 +71,17 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   const [daTai, setDaTai] = useState<CachDocT | null>(null);
   const [trangThai, setTrangThai] = useState<"cho" | "dang" | "loi">("cho");
   const canTai = Boolean(cd?.tai && !cd.the && taiFn);
+  // Tải sẵn khi khối còn cách màn hình ~1 màn: bấm mở là có thẻ ngay (một lượt cho cả bài, dùng chung bộ nhớ của trang).
+  const khoiRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = khoiRef.current;
+    if (!canTai || !el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((ds) => {
+      if (ds.some((d) => d.isIntersecting)) { io.disconnect(); taiFn?.(chuong).catch(() => null); }
+    }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [canTai, taiFn, chuong]);
   const taiThe = () => {
     if (!canTai || !taiFn || trangThai === "dang" || daTai) return;
     setTrangThai("dang");
@@ -94,8 +111,9 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
     ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_dau", phai: p });
   };
   const so = soThe + yThem.length;
+  const tenPhai = cd?.the ? [...new Set(the.map((t) => t.nhan))] : (cd?.nhan ?? []);
   return (
-    <section className="mt-4 rounded-2xl border border-line/80 bg-surface/20 px-4 py-3" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
+    <section ref={khoiRef} className="mt-4 rounded-2xl border border-line/80 bg-surface/20 px-4 py-3" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
       <button type="button" aria-expanded={mo} aria-controls={id} data-testid="cach-doc-mo"
         onClick={() => {
           if (!mo) { ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_mo", chuong, so_the: so }); taiThe(); }
@@ -106,7 +124,14 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         <span className="flex-1">{c("cd2.tieu_de")} <span className="font-normal text-fg-faint">{c("cd2.so", { so: String(so) })}</span></span>
         <ChevronDown className={cn("size-4 shrink-0 transition-transform motion-reduce:transition-none", mo && "rotate-180")} aria-hidden />
       </button>
-      {cd?.gap_nhau && <p className="mt-1 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-gap">{cd.gap_nhau}</p>}
+      {!mo && tenPhai.length > 0 && (
+        <p className="mt-1 flex flex-wrap gap-1.5 print:hidden" data-testid="cach-doc-phai">
+          {tenPhai.map((n) => (
+            <span key={n} className="rounded-full border border-line px-2 py-0.5 text-[0.7rem] text-fg-muted">{n}</span>
+          ))}
+        </p>
+      )}
+      {cd?.gap_nhau && <p className="mt-1.5 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-gap">{cd.gap_nhau}</p>}
       <div id={id} hidden={!mo} className="print:block">
         <p className="mt-2 text-xs leading-relaxed text-fg-faint">{c("cd2.dan")}</p>
         {cacPhai.length > 1 && (
@@ -131,45 +156,56 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
           </p>
         )}
         <ul className="mt-3 space-y-3">
-          {dsHien.map((t) => (
-            <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", t.xem_lai && "opacity-70")}
-              data-testid="cach-doc-the" data-phai={t.phai}>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[0.7rem] font-semibold text-gold">{t.nhan}</span>
-                <span className="text-xs text-fg-faint">{t.nguon}{t.trang ? ` (${t.trang})` : ""}</span>
-                {t.so_voi_muc && (
-                  <span className="text-[0.7rem] text-fg-faint" data-testid="cach-doc-so-voi">· {c(`cd2.${t.so_voi_muc}`)}</span>
+          {dsHien.map((t) => {
+            const [dau, con] = tachCau(t.loi);
+            // Thuật ngữ + nguồn + chữ Hán chỉ ở "Vì sao nói vậy" — thân thẻ là lời đời thường (quy tắc lời luận giải).
+            const viSao = [
+              `${c("cd2.can_cu")} ${t.tieu_de}`,
+              ...(t.sach?.han ? [`«${t.sach.han}»${t.sach.am ? ` (${t.sach.am})` : ""}`] : []),
+              ...(t.trich?.han ? [`«${t.trich.han}» — ${t.trich.sach}`] : []),
+              `${c("cd2.nguon")} ${t.nguon}${t.trang ? ` (${t.trang})` : ""}`,
+              ...(t.can_cu ?? []),
+            ];
+            return (
+              <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", t.xem_lai && "opacity-70")}
+                data-testid="cach-doc-the" data-phai={t.phai}>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[0.7rem] font-semibold text-gold">{t.nhan}</span>
+                  {t.so_voi_muc && (
+                    <span data-testid="cach-doc-so-voi" className={cn("rounded-full px-2 py-0.5 text-[0.7rem]",
+                      t.so_voi_muc === "cung_chieu" ? "bg-jade/10 text-jade" : t.so_voi_muc === "dan_ky_hon" ? "bg-amber-500/10 text-amber-300" : "bg-surface text-fg-muted")}>
+                      {c(`cd2.${t.so_voi_muc}`)}
+                    </span>
+                  )}
+                </div>
+                {t.xem_lai && <p className="mt-1 text-xs text-fg-faint">{c("cd2.xem_lai")}</p>}
+                {dau && <p className="mt-2 font-medium leading-snug text-fg" data-testid="cach-doc-dau">{dau}</p>}
+                {con && <p className={cn("text-sm leading-relaxed", dau ? "mt-1 text-fg-muted" : "mt-2 text-fg")}>{con}</p>}
+                {t.sach?.viec && <p className="mt-1.5 text-sm leading-relaxed text-fg"><b className="font-semibold">{c("thu")}</b> {t.sach.viec}</p>}
+                {t.trich?.y && (
+                  <div className="mt-2 border-l-2 border-gold/40 pl-3 text-sm" data-testid="cach-doc-trich">
+                    <p className="text-xs font-semibold text-fg-faint">{c("sach_xua")} · {t.trich.sach}</p>
+                    <p className="mt-0.5 leading-relaxed text-fg-muted">{t.trich.y}</p>
+                  </div>
                 )}
-              </div>
-              <p className="mt-1.5 font-medium leading-snug text-fg">{t.tieu_de}</p>
-              {t.xem_lai && <p className="mt-1 text-xs text-fg-faint">{c("cd2.xem_lai")}</p>}
-              {t.sach?.han && <p className="mt-1 font-han text-sm text-fg-muted">«{t.sach.han}»{t.sach.am ? ` (${t.sach.am})` : ""}</p>}
-              <p className="mt-1 text-sm leading-relaxed text-fg-muted">{t.loi}</p>
-              {t.sach?.viec && <p className="mt-1 text-sm leading-relaxed text-fg"><b className="font-semibold">{c("thu")}</b> {t.sach.viec}</p>}
-              {t.sach?.cau_ket && <p className="mt-1 text-xs italic text-fg-faint">{t.sach.cau_ket}</p>}
-              {t.trich?.han && (
-                <div className="mt-2 border-t border-line/60 pt-2 text-sm text-fg-muted" data-testid="cach-doc-trich">
-                  <p className="text-xs font-semibold text-fg-faint">{c("sach_xua")} · {t.trich.sach}</p>
-                  <p className="mt-0.5 font-han">«{t.trich.han}»</p>
-                  {t.trich.y && <p className="mt-0.5">{t.trich.y}</p>}
-                </div>
-              )}
-              {t.nguyen_van && (
-                <details className="mt-2 border-t border-line/60 pt-2 text-sm text-fg-muted" data-testid="cach-doc-nguyen-van">
-                  <summary className="cursor-pointer text-xs font-semibold text-fg-faint">{c("cd2.nguyen_van")}</summary>
-                  <p className="mt-1 whitespace-pre-line leading-relaxed">{t.nguyen_van.van_ban}</p>
-                  <p className="mt-1 text-xs text-fg-faint">{t.nguyen_van.giay_phep}{t.nguyen_van.trang ? ` · ${t.nguyen_van.trang}` : ""}</p>
-                </details>
-              )}
-              {t.can_cu && t.can_cu.length > 0 && <ViSao canCu={t.can_cu} thuatNgu={thuatNgu} nho />}
-              {!tat && (
-                <div className="pt-2">
-                  <KiemChung loai="doi_song" mau={t.ma_mau} phai={t.phai_phieu} tyLe={tyLe[t.ma_mau]}
-                    tyLeEngine={{ ty_le_dung: t.ty_le_dung, so_phieu: t.so_phieu }} />
-                </div>
-              )}
-            </li>
-          ))}
+                {t.sach?.cau_ket && <p className="mt-1.5 text-xs italic text-fg-faint">{t.sach.cau_ket}</p>}
+                {t.nguyen_van && (
+                  <details className="mt-2 border-t border-line/60 pt-2 text-sm text-fg-muted" data-testid="cach-doc-nguyen-van">
+                    <summary className="cursor-pointer text-xs font-semibold text-fg-faint">{c("cd2.nguyen_van")}</summary>
+                    <p className="mt-1 whitespace-pre-line leading-relaxed">{t.nguyen_van.van_ban}</p>
+                    <p className="mt-1 text-xs text-fg-faint">{t.nguyen_van.giay_phep}{t.nguyen_van.trang ? ` · ${t.nguyen_van.trang}` : ""}</p>
+                  </details>
+                )}
+                <ViSao canCu={viSao} thuatNgu={thuatNgu} nho />
+                {!tat && (
+                  <div className="pt-2">
+                    <KiemChung loai="doi_song" mau={t.ma_mau} phai={t.phai_phieu} tyLe={tyLe[t.ma_mau]} gon cauHoi={c("cd2.dung_hoi")}
+                      tyLeEngine={{ ty_le_dung: t.ty_le_dung, so_phieu: t.so_phieu }} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
         {conAn > 0 && (
           <button type="button" onClick={() => setHienHet(true)} data-testid="cach-doc-xem-them"

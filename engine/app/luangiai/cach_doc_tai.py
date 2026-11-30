@@ -19,7 +19,8 @@ def tom(cd: dict) -> dict:
     co_chieu = [t for t in the if t.get("huong") in _CHIEU]
     phai_chieu = set(t["phai"] for t in co_chieu)
     cung = len(phai_chieu) if len(phai_chieu) >= 2 and len({t["huong"] for t in co_chieu}) == 1 else 0
-    return {"tai": True, "so_the": len(the), "phai": phai, "gap_nhau": cd.get("gap_nhau"),
+    nhan = list(dict.fromkeys(t.get("nhan") or t["phai"] for t in the))   # tên phái để khối đóng vẫn cho biết bên trong có gì
+    return {"tai": True, "so_the": len(the), "phai": phai, "nhan": nhan, "gap_nhau": cd.get("gap_nhau"),
             **({"cung_chieu": cung} if cung else {}), **({"cach_phai": cd["cach_phai"]} if cd.get("cach_phai") else {})}
 
 

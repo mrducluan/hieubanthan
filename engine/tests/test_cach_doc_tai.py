@@ -29,6 +29,7 @@ def test_tom_khop_the_ca_hai_mang():
             assert t["so_the"] == len(day[ma]["the"]), (duong, ma)
             assert t["phai"] == list(dict.fromkeys(x["phai"] for x in day[ma]["the"])), (duong, ma)
             assert t["gap_nhau"] == day[ma]["gap_nhau"], (duong, ma)
+            assert t["nhan"] == list(dict.fromkeys(x["nhan"] for x in day[ma]["the"])), (duong, ma)
             assert cach_doc_tai.tom(day[ma]) == t, (duong, ma)
 
 

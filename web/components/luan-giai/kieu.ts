@@ -97,6 +97,8 @@ export interface CachDoc {
    *  bài đã lưu mang sẵn thẻ (gộp lúc lưu). */
   the?: TheCachDoc[]; gap_nhau?: string | null;
   tai?: boolean; so_the?: number; phai?: string[];
+  /** Tên các trường phái có thẻ (khối đóng vẫn cho biết bên trong có gì). */
+  nhan?: string[];
   /** Số trường phái cùng nói một chiều (≥ 2) — dòng đầu bài. */
   cung_chieu?: number;
   /** Bát tự: "cách chính" (BT-DC) → phái của thẻ đưa lên trước. */
