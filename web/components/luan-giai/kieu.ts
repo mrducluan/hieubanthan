@@ -74,6 +74,21 @@ export interface GocNhinKhac {
   loai: "goc_nhin_khac"; tieu_de: string; ghi_chu: string;
   y: (Omit<Hop, "loai"> & { loai?: LoaiHop })[];
 }
+/** Phương án C (2026-11-30): một thẻ của khối "Các cách đọc" — một trường phái đọc cùng cung / cùng lá số, ghi rõ nguồn.
+ *  Không mang mức; `so_voi_muc` cho biết thẻ cùng chiều / dặn kỹ hơn / nhẹ hơn mức chung của chương. */
+export interface TheCachDoc {
+  phai: string; nhan: string; phai_phieu: string; tieu_de: string; loi: string; nguon: string; trang?: string | null;
+  huong?: "thuan" | "trung_tinh" | "can_chu_y" | null; so_voi_muc?: "cung_chieu" | "dan_ky_hon" | "nhe_hon" | null;
+  ma_mau: string; hanh?: string[]; cung?: string;
+  /** Tử vi Sách xưa: câu Toàn Thư (khuôn SX-C). Bát tự: câu nguyên văn kèm sách. */
+  sach?: SachHop; trich?: { han: string; sach: string; y?: string };
+  ty_le_dung?: number; so_phieu?: number; xem_lai?: boolean;
+}
+export interface CachDoc {
+  the: TheCachDoc[]; gap_nhau?: string | null;
+  /** Bát tự: "cách chính" (BT-DC) → phái của thẻ đưa lên trước. */
+  cach_phai?: Partial<Record<"cach_1" | "cach_2", string>>;
+}
 export const TEN_CHI_PHI: Record<"khong_ton" | "it_tien" | "sua_chua", string> = { khong_ton: "0 đồng", it_tien: "Ít tiền", sua_chua: "Sửa chữa" };
 
 /** VH-1 — một cờ của năm (tập quán dân gian theo chi năm sinh, hoặc năm xung / hình chi ngày ở Bát tự). */
@@ -118,6 +133,8 @@ export interface ChuongDoiSongMo {
   loi_hoan_canh?: Hop;
   /** TV-YBS: khung gập "Góc nhìn khác" (ý riêng trường phái — tham khảo), ngoài danh sách hộp. */
   goc_nhin_khac?: GocNhinKhac;
+  /** Phương án C: khối "Các cách đọc" (Tử vi: Sách xưa · Tổ hợp sao · Đường bay; Bát tự: cân sức · tháng sinh · theo mùa). */
+  cach_doc?: CachDoc;
   van_ai?: string; che_do?: string; thuat_ngu?: ThuatNgu[];
   /** Chương sức khoẻ: câu "không thay lời bác sĩ". */
   mien_tru?: string;
@@ -245,6 +262,7 @@ export const NHAN_MUC: Record<Muc, string> = { thuan: "Thuận lợi", can_bang:
 export function maMauBaoCao(bc: Pick<BaoCaoDoiSong, "cot_loi" | "chuong">): string[] {
   const ds = [...(bc.cot_loi ?? []), ...bc.chuong.flatMap((c) => (c.khoa ? []
     : [...(c.hop ?? []), ...(c.loi_hoan_canh ? [c.loi_hoan_canh] : []), ...(c.goc_nhin_khac?.y ?? []),
+      ...(c.cach_doc?.the ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.luan_hoi?.tra_loi ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : [])]))];
   return [...new Set(ds.filter((h) => !h.dang_xem_lai && h.ma_mau).map((h) => h.ma_mau!))].sort();

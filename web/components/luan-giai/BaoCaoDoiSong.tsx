@@ -23,6 +23,7 @@ import { HopNoiBat, KiemChungBai, ViSao } from "./HopNoiBat";
 import { GiaoThoa } from "./GiaoThoa";
 import { ChuQua } from "./ChuQua";
 import { GocNhinKhac } from "./GocNhinKhac";
+import { CachDoc } from "./CachDoc";
 import { BanDoNguoi, CauMau, LuanHoiCuoi, LuanHoiDau } from "./LuanHoi";
 import { CongTacCheDoDoc, KhungUngDungCoDien } from "./CheDoDoc";
 import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
@@ -349,7 +350,9 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
           </div>
         )}
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
-        {c.goc_nhin_khac && c.goc_nhin_khac.y.length > 0 && <GocNhinKhac g={c.goc_nhin_khac} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
+        {c.cach_doc && c.cach_doc.the.length > 0
+          ? <CachDoc cd={c.cach_doc} gnk={c.goc_nhin_khac} chuong={c.ma} moDun={moDun} thuatNgu={c.thuat_ngu} />
+          : c.goc_nhin_khac && c.goc_nhin_khac.y.length > 0 && <GocNhinKhac g={c.goc_nhin_khac} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
         {thamChieuDs.length > 0 && (
           <div className="mt-3 space-y-2">
             {thamChieuDs.map((h) => {

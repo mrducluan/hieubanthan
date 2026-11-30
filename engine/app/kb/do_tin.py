@@ -93,6 +93,8 @@ SO: dict[str, dict] = {
                                     "ghi_chu": "PR #320 (2026-11-20, phương án C): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); không nguyên văn, giữ trang để đối chiếu"},
     "tuvi_trung_chau_60_tinh_he.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                         "ghi_chu": "PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang"},
+    "tuvi_trung_chau_cung.json": {"mang": "tuvi", "muc": "truyen_thong",
+                                  "ghi_chu": "Phương án C (2026-11-30): kho tinh hệ Trung Châu theo CUNG (ngoài Mệnh) — đang rỗng, chờ nạp (docs/YEU-CAU-NAP-SACH-CACH-DOC.md); nạp xong có trang từng mục thì chuyển luat_tom_y"},
     "tuvi_tu_van_thai_tue.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                   "ghi_chu": "Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb)"},
     "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "truyen_thong",

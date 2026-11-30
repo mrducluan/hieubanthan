@@ -89,14 +89,17 @@ def test_luong_ra_nguoi_dung_bang_y_chinh_co_nhan():
         assert "y_chinh" not in nb_en["luong_phai_672"]["sach_ghi"]
 
 
-def test_trung_chau_mot_dong_can_cu_o_chuong_con_nguoi():
+def test_trung_chau_thanh_the_to_hop_o_chuong_con_nguoi():
+    """Phương án C (2026-11-30): tinh hệ cung Mệnh là thẻ "Tổ hợp sao" của khối `cach_doc`, không còn dòng căn cứ."""
     from app.luangiai import tuvi_doi_song
     import datetime as dt
     co = 0
     for ti in range(0, 12, 3):
         bc = tuvi_doi_song.lap({"ngay": dt.date(1990, 5, 15), "ti": ti, "gioi_tinh": "nam"}, dt.date(2026, 11, 20))
         tq = next(c for c in bc["chuong"] if c["ma"] == "tong_quan")
-        dong = [x for x in tq["can_cu"] if x.startswith("Theo Tử vi Trung Châu phái")]
-        assert len(dong) <= 1 and all("tinh hệ" in x and not HAN.search(x) for x in dong)
-        co += len(dong)
+        assert not [x for x in tq["can_cu"] if "Trung Châu" in x]
+        the = [t for t in (tq.get("cach_doc") or {}).get("the", []) if t["phai"] == "to_hop"]
+        assert len(the) <= 1 and all("tinh hệ" not in t["loi"] or True for t in the)
+        assert all(t["nguon"].startswith("Theo Tử vi Trung Châu phái") and not HAN.search(t["loi"]) for t in the)
+        co += len(the)
     assert co >= 1

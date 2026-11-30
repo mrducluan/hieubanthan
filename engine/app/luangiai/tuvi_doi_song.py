@@ -670,16 +670,8 @@ def _chuong_tong_quan(ls: dict, cc: dict, hoc: tuple, da_dung: set[str]) -> dict
     ch["muc"], ch["nhan_muc"] = None, None
     ch["can_cu"] += [L("tvds.cu.menh_chu", f"Mệnh chủ {ls['menh_chu']}, Thân chủ {ls['than_chu']}, {ls['cuc']}",
                        menh=_ts(ls["menh_chu"]), than=_ts(ls["than_chu"]), cuc=_tk.ten("cuc", ls["cuc"]))]
-    # PR #320 (2026-11-20): một dòng căn cứ theo tinh hệ cung Mệnh của Trung Châu phái (Vương Đình Chi — sách hiện đại còn
-    # bản quyền, KB chỉ giữ lời tóm ý của ban biên tập). Chỉ bản Việt; không đổi mức, không thành hộp.
-    # Bản Anh giữ cùng số dòng (khung dữ kiện vi ↔ en) nhưng chỉ nêu số tinh hệ — lời tóm ý chỉ có bản Việt.
-    from app.kb import tuvi_phai_kb  # noqa: PLC0415
-    menh = next((c for c in ls["cung"] if c["ten"] == "Mệnh"), None)
-    th = tuvi_phai_kb.tra_tinh_he_trung_chau([s["ten"] for s in menh["chinh_tinh"]], menh.get("chi")) if menh else None
-    if th:
-        ch["can_cu"].append(f"{th['nhan']} — tinh hệ {th['ten']}: {th['y_chinh']}" if ngon_ngu.la_viet() else
-                            f"Zhongzhou school (Wang Tingzhi) — Life-palace star group no. {th['so']} "
-                            "(editorial summary available in Vietnamese)")
+    # Tinh hệ Trung Châu của cung Mệnh: từ phương án C (2026-11-30) là thẻ "Tổ hợp sao" của khối `cach_doc`
+    # (`luangiai/tuvi_cach_doc.py`), không còn là dòng căn cứ.
     return ch
 
 
@@ -1279,9 +1271,9 @@ def _hop_bay(n: dict, da_lk: set[str] | None = None) -> dict:
     cu = list(n.get("can_cu") or [phl.can_cu_duong(d)]) + tt
     if hoa == "Kỵ":
         return _hop("luu_y", tieu, n["nghia"], cu, _ma("ds", "duong_bay", goc, slug(hoa), "vap"), 2.0, huong=lk,
-                    _linh=d["tu_cung"])
+                    _linh=d["tu_cung"], _duong=d)
     return _hop("diem_manh", tieu, n["nghia"], cu, _ma("ds", "duong_bay", goc, slug(hoa), "manh"),
-                1.5 if hoa == "Lộc" else 1.0, loi_khuyen=lk, _linh=d["tu_cung"])
+                1.5 if hoa == "Lộc" else 1.0, loi_khuyen=lk, _linh=d["tu_cung"], _duong=d)
 
 
 def _chuong_duong_bay(ls: dict, hoc: tuple) -> dict:
@@ -1459,7 +1451,7 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, vh: dict | None = None, y_bo_sung: bool = True,
-        tom_y_phai: bool = True, tan_bien: bool = False) -> dict:
+        tom_y_phai: bool = True, tan_bien: bool = False, cach_doc: bool = True) -> dict:
     """`sinh` như `hoidap.tuvi.tra_loi` (+ `luu_nguyet` tuỳ chọn). → báo cáo `doi_song_1` (chưa có moi_xem / phí —
     `toan_bo.tuvi` gắn). `y_bo_sung` = nối KB ý Tử vi bổ sung (TV-YBS — `luangiai/tuvi_y_bo_sung.py`; tắt chỉ để test so
     với bản không có ý bổ sung)."""
@@ -1545,6 +1537,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     if tom_y_phai:    # RS-3: nguyên tắc Tử Vân (tóm ý) khớp lá số → một dòng "Vì sao nói vậy"; không đổi mức / hộp / mã.
         from app.luangiai import tu_van_thien_ly as tvtl  # noqa: PLC0415
         tvtl.ap_tuvi(ds, ls, nam_am_xem, nam_am_sinh)
+    if cach_doc:      # phương án C (2026-11-30): "Các cách đọc" — Sách xưa · Tổ hợp sao · Đường bay; không đổi mức / hộp / mã.
+        from app.luangiai import tuvi_cach_doc  # noqa: PLC0415
+        tuvi_cach_doc.ap(ds, ls, hc.tuoi_tron(sinh["ngay"], ngay_xem), trong_so, ca_nhan)
     return _sach({"phien_ban": PHIEN_BAN, "cot_loi": cot_loi, "thoi_gian_bieu": tgb, "chuong": ds, "luu_y_mang": luu_y_mang,
                   **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "tuoi_mu": vh["tuoi_mu"], "ngay_xem": ngay_xem.isoformat(),

@@ -97,5 +97,6 @@ def dieu_hau(can: str, chi_thang: str) -> dict | None:
     if ds is None:
         return None
     return {"can": list(ds), "trich": (d.get("trich") or {}).get(can, {}).get(chi_thang),
+            "y": (d.get("y") or {}).get(can, {}).get(chi_thang),          # nghĩa Việt của ô (chờ nạp — phương án C việc C3)
             "nguon": d["_nguon"], "trang_thai": d["trang_thai"],
             "can_doi_chieu": d["can_doi_chieu"], "source_id": d["source_id"], "school_id": d["school_id"]}
