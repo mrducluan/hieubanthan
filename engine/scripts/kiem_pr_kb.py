@@ -66,15 +66,18 @@ _DU_NIEN_HAN: tuple[tuple[str, str], ...] = (
     ("nhóm đông", r"[東东]"),
     ("nhóm tây", r"西"),
 )
+# Tên cửa trong lời Việt là regex: không nhận khi chữ sau là phần của một từ ghép đời thường
+# ("cửa kinh doanh", "cửa khai trương", "cửa sinh sống", "cửa thương lượng"…).
+_KHONG_PHAI_TEN_CUA = r"(?!\s+(?:doanh|tế|trương|mạc|thông|hoạt|sống|nhai|trí|quan|sắc|mại|lượng|hiệu|vong|thi|hành|ra|vào)\b)"
 _CUA_HAN: tuple[tuple[str, str], ...] = (
-    ("cửa hưu", r"休"),
-    ("cửa sinh", r"生(?![氣气])"),        # 生 của 生氣 (du niên) không thay được cửa Sinh
-    ("cửa thương", r"[傷伤]"),
-    ("cửa đỗ", r"杜"),
-    ("cửa cảnh", r"景"),
-    ("cửa tử", r"死"),
-    ("cửa kinh", r"[驚惊]"),
-    ("cửa khai", r"[開开]"),
+    (r"cửa hưu\b" + _KHONG_PHAI_TEN_CUA, r"休"),
+    (r"cửa sinh\b" + _KHONG_PHAI_TEN_CUA, r"生(?![氣气])"),        # 生 của 生氣 (du niên) không thay được cửa Sinh
+    (r"cửa thương\b" + _KHONG_PHAI_TEN_CUA, r"[傷伤]"),
+    (r"cửa đỗ\b" + _KHONG_PHAI_TEN_CUA, r"杜"),
+    (r"cửa cảnh\b" + _KHONG_PHAI_TEN_CUA, r"景"),
+    (r"cửa tử\b" + _KHONG_PHAI_TEN_CUA, r"死"),
+    (r"cửa kinh\b" + _KHONG_PHAI_TEN_CUA, r"[驚惊]"),
+    (r"cửa khai\b" + _KHONG_PHAI_TEN_CUA, r"[開开]"),
 )
 # (tiền tố tệp, tiền tố tệp loại trừ, bảng luật)
 _THUAT_NGU_THEO_MANG: tuple[tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]], ...] = (
@@ -134,7 +137,8 @@ def _duyet_chu_hien_thi(obj: Any, duong: str = "$") -> list[tuple[str, str]]:
     return ra
 
 
-_KHOA_HIEN_THI_DON = frozenset({"ten", "tieu_de", "tom_tat", "ket_luan", "noi_dung", "dau_hieu", "ung_ky"})
+_KHOA_HIEN_THI_DON = frozenset({"ten", "tieu_de", "tom_tat", "ket_luan", "noi_dung", "dau_hieu", "ung_ky",
+                                "loi", "y", "mo_ta", "doan"})
 
 
 def kiem_lo_ma_noi_bo(bao_cao: dict, bo_qua: set[str] | None = None) -> list[str]:
@@ -197,12 +201,16 @@ def kiem_ast_py(duong_dan: Path, dong_moi: set[int] | None = None) -> tuple[list
                 if dong_moi is None or node.lineno in dong_moi or node.body[0].lineno in dong_moi:
                     loi.append(f"{duong_dan.name}:{node.lineno} — `except ...: pass` nuốt lỗi im lặng")
 
-    ngoai_le_kb = {"nap.py", "loi.py", "tham_dinh.py", "ngay_cap_nhat.py", "do_rieng.py", "store.py", "__init__.py", "sach_ghi.py"}
+    ngoai_le_kb = {"nap.py", "loi.py", "tham_dinh.py", "ngay_cap_nhat.py", "do_rieng.py", "store.py", "__init__.py",
+                   "sach_ghi.py", "ban_quyen.py"}      # ban_quyen.py đọc kho riêng NGOÀI repo (KB_RIENG_DIR) — không qua nap
     if "/app/kb/" in posix and duong_dan.name not in ngoai_le_kb:
-        if re.search(r"@lru_cache|functools\.lru_cache", src):
-            loi.append(f"{duong_dan.name} — dùng `lru_cache` trong app/kb/ (phải dùng `@nap.nho`)")
-        if ".read_text(" in src:
-            loi.append(f"{duong_dan.name} — dùng `.read_text(` trong app/kb/ (phải dùng `nap.doc`)")
+        for so, dong in enumerate(src.splitlines(), 1):
+            if dong_moi is not None and so not in dong_moi:
+                continue                                   # chế độ --diff: chỉ chặn dòng mới (như except: pass)
+            if re.search(r"@lru_cache|functools\.lru_cache", dong):
+                loi.append(f"{duong_dan.name}:{so} — dùng `lru_cache` trong app/kb/ (phải dùng `@nap.nho`)")
+            if ".read_text(" in dong:
+                loi.append(f"{duong_dan.name}:{so} — dùng `.read_text(` trong app/kb/ (phải dùng `nap.doc`)")
 
     if "/app/luangiai/" in posix:
         parent_map = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
@@ -307,9 +315,9 @@ def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
             if isinstance(han, str) and han.strip() and isinstance(y, str) and y.strip() and not obj.get("tom_y"):
                 low = y.lower()
                 for thuat_ngu, mau in luat:
-                    if thuat_ngu in low and not re.search(mau, han):
+                    if re.search(thuat_ngu, low) and not re.search(mau, han):
                         loi.append(
-                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu}» nhưng câu Hán «{han[:32]}» không có {mau}"
+                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu.split(chr(92) + 'b')[0]}» nhưng câu Hán «{han[:32]}» không có {mau}"
                         )
             for k, v in obj.items():
                 _duyet(v, f"{duong}.{k}")
@@ -390,7 +398,7 @@ def kiem_mau_golden(duong_dan: Path = MAU_GOLDEN) -> list[str]:
             continue
         if not isinstance(bc, (dict, list)):
             continue
-        for x in kiem_lo_ma_noi_bo(bc) + kiem_giong_phan_hung_va_bd1b(bc if isinstance(bc, dict) else {"_": bc}):
+        for x in kiem_lo_ma_noi_bo(bc) + kiem_giong_phan_hung_va_bd1b(bc if isinstance(bc, dict) else {"ds": bc}):
             if not _trong_baseline_mau(ma, x):
                 loi.append(f"[{ma}] {x}")
     return loi
@@ -460,6 +468,8 @@ def main() -> int:
 
     if args.all or not args.diff:
         loi_chan.extend(kiem_mau_golden())
+        for p in sorted((ENGINE / "app" / "kb" / "data").rglob("*.json")):
+            loi_chan.extend(kiem_han_do_loi_viet(p))
         loi_chan.extend(_kiem_bao_cao_mau())
         for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
             loi_chan.extend(kiem_web_khong_regex_van_ban(p))

@@ -205,8 +205,12 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                   <ul className="mt-2 space-y-3">
                     {d.viec.sach && (
                       <li data-testid="km-viec-sach">
-                        <p className="text-fg">Câu sách nói thẳng về việc này</p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">{d.viec.sach}</p>
+                        <p className="text-fg">Câu sách về cửa hợp việc này</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">
+                          <span lang="zh-Hant" className="font-serif">{d.viec.sach.han}</span> — {d.viec.sach.y}
+                          {d.viec.sach.ham_y ? ` ${d.viec.sach.ham_y}` : ""}
+                        </p>
+                        {d.viec.sach.cau_ket && <p className="mt-0.5 text-xs text-fg-faint">{d.viec.sach.cau_ket}</p>}
                       </li>
                     )}
                     {(d.viec.chuyen_nghia ?? []).map((c) => (

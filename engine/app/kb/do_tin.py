@@ -63,7 +63,7 @@ SO: dict[str, dict] = {
     "bo_sung_nhat_chu.json": {"mang": "battu", "muc": "bien_tap"},
     "bo_sung_thap_than.json": {"mang": "battu", "muc": "bien_tap"},
     # ---- Kỳ Môn
-    "ky_mon_kb.json": {"mang": "kymon", "muc": "bien_tap", "ghi_chu": "KM-2 + Đợt 3A: lời đời thường do ban biên tập viết; câu sách của cửa, sao, cách cục, 5/8 thần và 5/11 việc khớp kho nguồn (xem từng phần)", "phan": {
+    "ky_mon_kb.json": {"mang": "kymon", "muc": "bien_tap", "ghi_chu": "KM-2 + Đợt 3A: lời đời thường do ban biên tập viết; câu sách của cửa, sao, cách cục, 5/8 thần và 2/11 việc khớp kho nguồn (xem từng phần)", "phan": {
         "cua": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem", "mỗi cửa một câu «釋八門所主»"),
         "sao": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem", "mỗi sao một câu «釋九星所主»"),
         "cach": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
@@ -71,7 +71,7 @@ SO: dict[str, dict] = {
         "than": {"muc": "tom_y_co_thu",
                  "ghi_chu": "Đợt 3A (5/8 thần có câu sách): 4 thần câu Cổ Kim Đồ Thư + Trực Phù câu Cảnh Hựu Độn Giáp Phù Ứng Kinh (kho ky_mon_phu_ung_tong_tong, chưa so bản in); Đằng Xà, Câu Trần, Chu Tước chưa có câu định nghĩa riêng nên giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"},
         "viec": {"muc": "tom_y_co_thu",
-                 "ghi_chu": "Đợt 3A (5/11 việc có câu sách, mỗi câu nói thêm điều câu khái niệm chưa nói): gap_go, hoa_giai câu Cổ Kim Đồ Thư; ky_ket, tinh_tam, thu_no câu Kỳ Môn Độn Giáp Thống Tông (kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to không mang câu riêng vì câu đã nằm trong câu cửa / câu khái niệm; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"}}},
+                 "ghi_chu": "Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"}}},
     "ky_mon_bi_kip_cuu_don.json": {"mang": "kymon", "muc": "tom_y_co_thu",
                                    "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21; câu sách đi kèm "
                                               "(`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json "

@@ -1028,15 +1028,7 @@
    "khai_niem": [
     "kien_quy"
    ],
-   "linh_vuc": "kinh_doanh",
-   "sach": {
-    "han": "生門宜見貴人營造百事",
-    "am": "Sinh Môn nghi kiến quý nhân, doanh tạo bách sự",
-    "y": "Cửa Sinh hợp gặp gỡ quý nhân và dựng tạo trăm việc.",
-    "nhom": "A",
-    "chu_de": "cong_viec",
-    "nguon": "ky_mon_co_kim_do_thu"
-   }
+   "linh_vuc": "kinh_doanh"
   },
   "ky_ket": {
    "ten": "Buôn bán, ký kết, mở hàng",
@@ -1099,15 +1091,7 @@
    "khai_niem": [
     "tri_binh"
    ],
-   "linh_vuc": "gia_dinh",
-   "sach": {
-    "han": "休門宜和集萬事",
-    "am": "Hưu Môn nghi hòa tập vạn sự",
-    "y": "Cửa Hưu hợp hòa tập, quy tụ mọi việc êm ấm.",
-    "nhom": "A",
-    "chu_de": "ban_be",
-    "nguon": "ky_mon_co_kim_do_thu"
-   }
+   "linh_vuc": "gia_dinh"
   },
   "thu_no": {
    "ten": "Thu hồi, đòi lại",
@@ -1121,18 +1105,7 @@
    "khai_niem": [
     "ngu_liep"
    ],
-   "linh_vuc": "tien_bac",
-   "sach": {
-    "han": "傷門宜漁獵討捕索債",
-    "am": "Thương Môn nghi ngư liệp thảo bộ sách trái",
-    "y": "Cửa Thương hợp việc đánh bắt, truy bắt và đòi nợ.",
-    "nhom": "B",
-    "chu_de": "tien_bac",
-    "nguon": "ky_mon_phu_ung_tong_tong",
-    "ham_y": "Nên giữ lời lẽ chừng mực, rõ giấy tờ để thu hồi êm thấm tránh căng thẳng.",
-    "viec": "Soạn sẵn đối chiếu số liệu và mốc thanh toán rõ ràng trước khi trao đổi.",
-    "sat": true
-   }
+   "linh_vuc": "tien_bac"
   },
   "tinh_tam": {
    "ten": "Làm việc sâu, giữ kín",
@@ -1149,7 +1122,7 @@
    "sach": {
     "han": "杜門無事好逃藏",
     "am": "Đỗ Môn vô sự hảo đào tàng",
-    "y": "Cửa Đỗ lúc không có việc hợp lánh đi, ẩn mình.",
+    "y": "Cửa Đỗ: lúc yên ổn, hợp để lánh mặt, ẩn mình.",
     "nhom": "A",
     "chu_de": "cong_viec",
     "nguon": "ky_mon_phu_ung_tong_tong"

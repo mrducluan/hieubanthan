@@ -187,21 +187,21 @@ test.describe("Kỳ Môn — sách xưa đọc cho ngày nay", () => {
     await expect(viec.getByTestId("km-chuyen-nghia")).toContainText("Tòng sinh kích tử");
   });
 
-  test("việc 'Thu hồi' → câu sách riêng của việc nằm trong khối 'Sách xưa…', không lặp ngay dưới câu chọn hướng", async ({ page }) => {
+  test("việc 'Làm việc sâu' → câu sách riêng của việc nằm trong khối 'Sách xưa…', không lặp ngay dưới câu chọn hướng", async ({ page }) => {
     await page.goto("/ky-mon");
     const ban = page.getByTestId("ban-ky-mon");
-    await ban.getByRole("button", { name: "Thu hồi, đòi lại" }).click();
+    await ban.getByRole("button", { name: "Làm việc sâu, giữ kín" }).click();
     const viec = page.getByTestId("km-viec");
-    await expect(viec).toContainText("Thu hồi, đòi lại");
+    await expect(viec).toContainText("Làm việc sâu, giữ kín");
     const cn = viec.getByTestId("km-chuyen-nghia");
     await cn.locator("summary").click();
     const cau = cn.getByTestId("km-viec-sach");
     await expect(cau).toHaveCount(1);
-    await expect(cau).toContainText("傷門宜漁獵討捕索債");
-    await expect(cau).toContainText("đòi nợ");
-    // "Giấy tờ" không có câu riêng: câu của nó đã nằm trọn trong câu khái niệm cửa Cảnh
-    await ban.getByRole("button", { name: "Giấy tờ, thi cử, trình bày" }).click();
-    await expect(viec).toContainText("Giấy tờ, thi cử, trình bày");
+    await expect(cau.locator('[lang="zh-Hant"]')).toHaveText("杜門無事好逃藏");
+    await expect(cau).toContainText("lánh mặt");
+    // "Thu hồi": câu của việc gần như trùng câu khái niệm cửa Thương ngay bên dưới → không có dòng riêng
+    await ban.getByRole("button", { name: "Thu hồi, đòi lại" }).click();
+    await expect(viec).toContainText("Thu hồi, đòi lại");
     await expect(viec.getByTestId("km-viec-sach")).toHaveCount(0);
   });
 });

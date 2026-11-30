@@ -215,3 +215,43 @@ def test_cua_3_except_pass_chi_chan_dong_moi(tmp_path):
     # Chạm đúng dòng 4 -> chặn ngay
     loi_moi, _ = kp.kiem_ast_py(f, dong_moi={4})
     assert loi_moi
+
+
+def test_cua_7_ten_cua_khong_nham_tu_ghep_doi_thuong(tmp_path):
+    p = _ghi(tmp_path, "ky_mon_thu.json", [
+        {"ma": "a", "han": "生門宜見貴人", "y": "Mở cửa kinh doanh, cửa khai trương đều hợp hướng này."},
+        {"ma": "b", "han": "生門宜見貴人", "y": "Cửa Khai hợp đi xa."},
+    ])
+    loi = kp.kiem_han_do_loi_viet(p)
+    assert len(loi) == 1 and "nguyen_tac[1]" in loi[0] and "«cửa khai»" in loi[0]
+
+
+def test_cua_2_chay_ca_dau_ra_dang_danh_sach():
+    """Đầu ra là danh sách (không phải dict) vẫn được quét giọng phán hung (trước bọc khoá `_` nên bị bỏ qua)."""
+    import gzip
+    import json
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as t:
+        p = Path(t) / "mau.json.gz"
+        with gzip.open(p, "wt", encoding="utf-8") as f:
+            json.dump({"x.danh_sach": json.dumps([{"loi": "Năm này đại hung với bạn."}], ensure_ascii=False)}, f)
+        assert any("đại hung" in x for x in kp.kiem_mau_golden(p))
+
+
+def test_cua_1_ma_tron_mot_tu_trong_loi_hien_thi():
+    assert any("chua_co" in x for x in kp.kiem_lo_ma_noi_bo({"chuong": [{"loi": "chua_co"}]}))
+
+
+def test_cua_3_ban_quyen_va_chi_chan_dong_moi(tmp_path):
+    kb = tmp_path / "app" / "kb"
+    kb.mkdir(parents=True)
+    f = kb / "ban_quyen.py"
+    f.write_text("from pathlib import Path\nx = Path('a').read_text()\n", encoding="utf-8")
+    assert not kp.kiem_ast_py(f)[0]                      # đọc kho riêng ngoài repo — được phép
+    g = kb / "moi_kb.py"
+    g.write_text("from pathlib import Path\nx = Path('a').read_text()\ny = 1\n", encoding="utf-8")
+    assert kp.kiem_ast_py(g)[0]                          # quét cả tệp: chặn
+    assert not kp.kiem_ast_py(g, dong_moi={3})[0]        # --diff chỉ sửa dòng 3: không chặn oan dòng 2 cũ
+    assert kp.kiem_ast_py(g, dong_moi={2})[0]

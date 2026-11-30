@@ -237,6 +237,8 @@ def _du_kien_cua_cung(c: dict, gio: int) -> int:
     pin = {g for d, cu, g in LECH["cua_cung"] if (d, cu) == (c["duong"], c["cuc"])}
     if gio % 10 and gio - 1 in bang and gio - 1 not in pin:
         return _ke(bang[gio - 1], c["duong"])
+    # suy ngược từ giờ sau — chỉ khi giờ sau còn cùng tuần, có trong bảng và không bị ghim
+    assert gio % 10 < 9 and gio + 1 in bang and gio + 1 not in pin, ("không suy được ô ghim", c["duong"], c["cuc"], gio)
     return _ke(bang[gio + 1], c["duong"], -1)
 
 

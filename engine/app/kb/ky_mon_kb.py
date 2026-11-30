@@ -41,6 +41,17 @@ def mau(ma: str) -> str:
     return phan("mau").get(ma, "")
 
 
+def sach_cau(m: dict | None) -> dict | None:
+    """Câu sách dạng có cấu trúc (như câu khái niệm của kho chuyển nghĩa): web bọc chữ Hán riêng; nhóm B/C mang
+    `ham_y`, `viec`; câu nói sát nguyên văn (SX-C3) mang câu kết trích dẫn."""
+    if not m:
+        return None
+    ra = {x: m[x] for x in ("han", "am", "y", "nhom", "ham_y", "viec") if m.get(x)}
+    if m.get("sat"):
+        ra |= {"nguyen_van": True, "cau_ket": sach_ghi.CAU_KET_TRICH}
+    return ra
+
+
 def loi_sach(m: dict | None) -> str | None:
     """Câu hiển thị của một mục sách (khuôn SX-C), không phiên âm ở nhóm B."""
     return sach_ghi.loi(m, co_am=m.get("nhom") == "A") if m else None

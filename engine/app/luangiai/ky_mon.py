@@ -166,7 +166,7 @@ def _doc_viec(doc: dict, viec: str) -> dict:
     h = _chon_huong(doc, viec)
     g = doc["gio"]
     ra = {"ma": viec, "ten": v["ten"], "mo_ta": v["mo_ta"], "ranh_gioi": v.get("ranh_gioi"),
-          **({"sach": kb.loi_sach(v.get("sach"))} if v.get("sach") else {}), **_chuyen_nghia(v)}
+          **({"sach": kb.sach_cau(v.get("sach"))} if v.get("sach") else {}), **_chuyen_nghia(v)}
     if h is None:
         return {**ra, "co": False, "loi": kb.mau("viec_khong").format(gio=g["chi"], khung=g["khung"])}
     kem = kb.mau("kem_ky").format(ky=", ".join(h["ky"])) if h["ky"] and h["noi_bat"] else ""
