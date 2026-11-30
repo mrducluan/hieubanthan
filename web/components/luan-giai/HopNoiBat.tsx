@@ -34,7 +34,7 @@ export function ngayDuong(iso: string): string {
   return m ? `${Number(m[3])}/${Number(m[2])}/${m[1]}` : iso;
 }
 
-const _RE_CO_THU = /^(Theo .+|Per .+?)(?:\s*\(((?:tr\.|p\.)\s*[^)]+)\))?\s+—\s+(.+)$/;
+const _RE_CO_THU = /^(Theo .+?|\bPer .+?)\s*\(((?:tr\.|p\.)\s*[^)]+)\)\s+—\s+(.+)$/;
 
 function _tachCoThu(dong: string): { nguon: string; trang?: string; noiDung: string } | null {
   const m = _RE_CO_THU.exec(dong.trim());
