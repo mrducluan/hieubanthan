@@ -339,7 +339,7 @@ def _ly_do_tinh_cung() -> dict:
 
 
 def _ly_do_tinh() -> dict:
-    ra = _ly_do_tinh_cung()
+    ra = dict(_ly_do_tinh_cung())          # bản sao: không ghi vào kết quả đã lưu đệm
     ra["than"] = {_khoa_o(*k): {"gio": _can_chi(k[2]),
                                 "sach": {TEN_THAN[t]: sd[0] for t, sd in v.items()},
                                 "dung": {TEN_THAN[t]: sd[1] for t, sd in v.items()},
@@ -361,3 +361,31 @@ def test_ly_do_tung_o_ghim_khop_tinh_lai():
     for loai in ly_do.values():
         for o in loai.values():
             assert o["sach"] != o["dung"]
+
+
+
+def test_engine_lap_ban_ra_dung_chu_bang_sach_tu_suy_o_moi_o_ghim():
+    """Khép vòng: ở cả 45 ô ghim, phép lập bàn của engine ra đúng chữ "đúng" mà bảng sách tự suy từ chính nó — tức engine
+    theo quy tắc của sách, còn ô ghim là chữ chép lệch."""
+    ld = _ly_do_tinh()
+    ten_than = {v: k for k, v in TEN_THAN.items()}
+    ten_cua = {v: k for k, v in TEN_CUA.items()}
+    dem = 0
+    for loai, cac in ld.items():
+        for khoa, o in cac.items():
+            duong, cuc, gio = khoa.split(".")
+            b = km.ban_gio(int(cuc), duong == "duong", int(gio))
+            if loai == "sao_cung":
+                assert _vi(b["truc_phu"]["cung_goc"]) == _vi(o["dung"]), khoa
+            elif loai == "cua_cung":
+                assert _vi(b["truc_su"]["cung_goc"]) == _vi(o["dung"]), khoa
+            elif loai == "than":
+                vi_than = {v["than_ma"]: k for k, v in b["cung"].items() if v.get("than_ma")}
+                for ten, cung in o["dung"].items():
+                    assert _vi(vi_than[ten_than[ten]]) == _vi(cung), (khoa, ten)
+            else:
+                vi_cua = {v["cua_so"]: k for k, v in b["cung"].items() if v.get("cua_so")}
+                for ten, cung in o["dung"].items():
+                    assert _vi(vi_cua[ten_cua[ten]]) == _vi(cung), (khoa, ten)
+            dem += 1
+    assert dem == 45

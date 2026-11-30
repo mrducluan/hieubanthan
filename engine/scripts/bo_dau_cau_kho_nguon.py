@@ -18,7 +18,8 @@ import sys
 from pathlib import Path
 
 NGUON = Path(__file__).resolve().parent.parent / "fixtures" / "nguon"
-META = {"_nguon", "ban", "nguon", "ghi_chu", "_ghi_chu", "source_id", "school_id", "can_doi_chieu", "sach", "kho"}
+META = {"_nguon", "ban", "nguon", "ghi_chu", "_ghi_chu", "source_id", "school_id", "can_doi_chieu", "sach", "kho",
+        "can_cu"}   # can_cu: lời giải thích đính chính (bảng DINH_CHINH), không phải chữ sách
 DAU = re.compile(r"[，。、；：？！「」『』《》〈〉“”‘’…—．﹐﹑﹔﹕﹖﹗【】　,;:?!.\"]")
 _HAN = re.compile(r"[一-鿿]")
 

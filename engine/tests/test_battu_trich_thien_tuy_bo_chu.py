@@ -230,17 +230,18 @@ def test_ho_hoan_ca_sach_tong_tu_van_van_khop():
     assert _co_ho_hoan(_tru(("Giáp", "Ngọ"), ("Ất", "Hợi"), ("Canh", "Thìn"), ("Kỷ", "Mão")))
 
 
+# Lá số dưới đây là lá THẬT lấy từ lịch (ngày giờ ghi kèm), không ghép tay — can chi tháng / giờ đúng Ngũ Hổ / Ngũ Thử Độn.
 def test_ho_hoan_ban_khi_khong_phai_loc_thi_khong_khop():
-    # Nhật chủ Canh, Quan = Hỏa chỉ có ở Tỵ đã bị thay bằng Mùi (bản khí Thổ): thiếu chi Lộc của Quan
-    assert not _co_ho_hoan(_tru(("Giáp", "Mùi"), ("Ất", "Hợi"), ("Canh", "Thìn"), ("Kỷ", "Mão")))
-    # Nhật chủ Giáp: Tài = Thổ. Thìn, Tuất là bản khí Thổ nhưng KHÔNG phải chi Lộc (Lộc của Mậu Kỷ ở Tỵ, Ngọ)
-    assert not _co_ho_hoan(_tru(("Bính", "Thìn"), ("Mậu", "Tuất"), ("Giáp", "Ngọ"), ("Canh", "Thân")))
+    # 1960-01-09 03:00 — Nhật chủ Bính: Thực = Thổ chỉ có ở Sửu (bản khí Thổ, KHÔNG phải chi Lộc — Lộc Mậu Kỷ ở Tỵ Ngọ).
+    # Luật cũ (nhận mọi bản khí) khớp; luật mới không.
+    assert not _co_ho_hoan(_tru(("Kỷ", "Hợi"), ("Đinh", "Sửu"), ("Bính", "Thân"), ("Canh", "Dần")))
+    # 1960-01-09 10:00 — cùng ngày, giờ Quý Tỵ: Thổ có chi Lộc Tỵ, Kim Lộc Thân, Thủy Lộc Hợi; can Kỷ, Quý lộ → khớp
+    assert _co_ho_hoan(_tru(("Kỷ", "Hợi"), ("Đinh", "Sửu"), ("Bính", "Thân"), ("Quý", "Tỵ")))
 
 
 def test_ho_hoan_mot_chi_khong_ganh_hai_sao():
-    # Nhật chủ Giáp: Thực = Hỏa, Tài = Thổ cùng lộc ở Tỵ / Ngọ — chỉ MỘT chi Ngọ thì không đủ cho cả hai
-    assert not _co_ho_hoan(_tru(("Bính", "Ngọ"), ("Mậu", "Thân"), ("Giáp", "Tý"), ("Canh", "Dần")))
-    assert _co_ho_hoan(_tru(("Bính", "Ngọ"), ("Mậu", "Thân"), ("Giáp", "Tý"), ("Kỷ", "Tỵ")))
+    # 1960-01-07 15:00 — Nhật chủ Giáp: Thực = Hỏa và Tài = Thổ cùng có Lộc ở Tỵ / Ngọ; lá chỉ có MỘT chi Ngọ → không đủ
+    assert not _co_ho_hoan(_tru(("Kỷ", "Hợi"), ("Đinh", "Sửu"), ("Giáp", "Ngọ"), ("Nhâm", "Thân")))
 
 
 def test_ho_hoan_hiem_tren_ba_bo_la_khac_nhau():
@@ -267,15 +268,29 @@ def test_nguyen_luu_ca_sach_duong_tang_tan_van_khop():
 
 
 def test_nguyen_luu_khong_muon_mat_xich_o_tru_gio():
-    # Nhật chủ Kỷ (Thổ): Thủy (Tý năm) → Mộc (Giáp năm) → Hỏa CHỈ có ở trụ giờ (Bính Ngọ) → không phải "qua trụ tháng"
-    assert not _co("ngu_hanh_nguyen_luu_thuan_sinh", _tru(("Giáp", "Tý"), ("Canh", "Thân"), ("Kỷ", "Dậu"), ("Bính", "Ngọ")))
+    # 1970-03-15 17:00 — Nhật chủ Giáp: Thổ (Tuất năm) → Kim (Canh năm) → Thủy CHỈ có ở trụ giờ (Quý Dậu) → không phải
+    # "qua trụ tháng"; luật cũ khớp, luật mới không.
+    assert not _co("ngu_hanh_nguyen_luu_thuan_sinh", _tru(("Canh", "Tuất"), ("Kỷ", "Mão"), ("Giáp", "Ngọ"), ("Quý", "Dậu")))
 
 
 # ---- Chân thần (tr. 184–186; «令上尋真聚得真»): thần ĐẮC LỆNH thấu can tháng, có gốc — KHÔNG đòi là dụng thần.
-_CHAN = _tru(("Giáp", "Dần"), ("Bính", "Ngọ"), ("Mậu", "Tuất"), ("Đinh", "Tỵ"))      # tháng Ngọ, Bính lộ, Hỏa có gốc ở Tỵ
+_CHAN = _tru(("Canh", "Tý"), ("Kỷ", "Sửu"), ("Canh", "Tý"), ("Canh", "Thìn"))   # 1961-01-07 08:00: tháng Sửu, Kỷ lộ, Thổ có gốc Thìn
 
 
 def test_chan_than_la_than_dac_lenh_thau_can_co_goc():
     assert _co("chan_gia_than_am_tam", _CHAN)
-    # Can tháng không phải hành của tháng (Canh lộ trên tháng Ngọ) → không có chân thần
-    assert not _co("chan_gia_than_am_tam", _tru(("Giáp", "Dần"), ("Canh", "Ngọ"), ("Mậu", "Tuất"), ("Đinh", "Tỵ")))
+    # 1960-01-09 03:00: tháng Sửu nhưng can tháng là Đinh (Hỏa), không phải Thổ đương lệnh → không có chân thần
+    assert not _co("chan_gia_than_am_tam", _tru(("Kỷ", "Hợi"), ("Đinh", "Sửu"), ("Bính", "Thân"), ("Canh", "Dần")))
+
+
+@pytest.mark.parametrize("luc, tru", [
+    (dt.datetime(1960, 1, 9, 3), ("Kỷ Hợi", "Đinh Sửu", "Bính Thân", "Canh Dần")),
+    (dt.datetime(1960, 1, 9, 10), ("Kỷ Hợi", "Đinh Sửu", "Bính Thân", "Quý Tỵ")),
+    (dt.datetime(1960, 1, 7, 15), ("Kỷ Hợi", "Đinh Sửu", "Giáp Ngọ", "Nhâm Thân")),
+    (dt.datetime(1970, 3, 15, 17), ("Canh Tuất", "Kỷ Mão", "Giáp Ngọ", "Quý Dậu")),
+    (dt.datetime(1961, 1, 7, 8), ("Canh Tý", "Kỷ Sửu", "Canh Tý", "Canh Thìn")),
+])
+def test_la_dung_trong_test_la_la_that(luc, tru):
+    """Lá số dùng trong test luật phải có thật: engine lập từ đúng ngày giờ ghi kèm ra đúng bốn trụ ấy."""
+    ls = btd._la_so({"lich": luc, "gioi_tinh": "nam"})
+    assert tuple(f"{t['can']} {t['chi']}" for t in ls["tru"]) == tru

@@ -333,10 +333,18 @@ def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
 # Cửa 8: mục có `phuong` [{phuong: …}] (dữ liệu có cấu trúc dựng từ câu sách) → mỗi phía phải có chữ phương / quái / sơn
 # tương ứng trong `han`. Bắt kiểu lỗi cắt mất vế câu mà cửa 7 (dựa vào tên riêng) bỏ sót. Chữ chép lệch của bản gõ
 # (vd 己 thay 巳) sửa ở bảng đính chính của script nạp, không nới bảng chữ ở đây.
+# Mỗi phía nhận: tên quái; «正X» / «X方» với X không đứng sau 東 / 西 (để «東北方» không tính là Bắc); chuỗi chữ sơn của
+# phía ấy đi liền «字» / «方», hoặc ≥ 2 chữ sơn cùng phía đi liền («甲乙») — chữ sơn đứng một mình hay mang nghĩa khác
+# (子孫, 人丁…).
+def _phuong(que: str, chinh: str, son: str) -> str:
+    return rf"{que}|(?<![東西]){chinh}方|正{chinh}|[{son}]{{1,3}}[字方]|[{son}]{{2,3}}"
+
+
 _PHUONG_HAN: dict[str, str] = {
-    "Bắc": r"坎|正北|北方|壬|子|癸", "Nam": r"離|正南|南方|丙|午|丁", "Đông": r"震|正東|東方|甲|卯|乙",
-    "Tây": r"兌|正西|西方|庚|酉|辛", "Đông Nam": r"巽|㢲|東南|辰|巳", "Tây Bắc": r"乾|西北|戌|亥",
-    "Tây Nam": r"坤|西南|未|申", "Đông Bắc": r"艮|東北|丑|寅",
+    "Bắc": _phuong("坎", "北", "壬子癸"), "Nam": _phuong("離", "南", "丙午丁"),
+    "Đông": _phuong("震", "東", "甲卯乙"), "Tây": _phuong("兌", "西", "庚酉辛"),
+    "Đông Nam": r"巽|㢲|東南|[辰巳]{1,2}[字方]|辰巳|巳辰", "Tây Bắc": r"乾|西北|[戌亥]{1,2}[字方]|戌亥|亥戌",
+    "Tây Nam": r"坤|西南|[未申]{1,2}[字方]|未申|申未", "Đông Bắc": r"艮|東北|[丑寅]{1,2}[字方]|丑寅|寅丑",
 }
 
 

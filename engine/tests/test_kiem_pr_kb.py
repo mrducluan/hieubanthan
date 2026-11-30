@@ -272,3 +272,14 @@ def test_cua_8_toan_bo_kho_tri_thuc_sach():
     from pathlib import Path
     loi = [x for p in sorted((Path(kp.ENGINE) / "app" / "kb" / "data").rglob("*.json")) for x in kp.kiem_phuong_cau_han(p)]
     assert not loi, loi[:10]
+
+
+def test_cua_8_khong_nhan_nham_phuong_trong_tu_ghep():
+    import re
+    p = kp._PHUONG_HAN
+    assert not re.search(p["Bắc"], "東北方艮字")       # «北方» nằm trong «東北方» là Đông Bắc
+    assert not re.search(p["Nam"], "東南巽方")
+    assert not re.search(p["Bắc"], "子孫興旺")         # 子 đứng một mình = con cháu
+    assert not re.search(p["Nam"], "人丁")
+    assert re.search(p["Đông"], "放水宜在甲乙巨門方")    # hai chữ sơn cùng phía đi liền
+    assert re.search(p["Bắc"], "正北坎方") and re.search(p["Bắc"], "壬字延年")

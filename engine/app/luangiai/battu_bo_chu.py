@@ -228,7 +228,7 @@ def phat_hien_quy_tac(
     #    lộ thuộc bộ này. Bản trước nhận mọi bản khí → ~10 % lá số, quá rộng cho một cách "quý khí".
     if _moi_sao_mot_chi_loc((h_con, h_tai, h_quan), chis) and sum(1 for h in (nh_can[0], nh_can[1], nh_can[3]) if h in (h_con, h_tai, h_quan)) >= 2:
         them("tu_tru_ho_hoan_quy_khi", "tien_bac",
-             L("ccs.bt.ho_hoan", "Thực Thương, Tài tinh và Quan Sát đều có gốc trong bốn chi và lộ trên Thiên Can"), ("tich_cuc",))
+             L("ccs.bt.ho_hoan", "Thực Thương, Tài tinh và Quan Sát mỗi sao ngồi một chi Lộc riêng, có sao lộ trên Thiên Can"), ("tich_cuc",))
 
     # 10. Táo Thấp (tr. 199–201): Nhật chủ Thổ sinh tháng khô thiếu Thủy, hoặc tháng Đông thiếu Hỏa
     if h_nc == "Thổ":
