@@ -94,7 +94,7 @@ SO: dict[str, dict] = {
                    "84 câu Cốt Tuỷ Phú khớp từng chữ (giản ↔ phồn); phiên âm, nghĩa là nháp; chưa so bản khắc 1600")}},
     "tuvi_phi_hoa_kb.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "phi tinh tứ hoá — trường phái hiện đại"},
     "tuvi_phi_hoa_luong_672.json": {"mang": "tuvi", "muc": "luat_tom_y",
-                                    "ghi_chu": "PR #320 + Việc D (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát ngẫu nhiên 60 tượng đối chiếu bản in gốc Đài Loan (sửa 13/60 = 21,7% mục lệch ý/hướng); không nguyên văn, giữ trang"},
+                                    "ghi_chu": "PR #320 + Việc D toàn bộ 576 tượng (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát đủ 576/576 tượng (12 cung) đối chiếu bản in gốc Đài Loan (sửa 13 mục vòng mẫu 60 + 88 mục vòng soát toàn bộ = 101/576 mục lệch ý/hướng); không nguyên văn, giữ trang"},
     "tuvi_trung_chau_60_tinh_he.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                         "ghi_chu": "PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang"},
     "tuvi_trung_chau_cung.json": {"mang": "tuvi", "muc": "nhap_ai_cho_duyet",

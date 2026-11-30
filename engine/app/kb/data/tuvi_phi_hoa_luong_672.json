@@ -36,7 +36,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Lộc vào cung Quan Lộc",
-      "y_chinh": "Dễ gặp việc hợp sở thích, đi làm thấy vui, nhiều ý tưởng; điểm yếu là sức bền — việc không thích thì dễ chán, muốn đổi nghề. Hợp nghề có tay nghề riêng hoặc làm tự do.",
+      "y_chinh": "Dễ gặp việc hợp sở thích, đi làm vui và nhiều ý tưởng; hợp nghề có tay nghề riêng hoặc làm tự do, nhưng việc không thích dễ chán. Bạn đời cởi mở, được lòng người; nên giữ ranh giới rõ ngoài hôn nhân.",
       "linh_vuc": [
         "cong_viec",
         "tinh_cam"
@@ -66,7 +66,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Quyền vào cung Quan Lộc",
-      "y_chinh": "Mang vào công việc sự tự tin, nhiều sáng kiến và khả năng xoay xở khi tình thế đổi.",
+      "y_chinh": "Mang vào công việc sự tự tin, chủ động, nhiều mưu lược và khả năng xoay xở linh hoạt. Rất hợp vai trò mở lối, lập kế hoạch, dẫn dắt hoặc thực thi chuyên môn sâu; với bạn đời nên bớt cứng rắn, áp đặt.",
       "linh_vuc": [
         "cong_viec",
         "tinh_net"
@@ -81,7 +81,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Quyền vào cung Mệnh",
-      "y_chinh": "Việc làm có lực đẩy: dễ được cất nhắc, mở rộng quy mô, hợp vai dẫn dắt hay phát triển cái mới — nhất là khi có chuyên môn vững. Khi gặp Kỵ thì việc nặng và mệt.",
+      "y_chinh": "Công việc có lực đẩy mạnh, dễ được cất nhắc và mở rộng quy mô; hợp vai trò dẫn dắt, khai mở hướng mới, nhất là khi nắm vững chuyên môn. Gặp giai đoạn nhiều áp lực thì khối lượng việc nặng và tốn sức hơn, cần phân bổ nhịp làm hợp lý.",
       "linh_vuc": [
         "cong_viec"
       ],
@@ -140,7 +140,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Công việc nặng, áp lực, giờ làm dài, dễ mỏi mệt vì làm nhiều mà ít được ghi nhận. Nên chú ý nghỉ ngơi có lịch; hợp chỗ làm ổn định hoặc buôn bán nhỏ.",
+      "y_chinh": "Công việc nặng, giờ làm kéo dài, hay phải tự ôm đồm nhiều đầu việc nên dễ mỏi mệt vì làm nhiều mà ít được ghi nhận. Nên chọn môi trường ổn định hoặc buôn bán nhỏ, sắp xếp lịch nghỉ rõ ràng và tránh xa cờ bạc, đầu cơ.",
       "linh_vuc": [
         "cong_viec",
         "suc_khoe"
@@ -256,7 +256,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Tiền kiếm được thường nhọc công hoặc lãi mỏng; hợp lương cố định. Nên chú ý tính toán kỹ, tăng thu giảm chi, và tránh cờ bạc, ăn chơi khi gặp sao tiền bất ngờ hoá Kỵ.",
+      "y_chinh": "Tiền kiếm được thường nhọc công hoặc lãi mỏng, hợp nhất là làm công hưởng lương cố định; đôi lúc ngại tính toán chuyện tiền bạc. Nên ghi chép thu chi chặt chẽ, tăng thu giảm chi và tuyệt đối tránh cờ bạc hay ăn chơi sa đà.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -330,7 +330,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Khoa vào cung Quan Lộc",
-      "y_chinh": "Công việc đi đều là may — đừng tham lớn hay đòi lãi cao. Hợp kế hoạch, kế toán, văn phòng, chỗ làm ổn định.",
+      "y_chinh": "Công việc và tài chính đi đều, êm ả đã là điều đáng quý — không nên tham mở rộng quá đà hay đòi hỏi lãi suất cao. Hợp các việc về truyền thông, quảng cáo hoặc làm công ăn lương ổn định dài lâu.",
       "linh_vuc": [
         "cong_viec",
         "tien_bac"
@@ -360,7 +360,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Nên chú ý tránh việc cần vốn lớn mà thu hồi chậm. Hợp buôn bán nhỏ không ôm hàng, dịch vụ (môi giới, kỹ thuật, tư vấn) hoặc lương cố định.",
+      "y_chinh": "Không hợp các ngành sản xuất cần vốn lớn, tồn kho nhiều và thu hồi chậm. Nên chọn buôn bán nhỏ gọn không ôm hàng, làm dịch vụ chuyên môn như môi giới, kỹ thuật, tư vấn, kế toán hoặc hưởng lương cố định; tránh cờ bạc, đầu cơ.",
       "linh_vuc": [
         "tien_bac",
         "cong_viec"
@@ -375,7 +375,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Kỵ vào cung Tài Bạch",
-      "y_chinh": "Việc làm ăn chủ yếu lãi mỏng, kiếm được nhờ chịu khó. Nên chú ý không đầu tư lớn khó thu hồi, không ôm hàng; lương cố định là chắc nhất.",
+      "y_chinh": "Việc làm ăn chủ yếu lãi mỏng, kiếm được nhờ cần cù bền sức; hưởng lương cố định là phương án vững vàng nhất. Nên tránh đầu tư lớn khó thu hồi, không ôm hàng tồn kho và tuyệt đối không tham gia cờ bạc hay đầu cơ.",
       "linh_vuc": [
         "tien_bac",
         "cong_viec"
@@ -446,7 +446,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": true,
       "dieu_kien": "Cung Tài Bạch tự hoá Lộc (sao hoá Lộc nằm ngay tại cung Tài Bạch)",
-      "y_chinh": "Tiền mặt đến dễ nên cũng đi nhanh, ít kế hoạch. Hợp buôn bán thu tiền hằng ngày, miễn là tự đặt kỷ luật chi tiêu và gửi tiết kiệm đều.",
+      "y_chinh": "Tiền mặt vào dễ nên cũng dễ chi tay thoải mái, thiếu kế hoạch giữ tiền; hợp kinh doanh thu tiền mặt hằng ngày. Nên hạn chế mang nhiều tiền trong người, trích tiết kiệm ngay khi có thu nhập và cẩn thận kẻo dễ bị lợi dụng tiền bạc.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -560,12 +560,12 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phúc Đức phi Hoá Lộc vào cung Phu Thê",
-      "y_chinh": "Tình cảm mềm mỏng, dễ say đắm; nên chú ý để tình cảm không làm lơi việc và giữ ranh giới rõ ngoài hôn nhân. Làm việc hay hợp khách hàng là người khác giới; đôi khi có lộc bất ngờ.",
+      "y_chinh": "Tình cảm mềm mỏng, sau cưới nhiều mặt thuận lợi, việc làm ăn và công việc của bạn đời đều hanh thông, hợp khách hàng khác giới. Nên giữ ranh giới rõ trong quan hệ để tình cảm không làm lơi công việc.",
       "linh_vuc": [
         "tinh_cam",
         "tien_bac"
       ],
-      "huong": "can_chu_y",
+      "huong": "trung_tinh",
       "trang": "tr. 23",
       "tom_y": true
     },
@@ -951,7 +951,7 @@
       "den_cung": "Phúc Đức",
       "tu_hoa": true,
       "dieu_kien": "Cung Phúc Đức tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Phúc Đức)",
-      "y_chinh": "Tâm trạng hay lên xuống không rõ vì sao, thích ghét đổi nhanh, ít kiên nhẫn. Nên chú ý giữ nhịp sống điều độ, nghỉ ngơi đủ và đi khám định kỳ.",
+      "y_chinh": "Tâm trạng hay lên xuống, dễ đổi ý và thiếu kiên nhẫn nên dễ quyết định theo cảm tính. Nên giữ nhịp sống điều độ, bình tĩnh trước việc lớn, tránh cờ bạc, đầu cơ và chủ động khám sức khoẻ định kỳ.",
       "linh_vuc": [
         "tinh_net",
         "suc_khoe"
@@ -1008,7 +1008,7 @@
       "den_cung": "Phu Thê",
       "tu_hoa": true,
       "dieu_kien": "Cung Phu Thê tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Phu Thê)",
-      "y_chinh": "Hôn nhân dễ thiếu vun đắp, ít gần nhau. Nên chú ý dành thời gian cho nhau để tình cảm không nguội.",
+      "y_chinh": "Hôn nhân dễ thiếu vun đắp hoặc ít gần nhau nên tình cảm dễ nguội lạnh, bằng mặt không bằng lòng. Nên chủ động dành thời gian chăm chút đời sống chung, trò chuyện cởi mở và tránh xa cờ bạc, đầu cơ.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -1064,7 +1064,7 @@
       "den_cung": "Thiên Di",
       "tu_hoa": true,
       "dieu_kien": "Cung Thiên Di tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Thiên Di)",
-      "y_chinh": "Thẳng tính nhưng thiếu khéo, hay xuề xoà, dễ quên bài học cũ, ít đề phòng người. Có người thì ngại giao du, sống tách biệt. Nên chú ý cẩn thận hơn khi giao tiếp bên ngoài.",
+      "y_chinh": "Thẳng tính nhưng dễ xuề xoà, ít đề phòng và hay quên bài học cũ; có người lại ngại giao du, sống khép kín. Nên rèn thói quen lắng nghe, rút kinh nghiệm sau mỗi việc, giữ chừng mực khi giao tiếp và tuyệt đối tránh cờ bạc, đầu cơ.",
       "linh_vuc": [
         "tinh_net",
         "ban_be"
@@ -1294,7 +1294,7 @@
       "den_cung": "Tật Ách",
       "tu_hoa": false,
       "dieu_kien": "Can cung Điền Trạch phi Hoá Kỵ vào cung Tật Ách",
-      "y_chinh": "Việc nhà dễ rối, áp lực kinh tế và việc gia đình nhiều, khó ở yên một chỗ. Nên chú ý sắp xếp việc nhà rõ ràng; không hợp vừa ở vừa buôn bán.",
+      "y_chinh": "Việc nhà dễ rối, áp lực kinh tế và gia đình nhiều, khó ở yên một chỗ; không hợp vừa ở vừa buôn bán. Nên giữ nhà sáng sủa, thoáng khí, sống tiết kiệm, ưu tiên làm công ổn định rồi làm thêm.",
       "linh_vuc": [
         "nha_cua",
         "gia_dao"
@@ -1309,7 +1309,7 @@
       "den_cung": "Điền Trạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Điền Trạch",
-      "y_chinh": "Tâm trạng dễ buồn lâu, ngại ra ngoài, ít giao du. Nên chú ý chăm sức khoẻ có lịch, đi khám định kỳ và tập ra ngoài gặp người.",
+      "y_chinh": "Tâm trạng dễ trầm lắng kéo dài, ngại ra ngoài giao tiếp, không khí trong nhà đôi lúc tù túng và sức khoẻ dễ tích tụ mệt mỏi. Nên sắp xếp lại lối đi trong nhà cho thoáng, chăm vận động ngoài trời gần thiên nhiên và đi khám định kỳ.",
       "linh_vuc": [
         "suc_khoe",
         "tinh_net",
@@ -1433,7 +1433,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Huynh Đệ",
-      "y_chinh": "Thể trạng cần chăm, tâm trạng dễ trầm, ít giao tiếp. Nên chú ý duy trì vận động và dưỡng sức đều, đi khám định kỳ.",
+      "y_chinh": "Thể trạng cần được chăm chút, tâm trạng dễ trầm và ít muốn xã giao; không gian làm việc đôi khi chưa thật thoáng đãng. Nên sống cần kiệm, ưu tiên sự ổn định, giữ nếp vận động dưỡng sinh đều đặn và đi khám định kỳ.",
       "linh_vuc": [
         "suc_khoe",
         "tinh_net"
@@ -1463,7 +1463,7 @@
       "den_cung": "Điền Trạch",
       "tu_hoa": true,
       "dieu_kien": "Cung Điền Trạch tự hoá Quyền (sao hoá Quyền nằm ngay tại cung Điền Trạch)",
-      "y_chinh": "Nhà trông thịnh nhưng mỗi người một ý, ai cũng muốn đứng đầu. Nên chú ý giữ sự đồng lòng trong nhà.",
+      "y_chinh": "Gia đình nhìn bên ngoài có vẻ thịnh nhưng dễ mỗi người một ý, ai cũng muốn đứng đầu nên thiếu gắn kết. Nên thống nhất kế hoạch chung, giữ sự đồng lòng và đặt kỷ luật tiết kiệm đều đặn để nhà vững.",
       "linh_vuc": [
         "gia_dao"
       ],
@@ -1492,7 +1492,7 @@
       "den_cung": "Điền Trạch",
       "tu_hoa": true,
       "dieu_kien": "Cung Điền Trạch tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Điền Trạch)",
-      "y_chinh": "Tiền trong nhà dễ hao ngầm. Nên chú ý giữ nhà sáng sủa, gọn gàng, bỏ đồ không dùng; giữ gắn kết người nhà; dễ chuyển nhà nhiều lần.",
+      "y_chinh": "Tiền trong nhà dễ hao ngầm, dễ chuyển chỗ ở nhiều lần, duyên đứng tên nhà đất mỏng. Nên giữ nhà sáng thoáng, bỏ đồ thừa, gắn kết người nhà, ưu tiên thu nhập ổn định và cân nhắc kỹ khi đứng tên tài sản.",
       "linh_vuc": [
         "nha_cua",
         "gia_dao",
@@ -1613,7 +1613,7 @@
       "den_cung": "Tật Ách",
       "tu_hoa": true,
       "dieu_kien": "Cung Tật Ách tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Tật Ách)",
-      "y_chinh": "Dễ làm quá sức hoặc bận mà không ra việc, thiếu kiên nhẫn, hay luống cuống. Nên chú ý nghỉ đủ, có triệu chứng thì đi khám sớm, đừng để kéo dài.",
+      "y_chinh": "Dễ làm việc quá sức hoặc bận rộn thiếu định hướng, tâm trạng hay lên xuống thất thường và dễ luống cuống. Nên ưu tiên công việc làm công ổn định, tránh đầu tư lớn mạo hiểm, nghỉ ngơi đủ và có dấu hiệu bất thường thì đi khám sớm.",
       "linh_vuc": [
         "suc_khoe",
         "tinh_net"
@@ -1714,11 +1714,11 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Kỵ vào cung Phụ Mẫu",
-      "y_chinh": "Lá số tốt thì có bạn ham học, hiếu thảo; lá số yếu thì nên chú ý chọn bạn biết cư xử. Bạn thân hay ở xa, ít gặp — nên chủ động giữ liên lạc.",
+      "y_chinh": "Ít bạn bè, bạn thân thường ở xa ít gặp; nếu chọn bạn không kỹ dễ gặp người thiếu tế nhị, hay sinh lời ra tiếng vào, bạn đời cũng dễ nóng vội. Nên chọn người chân thành để chơi, tránh chuyện thị phi và chủ động giữ liên lạc với bạn thân.",
       "linh_vuc": [
         "ban_be"
       ],
-      "huong": "trung_tinh",
+      "huong": "can_chu_y",
       "trang": "tr. 29",
       "tom_y": true
     },
@@ -1728,7 +1728,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Cha mẹ trọng tình nghĩa, quan tâm bạn bè của mình; thi cử, cạnh tranh không thuận lắm — nên chú ý chuẩn bị kỹ.",
+      "y_chinh": "Cha mẹ trọng tình nghĩa nhưng ít hỗ trợ được về quan hệ xã hội; thi cử, cạnh tranh kém thuận. Nên chuẩn bị kỹ trước kỳ thi, giữ lời ăn tiếng nói chừng mực và tránh kết giao bạn xấu hay tiêu xài phung phí.",
       "linh_vuc": [
         "gia_dao",
         "hoc_hanh"
@@ -1758,7 +1758,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Lộc vào cung Nô Bộc",
-      "y_chinh": "Hoà được với bạn của con; con có duyên, được khen; bạn đời gần con; đời sống vợ chồng êm.",
+      "y_chinh": "Dễ hoà cùng bạn của con và có bạn lệch tuổi; con có duyên, được khen, gần gũi bạn đời; đời sống vợ chồng êm ấm. Nếu hùn hạp làm ăn thì nên tránh đối tác chỉ hào nhoáng bề ngoài mà thiếu thực chất.",
       "linh_vuc": [
         "con_cai",
         "tinh_cam"
@@ -1787,7 +1787,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Quyền vào cung Nô Bộc",
-      "y_chinh": "Nên chú ý con thích đứng đầu, dễ vướng chuyện; dạy con biết nhường.",
+      "y_chinh": "Con có xu hướng thích đứng đầu, dễ tự kéo rắc rối vào mình; chuyện hùn hạp làm ăn cũng dễ gặp cảnh bề ngoài bóng bẩy nhưng thiếu thực chất. Nên dạy con biết nhường nhịn và kiểm tra kỹ năng lực đối tác trước khi góp vốn.",
       "linh_vuc": [
         "con_cai"
       ],
@@ -1845,7 +1845,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Nên chú ý bạn bè của con; con nhỏ quấn bạn đời. Hùn hạp làm ăn khó có lời — nên cân nhắc.",
+      "y_chinh": "Con nhỏ hay quấn bạn đời nhưng thể trạng dễ yếu và cần để ý nhóm bạn chơi cùng; hùn hạp làm ăn khó có lời hoặc dễ bị đối tác tự ý trục lợi. Nên đưa con đi khám định kỳ, tránh góp vốn chung và chủ động lo sức khoẻ khi lớn tuổi.",
       "linh_vuc": [
         "con_cai",
         "tien_bac"
@@ -1947,7 +1947,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Tử Tức",
-      "y_chinh": "Ông bà cưng cháu; mình dạy con chưa đúng cách — nên tìm thêm cách.",
+      "y_chinh": "Ông bà rất thương cháu, nhưng cách mình dạy con dễ lúng túng hoặc quá gay gắt, khó tạo tấm gương gần gũi. Nên học thêm phương pháp nuôi dạy mềm mỏng, kiên nhẫn lắng nghe và làm gương từ việc nhỏ mỗi ngày.",
       "linh_vuc": [
         "con_cai",
         "gia_dao"
@@ -2020,7 +2020,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": true,
       "dieu_kien": "Cung Nô Bộc tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Nô Bộc)",
-      "y_chinh": "Tình bạn khó bền, ít người tri kỷ. Nên chú ý tự xem lại cách mình đối đãi với bạn.",
+      "y_chinh": "Tình bạn khó bền, ít tri kỷ và khi cần cũng khó trông cậy; dễ rơi vào cảnh làm trung gian rồi mang rắc rối vào thân. Nên tự xem lại cách đối đãi với bạn bè, giữ sự chân thành và tránh xen vào chuyện tranh chấp của người khác.",
       "linh_vuc": [
         "ban_be"
       ],
@@ -2093,7 +2093,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": true,
       "dieu_kien": "Cung Tử Tức tự hoá Lộc (sao hoá Lộc nằm ngay tại cung Tử Tức)",
-      "y_chinh": "Con tự lo được; mình dễ lơ là việc dạy con. Gặp sao đào hoa thì nên chú ý giữ chừng mực trong tình cảm.",
+      "y_chinh": "Con có khả năng tự lo nhưng cha mẹ lại dễ thiếu kiên nhẫn, lơ là việc dạy dỗ; chuyện hợp tác làm ăn chỉ hợp ngắn hạn, khó đi đường dài. Nên dành thời gian kèm cặp con, tránh hùn hạp lâu dài và giữ chừng mực trong tình cảm.",
       "linh_vuc": [
         "con_cai",
         "tinh_cam"
@@ -2108,7 +2108,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": true,
       "dieu_kien": "Cung Tử Tức tự hoá Quyền (sao hoá Quyền nằm ngay tại cung Tử Tức)",
-      "y_chinh": "Con có cái tôi lớn, khó dạy; nên chú ý tìm cách dạy hợp với con.",
+      "y_chinh": "Con có cái tôi lớn, hiếu động, đôi lúc bướng bỉnh khiến việc dạy dỗ dễ lúng túng; hợp tác làm ăn cũng chỉ hợp ngắn hạn chứ khó bền lâu. Nên tìm cách trao đổi tôn trọng với con và hạn chế góp vốn hùn hạp dài hạn.",
       "linh_vuc": [
         "con_cai"
       ],
@@ -2136,7 +2136,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": true,
       "dieu_kien": "Cung Tử Tức tự hoá Kỵ (sao hoá Kỵ nằm ngay tại cung Tử Tức)",
-      "y_chinh": "Dạy con chưa đủ thời gian hoặc chưa đúng cách, con dễ không theo ý mình. Nên chú ý dành thời gian cho con và tự lo kế hoạch cho tuổi về già; hùn hạp làm ăn khó bền.",
+      "y_chinh": "Cách dạy con dễ thiếu nhất quán khiến con xa cách, nghe không lọt tai; hùn hạp làm ăn khó bền; tình cảm dễ thiếu chọn lọc. Nên dành thời gian lắng nghe con, giữ sinh hoạt vợ chồng điều độ và tự chuẩn bị kế hoạch cho tuổi về già.",
       "linh_vuc": [
         "con_cai",
         "tien_bac"
@@ -2385,7 +2385,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Huynh Đệ phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Có khi phải gánh vì anh em, áp lực tiền bạc. Nên chú ý tính toán kỹ, tiết kiệm, chịu khó; hợp làm công hoặc buôn bán nhỏ, dịch vụ.",
+      "y_chinh": "Có khi phải gánh vác vì anh em, dễ gặp áp lực tiền bạc và đầu tư khó thu hồi. Nên tính toán kỹ, tiết kiệm, tránh đổ vốn vào ngành sản xuất hay ôm hàng; hợp đi làm ổn định, buôn bán nhỏ hoặc dịch vụ.",
       "linh_vuc": [
         "gia_dao",
         "tien_bac"
@@ -2506,7 +2506,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Bận rộn, áp lực, việc nặng, dễ quá sức; tính nói là làm. Nên chú ý nghỉ ngơi có lịch, đi khám định kỳ để sớm nhận ra mệt mỏi kéo dài, và giữ tâm trạng ổn định.",
+      "y_chinh": "Công việc hay bận rộn, áp lực nặng và dễ quá sức; nếu kinh doanh không nên mở mặt bằng quá lớn hay đầu tư ngành thu hồi chậm. Nên phân bổ lịch nghỉ hợp lý, duy trì vận động dưỡng sinh dài lâu và đi khám định kỳ.",
       "linh_vuc": [
         "suc_khoe",
         "cong_viec"
@@ -2686,7 +2686,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Huynh Đệ phi Hoá Quyền vào cung Tài Bạch",
-      "y_chinh": "Có anh chị em kiếm tiền giỏi; bản thân tài chính tốt, tiền ra vào lớn; biết xoay thì tiền sinh tiền.",
+      "y_chinh": "Có anh chị em kiếm tiền giỏi; bản thân tài chính mạnh, tiền ra vào lớn, biết xoay vòng thì tiền sinh tiền. Rất hợp kinh doanh thu tiền mặt xoay nhanh; coi trọng đời sống vật chất nên tránh chi tiêu xa xỉ.",
       "linh_vuc": [
         "tien_bac",
         "gia_dao"
@@ -2760,11 +2760,11 @@
       "den_cung": "Tật Ách",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Lộc vào cung Tật Ách",
-      "y_chinh": "Tiền đến nhẹ nhàng, tiện tay nên ít động lực kiếm thêm; nên chú ý lập kế hoạch và có ý thức về tiền. Hợp lương cao, lương theo doanh số.",
+      "y_chinh": "Tiền bạc đến khá nhẹ nhàng, đời sống vật chất thoải mái; hợp hưởng lương cao theo doanh số hoặc kinh doanh thực phẩm sức khoẻ, làm đẹp, dưỡng sinh, giải trí. Vì dễ tiện tay nên vẫn cần tập thói quen lập kế hoạch tài chính.",
       "linh_vuc": [
         "tien_bac"
       ],
-      "huong": "trung_tinh",
+      "huong": "thuan",
       "trang": "tr. 36",
       "tom_y": true
     },
@@ -2862,7 +2862,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Tài Bạch",
-      "y_chinh": "Kiếm tiền dễ quá sức, có lúc túng; chi tiêu dễ thiếu kế hoạch. Nên chú ý dành một khoản cho chăm sóc sức khoẻ và đi khám định kỳ; hợp dịch vụ.",
+      "y_chinh": "Kiếm tiền dễ vất vả quá sức hoặc dính công việc có nguy cơ chấn thương; không hợp ngành sản xuất hay dự án thu hồi chậm. Nên chọn dịch vụ hoặc tiệm nhỏ gọn, giữ an toàn lao động, lập quỹ dự phòng y tế và đi khám định kỳ.",
       "linh_vuc": [
         "tien_bac",
         "suc_khoe"
@@ -3061,7 +3061,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Khoa vào cung Huynh Đệ",
-      "y_chinh": "Tiền về đều mà chậm; nên lên kế hoạch kỹ rồi mới làm.",
+      "y_chinh": "Công việc tiến triển theo nhịp chậm mà đều, không bùng nổ nhưng giữ được sự bình ổn lâu dài. Phù hợp nhất là đi làm công ăn lương ở môi trường ổn định, tích luỹ từng bước vững chắc.",
       "linh_vuc": [
         "cong_viec",
         "tien_bac"
@@ -3105,12 +3105,12 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Huynh Đệ phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Có anh em tận tuỵ với nghề. Bản thân hợp làm công ổn định, buôn bán nhỏ không ôm hàng, hoặc dịch vụ; làm đúng phận sự, tính kỹ rồi mới làm.",
+      "y_chinh": "Có anh em tận tuỵ với nghề. Bản thân nên giữ phận, đi từng bước chắc, tránh đầu tư vào ngành sản xuất hay dự án thu hồi vốn chậm; hợp đi làm ổn định, buôn bán nhỏ thu tiền mặt không ôm hàng, hoặc làm dịch vụ.",
       "linh_vuc": [
         "cong_viec",
         "gia_dao"
       ],
-      "huong": "trung_tinh",
+      "huong": "can_chu_y",
       "trang": "tr. 38",
       "tom_y": true
     },
@@ -3225,7 +3225,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Chỗ làm chật hoặc điều kiện kém, việc hay quá tải, không vừa ý. Nên chú ý an toàn lao động và nghỉ ngơi; hợp làm công ổn định hoặc dịch vụ.",
+      "y_chinh": "Điều kiện chỗ làm dễ chật hẹp, việc hay quá tải; không hợp mở xưởng sản xuất hay bỏ vốn vào ngành thu hồi chậm. Nên ưu tiên làm công ổn định hoặc nghề dịch vụ gọn nhẹ, chú ý an toàn lao động, nghỉ ngơi đủ và đi khám định kỳ.",
       "linh_vuc": [
         "cong_viec",
         "suc_khoe"
@@ -3448,7 +3448,7 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Kỵ vào cung Phu Thê",
-      "y_chinh": "Thương bạn đời sâu, dồn hết lòng. Lá số yếu thì tình cảm dễ trái ý, nhiều phiền. Nên chú ý giữ chừng mực, tránh cờ bạc, đầu cơ; hợp làm công hoặc dịch vụ không ôm vốn.",
+      "y_chinh": "Thương bạn đời sâu, dồn nhiều tâm sức; khi vận kém tình cảm dễ trái ý, nhiều phiền muộn. Nên giữ chừng mực, tránh cờ bạc, đầu cơ; hợp đi làm ổn định, dịch vụ hoặc buôn bán hàng thiết yếu, không nên chỉ dựa vào một mặt hàng đơn lẻ.",
       "linh_vuc": [
         "tinh_cam",
         "cong_viec"
@@ -3463,7 +3463,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Bạn đời cố chấp, khó nói chuyện, hay can thiệp; hôn nhân nhiều điều phải nhẫn. Nên chú ý cưới khi đã đủ chín, học cách trò chuyện bình tĩnh, và tránh cờ bạc, đầu cơ.",
+      "y_chinh": "Bạn đời dễ cố chấp, khó trao đổi hoặc hay can thiệp; chuyện tình cảm dễ gặp rắc rối từ người ngoài, khó giấu kín. Nên kết hôn khi đã đủ chín, chọn người kỹ, trò chuyện bình tĩnh và tránh cờ bạc, đầu cơ.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3645,12 +3645,12 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phúc Đức phi Hoá Quyền vào cung Tài Bạch",
-      "y_chinh": "Muốn kiếm nhiều và nhanh, hăng, nóng vội. Nên chú ý tránh cờ bạc, đầu cơ; hợp kiếm tiền bằng chuyên môn, kỹ thuật.",
+      "y_chinh": "Khao khát kiếm tiền mạnh, dám kiếm dám tiêu, làm việc năng nổ; hợp tạo thu nhập bằng chuyên môn hoặc kỹ năng riêng biệt. Nên tiết chế tâm lý ham làm lớn, tránh đầu cơ mạo hiểm để giữ thành quả bền.",
       "linh_vuc": [
         "tien_bac",
         "tinh_net"
       ],
-      "huong": "can_chu_y",
+      "huong": "trung_tinh",
       "trang": "tr. 42",
       "tom_y": true
     },
@@ -3750,7 +3750,7 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Quyền vào cung Phu Thê",
-      "y_chinh": "Hai vợ chồng cùng tính chuyện tiền thì thuận hơn, sau cưới thu nhập có thể tăng; chủ động kiếm tiền, dễ an cư. Nên chú ý tránh đầu cơ.",
+      "y_chinh": "Hai vợ chồng cùng bàn bạc quản lý tiền thì tài chính càng thuận, sau kết hôn thu nhập dễ tăng và sớm an cư. Hợp kinh doanh mua bán lớn hoặc hàng giá trị cao; có duyên với khoản thu ngoài luồng nhưng vẫn cần tính toán tỉnh táo.",
       "linh_vuc": [
         "tinh_cam",
         "tien_bac",
@@ -3766,7 +3766,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Quyền vào cung Tài Bạch",
-      "y_chinh": "Bạn đời nắm chuyện tiền và giúp mình kiếm tiền, sau cưới thu nhập khá hơn. Hợp xây dựng, môi giới nhà, đồ gia dụng. Nên chú ý tránh đầu cơ.",
+      "y_chinh": "Bạn đời nắm quyền quản tiền và hỗ trợ mình kiếm thu nhập tốt hơn sau khi kết hôn. Hợp các ngành xây dựng, môi giới nhà đất, nội thất hoặc đồ gia dụng; đôi lúc cũng có khoản thu bất ngờ ngoài lương.",
       "linh_vuc": [
         "tinh_cam",
         "tien_bac"
@@ -3825,7 +3825,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Kỵ vào cung Tài Bạch",
-      "y_chinh": "Tiền bạc dễ thành chuyện căng giữa hai vợ chồng, nói chuyện khó. Nên chú ý cẩn trọng khi quản lý tiền chung, đừng cùng làm chung một việc kinh doanh, và tránh cờ bạc, đầu cơ.",
+      "y_chinh": "Tiền bạc dễ gây căng thẳng, bất đồng hoặc lạnh nhạt giữa hai vợ chồng, đồng thời dễ hao tiền vì chuyện tình cảm bên ngoài. Nên quản lý tài chính rạch ròi, không làm ăn chung, tránh cờ bạc và đầu cơ.",
       "linh_vuc": [
         "tinh_cam",
         "tien_bac"
@@ -4121,7 +4121,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Quyền vào cung Quan Lộc",
-      "y_chinh": "Bạn đời giỏi, giúp mình thành việc; sau cưới làm ăn thuận; hợp lập gia đình trước rồi lập nghiệp.",
+      "y_chinh": "Bạn đời giỏi giang, giúp mình thành công; sau khi kết hôn công việc và thu nhập đều khởi sắc, hợp lập gia đình trước rồi gây dựng sự nghiệp. Rất hợp nghề chuyên môn độc đáo, có bản quyền hoặc xây dựng thương hiệu riêng.",
       "linh_vuc": [
         "cong_viec",
         "tinh_cam"
@@ -4180,7 +4180,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Bạn đời coi trọng sự nghiệp. Nên chú ý dành thời gian cho nhau để không xa cách, mỗi người nên làm việc riêng để tránh va chạm, và tránh cờ bạc, đầu cơ.",
+      "y_chinh": "Bạn đời coi trọng sự nghiệp, còn công việc dễ nhiều thử thách, vất vả mà ít được ghi nhận. Nên dành thời gian vun đắp để tránh xa cách hay người ngoài xen vào, mỗi người làm việc riêng và tránh cờ bạc, đầu cơ.",
       "linh_vuc": [
         "tinh_cam",
         "cong_viec"
@@ -4296,7 +4296,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Thiên Di phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Không giỏi lấy lòng, hay phải tự lực. Nên chú ý cẩn thận lời nói, đừng đứng ra thay người, đề phòng người không tốt; hợp công việc đi lại nhiều như vận tải.",
+      "y_chinh": "Không khéo lấy lòng người khác, hay phải tự xoay xở và dễ vướng chuyện rắc rối bên ngoài; hợp công việc di chuyển nhiều như vận tải. Nên giữ lời ăn tiếng nói, tránh đứng ra thay người, không mạo hiểm hay dính vào cờ bạc, đầu cơ.",
       "linh_vuc": [
         "cong_viec",
         "ban_be"
@@ -4399,7 +4399,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Trọng tình nghĩa, giữ lời, rộng tay nên chi nhiều, đời nhiều thăng trầm. Nên chú ý quản lý tiền, chọn người để giúp; thi cử, cạnh tranh cần chuẩn bị kỹ.",
+      "y_chinh": "Trọng tình nghĩa, giữ lời và rộng tay nên dễ chi nhiều, đời hay thăng trầm. Nên quản lý tiền chặt, tránh quá tin người, không hợp hùn hạp hay tự khởi nghiệp mà hợp đi làm ổn định; chú ý giữ sức khoẻ.",
       "linh_vuc": [
         "ban_be",
         "tien_bac"
@@ -4414,7 +4414,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Kỵ vào cung Mệnh",
-      "y_chinh": "Nên chú ý chọn bạn, đừng vì nể mà thiệt mình; dễ gặp bạn cố chấp hoặc đang khó, khó nói chuyện dễ sinh nghi. Thi cử, cạnh tranh cần chuẩn bị kỹ hơn.",
+      "y_chinh": "Dễ gặp bạn cố chấp hoặc khó nói chuyện, thi cử và cạnh tranh gặp nhiều cản trở. Nên chọn bạn kỹ, tránh hùn hạp làm ăn hay vay mượn tiền bạc với người quen kẻo chịu thiệt, và tập trung rèn chuyên môn vững để tự đứng trên chân mình.",
       "linh_vuc": [
         "ban_be"
       ],
@@ -4519,7 +4519,7 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Kỵ vào cung Phụ Mẫu",
-      "y_chinh": "Thẳng tính, vui buồn lộ ra mặt, không khéo lấy lòng; lá số tốt thì hiếu thảo, ham học. Nên chú ý lời nói kẻo vạ miệng, không đứng ra bảo lãnh, cho vay khi chưa chắc, và đọc thêm để có chiều sâu.",
+      "y_chinh": "Thẳng tính, vui buồn lộ ra mặt, không khéo lấy lòng; khi thuận thì hiếu thảo, ham học. Nên tiết chế lời nói, không đứng ra bảo lãnh, giữ sổ sách hùn hạp minh bạch, tránh vay ngân hàng quá sức và trau dồi chiều sâu.",
       "linh_vuc": [
         "tinh_net",
         "gia_dao",
@@ -4551,7 +4551,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Lộc vào cung Tử Tức",
-      "y_chinh": "Thương trẻ con, được lớp nhỏ quý, gần gũi con, nhà vui; hay đi ra ngoài; qua lại họ hàng nhiều; biết buông nên về sau an. Nên chú ý dạy con đến nơi, đừng chiều quá.",
+      "y_chinh": "Thương trẻ con, gần gũi con và họ hàng; hợp ra ngoài làm ăn, đi lại nhiều nên dễ kiếm tiền hơn. Biết buông nên về sau an nhàn; nên dạy con nghiêm túc kẻo chiều quá và giữ ranh giới rõ trong quan hệ bên ngoài.",
       "linh_vuc": [
         "con_cai",
         "gia_dao"
@@ -4566,7 +4566,7 @@
       "den_cung": "Mệnh",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Lộc vào cung Mệnh",
-      "y_chinh": "Con cái hiểu chuyện, có chí, gần mình — được nhờ con; hợp kinh doanh đồ trẻ em, giáo dục mầm non; hùn hạp thuận; về sau an.",
+      "y_chinh": "Con cái hiểu chuyện, có chí, gần gũi và hiếu thảo; hợp làm nghề liên quan đến trẻ em, bán hàng di chuyển bên ngoài hoặc hùn hạp làm ăn; về sau an nhàn. Vẫn nên giữ ranh giới chừng mực trong các mối quan hệ tình cảm.",
       "linh_vuc": [
         "con_cai",
         "cong_viec"
@@ -4581,7 +4581,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Mệnh phi Hoá Quyền vào cung Tử Tức",
-      "y_chinh": "Chăm lo dạy dỗ, quản con chặt — nên chú ý đừng quá nghiêm; khi hùn hạp hay nắm quyền.",
+      "y_chinh": "Chăm lo, bồi dưỡng và quản con chặt, nên tiết chế kẻo quá nghiêm; khi hùn hạp thường nắm quyền chủ động. Không hợp ngồi chờ cơ hội mà nên chủ động ra ngoài kiếm tiền, đồng thời giữ chừng mực trong đời sống riêng.",
       "linh_vuc": [
         "con_cai"
       ],
@@ -4685,7 +4685,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Lộc vào cung Tài Bạch",
-      "y_chinh": "Qua lại tiền bạc với người nhiều, hợp kinh doanh; làm ăn có duyên với khách, hay quen bạn làm kinh doanh, rộng rãi.",
+      "y_chinh": "Qua lại tiền bạc với nhiều người, có duyên với khách hàng và hay quen bạn làm kinh doanh rộng rãi. Rất hợp làm kinh doanh thu tiền mặt nhanh, thuận hợp tác làm ăn chung, đồng thời có lợi thế khi thi cử hay cạnh tranh.",
       "linh_vuc": [
         "tien_bac",
         "ban_be"
@@ -4715,7 +4715,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Quyền vào cung Tài Bạch",
-      "y_chinh": "Có bạn kiếm tiền giỏi; lá số tốt thì bạn bè giúp mình kiếm tiền; lá số yếu thì nên chú ý giữ tài sản cẩn thận. Cạnh tranh trong nghề gắt.",
+      "y_chinh": "Hay quen bạn bè làm ăn giỏi, rộng tay; khi gặp người phù hợp có thể hợp tác kiếm tiền tốt, hợp kinh doanh bán sỉ hoặc mặt hàng giá trị cao. Nên chuẩn bị kỹ năng lực vì áp lực cạnh tranh trong nghề khá gắt.",
       "linh_vuc": [
         "tien_bac",
         "ban_be"
@@ -4760,7 +4760,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Trọng nghĩa nên hay chi cho người, khó để dành, lãi mỏng. Nên chú ý quản lý tiền, hạn chế cho vay mượn qua lại để giữ cả tiền lẫn tình.",
+      "y_chinh": "Trọng tình nghĩa nên dễ chi cho người khác, lãi mỏng và khó giữ tiền; không hợp tự mở cơ sở lớn hay góp vốn làm chung vì dễ gặp đối tác kém thuận. Nên làm công ổn định, quản lý chi tiêu chặt và hạn chế cho vay mượn qua lại.",
       "linh_vuc": [
         "tien_bac",
         "ban_be"
@@ -4775,7 +4775,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Kỵ vào cung Tài Bạch",
-      "y_chinh": "Dễ gặp bạn so đo tiền bạc hoặc đang túng. Nên chú ý giữ sổ sách rõ ràng, đề phòng người có ý xấu với tiền của mình; cạnh tranh, ép giá trong nghề bất lợi.",
+      "y_chinh": "Dễ gặp người quen so đo tiền bạc hoặc đang túng thiếu; cạnh tranh ép giá trong nghề bất lợi, hùn hạp dễ phát sinh gian lận hoặc bị quỵt nợ. Nên giữ sổ sách minh bạch, hạn chế cho vay mượn và tránh góp vốn làm ăn chung.",
       "linh_vuc": [
         "tien_bac",
         "ban_be"
@@ -4805,7 +4805,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Lộc vào cung Tài Bạch",
-      "y_chinh": "Uy tín tốt nên vay mượn dễ; cha mẹ có điều kiện và giúp mình tiền; thuận học hành, thi cử.",
+      "y_chinh": "Uy tín tốt nên dễ giao dịch ngân hàng và xoay vòng vốn; cha mẹ có điều kiện, hỗ trợ tài chính; thuận học hành, thi cử và hợp buôn bán thu tiền mặt, nguồn tiền luân chuyển đều.",
       "linh_vuc": [
         "tien_bac",
         "gia_dao",
@@ -4821,11 +4821,11 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Quyền vào cung Phụ Mẫu",
-      "y_chinh": "Giao dịch tiền bạc nhiều, uy tín tốt với ngân hàng, khoản lớn.",
+      "y_chinh": "Giao dịch tiền bạc và làm việc với ngân hàng thường xuyên, giữ uy tín tốt với các khoản lớn; hợp nghề tài chính, ngân hàng. Tuy vậy vì trọng thể diện nên dễ chi phô trương, cần tránh cảnh bề ngoài sang trọng nhưng bên trong thiếu hụt.",
       "linh_vuc": [
         "tien_bac"
       ],
-      "huong": "thuan",
+      "huong": "trung_tinh",
       "trang": "tr. 49",
       "tom_y": true
     },
@@ -4879,7 +4879,7 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tài Bạch phi Hoá Kỵ vào cung Phụ Mẫu",
-      "y_chinh": "Chi nhiều, khó giữ tiền. Nên chú ý cân đối thu chi, hạn chế vay; người nợ mình hay trả chậm, trả thiếu — nên làm giấy tờ rõ.",
+      "y_chinh": "Chi tiêu nhiều, dễ phát sinh nợ ngân hàng dài hạn và khó giữ tiền; người vay mình dễ chậm trả hoặc mất khả năng hoàn trả. Nên cân đối thu chi kỹ, hạn chế vay mượn, và nếu kinh doanh thì nên giao dịch tiền mặt thay vì bán chịu.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -4893,7 +4893,7 @@
       "den_cung": "Tài Bạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Tài Bạch",
-      "y_chinh": "Cha mẹ tiết kiệm hoặc thu nhập đều, cũng hay lo chuyện tiền của mình. Nên chú ý vay vừa sức, trả đúng hẹn, không bảo lãnh, ký giấy cho người khác; việc học có thể phải tự lo.",
+      "y_chinh": "Cha mẹ tiết kiệm, hay lo chuyện tiền của mình; cho người khác vay dễ bị trả nhỏ giọt, dây dưa. Nên tránh bảo lãnh, ký giấy hộ, hạn chế dùng séc, đọc kỹ hợp đồng trước khi ký và sau cưới nên ra ở riêng.",
       "linh_vuc": [
         "tien_bac",
         "gia_dao",
@@ -5031,7 +5031,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Lộc vào cung Nô Bộc",
-      "y_chinh": "Được lòng người, hay giúp đỡ người; vui ở chỗ làm. Hợp kinh doanh cần đông khách, nơi đông người, coi trọng tiếng tốt và hậu mãi; hợp bán buôn, bán hàng trực tiếp, dịch vụ chuyên môn.",
+      "y_chinh": "Được lòng người, làm việc vui vẻ và là trợ thủ đắc lực giúp cấp trên kiếm tiền; hợp bán hàng nơi đông khách, bán buôn, bán trực tiếp hoặc dịch vụ chú trọng uy tín và hậu mãi. Thuận đường thăng tiến khi đi làm hơn là tự mở riêng.",
       "linh_vuc": [
         "cong_viec",
         "ban_be"
@@ -5061,7 +5061,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Quyền vào cung Nô Bộc",
-      "y_chinh": "Năng nổ, giúp người khác thành việc: giúp sếp, giúp đồng nghiệp, giúp cha mẹ trong công việc; hợp bán buôn, kinh doanh dựa vào uy tín. Lá số yếu thì nên chú ý đừng đặt mục tiêu quá sức.",
+      "y_chinh": "Năng nổ, giỏi hỗ trợ cấp trên, đồng nghiệp và gia đình thành việc; hợp bán buôn, khuyến mãi hoặc kinh doanh dựa vào uy tín. Đường thăng tiến khi làm trợ thủ thuận hơn tự lập nghiệp; nên giữ mục tiêu thực tế, tránh phô trương.",
       "linh_vuc": [
         "cong_viec",
         "ban_be"
@@ -5121,7 +5121,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Lá số không mạnh thì hợp làm công hoặc buôn bán nhỏ hơn làm chủ. Nên chú ý cách làm cho đúng trọng tâm, đề phòng bị bạn xấu kéo theo, và không nên hùn hạp.",
+      "y_chinh": "Đi làm công hoặc buôn bán nhỏ mặt hàng tiêu dùng thiết yếu sẽ vững hơn làm chủ, tránh cảnh tốn sức mà kết quả ít. Nên tập trung đúng trọng tâm, đề phòng bạn xấu kéo theo, không hùn hạp làm ăn và cẩn thận nợ khó đòi.",
       "linh_vuc": [
         "cong_viec",
         "ban_be"
@@ -5241,7 +5241,7 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Kỵ vào cung Phụ Mẫu",
-      "y_chinh": "Không khéo chiều lòng người, làm nhiều mà ít được ghi nhận, có lúc thấy việc quá sức. Nên chú ý tìm chỗ làm ổn định; việc học thêm trong lúc đi làm và việc giấy tờ, cơ quan nhà nước không thuận lắm — chuẩn bị kỹ hơn.",
+      "y_chinh": "Không khéo lấy lòng người trên, làm nhiều dễ ít được ghi nhận và công việc, thu nhập dễ lên xuống thất thường. Nên tìm việc ổn định ở cơ quan nhà nước hoặc doanh nghiệp lớn, và tránh hùn hạp làm ăn với người thiếu vốn.",
       "linh_vuc": [
         "cong_viec",
         "hoc_hanh"
@@ -5256,7 +5256,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Cha mẹ gắn bó với nghề, công việc ổn định, cũng hay lo việc của mình; người trên đặt áp lực công việc. Nên chú ý chăm lo cha mẹ chu đáo; việc học cần cố gắng nhiều.",
+      "y_chinh": "Cha mẹ tận tâm với nghề, hay lo cho công việc của mình; cấp trên dễ tạo áp lực, việc học có thể phải vừa học vừa làm. Nên chăm lo cha mẹ chu đáo và kiểm tra kỹ hợp đồng, giấy tờ kẻo vướng rắc rối.",
       "linh_vuc": [
         "cong_viec",
         "gia_dao",
@@ -5361,7 +5361,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Quan Lộc phi Hoá Kỵ vào cung Tử Tức",
-      "y_chinh": "Công việc kéo cả nhà cùng bận; hùn hạp cần để tâm. Nên chú ý tìm chỗ làm ổn định và tách chỗ ở với chỗ kinh doanh.",
+      "y_chinh": "Công việc dễ kéo cả nhà cùng bận rộn, thu nhập dễ biến động nếu làm lớn. Nên ưu tiên chỗ làm ổn định ở cơ quan, doanh nghiệp lớn hoặc buôn bán nhỏ thu tiền mặt hàng tiêu dùng, tách riêng chỗ ở với cửa hàng và tránh hùn hạp.",
       "linh_vuc": [
         "cong_viec",
         "gia_dao"
@@ -5376,7 +5376,7 @@
       "den_cung": "Quan Lộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Kỵ vào cung Quan Lộc",
-      "y_chinh": "Con nặng chí sự nghiệp; hùn hạp khó phát triển, cạnh tranh trong nghề bất lợi — nên chú ý cân nhắc kỹ trước khi góp vốn chung.",
+      "y_chinh": "Con nặng chí sự nghiệp nhưng chuyện hùn hạp làm ăn của bạn lại khó phát triển, cạnh tranh cùng ngành bất lợi, đồng thời dễ gặp rủi ro bất ngờ về sức khoẻ. Nên cân nhắc kỹ trước khi góp vốn chung, cẩn thận khi đi lại và đi khám định kỳ.",
       "linh_vuc": [
         "con_cai",
         "cong_viec"
@@ -5637,12 +5637,12 @@
       "den_cung": "Tật Ách",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phúc Đức phi Hoá Lộc vào cung Tật Ách",
-      "y_chinh": "Thoải mái, thích hưởng thụ, ngại vận động; sống an nhiên. Nên chú ý đừng để lười thành nếp, nuôi một mục tiêu cho mình.",
+      "y_chinh": "Tính tình thoải mái, ôn hoà, dễ gần, gia vận ổn và ít ốm đau; thích cuộc sống thong thả, an nhiên. Nên duy trì vận động đều và đặt mục tiêu rõ ràng để sự nhàn nhã không biến thành nếp ngại cố gắng.",
       "linh_vuc": [
         "tinh_net",
         "suc_khoe"
       ],
-      "huong": "can_chu_y",
+      "huong": "trung_tinh",
       "trang": "tr. 54",
       "tom_y": true
     },
@@ -5740,7 +5740,7 @@
       "den_cung": "Phúc Đức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Phúc Đức",
-      "y_chinh": "Môi trường sống nhiều áp lực, dễ mệt mỏi, tâm trạng hay trầm. Nên chú ý nghỉ ngơi, đi khám định kỳ để sớm nhận ra mệt mỏi kéo dài.",
+      "y_chinh": "Môi trường sống nhiều áp lực khiến tinh thần dễ trầm lắng, mệt mỏi và tốn kém cho việc chăm sóc sức khoẻ; cũng dễ sa đà thói quen xấu hại thân. Nên tránh thú vui quá độ, duy trì vận động dưỡng sinh, nghỉ ngơi và đi khám định kỳ.",
       "linh_vuc": [
         "suc_khoe",
         "tinh_net"
@@ -5967,7 +5967,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Kỵ vào cung Huynh Đệ",
-      "y_chinh": "Bạn đời chăm, tiết kiệm, đúng mực; hai người đều bận, ít thời gian bên nhau; sau cưới ít gặp anh em, bạn bè hơn. Nên chú ý làm mới hôn nhân, dành thời gian cho nhau.",
+      "y_chinh": "Bạn đời chăm chỉ, tiết kiệm, đúng mực nhưng cả hai dễ bận rộn, ít thời gian bên nhau nên hôn nhân dễ nhàm chán; sau cưới ít giao du hơn. Nên chủ động hâm nóng tình cảm và tránh hùn hạp làm ăn chung với anh em.",
       "linh_vuc": [
         "tinh_cam",
         "gia_dao"
@@ -6098,7 +6098,7 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Phu Thê",
-      "y_chinh": "Thể trạng gầy, cần chăm sức; đời sống vợ chồng dễ nhạt. Nên chú ý bồi dưỡng sức khoẻ, đi khám khi thấy mệt kéo dài, và vun đắp hôn nhân.",
+      "y_chinh": "Thể trạng thường gầy, sức bền có hạn, đời sống vợ chồng dễ nhạt; công việc và nơi làm cũng dễ biến động hoặc hay di chuyển. Nên bồi dưỡng thể lực, đi khám định kỳ khi mệt kéo dài, ổn định nếp làm việc và chủ động vun đắp tình cảm.",
       "linh_vuc": [
         "suc_khoe",
         "tinh_cam"
@@ -6356,12 +6356,12 @@
       "den_cung": "Tật Ách",
       "tu_hoa": false,
       "dieu_kien": "Can cung Thiên Di phi Hoá Lộc vào cung Tật Ách",
-      "y_chinh": "Thích đi chơi, du lịch, tận hưởng, ưa cái mới; dễ buông nhẹ. Nên chú ý đừng để thảnh thơi làm lơi trách nhiệm.",
+      "y_chinh": "Thích đi chơi xa, ưa cái mới, giỏi tự điều chỉnh tâm trạng nên ít gặp bệnh kéo dài, khi có chuyện cũng hay gặp người giúp và vượt qua êm thấm. Chỉ nên giữ nhịp kỷ luật vừa đủ để sự thảnh thơi không làm lơi trách nhiệm.",
       "linh_vuc": [
         "tinh_net",
         "di_lai"
       ],
-      "huong": "trung_tinh",
+      "huong": "thuan",
       "trang": "tr. 58",
       "tom_y": true
     },
@@ -6564,7 +6564,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phúc Đức phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Sợ cô đơn nên dễ giao du theo cảm tính. Nên chú ý chọn bạn bằng lý trí, đừng tích đồ đạc không dùng; hợp việc thiện nguyện.",
+      "y_chinh": "Sợ cô đơn nên dễ kết giao theo cảm tính, dễ tụ tập với nhóm bạn có thói quen chưa lành mạnh. Nên chọn bạn bằng lý trí, giữ ranh giới lành mạnh trong giao du; hợp tham gia việc thiện nguyện, giúp người.",
       "linh_vuc": [
         "ban_be",
         "tinh_net"
@@ -6700,7 +6700,7 @@
       "den_cung": "Phúc Đức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Phúc Đức",
-      "y_chinh": "Ngại đọc sách, học; người lớn hay lo hoặc có thói quen chưa tốt. Sau cưới nên ở riêng; nên chú ý hạn chế cho vay mượn và cẩn thận giấy tờ.",
+      "y_chinh": "Ngại đọc sách, thi cử kém thuận; người lớn dễ cố chấp theo thói quen riêng và hay lo, dễ sinh khoảng cách thế hệ. Nên ra ở riêng sau cưới, hạn chế cho vay mượn, chơi hụi và cẩn thận hợp đồng, giấy tờ, bảo lãnh.",
       "linh_vuc": [
         "hoc_hanh",
         "gia_dao",
@@ -6760,7 +6760,7 @@
       "den_cung": "Phúc Đức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Quyền vào cung Phúc Đức",
-      "y_chinh": "Con tự tin quá mức, khó bảo — nên tìm cách dạy hợp; hùn hạp có lời.",
+      "y_chinh": "Khi gia đạo thuận, con có tính tự lập và cầu tiến; nhưng nếu thiếu uốn nắn, con dễ tự mãn, bướng bỉnh và khó bảo. Chuyện hùn hạp làm ăn có triển vọng sinh lời, song vẫn nên chọn cách dạy con mềm mỏng mà kiên định.",
       "linh_vuc": [
         "con_cai",
         "tien_bac"
@@ -6907,11 +6907,11 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Khoa vào cung Phu Thê",
-      "y_chinh": "Tình cảm đi chậm mà sâu, lãng mạn; vợ chồng hiểu ý nhau.",
+      "y_chinh": "Tình cảm vợ chồng tiến triển chậm mà sâu, lãng mạn và hiểu ý nhau. Dù vậy vẫn nên giữ sự thẳng thắn, rõ ràng về các mối quan hệ cũ để đôi bên luôn tin tưởng và gắn bó lâu dài.",
       "linh_vuc": [
         "tinh_cam"
       ],
-      "huong": "thuan",
+      "huong": "trung_tinh",
       "trang": "tr. 61",
       "tom_y": true
     },
@@ -7023,11 +7023,11 @@
       "den_cung": "Phu Thê",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Khoa vào cung Phu Thê",
-      "y_chinh": "Hai người có thể sống xa nhau dù vẫn còn ràng buộc. Nên chú ý nói chuyện rõ với nhau về điều mỗi người cần.",
+      "y_chinh": "Dù có giai đoạn hai vợ chồng phải sống xa nhau vì hoàn cảnh thì danh phận và sự gắn bó chính thức vẫn được giữ nguyên; giữ liên lạc đều giúp tình cảm thêm bền.",
       "linh_vuc": [
         "tinh_cam"
       ],
-      "huong": "can_chu_y",
+      "huong": "trung_tinh",
       "trang": "tr. 61",
       "tom_y": true
     },
@@ -7159,7 +7159,7 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phu Thê phi Hoá Kỵ vào cung Tử Tức",
-      "y_chinh": "Bạn đời rất thương con. Nên chú ý vun đắp tình vợ chồng, đừng để hai người xa nhau, và giữ một lòng.",
+      "y_chinh": "Bạn đời rất thương và chăm lo cho con, nhưng tình cảm vợ chồng dễ nảy sinh khoảng cách hoặc bị người ngoài tác động. Sau khi kết hôn nên sống riêng thành gia đình nhỏ, chủ động vun đắp và giữ trọn một lòng.",
       "linh_vuc": [
         "tinh_cam",
         "con_cai"
@@ -7403,7 +7403,7 @@
       "den_cung": "Phụ Mẫu",
       "tu_hoa": false,
       "dieu_kien": "Can cung Thiên Di phi Hoá Kỵ vào cung Phụ Mẫu",
-      "y_chinh": "Hơi khép kín, ít nói, ít quan hệ xã hội, dễ theo ý người khác. Nên chú ý mở rộng hiểu biết, cẩn thận khi đi lại, giữ giấy tờ rõ ràng.",
+      "y_chinh": "Tính hơi khép kín, ít diễn đạt, quan hệ xã hội mỏng nên việc học hành, thi cử và giao tiếp bên ngoài dễ gặp trở ngại. Nên chủ động mở rộng hiểu biết, kiểm tra kỹ giấy tờ khi làm việc và cẩn thận lúc đi lại.",
       "linh_vuc": [
         "tinh_net",
         "di_lai"
@@ -7659,7 +7659,7 @@
       "den_cung": "Điền Trạch",
       "tu_hoa": false,
       "dieu_kien": "Can cung Nô Bộc phi Hoá Kỵ vào cung Điền Trạch",
-      "y_chinh": "Nên chú ý chọn bạn, trông nhà cửa cẩn thận, giữ khoảng cách với hàng xóm hay sinh chuyện. Hợp kinh doanh nghỉ dưỡng, cà phê, hàng tiêu dùng, đồ dùng hằng ngày.",
+      "y_chinh": "Hợp kinh doanh cà phê, nghỉ dưỡng hoặc hàng tiêu dùng thiết yếu, nhưng dễ gặp phiền toái từ bạn xấu hay hàng xóm. Nên trông coi nhà cửa cẩn thận, chọn bạn mà chơi và hạn chế vay mượn tiền bạc với người quen kẻo bị quỵt nợ.",
       "linh_vuc": [
         "nha_cua",
         "ban_be",
@@ -7857,12 +7857,12 @@
       "den_cung": "Tử Tức",
       "tu_hoa": false,
       "dieu_kien": "Can cung Điền Trạch phi Hoá Khoa vào cung Tử Tức",
-      "y_chinh": "Nhà có nếp sách vở, con thấm nếp nho nhã; dạy con cởi mở; tài sản để lại không nhiều.",
+      "y_chinh": "Gia đình có nếp sách vở nên con cái dễ thấm nét nho nhã, lễ độ; cách dạy con cởi mở, tôn trọng và truyền lại nền nếp học hỏi tốt cho thế hệ sau.",
       "linh_vuc": [
         "con_cai",
         "gia_dao"
       ],
-      "huong": "trung_tinh",
+      "huong": "thuan",
       "trang": "tr. 66",
       "tom_y": true
     },
@@ -8005,7 +8005,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Huynh Đệ phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Tiền dễ hao, ít tích luỹ, chi vượt thu; cho vay khó đòi. Nên chú ý quản lý tài chính, hạn chế cho vay, và giữ sức bằng vận động, dưỡng sinh.",
+      "y_chinh": "Tiền dễ hao, khó tích luỹ, dễ gặp bạn bạc nghĩa khiến cho vay khó đòi hoặc nội bộ móc nối bên ngoài. Nên quản lý tài chính chặt, cẩn trọng khi đầu tư, hạn chế cho vay và duy trì vận động để giữ sức khoẻ.",
       "linh_vuc": [
         "tien_bac",
         "suc_khoe"
@@ -8050,7 +8050,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Lộc vào cung Huynh Đệ",
-      "y_chinh": "Cha mẹ kinh tế và sức khoẻ tốt; họ hàng bên nội qua lại; cha mẹ dạy anh em gần nhau; giao dịch ngân hàng uy tín; thuận học, thi.",
+      "y_chinh": "Cha mẹ kinh tế vững và sức khoẻ tốt, hay gần gũi anh em mình hơn; họ hàng bên nội qua lại đều; giao dịch ngân hàng uy tín, thuận học hành, thi cử và vận dụng kiến thức vào việc.",
       "linh_vuc": [
         "gia_dao",
         "tien_bac",
@@ -8170,7 +8170,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Lộc vào cung Huynh Đệ",
-      "y_chinh": "Con gần anh em mình; con thu nhập khá, khoẻ; hùn hạp có lời.",
+      "y_chinh": "Sau khi có con, thu nhập gia đình thường khấm khá hơn; con lớn lên có tài chính ổn định, thể trạng khoẻ mạnh; hùn hạp làm ăn dễ có lời và đời sống vợ chồng thêm gắn bó, vui vẻ.",
       "linh_vuc": [
         "con_cai",
         "tien_bac"
@@ -8231,7 +8231,7 @@
       "den_cung": "Huynh Đệ",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tử Tức phi Hoá Khoa vào cung Huynh Đệ",
-      "y_chinh": "Đời sống vợ chồng có không khí, gắn bó.",
+      "y_chinh": "Đời sống vợ chồng có sự tinh tế, ấm áp và gắn bó; con cái lớn lên cũng có nếp quản lý tiền bạc bài bản, biết lên kế hoạch chi tiêu và tích luỹ rõ ràng ngay từ sớm.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -8308,12 +8308,12 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Quyền vào cung Nô Bộc",
-      "y_chinh": "Khoẻ; trong quan hệ chủ động, hào phóng; hợp mở tiệm bán buôn.",
+      "y_chinh": "Thể trạng khoẻ mạnh, giàu năng lượng, giao tiếp chủ động và hào phóng; tuy nhiên khi nóng nảy dễ trở nên thô ráp hoặc hơi phô trương. Nên tiết chế lời ăn tiếng nói cho mềm mỏng hơn, duy trì vận động và khám định kỳ để giữ sức bền.",
       "linh_vuc": [
         "suc_khoe",
         "ban_be"
       ],
-      "huong": "thuan",
+      "huong": "trung_tinh",
       "trang": "tr. 68",
       "tom_y": true
     },
@@ -8366,7 +8366,7 @@
       "den_cung": "Nô Bộc",
       "tu_hoa": false,
       "dieu_kien": "Can cung Tật Ách phi Hoá Kỵ vào cung Nô Bộc",
-      "y_chinh": "Không thích giao du ồn ào, ngại người quá quấn. Nên chú ý giữ sức khoẻ (đi khám định kỳ), bỏ thói quen làm người khác khó chịu, và cho vợ chồng không gian riêng khi cần.",
+      "y_chinh": "Giao tiếp dễ lạnh nhạt, thiếu tinh tế khiến tình bạn khó gắn bó và đời sống vợ chồng dễ khô khan; công việc, thu nhập cũng có lúc bấp bênh. Nên sửa thói quen gây khó chịu, chủ động quan tâm bạn đời, giữ sức và đi khám định kỳ.",
       "linh_vuc": [
         "ban_be",
         "suc_khoe",
@@ -8499,12 +8499,12 @@
       "den_cung": "Tật Ách",
       "tu_hoa": false,
       "dieu_kien": "Can cung Phụ Mẫu phi Hoá Kỵ vào cung Tật Ách",
-      "y_chinh": "Không thích học, ghét rườm rà; cha mẹ hay nhắc nhở, giám sát, bản thân cha mẹ chịu khó.",
+      "y_chinh": "Không thích khuôn phép gò bó, ngại học hành; cha mẹ chịu khó nhưng hay nhắc nhở sát sao nên dễ khó trao đổi. Nên chủ động lắng nghe để giảm căng thẳng với cha mẹ và kiểm tra kỹ giấy tờ, hợp đồng kẻo vướng rắc rối.",
       "linh_vuc": [
         "hoc_hanh",
         "gia_dao"
       ],
-      "huong": "trung_tinh",
+      "huong": "can_chu_y",
       "trang": "tr. 69",
       "tom_y": true
     },
