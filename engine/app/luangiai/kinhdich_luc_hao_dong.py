@@ -82,4 +82,6 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None) -> None:
                                if not ((k == "mat_tich_cuc" and "tich_cuc" not in mat)
                                        or (k == "mat_tieu_cuc_can_chu_y" and "tieu_cuc" not in mat))}}
     if tc:
+        if d.get("ten"):   # tên hiển thị theo ngôn ngữ (mã `dung_than` của cách đọc giữ chữ Việt)
+            tc["dung_than_ten"] = ten("luc_than_kd", d["ten"])
         ra["thuc_chien_luu_y"] = tc

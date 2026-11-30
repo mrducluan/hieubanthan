@@ -70,6 +70,8 @@ def test_que_that_da_nhanh_va_song_ngu_vi_en():
         ("Mở cửa hàng cà phê tháng tới có thuận không?", [7, 6, 8, 7, 8, 9], dt.datetime(2026, 10, 3, 19, 0)),
         ("Kỳ thi chứng chỉ sắp tới kết quả thế nào?", [8, 9, 7, 6, 8, 7], dt.datetime(2026, 11, 1, 8, 0)),
         ("Bán căn hộ trong quý này có chốt được không?", [6, 7, 8, 9, 7, 8], dt.datetime(2026, 11, 29, 15, 0)),
+        # dụng thần là hào Ứng (đối tác) — tên hiển thị phải theo ngôn ngữ (lỗi e2e /en/i-ching: "Significator: Ứng")
+        ("Đối tác bên kia có giữ lời không?", [7, 8, 9, 7, 8, 7], dt.datetime(2026, 5, 10, 10, 0)),
     ]
     cac_ma = set()
     for ch, gt, td in cau_hoi:
@@ -82,6 +84,8 @@ def test_que_that_da_nhanh_va_song_ngu_vi_en():
         assert lh_vi["can_cu"] == [x for x in lh_vi["can_cu"] if "Thực chiến" not in x]
         assert (lh_vi.get("thuc_chien_luu_y") is None) == (lh_en.get("thuc_chien_luu_y") is None)
         assert not VIET.search(json.dumps(lh_en.get("thuc_chien_luu_y"), ensure_ascii=False)), ch
+        if lh_en.get("thuc_chien_luu_y") and lh_en.get("dung_than"):
+            assert lh_en["thuc_chien_luu_y"].get("dung_than_ten"), ch
         nt = (lh_vi.get("thuc_chien_luu_y") or {}).get("nguyen_tac")
         if nt:
             cac_ma.add(nt["ma"])

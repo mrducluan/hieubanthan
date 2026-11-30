@@ -33,7 +33,7 @@ export interface GocNhinLucHao extends GocNhin {
   hao: { vi_tri: number; dia_chi: string; ngu_hanh: string; luc_than: string; the_ung: string | null; luc_thu: string; dong: boolean; tong: string;
     hoa?: { dia_chi: string; loai: string } | null; phuc?: { luc_than: string; dia_chi: string } }[];
   ung_ky: { chi: string; ly_do: string; ngay_gan_nhat: string; sau_bao_nhieu_ngay: number }[];
-  thuc_chien_luu_y?: { dung_than?: ThucChienLucHaoMuc; nguyen_tac?: ThucChienLucHaoMuc & { ma?: string } } | null;
+  thuc_chien_luu_y?: { dung_than_ten?: string; dung_than?: ThucChienLucHaoMuc; nguyen_tac?: ThucChienLucHaoMuc & { ma?: string } } | null;
 }
 export interface GocNhinMaiHoa extends GocNhin { the: string; dung: string; ho: { thuong: string; ha: string }; bien: string; luu_y?: string | null }
 export interface DocQueKq {
@@ -132,7 +132,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
             <span className="eyebrow text-gold">{c("dq.lh_thuc_chien")}</span>
             {gn.luc_hao.dung_than && (
               <span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold">
-                {c("dq.lh_dung_than", { ten: gn.luc_hao.dung_than })}
+                {c("dq.lh_dung_than", { ten: gn.luc_hao.thuc_chien_luu_y.dung_than_ten ?? gn.luc_hao.dung_than })}
               </span>
             )}
             {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ten && (
