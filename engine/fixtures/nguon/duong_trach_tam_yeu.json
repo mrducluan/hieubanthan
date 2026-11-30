@@ -1,10 +1,19 @@
 {
  "_nguon": "陽宅三要 (Dương Trạch Tam Yếu) — Triệu Cửu Phong (趙九峰, đời Thanh) — cổ thư công cộng chuyên luận Cửa – Chủ – Bếp (Tam Yếu), Đông Tây Tứ Trạch, Tĩnh/Động/Biến/Hoá Trạch và 64 thế nhà – 64 thế bếp.",
- "ban": "CHỈ trích các khối 【原文】 nguyên tác Triệu Cửu Phong từ bản OCR (RapidOCR) của 《圖解陽宅三要》 — không giữ số trang, cách chia quyển dẫn đọc hay lời bạch thoại của bản in hiện đại (loại bỏ hoàn toàn lời bạch thoại hiện đại và ảnh minh hoạ có bản quyền của Trần Tử Minh); chuyển phồn thể qua OpenCC (s2t) và BỎ toàn bộ dấu câu hiện đại theo quy tắc CT-1. Độ tin OCR trung bình: 0.9766 trên 227 đoạn (25599 chữ Hán) — CHƯA đối chiếu bản khắc gỗ đời Thanh nên giữ cờ can_doi_chieu=true.",
+ "ban": "CHỈ trích các khối 【原文】 nguyên tác Triệu Cửu Phong từ bản OCR (RapidOCR) của 《圖解陽宅三要》 — không giữ số trang, cách chia quyển dẫn đọc hay lời bạch thoại của bản in hiện đại (loại bỏ hoàn toàn lời bạch thoại hiện đại và ảnh minh hoạ có bản quyền của Trần Tử Minh); chuyển phồn thể qua OpenCC (s2t) và BỎ toàn bộ dấu câu hiện đại theo quy tắc CT-1. Độ tin OCR trung bình: 0.9766 trên 227 đoạn (25599 chữ Hán) — mới soát một phần theo bản khắc gỗ 1787 (xem doi_chieu_ban_khac) nên giữ cờ can_doi_chieu=true.",
  "can_doi_chieu": true,
  "chuyen_phon_the_opencc": true,
  "source_id": "duong_trach_tam_yeu",
  "school_id": "bat_trach",
+ "doi_chieu_ban_khac": {
+  "ban": "陽宅三要四卷 · 清乾隆丁未 1787 積德堂藏板 (ZJSLib-FLDB-2459-1, phạm vi công cộng)",
+  "doan_da_soat": [
+   1,
+   2,
+   4
+  ],
+  "ghi_chu": "Chỉ các đoạn trong danh sách đã soát theo bản khắc; các đoạn còn lại vẫn là chữ OCR bản in hiện đại."
+ },
  "thong_ke": {
   "so_doan": 227,
   "tong_chu_han": 25599,

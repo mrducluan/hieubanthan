@@ -1,12 +1,13 @@
 {
- "_nguon": "《羅經透解》（清·道光三年 1823 王道亨輯撰；bản ảnh đối chiếu: ấn bản in lại Thượng Hải Văn Minh Thư Cục 民國15年/1926, mã NLC416-07jh011685-18948 trên Wikimedia Commons, loại bỏ hoàn toàn lời chú biên tập 1926）— trích chọn lọc 5 mục về 24 Sơn Chính Ngũ Hành, 240 Phân Số, 120 Phân Kim (Nhị Bát / Tam Thất) và Sai Thác Không Vong.",
+ "_nguon": "《羅經透解》 (Vương Đạo Hanh 王道亨, đời Thanh, nguyên tác Đạo Quang năm thứ 3 / 1823) — trích chọn lọc 5 mục về 24 Sơn Chính Ngũ Hành, 240 Phân Số, 120 Phân Kim (Nhị Bát / Tam Thất) và Sai Thác Không Vong. Sách thuộc phái Tam Hợp (la kinh, phân kim dùng khi đặt huyệt / định hướng); KHÔNG bàn ngưỡng kiêm hướng của thế quái Huyền Không — câu hỏi PT-NG3 vẫn chờ nguyên văn Thẩm thị.",
  "source_id": "la_kinh_thau_giai",
- "ban_quyen": "Phạm vi công cộng (nguyên tác đời Thanh, Đạo Quang năm thứ 3 / 1823, Vương Đạo Hanh; loại bỏ hoàn toàn phần chú thích biên tập năm 1926).",
- "nam_xuat_ban": 1823,
+ "school_id": "phongthuy_tam_hop",
+ "ban": "Chữ chính văn đọc từ ảnh bản in lại 1926 (上海文明書局排印本, mã ảnh NLC416-07jh011685-18948, Wikimedia Commons), bỏ toàn bộ lời chú của bản 1926; đọc độc lập hai lượt rồi đối chiếu từng chữ, bỏ dấu câu. Chưa so với bản khắc Đạo Quang nên giữ can_doi_chieu=true.",
+ "ban_quyen": "Phạm vi công cộng (nguyên tác 1823; phần chú thích của bản 1926 không đưa vào).",
+ "nam_nguyen_tac": 1823,
+ "nam_ban_doi_chieu": 1926,
  "can_doi_chieu": true,
- "phien_am_ai": true,
  "doc_2_luot_doc_lap": true,
- "ghi_chu_doi_chieu": "Đọc độc lập 2 lượt từ ảnh bản in NLC416-07jh011685-18948 (Wikimedia Commons, 200 DPI) và đối chiếu từng chữ; giữ nguyên can_doi_chieu=true cho tới khi người đọc chữ Hán ký duyệt cuối.",
  "sach": {
   "LA_KINH_THAU_GIAI_1823": {
    "ten": "La Kinh Thấu Giải 〔羅經透解 · 清道光三年 1823〕",
@@ -40,7 +41,6 @@
    ]
   }
  },
- "ban_in_doi_chieu": "民國15年 〔1926〕 上海文明書局排印本 〔NLC416-07jh011685-18948 Wikimedia Commons〕  chỉ giữ chính văn 1823 bỏ chú thích 1926",
  "ghi_chu_di_the_ban_in": [
   "p41 〔Tầng 8〕 giữ đúng mặt chữ bản in '巽木東' '亘古' '舍此'",
   "p150 〔Tầng 20〕 giữ đúng mặt chữ bản in '却把' '布振八方' '每亥分金有五' 〔lỗi khắc/in gốc của '每支'〕 xác minh trực tiếp trên ảnh col 5 là '專用作穴定向' 〔Pass 2 bắt lỗi lặp chữ '用作' của Pass 1〕",
@@ -52,7 +52,6 @@
   "tong_phan_so": 240,
   "do_moi_phan": 1.5,
   "nhi_bat_gia_giam_do": 3.0,
-  "tam_that_gia_giam_do": 4.5,
   "phan_kim_moi_son": 5,
   "tong_phan_kim": 120,
   "phan_kim_cat": 48,
@@ -71,6 +70,8 @@
    "戊",
    "己"
   ],
-  "_ghi_chu": "Các giá trị độ (1,5° / 3,0° / 4,5°) là phép quy đổi toán học biên tập từ 360° ÷ 240 phần của sách gốc (không phải số độ ghi bằng chữ Ả-rập trong bản 1823)."
+  "tam_that_gia_giam_do": 4.5,
+  "tam_that_la_cach_hieu": true,
+  "_ghi_chu": "Chắc chắn từ chữ sách: 24 sơn × 10 phần = 240 phần (360° ÷ 240 = 1,5°/phần), «兼二分為二八加減 兼三分為三七加減». Nhị Bát = 2 phần = 3,0° trên địa bàn (bàn trong). Tam Thất = 3 phần đọc trên THIÊN BÀN (bàn ngoài, lệch nửa sơn so với bàn trong) — con số 4,5° là cách hiểu của ban biên tập, chưa phải số đo trên địa bàn, chờ người đọc duyệt. Các số độ là phép quy đổi của ban biên tập, sách không ghi số độ."
  }
 }

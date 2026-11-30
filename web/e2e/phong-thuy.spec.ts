@@ -796,6 +796,13 @@ test("Dương Trạch Tam Yếu: vòng 24 sơn + Cửa–Chủ–Bếp chạm tr
   await expect(ty.getByTestId("tam-yeu-sach")).toContainText("Dương Trạch Tam Yếu: những nguyên tắc đúng với nhà bạn");
   await expect(ty.getByTestId("tam-yeu-sach-noi-bat").locator("li")).toHaveCount(3);     // gói 1: 3 điều đáng xem trước
   await expect(ty.getByTestId("tam-yeu-luu-y")).toContainText("không chịu trách nhiệm pháp lý");
+  // AC-1: câu mở đầu của sách (đã soát theo bản khắc 1787) — gập sẵn, mở ra có lời nghĩa + nguyên văn + bản đối chiếu.
+  const cg = ty.getByTestId("tam-yeu-cau-goc");
+  await expect(cg).not.toHaveAttribute("open", "");
+  await cg.locator("summary").click();
+  await expect(cg).toContainText("Cửa là lối người ra vào");
+  await expect(cg.locator('[lang="zh-Hant"]')).toHaveText(/^三要者何門主竈是也/);
+  await expect(cg).toContainText("bản khắc gỗ Càn Long năm Đinh Mùi (1787)");
   await expect(ty).not.toContainText(/YZ_SY_|trang_pdf|fengshui-yangzhai-kb|Vượng khí|đã thẩm định/i);
   // TY-2 đợt 3: nhà nhiều lớp — 8 lớp, nhà chính lớp 6 → engine đếm sao từng lớp (biến trạch), web chỉ vẽ.
   await ty.getByTestId("tam-yeu-so-lop").selectOption("8");
