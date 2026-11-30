@@ -158,6 +158,12 @@ SO: dict[str, dict] = {
                              "tests/test_huyen_khong_tham_thi.py::test_to_hop_81_sach_qua_bo_kiem_sx_c",
                              "Chặng 1 (đã soát nghĩa từng câu): 61/81 tổ hợp sao có câu nguyên văn Huyền Không Bí Chỉ / Tử Bạch Quyết / Phi Tinh Phú qua bộ kiểm SX-C3 (20 cặp còn lại giữ lời biên tập trung thực); "
                              "Thành Môn Quyết + Hạ Quái/Thế Quái đối chiếu đồ bàn Thẩm Thị (huyen_khong_tham_thi.json)"),
+            "the_quai": {"muc": "nhap_ai_cho_duyet",
+                         "ghi_chu": "Khẩu quyết 挨星口訣 24 sơn trích từ ảnh bản in 1933 (tham_thi_huyen_khong_1933.json); đã thêm test tách khẩu quyết 24/24 sơn so THE_TINH; can_doi_chieu=true chờ soát thủ công"},
+            "thanh_mon": {"muc": "nhap_ai_cho_duyet",
+                          "ghi_chu": "Trích 論城門 bản in 1933 (tham_thi_huyen_khong_1933.json); can_doi_chieu=true chờ soát thủ công"},
+            "nguyen_tac_tham_thi_1933": {"muc": "nhap_ai_cho_duyet",
+                                         "ghi_chu": "7 nguyên tắc cốt lõi trích từ ảnh bản in 1933 (chỉ chính văn Thẩm Trúc Nhưng); can_doi_chieu=true chờ soát thủ công"},
         },
     },
     "phongthuy_doi_song.json": {"mang": "phongthuy", "muc": "bien_tap"},
