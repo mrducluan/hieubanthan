@@ -15,7 +15,7 @@ import { ghi } from "@/lib/do-luong";
 import { TRANG_CUNG, type LoaiOTra } from "@/lib/o-tra-blog";
 import { THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 
-type DauVao = { ngay: number; thang: number; nam: number; gioi?: "nam" | "nu" };
+type DauVao = { ngay: number; thang: number; nam: number; gioi?: "nam" | "nu"; /** chỉ nhập năm sinh (ngày/tháng giả) */ chiNam?: boolean };
 type Lien = { nhan: string; duong: string };
 type KetQua = { diem: ReactNode; dong: string; phu?: string; chinh: Lien; them?: Lien };
 
@@ -86,8 +86,11 @@ async function tra(loai: LoaiOTra, d: DauVao, namXem: number): Promise<KetQua> {
     };
   }
   if (loai === "nam_theo_tuoi") {
-    const r = await postJson<{ nguoi: { can_chi: string }; tuoi_mu: number; sao: { ten: string; nghia: string }; han: { ten: string };
-      tam_tai: unknown; kim_lau: unknown }>("/api/tuoi/sao-han", { nam: namXem, nam_sinh: d.nam, gioi_tinh: d.gioi ?? "nam" });
+    // Có ngày + tháng → engine tự xét sinh trước Tết (năm âm là năm trước); chỉ có năm → lấy năm đã nhập.
+    const r = await postJson<{ nguoi: { can_chi: string; nam_am?: number }; tuoi_mu: number; sao: { ten: string; nghia: string }; han: { ten: string };
+      tam_tai: unknown; kim_lau: unknown }>("/api/tuoi/sao-han", { nam: namXem, nam_sinh: d.nam, gioi_tinh: d.gioi ?? "nam",
+        ...(d.chiNam ? {} : { thang_sinh: d.thang, ngay_sinh: d.ngay }) });
+    const ns = r.nguoi.nam_am ?? d.nam;
     const co = [r.tam_tai ? "Tam tai" : "", r.kim_lau ? "Kim lâu" : ""].filter(Boolean);
     return {
       diem: <span className={`${O_DIEM} flex-col px-2`} aria-hidden>
@@ -97,7 +100,7 @@ async function tra(loai: LoaiOTra, d: DauVao, namXem: number): Promise<KetQua> {
       dong: `Tuổi ${r.nguoi.can_chi} (${r.tuoi_mu} tuổi mụ) năm ${namXem}: ${r.sao.nghia}`,
       phu: co.length ? `Theo tục năm này còn gặp ${co.join(" và ")} — xem dân gian thường làm gì ở trang năm theo tuổi.`
         : "Năm này không gặp Tam tai, không phạm Kim lâu. Sao hạn là tập quán, không tính từ lá số.",
-      chinh: { nhan: `Năm ${namXem} của tuổi ${d.nam}`, duong: `/nam/${namXem}/tuoi-${d.nam}` },
+      chinh: { nhan: `Năm ${namXem} của tuổi ${ns}`, duong: `/nam/${namXem}/tuoi-${ns}` },
       them: { nhan: `Sao hạn ${namXem} theo tuổi`, duong: `/xem-sao-han/${namXem}` },
     };
   }
@@ -155,7 +158,7 @@ function O({ loai, namXem }: { loai: LoaiOTra; namXem: number }) {
       const d = Number(ng), t = Number(th);
       if (!ngayHopLe(d, t, n)) { setLoi("Ngày sinh chưa đúng — kiểm lại ngày và tháng (dương lịch)."); return; }
       void chay({ nam: n, thang: t, ngay: d, gioi }, null);
-    } else void chay({ nam: n, thang: 6, ngay: 15, gioi }, null);
+    } else void chay({ nam: n, thang: 6, ngay: 15, gioi, chiNam: true }, null);
   };
   const so = (set: (v: string) => void, max: number) => (e: React.ChangeEvent<HTMLInputElement>) => set(e.target.value.replace(/\D/g, "").slice(0, max));
 
@@ -216,7 +219,7 @@ function O({ loai, namXem }: { loai: LoaiOTra; namXem: number }) {
             {dang ? "Đang tra…" : "Xem ngay"}
           </button>
           {loi && <p role="alert" className="w-full text-sm text-amber-300">{loi}</p>}
-          <p className="w-full text-xs text-fg-faint">Dương lịch. Không lưu ngày sinh — tính xong là thôi.</p>
+          <p className="w-full text-xs text-fg-faint">{can.ngay ? "Dương lịch." : "Năm âm lịch: sinh tháng 1–2 trước Tết thì nhập năm trước."} Không lưu ngày sinh — tính xong là thôi.</p>
         </form>
       )}
     </aside>
