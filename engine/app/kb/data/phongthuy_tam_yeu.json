@@ -8,114 +8,145 @@
   {
    "ma": "tam_yeu",
    "tieu_de": "Ba chỗ cốt yếu: cửa, chủ, bếp",
+   "tom_y": true,
    "y": "Một ngôi nhà có bảy chỗ đáng xét, nhưng ba chỗ quyết định là cửa chính, chỗ chủ và bếp. Ba chỗ này nuôi nhau hoặc ngang nhau và cùng rơi vào phía tốt thì nhà thịnh; chọi nhau và rơi vào phía xấu thì nhà suy. Tên sách lấy từ ba chỗ ấy.",
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "han": "三要者何門主竈是也門乃由之路主乃居之所竈乃食之方",
-   "am": "Tam yếu giả hà, môn chủ táo thị dã; môn nãi do chi lộ, chủ nãi cư chi sở, táo nãi thực chi phương"
+   "cau_goc": {
+    "han": "三要者何門主竈是也門乃由之路主乃居之所竈乃食之方",
+    "am": "Tam yếu giả hà, môn chủ táo thị dã; môn nãi do chi lộ, chủ nãi cư chi sở, táo nãi thực chi phương",
+    "y": "Ba điều cốt yếu là cửa chính, phòng chủ và bếp; cửa là lối đi vào, chủ là chỗ ở, bếp là nơi ăn uống.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "cua_la_goc",
    "tieu_de": "Cửa chính là gốc để tính",
+   "tom_y": true,
    "y": "Cửa chính là lối vào nhà; sách ví như người mẹ sinh ra mọi phía tốt xấu của chủ và bếp: lấy cửa làm mốc rồi mới tính các phía còn lại. Nói cửa là cửa chính của nhà, không phải cửa phòng hay cửa buồng bếp, và lấy điểm giữa cửa để định phía.",
    "nhom": "A",
    "chu_de": "nha_cua",
-   "nguon": "duong_trach_tam_yeu",
-   "han": "陽宅先看大門次看主房",
-   "am": "Dương trạch tiên khán đại môn, thứ khán chủ phòng"
+   "nguon": "duong_trach_tam_yeu"
   },
   {
    "ma": "chu_o_dau",
    "tieu_de": "Chỗ gọi là chủ nằm ở đâu",
+   "tom_y": true,
    "y": "Nhà một gian không vách ngăn thì chủ là phòng ở chính. Nhà nhiều lớp gian thì chủ là phía chính giữa mặt sau nhà; trong các gian, gian cao rộng nhất được coi là gian chúa, nơi sách xem là hệ trọng bậc nhất.",
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "han": "而主房卻無定位高大者即是只要門主相生即以吉斷",
-   "am": "Nhi chủ phòng khước vô định vị, cao đại giả tức thị, chỉ yếu môn chủ tương sinh tức dĩ cát đoán"
+   "cau_goc": {
+    "han": "而主房卻無定位高大者即是只要門主相生即以吉斷",
+    "am": "Nhi chủ phòng khước vô định vị, cao đại giả tức thị, chỉ yếu môn chủ tương sinh tức dĩ cát đoán",
+    "y": "Phòng chủ không có vị trí cố định, gian nào cao rộng hơn thì là chủ; chỉ cần cửa và chủ tương sinh thì đoán là tốt.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "bep_nuoi_nguoi",
    "tieu_de": "Bếp nuôi người nên xếp ngang cửa và chủ",
+   "tom_y": true,
    "y": "Bếp là nơi nuôi sống người trong nhà. Sách cho rằng phần lớn chuyện ốm đau từ ăn uống mà ra, nên bếp ở phía tốt thì bữa ăn có ích, ở phía xấu thì dễ sinh chuyện. Nói bếp là chỗ đặt lò nấu, khác với hướng miệng bếp.",
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "han": "竈乃養命之原",
-   "am": "Táo nãi dưỡng mệnh chi nguyên"
+   "cau_goc": {
+    "han": "竈乃養命之原",
+    "am": "Táo nãi dưỡng mệnh chi nguyên",
+    "y": "Bếp là nguồn nuôi dưỡng sự sống.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "bon_loai_nha",
    "tieu_de": "Bốn loại nhà theo số lớp gian",
+   "tom_y": true,
    "y": "Sách chia nhà theo số lớp gian đếm từ mặt trước ra mặt sau, ngăn bằng tường vách có chừa cửa: một gian là tĩnh trạch, hai đến năm gian là động trạch, sáu đến mười là biến trạch, mười một đến mười lăm là hoá trạch. Tủ, bình phong, rèm không tính là vách.",
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "han": "陽宅有靜動變化四宅",
-   "am": "Dương trạch hữu tĩnh động biến hóa tứ trạch"
+   "cau_goc": {
+    "han": "陽宅有靜動變化四宅",
+    "am": "Dương trạch hữu tĩnh động biến hóa tứ trạch",
+    "y": "Nhà ở chia thành bốn loại: tĩnh trạch, động trạch, biến trạch và hóa trạch.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "hai_nhom_dong_tay",
    "tieu_de": "Hai nhóm Đông và Tây",
+   "tom_y": true,
    "y": "Tám phía chia hai nhóm: nhóm Đông gồm Khảm, Ly, Chấn, Tốn; nhóm Tây gồm Càn, Khôn, Cấn, Đoài. Hai phía cùng nhóm gặp nhau ra du niên tốt, khác nhóm ra du niên xấu. Cửa và chủ cùng nhóm là nhà thuận; lẫn hai nhóm thì sách gọi là nhà Đông Tây lẫn lộn, khó phát.",
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "han": "東四宅門主竈不混西四宅俱系木水相生木火通明",
-   "am": "Đông tứ trạch môn chủ táo bất hỗn Tây tứ trạch, câu hệ Mộc Thủy tương sinh, Mộc Hỏa thông minh"
+   "cau_goc": {
+    "han": "東四宅門主竈不混西四宅俱系木水相生木火通明",
+    "am": "Đông tứ trạch môn chủ táo bất hỗn Tây tứ trạch, câu hệ Mộc Thủy tương sinh, Mộc Hỏa thông minh",
+    "y": "Nhà nhóm Đông giữ cửa, chủ, bếp không lẫn với nhà nhóm Tây; đều theo thế Mộc Thủy tương sinh và Mộc Hỏa thông minh.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "bep_cung_nhom",
    "tieu_de": "Bếp phải cùng nhóm với nhà",
+   "tom_y": true,
    "y": "Nhà nhóm Đông dùng bếp nhóm Đông, nhà nhóm Tây dùng bếp nhóm Tây thì mới thịnh; bếp khác nhóm là nhà với bếp chọi nhau. Nhà lẫn hai nhóm thì theo sách nên đặt bếp cùng nhóm với cửa, còn đủ ăn; đặt ngược lại thì khó giữ được.",
    "nhom": "A",
    "chu_de": "nha_cua",
-   "nguon": "duong_trach_tam_yeu",
-   "han": "故竈宜安生氣天醫延年三吉之方",
-   "am": "Cố táo nghi an Sinh Khí, Thiên Y, Diên Niên tam cát chi phương"
+   "nguon": "duong_trach_tam_yeu"
   },
   {
    "ma": "bon_du_nien_tot",
    "tieu_de": "Bốn du niên tốt nói điều gì",
+   "tom_y": true,
    "y": "Sinh Khí đem sức sống và nguồn lộc. Diên Niên làm bền cái đã có, nhất là tiền bạc, và là dấu của sức bền. Thiên Y như người thầy thuốc: gỡ rối, thêm phúc, lợi đất đai. Phục Vị chỉ là tốt phụ: đi với ba du niên kia thì tốt theo, đứng riêng thì ít.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "nguon": "duong_trach_tam_yeu",
-   "han": "延年生氣主吉祥",
-   "am": "Diên Niên, Sinh Khí chủ cát tường"
+   "cau_goc": {
+    "han": "延年生氣主吉祥",
+    "am": "Diên Niên, Sinh Khí chủ cát tường",
+    "y": "Diên Niên và Sinh Khí đều chủ điềm lành, cát tường.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "bon_du_nien_xau",
    "tieu_de": "Bốn du niên xấu nói điều gì",
+   "tom_y": true,
    "y": "Tuyệt Mệnh là phía sách dặn kỹ nhất về sức khoẻ và tiền của. Ngũ Quỷ đem việc bất ngờ, ốm đau, chuyện lửa; sách nói bếp gặp nó là xấu nhất. Lục Sát thiên về ăn chơi, tình cảm rối và hao vật nuôi. Hoạ Hại nhẹ hơn cả: việc vặt, điều tiếng, nhà thưa người.",
    "nhom": "B",
    "chu_de": "tong_quan",
    "ham_y": "Nên chú ý: bốn tên này là tên gọi mức độ của một phía trong nhà, sách dùng để chọn chỗ đặt cửa, chủ, bếp, không phải lời đoán cho người ở.",
    "viec": "Khi xem nhà mình, ghi ra ba chỗ cửa, chủ, bếp đang ở phía nào trước, rồi mới đọc tới tên du niên.",
-   "nguon": "duong_trach_tam_yeu",
-   "han": "五爲五鬼廉貞火星凶禍爲禍害祿存土星凶",
-   "am": "Ngũ vi Ngũ Quỷ Liêm Trinh Hỏa tinh hung, Họa vi Họa Hại Lộc Tồn Thổ tinh hung"
+   "nguon": "duong_trach_tam_yeu"
   },
   {
    "ma": "sao_tot_dung_cho",
    "tieu_de": "Du niên tốt còn phải rơi đúng chỗ",
+   "tom_y": true,
    "y": "Mỗi du niên có một hành: Sinh Khí, Phục Vị thuộc mộc; Diên Niên, Tuyệt Mệnh thuộc kim; Thiên Y, Hoạ Hại thuộc thổ; Ngũ Quỷ hoả; Lục Sát thuỷ. Du niên tốt rơi vào phía cùng hành là tốt nhất, phía nuôi nhau là tốt nhì, phía chọi nhau chỉ còn tốt ít.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "nguon": "duong_trach_tam_yeu",
-   "han": "生氣貪狼木在坎離震爲得位發福攸久",
-   "am": "Sinh Khí Tham Lang Mộc tại Khảm Ly Chấn vi đắc vị, phát phúc du cửu"
+   "cau_goc": {
+    "han": "生氣貪狼木在坎離震爲得位發福攸久",
+    "am": "Sinh Khí Tham Lang Mộc tại Khảm Ly Chấn vi đắc vị, phát phúc du cửu",
+    "y": "Sao Sinh Khí Tham Lang thuộc Mộc đóng ở Khảm, Ly, Chấn là đúng chỗ, phát phúc lâu dài.",
+    "nguon": "duong_trach_tam_yeu"
+   }
   },
   {
    "ma": "du_nien_hop_nhom",
    "tieu_de": "Du niên nào hợp nhóm nhà nào",
+   "tom_y": true,
    "y": "Sinh Khí và Phục Vị thuộc mộc nên hợp nhà nhóm Đông; Diên Niên thuộc kim và Thiên Y thuộc thổ nên hợp nhà nhóm Tây. Vì thế trong 64 kiểu nhà, sách xếp nhà nhóm Tây được Diên Niên và nhà nhóm Đông được Sinh Khí vào hàng đầu.",
    "nhom": "A",
    "chu_de": "tong_quan",
-   "nguon": "duong_trach_tam_yeu",
-   "han": "凡是夫婦正配俱是延年純陰純陽俱系天醫有陰有陽俱屬生氣",
-   "am": "Phàm thị phu phụ chính phối câu thị Diên Niên, thuần âm thuần dương câu hệ Thiên Y, hữu âm hữu dương câu thuộc Sinh Khí"
+   "nguon": "duong_trach_tam_yeu"
   },
   {
    "ma": "du_cung_mem",
@@ -165,12 +196,11 @@
   {
    "ma": "bep_theo_dieu_can",
    "tieu_de": "Chọn bếp theo điều nhà đang cần",
+   "tom_y": true,
    "y": "Sách chỉ ba bếp gỡ ba loại việc. Nhà thưa người, trẻ nhỏ hay ốm, ốm lâu, mong chuyện cưới hỏi thì dùng bếp Thiên Y. Học không thành, công danh chậm, túng thiếu thì dùng bếp Sinh Khí. Kém sức bền, khó giữ tiền thì dùng bếp Diên Niên.",
    "nhom": "A",
    "chu_de": "nha_cua",
-   "nguon": "duong_trach_tam_yeu",
-   "han": "再各照宅主命宮天醫方安牀安竈口大吉",
-   "am": "Tái các chiếu trạch chủ mệnh cung Thiên Y phương an sàng an táo khẩu đại cát"
+   "nguon": "duong_trach_tam_yeu"
   },
   {
    "ma": "cua_sau_phia_xau",
