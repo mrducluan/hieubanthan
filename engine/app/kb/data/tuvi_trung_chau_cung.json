@@ -6781,6 +6781,1168 @@
       ],
       "huong": "trung_tinh",
       "trang": "tr. 554"
+    },
+    {
+      "ma": "TCC_NO_BOC_01",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Cộng sự và cấp dưới thường có cá tính mạnh, nếu quản trị khéo sẽ kết giao được bạn chân thành, nhưng thiếu cơ chế kiểm soát lại dễ bị lấn quyền. Nên phân định rõ trách nhiệm trong công việc và giữ ranh giới nghiêm túc với cấp dưới khác giới.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 504"
+    },
+    {
+      "ma": "TCC_NO_BOC_02",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Mối quan hệ với bạn bè và cộng sự dễ phát sinh bất ổn hoặc chịu liên luỵ tài chính nếu hợp tác lỏng lẻo, song vẫn có cơ hội gặp người hỗ trợ sinh lời khi đúng thời điểm. Nên kiểm tra kỹ uy tín đối tác và không đứng ra bảo lãnh cho người khác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 516"
+    },
+    {
+      "ma": "TCC_NO_BOC_03",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Dễ kết giao rộng rãi, gặp bạn tốt và đội ngũ cấp dưới hỗ trợ hiệu quả cho công việc khi đôi bên giữ chữ tín rõ ràng. Hãy duy trì cơ chế tài chính minh bạch để phòng ngừa thất thoát và giữ sự gắn bó lâu dài với cộng sự.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 511"
+    },
+    {
+      "ma": "TCC_NO_BOC_04",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Quan hệ bạn bè và cộng sự thiên về sự nhẹ nhàng, tinh tế, có thể nhờ người tin cậy giúp mở rộng thu nhập nhưng dễ mệt mỏi nếu quá cả nể. Nên phân chia rạch ròi giữa tình cảm cá nhân với hợp tác đầu tư để tránh thiệt hại.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 512"
+    },
+    {
+      "ma": "TCC_NO_BOC_05",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Mạng lưới quen biết rất rộng nhờ giao tiếp khéo, có duyên gặp người bạn lớn tuổi giàu kinh nghiệm, nhưng cũng dễ vướng nhóm bạn chỉ vui chơi xã giao. Nên chọn lọc bạn tâm giao thật sự và giữ khoảng cách công tư rõ ràng với cấp dưới.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 512–513"
+    },
+    {
+      "ma": "TCC_NO_BOC_06",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Trong hợp tác và tình bạn dễ nảy sinh hiểu lầm đột ngột, đôi khi khởi đầu rất hào hứng nhưng giữa đường lại rạn nứt vì khác quan điểm. Nên trao đổi thẳng thắn ngay từ đầu và lập thoả thuận rõ ràng trước khi hùn vốn làm chung.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 509–510"
+    },
+    {
+      "ma": "TCC_NO_BOC_07",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Cộng sự và bạn bè có thể mang đến cơ hội kiếm tiền và hỗ trợ đáng tin cậy khi hợp tác đúng người, nhưng dễ gặp tranh chấp lợi ích nếu thiếu kiểm soát. Nên chọn đối tác chính trực, rạch ròi sổ sách và tránh đứng ra gánh việc thay người khác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 508"
+    },
+    {
+      "ma": "TCC_NO_BOC_08",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Có duyên kết giao với bạn bè thẳng thắn, chính trực và người có vị thế, song bản thân dễ rơi vào thế đơn độc nếu quá nguyên tắc. Nên mở lòng lắng nghe góp ý và chủ động vun đắp các mối quan hệ bền vững trong công việc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 507"
+    },
+    {
+      "ma": "TCC_NO_BOC_09",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Ít bạn thân và khó tìm được cấp dưới thật sự san sẻ gánh nặng, nên phần lớn công việc quan trọng vẫn cần tự tay nắm giữ. Nên hạn chế hùn hạp kinh doanh lớn, tránh nghe lời xúi giục và quản lý chặt quyền hạn trong đội nhóm.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 515–516"
+    },
+    {
+      "ma": "TCC_NO_BOC_10",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Quan hệ với bạn bè và nhân sự thường xuyên thay đổi, quen biết nhiều lĩnh vực nhưng ít gắn bó lâu dài một chỗ. Nên xây dựng quy trình bàn giao rõ ràng trong công việc và giữ tỉnh táo trước những lời mời hợp tác vội vàng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 505–506"
+    },
+    {
+      "ma": "TCC_NO_BOC_11",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Cấp dưới giỏi thường có xu hướng tách ra làm riêng nên bạn dễ cảm thấy thiếu người hỗ trợ lâu dài, thậm chí chịu ảnh hưởng khi họ chuyển hướng. Nên chuẩn bị sẵn phương án kế cận nhân sự và bảo vệ rõ ràng quyền lợi kinh doanh.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 504"
+    },
+    {
+      "ma": "TCC_NO_BOC_12",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Tính cách thận trọng khi chọn bạn giúp bạn tránh được nhiều rủi ro, nhưng đôi khi vòng quan hệ hơi hẹp và dễ gặp tổn thất nếu tin nhầm người thiếu trung thực. Nên duy trì quy trình kiểm soát tài chính nội bộ chặt chẽ khi giao việc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 511–512"
+    },
+    {
+      "ma": "TCC_NO_BOC_13",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Vòng quan hệ xã giao khá rộng nhưng ít bạn sâu sắc, dễ phải tất bật lo cho người khác hoặc gặp hao hụt tài chính khi nghe theo lời rủ rê đầu tư. Nên giữ độc lập trong quyết định tiền bạc và kiểm tra kỹ thông tin trước khi hợp tác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 512"
+    },
+    {
+      "ma": "TCC_NO_BOC_14",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Rất dễ mở rộng quen biết qua tiệc tùng, giao lưu và có thể thu lợi từ mạng lưới quan hệ, nhưng cũng dễ gặp bạn xã giao thiếu bền vững. Nên tiết chế các cuộc vui tốn kém, chọn lọc đối tác nghiêm túc để tránh vướng rắc rối pháp lý.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 510–511"
+    },
+    {
+      "ma": "TCC_NO_BOC_15",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp bạn bè và cộng sự sắc sảo, giàu năng lực tranh luận giúp mở ra ý tưởng kinh doanh, nhưng cũng dễ nảy sinh cãi vã nếu thiếu nhường nhịn. Nên định hướng trao đổi vào mục tiêu công việc cụ thể và giữ lời ăn tiếng nói cẩn trọng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 513–514"
+    },
+    {
+      "ma": "TCC_NO_BOC_16",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Cộng sự và bạn bè nhìn chung trung thành, thiện chí, nhưng năng lực thường thiên về hỗ trợ hơn là tự gánh vác đại cục nên bạn vẫn cần trực tiếp điều phối. Hãy phân công rõ đầu việc và khích lệ kịp thời để phát huy thế mạnh đội nhóm.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 514"
+    },
+    {
+      "ma": "TCC_NO_BOC_17",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp bạn tri kỷ thẳng thắn hoặc cấp dưới chín chắn, lớn tuổi hơn, biết nghĩ cho lợi ích chung, dù hoàn cảnh đôi khi khiến hai bên khó ở gần lâu dài. Nên hạn chế trộn lẫn chuyện tiền bạc vào tình bạn thân để giữ bền chữ tín.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 509–510"
+    },
+    {
+      "ma": "TCC_NO_BOC_18",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Quan hệ hợp tác và cấp dưới tiềm ẩn nhiều rủi ro mất lòng tin, dễ rơi vào cảnh khởi đầu nhiệt tình nhưng kết thúc bất hoà hoặc hao tổn tài chính. Nên tránh góp vốn chung quy mô lớn và kiểm soát chặt khâu tiền bạc trong công việc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 508–509"
+    },
+    {
+      "ma": "TCC_NO_BOC_19",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Quan hệ xã hội dễ rơi vào cảnh bỏ công giúp người nhưng ít được ghi nhận tương xứng, thậm chí dễ sinh hiểu lầm nếu đặt kỳ vọng quá cao. Nên giúp đỡ trong khả năng vừa sức, giữ sự tỉnh táo và chọn lọc kỹ người để gửi gắm niềm tin.",
+      "linh_vuc": [
+        "ban_be"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 506–507"
+    },
+    {
+      "ma": "TCC_NO_BOC_20",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Vòng kết nối đa dạng ở nhiều ngành nghề, bạn bè và cộng sự có khả năng hỗ trợ tốt khi cùng chí hướng, nhưng nhịp thay đổi nhân sự vẫn khá nhanh. Hãy chủ động duy trì liên lạc định kỳ với những người đáng tin cậy.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 505–506"
+    },
+    {
+      "ma": "TCC_NO_BOC_21",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp những người bạn chân thật, sẵn sàng góp ý thẳng thắn cho mình, nhưng khi quản lý đội ngũ lại cần tin tưởng đúng mức và giám sát minh bạch. Nên phân quyền theo từng giai đoạn rõ ràng để vừa giữ lòng người vừa tránh thất thoát.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 504–505"
+    },
+    {
+      "ma": "TCC_NO_BOC_22",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Dễ có nhiều bạn tốt và đội ngũ nhân sự trung thành, hỗ trợ thiết thực cho công việc tài chính, quản trị nếu bạn biết cách gắn kết tập thể. Hãy tránh để cảm xúc chi phối việc dùng người và luôn giữ quy chuẩn rõ ràng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 512"
+    },
+    {
+      "ma": "TCC_NO_BOC_23",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Đội ngũ cộng sự có thể mở rộng nhanh nhưng độ tin cậy lại phân hoá rõ, dễ gặp người khéo nói mà thiếu trung thực nếu buông lỏng quản lý. Nên thiết lập quy chế thưởng phạt minh bạch và đánh giá cộng sự qua kết quả thực tế.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 513"
+    },
+    {
+      "ma": "TCC_NO_BOC_24",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Quan hệ bạn bè và cộng sự thường ít số lượng, dễ phát sinh hiểu lầm từ lời nói sơ suất hoặc bị liên luỵ bởi người thiếu trách nhiệm. Nên chọn môi trường làm việc minh bạch, tránh bàn tán chuyện riêng và xác nhận rõ mọi thoả thuận.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 513–514"
+    },
+    {
+      "ma": "TCC_NO_BOC_25",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Có thể xây dựng tình bạn gắn bó sâu sắc nếu chọn đúng người tử tế, nhưng chỉ cần vướng mâu thuẫn lợi ích là dễ sinh nghi kỵ và hao tổn tiền bạc. Nên giữ ranh giới rạch ròi giữa tình cảm với công việc và tránh bao che sai phạm.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 510"
+    },
+    {
+      "ma": "TCC_NO_BOC_26",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Vòng bạn bè không quá đông nhưng dễ gặp người chính trực, có nguyên tắc, song cũng hay thay đổi cộng sự nếu đôi bên thiếu sự đồng điệu về lợi ích. Nên giữ thái độ công bằng, tôn trọng lời hứa để duy trì uy tín với đội ngũ.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 514–515"
+    },
+    {
+      "ma": "TCC_NO_BOC_27",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Bản thân khá kén bạn và khó tìm người đồng chí hướng ngay lập tức, nhưng khi gặp đúng cộng sự bền bỉ sẽ nhận được sự hỗ trợ rất mạnh về sau. Nên kiên nhẫn thử thách đối tác qua việc nhỏ trước khi giao trọng trách lớn.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 515–516"
+    },
+    {
+      "ma": "TCC_NO_BOC_28",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Tính tình hoà đồng giúp bạn kết giao rộng rãi, dễ gặp bạn tốt và giữ bầu không khí dễ chịu với đồng nghiệp, đặc biệt thuận lợi hơn từ trung vận. Hãy chủ động mở rộng mạng lưới lành mạnh và tránh để sự cả nể làm hao tổn thời gian.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 509–510"
+    },
+    {
+      "ma": "TCC_NO_BOC_29",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Quen biết nhiều người trong giới làm ăn nhưng cần phân biệt rõ đâu là cộng sự thực tâm, đâu là quan hệ xã giao ngắn hạn để khỏi mất sức vô ích. Nên phân công nhiệm vụ cụ thể và quản trị tài chính chặt chẽ khi làm việc nhóm.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 508"
+    },
+    {
+      "ma": "TCC_NO_BOC_30",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Dễ mở rộng giao lưu và kết nối với người có vị thế khi môi trường thuận lợi, nhưng cần đề phòng chuyện giúp người quá mức lại sinh phiền phức. Nên giữ sự chừng mực trong hứa hẹn và ưu tiên kết giao với người cùng giá trị sống.",
+      "linh_vuc": [
+        "ban_be"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 506–508"
+    },
+    {
+      "ma": "TCC_NO_BOC_31",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Có khả năng gặp được những người bạn tốt biết hỗ trợ lẫn nhau, nhưng hợp tác làm ăn chung vẫn dễ phát sinh hao hụt nếu thiếu cơ chế kiểm soát. Nên tách bạch tình bạn với chuyện góp vốn và thống nhất nguyên tắc tài chính ngay từ đầu.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 516"
+    },
+    {
+      "ma": "TCC_NO_BOC_32",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Mối quan hệ với bạn bè và cộng sự dễ phai nhạt hoặc thay đổi đột ngột, đôi khi còn nảy sinh thị phi sau lưng nếu tin tưởng quá vội. Nên giữ khoảng cách vừa phải, không chia sẻ bí mật công việc tuỳ tiện và luôn có phương án dự phòng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 506"
+    },
+    {
+      "ma": "TCC_NO_BOC_33",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Mối quan hệ với nhân sự và đối tác dễ thay đổi nhanh, không bền nếu thiếu lợi ích chung rõ ràng, đồng thời cần tránh nảy sinh tình cảm riêng tư nơi công sở. Nên giữ phong cách làm việc chuyên nghiệp và xây dựng hợp đồng minh bạch.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 505"
+    },
+    {
+      "ma": "TCC_NO_BOC_34",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Trong giao tiếp với bạn bè và cấp dưới dễ gặp tranh cãi hoặc lời nói thiếu nhất quán gây ảnh hưởng uy tín chung. Nên hạn chế góp vốn phức tạp, rà soát kỹ chứng từ giao dịch và giữ thái độ bình tĩnh khi giải quyết bất đồng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 513–514"
+    },
+    {
+      "ma": "TCC_NO_BOC_35",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Bạn bè và cấp dưới có thiện chí hỗ trợ nhưng tính ổn định dễ dao động, nếu thiếu sự dẫn dắt chặt chẽ rất dễ phát sinh sai sót khiến bạn phải gánh hậu quả. Nên trực tiếp kiểm tra các khâu trọng yếu và chọn cộng sự trung thực.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 514"
+    },
+    {
+      "ma": "TCC_NO_BOC_36",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Có duyên gặp bạn hiền và đội ngũ hỗ trợ tận tâm cho các công việc dịch vụ, vận hành, nhưng sức sáng tạo của cấp dưới thường không cao. Nên đưa ra quy trình hướng dẫn chi tiết và tránh để chuyện lợi ích cá nhân làm rạn nứt lòng tin.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 514–515"
+    },
+    {
+      "ma": "TCC_NO_BOC_37",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Quan hệ bạn bè và cộng sự dễ kéo theo rắc rối tình cảm hoặc liên luỵ tài chính nếu thiếu tỉnh táo, nhưng vẫn có thể sinh lời khi hợp tác minh bạch. Nên tránh để cảm xúc cá nhân xen vào công việc và luôn có hợp đồng rõ ràng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 511"
+    },
+    {
+      "ma": "TCC_NO_BOC_38",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Giao tiếp rộng mở, dễ làm quen với nhiều kiểu người nhưng dễ gặp hiểu lầm bất ngờ hoặc phải tất bật xử lý việc giúp người xung quanh. Nên giữ ranh giới thời gian hợp lý và thận trọng khi nghe lời góp ý về chuyện tiền bạc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 510"
+    },
+    {
+      "ma": "TCC_NO_BOC_39",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp cảnh người hợp tác nói một đằng làm một nẻo hoặc thiếu đồng lòng khi gặp khó khăn, gây áp lực lớn lên tài chính cá nhân. Nên làm việc dựa trên cam kết giấy tờ rõ ràng và hạn chế giao toàn quyền quản lý tiền cho người khác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 509"
+    },
+    {
+      "ma": "TCC_NO_BOC_40",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Dễ tạo dựng vòng giao lưu rộng và quen biết người giỏi giang, nhưng dễ có nhiều mối quan hệ xã giao hơn là bạn tri kỷ sâu sắc. Hãy trân trọng vài người bạn thật lòng, tránh tranh cãi hơn thua và giữ lời hứa trong mọi hợp tác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 506–508"
+    },
+    {
+      "ma": "TCC_NO_BOC_41",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Khá cẩn trọng khi chọn bạn nên dễ kết giao với người đàng hoàng, trung hậu, đồng thời có thể xây dựng đội ngũ làm việc đáng tin cậy. Hãy giữ sự công tâm trong chia sẻ quyền lợi và kiểm tra định kỳ các khâu tài chính quan trọng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 511–512"
+    },
+    {
+      "ma": "TCC_NO_BOC_42",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Mối quan hệ bạn bè và nhân sự biến động nhiều, có cơ hội hợp tác kiếm tiền nhưng cũng dễ gặp người khéo nịnh mà thiếu chân thành. Nên giữ đầu óc tỉnh táo trước lời khen xã giao và đánh giá đối tác qua hành động lâu dài.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 506"
+    },
+    {
+      "ma": "TCC_NO_BOC_43",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Cấp dưới khó gánh vác trọn vẹn công việc lâu dài, đôi khi còn gây áp lực hoặc hao tổn tiền bạc nếu tin cậy quá mức, bù lại hợp làm chung với bạn đời. Nên cân nhắc mô hình hợp tác gia đình và quản lý chặt các khoản chi chung.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 505"
+    },
+    {
+      "ma": "TCC_NO_BOC_44",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Quan hệ bạn bè và cộng sự dễ phân tán do thay đổi công việc hoặc chỗ ở, khiến bạn thường phải tự xoay xở và chạy vạy nhiều hơn. Nên chủ động giữ liên lạc với người tốt và tránh đặt toàn bộ kỳ vọng vào một cộng sự duy nhất.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 515"
+    },
+    {
+      "ma": "TCC_NO_BOC_45",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Vòng giao tiếp thường hẹp và ít có sự hỗ trợ tức thì từ người xung quanh, thậm chí dễ gặp cạnh tranh ngầm nếu chia sẻ quá nhiều kế hoạch. Nên tập trung xây dựng năng lực độc lập và chỉ hợp tác khi quyền lợi được bảo vệ rõ ràng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 515–516"
+    },
+    {
+      "ma": "TCC_NO_BOC_46",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Giao tiếp rộng rãi, cởi mở và dễ thu hút người xung quanh, nhưng tình cảm trong công việc thường dễ nóng vội dẫn đến nhanh thân rồi nhanh lạnh. Nên giữ bình tĩnh khi xảy ra va chạm và tránh tin vào những lời tâng bốc quá đà.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 510–511"
+    },
+    {
+      "ma": "TCC_NO_BOC_47",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp được những người bạn đáng kính hoặc cộng sự chín chắn, vững vàng, tuy nhiên quan hệ vẫn có thể đổi thay theo từng giai đoạn công việc. Nên trân trọng người làm việc tận tâm và tránh trộn lẫn nợ nần vào tình bạn.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 516"
+    },
+    {
+      "ma": "TCC_NO_BOC_48",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Dễ hoà hợp với bạn bè và cộng sự nhờ sự cởi mở, chân thành, có nhiều dịp quen biết bạn ở phương xa khi công việc phải di chuyển. Hãy duy trì thái độ tử tế nhưng vẫn cần rõ ràng về ranh giới trách nhiệm và chi phí chung.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 509–510"
+    },
+    {
+      "ma": "TCC_NO_BOC_49",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Đây là vị trí thuận lợi để kết giao rộng rãi với bạn tốt và xây dựng đội ngũ hỗ trợ đắc lực cho công việc kinh doanh. Hãy duy trì nền tảng tài chính vững vàng, phân chia lợi ích công bằng để giữ chân người tài lâu dài.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 508"
+    },
+    {
+      "ma": "TCC_NO_BOC_50",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Vòng quan hệ xã hội rất rộng và dễ có đội ngũ đông đảo, nhưng mức độ gắn bó thường lúc ấm lúc lạnh, cần có người trợ lực giỏi mới thu hiệu quả thực chất. Nên tránh nghe lời rủ rê đầu tư vội vàng và giữ cách quản lý nhất quán.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 507"
+    },
+    {
+      "ma": "TCC_NO_BOC_51",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp bạn bè xã giao ham vui hơn là người cộng sự nghiêm túc, thậm chí dễ bị cấp dưới lấn quyền nếu thiếu quy tắc làm việc chặt chẽ. Nên chủ động chọn môi trường giao lưu lành mạnh và nắm chắc các vị trí then chốt trong công việc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 513"
+    },
+    {
+      "ma": "TCC_NO_BOC_52",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Trong tình bạn và quản lý cấp dưới rất dễ xảy ra hiểu lầm, ban đầu hoà hợp nhưng về sau lại xa cách nếu quá thân mật thiếu ranh giới. Nên giữ phép ứng xử chừng mực, công tư phân minh và tránh tin vào lời hứa miệng thiếu kiểm chứng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 506"
+    },
+    {
+      "ma": "TCC_NO_BOC_53",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Bạn bè và cấp dưới thường có cá tính mạnh và bản lĩnh, có thể trở thành người góp ý thẳng thắn đáng quý nhưng cũng dễ lấn lướt nếu quản trị yếu. Nên giữ lập trường vững, không đứng ra tranh chấp thay người khác để tránh liên luỵ.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 505"
+    },
+    {
+      "ma": "TCC_NO_BOC_54",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Quan hệ với bạn bè và cộng sự hay thay đổi, lúc hợp tác có thể giúp nhau vượt qua việc khó nhưng cũng dễ nảy sinh rạn nứt khi lợi ích xung đột. Nên giữ sự tỉnh táo khi kết bạn mới và có quy trình kiểm soát công việc rõ ràng.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 511"
+    },
+    {
+      "ma": "TCC_NO_BOC_55",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Nô Bộc",
+      "y_chinh": "Thận trọng trong kết giao nên dễ gặp bạn trung thực và nhân sự đáng tin, dù đôi lúc bản thân phải gánh vác phần việc nặng hơn để giữ hoà khí. Hãy xây dựng quy chế phân công công bằng để đôi bên cùng gắn bó bền lâu.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 511–512"
+    },
+    {
+      "ma": "TCC_NO_BOC_56",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Nô Bộc",
+      "y_chinh": "Dễ kết giao rộng và gặp nhiều bạn tốt ở các lĩnh vực khác nhau, nhưng hợp tác đầu tư chung lại tiềm ẩn rủi ro hao hụt hoặc thiếu tôn trọng lẫn nhau. Nên giữ tình bạn trong sáng, tránh góp vốn cảm tính và luôn minh bạch tiền bạc.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 509–510"
+    },
+    {
+      "ma": "TCC_NO_BOC_57",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Nô Bộc",
+      "y_chinh": "Có nhiều bạn bè qua các buổi gặp gỡ, ăn uống và đôi khi tìm được cơ hội làm ăn từ chính các mối quan hệ này, nhưng dễ rơi vào cảnh đầu nóng cuối nguội. Nên chọn lọc đối tác uy tín và tránh để các cuộc vui ảnh hưởng đến tài chính.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 508"
+    },
+    {
+      "ma": "TCC_NO_BOC_58",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Nô Bộc",
+      "y_chinh": "Dễ kết nối với bạn bè thẳng thắn hoặc đối tác ở vùng miền, văn hoá khác và học hỏi được nhiều, song cũng hay phát sinh tranh luận hay hiểu lầm. Nên giữ thái độ cởi mở, ghi rõ cam kết khi hợp tác và tránh nhận lỗi thay người khác.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 507"
+    },
+    {
+      "ma": "TCC_NO_BOC_59",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Nô Bộc",
+      "y_chinh": "Bạn bè và cộng sự có xu hướng trung thành khi được dẫn dắt đúng cách, nhưng dễ dao động nếu môi trường thiếu ổn định hoặc gặp người xấu lôi kéo. Nên chọn cộng sự có đạo đức tốt và luôn kiểm soát kỹ các quyết định chung.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 514"
+    },
+    {
+      "ma": "TCC_NO_BOC_60",
+      "cung": "Nô Bộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Nô Bộc",
+      "y_chinh": "Dễ gặp bạn bè lớn tuổi chín chắn hoặc người thân tín giàu kinh nghiệm, nhưng mối quan hệ với cấp dưới vẫn có độ luân chuyển cao theo thời gian. Nên trân trọng người góp ý chân thành và duy trì cơ chế quản trị nhân sự minh bạch.",
+      "linh_vuc": [
+        "ban_be",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 505–506"
     }
   ]
 }
