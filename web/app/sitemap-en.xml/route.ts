@@ -17,13 +17,14 @@ import { duongNamTuoiSitemap } from "@/lib/sitemap-nam-tuoi";
 
 export const revalidate = 21600;
 
+const LA_CONG_CU_EN = (vi: string) => mucSoTrang(vi)?.nhom === "cong_cu" || vi === "/chiem-tinh";
 const VI_CUA_EN: Record<string, string> = { ...Object.fromEntries(Object.entries(BAN_TIENG_ANH).map(([vi, en]) => [en, vi])),
   "/en/privacy": "/chinh-sach-rieng-tu", "/en/terms": "/dieu-khoan",
   // EN-ALL: trang công cụ mở bản Anh qua rewrite (một cây component) — lấy từ bảng lib/duong-en.json (cờ `mo`, không `rieng`).
-  ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && mucSoTrang(c.vi)?.nhom === "cong_cu").map((c) => [c.en, c.vi])) };
+  ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => [c.en, c.vi])) };
 // Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang công cụ rewrite.
 const TINH = [...CAP_DUONG.filter((c) => c.mo && c.rieng).map((c) => c.en),
-  ...CAP_DUONG.filter((c) => c.mo && !c.rieng && mucSoTrang(c.vi)?.nhom === "cong_cu").map((c) => c.en)];
+  ...CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => c.en)];
 
 // EN-ALL GĐ 3d: cụm kiến thức mở bản Anh (rewrite của trang cụm Việt) — trang cụm + mọi trang con có index, slug Anh từ
 // mục lục bản Anh của engine, hreflang về trang Việt CÙNG mục.

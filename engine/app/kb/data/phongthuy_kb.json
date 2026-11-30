@@ -2400,5 +2400,50 @@
  },
  "source_ten": {
   "duong_trach_thap_thu": "Dương Trạch Thập Thư"
+ },
+ "phan_kim": {
+  "nhan": {
+   "vuong": "Ô sách chọn",
+   "tuong": "Ô sách chọn",
+   "co": "Ô sách dặn tránh",
+   "sat": "Ô sách dặn tránh",
+   "hu": "Ô sách dặn tránh"
+  },
+  "ten_loai": {
+   "vuong": "Vượng",
+   "tuong": "Tướng",
+   "co": "Cô",
+   "sat": "Sát diệu",
+   "hu": "Hư"
+  },
+  "tom_chac": "Toạ {son}, lệch tâm sơn {lech}°, rơi vào phần {phan}/10 và ô phân kim {can} {chi} ({nhan}).",
+  "tom_chua_chac": "Toạ {son}, lệch tâm sơn {lech}°. Với sai số khoảng ±{sai_so}°, toạ có thể rơi vào {n} ô phân kim: {ds}. Mỗi ô chỉ rộng 3°, nên chưa đọc được ô nào là đúng.",
+  "can_chinh_xac": "Muốn đọc đúng một ô, cần số độ chính xác hơn: lấy từ bản vẽ đo đạc, la kinh của thầy địa lý, hoặc hai điểm trên ảnh vệ tinh cách nhau từ 15 m.",
+  "giai_thich": {
+   "phan_so": "La kinh chia mỗi sơn 15° thành 10 phần, mỗi phần 1,5°. Lệch tâm sơn 2 phần (3°) sách gọi là nhị bát, lệch 3 phần (4,5°) gọi là tam thất.",
+   "phan_kim": "Mỗi sơn lại chia 5 ô phân kim, mỗi ô 3°, mỗi ô mang một cặp can chi. Sách chọn 2 trong 5 ô (can Bính, Đinh, Canh, Tân), cả vòng 48 ô chọn và 72 ô dặn tránh.",
+   "phai": "Đây là cách đo của phái Tam Hợp, dùng khi chọn độ đặt huyệt và dựng nhà mới. Ngưỡng xét kiêm hướng của Huyền Không là một quy tắc khác, không lấy từ sách này.",
+   "dung_khi": "Nhà đang ở không cần xoay lại theo ô phân kim. Phần này để tham khảo khi xây mới hoặc khi cần đối chiếu với thầy địa lý."
+  },
+  "sach": [
+   {
+    "ma": "pk_nhi_bat_tam_that",
+    "han": "每山分金兼二分為二八加減兼三分為三七加減",
+    "am": "Mỗi sơn phân kim, kiêm nhị phân vi nhị bát gia giảm, kiêm tam phân vi tam thất gia giảm",
+    "y": "Phân kim của mỗi sơn: lệch hai phần là nhị bát, lệch ba phần là tam thất.",
+    "nhom": "A",
+    "chu_de": "tong_quan",
+    "nguon": "la_kinh_thau_giai"
+   },
+   {
+    "ma": "pk_48_o",
+    "han": "取丙丁旺庚辛相共四十八分為吉穴",
+    "am": "Thủ Bính Đinh vượng, Canh Tân tướng, cộng tứ thập bát phân vi cát huyệt",
+    "y": "Chọn các ô can Bính, Đinh (vượng) và Canh, Tân (tướng); cả vòng có 48 ô sách cho là tốt để đặt huyệt.",
+    "nhom": "A",
+    "chu_de": "tong_quan",
+    "nguon": "la_kinh_thau_giai"
+   }
+  ]
  }
 }

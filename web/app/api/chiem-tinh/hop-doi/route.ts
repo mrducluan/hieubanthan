@@ -8,6 +8,7 @@ const Nguoi = z.object({
   gio_sinh: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable().optional(),
   // Tỉnh VN (`ha-noi`), thành phố nước ngoài (`gn-5392171`, `us-san_jose`) hoặc mã vùng IANA (cần kèm toạ độ).
   noi_sinh: z.string().trim().regex(/^[A-Za-z0-9_+\-\/]{2,60}$/).nullable().optional(),
+  vung_vn: z.enum(["north", "south"]).optional(),
 }).strict();
 
 const Input = z.object({

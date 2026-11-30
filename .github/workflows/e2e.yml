@@ -8,7 +8,7 @@ on:
     branches: [main]
   pull_request:
 
-# Đẩy commit mới lên PR → huỷ lượt e2e cũ còn đang chạy (e2e ~12 phút, tiết kiệm phút Actions).
+# Đẩy commit mới lên PR → huỷ lượt e2e cũ còn đang chạy (e2e ~30 phút, tiết kiệm phút Actions).
 concurrency:
   group: e2e-${{ github.ref }}
   cancel-in-progress: true
@@ -20,7 +20,7 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-24.04  # ghim: ubuntu-latest = 26.04 (11/2026) chưa có Playwright 1.56 + pg_dump 17 ghi SET transaction_timeout PG16 không hiểu
-    timeout-minutes: 30
+    timeout-minutes: 45  # 1.141 test một worker ~28 phút + e2e:cms; main đã 25–27 phút
     steps:
       - uses: actions/checkout@v4
 

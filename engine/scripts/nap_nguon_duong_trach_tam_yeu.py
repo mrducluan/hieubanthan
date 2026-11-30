@@ -61,6 +61,20 @@ OCR_OPENCC_FIXES: list[tuple[str, str]] = [
     ("天亡", "夭亡"),
 ]
 
+# Đính chính theo bản khắc gỗ Càn Long Đinh Mùi 1787 (積德堂藏板, mã ảnh ZJSLib-FLDB-2459-1, phạm vi công cộng).
+# Mỗi dòng: (chuỗi OCR sai, chuỗi đúng, số đoạn `so`, ghi chú). Chuỗi đủ dài để chỉ khớp đúng một chỗ.
+# Soát thêm đoạn nào thì thêm dòng ở đây — test đọc chính bảng này (tests/test_duong_trach_tam_yeu_nguon.py).
+DINH_CHINH_BAN_KHAC_1787: list[tuple[str, str, int, str]] = [
+    ("夫曰三者何門", "夫曰三要者何門", 1, "OCR rớt chữ 要"),
+    ("主乃冒之所", "主乃居之所", 1, "居 đọc nhầm thành 冒"),
+    ("三者互爲無克", "三者互生無剋", 1, "爲→生, 克→剋 theo mặt chữ khắc"),
+    ("陰順數從二至十", "陰逆數從二至十", 2, "Hà đồ: dương thuận, âm nghịch"),
+    ("乾爲義居西北", "乾爲父居西北", 4, "父 đọc nhầm thành 義"),
+    ("屬木長女居東南", "屬木巽長女居東南", 4, "OCR rớt chữ 巽"),
+]
+DOAN_DA_SOAT_1787 = sorted({so for *_, so, _ in DINH_CHINH_BAN_KHAC_1787})
+
+
 # 艮 bị OCR đọc thành 良 khi đứng cạnh tên quái / 土 / 命 / 主 (không đụng 賢良, 不良, 忠良…).
 _RE_LUONG_CAN = re.compile(r"(?<=[坤兌震乾坎離巽])良|(?<![賢淳循忠馬才不])良(?=[土命主坤])")
 
@@ -124,6 +138,11 @@ def build_fixture(db_path: Path, out_path: Path) -> dict:
         van = "\n".join(blocks)
         for bad, good in (("天\n亡", "夭\n亡"), ("已\n酉", "巳\n酉")):   # lỗi nằm vắt qua hai dòng
             van = van.replace(bad, good)
+        for sai, dung, so, _ in DINH_CHINH_BAN_KHAC_1787:
+            if so == len(thien) + 1:
+                van, n = re.subn("\n?".join(map(re.escape, sai)), dung, van, count=1)
+                if n != 1:   # chữ OCR đã đổi → bảng đính chính lệch, phải soát lại chứ không bỏ qua im lặng
+                    raise SystemExit(f"Đính chính {sai!r} không khớp đoạn {so} — soát lại bảng DINH_CHINH_BAN_KHAC_1787")
         q_label = QUYEN_MAP.get(volume or "", volume or "")
         if q_label == "導讀卷":
             # Phần "dẫn đọc" là cách xếp của bản in hiện đại, không phải quyển của Triệu Cửu Phong → không ghi quyển.
@@ -158,12 +177,17 @@ def build_fixture(db_path: Path, out_path: Path) -> dict:
             "(loại bỏ hoàn toàn lời bạch thoại hiện đại và ảnh minh hoạ có bản quyền của Trần Tử Minh); "
             "chuyển phồn thể qua OpenCC (s2t) và BỎ toàn bộ dấu câu hiện đại theo quy tắc CT-1. "
             f"Độ tin OCR trung bình: {avg_all} trên {len(thien)} đoạn ({total_chars} chữ Hán) — "
-            "CHƯA đối chiếu bản khắc gỗ đời Thanh nên giữ cờ can_doi_chieu=true."
+            "mới soát một phần theo bản khắc gỗ 1787 (xem doi_chieu_ban_khac) nên giữ cờ can_doi_chieu=true."
         ),
         "can_doi_chieu": True,
         "chuyen_phon_the_opencc": True,
         "source_id": "duong_trach_tam_yeu",
         "school_id": "bat_trach",
+        "doi_chieu_ban_khac": {
+            "ban": "陽宅三要四卷 · 清乾隆丁未 1787 積德堂藏板 (ZJSLib-FLDB-2459-1, phạm vi công cộng)",
+            "doan_da_soat": DOAN_DA_SOAT_1787,
+            "ghi_chu": "Chỉ các đoạn trong danh sách đã soát theo bản khắc; các đoạn còn lại vẫn là chữ OCR bản in hiện đại.",
+        },
         "thong_ke": {
             "so_doan": len(thien),
             "tong_chu_han": total_chars,
