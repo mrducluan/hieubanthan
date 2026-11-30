@@ -142,7 +142,9 @@ SO: dict[str, dict] = {
                                "ghi_chu": "SX-C: tóm ý Dương Trạch Tam Yếu + Bát Trạch Minh Kính qua BẢN DỊCH Việt hiện đại; du niên 64 nhà + 64 bếp khớp phép tính",
                                "phan": {
                                    "nguyen_van_doi_chieu": {"muc": "tom_y_co_thu",
-                                                            "ghi_chu": "10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng từ bản in hiện đại (can_doi_chieu), chưa so bản khắc đời Thanh nên CHƯA phải mức nguyên văn"},
+                                                            "ghi_chu": "10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng (can_doi_chieu)"},
+                                   "nguyen_tac": {"muc": "tom_y_co_thu",
+                                                  "ghi_chu": "Đợt 3B (phủ một phần 12/20 nguyên tắc): 12 nguyên tắc cốt lõi đã đối chiếu từng chữ với kho nguồn duong_trach_tam_yeu.json qua SX-C (test_phongthuy_tam_yeu_1787_nguon.py); 8 nguyên tắc còn lại giữ tom_y=true trung thực"},
                                    "cong_cu": {"muc": "bien_tap",
                                                "ghi_chu": "Rà soát 2026-11-21: mức + lời công cụ Cửa – Chủ – Bếp; du niên tính bằng calc.phongthuy.cua_chu_bep (một bộ tính)"},
                                }},
