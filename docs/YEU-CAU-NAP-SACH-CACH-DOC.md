@@ -40,6 +40,42 @@ Engine đã viết sẵn chỗ đọc cho mọi trường còn thiếu: **nạp 
 6. Không đổi mức, hộp, mã kiểm chứng cũ. Không thêm dependency. **Không cần migration / DB**: phiếu "Đúng với mình" dùng
    bảng `kiem_chung_phieu` sẵn có (mã `ds.*` hợp regex 0017).
 
+## 2b. Hai chế độ với sách hiện đại còn bản quyền (chủ dự án duyệt 30/11/2026)
+
+**Chế độ 1 — mặc định, dùng ngay.** Repo công khai chỉ giữ Ý của sách, viết lại hoàn toàn bằng lời ban biên tập, ghi trang.
+Không một câu nguyên văn, kể cả câu ngắn (test `test_do_tin_kb` chặn chữ Hán trong tệp mức `luat_tom_y`). Có thể truyền
+tải phần lớn nội dung quan trọng của sách, vì luật bản quyền bảo vệ CÂU CHỮ, không bảo vệ ý / quy tắc — với điều kiện
+viết lại thật, không phải sửa vài chữ trên câu gốc. Quy trình bắt buộc:
+
+1. **Rút ý trước, viết sau.** Đọc mục sách, ghi ra quy tắc dạng dữ liệu: điều kiện (sao, cung, hoá) → ý chính (một
+   dòng gạch đầu, chữ của mình) → hướng (`thuan` / `trung_tinh` / `can_chu_y`) → trang. Đóng sách. Viết `y_chinh` từ
+   dòng ghi ấy, không nhìn lại câu gốc.
+2. **Không theo cấu trúc câu, thứ tự ý, ví dụ, hình ảnh so sánh riêng của tác giả.** Thêm một việc nên làm cụ thể (sách
+   thường không có) — lời của mình khác sách ngay từ khuôn.
+3. **Đo trước khi gộp**: có kho riêng (mục dưới) thì chạy
+   `KB_RIENG_DIR=… PYTHONPATH=. python scripts/kiem_viet_lai.py --chi-loi`. Mục vượt ngưỡng (≥ 8 chữ / từ liền nhau
+   giống gốc, hoặc ≥ 35 % cụm 4 chữ trùng) phải viết lại. Script không in nguyên văn ra log.
+
+**Chế độ 2 — chỉ khi có giấy phép bằng văn bản.** Nguyên văn nằm NGOÀI repo, trong thư mục riêng; engine đọc qua biến
+môi trường `KB_RIENG_DIR` (trên Render: Secret Files, hoặc bản sao một repo riêng tư lúc deploy). Thẻ "Các cách đọc" có thêm
+nút gập "Đọc nguyên văn của sách", kèm dòng "Trích theo giấy phép <số văn bản>". Khuôn tệp (`engine/app/kb/ban_quyen.py`):
+
+```
+<KB_RIENG_DIR>/giay_phep.json
+  {"tuvi_phi_hoa_luong_672": {"van_ban": "số / tên văn bản", "ngay_ky": "2026-12-01", "het_han": "2028-12-01" (bỏ trống = không hạn),
+     "cho_dang_truc_tuyen": true, "cho_thuong_mai": true, "pham_vi": ["ban_goc", "ban_dich"], "ban_hien": "ban_dich",
+     "don_vi_duoc_cap": "Hieu Ban Co Ltd"}}
+<KB_RIENG_DIR>/nguyen_van/tuvi_phi_hoa_luong_672.json
+  {"Mệnh|Lộc|Quan Lộc": {"van_ban": "…", "trang": "tr. 18"}, …}          (khoá giống kho `tuong`)
+<KB_RIENG_DIR>/nguyen_van/tuvi_trung_chau_60_tinh_he.json   {"WTZ_SS_01": {...}}
+<KB_RIENG_DIR>/nguyen_van/tuvi_trung_chau_cung.json         {"TCC_…": {...}}
+```
+
+Engine chỉ hiện nguyên văn khi hồ sơ có đủ: cho đăng trực tuyến, cho thương mại, đúng bản đang hiện (gốc hay dịch), cấp
+cho đơn vị vận hành site, đang trong hạn, có số văn bản. Thiếu một điều hoặc hết hạn → tự về chế độ 1, không lỗi.
+**Không bao giờ** đưa hai tệp trên vào repo (`.gitignore` chặn `kb_rieng/`, `giay_phep.json`; test
+`test_repo_khong_chua_kho_rieng` bắt).
+
 ## 3. Việc A — Trung Châu theo cung (ưu tiên cao nhất)
 
 **Kết quả cần**: thẻ "Tổ hợp sao" hiện ở các chương Công việc, Tiền bạc, Tình cảm, Gia đình, Sức khoẻ, Bạn bè, Nhà cửa.

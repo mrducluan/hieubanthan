@@ -89,3 +89,14 @@ def test_api():
     assert client.post("/v1/tuoi/sao-han", json={"nam": 2026, "nam_sinh": 2020, "gioi_tinh": "nam"}).status_code == 200
     assert client.post("/v1/tuoi/sao-han", json={"nam": 2026, "nam_sinh": 2020, "gioi_tinh": "nam"}).json()["sao"] is None
     assert client.post("/v1/tuoi/sao-han", json={"nam": 2026, "nam_sinh": 1990, "gioi_tinh": "x"}).status_code == 422
+
+
+def test_nam_am_sinh_truoc_tet_blog14():
+    """BLOG-14: ô tra blog dựng link /nam/{năm}/tuoi-{năm âm} — người sinh tháng Giêng trước Tết thuộc năm âm trước."""
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    r = c.post("/v1/tuoi/sao-han", json={"nam": 2027, "nam_sinh": 1990, "gioi_tinh": "nam", "thang_sinh": 1, "ngay_sinh": 20})
+    assert r.status_code == 200 and r.json()["nguoi"]["nam_am"] == 1989
+    r = c.post("/v1/tuoi/sao-han", json={"nam": 2027, "nam_sinh": 1990, "gioi_tinh": "nam", "thang_sinh": 3, "ngay_sinh": 1})
+    assert r.json()["nguoi"]["nam_am"] == 1990

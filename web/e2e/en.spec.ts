@@ -14,6 +14,8 @@ test("khung /en: lang=en, hreflang hai chiều, không chữ Việt trong nội 
   expect(vi).toMatch(/hreflang="en" href="http:\/\/localhost:3000\/en\/numerology"/i);
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Know yourself");
+  // Lúc trang tải dần, menu dự phòng (Suspense) và menu thật có thể cùng nằm trong DOM — chờ còn một menu rồi mới đọc.
+  await expect(page.locator("header nav")).toHaveCount(1);
   expect(await page.locator("header nav").innerText()).not.toContain("Huyền học");
   const main = await page.locator("main").innerText();
   expect(main.replace(/Tiếng Việt/g, "")).not.toMatch(VI);

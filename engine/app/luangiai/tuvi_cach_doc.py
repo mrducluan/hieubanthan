@@ -26,7 +26,7 @@ import re
 
 from app import config, ngon_ngu
 from app.calc import tuvi_phi_hoa as phi_calc
-from app.kb import tuvi_phai_kb
+from app.kb import ban_quyen, tuvi_phai_kb
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai.doi_song_chung import slug
 from app.luangiai import sach_ghi_mon as sm
@@ -62,7 +62,8 @@ NHAN = {"sach_xua": "Sách xưa", "to_hop": "Tổ hợp sao", "duong_bay": "Đư
 PHAI_PHIEU = {"sach_xua": "toan_thu", "to_hop": "trung_chau", "duong_bay": "phi_tinh_luong"}
 _VIET_TAT = {"sach_xua": "sx", "to_hop": "tc", "duong_bay": "pt"}
 _HOA_MA = {"Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky"}
-TOI_DA_PT = 2           # tối đa thẻ đường bay một chương (một Lộc + một Kỵ)
+TOI_DA_PT = 1           # tối đa thẻ đường bay một chương (chương "Cần lưu ý" ưu tiên Kỵ, chương khác ưu tiên Lộc)
+TOI_DA_PT_BAI = 5       # tối đa thẻ đường bay cả bài (ngân sách dung lượng + đọc không ngợp)
 # `huong` của KB → so với mức chương
 _HUONG_MUC = {"thuan": "thuan", "can_chu_y": "can_chu_dong"}
 _LOI_HUONG = {"thuan": "thấy thuận", "can_chu_y": "dặn chú ý", "trung_tinh": "nói trung tính"}
@@ -108,7 +109,9 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
                 huong = {"A": "thuan", "B": "can_chu_y"}.get(m["nhom"])
                 i = (kb.get(s["ten"]) or {}).get(cung, []).index(m)
                 return {"phai": "sach_xua", "cung": cung, "tieu_de": ve, "loi": muc["loi"], "huong": huong,
-                        "nguon": muc["sach"], "trang": None, "sach": muc,
+                        "nguon": muc["sach"], "trang": None,
+                        # chỉ phần giao diện vẽ — `ve`, `sach`, `loi` đã có ở tieu_de / nguon / loi (ngân sách dung lượng)
+                        "sach": {k: muc[k] for k in ("han", "am", "nhom", "viec", "cau_ket") if muc.get(k)},
                         "ma_mau": _ma(chuong, "sach_xua", s["ten"], cung, str(i))}
     return None
 
@@ -124,17 +127,22 @@ def the_to_hop(chuong: str, ls: dict) -> dict | None:
         th = (tuvi_phai_kb.tra_tinh_he_trung_chau(sao, c.get("chi")) if cung == "Mệnh"
               else tuvi_phai_kb.tra_trung_chau_cung(cung, sao, c.get("chi")))
         if th and set(th.get("linh_vuc") or []) & LINH_VUC_CHUONG[chuong]:
+            nv = ban_quyen.nguyen_van("tuvi_trung_chau_60_tinh_he" if cung == "Mệnh" else "tuvi_trung_chau_cung", th["ma"])
             return {"phai": "to_hop", "cung": cung, "tieu_de": th["ten"], "loi": th["y_chinh"], "huong": th.get("huong"),
                     "nguon": th["nhan"], "trang": th.get("trang"),
+                    **({"nguyen_van": nv} if nv else {}),          # chế độ 2: chỉ khi sách có giấy phép hợp lệ
                     "ma_mau": _ma(chuong, "to_hop", th["ma"])}
     return None
 
 
-def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]]) -> list[dict]:
-    """Hoá Lộc rồi Hoá Kỵ bay đi từ cung của chương (theo can cung) có trong kho Lương; bỏ đường đã có ở chương đường bay."""
+def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]], muc: str | None = None) -> list[dict]:
+    """Hoá Lộc / Hoá Kỵ bay đi từ cung của chương (theo can cung) có trong kho Lương; bỏ đường đã có ở chương đường bay.
+    Chương mức "Cần lưu ý" xét Kỵ trước, chương khác xét Lộc trước; giữ `TOI_DA_PT` thẻ."""
     ra: list[dict] = []
     theo_cung = {c["ten"]: c for c in ls["cung"]}
-    for hoa in ("Lộc", "Kỵ"):
+    for hoa in (("Kỵ", "Lộc") if muc == "can_chu_dong" else ("Lộc", "Kỵ")):
+        if len(ra) >= TOI_DA_PT:
+            break
         for cung in cung_chuong()[chuong]:
             c = theo_cung.get(cung)
             if not c or not c.get("can"):
@@ -147,9 +155,10 @@ def the_duong_bay(chuong: str, ls: dict, da_co: set[tuple[str, str, str]]) -> li
                 continue
             tieu = (f"Cung {cung} tự hoá {hoa} ({x['sao']})" if x["den_cung"] == cung else
                     f"Hoá {hoa} ({x['sao']}) từ cung {cung} bay vào cung {x['den_cung']}")
-            da_co.add((cung, hoa, x["den_cung"]))      # một đường một lần trong cả bài
+            da_co.add((cung, hoa, x["den_cung"]))      # một đường một lần trong cả bài (chỉ đường đã thành thẻ)
+            nv = ban_quyen.nguyen_van("tuvi_phi_hoa_luong_672", f"{cung}|{hoa}|{x['den_cung']}")
             ra.append({"phai": "duong_bay", "cung": cung, "tieu_de": tieu, "loi": lp["y_chinh"], "huong": lp.get("huong"),
-                       "nguon": lp["nhan"], "trang": lp.get("trang"),
+                       "nguon": lp["nhan"], "trang": lp.get("trang"), **({"nguyen_van": nv} if nv else {}),
                        "ma_mau": _ma(chuong, "duong_bay", cung, _HOA_MA[hoa], x["den_cung"])})
             break                                    # mỗi loại hoá một thẻ
     return ra[:TOI_DA_PT]
@@ -217,12 +226,16 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
     da_dung = {s["han"] for c in ds for h in c.get("hop") or [] for s in (h.get("sach") or []) if s.get("han")}
     da_co = duong_da_co(ds)
     n = 0
+    con_pt = TOI_DA_PT_BAI
     tre = tuoi is None or tuoi < config.TUOI_NGUOI_LON
     for c in ds:
         if c.get("ma") not in cung_chuong() or (tre and c["ma"] == "tinh_cam"):
             continue
         the = [t for t in (the_sach_xua(c["ma"], ls, tuoi, da_dung), the_to_hop(c["ma"], ls)) if t]
-        the += the_duong_bay(c["ma"], ls, da_co)
+        if con_pt > 0:
+            pt = the_duong_bay(c["ma"], ls, da_co, c.get("muc"))
+            con_pt -= len(pt)
+            the += pt
         if tre:
             the = [t for t in the if not _NGUOI_LON.search(t["loi"])]
         if not the:
