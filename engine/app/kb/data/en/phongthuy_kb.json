@@ -1022,5 +1022,31 @@
   }
  },
  "mau_an_toan": "The old books link this pair of stars with {thu} — this is a reminder to look after your home with care, not a forecast.",
- "_nguon": "Editorial draft drawing on The Three Essentials of Yang Dwellings, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labelled as such; not yet checked against the original texts."
+ "_nguon": "Editorial draft drawing on The Three Essentials of Yang Dwellings, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labelled as such; not yet checked against the original texts.",
+ "phan_kim": {
+  "nhan": {
+   "vuong": "slot the book favours",
+   "tuong": "slot the book favours",
+   "co": "slot the book advises against",
+   "sat": "slot the book advises against",
+   "hu": "slot the book advises against"
+  },
+  "ten_loai": {
+   "vuong": "Prosperous",
+   "tuong": "Supporting",
+   "co": "Solitary",
+   "sat": "Sha star",
+   "hu": "Empty"
+  },
+  "tom_chac": "Sitting {son}, {lech}° off the mountain centre: division {phan}/10, fen jin slot {can} {chi} ({nhan}).",
+  "tom_chua_chac": "Sitting {son}, {lech}° off the mountain centre. With a margin of about ±{sai_so}°, the sitting could fall in {n} fen jin slots: {ds}. Each slot is only 3° wide, so we cannot tell which one yet.",
+  "can_chinh_xac": "To read a single slot you need a more precise bearing: from a surveyed floor plan, a practitioner's luopan, or two points on a satellite image at least 15 m apart.",
+  "giai_thich": {
+   "phan_so": "The luopan splits each 15° mountain into 10 divisions of 1.5°. An offset of 2 divisions (3°) is called 'two-eight', 3 divisions (4.5°) 'three-seven'.",
+   "phan_kim": "Each mountain is also split into 5 fen jin slots of 3°, each carrying a stem-branch pair. The book favours 2 of the 5 (stems Bing, Ding, Geng, Xin): 48 favoured and 72 avoided around the ring.",
+   "phai": "This is the San He school's method for fixing the exact angle of a grave or a new building. Xuan Kong's rule for an offset facing is a different rule and does not come from this book.",
+   "dung_khi": "A home you already live in does not need to be turned to fit a fen jin slot. Use this for new builds or when comparing notes with a practitioner."
+  },
+  "sach": null
+ }
 }

@@ -796,6 +796,13 @@ test("Dương Trạch Tam Yếu: vòng 24 sơn + Cửa–Chủ–Bếp chạm tr
   await expect(ty.getByTestId("tam-yeu-sach")).toContainText("Dương Trạch Tam Yếu: những nguyên tắc đúng với nhà bạn");
   await expect(ty.getByTestId("tam-yeu-sach-noi-bat").locator("li")).toHaveCount(3);     // gói 1: 3 điều đáng xem trước
   await expect(ty.getByTestId("tam-yeu-luu-y")).toContainText("không chịu trách nhiệm pháp lý");
+  // AC-1: câu mở đầu của sách (đã soát theo bản khắc 1787) — gập sẵn, mở ra có lời nghĩa + nguyên văn + bản đối chiếu.
+  const cg = ty.getByTestId("tam-yeu-cau-goc");
+  await expect(cg).not.toHaveAttribute("open", "");
+  await cg.locator("summary").click();
+  await expect(cg).toContainText("Sách xưa ghi «三要者何門主竈是也");
+  await expect(cg).toContainText("Cửa là lối người ra vào");
+  await expect(cg).toContainText("bản khắc gỗ Càn Long năm Đinh Mùi (1787)");
   await expect(ty).not.toContainText(/YZ_SY_|trang_pdf|fengshui-yangzhai-kb|Vượng khí|đã thẩm định/i);
   // TY-2 đợt 3: nhà nhiều lớp — 8 lớp, nhà chính lớp 6 → engine đếm sao từng lớp (biến trạch), web chỉ vẽ.
   await ty.getByTestId("tam-yeu-so-lop").selectOption("8");
@@ -935,4 +942,23 @@ test("VT-1: la bàn điện thoại (giả lập cảm biến) — trục nhà, 
   await expect(t2.getByTestId("vi-tri-vat-cau_thang")).toContainText("phía Tây");
   await expect(t2.getByTestId("tam-yeu-ket-luan")).toBeVisible();
   await expect(t2).toContainText("chưa đối chiếu với nguyên văn sách xưa");
+});
+
+test("LK-2: phân kim la kinh cổ — gập sẵn, số gõ tay chưa chốt ô; xác nhận số từ bản vẽ thì chốt đúng một ô theo sách", async ({ page }) => {
+  await napHoSo(page);
+  await page.goto("/phong-thuy");
+  const o = page.getByTestId("do-huong");
+  await o.getByLabel("Độ hướng nhà").fill("153");                 // toạ 333° = sơn Hợi, lệch tâm +3°
+  await o.getByRole("button", { name: "Xem" }).click();
+  const pk = page.getByTestId("phan-kim");
+  await expect(pk).toBeVisible();
+  await expect(pk.getByTestId("phan-kim-noi-dung")).toHaveCount(0);   // gập sẵn, chưa gọi engine
+  await pk.locator("summary").first().click();
+  const tom = pk.getByTestId("phan-kim-tom");
+  await expect(tom).toContainText("Toạ Hợi");
+  await expect(tom).toContainText("3 ô phân kim");                  // ±3° với số gõ tay → chưa đọc được ô
+  await pk.getByTestId("phan-kim-ban-ve").check();
+  await expect(tom).toContainText("Tân Hợi (Ô sách chọn)");         // «亥山兼壬二分乃辛亥分金二八»
+  await expect(pk.getByTestId("phan-kim-thuoc")).toBeVisible();
+  await expect(pk).not.toContainText(/thế quái|Thẩm thị/i);
 });

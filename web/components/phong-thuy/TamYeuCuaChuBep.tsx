@@ -52,6 +52,8 @@ export interface TamYeuRes {
   nhom_c_an?: { so: number; loi: string };
   /** TY-2 đợt 3: nhà nhiều lớp (chỉ khi gửi `so_lop` và có phòng chính). */
   nhieu_lop?: NhieuLopRes;
+  /** Câu mở đầu của sách (chỉ bản Việt): vì sao là ba chỗ Cửa – Chủ – Bếp; `ban_khac` khi đã soát theo bản khắc gỗ. */
+  cau_goc?: { loi: string; vi_sao: string | null; ban_khac: string | null } | null;
 }
 
 const MUC_LOAI_BEP: Record<GoiYBep["loai"], Muc> = { hop: "thuan", tam: "can_bang", tranh: "can_chu_dong" };
@@ -326,8 +328,25 @@ export function SachTamYeu({ kq, coNamSinh, du18, onDu18 }: { kq: TamYeuRes; coN
   const { c, en } = useChuPT();
   return (
     <>
-        {!en && (kq.sach_ghi || kq.nhom_c_an || du18) && (
+        {!en && (kq.sach_ghi || kq.nhom_c_an || du18 || kq.cau_goc?.loi) && (
           <div className="mt-5 space-y-2" data-testid="tam-yeu-sach">
+            {kq.cau_goc?.loi && (
+              <details className="group rounded-xl border border-line/70 bg-surface/40 p-4" data-testid="tam-yeu-cau-goc">
+                <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-fg">
+                  {c("ty.cau_goc_hoi")}
+                  <span aria-hidden className="text-gold transition-transform group-open:rotate-180 motion-reduce:transition-none">⌄</span>
+                </summary>
+                <div className="mt-2 space-y-2 text-sm">
+                  <div className="border-l-2 border-gold/40 pl-3">
+                    <p className="leading-relaxed text-fg">{kq.cau_goc.loi}</p>
+                    <p className="mt-0.5 text-[11px] text-fg-faint">
+                      {c("ty.cau_goc_sach")}{kq.cau_goc.ban_khac ? ` · ${c("ty.cau_goc_ban", { ban: kq.cau_goc.ban_khac })}` : ""}
+                    </p>
+                  </div>
+                  {kq.cau_goc.vi_sao && <p className="text-fg-muted">{kq.cau_goc.vi_sao}</p>}
+                </div>
+              </details>
+            )}
             {kq.sach_noi_bat && kq.sach_noi_bat.length > 0 && (
               <div className="rounded-xl border border-gold/40 bg-gold/5 p-4" data-testid="tam-yeu-sach-noi-bat">
                 <p className="text-xs uppercase tracking-wide text-gold">{c("ty.noi_bat")}</p>
