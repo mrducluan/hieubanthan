@@ -67,11 +67,15 @@ SO: dict[str, dict] = {
     "bo_sung_nhat_chu.json": {"mang": "battu", "muc": "bien_tap"},
     "bo_sung_thap_than.json": {"mang": "battu", "muc": "bien_tap"},
     # ---- Kỳ Môn
-    "ky_mon_kb.json": {"mang": "kymon", "muc": "bien_tap", "ghi_chu": "KM-2: lời đời thường về cửa, sao, thần, cách cục do ban biên tập viết", "phan": {
+    "ky_mon_kb.json": {"mang": "kymon", "muc": "bien_tap", "ghi_chu": "KM-2 + Đợt 3A: lời đời thường do ban biên tập viết; câu sách của cửa, sao, cách cục, 5/8 thần và 2/11 việc khớp kho nguồn (xem từng phần)", "phan": {
         "cua": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem", "mỗi cửa một câu «釋八門所主»"),
         "sao": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem", "mỗi sao một câu «釋九星所主»"),
         "cach": _nv("ky_mon_co_kim_do_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
-                    "điều kiện từng cách thử bằng ví dụ «假令» của sách (tests/test_ky_mon_cach.py); lời đời thường là tóm ý")}},
+                    "điều kiện từng cách thử bằng ví dụ «假令» của sách (tests/test_ky_mon_cach.py); lời đời thường là tóm ý"),
+        "than": {"muc": "tom_y_co_thu",
+                 "ghi_chu": "Đợt 3A (5/8 thần có câu sách): 4 thần câu Cổ Kim Đồ Thư + Trực Phù câu Cảnh Hựu Độn Giáp Phù Ứng Kinh (kho ky_mon_phu_ung_tong_tong, chưa so bản in); Đằng Xà, Câu Trần, Chu Tước chưa có câu định nghĩa riêng nên giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"},
+        "viec": {"muc": "tom_y_co_thu",
+                 "ghi_chu": "Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"}}},
     "ky_mon_bi_kip_cuu_don.json": {"mang": "kymon", "muc": "tom_y_co_thu",
                                    "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21; câu sách đi kèm "
                                               "(`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json "
@@ -149,6 +153,8 @@ SO: dict[str, dict] = {
                                "phan": {
                                    "nguyen_van_doi_chieu": {"muc": "tom_y_co_thu",
                                                             "ghi_chu": "10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng từ bản in hiện đại (can_doi_chieu), chưa so bản khắc đời Thanh nên CHƯA phải mức nguyên văn"},
+                                   "nguyen_tac": {"muc": "tom_y_co_thu",
+                                                  "ghi_chu": "Đợt 3B: 7/20 nguyên tắc có câu sách gốc — 6 trường phụ cau_sach (nghĩa sát riêng) + 1 cau_sach_xem trỏ câu đã dịch ở nguyen_van_doi_chieu (một câu, một bản dịch); lời tóm ý giữ tom_y=true; khớp kho nguồn duong_trach_tam_yeu.json; 1/6 câu cau_sach ở đoạn đã soát bản khắc 1787; chưa hiện cho người dùng (tests/test_phongthuy_tam_yeu_nguon.py)"},
                                    "cong_cu": {"muc": "bien_tap",
                                                "ghi_chu": "Rà soát 2026-11-21: mức + lời công cụ Cửa – Chủ – Bếp; du niên tính bằng calc.phongthuy.cua_chu_bep (một bộ tính)"},
                                }},

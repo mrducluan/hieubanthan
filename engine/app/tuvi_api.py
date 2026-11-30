@@ -445,7 +445,7 @@ def api_an_sao(inp: TuanTrietInput) -> dict:
     flags.append({"loai": "nam_phai", "chi_tiet": L("tuvi_ls.co.nam_phai", (
         "An sao theo iztro (Tử Vi Đẩu Số). Chính tinh, tứ hoá khớp aov.cc; bộ phụ "
         "tinh Nam phái (Việt) chưa được đối chiếu đầy đủ. Tuần/Triệt theo lối Việt (đóng giữa "
-        "hai cung) ở khoá tuan_triet."))})
+        "hai cung)."))})
 
     ld, lm, ly, leap = dv.am
     viet = ngon_ngu.la_viet()

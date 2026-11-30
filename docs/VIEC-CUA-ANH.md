@@ -20,6 +20,12 @@
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0u. Bốn PR AICoworker #406 #408 #409 #414 — đã soát, sửa và gộp vào một PR mới (30/11/2026)
+- [ ] **Đóng 4 PR cũ** #406, #408, #409, #414 sau khi PR gộp được merge (PR gộp đã gồm cả bốn + phần sửa).
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)**: web mới đọc câu sách của việc trong khối "Sách xưa nói gì về việc này?".
+- [ ] Mở `/ky-mon` → chọn "Làm việc sâu, giữ kín" → mở "Sách xưa nói gì về việc này?": dòng đầu "Câu sách về cửa hợp việc này" «杜門無事好逃藏»; không còn dòng câu sách lạc ngay dưới câu chọn hướng.
+- [x] Luật Bát tự `tu_tru_ho_hoan_quy_khi` (Tứ Trụ hỗ hoán): đã siết theo ca sách (mỗi sao một chi Lộc riêng), từ ~10 % còn 4–5 % lá số (anh duyệt 30/11/2026).
+
 ### 0s. Đợt 2 kho sách (PR #405 thay #391 #396 #397 #399 #400) — sau khi merge (30/11/2026)
 - [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** (web mới đọc trường `can_cu_sach` của chương; engine cũ thì khối "Theo sách" tự ẩn).
 - [ ] **Đóng 5 PR cũ** #391, #396, #397, #399, #400 (PR #405 đã gồm phần dùng được và sửa lỗi).

@@ -35,6 +35,7 @@ export interface ChuyenNghiaKM {
 }
 export interface ViecDocKM {
   ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; co: boolean; phuong?: string; cung?: number; muc?: MucKM; loi: string;
+  sach?: { han: string; am?: string; y: string; nhom?: string; ham_y?: string; viec?: string; nguyen_van?: boolean; cau_ket?: string } | null;
   chuyen_nghia?: ChuyenNghiaKM[]; nguyen_tac?: { ten_co: string; nghia: string; sach: { han: string; am: string; y: string } };
 }
 export interface DocGioKM {

@@ -199,11 +199,21 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 </>
               )}
               {ngay.viec?.loi && <p className="mt-3 text-sm text-fg-muted">{ngay.viec.loi}</p>}
-              {(d.viec.chuyen_nghia?.length ?? 0) > 0 && (
+              {((d.viec.chuyen_nghia?.length ?? 0) > 0 || d.viec.sach) && (
                 <details className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3 text-sm" data-testid="km-chuyen-nghia">
                   <summary className="cursor-pointer text-fg">Sách xưa nói gì về việc này?</summary>
                   <ul className="mt-2 space-y-3">
-                    {d.viec.chuyen_nghia!.map((c) => (
+                    {d.viec.sach && (
+                      <li data-testid="km-viec-sach">
+                        <p className="text-fg">Câu sách về cửa hợp việc này</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">
+                          <span lang="zh-Hant" className="font-serif">{d.viec.sach.han}</span> — {d.viec.sach.y}
+                          {d.viec.sach.ham_y ? ` ${d.viec.sach.ham_y}` : ""}
+                        </p>
+                        {d.viec.sach.cau_ket && <p className="mt-0.5 text-xs text-fg-faint">{d.viec.sach.cau_ket}</p>}
+                      </li>
+                    )}
+                    {(d.viec.chuyen_nghia ?? []).map((c) => (
                       <li key={c.ma}>
                         <p className="text-fg">{c.ten_co}</p>
                         <p className="mt-0.5 text-xs text-fg-faint"><span lang="zh-Hant" className="font-serif">{c.sach.han}</span> — {c.sach.y}</p>

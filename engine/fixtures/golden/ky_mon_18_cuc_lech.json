@@ -234,5 +234,400 @@
     30
    ]
   ]
- }
+ },
+ "_ly_do": {
+  "sao_cung": {
+   "duong.2.15": {
+    "gio": "己卯",
+    "sach": 2,
+    "dung": 3,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.3.52": {
+    "gio": "丙辰",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.6.59": {
+    "gio": "癸亥",
+    "sach": 1,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "duong.7.41": {
+    "gio": "乙巳",
+    "sach": 4,
+    "dung": 6,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.4.16": {
+    "gio": "庚辰",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.4.27": {
+    "gio": "辛卯",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   },
+   "am.3.5": {
+    "gio": "己巳",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "khác cung của mọi giờ cùng can trong cục"
+   }
+  },
+  "cua_cung": {
+   "duong.1.13": {
+    "gio": "丁丑",
+    "sach": 2,
+    "dung": 5,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần; ghi theo lệ cung 5 gửi Khôn (2) — không sai nghĩa, các dòng khác của bảng ghi 五"
+   },
+   "duong.2.30": {
+    "gio": "甲午",
+    "sach": 4,
+    "dung": 5,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.4.42": {
+    "gio": "丙午",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.7.23": {
+    "gio": "丁亥",
+    "sach": 2,
+    "dung": 3,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.7.48": {
+    "gio": "壬子",
+    "sach": 2,
+    "dung": 1,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.12": {
+    "gio": "丙子",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.52": {
+    "gio": "丙辰",
+    "sach": 5,
+    "dung": 6,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "duong.8.59": {
+    "gio": "癸亥",
+    "sach": 5,
+    "dung": 4,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "am.5.57": {
+    "gio": "辛酉",
+    "sach": 3,
+    "dung": 2,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   },
+   "am.1.49": {
+    "gio": "癸丑",
+    "sach": 5,
+    "dung": 6,
+    "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
+   }
+  },
+  "than": {
+   "am.1.33": {
+    "gio": "丁酉",
+    "sach": {
+     "Cửu Địa": 1
+    },
+    "dung": {
+     "Cửu Địa": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.2.35": {
+    "gio": "己亥",
+    "sach": {
+     "Cửu Địa": 2
+    },
+    "dung": {
+     "Cửu Địa": 3
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.3.47": {
+    "gio": "辛亥",
+    "sach": {
+     "Cửu Thiên": 1
+    },
+    "dung": {
+     "Cửu Thiên": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.3.53": {
+    "gio": "丁巳",
+    "sach": {
+     "Thái Âm": 3
+    },
+    "dung": {
+     "Thái Âm": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.4.30": {
+    "gio": "甲午",
+    "sach": {
+     "Lục Hợp": 3
+    },
+    "dung": {
+     "Lục Hợp": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.5.49": {
+    "gio": "癸丑",
+    "sach": {
+     "Lục Hợp": 2
+    },
+    "dung": {
+     "Lục Hợp": 8
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.6.53": {
+    "gio": "丁巳",
+    "sach": {
+     "Thái Âm": 2
+    },
+    "dung": {
+     "Thái Âm": 3
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.7.9": {
+    "gio": "癸酉",
+    "sach": {
+     "Cửu Địa": 9
+    },
+    "dung": {
+     "Cửu Địa": 6
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.7.10": {
+    "gio": "甲戌",
+    "sach": {
+     "Lục Hợp": 6
+    },
+    "dung": {
+     "Lục Hợp": 9
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.7.37": {
+    "gio": "辛丑",
+    "sach": {
+     "Cửu Địa": 1
+    },
+    "dung": {
+     "Cửu Địa": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.8.11": {
+    "gio": "乙亥",
+    "sach": {
+     "Lục Hợp": 6
+    },
+    "dung": {
+     "Lục Hợp": 8
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "am.8.47": {
+    "gio": "辛亥",
+    "sach": {
+     "Cửu Địa": 8
+    },
+    "dung": {
+     "Cửu Địa": 6
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.1.56": {
+    "gio": "庚申",
+    "sach": {
+     "Lục Hợp": 8
+    },
+    "dung": {
+     "Lục Hợp": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.2.4": {
+    "gio": "戊辰",
+    "sach": {
+     "Lục Hợp": 2
+    },
+    "dung": {
+     "Lục Hợp": 1
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.2.56": {
+    "gio": "庚申",
+    "sach": {
+     "Cửu Thiên": 2,
+     "Thái Âm": 3
+    },
+    "dung": {
+     "Cửu Thiên": 3,
+     "Thái Âm": 2
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.3.45": {
+    "gio": "己酉",
+    "sach": {
+     "Cửu Thiên": 2
+    },
+    "dung": {
+     "Cửu Thiên": 3
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.5.0": {
+    "gio": "甲子",
+    "sach": {
+     "Lục Hợp": 6
+    },
+    "dung": {
+     "Lục Hợp": 1
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.5.47": {
+    "gio": "辛亥",
+    "sach": {
+     "Cửu Địa": 8
+    },
+    "dung": {
+     "Cửu Địa": 6
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.6.28": {
+    "gio": "壬辰",
+    "sach": {
+     "Thái Âm": 2
+    },
+    "dung": {
+     "Thái Âm": 3
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.6.58": {
+    "gio": "壬戌",
+    "sach": {
+     "Thái Âm": 2
+    },
+    "dung": {
+     "Thái Âm": 3
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.7.29": {
+    "gio": "癸巳",
+    "sach": {
+     "Cửu Địa": 2
+    },
+    "dung": {
+     "Cửu Địa": 1
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.9.47": {
+    "gio": "辛亥",
+    "sach": {
+     "Cửu Địa": 2
+    },
+    "dung": {
+     "Cửu Địa": 1
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   },
+   "duong.9.52": {
+    "gio": "丙辰",
+    "sach": {
+     "Thái Âm": 2
+    },
+    "dung": {
+     "Thái Âm": 1
+    },
+    "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"
+   }
+  },
+  "cua_vi": {
+   "am.1.30": {
+    "gio": "甲午",
+    "sach": {
+     "Tử": 6
+    },
+    "dung": {
+     "Tử": 2
+    },
+    "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"
+   },
+   "am.6.22": {
+    "gio": "丙戌",
+    "sach": {
+     "Sinh": 6
+    },
+    "dung": {
+     "Sinh": 4
+    },
+    "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"
+   },
+   "duong.1.50": {
+    "gio": "甲寅",
+    "sach": {
+     "Đỗ": 7
+    },
+    "dung": {
+     "Đỗ": 4
+    },
+    "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"
+   },
+   "duong.6.26": {
+    "gio": "庚寅",
+    "sach": {
+     "Sinh": 6
+    },
+    "dung": {
+     "Sinh": 2
+    },
+    "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"
+   },
+   "duong.8.10": {
+    "gio": "甲戌",
+    "sach": {
+     "Đỗ": 7
+    },
+    "dung": {
+     "Đỗ": 4
+    },
+    "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"
+   }
+  }
+ },
+ "_ghi_chu_ly_do": "Lý do từng ô ghim, tính lại bằng chính bảng sách (tests/test_ky_mon_ban.py): sao_cung = cung khác mọi giờ cùng can của cục; cua_cung = chỗ gãy chuỗi một bước mỗi giờ; than = thần lệch khoảng cách cố định so với trực phù trên vòng tám cung; cua_vi = cửa không xoay cùng bước với cửa trực sử. \"dung\" là chữ số bảng sách tự suy ra từ chính nó, không lấy từ engine."
 }

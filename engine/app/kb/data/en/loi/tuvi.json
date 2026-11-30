@@ -17,7 +17,7 @@
  "tuvi_ls.menh_cuc.cuc_khac_menh": "Bureau controls Life",
  "tuvi_ls.menh_cuc.binh_hoa": "Life and Bureau share one element",
  "tuvi_ls.co.ty_conflict": "Born 23:00–23:59: Zi Wei Dou Shu counts this as the Zi hour of the NEXT DAY, while numerology and BaZi here keep the same day. The two parts can be a day apart — that is a convention, not an error.",
- "tuvi_ls.co.nam_phai": "Stars are placed with the classic Zi Wei Dou Shu framework; the main stars and the Four Transformations have been checked against several sources, while some Vietnamese-school minor stars still differ between books. Xun and Jie (Void and Cut-off) follow the Vietnamese school, sitting between two palaces, under the tuan_triet key.",
+ "tuvi_ls.co.nam_phai": "Stars are placed with the classic Zi Wei Dou Shu framework; the main stars and the Four Transformations have been checked against several sources, while some Vietnamese-school minor stars still differ between books. Xun and Jie (Void and Cut-off) follow the Vietnamese school, sitting between two palaces.",
 
  "tuvi_ls.tt.tuoi.duong": "yang",
  "tuvi_ls.tt.tuoi.am": "yin",

@@ -1,5 +1,5 @@
 {
- "_nguon": "Cảnh Hựu Độn Giáp Phù Ứng Kinh (đủ 3 quyển, đời Tống, Public Domain) + Kỳ Môn Độn Giáp Thống Tông (quyển lý thuyết J00–J03, J11–J12, đời Minh, Public Domain), trích từ qimen-fuying-kb & qimen-tongzong-kb.",
+ "_nguon": "Cảnh Hựu Độn Giáp Phù Ứng Kinh (đủ 3 quyển, đời Tống, Public Domain) + Kỳ Môn Độn Giáp Thống Tông (quyển lý thuyết J00–J03, J11–J12, đời Minh, Public Domain), lấy từ bản số hoá công cộng.",
  "source_id": "ky_mon_phu_ung_tong_tong",
  "sach": {
   "CANH_HUU_PHU_UNG_KINH": {
@@ -1004,5 +1004,8 @@
     }
    ]
   }
- }
+ },
+ "school_id": "ky_mon",
+ "ban": "Bản số hoá công cộng của Cảnh Hựu Độn Giáp Phù Ứng Kinh (đời Tống) và Kỳ Môn Độn Giáp Thống Tông (đời Minh); chưa ghi được bản in / bản khắc gốc của bản số hoá. Giữ nguyên chữ Hán, CHƯA so bản in, nên giữ cờ can_doi_chieu=true; câu nào đã có trong Cổ Kim Đồ Thư Tập Thành thì KB ưu tiên lấy ở kho ky_mon_co_kim_do_thu.",
+ "can_doi_chieu": true
 }
