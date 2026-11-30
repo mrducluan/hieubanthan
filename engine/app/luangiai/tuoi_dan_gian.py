@@ -288,7 +288,7 @@ def sao_han_luan(nam: int, nam_sinh: int, gioi_tinh: str, thang_sinh: int | None
     else:
         tra_loi = f"Dưới 10 tuổi dân gian không xếp sao hạn; tuổi mụ năm {nam} là {tuoi}."
     return {"tra_loi_nhanh": tra_loi, "nam": {"nam": nam, "can_chi": f"{can_n} {chi_n}"},
-            "nguoi": {"nam_sinh": nam_sinh, "can_chi": f"{can_s} {chi_s}", "gioi_tinh": gioi_tinh},
+            "nguoi": {"nam_sinh": nam_sinh, "nam_am": nsa, "can_chi": f"{can_s} {chi_s}", "gioi_tinh": gioi_tinh},
             "tuoi_mu": tuoi, "uoc_luong_nam_sinh": not (thang_sinh and ngay_sinh), "sao": sao, "han": han,
             "kim_lau": KB["kim_lau"][kl]["ten"] if kl else None, "tam_tai": tt,
             "hoi_dap": SH["hoi_dap"], **_meta_sh(), "luu_y": LUU_Y}

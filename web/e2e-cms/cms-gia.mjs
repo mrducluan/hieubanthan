@@ -18,18 +18,18 @@ const BAI = [
 const NGUOI = { id: 1, ten: "Đức Luân", slug: "duc-luan", chuc_danh: "Người sáng lập · Chủ biên nội dung" };
 const DOAN = "Tứ trụ gồm tám chữ can chi của năm, tháng, ngày, giờ sinh; nhật chủ là can của ngày sinh và là điểm xuất phát khi đọc lá số. ";
 const BAI_DAY = () => ({
-  id: 99, tieu_de: "Bát tự là gì? Cách đọc tứ trụ cho người mới", slug: "bat-tu-la-gi", mang: "bat_tu", _status: "published",
+  id: 99, tieu_de: "Bát tự là gì? Cách đọc tứ trụ cho người mới", slug: "bat-tu-la-gi", mang: tt.mang ?? "bat_tu", o_tra: tt.oTra ?? "tu_dong", _status: "published",
   mo_ta_ngan: "Bát tự là tám chữ can chi của năm, tháng, ngày, giờ sinh. Bài hướng dẫn đọc từng bước.",
   tra_loi_nhanh: "Bát tự là tám chữ can chi của năm, tháng, ngày, giờ sinh; người mới bắt đầu từ việc tìm nhật chủ rồi xem ngũ hành thừa thiếu.",
   anh_bia: anh("c"), publishedAt: "2026-10-26T01:00:00Z", updatedAt: "2026-10-26T01:00:00Z",
-  noi_dung_html: `<h2>Nhật chủ là gì?</h2><p>${DOAN.repeat(4)}</p><h2>Ngũ hành thừa thiếu</h2><p>${DOAN.repeat(4)}</p><h2>Đại vận và dụng thần</h2><p>${DOAN.repeat(4)}</p>`,
+  noi_dung_html: `<h2>Nhật chủ là gì?</h2><p>${DOAN.repeat(7)}</p><h2>Ngũ hành thừa thiếu</h2><p>${DOAN.repeat(7)}</p><h2>Đại vận và dụng thần</h2><p>${DOAN.repeat(7)}</p>`,
   hoi_dap: [{ cau_hoi: "Bát tự có giống Tử vi không?", tra_loi: "Không, hai hệ thống dựng trên hai cách tính khác nhau." }],
   nguon: [{ ten: "Tử Bình Chân Thuyên" }],
   ky_ten: tt.ky ?? "ban_bien_tap",
   ...(tt.ky === "tham_dinh" ? { nguoi_tham_dinh: NGUOI, ngay_tham_dinh: "2026-10-20T00:00:00Z" } : {}),
   ...(tt.ky === "tac_gia" ? { tac_gia: NGUOI } : {}),
 });
-const MAC_DINH = () => ({ loiDi: null, trang: {}, soBaiTheoMang: 3, ky: "ban_bien_tap" });
+const MAC_DINH = () => ({ loiDi: null, trang: {}, soBaiTheoMang: 3, ky: "ban_bien_tap", mang: null, oTra: null, keMua: { che_do: "tat" } });
 let tt = MAC_DINH();
 
 const json = (res, o, code = 200) => { res.statusCode = code; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); };
@@ -49,12 +49,15 @@ http.createServer((req, res) => {
   }
   if (u.pathname === "/api/globals/tinh-nang") return json(res, { blog_bat: true });
   if (u.pathname === "/api/globals/trang-chu") return json(res, { bai_viet: { bat: true, so_bai: 3 }, bai_theo_mang: { bat: true, so_bai: tt.soBaiTheoMang } });
+  // BLOG-14: mặc định TẮT để test khác không phụ thuộc ngày chạy (lịch Tết có sẵn mở 1/12 – mùng 10 Tết).
+  if (u.pathname === "/api/globals/ke-mua") return json(res, tt.keMua);
   if (u.pathname === "/api/globals/loi-di-tiep") return tt.loiDi ? json(res, tt.loiDi) : json(res, {}, 404);
   if (u.pathname === "/api/bai-viet") {
     const mang = u.searchParams.get("where[mang][equals]");
     const slug = u.searchParams.get("where[slug][equals]");
     if (slug) return json(res, { docs: slug === "bat-tu-la-gi" ? [BAI_DAY()] : [] });
-    return json(res, { docs: mang ? BAI.filter((b) => b.mang === mang) : BAI });
+    const ds = [...(tt.baiThem ?? []), ...BAI];
+    return json(res, { docs: mang ? ds.filter((b) => b.mang === mang) : ds });
   }
   if (u.pathname === "/api/noi-dung-trang") {
     const d = u.searchParams.get("where[duong][equals]");

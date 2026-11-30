@@ -24,6 +24,7 @@ import { DongBoSoTrangTask } from "./jobs/dong-bo-so-trang";
 import { DieuHuong } from "./globals/DieuHuong";
 import { MenuDauTrang } from "./globals/MenuDauTrang";
 import { TinhNang } from "./globals/TinhNang";
+import { KeMua } from "./globals/KeMua";
 import { ChuChung } from "./globals/ChuChung";
 import { TrangChu } from "./globals/TrangChu";
 import { LoiDiTiep } from "./globals/LoiDiTiep";
@@ -70,7 +71,7 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { vi, en }, fallbackLanguage: "vi" },
   collections: [BaiViet, ChuyenMuc, TacGia, Media, TrangDich, NoiDungTrang, MauCum, BienTapVien],
-  globals: [TrangChu, MenuDauTrang, DieuHuong, LoiDiTiep, TinhNang, ChuChung],
+  globals: [TrangChu, MenuDauTrang, DieuHuong, LoiDiTiep, KeMua, TinhNang, ChuChung],
   editor: lexicalEditor(),
   db: postgresAdapter({
     // Vercel chạy nhiều bản hàm song song, mỗi bản giữ pool riêng. pg mặc định max=10 → vài bản là vượt hạn mức
