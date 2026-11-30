@@ -9,6 +9,8 @@ import { BaoCong } from "@/components/quan-tri/BaoCong";
 import { congQuanTri } from "@/lib/quan-tri";
 import { CumGopY } from "./CumGopY";
 import { SoanLaiLech } from "./SoanLaiLech";
+import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
+import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
 import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, type DongKiemChung } from "@/lib/kiem-chung";
 import { goiEngineDaKiem } from "@/lib/proxy";
@@ -289,7 +291,7 @@ function KhungTuvi({ d, ttVec, tt }: { d: HocTuvi | null; ttVec: string; tt: str
       ) : (
         <Card>
           <table className="w-full text-sm" data-testid="qt-kiem-chung-tuvi">
-            <thead><tr className="text-left text-xs text-fg-muted"><th className="py-1">Mảng</th><th>Mã</th><th>Nghĩa</th><th className="text-right">Đúng</th><th className="text-right">Phiếu</th></tr></thead>
+            <thead><tr className="text-left text-xs text-fg-muted"><th className="py-1">Mảng</th><th>Mã</th><th>Nghĩa</th><th className="text-right">Đúng</th><th className="text-right">Phiếu</th><th className="pl-2">Sửa ở</th></tr></thead>
             <tbody>
               {kc.du.slice(0, 100).map((r) => (
                 <tr key={`${r.loai}|${r.mau}`} className="border-t border-line">
@@ -298,6 +300,7 @@ function KhungTuvi({ d, ttVec, tt }: { d: HocTuvi | null; ttVec: string; tt: str
                   <td>{r.nhan}<span className="block text-xs text-fg-faint">{TEN_LOAI_KIEM_CHUNG[r.loai] ?? r.loai}</span></td>
                   <td className={`text-right ${r.ti_le_dung < 0.4 ? "text-cinnabar" : ""}`}>{Math.round(r.ti_le_dung * 100)}%</td>
                   <td className="text-right">{r.tong}</td>
+                  <td className="pl-2"><LinkSuaKb loai={r.loai} mau={r.mau} /></td>
                 </tr>
               ))}
             </tbody>
@@ -362,6 +365,12 @@ function KhungDeXuat({ d, ttDx, tt, ttVec }: { d: HocDeXuat | null; ttDx: string
             <Card><p className="text-xs text-fg-muted">Đã làm theo (cả một phần)</p><p className="text-2xl">{d.phieu_sau.da_lam}</p></Card>
             <Card><p className="text-xs text-fg-muted">Thấy dễ chịu hơn</p><p className="text-2xl">{d.phieu_sau.tot_hon}</p></Card>
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <TaiBaoCaoTuan dong={d.de_xuat.filter((x) => x.trang_thai === "cho_duyet").map((x): DongBaoCao => ({
+              mau: x.mau, loai: x.loai, mang: mangCuaMa(x.loai, x.mau), tong: x.so_phieu, ti_le_dung: x.ti_le_dung, ly_do: LY_DO_DX[x.ly_do] ?? x.ly_do,
+            }))} />
+            <span className="text-xs text-fg-muted">Tạo tệp .md trên máy bạn từ các đề xuất đang chờ duyệt (chỉ mã + số).</span>
+          </div>
           <nav aria-label="Trạng thái đề xuất luật" className="flex flex-wrap gap-2 text-sm">
             {TT_DX.map(([k, ten]) => (
               <Link key={k} href={`/quan-tri/hoc?tt=${tt}&vec=${ttVec}&dx=${k}`} aria-current={k === ttDx ? "page" : undefined}
@@ -376,7 +385,7 @@ function KhungDeXuat({ d, ttDx, tt, ttVec }: { d: HocDeXuat | null; ttDx: string
                     <p className="font-mono text-sm">{x.mau} <span className="text-xs text-fg-faint">· {TEN_MANG[mangCuaMa(x.loai, x.mau)] ?? x.loai}</span></p>
                     <span className="text-xs text-gold">{LY_DO_DX[x.ly_do] ?? x.ly_do}</span>
                   </div>
-                  <p className="mt-1 text-xs text-fg-muted">{x.so_phieu} phiếu · {pt(x.ti_le_dung)} đúng · {x.so_phieu_sau} phiếu sau · {pt(x.ti_le_nhu_cu)} như cũ{x.ghi_chu ? ` · ${x.ghi_chu}` : ""}</p>
+                  <p className="mt-1 text-xs text-fg-muted">{x.so_phieu} phiếu · {pt(x.ti_le_dung)} đúng · {x.so_phieu_sau} phiếu sau · {pt(x.ti_le_nhu_cu)} như cũ{x.ghi_chu ? ` · ${x.ghi_chu}` : ""} · <LinkSuaKb loai={x.loai} mau={x.mau} /></p>
                   <div className="mt-2"><DuyetDeXuat id={x.id} trangThai={x.trang_thai} /></div>
                 </Card>
               ))}
@@ -455,4 +464,12 @@ function KhungDongThuan({ d }: { d: DongThuan | null }) {
       )}
     </Card>
   );
+}
+
+
+/** Chỗ mở gợi ý trong Kho tri thức cho một mã hộp; không suy được thì không hiện gì. */
+function LinkSuaKb({ loai, mau }: { loai: string; mau: string }) {
+  const tep = tepKbCuaMa(loai, mau, mangCuaMa(loai, mau));
+  if (!tep) return null;
+  return <Link href={duongSuaKb(tep)} className="font-mono text-xs text-gold hover:underline">{tep.replace(/\.json$/, "")}</Link>;
 }

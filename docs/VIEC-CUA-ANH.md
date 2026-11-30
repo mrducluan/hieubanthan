@@ -12,6 +12,12 @@
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0r. CHANG-5b — Chiêm tinh (PR #383 đã gộp lại) — sau khi merge (30/11/2026)
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** (web đọc trường mới: `moc_chu_ky_doi.tu_ngay`, `ban_do_composite.quy_uoc`…; engine cũ thì web vẫn hiện bản cũ).
+- [ ] **Đóng PR #383** (đã gộp phần dùng được vào PR mới; script + workflow tự học thay bằng nút "Tải báo cáo tuần" ở `/quan-tri/hoc`). Không cần thêm GitHub Secret `SUPABASE_SERVICE_ROLE_KEY`.
+- [ ] Meta Events Manager → pixel Hieuban → Settings: nếu thấy **Conversions API Gateway** đang bật thì tắt (site đã gửi Purchase từ máy chủ; trình duyệt đang bị chặn gọi máy chủ gateway nên chỉ sinh lỗi CSP, không thêm dữ liệu).
+- [ ] Mở `/chiem-tinh` thử: lập bản đồ → xem "Cột mốc chu kỳ" (khoảng tháng/năm), Hợp đôi với người không có giờ sinh → Composite ghi "Mặt Trăng … hoặc …".
+
 ### 0q. NAP-QR — nạp Sao ngay trong hieuban.com (29/11/2026, `docs/NAP-QR-TRONG-SITE.md`)
 - [ ] **Hỏi Pay2S một câu**: "Khách chuyển khoản bằng mã VietQR do website tự tạo (đúng số tài khoản, số tiền, nội dung
   `HBT…` như trang Pay2S) thì Pay2S có bắn IPN về `/api/thanh-toan/webhook/pay2s` không?" — không bắn thì Sao vẫn vào nhờ

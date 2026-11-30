@@ -1,6 +1,8 @@
 "use client";
-// Chặng 4.2 — Vòng tròn Bản đồ sao 12 Cung Hoàng đạo SVG phong cách Đêm sao (vàng kim · ngọc bích · lam đêm, 0% sắc đỏ).
+// Chặng 4.2 & Chặng 5 — Vòng tròn Bản đồ sao 12 Cung Hoàng đạo SVG phong cách Đêm sao
+// Hỗ trợ Vòng đơn (Natal / Composite) & Vòng đôi Bi-Wheel (Natal × Transit / Synastry A × B), 0% sắc đỏ.
 import { useMemo } from "react";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 export interface HanhTinhBieuDo {
   ma: string;
@@ -19,19 +21,25 @@ export interface GocChieuBieuDo {
   tinh_chat: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
 }
 
-const CUNG_12: { ma: string; ky: string; ten: string }[] = [
-  { ma: "bach_duong", ky: "♈", ten: "Bạch Dương" },
-  { ma: "kim_nguu", ky: "♉", ten: "Kim Ngưu" },
-  { ma: "song_tu", ky: "♊", ten: "Song Tử" },
-  { ma: "cu_giai", ky: "♋", ten: "Cự Giải" },
-  { ma: "su_tu", ky: "♌", ten: "Sư Tử" },
-  { ma: "xu_nu", ky: "♍", ten: "Xử Nữ" },
-  { ma: "thien_binh", ky: "♎", ten: "Thiên Bình" },
-  { ma: "bo_cap", ky: "♏", ten: "Bọ Cạp" },
-  { ma: "nhan_ma", ky: "♐", ten: "Nhân Mã" },
-  { ma: "ma_ket", ky: "♑", ten: "Ma Kết" },
-  { ma: "bao_binh", ky: "♒", ten: "Bảo Bình" },
-  { ma: "song_ngu", ky: "♓", ten: "Song Ngư" },
+export interface GocChieuCheoBieuDo {
+  diem_ngoai: string;
+  diem_trong: string;
+  tinh_chat: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
+}
+
+const CUNG_12: { ma: string; ky: string; tenVi: string; tenEn: string }[] = [
+  { ma: "bach_duong", ky: "♈", tenVi: "Bạch Dương", tenEn: "Aries" },
+  { ma: "kim_nguu", ky: "♉", tenVi: "Kim Ngưu", tenEn: "Taurus" },
+  { ma: "song_tu", ky: "♊", tenVi: "Song Tử", tenEn: "Gemini" },
+  { ma: "cu_giai", ky: "♋", tenVi: "Cự Giải", tenEn: "Cancer" },
+  { ma: "su_tu", ky: "♌", tenVi: "Sư Tử", tenEn: "Leo" },
+  { ma: "xu_nu", ky: "♍", tenVi: "Xử Nữ", tenEn: "Virgo" },
+  { ma: "thien_binh", ky: "♎", tenVi: "Thiên Bình", tenEn: "Libra" },
+  { ma: "bo_cap", ky: "♏", tenVi: "Bọ Cạp", tenEn: "Scorpio" },
+  { ma: "nhan_ma", ky: "♐", tenVi: "Nhân Mã", tenEn: "Sagittarius" },
+  { ma: "ma_ket", ky: "♑", tenVi: "Ma Kết", tenEn: "Capricorn" },
+  { ma: "bao_binh", ky: "♒", tenVi: "Bảo Bình", tenEn: "Aquarius" },
+  { ma: "song_ngu", ky: "♓", tenVi: "Song Ngư", tenEn: "Pisces" },
 ];
 
 // Quy ước chiêm tinh chuẩn: Điểm Mọc (Ascendant) đặt tại hướng 9 giờ (180° SVG), hoàng đạo chạy ngược chiều kim đồng hồ.
@@ -48,6 +56,41 @@ function toaDo(cx: number, cy: number, r: number, gocDeg: number): { x: number; 
   };
 }
 
+function chuanGoc(deg: number): number {
+  return ((deg % 360) + 360) % 360;
+}
+
+/**
+ * Tách góc hiển thị theo lực đẩy vòng tròn (xử lý trọn vẹn cả ranh giới 359° ↔ 0° và chùm sao 4–6 hành tinh):
+ * mỗi hành tinh giữ một vạch dẫn tia mảnh trỏ đúng kinh độ thiên văn thật trên vành hoàng đạo.
+ */
+function tachGocChumSao(ds: { ma: string; kinh_do: number }[], minDeg: number): Map<string, number> {
+  if (ds.length === 0) return new Map();
+  const goc = ds.map((p) => ({ ma: p.ma, a: chuanGoc(p.kinh_do) }));
+  goc.sort((x, y) => x.a - y.a);
+  const n = goc.length;
+  for (let pass = 0; pass < 24; pass++) {
+    let doi = false;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const cur = goc[i]!;
+      const nxt = goc[j]!;
+      let diff = nxt.a - cur.a;
+      if (j === 0) diff += 360;
+      if (diff < minDeg) {
+        const day = (minDeg - diff) / 2 + 0.05;
+        cur.a = chuanGoc(cur.a - day);
+        nxt.a = chuanGoc(nxt.a + day);
+        doi = true;
+      }
+    }
+    if (!doi) break;
+  }
+  const out = new Map<string, number>();
+  for (const x of goc) out.set(x.ma, x.a);
+  return out;
+}
+
 export function BanDoSaoSvg({
   hanhTinh,
   gocChieu,
@@ -55,7 +98,12 @@ export function BanDoSaoSvg({
   mcKinhDo,
   nha,
   dangChon,
+  capChon,
   onChonHanhTinh,
+  vongNgoai,
+  nhanVongNgoai,
+  gocChieuCheo,
+  ngonNgu: ngonNguProp,
 }: {
   hanhTinh: HanhTinhBieuDo[];
   gocChieu: GocChieuBieuDo[];
@@ -63,38 +111,58 @@ export function BanDoSaoSvg({
   mcKinhDo?: number | null;
   nha?: { so: number; kinh_do: number }[] | null;
   dangChon?: string | null;
+  capChon?: [string, string] | null;
   onChonHanhTinh?: (ma: string) => void;
+  vongNgoai?: HanhTinhBieuDo[] | null;
+  nhanVongNgoai?: string;
+  gocChieuCheo?: GocChieuCheoBieuDo[];
+  ngonNgu?: "vi" | "en";
 }) {
-  const cx = 230;
-  const cy = 230;
-  const rNgoai = 212;
-  const rCungTrong = 178;
-  const rHanhTinhChinh = 144;
-  const rNhaTrong = 98;
+  const { ngonNgu: nnCtx } = useNgonNgu();
+  const laAnh = (ngonNguProp ?? nnCtx) === "en";
+  const coVongNgoai = Boolean(vongNgoai && vongNgoai.length > 0);
+
+  const kt = coVongNgoai ? 520 : 460;
+  const cx = kt / 2;
+  const cy = kt / 2;
+  const rVongNgoai = 248;
+  const rNgoai = coVongNgoai ? 204 : 212;
+  const rCungTrong = coVongNgoai ? 172 : 178;
+  const rHanhTinhChinh = coVongNgoai ? 140 : 144;
+  const rNhaTrong = coVongNgoai ? 92 : 98;
   const gocGoc = ascKinhDo ?? 0;
 
-  // Tách bán kính nhẹ khi nhiều hành tinh đứng sát nhau (< 7°) để ký hiệu không đè chữ
+  // Tách chùm sao bằng đẩy góc vòng tròn (không bao giờ đè nhau dù 5–6 hành tinh tụ cùng cung) + vạch dẫn đúng độ thật
   const viTriHanhTinh = useMemo(() => {
-    const sx = [...hanhTinh].sort((a, b) => a.kinh_do - b.kinh_do);
-    const mapTang = new Map<string, number>();
-    let tang = 0;
-    for (let i = 0; i < sx.length; i++) {
-      const cur = sx[i]!;
-      const prev = i > 0 ? sx[i - 1] : null;
-      if (prev && Math.abs(cur.kinh_do - prev.kinh_do) < 7.5) {
-        tang = (tang + 1) % 3;
-      } else {
-        tang = 0;
-      }
-      mapTang.set(cur.ma, tang);
-    }
+    const gocHien = tachGocChumSao(hanhTinh, 10.5);
     return hanhTinh.map((p) => {
-      const t = mapTang.get(p.ma) ?? 0;
-      const r = rHanhTinhChinh - t * 18;
-      const goc = doiGocSvg(p.kinh_do, gocGoc);
-      return { ...p, gocSvg: goc, pos: toaDo(cx, cy, r, goc), posTam: toaDo(cx, cy, rNhaTrong, goc) };
+      const gocThat = doiGocSvg(p.kinh_do, gocGoc);
+      const gocHienSvg = doiGocSvg(gocHien.get(p.ma) ?? p.kinh_do, gocGoc);
+      return {
+        ...p,
+        gocSvg: gocThat,
+        pos: toaDo(cx, cy, rHanhTinhChinh, gocHienSvg),
+        posVanhThat: toaDo(cx, cy, rCungTrong, gocThat),
+        posTam: toaDo(cx, cy, rNhaTrong, gocThat),
+      };
     });
-  }, [hanhTinh, gocGoc]);
+  }, [hanhTinh, gocGoc, cx, cy, rHanhTinhChinh, rCungTrong, rNhaTrong]);
+
+  const viTriVongNgoai = useMemo(() => {
+    if (!vongNgoai || vongNgoai.length === 0) return [];
+    const gocHien = tachGocChumSao(vongNgoai, 8.8);
+    return vongNgoai.map((p) => {
+      const gocThat = doiGocSvg(p.kinh_do, gocGoc);
+      const gocHienSvg = doiGocSvg(gocHien.get(p.ma) ?? p.kinh_do, gocGoc);
+      return {
+        ...p,
+        gocSvg: gocThat,
+        pos: toaDo(cx, cy, 227, gocHienSvg),
+        posVanh: toaDo(cx, cy, rNgoai, gocThat),
+        posTam: toaDo(cx, cy, rNhaTrong, gocThat),
+      };
+    });
+  }, [vongNgoai, gocGoc, cx, cy, rNgoai, rNhaTrong]);
 
   const traDiemTam = useMemo(() => {
     const m = new Map<string, { x: number; y: number }>();
@@ -102,15 +170,32 @@ export function BanDoSaoSvg({
     if (ascKinhDo != null) m.set("asc", toaDo(cx, cy, rNhaTrong, doiGocSvg(ascKinhDo, gocGoc)));
     if (mcKinhDo != null) m.set("mc", toaDo(cx, cy, rNhaTrong, doiGocSvg(mcKinhDo, gocGoc)));
     return m;
-  }, [viTriHanhTinh, ascKinhDo, mcKinhDo, gocGoc]);
+  }, [viTriHanhTinh, ascKinhDo, mcKinhDo, gocGoc, cx, cy, rNhaTrong]);
+
+  const traDiemNgoaiTam = useMemo(() => {
+    const m = new Map<string, { x: number; y: number }>();
+    for (const p of viTriVongNgoai) m.set(p.ma, p.posTam);
+    return m;
+  }, [viTriVongNgoai]);
+
+  const laDiemChon = (ma: string) =>
+    dangChon === ma || (capChon != null && (capChon[0] === ma || capChon[1] === ma));
 
   return (
-    <div className="mx-auto w-full max-w-[460px]" data-testid="ban-do-sao-svg">
+    <div className={coVongNgoai ? "mx-auto w-full max-w-[500px]" : "mx-auto w-full max-w-[460px]"} data-testid="ban-do-sao-svg">
       <svg
-        viewBox="0 0 460 460"
-        role="img"
-        aria-label="Vòng tròn Bản đồ sao 12 Cung Hoàng đạo"
-        className="h-auto w-full select-none rounded-full border border-line/60 bg-bg/85 shadow-inner"
+        viewBox={`0 0 ${kt} ${kt}`}
+        role="group"
+        aria-label={
+          laAnh
+            ? coVongNgoai
+              ? "Bi-Wheel Astrological Chart (12 Zodiac Signs)"
+              : "12-Sign Astrological Birth Chart Wheel"
+            : coVongNgoai
+              ? "Vòng đôi Bản đồ sao 12 Cung Hoàng đạo (Bi-Wheel)"
+              : "Vòng tròn Bản đồ sao 12 Cung Hoàng đạo"
+        }
+        className="h-auto w-full select-none rounded-full border border-line/60 bg-bg/85 shadow-inner motion-safe:transition-all"
       >
         <defs>
           <radialGradient id="dem-sao-bg" cx="50%" cy="50%" r="50%">
@@ -119,6 +204,17 @@ export function BanDoSaoSvg({
             <stop offset="100%" stopColor="rgba(9, 13, 24, 0.95)" />
           </radialGradient>
         </defs>
+
+        {coVongNgoai && (
+          <circle
+            cx={cx}
+            cy={cy}
+            r={rVongNgoai}
+            fill="rgba(9, 13, 24, 0.92)"
+            stroke="rgba(125, 211, 252, 0.42)"
+            strokeWidth={1.3}
+          />
+        )}
 
         <circle cx={cx} cy={cy} r={rNgoai} fill="url(#dem-sao-bg)" stroke="rgba(212,175,55,0.4)" strokeWidth={1.2} />
         <circle cx={cx} cy={cy} r={rCungTrong} fill="none" stroke="rgba(212,175,55,0.28)" strokeWidth={1} />
@@ -140,9 +236,9 @@ export function BanDoSaoSvg({
                 textAnchor="middle"
                 dominantBaseline="central"
                 fill="#E5C76B"
-                fontSize="15"
+                fontSize="14.5"
               >
-                <title>{c.ten}</title>
+                <title>{laAnh ? c.tenEn : c.tenVi}</title>
                 {c.ky}
               </text>
             </g>
@@ -192,41 +288,89 @@ export function BanDoSaoSvg({
           );
         })()}
 
-        {/* Dây cung Góc chiếu trong tâm vòng */}
+        {/* Dây cung Góc chiếu nội tại trong tâm vòng */}
         {gocChieu.map((gc, idx) => {
           const a = traDiemTam.get(gc.diem_1);
           const b = traDiemTam.get(gc.diem_2);
           if (!a || !b) return null;
+          const laCapDangChon =
+            capChon != null &&
+            ((capChon[0] === gc.diem_1 && capChon[1] === gc.diem_2) ||
+              (capChon[0] === gc.diem_2 && capChon[1] === gc.diem_1));
+          const laDiemLienQuan =
+            laCapDangChon || (dangChon != null && (gc.diem_1 === dangChon || gc.diem_2 === dangChon));
           const mau =
             gc.tinh_chat === "thuan_nhip"
-              ? "rgba(52, 211, 153, 0.52)"
+              ? "rgba(52, 211, 153, 0.56)"
               : gc.tinh_chat === "hoi_tu"
-                ? "rgba(212, 175, 55, 0.65)"
-                : "rgba(251, 191, 36, 0.48)";
+                ? "rgba(212, 175, 55, 0.7)"
+                : "rgba(251, 191, 36, 0.52)";
           return (
             <line
-              key={`${gc.diem_1}-${gc.diem_2}-${idx}`}
+              key={`inner-${gc.diem_1}-${gc.diem_2}-${idx}`}
               x1={a.x}
               y1={a.y}
               x2={b.x}
               y2={b.y}
               stroke={mau}
-              strokeWidth={dangChon && (gc.diem_1 === dangChon || gc.diem_2 === dangChon) ? 2.1 : 1.05}
+              strokeWidth={laCapDangChon ? 2.6 : laDiemLienQuan ? 2.0 : 1.0}
               strokeDasharray={gc.tinh_chat === "co_xat_truong_thanh" ? "4 3" : undefined}
+              opacity={capChon && !laCapDangChon ? 0.25 : 1}
             />
           );
         })}
 
-        {/* 13 Thiên thể */}
+        {/* Dây cung Góc chiếu chéo giữa Vòng ngoài & Vòng trong (Bi-Wheel Transit / Synastry) */}
+        {coVongNgoai &&
+          gocChieuCheo?.map((gc, idx) => {
+            const a = traDiemNgoaiTam.get(gc.diem_ngoai);
+            const b = traDiemTam.get(gc.diem_trong);
+            if (!a || !b) return null;
+            const laNoiBat =
+              !dangChon || gc.diem_trong === dangChon || gc.diem_ngoai === dangChon;
+            if (!laNoiBat && idx > 5) return null;
+            const mau =
+              gc.tinh_chat === "thuan_nhip"
+                ? "rgba(125, 211, 252, 0.65)"
+                : gc.tinh_chat === "hoi_tu"
+                  ? "rgba(52, 211, 153, 0.72)"
+                  : "rgba(251, 191, 36, 0.58)";
+            return (
+              <line
+                key={`cross-${gc.diem_ngoai}-${gc.diem_trong}-${idx}`}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={mau}
+                strokeWidth={dangChon && (gc.diem_trong === dangChon || gc.diem_ngoai === dangChon) ? 2.2 : 1.15}
+                strokeDasharray="2 3"
+              />
+            );
+          })}
+
+        {/* Các thiên thể Vòng trong (Natal / Người A / Composite) */}
         {viTriHanhTinh.map((p) => {
-          const isSel = dangChon === p.ma;
+          const isSel = laDiemChon(p.ma);
+          const moTa = `${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`;
           return (
             <g
               key={p.ma}
+              role="button"
+              tabIndex={0}
+              aria-label={moTa}
               onClick={() => onChonHanhTinh?.(p.ma)}
-              className="cursor-pointer"
+              onKeyDown={(ev) => {
+                if (ev.key === "Enter" || ev.key === " ") {
+                  ev.preventDefault();
+                  onChonHanhTinh?.(p.ma);
+                }
+              }}
+              className="cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
-              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.2)" strokeWidth={0.8} pointerEvents="none" />
+              <title>{moTa}</title>
+              <line x1={p.posVanhThat.x} y1={p.posVanhThat.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.38)" strokeWidth={0.9} pointerEvents="none" />
+              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.16)" strokeWidth={0.7} pointerEvents="none" />
               <circle
                 data-testid={`svg-ht-${p.ma}`}
                 cx={p.pos.x}
@@ -237,12 +381,66 @@ export function BanDoSaoSvg({
                 strokeWidth={isSel ? 1.8 : 1}
               />
               <text x={p.pos.x} y={p.pos.y} textAnchor="middle" dominantBaseline="central" fill="#F8FAFC" fontSize="12" pointerEvents="none">
-                <title>{`${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`}</title>
                 {p.ky_hieu}
               </text>
             </g>
           );
         })}
+
+        {/* Các thiên thể Vòng ngoài (Transit / Người B) */}
+        {coVongNgoai &&
+          viTriVongNgoai.map((p) => {
+            const isSel = dangChon === p.ma;
+            const nhan = nhanVongNgoai ?? (laAnh ? "Outer Ring" : "Vòng ngoài");
+            const moTa = `[${nhan}] ${p.ten}: ${p.do_cung}° ${p.cung_ten}${p.nghich_hanh ? " (R)" : ""}`;
+            return (
+              <g
+                key={`outer-${p.ma}`}
+                role="button"
+                tabIndex={0}
+                aria-label={moTa}
+                onClick={() => onChonHanhTinh?.(p.ma)}
+                onKeyDown={(ev) => {
+                  if (ev.key === "Enter" || ev.key === " ") {
+                    ev.preventDefault();
+                    onChonHanhTinh?.(p.ma);
+                  }
+                }}
+                className="cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              >
+                <title>{moTa}</title>
+                <line
+                  x1={p.posVanh.x}
+                  y1={p.posVanh.y}
+                  x2={p.pos.x}
+                  y2={p.pos.y}
+                  stroke="rgba(125, 211, 252, 0.42)"
+                  strokeWidth={0.9}
+                  pointerEvents="none"
+                />
+                <circle
+                  data-testid={`svg-ht-ngoai-${p.ma}`}
+                  cx={p.pos.x}
+                  cy={p.pos.y}
+                  r={isSel ? 11.5 : 10}
+                  fill={isSel ? "rgba(52, 211, 153, 0.25)" : "rgba(15, 23, 42, 0.94)"}
+                  stroke={isSel ? "#34D399" : "rgba(125, 211, 252, 0.65)"}
+                  strokeWidth={isSel ? 1.7 : 1}
+                />
+                <text
+                  x={p.pos.x}
+                  y={p.pos.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#7DD3FC"
+                  fontSize="11"
+                  pointerEvents="none"
+                >
+                  {p.ky_hieu}
+                </text>
+              </g>
+            );
+          })}
       </svg>
     </div>
   );
