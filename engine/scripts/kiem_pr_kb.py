@@ -35,18 +35,42 @@ if str(ENGINE) not in sys.path:
 
 from app.luangiai import doi_song_khuon as kh  # noqa: E402
 
-# Denylist khóa kỹ thuật thuần enum/id (KHÔNG phải chữ hiển thị); mọi field mới lạ mặc định ĐƯỢC QUÉT (fail-closed)
+# Denylist khóa kỹ thuật thuần enum/id (KHÔNG phải chữ hiển thị); đã gỡ `chu_de`, `mau`, `huong`, `than`, `hinh`
+# vì các khóa đó ở một số route chứa chuỗi/đối tượng hiển thị cho người dùng.
 _KHOA_KY_THUAT = frozenset({
     "ma", "ma_mau", "mo_dun", "phien_ban", "loai", "loai_goc", "loai_dc", "muc", "phai",
     "nhom", "nhom_kb", "nhom_chinh", "y_dinh_chung", "ngay_xem", "tu_chuong", "cuc",
     "ma_dung_hoa", "khu_vuc", "trang_thai", "trang_thai_son", "trang_thai_huong",
     "thieu", "key", "id", "slug", "url", "href", "path", "source_id", "school_id",
     "vai", "vai_doc", "moc_nam", "chi_so", "data_testid", "gioi_tinh", "lich", "thang_nhuan",
-    "che_do", "truong_phai", "kieu", "hanh", "can", "chi", "quai", "son", "huong",
-    "cach_dung", "nhom_sao", "cap_do", "ket_luan_than", "than", "bo_loc", "nguon_ma",
-    "ten_en", "ma_hinh", "ma_cung", "ma_sao", "ma_que", "duong_dan", "hinh", "icon",
-    "mau", "mau_sac", "nhan_tag", "chu_de", "linh_vuc", "phan_loai_ma", "loai_cau",
+    "che_do", "truong_phai", "kieu", "hanh", "can", "chi", "quai", "son",
+    "cach_dung", "nhom_sao", "cap_do", "ket_luan_than", "bo_loc", "nguon_ma",
+    "ten_en", "ma_hinh", "ma_cung", "ma_sao", "ma_que", "duong_dan", "icon",
+    "mau_sac", "nhan_tag", "linh_vuc", "phan_loai_ma", "loai_cau",
 })
+
+# Cửa 7: bảng đối chiếu tên riêng/thuật ngữ trong lời Việt -> chữ Hán bắt buộc có mặt trong `han`
+_THUAT_NGU_HAN: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("sinh khí", ("生氣", "生气")),
+    ("diên niên", ("延年",)),
+    ("thiên y", ("天醫", "天医")),
+    ("phục vị", ("伏位",)),
+    ("ngũ quỷ", ("五鬼",)),
+    ("lục sát", ("六煞",)),
+    ("họa hại", ("禍害", "祸害")),
+    ("hoạ hại", ("禍害", "祸害")),
+    ("tuyệt mệnh", ("絕命", "绝命")),
+    ("nhóm đông", ("東", "东")),
+    ("nhóm tây", ("西",)),
+    ("cửa hưu", ("休",)),
+    ("cửa sinh", ("生",)),
+    ("cửa thương", ("傷", "伤")),
+    ("cửa đỗ", ("杜",)),
+    ("cửa cảnh", ("景",)),
+    ("cửa tử", ("死",)),
+    ("cửa kinh", ("驚", "惊")),
+    ("cửa khai", ("開", "开")),
+)
 
 # Nợ kỹ thuật lịch sử có sẵn trên origin/main (f9485795) — ghi nhận tường minh để chặn mọi vi phạm MỚI
 _BASELINE_SLUG_CU = frozenset({"dang_di", "sap_toi", "da_qua"})
@@ -139,8 +163,10 @@ def kiem_giong_phan_hung_va_bd1b(bao_cao: dict, mo_dun: str | None = None) -> li
     return loi
 
 
-def kiem_ast_py(duong_dan: Path) -> tuple[list[str], list[str]]:
-    """Cửa 3: Phân tích AST file `.py` — trả `(loi_chan, canh_bao)`."""
+def kiem_ast_py(duong_dan: Path, dong_moi: set[int] | None = None) -> tuple[list[str], list[str]]:
+    """Cửa 3: Phân tích AST file `.py` — trả `(loi_chan, canh_bao)`.
+    Khi `dong_moi` được truyền (chế độ `--diff`), chỉ chặn `except: pass` nằm trên dòng mới thêm
+    để không chặn oan các tệp cũ trên `main` khi có PR chạm vào dòng khác."""
     src = duong_dan.read_text(encoding="utf-8")
     tree = ast.parse(src, filename=str(duong_dan))
     loi: list[str] = []
@@ -150,7 +176,8 @@ def kiem_ast_py(duong_dan: Path) -> tuple[list[str], list[str]]:
     for node in ast.walk(tree):
         if isinstance(node, ast.ExceptHandler):
             if len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
-                loi.append(f"{duong_dan.name}:{node.lineno} — `except ...: pass` nuốt lỗi im lặng")
+                if dong_moi is None or node.lineno in dong_moi or node.body[0].lineno in dong_moi:
+                    loi.append(f"{duong_dan.name}:{node.lineno} — `except ...: pass` nuốt lỗi im lặng")
 
     ngoai_le_kb = {"nap.py", "loi.py", "tham_dinh.py", "ngay_cap_nhat.py", "do_rieng.py", "store.py", "__init__.py", "sach_ghi.py"}
     if "/app/kb/" in posix and duong_dan.name not in ngoai_le_kb:
@@ -246,18 +273,77 @@ def kiem_web_khong_regex_van_ban(duong_dan: Path) -> list[str]:
     return loi
 
 
-def _tep_thay_doi(base: str) -> list[Path]:
+def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
+    """Cửa 7 (deterministic, 0 AI): Với mỗi mục KB có `han` và `y` (không gắn `tom_y`),
+    mỗi tên riêng/thuật ngữ đặc thù trong lời Việt `y` phải có chữ Hán tương ứng trong `han`."""
+    data = json.loads(duong_dan.read_text(encoding="utf-8"))
+    loi: list[str] = []
+
+    def _duyet(obj: Any, duong: str) -> None:
+        if isinstance(obj, dict):
+            han = obj.get("han")
+            y = obj.get("y")
+            if isinstance(han, str) and han.strip() and isinstance(y, str) and y.strip() and not obj.get("tom_y"):
+                low = y.lower()
+                for thuat_ngu, han_can in _THUAT_NGU_HAN:
+                    if thuat_ngu in low and not any(h in han for h in han_can):
+                        loi.append(
+                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu}» nhưng câu Hán «{han[:32]}» thiếu {'/'.join(han_can)}"
+                        )
+            for k, v in obj.items():
+                _duyet(v, f"{duong}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                _duyet(v, f"{duong}[{i}]")
+
+    _duyet(data, "$")
+    return loi
+
+
+def _diem_tach_nhanh(base: str) -> str:
+    """Tìm merge-base giữa `base` và HEAD để `--diff` chỉ bắt tệp PR này sửa."""
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(ROOT), "merge-base", base, "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except subprocess.CalledProcessError:
+        return base
+
+
+def _dong_moi_trong_diff(base_ref: str, duong_dan: Path) -> set[int]:
+    """Trả tập số dòng mới thêm/sửa của `duong_dan` so với `base_ref`."""
+    rel = duong_dan.relative_to(ROOT).as_posix()
     out = subprocess.check_output(
-        ["git", "-C", str(ROOT), "diff", "--name-only", "--diff-filter=ACMR", base],
+        ["git", "-C", str(ROOT), "diff", "-U0", base_ref, "--", rel],
         text=True,
     )
-    return [ROOT / ln.strip() for ln in out.splitlines() if ln.strip() and (ROOT / ln.strip()).exists()]
+    dong: set[int] = set()
+    for ln in out.splitlines():
+        m = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", ln)
+        if m:
+            cur = int(m.group(1))
+            count = int(m.group(2)) if m.group(2) is not None else 1
+            for k in range(cur, cur + count):
+                dong.add(k)
+    return dong
+
+
+def _tep_thay_doi(base: str) -> tuple[str, list[Path]]:
+    ref = _diem_tach_nhanh(base)
+    out = subprocess.check_output(
+        ["git", "-C", str(ROOT), "diff", "--name-only", "--diff-filter=ACMR", ref],
+        text=True,
+    )
+    return ref, [ROOT / ln.strip() for ln in out.splitlines() if ln.strip() and (ROOT / ln.strip()).exists()]
 
 
 def _kiem_bao_cao_mau() -> list[str]:
     from app import ngon_ngu  # noqa: PLC0415
+    from app.calc import ky_mon as km_calc  # noqa: PLC0415
     from app.hoidap import kinhdich as hd_kd  # noqa: PLC0415
-    from app.luangiai import battu_doi_song as btd, phongthuy_doi_song as ptd, tuvi_doi_song as tvd  # noqa: PLC0415
+    from app.luangiai import battu_doi_song as btd, ky_mon as km_lg, phongthuy_doi_song as ptd, tuvi_doi_song as tvd  # noqa: PLC0415
 
     loi: list[str] = []
     ngay = dt.date(2026, 11, 29)
@@ -267,6 +353,7 @@ def _kiem_bao_cao_mau() -> list[str]:
         ("battu_vi", btd.lap({"lich": dt.datetime(1990, 5, 15, 9, 0), "gioi_tinh": "nam"}, ngay), "battu"),
         ("phongthuy_vi", ptd.luan_giai({"nam": 1990, "gioi_tinh": "nam"}, {"huong": "Nam", "nam_xay": 2025}, ngay_xem=ngay), "phongthuy"),
         ("kinhdich_vi", hd_kd.tra_loi("Xin việc tháng này có thuận không?", "tu_dong", gia_tri_hao=[8, 7, 6, 8, 7, 8], thoi_diem=dt.datetime(2026, 6, 15, 9, 0)), "kinhdich"),
+        ("kymon_vi", km_lg.doc_gio(km_calc.ban_gio(1, True, 0), viec="di_xa"), "kymon"),
     ]
     if co_iztro:
         mau.append(("tuvi_vi", tvd.lap({"ngay": dt.date(1990, 5, 15), "ti": 5, "gioi_tinh": "nam"}, ngay), "tuvi"))
@@ -288,24 +375,27 @@ def _kiem_bao_cao_mau() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pre-PR KB Quality Harness")
-    ap.add_argument("--diff", default=None, help="Chỉ quét tệp thay đổi so với nhánh gốc (vd origin/main)")
-    ap.add_argument("--all", action="store_true", help="Quét báo cáo mẫu 4 môn VI/EN + web/components")
+    ap.add_argument("--diff", default=None, help="Chỉ quét tệp thay đổi kể từ merge-base với nhánh gốc (vd origin/main)")
+    ap.add_argument("--all", action="store_true", help="Quét báo cáo mẫu 5 môn VI/EN + web/components")
+    ap.add_argument("--tan-suat", type=int, default=0, help="Chạy Cửa 5 (đo tần suất trên N lá Bát Tự thật, vd 1000)")
     args = ap.parse_args()
 
     loi_chan: list[str] = []
     canh_bao: list[str] = []
 
     if args.diff:
-        files = _tep_thay_doi(args.diff)
+        base_ref, files = _tep_thay_doi(args.diff)
         en_changed: set[str] = set()
         for p in files:
             rel = p.relative_to(ROOT).as_posix()
             if rel.startswith("engine/app/") and p.suffix == ".py":
-                l_py, w_py = kiem_ast_py(p)
+                l_py, w_py = kiem_ast_py(p, dong_moi=_dong_moi_trong_diff(base_ref, p))
                 loi_chan.extend(l_py)
                 canh_bao.extend(w_py)
             elif rel.startswith("engine/app/kb/data/en/") and p.suffix == ".json":
                 en_changed.add(p.name)
+            elif rel.startswith("engine/app/kb/data/") and p.suffix == ".json":
+                loi_chan.extend(kiem_han_do_loi_viet(p))
             elif rel.startswith("web/components/") and p.suffix in (".ts", ".tsx"):
                 loi_chan.extend(kiem_web_khong_regex_van_ban(p))
         if en_changed:
@@ -315,6 +405,14 @@ def main() -> int:
         loi_chan.extend(_kiem_bao_cao_mau())
         for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
             loi_chan.extend(kiem_web_khong_regex_van_ban(p))
+
+    if args.tan_suat > 0:
+        from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415
+        _, vuot = kiem_tan_suat_1000_la(
+            lambda pt: [x.get("ma", "") for x in (bbc.phat_hien_quy_tac(pt) or []) if isinstance(x, dict)],
+            so_la=args.tan_suat,
+        )
+        loi_chan.extend(vuot)
 
     if canh_bao:
         print(f"CẢNH BÁO ({len(canh_bao)}):")

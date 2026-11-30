@@ -135,3 +135,43 @@ def test_green_khong_false_positive_tren_origin_main_4_mon_vi_en():
 
     for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
         assert not kp.kiem_web_khong_regex_van_ban(p)
+
+
+def test_cua_7_han_phai_do_duoc_loi_viet(tmp_path):
+    import json
+    p = tmp_path / "kb_lech.json"
+    p.write_text(json.dumps({
+        "nguyen_tac": [
+            {
+                "ma": "du_nien_hop_nhom",
+                "han": "凡是夫婦正配俱是延年純陰純陽俱系天醫",
+                "y": "Sinh Khí thuộc mộc nên hợp nhà nhóm Đông.",
+            },
+            {
+                "ma": "giu_tom_y",
+                "tom_y": True,
+                "han": "三要者何門主竈是也",
+                "y": "Sinh Khí và nhóm Đông được tóm ý riêng.",
+            },
+            {
+                "ma": "khop_chuan",
+                "han": "休門宜和集萬事",
+                "y": "Cửa Hưu hợp hòa tập mọi việc.",
+            },
+        ]
+    }, ensure_ascii=False), encoding="utf-8")
+    loi = kp.kiem_han_do_loi_viet(p)
+    assert any("sinh khí" in x and "nhóm đông" not in x for x in loi)
+    assert any("nhóm đông" in x for x in loi)
+    assert all("giu_tom_y" not in x and "khop_chuan" not in x for x in loi)
+
+
+def test_cua_3_except_pass_chi_chan_dong_moi(tmp_path):
+    f = tmp_path / "cu.py"
+    f.write_text("try:\n    x = 1\nexcept Exception:\n    pass\ny = 2\n", encoding="utf-8")
+    # Chỉ sửa dòng 5 (không chạm except: pass ở dòng 3-4) -> không chặn oan
+    loi_cu, _ = kp.kiem_ast_py(f, dong_moi={5})
+    assert not loi_cu
+    # Chạm đúng dòng 4 -> chặn ngay
+    loi_moi, _ = kp.kiem_ast_py(f, dong_moi={4})
+    assert loi_moi
