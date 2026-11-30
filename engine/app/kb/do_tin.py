@@ -172,6 +172,8 @@ SO: dict[str, dict] = {
     "phongthuy_doi_song.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_do_thi.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_hoi_gi_kb.json": {"mang": "phongthuy", "muc": "bien_tap"},
+    "phongthuy_tham_thi_trach_van.json": {"mang": "phongthuy", "muc": "luat_tom_y",
+                                          "ghi_chu": "11 quy tắc thực chứng Dương Trạch, Khí Khẩu 2–5 trùng điệp & Nguyệt Hoàng táo Vận 9 rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928 — fengshui-xuankong-kb); có số trang in thật, bản phủ en/ chuẩn nap.doc, tách Đời sống vs Học thuật (ung_dung_co_dien)"},
     "bo_sung_dau_hieu.json": {"mang": "phongthuy", "muc": "bien_tap"},
     # ---- Nhân tướng · Tarot
     "nhan_tuong_sach_ghi.json": {"mang": "nhantuong", **_nv("than_tuong_toan_bien.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
