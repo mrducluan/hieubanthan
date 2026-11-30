@@ -1459,7 +1459,7 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, vh: dict | None = None, y_bo_sung: bool = True,
-        tom_y_phai: bool = True) -> dict:
+        tom_y_phai: bool = True, tan_bien: bool = True) -> dict:
     """`sinh` như `hoidap.tuvi.tra_loi` (+ `luu_nguyet` tuỳ chọn). → báo cáo `doi_song_1` (chưa có moi_xem / phí —
     `toan_bo.tuvi` gắn). `y_bo_sung` = nối KB ý Tử vi bổ sung (TV-YBS — `luangiai/tuvi_y_bo_sung.py`; tắt chỉ để test so
     với bản không có ý bổ sung)."""
@@ -1539,6 +1539,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     # thêm trường `sach` của hộp; mức, nội dung, mã kiểm chứng không đổi.
     from app.luangiai import sach_hop  # noqa: PLC0415
     sach_hop.gan_tuvi(ds, ls, hc.tuoi_tron(sinh["ngay"], ngay_xem))
+    if tan_bien:    # Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956): nối ≤1 dòng từ cách cục đã nhận diện (ls["cach_cuc"]); không đổi mức / hộp / mã.
+        from app.luangiai import tuvi_tan_bien as tvtb  # noqa: PLC0415
+        tvtb.ap_tuvi(ds, ls, gioi_han=1)
     if tom_y_phai:    # RS-3: nguyên tắc Tử Vân (tóm ý) khớp lá số → một dòng "Vì sao nói vậy"; không đổi mức / hộp / mã.
         from app.luangiai import tu_van_thien_ly as tvtl  # noqa: PLC0415
         tvtl.ap_tuvi(ds, ls, nam_am_xem, nam_am_sinh)
