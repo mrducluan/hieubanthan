@@ -255,3 +255,20 @@ def test_cua_3_ban_quyen_va_chi_chan_dong_moi(tmp_path):
     assert kp.kiem_ast_py(g)[0]                          # quét cả tệp: chặn
     assert not kp.kiem_ast_py(g, dong_moi={3})[0]        # --diff chỉ sửa dòng 3: không chặn oan dòng 2 cũ
     assert kp.kiem_ast_py(g, dong_moi={2})[0]
+
+
+def test_cua_8_phuong_phai_co_chu_phuong_trong_cau_han(tmp_path):
+    import json
+    p = tmp_path / "phongthuy_x.json"
+    p.write_text(json.dumps({"cung": {"Ly": [
+        {"han": "正北坎方壬字延年門亦上吉", "phuong": [{"phuong": "Đông Nam"}, {"phuong": "Bắc"}]},     # bản bị cắt vế đầu
+        {"han": "門宜走東南巽方巳字天乙門正北坎方延年門", "phuong": [{"phuong": "Đông Nam"}, {"phuong": "Bắc"}]},
+    ]}}, ensure_ascii=False), encoding="utf-8")
+    loi = kp.kiem_phuong_cau_han(p)
+    assert len(loi) == 1 and "Ly[0]" in loi[0] and "«Đông Nam»" in loi[0]
+
+
+def test_cua_8_toan_bo_kho_tri_thuc_sach():
+    from pathlib import Path
+    loi = [x for p in sorted((Path(kp.ENGINE) / "app" / "kb" / "data").rglob("*.json")) for x in kp.kiem_phuong_cau_han(p)]
+    assert not loi, loi[:10]

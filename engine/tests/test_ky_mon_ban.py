@@ -4,6 +4,7 @@
 Golden lấy từ CHÍNH sách: bảng 18 cục × 60 giờ và hai ví dụ lập bàn năm Vạn Lịch Kỷ Sửu (1589) của
 《欽定古今圖書集成》 (kho nguồn `ky_mon_co_kim_do_thu.json`), rút bằng `scripts/_generate_ky_mon_golden.py`."""
 import datetime as dt
+import functools
 import json
 from pathlib import Path
 
@@ -242,7 +243,82 @@ def _du_kien_cua_cung(c: dict, gio: int) -> int:
     return _ke(bang[gio + 1], c["duong"], -1)
 
 
-def _ly_do_tinh() -> dict:
+# Vòng tám cung theo chiều kim đồng hồ (Khảm Cấn Chấn Tốn Ly Khôn Đoài Càn); cung giữa gửi Khôn.
+VONG8 = (1, 8, 3, 4, 9, 2, 7, 6)
+
+
+def _vi(cung: int) -> int:
+    return VONG8.index(2 if cung == 5 else cung)
+
+
+def _khoa_o(d: bool, cu: int, g: int) -> str:
+    return f"{'duong' if d else 'am'}.{cu}.{g}"
+
+
+def _cung_sua(c: dict, h: dict, truong: str) -> int:
+    """Cung trực phù / trực sử của dòng, đã thay bằng chữ đúng nếu ô ấy là ô ghim (tính từ chính bảng sách)."""
+    o = _ly_do_tinh_cung()[truong].get(_khoa_o(c["duong"], c["cuc"], h["gio"]))
+    return o["dung"] if o else h[truong]
+
+
+def _lech_than() -> dict:
+    """Thần đi cố định quanh vòng tám cung theo trực phù: khoảng cách (thần − trực phù) trên vòng là HẰNG SỐ của dương / âm
+    độn. Hằng số lấy theo đa số của chính bảng sách; dòng nào có thần lệch khoảng ấy → {thần: (sách, đúng)}."""
+    dem: dict = {}
+    for c in GOLDEN["cuc"]:
+        for h in c["hang"]:
+            for t, v in h["than"].items():
+                kc = (_vi(v) - _vi(_cung_sua(c, h, "sao_cung"))) % 8
+                dem.setdefault((c["duong"], t), []).append(kc)
+    hs = {k: max(set(v), key=v.count) for k, v in dem.items()}
+    ra: dict = {}
+    for c in GOLDEN["cuc"]:
+        for h in c["hang"]:
+            goc = _vi(_cung_sua(c, h, "sao_cung"))
+            sai = {t: (v, VONG8[(goc + hs[(c["duong"], t)]) % 8]) for t, v in h["than"].items()
+                   if (_vi(v) - goc) % 8 != hs[(c["duong"], t)]}
+            if sai:
+                ra[(c["duong"], c["cuc"], h["gio"])] = sai
+    return ra
+
+
+def _lech_cua_vi() -> dict:
+    """Tám cửa xoay cứng theo trực sử: cửa cách cửa trực sử k bước trên vòng thì cung của nó cũng cách cung trực sử k
+    bước. Dòng có cặp «cửa – cung» lệch → {số cửa: (cung sách, cung đúng)}."""
+    ra: dict = {}
+    for c in GOLDEN["cuc"]:
+        for h in c["hang"]:
+            goc_cua, goc_cung = _vi(h["cua"]), _vi(_cung_sua(c, h, "cua_cung"))
+            sai = {}
+            for cua, cung in h["cua_vi"]:
+                dung = VONG8[(goc_cung + (_vi(cua) - goc_cua)) % 8]
+                if _vi(cung) != _vi(dung):
+                    sai[cua] = (cung, dung)
+            if sai:
+                ra[(c["duong"], c["cuc"], h["gio"])] = sai
+    return ra
+
+
+def test_o_lech_than_la_dung_cac_dong_than_lech_vong_cua_chinh_bang_sach():
+    """Hai chiều: 23 ô ghim ⇔ dòng có vị trí thần lệch khoảng cách cố định; mỗi dòng lệch tối đa hai thần (chép lệch chữ số,
+    không phải sai quy tắc — sai quy tắc thì lệch cả bốn)."""
+    lech = _lech_than()
+    assert set(lech) == {tuple(k) for k in LECH["than"]}
+    assert all(len(v) <= 2 for v in lech.values())
+
+
+def test_o_lech_cua_vi_la_dung_cac_cap_cua_cung_lech_vong_cua_chinh_bang_sach():
+    lech = _lech_cua_vi()
+    assert set(lech) == {tuple(k) for k in LECH["cua_vi"]}
+    assert all(len(v) == 1 for v in lech.values())
+
+
+TEN_THAN = {"thien": "Cửu Thiên", "dia": "Cửu Địa", "am": "Thái Âm", "hop": "Lục Hợp"}
+TEN_CUA = {1: "Hưu", 2: "Tử", 3: "Thương", 4: "Đỗ", 6: "Khai", 7: "Kinh", 8: "Sinh", 9: "Cảnh"}
+
+
+@functools.lru_cache(maxsize=1)
+def _ly_do_tinh_cung() -> dict:
     theo = {(c["duong"], c["cuc"]): c for c in GOLDEN["cuc"]}
     ra: dict = {"sao_cung": {}, "cua_cung": {}}
     for d, cu, g in LECH["sao_cung"]:
@@ -259,6 +335,21 @@ def _ly_do_tinh() -> dict:
             "ly_do": "gãy chuỗi một bước mỗi giờ của cung trực sử trong tuần"
             + ("; ghi theo lệ cung 5 gửi Khôn (2) — không sai nghĩa, các dòng khác của bảng ghi 五"
                if {sach, _du_kien_cua_cung(c, g)} == {2, 5} else "")}
+    return ra
+
+
+def _ly_do_tinh() -> dict:
+    ra = _ly_do_tinh_cung()
+    ra["than"] = {_khoa_o(*k): {"gio": _can_chi(k[2]),
+                                "sach": {TEN_THAN[t]: sd[0] for t, sd in v.items()},
+                                "dung": {TEN_THAN[t]: sd[1] for t, sd in v.items()},
+                                "ly_do": "thần lệch khoảng cách cố định so với trực phù trên vòng tám cung"}
+                  for k, v in sorted(_lech_than().items())}
+    ra["cua_vi"] = {_khoa_o(*k): {"gio": _can_chi(k[2]),
+                                  "sach": {TEN_CUA[cua]: sd[0] for cua, sd in v.items()},
+                                  "dung": {TEN_CUA[cua]: sd[1] for cua, sd in v.items()},
+                                  "ly_do": "cửa không xoay cùng bước với cửa trực sử trên vòng tám cung"}
+                    for k, v in sorted(_lech_cua_vi().items())}
     return ra
 
 

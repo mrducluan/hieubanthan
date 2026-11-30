@@ -172,7 +172,9 @@ def phat_hien_quy_tac(
              L("ccs.bt.quan_thuong_khong_tai", "Chính Quan và Thương Quan cùng lộ nhưng thiếu Tài tinh làm cầu nối"),
              ("tich_cuc",) if co_tai_toan else ("tieu_cuc",))
 
-    # 5. Chân Giả Thần (tr. 184–186): can tháng lộ đúng bản khí Nguyệt lệnh và có thêm gốc ở chi khác
+    # 5. Chân Giả Thần (tr. 184–186; «令上尋真聚得真»): chân thần = thần ĐẮC LỆNH — can tháng lộ đúng bản khí Nguyệt lệnh và có
+    #    thêm gốc ở chi khác. "Đắc dụng thì quý" («真神得用») là điều kiện riêng, luật này không xét (đo 2026-11-30: đòi thêm
+    #    dụng thần thì còn 0,2–0,5 % lá — không phải nghĩa của chân thần).
     h_lenh = nh_chi_bk[1]
     if nh_can[1] == h_lenh and h_lenh in (nh_chi_bk[0], nh_chi_bk[2], nh_chi_bk[3]) and h_lenh != h_nc:
         them("chan_gia_than_am_tam", "ngu_hanh",
@@ -212,7 +214,7 @@ def phat_hien_quy_tac(
             h_nc == c3
             and nh_can[0] != h_nc
             and c1 in (nh_can[0], nh_chi_bk[1], nh_can[1])
-            and c2 in (nh_can[1], nh_chi_bk[1], nh_chi_bk[2], nh_can[3], nh_chi_bk[3])
+            and c2 in (nh_can[1], nh_chi_bk[1], nh_chi_bk[2])     # mạch đi năm → tháng → ngày, không vòng qua trụ giờ
             and {h0, c1, c2, c3} <= tap_hanh
         ):
             them("ngu_hanh_nguyen_luu_thuan_sinh", "tong_quan",

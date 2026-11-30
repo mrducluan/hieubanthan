@@ -13,14 +13,7 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_sach": {
-    "han": "三要者何門主竈是也門乃由之路主乃居之所竈乃食之方",
-    "am": "Tam yếu giả hà, môn chủ táo thị dã; môn nãi do chi lộ, chủ nãi cư chi sở, táo nãi thực chi phương",
-    "y": "Ba điều cốt yếu là cửa chính, phòng chủ và bếp; cửa là lối đi vào, chủ là chỗ ở, bếp là nơi ăn uống.",
-    "nguon": "duong_trach_tam_yeu",
-    "nguon_thien": 1,
-    "ban_khac": "bản khắc gỗ Càn Long năm Đinh Mùi (1787)"
-   }
+   "cau_sach_xem": "tam_yeu_mon_chu_tao"
   },
   {
    "ma": "cua_la_goc",
@@ -72,13 +65,7 @@
    "nhom": "A",
    "chu_de": "nha_cua",
    "nguon": "duong_trach_tam_yeu",
-   "cau_sach": {
-    "han": "陽宅有靜動變化四宅",
-    "am": "Dương trạch hữu tĩnh động biến hóa tứ trạch",
-    "y": "Nhà ở chia thành bốn loại: tĩnh trạch, động trạch, biến trạch và hóa trạch.",
-    "nguon": "duong_trach_tam_yeu",
-    "nguon_thien": 25
-   }
+   "cau_sach_xem": "bon_loai_trach_lop_gian"
   },
   {
    "ma": "hai_nhom_dong_tay",

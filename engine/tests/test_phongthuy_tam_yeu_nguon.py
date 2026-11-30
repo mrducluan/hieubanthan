@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Đợt 3B — câu sách gốc (`cau_sach`) của 7/20 nguyên tắc trong `phongthuy_tam_yeu.json`, khớp kho nguồn
+"""Đợt 3B — câu sách gốc của 7/20 nguyên tắc (5 `cau_sach` + 2 `cau_sach_xem` trỏ câu AC-1 đã dịch) trong `phongthuy_tam_yeu.json`, khớp kho nguồn
 `fixtures/nguon/duong_trach_tam_yeu.json` (chữ máy đọc, `can_doi_chieu=true`, mức `tom_y_co_thu`).
 
 - Lời tóm ý `y` + `tom_y: true` của cả 20 nguyên tắc giữ nguyên: câu Hán là trường PHỤ có nghĩa sát riêng, không ghép vào
@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TY_KB = ROOT / "app" / "kb" / "data" / "phongthuy_tam_yeu.json"
 NGUON = json.loads((ROOT / "fixtures" / "nguon" / "duong_trach_tam_yeu.json").read_text(encoding="utf-8"))
 
-CO_CAU_SACH = {"tam_yeu", "chu_o_dau", "bep_nuoi_nguoi", "bon_loai_nha", "hai_nhom_dong_tay", "bon_du_nien_tot",
-               "sao_tot_dung_cho"}
+CO_CAU_SACH = {"chu_o_dau", "bep_nuoi_nguoi", "hai_nhom_dong_tay", "bon_du_nien_tot", "sao_tot_dung_cho"}
+# Câu gốc đã có bản dịch ở mục `nguyen_van_doi_chieu` (AC-1) → chỉ trỏ tới, không dịch lần hai.
+CAU_SACH_XEM = {"tam_yeu": "tam_yeu_mon_chu_tao", "bon_loai_nha": "bon_loai_trach_lop_gian"}
 
 
 def _theo_ma() -> dict:
@@ -42,6 +43,7 @@ def test_cau_sach_khop_dung_doan_kho_nguon_va_nhan_ban_khac():
     for ma, m in theo_ma.items():
         assert m.get("tom_y") is True, ma
         assert "cau_goc" not in m, ma
+        assert m.get("cau_sach_xem") == CAU_SACH_XEM.get(ma), ma
         if ma not in CO_CAU_SACH:
             assert "cau_sach" not in m, ma
             continue
@@ -60,4 +62,16 @@ def test_cau_sach_chua_ra_api():
     c = TestClient(app)
     r = c.get("/v1/phongthuy/tam-yeu/so-do", params={"cua": "Ly", "chu": "Khảm", "bep": "Tốn"})
     assert r.status_code == 200
-    assert '"cau_sach"' not in r.text and '"nguon_thien"' not in r.text
+    assert all(k not in r.text for k in ('"cau_sach"', '"cau_sach_xem"', '"nguon_thien"'))
+
+
+def test_mot_cau_mot_ban_dich():
+    """Câu Hán nào đã có ở `nguyen_van_doi_chieu` thì nguyên tắc chỉ trỏ tới (`cau_sach_xem`), không mang bản dịch thứ hai."""
+    d = json.loads(TY_KB.read_text(encoding="utf-8"))
+    nv = {x["ma"]: sach_ghi.chuan(x["han"]) for x in d["nguyen_van_doi_chieu"]}
+    for m in d["nguyen_tac"]:
+        if m.get("cau_sach_xem"):
+            assert m["cau_sach_xem"] in nv, m["ma"]
+        if m.get("cau_sach"):
+            h = sach_ghi.chuan(m["cau_sach"]["han"])
+            assert not any(h in x or x in h for x in nv.values()), m["ma"]

@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from app import ngon_ngu
 from app.calc import battu as bt_calc
 from app.kb import battu_bo_chu_kb as kb
@@ -143,18 +145,30 @@ def test_song_ngu_vi_en_cung_khung_khong_dau_viet():
                 _kiem_muc(m, viet=False)
 
 
-def test_ty_le_kich_hoat_moi_luat_duoi_10_phan_tram_tren_1000_la_bang_than_that():
-    """Đo bằng `phan_tich` thật (sức thân "manh"/"yeu"/"can_bang" của báo cáo) — bản #405 truyền sai đường nên luôn "cân bằng"."""
+def _bo_la(hat: int | None) -> list[dict]:
+    """Bộ 1.000 lá: `None` = dãy đều 1950 → (bước 29 ngày, giờ xoay); số = ngẫu nhiên có hạt 1955–2010."""
+    import random
+    if hat is None:
+        return [{"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 29, hours=(i * 7) % 24),
+                 "gioi_tinh": "nam" if i % 2 else "nu"} for i in range(1000)]
+    r = random.Random(hat)
+    return [{"lich": dt.datetime(r.randint(1955, 2010), r.randint(1, 12), r.randint(1, 28), r.randint(0, 23)),
+             "gioi_tinh": r.choice(("nam", "nu"))} for _ in range(1000)]
+
+
+@pytest.mark.parametrize("hat", [None, 20261130, 7])
+def test_ty_le_kich_hoat_moi_luat_duoi_10_phan_tram_tren_1000_la_bang_than_that(hat):
+    """Đo bằng `phan_tich` thật (sức thân "manh"/"yeu"/"can_bang" của báo cáo) trên BA bộ lá dựng khác nhau — một bộ duy
+    nhất làm luật sát trần đỏ xanh theo bộ lá (Tứ Trụ hỗ hoán từng 10,1 % ở bộ khác, ≤ 10 % ở bộ test)."""
     from collections import Counter
     dem = Counter()
-    for i in range(1000):
-        s = {"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 29, hours=(i * 7) % 24), "gioi_tinh": "nam" if i % 2 else "nu"}
+    for s in _bo_la(hat):
         pt = btd.phan_tich(btd._la_so(s))
-        for sk in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach")):
-            dem[sk.ma] += 1
+        for ma in {sk.ma for sk in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach"))}:
+            dem[ma] += 1
     assert len(dem) >= 10, dem
     for ma, so in dem.items():
-        assert so <= 100, f"Quy tắc {ma} kích hoạt quá rộng: {so}/1000"
+        assert so <= 100, f"Quy tắc {ma} kích hoạt quá rộng: {so}/1000 (bộ {hat})"
 
 
 def test_tue_van_theo_muc_nam_bd1b():
@@ -230,21 +244,38 @@ def test_ho_hoan_mot_chi_khong_ganh_hai_sao():
 
 
 def test_ho_hoan_hiem_tren_ba_bo_la_khac_nhau():
-    """Cách "quý khí" phải hiếm: đo 4–5 % trên ba bộ 1.000 lá dựng khác nhau, trần 6 % (trước ~10 % — sát trần 10 %, đỏ xanh theo bộ lá)."""
-    import random
-
-    def dem(sinh):
+    """Cách "quý khí" phải hiếm: đo 4–5 % trên ba bộ 1.000 lá dựng khác nhau, trần 6 % (trước ~10 % — sát trần 10 %, đỏ
+    xanh theo bộ lá)."""
+    ket = []
+    for hat in (None, 20261130, 7):
         n = 0
-        for s in sinh:
+        for s in _bo_la(hat):
             pt = btd.phan_tich(btd._la_so(s))
             n += any(x.ma == "tu_tru_ho_hoan_quy_khi"
                      for x in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach")))
-        return n
-
-    bo_1 = [{"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 29, hours=(i * 7) % 24), "gioi_tinh": "nam"} for i in range(1000)]
-    ket = [dem(bo_1)]
-    for hat in (20261130, 7):
-        r = random.Random(hat)
-        ket.append(dem([{"lich": dt.datetime(r.randint(1955, 2010), r.randint(1, 12), r.randint(1, 28), r.randint(0, 23)),
-                         "gioi_tinh": r.choice(("nam", "nu"))} for _ in range(1000)]))
+        ket.append(n)
     assert all(0 < n <= 60 for n in ket), ket
+
+
+# ---- Nguyên Lưu (tr. 169–171): mạch chảy năm → tháng → Nhật chủ; KHÔNG đi vòng qua trụ giờ (lời luận nói "qua trụ tháng")
+def _co(ma, tru, **kw):
+    return any(s.ma == ma for s in bbc.phat_hien_quy_tac(tru, **kw))
+
+
+def test_nguyen_luu_ca_sach_duong_tang_tan_van_khop():
+    assert _co("ngu_hanh_nguyen_luu_thuan_sinh", _tru(("Giáp", "Tý"), ("Đinh", "Mão"), ("Kỷ", "Hợi"), ("Mậu", "Thìn")))
+
+
+def test_nguyen_luu_khong_muon_mat_xich_o_tru_gio():
+    # Nhật chủ Kỷ (Thổ): Thủy (Tý năm) → Mộc (Giáp năm) → Hỏa CHỈ có ở trụ giờ (Bính Ngọ) → không phải "qua trụ tháng"
+    assert not _co("ngu_hanh_nguyen_luu_thuan_sinh", _tru(("Giáp", "Tý"), ("Canh", "Thân"), ("Kỷ", "Dậu"), ("Bính", "Ngọ")))
+
+
+# ---- Chân thần (tr. 184–186; «令上尋真聚得真»): thần ĐẮC LỆNH thấu can tháng, có gốc — KHÔNG đòi là dụng thần.
+_CHAN = _tru(("Giáp", "Dần"), ("Bính", "Ngọ"), ("Mậu", "Tuất"), ("Đinh", "Tỵ"))      # tháng Ngọ, Bính lộ, Hỏa có gốc ở Tỵ
+
+
+def test_chan_than_la_than_dac_lenh_thau_can_co_goc():
+    assert _co("chan_gia_than_am_tam", _CHAN)
+    # Can tháng không phải hành của tháng (Canh lộ trên tháng Ngọ) → không có chân thần
+    assert not _co("chan_gia_than_am_tam", _tru(("Giáp", "Dần"), ("Canh", "Ngọ"), ("Mậu", "Tuất"), ("Đinh", "Tỵ")))

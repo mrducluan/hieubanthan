@@ -150,7 +150,7 @@ SO: dict[str, dict] = {
                                    "nguyen_van_doi_chieu": {"muc": "tom_y_co_thu",
                                                             "ghi_chu": "10 câu 【原文】 khớp kho nguồn duong_trach_tam_yeu.json — kho nguồn là chữ máy nhận dạng từ bản in hiện đại (can_doi_chieu), chưa so bản khắc đời Thanh nên CHƯA phải mức nguyên văn"},
                                    "nguyen_tac": {"muc": "tom_y_co_thu",
-                                                  "ghi_chu": "Đợt 3B: 7/20 nguyên tắc có câu sách gốc (trường phụ cau_sach, nghĩa sát riêng; lời tóm ý giữ tom_y=true), khớp kho nguồn duong_trach_tam_yeu.json; 2/7 câu ở đoạn đã soát bản khắc 1787, 5/7 còn là chữ máy đọc; chưa hiện cho người dùng (tests/test_phongthuy_tam_yeu_nguon.py)"},
+                                                  "ghi_chu": "Đợt 3B: 7/20 nguyên tắc có câu sách gốc — 5 trường phụ cau_sach (nghĩa sát riêng) + 2 cau_sach_xem trỏ câu đã dịch ở nguyen_van_doi_chieu (một câu, một bản dịch); lời tóm ý giữ tom_y=true; khớp kho nguồn duong_trach_tam_yeu.json; 1/5 câu cau_sach ở đoạn đã soát bản khắc 1787; chưa hiện cho người dùng (tests/test_phongthuy_tam_yeu_nguon.py)"},
                                    "cong_cu": {"muc": "bien_tap",
                                                "ghi_chu": "Rà soát 2026-11-21: mức + lời công cụ Cửa – Chủ – Bếp; du niên tính bằng calc.phongthuy.cua_chu_bep (một bộ tính)"},
                                }},

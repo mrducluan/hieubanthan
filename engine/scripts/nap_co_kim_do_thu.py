@@ -110,6 +110,30 @@ def doc_quyen(trang: str) -> list[tuple[int, str, str]]:
     return out
 
 
+# Đính chính chữ CHÉP LỆCH của bản gõ (theo quy ước kho nguồn: sửa ở script nạp, không sửa tay tệp JSON).
+# (mã sách, số thiên, chữ bản gõ, chữ đúng, căn cứ). Mỗi chỗ phải có đúng MỘT lần trong thiên — không thì dừng.
+DINH_CHINH: tuple[tuple[str, int, str, str, str], ...] = (
+    ("duong_trach_thap_thu", 33, "巽方己字", "巽方巳字",
+     "Sơn của Tốn là Thìn – Tốn – Tị, không có 己; cùng sách (thiên 33, cửa cung Khảm) chép «東南巽方巳字辰字»; "
+     "bản khắc xưa hay lẫn 己 / 已 / 巳. Căn cứ nội tại, chưa so bản chụp 1725."),
+    ("duong_trach_thap_thu", 34, "西牝乾方", "西北乾方",
+     "牝 không có nghĩa ở đây; cùng thiên 34 chép ba lần khác «門宜走西北乾方亥字戌字» (các cung còn lại). Căn cứ nội tại, chưa so bản chụp 1725."),
+)
+
+
+def ap_dinh_chinh(ma: str, thien: list[dict]) -> list[dict]:
+    ra = []
+    for sach, so, cu, moi, can_cu in DINH_CHINH:
+        if sach != ma:
+            continue
+        t = next(x for x in thien if x["so"] == so)
+        if t["van"].count(cu) != 1:
+            raise ValueError(f"{ma} thiên {so}: «{cu}» phải có đúng một lần (bản gõ đã đổi?)")
+        t["van"] = t["van"].replace(cu, moi)
+        ra.append({"thien": so, "ban_go": cu, "dung": moi, "can_cu": can_cu})
+    return ra
+
+
 def nap_sach(render: Path, ma: str) -> dict:
     ten_han, ten, quyen, mo_dau, truong, ghi = SACH[ma]
     thien, so = [], 0
@@ -149,7 +173,8 @@ def nap_sach(render: Path, ma: str) -> dict:
                    f"1725, lấy {NGAY} qua action=render) — CHƯA đối chiếu bản chụp; đã BỎ chấm câu thời nay của "
                    "Wikisource (CC BY-SA, không phải của sách), chú nhỏ đặt trong 〔…〕, hình thay bằng 〔圖〕; bộ nạp đọc cả "
                    "chữ trần ngoài <p> (bản WS-2 làm rơi ~25 đoạn, sửa 2026-11-15)",
-            "can_doi_chieu": True, "source_id": ma, "school_id": truong, "thien": thien}
+            "can_doi_chieu": True, "source_id": ma, "school_id": truong,
+            **({"dinh_chinh": dc} if (dc := ap_dinh_chinh(ma, thien)) else {}), "thien": thien}
 
 
 if __name__ == "__main__":

@@ -66,18 +66,18 @@ _DU_NIEN_HAN: tuple[tuple[str, str], ...] = (
     ("nhóm đông", r"[東东]"),
     ("nhóm tây", r"西"),
 )
-# Tên cửa trong lời Việt là regex: không nhận khi chữ sau là phần của một từ ghép đời thường
-# ("cửa kinh doanh", "cửa khai trương", "cửa sinh sống", "cửa thương lượng"…).
-_KHONG_PHAI_TEN_CUA = r"(?!\s+(?:doanh|tế|trương|mạc|thông|hoạt|sống|nhai|trí|quan|sắc|mại|lượng|hiệu|vong|thi|hành|ra|vào)\b)"
+# Tên cửa Kỳ Môn nhận theo CHỮ HOA ("cửa Sinh", "Cửa Khai") — kho luôn viết hoa tên cửa; "cửa sinh sống", "cửa kinh doanh",
+# "cửa khai trương" viết thường nên không khớp. Không cần danh sách từ loại trừ gõ tay. Luật có chữ hoa trong mẫu so trên
+# lời gốc (giữ hoa thường); luật thường so trên lời viết thường.
 _CUA_HAN: tuple[tuple[str, str], ...] = (
-    (r"cửa hưu\b" + _KHONG_PHAI_TEN_CUA, r"休"),
-    (r"cửa sinh\b" + _KHONG_PHAI_TEN_CUA, r"生(?![氣气])"),        # 生 của 生氣 (du niên) không thay được cửa Sinh
-    (r"cửa thương\b" + _KHONG_PHAI_TEN_CUA, r"[傷伤]"),
-    (r"cửa đỗ\b" + _KHONG_PHAI_TEN_CUA, r"杜"),
-    (r"cửa cảnh\b" + _KHONG_PHAI_TEN_CUA, r"景"),
-    (r"cửa tử\b" + _KHONG_PHAI_TEN_CUA, r"死"),
-    (r"cửa kinh\b" + _KHONG_PHAI_TEN_CUA, r"[驚惊]"),
-    (r"cửa khai\b" + _KHONG_PHAI_TEN_CUA, r"[開开]"),
+    (r"[cC]ửa Hưu\b", r"休"),
+    (r"[cC]ửa Sinh\b", r"生(?![氣气])"),        # 生 của 生氣 (du niên) không thay được cửa Sinh
+    (r"[cC]ửa Thương\b", r"[傷伤]"),
+    (r"[cC]ửa Đỗ\b", r"杜"),
+    (r"[cC]ửa Cảnh\b", r"景"),
+    (r"[cC]ửa Tử\b", r"死"),
+    (r"[cC]ửa Kinh\b", r"[驚惊]"),
+    (r"[cC]ửa Khai\b", r"[開开]"),
 )
 # (tiền tố tệp, tiền tố tệp loại trừ, bảng luật)
 _THUAT_NGU_THEO_MANG: tuple[tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]], ...] = (
@@ -315,10 +315,43 @@ def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
             if isinstance(han, str) and han.strip() and isinstance(y, str) and y.strip() and not obj.get("tom_y"):
                 low = y.lower()
                 for thuat_ngu, mau in luat:
-                    if re.search(thuat_ngu, low) and not re.search(mau, han):
+                    nguon = y if any(ch.isupper() for ch in thuat_ngu.replace("[cC]", "")) else low
+                    if re.search(thuat_ngu, nguon) and not re.search(mau, han):
                         loi.append(
-                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu.split(chr(92) + 'b')[0]}» nhưng câu Hán «{han[:32]}» không có {mau}"
+                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu.split(chr(92) + 'b')[0].replace('[cC]', 'c').lower()}» nhưng câu Hán «{han[:32]}» không có {mau}"
                         )
+            for k, v in obj.items():
+                _duyet(v, f"{duong}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                _duyet(v, f"{duong}[{i}]")
+
+    _duyet(data, "$")
+    return loi
+
+
+# Cửa 8: mục có `phuong` [{phuong: …}] (dữ liệu có cấu trúc dựng từ câu sách) → mỗi phía phải có chữ phương / quái / sơn
+# tương ứng trong `han`. Bắt kiểu lỗi cắt mất vế câu mà cửa 7 (dựa vào tên riêng) bỏ sót. Chữ chép lệch của bản gõ
+# (vd 己 thay 巳) sửa ở bảng đính chính của script nạp, không nới bảng chữ ở đây.
+_PHUONG_HAN: dict[str, str] = {
+    "Bắc": r"坎|正北|北方|壬|子|癸", "Nam": r"離|正南|南方|丙|午|丁", "Đông": r"震|正東|東方|甲|卯|乙",
+    "Tây": r"兌|正西|西方|庚|酉|辛", "Đông Nam": r"巽|㢲|東南|辰|巳", "Tây Bắc": r"乾|西北|戌|亥",
+    "Tây Nam": r"坤|西南|未|申", "Đông Bắc": r"艮|東北|丑|寅",
+}
+
+
+def kiem_phuong_cau_han(duong_dan: Path) -> list[str]:
+    data = json.loads(duong_dan.read_text(encoding="utf-8"))
+    loi: list[str] = []
+
+    def _duyet(obj: Any, duong: str) -> None:
+        if isinstance(obj, dict):
+            han, ds = obj.get("han"), obj.get("phuong")
+            if isinstance(han, str) and isinstance(ds, list):
+                for ph in ds:
+                    ten = ph.get("phuong") if isinstance(ph, dict) else None
+                    if ten in _PHUONG_HAN and not re.search(_PHUONG_HAN[ten], han):
+                        loi.append(f"{duong_dan.name} {duong}: phía «{ten}» không có chữ phương / sơn nào trong câu Hán «{han[:32]}»")
             for k, v in obj.items():
                 _duyet(v, f"{duong}.{k}")
         elif isinstance(obj, list):
@@ -372,7 +405,6 @@ def _tep_thay_doi(base: str) -> tuple[str, list[Path]]:
 # (tiền tố mã lượt gọi, regex đường dẫn JSON, lý do)
 _BASELINE_MAU: tuple[tuple[str, str, str], ...] = (
     ("thanso.do_nhay.", r"^\$\.canh_bao\[\d+\]$", "route nội bộ, web không gọi"),
-    ("tuvi.an_sao.", r"^\$\.co_canh_bao\[\d+\]\.chi_tiet$", "web thay cờ nam_phai bằng chữ catalog co.nam_phai"),
     ("tuvi.hop_tham.", r"^\$\.diem\.tieu_chi\[\d+\]\.ket_luan$", "mã mức; web đổi ra chữ bằng MAU_KET_LUAN"),
 )
 MAU_GOLDEN = ENGINE / "fixtures" / "golden" / "dau_ra_vi" / "mau.json.gz"
@@ -460,7 +492,7 @@ def main() -> int:
             elif rel.startswith("engine/app/kb/data/en/") and p.suffix == ".json":
                 en_changed.add(p.name)
             elif rel.startswith("engine/app/kb/data/") and p.suffix == ".json":
-                loi_chan.extend(kiem_han_do_loi_viet(p))
+                loi_chan.extend(kiem_han_do_loi_viet(p) + kiem_phuong_cau_han(p))
             elif rel.startswith("web/components/") and p.suffix in (".ts", ".tsx"):
                 loi_chan.extend(kiem_web_khong_regex_van_ban(p))
         if en_changed:
@@ -469,7 +501,7 @@ def main() -> int:
     if args.all or not args.diff:
         loi_chan.extend(kiem_mau_golden())
         for p in sorted((ENGINE / "app" / "kb" / "data").rglob("*.json")):
-            loi_chan.extend(kiem_han_do_loi_viet(p))
+            loi_chan.extend(kiem_han_do_loi_viet(p) + kiem_phuong_cau_han(p))
         loi_chan.extend(_kiem_bao_cao_mau())
         for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
             loi_chan.extend(kiem_web_khong_regex_van_ban(p))
