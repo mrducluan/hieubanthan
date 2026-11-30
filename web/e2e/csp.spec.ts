@@ -106,6 +106,10 @@ for (const duong of ["/", "/than-so", "/tu-vi", "/bat-tu", "/kinh-dich", "/phong
 test("GTM nạp khi người dùng tương tác (PERF-2; không chờ đồng ý): gtm.js chạy được, không vi phạm CSP", async ({ page }) => {
   const vp = ghiViPham(page);
   await page.route(/googletagmanager\.com/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "window.__gtm_da_tai=1;" }));
+  // Meta Pixel cũng nạp sau tương tác: dùng bản giả để test không phụ thuộc script bên ngoài. fbevents.js thật (11/2026) tự
+  // gọi máy chủ "Conversions API Gateway" (*.on.aws, *.conversionsapigateway.com) — CSP CỐ Ý chặn: site đã gửi Purchase
+  // từ máy chủ (META-QC, khử trùng event_id) và hai tên miền đó không có trong Chính sách riêng tư.
+  await page.route(/connect\.facebook\.net/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "window.__fb_da_tai=1;" }));
   await page.goto("/");
   await page.evaluate(() => localStorage.removeItem("hbt.dong-y-cookie.v1"));
   await page.reload();

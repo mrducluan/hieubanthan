@@ -437,6 +437,29 @@ def luot_goi(client=None) -> list[Luot]:
     for n in (0, 2, 4, 6):
         p(f"giao_thoa.{n}", "/v1/giao-thoa", {"phieu": PHIEU[:n]})
 
+    # ---- Chiêm tinh phương Tây (CHANG-5): bản đồ sao (vòng đôi vận hạn, cột mốc đời, phẩm giá) + hợp đôi / Composite.
+    def _sao(h: dict) -> dict:
+        ls = h["ls"]
+        d = _dmy(h)
+        noi = ls.get("mui_gio") if ls.get("noi_sinh") == "nuoc_ngoai" else ls.get("noi_sinh")
+        ra_ = {"ngay_sinh": f"{d['nam']:04d}-{d['thang']:02d}-{d['ngay']:02d}"}
+        if ls.get("do_tin_gio") != "unknown":
+            ra_["gio_sinh"] = ls["birth_time"]
+        if noi:
+            ra_["noi_sinh"] = noi
+        if ls.get("vung") in ("north", "south"):
+            ra_["vung_vn"] = ls["vung"]
+        return ra_
+    for i in range(0, 40, 3):
+        h = HO_SO[i]
+        if h["ls"].get("noi_sinh") == "nuoc_ngoai" and not h["ls"].get("mui_gio"):
+            continue
+        p(f"chiem_tinh.ban_do.hs{i:02d}", "/v1/chiem-tinh/ban-do",
+          {**_sao(h), "gioi_tinh": h["ls"]["gender"], "he_nha": ("whole_sign", "placidus")[i % 2], "ngay_xem": XEM})
+    for a, b in ((0, 1), (2, 7), (10, 5), (16, 18), (14, 31)):
+        p(f"chiem_tinh.hop_doi.hs{a:02d}_{b:02d}", "/v1/chiem-tinh/hop-doi",
+          {"nguoi_a": _sao(HO_SO[a]), "nguoi_b": _sao(HO_SO[b]), "dong_y_tu_nguyen": True, "ngay_xem": XEM})
+
     # ---- Danh mục + trang kiến thức (cần client để đọc mục lục)
     if client is not None:
         ml = client.get("/v1/kb/trang").json().get("trang", [])
