@@ -148,6 +148,7 @@ const CHO_PHEP: Record<string, "string" | "number" | "boolean"> = {
   phien_ban: "string",  // ĐY-1: mã bản đồng ý xử lý dữ liệu (lib/dong-y-du-lieu PHIEN_BAN_DONG_Y, vd "dl1") — không ngày giờ
   chuong: "string",     // TV-YBS: mã chương báo cáo đời sống (tinh_cam, nam_nay…) khi mở khung "Góc nhìn khác"
   so_y: "number",       // TV-YBS: số ý trong khung "Góc nhìn khác" (chỉ đếm)
+  so_the: "number",     // CD-C: số thẻ trong khối "Các cách đọc khác" (chỉ đếm)
   mien_phi: "number",   // SAO-CG: expert_question_started — 1 = dùng lượt hội viên, 0 = trả VND · /nap-sao checkout_viewed — 1 = chưa chỗ nào thu Sao
   khoi: "string",       // CTA-2: mã khối cuối trang (kien_thuc_tru, bai_lien_quan, bai_moi, doc_tiep, thu_vien, trang_dich)
   lap: "number",        // CTA-2: 1 = thẻ bù (lối đi tiếp), 0 = thẻ thật / cả khối
