@@ -1849,8 +1849,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
         ds_dv = (pt["ls"].get("dai_van") or {}).get("ds") or []      # can chi gốc (mã Việt) — `tgb.cung` là chữ hiển thị theo ngôn ngữ
         dv_cung = ((ds_dv[vt["chi_so"]]["can"], ds_dv[vt["chi_so"]]["chi"])
                    if (vt and vt.get("chi_so") is not None and 0 <= vt["chi_so"] < len(ds_dv)) else None)
-        g0 = next((g for g in dong if g["nam"] == nam0), None)     # BD-1b: mức năm đang xem = đúng mức chương "Mười năm tới"
-        bbc.ap_battu(ds, pt, dai_van_cung=dv_cung, luu_nien_cc=lunar_calc.can_chi_nam(nam0), muc_nam=g0["muc"] if g0 else None)
+        bbc.ap_battu(ds, pt, dai_van_cung=dv_cung if (vt or {}).get("trang_thai") == "dang_di" else None,   # vận chưa khởi / đã qua: không nói vận "đỡ"
+                     luu_nien_cc=lunar_calc.can_chi_nam(nam0))
     if tom_y_phai:    # RS-3: quy tắc Thiên Lý Mệnh Cảo (tóm ý) theo cách cục → một dòng "Vì sao nói vậy"; không đổi mức.
         from app.luangiai import tu_van_thien_ly as tvtl  # noqa: PLC0415
         tvtl.ap_battu(ds, pt)

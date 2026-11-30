@@ -32,11 +32,12 @@ class SuKienSach:
 
 
 def chuan_hoa_mat(mat: tuple[str, ...], muc_tham_chieu: str | None = None) -> tuple[str, ...]:
-    """Bỏ vế nói ngược mức đã chấm (BD-1b)."""
+    """Bỏ vế nói ngược mức đã chấm (BD-1b): chương thuận chỉ giữ vế tích cực, chương cần lưu ý chỉ giữ vế lưu ý;
+    không còn vế nào thì `()` (chỉ nêu sự kiện)."""
     if muc_tham_chieu == "thuan":
         return ("tich_cuc",) if "tich_cuc" in mat else ()
-    if muc_tham_chieu in _MUC_CHAM and "tieu_cuc" in mat:
-        return ("tieu_cuc",)
+    if muc_tham_chieu in _MUC_CHAM:
+        return ("tieu_cuc",) if "tieu_cuc" in mat else ()
     return mat
 
 

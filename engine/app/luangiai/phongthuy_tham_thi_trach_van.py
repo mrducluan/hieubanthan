@@ -44,8 +44,9 @@ def _phuong_phong(bo_cuc_in: dict | None, bc_luan: dict | None, ten_phong: str) 
             return vt[ten_phong]
         if isinstance(vt, list):
             for x in vt:
-                if isinstance(x, dict) and x.get("phong") == ten_phong and x.get("phuong"):
-                    return x["phuong"]
+                # `phongthuy_bo_cuc.luan().da_tinh.vi_tri` để phương ở khoá "cung" (đã gộp sơ đồ / mặt bằng + lời khai)
+                if isinstance(x, dict) and x.get("phong") == ten_phong and (x.get("phuong") or x.get("cung")):
+                    return x.get("phuong") or x["cung"]
     return None
 
 

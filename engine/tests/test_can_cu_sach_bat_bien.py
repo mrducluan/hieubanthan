@@ -18,6 +18,7 @@ def test_chuan_hoa_mat_chong_nguoc_muc_bd1b():
     assert ccs.chuan_hoa_mat(("tieu_cuc",), "thuan") == ()
     assert ccs.chuan_hoa_mat(("tich_cuc", "tieu_cuc"), "thuan") == ("tich_cuc",)
     assert ccs.chuan_hoa_mat(("tich_cuc", "tieu_cuc"), "can_chu_dong") == ("tieu_cuc",)
+    assert ccs.chuan_hoa_mat(("tich_cuc",), "can_chu_dong") == ()
     assert ccs.chuan_hoa_mat(("tich_cuc", "tieu_cuc"), "can_bang") == ("tich_cuc", "tieu_cuc")
 
 

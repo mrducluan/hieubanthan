@@ -175,15 +175,28 @@ def test_tue_van_theo_muc_nam_bd1b():
             _kiem_muc(m, viet=False)
 
 
-def test_bao_cao_nam_thuan_khong_nhan_loi_luu_y():
-    """BD-1b trên 120 lá: năm đang xem chấm thuận ở chương Mười năm tới → dòng Tuế Vận không mang vế lưu ý."""
-    for i in range(120):
-        s = {"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 67, hours=(i * 7) % 24), "gioi_tinh": "nam" if i % 2 else "nu"}
-        bc = btd.lap(s, NGAY_XEM)
-        vh = next(c for c in bc["chuong"] if c["ma"] == "van_han")
-        if vh["dong_nam"][0]["muc"] != "thuan":
-            continue
-        q = kb.tra_quy_tac("tue_van_luu_nien_chien_xung_goc")
-        for c in bc["chuong"]:
+def test_bao_cao_moi_dong_khop_muc_cua_chinh_chuong_chua_no():
+    """BD-1b trên 300 lá, đo theo mức CỦA CHÍNH CHƯƠNG chứa dòng (chip người đọc thấy): chương thuận không có vế lưu ý,
+    chương cần lưu ý không có vế tích cực. (Bản trước đo theo dòng năm của chương khác nên không bắt được lệch.)"""
+    cam = 0
+    for i in range(300):
+        s = {"lich": dt.datetime(1950, 1, 15, 6) + dt.timedelta(days=i * 61, hours=(i * 7) % 24), "gioi_tinh": "nam" if i % 2 else "nu"}
+        for c in btd.lap(s, NGAY_XEM)["chuong"]:
             for m in c.get("can_cu_sach", []):
-                assert q["mat_tieu_cuc_can_chu_y"] not in m["loi"]
+                q = next(v for v in kb.lay_tat_ca_quy_tac().values() if v["ten"] == m["ten"])
+                if c.get("muc") == "thuan":
+                    assert q["mat_tieu_cuc_can_chu_y"] not in m["loi"], (c["ma"], m)
+                    cam += 1
+                if c.get("muc") == "can_chu_dong":
+                    assert q["mat_tich_cuc"] not in m["loi"], (c["ma"], m)
+                    cam += 1
+    assert cam >= 20, cam
+
+
+def test_dai_van_chua_khoi_khong_noi_van_do_xung():
+    """Đại vận chưa bắt đầu (trẻ nhỏ) → không có dòng "đại vận … đỡ cho cặp xung"."""
+    for i in range(40):
+        s = {"lich": dt.datetime(2025, 1, 3) + dt.timedelta(days=i * 9), "gioi_tinh": "nam" if i % 2 else "nu"}
+        bc = btd.lap(s, NGAY_XEM)
+        assert not any("lục hợp với" in m["su_kien"] and c["ma"] == "van_han"
+                       for c in bc["chuong"] for m in c.get("can_cu_sach", []))

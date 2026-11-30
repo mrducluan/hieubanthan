@@ -72,3 +72,12 @@ def test_tich_hop_bao_cao_phongthuy_tach_hoc_thuat_va_vi_en_doi_xung():
         assert len(a.get("can_cu_sach", [])) == len(b.get("can_cu_sach", []))
         assert not VIET.search(json.dumps(b.get("can_cu_sach", []), ensure_ascii=False))
     assert len(pt_kb.tai().get("quy_tac") or []) == 6
+
+
+def test_cua_va_bep_doc_tu_ket_qua_luan_bo_cuc():
+    """`phongthuy_bo_cuc.luan().da_tinh.vi_tri` để phương ở khoá "cung" — vị trí chỉ có trên sơ đồ phải được đọc."""
+    bc_luan = {"da_tinh": {"vi_tri": [{"phong": "cua_chinh", "cung": "Nam"}, {"phong": "bep", "cung": "Tây"}]}}
+    assert pttv._phuong_phong(None, bc_luan, "cua_chinh") == "Nam"
+    m = pttv.phat_hien_trung_diep_2_5(_b_cua("Nam", 2, 6), "Đông", dt.date(2026, 6, 1), bc_luan=bc_luan)
+    assert m is not None and "Nam" in m["su_kien"]
+

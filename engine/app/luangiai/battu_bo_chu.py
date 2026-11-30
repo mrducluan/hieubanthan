@@ -261,9 +261,9 @@ def phat_hien_tue_van(
     muc_nam: str | None = None,
     muc_vh: str | None = None,
 ) -> list[ccs.SuKienSach]:
-    """Tuế Vận (Quyển 3, tr. 223–225), theo BD-1b: chỉ nêu chữ nào bị chạm; sắc thái lời lấy theo MỨC NĂM của chương
-    "Mười năm tới" (`muc_nam`, một nguồn với `dong_nam_cua`) — thuận → vế tích cực, cần lưu ý → vế lưu ý, cân bằng →
-    chỉ nêu sự kiện. Không tự suy "xung là xấu"."""
+    """Tuế Vận (Quyển 3, tr. 223–225), theo BD-1b: chỉ nêu chữ nào bị chạm; sắc thái lời theo MỨC của chương chứa dòng
+    (`muc_nam` = chương "Năm nay", `muc_vh` = chương "Mười năm tới") — thuận → vế tích cực, cần lưu ý → vế lưu ý, cân
+    bằng → chỉ nêu sự kiện. Không tự suy "xung là xấu"."""
     if len(tru) != 4:
         return []
     chis = [t["chi"] for t in tru]
@@ -333,7 +333,8 @@ def ap_battu(
     luu_nien_cc: str | tuple[str, str] | None = None,
     muc_nam: str | None = None,
 ) -> None:
-    """Gắn `can_cu_sach` vào chương. `muc_nam` = mức năm đang xem của chương "Mười năm tới" (BD-1b)."""
+    """Gắn `can_cu_sach` vào chương. Mức năm = mức của CHÍNH chương "Năm nay" chứa dòng (chip người đọc thấy, BD-1b);
+    `muc_nam` chỉ để test truyền tay."""
     mc = {c["ma"]: c.get("muc") for c in ds if isinstance(c, dict) and c.get("ma")}
     ccs.gan(ds, battu_dong(pt, gioi_han=gioi_han, dai_van_cung=dai_van_cung, luu_nien_cc=luu_nien_cc,
-                           muc_chuong=mc, muc_nam=muc_nam))
+                           muc_chuong=mc, muc_nam=muc_nam or mc.get("nam_nay")))
