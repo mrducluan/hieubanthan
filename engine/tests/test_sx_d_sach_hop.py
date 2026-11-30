@@ -56,12 +56,14 @@ def test_khong_doi_phan_con_lai(monkeypatch):
     khong = tds.lap(s, NGAY_XEM)
 
     def bo(x):
+        # `cach_doc` (phương án C) cố ý lấy câu Toàn Thư CHƯA gắn vào hộp → tắt lớp này thì khối ấy đổi câu theo; bỏ cả hai phía.
         x = copy.deepcopy(x)
         for ch in x["chuong"]:
+            ch.pop("cach_doc", None)
             for h in ch["hop"]:
                 h.pop("sach", None)
         return x
-    assert bo(co) == khong
+    assert bo(co) == bo(khong)
 
 
 def test_duoi_18_khong_nhom_c():
