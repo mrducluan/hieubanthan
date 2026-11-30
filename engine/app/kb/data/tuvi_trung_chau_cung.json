@@ -660,7 +660,7 @@
         "Hợi"
       ],
       "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
-      "y_chinh": "Sự nghiệp thường vất vả, nhiều việc phải tự tay làm lấy; hợp theo hướng kỹ thuật, kỹ sư hoặc kết hợp sản xuất với thương mại hơn là hùn hạp vốn dễ mất hòa khí. Nên ưu tiên năng lực chuyên môn cá nhân và tách bạch tiền bạc khi hợp tác.",
+      "y_chinh": "Sự nghiệp thường vất vả, nhiều việc phải tự tay làm lấy; hợp theo hướng kỹ thuật, kỹ sư hoặc kết hợp sản xuất với thương mại hơn là hùn hạp vốn dễ mất hoà khí. Nên ưu tiên năng lực chuyên môn cá nhân và tách bạch tiền bạc khi hợp tác.",
       "linh_vuc": [
         "cong_viec"
       ],
@@ -1162,7 +1162,7 @@
         "Thân"
       ],
       "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Tài Bạch",
-      "y_chinh": "Khó giữ nguyên tài sản sẵn có mà thường phải tự gầy dựng lại; khi kiếm được tiền rất dễ phát sinh khoản hao hụt theo sau hoặc rơi vào cảnh chi tiêu vượt trước thu nhập. Nên giữ quỹ dự phòng chặt chẽ và khóa lợi nhuận sớm thay vì dồn hết vào đợt mở rộng mới.",
+      "y_chinh": "Khó giữ nguyên tài sản sẵn có mà thường phải tự gầy dựng lại; khi kiếm được tiền rất dễ phát sinh khoản hao hụt theo sau hoặc rơi vào cảnh chi tiêu vượt trước thu nhập. Nên giữ quỹ dự phòng chặt chẽ và khoá lợi nhuận sớm thay vì dồn hết vào đợt mở rộng mới.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -1236,7 +1236,7 @@
         "Mùi"
       ],
       "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Tài Bạch",
-      "y_chinh": "Tiền bạc hay gắn với lời ăn tiếng nói, tranh luận hoặc dịch vụ giải quyết tranh chấp, truyền thông, pháp lý; nếu không làm nghề dùng lời nói thì dễ vướng thị phi về tài chính. Nên ghi chép thỏa thuận bằng văn bản rõ ràng và tránh chi tiêu vì cảm tính.",
+      "y_chinh": "Tiền bạc hay gắn với lời ăn tiếng nói, tranh luận hoặc dịch vụ giải quyết tranh chấp, truyền thông, pháp lý; nếu không làm nghề dùng lời nói thì dễ vướng thị phi về tài chính. Nên ghi chép thoả thuận bằng văn bản rõ ràng và tránh chi tiêu vì cảm tính.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -1749,7 +1749,7 @@
         "Tuất"
       ],
       "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Tài Bạch",
-      "y_chinh": "Tự lập nghiệp bằng nghề chuyên môn đòi hỏi di chuyển thực địa như xây dựng, vận tải, kỹ thuật; phải vất vả mới có thành quả nhưng đôi khi gặp cơ hội nhận vị trí thu nhập cao bất ngờ. Nên đầu tư tay nghề vững và giữ sức khỏe khi làm cường độ cao.",
+      "y_chinh": "Tự lập nghiệp bằng nghề chuyên môn đòi hỏi di chuyển thực địa như xây dựng, vận tải, kỹ thuật; phải vất vả mới có thành quả nhưng đôi khi gặp cơ hội nhận vị trí thu nhập cao bất ngờ. Nên đầu tư tay nghề vững và giữ sức khoẻ khi làm cường độ cao.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -2155,7 +2155,7 @@
         "Ngọ"
       ],
       "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Tài Bạch",
-      "y_chinh": "Nguồn thu khá rộng, dễ có khoản lợi bất ngờ hoặc cơ hội phát tài ở phương xa, làm với đối tác nước ngoài; tuy nhiên thiếu kiểm soát vẫn dễ phát sinh tranh chấp tiền bạc. Nên minh bạch mọi thỏa thuận chia lợi nhuận và tích lũy đều khi thu nhập tăng.",
+      "y_chinh": "Nguồn thu khá rộng, dễ có khoản lợi bất ngờ hoặc cơ hội phát tài ở phương xa, làm với đối tác nước ngoài; tuy nhiên thiếu kiểm soát vẫn dễ phát sinh tranh chấp tiền bạc. Nên minh bạch mọi thoả thuận chia lợi nhuận và tích lũy đều khi thu nhập tăng.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -2193,7 +2193,7 @@
         "Thân"
       ],
       "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Tài Bạch",
-      "y_chinh": "Tự lực kiếm tiền qua cạnh tranh, khả năng ăn nói, giảng dạy, môi giới hoặc hợp tác với người nước ngoài; nhưng dễ tiêu thoáng tay, bị liên lụy vì người khác hoặc vướng tranh cãi pháp lý. Nên kiểm soát chi tiêu và đọc kỹ điều khoản cam kết trước khi ký.",
+      "y_chinh": "Tự lực kiếm tiền qua cạnh tranh, khả năng ăn nói, giảng dạy, môi giới hoặc hợp tác với người nước ngoài; nhưng dễ tiêu thoáng tay, bị liên luỵ vì người khác hoặc vướng tranh cãi pháp lý. Nên kiểm soát chi tiêu và đọc kỹ điều khoản cam kết trước khi ký.",
       "linh_vuc": [
         "tien_bac"
       ],
@@ -2451,7 +2451,7 @@
         "Dậu"
       ],
       "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Phu Thê",
-      "y_chinh": "Khi nền tảng ổn định thì đôi bên tình cảm hài hòa, biết nâng đỡ nhau cả đời sống lẫn công việc; chỉ cần đề phòng lúc kinh tế chông chênh hay thiếu ranh giới dễ sinh rạn nứt. Nên giữ tài chính gia đình vững và nuôi dưỡng sự chung thủy từ hai phía.",
+      "y_chinh": "Khi nền tảng ổn định thì đôi bên tình cảm hài hoà, biết nâng đỡ nhau cả đời sống lẫn công việc; chỉ cần đề phòng lúc kinh tế chông chênh hay thiếu ranh giới dễ sinh rạn nứt. Nên giữ tài chính gia đình vững và nuôi dưỡng sự chung thuỷ từ hai phía.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2469,7 +2469,7 @@
         "Tuất"
       ],
       "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Phu Thê",
-      "y_chinh": "Thiên về sự gắn bó bền lâu, vợ chồng dễ hỗ trợ nhau phát triển sự nghiệp từ gian khó đi lên; chỉ khi vội kết hôn sớm lúc hai bên chưa hiểu tính nhau mới dễ bất hòa. Nên dành đủ thời gian tìm hiểu nếp sống gia đình nhau trước khi về chung nhà.",
+      "y_chinh": "Thiên về sự gắn bó bền lâu, vợ chồng dễ hỗ trợ nhau phát triển sự nghiệp từ gian khó đi lên; chỉ khi vội kết hôn sớm lúc hai bên chưa hiểu tính nhau mới dễ bất hoà. Nên dành đủ thời gian tìm hiểu nếp sống gia đình nhau trước khi về chung nhà.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2506,7 +2506,7 @@
         "Ngọ"
       ],
       "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Phu Thê",
-      "y_chinh": "Bạn đời thường thông minh, có năng lực công việc tốt nhưng hai bên vẫn dễ tranh cãi vặt vãnh hoặc phải sống xa nhau một thời gian do hoàn cảnh; nhường nhịn hơn về tuổi tác giúp dễ hòa hợp. Nên học cách hạ giọng khi bất đồng để chuyện nhỏ không hóa lớn.",
+      "y_chinh": "Bạn đời thường thông minh, có năng lực công việc tốt nhưng hai bên vẫn dễ tranh cãi vặt vãnh hoặc phải sống xa nhau một thời gian do hoàn cảnh; nhường nhịn hơn về tuổi tác giúp dễ hoà hợp. Nên học cách hạ giọng khi bất đồng để chuyện nhỏ không hoá lớn.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2598,7 +2598,7 @@
         "Ngọ"
       ],
       "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Phu Thê",
-      "y_chinh": "Khi hòa hợp có thể cùng nhau gây dựng cơ nghiệp từ hai bàn tay trắng, nhưng nếu hay suy tính, nghi ngại hoặc không hài lòng với hoàn cảnh chung thì rất dễ bằng mặt không bằng lòng. Nên giao tiếp thẳng thắn, bớt suy diễn và tự kiềm chế mỗi khi nóng giận.",
+      "y_chinh": "Khi hoà hợp có thể cùng nhau gây dựng cơ nghiệp từ hai bàn tay trắng, nhưng nếu hay suy tính, nghi ngại hoặc không hài lòng với hoàn cảnh chung thì rất dễ bằng mặt không bằng lòng. Nên giao tiếp thẳng thắn, bớt suy diễn và tự kiềm chế mỗi khi nóng giận.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2617,7 +2617,7 @@
         "Thân"
       ],
       "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Phu Thê",
-      "y_chinh": "Hôn nhân có nền tảng vững để đi cùng nhau lâu dài khi hai bên biết tôn trọng và hỗ trợ nhau, nhưng bạn đời đôi khi hơi ích kỷ hoặc thích kiểm soát; chênh lệch độ tuổi giúp dễ hòa hợp hơn. Nên giữ sự sẻ chia đều đặn và hạn chế thói quen chi phối đối phương.",
+      "y_chinh": "Hôn nhân có nền tảng vững để đi cùng nhau lâu dài khi hai bên biết tôn trọng và hỗ trợ nhau, nhưng bạn đời đôi khi hơi ích kỷ hoặc thích kiểm soát; chênh lệch độ tuổi giúp dễ hoà hợp hơn. Nên giữ sự sẻ chia đều đặn và hạn chế thói quen chi phối đối phương.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2653,7 +2653,7 @@
         "Tuất"
       ],
       "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Phu Thê",
-      "y_chinh": "Nhờ tính tiết chế cao hơn nên dù tình duyên đến muộn hoặc thời trẻ có vài lần trắc trở, khi đã gắn bó lại dễ giữ được sự bền chặt và hòa thuận lâu dài. Nên kiên nhẫn chờ người thật sự hợp tính và tránh vì cô đơn mà chọn vội.",
+      "y_chinh": "Nhờ tính tiết chế cao hơn nên dù tình duyên đến muộn hoặc thời trẻ có vài lần trắc trở, khi đã gắn bó lại dễ giữ được sự bền chặt và hoà thuận lâu dài. Nên kiên nhẫn chờ người thật sự hợp tính và tránh vì cô đơn mà chọn vội.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2671,7 +2671,7 @@
         "Hợi"
       ],
       "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Phu Thê",
-      "y_chinh": "Ngoài giao tiếp giữa hai vợ chồng, điểm dễ gây căng thẳng nhất là mối quan hệ với họ hàng, gia đình hai bên; xử lý thiếu khéo léo dễ kéo theo nhiều lời ra tiếng vào. Nên giữ thái độ hòa nhã với nhà đôi bên và thống nhất cách ứng xử giữa hai vợ chồng.",
+      "y_chinh": "Ngoài giao tiếp giữa hai vợ chồng, điểm dễ gây căng thẳng nhất là mối quan hệ với họ hàng, gia đình hai bên; xử lý thiếu khéo léo dễ kéo theo nhiều lời ra tiếng vào. Nên giữ thái độ hoà nhã với nhà đôi bên và thống nhất cách ứng xử giữa hai vợ chồng.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2708,7 +2708,7 @@
         "Mùi"
       ],
       "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Phu Thê",
-      "y_chinh": "Bạn đời có thể đạt thành tựu nghề nghiệp tốt, nhưng đời sống chung vẫn dễ có giai đoạn ít gần gũi vì công việc hoặc chịu tác động từ lời bàn tán bên ngoài. Nên giữ niềm tin vào nhau, hạn chế nghe lời đồn và quan tâm chăm sóc sức khỏe cho cả hai.",
+      "y_chinh": "Bạn đời có thể đạt thành tựu nghề nghiệp tốt, nhưng đời sống chung vẫn dễ có giai đoạn ít gần gũi vì công việc hoặc chịu tác động từ lời bàn tán bên ngoài. Nên giữ niềm tin vào nhau, hạn chế nghe lời đồn và quan tâm chăm sóc sức khoẻ cho cả hai.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2780,7 +2780,7 @@
         "Hợi"
       ],
       "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Phu Thê",
-      "y_chinh": "Trước khi ổn định thường có trắc trở tình cảm, nhưng gặp người hợp lại cùng nhau vượt khó làm nên cơ nghiệp; nếu tính cách hay nền tảng quá lệch thì hay sinh lời qua tiếng lại. Nên tìm hiểu kỹ gia cảnh, lối sống của nhau và ưu tiên đối thoại ôn hòa.",
+      "y_chinh": "Trước khi ổn định thường có trắc trở tình cảm, nhưng gặp người hợp lại cùng nhau vượt khó làm nên cơ nghiệp; nếu tính cách hay nền tảng quá lệch thì hay sinh lời qua tiếng lại. Nên tìm hiểu kỹ gia cảnh, lối sống của nhau và ưu tiên đối thoại ôn hoà.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2853,7 +2853,7 @@
         "Tuất"
       ],
       "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Phu Thê",
-      "y_chinh": "Bạn đời có thể rất chịu thương chịu khó nếu hai bên biết thông cảm, nhưng thiếu nhường nhịn dễ sinh tranh cãi gay gắt hoặc bất hòa với anh chị em bên nhà bạn đời. Nên giữ lời nói chừng mực khi nóng giận và chủ động vun đắp tình cảm với hai bên gia đình.",
+      "y_chinh": "Bạn đời có thể rất chịu thương chịu khó nếu hai bên biết thông cảm, nhưng thiếu nhường nhịn dễ sinh tranh cãi gay gắt hoặc bất hoà với anh chị em bên nhà bạn đời. Nên giữ lời nói chừng mực khi nóng giận và chủ động vun đắp tình cảm với hai bên gia đình.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2871,7 +2871,7 @@
         "Hợi"
       ],
       "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Phu Thê",
-      "y_chinh": "Tình cảm thuận lợi khi hai vợ chồng cùng nhịp bước, hỗ trợ nhau trong công việc và cuộc sống; nhưng nếu gặp giai đoạn căng thẳng tài chính hay sức khỏe, sự bất đồng quan điểm rất dễ bùng lên. Nên quan tâm sức khỏe bạn đời và giải quyết sớm những bất đồng nhỏ.",
+      "y_chinh": "Tình cảm thuận lợi khi hai vợ chồng cùng nhịp bước, hỗ trợ nhau trong công việc và cuộc sống; nhưng nếu gặp giai đoạn căng thẳng tài chính hay sức khoẻ, sự bất đồng quan điểm rất dễ bùng lên. Nên quan tâm sức khoẻ bạn đời và giải quyết sớm những bất đồng nhỏ.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -2981,7 +2981,7 @@
         "Mùi"
       ],
       "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Phu Thê",
-      "y_chinh": "Tình cảm nhìn chung ôn hòa nhưng dễ gặp cảnh ít ở gần nhau vì công việc hoặc phát sinh hao hụt tiền bạc, rạn nứt lòng tin nếu thiếu nền tài chính vững và sự tự chủ. Nên thống nhất kế hoạch chi tiêu chung và giữ sự chung thủy, rõ ràng trong giao tiếp.",
+      "y_chinh": "Tình cảm nhìn chung ôn hoà nhưng dễ gặp cảnh ít ở gần nhau vì công việc hoặc phát sinh hao hụt tiền bạc, rạn nứt lòng tin nếu thiếu nền tài chính vững và sự tự chủ. Nên thống nhất kế hoạch chi tiêu chung và giữ sự chung thuỷ, rõ ràng trong giao tiếp.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3019,7 +3019,7 @@
         "Tuất"
       ],
       "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Phu Thê",
-      "y_chinh": "Khi hòa hợp có thể cùng nhau gây dựng sự nghiệp rất ăn ý, nhưng mối quan hệ thường thuận hơn nếu hai người có độ tuổi chênh lệch rõ để dễ bao dung, nhường nhịn nhau. Nên chủ động quan tâm sức khỏe bạn đời và giảm bớt tính ích kỷ trong sinh hoạt chung.",
+      "y_chinh": "Khi hoà hợp có thể cùng nhau gây dựng sự nghiệp rất ăn ý, nhưng mối quan hệ thường thuận hơn nếu hai người có độ tuổi chênh lệch rõ để dễ bao dung, nhường nhịn nhau. Nên chủ động quan tâm sức khoẻ bạn đời và giảm bớt tính ích kỷ trong sinh hoạt chung.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3128,7 +3128,7 @@
         "Ngọ"
       ],
       "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Phu Thê",
-      "y_chinh": "Hôn nhân thuận hòa khi nền kinh tế ổn định; bạn đời thường tháo vát, có thể nắm vai trò trụ cột thực tế, nhưng cũng cần giữ ranh giới rõ để tránh sự theo đuổi phức tạp bên ngoài. Nên tôn trọng năng lực bạn đời và cùng xây dựng lòng tin vững vàng.",
+      "y_chinh": "Hôn nhân thuận hoà khi nền kinh tế ổn định; bạn đời thường tháo vát, có thể nắm vai trò trụ cột thực tế, nhưng cũng cần giữ ranh giới rõ để tránh sự theo đuổi phức tạp bên ngoài. Nên tôn trọng năng lực bạn đời và cùng xây dựng lòng tin vững vàng.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3147,7 +3147,7 @@
         "Mùi"
       ],
       "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Phu Thê",
-      "y_chinh": "Gặp thế thuận thì tình cảm sâu đậm và nhận được sự nâng đỡ từ gia đình bạn đời; nhưng nếu hai bên chênh lệch nếp sống hoặc thiếu khéo léo với họ hàng dễ nảy sinh bất hòa. Nên giữ sự tôn trọng với gia đình hai bên và kịp thời quan tâm khi bạn đời mệt mỏi.",
+      "y_chinh": "Gặp thế thuận thì tình cảm sâu đậm và nhận được sự nâng đỡ từ gia đình bạn đời; nhưng nếu hai bên chênh lệch nếp sống hoặc thiếu khéo léo với họ hàng dễ nảy sinh bất hoà. Nên giữ sự tôn trọng với gia đình hai bên và kịp thời quan tâm khi bạn đời mệt mỏi.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3165,7 +3165,7 @@
         "Thân"
       ],
       "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Phu Thê",
-      "y_chinh": "Dễ gặp tình huống bị người không phù hợp theo đuổi hoặc vướng vào mối quan hệ chồng chéo nếu không giữ nguyên tắc ngay từ đầu, khiến tình cảm tốn nhiều tâm sức. Nên tỉnh táo sàng lọc mối quan hệ, giữ ranh giới rõ ràng và ưu tiên chăm sóc sức khỏe tinh thần.",
+      "y_chinh": "Dễ gặp tình huống bị người không phù hợp theo đuổi hoặc vướng vào mối quan hệ chồng chéo nếu không giữ nguyên tắc ngay từ đầu, khiến tình cảm tốn nhiều tâm sức. Nên tỉnh táo sàng lọc mối quan hệ, giữ ranh giới rõ ràng và ưu tiên chăm sóc sức khoẻ tinh thần.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3184,7 +3184,7 @@
         "Dậu"
       ],
       "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Phu Thê",
-      "y_chinh": "Tình cảm dễ khởi đầu êm đẹp nhưng về sau dễ rạn nứt vì bất đồng sâu kín nếu chưa qua thử thách để hiểu nhau trước hôn nhân; cũng cần cẩn trọng trước quan hệ ngoài luồng. Nên giải tỏa hết khúc mắc trước khi cưới và giữ giao tiếp chân thật mỗi ngày.",
+      "y_chinh": "Tình cảm dễ khởi đầu êm đẹp nhưng về sau dễ rạn nứt vì bất đồng sâu kín nếu chưa qua thử thách để hiểu nhau trước hôn nhân; cũng cần cẩn trọng trước quan hệ ngoài luồng. Nên giải toả hết khúc mắc trước khi cưới và giữ giao tiếp chân thật mỗi ngày.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3222,7 +3222,7 @@
         "Dậu"
       ],
       "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Phu Thê",
-      "y_chinh": "Đời sống tình cảm nhiều va chạm và dễ bất hòa ngay cả khi điều kiện vật chất ổn định, nhất là lúc áp lực kinh tế hoặc cảm xúc dồn nén dễ dẫn tới quyết định nóng nảy. Nên rèn khả năng kiểm soát cơn giận, bàn bạc rõ tài chính gia đình và giữ sự chung thủy.",
+      "y_chinh": "Đời sống tình cảm nhiều va chạm và dễ bất hoà ngay cả khi điều kiện vật chất ổn định, nhất là lúc áp lực kinh tế hoặc cảm xúc dồn nén dễ dẫn tới quyết định nóng nảy. Nên rèn khả năng kiểm soát cơn giận, bàn bạc rõ tài chính gia đình và giữ sự chung thuỷ.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3240,7 +3240,7 @@
         "Hợi"
       ],
       "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Phu Thê",
-      "y_chinh": "Bạn đời thường tinh tế, giỏi giang và là điểm tựa đáng tin cậy trong cuộc sống; chỉ cần chú ý những lúc căng thẳng dễ tự tạo áp lực cho nhau hoặc bạn đời suy giảm sức khỏe. Nên chia sẻ việc nhà đều đặn và cùng nhau duy trì thói quen chăm sóc sức khỏe.",
+      "y_chinh": "Bạn đời thường tinh tế, giỏi giang và là điểm tựa đáng tin cậy trong cuộc sống; chỉ cần chú ý những lúc căng thẳng dễ tự tạo áp lực cho nhau hoặc bạn đời suy giảm sức khoẻ. Nên chia sẻ việc nhà đều đặn và cùng nhau duy trì thói quen chăm sóc sức khoẻ.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3297,7 +3297,7 @@
         "Thân"
       ],
       "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Phu Thê",
-      "y_chinh": "Có duyên với người khác vùng miền, nước ngoài hoặc bạn đời có vị thế, sự nghiệp độc lập; tuy nhiên khi rảnh rỗi ở gần quá nhiều lại dễ sinh tranh cãi vì quan điểm khác biệt. Nên tôn trọng công việc riêng của nhau và giữ cách trao đổi thẳng thắn mà ôn hòa.",
+      "y_chinh": "Có duyên với người khác vùng miền, nước ngoài hoặc bạn đời có vị thế, sự nghiệp độc lập; tuy nhiên khi rảnh rỗi ở gần quá nhiều lại dễ sinh tranh cãi vì quan điểm khác biệt. Nên tôn trọng công việc riêng của nhau và giữ cách trao đổi thẳng thắn mà ôn hoà.",
       "linh_vuc": [
         "tinh_cam"
       ],
@@ -3315,7 +3315,7 @@
         "Dậu"
       ],
       "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Phu Thê",
-      "y_chinh": "Mối quan hệ dễ chịu ảnh hưởng từ nhiều phía xung quanh, khi kinh tế hoặc sức khỏe có biến động thì hai bên dễ bất đồng và mỗi người nghĩ một hướng. Nên giữ nền tài chính gia đình ổn định và luôn bàn bạc trực tiếp với nhau thay vì để người ngoài tác động.",
+      "y_chinh": "Mối quan hệ dễ chịu ảnh hưởng từ nhiều phía xung quanh, khi kinh tế hoặc sức khoẻ có biến động thì hai bên dễ bất đồng và mỗi người nghĩ một hướng. Nên giữ nền tài chính gia đình ổn định và luôn bàn bạc trực tiếp với nhau thay vì để người ngoài tác động.",
       "linh_vuc": [
         "tinh_cam"
       ],
