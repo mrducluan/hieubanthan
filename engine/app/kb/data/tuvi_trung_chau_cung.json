@@ -5608,6 +5608,1179 @@
       ],
       "huong": "thuan",
       "trang": "tr. 489"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_01",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Có khả năng tự tạo dựng nhà cửa, bất động sản riêng và hợp với không gian sống thoáng cao, đồng thời dễ làm việc trong tổ chức đông nhân sự. Nên kiểm tra kỹ hợp đồng, giấy tờ pháp lý khi mua bán nhà đất và phòng ngừa rủi ro cháy nổ.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 552"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_02",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Chỗ ở và môi trường làm việc dễ thay đổi hoặc xuống cấp nếu thiếu bảo dưỡng, cần tự tay gây dựng hơn là trông chờ tài sản sẵn có. Nên ưu tiên mua sửa nhà cũ vừa tầm tài chính và kiểm soát kỹ rủi ro thấm dột, tranh chấp khi sang nhượng.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 564"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_03",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Có nền tảng gia sản hoặc dễ tiếp nối cơ nghiệp, hợp làm việc tại đơn vị có bề dày lịch sử và biết cách giữ gìn tài sản sẵn có. Nên rà soát định kỳ sổ sách nhà đất, tránh để quyền lợi gia đình bị phân tán hoặc tranh chấp âm ỉ.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 559"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_04",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Cơ hội tích luỹ bất động sản và giữ không gian sống yên tĩnh khá tốt nếu nền tảng tài chính vững, nhưng dễ hụt hơi nếu vội vàng vay mượn mua nhà. Nên ưu tiên khu dân cư thanh bình và kiểm tra kỹ pháp lý trước khi giao dịch.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_05",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa dễ đẹp mắt và có dịp tu sửa, nâng cấp, thậm chí tăng giá trị nhanh nếu chọn đúng thời điểm, nhưng cần tránh vẻ hào nhoáng bề ngoài. Nên khảo sát kỹ chất lượng công trình và môi trường xung quanh trước khi quyết định mua.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 561"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_06",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Việc mua giữ bất động sản dễ phát sinh bất đồng với hàng xóm hoặc vướng mắc thủ tục nếu thiếu sự chuẩn bị kỹ lưỡng. Nên ghi nhận rõ ranh giới đất đai, kiểm tra giấy tờ pháp lý đầy đủ và giữ thái độ hoà nhã với láng giềng.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 557–558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_07",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Thuận lợi tự tạo dựng tài sản bất động sản và phù hợp quản trị tài chính trong cơ quan, doanh nghiệp, nhưng dễ hụt hơi nếu thiếu chỗ dựa vững. Nên xây dựng quỹ tích luỹ đều đặn và chọn bất động sản có giá trị sử dụng lâu dài.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 556"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_08",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Dễ có duyên với nhà ở tập thể, dự án công hoặc bất động sản thuộc sở hữu chung, thích hợp mua lại nhà cũ để cải tạo hơn là đầu cơ lướt sóng. Nên tránh dính vào tranh chấp tài sản chung và giữ giấy tờ quyền sở hữu thật rõ ràng.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 554–555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_09",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Việc mua bán, kinh doanh bất động sản thường không thuận bằng tự tích góp lâu dài để an cư, đồng thời dễ đổi nơi làm việc khi chịu áp lực. Nên tập trung tích luỹ tiền mặt vững rồi mới mua nhà ở thật, tránh lướt sóng mạo hiểm.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 563–564"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_10",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Chỗ ở và nơi làm việc hay thay đổi, môi trường xung quanh dễ ồn ào hoặc gần khu buôn bán đông đúc, khó ở yên một chỗ quá lâu. Nên chọn khu vực phù hợp nhịp sống, giữ thái độ nhường nhịn hàng xóm và tính kỹ chi phí mỗi lần chuyển nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 553"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_11",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Dễ có nền tảng gia sản ban đầu nhưng khó giữ nguyên vẹn nếu thiếu kế hoạch quản trị, thường phù hợp mua nhà cũ sửa lại hoặc làm ở đơn vị mới mở. Nên thống nhất rõ quyền sở hữu trong gia đình để tránh bất đồng về tài sản.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 552"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_12",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Nền tảng nhà cửa và nơi làm việc nhìn chung ổn định, dễ kế thừa cơ ngơi gia đình hoặc gắn bó với tổ chức có uy tín, con cháu chăm học. Hãy chủ động bảo dưỡng định kỳ nhà cửa và tránh để mâu thuẫn nội bộ nơi làm việc kéo dài.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 559–560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_13",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Việc tạo dựng nhà đất cần sự kiên trì hơn vì dễ gặp giai đoạn trồi sụt hoặc phải ở khu vực đông đúc, ồn ào trước khi tìm được chốn yên tĩnh. Nên tránh đầu tư bất động sản theo phong trào và kiểm tra kỹ hợp đồng mua bán.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_14",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Có thể có nền tảng ban đầu nhưng rất dễ hao hụt nếu chi tiêu phóng khoáng hoặc chạy theo các cuộc vui, thú chơi tốn kém. Nên lập kỷ luật tài chính nghiêm ngặt, ưu tiên giữ tài sản an toàn cho gia đình trước mọi khoản chi giải trí.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 559"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_15",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Khó trông cậy vào gia sản để lại mà thường phải tự phấn đấu đến giai đoạn chín muồi mới mua được nhà cửa ổn định. Nên chú ý yếu tố ánh sáng, thông thoáng khi chọn nhà và kiểm tra kỹ giấy tờ để tránh bị lừa khi giao dịch.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 561–562"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_16",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa khang trang, môi trường sống tốt nếu có nền tảng tài chính và quan hệ láng giềng hoà thuận, nhưng dễ chịu áp lực nếu vướng tranh chấp xung quanh. Nên tìm hiểu kỹ khu dân cư và tình trạng hạ tầng trước khi quyết định dọn về ở.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 562–563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_17",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa có tính luân chuyển cao, dễ bán nhà cũ mua nhà mới hoặc thường xuyên thay đổi nội thất để làm mới không gian sống. Nên tận dụng sự linh hoạt này để nâng cấp chỗ ở từng bước, đồng thời tránh mua bán vội vàng thiếu tính toán.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_18",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Tài sản nhà đất dễ biến động mạnh nếu nền tảng tích luỹ chưa đủ dày, đôi khi còn kéo theo tranh chấp quyền lợi hoặc phải chuyển nơi làm việc. Nên ưu tiên giữ dòng tiền an toàn, chỉ mua nhà khi đã có sẵn phần lớn nguồn vốn.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 556"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_19",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa và môi trường làm việc hay có sự dịch chuyển, khó giữ nguyên nếp cũ lâu dài nên dễ mang cảm giác thiếu điểm tựa cố định. Nên chọn công việc linh hoạt, chú ý bố trí ánh sáng và không gian sống gọn gàng để tăng cảm giác an tâm.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 554–555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_20",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Nhịp sống gắn với việc thay đổi chỗ ở, nâng cấp nhà cửa hoặc chuyển đổi môi trường công tác để tìm không gian phù hợp hơn. Hãy chủ động lên kế hoạch tài chính rõ ràng cho từng đợt chuyển dời và giữ hoà khí với người xung quanh.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 553"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_21",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Nền tảng gia sản và khả năng tích luỹ nhà đất rất vững vàng, dễ tạo dựng được không gian sống sung túc cùng môi trường làm việc quy củ. Nên kết hợp giữa việc giữ gìn tài sản cũ với tinh thần đổi mới để tài sản sinh lời bền lâu.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_22",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Thuận lợi kế thừa hoặc tự mua nhà cửa ở khu vực yên tĩnh, thoáng đãng, gia đạo êm ấm và môi trường làm việc khá hài hoà. Hãy duy trì thói quen tích luỹ đều đặn và tránh đầu tư bất động sản vượt quá khả năng chi trả.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_23",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Có cơ hội sở hữu nhà cửa khang trang, thậm chí tài sản tăng trưởng nhanh khi gặp thời, nhưng cũng dễ gặp tình trạng mua sửa nhiều lần. Nên chú trọng chất lượng thực tế và phòng cháy chữa cháy hơn là chạy theo hình thức bên ngoài.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 561"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_24",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Con đường tạo dựng chỗ ở riêng thường trải qua nhiều thử thách, dễ phát sinh bất đồng khi mua bán hoặc cảm thấy bất an nếu không gian sống bí bách. Nên chọn nhà có ánh sáng tự nhiên tốt, giữ hợp đồng rõ ràng và kiên trì tích luỹ.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 561–562"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_25",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Dễ có nền tảng gia sản nếu gia đình hoà thuận, nhưng chỉ cần sơ suất trong quản lý tài chính là tài sản dễ suy giảm hoặc gặp rủi ro an toàn điện lửa. Nên lắp đặt thiết bị phòng cháy đầy đủ và quản lý chặt chẽ các khoản vay thế chấp.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 558–559"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_26",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Có duyên thừa hưởng hoặc giữ gìn nhà cửa từ gia đình, không gian sống nhìn chung ổn định nếu biết cư xử mềm mỏng với người thân và đồng nghiệp. Nên chủ động duy tu mái ấm định kỳ và giữ hoà khí tại nơi làm việc.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_27",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Khác với nhiều vị trí khác, đây là nền tảng thuận lợi để tự tay tích luỹ bất động sản và thăng tiến lên vai trò quản lý tại nơi làm việc. Hãy kiên trì xây dựng sự nghiệp vững chắc rồi từng bước mở rộng danh mục tài sản nhà đất.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 563–564"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_28",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Có khả năng tự lập mua nhà từ hai bàn tay trắng, đặc biệt dễ tích luỹ tốt hơn ở giai đoạn trung và hậu vận tại khu dân cư dễ chịu. Nên chú trọng tạo không gian sống tiện nghi, ấm cúng và tránh ôm đồm đầu tư địa ốc khi thiếu kinh nghiệm.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 557–558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_29",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Có lợi thế tích luỹ tài sản nhà đất theo thời gian, đặc biệt tăng tốc vào giai đoạn trung vận, đồng thời hợp làm trong lĩnh vực tài chính. Nên giữ nếp tiết kiệm kỷ luật, tránh dùng đòn bẩy quá cao và chú ý an toàn điện nước trong nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 555–557"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_30",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa và môi trường công tác dễ có sự thay đổi, việc giữ tài sản cũ không đơn giản bằng tự mình linh hoạt tạo dựng theo hoàn cảnh mới. Nên ưu tiên chọn chỗ ở sáng sủa, thuận tiện đi lại và hạn chế vay mượn nặng gánh.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 554–555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_31",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Thuận lợi cải tạo nhà cũ thành không gian mới khang trang hoặc chuyển sang môi trường làm việc tốt hơn khi nắm đúng thời cơ. Nên lập dự toán cải tạo chi tiết, tránh chi phí phát sinh vượt tầm kiểm soát và kiểm tra kỹ kết cấu nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 564–565"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_32",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Chỗ ở thường nằm gần khu vực sầm uất, nhộn nhịp hoặc có nhiều chuyển dịch về nhà cửa và công việc trong suốt quá trình lập nghiệp. Nên chủ động cải thiện cách âm, sắp xếp nhà cửa gọn gàng và tính toán kỹ trước mỗi lần chuyển chỗ ở.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 553"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_33",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Dễ có không gian sống đẹp mắt, tiện nghi và thuận lợi mua bán bất động sản hoặc xây dựng mới khi tài chính dồi dào. Nên tránh chạy theo vẻ hào nhoáng vượt khả năng tài chính và luôn giữ một phần tài sản ở dạng an toàn.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 552"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_34",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Tạo dựng nhà cửa đòi hỏi rất nhiều công sức và sự bền bỉ, dễ gặp trở ngại về vốn, tranh chấp hoặc biến động tại cơ quan làm việc. Nên kiểm tra kỹ pháp lý bất động sản, giữ an ninh nhà cửa và không đầu tư nhà đất theo cảm tính.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 561–562"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_35",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa dễ gắn với nếp ở lâu năm hoặc nhà cũ, cảm nhận về sự yên ổn phụ thuộc nhiều vào chất lượng khu dân cư và tình hình tài chính chung. Nên khảo sát kỹ hàng xóm, hệ thống thoát nước và tránh vay nợ căng thẳng khi mua nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 562–563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_36",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Có nền tảng gia sản tốt và khả năng giữ gìn mái ấm bền vững, nhưng cần tránh cứng nhắc khiến quan hệ với người thân hoặc đồng nghiệp căng thẳng. Nên lắng nghe ý kiến gia đình khi quyết định chuyện nhà cửa để giữ trọn sự êm ấm.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_37",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Thường tự lập gây dựng nhà cửa từ con số nhỏ thay vì trông cậy tài sản thừa kế, song cần đề phòng rủi ro tài chính hoặc sự cố cháy nổ. Nên tích luỹ đều đặn, mua bảo hiểm nhà ở đầy đủ và tránh đầu cơ bất động sản mạo hiểm.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 559"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_38",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Thiên về tận hưởng không gian sống thoải mái, hài hoà hơn là chạy đua tích trữ nhiều nhà đất, hợp với môi trường làm việc mang tính thẩm mỹ hoặc dịch vụ. Hãy dành ngân sách hợp lý để chăm chút tổ ấm và tránh quản lý chung tài sản phức tạp.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 557–558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_39",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Tài sản cũ dễ hao mòn hoặc thay đổi, muốn có nhà cửa vững vàng cần tự mình gây dựng lại từ đầu, hợp mua nhà cũ về sửa sang dần. Nên tránh vay mượn quá sức và giữ quyền chủ động rõ ràng trong công việc gia đình.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 556"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_40",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Có nền tảng gia đình ban đầu nhưng nhà cửa và nơi làm việc vẫn hay thay đổi theo nhịp phát triển cá nhân, thích hợp không gian rộng mở, nhiều ánh sáng. Nên chủ động lập kế hoạch an cư dài hạn thay vì đổi chỗ ở theo cảm hứng.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 554–555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_41",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Tài sản nhà đất và vị trí công tác có độ bền vững cao, dễ được hưởng phúc từ gia đình và tạo môi trường sống tốt cho việc học hành của con cái. Hãy duy trì nền nếp quản lý tài chính chặt chẽ và kiểm tra kỹ an toàn điện lửa trong nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 559–560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_42",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Nhịp sống gắn với nhiều đợt chuyển nhà hoặc đổi môi trường làm việc, nếu có tích luỹ tốt có thể thu lợi từ việc mua bán, nâng cấp chỗ ở. Nên ưu tiên tìm không gian sống yên tĩnh khi tài chính ổn định để gia đình có điểm dừng lâu dài.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 554"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_43",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Thường có dịp sửa sang, bố trí lại không gian sống hoặc chuyển sang môi trường làm việc mới khi đơn vị cũ trở nên trì trệ. Nên chú ý chất lượng kết cấu khi mua nhà cũ và xem kỹ điều khoản giấy tờ để tránh phát sinh phiền phức.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 552–553"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_44",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Có nền tảng nhà cửa từ gia đình nhưng dễ phải đi xa hoặc thay đổi chỗ ở nhiều lần, nên đôi khi khó ở cố định lâu dài tại tài sản sẵn có. Nên linh hoạt cho thuê hoặc chuyển đổi tài sản phù hợp thực tế công việc thay vì giữ cứng nhắc.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_45",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Việc mua giữ bất động sản cần sự kiên nhẫn vì dễ trải qua biến động hoặc phải chờ đến giai đoạn chín muồi mới thật sự ổn định mái ấm. Nên ưu tiên giữ công việc vững vàng, tránh lướt sóng nhà đất và cẩn trọng quan hệ nơi công sở.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 563–564"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_46",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Việc giữ gìn gia sản hoặc tự khởi dựng nhà cửa dễ gặp vướng mắc, thủ tục rắc rối, nhưng bù lại phù hợp làm trong ngành kỹ thuật, y tế hoặc kỷ luật. Nên giữ giấy tờ nhà đất minh bạch và chú trọng không gian sống thoáng sạch, an toàn.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_47",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Chỗ ở dễ cần tu sửa lớn hoặc thay đổi hẳn khi chuyển sang giai đoạn sống mới, đồng thời nên tránh giữ những tài sản xuống cấp gây tốn kém. Nên kiểm tra kỹ hệ thống nước, chống thấm và không tin vào lời mời chào giao dịch thiếu minh bạch.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 564–565"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_48",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Có khả năng tự xây dựng tổ ấm gọn gàng, thoải mái và hợp làm việc tại đơn vị liên quan đến thiết kế, dịch vụ hoặc chăm sóc đời sống. Nên kiểm soát chi phí trang trí trong tầm tay và chú ý phòng ngừa sự cố điện lửa trong sinh hoạt.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 557–558"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_49",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Rất thuận lợi về nhà cửa và tích luỹ bất động sản, dễ giữ gìn và phát huy tốt cơ ngơi gia đình cũng như gắn bó với tổ chức tài chính vững mạnh. Hãy tiếp tục duy trì kỷ luật quản trị tài sản và bảo dưỡng định kỳ để giữ giá trị lâu dài.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 556"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_50",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Nền tảng nhà đất có chiều hướng tăng trưởng dần theo thời gian, gia đạo ấm áp và môi trường làm việc dễ gặp thuận lợi khi biết kiên trì. Nên chú ý giữ hoà khí với cấp trên và tránh đầu tư nhà đất bằng nguồn vốn ngắn hạn.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_51",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa dễ đẹp và có cơ hội tăng tài sản bất ngờ, song cũng hay phát sinh nhu cầu chuyển đổi hoặc sửa sang lại chốn ở. Nên xem xét kỹ môi trường dân cư, tránh đầu tư vào dự án chỉ đẹp bề ngoài mà thiếu giá trị thực tế.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 561"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_52",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Việc mua bán hoặc giữ nhà đất dễ vướng tranh cãi, do dự bỏ lỡ thời điểm đẹp hoặc gặp phiền phức về giấy tờ nếu thiếu cẩn trọng. Nên tham khảo chuyên gia pháp lý trước khi ký hợp đồng và giữ sự dứt khoát khi đã tính toán kỹ.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 553"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_53",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Khả năng tự tạo dựng nhà cửa phụ thuộc lớn vào nền tảng tiết kiệm và cách quản trị dòng tiền, tránh để chi tiêu lớn làm hao mòn tài sản tích luỹ. Nên xây dựng quỹ dự phòng riêng trước khi mua nhà để giữ tâm lý vững vàng.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 552"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_54",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Nền tảng nhà cửa ban đầu dễ lung lay hoặc phải trải qua một lần thay đổi lớn rồi mới tự tạo dựng lại được chốn an cư vững hơn. Nên tránh vay nợ mạo hiểm, giữ tinh thần bình tĩnh khi cơ cấu lại tài sản và ưu tiên giá trị thực.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 558–559"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_55",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Điền Trạch",
+      "y_chinh": "Có nền tảng ổn định về chỗ ở lẫn nơi làm việc, dễ giữ gìn cơ ngơi lâu dài và tạo dựng không gian sống nề nếp cho gia đình. Nên chủ động cập nhật kỹ năng mới trong công việc để tránh bị động trước những thay đổi của tổ chức.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 559–560"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_56",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Điền Trạch",
+      "y_chinh": "Rất hợp với không gian sống gần thiên nhiên, cây xanh, nhà vườn hoặc khu vực yên tĩnh, có khả năng tích luỹ nhà đất bền vững theo năm tháng. Nên xem xét kỹ hạ tầng giao thông và lịch sử khu đất trước khi quyết định mua.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 557"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_57",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Điền Trạch",
+      "y_chinh": "Có cơ hội gia tăng giá trị nhà đất đột biến, nhất là từ giai đoạn trung vận trở đi, nhưng cũng dễ hao hụt nhanh nếu đầu cơ thiếu kiểm soát. Nên giữ kỷ luật tài chính, chốt lời hợp lý và kiểm tra kỹ an toàn điện lửa tại nơi ở.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 556–557"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_58",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Điền Trạch",
+      "y_chinh": "Thuận lợi mở rộng tích luỹ nhà cửa ở địa bàn mới hoặc làm việc tại tổ chức có yếu tố nước ngoài, song dễ gặp cạnh tranh ngầm trong lĩnh vực địa ốc. Nên ưu tiên mua nhà để ở hoặc cho thuê dài hạn và giữ giao tiếp minh bạch nơi công sở.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 555"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_59",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Điền Trạch",
+      "y_chinh": "Nhà cửa có thể khang trang nếu tích luỹ vững và chọn đúng khu dân cư tốt, nhưng dễ gặp phiền toái từ hàng xóm hoặc áp lực quản lý nếu thiếu khéo léo. Nên kiểm tra kỹ quy hoạch xung quanh và giữ quan hệ láng giềng hoà nhã.",
+      "linh_vuc": [
+        "nha_cua",
+        "gia_dao",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 562–563"
+    },
+    {
+      "ma": "TCC_DIEN_TRACH_60",
+      "cung": "Điền Trạch",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Điền Trạch",
+      "y_chinh": "Thường tự tích luỹ nhà cửa muộn hơn vào giai đoạn trung và hậu vận, dễ ở nhà cũ nâng cấp hoặc gắn bó với cơ quan lâu năm. Nên kiên trì tiết kiệm từng bước, tránh nóng vội vay mượn sớm và chú ý an toàn cháy nổ khi sửa chữa nhà.",
+      "linh_vuc": [
+        "nha_cua",
+        "tien_bac"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 554"
     }
   ]
 }
