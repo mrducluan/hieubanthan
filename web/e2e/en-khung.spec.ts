@@ -37,6 +37,13 @@ test.describe("catalog khung", () => {
     for (const h of hrefs) expect(h, h).toMatch(/^\/en(\/|$|#)/);
     expect(new Set(menu.map((m) => m.href)).size).toBe(menu.length);
     expect(hrefs.some((h) => h.includes("{nam}"))).toBe(false);
+    // NAM-1: chữ menu bản Anh không bao giờ lộ "{nam}" — có năm thì thay năm, khung chờ (chưa biết năm) thì bỏ.
+    const chuMenu = (ds: typeof menu) => ds.flatMap((m) => [m.ten, ...m.con.flatMap((c) => [c.ten, c.mo_ta ?? ""])]);
+    expect(chuMenu(menu).some((t) => t.includes("{nam}"))).toBe(false);
+    const coNam = menuEn(MENU_DAU_TRANG, 2027);
+    expect(chuMenu(coNam).some((t) => t.includes("{nam}"))).toBe(false);
+    expect(chuMenu(coNam)).toContain("Year 2027");
+    expect(coNam.flatMap((m) => m.con.map((c) => c.href))).toContain("/en/year/2027");
     for (const c of cotChanTrangEn()) for (const [h, ten] of c.ds) { expect(h).toMatch(/^\/en(\/|$)/); expect(ten).not.toMatch(VIET); }
   });
 
@@ -140,4 +147,15 @@ test.describe("hồ sơ chung giữa hai ngôn ngữ (việc 4)", () => {
     expect(may.cu).toBeNull();
     expect(may.moi).toMatchObject({ ho_ten: "Nguyen An", gio: "09:30" });   // trường bản Việt (giờ sinh) không mất
   });
+});
+
+test("NAM-1 bản Anh: HTML trang /en không lộ \"{nam}\", tab dưới hiện năm thật", async ({ page, request }) => {
+  for (const u of ["/en", "/en/feng-shui", "/en/tarot"]) {
+    const html = await (await request.get(u)).text();
+    expect(html, u).not.toContain("{nam}");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/feng-shui");
+  await expect(page.locator("body")).not.toContainText("{nam}");
+  await expect(page.getByRole("navigation").last()).toContainText(/Year 20\d\d/);
 });

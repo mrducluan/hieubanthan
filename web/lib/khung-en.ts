@@ -60,22 +60,25 @@ export const TEN_MENU_EN: Readonly<Record<string, { ten: string; mo_ta?: string 
 const tenMuc = (khoa: string) => TEN_MENU_EN[khoa];
 
 /** Menu đầu trang bản Anh từ menu MẪU bản Việt (MENU_DAU_TRANG, chưa thay "{nam}"): chỉ giữ mục có bản Anh đã mở,
- *  đường dẫn đổi sang URL Anh, chữ từ TEN_MENU_EN.
+ *  đường dẫn đổi sang URL Anh, chữ từ TEN_MENU_EN. `nam` = năm đang mời xem (như `thayNamMenu` bản Việt): "{nam}" trong
+ *  chữ và đường dẫn thay bằng năm; chưa biết năm (khung chờ) → bỏ "{nam}" như `boNamMenu` — không bao giờ lộ "{nam}".
  *  Mục cha mà trang của chính nó chưa mở: còn đúng một menu con đã mở → đưa menu con đó lên làm mục trên cùng (không
  *  bảng thả xuống một dòng); nhiều hơn → mục cha trỏ tới menu con đầu; không còn gì → bỏ mục cha. */
-export function menuEn(mau: readonly MucMenu[]): MucMenu[] {
+export function menuEn(mau: readonly MucMenu[], nam: number | null = null): MucMenu[] {
+  const duong = (x: string | null) => (x === null ? null : nam ? x.replaceAll("{nam}", String(nam)) : x.replace(/\/\{nam\}$/, ""));
+  const chu = (x: string) => (nam ? x.replaceAll("{nam}", String(nam)) : x.replaceAll(" {nam}", "").replaceAll("{nam}", "").trim());
   const ra: MucMenu[] = [];
   for (const m of mau) {
     const con = m.con.flatMap((c) => {
-      const href = banAnh(c.href);
+      const href = duong(banAnh(c.href));
       const t = tenMuc(c.href);
-      return href && t && !href.includes("{nam}") ? [{ href, ten: t.ten, ...(t.mo_ta ? { mo_ta: t.mo_ta } : {}) }] : [];
+      return href && t && !href.includes("{nam}") ? [{ href, ten: chu(t.ten), ...(t.mo_ta ? { mo_ta: chu(t.mo_ta) } : {}) }] : [];
     });
-    const hrefCha = banAnh(m.href);
+    const hrefCha = duong(banAnh(m.href));
     const tCha = tenMuc(`cha:${m.href}`);
-    if (hrefCha && tCha && !hrefCha.includes("{nam}")) { ra.push({ ...m, href: hrefCha, ten: tCha.ten, con }); continue; }
+    if (hrefCha && tCha && !hrefCha.includes("{nam}")) { ra.push({ ...m, href: hrefCha, ten: chu(tCha.ten), con }); continue; }
     if (con.length === 1) { ra.push({ ...m, href: con[0]!.href, ten: con[0]!.ten, con: [] }); continue; }
-    if (con.length > 1 && tCha) ra.push({ ...m, href: con[0]!.href, ten: tCha.ten, con });
+    if (con.length > 1 && tCha) ra.push({ ...m, href: con[0]!.href, ten: chu(tCha.ten), con });
   }
   // Trùng đường dẫn mục trên cùng (hai mục cha cùng rút về một trang) → giữ mục đầu.
   return ra.filter((m, i) => ra.findIndex((x) => x.href === m.href) === i);
