@@ -52,6 +52,10 @@ SO: dict[str, dict] = {
     "battu_kb.json": {"mang": "battu", "muc": "tom_y_co_thu", "phan": {
         "co_tho": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_tho_nhat_chu_khop_nguyen_van_uyen_hai"),
         "co_van_thap_than": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_van_thap_than_khop_nguyen_van_uyen_hai"),
+        "co_van_phu_uc": _nv("trich_thien_tuy.json", "tests/test_battu_cach_doc_nguon.py::test_co_van_phu_uc_khop_trich_thien_tuy",
+                             "Việc C2: 3 câu nguyên văn Trích Thiên Tủy («衰旺», «中和») theo sức thân mạnh / yếu / cân bằng"),
+        "cach_cuc_tbct": _nv("tu_binh_chan_thuyen.json", "tests/test_battu_cach_doc_nguon.py::test_cach_cuc_tbct_trich_khop_kho_nguon",
+                             "Việc C1: 11/11 cách cục có câu nguyên văn đúng thiên Tử Bình Chân Thuyên + nghĩa Việt biên tập"),
         "nap_am": {"muc": "truyen_thong"}, "mau": {"muc": "bien_tap"}, "giai_thich": {"muc": "bien_tap"}}},
     "battu_doi_song_kb.json": {"mang": "battu", "muc": "bien_tap", "phan": {
         "cach": {"muc": "tom_y_co_thu", "ghi_chu": "ba cách Thất Sát / Chính Ấn / Thiên Ấn đã khớp «Luận dụng thần» (Q5)"},
@@ -78,7 +82,7 @@ SO: dict[str, dict] = {
                          "mỗi khái niệm một câu sách khớp kho nguồn; nghĩa đời nay là biên tập")}},
     # ---- Tử vi
     "tuvi_sach_ghi.json": {"mang": "tuvi", **_nv("tu_vi_dau_so_toan_thu.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
-                                               "SX-C: 434 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C)")},
+                                               "SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C)")},
     "tuvi_kb.json": {"mang": "tuvi", "muc": "tom_y_co_thu", "phan": {
         "phu_tinh_cung": _nv("tu_vi_dau_so_toan_thu.json", f"{_T}::test_phu_tinh_cung_khop_nguyen_van_toan_thu"),
         "sao_nho": {"muc": "truyen_thong", "ghi_chu": "tóm ý Tử vi đẩu số tân biên + tên phái Trung Châu; từng mục có do_tin"},
@@ -90,11 +94,11 @@ SO: dict[str, dict] = {
                    "84 câu Cốt Tuỷ Phú khớp từng chữ (giản ↔ phồn); phiên âm, nghĩa là nháp; chưa so bản khắc 1600")}},
     "tuvi_phi_hoa_kb.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "phi tinh tứ hoá — trường phái hiện đại"},
     "tuvi_phi_hoa_luong_672.json": {"mang": "tuvi", "muc": "luat_tom_y",
-                                    "ghi_chu": "PR #320 (2026-11-20, phương án C): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); không nguyên văn, giữ trang để đối chiếu"},
+                                    "ghi_chu": "PR #320 + Việc D (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát ngẫu nhiên 60 tượng đối chiếu bản in gốc Đài Loan (sửa 13/60 = 21,7% mục lệch ý/hướng); không nguyên văn, giữ trang"},
     "tuvi_trung_chau_60_tinh_he.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                         "ghi_chu": "PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang"},
-    "tuvi_trung_chau_cung.json": {"mang": "tuvi", "muc": "truyen_thong",
-                                  "ghi_chu": "Phương án C (2026-11-30): kho tinh hệ Trung Châu theo CUNG (ngoài Mệnh) — đang rỗng, chờ nạp (docs/YEU-CAU-NAP-SACH-CACH-DOC.md); nạp xong có trang từng mục thì chuyển luat_tom_y"},
+    "tuvi_trung_chau_cung.json": {"mang": "tuvi", "muc": "luat_tom_y",
+                                  "ghi_chu": "Phương án C — Việc A (2026-11-30): 660 tinh hệ Trung Châu theo 11 cung ngoài Mệnh (60 tinh hệ × 11 cung) — TÓM Ý của ban biên tập từ Hạ biên Thâm tạo giảng nghĩa (Vương Đình Chi, tr. 366–595), ghi số trang từng mục, không nguyên văn"},
     "tuvi_tu_van_thai_tue.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                   "ghi_chu": "Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb)"},
     "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "truyen_thong",
