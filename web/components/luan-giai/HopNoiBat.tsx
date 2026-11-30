@@ -34,6 +34,14 @@ export function ngayDuong(iso: string): string {
   return m ? `${Number(m[3])}/${Number(m[2])}/${m[1]}` : iso;
 }
 
+const _RE_CO_THU = /^(Theo .+|Per .+?)(?:\s*\(((?:tr\.|p\.)\s*[^)]+)\))?\s+—\s+(.+)$/;
+
+function _tachCoThu(dong: string): { nguon: string; trang?: string; noiDung: string } | null {
+  const m = _RE_CO_THU.exec(dong.trim());
+  if (!m || !m[1] || !m[3]) return null;
+  return { nguon: m[1].trim(), trang: m[2]?.trim(), noiDung: m[3].trim() };
+}
+
 export function ViSao({ canCu, thuatNgu, nho = false, sach }: { canCu?: string[]; thuatNgu?: ThuatNgu[]; nho?: boolean; sach?: SachHop[] }) {
   const [cheDo] = useCheDoDoc();
   const [mo, setMo] = useState(false);
@@ -43,16 +51,41 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach }: { canCu?: string[]
   const id = useId();
   const c = useChuChung();
   if (!canCu?.length && !sach?.length) return null;
+  const thuong: string[] = [];
+  const coThu: { nguon: string; trang?: string; noiDung: string; goc: string }[] = [];
+  for (const d of canCu ?? []) {
+    const t = _tachCoThu(d);
+    if (t) coThu.push({ ...t, goc: d });
+    else thuong.push(d);
+  }
   return (
     <div className="mt-2" data-testid="vi-sao">
-      <button type="button" aria-expanded={mo} aria-controls={id} onClick={() => setMo((v) => !v)}
-        className={cn("inline-flex items-center gap-1 rounded-full text-fg-muted underline-offset-4 hover:text-fg hover:underline print:hidden",
-          nho ? "text-xs" : "text-sm")}>
-        {c("doc.vi_sao")} <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />
-      </button>
-      <div id={id} hidden={!mo} className="mt-1.5 space-y-1 border-l-2 border-line pl-3 text-xs leading-relaxed text-fg-faint print:block"
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <button type="button" aria-expanded={mo} aria-controls={id} onClick={() => setMo((v) => !v)}
+          className={cn("inline-flex items-center gap-1 rounded-full text-fg-muted underline-offset-4 hover:text-fg hover:underline",
+            nho ? "text-xs" : "text-sm")}>
+          {c("doc.vi_sao")} <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />
+        </button>
+        {!mo && coThu[0] && (
+          <button type="button" onClick={() => setMo(true)}
+            className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] font-medium text-gold transition-colors hover:bg-gold/15"
+            data-testid="vi-sao-chip-co-thu">
+            {coThu[0].trang ? coThu[0].trang : `${coThu.length} cổ thư`}
+          </button>
+        )}
+      </div>
+      <div id={id} hidden={!mo} className="mt-1.5 space-y-2 border-l-2 border-line pl-3 text-xs leading-relaxed text-fg-faint print:block"
         data-testid="can-cu">
-        {canCu?.length ? doanCoThuatNgu(canCu.join("\n\n"), thuatNgu) : null}
+        {thuong.length ? doanCoThuatNgu(thuong.join("\n\n"), thuatNgu) : null}
+        {coThu.map((x) => (
+          <div key={x.goc} className="rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-fg-muted" data-testid="can-cu-co-thu">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="text-[11px] font-semibold text-gold">{x.nguon}</span>
+              {x.trang && <span className="rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">{x.trang}</span>}
+            </div>
+            <div className="mt-1 leading-relaxed text-fg">{doanCoThuatNgu(x.noiDung, thuatNgu)}</div>
+          </div>
+        ))}
         {sach?.map((x) => <CauSach key={x.han ?? x.loi} x={x} />)}
       </div>
     </div>

@@ -21,9 +21,11 @@ import { useChuKD } from "@/components/kinh-dich/chu-kinh-dich";
 export interface GocNhin { muc: Muc; nhan: string; tom_tat?: string; can_cu: string[] }
 export interface ThucChienLucHaoMuc {
   ten?: string;
+  dau_hieu?: string;
   nghia_doi_thuong?: string;
   mat_tich_cuc?: string;
   mat_tieu_cuc_can_chu_y?: string;
+  ung_ky?: string;
   sach_ghi?: { nguon?: string; tom_y?: boolean };
 }
 export interface GocNhinLucHao extends GocNhin {
@@ -139,8 +141,13 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               </span>
             )}
           </div>
+          {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.dau_hieu && (
+            <p className="mt-2 text-xs font-medium text-gold" data-testid="luc-hao-dau-hieu">
+              ▸ {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.dau_hieu}
+            </p>
+          )}
           {(gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.nghia_doi_thuong || gn.luc_hao.thuc_chien_luu_y.dung_than?.nghia_doi_thuong) && (
-            <p className="mt-2.5 text-sm leading-relaxed text-fg">
+            <p className="mt-2 text-sm leading-relaxed text-fg">
               {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.nghia_doi_thuong ?? gn.luc_hao.thuc_chien_luu_y.dung_than?.nghia_doi_thuong}
             </p>
           )}
@@ -156,6 +163,11 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.mat_tieu_cuc_can_chu_y && <p className="mt-1.5 border-t border-[rgb(245_170_80/0.2)] pt-1.5 text-fg-muted">{gn.luc_hao.thuc_chien_luu_y.nguyen_tac.mat_tieu_cuc_can_chu_y}</p>}
             </div>
           </div>
+          {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ung_ky && (
+            <p className="mt-2.5 rounded-xl border border-moon/30 bg-moon/10 px-3 py-2 text-xs leading-relaxed text-fg" data-testid="luc-hao-ung-ky">
+              <span className="font-semibold text-moon">Mốc ứng kỳ:</span> {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.ung_ky}
+            </p>
+          )}
           {(gn.luc_hao.thuc_chien_luu_y.dung_than?.sach_ghi?.nguon || gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.sach_ghi?.nguon) && (
             <p className="mt-3 text-[11px] text-fg-faint">
               {c("dq.lh_nguyen_van")}:{" "}
