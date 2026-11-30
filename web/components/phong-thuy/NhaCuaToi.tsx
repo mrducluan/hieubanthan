@@ -238,7 +238,7 @@ export function TheNhaCuaToi() {
       {/* LK-2: chỉ có ở đây (không ở bộ đo hướng dùng chung với Cố vấn, Mặt bằng) — còn sau khi tải lại trang. */}
       {nha.huong_do != null && (() => {
         const dc = nha.do_cach?.do === nha.huong_do ? nha.do_cach : undefined;
-        return <PhanKimLaKinh doHuong={nha.huong_do} saiSo={dc?.sai_so ?? 3} cachDo={dc?.cach ?? "nhap_tay"} />;
+        return <PhanKimLaKinh doHuong={nha.huong_do} saiSo={dc?.sai_so ?? 3} cachDo={dc?.cach ?? "nhap_tay"} doChinhXac />;
       })()}
     </section>
   );

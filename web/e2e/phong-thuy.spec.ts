@@ -967,4 +967,9 @@ test("LK-2: phân kim la kinh cổ — gập sẵn, số gõ tay chưa chốt ô
   const pk2 = page.getByTestId("the-nha-cua-toi").getByTestId("phan-kim");
   await pk2.locator("summary").first().click();
   await expect(pk2.getByTestId("phan-kim-tom")).toContainText("3 ô phân kim");
+  // Chưa chốt được ô → nút mở thẳng cách đo bằng bản đồ / ảnh vệ tinh ở bộ đo hướng (không chỉ khuyên bằng chữ).
+  await pk2.getByTestId("phan-kim-do-ve-tinh").click();
+  const bd = page.getByTestId("huong-ban-do");
+  await expect(bd.getByRole("button", { expanded: true })).toBeVisible();
+  await expect(bd).toBeInViewport();
 });

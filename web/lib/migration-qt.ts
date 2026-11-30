@@ -39,6 +39,7 @@ export const MIGRATION: readonly Migration[] = [
   { so: "0040", ten: "Gói Lần đầu 59.000 ₫ (mỗi tài khoản một lần)", dau: { ham: "goi_lan_dau_duoc_mua" } },
   { so: "0041", ten: "Chuyển đổi offline Google Ads (mã lượt bấm theo đơn)", dau: { bang: "google_don" } },
   { so: "0042", ten: "Lì xì Tết 2027 (một bao = một người)", dau: { ham: "li_xi_dung" } },
+  { so: "0043", ten: "Số dư Sao xét hạn theo ngày giờ Việt Nam", dau: { ham: "sao_ngay_vn" } },
 ];
 
 /** Công tắc / số ở /quan-tri/cai-dat chỉ có tác dụng khi các migration này đã chạy (tiền tố khoá → số migration). */

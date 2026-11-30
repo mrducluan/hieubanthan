@@ -20,6 +20,11 @@
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0v. Sao hội viên hết hạn lệch giờ + phân kim ở thẻ "Nhà của tôi" (PR #416, 01/12/2026)
+
+- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0043_sao_ngay_vn.sql` (SAU 0042; chỉ thay thân hàm số dư, không đổi bảng, chạy lại được). Sửa lỗi: từ 0:00 tới 7:00 sáng ngày 1 mỗi tháng, Sao tặng tháng trước của hội viên vẫn còn trong số dư và tiêu được. Chạy xong, `/quan-tri` thẻ "Migration Supabase" hiện 0043 đã chạy.
+- [ ] Deploy web như thường (không cần deploy engine). Thử: `/phong-thuy` → Đo hướng nhà → thẻ "Nhà của tôi" có mục "Chi tiết theo la kinh cổ"; tải lại trang mục vẫn còn; chưa chốt được ô thì có nút "Đo chính xác hơn bằng ảnh vệ tinh".
+
 ### 0u. Bốn PR AICoworker #406 #408 #409 #414 — đã soát, sửa và gộp vào một PR mới (30/11/2026)
 - [ ] **Đóng 4 PR cũ** #406, #408, #409, #414 sau khi PR gộp được merge (PR gộp đã gồm cả bốn + phần sửa).
 - [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)**: web mới đọc câu sách của việc trong khối "Sách xưa nói gì về việc này?".

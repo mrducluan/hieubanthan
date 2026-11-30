@@ -12,7 +12,7 @@ import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { tenTheo } from "@/lib/ten-hien";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
-import type { CachDo } from "@/components/huyen-hoc/PhanKimLaKinh";
+import { SU_KIEN_DO_BAN_DO, type CachDo } from "@/components/huyen-hoc/PhanKimLaKinh";
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
@@ -283,6 +283,20 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     const giam = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     window.requestAnimationFrame(() => banDoRef.current?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "nearest" }));
   };
+
+  // LK-2b: nút "Đo chính xác hơn bằng ảnh vệ tinh" ở khối phân kim (thẻ "Nhà của tôi") → mở sẵn cách đo bằng bản đồ.
+  // Chỉ bộ đo của hồ sơ nhà nghe (Cố vấn / Mặt bằng dùng bộ đo này với luuNha=false).
+  useEffect(() => {
+    if (!luuNha) return;
+    const nghe = () => {
+      setCheDo("nha"); setMoBanDo(true);
+      const giam = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      // Từ thẻ phía dưới cuộn ngược lên: đặt khối bản đồ giữa màn hình (không bị thanh dính trên che).
+      window.requestAnimationFrame(() => banDoRef.current?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "center" }));
+    };
+    window.addEventListener(SU_KIEN_DO_BAN_DO, nghe);
+    return () => window.removeEventListener(SU_KIEN_DO_BAN_DO, nghe);
+  });
 
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
