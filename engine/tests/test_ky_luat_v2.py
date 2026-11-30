@@ -36,7 +36,7 @@ def test_do_tin_thang_7_muc_tach_ro_luat_tom_y_va_nhap_ai_cho_duyet():
     assert do_tin.muc("chiem_tinh_hanh_tinh_cung_kb.json") == "nhap_ai_cho_duyet"
     assert do_tin.muc("tuvi_phi_hoa_luong_672.json") == "luat_tom_y"
     assert do_tin.muc("tuvi_tu_van_thai_tue.json") == "luat_tom_y"
-    assert do_tin.muc("battu_thien_ly_menh_cao.json") == "truyen_thong"   # chỉ ghi tên thiên, chưa có trang → không mang mức luat_tom_y
+    assert do_tin.muc("battu_thien_ly_menh_cao.json") == "luat_tom_y"     # đã nâng lên 10 quy tắc có số trang bản in thật (tr. 26–90)
 
 
 def test_doi_chieu_hai_phai_bat_trach_va_van_9_khi_trai_chieu_va_song_ngu():
