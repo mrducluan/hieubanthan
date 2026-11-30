@@ -473,6 +473,7 @@
   "cach": {
    "chinh_quan": {
     "y": "Quan là khuôn phép đè lên thân một cách có tình (âm dương khác nhau): người hợp trật tự, trọng danh dự.",
+    "doi_thuong": "Bạn hợp với trật tự và khuôn phép rõ ràng, coi trọng danh dự và chữ tín.",
     "hy": "Tài sinh Quan, Ấn hộ Quan; Quan thanh (một Quan, không lẫn Sát).",
     "ky": "Thương Quan khắc Quan, Quan Sát hỗn tạp, hình xung nguyệt lệnh.",
     "trich": [
@@ -484,6 +485,7 @@
    },
    "that_sat": {
     "y": "Sát là áp lực khắc thân cùng âm dương: người chịu được sức ép, dám xông pha, cần được kiềm chế.",
+    "doi_thuong": "Bạn chịu được sức ép, dám nhận việc khó; càng giữ kỷ luật thì sức ấy càng thành lợi thế.",
     "hy": "Thực Thần chế Sát, hoặc Ấn hoá Sát; thân đủ sức gánh.",
     "ky": "Tài sinh Sát mà thân yếu, Sát không chế, Sát lẫn Quan.",
     "trich": [
@@ -495,6 +497,7 @@
    },
    "chinh_tai": {
     "y": "Tài là cái nhật chủ khắc được và nắm giữ: thực tế, giỏi quản lý.",
+    "doi_thuong": "Bạn thực tế, giỏi giữ và quản lý những gì mình làm ra.",
     "hy": "Thân vượng gánh Tài; Thực Thương sinh Tài; Quan hộ Tài khỏi Tỷ Kiếp.",
     "ky": "Tỷ Kiếp đoạt Tài; Tài nhiều mà thân yếu.",
     "trich": [
@@ -506,6 +509,7 @@
    },
    "thien_tai": {
     "y": "Thiên Tài là của ngoài, cơ hội: nhạy bén, hợp giao thương.",
+    "doi_thuong": "Bạn nhạy với cơ hội bên ngoài, hợp việc buôn bán, giao dịch và xoay vòng nguồn lực.",
     "hy": "Thân vượng; Thực Thương sinh Tài; có Quan bảo vệ.",
     "ky": "Tỷ Kiếp tranh đoạt; thân nhược không gánh nổi Tài.",
     "trich": [
@@ -517,6 +521,7 @@
    },
    "chinh_an": {
     "y": "Ấn sinh thân, có tình: ham học, được che chở, trọng nền tảng.",
+    "doi_thuong": "Bạn ham học, trọng nền tảng và thường có người che chở, nâng đỡ.",
     "hy": "Quan Sát sinh Ấn; thân nhược dùng Ấn là đẹp.",
     "ky": "Tài phá Ấn; Ấn quá nhiều làm thân lười, thiếu chỗ phát.",
     "trich": [
@@ -528,6 +533,7 @@
    },
    "thien_an": {
     "y": "Thiên Ấn (Kiêu) sinh thân nhưng lệch: tư duy riêng, độc đáo, chuyên môn hẹp mà sâu.",
+    "doi_thuong": "Bạn nghĩ theo lối riêng, hợp đi sâu vào một chuyên môn hẹp mà kỹ.",
     "hy": "Tài chế Kiêu khi Kiêu quá nặng; Quan Sát sinh Ấn.",
     "ky": "Kiêu đoạt Thực (gặp Thực Thần không có Tài cứu).",
     "trich": [
@@ -539,6 +545,7 @@
    },
    "thuc_than": {
     "y": "Thực Thần là khí thân toả ra ôn hoà: tài hoa, biết hưởng, khéo tạo ra giá trị.",
+    "doi_thuong": "Bạn có tài hoa ôn hoà, biết tận hưởng và khéo biến việc mình làm thành giá trị.",
     "hy": "Thực Thần sinh Tài; Thực chế Sát; thân đủ khí.",
     "ky": "Kiêu Ấn đoạt Thực; thân quá yếu bị Thực tiết khí.",
     "trich": [
@@ -550,6 +557,7 @@
    },
    "thuong_quan": {
     "y": "Thương Quan là khí thân toả ra sắc bén: sáng tạo, phá khuôn, giỏi biểu đạt.",
+    "doi_thuong": "Bạn sắc sảo, giỏi diễn đạt, hay phá lối mòn để làm khác đi.",
     "hy": "Thương Quan sinh Tài, hoặc Thương Quan bội Ấn (dùng Ấn chế).",
     "ky": "Thương Quan gặp Quan (khắc Quan) khi không có Ấn hay Tài hoá giải.",
     "trich": [
@@ -561,6 +569,7 @@
    },
    "kien_loc": {
     "y": "Chi tháng là Lộc của nhật chủ: tự lực, đứng vững trên sức mình.",
+    "doi_thuong": "Bạn tự lực, đứng vững bằng sức của chính mình.",
     "hy": "Có Tài, Quan, Sát hoặc Thực lộ ra để dùng (thân đã vững thì cần chỗ phát).",
     "ky": "Không có Tài Quan để dùng, Tỷ Kiếp chồng chất.",
     "trich": [
@@ -572,6 +581,7 @@
    },
    "duong_nhan": {
     "y": "Chi tháng là Dương Nhận của can dương: khí thế cực mạnh, quyết đoán.",
+    "doi_thuong": "Bạn có khí thế mạnh, quyết đoán; nên biết lúc nào cần dừng.",
     "hy": "Quan Sát chế Nhận (Nhận gặp Sát là cách đẹp trong Chân Thuyên).",
     "ky": "Không có Quan Sát chế; Tài lộ ra bị Nhận đoạt.",
     "trich": [
@@ -583,6 +593,7 @@
    },
    "nguyet_kiep": {
     "y": "Chi tháng mang Kiếp Tài: tự lực, cạnh tranh, dễ tranh đoạt.",
+    "doi_thuong": "Bạn tự lực và ưa cạnh tranh; nên rạch ròi chuyện tiền bạc với người cùng làm.",
     "hy": "Quan Sát chế Kiếp, hoặc Thực Thương tiết khí rồi sinh Tài.",
     "ky": "Tài lộ mà không có Quan bảo vệ, dễ bị đoạt.",
     "trich": [

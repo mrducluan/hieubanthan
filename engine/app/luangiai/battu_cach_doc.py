@@ -67,11 +67,13 @@ def the_thang_sinh(ls: dict, pt: dict) -> dict | None:
     cc = ls["dung_than"]["cach_cuc"]
     kbc = battu_kb.cach_cuc_tbct(cc["ma"]) or {}
     h2 = pt["cach_2"]["hanh"]
-    phan = [x for x in (kbc.get("y"),
+    # Câu đầu thẻ là lời đời thường (`doi_thuong`); câu tóm có thuật ngữ (`y`) chỉ ở "Vì sao nói vậy".
+    phan = [x for x in (kbc.get("doi_thuong") or kbc.get("y"),
                         f"Với lá số của bạn, cách này gợi ý dựa vào {_ds(h2)}." if h2 else None) if x]
     if not phan:
         return None
-    can_cu = [x for x in (f"Sách dặn nên có: {kbc['hy'].rstrip('.')}" if kbc.get("hy") else None,
+    can_cu = [x for x in (kbc.get("y") if kbc.get("doi_thuong") else None,
+                          f"Sách dặn nên có: {kbc['hy'].rstrip('.')}" if kbc.get("hy") else None,
                           f"Nên tránh: {kbc['ky'].rstrip('.')}" if kbc.get("ky") else None) if x]
     ra = {"phai": "thang_sinh", "tieu_de": f"Lá số thuộc {cc['ten']}", "loi": " ".join(phan), "hanh": list(h2),
           "can_cu": can_cu,

@@ -362,56 +362,67 @@
   "cach": {
    "chinh_quan": {
     "y": "The Officer presses on the Day Master with goodwill (opposite yin and yang): someone who fits order and values honour.",
+    "doi_thuong": "You do well with clear order and rules, and you value honour and keeping your word.",
     "hy": "Wealth producing the Officer, a Resource protecting the Officer; a clean Officer (one Officer, not mixed with Seven Killings).",
     "ky": "The Hurting Officer attacking the Officer, the Officer and Seven Killings mixed together, a punishment or clash on the month commander."
    },
    "that_sat": {
     "y": "Seven Killings is pressure that controls the Day Master with the same yin–yang: someone who can take pressure and dares to charge ahead, but needs to be kept in check.",
+    "doi_thuong": "You can take pressure and step into hard tasks; the more discipline you keep, the more that strength works for you.",
     "hy": "The Eating God controlling Seven Killings, or a Resource transforming it; a Day Master strong enough to carry it.",
     "ky": "Wealth feeding Seven Killings while the Day Master is weak, Seven Killings left uncontrolled, Seven Killings mixed with the Officer."
    },
    "chinh_tai": {
     "y": "Wealth is what the Day Master controls and holds: practical, good at managing.",
+    "doi_thuong": "You are practical and good at keeping and managing what you earn.",
     "hy": "A strong Day Master to carry the Wealth; Eating God and Hurting Officer producing Wealth; the Officer protecting the Wealth from peers (Friend and Rob Wealth).",
     "ky": "Peers (Friend and Rob Wealth) taking the Wealth; plenty of Wealth but a weak Day Master."
    },
    "thien_tai": {
     "y": "Indirect Wealth is money from outside and opportunity: quick-witted, suited to trade.",
+    "doi_thuong": "You notice outside opportunities quickly and suit trading, deal-making and keeping resources moving.",
     "hy": "A strong Day Master; Eating God and Hurting Officer producing Wealth; an Officer to protect it.",
     "ky": "Peers (Friend and Rob Wealth) competing for it; a weak Day Master unable to carry the Wealth."
    },
    "chinh_an": {
     "y": "The Resource produces the Day Master with goodwill: eager to learn, well protected, values solid foundations.",
+    "doi_thuong": "You love learning, value solid foundations and often have someone who supports and protects you.",
     "hy": "The Officer or Seven Killings producing the Resource; for a weak Day Master, using the Resource works well.",
     "ky": "Wealth breaking the Resource; too much Resource makes the Day Master lazy, with nowhere to grow."
    },
    "thien_an": {
     "y": "The Indirect Resource (Owl) produces the Day Master but off-centre: independent thinking, original, expertise that is narrow but deep.",
+    "doi_thuong": "You think in your own way and suit going deep into one narrow speciality.",
     "hy": "Wealth controlling the Owl when it is too heavy; the Officer or Seven Killings producing the Resource.",
     "ky": "The Owl seizing the Eating God (meeting the Eating God with no Wealth to rescue it)."
    },
    "thuc_than": {
     "y": "The Eating God is the Day Master's energy flowing out gently: talented, knows how to enjoy life, good at creating value.",
+    "doi_thuong": "You have a gentle talent, know how to enjoy life and turn what you do into real value.",
     "hy": "The Eating God producing Wealth; the Eating God controlling Seven Killings; a Day Master with enough energy.",
     "ky": "The Indirect Resource (Owl) seizing the Eating God; a very weak Day Master drained by the Eating God."
    },
    "thuong_quan": {
     "y": "The Hurting Officer is the Day Master's energy flowing out sharply: creative, breaks the mould, expressive.",
+    "doi_thuong": "You are sharp, expressive and like to break routine to do things differently.",
     "hy": "The Hurting Officer producing Wealth, or the Hurting Officer paired with a Resource (the Resource controls it).",
     "ky": "The Hurting Officer meeting the Officer (attacking it) with no Resource or Wealth to resolve it."
    },
    "kien_loc": {
     "y": "The month branch is the Prosperity (Lu) of the Day Master: self-reliant, standing firm on your own strength.",
+    "doi_thuong": "You are self-reliant and stand on your own strength.",
     "hy": "Wealth, the Officer, Seven Killings or the Eating God revealed to use (a Day Master that is already steady needs an outlet).",
     "ky": "No Wealth or Officer to use, with peers (Friend and Rob Wealth) piled up."
    },
    "duong_nhan": {
     "y": "The month branch is the Goat Blade of a yang stem: extremely strong drive, decisive.",
+    "doi_thuong": "You have strong drive and decide quickly; it helps to know when to stop.",
     "hy": "The Officer or Seven Killings controlling the Blade (the Blade meeting Seven Killings is a fine structure in Zi Ping Zhen Quan).",
     "ky": "No Officer or Seven Killings to control it; revealed Wealth taken by the Blade."
    },
    "nguyet_kiep": {
     "y": "The month branch carries Rob Wealth: self-reliant, competitive, prone to grabbing.",
+    "doi_thuong": "You are self-reliant and competitive; keep money matters clear with the people you work with.",
     "hy": "The Officer or Seven Killings controlling Rob Wealth, or Eating God and Hurting Officer draining it and then producing Wealth.",
     "ky": "Wealth revealed without an Officer to protect it, so it is easily taken."
    }
