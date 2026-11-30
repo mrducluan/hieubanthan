@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""PR 3B — Khoá nguyên văn 12/20 nguyên tắc cốt lõi của `phongthuy_tam_yeu.json` đối chiếu
-bản khắc gỗ Càn Long 1787 (`fixtures/nguon/duong_trach_tam_yeu.json` — Public Domain).
+"""PR 3B — Khoá 12/20 nguyên tắc cốt lõi của `phongthuy_tam_yeu.json` khớp kho nguồn
+`fixtures/nguon/duong_trach_tam_yeu.json` (khối 【原文】 OCR RapidOCR, `can_doi_chieu=true`, mức `tom_y_co_thu`).
 
-- 12 nguyên tắc đã đối chiếu phải khớp từng ký tự với kho nguồn 1787, có phiên âm `am`, không còn `tom_y`,
+- 12 nguyên tắc đã đối chiếu phải khớp từng ký tự với kho nguồn, có phiên âm `am`, không còn `tom_y`,
   và toàn tệp vượt qua `sach_ghi.kiem_tep()`.
 - 8 nguyên tắc còn lại giữ trung thực `tom_y: true` (không ép gán câu không tương ứng trực diện)."""
 from __future__ import annotations
