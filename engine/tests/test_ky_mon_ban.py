@@ -171,3 +171,26 @@ def test_dau_vao_sai():
         km.ban_gio(10, True, 0)
     with pytest.raises(ValueError):
         km.lap_ban(dt.datetime(1500, 1, 1, 10), phep="tri_nhuan")
+
+
+def test_o_lech_cua_cung_pha_chuoi_tu_than_cua_sach():
+    """Chứng minh bằng chính bảng sách (1725, không phụ thuộc engine): trong cùng một tuần 10 giờ,
+    cung Trực Sử (`cua_cung`) phải tiến +1 (Dương Độn) hoặc lùi -1 (Âm Độn) theo vòng 1..9 mỗi giờ.
+    Mọi ô ghim ở `LECH['cua_cung']` đều tự phá chuỗi ±1 cung với giờ liền trước/sau của chính bảng sách."""
+    buoc_ke = lambda cung, duong: (cung % 9) + 1 if duong else ((cung - 2) % 9) + 1
+    theo_cuc = {
+        (c["duong"], c["cuc"]): {h["gio"]: h["cua_cung"] for h in c["hang"]}
+        for c in GOLDEN["cuc"]
+    }
+    for duong, cuc, gio in LECH["cua_cung"]:
+        bang = theo_cuc[(duong, cuc)]
+        hien_tai = bang[gio]
+        tuan_dau = (gio // 10) * 10
+        pha_chuoi = False
+        if gio > tuan_dau and (gio - 1) in bang:
+            if buoc_ke(bang[gio - 1], duong) != hien_tai:
+                pha_chuoi = True
+        if gio < tuan_dau + 9 and (gio + 1) in bang:
+            if buoc_ke(hien_tai, duong) != bang[gio + 1]:
+                pha_chuoi = True
+        assert pha_chuoi, f"Ô {(duong, cuc, gio)} không phá chuỗi ±1 cung của chính bảng sách — cần soát lại engine!"
