@@ -96,6 +96,28 @@
         "tom_y": true
       },
       "nghia_doi_thuong": "Tâm thế hiện tại đang nghiêng về thoải mái, bình an hay đang gánh nhiều áp lực trách nhiệm — cần khớp đúng với mục tiêu bạn đang hỏi."
+    },
+    "phuc_than_phi_than": {
+      "ten": "Phục Thần – Phi Thần (Dụng Thần ẩn phục)",
+      "mat_tich_cuc": "Dụng Thần tuy không hiện trên mặt quẻ nhưng ẩn phục dưới Phi Thần sinh phù, hoặc Phi Thần gặp Tuần Không, Nguyệt Phá, bị xung khai: việc đang ở trạng thái chờ mở khóa, đến đúng thời điểm vẫn có cửa xuất hiện.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý nếu Phục Thần hưu tù lại bị Phi Thần đè khắc và không có nhật nguyệt hay hào động trợ lực: cốt lõi việc hỏi đang bị che khuất hoặc vướng nút thắt ngầm, khó thấy kết quả nhanh nếu không chủ động gỡ rào cản.",
+      "ung_ky": "Ứng vào ngày/tháng xung khai Phi Thần (nhả đường cho Phục Thần lộ mặt) hoặc ngày trực trị địa chi của Phục Thần.",
+      "sach_ghi": {
+        "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 13) & Lục Hào Phân Loại Chiêm Nghiệm Kỹ Pháp (Phần 6)",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Điều bạn quan tâm chưa bộc lộ rõ ngay trước mắt; cần tìm đúng đầu mối đang che chắn để mở nút trước khi thúc tiến độ."
+    },
+    "nhap_mo": {
+      "ten": "Dụng Thần Nhập Mộ (Tạm cất giữ hay bị kìm hãm)",
+      "mat_tich_cuc": "Dụng Thần vượng tướng mà Nhập Mộ chỉ như nguồn lực tạm thời bị giữ lại hoặc chưa giải ngân; đến ngày/tháng xung khai Mộ khố, việc sẽ mở ra rõ ràng.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý theo kinh nghiệm thực chiến trong Chu Dịch Dự Đoán Học: hào vốn suy yếu lại bị khắc rồi Nhập Mộ mới là trạng thái bế tắc thực sự, việc dễ trì trệ kéo dài hoặc khó xoay chuyển trong ngắn hạn.",
+      "ung_ky": "Ứng vào ngày/tháng địa chi xung trực tiếp cung Mộ (xung khai Mộ khố).",
+      "sach_ghi": {
+        "nguon": "Chu Dịch Dự Đoán Học (Thượng, Phần 3) & Lục Hào Phân Loại Chiêm Nghiệm Kỹ Pháp (Phần 16)",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Tiến độ đang bị giữ lại trong khâu chờ duyệt hoặc vướng ràng buộc hành chính; nên chuẩn bị sẵn phương án để mở khóa khi đến mốc xung khai."
     }
   },
   "luc_than_thuc_chien": {

@@ -285,7 +285,7 @@ def _goc_nhin_mai_hoa(que: dict, mai_hoa: dict | None) -> dict | None:
             "luu_y": td.get("luu_y"), "ung_ky_so": kd_hien.ung_ky_so((mai_hoa or {}).get("ung_ky_so")), "can_cu": can_cu}
 
 
-def _goc_nhin_luc_hao(pt: dict | None) -> dict | None:
+def _goc_nhin_luc_hao(pt: dict | None, que: dict | None = None) -> dict | None:
     if not pt:
         return None
     muc, ly = muc_luc_hao(pt)
@@ -315,26 +315,8 @@ def _goc_nhin_luc_hao(pt: dict | None) -> dict | None:
     ra = {"muc": muc, "nhan": kb.nhan_muc(muc), "dung_than": d.get("ten") if d else None, "phuc": bool(d.get("phuc")) if d else None,
           "luc_thu": pt["luc_thu"], "hao": pt["hao"], "ung_ky": kd_hien.ung_ky(pt.get("ung_ky", [])), "ly_do": ly, "can_cu": can_cu,
           "tom_tat": (ly[0][0].upper() + ly[0][1:]) if ly else ""}
-    from app.ngon_ngu import la_viet  # noqa: PLC0415
-    if la_viet():
-        from app.kb import kinhdich_kb  # noqa: PLC0415
-        tc_kb = kinhdich_kb.luc_hao_thuc_chien()
-        tc: dict = {}
-        lt_muc = (tc_kb.get("luc_than_thuc_chien") or {}).get(d.get("ten") or "")
-        if lt_muc:
-            tc["dung_than"] = lt_muc
-        nt_all = tc_kb.get("nguyen_tac") or {}
-        ma_nt = "dung_nguyen_ky_cuu"
-        if any(h.get("tuan_khong") for h in (d.get("vi_tri") or [])):
-            ma_nt = "tuan_khong"
-        elif any(h.get("nguyet_lenh") == "phá" for h in (d.get("vi_tri") or [])):
-            ma_nt = "nguyet_pha"
-        elif any(h.get("nhat_than") == "phá" for h in (d.get("vi_tri") or [])):
-            ma_nt = "am_dong_nhat_pha"
-        if ma_nt in nt_all:
-            tc["nguyen_tac"] = {"ma": ma_nt, **nt_all[ma_nt]}
-        if tc:
-            ra["thuc_chien_luu_y"] = tc
+    from app.luangiai import kinhdich_luc_hao_dong as lhd  # noqa: PLC0415
+    lhd.bo_sung_thuc_chien(pt, ra, que=que)
     return ra
 
 
@@ -369,7 +351,7 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
     lv = pl.get("linh_vuc") or cd.get("linh_vuc")
     chinh = pl.get("truong_phai") or "nghia_ly"
     gn = {"chinh": chinh, "nghia_ly": _goc_nhin_nghia_ly(que, goi, lv), "mai_hoa": _goc_nhin_mai_hoa(que, mai_hoa),
-          "luc_hao": _goc_nhin_luc_hao(luc_hao)}
+          "luc_hao": _goc_nhin_luc_hao(luc_hao, que=que)}
     muc = (gn.get(chinh) or gn["nghia_ly"])["muc"]
     ban = que["quai_ban"]
     if chinh == "nghia_ly" and que.get("quai_bien"):

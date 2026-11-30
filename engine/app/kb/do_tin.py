@@ -225,8 +225,8 @@ SO: dict[str, dict] = {
     "tarot_greer_nguoc.json": {"mang": "tarot", "muc": "luat_tom_y",
                                "ghi_chu": "Đợt 2B: 22 Lá Ẩn Chính ngược rút ý 2 mặt từ Mary K. Greer (2002), không nguyên văn, giữ trang"},
     "kinhdich_luc_hao_thuc_chien.json": {"mang": "kinhdich", "muc": "truyen_thong",
-                                         "ghi_chu": "Đợt 2B: 8 nguyên tắc Lục Hào + 5 Lục Thân thực chiến rút ý từ Vương Hổ Ứng & Thiệu Vĩ Hoa. "
-                                                    "Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi \"Phần N\" của bộ kho tri thức, chưa ghi số trang sách"},
+                                         "ghi_chu": "Đợt 2B + Chuỗi chuẩn: 10 nguyên tắc Lục Hào (thêm Phục Thần & Nhập Mộ, dùng luc_hao.tinh_chat_que, bỏ fallback mặc định, bản phủ en/ chuẩn nap.doc) + 5 Lục Thân thực chiến rút ý từ Vương Hổ Ứng & Thiệu Vĩ Hoa (iching-kb). "
+                                                    "Giữ trung thực mức truyen_thong (nguồn ebook chia theo Phần N)"},
     # ---- Thần số (truyền thống phương Tây hiện đại — không có "cổ thư")
     **{f: {"mang": "thanso", "muc": "truyen_thong"} for f in (
         "thanso_meanings.json", "thanso_depth.json", "thanso_chaldean.json", "thanso_cap_so.json", "thanso_chi_so_phu.json",

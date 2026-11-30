@@ -1,0 +1,75 @@
+{
+  "_trang_thai": "ban_phu_en",
+  "nguyen_tac": {
+    "phuc_than_phi_than": {
+      "ten": "Hidden Focus Line (Fu Shen)",
+      "nghia_doi_thuong": "The core factor is currently concealed beneath another line and needs an external trigger to come into the open.",
+      "mat_tich_cuc": "When well supported and emerging on a triggering day, hidden opportunities can still materialize.",
+      "mat_tieu_cuc_can_chu_y": "If blocked by a counteracting covering line, wait for clearer conditions before committing.",
+      "ung_ky": "Watch for days that clash the covering line or activate the hidden line."
+    },
+    "hoi_dau_khac": {
+      "ten": "Self-Checking Change Line",
+      "nghia_doi_thuong": "An active line changes into a counteracting element, warning that initial momentum may meet self-created friction.",
+      "mat_tich_cuc": "Spotting the snag early lets you revise terms and protect the core plan.",
+      "mat_tieu_cuc_can_chu_y": "Avoid rushing commitments without a fallback option.",
+      "ung_ky": "Watch for days that ease or restrain the counteracting changed line."
+    },
+    "tuan_khong": {
+      "ten": "Weekly Void (Xun Kong)",
+      "nghia_doi_thuong": "The focus line sits in a temporary lull where promises or conditions are not yet settled.",
+      "mat_tich_cuc": "Strong underlying support still delivers once the void cycle clears.",
+      "mat_tieu_cuc_can_chu_y": "Verify commitments in writing rather than relying on verbal assurances during the lull.",
+      "ung_ky": "Clarity tends to arrive when the line exits the void or is clashing-activated."
+    },
+    "nguyet_pha": {
+      "ten": "Monthly Clash (Yue Po)",
+      "nghia_doi_thuong": "Momentum for this topic is currently slowed by the month cycle.",
+      "mat_tich_cuc": "Good window for preparation, review, and pacing rather than forcing immediate closure.",
+      "mat_tieu_cuc_can_chu_y": "Pushing hard against the monthly headwind increases wasted effort.",
+      "ung_ky": "Watch for the harmonizing day or the turn of the next solar month."
+    },
+    "am_dong_nhat_pha": {
+      "ten": "Daily Impulse (Hidden Move or Day Break)",
+      "nghia_doi_thuong": "An external shift from the day cycle is acting directly on the core factor.",
+      "mat_tich_cuc": "A strong focus line turns this impulse into rapid forward motion.",
+      "mat_tieu_cuc_can_chu_y": "A fragile setup can be shaken; verify key details before reacting.",
+      "ung_ky": "Effects tend to show quickly on the harmonizing or triggering day."
+    },
+    "nhap_mo": {
+      "ten": "Storage and Hold State (Ru Mu)",
+      "nghia_doi_thuong": "Progress is temporarily held in reserve or waiting for clearance.",
+      "mat_tich_cuc": "Allows quiet consolidation while waiting for the bottleneck to open.",
+      "mat_tieu_cuc_can_chu_y": "Avoid impatience while approvals or resources remain tied up.",
+      "ung_ky": "Movement resumes on the day that clashes open the storage branch."
+    },
+    "tien_than_thoai_than": {
+      "ten": "Advancing or Retreating Shift",
+      "nghia_doi_thuong": "The moving line shows whether momentum is steadily building up or tapering off over time.",
+      "mat_tich_cuc": "Advancing shift favors steady scaling step by step.",
+      "mat_tieu_cuc_can_chu_y": "Retreating shift favors wrapping up cleanly instead of over-investing.",
+      "ung_ky": "Follow the day matching the changed branch for visible progression."
+    },
+    "luc_xung_luc_hop": {
+      "ten": "Six-Clash or Six-Harmony Hexagram",
+      "nghia_doi_thuong": "The overall hexagram structure leans toward rapid turnover (best for resolving obstacles) or steady cohesion.",
+      "mat_tich_cuc": "Match your tempo to the hexagram: move decisively on quick fixes or build patiently on lasting ties.",
+      "mat_tieu_cuc_can_chu_y": "Avoid forcing long-term lock-ins under rapid turnover or rushing slow agreements.",
+      "ung_ky": "Six-Clash resolves on harmonizing days; Six-Harmony shifts on clashing days."
+    },
+    "tu_ton_quan_quy_tri_the": {
+      "ten": "Self Line Bearing Peace or Pressure",
+      "nghia_doi_thuong": "Your current stance leans either toward calm resolution (Offspring) or heightened responsibility and caution (Officer).",
+      "mat_tich_cuc": "Stay composed when calm, or channel pressure into disciplined preparation.",
+      "mat_tieu_cuc_can_chu_y": "Avoid complacency when relaxed or anxious over-reaction when under pressure.",
+      "ung_ky": "Watch for days that support the focus line alongside your stance."
+    },
+    "dung_nguyen_ky_cuu": {
+      "ten": "Core Support vs Obstacle Balance",
+      "nghia_doi_thuong": "Weigh the core focus line alongside its supporting source and active constraints.",
+      "mat_tich_cuc": "Strong support clears obstacles steadily.",
+      "mat_tieu_cuc_can_chu_y": "Address active constraints before expanding scope.",
+      "ung_ky": "Follow the active support days."
+    }
+  }
+}
