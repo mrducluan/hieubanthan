@@ -5,7 +5,11 @@
   "can_doi_chieu": true,
   "source_id": "tuvi_trung_chau_cung",
   "school_id": "trung_chau",
-  "sach_goc": {"ten": "chờ người nạp ghi (tên sách, tập, năm xuất bản)", "tac_gia": "Vương Đình Chi", "ghi_chu": "sách hiện đại còn bản quyền: chỉ tóm ý"},
+  "sach_goc": {
+    "ten": "Trung Châu phái Tử vi Đẩu số — Thâm tạo giảng nghĩa (Hạ biên: Thập nhị cung viên luận đoán, bản lưu hành 595 trang)",
+    "tac_gia": "Vương Đình Chi",
+    "ghi_chu": "sách hiện đại còn bản quyền: chỉ tóm ý bằng lời ban biên tập, ghi số trang đối chiếu; bản lưu hành chữ Giản thể chưa đối chiếu bản in Hồng Kông"
+  },
   "_khuon_muc": {
     "ma": "TCC_<CUNG>_<SO> — chữ hoa không dấu, duy nhất",
     "cung": "một trong 11 cung: Huynh Đệ, Phu Thê, Tử Nữ, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu (Phúc Đức đọc ở chương Con người bạn → linh_vuc phải có tinh_net)",
@@ -17,5 +21,1117 @@
     "huong": "thuan | trung_tinh | can_chu_y",
     "trang": "tr. N hoặc tr. N–M (bắt buộc)"
   },
-  "tinh_he_cung": []
+  "tinh_he_cung": [
+    {
+      "ma": "TCC_QUAN_LOC_01",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Hợp vị trí tự chủ hoặc phụ trách mảng riêng; có trợ lực thì thuận kinh doanh lẫn tài chính, còn thiên về danh tiếng thì hợp nghề tự do hay chuyên môn. Nên tách bạch việc chung với bạn đời và giữ nhịp sống chừng mực khi mới khởi sắc.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 519–520"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_02",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Có xu hướng mở quy mô lớn hoặc hợp tác khởi nghiệp, nhưng nếu thiếu nguồn vốn thực và người hỗ trợ rất dễ thành vỏ ngoài hoành tráng mà bên trong rỗng. Nên ưu tiên mảng kỹ thuật khi tài chính mỏng và tránh phô trương sớm ngay lúc vừa đạt kết quả đầu tiên.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 550–551"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_03",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Nghiêng mạnh về lĩnh vực tài chính, tiền tệ hoặc các ngành liên quan đến kim loại, có thể kiêm cả sản xuất lẫn thương mại và phát triển nhờ uy tín cá nhân. Nên kiểm soát chặt giấy tờ, quy trình tài chính để tránh tranh chấp pháp lý khi áp lực tăng cao.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 537"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_04",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Công việc thuận về hoạch định, quảng cáo, truyền thông hoặc kỹ thuật điện tử, máy tính; mức độ ổn định chênh rõ giữa thế thuận dễ tích lũy và thế hay phải di chuyển vất vả. Nên chọn vị trí chuyên sâu về kế hoạch hoặc kỹ thuật và tích lũy năng lực đều đặn.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 541"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_05",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Hợp làm độc lập, nghề tự do hoặc các mảng thiên về thẩm mỹ, nghệ thuật, giải trí, giao tiếp xã hội; cũng có duyên với công tác đạo diễn, hoạch định hậu trường. Nên giữ kỷ luật nghề nghiệp rõ ràng và tránh để lợi ích ngắn hạn làm lệch nguyên tắc.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 542"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_06",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Dễ nản chí bỏ dở nếu công việc quá nhàn, ngược lại càng làm việc đòi hỏi bỏ nhiều công sức, dùng lời nói, ẩm thực, truyền thông hay y dược thì càng dễ tạo thành tựu. Nên chủ động chọn việc có thử thách rõ ràng và rèn tính kiên trì đến cùng.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 533–534"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_07",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Tính chất công việc pha trộn giữa văn phòng và thực địa, giữa tài chính và kỹ thuật; khi có điểm tựa tốt thì hợp làm tài chính hoặc hợp tác kinh doanh nhưng phải trực tiếp gánh trách nhiệm. Nên phát triển từ tay nghề kỹ thuật nếu môi trường nhiều áp lực.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 530–531"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_08",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Danh tiếng quan trọng hơn lợi ích trước mắt, hợp nghề chuyên môn, nghiên cứu ứng dụng, y dược, bảo hiểm hoặc công tác giám sát, dịch vụ cộng đồng, nhưng lịch trình dễ bận rộn và hay di chuyển. Nên ưu tiên xây dựng uy tín nghề nghiệp gắn với kỷ luật rõ ràng.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 527"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_09",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Danh tiếng thường đi trước thu nhập; kinh doanh hợp mô hình xoay vòng vốn lớn, còn làm sản xuất nên tự nắm khâu bán hàng, dù theo hướng nào cũng cần tránh đầu cơ. Nên bền bỉ đi qua giai đoạn chững lại ban đầu và rèn thêm kỹ năng quản trị con người.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 549"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_10",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Dù thuận hay gặp cản trở, sự nghiệp vẫn dễ có lần chuyển ngành lớn hoặc thay đổi vị trí làm việc, nhưng cốt lõi vẫn xoay quanh mảng dịch vụ, bảo hiểm hoặc việc cần xử lý tình huống. Nên chủ động chuẩn bị kỹ năng linh hoạt và sắp xếp sức làm việc hợp lý.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 525"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_11",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Điểm mạnh là mở lối mới hoặc đổi cách vận hành hơn là giữ nguyên nếp cũ, nên dễ vất vả, làm thêm nhiều đầu việc và khó ngồi yên hưởng thành quả ngay. Nên tìm cộng sự tin cậy để chia sẻ khâu vận hành và kiểm soát chi tiêu thực tế khi mở rộng.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 520"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_12",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Hợp phát triển trong tổ chức sẵn có hoặc đảm nhận mảng quản lý tài chính khi có nguồn lực ổn định; ngược lại khi bị ràng buộc nhiều thì tránh đầu cơ hay lao vào ngành tài chính rủi ro. Nên chọn môi trường doanh nghiệp vững và giữ bước đi thực tế.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 539"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_13",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Công việc thường mang tính luân chuyển hoặc di chuyển; xét theo môi trường thực tế mà nghiêng về mảng nội vụ hậu cần hoặc mảng đối ngoại giao dịch. Nên xác định rõ mình hợp đứng sau hoạch định hay ra ngoài mở rộng để tập trung một mũi nhọn.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 540–541"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_14",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Hợp các ngành nghệ thuật biểu diễn, thiết kế mỹ thuật công nghiệp, ẩm thực theo xu hướng mới hoặc công việc phát triển qua giao tiếp, hợp tác nhiều mảng. Nên chú ý thực lực tài chính bên trong thay vì chỉ chăm bề ngoài hào nhoáng và giữ kỹ năng nghề vững.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 537"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_15",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Có thể khởi nghiệp từ một ngành rồi mở thêm mảng phụ, thuận lợi khi làm việc liên quan đến giao tiếp, thuyết phục hoặc hợp tác với đối tác nước ngoài. Nên giữ thái độ khiêm nhường, tránh vội đứng mũi chịu sào để hạn chế cạnh tranh và đố kỵ.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 543"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_16",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Thuận hơn ở vai trò kế thừa nền tảng sẵn có rồi mở rộng, hoặc làm trong ngành nghệ thuật, dịch vụ giải trí; nếu thiếu điểm tựa thì hợp tác dễ trục trặc về sau. Nên chọn vai trò điều phối thực chất thay vì tranh danh vị cao nhất và rà kỹ điều khoản hợp tác.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 545"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_17",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Hợp làm công chức, quản trị nội bộ, lập kế hoạch, giám sát hoặc ngành vận tải, giao thông; vị trí và môi trường làm việc thường hay thay đổi hoặc phải đi công tác nhiều. Nên ưu tiên vai trò điều hành hậu trường hơn là đứng ra biểu diễn trước đám đông.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 534"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_18",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Hợp công việc đòi hỏi hành động dứt khoát như kỹ thuật cơ khí, kim loại, y khoa phẫu thuật, lực lượng kỷ luật hoặc quản trị tài chính khi có nguồn lực tốt. Nên rèn một tay nghề chuyên sâu để đứng vững qua các đợt thử thách và tránh hấp tấp khi áp lực dồn dập.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 531"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_19",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Phong cách làm việc trầm ổn, thực tế và đậm tính chuyên môn hơn, hợp công tác nội vụ, quản trị hành chính hoặc hoạch định tài chính trong môi trường có biến động nhẹ. Nên tập trung đào sâu nghiệp vụ cốt lõi và tránh đứng về phía bè phái khi có va chạm nội bộ.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 527–528"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_20",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Sức tự khởi nghiệp không mạnh, hợp phát triển trong tổ chức lớn, nối nền tảng gia đình hoặc làm truyền thông, quảng cáo, thương hiệu, nhưng dễ vất vả lo toan. Nên tránh đầu cơ mạo hiểm và giữ lời nói cẩn trọng để bớt thị phi.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 523"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_21",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Có khả năng phát triển mạnh về thương mại, tài chính hoặc công nghiệp khi có đội ngũ hỗ trợ vững; ngược lại nếu đặt mục tiêu quá cao so với vốn liếng sẽ dễ lúng túng và gặp đối thủ sao chép. Nên đối chiếu kỹ năng lực tài chính trước khi mở rộng quy mô.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 520"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_22",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Ít thiên về kế thừa cơ nghiệp gia đình mà tự đi lên qua công việc mang màu sắc nghệ thuật, truyền thông, quảng cáo hoặc mở rộng giao thương với nước ngoài khi gặp thế thuận. Nên chọn làm việc trong tổ chức bài bản trước khi nghĩ đến mở rộng quy mô riêng.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 540–541"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_23",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Hợp các vị trí đòi hỏi bản lĩnh điều hành, quản lý thuế vụ, kỷ luật hoặc kinh doanh đa mảng khi có trợ lực tốt; nhưng nếu tài chính eo hẹp dễ gặp khó xoay vòng vốn. Nên tập trung vào ngành chủ lực và giữ quỹ dự phòng ổn định trước khi mở thêm hướng phụ.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 542"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_24",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Thuận phát triển ở môi trường xa quê hoặc hợp tác với đối tác nước ngoài; thường cần xây dựng vị thế và học thức trước rồi thu nhập mới theo sau. Nên hoàn thành dứt điểm từng dự án để tránh đầu voi đuôi chuột và biết dừng đúng lúc khi đã có lợi.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 544"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_25",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Hợp hợp tác làm ăn, giữ vai trò quản lý tài chính, hậu cần hoặc công tác cơ quan khi có quý nhân nâng đỡ; ngược lại khi thiếu người đồng lòng rất dễ chịu áp lực và bị chèn ép. Nên chọn kỹ đối tác có uy tín và giữ hồ sơ công việc minh bạch.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 535–536"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_26",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Công việc nhiều biến động hoặc dễ kiêm nhiệm vài đầu việc cùng lúc, đặc biệt hợp ngành luôn đổi mới như công nghệ, điện tử, kiểm tra giám sát; đôi lúc hay vướng lời đồn. Nên tích lũy bằng cấp, thâm niên vững vàng và hạn chế đôi co khi gặp tin đồn vô căn cứ.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 547"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_27",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Có năng lực tự gánh vác một mảng công việc độc lập; hợp kinh doanh không đầu cơ, chuyển ngành tạo bước tiến hoặc làm kỹ thuật chuyên môn khi nhiều va chạm. Nên chú trọng bồi đắp bằng cấp, thâm niên vì thu nhập gắn chặt với vị thế chuyên môn.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 549"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_28",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Không nặng về thừa kế cơ nghiệp sẵn có mà hợp tự tạo dựng từ tay trắng, mang nhiều nét nghệ thuật, âm nhạc, thẩm mỹ hoặc dịch vụ trải nghiệm. Nên rèn phong cách cá nhân riêng biệt và giữ sự kiên trì qua những giai đoạn đầu còn chông chênh.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 534"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_29",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Tính thực hành và khả năng quản lý tài chính vẫn rõ nét nhưng ít tham vọng nóng vội hơn; dù vậy vẫn cần đề phòng kiểu kiếm lợi nhanh dễ dẫn tới thất bại nhanh. Nên tránh chạy theo lợi nhuận bất thường và kiên trì xây nền kỹ năng bền vững.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 531"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_30",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Thiên mạnh về công tác đối ngoại, giao tiếp, quảng bá, truyền thông hoặc hợp tác với đối tác nước ngoài; gặp thế thuận dễ nổi danh nhờ khả năng ăn nói và thuyết phục. Nên trau dồi ngoại ngữ, tránh phô trương quá đà khi điều kiện chưa chín muồi.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 528"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_31",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Hay có xu hướng hợp tác làm ăn nhiều mảng và thích dùng mưu lược trong môi trường công sở, nhưng nếu dàn trải quá rộng hoặc thiếu đồng đội ủng hộ sẽ chỉ đẹp bề ngoài. Nên tập trung vào một hướng mũi nhọn và ứng xử thẳng thắn để giảm tranh chấp phe nhóm.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 550"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_32",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Hợp làm trong doanh nghiệp lớn ở mảng kế hoạch, kế toán, kiểm soát, bán lẻ hoặc truyền thông; công việc thường đòi hỏi chịu khó, hay phải xoay xở khi gặp trắc trở. Nên ưu tiên môi trường rõ quy trình thay vì nhảy việc theo cảm tính.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 523–524"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_33",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Rất hợp ngành tiêu dùng, dịch vụ trải nghiệm, giải trí hoặc mô hình có nhiều nhân sự dưới quyền; có sức thu hút nhưng đôi khi yếu khâu tổ chức và hợp tác khó bền. Nên chú trọng chia sẻ quyền lợi minh bạch với cộng sự và siết chặt kỷ luật vận hành.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 521"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_34",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Thường phải vượt qua giai đoạn khởi đầu chậm chạp rồi mới bật lên; hợp nghề tự do, nghệ thuật, ẩm thực, ca hát hoặc công việc dùng lời nói, giao tiếp. Nên giữ thái độ kín đáo khi gặp cơ hội bất ngờ và tuân thủ chặt quy định pháp lý để tránh rắc rối.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 543–544"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_35",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Sự nghiệp thường vất vả, nhiều việc phải tự tay làm lấy; hợp theo hướng kỹ thuật, kỹ sư hoặc kết hợp sản xuất với thương mại hơn là hùn hạp vốn dễ mất hòa khí. Nên ưu tiên năng lực chuyên môn cá nhân và tách bạch tiền bạc khi hợp tác.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 545"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_36",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Hợp làm công chức, tổ chức lớn, mảng giám sát, pháp lý hoặc dịch vụ giải quyết rắc rối cho người khác; tự kinh doanh sớm dễ sai kế hoạch nếu thiếu thâm niên và học vị. Nên đầu tư bằng cấp, kinh nghiệm vững vàng và tránh đứng ra đối đầu trực diện.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 547"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_37",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Hợp môi trường kỷ luật nghiêm, lực lượng chuyên trách, công nghiệp kỹ thuật hoặc ngành xét nghiệm, ẩm thực, nhưng trong đời khó tránh ít nhất một lần vấp ngã lớn. Nên chuẩn bị phương án dự phòng rủi ro và giữ an toàn lao động, pháp lý ở mức cao nhất.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 536"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_38",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Hay có cảm giác công việc thực tế chưa khớp hẳn với sở thích ban đầu và thường phải tự lập từ sớm, nhưng nếu kiên trì bám trụ thì từ trung niên trở đi dễ vững vàng. Nên chấp nhận học hỏi từ việc nền tảng trước khi tìm cách đổi hướng theo đam mê.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 532–534"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_39",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Hay muốn nhúng tay vào nhiều mảng khác nhau, giỏi mở ý tưởng nhưng dễ thiếu kiên nhẫn giữ thành quả; hợp ngành kỹ thuật, kỷ luật hoặc kinh doanh khi có người trợ giúp thực tế. Nên chọn đúng sở trường cốt lõi thay vì ôm đồm nhiều việc cùng lúc.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 531–532"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_40",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Danh dự và uy tín nghề nghiệp luôn đứng trước lợi ích vật chất, rất hợp nghề chuyên môn, nghiên cứu ứng dụng, y dược, bảo hiểm hoặc xây dựng thương hiệu cá nhân. Nên kiên trì tạo dấu ấn uy tín lâu dài thay vì chạy theo lợi ích ngắn hạn.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 527"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_41",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Phổ biến là hợp ngành kỹ thuật, công nghiệp hoặc kỷ luật; chỉ khi nguồn vốn và cơ hội hội đủ mới thuận bứt lên mạnh ở mảng tài chính, thương mại. Nên giữ tác phong cẩn trọng, tránh đánh cược vào thời cơ rủi ro khi kinh nghiệm chưa đủ dày.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 538–539"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_42",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Hợp làm công ăn lương trong cơ quan, doanh nghiệp lớn hoặc phát triển từ cơ sở sẵn có; nếu vội kinh doanh mạo hiểm hay đầu cơ rất dễ gặp tổn thất nặng và vướng thị phi. Nên ưu tiên giữ nền tảng ổn định và tránh chạy theo các kèo đầu tư rủi ro.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 524"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_43",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Thường đảm nhận vai trò phó tướng nhưng thực tế lại gánh vác công việc chính, sự thăng trầm hay chịu ảnh hưởng từ hoàn cảnh bên ngoài hơn là ý muốn cá nhân. Nên hợp tác với nhóm mạnh và nắm giữ vị trí lõi trong khâu vận hành hoặc theo nghề chuyên môn.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 521"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_44",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Dù có khả năng tự gánh vác công việc, vẫn hợp đứng hậu trường, xử lý nghiệp vụ bảo mật, tư vấn hoặc công việc dùng lời nói hơn là phô bày trước công chúng. Nên giữ kín kế hoạch nghề nghiệp, tích lũy thâm niên và tránh va chạm thị phi không cần thiết.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 547"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_45",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Có tố chất quản trị nhân sự, điều hành sản xuất, tài chính hoặc thiết kế kỹ thuật với ý tưởng riêng dễ được ghi nhận; nhưng nếu đầu cơ nóng vội rất dễ được nhanh mất nhanh. Nên rèn thêm sự mềm mỏng trong quản lý và ưu tiên chuyên môn vững thay vì đầu cơ.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 548"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_46",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Hợp theo thương mại, giao dịch tài chính hoặc đầu tư quỹ hơn là đi đường chính trường nơi dễ bị kẹt giữa các phe phái; năng lực tự lập khá rõ nếu gặp môi trường minh bạch. Nên rèn kỷ luật quản trị rủi ro và tránh các mô hình mập mờ về pháp lý.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 536"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_47",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Thường phải trải qua một cú vấp lớn rồi mới chuyển hướng sang ngành phù hợp hơn; hợp đứng vị trí hỗ trợ, dựa vào nguồn lực sẵn có hoặc sống bằng một nghề kỹ thuật vững. Nên trau dồi tay nghề vững vàng và tránh quá so đo tiểu tiết mà bỏ lỡ cơ hội lớn.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 551"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_48",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Công việc thường phải thay đổi môi trường, di chuyển nhiều hoặc đi qua nhiều lần điều chỉnh trước khi ổn định, có khi rẽ sang lĩnh vực ít phổ biến. Nên chủ động tích lũy kỹ năng đa dụng và giữ sự kiên nhẫn trong giai đoạn đầu tự lập.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 534"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_49",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Rất hợp công tác tài chính, ngân sách, quản trị nguồn lực hoặc lĩnh vực kỹ thuật, kỷ luật có quy mô lớn; càng qua rèn luyện thực tế càng dễ đảm nhận vị trí trọng yếu. Nên kiên trì nâng chuẩn chuyên môn và tận dụng tốt nền tảng sẵn có của tổ chức.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 530"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_50",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Hợp mảng nội vụ, quản trị hành chính, hoạch định tài chính hoặc công việc dịch vụ mang tính luân chuyển; gặp điều kiện thuận dễ được cả tiếng lẫn miếng, còn thiếu nền dễ chỉ có hư danh. Nên giữ lập trường rõ ràng và tránh thay đổi quyết định quá nhanh.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 527–528"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_51",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Hợp các ngành có tính mở lối hoặc dùng phong cách vận hành khác biệt để tạo chỗ đứng; thường thích hợp tác làm ăn nhưng dễ đổi hướng giữa chừng. Nên giữ nguyên tắc minh bạch về tiền bạc để tránh rắc rối và chốt rõ cam kết trước khi chung vốn.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 542"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_52",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Khó giữ nguyên nền tảng cũ mà thường phải tự gầy dựng lại, hợp các ngành dùng lời nói như truyền thông, pháp lý, bán lẻ hoặc tư vấn. Nên tránh đầu cơ mạo hiểm và rèn cách trình bày mạch lạc để giảm hiểu lầm, tranh cãi nơi công sở.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 524"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_53",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Sở trường nổi bật là quản trị con người và điều hành đội nhóm, nhưng dễ vất vả vì phải gánh thêm nhiệm vụ, bị đồng nghiệp cạnh tranh hoặc vài lần đổi nghề mới ổn định. Nên lắng nghe cấp dưới để tránh độc đoán và không quyết định công việc theo cảm xúc.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 521–522"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_54",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Công việc thường gắn với giao tiếp, xã giao và mở rộng sang nhiều mảng khác nhau, nhưng dễ vất vả, có bước ngoặt gãy gọn nếu thiếu nguồn lực vững. Nên chọn lọc đối tác tin cậy và tuân thủ nghiêm quy định pháp luật để tránh vướng rắc rối kiện tụng.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 536–537"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_55",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Quan Lộc",
+      "y_chinh": "Thường có khát vọng tự chủ mạnh nên đôi lúc bớt thận trọng, dễ sa vào kế hoạch phô trương thiếu nền tảng thực tế nếu không có người góp ý tỉnh táo. Nên ưu tiên phát triển từng bước vững vàng trên nền sẵn có thay vì vội tách ra làm lớn một mình.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 539"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_56",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Quan Lộc",
+      "y_chinh": "Có tinh thần trách nhiệm cao và đảm đương được cả nội vụ lẫn đối ngoại, nhưng ít cơ hội đứng mũi chịu sào độc lập và nhiệm vụ hay thay đổi. Nên phát huy thế mạnh phối hợp trong tổ chức sẵn có, đồng thời sẵn sàng thích nghi khi tự lập phương xa.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 533"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_57",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Quan Lộc",
+      "y_chinh": "Hợp làm tài chính, kinh doanh theo xu hướng mới hoặc hợp tác nhiều mảng cùng lúc, dễ tạo nguồn thu lớn nhưng cũng dễ bận rộn quanh năm và dao động mạnh nếu chạy theo lợi nhuận nóng. Nên giữ chuẩn mực nghề nghiệp minh bạch để bảo vệ thành quả lâu dài.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 530"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_58",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Quan Lộc",
+      "y_chinh": "Nổi bật về khả năng ăn nói, ngoại giao, truyền thông, giảng dạy, pháp lý hoặc làm việc với đối tác nước ngoài; càng chọn nghề dùng lời nói giải quyết vấn đề càng dễ thuận. Nên trau dồi ngoại ngữ và giữ sự điềm tĩnh để tránh áp lực hay tranh cãi không đáng có.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 528–529"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_59",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Quan Lộc",
+      "y_chinh": "Hợp vai trò quản lý chi nhánh, đại lý thương hiệu, công tác tài chính hoặc kỹ thuật hơn là tự đứng đầu toàn bộ cơ nghiệp; nếu thiếu đồng thuận thì hợp tác dễ rạn nứt. Nên phát huy thế mạnh điều phối thực tế và chọn đối tác có cùng tiêu chuẩn làm việc.",
+      "linh_vuc": [
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 545"
+    },
+    {
+      "ma": "TCC_QUAN_LOC_60",
+      "cung": "Quan Lộc",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Quan Lộc",
+      "y_chinh": "Dễ kiêm nhiều vai trò, hợp tư vấn, đối ngoại, kiểm soát tài chính, kỹ thuật điện tử hoặc việc cần phân tích chuyên sâu; vị trí thường hay luân chuyển. Nên xây uy tín chuyên môn trước rồi thu nhập sẽ tăng theo và tránh bỏ dở khi gặp trở ngại.",
+      "linh_vuc": [
+        "cong_viec",
+        "hoc_hanh"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 524–525"
+    }
+  ]
 }

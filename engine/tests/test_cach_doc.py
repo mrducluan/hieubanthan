@@ -114,6 +114,7 @@ def test_gap_nhau_chi_ghep_nhan():
 
 
 def test_trung_chau_cung_rong_va_tra_duoc_khi_co(monkeypatch):
+    monkeypatch.setattr(tuvi_phai_kb, "_trung_chau_cung", lambda: {"tinh_he_cung": []})
     assert tuvi_phai_kb.tra_trung_chau_cung("Quan Lộc", ["Tham Lang"], "Dần") is None
     kho = {"tinh_he_cung": [{"ma": "TCC_QL_01", "cung": "Quan Lộc", "chinh_tinh": ["Tham Lang"], "cung_chi": ["Dần", "Thân"],
                              "ten": "Tham Lang ở Dần, Thân, cung Quan Lộc", "y_chinh": "Lời thử.", "linh_vuc": ["cong_viec"],
