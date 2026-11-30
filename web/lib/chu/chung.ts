@@ -79,6 +79,8 @@ export const CHU_CHUNG = {
   "chia_se.xong_dat": { nhom: CS, nhan: "Nút chia sẻ thẻ xông đất theo năm (không kèm tuổi gia chủ)", mac_dinh: "Gửi cả nhà xem tuổi xông đất", en: "Invite others to check first-footer ages", toi_da: 40 },
 
   "doc.vi_sao": { nhom: BD, nhan: "Nút mở căn cứ (thuật ngữ) dưới mỗi hộp / câu trả lời", mac_dinh: "Vì sao nói vậy", en: "Why we say this", toi_da: 30 },
+  "doc.theo_sach": { nhom: BD, nhan: "Chip cạnh nút căn cứ khi chương có căn cứ theo sách ({ten} = tên sách ngắn)", mac_dinh: "Theo {ten}", en: "Per {ten}", toi_da: 60 },
+  "doc.tom_y_bbt": { nhom: BD, nhan: "Ghi chú dưới mỗi căn cứ theo sách", mac_dinh: "Ban biên tập tóm ý, không chép nguyên văn", en: "Editorial summary, not a quotation", toi_da: 60 },
   "doc.tai_anh": { nhom: BD, nhan: "Nút tải ảnh lá số / tứ trụ", mac_dinh: "Tải ảnh", en: "Download image", toi_da: 30 },
 
   // NT-1: lá số người thân lưu trên máy. Câu cam kết "Chỉ lưu trên máy này…" giữ trong code (lib/nguoi-than.ts).

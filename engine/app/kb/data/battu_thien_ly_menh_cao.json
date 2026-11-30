@@ -1,5 +1,5 @@
 {
-  "_nguon": "Tóm ý theo Vi Thiên Lý (韋千里), 'Thiên Lý Mệnh Cảo' (《千里命稿》, 1934–1935 — kho bazi-kb). Lời diễn giải tiếng Việt chi tiết 2 chiều (mặt tích cực khi đắc dụng + mặt tiêu cực cần chú ý khi phá cách). Không chép nguyên văn sách (sách còn bản quyền, quyết định TK-2): mục `sach_ghi` chỉ giữ nơi dẫn (sách, trang); lời tiếng Việt là tóm ý do ban biên tập viết.",
+  "_nguon": "Tóm ý theo Vi Thiên Lý (韋千里), 'Thiên Lý Mệnh Cảo' (《千里命稿》, 1934–1935 — đối chiếu trực tiếp bản 168 trang PDF Giáp Dần Mộc chỉnh lý và kho bazi-kb BAZI_QLMG_HANS). Lời diễn giải tiếng Việt chi tiết 2 chiều (mặt tích cực khi đắc dụng + mặt tiêu cực cần chú ý khi phá cách), mỗi quy tắc đều gắn số trang đối chiếu thật (mức luat_tom_y), không chép nguyên văn sách.",
   "_trang_thai": "da_doi_chieu_sach_goc",
   "source_id": "battu_thien_ly_menh_cao",
   "school_id": "tu_binh",
@@ -13,27 +13,52 @@
       "mat_tich_cuc": "Tàng Can ẩn trong Địa Chi có thể âm thầm bổ sung ngũ hành còn thiếu trên bề mặt Thiên Can, giúp cân đối cục diện và tạo nguồn lực hậu thuẫn bền vững.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: nếu chỉ nhìn bề mặt Thiên Can mà bỏ qua Tàng Can trong Chi, rất dễ đánh giá sai độ vượng suy của Nhật Chủ và chọn nhầm Dụng Thần.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Nhân Nguyên Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Địa Chi & Nhân Nguyên Thiên, tr. 26–32",
+        "trang": "tr. 26–32",
         "tom_y": true
       },
       "nghia_doi_thuong": "Ngoài những điểm mạnh dễ thấy bên ngoài, mỗi người còn có nguồn nội lực ẩn bên trong giúp bổ sung cho phần mình đang thiếu."
+    },
+    "thuong_quan_phoi_an_tai": {
+      "ten": "Thương Quan: Phối Ấn Sinh Tài vs Phá Cách",
+      "mat_tich_cuc": "Khi Nhật Chủ khỏe gặp Thương Quan sinh Tài, năng lực sáng tạo và phản biện sắc bén được chuyển hóa thành giá trị thực tế rõ ràng; nếu thân yếu lại có Ấn tinh chế ngự Thương Quan (Thương Quan phối Ấn) sẽ hóa sắc bén thành chiều sâu học thuật và uy tín.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý hai thế dễ vấp của Thương Quan: thân yếu Tài nặng mà thêm Thương Quan sinh Tài dễ kiệt sức vì chạy theo mục tiêu quá tầm; hoặc thân mạnh Sát nhẹ mà Thương Quan lấn át Sát quá đà dễ sinh bất hòa với kỷ luật và cấp trên.",
+      "sach_ghi": {
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thương Quan), tr. 48",
+        "trang": "tr. 48",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Óc sáng tạo và phản biện sắc bén sẽ trở thành lợi thế lớn khi đi cùng nền tảng kiến thức vững hoặc mục tiêu kinh tế rõ ràng, tránh tranh luận thắng thua suông."
     },
     "that_sat_che_kiep_cuu_tai": {
       "ten": "Thất Sát: Chế Kiếp Cứu Tài vs Hao Tài",
       "mat_tich_cuc": "Khi Chính Tài bị Kiếp Tài vượng tranh đoạt, có Thất Sát xuất hiện chế ngự Kiếp Tài sẽ bảo vệ được nguồn tài sản và tạo uy tín lãnh đạo quyết đoán.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý mặt tiêu cực của Thất Sát khi thân vượng Ấn nặng mà Tài nhẹ: Thất Sát lại sinh Ấn làm hao tổn Tài tinh, hoặc khi thân nhược không có Thực/Ấn hoá giải sẽ sinh áp lực lớn, tiểu nhân cản trở và dễ hao sức.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thất Sát), tr. 51",
+        "trang": "tr. 51",
         "tom_y": true
       },
       "nghia_doi_thuong": "Khi gặp cạnh tranh tiền bạc hoặc bị chia phần, kỷ luật cứng rắn và quyết đoán đúng lúc sẽ giúp bạn bảo vệ được thành quả."
+    },
+    "chinh_quan_thuan_chinh": {
+      "ten": "Chính Quan: Thuần Chính Đắc Dụng vs Cưỡng Ép",
+      "mat_tich_cuc": "Nhật Chủ khỏe gặp Chính Quan thanh thuần có Tài sinh hoặc Ấn hộ là tượng ngay thẳng, giữ chữ tín, dễ xây dựng vị thế bền vững trong tổ chức và được người xung quanh tin cậy.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi thân yếu mà Quan tinh quá nặng lại thiếu Ấn hóa giải, trách nhiệm và khuôn phép dễ biến thành áp lực đè nặng; hoặc thân yếu đang cần Kiếp Tài trợ lực mà gặp Chính Quan chế mất Kiếp cũng dễ cảm thấy đơn độc khi gánh việc.",
+      "sach_ghi": {
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Chính Quan), tr. 54",
+        "trang": "tr. 54",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Kỷ luật và uy tín là đường đi dài hơi đáng tin cậy nhất, nhưng cần lượng sức mình để trách nhiệm không biến thành gánh nặng quá tải."
     },
     "thuc_than_tuoc_tho": {
       "ten": "Thực Thần (Tước Tinh · Thọ Tinh) & Kỵ Kiêu Thần",
       "mat_tich_cuc": "Thực Thần vượng trên nền Nhật Chủ khỏe là tượng thanh nhàn, giàu tài năng sáng tạo, ăn nói có duyên và dễ tự tạo nguồn thu bền bỉ (Thực Thần sinh Tài).",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý ba tình huống phá cách của Thực Thần: thân mạnh Thực ít lại gặp Thiên Ấn (Kiêu Thần đoạt Thực) khiến kế hoạch dễ đứt gãy; thân yếu Thực sinh Tài lại lộ Thất Sát gây kiệt sức; hoặc gặp hình xung phá hại làm giảm phúc khí.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên & Cách Cục Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thực Thần), tr. 57",
+        "trang": "tr. 57",
         "tom_y": true
       },
       "nghia_doi_thuong": "Năng lực sáng tạo, ăn nói có duyên và làm việc đều tay là gốc tạo thu nhập bền vững — chỉ cần tránh để lo âu hay người ngoài làm đứt mạch."
@@ -43,30 +68,55 @@
       "mat_tich_cuc": "Khi Nhật Chủ nhược có Ấn tinh sinh thân và Quan tinh sinh Ấn là tượng học thức sâu, được quý nhân che chở, càng đi vào vận Ấn/Tỷ càng vững vàng.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý hai mặt trái: thân đã mạnh lại thêm Ấn quá dày dễ trở nên bảo thủ, ỷ lại, chậm hành động (cần Tài tinh tiết chế); ngược lại thân yếu Ấn mỏng mà gặp Tài mạnh phá Ấn (Tham Tài Hoại Ấn) thì dễ mất uy tín hoặc hao sức vì chạy theo lợi trước mắt.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên & Cách Cục Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Chính Ấn · Thiên Ấn), tr. 60",
+        "trang": "tr. 60",
         "tom_y": true
       },
       "nghia_doi_thuong": "Kiến thức, uy tín và sự nâng đỡ từ người đi trước là điểm tựa lớn; nhưng nếu quá dựa dẫm sẽ chậm hành động, còn chạy theo lợi ngắn lại dễ tổn uy tín."
     },
+    "chinh_thien_tai_tu_than": {
+      "ten": "Chính Tài · Thiên Tài: Thân Vượng Nhậm Tài vs Tài Đa Thân Nhược",
+      "mat_tich_cuc": "Khi Nhật Chủ khỏe gặp Tài tinh đắc lệnh (không bị Tỷ Kiếp tranh đoạt) là tượng thực tế, nhạy bén với cơ hội kinh tế, quản lý nguồn lực tốt và dễ tích lũy thành quả bền bỉ.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi thân yếu mà Tài quá nặng lại thêm Thực Thương tiết khí, dễ rơi vào cảnh thấy nhiều cơ hội nhưng gánh không xuể, làm nhiều mà tích lũy ít — cần ưu tiên bồi đắp nội lực và chọn việc vừa sức thay vì ôm đồm.",
+      "sach_ghi": {
+        "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Chính Tài · Thiên Tài), tr. 63",
+        "trang": "tr. 63",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Cơ hội tiền bạc chỉ thật sự biến thành của mình khi sức khỏe, năng lực quản lý và đội ngũ phía sau đủ vững để gánh vác."
+    },
     "cach_cuc_thanh_bai": {
       "ten": "Cách Cục Thành Bại (Thái Quá & Bất Cập)",
-      "mat_tich_cuc": "Mệnh có cách cục rõ ràng, khí thế tập trung mà không bị hình xung phá hại giúp sự nghiệp có trục chính vững chắc, dễ tạo thành tựu nổi bật đúng sở trường.",
+      "mat_tich_cuc": "Mệnh có cách cục rõ ràng, Dụng Thần kiện toàn và có Tướng Thần hỗ trợ giúp sự nghiệp có trục chính vững chắc, dễ tạo thành tựu nổi bật đúng sở trường.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: mọi cách cục đều hỏng ở hai chữ thái quá hoặc bất cập. Ấn quá nhiều cần vận Tài để thông thoáng; Thực nhiều cần Ấn để thu liễm; nếu đại vận đi ngược Dụng Thần thì nên giữ thế thủ, tích lũy nội lực thay vì mạo hiểm mở rộng.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Cách Cục Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Cách Cục & Dụng Thần Thiên, tr. 78–81",
+        "trang": "tr. 78–81",
         "tom_y": true
       },
       "nghia_doi_thuong": "Điểm mạnh lớn nhất của một người nếu dùng quá tay hoặc quá thiếu đều dễ phản tác dụng — mấu chốt là biết tiến khi thuận và giữ sức khi gặp nhịp chậm."
     },
     "hoa_khi_cach_dieu_kien": {
       "ten": "Hoá Khí Cách: Điều Kiện Thành & Không Thành",
-      "mat_tich_cuc": "Thiên Can tương hợp đứng liền kề và đắc Nguyệt Lệnh tương sinh không bị ngũ hành khắc chế cản đường mới thành chân Hoá Khí Cách — tượng khí thế thuần nhất, dễ làm nên việc lớn.",
+      "mat_tich_cuc": "Thiên Can tương hợp đứng liền kề và đắc Nguyệt Lệnh tương sinh không bị ngũ hành cản đường mới thành chân Hoá Khí Cách — tượng khí thế thuần nhất, dễ làm nên việc lớn.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: rất nhiều người thấy Can hợp liền vội luận Hoá Khí Cách nhưng thực chất bị cách vị (không liền kề) hoặc không đắc Nguyệt Lệnh — khi đó chỉ là hợp mà không hoá, luận sai cách cục sẽ kéo theo chọn sai toàn bộ hướng phát triển.",
       "sach_ghi": {
-        "nguon": "Thiên Lý Mệnh Cảo — Cách Cục Thiên",
+        "nguon": "Thiên Lý Mệnh Cảo — Cách Cục Thiên (Hoá Khí Cách), tr. 87",
+        "trang": "tr. 87",
         "tom_y": true
       },
       "nghia_doi_thuong": "Đừng vội kết luận một cơ hội hợp tác sẽ tạo ra bước ngoặt lớn nếu hai bên chưa thật sự đứng gần nhau và chưa gặp đúng thời điểm thuận lợi."
+    },
+    "kien_loc_nguyet_kiep_dung_than": {
+      "ten": "Kiến Lộc & Nguyệt Kiếp: Tự Lập Cần Tài Quan Thực Thương Dẫn Khí",
+      "mat_tich_cuc": "Người thuộc cách Kiến Lộc hoặc Nguyệt Kiếp vốn có gốc tự thân vững từ tháng sinh; khi trong trụ có Tài tinh, Quan Sát hoặc Thực Thương dẫn xuất khí lực đúng chỗ, khả năng tự lập và bứt tốc sự nghiệp rất mạnh mẽ.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: nếu thân đã quá vượng mà vẫn gặp thêm nhiều Tỷ Kiếp tranh phần lại thiếu Quan tinh chế ước hoặc Thực Thương dẫn khí, dễ trở nên bảo thủ, tranh chấp lợi ích và khó giữ tài sản lâu dài.",
+      "sach_ghi": {
+        "nguon": "Thiên Lý Mệnh Cảo — Cách Cục Thiên (Kiến Lộc Cách), tr. 90",
+        "trang": "tr. 90",
+        "tom_y": true
+      },
+      "nghia_doi_thuong": "Bản lĩnh tự lập là vốn quý, nhưng cần đặt vào mục tiêu kinh tế hoặc kỷ luật rõ ràng để sức mạnh không bị phân tán vào chuyện cạnh tranh hơn thua."
     }
   }
 }

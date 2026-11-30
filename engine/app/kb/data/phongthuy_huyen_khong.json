@@ -3122,18 +3122,19 @@
   "_nguon_81": "81 tổ hợp sơn tinh – hướng tinh có thứ tự (sơn = người ở & sức khoẻ, hướng = tiền bạc & công việc). Nghĩa gốc: Huyền Không Tử Bạch Quyết, Phi Tinh Phú, Thẩm Thị Huyền Không Học (cổ thư công cộng) — viết lại trung tính, lời cảnh báo không doạ: không điểm số, không tên bệnh, không vật phẩm, không dự báo ốm đau. kich_hoat: sao lưu niên bay tới cung thì năm đó nên chủ động hơn (chu_dong) / là năm thuận (thuan). Nháp AI, chờ đối chiếu.",
   "_an_toan": "Lưu ý an toàn (Q-lửa điện, 2026-10-22): bộ tài liệu Drive ghi 'trúng độc', 'tai nạn lửa điện', tên bệnh trong domain_impacts; ở đây viết lại thành lời nhắc chăm nhà cẩn thận hơn (lửa, điện, nước, vật nhọn, ẩm mốc, lối đi) theo ngũ hành cặp sao — không dự báo, không doạ. Lời mở đầu dùng chung: phongthuy_kb.mau_an_toan.",
   "doi_chieu": {
-    "ngay": "2026-11-12",
+    "ngay": "2026-11-29",
     "test": "tests/test_phongthuy_nguon.py",
     "the_quai": {
       "khop_thanh_nang_ao_ngu": 12,
-      "ghi_chu": "12/24 sơn của bảng thế tinh (Khôn Nhâm Ất = 2; Cấn Bính Tân = 7; Tốn Thìn Hợi = 6; Giáp Quý Thân = 1) trùng bốn câu ai tinh của Thanh Nang Áo Ngữ bản Tứ khố; 12 sơn còn lại theo Thẩm thị, chưa có nguyên văn."
+      "ghi_chu": "12/24 sơn trùng Thanh Nang Áo Ngữ bản Tứ khố; 24/24 sơn đối chiếu ảnh bản in 1933 Tăng Quảng Thẩm Thị Huyền Không Học (đọc bằng VLM, can_doi_chieu=true chờ soát thủ công).",
+      "khop_tham_thi_1933": 24
     },
     "luu_nien_luu_nguyet": "khớp Hiệp Kỷ Biện Phương Thư (tam nguyên tử bạch năm, tháng)",
     "hai_muoi_bon_son": "khớp Hiệp Kỷ Biện Phương Thư",
     "chua_doi_chieu": [
-      "hạ quái / thế quái (Thẩm Thị Huyền Không Học)",
-      "nghĩa 81 cặp sao (Tử Bạch Quyết, Phi Tinh Phú, Huyền Không Bí Chỉ, Huyền Cơ Phú)",
-      "thành môn quyết, linh thần – chính thần (chưa có trong engine)"
+      "hạ quái / thế quái (Thẩm Thị Huyền Không Học — đã trích khẩu quyết 1933 bằng VLM, chờ chủ dự án soát thủ công)",
+      "thành môn quyết, linh thần – chính thần (đã trích bản 1933 bằng VLM, chờ chủ dự án soát thủ công)",
+      "20/81 cặp sao còn lại trong to_hop_81 chưa có nguyên văn cổ thư (đang giữ lời biên tập trung thực)"
     ]
   },
   "thanh_mon": {
@@ -3143,5 +3144,42 @@
     "phu": "Phó Thành Môn dùng được trong vận này — có thể tận dụng làm lối mở, cửa phụ thoáng.",
     "khong_dung": "Trong vận xây dựng này, cả hai cung kề hướng đều chưa đón được sao đương vận nên không dùng phép Thành Môn.",
     "luu_y": "Theo Thẩm Thị Huyền Không Học, Thành Môn chỉ dùng khi nhà thực sự có cửa phụ, lối rẽ hoặc khoảng thoáng ở đúng phía đó; nếu bị che kín hoặc nhiều khe trống xung quanh thì không tính."
+  },
+  "nguyen_tac_tham_thi_1933": {
+    "the_quai": {
+      "han": "子癸並甲申貪狼一路行壬卯乙未坤五位為巨門乾亥辰巽巳連戌武曲名酉辛丑艮丙天星說破軍寅午庚丁上右弼四星臨",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Khẩu quyết gốc 24 Sơn dùng khi nhà kiêm hướng sát ranh giới: Tý·Quý·Giáp·Thân dùng sao 1; Nhâm·Mão·Ất·Mùi·Khôn dùng sao 2; Càn·Hợi·Thìn·Tốn·Tỵ·Tuất dùng sao 6; Dậu·Tân·Sửu·Cấn·Bính dùng sao 7; Dần·Ngọ·Canh·Đinh dùng sao 9."
+    },
+    "thanh_mon": {
+      "han": "城門維何即向首一星之旁二卦也如天元龍之山向旁二卦天元爻中見有水光即為城門若與時相合則吉與時相違則凶若山向正逢旺運城門又吉則旺上加旺",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Thành Môn là hai cung kề hai bên cung Hướng; gặp sao đương vận thì mở cửa phụ/lối thoáng ở đó sẽ tăng mạnh sinh khí, còn gặp sao suy thì không nên dùng."
+    },
+    "hop_thap": {
+      "han": "一白坎與九紫離對二黑坤與八白艮對三碧震與七赤兌對四綠巽與六白乾對顛之倒之均得合十",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Bốn cặp cung đối diện nhau trong Lạc Thư (1–9, 2–8, 3–7, 4–6) luôn cộng bằng 10; toàn bàn Hợp Thập giúp dòng khí trong nhà thông suốt và hài hoà."
+    },
+    "linh_chinh": {
+      "han": "以無定飛星加臨於固定零正則相得而益彰反之而與零正相背縱得旺山旺向而無形中究不免減色耳",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Phương đương vượng của Vận (Chính Thần) ưa đất thực/nhà cao, phương đối diện (Linh Thần) ưa không gian thoáng/nước. Phi Tinh phải phối hợp hài hoà với cảnh quan thực tế bên ngoài thì mới phát huy hết lực tốt."
+    },
+    "tam_ban_quai": {
+      "han": "父母三般卦即一四七也二五八也三六九也至三般卦一二三也二三四也三四五也四五六也五六七也六七八也七八九也八九一也",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Phụ Mẫu Tam Ban Quái (1-4-7, 2-5-8, 3-6-9) và Liên Châu Tam Ban Quái (ba số liền nhau) là những cách cục khí mạch liên thông đều khắp các cung."
+    },
+    "that_tinh_da_kiep": {
+      "han": "總之真能打劫者要在所立之山向處處合吉耳",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 1)",
+      "y_doi_thuong": "Thất Tinh Đả Kiếp nhằm đón trước khí vượng của vận kế tiếp, nhưng điều kiện bắt buộc là các cung liên quan phải thực sự thông thoáng và hợp hình thế."
+    },
+    "hinh_khi_tich_duc": {
+      "han": "以上斷語陰陽二宅皆須心靈目巧形氣兼觀若拘拘呆法者不足語於玄空之道也但求地必先積德不善之家須慎用之",
+      "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 3)",
+      "y_doi_thuong": "Xem phong thủy phải linh hoạt, kết hợp cả hình thế không gian lẫn lý khí — không máy móc rập khuôn, và gốc rễ bền lâu nhất vẫn là giữ nếp sống thiện lành."
+    }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "_trang_thai": "ban_phu_en",
+  "ten_sach": {
+    "tham_thi": {
+      "day_du": "Shen's Xuan Kong Studies (1933)",
+      "ngan": "Shen's Xuan Kong"
+    },
+    "trach_van": {
+      "day_du": "Zhai Yun Xin An (You Xiyin, 1928)",
+      "ngan": "Zhai Yun Xin An"
+    }
+  },
+  "quy_tac": [
+    {
+      "ten": "Four Natal Mountain-Facing Structures",
+      "nghia_doi_thuong": "Each Period chart falls into one of four mountain-facing balances guiding how rooms and entrances work together.",
+      "mat_tich_cuc": "Prosperous Mountain and Facing aligns well with both occupancy and external openness.",
+      "mat_tieu_cuc_can_chu_y": "Reversed or double-star structures benefit from thoughtful interior layout rather than forcing exterior changes."
+    },
+    {
+      "ten": "Castle Gate Auxiliary Airflow",
+      "nghia_doi_thuong": "An adjacent sector holding Period-timely stars can serve as a helpful secondary opening.",
+      "mat_tich_cuc": "Keeping that adjacent passage bright and ventilated reinforces entrance qi.",
+      "mat_tieu_cuc_can_chu_y": "Only apply when an actual side door, corridor, or open space exists there."
+    },
+    {
+      "ten": "Sum-of-Ten and Three-Pattern Charts",
+      "nghia_doi_thuong": "Special whole-house star harmonies keep energy flowing smoothly across rooms.",
+      "mat_tich_cuc": "Naturally supportive flow across living and work zones.",
+      "mat_tieu_cuc_can_chu_y": "Keep central walkways open so circulation is not blocked."
+    },
+    {
+      "ten": "Boundary Bearing Verification (Ti Gua)",
+      "nghia_doi_thuong": "When a compass bearing sits near a 24-mountain boundary, verify measurements carefully.",
+      "mat_tich_cuc": "Accurate measurement prevents applying the wrong natal chart.",
+      "mat_tieu_cuc_can_chu_y": "Re-measure away from metal frames before making major renovation plans."
+    },
+    {
+      "ten": "Double-Trigger 2-5 Overlap at Entrance",
+      "nghia_doi_thuong": "When annual 5 or 2 overlaps natal 2-5 stars at the main door, keeping the entrance calm and clutter-free is top priority.",
+      "mat_tich_cuc": "Early maintenance and quiet routines easily keep daily life steady.",
+      "mat_tieu_cuc_can_chu_y": "Avoid major demolition or heavy renovation right at the entrance during this year."
+    },
+    {
+      "ten": "Monthly Five Yellow or Two Black at Kitchen",
+      "nghia_doi_thuong": "When monthly 5 or 2 visits the kitchen sector, pay extra care to stove, fire, and food hygiene.",
+      "mat_tich_cuc": "Keeping the kitchen clean and well-ventilated maintains smooth household rhythm.",
+      "mat_tieu_cuc_can_chu_y": "Double-check gas, electrical outlets, and avoid noisy kitchen repairs this solar month."
+    }
+  ]
+}

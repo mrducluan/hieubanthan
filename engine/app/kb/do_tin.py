@@ -45,9 +45,10 @@ SO: dict[str, dict] = {
     "battu_sach_ghi.json": {"mang": "battu", **_nv("tam_menh_thong_hoi.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
                                                 "SX-C: câu Tam Mệnh Thông Hội + Uyên Hải Tử Bình (thần sát, thập thần, lục thân, tính nết, thân thể) khớp kho nguồn")},
     "battu_dieu_hau.json": {"mang": "battu", **_nv("cung_thong_bao_giam.json", f"{_T}::test_dieu_hau_khop_nguyen_van_tung_o")},
-    "battu_thien_ly_menh_cao.json": {"mang": "battu", "muc": "truyen_thong",
-                                     "ghi_chu": "Đợt 3: 6 quy tắc Thập Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1934 — bazi-kb). "
-                                                "Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi tên thiên (Nhân Nguyên / Lục Thần / Cách Cục), chưa ghi số trang"},
+    "battu_thien_ly_menh_cao.json": {"mang": "battu", "muc": "luat_tom_y",
+                                     "ghi_chu": "10 quy tắc Thập Thần, Dụng Thần & Cách Cục 2 chiều rút ý từ Thiên Lý Mệnh Cảo (Vi Thiên Lý, 1935 — bazi-kb BAZI_QLMG_HANS); mọi quy tắc đã đối chiếu số trang bản in thật (tr. 26–90), không chép nguyên văn chữ Hán"},
+    "battu_trich_thien_tuy_bo_chu.json": {"mang": "battu", "muc": "luat_tom_y",
+                                          "ghi_chu": "14 quy tắc 2 chiều (12 nguyên cục + 2 Tuế Vận) + 14 ca mẫu rút ý từ Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937); số trang do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn trong fixtures/nguon); mỗi luật ≤ 10 % trên 1.000 lá (test); bản phủ en/"},
     "battu_kb.json": {"mang": "battu", "muc": "tom_y_co_thu", "phan": {
         "co_tho": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_tho_nhat_chu_khop_nguyen_van_uyen_hai"),
         "co_van_thap_than": _nv("uyen_hai_tu_binh.json", f"{_T}::test_co_van_thap_than_khop_nguyen_van_uyen_hai"),
@@ -94,6 +95,8 @@ SO: dict[str, dict] = {
                                         "ghi_chu": "PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang"},
     "tuvi_tu_van_thai_tue.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                   "ghi_chu": "Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb)"},
+    "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "truyen_thong",
+                                    "ghi_chu": "TẠM TẮT khỏi bài luận (2026-11-30, chủ dự án) — 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/"},
     "tuvi_sao_luu_kb.json": {"mang": "tuvi", "muc": "truyen_thong"},
     "tuvi_y_bo_sung.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "rút ý lời giảng hiện đại, viết lại (TV-YBS)"},
     "tuvi_doi_song_kb.json": {"mang": "tuvi", "muc": "bien_tap"},
@@ -158,11 +161,19 @@ SO: dict[str, dict] = {
                              "tests/test_huyen_khong_tham_thi.py::test_to_hop_81_sach_qua_bo_kiem_sx_c",
                              "Chặng 1 (đã soát nghĩa từng câu): 61/81 tổ hợp sao có câu nguyên văn Huyền Không Bí Chỉ / Tử Bạch Quyết / Phi Tinh Phú qua bộ kiểm SX-C3 (20 cặp còn lại giữ lời biên tập trung thực); "
                              "Thành Môn Quyết + Hạ Quái/Thế Quái đối chiếu đồ bàn Thẩm Thị (huyen_khong_tham_thi.json)"),
+            "the_quai": {"muc": "nhap_ai_cho_duyet",
+                         "ghi_chu": "Khẩu quyết 挨星口訣 24 sơn trích từ ảnh bản in 1933 (tham_thi_huyen_khong_1933.json); đã thêm test tách khẩu quyết 24/24 sơn so THE_TINH; can_doi_chieu=true chờ soát thủ công"},
+            "thanh_mon": {"muc": "nhap_ai_cho_duyet",
+                          "ghi_chu": "Trích 論城門 bản in 1933 (tham_thi_huyen_khong_1933.json); can_doi_chieu=true chờ soát thủ công"},
+            "nguyen_tac_tham_thi_1933": {"muc": "nhap_ai_cho_duyet",
+                                         "ghi_chu": "7 nguyên tắc cốt lõi trích từ ảnh bản in 1933 (chỉ chính văn Thẩm Trúc Nhưng); can_doi_chieu=true chờ soát thủ công"},
         },
     },
     "phongthuy_doi_song.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_do_thi.json": {"mang": "phongthuy", "muc": "bien_tap"},
     "phongthuy_hoi_gi_kb.json": {"mang": "phongthuy", "muc": "bien_tap"},
+    "phongthuy_tham_thi_trach_van.json": {"mang": "phongthuy", "muc": "luat_tom_y",
+                                          "ghi_chu": "6 quy tắc rút ý từ Thẩm Thị Huyền Không Học (1933) và Trạch Vận Tân Án (1928): 4 cho chế độ Học thuật (thế quái, Hợp Thập · Tam Ban, Thành Môn, bốn cục), 2 cho bản Đời sống (2–5 trùng điệp ở cung cửa, Nguyệt Hoàng táo); số trang do người nạp ghi, chưa kiểm được bằng test; bản phủ en/"},
     "bo_sung_dau_hieu.json": {"mang": "phongthuy", "muc": "bien_tap"},
     # ---- Nhân tướng · Tarot
     "nhan_tuong_sach_ghi.json": {"mang": "nhantuong", **_nv("than_tuong_toan_bien.json", "tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem",
@@ -216,8 +227,8 @@ SO: dict[str, dict] = {
     "tarot_greer_nguoc.json": {"mang": "tarot", "muc": "luat_tom_y",
                                "ghi_chu": "Đợt 2B: 22 Lá Ẩn Chính ngược rút ý 2 mặt từ Mary K. Greer (2002), không nguyên văn, giữ trang"},
     "kinhdich_luc_hao_thuc_chien.json": {"mang": "kinhdich", "muc": "truyen_thong",
-                                         "ghi_chu": "Đợt 2B: 8 nguyên tắc Lục Hào + 5 Lục Thân thực chiến rút ý từ Vương Hổ Ứng & Thiệu Vĩ Hoa. "
-                                                    "Hạ từ luat_tom_y (KY-LUAT-V2 sửa review): chỉ ghi \"Phần N\" của bộ kho tri thức, chưa ghi số trang sách"},
+                                         "ghi_chu": "Đợt 2B + Chuỗi chuẩn: 10 nguyên tắc Lục Hào (thêm Phục Thần & Nhập Mộ, dùng luc_hao.tinh_chat_que, bỏ fallback mặc định, bản phủ en/ chuẩn nap.doc) + 5 Lục Thân thực chiến rút ý từ Vương Hổ Ứng & Thiệu Vĩ Hoa (iching-kb). "
+                                                    "Giữ trung thực mức truyen_thong (nguồn ebook chia theo Phần N)"},
     # ---- Thần số (truyền thống phương Tây hiện đại — không có "cổ thư")
     **{f: {"mang": "thanso", "muc": "truyen_thong"} for f in (
         "thanso_meanings.json", "thanso_depth.json", "thanso_chaldean.json", "thanso_cap_so.json", "thanso_chi_so_phu.json",

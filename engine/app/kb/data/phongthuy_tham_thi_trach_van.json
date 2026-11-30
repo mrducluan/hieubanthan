@@ -1,0 +1,78 @@
+{
+  "nguon": "Thẩm Thị Huyền Không Học (Thẩm Trúc Nhưng, bản 1933 & Bạch Hạc Minh chú) và Trạch Vận Tân Án (Vưu Tích Âm, 1928) — ban biên tập tóm ý có trang",
+  "nguon_en": "Shen's Xuan Kong Studies (Shen Zhureng, 1933) and Zhai Yun Xin An (You Xiyin, 1928) — editorial rule summary with page refs",
+  "muc_do_tin": "luat_tom_y",
+  "pham_vi": "6 quy tắc thực chứng Dương Trạch & Khí Khẩu Động Vận 9 (2024–2043), diễn giải hai mặt cân bằng, không sao chép nguyên văn sách hiện đại",
+  "ten_sach": {
+    "tham_thi": {
+      "day_du": "Thẩm Thị Huyền Không Học (1933)",
+      "ngan": "Thẩm Thị"
+    },
+    "trach_van": {
+      "day_du": "Trạch Vận Tân Án (Vưu Tích Âm, 1928)",
+      "ngan": "Trạch Vận Tân Án"
+    }
+  },
+  "quy_tac": [
+    {
+      "ma": "bon_cuc_son_huong",
+      "chuong": "ngoi_nha",
+      "sach": "Thẩm Thị Huyền Không Học",
+      "trang": "tr. 124",
+      "ten": "Cân bằng Sơn – Hướng theo bốn cục trạch bàn",
+      "mat_tich_cuc": "Nhà đạt cục Vượng Sơn Vượng Hướng có nền cân bằng tốt giữa sự yên ổn của người ở và khả năng đón cơ hội từ bên ngoài, thuận lợi cho cả an cư lẫn phát triển công việc.",
+      "mat_tieu_cuc_can_chu_y": "Với cục Thượng Sơn Hạ Thủy hoặc Song Tinh dồn một phía, không cần hoang mang đổi nhà ngay; chỉ cần tránh đặt khu ồn động vào vùng cần tĩnh và ưu tiên bố trí bàn làm việc, giường ngủ vào các cung có sao sinh vượng.",
+      "nghia_doi_thuong": "Đọc đúng cục nhà để biết chỗ nào nên giữ yên làm điểm tựa và chỗ nào nên mở thoáng để đón sinh khí."
+    },
+    {
+      "ma": "thanh_mon_cuu_tro",
+      "chuong": "ngoi_nha",
+      "sach": "Thẩm Thị Huyền Không Học",
+      "trang": "tr. 87",
+      "ten": "Thành Môn Quyết mở khí phụ trợ cạnh cửa chính",
+      "mat_tich_cuc": "Khi cung kề bên hướng cửa đạt Thành Môn hợp vận và có khoảng thoáng, lối đi hoặc ánh sáng tự nhiên, ngôi nhà có thêm lực mở khí bổ trợ rất tốt kể cả khi hướng chính chưa thật lý tưởng.",
+      "mat_tieu_cuc_can_chu_y": "Thành Môn chỉ phát huy khi thực địa thông thoáng và phù hợp với đương vận; nếu cung đó bị tường sát vách bít kín hoặc tích tụ ẩm tối thì không nên cưỡng ép đục tường, chỉ giữ sạch sáng vừa phải.",
+      "nghia_doi_thuong": "Tận dụng cửa sổ, ban công hoặc khoảng thoáng ở cung Thành Môn hợp vận để tăng lưu thông khí cho toàn nhà."
+    },
+    {
+      "ma": "hop_thap_tam_ban_quai",
+      "chuong": "ngoi_nha",
+      "sach": "Thẩm Thị Huyền Không Học",
+      "trang": "tr. 44",
+      "ten": "Cục Hợp Thập và Tam Ban Quái thông khí toàn bàn",
+      "mat_tich_cuc": "Trạch bàn có tổ hợp Hợp Thập hoặc Tam Ban Quái giúp khí các phòng kết nối mượt mà, giảm bớt xung khắc cục bộ và hỗ trợ gia đạo duy trì nhịp sống hài hòa.",
+      "mat_tieu_cuc_can_chu_y": "Dù trạch bàn có cục thông khí tốt, hiệu quả vẫn phụ thuộc vào thói quen giữ nhà ngăn nắp và lối đi thông suốt; nếu các phòng ngăn chia bí bách, lợi thế thông khí sẽ giảm rõ rệt.",
+      "nghia_doi_thuong": "Giữ hành lang và không gian chuyển tiếp giữa các phòng thoáng sạch để tận dụng tối đa lợi thế thông khí của trạch bàn."
+    },
+    {
+      "ma": "kiem_huong_the_quai",
+      "chuong": "ngoi_nha",
+      "sach": "Thẩm Thị Huyền Không Học",
+      "trang": "tr. 237",
+      "ten": "Lưu ý đo kỹ độ hướng khi nhà nằm gần ranh giới sơn",
+      "mat_tich_cuc": "Đo chính xác độ hướng bằng la bàn ở ngoài trời cách xa khung sắt giúp xác định đúng bàn Hạ Quái hay Thế Quái, từ đó chọn đúng phòng và hướng kê đồ ngay từ đầu.",
+      "mat_tieu_cuc_can_chu_y": "Khi độ hướng lệch sát ranh giới giữa hai sơn (vùng kiêm hướng), cách an sao có thể đổi sang Thế Quái làm thay đổi đánh giá một số cung; nên đo lặp lại ở ba vị trí trước khi sửa chữa lớn.",
+      "nghia_doi_thuong": "Nếu hướng nhà ở sát ranh chuyển độ, hãy đo lại la bàn vài lần ở vị trí thoáng kim loại để xác định rõ ràng trước khi cải tạo."
+    },
+    {
+      "ma": "song_tinh_2_5_trung_diep",
+      "chuong": "nam_nay",
+      "sach": "Trạch Vận Tân Án",
+      "trang": "tr. 390",
+      "ten": "Sao lưu niên 5 hoặc 2 trùng điệp với gốc 2–5 tại khí khẩu",
+      "mat_tich_cuc": "Khi phát hiện sớm sự trùng điệp tại khí khẩu, việc chủ động giảm tải lịch trình, kiểm tra định kỳ sức khỏe và giữ nhà cửa gọn sáng giúp hóa giải phần lớn bất tiện trong năm.",
+      "mat_tieu_cuc_can_chu_y": "Khi gốc cung cửa đã có tổ hợp 2–5 mà năm xem lại gặp lưu niên 5 hoặc 2 bay vào, nhịp năm dễ phát sinh trục trặc nhỏ kéo dài về sức khỏe hoặc công việc nếu động thổ hay đổi kết cấu cửa; tuyệt đối giữ yên khu vực này trong năm.",
+      "nghia_doi_thuong": "Tránh mọi hạng mục đập phá, sửa cửa hoặc đặt đồ nặng rung lắc ở cung cửa trong năm trùng điệp; ưu tiên ánh sáng dịu và không gian gọn sạch."
+    },
+    {
+      "ma": "nguyet_hoang_tao_bep",
+      "chuong": "tung_phong",
+      "sach": "Trạch Vận Tân Án",
+      "trang": "tr. 390",
+      "ten": "Sao tháng Ngũ Hoàng hoặc Nhị Hắc bay trùng vào cung đặt bếp",
+      "mat_tich_cuc": "Biết trước tháng sao 5 hoặc sao 2 ghé cung đặt bếp giúp gia đình chủ động vệ sinh hút mùi, kiểm tra an toàn điện nước và giữ nhịp ăn uống điều độ suốt tháng.",
+      "mat_tieu_cuc_can_chu_y": "Theo kinh nghiệm thực chứng trong Trạch Vận Tân Án, tháng có sao Ngũ Hoàng hoặc Nhị Hắc đến cung bếp không hợp sửa bếp, khoan đục hay để khu nấu nướng ẩm bẩn; nên giữ bếp khô thoáng, sạch dầu mỡ và chú ý vệ sinh thực phẩm.",
+      "nghia_doi_thuong": "Trong tháng này tránh sửa chữa lớn khu bếp, giữ mặt bếp sạch khô, thông gió tốt và chú ý ăn uống lành mạnh."
+    }
+  ]
+}
