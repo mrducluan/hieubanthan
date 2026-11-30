@@ -287,3 +287,18 @@ test("SAO-2: khối gỡ nút giữ phần KB chung nhưng cắt phần mượn 
   const oan = { go_nut_doi_song: { ma: "go_loi_phan_doa", tieu_de: "t", goc_nhin_hai_mat: "g", viec_thuc_te: [], du_kien_la_so: "Địa Không ở Tài Bạch" } };
   assert.deepEqual(catLuanHoiChat(oan, { daMoToanBo: false, chuongMo: new Set(["tong_quan"]) }), oan);
 });
+
+test("CD-C: chương khoá không mang khối cach_doc xuống trình duyệt; chương mở giữ nguyên", () => {
+  const the = [{ phai: "duong_bay", nhan: "Đường bay", phai_phieu: "phi_tinh_luong", tieu_de: "T", loi: "LỜI_BÍ_MẬT_CHƯƠNG_KHOÁ",
+    nguon: "N", ma_mau: "ds.su_nghiep.cd.pt.quan_loc.ky.no_boc" }];
+  const bc = {
+    chuong: [
+      { ma: "tong_quan", tieu_de: "Con người bạn", doan: ["Đ1"], cach_doc: { the: [{ ...the[0], loi: "lời chương mở", ma_mau: "ds.tong_quan.cd.pt.menh.loc.phu_mau" }], gap_nhau: null } },
+      { ma: "su_nghiep", tieu_de: "Công việc", doan: ["Đ2"], cach_doc: { the, gap_nhau: "Các cách đọc ở đây cùng dặn chú ý." } },
+    ],
+  };
+  const cat = catXemTruoc(bc, 1);
+  assert.equal(JSON.stringify(cat).includes("LỜI_BÍ_MẬT_CHƯƠNG_KHOÁ"), false);
+  assert.equal(cat.chuong[1].cach_doc, undefined);
+  assert.deepEqual(cat.chuong[0].cach_doc, bc.chuong[0].cach_doc);
+});

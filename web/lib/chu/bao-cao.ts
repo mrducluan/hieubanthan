@@ -118,6 +118,18 @@ export const CHU_BAO_CAO = {
   "sl.nen": { nhom: K, nhan: "Sao lưu năm — chữ trước việc nên làm", mac_dinh: "Nên: ", en: "Try: " },
   "sl.vi_sao": { nhom: K, nhan: "Sao lưu năm — nút căn cứ", mac_dinh: "Vì sao nói vậy", en: "Why we say this" },
   "sl.can_cu": { nhom: K, nhan: "Sao lưu năm — dòng căn cứ ({ten}, {ds}, {can_chi})", mac_dinh: "{ten}: cung {ds} (năm {can_chi})", en: "{ten}: {ds} ({can_chi} year)" },
+  // Phương án C — khối "Các cách đọc" (Tử vi, Bát tự): chữ khung; tên phái, lời thẻ, câu ghép do engine trả.
+  "cd2.tieu_de": { nhom: K, nhan: "Các cách đọc: tiêu đề khối", mac_dinh: "Các cách đọc khác", en: "Other ways of reading" },
+  "cd2.so": { nhom: K, nhan: "Các cách đọc: số thẻ ({so})", mac_dinh: "· {so} cách", en: "· {so} readings" },
+  "cd2.dan": { nhom: K, nhan: "Các cách đọc: lời dẫn", mac_dinh: "Mỗi thẻ là một trường phái đọc cùng chỗ này, ghi rõ nguồn. Mức của chương vẫn theo phép chấm chung; thẻ chỉ để bạn so và tự chấm.",
+    en: "Each card is one school reading the same spot, with its source. The chapter's level still follows the common method; the cards are for comparing and checking against your own life." },
+  "cd2.doc_truoc": { nhom: K, nhan: "Các cách đọc: nhãn chọn thứ tự", mac_dinh: "Đọc trước:", en: "Show first:" },
+  "cd2.cung_chieu": { nhom: K, nhan: "Các cách đọc: thẻ cùng chiều mức chương", mac_dinh: "Cùng chiều mức chung", en: "Agrees with the level" },
+  "cd2.dan_ky_hon": { nhom: K, nhan: "Các cách đọc: thẻ dặn kỹ hơn", mac_dinh: "Dặn kỹ hơn mức chung", en: "More cautious than the level" },
+  "cd2.nhe_hon": { nhom: K, nhan: "Các cách đọc: thẻ nhẹ hơn", mac_dinh: "Nhẹ hơn mức chung", en: "Lighter than the level" },
+  "cd2.xem_lai": { nhom: K, nhan: "Các cách đọc: thẻ nhiều người thấy chưa đúng", mac_dinh: "Nhiều người thấy chưa đúng — đang xem lại", en: "Many readers found this off — under review" },
+  "cd2.nguyen_van": { nhom: K, nhan: "Các cách đọc: nút mở nguyên văn sách (chỉ khi có giấy phép)", mac_dinh: "Đọc nguyên văn của sách", en: "Read the original text" },
+  "cd2.y_them": { nhom: K, nhan: "Các cách đọc: tiêu đề phần ý bổ sung (Góc nhìn khác)", mac_dinh: "Ý bổ sung của một trường phái khác", en: "Extra points from another school" },
   "gnk.so_y": { nhom: K, nhan: "Góc nhìn khác — số ý ({so})", mac_dinh: "· {so} ý tham khảo", en: "· {so} point(s) for reference" },
   "gnk.thu": { nhom: K, nhan: "Góc nhìn khác — chữ trước hướng xử lý", mac_dinh: "Thử:", en: "Try:" },
   // Chặng 1 — Công tắc 2 Chế độ: Đời sống & Hành động ⇄ Đối chiếu Cổ điển.

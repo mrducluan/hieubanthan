@@ -1,0 +1,21 @@
+{
+  "_nguon": "Tóm ý theo Tử vi Trung Châu phái (Vương Đình Chi) cho các cung NGOÀI cung Mệnh — cùng khuôn với tuvi_trung_chau_60_tinh_he.json. Đang chờ nạp theo docs/YEU-CAU-NAP-SACH-CACH-DOC.md (việc A). Sách hiện đại còn bản quyền: chỉ tóm ý bằng lời của ban biên tập, ghi trang; không nguyên văn, không dịch sát.",
+  "_trang_thai": "nhap_ban_bien_tap",
+  "tom_y": true,
+  "can_doi_chieu": true,
+  "source_id": "tuvi_trung_chau_cung",
+  "school_id": "trung_chau",
+  "sach_goc": {"ten": "chờ người nạp ghi (tên sách, tập, năm xuất bản)", "tac_gia": "Vương Đình Chi", "ghi_chu": "sách hiện đại còn bản quyền: chỉ tóm ý"},
+  "_khuon_muc": {
+    "ma": "TCC_<CUNG>_<SO> — chữ hoa không dấu, duy nhất",
+    "cung": "một trong 11 cung: Huynh Đệ, Phu Thê, Tử Nữ, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu (Phúc Đức đọc ở chương Con người bạn → linh_vuc phải có tinh_net)",
+    "chinh_tinh": "danh sách tên Việt chính tinh ĐÚNG bộ đứng ở cung (1 hoặc 2 sao)",
+    "cung_chi": "các địa chi tinh hệ đứng (tên Việt, vd [\"Tý\", \"Ngọ\"])",
+    "ten": "tên tinh hệ, vd \"Thái Âm độc toạ tại Hợi ở cung Tài Bạch\"",
+    "y_chinh": "2–4 câu tóm ý bằng lời ban biên tập: điều cần phân biệt khi luận + một việc nên làm; lời đời thường, không phán",
+    "linh_vuc": "con của [tinh_net, cong_viec, hoc_hanh, tien_bac, tinh_cam, gia_dao, con_cai, suc_khoe, nha_cua, ban_be, di_lai] — đúng từ vựng LINH_VUC_CHUONG trong luangiai/tuvi_cach_doc.py; sai từ thì thẻ bị bỏ",
+    "huong": "thuan | trung_tinh | can_chu_y",
+    "trang": "tr. N hoặc tr. N–M (bắt buộc)"
+  },
+  "tinh_he_cung": []
+}

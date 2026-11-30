@@ -1786,7 +1786,7 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
-        bo_chu: bool = True) -> dict:
+        bo_chu: bool = True, cach_doc: bool = True) -> dict:
     """`sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
     moi_xem / phí — `toan_bo.battu` gắn)."""
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
@@ -1854,6 +1854,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     if tom_y_phai:    # RS-3: quy tắc Thiên Lý Mệnh Cảo (tóm ý) theo cách cục → một dòng "Vì sao nói vậy"; không đổi mức.
         from app.luangiai import tu_van_thien_ly as tvtl  # noqa: PLC0415
         tvtl.ap_battu(ds, pt)
+    if cach_doc:      # phương án C (2026-11-30): "Các cách đọc" chương Năng lượng — cân sức · tháng sinh · theo mùa
+        from app.luangiai import battu_cach_doc  # noqa: PLC0415
+        battu_cach_doc.ap(ds, ls, pt, trong_so, ca_nhan)
     return _sach({"phien_ban": PHIEN_BAN, "phai": "tu_binh", **dsc.vai_doc(tuoi), "cot_loi": cot_loi, "thoi_gian_bieu": tgb_ra, "chuong": ds,
                   "luu_y_mang": luu_y_mang, **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "ngay_xem": ngay_xem.isoformat(), **kb.meta()})

@@ -36,6 +36,11 @@ def _trung_chau() -> dict:
 
 
 @nho
+def _trung_chau_cung() -> dict:
+    return doc("tuvi_trung_chau_cung.json")
+
+
+@nho
 def _thien_ly() -> dict:
     return doc("battu_thien_ly_menh_cao.json")
 
@@ -90,6 +95,22 @@ def tra_tinh_he_trung_chau(chinh_tinh: list[str], chi: str) -> dict | None:
                 "mat_tich_cuc": nt.get("mat_tich_cuc"),
                 "mat_tieu_cuc_can_chu_y": nt.get("mat_tieu_cuc_can_chu_y"),
             }
+    return None
+
+
+def tra_trung_chau_cung(cung: str, chinh_tinh: list[str], chi: str | None) -> dict | None:
+    """Tinh hệ Trung Châu ở một cung KHÁC cung Mệnh (kho `tuvi_trung_chau_cung.json`, tóm ý của ban biên tập — đang chờ
+    nạp theo `docs/YEU-CAU-NAP-SACH-CACH-DOC.md`). Khớp: cùng tên cung, cùng bộ chính tinh, địa chi nằm trong `cung_chi`.
+    Kho rỗng → None (thẻ "Tổ hợp sao" chỉ hiện ở chương "Con người bạn")."""
+    if not chi or not chinh_tinh:
+        return None
+    sao = {s for s in chinh_tinh if s in _SAO_VI_HAN}
+    if not sao:
+        return None
+    for th in _trung_chau_cung().get("tinh_he_cung") or []:
+        if th.get("cung") == cung and chi in (th.get("cung_chi") or []) and set(th.get("chinh_tinh") or []) == sao:
+            return {"ma": th["ma"], "ten": th["ten"], "y_chinh": th["y_chinh"], "linh_vuc": list(th.get("linh_vuc") or []),
+                    "huong": th.get("huong"), "trang": th.get("trang"), "nhan": NHAN_TRUNG_CHAU}
     return None
 
 
