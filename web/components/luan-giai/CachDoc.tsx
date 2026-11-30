@@ -13,6 +13,7 @@ import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
 import { ghi } from "@/lib/do-luong";
+import { tachCauDau } from "@/lib/cau-dau";
 import { cn } from "@/lib/utils";
 import { KiemChungBai, ViSao } from "./HopNoiBat";
 import type { CachDoc as CachDocT, GocNhinKhac as GocNhinKhacT, TheCachDoc } from "./kieu";
@@ -26,12 +27,6 @@ function docDau(moDun: string): string | null {
 }
 
 const TOI_DA_HIEN = 3;
-
-/** Tách câu đầu (đọc lướt) khỏi phần còn lại — chỉ cắt ở dấu kết câu (. ! ?); câu đầu quá dài thì không tách. */
-export function tachCau(loi: string): [string, string] {
-  const m = /^(.{24,200}?[.!?])\s+(\S[\s\S]*)$/.exec(loi.trim());
-  return m ? [m[1]!, m[2]!] : ["", loi.trim()];
-}
 
 /** Hàm tải thẻ của một chương (trang báo cáo cung cấp). null = không tải được / chương chưa có quyền. */
 export type TaiCachDocFn = (ma: string) => Promise<CachDocT | null>;
@@ -157,7 +152,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         )}
         <ul className="mt-3 space-y-3">
           {dsHien.map((t) => {
-            const [dau, con] = tachCau(t.loi);
+            const [dau, con] = tachCauDau(t.loi);
             // Thuật ngữ + nguồn + chữ Hán chỉ ở "Vì sao nói vậy" — thân thẻ là lời đời thường (quy tắc lời luận giải).
             const viSao = [
               `${c("cd2.can_cu")} ${t.tieu_de}`,

@@ -165,8 +165,13 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     return p;
   }, [duongDan, laSo]);
   const taiMotChuong = useCallback(async (ma: string) => (await taiTatCaThe())[ma] ?? null, [taiTatCaThe]);
-  const chuanBiLuu = useCallback(async () => (banLuu ? gopTheVaoBai(banLuu, await taiTatCaThe().catch(() => ({}))) : banLuu),
-    [banLuu, taiTatCaThe]);
+  // Bản lưu cần thẻ đầy đủ (bài lưu không có lá số để tải lại): lỗi thì thử thêm một lần; vẫn lỗi → vẫn lưu bài, báo thiếu.
+  const chuanBiLuu = useCallback(async () => {
+    if (!banLuu) return { noiDung: banLuu };
+    let the: Record<string, CachDocT> | null = null;
+    for (let lan = 0; lan < 2 && !the; lan++) the = await taiTatCaThe().catch(() => null);
+    return the ? { noiDung: gopTheVaoBai(banLuu, the) } : { noiDung: banLuu, thieu: true };
+  }, [banLuu, taiTatCaThe]);
 
   if (!bc) {
     return (

@@ -17,8 +17,9 @@ async function docJson(r: Response): Promise<Record<string, unknown> | null> {
 
 export function LuuBaiLuan({ moDun, tieuDe, noiDung, chuanBi, dangNhap }: {
   moDun: string; tieuDe: string; /** báo cáo đầy đủ để lưu */ noiDung: unknown;
-  /** CD-C: dựng bản lưu ngay trước khi gửi (gộp thẻ "Các cách đọc khác" tải khi mở) — bài lưu không có lá số để tải lại. */
-  chuanBi?: () => Promise<unknown>;
+  /** CD-C: dựng bản lưu ngay trước khi gửi (gộp thẻ "Các cách đọc khác" tải khi mở) — bài lưu không có lá số để tải lại.
+   *  `thieu` = chưa tải được thẻ: vẫn lưu bài, báo người dùng bản lưu chưa kèm phần ấy. */
+  chuanBi?: () => Promise<{ noiDung: unknown; thieu?: boolean }>;
   /** máy chủ đã báo người xem đang đăng nhập (vd `phi.dang_nhap` của báo cáo) */ dangNhap?: boolean;
 }) {
   const nguoi = useNguoiDung();
@@ -27,6 +28,7 @@ export function LuuBaiLuan({ moDun, tieuDe, noiDung, chuanBi, dangNhap }: {
   const [daLuu, setDaLuu] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
+  const [thieuThe, setThieuThe] = useState(false);
 
   useEffect(() => {
     let huy = false;
@@ -43,14 +45,16 @@ export function LuuBaiLuan({ moDun, tieuDe, noiDung, chuanBi, dangNhap }: {
     if (dang) return;
     setDang(true); setLoi(null);
     try {
+      const ban = chuanBi ? await chuanBi() : { noiDung };
       const r = await fetch("/api/luan-giai/luu", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ mo_dun: moDun, tieu_de: tieuDe, noi_dung: chuanBi ? await chuanBi() : noiDung }),
+        body: JSON.stringify({ mo_dun: moDun, tieu_de: tieuDe, noi_dung: ban.noiDung }),
       });
       const d = await docJson(r);
       if (d?.ok === false && d.ly_do === "chua_bat") { setChuaBat(true); return; }
       if (r.ok && d && (typeof d.id === "string" || typeof d.id === "number")) {
         setDaLuu(String(d.id));
+        setThieuThe(Boolean(ban.thieu));
         ghi("chart_interacted", { mo_dun: moDun, kind: tuDong ? "luu_luan_giai_tu_dong" : "luu_luan_giai" });
       } else if (!tuDong) setLoi(typeof d?.error === "string" ? d.error : "Chưa lưu được, bạn thử lại sau.");
     } catch { if (!tuDong) setLoi("Chưa lưu được, bạn thử lại sau."); }
@@ -102,6 +106,11 @@ export function LuuBaiLuan({ moDun, tieuDe, noiDung, chuanBi, dangNhap }: {
       </div>
       <p className="mt-1.5 text-xs text-fg-faint">Bài lưu 12 tháng, chỉ bạn xem được, xoá được bất cứ lúc nào; “Tự lưu” không tích sẵn, bỏ tích là thôi.{" "}
         <Link href="/chinh-sach-rieng-tu#dong-y" className="text-gold hover:underline">Chính sách quyền riêng tư</Link></p>
+      {daLuu && thieuThe && (
+        <p className="mt-1 text-xs text-fg-muted" data-testid="luu-thieu-cach-doc">
+          Bản lưu chưa kèm phần “Các cách đọc khác” (lúc lưu chưa tải được). Bài luận chính đã lưu đủ.
+        </p>
+      )}
       {loi && <p role="alert" className="mt-1 text-xs text-fg">{loi}</p>}
     </div>
   );
