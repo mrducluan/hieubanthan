@@ -119,7 +119,7 @@
 | Tử vi | `tuvi_kb.json` | doc_tung_buoc | Ban biên tập soạn |  |
 | Tử vi | `tuvi_luan_hoi_kb.json` |  | Ban biên tập soạn | lớp Luận theo câu hỏi (LH-1); tập quán dân gian ghi theo phong tục, không phải cổ thư |
 | Tử vi | `tuvi_phi_hoa_kb.json` |  | Tập quán / truyền khẩu phổ thông | phi tinh tứ hoá — trường phái hiện đại |
-| Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 + Việc D (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát ngẫu nhiên 60 tượng đối chiếu bản in gốc Đài Loan (sửa 13/60 = 21,7% mục lệch ý/hướng); không nguyên văn, giữ trang |
+| Tử vi | `tuvi_phi_hoa_luong_672.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 + Việc D toàn bộ 576 tượng (2026-11-30): 576 tượng phi hoá — TÓM Ý theo phái Lương Nhược Du (sách hiện đại còn bản quyền); đã soát đủ 576/576 tượng (12 cung) đối chiếu bản in gốc Đài Loan (sửa 13 mục vòng mẫu 60 + 88 mục vòng soát toàn bộ = 101/576 mục lệch ý/hướng); không nguyên văn, giữ trang |
 | Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 | Tử vi | `tuvi_sao_luu_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tập quán / truyền khẩu phổ thông | TẠM TẮT khỏi bài luận (2026-11-30, chủ dự án) — 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/ |
