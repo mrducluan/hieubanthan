@@ -75,3 +75,11 @@ def test_tich_hop_tuvi_doi_song_khong_doi_gi_ngoai_can_cu_sach_va_tan_suat():
         assert [{k: v for k, v in c.items() if k != "can_cu_sach"} for c in co["chuong"]] == khong["chuong"]
         co_dong += any(c.get("can_cu_sach") for c in co["chuong"])
     assert co_dong <= 6, f"Tân Biên chỉ dành cho cách hiếm, {co_dong}/60 báo cáo có dòng"
+
+
+def test_mac_dinh_bai_luan_khong_co_tan_bien():
+    """2026-11-30: chủ dự án tạm tắt Tân Biên khỏi bài luận Tử vi — mặc định không có căn cứ Tân Biên."""
+    for i in range(30):
+        sinh = {"ngay": dt.date(1960, 1, 5) + dt.timedelta(days=i * 97), "ti": i % 12, "gioi_tinh": "nam" if i % 2 else "nu"}
+        bc = tvd.lap(sinh, dt.date(2026, 6, 1))
+        assert not any(m["nguon"] == tb_kb.nguon() for c in bc["chuong"] for m in c.get("can_cu_sach", []))

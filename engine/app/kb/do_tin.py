@@ -96,7 +96,7 @@ SO: dict[str, dict] = {
     "tuvi_tu_van_thai_tue.json": {"mang": "tuvi", "muc": "luat_tom_y",
                                   "ghi_chu": "Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb)"},
     "tuvi_tan_bien_nam_phai.json": {"mang": "tuvi", "muc": "truyen_thong",
-                                    "ghi_chu": "4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/"},
+                                    "ghi_chu": "TẠM TẮT khỏi bài luận (2026-11-30, chủ dự án) — 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/"},
     "tuvi_sao_luu_kb.json": {"mang": "tuvi", "muc": "truyen_thong"},
     "tuvi_y_bo_sung.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "rút ý lời giảng hiện đại, viết lại (TV-YBS)"},
     "tuvi_doi_song_kb.json": {"mang": "tuvi", "muc": "bien_tap"},
