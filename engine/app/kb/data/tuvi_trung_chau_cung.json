@@ -9107,6 +9107,1143 @@
       ],
       "huong": "trung_tinh",
       "trang": "tr. 409"
+    },
+    {
+      "ma": "TCC_PHU_MAU_01",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tử Vi độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có uy quyền và chính kiến mạnh, đôi khi hơi áp đặt trong nhà; với cấp trên cũng hay gặp người quen ra lệnh. Nên giữ thái độ tôn trọng, chọn thời điểm nhẹ nhàng để trình bày ý kiến và chủ động thăm hỏi sức khoẻ cha mẹ.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 582–583"
+    },
+    {
+      "ma": "TCC_PHU_MAU_02",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Phá Quân độc toạ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ sớm có khoảng cách địa lý hoặc khác biệt lối sống; trong công việc cũng dễ thấy xa cách cấp trên nên hay đổi chỗ làm. Nên chủ động giữ liên lạc với gia đình và trao đổi rõ kỳ vọng khi làm việc cùng người quản lý.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594–595"
+    },
+    {
+      "ma": "TCC_PHU_MAU_03",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Liêm Trinh Thiên Phủ đồng độ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Đây là thế khá ổn định cho quan hệ với cha mẹ, hai thế hệ dễ hoà thuận và nâng đỡ nhau nếu nếp nhà được giữ vững. Nên trân trọng sự che chở của gia đình, đồng thời cùng cha mẹ đi kiểm tra sức khoẻ định kỳ để giữ sự yên ấm lâu dài.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 588–589"
+    },
+    {
+      "ma": "TCC_PHU_MAU_04",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Âm độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Sự gần gũi với cha mẹ dễ thay đổi theo từng giai đoạn, có lúc sống xa nhà sớm hoặc mẹ phải gánh vác nhiều việc trong gia đình. Nên quan tâm nhiều hơn đến sức khoẻ và cảm xúc của mẹ, tránh để hiểu lầm nhỏ kéo dài.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 590–591"
+    },
+    {
+      "ma": "TCC_PHU_MAU_05",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Tham Lang độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Bạn có xu hướng sống tự lập xa cha mẹ từ sớm hoặc hoàn cảnh gia đình có vài nét phức tạp cần sự bao dung. Nên giữ lòng biết ơn với đấng sinh thành và chủ động thăm nom cha mẹ thường xuyên dù bận rộn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 591"
+    },
+    {
+      "ma": "TCC_PHU_MAU_06",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Đồng Cự Môn đồng độ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ nảy sinh bất đồng quan điểm hoặc tranh luận chuyện gia đình, tài sản chung; tuổi trẻ cũng có thể ít ở gần cha mẹ. Nên giữ lời nói mềm mỏng khi bàn việc nhà và minh bạch mọi vấn đề tài chính với người thân.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 587"
+    },
+    {
+      "ma": "TCC_PHU_MAU_07",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Vũ Khúc Thiên Tướng đồng độ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ và cấp trên phụ thuộc nhiều vào sự khéo léo trong ứng xử: khi thuận hoà được nâng đỡ rõ rệt, lúc căng thẳng lại dễ bị hiểu lầm hoặc áp lực. Nên giữ thái độ khiêm tốn, rõ ràng với lãnh đạo và chăm hỏi han cha mẹ.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 586"
+    },
+    {
+      "ma": "TCC_PHU_MAU_08",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Dương Thiên Lương đồng độ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường là chỗ dựa vững vàng, dễ che chở và giúp đỡ bạn; tuy nhiên đôi khi cha mẹ hoặc cấp trên hơi bảo thủ theo nguyên tắc cũ. Nên lắng nghe kinh nghiệm của người đi trước nhưng vẫn giữ sự chủ động trong công việc của mình.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_09",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thất Sát độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Dù cha mẹ có uy tín hoặc năng lực tốt, hai thế hệ vẫn dễ có khoảng cách tâm lý hoặc khác biệt quan điểm; với cấp trên cũng dễ thấy khó gần. Nên chủ động chia sẻ chuyện đời sống hằng ngày và tránh tranh cãi gay gắt với người lớn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594"
+    },
+    {
+      "ma": "TCC_PHU_MAU_10",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ có sự xa cách về nơi ở hoặc gia cảnh có nhiều thay đổi từ sớm, đòi hỏi sự quan tâm sát sao hơn đến sức khoẻ người thân. Nên chủ động chăm sóc cha mẹ từ sớm và giữ nếp thăm hỏi đều đặn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 584"
+    },
+    {
+      "ma": "TCC_PHU_MAU_11",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Tử Vi Phá Quân đồng độ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ sống xa nhau hoặc ít chung nếp sinh hoạt, còn ở công sở thì quan hệ với cấp trên hay có biến động, thay đổi người quản lý. Nên giữ sự bình tĩnh trước thay đổi nhân sự và tranh thủ gần gũi cha mẹ khi có dịp.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 582"
+    },
+    {
+      "ma": "TCC_PHU_MAU_12",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có nền tảng khá vững và sẵn lòng nâng đỡ gia đình, nhưng đôi lúc vẫn có xu hướng muốn giữ quyền quyết định tài chính trong nhà. Nên tôn trọng cách quản lý của cha mẹ và bàn bạc nhẹ nhàng khi cần góp ý.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 589–590"
+    },
+    {
+      "ma": "TCC_PHU_MAU_13",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Âm độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ có giai đoạn mỏng duyên hoặc thiếu sự gần gũi lúc nhỏ, đôi khi hai bên giữ định kiến với nhau mà ít nói ra. Nên chủ động mở lời quan tâm sức khoẻ cha mẹ và tránh tin lời đồn thổi gây rạn nứt gia đình.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 590–591"
+    },
+    {
+      "ma": "TCC_PHU_MAU_14",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Liêm Trinh Tham Lang đồng độ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ trải qua giai đoạn sống xa nhau hoặc khác biệt lớn trong nếp sống, nên càng cần sự khéo léo để giữ hoà khí. Nên chủ động thăm hỏi, chăm lo sức khoẻ cha mẹ và tránh để chuyện nhỏ làm sứt mẻ tình thân.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 589–592"
+    },
+    {
+      "ma": "TCC_PHU_MAU_15",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Cự Môn độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ có khoảng cách trong cách trò chuyện; dù gia đình có nền tảng vật chất tốt, sự thấu hiểu vẫn cần được vun đắp chủ động, và với cấp trên cũng cần tránh lời qua tiếng lại. Nên lắng nghe nhiều hơn khi trao đổi với người lớn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 592"
+    },
+    {
+      "ma": "TCC_PHU_MAU_16",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ và cấp trên thường êm ấm nếu giữ được nếp sống ôn hoà, nhưng cũng dễ có hoàn cảnh gia đình mở rộng hoặc thay đổi người quản lý. Nên cư xử chừng mực, chu đáo với cả hai bên gia đình và cấp trên.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 592–593"
+    },
+    {
+      "ma": "TCC_PHU_MAU_17",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Đồng Thiên Lương đồng độ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ có thể từng trải qua giai đoạn di chuyển nơi ở hoặc công việc mang tính lưu động cao, khiến hai thế hệ có lúc xa nhau về địa lý. Nên chủ động giữ kết nối gia đình và sắp xếp thời gian sum họp đều đặn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 587–588"
+    },
+    {
+      "ma": "TCC_PHU_MAU_18",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Vũ Khúc Thất Sát đồng độ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ hơi xa cách do tính cách hai bên đều thẳng và cứng; ở nơi làm việc cũng dễ thấy khó hợp với cấp trên dẫn đến hay chuyển việc. Nên học cách nói chuyện mềm mỏng hơn và kiên nhẫn với người quản lý.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 587"
+    },
+    {
+      "ma": "TCC_PHU_MAU_19",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thái Dương độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường thương yêu và quan tâm bạn, nhất là khi không khí gia đình cởi mở; đôi lúc cha mẹ có thể kỳ vọng cao nên tạo chút áp lực. Nên thường xuyên chia sẻ kế hoạch cá nhân để cha mẹ yên tâm và đồng thuận.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 584–585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_20",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ bất đồng quan điểm hoặc ít ở gần nhau nếu thiếu sự nhường nhịn, đôi khi nảy sinh chuyện buồn lòng trong gia đình. Nên ưu tiên trò chuyện nhẹ nhàng, tránh tranh đúng sai với cha mẹ và hỏi thăm sức khoẻ người lớn thường xuyên.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 583"
+    },
+    {
+      "ma": "TCC_PHU_MAU_21",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tử Vi Thiên Phủ đồng độ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường chu đáo, biết che chở và có uy tín trong gia đình, song cũng có thể mang nét chủ quan hoặc hoàn cảnh gia đình mở rộng. Nên giữ thái độ lễ độ, để ý giờ giấc nghỉ ngơi của người lớn và tránh để áp lực công việc làm xa cách người thân.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 582"
+    },
+    {
+      "ma": "TCC_PHU_MAU_22",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thái Âm độc toạ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Bạn có xu hướng tự lập sớm thay vì trông chờ nhiều vào nền tảng của cha mẹ, đồng thời cần lưu ý những giai đoạn công việc gia đình có biến động. Nên chủ động gầy dựng tài chính riêng và thăm nom, chăm sóc mẹ nhiều hơn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 590"
+    },
+    {
+      "ma": "TCC_PHU_MAU_23",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tham Lang độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Công việc hoặc nền tảng của cha mẹ có thể vững vàng nếu gặp thời, nhưng cũng dễ gặp biến động bất ngờ đòi hỏi gia đình có phương án dự phòng. Nên giữ thói quen quan tâm tài chính, sức khoẻ của cha mẹ và tránh mạo hiểm chung.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 591"
+    },
+    {
+      "ma": "TCC_PHU_MAU_24",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Cự Môn độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Giao tiếp với cha mẹ và cấp trên dễ nảy sinh hiểu lầm nếu nói năng quá thẳng; sự gắn bó đôi khi bị ảnh hưởng bởi áp lực bên ngoài. Nên chọn lời ôn hoà khi góp ý với người lớn và giữ ranh giới rõ ràng trong công việc với cấp trên.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 592"
+    },
+    {
+      "ma": "TCC_PHU_MAU_25",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Liêm Trinh Thiên Tướng đồng độ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Khi gia đình hoà thuận, bạn nhận được sự che chở tốt từ cha mẹ và dễ gặp cấp trên nâng đỡ; ngược lại khi có xung đột dễ nảy sinh rạn nứt tình cảm. Nên giữ cách cư xử chân thành, minh bạch với cha mẹ lẫn người quản lý.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 589"
+    },
+    {
+      "ma": "TCC_PHU_MAU_26",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường sống thọ và có lòng bao bọc, song khi hai bên khác quan điểm dễ chọn cách sống xa nhau cho êm ấm hoặc gắn bó nhiều hơn với bên thông gia. Nên giữ sự công bằng trong việc phụng dưỡng và thăm hỏi đều hai bên.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 593"
+    },
+    {
+      "ma": "TCC_PHU_MAU_27",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thất Sát độc toạ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ có khoảng cách hoặc sớm sống xa quê, còn trong công việc thường khó thật sự thân thiết với cấp trên nếu thiếu sự linh hoạt. Nên chủ động hỏi thăm cha mẹ định kỳ và giữ thái độ hợp tác chuyên nghiệp với lãnh đạo.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594"
+    },
+    {
+      "ma": "TCC_PHU_MAU_28",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ có nền tảng tình cảm khá ấm áp, nhưng khi bất đồng ý kiến vẫn dễ sinh lời qua tiếng lại nếu thiếu lắng nghe; với cấp trên cũng cần tránh nóng vội. Nên giữ nếp trò chuyện nhẹ nhàng và thăm hỏi gia đình thường xuyên.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 587–588"
+    },
+    {
+      "ma": "TCC_PHU_MAU_29",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Vũ Khúc độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Bạn thường phải tự lập từ sớm, ít dựa vào nâng đỡ của cha mẹ và dễ có khoảng cách thế hệ trong cách nghĩ; với cấp trên cũng cần giữ khoảng cách chừng mực. Nên chủ động gọi điện hỏi han cha mẹ mỗi tuần và tránh để cái tôi làm xa cách người thân.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 585–586"
+    },
+    {
+      "ma": "TCC_PHU_MAU_30",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thái Dương độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ nhìn chung ôn hoà khi biết cảm thông, nhưng giai đoạn có áp lực dễ phát sinh bất đồng quan điểm với cha mẹ hoặc cấp trên. Nên giữ thái độ điềm tĩnh khi trao đổi và chăm lo sức khoẻ cha mẹ chu đáo.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 584–585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_31",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Phá Quân độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ có giai đoạn xa cách nơi ở hoặc khó đồng điệu suy nghĩ; trong công việc cũng hay gặp cảnh ít được cấp trên ghi nhận đúng mức. Nên chủ động giữ liên lạc với cha mẹ và lưu lại kết quả công việc rõ ràng.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594–595"
+    },
+    {
+      "ma": "TCC_PHU_MAU_32",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Cơ độc toạ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ đôi khi có định kiến riêng hoặc hai thế hệ sống xa nhau, dễ phát sinh buồn phiền nếu đôi bên ít chia sẻ. Nên lắng nghe góc nhìn của cha mẹ với sự kiên nhẫn và tránh tranh luận căng thẳng chuyện gia đình.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 583"
+    },
+    {
+      "ma": "TCC_PHU_MAU_33",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Tử Vi Tham Lang đồng độ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Bạn dễ sớm sống xa cha mẹ để học tập hoặc lập nghiệp, song nếu giữ được sự mềm mỏng thì khoảng cách ấy vẫn nhẹ nhàng, êm ấm. Nên thường xuyên thăm hỏi sức khoẻ cha mẹ và giữ nếp liên lạc đều đặn mỗi tuần.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 582"
+    },
+    {
+      "ma": "TCC_PHU_MAU_34",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Cự Môn độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ bất đồng trong cách nhìn nhận cuộc sống, còn ở công sở đôi khi khó hợp gu với cấp trên trực tiếp. Nên giảm bớt tranh luận đúng sai với người lớn, tập trung hành động thực tế và giữ thái độ lịch thiệp với lãnh đạo.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 592"
+    },
+    {
+      "ma": "TCC_PHU_MAU_35",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ và cấp trên dễ chịu tác động từ hoàn cảnh xung quanh; khi gặp người tốt sẽ được nâng đỡ rất nhiều, còn lúc bất lợi dễ sinh xa cách. Nên cư xử hoà nhã, chủ động chăm sóc cha mẹ và tránh đứng giữa thị phi công sở.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 592–593"
+    },
+    {
+      "ma": "TCC_PHU_MAU_36",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có nền nếp tốt, sống bền bỉ và sẵn lòng nâng đỡ gia đình; mối quan hệ hai thế hệ dễ êm ấm nếu biết nhường nhịn nhau. Nên tận dụng lời khuyên quý của người lớn và đồng thời sắp xếp lịch khám định kỳ cho người lớn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 593–594"
+    },
+    {
+      "ma": "TCC_PHU_MAU_37",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Liêm Trinh Thất Sát đồng độ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ có sự xa cách về nơi ở hoặc khác biệt cá tính mạnh, dễ căng thẳng nếu cả hai bên đều nóng nảy. Nên giữ sự điềm đạm khi trao đổi việc nhà và quan tâm sát hơn đến sức khoẻ của cha mẹ.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 589"
+    },
+    {
+      "ma": "TCC_PHU_MAU_38",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ nhìn chung có tình cảm nhưng dễ bất đồng ý kiến khi đụng chuyện thực tế; ở nơi làm việc cũng cần khéo ứng xử để tránh mâu thuẫn với cấp trên. Nên lắng nghe nhiều hơn và trình bày quan điểm một cách ôn tồn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 588"
+    },
+    {
+      "ma": "TCC_PHU_MAU_39",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Vũ Khúc Phá Quân đồng độ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ trải qua biến động về tài chính gia đình hoặc sống tách biệt sớm; trong công việc bạn cũng hay thay đổi môi trường và cấp trên. Nên chủ động lập kế hoạch tài chính dự phòng và giữ kết nối ấm áp với cha mẹ.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 587"
+    },
+    {
+      "ma": "TCC_PHU_MAU_40",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thái Dương độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có lòng thương con nhưng khi thiếu hoà khí hoặc chịu áp lực bên ngoài vẫn dễ nảy sinh bất đồng với con cái hoặc giữa hai người với nhau. Nên chủ động làm cầu nối hoà giải và dành cuối tuần ăn cơm cùng cha mẹ thường xuyên.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 584–585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_41",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường chu đáo, gia đình có nền tảng vững và dễ để lại điểm tựa tốt cho con cái, tuy nhiên đôi lúc cha mẹ hơi chặt chẽ trong chuyện quản lý tiền bạc. Nên trao đổi minh bạch và giữ thái độ kính trọng khi bàn việc chung.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 589–590"
+    },
+    {
+      "ma": "TCC_PHU_MAU_42",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thiên Cơ Thái Âm đồng độ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Đây là tổ hợp khá ôn hoà cho tình cảm cha mẹ và con cái; đôi khi hai thế hệ sống xa nhau vì công việc hoặc gần gũi hơn với bên nhà vợ, nhà chồng. Nên chủ động sắp xếp thời gian thăm hỏi đều cả hai bên gia đình.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 583–584"
+    },
+    {
+      "ma": "TCC_PHU_MAU_43",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Tử Vi Thiên Tướng đồng độ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường sống có nguyên tắc và sẵn lòng che chở, nhưng nếu thiếu lắng nghe thì hai thế hệ dễ thấy xa cách; với cấp trên cũng cần giữ sự chừng mực. Nên chủ động hỏi thăm cha mẹ và giữ thái độ tôn trọng trong giao tiếp.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 582–583"
+    },
+    {
+      "ma": "TCC_PHU_MAU_44",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Lương độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Bạn có xu hướng rời nhà lập nghiệp sớm hoặc ít nhận được sự bao bọc trực tiếp từ cha mẹ, song khi sống xa nhau hai thế hệ lại dễ giữ được hoà khí hơn. Nên chủ động gọi điện thăm hỏi và hỏi han nếp ăn ngủ của cha mẹ từ xa.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 593"
+    },
+    {
+      "ma": "TCC_PHU_MAU_45",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thất Sát độc toạ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có cá tính mạnh, đôi lúc khá cứng rắn nên hai thế hệ dễ có khoảng cách; trong công việc cũng dễ thấy khó hoà hợp với cấp trên bảo thủ. Nên kiên nhẫn trao đổi, tránh đối đầu trực diện và giữ sự quan tâm đều đặn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594"
+    },
+    {
+      "ma": "TCC_PHU_MAU_46",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Liêm Trinh độc toạ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ vốn sâu nặng nhưng lại khá nhạy cảm, dễ bị tác động bởi những chuyện không vui hoặc sự xa cách địa lý. Nên giữ lời nói ấm áp, tránh để hiểu lầm nhỏ kéo dài và chăm lo sức khoẻ cha mẹ kỹ hơn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 588–589"
+    },
+    {
+      "ma": "TCC_PHU_MAU_47",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Phá Quân độc toạ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ sớm sống xa nhau hoặc có khoảng cách lớn về lối sống; ở công sở bạn cũng có thể gặp cảnh thay đổi cấp trên liên tục hoặc khó được ghi nhận. Nên giữ sự bình tĩnh, chủ động tự lực và thăm hỏi cha mẹ đều đặn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 594–595"
+    },
+    {
+      "ma": "TCC_PHU_MAU_48",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Đồng độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ nhìn chung có tình cảm nhưng dễ nảy sinh bất đồng khi có tác động bên ngoài, còn trong công việc có thể trải qua nhiều lần đổi cấp trên. Nên giữ thái độ linh hoạt, cởi mở và thăm nom gia đình thường xuyên.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 587–588"
+    },
+    {
+      "ma": "TCC_PHU_MAU_49",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Vũ Khúc Thiên Phủ đồng độ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Đây là tổ hợp thuận lợi nhất cho sự bền vững của cha mẹ và gia đạo, nhưng đôi khi bạn vẫn cảm thấy áp lực từ sự kỳ vọng của cha mẹ hoặc cấp trên. Nên trò chuyện cởi mở về khả năng của mình và giữ nếp thăm hỏi đều đặn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 586"
+    },
+    {
+      "ma": "TCC_PHU_MAU_50",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Thái Dương Thái Âm đồng độ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ nhìn chung hoà thuận và thương yêu con cái, dễ nâng đỡ bạn trong cuộc sống; tuy nhiên với cấp trên đôi khi dễ vì nể nang tình cảm mà ngại bứt ra tự lập. Nên giữ sự biết ơn nhưng vẫn chủ động hoạch định hướng đi riêng.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_51",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Tham Lang độc toạ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ có giai đoạn sống xa nhau hoặc nảy sinh cách biệt nếu thiếu sự cảm thông; khi có biến động gia đình càng cần giữ bình tĩnh. Nên chủ động thăm nom cha mẹ thường xuyên và tránh để chuyện bên ngoài làm lạnh tình thân.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 591"
+    },
+    {
+      "ma": "TCC_PHU_MAU_52",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Cơ Cự Môn đồng độ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Hai thế hệ dễ có khoảng cách địa lý hoặc khác biệt quan điểm từ sớm, đôi khi cha mẹ gặp giai đoạn công việc không thuận hoặc bất đồng với bạn đời của bạn. Nên khéo làm cầu nối trong nhà và ưu tiên trao đổi nhẹ nhàng, tránh gay gắt.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 583–584"
+    },
+    {
+      "ma": "TCC_PHU_MAU_53",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Tử Vi Thất Sát đồng độ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ có tinh thần trách nhiệm cao và luôn muốn che chở cho con, nhưng cá tính mạnh dễ khiến hai thế hệ có lúc bất đồng nếu thiếu mềm mỏng. Nên trân trọng tấm lòng của cha mẹ, lắng nghe nhẹ nhàng và chăm lo sức khoẻ người lớn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 582–583"
+    },
+    {
+      "ma": "TCC_PHU_MAU_54",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Liêm Trinh",
+        "Phá Quân"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Liêm Trinh Phá Quân đồng độ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm với cha mẹ dễ chịu thử thách bởi khoảng cách hoặc khác biệt lối sống, nên sống tự lập sớm thường giúp hai bên dễ hoà thuận hơn. Nên giữ thái độ ôn hoà, chủ động thăm hỏi và quan tâm sức khoẻ cha mẹ đều đặn.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 589"
+    },
+    {
+      "ma": "TCC_PHU_MAU_55",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Phủ"
+      ],
+      "cung_chi": [
+        "Tỵ",
+        "Hợi"
+      ],
+      "ten": "Thiên Phủ độc toạ tại Tỵ, Hợi ở cung Phụ Mẫu",
+      "y_chinh": "Cha mẹ thường có nền tảng vững, sống chu đáo và sẵn lòng hỗ trợ con cái nếu giữ được sự hoà khí trong gia đình. Nên tránh tranh cãi chuyện tiền bạc trong nhà và duy trì thói quen thăm nom cha mẹ thường xuyên.",
+      "linh_vuc": [
+        "gia_dao"
+      ],
+      "huong": "thuan",
+      "trang": "tr. 589–590"
+    },
+    {
+      "ma": "TCC_PHU_MAU_56",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
+      "cung_chi": [
+        "Tý",
+        "Ngọ"
+      ],
+      "ten": "Thiên Đồng Thái Âm đồng độ tại Tý, Ngọ ở cung Phụ Mẫu",
+      "y_chinh": "Tình cảm giữa hai thế hệ khá giàu cảm xúc và ấm áp, nhưng khi căng thẳng vẫn dễ sinh buồn lòng hoặc bất đồng với cha mẹ lẫn cấp trên. Nên giữ lời nói nhẹ nhàng, chia sẻ chân thành và chú ý chăm lo sức khoẻ người lớn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 587"
+    },
+    {
+      "ma": "TCC_PHU_MAU_57",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "cung_chi": [
+        "Sửu",
+        "Mùi"
+      ],
+      "ten": "Vũ Khúc Tham Lang đồng độ tại Sửu, Mùi ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ dễ có khoảng cách, còn ở nơi làm việc có lúc được cấp trên nâng đỡ nhưng cũng dễ thay đổi nhanh nếu vướng tranh chấp quyền lợi. Nên giữ ranh giới công việc rõ ràng và chủ động gần gũi, hỏi thăm cha mẹ.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "can_chu_y",
+      "trang": "tr. 586"
+    },
+    {
+      "ma": "TCC_PHU_MAU_58",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "cung_chi": [
+        "Dần",
+        "Thân"
+      ],
+      "ten": "Thái Dương Cự Môn đồng độ tại Dần, Thân ở cung Phụ Mẫu",
+      "y_chinh": "Cha có thể từng tự lập xa quê gây dựng sự nghiệp; trong công việc bạn dễ hợp với cấp trên người nước ngoài hoặc môi trường đa văn hoá, còn khi bất đồng dễ chọn làm tự do. Nên giữ thái độ cầu thị và thăm hỏi sức khoẻ cha mẹ đều đặn.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 585"
+    },
+    {
+      "ma": "TCC_PHU_MAU_59",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Tướng"
+      ],
+      "cung_chi": [
+        "Mão",
+        "Dậu"
+      ],
+      "ten": "Thiên Tướng độc toạ tại Mão, Dậu ở cung Phụ Mẫu",
+      "y_chinh": "Quan hệ với cha mẹ và cấp trên có thể êm đẹp nếu biết khéo léo đối nhân xử thế, nhưng dễ chịu ảnh hưởng khi gia đình hoặc nơi làm việc có nhiều thay đổi. Nên giữ sự điềm đạm, lắng nghe hai chiều và quan tâm cha mẹ chu đáo.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 592–593"
+    },
+    {
+      "ma": "TCC_PHU_MAU_60",
+      "cung": "Phụ Mẫu",
+      "chinh_tinh": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
+      "cung_chi": [
+        "Thìn",
+        "Tuất"
+      ],
+      "ten": "Thiên Cơ Thiên Lương đồng độ tại Thìn, Tuất ở cung Phụ Mẫu",
+      "y_chinh": "Bạn có thể nhận được sự nâng đỡ từ cha mẹ hoặc cấp trên trong một giai đoạn nhất định, nhưng sự hỗ trợ ấy không kéo dài mãi mà đòi hỏi bạn sớm tự đứng vững. Nên trân trọng điểm tựa ban đầu và chủ động rèn năng lực độc lập.",
+      "linh_vuc": [
+        "gia_dao",
+        "cong_viec"
+      ],
+      "huong": "trung_tinh",
+      "trang": "tr. 584"
     }
   ]
 }
