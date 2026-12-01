@@ -130,7 +130,7 @@ export const CHU_PHONG_THUY_UI = {
   "qs.da_chon": m(TY, "Đã tích {n} điều", "{n} ticked"),
   "qs.sach_tieu_de": m(TY, "Sách xưa ghi gì về những điều bạn đã tích", "What the classic says about what you ticked"),
   "qs.bo_het": m(TY, "Bỏ tích hết", "Clear all"),
-  "ty.nguon": m(TY, "Theo Dương Trạch Tam Yếu (Triệu Cửu Phong, đời Thanh). Không cần mua vật phẩm hoá giải.", "Based on the Three Essentials of the Home (Zhao Jiufeng, Qing dynasty). No “cure” objects needed."),
+  "ty.nguon": m(TY, "Phép Cửa – Chủ – Bếp theo Dương Trạch Tam Yếu (Triệu Cửu Phong, đời Thanh); các câu sách khác ghi tên sách ngay ở từng câu. Không cần mua vật phẩm hoá giải.", "The door–main room–stove method follows the Three Essentials of the Home (Zhao Jiufeng, Qing dynasty); other quotes name their own book. No “cure” objects needed."),
   // ---------------------------------------------------------------- VT-1 "Đứng giữa nhà, chĩa điện thoại" (components/phong-thuy/DoViTriVat)
   "dv.nhan": m(DV, "Đo vị trí thật trong nhà", "Measure where things really are"),
   "dv.ten": m(DV, "Đứng giữa nhà, chĩa điện thoại", "Stand in the middle of your home and point your phone"),

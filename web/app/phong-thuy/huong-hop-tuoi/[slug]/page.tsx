@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { LaBan } from "@/components/huyen-hoc/LaBan";
 import { SachXuaNoi } from "@/components/huyen-hoc/SachXuaNoi";
 import { SachXuaGhi } from "@/components/huyen-hoc/SachXuaGhi";
+import { CauHan } from "@/components/huyen-hoc/CauHan";
 import { LaBanSong } from "@/components/phong-thuy/LaBanSong";
 import { KyMonHuongHop } from "@/components/ky-mon/KyMonTheoNgay";
 import { namTuoiSeo } from "@/lib/nam";
@@ -233,7 +234,7 @@ export default async function Page({ params: thamSo }: Props) {
       ) : null}
       {bs?.cung_menh ? (
         <div className="mt-6">
-          <SachXuaGhi khoi={bs.cung_menh} moDun="phongthuy" tieuDe={`Những điều sách dặn người cung ${c.quai}`}
+          <SachXuaGhi khoi={bs.cung_menh} moDun="phongthuy" tinh tieuDe={`Những điều sách dặn người cung ${c.quai}`}
             moTa={`${bs.cung_menh.so_muc} điều Dương Trạch Thập Thư dặn riêng người cung ${c.quai}: phòng ở, cửa, bếp, lối đi, nước… Lời Việt trước, chữ Hán sau.`} />
         </div>
       ) : null}
@@ -274,7 +275,8 @@ export default async function Page({ params: thamSo }: Props) {
         <section className="mt-10" aria-labelledby="vo-chong">
           <h2 id="vo-chong" className="text-2xl">Vợ chồng khác nhóm với cung {c.quai} thì chọn hướng theo ai?</h2>
           <p className="mt-2 leading-relaxed text-fg-muted">{bs.vo_chong.cach_lam}</p>
-          <p className="mt-2 leading-relaxed text-fg-muted">Sách xưa ghi: {bs.vo_chong.y} <span className="font-serif text-fg-faint" lang="zh-Hant">{bs.vo_chong.han}</span></p>
+          <p className="mt-2 leading-relaxed text-fg-muted">Sách xưa ghi: {bs.vo_chong.y}</p>
+          <p className="mt-1 border-l-2 border-gold/40 pl-3 text-sm text-fg-faint"><CauHan han={bs.vo_chong.han} am={bs.vo_chong.am} /></p>
           <p className="mt-3"><Link href="/phong-thuy/huong-hop-tuoi#hai-nguoi" className="text-gold underline">Nhập năm sinh hai người để xem hướng chung</Link></p>
           {bs.quy_tac.length > 0 && (
             <details className="mt-4 rounded-xl border border-line/70 p-4 text-sm">

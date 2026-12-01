@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
+import { CauHan } from "@/components/huyen-hoc/CauHan";
 
 export interface HuongSong {
   huong: string; du_nien?: string; cat: boolean; hang?: number | null;
@@ -139,7 +140,7 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
               <details className="mt-3 text-sm">
                 <summary className="cursor-pointer text-gold">Sách xưa ghi</summary>
                 <p className="mt-1.5 leading-relaxed text-fg-muted">{h.sach.y}</p>
-                <p className="mt-1 font-serif text-fg-faint" lang="zh-Hant">{h.sach.han}</p>
+                <p className="mt-1 border-l-2 border-gold/40 pl-3 text-fg-faint"><CauHan han={h.sach.han} am={h.sach.trich} /></p>
               </details>
             )}
             {!h.du_nien && !h.cat && <p className="mt-2 text-sm text-fg-muted">Một trong bốn hướng nên tránh của cung {quai}.</p>}

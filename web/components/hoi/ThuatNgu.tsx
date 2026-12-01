@@ -48,7 +48,7 @@ function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
       </button>
       {mo && (
         <span role="tooltip" className="absolute left-0 top-full z-30 mt-1.5 block w-72 max-w-[80vw] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card">
-          <span className="block font-semibold text-gold">{t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}</span>
+          <span className="block font-semibold text-gold">{t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}</span>
           <span className="mt-1 block leading-relaxed">{t.de_hieu}</span>
           {t.vi_du && <span className="mt-1 block text-fg-muted">{`${hd.c("vi_du")} `}{t.vi_du}</span>}
           {coTuDien(hd.en) && <Link href={d(`/tu-dien#${t.ma}`)} className="mt-1.5 block text-xs text-gold underline">{hd.c("xem_tu_dien")}</Link>}
@@ -111,7 +111,7 @@ export function KhungGiaiNghia({ ds, moSan = false }: { ds: ThuatNgu[] | undefin
         {ds.map((t) => (
           <div key={t.ma}>
             <dt className="font-semibold text-fg">
-              {t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}
+              {t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}
             </dt>
             <dd className="leading-relaxed text-fg-muted">
               {t.de_hieu}{t.vi_du && <> <span className="text-fg-faint">{`${hd.c("vi_du")} `}{t.vi_du}</span></>}

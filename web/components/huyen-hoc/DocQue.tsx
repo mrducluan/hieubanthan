@@ -17,6 +17,7 @@ import { SachXuaNoi, type CauSachXua } from "@/components/huyen-hoc/SachXuaNoi";
 import { GoiMoCheo, type GoiMo } from "@/components/khung/GoiMoCheo";
 import { NhacToi } from "@/components/khung/NhacToi";
 import { useChuKD } from "@/components/kinh-dich/chu-kinh-dich";
+import { VanTron } from "@/components/huyen-hoc/CauHan";
 
 export interface GocNhin { muc: Muc; nhan: string; tom_tat?: string; can_cu: string[] }
 export interface ThucChienLucHaoMuc {
@@ -247,7 +248,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
         {dq.dich_lam && (
           <Gap id={`${id}-dich-lam`} Icon={BookOpen} tieuDe={c("dq.dich_lam_tieu_de")} testId="dich-lam"
             onMo={() => ghi("chart_interacted", { mo_dun: "kinhdich", kind: "mo_dich_lam" })}>
-            <p className="text-fg-muted">{c(dq.dich_lam.co_bien ? "dq.dich_lam_bien" : "dq.dich_lam_tinh", { tu: dq.dich_lam.tu, den: dq.dich_lam.den })}</p>
+            <p className="text-fg-muted"><VanTron text={c(dq.dich_lam.co_bien ? "dq.dich_lam_bien" : "dq.dich_lam_tinh", { tu: dq.dich_lam.tu, den: dq.dich_lam.den })} /></p>
             <p className="mt-2 font-serif text-base leading-relaxed text-fg" lang="zh-Hant">{dq.dich_lam.han}</p>
             <p className="mt-2 text-xs text-fg-faint">{c("dq.dich_lam_chan")}</p>
           </Gap>
@@ -301,7 +302,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               {dq.loi_kinh.map((l, i) => (
                 <div key={i}>
                   <p className="font-semibold text-fg">{l.chu ? c("dq.loi_chu") : ""}{l.tieu_de}</p>
-                  <p className="text-fg-muted" style={{ fontFamily: "var(--font-han), serif" }}>「{l.han}」</p>
+                  <p className="text-fg-muted" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>「{l.han}」</p>
                   <p className="text-fg-muted">{l.dich}{l.y ? ` — ${l.y}` : ""}</p>
                   {l.legge?.dich && (
                     <p className="text-fg-faint" data-testid="loi-legge">{c("dq.legge", { x: l.legge.nguoi_dich })}{l.legge.dich}</p>
@@ -310,7 +311,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
                   {l.nom_na && <p className="text-fg-faint">{c("dq.nom_na")}{l.nom_na}</p>}
                   {l.tieu_tuong && (
                     <p className="text-fg-faint" data-testid="tieu-tuong">
-                      {c("dq.tieu_tuong")}<span style={{ fontFamily: "var(--font-han), serif" }}>「{l.tieu_tuong.han}」</span> — {l.tieu_tuong.dich}
+                      {c("dq.tieu_tuong")}<span lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>「{l.tieu_tuong.han}」</span> — {l.tieu_tuong.dich}
                     </p>
                   )}
                   {l.trinh && <p className="text-fg-faint" data-testid="loi-trinh-di">{c("dq.trinh")}{l.trinh}</p>}

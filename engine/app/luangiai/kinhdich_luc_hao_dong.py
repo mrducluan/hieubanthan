@@ -80,12 +80,9 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None) -> None:
         # cho quẻ Lục Hợp. Mã giữ nguyên (phiếu kiểm chứng, web).
         tcq = lh.tinh_chat_que(que)
         rieng = dict(nt["theo_loai"].get(tcq.get("loai")) or {})
-        bien = rieng.pop("bien", None)
+        # Ý "Lục Xung biến Lục Hợp / ngược lại" KHÔNG nhắc ở đây: dòng "Thế chung của quẻ" (KT-TT5) đã nói, "Vì sao nói vậy"
+        # có câu sách — nhắc thêm lần thứ ba trong khung này là lặp (RS-5).
         nt = {**{k: v for k, v in nt.items() if k != "theo_loai"}, **rieng}
-        # Câu "Lục Xung biến Lục Hợp / Lục Hợp biến Lục Xung" chỉ khi quẻ biến THẬT sang loại kia (KT-TT5 `bien`).
-        if bien and tcq.get("bien") in ("xung_hoa_hop", "hop_hoa_xung"):
-            k = "mat_tich_cuc" if tcq["bien"] == "xung_hoa_hop" else "mat_tieu_cuc_can_chu_y"
-            nt[k] = f"{nt.get(k, '')} {bien}".strip()
     elif nt:
         nt = {k: v for k, v in nt.items() if k != "theo_loai"}
     if nt:

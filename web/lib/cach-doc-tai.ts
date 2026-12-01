@@ -26,5 +26,9 @@ export async function taiTheCachDoc(req: Request, moDun: "tuvi" | "battu"): Prom
   if (!kq.ok && kq.res.status === 422 && Object.keys(hoc).length) kq = await goiEngineDaKiem(vao.data, duong, dau);
   if (!kq.ok) return kq.res;
   const ds = ((kq.body as { chuong?: ChuongThe[] }).chuong ?? []).filter((c) => c && typeof c.ma === "string");
-  return NextResponse.json({ chuong: locChuongThe(ds, quyen) });
+  const loc = locChuongThe(ds, quyen);
+  // RS-5: nói rõ chương nào bị bỏ vì CHƯA có quyền (vd đã qua 0 giờ — "đã mở hôm nay" hết hiệu lực) để trình duyệt không
+  // hiện nút "Thử lại" vô ích (thử lại vẫn ra đúng kết quả này).
+  const co = new Set(loc.map((c) => c.ma));
+  return NextResponse.json({ chuong: loc, khoa: ds.filter((c) => !co.has(c.ma)).map((c) => c.ma) });
 }

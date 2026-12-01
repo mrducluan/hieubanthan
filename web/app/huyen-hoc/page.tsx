@@ -136,7 +136,7 @@ export default async function HuyenHoc() {
             <article key={khoa} data-testid={`the-mang-${khoa}`}
               className={`glass group relative flex flex-col overflow-hidden rounded-2xl p-5 transition-colors hover:border-gold/50 sm:p-6 ${lop}`}>
               <span aria-hidden className="pointer-events-none absolute right-4 top-16 select-none text-[5.5rem] leading-none text-gold/[0.05] sm:text-[6.5rem]"
-                style={{ fontFamily: "var(--font-han), serif" }}>{han}</span>
+                lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</span>
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-20 w-28 shrink-0 place-items-center rounded-2xl border border-gold/25 bg-gradient-to-br from-gold/15 via-surface/40 to-transparent">
                   <AnhCmsHoac anh={nd.hinh[`the.${khoa}`]} co="nho" className="h-14 w-auto object-contain">

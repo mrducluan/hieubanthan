@@ -7,6 +7,7 @@ import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { ghi } from "@/lib/do-luong";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { tenTheo, type TenHien } from "@/lib/ten-hien";
+import { VanTron } from "@/components/huyen-hoc/CauHan";
 
 interface OPhanKim { son: string; o: number; can: string; chi: string; can_han: string; chi_han: string; loai_han: string; cat: boolean; nhan: string; ten_loai: string }
 export interface KetQuaPhanKim {
@@ -18,7 +19,9 @@ export interface KetQuaPhanKim {
   ten_hien?: TenHien;
 }
 
-export type CachDo = "cam_bien" | "ban_do" | "nhap_tay";
+/** `keo` = kéo mặt la bàn trên màn hình: căn bằng mắt, không phải số đọc từ bản vẽ / la kinh → không có ô "tôi lấy từ bản
+ *  vẽ" (±1°) như số gõ tay (RS-5). */
+export type CachDo = "cam_bien" | "ban_do" | "nhap_tay" | "keo";
 
 /** Sự kiện trang: bộ đo hướng (trang Phong thuỷ) mở sẵn cách lấy hướng từ ảnh vệ tinh / hai điểm bản đồ và cuộn tới đó. */
 export const SU_KIEN_DO_BAN_DO = "hbt:do-huong-ban-do";
@@ -87,7 +90,7 @@ export function PhanKimLaKinh({ doHuong, saiSo, cachDo, doChinhXac = false }: {
               <p>{kq.giai_thich.phan_kim}</p>
               <p>{kq.giai_thich.phai}</p>
               <p>{kq.giai_thich.dung_khi}</p>
-              {kq.sach?.map((s) => <p key={s} className="border-l-2 border-gold/40 pl-2 text-fg-faint">{s}</p>)}
+              {kq.sach?.map((s) => <p key={s} className="border-l-2 border-gold/40 pl-2 text-fg-faint"><VanTron text={s} /></p>)}
             </div>
           </details>
         </div>

@@ -35,7 +35,7 @@ const TOI_DA_HIEN = 3;
 
 /** Trang báo cáo cung cấp: `tai` = tải thẻ một chương (null = không tải được / chương chưa có quyền); `the` = thẻ đã tải
  *  của ĐÚNG báo cáo đang hiện (null = chưa tải, hoặc báo cáo vừa đổi). */
-export type TaiCachDocCtx = { tai: (ma: string) => Promise<CachDocT | null>; the: Record<string, CachDocT> | null };
+export type TaiCachDocCtx = { tai: (ma: string) => Promise<CachDocT | null>; the: Record<string, CachDocT> | null; khoa?: (ma: string) => boolean };
 export const TaiCachDoc = createContext<TaiCachDocCtx | null>(null);
 
 const SU_KIEN_PHIEU = "hbt-cach-doc-phieu";
@@ -190,8 +190,10 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         )}
         {canTai && !daTai && trangThai === "loi" && (
           <p className="mt-3 text-sm text-fg-muted" role="status" data-testid="cach-doc-loi">
-            {c("cd2.loi_tai")}{" "}
-            <button type="button" onClick={taiThe} className="underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
+            {ctx?.khoa?.(chuong) ? c("cd2.het_quyen") : (<>
+              {c("cd2.loi_tai")}{" "}
+              <button type="button" onClick={taiThe} className="underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
+            </>)}
           </p>
         )}
         <ul className="mt-3 space-y-3">

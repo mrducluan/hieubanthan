@@ -150,7 +150,7 @@ export function HuyenKhong() {
       <div className="flex items-start gap-3">
         <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold"><Compass className="size-5" aria-hidden /></span>
         <div>
-          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")} <span className="text-base text-fg-faint" style={{ fontFamily: "var(--font-han), serif" }}>玄空飛星</span></h2>
+          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")} <span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>玄空飛星</span></h2>
           <p className="text-sm text-fg-muted">{t("hk.mo_ta")}</p>
           {nhaLuu?.loai_nha === "can_ho" && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="hk-can-ho">{t("hk.can_ho")}</p>

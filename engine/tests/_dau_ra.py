@@ -668,6 +668,7 @@ KHOA_THEO_CHU = {"thuat_ngu", "phut_doc",   # phut_doc = số phút đọc, đ�
                  "bo_sung_cung", "sach_vo_chong",   # UI-HHT: lớp tri thức thêm của trang cung phi + lệ vợ chồng (hai-cung) — KB chưa có bản Anh nên CHỈ bản Việt có
                  "luan_hoi", "nguoi_quanh", "cau_tra_loi", "so_nguoi", "cau_mau",
                  "tam_yeu",   # TY-2: dữ liệu vẽ đồ hình Cửa – Chủ – Bếp ở chương Từng phòng (mã quái / phương) — CHỈ bản Việt vẽ
+                 "phien_am",   # RS-5: phiên âm Hán Việt của câu sách Phong thuỷ / Kinh Dịch — chữ Việt nên CHỈ bản Việt có
                  "cach_doc",   # phương án C (2026-11-30): khối "Các cách đọc" — KB phái hiện đại chưa có bản Anh nên CHỈ bản Việt có
                  "sach"}   # SX-D: câu Toàn Thư đi cùng hộp luận — lời Việt chưa dịch nên CHỈ bản Việt có   # LH-1: lớp "Luận theo câu hỏi" Tử vi — KB chưa có bản Anh nên CHỈ bản Việt có
 # Danh sách CHỮ mà số phần tử được phép khác theo ngôn ngữ (biến thể tên để nhận diện thuật ngữ trong chữ ngôn ngữ đó).

@@ -6,6 +6,7 @@ import { BookOpenText, ChevronDown } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
+import { CauHan } from "@/components/huyen-hoc/CauHan";
 
 export interface CauSachXua { loai: string; ve: string; sach: string; han: string; y: string; phien_am?: string }
 
@@ -36,9 +37,8 @@ export function SachXuaNoi({ ds, moDun, tieuDe, moTa, tinh = false }: {
             {tinh ? (
               <details className="mt-2 text-xs text-fg-muted">
                 <summary className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 hover:text-fg">{chu("sach_xua.nguyen_van")} · {c.sach}</summary>
-                <div className="mt-1 space-y-1 border-l-2 border-gold/40 pl-3 text-sm text-fg" data-testid="sach-xua-han">
-                  <p lang="zh-Hant" className="font-serif leading-relaxed">{c.han}</p>
-                  {c.phien_am && <p className="text-xs italic text-fg-muted">{c.phien_am}</p>}
+                <div className="mt-1 border-l-2 border-gold/40 pl-3 text-sm text-fg" data-testid="sach-xua-han">
+                  <CauHan han={c.han} am={c.phien_am} />
                 </div>
               </details>
             ) : (<>
@@ -48,9 +48,8 @@ export function SachXuaNoi({ ds, moDun, tieuDe, moTa, tinh = false }: {
               {chu("sach_xua.nguyen_van")} · {c.sach} <ChevronDown className={cn("size-3.5 transition-transform", mo === i && "rotate-180")} aria-hidden />
             </button>
             {mo === i && (
-              <div className="mt-1 space-y-1 border-l-2 border-gold/40 pl-3 text-sm" data-testid="sach-xua-han">
-                <p lang="zh-Hant" className="font-serif leading-relaxed">{c.han}</p>
-                {c.phien_am && <p className="text-xs italic text-fg-muted">{c.phien_am}</p>}
+              <div className="mt-1 border-l-2 border-gold/40 pl-3 text-sm" data-testid="sach-xua-han">
+                <CauHan han={c.han} am={c.phien_am} />
               </div>
             )}
             </>)}

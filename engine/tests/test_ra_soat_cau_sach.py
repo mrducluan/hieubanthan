@@ -235,9 +235,43 @@ def test_luc_hao_thuc_chien_dung_loai_que(loai, chi, nn):
     assert sai not in nt["mat_tich_cuc"] + nt["mat_tieu_cuc_can_chu_y"]      # quẻ không biến → không câu "biến sang"
 
 
-def test_luc_hao_cau_bien_chi_khi_que_bien_that():
+def test_luc_hao_khong_nhac_lai_y_bien_que():
+    """RS-5: ý "biến sang loại kia" đã ở dòng Thế chung của quẻ + căn cứ → khung thực chiến không nhắc lần thứ ba."""
     from app.luangiai import kinhdich_luc_hao_dong as kd
     xung, hop = ["Tý", "Sửu", "Dần", "Ngọ", "Mùi", "Thân"], ["Tý", "Dần", "Mão", "Sửu", "Hợi", "Tuất"]
     ra: dict = {"muc": "can_bang"}
     kd.bo_sung_thuc_chien({"dung_than": {}}, ra, que={"quai_ban": _que(xung)["quai_ban"], "quai_bien": _que(hop)["quai_ban"]})
-    assert "biến sang Lục Hợp" in ra["thuc_chien_luu_y"]["nguyen_tac"]["mat_tich_cuc"]
+    nt = ra["thuc_chien_luu_y"]["nguyen_tac"]
+    assert "Lục Hợp" not in nt["mat_tich_cuc"] + nt["mat_tieu_cuc_can_chu_y"] and "bien" not in nt
+
+
+# ------------------------------------------------------------------ RS-5 PR 2: phiên âm câu sách Phong thuỷ + Kinh Dịch
+def test_sach_xua_phong_thuy_kinh_dich_co_phien_am_chi_ban_viet():
+    """Khối "Sách xưa nói gì" Phong thuỷ / Kinh Dịch có phiên âm Hán Việt như Tử vi; bản Anh không mang chữ Việt."""
+    from app import ngon_ngu
+    from app.kb import kinhdich_tra_loi_kb as kbt
+    from app.luangiai import sach_xua
+    ds = sach_xua.phongthuy("Khảm", [{"vai": "vo", "nhom": "Tây tứ mệnh"}])
+    assert len(ds) == 3 and all(c.get("phien_am") for c in ds)
+    for quai in ("Càn", "Khảm", "Cấn", "Chấn", "Tốn", "Ly", "Khôn", "Đoài"):
+        am = sach_xua.phongthuy(quai)[1]["phien_am"]
+        assert am.startswith(f"{quai} cung vi chính phúc đức cung") and am.endswith(".")
+    for ma, m in (kbt._lay("sach_xua_viec", "nhom") or {}).items():
+        kd = sach_xua.kinhdich(m["viec"][0])
+        assert kd and kd[0]["phien_am"] == m["am"], ma
+    with ngon_ngu.dung("en"):
+        assert not any("phien_am" in c for c in sach_xua.phongthuy("Khảm") + sach_xua.kinhdich("tien_no"))
+
+
+def test_phien_am_khop_so_chu_han():
+    """Mỗi chữ Hán (bỏ dấu câu) ứng với đúng một âm tiết trong phiên âm — bắt phiên âm thiếu / thừa chữ."""
+    import re
+    from app.kb import kinhdich_tra_loi_kb as kbt, phongthuy_kb
+    kb = phongthuy_kb._d()["sach_xua_nha"]
+    cap = [kb["nhom"][n] for n in kb["nhom"]] + list(kb["quai"].values()) + \
+        [kb["vo_chong"][n] for n in ("Đông tứ mệnh", "Tây tứ mệnh")] + [kb["nha_nhieu_nguoi"]] + \
+        list((kbt._lay("sach_xua_viec", "nhom") or {}).values())
+    for m in cap:
+        han = re.sub(r"[^㐀-鿿]", "", m["han"])
+        am = re.findall(r"[^\s,.;:?!]+", m["am"])
+        assert len(han) == len(am), (m["han"], m["am"], len(han), len(am))

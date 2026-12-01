@@ -17,6 +17,7 @@ import { ghi } from "@/lib/do-luong";
 import { luuHoSoNha, useHoSoNha } from "@/lib/ho-so-nha";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { cn } from "@/lib/utils";
+import { VanTron } from "@/components/huyen-hoc/CauHan";
 
 // Tên quái của 8 phương (bảng tên, không phải phép tính) — engine nhận quái.
 const QUAI_CUA_HUONG: Record<string, string> = {
@@ -338,7 +339,7 @@ export function SachTamYeu({ kq, coNamSinh, du18, onDu18 }: { kq: TamYeuRes; coN
                 </summary>
                 <div className="mt-2 space-y-2 text-sm">
                   <div className="border-l-2 border-gold/40 pl-3">
-                    <p className="leading-relaxed text-fg">{kq.cau_goc.loi}</p>
+                    <p className="leading-relaxed text-fg"><VanTron text={kq.cau_goc.loi} /></p>
                     <p className="mt-0.5 text-[11px] text-fg-faint">
                       {c("ty.cau_goc_sach")}{kq.cau_goc.ban_khac ? ` · ${c("ty.cau_goc_ban", { ban: kq.cau_goc.ban_khac })}` : ""}
                     </p>

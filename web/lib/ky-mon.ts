@@ -30,7 +30,7 @@ export interface HuongKM {
 /** Kho chuyển nghĩa (dùng chung mọi mảng): khái niệm sách xưa → việc đời nay theo lĩnh vực. Engine trả; web chỉ hiển thị. */
 export interface ChuyenNghiaKM {
   ma: string; ten_co: string; nghia: string; ranh_gioi: string; ung_dung: Record<string, string>;
-  sach: { han: string; am: string; y: string; nhom: string; ham_y?: string; viec?: string };
+  sach: { han: string; am: string; y: string; nhom: string; ham_y?: string; viec?: string; nguyen_van?: boolean; cau_ket?: string };
   linh_vuc?: string; linh_vuc_ten?: string; hom_nay?: string | null;
 }
 export interface ViecDocKM {

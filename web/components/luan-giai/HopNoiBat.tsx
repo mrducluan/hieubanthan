@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useChuBaoCao } from "./chu-bao-cao";
 import { useCheDoDoc } from "./CheDoDoc";
 import { TEN_CHI_PHI, type CanCuSach, type HangLop, type Hop, type LoaiHop, type SachHop } from "./kieu";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 
 /** Nhãn bản Việt (giữ để nơi khác dùng); hiển thị đọc theo ngôn ngữ qua `useChuBaoCao` (khoá loai.<loại>). */
 export const LOAI_HOP: Record<LoaiHop, { nhan: string; Icon: LucideIcon }> = {
@@ -90,7 +91,7 @@ function CauSach({ x }: { x: SachHop }) {
   return (
     <div className="mt-2 border-t border-line/60 pt-2 text-fg-muted" data-testid="hop-sach" data-nhom={x.nhom}>
       <p className="font-semibold text-fg-faint">{chu("sach_xua")} · {x.sach}</p>
-      {x.han && <p className="mt-0.5 font-han">«{x.han}»{x.am ? ` (${x.am})` : ""}</p>}
+      {x.han && <p className="mt-0.5"><ChuHan>«{x.han}»</ChuHan>{x.am ? ` (${x.am})` : ""}</p>}
       <p className="mt-0.5">{x.loi}</p>
       {x.viec && <p className="mt-0.5"><b className="font-semibold">{chu("thu")}</b> {x.viec}</p>}
       {x.khac && <p className="mt-1" data-testid="hop-sach-khac"><b className="font-semibold">{chu("sach_khac")}</b> {x.khac}</p>}

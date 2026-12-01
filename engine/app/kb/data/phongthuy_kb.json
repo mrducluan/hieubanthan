@@ -2350,51 +2350,51 @@
   "sach": "Dương Trạch Thập Thư",
   "nhom": {
    "Đông tứ mệnh": {
-    "han": "福元在震巽坎離宮為東四位生人其吉星俱在震巽坎離之方門所宜開路所宜行房樓所宜高大主人所宜居",
+    "han": "福元在震巽坎離宮為東四位生人其吉星俱在震巽坎離之方門所宜開路所宜行房樓所宜高大主人所宜居", "am": "Phúc nguyên tại Chấn Tốn Khảm Ly cung vi Đông tứ vị sinh nhân, kỳ cát tinh câu tại Chấn Tốn Khảm Ly chi phương; môn sở nghi khai, lộ sở nghi hành, phòng lâu sở nghi cao đại, chủ nhân sở nghi cư.",
     "y": "Người Đông tứ mệnh có sao tốt ở bốn phía Bắc, Nam, Đông và Đông Nam. Sách khuyên cửa nên mở, lối nên đi, phòng nên cao rộng và chủ nhà nên ở về các phía ấy."
    },
    "Tây tứ mệnh": {
-    "han": "福元在乾坤艮兌宮為西四位生人其吉星俱在乾坤艮兌之方門所宜開路所宜行房樓所宜高大主人所宜居",
+    "han": "福元在乾坤艮兌宮為西四位生人其吉星俱在乾坤艮兌之方門所宜開路所宜行房樓所宜高大主人所宜居", "am": "Phúc nguyên tại Càn Khôn Cấn Đoài cung vi Tây tứ vị sinh nhân, kỳ cát tinh câu tại Càn Khôn Cấn Đoài chi phương; môn sở nghi khai, lộ sở nghi hành, phòng lâu sở nghi cao đại, chủ nhân sở nghi cư.",
     "y": "Người Tây tứ mệnh có sao tốt ở bốn phía Tây Bắc, Tây Nam, Đông Bắc và Tây. Sách khuyên cửa nên mở, lối nên đi, phòng nên cao rộng và chủ nhà nên ở về các phía ấy."
    }
   },
   "quai": {
    "Càn": {
-    "han": "乾宮為正福德宮一切門房井竈等項皆從乾起法曰乾六天五禍絕延生"
+    "han": "乾宮為正福德宮一切門房井竈等項皆從乾起法曰乾六天五禍絕延生", "am": "Càn cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Càn khởi. Pháp viết: Càn lục thiên ngũ hoạ tuyệt diên sinh."
    },
    "Khảm": {
-    "han": "坎宮為正福德宮一切門房井竈等項皆從坎起法曰坎五天生延絕禍六"
+    "han": "坎宮為正福德宮一切門房井竈等項皆從坎起法曰坎五天生延絕禍六", "am": "Khảm cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Khảm khởi. Pháp viết: Khảm ngũ thiên sinh diên tuyệt hoạ lục."
    },
    "Cấn": {
-    "han": "艮宮為正福德宮一切門房井竈等項皆從艮起法曰艮六絕禍生延天五"
+    "han": "艮宮為正福德宮一切門房井竈等項皆從艮起法曰艮六絕禍生延天五", "am": "Cấn cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Cấn khởi. Pháp viết: Cấn lục tuyệt hoạ sinh diên thiên ngũ."
    },
    "Chấn": {
-    "han": "震宮為正福德宮一切門房井竈等項皆從震起法曰震延生禍絕五天六"
+    "han": "震宮為正福德宮一切門房井竈等項皆從震起法曰震延生禍絕五天六", "am": "Chấn cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Chấn khởi. Pháp viết: Chấn diên sinh hoạ tuyệt ngũ thiên lục."
    },
    "Tốn": {
-    "han": "巽宮為正福德宮一切門房井竈等項皆從巽起法曰巽天五六禍生絕延"
+    "han": "巽宮為正福德宮一切門房井竈等項皆從巽起法曰巽天五六禍生絕延", "am": "Tốn cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Tốn khởi. Pháp viết: Tốn thiên ngũ lục hoạ sinh tuyệt diên."
    },
    "Ly": {
-    "han": "離宮為正福德宮一切門房井竈等項皆從離起法曰離六五絕延禍生天"
+    "han": "離宮為正福德宮一切門房井竈等項皆從離起法曰離六五絕延禍生天", "am": "Ly cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Ly khởi. Pháp viết: Ly lục ngũ tuyệt diên hoạ sinh thiên."
    },
    "Khôn": {
-    "han": "坤宮為正福德宮一切門房井竈等項皆從坤起法曰坤天延絕生禍五六"
+    "han": "坤宮為正福德宮一切門房井竈等項皆從坤起法曰坤天延絕生禍五六", "am": "Khôn cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Khôn khởi. Pháp viết: Khôn thiên diên tuyệt sinh hoạ ngũ lục."
    },
    "Đoài": {
-    "han": "兌宮為正福德宮一切門房井竈等項皆從兌起法曰兌生禍延絕六五天"
+    "han": "兌宮為正福德宮一切門房井竈等項皆從兌起法曰兌生禍延絕六五天", "am": "Đoài cung vi chính phúc đức cung, nhất thiết môn phòng tỉnh táo đẳng hạng giai tòng Đoài khởi. Pháp viết: Đoài sinh hoạ diên tuyệt lục ngũ thiên."
    }
   },
   "vo_chong": {
    "Đông tứ mệnh": {
-    "han": "假如夫東四位生命而妻則西四位非如父子兄弟可分各院居也其居法當何如"
+    "han": "假如夫東四位生命而妻則西四位非如父子兄弟可分各院居也其居法當何如", "am": "Giả như phu Đông tứ vị sinh mệnh nhi thê tắc Tây tứ vị, phi như phụ tử huynh đệ khả phân các viện cư dã, kỳ cư pháp đương hà như?"
    },
    "Tây tứ mệnh": {
-    "han": "假如夫西四位生命而妻則東四位其居法當何如"
+    "han": "假如夫西四位生命而妻則東四位其居法當何如", "am": "Giả như phu Tây tứ vị sinh mệnh nhi thê tắc Đông tứ vị, kỳ cư pháp đương hà như?"
    },
    "y": "Sách bàn sẵn trường hợp vợ chồng khác nhóm: không chia viện ở riêng như cha con, anh em được, nên mỗi người chọn gian phòng hợp với mình ngay trong cùng một nhà. Khác mệnh không phải lý do để đổi nhà."
   },
   "nha_nhieu_nguoi": {
-   "han": "各隨生年定居此一宅分各院之法即有一父四子八孫亦惟各修其福德所宜",
+   "han": "各隨生年定居此一宅分各院之法即有一父四子八孫亦惟各修其福德所宜", "am": "Các tuỳ sinh niên định cư, thử nhất trạch phân các viện chi pháp, tức hữu nhất phụ tứ tử bát tôn, diệc duy các tu kỳ phúc đức sở nghi.",
    "y": "Nhà nhiều người khác mệnh: sách dặn cứ theo năm sinh của từng người mà chọn chỗ ở hợp với mình trong cùng một nhà, dù đông con cháu cũng vậy."
   }
  },

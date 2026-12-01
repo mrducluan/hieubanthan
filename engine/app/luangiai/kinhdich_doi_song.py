@@ -490,10 +490,20 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
             # WS-5: câu Tăng San Bốc Dịch của chương ứng với việc được hỏi (chỉ chọn câu đã có trong KB, không đổi mức)
             "sach_xua": __import__("app.luangiai.sach_xua", fromlist=["kinhdich"]).kinhdich(tl.get("viec")),
             # TK-2: bài từ «Tiêu Thị Dịch Lâm» của quẻ bản → quẻ biến (nguyên văn, lớp học thuật; bài có chữ nặng không trả)
-            "dich_lam": __import__("app.kb.kinhdich_dich_lam", fromlist=["bai"]).bai(
-                ban["so_king_wen"], (que.get("quai_bien") or {}).get("so_king_wen")),
+            "dich_lam": _dich_lam(que),
             "y_dinh_chung": _y_dinh_chung(ma), "goi_mo": _goi_mo(ma),
             "mot_que_mot_viec": kb.mau("mot_que_mot_viec"), **kb.meta()}
+
+
+def _dich_lam(que: dict) -> dict | None:
+    """TK-2 bài từ «Tiêu Thị Dịch Lâm» của quẻ bản → quẻ biến. RS-5: tên quẻ ghi theo tên đọc của bài đọc ("Quẻ Thủy Trạch
+    Tiết (節)"), không để chữ Hán trần (trước đây "quẻ 節 biến sang quẻ 隨" — người đọc không biết là quẻ nào)."""
+    from app.kb import kinhdich_dich_lam  # noqa: PLC0415
+    ban, bien = que["quai_ban"], que.get("quai_bien") or {}
+    b = kinhdich_dich_lam.bai(ban["so_king_wen"], bien.get("so_king_wen"))
+    if not b:
+        return None
+    return {**b, "tu": f"{tq(ban['ten'])} ({b['tu']})", "den": f"{tq((bien or ban)['ten'])} ({b['den']})"}
 
 
 def danh_sach_chu_de() -> list[dict]:
