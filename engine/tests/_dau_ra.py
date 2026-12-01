@@ -75,11 +75,21 @@ def dong_bang() -> Iterator[None]:
     """Đóng băng đồng hồ cho mọi module `app.*` đã nạp; trả lại nguyên trạng khi ra."""
     gia = _ModDT()
     da_doi: list[tuple[Any, str, Any]] = []
+    # `config.hom_nay_vn` tự import datetime BÊN TRONG hàm nên không bị thay ở trên — trước đây lọt đồng hồ thật (golden
+    # chụp tháng 11 che mất lỗi; sang tháng 12 bài luận Thần số đổi "tháng cá nhân"). Thay cả hàm, theo đúng định danh
+    # (module khác có thể `from app.config import hom_nay_vn as _hom_nay_vn`).
+    from app import config as _cfg  # noqa: PLC0415
+    hom_nay_that = _cfg.hom_nay_vn
+
+    def _hom_nay_gia() -> _dt.date:
+        return LUC.date()
+
     for ten, mod in list(sys.modules.items()):
         if not (ten == "app" or ten.startswith("app.")) or mod is None:
             continue
         for k, v in list(vars(mod).items()):
-            moi = gia if v is _dt else _DT if v is _dt.datetime else _D if v is _dt.date else None
+            moi = (gia if v is _dt else _DT if v is _dt.datetime else _D if v is _dt.date
+                   else _hom_nay_gia if v is hom_nay_that else None)
             if moi is not None:
                 da_doi.append((mod, k, v))
                 setattr(mod, k, moi)

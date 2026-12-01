@@ -46,6 +46,9 @@ export const HoSoNha = z.object({
   ten_goi: z.string().trim().max(40).optional(),
   huong_do: z.number().min(0).lt(360).optional(),
   huong: z.enum(HUONG8).optional(),
+  /** LK-2: lần chốt hướng gần nhất đo bằng cách nào + sai số (khối phân kim ở thẻ "Nhà của tôi"). Chỉ dùng khi `do` trùng
+   *  `huong_do` — hướng đổi ở chỗ khác (Huyền Không) thì coi như chưa biết cách đo (±3°). */
+  do_cach: z.object({ do: z.number().min(0).lt(360), cach: z.enum(["cam_bien", "ban_do", "nhap_tay"]), sai_so: z.number().min(0.2).max(15) }).optional(),
   theo: z.enum(["cua", "ban_cong"]).default("cua"),
   nam_xay: z.number().int().min(1864).max(2150).optional(),
   /** PT-NHA: chỉ nhớ KHOẢNG năm xây → vận (6–9, chip ở thẻ "Nhà của tôi"). Không cùng lúc với `nam_xay` (`datNamXay`). */
