@@ -94,7 +94,8 @@ CAU_KET_TRICH = ("Các câu trên là lời trích nguyên văn từ sách xưa.
                  "lý về nội dung của sách.")
 # Khối trộn câu nói sát nguyên văn với câu tóm ý (vd Cửa – Chủ – Bếp: 1/21 mục có chữ Hán) → không nói "các câu trên là
 # lời trích nguyên văn" cho cả khối (khai sai nguồn); chỉ nhận đúng những câu được ghi "nguyên văn", phần pháp lý giữ nguyên.
-CAU_KET_TRICH_PHAN = ("Những câu ghi \"nguyên văn\" ở trên là lời trích từ sách xưa. Hiểu Bản Thân "
+CAU_KET_TRICH_PHAN = ("Những câu có chữ Hán ở trên là lời trích nguyên văn từ sách xưa; câu không có chữ Hán là lời tóm ý. "
+                      "Hiểu Bản Thân "
                       "chỉ trích lại để bạn tham khảo: đó là ghi chép của người xưa, không phải lời đoán riêng cho bạn, và "
                       "Hiểu Bản Thân không chịu trách nhiệm pháp lý về nội dung của sách.")
 CAU_KET_SUC_KHOE = "Chuyện sức khoẻ thì nghe bác sĩ, không nghe sách tướng số."

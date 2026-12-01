@@ -67,7 +67,7 @@ def _cau_phu() -> list[dict]:
 
 # Tên sao có chữ "nặng" (七殺, 劫殺, 擎羊…) bỏ trước khi dò; còn lại là chữ phán nặng (chết, yểu, nghèo hèn, tù, thương tật…).
 _TEN_SAO_HAN = re.compile(r"七殺|劫殺|擎羊|陀羅|地劫|天刑")
-_NANG = re.compile(r"[死夭碎屍貧賤淫乞丐縊囚刑傷疾盜]")
+_NANG = re.compile(r"[死夭碎屍賤淫乞丐縊囚刑傷疾盜]")   # "nghèo" (貧) SX-C3 cho nói thẳng — 先貧後富 vẫn dùng
 
 
 def cau_nhe(x: dict) -> bool:

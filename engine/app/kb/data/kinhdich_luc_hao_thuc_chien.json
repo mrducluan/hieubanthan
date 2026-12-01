@@ -89,16 +89,18 @@
         "luc_xung": {
           "ten": "Quẻ Lục Xung",
           "nghia_doi_thuong": "Quẻ nghiêng về thay đổi nhanh: hợp việc cần tháo gỡ dứt điểm, không hợp việc cần giữ nguyên lâu dài.",
-          "mat_tich_cuc": "Quẻ Lục Xung lợi cho việc cần chấm dứt nhanh: thoát rắc rối, bỏ thói quen xấu, dứt một chuyện đã kéo dài. Lục Xung biến Lục Hợp là tượng tan rồi lại hợp: việc từng trục trặc nay có cơ hội nối lại.",
+          "mat_tich_cuc": "Quẻ Lục Xung lợi cho việc cần chấm dứt nhanh: thoát rắc rối, bỏ thói quen xấu, dứt một chuyện đã kéo dài.",
           "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi chuyện cần bền lâu (hôn nhân, hợp tác dài hạn, mua bán ổn định) mà gặp quẻ Lục Xung: dễ biến động mạnh, khó giữ nguyên trạng.",
-          "ung_ky": "Quẻ Lục Xung ứng khi gặp ngày hợp trụ."
+          "ung_ky": "Quẻ Lục Xung ứng khi gặp ngày hợp trụ.",
+          "bien": "Quẻ này còn biến sang Lục Hợp: tượng tan rồi lại hợp, việc từng trục trặc nay có cơ hội nối lại."
         },
         "luc_hop": {
           "ten": "Quẻ Lục Hợp",
           "nghia_doi_thuong": "Quẻ nghiêng về gắn kết: hợp việc cần bền lâu, chậm hơn với việc cần gỡ nhanh.",
           "mat_tich_cuc": "Quẻ Lục Hợp lợi cho việc cần gắn kết bền lâu: hôn nhân, hợp tác, mua bán ổn định — việc dễ thành và giữ được.",
-          "mat_tieu_cuc_can_chu_y": "Nên chú ý khi muốn dứt một việc (thoát rắc rối, bỏ thói quen) mà gặp quẻ Lục Hợp: việc dễ dây dưa, khó gỡ nhanh. Lục Hợp biến Lục Xung là tượng hợp rồi lại tan: việc đang thuận nên giữ chắc.",
-          "ung_ky": "Quẻ Lục Hợp ứng khi gặp ngày xung khai."
+          "mat_tieu_cuc_can_chu_y": "Nên chú ý khi muốn dứt một việc (thoát rắc rối, bỏ thói quen) mà gặp quẻ Lục Hợp: việc dễ dây dưa, khó gỡ nhanh.",
+          "ung_ky": "Quẻ Lục Hợp ứng khi gặp ngày xung khai.",
+          "bien": "Quẻ này còn biến sang Lục Xung: tượng hợp rồi lại tan, việc đang thuận nên giữ chắc."
         }
       }
     },

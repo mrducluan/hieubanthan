@@ -113,7 +113,7 @@ def so_do(cua: str, chu: str | None = None, bep: str | None = None, tuoi: int | 
 
     # SX-C: khối sách xưa (chỉ bản Việt). Đếm số mục nhóm C bị giữ lại để web mời người đọc xác nhận đủ 18 tuổi.
     them = {"ve_sinh": ve_sinh, "ban_tho": ban_tho, "menh": menh, "khac_nhom_nguoi": khac_nhom_nguoi, "nhieu_tang": nhieu_tang,
-            "cua_sat_ranh": cua_sat_ranh}
+            "cua_sat_ranh": cua_sat_ranh, "bo_dieu_can": True}
     sach = sach_ghi_mon.phongthuy(dau_hieu=dau_hieu, cua=cua, chu=chu, bep=bep, tuoi=tuoi, them=them)
     an_c = 0
     if ngon_ngu.la_viet() and (tuoi is None or tuoi < sach_ghi_mon.TUOI_NHOM_C):
@@ -405,7 +405,7 @@ def cau_goc() -> dict | None:
 def nhom_sach(cua: str, chu: str | None = None, bep: str | None = None, *, ve_sinh: str | None = None,
               ban_tho: str | None = None, menh: str | None = None, khac_nhom_nguoi: bool = False,
               dau_hieu: list[str] | None = None, nhieu_tang: bool = False,
-              cua_sat_ranh: str | None = None) -> list[tuple[str, str, list[tuple[dict, str]]]]:
+              cua_sat_ranh: str | None = None, bo_dieu_can: bool = False) -> list[tuple[str, str, list[tuple[dict, str]]]]:
     """Nhóm câu sách cho khối "Sách xưa ghi" (khuôn SX-C `sach_ghi_mon.khoi`): nguyên tắc Tam Yếu + điều Minh Kính có điều
     kiện đúng với nhà này, mỗi mục kèm câu "ở nhà bạn" làm `ve`. Thứ tự theo KB; chỉ bản Việt (khuôn tự bỏ bản khác)."""
     if not ngon_ngu.la_viet() or not cua:
@@ -414,9 +414,10 @@ def nhom_sach(cua: str, chu: str | None = None, bep: str | None = None, *, ve_si
     f = _su_kien(cua, chu, bep, ve_sinh, ban_tho, menh, khac_nhom_nguoi, dau_hieu, nhieu_tang, cua_sat_ranh)
     nt, mk = _r_nguyen_tac(f), _r_minh_kinh(f)
     theo_ma = {m["ma"]: m for m in kb["nguyen_tac"]}
-    # `bep_theo_dieu_can` không vào khối: thẻ "bếp theo điều cần" (`bep_dieu_can`) ngay trên đã nói đúng ý ấy với nhà này.
+    # `bo_dieu_can` (công cụ Cửa – Chủ – Bếp): thẻ "bếp theo điều cần" ngay trên đã nói ý `bep_theo_dieu_can` → không lặp.
+    # Nơi khác (Nhà của bạn) không có thẻ ấy nên vẫn giữ.
     g1 = [(theo_ma[ma], nt[ma]) for ma in UU_TIEN_NGUYEN_TAC
-          if ma in nt and ma in theo_ma and ma != "bep_theo_dieu_can"][:TOI_DA_NGUYEN_TAC]
+          if ma in nt and ma in theo_ma and not (bo_dieu_can and ma == "bep_theo_dieu_can")][:TOI_DA_NGUYEN_TAC]
     g2 = [(m, mk[m["ma"]]) for m in kb["minh_kinh"] if m["ma"] in mk and m.get("con_ap_dung", True)][:TOI_DA_MINH_KINH]
     ap = _ap()
     return [x for x in (("tam_yeu_nguyen_tac", ap["ten_nhom_nguyen_tac"], g1), ("minh_kinh", ap["ten_nhom_minh_kinh"], g2)) if x[2]]
@@ -470,7 +471,7 @@ def noi_bat(sach: dict | None, toi_da: int = 3) -> list[dict]:
     if not sach:
         return []
     ten = sach_ghi.TEN_SACH_TOM_Y["duong_trach_tam_yeu"]
-    cac = [m for g in sach.get("nhom", []) for m in g.get("muc", []) if m.get("sach") == ten]
+    cac = [m for g in sach.get("nhom", []) for m in g.get("muc", []) if (m.get("sach") or "").startswith(ten)]
     chon = ([m for m in cac if m.get("nhom") == "B"] + [m for m in cac if m.get("nhom") == "A"])[:toi_da]
     da = {id(m) for m in chon}
     for g in sach.get("nhom", []):

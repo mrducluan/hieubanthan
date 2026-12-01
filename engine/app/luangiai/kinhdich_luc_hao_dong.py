@@ -78,8 +78,14 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None) -> None:
     if nt and nt.get("theo_loai") and que:
         # Một mã cho hai loại quẻ (Lục Xung / Lục Hợp) nhưng lời phải đúng loại của CHÍNH quẻ này — không giảng Lục Xung
         # cho quẻ Lục Hợp. Mã giữ nguyên (phiếu kiểm chứng, web).
-        nt = {**{k: v for k, v in nt.items() if k != "theo_loai"},
-              **(nt["theo_loai"].get(lh.tinh_chat_que(que).get("loai")) or {})}
+        tcq = lh.tinh_chat_que(que)
+        rieng = dict(nt["theo_loai"].get(tcq.get("loai")) or {})
+        bien = rieng.pop("bien", None)
+        nt = {**{k: v for k, v in nt.items() if k != "theo_loai"}, **rieng}
+        # Câu "Lục Xung biến Lục Hợp / Lục Hợp biến Lục Xung" chỉ khi quẻ biến THẬT sang loại kia (KT-TT5 `bien`).
+        if bien and tcq.get("bien") in ("xung_hoa_hop", "hop_hoa_xung"):
+            k = "mat_tich_cuc" if tcq["bien"] == "xung_hoa_hop" else "mat_tieu_cuc_can_chu_y"
+            nt[k] = f"{nt.get(k, '')} {bien}".strip()
     elif nt:
         nt = {k: v for k, v in nt.items() if k != "theo_loai"}
     if nt:

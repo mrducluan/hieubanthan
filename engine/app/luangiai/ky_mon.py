@@ -124,7 +124,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     else:
         tom = kb.mau("tom_khong").format(gio=ten_gio)
     luu_y = [kb.mau("gio_cham").format(gio=ten_gio, cach=kb.phan("cach")[c["ma"]]["ten"], loi=kb.phan("cach")[c["ma"]]["loi"])
-             for c in cach_gio if c["ma"] in GIO_CHAM + GIO_NHAC]
+             for c in cach_gio if c["ma"] in GIO_CHAM + GIO_NHAC and not _trung_ban(c["ma"], cach_gio)]
     kq = {
         "luat": LUAT,
         "gio": {"chi": ten_gio, "khung": khung, "can_chi": (ban.get("can_chi") or {}).get("gio"),
@@ -144,6 +144,12 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     if viec:
         kq["viec"] = _doc_viec(kq, viec)
     return kq
+
+
+def _trung_ban(ma: str, cach_gio: list[dict]) -> bool:
+    """Cửa đứng yên / lật ngược trùng ý thế cả bàn cùng loại (Bàn đứng yên / lật ngược) → chỉ nhắc một lần."""
+    cung = {"cua_phuc_ngam": "phuc_ngam", "cua_phan_ngam": "phan_ngam"}.get(ma)
+    return bool(cung) and any(c["ma"] == cung for c in cach_gio)
 
 
 def _cau_ket_ban(huong: list[dict], cach_gio: list[dict]) -> str:
