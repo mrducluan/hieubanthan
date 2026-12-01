@@ -41,6 +41,11 @@ function nhomTu(ds: unknown): Record<string, TheTho[]> {
 
 export const CAU_HINH_MAC_DINH: CauHinhLoiDi = { bat: true, cum_truoc: true, tu_xep: false, nhom: nhomTu(MAC_DINH.nhom) };
 
+/** Trang trụ mà ô "Mảng" của CMS chưa có lựa chọn (cms/src/globals/LoiDiTiep.ts TRU_LOI_DI_TIEP) — biên tập không đặt được
+ *  nhóm cho chúng, nên luôn dùng nhóm mặc định trong code kể cả khi CMS đã lưu cấu hình. Thêm trụ vào CMS (migration enum)
+ *  thì bỏ khỏi danh sách này. */
+export const TRU_CHI_MAC_DINH = ["/chiem-tinh", "/ky-mon"] as const;
+
 /** Global CMS thô → cấu hình. CMS lỗi / trống → mặc định code. Nhóm có trong CMS thì thay HẲN nhóm đó (kể cả rỗng). */
 export function cauHinhTuCms(g: unknown): CauHinhLoiDi {
   if (!g || typeof g !== "object") return CAU_HINH_MAC_DINH;
@@ -48,6 +53,8 @@ export function cauHinhTuCms(g: unknown): CauHinhLoiDi {
   const nhomCms = Array.isArray(o.nhom) && o.nhom.length ? nhomTu(o.nhom) : null;
   return {
     bat: o.bat !== false, cum_truoc: o.cum_truoc !== false, tu_xep: o.tu_xep === true,
-    nhom: nhomCms ?? CAU_HINH_MAC_DINH.nhom,
+    nhom: nhomCms
+      ? { ...nhomCms, ...Object.fromEntries(TRU_CHI_MAC_DINH.map((t) => [t, CAU_HINH_MAC_DINH.nhom[t] ?? []])) }
+      : CAU_HINH_MAC_DINH.nhom,
   };
 }

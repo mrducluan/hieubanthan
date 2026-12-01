@@ -62,16 +62,18 @@ test("Bản thân: 'Bảy cách nhìn về bạn' — mỗi môn một câu engi
   const khoi = page.getByTestId("bay-cach-nhin");
   await expect(khoi).toBeVisible();
   const o = khoi.getByTestId("cach-nhin");
-  await expect(o).toHaveCount(8);
-  expect(await o.evaluateAll((ds) => ds.map((d) => d.getAttribute("data-mang")))).toEqual(["than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "nhan_tuong", "tarot", "chan_dung"]);
+  await expect(o).toHaveCount(9);   // RS-4 ý A: thêm ô Chiêm tinh (cung Mặt Trời do engine tra)
+  expect(await o.evaluateAll((ds) => ds.map((d) => d.getAttribute("data-mang")))).toEqual(["than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "nhan_tuong", "tarot", "chiem_tinh", "chan_dung"]);
+  await expect(khoi.locator('[data-mang="chiem_tinh"]')).toContainText("Mặt Trời ở Kim Ngưu");
+  await expect(khoi.locator('[data-mang="chiem_tinh"]')).toHaveAttribute("href", "/chiem-tinh");
   const api = (await (await request.post("/api/goi-y-cheo", { data: { mang_hien_tai: "ban_than", ngay: 17, thang: 5, nam: 1990, gio: "12:30", gioi_tinh: "nam", noi_sinh: "ha-noi", ho_ten: ["Nguyễn Đức Luân"] } })).json()) as { the: { mang: string; cau: string; can_them: string | null }[] };
   expect(api.the).toHaveLength(8);
   const tv = api.the.find((t) => t.mang === "tu_vi")!;
   expect(tv.can_them).toBeNull();
   await expect(khoi.locator('[data-mang="tu_vi"]').getByTestId("cach-nhin-cau")).toHaveText(tv.cau);
   await expect(khoi.locator('[data-mang="tu_vi"]')).toHaveAttribute("href", "/tu-vi");
-  // Hồ sơ mẫu đủ giờ + giới tính + nơi sinh, chưa soi gương, chưa lật lá → 5/7.
-  await expect(khoi).toHaveAttribute("data-san-sang", "5");
+  // Hồ sơ mẫu đủ giờ + giới tính + nơi sinh, chưa soi gương, chưa lật lá → 5 môn + Chiêm tinh = 6/8.
+  await expect(khoi).toHaveAttribute("data-san-sang", "6");
   await expect(khoi.locator('[data-mang="tarot"]')).toContainText("Lá hôm nay đang úp");
   await expect(khoi.locator('[data-mang="tarot"]')).toHaveAttribute("href", "/hom-nay#ba-la");
   // Ba ô lối tắt chung chung cuối trang đã bỏ; còn hàng lối phụ.

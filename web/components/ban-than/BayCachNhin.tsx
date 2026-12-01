@@ -6,7 +6,7 @@
 // Khâu QUAY LẠI + NẠP: đo cross_cta_viewed / cross_cta_clicked{tu: ban_than, den}.
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
-import { ArrowRight, Layers, PencilLine, ScanFace, Sparkles } from "lucide-react";
+import { ArrowRight, Layers, Orbit, PencilLine, ScanFace, Sparkles } from "lucide-react";
 import { BieuTuongManh } from "@/components/chia-se/TheBanDo";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { ghi } from "@/lib/do-luong";
@@ -30,7 +30,14 @@ function BieuTuong({ ma, className }: { ma: string; className?: string }) {
   if (ma === "kinh_dich") return <BieuTuongManh ma="que" className={className} />;
   if (ma === "nhan_tuong") return <ScanFace className={className} aria-hidden />;
   if (ma === "tarot") return <Sparkles className={className} aria-hidden />;
+  if (ma === "chiem_tinh") return <Orbit className={className} aria-hidden />;
   return <Layers className={className} aria-hidden />;
+}
+
+const SO_CHU: Record<number, string> = { 7: "Bảy", 8: "Tám" };
+interface CungSao {
+  cung: { ten: string; ky_hieu: string } | null; cung_truoc: { ten: string }; cung_sau: { ten: string };
+  cau: string; diem_manh?: string[];
 }
 
 interface O { mang: string; ten: string; nhan: string; cau: string; cta: string; duong: string; trang_thai: string; san_sang: boolean; can_them?: string | null }
@@ -66,6 +73,7 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
   const [the, setThe] = useState<TheGoiY[] | null>(null);
   const [la, setLa] = useState<LaNgay["la"] | null>(null);
   const [daLatTarot, setDaLatTarot] = useState(false);
+  const [sao, setSao] = useState<CungSao | null>(null);
   const traLoi = useTraLoi();
   const daGhi = useRef(false);
   const khoa = JSON.stringify(yeuCauGoiY(TRANG_BAN_THAN, hoSo, quyUoc));
@@ -92,6 +100,17 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
     return () => { huy = true; };
   }, [hoSo.ngay, hoSo.thang, hoSo.nam]);
 
+  // Chiêm tinh: cung Mặt Trời theo ngày sinh (+ giờ, vùng nơi sinh nếu có) — engine tra, web chỉ hiện. Không gửi tên.
+  useEffect(() => {
+    let huy = false;
+    const coGio = Boolean(hoSo.gio && hoSo.do_tin_gio !== "unknown");
+    fetch("/api/chiem-tinh/cung-hoang-dao", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ngay: `${hoSo.nam}-${hai(hoSo.thang)}-${hai(hoSo.ngay)}`, ...(coGio ? { gio: hoSo.gio } : {}),
+        ...(hoSo.vung === "south" ? { vung: "south" } : {}) }) })
+      .then((r) => (r.ok ? (r.json() as Promise<CungSao>) : null)).then((j) => { if (!huy && j) setSao(j); }).catch(() => null);
+    return () => { huy = true; };
+  }, [hoSo.ngay, hoSo.thang, hoSo.nam, hoSo.gio, hoSo.do_tin_gio, hoSo.vung]);
+
   useEffect(() => {
     if (the && !daGhi.current) { daGhi.current = true; ghi("cross_cta_viewed", { tu: "ban_than", so_san_sang: the.filter((t) => MON.includes(t.mang as never) && !t.can_them).length }); }
   }, [the]);
@@ -108,14 +127,23 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
   o.push(daLatTarot && la
     ? { mang: "tarot", ten: "Tarot", nhan: `Lá hôm nay: ${la.ten}`, cau: la.y_xuoi, cta: "Rút bài cho một câu hỏi", duong: "/tarot", trang_thai: "Đã lật hôm nay", san_sang: true }
     : { mang: "tarot", ten: "Tarot", nhan: "Lá hôm nay đang úp", cau: "Mỗi ngày bạn có một lá Tarot riêng theo ngày sinh, luôn đọc xuôi. Lật ở trang Hôm nay cùng hai lá còn lại.", cta: "Lật ba lá hôm nay", duong: "/hom-nay#ba-la", trang_thai: "Chưa lật", san_sang: false });
+  if (sao) {
+    o.push(sao.cung
+      ? { mang: "chiem_tinh", ten: "Chiêm tinh", nhan: `Mặt Trời ở ${sao.cung.ten} ${sao.cung.ky_hieu}\uFE0E`,
+          cau: sao.diem_manh?.length ? `${sao.diem_manh[0]}. Bản đồ sao đủ giờ, nơi sinh còn cho biết Mặt Trăng và Cung Mọc.` : sao.cau,
+          cta: "Xem bản đồ sao", duong: "/chiem-tinh", trang_thai: "Sẵn sàng", san_sang: true }
+      : { mang: "chiem_tinh", ten: "Chiêm tinh", nhan: `Giữa ${sao.cung_truoc.ten} và ${sao.cung_sau.ten}`, cau: sao.cau,
+          cta: "Thêm giờ sinh", duong: "/chiem-tinh", trang_thai: THIEU.gio!, san_sang: false, can_them: "gio" });
+  }
   const sanSang = o.filter((x) => x.san_sang).length;
+  const tong = o.length;
   o.push({ mang: "chan_dung", ten: "Ghép lại", nhan: "Chân dung tổng hợp", cau: "Tử vi, Bát tự và Nhân tướng đặt cạnh nhau theo từng mảng đời: chỗ nào cùng thấy, chỗ nào mỗi môn soi một mặt.", cta: "Xem chân dung", duong: "/chan-dung", trang_thai: "Ba môn một bảng", san_sang: true });
 
   return (
     <section aria-labelledby="muc-cach-nhin" data-testid="bay-cach-nhin" data-san-sang={sanSang}>
-      <TieuDeMuc id="muc-cach-nhin" nho="Bảy cách nhìn về bạn" lon={sanSang >= 7 ? "Cả bảy môn đã sẵn sàng" : `${sanSang}/7 môn đã có điều để nói với bạn`}
+      <TieuDeMuc id="muc-cach-nhin" nho={`${SO_CHU[tong] ?? tong} cách nhìn về bạn`} lon={sanSang >= tong ? `Cả ${(SO_CHU[tong] ?? String(tong)).toLowerCase()} môn đã sẵn sàng` : `${sanSang}/${tong} môn đã có điều để nói với bạn`}
         mo_ta="Cùng một con người, mỗi môn soi một góc. Mỗi ô là một câu viết riêng từ hồ sơ của bạn; ô còn thiếu ghi rõ cần thêm gì." />
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {o.map((x) => <li key={x.mang} className="min-w-0"><OMon o={x} onSua={onSua} /></li>)}
       </ul>
     </section>

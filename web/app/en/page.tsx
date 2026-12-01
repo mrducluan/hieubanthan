@@ -14,7 +14,7 @@ export const metadata: Metadata = metaEn({
 const MANG = [
   { href: "/en/numerology", testId: "vao-numerology", ten: "Numerology", mo_ta: "Four core numbers from your name and date of birth, a four-sided portrait with strengths and blind spots you tick yourself, your personal year and month, and a question box.", nut: "Get my numbers" },
   { href: "/en/tarot", testId: "vao-tarot", ten: "Tarot", mo_ta: "Type a question, shuffle, draw your own cards and flip them. The reading opens with the answer to your question — leaning yes, with a condition or not yet — then each position, how the cards flow and what to do in 72 hours.", nut: "Draw a spread" },
-  { href: "/en/astrology", testId: "vao-astrology", ten: "Western Astrology", mo_ta: "Your 12-sign birth chart wheel, Ptolemaic dignities, 13x13 aspect matrix, live transit bi-wheel, composite chart, and a side-by-side bridge to BaZi and Zi Wei Dou Shu.", nut: "Open birth chart" },
+  { href: "/en/astrology", testId: "vao-astrology", ten: "Western Astrology", mo_ta: "Your 12-sign birth chart wheel, Ptolemaic dignities, full aspect grid, live transit bi-wheel, composite chart, and a side-by-side bridge to BaZi and Zi Wei Dou Shu.", nut: "Open birth chart" },
 ];
 
 export default function Page() {

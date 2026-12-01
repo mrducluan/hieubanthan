@@ -39,6 +39,7 @@ import { Card } from "@/components/ui/card";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { tenGoi, useHoSo } from "@/lib/hoso";
+import { BauTroiThangNay } from "@/components/chiem-tinh/BauTroiThangNay";
 import { ghi } from "@/lib/do-luong";
 import { NutChiaSeNgay } from "@/components/chia-se/NutChiaSeNgay";
 import { SoNoiBatNgay } from "@/components/than-so/SoNoiBatNgay";
@@ -568,6 +569,7 @@ export function HomNay() {
                 <p className="text-xs"><Link href="/thoi-gian-toi" className="text-gold hover:underline">Xem ba tháng tới và cả năm của bạn →</Link></p>
               </MucGap>
             )}
+            {!en && hoSo && <BauTroiThangNay hoSo={hoSo} />}
             {the.cau_hoi_noi_bat.length > 0 && (
               <MucGap ma="cau_hoi" testId="cau-hoi-noi-bat" tieuDe={c("noi_bat.tieu_de")} tomTat={the.cau_hoi_noi_bat[0]}>
                 <ul className="space-y-2 text-sm">{the.cau_hoi_noi_bat.map((x) => <li key={x} className="border-l-2 border-moon/50 pl-3">{x}</li>)}</ul>

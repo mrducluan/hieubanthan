@@ -8,6 +8,7 @@ import { Check, Maximize2, RotateCcw, X } from "lucide-react";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { anhVan, type DuongChi, type VanTay } from "@/lib/chi-tay";
 import { boHet, datDuong, datVan, useChonChiTay } from "@/lib/chi-tay-chon";
@@ -22,6 +23,7 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
   const [loc, setLoc] = useState<string | null>(null);
   const luu = useChonChiTay();
   const [kq, setKq] = useState<KetQua | null>(null);
+  useBatDauDoc("chitay", Boolean(kq));
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [phong, setPhong] = useState<VanTay | null>(null);
@@ -173,6 +175,7 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
             </p>
           )}
           {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+          <CuoiBaiDoc moDun="chitay" cauHoi="Lời đọc bàn tay này có giúp bạn hiểu mình hơn không?" />
         </section>
       )}
       <Sheet open={phong !== null} onOpenChange={(o) => { if (!o) setPhong(null); }}>
