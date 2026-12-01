@@ -119,6 +119,9 @@ def so_do(cua: str, chu: str | None = None, bep: str | None = None, tuoi: int | 
     if ngon_ngu.la_viet() and (tuoi is None or tuoi < sach_ghi_mon.TUOI_NHOM_C):
         day_du = sach_ghi_mon.phongthuy(dau_hieu=dau_hieu, cua=cua, chu=chu, bep=bep, tuoi=99, them=them)
         an_c = (day_du or {}).get("so_muc", 0) - (sach or {}).get("so_muc", 0)
+    nb = noi_bat(sach)
+    if sach is not None and not sach["nhom"]:
+        sach = None
     ra = {
         "cua": cua, "chu": chu, "bep": bep,
         "huong": {"cua": _huong(cua), "chu": _huong(chu) if chu else None, "bep": _huong(bep) if bep else None},
@@ -129,7 +132,7 @@ def so_do(cua: str, chu: str | None = None, bep: str | None = None, tuoi: int | 
         "viec": viec,
         "can_cu": can_cu,
         "sach_ghi": sach,
-        "sach_noi_bat": noi_bat(sach),
+        "sach_noi_bat": nb,
         "luu_y_tham_khao": cc["luu_y_tham_khao"],
     }
     if so_lop is not None and chu:
@@ -411,7 +414,9 @@ def nhom_sach(cua: str, chu: str | None = None, bep: str | None = None, *, ve_si
     f = _su_kien(cua, chu, bep, ve_sinh, ban_tho, menh, khac_nhom_nguoi, dau_hieu, nhieu_tang, cua_sat_ranh)
     nt, mk = _r_nguyen_tac(f), _r_minh_kinh(f)
     theo_ma = {m["ma"]: m for m in kb["nguyen_tac"]}
-    g1 = [(theo_ma[ma], nt[ma]) for ma in UU_TIEN_NGUYEN_TAC if ma in nt and ma in theo_ma][:TOI_DA_NGUYEN_TAC]
+    # `bep_theo_dieu_can` không vào khối: thẻ "bếp theo điều cần" (`bep_dieu_can`) ngay trên đã nói đúng ý ấy với nhà này.
+    g1 = [(theo_ma[ma], nt[ma]) for ma in UU_TIEN_NGUYEN_TAC
+          if ma in nt and ma in theo_ma and ma != "bep_theo_dieu_can"][:TOI_DA_NGUYEN_TAC]
     g2 = [(m, mk[m["ma"]]) for m in kb["minh_kinh"] if m["ma"] in mk and m.get("con_ap_dung", True)][:TOI_DA_MINH_KINH]
     ap = _ap()
     return [x for x in (("tam_yeu_nguyen_tac", ap["ten_nhom_nguyen_tac"], g1), ("minh_kinh", ap["ten_nhom_minh_kinh"], g2)) if x[2]]
@@ -457,8 +462,19 @@ def nhieu_lop(cua: str, chu: str, so_lop: int, lop_chu: int | None = None, cua_l
 
 def noi_bat(sach: dict | None, toi_da: int = 3) -> list[dict]:
     """Gói 1 — tối đa `toi_da` điều sách đáng xem trước: "Nên chú ý" (nhóm B) trước, rồi nhóm A, theo thứ tự nhóm
-    engine đã xếp (nguyên tắc Tam Yếu ưu tiên trước). Không lấy nhóm C (để trong khối gập). Chỉ chọn, không viết lời mới."""
+    engine đã xếp (nguyên tắc Tam Yếu ưu tiên trước). Không lấy nhóm C (để trong khối gập). Chỉ chọn, không viết lời mới.
+
+    Chỉ lấy câu của CHÍNH sách công cụ đang dùng (Dương Trạch Tam Yếu): sách khác có thể dặn ngược kết luận ngay trên
+    (Dương Trạch Thập Thư bảo đặt bếp ở phía KÉM — Tam Yếu chọn bếp ở phía hợp). Câu sách khác vẫn ở khối gập, có tên sách.
+    Mục đã đưa lên đây được gỡ khỏi khối gập (`sach` bị sửa tại chỗ) — một câu chỉ hiện một lần."""
     if not sach:
         return []
-    cac = [m for g in sach.get("nhom", []) for m in g.get("muc", [])]
-    return ([m for m in cac if m.get("nhom") == "B"] + [m for m in cac if m.get("nhom") == "A"])[:toi_da]
+    ten = sach_ghi.TEN_SACH_TOM_Y["duong_trach_tam_yeu"]
+    cac = [m for g in sach.get("nhom", []) for m in g.get("muc", []) if m.get("sach") == ten]
+    chon = ([m for m in cac if m.get("nhom") == "B"] + [m for m in cac if m.get("nhom") == "A"])[:toi_da]
+    da = {id(m) for m in chon}
+    for g in sach.get("nhom", []):
+        g["muc"] = [m for m in g.get("muc", []) if id(m) not in da]
+    sach["nhom"] = [g for g in sach.get("nhom", []) if g["muc"]]
+    sach["so_muc"] = sum(len(g["muc"]) for g in sach["nhom"])
+    return chon

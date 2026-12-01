@@ -12,6 +12,7 @@ mọi bản luận đã giao trước đó.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import datetime as _dt
 from datetime import date
 from enum import Enum
 
@@ -216,8 +217,8 @@ def vai_doc(tuoi: int | None) -> str | None:
 def hom_nay_vn() -> date:
     """Ngày hiện tại theo giờ Việt Nam (UTC+7). EN-1: máy chủ chạy UTC — `date.today()` lệch một ngày từ 0 giờ tới
     7 giờ sáng giờ VN (ngày/năm cá nhân, quẻ, nhịp sai một ngày). Mọi ngày mặc định của engine dùng hàm này."""
-    from datetime import datetime, timedelta, timezone  # noqa: PLC0415
-    return datetime.now(timezone(timedelta(hours=7))).date()
+    # Gọi qua module `_dt` (không import trong thân hàm) để bộ chụp golden đóng băng được đồng hồ (`tests/_dau_ra.dong_bang`).
+    return _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
 
 
 # BT-UI — muối bí mật cho "lá Tarot riêng của ngày" (calc.tarot.la_ngay khi có ngày sinh). Công thức băm là công khai, nên

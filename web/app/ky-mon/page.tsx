@@ -131,6 +131,7 @@ export default async function Page() {
           {dm.sao_chung && <p className="mt-3 text-xs text-fg-faint">{dm.sao_chung}</p>}
           <ul className="mt-3 grid gap-3 md:grid-cols-2">{[...dm.sao, ...dm.than].map((c) => <MucGiaiNghia key={c.ma + c.ten} m={c} />)}</ul>
         </details>
+        {dm.cau_ket && <p className="mt-4 text-xs leading-relaxed text-fg-faint" data-testid="km-cau-ket">{dm.cau_ket}</p>}
       </section>
 
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG_KY_MON} viTri="duoi" className="mt-10" />

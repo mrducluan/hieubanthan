@@ -1474,6 +1474,46 @@
    "nen_chu_dong": "Nên tự cầm một việc từ đầu đến cuối."
   }
  },
+ "van_nho": {
+  "Tỷ Kiên": {
+   "chu_de": "tự lập, làm theo cách của mình, bạn bè cùng lứa"
+  },
+  "Kiếp Tài": {
+   "chu_de": "ganh đua với bạn bè, muốn hơn người, tiêu đồ nhanh"
+  },
+  "Thực Thần": {
+   "chu_de": "vui chơi, ăn uống, khéo tay, năng khiếu",
+   "nen_thuan": "Hợp để vui chơi, rèn tay nghề và năng khiếu, ăn ngủ điều độ."
+  },
+  "Thương Quan": {
+   "chu_de": "sáng tạo, thích thể hiện, hay thắc mắc, không thích khuôn khổ"
+  },
+  "Thiên Tài": {
+   "chu_de": "nhiều sở thích mới, thích giao du, tò mò",
+   "nen_thuan": "Hợp để thử sở thích mới, kết bạn, đi đây đi đó cùng gia đình.",
+   "de_vap": "Dễ ham nhiều thứ một lúc, chóng chán.",
+   "nen_chu_dong": "Nên chọn một hai sở thích theo cho đến nơi."
+  },
+  "Chính Tài": {
+   "chu_de": "nề nếp, giữ gìn đồ đạc, chuyện trong nhà",
+   "nen_thuan": "Hợp để tập nề nếp, giữ gìn đồ đạc, làm việc nhà vừa sức.",
+   "de_vap": "Dễ bị bó vào nề nếp, ít chỗ cho sở thích riêng.",
+   "nen_chu_dong": "Nên giao một việc nhà nhỏ, đều đặn, có khen khi làm xong."
+  },
+  "Thất Sát": {
+   "chu_de": "áp lực, thử thách, việc khó đến nhanh"
+  },
+  "Chính Quan": {
+   "chu_de": "nề nếp, kỷ luật, trường lớp",
+   "nen_chu_dong": "Nên đặt nội quy rõ ràng, ít mà giữ đều."
+  },
+  "Thiên Ấn": {
+   "chu_de": "học điều lạ, thích tự tìm hiểu, trầm lặng hơn"
+  },
+  "Chính Ấn": {
+   "chu_de": "học hành, được thầy cô và cha mẹ nâng đỡ"
+  }
+ },
  "thang": {
   "Tỷ Kiên": "hợp làm việc riêng, gặp người cùng chí hướng",
   "Kiếp Tài": "hợp thi đua, nhưng giữ chặt hầu bao",
@@ -1485,6 +1525,18 @@
   "Chính Quan": "hợp nộp hồ sơ, xin xét duyệt, làm việc với cấp trên",
   "Thiên Ấn": "hợp học điều mới, nghĩ lại kế hoạch",
   "Chính Ấn": "hợp học thêm, nhờ người đi trước góp ý, lo giấy tờ"
+ },
+ "thang_nho": {
+  "Tỷ Kiên": "hợp chơi cùng bạn, tự làm việc của mình",
+  "Kiếp Tài": "hợp thi đua lành mạnh, tập giữ đồ của mình",
+  "Thực Thần": "hợp vui chơi, làm đồ thủ công, nghỉ ngơi",
+  "Thương Quan": "hợp vẽ, kể chuyện, nói ý mình; tập lời lẽ lễ phép",
+  "Thiên Tài": "hợp thử sở thích mới, kết bạn",
+  "Chính Tài": "hợp tập nề nếp, sắp xếp đồ đạc",
+  "Thất Sát": "việc học dồn tới, nên làm việc quan trọng nhất trước",
+  "Chính Quan": "hợp giữ nội quy, làm bài đúng hạn",
+  "Thiên Ấn": "hợp học điều mới, đọc sách",
+  "Chính Ấn": "hợp học thêm, nhờ thầy cô, cha mẹ chỉ bảo"
  },
  "van_tham_chieu": {
   "dang_di": {

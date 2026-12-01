@@ -75,6 +75,13 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None) -> None:
     if lt:
         tc["dung_than"] = lt
     nt = (tc_kb.get("nguyen_tac") or {}).get(ma_nt) if ma_nt else None
+    if nt and nt.get("theo_loai") and que:
+        # Một mã cho hai loại quẻ (Lục Xung / Lục Hợp) nhưng lời phải đúng loại của CHÍNH quẻ này — không giảng Lục Xung
+        # cho quẻ Lục Hợp. Mã giữ nguyên (phiếu kiểm chứng, web).
+        nt = {**{k: v for k, v in nt.items() if k != "theo_loai"},
+              **(nt["theo_loai"].get(lh.tinh_chat_que(que).get("loai")) or {})}
+    elif nt:
+        nt = {k: v for k, v in nt.items() if k != "theo_loai"}
     if nt:
         mat = ccs.chuan_hoa_mat(("tich_cuc", "tieu_cuc"), ra.get("muc"))   # BD-1b: không nói ngược mức của cách đọc
         tc["nguyen_tac"] = {"ma": ma_nt, "dau_hieu": dau_hieu,

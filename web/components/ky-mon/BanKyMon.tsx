@@ -236,7 +236,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
           {d.luu_y_gio.map((l) => <p key={l} className="rounded-xl border border-[rgb(245_170_80/0.4)] bg-[rgb(245_170_80/0.06)] p-3 text-sm leading-relaxed">{l}</p>)}
           {d.hiem.map((h) => <p key={h.ma} className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-sm">{h.loi}</p>)}
 
-          {dangXem ? <ChiTietHuong h={dangXem} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
+          {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
           {loi && <p role="alert" className="text-sm text-[rgb(245_170_80)]">Chưa lấy được bàn mới. Bạn thử lại sau ít phút.</p>}
         </div>
       </div>
@@ -289,7 +289,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   );
 }
 
-function ChiTietHuong({ h }: { h: HuongKM }) {
+function ChiTietHuong({ h, cauKet }: { h: HuongKM; cauKet?: string }) {
   return (
     <article className="rounded-2xl border border-line/70 p-4" data-testid="km-chi-tiet" aria-live="polite">
       <h3 className="text-lg text-fg">Hướng {h.phuong}: cửa {h.cua.ten} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
@@ -338,6 +338,9 @@ function ChiTietHuong({ h }: { h: HuongKM }) {
           {h.cach.map((c) => <li key={c.ma}>{c.ten}{c.han ? ` (${c.han})` : ""}: {c.dieu_kien}</li>)}
           {[h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].filter(Boolean).map((s) => <li key={s as string} lang="vi">{s}</li>)}
         </ul>
+        {cauKet && /nguyên văn «/.test([h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].join(" ")) && (
+          <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-cau-ket-huong">{cauKet}</p>
+        )}
       </details>
     </article>
   );

@@ -53,5 +53,11 @@ def sach_cau(m: dict | None) -> dict | None:
 
 
 def loi_sach(m: dict | None) -> str | None:
-    """Câu hiển thị của một mục sách (khuôn SX-C), không phiên âm ở nhóm B."""
-    return sach_ghi.loi(m, co_am=m.get("nhom") == "A") if m else None
+    """Câu hiển thị của một mục sách (khuôn SX-C). Có phiên âm ở nhóm A và ở câu nói sát nguyên văn (SX-C3: "Sách xưa
+    ghi nguyên văn «…» (âm) — nghĩa là: …"); câu kết trích dẫn do nơi gọi thêm MỘT lần cho cả trang (`cau_ket`)."""
+    return sach_ghi.loi(m, co_am=m.get("nhom") == "A" or bool(m.get("sat"))) if m else None
+
+
+def cau_ket(cac: list[dict | None]) -> str:
+    """Câu kết một lần cho mọi câu sách trên cùng một màn (khuôn SX-C3, cùng luật `sach_ghi.cau_ket`)."""
+    return sach_ghi.cau_ket([m for m in cac if m])

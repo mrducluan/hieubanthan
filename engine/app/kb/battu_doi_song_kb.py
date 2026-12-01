@@ -153,12 +153,19 @@ def suc_khoe_chung() -> str:
     return _chuoi(_lay("suc_khoe", "chung")) or CHUNG_SUC_KHOE
 
 
-def van(tt: str) -> dict | None:
-    return _chuoi_hoa(_muc(_lay("van", tt)), "chu_de", "nen_thuan", "de_vap", "nen_chu_dong")
+def van(tt: str, nho: bool = False) -> dict | None:
+    """`nho=True` (người / giai đoạn dưới `config.TUOI_NGUOI_LON`, TUOI-16): lời KB `van_nho` thay đúng các trường nó
+    có (chủ đề không nhắc vợ chồng, con cái, làm ăn); trường không có giữ lời thường."""
+    goc = _muc(_lay("van", tt))
+    if nho and goc is not None:
+        tre = _muc(_lay("van_nho", tt))
+        if isinstance(tre, dict):
+            goc = {**goc, **tre}
+    return _chuoi_hoa(goc, "chu_de", "nen_thuan", "de_vap", "nen_chu_dong")
 
 
-def thang(tt: str) -> str | None:
-    return _chuoi(_lay("thang", tt))
+def thang(tt: str, nho: bool = False) -> str | None:
+    return (_chuoi(_lay("thang_nho", tt)) if nho else None) or _chuoi(_lay("thang", tt))
 
 
 def nam_quan_he(loai: str) -> dict | None:

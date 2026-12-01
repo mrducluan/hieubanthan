@@ -355,7 +355,7 @@ export function SachTamYeu({ kq, coNamSinh, du18, onDu18 }: { kq: TamYeuRes; coN
                     <li key={i}>
                       <p className="text-fg">{m.loi}</p>
                       {m.viec && <p className="mt-0.5 text-fg-muted">{c("ty.viec_nho")} {m.viec}</p>}
-                      <p className="mt-0.5 text-[11px] text-fg-faint">{m.ve}</p>
+                      <p className="mt-0.5 text-[11px] text-fg-faint">{m.sach} · {m.ve}</p>
                     </li>
                   ))}
                 </ol>

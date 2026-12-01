@@ -8,6 +8,8 @@ Bát tự + Tử vi: cả hai ngôn ngữ (bản Anh: nguyên văn chữ Hán gi
 """
 from __future__ import annotations
 
+import re
+
 from app import ngon_ngu
 from app.kb import battu_kb, ten as _ten, tuvi_kb
 from app.kb.loi import L
@@ -63,6 +65,18 @@ def _cau_phu() -> list[dict]:
     return trang_co_thu.kb()["cau"]
 
 
+# Tên sao có chữ "nặng" (七殺, 劫殺, 擎羊…) bỏ trước khi dò; còn lại là chữ phán nặng (chết, yểu, nghèo hèn, tù, thương tật…).
+_TEN_SAO_HAN = re.compile(r"七殺|劫殺|擎羊|陀羅|地劫|天刑")
+_NANG = re.compile(r"[死夭碎屍貧賤淫乞丐縊囚刑傷疾盜]")
+
+
+def cau_nhe(x: dict) -> bool:
+    """SX-1 "không đưa lời nặng" + chỉ nói điều đúng với lá số: Cốt Tuỷ Phú là câu ĐỐI, vế kia thường nói một tổ hợp
+    khác (vd 子午破軍加官進祿，昌貪居命粉骨碎屍 — lá số chỉ khớp vế đầu). Câu thuộc chương cảnh báo hoặc có chữ phán nặng
+    ở bất kỳ vế nào thì không gắn vào lá số riêng (trang kiến thức vẫn trích đủ, có lời giải)."""
+    return x.get("chuong") != "canh_bao" and not _NANG.search(_TEN_SAO_HAN.sub("", x.get("nguyen_van", "")))
+
+
 def tuvi(cach_cuc: list[dict], cung: list[dict]) -> list[dict]:
     """`cach_cuc` = các cách đã nhận diện (kèm KB), `cung` = 12 cung đầu ra (`ten`, `nghia_sao_nho`)."""
     ra: list[dict] = []
@@ -74,7 +88,7 @@ def tuvi(cach_cuc: list[dict], cung: list[dict]) -> list[dict]:
         if c.get("nhom") != "cát" or len(ra) >= 3:
             continue
         ve = L("tuvi.sach_xua.ve.cach_cuc", "Lá số của bạn có cách {ten}", ten=c["ten"])
-        cau = next((x for x in _cau_phu() if c["ma"] in x["cach_cuc"] and x["id"] not in da), None)
+        cau = next((x for x in _cau_phu() if c["ma"] in x["cach_cuc"] and x["id"] not in da and cau_nhe(x)), None)
         sg = c.get("sach_ghi")
         if cau:
             da.add(cau["id"])

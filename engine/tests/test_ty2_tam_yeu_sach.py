@@ -7,6 +7,7 @@ import pytest
 
 from app.calc import phongthuy as pt
 from app.kb import nap
+from app.kb import sach_ghi as sg
 from app.luangiai import phongthuy_bo_cuc as bo_cuc
 from app.luangiai import phongthuy_doi_song as ds
 from app.luangiai import phongthuy_quan_sat as qs
@@ -117,12 +118,14 @@ def test_bao_cao_khong_doi_muc(quan_sat):
 
 
 def test_sach_noi_bat_toi_da_ba_khong_nhom_c():
-    """Gói 1: mỗi nhà ~20 mục sách → web chỉ hiện trước tối đa 3 điều (nhóm B trước, không nhóm C)."""
+    """Gói 1: mỗi nhà ~20 mục sách → web chỉ hiện trước tối đa 3 điều (nhóm B trước, không nhóm C). RS-4: chỉ câu của
+    sách công cụ (Tam Yếu), và đã đưa lên thì gỡ khỏi khối gập (một câu hiện một lần)."""
+    ten = sg.TEN_SACH_TOM_Y["duong_trach_tam_yeu"]
     for cua, chu, bep in itertools.product(Q8, Q8, (None, "Khảm")):
         r = ty.so_do(cua, chu, bep, 30, menh="Khảm")
         nb = r["sach_noi_bat"]
-        assert len(nb) <= 3 and all(m["nhom"] in ("A", "B") for m in nb)
-        tat_ca = [m for g in (r["sach_ghi"] or {}).get("nhom", []) for m in g["muc"]]
-        assert all(m in tat_ca for m in nb)
-        if any(m["nhom"] == "B" for m in tat_ca):
-            assert nb[0]["nhom"] == "B"
+        assert len(nb) <= 3 and all(m["nhom"] in ("A", "B") and m["sach"] == ten for m in nb)
+        con = [m for g in (r["sach_ghi"] or {}).get("nhom", []) for m in g["muc"]]
+        assert not any(m in con for m in nb)
+        if any(m["nhom"] == "B" and m["sach"] == ten for m in con):
+            assert nb and nb[0]["nhom"] == "B"

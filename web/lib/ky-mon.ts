@@ -40,7 +40,7 @@ export interface ViecDocKM {
 }
 export interface DocGioKM {
   gio: { chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string };
-  tom_tat: string; luu_y_gio: string[]; cach_gio: CachKM[]; huong: HuongKM[]; huong_thuan: string[];
+  tom_tat: string; luu_y_gio: string[]; cach_gio: CachKM[]; huong: HuongKM[]; huong_thuan: string[]; cau_ket?: string;
   hiem: { ma: string; ten: string; phuong: string; loi: string }[]; cach_dung: string; ranh_gioi: string; viec?: ViecDocKM;
 }
 export interface BanKM {
@@ -62,6 +62,8 @@ export interface MucDanhMucKM { ma: string; ten: string; han?: string; hanh?: st
 export interface DanhMucKM {
   cua: MucDanhMucKM[]; sao: MucDanhMucKM[]; than: MucDanhMucKM[]; cach: MucDanhMucKM[];
   viec: { ma: ViecKM; ten: string; mo_ta: string; linh_vuc?: string }[]; sao_chung: string | null; cach_dung: string; ranh_gioi: string;
+  /** SX-C3: câu kết trích dẫn MỘT lần cho cả trang (engine cũ không có → không hiện). */
+  cau_ket?: string;
   chuyen_nghia?: ChuyenNghiaKM[]; linh_vuc?: Record<string, string>;
   meta: { nguon: string };
 }

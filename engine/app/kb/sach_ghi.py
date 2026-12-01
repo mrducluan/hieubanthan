@@ -92,6 +92,11 @@ CAU_KET = "Đây là ghi chép của người xưa, đọc để tham khảo và
 CAU_KET_TRICH = ("Các câu trên là lời trích nguyên văn từ sách xưa. Hiểu Bản Thân chỉ trích lại để bạn tham khảo: đó là "
                  "ghi chép của người xưa, không phải lời đoán riêng cho bạn, và Hiểu Bản Thân không chịu trách nhiệm pháp "
                  "lý về nội dung của sách.")
+# Khối trộn câu nói sát nguyên văn với câu tóm ý (vd Cửa – Chủ – Bếp: 1/21 mục có chữ Hán) → không nói "các câu trên là
+# lời trích nguyên văn" cho cả khối (khai sai nguồn); chỉ nhận đúng những câu được ghi "nguyên văn", phần pháp lý giữ nguyên.
+CAU_KET_TRICH_PHAN = ("Những câu ghi \"nguyên văn\" ở trên là lời trích từ sách xưa. Hiểu Bản Thân "
+                      "chỉ trích lại để bạn tham khảo: đó là ghi chép của người xưa, không phải lời đoán riêng cho bạn, và "
+                      "Hiểu Bản Thân không chịu trách nhiệm pháp lý về nội dung của sách.")
 CAU_KET_SUC_KHOE = "Chuyện sức khoẻ thì nghe bác sĩ, không nghe sách tướng số."
 
 
@@ -257,7 +262,9 @@ def cau_ket(cac: list[dict]) -> str:
     """Câu kết của một khối: có mục nhóm C → câu "ghi chép của người xưa"; có chủ đề sức khoẻ → thêm câu bác sĩ."""
     ra = []
     if any(m["nhom"] in ("B", "C") and m.get("sat") for m in cac):
-        ra.append(CAU_KET_TRICH)
+        # Mục nhóm A có chữ Hán cũng là lời trích đúng chữ sách → "các câu trên là nguyên văn" vẫn đúng; chỉ khi khối có
+        # mục tóm ý (không chữ Hán) mới nói hẹp lại về đúng những câu ghi "nguyên văn".
+        ra.append(CAU_KET_TRICH_PHAN if any(m.get("tom_y") or not m.get("han") for m in cac) else CAU_KET_TRICH)
     elif any(m["nhom"] == "C" for m in cac):
         ra.append(CAU_KET)
     if any(m["chu_de"] in _CAN_KHAM for m in cac):

@@ -23,6 +23,8 @@ from app.kb import ky_mon_kb as kb
 LUAT = "ky_mon_1"
 THU_TU_HUONG = (1, 8, 3, 4, 9, 2, 7, 6)          # Bắc → Đông Bắc → … theo chiều kim đồng hồ
 GIO_CHAM = ("ngu_bat_ngo", "phuc_ngam", "phan_ngam")
+# Cửa đứng yên / lật ngược: cả giờ đều có, sách chỉ gọi tên (không bảo tránh) → nhắc ở "lưu ý giờ", KHÔNG hạ mức giờ.
+GIO_NHAC = ("cua_phuc_ngam", "cua_phan_ngam")
 HIEM = ("thien_don", "dia_don", "nhan_don")
 _XEP = {"thuan": 0, "binh": 1, "cham": 2}
 
@@ -122,7 +124,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     else:
         tom = kb.mau("tom_khong").format(gio=ten_gio)
     luu_y = [kb.mau("gio_cham").format(gio=ten_gio, cach=kb.phan("cach")[c["ma"]]["ten"], loi=kb.phan("cach")[c["ma"]]["loi"])
-             for c in cach_gio if c["ma"] in GIO_CHAM]
+             for c in cach_gio if c["ma"] in GIO_CHAM + GIO_NHAC]
     kq = {
         "luat": LUAT,
         "gio": {"chi": ten_gio, "khung": khung, "can_chi": (ban.get("can_chi") or {}).get("gio"),
@@ -132,6 +134,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi"),
     }
     kq["gio"]["muc_nhan"] = kb.phan("muc_gio")[kq["gio"]["muc"]]
+    kq["cau_ket"] = _cau_ket_ban(huong, cach_gio)
     if huong_hop is not None:
         for h in huong:
             h["hop_menh"] = h["phuong"] in hop
@@ -141,6 +144,14 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     if viec:
         kq["viec"] = _doc_viec(kq, viec)
     return kq
+
+
+def _cau_ket_ban(huong: list[dict], cach_gio: list[dict]) -> str:
+    """SX-C3: câu kết trích dẫn MỘT lần cho mọi câu sách trên bàn (cửa, sao, thần, cách của tám hướng + cách của giờ)."""
+    pc = kb.phan("cach")
+    cac = [kb.phan(n)[h[n]["ma"]].get("sach") for h in huong for n in ("cua", "sao", "than")]
+    cac += [pc[c["ma"]].get("sach") for h in huong for c in h["cach"]] + [pc[c["ma"]].get("sach") for c in cach_gio]
+    return kb.cau_ket(cac)
 
 
 def _chon_huong(doc: dict, viec: str) -> dict | None:
@@ -239,4 +250,6 @@ def danh_muc() -> dict:
         # Lời sách xưa (ra quân, giữ thành, săn bắt, dâng thư…) đọc cho đời sống ngày nay — trang giải nghĩa dựng ở máy chủ.
         "chuyen_nghia": [cn.doc(ma) for ma in cn.khai_niem()], "linh_vuc": cn.linh_vuc(),
         "sao_chung": kb.loi_sach(kb.phan("sao_chung")), "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi"),
+        "cau_ket": kb.cau_ket([m.get("sach") for n in ("cua", "sao", "than", "cach") for m in kb.phan(n).values()]
+                              + [kb.phan("sao_chung")] + [m.get("sach") for m in cn.khai_niem().values()]),
     }
