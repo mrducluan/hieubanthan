@@ -155,16 +155,28 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   // xong (báo cáo mới) thì gọi lại; lỗi thì lượt sau thử lại. Chỉ Tử vi / Bát tự có khối này.
   const coTaiThe = /\/api\/(tuvi|battu)\/luan-giai$/.test(duongDan);
   const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null }>({ bc: null, p: null });
+  // Thẻ đã tải, gắn với ĐÚNG báo cáo đã xin — báo cáo đổi (đổi lá số / trường phái / mở khoá) thì thẻ cũ không còn dùng.
+  const [theBai, setTheBai] = useState<{ bc: BaoCao | null; m: Record<string, CachDocT> } | null>(null);
   const taiTatCaThe = useCallback((): Promise<Record<string, CachDocT>> => {
     const hien = bcRef.current;
     if (theRef.current.bc === hien && theRef.current.p) return theRef.current.p;
     const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[] }>(`${duongDan}/cach-doc`, { la_so: laSo })
       .then((d) => Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc])));
     theRef.current = { bc: hien, p };
-    p.catch(() => { if (theRef.current.p === p) theRef.current.p = null; });
+    p.then((m) => setTheBai({ bc: hien, m }), () => { if (theRef.current.p === p) theRef.current.p = null; });
     return p;
   }, [duongDan, laSo]);
   const taiMotChuong = useCallback(async (ma: string) => (await taiTatCaThe())[ma] ?? null, [taiTatCaThe]);
+  const ctxThe = useMemo(() => (coTaiThe ? { tai: taiMotChuong, the: theBai && theBai.bc === bc ? theBai.m : null } : null),
+    [coTaiThe, taiMotChuong, theBai, bc]);
+  // In / lưu PDF: thẻ "Các cách đọc khác" chỉ tải khi mở → tải đủ trước rồi mới in (lỗi thì vẫn in phần đã có).
+  const inBai = useCallback(async () => {
+    if (coTaiThe) {
+      await taiTatCaThe().catch(() => null);
+      await new Promise((r) => setTimeout(r, 60));   // chờ React vẽ thẻ vừa về
+    }
+    window.print();
+  }, [coTaiThe, taiTatCaThe]);
   // Bản lưu cần thẻ đầy đủ (bài lưu không có lá số để tải lại): lỗi thì thử thêm một lần; vẫn lỗi → vẫn lưu bài, báo thiếu.
   const chuanBiLuu = useCallback(async () => {
     if (!banLuu) return { noiDung: banLuu };
@@ -216,7 +228,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     // KC-1: một khuôn cho mọi mảng — Tử vi, Bát tự, Bản đồ con số cùng component; chỉ Tử vi lưu bài (LG-ĐS).
     const tenLuu = { tuvi: "Luận giải Tử vi", battu: "Luận giải Bát tự", thanso: "Bản đồ con số" }[bc.mo_dun] ?? "Luận giải";
     const ud = (bc as unknown as BaoCao).phi?.uu_dai;
-    return (<TenHienProvider ten={[bc.ten_hien]}><TaiCachDoc.Provider value={coTaiThe ? taiMotChuong : null}>
+    return (<TenHienProvider ten={[bc.ten_hien]}><TaiCachDoc.Provider value={ctxThe}>
       {dau?.(bc)}
       {/* CRO-1: không có đợt ưu đãi thì vẫn có lối mở sớm — thanh nhỏ dính đáy màn hình sau khi đọc qua đầu bài
           (trước đây nút mua chỉ hiện ở cuối, ~màn thứ 11 trên điện thoại). */}
@@ -248,7 +260,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
               {goc ? cg("lg.xem_dien_dat") : cg("lg.xem_goc")}
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {cg("lg.in")}</Button>
+          <Button variant="ghost" size="sm" onClick={() => void inBai()}><Printer aria-hidden /> {cg("lg.in")}</Button>
         </>}
         moKhoaNgay={(nguon) => (!en && bc.so_khoa && (bc as unknown as BaoCao).phi?.uu_dai ? <MocUuDai nguon={nguon} /> : null)}
         phanKhoa={bc.so_khoa ? <PhanKhoa bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}

@@ -91,6 +91,17 @@ def so_voi_muc(huong: str | None, muc: str | None) -> str | None:
 
 # ───────────────────────── từng phái ─────────────────────────
 
+def _ve_cua_ban(han: str, sao: str, do_sang: str | None) -> str | None:
+    """Câu sách nói CẢ hai vế (chỗ sáng … chỗ hãm …) → nói rõ lá số người đọc ứng với vế nào (hoặc không vế nào)."""
+    if not (sm._MIEU_HAN.search(han) and "陷" in han) or not do_sang:
+        return None
+    if do_sang in sm._MIEU:
+        return f"Ở lá số của bạn, {sao} đang ở chỗ sáng ({do_sang}) — ứng với vế nói về chỗ sáng."
+    if do_sang == "Hãm":
+        return f"Ở lá số của bạn, {sao} ở chỗ hãm — ứng với vế nói về chỗ hãm."
+    return f"Ở lá số của bạn, {sao} ở mức {do_sang} — chưa thuộc hẳn vế nào, sách chỉ nói riêng chỗ rất sáng và chỗ hãm."
+
+
 def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> dict | None:
     """Một câu Toàn Thư của chính tinh ở cung của chương, chưa gắn vào hộp nào (bộ chọn chung `chon_tuvi_sao`)."""
     kb = sm._kb("tuvi_sach_ghi.json")["muc"]
@@ -112,10 +123,12 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
                 # bệnh, người thân…) — câu có thể tốt ("không khắc cha mẹ") → không gán hướng.
                 huong = {"A": "thuan", "B": "can_chu_y"}.get(m["nhom"])
                 i = (kb.get(s["ten"]) or {}).get(cung, []).index(m)
+                ve_ban = _ve_cua_ban(m["han"], s["ten"], do_sang)
                 return {"phai": "sach_xua", "cung": cung, "tieu_de": ve, "loi": muc["loi"], "huong": huong,
                         "nguon": muc["sach"], "trang": None,
                         # chỉ phần giao diện vẽ — `ve`, `sach`, `loi` đã có ở tieu_de / nguon / loi (ngân sách dung lượng)
-                        "sach": {k: muc[k] for k in ("han", "am", "nhom", "viec", "cau_ket") if muc.get(k)},
+                        "sach": {**{k: muc[k] for k in ("han", "am", "nhom", "viec", "cau_ket") if muc.get(k)},
+                                 **({"cua_ban": ve_ban} if ve_ban else {})},
                         "ma_mau": _ma(chuong, "sach_xua", s["ten"], cung, str(i))}
     return None
 
