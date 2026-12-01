@@ -83,7 +83,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
 
   return (
     <div data-testid="ban-ky-mon" aria-busy={dangTai}>
-      <fieldset className="mb-5">
+      <fieldset className="mb-5" data-testid="km-chon-viec">
         <legend className="mb-2 text-sm text-fg-muted">Bạn định làm việc gì?</legend>
         <div className="flex flex-wrap gap-2">
           {[{ ma: null as ViecKM | null, ten: "Xem chung" }, ...viec].map((v) => (
