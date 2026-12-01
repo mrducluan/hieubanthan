@@ -1272,6 +1272,68 @@
    "nen_chu_dong": "Own one task yourself from start to finish."
   }
  },
+ "van_nho": {
+  "Tỷ Kiên": {
+   "chu_de": "independence, doing things your own way, friends of the same age",
+   "nen_thuan": "Good for doing things on their own and playing and learning with like-minded friends.",
+   "de_vap": "May squabble over toys or turns with friends.",
+   "nen_chu_dong": "Practise sharing and asking clearly before borrowing or lending."
+  },
+  "Kiếp Tài": {
+   "chu_de": "competing with friends, wanting to come first, spending quickly",
+   "nen_thuan": "Good for healthy competition: sports, school contests.",
+   "de_vap": "May act in a rush or buy things to keep up with friends.",
+   "nen_chu_dong": "Practise saving pocket money and asking parents before buying."
+  },
+  "Thực Thần": {
+   "chu_de": "play, food, handiwork, natural talents",
+   "nen_thuan": "Good for play, building skills and talents, and regular meals and sleep.",
+   "de_vap": "May play too much and neglect schoolwork.",
+   "nen_chu_dong": "Keep clear play time and study time each day."
+  },
+  "Thương Quan": {
+   "chu_de": "creativity, showing off, asking lots of questions, disliking rules",
+   "nen_thuan": "Good for drawing, writing, storytelling and trying new things.",
+   "de_vap": "May talk back to teachers or parents.",
+   "nen_chu_dong": "Explain the reason behind rules and practise sharing ideas politely."
+  },
+  "Thiên Tài": {
+   "chu_de": "new hobbies, making friends, curiosity",
+   "nen_thuan": "Good for trying new hobbies, making friends, and family outings.",
+   "de_vap": "May chase many things at once and lose interest quickly.",
+   "nen_chu_dong": "Pick one or two hobbies and stick with them."
+  },
+  "Chính Tài": {
+   "chu_de": "routine, taking care of belongings, life at home",
+   "nen_thuan": "Good for building routines, caring for belongings, and helping at home.",
+   "de_vap": "May feel boxed in by routine, with little room for own interests.",
+   "nen_chu_dong": "Give one small, regular household task, with praise when it's done."
+  },
+  "Thất Sát": {
+   "chu_de": "pressure, challenges, hard things arriving fast",
+   "nen_thuan": "Good for building stamina: sports, challenges that fit their age.",
+   "de_vap": "May get stressed when schoolwork piles up.",
+   "nen_chu_dong": "Break study into small parts and get enough sleep."
+  },
+  "Chính Quan": {
+   "chu_de": "routine, discipline, school",
+   "nen_thuan": "Good for keeping routines, steady homework, and earning teachers' trust.",
+   "de_vap": "May feel pressure to please adults.",
+   "nen_chu_dong": "Set a few clear house rules and keep them consistently."
+  },
+  "Thiên Ấn": {
+   "chu_de": "unusual learning, exploring alone, quieter time",
+   "nen_thuan": "Good for reading and exploring topics they enjoy.",
+   "de_vap": "May withdraw and share less with family.",
+   "nen_chu_dong": "Have an adult read or do things alongside them to keep a rhythm."
+  },
+  "Chính Ấn": {
+   "chu_de": "study, support from teachers and parents",
+   "nen_thuan": "Good for extra study and guidance from teachers and parents.",
+   "de_vap": "May lean too much on adults.",
+   "nen_chu_dong": "Practise doing one small task from start to finish."
+  }
+ },
  "thang": {
   "Tỷ Kiên": "good for working on your own and meeting like-minded people",
   "Kiếp Tài": "good for friendly competition, but keep a tight hold on your wallet",
@@ -1283,6 +1345,18 @@
   "Chính Quan": "good for submitting applications, asking for approval, and working with your boss",
   "Thiên Ấn": "good for learning something new and rethinking your plans",
   "Chính Ấn": "good for further study, asking someone experienced for advice, and handling paperwork"
+ },
+ "thang_nho": {
+  "Tỷ Kiên": "good for playing with friends and doing things on your own",
+  "Kiếp Tài": "good for friendly competition; learn to look after your things",
+  "Thực Thần": "good for play, crafts and rest",
+  "Thương Quan": "good for drawing, storytelling and sharing ideas; practise polite words",
+  "Thiên Tài": "good for trying new hobbies and making friends",
+  "Chính Tài": "good for building routines and tidying up",
+  "Thất Sát": "schoolwork piles up; do the most important thing first",
+  "Chính Quan": "good for keeping rules and finishing homework on time",
+  "Thiên Ấn": "good for learning something new and reading",
+  "Chính Ấn": "good for extra study and asking teachers or parents for help"
  },
  "van_tham_chieu": {
   "dang_di": {

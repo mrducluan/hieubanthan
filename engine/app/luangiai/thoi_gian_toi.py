@@ -274,10 +274,12 @@ def _bt_thang(bt_sinh: dict, tu: dt.date, so: int, ls: dict | None = None) -> li
     from app.luangiai import battu_doi_song as bt  # noqa: PLC0415
 
     pt = bt.phan_tich({**ls, "_gioi_tinh": bt_sinh["gioi_tinh"]} if ls else bt._la_so(bt_sinh))
+    d0 = bt_sinh["lich"]
+    nho = bt._nho(tu.year - d0.year - ((tu.month, tu.day) < (d0.month, d0.day)))   # TUOI-16: lời tháng cho trẻ
     ra = []
     for i, th in enumerate(bt.ba_thang_tiet(pt, tu, so=so), 1):
         a, b, m = bt.muc_thang(pt, th["can"], th["chi"])
-        goi = bt.kb.thang(th["thap_than"]) or Lo("tgt.bt.goi", "hợp làm việc chính, giữ nhịp đều")
+        goi = bt.kb.thang(th["thap_than"], nho) or Lo("tgt.bt.goi", "hợp làm việc chính, giữ nhịp đều")
         ten = Lo("tgt.bt.ten", "Tháng {chi} ({tu}–{den})", chi=_tn.ten("chi", th['chi']), tu=_ngay_ngan(th['tu']), den=_ngay_ngan(th['den']))
         ra.append(_gan(kh.hop("thoi_diem", ten, f"{bt._hoa_dau(goi)}.{bt._cau_hai_cach(a, b, Lo('tgt.bt.thang_nay', 'tháng này'))}",
                               loi=bt._hoa_dau(goi),

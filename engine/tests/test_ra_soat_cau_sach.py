@@ -1,0 +1,243 @@
+# -*- coding: utf-8 -*-
+"""RS-4 — giữ lời câu sách và lời theo tuổi đúng khi tới người đọc (rà soát lối ra UI, 2026-12-01).
+
+Sáu lỗi đã sửa, mỗi lỗi một test để không quay lại:
+1. Bản đồ Bát tự: năm / giai đoạn dưới 16 tuổi không nói chuyện vợ chồng, con cái, làm ăn (TUOI-16).
+2. "Sách xưa nói gì" Tử vi: câu Cốt Tuỷ Phú có vế phán nặng không gắn vào lá số riêng (SX-1).
+3. Cửa – Chủ – Bếp: khối "Ba điều sách nhắc" chỉ lấy câu của sách công cụ, không lặp lại trong khối gập.
+4. Câu kết "lời trích nguyên văn" chỉ cho khối mà mọi mục đều nói sát nguyên văn.
+5. Kỳ Môn: câu nói sát nguyên văn có phiên âm, không lặp "Sách ghi:", có câu kết trích dẫn một lần.
+6. Lục Hào thực chiến: lời Lục Xung / Lục Hợp đúng loại của chính quẻ."""
+from __future__ import annotations
+
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.kb import sach_ghi as sg
+from app.main import app
+
+c = TestClient(app)
+XEM = "2026-11-10"
+TRE = ({"birth_date": "2012-04-21", "birth_time": "14:25", "gender": "nam", "noi_sinh": "ha-noi"},
+       {"birth_date": "2015-09-02", "birth_time": "06:10", "gender": "nu", "noi_sinh": "tp-ho-chi-minh"})
+NGUOI_LON = re.compile(r"vợ|chồng|người yêu|bạn đời|hôn nhân|cưới|con cái|làm ăn|thăng tiến|chức danh|góp vốn|ký kết|"
+                       r"sản phẩm|cấp trên|đối tác|nguồn thu|mua tài sản|ngân sách|spouse|marriage|wife|husband|children|"
+                       r"business|promotion|boss|partner|invest|income|budget|product launch", re.I)
+NGUYEN_VAN = re.compile(r"nguyên văn «([^»]+)»(.?)")
+
+
+def _chuoi(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _chuoi(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _chuoi(v)
+
+
+def _kiem_nguyen_van(bc) -> list[str]:
+    """Mọi câu "nguyên văn «…»" phải có phiên âm ngay sau; có câu như vậy thì phản hồi phải có câu kết trích dẫn."""
+    loi, co = [], False
+    toan = list(_chuoi(bc))
+    for s in toan:
+        for m in NGUYEN_VAN.finditer(s):
+            co = True
+            if m.group(2) != " " or not s[m.end():].startswith("("):
+                loi.append(f"thiếu phiên âm: {s[:90]}")
+        if "nghĩa là: Sách ghi" in s:
+            loi.append(f"lặp 'Sách ghi': {s[:90]}")
+    if co and not any(sg.CAU_KET_TRICH in s or sg.CAU_KET_TRICH_PHAN in s for s in toan):
+        loi.append("có câu nguyên văn mà không có câu kết trích dẫn")
+    return loi
+
+
+# ── 1. Bản đồ Bát tự với trẻ em ─────────────────────────────────────────────
+@pytest.mark.parametrize("ls", TRE)
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_ban_do_bat_tu_nam_nho_khong_noi_chuyen_nguoi_lon(ls, nn):
+    tg = c.post("/v1/battu/ban-do", json={"la_so": ls, "ngay_xem": XEM}, headers={"x-ngon-ngu": nn}).json()["thoi_gian"]
+    nho = [n for n in tg["nam"] if n["tuoi"] < 16]
+    assert nho
+    for n in nho:
+        assert not NGUOI_LON.search(n["cau"]), n["cau"]
+    for v in tg["dai_van"]:
+        if v["tu_tuoi"] < 16:
+            assert not NGUOI_LON.search(v["cau"]), v["cau"]
+
+
+@pytest.mark.parametrize("ls", TRE)
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_luan_giai_bat_tu_giai_doan_nho_khong_noi_chuyen_nguoi_lon(ls, nn):
+    bc = c.post("/v1/battu/luan-giai", json={"la_so": ls, "ngay_xem": XEM}, headers={"x-ngon-ngu": nn}).json()
+    for g in bc["thoi_gian_bieu"]:
+        if g["tu_tuoi"] < 16:
+            assert not NGUOI_LON.search(f'{g["chu_de"]} {g["mot_cau"]} {g["de_vap"]}'), g
+
+
+def test_kb_ban_tre_du_bon_truong_va_sach_loi_nguoi_lon():
+    """Bản tuổi nhỏ thay đủ cả bốn trường của mọi thập thần (review: chỉ thay `chu_de` thì "nên tránh góp vốn",
+    "hợp thăng tiến" vẫn tới trẻ 0–15 tuổi), ở cả hai ngôn ngữ; lời tháng cũng vậy."""
+    from app import ngon_ngu
+    from app.kb import battu_doi_song_kb as kb
+    from app.luangiai.battu_doi_song import TT_NHOM
+    for nn in ("vi", "en"):
+        with ngon_ngu.dung(nn):
+            for tt in TT_NHOM:
+                v = kb.van(tt, True)
+                assert v and all(v[k] for k in ("chu_de", "nen_thuan", "de_vap", "nen_chu_dong")), (nn, tt)
+                assert not NGUOI_LON.search(" ".join(v.values())), (nn, tt, v)
+                assert not NGUOI_LON.search(kb.thang(tt, True) or ""), (nn, tt)
+
+
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_thoi_gian_toi_thang_bat_tu_cua_tre(nn):
+    ls = TRE[0]
+    bc = c.post("/v1/thoi-gian-toi", json={"ngay_sinh": ls["birth_date"], "gioi_tinh": ls["gender"], "nam": 2027,
+                                           "ngay_xem": XEM, "la_so": ls}, headers={"x-ngon-ngu": nn})
+    assert bc.status_code == 200, bc.text[:200]
+    from app import ngon_ngu
+    from app.kb import battu_doi_song_kb as kb
+    from app.luangiai.battu_doi_song import TT_NHOM
+    with ngon_ngu.dung(nn):
+        lon = {kb.thang(tt).lower() for tt in TT_NHOM} - {(kb.thang(tt, True) or "").lower() for tt in TT_NHOM}
+    van = bc.text.lower()
+    assert lon and not [x for x in lon if x in van]              # lời tháng người lớn không tới trẻ
+
+
+def test_ban_do_bat_tu_nguoi_lon_giu_loi_cu():
+    """Người lớn: lời chủ đề năm như trước (bản trẻ chỉ thay khi dưới 16)."""
+    from app.kb import battu_doi_song_kb as kb
+    assert kb.van("Chính Tài")["chu_de"] != kb.van("Chính Tài", True)["chu_de"]
+
+
+# ── 2. Cốt Tuỷ Phú có vế nặng ───────────────────────────────────────────────
+def test_sach_xua_tu_vi_khong_gan_cau_doi_co_ve_nang():
+    from app.luangiai import sach_xua
+    nang = {sach_ghi_chuan(x["nguyen_van"]) for x in sach_xua._cau_phu() if not sach_xua.cau_nhe(x)}
+    cac = {m for x in sach_xua._cau_phu() for m in x["cach_cuc"]}
+    gan = 0
+    for ma in cac:
+        for muc in sach_xua.tuvi([{"ma": ma, "nhom": "cát", "ten": ma}], []):
+            gan += 1
+            assert sach_ghi_chuan(str(muc)) and not any(n in sach_ghi_chuan(str(muc)) for n in nang), (ma, muc)
+    assert gan                                                   # có câu được gắn (test không rỗng)
+    ten_nang = [x["id"] for x in sach_xua._cau_phu() if not sach_xua.cau_nhe(x)]
+    assert "ctp_54" in ten_nang and "ctp_52" in ten_nang         # 粉骨碎屍, 縊死
+    assert "ctp_19" not in ten_nang and "ctp_14" not in ten_nang  # 七殺 là tên sao; 先貧後富 SX-C3 cho nói thẳng
+
+
+def sach_ghi_chuan(t: str) -> str:
+    return sg.chuan(t)
+
+
+# ── 3 + 4. Cửa – Chủ – Bếp ──────────────────────────────────────────────────
+@pytest.mark.parametrize("q", [{"cua": "Ly"}, {"cua": "Ly", "chu": "Khảm", "bep": "Chấn"},
+                               {"cua": "Ly", "chu": "Càn", "bep": "Khôn"}, {"cua": "Càn", "chu": "Khôn", "bep": "Cấn"}])
+def test_tam_yeu_noi_bat_dung_sach_va_khong_lap(q):
+    j = c.get("/v1/phongthuy/tam-yeu/so-do", params=q).json()
+    ten = sg.TEN_SACH_TOM_Y["duong_trach_tam_yeu"]
+    assert all(m["sach"] == ten for m in j["sach_noi_bat"]), j["sach_noi_bat"]
+    con = [m["loi"] for g in (j["sach_ghi"] or {}).get("nhom", []) for m in g["muc"]]
+    assert not {m["loi"] for m in j["sach_noi_bat"]} & set(con)
+    assert all("Sách chỉ ba bếp" not in x for x in con)        # thẻ "bếp theo điều cần" đã nói
+    if j["sach_ghi"]:
+        assert j["sach_ghi"]["so_muc"] == len(con)
+
+
+def test_nha_cua_ban_van_giu_dieu_ba_bep():
+    """Chỉ công cụ Cửa – Chủ – Bếp (có thẻ "bếp theo điều cần") mới bỏ điều này; nơi khác vẫn giữ."""
+    from app.luangiai import phongthuy_tam_yeu as ty
+    ma = lambda nhom: {m["ma"] for _, _, cac in nhom for m, _ in cac}   # noqa: E731
+    assert "bep_theo_dieu_can" in ma(ty.nhom_sach("Ly", "Khảm", "Chấn"))
+    assert "bep_theo_dieu_can" not in ma(ty.nhom_sach("Ly", "Khảm", "Chấn", bo_dieu_can=True))
+
+
+def test_cau_ket_chi_noi_nguyen_van_cho_dung_cau():
+    sat = {"nhom": "B", "sat": True, "chu_de": "nha_cua", "han": "門"}
+    tom = {"nhom": "A", "tom_y": True, "chu_de": "nha_cua"}
+    a_han = {"nhom": "A", "chu_de": "nha_cua", "han": "門"}
+    assert sg.cau_ket([sat]) == sg.CAU_KET_TRICH
+    assert sg.cau_ket([sat, a_han]) == sg.CAU_KET_TRICH          # câu A có chữ Hán cũng là lời trích đúng chữ
+    assert sg.cau_ket([sat, tom]).startswith(sg.CAU_KET_TRICH_PHAN)
+    assert sg.CAU_KET_TRICH not in sg.cau_ket([sat, tom])
+    assert "không chịu trách nhiệm pháp lý" in sg.CAU_KET_TRICH_PHAN
+
+
+# ── 5. Kỳ Môn ───────────────────────────────────────────────────────────────
+@pytest.mark.parametrize("gio", ["2026-12-01T00:30:00", "2026-12-01T10:30:00", "2026-12-01T16:10:00", "2026-06-10T13:00:00"])
+def test_ky_mon_ban_cau_nguyen_van_dung_khuon(gio):
+    j = c.post("/v1/ky-mon/ban", json={"thoi_diem": gio, "viec": "gap_go"}).json()["doc"]
+    assert not _kiem_nguyen_van(j), _kiem_nguyen_van(j)
+
+
+def test_ky_mon_danh_muc_cau_nguyen_van_dung_khuon():
+    j = c.get("/v1/ky-mon/danh-muc").json()
+    assert not _kiem_nguyen_van(j), _kiem_nguyen_van(j)
+
+
+def test_ky_mon_khong_nhac_trung_ban_va_cua():
+    from app.calc import ky_mon as km
+    from app.luangiai import ky_mon as lg
+    for cuc in range(1, 10):
+        for duong in (True, False):
+            for gio in range(60):
+                d = lg.doc_gio(km.ban_gio(cuc, duong, gio))
+                ten = [x.split("«")[1].split("»")[0] for x in d["luu_y_gio"] if "«" in x]
+                assert not ({"Bàn đứng yên", "Cửa đứng yên"} <= set(ten) or {"Bàn lật ngược", "Cửa lật ngược"} <= set(ten)), ten
+
+
+def test_ky_mon_cua_dung_yen_co_dong_nhac_ma_khong_ha_muc():
+    """Cửa đứng yên / lật ngược (cả giờ đều có) trước chỉ nằm trong `cach_gio` web không vẽ → nay có dòng nhắc,
+    không hạ mức giờ. Quét đủ 18 cục × 60 giờ."""
+    from app.calc import ky_mon as km
+    from app.luangiai import ky_mon as lg
+    gap = 0
+    for cuc in range(1, 10):
+        for duong in (True, False):
+            for gio in range(60):
+                d = lg.doc_gio(km.ban_gio(cuc, duong, gio))
+                ma = {x["ma"] for x in d["cach_gio"]}
+                if ma & set(lg.GIO_NHAC):
+                    assert d["luu_y_gio"], (cuc, duong, gio)
+                    if not ma & set(lg.GIO_CHAM):
+                        gap += 1
+                        assert d["gio"]["muc"] != "cham", (cuc, duong, gio)
+    assert gap
+
+
+# ── 6. Lục Xung / Lục Hợp ───────────────────────────────────────────────────
+def _que(chi: list[str]) -> dict:
+    return {"quai_ban": {"hao": [{"dia_chi": x} for x in chi]}}
+
+
+@pytest.mark.parametrize("loai,chi", [("luc_xung", ["Tý", "Sửu", "Dần", "Ngọ", "Mùi", "Thân"]),
+                                      ("luc_hop", ["Tý", "Dần", "Mão", "Sửu", "Hợi", "Tuất"])])
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_luc_hao_thuc_chien_dung_loai_que(loai, chi, nn):
+    from app import ngon_ngu
+    from app.calc import luc_hao as lh
+    from app.luangiai import kinhdich_luc_hao_dong as kd
+    que = _que(chi)
+    assert lh.tinh_chat_que(que)["loai"] == loai
+    ra: dict = {"muc": "can_bang"}
+    with ngon_ngu.dung(nn):
+        kd.bo_sung_thuc_chien({"dung_than": {}}, ra, que=que)
+    nt = ra["thuc_chien_luu_y"]["nguyen_tac"]
+    assert nt["ma"] == "luc_xung_luc_hop" and "theo_loai" not in nt
+    dung, sai = (("Lục Xung", "Lục Hợp") if loai == "luc_xung" else ("Lục Hợp", "Lục Xung")) if nn == "vi" else \
+        (("Six-Clash", "Six-Harmony") if loai == "luc_xung" else ("Six-Harmony", "Six-Clash"))
+    assert dung in nt["ten"] and sai not in nt["ten"]
+    assert nt["mat_tich_cuc"].split(":")[0].count(dung) == 1 and sai not in nt["mat_tich_cuc"].split(".")[0]
+    assert sai not in nt["mat_tich_cuc"] + nt["mat_tieu_cuc_can_chu_y"]      # quẻ không biến → không câu "biến sang"
+
+
+def test_luc_hao_cau_bien_chi_khi_que_bien_that():
+    from app.luangiai import kinhdich_luc_hao_dong as kd
+    xung, hop = ["Tý", "Sửu", "Dần", "Ngọ", "Mùi", "Thân"], ["Tý", "Dần", "Mão", "Sửu", "Hợi", "Tuất"]
+    ra: dict = {"muc": "can_bang"}
+    kd.bo_sung_thuc_chien({"dung_than": {}}, ra, que={"quai_ban": _que(xung)["quai_ban"], "quai_bien": _que(hop)["quai_ban"]})
+    assert "biến sang Lục Hợp" in ra["thuc_chien_luu_y"]["nguyen_tac"]["mat_tich_cuc"]

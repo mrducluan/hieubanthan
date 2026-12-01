@@ -1474,6 +1474,68 @@
    "nen_chu_dong": "Nên tự cầm một việc từ đầu đến cuối."
   }
  },
+ "van_nho": {
+  "Tỷ Kiên": {
+   "chu_de": "tự lập, làm theo cách của mình, bạn bè cùng lứa",
+   "nen_thuan": "Hợp để tự làm việc của mình, chơi và học cùng bạn hợp tính.",
+   "de_vap": "Dễ tranh đồ, tranh phần với bạn.",
+   "nen_chu_dong": "Nên tập chia sẻ và nói rõ khi muốn mượn, cho mượn."
+  },
+  "Kiếp Tài": {
+   "chu_de": "ganh đua với bạn bè, muốn hơn người, tiêu đồ nhanh",
+   "nen_thuan": "Hợp để thi đua lành mạnh: thể thao, cuộc thi ở trường.",
+   "de_vap": "Dễ nóng vội, mua đồ theo bạn.",
+   "nen_chu_dong": "Nên tập để dành tiền tiêu vặt và hỏi cha mẹ trước khi mua."
+  },
+  "Thực Thần": {
+   "chu_de": "vui chơi, ăn uống, khéo tay, năng khiếu",
+   "nen_thuan": "Hợp để vui chơi, rèn tay nghề và năng khiếu, ăn ngủ điều độ.",
+   "de_vap": "Dễ ham chơi, lơ là việc học.",
+   "nen_chu_dong": "Nên có giờ chơi, giờ học rõ ràng mỗi ngày."
+  },
+  "Thương Quan": {
+   "chu_de": "sáng tạo, thích thể hiện, hay thắc mắc, không thích khuôn khổ",
+   "nen_thuan": "Hợp để vẽ, viết, kể chuyện, thử những điều mới.",
+   "de_vap": "Dễ cãi lời thầy cô, cha mẹ.",
+   "nen_chu_dong": "Nên được nghe lý do của nội quy và tập nói ý mình lễ phép."
+  },
+  "Thiên Tài": {
+   "chu_de": "nhiều sở thích mới, thích giao du, tò mò",
+   "nen_thuan": "Hợp để thử sở thích mới, kết bạn, đi đây đi đó cùng gia đình.",
+   "de_vap": "Dễ ham nhiều thứ một lúc, chóng chán.",
+   "nen_chu_dong": "Nên chọn một hai sở thích theo cho đến nơi."
+  },
+  "Chính Tài": {
+   "chu_de": "nề nếp, giữ gìn đồ đạc, chuyện trong nhà",
+   "nen_thuan": "Hợp để tập nề nếp, giữ gìn đồ đạc, làm việc nhà vừa sức.",
+   "de_vap": "Dễ bị bó vào nề nếp, ít chỗ cho sở thích riêng.",
+   "nen_chu_dong": "Nên giao một việc nhà nhỏ, đều đặn, có khen khi làm xong."
+  },
+  "Thất Sát": {
+   "chu_de": "áp lực, thử thách, việc khó đến nhanh",
+   "nen_thuan": "Hợp để rèn sức bền: thể thao, việc khó vừa sức.",
+   "de_vap": "Dễ căng thẳng khi bài vở dồn lại.",
+   "nen_chu_dong": "Nên chia việc học thành phần nhỏ và ngủ đủ giấc."
+  },
+  "Chính Quan": {
+   "chu_de": "nề nếp, kỷ luật, trường lớp",
+   "nen_thuan": "Hợp để giữ nề nếp, làm bài đều, được thầy cô tin cậy.",
+   "de_vap": "Dễ áp lực vì muốn làm vừa lòng người lớn.",
+   "nen_chu_dong": "Nên đặt nội quy rõ ràng, ít mà giữ đều."
+  },
+  "Thiên Ấn": {
+   "chu_de": "học điều lạ, thích tự tìm hiểu, trầm lặng hơn",
+   "nen_thuan": "Hợp để đọc sách, tìm hiểu điều mới theo sở thích.",
+   "de_vap": "Dễ thu mình, ít chia sẻ với người nhà.",
+   "nen_chu_dong": "Nên có người lớn cùng đọc, cùng làm để giữ nhịp."
+  },
+  "Chính Ấn": {
+   "chu_de": "học hành, được thầy cô và cha mẹ nâng đỡ",
+   "nen_thuan": "Hợp để học thêm, được thầy cô và cha mẹ chỉ bảo.",
+   "de_vap": "Dễ ỷ lại vào người lớn.",
+   "nen_chu_dong": "Nên tập tự làm một việc nhỏ từ đầu đến cuối."
+  }
+ },
  "thang": {
   "Tỷ Kiên": "hợp làm việc riêng, gặp người cùng chí hướng",
   "Kiếp Tài": "hợp thi đua, nhưng giữ chặt hầu bao",
@@ -1485,6 +1547,18 @@
   "Chính Quan": "hợp nộp hồ sơ, xin xét duyệt, làm việc với cấp trên",
   "Thiên Ấn": "hợp học điều mới, nghĩ lại kế hoạch",
   "Chính Ấn": "hợp học thêm, nhờ người đi trước góp ý, lo giấy tờ"
+ },
+ "thang_nho": {
+  "Tỷ Kiên": "hợp chơi cùng bạn, tự làm việc của mình",
+  "Kiếp Tài": "hợp thi đua lành mạnh, tập giữ đồ của mình",
+  "Thực Thần": "hợp vui chơi, làm đồ thủ công, nghỉ ngơi",
+  "Thương Quan": "hợp vẽ, kể chuyện, nói ý mình; tập lời lẽ lễ phép",
+  "Thiên Tài": "hợp thử sở thích mới, kết bạn",
+  "Chính Tài": "hợp tập nề nếp, sắp xếp đồ đạc",
+  "Thất Sát": "việc học dồn tới, nên làm việc quan trọng nhất trước",
+  "Chính Quan": "hợp giữ nội quy, làm bài đúng hạn",
+  "Thiên Ấn": "hợp học điều mới, đọc sách",
+  "Chính Ấn": "hợp học thêm, nhờ thầy cô, cha mẹ chỉ bảo"
  },
  "van_tham_chieu": {
   "dang_di": {

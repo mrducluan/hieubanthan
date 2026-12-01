@@ -79,6 +79,24 @@
       "ung_ky": "Six-Clash resolves on harmonizing days; Six-Harmony shifts on clashing days.",
       "sach_ghi": {
         "nguon": "Zeng Shan Bu Yi, annotated (Part 4 & Part 14)"
+      },
+      "theo_loai": {
+        "luc_xung": {
+          "ten": "Six-Clash Hexagram",
+          "nghia_doi_thuong": "The hexagram leans toward rapid change: good for clearing things up for good, not for keeping things as they are.",
+          "mat_tich_cuc": "A Six-Clash hexagram favours ending things quickly: getting out of a mess, dropping a bad habit, closing a drawn-out matter.",
+          "mat_tieu_cuc_can_chu_y": "Take care when asking about something meant to last (marriage, long-term partnership, a stable deal) under a Six-Clash hexagram: things shift a lot and are hard to keep as they are.",
+          "ung_ky": "A Six-Clash hexagram takes effect on a day that harmonises with it.",
+          "bien": "This hexagram also changes into Six-Harmony: parting and coming back together, so a stalled matter may reconnect."
+        },
+        "luc_hop": {
+          "ten": "Six-Harmony Hexagram",
+          "nghia_doi_thuong": "The hexagram leans toward holding together: good for lasting ties, slower for quick fixes.",
+          "mat_tich_cuc": "A Six-Harmony hexagram favours lasting bonds: marriage, partnership, stable deals tend to come together and hold.",
+          "mat_tieu_cuc_can_chu_y": "Take care when you want to end something (get out of a mess, drop a habit) under a Six-Harmony hexagram: it tends to drag on.",
+          "ung_ky": "A Six-Harmony hexagram takes effect on a day that clashes it open.",
+          "bien": "This hexagram also changes into Six-Clash: coming together then parting, so keep a good thing secure."
+        }
       }
     },
     "tu_ton_quan_quy_tri_the": {

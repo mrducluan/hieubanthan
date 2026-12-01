@@ -705,8 +705,14 @@ def _hai_phan(co_the: str) -> str:
     phan = [p.strip() for p in re.split(tach, co_the or "") if p.strip()]
     return danh_sach(phan[:2]) if phan else co_the
 
-def _van_kb(tt: str) -> dict:
-    return kb.van(tt) or {"chu_de": L("bt_ds.van.chu_de", tt.lower(), tt=_tt(tt)),
+def _nho(tuoi: int | None) -> bool:
+    """TUOI-16: dưới `config.TUOI_NGUOI_LON` tuổi (của người, hoặc lúc bắt đầu một giai đoạn / một năm) thì chủ đề dùng
+    lời KB `van_nho` / `thang_nho` — không nhắc vợ chồng, con cái, làm ăn với trẻ."""
+    return tuoi is not None and tuoi < config.TUOI_NGUOI_LON
+
+
+def _van_kb(tt: str, tuoi: int | None = None) -> dict:
+    return kb.van(tt, _nho(tuoi)) or {"chu_de": L("bt_ds.van.chu_de", tt.lower(), tt=_tt(tt)),
                           "nen_thuan": L("bt_ds.van.nen_thuan", "Hợp để dồn sức cho việc chính."), "de_vap": "",
                           "nen_chu_dong": L("bt_ds.van.nen_chu_dong", "Nên chuẩn bị sớm cho việc lớn.")}
 
@@ -719,7 +725,7 @@ def thoi_gian_bieu(pt: dict, ngay_xem: dt.date) -> list[dict]:
     ra = []
     for d in ls["dai_van"]["ds"]:
         tt = bt_calc.thap_than(nc, d["can"])
-        k = _van_kb(tt)
+        k = _van_kb(tt, d["tu_tuoi_thuc"])
         m1, m2, muc = muc_hai_cach(pt, d["can"], d["chi"])
         if muc == "thuan":
             mot = L("bt_ds.tgb.thuan", f"Giai đoạn thuận: {_thuong_dau(k['nen_thuan'])}", y=_thuong_dau(k["nen_thuan"]))
@@ -1240,7 +1246,7 @@ def _chuong_cuoc_doi(tgb: list[dict], nam_xem: int, hoc: tuple, vt: dict) -> dic
         cand.append(_hop("diem_manh", L("bt_ds.cd.tan_dung", "Giai đoạn nên tận dụng"), f"{cau(thuan)} {thuan['mot_cau']}", cu(thuan),
                          ma(thuan, "manh"), 2.0, tu_tuoi=thuan["tu_tuoi"], den_tuoi=thuan["den_tuoi"]))
     if chu_dong:
-        k = _van_kb(chu_dong["thap_than"])
+        k = _van_kb(chu_dong["thap_than"], chu_dong["tu_tuoi"])
         cand.append(_hop("luu_y", L("bt_ds.cd.chuan_bi", "Giai đoạn nên chuẩn bị trước"),
                          f"{cau(chu_dong)} {k['de_vap'] or L('bt_ds.cd.nhieu_suc', 'Việc thường cần nhiều sức hơn bạn tính.')}",
                          cu(chu_dong),
@@ -1385,10 +1391,10 @@ def _chuong_nam_nay(pt: dict, tgb: list[dict], ngay_xem: dt.date, hoc: tuple, vt
                                                                     _VAN_TC_MAC_DINH[tt_van]["cuoc_doi_dau"]), nd,
                      can_cu[-1:], ma_van, 3.0, **({"muc": g["muc"]} if cau_muc else {})))
     m1, m2, muc_n = muc_hai_cach(pt, ln["can"], ln["chi"])
-    k = _van_kb(ln["thap_than"])
+    k = _van_kb(ln["thap_than"], pt.get("tuoi"))
     # Câu của năm dùng câu ngắn theo tháng/năm (KB `thang`), KHÔNG chép câu "nên làm" của giai đoạn mười năm (chương
     # Các giai đoạn đã dùng) — hai chương không lặp câu.
-    goi_nam = kb.thang(ln["thap_than"]) or L("bt_ds.nn.goi_nam", "hợp dồn sức cho việc chính")
+    goi_nam = kb.thang(ln["thap_than"], _nho(pt.get("tuoi"))) or L("bt_ds.nn.goi_nam", "hợp dồn sức cho việc chính")
     cu_n = L("bt_ds.nn.cu_nam", f"Lưu niên {nam} {ln['can']} {ln['chi']} ({ln['thap_than']}); cách 1: {kb.nhan_muc(m1).lower()}, cách 2: "
              f"{kb.nhan_muc(m2).lower()}", nam=nam, cc=_cc(ln["can"], ln["chi"]), tt=_tt(ln["thap_than"]),
              muc_1=kb.nhan_muc(m1).lower(), muc_2=kb.nhan_muc(m2).lower())
@@ -1412,9 +1418,9 @@ def _chuong_nam_nay(pt: dict, tgb: list[dict], ngay_xem: dt.date, hoc: tuple, vt
     thang_cau = []
     for i, t in enumerate(ba_thang_tiet(pt, ngay_xem), 1):
         a, b, m = muc_thang(pt, t["can"], t["chi"])
-        goi = (L("bt_ds.nn.thang_xoay", f"tháng xoay quanh {_van_kb(t['thap_than'])['chu_de']}",
-                 chu_de=_van_kb(t["thap_than"])["chu_de"]) if t["thap_than"] == ln["thap_than"]
-               else kb.thang(t["thap_than"]) or L("bt_ds.nn.thang_md", "hợp làm việc chính, giữ nhịp đều"))
+        goi = (L("bt_ds.nn.thang_xoay", f"tháng xoay quanh {_van_kb(t['thap_than'], pt.get('tuoi'))['chu_de']}",
+                 chu_de=_van_kb(t["thap_than"], pt.get("tuoi"))["chu_de"]) if t["thap_than"] == ln["thap_than"]
+               else kb.thang(t["thap_than"], _nho(pt.get("tuoi"))) or L("bt_ds.nn.thang_md", "hợp làm việc chính, giữ nhịp đều"))
         ten = L("bt_ds.nn.thang_ten", f"Từ {t['tu'].day}/{t['tu'].month} đến {t['den'].day}/{t['den'].month}",
                 tu=_d_en(t["tu"]), den=_d_en(t["den"]))
         cu_t = L("bt_ds.nn.cu_thang", f"Lưu nguyệt (tháng theo tiết) {t['can']} {t['chi']} ({t['thap_than']}), từ {t['tu'].isoformat()}",
@@ -1498,16 +1504,16 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
         if muc == "can_chu_dong":
             o = _loi_bt(tt, "can", gd)
             mang = o.get("mang")
-            y = o.get("y") or L("bt_ds.vh.y_can", f"việc quanh {_van_kb(tt)['chu_de']} dễ vướng hơn thường lệ.",
-                                chu_de=_van_kb(tt)["chu_de"])
+            y = o.get("y") or L("bt_ds.vh.y_can", f"việc quanh {_van_kb(tt, tuoi)['chu_de']} dễ vướng hơn thường lệ.",
+                                chu_de=_van_kb(tt, tuoi)["chu_de"])
             nen_tranh, nen_lam = o.get("tranh"), o.get("lam")
         elif muc == "thuan":
             o = _loi_bt(tt, "thuan", gd)
             mang = o.get("mang")
-            y = o.get("y") or L("bt_ds.vh.y_thuan", f"việc quanh {_van_kb(tt)['chu_de']} dễ thuận.", chu_de=_van_kb(tt)["chu_de"])
+            y = o.get("y") or L("bt_ds.vh.y_thuan", f"việc quanh {_van_kb(tt, tuoi)['chu_de']} dễ thuận.", chu_de=_van_kb(tt, tuoi)["chu_de"])
             nen_lam = o.get("lam")
         else:
-            y = L("bt_ds.vh.y_deu", f"nhịp khá đều; việc hay xoay quanh {_van_kb(tt)['chu_de']}.", chu_de=_van_kb(tt)["chu_de"])
+            y = L("bt_ds.vh.y_deu", f"nhịp khá đều; việc hay xoay quanh {_van_kb(tt, tuoi)['chu_de']}.", chu_de=_van_kb(tt, tuoi)["chu_de"])
         nhan = o.get("nhan") if muc != "can_bang" else None
         y = L("bt_ds.vh.y", f"Năm {nam}, {_thuong_dau(y)}", nam=nam, y=_thuong_dau(y)) \
             + _cau_hai_cach(m1, m2, L("bt_ds.hai_cach.cho_nam", f"năm {nam}", nam=nam))
@@ -1584,7 +1590,7 @@ def muoi_hai_thang(pt: dict, ngay_xem: dt.date) -> list[dict]:
         o = (kb.van_han_loi("nho", "can", TT_NHOM[t["thap_than"]]) if (99 if pt.get("tuoi") is None else pt["tuoi"]) < dsc.TUOI_VH_NHO
              else kb.van_han_loi("thap_than", t["thap_than"])) or {}
         ra.append({"tu": t["tu"].isoformat(), "den": t["den"].isoformat(), "muc": m, "nhan_muc": kb.nhan_muc(m),
-                   "hai_cach_khac": a != b, "mang": o.get("mang") or _van_kb(t["thap_than"])["chu_de"],
+                   "hai_cach_khac": a != b, "mang": o.get("mang") or _van_kb(t["thap_than"], pt.get("tuoi"))["chu_de"],
                    "_cu": L("bt_ds.vh.cu_thang", f"Tháng tiết {t['can']} {t['chi']} ({t['thap_than']}) từ {t['tu'].isoformat()}: cách 1 "
                             f"{kb.nhan_muc(a).lower()}, cách 2 {kb.nhan_muc(b).lower()}", cc=_cc(t["can"], t["chi"]),
                             tt=_tt(t["thap_than"]), tu=t["tu"].isoformat(), muc_1=kb.nhan_muc(a).lower(),

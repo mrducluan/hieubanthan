@@ -440,7 +440,7 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
         tuoi = n - nam_sinh
         ch = _cham_nam(ln["can"], ln["chi"], ls, ln["quan_he"], 4)
         idx = next((k for k, d in enumerate(dv) if d["tu_nam"] <= n <= d["den_nam"]), None)
-        cd = kb_ds.van(ln["thap_than"]) or {}
+        cd = kb_ds.van(ln["thap_than"], tuoi < config.TUOI_NGUOI_LON) or {}   # TUOI-16: năm còn nhỏ → chủ đề lời trẻ
         cau = tg["nam"].format(nam=n, cc=f"{_t('can', ln['can'])} {_t('chi', ln['chi'])}", tuoi=max(tuoi, 0),
                                chu_de=cd.get("chu_de") or _t("thap_than", ln["thap_than"]))
         cau += tg["nam_cham"].format(n=len(ch)) if ch else tg["nam_khong"]
@@ -464,7 +464,7 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
         q = mr_calc.quan_he([*ls["tru"], {"can": d["can"], "chi": d["chi"]}], [*mr_calc.TEN_TRU, "đại vận"])
         ch = _cham_nam(d["can"], d["chi"], ls, q, 4)
         tt = bt_calc.thap_than(ls["nhat_chu"]["can"], d["can"])
-        cd = kb_ds.van(tt) or {}
+        cd = kb_ds.van(tt, d["tu_tuoi_thuc"] < config.TUOI_NGUOI_LON) or {}
         van.append({"i": k, "can": d["can"], "chi": d["chi"], "thap_than": tt, "tu_nam": d["tu_nam"], "den_nam": d["den_nam"],
                     "nhan": _k("nhom", bt.TT_NHOM.get(tt, ""), "ngan") or "",
                     "tu_tuoi": d["tu_tuoi_thuc"], "hien_tai": bool(tgb[k]["hien_tai"]) if k < len(tgb) else False,
