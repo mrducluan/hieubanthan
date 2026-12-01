@@ -464,6 +464,7 @@ export const CHU_PHONG_THUY_UI = {
   "dh.pk_mo": m(DH, "Chi tiết theo la kinh cổ: phân số và phân kim của toạ", "Classical luopan detail: divisions and fen jin of the sitting"),
   "dh.pk_dang_tai": m(DH, "Đang tra…", "Loading…"),
   "dh.pk_loi": m(DH, "Chưa tra được lúc này. Mở lại sau ít giây.", "Could not load this right now. Try again in a few seconds."),
+  "dh.pk_do_ve_tinh": m(DH, "Đo chính xác hơn bằng ảnh vệ tinh", "Measure more precisely on a satellite map"),
   "dh.pk_ban_ve": m(DH, "Số độ này lấy từ bản vẽ đo đạc hoặc la kinh (sai số khoảng ±1°)", "This bearing comes from a surveyed plan or a luopan (about ±1°)"),
   "dh.pk_thuoc_aria": m(DH, "Thước sơn toạ {son}: 10 phần, 5 ô phân kim, vị trí toạ và khoảng sai số", "Ruler for the sitting mountain {son}: 10 divisions, 5 fen jin slots, the sitting and its margin"),
   "dh.pk_nhi_bat": m(DH, "nhị bát ±3°", "2/8 ±3°"),

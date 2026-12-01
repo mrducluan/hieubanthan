@@ -961,4 +961,15 @@ test("LK-2: phân kim la kinh cổ — gập sẵn, số gõ tay chưa chốt ô
   await expect(tom).toContainText("Tân Hợi (Ô sách chọn)");         // «亥山兼壬二分乃辛亥分金二八»
   await expect(pk.getByTestId("phan-kim-thuoc")).toBeVisible();
   await expect(pk).not.toContainText(/thế quái|Thẩm thị/i);
+  // Khối nằm ở thẻ "Nhà của tôi" (không ở kết quả bộ đo dùng chung) → tải lại trang vẫn còn, nhớ cách đo của lần chốt.
+  await expect(page.getByTestId("ket-qua-do-huong").getByTestId("phan-kim")).toHaveCount(0);
+  await page.reload();
+  const pk2 = page.getByTestId("the-nha-cua-toi").getByTestId("phan-kim");
+  await pk2.locator("summary").first().click();
+  await expect(pk2.getByTestId("phan-kim-tom")).toContainText("3 ô phân kim");
+  // Chưa chốt được ô → nút mở thẳng cách đo bằng bản đồ / ảnh vệ tinh ở bộ đo hướng (không chỉ khuyên bằng chữ).
+  await pk2.getByTestId("phan-kim-do-ve-tinh").click();
+  const bd = page.getByTestId("huong-ban-do");
+  await expect(bd.getByRole("button", { expanded: true })).toBeVisible();
+  await expect(bd).toBeInViewport();
 });
