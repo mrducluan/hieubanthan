@@ -587,7 +587,20 @@ def api_luan_giai(inp: LuanGiaiPTInput) -> dict:
     if inp.trong_so or inp.ca_nhan:
         from app.luangiai import doi_song_khuon as kh  # noqa: PLC0415
         kh.ap_hoc(r, {k: v.model_dump() for k, v in (inp.trong_so or {}).items()}, inp.ca_nhan)
-    return {"engine_version": ENGINE_VERSION, **r}
+    return {"engine_version": ENGINE_VERSION, **_gon_phong(r)}
+
+
+def _gon_phong(r: dict) -> dict:
+    """RS-5 PR 3: phản hồi cho web — phòng chỉ giữ phần cặp sao web vẽ (`ten`, `y`, `muc`) và bỏ `kb` (lời KB vị trí phòng,
+    web không dùng); ~8 KB mỗi bài. Bộ dựng báo cáo dùng chung (Cố vấn, Hỏi gì, hỏi đáp) vẫn nhận bản đầy đủ."""
+    chuong = []
+    for c in r.get("chuong") or []:
+        if c.get("phong"):
+            c = {**c, "phong": [{**{k: v for k, v in p.items() if k != "kb"},
+                                 "cap_sao": {k: p["cap_sao"][k] for k in ("ten", "y", "muc") if k in p["cap_sao"]}
+                                 if p.get("cap_sao") else p.get("cap_sao")} for p in c["phong"]]}
+        chuong.append(c)
+    return {**r, "chuong": chuong} if "chuong" in r else r
 
 
 class ThangNayInput(BaseModel):

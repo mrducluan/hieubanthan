@@ -242,7 +242,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
           {d.luu_y_gio.map((l) => <p key={l} className="rounded-xl border border-[rgb(245_170_80/0.4)] bg-[rgb(245_170_80/0.06)] p-3 text-sm leading-relaxed">{l}</p>)}
           {d.hiem.map((h) => <p key={h.ma} className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-sm">{h.loi}</p>)}
 
-          {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
+          {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} viec={viec} chonViec={chonViec} doiViec={doiViec} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
           {loi && <p role="alert" className="text-sm text-[rgb(245_170_80)]">Chưa lấy được bàn mới. Bạn thử lại sau ít phút.</p>}
         </div>
       </div>
@@ -296,11 +296,26 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   );
 }
 
-function ChiTietHuong({ h, cauKet }: { h: HuongKM; cauKet?: string }) {
+function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
+  h: HuongKM; cauKet?: string; viec?: DanhMucKM["viec"]; chonViec?: ViecKM | null; doiViec?: (v: ViecKM) => void;
+}) {
+  // RS-5 PR 3: engine đã tính sẵn các việc hợp cửa của hướng (`hop_viec`; hướng nên đi chậm → rỗng) — trước đây không hiện.
+  const hop = (viec ?? []).filter((v) => h.hop_viec.includes(v.ma));
   return (
     <article className="rounded-2xl border border-line/70 p-4" data-testid="km-chi-tiet" aria-live="polite">
       <h3 className="text-lg text-fg">Hướng {h.phuong}: cửa {h.cua.ten} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
       <p className="mt-2 leading-relaxed">{h.cua.loi}</p>
+      {hop.length > 0 && doiViec && (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5" data-testid="km-hop-viec">
+          <span className="text-xs text-fg-muted">Hợp việc:</span>
+          {hop.map((v) => (
+            <button key={v.ma} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
+              className={cn("min-h-8 rounded-full border px-2.5 text-xs", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
+              {v.ten}
+            </button>
+          ))}
+        </div>
+      )}
       <dl className="mt-3 space-y-1.5 text-sm">
         <div><dt className="inline text-fg-muted">Nên: </dt><dd className="inline">{h.cua.nen}</dd></div>
         <div><dt className="inline text-fg-muted">Tránh: </dt><dd className="inline">{h.cua.tranh}</dd></div>

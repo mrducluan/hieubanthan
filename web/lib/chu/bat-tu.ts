@@ -230,6 +230,7 @@ export const CHU_BAT_TU_UI = {
     en: "Eight characters, each one a part of your life. Tap a character to see what it stands for, which years and people it covers, and how it links to the others." },
   "bd.xem_theo": { nhom: BD, nhan: "Nhãn chọn cách xem", mac_dinh: "Xem theo", en: "View by" },
   "bd.noi_bat": { nhom: BD, nhan: "Nhãn điều nổi bật", mac_dinh: "Điều nổi bật trong lá số", en: "What stands out" },
+  "bd.trich": { nhom: BD, nhan: "Bản đồ: căn cứ theo sách (gập)", mac_dinh: "Vì sao chia bốn trụ theo quãng tuổi? Sách xưa ghi", en: "Why each pillar covers an age band — the classical source" },
   "bd.ban": { nhom: BD, nhan: "Nhãn ô chính bạn", mac_dinh: "chính bạn", en: "you" },
   "bd.dang_o": { nhom: BD, nhan: "Nhãn quãng đang đi", mac_dinh: "đang ở đây", en: "you are here" },
   "bd.tuoi": { nhom: BD, nhan: "Quãng tuổi ({tu}, {den})", mac_dinh: "{tu}–{den} tuổi", en: "ages {tu}–{den}" },

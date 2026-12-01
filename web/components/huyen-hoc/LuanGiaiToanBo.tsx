@@ -37,6 +37,7 @@ import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
 import type { TenHien } from "@/lib/ten-hien";
+import { moRongThuatNgu } from "@/lib/thuat-ngu-bai";
 
 
 type ChuongMo = { ma: string; tieu_de: string; doan: string[]; van_ai?: string; che_do?: string; thuat_ngu?: ThuatNgu[]; khoa?: false };
@@ -311,7 +312,10 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
         </ol>
       </nav>
       <div className="mt-6 space-y-8">
-        {bc.chuong.map((c, i) => c.khoa ? null : (
+        {bc.chuong.map((c0, i) => { if (c0.khoa) return null;
+          // RS-5 PR 3: chương mang mã thuật ngữ → mở rộng theo từ điển của bài (`thuat_ngu_bai`).
+          const c = { ...c0, thuat_ngu: moRongThuatNgu(c0.thuat_ngu, (bc as { thuat_ngu_bai?: Record<string, ThuatNgu> }).thuat_ngu_bai) };
+          return (
           <section key={c.ma} id={`lg-${c.ma}`} className="scroll-mt-24">
             <h3 className="font-serif text-2xl"><span className="text-gold">{i + 1}.</span> {c.tieu_de}</h3>
             {c.ma === chuongQua && <ChuQua />}
@@ -323,7 +327,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
             </div>
             <div className="mt-3 print:hidden"><KhungGiaiNghia ds={c.thuat_ngu} /></div>
           </section>
-        ))}
+        ); })}
       </div>
       {bc.so_khoa ? <PhanKhoa bc={bc} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
       <p className="mt-8 border-t border-line pt-4 text-sm text-fg-faint">{bc.ket}</p>

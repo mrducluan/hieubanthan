@@ -25,6 +25,7 @@ import {
 } from "@/lib/battu-ban-do";
 import { ghiLa, ketQua, khoaLaSo, useCachChinh, useTraLoi, type Cach, type TraLoi } from "@/lib/cach-chinh-battu";
 import { cn } from "@/lib/utils";
+import { CauHan } from "@/components/huyen-hoc/CauHan";
 
 type Che = "banh_xe" | "nam_hanh";
 type Chon = { loai: "o"; ma: MaO } | { loai: "hanh"; hanh: string } | null;
@@ -198,6 +199,23 @@ function BanDo({ bd, khoa }: { bd: BD; khoa: string | null }) {
             ))}
           </ul>
         </div>
+      )}
+
+      {/* RS-5 PR 3: căn cứ của "gốc · mầm · hoa · quả" và quãng tuổi của bốn trụ — câu Tam Mệnh Thông Hội (engine trả `trich`,
+          trước đây có trong dữ liệu mà không hiện). Chữ Hán gắn lang; câu nói về người bạn đời không gửi cho người dưới 16 tuổi. */}
+      {bd.trich.length > 0 && (
+        <details className="mt-4 text-sm" data-testid="bd-trich">
+          <summary className="cursor-pointer text-fg-muted hover:text-fg">{c("bd.trich")}</summary>
+          <ul className="mt-2 space-y-2">
+            {bd.trich.map((t) => (
+              <li key={t.han} className="border-l-2 border-gold/40 pl-3">
+                <p className="text-fg">{t.y}</p>
+                <p className="mt-0.5 text-xs text-fg-faint"><CauHan han={t.han} sach={`${t.sach} · ${t.thien}`} /></p>
+              </li>
+            ))}
+          </ul>
+          {bd.tuoi_ghi_chu ? <p className="mt-2 text-xs text-fg-faint">{bd.tuoi_ghi_chu}</p> : null}
+        </details>
       )}
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23rem]">

@@ -9,7 +9,7 @@
 // Trục 1 "Bài đọc dài dễ đi" (2026-10-26): chương 1 mở, chương sau GẬP sẵn (tiêu đề + chip mức + câu tóm tắt, bấm để mở);
 // mục lục dính (MucLucChuong: thanh mảnh trên điện thoại, cột bên trên máy tính); hộp đã ở "Điều quan trọng nhất" thì
 // trong chương chỉ còn một dòng tham chiếu; cuối chương có nút "Chương tiếp". Gập chỉ là hiển thị.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, LockKeyhole, MapPin, Star } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { datChanDocXong } from "@/lib/doc-xong-cho";
@@ -31,6 +31,7 @@ import { ChamMuc, ChuThichMuc, CotChuong, giamChuyenDong, ThanhChuongGon, useChu
 import { useChuBaoCao } from "./chu-bao-cao";
 import { useTen } from "@/components/khung/TenHien";
 import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc } from "./kieu";
+import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
 
 export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; className?: string }) {
   const { nhanMuc } = useChuBaoCao();
@@ -43,7 +44,7 @@ export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; cl
   );
 }
 
-export function BaoCaoDoiSongView({ bc, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay }: {
+export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay }: {
   bc: BaoCaoDoiSong; ten: string; /** hiện bản dữ liệu gốc thay bản diễn đạt AI */ goc?: boolean;
   hanhDong?: ReactNode; phanKhoa?: ReactNode; chanTrang?: ReactNode; /** tắt dòng kiểm chứng (vd bài đã lưu cũ) */ kiemChung?: boolean;
   /** Nhãn nhỏ trên tiêu đề (KC-1: mỗi mảng một tên gói). */ nhan?: string;
@@ -52,6 +53,8 @@ export function BaoCaoDoiSongView({ bc, ten, goc = false, hanhDong, phanKhoa, ch
   /** UD-2: thẻ mở khoá (có ưu đãi) đặt ngay chỗ gặp chương khoá; trả null = giữ link "Xem các chương còn lại". */
   moKhoaNgay?: (nguon: string) => ReactNode;
 }) {
+  // RS-5 PR 3: chương mang MÃ thuật ngữ, mục đầy đủ ở `thuat_ngu_bai` → mở rộng một lần (bài đã lưu dạng cũ giữ nguyên).
+  const bc = useMemo(() => moRongBaoCao(bcVao), [bcVao]);
   const tyLe = useTyLe(kiemChung ? maMauBaoCao(bc) : []);
   const { c: chu, en } = useChuBaoCao();
   const nhan = nhanVao ?? chu("nhan_mac_dinh");

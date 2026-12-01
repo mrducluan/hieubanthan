@@ -137,12 +137,23 @@ def _mot_chuong(c: dict, mo_dun: str) -> dict:
 
 
 def gan_thuat_ngu(bc: dict) -> dict:
-    """GN: mỗi chương kèm thuật ngữ (tra từ điển KB) có trong đoạn gốc + bản AI — để web giải nghĩa."""
+    """GN: mỗi chương kèm thuật ngữ (tra từ điển KB) có trong đoạn gốc + bản AI — để web giải nghĩa.
+
+    RS-5 PR 3: một thuật ngữ thường xuất hiện ở nhiều chương (bài Tử vi: 135 lượt nhưng chỉ ~50 thuật ngữ, ~33 KB) → mục
+    đầy đủ nằm MỘT lần ở `thuat_ngu_bai` {mã: mục}; chương chỉ mang danh sách MÃ theo đúng thứ tự cũ. Web mở rộng lại
+    (`web/lib/thuat-ngu-bai.ts`; vẫn đọc dạng cũ của bài đã lưu)."""
     from app.kb import tu_dien
-    # LG-ĐS: thuật ngữ nằm ở "Vì sao nói vậy" (`can_cu`) → nhận diện cả ở đó để web giải nghĩa.
-    return {**bc, "chuong": [{**c, "thuat_ngu": tu_dien.nhan_dien("\n".join([*c["doan"], *c.get("can_cu", []),
-                                                                             c.get("van_ai", "")]), bc["mo_dun"])}
-                             for c in bc["chuong"]]}
+    bai: dict[str, dict] = {}
+    chuong = []
+    for c in bc["chuong"]:
+        # LG-ĐS: thuật ngữ nằm ở "Vì sao nói vậy" (`can_cu`) → nhận diện cả ở đó để web giải nghĩa.
+        ds = tu_dien.nhan_dien("\n".join([*c["doan"], *c.get("can_cu", []), c.get("van_ai", "")]), bc["mo_dun"])
+        for t in ds:
+            g = bai.setdefault(t["ma"], {**t, "khop": []})
+            # `khop` = chữ đúng như trong lời từng chương (hoa / thường) → hợp lại; web gạch chân theo danh sách này.
+            g["khop"] += [k for k in t["khop"] if k not in g["khop"]]
+        chuong.append({**c, "thuat_ngu": [t["ma"] for t in ds]})
+    return {**bc, "chuong": chuong, "thuat_ngu_bai": bai}
 
 
 def dien_dat(bc: dict, dung_llm: bool = True, toi_da: int | None = None) -> dict:
