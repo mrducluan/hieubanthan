@@ -72,4 +72,7 @@ def tra_cuu(ngay: dt.date, gio: str | None = None, vung: str = "north") -> dict:
                       gio=gio, d=d, ten=_ten(kq["cung"]), sau=_ten(kq["cung_sau"]), moc=kq["moc"]["gio"], utc=_utc(off))
         if kq["sat_moc"]:
             ra["cau"] += L("cung_hd.tra.sat", " Giờ sinh cách mốc dưới 5 phút — nên lập bản đồ sao đủ giờ và nơi sinh để kiểm lại.")
+    # Ý A (RS-4): ba điểm mạnh của cung đã chốt (KB chiem_tinh_cung_hoang_dao_kb — cùng lời trang kiến thức cung ấy), để
+    # ô "Chiêm tinh" ở /ban-than nói một câu riêng. Giáp ranh chưa có giờ → không có cung → không có.
+    ra["diem_manh"] = list((tch._kb()["cung"].get(kq["cung"]) or {}).get("diem_manh") or []) if kq["cung"] else []
     return ra

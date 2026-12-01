@@ -14,7 +14,8 @@ from app.luangiai import co_van_tam_tai as cv
 from app.luangiai import su_vu_tuc_thoi as sv
 from app.kb.loi import L
 from app import config
-from app.tuvi_api import _loi_an_sao
+from app.config import Region
+from app.tuvi_api import TuanTrietInput, _DauVao, _loi_an_sao
 
 router = APIRouter(tags=["co-van"])
 
@@ -48,7 +49,12 @@ class CoVanIn(BaseModel):
     gioi_tinh: Literal["nam", "nu"] = "nam"
     gio_sinh: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     do_tin_gio: Literal["exact", "approx", "unknown"] = "unknown"
-    noi_sinh: str | None = Field(default=None, max_length=60)
+    # Mã tỉnh (GET /v1/dia-ly/tinh) hoặc "nuoc_ngoai" + `mui_gio` (mã thành phố) — cùng nghĩa với lá số Tử vi. Chỉ dùng khi có giờ
+    # sinh: engine đổi giờ đồng hồ về giờ lập lá (miền Nam 1947–1955 UTC+8, giờ mùa hè nước ngoài) và chọn lịch âm (miền Nam
+    # 1960–1975 UTC+8) bằng ĐÚNG đường của /v1/tuvi/an-sao — trước bản sửa này nơi sinh bị nhận rồi bỏ qua.
+    noi_sinh: str | None = Field(default=None, max_length=40)
+    vung: Region | None = None
+    mui_gio: str | None = Field(default=None, min_length=2, max_length=64)
     nha: NhaCoVanIn | None = None
     mat_bang: MatBangCoVanIn | None = Field(default=None, description="Hướng mặt tiền CỬA HÀNG (hồ sơ cửa hàng / đo riêng) — câu hỏi kinh doanh dùng cái này")
     doi_tac: DoiTacCoVanIn | None = None
@@ -69,14 +75,21 @@ def api_co_van(inp: CoVanIn) -> dict:
         ns = inp.doi_tac.ngay_sinh
         if hn.year - ns.year - ((hn.month, hn.day) < (ns.month, ns.day)) < config.TUOI_NGUOI_LON:
             raise HTTPException(422, detail="Người liên quan cần đủ 16 tuổi.")
+    ngay_sinh, gio_sinh, tz_lich = inp.ngay_sinh, inp.gio_sinh, config.CALENDAR_MERIDIAN_TZ
+    if inp.gio_sinh and inp.do_tin_gio != "unknown" and inp.noi_sinh:
+        dv = _DauVao(TuanTrietInput(birth_date=inp.ngay_sinh, birth_time=inp.gio_sinh, gender=inp.gioi_tinh,
+                                    noi_sinh=inp.noi_sinh, vung=inp.vung, mui_gio=inp.mui_gio))
+        lap_dt = dv.tb.calendar_dt
+        ngay_sinh, gio_sinh, tz_lich = lap_dt.date(), lap_dt.strftime("%H:%M"), dv.tz_lich
     try:
         kq = cv.lap(
             cau_hoi=inp.cau_hoi,
-            ngay_sinh=inp.ngay_sinh,
+            ngay_sinh=ngay_sinh,
             gioi_tinh=inp.gioi_tinh,
-            gio_sinh=inp.gio_sinh,
+            gio_sinh=gio_sinh,
             do_tin_gio=inp.do_tin_gio if inp.gio_sinh else "unknown",
             noi_sinh=inp.noi_sinh,
+            tz_lich=tz_lich,
             nha=inp.nha.model_dump() if inp.nha else None,
             mat_bang=inp.mat_bang.model_dump() if inp.mat_bang else None,
             doi_tac=inp.doi_tac.model_dump() if inp.doi_tac else None,

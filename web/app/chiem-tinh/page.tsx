@@ -87,7 +87,7 @@ export default async function ChiemTinhPage() {
           cap={1}
           nho="Metaphysics · Natal, Transit & Composite Chart"
           lon={h1En}
-          mo_ta="Enter your birth date and city to map the Sun, Moon, planets, Ptolemaic dignities, 13x13 aspect grid and live transits — placed side by side with BaZi and Zi Wei Dou Shu, with zero score-averaging."
+          mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today\u2019s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
         />
         <div className="mb-8">
           <section className="glass rounded-2xl p-5 text-sm leading-relaxed text-fg-muted" aria-label="Quick answer">
@@ -165,7 +165,7 @@ export default async function ChiemTinhPage() {
         Đọc thêm: <Link href="/chiem-tinh/cung-hoang-dao" className="text-gold underline">12 cung hoàng đạo theo ngày sinh</Link> ·{" "}
         <Link href="/bat-tu" className="text-gold underline">Xem Bát tự</Link> ·{" "}
         <Link href="/tu-vi" className="text-gold underline">Xem Tử vi</Link> ·{" "}
-        <Link href="/co-van" className="text-gold underline">Cố vấn Tam Tài</Link> ·{" "}
+        <Link href="/co-van" className="text-gold underline">Hỏi một quyết định</Link> ·{" "}
         <Link href="/huyen-hoc" className="text-gold underline">Huyền học</Link>
       </p>
       <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-10" />

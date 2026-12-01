@@ -121,7 +121,10 @@ test("cauHinhTuCms: lọc link ngoài / chữ thừa; CMS trống → mặc đ�
   ] }, { tru: "https://x", the: [] }] });
   expect(c.bat).toBe(false);
   expect(c.tu_xep).toBe(true);
-  expect(Object.keys(c.nhom)).toEqual(["/tu-vi"]);
+  // Trụ CMS chưa có lựa chọn (/chiem-tinh, /ky-mon) luôn giữ nhóm mặc định — biên tập không đặt được nhóm cho chúng.
+  expect(Object.keys(c.nhom).sort()).toEqual(["/chiem-tinh", "/ky-mon", "/tu-vi"]);
+  expect(c.nhom["/chiem-tinh"]).toEqual(CAU_HINH_MAC_DINH.nhom["/chiem-tinh"]);
+  expect(c.nhom["/chiem-tinh"]!.length).toBeGreaterThan(0);
   expect(c.nhom["/tu-vi"]).toEqual([{ duong: "/hom-nay", ten: "Hôm nay", mo_ta: "m".repeat(180), nhan: "kien_thuc", hinh: "than-so" }]);
   expect(theLap(3, { cauHinh: c })).toEqual([]);   // tắt thẻ bù
 });

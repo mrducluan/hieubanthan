@@ -175,6 +175,58 @@
       ]
     },
     {
+      "tru": "/chiem-tinh",
+      "the": [
+        {
+          "duong": "/bat-tu",
+          "ten": "Xem Bát tự",
+          "nhan": "cong_cu",
+          "hinh": "bat-tu",
+          "mo_ta": "Đặt cạnh bản đồ sao: tám chữ ngày giờ sinh, hành nào nhiều, hành nào thiếu — hai hệ đọc riêng, không cộng điểm."
+        },
+        {
+          "duong": "/tu-vi",
+          "ten": "Xem Tử vi",
+          "nhan": "cong_cu",
+          "hinh": "tu-vi",
+          "mo_ta": "Lá số 12 cung theo giờ sinh: cung Mệnh, các giai đoạn mười năm và năm nay nên để ý điều gì."
+        },
+        {
+          "duong": "/co-van",
+          "ten": "Hỏi một quyết định",
+          "nhan": "cong_cu",
+          "hinh": "bat-tu",
+          "mo_ta": "Đang cân nhắc mở quán, đổi việc, mua nhà? Nêu việc và ngày sinh, xem tháng nào hợp và cần chuẩn bị gì."
+        }
+      ]
+    },
+    {
+      "tru": "/ky-mon",
+      "the": [
+        {
+          "duong": "/xem-ngay-tot",
+          "ten": "Xem ngày tốt",
+          "nhan": "cong_cu",
+          "hinh": "kinh-dich",
+          "mo_ta": "Chọn NGÀY cho việc lớn trước, rồi dùng Kỳ Môn chọn giờ và hướng trong ngày ấy."
+        },
+        {
+          "duong": "/phong-thuy",
+          "ten": "Hướng hợp mệnh của bạn",
+          "nhan": "cong_cu",
+          "hinh": "phong-thuy",
+          "mo_ta": "Bốn hướng tốt theo năm sinh — giờ nào hướng ấy cũng thuận thì đáng chọn nhất."
+        },
+        {
+          "duong": "/kinh-dich",
+          "ten": "Gieo quẻ Kinh Dịch",
+          "nhan": "cong_cu",
+          "hinh": "kinh-dich",
+          "mo_ta": "Hỏi một việc cụ thể và gieo ba đồng xu: quẻ nói thế của việc, Kỳ Môn nói giờ và hướng."
+        }
+      ]
+    },
+    {
       "tru": "chung",
       "the": [
         {

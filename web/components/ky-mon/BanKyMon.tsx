@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LaBanKyMonSvg } from "@/components/ky-mon/LaBanKyMonSvg";
 import { ghi } from "@/lib/do-luong";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { cn } from "@/lib/utils";
 import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
 
@@ -30,6 +31,7 @@ const docNgay = (iso: string) => { const [y, m, d] = iso.split("-"); return `${N
 
 export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: NgayKM; viec: DanhMucKM["viec"] }) {
   const [ban, setBan] = useState(banDau);
+  useBatDauDoc("kymon", true);   // bàn giờ hiện ngay khi vào trang (dựng ở máy chủ)
   const [ngay, setNgay] = useState(ngayDau);
   const [chonViec, setChonViec] = useState<ViecKM | null>(null);
   const [chonCung, setChonCung] = useState<number | null>(null);
@@ -285,6 +287,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
         </div>
         {ban.tuy_chon.phep_ghi_chu && <p className="mt-2 text-xs text-fg-faint">{ban.tuy_chon.phep_ghi_chu}</p>}
       </details>
+      <CuoiBaiDoc moDun="kymon" cauHoi="Bàn giờ này có giúp bạn chọn giờ, chọn hướng không?" />
     </div>
   );
 }
