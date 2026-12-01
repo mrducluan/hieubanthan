@@ -8,6 +8,7 @@ import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { cn } from "@/lib/utils";
 import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "border-jade/50 bg-jade/10", cham: "bg-jade", chu: "text-jade" },
@@ -209,7 +210,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li data-testid="km-viec-sach">
                         <p className="text-fg">Câu sách về cửa hợp việc này</p>
                         <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">
-                          <span lang="zh-Hant" className="font-serif">{d.viec.sach.han}</span> — {d.viec.sach.y}
+                          <ChuHan>{d.viec.sach.han}</ChuHan>{d.viec.sach.am ? ` (${d.viec.sach.am})` : ""} — {d.viec.sach.y}
                           {d.viec.sach.ham_y ? ` ${d.viec.sach.ham_y}` : ""}
                         </p>
                         {d.viec.sach.cau_ket && <p className="mt-0.5 text-xs text-fg-faint">{d.viec.sach.cau_ket}</p>}
@@ -218,18 +219,21 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                     {(d.viec.chuyen_nghia ?? []).map((c) => (
                       <li key={c.ma}>
                         <p className="text-fg">{c.ten_co}</p>
-                        <p className="mt-0.5 text-xs text-fg-faint"><span lang="zh-Hant" className="font-serif">{c.sach.han}</span> — {c.sach.y}</p>
+                        <p className="mt-0.5 text-xs text-fg-faint"><ChuHan>{c.sach.han}</ChuHan>{c.sach.am ? ` (${c.sach.am})` : ""} — {c.sach.y}</p>
                         {c.hom_nay && <p className="mt-1">Ngày nay{c.linh_vuc_ten ? ` (${c.linh_vuc_ten.toLowerCase()})` : ""}: {c.hom_nay}</p>}
                       </li>
                     ))}
                     {d.viec.nguyen_tac && (
                       <li>
                         <p className="text-fg">{d.viec.nguyen_tac.ten_co}</p>
-                        <p className="mt-0.5 text-xs text-fg-faint"><span lang="zh-Hant" className="font-serif">{d.viec.nguyen_tac.sach.han}</span> — {d.viec.nguyen_tac.sach.y}</p>
+                        <p className="mt-0.5 text-xs text-fg-faint"><ChuHan>{d.viec.nguyen_tac.sach.han}</ChuHan>{d.viec.nguyen_tac.sach.am ? ` (${d.viec.nguyen_tac.sach.am})` : ""} — {d.viec.nguyen_tac.sach.y}</p>
                         <p className="mt-1">{d.viec.nguyen_tac.nghia}</p>
                       </li>
                     )}
                   </ul>
+                  {!d.viec.sach?.cau_ket && (d.viec.chuyen_nghia ?? []).some((c) => c.sach.cau_ket) && (
+                    <p className="mt-2 text-xs text-fg-faint" data-testid="km-chuyen-nghia-cau-ket">{(d.viec.chuyen_nghia ?? []).find((c) => c.sach.cau_ket)!.sach.cau_ket}</p>
+                  )}
                 </details>
               )}
               {d.viec.ranh_gioi && <p className="mt-3 text-xs text-fg-faint">{d.viec.ranh_gioi}</p>}

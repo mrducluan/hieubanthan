@@ -5,7 +5,7 @@ import { caoDinhTren } from "@/lib/thanh-mang";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import Link from "@/components/khung/Lien";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, useMemo } from "react";
 import { ArrowDown, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, HeartHandshake, Moon, Orbit, ScrollText, SlidersHorizontal, Waypoints } from "lucide-react";
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
@@ -167,6 +167,10 @@ export function TuVi() {
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
   // Tiêu đề trang render cả lúc chờ hồ sơ → HTML phía máy chủ có <h1> + mô tả (SEO).
   const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}>{!en && <NutXuongForm moDun="tuvi" />}</DauMang>;
+  // RS-5: `laSo` là object mới mỗi lần vẽ → giữ một tham chiếu theo nội dung, để khối Luận giải toàn bộ (và bộ tải thẻ
+  // "Các cách đọc khác" bên trong) không dựng lại hàm / IntersectionObserver ở mỗi lần trang vẽ lại.
+  const khoaLsLg = JSON.stringify(laSo);
+  const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   if (hoSo === undefined) return <div>{dau}<KhungTai /></div>;
   return (
     <TenHienProvider ten={[ls?.ten_hien, vh?.ten_hien, lnm?.ten_hien]}>
@@ -340,7 +344,7 @@ export function TuVi() {
       {laSo && ls && !nt && (
         <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="mt-10 scroll-mt-24">
           {/* CRO-2: chương 1 tự mở như Bát tự (CRO-1) — bản Anh giữ nút mở. */}
-          <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={kemTinhTrang(laSo, hoSo)} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
+          <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
           {/* EN-ALL: bản Anh chưa có lối đi chéo mảng → bỏ khối CTA, giữ mốc đọc xong + góp ý (như Bát tự). */}
           <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
         </section>

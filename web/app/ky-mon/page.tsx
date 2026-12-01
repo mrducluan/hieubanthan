@@ -14,6 +14,7 @@ import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { DUONG_KY_MON, layKyMonHomNay, type MucDanhMucKM } from "@/lib/ky-mon";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 
 const MAC = {
   tieuDe: "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?",
@@ -53,6 +54,8 @@ export default async function Page() {
   const h1 = nd.dau.h1 ?? MAC.tieuDe;
   const dd = duongDanCongCu(DUONG_KY_MON, "Kỳ Môn Độn Giáp");
   const d = ban.doc;
+  // Cửa mà câu sách nói tới: câu mở đầu bằng tên cửa chữ Hán ("開門宜…").
+  const cuaCua = (han: string) => dm.cua.find((x) => x.han && han.startsWith(x.han));
   const [y, m, ng] = ban.thoi_diem.slice(0, 10).split("-");
   const tl = `Lúc ${ban.thoi_diem.slice(11)} ngày ${Number(ng)}/${Number(m)}/${y} (giờ Việt Nam) là giờ ${d.gio.chi}, ${d.gio.khung}. ${d.tom_tat} ${d.luu_y_gio[0] ?? ""}
     Kỳ Môn Độn Giáp là phép chọn giờ và hướng của người xưa: mỗi canh giờ có một bàn tám hướng, mỗi hướng một cửa.
@@ -74,6 +77,9 @@ export default async function Page() {
 
       <section aria-labelledby="km-bang" className="mt-10">
         <h2 id="km-bang" className="text-2xl">Tám hướng của giờ {d.gio.chi} hôm nay</h2>
+        {/* Bảng dựng ở máy chủ theo giờ lúc mở trang; la bàn phía trên đổi theo giờ người đọc chọn → nói rõ để hai chỗ
+            không tưởng như nói khác nhau (RS-5). */}
+        <p className="mt-1 text-xs text-fg-faint">Theo giờ lúc mở trang ({ban.thoi_diem.slice(11, 16)}). Chọn giờ khác ở la bàn phía trên để xem bàn của giờ ấy.</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[34rem] text-left text-sm" data-testid="km-bang-huong">
             <thead className="text-fg-muted"><tr><th className="py-2 pr-3 font-normal">Hướng</th><th className="py-2 pr-3 font-normal">Cửa</th><th className="py-2 pr-3 font-normal">Mức</th><th className="py-2 pr-3 font-normal">Sao</th><th className="py-2 font-normal">Thần</th></tr></thead>
@@ -102,7 +108,13 @@ export default async function Page() {
             {dm.chuyen_nghia!.map((c) => (
               <li key={c.ma} className="rounded-xl border border-line/70 p-3">
                 <h3 className="text-base text-fg">{c.ten_co}</h3>
-                <p className="mt-1 text-xs text-fg-faint"><span lang="zh-Hant" className="font-serif">{c.sach.han}</span> — {c.sach.y}</p>
+                {/* Câu sách của tám cửa đã in ở mục "Tám cửa" phía trên → chỉ trỏ tới, không in lại (trước đây 6 cửa lặp đúng câu,
+                    2 cửa lặp hai bản chép khác nhau của cùng một câu). */}
+                {cuaCua(c.sach.han) ? (
+                  <p className="mt-1 text-xs text-fg-faint">Câu sách: xem <a href="#km-tam-cua" className="underline decoration-dotted">Cửa {cuaCua(c.sach.han)!.ten}</a> ở mục trên — {c.sach.y}</p>
+                ) : (
+                  <p className="mt-1 text-xs text-fg-faint"><ChuHan>{c.sach.han}</ChuHan>{c.sach.am ? ` (${c.sach.am})` : ""} — {c.sach.y}</p>
+                )}
                 <p className="mt-1.5 text-sm leading-relaxed">{c.nghia}</p>
                 <dl className="mt-2 space-y-1 text-sm">
                   {Object.entries(c.ung_dung).map(([lv, viec]) => (

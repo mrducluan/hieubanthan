@@ -3,7 +3,7 @@
 // → hỏi đáp AI ở DƯỚI (chủ dự án chốt 2026-10-01). Hai giao diện dùng chung với lá số Tử vi.
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { ArrowDown, ChevronDown, ChevronLeft, ChevronRight, Download, Layers, Moon, ScrollText } from "lucide-react";
 import { KhungChat } from "@/components/hoi/KhungChat";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
@@ -97,6 +97,10 @@ export function BatTu() {
   useBatDauDoc("battu", Boolean(ls));
   // Tiêu đề trang render cả lúc chờ hồ sơ → HTML phía máy chủ có <h1> + mô tả (SEO).
   const dau = <DauMang Icon={Layers} hinh="bat-tu" ten={cb("dau.ten")} mo_ta={cb("dau.mo_ta")}>{!en && <NutXuongForm moDun="battu" />}</DauMang>;
+  // RS-5: `laSo` là object mới mỗi lần vẽ → giữ một tham chiếu theo nội dung, để khối Luận giải toàn bộ (và bộ tải thẻ
+  // "Các cách đọc khác" bên trong) không dựng lại hàm / IntersectionObserver ở mỗi lần trang vẽ lại.
+  const khoaLsLg = JSON.stringify(laSo);
+  const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={cb("dang_tai")} /></div>;
   const lnDung = ln && ln.nam === namXem ? ln : null;
   // EN-ALL: mã (can, chi, hành, thập thần, thần sát…) giữ chữ Việt làm khoá; HIỆN qua `ten_hien` của phản hồi (bản Việt: nguyên mã).
@@ -313,7 +317,7 @@ export function BatTu() {
       {laSo && ls && (
         <section id="luan-giai" aria-label={cb("aria.luan_giai")} className="mt-10 scroll-mt-24">
           <CachChinhBatTu.Provider value={{ cach: cachChinh }}>
-            <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={kemTinhTrang(laSo, hoSo)} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
+            <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
           </CachChinhBatTu.Provider>
           {/* EN-ALL: bản Anh chưa có lối đi chéo mảng (các mảng khác chưa mở) → bỏ khối CTA, giữ mốc đọc xong + góp ý. */}
           <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />

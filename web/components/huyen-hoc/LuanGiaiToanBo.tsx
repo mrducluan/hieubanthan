@@ -157,17 +157,19 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null }>({ bc: null, p: null });
   // Thẻ đã tải, gắn với ĐÚNG báo cáo đã xin — báo cáo đổi (đổi lá số / trường phái / mở khoá) thì thẻ cũ không còn dùng.
   const [theBai, setTheBai] = useState<{ bc: BaoCao | null; m: Record<string, CachDocT> } | null>(null);
+  const khoaRef = useRef<Set<string>>(new Set());
   const taiTatCaThe = useCallback((): Promise<Record<string, CachDocT>> => {
     const hien = bcRef.current;
     if (theRef.current.bc === hien && theRef.current.p) return theRef.current.p;
-    const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[] }>(`${duongDan}/cach-doc`, { la_so: laSo })
-      .then((d) => Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc])));
+    const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[]; khoa?: string[] }>(`${duongDan}/cach-doc`, { la_so: laSo })
+      .then((d) => { khoaRef.current = new Set(d.khoa ?? []); return Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc])); });
     theRef.current = { bc: hien, p };
     p.then((m) => setTheBai({ bc: hien, m }), () => { if (theRef.current.p === p) theRef.current.p = null; });
     return p;
   }, [duongDan, laSo]);
   const taiMotChuong = useCallback(async (ma: string) => (await taiTatCaThe())[ma] ?? null, [taiTatCaThe]);
-  const ctxThe = useMemo(() => (coTaiThe ? { tai: taiMotChuong, the: theBai && theBai.bc === bc ? theBai.m : null } : null),
+  const ctxThe = useMemo(() => (coTaiThe ? { tai: taiMotChuong, the: theBai && theBai.bc === bc ? theBai.m : null,
+    khoa: (ma: string) => khoaRef.current.has(ma) } : null),
     [coTaiThe, taiMotChuong, theBai, bc]);
   // In / lưu PDF: thẻ "Các cách đọc khác" chỉ tải khi mở → tải đủ trước rồi mới in (lỗi thì vẫn in phần đã có).
   const inBai = useCallback(async () => {

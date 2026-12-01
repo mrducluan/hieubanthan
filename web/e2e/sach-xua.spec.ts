@@ -57,3 +57,21 @@ test("SX-C Bát tự + Phong thuỷ: khối sách xưa có ở lá số Bát t�
   await pt.getByTestId("sach-ghi-nhom").first().click();
   await expect(pt.locator("ol li")).toHaveCount(9);
 });
+
+test("RS-5: trang cung phi — câu sách có sẵn trong HTML máy chủ, chữ Hán mang lang zh-Hant, có phiên âm", async ({ request }) => {
+  const r = await request.get("/phong-thuy/huong-hop-tuoi/cung-kham-bac");
+  expect(r.status()).toBe(200);
+  const html = await r.text();
+  // "Những điều sách dặn" trước đây chỉ hiện khi bấm (HTML máy chủ không có câu nào) → nay là <details> có sẵn lời.
+  const khoi = html.slice(html.indexOf('data-testid="sach-ghi"'));
+  expect(khoi.length).toBeGreaterThan(30);
+  expect(khoi).toContain("<details");
+  expect(khoi).toMatch(/data-testid="cau-han"/);
+  // Khẩu quyết Đại du niên của cung Khảm: nguyên văn + phiên âm
+  expect(html).toContain("坎宮為正福德宮");
+  expect(html).toContain("Pháp viết: Khảm ngũ thiên sinh diên tuyệt hoạ lục.");
+  // Không còn chữ Hán nằm trong thẻ thiếu lang ở các khối câu sách
+  for (const m of html.matchAll(/<(span|p)([^>]*)>([^<]*[一-鿿][^<]*)</g)) {
+    if (/sach|cau-han/.test(m[2]!) || m[3]!.length > 6) expect(m[2], m[3]).toContain('lang="zh-Hant"');
+  }
+});

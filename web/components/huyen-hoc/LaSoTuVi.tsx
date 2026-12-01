@@ -189,7 +189,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
         <rect x={W + 6} y={H + 6} width={2 * W - 12} height={2 * H - 12} rx={12} fill="var(--ls-giua)" stroke="var(--ls-vien)" />
         <BatQuai cx={2 * W} cy={2 * H + 18} r={205} />
         <text x={3 * W - 20} y={H + 200} fill="var(--ls-han)" fontSize={30}
-          style={{ fontFamily: "var(--font-han), serif", writingMode: "vertical-rl", letterSpacing: "0.3em" }}>紫微斗數</text>
+          lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif", writingMode: "vertical-rl", letterSpacing: "0.3em" }}>紫微斗數</text>
         {/* Tam phương tứ chính */}
         <motion.polygon key={`th-${dangXem}`} points={duongTamHop.map((p) => p.join(",")).join(" ")}
           fill="var(--ls-nhan-nen)" stroke="var(--ls-nhan)" strokeOpacity={0.55} strokeWidth={1.4} strokeLinejoin="round"

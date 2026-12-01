@@ -168,15 +168,15 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   };
 
   // ------------------------------------------------------------------ nhập tay / kéo mặt la bàn
-  const chot = async (doHuong: number) => {
+  const chot = async (doHuong: number, cach: "nhap_tay" | "keo" = "nhap_tay") => {
     cam.dung(); boPhieu();
     const g = luot.current;
     setDang(true); setLoi(null);
     try {
       const r = await postJson<KetQuaDoHuong>("/api/phongthuy/do-huong", { do_huong: doHuong, ...(sinh ? { sinh } : {}) });
       if (g !== luot.current || !conSong.current) return;
-      apDung(r, { cach: "nhap_tay", saiSo: 3 });
-      ghi("chart_interacted", { mo_dun: "phongthuy", kind: "nhap_do_huong" });
+      apDung(r, { cach, saiSo: 3 });
+      ghi("chart_interacted", { mo_dun: "phongthuy", kind: "nhap_do_huong", cach });
     } catch (e) {
       if (conSong.current) setLoi(e instanceof Error ? e.message : t("dh.loi_doi"));
     } finally {
@@ -372,7 +372,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => ngam(1)} variant="secondary" data-testid="la-ban-bat-dau"><Smartphone aria-hidden /> {t("dh.nut_do")}</Button>
               {cheDo === "nha" && doTay != null && (
-                <Button onClick={() => void chot(doTay)} disabled={dang} data-testid="chot-la-ban-keo">
+                <Button onClick={() => void chot(doTay, "keo")} disabled={dang} data-testid="chot-la-ban-keo">
                   <Compass aria-hidden /> {dang ? t("dh.dang_doi") : t("dh.chot_do", { do: String(doHienThi(doTay)) })}
                 </Button>
               )}

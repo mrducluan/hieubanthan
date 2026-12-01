@@ -109,6 +109,11 @@ def tuvi(cach_cuc: list[dict], cung: list[dict]) -> list[dict]:
     return ra[:TOI_DA]
 
 
+def _am(goc: dict) -> dict:
+    """RS-5: phiên âm Hán Việt của câu sách (trường `am` trong KB) — chỉ bản Việt; bản Anh không mang chữ Việt."""
+    return {"phien_am": goc["am"]} if goc.get("am") and ngon_ngu.la_viet() else {}
+
+
 # --------------------------------------------------------------------------------------- WS-3: Phong thuỷ (Bát trạch)
 _DN_TOT = ("Sinh Khí", "Thiên Y", "Diên Niên", "Phục Vị")
 _DN_XAU = ("Ngũ Quỷ", "Lục Sát", "Hoạ Hại", "Tuyệt Mệnh")
@@ -129,12 +134,12 @@ def phongthuy(quai: str | None, thanh_vien: list[dict] | None = None, ca_nhan: b
     sach, ma_nhom = L("pt.sach_xua.sach", kb["sach"]), ("dong" if nhom.startswith("Đông") else "tay")
     tq, tn = _ten.ten("quai", quai), _ten.ten("nhom_trach", nhom)
 
-    def muc(loai: str, ve: str, han: str, y: str) -> dict:
-        return {"loai": loai, "ve": ve, "sach": sach, "han": han, "y": y}
+    def muc(loai: str, ve: str, goc: dict, y: str) -> dict:
+        return {"loai": loai, "ve": ve, "sach": sach, "han": goc["han"], "y": y, **_am(goc)}
 
     ra = [muc("nhom", L("pt.sach_xua.ve.nhom", "Bạn thuộc {nhom} (cung {quai})", nhom=tn, quai=tq) if ca_nhan else
               L("pt.sach_xua.ve.nhom_cung", "Người cung {quai} thuộc {nhom}", nhom=tn, quai=tq),
-              kb["nhom"][nhom]["han"], L(f"pt.sach_xua.y.nhom.{ma_nhom}", kb["nhom"][nhom]["y"]))]
+              kb["nhom"][nhom], L(f"pt.sach_xua.y.nhom.{ma_nhom}", kb["nhom"][nhom]["y"]))]
     theo = {d: h for h, d in pt.bang_huong(quai).items()}
     tot = L("pt.sach_xua.noi", ", ").join(L("pt.sach_xua.huong_dn", "{huong} ({dn})", huong=_ten.ten("huong", theo[d]),
                                               dn=_ten.ten("du_nien", d)) for d in _DN_TOT)
@@ -142,7 +147,7 @@ def phongthuy(quai: str | None, thanh_vien: list[dict] | None = None, ca_nhan: b
     goc = (L("pt.sach_xua.goc.ban", "cung {quai} của bạn", quai=tq) if ca_nhan else
            L("pt.sach_xua.goc.cung", "chính cung {quai}", quai=tq))
     ra.append(muc("du_nien", L("pt.sach_xua.ve.du_nien", "Khẩu quyết Đại du niên của cung {quai}", quai=tq),
-                  kb["quai"][quai]["han"],
+                  kb["quai"][quai],
                   L("pt.sach_xua.y.du_nien", "Sách lấy {goc} làm gốc: cửa, phòng, giếng, bếp đều tính từ cung này. Đọc câu khẩu "
                     "quyết theo vòng tám phía ra bốn phía tốt: {tot}; bốn phía sách xếp là sao xấu, không nên mở cửa chính hay "
                     "lối đi chính về đó: {xau}.", goc=goc, tot=tot, xau=xau)))
@@ -153,10 +158,10 @@ def phongthuy(quai: str | None, thanh_vien: list[dict] | None = None, ca_nhan: b
         nhom_chong = nhom if vc["vai"] == "vo" else vc["nhom"]
         ra.append(muc("vo_chong", L(f"pt.sach_xua.ve.vo_chong.{vc['vai']}", "Bạn và {vai} khác nhóm",
                                     vai="vợ" if vc["vai"] == "vo" else "chồng"),
-                      kb["vo_chong"][nhom_chong]["han"], L("pt.sach_xua.y.vo_chong", kb["vo_chong"]["y"])))
+                      kb["vo_chong"][nhom_chong], L("pt.sach_xua.y.vo_chong", kb["vo_chong"]["y"])))
     elif khac:
         ra.append(muc("nha_nhieu_nguoi", L("pt.sach_xua.ve.nha_nhieu_nguoi", "Người cùng nhà khác nhóm với bạn"),
-                      kb["nha_nhieu_nguoi"]["han"], L("pt.sach_xua.y.nha_nhieu_nguoi", kb["nha_nhieu_nguoi"]["y"])))
+                      kb["nha_nhieu_nguoi"], L("pt.sach_xua.y.nha_nhieu_nguoi", kb["nha_nhieu_nguoi"]["y"])))
     return ra[:TOI_DA]
 
 
@@ -173,4 +178,4 @@ def kinhdich(viec: str | None) -> list[dict]:
     sach = L("kd.sach_xua.sach", "Tăng San Bốc Dịch")
     ve = L("kd.sach_xua.ve", "Chương {chuong} — cách xem việc bạn hỏi",
            chuong=L(f"kd.sach_xua.chuong.{ma}", m["ten_chuong"]))
-    return [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": L(f"kd.sach_xua.y.{ma}", m["y"])}]
+    return [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": L(f"kd.sach_xua.y.{ma}", m["y"]), **_am(m)}]

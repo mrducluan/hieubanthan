@@ -74,7 +74,7 @@ export function HeroTet2027({
       <span
         aria-hidden
         className="pointer-events-none absolute right-5 top-2 select-none text-7xl leading-none tracking-widest text-gold/[0.07] sm:text-8xl"
-        style={{ fontFamily: "var(--font-han), serif" }}
+        lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}
       >
         丁未
       </span>
