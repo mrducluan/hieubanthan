@@ -20,7 +20,14 @@ export interface KetQuaPhanKim {
 
 export type CachDo = "cam_bien" | "ban_do" | "nhap_tay";
 
-export function PhanKimLaKinh({ doHuong, saiSo, cachDo }: { doHuong: number; saiSo: number; cachDo: CachDo }) {
+/** Sự kiện trang: bộ đo hướng (trang Phong thuỷ) mở sẵn cách lấy hướng từ ảnh vệ tinh / hai điểm bản đồ và cuộn tới đó. */
+export const SU_KIEN_DO_BAN_DO = "hbt:do-huong-ban-do";
+
+export function PhanKimLaKinh({ doHuong, saiSo, cachDo, doChinhXac = false }: {
+  doHuong: number; saiSo: number; cachDo: CachDo;
+  /** Có bộ đo hướng trên cùng trang → khi chưa chốt được ô, hiện nút mở cách đo bằng ảnh vệ tinh (thay vì chỉ khuyên bằng chữ). */
+  doChinhXac?: boolean;
+}) {
   const { c, en } = useChuPT();
   const [mo, setMo] = useState(false);
   const [banVe, setBanVe] = useState(false);
@@ -56,6 +63,16 @@ export function PhanKimLaKinh({ doHuong, saiSo, cachDo }: { doHuong: number; sai
         <div className="mt-2 space-y-3" data-testid="phan-kim-noi-dung">
           <p className="text-fg" data-testid="phan-kim-tom">{kq.tom}</p>
           {kq.can_chinh_xac && <p className="text-fg-muted">{kq.can_chinh_xac}</p>}
+          {!kq.chac && doChinhXac && (
+            <button type="button" data-testid="phan-kim-do-ve-tinh"
+              className="inline-flex min-h-10 items-center rounded-full border border-gold/60 px-3.5 text-xs text-fg hover:bg-gold/10"
+              onClick={() => {
+                ghi("chart_interacted", { mo_dun: "phongthuy", kind: "phan_kim_do_ve_tinh", cach: cachDo });
+                window.dispatchEvent(new Event(SU_KIEN_DO_BAN_DO));
+              }}>
+              {c("dh.pk_do_ve_tinh")}
+            </button>
+          )}
           {cachDo === "nhap_tay" && (
             <label className="inline-flex min-h-[36px] items-center gap-2 text-xs text-fg">
               <input type="checkbox" checked={banVe} onChange={(e) => setBanVe(e.target.checked)} data-testid="phan-kim-ban-ve" />

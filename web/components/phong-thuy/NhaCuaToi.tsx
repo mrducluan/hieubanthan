@@ -7,6 +7,7 @@
 // Thanh dính "Nhà của tôi" hiện khi cuộn qua thẻ để ở khối nào cũng thấy mình đang xem nhà nào.
 // Web không tính gì: tên hướng là của engine (lúc chốt), khoảng năm là nhãn cố định, vận do engine đổi ra năm lập bàn.
 // Đo lường chỉ gửi loại thao tác — không gửi số độ, năm, năm sinh.
+import { PhanKimLaKinh } from "@/components/huyen-hoc/PhanKimLaKinh";
 import { useEffect, useState } from "react";
 import { Building2, CalendarRange, Home, Pencil, Plus, Users, X } from "lucide-react";
 import { Input, Select } from "@/components/ui/input";
@@ -234,6 +235,11 @@ export function TheNhaCuaToi() {
       <p className={cn("border-t border-line/50 pt-3 text-xs", thieu ? "text-fg-muted" : "text-jade")} data-testid="nt-tien-do">
         {thieu === 0 ? t("nt.du") : thieu === 1 ? t("nt.con_thieu_1") : t("nt.con_thieu", { so: String(thieu) })}
       </p>
+      {/* LK-2: chỉ có ở đây (không ở bộ đo hướng dùng chung với Cố vấn, Mặt bằng) — còn sau khi tải lại trang. */}
+      {nha.huong_do != null && (() => {
+        const dc = nha.do_cach?.do === nha.huong_do ? nha.do_cach : undefined;
+        return <PhanKimLaKinh doHuong={nha.huong_do} saiSo={dc?.sai_so ?? 3} cachDo={dc?.cach ?? "nhap_tay"} doChinhXac />;
+      })()}
     </section>
   );
 }

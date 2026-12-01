@@ -12,7 +12,7 @@ import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { tenTheo } from "@/lib/ten-hien";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
-import { PhanKimLaKinh, type CachDo } from "@/components/huyen-hoc/PhanKimLaKinh";
+import { SU_KIEN_DO_BAN_DO, type CachDo } from "@/components/huyen-hoc/PhanKimLaKinh";
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
@@ -76,7 +76,6 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const [nhap, setNhap] = useState("");
   const [kq, setKq] = useState<KetQuaDoHuong | null>(null);
   /** LK-2: lần đo vừa chốt bằng cách nào và sai số ước lượng (để khối phân kim không chốt một ô 3° từ số đo rộng). */
-  const [cachDo, setCachDo] = useState<{ cach: CachDo; saiSo: number }>({ cach: "nhap_tay", saiSo: 3 });
   /** Kết quả engine của lần đo vừa rồi, CHƯA chốt. */
   const [phieu, setPhieu] = useState<KetQuaMau | null>(null);
   const [buoc, setBuoc] = useState<1 | 2>(1);
@@ -117,12 +116,13 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   };
 
   /** Kết quả engine đã được chấp nhận → hiện, báo trang, lưu hồ sơ nhà trên máy. */
-  const apDung = (r: KetQuaDoHuong) => {
+  const apDung = (r: KetQuaDoHuong, cd: { cach: CachDo; saiSo: number }) => {
     setKq(r); setDoTay(doHienThi(r.do_huong)); setLoi(null);
     onChot?.(r);
     // KC-2 · PT-NHA: lưu số độ + TÊN hướng engine vừa trả (thẻ "Nhà của tôi" hiện tên, web không tự chia ô 45°); bỏ toạ
     // sơn chọn tay cũ ở Huyền Không để mọi khối cùng một hướng.
-    if (luuNha) try { luuHoSoNha({ huong_do: r.do_huong, huong: laHuong8(r.huong) ? r.huong : undefined, toa: undefined, ...(canHo ? { theo: "ban_cong" } : {}) }); } catch { /* bỏ qua */ }
+    if (luuNha) try { luuHoSoNha({ huong_do: r.do_huong, huong: laHuong8(r.huong) ? r.huong : undefined, toa: undefined,
+      do_cach: { do: r.do_huong, cach: cd.cach, sai_so: cd.saiSo }, ...(canHo ? { theo: "ban_cong" } : {}) }); } catch { /* bỏ qua */ }
   };
 
   // ------------------------------------------------------------------ la bàn điện thoại
@@ -163,8 +163,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     const r = phieu;
     cam.dung(); boPhieu();
     // La bàn điện thoại: không bao giờ chặt hơn ±3° (nhiễu từ), rộng hơn khi độ rung / hai lần đo lệch nhiều.
-    setCachDo({ cach: "cam_bien", saiSo: Math.min(15, Math.max(3, r.do?.rung ?? 0, r.hai_lan?.lech ?? 0)) });
-    apDung(r);
+    apDung(r, { cach: "cam_bien", saiSo: Math.min(15, Math.max(3, r.do?.rung ?? 0, r.hai_lan?.lech ?? 0)) });
     ghi("chart_interacted", { mo_dun: "phongthuy", kind: "la_ban_dien_thoai", hai_lan: r.hai_lan ? 1 : 0 });
   };
 
@@ -176,8 +175,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     try {
       const r = await postJson<KetQuaDoHuong>("/api/phongthuy/do-huong", { do_huong: doHuong, ...(sinh ? { sinh } : {}) });
       if (g !== luot.current || !conSong.current) return;
-      setCachDo({ cach: "nhap_tay", saiSo: 3 });
-      apDung(r);
+      apDung(r, { cach: "nhap_tay", saiSo: 3 });
       ghi("chart_interacted", { mo_dun: "phongthuy", kind: "nhap_do_huong" });
     } catch (e) {
       if (conSong.current) setLoi(e instanceof Error ? e.message : t("dh.loi_doi"));
@@ -256,8 +254,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   const apDungBanDo = (r: KetQuaDoHuong & { khoang_cach_m: number }) => {
     cam.dung(); boPhieu();
     setKcBanDo(r.khoang_cach_m);
-    setCachDo({ cach: "ban_do", saiSo: r.khoang_cach_m >= 15 ? 1 : 2.5 });
-    apDung(r);
+    apDung(r, { cach: "ban_do", saiSo: r.khoang_cach_m >= 15 ? 1 : 2.5 });
   };
   const chotBanDo = async () => {
     const a = docToaDo(tam), b = docToaDo(truoc);
@@ -286,6 +283,20 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     const giam = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     window.requestAnimationFrame(() => banDoRef.current?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "nearest" }));
   };
+
+  // LK-2b: nút "Đo chính xác hơn bằng ảnh vệ tinh" ở khối phân kim (thẻ "Nhà của tôi") → mở sẵn cách đo bằng bản đồ.
+  // Chỉ bộ đo của hồ sơ nhà nghe (Cố vấn / Mặt bằng dùng bộ đo này với luuNha=false).
+  useEffect(() => {
+    if (!luuNha) return;
+    const nghe = () => {
+      setCheDo("nha"); setMoBanDo(true);
+      const giam = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      // Từ thẻ phía dưới cuộn ngược lên: đặt khối bản đồ giữa màn hình (không bị thanh dính trên che).
+      window.requestAnimationFrame(() => banDoRef.current?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "center" }));
+    };
+    window.addEventListener(SU_KIEN_DO_BAN_DO, nghe);
+    return () => window.removeEventListener(SU_KIEN_DO_BAN_DO, nghe);
+  });
 
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
@@ -432,7 +443,6 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
             )}
           </p>
           {kq.canh_bao_y && <p className="rounded-xl border border-moon/40 bg-moon/10 px-4 py-2.5 text-sm text-moon" data-testid="canh-bao-do">{kq.canh_bao_y}</p>}
-          <PhanKimLaKinh doHuong={kq.do_huong} saiSo={cachDo.saiSo} cachDo={cachDo.cach} />
           <p className="text-xs text-fg-faint">{kq.luu_y}</p>
           <div className="flex flex-wrap gap-2">
             {onDungToa && (
