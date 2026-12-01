@@ -31,7 +31,7 @@ test.describe("Kỳ Môn Độn Giáp", () => {
     await ct.getByText("Vì sao nói vậy").click();
     await expect(ct).toContainText(/Cửa .+ · sao .+ · thần/);
 
-    await ban.getByRole("button", { name: "Đi xa, xuất phát" }).click();
+    await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Đi xa, xuất phát" }).click();
     const viec = page.getByTestId("km-viec");
     await expect(viec).toContainText("Đi xa, xuất phát");
     await expect(viec).toContainText(/Giờ (Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi) \(/);
@@ -174,14 +174,14 @@ test.describe("Kỳ Môn — sách xưa đọc cho ngày nay", () => {
   test("chọn việc 'Mở thị trường' → hướng hợp + 'Sách xưa nói gì về việc này' có lời ngày nay", async ({ page }) => {
     await page.goto("/ky-mon");
     const ban = page.getByTestId("ban-ky-mon");
-    await ban.getByRole("button", { name: "Mở thị trường, tìm khách mới" }).click();
+    await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Mở thị trường, tìm khách mới" }).click();
     const viec = page.getByTestId("km-viec");
     await expect(viec).toContainText("Mở thị trường, tìm khách mới");
     const cn = viec.getByTestId("km-chuyen-nghia");
     await cn.locator("summary").click();
     await expect(cn).toContainText("Chinh thảo");
     await expect(cn).toContainText("Ngày nay (kinh doanh)");
-    await ban.getByRole("button", { name: "Cạnh tranh, giành khách" }).click();
+    await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Cạnh tranh, giành khách" }).click();
     await expect(viec).toContainText("Cạnh tranh, giành khách");
     await viec.getByTestId("km-chuyen-nghia").locator("summary").click();
     await expect(viec.getByTestId("km-chuyen-nghia")).toContainText("Tòng sinh kích tử");
@@ -190,7 +190,7 @@ test.describe("Kỳ Môn — sách xưa đọc cho ngày nay", () => {
   test("việc 'Làm việc sâu' → câu sách riêng của việc nằm trong khối 'Sách xưa…', không lặp ngay dưới câu chọn hướng", async ({ page }) => {
     await page.goto("/ky-mon");
     const ban = page.getByTestId("ban-ky-mon");
-    await ban.getByRole("button", { name: "Làm việc sâu, giữ kín" }).click();
+    await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Làm việc sâu, giữ kín" }).click();
     const viec = page.getByTestId("km-viec");
     await expect(viec).toContainText("Làm việc sâu, giữ kín");
     const cn = viec.getByTestId("km-chuyen-nghia");
@@ -200,8 +200,21 @@ test.describe("Kỳ Môn — sách xưa đọc cho ngày nay", () => {
     await expect(cau.locator('[lang="zh-Hant"]')).toHaveText("杜門無事好逃藏");
     await expect(cau).toContainText("lánh mặt");
     // "Thu hồi": câu của việc gần như trùng câu khái niệm cửa Thương ngay bên dưới → không có dòng riêng
-    await ban.getByRole("button", { name: "Thu hồi, đòi lại" }).click();
+    await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Thu hồi, đòi lại" }).click();
     await expect(viec).toContainText("Thu hồi, đòi lại");
     await expect(viec.getByTestId("km-viec-sach")).toHaveCount(0);
   });
+});
+
+test("RS-5 PR 3: hướng thuận có chip 'Hợp việc' — bấm chip chọn đúng việc đó", async ({ page }) => {
+  await page.goto("/ky-mon");
+  const ban = page.getByTestId("ban-ky-mon");
+  const hop = ban.getByTestId("km-chi-tiet").getByTestId("km-hop-viec");
+  // Hướng đang xem mặc định có thể là hướng nên đi chậm (không chip) → chọn một việc để máy đưa tới hướng hợp việc ấy.
+  await ban.getByTestId("km-chon-viec").getByRole("button", { name: "Gặp gỡ, thương lượng" }).click();
+  await expect(hop).toBeVisible();
+  const chip = hop.getByRole("button").last();
+  const ten = (await chip.innerText()).trim();
+  await chip.click();
+  await expect(ban.getByTestId("km-chon-viec").getByRole("button", { name: ten })).toHaveAttribute("aria-pressed", "true");
 });

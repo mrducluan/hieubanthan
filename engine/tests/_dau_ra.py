@@ -663,7 +663,7 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
 # Trường CHỈ có ở bản Anh (đường dẫn tiếng Anh của chính trang) — không phải dữ kiện, bản Việt không mang để golden giữ nguyên.
 KHOA_CHI_EN = {"slug_en", "duong_en", "ten_hien", "ho_tro"}   # ho_tro = đoạn hỗ trợ mềm (an_toan.ho_tro_mem_en), chỉ bản Anh
 # Trường SUY TỪ CHỮ (không phải dữ kiện): thuật ngữ nhận diện trong lời văn — chữ khác ngôn ngữ thì danh sách khác.
-KHOA_THEO_CHU = {"thuat_ngu", "phut_doc",   # phut_doc = số phút đọc, đếm theo chữ của ngôn ngữ
+KHOA_THEO_CHU = {"thuat_ngu", "thuat_ngu_bai", "phut_doc",   # thuat_ngu_bai = từ điển thuật ngữ của bài (RS-5 PR 3) — theo chữ   # phut_doc = số phút đọc, đếm theo chữ của ngôn ngữ
                  "sach_ghi",                  # SX-C: khối "sách xưa ghi" — lời Việt chưa dịch nên CHỈ bản Việt có (bản Anh: None)
                  "bo_sung_cung", "sach_vo_chong",   # UI-HHT: lớp tri thức thêm của trang cung phi + lệ vợ chồng (hai-cung) — KB chưa có bản Anh nên CHỈ bản Việt có
                  "luan_hoi", "nguoi_quanh", "cau_tra_loi", "so_nguoi", "cau_mau",

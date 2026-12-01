@@ -705,6 +705,10 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
         _lap_o(c, ls, cc, chi_lai, duong_all, nam_10, nam_am_sinh, tuoi_mu, lon)
         for c in sorted(ls["cung"], key=lambda x: lunar.CHI.index(x["chi"]))
     ]
+    # RS-5 PR 3: `cham` (ô năm chạm tới) chỉ dùng để dựng lời của ô ở trên; web vẽ năm từ `hoa_nam` → bỏ khỏi phản hồi
+    # (~10 KB mỗi bản đồ). Bát tự vẫn gửi `cham` vì web Bát tự dùng để tô ô.
+    for x in thoi_gian["nam"]:
+        x.pop("cham", None)
 
     na = can_chi.nap_am(can_sinh, chi_sinh)
     h_cuc = can_chi.hanh_cuc(ls["cuc"])

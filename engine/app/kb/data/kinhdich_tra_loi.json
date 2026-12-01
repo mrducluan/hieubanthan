@@ -821,7 +821,9 @@
     "viec": [
      "mua_nha"
     ]
-   }
+   },
+   "dong_cu": {"chuong": "同居章第一百十四", "ten_chuong": "Đồng cư", "han": "與六親同居用六親與外人同居看應爻世爲己應爲人世應相合相生日月動爻生合世應者彼此俱祥", "am": "Dữ lục thân đồng cư dụng lục thân, dữ ngoại nhân đồng cư khán Ứng hào. Thế vi kỷ, Ứng vi nhân; Thế Ứng tương hợp tương sinh, nhật nguyệt động hào sinh hợp Thế Ứng giả, bỉ thử câu tường.", "y": "Chuyện trong nhà, sống chung: ở với người thân thì xem hào của người thân ấy, ở với người ngoài thì xem hào người kia (Ứng). Hào của bạn (Thế) và hào người kia hợp nhau, nuôi nhau thì hai bên đều yên.", "viec": ["gia_dinh"]},
+   "van_thu": {"chuong": "聖上書叩閹獻策入條陳劾奏章第六十二", "ten_chuong": "Dâng thư, trình bày", "han": "旺父持世宜日月歲五以維持父母爲文書章奏持世合世奏必見準", "am": "Vượng Phụ trì Thế nghi nhật nguyệt tuế ngũ dĩ duy trì; Phụ Mẫu vi văn thư chương tấu, trì Thế hợp Thế tấu tất kiến chuẩn.", "y": "Giấy tờ, hồ sơ, đề xuất: sách lấy hào giấy tờ (Phụ Mẫu) làm chính. Hào này mạnh, nằm ở hào của bạn hoặc hợp với hào của bạn thì việc trình bày dễ được nhận.", "viec": ["giay_to"]}
   }
  }
 }

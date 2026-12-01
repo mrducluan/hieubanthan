@@ -182,6 +182,11 @@ test("SAO-2 v2.0 (Default-Deny Allowlist): chặn 100% khoá cấp gốc lạ kh
         out.nguoi_quanh = bc.nguoi_quanh.map((r) => typeof r.tu_chuong === "string" && mo.has(r.tu_chuong) ? r
           : { ma: r.ma, ten: r.ten, muc: r.muc, nhan_muc: r.nhan_muc, tu_chuong: r.tu_chuong, khoa: true });
       }
+      // RS-5 PR 3: từ điển thuật ngữ của bài chỉ giữ mục chương mở dùng tới.
+      if (bc.thuat_ngu_bai) {
+        const can = new Set(bc.chuong.slice(0, n).flatMap((c) => (Array.isArray(c.thuat_ngu) ? c.thuat_ngu.filter((x) => typeof x === "string") : [])));
+        out.thuat_ngu_bai = Object.fromEntries(Object.entries(bc.thuat_ngu_bai).filter(([ma]) => can.has(ma)));
+      }
       if (bc.ung_dung_co_dien && typeof bc.ung_dung_co_dien === "object") {
         const u = bc.ung_dung_co_dien;
         const canMo = u.ma === "battu_co_dien" ? "ngu_hanh" : u.ma === "tuvi_co_dien" ? "su_nghiep" : null;
@@ -301,4 +306,19 @@ test("CD-C: chương khoá không mang khối cach_doc xuống trình duyệt; c
   assert.equal(JSON.stringify(cat).includes("LỜI_BÍ_MẬT_CHƯƠNG_KHOÁ"), false);
   assert.equal(cat.chuong[1].cach_doc, undefined);
   assert.deepEqual(cat.chuong[0].cach_doc, bc.chuong[0].cach_doc);
+});
+
+test("RS-5 PR 3: từ điển thuật ngữ của bài — chương khoá không lộ tên thuật ngữ; mở trọn giữ đủ", () => {
+  const bc = {
+    mo_dun: "tuvi", phien_ban: "doi_song_1",
+    chuong: [
+      { ma: "tong_quan", tieu_de: "Mở", doan: ["a"], thuat_ngu: ["mieu"] },
+      { ma: "tinh_cam", tieu_de: "Khoá", doan: ["b"], thuat_ngu: ["hoa_ky", "mieu"] },
+    ],
+    thuat_ngu_bai: { mieu: { ma: "mieu", ten: "Miếu" }, hoa_ky: { ma: "hoa_ky", ten: "Hoá Kỵ" } },
+  };
+  const khoa = catXemTruoc(bc, 1);
+  assert.deepEqual(Object.keys(khoa.thuat_ngu_bai), ["mieu"]);
+  assert.equal(JSON.stringify(khoa).includes("Hoá Kỵ"), false);
+  assert.deepEqual(Object.keys(catXemTruoc(bc, 2).thuat_ngu_bai).sort(), ["hoa_ky", "mieu"]);
 });

@@ -521,7 +521,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None) -> dict:
     ln10 = [mr_calc.luu_nien(ls, n) for n in range(nam0, nam_cuoi + 1)]
     o = [_lap_o(pt, x, ds_o, qh_o, ln10, tuoi_tru, gioi, lon, muc_nam) for x in ds_o]
     tru = [{"i": i, "ten": _ten_tru(i), "tang": _tru_kb(i).get("tang", ""), **tuoi_tru[i]} for i in range(4)]
+    # `trich`: câu Tam Mệnh Thông Hội làm căn cứ bốn trụ (web hiện ở mục gập) — câu "ngày là … người vợ" chỉ cho người lớn
+    # (TUOI-16), như mọi lời về người bạn đời của bản đồ.
     return {"phien_ban": PHIEN_BAN, "tuoi": tuoi, "nguoi_lon": lon, "tru": tru, "o": o,
             "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o),
-            "noi_bat": _noi_bat(pt, ds_o, lon), "trich": _k("trich") or [], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
+            "noi_bat": _noi_bat(pt, ds_o, lon), "trich": [t for t in _k("trich") or [] if lon or "妻" not in t["han"]], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
             "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}

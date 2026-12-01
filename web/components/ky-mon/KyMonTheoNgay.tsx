@@ -13,6 +13,9 @@ const VIEC: { ma: ViecKM; ten: string }[] = [
   { ma: "gap_go", ten: "Gặp gỡ" }, { ma: "ky_ket", ten: "Ký kết, mở hàng" }, { ma: "di_xa", ten: "Đi xa" },
   { ma: "giay_to", ten: "Giấy tờ, thi cử" }, { ma: "hoa_giai", ten: "Họp mặt, hoà giải" },
   { ma: "mo_thi_truong", ten: "Mở thị trường" }, { ma: "ra_mat", ten: "Ra mắt, quảng bá" },
+  // RS-5 PR 3: đủ 11 việc như la bàn /ky-mon (trước thiếu 4 việc — chọn ngày thì không xem được giờ cho các việc này).
+  { ma: "canh_tranh", ten: "Cạnh tranh, giành khách" }, { ma: "chinh_doi_ngu", ten: "Chỉnh đốn đội ngũ, đào tạo" },
+  { ma: "thu_no", ten: "Thu hồi, đòi lại" }, { ma: "tinh_tam", ten: "Làm việc sâu, giữ kín" },
 ];
 const utcMay = () => Math.round((-new Date().getTimezoneOffset() / 60) * 4) / 4;
 

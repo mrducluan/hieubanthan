@@ -23,6 +23,7 @@ export const KHOA_CONG_KHAI_SAO2 = new Set<string>([
 /** Các khoá cấp gốc có chứa dữ liệu chương sau — bắt buộc đi qua bộ lọc cắt theo tập chương mở `mo`, không bao giờ chép nguyên. */
 export const KHOA_CAT_RIENG_SAO2 = new Set<string>([
   "chuong", "cot_loi", "thoi_gian_bieu", "luu_y_mang", "nguoi_quanh", "ung_dung_co_dien",
+  "thuat_ngu_bai",   // RS-5 PR 3: từ điển thuật ngữ của bài — chỉ giữ mục chương MỞ dùng tới (lib/thuat-ngu-bai.ts)
 ]);
 
 /** Bảng DUY NHẤT `mã khung ung_dung_co_dien → chương nguồn phải mở thì khung mới mở trọn` (Bát tự đọc từ `ngu_hanh`, Tử vi từ
@@ -36,6 +37,14 @@ export const CHUONG_NGUON_UNG_DUNG: Readonly<Record<string, string>> = {
  *  khi báo cáo đang khoá; nơi gọi dùng danh sách này để báo (Sentry) cho người phát triển phân loại. */
 export function khoaLaBiCat(bc: Record<string, unknown>): string[] {
   return Object.keys(bc).filter((k) => !KHOA_CONG_KHAI_SAO2.has(k) && !KHOA_CAT_RIENG_SAO2.has(k));
+}
+
+/** RS-5 PR 3 (SAO-2): từ điển thuật ngữ của bài (`thuat_ngu_bai` {mã: mục}) — chỉ giữ mục mà các chương MỞ dùng tới, để tên
+ *  thuật ngữ của chương khoá không xuống trình duyệt. Chương mang danh sách mã (xem lib/thuat-ngu-bai.ts). */
+export function catThuatNguBai(bai: unknown, chuongMo: Record<string, unknown>[]): Record<string, unknown> | undefined {
+  if (!bai || typeof bai !== "object") return undefined;
+  const can = new Set(chuongMo.flatMap((c) => (Array.isArray(c.thuat_ngu) ? c.thuat_ngu.filter((x): x is string => typeof x === "string") : [])));
+  return Object.fromEntries(Object.entries(bai as Record<string, unknown>).filter(([ma]) => can.has(ma)));
 }
 
 export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T, "chuong"> & { chuong: (ChuongDay | ChuongKhoa)[]; so_khoa: number } {
@@ -57,6 +66,7 @@ export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T
   o.so_khoa = khoa.length;
 
   const mo = new Set(bc.chuong.slice(0, n).map((c) => c.ma));
+  if ("thuat_ngu_bai" in bc) o.thuat_ngu_bai = catThuatNguBai(bc.thuat_ngu_bai, bc.chuong.slice(0, n));
   if (Array.isArray(bc.cot_loi)) {
     o.cot_loi = (bc.cot_loi as { tu_chuong?: unknown }[]).filter((h) => typeof h.tu_chuong === "string" && mo.has(h.tu_chuong));
   }
