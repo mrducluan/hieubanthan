@@ -5,15 +5,20 @@
 // Bát tự: chưa chọn thì theo "cách chính" BT-DC. Không đổi mức, không đổi hộp. Mỗi thẻ có "Đúng với mình" (mã + phái riêng).
 // Khung "Góc nhìn khác" (TV-YBS) của cùng chương gộp vào đây làm phần cuối — một chỗ cho mọi cách đọc ngoài lời chính.
 // Đo `chart_interacted{kind: cach_doc_mo | cach_doc_dau}` chỉ kèm mã chương / mã phái (không chữ).
-// Tải khi mở (2026-11-30): bài vừa tải chỉ mang phần tóm (`cd.tai`) — bấm mở khối mới gọi hàm `TaiCachDoc` của trang báo cáo
-// (một lượt cho cả bài, máy chủ kiểm quyền chương). Bài đã lưu mang sẵn thẻ nên không gọi.
+// Tải khi mở (2026-11-30): bài vừa tải chỉ mang phần tóm (`cd.tai`) — trang báo cáo tải thẻ một lượt cho cả bài (máy chủ kiểm
+// quyền chương) và GIỮ thẻ theo đúng báo cáo đang hiện (context `TaiCachDoc`): đổi lá số / trường phái → báo cáo mới → thẻ cũ
+// tự bỏ, khối đang mở tự tải lại; nút In tải đủ thẻ trước khi in. Bài đã lưu mang sẵn thẻ nên không gọi.
+// Tự học trên máy (lib/cach-doc-hop): phái người đọc hay bấm "Đúng với mình" tự đứng trước; chọn tay ("Đọc trước", chỉ hiện
+// khi có từ 3 thẻ) thắng.
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown } from "lucide-react";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
 import { ghi } from "@/lib/do-luong";
-import { tachCauDau } from "@/lib/cau-dau";
+import { tachCauDau, tachSach } from "@/lib/cau-dau";
+import { docPhieu, ghiPhieu, luuPhieu, phaiHop } from "@/lib/cach-doc-hop";
+import type { KetQuaKiemChung } from "@/lib/kiem-chung";
 import { cn } from "@/lib/utils";
 import { KiemChungBai, ViSao } from "./HopNoiBat";
 import type { CachDoc as CachDocT, GocNhinKhac as GocNhinKhacT, TheCachDoc } from "./kieu";
@@ -28,9 +33,12 @@ function docDau(moDun: string): string | null {
 
 const TOI_DA_HIEN = 3;
 
-/** Hàm tải thẻ của một chương (trang báo cáo cung cấp). null = không tải được / chương chưa có quyền. */
-export type TaiCachDocFn = (ma: string) => Promise<CachDocT | null>;
-export const TaiCachDoc = createContext<TaiCachDocFn | null>(null);
+/** Trang báo cáo cung cấp: `tai` = tải thẻ một chương (null = không tải được / chương chưa có quyền); `the` = thẻ đã tải
+ *  của ĐÚNG báo cáo đang hiện (null = chưa tải, hoặc báo cáo vừa đổi). */
+export type TaiCachDocCtx = { tai: (ma: string) => Promise<CachDocT | null>; the: Record<string, CachDocT> | null };
+export const TaiCachDoc = createContext<TaiCachDocCtx | null>(null);
+
+const SU_KIEN_PHIEU = "hbt-cach-doc-phieu";
 
 function _uuTienKhacMuc(t: TheCachDoc): number {
   if (t.so_voi_muc === "dan_ky_hon") return 0;
@@ -62,27 +70,30 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   const { c } = useChuBaoCao();
   const { tyLe, phai, tat } = useContext(KiemChungBai);
   const { cach } = useCachChinhBaoCao();
-  const taiFn = useContext(TaiCachDoc);
-  const [daTai, setDaTai] = useState<CachDocT | null>(null);
+  const ctx = useContext(TaiCachDoc);
   const [trangThai, setTrangThai] = useState<"cho" | "dang" | "loi">("cho");
-  const canTai = Boolean(cd?.tai && !cd.the && taiFn);
+  const canTai = Boolean(cd?.tai && !cd.the && ctx);
+  const daTai = canTai ? ctx?.the?.[chuong] ?? null : null;
+  // Báo cáo đổi (phần tóm mới) → bỏ trạng thái tải của báo cáo cũ.
+  useEffect(() => { setTrangThai("cho"); }, [cd]);
   // Tải sẵn khi khối còn cách màn hình ~1 màn: bấm mở là có thẻ ngay (một lượt cho cả bài, dùng chung bộ nhớ của trang).
   const khoiRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = khoiRef.current;
-    if (!canTai || !el || typeof IntersectionObserver === "undefined") return;
+    if (!canTai || daTai || !el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver((ds) => {
-      if (ds.some((d) => d.isIntersecting)) { io.disconnect(); taiFn?.(chuong).catch(() => null); }
+      if (ds.some((d) => d.isIntersecting)) { io.disconnect(); ctx?.tai(chuong).catch(() => null); }
     }, { rootMargin: "600px 0px" });
     io.observe(el);
     return () => io.disconnect();
-  }, [canTai, taiFn, chuong]);
+  }, [canTai, daTai, ctx, chuong]);
   const taiThe = () => {
-    if (!canTai || !taiFn || trangThai === "dang" || daTai) return;
+    if (!canTai || !ctx || trangThai === "dang" || daTai) return;
     setTrangThai("dang");
-    taiFn(chuong).then((x) => { if (x?.the) { setDaTai(x); setTrangThai("cho"); } else setTrangThai("loi"); })
-      .catch(() => setTrangThai("loi"));
+    ctx.tai(chuong).then((x) => setTrangThai(x?.the ? "cho" : "loi")).catch(() => setTrangThai("loi"));
   };
+  // Khối đang mở mà thẻ chưa có (vừa đổi báo cáo) → tự tải lại.
+  useEffect(() => { if (mo && canTai && !daTai && trangThai === "cho") taiThe(); });
   useEffect(() => {
     setDauLuu(docDau(moDun));
     const nghe = () => setDauLuu(docDau(moDun));
@@ -90,10 +101,29 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
     return () => window.removeEventListener(SU_KIEN, nghe);
   }, [moDun]);
   const the = cd?.the ?? daTai?.the ?? [];
+  // Tự học trên máy: phiếu "Đúng với mình" của thẻ trong khối này → phái hợp hơn (mọi khối cùng mảng dùng chung kho).
+  const [hop, setHop] = useState<string | null>(null);
+  const theMa = useMemo(() => new Map(the.map((t) => [t.ma_mau, t.phai])), [the]);
+  useEffect(() => {
+    setHop(phaiHop(docPhieu(moDun)));
+    const doc = () => setHop(phaiHop(docPhieu(moDun)));
+    const nghe = (e: Event) => {
+      const d = (e as CustomEvent<{ mau?: string; ket_qua?: KetQuaKiemChung }>).detail;
+      const p = d?.mau ? theMa.get(d.mau) : undefined;
+      if (!p || !d.ket_qua) return;
+      luuPhieu(moDun, ghiPhieu(docPhieu(moDun), d.mau!, p, d.ket_qua));
+      window.dispatchEvent(new Event(SU_KIEN_PHIEU));
+    };
+    window.addEventListener("hbt-phieu", nghe);
+    window.addEventListener(SU_KIEN_PHIEU, doc);
+    return () => { window.removeEventListener("hbt-phieu", nghe); window.removeEventListener(SU_KIEN_PHIEU, doc); };
+  }, [moDun, theMa]);
   const yThem = (gnk?.y ?? []).filter((x) => !x.dang_xem_lai);
   const cacPhai = useMemo(() => [...new Map(the.map((t) => [t.phai, t.nhan])).entries()], [the]);
-  const dau = (dauLuu && cacPhai.some(([p]) => p === dauLuu) ? dauLuu : null)
-    ?? (cach && cd?.cach_phai?.[cach]) ?? null;
+  const coPhai = (p: string | null | undefined) => (p && cacPhai.some(([x]) => x === p) ? p : null);
+  // Thứ tự ưu tiên: người đọc tự chọn > phái máy học được từ phiếu của chính họ > "cách chính" Bát tự (BT-DC).
+  const tuHoc = !coPhai(dauLuu) ? coPhai(hop) : null;
+  const dau = coPhai(dauLuu) ?? tuHoc ?? (cach && cd?.cach_phai?.[cach]) ?? null;
   const soThe = cd?.the ? the.length : daTai ? the.length : canTai ? (cd?.so_the ?? 0) : 0;
   if (!soThe && !yThem.length) return null;
   const ds = xepThe(the, dau);
@@ -106,7 +136,14 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
     ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_dau", phai: p });
   };
   const so = soThe + yThem.length;
-  const tenPhai = cd?.the ? [...new Set(the.map((t) => t.nhan))] : (cd?.nhan ?? []);
+  // Khối đóng: tên từng phái + hướng của phái so với mức chương (engine gửi trong phần tóm `chieu`) — thấy ngay có cách nào
+  // nói khác mà chưa cần mở. Thẻ đã tải thì lấy hướng thẻ đầu của phái.
+  const tenPhai: { nhan: string; chieu?: string }[] = cd?.the || daTai
+    ? cacPhai.map(([p, n]) => ({ nhan: n, chieu: the.find((t) => t.phai === p && t.so_voi_muc)?.so_voi_muc ?? undefined }))
+    : (cd?.nhan ?? []).map((n, i) => ({ nhan: n, chieu: cd?.chieu?.[cd.phai?.[i] ?? ""] }));
+  const nhanTuHoc = tuHoc ? cacPhai.find(([p]) => p === tuHoc)?.[1] : null;
+  // Câu miễn trách của sách xưa ghi MỘT lần cuối khối (trước lặp ở từng thẻ).
+  const cauKet = [...new Set(dsHien.map((t) => t.sach?.cau_ket).filter((x): x is string => Boolean(x)))];
   return (
     <section ref={khoiRef} className="mt-4 rounded-2xl border border-line/80 bg-surface/20 px-4 py-3" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
       <button type="button" aria-expanded={mo} aria-controls={id} data-testid="cach-doc-mo"
@@ -121,15 +158,22 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
       </button>
       {!mo && tenPhai.length > 0 && (
         <p className="mt-1 flex flex-wrap gap-1.5 print:hidden" data-testid="cach-doc-phai">
-          {tenPhai.map((n) => (
-            <span key={n} className="rounded-full border border-line px-2 py-0.5 text-[0.7rem] text-fg-muted">{n}</span>
+          {tenPhai.map(({ nhan, chieu }) => (
+            <span key={nhan} data-chieu={chieu} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.7rem]",
+              chieu === "dan_ky_hon" ? "border-amber-500/40 text-amber-300" : chieu === "cung_chieu" ? "border-jade/40 text-jade" : "border-line text-fg-muted")}>
+              {nhan}{chieu && <span className="opacity-80">· {c(`cd2.${chieu}_ngan`)}</span>}
+            </span>
           ))}
         </p>
       )}
       {cd?.gap_nhau && <p className="mt-1.5 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-gap">{cd.gap_nhau}</p>}
       <div id={id} hidden={!mo} className="print:block">
-        <p className="mt-2 text-xs leading-relaxed text-fg-faint">{c("cd2.dan")}</p>
-        {cacPhai.length > 1 && (
+        <p className="mt-2 text-xs leading-relaxed text-fg-faint">{c(cd?.gap_nhau ? "cd2.dan_ngan" : "cd2.dan")}</p>
+        {nhanTuHoc && (
+          <p className="mt-2 text-xs text-gold" data-testid="cach-doc-tu-hoc">{c("cd2.tu_hoc", { phai: nhanTuHoc })}</p>
+        )}
+        {/* Chọn thứ tự chỉ có ý nghĩa khi có từ 3 thẻ (2 thẻ thì cả hai đều đang hiện). */}
+        {cacPhai.length > 1 && the.length >= 3 && (
           <div className="mt-3 flex flex-wrap items-center gap-2 print:hidden" role="group" aria-label={c("cd2.doc_truoc")}>
             <span className="text-xs text-fg-faint">{c("cd2.doc_truoc")}</span>
             {cacPhai.map(([p, nhan]) => (
@@ -152,7 +196,10 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         )}
         <ul className="mt-3 space-y-3">
           {dsHien.map((t) => {
-            const [dau, con] = tachCauDau(t.loi);
+            // Thẻ sách xưa: lời là câu trích của sách (có tên sao, cung) → hiện như trích dẫn, không in đậm thành "ý chính";
+            // dòng "Ở lá số của bạn…" nói rõ lá số ứng với vế nào. Thẻ khác: câu đầu in đậm làm ý chính.
+            const [y, con] = t.sach ? ["", t.loi] : tachCauDau(t.loi);
+            const [trichSach, khuyen] = t.sach ? tachSach(t.loi) : ["", ""];
             // Thuật ngữ + nguồn + chữ Hán chỉ ở "Vì sao nói vậy" — thân thẻ là lời đời thường (quy tắc lời luận giải).
             const viSao = [
               `${c("cd2.can_cu")} ${t.tieu_de}`,
@@ -174,8 +221,12 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                   )}
                 </div>
                 {t.xem_lai && <p className="mt-1 text-xs text-fg-faint">{c("cd2.xem_lai")}</p>}
-                {dau && <p className="mt-2 font-medium leading-snug text-fg" data-testid="cach-doc-dau">{dau}</p>}
-                {con && <p className={cn("text-sm leading-relaxed", dau ? "mt-1 text-fg-muted" : "mt-2 text-fg")}>{con}</p>}
+                {y && <p className="mt-2 font-medium leading-snug text-fg" data-testid="cach-doc-dau">{y}</p>}
+                {t.sach ? (<>
+                  <p className="mt-2 border-l-2 border-gold/40 pl-3 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-sach">{trichSach}</p>
+                  {t.sach.cua_ban && <p className="mt-1.5 text-sm font-medium leading-relaxed text-fg" data-testid="cach-doc-cua-ban">{t.sach.cua_ban}</p>}
+                  {khuyen && <p className="mt-1.5 text-sm leading-relaxed text-fg">{khuyen}</p>}
+                </>) : con && <p className={cn("text-sm leading-relaxed", y ? "mt-1 text-fg-muted" : "mt-2 text-fg")}>{con}</p>}
                 {t.sach?.viec && <p className="mt-1.5 text-sm leading-relaxed text-fg"><b className="font-semibold">{c("thu")}</b> {t.sach.viec}</p>}
                 {t.trich?.y && (
                   <div className="mt-2 border-l-2 border-gold/40 pl-3 text-sm" data-testid="cach-doc-trich">
@@ -183,7 +234,6 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                     <p className="mt-0.5 leading-relaxed text-fg-muted">{t.trich.y}</p>
                   </div>
                 )}
-                {t.sach?.cau_ket && <p className="mt-1.5 text-xs italic text-fg-faint">{t.sach.cau_ket}</p>}
                 {t.nguyen_van && (
                   <details className="mt-2 border-t border-line/60 pt-2 text-sm text-fg-muted" data-testid="cach-doc-nguyen-van">
                     <summary className="cursor-pointer text-xs font-semibold text-fg-faint">{c("cd2.nguyen_van")}</summary>
@@ -202,6 +252,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
             );
           })}
         </ul>
+        {cauKet.map((k) => <p key={k} className="mt-3 text-xs italic leading-relaxed text-fg-faint" data-testid="cach-doc-cau-ket">{k}</p>)}
         {conAn > 0 && (
           <button type="button" onClick={() => setHienHet(true)} data-testid="cach-doc-xem-them"
             className="mt-3 min-h-9 rounded-full border border-line px-3.5 text-xs text-fg-muted hover:border-gold hover:text-gold print:hidden">

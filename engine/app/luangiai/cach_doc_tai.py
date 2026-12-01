@@ -20,7 +20,14 @@ def tom(cd: dict) -> dict:
     phai_chieu = set(t["phai"] for t in co_chieu)
     cung = len(phai_chieu) if len(phai_chieu) >= 2 and len({t["huong"] for t in co_chieu}) == 1 else 0
     nhan = list(dict.fromkeys(t.get("nhan") or t["phai"] for t in the))   # tên phái để khối đóng vẫn cho biết bên trong có gì
+    # Hướng của từng cách so với mức chương (thẻ đầu tiên của phái có hướng) — khối đóng tô chip theo hướng, người đọc
+    # thấy ngay có cách nào nói khác mà chưa cần mở.
+    chieu: dict[str, str] = {}
+    for t in the:
+        if t.get("so_voi_muc"):
+            chieu.setdefault(t["phai"], t["so_voi_muc"])
     return {"tai": True, "so_the": len(the), "phai": phai, "nhan": nhan, "gap_nhau": cd.get("gap_nhau"),
+            **({"chieu": chieu} if chieu else {}),
             **({"cung_chieu": cung} if cung else {}), **({"cach_phai": cd["cach_phai"]} if cd.get("cach_phai") else {})}
 
 

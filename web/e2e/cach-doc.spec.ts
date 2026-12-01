@@ -35,7 +35,8 @@ test("Tử vi: khối Các cách đọc gập sẵn, đủ thẻ, chọn Đọc 
   const ds = await moBaoCao(page, "/tu-vi", "/api/tuvi/luan-giai");
   for (const k of ds.filter((x) => x.khoa)) expect(k.cach_doc).toBeUndefined();     // SAO-2: chương khoá không mang khối
   for (const x of ds.filter((y) => y.cach_doc)) expect(x.cach_doc).not.toHaveProperty("the");   // bài chỉ mang phần tóm
-  const c = ds.find((x) => !x.khoa && (x.cach_doc?.so_the ?? 0) > 1);
+  // Hàng "Đọc trước" chỉ hiện khi có từ 3 thẻ → ưu tiên chương nhiều thẻ.
+  const c = ds.find((x) => !x.khoa && (x.cach_doc?.so_the ?? 0) > 2) ?? ds.find((x) => !x.khoa && (x.cach_doc?.so_the ?? 0) > 1);
   test.skip(!c, "lá mẫu không có chương mở nào có từ hai thẻ");
 
   const ch = page.getByTestId(`lg-chuong-${c!.ma}`);
@@ -55,7 +56,8 @@ test("Tử vi: khối Các cách đọc gập sẵn, đủ thẻ, chọn Đọc 
 
   const phaiCuoi = cd.the.at(-1)!.phai;
   const cacPhai = [...new Set(cd.the.map((t) => t.phai))];
-  if (cacPhai.length > 1) {
+  if (cd.the.length < 3) await expect(khoi.getByTestId(`cach-doc-dau-${phaiCuoi}`)).toHaveCount(0);
+  if (cacPhai.length > 1 && cd.the.length >= 3) {
     await khoi.getByTestId(`cach-doc-dau-${phaiCuoi}`).click();
     await expect(khoi.getByTestId("cach-doc-the").first()).toHaveAttribute("data-phai", phaiCuoi);
     const dau = await suKien(page, "cach_doc_dau");
@@ -84,4 +86,54 @@ test("Bát tự: chương Năng lượng có ba cách đọc, câu sách Cùng T
   await expect(khoi.locator('[data-phai="theo_mua"] [data-testid="cach-doc-trich"]')).toContainText("Cùng Thông Bảo Giám");
   const rong = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(rong).toBeLessThanOrEqual(0);
+});
+
+test("Tử vi: khối đóng có hướng từng cách; thẻ sách xưa ghi vế ứng với lá số; tự học phái từ phiếu Đúng; In tải đủ thẻ", async ({ page }) => {
+  const ds = await moBaoCao(page, "/tu-vi", "/api/tuvi/luan-giai");
+  // Khối đóng: chip mang hướng khi engine gửi `chieu`.
+  const coChieu = ds.find((x) => !x.khoa && x.cach_doc && Object.keys((x.cach_doc as Tom & { chieu?: object }).chieu ?? {}).length);
+  if (coChieu) {
+    const ch = page.getByTestId(`lg-chuong-${coChieu.ma}`);
+    if ((await ch.getAttribute("data-mo")) !== "1") await ch.getByTestId("lg-mo-chuong").click();
+    await expect(ch.getByTestId("cach-doc-phai").locator("[data-chieu]").first()).toBeVisible();
+  }
+  // In / lưu PDF: tải đủ thẻ trước khi gọi print → mọi khối (kể cả chưa mở) đã có thẻ trong DOM.
+  await page.evaluate(() => { (window as unknown as { __in: number }).__in = 0; window.print = () => { (window as unknown as { __in: number }).__in++; }; });
+  const [res] = await Promise.all([
+    page.waitForResponse((r) => r.url().endsWith("/api/tuvi/luan-giai/cach-doc")),
+    page.getByTestId("lg-hanh-dong").getByRole("button", { name: /In/ }).click(),
+  ]);
+  expect(res.status()).toBe(200);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __in: number }).__in)).toBe(1);
+  const coThe = ds.filter((x) => !x.khoa && x.cach_doc).map((x) => x.ma);
+  for (const ma of coThe) {
+    const ch = page.getByTestId(`lg-chuong-${ma}`);
+    if ((await ch.getAttribute("data-mo")) !== "1") continue;            // chương gập: không vẽ thân
+    expect(await ch.getByTestId("cach-doc-the").count()).toBeGreaterThan(0);
+  }
+  // Thẻ sách xưa: không in đậm ý chính; câu sách nói hai vế thì có dòng "Ở lá số của bạn…" (nếu lá có).
+  for (const ma of coThe) {
+    const ch = page.getByTestId(`lg-chuong-${ma}`);
+    if ((await ch.getAttribute("data-mo")) !== "1") await ch.getByTestId("lg-mo-chuong").click();
+  }
+  const sx = page.locator('[data-testid="cach-doc-the"][data-phai="sach_xua"]');
+  for (const t of await sx.all()) {
+    await expect(t.getByTestId("cach-doc-dau")).toHaveCount(0);
+    await expect(t.getByTestId("cach-doc-sach")).toHaveCount(1);
+  }
+  if (await sx.count()) await expect(page.getByTestId("cach-doc-cau-ket").first()).toBeAttached();
+  // Tự học: bấm "Đúng với mình" ba thẻ Đường bay ở ba chương → khối có Đường bay mà không đứng đầu sẽ đưa nó lên trước.
+  const db = page.locator('[data-testid="cach-doc-the"][data-phai="duong_bay"]');
+  test.skip((await db.count()) < 3, "lá mẫu chưa đủ ba thẻ Đường bay");
+  for (let i = 0; i < 3; i++) {
+    const t = db.nth(i);
+    const khoi = t.locator("xpath=ancestor::section[@data-testid='cach-doc']");
+    if (!(await t.isVisible())) await khoi.getByTestId("cach-doc-mo").click();
+    await t.getByRole("button", { name: "Đúng với mình" }).click();
+  }
+  await expect(page.getByTestId("cach-doc-tu-hoc").first()).toContainText("Đường bay");
+  for (const k of await page.getByTestId("cach-doc").all()) {
+    if (!(await k.getByTestId("cach-doc-the").first().isVisible())) continue;
+    if (await k.locator('[data-phai="duong_bay"]').count()) await expect(k.getByTestId("cach-doc-the").first()).toHaveAttribute("data-phai", "duong_bay");
+  }
 });
