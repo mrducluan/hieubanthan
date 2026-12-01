@@ -1,7 +1,22 @@
 // CD-C · thẻ "Các cách đọc khác": tách câu đầu (in đậm, đọc lướt) khỏi phần còn lại — hàm thuần, test bằng node.
-// Chỉ cắt ở dấu kết câu (. ! ?) theo sau là khoảng trắng; câu đầu ngắn hơn 24 hoặc dài hơn 200 ký tự thì không tách
-// (thẻ một câu dài hiện nguyên, không in đậm). Đã soát trên mọi thẻ của 40 lá ngẫu nhiên: không cắt nhầm chữ viết tắt.
+// Cắt ở dấu kết câu (. ! ?) theo sau là khoảng trắng, câu đầu 24–200 ký tự. Không có chỗ như vậy (thẻ một câu dài nối
+// bằng dấu chấm phẩy) thì cắt ở dấu "; " đầu tiên nếu vế đầu 24–160 ký tự — để mọi thẻ đều có một ý chính in đậm, không
+// thẻ đậm thẻ nhạt. Đã soát trên mọi thẻ của 40 lá ngẫu nhiên: không cắt nhầm chữ viết tắt.
+const hoaDau = (s: string) => s.charAt(0).toLocaleUpperCase("vi") + s.slice(1);
+
 export function tachCauDau(loi: string): [string, string] {
-  const m = /^(.{24,200}?[.!?])\s+(\S[\s\S]*)$/.exec(loi.trim());
-  return m ? [m[1]!, m[2]!] : ["", loi.trim()];
+  const s = loi.trim();
+  const m = /^(.{24,200}?[.!?])\s+(\S[\s\S]*)$/.exec(s);
+  if (m) return [m[1]!, m[2]!];
+  const v = /^([^;]{24,160});\s+(\S[\s\S]*)$/.exec(s);
+  if (v) return [`${v[1]!}.`, hoaDau(v[2]!)];
+  return ["", s];
+}
+
+/** Thẻ sách xưa: lời = câu trích của sách + lời khuyên của hệ thống ("Nên …"). Tách để câu sách hiện như trích dẫn, lời
+ *  khuyên hiện như lời thường — không để người đọc tưởng lời khuyên cũng là chữ của sách. Không có "Nên" → cả lời là trích. */
+export function tachSach(loi: string): [string, string] {
+  const s = loi.trim();
+  const m = /^([\s\S]*?[.;!?])\s+(Nên [\s\S]*)$/.exec(s);
+  return m ? [m[1]!, m[2]!] : [s, ""];
 }

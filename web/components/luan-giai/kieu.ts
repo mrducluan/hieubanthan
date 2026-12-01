@@ -80,8 +80,9 @@ export interface TheCachDoc {
   phai: string; nhan: string; phai_phieu: string; tieu_de: string; loi: string; nguon: string; trang?: string | null;
   huong?: "thuan" | "trung_tinh" | "can_chu_y" | null; so_voi_muc?: "cung_chieu" | "dan_ky_hon" | "nhe_hon" | null;
   ma_mau: string; hanh?: string[]; cung?: string;
-  /** Tử vi Sách xưa: câu Toàn Thư (khuôn SX-C). Bát tự: câu nguyên văn kèm sách. */
-  sach?: SachHop; trich?: { han: string; sach: string; y?: string };
+  /** Tử vi Sách xưa: câu Toàn Thư (khuôn SX-C) — `cua_ban` = câu sách nói hai vế thì lá số ứng với vế nào.
+   *  Bát tự: câu nguyên văn kèm sách. */
+  sach?: Partial<SachHop> & { cua_ban?: string }; trich?: { han: string; sach: string; y?: string };
   /** Chế độ 2: nguyên văn sách hiện đại — engine CHỈ gửi khi sách có giấy phép hợp lệ (kho riêng ngoài repo). */
   nguyen_van?: { van_ban: string; trang?: string | null; giay_phep: string };
   /** Căn cứ của thẻ (thuật ngữ, số đo) — hiện trong "Vì sao nói vậy" nhỏ của thẻ. */
@@ -101,6 +102,8 @@ export interface CachDoc {
   nhan?: string[];
   /** Số trường phái cùng nói một chiều (≥ 2) — dòng đầu bài. */
   cung_chieu?: number;
+  /** Phần tóm: hướng của từng phái so với mức chương (mã phái → so_voi_muc) — khối đóng tô chip theo hướng. */
+  chieu?: Record<string, "cung_chieu" | "dan_ky_hon" | "nhe_hon">;
   /** Bát tự: "cách chính" (BT-DC) → phái của thẻ đưa lên trước. */
   cach_phai?: Partial<Record<"cach_1" | "cach_2", string>>;
 }

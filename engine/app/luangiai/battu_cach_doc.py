@@ -38,7 +38,7 @@ def _ds(ds: list[str]) -> str:
     return ", ".join(ds)
 
 
-_SUC_LOI = {"manh": "khá mạnh", "yeu": "khá yếu", "can_bang": "vừa phải"}
+_SUC_LOI = {"manh": "khá vững", "yeu": "khá mỏng", "can_bang": "vừa phải"}
 
 
 def the_can_suc(ls: dict, pt: dict) -> dict:
@@ -48,7 +48,8 @@ def the_can_suc(ls: dict, pt: dict) -> dict:
     pu = ls["dung_than"]["phu_uc"]
     h = list(pu["hanh"])
     suc = _SUC.get(th["ket_luan"], "can_bang")
-    loi = (f"Ngày sinh của bạn có sức {_SUC_LOI[suc]}. "
+    # "Sức tự thân" — không viết "ngày sinh có sức yếu" (dễ đọc thành sức khoẻ yếu).
+    loi = (f"Sức tự thân trong lá số của bạn {_SUC_LOI[suc]}. "
            + (f"Cân theo sức ấy, nên dựa thêm vào {_ds(h)}." if h else "Cân theo sức ấy, chưa cần bù hành nào rõ."))
     ra = {"phai": "can_suc", "tieu_de": "Cân sức mạnh yếu của ngày sinh", "loi": loi, "hanh": h,
           "nguon": "Trích Thiên Tủy — phép phù ức", "trang": None,
@@ -98,7 +99,8 @@ def the_theo_mua(ls: dict) -> dict | None:
     # Lời chỉ dựng từ THỨ TỰ can của chính ô sách (không mượn câu mùa chung của nhật chủ — có ô sách chọn khác câu ấy).
     hanh = list(dict.fromkeys(x["hanh"] for x in d["chi_tiet"]))
     co = [x["hanh"] for x in d["chi_tiet"] if x["thau"] or x["tang"]]
-    loi = ("Với người sinh đúng ngày và tháng như bạn, sách chọn trước hết " + ", rồi ".join(hanh) + ". "
+    # Ô sách tra theo can ngày × tháng sinh (mùa), không phải "đúng ngày tháng" — lời nói theo mùa cho khỏi hiểu lầm.
+    loi = (f"Theo {_MUA[d['mua']]} bạn sinh, sách chọn trước hết " + ", rồi ".join(hanh) + ". "
            + (f"Lá số của bạn đã có sẵn {_ds(list(dict.fromkeys(co)))}." if co else "Lá số của bạn chưa có hành nào trong số ấy."))
     can_cu = [f"{x['can']} ({x['hanh']}, {x['thap_than']}): "
               + ("lộ ra thiên can" if x["thau"] else "tàng trong địa chi" if x["tang"] else "không có") for x in d["chi_tiet"]]
