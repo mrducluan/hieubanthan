@@ -684,7 +684,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       tieu_de: "About the Western birth chart & East-West bridge",
       doan: [
         "Western natal astrology maps the ecliptic longitudes of the Sun, Moon, planets and lunar nodes at the moment you were born. Each body represents an everyday human function — core direction, emotional comfort, speech, affection, drive, boundaries — while its zodiac sign and house describe how and where that tendency shows up.",
-        "With an exact birth time and city, the page computes your Ascendant, Midheaven and twelve houses (Whole Sign or Placidus, automatically falling back to Whole Sign at high latitudes), along with Ptolemaic essential dignities, a 13x13 aspect matrix, a live transit bi-wheel, and a relationship Synastry & Composite midpoint view.",
+        "With an exact birth time and city, the page computes your Ascendant, Midheaven and twelve houses (Whole Sign or Placidus, automatically falling back to Whole Sign at high latitudes), along with Ptolemaic essential dignities, a full aspect grid, a live transit bi-wheel, and a relationship Synastry & Composite midpoint view.",
         "Unlike tools that merge everything into a synthetic percentage, our East-West bridge sets your Western placements right beside your BaZi Day Master and Zi Wei Life Palace so you can compare two independent traditions on your own terms.",
       ],
       hoi_dap_tieu_de: "Questions people ask",

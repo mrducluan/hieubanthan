@@ -29,7 +29,9 @@ const Input = z.object({
   gioi_tinh: z.enum(["nam", "nu"]).default("nam"),
   gio_sinh: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable().optional(),
   do_tin_gio: z.enum(["exact", "approx", "unknown"]).default("unknown"),
-  noi_sinh: z.string().trim().max(60).nullable().optional(),
+  noi_sinh: z.string().trim().regex(/^[a-z0-9_-]{2,40}$/).nullable().optional(),   // mã tỉnh / "nuoc_ngoai"
+  vung: z.enum(["north", "south"]).optional(),
+  mui_gio: z.string().trim().min(2).max(64).regex(/^[A-Za-z0-9_+\-/]+$/).optional(),
   nha: NhaCoVan.nullable().optional(),
   mat_bang: MatBangCoVan.nullable().optional(),
   doi_tac: DoiTacCoVan.nullable().optional(),

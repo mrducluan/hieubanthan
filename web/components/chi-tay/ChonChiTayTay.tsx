@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import type { KinhDienTay, MucTay, ThuVienChiTayTay } from "@/lib/chi-tay";
 
 const KHOA = "hbt.chi_tay_tay.v1";
@@ -64,6 +65,7 @@ const nut = (co: boolean) => cn("min-h-[40px] rounded-full border px-3 text-sm",
 export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
   const [chon, setChon] = useState<Chon>(RONG);
   const [kq, setKq] = useState<{ muc: MucTay[]; cau_ket: string } | null>(null);
+  useBatDauDoc("chitay", Boolean(kq));
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const tieuDe = useRef<HTMLHeadingElement>(null);
@@ -210,6 +212,7 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
             </article>
           ))}
           {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+          <CuoiBaiDoc moDun="chitay" cauHoi="Lời đọc bàn tay này có giúp bạn hiểu mình hơn không?" />
         </section>
       )}
     </div>

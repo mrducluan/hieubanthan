@@ -1,12 +1,13 @@
 "use client";
 // Chặng 5 — Hệ trực quan chuyên sâu Chiêm tinh (HeTrucQuanChiemTinh.tsx):
-//   1. Ma trận Lưới Góc Chiếu Tương Tác 13×13 (Interactive Lower-Triangle Aspect Matrix)
+//   1. Ma trận Lưới Góc Chiếu Tương Tác 14×14 (12 thiên thể + ASC, MC) (Interactive Lower-Triangle Aspect Matrix)
 //   2. Bản đồ 4 Nguyên Tố × 3 Phẩm Chất & Bảng Phẩm Giá Cổ Điển Ptolemy (Essential Dignities)
 //   3. Đường Thời Gian Chu Kỳ Đời (Jupiter / Saturn / Uranus / Chiron Return Timeline)
 // Bất biến bảng màu: 0% sắc đỏ — chỉ dùng Gold (#E5C76B), Jade (#34D399), Moon (#7DD3FC), Amber (#FBBF24), Slate (#94A3B8).
 import { useEffect, useMemo, useState } from "react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
+import { NhacToi } from "@/components/khung/NhacToi";
 import type { GocChieuBieuDo } from "./BanDoSaoSvg";
 
 export interface GocChieuDayDu extends GocChieuBieuDo {
@@ -90,6 +91,8 @@ const NHAN_PHAM_CHAT: Record<string, { vi: string; en: string }> = {
   linh_hoat: { vi: "Linh hoạt (Thích ứng)", en: "Mutable (Adapting)" },
 };
 
+const satNhat = (ds: GocChieuDayDu[]) => ds.reduce<GocChieuDayDu | null>((m, g) => (!m || g.sai_so < m.sai_so ? g : m), null);
+
 export function HeTrucQuanChiemTinh({
   hanhTinh,
   truc,
@@ -115,13 +118,13 @@ export function HeTrucQuanChiemTinh({
 }) {
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const [gocDangXem, setGocDangXem] = useState<GocChieuDayDu | null>(tatCaGocChieu[0] ?? null);
+  const [gocDangXem, setGocDangXem] = useState<GocChieuDayDu | null>(() => satNhat(tatCaGocChieu));
   const mocMacDinh = (ds?: MocChuKyDoi[]) =>
     ds?.find((m) => m.trang_thai === "dang_dien_ra") ?? ds?.find((m) => m.trang_thai === "sap_toi") ?? ds?.[0] ?? null;
   const [mocDangXem, setMocDangXem] = useState<MocChuKyDoi | null>(() => mocMacDinh(mocChuKyDoi));
   // Bản đồ mới (hoặc đổi ngày vận hạn) → bỏ góc / mốc đang xem của bản đồ trước.
   useEffect(() => {
-    setGocDangXem(tatCaGocChieu[0] ?? null);
+    setGocDangXem(satNhat(tatCaGocChieu));
     setMocDangXem(mocMacDinh(mocChuKyDoi));
   }, [tatCaGocChieu, mocChuKyDoi]);
 
@@ -151,6 +154,9 @@ export function HeTrucQuanChiemTinh({
     [hanhTinh],
   );
 
+  // 5 góc chiếu sát đúng góc nhất (sai số nhỏ nhất) — đọc trước; lưới đủ để gập (điện thoại phần lớn là ô trống).
+  const gocSatNhat = useMemo(() => [...tatCaGocChieu].sort((a, b) => a.sai_so - b.sai_so).slice(0, 5), [tatCaGocChieu]);
+
   function chonO(g: GocChieuDayDu) {
     setGocDangXem(g);
     onChonCapGoc?.([g.diem_1, g.diem_2]);
@@ -167,7 +173,7 @@ export function HeTrucQuanChiemTinh({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold">
-                {en ? "4 Elements × 3 Modalities & Classical Dignities" : "Bản đồ 4 Nguyên tố × 3 Phẩm chất & Phẩm giá cổ điển"}
+                {en ? "4 Elements × 3 Modalities & Classical Dignities" : "Bốn nguyên tố, ba nhịp và cung mạnh yếu"}
               </p>
               <h3 className="mt-0.5 font-serif text-lg text-fg">
                 {en ? "Where your 10 planets concentrate" : "10 hành tinh tập trung ở vùng khí chất nào?"}
@@ -266,7 +272,7 @@ export function HeTrucQuanChiemTinh({
           {dsPhamGia.length > 0 && (
             <div className="space-y-2 border-t border-line/50 pt-3">
               <p className="text-xs font-semibold text-fg">
-                {en ? "Classical Essential Dignities (7 Traditional Bodies)" : "Phẩm giá hành tinh cổ điển (7 thiên thể truyền thống)"}
+                {en ? "Classical Essential Dignities (7 Traditional Bodies)" : "Hành tinh nào đang ở cung mạnh, cung yếu"}
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {dsPhamGia.map((p) => {
@@ -284,7 +290,7 @@ export function HeTrucQuanChiemTinh({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="font-semibold text-fg">
-                          {p.ky_hieu} {p.ten} · {p.cung_ky_hieu} {p.cung_ten} ({p.do_cung}°)
+                          {p.ky_hieu} {p.ten} · {p.cung_ky_hieu} {p.cung_ten} ({en ? p.do_cung : String(p.do_cung).replace(".", ",")}°)
                         </span>
                         <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-amber-400/15 text-amber-300")}>
                           {pg.ten}
@@ -295,7 +301,12 @@ export function HeTrucQuanChiemTinh({
                   );
                 })}
               </div>
-              {nguonPhamGia && <p className="text-[11px] text-fg-faint">{nguonPhamGia}</p>}
+              {nguonPhamGia && (
+                <details className="text-[11px] text-fg-faint">
+                  <summary className="cursor-pointer">{en ? "Why we say this" : "Vì sao nói vậy"}</summary>
+                  <p className="mt-1">{nguonPhamGia}</p>
+                </details>
+              )}
             </div>
           )}
         </section>
@@ -309,14 +320,39 @@ export function HeTrucQuanChiemTinh({
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-jade">
-              {en ? "Interactive Aspect Grid" : "Ma trận Lưới Góc Chiếu Tương Tác"}
+              {en ? "Interactive Aspect Grid" : "Góc chiếu giữa các hành tinh"}
             </p>
             <h3 className="mt-0.5 font-serif text-lg text-fg">
-              {en ? "Click any aspect symbol to inspect its orb and meaning" : "Chạm vào ký hiệu góc chiếu bất kỳ để xem sai số và cách đọc"}
+              {en ? "The tightest aspects in your chart" : "Những góc chiếu sát nhất trong bản đồ của bạn"}
             </h3>
+            <p className="mt-1 text-xs text-fg-muted">
+              {en ? "The closer two points are to the exact angle, the more clearly they act on each other. Tap one to read it."
+                : "Hai điểm càng sát đúng góc thì càng tác động lên nhau rõ. Chạm một dòng để đọc."}
+            </p>
           </div>
 
-          <div className="overflow-x-auto pb-1">
+          <ul className="grid gap-2 sm:grid-cols-2" data-testid="goc-chieu-sat-nhat">
+            {gocSatNhat.map((g) => {
+              const chon = gocDangXem === g;
+              return (
+                <li key={`${g.diem_1}-${g.diem_2}-${g.loai}`}>
+                  <button type="button" onClick={() => chonO(g)} aria-pressed={chon}
+                    className={cn("flex min-h-11 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors",
+                      chon ? "border-gold/70 bg-gold/10 text-fg" : "border-line/70 text-fg-muted hover:border-gold/40")}>
+                    <span className="text-base text-gold" aria-hidden>{KY_HIEU_GOC[g.loai]?.ky ?? "•"}</span>
+                    <span className="flex-1"><span className="font-medium text-fg">{g.ten_diem_1} — {g.ten_diem_2}</span> · {g.ten_loai}</span>
+                    <span className="tabular-nums text-fg-faint">{en ? `${g.sai_so}°` : `lệch ${String(g.sai_so).replace(".", ",")}°`}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <details className="group" data-testid="luoi-goc-chieu">
+            <summary className="flex min-h-11 cursor-pointer items-center text-xs font-medium text-gold">
+              {en ? "Show the full aspect grid" : "Xem cả lưới góc chiếu"}
+            </summary>
+          <div className="mt-3 overflow-x-auto pb-1">
             <table className="border-collapse text-center text-xs">
               <tbody>
                 {trucMaTran.map((dong, i) => (
@@ -369,6 +405,7 @@ export function HeTrucQuanChiemTinh({
               </tbody>
             </table>
           </div>
+          </details>
 
           {gocDangXem && (
             <div className="rounded-xl border border-gold/40 bg-bg/55 p-3.5 text-xs" data-testid="chi-tiet-o-goc-chieu">
@@ -378,7 +415,7 @@ export function HeTrucQuanChiemTinh({
                 </p>
                 <div className="flex items-center gap-2 text-[11px]">
                   <span className="rounded-full border border-line px-2 py-0.5 text-fg-muted">
-                    orb {gocDangXem.sai_so}°
+                    {en ? `orb ${gocDangXem.sai_so}°` : `lệch ${String(gocDangXem.sai_so).replace(".", ",")}°`}
                   </span>
                   {typeof gocDangXem.dang_hoi_vao === "boolean" && (
                     <span className="rounded-full border border-jade/40 bg-jade/10 px-2 py-0.5 text-jade">
@@ -460,6 +497,11 @@ export function HeTrucQuanChiemTinh({
                 </p>
               )}
               <p className="mt-1 leading-relaxed text-fg-muted">{mocDangXem.y_nghia}</p>
+              {/* Ý C (RS-4): mốc sắp tới → nhắc ở Hôm nay / vào lịch điện thoại (lưu trên máy, KC-4). Chỉ ngày + mã + nhãn. */}
+              {!en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
+                <NhacToi className="mt-2" ngay={mocDangXem.tu_ngay} ma={`ct.${mocDangXem.ma}`} moDun="hom_nay"
+                  nhan={`${mocDangXem.ten} bắt đầu (bản đồ sao)`} duong="/chiem-tinh" />
+              )}
             </div>
           )}
         </section>

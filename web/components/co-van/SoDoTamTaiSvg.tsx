@@ -14,6 +14,18 @@ export interface TruSoDo {
   nguon: string;
   muc: Muc | null;
   nhan_muc: string | null;
+  /** Trụ Thiên có giờ sinh: mức riêng từng lá số (không gộp) — để nhãn đỉnh không ghi "Không chấm mức" khi thật ra có hai mức. */
+  nhan_tung_mon?: { tuvi?: string | null; battu?: string | null } | null;
+}
+
+/** Nhãn ngắn trên đỉnh: mức chung nếu có; không thì nói đúng thế của hai lá số, không tự chọn bên. */
+export function nhanDinh(tru: TruSoDo): string {
+  if (tru.nhan_muc) return tru.nhan_muc;
+  const a = tru.nhan_tung_mon?.tuvi, b = tru.nhan_tung_mon?.battu;
+  if (a && b) return a === b ? a : "Hai lá số nói khác nhau";
+  if (a) return `Tử vi · ${a}`;
+  if (b) return `Bát tự · ${b}`;
+  return "Không chấm mức";
 }
 
 interface CauHinhDinh {
@@ -291,7 +303,7 @@ export function SoDoTamTaiSvg({
             const tru = baTru[dinh.ma]!;
             const sac = sacTheoMuc(tru.muc);
             const dangChon = dangChonTru === dinh.ma;
-            const nhanMuc = tru.nhan_muc ?? "Không chấm mức";
+            const nhanMuc = nhanDinh(tru);
             const boxW = 168;
             const boxH = 66;
             const boxX = dinh.x - boxW / 2;
@@ -414,7 +426,7 @@ export function SoDoTamTaiSvg({
                 <Compass className="size-3.5" aria-hidden />
               )}
               <span>{tru.ten_tru}</span>
-              <span className="text-[11px] opacity-80">· {tru.nhan_muc ?? "Không chấm mức"}</span>
+              <span className="text-[11px] opacity-80">· {nhanDinh(tru)}</span>
             </button>
           );
         })}

@@ -9,6 +9,7 @@ import { DuongDan } from "@/components/khung/DuongDan";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { BanKyMon } from "@/components/ky-mon/BanKyMon";
+import { KyMonCuaBan } from "@/components/ky-mon/KyMonCuaBan";
 import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
@@ -68,6 +69,7 @@ export default async function Page() {
       <KhoiCms ds={nd.khoi.tren} duong={DUONG_KY_MON} viTri="tren" className="mb-6" />
       <div className="mb-8"><TraLoiNhanh chu={tl} /></div>
 
+      <div className="mb-6"><KyMonCuaBan /></div>
       <BanKyMon banDau={ban} ngayDau={ngay} viec={dm.viec} />
 
       <section aria-labelledby="km-bang" className="mt-10">

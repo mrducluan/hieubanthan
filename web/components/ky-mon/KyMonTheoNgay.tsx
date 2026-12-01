@@ -61,7 +61,7 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
 
 /** `tieuDe` / `ghiChu`: UI-HHT dùng lại trên trang hướng hợp tuổi (cung phi, tra năm sinh, hai người) — mặc định giữ lời cũ của
  *  la bàn mệnh quái. Kỳ Môn chỉ ĐÁNH DẤU giờ thuận của các hướng đưa vào, không đổi thứ hạng Bát trạch. */
-export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo }: { huongCat: string[]; tieuDe?: string; ghiChu?: string; maDo?: string }) {
+export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo, khongLink = false }: { huongCat: string[]; tieuDe?: string; ghiChu?: string; maDo?: string; khongLink?: boolean }) {
   const [n, setN] = useState<NgayKM | null>(null);
   const [gio, setGio] = useState(0);
   const khoa = huongCat.join("|");
@@ -83,7 +83,7 @@ export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo }: { huongCat: st
         </ul>
       ) : <p className="mt-2 text-fg-muted">Từ giờ tới hết ngày chưa có khung nào trùng. Việc thường ngày vẫn làm bình thường.</p>}
       <p className="mt-2 text-xs text-fg-faint">{ghiChu ?? "Hướng hợp mệnh theo Bát trạch (ở trên) ghép với hướng thuận của từng canh giờ theo Kỳ Môn."} Nhịp gợi ý, không phải dự báo.{" "}
-        <Link href="/ky-mon" className="text-gold hover:underline" onClick={() => maDo && ghi("cross_cta_clicked", { tu: maDo, den: "ky_mon" })}>Mở la bàn Kỳ Môn</Link></p>
+        {!khongLink && <Link href="/ky-mon" className="text-gold hover:underline" onClick={() => maDo && ghi("cross_cta_clicked", { tu: maDo, den: "ky_mon" })}>Mở la bàn Kỳ Môn</Link>}</p>
     </div>
   );
 }

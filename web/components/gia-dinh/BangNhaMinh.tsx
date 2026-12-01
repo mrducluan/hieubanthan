@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input, Select } from "@/components/ui/input";
 import { ghi } from "@/lib/do-luong";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { postJson } from "@/lib/goi-api";
 import { useHoSo, tenGoi } from "@/lib/hoso";
 import { useNguoiThan } from "@/lib/nguoi-than";
@@ -67,6 +68,7 @@ export function BangNhaMinh() {
   const ds = useGiaDinh();
   const nt = useNguoiThan();
   const [kq, setKq] = useState<BangKq | null>(null);
+  useBatDauDoc("gia_dinh", Boolean(kq));
   const [loi, setLoi] = useState<string | null>(null);
   const [nam, setNam] = useState<number | undefined>(undefined);
   const daDo = useRef(false);
@@ -264,6 +266,7 @@ export function BangNhaMinh() {
             </ul>
           </section>
           <p className="text-xs leading-relaxed text-fg-faint">{kq.luu_y}</p>
+          <CuoiBaiDoc moDun="gia_dinh" cauHoi="Bảng nhà mình có giúp cả nhà để ý đúng chỗ không?" />
         </div>
       )}
     </div>

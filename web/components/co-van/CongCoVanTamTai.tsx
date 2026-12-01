@@ -5,12 +5,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowUpRight, CalendarClock, Compass, Layers, ListChecks, ShieldAlert, Sparkles, Target } from "lucide-react";
 import Link from "@/components/khung/Lien";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { KhungUngDungCoDien } from "@/components/luan-giai/CheDoDoc";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import type { Muc, UngDungCoDien } from "@/components/luan-giai/kieu";
 import { ghi } from "@/lib/do-luong";
-import { ngaySinhIso, useHoSo } from "@/lib/hoso";
+import { ngaySinhIso, NUOC_NGOAI, useHoSo } from "@/lib/hoso";
+import { maNoiSinh, NOI_TRONG, ONoiSinhGon, type NoiSinhChon } from "@/components/huyen-hoc/ONoiSinhGon";
 import { useHoSoNha } from "@/lib/ho-so-nha";
 import { useMatBang } from "@/lib/mat-bang";
 import { cn } from "@/lib/utils";
@@ -113,13 +115,29 @@ function mauMuc(m: Muc | null) {
   return "border-line/70 bg-bg/60 text-fg-muted";
 }
 
+const THU = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+/** "2027-08-03" → "Thứ Ba, 3/8/2027" (chỉ đổi cách viết ngày engine đã chọn). */
+export function ngayVi(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  return `${THU[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]}, ${d}/${mo}/${y}`;
+}
+
+// Mạch của câu hỏi → mã ý định chung (y_dinh_chung.json) để khối cuối bài gợi đúng mảng khác cùng chuyện.
+const Y_DINH_MACH: Record<string, string> = {
+  su_nghiep_chuyen_viec: "cong_viec", tai_chinh_dau_tu: "kinh_doanh_tien", gop_von_hop_tac: "kinh_doanh_tien",
+  nha_cua_mat_bang: "nha_cua", tinh_cam_cam_ket: "tinh_cam", gia_dao_hoa_giai: "gia_dinh", suc_ben_nang_luong: "suc_khoe",
+  quyet_dinh_tong_hop: "thoi_diem",
+};
+
 export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: "doi_song" | "kinh_doanh" }) {
   const [cauHoi, setCauHoi] = useState("");
   const [ngaySinh, setNgaySinh] = useState("");
   const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
   const [moBac2, setMoBac2] = useState(false);
   const [gioSinh, setGioSinh] = useState("");
-  const [noiSinh, setNoiSinh] = useState("");
+  const [noiSinh, setNoiSinh] = useState<NoiSinhChon>(NOI_TRONG);
   const [moBac3, setMoBac3] = useState(false);
   // CV-2: hướng đã chọn trong phiên (đo / chọn / lấy từ hồ sơ). Hồ sơ cửa hàng + hồ sơ nhà trên máy tự được gửi kèm khi có.
   const [huongChon, setHuongChon] = useState<{ mat_bang?: HuongChon; nha?: HuongChon; nguon?: NguonHuong } | null>(null);
@@ -138,6 +156,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaTamTai | null>(null);
+  useBatDauDoc("tam_tai", Boolean(kq?.tra_loi));
 
   // CV-3/CV-4: điền sẵn ô hỏi từ trang khác — câu NGƯỜI DÙNG GÕ đến qua sessionStorage (đọc một lần), câu gợi ý cố định qua ?cau=
   // (chỉ nhận câu thuộc danh mục). KHÔNG tự gửi, ô vẫn sửa được.
@@ -156,7 +175,13 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
       setGioSinh(hs.gio);
       setMoBac2(true);
     }
-    if (hs.noi_sinh) setNoiSinh(hs.noi_sinh);
+    if (hs.noi_sinh) {
+      setNoiSinh({
+        tinh: hs.noi_sinh,
+        ngoai: hs.noi_sinh === NUOC_NGOAI ? (hs.mui_gio ?? "") : "",
+        vung: hs.noi_sinh !== NUOC_NGOAI && hs.vung ? hs.vung : "",
+      });
+    }
   }, [hs]);
 
   async function guiCoVan(ghiDe?: { mat_bang?: HuongChon; nha?: HuongChon; nguon?: NguonHuong; cau?: string }) {
@@ -181,7 +206,12 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         gioi_tinh: gioiTinh,
         gio_sinh: coGio ? gioSinh.trim() : null,
         do_tin_gio: coGio ? "exact" : "unknown",
-        noi_sinh: coGio && noiSinh.trim() ? noiSinh.trim().slice(0, 60) : null,
+        // Mã tỉnh / "nuoc_ngoai" + mã thành phố — engine đổi giờ, lịch âm theo nơi sinh như lá số Tử vi.
+        ...(coGio && maNoiSinh(noiSinh) ? {
+          noi_sinh: noiSinh.tinh,
+          ...(noiSinh.tinh === NUOC_NGOAI ? { mui_gio: noiSinh.ngoai } : {}),
+          ...(noiSinh.vung ? { vung: noiSinh.vung } : {}),
+        } : {}),
         nha: nhaGui ? { do_huong: nhaGui.do_huong, vai: "nha_o", ...(nhaGui.nam_xay ? { nam_xay: nhaGui.nam_xay } : {}) } : null,
         mat_bang: mb ? { do_huong: mb.do_huong, ...(mb.nam_xay ? { nam_xay: mb.nam_xay } : {}) } : null,
         doi_tac: coDoiTac
@@ -320,16 +350,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
                 className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
               />
             </div>
-            <div>
-              <label htmlFor="cv-noi-sinh" className="block text-xs text-fg-muted">Nơi sinh</label>
-              <input
-                id="cv-noi-sinh"
-                type="text"
-                value={noiSinh}
-                onChange={(e) => setNoiSinh(e.target.value)}
-                className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
-              />
-            </div>
+            <ONoiSinhGon id="cv" nhan="Nơi sinh (để đổi đúng giờ, lịch âm)" giaTri={noiSinh} doi={setNoiSinh} en={false} />
           </div>
         )}
 
@@ -529,7 +550,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
                   <p className="text-sm font-medium text-fg">Ngày hợp việc trong các tháng ấy</p>
                   <ul className="mt-1.5 space-y-1 text-xs text-fg-muted">
                     {kq.thoi_gian.ngay_dep.map((nd) => (
-                      <li key={nd.ngay}><span className="font-medium text-fg">{nd.ngay}</span>{nd.am_lich ? ` (âm ${nd.am_lich})` : ""} — {nd.ly_do}</li>
+                      <li key={nd.ngay}><span className="font-medium text-fg">{ngayVi(nd.ngay)}</span>{nd.am_lich ? ` (âm ${nd.am_lich})` : ""} — {nd.ly_do}</li>
                     ))}
                   </ul>
                 </div>
@@ -621,6 +642,8 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             </Link>
           )}
           {kq.ket && <p className="text-xs leading-relaxed text-fg-faint">{kq.ket}</p>}
+          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null}
+            cauHoi="Ba cách nhìn này có giúp bạn quyết định không?" />
         </div>
       )}
     </div>

@@ -12,6 +12,7 @@ import { GoiMoCheo, type GoiMo } from "./GoiMoCheo";
 const MA_MAC_DINH: Record<string, string> = {
   thanso: "ban_than", thanso_sau: "ban_than", tuvi: "ban_than", battu: "ban_than", kinhdich: "ban_than", phongthuy: "nha_cua",
   hom_nay: "thoi_diem", xem_ngay: "thoi_diem", tuoi_lam_nha: "nha_cua", tuoi_xong_dat: "nha_cua", hop_doi: "tinh_cam",
+  chiem_tinh: "ban_than", tam_tai: "cong_viec", kymon: "thoi_diem", chitay: "ban_than", gia_dinh: "gia_dinh",
 };
 const LUAN_GIAI: Record<string, { duong: string; ten: string }> = {
   thanso: { duong: "/than-so#ban-do-con-so", ten: "Bản đồ con số" }, thanso_sau: { duong: "/than-so#ban-do-con-so", ten: "Bản đồ con số" },

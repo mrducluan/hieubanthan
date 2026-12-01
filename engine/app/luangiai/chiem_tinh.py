@@ -269,11 +269,13 @@ def doc_ban_do_chiem_tinh(
         }
 
     ghi_chu_mat_trang = None
+    mat_trang_doi_cung = False          # thiếu giờ VÀ Mặt Trăng đổi cung trong ngày → cung Mặt Trăng chưa chắc
     bd_mt = natal.get("mat_trang_bien_do_ngay")
     if bd_mt:
         c0 = kb_ht["cung_hoang_dao"][bd_mt["cung_00h"]]["ten"]
         c1 = kb_ht["cung_hoang_dao"][bd_mt["cung_24h"]]["ten"]
         if bd_mt["doi_cung_trong_ngay"]:
+            mat_trang_doi_cung = True
             ghi_chu_mat_trang = kb_ht["loi"]["mat_trang_doi_cung"].format(
                 c0=c0, c1=c1, d0=bd_mt["kinh_do_00h"], d1=bd_mt["kinh_do_24h"])
         else:
@@ -405,6 +407,7 @@ def doc_ban_do_chiem_tinh(
             else None
         ),
         "ghi_chu_mat_trang": ghi_chu_mat_trang,
+        "mat_trang_doi_cung": mat_trang_doi_cung,
         "hanh_tinh": ds_hanh_tinh,
         "goc_chieu": ds_goc,
         "tat_ca_goc_chieu": tat_ca_goc,
