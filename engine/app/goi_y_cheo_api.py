@@ -9,6 +9,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app import config
 from app.config import ENGINE_VERSION
 from app.luangiai import goi_y_cheo as gy
 
@@ -16,7 +17,7 @@ router = APIRouter(prefix="/v1", tags=["goi_y_cheo"])
 
 
 def _hom_nay_vn() -> _dt.date:
-    return _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
+    return config.hom_nay_vn()
 
 
 class _HoSoInput(BaseModel):
@@ -61,7 +62,7 @@ class _HoSoInput(BaseModel):
 
 
 class GoiYCheoInput(_HoSoInput):
-    mang_hien_tai: Literal[(*gy.MANG_TRANG, gy.TRANG_BAN_THAN)]  # type: ignore[valid-type]
+    mang_hien_tai: Literal[(*gy.MANG_TRANG, *gy.MANG_TRANG_PHU, gy.TRANG_BAN_THAN)]  # type: ignore[valid-type]
 
 
 @router.post("/goi-y-cheo")

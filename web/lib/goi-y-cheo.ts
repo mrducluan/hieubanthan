@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { HoSo } from "@/lib/hoso";
 
 export const MANG_TRANG = ["than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "hop_doi", "hom_nay", "xem_ngay",
-  "tuoi_lam_nha", "tuoi_xong_dat"] as const;
+  "tuoi_lam_nha", "tuoi_xong_dat", "chiem_tinh", "tam_tai", "ky_mon", "chi_tay", "gia_dinh"] as const;
 export type MangTrang = (typeof MANG_TRANG)[number];
 /** BT-UI: trang Bản thân ("Bảy cách nhìn về bạn") — engine trả thẻ của MỌI mảng theo thứ tự cố định (không phải một MangTrang). */
 export const TRANG_BAN_THAN = "ban_than" as const;
@@ -14,6 +14,8 @@ export const MANG_TU_MO_DUN: Record<string, MangTrang> = {
   thanso_sau: "than_so", thanso: "than_so", tuvi: "tu_vi", battu: "bat_tu", phongthuy: "phong_thuy",
   kinhdich: "kinh_dich", hopdoi: "hop_doi", hom_nay: "hom_nay", xem_ngay: "xem_ngay",
   tuoi_lam_nha: "tuoi_lam_nha", tuoi_xong_dat: "tuoi_xong_dat",
+  chiem_tinh: "chiem_tinh", tam_tai: "tam_tai", kymon: "ky_mon", chitay: "chi_tay", gia_dinh: "gia_dinh",
+  cam_nang_kd: "tam_tai", su_vu_kd: "ky_mon", gop_von_kd: "tam_tai",
 };
 
 /** Trang có "Luận giải toàn bộ" (mở chương khoá bằng Sao, SAO-2) — mã mô-đun của báo cáo. */

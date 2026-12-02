@@ -32,9 +32,9 @@ test("chiêm tinh: có giờ — ba điểm nổi bật có Cung Mọc, góc chi
   // Mốc Mặt Trời quay về theo giờ Việt Nam, không chuỗi giờ quốc tế thô.
   await expect(page.getByTestId("ct-solar-return")).toContainText("giờ Việt Nam");
   await expect(page.getByTestId("ct-solar-return")).not.toContainText("Z");
-  // Khối cuối bài chuẩn: mốc đọc xong + góp ý + lối đi tiếp.
+  // Khối cuối bài chuẩn: mốc đọc xong + góp ý + "Đọc tiếp về bạn" cá nhân hoá từ ngày sinh.
   await expect(page.getByTestId("doc-xong-chiem_tinh")).toHaveCount(1);
-  await expect(page.getByTestId("cta-cuoi-bai")).toBeVisible();
+  await expect(page.getByTestId("cuoi-phan-xem")).toBeVisible();
 });
 
 test("trang Chiêm tinh: link sang Cố vấn mang tên 'Hỏi một quyết định'", async ({ page }) => {

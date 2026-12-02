@@ -38,6 +38,15 @@ from app.kb.loi import L
 # Trang công cụ có khối "Đọc tiếp" (mã mảng ở web = khoá này).
 MANG_TRANG = ("than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "hop_doi", "hom_nay", "xem_ngay",
               "tuoi_lam_nha", "tuoi_xong_dat")
+# RS-4c: các trang công cụ mới xin khối "Đọc tiếp về bạn" — mượn rãnh xoay của MANG_TRANG để giữ nguyên bất biến không lặp
+# 9 biến thể của 10 trang gốc (và không làm lệch băm golden của các trang cũ), vẫn loại đúng mảng đang xem khỏi danh sách thẻ.
+MANG_TRANG_PHU: dict[str, str] = {
+    "chiem_tinh": "tu_vi",
+    "tam_tai": "kinh_dich",
+    "ky_mon": "xem_ngay",
+    "chi_tay": "than_so",
+    "gia_dinh": "hop_doi",
+}
 # BT-UI: trang Bản thân ("Bảy cách nhìn về bạn") xin thẻ của MỌI mảng theo thứ tự cố định. Không nằm trong MANG_TRANG:
 # câu của nó dùng lại đúng biến thể của trang Hôm nay (thẻ Hôm nay dùng biến thể của trang Thần số) — không sinh tổ hợp mới.
 TRANG_BAN_THAN = "ban_than"
@@ -341,6 +350,13 @@ def goi_y(h: HoSo | None, mang_hien_tai: str, ngay_xem: dt.date) -> dict:
     giới tính / nơi sinh) xếp sau. Web hiện 3 thẻ đầu."""
     if mang_hien_tai == TRANG_BAN_THAN:
         the = [_dung_the(c, h, ngay_xem, _bien_the(c, "than_so" if c == "hom_nay" else "hom_nay", ngay_xem)) for c in THE]
+    elif mang_hien_tai in MANG_TRANG_PHU:
+        goc_xoay = MANG_TRANG_PHU[mang_hien_tai]
+        ds = [c for c in THE if c != mang_hien_tai]
+        lech = (ngay_xem.toordinal() + MANG_TRANG.index(goc_xoay)) % len(ds)
+        ds = ds[lech:] + ds[:lech]
+        the = [_dung_the(c, h, ngay_xem, _bien_the(c, "hom_nay" if c == goc_xoay else goc_xoay, ngay_xem)) for c in ds]
+        the.sort(key=lambda t: t["can_them"] is not None)
     else:
         if mang_hien_tai not in MANG_TRANG:
             raise ValueError(f"mang_hien_tai không hợp lệ: {mang_hien_tai}")
