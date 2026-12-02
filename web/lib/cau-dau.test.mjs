@@ -29,9 +29,16 @@ test("số thập phân / dấu chấm không có khoảng trắng sau không b�
   assert.deepEqual(tachCauDau(loi), ["Tỉ lệ hành Thủy khoảng 1.5 lần hành Hỏa trong lá.", "Nên bù Hỏa."]);
 });
 
-test("thẻ sách xưa: tách câu sách khỏi lời khuyên Nên …", async () => {
+test("thẻ sách xưa: tách câu sách khỏi lời khuyên Nên … (cả dạng '; nên ' chữ thường)", async () => {
   const { tachSach } = await import("./cau-dau.ts");
   assert.deepEqual(tachSach("Sách ghi: Tham Lang vào chỗ sáng thì có hai anh chị em; ở chỗ hãm thì nên là anh em khác mẹ. Nên chú ý giữ công bằng."),
     ["Sách ghi: Tham Lang vào chỗ sáng thì có hai anh chị em; ở chỗ hãm thì nên là anh em khác mẹ.", "Nên chú ý giữ công bằng."]);
+  assert.deepEqual(tachSach("Sách ghi: dễ thay đổi ý định; nên tập trung hoàn thành từng việc trước khi mở việc mới."),
+    ["Sách ghi: dễ thay đổi ý định.", "Nên tập trung hoàn thành từng việc trước khi mở việc mới."]);
   assert.deepEqual(tachSach("Sách ghi: chỉ có câu sách."), ["Sách ghi: chỉ có câu sách.", ""]);
+});
+
+test("không in đậm câu đầu khi phần còn lại quá ngắn (< 10 ký tự)", () => {
+  const loi = "Đây là câu mở đầu đủ dài để khớp ngưỡng hai mươi bốn ký tự. Hết rồi.";
+  assert.deepEqual(tachCauDau(loi), ["", loi]);
 });

@@ -7,16 +7,18 @@ const hoaDau = (s: string) => s.charAt(0).toLocaleUpperCase("vi") + s.slice(1);
 export function tachCauDau(loi: string): [string, string] {
   const s = loi.trim();
   const m = /^(.{24,200}?[.!?])\s+(\S[\s\S]*)$/.exec(s);
-  if (m) return [m[1]!, m[2]!];
+  if (m && m[2]!.trim().length >= 10) return [m[1]!, m[2]!];
   const v = /^([^;]{24,160});\s+(\S[\s\S]*)$/.exec(s);
-  if (v) return [`${v[1]!}.`, hoaDau(v[2]!)];
+  if (v && v[2]!.trim().length >= 10) return [`${v[1]!}.`, hoaDau(v[2]!)];
   return ["", s];
 }
 
-/** Thẻ sách xưa: lời = câu trích của sách + lời khuyên của hệ thống ("Nên …"). Tách để câu sách hiện như trích dẫn, lời
- *  khuyên hiện như lời thường — không để người đọc tưởng lời khuyên cũng là chữ của sách. Không có "Nên" → cả lời là trích. */
+/** Thẻ sách xưa: lời = câu trích của sách + lời khuyên của hệ thống ("Nên …" hoặc "; nên …"). Tách để câu sách hiện như
+ *  trích dẫn, lời khuyên hiện như lời thường — không để người đọc tưởng lời khuyên cũng là chữ của sách. */
 export function tachSach(loi: string): [string, string] {
   const s = loi.trim();
   const m = /^([\s\S]*?[.;!?])\s+(Nên [\s\S]*)$/.exec(s);
-  return m ? [m[1]!, m[2]!] : [s, ""];
+  if (m) return [m[1]!, m[2]!];
+  const m2 = /^([\s\S]*?);\s+(nên [\s\S]*)$/.exec(s);
+  return m2 ? [`${m2[1]!}.`, hoaDau(m2[2]!)] : [s, ""];
 }

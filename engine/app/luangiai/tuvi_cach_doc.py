@@ -244,7 +244,14 @@ def duong_da_co(ds: list[dict]) -> set[tuple[str, str, str]]:
 
 
 # Người chưa đủ 16 tuổi (bài viết cho cha mẹ đọc hộ — TUOI-16): bỏ chương tình cảm và thẻ nói chuyện của người lớn.
-_NGUOI_LON = re.compile(r"cờ bạc|đầu cơ|bạn đời|vợ chồng|người khác giới|hôn nhân|kết hôn|ngoại tình|cưới")
+_NGUOI_LON = re.compile(
+    r"cờ bạc|đầu cơ|bạn đời|vợ chồng|người khác giới|hôn nhân|kết hôn|ngoại tình|cưới|đa tình|mẹ chồng nàng dâu|tình dục|phòng the|ly hôn",
+    re.I,
+)
+
+
+def _la_the_nguoi_lon(t: dict) -> bool:
+    return bool(_NGUOI_LON.search(f"{t.get('tieu_de', '')} {t.get('loi', '')}"))
 
 
 def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None, ca_nhan: dict | None = None) -> int:
@@ -265,7 +272,7 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
         if ma not in cung_chuong() or (tre and ma == "tinh_cam"):
             continue
         tc = the_to_hop(ma, ls)
-        if not tc or (tre and _NGUOI_LON.search(tc["loi"])):
+        if not tc or (tre and _la_the_nguoi_lon(tc)):
             continue
         sv = so_voi_muc(tc.get("huong"), c.get("muc"))
         uu = (0 if ma in _CHUONG_UU_TIEN_TC else 1 if sv == "dan_ky_hon" else 2 if sv == "nhe_hon" else 3)
@@ -280,7 +287,7 @@ def ap(ds: list[dict], ls: dict, tuoi: int | None, trong_so: dict | None = None,
             con_pt -= len(pt)
             the += pt
         if tre:
-            the = [t for t in the if not _NGUOI_LON.search(t["loi"])]
+            the = [t for t in the if not _la_the_nguoi_lon(t)]
         if not the:
             continue
         muc = c.get("muc")
