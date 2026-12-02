@@ -60,7 +60,14 @@ interface KetQuaBanDo {
     tuoi_nam: number;
     saturn_return: { ten: string; y_nghia: string; viec_nen_lam: string[]; goc_lech_tho_tinh: number };
     jupiter_return: { dien_giai: string };
-    solar_return: { nam: number; thoi_diem_utc: string; nha_mat_troi_solar_return?: number | null; giai_thich: string };
+    solar_return: {
+      nam: number;
+      thoi_diem_utc: string;
+      nha_mat_troi_solar_return?: number | null;
+      da_qua?: boolean;
+      tiep_theo?: { nam: number; thoi_diem_utc: string; nha_mat_troi_solar_return?: number | null } | null;
+      giai_thich: string;
+    };
     transit_noi_bat: {
       transit: string;
       natal: string;
@@ -169,19 +176,33 @@ function BaDiemNoiBat({ kq, en }: { kq: KetQuaBanDo; en: boolean }) {
 /** Số độ theo cách viết Việt (dấu phẩy thập phân). Chỉ đổi cách hiển thị. */
 export const doVi = (n: number): string => String(n).replace(".", ",");
 
-/** Mốc Mặt Trời quay về đúng độ lúc sinh (Solar Return) — engine trả giờ UTC; hiển thị theo GIỜ VIỆT NAM (bản Việt) hoặc giờ
- *  UTC (bản Anh, người đọc ở nhiều múi giờ), kèm đã qua / sắp tới so với ngày đang xem. Chỉ đổi cách hiển thị, không tính. */
-export function loiSolarReturn(utc: string, ngayXem: string, en: boolean): string {
-  const t = new Date(utc);
+/** Mốc Mặt Trời quay về đúng độ lúc sinh (Solar Return) — engine trả giờ UTC (và `tiep_theo` của năm tới khi mốc năm xem
+ *  đã qua); hiển thị theo GIỜ VIỆT NAM (bản Việt) hoặc giờ UTC (bản Anh), ưu tiên mốc năm tới khi mốc năm nay đã qua. */
+export function loiSolarReturn(
+  sr: { thoi_diem_utc: string; da_qua?: boolean; tiep_theo?: { thoi_diem_utc: string } | null },
+  ngayXem: string,
+  en: boolean,
+): string {
+  const t = new Date(sr.thoi_diem_utc);
   if (Number.isNaN(t.getTime())) return "";
-  const qua = t.getTime() <= new Date(`${ngayXem}T23:59:59+07:00`).getTime();
-  if (en) {
-    const s = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", dateStyle: "long", timeStyle: "short" }).format(t);
-    return `Solar Return (the Sun back at its birth degree): ${s} UTC — ${qua ? "your current solar year started then" : "your new solar year starts then"}.`;
+  const fmtEn = (d: Date) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", dateStyle: "long", timeStyle: "short" }).format(d);
+  const fmtVi = (d: Date) => {
+    const gio = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+    const ngay = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "numeric", month: "numeric", year: "numeric" }).format(d);
+    return `${gio} ngày ${ngay}`;
+  };
+  const tTiep = sr.tiep_theo?.thoi_diem_utc ? new Date(sr.tiep_theo.thoi_diem_utc) : null;
+  if (tTiep && !Number.isNaN(tTiep.getTime())) {
+    if (en) {
+      return `Next Solar Return (the Sun back at its birth degree): ${fmtEn(tTiep)} UTC — starts your next solar year (current solar year started ${fmtEn(t)} UTC).`;
+    }
+    return `Mặt Trời quay về đúng độ lúc bạn sinh lần tới: ${fmtVi(tTiep)} (giờ Việt Nam) — mở đầu vòng tuổi mới (vòng hiện tại đã bắt đầu từ ${fmtVi(t)}).`;
   }
-  const gio = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hour12: false }).format(t);
-  const ngay = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "numeric", month: "numeric", year: "numeric" }).format(t);
-  return `Mặt Trời quay về đúng độ lúc bạn sinh: ${gio} ngày ${ngay} (giờ Việt Nam) — ${qua ? "vòng tuổi mới của bạn đã bắt đầu từ lúc ấy" : "vòng tuổi mới bắt đầu từ lúc ấy"}.`;
+  const qua = sr.da_qua ?? t.getTime() < new Date(`${ngayXem}T12:00:00Z`).getTime();
+  if (en) {
+    return `Solar Return (the Sun back at its birth degree): ${fmtEn(t)} UTC — ${qua ? "your current solar year started then" : "your new solar year starts then"}.`;
+  }
+  return `Mặt Trời quay về đúng độ lúc bạn sinh: ${fmtVi(t)} (giờ Việt Nam) — ${qua ? "vòng tuổi mới của bạn đã bắt đầu từ lúc ấy" : "vòng tuổi mới bắt đầu từ lúc ấy"}.`;
 }
 
 export function KhungChiemTinh() {
@@ -703,7 +724,7 @@ export function KhungChiemTinh() {
                   ))}
                 </ul>
                 <p className="pt-2 text-[11px] text-fg-faint" data-testid="ct-solar-return">
-                  {loiSolarReturn(kq.van_han.solar_return.thoi_diem_utc, kq.van_han.ngay_xem, en)}
+                  {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en)}
                 </p>
               </div>
               <div className="space-y-2 text-xs">

@@ -187,6 +187,10 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
   async function guiCoVan(ghiDe?: { mat_bang?: HuongChon; nha?: HuongChon; nguon?: NguonHuong; cau?: string }) {
     const cauGui = (ghiDe?.cau ?? cauHoi).trim();
     if (cauGui.length < 3 || !ngaySinh || dang) return;
+    if (noiSinh.tinh === NUOC_NGOAI && !maNoiSinh(noiSinh)) {
+      setLoi("Bạn chọn thêm thành phố sinh ở nước ngoài (hoặc đổi lại tỉnh/thành trong nước) nhé.");
+      return;
+    }
     const coDoiTac = moBac3 && /^\d{4}-\d{2}-\d{2}$/.test(ngaySinhDoiTac);
     if (coDoiTac && !dongYDoiTac) {
       setLoi("Cần đánh dấu người liên quan đã đồng ý cho dùng ngày sinh, hoặc xoá ngày sinh người ấy.");
@@ -206,8 +210,8 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         gioi_tinh: gioiTinh,
         gio_sinh: coGio ? gioSinh.trim() : null,
         do_tin_gio: coGio ? "exact" : "unknown",
-        // Mã tỉnh / "nuoc_ngoai" + mã thành phố — engine đổi giờ, lịch âm theo nơi sinh như lá số Tử vi.
-        ...(coGio && maNoiSinh(noiSinh) ? {
+        // Mã tỉnh / "nuoc_ngoai" + mã thành phố — engine đổi giờ (khi có giờ) và chọn lịch âm / kinh tuyến theo nơi sinh.
+        ...(maNoiSinh(noiSinh) ? {
           noi_sinh: noiSinh.tinh,
           ...(noiSinh.tinh === NUOC_NGOAI ? { mui_gio: noiSinh.ngoai } : {}),
           ...(noiSinh.vung ? { vung: noiSinh.vung } : {}),
@@ -272,11 +276,11 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           ))}
         </div>
 
-        {/* BẬC 1: CHỈ CẦN NGÀY SINH & GIỚI TÍNH */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {/* BẬC 1: NGÀY SINH, GIỚI TÍNH & NƠI SINH (tuỳ chọn — đổi lịch âm miền Nam trước 1975 / múi giờ nước ngoài) */}
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
             <label htmlFor="cv-ngay-sinh" className="block text-xs font-medium text-fg-muted">
-              Ngày sinh dương lịch (chưa biết giờ sinh vẫn xem được)
+              Ngày sinh dương lịch (chưa biết giờ vẫn xem được)
             </label>
             <input
               id="cv-ngay-sinh"
@@ -305,6 +309,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               <option value="nu">Nữ</option>
             </select>
           </div>
+          <ONoiSinhGon id="cv" nhan="Nơi sinh (đổi lịch âm, múi giờ)" giaTri={noiSinh} doi={setNoiSinh} en={false} />
         </div>
 
         {/* THANH MỞ BẬC 2 & BẬC 3 TUỲ CHỌN */}
@@ -338,19 +343,16 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         </div>
 
         {moBac2 && (
-          <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line/60 bg-bg/40 p-3.5 sm:grid-cols-2" data-testid="co-van-khung-bac-2">
-            <div>
-              <label htmlFor="cv-gio-sinh" className="block text-xs text-fg-muted">Giờ sinh chính xác (HH:MM)</label>
-              <input
-                id="cv-gio-sinh"
-                type="time"
-                value={gioSinh}
-                onChange={(e) => setGioSinh(e.target.value)}
-                data-testid="co-van-gio-sinh"
-                className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
-              />
-            </div>
-            <ONoiSinhGon id="cv" nhan="Nơi sinh (để đổi đúng giờ, lịch âm)" giaTri={noiSinh} doi={setNoiSinh} en={false} />
+          <div className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3.5 sm:max-w-xs" data-testid="co-van-khung-bac-2">
+            <label htmlFor="cv-gio-sinh" className="block text-xs text-fg-muted">Giờ sinh chính xác (HH:MM)</label>
+            <input
+              id="cv-gio-sinh"
+              type="time"
+              value={gioSinh}
+              onChange={(e) => setGioSinh(e.target.value)}
+              data-testid="co-van-gio-sinh"
+              className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
+            />
           </div>
         )}
 

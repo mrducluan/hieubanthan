@@ -28,10 +28,11 @@ def _nhan_en(x: dict) -> tuple[list[str], str]:
     return cong, truc_en
 
 
-def ngay_tot(viec: str, tu: dt.date, den: dt.date, ngay_sinh: dt.date, so: int) -> list[dict]:
+def ngay_tot(viec: str, tu: dt.date, den: dt.date, ngay_sinh: dt.date, so: int,
+             *, tz_lich: float | None = None) -> list[dict]:
     if tu > den:
         return []
-    ra = hl.chon_ngay(viec, tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day)["ngay"]
+    ra = hl.chon_ngay(viec, tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich)["ngay"]
     xep = sorted(enumerate(ra), key=lambda ix: (bool(ix[1].get("ky_dan_gian")), bool(ix[1].get("nhan_tap_quan")), ix[0]))
     chon = sorted((x for _, x in xep[:so]), key=lambda x: x["ngay"])
     if not ngon_ngu.la_viet():
