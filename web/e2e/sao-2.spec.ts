@@ -144,3 +144,33 @@ test("hỏi đáp: khách hết lượt → mời đăng nhập, khung chat báo
   await page.keyboard.press("Escape");
   await expect(page.getByText("Bạn đã dùng hết 3 câu hỏi miễn phí hôm nay.").last()).toBeVisible();
 });
+
+test("AUDIT-W2 (Bát tự SAO-2): xem trước khoá chương Năng lượng, mở khoá bằng Sao trả đủ nội dung", async ({ page }) => {
+  const BT_XEM_TRUOC = {
+    mo_dun: "battu", ket: "Kết.", trang_thai: "nhap_ai", dien_dat: "mau", so_khoa: 1,
+    chuong: [
+      { ma: "tong_quan", tieu_de: "Tổng quan Bát tự", doan: ["Đoạn mở miễn phí Bát tự."] },
+      { ma: "ngu_hanh", tieu_de: "Năng lượng ngũ hành", khoa: true, moi_xem: MOI("Ngũ hành của bạn thiên về chiều nào?") },
+    ],
+    phi: { sao: 10, ly_do: "xem_truoc", khoa: true, dang_nhap: true, so_du: 25, thuong_chao_mung: 10 },
+  };
+  const BT_DAY_DU = {
+    ...BT_XEM_TRUOC, so_khoa: 0, phi: { sao: 10, ly_do: "da_tru_sao", so_du: 15 },
+    chuong: [
+      { ma: "tong_quan", tieu_de: "Tổng quan Bát tự", doan: ["Đoạn mở miễn phí Bát tự."] },
+      { ma: "ngu_hanh", tieu_de: "Năng lượng ngũ hành", doan: ["Nội dung chương Năng lượng Bát tự đã mở."] },
+    ],
+  };
+  await page.route("**/api/luan-giai/phi*", (r) => r.fulfill({ json: { thu: true, gia: 10 } }));
+  await page.route("**/api/battu/luan-giai", (r) =>
+    r.request().headers()["x-mo-khoa"] === "1" ? r.fulfill({ json: BT_DAY_DU }) : r.fulfill({ json: BT_XEM_TRUOC }),
+  );
+  await napHoSo(page);
+  await page.goto("/bat-tu");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Đoạn mở miễn phí Bát tự.")).toBeVisible();
+  await expect(page.getByTestId("lg-phan-khoa")).toContainText("Ngũ hành của bạn thiên về chiều nào?");
+  await page.getByTestId("lg-mo-khoa").first().click();
+  await expect(page.getByText("Nội dung chương Năng lượng Bát tự đã mở.")).toBeVisible();
+  await expect(page.getByTestId("lg-phan-khoa")).toHaveCount(0);
+});
