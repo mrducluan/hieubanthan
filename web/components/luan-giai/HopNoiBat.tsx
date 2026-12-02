@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { useChuBaoCao } from "./chu-bao-cao";
 import { useCheDoDoc } from "./CheDoDoc";
 import { TEN_CHI_PHI, type CanCuSach, type HangLop, type Hop, type LoaiHop, type SachHop } from "./kieu";
-import { ChuHan } from "@/components/huyen-hoc/CauHan";
+import { CauHan, ChuHan } from "@/components/huyen-hoc/CauHan";
 
 /** Nhãn bản Việt (giữ để nơi khác dùng); hiển thị đọc theo ngôn ngữ qua `useChuBaoCao` (khoá loai.<loại>). */
 export const LOAI_HOP: Record<LoaiHop, { nhan: string; Icon: LucideIcon }> = {
@@ -35,8 +35,9 @@ export function ngayDuong(iso: string): string {
   return m ? `${Number(m[3])}/${Number(m[2])}/${m[1]}` : iso;
 }
 
-export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach }: {
+export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach, cauHan }: {
   canCu?: string[]; thuatNgu?: ThuatNgu[]; nho?: boolean; sach?: SachHop[]; canCuSach?: CanCuSach[];
+  cauHan?: { han: string; am?: string | null; sach?: string | null }[];
 }) {
   const [cheDo] = useCheDoDoc();
   const [mo, setMo] = useState(false);
@@ -45,7 +46,7 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach }: {
   }, [cheDo]);
   const id = useId();
   const c = useChuChung();
-  if (!canCu?.length && !sach?.length && !canCuSach?.length) return null;
+  if (!canCu?.length && !sach?.length && !canCuSach?.length && !cauHan?.length) return null;
   const ngan = [...new Set((canCuSach ?? []).map((x) => x.nguon_ngan))];
   return (
     <div className="mt-2" data-testid="vi-sao">
@@ -66,6 +67,7 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach }: {
       <div id={id} hidden={!mo} className="mt-1.5 space-y-2 border-l-2 border-line pl-3 text-xs leading-relaxed text-fg-faint print:block"
         data-testid="can-cu">
         {canCu?.length ? doanCoThuatNgu(canCu.join("\n\n"), thuatNgu) : null}
+        {cauHan?.map((x) => <CauHan key={`${x.han}|${x.sach ?? ""}`} han={x.han} am={x.am} sach={x.sach} ngoac />)}
         {canCuSach?.map((x) => (
           <div key={`${x.nguon}|${x.ten}`} className="rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-fg-muted" data-testid="can-cu-sach">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
