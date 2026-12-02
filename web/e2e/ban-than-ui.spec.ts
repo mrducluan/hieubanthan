@@ -67,7 +67,7 @@ test("Bản thân: 'Bảy cách nhìn về bạn' — mỗi môn một câu engi
   await expect(khoi.locator('[data-mang="chiem_tinh"]')).toContainText("Mặt Trời ở Kim Ngưu");
   await expect(khoi.locator('[data-mang="chiem_tinh"]')).toHaveAttribute("href", "/chiem-tinh");
   const api = (await (await request.post("/api/goi-y-cheo", { data: { mang_hien_tai: "ban_than", ngay: 17, thang: 5, nam: 1990, gio: "12:30", gioi_tinh: "nam", noi_sinh: "ha-noi", ho_ten: ["Nguyễn Đức Luân"] } })).json()) as { the: { mang: string; cau: string; can_them: string | null }[] };
-  expect(api.the).toHaveLength(8);
+  expect(api.the).toHaveLength(9);
   const tv = api.the.find((t) => t.mang === "tu_vi")!;
   expect(tv.can_them).toBeNull();
   await expect(khoi.locator('[data-mang="tu_vi"]').getByTestId("cach-nhin-cau")).toHaveText(tv.cau);
