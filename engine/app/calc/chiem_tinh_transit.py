@@ -183,15 +183,25 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
     lech_moc = _goc_ngan(bau_troi_nay["moc_tinh"]["kinh_do"], tt_goc["moc_tinh"]["kinh_do"])
     dang_jupiter_return = lech_moc <= 10.0 and tuoi_thuc >= 11.0
 
-    # Solar Return trong năm xem
-    t_sr = thoi_diem_solar_return(tt_goc["mat_troi"]["kinh_do"], ngay_xem.year, ns)
-    nha_mat_troi_sr = None
-    if natal["co_gio_sinh"]:
-        dv = natal["dau_vao_da_chuan"]
-        nha_sr = ctl.tinh_nha_va_truc(t_sr, dv["vi_do"], dv["kinh_do"], he_nha=natal["he_nha"])
-        nha_mat_troi_sr = ctl.nha_cua_kinh_do(
-            tt_goc["mat_troi"]["kinh_do"], [n["kinh_do"] for n in nha_sr["nha"]]
-        )
+    # Solar Return trong năm xem (và mốc năm kế tiếp khi thời điểm thực trong năm xem đã qua)
+    def _moc_sr(nam_sr: int) -> tuple[dt.datetime, dict]:
+        t = thoi_diem_solar_return(tt_goc["mat_troi"]["kinh_do"], nam_sr, ns)
+        nha_sr_so = None
+        if natal["co_gio_sinh"]:
+            dv = natal["dau_vao_da_chuan"]
+            nha_sr = ctl.tinh_nha_va_truc(t, dv["vi_do"], dv["kinh_do"], he_nha=natal["he_nha"])
+            nha_sr_so = ctl.nha_cua_kinh_do(
+                tt_goc["mat_troi"]["kinh_do"], [n["kinh_do"] for n in nha_sr["nha"]]
+            )
+        return t, {
+            "nam": nam_sr,
+            "thoi_diem_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "nha_mat_troi_solar_return": nha_sr_so,
+        }
+
+    t_sr, sr_nay = _moc_sr(ngay_xem.year)
+    da_qua_sr = t_sr < t_xem
+    sr_tiep = _moc_sr(ngay_xem.year + 1)[1] if (da_qua_sr and ngay_xem.year + 1 <= 2049) else None
 
     return {
         "ngay_xem": ngay_xem.isoformat(),
@@ -206,9 +216,9 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
             "goc_lech_moc_tinh": round(lech_moc, 2),
         },
         "solar_return": {
-            "nam": ngay_xem.year,
-            "thoi_diem_utc": t_sr.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "nha_mat_troi_solar_return": nha_mat_troi_sr,
+            **sr_nay,
+            "da_qua": da_qua_sr,
+            "tiep_theo": sr_tiep,
         },
         "goc_chieu_transit": ds_transit[:12],
         "thien_the_transit": bau_troi_nay,

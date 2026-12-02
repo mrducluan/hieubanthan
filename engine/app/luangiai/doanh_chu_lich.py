@@ -50,7 +50,8 @@ def _nhan(y: int, m: int) -> str:
 
 def lich_quyet_dinh_12_thang(ngay: int, thang: int, nam: int, gioi_tinh: str = "nam", gio: str | None = None,
                              cap_quan_ly: str = "chu_dn", muc_tieu: str = "tang_truong", nam_xem: int | None = None,
-                             tu: dt.date | None = None) -> dict:
+                             tu: dt.date | None = None, *, tz_lich: float | None = None,
+                             utc_lich: float | None = None) -> dict:
     k = kb()
     vi = ngon_ngu.la_viet()
     hom_nay = tu or hom_nay_vn()
@@ -63,11 +64,14 @@ def lich_quyet_dinh_12_thang(ngay: int, thang: int, nam: int, gioi_tinh: str = "
     ptb = None
     if gio:
         h, mi = (int(x) for x in gio.split(":"))
-        ptb = bt.phan_tich(bt._la_so({"lich": dt.datetime(nam, thang, ngay, h, mi), "gioi_tinh": gioi_tinh}))
+        sinh_bt = {"lich": dt.datetime(nam, thang, ngay, h, mi), "gioi_tinh": gioi_tinh}
+        if utc_lich is not None:
+            sinh_bt["utc_lich"] = utc_lich
+        ptb = bt.phan_tich(bt._la_so(sinh_bt))
 
     ds, dm, phong = [], [], []
     for y, m in _thang_tu(goc):
-        o = tgl.lop_thang(m, y, ns, quai, tu_ngay=hom_nay)
+        o = tgl.lop_thang(m, y, ns, quai, tu_ngay=hom_nay, tz_lich=tz_lich)
         tcn = tsmr.thang_ca_nhan(ngay, thang, y, m)
         muc_bt = cc_hien = None
         if ptb:
@@ -88,7 +92,7 @@ def lich_quyet_dinh_12_thang(ngay: int, thang: int, nam: int, gioi_tinh: str = "
         nl = k["nen_lam"][nhip]
         nen = (nl.get(muc_tieu) or nl["_"]) + k["cap"].get(cap_quan_ly, "")
         den = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
-        ngay_dep = ngay_tot(viec, max(dt.date(y, m, 1), hom_nay), den, ns, 3)
+        ngay_dep = ngay_tot(viec, max(dt.date(y, m, 1), hom_nay), den, ns, 3, tz_lich=tz_lich)
         lop = [{"ma": "thanso", "nhan": k["lop_thanso"], "tieu": k["thang_ca_nhan"][str(tcn)],
                 "loai": "thuan" if tcn in TS_THUAN else "can_bang" if tcn in TS_CHAM else "trung"}]
         if ptb:

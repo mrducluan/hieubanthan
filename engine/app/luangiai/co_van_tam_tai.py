@@ -257,6 +257,7 @@ def lap(
     do_tin_gio: str = "unknown",
     noi_sinh: str | None = None,
     tz_lich: float = 7.0,
+    utc_lich: float = 7.0,
     nha: dict | None = None,
     mat_bang: dict | None = None,
     doi_tac: dict | None = None,
@@ -304,7 +305,7 @@ def lap(
     lich = dcl.lich_quyet_dinh_12_thang(
         ngay=ngay_sinh.day, thang=ngay_sinh.month, nam=ngay_sinh.year, gioi_tinh=gioi_tinh,
         gio=gio_sinh if co_gio else None, muc_tieu=_MUC_TIEU[v.ma], tu=hom_nay,
-        nam_xem=nam_k if nam_k > hom_nay.year else None)
+        nam_xem=nam_k if nam_k > hom_nay.year else None, tz_lich=tz_lich, utc_lich=utc_lich)
     ds_thang = lich["muoi_hai_thang"]
     if nam_k == hom_nay.year and not khung["mac_dinh"]:
         trong_nam = [t for t in ds_thang if t["nam"] == nam_k]
@@ -323,12 +324,13 @@ def lap(
     if co_gio:
         hh, mm = (int(x) for x in str(gio_sinh).split(":"))
         lich_bt = dt.datetime(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, hh, mm)
-        ls_bt = bt_calc.la_so(lich_bt, gioi_tinh=gioi_tinh, co_gio=True)
-        sinh_bt = {"lich": lich_bt, "gioi_tinh": gioi_tinh, "gio_ty": "da_ty"}
+        ls_bt = bt_calc.la_so(lich_bt, gioi_tinh=gioi_tinh, utc_lich=utc_lich, co_gio=True)
+        sinh_bt = {"lich": lich_bt, "gioi_tinh": gioi_tinh, "gio_ty": "da_ty", "utc_lich": utc_lich}
         bc_bt = btd.lap(sinh_bt, hom_nay, ls=ls_bt)
         ch_bt = next((c for c in bc_bt["chuong"] if c["ma"] == m_kb["chuong_battu"] and c.get("muc")), None)
     else:
-        ls_bt = bt_calc.la_so(dt.datetime(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, 12, 0), gioi_tinh=gioi_tinh, co_gio=False)
+        ls_bt = bt_calc.la_so(dt.datetime(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, 12, 0),
+                              gioi_tinh=gioi_tinh, utc_lich=utc_lich, co_gio=False)
         ch_bt = None
     bd_nh, hanh_thieu = _bieu_do_tu_battu(ls_bt, co_gio=co_gio)
     hanh_ten = danh_sach([ten_kb.ten("hanh", h) for h in hanh_thieu])

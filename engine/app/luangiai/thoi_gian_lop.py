@@ -123,14 +123,15 @@ def phong_thuy_nam(nam: int, quai: str | None) -> dict | None:
                                                             chi_tiet=_chi_tiet(hop, tot, ten_yen))}
 
 
-def ngay_dep_thang(nam: int, thang: int, ngay_sinh: dt.date, so: int = 3, tu_ngay: dt.date | None = None) -> list[dict]:
+def ngay_dep_thang(nam: int, thang: int, ngay_sinh: dt.date, so: int = 3, tu_ngay: dt.date | None = None,
+                   *, tz_lich: float | None = None) -> list[dict]:
     from app.luangiai import hoang_lich as hl  # noqa: PLC0415
 
     tu = max(dt.date(nam, thang, 1), tu_ngay or dt.date.min)          # tháng đang đi: bỏ ngày đã qua
     den = dt.date(nam + (thang == 12), thang % 12 + 1, 1) - dt.timedelta(days=1)
     if tu > den:
         return []
-    kq = hl.chon_ngay("khai_truong", tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day)
+    kq = hl.chon_ngay("khai_truong", tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich)
     tot = [x for x in kq["ngay"] if not x.get("ky_dan_gian") and x.get("quan_he_tuoi") != "xung"
            and (x.get("hoang_dao") or len(x.get("diem_cong", [])) >= 2)]
     if len(tot) < so:                          # tháng ít ngày hoàng đạo → bổ sung ngày đủ điều kiện còn lại
@@ -146,15 +147,16 @@ def _dm(iso: str) -> str:
     return f"{int(d)}/{int(m)}"
 
 
-def lop_thang(thang: int, nam: int, ngay_sinh: dt.date, quai: str | None, tu_ngay: dt.date | None = None) -> dict:
+def lop_thang(thang: int, nam: int, ngay_sinh: dt.date, quai: str | None, tu_ngay: dt.date | None = None,
+              *, tz_lich: float | None = None) -> dict:
     from app.luangiai import tuoi_dan_gian as tdg  # noqa: PLC0415
 
     giua = dt.date(nam, thang, 15)
-    chi_tuoi = t.can_chi_nam(tdg.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day))[1]
+    chi_tuoi = t.can_chi_nam(tdg.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich))[1]
     pt = phong_thuy_thang(giua, quai)
     return {"thang": f"{thang}/{nam}", "chi_thang": pt["chi_thang"], "chi_tuoi": chi_tuoi,
             "con_giap": con_giap_thang(chi_tuoi, pt["chi_thang"]), "phong_thuy": pt,
-            "ngay_dep": ngay_dep_thang(nam, thang, ngay_sinh, tu_ngay=tu_ngay)}
+            "ngay_dep": ngay_dep_thang(nam, thang, ngay_sinh, tu_ngay=tu_ngay, tz_lich=tz_lich)}
 
 
 def hang_lop(o: dict, truoc: dict | None = None) -> list[dict]:
