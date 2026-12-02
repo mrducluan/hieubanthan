@@ -283,3 +283,31 @@ def test_cua_8_khong_nhan_nham_phuong_trong_tu_ghep():
     assert not re.search(p["Nam"], "人丁")
     assert re.search(p["Đông"], "放水宜在甲乙巨門方")    # hai chữ sơn cùng phía đi liền
     assert re.search(p["Bắc"], "正北坎方") and re.search(p["Bắc"], "壬字延年")
+
+
+def test_cua_3_app_kb_khong_co_lru_cache_hay_read_text_trai_phep():
+    """Khoá Cửa 3 (phần `app/kb/`) ngay trong CI: cấm `@lru_cache` / `read_text()` ngoài `ban_quyen.py`."""
+    kb_dir = Path(kp.ENGINE) / "app" / "kb"
+    loi: list[str] = []
+    for p in sorted(kb_dir.rglob("*.py")):
+        l_py, _ = kp.kiem_ast_py(p)
+        loi.extend(x for x in l_py if "lru_cache" in x or "read_text" in x)
+    assert not loi, loi
+
+
+def test_cua_4_toan_bo_ban_phu_en_khong_lot_dau_viet_hay_khoa_la():
+    """Khoá Cửa 4 ngay trong CI trên toàn bộ `engine/app/kb/data/en/*.json` thật (trước chỉ chạy trên tmp_path)."""
+    loi = kp.kiem_phu_en_kb(Path(kp.ENGINE) / "app" / "kb" / "data")
+    assert not loi, loi[:10]
+
+
+def test_cua_5_tan_suat_1000_la_tren_battu_bo_chu_that():
+    """Khoá Cửa 5 ngay trong CI trên detector Bát Tự thật (`battu_bo_chu`, 1.000 lá độc lập)."""
+    from app.luangiai import battu_bo_chu as bbc
+
+    ty_le, vuot = kp.kiem_tan_suat_1000_la(
+        lambda pt: [s.ma for s in bbc.phat_hien_quy_tac(pt["ls"]["tru"], pt["than"])],
+        so_la=1000,
+    )
+    assert not vuot, vuot
+    assert len(ty_le) >= 10, f"Quá ít luật bắn trên 1.000 lá: {len(ty_le)}"
