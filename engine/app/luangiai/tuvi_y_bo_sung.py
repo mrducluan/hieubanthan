@@ -715,10 +715,15 @@ def _chi_vang(dk: dict) -> bool:
     return bool(cu_the) and cu_the <= _CHI_VANG
 
 
+# TUOI-16: cung nói về người bạn đời và con của chính người được xem.
+_CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
+
+
 def chuan_bi(ls: dict, gioi_tinh: str | None, nam_am_xem: int, nam_am_sinh: int, vh: dict | None = None,
-             so_nam: int = 10) -> dict:
+             so_nam: int = 10, nho: bool = False) -> dict:
     """Tìm mọi ý khớp lá số (năm đang xem + `so_nam − 1` năm sau, chỉ lớp lưu niên) — một lần cho cả báo cáo.
     Ý thành hộp / "Góc nhìn khác" chỉ trong `SO_NAM_Y` năm đầu; lý do SK-1 xét đủ `so_nam` năm.
+    `nho` (TUOI-16): người được xem chưa đủ 16 tuổi tròn — bỏ ý về hôn nhân / người bạn đời / con của chính người ấy.
     → {"nc", "khop": [{m, lop, cung, nam, chuong, w, nc}], "sk": {năm: [(lý do, căn cứ)]}}."""
     nc = ngu_canh_tu_la_so(ls, gioi_tinh, nam_am_xem, nam_am_sinh, vh)
     khop_ds, sk = [], {}
@@ -737,6 +742,11 @@ def chuan_bi(ls: dict, gioi_tinh: str | None, nam_am_xem: int, nam_am_sinh: int,
             m = {kk: v for kk, v in x.items() if not kk.startswith("_")}
             dk = m.get("dieu_kien") or {}
             cac_cung = list(dict.fromkeys(t for lp, t in ct if lp == lop))
+            # TUOI-16 (`nho` = chưa đủ 16 tuổi tròn): bỏ ý hôn nhân, ý KB gắn `chi_nguoi_lon`, ý nói về "người ấy",
+            # ý rơi vào Phu Thê / Tử Nữ.
+            if nho and (m["loai"] == "hon_nhan" or m.get("chi_nguoi_lon") or m.get("loi_nguoi_ay") or m.get("viec_nguoi_ay")
+                        or cung in _CUNG_NGUOI_LON or _CUNG_NGUOI_LON & set(cac_cung)):
+                continue
             # Ý theo SAO không ghi cung (vd "Cự Môn sáng / hãm") là nét của CON NGƯỜI khi sao ở Mệnh / cung an Thân; sao
             # nằm ở cung khác → chỉ làm giàu hộp của chính sao đó (không thành hộp mới ở một chương lạc chủ đề).
             chi_lam_giau = False

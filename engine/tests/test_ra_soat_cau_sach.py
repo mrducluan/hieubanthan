@@ -379,3 +379,44 @@ def test_phien_am_khop_so_chu_han():
         han = re.sub(r"[^㐀-鿿]", "", m["han"])
         am = re.findall(r"[^\s,.;:?!]+", m["am"])
         assert len(han) == len(am), (m["han"], m["am"], len(han), len(am))
+
+
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_tuoi16_tu_vi_cung_luat_bat_tu(nn):
+    """TUOI-16 hai môn một luật: bài Tử vi của trẻ 15 tuổi (2010-12-20, xem 2026-06-01) không có chương "Tình yêu &
+    hôn nhân", không có dòng lưu ý tình cảm / con cái, chương gia đình không đọc cung Tử Nữ, chương đường bay không
+    lấy đường bay chạm Phu Thê / Tử Nữ, và lời (không tính "Vì sao nói vậy", thuật ngữ, dòng các giai đoạn sau 16 tuổi)
+    không nhắc vợ chồng / con cái. Người vừa đủ 16 tuổi giữ đủ."""
+    import json
+    cam = ("vợ chồng", "bạn đời", "con cái", "hôn nhân", "phối ngẫu", "người ấy") if nn == "vi" else (
+        "spouse", "marriage", "husband", "wife", "your children", "your partner")
+
+    def bai(ngay):
+        r = c.post("/v1/tuvi/luan-giai", json={"la_so": {"birth_date": ngay, "birth_time": "08:00", "gender": "nu"},
+                                               "ngay_xem": "2026-06-01"}, headers={"x-ngon-ngu": nn})
+        assert r.status_code == 200
+        return r.json()
+
+    d = bai("2010-12-20")
+    assert d["vai_doc"] == "cha_me"
+    assert "tinh_cam" not in [ch["ma"] for ch in d["chuong"]]
+    assert not ({"tinh_cam", "con_cai"} & {x["ma"] for x in d["luu_y_mang"]})
+
+    def boc(x):
+        if isinstance(x, dict):
+            return {k: boc(v) for k, v in x.items() if k not in ("can_cu", "thuat_ngu", "tieu_de_chuong")}
+        return [boc(v) for v in x] if isinstance(x, list) else x
+
+    for ch in d["chuong"]:
+        if ch["ma"] in ("cuoc_doi", "van_han"):      # dòng thời gian các giai đoạn / năm sau 16 tuổi: cho cha mẹ xem trước
+            continue
+        x = boc({k: v for k, v in ch.items() if not (ch["ma"] == "gia_dinh" and k == "tieu_de")})
+        van = json.dumps(x, ensure_ascii=False).lower()
+        assert not [w for w in cam if w in van], (nn, ch["ma"], [w for w in cam if w in van])
+    van = json.dumps(boc([d.get("cot_loi"), d.get("luu_y_mang")]), ensure_ascii=False).lower()
+    assert not [w for w in cam if w in van], (nn, [w for w in cam if w in van])
+
+    d16 = bai("2010-05-01")
+    assert d16["vai_doc"] == "ban_than"
+    assert "tinh_cam" in [ch["ma"] for ch in d16["chuong"]]
+    assert {"tinh_cam", "con_cai"} <= {x["ma"] for x in d16["luu_y_mang"]}

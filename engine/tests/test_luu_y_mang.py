@@ -71,7 +71,7 @@ def test_battu_co_khung():
 @pytest.mark.parametrize("ca", _G, ids=[f"{c['ngay']}-{c['ti']}-{c['gioi_tinh']}" for c in _G])
 def test_golden_tuvi(ca):
     bc = tds.lap({"ngay": dt.date.fromisoformat(ca["ngay"]), "ti": ca["ti"], "gioi_tinh": ca["gioi_tinh"]}, NGAY)
-    _kiem(bc["luu_y_mang"], "tuvi")
+    _kiem(bc["luu_y_mang"], "tuvi", bo_tre=bc.get("vai_doc") == "cha_me")
 
 
 @pytest.mark.parametrize("ca", _GB, ids=[c["id"] for c in _GB])

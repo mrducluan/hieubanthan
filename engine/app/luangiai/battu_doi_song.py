@@ -1837,6 +1837,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
             c = _chuong_loi_khuyen(ds, None, hoc)     # VH-1: chương tổng hợp không mang mức riêng
         else:
             c = _chuong_mang(ma, cm, pt, hoc, da_dung)
+        if _nho(tuoi):                                 # TUOI-16: trụ giờ là "con cái" — không nói với trẻ
+            dsc.bo_hop_nguoi_lon(c, frozenset({"gio_ngay_hop", "gio_ngay_xung"}))
         for h in c["hop"]:
             h["_ch"] = ma
         ds.append(c)

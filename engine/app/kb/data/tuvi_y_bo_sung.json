@@ -2400,6 +2400,7 @@
     },
     {
       "id": "yb.cap.sat_pha_tham_menh_nu",
+      "chi_nguoi_lon": true,
       "loai": "sao_cung",
       "dieu_kien": {
         "nhom": "Sát Phá Tham",
@@ -3612,6 +3613,7 @@
     },
     {
       "id": "yb.hoa.khoa_gap_ky_chon_mot",
+      "chi_nguoi_lon": true,
       "loai": "tu_hoa_cung",
       "dieu_kien": {
         "hoa_tat_ca": [
@@ -4015,6 +4017,7 @@
     },
     {
       "id": "yb.hon.dai_tieu_han_hong_loan",
+      "chi_nguoi_lon": true,
       "loai": "thoi_diem",
       "dieu_kien": {
         "sao_mot_trong": [
