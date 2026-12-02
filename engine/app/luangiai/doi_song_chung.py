@@ -6,6 +6,7 @@ tách câu, tầng HỌC (`trong_so` hạ hộp ≥ 100 phiếu & < 40% đúng; 
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 import unicodedata
 
@@ -151,6 +152,17 @@ def vai_doc(tuoi: int | None) -> dict:
 def nhan_co(ma: str) -> str:
     """Nhãn cờ tập quán theo ngôn ngữ lượt gọi (EN-ALL): bản Việt = `NHAN_CO`."""
     return L(f"co_dan_gian.{ma}", NHAN_CO[ma]) if ma in NHAN_CO else ma
+
+
+def tuoi_tron(d_sinh: dt.date | dt.datetime, ngay: dt.date) -> int:
+    """TUOI-16: tuổi tròn theo sinh nhật dương lịch tại `ngay` (kẹp >= 0)."""
+    return max(ngay.year - d_sinh.year - ((ngay.month, ngay.day) < (d_sinh.month, d_sinh.day)), 0)
+
+
+def tuoi_giong_nam(d_sinh: dt.date | dt.datetime, nam: int, nam0: int, ngay_xem: dt.date) -> int:
+    """TUOI-16: tuổi tròn bảo thủ dùng chọn giọng văn cho năm Bát tự `nam`.
+    Tại năm đang xem `nam0` khớp đúng tuổi tròn hôm nay; các năm trước/sau dịch đều ±1 mỗi năm (đơn điệu, không nhảy cóc)."""
+    return max(tuoi_tron(d_sinh, ngay_xem) + (nam - nam0), 0)
 
 
 def giai_doan_tuoi(tuoi: int) -> str:

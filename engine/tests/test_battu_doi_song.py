@@ -462,12 +462,17 @@ def test_golden_du_da_dang():
 
 @pytest.mark.parametrize("ca", _G, ids=[c["id"] for c in _G])
 def test_golden(ca):
-    b = toan_bo.battu(_sinh(ca), ngay_xem=dt.date.fromisoformat(ca["ngay_xem"]))
-    assert [c["ma"] for c in b["chuong"]] == THU_TU
+    sinh = _sinh(ca)
+    nx = dt.date.fromisoformat(ca["ngay_xem"])
+    b = toan_bo.battu(sinh, ngay_xem=nx)
+    tre = bt._nho(bt.dsc.tuoi_tron(sinh["lich"], nx))
+    thu_tu = [m for m in THU_TU if not (tre and m == "tinh_cam")]
+    assert [c["ma"] for c in b["chuong"]] == thu_tu
     tq = next(c for c in b["chuong"] if c["ma"] == "tong_quan")
     assert tq["than_do"]["muc"] == ca["than"]
     # golden giữ mức chấm của mảng "con người" (dùng chọn hộp); chương "Con người bạn" không hiện mức (Trục 1).
-    assert {c["ma"]: c["muc"] for c in b["chuong"]} == {**ca["muc"], "tong_quan": None}
+    muc_ky = {k: v for k, v in ca["muc"].items() if not (tre and k == "tinh_cam")}
+    assert {c["ma"]: c["muc"] for c in b["chuong"]} == {**muc_ky, "tong_quan": None}
     vh = next(c for c in b["chuong"] if c["ma"] == "van_han")
     assert [g["muc"] for g in vh["dong_nam"]] == ca["van_han_nam"]
     assert [g["muc"] for g in b["thoi_gian_bieu"]] == ca["dai_van"]
@@ -584,7 +589,11 @@ def test_muc_mang_hai_cach_tren_nhieu_la():
         sinh = {"lich": dt.datetime(rd.randint(1940, 2015), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23)),
                 "gioi_tinh": rd.choice(["nam", "nu"])}
         b = toan_bo.battu(sinh, ngay_xem=XEM)
+        tre = bt._nho(bt.dsc.tuoi_tron(sinh["lich"], XEM))
         for ma in _MANG_HAI_CACH:
+            if tre and ma == "tinh_cam":
+                assert all(c["ma"] != "tinh_cam" for c in b["chuong"])
+                continue
             c = _ch(b, ma)
             h = c["hai_cach_muc"]
             assert c["muc"] == _gop(h["cach_1"], h["cach_2"]), (sinh, ma)

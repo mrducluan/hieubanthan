@@ -27,8 +27,9 @@ _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_6
 _GB = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json").read_text("utf-8"))["cases"]
 
 
-def _kiem(ds: list[dict], mo_dun: str) -> None:
-    assert [r["ma"] for r in ds] == MA
+def _kiem(ds: list[dict], mo_dun: str, bo_tinh_cam: bool = False) -> None:
+    ma_ky = [m for m in MA if not (bo_tinh_cam and m == "tinh_cam")]
+    assert [r["ma"] for r in ds] == ma_ky
     for r in ds:
         assert r["ten"] and r["muc"] in ("thuan", "can_bang", "can_chu_dong") and r["nhan_muc"]
         assert r["luu_y"] and r["viec"] and r["tu_chuong"], r
@@ -73,9 +74,10 @@ def test_golden_tuvi(ca):
 
 @pytest.mark.parametrize("ca", _GB, ids=[c["id"] for c in _GB])
 def test_golden_battu(ca):
-    bc = bds.lap({"lich": dt.datetime.fromisoformat(ca["lich"]), "gioi_tinh": ca["gioi_tinh"], "gio_ty": ca.get("gio_ty", "da_ty")},
-                 dt.date.fromisoformat(ca["ngay_xem"]))
-    _kiem(bc["luu_y_mang"], "battu")
+    d0 = dt.datetime.fromisoformat(ca["lich"])
+    nx = dt.date.fromisoformat(ca["ngay_xem"])
+    bc = bds.lap({"lich": d0, "gioi_tinh": ca["gioi_tinh"], "gio_ty": ca.get("gio_ty", "da_ty")}, nx)
+    _kiem(bc["luu_y_mang"], "battu", bo_tinh_cam=bds._nho(bds.dsc.tuoi_tron(d0, nx)))
 
 
 def test_kb_du_moi_muc():

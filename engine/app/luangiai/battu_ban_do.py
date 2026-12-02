@@ -36,6 +36,7 @@ from app.kb.loi import danh_sach, hoa_dau
 from app.luangiai import battu_doi_chieu as dc
 from app.luangiai import battu_doi_song as bt
 from app.luangiai import battu_hien, hoan_canh
+from app.luangiai import doi_song_chung as dsc
 
 PHIEN_BAN = "ban_do_1"
 _TEP = "battu_ban_do_kb.json"
@@ -437,16 +438,17 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
     nam_cuoi = max(muc_nam) if muc_nam else nam0 + SO_NAM_TOI
     for n in range(nam_dau, nam_cuoi + 1):
         ln = mr_calc.luu_nien(ls, n)
-        tuoi = n - nam_sinh
+        tuoi = max(n - nam_sinh, 0)
+        tuoi_g = dsc.tuoi_giong_nam(sinh["lich"], n, nam0, ngay_xem)
         ch = _cham_nam(ln["can"], ln["chi"], ls, ln["quan_he"], 4)
         idx = next((k for k, d in enumerate(dv) if d["tu_nam"] <= n <= d["den_nam"]), None)
-        cd = kb_ds.van(ln["thap_than"], tuoi < config.TUOI_NGUOI_LON) or {}   # TUOI-16: năm còn nhỏ → chủ đề lời trẻ
-        cau = tg["nam"].format(nam=n, cc=f"{_t('can', ln['can'])} {_t('chi', ln['chi'])}", tuoi=max(tuoi, 0),
+        cd = kb_ds.van(ln["thap_than"], tuoi_g < config.TUOI_NGUOI_LON) or {}   # TUOI-16: giọng theo tuổi tròn bảo thủ
+        cau = tg["nam"].format(nam=n, cc=f"{_t('can', ln['can'])} {_t('chi', ln['chi'])}", tuoi=tuoi,
                                chu_de=cd.get("chu_de") or _t("thap_than", ln["thap_than"]))
         cau += tg["nam_cham"].format(n=len(ch)) if ch else tg["nam_khong"]
         x = {"nam": n, "can": ln["can"], "chi": ln["chi"], "thap_than": ln["thap_than"], "tuoi": tuoi, "dai_van": idx,
              "hanh_can": bt_calc._nh_can(ln["can"]), "hanh_chi": bt_calc.CHI_NH[bt_calc.CHI.index(ln["chi"])],
-             "qua": n < nam0, "cham": ch, "cau": cau, "chi_tiet": _cau_cham(ch, o_theo, lon and tuoi >= config.TUOI_NGUOI_LON)}
+             "qua": n < nam0, "cham": ch, "cau": cau, "chi_tiet": _cau_cham(ch, o_theo, tuoi_g >= config.TUOI_NGUOI_LON)}
         g = muc_nam.get(n)
         if g:   # năm nay + chín năm tới: đúng mức chương "Mười năm tới & điều nên tránh" (một nguồn)
             x.update({"muc": g["muc"], "nhan_muc": g["nhan_muc"], "mang": g.get("mang") or ""})
