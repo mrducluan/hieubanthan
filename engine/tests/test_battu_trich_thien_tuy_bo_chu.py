@@ -158,8 +158,8 @@ def _bo_la(hat: int | None) -> list[dict]:
 
 @pytest.mark.parametrize("hat", [None, 20261130, 7])
 def test_ty_le_kich_hoat_moi_luat_duoi_10_phan_tram_tren_1000_la_bang_than_that(hat):
-    """Đo bằng `phan_tich` thật (sức thân "manh"/"yeu"/"can_bang" của báo cáo) trên BA bộ lá dựng khác nhau — một bộ duy
-    nhất làm luật sát trần đỏ xanh theo bộ lá (Tứ Trụ hỗ hoán từng 10,1 % ở bộ khác, ≤ 10 % ở bộ test)."""
+    """Đo bằng `phan_tich` thật (sức thân "manh"/"yeu"/"can_bang" của báo cáo) trên BA bộ lá dựng khác nhau;
+    kiểm cả sàn (≥ 10 luật kích hoạt, tổng ≥ 150 lượt) lẫn trần (≤ 100/1000)."""
     from collections import Counter
     dem = Counter()
     for s in _bo_la(hat):
@@ -167,8 +167,32 @@ def test_ty_le_kich_hoat_moi_luat_duoi_10_phan_tram_tren_1000_la_bang_than_that(
         for ma in {sk.ma for sk in bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach"))}:
             dem[ma] += 1
     assert len(dem) >= 10, dem
+    assert sum(dem.values()) >= 150, f"Quá ít lượt kích hoạt tổng ({sum(dem.values())}): {dem}"
     for ma, so in dem.items():
-        assert so <= 100, f"Quy tắc {ma} kích hoạt quá rộng: {so}/1000 (bộ {hat})"
+        assert 1 <= so <= 100, f"Quy tắc {ma} kích hoạt ngoài biên 1..100: {so}/1000 (bộ {hat})"
+
+
+def test_ngay_bien_29_30_31_va_nam_nhuan_khong_loi():
+    """Phủ ngày biên 29/02 năm nhuận, 31/12, 01/01 và khoảng năm 1940–2025: engine chạy ổn và có luật kích hoạt."""
+    cac_ngay = [
+        dt.datetime(1940, 2, 29, 0), dt.datetime(1960, 12, 31, 23), dt.datetime(1984, 1, 1, 0),
+        dt.datetime(2000, 2, 29, 12), dt.datetime(2024, 2, 29, 18), dt.datetime(2025, 12, 31, 23),
+    ] + [dt.datetime(1940 + i * 2, (i % 12) + 1, 29 if (i % 12) != 1 else 28, (i * 5) % 24) for i in range(43)]
+    tong = 0
+    for lich in cac_ngay:
+        pt = btd.phan_tich(btd._la_so({"lich": lich, "gioi_tinh": "nam"}))
+        tong += len(bbc.phat_hien_quy_tac(bbc._lay_tru(pt), than=pt["than"], ngoai_cach=pt.get("ngoai_cach")))
+    assert tong >= 5
+
+
+def test_kim_thuy_thuong_quan_khong_khop_thang_suu():
+    """Tháng Sửu bản khí Kỷ Thổ là Ấn của Kim (không phải Kim Thủy Thương Quan): dù Nhật chủ Kim, có Thủy & Hỏa
+    trong tứ trụ vẫn KHÔNG được kích hoạt `kim_thuy_thuong_quan_dieu_hau_thanh`."""
+    tru_suu = _tru(("Canh", "Tý"), ("Kỷ", "Sửu"), ("Canh", "Tý"), ("Bính", "Ngọ"))
+    assert not _co("kim_thuy_thuong_quan_dieu_hau_thanh", tru_suu), "Tháng Sửu không được tính Kim Thủy Thương Quan"
+    # Đối chứng dương: đổi tháng sang Hợi (đúng thủy đông) → kích hoạt
+    tru_hoi = _tru(("Canh", "Tý"), ("Đinh", "Hợi"), ("Canh", "Tý"), ("Bính", "Ngọ"))
+    assert _co("kim_thuy_thuong_quan_dieu_hau_thanh", tru_hoi)
 
 
 def test_tue_van_theo_muc_nam_bd1b():

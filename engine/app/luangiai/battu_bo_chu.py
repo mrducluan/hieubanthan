@@ -128,7 +128,9 @@ def phat_hien_quy_tac(
         ket_qua.append(ccs.SuKienSach(ma=ma, chuong=chuong, su_kien=su_kien, mat=mat))
 
     # 1. Tòng Sát (tr. 120): ngoại cách Tòng Sát, hoặc tam hợp Quan Sát + Ấn bị hợp hoá thành Sát (ca Ngũ Đình Phương)
-    co_tam_hop_sat = all(c in chis for c in _TAM_HOP.get(h_quan, ()))
+    # Lưu ý: Thổ không có Tam Hợp trong `_TAM_HOP` → phải kiểm `bool(tam_hop_sat)` để tránh `all(()) == True` với nhật chủ Thủy.
+    tam_hop_sat = _TAM_HOP.get(h_quan)
+    co_tam_hop_sat = bool(tam_hop_sat) and all(c in chis for c in tam_hop_sat)
     an_bi_hop_hoa_sat = any(
         _NGU_HOP.get(frozenset((cans[i], cans[j]))) == h_quan
         and (nh_can[i] == h_an or nh_can[j] == h_an)

@@ -13,8 +13,8 @@ export function nguonCuaUrl(url: string, them: Record<string, string> = {}): "lu
   return ROUTE_BAO_CAO.some((d) => url.includes(d)) ? "luan_giai" : "hoi";
 }
 
-export async function postJson<T>(url: string, body: unknown, them: Record<string, string> = {}): Promise<T> {
-  const r = await fetchSao(url, { method: "POST", headers: { "content-type": "application/json", ...them }, body: JSON.stringify(body) },
+export async function postJson<T>(url: string, body: unknown, them: Record<string, string> = {}, signal?: AbortSignal): Promise<T> {
+  const r = await fetchSao(url, { method: "POST", headers: { "content-type": "application/json", ...them }, body: JSON.stringify(body), signal },
     nguonCuaUrl(url, them));
   const d = (await r.json().catch(() => ({}))) as T & { error?: string };
   if (!r.ok) throw new Error(d.error ?? (maNgonNguTrang() === "vi" ? "Chưa tính được lúc này." : "Could not work this out right now."));

@@ -272,7 +272,8 @@ def tra_loi(ma: str, nha: dict | None = None, sinh: dict | None = None, nguoi_2:
     if ma not in MA:
         raise ValueError("Không có câu hỏi này")
     nha = nha or {}
-    ngay = ngay_xem or dt.date.today()
+    from app import config  # noqa: PLC0415
+    ngay = ngay_xem or config.hom_nay_vn()
     nam_lx = hk.nam_theo_lap_xuan(dt.datetime(ngay.year, ngay.month, ngay.day, 5))        # 12:00 giờ VN
     from app.calc import lunar  # noqa: PLC0415
     from app.config import CALENDAR_MERIDIAN_TZ  # noqa: PLC0415

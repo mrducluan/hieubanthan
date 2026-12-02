@@ -11,8 +11,9 @@ Chỉ thống kê trên lá số mẫu — KHÔNG phải thống kê dân số; 
 """
 from __future__ import annotations
 
-import datetime as dt
 from pathlib import Path
+
+from app import config
 
 TEP = Path(__file__).parents[1] / "kb" / "data" / "dong_thuan_thong_ke.json"
 MUC = ("thuan", "can_bang", "can_chu_dong")
@@ -66,7 +67,7 @@ def thong_ke(ca: list[dict]) -> dict:
 def goi(ca: list[dict], *, nguon_la: str, sinh_boi: str) -> dict:
     return {"_sinh_boi": sinh_boi, "_ghi_chu": "Ý4 — đồng thuận Tử vi–Bát tự theo mảng trên lá số mẫu (không phải thống kê dân số). "
             "Chỉ cho người duyệt; không đổi mức / mã hộp. Sinh lại: scripts/dong_thuan_lien_mon.py",
-            "ngay": dt.date.today().isoformat(), "n": len(ca), "nguon_la": nguon_la, "nguong": NGUONG, "mang": thong_ke(ca)}
+            "ngay": config.hom_nay_vn().isoformat(), "n": len(ca), "nguon_la": nguon_la, "nguong": NGUONG, "mang": thong_ke(ca)}
 
 
 def muc_hai_mon(tv: dict, bt: dict) -> dict:

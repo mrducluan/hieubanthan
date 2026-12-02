@@ -3,7 +3,7 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-11-30 (việc mới nhất ở ngay dưới — PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-02 (việc mới nhất ở ngay dưới — AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
@@ -16,9 +16,14 @@
 - [ ] Đạt thì tạo kho riêng theo khuôn ở `docs/YEU-CAU-NAP-SACH-CACH-DOC.md` mục 2b (không đưa vào GitHub), đặt lên Render
       bằng Secret Files và đặt biến `KB_RIENG_DIR` trỏ tới thư mục ấy. Không cần sửa code; hết hạn thì engine tự tắt.
 
-## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 30/11/2026)
+## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 02/12/2026)
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
+
+### 0w. Gói vá P0 + P1 sau kiểm toán chuỗi PR #405–#421 (AUDIT-W1, 02/12/2026)
+
+- [ ] **Quy tắc deploy cho #421 (đính chính):** nếu Render (engine) chưa lên #421 thì nhớ **deploy WEB (Vercel) TRƯỚC, rồi mới tới ENGINE (Render)** — vì #421 đổi `chuong[].thuat_ngu` từ object sang mảng mã chuỗi (`thuat_ngu_bai`), web mới đọc được cả hai dạng còn web cũ sẽ lỗi `t.khop` nếu gặp engine #421. Với riêng PR AUDIT-W1 này thì deploy thứ tự nào cũng an toàn (không đổi schema/golden).
+- [ ] Không cần chạy migration mới (vẫn giữ nhắc chạy 0043 ở mục 0v dưới nếu chưa chạy).
 
 ### 0v. Sao hội viên hết hạn lệch giờ + phân kim ở thẻ "Nhà của tôi" (PR #416, 01/12/2026)
 

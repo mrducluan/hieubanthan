@@ -132,6 +132,36 @@ def test_loc_the_nguoi_lon_duoi_16_tuoi():
             assert not tcd._la_the_nguoi_lon(t), (nam, c["ma"], t)
 
 
+def test_ve_cua_ban_bon_nhanh_va_xuat_hien_tren_la_that():
+    """`_ve_cua_ban`: câu sách có cả Miếu/Vượng và Hãm → chỉ rõ lá số ứng với vế nào; câu 1 vế hoặc thiếu độ sáng → None."""
+    hai_ve = "入庙大吉，陷地凶"
+    assert "chỗ sáng (Miếu)" in (tcd._ve_cua_ban(hai_ve, "Thái Dương", "Miếu") or "")
+    assert "chỗ hãm" in (tcd._ve_cua_ban(hai_ve, "Thái Dương", "Hãm") or "")
+    assert "chưa thuộc hẳn vế nào" in (tcd._ve_cua_ban(hai_ve, "Thái Dương", "Bình") or "")
+    assert tcd._ve_cua_ban("入庙大吉", "Thái Dương", "Miếu") is None
+    assert tcd._ve_cua_ban(hai_ve, "Thái Dương", None) is None
+    co_ve = 0
+    for sinh in _mau_tv(60):
+        bc = tv.lap(sinh, NGAY_XEM)
+        co_ve += sum(1 for _, t in _the_tv(bc) if t["phai"] == "sach_xua" and (t.get("sach") or {}).get("cua_ban"))
+    assert co_ve >= 5, f"Quá ít thẻ sách xưa có cua_ban trên 60 lá: {co_ve}"
+
+
+def test_thu_tu_chuong_hoi_web_khop_engine():
+    """`web/lib/sao-xem-truoc.ts` giữ danh sách `THU_TU_CHUONG_HOI` cố định — phải khớp 1-1 thứ tự `CHUONG` của engine."""
+    from pathlib import Path
+    tep = Path(__file__).resolve().parents[2] / "web" / "lib" / "sao-xem-truoc.ts"
+    if not tep.exists():
+        pytest.skip("chỉ chạy khi có thư mục web/ cùng repo")
+    src = tep.read_text("utf-8")
+    for khoa, chuong in (("tuvi", tv.CHUONG), ("battu", bt.CHUONG)):
+        m = re.search(rf"{khoa}:\s*\[([^\]]+)\]", src)
+        assert m, f"Không tìm thấy THU_TU_CHUONG_HOI.{khoa} trong sao-xem-truoc.ts"
+        web_ds = re.findall(r'"([a-z0-9_]+)"', m.group(1))
+        eng_ds = [c[0] for c in chuong]
+        assert web_ds == eng_ds, f"Lệch thứ tự chương {khoa}: web={web_ds} != engine={eng_ds}"
+
+
 def test_trung_chau_cung_rong_va_tra_duoc_khi_co(monkeypatch):
     monkeypatch.setattr(tuvi_phai_kb, "_trung_chau_cung", lambda: {"tinh_he_cung": []})
     assert tuvi_phai_kb.tra_trung_chau_cung("Quan Lộc", ["Tham Lang"], "Dần") is None

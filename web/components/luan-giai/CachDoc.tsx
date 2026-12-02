@@ -10,7 +10,7 @@
 // tự bỏ, khối đang mở tự tải lại; nút In tải đủ thẻ trước khi in. Bài đã lưu mang sẵn thẻ nên không gọi.
 // Tự học trên máy (lib/cach-doc-hop): phái người đọc hay bấm "Đúng với mình" tự đứng trước; chọn tay ("Đọc trước", chỉ hiện
 // khi có từ 3 thẻ) thắng.
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown } from "lucide-react";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
@@ -87,13 +87,13 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
     io.observe(el);
     return () => io.disconnect();
   }, [canTai, daTai, ctx, chuong]);
-  const taiThe = () => {
+  const taiThe = useCallback(() => {
     if (!canTai || !ctx || trangThai === "dang" || daTai) return;
     setTrangThai("dang");
     ctx.tai(chuong).then((x) => setTrangThai(x?.the ? "cho" : "loi")).catch(() => setTrangThai("loi"));
-  };
+  }, [canTai, ctx, trangThai, daTai, chuong]);
   // Khối đang mở mà thẻ chưa có (vừa đổi báo cáo) → tự tải lại.
-  useEffect(() => { if (mo && canTai && !daTai && trangThai === "cho") taiThe(); });
+  useEffect(() => { if (mo && canTai && !daTai && trangThai === "cho") taiThe(); }, [mo, canTai, daTai, trangThai, taiThe]);
   useEffect(() => {
     setDauLuu(docDau(moDun));
     const nghe = () => setDauLuu(docDau(moDun));

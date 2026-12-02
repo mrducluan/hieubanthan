@@ -158,3 +158,37 @@ test("Tử vi: khối đóng có hướng từng cách; thẻ sách xưa ghi v�
     if (await k.locator('[data-phai="duong_bay"]').count()) await expect(k.getByTestId("cach-doc-the").first()).toHaveAttribute("data-phai", "duong_bay");
   }
 });
+
+test("AUDIT-W1: qua 0 giờ VN (/cach-doc trả 200 nhưng bỏ chương mở vào khoa[]) → lưu bài vẫn hiện cảnh báo thiếu thẻ", async ({ page }) => {
+  await page.route("**/api/luan-giai/tuy-chon", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ tu_luu_luan_giai: false }) }));
+  await page.route("**/api/luan-giai/luu", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "e2e-qua-0h" }) }));
+  let maBoQua = "";
+  await page.route("**/api/tuvi/luan-giai/cach-doc", async (r) => {
+    const res = await r.fetch();
+    const d = (await res.json()) as { chuong?: { ma: string; cach_doc: unknown }[]; khoa?: string[] };
+    const ds = d.chuong ?? [];
+    if (ds.length >= 2) {
+      maBoQua = ds[ds.length - 1]!.ma;
+      await r.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ chuong: ds.slice(0, -1), khoa: [...(d.khoa ?? []), maBoQua] }),
+      });
+      return;
+    }
+    await r.fulfill({ response: res });
+  });
+  const ds = await moBaoCao(page, "/tu-vi", "/api/tuvi/luan-giai");
+  const moCoThe = ds.filter((x) => !x.khoa && x.cach_doc);
+  test.skip(moCoThe.length < 2, "cần ít nhất 2 chương mở có khối Các cách đọc");
+  await page.getByTestId("luu-bai-luan").getByRole("button", { name: "Lưu vào tài khoản" }).click();
+  await expect(page.getByTestId("da-luu")).toBeVisible();
+  await expect(page.getByTestId("luu-thieu-cach-doc")).toBeVisible();
+  if (maBoQua) {
+    const ch = page.getByTestId(`lg-chuong-${maBoQua}`);
+    if ((await ch.getAttribute("data-mo")) !== "1") await ch.getByTestId("lg-mo-chuong").click();
+    await ch.getByTestId("cach-doc-mo").click();
+    await expect(ch.getByTestId("cach-doc-loi")).toBeVisible();
+    await expect(ch.getByTestId("cach-doc-loi").getByRole("button")).toHaveCount(0);
+  }
+});
