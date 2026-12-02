@@ -81,3 +81,12 @@ def test_cua_va_bep_doc_tu_ket_qua_luan_bo_cuc():
     m = pttv.phat_hien_trung_diep_2_5(_b_cua("Nam", 2, 6), "Đông", dt.date(2026, 6, 1), bc_luan=bc_luan)
     assert m is not None and "Nam" in m["su_kien"]
 
+
+def test_the_quai_nhan_tu_khoa_phep_cua_trach_ban():
+    """`huyen_khong.trach_ban(the_quai=True)` trả `phep == "the_quai"` (không có khoá `the_quai`) → phải bắt đúng nhánh thế quái."""
+    from app.calc import huyen_khong as hk
+    b_tq = hk.trach_ban(2024, "Tý", the_quai=True)
+    ma_1933, muc = pttv.phat_hien_ngoi_nha(b_tq, do=None)
+    assert ma_1933 == "the_quai" and muc is not None and muc["ten"]
+
+
