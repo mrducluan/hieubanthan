@@ -982,6 +982,8 @@ def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date,
         nhip = nhip3.lap(sinh, ngay_xem, sinh.get("luu_nguyet") or ln.MAC_DINH, ls=ls)
     except (ValueError, StopIteration):
         nhip = None
+    if nhip and nho:                                     # TUOI-16b: câu tóm ba tháng không gọi tên mảng con cái
+        nhip["tom_tat_3_thang"] = nhip3.tom_tat_ba_thang(nhip["thang"], nho=True)
     # NHIP-2: mỗi tháng đã có lời riêng (kết luận + việc nên làm theo cung tháng × mức) nên không còn gộp tháng.
     # Mã kiểm chứng theo CUNG tháng + mức + lý do đầu (trước đây theo số thứ tự tháng trong khung — vô nghĩa khi so).
     for i, t in enumerate((nhip or {}).get("thang", []), 1):
