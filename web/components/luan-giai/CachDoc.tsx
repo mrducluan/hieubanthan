@@ -121,9 +121,10 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   const yThem = (gnk?.y ?? []).filter((x) => !x.dang_xem_lai);
   const cacPhai = useMemo(() => [...new Map(the.map((t) => [t.phai, t.nhan])).entries()], [the]);
   const coPhai = (p: string | null | undefined) => (p && cacPhai.some(([x]) => x === p) ? p : null);
-  // Thứ tự ưu tiên: người đọc tự chọn > phái máy học được từ phiếu của chính họ > "cách chính" Bát tự (BT-DC).
-  const tuHoc = !coPhai(dauLuu) ? coPhai(hop) : null;
-  const dau = coPhai(dauLuu) ?? tuHoc ?? (cach && cd?.cach_phai?.[cach]) ?? null;
+  // Thứ tự ưu tiên: người đọc tự chọn ("Đọc trước") > "cách chính" Bát tự (BT-DC, lựa chọn chủ động) > tự học từ phiếu.
+  const cachPhai = coPhai(cach ? cd?.cach_phai?.[cach] : null);
+  const tuHoc = !coPhai(dauLuu) && !cachPhai ? coPhai(hop) : null;
+  const dau = coPhai(dauLuu) ?? cachPhai ?? tuHoc ?? null;
   const soThe = cd?.the ? the.length : daTai ? the.length : canTai ? (cd?.so_the ?? 0) : 0;
   if (!soThe && !yThem.length) return null;
   const ds = xepThe(the, dau);
@@ -145,7 +146,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
   // Câu miễn trách của sách xưa ghi MỘT lần cuối khối (trước lặp ở từng thẻ).
   const cauKet = [...new Set(dsHien.map((t) => t.sach?.cau_ket).filter((x): x is string => Boolean(x)))];
   return (
-    <section ref={khoiRef} className="mt-4 rounded-2xl border border-line/80 bg-surface/20 px-4 py-3" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
+    <section ref={khoiRef} className="mt-4 rounded-[20px] border border-line/80 bg-surface/20 p-3.5 sm:px-4 sm:py-3.5" data-testid="cach-doc" aria-label={c("cd2.tieu_de")}>
       <button type="button" aria-expanded={mo} aria-controls={id} data-testid="cach-doc-mo"
         onClick={() => {
           if (!mo) { ghi("chart_interacted", { mo_dun: moDun, kind: "cach_doc_mo", chuong, so_the: so }); taiThe(); }
@@ -153,22 +154,27 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         }}
         className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-medium text-fg hover:text-gold print:hidden">
         <BookOpen className="size-4 shrink-0 text-gold" aria-hidden />
-        <span className="flex-1">{c("cd2.tieu_de")} <span className="font-normal text-fg-faint">{c("cd2.so", { so: String(so) })}</span></span>
+        <span className="flex-1">{c("cd2.tieu_de")} <span className="font-normal tabular-nums text-fg-faint">{c("cd2.so", { so: String(so) })}</span></span>
         <ChevronDown className={cn("size-4 shrink-0 transition-transform motion-reduce:transition-none", mo && "rotate-180")} aria-hidden />
       </button>
       {!mo && tenPhai.length > 0 && (
-        <p className="mt-1 flex flex-wrap gap-1.5 print:hidden" data-testid="cach-doc-phai">
+        <p className="mt-1.5 flex flex-wrap gap-1.5 print:hidden" data-testid="cach-doc-phai">
           {tenPhai.map(({ nhan, chieu }) => (
-            <span key={nhan} data-chieu={chieu} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.7rem]",
+            <span key={nhan} data-chieu={chieu} className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs",
               chieu === "dan_ky_hon" ? "border-amber-500/40 text-amber-300" : chieu === "cung_chieu" ? "border-jade/40 text-jade" : "border-line text-fg-muted")}>
-              {nhan}{chieu && <span className="opacity-80">· {c(`cd2.${chieu}_ngan`)}</span>}
+              {chieu && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />}
+              {nhan}{chieu && <span className="opacity-85">· {c(`cd2.${chieu}_ngan`)}</span>}
             </span>
           ))}
         </p>
       )}
-      {cd?.gap_nhau && <p className="mt-1.5 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-gap">{cd.gap_nhau}</p>}
+      {cd?.gap_nhau && (
+        <p className="mt-2 rounded-r-lg border-l-2 border-gold/50 bg-gold/5 px-3 py-2 text-sm leading-relaxed text-fg-muted text-pretty" data-testid="cach-doc-gap">
+          {cd.gap_nhau}
+        </p>
+      )}
       <div id={id} hidden={!mo} className="print:block">
-        <p className="mt-2 text-xs leading-relaxed text-fg-faint">{c(cd?.gap_nhau ? "cd2.dan_ngan" : "cd2.dan")}</p>
+        <p className="mt-2.5 text-xs leading-relaxed text-fg-faint text-pretty">{c(cd?.gap_nhau ? "cd2.dan_ngan" : "cd2.dan")}</p>
         {nhanTuHoc && (
           <p className="mt-2 text-xs text-gold" data-testid="cach-doc-tu-hoc">{c("cd2.tu_hoc", { phai: nhanTuHoc })}</p>
         )}
@@ -178,7 +184,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
             <span className="text-xs text-fg-faint">{c("cd2.doc_truoc")}</span>
             {cacPhai.map(([p, nhan]) => (
               <button key={p} type="button" aria-pressed={dau === p} onClick={() => chonDau(p)} data-testid={`cach-doc-dau-${p}`}
-                className={cn("min-h-9 rounded-full border px-3 text-xs transition-colors",
+                className={cn("min-h-11 sm:min-h-9 rounded-full border px-3 text-xs transition-colors",
                   dau === p ? "border-gold bg-gold/15 font-semibold text-gold" : "border-line text-fg-muted hover:border-gold/60")}>
                 {nhan}
               </button>
@@ -189,50 +195,55 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
           <p className="mt-3 text-sm text-fg-faint" role="status" data-testid="cach-doc-dang-tai">{c("cd2.dang_tai")}</p>
         )}
         {canTai && !daTai && trangThai === "loi" && (
-          <p className="mt-3 text-sm text-fg-muted" role="status" data-testid="cach-doc-loi">
+          <p className="mt-3 flex flex-wrap items-center gap-x-1 text-sm text-fg-muted" role="status" data-testid="cach-doc-loi">
             {ctx?.khoa?.(chuong) ? (<>
-              {c("cd2.het_quyen")}{" "}
+              <span>{c("cd2.het_quyen")}</span>
               <button type="button" onClick={() => window.location.reload()} data-testid="cach-doc-tai-lai"
-                className="underline underline-offset-4 hover:text-gold">{c("cd2.tai_lai")}</button>
+                className="inline-flex min-h-11 sm:min-h-9 items-center px-1.5 underline underline-offset-4 hover:text-gold">{c("cd2.tai_lai")}</button>
             </>) : (<>
-              {c("cd2.loi_tai")}{" "}
-              <button type="button" onClick={taiThe} className="underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
+              <span>{c("cd2.loi_tai")}</span>
+              <button type="button" onClick={taiThe} className="inline-flex min-h-11 sm:min-h-9 items-center px-1.5 underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
             </>)}
           </p>
         )}
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-3.5 space-y-3">
           {dsHien.map((t) => {
             // Thẻ sách xưa: lời là câu trích của sách (có tên sao, cung) → hiện như trích dẫn, không in đậm thành "ý chính";
             // dòng "Ở lá số của bạn…" nói rõ lá số ứng với vế nào. Thẻ khác: câu đầu in đậm làm ý chính.
             const [y, con] = t.sach ? ["", t.loi] : tachCauDau(t.loi);
             const [trichSach, khuyen] = t.sach ? tachSach(t.loi) : ["", ""];
-            // Thuật ngữ + nguồn + chữ Hán chỉ ở "Vì sao nói vậy" — thân thẻ là lời đời thường (quy tắc lời luận giải).
+            // Thuật ngữ + nguồn + chữ Hán chỉ ở "Vì sao nói vậy" — chữ Hán đi qua CauHan (lang="zh-Hant" + phông Hán, RS-5).
             const viSao = [
               `${c("cd2.can_cu")} ${t.tieu_de}`,
-              ...(t.sach?.han ? [`«${t.sach.han}»${t.sach.am ? ` (${t.sach.am})` : ""}`] : []),
-              ...(t.trich?.han ? [`«${t.trich.han}» — ${t.trich.sach}`] : []),
               `${c("cd2.nguon")} ${t.nguon}${t.trang ? ` (${t.trang})` : ""}`,
               ...(t.can_cu ?? []),
             ];
+            const cauHan = [
+              ...(t.sach?.han ? [{ han: t.sach.han, am: t.sach.am ?? null, sach: null }] : []),
+              ...(t.trich?.han ? [{ han: t.trich.han, am: null, sach: t.trich.sach }] : []),
+            ];
+            const vienHuong = t.so_voi_muc === "dan_ky_hon" ? "border-l-[3px] border-l-amber-500/60"
+              : t.so_voi_muc === "cung_chieu" ? "border-l-[3px] border-l-jade/60" : "";
             return (
-              <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", t.xem_lai && "opacity-70")}
+              <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", vienHuong, t.xem_lai && "opacity-70")}
                 data-testid="cach-doc-the" data-phai={t.phai}>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[0.7rem] font-semibold text-gold">{t.nhan}</span>
+                  <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">{t.nhan}</span>
                   {t.so_voi_muc && (
-                    <span data-testid="cach-doc-so-voi" className={cn("rounded-full px-2 py-0.5 text-[0.7rem]",
+                    <span data-testid="cach-doc-so-voi" className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs",
                       t.so_voi_muc === "cung_chieu" ? "bg-jade/10 text-jade" : t.so_voi_muc === "dan_ky_hon" ? "bg-amber-500/10 text-amber-300" : "bg-surface text-fg-muted")}>
+                      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />
                       {c(`cd2.${t.so_voi_muc}`)}
                     </span>
                   )}
                 </div>
                 {t.xem_lai && <p className="mt-1 text-xs text-fg-faint">{c("cd2.xem_lai")}</p>}
-                {y && <p className="mt-2 font-medium leading-snug text-fg" data-testid="cach-doc-dau">{y}</p>}
+                {y && <p className="mt-2 font-medium leading-snug text-fg text-pretty" data-testid="cach-doc-dau">{y}</p>}
                 {t.sach ? (<>
-                  <p className="mt-2 border-l-2 border-gold/40 pl-3 text-sm leading-relaxed text-fg-muted" data-testid="cach-doc-sach">{trichSach}</p>
-                  {t.sach.cua_ban && <p className="mt-1.5 text-sm font-medium leading-relaxed text-fg" data-testid="cach-doc-cua-ban">{t.sach.cua_ban}</p>}
-                  {khuyen && <p className="mt-1.5 text-sm leading-relaxed text-fg">{khuyen}</p>}
-                </>) : con && <p className={cn("text-sm leading-relaxed", y ? "mt-1 text-fg-muted" : "mt-2 text-fg")}>{con}</p>}
+                  <p className="mt-2 border-l-2 border-gold/40 pl-3 text-sm leading-relaxed text-fg-muted text-pretty" data-testid="cach-doc-sach">{trichSach}</p>
+                  {t.sach.cua_ban && <p className="mt-1.5 text-sm font-medium leading-relaxed text-fg text-pretty" data-testid="cach-doc-cua-ban">{t.sach.cua_ban}</p>}
+                  {khuyen && <p className="mt-1.5 text-sm leading-relaxed text-fg text-pretty">{khuyen}</p>}
+                </>) : con && <p className={cn("text-sm leading-relaxed text-pretty", y ? "mt-1 text-fg-muted" : "mt-2 text-fg")}>{con}</p>}
                 {t.sach?.viec && <p className="mt-1.5 text-sm leading-relaxed text-fg"><b className="font-semibold">{c("thu")}</b> {t.sach.viec}</p>}
                 {t.trich?.y && (
                   <div className="mt-2 border-l-2 border-gold/40 pl-3 text-sm" data-testid="cach-doc-trich">
@@ -247,7 +258,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                     <p className="mt-1 text-xs text-fg-faint">{t.nguyen_van.giay_phep}{t.nguyen_van.trang ? ` · ${t.nguyen_van.trang}` : ""}</p>
                   </details>
                 )}
-                <ViSao canCu={viSao} thuatNgu={thuatNgu} nho />
+                <ViSao canCu={viSao} cauHan={cauHan.length ? cauHan : undefined} thuatNgu={thuatNgu} nho />
                 {!tat && (
                   <div className="pt-2">
                     <KiemChung loai="doi_song" mau={t.ma_mau} phai={t.phai_phieu} tyLe={tyLe[t.ma_mau]} gon cauHoi={c("cd2.dung_hoi")}

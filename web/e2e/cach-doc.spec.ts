@@ -99,6 +99,13 @@ test("Bát tự: chương Năng lượng có ba cách đọc, câu sách Cùng T
   expect(cd.the.map((t) => t.phai)).toEqual(["can_suc", "thang_sinh", "theo_mua"]);
   await expect(khoi.getByTestId("cach-doc-the")).toHaveCount(3);
   await expect(khoi.locator('[data-phai="theo_mua"] [data-testid="cach-doc-trich"]')).toContainText("Cùng Thông Bảo Giám");
+  // AUDIT-W3: chữ Hán trích dẫn trong "Vì sao nói vậy" đi qua CauHan (lang="zh-Hant") + nút "Đọc trước" ≥ 44px trên 390px.
+  const theoMua = khoi.locator('[data-phai="theo_mua"]');
+  await theoMua.getByTestId("vi-sao").getByRole("button").first().click();
+  await expect(theoMua.getByTestId("cau-han").locator('[lang="zh-Hant"]')).toBeVisible();
+  const nutDau = khoi.locator('[data-testid^="cach-doc-dau-"]').first();
+  const box = await nutDau.boundingBox();
+  expect(box && box.height).toBeGreaterThanOrEqual(44);
   const rong = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(rong).toBeLessThanOrEqual(0);
 });

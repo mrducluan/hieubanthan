@@ -113,6 +113,25 @@ def test_gap_nhau_chi_ghep_nhan():
     assert tcd.so_voi_muc("thuan", "can_bang") is None and tcd.so_voi_muc("trung_tinh", "thuan") is None
 
 
+def test_loc_the_nguoi_lon_duoi_16_tuoi():
+    assert tcd._la_the_nguoi_lon({"tieu_de": "X", "loi": "Dễ đa tình khi gặp đào hoa."})
+    assert tcd._la_the_nguoi_lon({"tieu_de": "Mẹ chồng nàng dâu", "loi": "Lời nhẹ."})
+    assert tcd._la_the_nguoi_lon({"tieu_de": "X", "loi": "Nguy cơ ly hôn nếu thiếu kiên nhẫn."})
+    assert not tcd._la_the_nguoi_lon({"tieu_de": "Học hành", "loi": "Chăm chỉ đọc sách sẽ tiến bộ đều."})
+    # Hồi quy trên lá <16 tuổi thật (2017-07-19, Tỵ, nam — có tổ hợp wtz_ss_46 chứa "đa tình" từng lọt qua regex cũ):
+    bc_17 = tv.lap({"ngay": dt.date(2017, 7, 19), "ti": 5, "gioi_tinh": "nam"}, NGAY_XEM)
+    assert all(t["ma_mau"] != "ds.tong_quan.cd.tc.wtz_ss_46" for _, t in _the_tv(bc_17))
+    # Không bao giờ để lại khối cach_doc rỗng thẻ sau khi lọc, và không còn từ khoá người lớn trên lá <16 tuổi
+    for nam in (2014, 2015, 2017, 2018, 2020):
+        bc = tv.lap({"ngay": dt.date(nam, 6, 15), "ti": 4, "gioi_tinh": "nu"}, NGAY_XEM)
+        for c in bc["chuong"]:
+            if "cach_doc" in c:
+                assert len(c["cach_doc"].get("the") or []) >= 1, (nam, c["ma"])
+        for c, t in _the_tv(bc):
+            assert c["ma"] != "tinh_cam"
+            assert not tcd._la_the_nguoi_lon(t), (nam, c["ma"], t)
+
+
 def test_ve_cua_ban_bon_nhanh_va_xuat_hien_tren_la_that():
     """`_ve_cua_ban`: câu sách có cả Miếu/Vượng và Hãm → chỉ rõ lá số ứng với vế nào; câu 1 vế hoặc thiếu độ sáng → None."""
     hai_ve = "入庙大吉，陷地凶"
