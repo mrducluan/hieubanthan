@@ -5,7 +5,7 @@ Tái sử dụng `doi_song_khuon.kiem_giong_van()`. Chạy trước khi push b�
     cd engine && PYTHONPATH=. .venv/bin/python scripts/kiem_pr_kb.py --diff origin/main
     cd engine && PYTHONPATH=. .venv/bin/python scripts/kiem_pr_kb.py --all
 
-6 cửa ải khóa các nhóm lỗi hệ thống từ bản review Đợt 2:
+8 cửa ải khóa các nhóm lỗi hệ thống từ bản review Đợt 2–3:
 1. `kiem_lo_ma_noi_bo` (fail-closed): quét MỌI chuỗi báo cáo (kể cả field mới tương lai), chỉ bỏ qua denylist
    khóa kỹ thuật tường minh + baseline nợ cũ trên `main` (`dang_di`, `sap_toi`, `da_qua`).
 2. `kiem_giong_phan_hung_va_bd1b`: bắt giọng phán hung (chỉ miễn đúng 1 câu cũ có sẵn trên `main` ở `dung_nguyen_ky_cuu`,
@@ -13,7 +13,9 @@ Tái sử dụng `doi_song_khuon.kiem_giong_van()`. Chạy trước khi push b�
 3. `kiem_ast_py`: AST check `except ...: pass`, `lru_cache`/`read_text` trong `app/kb/`, cảnh báo chuỗi EN cứng trong `app/luangiai/`.
 4. `kiem_phu_en_kb`: bản phủ `kb/data/en/*.json` — 0 dấu tiếng Việt & 0 khóa lạ ngoài bản gốc VI.
 5. `kiem_tan_suat_1000_la`: đo tần suất detector trên 1.000 lá Bát Tự thật (sức thân thật từ `phan_tich`, seed độc lập).
-6. `kiem_web_khong_regex_van_ban`: bắt `.tsx` dùng regex `^Theo`/`^Per` tách văn bản prose từ engine."""
+6. `kiem_web_khong_regex_van_ban`: bắt `.tsx` dùng regex `^Theo`/`^Per` tách văn bản prose từ engine.
+7. `kiem_han_do_loi_viet`: tên riêng/thuật ngữ đặc thù trong lời Việt (du niên Bát trạch, cửa Kỳ Môn) phải có chữ Hán đỡ trong cùng mục.
+8. `kiem_phuong_cau_han`: phía ghi trong trường `phuong` có cấu trúc phải có chữ phương/quái/sơn tương ứng trong câu Hán."""
 from __future__ import annotations
 
 import argparse
@@ -229,6 +231,12 @@ def kiem_ast_py(duong_dan: Path, dong_moi: set[int] | None = None) -> tuple[list
     return loi, canh_bao
 
 
+# Khóa mảng tra cứu tên cung nội bộ trong KB (không phải lời hiển thị cho người dùng bản Anh)
+_KHOA_EN_BO_QUA_DAU = frozenset({"cung_xem", "cung_con"})
+# Từ mượn tiếng Pháp nguyên văn trong sách A.E. Waite 1910 (Tarot) có dấu ê/é trùng regex dấu Việt
+_TU_PHAP_WAITE = ("_bien-être_", "_Métier_")
+
+
 def kiem_phu_en_kb(data_dir: Path, chi_tep: set[str] | None = None) -> list[str]:
     """Cửa 4: Kiểm bản phủ `kb/data/en/*.json` — 0 dấu tiếng Việt & 0 khóa lạ ngoài bản gốc VI."""
     en_dir = data_dir / "en"
@@ -236,9 +244,17 @@ def kiem_phu_en_kb(data_dir: Path, chi_tep: set[str] | None = None) -> list[str]
         return []
     loi: list[str] = []
 
-    def _so_khoa(goc: Any, phu: Any, duong: str, tep: str) -> None:
+    def _co_dau_viet(s: str) -> bool:
+        sach = s
+        for t in _TU_PHAP_WAITE:
+            sach = sach.replace(t, "")
+        return bool(_RE_VIET.search(sach))
+
+    def _so_khoa(goc: Any, phu: Any, duong: str, tep: str, khoa_cha: str = "") -> None:
+        if khoa_cha in _KHOA_EN_BO_QUA_DAU:
+            return
         if isinstance(phu, str):
-            if _RE_VIET.search(phu):
+            if _co_dau_viet(phu):
                 loi.append(f"en/{tep} lọt dấu tiếng Việt tại {duong}: {phu[:80]}")
             return
         if isinstance(phu, dict) and isinstance(goc, dict):
@@ -246,14 +262,18 @@ def kiem_phu_en_kb(data_dir: Path, chi_tep: set[str] | None = None) -> list[str]
                 if str(k).startswith("_"):
                     continue
                 if k not in goc:
+                    # Khóa chia số ít tiếng Anh (vd `co_dep_mot` đi kèm `co_dep` ở bản gốc VI) là hợp lệ
+                    if isinstance(k, str) and k.endswith("_mot") and k[:-4] in goc:
+                        _so_khoa(goc[k[:-4]], v, f"{duong}.{k}", tep, k)
+                        continue
                     loi.append(f"en/{tep} có khóa lạ `{k}` không tồn tại ở bản gốc tại {duong}")
                 else:
-                    _so_khoa(goc[k], v, f"{duong}.{k}", tep)
+                    _so_khoa(goc[k], v, f"{duong}.{k}", tep, k)
         elif isinstance(phu, list) and isinstance(goc, list):
             for i, v in enumerate(phu):
                 if i < len(goc):
-                    _so_khoa(goc[i], v, f"{duong}[{i}]", tep)
-                elif isinstance(v, str) and _RE_VIET.search(v):
+                    _so_khoa(goc[i], v, f"{duong}[{i}]", tep, khoa_cha)
+                elif isinstance(v, str) and _co_dau_viet(v):
                     loi.append(f"en/{tep} lọt dấu tiếng Việt tại {duong}[{i}]: {v[:80]}")
 
     for p in sorted(en_dir.glob("*.json")):
@@ -508,6 +528,7 @@ def main() -> int:
 
     if args.all or not args.diff:
         loi_chan.extend(kiem_mau_golden())
+        loi_chan.extend(kiem_phu_en_kb(ENGINE / "app" / "kb" / "data"))
         for p in sorted((ENGINE / "app" / "kb" / "data").rglob("*.json")):
             loi_chan.extend(kiem_han_do_loi_viet(p) + kiem_phuong_cau_han(p))
         loi_chan.extend(_kiem_bao_cao_mau())

@@ -79,7 +79,8 @@ def test_dong_doi_co_nghia_va_nhan_moc():
     for g in dd["giai_doan"]:
         assert g["nghia"] and g["nghia_thu_thach"]
     assert dd["buoc_ngoat"] and all(b["nhan"] for b in dd["buoc_ngoat"])
-    assert dd["hien_tai"]["nam"] == datetime.date.today().year
+    from app import config as _cfg
+    assert dd["hien_tai"]["nam"] == _cfg.hom_nay_vn().year
 
 
 # --------------------------- đối chiếu năm --------------------------- #

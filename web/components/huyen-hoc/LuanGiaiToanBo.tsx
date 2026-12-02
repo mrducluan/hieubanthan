@@ -27,7 +27,7 @@ import { doanCoThuatNgu, KhungGiaiNghia, type ThuatNgu } from "@/components/hoi/
 import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
 import { TaiCachDoc } from "@/components/luan-giai/CachDoc";
 import type { CachDoc as CachDocT } from "@/components/luan-giai/kieu";
-import { gopTheVaoBai } from "@/lib/cach-doc-gop";
+import { conThieuThe, gopTheVaoBai } from "@/lib/cach-doc-gop";
 import { LuuBaiLuan } from "@/components/luan-giai/LuuBaiLuan";
 import { laBaoCaoDoiSong } from "@/components/luan-giai/kieu";
 import { ChuQua } from "@/components/luan-giai/ChuQua";
@@ -86,12 +86,19 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     return () => { huy = true; };
   }, [maCua, en]);
   // Chỉ nhận phản hồi của lượt gọi mới nhất — đổi đầu vào (vd cách tính Đường đời) khi một lượt cũ còn bay thì lượt cũ
-  // về muộn không được ghi đè báo cáo mới.
+  // về muộn không được ghi đè báo cáo mới, đồng thời huỷ lượt fetch cũ bằng AbortController.
   const luot = useRef(0);
   const bcRef = useRef<BaoCao | null>(null);
   bcRef.current = bc;
+  // Gắn đúng `laSo` đã sinh ra `bc` hiện tại — tránh cửa sổ lệch khi `laSo` vừa đổi mà `tai()` mới chưa về.
+  const bcLaSoRef = useRef<{ bc: BaoCao | null; laSo: unknown }>({ bc: null, laSo: null });
+  const taiAcRef = useRef<AbortController | null>(null);
   const tai = async (moKhoa = false, tuDong = false, xemTruocTuDong = false) => {
     const so = ++luot.current;
+    taiAcRef.current?.abort();
+    const ac = new AbortController();
+    taiAcRef.current = ac;
+    const laSoGui = laSo;
     setDang(true); setLoi(null);
     if (moKhoa) {
       const saoThay = bcRef.current?.phi?.sao;
@@ -102,8 +109,9 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     try {
       // UD-1: gửi kèm giá người dùng đang thấy — ưu đãi hết giữa chừng thì máy chủ không trừ theo giá cao hơn.
       const giaThay = bcRef.current?.phi?.sao;
-      const d = await postJson<BaoCao>(duongDan, than ?? { la_so: laSo }, moKhoa ? { "x-mo-khoa": "1", ...(tuDong ? {} : { [MO_BAM]: "1" }), ...(giaThay ? { "x-gia-thay": String(giaThay) } : {}) } : {});
+      const d = await postJson<BaoCao>(duongDan, than ?? { la_so: laSoGui }, moKhoa ? { "x-mo-khoa": "1", ...(tuDong ? {} : { [MO_BAM]: "1" }), ...(giaThay ? { "x-gia-thay": String(giaThay) } : {}) } : {}, ac.signal);
       if (so !== luot.current) return;
+      bcLaSoRef.current = { bc: d, laSo: laSoGui };
       setBc(d);
       if (moKhoa || !d.so_khoa) xoaChoMo();
       if (moKhoa && d.phi.ly_do === "da_tru_sao") ghi("unlock_succeeded", { mo_dun: d.mo_dun, so_sao: d.phi.sao });
@@ -111,13 +119,13 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
       // Bản xem trước tự tải (bản đồ con số) đo riêng, không làm phồng tỉ lệ paywall của các mảng bấm mới mở.
       else if (d.so_khoa) ghi("paywall_viewed", { mo_dun: d.mo_dun, kind: xemTruocTuDong ? "luan_giai_tu_dong" : "luan_giai_toan_bo" });
     } catch (e) {
-      if (so !== luot.current) return;
+      if (so !== luot.current || ac.signal.aborted) return;
       const m = e instanceof Error ? e.message : "";
       setLoi(m && !en ? m : cg("lg.loi"));
       // Giá vừa đổi (ưu đãi kết thúc) → tải lại bản xem trước để thanh mở khoá hiện đúng giá mới; giữ lời báo.
       if (moKhoa && m.startsWith("Ưu đãi vừa kết thúc")) {
-        const moi = await postJson<BaoCao>(duongDan, than ?? { la_so: laSo }).catch(() => null);
-        if (moi && so === luot.current) setBc(moi);
+        const moi = await postJson<BaoCao>(duongDan, than ?? { la_so: laSoGui }, {}, ac.signal).catch(() => null);
+        if (moi && so === luot.current) { bcLaSoRef.current = { bc: moi, laSo: laSoGui }; setBc(moi); }
       }
     }
     finally { if (so === luot.current) setDang(false); }
@@ -155,23 +163,38 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   // CD-C · tải thẻ khi mở: một lượt gọi cho cả bài (máy chủ kiểm quyền chương), nhớ theo báo cáo đang hiện — mở khoá
   // xong (báo cáo mới) thì gọi lại; lỗi thì lượt sau thử lại. Chỉ Tử vi / Bát tự có khối này.
   const coTaiThe = /\/api\/(tuvi|battu)\/luan-giai$/.test(duongDan);
-  const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null }>({ bc: null, p: null });
-  // Thẻ đã tải, gắn với ĐÚNG báo cáo đã xin — báo cáo đổi (đổi lá số / trường phái / mở khoá) thì thẻ cũ không còn dùng.
-  const [theBai, setTheBai] = useState<{ bc: BaoCao | null; m: Record<string, CachDocT> } | null>(null);
-  const khoaRef = useRef<Set<string>>(new Set());
+  const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null; ac?: AbortController }>({ bc: null, p: null });
+  // Thẻ đã tải + danh sách chương khoá gắn ĐÚNG báo cáo đã xin — báo cáo đổi thì thẻ và trạng thái khoá cũ tự bỏ.
+  const [theBai, setTheBai] = useState<{ bc: BaoCao | null; m: Record<string, CachDocT>; khoa: Set<string> } | null>(null);
+  useEffect(() => () => {
+    taiAcRef.current?.abort();
+    theRef.current.ac?.abort();
+  }, []);
   const taiTatCaThe = useCallback((): Promise<Record<string, CachDocT>> => {
     const hien = bcRef.current;
     if (theRef.current.bc === hien && theRef.current.p) return theRef.current.p;
-    const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[]; khoa?: string[] }>(`${duongDan}/cach-doc`, { la_so: laSo })
-      .then((d) => { khoaRef.current = new Set(d.khoa ?? []); return Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc])); });
-    theRef.current = { bc: hien, p };
-    p.then((m) => setTheBai({ bc: hien, m }), () => { if (theRef.current.p === p) theRef.current.p = null; });
+    theRef.current.ac?.abort();
+    const ac = new AbortController();
+    const laSoDung = bcLaSoRef.current.bc === hien ? bcLaSoRef.current.laSo : laSo;
+    let khoaMoi = new Set<string>();
+    const p = postJson<{ chuong?: { ma: string; cach_doc: CachDocT }[]; khoa?: string[] }>(`${duongDan}/cach-doc`, { la_so: laSoDung }, {}, ac.signal)
+      .then((d) => {
+        khoaMoi = new Set(d.khoa ?? []);
+        return Object.fromEntries((d.chuong ?? []).map((c) => [c.ma, c.cach_doc]));
+      });
+    theRef.current = { bc: hien, p, ac };
+    p.then(
+      (m) => { if (theRef.current.p === p) setTheBai({ bc: hien, m, khoa: khoaMoi }); },
+      () => { if (theRef.current.p === p) theRef.current.p = null; },
+    );
     return p;
   }, [duongDan, laSo]);
   const taiMotChuong = useCallback(async (ma: string) => (await taiTatCaThe())[ma] ?? null, [taiTatCaThe]);
-  const ctxThe = useMemo(() => (coTaiThe ? { tai: taiMotChuong, the: theBai && theBai.bc === bc ? theBai.m : null,
-    khoa: (ma: string) => khoaRef.current.has(ma) } : null),
-    [coTaiThe, taiMotChuong, theBai, bc]);
+  const ctxThe = useMemo(() => (coTaiThe ? {
+    tai: taiMotChuong,
+    the: theBai && theBai.bc === bc ? theBai.m : null,
+    khoa: (ma: string) => Boolean(theBai && theBai.bc === bc && theBai.khoa.has(ma)),
+  } : null), [coTaiThe, taiMotChuong, theBai, bc]);
   // In / lưu PDF: thẻ "Các cách đọc khác" chỉ tải khi mở → tải đủ trước rồi mới in (lỗi thì vẫn in phần đã có).
   const inBai = useCallback(async () => {
     if (coTaiThe) {
@@ -180,12 +203,16 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
     }
     window.print();
   }, [coTaiThe, taiTatCaThe]);
-  // Bản lưu cần thẻ đầy đủ (bài lưu không có lá số để tải lại): lỗi thì thử thêm một lần; vẫn lỗi → vẫn lưu bài, báo thiếu.
+  // Bản lưu cần thẻ đầy đủ (bài lưu không có lá số để tải lại): lỗi mạng thử thêm một lần; vẫn lỗi hoặc qua 0 giờ VN
+  // máy chủ trả thiếu chương mở (`conThieuThe`) → vẫn lưu bài + gộp phần có, đồng thời bật `thieu` để báo người dùng.
   const chuanBiLuu = useCallback(async () => {
     if (!banLuu) return { noiDung: banLuu };
     let the: Record<string, CachDocT> | null = null;
     for (let lan = 0; lan < 2 && !the; lan++) the = await taiTatCaThe().catch(() => null);
-    return the ? { noiDung: gopTheVaoBai(banLuu, the) } : { noiDung: banLuu, thieu: true };
+    const thieu = conThieuThe(banLuu, the);
+    return the
+      ? { noiDung: gopTheVaoBai(banLuu, the), ...(thieu ? { thieu: true } : {}) }
+      : { noiDung: banLuu, thieu: true };
   }, [banLuu, taiTatCaThe]);
 
   if (!bc) {
