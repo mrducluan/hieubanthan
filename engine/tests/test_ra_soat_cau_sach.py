@@ -133,7 +133,7 @@ def test_tuoi16_bien_15_vs_16_battu_ban_do_va_doi_song():
     bc15 = battu_doi_song.lap(sinh_15, ngay_xem=nx)
     assert bc15["vai_doc"] == "cha_me"
     assert "tinh_cam" not in [ch["ma"] for ch in bc15["chuong"]]
-    assert "tinh_cam" not in [r["ma"] for r in bc15["luu_y_mang"]]
+    assert not ({"tinh_cam", "con_cai"} & {r["ma"] for r in bc15["luu_y_mang"]})
     vh15 = next(ch for ch in bc15["chuong"] if ch["ma"] == "van_han")
     assert "làm ra sản phẩm" not in vh15["dong_nam"][0]["y"].lower(), vh15["dong_nam"][0]["y"]
 
@@ -141,7 +141,38 @@ def test_tuoi16_bien_15_vs_16_battu_ban_do_va_doi_song():
     bc16 = battu_doi_song.lap(sinh_16, ngay_xem=nx)
     assert bc16["vai_doc"] == "ban_than"
     assert "tinh_cam" in [ch["ma"] for ch in bc16["chuong"]]
-    assert "tinh_cam" in [r["ma"] for r in bc16["luu_y_mang"]]
+    assert {"tinh_cam", "con_cai"} <= {r["ma"] for r in bc16["luu_y_mang"]}
+
+
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_tuoi16_quet_toan_bo_payload_battu_tre_khong_ro_phoi_ngau_con_cai(nn):
+    """Quét toàn bộ payload `/v1/battu/luan-giai` (VI + EN) cho trẻ 15 tuổi sinh cuối năm (2010-12-20 xem 2026-06-01):
+    chặn rò lời phối ngẫu / con cái ở phần hiện tại (`luu_y_mang`, `cot_loi`, `nam_nay`, `dong_nam[0]`, `chuong` hiện tại).
+    Allowlist có lý do: tên chương tĩnh `gia_dinh`, đại vận / năm tương lai >= 16 tuổi, và mục từ điển `thuat_ngu_bai`."""
+    import json
+    cam = ("vợ chồng", "bạn đời", "con cái", "hôn nhân", "phối ngẫu") if nn == "vi" else (
+        "spouse", "marriage", "husband", "wife", "having kids", "your children")
+    r = c.post("/v1/battu/luan-giai",
+               json={"la_so": {"birth_date": "2010-12-20", "birth_time": "10:00", "gender": "nam"}, "ngay_xem": "2026-06-01"},
+               headers={"x-ngon-ngu": nn})
+    assert r.status_code == 200
+    d = r.json()
+    assert not ({"tinh_cam", "con_cai"} & {x["ma"] for x in d["luu_y_mang"]})
+    # Quét mọi phần nói về hiện tại của trẻ (bỏ từ điển tĩnh `thuat_ngu_bai`, đại vận tương lai >=16t, năm tương lai >2026
+    # và tiêu đề tĩnh của chương `gia_dinh`).
+    phan_hien_tai = {
+        "cot_loi": d.get("cot_loi"),
+        "luu_y_mang": d.get("luu_y_mang"),
+        "nam_hien_tai": next(ch for ch in d["chuong"] if ch["ma"] == "van_han")["dong_nam"][0],
+        "nam_nay": next(ch for ch in d["chuong"] if ch["ma"] == "nam_nay"),
+        "chuong_khac": [
+            {k: v for k, v in ch.items() if not (ch["ma"] == "gia_dinh" and k == "tieu_de")}
+            for ch in d["chuong"] if ch["ma"] not in ("van_han", "nam_nay")
+        ],
+    }
+    van = json.dumps(phan_hien_tai, ensure_ascii=False).lower()
+    trung = [w for w in cam if w in van]
+    assert not trung, (nn, trung)
 
 
 def test_tuoi16_truoc_lap_xuan_tuoi_khong_am():

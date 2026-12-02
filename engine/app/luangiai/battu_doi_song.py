@@ -1854,7 +1854,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     tgb_ra = [{k: v for k, v in g.items() if k != "thap_than"} for g in tgb]
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415
     luu_y_mang = lym.dung(ds, "battu", muc_mang={k: v.get("muc") for k, v in cm.items() if isinstance(v, dict)},
-                          bo_mang={"tinh_cam"} if _nho(tuoi) else None)
+                          bo_mang={"tinh_cam", "con_cai"} if _nho(tuoi) else None)
     if bo_chu:    # Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937 — tóm ý có trang): nối dòng căn cứ nguyên cục & Tuế Vận động theo mức thật; không đổi mức / mã.
         from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415
         ds_dv = (pt["ls"].get("dai_van") or {}).get("ds") or []      # can chi gốc (mã Việt) — `tgb.cung` là chữ hiển thị theo ngôn ngữ
