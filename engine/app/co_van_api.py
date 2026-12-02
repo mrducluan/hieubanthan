@@ -75,21 +75,39 @@ def api_co_van(inp: CoVanIn) -> dict:
         ns = inp.doi_tac.ngay_sinh
         if hn.year - ns.year - ((hn.month, hn.day) < (ns.month, ns.day)) < config.TUOI_NGUOI_LON:
             raise HTTPException(422, detail="Người liên quan cần đủ 16 tuổi.")
-    ngay_sinh, gio_sinh, tz_lich = inp.ngay_sinh, inp.gio_sinh, config.CALENDAR_MERIDIAN_TZ
-    if inp.gio_sinh and inp.do_tin_gio != "unknown" and inp.noi_sinh:
-        dv = _DauVao(TuanTrietInput(birth_date=inp.ngay_sinh, birth_time=inp.gio_sinh, gender=inp.gioi_tinh,
-                                    noi_sinh=inp.noi_sinh, vung=inp.vung, mui_gio=inp.mui_gio))
-        lap_dt = dv.tb.calendar_dt
-        ngay_sinh, gio_sinh, tz_lich = lap_dt.date(), lap_dt.strftime("%H:%M"), dv.tz_lich
+    co_gio = bool(inp.gio_sinh and inp.do_tin_gio != "unknown")
+    ngay_sinh = inp.ngay_sinh
+    gio_sinh = inp.gio_sinh if co_gio else None
+    tz_lich = config.CALENDAR_MERIDIAN_TZ
+    utc_lich = config.CALENDAR_MERIDIAN_TZ
+    canh_bao: list[dict] = []
+    if inp.noi_sinh is not None or inp.vung is not None or inp.mui_gio is not None:
+        dv = _DauVao(TuanTrietInput(
+            birth_date=inp.ngay_sinh,
+            birth_time=inp.gio_sinh if co_gio and inp.gio_sinh else "12:00",
+            gender=inp.gioi_tinh,
+            noi_sinh=inp.noi_sinh,
+            vung=inp.vung,
+            mui_gio=inp.mui_gio,
+        ))
+        tz_lich, utc_lich = dv.tz_lich, dv.utc_lich
+        if co_gio:
+            lap_dt = dv.tb.calendar_dt
+            ngay_sinh, gio_sinh = lap_dt.date(), lap_dt.strftime("%H:%M")
+        if dv.nuoc_ngoai and dv.utc_noi_sinh is None:
+            canh_bao.append({"loai": "mui_gio_nuoc_ngoai", "chi_tiet": L("co.mui_gio_nuoc_ngoai", (
+                "Chưa khai múi giờ nơi sinh: Bát tự đang so mốc giao tiết theo giờ Việt Nam. Người sinh sát ngày giao tiết "
+                "(đầu tháng dương lịch) có thể lệch trụ tháng, trụ năm — khai múi giờ nơi sinh trong hồ sơ để tính đúng."))})
     try:
         kq = cv.lap(
             cau_hoi=inp.cau_hoi,
             ngay_sinh=ngay_sinh,
             gioi_tinh=inp.gioi_tinh,
             gio_sinh=gio_sinh,
-            do_tin_gio=inp.do_tin_gio if inp.gio_sinh else "unknown",
+            do_tin_gio=inp.do_tin_gio if co_gio else "unknown",
             noi_sinh=inp.noi_sinh,
             tz_lich=tz_lich,
+            utc_lich=utc_lich,
             nha=inp.nha.model_dump() if inp.nha else None,
             mat_bang=inp.mat_bang.model_dump() if inp.mat_bang else None,
             doi_tac=inp.doi_tac.model_dump() if inp.doi_tac else None,
@@ -100,7 +118,7 @@ def api_co_van(inp: CoVanIn) -> dict:
         raise _loi_an_sao(e)
     except ValueError as e:
         raise HTTPException(422, detail=str(e)) from e
-    return {"engine_version": ENGINE_VERSION, **kq}
+    return {"engine_version": ENGINE_VERSION, **kq, **({"co_canh_bao": canh_bao} if canh_bao else {})}
 
 
 TinhHuongSuVu = Literal[

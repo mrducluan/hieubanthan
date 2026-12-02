@@ -352,8 +352,12 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
             "noi_tiep": noi_tiep, "hop": hop, "goi_y": nen, "cau_tu_soi": tu_soi, "can_cu": can_cu}
 
 
-def tom_tat_ba_thang(ds: list[dict]) -> str:
-    """Một câu so ba tháng: "Tháng 9 thuận cho công việc; tháng 10 …; tháng 11 …." + tháng nên chọn để bắt đầu."""
+CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})      # TUOI-16b: mảng không nói với người dưới 16 tuổi
+
+
+def tom_tat_ba_thang(ds: list[dict], nho: bool = False) -> str:
+    """Một câu so ba tháng: "Tháng 9 thuận cho công việc; tháng 10 …; tháng 11 …." + tháng nên chọn để bắt đầu.
+    `nho` (TUOI-16b): người đọc chưa đủ 16 tuổi → không gọi tên mảng vợ chồng / con cái (cung Phu Thê, Tử Nữ)."""
     phan = []
     for t in ds:
         kl = t["tieu_de_thang"]
@@ -370,7 +374,7 @@ def tom_tat_ba_thang(ds: list[dict]) -> str:
     # Không tháng nào thuận: chỉ ra tháng nhẹ nhất (Bình trước Cần thận trọng, rồi tháng sớm hơn) + mảng có Lộc tháng.
     hang = sorted(ds, key=lambda t: (t["muc"] != "binh", t.get("diem_sang") is None))
     t = hang[0]
-    if not t.get("diem_sang"):
+    if not t.get("diem_sang") or (nho and t["diem_sang"] in CUNG_NGUOI_LON):
         return f"{s} {_bo_sung('khong_diem_sang', thang=nhan_thang(t))}"
     ma = "khong_thuan" if t["muc"] == "binh" else "ca_ba_can_than"
     return f"{s} {_bo_sung(ma, thang=nhan_thang(t), mang=mang(t['diem_sang']))}"

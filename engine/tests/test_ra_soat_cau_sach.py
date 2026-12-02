@@ -420,3 +420,13 @@ def test_tuoi16_tu_vi_cung_luat_bat_tu(nn):
     assert d16["vai_doc"] == "ban_than"
     assert "tinh_cam" in [ch["ma"] for ch in d16["chuong"]]
     assert {"tinh_cam", "con_cai"} <= {x["ma"] for x in d16["luu_y_mang"]}
+
+
+def test_tuoi16_ba_thang_khong_goi_ten_con_cai():
+    """TUOI-16b: câu tóm "Ba tháng tới" của trẻ không gọi tên mảng con cái khi tháng nhẹ nhất có Lộc ở cung Tử Nữ
+    (2011-01-03, nam, 01:00, xem 2026-06-01 — trước đây ra "…nhất là chuyện con cái, điều mình tạo ra")."""
+    r = c.post("/v1/tuvi/luan-giai", json={"la_so": {"birth_date": "2011-01-03", "birth_time": "01:00", "gender": "nam"},
+                                           "ngay_xem": "2026-06-01"})
+    nn = next(ch for ch in r.json()["chuong"] if ch["ma"] == "nam_nay")
+    van = " ".join(nn["doan"]).lower()
+    assert "ba tháng tới" in van and "con cái" not in van and "vợ chồng" not in van

@@ -71,12 +71,13 @@ def _thai(s: str) -> str:
     return ", ".join(cho)
 
 
-def tuoi(nam_sinh: int | None, thang_sinh: int | None = None, ngay_sinh: int | None = None) -> dict | None:
+def tuoi(nam_sinh: int | None, thang_sinh: int | None = None, ngay_sinh: int | None = None,
+         *, tz_lich: float | None = None) -> dict | None:
     if not nam_sinh:
         return None
     nam_am = nam_sinh
     if thang_sinh and ngay_sinh:
-        nam_am = lunar.solar_to_lunar(ngay_sinh, thang_sinh, nam_sinh, CALENDAR_MERIDIAN_TZ)[2]
+        nam_am = lunar.solar_to_lunar(ngay_sinh, thang_sinh, nam_sinh, tz_lich or CALENDAR_MERIDIAN_TZ)[2]
     can, chi = lunar.can_chi_nam(nam_am)
     return {"nam_am": nam_am, "can_chi": f"{can} {chi}", "han": hl.ZHI[lunar.CHI.index(chi)],
             "uoc_luong": not (thang_sinh and ngay_sinh)}
@@ -391,9 +392,9 @@ def thang(nam: int, thang_: int) -> dict:
 
 
 def chon_ngay(viec: str, tu: dt.date, den: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = None,
-              ngay_sinh: int | None = None) -> dict:
+              ngay_sinh: int | None = None, *, tz_lich: float | None = None) -> dict:
     v = _VIEC[viec]
-    t = tuoi(nam_sinh, thang_sinh, ngay_sinh)
+    t = tuoi(nam_sinh, thang_sinh, ngay_sinh, tz_lich=tz_lich)
     ra = []
     d = tu
     while d <= den:
