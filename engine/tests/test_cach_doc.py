@@ -113,6 +113,19 @@ def test_gap_nhau_chi_ghep_nhan():
     assert tcd.so_voi_muc("thuan", "can_bang") is None and tcd.so_voi_muc("trung_tinh", "thuan") is None
 
 
+def test_loc_the_nguoi_lon_duoi_16_tuoi():
+    assert tcd._la_the_nguoi_lon({"tieu_de": "X", "loi": "Dễ đa tình khi gặp đào hoa."})
+    assert tcd._la_the_nguoi_lon({"tieu_de": "Mẹ chồng nàng dâu", "loi": "Lời nhẹ."})
+    assert tcd._la_the_nguoi_lon({"tieu_de": "X", "loi": "Nguy cơ ly hôn nếu thiếu kiên nhẫn."})
+    assert not tcd._la_the_nguoi_lon({"tieu_de": "Học hành", "loi": "Chăm chỉ đọc sách sẽ tiến bộ đều."})
+    # Tích hợp trên lá <16 tuổi thật: mọi thẻ sống sót không được chứa từ khoá người lớn và không có khối ở tinh_cam
+    for nam in (2015, 2018, 2020):
+        bc = tv.lap({"ngay": dt.date(nam, 6, 15), "ti": 4, "gioi_tinh": "nu"}, NGAY_XEM)
+        for c, t in _the_tv(bc):
+            assert c["ma"] != "tinh_cam"
+            assert not tcd._la_the_nguoi_lon(t), (nam, c["ma"], t)
+
+
 def test_trung_chau_cung_rong_va_tra_duoc_khi_co(monkeypatch):
     monkeypatch.setattr(tuvi_phai_kb, "_trung_chau_cung", lambda: {"tinh_he_cung": []})
     assert tuvi_phai_kb.tra_trung_chau_cung("Quan Lộc", ["Tham Lang"], "Dần") is None
