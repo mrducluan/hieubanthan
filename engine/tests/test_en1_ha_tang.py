@@ -54,5 +54,47 @@ def test_hom_nay_vn():
     assert config.hom_nay_vn() == vn
 
 
+def test_khong_dung_date_today_tran_trong_engine_app():
+    """EN-1: máy chủ chạy UTC → `date.today()` lệch 1 ngày từ 00:00–07:00 giờ VN. Mọi ngày mặc định trong `app/`
+    phải đi qua `config.hom_nay_vn()` (hoặc `datetime.now(tz=UTC+7)`)."""
+    import ast
+    from pathlib import Path
+
+    app_dir = Path(__file__).resolve().parents[1] / "app"
+    vi_pham: list[str] = []
+    for p in sorted(app_dir.rglob("*.py")):
+        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "today":
+                if isinstance(node.func.value, ast.Name) and node.func.value.id in ("date", "datetime"):
+                    vi_pham.append(f"{p.relative_to(app_dir)}:{node.lineno}")
+                elif isinstance(node.func.value, ast.Attribute) and node.func.value.attr in ("date", "datetime"):
+                    vi_pham.append(f"{p.relative_to(app_dir)}:{node.lineno}")
+    assert not vi_pham, f"Cấm gọi date.today()/datetime.today() trần (giờ UTC) trong engine/app: {vi_pham}"
+
+
+def test_hom_nay_vn_va_thanso_khop_nam_khi_giao_thua_utc_vn(monkeypatch):
+    """Tái hiện cửa sổ 17:00–24:00 UTC ngày 31/12 (= 00:00–07:00 ngày 01/01 giờ VN):
+    `config.hom_nay_vn().year` phải là 2027 và `thanso` phải trả 2027 (không phụ thuộc UTC `date.today()`)."""
+    from tests import test_thanso_chan_dung as tts
+
+    class _FakeDT(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            moc = dt.datetime(2026, 12, 31, 18, 0, 0, tzinfo=dt.timezone.utc)
+            return moc.astimezone(tz) if tz else moc.replace(tzinfo=None)
+
+    class _FakeDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 31)
+
+    monkeypatch.setattr(config, "_datetime", _FakeDT)
+    monkeypatch.setattr(tts.datetime, "date", _FakeDate)
+    assert config.hom_nay_vn() == dt.date(2027, 1, 1)
+    # Gọi trực tiếp test của Thần số dưới đồng hồ UTC 31/12 18:00 — phải qua (không so với UTC date.today())
+    tts.test_dong_doi_co_nghia_va_nhan_moc()
+
+
 def test_gioi_han_node():
     assert tuvi_an_sao._NODE_TOI_DA._initial_value >= 1
