@@ -1534,7 +1534,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
         else:
             c = _chuong_cung(ma, cung, cc, hoc, da_dung)
         if nho:
-            dsc.bo_hop_nguoi_lon(c, _MA_NGUOI_LON)
+            # hộp năm / giai đoạn của chương "Năm nay" đã dùng chủ đề trẻ (`_kd_tuoi`) → giữ; chỉ bỏ hộp tháng
+            dsc.bo_hop_nguoi_lon(c, _MA_NGUOI_LON, giu=("ds.nam_nay.luu_nien.", "ds.nam_nay.dai_han.",
+                                                        "ds.nam_nay.tieu_han."))
         for h in c["hop"]:
             h["_ch"] = ma
         ds.append(c)

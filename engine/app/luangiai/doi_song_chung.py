@@ -165,11 +165,12 @@ def tuoi_giong_nam(d_sinh: dt.date | dt.datetime, nam: int, nam0: int, ngay_xem:
     return max(tuoi_tron(d_sinh, ngay_xem) + (nam - nam0), 0)
 
 
-def bo_hop_nguoi_lon(c: dict, ma_cam: frozenset[str]) -> dict:
+def bo_hop_nguoi_lon(c: dict, ma_cam: frozenset[str], giu: tuple[str, ...] = ()) -> dict:
     """TUOI-16: bỏ hộp có mã kiểm chứng chứa một đoạn trong `ma_cam` (cung / trụ nói về người bạn đời, con của chính
     người được xem) khỏi chương của trẻ chưa đủ 16 tuổi. Theo MÃ, không theo chữ → bản Việt và bản dịch bỏ đúng cùng hộp.
-    Chỉ bỏ lời, mức chương đã chấm không đổi."""
-    c["hop"] = [h for h in c.get("hop") or [] if not (set(str(h.get("ma_mau") or "").split(".")) & ma_cam)]
+    Chỉ bỏ lời, mức chương đã chấm không đổi. `giu` = tiền tố mã luôn giữ (hộp đã đổi sang lời cho trẻ)."""
+    c["hop"] = [h for h in c.get("hop") or [] if str(h.get("ma_mau") or "").startswith(giu or ("\0",))
+                or not (set(str(h.get("ma_mau") or "").split(".")) & ma_cam)]
     return c
 
 
