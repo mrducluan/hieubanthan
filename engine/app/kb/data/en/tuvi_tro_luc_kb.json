@@ -1,0 +1,84 @@
+{
+  "school_id": "nam_phai_viet",
+  "source_id": "bien_tap_tuvi_tro_luc_2026",
+  "trang_thai": "nhap_ai_cho_duyet",
+  "can_cu_sach": "Based on classical Zi Wei auxiliary star-pair and flanking rules; opposite-palace borrowing for empty palaces and annual transit completion are editorial syntheses for practical reading.",
+  "cap": {
+    "ta_huu": {
+      "ten": "Zuo Fu – You Bi",
+      "nhan_doi_song": "Two-sided team backing",
+      "du_doi": "This area has balanced support from collaborators: delegate clearly on larger initiatives instead of carrying everything solo.",
+      "giap": "Both neighboring palaces cushion this area: you rarely have to navigate alone when you keep communication open.",
+      "don_tinh": "Help appears in stages, yet final coordination and key decisions still tend to land back on your desk.",
+      "canh_bao_sat": "Define roles and handoff boundaries early to prevent friction when pressure rises."
+    },
+    "khoi_viet": {
+      "ten": "Tian Kui – Tian Yue",
+      "nhan_doi_song": "Openings & quiet mentorship",
+      "du_doi": "Both visible opportunities and behind-the-scenes guidance reinforce each other when timely support matters.",
+      "giap": "Supportive mentors flank this area: asking experienced people for perspective at crossroads pays off quickly.",
+      "don_tinh": "A helpful opening arrives, though sponsorship may shift mid-course—stay proactive rather than relying on one patron.",
+      "canh_bao_sat": "Avoid vague promises; turn offers of help into clear next steps and timelines."
+    },
+    "xuong_khuc": {
+      "ten": "Wen Chang – Wen Qu",
+      "nhan_doi_song": "Structured logic & persuasion",
+      "du_doi": "Clear reasoning aligns with expressive sensitivity—well suited for deep study, writing, pitching, and diplomacy.",
+      "giap": "Both sides strengthen how you articulate ideas: thoughtful communication earns lasting credibility.",
+      "don_tinh": "Leans toward either formal structure or intuitive flair—double-check the quieter side before finalizing.",
+      "canh_bao_sat": "Review contracts, paperwork, and written terms carefully to avoid rushed misunderstandings."
+    },
+    "loc_ma": {
+      "ten": "Lu – Tian Ma",
+      "nhan_doi_song": "Movement into tangible yield",
+      "du_doi": "Expanding reach, traveling, or refreshing your workflow converts directly into real momentum and income.",
+      "giap": "Resources and adaptability flank this area: well-timed adjustments unlock measurable progress.",
+      "don_tinh": "Tends toward either steady reserves lacking momentum, or busy motion with thin retention.",
+      "canh_bao_sat": "Map your fallback plan and budget ceiling before committing to a major expansion."
+    },
+    "thai_toa": {
+      "ten": "San Tai – Ba Zuo",
+      "nhan_doi_song": "Orderly standing & credibility",
+      "du_doi": "Steady execution builds visible respect and a durable position within your organization or field.",
+      "giap": "Neighboring support adds poise and reliability: consistent follow-through carries you far without fanfare.",
+      "don_tinh": "Brings occasional visibility, though sustained milestones are needed to lock in lasting status.",
+      "canh_bao_sat": "Focus on tangible delivery rather than appearances."
+    },
+    "long_phuong": {
+      "ten": "Long Chi – Feng Ge",
+      "nhan_doi_song": "Craftsmanship & refined taste",
+      "du_doi": "Specialized skill and aesthetic judgment create a signature quality that is hard to replicate.",
+      "giap": "Both sides nurture depth of craft: attention to finish and quality builds long-term appeal.",
+      "don_tinh": "Shows a distinct knack in one niche, benefiting from broader polish to stand out fully.",
+      "canh_bao_sat": "Guard against over-polishing small details at the expense of overall delivery."
+    },
+    "dai_cao": {
+      "ten": "Tai Fu – Feng Gao",
+      "nhan_doi_song": "Recognition & credentials",
+      "du_doi": "Sustained effort translates readily into formal credentials, honors, or professional reputation.",
+      "giap": "Neighboring support amplifies visibility: document your track record so achievements speak clearly.",
+      "don_tinh": "Praise comes in bursts—share finished outcomes actively rather than working strictly behind the scenes.",
+      "canh_bao_sat": "Stay grounded when praised so recognition does not invite unnecessary rivalry."
+    },
+    "quang_quy": {
+      "ten": "En Guang – Tian Gui",
+      "nhan_doi_song": "Trust & loyal goodwill",
+      "du_doi": "Keeping your word builds a circle of trust; during tight moments, people step in out of genuine respect.",
+      "giap": "Steady goodwill buffers this area: sincere relationships act as a quiet long-term safety net.",
+      "don_tinh": "Personal rapport stays warm, yet keeping an independent backup plan helps during bigger shifts.",
+      "canh_bao_sat": "Practice polite boundaries so goodwill does not turn into over-committing."
+    }
+  },
+  "kich_hoat_nam": {
+    "loc_ma": "In {nam}, the missing counterpart ({sao_luu}) enters your {cung} axis: movement or strategic changes this year turn into tangible results more readily — still plan your way back first.",
+    "khoi_viet": "In {nam}, the missing guide star ({sao_luu}) aligns with your {cung} axis: a strong window to reach out, seek advice, or accept a timely opening.",
+    "xuong_khuc": "In {nam}, the missing clarity star ({sao_luu}) completes your {cung} axis: favorable for study, exams, proposals, or finalizing key documents."
+  },
+  "tong_hop": {
+    "noi_bat": "Your {cung} palace carries strong backing ({so_cap} matched pairs): delegate clearly to make full use of the support around you.",
+    "can_bang": "Your {cung} palace shows {so_cap} clear areas of backing: lean on those strengths while keeping clear boundaries where you act solo.",
+    "tu_ganh": "Your {cung} palace leans toward self-reliance ({so_don} standalone points): clear milestones and personal ownership work better than expecting others to carry the load.",
+    "yen_tinh": "Your {cung} palace has few paired auxiliary stars—outcomes here follow the main stars and each 10-year cycle."
+  },
+  "duoi_16": "For profiles under 16, this area is intentionally hidden to keep the focus on learning and healthy growth."
+}

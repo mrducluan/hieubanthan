@@ -100,8 +100,12 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
     return () => { huy = true; };
   }, [hoSo.ngay, hoSo.thang, hoSo.nam]);
 
-  // Chiêm tinh: cung Mặt Trời theo ngày sinh (+ giờ, vùng nơi sinh nếu có) — engine tra, web chỉ hiện. Không gửi tên.
+  // Chiêm tinh: engine mới trả sẵn thẻ "chiem_tinh" trong /goi-y-cheo (RS-4c, một nguồn với khối "Đọc tiếp về bạn") →
+  // dùng thẻ đó, không gọi thêm. Engine cũ chưa có thẻ → tra cung Mặt Trời như trước (ngày sinh + giờ, vùng; không gửi tên).
+  const theSao = the?.find((t) => t.mang === "chiem_tinh") ?? null;
+  const canTraSao = the !== null && !theSao;
   useEffect(() => {
+    if (!canTraSao) return;
     let huy = false;
     const coGio = Boolean(hoSo.gio && hoSo.do_tin_gio !== "unknown");
     fetch("/api/chiem-tinh/cung-hoang-dao", { method: "POST", headers: { "content-type": "application/json" },
@@ -109,7 +113,7 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
         ...(hoSo.vung === "south" ? { vung: "south" } : {}) }) })
       .then((r) => (r.ok ? (r.json() as Promise<CungSao>) : null)).then((j) => { if (!huy && j) setSao(j); }).catch(() => null);
     return () => { huy = true; };
-  }, [hoSo.ngay, hoSo.thang, hoSo.nam, hoSo.gio, hoSo.do_tin_gio, hoSo.vung]);
+  }, [canTraSao, hoSo.ngay, hoSo.thang, hoSo.nam, hoSo.gio, hoSo.do_tin_gio, hoSo.vung]);
 
   useEffect(() => {
     if (the && !daGhi.current) { daGhi.current = true; ghi("cross_cta_viewed", { tu: "ban_than", so_san_sang: the.filter((t) => MON.includes(t.mang as never) && !t.can_them).length }); }
@@ -127,7 +131,11 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
   o.push(daLatTarot && la
     ? { mang: "tarot", ten: "Tarot", nhan: `Lá hôm nay: ${la.ten}`, cau: la.y_xuoi, cta: "Rút bài cho một câu hỏi", duong: "/tarot", trang_thai: "Đã lật hôm nay", san_sang: true }
     : { mang: "tarot", ten: "Tarot", nhan: "Lá hôm nay đang úp", cau: "Mỗi ngày bạn có một lá Tarot riêng theo ngày sinh, luôn đọc xuôi. Lật ở trang Hôm nay cùng hai lá còn lại.", cta: "Lật ba lá hôm nay", duong: "/hom-nay#ba-la", trang_thai: "Chưa lật", san_sang: false });
-  if (sao) {
+  if (theSao) {
+    o.push({ mang: "chiem_tinh", ten: theSao.ten, nhan: theSao.nhan, cau: theSao.cau, cta: theSao.cta, duong: theSao.duong,
+      can_them: theSao.can_them, san_sang: !theSao.can_them,
+      trang_thai: theSao.can_them ? THIEU[theSao.can_them] ?? "Cần bổ sung hồ sơ" : theSao.ca_nhan ? "Sẵn sàng" : "Mở để xem" });
+  } else if (sao) {
     o.push(sao.cung
       ? { mang: "chiem_tinh", ten: "Chiêm tinh", nhan: `Mặt Trời ở ${sao.cung.ten} ${sao.cung.ky_hieu}\uFE0E`,
           cau: sao.diem_manh?.length ? `${sao.diem_manh[0]}. Bản đồ sao đủ giờ, nơi sinh còn cho biết Mặt Trăng và Cung Mọc.` : sao.cau,

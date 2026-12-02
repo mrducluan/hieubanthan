@@ -298,7 +298,8 @@ export function TuVi() {
 
             <div ref={chiTietRef} className="scroll-mt-20">
               <ChiTietCung ls={ls} chi={chiChon} phai={phaiDoSang} vanHan={lop.dai_han || lop.luu_nien ? vh : null} lop={lop}
-                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau} />
+                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau}
+                laSo={!khongBietGio ? laSoGoc : null} namXem={namXem} />
             </div>
             {lnm && lnm.nam_am === namXem ? (
               <LuuNguyet d={lnm} onHoi={hoi} onChonCung={xemCung} />

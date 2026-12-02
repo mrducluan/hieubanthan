@@ -18,7 +18,7 @@
 | Mảng | Có nguyên văn đối chiếu | Tóm ý cổ thư, chưa khớp từng câu | Tiên đề logic sách hiện đại (ghi trang) | Tập quán / truyền khẩu phổ thông | Ban biên tập soạn | Nháp AI chờ chủ dự án duyệt | Tệp kỹ thuật |
 |---|---|---|---|---|---|---|---|
 | Bát tự | 3 | 1 | 2 |  | 8 |  |  |
-| Tử vi | 1 | 3 | 4 | 5 | 8 |  |  |
+| Tử vi | 1 | 3 | 4 | 5 | 8 | 1 |  |
 | Kinh Dịch | 4 | 2 |  | 1 | 2 |  |  |
 | Phong thuỷ | 2 | 2 | 1 | 1 | 5 |  |  |
 | Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
@@ -123,6 +123,7 @@
 | Tử vi | `tuvi_sach_ghi.json` |  | Có nguyên văn đối chiếu | SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
 | Tử vi | `tuvi_sao_luu_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` |  | Tập quán / truyền khẩu phổ thông | TẠM TẮT khỏi bài luận (2026-11-30, chủ dự án) — 4 cách hiếm Nam phái (Kim Sán Quang Huy, Tài Ấm giáp Ấn, Cự Cơ Mão Dậu, Tham Hoả tứ mộ) rút ý từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang, 1956); số trang tr. 229–230 do người nạp ghi, chưa kiểm được bằng test (chưa có văn bản nguồn); Cự Cơ / Tham Hoả đọc ls['cach_cuc']; bản phủ en/ |
+| Tử vi | `tuvi_tro_luc_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Bản đồ trợ lực 12 cung (8 cặp sao đôi, giáp cung, sao lưu ghép mảnh) — nháp AI chờ duyệt |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` |  | Tiên đề logic sách hiện đại (ghi trang) | PR #320 (2026-11-20, phương án C): 60 tinh hệ — TÓM Ý theo Trung Châu phái (Vương Đình Chi, sách hiện đại còn bản quyền); không nguyên văn, giữ trang |
 | Tử vi | `tuvi_trung_chau_cung.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Việc A (2026-11-30): 660 tinh hệ theo 11 cung ngoài Mệnh — tóm ý từ Thâm tạo giảng nghĩa (Vương Đình Chi, bản lưu hành chữ Giản thể, tr. 366–595); chủ dự án đọc và duyệt 2026-11-30 → luat_tom_y |
 | Tử vi | `tuvi_tu_van_thai_tue.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Đợt 4: 6 nguyên tắc cốt lõi Tử Vân (Thái Tuế Nhập Quái · Tam Đại Tiên Hậu Thiên · Giáp Cung — ziwei-ziyun-kb) |

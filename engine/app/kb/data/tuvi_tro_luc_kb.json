@@ -1,0 +1,84 @@
+{
+  "school_id": "nam_phai_viet",
+  "source_id": "bien_tap_tuvi_tro_luc_2026",
+  "trang_thai": "nhap_ai_cho_duyet",
+  "can_cu_sach": "Dựa trên quy tắc hội sao đôi và kẹp hai bên của Tử Vi truyền thống; phần mượn sao cung đối cho cung không có chính tinh và kích hoạt theo sao lưu năm là tổng hợp biên tập để dễ ứng dụng.",
+  "cap": {
+    "ta_huu": {
+      "ten": "Tả Phù – Hữu Bật",
+      "nhan_doi_song": "Lực cộng sự hai phía",
+      "du_doi": "Mảng này có người đồng hành và phụ việc rõ ràng: việc lớn nên chia vai và chốt đầu mối sớm thay vì ôm hết một mình.",
+      "giap": "Hai cung kề bên cùng nâng đỡ cho mảng này: bạn ít khi phải xoay xở đơn độc, xung quanh có lớp đệm hỗ trợ nhịp nhàng.",
+      "don_tinh": "Có người phụ giúp từng chặng nhưng khâu quyết định cuối và giữ nhịp chung vẫn dễ dồn về tay bạn.",
+      "canh_bao_sat": "Cần thống nhất ranh giới trách nhiệm rõ ngay từ đầu để tránh bất đồng giữa chừng khi áp lực tăng."
+    },
+    "khoi_viet": {
+      "ten": "Thiên Khôi – Thiên Việt",
+      "nhan_doi_song": "Cơ hội & người dẫn lối",
+      "du_doi": "Vừa có cơ hội mở ra công khai, vừa có người đi trước sẵn lòng giới thiệu hoặc gỡ vướng phía sau đúng lúc cần.",
+      "giap": "Hai bên cung đang xét đều có quý nhân kẹp giữ: khi gặp ngã rẽ quan trọng, chủ động hỏi ý người có kinh nghiệm sẽ sáng lối nhanh.",
+      "don_tinh": "Có cơ hội tốt mở màn nhưng đầu mối nâng đỡ dễ đổi giữa chừng — nên giữ chủ động thay vì phụ thuộc vào một người duy nhất.",
+      "canh_bao_sat": "Tránh nhận lời hứa hẹn mơ hồ; mọi đề nghị hợp tác hoặc nâng đỡ nên có mốc cụ thể."
+    },
+    "xuong_khuc": {
+      "ten": "Văn Xương – Văn Khúc",
+      "nhan_doi_song": "Tư duy & khả năng thuyết phục",
+      "du_doi": "Lập luận bài bản đi liền cảm thụ tinh tế — rất lợi cho học sâu, viết lách, trình bày ý tưởng và đàm phán mềm.",
+      "giap": "Hai bên cung cùng nuôi dưỡng khả năng diễn đạt và phân tích: cách nói chuyện rõ ràng giúp bạn tạo được thiện cảm bền.",
+      "don_tinh": "Thiên mạnh về một vế — hoặc rất chặt chẽ về quy trình giấy tờ, hoặc giàu cảm xúc ứng biến — cần rà kỹ vế còn lại trước khi chốt.",
+      "canh_bao_sat": "Giấy tờ, hợp đồng và lời cam kết cần đọc kỹ từng chữ để tránh hiểu nhầm do vội vàng."
+    },
+    "loc_ma": {
+      "ten": "Lộc – Mã",
+      "nhan_doi_song": "Dịch chuyển sinh ra thành quả",
+      "du_doi": "Càng chủ động mở rộng thị trường, di chuyển hoặc đổi cách làm càng dễ tạo ra dòng thu và kết quả thực tế.",
+      "giap": "Hai bên cung tạo thế đẩy giữa nguồn lực và sự linh hoạt: thay đổi nhịp làm việc có tính toán sẽ mở ra bước tiến rõ.",
+      "don_tinh": "Dễ rơi vào một trong hai cực: giữ nguồn lực tại chỗ nhưng thiếu lực bật, hoặc chạy nhiều việc mà khó đọng lại thành quả rõ.",
+      "canh_bao_sat": "Trước khi mở rộng hoặc chi lớn, cần tính trước đường lui và điểm dừng để không hao sức vô ích."
+    },
+    "thai_toa": {
+      "ten": "Tam Thai – Bát Tọa",
+      "nhan_doi_song": "Nấc thang vị thế & uy tín",
+      "du_doi": "Bước tiến có trật tự, dễ xây dựng sự tôn trọng và chỗ đứng ổn định trong tập thể khi giữ đều chất lượng công việc.",
+      "giap": "Hai bên cung nâng đỡ dáng vẻ đĩnh đạc và độ tin cậy: giữ chữ tín đều đặn sẽ giúp bạn đi xa mà không cần phô trương.",
+      "don_tinh": "Có dấu ấn bề nổi từng lúc nhưng cần tích luỹ thành tích đều tay để tạo thành bước tiến vị thế bền vững.",
+      "canh_bao_sat": "Đừng quá bận tâm vào hình thức bên ngoài; kết quả thực tế mới là điểm tựa chắc nhất."
+    },
+    "long_phuong": {
+      "ten": "Long Trì – Phượng Các",
+      "nhan_doi_song": "Tay nghề sâu & gu thẩm mỹ",
+      "du_doi": "Tay nghề chuyên môn tinh tế và con mắt thẩm mỹ tốt tạo nên dấu ấn riêng khó thay thế.",
+      "giap": "Hai bên cung bồi đắp chiều sâu chuyên môn: đầu tư vào chất lượng sản phẩm và chi tiết nhỏ sẽ tạo sức hút dài hạn.",
+      "don_tinh": "Có nét khéo riêng ở một khía cạnh, nhưng cần rèn thêm tính hoàn thiện tổng thể để thành quả nổi bật hơn.",
+      "canh_bao_sat": "Tránh quá cầu toàn vào chi tiết nhỏ khiến tiến độ chung bị chậm lại."
+    },
+    "dai_cao": {
+      "ten": "Đài Phụ – Phong Cáo",
+      "nhan_doi_song": "Sự ghi nhận & chứng nhận năng lực",
+      "du_doi": "Công sức bỏ ra dễ được ghi nhận rõ ràng bằng danh vị, chứng chỉ hoặc uy tín nghề nghiệp được nhiều người biết tới.",
+      "giap": "Hai bên cung tạo lực đẩy về mặt danh tiếng: nên lưu lại hồ sơ công việc và thành quả để tăng sức nặng khi cần.",
+      "don_tinh": "Có lời khen từng đợt nhưng chưa đủ tạo hiệu ứng lan rộng — cần chủ động chia sẻ kết quả làm được thay vì làm âm thầm.",
+      "canh_bao_sat": "Giữ thái độ khiêm tốn khi được khen để tránh tạo áp lực so sánh không cần thiết."
+    },
+    "quang_quy": {
+      "ten": "Ân Quang – Thiên Quý",
+      "nhan_doi_song": "Chữ tín & sự nâng đỡ bền",
+      "du_doi": "Sống trọng tình nghĩa và giữ lời giúp bạn tích luỹ được mạng lưới tin cậy; lúc gặp việc khó thường có người vì nể trọng mà giúp.",
+      "giap": "Hai bên cung giữ nhịp thiện chí ổn định: cách đối nhân xử thế chân thành là tấm đệm an toàn dài hạn của bạn.",
+      "don_tinh": "Giữ được thiện cảm cá nhân tốt, nhưng khi gặp biến động lớn vẫn cần có phương án tự chủ song song.",
+      "canh_bao_sat": "Biết nói lời từ chối nhẹ nhàng khi quá sức để không tự ôm thêm rắc rối vì cả nể."
+    }
+  },
+  "kich_hoat_nam": {
+    "loc_ma": "Năm {nam}, mảnh ghép còn thiếu ({sao_luu}) đi vào đúng trục {cung}: nhịp dịch chuyển hoặc thay đổi cách làm trong năm nay dễ chuyển thành kết quả thực tế hơn — vẫn nên tính trước đường lui.",
+    "khoi_viet": "Năm {nam}, mảnh ghép người dẫn lối ({sao_luu}) hội về trục {cung}: rất thuận để chủ động kết nối, xin tham vấn hoặc nắm bắt một lời mời mở ra đúng lúc.",
+    "xuong_khuc": "Năm {nam}, mảnh ghép tư duy và diễn đạt ({sao_luu}) bổ khuyết cho trục {cung}: thuận lợi cho học thêm, thi cử, trình bày đề xuất hoặc chốt văn bản quan trọng."
+  },
+  "tong_hop": {
+    "noi_bat": "Cung {cung} có hệ trợ lực rất dày ({so_cap} cặp đủ đôi): đừng ôm việc một mình — hãy chia vai rõ để tận dụng tốt các điểm tựa sẵn có.",
+    "can_bang": "Cung {cung} có {so_cap} điểm trợ lực rõ rệt: hãy dựa vào các mảng đủ đôi và đặt nguyên tắc cụ thể ở những chỗ dễ phải tự gánh.",
+    "tu_ganh": "Cung {cung} thiên về tự lực ({so_don} điểm đơn lẻ): chủ động kế hoạch và chốt mốc bàn giao rõ ràng sẽ bền hơn là trông chờ người khác gánh hộ.",
+    "yen_tinh": "Cung {cung} không có nhiều cặp sao phụ nổi bật — chất lượng mảng này chủ yếu đi theo chính tinh bản cung và nhịp từng giai đoạn 10 năm."
+  },
+  "duoi_16": "Với người dưới 16 tuổi, hệ thống không mở phần phân tích trợ lực cho mảng này để giữ đúng trọng tâm học tập và trưởng thành."
+}
