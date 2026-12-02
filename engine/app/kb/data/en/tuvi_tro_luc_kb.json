@@ -1,7 +1,7 @@
 {
   "school_id": "nam_phai_viet",
   "source_id": "bien_tap_tuvi_tro_luc_2026",
-  "trang_thai": "nhap_ai",
+  "trang_thai": "nhap_ai_cho_duyet",
   "can_cu_sach": "Based on classical Zi Wei auxiliary star-pair and flanking rules; opposite-palace borrowing for empty palaces and annual transit completion are editorial syntheses for practical reading.",
   "cap": {
     "ta_huu": {
@@ -70,7 +70,7 @@
     }
   },
   "kich_hoat_nam": {
-    "loc_ma": "In {nam}, the missing counterpart ({sao_luu}) enters your {cung} axis: movement or strategic changes this year turn into tangible results much more readily.",
+    "loc_ma": "In {nam}, the missing counterpart ({sao_luu}) enters your {cung} axis: movement or strategic changes this year turn into tangible results more readily — still plan your way back first.",
     "khoi_viet": "In {nam}, the missing guide star ({sao_luu}) aligns with your {cung} axis: a strong window to reach out, seek advice, or accept a timely opening.",
     "xuong_khuc": "In {nam}, the missing clarity star ({sao_luu}) completes your {cung} axis: favorable for study, exams, proposals, or finalizing key documents."
   },

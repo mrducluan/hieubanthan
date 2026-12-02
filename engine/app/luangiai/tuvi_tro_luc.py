@@ -10,37 +10,14 @@ Nguyên tắc 1 nguồn chân lý:
 from __future__ import annotations
 
 import datetime as dt
-from app import ngon_ngu
-from app.kb import nap
+from app import config, ngon_ngu
+from app.kb import nap, ten as kb_ten
 
-_CUNG_EN = {
-    "Mệnh": "Life", "Phụ Mẫu": "Parents", "Phúc Đức": "Mental/Karma", "Điền Trạch": "Property",
-    "Quan Lộc": "Career", "Nô Bộc": "Peers", "Thiên Di": "Travel", "Tật Ách": "Health",
-    "Tài Bạch": "Wealth", "Tử Nữ": "Children", "Phu Thê": "Spouse", "Huynh Đệ": "Siblings",
-}
 _CUNG_SLUG = {
     "Mệnh": "menh", "Phụ Mẫu": "phu_mau", "Phúc Đức": "phuc_duc", "Điền Trạch": "dien_trach",
     "Quan Lộc": "quan_loc", "Nô Bộc": "no_boc", "Thiên Di": "thien_di", "Tật Ách": "tat_ach",
     "Tài Bạch": "tai_bach", "Tử Nữ": "tu_nu", "Phu Thê": "phu_the", "Huynh Đệ": "huynh_de",
 }
-_CHI_EN = {
-    "Tý": "Zi", "Sửu": "Chou", "Dần": "Yin", "Mão": "Mao", "Thìn": "Chen", "Tỵ": "Si",
-    "Ngọ": "Wu", "Mùi": "Wei", "Thân": "Shen", "Dậu": "You", "Tuất": "Xu", "Hợi": "Hai",
-}
-_SAO_EN = {
-    "Tả Phù": "Zuo Fu", "Hữu Bật": "You Bi",
-    "Thiên Khôi": "Tian Kui", "Thiên Việt": "Tian Yue",
-    "Văn Xương": "Wen Chang", "Văn Khúc": "Wen Qu",
-    "Lộc Tồn": "Lu Cun", "Hóa Lộc": "Hua Lu", "Thiên Mã": "Tian Ma",
-    "Tam Thai": "San Tai", "Bát Tọa": "Ba Zuo",
-    "Long Trì": "Long Chi", "Phụng Các": "Feng Ge", "Phượng Các": "Feng Ge",
-    "Đài Phụ": "Tai Fu", "Phong Cáo": "Feng Gao",
-    "Ân Quang": "En Guang", "Thiên Quý": "Tian Gui",
-    "Lưu Lộc": "Annual Lu Cun", "Lưu Mã": "Annual Tian Ma",
-    "Lưu Khôi": "Annual Tian Kui", "Lưu Việt": "Annual Tian Yue",
-    "Lưu Xương": "Annual Wen Chang", "Lưu Khúc": "Annual Wen Qu",
-}
-
 # (ma, nhom, tap_a, tap_b, dong_cung_bat_buoc)
 _CAP_8 = (
     ("ta_huu", "cot_loi", frozenset({"Tả Phù"}), frozenset({"Hữu Bật"}), False),
@@ -91,22 +68,27 @@ def _tat_ca_sao_cung(p: dict) -> tuple[set[str], list[str], set[str]]:
     return tap, chinh, sat
 
 
+# Tên hiển thị theo ngôn ngữ đi qua MỘT bảng tên riêng (`kb/ten.py`, QTE-2) — không bảng tên thứ hai trong mã.
 def _ten_cung(ten: str, viet: bool) -> str:
-    return ten if viet else _CUNG_EN.get(ten, ten)
+    return ten if viet else kb_ten.ten("cung", ten)
 
 
 def _ten_sao(ten: str, viet: bool) -> str:
-    return ten if viet else _SAO_EN.get(ten, ten)
+    if viet:
+        return ten
+    if ten.startswith("Lưu "):
+        return kb_ten.sao_luu(ten)
+    if ten == "Hóa Lộc":
+        return kb_ten.ten("hoa", "Lộc")
+    return kb_ten.ten("sao", "Phụng Các" if ten == "Phượng Các" else ten)
 
 
 def _ten_chi(chi: str, viet: bool) -> str:
-    return chi if viet else _CHI_EN.get(chi, chi)
+    return chi if viet else kb_ten.ten("chi", chi)
 
 
 def _chuan_cung(cung_muc_tieu: str) -> str:
-    c = "Tử Nữ" if cung_muc_tieu == "Tử Tức" else cung_muc_tieu
-    en_to_vi = {v.lower(): k for k, v in _CUNG_EN.items()}
-    return en_to_vi.get(c.lower(), c)
+    return "Tử Nữ" if cung_muc_tieu == "Tử Tức" else cung_muc_tieu
 
 
 def phan_tich_tro_luc_cung(
@@ -126,7 +108,9 @@ def phan_tich_tro_luc_cung(
         raise ValueError("Lá số không đủ 12 cung")
 
     cung_chuan = _chuan_cung(cung_muc_tieu)
-    p_goc = next((p for p in palaces if p.get("name") == cung_chuan), palaces[0])
+    p_goc = next((p for p in palaces if p.get("name") == cung_chuan), None)
+    if p_goc is None:
+        raise ValueError(f"Không có cung {cung_muc_tieu!r} trên lá số")
     ten_goc = p_goc["name"]
     ten_goc_hien = _ten_cung(ten_goc, viet)
 
@@ -282,7 +266,7 @@ def phan_tich_tro_luc_cung(
                 "loi": loi,
             })
 
-    # Killer feature: Kích hoạt theo năm xem + Dải Nhịp 5 Năm (sao lưu ghép mảnh còn thiếu cho đơn tinh bẩm sinh)
+    # Kích hoạt theo năm xem + Dải Nhịp 5 Năm (sao lưu ghép mảnh còn thiếu cho đơn tinh bẩm sinh)
     chi_sang_ten = {p["earthlyBranch"]: _ten_cung(p["name"], viet) for p in palaces}
 
     def _tinh_kich_hoat(sl_nam: dict | None, nam_n: int | None) -> list[dict]:
@@ -401,6 +385,7 @@ def phan_tich_tro_luc_cung(
     }
 
 
-def tinh_tuoi_duong(ngay_sinh: dt.date, nam_xem: int | None = None) -> int:
-    moc = dt.date(nam_xem, 6, 15) if nam_xem else dt.date.today()
+def tinh_tuoi_duong(ngay_sinh: dt.date, hom_nay: dt.date | None = None) -> int:
+    """Tuổi tròn theo sinh nhật (TUOI-16) tại `hom_nay` (mặc định hôm nay giờ Việt Nam)."""
+    moc = hom_nay or config.hom_nay_vn()
     return moc.year - ngay_sinh.year - ((moc.month, moc.day) < (ngay_sinh.month, ngay_sinh.day))

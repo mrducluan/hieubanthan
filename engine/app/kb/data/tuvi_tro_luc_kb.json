@@ -1,7 +1,7 @@
 {
   "school_id": "nam_phai_viet",
   "source_id": "bien_tap_tuvi_tro_luc_2026",
-  "trang_thai": "nhap_ai",
+  "trang_thai": "nhap_ai_cho_duyet",
   "can_cu_sach": "Dựa trên quy tắc hội sao đôi và kẹp hai bên của Tử Vi truyền thống; phần mượn sao cung đối cho cung không có chính tinh và kích hoạt theo sao lưu năm là tổng hợp biên tập để dễ ứng dụng.",
   "cap": {
     "ta_huu": {
@@ -70,7 +70,7 @@
     }
   },
   "kich_hoat_nam": {
-    "loc_ma": "Năm {nam}, mảnh ghép còn thiếu ({sao_luu}) đi vào đúng trục {cung}: nhịp dịch chuyển hoặc thay đổi cách làm trong năm nay dễ chuyển thành kết quả thực tế hơn hẳn mọi năm.",
+    "loc_ma": "Năm {nam}, mảnh ghép còn thiếu ({sao_luu}) đi vào đúng trục {cung}: nhịp dịch chuyển hoặc thay đổi cách làm trong năm nay dễ chuyển thành kết quả thực tế hơn — vẫn nên tính trước đường lui.",
     "khoi_viet": "Năm {nam}, mảnh ghép người dẫn lối ({sao_luu}) hội về trục {cung}: rất thuận để chủ động kết nối, xin tham vấn hoặc nắm bắt một lời mời mở ra đúng lúc.",
     "xuong_khuc": "Năm {nam}, mảnh ghép tư duy và diễn đạt ({sao_luu}) bổ khuyết cho trục {cung}: thuận lợi cho học thêm, thi cử, trình bày đề xuất hoặc chốt văn bản quan trọng."
   },

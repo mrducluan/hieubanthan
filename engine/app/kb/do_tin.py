@@ -110,6 +110,8 @@ SO: dict[str, dict] = {
     "tuvi_sao_luu_kb.json": {"mang": "tuvi", "muc": "truyen_thong"},
     "tuvi_y_bo_sung.json": {"mang": "tuvi", "muc": "truyen_thong", "ghi_chu": "rút ý lời giảng hiện đại, viết lại (TV-YBS)"},
     "tuvi_doi_song_kb.json": {"mang": "tuvi", "muc": "bien_tap"},
+    "tuvi_tro_luc_kb.json": {"mang": "tuvi", "muc": "nhap_ai_cho_duyet",
+                             "ghi_chu": "Bản đồ trợ lực 12 cung (8 cặp sao đôi, giáp cung, sao lưu ghép mảnh) — nháp AI chờ duyệt"},
     "tuvi_ban_do_kb.json": {"mang": "tuvi", "muc": "bien_tap",
                             "ghi_chu": "TV-BD1 Bản đồ 12 cung Tử vi: lời cung, tam phương, đường bay 2 chặng, năm — ban biên tập"},
     "battu_luan_hoi_kb.json": {"mang": "battu", "muc": "bien_tap", "ghi_chu": "lớp Luận theo câu hỏi Bát tự (LH-2)"},

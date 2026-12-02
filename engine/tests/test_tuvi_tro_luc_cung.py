@@ -13,7 +13,8 @@ import re
 from pathlib import Path
 
 from app import ngon_ngu
-from app.calc import tuvi_an_sao as az, tuvi_cach_cuc as cc, tuvi_doi_tinh as tl
+from app.calc import tuvi_an_sao as az, tuvi_cach_cuc as cc
+from app.luangiai import tuvi_tro_luc as tl
 from tests import _dau_ra as dr
 
 _G60 = json.loads((Path(__file__).resolve().parents[1] / "fixtures" / "golden" / "lasotuvi_60.json").read_text("utf-8"))["cases"]
