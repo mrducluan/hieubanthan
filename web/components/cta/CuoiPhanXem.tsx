@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BookOpenText, CalendarHeart, HeartHandshake, LockKeyhole, Sun, UserPlus } from "lucide-react";
+import { ArrowRight, BookOpenText, CalendarHeart, HeartHandshake, LockKeyhole, Orbit, Sun, UserPlus } from "lucide-react";
 import { BieuTuongManh } from "@/components/chia-se/TheBanDo";
 import { KhungTheBanDo, NutTheBanDo } from "@/components/chia-se/NutTheBanDo";
 import { UngHoThe } from "@/components/ung-ho/UngHoThe";
@@ -30,6 +30,7 @@ function BieuTuong({ ma, className }: { ma: string; className?: string }) {
   if (ma === "kinh_dich") return <BieuTuongManh ma="que" className={className} />;
   if (ma === "hop_doi") return <HeartHandshake className={className} aria-hidden />;
   if (ma === "xem_ngay") return <CalendarHeart className={className} aria-hidden />;
+  if (ma === "chiem_tinh") return <Orbit className={className} aria-hidden />;
   return <Sun className={className} aria-hidden />;
 }
 

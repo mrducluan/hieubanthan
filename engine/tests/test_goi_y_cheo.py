@@ -24,7 +24,7 @@ XEM = dt.date(2026, 10, 21)
 A = gy.HoSo(ngay=17, thang=5, nam=1990, gio="12:30", gioi_tinh="nam", ho_ten=["Nguyễn Đức Luân"], noi_sinh="ha-noi")
 B = gy.HoSo(ngay=3, thang=11, nam=1984, gio="06:10", gioi_tinh="nu", ho_ten=["Trần Thị Mai"], noi_sinh="tp-ho-chi-minh")
 THIEU = gy.HoSo(ngay=24, thang=10, nam=1988)                       # chỉ có ngày sinh
-CA_NHAN = ["than_so", "tu_vi", "bat_tu", "phong_thuy", "hop_doi", "hom_nay"]
+CA_NHAN = ["than_so", "tu_vi", "bat_tu", "phong_thuy", "chiem_tinh", "hop_doi", "hom_nay"]
 # Thuật ngữ không được nằm trong câu chính (chỉ ở nhãn `nhan`).
 THUAT_NGU = re.compile(
     r"nhật chủ|dụng thần|thập thần|chính tinh|cung Mệnh|cung phi|Miếu|Hãm|(?<!\w)[Hh]oá (?:Lộc|Quyền|Khoa|Kỵ)|hào động|"
@@ -216,3 +216,30 @@ def test_api_ban_do():
     assert r.status_code == 200, r.text
     assert r.json()["sao_menh"]["nhan"] == "Cự Môn"
     assert c.post("/v1/ban-do-5-mang", json={"thang": 5, "nam": 1990}).status_code == 422
+
+
+@pytest.mark.parametrize("trang_phu", tuple(gy.MANG_TRANG_PHU))
+def test_trang_moi_co_khoi_doc_tiep_va_chiem_tinh_giap_ranh_khuyet_gio(trang_phu: str):
+    c = TestClient(app)
+    viet_re = re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", re.I)
+    for h in ({}, {"X-Ngon-Ngu": "en"}):
+        r = c.post("/v1/goi-y-cheo", json={
+            "mang_hien_tai": trang_phu, "ngay": 17, "thang": 5, "nam": 1990, "gio": "12:30",
+            "gioi_tinh": "nam", "noi_sinh": "ha-noi", "ngay_xem": "2026-10-21",
+        }, headers=h)
+        assert r.status_code == 200, r.text
+        ma = [t["mang"] for t in r.json()["the"]]
+        assert trang_phu not in ma
+        if trang_phu != "chiem_tinh":
+            assert "chiem_tinh" in ma
+        if h:
+            assert not viet_re.search(r.text), r.text
+
+    # Sinh đúng ngày Mặt Trời chuyển cung (20/04/1990: Bạch Dương → Kim Ngưu) mà không nhớ giờ → không đoán cung, mời thêm giờ
+    r_giap = c.post("/v1/goi-y-cheo", json={
+        "mang_hien_tai": "tu_vi", "ngay": 20, "thang": 4, "nam": 1990, "do_tin_gio": "unknown", "ngay_xem": "2026-10-21",
+    })
+    assert r_giap.status_code == 200
+    the_ct = next(t for t in r_giap.json()["the"] if t["mang"] == "chiem_tinh")
+    assert the_ct["ca_nhan"] is False and the_ct["can_them"] == "gio"
+    assert "Bạch Dương" in the_ct["nhan"] and "Kim Ngưu" in the_ct["nhan"]
