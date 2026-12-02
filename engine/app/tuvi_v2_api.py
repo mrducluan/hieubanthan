@@ -270,3 +270,38 @@ def api_ban_do_tuvi(inp: BanDoTVInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
+
+
+# ------------------------------------------------------------------ Bản đồ Trợ lực & Kích hoạt theo năm (12 cung)
+class TroLucCungInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    la_so: TuanTrietInput
+    cung: str = Field(default="Mệnh", max_length=24)
+    nam_xem: int | None = Field(default=None, ge=1900, le=2100)
+
+
+@router.post("/tro-luc-cung")
+def api_tro_luc_cung(inp: TroLucCungInput) -> dict:
+    import datetime as dt  # noqa: PLC0415
+    from app.calc import tuvi_doi_tinh  # noqa: PLC0415
+
+    if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
+        from app.luangiai import tuvi_ban_do  # noqa: PLC0415
+        raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
+    dv = _DauVao(inp.la_so)
+    s = _sinh(dv, inp.la_so.gender)
+    nam = inp.nam_xem or dt.date.today().year
+    duoi_16 = tuvi_doi_tinh.tinh_tuoi_duong(dv.duong_goc, nam) < 16
+    try:
+        la = _la(s)
+        sl = tuvi_an_sao.sao_luu_nam(
+            s["ngay"], s["ti"], s["gioi_tinh"], dt.date(nam, 6, 15),
+            tz_lich=s["tz_lich"], thang_nhuan=s["thang_nhuan"], lich=s["lich"],
+        )
+        kq = tuvi_doi_tinh.phan_tich_tro_luc_cung(
+            la, inp.cung, sao_luu=sl, nam_xem=nam, duoi_16=duoi_16,
+        )
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}

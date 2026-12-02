@@ -5,7 +5,8 @@
 // "Đọc kỹ" sang trang "sao ở cung" (slug engine dựng) và "Hỏi về sao này" (chỉ ĐIỀN SẴN câu vào khung hỏi đáp, không gửi).
 import { Fragment, useState } from "react";
 import { BookOpen, MessageCircleQuestion } from "lucide-react";
-import type { LaSoOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
+import type { ChartInputVao, LaSoOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
+import { TroLucCung } from "@/components/huyen-hoc/TroLucCung";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { useChu } from "@/components/cms/DauCms";
 import Lien from "@/components/khung/Lien";
@@ -35,12 +36,15 @@ interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang
 const nguon = (s: { do_sang_nam_phai?: string | null; do_sang: string | null }) =>
   s.do_sang_nam_phai ? "nam" : s.do_sang ? "trung" : undefined;   // mã nguồn độ sáng → chữ: ct.nam_phai / ct.phai_trung
 
-export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, phai = "nam", moDun = "tuvi" }: {
+export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, phai = "nam", moDun = "tuvi", laSo, namXem }: {
   ls: LaSoOutputT; chi: string; vanHan?: VanHanOutputT | null; onHoi: (cau: string) => void; phai?: PhaiDoSang;
   /** Lớp hạn đang bật trên lá số — dòng vòng sao theo hạn chỉ hiện cho lớp đang bật. */ lop?: { dai_han: boolean; luu_nien: boolean };
   /** Vận hạn của năm xem cho thẻ sao (kể cả khi lớp hạn đang tắt trên lá số). */ hanSao?: VanHanOutputT | null;
   /** Điền sẵn câu vào khung hỏi đáp (không gửi). Không có → dùng onHoi. */ onDienCau?: (cau: string) => void;
   moDun?: string;
+  /** Dữ liệu đầu vào lá số (khi biết giờ sinh) để hiện Bản đồ Trợ lực & Kích hoạt theo năm ngay dưới chi tiết cung. */
+  laSo?: ChartInputVao | null;
+  namXem?: number;
 }) {
   const [saoChon, setSaoChon] = useState<{ chi: string; ten: string } | null>(null);
   const { c: t, ten: tn, en } = useChuTuVi();
@@ -171,6 +175,9 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, ph
           })}
         </div>
       </div>
+      {laSo && (
+        <TroLucCung laSo={laSo} cung={c.ten} namXem={namXem ?? han?.nam_xem} onHoi={onDienCau ?? onHoi} moDun={moDun} />
+      )}
     </section>
   );
 }
