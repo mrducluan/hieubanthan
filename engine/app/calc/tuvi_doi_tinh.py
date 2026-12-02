@@ -114,10 +114,11 @@ def phan_tich_tro_luc_cung(
     cung_muc_tieu: str = "Mệnh",
     *,
     sao_luu: dict | None = None,
+    sao_luu_5_nam: dict[int, dict] | None = None,
     nam_xem: int | None = None,
     duoi_16: bool = False,
 ) -> dict:
-    """Phân tích Bản đồ Trợ lực & Kích hoạt theo năm cho một cung bất kỳ trên lá số Tử Vi."""
+    """Phân tích Bản đồ Trợ lực, Sơ đồ Mạch Hội Cung & Nhịp kích hoạt 5 năm cho một cung bất kỳ trên lá số Tử Vi."""
     viet = ngon_ngu.la_viet()
     kb = _kb()
     palaces = la.get("palaces") or []
@@ -145,6 +146,8 @@ def phan_tich_tro_luc_cung(
             "tro_luc": [],
             "diem_tu_ganh": [],
             "kich_hoat_nam": [],
+            "nhip_5_nam": [],
+            "so_do": None,
             "can_cu": kb["can_cu_sach"],
             "school_id": kb["school_id"],
             "source_id": kb["source_id"],
@@ -279,11 +282,14 @@ def phan_tich_tro_luc_cung(
                 "loi": loi,
             })
 
-    # Killer feature: Kích hoạt theo năm xem (sao lưu ghép mảnh còn thiếu cho đơn tinh bẩm sinh)
-    kich_hoat_nam: list[dict] = []
-    if sao_luu and nam_xem:
-        sao_map = sao_luu.get("sao") or {}
-        chi_sang_ten = {p["earthlyBranch"]: _ten_cung(p["name"], viet) for p in palaces}
+    # Killer feature: Kích hoạt theo năm xem + Dải Nhịp 5 Năm (sao lưu ghép mảnh còn thiếu cho đơn tinh bẩm sinh)
+    chi_sang_ten = {p["earthlyBranch"]: _ten_cung(p["name"], viet) for p in palaces}
+
+    def _tinh_kich_hoat(sl_nam: dict | None, nam_n: int | None) -> list[dict]:
+        if not sl_nam or not nam_n:
+            return []
+        sao_map = sl_nam.get("sao") or {}
+        ra: list[dict] = []
         for ma_cap, phia_luu, khoa_luu, ten_luu_vi in _SAO_LUU_GHEP:
             ve_bam_sinh = don_tinh_theo_ma.get(ma_cap)
             if not ve_bam_sinh or ve_bam_sinh == phia_luu:
@@ -291,7 +297,6 @@ def phan_tich_tro_luc_cung(
             chi_luu = sao_map.get(khoa_luu)
             if not chi_luu:
                 continue
-            # Với Lộc–Mã cần sao lưu rơi đúng cung có sao bẩm sinh; Khôi–Việt & Xương–Khúc nhận cả Tam phương tứ chính hoặc Giáp cung
             if ma_cap == "loc_ma":
                 hop_le = chi_luu in cung_co_sao_don.get(ma_cap, set())
             else:
@@ -299,14 +304,63 @@ def phan_tich_tro_luc_cung(
             if not hop_le:
                 continue
             ten_luu = _ten_sao(ten_luu_vi, viet)
-            kich_hoat_nam.append({
+            ra.append({
                 "ma": ma_cap,
                 "ten_cap": kb["cap"][ma_cap]["ten"],
                 "nhan": kb["cap"][ma_cap]["nhan_doi_song"],
                 "sao_luu": ten_luu,
                 "cung_luu": chi_sang_ten.get(chi_luu, chi_luu),
-                "loi": kb["kich_hoat_nam"][ma_cap].format(nam=nam_xem, sao_luu=ten_luu, cung=ten_goc_hien),
+                "loi": kb["kich_hoat_nam"][ma_cap].format(nam=nam_n, sao_luu=ten_luu, cung=ten_goc_hien),
             })
+        return ra
+
+    kich_hoat_nam = _tinh_kich_hoat(sao_luu, nam_xem)
+    nhip_5_nam: list[dict] = []
+    if sao_luu_5_nam:
+        for y in sorted(sao_luu_5_nam):
+            kh_y = _tinh_kich_hoat(sao_luu_5_nam[y], y)
+            nhip_5_nam.append({"nam": y, "kich_hoat": kh_y})
+    elif nam_xem and sao_luu is not None:
+        nhip_5_nam.append({"nam": nam_xem, "kich_hoat": kich_hoat_nam})
+
+    # Dữ liệu sơ đồ Mạch Hội Cung (tọa độ cung thực: Giáp trái/phải, 2 Tam hợp, Xung chiếu)
+    def _sao_noi_bat_tai(tap_sao: set[str], la_giap: bool = False) -> tuple[str, list[str]]:
+        nhan_cap: list[str] = []
+        loai = "nen"
+        for m in tro_luc:
+            if la_giap and m["trang_thai"] == "giap_cung":
+                _, _, ta, tb, _ = next(x for x in _CAP_8 if x[0] == m["ma"])
+                if (ta | tb) & tap_sao:
+                    loai = "giap"
+                    nhan_cap.append(m["nhan"])
+            elif not la_giap and m["trang_thai"] != "giap_cung":
+                _, _, ta, tb, _ = next(x for x in _CAP_8 if x[0] == m["ma"])
+                if (ta | tb) & tap_sao:
+                    loai = "du_doi"
+                    nhan_cap.append(m["nhan"])
+        if not nhan_cap and not la_giap:
+            for m in diem_tu_ganh:
+                _, _, ta, tb, _ = next(x for x in _CAP_8 if x[0] == m["ma"])
+                if (ta | tb) & tap_sao:
+                    loai = "don_le"
+                    nhan_cap.append(m["nhan"])
+        return loai, nhan_cap[:2]
+
+    loai_trai, nhan_trai = _sao_noi_bat_tai(tap_trai, la_giap=True)
+    loai_phai, nhan_phai = _sao_noi_bat_tai(tap_phai, la_giap=True)
+    idx_th1, idx_th2, idx_xung = (idx_goc + 4) % 12, (idx_goc + 8) % 12, (idx_goc + 6) % 12
+    loai_th1, nhan_th1 = _sao_noi_bat_tai(sao_theo_cung[idx_th1])
+    loai_th2, nhan_th2 = _sao_noi_bat_tai(sao_theo_cung[idx_th2])
+    loai_xung, nhan_xung = _sao_noi_bat_tai(sao_theo_cung[idx_xung])
+    so_do = {
+        "giap_trai": {"cung": _ten_cung(p_trai["name"], viet), "loai": loai_trai, "nhan": nhan_trai},
+        "giap_phai": {"cung": _ten_cung(p_phai["name"], viet), "loai": loai_phai, "nhan": nhan_phai},
+        "tam_hop": [
+            {"cung": _ten_cung(palaces[idx_th1]["name"], viet), "loai": loai_th1, "nhan": nhan_th1},
+            {"cung": _ten_cung(palaces[idx_th2]["name"], viet), "loai": loai_th2, "nhan": nhan_th2},
+        ],
+        "xung_chieu": {"cung": _ten_cung(palaces[idx_xung]["name"], viet), "loai": loai_xung, "nhan": nhan_xung},
+    }
 
     # Chỉ hiển thị nổi bật: ưu tiên cặp cốt lõi lên trước; ẩn điểm tự gánh quá yếu nếu đã có nhiều trợ lực
     tro_luc.sort(key=lambda x: (0 if x["nhom"] == "cot_loi" else 1, 0 if x["trang_thai"] == "truc_tiep" else 1))
@@ -322,7 +376,7 @@ def phan_tich_tro_luc_cung(
     else:
         tom_tat = kb["tong_hop"]["yen_tinh"].format(cung=ten_goc_hien)
 
-    co_tin_hieu = bool(tro_luc or kich_hoat_nam or any(x["nhom"] == "cot_loi" for x in diem_tu_ganh))
+    co_tin_hieu = bool(tro_luc or kich_hoat_nam or any(x["kich_hoat"] for x in nhip_5_nam) or any(x["nhom"] == "cot_loi" for x in diem_tu_ganh))
 
     return {
         "cung_xet": ten_goc_hien,
@@ -338,6 +392,8 @@ def phan_tich_tro_luc_cung(
         "tro_luc": tro_luc,
         "diem_tu_ganh": diem_tu_ganh[:3],
         "kich_hoat_nam": kich_hoat_nam,
+        "nhip_5_nam": nhip_5_nam,
+        "so_do": so_do,
         "can_cu": kb["can_cu_sach"],
         "school_id": kb["school_id"],
         "source_id": kb["source_id"],

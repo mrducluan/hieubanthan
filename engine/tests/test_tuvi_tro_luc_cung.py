@@ -62,6 +62,7 @@ def test_bao_ve_tuoi_duoi_16_tai_phu_the_va_tu_nu():
         assert kq["an_duoi_16"] is True
         assert kq["co_tin_hieu"] is False
         assert kq["tro_luc"] == [] and kq["diem_tu_ganh"] == [] and kq["kich_hoat_nam"] == []
+        assert kq["nhip_5_nam"] == [] and kq["so_do"] is None
     # Các cung học tập / bản mệnh vẫn hoạt động bình thường
     kq_menh = tl.phan_tich_tro_luc_cung(la, "Mệnh", nam_xem=2026, duoi_16=True)
     assert kq_menh["an_duoi_16"] is False
@@ -76,6 +77,8 @@ def test_api_tro_luc_cung_song_ngu_va_422_khuyet_gio():
         assert sv == se == 200
         dv, de = json.loads(bv.decode("utf-8")), json.loads(be.decode("utf-8"))
         assert dv["cung_ma"] == de["cung_ma"] == slug
+        assert len(dv["nhip_5_nam"]) == 5 and [x["nam"] for x in dv["nhip_5_nam"]] == [2026, 2027, 2028, 2029, 2030]
+        assert dv["so_do"] and len(dv["so_do"]["tam_hop"]) == 2
         assert dr.khung(dv) == dr.khung(de)
         assert not dr.loi_en(de), dr.loi_en(de)
 
@@ -83,3 +86,19 @@ def test_api_tro_luc_cung_song_ngu_va_422_khuyet_gio():
     ls_khuyet = {**hs["ls"], "do_tin_gio": "unknown"}
     s422, _ = dr.goi(client, ("tl422", "POST", "/v1/tuvi/tro-luc-cung", {"la_so": ls_khuyet, "cung": "Mệnh"}), "vi")
     assert s422 == 422
+
+    # API-level TUOI-16b: server tự tính tuổi < 16 từ ngày sinh, ẩn Phu Thê & Tử Nữ + rỗng nhip_5_nam / so_do
+    ls_tre = {**hs["ls"], "birth_date": "2016-05-17"}
+    for cung in ("Phu Thê", "Tử Nữ"):
+        st_t, bt = dr.goi(client, ("tl16", "POST", "/v1/tuvi/tro-luc-cung", {"la_so": ls_tre, "cung": cung, "nam_xem": 2026}), "vi")
+        assert st_t == 200
+        dt_t = json.loads(bt.decode("utf-8"))
+        assert dt_t["an_duoi_16"] is True and dt_t["co_tin_hieu"] is False
+        assert dt_t["nhip_5_nam"] == [] and dt_t["so_do"] is None
+
+    # Khớp mục đầu nhip_5_nam với kich_hoat_nam
+    s_ok, b_ok = dr.goi(client, ("tl_kh", "POST", "/v1/tuvi/tro-luc-cung", {"la_so": hs["ls"], "cung": "Quan Lộc", "nam_xem": 2026}), "vi")
+    assert s_ok == 200
+    d_ok = json.loads(b_ok.decode("utf-8"))
+    assert d_ok["nhip_5_nam"][0]["nam"] == 2026
+    assert d_ok["nhip_5_nam"][0]["kich_hoat"] == d_ok["kich_hoat_nam"]

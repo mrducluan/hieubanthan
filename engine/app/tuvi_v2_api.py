@@ -294,13 +294,21 @@ def api_tro_luc_cung(inp: TroLucCungInput) -> dict:
     nam = inp.nam_xem or dt.date.today().year
     duoi_16 = tuvi_doi_tinh.tinh_tuoi_duong(dv.duong_goc, nam) < 16
     try:
-        la = _la(s)
-        sl = tuvi_an_sao.sao_luu_nam(
-            s["ngay"], s["ti"], s["gioi_tinh"], dt.date(nam, 6, 15),
+        ds_nam = [y for y in range(nam, min(nam + 5, 2101))]
+        tuvi_an_sao.nap_truoc(
+            s["ngay"], s["ti"], s["gioi_tinh"], [dt.date(y, 6, 15) for y in ds_nam],
             tz_lich=s["tz_lich"], thang_nhuan=s["thang_nhuan"], lich=s["lich"],
         )
+        la = _la(s)
+        sl_5 = {
+            y: tuvi_an_sao.sao_luu_nam(
+                s["ngay"], s["ti"], s["gioi_tinh"], dt.date(y, 6, 15),
+                tz_lich=s["tz_lich"], thang_nhuan=s["thang_nhuan"], lich=s["lich"],
+            )
+            for y in ds_nam
+        }
         kq = tuvi_doi_tinh.phan_tich_tro_luc_cung(
-            la, inp.cung, sao_luu=sl, nam_xem=nam, duoi_16=duoi_16,
+            la, inp.cung, sao_luu=sl_5.get(nam), sao_luu_5_nam=sl_5, nam_xem=nam, duoi_16=duoi_16,
         )
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
