@@ -189,6 +189,8 @@ test("AUDIT-W1: qua 0 giờ VN (/cach-doc trả 200 nhưng bỏ chương mở v�
     if ((await ch.getAttribute("data-mo")) !== "1") await ch.getByTestId("lg-mo-chuong").click();
     await ch.getByTestId("cach-doc-mo").click();
     await expect(ch.getByTestId("cach-doc-loi")).toBeVisible();
-    await expect(ch.getByTestId("cach-doc-loi").getByRole("button")).toHaveCount(0);
+    // qua 0 giờ: "Thử lại" vô ích (vẫn khoá) → chỉ có nút "Tải lại trang" (mở lượt đọc của ngày mới)
+    await expect(ch.getByTestId("cach-doc-loi").getByRole("button")).toHaveCount(1);
+    await expect(ch.getByTestId("cach-doc-tai-lai")).toBeVisible();
   }
 });

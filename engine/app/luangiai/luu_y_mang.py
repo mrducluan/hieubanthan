@@ -96,14 +96,16 @@ def _chon_hop(chuong: dict | None, tu_khoa: list[str], da_dung: set[str]) -> dic
 
 
 def dung(bc_chuong: list[dict], mo_dun: str, muc_cung: dict[str, str] | None = None,
-         muc_mang: dict[str, str] | None = None) -> list[dict]:
-    """→ 7 dòng {ma, ten, muc, nhan_muc, luu_y, viec, ranh_gioi, tu_chuong, ma_mau?, can_cu}.
+         muc_mang: dict[str, str] | None = None, bo_mang: set[str] | frozenset[str] | None = None) -> list[dict]:
+    """→ 7 dòng {ma, ten, muc, nhan_muc, luu_y, viec, ranh_gioi, tu_chuong, ma_mau?, can_cu} (trừ `bo_mang`, vd `tinh_cam` < 16t).
     `muc_cung` (Tử vi): {tên cung: mức}; `muc_mang` (Bát tự): {mảng: mức} — chỉ ĐỌC mức đã chấm."""
     kb = kb_mang(mo_dun)
     theo_ma = {c["ma"]: c for c in bc_chuong}
     ra = []
     da_dung: set[str] = set()
     for ma, ten, ch_tv, cung, ch_bt, tu_khoa in MANG:
+        if bo_mang and ma in bo_mang:
+            continue
         ch = ch_tv if mo_dun == "tuvi" else ch_bt
         c = theo_ma.get(ch)
         if mo_dun == "tuvi":

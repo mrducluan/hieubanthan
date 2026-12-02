@@ -27,8 +27,10 @@ _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_6
 _GB = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json").read_text("utf-8"))["cases"]
 
 
-def _kiem(ds: list[dict], mo_dun: str) -> None:
-    assert [r["ma"] for r in ds] == MA
+def _kiem(ds: list[dict], mo_dun: str, bo_tre: bool = False) -> None:
+    bo = {"tinh_cam", "con_cai"} if bo_tre else set()
+    ma_ky = [m for m in MA if m not in bo]
+    assert [r["ma"] for r in ds] == ma_ky
     for r in ds:
         assert r["ten"] and r["muc"] in ("thuan", "can_bang", "can_chu_dong") and r["nhan_muc"]
         assert r["luu_y"] and r["viec"] and r["tu_chuong"], r
@@ -41,7 +43,8 @@ def _kiem(ds: list[dict], mo_dun: str) -> None:
     assert ranh["suc_khoe"] and "bác sĩ" in ranh["suc_khoe"]
     assert ranh["giay_to"] and "luật sư" in ranh["giay_to"]
     assert ranh["tien_bac"] and "đầu tư" in ranh["tien_bac"]
-    assert ranh["con_cai"] and "bác sĩ" in ranh["con_cai"]
+    if not bo_tre:
+        assert ranh["con_cai"] and "bác sĩ" in ranh["con_cai"]
     assert ranh["di_lai"] and "không ai nói được" in ranh["di_lai"]
     assert not kh.kiem_giong_van({"mo_dun": mo_dun, "chuong": [], "luu_y_mang": ds})
 
@@ -68,14 +71,15 @@ def test_battu_co_khung():
 @pytest.mark.parametrize("ca", _G, ids=[f"{c['ngay']}-{c['ti']}-{c['gioi_tinh']}" for c in _G])
 def test_golden_tuvi(ca):
     bc = tds.lap({"ngay": dt.date.fromisoformat(ca["ngay"]), "ti": ca["ti"], "gioi_tinh": ca["gioi_tinh"]}, NGAY)
-    _kiem(bc["luu_y_mang"], "tuvi")
+    _kiem(bc["luu_y_mang"], "tuvi", bo_tre=bc.get("vai_doc") == "cha_me")
 
 
 @pytest.mark.parametrize("ca", _GB, ids=[c["id"] for c in _GB])
 def test_golden_battu(ca):
-    bc = bds.lap({"lich": dt.datetime.fromisoformat(ca["lich"]), "gioi_tinh": ca["gioi_tinh"], "gio_ty": ca.get("gio_ty", "da_ty")},
-                 dt.date.fromisoformat(ca["ngay_xem"]))
-    _kiem(bc["luu_y_mang"], "battu")
+    d0 = dt.datetime.fromisoformat(ca["lich"])
+    nx = dt.date.fromisoformat(ca["ngay_xem"])
+    bc = bds.lap({"lich": d0, "gioi_tinh": ca["gioi_tinh"], "gio_ty": ca.get("gio_ty", "da_ty")}, nx)
+    _kiem(bc["luu_y_mang"], "battu", bo_tre=bds._nho(bds.dsc.tuoi_tron(d0, nx)))
 
 
 def test_kb_du_moi_muc():

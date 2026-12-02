@@ -196,7 +196,11 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         )}
         {canTai && !daTai && trangThai === "loi" && (
           <p className="mt-3 flex flex-wrap items-center gap-x-1 text-sm text-fg-muted" role="status" data-testid="cach-doc-loi">
-            {ctx?.khoa?.(chuong) ? c("cd2.het_quyen") : (<>
+            {ctx?.khoa?.(chuong) ? (<>
+              <span>{c("cd2.het_quyen")}</span>
+              <button type="button" onClick={() => window.location.reload()} data-testid="cach-doc-tai-lai"
+                className="inline-flex min-h-11 sm:min-h-9 items-center px-1.5 underline underline-offset-4 hover:text-gold">{c("cd2.tai_lai")}</button>
+            </>) : (<>
               <span>{c("cd2.loi_tai")}</span>
               <button type="button" onClick={taiThe} className="inline-flex min-h-11 sm:min-h-9 items-center px-1.5 underline underline-offset-4 hover:text-gold">{c("cd2.thu_lai")}</button>
             </>)}

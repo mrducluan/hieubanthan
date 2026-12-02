@@ -2600,7 +2600,8 @@
    "thuan": "Hợp vun đắp chuyện hai người — cùng làm một kế hoạch lớn, hoặc gặp người hợp nếu còn một mình.",
    "can_bang": "Dành thời gian riêng cho hai người, chia việc nhà rõ ràng.",
    "can_chu_dong": "Hai người dễ lệch nhịp — hẹn một buổi mỗi tuần để nói chuyện, việc lớn bàn trước rồi mới làm.",
-   "tuoi_nho": "Tuổi đi học, đây là lúc học cách làm bạn và cư xử với người khác giới."
+   "tuoi_nho": "Tuổi đi học, đây là lúc học cách làm bạn và cư xử với người khác giới.",
+   "chu_de_nho": "bạn bè thân và cách cư xử với bạn cùng tuổi"
   },
   "Tử Nữ": {
    "chu_de": "con cái, học trò và việc dìu dắt",
@@ -2609,7 +2610,8 @@
    "thuan": "Hợp dồn sức cho thế hệ sau — con cái, cháu hoặc người trẻ bạn kèm cặp.",
    "can_bang": "Dành giờ cố định cho con hoặc người trẻ bạn kèm, để họ tự làm việc vừa sức.",
    "can_chu_dong": "Con cái dễ khiến bạn lo nhiều — nghe con nói hết trước khi góp ý, và chừa sức cho chính mình.",
-   "tuoi_nho": "Tuổi nhỏ hợp chơi với em nhỏ, tập chăm một con vật hay cái cây để biết lo cho người khác."
+   "tuoi_nho": "Tuổi nhỏ hợp chơi với em nhỏ, tập chăm một con vật hay cái cây để biết lo cho người khác.",
+   "chu_de_nho": "em nhỏ quanh mình và những thứ tự tay làm ra"
   },
   "Tài Bạch": {
    "chu_de": "kiếm tiền và quản lý tiền",

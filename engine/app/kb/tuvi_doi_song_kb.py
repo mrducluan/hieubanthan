@@ -113,10 +113,11 @@ def suc_khoe_vo_chinh_dieu() -> str | None:
 
 def dai_han(cung: str) -> dict | None:
     """→ chu_de, nen_lam, de_vap + việc nên làm theo MỨC của giai đoạn (`thuan` / `can_bang` / `can_chu_dong`) và
-    `tuoi_nho` (giai đoạn bắt đầu từ 12 tuổi trở xuống — lời cho tuổi đi học, không nói cưới xin, nhà đất)."""
+    `tuoi_nho` (giai đoạn bắt đầu từ 12 tuổi trở xuống — lời cho tuổi đi học, không nói cưới xin, nhà đất); `chu_de_nho`
+    (chỉ Phu Thê, Tử Nữ — chủ đề cho người chưa đủ 16 tuổi, TUOI-16)."""
     m = _muc(_lay("dai_han", cung))
     return {k: _chuoi(m.get(k)) for k in ("chu_de", "nen_lam", "de_vap", "thuan", "can_bang", "can_chu_dong",
-                                          "tuoi_nho")} if m else None
+                                          "tuoi_nho", "chu_de_nho")} if m else None
 
 
 def tuan_triet(cung: str) -> dict | None:

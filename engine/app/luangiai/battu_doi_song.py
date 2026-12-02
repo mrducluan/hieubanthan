@@ -1476,7 +1476,8 @@ def _loi_bt(tt: str, loai: str, gd: str) -> dict:
 
 
 def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict | None = None,
-                  nam_sinh_am: int | None = None) -> list[dict]:
+                  nam_sinh_am: int | None = None, d_sinh: dt.date | dt.datetime | None = None,
+                  ngay_xem: dt.date | None = None) -> list[dict]:
     """Mười năm tới (năm Lập xuân `nam0` …), luật ở chú thích trên. Khoá `_…` là nội bộ (hộp ứng viên)."""
     ls = pt["ls"]
     chi_sinh, chi_ngay = ls["tru"][0]["chi"], ls["tru"][2]["chi"]
@@ -1485,8 +1486,9 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
         nam = nam0 + k
         ln = mr_calc.luu_nien(ls, nam)
         tt = ln["thap_than"]
-        tuoi = nam - nam_sinh
-        gd = dsc.giai_doan_tuoi(tuoi)
+        tuoi = max(nam - nam_sinh, 0)
+        tuoi_g = dsc.tuoi_giong_nam(d_sinh, nam, nam0, ngay_xem) if (d_sinh is not None and ngay_xem is not None) else tuoi
+        gd = dsc.giai_doan_tuoi(tuoi_g)
         m1, m2, muc = muc_hai_cach(pt, ln["can"], ln["chi"])
         q_ngay = [q for q in ln["quan_he"] if 2 in q["tru"] and not q["loai"].startswith("can ")]
         co = dsc.co_dan_gian(chi_sinh, ln["chi"])
@@ -1504,16 +1506,16 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
         if muc == "can_chu_dong":
             o = _loi_bt(tt, "can", gd)
             mang = o.get("mang")
-            y = o.get("y") or L("bt_ds.vh.y_can", f"việc quanh {_van_kb(tt, tuoi)['chu_de']} dễ vướng hơn thường lệ.",
-                                chu_de=_van_kb(tt, tuoi)["chu_de"])
+            y = o.get("y") or L("bt_ds.vh.y_can", f"việc quanh {_van_kb(tt, tuoi_g)['chu_de']} dễ vướng hơn thường lệ.",
+                                chu_de=_van_kb(tt, tuoi_g)["chu_de"])
             nen_tranh, nen_lam = o.get("tranh"), o.get("lam")
         elif muc == "thuan":
             o = _loi_bt(tt, "thuan", gd)
             mang = o.get("mang")
-            y = o.get("y") or L("bt_ds.vh.y_thuan", f"việc quanh {_van_kb(tt, tuoi)['chu_de']} dễ thuận.", chu_de=_van_kb(tt, tuoi)["chu_de"])
+            y = o.get("y") or L("bt_ds.vh.y_thuan", f"việc quanh {_van_kb(tt, tuoi_g)['chu_de']} dễ thuận.", chu_de=_van_kb(tt, tuoi_g)["chu_de"])
             nen_lam = o.get("lam")
         else:
-            y = L("bt_ds.vh.y_deu", f"nhịp khá đều; việc hay xoay quanh {_van_kb(tt, tuoi)['chu_de']}.", chu_de=_van_kb(tt, tuoi)["chu_de"])
+            y = L("bt_ds.vh.y_deu", f"nhịp khá đều; việc hay xoay quanh {_van_kb(tt, tuoi_g)['chu_de']}.", chu_de=_van_kb(tt, tuoi_g)["chu_de"])
         nhan = o.get("nhan") if muc != "can_bang" else None
         y = L("bt_ds.vh.y", f"Năm {nam}, {_thuong_dau(y)}", nam=nam, y=_thuong_dau(y)) \
             + _cau_hai_cach(m1, m2, L("bt_ds.hai_cach.cho_nam", f"năm {nam}", nam=nam))
@@ -1786,7 +1788,7 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
     tz = dt.timedelta(hours=config.CALENDAR_MERIDIAN_TZ)
     nam0 = _nam_bat_tu(dt.datetime(ngay_xem.year, ngay_xem.month, ngay_xem.day, 12) - tz)
     nam_sinh_am = lunar_calc.solar_to_lunar(d0.day, d0.month, d0.year, config.CALENDAR_MERIDIAN_TZ)[2]
-    return dong_muoi_nam(pt, tgb, nam0, d0.year, vt, nam_sinh_am)
+    return dong_muoi_nam(pt, tgb, nam0, d0.year, vt, nam_sinh_am, d_sinh=d0, ngay_xem=ngay_xem)
 
 
 @kh.vi_quyet_dinh
@@ -1810,9 +1812,11 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     nam0 = _nam_bat_tu(dt.datetime(ngay_xem.year, ngay_xem.month, ngay_xem.day, 12) - tz)
     d_sinh = sinh["lich"]
     nam_sinh_am = lunar_calc.solar_to_lunar(d_sinh.day, d_sinh.month, d_sinh.year, config.CALENDAR_MERIDIAN_TZ)[2]
-    dong = dong_muoi_nam(pt, tgb, nam0, sinh["lich"].year, vt, nam_sinh_am)
+    dong = dong_muoi_nam(pt, tgb, nam0, sinh["lich"].year, vt, nam_sinh_am, d_sinh=d_sinh, ngay_xem=ngay_xem)
     ds: list[dict] = []
     for ma, _, _ in CHUONG:
+        if ma == "tinh_cam" and _nho(tuoi):            # TUOI-16: ẩn chương tình cảm / phối ngẫu khi < 16 tuổi tròn
+            continue
         if ma == "tong_quan":
             c = _chuong_tong_quan(pt, cm, hoc, da_dung)
         elif ma == "ngu_hanh":
@@ -1833,6 +1837,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
             c = _chuong_loi_khuyen(ds, None, hoc)     # VH-1: chương tổng hợp không mang mức riêng
         else:
             c = _chuong_mang(ma, cm, pt, hoc, da_dung)
+        if _nho(tuoi):                                 # TUOI-16: trụ giờ là "con cái" — không nói với trẻ
+            dsc.bo_hop_nguoi_lon(c, frozenset({"gio_ngay_hop", "gio_ngay_xung"}))
         for h in c["hop"]:
             h["_ch"] = ma
         ds.append(c)
@@ -1849,7 +1855,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
     tgb_ra = [{k: v for k, v in g.items() if k != "thap_than"} for g in tgb]
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415
-    luu_y_mang = lym.dung(ds, "battu", muc_mang={k: v.get("muc") for k, v in cm.items() if isinstance(v, dict)})
+    luu_y_mang = lym.dung(ds, "battu", muc_mang={k: v.get("muc") for k, v in cm.items() if isinstance(v, dict)},
+                          bo_mang={"tinh_cam", "con_cai"} if _nho(tuoi) else None)
     if bo_chu:    # Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937 — tóm ý có trang): nối dòng căn cứ nguyên cục & Tuế Vận động theo mức thật; không đổi mức / mã.
         from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415
         ds_dv = (pt["ls"].get("dai_van") or {}).get("ds") or []      # can chi gốc (mã Việt) — `tgb.cung` là chữ hiển thị theo ngôn ngữ

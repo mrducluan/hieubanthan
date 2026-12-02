@@ -114,6 +114,110 @@ def test_ban_do_bat_tu_nguoi_lon_giu_loi_cu():
     assert kb.van("Chính Tài")["chu_de"] != kb.van("Chính Tài", True)["chu_de"]
 
 
+def test_tuoi16_bien_15_vs_16_battu_ban_do_va_doi_song():
+    """Biên TUOI-16 (PR 1): trẻ tròn 15 tuổi sinh cuối năm dương (2010-12-20 xem 2026-06-01) không được lọt lời người
+    lớn ("con cái", "làm ra sản phẩm") ở bản đồ lẫn dòng 10 năm, và ẩn chương + dòng lưu ý `tinh_cam`; người vừa đủ 16
+    tuổi (2010-05-01 xem 2026-06-01) giữ đủ chương `tinh_cam`."""
+    import datetime as dt
+    from app.luangiai import battu_ban_do, battu_doi_song
+
+    nx = dt.date(2026, 6, 1)
+    sinh_15 = {"lich": dt.datetime(2010, 12, 20, 10, 0), "gioi_tinh": "nam", "gio_ty": "da_ty"}
+    bd15 = battu_ban_do.lap(sinh_15, ngay_xem=nx)
+    assert bd15["tuoi"] == 15 and bd15["nguoi_lon"] is False
+    nam26 = next(x for x in bd15["thoi_gian"]["nam"] if x["nam"] == 2026)
+    assert not NGUOI_LON.search(nam26["cau"]), nam26["cau"]
+    assert "con cái" not in nam26["cau"].lower(), nam26["cau"]
+    assert all("vợ chồng" not in s.lower() and "con cái" not in s.lower() for s in nam26["chi_tiet"]), nam26["chi_tiet"]
+
+    bc15 = battu_doi_song.lap(sinh_15, ngay_xem=nx)
+    assert bc15["vai_doc"] == "cha_me"
+    assert "tinh_cam" not in [ch["ma"] for ch in bc15["chuong"]]
+    assert not ({"tinh_cam", "con_cai"} & {r["ma"] for r in bc15["luu_y_mang"]})
+    vh15 = next(ch for ch in bc15["chuong"] if ch["ma"] == "van_han")
+    assert "làm ra sản phẩm" not in vh15["dong_nam"][0]["y"].lower(), vh15["dong_nam"][0]["y"]
+
+    sinh_16 = {"lich": dt.datetime(2010, 5, 1, 10, 0), "gioi_tinh": "nam", "gio_ty": "da_ty"}
+    bc16 = battu_doi_song.lap(sinh_16, ngay_xem=nx)
+    assert bc16["vai_doc"] == "ban_than"
+    assert "tinh_cam" in [ch["ma"] for ch in bc16["chuong"]]
+    assert {"tinh_cam", "con_cai"} <= {r["ma"] for r in bc16["luu_y_mang"]}
+
+
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_tuoi16_quet_toan_bo_payload_battu_tre_khong_ro_phoi_ngau_con_cai(nn):
+    """Quét toàn bộ payload `/v1/battu/luan-giai` (VI + EN) cho trẻ 15 tuổi sinh cuối năm (2010-12-20 xem 2026-06-01):
+    chặn rò lời phối ngẫu / con cái ở phần hiện tại (`luu_y_mang`, `cot_loi`, `nam_nay`, `dong_nam[0]`, `chuong` hiện tại).
+    Allowlist có lý do: tên chương tĩnh `gia_dinh`, đại vận / năm tương lai >= 16 tuổi, và mục từ điển `thuat_ngu_bai`."""
+    import json
+    cam = ("vợ chồng", "bạn đời", "con cái", "hôn nhân", "phối ngẫu") if nn == "vi" else (
+        "spouse", "marriage", "husband", "wife", "having kids", "your children")
+    r = c.post("/v1/battu/luan-giai",
+               json={"la_so": {"birth_date": "2010-12-20", "birth_time": "10:00", "gender": "nam"}, "ngay_xem": "2026-06-01"},
+               headers={"x-ngon-ngu": nn})
+    assert r.status_code == 200
+    d = r.json()
+    assert not ({"tinh_cam", "con_cai"} & {x["ma"] for x in d["luu_y_mang"]})
+    # Quét mọi phần nói về hiện tại của trẻ (bỏ từ điển tĩnh `thuat_ngu_bai`, đại vận tương lai >=16t, năm tương lai >2026
+    # và tiêu đề tĩnh của chương `gia_dinh`).
+    phan_hien_tai = {
+        "cot_loi": d.get("cot_loi"),
+        "luu_y_mang": d.get("luu_y_mang"),
+        "nam_hien_tai": next(ch for ch in d["chuong"] if ch["ma"] == "van_han")["dong_nam"][0],
+        "nam_nay": next(ch for ch in d["chuong"] if ch["ma"] == "nam_nay"),
+        "chuong_khac": [
+            {k: v for k, v in ch.items() if not (ch["ma"] == "gia_dinh" and k == "tieu_de")}
+            for ch in d["chuong"] if ch["ma"] not in ("van_han", "nam_nay")
+        ],
+    }
+    van = json.dumps(phan_hien_tai, ensure_ascii=False).lower()
+    trung = [w for w in cam if w in van]
+    assert not trung, (nn, trung)
+
+
+def test_tuoi16_truoc_lap_xuan_tuoi_khong_am():
+    """Sinh trước Lập Xuân (2011-01-15 → nam_bat_tu = 2010): năm đầu không được trả `tuoi: -1`."""
+    import datetime as dt
+    from app.luangiai import battu_ban_do
+
+    bd = battu_ban_do.lap({"lich": dt.datetime(2011, 1, 15, 10, 0), "gioi_tinh": "nam", "gio_ty": "da_ty"},
+                          ngay_xem=dt.date(2026, 6, 1))
+    assert bd["thoi_gian"]["nam"][0]["nam"] == 2010
+    assert bd["thoi_gian"]["nam"][0]["tuoi"] == 0
+    assert all(x["tuoi"] >= 0 for x in bd["thoi_gian"]["nam"])
+
+
+def test_thoi_gian_toi_tinh_tuoi_theo_tung_thang_qua_sinh_nhat_16():
+    """Thời gian tới phải tính tuổi tròn theo từng tháng tiết: sinh 2010-08-15 xem từ 2026-06-01 thì các tháng trước
+    15/08 dùng lời trẻ, tháng 2026-09-07 (đã đủ 16) chuyển sang lời người lớn."""
+    import datetime as dt
+    from app.kb import battu_doi_song_kb as kb
+    from app.luangiai import battu_doi_song as bt, thoi_gian_toi
+
+    sinh = {"lich": dt.datetime(2010, 8, 15, 10, 0), "gioi_tinh": "nam", "gio_ty": "da_ty"}
+    ds = thoi_gian_toi._bt_thang(sinh, dt.date(2026, 6, 1), so=5)
+    tre_set = {(kb.thang(tt, True) or "").lower() for tt in bt.TT_NHOM}
+    lon_set = {(kb.thang(tt, False) or "").lower() for tt in bt.TT_NHOM} - tre_set
+    truoc = [t for t in ds if t["tu"] < "2026-08-15"]
+    sau = [t for t in ds if t["tu"] >= "2026-08-15"]
+    assert truoc and sau
+    assert all(t["loi"].lower() in tre_set for t in truoc), truoc
+    assert all(t["loi"].lower() in lon_set for t in sau), sau
+
+
+def test_tuoi16_ngay_xem_truoc_lap_xuan():
+    """Ngày xem trước Lập Xuân (nam0 = 2025, ngay_xem = 2026-01-20): người sinh 2010-01-10 đã tròn 16 và dãy tuổi giọng
+    phải tăng đều 16 → 17 → 18 (không nhảy cóc)."""
+    import datetime as dt
+    from app.luangiai import doi_song_chung as dsc
+
+    d0 = dt.datetime(2010, 1, 10, 9, 0)
+    nx = dt.date(2026, 1, 20)
+    assert [dsc.tuoi_giong_nam(d0, n, 2025, nx) for n in (2025, 2026, 2027)] == [16, 17, 18]
+    # Trẻ sinh cuối năm (2010-12-20) xem 2026-06-01: 15 → 16 → 17 đơn điệu, không nhảy 15 → 17.
+    assert [dsc.tuoi_giong_nam(dt.datetime(2010, 12, 20), n, 2026, dt.date(2026, 6, 1)) for n in (2026, 2027, 2028)] == [15, 16, 17]
+
+
 # ── 2. Cốt Tuỷ Phú có vế nặng ───────────────────────────────────────────────
 def test_sach_xua_tu_vi_khong_gan_cau_doi_co_ve_nang():
     from app.luangiai import sach_xua
@@ -275,3 +379,44 @@ def test_phien_am_khop_so_chu_han():
         han = re.sub(r"[^㐀-鿿]", "", m["han"])
         am = re.findall(r"[^\s,.;:?!]+", m["am"])
         assert len(han) == len(am), (m["han"], m["am"], len(han), len(am))
+
+
+@pytest.mark.parametrize("nn", ["vi", "en"])
+def test_tuoi16_tu_vi_cung_luat_bat_tu(nn):
+    """TUOI-16 hai môn một luật: bài Tử vi của trẻ 15 tuổi (2010-12-20, xem 2026-06-01) không có chương "Tình yêu &
+    hôn nhân", không có dòng lưu ý tình cảm / con cái, chương gia đình không đọc cung Tử Nữ, chương đường bay không
+    lấy đường bay chạm Phu Thê / Tử Nữ, và lời (không tính "Vì sao nói vậy", thuật ngữ, dòng các giai đoạn sau 16 tuổi)
+    không nhắc vợ chồng / con cái. Người vừa đủ 16 tuổi giữ đủ."""
+    import json
+    cam = ("vợ chồng", "bạn đời", "con cái", "hôn nhân", "phối ngẫu", "người ấy") if nn == "vi" else (
+        "spouse", "marriage", "husband", "wife", "your children", "your partner")
+
+    def bai(ngay):
+        r = c.post("/v1/tuvi/luan-giai", json={"la_so": {"birth_date": ngay, "birth_time": "08:00", "gender": "nu"},
+                                               "ngay_xem": "2026-06-01"}, headers={"x-ngon-ngu": nn})
+        assert r.status_code == 200
+        return r.json()
+
+    d = bai("2010-12-20")
+    assert d["vai_doc"] == "cha_me"
+    assert "tinh_cam" not in [ch["ma"] for ch in d["chuong"]]
+    assert not ({"tinh_cam", "con_cai"} & {x["ma"] for x in d["luu_y_mang"]})
+
+    def boc(x):
+        if isinstance(x, dict):
+            return {k: boc(v) for k, v in x.items() if k not in ("can_cu", "thuat_ngu", "tieu_de_chuong")}
+        return [boc(v) for v in x] if isinstance(x, list) else x
+
+    for ch in d["chuong"]:
+        if ch["ma"] in ("cuoc_doi", "van_han"):      # dòng thời gian các giai đoạn / năm sau 16 tuổi: cho cha mẹ xem trước
+            continue
+        x = boc({k: v for k, v in ch.items() if not (ch["ma"] == "gia_dinh" and k == "tieu_de")})
+        van = json.dumps(x, ensure_ascii=False).lower()
+        assert not [w for w in cam if w in van], (nn, ch["ma"], [w for w in cam if w in van])
+    van = json.dumps(boc([d.get("cot_loi"), d.get("luu_y_mang")]), ensure_ascii=False).lower()
+    assert not [w for w in cam if w in van], (nn, [w for w in cam if w in van])
+
+    d16 = bai("2010-05-01")
+    assert d16["vai_doc"] == "ban_than"
+    assert "tinh_cam" in [ch["ma"] for ch in d16["chuong"]]
+    assert {"tinh_cam", "con_cai"} <= {x["ma"] for x in d16["luu_y_mang"]}

@@ -127,7 +127,7 @@ def test_khong_hien_tai_khi_tuoi_ngoai_khoang():
     # tuổi mụ 2 < đại hạn đầu (6) → không giai đoạn nào "đang đi"
     b = toan_bo.tuvi(SINH, ngay_xem=dt.date(1991, 6, 1))
     assert not any(g["hien_tai"] for g in b["thoi_gian_bieu"])
-    assert [c["ma"] for c in b["chuong"]] == THU_TU
+    assert [c["ma"] for c in b["chuong"]] == [m for m in THU_TU if m != "tinh_cam"]    # TUOI-16: bé 1 tuổi
 
 
 def test_tat_dinh():
@@ -346,7 +346,8 @@ def test_kb_thieu_o_van_chay(monkeypatch):
 def test_golden_60_la(ca):
     sinh = {"ngay": dt.date.fromisoformat(ca["ngay"]), "ti": ca["ti"], "gioi_tinh": ca["gioi_tinh"]}
     b = toan_bo.tuvi(sinh, ngay_xem=XEM)
-    assert [c["ma"] for c in b["chuong"]] == THU_TU
+    tre = b.get("vai_doc") == "cha_me"            # TUOI-16: trẻ chưa đủ 16 tuổi không có chương tình cảm
+    assert [c["ma"] for c in b["chuong"]] == [m for m in THU_TU if not (tre and m == "tinh_cam")]
     assert 3 <= len(b["cot_loi"]) <= 5 and {"diem_manh", "luu_y"} <= {h["loai_goc"] for h in b["cot_loi"]}
     assert 8 <= len(b["thoi_gian_bieu"]) <= 9 and sum(g["hien_tai"] for g in b["thoi_gian_bieu"]) <= 1
     assert all(g["tu_tuoi"] <= ds.TUOI_BAT_DAU_TOI_DA for g in b["thoi_gian_bieu"])
