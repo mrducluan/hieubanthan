@@ -121,9 +121,10 @@ def test_goi_y_cheo_trang_ban_than_tra_du_moi_mang():
 
 def test_api_goi_y_cheo_nhan_trang_ban_than():
     from fastapi.testclient import TestClient
+    from app.luangiai import goi_y_cheo as gy
     from app.main import app
     r = TestClient(app).post("/v1/goi-y-cheo", json={"mang_hien_tai": "ban_than", "ngay": 17, "thang": 5, "nam": 1990, "ho_ten": ["Nguyễn Đức Luân"]})
-    assert r.status_code == 200 and len(r.json()["the"]) == 8
+    assert r.status_code == 200 and len(r.json()["the"]) == len(gy.THE)
 
 
 # ---------------------------------------------------------------- riêng tư: lá Tarot riêng không được suy ngược ra ngày sinh

@@ -155,28 +155,30 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
         </div>
       )}
       {kq && (
-        <section id="ket-qua-chi-tay" className="mt-6 scroll-mt-24 space-y-4" aria-live="polite" data-testid="ket-qua-van-tay">
-          <h3 ref={tieuDeKq} tabIndex={-1} className="text-xl outline-none">{soCung || soDuong ? "Sách xưa nói gì về bàn tay bạn" : "Sách xưa nói gì về những vân bạn chọn"}</h3>
-          {[...(kq.muc_duong ?? []), ...(kq.muc_cung ?? []), ...kq.muc].map((m, i) => (
-            <article key={`${i}-${m.ma}`} className="rounded-2xl border border-line/70 p-4" data-testid={m.cau ? "kq-duong" : m.cung ? "kq-cung" : "kq-van"}>
-              <p className="font-medium text-fg">{m.ten ?? (m.cau ? tenCau[m.cau] ?? "Đường chỉ" : m.cung ? tenCung[m.cung] ?? `Cung ${m.cung}` : m.ma)}{" "}
-                {m.ten_han && <span lang="zh-Hant" className="font-serif text-fg-muted">{m.ten_han}</span>}</p>
-              <p className="mt-2 leading-relaxed">{m.loi}</p>
-              {m.viec && <p className="mt-2 text-sm text-fg-muted"><span className="text-fg">Việc nên làm:</span> {m.viec}</p>}
-            </article>
-          ))}
-          {!kq.muc.length && !kq.muc_cung?.length && !kq.muc_duong?.length && kq.bo_nhom_c === 0 && (
-            <p className="text-sm text-fg-muted">Sách không có câu riêng cho những lựa chọn này (vd “bình thường”). Thử chọn thêm hình vân giống tay bạn.</p>
-          )}
-          {kq.bo_nhom_c > 0 && (
-            <p className="text-sm text-fg-muted">
-              {hs ? `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ dành cho người từ 16 tuổi, nên không hiện ở đây.`
-                : `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ hiện khi biết bạn đã đủ 16 tuổi — lưu hồ sơ (ngày sinh) để xem đủ.`}
-            </p>
-          )}
-          {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+        <>
+          <section id="ket-qua-chi-tay" className="mt-6 scroll-mt-24 space-y-4" aria-live="polite" data-testid="ket-qua-van-tay">
+            <h3 ref={tieuDeKq} tabIndex={-1} className="text-xl outline-none">{soCung || soDuong ? "Sách xưa nói gì về bàn tay bạn" : "Sách xưa nói gì về những vân bạn chọn"}</h3>
+            {[...(kq.muc_duong ?? []), ...(kq.muc_cung ?? []), ...kq.muc].map((m, i) => (
+              <article key={`${i}-${m.ma}`} className="rounded-2xl border border-line/70 p-4" data-testid={m.cau ? "kq-duong" : m.cung ? "kq-cung" : "kq-van"}>
+                <p className="font-medium text-fg">{m.ten ?? (m.cau ? tenCau[m.cau] ?? "Đường chỉ" : m.cung ? tenCung[m.cung] ?? `Cung ${m.cung}` : m.ma)}{" "}
+                  {m.ten_han && <span lang="zh-Hant" className="font-serif text-fg-muted">{m.ten_han}</span>}</p>
+                <p className="mt-2 leading-relaxed">{m.loi}</p>
+                {m.viec && <p className="mt-2 text-sm text-fg-muted"><span className="text-fg">Việc nên làm:</span> {m.viec}</p>}
+              </article>
+            ))}
+            {!kq.muc.length && !kq.muc_cung?.length && !kq.muc_duong?.length && kq.bo_nhom_c === 0 && (
+              <p className="text-sm text-fg-muted">Sách không có câu riêng cho những lựa chọn này (vd “bình thường”). Thử chọn thêm hình vân giống tay bạn.</p>
+            )}
+            {kq.bo_nhom_c > 0 && (
+              <p className="text-sm text-fg-muted">
+                {hs ? `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ dành cho người từ 16 tuổi, nên không hiện ở đây.`
+                  : `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ hiện khi biết bạn đã đủ 16 tuổi — lưu hồ sơ (ngày sinh) để xem đủ.`}
+              </p>
+            )}
+            {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+          </section>
           <CuoiBaiDoc moDun="chitay" cauHoi="Lời đọc bàn tay này có giúp bạn hiểu mình hơn không?" />
-        </section>
+        </>
       )}
       <Sheet open={phong !== null} onOpenChange={(o) => { if (!o) setPhong(null); }}>
         {phong && (

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Clock, Compass, Dices, ShieldAlert, Sparkles } from "lucide-react";
 import Link from "@/components/khung/Lien";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { CHU_SU_VU as C, MA_TINH_HUONG_SU_VU, dienChu, type MaTinhHuongSuVu } from "@/lib/chu/co-van-su-vu";
 import { ghi } from "@/lib/do-luong";
@@ -81,6 +82,8 @@ export function SuVuTucThoi() {
   const [dangTai, setDangTai] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaSuVu | null>(null);
+  const coBaiSuVu = Boolean(kq && !kq.an_toan_chan && !kq.chuyen_huong_tuoi && !kq.chuyen_huong);
+  useBatDauDoc("su_vu_kd", coBaiSuVu);
 
   function chonTinhHuong(ma: MaTinhHuong) {
     setTinhHuong(ma);
@@ -361,6 +364,7 @@ export function SuVuTucThoi() {
               )}
             </div>
           )}
+          <CuoiBaiDoc moDun="su_vu_kd" cauHoi="Hai góc nhìn bàn giờ và quẻ này có giúp bạn chuẩn bị cho buổi làm việc sắp tới không?" />
         </div>
       )}
     </section>

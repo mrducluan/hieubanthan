@@ -43,7 +43,7 @@ test("câu luận giải nhỏ khớp engine (Thần số trên trang Tử vi) +
     ho_ten: ["Nguyễn Đức Luân"], quy_uoc_duong_doi: "tung_phan" } });
   expect(r.status()).toBe(200);
   const j = await r.json();
-  expect(j.the.length).toBe(7);
+  expect(j.the.length).toBe(8);
   expect(j.the.find((t: { mang: string }) => t.mang === "tu_vi").nhan).toContain("Cự Môn");
   expect(typeof j.thu_sao).toBe("boolean");
 

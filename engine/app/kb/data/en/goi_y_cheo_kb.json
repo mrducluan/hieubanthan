@@ -124,6 +124,33 @@
     "cta": "Cast a hexagram"
    }
   },
+  "chiem_tinh": {
+   "ten": "Western Astrology",
+   "nhan": "Sun in {cung}",
+   "nhan_giap": "Between {truoc} and {sau}",
+   "cta": "See your birth chart",
+   "mo_dau": [
+    "When you were born, the Sun was moving through {cung}. One trait often noticed here: {net}.",
+    "By the sky on your birth date, your Sun sits in {cung} — {net}.",
+    "Western astrology reads your birth date through {cung}: {net}.",
+    "In your birth sky, a Sun in {cung} often points to one clear trait: {net}."
+   ],
+   "cau_hoi": [
+    "Where was the Moon that day, and what does it say about your private emotional rhythm?",
+    "With your birth time and place added, how does your rising horizon colour the picture?",
+    "Placed beside your Eastern chart, where do the two portraits echo each other?"
+   ],
+   "chung": {
+    "cau": "A birth chart maps the Sun, Moon and planets at the moment you were born — a Western lens to check against your own life.",
+    "cau_hoi": "Which signs were the Sun and Moon in when you were born?",
+    "cta": "Open birth chart"
+   },
+   "thieu_gio": {
+    "cau": "You were born on the day the Sun crossed from one zodiac sign into the next — add your birth time to pin down which sign.",
+    "cau_hoi": "Were you born in the morning or later in the day?",
+    "cta": "Add birth time to check"
+   }
+  },
   "hop_doi": {
    "ten": "Compatibility",
    "nhan": "Life Path {so} in love",

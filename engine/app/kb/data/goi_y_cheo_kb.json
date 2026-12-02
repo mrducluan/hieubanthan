@@ -146,6 +146,37 @@
         "cta": "Gieo quẻ"
       }
     },
+    "chiem_tinh": {
+      "ten": "Chiêm tinh",
+      "bieu_tuong": "chiem_tinh",
+      "duong": "/chiem-tinh",
+      "source_id": "bien_tap_chiem_tinh_2026",
+      "school_id": "chiem_tinh_tay",
+      "nhan": "Mặt Trời ở {cung}",
+      "nhan_giap": "Giữa {truoc} và {sau}",
+      "cta": "Xem bản đồ sao của bạn",
+      "mo_dau": [
+        "Lúc bạn sinh, Mặt Trời đi qua vùng {cung}. Một nét dễ nhận ra ở người thuộc vùng này: {net}.",
+        "Theo bầu trời ngày sinh, Mặt Trời của bạn nằm ở {cung} — {net}.",
+        "Chiêm tinh phương Tây nhìn ngày sinh của bạn qua cung {cung}: {net}.",
+        "Ở góc nhìn bản đồ sao, Mặt Trời tại {cung} thường gợi một nét rõ: {net}."
+      ],
+      "cau_hoi": [
+        "Còn Mặt Trăng ngày hôm ấy nằm ở đâu và nói gì về nhịp cảm xúc riêng tư của bạn?",
+        "Khi thêm giờ và nơi sinh, góc bầu trời lúc mở mắt chào đời thêm nét gì cho bức tranh này?",
+        "Đặt bản đồ sao phương Tây cạnh lá số phương Đông, hai bên gặp nhau ở điểm nào?"
+      ],
+      "chung": {
+        "cau": "Bản đồ sao chụp lại vị trí Mặt Trời, Mặt Trăng và các hành tinh đúng lúc bạn chào đời — thêm một góc nhìn phương Tây để tự đối chiếu.",
+        "cau_hoi": "Mặt Trời và Mặt Trăng lúc bạn sinh nằm ở cung nào?",
+        "cta": "Lập bản đồ sao"
+      },
+      "thieu_gio": {
+        "cau": "Bạn sinh đúng ngày Mặt Trời chuyển giao giữa hai cung hoàng đạo — chỉ cần thêm giờ sinh để biết chắc cung của mình.",
+        "cau_hoi": "Hôm ấy bạn sinh vào buổi sáng hay buổi chiều?",
+        "cta": "Thêm giờ sinh để tra chắc"
+      }
+    },
     "hop_doi": {
       "ten": "Hợp đôi",
       "bieu_tuong": "hop_doi",

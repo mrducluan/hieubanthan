@@ -38,11 +38,20 @@ from app.kb.loi import L
 # Trang công cụ có khối "Đọc tiếp" (mã mảng ở web = khoá này).
 MANG_TRANG = ("than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "hop_doi", "hom_nay", "xem_ngay",
               "tuoi_lam_nha", "tuoi_xong_dat")
+# RS-4c: các trang công cụ mới xin khối "Đọc tiếp về bạn" — mượn rãnh xoay của MANG_TRANG để giữ nguyên bất biến không lặp
+# 9 biến thể của 10 trang gốc (và không làm lệch băm golden của các trang cũ), vẫn loại đúng mảng đang xem khỏi danh sách thẻ.
+MANG_TRANG_PHU: dict[str, str] = {
+    "chiem_tinh": "tu_vi",
+    "tam_tai": "kinh_dich",
+    "ky_mon": "xem_ngay",
+    "chi_tay": "than_so",
+    "gia_dinh": "hop_doi",
+}
 # BT-UI: trang Bản thân ("Bảy cách nhìn về bạn") xin thẻ của MỌI mảng theo thứ tự cố định. Không nằm trong MANG_TRANG:
 # câu của nó dùng lại đúng biến thể của trang Hôm nay (thẻ Hôm nay dùng biến thể của trang Thần số) — không sinh tổ hợp mới.
 TRANG_BAN_THAN = "ban_than"
 # Mảng có thẻ gợi chéo.
-THE = ("than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "hop_doi", "hom_nay", "xem_ngay")
+THE = ("than_so", "tu_vi", "bat_tu", "phong_thuy", "kinh_dich", "chiem_tinh", "hop_doi", "hom_nay", "xem_ngay")
 _SO_MAU = 3      # số câu dẫn / câu hỏi mỗi mảng dùng để xoay (KB có thể nhiều hơn)
 
 _F = Path(__file__).parents[1] / "kb" / "data"
@@ -197,7 +206,8 @@ def _bien_the(mang: str, trang: str, ngay_xem: dt.date) -> int:
 
 
 def _mau(m: dict, v: int) -> tuple[str, str]:
-    return m["mo_dau"][v % _SO_MAU], m["cau_hoi"][(v // _SO_MAU) % _SO_MAU]
+    n_md, n_ch = len(m["mo_dau"]), len(m["cau_hoi"])
+    return m["mo_dau"][v % n_md], m["cau_hoi"][(v // n_md) % n_ch]
 
 
 def _goc(mang: str) -> dict:
@@ -325,6 +335,29 @@ def _the_xem_ngay(ngay_xem: dt.date, v: int) -> dict:
     return _the("xem_ngay", m["nhan"].format(so_gio=g["so_gio"]), md.format(**g), ch, m["cta"], False)
 
 
+def _the_chiem_tinh(h: HoSo, v: int) -> dict:
+    from app.luangiai import cung_hoang_dao as chd
+
+    m = _kb()["mang"]["chiem_tinh"]
+    try:
+        sao = chd.tra_cuu(dt.date(h.nam, h.thang, h.ngay), h.gio if h.co_gio else None,
+                          "south" if h.vung == "south" else "north")
+    except ValueError:
+        return _chung("chiem_tinh")
+    if sao["cung"] is None:
+        c = m["thieu_gio"]
+        nhan = m["nhan_giap"].format(truoc=sao["cung_truoc"]["ten"], sau=sao["cung_sau"]["ten"])
+        return _the("chiem_tinh", nhan, c["cau"], c["cau_hoi"], c["cta"], False, "gio")
+    chung = tuple(c.lower() for c in kb_tv.cum_chung_chung())
+    ds = [x for x in (sao.get("diem_manh") or []) if _sach(x) and not any(c in x.lower() for c in chung)]
+    if not ds:
+        return _chung("chiem_tinh")
+    net = _bo_cham(_thuong(ds[(v // len(m["mo_dau"])) % len(ds)]))
+    md, ch = _mau(m, v)
+    cung_ten = sao["cung"]["ten"]
+    return _the("chiem_tinh", m["nhan"].format(cung=cung_ten), md.format(cung=cung_ten, net=net), ch, m["cta"], True)
+
+
 def _dung_the(mang: str, h: HoSo | None, ngay_xem: dt.date, v: int) -> dict:
     if mang == "kinh_dich":
         return _the_kinh_dich(ngay_xem, v)
@@ -333,7 +366,7 @@ def _dung_the(mang: str, h: HoSo | None, ngay_xem: dt.date, v: int) -> dict:
     if h is None:
         return _chung(mang)
     return {"than_so": _the_than_so, "tu_vi": _the_tu_vi, "bat_tu": _the_bat_tu, "phong_thuy": _the_phong_thuy,
-            "hop_doi": _the_hop_doi}[mang](h, v) if mang != "hom_nay" else _the_hom_nay(h, ngay_xem, v)
+            "chiem_tinh": _the_chiem_tinh, "hop_doi": _the_hop_doi}[mang](h, v) if mang != "hom_nay" else _the_hom_nay(h, ngay_xem, v)
 
 
 def goi_y(h: HoSo | None, mang_hien_tai: str, ngay_xem: dt.date) -> dict:
@@ -341,6 +374,13 @@ def goi_y(h: HoSo | None, mang_hien_tai: str, ngay_xem: dt.date) -> dict:
     giới tính / nơi sinh) xếp sau. Web hiện 3 thẻ đầu."""
     if mang_hien_tai == TRANG_BAN_THAN:
         the = [_dung_the(c, h, ngay_xem, _bien_the(c, "than_so" if c == "hom_nay" else "hom_nay", ngay_xem)) for c in THE]
+    elif mang_hien_tai in MANG_TRANG_PHU:
+        goc_xoay = MANG_TRANG_PHU[mang_hien_tai]
+        ds = [c for c in THE if c != mang_hien_tai]
+        lech = (ngay_xem.toordinal() + MANG_TRANG.index(goc_xoay)) % len(ds)
+        ds = ds[lech:] + ds[:lech]
+        the = [_dung_the(c, h, ngay_xem, _bien_the(c, "hom_nay" if c == goc_xoay else goc_xoay, ngay_xem)) for c in ds]
+        the.sort(key=lambda t: t["can_them"] is not None)
     else:
         if mang_hien_tai not in MANG_TRANG:
             raise ValueError(f"mang_hien_tai không hợp lệ: {mang_hien_tai}")

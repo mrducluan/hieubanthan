@@ -66,8 +66,13 @@ function BangGsc({ ds, cot }: { ds: DongGsc[]; cot: string }) {
 }
 
 const TEN_MANG: Record<string, string> = {
-  thanso: "Thần số (Bản thân)", xem_ngay: "Xem ngày tốt", tuoi_lam_nha: "Tuổi làm nhà", tuoi_xong_dat: "Tuổi xông đất", thanso_sau: "Thần số chiều sâu", tuvi: "Tử vi", battu: "Bát tự", kinhdich: "Kinh Dịch",
-  phongthuy: "Phong thuỷ", hopdoi: "Hợp đôi", hom_nay: "Hôm nay", khac: "Chưa gắn mảng (bản cũ)",
+  thanso: "Thần số (Bản thân)", xem_ngay: "Xem ngày tốt", tuoi_lam_nha: "Tuổi làm nhà", tuoi_xong_dat: "Tuổi xông đất",
+  sao_han: "Sao hạn theo tuổi", thanso_sau: "Thần số chiều sâu", tuvi: "Tử vi", battu: "Bát tự", kinhdich: "Kinh Dịch",
+  phongthuy: "Phong thuỷ", hopdoi: "Hợp đôi", hom_nay: "Hôm nay", tarot: "Tarot", nhantuong: "Nhân tướng",
+  chan_dung: "Chân dung tổng hợp", thoi_gian: "Thời gian tới", chiem_tinh: "Chiêm tinh", tam_tai: "Cố vấn quyết định",
+  kymon: "Kỳ Môn Độn Giáp", chitay: "Chỉ tay & Vân tay", gia_dinh: "Gia đình",
+  cam_nang_kd: "Cố vấn KD · 5 Trụ", su_vu_kd: "Cố vấn KD · Sự vụ", gop_von_kd: "Cố vấn KD · Góp vốn",
+  khac: "Chưa gắn mảng (bản cũ)",
 };
 
 /** Gate 1 / Gate 2 (docs/VIEC-CUA-ANH.md mục L): tỉ lệ, ngưỡng đề xuất, đủ mẫu chưa, tách theo mảng. */

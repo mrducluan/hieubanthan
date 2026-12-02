@@ -4,6 +4,7 @@
 // Không chấm điểm, không khuyên hợp tác hay không với ai, không lưu; mọi ô đồng ý KHÔNG tích sẵn.
 import { useState } from "react";
 import { AlertTriangle, Handshake, Plus, Scale, Trash2 } from "lucide-react";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ghi } from "@/lib/do-luong";
 import { useHoSo } from "@/lib/hoso";
 import type { DoiTacBanCo } from "@/lib/ma-hoa-ban-co";
@@ -45,6 +46,7 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
       : [{ ...TRONG, ten: "Bạn" }, { ...TRONG }]);
   const [camKet, setCamKet] = useState(false);
   const [kq, setKq] = useState<KetQua | null>(null);
+  useBatDauDoc("gop_von_kd", Boolean(kq));
   const [loi, setLoi] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
 
@@ -202,6 +204,7 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
             </ul>
           </div>
           <p role="note" className="text-xs leading-relaxed text-fg-faint" data-testid="gop-von-ranh-gioi">{kq.ranh_gioi_phap_ly}</p>
+          <CuoiBaiDoc moDun="gop_von_kd" cauHoi="Bảng phân vai và điều lệ gợi ý này có giúp nhóm dễ bàn trước khi góp vốn không?" />
         </div>
       )}
     </section>

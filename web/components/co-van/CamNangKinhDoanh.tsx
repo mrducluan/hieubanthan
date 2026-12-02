@@ -4,6 +4,7 @@
 // (3) Phối hợp nhân sự cốt cán hợp với chủ, (4) Bố trí văn phòng chủ, (5) Bài trí cửa hàng buôn bán & quầy thu ngân.
 import { useEffect, useState } from "react";
 import { AlertTriangle, Building2, CheckCircle2, Compass, LayoutGrid, Plus, Store, Trash2, TrendingUp, Users } from "lucide-react";
+import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import type { MatBangBanCo } from "@/lib/ma-hoa-ban-co";
 import { cn } from "@/lib/utils";
@@ -76,6 +77,7 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaCamNang | null>(null);
+  useBatDauDoc("cam_nang_kd", Boolean(kq));
 
   useEffect(() => {
     if (!hs) return;
@@ -370,6 +372,7 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
               </p>
             </section>
           </div>
+          <CuoiBaiDoc moDun="cam_nang_kd" cauHoi="Bản phân tích 5 trụ kinh doanh này có giúp bạn nhìn rõ chỗ cần chuẩn bị không?" />
         </div>
       )}
     </div>
