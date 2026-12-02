@@ -65,7 +65,11 @@ export function doanCoThuatNgu(van: string, ds: ThuatNgu[] | undefined, lopDoan?
                                chieu?: { theo: Map<string, string>; bam: (id: string) => void }): ReactNode[] {
   const doan = van.split("\n\n");
   const theoChu = new Map<string, ThuatNgu>();
-  for (const t of ds ?? []) for (const k of t.khop) theoChu.set(k, t);
+  for (const t of ds ?? []) {
+    // Phòng vệ lệch phiên bản (#421): nếu `thuat_ngu` chưa mở rộng (mảng mã chuỗi thay vì object) thì bỏ qua an toàn.
+    if (!t || typeof t !== "object" || !Array.isArray(t.khop)) continue;
+    for (const k of t.khop) theoChu.set(k, t);
+  }
   const theoHinh = chieu?.theo ?? new Map<string, string>();
   const khoa = [...new Set([...theoChu.keys(), ...theoHinh.keys()])];
   if (!khoa.length) return doan.map((p, i) => <p key={i} className={cn("whitespace-pre-line", lopDoan?.(p))}>{p}</p>);
