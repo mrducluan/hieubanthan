@@ -166,6 +166,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   const theRef = useRef<{ bc: BaoCao | null; p: Promise<Record<string, CachDocT>> | null; ac?: AbortController }>({ bc: null, p: null });
   // Thẻ đã tải + danh sách chương khoá gắn ĐÚNG báo cáo đã xin — báo cáo đổi thì thẻ và trạng thái khoá cũ tự bỏ.
   const [theBai, setTheBai] = useState<{ bc: BaoCao | null; m: Record<string, CachDocT>; khoa: Set<string> } | null>(null);
+  const [dangIn, setDangIn] = useState(false);
   useEffect(() => () => {
     taiAcRef.current?.abort();
     theRef.current.ac?.abort();
@@ -197,12 +198,18 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   } : null), [coTaiThe, taiMotChuong, theBai, bc]);
   // In / lưu PDF: thẻ "Các cách đọc khác" chỉ tải khi mở → tải đủ trước rồi mới in (lỗi thì vẫn in phần đã có).
   const inBai = useCallback(async () => {
-    if (coTaiThe) {
-      await taiTatCaThe().catch(() => null);
-      await new Promise((r) => setTimeout(r, 60));   // chờ React vẽ thẻ vừa về
+    if (dangIn) return;
+    setDangIn(true);
+    try {
+      if (coTaiThe) {
+        await taiTatCaThe().catch(() => null);
+        await new Promise((r) => setTimeout(r, 60));   // chờ React vẽ thẻ vừa về
+      }
+      window.print();
+    } finally {
+      setDangIn(false);
     }
-    window.print();
-  }, [coTaiThe, taiTatCaThe]);
+  }, [coTaiThe, dangIn, taiTatCaThe]);
   // Bản lưu cần thẻ đầy đủ (bài lưu không có lá số để tải lại): lỗi mạng thử thêm một lần; vẫn lỗi hoặc qua 0 giờ VN
   // máy chủ trả thiếu chương mở (`conThieuThe`) → vẫn lưu bài + gộp phần có, đồng thời bật `thieu` để báo người dùng.
   const chuanBiLuu = useCallback(async () => {
@@ -290,7 +297,9 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
               {goc ? cg("lg.xem_dien_dat") : cg("lg.xem_goc")}
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => void inBai()}><Printer aria-hidden /> {cg("lg.in")}</Button>
+          <Button variant="ghost" size="sm" onClick={() => void inBai()} disabled={dangIn}>
+            <Printer aria-hidden /> {dangIn ? cg("lg.dang_chuan_bi_in") : cg("lg.in")}
+          </Button>
         </>}
         moKhoaNgay={(nguon) => (!en && bc.so_khoa && (bc as unknown as BaoCao).phi?.uu_dai ? <MocUuDai nguon={nguon} /> : null)}
         phanKhoa={bc.so_khoa ? <PhanKhoa bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}

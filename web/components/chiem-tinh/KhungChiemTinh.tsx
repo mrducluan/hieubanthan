@@ -392,7 +392,7 @@ export function KhungChiemTinh() {
     <div className="space-y-6" data-testid="khung-chiem-tinh">
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
       <form onSubmit={lapBanDo} className="space-y-4 rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           <div>
             <label htmlFor="ct-ngay-sinh" className="block text-xs font-medium text-fg-muted">
               {en ? "Solar birth date" : "Ngày sinh dương lịch"}
@@ -404,7 +404,7 @@ export function KhungChiemTinh() {
               value={ngaySinh}
               onChange={(e) => setNgaySinh(e.target.value)}
               required
-              className="mt-1 h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
             />
           </div>
           <div>
@@ -417,8 +417,23 @@ export function KhungChiemTinh() {
               type="time"
               value={gioSinh}
               onChange={(e) => setGioSinh(e.target.value)}
-              className="mt-1 h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
             />
+          </div>
+          <div>
+            <label htmlFor="ct-gioi-tinh" className="block text-xs font-medium text-fg-muted">
+              {en ? "Gender (for East–West bridge)" : "Giới tính (Cầu nối Đông–Tây)"}
+            </label>
+            <select
+              id="ct-gioi-tinh"
+              data-testid="ct-gioi-tinh"
+              value={gioiTinh}
+              onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+            >
+              <option value="nam">{en ? "Male" : "Nam"}</option>
+              <option value="nu">{en ? "Female" : "Nữ"}</option>
+            </select>
           </div>
           <ONoiSinhGon id="ct" nhan={en ? "Birthplace" : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} />
           <div>
@@ -430,7 +445,7 @@ export function KhungChiemTinh() {
               data-testid="ct-he-nha"
               value={heNha}
               onChange={(e) => setHeNha(e.target.value as "whole_sign" | "placidus")}
-              className="mt-1 h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
             >
               <option value="whole_sign">{en ? "Whole Sign (Classical)" : "Whole Sign (Trọn cung cổ điển)"}</option>
               <option value="placidus">{en ? "Placidus (Semi-arc)" : "Placidus (Bán cung ngày đêm)"}</option>
@@ -441,7 +456,7 @@ export function KhungChiemTinh() {
               type="submit"
               disabled={dangTai || !ngaySinh}
               data-testid="ct-nut-lap"
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50"
             >
               <Orbit className="size-4" aria-hidden />
               {dangTai

@@ -141,6 +141,7 @@ export const CHU_BAO_CAO = {
   "cd2.loi_tai": { nhom: K, nhan: "Các cách đọc: tải thẻ không được", mac_dinh: "Chưa tải được các cách đọc. Bạn thử lại sau.", en: "Could not load these readings. Please try again later." },
   "cd2.thu_lai": { nhom: K, nhan: "Các cách đọc: nút thử lại", mac_dinh: "Thử lại", en: "Try again" },
   "cd2.het_quyen": { nhom: K, nhan: "Các cách đọc: chương đã hết lượt đọc trong ngày (qua 0 giờ)", mac_dinh: "Lượt đọc bài này đã sang ngày mới, nên chương này tạm khoá lại. Tải lại trang để đọc tiếp.", en: "Your reading pass for this report has rolled over to a new day, so this chapter is locked again. Reload the page to continue." },
+  "cd2.tai_lai": { nhom: K, nhan: "Các cách đọc: nút tải lại trang sau khi qua 0 giờ", mac_dinh: "Tải lại trang", en: "Reload page" },
   "cd2.cung_chieu_bai": { nhom: K, nhan: "Các cách đọc: dòng đầu bài ({chuong}, {so} = hai / ba / bốn)", mac_dinh: "Ở mảng {chuong}, {so} cách đọc cùng chiều.", en: "In {chuong}, {so} readings point the same way." },
   "cd2.dung_hoi": { nhom: K, nhan: "Các cách đọc: câu hỏi góp ý gọn trong thẻ", mac_dinh: "Thẻ này đúng với bạn?", en: "Does this fit you?" },
   "cd2.nguon": { nhom: K, nhan: "Các cách đọc: nhãn nguồn trong Vì sao nói vậy", mac_dinh: "Nguồn:", en: "Source:" },

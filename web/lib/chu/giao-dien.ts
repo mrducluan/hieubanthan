@@ -86,6 +86,7 @@ export const CHU_GIAO_DIEN = {
   "lg.xem_dien_dat": { nhom: L, nhan: "Nút xem bản diễn đạt", mac_dinh: "Xem bản diễn đạt", en: "Show the phrased version" },
   "lg.xem_goc": { nhom: L, nhan: "Nút xem bản gốc", mac_dinh: "Xem bản dữ liệu gốc", en: "Show the original data" },
   "lg.in": { nhom: L, nhan: "Nút in", mac_dinh: "In / lưu PDF", en: "Print / save as PDF" },
+  "lg.dang_chuan_bi_in": { nhom: L, nhan: "Nút in khi đang gom thẻ trước lúc in", mac_dinh: "Đang chuẩn bị in…", en: "Preparing print…" },
 
   // ---------------------------------------------------------------- biểu đồ Bát tự trong báo cáo
   "bd.thang_diem": { nhom: B, nhan: "Dòng thang điểm ({pt})", mac_dinh: "thang điểm công bố · {pt}% trợ lực", en: "published scale · {pt}% support" },
