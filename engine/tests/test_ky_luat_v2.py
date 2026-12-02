@@ -76,10 +76,9 @@ TRAN_CUNG_DB = 262_144             # trần cứng bài lưu (migration 0017 / l
 # Đo 2026-11-26 trên 40 lá golden (`tests/_dau_ra.HO_SO`): Tử vi nặng nhất 200.070 B (hs14, nam 1948) và 10/40 lá vượt 190.000 B (13 lá ≥ 189.000 B) —
 # vạch 190 KB KHÔNG giữ được cho Tử vi. Chưa cắt nội dung (chờ chủ dự án quyết); test này khoá "đỉnh hiện tại" để báo cáo không
 # phình thêm âm thầm: đổi hằng số này = quyết định có chủ đích.
-# 2026-11-30 (CD-C, phương án C chủ dự án duyệt): khối "Các cách đọc khác" thêm ~7 KB/bài sau khi đã gọn (mỗi chương ≤ 1 thẻ
-# đường bay, cả bài ≤ 5; thẻ Sách xưa bỏ trường lặp) → đỉnh đo lại 206.047 B (hs14). Nâng vạch 205.000 → 210.000 có chủ đích,
-# vẫn còn ~52 KB tới trần cứng DB.
-TRAN_DINH_TUVI = 210_000
+# 2026-12-02 (AUDIT-W2): sau #421 (gọn dữ liệu báo cáo — tách `thuat_ngu_bai` từ điển chung), đỉnh đo thực tế trên 40 lá
+# golden giảm về 179.876 B (hs14), 0/40 lá vượt 190.000 B → hạ trần về đúng vạch Kỷ luật Thép v2.0 (190.000 B) để không phình lại.
+TRAN_DINH_TUVI = 190_000
 TRAN_UNG_DUNG = {"tuvi": 3_000, "battu": 3_000, "phongthuy": 3_500}   # Phong thuỷ mang 3 khu vực Vận 9 + khung đối chiếu hai phái
 
 

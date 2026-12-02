@@ -62,7 +62,21 @@ def test_route_quan_tri_dong_thuan(monkeypatch):
     assert r.status_code == 200, r.text
     d = r.json()
     assert d["co"] is True and d["nguong"]["kappa_thap"] == 0.1 and d["mang"]["tien_bac"]["ten"] == "Tiền bạc"
+    r_post = client.post("/v1/quan-tri/dong-thuan", headers={"x-quan-tri-key": "k-test"})
+    assert r_post.status_code == 200 and r_post.json() == d
     assert client.get("/v1/quan-tri/dong-thuan", headers={"x-quan-tri-key": "sai"}).status_code in (401, 403)
+    assert client.post("/v1/quan-tri/dong-thuan", headers={"x-quan-tri-key": "sai"}).status_code in (401, 403)
+
+
+def test_openapi_khong_canh_bao_trung_operation_id():
+    import warnings
+    from app.main import app
+    app.openapi_schema = None
+    with warnings.catch_warnings(record=True) as rec:
+        warnings.simplefilter("always")
+        app.openapi()
+    dup = [str(w.message) for w in rec if "Duplicate Operation ID" in str(w.message)]
+    assert not dup, f"FastAPI cảnh báo trùng Operation ID: {dup}"
 
 
 def test_chan_dung_them_cau_hiem_trung_theo_kappa(monkeypatch):

@@ -105,7 +105,8 @@ def soan_lai_lech(vao: SoanLaiLechVao) -> dict:
 
 
 # ---------------------------------------------------------------- Ý4: thước "đồng thuận liên môn" cho người duyệt
-@router.api_route("/dong-thuan", methods=["GET", "POST"])
+@router.get("/dong-thuan", operation_id="dong_thuan_get")
+@router.post("/dong-thuan", operation_id="dong_thuan_post")
 def dong_thuan() -> dict:
     """Bảng Tử vi–Bát tự cùng mức theo mảng trên lá số mẫu (`kb/data/dong_thuan_thong_ke.json`, sinh bằng
     scripts/dong_thuan_lien_mon.py — engine chỉ đọc) + ngưỡng gợi ý cho người duyệt. Chưa có tệp → `co: false`."""

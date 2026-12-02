@@ -82,7 +82,7 @@ def phat_hien_ngoi_nha(b: dict | None, do: float | None) -> tuple[str | None, di
     toa = b.get("toa")
     toa_son = toa.get("son") if isinstance(toa, dict) else toa if isinstance(toa, str) else None
 
-    if b.get("the_quai") or _gan_ranh_son(do):
+    if b.get("phep") == "the_quai" or b.get("the_quai") or _gan_ranh_son(do):
         su = (L("ccs.pt.sat_ranh", "Độ hướng đo được ({do}°) cách ranh hai sơn không quá 2,5°", do=f"{do:.1f}")
               if do is not None else L("ccs.pt.the_quai", "Trạch bàn đang lập theo phép thế quái"))
         return "the_quai", _muc("kiem_huong_the_quai", su, ("tieu_cuc",), None, kem_nghia=True)
