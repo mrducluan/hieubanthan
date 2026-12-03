@@ -407,3 +407,69 @@ def gap_theo_khai(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> No
         from app.luangiai import tuvi_luan_hoi as lhoi  # noqa: PLC0415 — tránh vòng import
         chuong_ds[0].pop("cau_mau", None)
         lhoi.dat_cau_mau(chuong_ds)            # câu mẫu D1 chép lại bản đã đổi lời
+
+
+# ------------------------------------------------------------------ HC-2d: hỏi đáp + Thời gian tới
+def lech_hop(h: dict, chuong: str | None, k: dict, tuoi: int | None = None) -> bool:
+    """Hộp nói về hoàn cảnh khác điều tự khai (cụm `gap`) hoặc còn câu cần đổi (`thay`) theo luật `lech_khai` của chương.
+    `chuong` = None → xét mọi luật (Thời gian tới: chương không theo mảng đời)."""
+    chu = " ".join(str(h.get(f) or "") for f in ("tieu_de", "noi_dung", "huong_xu_ly", "loi_khuyen"))
+    thap = chu.lower()
+    for _gt, o in luat_lech(k, tuoi):
+        if chuong is not None and chuong not in (o.get("chuong") or ()):
+            continue
+        if any(g.lower() in thap for g in o.get("gap") or ()):
+            return True
+        if not o.get("chi_hoa_giai") and any(cu in chu for cu, _m in o.get("thay") or ()):
+            return True
+    return False
+
+
+def gap_hop(ds: list[dict], k: dict, tuoi: int | None = None) -> list[dict]:
+    """Thời gian tới: áp luật `lech_khai` lên danh sách hộp (sửa tại chỗ) — `thay` (mọi luật) đổi câu; `gap` chỉ của luật
+    công việc / tiền bạc và CHỈ xét tiêu đề hộp (hộp tháng, hộp năm gộp nhiều mảng — gập theo một chữ trong thân thì mất cả
+    hộp đúng; cụm gia đình như "con cái" quá chung) → gắn `it_lien_quan`, dời xuống cuối. Không đổi mức, mã kiểm chứng."""
+    luat = luat_lech(k, tuoi)
+    if not luat or not ds:
+        return ds
+    thay = [t for _gt, o in luat if not o.get("chi_hoa_giai") for t in (o.get("thay") or ())]
+    gap = sorted({g for _gt, o in luat if {"su_nghiep", "tien_bac"} & set(o.get("chuong") or ())
+                  for g in (o.get("gap") or ())}, key=len, reverse=True)
+    rx = re.compile("|".join(map(re.escape, gap)), re.I) if gap else None
+    for h in ds:
+        for f in ("tieu_de", "noi_dung", "huong_xu_ly"):
+            if isinstance(h.get(f), str):
+                # hộp mượn từ bài Tử vi / Bát tự đã đổi câu một lần → không đổi lần hai ("lương hưu hưu")
+                h[f] = _thay(h[f], [(cu, moi) for cu, moi in thay if moi not in h[f]])
+        if rx and rx.search(h.get("tieu_de") or ""):
+            h["it_lien_quan"] = True
+    return [h for h in ds if not h.get("it_lien_quan")] + [h for h in ds if h.get("it_lien_quan")]
+
+
+def dong_hoi(chuong: str | None, muc: str | None, ngay_sinh: dt.date, ngay_xem: dt.date, k: dict) -> str | None:
+    """Hỏi đáp: MỘT câu "Với bạn lúc này" cho mảng được hỏi — CHỈ khi lời được chọn theo điều tự khai (không khai, hoặc
+    mảng không đọc điều khai → None, câu trả lời như cũ). Chèn SAU bước AI (không vào gói bằng chứng)."""
+    if not k or not chuong or yeu_to(chuong, k) is None:
+        return None
+    nhom = nhom_tuoi(tuoi_tron(ngay_sinh, ngay_xem))
+    if chuong not in CHUONG or muc not in MUC or nhom is None:
+        return None
+    o, theo_khai = loi_khai(chuong, muc, nhom, k)
+    if not o or not theo_khai:
+        return None
+    return L("hoan_canh.dong_hoi", "Với bạn lúc này — {td}: {nd}", td=o["tieu_de"].rstrip("."), nd=o["noi_dung"])
+
+
+def khai_hoi(sinh: dict | None, ngay_sinh: dt.date, ngay_xem: dt.date) -> dict:
+    """Hỏi đáp: điều tự khai (đã lọc theo tuổi) mà route gắn ở khoá riêng `sinh["_khai"]` — không đặt thẳng vào `sinh`
+    để bài đọc dùng làm gói bằng chứng (nguồn gửi AI) dựng như khi không khai. → {"khai", "tuoi"} cho `muc_doi_song`, hoặc {}."""
+    k = khai((sinh or {}).get("_khai"), tuoi_tron(ngay_sinh, ngay_xem))
+    return {"khai": k, "tuoi": tuoi_tron(ngay_sinh, ngay_xem)} if k else {}
+
+
+def khung_hoi(chuong: str | None, k: dict) -> str | None:
+    """Hỏi đáp: câu hướng dẫn đọc của mảng (`luan_theo_khai.khung`, cùng câu bài đọc dùng) — vd chưa có con: "phần nói
+    về con cái là chuyện khi bạn có con". Không khai / mảng không đọc điều khai → None."""
+    if not k or not chuong:
+        return None
+    return _lay(((_kb().get("luan_theo_khai") or {}).get("khung") or {}).get(chuong), yeu_to(chuong, k))

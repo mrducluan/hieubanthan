@@ -288,6 +288,7 @@ def gan_vao_hoi(
     bc_ds: dict | None,
     dung_bc: Callable[[], dict | None],
     nguoi_than: bool = False,
+    dung_bc_khai: Callable[[], dict | None] | None = None,
 ) -> None:
     """Gắn `luan_hoi` (khi khớp 1 trong 27 câu) hoặc `doi_song_lien_ket` (khi có hộp chương đời sống) vào `kq` tại chỗ."""
     if not ngon_ngu.la_viet() or not sinh or nguoi_than or sinh.get("gio_tam"):
@@ -309,7 +310,9 @@ def gan_vao_hoi(
     )
     if khop is not None:
         ch_ma, cau_ma = khop
-        bc = bc_ds or dung_bc()
+        # HC-2d: người dùng có tự khai hoàn cảnh → mượn bài đọc ĐÃ chỉnh theo điều khai (câu hỏi đổi cách hỏi, câu ẩn,
+        # câu trả lời đổi thì); thẻ này đi sau bước AI, không vào gói bằng chứng.
+        bc = (dung_bc_khai() if dung_bc_khai and sinh.get("_khai") else None) or bc_ds or dung_bc()
         c = next((x for x in (bc or {}).get("chuong", []) if x.get("ma") == ch_ma), None)
         tl = next((t for t in ((c or {}).get("luan_hoi") or {}).get("tra_loi", []) if t.get("ma") == cau_ma), None)
         if c and tl and tl.get("tra_loi") and tl.get("ma_mau"):
@@ -326,6 +329,7 @@ def gan_vao_hoi(
                 "chuong": ch_ma,
                 "ten_chuong": c.get("tieu_de") or ch_ma,
                 **({"ghi_chu": ghi_chu} if ghi_chu else {}),
+                **({"voi_ban": tl["voi_ban"]} if tl.get("voi_ban") else {}),
             }
             cu_them = [x for x in tl.get("can_cu") or [] if x]
             if cu_them:

@@ -340,7 +340,7 @@ export function BatTu() {
           loiChao={laSo ? cb("hoi.loi_chao_co") : cb("hoi.loi_chao_khong")}
           goiY={GOI_Y}
           nhanO={cb("hoi.nhan_o")}
-          gui={(cau) => hoiMang("/api/battu/hoi", { cau_hoi: cau, ...(laSo ? { la_so: laSo } : {}) })}
+          gui={(cau) => hoiMang("/api/battu/hoi", { cau_hoi: cau, ...(laSo ? { la_so: kemTinhTrang(laSo, hoSo) } : {}) })}
         />
       </section>
     </div>

@@ -134,6 +134,8 @@ def api_hoi(inp: HoiBTInput, background: BackgroundTasks, request: Request) -> d
     if inp.la_so is not None:
         sinh, flags = _sinh(inp.la_so)
         sinh["gio_tam"] = inp.la_so.do_tin_gio is HourConfidence.UNKNOWN   # SX-H: giờ tạm → không chọn câu sách xưa
+        if inp.la_so.khai():
+            sinh["_khai"] = inp.la_so.khai()    # HC-2d: khoá riêng — không vào bài đọc làm gói bằng chứng gửi AI
     try:
         # EN-AI: câu gõ tự do tiếng Anh — lớp phân loại AI (tắt mặc định; env HOI_PHAN_LOAI_AI + công tắc quản trị
         # qua header x-phan-loai-ai) chỉ gán nhãn an toàn / chủ đề; câu trả lời vẫn do engine dựng.
