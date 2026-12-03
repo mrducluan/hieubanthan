@@ -177,3 +177,21 @@ test("DC-MB: hồ sơ cửa hàng biết năm xây → gửi năm xây", async (
   expect((await yc).postDataJSON()).toEqual({ huong_do: 90, nam_xay: 2010 });
   await expect(page.getByTestId("thang-nay-cua-hang")).toBeVisible({ timeout: 15000 });
 });
+
+test("CN-BV: hồ sơ cửa hàng + gần Lập xuân → thẻ 'khu giữ yên sắp đổi chỗ' (chỉ gửi hướng cửa)", async ({ page }) => {
+  await napHoSo(page);
+  await page.addInitScript((v) => localStorage.setItem("hbt.mat_bang.v1", v),
+    JSON.stringify({ v: 1, loai_hinh: "cua_hang", do_huong: 0, cach_nam: "khong_ro" }));
+  await page.route("**/api/doanh-chu/khu-giu-yen", async (route) => {
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    expect(body).toEqual({ do_huong: 0 });                             // chỉ hướng cửa, không ngày sinh
+    // giả "hôm nay" là 20/1/2027 (còn 15 ngày tới Lập xuân 4/2/2027) để thẻ hiện
+    const r = await route.fetch({ postData: JSON.stringify({ ...body, ngay_xem: "2027-01-20" }) });
+    await route.fulfill({ response: r });
+  });
+  await page.goto("/hom-nay");
+  const the = page.getByTestId("khu-giu-yen-sap-doi");
+  await expect(the).toContainText("Còn 15 ngày", { timeout: 20_000 });
+  await expect(the).toContainText("Phía cửa Bắc nằm trong khu giữ yên năm 2027");
+});
+

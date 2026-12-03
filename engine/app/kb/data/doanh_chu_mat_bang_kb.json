@@ -100,5 +100,11 @@
       "sát tường bên phải"
     ],
     "noi": "; "
+  },
+  "doi_nam": {
+    "loi": "Từ Lập xuân {ngay} (năm {nam}), khu nên giữ yên của mặt bằng chuyển sang phía {toi} — năm nay đang là phía {nay}. Việc khoan đục, sửa lớn nên làm xong trước mốc này hoặc dời sang phía khác.",
+    "giua": "giữa mặt bằng",
+    "giua_toi": "Năm ấy sao cần giữ yên còn ghé giữa mặt bằng: giữ khoảng giữa thoáng, không chất đồ nặng.",
+    "cua": "Phía cửa {phuong} nằm trong khu giữ yên năm {nam}: năm đó chưa nên sửa cửa, đổi biển hiệu phía này."
   }
 }

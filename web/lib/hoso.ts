@@ -100,7 +100,9 @@ export const KHOA_THEO_HO_SO = ["hbt.hom_nay", "hbt.la_bai.v1", "hbt.ba_la.v1", 
   // CT-2: thoả thuận đo bàn tay trên ảnh (ct2) + mã lựa chọn chỉ tay (vân, cung) của người này.
   "hbt.dong_y_chi_tay.v1", "hbt.chi_tay.v1",
   // DC-MB: hồ sơ cửa hàng (loại hình, độ hướng mặt tiền, năm xây) của chủ cơ sở ở tab Mặt bằng & Khai trương (lib/mat-bang).
-  "hbt.mat_bang.v1"] as const;
+  "hbt.mat_bang.v1",
+  // CN-BV: sáu điều đi xem tận nơi đã tích, riêng từng mặt bằng (lib/loan-dau).
+  "hbt.loan_dau.v1"] as const;
 
 /** NT-1: lá số người thân trên máy (lib/nguoi-than) — khoá đặt ở đây để `xoaHoSo()` xoá theo mà không nhập vòng. */
 export const KHOA_NGUOI_THAN = "hbt.nguoi_than.v1";

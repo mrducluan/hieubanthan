@@ -12,6 +12,9 @@ import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { docMatBang, luuMatBang } from "@/lib/mat-bang";
 import type { MatBangBanCo } from "@/lib/ma-hoa-ban-co";
 import { cn } from "@/lib/utils";
+import { NhacToi } from "@/components/khung/NhacToi";
+import { NutChiaSeCuaHang } from "@/components/chia-se/NutChiaSeCuaHang";
+import { khoaMatBang, tichLoanDau, useLoanDau } from "@/lib/loan-dau";
 import { maChip, NHAN_MUC_CUNG, NHAN_MUC_MB, type KetQuaCamNang, type MatBangKq, type MucCung, type NgayKt } from "./cam-nang/kieu";
 import { SoDoMatBang } from "./cam-nang/SoDoMatBang";
 import { KHOANG_NAM, metGui, moiMatBang, namGui, TheMatBangNhap, type MatBangNhap } from "./cam-nang/TheMatBangNhap";
@@ -67,7 +70,9 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaCamNang | null>(null);
   const [xem, setXem] = useState(0);
-  const [daTich, setDaTich] = useState<Set<string>>(new Set());
+  const [daTichMau, setDaTichMau] = useState<Set<string>>(new Set());   // mẫu: chỉ trên trang, không lưu
+  const loanDau = useLoanDau();
+  const [guiCuoi, setGuiCuoi] = useState<{ ngay_sinh: string; gioi_tinh: string; mb: Record<string, unknown>[] } | null>(null);
   const ketQuaRef = useRef<HTMLDivElement>(null);
   const daNap = useRef(false);
   useBatDauDoc("cam_nang_kd", Boolean(kq));
@@ -143,7 +148,8 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
       });
       const data = (await res.json().catch(() => null)) as (KetQuaCamNang & { error?: string }) | null;
       if (!res.ok || !data?.chon_dia_diem_cua_hang) { setLoi(data?.error ?? "Chưa lập được cẩm nang lúc này, bạn kiểm tra lại thông tin nhé."); return; }
-      setKq(data); setXem(0); setDaTich(new Set());
+      setKq(data); setXem(0); setDaTichMau(new Set());
+      setGuiCuoi({ ngay_sinh: ngaySinh, gioi_tinh: gioiTinh, mb: mbGui });
       const dau = dsMb.find((m) => m.do_huong.trim() !== "");
       const nx = dau ? namGui(dau) : null;
       if (dau && !laMau && nx !== "loi") {
@@ -233,7 +239,7 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
             <TheMatBangNhap key={i} mb={m} i={i} coTheXoa={dsMb.length > 1}
               sinh={ngaySinh ? { birth_date: ngaySinh, gender: gioiTinh } : null}
               moDo={moDo === i} setMoDo={(v) => setMoDo(v ? i : null)}
-              sua={(p) => setDsMb((c) => c.map((x, k) => (k === i ? { ...x, ...p } : x)))}
+              sua={(p) => { setLaMau(false); setDsMb((c) => c.map((x, k) => (k === i ? { ...x, ...p } : x))); }}
               xoa={() => { setDsMb((c) => c.filter((_, k) => k !== i)); setMoDo(null); }} />
           ))}
           {dsMb.length < 3 && (
@@ -275,6 +281,9 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
                   <button key={m.thu_tu} type="button" role="tab" aria-selected={xem === i} onClick={() => setXem(i)}
                     className={cn("min-h-10 rounded-full border px-4 text-sm", xem === i ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg")}>
                     {m.ten_diem} · {m.phuong_huong}
+                    {!laMau && loanDau[khoaMatBang(m.ten_diem, m.do_huong)] && (
+                      <span className="ml-1.5 text-jade"> · đã xem {loanDau[khoaMatBang(m.ten_diem, m.do_huong)]!.t.length}/6</span>
+                    )}
                   </button>
                 ))}
               </div>
@@ -296,6 +305,20 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
                 )}
                 {mb.so_do && <SoDoMatBang soDo={mb.so_do} khuVuc={mb.danh_sach_khu_vuc} ten={mb.ten_diem} khung={mb.khung} matPhu={mb.mat_phu} />}
                 {mb.mat_phu && <MatPhuView mp={mb.mat_phu} />}
+                {mb.doi_nam && (
+                  <div className="flex flex-wrap items-start gap-3 rounded-2xl border border-gold/30 bg-gold/[0.05] p-4" data-testid="cn-doi-nam">
+                    <CalendarCheck className="mt-1 size-4 shrink-0 text-gold" aria-hidden />
+                    <p className="min-w-0 flex-1 text-base leading-relaxed text-fg">{mb.doi_nam.loi}</p>
+                    <NhacToi ngay={mb.doi_nam.lap_xuan} ma={`ch.lap_xuan.${mb.doi_nam.nam_toi}`} moDun="phongthuy"
+                      nhan={`Lập xuân ${mb.doi_nam.nam_toi}: khu giữ yên cửa hàng sang phía ${mb.doi_nam.giu_yen_toi.map((x) => x.phuong).join(", ") || "giữa"}`}
+                      duong="/co-van-kinh-doanh" />
+                  </div>
+                )}
+                {mb.so_do && guiCuoi?.mb[mb.thu_tu - 1] && (
+                  <NutChiaSeCuaHang
+                    yeuCau={{ ngay_sinh: guiCuoi.ngay_sinh, gioi_tinh: guiCuoi.gioi_tinh, mat_bang: chiMatBangThe(guiCuoi.mb[mb.thu_tu - 1]!) }}
+                    huong={mb.so_do.find((o) => o.cua)?.phuong ?? null} tenMacDinh={laMau ? "" : mb.ten_diem.slice(0, 24)} />
+                )}
                 {!mb.so_do && <KhuDanhSach mb={mb} />}
                 {mb.khong_ro_nam_xay && <p className="text-sm text-fg-muted">{mb.khong_ro_nam_xay}</p>}
                 {mb.thanh_mon_quyet && (
@@ -311,7 +334,10 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
               </p>
             )}
 
-            <LoanDau kq={kq} daTich={daTich} setDaTich={setDaTich} />
+            <LoanDau kq={kq} ten={mb?.ten_diem}
+              daTich={!laMau && mb ? new Set(loanDau[khoaMatBang(mb.ten_diem, mb.do_huong)]?.t ?? []) : daTichMau}
+              setDaTich={(st) => { if (!laMau && mb) tichLoanDau(khoaMatBang(mb.ten_diem, mb.do_huong), [...st]); else setDaTichMau(st); }}
+              luuTrenMay={!laMau && Boolean(mb)} />
           </section>
 
           <Tru so={1} tieuDe="Thế mạnh khi mở rộng thị trường" icon={TrendingUp} id="cn-tru-1-thi-truong">
@@ -381,6 +407,13 @@ function ChipCung({ muc, cung }: { muc?: MucCung | null; cung: string }) {
       Cung {cung}: {NHAN_MUC_CUNG[muc]}
     </span>
   );
+}
+
+/** Thẻ chia sẻ chỉ nhận phần mặt bằng engine cần để đặt khu (không mặt phụ). */
+function chiMatBangThe(m: Record<string, unknown>): Record<string, unknown> {
+  const { mat_phu: _a, mat_phu_cua: _b, ...con } = m;
+  void _a; void _b;
+  return con;
 }
 
 function MatPhuView({ mp }: { mp: NonNullable<MatBangKq["mat_phu"]> }) {
@@ -473,13 +506,18 @@ function NguHanhBars({ ds, it }: { ds: { ma: string; hanh: string; diem: number 
   );
 }
 
-function LoanDau({ kq, daTich, setDaTich }: { kq: KetQuaCamNang; daTich: Set<string>; setDaTich: (s: Set<string>) => void }) {
+function LoanDau({ kq, ten, daTich, setDaTich, luuTrenMay }: {
+  kq: KetQuaCamNang; ten?: string; daTich: Set<string>; setDaTich: (s: Set<string>) => void; luuTrenMay: boolean;
+}) {
   const ds = kq.chon_dia_diem_cua_hang.loan_dau
     ?? kq.chon_dia_diem_cua_hang.checklist_loan_dau_6_diem.map((c, i) => ({ ma: String(i), cau: c, vi_sao: "" }));
   return (
     <div className="mt-6 rounded-2xl border border-line/60 bg-bg/40 p-4 sm:p-5" data-testid="cn-loan-dau">
       <p className="font-serif text-xl text-fg">Khi đi xem tận nơi, nhìn sáu điều</p>
-      <p className="mt-0.5 text-sm text-fg-muted">La bàn không thấy được những điều này. Tích những điều đã ổn — chỉ lưu trên trang này.</p>
+      <p className="mt-0.5 text-sm text-fg-muted">
+        La bàn không thấy được những điều này. Tích những điều đã ổn{ten ? ` ở “${ten}”` : ""} —{" "}
+        {luuTrenMay ? "lưu riêng từng mặt bằng trên máy này để đi xem nhiều nơi rồi so." : "chỉ lưu trên trang này."}
+      </p>
       <ul className="mt-3 space-y-2">
         {ds.map((x) => {
           const on = daTich.has(x.ma);

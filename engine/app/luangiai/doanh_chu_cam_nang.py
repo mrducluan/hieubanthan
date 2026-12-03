@@ -118,6 +118,8 @@ def _cham_mot_mat_bang(
         "canh_bao_ma": info_mb["canh_bao_ma"],
         "van": info_mb["van"],
         "van_hien_tai": info_mb["van_hien_tai"],
+        "nam_xem": info_mb["nam_xem"],
+        "doi_nam": dcmb.doi_khu_giu_yen(hom_nay, phuong_cua=next((o["phuong_ma"] for o in so_do if o["cua"]), None)),
         "tong_quan": kq_mb["tong_quan"],
         "van_doi": kq_mb["van_doi"],
         "khong_ro_nam_xay": info_mb["khong_ro_nam_xay"],

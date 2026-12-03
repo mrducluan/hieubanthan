@@ -275,6 +275,60 @@ export function docMaNha(ma: string, homNay = new Date()): NoiDungMaNha | null {
   }
 }
 
+// ---------------------------------------------------------------- CN-BV: thẻ "Sơ đồ cửa hàng"
+// Mã riêng miền "ch|". Chỉ mang: tên mặt bằng (người dùng tự gõ, có thể trống), hướng cửa (1 trong 8), loại hình, năm sao
+// năm (năm xem — công khai), ≤ 6 khu [khu, phương, mức] engine đã đặt, phương Thành Môn. KHÔNG địa chỉ, toạ độ, độ la bàn
+// chính xác, năm xây, kích thước, ngày sinh / mệnh của chủ — chủ gửi được cho thợ thi công, người góp vốn.
+export const LOAI_HINH_THE = ["van_phong", "cua_hang", "quan_ca_phe", "xuong_kho"] as const;
+export const KHU_THE = ["thu_ngan", "giam_doc", "phong_hop", "khu_tinh"] as const;
+
+export const NoiDungMaCuaHang = z.object({
+  v: z.literal(1),
+  t: z.string().trim().max(24),
+  h: z.enum(HUONG_8),
+  l: z.enum(LOAI_HINH_THE),
+  n: z.number().int().min(2020).max(2100),
+  /** Khu: [mã khu, phương, mức]. */
+  k: z.array(z.tuple([z.enum(KHU_THE), z.enum(CUNG_9), z.enum(MUC_THE).nullable()])).max(6),
+  /** Phương Thành Môn (null khi không rõ năm xây / không có). */
+  m: z.enum(HUONG_8).nullable(),
+  d: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+export type NoiDungMaCuaHang = z.infer<typeof NoiDungMaCuaHang>;
+
+const kyCuaHang = (than: string) => b64u(createHmac("sha256", khoa()).update(`ch|${than}`).digest()).slice(0, 16);
+
+/** Gói: [1, t, hướng, loại hình, năm, [[khu, phương, mức], …], Thành Môn, số ngày từ 1/1/2026]. */
+export function kyMaCuaHang(nd: Omit<NoiDungMaCuaHang, "v" | "d">, homNay = new Date()): string {
+  const x = NoiDungMaCuaHang.parse({ ...nd, v: 1, d: homNay.toISOString().slice(0, 10) });
+  const goi = [1, x.t, HUONG_8.indexOf(x.h), LOAI_HINH_THE.indexOf(x.l), x.n,
+    x.k.map(([k, c, m]) => [KHU_THE.indexOf(k), CUNG_9.indexOf(c), idx(MUC_THE, m)]),
+    idx(HUONG_8, x.m), Math.round((Date.parse(x.d) - NGAY_GOC) / 86_400_000)];
+  const than = b64u(Buffer.from(JSON.stringify(goi), "utf8"));
+  return `${than}.${kyCuaHang(than)}`;
+}
+
+export function docMaCuaHang(ma: string, homNay = new Date()): NoiDungMaCuaHang | null {
+  const [than, chu_ky] = ma.split(".");
+  if (!than || !chu_ky || ma.length > 400) return null;
+  const a = Buffer.from(chu_ky), b = Buffer.from(kyCuaHang(than));
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  try {
+    const g = JSON.parse(Buffer.from(than, "base64url").toString("utf8")) as unknown[];
+    if (!Array.isArray(g) || g.length !== 8 || !Array.isArray(g[5])) return null;
+    const tai = <T extends readonly string[]>(ds: T, i: unknown) => (typeof i === "number" && i >= 0 ? ds[i] ?? null : null);
+    const nd = NoiDungMaCuaHang.parse({
+      v: g[0], t: g[1], h: tai(HUONG_8, g[2]), l: tai(LOAI_HINH_THE, g[3]), n: g[4],
+      k: (g[5] as unknown[][]).map((r) => [tai(KHU_THE, r[0]), tai(CUNG_9, r[1]), tai(MUC_THE, r[2])]),
+      m: tai(HUONG_8, g[6]),
+      d: new Date(NGAY_GOC + Number(g[7]) * 86_400_000).toISOString().slice(0, 10),
+    });
+    return (homNay.getTime() - Date.parse(nd.d)) / 86_400_000 <= HAN_NGAY ? nd : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Mã ?tu= suy ra từ mã thẻ (tiền tố 2 chữ + 10 hex) — để ảnh (QR), trang nhận và nút chia sẻ cùng một mã gán nguồn
  *  mà không cần lưu gì. Chỉ là nhãn đo lường (không bí mật), không định danh người. */
 export function tuTuMa(tienTo: string, ma: string): string {

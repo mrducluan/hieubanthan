@@ -145,3 +145,30 @@ def test_mat_phu_khong_goi_y_lo_vao_cho_ngoi_cua_chu():
     assert mp["doan_goi_y"] is None and "không cần mở thêm lối" in mp["loi"]
     a = _kq(({**MB_A, "mat_phu": "phai", "mat_phu_cua": True},))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"]
     assert "quầy lùi vào trong" in a["loi"]                       # Thành Môn trùng ô quầy thu ngân → dặn cách đặt
+
+
+# ---- Ba ý tưởng sau CN-BV: nhắc Lập xuân khu giữ yên đổi chỗ ---------------------------------------------------------
+def test_doi_khu_giu_yen_lap_xuan():
+    from app.calc import tietkhi
+    from app.luangiai.doanh_chu_mat_bang import doi_khu_giu_yen
+    r = doi_khu_giu_yen(dt.date(2026, 12, 3), phuong_cua="Đông Nam")
+    lx = tietkhi.thoi_diem(2027, 315) + dt.timedelta(hours=7)
+    assert r["nam_nay"] == 2026 and r["nam_toi"] == 2027 and r["lap_xuan"] == lx.date().isoformat()
+    for nam, k in ((2026, "giu_yen_nay"), (2027, "giu_yen_toi")):
+        cung = hk.luu_nien(nam)["cung"]
+        ky_vong = {hk.QUAI[c][1] for c, s in cung.items() if s in (5, 2) and c != "Trung cung"}
+        assert {x["phuong_ma"] for x in r[k]} == ky_vong
+    assert r["cua_trong_khu_toi"] == ("Đông Nam" in {x["phuong_ma"] for x in r["giu_yen_toi"]})
+    assert "Lập xuân" in r["loi"] and str(lx.day) in r["loi"]
+    # trước Lập xuân: năm sao vẫn là năm trước
+    r2 = doi_khu_giu_yen(dt.date(2027, 1, 20))
+    assert r2["nam_nay"] == 2026 and r2["nam_toi"] == 2027 and r2["con_ngay"] > 0
+    with ngon_ngu.dung("en"):
+        e = doi_khu_giu_yen(dt.date(2026, 12, 3), phuong_cua="Đông Nam")
+    viet = re.compile(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", re.I)
+    assert not viet.search(e["loi"] + " ".join(x["phuong"] for x in e["giu_yen_toi"]))
+
+
+def test_cam_nang_moi_mat_bang_co_doi_nam():
+    a = _kq()["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert a["nam_xem"] == 2026 and a["doi_nam"]["nam_toi"] == 2027

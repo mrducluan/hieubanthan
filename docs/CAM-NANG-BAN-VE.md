@@ -41,13 +41,20 @@ Ngày 2026-12-03. Khâu: THU HÚT chủ cơ sở → QUAY LẠI (sơ đồ mặt
    thì hoãn sang năm sau; không đoạn nào rõ thì chỉ dùng vách kính, biển hiệu. Luôn nhắc Thành Môn cần lối thật và kiểm tra
    đường đâm vào góc nhà.
 
-## 5. Đề xuất tiếp (chờ anh chọn)
+## 5. Ba ý tưởng tiếp theo (anh duyệt 2026-12-03, đã làm)
 
-1. **Thẻ chia sẻ "Sơ đồ cửa hàng"** (mã HMAC, chỉ hướng + khu, không ngày sinh) — chủ gửi thợ thi công / người góp vốn → khâu MỜI.
-2. **Nhắc lịch theo năm**: sao năm đổi ở Lập xuân → Web Push "năm 2027 khu giữ yên của cửa hàng chuyển sang phía …" (dùng mốc giao tiết có sẵn).
-3. **Checklist loan đầu lưu theo mặt bằng** (trên máy) để so khi đi xem nhiều nơi.
+1. **Thẻ chia sẻ "Sơ đồ cửa hàng"** — mã HMAC miền `ch|` (`kyMaCuaHang`): tên mặt bằng, hướng cửa (1/8), loại hình, năm,
+   ≤ 6 khu [khu, phương, mức], phương Thành Môn. **Không** ngày sinh, độ la bàn, năm xây, kích thước, mệnh. Máy chủ gọi
+   engine đọc lại đúng một mặt bằng rồi ký (`/api/chia-se/cua-hang`); trang nhận `/the/cua-hang/[mã]` (noindex), ảnh
+   `/og/cua-hang` (QR + hieuban.com), `?tu=ch.` → khâu MỜI. Đo `share_created{kind=cua_hang}`.
+2. **Nhắc Lập xuân — khu giữ yên đổi chỗ**: engine `doanh_chu_mat_bang.doi_khu_giu_yen` (sao năm 5 / 2 năm đang đi + năm tới,
+   mốc Lập xuân giờ VN, nhắc khi phía cửa rơi vào khu giữ yên năm tới) → dòng `doi_nam` ở mỗi mặt bằng của Cẩm nang + nút
+   "Nhắc tôi" (mốc trên máy + .ics, KC-4) + thẻ Hôm nay `KhuGiuYenSapDoi` khi còn ≤ 45 ngày (route `POST /v1/doanh-chu/khu-giu-yen`,
+   chỉ nhận hướng cửa). Đo `chart_interacted{kind=khu_giu_yen_sap_doi}`.
+3. **Sáu điều đi xem tận nơi lưu riêng từng mặt bằng** trên máy (`hbt.loan_dau.v1`, khoá = tên + hướng cửa, ≤ 10 mặt bằng);
+   tab mặt bằng ghi "đã xem x/6"; xoá cùng hồ sơ và ở "Dữ liệu của tôi". Dữ liệu mẫu không lưu.
 
 ## 6. Chữ mới trong KB
 
 Các khoá mới (`van_doi`, `so_sanh`, `loan_dau`, `thanh_mon.van_xay_khac*`, `thanh_mon.trung_sao_nam`, `thien_di.can_bang`,
-`phuong_vi_thi_truong_nhan`, `mat_phu`, `vi_tri_m`) do AI viết — **chủ dự án đã đọc duyệt 2026-12-03** (tệp giữ mức `bien_tap`).
+`phuong_vi_thi_truong_nhan`, `mat_phu`, `vi_tri_m`) do AI viết — **chủ dự án đã đọc duyệt 2026-12-03** (tệp giữ mức `bien_tap`). Khoá `doi_nam` (thêm sau, ý 2) là nháp chờ duyệt.

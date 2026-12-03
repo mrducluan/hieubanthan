@@ -97,5 +97,11 @@
       "along the right wall"
     ],
     "noi": "; "
+  },
+  "doi_nam": {
+    "loi": "From the Start of Spring on {ngay} (year {nam}), the area to keep still moves to the {toi} side — this year it is the {nay} side. Drilling or major works are best finished before then or moved elsewhere.",
+    "giua": "centre of the premises",
+    "giua_toi": "That year a keep-still star also visits the centre: keep the middle clear, no heavy stock there.",
+    "cua": "The door side ({phuong}) falls in the keep-still area in {nam}: hold off on reworking the door or signage on that side that year."
   }
 }

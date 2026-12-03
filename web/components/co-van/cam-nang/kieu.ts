@@ -64,6 +64,8 @@ export interface MatBangKq {
   so_do?: OSoDo[];
   khung?: { rong: number; sau: number } | null;
   mat_phu?: MatPhu | null;
+  nam_xem?: number;
+  doi_nam?: { nam_nay: number; nam_toi: number; lap_xuan: string; con_ngay: number; giu_yen_toi: { sao: number; phuong: string }[]; cua_trong_khu_toi: boolean; loi: string } | null;
   danh_sach_khu_vuc: KhuVuc[];
 }
 

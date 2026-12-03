@@ -14,7 +14,7 @@ export interface LoiNhan { ma: string; chu: string }
 
 export type LoaiThe =
   | "card" | "invite" | "ngay" | "xong_dat" | "huy_hieu" | "hai" | "nha" | "que" | "tarot"
-  | "ban_do" | "ba_la" | "thang" | "hoi" | "trang" | "ban_do_sao" | "hop_doi_sao";
+  | "ban_do" | "ba_la" | "thang" | "hoi" | "trang" | "ban_do_sao" | "hop_doi_sao" | "cua_hang";
 
 export interface DuLieuThe {
   so?: number | null;          // con số chính của thẻ (đường đời, ngày cá nhân…)
@@ -79,6 +79,12 @@ export function loiNhanThe(loai: LoaiThe, d: DuLieuThe = {}): LoiNhan[] {
           ["nha.so_do", `Mình vừa xem nhà mình${d.ten ? ` (hướng ${d.ten})` : ""}: phòng nào hợp, chỗ nào nên sửa đã rõ. Nhà bạn thì sao?`],
           ["nha.mua", "Đang định mua nhà, thuê nhà hay sửa nhà? Xem trước nhà hợp với người ở chỗ nào, đỡ tốn tiền sửa sau:"],
           ["nha.ke", "Kê giường, kê bàn thế nào cho hợp người ở? Mình vừa xem nhà mình, bạn xem thử nhà bạn:"],
+        ];
+      case "cua_hang":
+        return [
+          ["ch.so_do", `Sơ đồ mặt bằng${d.ten ? ` cửa hướng ${d.ten}` : ""}: quầy thu ngân, chỗ ngồi của chủ, khu nên giữ yên năm nay đã đánh dấu. Xem giúp mình nhé:`],
+          ["ch.tho", "Gửi anh chị bản sơ đồ để bố trí quầy và lối khách cho đúng chỗ:"],
+          ["ch.xem", "Đang tìm mặt bằng để mở quán? Xem trước nên đặt quầy, chỗ ngồi ở đâu — 2 phút, không cần tài khoản:"],
         ];
       case "que":
         return [
@@ -202,5 +208,6 @@ export const CTA_CHIA_SE: Record<LoaiThe, { nhan: string; phu: string }> = {
   hoi: { nhan: "Rủ bạn hỏi câu này", phu: "Chỉ gửi câu hỏi, không gửi câu trả lời của bạn" },
   trang: { nhan: "Gửi người đang cần đọc", phu: "Kèm ảnh tóm tắt có mã QR" },
   ban_do_sao: { nhan: "Rủ bạn bè xem bản đồ sao", phu: "Thẻ không có ngày giờ sinh, nơi sinh" },
+  cua_hang: { nhan: "Gửi sơ đồ cho thợ, người góp vốn", phu: "Không có địa chỉ, ngày sinh, năm xây" },
   hop_doi_sao: { nhan: "Gửi cho người ấy", phu: "Thẻ không ghi tên người kia, không có ngày sinh" },
 };

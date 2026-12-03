@@ -290,3 +290,36 @@ def _ngay_khai_truong(tu: dt.date, nam_sinh: int, thang_sinh: int, ngay_sinh: in
         ds.append({**x, "gio_ky_mon": [{"khung": g["khung"], "chi": ten_kb.ten("chi", g["chi"]), "phuong": _h(g["phuong"]),
                                         "hop_menh": g["phuong"] in huong_tot} for g in gio]})
     return {"ds": ds, "cach_chon": k["cach_chon"] if ds else k["khong_co"]}
+
+
+def doi_khu_giu_yen(ngay_xem: dt.date | None = None, phuong_cua: str | None = None) -> dict:
+    """Khu nên giữ yên (sao năm 5 / 2) của năm đang đi và năm tới, đổi ở Lập xuân (giờ Việt Nam). Không phụ thuộc chủ cơ sở;
+    `phuong_cua` (8 hướng, mã chữ Việt) chỉ để nhắc khi phía cửa rơi vào khu giữ yên năm tới. Dùng cho Cẩm nang + Hôm nay."""
+    from app.calc import tietkhi
+
+    k = kb()["doi_nam"]
+    hom_nay = ngay_xem or hom_nay_vn()
+    nam_nay = hk.nam_theo_lap_xuan(dt.datetime(hom_nay.year, hom_nay.month, hom_nay.day, 5))
+    nam_toi = nam_nay + 1
+    lx = (tietkhi.thoi_diem(nam_toi, 315) + dt.timedelta(hours=7)).date()
+
+    def khu(nam: int) -> tuple[list[dict], bool]:
+        cung = hk.luu_nien(nam)["cung"]
+        ds = [{"sao": s, "phuong_ma": hk.QUAI[c][1], "phuong": _h(hk.QUAI[c][1])}
+              for c in hk.LO_TRINH if c != "Trung cung" and (s := cung[c]) in SAO_TINH]
+        return ds, cung["Trung cung"] in SAO_TINH
+
+    nay, giua_nay = khu(nam_nay)
+    toi, giua_toi = khu(nam_toi)
+    ds = lambda xs: ", ".join(x["phuong"] for x in xs)            # noqa: E731
+    loi = k["loi"].format(ngay=f"{lx.day}/{lx.month}/{lx.year}", nam=nam_toi, toi=ds(toi) or k["giua"], nay=ds(nay) or k["giua"])
+    if giua_toi:
+        loi += " " + k["giua_toi"]
+    cua_toi = bool(phuong_cua) and phuong_cua in {x["phuong_ma"] for x in toi}
+    if cua_toi:
+        loi += " " + k["cua"].format(phuong=_h(phuong_cua), nam=nam_toi)
+    return {
+        "nam_nay": nam_nay, "nam_toi": nam_toi, "lap_xuan": lx.isoformat(), "con_ngay": (lx - hom_nay).days,
+        "giu_yen_nay": nay, "giu_yen_toi": toi, "giua_nay": giua_nay, "giua_toi": giua_toi,
+        "cua_trong_khu_toi": cua_toi, "loi": loi,
+    }
