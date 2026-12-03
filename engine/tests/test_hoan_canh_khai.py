@@ -453,10 +453,12 @@ def test_hc2c_ly_hon_dung_loi_tung_ket_hon_goa_co_loi_rieng():
 
 @pytest.mark.parametrize("mang", ["tuvi", "battu"])
 def test_hc2c_tuoi_50_khong_noi_hoi_y_cha_me(mang):
-    """Từ 50 tuổi (không cần khai gì): không bảo "hỏi ý người lớn / cha mẹ ở việc lớn" — cha mẹ có thể đã mất."""
+    """Từ 50 tuổi (không cần khai gì): dòng hoá giải không bảo "hỏi ý người lớn / cha mẹ ở việc lớn" (cha mẹ có thể đã mất
+    hoặc đã già cần được chăm); câu trả lời cho câu hỏi về cha mẹ giữ nguyên."""
     if mang == "tuvi":
         bc = toan_bo.tuvi({**SINH["tuvi"], "ngay": dt.date(1960, 3, 2)}, ngay_xem=XEM)
     else:
         bc = toan_bo.battu({**SINH["battu"], "lich": dt.datetime(1960, 3, 2, 12, 0)}, ngay_xem=XEM)
-    chu = json.dumps(_ch(bc, "gia_dinh").get("luan_hoi") or {}, ensure_ascii=False)
+    hg = (_ch(bc, "gia_dinh").get("luan_hoi") or {}).get("hoa_giai") or {}
+    chu = json.dumps({x: hg.get(x) for x in hc._DS_HOA_GIAI}, ensure_ascii=False)   # câu trả lời về cha mẹ giữ nguyên
     assert "hỏi ý người lớn trong nhà trước" not in chu and "hỏi ý cha mẹ ở các việc lớn" not in chu

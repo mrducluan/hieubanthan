@@ -559,15 +559,15 @@
    },
    "tung_ket_hon": {
     "thuan": {
-     "tieu_de": "Sau một cuộc hôn nhân đã qua, đường tình vẫn mở",
+     "tieu_de": "Sau thay đổi trong hôn nhân, đường tình vẫn mở",
      "noi_dung": "Dành thời gian cho chính mình trước; khi gặp người hợp, nói rõ hoàn cảnh của bạn ngay từ đầu."
     },
     "can_bang": {
-     "tieu_de": "Đã đi qua một cuộc hôn nhân: chăm lại mình trước khi tính chuyện mới",
+     "tieu_de": "Sau thay đổi trong hôn nhân: chăm lại mình trước khi tính chuyện mới",
      "noi_dung": "Giữ nếp sống đều, gặp lại bạn bè cũ; mối quan hệ mới cứ để đến chậm và rõ ràng."
     },
     "can_chu_dong": {
-     "tieu_de": "Đã đi qua một cuộc hôn nhân, mảng này cần nhẹ tay với chính mình",
+     "tieu_de": "Sau thay đổi trong hôn nhân, mảng này cần nhẹ tay với chính mình",
      "noi_dung": "Đừng tự trách; nỗi buồn còn nặng thì nói chuyện với người tin cậy hoặc chuyên gia tâm lý, mối mới không cần vội."
     }
    },
@@ -803,7 +803,7 @@
    },
    "tim_viec": {
     "thuan": {
-     "tieu_de": "Đang tìm việc, tiền bạc thuận: giữ nếp chi như lúc có lương",
+     "tieu_de": "Đang tìm việc, tiền bạc thuận: chi có kế hoạch cho tới khi có việc",
      "noi_dung": "Lập ngân sách cho vài tháng tới; khoản nào hoãn được thì hoãn tới khi có việc."
     },
     "can_bang": {
@@ -887,7 +887,7 @@
      "nguoi_ay": "Người đi cùng tôi sau này là người thế nào?"
     },
     "voi_ban": {
-     "som_muon": "Bạn đã đi qua một cuộc hôn nhân: sớm hay muộn ở đây là lúc bạn sẵn sàng, không tính theo tuổi."
+     "som_muon": "Sau thay đổi trong hôn nhân, sớm hay muộn ở đây là lúc bạn sẵn sàng, không tính theo tuổi."
     },
     "bo": [
      "ben"
@@ -1126,20 +1126,20 @@
    "hen_ho": {
     "nguoi_thu_ba": {
      "it_dau_hieu": {
-      "tl": "Ít dấu hiệu. Sau này khi có đôi, lá số không nổi chuyện người thứ ba, từ phía bạn lẫn phía người ấy.",
+      "tl": "Ít dấu hiệu. Với người bạn đang tìm hiểu, lá số không nổi chuyện người thứ ba, từ phía bạn lẫn phía người ấy.",
       "gt": "Chuyện ngoài luồng nếu có thường đến từ hoàn cảnh xa nhau lâu, không phải từ tính người."
      },
      "phia_ban": {
-      "tl": "Có, và nghiêng về phía bạn: bạn có số đào hoa, được người khác giới để ý và hay mềm lòng. Khi đã có đôi, đây là chỗ bạn cần tự giữ.",
-      "gt": "Điều này tốt cho việc giao tiếp; chỉ cần nói rõ ranh giới ngay từ lúc bắt đầu một mối quan hệ."
+      "tl": "Có, và nghiêng về phía bạn: bạn dễ được người khác giới để ý và hay mềm lòng. Với mối đang tìm hiểu, đây là chỗ bạn cần tự giữ.",
+      "gt": "Nói rõ ranh giới với người ngoài ngay từ bây giờ."
      },
      "phia_nguoi_ay": {
-      "tl": "Có, và nghiêng về phía người ấy: người bạn đời sau này dễ là người có duyên, nhiều người để ý.",
+      "tl": "Có, và nghiêng về phía người ấy: người bạn đang tìm hiểu dễ là người có duyên, nhiều người để ý.",
       "gt": "Không có nghĩa người ấy sẽ thay lòng; có nghĩa khi đã gắn bó, hai người không nên xa nhau lâu."
      },
      "ca_hai": {
-      "tl": "Có, ở cả hai phía: cả bạn và người bạn đời sau này đều dễ có duyên với người ngoài.",
-      "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu; khi đã sống chung cần luật chơi rõ ràng."
+      "tl": "Có, ở cả hai phía: cả bạn và người bạn đang tìm hiểu đều dễ có duyên với người ngoài.",
+      "gt": "Hai người cùng đào hoa thì dễ hợp nhau lúc yêu; khi tính chuyện lâu dài cần thống nhất ranh giới rõ ràng."
      }
     }
    },
@@ -1180,7 +1180,7 @@
    "tinh_cam": {
     "doc_than": "Bạn đang độc thân: chỗ nào bài nói \"người ấy\", \"vợ / chồng\" là người bạn đời sau này.",
     "hen_ho": "Bạn đang tìm hiểu: chỗ nào bài nói \"người ấy\" là người bạn đang quen, hoặc người bạn chọn đi cùng lâu dài.",
-    "tung_ket_hon": "Bạn đã đi qua một cuộc hôn nhân: chỗ nào bài nói \"người ấy\" là người đi cùng bạn ở chặng sau; bài không nói lại chuyện đã qua.",
+    "tung_ket_hon": "Hôn nhân của bạn đã có thay đổi: chỗ nào bài nói \"người ấy\" là người có thể đi cùng bạn ở chặng sau; bài không nói lại chuyện cũ.",
     "goa": "Bạn đã mất người bạn đời: chỗ nào bài nói \"người ấy\" là người có thể đi cùng bạn sau này, nếu bạn muốn; bài không nói về người đã mất."
    },
    "gia_dinh": {
@@ -1293,11 +1293,11 @@
     "chỗ làm",
     "lên vị trí",
     "vị trí cao",
+    "xứng với vị trí",
     "cất nhắc",
     "hạn chót",
     "xin việc",
-    "tổ chức có quy trình",
-    "vị trí"
+    "tổ chức có quy trình"
    ],
    "thay": [
     [
@@ -1364,7 +1364,7 @@
    "thay": [
     [
      "ngày nhận lương",
-     "ngày tiền tháng"
+     "ngày có tiền tháng"
     ],
     [
      "nhận lương xong",
@@ -1408,7 +1408,7 @@
    "thay": [
     [
      "ngày nhận lương",
-     "ngày tiền về"
+     "ngày có tiền về"
     ],
     [
      "nhận lương xong",
@@ -1450,7 +1450,7 @@
    "thay": [
     [
      "ngày nhận lương",
-     "ngày tiền về"
+     "ngày có tiền về"
     ],
     [
      "nhận lương xong",
@@ -1588,12 +1588,14 @@
    "gap": [
     "dạy con",
     "nuôi con",
-    "với con",
-    "cho con",
-    "của con",
     "con cái",
     "con trẻ",
-    "con lớn"
+    "chăm con",
+    "chơi với con",
+    "giao cho con",
+    "thống nhất với con",
+    "việc học của con",
+    "bài vở"
    ],
    "thay": []
   },
@@ -1609,7 +1611,7 @@
     ],
     [
      "Điều nên làm là hỏi ý cha mẹ ở các việc lớn và có mặt khi cha mẹ cần.",
-     "Điều nên làm là có mặt khi người lớn trong họ cần, và bàn việc lớn với người thân trước."
+     "Điều nên làm là có mặt khi cha mẹ hay người lớn trong nhà cần, và bàn việc lớn với người thân trước."
     ]
    ],
    "chi_hoa_giai": true
