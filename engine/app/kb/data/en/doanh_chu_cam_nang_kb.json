@@ -161,5 +161,23 @@
       "khong_vong": "on a mountain border — measure again"
     },
     "ghi_chu": "The table places the sites side by side; it is not added up into a score. A cell to watch usually has a workaround — see each site's plan."
+  },
+  "mat_phu": {
+    "doan": [
+      "the stretch at the street corner",
+      "the middle stretch",
+      "the far stretch, away from the corner"
+    ],
+    "doan_m": "the stretch {a}–{b} m from the street corner",
+    "thanh_mon": "The side frontage holds the Castle Gate cell: {vi} ({phuong} side). If an entrance, large glass door or sign can go there, keep it bright, clean and open to customers — this is where the premises receives the period's energy.",
+    "nen_mo": "If you open a side entrance or large glass door, put it at {vi} ({phuong} side) — the most favourable stretch of this side.",
+    "giu_kin": "No stretch on this side stands out: use it for display glass or signage; no extra customer entrance is needed.",
+    "huong": "The side frontage faces {phuong} — {du_nien} for the owner, {hop}.",
+    "hop": "a good match",
+    "chua_hop": "not a match (fine — the premises is still read by the main door)",
+    "chua_cua": "This side has no entrance yet: the Castle Gate only counts with a real opening or a large door that opens; glass and signage still draw customers from that side.",
+    "goc_pho": "Corner premises on two streets: stand at the corner and check no road points straight at it; keep the corner bright and tidy, free of stacked boxes.",
+    "chung_o": "This stretch also holds the counter or the owner's desk: put the entrance near the corner and set the counter further in, still backed by a wall.",
+    "tam_hoan": "{vi} ({phuong} side) suits the owner, but annual star 5 or 2 sits there this year — avoid cutting a new opening there now; review it next year."
   }
 }

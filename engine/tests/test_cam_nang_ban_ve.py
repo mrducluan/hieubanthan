@@ -104,3 +104,44 @@ def test_ten_mui_nhon_khong_thuat_ngu_va_ban_anh_sach():
     assert not viet.search(str([x["cau"] + x["vi_sao"] for x in kq["chon_dia_diem_cua_hang"]["loan_dau"]]))
     a = kq["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
     assert not viet.search(a["van_doi"] + a["thanh_mon_quyet"]["luan_giai"])
+
+
+# ---- Đề xuất 1 + 2: khung mét thật · nhà góc hai mặt tiền --------------------------------------------------------------
+def test_o_luoi_xoay_theo_cua_va_giu_chieu_kim_dong_ho():
+    from app.luangiai.doanh_chu_mat_bang import o_luoi
+    assert o_luoi("Đông Nam", "Đông Nam") == (2, 1)              # cửa giữa cạnh dưới
+    assert o_luoi("Tây Bắc", "Đông Nam") == (0, 1)               # đối diện cửa ở cạnh trên
+    # nhìn từ cửa Đông Nam vào (mặt về Tây Bắc): tay trái là Tây Nam, tay phải là Đông Bắc
+    assert o_luoi("Tây Nam", "Đông Nam") == (1, 0) and o_luoi("Đông Bắc", "Đông Nam") == (1, 2)
+
+
+def test_khung_met_va_vi_tri_khu():
+    a = _kq(({**MB_A, "rong": 4, "sau": 18},))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert a["khung"] == {"rong": 4, "sau": 18}
+    for o in a["so_do"]:
+        assert o["y"] == [round((2 - o["hang"]) * 6, 1), round((3 - o["hang"]) * 6, 1)]
+    thu_ngan = next(k for k in a["danh_sach_khu_vuc"] if k["ma"] == "thu_ngan")
+    assert thu_ngan["vi_tri_m"] == "cách cửa 0–6 m, sát tường bên phải"
+    khong = _kq((MB_A,))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert khong["khung"] is None and all("y" not in o for o in khong["so_do"])
+
+
+def test_nha_goc_mat_phu_thanh_mon_va_huong():
+    a = _kq(({**MB_A, "rong": 4, "sau": 18, "mat_phu": "phai", "mat_phu_cua": True},))
+    mp = a["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"]
+    assert mp["phuong_mat_phu"] == "Đông Bắc"                    # 135° − 90°
+    assert [d["phuong_ma"] for d in mp["doan"]] == ["Đông", "Đông Bắc", "Bắc"]   # từ góc phố vào trong
+    assert mp["doan"][0]["thanh_mon"] and mp["doan_goi_y"] == 0 and "Thành Môn" in mp["loi"]
+    trai = _kq(({**MB_A, "mat_phu": "trai"},))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"]
+    assert trai["phuong_mat_phu"] == "Tây Nam" and not any(d["thanh_mon"] for d in trai["doan"])
+    assert any("chưa có lối" in g for g in trai["ghi_chu"])          # chưa khai có cửa → nhắc Thành Môn cần lối thật
+    assert _kq((MB_A,))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"] is None
+
+
+def test_mat_phu_khong_goi_y_lo_vao_cho_ngoi_cua_chu():
+    b = {"ten_diem": "B", "loai_hinh": "cua_hang", "do_huong": 270, "rong": 8, "sau": 10, "mat_phu": "phai", "mat_phu_cua": True}
+    mp = _kq((b,))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"]
+    # đoạn hợp mệnh duy nhất là chỗ ngồi của chủ; đoạn còn lại chỉ cân bằng, chưa hợp → không gợi ý mở lối
+    assert mp["doan_goi_y"] is None and "không cần mở thêm lối" in mp["loi"]
+    a = _kq(({**MB_A, "mat_phu": "phai", "mat_phu_cua": True},))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]["mat_phu"]
+    assert "quầy lùi vào trong" in a["loi"]                       # Thành Môn trùng ô quầy thu ngân → dặn cách đặt

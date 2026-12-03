@@ -2,7 +2,7 @@
 // CN-BV — thẻ nhập MỘT mặt bằng: tên, loại hình, hướng mặt tiền (đo tại cửa bằng la bàn điện thoại / ảnh vệ tinh qua
 // DoHuongDienThoai — engine đổi số đo; chọn nhanh 8 hướng; hoặc gõ số độ) và năm xây theo khoảng Vận (sao của nhà chỉ đổi
 // theo từng 20 năm). Web chỉ thu số, không tự tính hướng hay sao.
-import { Compass, Trash2 } from "lucide-react";
+import { ChevronDown, Compass, Trash2 } from "lucide-react";
 import { DoHuongDienThoai } from "@/components/huyen-hoc/DoHuongDienThoai";
 import { ghi } from "@/lib/do-luong";
 import type { LoaiHinh } from "@/lib/mat-bang";
@@ -19,6 +19,18 @@ export interface MatBangNhap {
   cach_nam: CachNam;
   nam_xay: string;
   khoang: number;
+  /** Đề xuất 1: kích thước thật (m), tuỳ chọn. */
+  rong: string;
+  sau: string;
+  /** Đề xuất 2: nhà góc — mặt tiền thứ hai nhìn từ cửa chính vào. */
+  mat_phu: "" | "trai" | "phai";
+  mat_phu_cua: boolean;
+}
+
+/** Số mét gửi engine (khoảng hợp lệ của API), không hợp lệ → bỏ. */
+export function metGui(v: string, max: number): number | undefined {
+  const n = Number(v.replace(",", "."));
+  return v.trim() !== "" && n >= 1 && n <= max ? n : undefined;
 }
 
 export const LOAI_HINH: { ma: LoaiHinh; ten: string }[] = [
@@ -42,7 +54,7 @@ export const KHOANG_NAM: { ten: string; nam: number }[] = [
 ];
 
 export function moiMatBang(n: number): MatBangNhap {
-  return { ten_diem: `Mặt bằng ${n}`, loai_hinh: "cua_hang", do_huong: "", nguon_do: "tay", cach_nam: "khoang", nam_xay: "", khoang: 2010 };
+  return { ten_diem: `Mặt bằng ${n}`, loai_hinh: "cua_hang", do_huong: "", nguon_do: "tay", cach_nam: "khoang", nam_xay: "", khoang: 2010, rong: "", sau: "", mat_phu: "", mat_phu_cua: false };
 }
 
 /** Năm gửi engine: đúng năm, năm đại diện của khoảng, null khi không rõ (không bao giờ gửi năm giả); "loi" khi gõ sai. */
@@ -190,6 +202,49 @@ export function TheMatBangNhap({ mb, i, sua, xoa, moDo, setMoDo, sinh, coTheXoa 
           <p className="mt-2 text-sm text-fg-faint">Không rõ năm thì chưa lập được sao của nhà — chỉ xem theo mệnh chủ và sao của năm.</p>
         )}
       </div>
+      <details className="group mt-4 rounded-xl border border-line/60 px-3 py-2" open={Boolean(mb.rong || mb.sau || mb.mat_phu)}>
+        <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-medium text-fg">
+          Kích thước và nhà góc (tuỳ chọn — để sơ đồ đúng hình, chỉ chỗ theo mét)
+          <ChevronDown className="size-4 text-fg-faint transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <div className="mt-2 flex flex-wrap items-end gap-3 pb-1">
+          <label className="block">
+            <span className="mb-1 block text-sm text-fg-muted">Ngang mặt tiền</span>
+            <span className="flex items-center gap-1.5">
+              <input inputMode="decimal" value={mb.rong} placeholder="vd 4" data-testid={`cn-rong-${i + 1}`}
+                onChange={(e) => sua({ rong: e.target.value.replace(/[^\d.,]/g, "").slice(0, 5) })}
+                className="min-h-11 w-20 rounded-xl border border-line bg-bg px-3 text-center text-base text-fg tabular-nums" />
+              <span className="text-sm text-fg-faint">m</span>
+            </span>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm text-fg-muted">Sâu vào trong</span>
+            <span className="flex items-center gap-1.5">
+              <input inputMode="decimal" value={mb.sau} placeholder="vd 18" data-testid={`cn-sau-${i + 1}`}
+                onChange={(e) => sua({ sau: e.target.value.replace(/[^\d.,]/g, "").slice(0, 5) })}
+                className="min-h-11 w-20 rounded-xl border border-line bg-bg px-3 text-center text-base text-fg tabular-nums" />
+              <span className="text-sm text-fg-faint">m</span>
+            </span>
+          </label>
+        </div>
+        <p className="mt-3 text-sm font-medium text-fg">Nhà góc, có mặt tiền thứ hai?</p>
+        <p className="text-sm text-fg-muted">Đứng ở cửa chính nhìn vào trong nhà: mặt đường phụ nằm bên nào?</p>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Mặt tiền thứ hai">
+          {([["", "Không"], ["trai", "Bên trái"], ["phai", "Bên phải"]] as const).map(([v, t]) => (
+            <button key={v} type="button" role="radio" aria-checked={mb.mat_phu === v} data-testid={`cn-mat-phu-${v || "khong"}-${i + 1}`}
+              onClick={() => sua({ mat_phu: v })}
+              className={cn("min-h-9 rounded-full border px-3 text-sm", mb.mat_phu === v ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg")}>
+              {t}
+            </button>
+          ))}
+        </div>
+        {mb.mat_phu && (
+          <label className="mt-2 flex min-h-10 cursor-pointer items-center gap-2 text-sm text-fg">
+            <input type="checkbox" checked={mb.mat_phu_cua} onChange={(e) => sua({ mat_phu_cua: e.target.checked })} className="size-4 accent-[rgb(var(--gold))]" />
+            Mặt ấy có lối ra vào hoặc cửa lớn mở được
+          </label>
+        )}
+      </details>
     </fieldset>
   );
 }

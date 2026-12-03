@@ -14,11 +14,11 @@ import type { MatBangBanCo } from "@/lib/ma-hoa-ban-co";
 import { cn } from "@/lib/utils";
 import { maChip, NHAN_MUC_MB, type KetQuaCamNang, type MatBangKq, type NgayKt } from "./cam-nang/kieu";
 import { SoDoMatBang } from "./cam-nang/SoDoMatBang";
-import { KHOANG_NAM, moiMatBang, namGui, TheMatBangNhap, type MatBangNhap } from "./cam-nang/TheMatBangNhap";
+import { KHOANG_NAM, metGui, moiMatBang, namGui, TheMatBangNhap, type MatBangNhap } from "./cam-nang/TheMatBangNhap";
 
 const MAU: MatBangNhap[] = [
-  { ...moiMatBang(1), ten_diem: "Mẫu A · mặt phố", do_huong: "135", nguon_do: "tay", cach_nam: "chinh_xac", nam_xay: "2016" },
-  { ...moiMatBang(2), ten_diem: "Mẫu B · góc phố", do_huong: "270", nguon_do: "tay", cach_nam: "khong_ro" },
+  { ...moiMatBang(1), ten_diem: "Mẫu A · nhà ống mặt phố", do_huong: "135", nguon_do: "tay", cach_nam: "chinh_xac", nam_xay: "2016", rong: "4", sau: "18" },
+  { ...moiMatBang(2), ten_diem: "Mẫu B · góc phố", do_huong: "270", nguon_do: "tay", cach_nam: "khong_ro", rong: "8", sau: "10", mat_phu: "phai", mat_phu_cua: true },
 ];
 const THU = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
 const MAU_HANH: Record<string, string> = { "Kim": "rgb(214 211 230)", "Mộc": "rgb(111 211 160)", "Thủy": "rgb(126 172 255)", "Hỏa": "rgb(240 179 92)", "Thổ": "rgb(233 196 106)" };
@@ -123,7 +123,12 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
       if (!(doSo >= 0 && doSo < 360)) { setLoi(`Hướng của "${m.ten_diem}" cần là số từ 0 đến 359.`); return; }
       const nx = namGui(m);
       if (nx === "loi") { setLoi(`Năm xây của "${m.ten_diem}" cần đủ 4 chữ số — hoặc chọn khoảng năm.`); return; }
-      mbGui.push({ ten_diem: m.ten_diem.trim(), loai_hinh: m.loai_hinh, do_huong: doSo, ...(nx != null ? { nam_xay: nx } : {}) });
+      const rong = metGui(m.rong, 200), sau = metGui(m.sau, 300);
+      if ((m.rong.trim() && rong === undefined) || (m.sau.trim() && sau === undefined)) {
+        setLoi(`Kích thước của "${m.ten_diem}" cần là số mét (ngang 1–200, sâu 1–300).`); return;
+      }
+      mbGui.push({ ten_diem: m.ten_diem.trim(), loai_hinh: m.loai_hinh, do_huong: doSo, ...(nx != null ? { nam_xay: nx } : {}),
+        ...(rong && sau ? { rong, sau } : {}), ...(m.mat_phu ? { mat_phu: m.mat_phu, mat_phu_cua: m.mat_phu_cua } : {}) });
     }
     setDang(true); setLoi(null);
     try {
@@ -289,7 +294,8 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
                     <AlertTriangle className="mt-1 size-4 shrink-0 text-[#f0b35c]" aria-hidden /> {mb.canh_bao_kiem_huong}
                   </p>
                 )}
-                {mb.so_do && <SoDoMatBang soDo={mb.so_do} khuVuc={mb.danh_sach_khu_vuc} ten={mb.ten_diem} />}
+                {mb.so_do && <SoDoMatBang soDo={mb.so_do} khuVuc={mb.danh_sach_khu_vuc} ten={mb.ten_diem} khung={mb.khung} matPhu={mb.mat_phu} />}
+                {mb.mat_phu && <MatPhuView mp={mb.mat_phu} />}
                 {!mb.so_do && <KhuDanhSach mb={mb} />}
                 {mb.khong_ro_nam_xay && <p className="text-sm text-fg-muted">{mb.khong_ro_nam_xay}</p>}
                 {mb.thanh_mon_quyet && (
@@ -359,6 +365,27 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
           <CuoiBaiDoc moDun="cam_nang_kd" cauHoi="Sơ đồ và cẩm nang này có giúp bạn biết nên đặt gì ở đâu không?" />
         </div>
       )}
+    </div>
+  );
+}
+
+function MatPhuView({ mp }: { mp: NonNullable<MatBangKq["mat_phu"]> }) {
+  return (
+    <div className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5" data-testid="cn-mat-phu">
+      <p className="font-serif text-xl text-fg">Mặt tiền thứ hai ({mp.ben === "trai" ? "bên trái" : "bên phải"} khi nhìn từ cửa vào)</p>
+      <p className="mt-1 text-base leading-relaxed text-fg">{mp.loi}</p>
+      <ol className="mt-3 grid gap-2 sm:grid-cols-3">
+        {mp.doan.map((d) => (
+          <li key={d.thu_tu} className={cn("rounded-xl border p-3 text-sm", mp.doan_goi_y === d.thu_tu ? "chip-muc" : "border-line/60 bg-bg/40")}
+            data-muc={mp.doan_goi_y === d.thu_tu ? maChip(d.muc) : undefined}>
+            <p className="font-medium text-fg">{d.vi_tri}</p>
+            <p className="text-fg-muted">Phía {d.phuong}{d.du_nien ? ` · ${d.du_nien}` : ""}{d.thanh_mon ? " · Thành Môn" : ""}</p>
+          </li>
+        ))}
+      </ol>
+      <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-fg-muted">
+        {mp.ghi_chu.map((g) => <li key={g}>{g}</li>)}
+      </ul>
     </div>
   );
 }

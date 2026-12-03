@@ -11,6 +11,10 @@ export function maChip(m: MucMb | null | undefined): string | undefined {
 export const NHAN_MUC_MB: Record<MucMb, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_y: "Cần lưu ý" };
 
 export interface OSoDo {
+  hang?: number;
+  cot?: number;
+  x?: [number, number];
+  y?: [number, number];
   phuong_ma: string;
   phuong: string;
   sao_son: number | null;
@@ -31,6 +35,7 @@ export interface KhuVuc {
   phuong_goi_y: string;
   phuong_ma?: string;
   muc?: MucMb;
+  vi_tri_m?: string;
   can_cu: string;
   thuan_loi: string;
   nen_chu_y: string;
@@ -53,7 +58,21 @@ export interface MatBangKq {
   khong_ro_nam_xay?: string | null;
   thanh_mon_quyet: { co_thanh_mon: boolean; phuong_thanh_mon: string | null; luan_giai: string } | null;
   so_do?: OSoDo[];
+  khung?: { rong: number; sau: number } | null;
+  mat_phu?: MatPhu | null;
   danh_sach_khu_vuc: KhuVuc[];
+}
+
+export interface MatPhu {
+  ben: "trai" | "phai";
+  co_cua: boolean;
+  phuong_mat_phu: string;
+  du_nien: string;
+  hop_menh: boolean;
+  doan: { thu_tu: number; vi_tri: string; phuong: string; phuong_ma: string; thanh_mon: boolean; du_nien: string | null; hop_menh: boolean | null; muc: MucMb }[];
+  doan_goi_y: number | null;
+  loi: string;
+  ghi_chu: string[];
 }
 
 export interface BangSoSanh {

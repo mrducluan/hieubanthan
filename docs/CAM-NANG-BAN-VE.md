@@ -30,15 +30,24 @@ Ngày 2026-12-03. Khâu: THU HÚT chủ cơ sở → QUAY LẠI (sơ đồ mặt
 - `bang_so_sanh` (≥ 2 mặt bằng): 5 tiêu chí × mặt bằng, mỗi ô một mức — **không cộng điểm, không xếp hạng**.
 - `ngu_hanh`: thanh năm hành của lá số cho trụ thị trường.
 
-## 4. Đề xuất tiếp (chờ anh chọn)
+## 4. Đã làm thêm (anh duyệt đề xuất 1 + 2, 2026-12-03)
 
-1. **Vẽ đúng hình mặt bằng** (nhà ống 4×20 m): dùng lại sơ đồ tỉ lệ của "Đứng giữa nhà" (VT-1) để đặt Cửu cung trên khung thật thay lưới đều — nhà ống thì quầy "phía Đông" có thể chỉ là một góc nhỏ.
-2. **Hai mặt tiền (nhà góc phố)**: hỏi cửa chính + mặt tiền phụ; mặt phụ đi thẳng vào phép Thành Môn (chỉ dùng khi phía ấy có lối thật).
-3. **Thẻ chia sẻ "Sơ đồ cửa hàng"** (mã HMAC, chỉ hướng + khu, không ngày sinh) — chủ gửi thợ thi công / người góp vốn → khâu MỜI.
-4. **Nhắc lịch theo năm**: sao năm đổi ở Lập xuân → Web Push "năm 2027 khu giữ yên của cửa hàng chuyển sang phía …" (dùng mốc giao tiết có sẵn).
-5. **Checklist loan đầu lưu theo mặt bằng** (trên máy) để so khi đi xem nhiều nơi.
+1. **Kích thước thật** (`rong`, `sau` m, tuỳ chọn): Cửu cung chia đều trên khung bao như `calc/mat_bang` (Q2). Engine đặt
+   luôn ô (hàng, cột) đã xoay theo cửa (`o_luoi`) — web không còn tự xoay; mỗi ô có khoảng mét từ cửa, mỗi khu có
+   `vi_tri_m` ("cách cửa 0–6 m, sát tường bên phải"). Web vẽ khung đúng tỉ lệ (nhà ống quá dài thì thu gọn, ghi rõ).
+2. **Nhà góc** (`mat_phu` = trái / phải nhìn từ cửa vào, `mat_phu_cua`): mặt phụ nhìn ra hướng cửa ± 90°; ba đoạn dọc mặt
+   ấy (từ góc phố vào) = ba ô cột ngoài. Gợi ý mở lối: đoạn có Thành Môn trước; không có thì đoạn thuận / hợp mệnh, **không
+   bao giờ vào ô bàn chủ**; trùng ô quầy thu ngân thì dặn đặt lối sát góc, quầy lùi vào; đoạn hợp mệnh nhưng có sao năm 5 / 2
+   thì hoãn sang năm sau; không đoạn nào rõ thì chỉ dùng vách kính, biển hiệu. Luôn nhắc Thành Môn cần lối thật và kiểm tra
+   đường đâm vào góc nhà.
 
-## 5. Chữ mới trong KB
+## 5. Đề xuất tiếp (chờ anh chọn)
+
+1. **Thẻ chia sẻ "Sơ đồ cửa hàng"** (mã HMAC, chỉ hướng + khu, không ngày sinh) — chủ gửi thợ thi công / người góp vốn → khâu MỜI.
+2. **Nhắc lịch theo năm**: sao năm đổi ở Lập xuân → Web Push "năm 2027 khu giữ yên của cửa hàng chuyển sang phía …" (dùng mốc giao tiết có sẵn).
+3. **Checklist loan đầu lưu theo mặt bằng** (trên máy) để so khi đi xem nhiều nơi.
+
+## 6. Chữ mới trong KB
 
 Các khoá mới (`van_doi`, `so_sanh`, `loan_dau`, `thanh_mon.van_xay_khac*`, `thanh_mon.trung_sao_nam`, `thien_di.can_bang`,
-`phuong_vi_thi_truong_nhan`) do AI viết — **nháp chờ chủ dự án đọc duyệt** (tệp vẫn ghi `bien_tap` vì phần cũ đã duyệt).
+`phuong_vi_thi_truong_nhan`, `mat_phu`, `vi_tri_m`) do AI viết — **nháp chờ chủ dự án đọc duyệt** (tệp vẫn ghi `bien_tap` vì phần cũ đã duyệt).

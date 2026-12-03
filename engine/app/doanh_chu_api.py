@@ -221,6 +221,10 @@ class MatBangUngVienIn(BaseModel):
     loai_hinh: str = Field(default="cua_hang", pattern="^(van_phong|cua_hang|quan_ca_phe|xuong_kho)$")
     do_huong: float = Field(..., ge=0.0, lt=360.0)
     nam_xay: int | None = Field(default=None, ge=1864, le=2043)
+    rong: float | None = Field(default=None, ge=1.0, le=200.0, description="Bề ngang mặt tiền (m), tuỳ chọn")
+    sau: float | None = Field(default=None, ge=1.0, le=300.0, description="Chiều sâu (m), tuỳ chọn")
+    mat_phu: str | None = Field(default=None, pattern="^(trai|phai)$", description="Nhà góc: mặt tiền thứ hai nhìn từ cửa vào")
+    mat_phu_cua: bool = False
 
 
 class CamNangKinhDoanhIn(BaseModel):

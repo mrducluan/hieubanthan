@@ -102,6 +102,12 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
   await expect(page.getByTestId("cn-ngay-khai-truong")).toBeVisible();
   await page.getByTestId("so-do-mat-bang").getByRole("button", { name: /Bắc/ }).first().click();
   await expect(page.getByTestId("so-do-chi-tiet")).toBeVisible();
+  // Đề xuất 1: mẫu A có kích thước 4 × 18 m → khung đúng tỉ lệ + khoảng mét từ cửa
+  await expect(page.getByTestId("so-do-mat-bang")).toContainText("ngang 4 m · sâu 18 m");
+  await expect(page.getByTestId("so-do-met")).toContainText("cách cửa");
+  // Đề xuất 2: mẫu B là nhà góc, mặt phụ bên phải → các đoạn tính từ góc phố
+  await page.getByRole("tab", { name: /Mẫu B/ }).click();
+  await expect(page.getByTestId("cn-mat-phu")).toContainText("tính từ góc phố");
 
   await page.getByTestId("tab-cvkd-ban-co-e2ee").click();
   await expect(page.getByTestId("ban-co-e2ee")).not.toContainText("Đầu-Cuối");

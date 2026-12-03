@@ -57,10 +57,41 @@ def _chon(ngoai: list[dict], da_dung: set[str], khoa, ) -> dict:
     return max(enumerate(con), key=lambda ic: (khoa(ic[1]), -ic[0]))[1]
 
 
+VONG = ("Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc")     # chiều kim đồng hồ từ Bắc
+# Vị trí 8 ô ngoài trên lưới 3×3 (hàng 0 = sâu nhất, hàng 2 = sát cửa), theo chiều kim đồng hồ từ ô giữa hàng trên.
+_VI_TRI = ((0, 1), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0), (0, 0))
+
+
+def o_luoi(phuong: str, phuong_cua: str) -> tuple[int, int]:
+    """Ô (hàng, cột) của một phía trên sơ đồ xoay theo cửa: vòng 8 phía quay từng bước 45° để phía cửa nằm giữa cạnh dưới,
+    giữ chiều kim đồng hồ (không lật gương) — nhìn từ cửa vào thì cột 0 là bên trái."""
+    if phuong not in VONG:
+        return 1, 1
+    return _VI_TRI[(VONG.index(phuong) - VONG.index(phuong_cua) + 4) % 8]
+
+
+def _khoang(i: int, dai: float | None) -> list[float] | None:
+    return [round(i * dai / 3, 1), round((i + 1) * dai / 3, 1)] if dai else None
+
+
+def _so(x: float) -> str:
+    t = f"{x:g}"
+    return t.replace(".", ",") if ngon_ngu.la_viet() else t
+
+
+def vi_tri_m(o: dict, k: dict | None = None) -> str:
+    """Lời "cách cửa a–b m, bên trái" của một ô có khung mét."""
+    km = (k or kb())["vi_tri_m"]
+    y0, y1 = o["y"]
+    return km["mau"].format(a=_so(y0), b=_so(y1), ben=km["ben"][o["cot"]])
+
+
 def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, thang_sinh: int, nam_sinh: int,
                       gioi_tinh: str = "nam", loai_hinh: str = "van_phong", ngay_bat_dau: dt.date | None = None,
-                      co_ngay: bool = True) -> dict:
-    """`co_ngay=False`: bỏ 5 ngày khai trương (chỉ phụ thuộc chủ cơ sở — Cẩm nang tính một lần cho mọi mặt bằng)."""
+                      co_ngay: bool = True, rong: float | None = None, sau: float | None = None) -> dict:
+    """`co_ngay=False`: bỏ 5 ngày khai trương (chỉ phụ thuộc chủ cơ sở — Cẩm nang tính một lần cho mọi mặt bằng).
+    `rong` (mặt tiền) × `sau` (chiều sâu), mét, tuỳ chọn: Cửu cung chia đều trên khung bao (như `calc.mat_bang`) → mỗi ô và
+    mỗi khu có khoảng cách từ cửa + bên trái / phải (nhìn từ cửa vào)."""
     k = kb()
     vi = ngon_ngu.la_viet()
     tu = ngay_bat_dau or hom_nay_vn()
@@ -182,7 +213,10 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
         giu = sn in SAO_TINH
         dn = None if giua else bh[c["phuong"]]
         sao_tot = bool(tb) and _HANG_SAO[hk.trang_thai(c["huong"], van_nay)] >= _HANG_SAO["sinh"]
+        hang, cot = o_luoi(c["phuong"], phuong_cua)
         so_do.append({
+            "hang": hang, "cot": cot,
+            **({"x": _khoang(cot, rong), "y": _khoang(2 - hang, sau)} if rong and sau else {}),
             "phuong_ma": c["phuong"], "phuong": k["so_do"]["giua"] if giua else _h(c["phuong"]),
             "sao_son": c.get("son"), "sao_huong": c.get("huong"),
             "trang_thai_huong": _MA_TT[hk.trang_thai(c["huong"], van_nay)] if tb else None,
@@ -208,6 +242,15 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
                                    van=van_nay, phuong_cua=_h(phuong_cua), sao_cua=c_cua["huong"],
                                    trang_thai=kd["trang_thai"][hk.trang_thai(c_cua["huong"], van_nay)], vuong=vuong)
 
+    if rong and sau:
+        theo = {o["phuong_ma"]: o for o in so_do}
+        for kv in khu_vuc:
+            if kv["ma"] == "cua_chinh":
+                continue
+            ds = [theo[p] for p in (kv["phuong_ma"] or "").split(", ") if p in theo]
+            if ds:
+                kv["vi_tri_m"] = k["vi_tri_m"]["noi"].join(vi_tri_m(o, k) for o in ds)
+
     return {
         "loai_hinh": {"ma": loai_hinh, "ten": lh},
         "mat_bang": {
@@ -224,6 +267,7 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
         "tong_quan": tong_quan,
         "van_doi": van_doi,
         "so_do": so_do,
+        "khung": {"rong": rong, "sau": sau} if rong and sau else None,
         "danh_sach_khu_vuc": khu_vuc,
         "ngay_khai_truong": ngay["ds"],
         "ngay_cach_chon": ngay["cach_chon"],

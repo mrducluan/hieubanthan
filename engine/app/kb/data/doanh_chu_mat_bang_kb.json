@@ -91,5 +91,14 @@
   },
   "so_do": {
     "giua": "Giữa mặt bằng"
+  },
+  "vi_tri_m": {
+    "mau": "cách cửa {a}–{b} m, {ben}",
+    "ben": [
+      "sát tường bên trái",
+      "khoảng giữa",
+      "sát tường bên phải"
+    ],
+    "noi": "; "
   }
 }

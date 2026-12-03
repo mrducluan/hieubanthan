@@ -53,6 +53,7 @@ def _cham_mot_mat_bang(
     k: dict,
 ) -> dict:
     do_h = float(mb_in["do_huong"])
+    rong, sau = mb_in.get("rong"), mb_in.get("sau")
     nam_xay = int(mb_in["nam_xay"]) if mb_in.get("nam_xay") is not None else None
     loai_hinh = mb_in.get("loai_hinh") or "cua_hang"
     ten_diem = (mb_in.get("ten_diem") or "").strip() or (
@@ -63,7 +64,7 @@ def _cham_mot_mat_bang(
     kq_mb = dcmb.kiem_tra_mat_bang(
         do_huong=do_h, nam_xay=nam_xay,
         ngay_sinh=ngay_sinh.day, thang_sinh=ngay_sinh.month, nam_sinh=ngay_sinh.year,
-        gioi_tinh=gioi_tinh, loai_hinh=loai_hinh, ngay_bat_dau=hom_nay, co_ngay=False,
+        gioi_tinh=gioi_tinh, loai_hinh=loai_hinh, ngay_bat_dau=hom_nay, co_ngay=False, rong=rong, sau=sau,
     )
     info_mb = kq_mb["mat_bang"]
 
@@ -122,8 +123,61 @@ def _cham_mot_mat_bang(
         "khong_ro_nam_xay": info_mb["khong_ro_nam_xay"],
         "thanh_mon_quyet": thanh_mon_quyet,
         "so_do": so_do,
+        "khung": kq_mb["khung"],
+        "mat_phu": _mat_phu(mb_in.get("mat_phu"), bool(mb_in.get("mat_phu_cua")), goc=do_h, so_do=so_do,
+                            ngay_sinh=ngay_sinh, gioi_tinh=gioi_tinh, k=k) if mb_in.get("mat_phu") else None,
         "danh_sach_khu_vuc": kq_mb["danh_sach_khu_vuc"],
     }
+
+
+_THU_MUC = {"can_chu_y": 0, "can_bang": 1, "thuan": 2}
+
+
+def _mat_phu(ben: str, co_cua: bool, *, goc: float, so_do: list[dict], ngay_sinh: dt.date, gioi_tinh: str, k: dict) -> dict:
+    """Nhà góc phố — mặt tiền thứ hai ở bên trái / phải (nhìn từ cửa chính vào). Mặt ấy nhìn ra hướng = hướng cửa ± 90°;
+    dọc mặt ấy là ba ô cột 0 (trái) / 2 (phải) của sơ đồ, từ góc phố vào trong. Thành Môn chỉ tính khi đoạn ấy có lối thật."""
+    km = k["mat_phu"]
+    do_phu = (goc + (90.0 if ben == "trai" else -90.0)) % 360.0
+    p_phu = pt.huong_tu_do(do_phu)
+    mq = pt.menh_quai(ngay_sinh.year, gioi_tinh, ngay_sinh)
+    bh = pt.bang_huong(mq["quai"])
+    dn = bh[p_phu]
+    cot = 0 if ben == "trai" else 2
+    o_ben = sorted((o for o in so_do if o.get("cot") == cot), key=lambda o: -o["hang"])   # góc phố (sát cửa) trước
+    doan = []
+    for i, o in enumerate(o_ben):
+        vi = (km["doan_m"].format(a=dcmb._so(o["y"][0]), b=dcmb._so(o["y"][1])) if o.get("y")
+              else km["doan"][i])
+        doan.append({"thu_tu": i, "vi_tri": vi, "phuong": o["phuong"], "phuong_ma": o["phuong_ma"],
+                     "thanh_mon": bool(o.get("thanh_mon")), "du_nien": o.get("du_nien"), "hop_menh": o.get("hop_menh"),
+                     "muc": o["muc"], "khu": list(o.get("khu") or [])})
+    tm = next((d for d in doan if d["thanh_mon"]), None)
+    # Không gợi ý mở lối khách vào ô đã đặt chỗ ngồi của chủ (chỗ ấy cần yên, lưng có tường).
+    ung = [d for d in doan if "giam_doc" not in d["khu"]]
+    tot = max(ung, key=lambda d: (_THU_MUC[d["muc"]], bool(d["hop_menh"]), -d["thu_tu"])) if ung else None
+    if tm:
+        loi = km["thanh_mon"].format(vi=tm["vi_tri"], phuong=tm["phuong"])
+    elif tot and (tot["muc"] == "thuan" or (tot["muc"] == "can_bang" and tot["hop_menh"])):
+        loi = km["nen_mo"].format(vi=tot["vi_tri"], phuong=tot["phuong"])
+    else:
+        loi = km["giu_kin"]
+    chon = tm if tm else (tot if tot and (tot["muc"] == "thuan" or (tot["muc"] == "can_bang" and tot["hop_menh"])) else None)
+    if not chon:
+        tot = None
+    if chon and {"thu_ngan", "giam_doc"} & set(chon["khu"]):
+        loi += " " + km["chung_o"]
+    ghi = [km["huong"].format(phuong=ten_kb.ten("huong", p_phu), du_nien=ten_kb.ten("du_nien", dn),
+                              hop=km["hop"] if dn in dcmb.DU_NIEN_TOT else km["chua_hop"])]
+    hoan = next((d for d in doan if d["hop_menh"] and d["muc"] == "can_chu_y" and d is not chon), None)
+    if hoan:   # đoạn hợp mệnh chủ nhưng sao năm 5 / 2 đang ghé → hoãn đục mở, không bỏ hẳn
+        t = km["tam_hoan"].format(vi=hoan["vi_tri"], phuong=hoan["phuong"])
+        ghi.append(t[:1].upper() + t[1:])
+    if not co_cua:
+        ghi.append(km["chua_cua"])
+    ghi.append(km["goc_pho"])
+    return {"ben": ben, "co_cua": co_cua, "phuong_mat_phu": ten_kb.ten("huong", p_phu),
+            "du_nien": ten_kb.ten("du_nien", dn), "hop_menh": dn in dcmb.DU_NIEN_TOT,
+            "doan": doan, "doan_goi_y": (tm or tot or {}).get("thu_tu"), "loi": loi, "ghi_chu": ghi}
 
 
 _SAO_NAM_TOT = (9, 1, 8)          # sao năm thuận ở Vận 9 (đương vận, sinh khí kế tiếp, sao vận trước còn dùng được)

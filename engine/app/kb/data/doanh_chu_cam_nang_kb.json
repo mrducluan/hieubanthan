@@ -163,5 +163,23 @@
       "khong_vong": "sát ranh hai sơn — nên đo lại"
     },
     "ghi_chu": "Bảng đặt các điểm cạnh nhau để dễ nhìn, không cộng thành điểm số. Một ô cần lưu ý thường có cách bù — xem sơ đồ từng điểm."
+  },
+  "mat_phu": {
+    "doan": [
+      "đoạn sát góc phố",
+      "đoạn giữa",
+      "đoạn cuối, xa góc phố"
+    ],
+    "doan_m": "đoạn {a}–{b} m tính từ góc phố",
+    "thanh_mon": "Mặt phụ có ô Thành Môn: {vi} (phía {phuong}). Nếu mở được lối vào, cửa kính lớn hoặc biển hiệu ở đoạn này thì giữ sáng, sạch, cho khách đi vào — đây là chỗ đón vận của mặt bằng.",
+    "nen_mo": "Nếu mở lối phụ hay cửa kính lớn, nên đặt ở {vi} (phía {phuong}) — đoạn thuận nhất của mặt bên này.",
+    "giu_kin": "Mặt bên này không có đoạn nào thuận rõ: dùng làm vách kính trưng bày, biển hiệu là đủ, không cần mở thêm lối khách.",
+    "huong": "Mặt phụ nhìn ra hướng {phuong} — {du_nien} với mệnh chủ, {hop}.",
+    "hop": "hợp mệnh",
+    "chua_hop": "chưa hợp mệnh (không sao — hướng nhà vẫn tính theo cửa chính)",
+    "chua_cua": "Mặt này hiện chưa có lối ra vào: Thành Môn chỉ tính khi có lối thật hoặc cửa lớn mở ra được; vách kính và biển hiệu vẫn kéo được khách từ phía ấy.",
+    "goc_pho": "Nhà góc hai mặt đường: đứng ở góc nhìn ra, kiểm tra không có đường nào đâm thẳng vào góc nhà; giữ góc sáng, gọn, không để thùng hàng.",
+    "chung_o": "Đoạn này cũng là chỗ của quầy hoặc bàn chủ: đặt lối ở phần sát góc phố, quầy lùi vào trong, lưng quầy vẫn có tường dựa.",
+    "tam_hoan": "{vi} (phía {phuong}) hợp mệnh chủ, nhưng năm nay có sao năm 5 hoặc 2 ghé — chưa nên khoan đục mở lối ở đây trong năm; sang năm sau xem lại."
   }
 }

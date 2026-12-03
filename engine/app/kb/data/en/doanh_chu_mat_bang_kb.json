@@ -88,5 +88,14 @@
   },
   "so_do": {
     "giua": "Centre"
+  },
+  "vi_tri_m": {
+    "mau": "{a}–{b} m in from the door, {ben}",
+    "ben": [
+      "along the left wall",
+      "in the middle",
+      "along the right wall"
+    ],
+    "noi": "; "
   }
 }

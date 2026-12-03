@@ -10,6 +10,10 @@ const MatBangUngVien = z.object({
   loai_hinh: z.enum(["van_phong", "cua_hang", "quan_ca_phe", "xuong_kho"]).default("cua_hang"),
   do_huong: z.number().min(0).lt(360),
   nam_xay: z.number().int().min(1864).max(2043).nullable().optional(),
+  rong: z.number().min(1).max(200).optional(),
+  sau: z.number().min(1).max(300).optional(),
+  mat_phu: z.enum(["trai", "phai"]).optional(),
+  mat_phu_cua: z.boolean().optional(),
 }).strict();
 
 const Input = z.object({
