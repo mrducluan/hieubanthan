@@ -290,7 +290,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
         <UuDaiTroi u={ud} khoa={bc.so_khoa ?? 0} dang={dang} lamMoi={() => void tai()}
           moKhoa={(nguon) => { ghi("sao_cta_clicked", { tu: `ud_${nguon}`, mo_dun: bc.mo_dun, so_chuong: bc.so_khoa }); void tai(true); }} />
       )}
-      <BaoCaoDoiSongView bc={bc} ten={ten} goc={goc} nhan={en ? cbc("nhan_mac_dinh") : bc.mo_dun === "thanso" ? "Bản đồ con số" : bc.mo_dun === "chan_dung" ? "Chân dung tổng hợp" : "Luận giải toàn bộ"} chuongQua={chuongQua}
+      <BaoCaoDoiSongView bc={bc} ten={ten} goc={goc} khaiHoanCanh nhan={en ? cbc("nhan_mac_dinh") : bc.mo_dun === "thanso" ? "Bản đồ con số" : bc.mo_dun === "chan_dung" ? "Chân dung tổng hợp" : "Luận giải toàn bộ"} chuongQua={chuongQua}
         hanhDong={<>
           {coAi && (
             <Button variant="ghost" size="sm" aria-pressed={goc} onClick={() => setGoc((v) => !v)}>

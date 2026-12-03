@@ -18,6 +18,7 @@ import re
 from app import config
 from app.calc import battu_mo_rong, battu as bt
 from app import ngon_ngu
+from app.luangiai import hoan_canh as hc  # HC-2d
 from app.hoidap import chung, en_gloss, hieu_cau, mo_dau, doi_song_muc as dsm
 from app.hoidap import sach_ghi_hoi as sgh
 from app.luangiai import sach_ghi_mon as sgm
@@ -531,8 +532,8 @@ def _them_doi_song(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict)
         bc = bds.lap(sinh, ngay_xem, ls=ls)
     except Exception:  # noqa: BLE001
         return None
-    m = (dsm.muc_doi_song(bc, cd, lo_so=bool(pl.get("lo_so"))) if cd and cd != chuong else None) \
-        or dsm.muc_doi_song(bc, chuong, lo_so=bool(pl.get("lo_so")))
+    kw = {"lo_so": bool(pl.get("lo_so")), **hc.khai_hoi(sinh, sinh["lich"].date(), ngay_xem)}    # HC-2d: chỉ bỏ hộp lệch hoàn cảnh
+    m = (dsm.muc_doi_song(bc, cd, **kw) if cd and cd != chuong else None) or dsm.muc_doi_song(bc, chuong, **kw)
     if not m:
         return bc
     if pl.get("lo_so"):
@@ -893,6 +894,9 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
         ten = [ts for ts, k in THAN_SAT_KW.items() if chung.co(t_, [rf"(?<!\w){k}(?!\w)"])]
         sgh.battu(goi, ls, t_, sgm.tuoi_tu(sinh["lich"].date(), ngay_xem), sinh.get("gioi_tinh"), ten)
         van = sgh.chen(van, goi, mo_dau._CHAN + chung._CHAN)
+    if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
+        van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["lich"].date(), ngay_xem,
+                                 pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"]))
     co = list(ls["co_canh_bao"]) if ls else []
     if ls:
         co.append({"loai": "thang_diem", "chi_tiet": kb.luu_y("thang_diem")})
@@ -910,6 +914,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             kq, mo_dun="battu", pl=pl, cau_hoi=cau_hoi, sinh=sinh, bc_ds=bc_ds,
             dung_bc=_lay_bc,
             nguoi_than=False,
+            dung_bc_khai=lambda: bds.lap({**sinh, **(sinh.get("_khai") or {})}, ngay_xem, ls=ls),
         )
         gnds.gan_vao_hoi(
             kq, pl=pl, cau_hoi=cau_hoi, mo_dun="battu", ls=ls, sinh=sinh,

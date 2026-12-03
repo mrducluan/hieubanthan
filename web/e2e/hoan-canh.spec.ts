@@ -9,10 +9,12 @@ test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo c
   await napHoSo(page, THIEU_NOI_SINH);
   await page.goto("/tu-vi");
   await page.getByLabel("Nơi sinh").selectOption("ha-noi");
-  const tt = page.getByLabel("Tình trạng (tuỳ chọn)");
+  const tt = page.getByLabel("Tình trạng hôn nhân");
   await expect(tt).toHaveValue("");
   await expect(page.getByTestId("tinh-trang-ghi-chu")).toContainText("máy chủ không lưu");
-  await tt.selectOption("co_doi");
+  await tt.selectOption("ket_hon");
+  await page.getByLabel("Con cái").selectOption("con_nho");
+  await page.getByLabel("Công việc hiện tại").selectOption("kinh_doanh");
   // CRO-2: lập lá số xong Tử vi tự tải chương 1 — chờ chính lượt gọi đó (không còn nút mở).
   const [req, res] = await Promise.all([
     page.waitForRequest((r) => r.url().endsWith("/api/tuvi/luan-giai") && r.method() === "POST"),
@@ -21,19 +23,29 @@ test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo c
   ]);
   await expect(page.getByRole("group", { name: /Lá số Tử vi/ })).toBeVisible();
   const h = await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.hoso.v1")!));
-  expect(h.tinh_trang).toBe("co_doi");
-  expect(req.postDataJSON().la_so.tinh_trang).toBe("co_doi");
+  expect([h.tinh_trang, h.con_cai, h.cong_viec]).toEqual(["ket_hon", "con_nho", "kinh_doanh"]);
+  const ls = req.postDataJSON().la_so;
+  expect([ls.tinh_trang, ls.con_cai, ls.cong_viec]).toEqual(["ket_hon", "con_nho", "kinh_doanh"]);
   expect(res.status()).toBe(200);
   const bc = await res.json();
   // Lời theo hoàn cảnh ở trường riêng của chương; mã kiểm chứng + toàn bộ đầu ra KHÔNG mang tình trạng.
-  type C = { ma: string; loi_hoan_canh?: { ma_mau?: string } };
+  type C = { ma: string; loi_hoan_canh?: { ma_mau?: string }; hoan_canh_mau?: { tu_chuong: string };
+    luan_hoi?: { tra_loi: { ma: string }[] } };
   const tc = (bc.chuong as C[]).find((c) => c.ma === "tinh_cam");
   expect(tc?.loi_hoan_canh).toBeTruthy();
   expect(tc?.loi_hoan_canh?.ma_mau).toBeUndefined();            // lời theo tình trạng không nhận phiếu (một mã ↔ một lời)
+  // HC-2: công việc đã khai → lời công việc theo hoàn cảnh, không nhận phiếu; sức khoẻ vẫn có mã.
   const sn = (bc.chuong as C[]).find((c) => c.ma === "su_nghiep");
-  expect(sn?.loi_hoan_canh?.ma_mau).toMatch(/^ds\.su_nghiep\.hoan_canh\.[a-z_]+\.t\d+(_\d+)?$/);
-  expect(JSON.stringify(bc)).not.toContain("co_doi");
-  // Chương 1 (mở sẵn) không phải chương có lời hoàn cảnh; mở chương Tình yêu thấy dòng "Với bạn lúc này".
+  expect(sn?.loi_hoan_canh?.ma_mau).toBeUndefined();
+  const sk = (bc.chuong as C[]).find((c) => c.ma === "suc_khoe");
+  expect(sk?.loi_hoan_canh?.ma_mau).toMatch(/^ds\.suc_khoe\.hoan_canh\.[a-z_]+\.t\d+(_\d+)?$/);
+  expect(tc?.luan_hoi?.tra_loi.map((t) => t.ma)).not.toContain("som_muon");      // đã kết hôn: không hỏi cưới sớm hay muộn
+  expect((bc.chuong as C[])[0]?.hoan_canh_mau?.tu_chuong).toBe("tinh_cam");
+  for (const gt of ["ket_hon", "con_nho", "tinh_trang"]) expect(JSON.stringify(bc)).not.toContain(gt);
+  // Chương 1 (mở sẵn): dòng "đã chọn lời theo hoàn cảnh bạn khai" + một dòng "Với bạn lúc này" chép từ chương Tình yêu.
+  await expect(page.getByTestId("khai-hoan-canh")).toContainText("Đã kết hôn");
+  await expect(page.getByTestId("hoan-canh-mau")).toBeVisible();
+  // Mở chương Tình yêu thấy dòng "Với bạn lúc này".
   const ch = page.getByTestId("lg-chuong-tinh_cam");
   await ch.getByTestId("lg-mo-chuong").click();
   await expect(ch.getByTestId("loi-hoan-canh")).toContainText("Với bạn lúc này");
@@ -54,7 +66,7 @@ test("bỏ chọn tình trạng → xoá khỏi hồ sơ, không gửi", async (
   await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "doc_than" });
   await page.goto("/tu-vi");
   await page.getByLabel("Nơi sinh").selectOption("ha-noi");
-  const tt = page.getByLabel("Tình trạng (tuỳ chọn)");
+  const tt = page.getByLabel("Tình trạng hôn nhân");
   await expect(tt).toHaveValue("doc_than");
   await tt.selectOption("");
   await page.getByRole("button", { name: "Lập lá số của tôi" }).click();
@@ -67,10 +79,38 @@ test("người dưới 16 tuổi không được hỏi tình trạng", async ({ 
   await napHoSo(page, { ...THIEU_NOI_SINH, nam: new Date().getFullYear() - 14 });
   await page.goto("/tu-vi");
   await expect(page.getByLabel("Nơi sinh")).toBeVisible();
-  await expect(page.getByLabel("Tình trạng (tuỳ chọn)")).toHaveCount(0);
+  await expect(page.getByLabel("Tình trạng hôn nhân")).toHaveCount(0);
 });
 
 test("chính sách quyền riêng tư nêu tình trạng chỉ lưu trên máy", async ({ page }) => {
   await page.goto("/chinh-sach-rieng-tu");
-  await expect(page.locator("main")).toContainText("tình trạng độc thân / có đôi nếu bạn tự chọn");
+  await expect(page.locator("main")).toContainText("tình trạng hôn nhân, con cái, công việc hiện tại");
+});
+
+test("máy đã lưu \"Đang có đôi\" (trước HC-2) vẫn đọc được và được nhắc chọn lại", async ({ page }) => {
+  await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "co_doi" });
+  await page.goto("/tu-vi");
+  await expect(page.getByLabel("Tình trạng hôn nhân")).toHaveValue("co_doi");
+  await expect(page.getByTestId("tinh-trang-cu")).toBeVisible();
+});
+
+test("HC-2b: lựa chọn không hợp tuổi bị ẩn (24 tuổi không có \"Đã nghỉ hưu\", \"Con đã lớn\")", async ({ page }) => {
+  await napHoSo(page, { ...THIEU_NOI_SINH, nam: new Date().getFullYear() - 24 });
+  await page.goto("/tu-vi");
+  await expect(page.getByLabel("Công việc hiện tại")).toBeVisible();
+  await expect(page.getByLabel("Công việc hiện tại").locator('option[value="nghi_huu"]')).toHaveCount(0);
+  await expect(page.getByLabel("Con cái").locator('option[value="con_lon"]')).toHaveCount(0);
+  await expect(page.getByLabel("Con cái").locator('option[value="con_nho"]')).toHaveCount(1);
+});
+
+test("HC-2c: có \"Đã ly hôn, ly thân\" và \"Goá\"; máy đã lưu \"Đã từng kết hôn\" vẫn đọc được và được nhắc chọn lại", async ({ page }) => {
+  await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "tung_ket_hon" });
+  await page.goto("/tu-vi");
+  const tt = page.getByLabel("Tình trạng hôn nhân");
+  await expect(tt).toHaveValue("tung_ket_hon");
+  await expect(page.getByTestId("tinh-trang-cu")).toContainText("Goá");
+  await expect(tt.locator('option[value="ly_hon"]')).toHaveCount(1);
+  await expect(tt.locator('option[value="goa"]')).toHaveCount(1);
+  await tt.selectOption("goa");
+  await expect(tt.locator('option[value="tung_ket_hon"]')).toHaveCount(0);
 });

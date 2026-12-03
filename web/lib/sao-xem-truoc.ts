@@ -143,8 +143,10 @@ export function xetQuyenDocHoi(p: {
 /** Bỏ `tinh_trang` khỏi `la_so` để khoá giao dịch "đã mở hôm nay" giữa `/luan-giai` và `/hoi` khớp từng byte. */
 export function boTinhTrangKhoa(d: Record<string, unknown>): Record<string, unknown> {
   const ls = d.la_so;
-  if (!ls || typeof ls !== "object" || !("tinh_trang" in ls)) return d;
-  const { tinh_trang: _bo, ...con } = ls as Record<string, unknown>;
+  if (!ls || typeof ls !== "object") return d;
+  // HC-2: con cái + công việc tự khai cũng không vào khoá (đổi điều khai trong ngày không bị coi là báo cáo mới, không trừ Sao lại).
+  const { tinh_trang: _a, con_cai: _b, cong_viec: _c, ...con } = ls as Record<string, unknown>;
+  if (Object.keys(con).length === Object.keys(ls).length) return d;
   return { ...d, la_so: con };
 }
 

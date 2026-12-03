@@ -20,6 +20,7 @@ from app.kb.loi import L
 
 import datetime as dt
 import itertools
+import re
 from pathlib import Path
 
 from app.luangiai import doi_song_khuon as kh
@@ -29,7 +30,15 @@ CHUONG = ("su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "suc_khoe")
 CHUONG_THEO_TINH_TRANG = ("tinh_cam", "gia_dinh")
 MUC = ("thuan", "can_bang", "can_chu_dong")
 NHOM = ("t18_24", "t25_44", "t45_59", "t60")
-TINH_TRANG = ("doc_than", "co_doi", "chua_noi")
+TINH_TRANG = ("doc_than", "co_doi", "chua_noi")       # khoá của bảng lời theo tuổi (EN-2 mục 5)
+# HC-2 (2026-12-03): người dùng TỰ khai thêm (không suy đoán) — chỉ đi qua lượt gọi, không ghi ra đầu ra.
+TINH_TRANG_KHAI = ("doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi")
+# Giá trị cũ của máy người dùng: co_doi (EN-2), tung_ket_hon (HC-2 — gộp ly hôn và goá; HC-2c tách hai). Vẫn đọc được.
+# ly_hon dùng lời của tung_ket_hon khi KB chưa có lời riêng (cùng hoàn cảnh: đi bước nữa).
+_THAY_THE = {"ly_hon": "tung_ket_hon"}
+CON_CAI = ("chua_co", "con_nho", "con_lon")
+CONG_VIEC = ("di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu")
+_KHAI = {"tinh_trang": TINH_TRANG_KHAI, "con_cai": CON_CAI, "cong_viec": CONG_VIEC}
 TUOI_TOI_THIEU = __import__("app.config", fromlist=["x"]).TUOI_NGUOI_LON   # TUOI-16
 BAC_SI = "Đây là lời nhắc chăm sóc, không thay lời bác sĩ."
 
@@ -61,6 +70,55 @@ def nhom_tuoi(tuoi: int) -> str | None:
     return "t60"
 
 
+# Lựa chọn không hợp tuổi bị bỏ (form web đã ẩn; engine chặn lần nữa cho lượt gọi thẳng API).
+TUOI_TOI_THIEU_KHAI = {"con_lon": 30, "nghi_huu": 40}
+
+
+def khai(nguon: dict | str | None, tuoi: int | None = None) -> dict:
+    """Điều người dùng tự khai, đã lọc giá trị lạ: {tinh_trang, con_cai, cong_viec} (thiếu → không có khoá).
+    Nhận `sinh` (dict) hoặc chuỗi tình trạng (cách gọi cũ). Có `tuoi`: dưới 16 → {} (TUOI-16); giá trị không hợp tuổi
+    (con đã lớn dưới 30, nghỉ hưu dưới 40) → bỏ."""
+    if isinstance(nguon, str):
+        nguon = {"tinh_trang": nguon}
+    if not isinstance(nguon, dict) or (tuoi is not None and tuoi < TUOI_TOI_THIEU):
+        return {}
+    k = {kk: nguon[kk] for kk, ds in _KHAI.items() if nguon.get(kk) in ds}
+    if tuoi is not None:
+        k = {kk: v for kk, v in k.items() if tuoi >= TUOI_TOI_THIEU_KHAI.get(v, 0)}
+    return k
+
+
+def _lay(bang: dict | None, gia_tri: str | None):
+    """Mục của bảng KB theo giá trị tự khai, có lời thay thế (ly_hon → tung_ket_hon)."""
+    if not bang or not gia_tri:
+        return None
+    o = bang.get(gia_tri)
+    return o if o is not None else bang.get(_THAY_THE.get(gia_tri, ""))
+
+
+def yeu_to(chuong: str, k: dict) -> str | None:
+    """Giá trị tự khai quyết định lời của chương (một chương một yếu tố): tình yêu ← tình trạng; gia đình ← con cái, không
+    khai thì tình trạng; công việc, tiền bạc ← công việc hiện tại; sức khoẻ ← không."""
+    if chuong == "tinh_cam":
+        return k.get("tinh_trang")
+    if chuong == "gia_dinh":
+        return k.get("con_cai") or k.get("tinh_trang")
+    if chuong in ("su_nghiep", "tien_bac"):
+        return k.get("cong_viec")
+    return None
+
+
+def loi_khai(chuong: str, muc: str, nhom: str, k: dict) -> tuple[dict | None, bool]:
+    """→ (lời, có_theo_khai). Giá trị có lời riêng ở `theo_khai` (không theo tuổi) thắng bảng theo tuổi; còn lại dùng bảng
+    cũ (độc thân / có đôi / chưa nói)."""
+    v = yeu_to(chuong, k)
+    rieng = (_lay((_kb().get("theo_khai") or {}).get(chuong), v) or {}).get(muc)
+    if rieng:
+        return rieng, True
+    tt = k.get("tinh_trang") if chuong in CHUONG_THEO_TINH_TRANG else None
+    return loi(chuong, muc, nhom, tt), _tt(chuong, tt) not in (None, "chua_noi")
+
+
 def _tt(chuong: str, tinh_trang: str | None) -> str | None:
     if chuong not in CHUONG_THEO_TINH_TRANG:
         return None
@@ -82,14 +140,14 @@ def moi_to_hop():
             yield ch, muc, nhom, tt
 
 
-def hop(chuong: str, muc: str | None, ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang: str | None,
+def hop(chuong: str, muc: str | None, ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang: dict | str | None,
         tien_to: str) -> dict | None:
-    """Hộp hoàn cảnh cho một chương, hoặc None (chương không thuộc 5 chương, chương không mang mức, dưới 18 tuổi)."""
+    """Hộp hoàn cảnh cho một chương, hoặc None (chương không thuộc 5 chương, chương không mang mức, dưới 16 tuổi).
+    `tinh_trang`: điều tự khai (dict `khai`) hoặc chuỗi tình trạng (cách gọi cũ)."""
     nhom = nhom_tuoi(tuoi_tron(ngay_sinh, ngay_xem))
     if chuong not in CHUONG or muc not in MUC or nhom is None:
         return None
-    tt = _tt(chuong, tinh_trang)
-    o = loi(chuong, muc, nhom, tt)
+    o, theo_khai = loi_khai(chuong, muc, nhom, khai(tinh_trang))
     if not o:
         return None
     noi = o["noi_dung"]
@@ -101,12 +159,12 @@ def hop(chuong: str, muc: str | None, ngay_sinh: dt.date, ngay_xem: dt.date, tin
          "_w": 0.0, "_ch": chuong}
     # Mã kiểm chứng chỉ khi MỘT mã ↔ MỘT lời (review lần 2): chương tình yêu / gia đình có ba lời theo tình trạng mà mã không
     # được mang tình trạng → chỉ lời chung ("chua_noi") nhận phiếu; hai lời kia không có nút kiểm chứng, không gộp tỉ lệ.
-    if tt in (None, "chua_noi"):
+    if not theo_khai:
         h["ma_mau"] = ".".join([tien_to, chuong, "hoan_canh", muc, nhom])
     return h
 
 
-def ap(chuong_ds: list[dict], ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang: str | None, tien_to: str,
+def ap(chuong_ds: list[dict], ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang: dict | str | None, tien_to: str,
        hoc: tuple = (None, None)) -> None:
     """Gắn `loi_hoan_canh` cho 5 chương (sửa tại chỗ). Luật HỌC dùng chung (`kh.danh_gia_phieu`): ≥ 30 phiếu → gắn tỉ lệ
     đúng; ≥ 100 phiếu & < 40 % đúng → không hiện, ghi một dòng "Đang xem lại" vào `can_cu` như mọi hộp khác. Phiếu của
@@ -127,3 +185,291 @@ def ap(chuong_ds: list[dict], ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang:
                 c.setdefault("can_cu", []).append(L("hop.dang_xem_lai_dong", f"Đang xem lại: {h['tieu_de']}", tieu_de=h["tieu_de"]))
                 continue
         c["loi_hoan_canh"] = h
+
+
+# ------------------------------------------------------------------ HC-2: lớp "Luận theo câu hỏi" theo điều tự khai
+_YEU_TO_CAU = {"tinh_cam": "tinh_trang", "gia_dinh": "con_cai", "su_nghiep": "cong_viec", "tien_bac": "cong_viec"}
+
+
+def sap_cau(chuong_ds: list[dict], k: dict) -> None:
+    """Sắp lại câu hỏi của lớp LH-1 / LH-2 theo điều người dùng tự khai (sửa tại chỗ): đưa câu hợp hoàn cảnh lên trước,
+    ẩn câu không hợp (đã cưới thì không hỏi "nên cưới sớm hay muộn"), đổi cách hỏi, thêm MỘT câu "với bạn" (KB
+    `cau_theo_khai`). Không đổi nhãn, mức, câu trả lời; không có điều tự khai thì không làm gì (đầu ra như cũ)."""
+    luat_kb = _kb().get("cau_theo_khai") or {}
+    if not k or not luat_kb:
+        return
+    doi = False
+    for c in chuong_ds:
+        lh = c.get("luan_hoi") or {}
+        if not lh.get("tra_loi"):
+            continue
+        luat = _lay(luat_kb.get(c["ma"]), k.get(_YEU_TO_CAU.get(c["ma"], "")))
+        if not luat:
+            continue
+        bo, truoc = set(luat.get("bo") or ()), list(luat.get("truoc") or ())
+        ds = [dict(t) for t in lh["tra_loi"] if t["ma"] not in bo]
+        if not ds:
+            continue
+        ds.sort(key=lambda t: truoc.index(t["ma"]) if t["ma"] in truoc else len(truoc))     # sort ổn định: còn lại giữ thứ tự
+        for t in ds:
+            if t["ma"] in (luat.get("doi_cau") or {}):
+                t["cau"] = luat["doi_cau"][t["ma"]]
+            if t["ma"] in (luat.get("voi_ban") or {}):
+                t["voi_ban"] = luat["voi_ban"][t["ma"]]
+        lh["tra_loi"] = ds
+        doi = True
+    if doi:
+        from app.luangiai import tuvi_luan_hoi as lhoi  # noqa: PLC0415 — tránh vòng import
+        chuong_ds[0].pop("cau_mau", None)
+        lhoi.dat_cau_mau(chuong_ds)            # câu mẫu miễn phí D1 + số câu còn lại theo danh sách mới
+
+
+_THU_TU_MAU = (("tinh_trang", "tinh_cam"), ("con_cai", "gia_dinh"), ("cong_viec", "su_nghiep"))
+
+
+def dat_hoan_canh_mau(chuong_ds: list[dict], k: dict) -> None:
+    """Mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" của chương hợp điều người dùng tự khai nhất (tình trạng →
+    Tình yêu, con cái → Gia đình, công việc → Công việc) — như câu mẫu D1, chỉ chép, không dựng lời mới. Không khai gì →
+    không có (lời chung đã có trong chương)."""
+    if not k or not chuong_ds or chuong_ds[0].get("ma") in CHUONG:
+        return
+    for khoa, ma in _THU_TU_MAU:
+        if not k.get(khoa):
+            continue
+        goc = next((c for c in chuong_ds if c.get("ma") == ma and c.get("loi_hoan_canh")), None)
+        if goc:
+            chuong_ds[0]["hoan_canh_mau"] = {**goc["loi_hoan_canh"], "tu_chuong": ma, "ten_chuong": goc.get("tieu_de", "")}
+            return
+
+
+# ------------------------------------------------------------------ HC-2b: cả bài đọc theo điều tự khai
+_KHOA_KHAI = ("tinh_trang", "con_cai", "cong_viec")
+
+
+@nap.nho
+def _goc_tra_loi() -> list[dict]:
+    """Lời gốc của câu trả lời (Tử vi + phần Bát tự ghi đè) — để thay ĐÚNG phần lời gốc, giữ dữ kiện riêng nối phía sau."""
+    return [nap.doc("tuvi_luan_hoi_kb.json").get("tra_loi") or {}, nap.doc("battu_luan_hoi_kb.json").get("tra_loi") or {}]
+
+
+@nap.nho
+def _ma_dan_gian() -> dict[str, str]:
+    """lời → mã của mục "Dân gian thường làm" (KB tuvi_luan_hoi, dùng chung Bát tự)."""
+    return {it["loi"]: it.get("ma", "") for ds in (nap.doc("tuvi_luan_hoi_kb.json").get("dan_gian") or {}).values() for it in ds}
+
+
+def _thay_dau(chu: str, goc: str, moi: str) -> str | None:
+    goc = goc.strip()
+    return (moi + chu[len(goc):]) if goc and "{" not in goc and chu.startswith(goc) else None
+
+
+def _doi_tra_loi(t: dict, luat: dict) -> None:
+    alt = (luat.get(t["ma"]) or {}).get(t.get("nhan", ""))
+    if not alt:
+        return
+    for goc_kb in _goc_tra_loi():
+        o = (goc_kb.get(t["ma"]) or {}).get(t.get("nhan", "")) or {}
+        tl = _thay_dau(t["tra_loi"], o.get("tl", ""), alt["tl"])
+        if tl is None:
+            continue
+        t["tra_loi"] = tl
+        gt = _thay_dau(t.get("giai_thich", ""), o.get("gt", ""), alt["gt"])
+        if gt is not None:
+            t["giai_thich"] = gt
+        return
+
+
+def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | None = None, tuoi: int | None = None) -> None:
+    """HC-2b: sau lớp "Luận theo câu hỏi", cả bài nói theo điều người dùng tự khai (sửa tại chỗ) — không đổi nhãn, mức,
+    hộp, mã kiểm chứng:
+      · `khung_khai` của chương — một câu hướng dẫn đọc (vd độc thân: "người ấy" là người bạn đời sau này) — mọi ngôn ngữ;
+      · câu trả lời đổi thì (đã cưới: hôn nhân hiện tại; từng kết hôn: duyên sau; con đã lớn…) — thay phần lời gốc KB,
+        giữ dữ kiện riêng của lá số nối phía sau;
+      · thẻ người đổi tên / ẩn (nghỉ hưu: không thẻ "Sếp"); mục "Dân gian thường làm" không hợp hoàn cảnh bị bỏ.
+    HC-2c: cuối cùng gập phần ít liên quan + thay câu theo hoàn cảnh (`gap_theo_khai`; luật tuổi từ 50 áp cả khi không khai)."""
+    if not k:
+        gap_theo_khai(chuong_ds, k, tuoi)
+        return
+    l = _kb().get("luan_theo_khai") or {}
+    gia_tri = [k[x] for x in _KHOA_KHAI if k.get(x)]
+    khung = l.get("khung") or {}
+    for c in chuong_ds:
+        v = yeu_to(c.get("ma", ""), k)
+        if _lay(khung.get(c.get("ma", "")), v):
+            c["khung_khai"] = _lay(khung[c["ma"]], v)
+        lh = c.get("luan_hoi")
+        if not lh:
+            continue
+        for t in lh.get("tra_loi") or []:
+            for gt in gia_tri:
+                _doi_tra_loi(t, _lay(l.get("tra_loi"), gt) or {})
+        bo = {m for gt in gia_tri for m in (_lay(l.get("bo_dan_gian"), gt) or ())}
+        hg = lh.get("hoa_giai") or {}
+        if bo and hg.get("dan_gian"):
+            hg["dan_gian"] = [d for d in hg["dan_gian"] if _ma_dan_gian().get(d.get("loi", "")) not in bo]
+    an: set[str] = set()
+    ten: dict[str, str] = {}
+    for gt in gia_tri:
+        for vai, o in (_lay(l.get("nguoi"), gt) or {}).items():
+            if o.get("an"):
+                an.add(vai)
+            elif o.get("ten"):
+                ten[vai] = o["ten"]
+    if an or ten:
+        _doi_nguoi(chuong_ds, an, ten, nguoi_quanh)
+    gap_theo_khai(chuong_ds, k, tuoi)
+
+
+def _doi_nguoi(chuong_ds: list[dict], an: set[str], ten: dict[str, str], nguoi_quanh: list[dict] | None) -> None:
+    da: set[int] = set()
+    for ds in [c["luan_hoi"]["nguoi"] for c in chuong_ds if (c.get("luan_hoi") or {}).get("nguoi")] + [nguoi_quanh or []]:
+        for n in ds:
+            if n.get("ma") in ten and id(n) not in da:
+                n["ten"] = ten[n["ma"]]
+                da.add(id(n))
+        ds[:] = [n for n in ds if n.get("ma") not in an]
+
+
+# ------------------------------------------------------------------ HC-2c: gập phần ít liên quan, thay câu theo hoàn cảnh
+_DS_HOA_GIAI = ("phat_huy", "can_sua", "canh_bao")
+
+
+def _thay(chu: str, thay: list) -> str:
+    for cu, moi in thay:
+        if cu in chu:
+            chu = chu.replace(cu, moi)
+    return chu
+
+
+def luat_lech(k: dict, tuoi: int | None = None) -> list[tuple[str, dict]]:
+    """Các luật `lech_khai` áp cho điều người dùng tự khai (+ `_tuoi_50` theo tuổi tròn)."""
+    bang = _kb().get("lech_khai") or {}
+    ds = [(gt, o) for gt in (k.get(x) for x in _KHOA_KHAI) if gt for o in [_lay(bang, gt)] if o]
+    if tuoi is not None and tuoi >= 50 and bang.get("_tuoi_50"):
+        ds.append(("_tuoi_50", bang["_tuoi_50"]))
+    return ds
+
+
+def gap_theo_khai(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> None:
+    """HC-2c (sửa tại chỗ): trong các chương mà điều tự khai quyết lời (KB `lech_khai`):
+      · `thay` — đổi đúng câu nói theo hoàn cảnh khác (vd nghỉ hưu: "ngày nhận lương" → "ngày nhận lương hưu");
+      · `gap` — hộp / câu trả lời / dòng hoá giải còn nói về hoàn cảnh khác thì gắn `it_lien_quan` và dời xuống cuối
+        (dòng hoá giải dời sang `hoa_giai.it_lien_quan`); web gập dưới "Ít liên quan tới bạn lúc này".
+    Không xoá, không đổi mức, nhãn, mã kiểm chứng; câu hỏi đã đổi cách hỏi theo hoàn cảnh thì không gập (câu ấy đã nói
+    "sau này đi làm…")."""
+    luat = luat_lech(k, tuoi)
+    if not luat:
+        return
+    cau_kb = _kb().get("cau_theo_khai") or {}
+    doi_bat_ky = False
+    for c in chuong_ds:
+        ma = c.get("ma", "")
+        ls = [(gt, o) for gt, o in luat if ma in (o.get("chuong") or ())]
+        if not ls:
+            continue
+        thay_hg = [t for _gt, o in ls for t in (o.get("thay") or ())]
+        thay = [t for _gt, o in ls if not o.get("chi_hoa_giai") for t in (o.get("thay") or ())]
+        gap = sorted({g for _gt, o in ls for g in (o.get("gap") or ())}, key=len, reverse=True)
+        rx = re.compile("|".join(map(re.escape, gap)), re.I) if gap else None
+        trung = (lambda chu: bool(rx and rx.search(chu)))
+        if c.get("hop"):
+            for h in c["hop"]:
+                for f in ("tieu_de", "noi_dung"):
+                    if h.get(f):
+                        h[f] = _thay(h[f], thay)
+                if trung(f"{h.get('tieu_de', '')} {h.get('noi_dung', '')}"):
+                    h["it_lien_quan"] = True
+            c["hop"] = [h for h in c["hop"] if not h.get("it_lien_quan")] + [h for h in c["hop"] if h.get("it_lien_quan")]
+        lh = c.get("luan_hoi")
+        if not lh:
+            continue
+        doi_cau = {m for gt, _o in ls for m in ((_lay(cau_kb.get(ma), gt) or {}).get("doi_cau") or {})}
+        for t in lh.get("tra_loi") or []:
+            for f in ("tra_loi", "giai_thich"):
+                if t.get(f):
+                    t[f] = _thay(t[f], thay)
+            if t.get("ma") not in doi_cau and trung(f"{t.get('cau', '')} {t.get('tra_loi', '')}"):
+                t["it_lien_quan"] = True
+        if lh.get("tra_loi"):
+            lh["tra_loi"] = ([t for t in lh["tra_loi"] if not t.get("it_lien_quan")]
+                             + [t for t in lh["tra_loi"] if t.get("it_lien_quan")])
+        hg = lh.get("hoa_giai")
+        if hg:
+            it = list(hg.get("it_lien_quan") or ())
+            for loai in _DS_HOA_GIAI:
+                ds = [_thay(x, thay_hg) for x in hg.get(loai) or ()]
+                hg[loai] = [x for x in ds if not trung(x)]
+                it += [x for x in ds if trung(x)]
+            if it:
+                hg["it_lien_quan"] = it
+        doi_bat_ky = True
+    if doi_bat_ky and chuong_ds and chuong_ds[0].get("cau_mau"):
+        from app.luangiai import tuvi_luan_hoi as lhoi  # noqa: PLC0415 — tránh vòng import
+        chuong_ds[0].pop("cau_mau", None)
+        lhoi.dat_cau_mau(chuong_ds)            # câu mẫu D1 chép lại bản đã đổi lời
+
+
+# ------------------------------------------------------------------ HC-2d: hỏi đáp + Thời gian tới
+def lech_hop(h: dict, chuong: str | None, k: dict, tuoi: int | None = None) -> bool:
+    """Hộp nói về hoàn cảnh khác điều tự khai (cụm `gap`) hoặc còn câu cần đổi (`thay`) theo luật `lech_khai` của chương.
+    `chuong` = None → xét mọi luật (Thời gian tới: chương không theo mảng đời)."""
+    chu = " ".join(str(h.get(f) or "") for f in ("tieu_de", "noi_dung", "huong_xu_ly", "loi_khuyen"))
+    thap = chu.lower()
+    for _gt, o in luat_lech(k, tuoi):
+        if chuong is not None and chuong not in (o.get("chuong") or ()):
+            continue
+        if any(g.lower() in thap for g in o.get("gap") or ()):
+            return True
+        if not o.get("chi_hoa_giai") and any(cu in chu for cu, _m in o.get("thay") or ()):
+            return True
+    return False
+
+
+def gap_hop(ds: list[dict], k: dict, tuoi: int | None = None) -> list[dict]:
+    """Thời gian tới: áp luật `lech_khai` lên danh sách hộp (sửa tại chỗ) — `thay` (mọi luật) đổi câu; `gap` chỉ của luật
+    công việc / tiền bạc và CHỈ xét tiêu đề hộp (hộp tháng, hộp năm gộp nhiều mảng — gập theo một chữ trong thân thì mất cả
+    hộp đúng; cụm gia đình như "con cái" quá chung) → gắn `it_lien_quan`, dời xuống cuối. Không đổi mức, mã kiểm chứng."""
+    luat = luat_lech(k, tuoi)
+    if not luat or not ds:
+        return ds
+    thay = [t for _gt, o in luat if not o.get("chi_hoa_giai") for t in (o.get("thay") or ())]
+    gap = sorted({g for _gt, o in luat if {"su_nghiep", "tien_bac"} & set(o.get("chuong") or ())
+                  for g in (o.get("gap") or ())}, key=len, reverse=True)
+    rx = re.compile("|".join(map(re.escape, gap)), re.I) if gap else None
+    for h in ds:
+        for f in ("tieu_de", "noi_dung", "huong_xu_ly"):
+            if isinstance(h.get(f), str):
+                # hộp mượn từ bài Tử vi / Bát tự đã đổi câu một lần → không đổi lần hai ("lương hưu hưu")
+                h[f] = _thay(h[f], [(cu, moi) for cu, moi in thay if moi not in h[f]])
+        if rx and rx.search(h.get("tieu_de") or ""):
+            h["it_lien_quan"] = True
+    return [h for h in ds if not h.get("it_lien_quan")] + [h for h in ds if h.get("it_lien_quan")]
+
+
+def dong_hoi(chuong: str | None, muc: str | None, ngay_sinh: dt.date, ngay_xem: dt.date, k: dict) -> str | None:
+    """Hỏi đáp: MỘT câu "Với bạn lúc này" cho mảng được hỏi — CHỈ khi lời được chọn theo điều tự khai (không khai, hoặc
+    mảng không đọc điều khai → None, câu trả lời như cũ). Chèn SAU bước AI (không vào gói bằng chứng)."""
+    if not k or not chuong or yeu_to(chuong, k) is None:
+        return None
+    nhom = nhom_tuoi(tuoi_tron(ngay_sinh, ngay_xem))
+    if chuong not in CHUONG or muc not in MUC or nhom is None:
+        return None
+    o, theo_khai = loi_khai(chuong, muc, nhom, k)
+    if not o or not theo_khai:
+        return None
+    return L("hoan_canh.dong_hoi", "Với bạn lúc này — {td}: {nd}", td=o["tieu_de"].rstrip("."), nd=o["noi_dung"])
+
+
+def khai_hoi(sinh: dict | None, ngay_sinh: dt.date, ngay_xem: dt.date) -> dict:
+    """Hỏi đáp: điều tự khai (đã lọc theo tuổi) mà route gắn ở khoá riêng `sinh["_khai"]` — không đặt thẳng vào `sinh`
+    để bài đọc dùng làm gói bằng chứng (nguồn gửi AI) dựng như khi không khai. → {"khai", "tuoi"} cho `muc_doi_song`, hoặc {}."""
+    k = khai((sinh or {}).get("_khai"), tuoi_tron(ngay_sinh, ngay_xem))
+    return {"khai": k, "tuoi": tuoi_tron(ngay_sinh, ngay_xem)} if k else {}
+
+
+def khung_hoi(chuong: str | None, k: dict) -> str | None:
+    """Hỏi đáp: câu hướng dẫn đọc của mảng (`luan_theo_khai.khung`, cùng câu bài đọc dùng) — vd chưa có con: "phần nói
+    về con cái là chuyện khi bạn có con". Không khai / mảng không đọc điều khai → None."""
+    if not k or not chuong:
+        return None
+    return _lay(((_kb().get("luan_theo_khai") or {}).get("khung") or {}).get(chuong), yeu_to(chuong, k))

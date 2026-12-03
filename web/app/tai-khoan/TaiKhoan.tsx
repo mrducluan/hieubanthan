@@ -16,7 +16,7 @@ import { coTaiKhoan } from "@/lib/supabase/trinh-duyet";
 import { coGoogle } from "@/lib/dong-y";
 import type { DichVuMo } from "@/lib/thanh-toan/dich-vu";
 import { dangXuat, hoSoTaiKhoan, luuVaoTaiKhoan, useNguoiDung, xoaHoSoTaiKhoan, xoaTaiKhoan } from "@/lib/tai-khoan";
-import { NUOC_NGOAI, gioHienThi, luuHoSo, useHoSo, xoaHoSo, type HoSo } from "@/lib/hoso";
+import { NUOC_NGOAI, gioHienThi, khaiHoanCanh, luuHoSo, useHoSo, xoaHoSo, type HoSo } from "@/lib/hoso";
 import { ghi } from "@/lib/do-luong";
 import { baoNhanThuong, nhanThuongSauLuu } from "@/lib/nhan-thuong";
 import { laEmailZalo } from "@/lib/zalo-email";
@@ -137,10 +137,10 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
                         // đã khai trên máy nếu cùng nơi sinh.
                         const giu = typeof h.utc_noi_sinh !== "number" && hoSo && typeof hoSo.utc_noi_sinh === "number" &&
                           hoSo.noi_sinh === h.noi_sinh ? { utc_noi_sinh: hoSo.utc_noi_sinh } : {};
-                        // EN-2 mục 5: tình trạng chỉ lưu trên máy (không đồng bộ tài khoản) → giữ lựa chọn của máy này, CHỈ
+                        // EN-2 mục 5 + HC-2: tình trạng · con cái · công việc chỉ lưu trên máy (không đồng bộ tài khoản) → giữ lựa chọn của máy này, CHỈ
                         // khi hồ sơ tài khoản là cùng một người (review T2: không mang sang người khác).
                         const cungNguoi = hoSo && hoSo.ho_ten === h.ho_ten && hoSo.ngay === h.ngay && hoSo.thang === h.thang && hoSo.nam === h.nam;
-                        luuHoSo({ ...h, ...giu, ...(cungNguoi && hoSo.tinh_trang ? { tinh_trang: hoSo.tinh_trang } : {}) });
+                        luuHoSo({ ...h, ...giu, ...(cungNguoi ? khaiHoanCanh(hoSo) : {}) });
                       }}>Dùng bản trong tài khoản</Button>
                     </div>
                   </div>

@@ -650,64 +650,77 @@
   "dan_gian": {
     "tinh_cam": [
       {
+        "ma": "truoc_cuoi",
         "khi": "luon",
         "loi": "Trước khi cưới, nhiều nhà xem tuổi hai bên, chọn ngày lành tháng tốt và tránh năm Kim lâu của cô dâu.",
         "duong": "/xem-ngay-tot"
       },
       {
+        "ma": "cuoi_muon",
         "khi": "muon",
         "loi": "Người duyên đến chậm, ông bà thường khuyên cưới sau tuổi hai mươi tám, ba mươi cho bền."
       },
       {
+        "ma": "hai_le",
         "khi": "hai_lan_do",
         "loi": "Có nơi giữ tục làm lễ cưới hai lần với cùng một người, một lễ nhỏ trước và lễ chính sau, để ứng vào chữ hai lần đò."
       },
       {
+        "ma": "cau_duyen",
         "khi": "co_qua",
         "loi": "Đầu năm đi lễ cầu duyên ở đền, chùa là nếp quen của nhiều người; coi đó là dịp tự nhắc mình mở lòng."
       }
     ],
     "gia_dinh": [
       {
+        "ma": "gio_chap",
         "khi": "luon",
         "loi": "Giỗ chạp, Tết là dịp cả nhà về một mối; nhiều nhà chia việc giỗ theo năm để không ai gánh một mình."
       },
       {
+        "ma": "ban_khoan",
         "khi": "con",
         "loi": "Con khó nuôi, hay ốm vặt, nhiều nhà làm lễ bán khoán gửi con vào cửa chùa tới năm mười hai tuổi, hoặc nhờ người mát tay đỡ đầu."
       },
       {
+        "ma": "cha_me_nuoi",
         "khi": "cha_me",
         "loi": "Con ít hợp ở gần cha mẹ, dân gian có lệ nhận cha mẹ nuôi, hoặc cho con gọi cha mẹ bằng cậu mợ, chú thím."
       }
     ],
     "su_nghiep": [
       {
+        "ma": "ngay_tot",
         "khi": "luon",
         "loi": "Nhận việc mới, khai trương, ký việc lớn: nhiều người chọn ngày tốt và giờ hoàng đạo.",
         "duong": "/xem-ngay-tot"
       },
       {
+        "ma": "ban_lam_viec",
         "khi": "luon",
         "loi": "Kê bàn làm việc quay về một trong bốn hướng hợp tuổi.",
         "duong": "/phong-thuy"
       },
       {
+        "ma": "gio_to",
         "khi": "vuong",
         "loi": "Người theo một nghề lâu năm thường giữ lễ giỗ tổ nghề mỗi năm, coi như dịp nhìn lại tay nghề."
       }
     ],
     "tien_bac": [
       {
+        "ma": "than_tai",
         "khi": "luon",
         "loi": "Người buôn bán giữ lệ cúng vía Thần Tài mùng mười tháng Giêng và thắp hương ngày mùng một, ngày rằm."
       },
       {
+        "ma": "xong_dat",
         "khi": "luon",
         "loi": "Đầu năm chọn người hợp tuổi xông đất, mở hàng.",
         "duong": "/tuoi-xong-dat"
       },
       {
+        "ma": "dang_sao",
         "khi": "vuong",
         "loi": "Năm tuổi, năm hạn, dân gian kiêng cho vay và kiêng khởi việc lớn; nhiều nhà làm lễ dâng sao đầu năm.",
         "duong": "/xem-sao-han"
@@ -715,11 +728,13 @@
     ],
     "quan_he": [
       {
+        "ma": "xuat_hanh",
         "khi": "luon",
         "loi": "Đi xa, nhiều người chọn ngày giờ xuất hành; đầu năm xuất hành theo hướng Hỷ thần, Tài thần.",
         "duong": "/xem-ngay-tot"
       },
       {
+        "ma": "cau_an",
         "khi": "vuong",
         "loi": "Gặp chuyện thị phi, người xưa dặn một điều nhịn chín điều lành, và đầu năm đi lễ cầu an cho nhẹ lòng."
       }

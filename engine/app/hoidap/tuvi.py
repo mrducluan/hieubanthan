@@ -19,6 +19,7 @@ import unicodedata
 from app import config, ngon_ngu
 from app.calc import lunar, tuan_triet_vendor, tuvi_an_sao as az, tuvi_cach_cuc, tuvi_do_sang_vn
 from app.calc import tuvi_luu_nguyet as ln
+from app.luangiai import hoan_canh as hc  # HC-2d
 from app.hoidap import chung, en_gloss, hieu_cau, mo_dau, doi_song_muc as dsm
 from app.hoidap import tuvi_y_bo_sung as ybs
 from app.hoidap import sach_ghi_hoi as sgh
@@ -954,7 +955,8 @@ def _lap_doi_song(sinh: dict, ngay_xem: dt.date, ls: dict, vh: dict | None) -> d
     from app.luangiai import tuvi_doi_song as tds  # noqa: PLC0415 — tránh vòng import
     from app import ngon_ngu  # noqa: PLC0415 — EN-ALL: khoá đệm kèm ngôn ngữ (báo cáo có chữ theo ngôn ngữ)
     k = (sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], sinh.get("tz_lich"), sinh.get("hoa_linh"), sinh.get("thang_nhuan"),
-         sinh.get("lich"), sinh.get("luu_nguyet"), ngay_xem, ngon_ngu.hien_tai(), ngon_ngu.bien_the())
+         sinh.get("lich"), sinh.get("luu_nguyet"), ngay_xem, ngon_ngu.hien_tai(), ngon_ngu.bien_the(),
+         sinh.get("tinh_trang"), sinh.get("con_cai"), sinh.get("cong_viec"))     # HC-2d: bài đọc theo điều khai khác bài gốc
     if k in _LAP_CACHE:
         return _LAP_CACHE[k]
     bc = tds.lap(sinh, ngay_xem, ls=ls, vh=vh if vh and vh.get("ngay_xem") == ngay_xem.isoformat() else None)
@@ -980,8 +982,8 @@ def _them_doi_song(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict,
         bc = _lap_doi_song(sinh, ngay_xem, ls, vh)
     except Exception:  # noqa: BLE001 — báo cáo đời sống là lớp thêm, không được làm hỏng hỏi đáp
         return None
-    m = (dsm.muc_doi_song(bc, cd, lo_so=bool(pl.get("lo_so"))) if cd and cd != chuong else None) \
-        or dsm.muc_doi_song(bc, chuong, lo_so=bool(pl.get("lo_so")))
+    kw = {"lo_so": bool(pl.get("lo_so")), **hc.khai_hoi(sinh, sinh["ngay"], ngay_xem)}    # HC-2d: chỉ bỏ hộp lệch hoàn cảnh
+    m = (dsm.muc_doi_song(bc, cd, **kw) if cd and cd != chuong else None) or dsm.muc_doi_song(bc, chuong, **kw)
     if not m:
         return bc
     if pl.get("lo_so"):
@@ -1845,10 +1847,12 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             and not sgh.bo_qua(pl, goi, chung.DAC_BIET, sinh):                    # SX-H: câu kiến thức sao × cung
         sgh.tuvi_kien_thuc(goi, pl["sao"][0], pl["cung"][0], sgm.tuoi_tu(sinh["ngay"], ngay_xem) if sinh else None)
         van = sgh.chen(van, goi, mo_dau._CHAN + chung._CHAN, ybs.la_doan_them)
+    dac_biet = pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"])
+    if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
+        van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["ngay"], ngay_xem, dac_biet, ybs.la_doan_them)
     co = []
     if ls is not None:
         co.append({"loai": "nam_phai", "chi_tiet": kb.luu_y("iztro")})
-    dac_biet = pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"])
     kq = {"hoi_lai": chung.hoi_lai_neu(pl, "tuvi"), "phan_loai": goi["phan_loai"], "van_han": vh, "bang_chung": goi, "cau_tra_loi": van,
           "can_cu": can_cu_template(goi) + (goi.get("sach_ghi_hoi") or {}).get("can_cu", []), "truc_quan": truc_quan.tuvi(goi, ls), "hoi_tiep": truc_quan.hoi_tiep_tuvi(goi, ls),
           "che_do_van": che_do_van, "loi_kiem_tra": loi, "can_them": goi["can_them"],
@@ -1865,6 +1869,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             kq, mo_dun="tuvi", pl=pl, cau_hoi=cau_hoi, sinh=sinh, bc_ds=bc_ds,
             dung_bc=_lay_bc,
             nguoi_than=_nt,
+            dung_bc_khai=lambda: _lap_doi_song({**sinh, **(sinh.get("_khai") or {})}, ngay_xem, ls, vh),
         )
         gnds.gan_vao_hoi(
             kq, pl=pl, cau_hoi=cau_hoi, mo_dun="tuvi", ls=ls, sinh=sinh,

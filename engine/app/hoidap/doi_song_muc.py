@@ -48,9 +48,13 @@ def nhan_muc(muc: str | None) -> str:
             "can_chu_dong": L("hoi.muc.can_chu_dong", "cần lưu ý")}.get(muc or "", "")
 
 
-def _chon_hop(hop: list[dict], lo_so: bool) -> list[dict]:
+def _chon_hop(hop: list[dict], lo_so: bool, lech=None) -> list[dict]:
     """Một hộp "nên để ý" (luu_y) + một hộp điểm sáng (diem_manh / cot_loi); `lo_so` → lưu ý đứng trước. Ưu tiên hộp
-    được đánh dấu cốt lõi (`tham_chieu`)."""
+    được đánh dấu cốt lõi (`tham_chieu`). HC-2d: `lech(hộp)` đúng (hộp nói về hoàn cảnh khác điều người dùng tự khai) →
+    không chọn hộp ấy."""
+    if lech is not None:
+        hop = [h for h in hop if not lech(h)]
+
     def _uu_tien(ds):
         return sorted(ds, key=lambda h: 0 if h.get("tham_chieu") == "cot_loi" else 1)
     luu_y = _uu_tien([h for h in hop if h.get("loai") in ("luu_y", "thoi_diem") and h.get("noi_dung")])[:1]
@@ -59,14 +63,21 @@ def _chon_hop(hop: list[dict], lo_so: bool) -> list[dict]:
     return ra[:_TOI_DA_HOP]
 
 
-def muc_doi_song(bc: dict | None, chuong: str | None, lo_so: bool = False) -> dict | None:
-    """→ mục `doi_song` từ báo cáo `bc` (kết quả `lap()` của mô-đun đời sống) cho chương `chuong`; None khi không có."""
+def muc_doi_song(bc: dict | None, chuong: str | None, lo_so: bool = False, khai: dict | None = None,
+                 tuoi: int | None = None) -> dict | None:
+    """→ mục `doi_song` từ báo cáo `bc` (kết quả `lap()` của mô-đun đời sống) cho chương `chuong`; None khi không có.
+    HC-2d: `khai` (điều người dùng tự khai) chỉ dùng để BỎ hộp nói về hoàn cảnh khác — không thêm chữ theo điều khai
+    (gói bằng chứng là nguồn gửi AI; lời theo hoàn cảnh chèn sau bước AI)."""
     if not bc or not chuong:
         return None
     c = next((x for x in bc.get("chuong", []) if x.get("ma") == chuong), None)
     if not c or not (c.get("tom_tat") or c.get("hop")):
         return None
-    hop = _chon_hop(c.get("hop") or [], lo_so)
+    lech = None
+    if khai:
+        from app.luangiai import hoan_canh as hc  # noqa: PLC0415
+        lech = (lambda h: hc.lech_hop(h, chuong, khai, tuoi))  # noqa: E731
+    hop = _chon_hop(c.get("hop") or [], lo_so, lech)
     if chuong == "suc_khoe":
         # SK-1 (2026-11-04): câu hỏi sức khoẻ luôn nhận thêm hộp "Năm nên chú ý sức khoẻ hơn" của chương (cùng hàm báo
         # cáo dùng — một bộ tính), để lời đáp nêu được năm nên đi khám.
@@ -144,3 +155,28 @@ def doan_doi_song(m: dict, da_noi: str = "", khoa: tuple | None = None) -> str:
             s += L("hoi.ds.viec", " Việc nên làm: {viec}", viec=viec)
         phan.append(s)
     return " ".join(phan)
+
+
+def chen_hoan_canh(van: str, goi: dict, chan: tuple[str, ...], sinh: dict | None, ngay_sinh, ngay_xem, dac_biet: bool,
+                   truoc=None) -> str:
+    """HC-2d: chèn câu hướng dẫn đọc của mảng (`khung`, sau đoạn trả lời đầu) và MỘT câu "Với bạn lúc này" (lời theo điều người dùng tự khai, KB `hoan_canh_kb`) cho mảng của mục
+    `doi_song` — SAU bước AI (không vào gói bằng chứng), ngay sau phần trả lời chính: trước đoạn sách xưa, "Một cách đọc
+    thêm" (`truoc(đoạn)`) và phần chân. Không khai / câu đặc biệt / không có mục đời sống → câu trả lời như cũ."""
+    if dac_biet or not van or not sinh or not sinh.get("_khai"):
+        return van
+    from app.hoidap import sach_ghi_hoi as sgh  # noqa: PLC0415
+    from app.luangiai import hoan_canh as hc  # noqa: PLC0415
+    k = hc.khai(sinh["_khai"], hc.tuoi_tron(ngay_sinh, ngay_xem))
+    m = next((x for x in goi.get("muc", []) if x.get("loai") == "doi_song"), None)
+    if not m:
+        return van
+    cau = hc.dong_hoi(m.get("chuong"), m.get("muc"), ngay_sinh, ngay_xem, k)
+    khung = hc.khung_hoi(m.get("chuong"), k)
+    p = van.split("\n\n")
+    if cau:
+        i = next((j for j, x in enumerate(p) if j > 0 and (x == sgh.TIEU_DE or any(re.match(c, x) for c in chan)
+                                                            or (truoc and truoc(x)))), len(p))
+        p = p[:i] + [cau] + p[i:]
+    if khung and khung not in van:                     # câu hướng dẫn đọc ngay sau đoạn trả lời đầu
+        p = p[:1] + [khung] + p[1:]
+    return "\n\n".join(p)

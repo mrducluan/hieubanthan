@@ -192,6 +192,11 @@ function HopLuanHoiChat({ lh, moDun }: { lh: LuanHoiChat; moDun: string }) {
       <p className="mt-2 text-xs text-fg-muted">{lh.cau}</p>
       <p className="mt-1.5 text-[1.05rem] font-medium leading-relaxed text-fg" data-testid="hoi-luan-hoi-tra-loi">{lh.tra_loi}</p>
       {lh.giai_thich && <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{lh.giai_thich}</p>}
+      {lh.voi_ban && (
+        <p className="mt-2 rounded-lg bg-gold/5 px-3 py-2 text-sm leading-relaxed text-fg" data-testid="hoi-luan-hoi-voi-ban">
+          <span className="font-medium text-gold">{hd.c("lh.voi_ban")}: </span>{lh.voi_ban}
+        </p>
+      )}
       {lh.ghi_chu && <p className="mt-2 text-xs leading-relaxed text-fg-faint">{lh.ghi_chu}</p>}
       <div className="mt-3">
         <KiemChung loai="doi_song" mau={lh.ma_mau} phai={lh.phai} tyLe={tyLe[lh.ma_mau]} theoDoi={lh.cau} />

@@ -129,7 +129,7 @@ def _chon_cot_loi_c1(c1_hop: list[dict], toi_da: int = 3) -> list[dict]:
     def _them(ung_vien: list[dict]) -> None:
         for h in ung_vien:
             m = h.get("ma_mau")
-            if len(chon) >= toi_da or not m or m in da:
+            if len(chon) >= toi_da or not m or m in da or h.get("it_lien_quan"):   # HC-2d: không chọn hộp lệch hoàn cảnh
                 continue
             da.add(m)
             h["tham_chieu"] = "cot_loi"
@@ -437,7 +437,9 @@ def _hop_nam(c: dict, nguon: str) -> list[dict]:
 # ------------------------------------------------------------------ điểm vào
 def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh: str | None = None,
         tv_sinh: dict | None = None, bt_sinh: dict | None = None, trong_so: dict | None = None,
-        ca_nhan: dict | None = None) -> dict:
+        ca_nhan: dict | None = None, khai: dict | None = None) -> dict:
+    """HC-2d: `khai` = điều người dùng tự khai (tình trạng · con cái · công việc) — chỉ để đổi câu / gập hộp nói về hoàn
+    cảnh khác (`hoan_canh.gap_hop`), không đổi mức, mã kiểm chứng; không lưu, không ra đầu ra."""
     cho_phep = cac_nam(hom_nay)
     nam = nam or nam_mac_dinh(hom_nay)
     if nam not in cho_phep:
@@ -645,8 +647,12 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
                    else Lo("tgt.c4.soi_nam", "Điều gì năm {nam} bạn muốn làm chậm lại một nhịp?", nam=nam))
 
     from app.luangiai.toan_bo import diem_nhan, so_chu_chuong  # noqa: PLC0415
+    from app.luangiai import hoan_canh as hc  # noqa: PLC0415
+    k_hc = hc.khai(khai, hc.tuoi_tron(ngay_sinh, hom_nay))
     ds = []
     for c in (c1, c2, c3, c4):
+        if k_hc:
+            c["hop"] = hc.gap_hop(c["hop"], k_hc, hc.tuoi_tron(ngay_sinh, hom_nay))
         c["moi_xem"] = {"diem_nhan": diem_nhan(c["doan"]), "cau_hoi": Lo(f"tgt.cau_hoi.{c['ma']}", CAU_HOI[c["ma"]]), "so_doan": len(c["doan"]),
                         "phut_doc": max(1, round(so_chu_chuong(c) / 200))}
         ds.append(c)

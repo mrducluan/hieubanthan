@@ -30,6 +30,8 @@ export interface SachHop {
 
 export interface Hop {
   loai: LoaiHop;
+  /** HC-2c: nói về hoàn cảnh khác điều người dùng tự khai — gập dưới "Ít liên quan tới bạn lúc này". */
+  it_lien_quan?: boolean;
   /** Nhãn riêng thay nhãn mặc định của loại (vd "Điểm sáng" ở nhịp 3 tháng). */
   nhan?: string;
   tieu_de: string;
@@ -168,11 +170,19 @@ export interface ChuongDoiSongMo {
   luan_hoi?: LuanHoi;
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
+  /** HC-2b: một câu hướng dẫn đọc chương theo hoàn cảnh người dùng tự khai (vd độc thân: "người ấy" là bạn đời sau này). */
+  khung_khai?: string;
+  /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
+  hoan_canh_mau?: Hop & { tu_chuong: string; ten_chuong: string };
 }
 export type CauMau = TraLoiThang & { tu_chuong: string; ten_chuong: string; con: number };
 /** LH-1 — câu người ta hay hỏi + câu trả lời thẳng (engine dựng; web chỉ vẽ). */
 export interface TraLoiThang {
   ma: string; cau: string; tra_loi: string; giai_thich: string; nhan: string; sac: Muc; can_cu: string[]; ma_mau: string;
+  /** HC-2: một câu "với bạn" theo hoàn cảnh người dùng tự khai (không đổi câu trả lời). */
+  voi_ban?: string;
+  /** HC-2c: câu trả lời nói về hoàn cảnh khác điều tự khai — gập. */
+  it_lien_quan?: boolean;
 }
 export interface NguoiQuanh {
   ma: string; ten: string; muc: Muc; nhan_muc: string; tu_chuong: string;
@@ -187,6 +197,8 @@ export interface LaBanNghe {
 }
 export interface HoaGiai {
   phat_huy: string[]; can_sua: string[]; canh_bao: string[]; dan_gian: { loi: string; duong?: string }[]; ghi_chu_dan_gian: string;
+  /** HC-2c: dòng hoá giải nói về hoàn cảnh khác điều tự khai — gập. */
+  it_lien_quan?: string[];
 }
 export interface LuanHoi { tra_loi: TraLoiThang[]; nguoi: NguoiQuanh[]; hoa_giai: HoaGiai; dong_mang: NamMang[]; nghe?: LaBanNghe }
 export interface SaoLuuNam {

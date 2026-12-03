@@ -796,7 +796,7 @@ test("ND-4/ND-5: mẫu cụm đặt khối + ảnh cho mọi trang kiến thức
   const lex = (chu: string) => ({ root: { type: "root", version: 1, direction: "ltr", format: "", indent: 0, children: [
     { type: "paragraph", version: 1, direction: "ltr", format: "", indent: 0, textFormat: 0, children: [
       { type: "text", version: 1, text: chu, format: 0, detail: 0, mode: "normal", style: "" }] }] } });
-  const duLieu = { h1: "Điều khoản sử dụng (bản mới)", loai_sua: "thay_doi_noi_dung", ngay_hieu_luc: "2026-12-01T12:00:00.000Z",
+  const duLieu = { h1: "Điều khoản sử dụng (bản mới)", loai_sua: "thay_doi_noi_dung", ngay_hieu_luc: "2030-01-15T12:00:00.000Z",
     muc: [{ neo: "sao", tieu_de: "Sao — điểm dùng trong ứng dụng", noi_dung: lex("Điều khoản Sao sửa từ CMS.") }], _status: "published" };
   const chan = await request.patch(`${CMS}/api/noi-dung-trang/${dk.id}`, { headers: h, data: duLieu });
   expect(chan.status()).toBe(400);
@@ -806,7 +806,7 @@ test("ND-4/ND-5: mẫu cụm đặt khối + ảnh cho mọi trang kiến thức
   await choWeb(request, "/dieu-khoan", (st, b) => st === 200 && b.includes("Điều khoản Sao sửa từ CMS."));
   await page.goto(`${WEB}/dieu-khoan`);
   await expect(page.locator("h1")).toHaveText("Điều khoản sử dụng (bản mới)");
-  await expect(page.getByText("Hiệu lực từ 01/12/2026")).toBeVisible();
+  await expect(page.getByText("Hiệu lực từ 15/01/2030")).toBeVisible();
   await expect(page.locator("#sao")).toContainText("Điều khoản Sao sửa từ CMS.");
   await expect(page.locator("#tai-khoan")).toBeVisible();                 // mục không sửa vẫn còn, neo giữ nguyên
   await expect(page.getByTestId("khoi-cms-cuoi")).toHaveCount(0);        // pháp lý không có khối quảng bá
