@@ -12,7 +12,7 @@ import { coGoogle, docLuaChon, ghiLuaChon, hoiLai, SU_KIEN, trangThaiCookie, typ
 import { ngayDongY, thuHoiDongY, useDongYDuLieu } from "@/lib/dong-y-du-lieu";
 import { DONG_Y_ANH_AI, DONG_Y_CHI_TAY, DONG_Y_DO_MAT, ngayDongYAnhMat } from "@/lib/dong-y-anh-mat";
 import { useDanhSachNha, useHoSoNha, xoaMoiNhaTrenMay } from "@/lib/ho-so-nha";
-import { useHoSo } from "@/lib/hoso";
+import { khaiHoanCanh, luuHoSo, useHoSo } from "@/lib/hoso";
 import { useMatBang, xoaMatBang } from "@/lib/mat-bang";
 import { useKyUc } from "@/lib/ky-uc";
 import { useNguoiThan, xoaTatCaNguoiThan } from "@/lib/nguoi-than";
@@ -102,6 +102,14 @@ export function DuLieuCuaToi({ emailDuLieu }: { emailDuLieu: string | null }) {
             nut={dongYAnh ? <Button size="sm" variant="outline" className={NUT} data-testid="dl-anh-mat-rut" onClick={() => { DONG_Y_ANH_AI.thuHoi(); setBao("Đã rút thoả thuận gửi ảnh gương mặt."); }}>Rút thoả thuận</Button> : undefined} />
           <Dong ten="Hồ sơ (họ tên, ngày giờ sinh)"
             trangThai={hoSo ? <>Đang lưu trên máy — sửa / xoá ở mục <a href="#tren-may" className="text-gold underline">Trên máy này</a>.</> : "Không có."} />
+          <Dong ten="Hoàn cảnh bạn tự khai (tình trạng hôn nhân, con cái, công việc hiện tại)" testId="dl-hoan-canh"
+            trangThai={hoSo && Object.keys(khaiHoanCanh(hoSo)).length
+              ? "Đang lưu trên máy này — chỉ dùng để chọn lời ở luận giải toàn bộ, không đồng bộ tài khoản." : "Không có."}
+            nut={hoSo && Object.keys(khaiHoanCanh(hoSo)).length ? <Button size="sm" variant="outline" className={NUT} data-testid="dl-hoan-canh-xoa" onClick={() => {
+              const { tinh_trang: _a, con_cai: _b, cong_viec: _c, v: _v, ...con } = hoSo;
+              luuHoSo(con);
+              setBao("Đã xoá hoàn cảnh đã khai trên máy này.");
+            }}>Xoá hoàn cảnh đã khai</Button> : undefined} />
           <Dong ten="Hồ sơ nhà (hướng, năm xây, người cùng ở, bố cục)" testId="dl-nha-may"
             trangThai={soNha ? `${soNha} căn trên máy này.` : "Không có."}
             nut={soNha ? <Button size="sm" variant="outline" className={NUT} onClick={() => { xoaMoiNhaTrenMay(); setBao("Đã xoá hồ sơ nhà trên máy này."); }}>Xoá hồ sơ nhà trên máy</Button> : undefined} />

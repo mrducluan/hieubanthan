@@ -101,7 +101,7 @@ def test_hop_ma_mau_hop_le_sql_va_khong_mang_tinh_trang():
 
 
 def test_tinh_trang_la_khong_hop_le_coi_nhu_chua_noi():
-    a = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, "hen_ho", "ds")
+    a = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, "goa_bua", "ds")
     b = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, None, "ds")
     assert a["noi_dung"] == b["noi_dung"] == hc.loi("tinh_cam", "thuan", "t25_44", "chua_noi")["noi_dung"]
 
@@ -197,7 +197,7 @@ def test_api_tuvi_nhan_tinh_trang_va_tu_choi_gia_tri_la():
     lhc = [ch["loi_hoan_canh"] for ch in r.json()["chuong"] if ch.get("loi_hoan_canh")]
     assert len(lhc) == 5 and "doc_than" not in r.text
     assert sum(1 for x in lhc if x.get("ma_mau")) == 3          # tình yêu + gia đình theo tình trạng: không nhận phiếu
-    r2 = c.post("/v1/tuvi/luan-giai", json={"la_so": {**la, "tinh_trang": "goa"}, "ngay_xem": "2026-11-02"})
+    r2 = c.post("/v1/tuvi/luan-giai", json={"la_so": {**la, "tinh_trang": "goa_bua"}, "ngay_xem": "2026-11-02"})
     assert r2.status_code == 422
 
 

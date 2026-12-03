@@ -134,6 +134,8 @@ def api_hoi(inp: HoiBTInput, background: BackgroundTasks, request: Request) -> d
     if inp.la_so is not None:
         sinh, flags = _sinh(inp.la_so)
         sinh["gio_tam"] = inp.la_so.do_tin_gio is HourConfidence.UNKNOWN   # SX-H: giờ tạm → không chọn câu sách xưa
+        if inp.la_so.khai():
+            sinh["_khai"] = inp.la_so.khai()    # HC-2d: khoá riêng — không vào bài đọc làm gói bằng chứng gửi AI
     try:
         # EN-AI: câu gõ tự do tiếng Anh — lớp phân loại AI (tắt mặc định; env HOI_PHAN_LOAI_AI + công tắc quản trị
         # qua header x-phan-loai-ai) chỉ gán nhãn an toàn / chủ đề; câu trả lời vẫn do engine dựng.
@@ -195,7 +197,7 @@ def api_luan_giai(inp: LuanGiaiBTInput) -> dict:
     from app.luangiai import toan_bo
     from app.narrative import luan_giai_van
     sinh, flags = _sinh(inp.la_so)
-    sinh["tinh_trang"] = inp.la_so.tinh_trang       # EN-2 mục 5: chỉ báo cáo đời sống đọc
+    sinh.update(inp.la_so.khai())       # EN-2 mục 5 + HC-2: chỉ báo cáo đời sống đọc
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
     if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
@@ -210,7 +212,7 @@ def api_luan_giai_cach_doc(inp: LuanGiaiBTInput) -> dict:
     """CD-C: thẻ đầy đủ của khối "Các cách đọc khác" — cùng đầu vào, cùng bộ tính với /luan-giai (không diễn đạt AI)."""
     from app.luangiai import toan_bo
     sinh, _ = _sinh(inp.la_so)
-    sinh["tinh_trang"] = inp.la_so.tinh_trang
+    sinh.update(inp.la_so.khai())
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
     return {"engine_version": ENGINE_VERSION, "chuong": cach_doc_tai.chi_the(bc)}

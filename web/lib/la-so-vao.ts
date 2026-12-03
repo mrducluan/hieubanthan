@@ -23,7 +23,10 @@ export const LaSoVao = z.object({
   /** TP-LICH — chỉ Bát tự: sinh 23:xx giữ trụ ngày hôm đó (dạ Tý) hay đổi ngày lúc 23:00. */
   gio_ty: z.enum(["da_ty", "sang_ngay"]).optional(),
   /** EN-2 mục 5 — tình trạng người dùng tự chọn; chỉ báo cáo đời sống đọc để chọn lời, không lưu. */
-  tinh_trang: z.enum(["doc_than", "co_doi"]).optional(),
+  tinh_trang: z.enum(["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"]).optional(),
+  /** HC-2 — con cái + công việc hiện tại tự khai; như tình trạng: chỉ báo cáo đời sống đọc, không lưu. */
+  con_cai: z.enum(["chua_co", "con_nho", "con_lon"]).optional(),
+  cong_viec: z.enum(["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"]).optional(),
   /** HTT-1 — giờ sinh theo đồng hồ (mặc định) hay giờ mặt trời thực tại kinh độ nơi sinh (Tử vi + Bát tự, khung Trường phái). */
   gio_sinh: z.enum(["dong_ho", "mat_troi"]).optional(),
   /** HTT-2 H1 — Bát tự: điều hậu theo mùa thực nơi sinh (chỉ có tác dụng khi nơi sinh ngoài chí tuyến Nam). */

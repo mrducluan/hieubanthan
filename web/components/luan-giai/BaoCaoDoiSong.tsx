@@ -20,6 +20,7 @@ import { BieuDoNguHanh, DaiVanHaiCach, ThanhThan } from "./BieuDoBatTu";
 import { DongMuoiNam } from "./DongMuoiNam";
 import { SaoLuuNam } from "./SaoLuuNam";
 import { HopNoiBat, KiemChungBai, ViSao } from "./HopNoiBat";
+import { ItLienQuan } from "./ItLienQuan";
 import { GiaoThoa } from "./GiaoThoa";
 import { XemCungLaSo } from "./XemCungLaSo";
 import { ChuQua } from "./ChuQua";
@@ -30,6 +31,7 @@ import { CongTacCheDoDoc, KhungUngDungCoDien } from "./CheDoDoc";
 import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
 import { ChamMuc, ChuThichMuc, CotChuong, giamChuyenDong, ThanhChuongGon, useChuongDangDoc, type MucChuong } from "./MucLucChuong";
 import { useChuBaoCao } from "./chu-bao-cao";
+import { KhaiHoanCanh } from "./KhaiHoanCanh";
 import { useTen } from "@/components/khung/TenHien";
 import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc } from "./kieu";
 import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
@@ -45,11 +47,13 @@ export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; cl
   );
 }
 
-export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay }: {
+export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false }: {
   bc: BaoCaoDoiSong; ten: string; /** hiện bản dữ liệu gốc thay bản diễn đạt AI */ goc?: boolean;
   hanhDong?: ReactNode; phanKhoa?: ReactNode; chanTrang?: ReactNode; /** tắt dòng kiểm chứng (vd bài đã lưu cũ) */ kiemChung?: boolean;
   /** Nhãn nhỏ trên tiêu đề (KC-1: mỗi mảng một tên gói). */ nhan?: string;
   /** SAO-V: mã chương bạn bè tặng — ghi "Chương này là quà của một người bạn". */ chuongQua?: string;
+  /** HC-2b: hiện dòng "Bài đọc này đã chọn lời theo hoàn cảnh bạn khai" ở chương 1 — CHỈ khi đọc trực tiếp (bài đã lưu
+   *  không hiện: hồ sơ hôm nay có thể khác lúc lưu). */ khaiHoanCanh?: boolean;
   /** TR-4: chương mở sẵn ngoài chương 1 (vd Tarot "Câu chuyện các lá kể" — đọc liền với câu trả lời). */ moSan?: string[];
   /** UD-2: thẻ mở khoá (có ưu đãi) đặt ngay chỗ gặp chương khoá; trả null = giữ link "Xem các chương còn lại". */
   moKhoaNgay?: (nguon: string) => ReactNode;
@@ -253,7 +257,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
                 const k = doc.indexOf(c);
                 const tiep = doc[k + 1];
                 return (
-                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
+                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
                     qua={c.ma === chuongQua} mo={mo.has(c.ma) || doc.length === 1} doiMo={() => doiChuong(c.ma)}
                     thamChieu={thamChieu} soChuong={soChuong} tenChuong={tenChuong} moDich={(ma) => moChuong(ma, true)}
                     tiep={tiep ? { ma: tiep.ma, so: soChuong(tiep.ma), tieu_de: tiep.tieu_de } : null}
@@ -293,16 +297,17 @@ function DongThamChieu({ hop, den, tenDen, onMo }: { hop: Hop; den: string; tenD
   );
 }
 
-function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu, soChuong, tenChuong, moDich, tiep, conKhoa, onCuoi, moKhoa }: {
+function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, doiMo, thamChieu, soChuong, tenChuong, moDich, tiep, conKhoa, onCuoi, moKhoa }: {
   /** UD-2: thẻ mở khoá ưu đãi thay link "Xem các chương còn lại". */ moKhoa?: ReactNode;
-  c: ChuongDoiSongMo; so: number; goc: boolean; moDun: string; thoiGian?: MocDaiHan[]; qua?: boolean;
+  c: ChuongDoiSongMo; so: number; goc: boolean; moDun: string; khai?: boolean; thoiGian?: MocDaiHan[]; qua?: boolean;
   mo: boolean; doiMo: () => void; thamChieu: (h: Hop) => string | null;
   soChuong: (ma: string) => number; tenChuong: (ma: string) => string; moDich: (ma: string) => void;
   tiep: { ma: string; so: number; tieu_de: string } | null; conKhoa: boolean; onCuoi?: () => void;
 }) {
   const { c: chu } = useChuBaoCao();
   const hopHien = (c.hop ?? []).filter((h) => !h.dang_xem_lai);
-  const hop = hopHien.filter((h) => !thamChieu(h));
+  const hop = hopHien.filter((h) => !thamChieu(h) && !h.it_lien_quan);
+  const hopGap = hopHien.filter((h) => !thamChieu(h) && h.it_lien_quan);
   const thamChieuDs = hopHien.filter((h) => thamChieu(h));
   // engine đặt câu tóm tắt làm đoạn đầu (cho lời mời SAO-2 + diễn đạt AI) — đã hiện to ở đầu chương, không lặp lại.
   const doan = c.doan.filter((d) => d !== c.tom_tat);
@@ -350,6 +355,20 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
       )}
       <div id={idThan} className={cn(!mo && "hidden print:block")}>
         {c.doan_truoc && khoiDoan}
+        {khai && (moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.hoan_canh_mau) && <KhaiHoanCanh />}
+        {c.khung_khai && (
+          <p className="mt-3 rounded-xl border-l-2 border-gold/60 bg-gold/5 px-3 py-2 text-sm leading-relaxed text-fg-muted" data-testid="khung-khai">
+            {c.khung_khai}
+          </p>
+        )}
+        {c.hoan_canh_mau && (
+          <div className="mt-4" data-testid="hoan-canh-mau">
+            <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-fg-faint">
+              {chu("voi_ban_mau", { chuong: c.hoan_canh_mau.ten_chuong })}
+            </p>
+            <HopNoiBat hop={c.hoan_canh_mau} thuatNgu={c.thuat_ngu} />
+          </div>
+        )}
         {c.cau_mau && <CauMau mau={c.cau_mau} thuatNgu={c.thuat_ngu} onMo={conKhoa ? undefined : moDich} />}
         {c.luan_hoi && <LuanHoiDau lh={c.luan_hoi} moDun={moDun} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
         {c.than_do && <ThanhThan than={c.than_do} />}
@@ -369,6 +388,11 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
             <HopNoiBat hop={c.loi_hoan_canh} thuatNgu={c.thuat_ngu} />
           </div>
         )}
+        <ItLienQuan so={hopGap.length} testId="it-lien-quan-hop">
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} />)}
+          </div>
+        </ItLienQuan>
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
         {c.cach_doc && ((c.cach_doc.the?.length ?? 0) > 0 || (c.cach_doc.tai && (c.cach_doc.so_the ?? 0) > 0))
           ? <CachDoc cd={c.cach_doc} gnk={c.goc_nhin_khac} chuong={c.ma} moDun={moDun} thuatNgu={c.thuat_ngu} />

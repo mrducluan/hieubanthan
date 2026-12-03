@@ -8,7 +8,7 @@ import { KhungTai } from "@/components/khung/TieuDe";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { LuanGiaiToanBo } from "@/components/huyen-hoc/LuanGiaiToanBo";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
-import { laSoTuHoSo, ngaySinhIso, tenGoi, useHoSo } from "@/lib/hoso";
+import { kemTinhTrang, laSoTuHoSo, ngaySinhIso, tenGoi, useHoSo } from "@/lib/hoso";
 import { ghi } from "@/lib/do-luong";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { Dam } from "@/components/nhan-tuong/chu-nhan-tuong";
@@ -29,6 +29,10 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
   const laSo = laSoTuHoSo(hs);
   const than = { ngay_sinh: ngaySinhIso(hs), ...(hs.gioi_tinh ? { gioi_tinh: hs.gioi_tinh } : {}), ...(laSo ? { la_so: laSo } : {}),
     ...(nam ? { nam } : {}) };
+  // HC-2d: bài đọc Thời gian tới gửi kèm điều người dùng tự khai (tình trạng · con cái · công việc) — chỉ trên máy, không
+  // vào khoá trừ Sao; "Việc bạn định làm" (KeHoachThang) không cần nên không gửi.
+  const laSoLg = kemTinhTrang(laSo, hs);
+  const thanLg = laSoLg && laSoLg !== laSo ? { ...than, la_so: laSoLg } : than;
   return (
     <div className="space-y-5" data-testid="thoi-gian-toi">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("tg.chon_nam")}>
@@ -54,7 +58,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
       {/* KH-1: câu người ta mang tới nhất — "việc tôi định làm thì tháng nào hợp?" — trả lời ngay, miễn phí, trước bài đọc. */}
       {!en && <KeHoachThang ten={tenGoi(hs)} than={than} />}
       <div id="bai-doc-thoi-gian" className="scroll-mt-24" />
-      <LuanGiaiToanBo key={JSON.stringify(than)} duongDan="/api/thoi-gian-toi" laSo={than} than={than} ten={t("tg.ten")}
+      <LuanGiaiToanBo key={JSON.stringify(thanLg)} duongDan="/api/thoi-gian-toi" laSo={thanLg} than={thanLg} ten={t("tg.ten")}
         moDun="thoi_gian" tuMo />
       <CuoiBaiDoc moDun="thoi_gian" khongCta={en} />
     </div>
