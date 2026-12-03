@@ -25,6 +25,7 @@ const KB_THEO_LOAI: Readonly<Record<string, string>> = {
 export function tepKbCuaMa(loai: string, mau: string, mang: string): string | null {
   if (loai !== "doi_song") return KB_THEO_LOAI[loai] ?? null;
   if (!mau.startsWith("ds.")) return null;
+  if (mau.startsWith("ds.tro_luc.")) return "tuvi_tro_luc_kb.json";   // TL-2: trợ lực cung Tử vi
   return KB_THEO_MANG[mang] ?? null;
 }
 

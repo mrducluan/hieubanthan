@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 from app import config, ngon_ngu
 from app.kb import nap, ten as kb_ten
+from app.luangiai import tuvi_ban_do
 
 _CUNG_SLUG = {
     "Mệnh": "menh", "Phụ Mẫu": "phu_mau", "Phúc Đức": "phuc_duc", "Điền Trạch": "dien_trach",
@@ -41,6 +42,11 @@ _SAO_LUU_GHEP = (
 )
 
 _CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
+
+
+def _ma_mau(cung_ma: str, ma_cap: str, kieu: str) -> str:
+    """Mã kiểm chứng "Đúng với mình" (regex `ds.*` của 0017; không tên, không năm sinh — chỉ cung, cặp sao, kiểu)."""
+    return f"ds.tro_luc.{cung_ma}.{ma_cap}.{kieu}"
 
 
 @nap.nho
@@ -113,12 +119,16 @@ def phan_tich_tro_luc_cung(
         raise ValueError(f"Không có cung {cung_muc_tieu!r} trên lá số")
     ten_goc = p_goc["name"]
     ten_goc_hien = _ten_cung(ten_goc, viet)
+    cung_ma = _CUNG_SLUG.get(ten_goc, "menh")
+    # Chương Luận giải nói về cùng mảng đời — MỘT bảng với Bản đồ 12 cung (`tuvi_ban_do._chuong`, trẻ < 16: Phu Thê → quan hệ).
+    chuong = tuvi_ban_do._chuong(cung_ma, not duoi_16)
 
     # Bảo vệ TUOI-16b: không mở phân tích trợ lực cho Phu Thê / Tử Nữ dưới 16 tuổi
     if duoi_16 and ten_goc in _CUNG_NGUOI_LON:
         return {
             "cung_xet": ten_goc_hien,
-            "cung_ma": _CUNG_SLUG.get(ten_goc, "menh"),
+            "cung_ma": cung_ma,
+            "chuong": chuong,
             "chi_cung_xet": _ten_chi(p_goc["earthlyBranch"], viet),
             "an_duoi_16": True,
             "co_tin_hieu": False,
@@ -234,6 +244,8 @@ def phan_tich_tro_luc_cung(
                 loi = o_kb["du_doi"]
 
             tro_luc.append({
+                "ma_mau": _ma_mau(cung_ma, ma, trang_thai),
+                "phai": kb["school_id"],
                 "ma": ma,
                 "nhom": nhom,
                 "ten_cap": o_kb["ten"],
@@ -257,6 +269,8 @@ def phan_tich_tro_luc_cung(
             if co_sat:
                 loi = f"{loi} {o_kb['canh_bao_sat']}"
             diem_tu_ganh.append({
+                "ma_mau": _ma_mau(cung_ma, ma, "don_sat" if co_sat else "don"),
+                "phai": kb["school_id"],
                 "ma": ma,
                 "nhom": nhom,
                 "ten_cap": o_kb["ten"],
@@ -289,6 +303,8 @@ def phan_tich_tro_luc_cung(
                 continue
             ten_luu = _ten_sao(ten_luu_vi, viet)
             ra.append({
+                "ma_mau": _ma_mau(cung_ma, ma_cap, "kich_hoat"),
+                "phai": kb["school_id"],
                 "ma": ma_cap,
                 "ten_cap": kb["cap"][ma_cap]["ten"],
                 "nhan": kb["cap"][ma_cap]["nhan_doi_song"],
@@ -364,7 +380,8 @@ def phan_tich_tro_luc_cung(
 
     return {
         "cung_xet": ten_goc_hien,
-        "cung_ma": _CUNG_SLUG.get(ten_goc, "menh"),
+        "cung_ma": cung_ma,
+        "chuong": chuong,
         "chi_cung_xet": _ten_chi(p_goc["earthlyBranch"], viet),
         "an_duoi_16": False,
         "co_tin_hieu": co_tin_hieu,
@@ -389,3 +406,25 @@ def tinh_tuoi_duong(ngay_sinh: dt.date, hom_nay: dt.date | None = None) -> int:
     """Tuổi tròn theo sinh nhật (TUOI-16) tại `hom_nay` (mặc định hôm nay giờ Việt Nam)."""
     moc = hom_nay or config.hom_nay_vn()
     return moc.year - ngay_sinh.year - ((moc.month, moc.day) < (ngay_sinh.month, ngay_sinh.day))
+
+
+# Thứ tự cung khi một sao lưu ghép mảnh cho nhiều cung cùng trục (cùng tam phương) — cung người ta hay hỏi trước.
+_UU_TIEN_CUNG = ("Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Thiên Di", "Điền Trạch", "Phúc Đức", "Tật Ách",
+                 "Nô Bộc", "Tử Nữ", "Huynh Đệ", "Phụ Mẫu")
+
+
+def kich_hoat_ca_nam(la: dict, sao_luu: dict | None, nam: int, *, duoi_16: bool = False) -> list[dict]:
+    """Năm `nam`: những mảnh ghép sao lưu đi vào đúng chỗ còn thiếu, gộp theo (cặp sao, sao lưu); mỗi mục kèm danh sách
+    cung được ghép (`cac_cung`, cung hay hỏi trước). Một bộ tính — gọi đúng `phan_tich_tro_luc_cung` cho từng cung.
+    Trẻ chưa đủ 16 tuổi: bỏ Phu Thê / Tử Nữ (TUOI-16b). Dùng cho thẻ Hôm nay và lối ra từ trang khác."""
+    gom: dict[tuple[str, str], dict] = {}
+    ten_theo_thu_tu = sorted((p.get("name") for p in la.get("palaces") or [] if p.get("name")),
+                             key=lambda t: _UU_TIEN_CUNG.index(t) if t in _UU_TIEN_CUNG else 99)
+    for ten_cung in ten_theo_thu_tu:
+        if duoi_16 and ten_cung in _CUNG_NGUOI_LON:
+            continue
+        kq = phan_tich_tro_luc_cung(la, ten_cung, sao_luu=sao_luu, nam_xem=nam, duoi_16=duoi_16)
+        for kh in kq["kich_hoat_nam"]:
+            muc = gom.setdefault((kh["ma"], kh["sao_luu"]), {**kh, "cac_cung": []})
+            muc["cac_cung"].append({"cung": kq["cung_xet"], "cung_ma": kq["cung_ma"], "chuong": kq["chuong"]})
+    return list(gom.values())

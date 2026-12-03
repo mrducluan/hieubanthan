@@ -17,3 +17,7 @@ test("báo cáo tuần chỉ có mã + số, có đường sửa KB", () => {
   assert.match(md, /\/quan-tri\/tri-thuc\/battu_doi_song_kb/);
   assert.match(md, /31% đúng/);
 });
+
+test("TL-2: mã trợ lực cung trỏ về tệp KB trợ lực", () => {
+  assert.equal(tepKbCuaMa("doi_song", "ds.tro_luc.menh.ta_huu.truc_tiep", "tuvi"), "tuvi_tro_luc_kb.json");
+});

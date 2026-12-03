@@ -2,15 +2,20 @@
 // Bản đồ Trợ lực, Sơ đồ Mạch Hội Cung (SVG) & Dải Nhịp 5 Năm — nhúng trực tiếp trong ChiTietCung.
 // Web CHỈ vẽ dữ liệu từ POST /api/tuvi/tro-luc-cung; không tự tính trên trình duyệt.
 import { useId, useState } from "react";
-import { Compass, Eye, EyeOff, Handshake, MessageCircleQuestion, ShieldAlert, Sparkles } from "lucide-react";
+import { BookOpen, Compass, Eye, EyeOff, Handshake, MessageCircleQuestion, ShieldAlert, Sparkles } from "lucide-react";
 import type { ChartInputVao } from "@/app/api/tuvi/schema";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
+import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+import { useCuaLuanGiai } from "@/lib/cta-sao";
 import { Button } from "@/components/ui/button";
 import { ghi } from "@/lib/do-luong";
 import { usePost } from "@/lib/goi-api";
 import { cn } from "@/lib/utils";
 
 interface MucTroLuc {
+  /** TL-2: mã kiểm chứng "Đúng với mình" + trường phái (engine cũ không có → không hiện nút). */
+  ma_mau?: string;
+  phai?: string;
   ma: string;
   nhom: "cot_loi" | "bo_tro";
   ten_cap: string;
@@ -21,6 +26,9 @@ interface MucTroLuc {
 }
 
 interface MucTuGanh {
+  /** TL-2: mã kiểm chứng "Đúng với mình" + trường phái (engine cũ không có → không hiện nút). */
+  ma_mau?: string;
+  phai?: string;
   ma: string;
   nhom: "cot_loi" | "bo_tro";
   ten_cap: string;
@@ -31,6 +39,9 @@ interface MucTuGanh {
 }
 
 interface MucKichHoat {
+  /** TL-2: mã kiểm chứng "Đúng với mình" + trường phái (engine cũ không có → không hiện nút). */
+  ma_mau?: string;
+  phai?: string;
   ma: string;
   ten_cap: string;
   nhan: string;
@@ -60,6 +71,8 @@ interface NhipNam {
 interface KetQuaTroLuc {
   cung_xet: string;
   cung_ma: string;
+  /** Chương Luận giải nói về cùng mảng đời (một bảng với Bản đồ 12 cung). */
+  chuong?: string;
   chi_cung_xet: string;
   an_duoi_16: boolean;
   co_tin_hieu: boolean;
@@ -253,7 +266,8 @@ export function TroLucCung({
   onHoi?: (cau: string) => void;
   moDun?: string;
 }) {
-  const { en } = useChuTuVi();
+  const { en, c: ct } = useChuTuVi();
+  const cuaLg = useCuaLuanGiai();
   const [hienTenSao, setHienTenSao] = useState(false);
   const [namChon, setNamChon] = useState<{ khoa: string; nam: number } | null>(null);
   const khoaCung = `${cung}:${namXem ?? ""}`;
@@ -286,6 +300,18 @@ export function TroLucCung({
     tt === "truc_tiep" ? (en ? "Full pair" : "Đủ đôi") :
     tt === "giap_cung" ? (en ? "Flanking" : "Kẹp hai bên") :
     (en ? "Borrowed axis" : "Mượn cung đối");
+
+  // Lối ra sang chương Luận giải cùng mảng đời — cùng cách mở như Bản đồ 12 cung (chưa tải báo cáo thì tải chương miễn phí).
+  const moChuong = (ma: string) => {
+    ghi("chart_interacted", { mo_dun: moDun, kind: "tro_luc_chuong", chuong: ma });
+    if (cuaLg && cuaLg.moDun === "tuvi" && !cuaLg.daTai) {
+      history.replaceState(null, "", `#lg-${ma}`);
+      cuaLg.doc();
+      requestAnimationFrame(() => document.getElementById("luan-giai")?.scrollIntoView({ block: "start" }));
+    } else {
+      window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "tuvi", ma } }));
+    }
+  };
 
   const hoiSau = () => {
     if (!onHoi) return;
@@ -366,6 +392,7 @@ export function TroLucCung({
                 </span>
               </div>
               <p className="mt-1.5 leading-relaxed text-fg-muted">{kh.loi}</p>
+              {kh.ma_mau && kh.phai && <div className="mt-2"><KiemChung loai="doi_song" mau={kh.ma_mau} phai={kh.phai} gon /></div>}
             </div>
           ))}
         </div>
@@ -397,6 +424,7 @@ export function TroLucCung({
                         {m.ten_cap} · {m.vi_tri.join(" · ")}
                       </p>
                     )}
+                    {m.ma_mau && m.phai && <div className="mt-2"><KiemChung loai="doi_song" mau={m.ma_mau} phai={m.phai} gon /></div>}
                   </div>
                 ))}
               </div>
@@ -427,6 +455,7 @@ export function TroLucCung({
                         {m.vi_tri.join(" · ")}
                       </p>
                     )}
+                    {m.ma_mau && m.phai && <div className="mt-2"><KiemChung loai="doi_song" mau={m.ma_mau} phai={m.phai} gon /></div>}
                   </div>
                 ))}
               </div>
@@ -447,12 +476,20 @@ export function TroLucCung({
           )}
           <p className="text-[11px] text-fg-faint">{data.can_cu}</p>
         </div>
+        <div className="flex flex-wrap items-center gap-1">
+        {data.chuong && moDun === "tuvi" && (
+          <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs" onClick={() => moChuong(data.chuong!)} data-testid="tro-luc-doc-chuong">
+            <BookOpen className="size-3.5" aria-hidden />
+            {ct("bd.doc_chuong", { chuong: ct(`bd.chuong.${data.chuong}`) })}
+          </Button>
+        )}
         {onHoi && data.co_tin_hieu && (
           <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs" onClick={hoiSau} data-testid="hoi-tro-luc">
             <MessageCircleQuestion className="size-3.5" aria-hidden />
             {en ? "Ask deeper about this palace" : "Hỏi sâu về trợ lực cung này"}
           </Button>
         )}
+        </div>
       </div>
     </div>
   );

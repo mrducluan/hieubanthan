@@ -6,6 +6,7 @@ import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import Link from "@/components/khung/Lien";
 import { useEffect, useRef, useState, type ReactNode, useMemo } from "react";
+import type { XemCungDetail } from "@/components/luan-giai/XemCungLaSo";
 import { ArrowDown, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, HeartHandshake, Moon, Orbit, ScrollText, SlidersHorizontal, Waypoints } from "lucide-react";
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
@@ -62,6 +63,12 @@ const GOI_Y_KHOA = [
   { nhom: "hoi.nhom_han", cau: ["hoi.han_1", "hoi.han_2", "hoi.han_3"] },
   { nhom: "hoi.nhom_kien_thuc", cau: ["hoi.kien_thuc_1", "hoi.kien_thuc_2"] },
 ];
+
+/** Mã cung (engine `cung_ma`) → tên cung trên lá số. */
+const TEN_CUNG_THEO_MA: Record<string, string> = {
+  menh: "Mệnh", phu_mau: "Phụ Mẫu", phuc_duc: "Phúc Đức", dien_trach: "Điền Trạch", quan_loc: "Quan Lộc", no_boc: "Nô Bộc",
+  thien_di: "Thiên Di", tat_ach: "Tật Ách", tai_bach: "Tài Bạch", tu_nu: "Tử Nữ", phu_the: "Phu Thê", huynh_de: "Huynh Đệ",
+};
 
 const namNayVN = () => Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
 
@@ -125,6 +132,29 @@ export function TuVi() {
     coNhuan && ct("nhac.nhuan"),
   ].filter(Boolean).join(" ");
   const chiChon = chon ?? chiMenh;
+  // TL-2: lối vào từ Hôm nay / trang khác — /tu-vi?cung=<mã cung> chọn sẵn cung đó và cuộn tới chi tiết (khối Trợ lực).
+  const daChonTuUrl = useRef(false);
+  useEffect(() => {
+    if (!ls || nt || daChonTuUrl.current) return;
+    daChonTuUrl.current = true;
+    const ma = new URLSearchParams(window.location.search).get("cung");
+    const ten = ma ? TEN_CUNG_THEO_MA[ma] : undefined;
+    const o = ten ? ls.cung.find((x) => x.ten === ten) : undefined;
+    if (o) xemCung(o.chi);
+  }, [ls, nt]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Chương Luận giải xin xem cung trên lá số (XemCungLaSo) — nhận ở đây để chọn cung, không tải lại trang.
+  useEffect(() => {
+    const nghe = (e: Event) => {
+      const d = (e as CustomEvent<XemCungDetail>).detail;
+      const ten = d ? TEN_CUNG_THEO_MA[d.ma] : undefined;
+      const o = ten ? ls?.cung.find((x) => x.ten === ten) : undefined;
+      if (!o) return;
+      d.daXuLy = true;
+      xemCung(o.chi);
+    };
+    window.addEventListener("hbt:xem-cung", nghe);
+    return () => window.removeEventListener("hbt:xem-cung", nghe);
+  }, [ls]);   // eslint-disable-line react-hooks/exhaustive-deps
   const khongBietGio = !nt && hoSo?.do_tin_gio === "unknown";
   const xemCung = (c: string) => {
     setChon(c);
@@ -296,7 +326,7 @@ export function TuVi() {
               <BanDoTuVi laSo={laSoGoc} coBaoCao={!nt} onChonCung={xemCung} />
             )}
 
-            <div ref={chiTietRef} className="scroll-mt-20">
+            <div ref={chiTietRef} id="chi-tiet-cung" className="scroll-mt-20">
               <ChiTietCung ls={ls} chi={chiChon} phai={phaiDoSang} vanHan={lop.dai_han || lop.luu_nien ? vh : null} lop={lop}
                 hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau}
                 laSo={!khongBietGio ? laSoGoc : null} namXem={namXem} />
