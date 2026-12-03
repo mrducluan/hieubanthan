@@ -19,7 +19,7 @@ export async function POST() {
   const dv = khachDichVu();
   if (!dv) return NextResponse.json({ loi: "Máy chủ chưa cấu hình." }, { status: 503 });
   const { data, error } = await dv.from("push_dang_ky").select("id,endpoint,p256dh,auth").eq("user_id", u.user.id);
-  if (error) return NextResponse.json({ loi: "Chưa đọc được danh sách thiết bị (đã chạy migration 0019?)." }, { status: 502 });
+  if (error) return NextResponse.json({ loi: "Chưa đọc được danh sách thiết bị — thử lại sau ít phút." }, { status: 502 });
   const ds = (data ?? []) as { id: string; endpoint: string; p256dh: string; auth: string }[];
   if (!ds.length) return NextResponse.json({ thiet_bi: 0, ket_qua: [] });
   const ngay = homNayVn();

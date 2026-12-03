@@ -104,5 +104,19 @@ Mockup: artifact "Thông báo Hiểu Bản Thân".
 5. *Banner cá nhân hơn*: ảnh tuần tô đúng ngày thuận nhất (cần engine trả chỉ số ngày có cấu trúc trong `push_tuan`), ảnh lá
    Tarot của ngày khi đã có muối `LA_NGAY_MUOI`.
 
+## 2e. PUSH-3 — ý 2 + ý 4 đã làm (2026-12-03, chủ dự án duyệt)
+- **Ý2 hỏi lại sau 30 ngày qua thông báo** — không migration. Trang chép các hộp đã bấm "Đúng" mà chưa trả lời (mã + nhãn
+  đã có trên máy + ngày bấm, ≤ 8 hộp) từ localStorage `hbt.kc_sau.v1` sang IndexedDB `hbt/kv/kc_sau` (`lib/nhac-sau.ts`,
+  gọi mỗi lần hàng chờ đổi và mỗi lần mở khối hỏi lại). Sáng có thông báo trỏ Hôm nay mà không có câu hỏi lại hôm qua → `sw.js`
+  nối MỘT câu "N ngày trước bạn thấy đúng: “…”. Giờ thế nào? Chạm để trả lời." (quẻ / lá bài / giao thoa có lời riêng; quẻ và
+  lá bài bỏ phần chủ đề — thông báo hiện trên màn hình khoá), mở `/hom-nay?kc=<mã>#hoi-sau-30` → khối hỏi lại hỏi đúng hộp ấy.
+  Hai câu ba mức cần mở trang (thông báo chỉ có 2 nút). Mỗi hộp chỉ nhắc qua thông báo MỘT lần; khối trên trang vẫn hỏi tới
+  khi trả lời / bỏ qua. **Giới hạn**: chỉ đi kèm ngày có thông báo (người đã tích "Sáng nay" thì gần như mỗi ngày); muốn gửi
+  đúng ngày đáo hạn cho người không tích gì → cần migration lưu ngày đáo hạn lên máy chủ (chưa làm).
+- **Ý4 giờ thuận Kỳ Môn** cho ngày có mốc tự đánh dấu: cron gọi engine `POST /v1/push/ky-mon` MỘT lần (chỉ ngày — bàn Kỳ
+  Môn là của thời điểm), `ky_mon.gio_thuan_ngan` rút ≤ 2 khung giờ ban ngày (05–23h) có hướng thuận từ đúng `doc_ngay`
+  (giờ có thế nổi bật trước), nối dòng "Giờ thuận hôm nay (Kỳ Môn): Thìn 7–9h về phía Đông; …". Hướng hợp mệnh RIÊNG không
+  làm được ở cron (chỉ có ngày-tháng sinh) — trang `/ky-mon` vẫn đánh dấu theo hồ sơ trên máy.
+
 ## 3. Thứ tự đề xuất
 GĐ0 (xong) → đo 2–4 tuần → nếu ≥ 10% người có hồ sơ bấm "Nhắc tôi" → GĐ1 Web Push (anh duyệt `web-push` + migration 0019 + VAPID env).

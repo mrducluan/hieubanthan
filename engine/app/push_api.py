@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.calc import tuvi_an_sao
 from app.config import ENGINE_VERSION, HourConfidence
-from app.luangiai import thang_hai_la_so, tuan_hai_nguoi
+from app.luangiai import ky_mon, thang_hai_la_so, tuan_hai_nguoi
 from app.luangiai.sang_nay import goi_sang_nay
 from app.tuvi_api import TuanTrietInput, _DauVao
 
@@ -98,3 +98,16 @@ def api_push_tuan(inp: TuanPushInput) -> dict:
         except ValueError:
             ra.append(None)                           # một người lỗi không làm hỏng cả lượt cron
     return {"engine_version": ENGINE_VERSION, "ngay_xem": inp.ngay_xem.isoformat(), "ket_qua": ra}
+
+
+# ---------------------------------------------------------------- PUSH-3 Ý4: giờ thuận Kỳ Môn cho ngày có mốc đã đánh dấu
+class KyMonPushInput(BaseModel):
+    """Chỉ NGÀY (giờ Việt Nam) — bàn Kỳ Môn là của thời điểm, không cần dữ liệu người dùng."""
+    model_config = ConfigDict(extra="forbid")
+    ngay_xem: dt.date
+
+
+@router.post("/ky-mon")
+def api_push_ky_mon(inp: KyMonPushInput) -> dict:
+    return {"engine_version": ENGINE_VERSION, "ngay_xem": inp.ngay_xem.isoformat(),
+            "gio_thuan": ky_mon.gio_thuan_ngan(ky_mon.doc_ngay(inp.ngay_xem))}

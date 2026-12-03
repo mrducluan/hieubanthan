@@ -168,14 +168,20 @@ export function laThuHai(ngay: string): boolean {
 
 /** MỘT thông báo / ngày cho một người: mốc tự đánh dấu > mốc lịch đã chọn > sáng nay. Không có gì → null (không gửi).
  *  Chữ do engine soạn (KB); ở đây chỉ chọn và ghép. `hoi` cho sw.js hỏi lại ý định hôm qua (ý định nằm trên máy). */
-export function ghepThongBao(n: NguoiNhan, sn: GoiSangNay | null, ngay: string) {
+/** PUSH-3 Ý4: dòng "Giờ thuận hôm nay (Kỳ Môn): …" engine rút từ bàn Kỳ Môn của ngày (không dữ liệu người dùng). */
+export interface GioThuanKyMon { loi: string }
+
+export function ghepThongBao(n: NguoiNhan, sn: GoiSangNay | null, ngay: string, kyMon: GioThuanKyMon | null = null) {
   const rieng = n.ngay_sinh ? sn?.theo_ngay_sinh[n.ngay_sinh] ?? null : null;
   const sang = n.sang_nay ? rieng : null;
   const hoi = sn?.hoi_hom_qua ? { hoi: sn.hoi_hom_qua } : {};
   const kem = (body: string) => (sang ? `${body} · Ngày cá nhân ${sang.so_ngay}: ${sang.noi_dung}` : body);
   if (n.nhac.length) {
     const g = goiThongBao(n.nhac, ngay);
-    return { ...g, body: sang ? `Mốc bạn đã đánh dấu cho hôm nay · Ngày cá nhân ${sang.so_ngay}: ${sang.noi_dung}` : g.body, ...hoi };
+    const than = sang ? `Mốc bạn đã đánh dấu cho hôm nay · Ngày cá nhân ${sang.so_ngay}: ${sang.noi_dung}` : g.body;
+    // Ý4: ngày có việc tự đánh dấu → thêm giờ thuận Kỳ Môn (chung cho mọi người — bàn của thời điểm), chỉ khi chữ hợp lệ.
+    const km = kyMon && typeof kyMon.loi === "string" && /^Giờ thuận hôm nay \(Kỳ Môn\): .{3,100}\.$/.test(kyMon.loi) ? kyMon.loi : null;
+    return { ...g, body: km ? `${than}\n${km}` : than, ...hoi };
   }
   const chon = new Set(n.moc_lich);
   const moc: { tieu_de: string; noi_dung: string; duong: string; nhom?: string[]; so?: number }[] = (sn?.moc_lich ?? [])

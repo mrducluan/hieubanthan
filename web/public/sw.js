@@ -8,7 +8,7 @@
 // PUSH-2 (2026-12-03): thông báo "giàu" — ảnh banner (`image`, chỉ /og/thong-bao của site), biểu tượng nhỏ đơn sắc
 // (`badge`), rung, chấm số trên biểu tượng app (Badging API), báo trang đang mở để hiện thẻ + phát âm thanh trong app.
 // Web Push KHÔNG cho chọn tiếng riêng: âm thanh của thông báo là tiếng mặc định của hệ điều hành (silent: false).
-const PHIEN_BAN_SW = "2026-12-03.1";
+const PHIEN_BAN_SW = "2026-12-03.2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("message", (e) => {
   if (e.data && e.data.loai === "phien_ban_sw" && e.source) e.source.postMessage({ loai: "phien_ban_sw", ban: PHIEN_BAN_SW });
@@ -91,6 +91,35 @@ async function hoiHomQua(hoi) {
     mau: `ds.hn.${dau.ma}.${dau.nhip}.n${y.so_ngay}`, dung: String(hoi.dung || "Đúng").slice(0, 30), chua: String(hoi.chua_dung || "Chưa đúng").slice(0, 30) };
 }
 
+// ---- PUSH-3 Ý2: hỏi lại sau 30 ngày. Trang chép các hộp người dùng đã bấm "Đúng với mình" mà chưa trả lời sang khoá
+// "kc_sau" (lib/kiem-chung-sau.ts). Hộp đã ≥ 30 ngày, chưa nhắc qua thông báo → nối MỘT câu, đánh dấu đã nhắc (không
+// nhắc lại hộp ấy qua thông báo nữa; khối trên trang Hôm nay vẫn hỏi tới khi trả lời hoặc bỏ qua). Chỉ đọc trên máy.
+const MA_KC = /^[a-z0-9_.+-]{3,60}$/, NGAY_KC = /^\d{4}-\d{2}-\d{2}$/;
+const LOI_KC = {
+  hop: (n, s) => `${n} ngày trước bạn thấy đúng: “${s}”. Giờ thế nào? Chạm để trả lời.`,
+  que: (n, s) => `${n} ngày trước bạn gieo “${s}” — việc đó giờ ra sao? Chạm để trả lời.`,
+  tarot: (n, s) => `${n} ngày trước bạn hỏi lá bài “${s}” — việc đó giờ ra sao? Chạm để trả lời.`,
+  giao_thoa: (n, s) => `${n} ngày trước hai cách xem cùng thấy: “${s}”. Còn đúng không? Chạm để trả lời.`,
+};
+async function hoiSau30() {
+  const k = await kv("readonly", (s) => s.get("kc_sau"));
+  if (!k || !Array.isArray(k.ds)) return null;
+  const nhac = Array.isArray(k.nhac) ? k.nhac.filter((m) => typeof m === "string") : [];
+  const t0 = Date.parse(`${homNayVn()}T00:00:00Z`);
+  for (const x of k.ds) {
+    if (!x || !MA_KC.test(x.mau) || !NGAY_KC.test(x.ngay) || !LOI_KC[x.loai_hoi] || nhac.includes(x.mau)) continue;
+    const sau = Math.floor((t0 - Date.parse(`${x.ngay}T00:00:00Z`)) / 86400000);
+    if (!(sau >= 30 && sau <= 400)) continue;
+    // Quẻ / lá bài: bỏ phần chủ đề sau " — " (vd "Vợ chồng lục đục") — thông báo có thể hiện trên màn hình khoá.
+    const goc = String(x.nhan || "").replace(/\p{Cc}/gu, " ");
+    const ten = (x.loai_hoi === "que" || x.loai_hoi === "tarot" ? goc.split(" — ")[0] : goc).trim();
+    if (!ten) continue;
+    await kv("readwrite", (s) => s.put({ ...k, nhac: [...nhac, x.mau].slice(-40) }, "kc_sau"));
+    return { cau: LOI_KC[x.loai_hoi](sau, ten.length > 60 ? `${ten.slice(0, 59)}…` : ten), mau: x.mau };
+  }
+  return null;
+}
+
 const ANH_HOP_LE = /^\/og\/thong-bao\?[a-z0-9=&_-]{1,80}$/;
 
 // Badging API có máy không bao giờ trả lời (lời hứa treo) → chờ tối đa 800 ms, không để treo cả sự kiện push.
@@ -130,8 +159,13 @@ self.addEventListener("push", (e) => {
   const title = typeof d.title === "string" && d.title ? d.title.slice(0, 120) : "Hiểu Bản Thân";
   e.waitUntil((async () => {
     const h = await hoiHomQua(d.hoi).catch(() => null);
-    const body = typeof d.body === "string" ? d.body.slice(0, 240) : "Mốc bạn đã đánh dấu cho hôm nay.";
-    const url = h && /^\/hom-nay(#|$)/.test(trongSite(d.url)) ? "/hom-nay#hom-qua" : trongSite(d.url);
+    const body0 = typeof d.body === "string" ? d.body.slice(0, 240) : "Mốc bạn đã đánh dấu cho hôm nay.";
+    const veHomNay = /^\/hom-nay(#|$)/.test(trongSite(d.url));
+    // Không có câu hỏi lại hôm qua → thử câu hỏi lại 30 ngày (một thông báo chỉ một câu hỏi). Chỉ khi thông báo trỏ Hôm nay
+    // (khối hỏi lại nằm ở đó); thông báo trỏ trang khác (vd cửa nhà tháng tiết) giữ nguyên.
+    const s30 = !h && veHomNay && d.loai !== "thu" ? await hoiSau30().catch(() => null) : null;
+    const body = s30 ? `${body0}\n${s30.cau}` : body0;
+    const url = h && veHomNay ? "/hom-nay#hom-qua" : s30 ? `/hom-nay?kc=${encodeURIComponent(s30.mau)}#hoi-sau-30` : trongSite(d.url);
     const o = tuyChon(d);
     await self.registration.showNotification(title, {
       ...o,
