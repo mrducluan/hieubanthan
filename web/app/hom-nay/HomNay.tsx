@@ -22,6 +22,7 @@ import { LaBaiDauNgay } from "@/components/khung/LaBaiDauNgay";
 import { BaLaNgay } from "@/components/khung/BaLaNgay";
 import { MucGap } from "@/components/khung/MucGap";
 import { KyMonHomNay } from "@/components/ky-mon/KyMonHomNay";
+import { TroLucNamNay } from "@/components/huyen-hoc/TroLucNamNay";
 import { TuanCuaToi } from "@/components/khung/TuanCuaToi";
 import { HaiNguoiHomNay } from "@/components/khung/HaiNguoiHomNay";
 import { gioSapToi, phutCuaNgay, type BaLa } from "@/lib/ba-la";
@@ -469,6 +470,7 @@ export function HomNay() {
             <div className="gap-3 space-y-3 lg:columns-2 [&>*]:break-inside-avoid">
             {!en && <HaiNguoiHomNay hoSo={hoSo} ngay={the.ngay_xem} />}
             {!en && <KyMonHomNay ngay={the.ngay_xem} />}
+            {!en && <TroLucNamNay hoSo={hoSo} nam={Number(the.ngay_xem.slice(0, 4))} />}
             {the.nhip_bat_tu && (en ? (
               <MucGap ma="bat_tu" testId="nhip-bat-tu" tieuDe={h("bt.tieu_de", { thap_than: ten("thap_than", the.nhip_bat_tu.thap_than) })} tomTat={the.nhip_bat_tu.y_nghia}
                 phu={h("bt.phu", { nc: ten("can", the.nhip_bat_tu.nhat_chu), cc: the.nhip_bat_tu.can_chi_ngay })}>

@@ -103,3 +103,66 @@ def test_api_tro_luc_cung_song_ngu_va_422_khuyet_gio():
     d_ok = json.loads(b_ok.decode("utf-8"))
     assert d_ok["nhip_5_nam"][0]["nam"] == 2026
     assert d_ok["nhip_5_nam"][0]["kich_hoat"] == d_ok["kich_hoat_nam"]
+
+
+# ---------------------------------------------------------------- TL-2: kiểm chứng "Đúng với mình" + thẻ Hôm nay
+def _hop_le_sql(ma: str, phai: str) -> bool:
+    # Bản Python đúng luật `kiem_chung_ma_hop_le('doi_song', …)` (0017) — test_kiem_chung_ma chạy SQL thật.
+    return bool(re.fullmatch(r"[a-z0-9_.+-]{3,60}", ma) and re.fullmatch(r"ds\.[a-z0-9_]+(\.[a-z0-9_+-]+)+", ma)
+                and re.fullmatch(r"[a-z0-9_]{2,32}", phai))
+
+
+def test_moi_muc_co_ma_kiem_chung_hop_le_va_chuong():
+    from app.luangiai import tuvi_ban_do as bd
+    gap = 0
+    for ca in _G60[::3]:
+        ngay = dt.date.fromisoformat(ca["ngay"])
+        la = az.an_sao_tho(ngay, ca["ti"], ca["gioi_tinh"], "vi-VN")
+        sl = az.sao_luu_nam(ngay, ca["ti"], ca["gioi_tinh"], dt.date(2026, 6, 15))
+        for p in la["palaces"]:
+            kq = tl.phan_tich_tro_luc_cung(la, p["name"], sao_luu=sl, nam_xem=2026)
+            assert kq["chuong"] == bd.CHUONG_CUNG[kq["cung_ma"]]
+            for m in kq["tro_luc"] + kq["diem_tu_ganh"] + kq["kich_hoat_nam"]:
+                gap += 1
+                assert m["ma_mau"].startswith(f"ds.tro_luc.{kq['cung_ma']}.{m['ma']}.")
+                assert _hop_le_sql(m["ma_mau"], m["phai"]), m["ma_mau"]
+    assert gap > 50
+
+
+def test_tre_duoi_16_phu_the_doc_chuong_quan_he():
+    la = az.an_sao_tho(dt.date(2016, 5, 17), 6, "nam", "vi-VN")
+    assert tl.phan_tich_tro_luc_cung(la, "Phu Thê", duoi_16=False)["chuong"] == "tinh_cam"
+
+
+def test_kich_hoat_ca_nam_mot_bo_tinh_va_tuoi_16():
+    co = 0
+    for ca in _G60:
+        ngay = dt.date.fromisoformat(ca["ngay"])
+        la = az.an_sao_tho(ngay, ca["ti"], ca["gioi_tinh"], "vi-VN")
+        sl = az.sao_luu_nam(ngay, ca["ti"], ca["gioi_tinh"], dt.date(2026, 6, 15))
+        ds = tl.kich_hoat_ca_nam(la, sl, 2026)
+        # Một bộ tính: mỗi cung ghi trong cac_cung đúng là cung mà phân tích riêng cũng có mảnh ghép ấy.
+        for kh in ds:
+            for c in kh["cac_cung"]:
+                ten = next(p["name"] for p in la["palaces"] if tl._CUNG_SLUG[p["name"]] == c["cung_ma"])
+                rieng = tl.phan_tich_tro_luc_cung(la, ten, sao_luu=sl, nam_xem=2026)["kich_hoat_nam"]
+                assert any(x["ma"] == kh["ma"] and x["sao_luu"] == kh["sao_luu"] for x in rieng)
+        co += bool(ds)
+        tre = tl.kich_hoat_ca_nam(la, sl, 2026, duoi_16=True)
+        assert all(c["cung_ma"] not in ("phu_the", "tu_nu") for kh in tre for c in kh["cac_cung"])
+    assert co >= 5
+
+
+def test_api_tro_luc_nam():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    la_so = {"birth_date": "1990-05-17", "birth_time": "08:30", "gender": "nam", "noi_sinh": "ha-noi"}
+    r = c.post("/v1/tuvi/tro-luc-nam", json={"la_so": la_so, "nam_xem": 2026})
+    assert r.status_code == 200, r.text
+    assert r.json()["nam_xem"] == 2026 and isinstance(r.json()["kich_hoat"], list)
+    r_en = c.post("/v1/tuvi/tro-luc-nam", json={"la_so": la_so, "nam_xem": 2026}, headers={"X-Ngon-Ngu": "en"})
+    assert r_en.status_code == 200 and not dr.loi_en(r_en.json()["kich_hoat"])
+    bo_gio = {**la_so, "do_tin_gio": "unknown"}
+    assert c.post("/v1/tuvi/tro-luc-nam", json={"la_so": bo_gio}).status_code == 422
+    assert c.post("/v1/tuvi/tro-luc-cung", json={"la_so": la_so, "cung": "Cung Lạ"}).status_code == 422

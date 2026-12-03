@@ -76,6 +76,7 @@ export const CHU_BAO_CAO = {
   "diem_chinh": { nhom: K, nhan: "Số điểm chính (nút đọc chương)", mac_dinh: " · {so} điểm chính", en: " · {so} key points" },
   "voi_ban": { nhom: K, nhan: "Nhãn lời theo hoàn cảnh", mac_dinh: "Với bạn lúc này", en: "For you right now" },
   "tu_hoi": { nhom: K, nhan: "Nhãn câu tự soi", mac_dinh: "Tự hỏi mình", en: "Ask yourself" },
+  "xem_cung_la_so": { nhom: K, nhan: "Nút xem cung của chương trên lá số Tử vi ({cung})", mac_dinh: "Xem cung {cung} trên lá số: trợ lực và năm được ghép cặp", en: "See your {cung} palace on the chart: support pairs and activation years" },
   "chuong_tiep": { nhom: K, nhan: "Nút chương tiếp", mac_dinh: "Chương tiếp", en: "Next chapter" },
   "chuong_con_lai": { nhom: K, nhan: "Link tới các chương khoá", mac_dinh: "Xem các chương còn lại", en: "See the remaining chapters" },
   "cach_chon_ngan": { nhom: K, nhan: "Mức theo cách người dùng chọn (ngắn)", mac_dinh: "cách bạn chọn:", en: "your method:" },

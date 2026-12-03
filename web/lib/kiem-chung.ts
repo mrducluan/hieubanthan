@@ -85,6 +85,7 @@ export const TEN_CHUONG_DS: Record<string, string> = {
   loi_khuyen: "Lời khuyên",
   cot_loi: "Điều quan trọng nhất",
   hai: "Xem lá số 2 người · cách đọc thêm",
+  tro_luc: "Trợ lực cung (cặp sao đôi, sao lưu ghép mảnh)",
 };
 const TEN_PHAN_DS: Record<string, string> = {
   sang: "sáng", ham: "hãm", manh: "điểm mạnh", de_vap: "dễ vấp", loi_khuyen: "lời khuyên", luu_y: "lưu ý",

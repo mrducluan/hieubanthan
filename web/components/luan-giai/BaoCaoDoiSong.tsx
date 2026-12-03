@@ -21,6 +21,7 @@ import { DongMuoiNam } from "./DongMuoiNam";
 import { SaoLuuNam } from "./SaoLuuNam";
 import { HopNoiBat, KiemChungBai, ViSao } from "./HopNoiBat";
 import { GiaoThoa } from "./GiaoThoa";
+import { XemCungLaSo } from "./XemCungLaSo";
 import { ChuQua } from "./ChuQua";
 import { GocNhinKhac } from "./GocNhinKhac";
 import { CachDoc } from "./CachDoc";
@@ -393,6 +394,7 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
           </p>
         )}
         <ViSao canCu={c.can_cu} thuatNgu={c.thuat_ngu} canCuSach={c.can_cu_sach} />
+        {moDun === "tuvi" && <XemCungLaSo chuong={c.ma} />}
         <div className="mt-3 print:hidden"><KhungGiaiNghia ds={c.thuat_ngu} /></div>
         <div ref={cuoiRef} aria-hidden className="h-px" />
         {tiep && (

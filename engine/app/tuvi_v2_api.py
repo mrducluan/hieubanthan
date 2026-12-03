@@ -316,3 +316,33 @@ def api_tro_luc_cung(inp: TroLucCungInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
+
+
+class TroLucNamInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    la_so: TuanTrietInput
+    nam_xem: int | None = Field(default=None, ge=1900, le=2100)
+
+
+@router.post("/tro-luc-nam")
+def api_tro_luc_nam(inp: TroLucNamInput) -> dict:
+    """Năm đang xem có mảnh ghép sao lưu nào đi vào đúng chỗ còn thiếu ở cung nào (thẻ Hôm nay + lối vào /tu-vi?cung=)."""
+    import datetime as dt  # noqa: PLC0415
+    from app.luangiai import tuvi_tro_luc  # noqa: PLC0415
+
+    if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
+        from app.luangiai import tuvi_ban_do  # noqa: PLC0415
+        raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
+    dv = _DauVao(inp.la_so)
+    s = _sinh(dv, inp.la_so.gender)
+    nam = inp.nam_xem or config.hom_nay_vn().year
+    duoi_16 = tuvi_tro_luc.tinh_tuoi_duong(dv.duong_goc) < config.TUOI_NGUOI_LON
+    try:
+        la = _la(s)
+        sl = tuvi_an_sao.sao_luu_nam(s["ngay"], s["ti"], s["gioi_tinh"], dt.date(nam, 6, 15),
+                                     tz_lich=s["tz_lich"], thang_nhuan=s["thang_nhuan"], lich=s["lich"])
+        ds = tuvi_tro_luc.kich_hoat_ca_nam(la, sl, nam, duoi_16=duoi_16)
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    return {"engine_version": ENGINE_VERSION, "nam_xem": nam, "kich_hoat": ds, "co_canh_bao": list(dv.flags)}
