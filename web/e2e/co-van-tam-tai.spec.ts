@@ -95,6 +95,44 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
   await expect(page.getByTestId("cn-mat-bang-1")).toBeVisible();
   await expect(page.getByTestId("cn-mat-bang-1")).not.toContainText("Ưu tiên khảo sát số 1");
   await expect(page.getByTestId("cn-mat-bang-1")).not.toContainText("#1 ·");
+  // CN-BV: sơ đồ 9 ô (cửa ở cạnh dưới), bảng so sánh khi ≥ 2 điểm, lời "cục của vận cũ", ngày khai trương một lần
+  await expect(page.getByTestId("so-do-mat-bang").locator("button")).toHaveCount(9);
+  await expect(page.getByTestId("cn-bang-so-sanh")).toContainText("không cộng thành điểm số");
+  await expect(page.getByTestId("cn-van-doi")).toContainText("Vận 9");
+  await expect(page.getByTestId("cn-ngay-khai-truong")).toBeVisible();
+  // Mẫu có giờ sinh → ba cung Tử vi mang mức; khu đã đặt ghi vị trí mét (mặc định chọn ô quầy thu ngân)
+  await expect(page.getByTestId("chip-cung")).toHaveCount(3);
+  await expect(page.getByTestId("khu-vi-tri-m").first()).toContainText("cách cửa");
+  await page.getByTestId("so-do-mat-bang").getByRole("button", { name: /Bắc/ }).first().click();
+  await expect(page.getByTestId("so-do-chi-tiet")).toBeVisible();
+  // Đề xuất 1: mẫu A có kích thước 4 × 18 m → khung đúng tỉ lệ + khoảng mét từ cửa
+  await expect(page.getByTestId("so-do-mat-bang")).toContainText("ngang 4 m · sâu 18 m");
+  await expect(page.getByTestId("so-do-met")).toContainText("cách cửa");
+  // Ý 2: sao năm đổi ở Lập xuân → dòng "khu giữ yên chuyển sang phía …" + nút nhắc
+  await expect(page.getByTestId("cn-doi-nam")).toContainText("Lập xuân");
+  // Ý 1: thẻ "Sơ đồ cửa hàng" — mã chỉ mang tên, hướng cửa, loại hình, năm, khu; không ngày sinh, độ la bàn, năm xây
+  await page.getByTestId("mo-chia-se-cua-hang").click();
+  await page.getByLabel("Tên trên thẻ (không bắt buộc)").fill("Quán Lan");
+  await page.getByTestId("tao-the-cua-hang").click();
+  const link = await page.getByTestId("link-the-cua-hang").inputValue();
+  expect(link).toMatch(/\/the\/cua-hang\/[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{16}\?tu=ch\.[0-9a-f]{10}/);
+  const maTh = decodeURIComponent(link.split("/the/cua-hang/")[1]!.split("?")[0]!);
+  const thanTh = Buffer.from(maTh.split(".")[0]!, "base64url").toString("utf8");
+  for (const x of ["1988", "135", "2016", "18"]) expect(thanTh.includes(`"${x}"`) || thanTh.includes(`,${x},`)).toBe(false);
+  const gTh = JSON.parse(thanTh) as unknown[];
+  expect(gTh[1]).toBe("Quán Lan");
+  expect(gTh[2]).toBe(3);                                                  // cửa Đông Nam = chỉ số 3 trong 8 hướng
+  const htmlTh = await (await page.request.get(`/the/cua-hang/${maTh}`)).text();
+  expect(htmlTh).toContain("Quán Lan");
+  expect(htmlTh).toContain("Quầy thu ngân");
+  expect(htmlTh).toContain(`/og/cua-hang?ma=${maTh}`);
+  const og = await page.request.get(`/og/cua-hang?ma=${encodeURIComponent(maTh)}`);
+  expect(og.status()).toBe(200);
+  expect(og.headers()["content-type"]).toContain("image/png");
+  await page.keyboard.press("Escape");
+  // Đề xuất 2: mẫu B là nhà góc, mặt phụ bên phải → các đoạn tính từ góc phố
+  await page.getByRole("tab", { name: /Mẫu B/ }).click();
+  await expect(page.getByTestId("cn-mat-phu")).toContainText("tính từ góc phố");
 
   await page.getByTestId("tab-cvkd-ban-co-e2ee").click();
   await expect(page.getByTestId("ban-co-e2ee")).not.toContainText("Đầu-Cuối");
@@ -228,3 +266,23 @@ for (const [duong, tenCuoi, soCap] of [["/co-van", "Hỏi một quyết định"
     }
   });
 }
+
+test("CN-BV: sáu điều đi xem lưu riêng từng mặt bằng trên máy", async ({ page }) => {
+  await page.goto("/co-van-kinh-doanh");
+  await page.getByTestId("cam-nang-nap-2-mat-bang").click();
+  // dữ liệu thật (không phải mẫu): sửa tên mặt bằng đầu thì kết quả không còn là bản mẫu
+  const o = page.getByTestId("cam-nang-kinh-doanh").getByRole("textbox", { name: /Tên/ }).first();
+  await o.fill("Cửa hàng Tân Định");
+  await page.getByTestId("cam-nang-nut-lap").click();
+  await expect(page.getByTestId("cn-loan-dau")).toBeVisible({ timeout: 20_000 });
+  const ds = page.getByTestId("cn-loan-dau").getByRole("checkbox");
+  await ds.nth(0).check();
+  await ds.nth(1).check();
+  const kho = await page.evaluate(() => localStorage.getItem("hbt.loan_dau.v1"));
+  expect(kho).toContain("tân định");
+  expect(kho).not.toMatch(/1988|ngay_sinh/);
+  await page.reload();
+  const raw = await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.loan_dau.v1") ?? "{}") as Record<string, { t: string[] }>);
+  expect(Object.values(raw)[0]!.t).toHaveLength(2);
+
+});

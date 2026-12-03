@@ -72,5 +72,36 @@
     "khong_co": "No day in the next 60 days is listed as good for an opening without clashing with your year.",
     "gio_kem": "Supportive hours by Qi Men: {gio}."
   },
-  "ranh_gioi": "Layout and opening-date suggestions from Flying Star, Eight Mansions, the traditional almanac and Qi Men; for space-planning reference only, not architectural, fire-safety or legal advice. No data is stored on our servers."
+  "ranh_gioi": "Layout and opening-date suggestions from Flying Star, Eight Mansions, the traditional almanac and Qi Men; for space-planning reference only, not architectural, fire-safety or legal advice. No data is stored on our servers.",
+  "van_doi": {
+    "mau": "The “{cuc}” pattern is a reading for Period {van_xay} (construction). Since {nam_dau} we are in Period {van}: the facing star on the door side ({phuong_cua}) is star {sao_cua}, {trang_thai}. {vuong}",
+    "vuong_khac": "The prosperous facing star (star {van}) sits on the {phuong} side — put the cashier, a second customer entrance, lights and secondary signage there; keep the main door bright and tidy to compensate.",
+    "vuong_cua": "The prosperous facing star (star {van}) is still on the door side — keeping the entrance open and bright is enough.",
+    "vuong_giua": "The prosperous facing star (star {van}) sits in the middle of the floor — keep the centre open and bright, no stacked goods.",
+    "trang_thai": {
+      "vượng": "now prosperous",
+      "sinh": "now rising",
+      "thoái": "now retreating",
+      "suy": "now weak",
+      "tử": "now weak"
+    }
+  },
+  "so_do": {
+    "giua": "Centre"
+  },
+  "vi_tri_m": {
+    "mau": "{a}–{b} m in from the door, {ben}",
+    "ben": [
+      "along the left wall",
+      "in the middle",
+      "along the right wall"
+    ],
+    "noi": "; "
+  },
+  "doi_nam": {
+    "loi": "From the Start of Spring on {ngay} (year {nam}), the area to keep still moves to the {toi} side — this year it is the {nay} side. Drilling or major works are best finished before then or moved elsewhere.",
+    "giua": "centre of the premises",
+    "giua_toi": "That year a keep-still star also visits the centre: keep the middle clear, no heavy stock there.",
+    "cua": "The door side ({phuong}) falls in the keep-still area in {nam}: hold off on reworking the door or signage on that side that year."
+  }
 }

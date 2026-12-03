@@ -14,6 +14,7 @@ import { DONG_Y_ANH_AI, DONG_Y_CHI_TAY, DONG_Y_DO_MAT, ngayDongYAnhMat } from "@
 import { useDanhSachNha, useHoSoNha, xoaMoiNhaTrenMay } from "@/lib/ho-so-nha";
 import { khaiHoanCanh, luuHoSo, useHoSo } from "@/lib/hoso";
 import { useMatBang, xoaMatBang } from "@/lib/mat-bang";
+import { useLoanDau, xoaLoanDau } from "@/lib/loan-dau";
 import { useKyUc } from "@/lib/ky-uc";
 import { useNguoiThan, xoaTatCaNguoiThan } from "@/lib/nguoi-than";
 import { useGiaDinh, xoaCaNha } from "@/lib/gia-dinh";
@@ -47,6 +48,7 @@ export function DuLieuCuaToi({ emailDuLieu }: { emailDuLieu: string | null }) {
   const nha = useHoSoNha();
   const dsNha = useDanhSachNha();
   const matBang = useMatBang();
+  const soLoanDau = Object.keys(useLoanDau()).length;
   const nhac = useNhacViec();
   const user = useNguoiDung();
   const kyUc = useKyUc();
@@ -116,6 +118,9 @@ export function DuLieuCuaToi({ emailDuLieu }: { emailDuLieu: string | null }) {
           <Dong ten="Hồ sơ cửa hàng (loại hình, hướng mặt tiền, năm xây) ở tab Mặt bằng và Khai trương" testId="dl-mat-bang"
             trangThai={matBang ? "Đang lưu trên máy này — không gửi lên tài khoản." : "Không có."}
             nut={matBang ? <Button size="sm" variant="outline" className={NUT} data-testid="dl-mat-bang-xoa" onClick={() => { xoaMatBang(); setBao("Đã xoá hồ sơ cửa hàng trên máy này."); }}>Xoá hồ sơ cửa hàng</Button> : undefined} />
+          <Dong ten="Sáu điều đã xem tận nơi, riêng từng mặt bằng (Cẩm nang kinh doanh)" testId="dl-loan-dau"
+            trangThai={soLoanDau ? `${soLoanDau} mặt bằng trên máy này.` : "Không có."}
+            nut={soLoanDau ? <Button size="sm" variant="outline" className={NUT} onClick={() => { xoaLoanDau(); setBao("Đã xoá danh sách đã xem tận nơi trên máy này."); }}>Xoá danh sách đã xem</Button> : undefined} />
           <Dong ten="Người nhà ở trang Nhà Tôi (tên gọi, vai, năm sinh, giới tính, ngày sinh nếu có)" testId="dl-gia-dinh"
             trangThai={<>{giaDinh?.length ? `${giaDinh.length} người trên máy này.` : "Không có."} <a href="/gia-dinh" className="text-gold underline" data-testid="dl-gia-dinh-mo">Mở trang Nhà Tôi</a></>}
             nut={giaDinh?.length ? <Button size="sm" variant="outline" className={NUT} onClick={() => { xoaCaNha(); setBao("Đã xoá người nhà trên máy này."); }}>Xoá người nhà trên máy</Button> : undefined} />

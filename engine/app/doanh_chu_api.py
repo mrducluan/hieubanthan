@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.calc import doanh_chu
+from app.calc import phongthuy as pt
 from app.luangiai import doanh_chu_cam_nang, doanh_chu_gop_von, doanh_chu_lich, doanh_chu_mat_bang, doanh_chu_quan_ly
 from app import config
 from app.config import ENGINE_VERSION
@@ -172,6 +173,21 @@ def api_mat_bang(inp: MatBangIn) -> dict:
     return {"engine_version": ENGINE_VERSION, "khong_luu_du_lieu": True, **kq}
 
 
+class KhuGiuYenIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ngay_xem: dt.date | None = None
+    do_huong: float | None = Field(default=None, ge=0.0, lt=360.0, description="Hướng cửa (tuỳ chọn) — chỉ để nhắc phía cửa")
+
+
+@router.post("/khu-giu-yen")
+def api_khu_giu_yen(inp: KhuGiuYenIn) -> dict:
+    """Khu nên giữ yên (sao năm 5 / 2) năm đang đi và năm tới, mốc Lập xuân — cho thẻ Hôm nay của hồ sơ cửa hàng.
+    Không nhận ngày sinh; `do_huong` chỉ để nhắc khi phía cửa rơi vào khu giữ yên năm tới. Không lưu dữ liệu."""
+    phuong = pt.huong_tu_do(inp.do_huong) if inp.do_huong is not None else None
+    return {"engine_version": ENGINE_VERSION, **doanh_chu_mat_bang.doi_khu_giu_yen(inp.ngay_xem, phuong_cua=phuong)}
+
+
 # --------------------------------------------------------------------------- GV-1: Khi góp vốn với người khác
 class SangLapIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -221,6 +237,10 @@ class MatBangUngVienIn(BaseModel):
     loai_hinh: str = Field(default="cua_hang", pattern="^(van_phong|cua_hang|quan_ca_phe|xuong_kho)$")
     do_huong: float = Field(..., ge=0.0, lt=360.0)
     nam_xay: int | None = Field(default=None, ge=1864, le=2043)
+    rong: float | None = Field(default=None, ge=1.0, le=200.0, description="Bề ngang mặt tiền (m), tuỳ chọn")
+    sau: float | None = Field(default=None, ge=1.0, le=300.0, description="Chiều sâu (m), tuỳ chọn")
+    mat_phu: str | None = Field(default=None, pattern="^(trai|phai)$", description="Nhà góc: mặt tiền thứ hai nhìn từ cửa vào")
+    mat_phu_cua: bool = False
 
 
 class CamNangKinhDoanhIn(BaseModel):

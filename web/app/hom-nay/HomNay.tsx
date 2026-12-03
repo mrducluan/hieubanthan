@@ -6,6 +6,7 @@
 // câu, không trả lại câu. Trên máy chỉ nhớ MÃ ý định của đúng ngày đó (mở lại trong ngày vẫn thấy).
 // SAO-HH: "Lá bài đầu ngày" (một điều của hôm nay, tất định, miễn phí) + "Hẹn với chính mình" (7/30 ngày, lưu máy, không
 // có gì để mất) — docs/CO-CHE-RUI-RO-VA-THAY-THE.md. Hẹn lấy tiến độ từ chuỗi máy chủ (đăng nhập) hoặc chuỗi máy.
+import { KhuGiuYenSapDoi } from "@/components/doanh-chu/KhuGiuYenSapDoi";
 import { ThangNayNha } from "@/components/huyen-hoc/ThangNayNha";
 import { kemNgonNgu } from "@/lib/sao-client";
 import { ViecTuanNha } from "@/components/huyen-hoc/ViecTuanNha";
@@ -451,6 +452,7 @@ export function HomNay() {
             <div className="empty:hidden"><NhacHomNay homNay={the.ngay_xem} /></div>
             <div className="empty:hidden"><ThangNayNha /></div>
             <div className="empty:hidden"><ThangNayNha cuaHang /></div>
+            <div className="empty:hidden"><KhuGiuYenSapDoi /></div>
             <div className="empty:hidden"><ViecTuanNha /></div>
             <div className="empty:hidden"><MoiCaiApp noi="hom_nay" /></div>
             </div>}

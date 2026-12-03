@@ -53,6 +53,7 @@ def _cham_mot_mat_bang(
     k: dict,
 ) -> dict:
     do_h = float(mb_in["do_huong"])
+    rong, sau = mb_in.get("rong"), mb_in.get("sau")
     nam_xay = int(mb_in["nam_xay"]) if mb_in.get("nam_xay") is not None else None
     loai_hinh = mb_in.get("loai_hinh") or "cua_hang"
     ten_diem = (mb_in.get("ten_diem") or "").strip() or (
@@ -63,33 +64,47 @@ def _cham_mot_mat_bang(
     kq_mb = dcmb.kiem_tra_mat_bang(
         do_huong=do_h, nam_xay=nam_xay,
         ngay_sinh=ngay_sinh.day, thang_sinh=ngay_sinh.month, nam_sinh=ngay_sinh.year,
-        gioi_tinh=gioi_tinh, loai_hinh=loai_hinh, ngay_bat_dau=hom_nay,
+        gioi_tinh=gioi_tinh, loai_hinh=loai_hinh, ngay_bat_dau=hom_nay, co_ngay=False, rong=rong, sau=sau,
     )
     info_mb = kq_mb["mat_bang"]
 
-    # Thành Môn chỉ khi biết năm xây (vận xây dựng) — không biết năm thì không lập bàn sao, không nói Thành Môn (MB-1).
+    # Thành Môn chỉ khi biết năm xây (không biết năm thì không lập bàn sao, không nói Thành Môn — MB-1). Phép này lấy SAO ĐƯƠNG
+    # VẬN (`hk.thanh_mon`): tính theo vận HIỆN TẠI; nhà xây ở vận khác thì nêu thêm kết quả theo vận xây để người đọc không lẫn.
     thanh_mon_quyet = None
     if info_mb.get("van"):
-        tm_raw = hk.thanh_mon(int(info_mb["van"]), info_mb["son_toa"])
-        tm_chon = tm_raw["chinh"] if tm_raw["chinh"]["dung_duoc"] else tm_raw["phu"] if tm_raw["phu"]["dung_duoc"] else None
+        van_nay, van_xay = int(info_mb["van_hien_tai"]), int(info_mb["van"])
+        ktm = k["thanh_mon"]
+
+        def _chon_tm(van: int) -> dict | None:
+            r = hk.thanh_mon(van, info_mb["son_toa"])
+            return r["chinh"] if r["chinh"]["dung_duoc"] else r["phu"] if r["phu"]["dung_duoc"] else None
+
+        tm_chon = _chon_tm(van_nay)
         if tm_chon:
-            loi_tm = k["thanh_mon"]["co"].format(
-                vai=k["thanh_mon"]["vai"][tm_chon["vai"]],
-                phuong=ten_kb.ten("huong", tm_chon["phuong"]),
-                van=tm_raw["van"],
-            )
+            loi_tm = ktm["co"].format(vai=ktm["vai"][tm_chon["vai"]], phuong=ten_kb.ten("huong", tm_chon["phuong"]), van=van_nay)
         else:
-            loi_tm = k["thanh_mon"]["khong"].format(van=tm_raw["van"])
+            loi_tm = ktm["khong"].format(van=van_nay)
+        ghi_chu = []
+        if van_xay != van_nay:
+            tm_cu = _chon_tm(van_xay)
+            if tm_cu and (not tm_chon or tm_cu["phuong"] != tm_chon["phuong"]):
+                ghi_chu.append(ktm["van_xay_khac" if tm_chon else "van_xay_khac_khong"].format(van_xay=van_xay, cu=ten_kb.ten("huong", tm_cu["phuong"]),
+                                                          nam_dau=hk.nam_dau_van(van_nay), van=van_nay))
+        if tm_chon:
+            sao_o = next((o["sao_nam"] for o in kq_mb["so_do"] if o["phuong_ma"] == tm_chon["phuong"]), None)
+            if sao_o in dcmb.SAO_TINH:
+                ghi_chu.append(ktm["trung_sao_nam"].format(nam=info_mb["nam_xem"], phuong=ten_kb.ten("huong", tm_chon["phuong"]),
+                                                           sao=sao_o))
         thanh_mon_quyet = {
             "co_thanh_mon": bool(tm_chon),
             "phuong_thanh_mon": ten_kb.ten("huong", tm_chon["phuong"]) if tm_chon else None,
-            "luan_giai": loi_tm,
+            "phuong_ma": tm_chon["phuong"] if tm_chon else None,
+            "van": van_nay,
+            "luan_giai": " ".join([loi_tm, *ghi_chu]),
         }
 
-    ds_ngay_kt = kq_mb["ngay_khai_truong"]
-    if not ngon_ngu.la_viet() and ds_ngay_kt:
-        from app.luangiai import lich_hien  # noqa: PLC0415
-        ds_ngay_kt = [{**x, "can_chi": lich_hien.can_chi(x["can_chi"]) if x.get("can_chi") else ""} for x in ds_ngay_kt]
+    so_do = [{**o, "thanh_mon": bool(thanh_mon_quyet and o["phuong_ma"] == thanh_mon_quyet["phuong_ma"])}
+             for o in kq_mb["so_do"]]
 
     return {
         "thu_tu": idx,
@@ -100,11 +115,106 @@ def _cham_mot_mat_bang(
         "nam_xay": nam_xay,
         "cuc_ten": info_mb["cuc_ten"],
         "canh_bao_kiem_huong": info_mb["canh_bao_kiem_huong"],
+        "canh_bao_ma": info_mb["canh_bao_ma"],
+        "van": info_mb["van"],
+        "van_hien_tai": info_mb["van_hien_tai"],
+        "nam_xem": info_mb["nam_xem"],
+        "doi_nam": dcmb.doi_khu_giu_yen(hom_nay, phuong_cua=next((o["phuong_ma"] for o in so_do if o["cua"]), None)),
         "tong_quan": kq_mb["tong_quan"],
+        "van_doi": kq_mb["van_doi"],
+        "khong_ro_nam_xay": info_mb["khong_ro_nam_xay"],
         "thanh_mon_quyet": thanh_mon_quyet,
+        "so_do": so_do,
+        "khung": kq_mb["khung"],
+        "mat_phu": _mat_phu(mb_in.get("mat_phu"), bool(mb_in.get("mat_phu_cua")), goc=do_h, so_do=so_do,
+                            ngay_sinh=ngay_sinh, gioi_tinh=gioi_tinh, k=k) if mb_in.get("mat_phu") else None,
         "danh_sach_khu_vuc": kq_mb["danh_sach_khu_vuc"],
-        "ngay_khai_truong": ds_ngay_kt,
     }
+
+
+_THU_MUC = {"can_chu_y": 0, "can_bang": 1, "thuan": 2}
+
+
+def _mat_phu(ben: str, co_cua: bool, *, goc: float, so_do: list[dict], ngay_sinh: dt.date, gioi_tinh: str, k: dict) -> dict:
+    """Nhà góc phố — mặt tiền thứ hai ở bên trái / phải (nhìn từ cửa chính vào). Mặt ấy nhìn ra hướng = hướng cửa ± 90°;
+    dọc mặt ấy là ba ô cột 0 (trái) / 2 (phải) của sơ đồ, từ góc phố vào trong. Thành Môn chỉ tính khi đoạn ấy có lối thật."""
+    km = k["mat_phu"]
+    do_phu = (goc + (90.0 if ben == "trai" else -90.0)) % 360.0
+    p_phu = pt.huong_tu_do(do_phu)
+    mq = pt.menh_quai(ngay_sinh.year, gioi_tinh, ngay_sinh)
+    bh = pt.bang_huong(mq["quai"])
+    dn = bh[p_phu]
+    cot = 0 if ben == "trai" else 2
+    o_ben = sorted((o for o in so_do if o.get("cot") == cot), key=lambda o: -o["hang"])   # góc phố (sát cửa) trước
+    doan = []
+    for i, o in enumerate(o_ben):
+        vi = (km["doan_m"].format(a=dcmb._so(o["y"][0]), b=dcmb._so(o["y"][1])) if o.get("y")
+              else km["doan"][i])
+        doan.append({"thu_tu": i, "vi_tri": vi, "phuong": o["phuong"], "phuong_ma": o["phuong_ma"],
+                     "thanh_mon": bool(o.get("thanh_mon")), "du_nien": o.get("du_nien"), "hop_menh": o.get("hop_menh"),
+                     "muc": o["muc"], "khu": list(o.get("khu") or [])})
+    tm = next((d for d in doan if d["thanh_mon"]), None)
+    # Không gợi ý mở lối khách vào ô đã đặt chỗ ngồi của chủ (chỗ ấy cần yên, lưng có tường).
+    ung = [d for d in doan if "giam_doc" not in d["khu"]]
+    tot = max(ung, key=lambda d: (_THU_MUC[d["muc"]], bool(d["hop_menh"]), -d["thu_tu"])) if ung else None
+    if tm:
+        loi = km["thanh_mon"].format(vi=tm["vi_tri"], phuong=tm["phuong"])
+    elif tot and (tot["muc"] == "thuan" or (tot["muc"] == "can_bang" and tot["hop_menh"])):
+        loi = km["nen_mo"].format(vi=tot["vi_tri"], phuong=tot["phuong"])
+    else:
+        loi = km["giu_kin"]
+    chon = tm if tm else (tot if tot and (tot["muc"] == "thuan" or (tot["muc"] == "can_bang" and tot["hop_menh"])) else None)
+    if not chon:
+        tot = None
+    if chon and {"thu_ngan", "giam_doc"} & set(chon["khu"]):
+        loi += " " + km["chung_o"]
+    ghi = [km["huong"].format(phuong=ten_kb.ten("huong", p_phu), du_nien=ten_kb.ten("du_nien", dn),
+                              hop=km["hop"] if dn in dcmb.DU_NIEN_TOT else km["chua_hop"])]
+    hoan = next((d for d in doan if d["hop_menh"] and d["muc"] == "can_chu_y" and d is not chon), None)
+    if hoan:   # đoạn hợp mệnh chủ nhưng sao năm 5 / 2 đang ghé → hoãn đục mở, không bỏ hẳn
+        t = km["tam_hoan"].format(vi=hoan["vi_tri"], phuong=hoan["phuong"])
+        ghi.append(t[:1].upper() + t[1:])
+    if not co_cua:
+        ghi.append(km["chua_cua"])
+    ghi.append(km["goc_pho"])
+    return {"ben": ben, "co_cua": co_cua, "phuong_mat_phu": ten_kb.ten("huong", p_phu),
+            "du_nien": ten_kb.ten("du_nien", dn), "hop_menh": dn in dcmb.DU_NIEN_TOT,
+            "doan": doan, "doan_goi_y": (tm or tot or {}).get("thu_tu"), "loi": loi, "ghi_chu": ghi}
+
+
+_SAO_NAM_TOT = (9, 1, 8)          # sao năm thuận ở Vận 9 (đương vận, sinh khí kế tiếp, sao vận trước còn dùng được)
+
+
+def _bang_so_sanh(ds: list[dict]) -> dict:
+    """Bảng tiêu chí × mặt bằng (khi ≥ 2 mặt bằng). Mỗi ô một MỨC + chữ ngắn; KHÔNG cộng điểm, không xếp hạng."""
+    k = _kb()["so_sanh"]
+
+    def o_cua(mb: dict) -> dict:
+        return next(o for o in mb["so_do"] if o.get("cua"))
+
+    def hang(mb: dict) -> list[dict]:
+        c = o_cua(mb)
+        tm = mb.get("thanh_mon_quyet")
+        tt = c.get("trang_thai_huong")
+        cb = mb.get("canh_bao_ma")
+        return [
+            {"muc": "thuan" if c["hop_menh"] else "can_chu_y", "chu": c["du_nien"] or ""},
+            ({"muc": "thuan" if tt in ("vuong", "sinh") else "can_bang",
+              "chu": k["sao_cua"].format(sao=c["sao_huong"], tt=k["trang_thai"][tt])} if tt
+             else {"muc": None, "chu": k["chua_lap"]}),
+            {"muc": "can_chu_y" if c["sao_nam"] in dcmb.SAO_TINH else "thuan" if c["sao_nam"] in _SAO_NAM_TOT else "can_bang",
+             "chu": k["sao_nam"].format(sao=c["sao_nam"])},
+            ({"muc": "thuan" if tm["co_thanh_mon"] else "can_bang",
+              "chu": tm["phuong_thanh_mon"] if tm["co_thanh_mon"] else k["khong_co"]} if tm
+             else {"muc": None, "chu": k["chua_lap"]}),
+            {"muc": "thuan" if not cb else "can_bang" if cb == "kiem_huong" else "can_chu_y", "chu": k["do"][cb or "chac"]},
+        ]
+
+    cot = [hang(mb) for mb in ds]
+    return {"tieu_chi": [{"ma": m, "ten": k["tieu_chi"][m]} for m in ("cua_menh", "sao_cua", "sao_nam", "thanh_mon", "do_chac")],
+            "mat_bang": [mb["ten_diem"] for mb in ds],
+            "o": [[cot[j][i] for j in range(len(ds))] for i in range(5)],
+            "ghi_chu": k["ghi_chu"]}
 
 
 def lap_cam_nang(
@@ -137,32 +247,40 @@ def lap_cam_nang(
     ten_hanh_chinh = ten_kb.ten("hanh", hanh_chinh)
 
     # ---- TỬ VI (Thiên Di · Nô Bộc · Điền Trạch, chỉ khi có giờ sinh chính xác) --------------------------------------
-    muc_thien_di = None
-    muc_no_boc = None
-    muc_dien_trach = None
+    muc_thien_di = muc_no_boc = muc_dien_trach = None
     if co_gio:
+        from app.hoidap.tuvi import tom_tat  # noqa: PLC0415 — tránh vòng import (như tuvi_doi_song.lap)
         hh, mm = (int(x) for x in str(gio_sinh).split(":"))
-        bc_tv = tvd.lap({"ngay": ngay_sinh, "ti": az.time_index(hh, mm), "gioi_tinh": gioi_tinh, "tz_lich": 7.0}, hom_nay)
-        theo_ma = {c["ma"]: c.get("muc") or "can_bang" for c in bc_tv.get("chuong", [])}
-        # Chương `quan_he` phản ánh trục Thiên Di – Nô Bộc; `su_nghiep` phản ánh Quan Lộc – Thiên Di; `nha_cua` phản ánh Điền Trạch
-        muc_thien_di = "danh_xa_thuan" if theo_ma.get("su_nghiep") == "thuan" or theo_ma.get("quan_he") == "thuan" else "giu_cu_diem"
-        muc_no_boc = theo_ma.get("quan_he") or "can_bang"
-        muc_dien_trach = theo_ma.get("nha_cua") or "can_bang"
+        sinh = az.chuan_sinh({"ngay": ngay_sinh, "ti": az.time_index(hh, mm), "gioi_tinh": gioi_tinh, "tz_lich": 7.0})
+        ls_tv = tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], "vi-VN", **tvd._sinh_kw(sinh)))
+        cc = tvd.cham_cung(ls_tv)
+
+        def _muc(ten: str) -> str:
+            return (cc.get(ten) or {}).get("muc") or "can_bang"
+        muc_thien_di, muc_no_boc, muc_dien_trach = _muc("Thiên Di"), _muc("Nô Bộc"), _muc("Điền Trạch")
 
     # ---- MỆNH QUÁI BÁT TRẠCH ----------------------------------------------------------------------------------------
     mq = pt.menh_quai(ngay_sinh.year, gioi_tinh, ngay_sinh)
     ten_quai = ten_kb.ten("quai", mq["quai"])
     bh = pt.bang_huong(mq["quai"])
-    huong_tot = [ten_kb.ten("huong", p) for p, dn in bh.items() if dn in dcmb.DU_NIEN_TOT]
+    huong_tot = [ten_kb.ten("huong", p) for p in sorted((p for p, dn in bh.items() if dn in dcmb.DU_NIEN_TOT),
+                                                        key=lambda p: dcmb.DU_NIEN_TOT.index(bh[p]))]
 
     # ---- 1. MỞ RỘNG THỊ TRƯỜNG --------------------------------------------------------------------------------------
     ma_mui = _mui_nhon_tu_ngu_hanh(nc_hanh, diem_norm)
     mui_info = k["mui_nhon_kinh_doanh"][ma_mui]
     pv_info = k["phuong_vi_thi_truong"][hanh_chinh]
-    td_key = muc_thien_di if co_gio and muc_thien_di else "chua_co_gio"
+    td_key = {"thuan": "danh_xa_thuan", "can_chu_dong": "giu_cu_diem", "can_bang": "can_bang"}.get(muc_thien_di or "", "chua_co_gio")
+    ten_mui, _, goc_mui = mui_info["ten"].partition(" (")          # thuật ngữ trong ngoặc → "Vì sao nói vậy"
     mo_rong_thi_truong = {
         "ma_mui_nhon": ma_mui,
-        "ten_mui_nhon": mui_info["ten"],
+        "ten_mui_nhon": ten_mui,
+        "thuat_ngu_mui_nhon": goc_mui.rstrip(")") or None,
+        "hanh_it": ten_hanh_chinh,
+        "nhan_nganh": k["phuong_vi_thi_truong_nhan"].format(hanh=ten_hanh_chinh),
+        "ngu_hanh": [{"ma": h, "hanh": ten_kb.ten("hanh", h), "diem": round(v, 2)}
+                     for h, v in sorted(diem_norm.items(), key=lambda kv: -kv[1])],
+        "muc_thien_di": muc_thien_di,
         "chien_luoc_cot_loi": mui_info["chien_luoc"],
         "rui_ro_can_giu": mui_info["rui_ro_can_giu"],
         "nganh_nghe_bo_tro_van_9": pv_info["nganh_bo_tro"],
@@ -182,16 +300,19 @@ def lap_cam_nang(
         "menh_quai_chu": ten_quai,
         "huong_hop_menh_chu": huong_tot,
         "so_sanh_mat_bang": ds_mb_ra,
+        "bang_so_sanh": _bang_so_sanh(ds_mb_ra) if len(ds_mb_ra) >= 2 else None,
         "checklist_loan_dau_6_diem": list(k["checklist_loan_dau_cua_hang"]),
+        "loan_dau": [dict(x) for x in k["loan_dau"]],
     }
 
     # ---- 3. CHỌN & PHỐI HỢP NHÂN SỰ CỐT CÁN HỢP VỚI CHỦ (CHUẨN BỘ LUẬT LAO ĐỘNG) -----------------------------------
     ns_kb = k["nhan_su_cot_can"]
     manh_ghep_vai = [ns_kb["vai_can_bu"][h] for h in hanh_bu_goc[:2]]
-    nb_key = muc_no_boc if co_gio and muc_no_boc else "chua_co_gio"
+    nb_key = muc_no_boc or "chua_co_gio"
     phoi_hop_nhan_su = {
         "manh_ghep_vai_tro_can_bu": manh_ghep_vai,
         "cach_giao_quyen_theo_no_boc": ns_kb["no_boc_giao_quyen"][nb_key],
+        "muc_no_boc": muc_no_boc,
         "ranh_gioi_phap_ly": ns_kb["ranh_gioi_lao_dong"],
     }
 
@@ -209,11 +330,21 @@ def lap_cam_nang(
     }
 
     # ---- 5. BÀI TRÍ KHÔNG GIAN BUÔN BÁN – CỬA HÀNG – QUẦY THU NGÂN --------------------------------------------------
-    dt_key = muc_dien_trach if co_gio and muc_dien_trach else "chua_co_gio"
+    dt_key = muc_dien_trach or "chua_co_gio"
     bo_tri_cua_hang = {
         "nguyen_tac_quay_thu_ngan_va_cua": list(k["bo_tri_cua_hang_buon_ban"]["nguyen_tac_quay_thu_ngan"]),
         "chien_luoc_mat_bang_dien_trach": k["bo_tri_cua_hang_buon_ban"]["dien_trach_tich_san"][dt_key],
+        "muc_dien_trach": muc_dien_trach,
     }
+
+    # ---- NGÀY KHAI TRƯƠNG: chỉ phụ thuộc chủ cơ sở (tuổi + hướng hợp mệnh) → tính MỘT lần, không lặp theo mặt bằng ------
+    ngay = dcmb._ngay_khai_truong(hom_nay, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day,
+                                  [p for p in sorted((p for p, dn in bh.items() if dn in dcmb.DU_NIEN_TOT),
+                                                     key=lambda p: dcmb.DU_NIEN_TOT.index(bh[p]))])
+    ds_ngay = ngay["ds"]
+    if not ngon_ngu.la_viet() and ds_ngay:
+        from app.luangiai import lich_hien  # noqa: PLC0415
+        ds_ngay = [{**x, "can_chi": lich_hien.can_chi(x["can_chi"]) if x.get("can_chi") else ""} for x in ds_ngay]
 
     return {
         "ngay_xem": hom_nay.isoformat(),
@@ -224,4 +355,6 @@ def lap_cam_nang(
         "phoi_hop_nhan_su": phoi_hop_nhan_su,
         "bo_tri_van_phong_chu": bo_tri_van_phong,
         "bo_tri_cua_hang_buon_ban": bo_tri_cua_hang,
+        "ngay_khai_truong": ds_ngay,
+        "ngay_cach_chon": ngay["cach_chon"],
     }

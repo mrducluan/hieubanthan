@@ -75,5 +75,36 @@
     "khong_co": "Trong 60 ngày tới chưa có ngày nào sách lịch ghi hợp khai trương mà không xung tuổi bạn.",
     "gio_kem": "Giờ thuận theo Kỳ Môn: {gio}."
   },
-  "ranh_gioi": "Gợi ý bố trí mặt bằng và chọn ngày khai trương theo Huyền Không, Bát trạch, Hoàng lịch và Kỳ Môn; chỉ để tham khảo sắp xếp không gian, không thay thế tiêu chuẩn thiết kế kiến trúc, phòng cháy chữa cháy hay tư vấn pháp lý. Dữ liệu không lưu trên máy chủ."
+  "ranh_gioi": "Gợi ý bố trí mặt bằng và chọn ngày khai trương theo Huyền Không, Bát trạch, Hoàng lịch và Kỳ Môn; chỉ để tham khảo sắp xếp không gian, không thay thế tiêu chuẩn thiết kế kiến trúc, phòng cháy chữa cháy hay tư vấn pháp lý. Dữ liệu không lưu trên máy chủ.",
+  "van_doi": {
+    "mau": "Cục “{cuc}” là cách đọc của Vận {van_xay} (năm xây). Từ năm {nam_dau} đã sang Vận {van}: sao hướng ở phía cửa ({phuong_cua}) là sao {sao_cua}, nay {trang_thai}. {vuong}",
+    "vuong_khac": "Sao hướng đang vượng (sao {van}) nằm ở phía {phuong} — nên đặt quầy thu ngân, lối đón khách thứ hai, đèn và biển hiệu phụ ở phía ấy; cửa chính giữ sáng, gọn để bù.",
+    "vuong_cua": "Sao hướng đang vượng (sao {van}) vẫn ở phía cửa — giữ cửa thông thoáng, sáng sủa là đủ.",
+    "vuong_giua": "Sao hướng đang vượng (sao {van}) nằm ở giữa mặt bằng — giữ khoảng giữa thoáng, sáng, không chất hàng.",
+    "trang_thai": {
+      "vượng": "đang vượng",
+      "sinh": "đang lên",
+      "thoái": "đã lui",
+      "suy": "đã yếu",
+      "tử": "đã yếu"
+    }
+  },
+  "so_do": {
+    "giua": "Giữa mặt bằng"
+  },
+  "vi_tri_m": {
+    "mau": "cách cửa {a}–{b} m, {ben}",
+    "ben": [
+      "sát tường bên trái",
+      "khoảng giữa",
+      "sát tường bên phải"
+    ],
+    "noi": "; "
+  },
+  "doi_nam": {
+    "loi": "Từ Lập xuân {ngay} (năm {nam}), khu nên giữ yên của mặt bằng chuyển sang phía {toi} — năm nay đang là phía {nay}. Việc khoan đục, sửa lớn nên làm xong trước mốc này hoặc dời sang phía khác.",
+    "giua": "giữa mặt bằng",
+    "giua_toi": "Năm ấy sao cần giữ yên còn ghé giữa mặt bằng: giữ khoảng giữa thoáng, không chất đồ nặng.",
+    "cua": "Phía cửa {phuong} nằm trong khu giữ yên năm {nam}: năm đó chưa nên sửa cửa, đổi biển hiệu phía này."
+  }
 }

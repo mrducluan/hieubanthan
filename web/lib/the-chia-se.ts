@@ -49,4 +49,8 @@ export const TEN_PHONG_THE: Record<string, string> = {
 export const TEN_LOAI_NHA_THE: Record<string, string> = { nha_pho: "nhà phố", can_ho: "căn hộ", biet_thu: "biệt thự", nha_cap4: "nhà cấp 4", khac: "nhà" };
 export const NHAN_MUC_THE: Record<string, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_dong: "Cần lưu ý" };
 export const MAU_MUC_THE: Record<string, string> = { thuan: "#6fd3b5", can_bang: "#aab4d6", can_chu_dong: "#f5aa50" };
+/** CN-BV — thẻ "Sơ đồ cửa hàng". */
+export const TEN_KHU_THE: Record<string, string> = { thu_ngan: "Quầy thu ngân", giam_doc: "Chỗ ngồi của chủ", phong_hop: "Bàn tiếp khách", khu_tinh: "Giữ yên năm nay" };
+export const TEN_LOAI_HINH_THE: Record<string, string> = { van_phong: "Văn phòng", cua_hang: "Cửa hàng", quan_ca_phe: "Quán cà phê", xuong_kho: "Xưởng, kho" };
+export const tenCuaHangThe = (t: string) => (t.trim() ? t.trim() : "Sơ đồ cửa hàng");
 export const tenNhaThe = (t: string) => (t.trim() ? `Nhà của ${t.trim()}` : "Nhà của bạn");
