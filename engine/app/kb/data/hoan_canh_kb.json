@@ -3,7 +3,7 @@
   "source_id": "hbt_bien_tap_hoan_canh_v1",
   "school_id": "lien_mon",
   "trang_thai": "nhap_ai",
-  "ghi_chu": "EN-2 mục 5 — lời theo tuổi và hoàn cảnh cho 5 chương đời sống (luangiai/hoan_canh.py). Chọn theo mức chương đã chấm × nhóm tuổi × tình trạng do người dùng tự chọn; không đổi mức, không phán đoán."
+  "ghi_chu": "EN-2 mục 5 — lời theo tuổi và hoàn cảnh cho 5 chương đời sống (luangiai/hoan_canh.py). Chọn theo mức chương đã chấm × nhóm tuổi × tình trạng do người dùng tự chọn; không đổi mức, không phán đoán. HC-2 (2026-12-03): thêm `theo_khai` (lời theo tình trạng hôn nhân · con cái · công việc người dùng tự khai) và `cau_theo_khai` (sắp câu hỏi lớp Luận theo câu hỏi) — nháp ban biên tập."
  },
  "chuong": {
   "su_nghiep": {
@@ -524,6 +524,472 @@
       "noi_dung": "Gọi cho người thân lâu chưa nói chuyện; chuyện cũ khép lại bằng một câu nhẹ nhàng."
      }
     }
+   }
+  }
+ },
+ "theo_khai": {
+  "tinh_cam": {
+   "hen_ho": {
+    "thuan": {
+     "tieu_de": "Đang tìm hiểu, đường tình thuận: để mối này lớn lên tự nhiên",
+     "noi_dung": "Gặp nhau đều đặn, nói thật về điều mỗi người mong ở chặng sau; chưa cần vội hứa hẹn xa."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tìm hiểu, nhịp vừa: hiểu nhau qua việc nhỏ trước",
+     "noi_dung": "Cùng làm một việc nhỏ chung, như nấu một bữa hay đi một chuyến ngắn, để thấy cách người kia xử lý khi có việc."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tìm hiểu, mảng này cần đi chậm: đừng quyết khi đang say nắng",
+     "noi_dung": "Cho mối quan hệ thêm thời gian; hỏi thẳng chuyện tiền bạc và nơi sống sau này trước khi tính xa."
+    }
+   },
+   "ket_hon": {
+    "thuan": {
+     "tieu_de": "Đã có gia đình, hôn nhân thuận: giữ nếp tốt hai người đang có",
+     "noi_dung": "Mỗi tuần dành một buổi chỉ hai người, không bàn việc nhà; cảm ơn nhau vì những việc nhỏ."
+    },
+    "can_bang": {
+     "tieu_de": "Đã có gia đình, nhịp vừa: chuyện chung cần nói ra, không để bụng",
+     "noi_dung": "Mỗi tháng ngồi lại nói về tiền, việc nhà và kế hoạch; chuyện chưa vừa ý thì nói lúc cả hai bình tĩnh."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã có gia đình, mảng này cần vun nhiều: bắt đầu từ cách nói chuyện",
+     "noi_dung": "Khi bất đồng, nghe hết ý người kia rồi mới đáp; căng kéo dài thì cùng tìm một người tư vấn hôn nhân."
+    }
+   },
+   "tung_ket_hon": {
+    "thuan": {
+     "tieu_de": "Sau một cuộc hôn nhân đã qua, đường tình vẫn mở",
+     "noi_dung": "Dành thời gian cho chính mình trước; khi gặp người hợp, nói rõ hoàn cảnh của bạn ngay từ đầu."
+    },
+    "can_bang": {
+     "tieu_de": "Đã đi qua một cuộc hôn nhân: chăm lại mình trước khi tính chuyện mới",
+     "noi_dung": "Giữ nếp sống đều, gặp lại bạn bè cũ; mối quan hệ mới cứ để đến chậm và rõ ràng."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã đi qua một cuộc hôn nhân, mảng này cần nhẹ tay với chính mình",
+     "noi_dung": "Đừng tự trách; nỗi buồn còn nặng thì nói chuyện với người tin cậy hoặc chuyên gia tâm lý, mối mới không cần vội."
+    }
+   }
+  },
+  "gia_dinh": {
+   "hen_ho": {
+    "thuan": {
+     "tieu_de": "Đang tìm hiểu, chuyện nhà thuận: giới thiệu người ấy với người thân khi đã chắc",
+     "noi_dung": "Chọn một dịp nhẹ nhàng để hai bên gặp gỡ, đừng biến buổi đầu thành buổi ra mắt nặng nề."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tìm hiểu, chuyện nhà vừa: giữ ranh giới giữa mối quan hệ và gia đình",
+     "noi_dung": "Kể với người thân vừa đủ; chuyện riêng của hai người thì hai người tự giải quyết trước."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tìm hiểu, chuyện nhà cần khéo: người thân có thể chưa thuận ngay",
+     "noi_dung": "Nghe ý người nhà, chứng minh bằng việc làm hơn bằng tranh cãi; cho mọi người thêm thời gian."
+    }
+   },
+   "ket_hon": {
+    "thuan": {
+     "tieu_de": "Đã có gia đình, nhà cửa thuận: tiếp tục chia việc công bằng",
+     "noi_dung": "Giữ lịch thăm nội ngoại đều hai bên; việc lớn trong nhà bàn chung rồi mới làm."
+    },
+    "can_bang": {
+     "tieu_de": "Đã có gia đình, chuyện nhà vừa: rõ ai lo phần nào để đỡ va chạm",
+     "noi_dung": "Ghi ra việc nhà, việc hai bên gia đình ai lo; xem lại mỗi tháng khi lịch làm thay đổi."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã có gia đình, chuyện nhà cần chủ động: giữ hai bên gia đình ở khoảng vừa phải",
+     "noi_dung": "Hai vợ chồng thống nhất trước rồi mới trả lời người nhà; chuyện tiền với họ hàng nên rõ ràng bằng con số."
+    }
+   },
+   "tung_ket_hon": {
+    "thuan": {
+     "tieu_de": "Sau thay đổi trong hôn nhân, nhà vẫn là chỗ dựa",
+     "noi_dung": "Cho người thân biết bạn cần gì; nhận giúp đỡ cũng là cách giữ gần gia đình."
+    },
+    "can_bang": {
+     "tieu_de": "Sau thay đổi trong hôn nhân: sắp lại nếp nhà cho gọn",
+     "noi_dung": "Chia lại việc nhà, giấy tờ, chi tiêu theo hoàn cảnh mới; việc nào cần người khác giúp thì nói sớm."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Sau thay đổi trong hôn nhân, chuyện nhà cần nhiều kiên nhẫn",
+     "noi_dung": "Giấy tờ, tài sản chung hỏi luật sư để rõ ràng; với người thân, nói ít mà đều, tránh nhắc chuyện cũ."
+    }
+   },
+   "chua_co": {
+    "thuan": {
+     "tieu_de": "Chưa có con, nhà cửa thuận: dùng khoảng thời gian này cho kế hoạch chung",
+     "noi_dung": "Bàn với những người cùng sống về nơi ở và khoản dành dụm cho vài năm tới."
+    },
+    "can_bang": {
+     "tieu_de": "Chưa có con, chuyện nhà vừa: giữ nếp sinh hoạt đều",
+     "noi_dung": "Giữ giờ ăn ngủ và một buổi việc nhà chung mỗi tuần; đang tính có con thì đi khám trước theo hướng dẫn của bác sĩ."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Chưa có con, chuyện nhà cần chủ động: đừng để áp lực từ người khác dẫn đường",
+     "noi_dung": "Có con hay chưa là việc của bạn; người thân hỏi thì trả lời ngắn và nhẹ nhàng, không cần giải thích dài."
+    }
+   },
+   "con_nho": {
+    "thuan": {
+     "tieu_de": "Có con nhỏ, nhà cửa thuận: con là niềm vui, giữ nhịp cho cả nhà",
+     "noi_dung": "Mỗi ngày dành vài phút chơi riêng với con, không điện thoại; chia việc đưa đón, cho ăn rõ ràng."
+    },
+    "can_bang": {
+     "tieu_de": "Có con nhỏ, chuyện nhà vừa: lịch sinh hoạt đều giúp cả nhà đỡ mệt",
+     "noi_dung": "Giữ giờ ngủ của con cố định; việc chăm con chia theo ca để người lớn còn thời gian nghỉ."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Có con nhỏ, chuyện nhà cần chủ động: bớt việc để còn sức cho con",
+     "noi_dung": "Nhờ người thân hoặc dịch vụ giúp một phần việc nhà; người lớn mệt thì nói ra sớm, đừng gồng một mình."
+    }
+   },
+   "con_lon": {
+    "thuan": {
+     "tieu_de": "Con đã lớn, nhà cửa thuận: chuyển từ dạy bảo sang làm bạn",
+     "noi_dung": "Hỏi ý con trong việc nhà, việc lớn; khen con vì đã cố gắng, kể cả khi kết quả chưa như ý."
+    },
+    "can_bang": {
+     "tieu_de": "Con đã lớn, chuyện nhà vừa: tôn trọng lựa chọn riêng của con",
+     "noi_dung": "Nói điều bạn lo một lần cho rõ rồi để con tự quyết; giữ một bữa cơm chung mỗi tuần."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Con đã lớn, chuyện nhà cần khéo: lùi một bước để con gần lại",
+     "noi_dung": "Bớt nhắc chuyện cũ, bớt so sánh; chuyện tiền bạc với con nên rõ ràng như với người lớn khác."
+    }
+   }
+  },
+  "su_nghiep": {
+   "di_hoc": {
+    "thuan": {
+     "tieu_de": "Đang đi học, đường học việc thuận: học đi đôi với làm thật",
+     "noi_dung": "Nhận một việc làm thêm hoặc dự án nhỏ đúng ngành để biết mình hợp phần nào."
+    },
+    "can_bang": {
+     "tieu_de": "Đang đi học, nhịp vừa: chọn ít môn và học tới nơi",
+     "noi_dung": "Mỗi kỳ đặt một mục tiêu kỹ năng cụ thể; hỏi người đi trước trong ngành về công việc thật hằng ngày."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang đi học, mảng này cần chủ động: lo nền tảng trước, đừng chạy theo nhiều hướng",
+     "noi_dung": "Giữ điểm các môn chính; thấy lạc hướng thì nói chuyện với thầy cô hoặc người làm nghề trước khi đổi ngành."
+    }
+   },
+   "lam_cong": {
+    "thuan": {
+     "tieu_de": "Đang làm công, đường việc thuận: xin thêm phần việc khó",
+     "noi_dung": "Đề xuất nhận một dự án lớn hơn sức một chút; ghi lại kết quả để dùng khi bàn chuyện tăng lương."
+    },
+    "can_bang": {
+     "tieu_de": "Đang làm công, nhịp vừa: giỏi thêm một kỹ năng đúng chỗ làm cần",
+     "noi_dung": "Hỏi quản lý trực tiếp kỹ năng nào nhóm đang thiếu, học nó trong ba tháng tới."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang làm công, mảng này cần chủ động: giữ việc chắc trước khi tính đổi",
+     "noi_dung": "Làm rõ đầu việc bằng văn bản; muốn đổi chỗ thì có việc mới rồi mới nghỉ."
+    }
+   },
+   "kinh_doanh": {
+    "thuan": {
+     "tieu_de": "Đang tự kinh doanh, đường việc thuận: mở rộng từng bước có số liệu",
+     "noi_dung": "Thử điều mới ở quy mô nhỏ trước, đo bằng doanh thu thật rồi mới làm lớn."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tự kinh doanh, nhịp vừa: chăm khách cũ hơn tìm khách mới",
+     "noi_dung": "Hỏi lại khách quen điều họ chưa hài lòng; mỗi tháng sửa một điểm."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tự kinh doanh, mảng này cần chủ động: giữ dòng tiền trước mọi kế hoạch",
+     "noi_dung": "Lập bảng thu chi hằng tuần, giữ quỹ dự phòng vài tháng; chưa mở thêm khi dòng tiền chưa đều."
+    }
+   },
+   "tim_viec": {
+    "thuan": {
+     "tieu_de": "Đang tìm việc, thời điểm thuận: chủ động nộp ở nơi bạn thật sự muốn",
+     "noi_dung": "Mỗi tuần gửi vài hồ sơ chọn lọc, viết riêng cho từng chỗ; nhờ người quen giới thiệu khi có thể."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tìm việc, nhịp vừa: làm mới hồ sơ và kỹ năng cùng lúc",
+     "noi_dung": "Sửa hồ sơ theo từng vị trí; trong lúc chờ, học thêm một kỹ năng ngắn ngày đúng ngành."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tìm việc, mảng này cần kiên nhẫn: giữ nhịp mỗi ngày",
+     "noi_dung": "Đặt giờ tìm việc cố định mỗi ngày như đi làm; nhận việc tạm vừa sức để giữ thu nhập trong lúc chờ."
+    }
+   },
+   "nghi_huu": {
+    "thuan": {
+     "tieu_de": "Đã nghỉ hưu, nhịp sống thuận: dùng kinh nghiệm theo cách bạn thích",
+     "noi_dung": "Nhận một việc nhẹ, như hướng dẫn người trẻ hay tham gia hội nhóm, để giữ nhịp mỗi tuần."
+    },
+    "can_bang": {
+     "tieu_de": "Đã nghỉ hưu, nhịp vừa: lập lịch ngày cho đều",
+     "noi_dung": "Giữ giờ dậy, giờ đi bộ, giờ gặp bạn bè cố định; mỗi tuần học một việc mới nhỏ."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã nghỉ hưu, mảng này cần chủ động: tìm việc có ý nghĩa để không hụt hẫng",
+     "noi_dung": "Đăng ký một lớp học, một nhóm thiện nguyện hoặc chăm một khu vườn; gặp người ngoài gia đình đều đặn."
+    }
+   }
+  },
+  "tien_bac": {
+   "di_hoc": {
+    "thuan": {
+     "tieu_de": "Đang đi học, tiền bạc thuận: tập giữ tiền từ khoản nhỏ",
+     "noi_dung": "Tách riêng một phần tiền làm thêm hoặc tiền được cho để dành; ghi chi tiêu mỗi tuần."
+    },
+    "can_bang": {
+     "tieu_de": "Đang đi học, tiền bạc vừa: chi theo ngân sách tháng",
+     "noi_dung": "Chia tiền tháng thành ăn uống, học, đi lại; hết phần nào thì dừng phần đó."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang đi học, tiền bạc cần chủ động: tránh vay mượn để tiêu xài",
+     "noi_dung": "Không vay qua ứng dụng; mua món lớn thì đợi một tuần rồi mới quyết."
+    }
+   },
+   "lam_cong": {
+    "thuan": {
+     "tieu_de": "Đang làm công, tiền bạc thuận: trích để dành ngay khi nhận lương",
+     "noi_dung": "Chuyển một phần lương sang tài khoản riêng đúng ngày nhận; tăng phần này khi được tăng lương."
+    },
+    "can_bang": {
+     "tieu_de": "Đang làm công, tiền bạc vừa: lập quỹ phòng khi",
+     "noi_dung": "Dành dần đủ vài tháng chi tiêu trong quỹ dự phòng trước khi tính khoản khác."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang làm công, tiền bạc cần chủ động: kiểm soát khoản trả góp",
+     "noi_dung": "Liệt kê mọi khoản trả góp, trả dứt khoản lãi cao trước; chưa mở thêm khoản mới."
+    }
+   },
+   "kinh_doanh": {
+    "thuan": {
+     "tieu_de": "Đang tự kinh doanh, tiền bạc thuận: tách tiền nhà khỏi tiền làm ăn",
+     "noi_dung": "Mở tài khoản riêng cho việc kinh doanh, tự trả lương cho mình mỗi tháng. Đây không phải lời khuyên đầu tư."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tự kinh doanh, tiền bạc vừa: theo dõi công nợ sát",
+     "noi_dung": "Mỗi tuần xem khoản nào khách chưa trả, khoản nào mình còn nợ; đòi sớm, trả đúng hạn."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tự kinh doanh, tiền bạc cần chủ động: không dồn vốn vào một chỗ",
+     "noi_dung": "Giữ quỹ dự phòng riêng; nhập hàng, vay thêm thì tính bằng con số thật. Đây không phải lời khuyên đầu tư."
+    }
+   },
+   "tim_viec": {
+    "thuan": {
+     "tieu_de": "Đang tìm việc, tiền bạc thuận: giữ nếp chi như lúc có lương",
+     "noi_dung": "Lập ngân sách cho vài tháng tới; khoản nào hoãn được thì hoãn tới khi có việc."
+    },
+    "can_bang": {
+     "tieu_de": "Đang tìm việc, tiền bạc vừa: cắt khoản chưa cần ngay",
+     "noi_dung": "Tạm dừng các gói đăng ký ít dùng; ưu tiên tiền nhà, ăn uống, đi lại."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đang tìm việc, tiền bạc cần chủ động: tránh vay lãi cao lúc này",
+     "noi_dung": "Không vay qua ứng dụng hay vay nóng; cần tiền gấp thì nói với người thân tin cậy và ghi rõ hẹn trả."
+    }
+   },
+   "nghi_huu": {
+    "thuan": {
+     "tieu_de": "Đã nghỉ hưu, tiền bạc thuận: giữ khoản dành dụm ở chỗ an toàn",
+     "noi_dung": "Ưu tiên nơi gửi tiền rõ ràng; cân nhắc kỹ mọi lời mời góp vốn. Đây không phải lời khuyên đầu tư."
+    },
+    "can_bang": {
+     "tieu_de": "Đã nghỉ hưu, tiền bạc vừa: chi theo lương hưu hằng tháng",
+     "noi_dung": "Giữ một khoản riêng cho khám sức khoẻ và việc bất ngờ; ghi chép chi tiêu đơn giản."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã nghỉ hưu, tiền bạc cần chủ động: cẩn thận lời mời làm giàu nhanh",
+     "noi_dung": "Không chuyển tiền theo cuộc gọi lạ; lời mời góp vốn nào cũng hỏi người thân tin cậy trước khi quyết."
+    }
+   }
+  }
+ },
+ "cau_theo_khai": {
+  "_ghi_chu": "LH-1: chỉ ĐỔI THỨ TỰ, ẩn câu không hợp, đổi cách hỏi và thêm một câu 'Với bạn' — không đổi nhãn, mức, câu trả lời.",
+  "tinh_cam": {
+   "doc_than": {
+    "truoc": [
+     "som_muon",
+     "nguoi_ay"
+    ],
+    "doi_cau": {
+     "hanh_phuc": "Sau này hôn nhân của tôi có hạnh phúc không?",
+     "nguoi_ay": "Người bạn đời sau này của tôi là người thế nào?"
+    }
+   },
+   "hen_ho": {
+    "truoc": [
+     "nguoi_ay",
+     "som_muon"
+    ],
+    "doi_cau": {
+     "som_muon": "Tình duyên có lận đận không, có nên tiến tới hôn nhân sớm?"
+    }
+   },
+   "co_doi": {
+    "truoc": [
+     "nguoi_ay",
+     "hanh_phuc"
+    ]
+   },
+   "ket_hon": {
+    "truoc": [
+     "hanh_phuc",
+     "ben",
+     "nguoi_ay"
+    ],
+    "bo": [
+     "som_muon"
+    ],
+    "doi_cau": {
+     "nguoi_ay": "Vợ / chồng tôi là người thế nào?",
+     "hanh_phuc": "Hôn nhân hiện tại của tôi có hạnh phúc không?"
+    },
+    "voi_ban": {
+     "hanh_phuc": "Bạn đã có gia đình: chỗ lá số nói khó là chỗ hai người cần vun, không phải lời báo trước.",
+     "ben": "Câu này nói về thế chung của lá số; với người đã có gia đình, nó chỉ ra lúc cần giữ nhau kỹ hơn."
+    }
+   },
+   "tung_ket_hon": {
+    "truoc": [
+     "som_muon",
+     "nguoi_ay"
+    ],
+    "doi_cau": {
+     "som_muon": "Tình duyên sau này của tôi có lận đận không?",
+     "hanh_phuc": "Nếu đi bước nữa, hôn nhân có hạnh phúc không?",
+     "nguoi_ay": "Người đi cùng tôi sau này là người thế nào?"
+    },
+    "voi_ban": {
+     "som_muon": "Bạn đã đi qua một cuộc hôn nhân: sớm hay muộn ở đây là lúc bạn sẵn sàng, không tính theo tuổi.",
+     "ben": "Câu này nói về thế chung của lá số, không phán xét chuyện đã qua của bạn."
+    }
+   }
+  },
+  "gia_dinh": {
+   "chua_co": {
+    "doi_cau": {
+     "con_cai": "Đường con cái sau này của tôi thế nào?"
+    },
+    "voi_ban": {
+     "con_cai": "Bạn chưa có con: câu này nói về thế chung của lá số; có con hay không, khi nào, là quyết định của bạn cùng lời khuyên của bác sĩ."
+    }
+   },
+   "con_nho": {
+    "truoc": [
+     "con_cai"
+    ],
+    "voi_ban": {
+     "con_cai": "Con bạn còn nhỏ: đọc câu này như nếp nuôi dạy cho những năm tới."
+    }
+   },
+   "con_lon": {
+    "truoc": [
+     "con_cai"
+    ],
+    "doi_cau": {
+     "con_cai": "Tôi với con cái đã lớn nên thế nào?"
+    },
+    "voi_ban": {
+     "con_cai": "Con bạn đã lớn: đọc câu này như cách hai thế hệ hiểu nhau, không còn là chuyện nuôi con."
+    }
+   }
+  },
+  "su_nghiep": {
+   "di_hoc": {
+    "truoc": [
+     "hoc_hanh",
+     "nghe_hop"
+    ]
+   },
+   "lam_cong": {
+    "truoc": [
+     "sep",
+     "dong_nghiep",
+     "trac_tro"
+    ]
+   },
+   "kinh_doanh": {
+    "truoc": [
+     "chu_hay_cong",
+     "nghe_hop"
+    ],
+    "bo": [
+     "sep"
+    ],
+    "doi_cau": {
+     "dong_nghiep": "Nhân viên, cộng sự với tôi ra sao?"
+    },
+    "voi_ban": {
+     "chu_hay_cong": "Bạn đang tự kinh doanh: nếu câu trả lời nghiêng về làm công, hiểu là nên có người chung vai và giữ quy mô vừa sức, không phải bỏ việc đang làm."
+    }
+   },
+   "tim_viec": {
+    "truoc": [
+     "nghe_hop",
+     "trac_tro",
+     "di_xa"
+    ]
+   },
+   "nghi_huu": {
+    "truoc": [
+     "nghe_hop"
+    ],
+    "bo": [
+     "sep",
+     "dong_nghiep",
+     "chu_hay_cong",
+     "trai_nghe",
+     "hoc_hanh"
+    ],
+    "doi_cau": {
+     "nghe_hop": "Sau khi nghỉ hưu, tôi hợp làm việc gì?"
+    },
+    "voi_ban": {
+     "nghe_hop": "Bạn đã nghỉ hưu: đọc câu này như gợi ý việc làm thêm, việc thiện nguyện hay sở thích hợp với bạn."
+    }
+   }
+  },
+  "tien_bac": {
+   "di_hoc": {
+    "truoc": [
+     "kiem_bang_gi"
+    ],
+    "bo": [
+     "cong_danh"
+    ]
+   },
+   "lam_cong": {
+    "truoc": [
+     "giu_tien",
+     "kinh_doanh"
+    ]
+   },
+   "kinh_doanh": {
+    "truoc": [
+     "kinh_doanh",
+     "giu_tien"
+    ],
+    "doi_cau": {
+     "kinh_doanh": "Việc kinh doanh có hợp với tôi lâu dài không?"
+    },
+    "voi_ban": {
+     "kinh_doanh": "Bạn đang tự kinh doanh: nếu câu trả lời nghiêng về làm lương, hiểu là nên giữ quy mô vừa sức và quỹ dự phòng, không phải bỏ việc đang làm."
+    }
+   },
+   "tim_viec": {
+    "truoc": [
+     "kiem_bang_gi",
+     "giai_doan_kha"
+    ]
+   },
+   "nghi_huu": {
+    "truoc": [
+     "giu_tien"
+    ],
+    "bo": [
+     "cong_danh",
+     "kinh_doanh"
+    ]
    }
   }
  }

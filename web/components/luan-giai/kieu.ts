@@ -168,11 +168,15 @@ export interface ChuongDoiSongMo {
   luan_hoi?: LuanHoi;
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
+  /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
+  hoan_canh_mau?: Hop & { tu_chuong: string; ten_chuong: string };
 }
 export type CauMau = TraLoiThang & { tu_chuong: string; ten_chuong: string; con: number };
 /** LH-1 — câu người ta hay hỏi + câu trả lời thẳng (engine dựng; web chỉ vẽ). */
 export interface TraLoiThang {
   ma: string; cau: string; tra_loi: string; giai_thich: string; nhan: string; sac: Muc; can_cu: string[]; ma_mau: string;
+  /** HC-2: một câu "với bạn" theo hoàn cảnh người dùng tự khai (không đổi câu trả lời). */
+  voi_ban?: string;
 }
 export interface NguoiQuanh {
   ma: string; ten: string; muc: Muc; nhan_muc: string; tu_chuong: string;

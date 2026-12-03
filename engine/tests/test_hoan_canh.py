@@ -101,7 +101,7 @@ def test_hop_ma_mau_hop_le_sql_va_khong_mang_tinh_trang():
 
 
 def test_tinh_trang_la_khong_hop_le_coi_nhu_chua_noi():
-    a = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, "hen_ho", "ds")
+    a = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, "goa", "ds")
     b = hc.hop("tinh_cam", "thuan", dt.date(1990, 1, 1), XEM, None, "ds")
     assert a["noi_dung"] == b["noi_dung"] == hc.loi("tinh_cam", "thuan", "t25_44", "chua_noi")["noi_dung"]
 

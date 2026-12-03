@@ -1552,10 +1552,13 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
            lambda ch, mg, ly: _ma("ds", ch, "chu_y", mg, ly), _hop, hoc, tuoi=vh["tuoi_mu"] - 1,
            toi_da_hop=TOI_DA_HOP, toi_da_them=yb.TOI_DA_HOP_MOI)
     # EN-2 mục 5: hộp lời theo tuổi + tình trạng (người dùng tự chọn) ở 5 chương — sau khi chọn cốt lõi (không vào cốt lõi).
-    hc.ap(ds, sinh["ngay"], ngay_xem, sinh.get("tinh_trang"), "ds", hoc)
+    khai = hc.khai(sinh)              # HC-2: tình trạng · con cái · công việc người dùng tự khai (không lưu, không ra đầu ra)
+    hc.ap(ds, sinh["ngay"], ngay_xem, khai, "ds", hoc)
     # LH-1: lớp "Luận theo câu hỏi" (trả lời thẳng · người quanh bạn · hoá giải · dòng mười năm từng mảng) — không đổi mức.
     nguoi_quanh = lhoi.ap(ds, ls, cc, dong, tgb, nam_am_xem, nam_am_sinh, vh["tuoi_mu"], sinh.get("gioi_tinh"), sl,
                           tuoi_tron=hc.tuoi_tron(sinh["ngay"], ngay_xem))
+    hc.sap_cau(ds, khai)
+    hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415

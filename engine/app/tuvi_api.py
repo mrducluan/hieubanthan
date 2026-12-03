@@ -84,7 +84,15 @@ class TuanTrietInput(BaseModel):
     # ngày lúc 23:00. Chỉ Bát tự đọc trường này (Tử vi theo iztro luôn sang ngày mới lúc 23:00).
     gio_ty: Literal["da_ty", "sang_ngay"] = "da_ty"
     # EN-2 mục 5: tình trạng NGƯỜI DÙNG TỰ CHỌN (không suy đoán), chỉ để chọn lời ở chương tình yêu / gia đình; không lưu.
-    tinh_trang: Literal["doc_than", "co_doi"] | None = None
+    # HC-2 (chủ dự án 2026-12-03): thêm "đang tìm hiểu", "đã kết hôn", "đã từng kết hôn"; "co_doi" giữ cho máy đã lưu trước.
+    tinh_trang: Literal["doc_than", "hen_ho", "ket_hon", "tung_ket_hon", "co_doi"] | None = None
+    # HC-2: con cái + công việc hiện tại NGƯỜI DÙNG TỰ KHAI — chỉ chọn lời "Với bạn lúc này" + sắp câu hỏi, không lưu, không ra đầu ra.
+    con_cai: Literal["chua_co", "con_nho", "con_lon"] | None = None
+    cong_viec: Literal["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"] | None = None
+
+    def khai(self) -> dict:
+        """Điều người dùng tự khai (bỏ trường trống) — chỉ báo cáo đời sống đọc."""
+        return {k: v for k, v in (("tinh_trang", self.tinh_trang), ("con_cai", self.con_cai), ("cong_viec", self.cong_viec)) if v}
     # HTT-1 (chủ dự án hỏi "làm được không" 2026-11-09): giờ sinh theo đồng hồ (mặc định, như sách Việt) hay theo GIỜ MẶT
     # TRỜI THỰC tại kinh độ nơi sinh (tỉnh Việt Nam / thành phố nước ngoài) — một công tắc "trường phái", người dùng chọn.
     # Cần kinh độ: không có (nước ngoài chỉ khai múi giờ / mục "khác") → 422. Mặc định không đổi → không tăng ENGINE_VERSION.
@@ -649,7 +657,7 @@ def api_luan_giai(inp: LuanGiaiInput) -> dict:
     dv = _DauVao(inp.la_so)
     cal = dv.tb.calendar_dt
     sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
-            "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, "tinh_trang": inp.la_so.tinh_trang}
+            "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, **inp.la_so.khai()}
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     try:
         bc = toan_bo.tuvi(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
@@ -670,7 +678,7 @@ def api_luan_giai_cach_doc(inp: LuanGiaiInput) -> dict:
     dv = _DauVao(inp.la_so)
     cal = dv.tb.calendar_dt
     sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
-            "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, "tinh_trang": inp.la_so.tinh_trang}
+            "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, **inp.la_so.khai()}
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     try:
         bc = toan_bo.tuvi(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)

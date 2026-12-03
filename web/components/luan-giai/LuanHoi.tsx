@@ -201,6 +201,11 @@ function KhoiTraLoi({ ds, thuatNgu, tieuDe }: { ds: TraLoiThang[]; thuatNgu?: Th
             </p>
             <p className="mt-2 text-[1.05rem] font-medium leading-relaxed text-fg" data-testid="lh-tra-loi-cau">{t.tra_loi}</p>
             {t.giai_thich && <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{t.giai_thich}</p>}
+            {t.voi_ban && (
+              <p className="mt-2 rounded-xl bg-gold/10 px-3 py-2 text-sm leading-relaxed text-fg" data-testid="lh-voi-ban">
+                <span className="font-medium text-gold">{chu("voi_ban")}: </span>{t.voi_ban}
+              </p>
+            )}
             <ViSao canCu={t.can_cu} thuatNgu={thuatNgu} nho />
             {!tat && (
               <div className="mt-auto pt-3">

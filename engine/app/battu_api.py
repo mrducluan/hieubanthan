@@ -195,7 +195,7 @@ def api_luan_giai(inp: LuanGiaiBTInput) -> dict:
     from app.luangiai import toan_bo
     from app.narrative import luan_giai_van
     sinh, flags = _sinh(inp.la_so)
-    sinh["tinh_trang"] = inp.la_so.tinh_trang       # EN-2 mục 5: chỉ báo cáo đời sống đọc
+    sinh.update(inp.la_so.khai())       # EN-2 mục 5 + HC-2: chỉ báo cáo đời sống đọc
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
     if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
@@ -210,7 +210,7 @@ def api_luan_giai_cach_doc(inp: LuanGiaiBTInput) -> dict:
     """CD-C: thẻ đầy đủ của khối "Các cách đọc khác" — cùng đầu vào, cùng bộ tính với /luan-giai (không diễn đạt AI)."""
     from app.luangiai import toan_bo
     sinh, _ = _sinh(inp.la_so)
-    sinh["tinh_trang"] = inp.la_so.tinh_trang
+    sinh.update(inp.la_so.khai())
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
     bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
     return {"engine_version": ENGINE_VERSION, "chuong": cach_doc_tai.chi_the(bc)}

@@ -30,6 +30,7 @@ import { CongTacCheDoDoc, KhungUngDungCoDien } from "./CheDoDoc";
 import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
 import { ChamMuc, ChuThichMuc, CotChuong, giamChuyenDong, ThanhChuongGon, useChuongDangDoc, type MucChuong } from "./MucLucChuong";
 import { useChuBaoCao } from "./chu-bao-cao";
+import { KhaiHoanCanh } from "./KhaiHoanCanh";
 import { useTen } from "@/components/khung/TenHien";
 import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc } from "./kieu";
 import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
@@ -350,6 +351,15 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
       )}
       <div id={idThan} className={cn(!mo && "hidden print:block")}>
         {c.doan_truoc && khoiDoan}
+        {(moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.hoan_canh_mau) && <KhaiHoanCanh />}
+        {c.hoan_canh_mau && (
+          <div className="mt-4" data-testid="hoan-canh-mau">
+            <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-fg-faint">
+              {chu("voi_ban_mau", { chuong: c.hoan_canh_mau.ten_chuong })}
+            </p>
+            <HopNoiBat hop={c.hoan_canh_mau} thuatNgu={c.thuat_ngu} />
+          </div>
+        )}
         {c.cau_mau && <CauMau mau={c.cau_mau} thuatNgu={c.thuat_ngu} onMo={conKhoa ? undefined : moDich} />}
         {c.luan_hoi && <LuanHoiDau lh={c.luan_hoi} moDun={moDun} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
         {c.than_do && <ThanhThan than={c.than_do} />}
