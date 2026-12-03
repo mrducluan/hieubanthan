@@ -66,14 +66,22 @@ def nhom_tuoi(tuoi: int) -> str | None:
     return "t60"
 
 
-def khai(nguon: dict | str | None) -> dict:
+# Lựa chọn không hợp tuổi bị bỏ (form web đã ẩn; engine chặn lần nữa cho lượt gọi thẳng API).
+TUOI_TOI_THIEU_KHAI = {"con_lon": 30, "nghi_huu": 40}
+
+
+def khai(nguon: dict | str | None, tuoi: int | None = None) -> dict:
     """Điều người dùng tự khai, đã lọc giá trị lạ: {tinh_trang, con_cai, cong_viec} (thiếu → không có khoá).
-    Nhận `sinh` (dict) hoặc chuỗi tình trạng (cách gọi cũ)."""
+    Nhận `sinh` (dict) hoặc chuỗi tình trạng (cách gọi cũ). Có `tuoi`: dưới 16 → {} (TUOI-16); giá trị không hợp tuổi
+    (con đã lớn dưới 30, nghỉ hưu dưới 40) → bỏ."""
     if isinstance(nguon, str):
         nguon = {"tinh_trang": nguon}
-    if not isinstance(nguon, dict):
+    if not isinstance(nguon, dict) or (tuoi is not None and tuoi < TUOI_TOI_THIEU):
         return {}
-    return {k: nguon[k] for k, ds in _KHAI.items() if nguon.get(k) in ds}
+    k = {kk: nguon[kk] for kk, ds in _KHAI.items() if nguon.get(kk) in ds}
+    if tuoi is not None:
+        k = {kk: v for kk, v in k.items() if tuoi >= TUOI_TOI_THIEU_KHAI.get(v, 0)}
+    return k
 
 
 def yeu_to(chuong: str, k: dict) -> str | None:
@@ -220,3 +228,85 @@ def dat_hoan_canh_mau(chuong_ds: list[dict], k: dict) -> None:
         if goc:
             chuong_ds[0]["hoan_canh_mau"] = {**goc["loi_hoan_canh"], "tu_chuong": ma, "ten_chuong": goc.get("tieu_de", "")}
             return
+
+
+# ------------------------------------------------------------------ HC-2b: cả bài đọc theo điều tự khai
+_KHOA_KHAI = ("tinh_trang", "con_cai", "cong_viec")
+
+
+@nap.nho
+def _goc_tra_loi() -> list[dict]:
+    """Lời gốc của câu trả lời (Tử vi + phần Bát tự ghi đè) — để thay ĐÚNG phần lời gốc, giữ dữ kiện riêng nối phía sau."""
+    return [nap.doc("tuvi_luan_hoi_kb.json").get("tra_loi") or {}, nap.doc("battu_luan_hoi_kb.json").get("tra_loi") or {}]
+
+
+@nap.nho
+def _ma_dan_gian() -> dict[str, str]:
+    """lời → mã của mục "Dân gian thường làm" (KB tuvi_luan_hoi, dùng chung Bát tự)."""
+    return {it["loi"]: it.get("ma", "") for ds in (nap.doc("tuvi_luan_hoi_kb.json").get("dan_gian") or {}).values() for it in ds}
+
+
+def _thay_dau(chu: str, goc: str, moi: str) -> str | None:
+    goc = goc.strip()
+    return (moi + chu[len(goc):]) if goc and "{" not in goc and chu.startswith(goc) else None
+
+
+def _doi_tra_loi(t: dict, luat: dict) -> None:
+    alt = (luat.get(t["ma"]) or {}).get(t.get("nhan", ""))
+    if not alt:
+        return
+    for goc_kb in _goc_tra_loi():
+        o = (goc_kb.get(t["ma"]) or {}).get(t.get("nhan", "")) or {}
+        tl = _thay_dau(t["tra_loi"], o.get("tl", ""), alt["tl"])
+        if tl is None:
+            continue
+        t["tra_loi"] = tl
+        gt = _thay_dau(t.get("giai_thich", ""), o.get("gt", ""), alt["gt"])
+        if gt is not None:
+            t["giai_thich"] = gt
+        return
+
+
+def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | None = None) -> None:
+    """HC-2b: sau lớp "Luận theo câu hỏi", cả bài nói theo điều người dùng tự khai (sửa tại chỗ) — không đổi nhãn, mức,
+    hộp, mã kiểm chứng:
+      · `khung_khai` của chương — một câu hướng dẫn đọc (vd độc thân: "người ấy" là người bạn đời sau này) — mọi ngôn ngữ;
+      · câu trả lời đổi thì (đã cưới: hôn nhân hiện tại; từng kết hôn: duyên sau; con đã lớn…) — thay phần lời gốc KB,
+        giữ dữ kiện riêng của lá số nối phía sau;
+      · thẻ người đổi tên / ẩn (nghỉ hưu: không thẻ "Sếp"); mục "Dân gian thường làm" không hợp hoàn cảnh bị bỏ."""
+    if not k:
+        return
+    l = _kb().get("luan_theo_khai") or {}
+    gia_tri = [k[x] for x in _KHOA_KHAI if k.get(x)]
+    khung = l.get("khung") or {}
+    for c in chuong_ds:
+        v = yeu_to(c.get("ma", ""), k)
+        if v and (khung.get(c.get("ma", "")) or {}).get(v):
+            c["khung_khai"] = khung[c["ma"]][v]
+        lh = c.get("luan_hoi")
+        if not lh:
+            continue
+        for t in lh.get("tra_loi") or []:
+            for gt in gia_tri:
+                _doi_tra_loi(t, (l.get("tra_loi") or {}).get(gt) or {})
+        bo = {m for gt in gia_tri for m in (l.get("bo_dan_gian") or {}).get(gt, ())}
+        hg = lh.get("hoa_giai") or {}
+        if bo and hg.get("dan_gian"):
+            hg["dan_gian"] = [d for d in hg["dan_gian"] if _ma_dan_gian().get(d.get("loi", "")) not in bo]
+    an: set[str] = set()
+    ten: dict[str, str] = {}
+    for gt in gia_tri:
+        for vai, o in ((l.get("nguoi") or {}).get(gt) or {}).items():
+            if o.get("an"):
+                an.add(vai)
+            elif o.get("ten"):
+                ten[vai] = o["ten"]
+    if not (an or ten):
+        return
+    da: set[int] = set()
+    for ds in [c["luan_hoi"]["nguoi"] for c in chuong_ds if (c.get("luan_hoi") or {}).get("nguoi")] + [nguoi_quanh or []]:
+        for n in ds:
+            if n.get("ma") in ten and id(n) not in da:
+                n["ten"] = ten[n["ma"]]
+                da.add(id(n))
+        ds[:] = [n for n in ds if n.get("ma") not in an]

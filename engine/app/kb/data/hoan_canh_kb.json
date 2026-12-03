@@ -845,8 +845,7 @@
      "hanh_phuc": "Hôn nhân hiện tại của tôi có hạnh phúc không?"
     },
     "voi_ban": {
-     "hanh_phuc": "Bạn đã có gia đình: chỗ lá số nói khó là chỗ hai người cần vun, không phải lời báo trước.",
-     "ben": "Câu này nói về thế chung của lá số; với người đã có gia đình, nó chỉ ra lúc cần giữ nhau kỹ hơn."
+     "hanh_phuc": "Bạn đã có gia đình: chỗ lá số nói khó là chỗ hai người cần vun, không phải lời báo trước."
     }
    },
    "tung_ket_hon": {
@@ -860,9 +859,11 @@
      "nguoi_ay": "Người đi cùng tôi sau này là người thế nào?"
     },
     "voi_ban": {
-     "som_muon": "Bạn đã đi qua một cuộc hôn nhân: sớm hay muộn ở đây là lúc bạn sẵn sàng, không tính theo tuổi.",
-     "ben": "Câu này nói về thế chung của lá số, không phán xét chuyện đã qua của bạn."
-    }
+     "som_muon": "Bạn đã đi qua một cuộc hôn nhân: sớm hay muộn ở đây là lúc bạn sẵn sàng, không tính theo tuổi."
+    },
+    "bo": [
+     "ben"
+    ]
    }
   },
   "gia_dinh": {
@@ -888,9 +889,6 @@
     ],
     "doi_cau": {
      "con_cai": "Tôi với con cái đã lớn nên thế nào?"
-    },
-    "voi_ban": {
-     "con_cai": "Con bạn đã lớn: đọc câu này như cách hai thế hệ hiểu nhau, không còn là chuyện nuôi con."
     }
    }
   },
@@ -899,7 +897,11 @@
     "truoc": [
      "hoc_hanh",
      "nghe_hop"
-    ]
+    ],
+    "doi_cau": {
+     "sep": "Sau này đi làm, tôi hợp kiểu sếp nào?",
+     "dong_nghiep": "Sau này đi làm, đồng nghiệp với tôi ra sao?"
+    }
    },
    "lam_cong": {
     "truoc": [
@@ -991,6 +993,210 @@
      "kinh_doanh"
     ]
    }
+  }
+ },
+ "luan_theo_khai": {
+  "_ghi_chu": "HC-2b: lời câu trả lời theo hoàn cảnh tự khai (thay phần lời gốc của KB, giữ phần dữ kiện riêng của lá số nối phía sau), khung đọc từng chương, tên thẻ người, mục dân gian không hợp. Không đổi nhãn, mức, mã kiểm chứng.",
+  "tra_loi": {
+   "ket_hon": {
+    "ben": {
+     "mot_moi_ben": {
+      "tl": "Hôn nhân của bạn thuộc nhóm bền: ít dấu hiệu dang dở, giữ nếp sống chung là ở với nhau lâu dài.",
+      "gt": "Điều cần giữ là đừng chủ quan; lá số cho nền thuận, phần còn lại là cách hai người sống với nhau mỗi ngày."
+     },
+     "ben_neu_vun": {
+      "tl": "Hôn nhân của bạn bền, nhưng có một hai giai đoạn sóng gió hai người phải cùng nhau vượt.",
+      "gt": "Dấu hiệu dang dở không nhiều; chỗ cần để ý là những lần im lặng kéo dài."
+     },
+     "muon_moi_ben": {
+      "tl": "Lá số thuộc thế muộn mới yên. Với người đã cưới, điều này nói những năm đầu hay sóng, càng về sau càng vững.",
+      "gt": "Giai đoạn khó thường là lúc hai người chưa quen nếp sống chung; qua được thì bền."
+     },
+     "hai_lan_do": {
+      "tl": "Nói thẳng: lá số thuộc nhóm hai lần đò. Với người đã cưới, đây là lời nhắc hôn nhân hiện tại cần được giữ kỹ hơn người khác, không phải lời báo trước.",
+      "gt": "Những cặp cùng thế này mà giữ được nếp nói chuyện, chia việc rõ và không xa nhau lâu vẫn ở với nhau tới già."
+     }
+    },
+    "hanh_phuc": {
+     "can_chu_dong": {
+      "tl": "Nói thẳng: đây là mảng khó của lá số. Hôn nhân của bạn cần công vun nhiều hơn người khác mới yên.",
+      "gt": "Khó không có nghĩa là hỏng. Biết trước chỗ khó thì hai người vun đúng chỗ: nói chuyện đều, chia việc rõ, không để giận qua đêm."
+     }
+    }
+   },
+   "tung_ket_hon": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Không lận đận. Nếu bạn muốn đi bước nữa, duyên đến thuận; sớm hay muộn tuỳ lúc bạn sẵn sàng.",
+      "gt": "Gặp người hợp thì cứ tìm hiểu kỹ, không cần vội."
+     },
+     "muon_thi_ben": {
+      "tl": "Duyên sau đến chậm mà chắc: người hợp thường xuất hiện khi bạn đã ổn định lại cuộc sống.",
+      "gt": "Đừng tiến tới chỉ vì sợ một mình; cho mối mới đủ thời gian."
+     },
+     "lan_dan": {
+      "tl": "Có lận đận. Đường tình sau của bạn nhiều khúc quanh, nên đi chậm và tìm hiểu kỹ.",
+      "gt": "Lận đận không phải vì bạn kém duyên; cho mối mới đi qua vài mùa rồi mới quyết."
+     }
+    },
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Ít dấu hiệu. Sau này khi có đôi, lá số không nổi chuyện người thứ ba, từ phía bạn lẫn phía người ấy.",
+      "gt": "Chuyện ngoài luồng nếu có thường đến từ hoàn cảnh xa nhau lâu, không phải từ tính người."
+     },
+     "phia_ban": {
+      "tl": "Có, và nghiêng về phía bạn: bạn có số đào hoa, được người khác giới để ý và hay mềm lòng. Khi đã có đôi, đây là chỗ bạn cần tự giữ.",
+      "gt": "Điều này tốt cho việc giao tiếp; chỉ cần nói rõ ranh giới ngay từ lúc bắt đầu một mối quan hệ."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Có, và nghiêng về phía người ấy: người bạn đời sau này dễ là người có duyên, nhiều người để ý.",
+      "gt": "Không có nghĩa người ấy sẽ thay lòng; có nghĩa khi đã gắn bó, hai người không nên xa nhau lâu."
+     },
+     "ca_hai": {
+      "tl": "Có, ở cả hai phía: cả bạn và người bạn đời sau này đều dễ có duyên với người ngoài.",
+      "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu; khi đã sống chung cần luật chơi rõ ràng."
+     }
+    }
+   },
+   "doc_than": {
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Ít dấu hiệu. Sau này khi có đôi, lá số không nổi chuyện người thứ ba, từ phía bạn lẫn phía người ấy.",
+      "gt": "Chuyện ngoài luồng nếu có thường đến từ hoàn cảnh xa nhau lâu, không phải từ tính người."
+     },
+     "phia_ban": {
+      "tl": "Có, và nghiêng về phía bạn: bạn có số đào hoa, được người khác giới để ý và hay mềm lòng. Khi đã có đôi, đây là chỗ bạn cần tự giữ.",
+      "gt": "Điều này tốt cho việc giao tiếp; chỉ cần nói rõ ranh giới ngay từ lúc bắt đầu một mối quan hệ."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Có, và nghiêng về phía người ấy: người bạn đời sau này dễ là người có duyên, nhiều người để ý.",
+      "gt": "Không có nghĩa người ấy sẽ thay lòng; có nghĩa khi đã gắn bó, hai người không nên xa nhau lâu."
+     },
+     "ca_hai": {
+      "tl": "Có, ở cả hai phía: cả bạn và người bạn đời sau này đều dễ có duyên với người ngoài.",
+      "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu; khi đã sống chung cần luật chơi rõ ràng."
+     }
+    }
+   },
+   "hen_ho": {
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Ít dấu hiệu. Sau này khi có đôi, lá số không nổi chuyện người thứ ba, từ phía bạn lẫn phía người ấy.",
+      "gt": "Chuyện ngoài luồng nếu có thường đến từ hoàn cảnh xa nhau lâu, không phải từ tính người."
+     },
+     "phia_ban": {
+      "tl": "Có, và nghiêng về phía bạn: bạn có số đào hoa, được người khác giới để ý và hay mềm lòng. Khi đã có đôi, đây là chỗ bạn cần tự giữ.",
+      "gt": "Điều này tốt cho việc giao tiếp; chỉ cần nói rõ ranh giới ngay từ lúc bắt đầu một mối quan hệ."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Có, và nghiêng về phía người ấy: người bạn đời sau này dễ là người có duyên, nhiều người để ý.",
+      "gt": "Không có nghĩa người ấy sẽ thay lòng; có nghĩa khi đã gắn bó, hai người không nên xa nhau lâu."
+     },
+     "ca_hai": {
+      "tl": "Có, ở cả hai phía: cả bạn và người bạn đời sau này đều dễ có duyên với người ngoài.",
+      "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu; khi đã sống chung cần luật chơi rõ ràng."
+     }
+    }
+   },
+   "con_lon": {
+    "con_cai": {
+     "thuan": {
+      "tl": "Đường con cái thuận: con đã lớn là chỗ dựa của bạn, nhất là những năm về sau.",
+      "gt": "Cho con khoảng riêng và tôn trọng gia đình riêng của con; con càng được tin càng gần bạn."
+     },
+     "can_bang": {
+      "tl": "Con cái ở mức vừa: hai thế hệ thương nhau nhưng hiểu nhau chậm; nói chuyện đều thì càng gần.",
+      "gt": "Một bữa cơm chung mỗi tuần giữ được nhiều điều hơn những lần khuyên dài."
+     },
+     "can_chu_dong": {
+      "tl": "Nói thẳng: đường con cái của bạn cần bỏ công nhiều. Con đã lớn thì công ấy là kiên nhẫn lắng nghe và giữ liên lạc đều.",
+      "gt": "Đừng so con với người khác; nói điều bạn lo một lần cho rõ rồi để con tự quyết."
+     }
+    }
+   }
+  },
+  "khung": {
+   "tinh_cam": {
+    "doc_than": "Bạn đang độc thân: chỗ nào bài nói \"người ấy\", \"vợ / chồng\" là người bạn đời sau này.",
+    "hen_ho": "Bạn đang tìm hiểu: chỗ nào bài nói \"người ấy\" là người bạn đang quen, hoặc người bạn chọn đi cùng lâu dài.",
+    "tung_ket_hon": "Bạn đã đi qua một cuộc hôn nhân: chỗ nào bài nói \"người ấy\" là người đi cùng bạn ở chặng sau; bài không nói lại chuyện đã qua."
+   },
+   "gia_dinh": {
+    "chua_co": "Bạn chưa có con: phần nói về con cái là chuyện khi bạn có con, nếu bạn muốn.",
+    "con_lon": "Con bạn đã lớn: phần nói về nuôi dạy con hãy đọc như cách hai thế hệ hiểu nhau.",
+    "doc_than": "Bạn chưa lập gia đình: phần nói về con cái, nếu bạn chưa có con, là chuyện sau này."
+   },
+   "su_nghiep": {
+    "di_hoc": "Bạn đang đi học: phần nói về sếp, đồng nghiệp, chỗ làm là cho lúc bạn đi làm; phần về học hành dùng được ngay.",
+    "kinh_doanh": "Bạn đang tự kinh doanh: phần nói về sếp hãy đọc là đối tác lớn, khách lớn; phần về đồng nghiệp là nhân viên, cộng sự.",
+    "tim_viec": "Bạn đang tìm việc: dùng phần nghề hợp và năm thuận để chọn chỗ nộp hồ sơ.",
+    "nghi_huu": "Bạn đã nghỉ hưu: những điều dưới đây nói về cách bạn làm việc — dùng cho việc làm thêm, hội nhóm, việc thiện nguyện hay việc nhà."
+   },
+   "tien_bac": {
+    "di_hoc": "Bạn đang đi học: chỗ nào bài nói lương, kinh doanh là chuyện khi bạn đi làm; phần giữ tiền dùng được ngay.",
+    "nghi_huu": "Bạn đã nghỉ hưu: chỗ nào bài nói \"tháng lương\" hãy hiểu là lương hưu hoặc khoản thu hằng tháng."
+   }
+  },
+  "nguoi": {
+   "doc_than": {
+    "phoi_ngau": {
+     "ten": "Người bạn đời sau này"
+    }
+   },
+   "hen_ho": {
+    "phoi_ngau": {
+     "ten": "Người ấy, bạn đời sau này"
+    }
+   },
+   "tung_ket_hon": {
+    "phoi_ngau": {
+     "ten": "Người đi cùng bạn sau này"
+    }
+   },
+   "di_hoc": {
+    "sep": {
+     "ten": "Thầy cô, cấp trên sau này"
+    }
+   },
+   "kinh_doanh": {
+    "sep": {
+     "ten": "Đối tác lớn, khách lớn"
+    }
+   },
+   "nghi_huu": {
+    "sep": {
+     "an": true
+    }
+   },
+   "chua_co": {
+    "con": {
+     "ten": "Con cái sau này"
+    }
+   }
+  },
+  "bo_dan_gian": {
+   "ket_hon": [
+    "truoc_cuoi",
+    "cuoi_muon",
+    "hai_le",
+    "cau_duyen"
+   ],
+   "tung_ket_hon": [
+    "cuoi_muon",
+    "hai_le"
+   ],
+   "chua_co": [
+    "ban_khoan"
+   ],
+   "con_lon": [
+    "ban_khoan"
+   ],
+   "nghi_huu": [
+    "gio_to"
+   ],
+   "di_hoc": [
+    "gio_to"
+   ]
   }
  }
 }

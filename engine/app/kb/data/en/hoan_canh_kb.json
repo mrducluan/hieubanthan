@@ -798,5 +798,33 @@
    }
   }
  },
- "cau_theo_khai": null
+ "cau_theo_khai": null,
+ "luan_theo_khai": {
+  "_ghi_chu": null,
+  "tra_loi": null,
+  "nguoi": null,
+  "bo_dan_gian": null,
+  "khung": {
+   "tinh_cam": {
+    "doc_than": "You are single: wherever the reading says \"your partner\" or \"spouse\", read it as a future partner.",
+    "hen_ho": "You are dating: wherever the reading says \"your partner\", read it as the person you are seeing or will marry.",
+    "tung_ket_hon": "You have been married before: wherever the reading says \"your partner\", read it as the person who may walk with you next; it does not judge what has passed."
+   },
+   "gia_dinh": {
+    "chua_co": "You have no children yet: the parts about children are for if and when you have them.",
+    "con_lon": "Your children are grown: read the parenting parts as how two generations understand each other.",
+    "doc_than": "You are not married: the parts about children, if you have none yet, are for later."
+   },
+   "su_nghiep": {
+    "di_hoc": "You are studying: the parts about bosses, colleagues and workplaces are for when you start working; the study parts apply now.",
+    "kinh_doanh": "You run a business: read \"boss\" as your major partners or clients, and \"colleagues\" as your staff and co-workers.",
+    "tim_viec": "You are looking for work: use the suited fields and good years to choose where to apply.",
+    "nghi_huu": "You are retired: what follows describes how you work — use it for side work, groups, volunteering or home projects."
+   },
+   "tien_bac": {
+    "di_hoc": "You are studying: mentions of salary or business are for when you work; the saving advice applies now.",
+    "nghi_huu": "You are retired: wherever the reading says \"a month's salary\", read it as your pension or monthly income."
+   }
+  }
+ }
 }

@@ -93,3 +93,12 @@ test("máy đã lưu \"Đang có đôi\" (trước HC-2) vẫn đọc được v
   await expect(page.getByLabel("Tình trạng hôn nhân")).toHaveValue("co_doi");
   await expect(page.getByTestId("tinh-trang-cu")).toBeVisible();
 });
+
+test("HC-2b: lựa chọn không hợp tuổi bị ẩn (24 tuổi không có \"Đã nghỉ hưu\", \"Con đã lớn\")", async ({ page }) => {
+  await napHoSo(page, { ...THIEU_NOI_SINH, nam: new Date().getFullYear() - 24 });
+  await page.goto("/tu-vi");
+  await expect(page.getByLabel("Công việc hiện tại")).toBeVisible();
+  await expect(page.getByLabel("Công việc hiện tại").locator('option[value="nghi_huu"]')).toHaveCount(0);
+  await expect(page.getByLabel("Con cái").locator('option[value="con_lon"]')).toHaveCount(0);
+  await expect(page.getByLabel("Con cái").locator('option[value="con_nho"]')).toHaveCount(1);
+});

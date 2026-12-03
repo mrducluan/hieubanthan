@@ -46,11 +46,13 @@ export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; cl
   );
 }
 
-export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay }: {
+export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false }: {
   bc: BaoCaoDoiSong; ten: string; /** hiện bản dữ liệu gốc thay bản diễn đạt AI */ goc?: boolean;
   hanhDong?: ReactNode; phanKhoa?: ReactNode; chanTrang?: ReactNode; /** tắt dòng kiểm chứng (vd bài đã lưu cũ) */ kiemChung?: boolean;
   /** Nhãn nhỏ trên tiêu đề (KC-1: mỗi mảng một tên gói). */ nhan?: string;
   /** SAO-V: mã chương bạn bè tặng — ghi "Chương này là quà của một người bạn". */ chuongQua?: string;
+  /** HC-2b: hiện dòng "Bài đọc này đã chọn lời theo hoàn cảnh bạn khai" ở chương 1 — CHỈ khi đọc trực tiếp (bài đã lưu
+   *  không hiện: hồ sơ hôm nay có thể khác lúc lưu). */ khaiHoanCanh?: boolean;
   /** TR-4: chương mở sẵn ngoài chương 1 (vd Tarot "Câu chuyện các lá kể" — đọc liền với câu trả lời). */ moSan?: string[];
   /** UD-2: thẻ mở khoá (có ưu đãi) đặt ngay chỗ gặp chương khoá; trả null = giữ link "Xem các chương còn lại". */
   moKhoaNgay?: (nguon: string) => ReactNode;
@@ -254,7 +256,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
                 const k = doc.indexOf(c);
                 const tiep = doc[k + 1];
                 return (
-                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
+                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
                     qua={c.ma === chuongQua} mo={mo.has(c.ma) || doc.length === 1} doiMo={() => doiChuong(c.ma)}
                     thamChieu={thamChieu} soChuong={soChuong} tenChuong={tenChuong} moDich={(ma) => moChuong(ma, true)}
                     tiep={tiep ? { ma: tiep.ma, so: soChuong(tiep.ma), tieu_de: tiep.tieu_de } : null}
@@ -294,9 +296,9 @@ function DongThamChieu({ hop, den, tenDen, onMo }: { hop: Hop; den: string; tenD
   );
 }
 
-function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu, soChuong, tenChuong, moDich, tiep, conKhoa, onCuoi, moKhoa }: {
+function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, doiMo, thamChieu, soChuong, tenChuong, moDich, tiep, conKhoa, onCuoi, moKhoa }: {
   /** UD-2: thẻ mở khoá ưu đãi thay link "Xem các chương còn lại". */ moKhoa?: ReactNode;
-  c: ChuongDoiSongMo; so: number; goc: boolean; moDun: string; thoiGian?: MocDaiHan[]; qua?: boolean;
+  c: ChuongDoiSongMo; so: number; goc: boolean; moDun: string; khai?: boolean; thoiGian?: MocDaiHan[]; qua?: boolean;
   mo: boolean; doiMo: () => void; thamChieu: (h: Hop) => string | null;
   soChuong: (ma: string) => number; tenChuong: (ma: string) => string; moDich: (ma: string) => void;
   tiep: { ma: string; so: number; tieu_de: string } | null; conKhoa: boolean; onCuoi?: () => void;
@@ -351,7 +353,12 @@ function Chuong({ c, so, goc, moDun, thoiGian, qua = false, mo, doiMo, thamChieu
       )}
       <div id={idThan} className={cn(!mo && "hidden print:block")}>
         {c.doan_truoc && khoiDoan}
-        {(moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.hoan_canh_mau) && <KhaiHoanCanh />}
+        {khai && (moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.hoan_canh_mau) && <KhaiHoanCanh />}
+        {c.khung_khai && (
+          <p className="mt-3 rounded-xl border-l-2 border-gold/60 bg-gold/5 px-3 py-2 text-sm leading-relaxed text-fg-muted" data-testid="khung-khai">
+            {c.khung_khai}
+          </p>
+        )}
         {c.hoan_canh_mau && (
           <div className="mt-4" data-testid="hoan-canh-mau">
             <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-fg-faint">

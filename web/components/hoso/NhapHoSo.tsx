@@ -52,23 +52,31 @@ interface KetQuaDoi {
 // ĐY-1: chưa có đồng ý xử lý dữ liệu (lib/dong-y-du-lieu) → khối đồng ý ngắn ngay trên nút, nút thành "Đồng ý và xem kết
 // quả", và KHÔNG gửi gì lên máy chủ (kể cả xem trước đổi lịch) cho tới khi người dùng bấm. Đã đồng ý → nút như cũ + dòng
 // "Bạn đã đồng ý · Thu hồi" (thu hồi = xoá đồng ý + hồ sơ trên máy). Không modal che trang, không ô tích sẵn.
-/** EN-2 mục 5: chỉ hỏi tình trạng người đủ 16 tuổi tròn (TUOI-16, trước 18) (review T1: so đủ ngày/tháng/năm — không thu dữ liệu của người
- *  17 tuổi sinh cuối năm). Chỉ lọc hiển thị; lời theo tuổi do engine chọn. */
-/** HC-2: chỉ giữ giá trị hoàn cảnh hợp lệ (bỏ ô "Không muốn nói"). */
-function hoanCanhHopLe(tinhTrang: string, conCai: string, congViec: string):
+/** HC-2b: lựa chọn chỉ hợp từ một tuổi (khớp `hoan_canh.TUOI_TOI_THIEU_KHAI` của engine — engine bỏ lần nữa nếu lọt). */
+const TUOI_TOI_THIEU_KHAI: Record<string, number> = { con_lon: 30, nghi_huu: 40 };
+
+/** HC-2: chỉ giữ giá trị hoàn cảnh hợp lệ và hợp tuổi (bỏ ô "Không muốn nói"). */
+function hoanCanhHopLe(tinhTrang: string, conCai: string, congViec: string, tuoi: number):
   Partial<Pick<HoSo, "tinh_trang" | "con_cai" | "cong_viec">> {
+  const hop = (v: string) => tuoi >= (TUOI_TOI_THIEU_KHAI[v] ?? 0);
   const tt = HoSo.shape.tinh_trang.unwrap().safeParse(tinhTrang);
   const cc = HoSo.shape.con_cai.unwrap().safeParse(conCai);
   const cv = HoSo.shape.cong_viec.unwrap().safeParse(congViec);
-  return { ...(tt.success ? { tinh_trang: tt.data } : {}), ...(cc.success ? { con_cai: cc.data } : {}),
-    ...(cv.success ? { cong_viec: cv.data } : {}) };
+  return { ...(tt.success ? { tinh_trang: tt.data } : {}), ...(cc.success && hop(cc.data) ? { con_cai: cc.data } : {}),
+    ...(cv.success && hop(cv.data) ? { cong_viec: cv.data } : {}) };
 }
 
-function duNguoiLon(nam: number, thang: number, ngay: number): boolean {
-  if (!(nam > 1900 && thang >= 1 && thang <= 12 && ngay >= 1 && ngay <= 31)) return false;
+/** Tuổi tròn theo đồng hồ máy (−1 khi ngày chưa hợp lệ). */
+function tuoiTron(nam: number, thang: number, ngay: number): number {
+  if (!(nam > 1900 && thang >= 1 && thang <= 12 && ngay >= 1 && ngay <= 31)) return -1;
   const h = new Date();
-  const tuoi = h.getFullYear() - nam - ((h.getMonth() + 1 < thang || (h.getMonth() + 1 === thang && h.getDate() < ngay)) ? 1 : 0);
-  return tuoi >= 16;               // TUOI-16: khớp `config.TUOI_NGUOI_LON` của engine
+  return h.getFullYear() - nam - ((h.getMonth() + 1 < thang || (h.getMonth() + 1 === thang && h.getDate() < ngay)) ? 1 : 0);
+}
+
+/** EN-2 mục 5: chỉ hỏi tình trạng người đủ 16 tuổi tròn (TUOI-16, trước 18) (review T1: so đủ ngày/tháng/năm — không thu dữ liệu
+ *  của người 17 tuổi sinh cuối năm). Chỉ lọc hiển thị; lời theo tuổi do engine chọn. */
+function duNguoiLon(nam: number, thang: number, ngay: number): boolean {
+  return tuoiTron(nam, thang, ngay) >= 16;               // TUOI-16: khớp `config.TUOI_NGUOI_LON` của engine
 }
 
 /** Ô đang gõ có thể là ngày ÂM (đi sau ngày dương ~1 tháng): cộng một tháng trước khi so — nghiêng về không hỏi sớm. Lúc
@@ -115,6 +123,8 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   // HC-2: con cái + công việc hiện tại tự khai (cùng luật với tình trạng: chỉ trên máy, chỉ người từ 16 tuổi).
   const [conCai, setConCai] = useState<string>(macDinh?.con_cai ?? "");
   const [congViec, setCongViec] = useState<string>(macDinh?.cong_viec ?? "");
+  // HC-2b: tuổi theo ô đang gõ (ngày âm lệch ~1 tháng — chỉ để ẩn lựa chọn không hợp tuổi; lúc lưu xét lại theo ngày dương).
+  const tuoiNhap = tuoiTron(Number(nam) || 0, Number(thang) || 0, Number(ngay) || 0);
   const [doi, setDoi] = useState<KetQuaDoi | null>(null);
   const [loiDoi, setLoiDoi] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -219,7 +229,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
       ...(nuocNgoai && utcNoiSinh !== "" ? { utc_noi_sinh: Number(utcNoiSinh) } : {}),
       ...(nuocNgoai && muiGio ? { mui_gio: muiGio } : {}),
       ...(canVung && (vung === "north" || vung === "south") ? { vung } : {}),
-      ...(duNguoiLon(dg.nam, dg.thang, dg.ngay) ? hoanCanhHopLe(tinhTrang, conCai, congViec) : {}),
+      ...(duNguoiLon(dg.nam, dg.thang, dg.ngay) ? hoanCanhHopLe(tinhTrang, conCai, congViec, tuoiTron(dg.nam, dg.thang, dg.ngay)) : {}),
       ...(macDinh?.tao_luc ? { tao_luc: macDinh.tao_luc } : {}),
     });
     if (!macDinh) {
@@ -458,7 +468,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
                       <option value="">{g("hs.khong_noi")}</option>
                       <option value="chua_co">{g("hs.chua_co_con")}</option>
                       <option value="con_nho">{g("hs.con_nho")}</option>
-                      <option value="con_lon">{g("hs.con_lon")}</option>
+                      {tuoiNhap >= TUOI_TOI_THIEU_KHAI.con_lon! && <option value="con_lon">{g("hs.con_lon")}</option>}
                     </Select>
                   </div>
                   <div className="space-y-1.5">
@@ -469,7 +479,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
                       <option value="lam_cong">{g("hs.lam_cong")}</option>
                       <option value="kinh_doanh">{g("hs.kinh_doanh")}</option>
                       <option value="tim_viec">{g("hs.tim_viec")}</option>
-                      <option value="nghi_huu">{g("hs.nghi_huu")}</option>
+                      {tuoiNhap >= TUOI_TOI_THIEU_KHAI.nghi_huu! && <option value="nghi_huu">{g("hs.nghi_huu")}</option>}
                     </Select>
                   </div>
                 </div>

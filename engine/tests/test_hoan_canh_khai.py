@@ -148,11 +148,11 @@ def test_khai_doi_loi_khong_doi_muc_hop_nhan(mang):
         h = _ch(b, ch)["loi_hoan_canh"]
         assert h["tieu_de"] == tk[ch][gt][_ch(b, ch)["muc"]]["tieu_de"] and "ma_mau" not in h, (ch, h)
     assert _ch(a, "suc_khoe")["loi_hoan_canh"] == _ch(b, "suc_khoe")["loi_hoan_canh"]
-    # câu trả lời, nhãn giữ nguyên với mọi câu còn lại
+    # nhãn + mã kiểm chứng giữ nguyên với mọi câu còn lại (lời có thể đổi thì theo hoàn cảnh — HC-2b)
     for ch in ("tinh_cam", "gia_dinh", "su_nghiep", "tien_bac", "quan_he"):
-        goc = {t["ma"]: (t["tra_loi"], t["nhan"]) for t in _ch(a, ch)["luan_hoi"]["tra_loi"]}
+        goc = {t["ma"]: (t["nhan"], t["ma_mau"]) for t in _ch(a, ch)["luan_hoi"]["tra_loi"]}
         for t in _ch(b, ch)["luan_hoi"]["tra_loi"]:
-            assert goc[t["ma"]] == (t["tra_loi"], t["nhan"]), (ch, t["ma"])
+            assert goc[t["ma"]] == (t["nhan"], t["ma_mau"]), (ch, t["ma"])
 
 
 @pytest.mark.parametrize("mang", ["tuvi", "battu"])
@@ -243,3 +243,113 @@ def test_api_ban_anh_loi_khai_khong_chu_viet():
         h = ch.get("loi_hoan_canh")
         if h:
             assert not vi_dau.search(h["tieu_de"] + h["noi_dung"]), h
+
+
+# ------------------------------------------------------------------ HC-2b: cả bài đọc theo điều tự khai
+LTK = lambda: hc._kb()["luan_theo_khai"]          # noqa: E731
+
+
+def test_kb_luan_theo_khai_tro_ma_co_that():
+    from app.kb import tuvi_luan_hoi_kb as lkb
+    tv = nap.doc("tuvi_luan_hoi_kb.json")
+    gia_tri = set(hc.TINH_TRANG_KHAI + hc.CON_CAI + hc.CONG_VIEC)
+    l = LTK()
+    for gt, theo in l["tra_loi"].items():
+        assert gt in gia_tri
+        for ma, nhan in theo.items():
+            assert ma in tv["tra_loi"] and set(nhan) <= set(tv["tra_loi"][ma]), (gt, ma)
+    ma_dg = {it["ma"] for ds in tv["dan_gian"].values() for it in ds}
+    for gt, ds in l["bo_dan_gian"].items():
+        assert gt in gia_tri and set(ds) <= ma_dg, gt
+    for gt, vai in l["nguoi"].items():
+        assert gt in gia_tri and set(vai) <= set(lkb.vai()), gt
+    for ch, theo in l["khung"].items():
+        assert ch in hc.CHUONG and set(theo) <= gia_tri, ch
+    cam = [c.lower() for c in tvkb.cum_cam()] + list(CAM_THEM)
+    chu = [x for theo in l["khung"].values() for x in theo.values()]
+    chu += [o[k] for theo in l["tra_loi"].values() for nh in theo.values() for o in nh.values() for k in ("tl", "gt")]
+    for x in chu:
+        for c in cam:
+            assert not re.search(rf"(?<![\wà-ỹ]){re.escape(c)}(?![\wà-ỹ])", x.lower()), (x, c)
+
+
+def test_kb_khung_ban_anh_du():
+    vi_dau = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹáàãéèíìóòõúùý]", re.I)
+    en = nap.gop(nap._doc_tho(_D / "hoan_canh_kb.json"), nap._doc_tho(_D / "en" / "hoan_canh_kb.json"))
+    for ch, theo in en["luan_theo_khai"]["khung"].items():
+        assert set(theo) == set(LTK()["khung"][ch]), ch
+        for x in theo.values():
+            assert not vi_dau.search(x), x
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_khung_khai_dung_chuong(mang):
+    bc = _lap(mang, {"tinh_trang": "doc_than", "cong_viec": "nghi_huu"})
+    assert _ch(bc, "tinh_cam")["khung_khai"] == LTK()["khung"]["tinh_cam"]["doc_than"]
+    assert _ch(bc, "su_nghiep")["khung_khai"] == LTK()["khung"]["su_nghiep"]["nghi_huu"]
+    assert "khung_khai" not in _ch(bc, "suc_khoe")
+    assert not any(c.get("khung_khai") for c in _lap(mang)["chuong"])
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_da_ket_hon_tra_loi_thi_hien_tai_va_bo_dan_gian_truoc_cuoi(mang):
+    bc = _lap(mang, {"tinh_trang": "ket_hon"})
+    tc = _ch(bc, "tinh_cam")["luan_hoi"]
+    ben = next(t for t in tc["tra_loi"] if t["ma"] == "ben")
+    assert ben["tra_loi"].startswith(LTK()["tra_loi"]["ket_hon"]["ben"][ben["nhan"]]["tl"])
+    chu = json.dumps(tc["hoa_giai"]["dan_gian"], ensure_ascii=False)
+    assert "Trước khi cưới" not in chu and "cưới sau tuổi" not in chu
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_tung_ket_hon_khong_phan_chuyen_cu(mang):
+    tc = _ch(_lap(mang, {"tinh_trang": "tung_ket_hon"}), "tinh_cam")
+    ma = [t["ma"] for t in tc["luan_hoi"]["tra_loi"]]
+    assert "ben" not in ma
+    som = next(t for t in tc["luan_hoi"]["tra_loi"] if t["ma"] == "som_muon")
+    assert som["tra_loi"].startswith(LTK()["tra_loi"]["tung_ket_hon"]["som_muon"][som["nhan"]]["tl"])
+    assert "cùng lứa" not in som["tra_loi"]
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_the_nguoi_theo_khai(mang):
+    bc = _lap(mang, {"tinh_trang": "doc_than", "cong_viec": "nghi_huu", "con_cai": "chua_co"})
+    ten = {n["ma"]: n["ten"] for n in bc["nguoi_quanh"]}
+    assert ten["phoi_ngau"] == "Người bạn đời sau này" and "sep" not in ten and ten["con"] == "Con cái sau này"
+    sn = _ch(bc, "su_nghiep")["luan_hoi"]
+    assert not any(n["ma"] == "sep" for n in sn["nguoi"])
+    assert {n["ma"]: n["ten"] for n in _lap(mang)["nguoi_quanh"]}["phoi_ngau"] in ("Vợ", "Chồng")
+
+
+def test_bo_lua_chon_khong_hop_tuoi():
+    assert hc.khai({"cong_viec": "nghi_huu", "con_cai": "con_lon", "tinh_trang": "ket_hon"}, 24) == {"tinh_trang": "ket_hon"}
+    assert hc.khai({"cong_viec": "nghi_huu", "con_cai": "con_lon"}, 62) == {"cong_viec": "nghi_huu", "con_cai": "con_lon"}
+    assert hc.khai({"tinh_trang": "ket_hon"}, 15) == {}
+    bc = toan_bo.tuvi({"ngay": dt.date(2002, 1, 1), "ti": 6, "gioi_tinh": "nam", "cong_viec": "nghi_huu"}, ngay_xem=XEM)
+    assert "khung_khai" not in _ch(bc, "su_nghiep") and any(n["ma"] == "sep" for n in bc["nguoi_quanh"])
+
+
+# Đọc như người dùng: với mỗi điều khai, cả bài (lớp câu hỏi, hoá giải, thẻ người) không còn cụm nói ngược hoàn cảnh.
+NGUOC = {
+    ("tinh_trang", "ket_hon"): ("Trước khi cưới", "cưới sau tuổi", "nên cưới sớm hay muộn"),
+    ("tinh_trang", "tung_ket_hon"): ("cưới muộn hơn bạn bè cùng lứa", "một đời vợ chồng hay", "Một hai mối đầu"),
+    ("cong_viec", "nghi_huu"): ('"ten": "Sếp', "Sếp của tôi là người thế nào"),
+    ("con_cai", "chua_co"): ("bán khoán",),
+    ("con_cai", "con_lon"): ("bán khoán",),
+}
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+@pytest.mark.parametrize("khoa_gt", list(NGUOC))
+def test_doc_nhu_nguoi_dung_khong_noi_nguoc(mang, khoa_gt):
+    khoa, gt = khoa_gt
+    for i in range(12):
+        ns = dt.date(1958 + i * 3, 1 + i % 12, 3 + i)
+        sinh = ({"ngay": ns, "ti": i % 12, "gioi_tinh": ("nam", "nu")[i % 2]} if mang == "tuvi"
+                else {"lich": dt.datetime(ns.year, ns.month, ns.day, 2 * (i % 12)), "gioi_tinh": ("nam", "nu")[i % 2], "gio_ty": "da_ty"})
+        bc = getattr(toan_bo, mang)({**sinh, khoa: gt}, ngay_xem=XEM)
+        if hc.tuoi_tron(ns, XEM) < hc.TUOI_TOI_THIEU_KHAI.get(gt, 16):
+            continue
+        chu = json.dumps([[c.get("luan_hoi"), c.get("cau_mau")] for c in bc["chuong"]] + [bc.get("nguoi_quanh")], ensure_ascii=False)
+        for cum in NGUOC[khoa_gt]:
+            assert cum not in chu, (mang, ns, khoa_gt, cum)

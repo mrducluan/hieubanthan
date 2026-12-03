@@ -168,6 +168,8 @@ export interface ChuongDoiSongMo {
   luan_hoi?: LuanHoi;
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
+  /** HC-2b: một câu hướng dẫn đọc chương theo hoàn cảnh người dùng tự khai (vd độc thân: "người ấy" là bạn đời sau này). */
+  khung_khai?: string;
   /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
   hoan_canh_mau?: Hop & { tu_chuong: string; ten_chuong: string };
 }
