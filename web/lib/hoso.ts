@@ -31,9 +31,9 @@ export const HoSo = z.object({
   do_tin_gio: z.enum(["exact", "approx", "unknown"]).optional(),
   /** EN-2 mục 5: tình trạng NGƯỜI DÙNG TỰ CHỌN (không suy đoán) — chỉ để chọn lời ở chương tình yêu / gia đình. CHỈ lưu
    *  trên máy (không đồng bộ tài khoản, engine không lưu); bỏ chọn = xoá trường. Chỉ hỏi người từ 16 tuổi (TUOI-16). */
-  tinh_trang: z.enum(["doc_than", "hen_ho", "ket_hon", "tung_ket_hon", "co_doi"]).optional(),
+  tinh_trang: z.enum(["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"]).optional(),
   /** HC-2 (2026-12-03): con cái + công việc hiện tại NGƯỜI DÙNG TỰ KHAI — cùng luật với tình trạng: chỉ trên máy, chỉ người từ
-   *  16 tuổi, chỉ gửi kèm luận giải toàn bộ (`kemTinhTrang`). "co_doi" của tình trạng là giá trị cũ, giữ để đọc được máy đã lưu. */
+   *  16 tuổi, chỉ gửi kèm luận giải toàn bộ (`kemTinhTrang`). "co_doi", "tung_ket_hon" của tình trạng là giá trị cũ, giữ để đọc được máy đã lưu. */
   con_cai: z.enum(["chua_co", "con_nho", "con_lon"]).optional(),
   cong_viec: z.enum(["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"]).optional(),
   /** Người dùng nhập theo lịch nào; ngày/tháng/năm ở trên LUÔN là dương lịch (engine đổi). */

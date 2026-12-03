@@ -16,6 +16,7 @@ import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { KiemChungBai, ViSao } from "./HopNoiBat";
+import { ItLienQuan } from "./ItLienQuan";
 import { useChuBaoCao } from "./chu-bao-cao";
 import type { CauMau as CauMauT, HoaGiai, LaBanNghe as KieuLaBan, LuanHoi, Muc, NamMang, NguoiQuanh, TraLoiThang } from "./kieu";
 
@@ -391,6 +392,11 @@ function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
           </div>
         )}
       </div>
+      <ItLienQuan so={hg.it_lien_quan?.length ?? 0} testId="it-lien-quan-hoa-giai">
+        <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-fg-muted">
+          {(hg.it_lien_quan ?? []).map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-fg-faint" /><span>{x}</span></li>)}
+        </ul>
+      </ItLienQuan>
     </div>
   );
 }
@@ -401,7 +407,10 @@ export function LuanHoiDau({ lh, moDun, chuong, thuatNgu }: { lh: LuanHoi; moDun
   const { c: chu } = useChuBaoCao();
   return (
     <div data-testid="lh-dau">
-      <KhoiTraLoi ds={lh.tra_loi} thuatNgu={thuatNgu} />
+      <KhoiTraLoi ds={lh.tra_loi.filter((t) => !t.it_lien_quan)} thuatNgu={thuatNgu} />
+      <ItLienQuan so={lh.tra_loi.filter((t) => t.it_lien_quan).length} testId="it-lien-quan-tra-loi">
+        <KhoiTraLoi ds={lh.tra_loi.filter((t) => t.it_lien_quan)} thuatNgu={thuatNgu} />
+      </ItLienQuan>
       {lh.nghe && <LaBanNghe nghe={lh.nghe} moDun={moDun} />}
       {lh.nguoi.length > 0 && (
         <div className="mt-5" data-testid="lh-nguoi">

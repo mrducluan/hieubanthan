@@ -20,6 +20,7 @@ import { BieuDoNguHanh, DaiVanHaiCach, ThanhThan } from "./BieuDoBatTu";
 import { DongMuoiNam } from "./DongMuoiNam";
 import { SaoLuuNam } from "./SaoLuuNam";
 import { HopNoiBat, KiemChungBai, ViSao } from "./HopNoiBat";
+import { ItLienQuan } from "./ItLienQuan";
 import { GiaoThoa } from "./GiaoThoa";
 import { XemCungLaSo } from "./XemCungLaSo";
 import { ChuQua } from "./ChuQua";
@@ -305,7 +306,8 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
 }) {
   const { c: chu } = useChuBaoCao();
   const hopHien = (c.hop ?? []).filter((h) => !h.dang_xem_lai);
-  const hop = hopHien.filter((h) => !thamChieu(h));
+  const hop = hopHien.filter((h) => !thamChieu(h) && !h.it_lien_quan);
+  const hopGap = hopHien.filter((h) => !thamChieu(h) && h.it_lien_quan);
   const thamChieuDs = hopHien.filter((h) => thamChieu(h));
   // engine đặt câu tóm tắt làm đoạn đầu (cho lời mời SAO-2 + diễn đạt AI) — đã hiện to ở đầu chương, không lặp lại.
   const doan = c.doan.filter((d) => d !== c.tom_tat);
@@ -386,6 +388,11 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
             <HopNoiBat hop={c.loi_hoan_canh} thuatNgu={c.thuat_ngu} />
           </div>
         )}
+        <ItLienQuan so={hopGap.length} testId="it-lien-quan-hop">
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} />)}
+          </div>
+        </ItLienQuan>
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
         {c.cach_doc && ((c.cach_doc.the?.length ?? 0) > 0 || (c.cach_doc.tai && (c.cach_doc.so_the ?? 0) > 0))
           ? <CachDoc cd={c.cach_doc} gnk={c.goc_nhin_khac} chuong={c.ma} moDun={moDun} thuatNgu={c.thuat_ngu} />

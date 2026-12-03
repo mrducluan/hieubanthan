@@ -20,6 +20,7 @@ from app.kb.loi import L
 
 import datetime as dt
 import itertools
+import re
 from pathlib import Path
 
 from app.luangiai import doi_song_khuon as kh
@@ -31,7 +32,10 @@ MUC = ("thuan", "can_bang", "can_chu_dong")
 NHOM = ("t18_24", "t25_44", "t45_59", "t60")
 TINH_TRANG = ("doc_than", "co_doi", "chua_noi")       # khoá của bảng lời theo tuổi (EN-2 mục 5)
 # HC-2 (2026-12-03): người dùng TỰ khai thêm (không suy đoán) — chỉ đi qua lượt gọi, không ghi ra đầu ra.
-TINH_TRANG_KHAI = ("doc_than", "hen_ho", "ket_hon", "tung_ket_hon", "co_doi")   # co_doi: giá trị cũ của máy người dùng
+TINH_TRANG_KHAI = ("doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi")
+# Giá trị cũ của máy người dùng: co_doi (EN-2), tung_ket_hon (HC-2 — gộp ly hôn và goá; HC-2c tách hai). Vẫn đọc được.
+# ly_hon dùng lời của tung_ket_hon khi KB chưa có lời riêng (cùng hoàn cảnh: đi bước nữa).
+_THAY_THE = {"ly_hon": "tung_ket_hon"}
 CON_CAI = ("chua_co", "con_nho", "con_lon")
 CONG_VIEC = ("di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu")
 _KHAI = {"tinh_trang": TINH_TRANG_KHAI, "con_cai": CON_CAI, "cong_viec": CONG_VIEC}
@@ -84,6 +88,14 @@ def khai(nguon: dict | str | None, tuoi: int | None = None) -> dict:
     return k
 
 
+def _lay(bang: dict | None, gia_tri: str | None):
+    """Mục của bảng KB theo giá trị tự khai, có lời thay thế (ly_hon → tung_ket_hon)."""
+    if not bang or not gia_tri:
+        return None
+    o = bang.get(gia_tri)
+    return o if o is not None else bang.get(_THAY_THE.get(gia_tri, ""))
+
+
 def yeu_to(chuong: str, k: dict) -> str | None:
     """Giá trị tự khai quyết định lời của chương (một chương một yếu tố): tình yêu ← tình trạng; gia đình ← con cái, không
     khai thì tình trạng; công việc, tiền bạc ← công việc hiện tại; sức khoẻ ← không."""
@@ -100,7 +112,7 @@ def loi_khai(chuong: str, muc: str, nhom: str, k: dict) -> tuple[dict | None, bo
     """→ (lời, có_theo_khai). Giá trị có lời riêng ở `theo_khai` (không theo tuổi) thắng bảng theo tuổi; còn lại dùng bảng
     cũ (độc thân / có đôi / chưa nói)."""
     v = yeu_to(chuong, k)
-    rieng = (_kb().get("theo_khai") or {}).get(chuong, {}).get(v or "", {}).get(muc)
+    rieng = (_lay((_kb().get("theo_khai") or {}).get(chuong), v) or {}).get(muc)
     if rieng:
         return rieng, True
     tt = k.get("tinh_trang") if chuong in CHUONG_THEO_TINH_TRANG else None
@@ -191,7 +203,7 @@ def sap_cau(chuong_ds: list[dict], k: dict) -> None:
         lh = c.get("luan_hoi") or {}
         if not lh.get("tra_loi"):
             continue
-        luat = (luat_kb.get(c["ma"]) or {}).get(k.get(_YEU_TO_CAU.get(c["ma"], "")) or "")
+        luat = _lay(luat_kb.get(c["ma"]), k.get(_YEU_TO_CAU.get(c["ma"], "")))
         if not luat:
             continue
         bo, truoc = set(luat.get("bo") or ()), list(luat.get("truoc") or ())
@@ -267,42 +279,48 @@ def _doi_tra_loi(t: dict, luat: dict) -> None:
         return
 
 
-def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | None = None) -> None:
+def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | None = None, tuoi: int | None = None) -> None:
     """HC-2b: sau lớp "Luận theo câu hỏi", cả bài nói theo điều người dùng tự khai (sửa tại chỗ) — không đổi nhãn, mức,
     hộp, mã kiểm chứng:
       · `khung_khai` của chương — một câu hướng dẫn đọc (vd độc thân: "người ấy" là người bạn đời sau này) — mọi ngôn ngữ;
       · câu trả lời đổi thì (đã cưới: hôn nhân hiện tại; từng kết hôn: duyên sau; con đã lớn…) — thay phần lời gốc KB,
         giữ dữ kiện riêng của lá số nối phía sau;
-      · thẻ người đổi tên / ẩn (nghỉ hưu: không thẻ "Sếp"); mục "Dân gian thường làm" không hợp hoàn cảnh bị bỏ."""
+      · thẻ người đổi tên / ẩn (nghỉ hưu: không thẻ "Sếp"); mục "Dân gian thường làm" không hợp hoàn cảnh bị bỏ.
+    HC-2c: cuối cùng gập phần ít liên quan + thay câu theo hoàn cảnh (`gap_theo_khai`; luật tuổi từ 50 áp cả khi không khai)."""
     if not k:
+        gap_theo_khai(chuong_ds, k, tuoi)
         return
     l = _kb().get("luan_theo_khai") or {}
     gia_tri = [k[x] for x in _KHOA_KHAI if k.get(x)]
     khung = l.get("khung") or {}
     for c in chuong_ds:
         v = yeu_to(c.get("ma", ""), k)
-        if v and (khung.get(c.get("ma", "")) or {}).get(v):
-            c["khung_khai"] = khung[c["ma"]][v]
+        if _lay(khung.get(c.get("ma", "")), v):
+            c["khung_khai"] = _lay(khung[c["ma"]], v)
         lh = c.get("luan_hoi")
         if not lh:
             continue
         for t in lh.get("tra_loi") or []:
             for gt in gia_tri:
-                _doi_tra_loi(t, (l.get("tra_loi") or {}).get(gt) or {})
-        bo = {m for gt in gia_tri for m in (l.get("bo_dan_gian") or {}).get(gt, ())}
+                _doi_tra_loi(t, _lay(l.get("tra_loi"), gt) or {})
+        bo = {m for gt in gia_tri for m in (_lay(l.get("bo_dan_gian"), gt) or ())}
         hg = lh.get("hoa_giai") or {}
         if bo and hg.get("dan_gian"):
             hg["dan_gian"] = [d for d in hg["dan_gian"] if _ma_dan_gian().get(d.get("loi", "")) not in bo]
     an: set[str] = set()
     ten: dict[str, str] = {}
     for gt in gia_tri:
-        for vai, o in ((l.get("nguoi") or {}).get(gt) or {}).items():
+        for vai, o in (_lay(l.get("nguoi"), gt) or {}).items():
             if o.get("an"):
                 an.add(vai)
             elif o.get("ten"):
                 ten[vai] = o["ten"]
-    if not (an or ten):
-        return
+    if an or ten:
+        _doi_nguoi(chuong_ds, an, ten, nguoi_quanh)
+    gap_theo_khai(chuong_ds, k, tuoi)
+
+
+def _doi_nguoi(chuong_ds: list[dict], an: set[str], ten: dict[str, str], nguoi_quanh: list[dict] | None) -> None:
     da: set[int] = set()
     for ds in [c["luan_hoi"]["nguoi"] for c in chuong_ds if (c.get("luan_hoi") or {}).get("nguoi")] + [nguoi_quanh or []]:
         for n in ds:
@@ -310,3 +328,82 @@ def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | Non
                 n["ten"] = ten[n["ma"]]
                 da.add(id(n))
         ds[:] = [n for n in ds if n.get("ma") not in an]
+
+
+# ------------------------------------------------------------------ HC-2c: gập phần ít liên quan, thay câu theo hoàn cảnh
+_DS_HOA_GIAI = ("phat_huy", "can_sua", "canh_bao")
+
+
+def _thay(chu: str, thay: list) -> str:
+    for cu, moi in thay:
+        if cu in chu:
+            chu = chu.replace(cu, moi)
+    return chu
+
+
+def luat_lech(k: dict, tuoi: int | None = None) -> list[tuple[str, dict]]:
+    """Các luật `lech_khai` áp cho điều người dùng tự khai (+ `_tuoi_50` theo tuổi tròn)."""
+    bang = _kb().get("lech_khai") or {}
+    ds = [(gt, o) for gt in (k.get(x) for x in _KHOA_KHAI) if gt for o in [_lay(bang, gt)] if o]
+    if tuoi is not None and tuoi >= 50 and bang.get("_tuoi_50"):
+        ds.append(("_tuoi_50", bang["_tuoi_50"]))
+    return ds
+
+
+def gap_theo_khai(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> None:
+    """HC-2c (sửa tại chỗ): trong các chương mà điều tự khai quyết lời (KB `lech_khai`):
+      · `thay` — đổi đúng câu nói theo hoàn cảnh khác (vd nghỉ hưu: "ngày nhận lương" → "ngày nhận lương hưu");
+      · `gap` — hộp / câu trả lời / dòng hoá giải còn nói về hoàn cảnh khác thì gắn `it_lien_quan` và dời xuống cuối
+        (dòng hoá giải dời sang `hoa_giai.it_lien_quan`); web gập dưới "Ít liên quan tới bạn lúc này".
+    Không xoá, không đổi mức, nhãn, mã kiểm chứng; câu hỏi đã đổi cách hỏi theo hoàn cảnh thì không gập (câu ấy đã nói
+    "sau này đi làm…")."""
+    luat = luat_lech(k, tuoi)
+    if not luat:
+        return
+    cau_kb = _kb().get("cau_theo_khai") or {}
+    doi_bat_ky = False
+    for c in chuong_ds:
+        ma = c.get("ma", "")
+        ls = [(gt, o) for gt, o in luat if ma in (o.get("chuong") or ())]
+        if not ls:
+            continue
+        thay_hg = [t for _gt, o in ls for t in (o.get("thay") or ())]
+        thay = [t for _gt, o in ls if not o.get("chi_hoa_giai") for t in (o.get("thay") or ())]
+        gap = sorted({g for _gt, o in ls for g in (o.get("gap") or ())}, key=len, reverse=True)
+        rx = re.compile("|".join(map(re.escape, gap)), re.I) if gap else None
+        trung = (lambda chu: bool(rx and rx.search(chu)))
+        if c.get("hop"):
+            for h in c["hop"]:
+                for f in ("tieu_de", "noi_dung"):
+                    if h.get(f):
+                        h[f] = _thay(h[f], thay)
+                if trung(f"{h.get('tieu_de', '')} {h.get('noi_dung', '')}"):
+                    h["it_lien_quan"] = True
+            c["hop"] = [h for h in c["hop"] if not h.get("it_lien_quan")] + [h for h in c["hop"] if h.get("it_lien_quan")]
+        lh = c.get("luan_hoi")
+        if not lh:
+            continue
+        doi_cau = {m for gt, _o in ls for m in ((_lay(cau_kb.get(ma), gt) or {}).get("doi_cau") or {})}
+        for t in lh.get("tra_loi") or []:
+            for f in ("tra_loi", "giai_thich"):
+                if t.get(f):
+                    t[f] = _thay(t[f], thay)
+            if t.get("ma") not in doi_cau and trung(f"{t.get('cau', '')} {t.get('tra_loi', '')}"):
+                t["it_lien_quan"] = True
+        if lh.get("tra_loi"):
+            lh["tra_loi"] = ([t for t in lh["tra_loi"] if not t.get("it_lien_quan")]
+                             + [t for t in lh["tra_loi"] if t.get("it_lien_quan")])
+        hg = lh.get("hoa_giai")
+        if hg:
+            it = list(hg.get("it_lien_quan") or ())
+            for loai in _DS_HOA_GIAI:
+                ds = [_thay(x, thay_hg) for x in hg.get(loai) or ()]
+                hg[loai] = [x for x in ds if not trung(x)]
+                it += [x for x in ds if trung(x)]
+            if it:
+                hg["it_lien_quan"] = it
+        doi_bat_ky = True
+    if doi_bat_ky and chuong_ds and chuong_ds[0].get("cau_mau"):
+        from app.luangiai import tuvi_luan_hoi as lhoi  # noqa: PLC0415 — tránh vòng import
+        chuong_ds[0].pop("cau_mau", None)
+        lhoi.dat_cau_mau(chuong_ds)            # câu mẫu D1 chép lại bản đã đổi lời

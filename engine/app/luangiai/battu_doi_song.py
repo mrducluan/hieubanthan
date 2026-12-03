@@ -1854,7 +1854,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     from app.luangiai import battu_luan_hoi as blh  # noqa: PLC0415 — tránh vòng import
     nguoi_quanh = blh.ap(ds, pt, cm, dong, tgb)
     hc.sap_cau(ds, khai)
-    hc.luan_theo_khai(ds, khai, nguoi_quanh)
+    hc.luan_theo_khai(ds, khai, nguoi_quanh, hc.tuoi_tron(sinh["lich"].date(), ngay_xem))
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})

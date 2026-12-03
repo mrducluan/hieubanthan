@@ -74,6 +74,8 @@ export const CHU_BAO_CAO = {
   "chuong_so": { nhom: K, nhan: "Tên chương trong dòng tham chiếu", mac_dinh: "chương {so} · {ten}", en: "chapter {so} · {ten}" },
   "doc_chuong": { nhom: K, nhan: "Nút đọc chương đang gập", mac_dinh: "Đọc chương này", en: "Read this chapter" },
   "diem_chinh": { nhom: K, nhan: "Số điểm chính (nút đọc chương)", mac_dinh: " · {so} điểm chính", en: " · {so} key points" },
+  "it_lien_quan": { nhom: K, nhan: "Mục gập phần ít liên quan ({so})", mac_dinh: "Ít liên quan tới bạn lúc này ({so})", en: "Less relevant to you right now ({so})" },
+  "it_lien_quan_ghi_chu": { nhom: K, nhan: "Ghi chú mục gập", toi_da: 200, mac_dinh: "Lá số vẫn nói những điều này; bài gập lại vì không hợp hoàn cảnh bạn đã khai. Mở ra nếu muốn đọc.", en: "Your chart still says these things; they are folded because they don't fit the situation you described. Open to read." },
   "voi_ban": { nhom: K, nhan: "Nhãn lời theo hoàn cảnh", mac_dinh: "Với bạn lúc này", en: "For you right now" },
   "voi_ban_mau": { nhom: K, nhan: "Nhãn lời hoàn cảnh chép ở chương 1 ({chuong})", mac_dinh: "Với bạn lúc này · trích chương {chuong}", en: "For you right now · from the {chuong} chapter" },
   "khai_da": { nhom: K, nhan: "Dòng chương 1: bài đã chỉnh theo điều khai", mac_dinh: "Bài đọc này đã chọn lời theo hoàn cảnh bạn khai:", en: "This reading picks its advice for the situation you shared:" },

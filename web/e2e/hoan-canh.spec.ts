@@ -102,3 +102,15 @@ test("HC-2b: lựa chọn không hợp tuổi bị ẩn (24 tuổi không có \"
   await expect(page.getByLabel("Con cái").locator('option[value="con_lon"]')).toHaveCount(0);
   await expect(page.getByLabel("Con cái").locator('option[value="con_nho"]')).toHaveCount(1);
 });
+
+test("HC-2c: có \"Đã ly hôn, ly thân\" và \"Goá\"; máy đã lưu \"Đã từng kết hôn\" vẫn đọc được và được nhắc chọn lại", async ({ page }) => {
+  await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "tung_ket_hon" });
+  await page.goto("/tu-vi");
+  const tt = page.getByLabel("Tình trạng hôn nhân");
+  await expect(tt).toHaveValue("tung_ket_hon");
+  await expect(page.getByTestId("tinh-trang-cu")).toContainText("Goá");
+  await expect(tt.locator('option[value="ly_hon"]')).toHaveCount(1);
+  await expect(tt.locator('option[value="goa"]')).toHaveCount(1);
+  await tt.selectOption("goa");
+  await expect(tt.locator('option[value="tung_ket_hon"]')).toHaveCount(0);
+});

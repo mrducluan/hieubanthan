@@ -570,6 +570,20 @@
      "tieu_de": "Đã đi qua một cuộc hôn nhân, mảng này cần nhẹ tay với chính mình",
      "noi_dung": "Đừng tự trách; nỗi buồn còn nặng thì nói chuyện với người tin cậy hoặc chuyên gia tâm lý, mối mới không cần vội."
     }
+   },
+   "goa": {
+    "thuan": {
+     "tieu_de": "Sau mất mát, lòng bạn vẫn còn chỗ cho niềm vui",
+     "noi_dung": "Giữ những cuộc hẹn nhỏ với bạn bè, người thân; chuyện có người đi cùng hay không là tuỳ bạn, không ai giục được."
+    },
+    "can_bang": {
+     "tieu_de": "Đã mất người bạn đời: chăm mình trước, chuyện khác để sau",
+     "noi_dung": "Giữ giờ ăn, giờ ngủ đều; ngày nào nhớ nhiều thì gọi cho một người thân thiết thay vì ở một mình."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Đã mất người bạn đời, mảng này cần được nâng đỡ",
+     "noi_dung": "Đừng gánh nỗi buồn một mình; nói chuyện với người tin cậy, hoặc chuyên gia tâm lý nếu nhiều tuần liền khó ngủ, khó ăn."
+    }
    }
   },
   "gia_dinh": {
@@ -655,6 +669,20 @@
     "can_chu_dong": {
      "tieu_de": "Con đã lớn, chuyện nhà cần khéo: lùi một bước để con gần lại",
      "noi_dung": "Bớt nhắc chuyện cũ, bớt so sánh; chuyện tiền bạc với con nên rõ ràng như với người lớn khác."
+    }
+   },
+   "goa": {
+    "thuan": {
+     "tieu_de": "Sau mất mát, nhà vẫn là chỗ dựa của bạn",
+     "noi_dung": "Nói với người thân bạn cần gì; để họ giúp những việc bạn chưa quen làm một mình."
+    },
+    "can_bang": {
+     "tieu_de": "Sau mất mát: sắp lại nếp nhà từng việc một",
+     "noi_dung": "Giấy tờ, chi tiêu, việc nhà chia lại cho vừa sức; việc nào cần người khác giúp thì nói sớm."
+    },
+    "can_chu_dong": {
+     "tieu_de": "Sau mất mát, chuyện nhà cần nhiều kiên nhẫn",
+     "noi_dung": "Giấy tờ, tài sản hỏi luật sư cho rõ ràng; với người thân, nói ít mà đều, việc lớn để qua một thời gian rồi hãy quyết."
     }
    }
   },
@@ -863,6 +891,23 @@
     },
     "bo": [
      "ben"
+    ]
+   },
+   "goa": {
+    "truoc": [
+     "nguoi_ay"
+    ],
+    "doi_cau": {
+     "som_muon": "Tình duyên sau này của tôi có lận đận không?",
+     "hanh_phuc": "Nếu sau này có người đi cùng, hôn nhân có hạnh phúc không?",
+     "nguoi_ay": "Người có thể đi cùng tôi sau này là người thế nào?"
+    },
+    "voi_ban": {
+     "nguoi_ay": "Bạn đã mất người bạn đời: phần này chỉ nói về người có thể đi cùng bạn sau này, nếu bạn muốn; không có gì phải vội."
+    },
+    "bo": [
+     "ben",
+     "nguoi_thu_ba"
     ]
    }
   },
@@ -1113,18 +1158,36 @@
       "gt": "Đừng so con với người khác; nói điều bạn lo một lần cho rõ rồi để con tự quyết."
      }
     }
+   },
+   "goa": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Không lận đận. Nếu bạn muốn đi bước nữa, duyên đến thuận; sớm hay muộn tuỳ lúc bạn sẵn sàng.",
+      "gt": "Gặp người hợp thì cứ tìm hiểu kỹ, không cần vội."
+     },
+     "muon_thi_ben": {
+      "tl": "Duyên sau đến chậm mà chắc: người hợp thường xuất hiện khi bạn đã ổn định lại cuộc sống.",
+      "gt": "Đừng tiến tới chỉ vì sợ một mình; cho mối mới đủ thời gian."
+     },
+     "lan_dan": {
+      "tl": "Có lận đận. Đường tình sau của bạn nhiều khúc quanh, nên đi chậm và tìm hiểu kỹ.",
+      "gt": "Lận đận không phải vì bạn kém duyên; cho mối mới đi qua vài mùa rồi mới quyết."
+     }
+    }
    }
   },
   "khung": {
    "tinh_cam": {
     "doc_than": "Bạn đang độc thân: chỗ nào bài nói \"người ấy\", \"vợ / chồng\" là người bạn đời sau này.",
     "hen_ho": "Bạn đang tìm hiểu: chỗ nào bài nói \"người ấy\" là người bạn đang quen, hoặc người bạn chọn đi cùng lâu dài.",
-    "tung_ket_hon": "Bạn đã đi qua một cuộc hôn nhân: chỗ nào bài nói \"người ấy\" là người đi cùng bạn ở chặng sau; bài không nói lại chuyện đã qua."
+    "tung_ket_hon": "Bạn đã đi qua một cuộc hôn nhân: chỗ nào bài nói \"người ấy\" là người đi cùng bạn ở chặng sau; bài không nói lại chuyện đã qua.",
+    "goa": "Bạn đã mất người bạn đời: chỗ nào bài nói \"người ấy\" là người có thể đi cùng bạn sau này, nếu bạn muốn; bài không nói về người đã mất."
    },
    "gia_dinh": {
     "chua_co": "Bạn chưa có con: phần nói về con cái là chuyện khi bạn có con, nếu bạn muốn.",
     "con_lon": "Con bạn đã lớn: phần nói về nuôi dạy con hãy đọc như cách hai thế hệ hiểu nhau.",
-    "doc_than": "Bạn chưa lập gia đình: phần nói về con cái, nếu bạn chưa có con, là chuyện sau này."
+    "doc_than": "Bạn chưa lập gia đình: phần nói về con cái, nếu bạn chưa có con, là chuyện sau này.",
+    "goa": "Bạn đã mất người bạn đời: phần nói về việc nhà là cách sắp lại nếp nhà cho vừa sức, không phải lời trách ai."
    },
    "su_nghiep": {
     "di_hoc": "Bạn đang đi học: phần nói về sếp, đồng nghiệp, chỗ làm là cho lúc bạn đi làm; phần về học hành dùng được ngay.",
@@ -1172,6 +1235,11 @@
     "con": {
      "ten": "Con cái sau này"
     }
+   },
+   "goa": {
+    "phoi_ngau": {
+     "ten": "Người có thể đi cùng bạn sau này"
+    }
    }
   },
   "bo_dan_gian": {
@@ -1196,7 +1264,355 @@
    ],
    "di_hoc": [
     "gio_to"
+   ],
+   "goa": [
+    "truoc_cuoi",
+    "cuoi_muon",
+    "hai_le"
    ]
+  }
+ },
+ "lech_khai": {
+  "_ghi_chu": "HC-2c (2026-12-03): theo điều người dùng TỰ KHAI. `thay`: [câu cũ, câu mới] thay đúng chuỗi trong hộp, câu trả lời, hoá giải (chỉ đổi cách nói cho hợp hoàn cảnh, giữ ý theo lá số). `gap`: cụm báo phần nói về hoàn cảnh khác — hộp / câu trả lời / dòng hoá giải còn chứa cụm này SAU khi thay thì gập xuống mục \"Ít liên quan tới bạn lúc này\" (không xoá, không đổi mức, không đổi mã). Câu hỏi đã đổi cách hỏi theo hoàn cảnh thì không gập. `_tuoi_50`: theo tuổi tròn từ 50 (không theo điều khai). Nháp chờ chủ dự án duyệt. `chi_hoa_giai`: chỉ áp ở dòng hoá giải (câu trả lời cho câu hỏi về cha mẹ giữ nguyên).",
+  "nghi_huu": {
+   "chuong": [
+    "su_nghiep",
+    "tien_bac"
+   ],
+   "gap": [
+    "sếp",
+    "cấp trên",
+    "đồng nghiệp",
+    "cấp dưới",
+    "thăng tiến",
+    "thăng chức",
+    "tăng lương",
+    "nhảy việc",
+    "đổi việc",
+    "đổi nghề",
+    "chỗ làm",
+    "lên vị trí",
+    "vị trí cao",
+    "cất nhắc",
+    "hạn chót",
+    "xin việc",
+    "tổ chức có quy trình",
+    "vị trí"
+   ],
+   "thay": [
+    [
+     "ngày nhận lương",
+     "ngày nhận lương hưu"
+    ],
+    [
+     "nhận lương xong",
+     "nhận lương hưu xong"
+    ],
+    [
+     "Mỗi lần nhận lương",
+     "Mỗi lần nhận lương hưu"
+    ],
+    [
+     "nhận lương là",
+     "nhận lương hưu là"
+    ],
+    [
+     "giữ quan hệ tốt với cấp trên và đồng nghiệp, cập nhật kỹ năng; không bỏ việc khi chưa có chỗ mới",
+     "giữ nhịp sinh hoạt đều, chỉ nhận việc vừa sức; việc làm thêm hay việc góp sức nào nặng quá thì bớt lại"
+    ],
+    [
+     "làm rõ phần việc của mình với cấp trên, ghi lại kết quả đã làm; nếu muốn đổi việc thì tìm chỗ mới trước rồi mới nghỉ",
+     "chọn ít việc mà làm cho đến nơi; nhận lời giúp ai thì nói rõ làm được đến đâu"
+    ],
+    [
+     "Đừng so tuổi nghề với người khác; mỗi lần đổi việc, giữ lại một kỹ năng mang theo được.",
+     "Đừng so mình với người khác; giữ lại một kỹ năng bạn thích và dùng nó đều mỗi tuần."
+    ],
+    [
+     "Chọn chỗ làm cho bạn dùng đúng sở trường mỗi ngày, kể cả khi lương ban đầu thấp hơn một chút.",
+     "Chọn việc làm thêm hay việc góp sức cho bạn dùng đúng sở trường, kể cả khi không có thù lao."
+    ],
+    [
+     "Không có chỗ vướng lớn; điều cần tránh là ngồi yên quá lâu ở một vị trí.",
+     "Không có chỗ vướng lớn; điều cần tránh là ngồi yên quá lâu, bỏ hết việc tay chân lẫn việc đầu óc."
+    ],
+    [
+     "Đi xa lập nghiệp với bạn vất vả hơn ở gần: muốn đi thì chuẩn bị quỹ dự phòng và đường lùi.",
+     "Đi xa ở lâu với bạn vất vả hơn ở gần: muốn đi thì chuẩn bị quỹ dự phòng và người quen ở nơi đến."
+    ],
+    [
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; chuyện chỗ làm ghi ra giấy trước khi rời bàn.",
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; điều còn bận lòng ghi ra giấy trước khi đi ngủ."
+    ],
+    [
+     "người lớn tuổi hoặc cấp trên",
+     "người lớn tuổi hoặc bạn làm cũ"
+    ]
+   ]
+  },
+  "di_hoc": {
+   "chuong": [
+    "su_nghiep",
+    "tien_bac"
+   ],
+   "gap": [
+    "tăng lương",
+    "thăng tiến",
+    "thăng chức",
+    "xét tăng"
+   ],
+   "thay": [
+    [
+     "ngày nhận lương",
+     "ngày tiền tháng"
+    ],
+    [
+     "nhận lương xong",
+     "có tiền tháng"
+    ],
+    [
+     "Mỗi lần nhận lương",
+     "Mỗi lần có tiền tháng"
+    ],
+    [
+     "nhận lương là",
+     "có tiền tháng là"
+    ],
+    [
+     "giữ quan hệ tốt với cấp trên và đồng nghiệp, cập nhật kỹ năng; không bỏ việc khi chưa có chỗ mới",
+     "học đều, giữ lịch học và thực tập; việc làm thêm không để lấn giờ học"
+    ],
+    [
+     "làm rõ phần việc của mình với cấp trên, ghi lại kết quả đã làm; nếu muốn đổi việc thì tìm chỗ mới trước rồi mới nghỉ",
+     "chốt mục tiêu của học kỳ, ghi lại điều đã làm được; muốn đổi ngành thì hỏi kỹ người đi trước rồi mới quyết"
+    ],
+    [
+     "Đừng so tuổi nghề với người khác; mỗi lần đổi việc, giữ lại một kỹ năng mang theo được.",
+     "Đừng so mình với bạn cùng lớp; học được kỹ năng nào thì giữ lấy, sau này đi đâu cũng mang theo được."
+    ],
+    [
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; chuyện chỗ làm ghi ra giấy trước khi rời bàn.",
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; bài còn dang dở ghi ra giấy trước khi gấp sách."
+    ]
+   ]
+  },
+  "tim_viec": {
+   "chuong": [
+    "su_nghiep",
+    "tien_bac"
+   ],
+   "gap": [
+    "tăng lương",
+    "xét tăng"
+   ],
+   "thay": [
+    [
+     "ngày nhận lương",
+     "ngày tiền về"
+    ],
+    [
+     "nhận lương xong",
+     "có tiền về"
+    ],
+    [
+     "Mỗi lần nhận lương",
+     "Mỗi lần có tiền về"
+    ],
+    [
+     "nhận lương là",
+     "có tiền về là"
+    ],
+    [
+     "giữ quan hệ tốt với cấp trên và đồng nghiệp, cập nhật kỹ năng; không bỏ việc khi chưa có chỗ mới",
+     "mỗi tuần gửi vài hồ sơ đúng sở trường, giữ liên lạc với người làm cùng cũ; việc tạm thì nhận nhưng giữ giờ tìm việc chính"
+    ],
+    [
+     "làm rõ phần việc của mình với cấp trên, ghi lại kết quả đã làm; nếu muốn đổi việc thì tìm chỗ mới trước rồi mới nghỉ",
+     "ghi lại kết quả các việc đã làm để đưa vào hồ sơ; chưa thấy chỗ hợp thì đừng nhận việc chỉ vì sốt ruột"
+    ],
+    [
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; chuyện chỗ làm ghi ra giấy trước khi rời bàn.",
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; hồ sơ đã gửi ghi ra giấy để theo dõi."
+    ]
+   ]
+  },
+  "kinh_doanh": {
+   "chuong": [
+    "su_nghiep",
+    "tien_bac"
+   ],
+   "gap": [
+    "tăng lương",
+    "thăng tiến",
+    "thăng chức",
+    "xin việc"
+   ],
+   "thay": [
+    [
+     "ngày nhận lương",
+     "ngày tiền về"
+    ],
+    [
+     "nhận lương xong",
+     "có tiền về"
+    ],
+    [
+     "Mỗi lần nhận lương",
+     "Mỗi lần có tiền về"
+    ],
+    [
+     "nhận lương là",
+     "có tiền về là"
+    ],
+    [
+     "giữ quan hệ tốt với cấp trên và đồng nghiệp, cập nhật kỹ năng; không bỏ việc khi chưa có chỗ mới",
+     "giữ quan hệ tốt với khách và người làm cùng, xem lại sổ sách; chưa chắc thì đừng mở rộng"
+    ],
+    [
+     "làm rõ phần việc của mình với cấp trên, ghi lại kết quả đã làm; nếu muốn đổi việc thì tìm chỗ mới trước rồi mới nghỉ",
+     "làm rõ phần việc với người cùng làm, ghi lại kết quả đã làm; muốn đổi hướng kinh doanh thì thử nhỏ trước"
+    ],
+    [
+     "Đừng so tuổi nghề với người khác; mỗi lần đổi việc, giữ lại một kỹ năng mang theo được.",
+     "Đừng so mình với người cùng nghề; mỗi lần đổi hướng, giữ lại một kỹ năng mang theo được."
+    ],
+    [
+     "Chọn chỗ làm cho bạn dùng đúng sở trường mỗi ngày, kể cả khi lương ban đầu thấp hơn một chút.",
+     "Chọn mảng kinh doanh cho bạn dùng đúng sở trường mỗi ngày, kể cả khi lãi ban đầu thấp hơn một chút."
+    ],
+    [
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; chuyện chỗ làm ghi ra giấy trước khi rời bàn.",
+     "Mỗi ngày chốt ba việc phải xong rồi nghỉ; chuyện cửa hàng ghi ra giấy trước khi về."
+    ]
+   ]
+  },
+  "doc_than": {
+   "chuong": [
+    "tinh_cam"
+   ],
+   "gap": [],
+   "thay": [
+    [
+     "Giữ quan hệ tốt với gia đình hai bên; lúc hai người căng, có người lớn nói đỡ một câu là qua.",
+     "Khi có đôi, giữ quan hệ tốt với gia đình hai bên; lúc hai người căng, có người lớn nói đỡ một câu là qua."
+    ],
+    [
+     "Giữ một việc hai người làm chung đều đặn, dù nhỏ như ăn tối cùng nhau; đừng để mỗi người một thế giới.",
+     "Khi có đôi, giữ một việc hai người làm chung đều đặn, dù nhỏ như ăn tối cùng nhau; đừng để mỗi người một thế giới."
+    ]
+   ]
+  },
+  "ket_hon": {
+   "chuong": [
+    "tinh_cam"
+   ],
+   "gap": [],
+   "thay": [
+    [
+     "Thế hôn nhân của bạn dễ dang dở ở lần đầu: tránh cưới sớm, cưới vội hoặc cưới vì áp lực gia đình.",
+     "Thế hôn nhân của bạn dễ có sóng gió: việc lớn trong nhà bàn chậm, đừng quyết lúc đang giận hoặc vì áp lực gia đình."
+    ],
+    [
+     "Cưới trước khi hai người đi qua một lần khó khăn chung là điều nên tránh với lá số này.",
+     "Việc lớn của hai người nên chờ qua lúc khó khăn chung rồi hãy quyết."
+    ]
+   ]
+  },
+  "tung_ket_hon": {
+   "chuong": [
+    "tinh_cam"
+   ],
+   "gap": [
+    "dang dở ở lần đầu"
+   ],
+   "thay": [
+    [
+     "Giữ quan hệ tốt với gia đình hai bên; lúc hai người căng, có người lớn nói đỡ một câu là qua.",
+     "Nếu đi bước nữa, giữ quan hệ tốt với gia đình hai bên; lúc hai người căng, có người lớn nói đỡ một câu là qua."
+    ]
+   ]
+  },
+  "goa": {
+   "chuong": [
+    "tinh_cam"
+   ],
+   "gap": [
+    "dang dở ở lần đầu",
+    "cưới cho kịp tuổi"
+   ],
+   "thay": [
+    [
+     "Giữ quan hệ tốt với gia đình hai bên; lúc hai người căng, có người lớn nói đỡ một câu là qua.",
+     "Nếu sau này có người đi cùng, giữ quan hệ tốt với gia đình hai bên; lúc căng, có người lớn nói đỡ một câu là qua."
+    ],
+    [
+     "Cưới trước khi hai người đi qua một lần khó khăn chung là điều nên tránh với lá số này.",
+     "Nếu sau này có người đi cùng, chờ hai người qua một lần khó khăn chung rồi hãy tính chuyện cưới."
+    ]
+   ]
+  },
+  "con_nho": {
+   "chuong": [
+    "gia_dinh"
+   ],
+   "gap": [
+    "giai đoạn có con"
+   ],
+   "thay": [
+    [
+     "Nên lên kế hoạch sớm cho giai đoạn có con, cả về công việc lẫn tài chính.",
+     "Nên sắp lịch công việc và chi tiêu theo từng giai đoạn lớn của con."
+    ]
+   ]
+  },
+  "con_lon": {
+   "chuong": [
+    "gia_dinh"
+   ],
+   "gap": [
+    "bài vở",
+    "trường lớp",
+    "giai đoạn có con"
+   ],
+   "thay": [
+    [
+     "Mỗi tuần dành một buổi xem bài vở hoặc hỏi chuyện trường lớp của con, ghi lại điều con kể.",
+     "Mỗi tuần hỏi chuyện con một lần, nghe con kể việc học, việc làm mà không vội góp ý."
+    ]
+   ]
+  },
+  "chua_co": {
+   "chuong": [
+    "gia_dinh"
+   ],
+   "gap": [
+    "dạy con",
+    "nuôi con",
+    "với con",
+    "cho con",
+    "của con",
+    "con cái",
+    "con trẻ",
+    "con lớn"
+   ],
+   "thay": []
+  },
+  "_tuoi_50": {
+   "chuong": [
+    "gia_dinh"
+   ],
+   "gap": [],
+   "thay": [
+    [
+     "Việc lớn hỏi ý người lớn trong nhà trước; họ cho bạn góc nhìn bạn chưa có.",
+     "Việc lớn bàn với người thân trước; mỗi người trong nhà cho bạn một góc nhìn bạn chưa có."
+    ],
+    [
+     "Điều nên làm là hỏi ý cha mẹ ở các việc lớn và có mặt khi cha mẹ cần.",
+     "Điều nên làm là có mặt khi người lớn trong họ cần, và bàn việc lớn với người thân trước."
+    ]
+   ],
+   "chi_hoa_giai": true
   }
  }
 }

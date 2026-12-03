@@ -236,7 +236,7 @@
 | Liên mảng · kỹ thuật | `go_nut_doi_song_kb.json` |  | Ban biên tập soạn | Chặng 1: 4 mạch gỡ nút đời sống. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap |
 | Liên mảng · kỹ thuật | `goc_nhin.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` |  | Ban biên tập soạn |  |
-| Liên mảng · kỹ thuật | `hoan_canh_kb.json` |  | Ban biên tập soạn |  |
+| Liên mảng · kỹ thuật | `hoan_canh_kb.json` |  | Ban biên tập soạn | EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) là nháp chờ chủ dự án duyệt trên trang rà |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |

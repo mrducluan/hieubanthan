@@ -565,6 +565,20 @@
      "tieu_de": "After a past marriage, this area asks you to be gentle with yourself",
      "noi_dung": "Don't blame yourself; if the sadness is still heavy, talk to someone you trust or a counsellor, and don't rush anything new."
     }
+   },
+   "goa": {
+    "thuan": {
+     "tieu_de": "After a loss, there is still room in your life for joy",
+     "noi_dung": "Keep small plans with friends and family; whether someone walks with you again is your choice alone."
+    },
+    "can_bang": {
+     "tieu_de": "You have lost your spouse: look after yourself first, the rest can wait",
+     "noi_dung": "Keep regular meal and sleep times; on days you miss them most, call someone close instead of staying alone."
+    },
+    "can_chu_dong": {
+     "tieu_de": "You have lost your spouse; this area needs support",
+     "noi_dung": "Don't carry the grief alone; talk with someone you trust, or a counsellor if sleep and appetite stay hard for weeks."
+    }
    }
   },
   "gia_dinh": {
@@ -650,6 +664,20 @@
     "can_chu_dong": {
      "tieu_de": "Grown-up children, home life needs tact: step back so they can come closer",
      "noi_dung": "Bring up the past less and compare less; keep money matters with them as clear as with any adult."
+    }
+   },
+   "goa": {
+    "thuan": {
+     "tieu_de": "After a loss, home is still a place to lean on",
+     "noi_dung": "Tell your family what you need; accepting help is also a way to stay close."
+    },
+    "can_bang": {
+     "tieu_de": "After a loss: reset the household one task at a time",
+     "noi_dung": "Rearrange paperwork, spending and chores to what you can manage; ask early for help where you need it."
+    },
+    "can_chu_dong": {
+     "tieu_de": "After a loss, home matters need patience",
+     "noi_dung": "Ask a lawyer to make paperwork and assets clear; with relatives, talk little but often, and leave big decisions for a while."
     }
    }
   },
@@ -808,12 +836,14 @@
    "tinh_cam": {
     "doc_than": "You are single: wherever the reading says \"your partner\" or \"spouse\", read it as a future partner.",
     "hen_ho": "You are dating: wherever the reading says \"your partner\", read it as the person you are seeing or will marry.",
-    "tung_ket_hon": "You have been married before: wherever the reading says \"your partner\", read it as the person who may walk with you next; it does not judge what has passed."
+    "tung_ket_hon": "You have been married before: wherever the reading says \"your partner\", read it as the person who may walk with you next; it does not judge what has passed.",
+    "goa": "You have lost your spouse: wherever the reading says \"your partner\", read it as someone who may walk with you later, if you wish; it does not speak about the person you lost."
    },
    "gia_dinh": {
     "chua_co": "You have no children yet: the parts about children are for if and when you have them.",
     "con_lon": "Your children are grown: read the parenting parts as how two generations understand each other.",
-    "doc_than": "You are not married: the parts about children, if you have none yet, are for later."
+    "doc_than": "You are not married: the parts about children, if you have none yet, are for later.",
+    "goa": "You have lost your spouse: the parts about the household are ways to reset home life at your own pace, not blame on anyone."
    },
    "su_nghiep": {
     "di_hoc": "You are studying: the parts about bosses, colleagues and workplaces are for when you start working; the study parts apply now.",
@@ -826,5 +856,6 @@
     "nghi_huu": "You are retired: wherever the reading says \"a month's salary\", read it as your pension or monthly income."
    }
   }
- }
+ },
+ "lech_khai": null
 }

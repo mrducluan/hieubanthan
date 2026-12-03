@@ -457,8 +457,10 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
                       <option value="doc_than">{g("hs.doc_than")}</option>
                       <option value="hen_ho">{g("hs.hen_ho")}</option>
                       <option value="ket_hon">{g("hs.ket_hon")}</option>
-                      <option value="tung_ket_hon">{g("hs.tung_ket_hon")}</option>
-                      {/* giá trị cũ của máy đã lưu trước HC-2 — chỉ hiện để không mất lựa chọn; người dùng chọn lại cho rõ hơn */}
+                      <option value="ly_hon">{g("hs.ly_hon")}</option>
+                      <option value="goa">{g("hs.goa")}</option>
+                      {/* giá trị cũ của máy đã lưu (co_doi trước HC-2, tung_ket_hon trước HC-2c) — chỉ hiện để không mất lựa chọn */}
+                      {tinhTrang === "tung_ket_hon" && <option value="tung_ket_hon">{g("hs.tung_ket_hon")}</option>}
                       {tinhTrang === "co_doi" && <option value="co_doi">{g("hs.co_doi")}</option>}
                     </Select>
                   </div>
@@ -484,6 +486,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
                   </div>
                 </div>
                 {tinhTrang === "co_doi" && <p className="text-xs text-gold" data-testid="tinh-trang-cu">{g("hs.co_doi_chon_lai")}</p>}
+                {tinhTrang === "tung_ket_hon" && <p className="text-xs text-gold" data-testid="tinh-trang-cu">{g("hs.tung_ket_hon_chon_lai")}</p>}
                 <p className="text-xs text-fg-faint" data-testid="tinh-trang-ghi-chu">{g("hs.tinh_trang_ghi_chu")}</p>
               </div>
             )}

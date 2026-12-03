@@ -85,7 +85,7 @@ class TuanTrietInput(BaseModel):
     gio_ty: Literal["da_ty", "sang_ngay"] = "da_ty"
     # EN-2 mục 5: tình trạng NGƯỜI DÙNG TỰ CHỌN (không suy đoán), chỉ để chọn lời ở chương tình yêu / gia đình; không lưu.
     # HC-2 (chủ dự án 2026-12-03): thêm "đang tìm hiểu", "đã kết hôn", "đã từng kết hôn"; "co_doi" giữ cho máy đã lưu trước.
-    tinh_trang: Literal["doc_than", "hen_ho", "ket_hon", "tung_ket_hon", "co_doi"] | None = None
+    tinh_trang: Literal["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"] | None = None
     # HC-2: con cái + công việc hiện tại NGƯỜI DÙNG TỰ KHAI — chỉ chọn lời "Với bạn lúc này" + sắp câu hỏi, không lưu, không ra đầu ra.
     con_cai: Literal["chua_co", "con_nho", "con_lon"] | None = None
     cong_viec: Literal["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"] | None = None

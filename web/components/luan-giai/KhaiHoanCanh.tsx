@@ -12,7 +12,7 @@ import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
 import { khaiHoanCanh, useHoSo, type HoSo } from "@/lib/hoso";
 
 const NHAN: Record<string, string> = {
-  doc_than: "hs.doc_than", hen_ho: "hs.hen_ho", ket_hon: "hs.ket_hon", tung_ket_hon: "hs.tung_ket_hon", co_doi: "hs.co_doi",
+  doc_than: "hs.doc_than", hen_ho: "hs.hen_ho", ket_hon: "hs.ket_hon", ly_hon: "hs.ly_hon", goa: "hs.goa", tung_ket_hon: "hs.tung_ket_hon", co_doi: "hs.co_doi",
   chua_co: "hs.chua_co_con", con_nho: "hs.con_nho", con_lon: "hs.con_lon",
   di_hoc: "hs.di_hoc", lam_cong: "hs.lam_cong", kinh_doanh: "hs.kinh_doanh", tim_viec: "hs.tim_viec", nghi_huu: "hs.nghi_huu",
 };

@@ -1559,7 +1559,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     nguoi_quanh = lhoi.ap(ds, ls, cc, dong, tgb, nam_am_xem, nam_am_sinh, vh["tuoi_mu"], sinh.get("gioi_tinh"), sl,
                           tuoi_tron=hc.tuoi_tron(sinh["ngay"], ngay_xem))
     hc.sap_cau(ds, khai)
-    hc.luan_theo_khai(ds, khai, nguoi_quanh)
+    hc.luan_theo_khai(ds, khai, nguoi_quanh, hc.tuoi_tron(sinh["ngay"], ngay_xem))
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})

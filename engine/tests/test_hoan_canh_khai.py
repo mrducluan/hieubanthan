@@ -50,8 +50,8 @@ def _theo_khai(kb: dict):
 
 def test_kb_theo_khai_du_moi_to_hop():
     tk = hc._kb()["theo_khai"]
-    can = {"tinh_cam": {"hen_ho", "ket_hon", "tung_ket_hon"},
-           "gia_dinh": {"hen_ho", "ket_hon", "tung_ket_hon", *hc.CON_CAI},
+    can = {"tinh_cam": {"hen_ho", "ket_hon", "tung_ket_hon", "goa"},
+           "gia_dinh": {"hen_ho", "ket_hon", "tung_ket_hon", "goa", *hc.CON_CAI},
            "su_nghiep": set(hc.CONG_VIEC), "tien_bac": set(hc.CONG_VIEC)}
     assert {k: set(v) for k, v in tk.items()} == can
     for ch, gt, _m, _o in _theo_khai(hc._kb()):
@@ -104,7 +104,7 @@ def test_kb_cau_theo_khai_chi_tro_ma_co_that():
 
 # ------------------------------------------------------------------ chọn lời
 def test_khai_loc_gia_tri_la():
-    assert hc.khai({"tinh_trang": "goa", "con_cai": "con_nho", "cong_viec": "x", "ho_ten": "A"}) == {"con_cai": "con_nho"}
+    assert hc.khai({"tinh_trang": "goa_bua", "con_cai": "con_nho", "cong_viec": "x", "ho_ten": "A"}) == {"con_cai": "con_nho"}
     assert hc.khai("ket_hon") == {"tinh_trang": "ket_hon"}
     assert hc.khai(None) == {} and hc.khai({}) == {}
 
@@ -142,7 +142,10 @@ def test_khong_khai_thi_dau_ra_nhu_cu(mang):
 def test_khai_doi_loi_khong_doi_muc_hop_nhan(mang):
     a, b = _lap(mang), _lap(mang, DU)
     assert [c["muc"] for c in a["chuong"]] == [c["muc"] for c in b["chuong"]]
-    assert [c["hop"] for c in a["chuong"]] == [c["hop"] for c in b["chuong"]]
+    # HC-2c: hộp có thể đổi câu theo hoàn cảnh hoặc gập xuống cuối (`it_lien_quan`) — nhưng cùng bộ hộp, cùng mã, cùng loại
+    def _bo(bc):
+        return [sorted((h.get("ma_mau") or "", h.get("loai")) for h in c["hop"]) for c in bc["chuong"]]
+    assert _bo(a) == _bo(b)
     tk = hc._kb()["theo_khai"]
     for ch, gt in (("tinh_cam", "ket_hon"), ("gia_dinh", "con_nho"), ("su_nghiep", "kinh_doanh"), ("tien_bac", "kinh_doanh")):
         h = _ch(b, ch)["loi_hoan_canh"]
@@ -227,7 +230,7 @@ def test_api_nhan_truong_moi_va_tu_choi_gia_tri_la(duong):
     r = c.post(duong, json={"la_so": {**la, **DU}, "ngay_xem": "2026-11-02"})
     assert r.status_code == 200, r.text
     assert r.json()["chuong"][0]["hoan_canh_mau"]["tu_chuong"] == "tinh_cam"
-    for sai in ({"con_cai": "ba_con"}, {"cong_viec": "ca_si"}, {"tinh_trang": "goa"}):
+    for sai in ({"con_cai": "ba_con"}, {"cong_viec": "ca_si"}, {"tinh_trang": "goa_bua"}):
         assert c.post(duong, json={"la_so": {**la, **sai}, "ngay_xem": "2026-11-02"}).status_code == 422
 
 
@@ -353,3 +356,107 @@ def test_doc_nhu_nguoi_dung_khong_noi_nguoc(mang, khoa_gt):
         chu = json.dumps([[c.get("luan_hoi"), c.get("cau_mau")] for c in bc["chuong"]] + [bc.get("nguoi_quanh")], ensure_ascii=False)
         for cum in NGUOC[khoa_gt]:
             assert cum not in chu, (mang, ns, khoa_gt, cum)
+
+
+# ------------------------------------------------------------------ HC-2c: gập phần ít liên quan, đo bằng số
+# Cụm "nói sai hoàn cảnh lúc này" viết ĐỘC LẬP với KB `lech_khai` (không chép từ luật gập) — thước đo, không phải luật.
+_SAI_LUC_NAY = {
+    ("cong_viec", "nghi_huu"): r"sếp|cấp trên|đồng nghiệp|thăng tiến|tăng lương|nhảy việc|đổi việc|chỗ làm|lập nghiệp|nhận lương(?! hưu)|hạn chót",
+    ("cong_viec", "di_hoc"): r"nhận lương|tăng lương|thăng tiến|chỗ làm ghi ra giấy|không bỏ việc khi chưa có chỗ mới",
+    ("cong_viec", "tim_viec"): r"nhận lương|tăng lương|không bỏ việc khi chưa có chỗ mới",
+    ("cong_viec", "kinh_doanh"): r"nhận lương|tăng lương|thăng tiến|xin việc",
+    ("con_cai", "con_lon"): r"bài vở|trường lớp|giai đoạn có con",
+    ("con_cai", "con_nho"): r"giai đoạn có con",
+    ("tinh_trang", "ket_hon"): r"dang dở ở lần đầu|tránh cưới sớm",
+    ("tinh_trang", "ly_hon"): r"dang dở ở lần đầu",
+    ("tinh_trang", "goa"): r"dang dở ở lần đầu|trước khi cưới|cưới cho kịp tuổi|người thứ ba",
+    ("tinh_trang", "doc_than"): r"^Giữ quan hệ tốt với gia đình hai bên|^Giữ một việc hai người làm chung",
+}
+_CH_KHAI = {"cong_viec": ("su_nghiep", "tien_bac"), "con_cai": ("gia_dinh",), "tinh_trang": ("tinh_cam",)}
+
+
+def _chu_hien(c: dict):
+    for h in c.get("hop") or []:
+        if not h.get("it_lien_quan"):
+            yield f"{h.get('tieu_de', '')} — {h.get('noi_dung', '')}"
+    lh = c.get("luan_hoi") or {}
+    for t in lh.get("tra_loi") or []:
+        if not t.get("it_lien_quan"):
+            yield t["tra_loi"]
+    for loai in hc._DS_HOA_GIAI:
+        yield from (lh.get("hoa_giai") or {}).get(loai) or ()
+    for d in (lh.get("hoa_giai") or {}).get("dan_gian") or ():
+        yield d.get("loi", "")
+
+
+@pytest.mark.parametrize("khoa,gt", list(_SAI_LUC_NAY))
+def test_hc2c_phan_hien_it_noi_sai_hoan_canh(khoa, gt):
+    """Mỗi hoàn cảnh, phần HIỆN SẴN (không tính mục gập) còn < 0,3 câu nói sai hoàn cảnh mỗi bài — trên 12 lá × 2 mảng."""
+    import random
+    rd = random.Random(f"hc2c-{khoa}-{gt}")
+    rx = re.compile(_SAI_LUC_NAY[(khoa, gt)], re.I | re.M)
+    sai = bai = 0
+    for _ in range(6):
+        nam = {"nghi_huu": rd.randint(1955, 1972), "con_lon": rd.randint(1955, 1975),
+               "di_hoc": rd.randint(2001, 2008)}.get(gt, rd.randint(1975, 1996))
+        ns = dt.date(nam, rd.randint(1, 12), rd.randint(1, 28))
+        gioi = rd.choice(["nam", "nu"])
+        for mang in ("tuvi", "battu"):
+            sinh = ({"ngay": ns, "ti": rd.randint(0, 11), "gioi_tinh": gioi} if mang == "tuvi" else
+                    {"lich": dt.datetime(ns.year, ns.month, ns.day, rd.randint(1, 22)), "gioi_tinh": gioi, "gio_ty": "da_ty"})
+            bc = getattr(toan_bo, mang)({**sinh, khoa: gt}, ngay_xem=XEM)
+            bai += 1
+            for c in bc["chuong"]:
+                if c["ma"] in _CH_KHAI[khoa]:
+                    sai += sum(1 for chu in _chu_hien(c) if rx.search(chu))
+    assert sai / bai < 0.3, (khoa, gt, sai, bai)
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_hc2c_gap_khong_mat_gi(mang, monkeypatch):
+    """Gập chỉ dời xuống cuối: so với cùng điều khai mà tắt bước gập — cùng số hộp, cùng số câu trả lời, mọi dòng hoá giải
+    vẫn còn (ở cột cũ hoặc mục gập); hộp gập luôn đứng sau hộp hiện."""
+    if mang == "tuvi":
+        s = {**SINH["tuvi"], "ngay": dt.date(1962, 5, 17), "cong_viec": "nghi_huu"}
+    else:
+        s = {**SINH["battu"], "lich": dt.datetime(1962, 5, 17, 12, 0), "cong_viec": "nghi_huu"}
+    b = getattr(toan_bo, mang)(s, ngay_xem=XEM)
+    monkeypatch.setattr(hc, "gap_theo_khai", lambda *a, **k: None)
+    a = getattr(toan_bo, mang)(s, ngay_xem=XEM)
+    for ca, cb in zip(a["chuong"], b["chuong"]):
+        assert len(ca["hop"]) == len(cb["hop"]), ca["ma"]
+        la, lb = ca.get("luan_hoi") or {}, cb.get("luan_hoi") or {}
+        if la:
+            assert len(la["tra_loi"]) == len(lb["tra_loi"])
+            ha, hb = la["hoa_giai"], lb["hoa_giai"]
+            assert (sum(len(ha[x]) for x in hc._DS_HOA_GIAI)
+                    == sum(len(hb[x]) for x in hc._DS_HOA_GIAI) + len(hb.get("it_lien_quan") or []))
+        co = [bool(h.get("it_lien_quan")) for h in cb["hop"]]
+        assert co == sorted(co), cb["ma"]
+    assert json.dumps(a, ensure_ascii=False) != json.dumps(b, ensure_ascii=False), "nghỉ hưu phải có chỗ gập / thay câu"
+
+
+def test_hc2c_ly_hon_dung_loi_tung_ket_hon_goa_co_loi_rieng():
+    k_ly = hc.khai({"tinh_trang": "ly_hon"})
+    k_goa = hc.khai({"tinh_trang": "goa"})
+    assert k_ly == {"tinh_trang": "ly_hon"} and k_goa == {"tinh_trang": "goa"}
+    tk = hc._kb()["theo_khai"]["tinh_cam"]
+    assert hc.loi_khai("tinh_cam", "thuan", "t45_59", k_ly)[0] == tk["tung_ket_hon"]["thuan"]
+    assert hc.loi_khai("tinh_cam", "thuan", "t45_59", k_goa)[0] == tk["goa"]["thuan"]
+    for mang in ("tuvi", "battu"):
+        tc = _ch(_lap(mang, {"tinh_trang": "goa"}), "tinh_cam")
+        ma = [t["ma"] for t in tc["luan_hoi"]["tra_loi"]]
+        assert "nguoi_thu_ba" not in ma and "ben" not in ma
+        assert "người đã mất" in tc["khung_khai"]
+        assert all("Trước khi cưới" not in d["loi"] for d in tc["luan_hoi"]["hoa_giai"]["dan_gian"])
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+def test_hc2c_tuoi_50_khong_noi_hoi_y_cha_me(mang):
+    """Từ 50 tuổi (không cần khai gì): không bảo "hỏi ý người lớn / cha mẹ ở việc lớn" — cha mẹ có thể đã mất."""
+    if mang == "tuvi":
+        bc = toan_bo.tuvi({**SINH["tuvi"], "ngay": dt.date(1960, 3, 2)}, ngay_xem=XEM)
+    else:
+        bc = toan_bo.battu({**SINH["battu"], "lich": dt.datetime(1960, 3, 2, 12, 0)}, ngay_xem=XEM)
+    chu = json.dumps(_ch(bc, "gia_dinh").get("luan_hoi") or {}, ensure_ascii=False)
+    assert "hỏi ý người lớn trong nhà trước" not in chu and "hỏi ý cha mẹ ở các việc lớn" not in chu
