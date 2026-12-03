@@ -31,7 +31,11 @@ export const HoSo = z.object({
   do_tin_gio: z.enum(["exact", "approx", "unknown"]).optional(),
   /** EN-2 mục 5: tình trạng NGƯỜI DÙNG TỰ CHỌN (không suy đoán) — chỉ để chọn lời ở chương tình yêu / gia đình. CHỈ lưu
    *  trên máy (không đồng bộ tài khoản, engine không lưu); bỏ chọn = xoá trường. Chỉ hỏi người từ 16 tuổi (TUOI-16). */
-  tinh_trang: z.enum(["doc_than", "co_doi"]).optional(),
+  tinh_trang: z.enum(["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"]).optional(),
+  /** HC-2 (2026-12-03): con cái + công việc hiện tại NGƯỜI DÙNG TỰ KHAI — cùng luật với tình trạng: chỉ trên máy, chỉ người từ
+   *  16 tuổi, chỉ gửi kèm luận giải toàn bộ (`kemTinhTrang`). "co_doi", "tung_ket_hon" của tình trạng là giá trị cũ, giữ để đọc được máy đã lưu. */
+  con_cai: z.enum(["chua_co", "con_nho", "con_lon"]).optional(),
+  cong_viec: z.enum(["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"]).optional(),
   /** Người dùng nhập theo lịch nào; ngày/tháng/năm ở trên LUÔN là dương lịch (engine đổi). */
   lich_nhap: z.enum(["duong", "am"]).optional(),
   /** TP-LICH: ngày âm nhập theo âm lịch Việt Nam (mặc định) hay Trung Quốc (sổ tử vi / lịch Trung Quốc). */
@@ -207,5 +211,19 @@ export function moTaAm(am: NonNullable<HoSo["am"]>, canChi?: string): string {
 /** EN-2 mục 5: tình trạng tự chọn CHỈ gửi kèm luận giải toàn bộ (báo cáo đời sống chọn lời theo hoàn cảnh) — review T3:
  *  không gắn vào `laSoTuHoSo` (hỏi đáp, vận hạn, lưu nguyệt… không cần, không gửi thừa dữ liệu cá nhân). */
 export function kemTinhTrang<T extends object>(laSo: T | null, h: HoSo | null | undefined): T | null {
-  return laSo && h?.tinh_trang ? { ...laSo, tinh_trang: h.tinh_trang } : laSo;
+  if (!laSo || !h) return laSo;
+  const khai = khaiHoanCanh(h);
+  return Object.keys(khai).length ? { ...laSo, ...khai } : laSo;
+}
+
+/** HC-2: các trường hoàn cảnh người dùng tự khai (tình trạng · con cái · công việc) — bỏ trường trống. */
+export const TRUONG_HOAN_CANH = ["tinh_trang", "con_cai", "cong_viec"] as const;
+export function khaiHoanCanh(h: Pick<HoSo, "tinh_trang" | "con_cai" | "cong_viec"> | null | undefined):
+  Partial<Pick<HoSo, "tinh_trang" | "con_cai" | "cong_viec">> {
+  if (!h) return {};
+  return {
+    ...(h.tinh_trang ? { tinh_trang: h.tinh_trang } : {}),
+    ...(h.con_cai ? { con_cai: h.con_cai } : {}),
+    ...(h.cong_viec ? { cong_viec: h.cong_viec } : {}),
+  };
 }

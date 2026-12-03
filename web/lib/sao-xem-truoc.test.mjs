@@ -109,6 +109,10 @@ test("SAO-2: khoá giao dịch HMAC qua đúng schema LaSoVao thực tế giữa
   const kBaoCao = taoKhoaGiaoDichLuanGiai("secret_key_16_chars_min", "tuvi", boTinhTrangKhoa({ la_so: parsedBaoCao }), "2026-11-26");
   const kHoi = taoKhoaGiaoDichLuanGiai("secret_key_16_chars_min", "tuvi", boTinhTrangKhoa({ la_so: parsedHoi }), "2026-11-26");
   assert.equal(kBaoCao, kHoi);
+  // HC-2: khai thêm con cái + công việc (hoặc đổi tình trạng) trong ngày vẫn cùng khoá → không trừ Sao lần hai.
+  const parsedKhai = LaSoVao.parse({ ...tuClient, tinh_trang: "ket_hon", con_cai: "con_nho", cong_viec: "kinh_doanh" });
+  assert.equal(taoKhoaGiaoDichLuanGiai("secret_key_16_chars_min", "tuvi", boTinhTrangKhoa({ la_so: parsedKhai }), "2026-11-26"), kHoi);
+  assert.throws(() => LaSoVao.parse({ ...tuClient, con_cai: "ba_con" }));
 });
 
 test("SAO-2 (Chặng 1): catXemTruoc cắt chi tiết ung_dung_co_dien khi chương nguồn còn khoá và mở khi đủ chương", () => {

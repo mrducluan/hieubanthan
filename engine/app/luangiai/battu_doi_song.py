@@ -1847,10 +1847,15 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     cyn.ap(ds, "battu", lambda m: cyn.battu_nam(ls, dong, m), lambda ch, mg, ly: _mm(ch, "chu_y", mg, ly), _hop, hoc,
            tuoi=tuoi)
     # EN-2 mục 5: hộp lời theo tuổi + tình trạng (người dùng tự chọn) ở 5 chương — sau khi chọn cốt lõi (không vào cốt lõi).
-    hc.ap(ds, sinh["lich"].date(), ngay_xem, sinh.get("tinh_trang"), "ds.bt", hoc)
+    # HC-2: tình trạng · con cái · công việc người dùng tự khai (không lưu, không ra đầu ra; bỏ giá trị không hợp tuổi)
+    khai = hc.khai(sinh, hc.tuoi_tron(sinh["lich"].date(), ngay_xem))
+    hc.ap(ds, sinh["lich"].date(), ngay_xem, khai, "ds.bt", hoc)
     # LH-2: lớp "Luận theo câu hỏi" (cùng khuôn Tử vi LH-1) — chỉ thêm trường, không đổi mức / hộp.
     from app.luangiai import battu_luan_hoi as blh  # noqa: PLC0415 — tránh vòng import
     nguoi_quanh = blh.ap(ds, pt, cm, dong, tgb)
+    hc.sap_cau(ds, khai)
+    hc.luan_theo_khai(ds, khai, nguoi_quanh, hc.tuoi_tron(sinh["lich"].date(), ngay_xem))
+    hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
     tgb_ra = [{k: v for k, v in g.items() if k != "thap_than"} for g in tgb]
