@@ -208,8 +208,9 @@ export function moTaAm(am: NonNullable<HoSo["am"]>, canChi?: string): string {
   return `${am.ngay}/${am.thang}${am.nhuan ? " nhuận" : ""}/${am.nam}${canChi ? ` (${canChi})` : ""}`;
 }
 
-/** EN-2 mục 5: tình trạng tự chọn CHỈ gửi kèm luận giải toàn bộ (báo cáo đời sống chọn lời theo hoàn cảnh) — review T3:
- *  không gắn vào `laSoTuHoSo` (hỏi đáp, vận hạn, lưu nguyệt… không cần, không gửi thừa dữ liệu cá nhân). */
+/** EN-2 mục 5 + HC-2d: điều tự khai CHỈ gửi kèm luận giải toàn bộ Tử vi / Bát tự, hỏi đáp Tử vi / Bát tự (lá số của chính
+ *  người dùng, không phải người thân) và bài đọc Thời gian tới — review T3: không gắn vào `laSoTuHoSo` (vận hạn, lưu
+ *  nguyệt, bản đồ… không cần, không gửi thừa dữ liệu cá nhân). */
 export function kemTinhTrang<T extends object>(laSo: T | null, h: HoSo | null | undefined): T | null {
   if (!laSo || !h) return laSo;
   const khai = khaiHoanCanh(h);

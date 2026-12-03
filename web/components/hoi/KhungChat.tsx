@@ -34,6 +34,8 @@ export type LuanHoiChat =
       chuong: string;
       ten_chuong: string;
       ghi_chu?: string;
+      /** HC-2d: một câu theo hoàn cảnh người dùng tự khai (chỉ khi chương đã mở). */
+      voi_ban?: string;
     }
   | {
       khoa: true;

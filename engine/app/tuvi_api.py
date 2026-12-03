@@ -606,6 +606,10 @@ def api_hoi(inp: HoiTVInput, background: BackgroundTasks, request: Request) -> d
         sinh = {"ngay": cal.date(), "ti": ti, "gioi_tinh": inp.la_so.gender, "tz_lich": dv.tz_lich, **dv.tuy_chon,
                 "luu_nguyet": inp.la_so.luu_nguyet,
                 "gio_tam": inp.la_so.do_tin_gio is HourConfidence.UNKNOWN}   # SX-H: giờ tạm → không chọn câu sách xưa
+        # HC-2d: điều người dùng tự khai — khoá riêng (không vào bài đọc làm gói bằng chứng gửi AI); lá số người thân
+        # không mang điều khai của người dùng.
+        if inp.la_so.khai() and not inp.nguoi_than:
+            sinh["_khai"] = inp.la_so.khai()
         flags = list(dv.flags)
         if ti == 12:
             flags.append({"loai": "ty_conflict", "chi_tiet": L("hoi.tv.co.ty_conflict", (

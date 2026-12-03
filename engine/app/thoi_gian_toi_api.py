@@ -41,6 +41,8 @@ def api_thoi_gian_toi(inp: ThoiGianToiInput) -> dict:
     tv_sinh = bt_sinh = None
     gioi_tinh = inp.gioi_tinh
     flags: list = []
+    # HC-2d: điều người dùng tự khai đi kèm lá số (chỉ đổi lời / gập phần không hợp hoàn cảnh; không lưu).
+    khai = inp.la_so.khai() if inp.la_so else {}
     # Review EN-2 (#10): không biết giờ sinh → không đọc Tử vi / Bát tự theo giờ tạm (mức tháng, năm phụ thuộc giờ); vẫn
     # đọc thần số + tập quán và lấy giới tính, như khi thiếu giờ.
     if inp.la_so and inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
@@ -50,13 +52,13 @@ def api_thoi_gian_toi(inp: ThoiGianToiInput) -> dict:
         cal = dv.tb.calendar_dt
         gioi_tinh = gioi_tinh or inp.la_so.gender
         tv_sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
-                   "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet}
-        bt_sinh = {"lich": cal, "gioi_tinh": inp.la_so.gender, "gio_ty": inp.la_so.gio_ty, "utc_lich": dv.utc_lich}
+                   "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, **khai}
+        bt_sinh = {"lich": cal, "gioi_tinh": inp.la_so.gender, "gio_ty": inp.la_so.gio_ty, "utc_lich": dv.utc_lich, **khai}
         flags = list(dv.flags)
     try:
         bc = T.lap(inp.ngay_sinh, hom_nay, inp.nam, gioi_tinh, tv_sinh, bt_sinh,
                    trong_so={k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None,
-                   ca_nhan=inp.ca_nhan)
+                   ca_nhan=inp.ca_nhan, khai=khai)
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
