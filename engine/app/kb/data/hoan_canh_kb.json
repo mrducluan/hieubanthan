@@ -2,8 +2,8 @@
  "_meta": {
   "source_id": "hbt_bien_tap_hoan_canh_v1",
   "school_id": "lien_mon",
-  "trang_thai": "nhap_ai",
-  "ghi_chu": "EN-2 mục 5 — lời theo tuổi và hoàn cảnh cho 5 chương đời sống (luangiai/hoan_canh.py). Chọn theo mức chương đã chấm × nhóm tuổi × tình trạng do người dùng tự chọn; không đổi mức, không phán đoán. HC-2 (2026-12-03): thêm `theo_khai` (lời theo tình trạng hôn nhân · con cái · công việc người dùng tự khai) và `cau_theo_khai` (sắp câu hỏi lớp Luận theo câu hỏi) — nháp ban biên tập."
+  "trang_thai": "bien_tap",
+  "ghi_chu": "EN-2 mục 5 — lời theo tuổi và hoàn cảnh cho 5 chương đời sống (luangiai/hoan_canh.py). Chọn theo mức chương đã chấm × nhóm tuổi × tình trạng do người dùng tự chọn; không đổi mức, không phán đoán. HC-2 (2026-12-03): thêm `theo_khai` (lời theo tình trạng hôn nhân · con cái · công việc người dùng tự khai) và `cau_theo_khai` (sắp câu hỏi lớp Luận theo câu hỏi) — ban biên tập soạn, chủ dự án đọc duyệt 2026-12-03 (cả HC-2b, HC-2c)."
  },
  "chuong": {
   "su_nghiep": {
@@ -1273,7 +1273,7 @@
   }
  },
  "lech_khai": {
-  "_ghi_chu": "HC-2c (2026-12-03): theo điều người dùng TỰ KHAI. `thay`: [câu cũ, câu mới] thay đúng chuỗi trong hộp, câu trả lời, hoá giải (chỉ đổi cách nói cho hợp hoàn cảnh, giữ ý theo lá số). `gap`: cụm báo phần nói về hoàn cảnh khác — hộp / câu trả lời / dòng hoá giải còn chứa cụm này SAU khi thay thì gập xuống mục \"Ít liên quan tới bạn lúc này\" (không xoá, không đổi mức, không đổi mã). Câu hỏi đã đổi cách hỏi theo hoàn cảnh thì không gập. `_tuoi_50`: theo tuổi tròn từ 50 (không theo điều khai). Nháp chờ chủ dự án duyệt. `chi_hoa_giai`: chỉ áp ở dòng hoá giải (câu trả lời cho câu hỏi về cha mẹ giữ nguyên).",
+  "_ghi_chu": "HC-2c (2026-12-03): theo điều người dùng TỰ KHAI. `thay`: [câu cũ, câu mới] thay đúng chuỗi trong hộp, câu trả lời, hoá giải (chỉ đổi cách nói cho hợp hoàn cảnh, giữ ý theo lá số). `gap`: cụm báo phần nói về hoàn cảnh khác — hộp / câu trả lời / dòng hoá giải còn chứa cụm này SAU khi thay thì gập xuống mục \"Ít liên quan tới bạn lúc này\" (không xoá, không đổi mức, không đổi mã). Câu hỏi đã đổi cách hỏi theo hoàn cảnh thì không gập. `_tuoi_50`: theo tuổi tròn từ 50 (không theo điều khai). Chủ dự án đọc duyệt 2026-12-03. `chi_hoa_giai`: chỉ áp ở dòng hoá giải (câu trả lời cho câu hỏi về cha mẹ giữ nguyên).",
   "nghi_huu": {
    "chuong": [
     "su_nghiep",
