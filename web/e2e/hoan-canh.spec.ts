@@ -40,7 +40,7 @@ test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo c
   const sk = (bc.chuong as C[]).find((c) => c.ma === "suc_khoe");
   expect(sk?.loi_hoan_canh?.ma_mau).toMatch(/^ds\.suc_khoe\.hoan_canh\.[a-z_]+\.t\d+(_\d+)?$/);
   expect(tc?.luan_hoi?.tra_loi.map((t) => t.ma)).not.toContain("som_muon");      // đã kết hôn: không hỏi cưới sớm hay muộn
-  expect((bc.chuong as C[])[0].hoan_canh_mau?.tu_chuong).toBe("tinh_cam");
+  expect((bc.chuong as C[])[0]?.hoan_canh_mau?.tu_chuong).toBe("tinh_cam");
   for (const gt of ["ket_hon", "con_nho", "tinh_trang"]) expect(JSON.stringify(bc)).not.toContain(gt);
   // Chương 1 (mở sẵn): dòng "đã chọn lời theo hoàn cảnh bạn khai" + một dòng "Với bạn lúc này" chép từ chương Tình yêu.
   await expect(page.getByTestId("khai-hoan-canh")).toContainText("Đã kết hôn");
