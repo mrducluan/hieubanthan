@@ -20,6 +20,17 @@
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0x. PUSH-2 — app cài kẹt bản cũ + thông báo có ảnh, âm thanh (03/12/2026, `docs/NHAC-VIEC-VA-WEB-PUSH.md` mục 2d)
+
+- [ ] Sau deploy, **trên máy đang cài app**: mở app một lần, để ở nền > 10 phút rồi mở lại → app tự tải bản mới (từ nay mọi bản sau
+  tự cập nhật). Bản cũ đang mở hiện tại thì đóng hẳn app rồi mở lại một lần.
+- [ ] Vercel → env `VAPID_SUBJECT` phải có tiền tố `mailto:` (vd `mailto:contact@hieuban.com`) — code nay tự thêm, nhưng sửa cho chuẩn.
+- [ ] Đăng nhập → Hôm nay → khung nhắc: bấm **Xem thử trên máy** (thấy = máy cho phép) rồi **Gửi thử từ máy chủ** (kèm ảnh trên
+  Android / Windows). Không thấy: mở "Không thấy thông báo?" (Mac: Cài đặt hệ thống → Thông báo → Google Chrome phải bật).
+- [ ] Tích **Sáng nay của bạn** — chưa tích mục nào thì máy chủ chỉ gửi vào ngày có mốc tự đánh dấu (lý do hay gặp nhất của
+  "không thấy thông báo").
+- [ ] Log Vercel dòng `[cron hang-ngay] push ma_loi` (nếu có): `apple:403` hàng loạt = khoá VAPID / subject sai.
+
 ### 0w. Gói vá P0 + P1 sau kiểm toán chuỗi PR #405–#421 (AUDIT-W1, 02/12/2026)
 
 - [ ] **Quy tắc deploy cho #421 (đính chính):** nếu Render (engine) chưa lên #421 thì nhớ **deploy WEB (Vercel) TRƯỚC, rồi mới tới ENGINE (Render)** — vì #421 đổi `chuong[].thuat_ngu` từ object sang mảng mã chuỗi (`thuat_ngu_bai`), web mới đọc được cả hai dạng còn web cũ sẽ lỗi `t.khop` nếu gặp engine #421. Với riêng PR AUDIT-W1 này thì deploy thứ tự nào cũng an toàn (không đổi schema/golden).

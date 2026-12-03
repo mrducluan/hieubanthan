@@ -32,6 +32,10 @@ async function lam<T>(che: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequ
   } catch { return undefined; }   // trình duyệt chặn IndexedDB (chế độ riêng tư) → tính năng tự ẩn
 }
 
+/** PUSH-3 Ý2: đọc / ghi một khoá khác trong cùng kho (sw.js đọc khoá "kc_sau" để nối câu hỏi lại 30 ngày vào thông báo). */
+export const docKv = async <T,>(khoa: string): Promise<T | null> => ((await lam("readonly", (s) => s.get(khoa))) as T | undefined) ?? null;
+export const ghiKv = (khoa: string, v: unknown) => lam("readwrite", (s) => s.put(v, khoa));
+
 export const docYDinh = async (): Promise<YDinhNgay | null> => ((await lam("readonly", (s) => s.get(KHOA))) as YDinhNgay | undefined) ?? null;
 export const ghiYDinh = (v: YDinhNgay) => lam("readwrite", (s) => s.put(v, KHOA));
 

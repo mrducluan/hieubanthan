@@ -3,6 +3,8 @@
 // ghi lại MÃ hộp + phái + ngày (localStorage, không gửi đi). ≥ 30 ngày sau, Hôm nay hỏi lại hai câu ba mức → POST /api/kiem-chung/sau
 // (chỉ mã + hai mức + số ngày). Mỗi ngày hỏi tối đa một hộp; mã hỏi rồi không hỏi lại. Không chữ, không nhà, không ngày sinh.
 import { z } from "zod";
+import { docKv, ghiKv } from "@/lib/hom-qua";
+import { banNhacSau, gopNhacSau, KHOA_NHAC_SAU, type KhoNhacSau } from "@/lib/nhac-sau";
 
 export const KHOA_KC_SAU = "hbt.kc_sau.v1";
 const TOI_DA = 40;
@@ -26,6 +28,17 @@ function doc(): GhiNhan[] {
 }
 function ghiXuong(ds: GhiNhan[]) {
   try { localStorage.setItem(KHOA_KC_SAU, JSON.stringify(ds.slice(-TOI_DA))); } catch { /* riêng tư */ }
+  void dongBoNhacSau(ds.slice(-TOI_DA));
+}
+
+// ---------------------------------------------------------------- PUSH-3 Ý2: hỏi lại sau 30 ngày qua thông báo
+// service worker không đọc được localStorage → trang chép các hộp CHƯA hỏi (mã + nhãn đã có trên máy + ngày bấm) sang
+// IndexedDB "hbt"/"kv"/"kc_sau". Sáng có thông báo trỏ Hôm nay, sw.js nối một câu "N ngày trước bạn thấy đúng …" cho hộp
+// đã tới hạn và mở thẳng khối hỏi lại. Không gửi đi đâu; mỗi hộp chỉ được nhắc qua thông báo MỘT lần (`nhac`).
+// Hàm thuần ở lib/nhac-sau.ts (test bằng node --test).
+export async function dongBoNhacSau(ds: GhiNhan[] = doc()): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  try { await ghiKv(KHOA_NHAC_SAU, gopNhacSau(banNhacSau(ds), await docKv<KhoNhacSau>(KHOA_NHAC_SAU))); } catch { /* riêng tư */ }
 }
 /** BT-UI: mã các hộp người dùng đã bấm "Đúng với mình" còn nhớ trên máy (chỉ mã) — cho khối "Điều bạn đã xác nhận". */
 export function maDaXacNhan(): string[] { return [...new Set(doc().filter((x) => x.loai === "doi_song").map((x) => x.mau))]; }
@@ -42,9 +55,12 @@ export function ghiNhanDung(g: Omit<GhiNhan, "ngay" | "da_hoi">): void {
   if (k.success) ghiXuong([...ds, k.data]);
 }
 /** Hộp đến hạn hỏi lại (≥ 30 ngày, chưa hỏi) — cũ nhất trước; null khi chưa có. */
-export function denHanHoi(homNay: string, moDun?: string): (GhiNhan & { sau_ngay: number }) | null {
+export function denHanHoi(homNay: string, moDun?: string, uuTien?: string | null): (GhiNhan & { sau_ngay: number }) | null {
   const t0 = Date.parse(`${homNay}T00:00:00Z`);
-  for (const x of doc()) {
+  // Mở từ thông báo (Ý2) → hỏi đúng hộp thông báo vừa nhắc trước (`?kc=<mã>`), nếu hộp ấy còn tới hạn.
+  const ds = doc();
+  const dau = uuTien ? ds.filter((x) => x.mau === uuTien) : [];
+  for (const x of [...dau, ...ds]) {
     if (moDun && x.mo_dun !== moDun) continue;
     const sau = Math.floor((t0 - Date.parse(`${x.ngay}T00:00:00Z`)) / 86_400_000);
     if (!x.da_hoi && sau >= NGAY_HOI && sau <= 400) return { ...x, sau_ngay: sau };
