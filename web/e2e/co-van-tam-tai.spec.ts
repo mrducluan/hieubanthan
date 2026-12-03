@@ -95,6 +95,13 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
   await expect(page.getByTestId("cn-mat-bang-1")).toBeVisible();
   await expect(page.getByTestId("cn-mat-bang-1")).not.toContainText("Ưu tiên khảo sát số 1");
   await expect(page.getByTestId("cn-mat-bang-1")).not.toContainText("#1 ·");
+  // CN-BV: sơ đồ 9 ô (cửa ở cạnh dưới), bảng so sánh khi ≥ 2 điểm, lời "cục của vận cũ", ngày khai trương một lần
+  await expect(page.getByTestId("so-do-mat-bang").locator("button")).toHaveCount(9);
+  await expect(page.getByTestId("cn-bang-so-sanh")).toContainText("không cộng thành điểm số");
+  await expect(page.getByTestId("cn-van-doi")).toContainText("Vận 9");
+  await expect(page.getByTestId("cn-ngay-khai-truong")).toBeVisible();
+  await page.getByTestId("so-do-mat-bang").getByRole("button", { name: /Bắc/ }).first().click();
+  await expect(page.getByTestId("so-do-chi-tiet")).toBeVisible();
 
   await page.getByTestId("tab-cvkd-ban-co-e2ee").click();
   await expect(page.getByTestId("ban-co-e2ee")).not.toContainText("Đầu-Cuối");

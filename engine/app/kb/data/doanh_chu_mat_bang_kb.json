@@ -75,5 +75,21 @@
     "khong_co": "Trong 60 ngày tới chưa có ngày nào sách lịch ghi hợp khai trương mà không xung tuổi bạn.",
     "gio_kem": "Giờ thuận theo Kỳ Môn: {gio}."
   },
-  "ranh_gioi": "Gợi ý bố trí mặt bằng và chọn ngày khai trương theo Huyền Không, Bát trạch, Hoàng lịch và Kỳ Môn; chỉ để tham khảo sắp xếp không gian, không thay thế tiêu chuẩn thiết kế kiến trúc, phòng cháy chữa cháy hay tư vấn pháp lý. Dữ liệu không lưu trên máy chủ."
+  "ranh_gioi": "Gợi ý bố trí mặt bằng và chọn ngày khai trương theo Huyền Không, Bát trạch, Hoàng lịch và Kỳ Môn; chỉ để tham khảo sắp xếp không gian, không thay thế tiêu chuẩn thiết kế kiến trúc, phòng cháy chữa cháy hay tư vấn pháp lý. Dữ liệu không lưu trên máy chủ.",
+  "van_doi": {
+    "mau": "Cục “{cuc}” là cách đọc của Vận {van_xay} (năm xây). Từ năm {nam_dau} đã sang Vận {van}: sao hướng ở phía cửa ({phuong_cua}) là sao {sao_cua}, nay {trang_thai}. {vuong}",
+    "vuong_khac": "Sao hướng đang vượng (sao {van}) nằm ở phía {phuong} — nên đặt quầy thu ngân, lối đón khách thứ hai, đèn và biển hiệu phụ ở phía ấy; cửa chính giữ sáng, gọn để bù.",
+    "vuong_cua": "Sao hướng đang vượng (sao {van}) vẫn ở phía cửa — giữ cửa thông thoáng, sáng sủa là đủ.",
+    "vuong_giua": "Sao hướng đang vượng (sao {van}) nằm ở giữa mặt bằng — giữ khoảng giữa thoáng, sáng, không chất hàng.",
+    "trang_thai": {
+      "vượng": "đang vượng",
+      "sinh": "đang lên",
+      "thoái": "đã lui",
+      "suy": "đã yếu",
+      "tử": "đã yếu"
+    }
+  },
+  "so_do": {
+    "giua": "Giữa mặt bằng"
+  }
 }

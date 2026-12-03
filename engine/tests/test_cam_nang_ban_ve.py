@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+"""CN-BV — Cẩm nang 5 trụ (`/v1/doanh-chu/cam-nang-kinh-doanh`) sau audit 2026-12-03: sơ đồ 9 ô cho web vẽ, Thành Môn theo
+vận HIỆN TẠI, lời "cục của vận cũ", Tử vi đọc đúng cung Thiên Di / Nô Bộc / Điền Trạch, bảng so sánh không điểm số,
+ngày khai trương tính một lần."""
+from __future__ import annotations
+
+import datetime as dt
+import re
+
+from app import ngon_ngu
+from app.calc import huyen_khong as hk
+from app.calc import tuvi_an_sao as az
+from app.hoidap.tuvi import tom_tat
+from app.luangiai import doanh_chu_cam_nang as cn
+from app.luangiai import tuvi_doi_song as tvd
+
+D0 = dt.date(2026, 12, 3)
+NS = dt.date(1988, 12, 2)
+MB_A = {"ten_diem": "A", "loai_hinh": "cua_hang", "do_huong": 135, "nam_xay": 2016}
+MB_B = {"ten_diem": "B", "loai_hinh": "cua_hang", "do_huong": 270}
+
+
+def _kq(ds=(MB_A, MB_B), gio="23:00"):
+    return cn.lap_cam_nang(ngay_sinh=NS, gioi_tinh="nam", gio_sinh=gio, mat_bang_ung_vien=list(ds), ngay_xem=D0)
+
+
+def test_so_do_9_o_dung_ban_sao_va_khu():
+    a = _kq()["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    so_do = a["so_do"]
+    assert len(so_do) == 9 and sum(o["cua"] for o in so_do) == 1
+    tb = hk.trach_ban(2016, "Càn")
+    ln = hk.luu_nien(2026)["cung"]
+    theo = {o["phuong_ma"]: o for o in so_do}
+    for c in tb["cung"]:
+        o = theo[c["phuong"]]
+        assert (o["sao_son"], o["sao_huong"], o["sao_nam"]) == (c["son"], c["huong"], ln[c["cung"]])
+    # mọi khu engine đặt đều nằm trên đúng ô
+    for kv in a["danh_sach_khu_vuc"]:
+        for p in kv["phuong_ma"].split(", "):
+            assert kv["ma"] in theo[p]["khu"]
+    # sao năm 5 / 2 → ô giữ yên
+    assert all(o["muc"] == "can_chu_y" for o in so_do if o["sao_nam"] in (5, 2))
+
+
+def test_thanh_mon_theo_van_hien_tai_va_ghi_chu_van_xay():
+    a = _kq()["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    tm = a["thanh_mon_quyet"]
+    assert tm["van"] == 9 and tm["phuong_ma"] == "Đông"            # Vận 9: sao 9 bay tới Phó Thành Môn phía Đông
+    assert "Vận 8" in tm["luan_giai"] and "Nam" in tm["luan_giai"]  # kết quả theo vận xây vẫn nêu, không lẫn
+    assert [o["phuong_ma"] for o in a["so_do"] if o["thanh_mon"]] == ["Đông"]
+
+
+def test_cuc_cua_van_cu_noi_ro_sao_o_cua():
+    a = _kq()["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert a["van_doi"] and "Vận 8" in a["van_doi"] and "đã lui" in a["van_doi"] and "Đông" in a["van_doi"]
+    # nhà xây ở vận hiện tại → không có lời đổi vận
+    moi = _kq(({**MB_A, "nam_xay": 2025},))["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert moi["van_doi"] is None
+
+
+def test_khong_ro_nam_xay_khong_lap_ban():
+    b = _kq()["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][1]
+    assert b["thanh_mon_quyet"] is None and b["van_doi"] is None
+    assert all(o["sao_son"] is None and o["sao_huong"] is None for o in b["so_do"])
+    assert len(b["so_do"]) == 9
+
+
+def test_bang_so_sanh_chi_khi_hai_diem_va_khong_diem_so():
+    kq = _kq()
+    bang = kq["chon_dia_diem_cua_hang"]["bang_so_sanh"]
+    assert bang and len(bang["mat_bang"]) == 2 and len(bang["o"]) == len(bang["tieu_chi"]) == 5
+    assert not re.search(r"\d+\s*/\s*\d+|điểm số:|tổng", str(bang["o"]))
+    assert _kq((MB_A,))["chon_dia_diem_cua_hang"]["bang_so_sanh"] is None
+
+
+def test_tu_vi_doc_dung_ba_cung():
+    kq = _kq()
+    sinh = az.chuan_sinh({"ngay": NS, "ti": az.time_index(23, 0), "gioi_tinh": "nam", "tz_lich": 7.0})
+    cc = tvd.cham_cung(tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], "nam", "vi-VN", **tvd._sinh_kw(sinh))))
+    assert kq["mo_rong_thi_truong"]["muc_thien_di"] == cc["Thiên Di"]["muc"]
+    assert kq["phoi_hop_nhan_su"]["muc_no_boc"] == cc["Nô Bộc"]["muc"]
+    assert kq["bo_tri_cua_hang_buon_ban"]["muc_dien_trach"] == cc["Điền Trạch"]["muc"]
+    khong_gio = _kq(gio=None)
+    assert khong_gio["mo_rong_thi_truong"]["muc_thien_di"] is None
+
+
+def test_ngay_khai_truong_mot_lan_va_huong_tot_theo_thu_hang():
+    kq = _kq()
+    assert 1 <= len(kq["ngay_khai_truong"]) <= 5
+    assert all("ngay_khai_truong" not in m for m in kq["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"])
+    # Chấn: Sinh Khí Nam, Thiên Y Bắc, Diên Niên Đông Nam, Phục Vị Đông
+    assert kq["chon_dia_diem_cua_hang"]["huong_hop_menh_chu"] == ["Nam", "Bắc", "Đông Nam", "Đông"]
+
+
+def test_ten_mui_nhon_khong_thuat_ngu_va_ban_anh_sach():
+    m = _kq()["mo_rong_thi_truong"]
+    assert "(" not in m["ten_mui_nhon"] and m["thuat_ngu_mui_nhon"]
+    assert [x["diem"] for x in m["ngu_hanh"]] == sorted((x["diem"] for x in m["ngu_hanh"]), reverse=True)
+    viet = re.compile(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", re.I)
+    with ngon_ngu.dung("en"):
+        kq = _kq()
+    bang = kq["chon_dia_diem_cua_hang"]["bang_so_sanh"]
+    assert not viet.search(str([bang["tieu_chi"], bang["o"], bang["ghi_chu"]]))
+    assert not viet.search(str([x["cau"] + x["vi_sao"] for x in kq["chon_dia_diem_cua_hang"]["loan_dau"]]))
+    a = kq["chon_dia_diem_cua_hang"]["so_sanh_mat_bang"][0]
+    assert not viet.search(a["van_doi"] + a["thanh_mon_quyet"]["luan_giai"])

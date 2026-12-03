@@ -45,23 +45,27 @@
   "thien_di_thi_truong": {
     "danh_xa_thuan": "Cung Thiên Di trên lá số Tử vi sáng sủa: rất lợi khi mở rộng ra ngoài địa bàn quen thuộc, phát triển kênh trực tuyến toàn quốc, làm việc với khách hàng tỉnh xa hoặc thị trường nước ngoài.",
     "giu_cu_diem": "Cung Thiên Di nhắc cẩn trọng khi đi xa mở điểm mới một mình: nên làm thật chắc cứ điểm trung tâm hiện tại, dùng đối tác bản địa am hiểu địa bàn trước khi tự bỏ vốn mở chi nhánh xa.",
-    "chua_co_gio": "Chưa nhập giờ sinh nên hệ thống định hướng thị trường theo Bát tự Tam trụ và Mệnh quái (thêm giờ sinh ở trên để soi sâu cung Thiên Di & đường bay Phi hoá ra ngoài)."
+    "chua_co_gio": "Chưa nhập giờ sinh nên hệ thống định hướng thị trường theo Bát tự Tam trụ và Mệnh quái (thêm giờ sinh ở trên để soi sâu cung Thiên Di & đường bay Phi hoá ra ngoài).",
+    "can_bang": "Cung Thiên Di trên lá số Tử vi ở mức cân bằng: mở thêm điểm ở xa được, nhưng nên mở từng điểm một — điểm trước có lãi ổn định ba tháng rồi mới mở điểm sau, và thử thị trường xa bằng kênh trực tuyến trước khi thuê mặt bằng."
   },
   "thanh_mon": {
-    "co": "Phép Thành Môn của Huyền Không: phía {phuong} ({vai}) đón được sao đương vận của vận xây dựng {van}. Phép này chỉ tính khi phía {phuong} thật sự có lối phụ, cửa sổ lớn hoặc khoảng thoáng; nếu có, nên giữ phía ấy sáng, sạch và dễ đi lại — làm chỗ đón khách hoặc biển hiệu cũng được.",
-    "khong": "Với vận xây dựng {van}, hai phía kề hướng mặt bằng chưa dùng được phép Thành Môn — nên dồn độ thoáng sáng cho cửa chính và lối vào.",
+    "co": "Phép Thành Môn của Huyền Không (tính theo Vận {van} hiện tại): phía {phuong} ({vai}) đón được sao đương vận. Phép này chỉ dùng khi phía {phuong} thật sự có lối phụ, cửa sổ lớn hoặc khoảng thoáng; nếu có, giữ phía ấy sáng, sạch và dễ đi lại — làm chỗ đón khách hoặc biển hiệu phụ cũng được.",
+    "khong": "Tính theo Vận {van} hiện tại, hai phía kề hướng mặt bằng chưa dùng được phép Thành Môn — nên dồn độ thoáng sáng cho cửa chính và lối vào.",
     "vai": {
       "chinh": "Chính Thành Môn",
       "phu": "Phó Thành Môn"
-    }
+    },
+    "van_xay_khac": "Nếu tính theo vận xây (Vận {van_xay}) thì Thành Môn ở {cu}; từ năm {nam_dau} đã sang Vận {van}, nên dùng kết quả theo vận hiện tại.",
+    "van_xay_khac_khong": "Nếu tính theo vận xây (Vận {van_xay}) thì Thành Môn ở {cu}; sang Vận {van} phía ấy không còn dùng được.",
+    "trung_sao_nam": "Năm {nam}, phía {phuong} có sao năm số {sao}: vẫn giữ sáng, sạch, nhưng tránh khoan đục, sửa lớn ở phía ấy trong năm."
   },
   "checklist_loan_dau_cua_hang": [
-    "Minh đường (khoảng lùi vỉa hè trước cửa) phải thoáng rộng, không bị trạm biến áp, gốc cây to hay biển báo che khuất tầm nhìn biển hiệu từ xa",
-    "Ưu tiên mặt bằng nằm ở phía đường uốn cong ôm nhẹ vào nhà (thế tụ khách), tránh mặt bằng nằm ngay mũi đường cong phóng thẳng vào hoặc ngã ba đâm trực diện",
-    "Lối khách bước vào nên thuận bên tay trái từ trong nhìn ra (Tả Thanh Long động), quầy thu ngân đặt bên tĩnh vững để khách đi trọn vòng xem hàng",
-    "Nền cửa hàng bằng phẳng hoặc cao dần từ ngoài vào trong, tuyệt đối tránh mặt bằng thấp trũng hơn mặt đường dễ đọng nước mưa",
-    "Kiểm tra trần trên khu vực quầy thu ngân và bàn chủ cơ sở không có dầm bê tông lớn đè ngang trực tiếp gây cảm giác bức bối",
-    "Cửa khu vệ sinh và bếp chế biến nóng phải khuất kín, không mở thẳng ra quầy thu ngân hoặc ngay chính giữa mặt bằng (Trung cung)"
+    "Trước cửa thoáng: vỉa hè rộng, không bị trạm biến áp, cột điện, gốc cây to hay biển báo che biển hiệu khi nhìn từ xa.",
+    "Đường trước mặt bằng cong ôm vào thì tốt; tránh nằm ở lưng đường cong (xe phóng thẳng vào) hoặc ngay đầu ngã ba đâm thẳng vào cửa.",
+    "Đứng trong nhìn ra, khách nên đi vào từ phía tay trái; quầy thu ngân đặt phía tay phải, có tường dựa, để khách đi hết một vòng xem hàng.",
+    "Nền bằng hoặc cao dần từ ngoài vào trong; mặt bằng thấp hơn mặt đường dễ đọng nước mưa thì nên cân nhắc kỹ.",
+    "Ngẩng lên trên chỗ đặt quầy thu ngân và bàn của chủ: không có dầm bê tông lớn chạy ngang ngay trên đầu.",
+    "Cửa nhà vệ sinh và bếp nóng khuất kín, không mở thẳng ra quầy thu ngân hay ngay giữa mặt bằng."
   ],
   "nhan_su_cot_can": {
     "ranh_gioi_lao_dong": "Chỉ dùng làm khung tham khảo để phân công vai trò bổ trợ và chọn cách trao đổi với cộng sự — tuyệt đối không dùng ngày sinh để sàng lọc tuyển dụng, đánh giá năng lực hay xếp lương (tuân thủ Bộ luật Lao động).",
@@ -75,7 +79,7 @@
     "no_boc_giao_quyen": {
       "thuan": "Cung Nô Bộc (Giao Hữu) thuận lợi: bạn có duyên gặp cộng sự đắc lực — có thể phân quyền theo mục tiêu đầu ra (KPI) để nhân sự chủ động gánh vác.",
       "can_chu_dong": "Cung Nô Bộc nhắc giữ quy trình kiểm soát hai lớp: khi giao việc nên chia mốc nghiệm thu ngắn theo tuần, tách người mua hàng với người duyệt chi và giữ dữ liệu khách hàng trên hệ thống chung của công ty.",
-      "can_bang": "Nhịp phối hợp nhân sự ở mức cân bằng: hợp xây dựng đội nhóm tinh gọn 3–5 vị trí nòng cốt rõ mô tả công việc trước khi tuyển ồ ạt.",
+      "can_bang": "Cung Nô Bộc trên lá số Tử vi ở mức cân bằng: hợp đội nhóm gọn 3–5 vị trí nòng cốt, mỗi vị trí có mô tả việc rõ, rồi mới tuyển thêm.",
       "chua_co_gio": "Chưa có giờ sinh nên hệ thống gợi ý mảnh ghép nhân sự theo hành khuyết Bát tự của bạn (thêm giờ sinh để đọc thêm cung Nô Bộc trên lá số Tử vi)."
     }
   },
@@ -100,5 +104,64 @@
       "can_bang": "Nhịp mặt bằng ổn định: nên tối ưu công năng và doanh thu trên từng mét vuông mặt bằng hiện có trước khi thuê mặt bằng diện tích quá lớn.",
       "chua_co_gio": "Giữ tỷ lệ tiền thuê mặt bằng trong ngưỡng an toàn (dưới 15–20% doanh thu dự kiến) và rà kỹ hợp đồng thuê dài hạn."
     }
+  },
+  "phuong_vi_thi_truong_nhan": "Ngành thuộc hành {hanh} — hành lá số bạn đang ít (cách xếp ngành theo ngũ hành là lối dân gian, chỉ để tham khảo)",
+  "loan_dau": [
+    {
+      "ma": "truoc_cua",
+      "cau": "Trước cửa thoáng: vỉa hè rộng, không bị trạm biến áp, cột điện, gốc cây to hay biển báo che biển hiệu khi nhìn từ xa.",
+      "vi_sao": "Sách xưa gọi khoảng trước cửa là minh đường — nơi khí (và khách) tụ lại trước khi vào nhà."
+    },
+    {
+      "ma": "duong_om",
+      "cau": "Đường trước mặt bằng cong ôm vào thì tốt; tránh nằm ở lưng đường cong (xe phóng thẳng vào) hoặc ngay đầu ngã ba đâm thẳng vào cửa.",
+      "vi_sao": "Thế đường ôm giữ khách lại; đường đâm thẳng vào cửa là điều sách phong thuỷ đều dặn tránh."
+    },
+    {
+      "ma": "loi_vao",
+      "cau": "Đứng trong nhìn ra, khách nên đi vào từ phía tay trái; quầy thu ngân đặt phía tay phải, có tường dựa, để khách đi hết một vòng xem hàng.",
+      "vi_sao": "Lối cũ gọi bên trái là Thanh Long (bên động), bên phải là Bạch Hổ (bên tĩnh)."
+    },
+    {
+      "ma": "nen",
+      "cau": "Nền bằng hoặc cao dần từ ngoài vào trong; mặt bằng thấp hơn mặt đường dễ đọng nước mưa thì nên cân nhắc kỹ.",
+      "vi_sao": "Nước tràn vào cửa vừa hỏng hàng vừa là điều sách xưa xem là tán tài."
+    },
+    {
+      "ma": "xa_ngang",
+      "cau": "Ngẩng lên trên chỗ đặt quầy thu ngân và bàn của chủ: không có dầm bê tông lớn chạy ngang ngay trên đầu.",
+      "vi_sao": "Ngồi lâu dưới xà đè gây cảm giác nặng nề; nhiều sách gọi là áp đỉnh."
+    },
+    {
+      "ma": "wc_bep",
+      "cau": "Cửa nhà vệ sinh và bếp nóng khuất kín, không mở thẳng ra quầy thu ngân hay ngay giữa mặt bằng.",
+      "vi_sao": "Giữa mặt bằng là chỗ cần thoáng sạch; mùi và hơi nóng gần quầy cũng làm khách ngại đứng lâu."
+    }
+  ],
+  "so_sanh": {
+    "tieu_chi": {
+      "cua_menh": "Cửa với mệnh chủ",
+      "sao_cua": "Sao ở cửa (vận hiện tại)",
+      "sao_nam": "Năm nay ở cửa",
+      "thanh_mon": "Thành Môn",
+      "do_chac": "Hướng đo được"
+    },
+    "sao_cua": "sao {sao}, {tt}",
+    "sao_nam": "sao năm {sao}",
+    "chua_lap": "chưa lập (thiếu năm xây)",
+    "khong_co": "không dùng được",
+    "trang_thai": {
+      "vuong": "đang vượng",
+      "sinh": "đang lên",
+      "thoai": "đã lui",
+      "suy": "đã yếu",
+      "tu": "đã yếu"
+    },
+    "do": {
+      "chac": "giữa một sơn",
+      "kiem_huong": "lệch giữa sơn (kiêm hướng)",
+      "khong_vong": "sát ranh hai sơn — nên đo lại"
+    },
+    "ghi_chu": "Bảng đặt các điểm cạnh nhau để dễ nhìn, không cộng thành điểm số. Một ô cần lưu ý thường có cách bù — xem sơ đồ từng điểm."
   }
 }

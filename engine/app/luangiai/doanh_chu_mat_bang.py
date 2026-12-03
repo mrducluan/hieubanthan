@@ -32,6 +32,7 @@ _HANG_SAO = {"vượng": 3, "sinh": 2, "thoái": 1, "suy": 0, "tử": 0}
 SAO_TINH = (5, 2)                                                    # sao năm nên giữ yên
 VIEC_KY_MON = "ra_mat"                                               # khai trương ≈ ra mắt, quảng bá (KB Kỳ Môn)
 NGAY_TOI = 60
+_MA_TT = {"vượng": "vuong", "sinh": "sinh", "thoái": "thoai", "suy": "suy", "tử": "tu"}   # mã ASCII của trạng thái sao
 
 
 @nho
@@ -57,7 +58,9 @@ def _chon(ngoai: list[dict], da_dung: set[str], khoa, ) -> dict:
 
 
 def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, thang_sinh: int, nam_sinh: int,
-                      gioi_tinh: str = "nam", loai_hinh: str = "van_phong", ngay_bat_dau: dt.date | None = None) -> dict:
+                      gioi_tinh: str = "nam", loai_hinh: str = "van_phong", ngay_bat_dau: dt.date | None = None,
+                      co_ngay: bool = True) -> dict:
+    """`co_ngay=False`: bỏ 5 ngày khai trương (chỉ phụ thuộc chủ cơ sở — Cẩm nang tính một lần cho mọi mặt bằng)."""
     k = kb()
     vi = ngon_ngu.la_viet()
     tu = ngay_bat_dau or hom_nay_vn()
@@ -144,7 +147,8 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
                     "thuan_loi": mk["thuan_loi"].format(phuong=", ".join(_h(c["phuong"]) for c in tinh), nam=nam_xem),
                     "nen_chu_y": mk["nen_chu_y"].format(ds=ds_sao, nam=nam_xem) + (" " + mk["giua"] if giua else "")})
 
-    ngay = _ngay_khai_truong(tu, nam_sinh, thang_sinh, ngay_sinh, huong_tot)
+    ngay = (_ngay_khai_truong(tu, nam_sinh, thang_sinh, ngay_sinh, huong_tot) if co_ngay
+            else {"ds": [], "cach_chon": None})
 
     lh = k["loai_hinh"].get(loai_hinh, k["loai_hinh"]["van_phong"])
     phan_nha = (k["phan_nha"]["co"].format(nam_xay=nam_xay, van=tb["van"], cuc=ten_kb.ten("cuc_hk", tb["cuc_ten"]))
@@ -160,6 +164,50 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
     elif cb == "kiem_huong":
         canh_bao = k["canh_bao"]["kiem_huong"].format(do=do, lech=abs(s_toa["lech"]))
 
+    # Sơ đồ 9 ô (web chỉ vẽ): mỗi phía có sao của nhà (nếu có bàn), sao năm, du niên với mệnh chủ, các khu engine đã đặt
+    # và mức tô màu theo đúng luật của khu (sao vượng / sinh ở vận hiện tại hoặc du niên tốt → thuận; sao năm 5 / 2 → giữ yên).
+    khu_theo: dict[str, list[str]] = {}
+    muc_khu: dict[str, list[str]] = {}
+    for kv in khu_vuc:
+        for p in (kv["phuong_ma"] or "").split(", "):
+            if p:
+                khu_theo.setdefault(p, []).append(kv["ma"])
+                if kv["ma"] != "khu_tinh":
+                    muc_khu.setdefault(p, []).append(kv["muc"])
+    thu_muc = {"can_chu_y": 0, "can_bang": 1, "thuan": 2}
+    so_do = []
+    for c in (tb["cung"] if tb else [{"cung": "Trung cung", "phuong": "Trung tâm"}] + ngoai):
+        giua = c["cung"] == "Trung cung"
+        sn = ln[c["cung"]]
+        giu = sn in SAO_TINH
+        dn = None if giua else bh[c["phuong"]]
+        sao_tot = bool(tb) and _HANG_SAO[hk.trang_thai(c["huong"], van_nay)] >= _HANG_SAO["sinh"]
+        so_do.append({
+            "phuong_ma": c["phuong"], "phuong": k["so_do"]["giua"] if giua else _h(c["phuong"]),
+            "sao_son": c.get("son"), "sao_huong": c.get("huong"),
+            "trang_thai_huong": _MA_TT[hk.trang_thai(c["huong"], van_nay)] if tb else None,
+            "sao_nam": sn, "du_nien": ten_kb.ten("du_nien", dn) if dn else None, "hop_menh": dn in _HANG_DN if dn else None,
+            "khu": [] if giua else khu_theo.get(c["phuong"], []), "cua": c["phuong"] == phuong_cua,
+            # ô có khu engine đã đặt → mức tốt nhất của các khu ấy (cùng luật của khu); ô trống → sao hướng / du niên.
+            "muc": "can_chu_y" if giu else (max(muc_khu[c["phuong"]], key=thu_muc.__getitem__) if muc_khu.get(c["phuong"])
+                                            else "thuan" if sao_tot or (dn in _HANG_DN and not tb) else "can_bang"),
+        })
+
+    # Nhà lập theo vận xây khác vận hiện tại: cục tốt của vận cũ không còn nguyên — nói rõ sao ở cửa nay thế nào, sao vượng ở đâu.
+    van_doi = None
+    if tb and tb["van"] != van_nay:
+        kd = k["van_doi"]
+        c_vuong = next((c for c in tb["cung"] if c["huong"] == van_nay), None)
+        if c_vuong is None or c_vuong["cung"] == "Trung cung":
+            vuong = kd["vuong_giua"].format(van=van_nay)
+        elif c_vuong["phuong"] == phuong_cua:
+            vuong = kd["vuong_cua"].format(van=van_nay)
+        else:
+            vuong = kd["vuong_khac"].format(van=van_nay, phuong=_h(c_vuong["phuong"]))
+        van_doi = kd["mau"].format(cuc=ten_kb.ten("cuc_hk", tb["cuc_ten"]), van_xay=tb["van"], nam_dau=hk.nam_dau_van(van_nay),
+                                   van=van_nay, phuong_cua=_h(phuong_cua), sao_cua=c_cua["huong"],
+                                   trang_thai=kd["trang_thai"][hk.trang_thai(c_cua["huong"], van_nay)], vuong=vuong)
+
     return {
         "loai_hinh": {"ma": loai_hinh, "ten": lh},
         "mat_bang": {
@@ -174,6 +222,8 @@ def kiem_tra_mat_bang(do_huong: float, nam_xay: int | None, ngay_sinh: int, than
             "huong_tot": [_h(p) for p in huong_tot], "nam_xem": nam_xem,
         },
         "tong_quan": tong_quan,
+        "van_doi": van_doi,
+        "so_do": so_do,
         "danh_sach_khu_vuc": khu_vuc,
         "ngay_khai_truong": ngay["ds"],
         "ngay_cach_chon": ngay["cach_chon"],

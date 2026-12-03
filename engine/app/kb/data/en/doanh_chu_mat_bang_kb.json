@@ -72,5 +72,21 @@
     "khong_co": "No day in the next 60 days is listed as good for an opening without clashing with your year.",
     "gio_kem": "Supportive hours by Qi Men: {gio}."
   },
-  "ranh_gioi": "Layout and opening-date suggestions from Flying Star, Eight Mansions, the traditional almanac and Qi Men; for space-planning reference only, not architectural, fire-safety or legal advice. No data is stored on our servers."
+  "ranh_gioi": "Layout and opening-date suggestions from Flying Star, Eight Mansions, the traditional almanac and Qi Men; for space-planning reference only, not architectural, fire-safety or legal advice. No data is stored on our servers.",
+  "van_doi": {
+    "mau": "The “{cuc}” pattern is a reading for Period {van_xay} (construction). Since {nam_dau} we are in Period {van}: the facing star on the door side ({phuong_cua}) is star {sao_cua}, {trang_thai}. {vuong}",
+    "vuong_khac": "The prosperous facing star (star {van}) sits on the {phuong} side — put the cashier, a second customer entrance, lights and secondary signage there; keep the main door bright and tidy to compensate.",
+    "vuong_cua": "The prosperous facing star (star {van}) is still on the door side — keeping the entrance open and bright is enough.",
+    "vuong_giua": "The prosperous facing star (star {van}) sits in the middle of the floor — keep the centre open and bright, no stacked goods.",
+    "trang_thai": {
+      "vượng": "now prosperous",
+      "sinh": "now rising",
+      "thoái": "now retreating",
+      "suy": "now weak",
+      "tử": "now weak"
+    }
+  },
+  "so_do": {
+    "giua": "Centre"
+  }
 }

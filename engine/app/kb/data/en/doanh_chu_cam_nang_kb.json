@@ -43,23 +43,27 @@
   "thien_di_thi_truong": {
     "danh_xa_thuan": "Your Zi Wei Travel/External Palace is strong: expanding beyond your home district, scaling nationwide online channels or serving out-of-province/international clients is well supported.",
     "giu_cu_diem": "Your Zi Wei Travel Palace advises caution when opening distant branches solo: fortify your flagship home base first and work through vetted local partners in distant markets.",
-    "chua_co_gio": "Birth hour is not yet provided, so market direction is derived from your BaZi Three Pillars and Personal Trigram (add birth hour to unlock your Zi Wei Travel Palace)."
+    "chua_co_gio": "Birth hour is not yet provided, so market direction is derived from your BaZi Three Pillars and Personal Trigram (add birth hour to unlock your Zi Wei Travel Palace).",
+    "can_bang": "Your Zi Wei Travel Palace is balanced: distant branches are possible, but open one at a time — wait until the previous one has been steadily profitable for three months, and test distant markets online before leasing premises."
   },
   "thanh_mon": {
-    "co": "Xuan Kong Castle Gate rule: the {phuong} side ({vai}) receives the timely star of construction Period {van}. It only counts if the {phuong} side really has a side entrance, large window or open space; if so, keep that side bright, clean and easy to walk through — it can serve as a customer-facing spot or carry signage.",
-    "khong": "For construction Period {van}, neither side next to the facing direction can use the Castle Gate rule — focus brightness and openness on the main entrance.",
+    "co": "Xuan Kong Castle Gate rule (counted for the current Period {van}): the {phuong} side ({vai}) receives the timely star. It only counts if the {phuong} side really has a side entrance, large window or open space; if so, keep that side bright, clean and easy to walk through — it can serve as a customer-facing spot or carry secondary signage.",
+    "khong": "Counted for the current Period {van}, neither side next to the facing direction can use the Castle Gate rule — focus brightness and openness on the main entrance.",
     "vai": {
       "chinh": "Primary Castle Gate",
       "phu": "Secondary Castle Gate"
-    }
+    },
+    "van_xay_khac": "Counted by the construction period (Period {van_xay}) the Castle Gate would be {cu}; since {nam_dau} we are in Period {van}, so use the current-period result.",
+    "van_xay_khac_khong": "Counted by the construction period (Period {van_xay}) the Castle Gate would be {cu}; in Period {van} that side no longer works.",
+    "trung_sao_nam": "In {nam}, the {phuong} side carries annual star {sao}: keep it bright and clean, but avoid drilling or major renovation there this year."
   },
   "checklist_loan_dau_cua_hang": [
-    "Clear Bright Hall (frontage): ensure the sidewalk and sightline to your signage are unobstructed by transformers, heavy poles or visual clutter",
-    "Favor storefronts on the gentle inner curve of traffic flow rather than facing a T-junction head-on or the sharp outer curve of fast traffic",
-    "Keep customer entry flowing smoothly on the active side while anchoring the cashier in a calm, supported corner so visitors browse deeper inside",
-    "Ensure floor level is even with or slightly above street grade so rainwater and street dust never pool toward the threshold",
-    "Verify no heavy exposed ceiling beam presses directly above the cashier counter or the owner's primary desk",
-    "Keep restrooms and hot kitchen exhaust enclosed and out of direct alignment with the cashier counter or the center of the floorplan"
+    "Clear frontage: a wide sidewalk, with no transformer, pole, big tree or road sign blocking your signage from a distance.",
+    "A road that curves around the shop is good; avoid the outer back of a curve or a T-junction pointing straight at the door.",
+    "Looking out from inside, customers should enter on the left; put the cashier on the right against a wall so visitors walk the full loop.",
+    "The floor is level with or rising from the street; premises lower than the road collect rainwater and deserve a careful look.",
+    "Look up above the cashier and the owner's desk: no heavy beam running right overhead.",
+    "Restroom and hot-kitchen doors are closed off, not opening straight at the cashier or the middle of the floor."
   ],
   "nhan_su_cot_can": {
     "ranh_gioi_lao_dong": "For role pairing and collaboration style only — never use birth data to screen applicants, evaluate job performance or set compensation (in strict compliance with labor law).",
@@ -98,5 +102,64 @@
       "can_bang": "Premises rhythm is steady: maximize revenue per square meter on a right-sized space before committing to oversized overhead.",
       "chua_co_gio": "Keep fixed rent below 15–20% of conservative monthly revenue and verify lease exit clauses upfront."
     }
+  },
+  "phuong_vi_thi_truong_nhan": "Fields associated with {hanh} — the element your chart has least of (the folk five-element grouping of trades; for reference only)",
+  "loan_dau": [
+    {
+      "ma": "truoc_cua",
+      "cau": "Clear frontage: a wide sidewalk, with no transformer, pole, big tree or road sign blocking your signage from a distance.",
+      "vi_sao": "Classical texts call the space before the door the Bright Hall — where energy (and customers) gather before entering."
+    },
+    {
+      "ma": "duong_om",
+      "cau": "A road that curves around the shop is good; avoid the outer back of a curve or a T-junction pointing straight at the door.",
+      "vi_sao": "An embracing road holds customers; a road aiming straight at the door is something every feng shui text warns against."
+    },
+    {
+      "ma": "loi_vao",
+      "cau": "Looking out from inside, customers should enter on the left; put the cashier on the right against a wall so visitors walk the full loop.",
+      "vi_sao": "The old terms: left is the Green Dragon (active side), right is the White Tiger (calm side)."
+    },
+    {
+      "ma": "nen",
+      "cau": "The floor is level with or rising from the street; premises lower than the road collect rainwater and deserve a careful look.",
+      "vi_sao": "Water flowing in at the door damages goods and is read in old texts as wealth draining away."
+    },
+    {
+      "ma": "xa_ngang",
+      "cau": "Look up above the cashier and the owner's desk: no heavy beam running right overhead.",
+      "vi_sao": "Sitting long under a pressing beam feels heavy; many texts call it a pressing roof."
+    },
+    {
+      "ma": "wc_bep",
+      "cau": "Restroom and hot-kitchen doors are closed off, not opening straight at the cashier or the middle of the floor.",
+      "vi_sao": "The middle of the floor should stay open and clean; smells and heat near the counter also make customers leave sooner."
+    }
+  ],
+  "so_sanh": {
+    "tieu_chi": {
+      "cua_menh": "Door vs owner's trigram",
+      "sao_cua": "Star at the door (current period)",
+      "sao_nam": "This year at the door",
+      "thanh_mon": "Castle Gate",
+      "do_chac": "Measured direction"
+    },
+    "sao_cua": "star {sao}, {tt}",
+    "sao_nam": "annual star {sao}",
+    "chua_lap": "not charted (no build year)",
+    "khong_co": "not usable",
+    "trang_thai": {
+      "vuong": "prosperous",
+      "sinh": "rising",
+      "thoai": "retreating",
+      "suy": "weak",
+      "tu": "weak"
+    },
+    "do": {
+      "chac": "inside one mountain",
+      "kiem_huong": "off-centre (mixed facing)",
+      "khong_vong": "on a mountain border — measure again"
+    },
+    "ghi_chu": "The table places the sites side by side; it is not added up into a score. A cell to watch usually has a workaround — see each site's plan."
   }
 }
