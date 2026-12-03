@@ -259,3 +259,25 @@ def danh_muc() -> dict:
         "cau_ket": kb.cau_ket([m.get("sach") for n in ("cua", "sao", "than", "cach") for m in kb.phan(n).values()]
                               + [kb.phan("sao_chung")] + [m.get("sach") for m in cn.khai_niem().values()]),
     }
+
+
+def _khung_gon(khung: str) -> str:
+    """'07:00–09:00' → '7–9h' (dòng thông báo ngắn)."""
+    a, b = khung.split("–")
+    return f"{int(a[:2])}–{int(b[:2])}h"
+
+
+def gio_thuan_ngan(kq: dict, toi_da: int = 2) -> dict | None:
+    """PUSH-3 Ý4: ≤ `toi_da` khung giờ ban ngày (05:00–23:00) có hướng thuận của MỘT ngày, rút từ đúng kết quả `doc_ngay`
+    (một bộ tính) — giờ có thế nổi bật trước, rồi giờ sớm trước. Không có giờ thuận ban ngày → None (thông báo không nối dòng)."""
+    co = [g for g in kq.get("gio", []) if g.get("muc") == "thuan" and g.get("huong_thuan") and "05" <= g["luc"][:2] < "23"]
+    co.sort(key=lambda g: (not g.get("noi_bat"), g["luc"]))
+    chon = []
+    for g in co[:toi_da]:
+        nb = [p for p in g.get("noi_bat") or [] if p in g["huong_thuan"]]
+        chon.append({"chi": g["chi"], "luc": g["luc"], "khung": g["khung"], "phuong": (nb or g["huong_thuan"])[0]})
+    if not chon:
+        return None
+    chon.sort(key=lambda g: g["luc"])
+    ds = "; ".join(kb.mau("push_muc").format(gio=g["chi"], khung=_khung_gon(g["khung"]), phuong=g["phuong"]) for g in chon)
+    return {"gio": chon, "loi": kb.mau("push_gio").format(ds=ds)}

@@ -31,10 +31,18 @@ function chuyenHuong() {
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // PUSH-2: mã bản build — trang đang mở so với /api/phien-ban để biết site đã có bản mới (app đã cài trên điện thoại /
+  // máy tính thường mở lại từ bộ nhớ, không tải lại trang → kẹt bản cũ hàng tuần).
+  env: { NEXT_PUBLIC_BAN_BUILD: (process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || `may-${Date.now().toString(36)}`).slice(0, 24) },
   // AIO: bản Markdown cho bot AI — "<trang>.md" → route /md/<trang> (chuẩn llmstxt.org). "/index.md" = trang chủ.
   // Header bảo mật cơ bản (tín hiệu tin cậy; không chặn tính năng nào đang dùng — la bàn cần cảm biến chuyển động).
   async headers() {
     return [{
+      // PUSH-2: service worker luôn kiểm bản mới (trình duyệt không giữ sw.js cũ trong bộ nhớ đệm HTTP) — app đã cài nhận
+      // bản sửa ngay lần mở sau thay vì chờ tới 24 giờ.
+      source: "/sw.js",
+      headers: [{ key: "Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }],
+    }, {
       // ANH-3: bộ tìm điểm mốc gương mặt (~7 MB nén) — đường dẫn mang số phiên bản nên cache lâu được.
       source: "/mediapipe/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

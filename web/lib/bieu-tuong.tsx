@@ -17,3 +17,16 @@ export function anhBieuTuong(co: number, maskable = false, dau?: Record<string, 
     { width: co, height: co, ...(dau ? { headers: dau } : {}) },
   );
 }
+
+/** Biểu tượng nhỏ trên thanh trạng thái Android (`badge` của thông báo): Android chỉ lấy kênh ALPHA — hình trắng trên nền
+ *  trong suốt, nét dày (không gradient, không nền tối, nếu không sẽ thành ô vuông trắng). Mắt + sao bốn cánh của logo. */
+export const SVG_HUY_HIEU_NHO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path d="M8 48 C24 22 72 22 88 48 C72 74 24 74 8 48 Z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M48 30 C50 44 52 46 66 48 C52 50 50 52 48 66 C46 52 44 50 30 48 C44 46 46 44 48 30 Z" fill="#fff"/></svg>`;
+
+export function anhHuyHieuNho(dau?: Record<string, string>): ImageResponse {
+  const src = `data:image/svg+xml;base64,${Buffer.from(SVG_HUY_HIEU_NHO).toString("base64")}`;
+  return new ImageResponse(
+    // eslint-disable-next-line @next/next/no-img-element
+    <div style={{ width: 96, height: 96, display: "flex" }}><img alt="" width={96} height={96} src={src} /></div>,
+    { width: 96, height: 96, ...(dau ? { headers: dau } : {}) },
+  );
+}

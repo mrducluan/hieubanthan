@@ -8,6 +8,8 @@ import { HopThoaiSao } from "@/components/sao/HopThoaiSao";
 import { ThuongVe } from "@/components/sao/ThuongVe";
 import { BaoDaMoThongBao } from "@/components/li-xi/BaoDaMoThongBao";
 import { DangKyApp } from "@/components/khung/DangKyApp";
+import { CapNhatApp } from "@/components/khung/CapNhatApp";
+import { ThongBaoTrongApp } from "@/components/khung/ThongBaoTrongApp";
 import { GhiVaoTrang } from "@/components/khung/GhiVaoTrang";
 import { ChanTrang, ChanTrangEn, KhungChanTrang } from "@/components/khung/ChanTrang";
 import { menuEn } from "@/lib/khung-en";
@@ -202,6 +204,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <ThuongVe />
         <BaoDaMoThongBao />
         <DangKyApp />
+        <CapNhatApp />
+        <ThongBaoTrongApp />
         <GhiVaoTrang />
         <DoLuongGoogle nonce={nonce} />
         <MetaPixel nonce={nonce} />

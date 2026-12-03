@@ -5,7 +5,15 @@
 // Gói từ máy chủ (/api/cron/hang-ngay): { title, body, url, tag, hoi? } — url luôn là đường dẫn trong site.
 // GĐ2 "Hôm qua việc X — đúng không?": `hoi` là mẫu câu (KB); ý định hôm qua đọc từ IndexedDB "hbt"/"kv"/"y_dinh" do trang
 // Hôm nay ghi (lib/hom-qua.ts) — máy chủ không biết ý định. Bấm "Đúng / Chưa đúng" → phiếu kiểm chứng ẩn danh (mã ds.hn.*).
+// PUSH-2 (2026-12-03): thông báo "giàu" — ảnh banner (`image`, chỉ /og/thong-bao của site), biểu tượng nhỏ đơn sắc
+// (`badge`), rung, chấm số trên biểu tượng app (Badging API), báo trang đang mở để hiện thẻ + phát âm thanh trong app.
+// Web Push KHÔNG cho chọn tiếng riêng: âm thanh của thông báo là tiếng mặc định của hệ điều hành (silent: false).
+const PHIEN_BAN_SW = "2026-12-03.2";
 self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.loai === "phien_ban_sw" && e.source) e.source.postMessage({ loai: "phien_ban_sw", ban: PHIEN_BAN_SW });
+  if (e.data && e.data.loai === "xoa_cham") e.waitUntil(xoaCham());
+});
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   if (self.registration.navigationPreload) await self.registration.navigationPreload.enable().catch(() => null);
   await self.clients.claim();
@@ -83,24 +91,96 @@ async function hoiHomQua(hoi) {
     mau: `ds.hn.${dau.ma}.${dau.nhip}.n${y.so_ngay}`, dung: String(hoi.dung || "Đúng").slice(0, 30), chua: String(hoi.chua_dung || "Chưa đúng").slice(0, 30) };
 }
 
+// ---- PUSH-3 Ý2: hỏi lại sau 30 ngày. Trang chép các hộp người dùng đã bấm "Đúng với mình" mà chưa trả lời sang khoá
+// "kc_sau" (lib/kiem-chung-sau.ts). Hộp đã ≥ 30 ngày, chưa nhắc qua thông báo → nối MỘT câu, đánh dấu đã nhắc (không
+// nhắc lại hộp ấy qua thông báo nữa; khối trên trang Hôm nay vẫn hỏi tới khi trả lời hoặc bỏ qua). Chỉ đọc trên máy.
+const MA_KC = /^[a-z0-9_.+-]{3,60}$/, NGAY_KC = /^\d{4}-\d{2}-\d{2}$/;
+const LOI_KC = {
+  hop: (n, s) => `${n} ngày trước bạn thấy đúng: “${s}”. Giờ thế nào? Chạm để trả lời.`,
+  que: (n, s) => `${n} ngày trước bạn gieo “${s}” — việc đó giờ ra sao? Chạm để trả lời.`,
+  tarot: (n, s) => `${n} ngày trước bạn hỏi lá bài “${s}” — việc đó giờ ra sao? Chạm để trả lời.`,
+  giao_thoa: (n, s) => `${n} ngày trước hai cách xem cùng thấy: “${s}”. Còn đúng không? Chạm để trả lời.`,
+};
+async function hoiSau30() {
+  const k = await kv("readonly", (s) => s.get("kc_sau"));
+  if (!k || !Array.isArray(k.ds)) return null;
+  const nhac = Array.isArray(k.nhac) ? k.nhac.filter((m) => typeof m === "string") : [];
+  const t0 = Date.parse(`${homNayVn()}T00:00:00Z`);
+  for (const x of k.ds) {
+    if (!x || !MA_KC.test(x.mau) || !NGAY_KC.test(x.ngay) || !LOI_KC[x.loai_hoi] || nhac.includes(x.mau)) continue;
+    const sau = Math.floor((t0 - Date.parse(`${x.ngay}T00:00:00Z`)) / 86400000);
+    if (!(sau >= 30 && sau <= 400)) continue;
+    // Quẻ / lá bài: bỏ phần chủ đề sau " — " (vd "Vợ chồng lục đục") — thông báo có thể hiện trên màn hình khoá.
+    const goc = String(x.nhan || "").replace(/\p{Cc}/gu, " ");
+    const ten = (x.loai_hoi === "que" || x.loai_hoi === "tarot" ? goc.split(" — ")[0] : goc).trim();
+    if (!ten) continue;
+    await kv("readwrite", (s) => s.put({ ...k, nhac: [...nhac, x.mau].slice(-40) }, "kc_sau"));
+    return { cau: LOI_KC[x.loai_hoi](sau, ten.length > 60 ? `${ten.slice(0, 59)}…` : ten), mau: x.mau };
+  }
+  return null;
+}
+
+const ANH_HOP_LE = /^\/og\/thong-bao\?[a-z0-9=&_-]{1,80}$/;
+
+// Badging API có máy không bao giờ trả lời (lời hứa treo) → chờ tối đa 800 ms, không để treo cả sự kiện push.
+// Chromium headless (máy chạy test) không có Badging thật — gọi vào làm sập cả tiến trình → bỏ qua ở đó.
+const coCham = () => Boolean(self.navigator && self.navigator.setAppBadge) && !/Headless/.test(self.navigator.userAgent || "");
+const toiDa = (p) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((ok) => setTimeout(ok, 800))]);
+function datCham() {
+  try { return coCham() ? toiDa(self.navigator.setAppBadge(1)) : Promise.resolve(); } catch { return Promise.resolve(); }
+}
+function xoaCham() {
+  try { return coCham() ? toiDa(self.navigator.clearAppBadge()) : Promise.resolve(); } catch { return Promise.resolve(); }
+}
+
+/** Tuỳ chọn thông báo từ gói máy chủ — mọi trường đều kiểm lại ở đây (gói lạ vẫn ra một thông báo an toàn). */
+function tuyChon(d) {
+  const thu = d.loai === "thu";
+  const image = typeof d.image === "string" && ANH_HOP_LE.test(d.image) ? d.image : null;
+  return {
+    icon: "/bieu-tuong/192",
+    badge: "/bieu-tuong/badge",
+    ...(image ? { image } : {}),
+    tag: typeof d.tag === "string" && d.tag ? d.tag.slice(0, 60) : `nhac-${homNayVn()}`,
+    renotify: true,              // cùng tag (≤ 1 thông báo / ngày) vẫn rung / kêu khi thay
+    silent: false,               // tiếng mặc định của máy (Web Push không có tiếng riêng)
+    vibrate: [90, 50, 90],
+    timestamp: Date.now(),
+    lang: "vi",
+    dir: "ltr",
+    // Thông báo thử nằm lại trên máy tính tới khi người dùng bấm (để kịp nhìn thấy); thông báo buổi sáng tự ẩn như thường.
+    requireInteraction: thu,
+  };
+}
+
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = {}; }
   const title = typeof d.title === "string" && d.title ? d.title.slice(0, 120) : "Hiểu Bản Thân";
   e.waitUntil((async () => {
     const h = await hoiHomQua(d.hoi).catch(() => null);
-    const body = typeof d.body === "string" ? d.body.slice(0, 200) : "Mốc bạn đã đánh dấu cho hôm nay.";
+    const body0 = typeof d.body === "string" ? d.body.slice(0, 240) : "Mốc bạn đã đánh dấu cho hôm nay.";
+    const veHomNay = /^\/hom-nay(#|$)/.test(trongSite(d.url));
+    // Không có câu hỏi lại hôm qua → thử câu hỏi lại 30 ngày (một thông báo chỉ một câu hỏi). Chỉ khi thông báo trỏ Hôm nay
+    // (khối hỏi lại nằm ở đó); thông báo trỏ trang khác (vd cửa nhà tháng tiết) giữ nguyên.
+    const s30 = !h && veHomNay && d.loai !== "thu" ? await hoiSau30().catch(() => null) : null;
+    const body = s30 ? `${body0}\n${s30.cau}` : body0;
+    const url = h && veHomNay ? "/hom-nay#hom-qua" : s30 ? `/hom-nay?kc=${encodeURIComponent(s30.mau)}#hoi-sau-30` : trongSite(d.url);
+    const o = tuyChon(d);
     await self.registration.showNotification(title, {
+      ...o,
       body: h ? `${body}\n${h.cau}` : body,
-      icon: "/bieu-tuong/192",
-      tag: typeof d.tag === "string" ? d.tag : `nhac-${homNayVn()}`,
-      lang: "vi",
       // Thông báo có câu hỏi lại hôm qua và trỏ Hôm nay → mở thẳng khối "Hôm qua của bạn" (câu đang hỏi nằm ở đó; iPhone
       // không có nút trên thông báo). Trang khác (vd tháng tiết phía cửa nhà) giữ nguyên.
-      data: { url: h && /^\/hom-nay(#|$)/.test(trongSite(d.url)) ? "/hom-nay#hom-qua" : trongSite(d.url), mau: h ? h.mau : null },
-      // Android / máy tính hiện hai nút; iPhone không có nút → bấm mở Hôm nay, khối "Hôm qua của bạn" hỏi lại.
-      ...(h ? { actions: [{ action: "dung", title: h.dung }, { action: "chua_dung", title: h.chua }] } : {}),
+      data: { url, mau: h ? h.mau : null },
+      // Android / máy tính hiện nút; iPhone không có nút → bấm mở Hôm nay, khối "Hôm qua của bạn" hỏi lại.
+      ...(h ? { actions: [{ action: "dung", title: h.dung }, { action: "chua_dung", title: h.chua }] }
+        : { actions: [{ action: "mo", title: "Xem ngay" }] }),
     });
+    await datCham();
+    // Trang của site đang mở (app hoặc tab) → báo để hiện thẻ trong trang + phát tiếng chuông nhỏ (người dùng tắt được).
+    const ds = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    ds.forEach((c) => c.postMessage({ loai: "push_toi", title, body, url, image: o.image || null }));
   })());
 });
 
@@ -115,12 +195,13 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const mau = e.notification.data && e.notification.data.mau;
   if ((e.action === "dung" || e.action === "chua_dung") && typeof mau === "string" && /^ds\.hn\.[a-z_]+\.[a-z_]+\.n\d$/.test(mau)) {
-    e.waitUntil(ghiPhieu(mau, e.action));   // trả lời ngay trên thông báo, không mở trang
+    e.waitUntil(Promise.all([ghiPhieu(mau, e.action), xoaCham()]));   // trả lời ngay trên thông báo, không mở trang
     return;
   }
   const u = new URL(trongSite(e.notification.data && e.notification.data.url), self.location.origin);
   u.searchParams.set("tu", "push");
   e.waitUntil((async () => {
+    await xoaCham();
     const ds = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const cung = ds.find((c) => new URL(c.url).origin === self.location.origin);
     if (cung) {
