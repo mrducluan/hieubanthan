@@ -69,5 +69,40 @@ RLS chủ sở hữu, không tích sẵn) + `push_hang_doi_v2` (thêm NGÀY-THÁ
 nhân); chưa chạy 0020 → cron tự lùi về hàng đợi 0019 (chỉ mốc tự đánh dấu). Engine `/v1/push/sang-nay` (một lời gọi mỗi lượt
 cron). Ý định hôm qua KHÔNG lên máy chủ: IndexedDB `hbt/kv/y_dinh`, trả lời = phiếu kiểm chứng `ds.hn.*` (0017).
 
+## 2d. PUSH-2 — app cài kẹt bản cũ + thông báo "giàu" (2026-12-03)
+
+**Vì sao app cài vẫn bản cũ.** sw.js không cache trang, nhưng app trên điện thoại / máy tính *mở lại từ bộ nhớ* (iOS, Android,
+Chrome app trên Mac đều "tiếp tục" trang cũ, không tải lại); bấm link nội bộ vẫn chạy mã JS cũ → giao diện cũ hàng tuần (ảnh chủ
+dự án gửi còn menu "Khám phá", "Hỏi đáp cùng AI" — trước HH-1). Trình duyệt cũng chỉ kiểm sw.js mới tối đa 24 giờ / lần.
+Sửa: mã bản build `NEXT_PUBLIC_BAN_BUILD` + `GET /api/phien-ban`; `components/khung/CapNhatApp.tsx` kiểm khi trang hiện lại,
+khi khôi phục bfcache và 30 phút / lần → app vừa mở lại sau ≥ 10 phút ở nền (không đang gõ) **tự tải lại**; còn lại dải
+"Đã có bản mới · Cập nhật" và lần bấm link tiếp theo là tải trang thật. `/sw.js` gửi `no-cache`, đăng ký `updateViaCache: "none"`,
+mỗi lần mở trang gọi `registration.update()`.
+
+**Vì sao "không hoạt động".** (1) Chưa tích mục nào thì máy chủ chỉ gửi vào ngày có mốc tự đánh dấu — nay có nhắc rõ. (2) Không
+có cách thử ngay — nay bật xong tự gửi một thông báo thử; khung "Kiểm tra" có **Xem thử trên máy** (không qua máy chủ: thấy = máy
+cho phép) và **Gửi thử từ máy chủ** (`POST /api/push/thu`, 3 lần / 10 phút, kết quả từng thiết bị: nhóm máy chủ + mã HTTP, thiết bị
+đã huỷ tự xoá). (3) `VAPID_SUBJECT` thiếu `mailto:` → Apple 403 cho mọi iPhone / Safari — nay tự thêm tiền tố. (4) Cron ghi
+`ma_loi` theo nhóm máy chủ để nhìn log là biết. (5) Hướng dẫn bật thông báo theo hệ điều hành (Mac: Cài đặt hệ thống → Thông báo →
+Chrome; Windows: Hỗ trợ tập trung; Android: tối ưu pin; iPhone: mở từ màn hình chính).
+
+**Thông báo giàu.** Ảnh banner 2:1 `/og/thong-bao?loai=&d=&so=` (8 loại: ngày, tháng, tuần, giao tiết, Lập xuân, hai lá số, mốc,
+thử — chữ trong ảnh chỉ từ danh mục cố định + con số + ngày); `badge` đơn sắc `/bieu-tuong/badge` (thanh trạng thái Android);
+rung, `renotify`, tiếng mặc định của máy; nút "Xem ngay"; chấm số trên biểu tượng app (Badging API, xoá khi mở app); trang đang
+mở nhận `push_toi` → thẻ trượt có ảnh + **chuông hai nốt tự tổng hợp** (tắt được, nhớ trên máy). Web Push **không cho chọn tiếng
+riêng** cho thông báo hệ thống. Máy nào hiện gì: Android + Windows có ảnh lớn; macOS + iPhone chỉ biểu tượng + chữ.
+Mockup: artifact "Thông báo Hiểu Bản Thân".
+
+**Ý tưởng tiếp (chờ duyệt — cần migration hoặc quyết định).**
+1. *Giờ nhận theo người dùng* (6h / 7h / 8h / 12h / 20h, theo múi giờ nơi ở — người Việt ở nước ngoài đang nhận 8h giờ VN):
+   cột `push_tuy_chon.gio` + cron mỗi giờ (Vercel Hobby chỉ 2 cron/ngày → cần Pro hoặc gom theo giờ).
+2. *Hỏi lại sau 30 ngày qua thông báo* (Q7 `kiem_chung_sau`: hộp "Đúng" của Tử vi, quẻ, Tarot, giao thoa) — hiện chỉ hỏi khi người
+   dùng tự mở Hôm nay; gửi đúng ngày đáo hạn sẽ tăng phiếu kiểm chứng cho vòng HỌC.
+3. *Ngày lớn của việc bạn định làm* (KH-1 "Việc bạn định làm: tháng nào hợp"): đầu tháng hợp việc → một thông báo "Tháng này hợp
+   việc X — ngày đẹp đầu tiên …" (một bộ tính với Xem ngày tốt, chỉ mã việc lưu tài khoản).
+4. *Giờ thuận Kỳ Môn* cho việc đã đánh dấu: sáng ngày hẹn, thông báo kèm khung giờ + hướng hợp mệnh (đã có `/v1/ky-mon/ngay`).
+5. *Banner cá nhân hơn*: ảnh tuần tô đúng ngày thuận nhất (cần engine trả chỉ số ngày có cấu trúc trong `push_tuan`), ảnh lá
+   Tarot của ngày khi đã có muối `LA_NGAY_MUOI`.
+
 ## 3. Thứ tự đề xuất
 GĐ0 (xong) → đo 2–4 tuần → nếu ≥ 10% người có hồ sơ bấm "Nhắc tôi" → GĐ1 Web Push (anh duyệt `web-push` + migration 0019 + VAPID env).

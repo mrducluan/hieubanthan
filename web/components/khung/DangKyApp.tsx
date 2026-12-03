@@ -7,8 +7,17 @@ import { dangChayApp } from "@/lib/che-do-app";
 
 export function DangKyApp() {
   useEffect(() => {
-    if (!dangChayApp() || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => { /* trình duyệt chặn: app vẫn chạy bình thường */ });
+    if (!("serviceWorker" in navigator)) return;
+    // Đã có service worker (app cài, hoặc đã bật nhắc trong trình duyệt) → nhờ nó kiểm bản mới ngay (PUSH-2: trước đây
+    // trình duyệt chỉ kiểm sw.js mới tối đa 24 giờ / lần → thông báo vẫn chạy mã cũ). `updateViaCache: "none"`: không lấy
+    // sw.js từ bộ nhớ đệm HTTP.
+    if (!dangChayApp()) {
+      void navigator.serviceWorker.getRegistration("/").then((r) => r?.update()).catch(() => null);
+      return;
+    }
+    navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .then((r) => r.update().catch(() => null))
+      .catch(() => { /* trình duyệt chặn: app vẫn chạy bình thường */ });
   }, []);
   return null;
 }

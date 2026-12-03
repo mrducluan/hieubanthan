@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase/trinh-duyet";
 import { luuNhacTaiKhoan } from "@/lib/tai-khoan-nhac";
 import { dsNhacTrenMay } from "@/lib/nhac-viec";
 import { dangChayApp } from "@/lib/che-do-app";
+import type { PhanHoiThu } from "@/lib/push-chan-doan";
 
 const KHOA_BAT = "hbt.push.v1";   // = user id đã bật nhắc trên thiết bị này (nút "Nhắc tôi" tự lưu mốc vào tài khoản; máy dùng
                                   //   chung: tài khoản khác đăng nhập KHÔNG được kế thừa thiết bị khi chưa tự bấm "Bật nhắc")
@@ -78,7 +79,7 @@ export async function batPush(userId: string): Promise<void> {
   if (!khoa) throw new Error("Nhắc qua thông báo chưa được bật trên hệ thống.");
   const quyen = await Notification.requestPermission();
   if (quyen !== "granted") throw new Error("Bạn chưa cho phép thông báo — có thể bật lại trong phần cài đặt trang của trình duyệt.");
-  const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
   await navigator.serviceWorker.ready;
   const khoaByte = tuB64u(khoa);
   let sub = await reg.pushManager.getSubscription();
@@ -143,4 +144,45 @@ export async function coHoSoTaiKhoan(userId: string): Promise<boolean> {
   if (!sb) return false;
   const { data } = await sb.from("ho_so").select("user_id").eq("user_id", userId).maybeSingle();
   return Boolean(data);
+}
+
+// ---------------------------------------------------------------- PUSH-2: kiểm tra + gửi thử
+
+/** "Xem thử trên máy": hiện thông báo NGAY trên thiết bị này (không qua máy chủ) bằng đúng các tuỳ chọn của sw.js —
+ *  thấy được → máy đã cho phép thông báo; không thấy → hỏng ở cài đặt hệ điều hành, không phải ở máy chủ. */
+export async function xemThuTrenMay(): Promise<void> {
+  if (Notification.permission !== "granted") throw new Error("Thiết bị chưa cho phép thông báo.");
+  const reg = await navigator.serviceWorker.getRegistration("/") ?? await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+  await navigator.serviceWorker.ready;
+  const ngay = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+  await reg.showNotification("Xem thử: thông báo trên thiết bị này", {
+    body: "Thiết bị này hiện được thông báo của Hiểu Bản Thân. Bước tiếp: “Gửi thử từ máy chủ” để kiểm cả đường gửi buổi sáng.",
+    icon: "/bieu-tuong/192", badge: "/bieu-tuong/badge", tag: "xem-thu", lang: "vi", silent: false,
+    data: { url: "/hom-nay" },
+    // Trường không có trong kiểu TS của DOM (image, vibrate, renotify) — trình duyệt nào hỗ trợ thì dùng.
+    ...({ image: `/og/thong-bao?loai=thu&d=${ngay}`, vibrate: [90, 50, 90], renotify: true } as object),
+  });
+}
+
+/** Gửi thử qua máy chủ tới mọi thiết bị của tài khoản. */
+export async function guiThuMayChu(): Promise<PhanHoiThu> {
+  try {
+    const r = await fetch("/api/push/thu", { method: "POST" });
+    const j = (await r.json().catch(() => ({}))) as PhanHoiThu;
+    return r.ok ? j : { loi: j.loi ?? `Máy chủ trả lỗi ${r.status}.` };
+  } catch { return { loi: "Không kết nối được máy chủ." }; }
+}
+
+/** Phiên bản sw.js đang chạy (null = chưa có service worker / bản rất cũ không trả lời). */
+export async function phienBanSw(): Promise<string | null> {
+  const reg = await navigator.serviceWorker?.getRegistration("/").catch(() => undefined);
+  const sw = reg?.active;
+  if (!sw) return null;
+  return new Promise((ok) => {
+    const t = window.setTimeout(() => ok(null), 1500);
+    navigator.serviceWorker.addEventListener("message", function nghe(e: MessageEvent) {
+      if (e.data?.loai === "phien_ban_sw") { window.clearTimeout(t); navigator.serviceWorker.removeEventListener("message", nghe); ok(String(e.data.ban)); }
+    });
+    sw.postMessage({ loai: "phien_ban_sw" });
+  });
 }

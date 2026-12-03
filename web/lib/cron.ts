@@ -5,7 +5,7 @@ import { timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { baoLoi } from "@/lib/giam-sat";
 import { goiEngineDaKiem } from "@/lib/proxy";
-import { ghepThongBao, guiPush, laThuHai, homNayVn, khoaVapid, type DangKyPush, type GoiSangNay, type KetQuaGui, type NguoiNhan, type NhaTiet, type ThangHaiLaSo, type TuanCuaToiPush } from "@/lib/web-push";
+import { ghepThongBao, guiPushChiTiet, laThuHai, homNayVn, khoaVapid, type DangKyPush, type GoiSangNay, type KetQuaGui, type NguoiNhan, type NhaTiet, type ThangHaiLaSo, type TuanCuaToiPush } from "@/lib/web-push";
 import { laSoTuHangHoSo, type HangLaSo } from "@/lib/push-thang";
 
 export function dungKhoaCron(req: Request): boolean {
@@ -54,6 +54,8 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
   let soTuan = 0;
   if (laThuHai(ngay)) soTuan = await ganTuanCuaToi(dv, hang, ngay);
   const dem: Record<KetQuaGui | "loi_ghi" | "khong_co_gi", number> = { ok: 0, het_han: 0, loi: 0, loi_ghi: 0, khong_co_gi: 0 };
+  // PUSH-2: mã lỗi theo nhóm máy chủ push ("apple:403": 12) — 403 hàng loạt = khoá VAPID / subject sai, nhìn log là biết.
+  const ma_loi: Record<string, number> = {};
   // Từng lô 10 người — đủ nhanh cho vài nghìn người trong 60 giây, không dồn hàng nghìn kết nối một lúc. Mỗi thiết bị
   // gửi xong ghi ngay kết quả; ghi hỏng (loi_ghi) → thiết bị còn trong hàng đợi, lần chạy lại gửi tiếp (≤ 1 / thiết bị / ngày).
   for (let i = 0; i < hang.length; i += 10) {
@@ -61,14 +63,17 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
       const goi = ghepThongBao(h, sn, ngay);
       if (!goi) { dem.khong_co_gi += 1; return []; }
       return (h.thiet_bi ?? []).map(async (tb) => {
-        const kq = await guiPush(tb, goi, k);
+        const r = await guiPushChiTiet(tb, goi, k);
+        const kq = r.kq;
         dem[kq] += 1;
+        if (kq === "loi") ma_loi[`${r.may}:${r.ma}`] = (ma_loi[`${r.may}:${r.ma}`] ?? 0) + 1;
         const { error: e } = await dv.rpc("push_ket_qua", { p_id: tb.id, p_ngay: ngay, p_ket_qua: kq });
         if (e) dem.loi_ghi += 1;
       });
     }));
   }
-  return { ngay, nguoi: hang.length, sang_nay: Boolean(sn), nha_tiet: soNha, thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem };
+  if (Object.keys(ma_loi).length) console.log("[cron hang-ngay] push ma_loi", JSON.stringify(ma_loi));
+  return { ngay, nguoi: hang.length, sang_nay: Boolean(sn), nha_tiet: soNha, thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem, ma_loi };
 }
 
 const COT_LA_SO_0033 = "user_id,ngay_sinh,gio_sinh,gioi_tinh,vung,noi_sinh,gio_mua_he,do_tin_gio,utc_noi_sinh";
