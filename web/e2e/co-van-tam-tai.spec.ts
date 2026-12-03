@@ -100,6 +100,9 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
   await expect(page.getByTestId("cn-bang-so-sanh")).toContainText("không cộng thành điểm số");
   await expect(page.getByTestId("cn-van-doi")).toContainText("Vận 9");
   await expect(page.getByTestId("cn-ngay-khai-truong")).toBeVisible();
+  // Mẫu có giờ sinh → ba cung Tử vi mang mức; khu đã đặt ghi vị trí mét (mặc định chọn ô quầy thu ngân)
+  await expect(page.getByTestId("chip-cung")).toHaveCount(3);
+  await expect(page.getByTestId("khu-vi-tri-m").first()).toContainText("cách cửa");
   await page.getByTestId("so-do-mat-bang").getByRole("button", { name: /Bắc/ }).first().click();
   await expect(page.getByTestId("so-do-chi-tiet")).toBeVisible();
   // Đề xuất 1: mẫu A có kích thước 4 × 18 m → khung đúng tỉ lệ + khoảng mét từ cửa

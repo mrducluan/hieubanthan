@@ -12,7 +12,7 @@ import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { docMatBang, luuMatBang } from "@/lib/mat-bang";
 import type { MatBangBanCo } from "@/lib/ma-hoa-ban-co";
 import { cn } from "@/lib/utils";
-import { maChip, NHAN_MUC_MB, type KetQuaCamNang, type MatBangKq, type NgayKt } from "./cam-nang/kieu";
+import { maChip, NHAN_MUC_CUNG, NHAN_MUC_MB, type KetQuaCamNang, type MatBangKq, type MucCung, type NgayKt } from "./cam-nang/kieu";
 import { SoDoMatBang } from "./cam-nang/SoDoMatBang";
 import { KHOANG_NAM, metGui, moiMatBang, namGui, TheMatBangNhap, type MatBangNhap } from "./cam-nang/TheMatBangNhap";
 
@@ -110,7 +110,7 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
   function napMau() {
     setDsMb(MAU);
     setLaMau(true);
-    if (!ngaySinh) { setNgay("2"); setThang("12"); setNam("1988"); setGioiTinh("nam"); setGioSinh(""); }
+    if (!ngaySinh) { setNgay("2"); setThang("12"); setNam("1988"); setGioiTinh("nam"); setGioSinh("08:30"); }
   }
 
   async function lapCamNang() {
@@ -329,7 +329,8 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
               </div>
             </div>
             <p className="mt-4 rounded-xl border border-jade/30 bg-jade/5 p-4 text-fg">
-              <span className="font-medium text-jade">Đi xa hay giữ chỗ cũ: </span>{kq.mo_rong_thi_truong.goc_nhin_thien_di}
+              <span className="font-medium text-jade">Đi xa hay giữ chỗ cũ: </span>
+              <ChipCung muc={kq.mo_rong_thi_truong.muc_thien_di} cung="Thiên Di" />{kq.mo_rong_thi_truong.goc_nhin_thien_di}
             </p>
             {kq.mo_rong_thi_truong.thuat_ngu_mui_nhon && (
               <ViSao>Theo Bát tự: hành nhiều nhất trong lá số so với hành của ngày sinh ra nhóm “{kq.mo_rong_thi_truong.thuat_ngu_mui_nhon}”.</ViSao>
@@ -342,7 +343,9 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
                 <li key={v} className="rounded-xl border border-line/60 bg-bg/40 p-4 text-fg">{v}</li>
               ))}
             </ul>
-            <p className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-4 text-fg">{kq.phoi_hop_nhan_su.cach_giao_quyen_theo_no_boc}</p>
+            <p className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-4 text-fg">
+              <ChipCung muc={kq.phoi_hop_nhan_su.muc_no_boc} cung="Nô Bộc" />{kq.phoi_hop_nhan_su.cach_giao_quyen_theo_no_boc}
+            </p>
             <p className="mt-2 text-sm text-fg-faint">{kq.phoi_hop_nhan_su.ranh_gioi_phap_ly}</p>
           </Tru>
 
@@ -353,7 +356,8 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
             <Tru so={4} tieuDe="Quầy thu ngân và lối khách" icon={Store} id="cn-tru-5-cua-hang">
               <ul className="list-disc space-y-2 pl-5">{kq.bo_tri_cua_hang_buon_ban.nguyen_tac_quay_thu_ngan_va_cua.map((d) => <li key={d}>{d}</li>)}</ul>
               <p className="mt-3 border-t border-line/60 pt-3 text-fg">
-                <span className="font-medium text-jade">Thuê hay mua mặt bằng: </span>{kq.bo_tri_cua_hang_buon_ban.chien_luoc_mat_bang_dien_trach}
+                <span className="font-medium text-jade">Thuê hay mua mặt bằng: </span>
+                <ChipCung muc={kq.bo_tri_cua_hang_buon_ban.muc_dien_trach} cung="Điền Trạch" />{kq.bo_tri_cua_hang_buon_ban.chien_luoc_mat_bang_dien_trach}
               </p>
             </Tru>
           </div>
@@ -366,6 +370,16 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
         </div>
       )}
     </div>
+  );
+}
+
+/** Mức cung Tử vi engine đọc thẳng (`cham_cung`); chưa có giờ sinh thì không hiện. */
+function ChipCung({ muc, cung }: { muc?: MucCung | null; cung: string }) {
+  if (!muc) return null;
+  return (
+    <span className="chip-muc mr-2 inline-block rounded-full px-2.5 py-0.5 align-middle text-sm" data-muc={muc} data-testid="chip-cung" title={`Mức cung ${cung} trên lá số Tử vi`}>
+      Cung {cung}: {NHAN_MUC_CUNG[muc]}
+    </span>
   );
 }
 

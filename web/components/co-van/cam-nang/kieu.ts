@@ -8,6 +8,10 @@ export function maChip(m: MucMb | null | undefined): string | undefined {
   return m === "can_chu_y" ? "can_chu_dong" : m;
 }
 
+/** Mức cung Tử vi (`cham_cung`) — cùng thang báo cáo đời sống. */
+export type MucCung = "thuan" | "can_bang" | "can_chu_dong";
+export const NHAN_MUC_CUNG: Record<MucCung, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_dong: "Cần lưu ý" };
+
 export const NHAN_MUC_MB: Record<MucMb, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_y: "Cần lưu ý" };
 
 export interface OSoDo {
@@ -106,7 +110,7 @@ export interface KetQuaCamNang {
     hanh_it?: string;
     ngu_hanh?: { ma: string; hanh: string; diem: number }[];
     goc_nhin_thien_di: string;
-    muc_thien_di?: string | null;
+    muc_thien_di?: MucCung | null;
   };
   chon_dia_diem_cua_hang: {
     menh_quai_chu: string;
@@ -116,9 +120,9 @@ export interface KetQuaCamNang {
     checklist_loan_dau_6_diem: string[];
     loan_dau?: { ma: string; cau: string; vi_sao: string }[];
   };
-  phoi_hop_nhan_su: { manh_ghep_vai_tro_can_bu: string[]; cach_giao_quyen_theo_no_boc: string; ranh_gioi_phap_ly: string };
+  phoi_hop_nhan_su: { manh_ghep_vai_tro_can_bu: string[]; cach_giao_quyen_theo_no_boc: string; ranh_gioi_phap_ly: string; muc_no_boc?: MucCung | null };
   bo_tri_van_phong_chu: { nhat_chu: string; co_gio: boolean; nguyen_tac_4_diem: string[] };
-  bo_tri_cua_hang_buon_ban: { nguyen_tac_quay_thu_ngan_va_cua: string[]; chien_luoc_mat_bang_dien_trach: string };
+  bo_tri_cua_hang_buon_ban: { nguyen_tac_quay_thu_ngan_va_cua: string[]; chien_luoc_mat_bang_dien_trach: string; muc_dien_trach?: MucCung | null };
   ngay_khai_truong?: NgayKt[];
   ngay_cach_chon?: string | null;
 }

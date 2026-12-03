@@ -50,4 +50,4 @@ Ngày 2026-12-03. Khâu: THU HÚT chủ cơ sở → QUAY LẠI (sơ đồ mặt
 ## 6. Chữ mới trong KB
 
 Các khoá mới (`van_doi`, `so_sanh`, `loan_dau`, `thanh_mon.van_xay_khac*`, `thanh_mon.trung_sao_nam`, `thien_di.can_bang`,
-`phuong_vi_thi_truong_nhan`, `mat_phu`, `vi_tri_m`) do AI viết — **nháp chờ chủ dự án đọc duyệt** (tệp vẫn ghi `bien_tap` vì phần cũ đã duyệt).
+`phuong_vi_thi_truong_nhan`, `mat_phu`, `vi_tri_m`) do AI viết — **chủ dự án đã đọc duyệt 2026-12-03** (tệp giữ mức `bien_tap`).
