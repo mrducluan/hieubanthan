@@ -234,7 +234,7 @@ export function ThanSo() {
         tieuDe: ddVt.nghia?.tu_khoa,
         nhan: ddVt.nghia?.so_cai ? t("so_lon.so_cai") : undefined,
         cau: ddVt.khung ? `${ddVt.khung.charAt(0).toUpperCase()}${ddVt.khung.slice(1)}.` : undefined,
-        theo: t("so_lon.theo_pitago", { cach: cachDang }),
+        theo: t(phai === "pitago" ? "so_lon.theo_pitago" : "so_lon.theo_chung", { cach: cachDang }),
         khac: hai?.lech ? t("so_lon.cach_kia", { cach: cachKia, so: String(quyUoc === "tung_phan" ? hai.tong_het : hai.tung_phan) }) : undefined,
       } : null;
   const hienSoLon = nghiThuc === "xong";

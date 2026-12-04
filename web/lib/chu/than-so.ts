@@ -107,6 +107,7 @@ export const CHU_THAN_SO_UI = {
   "so_lon.dan": m(K, "{ten}, con số đường đời của bạn là", "{ten}, your Life Path number is"),
   "so_lon.dan_phillips": m(K, "{ten}, Số Chủ Đạo của bạn là", "{ten}, your Ruling Number is"),
   "so_lon.theo_pitago": m(K, "Theo phái Pitago · {cach}", "Pythagorean · {cach}"),
+  "so_lon.theo_chung": m(K, "Đường đời · {cach} (các phái cùng một phép cộng ngày sinh)", "Life Path · {cach} (every school adds the birth date the same way)"),
   "so_lon.theo_phillips": m(K, "Theo phái Phillips · rút về một chữ số (trừ 10, 11, 22/4)", "Phillips · reduced to one digit (except 10, 11, 22/4)"),
   "so_lon.khac": m(K, "Phái {phai} đọc ngày sinh này ra số {so}", "The {phai} school reads this birth date as {so}"),
   "so_lon.cach_kia": m(K, "Nếu {cach} thì ra số {so}", "{cach} gives {so} instead"),
