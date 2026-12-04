@@ -66,11 +66,13 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
   const cotLoi = (bc.cot_loi ?? []).filter((h) => !h.dang_xem_lai);
   // Số hộp lẻ → một hộp trải trọn hàng (máy tính): hộp đầu như cũ. UX v3 M7: hộp đầu chỉ còn tiêu đề (thân trùng tiêu đề
   // đã bỏ, KB không còn việc nên làm riêng) → nằm gọn trong lưới 2 cột, hộp CUỐI (nếu có thân) trải trọn hàng — không hở ô.
-  const coThan = (h: Hop) => Boolean(h.noi_dung || h.huong_xu_ly);
-  const hopTronHang = !(cotLoi.length % 2) ? -1 : coThan(cotLoi[0]!) ? 0 : coThan(cotLoi.at(-1)!) ? cotLoi.length - 1 : -1;
+  const hopTronHang = tronHang(cotLoi, true);
   // KC-1: phái ghi kèm phiếu kiểm chứng do engine trả (`phai`); báo cáo Tử vi cũ không có → Nam phái Việt.
   const phai = bc.phai ?? (bc.mo_dun === "thanso" ? "pitago" : bc.mo_dun === "battu" ? "tu_binh" : "nam_phai_viet");
   const doc = bc.chuong.filter((c): c is ChuongDoiSongMo => !c.khoa);
+  // Cột mục lục dính bên phải (máy tính) khi bài có > 1 chương — kể cả khi chỉ chương 1 đọc được (chương khoá vẫn liệt kê,
+  // bấm về phần mở khoá). Trước chỉ hiện khi ≥ 2 chương đọc được → cột 15rem để trống, bài lệch trái.
+  const coCot = bc.chuong.length > 1;
   const dau = doc[0]?.ma;
   const cuoi = doc.at(-1)?.ma;
   // Trục 1: chương 1 mở, chương sau GẬP sẵn (chỉ hiển thị — chương khoá SAO-2 vẫn không có đoạn văn nào xuống trình
@@ -233,9 +235,9 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
             )}
           </div>
           <ChuThichMuc ds={dsMuc} className="mt-1.5" />
-          <ol className="mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ol className={cn("mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2", luoiMucLuc(bc.chuong.length).ol)}>
             {bc.chuong.map((c, i) => (
-              <li key={c.ma} className="min-w-0">
+              <li key={c.ma} className={cn("min-w-0", i === bc.chuong.length - 1 && luoiMucLuc(bc.chuong.length).cuoi)}>
                 <a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`}
                   onClick={(e) => { if (!c.khoa) { e.preventDefault(); moChuong(c.ma, true); } }}
                   className="flex min-h-11 items-center gap-2 rounded-xl border border-line/70 px-3 py-1.5 text-fg-muted hover:border-gold/60 hover:text-fg">
@@ -248,7 +250,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
           </ol>
         </nav>
 
-        <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8">
+        <div className={cn("mt-8", coCot && "lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8")}>
           <div className="min-w-0">
             {doc.length > 1 && <ThanhChuongGon ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} />}
             <div className="space-y-4">
@@ -269,7 +271,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
             </div>
             {phanKhoa}
           </div>
-          {doc.length > 1 && <CotChuong ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} moTatCa={moTatCa} />}
+          {coCot && <CotChuong ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} moTatCa={moTatCa} />}
         </div>
         {/* HTT-1: lớp 2 — ghép "điểm giao thoa" từ các hộp người đọc đã bấm "Đúng với mình" (≥ 2), tất định ở engine. */}
         {kiemChung && <GiaoThoa en={en} />}
@@ -308,6 +310,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   const hopHien = (c.hop ?? []).filter((h) => !h.dang_xem_lai);
   const hop = hopHien.filter((h) => !thamChieu(h) && !h.it_lien_quan);
   const hopGap = hopHien.filter((h) => !thamChieu(h) && h.it_lien_quan);
+  const tronHop = tronHang(hop), tronHopGap = tronHang(hopGap);
   const thamChieuDs = hopHien.filter((h) => thamChieu(h));
   // engine đặt câu tóm tắt làm đoạn đầu (cho lời mời SAO-2 + diễn đạt AI) — đã hiện to ở đầu chương, không lặp lại.
   const doan = c.doan.filter((d) => d !== c.tom_tat);
@@ -379,7 +382,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
         {c.sao_luu && c.sao_luu.muc.length > 0 && <SaoLuuNam sl={c.sao_luu} />}
         {hop.length > 0 && (
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {hop.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} />)}
+            {hop.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} className={k === tronHop ? "md:col-span-2" : undefined} />)}
           </div>
         )}
         {c.loi_hoan_canh && (
@@ -390,7 +393,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
         )}
         <ItLienQuan so={hopGap.length} testId="it-lien-quan-hop">
           <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} />)}
+            {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} className={k === tronHopGap ? "md:col-span-2" : undefined} />)}
           </div>
         </ItLienQuan>
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
@@ -543,4 +546,25 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
       </ul>
     </section>
   );
+}
+
+/** Lưới hộp 2 cột: số hộp lẻ → một hộp trải trọn hàng, không hở ô. Ưu tiên hộp có thân (hộp chỉ tiêu đề trải rộng trông
+ *  trống); `dauTruoc` = xét hộp đầu trước (khối "Điều quan trọng nhất"), không thì hộp cuối trước. */
+export function tronHang(ds: Hop[], dauTruoc = false): number {
+  if (ds.length % 2 === 0) return -1;
+  const coThan = (h: Hop) => Boolean(h.noi_dung || h.huong_xu_ly);
+  const thu = dauTruoc ? [0, ds.length - 1] : [ds.length - 1, 0];
+  return thu.find((i) => coThan(ds[i]!)) ?? ds.length - 1;
+}
+
+/** Mục lục chương: chọn số cột máy tính (2–4) ít ô trống nhất, ô cuối trải nốt hàng; điện thoại ngang 2 cột, số lẻ thì ô
+ *  cuối trải trọn hàng. Lớp Tailwind viết nguyên chuỗi để bộ dựng CSS nhặt được. */
+export function luoiMucLuc(n: number): { ol: string; cuoi: string } {
+  const COT = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" } as const;
+  const TRAI = { 2: "lg:col-span-2", 3: "lg:col-span-3" } as const;
+  const c = n <= 4 ? (Math.max(2, n) as 2 | 3 | 4) : ([3, 4, 2] as const).reduce((tot, k) => ((k - (n % k)) % k < (tot - (n % tot)) % tot ? k : tot), 3 as 2 | 3 | 4);
+  const du = (c - (n % c)) % c;
+  const smLe = n % 2 === 1;
+  const cuoi = [smLe ? "sm:col-span-2" : "", du > 0 ? TRAI[(du + 1) as 2 | 3] : smLe ? "lg:col-span-1" : ""].filter(Boolean).join(" ");
+  return { ol: COT[c], cuoi };
 }

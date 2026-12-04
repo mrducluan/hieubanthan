@@ -458,13 +458,13 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
               <Sparkles aria-hidden /> {dang ? "Đang mở…" : `Mở toàn bộ · ${sao} Sao`}
             </Button>
           </div>
+          {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-line/50 pt-2.5 text-[11px] text-fg-faint" data-testid="lg-tin-cay">
+            <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
+            <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
+            <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Cần hỗ trợ</Link>
+          </p>
         </div>
-        {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
-        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-fg-faint" data-testid="lg-tin-cay">
-          <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
-          <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
-          <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Cần hỗ trợ</Link>
-        </p>
       </div>
     </section>
   );
