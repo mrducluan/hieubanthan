@@ -24,6 +24,7 @@ from app.kb import ten as _tn
 from app.kb.loi import L
 from app.luangiai import dong_thuan_thong_ke as dtk
 from app.luangiai import giao_thoa as gt
+from app.luangiai import hoan_canh as hc
 
 MO_DUN = "chan_dung"
 PHAI_BA_MON = "tuvi_battu_nhantuong"
@@ -141,6 +142,7 @@ def _muon(bc: dict | None, ma_chuong: str, mon: str, uu_tien: str | None, da_dun
     if not c:
         return []
     hop = [h for h in c.get("hop", []) if h.get("ma_mau") and h["ma_mau"] not in da_dung and not h.get("dang_xem_lai")
+           and not h.get("it_lien_quan")      # HC-2e: hộp đã gập vì nói về hoàn cảnh khác điều tự khai thì không mượn
            and (h.get("tieu_de") or "").strip() and (loc is None or loc(h))]
     hop.sort(key=lambda h: (0 if uu_tien and h["loai"] == uu_tien else 1, 0 if h["loai"] != "thoi_diem" else 1))
     ra = []
@@ -190,10 +192,37 @@ def _chuong_da_xac_nhan(ca_nhan: dict | None, da_dung: set[str]) -> dict:
 
 
 # ------------------------------------------------------------------ báo cáo
+# HC-2e: chương của Chân dung → chương Tử vi / Bát tự mà dòng "Với bạn lúc này" (theo điều tự khai) được chép sang
+_CHUONG_HC = {"cong_viec_tien": (("cong_viec", "su_nghiep"), ("cong_viec", "tien_bac")),
+              "tinh_cam_gia_dinh": (("tinh_trang", "tinh_cam"), ("con_cai", "gia_dinh"), ("tinh_trang", "gia_dinh"))}
+
+
+def _hoan_canh(c: dict, bao: dict, k: dict) -> None:
+    """HC-2e (sửa tại chỗ): chương theo mảng của Chân dung nhận (1) câu hướng dẫn đọc của mảng (`hc.khung_hoi`, cùng câu bài
+    Tử vi / Bát tự dùng) cuối đoạn mở, (2) MỘT dòng "Với bạn lúc này" CHÉP từ bài Tử vi (không có thì Bát tự) — chỉ dòng đã
+    chọn theo điều tự khai (không mang mã kiểm chứng). Chỉ chép, không dựng lời mới; không đổi mức, hộp, mã."""
+    for khoa, ma_goc in _CHUONG_HC.get(c["ma"], ()):
+        if not k.get(khoa):
+            continue
+        khung = hc.khung_hoi(ma_goc, k)
+        if khung and khung not in c["doan"]:
+            c["doan"].append(khung)
+        for mon in ("tuvi", "battu"):
+            goc = _chuong(bao.get(mon), ma_goc)
+            lhc = (goc or {}).get("loi_hoan_canh")
+            if lhc and not lhc.get("ma_mau") and "loi_hoan_canh" not in c:
+                c["loi_hoan_canh"] = dict(lhc)
+        if "loi_hoan_canh" in c:
+            return
+
+
 def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | None = None, *,
         trong_so: dict | None = None, ca_nhan: dict | None = None) -> dict:
     """`tv_sinh` như `tuvi_doi_song.lap`, `bt_sinh` như `battu_doi_song.lap`, `tra_loi` = khảo sát Nhân tướng (rỗng = chưa
-    có). → báo cáo khuôn `doi_song_1` + `ma_tran` (mảng × môn, chỉ mức) — web vẽ, không tính."""
+    có). → báo cáo khuôn `doi_song_1` + `ma_tran` (mảng × môn, chỉ mức) — web vẽ, không tính.
+    HC-2e: điều người dùng tự khai (tình trạng · con cái · công việc) đi trong `tv_sinh` / `bt_sinh` như Luận giải toàn bộ —
+    hai bài gốc đã đổi câu / gập hộp lệch hoàn cảnh; Chân dung không mượn hộp đã gập, gập hộp lệch của Nhân tướng và hộp
+    ghép (`hc.gap_hop`), chép dòng "Với bạn lúc này". Không đổi mức, ma trận, mã kiểm chứng; không ra đầu ra."""
     from app.calc import nhan_tuong as calc_nt  # noqa: PLC0415
     from app.luangiai import battu_doi_song as bds  # noqa: PLC0415
     from app.luangiai import nhan_tuong as nt  # noqa: PLC0415
@@ -313,9 +342,16 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     chuong.append(kh.chuong("loi_khuyen", ck["loi_khuyen"]["tieu_de"], [str(k["mau"]["loi_khuyen_mo"])], hop=hop8,
                             cau_hoi=ck["loi_khuyen"]["cau_hoi"], cau_tu_soi=cts["loi_khuyen"]))
 
+    tuoi = hc.tuoi_tron(bt_sinh["lich"].date(), ngay_xem)
+    k_hc = hc.khai(bt_sinh, tuoi)
+    if k_hc:
+        for c in chuong:
+            c["hop"] = hc.gap_hop(c.get("hop") or [], k_hc, tuoi)
+            _hoan_canh(c, bao, k_hc)
     for c in chuong:
         c["moi_xem"] = _moi_xem(c)
-    cot_loi = [{**h, "tu_chuong": "tong_quan", "loai_goc": h["loai"], "loai": "cot_loi"} for h in hop1[:TOI_DA_COT_LOI]]
+    cot_loi = [{**h, "tu_chuong": "tong_quan", "loai_goc": h["loai"], "loai": "cot_loi"}
+               for h in chuong[0]["hop"] if not h.get("it_lien_quan")][:TOI_DA_COT_LOI]
     bc = {"phien_ban": kh.PHIEN_BAN, "mo_dun": MO_DUN, "phai": PHAI_BA_MON, "ngay_xem": ngay_xem.isoformat(),
           "ma_tran": {"mon": list(MON), "ten_mon": {m: _ten(m) for m in MON}, "dong": dong},
           "so_mang_cung": so_cung, "so_mang_khac": so_khac, "thieu": thieu, "cot_loi": cot_loi, "chuong": chuong,
