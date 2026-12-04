@@ -150,7 +150,9 @@ def luan_phillips(
     elif scd["so"] == 6 and dd_pitago == 33:
         ly_do_lech = "Phái Phillips không giữ số 33 mà rút tiếp 3 + 3 = 6 (33/6), còn Pitago giữ số bậc thầy 33."
     elif khac_pitago:
-        ly_do_lech = f"Phái Phillips cộng ngang tất cả chữ số ngày sinh ra {scd['dang_day_du']}, còn Pitago ({quy_uoc_pitago}) ra {dd_pitago}."
+        # UI-TS: không lộ mã quy ước (tong_het / tung_phan) ra lời người đọc.
+        cach = "cộng hết từng chữ số" if quy_uoc_pitago == "tong_het" else "rút gọn từng phần ngày, tháng, năm"
+        ly_do_lech = f"Phái Phillips cộng ngang tất cả chữ số ngày sinh ra {scd['dang_day_du']}, còn Pitago ({cach}) ra {dd_pitago}."
     else:
         ly_do_lech = None
 

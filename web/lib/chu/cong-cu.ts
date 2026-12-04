@@ -76,6 +76,35 @@ const MOI_BAT_TU: MoiLap = {
   chua_san_sang: "Chưa muốn nhập? Bạn vẫn hỏi được câu kiến thức ở khung hỏi đáp bên dưới.",
 };
 
+const MOI_THAN_SO: MoiLap = {
+  en: {
+    nhan_tren: "30 seconds · free",
+    tieu_de: "Enter your name and date of birth to see *your number*",
+    tieu_de_thieu: "Enter your name and date of birth to see *your number*",
+    cau_phu: "Your full birth name gives Expression, Soul Urge and Personality; your date of birth gives your Life Path. No birth time needed.",
+    nut: "Show my numbers",
+    tran_an: "Go by another name (a nickname, a married name)? Add it under the optional details — it is worked out separately.",
+    nhan_tieu_de: "What you get",
+    ghi_chu_nhan: "The four core numbers and the portrait are free.",
+    nhan: ["Your *Life Path* number, with every step of the sum so you can check it", "*Three strengths and three blind spots* for each number — you tick what fits", "Your personal year: *where to put your energy* this year", "Your four life peaks and your birth chart"],
+    minh_hoa: "Illustration. Your real numbers appear as soon as you enter your details.",
+    chua_san_sang: "Not ready to enter anything? Read",
+    la_so_mau: "what each of the 12 numbers means",
+  },
+  nhan_tren: "30 giây · miễn phí",
+  tieu_de: "Nhập tên và ngày sinh để biết *bạn là số mấy*",
+  tieu_de_thieu: "Nhập tên và ngày sinh để biết *bạn là số mấy*",
+  cau_phu: "Họ tên khai sinh cho ra số Sứ mệnh, Linh hồn, Nhân cách; ngày sinh cho ra số Đường đời. Không cần giờ sinh.",
+  nut: "Xem con số của tôi",
+  tran_an: "Hay được gọi bằng tên khác (tên ở nhà, tên sau kết hôn)? Thêm ở mục tuỳ chọn — số của tên gọi được tính riêng.",
+  nhan_tieu_de: "Bạn nhận được",
+  ghi_chu_nhan: "Bốn số cốt lõi, chân dung và chương tổng quan miễn phí; bản đầy đủ có thể cần Sao.",
+  nhan: ["Số *Đường đời* — mạch chính của cả đời, kèm cách tính từng bước để tự kiểm", "*Ba điểm mạnh, ba điểm mù* của từng số — bạn tự tích nét nào đúng", "Năm cá nhân: *năm nay nên dồn sức* vào việc gì", "Bốn giai đoạn đỉnh cao trong đời và biểu đồ ngày sinh"],
+  minh_hoa: "Minh hoạ. Con số thật của bạn hiện ngay sau khi nhập.",
+  chua_san_sang: "Chưa muốn nhập? Đọc trước",
+  la_so_mau: "ý nghĩa 12 con số",
+};
+
 /** CTA-LS: khối "Mời lập lá số" (form ngay trên trang) của Tử vi / Bát tự / Chân dung. */
 type MoiLap = { nhan_tren: string; tieu_de: string; tieu_de_thieu: string; cau_phu: string; nut: string;
   tran_an: string; nhan_tieu_de: string; ghi_chu_nhan: string; nhan: [string, string, string, string]; minh_hoa: string; chua_san_sang: string; la_so_mau?: string;
@@ -137,11 +166,12 @@ export const CHU_TAROT = gopBang(mangHuyenHoc(true, "Tarot · 4 trường phái 
 });
 
 // EN-ALL GĐ 7: /en/numerology là rewrite của /than-so → mọi khoá có chiều `en`.
-export const CHU_THAN_SO = gopBang(KHUNG, {
-  "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ trên tiêu đề (chưa có hồ sơ)", mac_dinh: "Thần số học", en: "Numerology", toi_da: 60 },
-  "dau.dang_tai": { nhom: DAU, nhan: "Tiêu đề lúc đang tải", mac_dinh: "Thần số học theo họ tên và ngày sinh", en: "Numerology from your name and date of birth", toi_da: 120 },
-  "dau.chua_ho_so": { nhom: DAU, nhan: "Tiêu đề khi chưa có hồ sơ (trên ô nhập)", mac_dinh: "Bạn là số mấy? Xem ngay điểm mạnh, điểm mù của bạn", en: "Enter your name and date of birth to begin", toi_da: 120 },
-  "dau.chua_ho_so_dan": { nhom: DAU, nhan: "Lời dẫn khi chưa có hồ sơ (dưới tiêu đề)", mac_dinh: "30 giây, miễn phí: bốn con số cốt lõi, ba điểm mạnh, ba điểm mù và năm nay nên dồn sức vào đâu.", en: "30 seconds, free: your four core numbers, three strengths, three blind spots and where to put your energy this year.", toi_da: 240 },
+// UI-TS (2026-12-04): đầu trang theo khung chung Huyền học (DauMang: biểu tượng, H1 = từ khoá + câu hỏi như /tu-vi, /bat-tu,
+// hình trang trí cột phải) + khối "Mời lập lá số" (form ngay trên trang, "Bạn nhận được", hình minh hoạ) thay ô nhập trơn.
+export const CHU_THAN_SO = gopBang(KHUNG, moiLap(MOI_THAN_SO), {
+  "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ cạnh biểu tượng", mac_dinh: "Tên · ngày sinh · 2 trường phái", en: "Name · birth date · 3 schools", toi_da: 60 },
+  "dau.chua_ho_so": { nhom: DAU, nhan: "H1 mặc định (trang chưa có hồ sơ)", mac_dinh: "Xem thần số học: bạn là số mấy?", en: "Numerology calculator: what's your number?", toi_da: 120 },
+  "dau.chua_ho_so_dan": { nhom: DAU, nhan: "Lời dẫn mặc định (dưới H1)", mac_dinh: "Hay đổi hướng giữa chừng, hay ôm việc một mình, chưa rõ năm nay nên dồn sức vào đâu? Nhập họ tên và ngày sinh: 30 giây, miễn phí, bạn có bốn con số cốt lõi, ba điểm mạnh, ba điểm mù và cách tính từng bước để tự kiểm.", en: "Keep changing direction, carrying everything alone, unsure where to put your energy this year? Enter your name and date of birth: 30 seconds, free — your four core numbers, three strengths, three blind spots, and every step of the sum so you can check it.", toi_da: 300 },
   "ket_qua.nhan_tren": { nhom: "Kết quả", nhan: "Dòng nhỏ trên tên người dùng", mac_dinh: "Thần số học của bạn", en: "Your numerology", toi_da: 60 },
   "bon_so.nho": { nhom: "Kết quả", nhan: "Mục bốn số — dòng nhỏ", mac_dinh: "Bốn con số cốt lõi", en: "Your four core numbers", toi_da: 60 },
   "bon_so.lon": { nhom: "Kết quả", nhan: "Mục bốn số — tiêu đề", mac_dinh: "Bốn con số nói gì về bạn", en: "What your four numbers say about you", toi_da: 120 },

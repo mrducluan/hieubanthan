@@ -17,7 +17,9 @@ import { useDuong } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
 import { caoDinhTren } from "@/lib/thanh-mang";
 
-type MoDun = "tuvi" | "battu" | "chan_dung";
+type MoDun = "tuvi" | "battu" | "chan_dung" | "thanso";
+/** Lối đọc trước cho người chưa muốn nhập (chữ link = khoá `moi.la_so_mau` của bảng chữ trang). */
+const DOC_TRUOC: Partial<Record<MoDun, string>> = { tuvi: "/tu-vi/la-so-mau", thanso: "/than-so/y-nghia-so" };
 
 /** Còn thiếu gì để lập lá số (hồ sơ thần số chỉ có tên + ngày sinh) — khoá chữ lib/chu/giao-dien.ts. */
 function conThieu(h: HoSo | null): string[] {
@@ -29,7 +31,7 @@ function conThieu(h: HoSo | null): string[] {
   ].filter(Boolean) as string[];
 }
 
-export function MoiLapLaSo({ moDun, hoSo }: { moDun: MoDun; hoSo: HoSo | null }) {
+export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo | null; /** Sau khi lưu hồ sơ (thần số: chạy nghi thức). */ onXong?: () => void }) {
   const c = useChu();
   const { c: cg, en } = useChuGiaoDien();
   const d = useDuong();
@@ -56,7 +58,7 @@ export function MoiLapLaSo({ moDun, hoSo }: { moDun: MoDun; hoSo: HoSo | null })
 
   // Tên khối cố định (không trỏ vào h2): tiêu đề động "…còn thiếu: nơi sinh" sẽ trùng nhãn ô "Nơi sinh" của form.
   return (
-    <section ref={khoi} aria-label={cg(moDun === "tuvi" ? "moi.aria_tuvi" : moDun === "battu" ? "moi.aria_battu" : "moi.aria_chan_dung")} data-testid="moi-lap-la-so"
+    <section ref={khoi} aria-label={cg(`moi.aria_${moDun}`)} data-testid="moi-lap-la-so"
       className="relative overflow-hidden rounded-3xl border border-gold/45 bg-gradient-to-br from-gold/[0.09] via-surface/70 to-bg/40 p-5 shadow-[0_0_60px_-24px_rgb(var(--gold)/0.55)] sm:p-8">
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-gold/10 blur-3xl" aria-hidden />
       <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
@@ -68,9 +70,11 @@ export function MoiLapLaSo({ moDun, hoSo }: { moDun: MoDun; hoSo: HoSo | null })
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
-            <NhapHoSo macDinh={hoSo} can="day_du" nutGui={c("moi.nut")}
+            <NhapHoSo macDinh={hoSo} can={moDun === "thanso" ? undefined : "day_du"} nutGui={c("moi.nut")}
               onXong={() => {
                 ghi("chart_interacted", { mo_dun: moDun, kind: "moi_lap_gui", co_ho_so: Boolean(hoSo) });
+                // Thần số: trang chuyển sang nghi thức "đang tính" rồi số lớn — trang tự cuộn về đầu, không cuộn ở đây.
+                if (onXong) { onXong(); return; }
                 // UX (EN-ALL GĐ 4, áp cả bản Việt): khối mời biến mất ngay khi có hồ sơ, trang co lại và trình duyệt đứng ở gần
                 // cuối trang (điện thoại thấy khối "Kiến thức…", không thấy lá số). Nhớ vị trí đầu khối TRƯỚC khi gỡ, rồi đưa
                 // đúng chỗ đó (nơi lá số hiện ra) lên dưới thanh đầu trang.
@@ -101,16 +105,39 @@ export function MoiLapLaSo({ moDun, hoSo }: { moDun: MoDun; hoSo: HoSo | null })
             </div>
           )}
           <figure className="hidden sm:block">
-            {moDun === "tuvi" ? <MinhHoaTuVi /> : moDun === "battu" ? <MinhHoaBatTu /> : <MinhHoaBaCach />}
+            {moDun === "tuvi" ? <MinhHoaTuVi /> : moDun === "battu" ? <MinhHoaBatTu /> : moDun === "thanso" ? <MinhHoaThanSo /> : <MinhHoaBaCach />}
             <figcaption className="mt-1.5 text-xs text-fg-faint">{c("moi.minh_hoa")}</figcaption>
           </figure>
           <p className="flex items-start gap-1.5 text-xs text-fg-faint">
             <MessageCircleQuestion className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            <span>{c("moi.chua_san_sang")}{moDun === "tuvi" && (!en || banAnh("/tu-vi/la-so-mau")) && <> <Link href={d("/tu-vi/la-so-mau")} className="text-gold underline underline-offset-2">{c("moi.la_so_mau")}</Link></>}</span>
+            <span>{c("moi.chua_san_sang")}{DOC_TRUOC[moDun] && c("moi.la_so_mau") && (!en || banAnh(DOC_TRUOC[moDun]!)) && <> <Link href={d(DOC_TRUOC[moDun]!)} className="text-gold underline underline-offset-2">{c("moi.la_so_mau")}</Link></>}</span>
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+// Thần số: bốn ô số cốt lõi (dấu "?" — chưa phải số của ai), ô Đường đời sáng; dưới là hai cột 3 điểm mạnh / 3 điểm mù.
+function MinhHoaThanSo() {
+  const { c } = useChuGiaoDien();
+  const o = ["ts_duong_doi", "ts_su_menh", "ts_linh_hon", "ts_nhan_cach"].map((k) => c(`moi.${k}`));
+  return (
+    <svg viewBox="0 0 260 136" className="w-full max-w-sm" aria-hidden>
+      {o.map((t, i) => (
+        <g key={t}>
+          <rect x={4 + i * 64} y={4} width={56} height={64} rx={12} className={cn(i === 0 ? "fill-gold/20 stroke-gold" : "fill-surface/60 stroke-line")} strokeWidth={i === 0 ? 1.4 : 0.8} />
+          <text x={32 + i * 64} y={44} textAnchor="middle" className={cn("font-serif text-[26px]", i === 0 ? "fill-gold" : "fill-fg-muted")}>?</text>
+          <text x={32 + i * 64} y={60} textAnchor="middle" className="fill-fg-faint text-[7.5px]">{t}</text>
+        </g>
+      ))}
+      {[["ts_manh", "fill-jade/25 stroke-jade/70", "fill-jade"], ["ts_mu", "fill-gold/10 stroke-gold/50", "fill-gold"]].map(([k, khung, chu], cot) => (
+        <g key={k}>
+          <text x={4 + cot * 130} y={86} className={cn("text-[8.5px]", chu)}>{c(`moi.${k}`)}</text>
+          {[0, 1, 2].map((r) => <rect key={r} x={4 + cot * 130} y={92 + r * 14} width={118 - r * 18} height={9} rx={4.5} className={khung} strokeWidth={0.7} />)}
+        </g>
+      ))}
+    </svg>
   );
 }
 

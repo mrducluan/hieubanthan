@@ -48,13 +48,13 @@ const POS_PEAK = [
   { x: 280, y: 36 },
 ];
 
-export function PhillipsDoc({ hoSo, quyUoc }: { hoSo: HoSo; quyUoc: "tong_het" | "tung_phan" }) {
+/** Tải bài đọc Phillips — dùng chung cho số lớn đầu trang và bài đọc bên dưới (một lượt gọi, hai chỗ cùng một số). */
+export function usePhillips(hoSo: HoSo | null | undefined, quyUoc: "tong_het" | "tung_phan", bat: boolean) {
   const [kq, setKq] = useState<BaiPhillips | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
-  const [chonDinh, setChonDinh] = useState<number>(1);
-  const [daChep, setDaChep] = useState(false);
-
+  const khoa = hoSo ? `${hoSo.ho_ten}|${hoSo.ngay}|${hoSo.thang}|${hoSo.nam}|${quyUoc}` : "";
   const tai = async () => {
+    if (!hoSo) return;
     setLoi(null);
     try {
       const res = await fetch("/api/thanso/phillips", {
@@ -67,21 +67,27 @@ export function PhillipsDoc({ hoSo, quyUoc }: { hoSo: HoSo; quyUoc: "tong_het" |
       const d = (await res.json()) as BaiPhillips & { error?: string };
       if (!res.ok) throw new Error(d.error || "Chưa tải được bài đọc phái Phillips.");
       setKq(d);
-      const hienTai = d.kim_tu_thap.dinh.find((p) => p.trang_thai === "dang_trong");
-      setChonDinh(hienTai?.dinh ?? 1);
     } catch (e) {
       setLoi(e instanceof Error ? e.message : "Chưa tải được bài đọc phái Phillips.");
     }
   };
+  useEffect(() => { setKq(null); if (bat && hoSo) void tai(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [khoa, bat]);
+  return { kq, loi, tai };
+}
+export type { BaiPhillips };
 
-  useEffect(() => { void tai(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [hoSo.ho_ten, hoSo.ngay, hoSo.thang, hoSo.nam, quyUoc]);
+export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof usePhillips> }) {
+  const { kq, loi, tai } = du;
+  const [chonDinh, setChonDinh] = useState<number | null>(null);
+  const [daChep, setDaChep] = useState(false);
 
   if (loi) return <BaoLoi loi={loi} thuLai={tai} />;
   if (!kq) return <KhungTai dong={4} nhan="Đang dựng 4 Đỉnh Kim Tự Tháp…" />;
 
   const scd = kq.so_chu_dao;
   const ktt = kq.kim_tu_thap;
-  const dinhDangXem = ktt.dinh.find((p) => p.dinh === chonDinh) ?? ktt.dinh[0]!;
+  const dinhChon = chonDinh ?? ktt.dinh.find((p) => p.trang_thai === "dang_trong")?.dinh ?? 1;
+  const dinhDangXem = ktt.dinh.find((p) => p.dinh === dinhChon) ?? ktt.dinh[0]!;
   const namSinh = hoSo.nam;
   // TUOI-1: tuổi nói với người đọc = tuổi tròn theo sinh nhật (engine tính); engine cũ chưa có trường → không nói tuổi.
   const tuoiNay = ktt.tuoi_tron ?? null;
@@ -132,7 +138,7 @@ export function PhillipsDoc({ hoSo, quyUoc }: { hoSo: HoSo; quyUoc: "tong_het" |
         </div>
 
         {kq.doi_chieu_pitago.lech && kq.doi_chieu_pitago.ly_do && (
-          <div className="rounded-xl border border-moon/40 bg-moon/[0.07] px-4 py-3 text-sm text-fg" data-testid="phillips-lech-pitago">
+          <div className="rounded-xl border border-moon/40 bg-moon/[0.07] px-4 py-3 text-sm text-fg" data-testid="phillips-lech-pitago" id="vi-sao-hai-so">
             <b className="text-moon">Vì sao khác phái Pitago?</b> {kq.doi_chieu_pitago.ly_do}
           </div>
         )}
@@ -215,7 +221,7 @@ export function PhillipsDoc({ hoSo, quyUoc }: { hoSo: HoSo; quyUoc: "tong_het" |
 
             {ktt.dinh.map((p, idx) => {
               const pos = POS_PEAK[idx]!;
-              const sel = chonDinh === p.dinh;
+              const sel = dinhChon === p.dinh;
               const active = p.trang_thai === "dang_trong";
               return (
                 <g key={p.dinh} transform={`translate(${pos.x},${pos.y})`}
@@ -244,9 +250,9 @@ export function PhillipsDoc({ hoSo, quyUoc }: { hoSo: HoSo; quyUoc: "tong_het" |
 
           <div className="mt-4 grid grid-cols-4 gap-2">
             {ktt.dinh.map((p) => (
-              <button key={p.dinh} type="button" onClick={() => setChonDinh(p.dinh)} aria-pressed={chonDinh === p.dinh}
+              <button key={p.dinh} type="button" onClick={() => setChonDinh(p.dinh)} aria-pressed={dinhChon === p.dinh}
                 className={cn("rounded-xl border p-2 text-center text-xs transition",
-                  chonDinh === p.dinh ? "border-gold bg-gold/15 text-gold" : "border-line/70 bg-bg/40 text-fg-muted hover:border-gold/50")}>
+                  dinhChon === p.dinh ? "border-gold bg-gold/15 text-gold" : "border-line/70 bg-bg/40 text-fg-muted hover:border-gold/50")}>
                 <span className="block font-serif text-lg leading-tight text-fg">{p.so}</span>
                 <span>Đỉnh {p.dinh} · {p.tuoi}t</span>
               </button>
