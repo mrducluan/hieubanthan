@@ -40,9 +40,10 @@ def api_chan_dung(inp: ChanDungInput) -> dict:
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     dv = _DauVao(inp.la_so)
     cal = dv.tb.calendar_dt
+    khai = inp.la_so.khai()       # HC-2e: điều người dùng tự khai — chỉ đổi lời / gập phần không hợp hoàn cảnh; không lưu
     tv_sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
-               "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet}
-    bt_sinh = {"lich": cal, "gioi_tinh": inp.la_so.gender, "gio_ty": inp.la_so.gio_ty, "utc_lich": dv.utc_lich}
+               "tz_lich": dv.tz_lich, **dv.tuy_chon, "luu_nguyet": inp.la_so.luu_nguyet, **khai}
+    bt_sinh = {"lich": cal, "gioi_tinh": inp.la_so.gender, "gio_ty": inp.la_so.gio_ty, "utc_lich": dv.utc_lich, **khai}
     try:
         bc = CD.lap(tv_sinh, bt_sinh, inp.tra_loi, hom_nay,
                     trong_so={k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None, ca_nhan=inp.ca_nhan)
