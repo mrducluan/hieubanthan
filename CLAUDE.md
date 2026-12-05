@@ -106,7 +106,7 @@ Next.js 16 App Router (React 19) + TypeScript strict / Supabase (Postgres, Auth,
   Tầng 2). **"Vật phẩm"**: chữ trần đã mở; **không bao
   giờ gợi ý mua / sắm / thỉnh vật phẩm** hay vật phẩm hứa giải hạn, đổi vận (`nl1.goi_y_mua`, chặn ở mọi bộ kiểm, kể cả lời
   AI; câu phủ định "không cần mua…" qua). **Sắc bằng lá số, không bằng tính từ**: câu tóm tắt chương dựng từ hộp của chính
-  người đọc (điểm mạnh nặng nhất + chỗ dễ vấp nặng nhất theo mức chương; thuận nói dứt khoát, cần lưu ý kèm việc nên làm —
+  người đọc (điểm mạnh nặng nhất + chỗ dễ vấp nặng nhất theo mức chương; thuận nói dứt khoát, cần lưu ý nói thẳng kèm điểm tựa; việc nên làm nằm ngay trong hộp —
   `doi_song_khuon.tom_tu_hop`), khối "Mảng mạnh nhất · Mảng cần để tâm nhất" ở chương 1 (`tuong_phan`, chỉ tên chương + mức
   + một tiêu đề hộp); không viết câu KB cố định "nghe sắc" mà thêm chi tiết lá số không tính. **Đo trước khi nhân rộng**:
   pilot Bát tự, câu tóm tắt có mã kiểm chứng `ds.bt.<chương>.tom.<hop|kb>.<mức>`, công tắc quản trị

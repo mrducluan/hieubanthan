@@ -35,7 +35,8 @@
 1. **Câu tóm tắt chương từ hộp** (`doi_song_khuon.tom_tu_hop`): điểm mạnh nặng nhất + chỗ dễ vấp nặng nhất của chính chương
    (bỏ hộp mức chung `.muc.`, ý bổ sung, "năm nên chú ý", hoàn cảnh, hộp đang xem lại / gập). Thuận lợi: "Đây là mảng thuận
    của bạn: …" (chỉ thêm "Chỉ cần giữ một điều" khi thật sự có hộp lưu ý); Cân bằng: "Hai mặt rõ: …; còn chỗ dễ vấp là …";
-   Cần lưu ý: "Mảng này cần bạn chủ động: …" + việc nên làm của chính hộp ấy + điểm tựa. Không thêm dữ kiện ngoài tiêu đề /
+   Cần lưu ý: "Mảng này cần bạn chủ động: …" + điểm tựa (câu "Nên …" của hộp không chép lên — thân bài đoạn đầu = câu
+   tóm tắt và thân bài không chép hộp; việc nên làm nằm ngay trong hộp bên dưới). Không thêm dữ kiện ngoài tiêu đề /
    việc của hộp. Áp cho Công việc, Tiền bạc, Tình cảm, Gia đình, Học, Bạn bè; Sức khoẻ (tiêu đề là nhãn cố định, SK-1) và
    Năng lượng giữ câu KB. Bài cho trẻ < 16 giữ câu KB.
 2. **Tương phản** (`tuong_phan`, chương 1): "Mảng mạnh nhất" (chương Thuận lợi có điểm mạnh nặng nhất) · "Mảng cần để tâm
