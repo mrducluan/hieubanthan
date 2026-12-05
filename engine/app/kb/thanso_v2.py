@@ -26,6 +26,7 @@ FILES = {
     "doi_chieu": "thanso_doi_chieu.json",
     "do_thi": "thanso_do_thi.json",
     "ban_do": "thanso_ban_do.json",
+    "chi_so_ten": "thanso_chi_so_ten.json",
 }
 
 
@@ -76,6 +77,19 @@ def nghia_phu(khoi: str, so: int) -> dict | str | None:
 
 def meta_phu() -> dict:
     return _meta("chi_so_phu")
+
+
+def nghia_ten(khoi: str, so: int) -> dict | None:
+    """TS-TEN — khoi: dam_me_an | can_bang | tu_duy | tiem_thuc | cau_noi."""
+    return _doc("chi_so_ten").get(khoi, {}).get(str(so))
+
+
+def giai_thich_ten() -> dict:
+    return _doc("chi_so_ten")["giai_thich"]
+
+
+def meta_ten() -> dict:
+    return _meta("chi_so_ten")
 
 
 def muc_giai_thich() -> dict[str, dict]:

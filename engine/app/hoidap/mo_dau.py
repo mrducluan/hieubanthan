@@ -1377,7 +1377,7 @@ def _so_phan(m: dict) -> tuple[str, str, str] | None:
     if l == "ngay_sinh" and m.get("noi_dung"):
         nd = re.sub(r"^[Nn]gày \d+\s*:\s*", "", m["noi_dung"])
         return f"số ngày sinh {m.get('ngay')} của bạn cho thấy {thuong(bo_dau_cham(cau(nd, 2)))}", "", ""
-    if l in ("bai_hoc_nghiep", "thai_do", "truong_thanh") and m.get("noi_dung"):
+    if l in ("bai_hoc_nghiep", "thai_do", "truong_thanh", "chi_so_ten") and m.get("noi_dung"):
         return thuong(bo_dau_cham(cau(m["noi_dung"], 2))), "", ""
     return None
 
@@ -1415,7 +1415,8 @@ def so_mo(goi: dict, t: str, raw: str | None = None, ngay_xem=None, dau_muc: dic
     pl = goi.get("phan_loai") or {}
     if goi.get("can_them") or not muc or pl.get("xu_ly") not in ("tra_loi", "tra_loi_kem_luu_y") \
             or pl.get("doi_tuong") not in (None, "ban_than") or pl.get("linh_vuc") in ("ky_thuat", "hop_doi") \
-            or goi.get("thu_tu_co_dinh"):            # câu bấm từ bảng nỗi đau: đã trả lời đúng chỉ số của thẻ
+            or goi.get("thu_tu_co_dinh") \
+            or muc[0].get("loai") == "chi_so_ten":   # TS-TEN: câu hỏi đúng tên chỉ số phụ — mục đầu đã trả lời thẳng
         return None
     if khong_mo(t, raw):
         return dong_cam(dieu_hoi(t, raw), t + " " + (raw or "").lower())
