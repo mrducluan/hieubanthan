@@ -317,7 +317,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   const tronHop = tronHang(hop), tronHopGap = tronHang(hopGap);
   const thamChieuDs = hopHien.filter((h) => thamChieu(h));
   // engine đặt câu tóm tắt làm đoạn đầu (cho lời mời SAO-2 + diễn đạt AI) — đã hiện to ở đầu chương, không lặp lại.
-  const doan = c.doan.filter((d) => d !== c.tom_tat);
+  const doan = c.doan.filter((d) => d !== c.tom_tat && !(c.tom_tat && d.length > 20 && c.tom_tat.startsWith(d)));
   // TR-4: chương kể chuyện (Tarot "Câu chuyện các lá kể") đặt lời kể TRƯỚC các hộp — đọc chuyện rồi mới tới điểm tựa / chỗ cần canh.
   const khoiDoan = (doan.length > 0 || c.van_ai) ? (
     <div className="prose-vn mt-4 space-y-3 text-[0.97rem] leading-relaxed text-fg-muted" data-testid="lg-doan">

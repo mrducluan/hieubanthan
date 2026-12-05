@@ -571,7 +571,7 @@ def _cum(tieu_de: str) -> str:
     return t if dau.rstrip(":,") in _HANH else t[:1].lower() + t[1:]
 
 
-def tom_tu_hop(c: dict) -> str | None:
+def tom_tu_hop(c: dict, kem_viec: bool = True) -> str | None:
     """NL-1 ý 1 — câu tóm tắt chương dựng từ CHÍNH hộp của người đọc: điểm mạnh nặng nhất + chỗ cần để ý nặng nhất, theo
     mức chương (thuận nói dứt khoát; cần lưu ý nói thẳng kèm việc nên làm). Không thêm dữ kiện ngoài tiêu đề / việc của
     hộp. Thiếu hộp riêng → None (dùng câu KB)."""
@@ -584,7 +584,7 @@ def tom_tu_hop(c: dict) -> str | None:
     d = _cum(dm["tieu_de"]) if dm else ""
     v = _cum(ly["tieu_de"]) if ly else ""
     xl = " ".join(((ly or {}).get("huong_xu_ly") or "").split())
-    if not quyet(("nl1.xl", c.get("ma")), bool(xl) and len(xl) <= 140 and not nl1.co_tang_2(xl)):
+    if not quyet(("nl1.xl", c.get("ma")), bool(xl) and len(xl) <= 140 and not nl1.co_tang_2(xl)) or not kem_viec:
         xl = ""
     if muc == "thuan":
         return (L("khuon.tom.thuan_hai", f"Đây là mảng thuận của bạn: {d}. Chỉ cần giữ một điều: {v}.", d=d, v=v) if d and v
@@ -648,6 +648,11 @@ def ap_tom_tu_hop(ds_chuong: list[dict], tien_to: str, phai: str, kieu: str = "h
         if dung:
             c["tom_tat"] = moi
             if c.get("doan") and c["doan"][0] == cu:
-                c["doan"][0] = moi
+                # Thân bài không chép lại câu của hộp: đoạn đầu (cho lời mời / diễn đạt AI) là bản tóm tắt KHÔNG kèm câu việc
+                # nên làm của hộp; còn đoạn khác thì bỏ hẳn đoạn ấy (câu tóm tắt đã hiện riêng ở đầu chương).
+                if quyet(("nl1.doan_dau", c["ma"]), len(c["doan"]) > 1):
+                    c["doan"] = c["doan"][1:]
+                else:
+                    c["doan"][0] = tom_tu_hop(c, kem_viec=False) or moi
         nguon = "hop" if dung else "kb"
         c["tom_kc"] = {"ma_mau": f"{tien_to}.{c['ma']}.tom.{nguon}.{c['muc']}", "phai": phai}
