@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/harness/hook-truoc-push.sh\"",
+            "timeout": 900,
+            "statusMessage": "Harness: chạy truoc-khi-day.sh trước khi đẩy…"
+          }
+        ]
+      }
+    ]
+  }
+}

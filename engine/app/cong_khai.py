@@ -18,6 +18,7 @@ import re
 from fastapi.responses import JSONResponse
 
 from app import ngon_ngu
+from app.kb import chu_di_the
 
 _TS = "Thần số học Pythagoras — Hiểu Bản Thân biên soạn từ các sách thần số phổ biến"
 _TUVI_KHUNG = ("An sao theo khung Tử Vi Đẩu Số; chính tinh và tứ hoá đã đối chiếu nhiều nguồn, "
@@ -140,7 +141,8 @@ def loc(van_ban: str) -> str:
         van_ban = _gon_ngoac(van_ban)
     for mau, thay in QUY_TAC:
         van_ban = mau.sub(thay, van_ban)
-    return van_ban
+    # DT-1: chữ dị thể / kiêng huý của bản Tứ khố (khối mở rộng B+, phông không có) → chữ chuẩn khi trả ra người đọc.
+    return chu_di_the.hien(van_ban)
 
 
 class PhanHoiCongKhai(JSONResponse):
