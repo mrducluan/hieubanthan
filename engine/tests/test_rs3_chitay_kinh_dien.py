@@ -5,7 +5,8 @@ Khoá:
   - mọi `sach_ghi.trich` là CHUỖI CON (chuẩn hoá khoảng trắng) của kho nguồn ứng với sách ghi ở `nguon`
     (Cheiro, Palmistry for All 1916 · Mrs. J. B. Dale, Indian Palmistry 1895 — bản Project Gutenberg);
   - kho nguồn đủ khuôn kho nguồn tiếng Anh (`can_doi_chieu`, `chuong[].doan`), không còn vỏ giấy phép Gutenberg;
-  - lời Việt không tên bệnh, không tuổi / tuổi thọ, không "sẽ"; câu trích không nói sống chết / bệnh;
+  - lời Việt không tên bệnh, không tuổi / tuổi thọ, không "sẽ"; câu trích không nói sống chết / bệnh; chữ "sức khoẻ" chỉ khi
+    kèm "không thay lời bác sĩ" (CT-CV3: đường Thuỷ Tinh, vòng cổ tay);
   - đầu ra phái Tây `/v1/chi-tay/doc`: đường / gò đang có mang `kinh_dien` (một lần mỗi đường / gò), bản Anh không có.
 """
 from __future__ import annotations
@@ -21,7 +22,11 @@ from app.kb import tuong_hoc_dot4_kb as d4
 from app.main import app
 
 NGUON = Path(__file__).resolve().parents[1] / "fixtures" / "nguon"
-KHO = {"Palmistry for All": "chi_tay_cheiro_palmistry_for_all", "Indian Palmistry": "chi_tay_dale_indian_palmistry"}
+KHO = {"Palmistry for All": "chi_tay_cheiro_palmistry_for_all", "Indian Palmistry": "chi_tay_dale_indian_palmistry",
+       "Laws of Scientific Hand Reading": "chi_tay_benham_laws_1900", "Language of the Hand": "chi_tay_cheiro_language_of_the_hand"}
+# CT-CV3 (chủ dự án 2026-12-05): đường Thuỷ Tinh + vòng cổ tay được nhắc giữ sức — chữ "sức khoẻ" chỉ đi kèm lời không
+# thay bác sĩ (SK-1); vẫn cấm tên bệnh, tuổi thọ, sống chết.
+BAC_SI = "không thay lời bác sĩ"
 CAM_VI = ("bệnh", "ốm", "tuổi thọ", "sống lâu", "chết", "qua đời", "yểu", " sẽ ", "tuổi", "sức khoẻ", "sức khỏe", "tai nạn")
 CAM_EN = re.compile(r"\b(death|die[sd]?|length of life|illness|disease|health|sick\w*|fatal\w*)\b", re.I)
 
@@ -65,14 +70,17 @@ def test_moi_cau_trich_la_chuoi_con_kho_nguon(van):
         assert sach, f"{ma}: nguồn không thuộc kho nào: {sg['nguon']}"
         assert _chuan(sg["trich"]) in van[sach], (ma, sg["trich"])
         so += 1
-    assert so == 11
+    assert so == 17
 
 
 def test_loi_khong_phan():
     for ma, m in _moi_muc():
         for k in ("mat_tich_cuc", "mat_tieu_cuc_can_chu_y"):
             s = f" {m[k].lower()} "
-            assert not [c for c in CAM_VI if c in s], (ma, k, m[k])
+            cam = [c for c in CAM_VI if c in s]
+            if BAC_SI in s:
+                cam = [c for c in cam if c not in ("sức khoẻ", "sức khỏe")]
+            assert not cam, (ma, k, m[k])
         assert m["mat_tieu_cuc_can_chu_y"].startswith("Nên chú ý"), ma
         if m.get("sach_ghi"):
             assert not CAM_EN.search(m["sach_ghi"]["trich"]), ma

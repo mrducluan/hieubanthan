@@ -65,6 +65,26 @@ def test_duong_chi_cv_nhan_duong_su_nghiep_tuy_chon_va_bo_khoa_la():
     assert "dinh_menh" not in kq2["duong_chi_goi_y"]
 
 
+def test_duong_phu_ct_cv3_chi_hien_khi_may_thay_ro():
+    # CT-CV3: đường phụ (Thái Dương, Thuỷ Tinh, Hoả Tinh, vòng Kim Tinh, vạch tình cảm, vòng cổ tay) qua `_lam_sach_duong_chi`;
+    # lời kinh điển của đường phụ chỉ hiện khi máy thấy RÕ (do_ro ≥ 0,18) — nhiều bàn tay không có, kê đủ mười mục thì rối.
+    p = _mau._anh(_mau._tay(), "phai")
+    ro = {"do_ro": 0.5, "chieu_dai_uoc_luong": 0.4, "do_cong": 0.1}
+    mo = {"do_ro": 0.1, "chieu_dai_uoc_luong": 0.0, "do_cong": 0.0}
+    raw = {**_DUONG_CHI_MAU, "thai_duong": ro, "vong_co_tay": ro, "thuy_tinh": mo, "duong_la": ro}
+    kq = ctd.do_tay_mo_rong(p, 0.75, "phai", diem_3d=_diem_3d_mau(0.015), duong_chi_goi_y=raw)
+    g = kq["duong_chi_goi_y"]
+    assert g["thai_duong"] == ro and g["vong_co_tay"] == ro and g["thuy_tinh"] == mo and "duong_la" not in g
+    tay = hn.ghep_tay_phuong_tay(kq, "phai")
+    ma = [d["ma"] for d in tay["duong_kinh_dien"]]
+    assert ma == ["tam_dao", "tri_dao", "sinh_dao", "dinh_menh", "thai_duong", "vong_co_tay"]
+    vct = next(d for d in tay["duong_kinh_dien"] if d["ma"] == "vong_co_tay")
+    assert vct["tin_hieu_cv"] == ro and vct["trich"] and "không thay lời bác sĩ" in vct["mat_tieu_cuc_can_chu_y"]
+    # không gửi đường phụ nào → đúng bốn mục như CT-CV2
+    kq2 = ctd.do_tay_mo_rong(p, 0.75, "phai", diem_3d=_diem_3d_mau(0.015), duong_chi_goi_y=_DUONG_CHI_MAU)
+    assert [d["ma"] for d in hn.ghep_tay_phuong_tay(kq2, "phai")["duong_kinh_dien"]] == ["tam_dao", "tri_dao", "sinh_dao", "dinh_menh"]
+
+
 def test_do_tay_mo_rong_anh_loi_tra_hop_le_false():
     # Truyền tay trái nhưng khai báo tay phải → mu_ban_tay
     p = _mau._anh(_mau._tay(), "trai")

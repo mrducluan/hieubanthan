@@ -143,3 +143,44 @@ nhiều nếp) và số "Khớp / Chưa khớp" thật (`chart_interacted{kind=d
 có thể bị xâu thành đường giả; đường kép / đứt / "đường chỉ ngang" (Tâm + Trí nhập một) máy chỉ gán cho một đường, đường kia
 để trống. Mô hình phân đoạn học sâu (U-Net…) chính xác hơn nhưng cần bộ ảnh có nhãn + giấy phép + thêm dung lượng tải —
 chưa làm, chờ chủ dự án quyết.
+
+## 8. CT-CV3 — đường phụ trên ảnh + đọc theo sách (05/12/2026)
+
+Chủ dự án yêu cầu: ngoài ba đường chính phải nhận diện và vẽ cả đường phụ (Sự Nghiệp, Thái Dương, Thuỷ Tinh, vòng cổ tay…),
+tự bổ sung đường còn thiếu, rà từ DB → engine → KB → giao diện.
+
+**Rà soát**
+- DB: không có bảng nào giữ đường chỉ (ảnh không rời máy, tín hiệu chỉ qua một lượt tính) — không cần migration.
+- Engine: `chi_tay_do._lam_sach_duong_chi` chỉ nhận 4 khoá → nay `DUONG_CV` 10 khoá (khoá lạ vẫn bỏ). Lời kinh điển
+  `chitay_phuong_tay_kinh_dien.json` chỉ có 4 đường → thêm 6 đường phụ; đường phụ mới chỉ hiện khi máy thấy rõ.
+- KB tự soi phương Tây `chi_tay_tay_kb.json`: có Thái Dương, vạch tình cảm, vòng Kim Tinh; **thiếu** Thuỷ Tinh (bị loại ở
+  TK-2), vòng cổ tay, Hoả Tinh, Trực giác, vòng Solomon, một đường ngang → đã thêm, câu trích nguyên văn Benham 1900 / Cheiro 1894.
+- Giao diện: lớp phủ chỉ vẽ 4 đường, chú giải cố định → nay vẽ / chú giải đúng đường máy đang thấy.
+
+**Đường máy dò thêm** (cùng phương pháp mục 7, mỗi đường một dải theo giải phẫu, dò SAU bốn đường trên):
+
+| Đường | Dải tìm | Ràng buộc |
+|---|---|---|
+| Thái Dương (Apollo) | dọc dưới ngón áp út | phía ngón út so với trục ngón giữa; ≤ 2 đoạn |
+| Thuỷ Tinh (Mercury) | chéo từ cổ tay phía ngón út lên gò ngón út | nửa lòng bàn tay phía ngón út; ≤ 2 đoạn |
+| Hoả Tinh (Mars) | song song phía trong đường Sinh (về phía gốc ngón cái) | chỉ khi đường Sinh đủ chắc |
+| Vòng Kim Tinh | cung giữa hai khe ngón, võng xuống | luôn trên đường Tâm |
+| Vạch tình cảm | vạch ngắn ở mép ngón út | trên đường Tâm, sát mép; ≤ 3 vạch |
+| Vòng cổ tay | ngang qua cổ tay quanh điểm 0 | chỉ dưới cổ tay; gần như thẳng (vạch cong là bóng gân); ≤ 3 vạch |
+| Một đường ngang | (không vẽ riêng) | không thấy đường Tâm + đường Trí cao và dài → gợi ý tự soi |
+
+Lấy thêm dải cổ tay dưới điểm 0 (L + 0,42 W) nhưng dải này KHÔNG vào chuẩn hoá nếp của lòng bàn tay → ba đường chính trên
+6 ảnh thật lệch ≤ 0,008 khung so với bản CT-CV2.
+
+**QC**: 12/12 ca ảnh tổng hợp (thêm: đủ đường phụ đúng chỗ ≤ 5 px; soi gương + xoay; ba lá chỉ có đường chính + vân da dày
+không bịa đường phụ; một đường ngang). Ảnh thật: ảnh 1 vẽ đúng vạch cổ tay trên cùng (vạch cong theo gân bị loại); ảnh tay
+nghiêng (ảnh 4) vẽ thêm Thuỷ Tinh / Hoả Tinh chưa chắc — người dùng bấm "Chưa khớp" để ẩn. Ngưỡng đường phụ chưa hiệu chỉnh
+trên nhiều ảnh thật → bước sau là mô hình học máy.
+
+**Đọc theo sách** — quyết định của chủ dự án (thay phần loại đường sức khoẻ của TK-2): đường Thuỷ Tinh và vòng cổ tay được
+đọc, nhưng phần sức khoẻ chỉ là lời nhắc giữ sức + "lời sách không thay lời bác sĩ" (SK-1); phần sách gọi tên từng chứng và mốc
+thời gian vẫn không đọc. Không đưa: vạch cổ tay vồng lên (sách dùng đoán sinh nở), số vạch = số năm sống (Benham tự bác),
+vòng Thổ Tinh và Via Lasciva (chỉ phán xấu), vạch con cái, vạch du lịch.
+
+**Thoả thuận** đổi bản `ct3` (bản `ct2` ghi "ba đường chỉ"): vẫn chỉ con số (độ rõ, độ dài, độ cong) mỗi đường, đường phụ chỉ
+gửi khi máy thấy rõ. Chính sách riêng tư hiệu lực 05/12/2026.

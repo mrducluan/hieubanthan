@@ -26,8 +26,8 @@
  },
  "khong_dua_vao": [
   {
-   "ten": "Đường sức khoẻ (Hepatica, Line of Mercury)",
-   "ly_do": "hai sách chỉ đọc đường này về thể trạng, không có ích để tự soi; chuyện sức khoẻ thì hỏi bác sĩ"
+   "ten": "Phần sách gọi tên từng chứng đau và mốc thời gian theo đường Thuỷ Tinh (đường sức khoẻ, Hepatica)",
+   "ly_do": "trang chỉ giữ lời nhắc giữ sức và đi khám định kỳ, không đoán thay bác sĩ"
   },
   {
    "ten": "Độ dài, chỗ đứt, dấu đảo trên đường Sinh",
@@ -40,6 +40,22 @@
   {
    "ten": "Các chương về tội lỗi, mất trí trong sách Cheiro",
    "ly_do": "phán xét phẩm hạnh và thể trạng người khác"
+  },
+  {
+   "ten": "Vạch cổ tay trên cùng cong vồng vào lòng bàn tay",
+   "ly_do": "sách cũ dùng để đoán chuyện sinh nở; không có ích để tự soi"
+  },
+  {
+   "ten": "Số vạch cổ tay tính ra số năm sống",
+   "ly_do": "chính Benham viết đã thử mà không thấy đúng, nên không dùng"
+  },
+  {
+   "ten": "Vòng Thổ tinh (Ring of Saturn), Via Lasciva",
+   "ly_do": "sách chỉ phán xấu hoặc nói chuyện ham muốn, không có việc gì để làm"
+  },
+  {
+   "ten": "Vạch con cái, vạch du lịch",
+   "ly_do": "đoán số con, đoán chuyến đi — Benham cũng viết vạch du lịch là đọc nhầm"
   }
  ],
  "cau_ket": "Đây là cách đọc của hai cuốn sách chỉ tay in quanh năm 1900, để tham khảo và tự nhìn lại mình, không phải lời đoán riêng cho bạn.",
@@ -689,6 +705,194 @@
        "ma": "dai_venus_co_khong",
        "ten": "Không",
        "y": "Phần lớn bàn tay không có vòng này. Sách không đọc gì.",
+       "khong_doc": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "thuy_tinh",
+   "ten": "Đường Thuỷ Tinh (Line of Mercury — sách cũ gọi đường Sức khoẻ)",
+   "vi_tri": "Đường chéo từ phía cổ tay, gần cạnh bàn tay bên ngón út, chạy lên gò dưới ngón út. Ít nhất một nửa số bàn tay không có.",
+   "cau": [
+    {
+     "ma": "thuy_tinh_dang",
+     "ten": "Bạn có đường chéo chạy lên gò dưới ngón út không?",
+     "lua_chon": [
+      {
+       "ma": "thuy_tinh_dang_thang",
+       "ten": "Có, rõ, không chạm đường Sinh",
+       "trich": "The Mercury line is exceedingly useful as a guide to business success",
+       "nguon": "benham",
+       "y": "Có đường chéo rõ lên ngón út, đứng tách khỏi đường Sinh: Benham đọc đây là dấu giúp việc buôn bán, giao tiếp — đầu óc nhanh, nói chuyện được với nhiều người, biết tính đường làm ăn.",
+       "nhom": "A"
+      },
+      {
+       "ma": "thuy_tinh_dang_cham",
+       "ten": "Có, chạm hoặc cắt qua đường Sinh",
+       "trich": "the Mercury line should at no time touch the Life line",
+       "nguon": "benham",
+       "y": "Đường chéo này chạm vào đường Sinh: Benham viết đường Thuỷ Tinh không nên chạm đường Sinh, sách cũ đọc là nhịp sống đang hao sức.",
+       "nhom": "B",
+       "ham_y": "Nên chú ý nhịp làm – nghỉ: ăn đúng bữa, ngủ đủ giấc, bớt việc dồn dập. Chuyện sức khoẻ thật thì nên khám định kỳ, lời sách không thay lời bác sĩ.",
+       "viec": "Tuần này chọn một ngày nghỉ hẳn, không làm việc, và đặt lịch khám tổng quát nếu đã hơn một năm chưa khám."
+      },
+      {
+       "ma": "thuy_tinh_dang_khong",
+       "ten": "Không thấy",
+       "trich": "I do not regard the absence of the Mercury line as necessarily a detriment",
+       "nguon": "benham",
+       "y": "Không có đường này là chuyện thường gặp: Benham viết thiếu đường Thuỷ Tinh không phải điều bất lợi.",
+       "nhom": "A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "vong_co_tay",
+   "ten": "Vòng cổ tay (Rascette, Bracelets)",
+   "vi_tri": "Các vạch ngang ở nếp cổ tay, ngay dưới lòng bàn tay. Có người ba vạch, có người một vạch. Sách chỉ coi trọng vạch trên cùng.",
+   "cau": [
+    {
+     "ma": "vong_co_tay_dang",
+     "ten": "Vạch ngang trên cùng ở cổ tay trông thế nào?",
+     "lua_chon": [
+      {
+       "ma": "vong_co_tay_dang_sau",
+       "ten": "Sâu, rõ, liền",
+       "trich": "With a deep Life line, a deeply cut Rascette will prove an added strength",
+       "nguon": "benham",
+       "y": "Vạch cổ tay trên cùng sâu và rõ: Benham đọc là thêm một dấu của thể trạng bền, nhất là khi đường Sinh cũng rõ. Chuyện sức khoẻ thật thì nên khám định kỳ, lời sách không thay lời bác sĩ.",
+       "nhom": "A"
+      },
+      {
+       "ma": "vong_co_tay_dang_mo",
+       "ten": "Mờ, đứt, hoặc như chuỗi mắt xích",
+       "trich": "If the Rascette be poorly marked, chained, or broad and shallow, the constitution of the subject is not so strong",
+       "nguon": "benham",
+       "y": "Vạch cổ tay mờ hoặc như mắt xích: Benham viết thể trạng không được bền bằng.",
+       "nhom": "B",
+       "ham_y": "Nên chú ý giữ sức: vận động nhẹ đều đặn, ngủ đủ, đừng để mệt lâu ngày. Chuyện sức khoẻ thật thì nên khám định kỳ, lời sách không thay lời bác sĩ.",
+       "viec": "Mỗi ngày đi bộ nhanh hai mươi phút trong một tuần, ghi lại ngày nào thấy khoẻ hơn."
+      },
+      {
+       "ma": "vong_co_tay_dang_nhanh",
+       "ten": "Có nhánh ngắn từ vạch cổ tay mọc lên lòng bàn tay",
+       "trich": "If short branches rise from the Rascettes, it indicates a rising tendency",
+       "nguon": "benham",
+       "y": "Có nhánh ngắn từ cổ tay đi lên: Benham đọc là chí hướng đi lên, muốn làm tốt hơn hôm qua.",
+       "nhom": "A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "hoa_tinh",
+   "ten": "Đường Hoả Tinh (Line of Mars)",
+   "vi_tri": "Một đường chạy song song, sát phía trong đường Sinh (phía gò ngón cái), như một đường chị em. Ít người có.",
+   "cau": [
+    {
+     "ma": "hoa_tinh_co",
+     "ten": "Bên trong đường Sinh có đường chạy song song sát nó không?",
+     "lua_chon": [
+      {
+       "ma": "hoa_tinh_co_co",
+       "ten": "Có",
+       "trich": "its effect is to strengthen its sister line",
+       "nguon": "benham",
+       "y": "Có đường chạy song song phía trong đường Sinh: Benham gọi là đường chị em, đọc là có thêm sức bền và sức bật khi gặp việc nặng.",
+       "nhom": "A"
+      },
+      {
+       "ma": "hoa_tinh_co_khong",
+       "ten": "Không",
+       "y": "Phần lớn bàn tay không có đường này. Sách không đọc gì.",
+       "khong_doc": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "truc_giac",
+   "ten": "Đường Trực giác (Line of Intuition)",
+   "vi_tri": "Một vòng cung ở cạnh bàn tay phía ngón út, từ gò dưới (gò Thái Âm) cong vào giữa rồi lên gò dưới ngón út. Dễ lẫn với đường Thuỷ Tinh nhưng cong hơn.",
+   "cau": [
+    {
+     "ma": "truc_giac_co",
+     "ten": "Ở cạnh bàn tay phía ngón út có vòng cung cong như nửa vầng trăng không?",
+     "lua_chon": [
+      {
+       "ma": "truc_giac_co_co",
+       "ten": "Có",
+       "trich": "The presence of this line, if well marked, adds greatly to the intuitive faculty of a subject",
+       "nguon": "benham",
+       "y": "Có vòng cung này: Benham đọc là trực giác nhạy, đoán người khá trúng mà khó giải thích vì sao.",
+       "nhom": "A"
+      },
+      {
+       "ma": "truc_giac_co_khong",
+       "ten": "Không",
+       "y": "Phần lớn bàn tay không có đường này. Sách không đọc gì.",
+       "khong_doc": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "vong_solomon",
+   "ten": "Vòng Solomon (Ring of Solomon)",
+   "vi_tri": "Một vòng cung nhỏ ôm quanh gò dưới ngón trỏ, bắt đầu giữa ngón trỏ và ngón giữa. Rất ít người có.",
+   "cau": [
+    {
+     "ma": "vong_solomon_co",
+     "ten": "Có vòng cung nhỏ ôm quanh gốc ngón trỏ không?",
+     "lua_chon": [
+      {
+       "ma": "vong_solomon_co_co",
+       "ten": "Có",
+       "trich": "It is an indication of a love for occult studies",
+       "nguon": "benham",
+       "y": "Có vòng này: Benham đọc là thích tìm hiểu những điều sâu kín, tâm lý con người và các môn huyền học.",
+       "nhom": "A"
+      },
+      {
+       "ma": "vong_solomon_co_khong",
+       "ten": "Không",
+       "y": "Phần lớn bàn tay không có vòng này. Sách không đọc gì.",
+       "khong_doc": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "mot_duong_ngang",
+   "ten": "Chỉ một đường ngang (đường chỉ khỉ, Simian line)",
+   "vi_tri": "Đường Tâm và đường Trí nhập làm một, chỉ thấy một đường ngang chạy suốt lòng bàn tay.",
+   "cau": [
+    {
+     "ma": "mot_duong_ngang_co",
+     "ten": "Lòng bàn tay chỉ có một đường ngang chạy suốt?",
+     "lua_chon": [
+      {
+       "ma": "mot_duong_ngang_co_co",
+       "ten": "Đúng, chỉ một đường",
+       "trich": "I think it best to read such single lines invariably as lines of Head",
+       "nguon": "benham",
+       "y": "Chỉ một đường ngang chạy suốt: Benham đọc đường này như đường Trí — người dồn hết sức nghĩ vào việc đang theo, đã quyết là theo tới cùng, ít để cảm xúc chen vào.",
+       "nhom": "B",
+       "ham_y": "Nên chú ý nói ra cảm xúc của mình với người thân, đừng chỉ nghĩ bằng lý lẽ.",
+       "viec": "Tuần này nói với một người thân một điều bạn quý ở họ mà chưa từng nói."
+      },
+      {
+       "ma": "mot_duong_ngang_co_khong",
+       "ten": "Không, có đường Tâm và đường Trí riêng",
+       "y": "Phần lớn bàn tay có hai đường riêng. Sách không đọc gì thêm.",
        "khong_doc": true
       }
      ]

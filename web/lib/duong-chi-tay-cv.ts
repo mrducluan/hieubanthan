@@ -29,7 +29,12 @@ export interface DuongChiSignal {
   do_cong: number;
 }
 
-export type MaDuong = "tam_dao" | "tri_dao" | "sinh_dao" | "dinh_menh";
+/** Đường phụ: nhiều bàn tay không có / mờ — chỉ vẽ khi đủ chắc. Sự Nghiệp (CT-CV2); Thái Dương, Thuỷ Tinh, Hoả Tinh,
+ *  vòng Kim Tinh, vạch tình cảm, vòng cổ tay (CT-CV3). */
+export const DUONG_PHU = ["dinh_menh", "thai_duong", "thuy_tinh", "hoa_tinh", "dai_venus", "hon_nhan", "vong_co_tay"] as const;
+export type MaDuongPhu = (typeof DUONG_PHU)[number];
+export type MaDuong = "tam_dao" | "tri_dao" | "sinh_dao" | MaDuongPhu;
+type Net = [number, number][];
 
 export interface KetQuaDuongChiCV {
   do_ro_tong: number;
@@ -38,14 +43,22 @@ export interface KetQuaDuongChiCV {
   sinh_dao: DuongChiSignal;
   /** Đường Sự Nghiệp (Định Mệnh) — đường phụ, nhiều tay mờ / đứt / không có; bản cũ không có trường này. */
   dinh_menh?: DuongChiSignal;
+  thai_duong?: DuongChiSignal;
+  thuy_tinh?: DuongChiSignal;
+  hoa_tinh?: DuongChiSignal;
+  dai_venus?: DuongChiSignal;
+  hon_nhan?: DuongChiSignal;
+  vong_co_tay?: DuongChiSignal;
   /** Nét vẽ lớp phủ, toạ độ 0..1 theo khung ảnh. Rỗng = đường đó không đủ chắc để vẽ. Không gửi lên máy chủ. */
-  polylines: Record<"tam_dao" | "tri_dao" | "sinh_dao", [number, number][]> & { dinh_menh?: [number, number][] };
-  /** Đoạn phụ (đường đứt / so le), vẽ cùng màu với đường của nó. Không gửi lên máy chủ. */
-  nhanh?: { ma: MaDuong; line: [number, number][] }[];
+  polylines: Record<"tam_dao" | "tri_dao" | "sinh_dao", Net> & Partial<Record<MaDuongPhu, Net>>;
+  /** Đoạn phụ (đường đứt / so le, vạch thứ hai, thứ ba), vẽ cùng màu với đường của nó. Không gửi lên máy chủ. */
+  nhanh?: { ma: MaDuong; line: Net }[];
+  /** Gợi ý trên máy: chỉ thấy MỘT đường ngang chạy suốt lòng tay (đường Tâm và Trí nhập một — "đường chỉ khỉ"). Không gửi. */
+  mot_duong_ngang?: boolean;
   do_tin: "goi_y_tham_khao";
   /** Chẩn đoán trên máy (không gửi): phiên bản thuật toán, độ tương phản nếp, lý do không vẽ. */
   chan_doan?: {
-    phien_ban: 2;
+    phien_ban: 2 | 3;
     tuong_phan: number;
     ly_do?: "anh_mo" | "tay_nho";
     /** điểm nếp trung bình · tỉ lệ liền · tỉ lệ dài của đoạn máy chọn (để hiệu chỉnh ngưỡng; không gửi) */
@@ -107,6 +120,8 @@ const raAnh = (kh: Khung, X: number, Y: number): P2 => [
 
 interface AnhChuan {
   w: number; h: number; X0: number; Y0: number;
+  /** toạ độ dọc cổ tay (điểm 0) — dưới mức này là cổ tay (vòng cổ tay), không tính vào chuẩn hoá nếp lòng bàn tay */
+  L: number;
   xam: Float32Array; // log độ sáng
   mat_na: Uint8Array; // 1 = da lòng bàn tay
 }
@@ -130,7 +145,8 @@ function trungVi(a: number[]): number {
  *  so với lõi lòng bàn tay + đa giác rộng quanh điểm mốc. */
 function layMau(rgba: Uint8ClampedArray, iw: number, ih: number, kh: Khung): AnhChuan | null {
   const X0 = Math.round(-0.62 * W), X1 = Math.round(1.52 * W);
-  const Y0 = Math.round(-0.16 * W), Y1 = Math.round(Math.min(kh.L + 0.1 * W, 2.5 * W));
+  // Lấy cả một dải cổ tay dưới điểm 0 (vòng cổ tay, CT-CV3); dải này không vào chuẩn hoá nếp của lòng bàn tay.
+  const Y0 = Math.round(-0.16 * W), Y1 = Math.round(Math.min(kh.L + 0.42 * W, 2.9 * W));
   const w = X1 - X0, h = Y1 - Y0;
   const n = w * h;
   const Yl = new Float32Array(n), Cb = new Float32Array(n), Cr = new Float32Array(n);
@@ -192,8 +208,10 @@ function layMau(rgba: Uint8ClampedArray, iw: number, ih: number, kh: Khung): Anh
     [c[17]![0] + 0.12 * W, c[17]![1] - 0.06 * W],
     [1.5 * W, 0.45 * kh.L],
     [1.38 * W, kh.L],
-    [c[0]![0] + 0.25 * W, kh.L + 0.1 * W],
-    [c[0]![0] - 0.25 * W, kh.L + 0.1 * W],
+    [c[0]![0] + 0.42 * W, kh.L + 0.06 * W],
+    [c[0]![0] + 0.36 * W, kh.L + 0.4 * W],
+    [c[0]![0] - 0.36 * W, kh.L + 0.4 * W],
+    [c[0]![0] - 0.42 * W, kh.L + 0.06 * W],
     [c[1]![0] - 0.35 * W, c[1]![1] + 0.05 * W],
     [c[2]![0] - 0.25 * W, c[2]![1]],
     [Math.min(c[2]![0], -0.2 * W), 0.12 * W],
@@ -220,7 +238,7 @@ function layMau(rgba: Uint8ClampedArray, iw: number, ih: number, kh: Khung): Anh
   const co = coMatNa(coMatNa(coMatNa(mat, w, h), w, h), w, h);
   const xam = new Float32Array(n);
   for (let i = 0; i < n; i++) xam[i] = Math.log(1 + Yl[i]!);
-  return { w, h, X0, Y0, xam, mat_na: co };
+  return { w, h, X0, Y0, L: kh.L, xam, mat_na: co };
 }
 
 function coMatNa(m: Uint8Array, w: number, h: number): Uint8Array {
@@ -311,6 +329,7 @@ interface BanDoNep {
 function locNep(a: AnhChuan): BanDoNep {
   const { w, h, xam, mat_na } = a;
   const n = w * h;
+  const hangCoTay = Math.max(0, Math.min(h, Math.round(a.L + 0.02 * W - a.Y0))); // hàng ≥ này là cổ tay
   // San phẳng ánh sáng: trừ nền mờ σ = 8 chỉ tính trong miền da (tích chập chuẩn hoá theo mặt nạ)
   const m = new Float32Array(n), xm = new Float32Array(n);
   for (let i = 0; i < n; i++) { m[i] = mat_na[i]!; xm[i] = xam[i]! * mat_na[i]!; }
@@ -346,7 +365,7 @@ function locNep(a: AnhChuan): BanDoNep {
   }
   // Chuẩn hoá theo phân vị 98 trong miền da (thích nghi độ tương phản từng ảnh)
   const mau: number[] = [];
-  for (let i = 0; i < n; i += 3) if (mat_na[i]) mau.push(R[i]!);
+  for (let i = 0; i < hangCoTay * w; i += 3) if (mat_na[i]) mau.push(R[i]!);
   mau.sort((x, y) => x - y);
   const p98 = mau.length ? mau[Math.floor(mau.length * 0.98)]! : 0;
   const tuong_phan = p98;
@@ -451,11 +470,18 @@ interface Mau {
   /** ngưỡng cắt hai đầu yếu + mức trừ mỗi bước (đường phụ mờ hơn → thấp hơn) */
   cat_dau?: number;
   bias?: number;
+  /** độ cong tối đa (thang `doCong`): vòng cổ tay gần như thẳng — vạch cong là bóng gân / nếp gấp cổ tay, không vẽ */
+  cong_toi_da?: number;
 }
 
 const BUOC = 3; // px khung chuẩn giữa hai điểm mẫu
 
-function duongMau(kh: Khung): Record<MaDuong, Mau> {
+// Ngưỡng riêng cho đường phụ CT-CV3 (đo trên ảnh tổng hợp + 6 ảnh tay thật; đường phụ hay mờ nên ngưỡng tương đối cao hơn
+// đường chính một chút để không vẽ bừa vân da).
+const PHU_DIEM_MIN = 0.36;
+const PHU_TUYET_DOI_MIN = 0.022;
+
+function duongMau(kh: Khung): Record<Exclude<MaDuong, "hoa_tinh">, Mau> {
   const c = kh.c, L = kh.L;
   // Đường Sinh: cung quanh gò ngón cái, từ kẽ cái–trỏ tới gần cổ tay phía ngón cái.
   const s: P2 = [-0.14 * W, 0.21 * W];
@@ -467,12 +493,51 @@ function duongMau(kh: Khung): Record<MaDuong, Mau> {
   const tri = catmullRom([[-0.1 * W, 0.24 * W], [0.25 * W, 0.3 * W], [0.6 * W, 0.4 * W], [0.95 * W, 0.52 * W], [1.22 * W, 0.62 * W]], BUOC);
   // Đường Sự Nghiệp: từ giữa sát cổ tay chạy dọc lên phía gốc ngón giữa (thường dừng ở đường Trí / Tâm).
   const dinh = catmullRom([[c[0]![0] - 0.06 * W, 0.94 * L], [(c[0]![0] + c[9]![0]) / 2 + 0.02 * W, 0.55 * L], [c[9]![0] + 0.12 * W, 0.2 * W]], BUOC);
+  // Đường Thái Dương (Apollo): dọc lên gò dưới ngón áp út; hay chỉ có đoạn ngắn giữa đường Trí và đường Tâm.
+  const xAp = c[13]![0];
+  const thai = catmullRom([[xAp + 0.03 * W, 0.66 * L], [xAp + 0.01 * W, 0.38 * L], [xAp, 0.08 * W]], BUOC);
+  // Đường Thuỷ Tinh (Mercury): chéo từ phía cổ tay – cạnh ngón út lên gò dưới ngón út.
+  const thuy = catmullRom([[c[0]![0] + 0.32 * W, 0.9 * L], [0.98 * W, 0.55 * L], [c[17]![0] - 0.02 * W, 0.16 * W]], BUOC);
+  // Vòng Kim Tinh: cung từ khe ngón trỏ–giữa tới khe ngón áp út–út, võng xuống ở giữa, nằm trên đường Tâm.
+  const k1 = (c[5]![0] + c[9]![0]) / 2, k2 = (c[13]![0] + c[17]![0]) / 2;
+  const venus = catmullRom([[k1, 0.01 * W], [(k1 + k2) / 2, 0.085 * W], [k2, 0.01 * W]], BUOC);
+  // Vạch tình cảm: vạch ngang ngắn ở cạnh bàn tay dưới ngón út, giữa gốc ngón út và đường Tâm.
+  const tinh = catmullRom([[c[17]![0] + 0.2 * W, 0.085 * W], [c[17]![0] + 0.04 * W, 0.09 * W], [c[17]![0] - 0.1 * W, 0.1 * W]], BUOC);
+  // Vòng cổ tay: vạch ngang qua cổ tay quanh điểm 0.
+  const coTay = catmullRom([[c[0]![0] - 0.34 * W, L + 0.1 * W], [c[0]![0], L + 0.1 * W], [c[0]![0] + 0.34 * W, L + 0.1 * W]], BUOC);
+  const phu = { diem_min: PHU_DIEM_MIN, tuyet_doi_min: PHU_TUYET_DOI_MIN, cat_dau: 0.28, bias: 0.11 };
   return {
     sinh_dao: { ma: "sinh_dao", diem: sinh, dai: 0.22 * W, dai_toi_thieu: 0.3 },
     tam_dao: { ma: "tam_dao", diem: tam, dai: 0.11 * W, dai_toi_thieu: 0.3 },
     tri_dao: { ma: "tri_dao", diem: tri, dai: 0.17 * W, dai_toi_thieu: 0.25 },
     dinh_menh: { ma: "dinh_menh", diem: dinh, dai: 0.26 * W, dai_toi_thieu: 0.15, diem_min: DINH_DIEM_MIN, tuyet_doi_min: DINH_TUYET_DOI_MIN, cat_dau: 0.25, bias: 0.1 },
+    thai_duong: { ma: "thai_duong", diem: thai, dai: 0.15 * W, dai_toi_thieu: 0.18, ...phu },
+    thuy_tinh: { ma: "thuy_tinh", diem: thuy, dai: 0.17 * W, dai_toi_thieu: 0.2, ...phu },
+    dai_venus: { ma: "dai_venus", diem: venus, dai: 0.055 * W, dai_toi_thieu: 0.45, ...phu },
+    hon_nhan: { ma: "hon_nhan", diem: tinh, dai: 0.06 * W, dai_toi_thieu: 0.4, ...phu },
+    vong_co_tay: { ma: "vong_co_tay", diem: coTay, dai: 0.2 * W, dai_toi_thieu: 0.4, ...phu, cong_toi_da: 0.17 },
   };
+}
+
+/** Đường Hoả Tinh: đường chị em chạy song song sát PHÍA TRONG đường Sinh (phía gò ngón cái), dựng từ chính đường Sinh vừa
+ *  tìm — dời 0,075 W về phía gốc ngón cái (điểm 1, nằm trong gò ngón cái mà đường Sinh ôm quanh). */
+function mauHoaTinh(kh: Khung, sinh: P2[]): Mau | null {
+  if (sinh.length < 8) return null;
+  const c = kh.c;
+  const goc = c[1]!;
+  const doan = sinh.slice(Math.floor(sinh.length * 0.15), Math.ceil(sinh.length * 0.85));
+  const lech = 0.075 * W;
+  const diem = doan.map(([x, y], i) => {
+    const a0 = doan[Math.max(0, i - 1)]!, a1 = doan[Math.min(doan.length - 1, i + 1)]!;
+    let nx = -(a1[1] - a0[1]), ny = a1[0] - a0[0];
+    const l = Math.hypot(nx, ny) || 1;
+    nx /= l; ny /= l;
+    if (nx * (goc[0] - x) + ny * (goc[1] - y) < 0) { nx = -nx; ny = -ny; } // hướng về gò ngón cái
+    return [x + nx * lech, y + ny * lech] as P2;
+  });
+  const deu = chiaDeu(diem, BUOC);
+  if (deu.length < 6) return null;
+  return { ma: "hoa_tinh", diem: deu, dai: 0.045 * W, dai_toi_thieu: 0.3, diem_min: PHU_DIEM_MIN, tuyet_doi_min: PHU_TUYET_DOI_MIN, cat_dau: 0.28, bias: 0.11 };
 }
 
 // ───────────────────────────── quy hoạch động trên dải ─────────────────────────────
@@ -652,7 +717,9 @@ export function trichXuatDuongChiRGBA(rgba: Uint8ClampedArray, iw: number, ih: n
   const kh = dungKhung(diem2d.map(([x, y]) => [x * iw, y * ih] as P2));
   if (!kh) return null;
   if (kh.k * W < 90) {
-    return { do_ro_tong: 0, tam_dao: RONG, tri_dao: RONG, sinh_dao: RONG, dinh_menh: RONG, polylines: { tam_dao: [], tri_dao: [], sinh_dao: [], dinh_menh: [] }, do_tin: "goi_y_tham_khao", chan_doan: { phien_ban: 2, tuong_phan: 0, ly_do: "tay_nho" } };
+    const phuRong = Object.fromEntries(DUONG_PHU.map((m) => [m, RONG])) as Record<MaDuongPhu, DuongChiSignal>;
+    const netRong = Object.fromEntries(DUONG_PHU.map((m) => [m, [] as Net])) as Record<MaDuongPhu, Net>;
+    return { do_ro_tong: 0, tam_dao: RONG, tri_dao: RONG, sinh_dao: RONG, ...phuRong, polylines: { tam_dao: [], tri_dao: [], sinh_dao: [], ...netRong }, do_tin: "goi_y_tham_khao", chan_doan: { phien_ban: 3, tuong_phan: 0, ly_do: "tay_nho" } };
   }
   const a = layMau(rgba, iw, ih, kh);
   if (!a) return null;
@@ -661,7 +728,7 @@ export function trichXuatDuongChiRGBA(rgba: Uint8ClampedArray, iw: number, ih: n
   const mo = nep.tuong_phan < TUONG_PHAN_TOI_THIEU;
   const mau = duongMau(kh);
 
-  const ketQua = {} as Record<MaDuong, { sig: DuongChiSignal; line: [number, number][] }>;
+  const ketQua = {} as Record<MaDuong, { sig: DuongChiSignal; line: Net }>;
   const thongKe: Partial<Record<MaDuong, { diem: number; lien: number; dai: number; tuyet_doi: number }>> = {};
   const ra = (kq: KetQuaDai | null, m: Mau) => {
     if (kq && !thongKe[m.ma]) thongKe[m.ma] = { diem: r3(kq.diem_tb), lien: r3(kq.lien), dai: r3(kq.ti_le_dai), tuyet_doi: Number((kq.diem_tb * nep.tuong_phan).toFixed(4)) };
@@ -669,7 +736,8 @@ export function trichXuatDuongChiRGBA(rgba: Uint8ClampedArray, iw: number, ih: n
     const chieuDai = clamp01(kq.ti_le_dai);
     const tuyetDoi = kq.diem_tb * nep.tuong_phan;
     const tdMin = m.tuyet_doi_min ?? NEP_TUYET_DOI;
-    const chac = kq.diem_tb >= (m.diem_min ?? DIEM_TOI_THIEU) && tuyetDoi >= tdMin && kq.lien >= LIEN_TOI_THIEU && chieuDai >= m.dai_toi_thieu;
+    const chac = kq.diem_tb >= (m.diem_min ?? DIEM_TOI_THIEU) && tuyetDoi >= tdMin && kq.lien >= LIEN_TOI_THIEU && chieuDai >= m.dai_toi_thieu &&
+      (m.cong_toi_da === undefined || doCong(kq.diem) <= m.cong_toi_da);
     if (!chac) return { sig: { do_ro: r3(Math.min(NGUONG_HIEN - 0.01, (tuyetDoi / tdMin) * 0.17)), chieu_dai_uoc_luong: 0, do_cong: 0 }, line: [] as [number, number][] };
     // "Độ rõ trên ảnh": theo độ mạnh tuyệt đối của nếp (ngưỡng vẽ → 0,18; rõ hẳn → 1)
     const doRo = NGUONG_HIEN + (1 - NGUONG_HIEN) * clamp01((tuyetDoi - tdMin) / (NEP_RO_HAN - tdMin));
@@ -725,43 +793,83 @@ export function trichXuatDuongChiRGBA(rgba: Uint8ClampedArray, iw: number, ih: n
       };
     }
   }
-  // Đường Sự Nghiệp hay đứt thành 2–3 đoạn, có khi so le → tìm tối đa 3 đoạn: mỗi lượt lấy đoạn tốt nhất rồi xoá nó.
-  const doanDinh: { kq: KetQuaDai; r: { sig: DuongChiSignal; line: [number, number][] } }[] = [];
-  for (let lan = 0; lan < 3; lan++) {
-    const kq = truyVet(nep, a, mau.dinh_menh, camDinh);
-    const r = ra(kq, mau.dinh_menh);
-    if (lan === 0) ketQua.dinh_menh = r;
-    if (!kq || !r.line.length) break;
-    doanDinh.push({ kq, r });
-    xoaQuanh(nep, a, kq.diem, 4);
-  }
-  const nhanh: { ma: MaDuong; line: [number, number][] }[] = [];
-  if (doanDinh.length) {
-    doanDinh.sort((p, q) => q.kq.diem.length - p.kq.diem.length); // đoạn dài nhất là nét chính
-    const tongDai = doanDinh.reduce((t, d) => t + d.kq.diem.length, 0);
-    const chinh = doanDinh[0]!.r;
-    ketQua.dinh_menh = {
+  // Đường phụ hay đứt thành 2–3 đoạn, có khi so le (Sự Nghiệp), hoặc có vài vạch song song (vòng cổ tay, vạch tình cảm)
+  // → mỗi lượt lấy đoạn tốt nhất rồi xoá nó, tối đa `toiDa` đoạn; đoạn dài nhất là nét chính, còn lại vào `nhanh`.
+  const nhanh: { ma: MaDuong; line: Net }[] = [];
+  const nhieuDoan = (m: Mau, cam: ((X: number, Y: number) => boolean) | undefined, toiDa: number): KetQuaDai[] => {
+    const doan: { kq: KetQuaDai; r: { sig: DuongChiSignal; line: Net } }[] = [];
+    let dau: { sig: DuongChiSignal; line: Net } | null = null;
+    // Đoạn tốt nhất bị loại vì DÁNG (vd. vạch cổ tay cong theo bóng gân) thì xoá nó và thử đoạn kế — tối đa hai lần thử thêm.
+    let thuThem = m.cong_toi_da !== undefined ? 2 : 0;
+    for (let lan = 0; lan < toiDa; lan++) {
+      const kq = truyVet(nep, a, m, cam);
+      const r = ra(kq, m);
+      if (!dau) dau = r;
+      if (kq && !r.line.length && thuThem > 0 && doCong(kq.diem) > (m.cong_toi_da ?? 1)) {
+        thuThem--; lan--;
+        xoaQuanh(nep, a, kq.diem, 4);
+        continue;
+      }
+      if (!kq || !r.line.length) break;
+      doan.push({ kq, r });
+      xoaQuanh(nep, a, kq.diem, 4);
+    }
+    if (!doan.length) { ketQua[m.ma] = dau ?? { sig: RONG, line: [] }; return []; }
+    doan.sort((p, q) => q.kq.diem.length - p.kq.diem.length);
+    const tongDai = doan.reduce((t, d) => t + d.kq.diem.length, 0);
+    const chinh = doan[0]!.r;
+    ketQua[m.ma] = {
       sig: {
-        do_ro: r3(doanDinh.reduce((t, d) => t + d.r.sig.do_ro * d.kq.diem.length, 0) / tongDai),
-        chieu_dai_uoc_luong: r3(Math.min(1, doanDinh.reduce((t, d) => t + d.r.sig.chieu_dai_uoc_luong, 0))),
+        do_ro: r3(doan.reduce((t, d) => t + d.r.sig.do_ro * d.kq.diem.length, 0) / tongDai),
+        chieu_dai_uoc_luong: r3(Math.min(1, doan.reduce((t, d) => t + d.r.sig.chieu_dai_uoc_luong, 0))),
         do_cong: chinh.sig.do_cong,
       },
       line: chinh.line,
     };
-    for (const d of doanDinh.slice(1)) nhanh.push({ ma: "dinh_menh", line: d.r.line });
+    for (const d of doan.slice(1)) nhanh.push({ ma: m.ma, line: d.r.line });
+    return doan.map((d) => d.kq);
+  };
+  nhieuDoan(mau.dinh_menh, camDinh, 3);
+
+  // 5. Đường phụ CT-CV3 — sau khi đã xoá bốn đường trên, mỗi đường một dải riêng theo giải phẫu.
+  const c = kh.c;
+  //   Thái Dương: phía ngón út so với trục ngón giữa, chưa tới mép ngón út.
+  nhieuDoan(mau.thai_duong, (X) => X < c[9]![0] + 0.12 * W || X > c[17]![0] - 0.02 * W, 2);
+  //   Thuỷ Tinh: nửa lòng bàn tay phía ngón út.
+  nhieuDoan(mau.thuy_tinh, (X) => X < 0.55 * W, 2);
+  //   Hoả Tinh: dựng từ đường Sinh vừa tìm (chỉ khi đường Sinh đủ chắc để vẽ).
+  const mHoa = kqSinh && ketQua.sinh_dao.line.length ? mauHoaTinh(kh, kqSinh.diem) : null;
+  if (mHoa) nhieuDoan(mHoa, undefined, 1);
+  else ketQua.hoa_tinh = { sig: RONG, line: [] };
+  //   Vòng Kim Tinh + vạch tình cảm: luôn nằm TRÊN đường Tâm (nếu có), không thì trên dải gốc ngón.
+  const camTrenTam = kqTam && ketQua.tam_dao.line.length ? nhinTren(kqTam.diem, 4) : (_X: number, Y: number) => Y > 0.13 * W;
+  nhieuDoan(mau.dai_venus, camTrenTam, 2);
+  nhieuDoan(mau.hon_nhan, (X, Y) => X < c[17]![0] - 0.14 * W || camTrenTam(X, Y), 3);
+  //   Vòng cổ tay: chỉ dưới điểm cổ tay (một ít phía trên để bắt vạch nằm ngay điểm 0).
+  nhieuDoan(mau.vong_co_tay, (_X, Y) => Y < kh.L - 0.1 * W, 3);
+
+  // Chỉ một đường ngang chạy suốt lòng tay: không thấy đường Tâm, còn đường Trí chạy cao (ngang tầm đường Tâm thường gặp) và
+  // dài về phía ngón út. Đường Trí thường gặp dốc xuống — tới nửa phía ngón út đã thấp hơn 0,45 W.
+  let motDuongNgang = false;
+  if (!ketQua.tam_dao.line.length && ketQua.tri_dao.line.length && kqTri) {
+    const xa = kqTri.diem.reduce((m, p) => (p[0] > m[0] ? p : m), kqTri.diem[0]!);
+    motDuongNgang = xa[0] >= 0.85 * W && xa[1] <= 0.42 * W;
   }
 
   const ro = [ketQua.tam_dao.sig.do_ro, ketQua.tri_dao.sig.do_ro, ketQua.sinh_dao.sig.do_ro];
+  const phuSig = Object.fromEntries(DUONG_PHU.map((m) => [m, (ketQua[m] ?? { sig: RONG }).sig])) as Record<MaDuongPhu, DuongChiSignal>;
+  const phuNet = Object.fromEntries(DUONG_PHU.map((m) => [m, (ketQua[m] ?? { line: [] }).line])) as Record<MaDuongPhu, Net>;
   return {
     do_ro_tong: r3(ro.reduce((s, v) => s + v, 0) / 3),
     tam_dao: ketQua.tam_dao.sig,
     tri_dao: ketQua.tri_dao.sig,
     sinh_dao: ketQua.sinh_dao.sig,
-    dinh_menh: ketQua.dinh_menh.sig,
-    polylines: { tam_dao: ketQua.tam_dao.line, tri_dao: ketQua.tri_dao.line, sinh_dao: ketQua.sinh_dao.line, dinh_menh: ketQua.dinh_menh.line },
+    ...phuSig,
+    polylines: { tam_dao: ketQua.tam_dao.line, tri_dao: ketQua.tri_dao.line, sinh_dao: ketQua.sinh_dao.line, ...phuNet },
     ...(nhanh.length ? { nhanh } : {}),
+    ...(motDuongNgang ? { mot_duong_ngang: true } : {}),
     do_tin: "goi_y_tham_khao",
-    chan_doan: { phien_ban: 2, tuong_phan: Number(nep.tuong_phan.toFixed(4)), ...(mo ? { ly_do: "anh_mo" as const } : {}), duong: thongKe },
+    chan_doan: { phien_ban: 3, tuong_phan: Number(nep.tuong_phan.toFixed(4)), ...(mo ? { ly_do: "anh_mo" as const } : {}), duong: thongKe },
   };
 }
 

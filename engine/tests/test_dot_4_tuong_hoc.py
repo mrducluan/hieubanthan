@@ -55,7 +55,8 @@ def test_nhantuong_bridges_va_co_thu():
 def test_chitay_phuong_tay_kinh_dien():
     p = _DATA / "chitay_phuong_tay_kinh_dien.json"
     kb = d4.chitay_phuong_tay()
-    assert set(kb["duong_chinh"].keys()) == {"sinh_dao", "tri_dao", "tam_dao", "dinh_menh"}
+    assert set(kb["duong_chinh"].keys()) == {"sinh_dao", "tri_dao", "tam_dao", "dinh_menh", "thai_duong", "thuy_tinh", "hoa_tinh",
+                                             "dai_venus", "hon_nhan", "vong_co_tay"}  # CT-CV3: 6 đường phụ
     assert len(kb["bay_go"]) == 7
     for nhom in ("duong_chinh", "bay_go"):
         for ma, muc in kb[nhom].items():

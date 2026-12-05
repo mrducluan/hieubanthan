@@ -14,6 +14,13 @@ const DuongChiGoiY = z.object({
   tri_dao: TinHieuDuong,
   sinh_dao: TinHieuDuong,
   dinh_menh: TinHieuDuong.optional(),   // CT-CV2: đường Sự Nghiệp (đường phụ, có thể không có)
+  // CT-CV3: đường phụ khác — chỉ gửi khi máy thấy; khuôn số y hệt đường chính
+  thai_duong: TinHieuDuong.optional(),
+  thuy_tinh: TinHieuDuong.optional(),
+  hoa_tinh: TinHieuDuong.optional(),
+  dai_venus: TinHieuDuong.optional(),
+  hon_nhan: TinHieuDuong.optional(),
+  vong_co_tay: TinHieuDuong.optional(),
   do_tin: z.literal("goi_y_tham_khao"),
 }).strict();
 

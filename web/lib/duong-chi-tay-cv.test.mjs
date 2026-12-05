@@ -5,7 +5,7 @@
 // QC trên ảnh thật (máy người dùng gửi qua chat, không đưa vào repo): docs/CHI-TAY-ANH.md mục CT-CV2.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { NGUONG_HIEN, trichXuatDuongChiRGBA } from "./duong-chi-tay-cv.ts";
+import { DUONG_PHU, NGUONG_HIEN, trichXuatDuongChiRGBA } from "./duong-chi-tay-cv.ts";
 
 const IW = 600, IH = 800;
 
@@ -67,6 +67,35 @@ function nepChuan(diem) {
     tri_dao: catmull([[-10, 30], [20, 34], [55, 45], [90, 57], [118, 66]]),
     sinh_dao: b2([-12, 29], [88, 30], [66, 0.9 * L]),
     dinh_menh: catmull([[96, 0.92 * L], [88, 0.6 * L], [76, 0.3 * L]]),
+  };
+  return Object.fromEntries(Object.entries(canon).map(([k, v]) => [k, v.map(([X, Y]) => ra(X, Y))]));
+}
+
+/** Đường phụ CT-CV3 trên cùng bàn tay mẫu (khung chuẩn: L ≈ 221, gốc ngón áp út X ≈ 90, ngón út X = 128). */
+function nepPhu(diem) {
+  const { ra, L } = khung(diem);
+  // Hoả Tinh: chạy song song phía trong đường Sinh (dời 10 px khung chuẩn về phía gò ngón cái), 25 % → 80 % chiều dài
+  const C1 = [9.6, 187.6]; // điểm 1 trong khung chuẩn
+  const b2 = (a, c, b) => Array.from({ length: 121 }, (_, i) => {
+    const t = i / 120, u = 1 - t;
+    return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]];
+  });
+  const sinh = b2([-12, 29], [88, 30], [66, 0.9 * L]).slice(30, 97);
+  const hoa = sinh.map(([x, y], i) => {
+    const a0 = sinh[Math.max(0, i - 1)], a1 = sinh[Math.min(sinh.length - 1, i + 1)];
+    let nx = -(a1[1] - a0[1]), ny = a1[0] - a0[0];
+    const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+    if (nx * (C1[0] - x) + ny * (C1[1] - y) < 0) { nx = -nx; ny = -ny; } // về phía gốc ngón cái (điểm 1)
+    return [x + nx * 10, y + ny * 10];
+  });
+  const canon = {
+    thai_duong: catmull([[104, 122], [101, 80], [99, 34]]),
+    thuy_tinh: catmull([[115, 195], [124, 130], [126, 42]]),
+    hoa_tinh: hoa,
+    dai_venus: catmull([[25, 3], [66, 11], [107, 3]]),
+    hon_nhan: catmull([[145, 10], [132, 11], [118, 12]]),
+    vong_co_tay: catmull([[48, L + 8], [77, L + 8], [106, L + 8]]),
+    vong_co_tay_2: catmull([[48, L + 24], [77, L + 24], [106, L + 24]]),
   };
   return Object.fromEntries(Object.entries(canon).map(([k, v]) => [k, v.map(([X, Y]) => ra(X, Y))]));
 }
@@ -185,7 +214,7 @@ test("vẽ đúng chỗ ba đường chỉ trên ảnh tổng hợp", () => {
   const that = nepChuan(DIEM);
   const kq = trichXuatDuongChiRGBA(veTay(), IW, IH, chuan01(DIEM));
   kiemDung(kq, that, "gốc");
-  assert.equal(kq.chan_doan?.phien_ban, 2);
+  assert.equal(kq.chan_doan?.phien_ban, 3);
   // đường Sinh là cung quanh gò ngón cái → độ cong rõ hơn đường Tâm
   assert.ok(kq.sinh_dao.do_cong > kq.tam_dao.do_cong);
 });
@@ -208,10 +237,11 @@ test("bất biến: xoay ±35°, soi gương (tay phải), thu nhỏ 0,7", () =>
 test("không vẽ bừa: lòng tay chỉ có vân da nhỏ (dày, sâu 12 %), không có nếp chỉ lớn", () => {
   const kq = trichXuatDuongChiRGBA(veTay({ nep: {}, soVanNho: 1200, sauVan: 0.12 }), IW, IH, chuan01(DIEM));
   assert.ok(kq);
-  for (const ma of MA) {
+  for (const ma of [...MA, ...DUONG_PHU]) {
     assert.ok(kq[ma].do_ro < NGUONG_HIEN, `${ma}: do_ro=${kq[ma].do_ro} lẽ ra dưới ngưỡng`);
     assert.equal(kq.polylines[ma].length, 0, `${ma}: không được vẽ`);
   }
+  assert.equal(kq.nhanh, undefined);
 });
 
 test("đường Trí không nhảy lên đường Tâm; đường Tâm không chọn lại đường Sinh", () => {
@@ -267,4 +297,61 @@ test("đầu ra đúng khuôn route: mọi số trong 0..1, điểm mốc hỏng
   assert.equal(trichXuatDuongChiRGBA(veTay(), IW, IH, chuan01(DIEM).slice(0, 20)), null);
   // điểm mốc dồn một chỗ (máy tìm tay hỏng)
   assert.equal(trichXuatDuongChiRGBA(veTay(), IW, IH, Array(21).fill([0.5, 0.5])), null);
+});
+
+// ───────────────────────── CT-CV3: đường phụ ─────────────────────────
+const PHU_MOI = DUONG_PHU.filter((m) => m !== "dinh_menh");
+
+/** Mọi nét máy vẽ cho một đường (nét chính + đoạn / vạch phụ). */
+const moiNet = (kq, ma) => [kq.polylines[ma] ?? [], ...(kq.nhanh ?? []).filter((d) => d.ma === ma).map((d) => d.line)].filter((l) => l.length);
+
+test("đường phụ (Thái Dương, Thuỷ Tinh, Hoả Tinh, vòng Kim Tinh, vạch tình cảm, hai vòng cổ tay): có thì vẽ đúng chỗ", () => {
+  const n = nepChuan(DIEM), p = nepPhu(DIEM);
+  const kq = trichXuatDuongChiRGBA(veTay({ nep: { ...n, ...p } }), IW, IH, chuan01(DIEM));
+  kiemDung(kq, n, "đủ đường phụ");
+  for (const ma of PHU_MOI) {
+    assert.ok(kq[ma].do_ro >= NGUONG_HIEN, `${ma}: do_ro=${kq[ma].do_ro}`);
+    const that = ma === "vong_co_tay" ? [...p.vong_co_tay, ...p.vong_co_tay_2] : p[ma];
+    for (const net of moiNet(kq, ma)) {
+      const { lech } = soVoiThat(net, that);
+      assert.ok(lech <= 5, `${ma}: lệch ${lech.toFixed(1)} px`);
+    }
+    const gop = moiNet(kq, ma).flat();
+    const can = ma === "vong_co_tay" ? [p.vong_co_tay, p.vong_co_tay_2] : [p[ma]];
+    for (const doan of can) {
+      const phu = doan.filter((q) => Math.min(...gop.map(([x, y]) => Math.hypot(x * IW - q[0], y * IH - q[1]))) < 6).length / doan.length;
+      assert.ok(phu >= 0.6, `${ma}: chỉ phủ ${(phu * 100).toFixed(0)} % nét thật`);
+    }
+  }
+});
+
+test("đường phụ bất biến khi soi gương + xoay (tay phải nghiêng)", () => {
+  const n = nepChuan(DIEM), p = nepPhu(DIEM);
+  const { rgba, toi } = bienDoi(veTay({ nep: { ...n, ...p } }), { goc: -25, guong: true });
+  const kq = trichXuatDuongChiRGBA(rgba, IW, IH, chuan01(DIEM.map(toi)));
+  for (const ma of ["thai_duong", "thuy_tinh", "vong_co_tay"]) {
+    assert.ok(kq[ma].do_ro >= NGUONG_HIEN, `${ma}: do_ro=${kq[ma].do_ro}`);
+    const that = (ma === "vong_co_tay" ? [...p.vong_co_tay, ...p.vong_co_tay_2] : p[ma]).map(toi);
+    assert.ok(soVoiThat(kq.polylines[ma], that).lech <= 5, ma);
+  }
+});
+
+test("chỉ có đường chính + vân da: không bịa đường phụ", () => {
+  for (const seed of [7, 11, 23]) {
+    const kq = trichXuatDuongChiRGBA(veTay({ nep: nepChuan(DIEM), seed, soVanNho: 1200, sauVan: 0.1 }), IW, IH, chuan01(DIEM));
+    for (const ma of PHU_MOI) {
+      assert.equal(kq.polylines[ma].length, 0, `seed ${seed} / ${ma}: vẽ bừa (do_ro=${kq[ma].do_ro})`);
+    }
+    assert.equal(kq.mot_duong_ngang, undefined);
+  }
+});
+
+test("một đường ngang chạy suốt (đường Tâm và Trí nhập một) → gợi ý mot_duong_ngang", () => {
+  const { ra } = khung(DIEM);
+  const n = nepChuan(DIEM);
+  const mot = catmull([[-10, 30], [30, 33], [70, 36], [110, 38], [150, 40]]).map(([X, Y]) => ra(X, Y));
+  const kq = trichXuatDuongChiRGBA(veTay({ nep: { sinh_dao: n.sinh_dao, tri_dao: mot } }), IW, IH, chuan01(DIEM));
+  assert.equal(kq.polylines.tam_dao.length, 0);
+  assert.ok(kq.polylines.tri_dao.length > 0);
+  assert.equal(kq.mot_duong_ngang, true);
 });
