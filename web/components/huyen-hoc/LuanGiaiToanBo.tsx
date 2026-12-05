@@ -431,8 +431,10 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
           </li>
         ))}
       </ol>
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 mt-6 md:bottom-4">
-        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface/95 p-4 backdrop-blur-md" data-testid="lg-hop-mo">
+      {/* Dính đáy, nền ĐẶC (không để chữ bên dưới lộ qua). Điện thoại: tựa sát thanh tab dưới (h-16 + viền 1px) — khe hở
+          giữa hai thanh từng lộ một dòng chữ đang cuộn bên dưới. */}
+      <div className="sticky bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-10 mt-6 md:bottom-4">
+        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface p-3.5 sm:p-4" data-testid="lg-hop-mo">
           {ud && (
             <div className="ud-hien mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gold/20 pb-3" data-testid="lg-uu-dai">
               <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">{ud.ten}</span>
@@ -458,13 +460,13 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
               <Sparkles aria-hidden /> {dang ? "Đang mở…" : `Mở toàn bộ · ${sao} Sao`}
             </Button>
           </div>
+          {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
+          <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-2 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
+            <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
+            <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
+            <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Cần hỗ trợ</Link>
+          </p>
         </div>
-        {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
-        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-fg-faint" data-testid="lg-tin-cay">
-          <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
-          <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
-          <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Cần hỗ trợ</Link>
-        </p>
       </div>
     </section>
   );
@@ -497,8 +499,9 @@ function ThanhMoDay({ sao, khoa, dang, moKhoa }: { sao: number; khoa: number; da
   useEffect(() => { setGoc(document.body); }, []);
   const thanh = (
       <div data-testid="lg-thanh-day" data-hien={hien ? "1" : "0"} aria-hidden={!hien}
-        className={`fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex justify-center px-3 transition-[transform,opacity] duration-300 motion-reduce:transition-none md:bottom-4 print:hidden ${hien ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
-        <div className="glass flex w-full max-w-xl items-center gap-3 rounded-2xl border border-gold/50 bg-surface/95 px-3 py-2 shadow-lg backdrop-blur-md">
+        className={`fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-20 flex justify-center transition-[transform,opacity] duration-300 motion-reduce:transition-none md:bottom-4 md:px-3 print:hidden ${hien ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
+        {/* Điện thoại: thanh tựa sát thanh tab dưới, trải hết bề ngang, nền đặc (khe hở cũ lộ chữ bên dưới). Từ md: thẻ nổi. */}
+        <div className="glass flex w-full max-w-xl items-center gap-3 rounded-none rounded-t-2xl border-x-0 border-b-0 border-gold/50 bg-surface px-4 py-2 shadow-lg md:rounded-2xl md:border md:px-3">
           <p className="min-w-0 flex-1 text-xs leading-snug text-fg-muted sm:text-sm">
             <span className="font-medium text-fg">Đọc tiếp {khoa} chương</span> · <span className="text-gold">{sao} Sao</span>{" "}
             <span className="whitespace-nowrap text-fg-faint">(≈ {giaVnd(sao)})</span>

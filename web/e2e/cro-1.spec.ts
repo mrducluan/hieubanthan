@@ -87,7 +87,7 @@ test("thuần: Meta — AddToCart khi BẤM mở khoá (một lần / mảng / p
 
 test("/than-so chưa có hồ sơ: tiêu đề nói lời hứa, không còn 'Nhập tên và ngày sinh để bắt đầu'", async ({ page }) => {
   await page.goto("/than-so");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Bạn là số mấy?");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("bạn là số mấy?");
   await expect(page.getByText("ba điểm mù", { exact: false }).first()).toBeVisible();
 });
 

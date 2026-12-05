@@ -5,11 +5,9 @@ import { ghiLuot, type LuotHoi } from "@/lib/hoi-mang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { useRouter } from "next/navigation";
-import { HeartHandshake } from "lucide-react";
+import { Hash, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { KhungChat, type KetQuaHoi } from "@/components/hoi/KhungChat";
@@ -26,7 +24,10 @@ import { hoTenList, ngaySinhIso, tenGoi, useHoSo, type HoSo } from "@/lib/hoso";
 import { DoiChieuDaPhaiThanSo } from "@/components/than-so/DoiChieuDaPhaiThanSo";
 import { DongPhai, KhungPhai } from "@/components/huyen-hoc/KhungPhai";
 import { ChaldeaDoc } from "@/components/than-so/ChaldeaDoc";
-import { PhillipsDoc } from "@/components/than-so/PhillipsDoc";
+import { PhillipsDoc, usePhillips } from "@/components/than-so/PhillipsDoc";
+import { DauMang } from "@/components/huyen-hoc/KhungMang";
+import { MoiLapLaSo } from "@/components/huyen-hoc/MoiLapLaSo";
+import { NutXuongForm } from "@/components/huyen-hoc/NutXuongForm";
 import { NoiDau } from "@/components/than-so/NoiDau";
 import { TongHopDoc } from "@/components/than-so/TongHopDoc";
 import { GopYCauTraLoi } from "@/components/hoi/GopYCauTraLoi";
@@ -34,11 +35,11 @@ import { PhaiNaoDung } from "@/components/than-so/PhaiNaoDung";
 import { BanDoConSo } from "@/components/than-so/BanDoConSo";
 import { ChanDung } from "@/components/than-so/ChanDung";
 import { NghiThuc } from "@/components/than-so/NghiThuc";
-import { SoLon } from "@/components/than-so/SoLon";
+import { SoLon, type SoLonDl } from "@/components/than-so/SoLon";
 import { GopY } from "@/components/khung/GopY";
 import { ghiQuyUocDD, useQuyUocDD, type QuyUocDD } from "@/lib/quy-uoc-dd";
 import { docXong, ghi } from "@/lib/do-luong";
-import { TieuDeTrang, useChu, useDauCms } from "@/components/cms/DauCms";
+import { useChu, useDauCms } from "@/components/cms/DauCms";
 import { useChuThanSo } from "@/components/than-so/chu-than-so";
 import { useDuong } from "@/components/khung/NgonNgu";
 import { dinhNgay } from "@/lib/dinh-dang";
@@ -132,6 +133,9 @@ export function ThanSo() {
   const [moPhai, setMoPhai] = useState(false);
   const [cauNgoai, setCauNgoai] = useState<{ cau: string; lan: number } | null>(null);
   const quyUoc = useQuyUocDD();
+  // UI-TS: bài Phillips tải MỘT lần ở đây — số lớn, thẻ "Số của bạn" và bài đọc bên dưới dùng cùng một kết quả (trước số
+  // lớn luôn là số Pitago, bài đọc lại theo Phillips → 33 ở trên, 6 ở dưới).
+  const ph = usePhillips(hoSo, quyUoc, phai === "phillips");
   const maTheoCau = useRef(new Map<string, string>());   // câu chuẩn → mã câu (cho góp ý gắn đúng câu nỗi đau)
   // Phái Phillips mới có bản Việt (engine + PhillipsDoc chưa có lời tiếng Anh) → bản Anh không mở lựa chọn này.
   useEffect(() => { setPhai(docPhai(en)); }, [en]);
@@ -189,36 +193,89 @@ export function ThanSo() {
     return () => io.disconnect();
   }, [kq, dangNghiThuc, phai]);
   // Lúc chờ hồ sơ vẫn có <h1> trong HTML phía máy chủ (SEO); có hồ sơ thì tiêu đề là tên người dùng.
-  if (hoSo === undefined) return <div className="mx-auto max-w-lg"><TieuDeTrang nho={c("dau.nhan_tren")} lon={c("dau.dang_tai")} /><KhungTai nhan={t("tai")} /></div>;
+  // UI-TS: đầu trang theo khung chung các mảng Huyền học (DauMang) + khối "Mời lập lá số" như /tu-vi, /bat-tu. Lúc chờ hồ sơ
+  // vẫn có <h1> trong HTML phía máy chủ (SEO) — cùng H1 với lúc chưa có hồ sơ nên trang không nhảy chữ.
+  const dau = <DauMang Icon={Hash} hinh="than-so" ten={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")}>
+    {!en && <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} />}</DauMang>;
+  if (hoSo === undefined) return <div>{dau}<KhungTai nhan={t("tai")} /></div>;
   if (hoSo === null) {
     return (
-      <div className="mx-auto max-w-lg">
-        <TieuDeTrang nho={c("dau.nhan_tren")} lon={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")} />
-        <Card><NhapHoSo onXong={() => setNghiThuc("dang")} /></Card>
+      <div>
+        {dau}
+        <MoiLapLaSo moDun="thanso" hoSo={null} onXong={() => {
+          setNghiThuc("dang");
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }} />
       </div>
     );
   }
   if (loi) return <BaoLoi loi={loi} thuLai={thuLai} />;
-  if (dangNghiThuc) return <NghiThuc daCoKetQua={Boolean(kq)} onXong={xongNghiThuc} />;
+  if (dangNghiThuc) return <NghiThuc daCoKetQua={Boolean(kq) && (phai !== "phillips" || Boolean(ph.kq || ph.loi))} onXong={xongNghiThuc} />;
   if (!kq) return <KhungTai dong={4} nhan={t("tai")} />;
 
   const cs = kq.chieu_sau;
   const tuoi = cs.nam_ca_nhan[0]?.tuoi ?? 0;
   const ddVt = kq.cac_vi_tri.find((v) => v.vi_tri === "duong_doi") ?? kq.cac_vi_tri[0];
+  // UI-TS: MỘT số chủ đạo cho cả trang = số của phái đang xem. Phái / cách tính kia ra số khác → nói một dòng ngay dưới số.
+  const hai = kq.duong_doi_hai_cach;
+  const cachDang = quyUoc === "tung_phan" ? t("phai.rut_gon") : t("phai.cong_het");
+  const cachKia = quyUoc === "tung_phan" ? t("phai.cong_het") : t("phai.rut_gon");
+  const dl: SoLonDl | null = phai === "phillips"
+    ? (ph.kq ? {
+        so: ph.kq.so_chu_dao.nhan,
+        dayDu: ph.kq.so_chu_dao.dang_day_du !== ph.kq.so_chu_dao.nhan ? ph.kq.so_chu_dao.dang_day_du : undefined,
+        tieuDe: ph.kq.so_chu_dao.nghia.ten.split("·").pop()?.trim(),
+        cau: ph.kq.so_chu_dao.nghia.tu_khoa.join(" · "),
+        theo: t("so_lon.theo_phillips"),
+        khac: ph.kq.doi_chieu_pitago.lech ? t("so_lon.khac", { phai: `${t("phai.pitago")} (${cachDang})`, so: String(ph.kq.doi_chieu_pitago.so_pitago) }) : undefined,
+      } : null)
+    : ddVt ? {
+        so: String(ddVt.gia_tri),
+        tieuDe: ddVt.nghia?.tu_khoa,
+        nhan: ddVt.nghia?.so_cai ? t("so_lon.so_cai") : undefined,
+        cau: ddVt.khung ? `${ddVt.khung.charAt(0).toUpperCase()}${ddVt.khung.slice(1)}.` : undefined,
+        theo: t(phai === "pitago" ? "so_lon.theo_pitago" : "so_lon.theo_chung", { cach: cachDang }),
+        khac: hai?.lech ? t("so_lon.cach_kia", { cach: cachKia, so: String(quyUoc === "tung_phan" ? hai.tong_het : hai.tung_phan) }) : undefined,
+      } : null;
+  const hienSoLon = nghiThuc === "xong";
   return (
     <div className="space-y-14">
-      {/* Khoảnh khắc hé lộ chỉ ngay sau lần nhập đầu — lần sau vào thẳng bài đọc. */}
-      {nghiThuc === "xong" && ddVt && <SoLon vt={ddVt} tenGoi={tenGoi(hoSo)} cap="h2" />}
-      <header>
-        <p className="eyebrow">{c("ket_qua.nhan_tren")}</p>
-        <h1 className="mt-2 text-4xl sm:text-5xl" data-testid="ten-chinh">{kq.ten_chinh}</h1>
-        <p className="mt-2 text-sm text-fg-muted" data-testid="ngay-sinh">{t("ket_qua.sinh", { ngay: en ? dinhNgay(`${hoSo.nam}-${String(hoSo.thang).padStart(2, "0")}-${String(hoSo.ngay).padStart(2, "0")}`, ma) : kq.ngay_sinh })}</p>
-        {kq.tom_tat_do_tin && <p className="mt-1 text-sm text-moon" data-testid="ten-lech">{kq.tom_tat_do_tin}</p>}
+      {/* Khoảnh khắc hé lộ chỉ ngay sau lần nhập đầu — lần sau vào thẳng bài đọc. Số theo đúng phái đang xem. */}
+      {hienSoLon && dl && <SoLon dl={dl} cap="h2"
+        dan={t(phai === "phillips" ? "so_lon.dan_phillips" : "so_lon.dan", { ten: tenGoi(hoSo) })} />}
+      <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-x-12">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold shadow-[0_0_24px_-8px_rgb(var(--gold)/0.6)]"><Hash className="size-5" aria-hidden /></span>
+            <p className="eyebrow">{c("ket_qua.nhan_tren")}</p>
+          </div>
+          <h1 className="mt-4 text-4xl leading-[1.12] sm:text-5xl" data-testid="ten-chinh">{kq.ten_chinh}</h1>
+          <p className="mt-2 text-sm text-fg-muted" data-testid="ngay-sinh">{t("ket_qua.sinh", { ngay: en ? dinhNgay(`${hoSo.nam}-${String(hoSo.thang).padStart(2, "0")}-${String(hoSo.ngay).padStart(2, "0")}`, ma) : kq.ngay_sinh })}</p>
+          {kq.tom_tat_do_tin && <p className="mt-1 text-sm text-moon" data-testid="ten-lech">{kq.tom_tat_do_tin}</p>}
+        </div>
+        {/* Thẻ "Số của bạn": một nguồn sự thật ở đầu bài — số của phái đang xem, phái kia ra số mấy, nút đổi cách xem.
+            Ngay sau lần nhập đầu số lớn đã nói điều này → không lặp thẻ. */}
+        {!hienSoLon && dl && (
+          <div className="rounded-2xl border border-gold/40 bg-gradient-to-br from-gold/[0.08] via-surface/60 to-bg/40 p-5" data-testid="so-cua-ban">
+            <p className="eyebrow text-gold">{t("so_lon.nhan_the")}</p>
+            <div className="mt-2 flex items-center gap-4">
+              <span className="text-gradient-gold font-serif text-6xl leading-none" data-testid="so-cua-ban-so">{dl.so}</span>
+              <div className="min-w-0">
+                {dl.dayDu && <p className="font-mono text-xs text-fg-faint">{dl.dayDu}</p>}
+                {dl.tieuDe && <p className="font-serif text-lg leading-snug text-fg">{dl.tieuDe}</p>}
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-fg-muted">{dl.theo}</p>
+            {dl.khac && <p className="mt-1 text-xs text-moon" data-testid="so-cua-ban-khac">{dl.khac}
+              {phai === "phillips" && <> · <a href="#vi-sao-hai-so" className="underline underline-offset-2">{t("so_lon.vi_sao")}</a></>}</p>}
+          </div>
+        )}
       </header>
       {dauCms.khoiTren}
 
       {/* Người mới không cần chọn phái trước khi đọc: khung thu gọn thành một dòng "Cách xem", bấm cả hàng mới mở.
           Câu "cách còn lại ra số …" đã nằm trong dòng đang xem (màu trăng) nên không lặp lại ở `nhac`. */}
+      <div id="cach-xem" className="scroll-mt-28">
       <KhungPhai testId="truong-phai-than-so" tieuDe={t("phai.cach_xem")} mo={moPhai} doiMo={setMoPhai}
         tomTat={<span data-testid="dang-xem">{t("phai.dang_xem")} <b className="text-fg">{t(`phai.${phai}`)}</b>
           {(phai === "pitago" || phai === "tong_hop") && <> {t("phai.so_dd")} <b className="text-fg">{quyUoc === "tung_phan" ? t("phai.rut_gon") : t("phai.cong_het")}</b></>}
@@ -242,8 +299,9 @@ export function ThanSo() {
               : ""}</span>} />
         )}
       </KhungPhai>
+      </div>
 
-      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} quyUoc={quyUoc} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
+      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
         : phai === "chaldea" ? <><ChaldeaDoc hoSo={hoSo} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
         : phai === "tong_hop" ? <><TongHopDoc hoSo={hoSo} quyUoc={quyUoc} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></> : (<>
       <section aria-labelledby="bon-so">
