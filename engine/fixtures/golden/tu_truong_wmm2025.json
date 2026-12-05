@@ -1,0 +1,230 @@
+{
+ "_ghi_chu": "Mốc NGOÀI (oracle độc lập): tài liệu pygeomag 1.1.0 (MIT, cài đặt C của NOAA chuyển sang Python) — Seattle 47.6205,-122.3493, 2025.25, mặt đất. Các điểm còn lại do engine tự tính sau khi khớp mốc ngoài tới 1e-9 độ — khoá hồi quy, đổi = phải giải thích.",
+ "moc_ngoai": [
+  {
+   "ten": "Seattle (Space Needle)",
+   "vi_do": 47.6205,
+   "kinh_do": -122.3493,
+   "nam": 2025.25,
+   "lech_tu": 15.065629638512593
+  }
+ ],
+ "hoi_quy": [
+  {
+   "ten": "Hà Nội",
+   "vi_do": 21.0285,
+   "kinh_do": 105.8542,
+   "nam": 2025.0,
+   "lech_tu": -1.7606,
+   "tu_khuynh": 31.7965
+  },
+  {
+   "ten": "Hà Nội",
+   "vi_do": 21.0285,
+   "kinh_do": 105.8542,
+   "nam": 2027.5,
+   "lech_tu": -1.732,
+   "tu_khuynh": 31.9657
+  },
+  {
+   "ten": "Hà Nội",
+   "vi_do": 21.0285,
+   "kinh_do": 105.8542,
+   "nam": 2030.0,
+   "lech_tu": -1.7033,
+   "tu_khuynh": 32.1343
+  },
+  {
+   "ten": "TP HCM",
+   "vi_do": 10.7769,
+   "kinh_do": 106.7009,
+   "nam": 2025.0,
+   "lech_tu": -0.6699,
+   "tu_khuynh": 9.6632
+  },
+  {
+   "ten": "TP HCM",
+   "vi_do": 10.7769,
+   "kinh_do": 106.7009,
+   "nam": 2027.5,
+   "lech_tu": -0.6253,
+   "tu_khuynh": 9.9111
+  },
+  {
+   "ten": "TP HCM",
+   "vi_do": 10.7769,
+   "kinh_do": 106.7009,
+   "nam": 2030.0,
+   "lech_tu": -0.5807,
+   "tu_khuynh": 10.1587
+  },
+  {
+   "ten": "Đà Nẵng",
+   "vi_do": 16.0544,
+   "kinh_do": 108.2022,
+   "nam": 2025.0,
+   "lech_tu": -1.439,
+   "tu_khuynh": 21.5723
+  },
+  {
+   "ten": "Đà Nẵng",
+   "vi_do": 16.0544,
+   "kinh_do": 108.2022,
+   "nam": 2027.5,
+   "lech_tu": -1.4144,
+   "tu_khuynh": 21.789
+  },
+  {
+   "ten": "Đà Nẵng",
+   "vi_do": 16.0544,
+   "kinh_do": 108.2022,
+   "nam": 2030.0,
+   "lech_tu": -1.3899,
+   "tu_khuynh": 22.0052
+  },
+  {
+   "ten": "Huế",
+   "vi_do": 16.4637,
+   "kinh_do": 107.5909,
+   "nam": 2025.0,
+   "lech_tu": -1.4247,
+   "tu_khuynh": 22.4479
+  },
+  {
+   "ten": "Huế",
+   "vi_do": 16.4637,
+   "kinh_do": 107.5909,
+   "nam": 2027.5,
+   "lech_tu": -1.3963,
+   "tu_khuynh": 22.6587
+  },
+  {
+   "ten": "Huế",
+   "vi_do": 16.4637,
+   "kinh_do": 107.5909,
+   "nam": 2030.0,
+   "lech_tu": -1.3679,
+   "tu_khuynh": 22.8689
+  },
+  {
+   "ten": "Cần Thơ",
+   "vi_do": 10.0452,
+   "kinh_do": 105.7469,
+   "nam": 2025.0,
+   "lech_tu": -0.5423,
+   "tu_khuynh": 7.8907
+  },
+  {
+   "ten": "Cần Thơ",
+   "vi_do": 10.0452,
+   "kinh_do": 105.7469,
+   "nam": 2027.5,
+   "lech_tu": -0.4895,
+   "tu_khuynh": 8.1376
+  },
+  {
+   "ten": "Cần Thơ",
+   "vi_do": 10.0452,
+   "kinh_do": 105.7469,
+   "nam": 2030.0,
+   "lech_tu": -0.4368,
+   "tu_khuynh": 8.3844
+  },
+  {
+   "ten": "Hải Phòng",
+   "vi_do": 20.8449,
+   "kinh_do": 106.6881,
+   "nam": 2025.0,
+   "lech_tu": -1.8527,
+   "tu_khuynh": 31.4282
+  },
+  {
+   "ten": "Hải Phòng",
+   "vi_do": 20.8449,
+   "kinh_do": 106.6881,
+   "nam": 2027.5,
+   "lech_tu": -1.8286,
+   "tu_khuynh": 31.6023
+  },
+  {
+   "ten": "Hải Phòng",
+   "vi_do": 20.8449,
+   "kinh_do": 106.6881,
+   "nam": 2030.0,
+   "lech_tu": -1.8046,
+   "tu_khuynh": 31.7759
+  },
+  {
+   "ten": "Almaty",
+   "vi_do": 43.2669,
+   "kinh_do": 76.9297,
+   "nam": 2025.0,
+   "lech_tu": 5.177,
+   "tu_khuynh": 64.0802
+  },
+  {
+   "ten": "Almaty",
+   "vi_do": 43.2669,
+   "kinh_do": 76.9297,
+   "nam": 2027.5,
+   "lech_tu": 5.1963,
+   "tu_khuynh": 64.1375
+  },
+  {
+   "ten": "Almaty",
+   "vi_do": 43.2669,
+   "kinh_do": 76.9297,
+   "nam": 2030.0,
+   "lech_tu": 5.2157,
+   "tu_khuynh": 64.1943
+  },
+  {
+   "ten": "Sydney",
+   "vi_do": -33.8688,
+   "kinh_do": 151.2093,
+   "nam": 2025.0,
+   "lech_tu": 12.7885,
+   "tu_khuynh": -64.3886
+  },
+  {
+   "ten": "Sydney",
+   "vi_do": -33.8688,
+   "kinh_do": 151.2093,
+   "nam": 2027.5,
+   "lech_tu": 12.8422,
+   "tu_khuynh": -64.3959
+  },
+  {
+   "ten": "Sydney",
+   "vi_do": -33.8688,
+   "kinh_do": 151.2093,
+   "nam": 2030.0,
+   "lech_tu": 12.896,
+   "tu_khuynh": -64.4031
+  },
+  {
+   "ten": "Paris",
+   "vi_do": 48.8566,
+   "kinh_do": 2.3522,
+   "nam": 2025.0,
+   "lech_tu": 1.8175,
+   "tu_khuynh": 64.3988
+  },
+  {
+   "ten": "Paris",
+   "vi_do": 48.8566,
+   "kinh_do": 2.3522,
+   "nam": 2027.5,
+   "lech_tu": 2.1946,
+   "tu_khuynh": 64.4314
+  },
+  {
+   "ten": "Paris",
+   "vi_do": 48.8566,
+   "kinh_do": 2.3522,
+   "nam": 2030.0,
+   "lech_tu": 2.571,
+   "tu_khuynh": 64.4628
+  }
+ ]
+}

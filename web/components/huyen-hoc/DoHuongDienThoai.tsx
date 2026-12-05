@@ -16,8 +16,10 @@ import { SU_KIEN_DO_BAN_DO, type CachDo } from "@/components/huyen-hoc/PhanKimLa
 import { taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
 import { doHienThi, nhomSoMau } from "@/lib/la-kinh/hop-nhat";
 import { useLaBanCamBien, type LanDo } from "@/lib/la-kinh/use-la-ban-cam-bien";
-import { MatLaBan, oHuong, type LaBanCaNhan } from "@/lib/la-kinh/mat-la-ban";
+import { MatLaBan, oDuoiVach, oHuong, type LaBanCaNhan } from "@/lib/la-kinh/mat-la-ban";
 import { PhieuDo, chotDuoc, type KetQuaDoHuong, type KetQuaMau } from "@/lib/la-kinh/phieu-do";
+import { KhungLechTu } from "@/components/huyen-hoc/KhungLechTu";
+import { ManDoLaBan } from "@/components/huyen-hoc/ManDoLaBan";
 import { layQuayLai, ngheQuayLai, veCauTraLoi } from "@/lib/quay-lai-hoi-gi";
 import { appNhung } from "@/lib/trinh-duyet-nhung";
 
@@ -116,7 +118,9 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
   };
 
   /** Kết quả engine đã được chấp nhận → hiện, báo trang, lưu hồ sơ nhà trên máy. */
+  const cachCuoi = useRef<{ cach: CachDo; saiSo: number }>({ cach: "nhap_tay", saiSo: 3 });
   const apDung = (r: KetQuaDoHuong, cd: { cach: CachDo; saiSo: number }) => {
+    cachCuoi.current = cd;
     setKq(r); setDoTay(doHienThi(r.do_huong)); setLoi(null);
     onChot?.(r);
     // KC-2 · PT-NHA: lưu số độ + TÊN hướng engine vừa trả (thẻ "Nhà của tôi" hiện tên, web không tự chia ô 45°); bỏ toạ
@@ -150,6 +154,9 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
       if (g !== luot.current || !conSong.current) return;
       if (!hai) lan1.current = k.lan;
       setPhieu(r); setDoTay(doHienThi(r.do_huong)); setNhap("");
+      try { navigator.vibrate?.(40); } catch { /* bỏ qua */ }
+      // LV-1: màn hình đo toàn màn hình vừa đóng → đưa phiếu đo vào tầm mắt.
+      if (!mayTinh) window.requestAnimationFrame(() => document.querySelector('[data-testid="phieu-do"]')?.scrollIntoView({ block: "center" }));
       ghi("chart_interacted", { mo_dun: "phongthuy", kind: "do_giu_yen", on_dinh: r.do.on_dinh, hieu_chinh: r.do.can_hieu_chinh ? 1 : 0, so_mau_nhom: nhomSoMau(k.lan.mau.length) });
       if (r.hai_lan) ghi("chart_interacted", { mo_dun: "phongthuy", kind: "do_hai_lan", nhieu: r.hai_lan.nhieu ? 1 : 0 });
     } catch (e) {
@@ -251,7 +258,10 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
       { enableHighAccuracy: false, timeout: 6_000, maximumAge: 600_000 });
   };
   /** Kết quả engine từ hai điểm (dán toạ độ hoặc chấm trên ảnh vệ tinh). */
-  const apDungBanDo = (r: KetQuaDoHuong & { khoang_cach_m: number }) => {
+  /** LECH-TU: tâm nhà của lần lấy hướng bằng bản đồ — chỉ trong bộ nhớ, để khung lệch từ đổi gốc bắc không hỏi lại vị trí. */
+  const [viTriBanDo, setViTriBanDo] = useState<[number, number] | null>(null);
+  const apDungBanDo = (r: KetQuaDoHuong & { khoang_cach_m: number }, tamNha?: [number, number]) => {
+    setViTriBanDo(tamNha ?? null);
     cam.dung(); boPhieu();
     setKcBanDo(r.khoang_cach_m);
     apDung(r, { cach: "ban_do", saiSo: r.khoang_cach_m >= 15 ? 1 : 2.5 });
@@ -272,7 +282,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
         ghi("chart_interacted", { mo_dun: "phongthuy", kind: "huong_ban_do_sai_so", sai_so_m: ss });
         return;
       }
-      apDungBanDo(r);
+      apDungBanDo(r, a);
       ghi("chart_interacted", { mo_dun: "phongthuy", kind: "huong_ban_do" });
     } catch (e) { if (conSong.current) setLoi(e instanceof Error ? e.message : t("dh.loi_hai_diem_tinh")); }
     finally { if (conSong.current) setDang(false); }
@@ -300,8 +310,41 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
 
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
+  // LV-1: điện thoại (không phải chuột) → lúc ngắm / đo mở màn hình la bàn toàn màn hình; máy tính giữ khối trong trang.
+  const moManDo = !mayTinh && (dangNgam || (dang && doGiu != null));
+  const loiNgam = cam.nghieng ? t("dh.nghieng")
+    : dang && doGiu != null ? t("dh.dang_tinh")
+    : cam.pha === "giu" ? t("dh.dang_giu")
+    : cheDo === "ke_do" ? t("dh.ke_dung")
+    : buoc === 2 ? t("dh.lan_2_hd") : t("dh.ngam_hd");
+  const nutNgam = (
+    <>
+      {cheDo === "nha" && (
+        <Button onClick={() => void giuVaDo()} disabled={cam.pha === "giu" || cam.nghieng || cam.doSong == null || dang} data-testid="la-ban-giu-yen">
+          <Hand aria-hidden /> {t("dh.nut_giu_yen")}
+        </Button>
+      )}
+      <Button variant="secondary" onClick={dungCamBien} data-testid="la-ban-dung"><Square aria-hidden /> {cheDo === "ke_do" ? t("dh.md_xong") : t("dh.nut_dung")}</Button>
+    </>
+  );
   return (
     <section className="glass rounded-2xl p-5" aria-labelledby="do-huong-tieu-de" data-testid="do-huong" data-pha={cam.pha}>
+      {moManDo && (
+        <ManDoLaBan
+          mat={<MatLaBan doHuong={doHien} laBan={laBan} son24={son24} tienDo={cam.pha === "giu" ? cam.tienDo : null} lop="max-w-[min(88vw,24rem)] sm:w-auto" />}
+          soDo={<>
+            <p className="font-serif text-5xl text-gold" data-testid="man-do-do">{doHien == null ? "—" : `${doHienThi(doHien)}°`}</p>
+            {hSong && <p className="mt-1 text-lg">{huong(hSong)}{(() => { const o = oDuoiVach(son24, doHien); return o ? <span className="text-fg-muted"> · {t("dh.son")} {en ? o.ky_hieu_han : o.son}</span> : null; })()}</p>}
+          </>}
+          docSong={laBan && dnSong ? (
+            <p className="text-center text-sm">
+              <b className={cn(laBan.huongCat.includes(hSong!) ? "text-jade" : "text-moon")}>{duNien(dnSong)}</b>
+              <span className="text-fg-muted"> ({laBan.huongCat.includes(hSong!) ? t("dh.tot_voi_ban") : t("dh.xau_voi_ban")}{t("dh.voi_ban")}</span>
+            </p>
+          ) : undefined}
+          trangThai={loiHien ?? loiNgam} canhBao={cam.nghieng || Boolean(loiHien)}
+          bot={cam.bot} nut={nutNgam} onDong={dungCamBien} />
+      )}
       <h2 id="do-huong-tieu-de" className="flex items-center gap-2 text-xl"><Navigation className="size-5 text-gold" aria-hidden /> {cheDo === "nha" ? t("dh.tieu_de_nha") : t("dh.tieu_de_ke")}</h2>
       {laBan && (
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("dh.dung_de")}>
@@ -346,22 +389,12 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
             </p>
           )}
 
-          {dangNgam ? (
+          {moManDo ? (
+            <p className="text-sm text-fg-muted" role="status">{t("dh.md_dang_mo")}</p>
+          ) : dangNgam ? (
             <div className="space-y-2" data-testid="la-ban-dang-ngam">
-              <p className={cn("text-sm", cam.nghieng ? "text-moon" : "text-fg-muted")} role="status">
-                {cam.nghieng ? t("dh.nghieng")
-                  : cam.pha === "giu" ? t("dh.dang_giu")
-                  : cheDo === "ke_do" ? t("dh.ke_dung")
-                  : buoc === 2 ? t("dh.lan_2_hd") : t("dh.ngam_hd")}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {cheDo === "nha" && (
-                  <Button onClick={() => void giuVaDo()} disabled={cam.pha === "giu" || cam.nghieng || cam.doSong == null} data-testid="la-ban-giu-yen">
-                    <Hand aria-hidden /> {t("dh.nut_giu_yen")}
-                  </Button>
-                )}
-                <Button variant="secondary" onClick={dungCamBien} data-testid="la-ban-dung"><Square aria-hidden /> {t("dh.nut_dung")}</Button>
-              </div>
+              <p className={cn("text-sm", cam.nghieng ? "text-moon" : "text-fg-muted")} role="status">{loiNgam}</p>
+              <div className="flex flex-wrap gap-2">{nutNgam}</div>
             </div>
           ) : dang && doGiu != null ? (
             <p className="text-sm text-fg-muted" role="status">{t("dh.dang_tinh")}</p>
@@ -381,7 +414,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
 
           {cheDo === "nha" && (
             <ChonTrenVeTinh sinh={sinh} onDung={(r, a, b) => {
-              apDungBanDo(r);
+              apDungBanDo(r, a);
               setTam(`${a[0]}, ${a[1]}`); setTruoc(`${b[0]}, ${b[1]}`); setSaiSo({ tam: null, truoc: null });
             }} />
           )}
@@ -442,6 +475,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
                 {kq.hop_nhom ? t("dh.nha_cung_nhom") : t("dh.nha_khac_nhom")}</>
             )}
           </p>
+          <KhungLechTu kq={kq} viTri={viTriBanDo} sinh={sinh} onDoi={(r) => apDung(r, cachCuoi.current)} />
           {kq.canh_bao_y && <p className="rounded-xl border border-moon/40 bg-moon/10 px-4 py-2.5 text-sm text-moon" data-testid="canh-bao-do">{kq.canh_bao_y}</p>}
           <p className="text-xs text-fg-faint">{kq.luu_y}</p>
           <div className="flex flex-wrap gap-2">

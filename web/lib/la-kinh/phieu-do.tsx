@@ -14,8 +14,15 @@ export interface KetQuaDoHuong {
   menh_quai?: { quai: string; nhom: string };
   du_nien?: { du_nien: string; cat: boolean };
   hop_nhom?: boolean;
+  /** LECH-TU: có khi gửi kèm toạ độ (đo la bàn + "tính độ lệch từ", hoặc cách hai điểm bản đồ). Mọi số do engine tính. */
+  lech_tu?: KhoiLechTu;
   /** EN-ALL GĐ 5: tên Anh của mã (sơn, hướng…) — chỉ bản Anh có. */
   ten_hien?: TenHien;
+}
+export interface KhoiLechTu {
+  do: number; tu_khuynh: number; bac_dang_dung: "tu" | "that";
+  khac: { do_huong: number; huong: string; son_huong: string };
+  doi_son: boolean; doi_huong: boolean; gan_cuc_tu: boolean; loi: string;
 }
 /** LK-1: khối engine trả thêm khi gửi mẫu la bàn thô. */
 export interface KhoiDo { do: number; rung: number; so_mau: number; on_dinh: "on" | "giu_yen" | "do_lai"; can_hieu_chinh: boolean; loi: string }

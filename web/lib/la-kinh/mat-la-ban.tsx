@@ -27,7 +27,7 @@ function quat(doTu: number, rong: number, r0: number, r1: number) {
   return `M ${diem(r0, a0)} L ${diem(r1, a0)} A ${r1} ${r1} 0 0 1 ${diem(r1, a1)} L ${diem(r0, a1)} A ${r0} ${r0} 0 0 0 ${diem(r0, a0)} Z`;
 }
 /** Ô sơn đang nằm dưới vạch chuẩn — chỉ để tô sáng ô trên hình (khoảng độ của từng ô là dữ liệu engine). */
-function oDuoiVach(son24: MucSon24[] | null | undefined, d: number | null): MucSon24 | null {
+export function oDuoiVach(son24: MucSon24[] | null | undefined, d: number | null): MucSon24 | null {
   if (!son24 || d == null) return null;
   const x = chuanDo(d);
   return son24.find((s) => (s.do_tu <= s.do_den ? x >= s.do_tu && x < s.do_den : x >= s.do_tu || x < s.do_den)) ?? null;
@@ -35,11 +35,13 @@ function oDuoiVach(son24: MucSon24[] | null | undefined, d: number | null): MucS
 
 const R_SON = [63, 87] as const, R_CUNG = [37, 61] as const, Y_SON = 25, Y_CHU = 51;
 
-export function MatLaBan({ doHuong, laBan, son24, compact = false, onXoay, tienDo }: {
+export function MatLaBan({ doHuong, laBan, son24, compact = false, onXoay, tienDo, lop }: {
   doHuong: number | null; laBan?: LaBanCaNhan | null; son24?: MucSon24[] | null; compact?: boolean;
   onXoay?: (d: number) => void;
   /** 0..1 trong lúc "giữ yên" → vẽ vòng tiến độ quanh mặt la bàn. */
   tienDo?: number | null;
+  /** Lớp thêm cho thẻ svg (vd màn hình đo toàn màn hình phóng to mặt la bàn). */
+  lop?: string;
 }) {
   const keo = useRef<{ goc0: number; d0: number; x0: number; y0: number; da: boolean } | null>(null);
   const [dangKeo, setDangKeo] = useState(false);
@@ -89,7 +91,7 @@ export function MatLaBan({ doHuong, laBan, son24, compact = false, onXoay, tienD
   const chuVi = 2 * Math.PI * 98;
   return (
     <svg viewBox="0 0 200 200"
-      className={cn("mx-auto block h-auto w-full", compact ? "max-w-[11rem]" : "max-w-[17rem] sm:w-[17rem]",
+      className={cn("mx-auto block h-auto w-full", compact ? "max-w-[11rem]" : "max-w-[17rem] sm:w-[17rem]", lop,
         onXoay && "cursor-grab touch-none rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold", dangKeo && "cursor-grabbing")}
       {...tuongTac}>
       <circle cx="100" cy="100" r="96" fill="rgb(var(--surface))" stroke="rgb(var(--line))" />
