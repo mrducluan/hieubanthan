@@ -547,7 +547,7 @@ def _tom_tat_menh(x: dict) -> str:
         return L("tvds.tom.menh_2", vi, a=sua(tot[0]), b=sua(con[0])) if con else L("tvds.tom.menh_1", vi, a=sua(tot[0]))
     if con:          # chỉ có điều cần chăm → nói MỘT điều, gọi đúng tên là "điểm cần chăm" (không phán)
         return L("tvds.tom.menh_cham", f"Điểm cần chăm ở bạn: {sua(con[0])}.", a=sua(con[0]))
-    return L("tvds.tom.menh_0", "Con người bạn có cả chỗ mạnh lẫn chỗ dễ vấp, như ai cũng vậy.")
+    return L("tvds.tom.menh_0", "Con người bạn không nghiêng hẳn một phía: vào môi trường rõ luật sẽ bật nhanh, còn thả trôi tự do thì dễ chững nhịp.")
 
 
 def _hop_muc(ma: str, ten: str, cc: dict, ghep: bool) -> dict:
@@ -764,7 +764,7 @@ def _chuong_suc_khoe(cc: dict, hoc: tuple, ls: dict | None = None, nam_am_xem: i
     bp = ", ".join(p.strip() for p in re.split(r",| và | and ", bp)[:2] if p.strip())
     cho = L("tvds.sk.cho", f"; chỗ nên giữ kỹ nhất là {bp}", bp=bp) if bp else ""
     nhip = L(f"tvds.sk.nhip.{x['muc']}", {"thuan": f"Sức của bạn khá bền{cho}.",
-                                          "can_bang": f"Sức của bạn lên xuống theo nếp ăn ngủ{cho}.",
+                                          "can_bang": f"Sức của bạn giữ được khi đều nhịp nhưng tụt rõ mỗi lúc thức khuya hay làm dồn{cho}.",
                                           "can_chu_dong": f"Bạn dễ hao sức hơn mình nghĩ{cho}; nên nghỉ trước khi thấy mệt."
                                           }[x["muc"]], cho=cho)
     doan = [nhip, chung]

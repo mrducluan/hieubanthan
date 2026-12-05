@@ -63,15 +63,40 @@ def test_tang_3_giong_ai_van_bi_chan_100(cum_ai):
 
 
 def test_duoi_16_tuoi_giu_nguyen_khoa_tuoi_16b():
-    """NL-1 vùng khóa cứng #2: trẻ dưới 16 tuổi vẫn giữ vai_doc='cha_me', ẩn chương tình cảm và sạch 'phá sản'."""
+    """NL-1 vùng khóa cứng #2: trẻ dưới 16 tuổi vẫn giữ vai_doc='cha_me', ẩn chương tình cảm và dùng giọng dịu."""
     import datetime as dt
     from app.luangiai import battu_doi_song as bt_ds
+    from app.luangiai import tuvi_doi_song as tv_ds
 
-    bc = bt_ds.lap({"lich": dt.datetime(2016, 5, 10, 9, 0), "gioi_tinh": "nam"}, ngay_xem=dt.date(2026, 12, 5))
-    assert bc.get("vai_doc") == "cha_me"
-    ma_chuong = [c["ma"] for c in bc["chuong"]]
-    assert "tinh_cam" not in ma_chuong
-    toan_van = " ".join(c.get("tom_tat", "") for c in bc["chuong"]).lower()
-    assert "phá sản" not in toan_van
-    assert "người thứ ba" not in toan_van
+    bc_bt = bt_ds.lap({"lich": dt.datetime(2016, 5, 10, 9, 0), "gioi_tinh": "nam"}, ngay_xem=dt.date(2026, 12, 5))
+    assert bc_bt.get("vai_doc") == "cha_me"
+    ma_bt = [c["ma"] for c in bc_bt["chuong"]]
+    assert "tinh_cam" not in ma_bt
+    toan_van_bt = " ".join(c.get("tom_tat", "") for c in bc_bt["chuong"]).lower()
+    assert "phá sản" not in toan_van_bt
+    assert "người thứ ba" not in toan_van_bt
+    # Trẻ <16 dùng tom_tat_nho dành cho cha mẹ đọc hộ, khác với bản người lớn sắc nét
+    ng_nho = next(c["tom_tat"] for c in bc_bt["chuong"] if c["ma"] == "ngu_hanh")
+    assert "của con" in ng_nho or "cha mẹ" in ng_nho.lower()
+
+    bc_tv = tv_ds.lap({"ngay": dt.date(2016, 5, 10), "ti": 5, "gioi_tinh": "nam"}, ngay_xem=dt.date(2026, 12, 5))
+    assert bc_tv.get("vai_doc") == "cha_me"
+    ma_tv = [c["ma"] for c in bc_tv["chuong"]]
+    assert "tinh_cam" not in ma_tv
+    toan_van_tv = " ".join(c.get("tom_tat", "") for c in bc_tv["chuong"]).lower()
+    assert "phá sản" not in toan_van_tv
+    assert "ngoại tình" not in toan_van_tv
+
+
+def test_tom_tat_battu_gon_tren_mobile():
+    """NL-1 Đợt 2b-1: mọi câu tom_tat & tom_tat_nho Bát Tự VI <= 35 từ để gọn trong 3 dòng mobile 375px."""
+    import json
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parents[1] / "app/kb/data/battu_doi_song_kb.json").read_text(encoding="utf-8"))
+    for key in ("tom_tat", "tom_tat_nho"):
+        for ch, levels in d[key].items():
+            for muc, text in levels.items():
+                n = len(text.split())
+                assert n <= 35, f"battu_doi_song_kb.{key}.{ch}.{muc} dài {n} từ (>35): {text}"
 

@@ -335,7 +335,9 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   }, [onCuoi, mo]);
   return (
     <section id={`lg-${c.ma}`} aria-labelledby={`lg-tieu-de-${c.ma}`} data-mo={mo ? "1" : "0"}
-      className={cn("scroll-mt-32 rounded-2xl transition-colors lg:scroll-mt-24", mo ? "pb-8" : "border border-line/60 bg-surface/30 p-4 sm:p-5 print:border-0 print:p-0")}
+      data-gap-muc={!mo && c.muc ? c.muc : undefined}
+      className={cn("scroll-mt-32 rounded-2xl transition-colors lg:scroll-mt-24",
+        mo ? "pb-8" : "chuong-gap border border-line/60 bg-surface/35 p-4 hover:border-gold/50 hover:bg-surface/50 sm:p-5 print:border-0 print:p-0")}
       data-testid={`lg-chuong-${c.ma}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <h3 id={`lg-tieu-de-${c.ma}`} className="min-w-0 font-serif text-2xl">
@@ -350,7 +352,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
         <MucCachChinh hai={c.hai_cach_muc} />
       </div>
       {qua && <ChuQua />}
-      {c.tom_tat && <p className={cn("mt-3 leading-relaxed text-fg", mo ? "text-lg sm:text-xl" : "text-base sm:text-lg")} data-testid="tom-tat">{c.tom_tat}</p>}
+      {c.tom_tat && <p className={cn(mo ? "mt-3 text-lg leading-relaxed text-fg sm:text-xl" : "mt-2.5 text-[0.98rem] leading-[1.65] text-fg/95 sm:text-[1.06rem]")} data-testid="tom-tat">{c.tom_tat}</p>}
       {!mo && (
         <button type="button" onClick={doiMo} aria-controls={idThan} aria-expanded={false}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/40 px-4 text-sm font-medium text-gold transition-colors hover:bg-gold/10 print:hidden">

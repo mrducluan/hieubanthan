@@ -192,7 +192,11 @@ def van_han_loi(*khoa: str) -> dict | None:
     return {k: _chuoi(m.get(k)) for k in VAN_HAN_KHOA} if m else None
 
 
-def tom_tat(chuong: str, muc: str) -> str | None:
+def tom_tat(chuong: str, muc: str, nho: bool = False) -> str | None:
+    if nho:
+        t = _chuoi(_lay("tom_tat_nho", chuong, muc))
+        if t:
+            return t
     return _chuoi(_lay("tom_tat", chuong, muc))
 
 
