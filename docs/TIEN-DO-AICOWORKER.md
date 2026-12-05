@@ -24,6 +24,9 @@ giờ; phiên nào cần thì hỏi thẳng GitHub (danh sách PR, check run c�
   mỗi tuyên bố trỏ tới test hoặc số đo, chưa kiểm thì ghi mục "Chưa kiểm được", không viết "sẽ được xác nhận trên CI".
   Sổ nợ (`web/scripts/luat-web-no.json`, `web/e2e/no-bo-cuc.json`, `web/ngan-sach.json`) chỉ được giảm. Chi tiết:
   `docs/harness/HARNESS.md`.
+- **Soát độc lập (đợt 2)**: PR nào cũng được soát theo `.claude/skills/soat-pr/SKILL.md` trước khi merge — người soát
+  thử bác từng dòng bảng Bằng chứng và xem ảnh chụp trang (artifact `anh-chup-trang` của job `e2e`). Viết bảng Bằng
+  chứng sao cho một người không biết gì về phiên làm việc chạy lại được. Lỗi lọt ghi vào `docs/harness/LOI-LOT.md`.
 - **Mô tả PR nói đúng phạm vi**: nguồn mới không "giải đáp" một quyết định đang treo nếu sách đó không bàn đúng câu
   hỏi ấy (vd sách phái Tam Hợp về phân kim không phải căn cứ cho ngưỡng kiêm hướng Huyền Không — PT-NG3).
 
