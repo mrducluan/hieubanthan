@@ -66,7 +66,8 @@ export function KhungLechTu({ kq, viTri, sinh, onDoi }: {
   if (!lt) {
     return (
       <div className="space-y-1" data-testid="lech-tu">
-        <Button size="sm" variant="ghost" onClick={layViTri} disabled={dang} data-testid="lech-tu-nut">
+        <Button size="sm" variant="ghost" onClick={layViTri} disabled={dang} data-testid="lech-tu-nut"
+          className="h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-left">
           <LocateFixed aria-hidden className={dang ? "animate-pulse" : undefined} /> {dang ? t("dh.lt_dang") : t("dh.lt_nut")}
         </Button>
         <p className="text-xs text-fg-faint">{t("dh.lt_giai_thich")}</p>
@@ -85,7 +86,7 @@ export function KhungLechTu({ kq, viTri, sinh, onDoi }: {
       </p>
       <p className={lt.doi_son || lt.doi_huong || lt.gan_cuc_tu ? "mt-1.5 text-moon" : "mt-1.5"} data-testid="lech-tu-loi">{lt.loi}</p>
       {canDoi && (
-        <Button size="sm" variant="secondary" className="mt-2" disabled={dang} data-testid="lech-tu-doi-bac"
+        <Button size="sm" variant="secondary" className="mt-2 h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-left" disabled={dang} data-testid="lech-tu-doi-bac"
           onClick={() => void goi(toaDoi!, lt.bac_dang_dung === "tu" ? "that" : "tu")}>
           {lt.bac_dang_dung === "tu" ? t("dh.lt_dung_that") : t("dh.lt_dung_tu")}
         </Button>
