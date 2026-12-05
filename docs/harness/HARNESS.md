@@ -53,8 +53,12 @@ nợ cũ có tên vào sổ; (4) thêm dòng vào bảng trên; (5) nối vào C
 ## Đợt 2 — soát độc lập (chưa làm)
 
 Skill `soat-pr` dùng chung hai harness: agent soát mở phiên sạch, chỉ nhận diff + luật, phải thử bác từng tuyên bố bằng
-phép đo; ảnh chụp 390 / 1280px các trang chính làm artifact CI; hook chạy `truoc-khi-day.sh` trước `git push`;
-`docs/harness/LOI-LOT.md` ghi từng lỗi lọt.
+phép đo; ảnh chụp 390 / 1280px các trang chính làm artifact CI; `docs/harness/LOI-LOT.md` ghi từng lỗi lọt.
+
+**Đã làm — hook trước `git push`** (Claude Code): `.claude/settings.json` gắn `scripts/harness/hook-truoc-push.sh` vào
+mọi lệnh Bash; lệnh có `git push` → chạy `truoc-khi-day.sh`, đỏ → chặn lượt đẩy (mã 2) và đưa báo cáo lại cho phiên.
+Bỏ qua có chủ ý: thêm `BO_QUA_HARNESS=1` vào lệnh đẩy và ghi lý do ở mục "Chưa kiểm được" của PR. Phiên chưa có
+`engine/.venv` thì cửa engine có thể đỏ vì thiếu môi trường — cài môi trường hoặc bỏ qua kèm lý do.
 
 ## Đợt 3 — chỉ dẫn theo vùng (chưa làm, cần duyệt riêng)
 
