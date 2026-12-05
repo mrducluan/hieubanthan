@@ -61,8 +61,8 @@ const body = Be_Vietnam_Pro({
   display: "swap",
 });
 
-// Chữ Hán trang trí trên lá số (紫微斗數, 八字…) — chỉ tải khi trang có dùng, không preload.
-const han = Noto_Serif_TC({ weight: ["600"], subsets: ["latin"], variable: "--font-han", display: "swap", preload: false });
+// Chữ Hán trên lá số & câu trích cổ thư (紫微斗數, 八字…) — nạp cả 400 + 600 để font-normal và font-semibold đều khớp, không preload.
+const han = Noto_Serif_TC({ weight: ["400", "600"], subsets: ["latin"], variable: "--font-han", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

@@ -28,6 +28,7 @@ export interface ThuatNgu {
 
 function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
   const [mo, setMo] = useState(false);
+  const [lechPhai, setLechPhai] = useState(false);
   const hd = useChuHoiDap();
   const d = useDuong();
   const goc = useRef<HTMLSpanElement>(null);
@@ -40,14 +41,21 @@ function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
     document.addEventListener("keydown", dong);
     return () => { document.removeEventListener("mousedown", dong); document.removeEventListener("keydown", dong); };
   }, [mo]);
+  const batTat = () => {
+    if (!mo && typeof window !== "undefined") {
+      const r = goc.current?.getBoundingClientRect();
+      setLechPhai(Boolean(r && r.left > window.innerWidth / 2));
+    }
+    setMo((v) => !v);
+  };
   return (
     <span ref={goc} className="relative inline">
-      <button type="button" aria-expanded={mo} onClick={() => setMo((v) => !v)} data-thuat-ngu={t.ma}
+      <button type="button" aria-expanded={mo} onClick={batTat} data-thuat-ngu={t.ma}
         className="cursor-help rounded-sm underline decoration-gold/60 decoration-dotted decoration-2 underline-offset-[3px] hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
         {children}
       </button>
       {mo && (
-        <span role="tooltip" className="absolute left-0 top-full z-30 mt-1.5 block w-72 max-w-[80vw] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card">
+        <span role="tooltip" className={`absolute ${lechPhai ? "right-0" : "left-0"} top-full z-30 mt-1.5 block w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card`}>
           <span className="block font-semibold text-gold">{t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}</span>
           <span className="mt-1 block leading-relaxed">{t.de_hieu}</span>
           {t.vi_du && <span className="mt-1 block text-fg-muted">{`${hd.c("vi_du")} `}{t.vi_du}</span>}

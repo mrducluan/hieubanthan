@@ -296,7 +296,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
     };
     window.addEventListener(SU_KIEN_DO_BAN_DO, nghe);
     return () => window.removeEventListener(SU_KIEN_DO_BAN_DO, nghe);
-  });
+  }, [luuNha]);
 
   const tn = tenTheo(kq?.ten_hien, en);
   const loiHien = loi ?? loiCam;
