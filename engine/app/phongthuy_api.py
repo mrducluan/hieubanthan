@@ -81,9 +81,17 @@ class DoHuongInput(BaseModel):
     mau_2: list[float] | None = Field(default=None, min_length=1, max_length=240, description="Lần đo thứ hai ở chỗ khác")
     sai_so_2: float | None = Field(default=None, ge=-1, le=360)
     sinh: SinhInput | None = None
+    toa_do: tuple[float, float] | None = Field(default=None, description="LECH-TU: (vĩ độ, kinh độ) chỗ đứng đo — chỉ để tính "
+                                               "độ lệch từ, làm tròn 0,1° trước khi tính, không lưu, không trả lại")
+    bac: Literal["tu", "that"] = Field(default="tu", description="Kết quả chính theo bắc từ (la kinh truyền thống, mặc định) "
+                                       "hay bắc thật (như bản đồ) — 'that' cần toa_do")
 
     @model_validator(mode="after")
     def _mot_nguon(self) -> "DoHuongInput":
+        if self.toa_do is not None and not (-90 <= self.toa_do[0] <= 90 and -180 <= self.toa_do[1] <= 180):
+            raise ValueError("Toạ độ không hợp lệ")
+        if self.bac == "that" and self.toa_do is None:
+            raise ValueError("bac = 'that' cần toa_do để tính độ lệch từ")
         if (self.do_huong is None) == (self.mau is None):
             raise ValueError("cần đúng một trong hai: do_huong hoặc mau")
         if self.mau is None and (self.mau_2 is not None or self.sai_so is not None or self.sai_so_2 is not None):
@@ -130,6 +138,47 @@ CANH_BAO_DO = {
 }
 
 
+LOI_LECH_TU = {
+    "trung": "Tại chỗ bạn đứng, bắc từ gần trùng bắc thật (lệch {d}°) — la bàn và bản đồ cho cùng một kết quả.",
+    "lech": "Tại chỗ bạn đứng, kim la bàn lệch {d}° về phía {phia} so với bắc thật. Theo {bac_khac}, hướng nhà là "
+            "{do_khac}° ({huong_khac}, sơn {son_khac}).",
+    "doi_son": " Hai cách tính rơi vào HAI SƠN khác nhau ({son} ↔ {son_khac}) — la kinh truyền thống đọc theo bắc từ, "
+               "bản đồ / ảnh vệ tinh theo bắc thật; Huyền Không nên dùng một gốc cho mọi lần đo.",
+    "doi_huong": " Hai cách tính khác cả 8 hướng ({huong} ↔ {huong_khac}) — đo lại ở vài điểm trước khi chốt.",
+    "gan_cuc": " Bạn ở gần cực từ: la bàn không còn tin được, hãy lấy hướng bằng bản đồ.",
+    "het_han": " Mô hình từ trường dùng cho giai đoạn 2025–2030; ngoài khoảng này số lệch chỉ là gần đúng.",
+}
+
+
+def _khoi_lech_tu(do_chinh: float, toa_do: tuple[float, float], bac: str) -> dict:
+    """LECH-TU: độ lệch từ tại chỗ đứng (WMM2025) + kết quả theo bắc còn lại. Toạ độ làm tròn 0,1° (~11 km — độ lệch từ
+    đổi rất chậm theo vị trí) trước khi tính và không đi ra khỏi hàm này."""
+    from app.calc import tu_truong as tt  # noqa: PLC0415
+    la, lo = round(toa_do[0], 1), round(toa_do[1], 1)
+    t = tt.tu_truong(la, lo, tt.nam_thap_phan(hom_nay_vn()))
+    d = round(t["lech_tu"], 1)
+    do_khac = round(tt.bac_tu_sang_bac_that(do_chinh, d) if bac == "tu" else tt.bac_that_sang_bac_tu(do_chinh, d), 2) % 360
+    a, b = pt.do_huong(do_chinh), pt.do_huong(do_khac)
+    doi_son, doi_huong = a["son_huong"] != b["son_huong"], a["huong"] != b["huong"]
+    bac_khac = L("pt.lt.bac_that", "bắc thật (bản đồ)") if bac == "tu" else L("pt.lt.bac_tu", "bắc từ (la bàn, la kinh)")
+    from app.kb import ten  # noqa: PLC0415
+    kw = {"d": abs(d), "phia": L("pt.lt.dong", "Đông") if d > 0 else L("pt.lt.tay", "Tây"), "bac_khac": bac_khac,
+          "do_khac": b["do_huong"], "huong": ten.ten("huong", a["huong"]), "huong_khac": ten.ten("huong", b["huong"]),
+          "son": ten.ten("son", a["son_huong"]), "son_khac": ten.ten("son", b["son_huong"])}
+    loi = L("pt.lt.trung", LOI_LECH_TU["trung"], **kw) if abs(d) < 0.5 else L("pt.lt.lech", LOI_LECH_TU["lech"], **kw)
+    if doi_huong:
+        loi += L("pt.lt.doi_huong", LOI_LECH_TU["doi_huong"], **kw)
+    elif doi_son:
+        loi += L("pt.lt.doi_son", LOI_LECH_TU["doi_son"], **kw)
+    if t["gan_cuc_tu"]:
+        loi += L("pt.lt.gan_cuc", LOI_LECH_TU["gan_cuc"])
+    if t["ngoai_hieu_luc"]:
+        loi += L("pt.lt.het_han", LOI_LECH_TU["het_han"])
+    return {"do": d, "tu_khuynh": round(t["tu_khuynh"], 1), "bac_dang_dung": bac,
+            "khac": {k: b[k] for k in ("do_huong", "huong", "son_huong")},
+            "doi_son": doi_son, "doi_huong": doi_huong, "gan_cuc_tu": t["gan_cuc_tu"], "loi": loi}
+
+
 @router.post("/do-huong")
 def api_do_huong(inp: DoHuongInput) -> dict:
     """Đổi độ la bàn → hướng/sơn/toạ/trạch (+ du niên hướng đó với người xem). La bàn điện thoại chịu
@@ -139,7 +188,15 @@ def api_do_huong(inp: DoHuongInput) -> dict:
         do_so, do_khoi, hai_lan = _do_tu_mau(inp)
     else:
         do_so = inp.do_huong
+    lech = None
+    if inp.toa_do is not None and inp.bac == "that":
+        from app.calc import tu_truong as tt  # noqa: PLC0415
+        la, lo = round(inp.toa_do[0], 1), round(inp.toa_do[1], 1)
+        d = round(tt.tu_truong(la, lo, tt.nam_thap_phan(hom_nay_vn()))["lech_tu"], 1)
+        do_so = round(tt.bac_tu_sang_bac_that(do_so, d), 2) % 360
     r = pt.do_huong(do_so)
+    if inp.toa_do is not None:
+        lech = _khoi_lech_tu(r["do_huong"], inp.toa_do, inp.bac)
     ra = {"engine_version": ENGINE_VERSION, **r,
           "canh_bao_y": L(f"pt.do.{r['canh_bao']}", CANH_BAO_DO[r["canh_bao"]]) if r["canh_bao"] in CANH_BAO_DO else None,
           "luu_y": L("pt.do.luu_y", "Độ đo bằng điện thoại là độ từ (bắc từ), lệch bắc thật khoảng 1° ở Việt Nam — không đáng kể "
@@ -149,6 +206,10 @@ def api_do_huong(inp: DoHuongInput) -> dict:
         ra["do"] = do_khoi
     if hai_lan is not None:
         ra["hai_lan"] = hai_lan
+    if lech is not None:
+        ra["lech_tu"] = lech
+        ra["luu_y"] = L("pt.do.luu_y_toa", "Độ lệch từ đã tính theo chỗ bạn đứng (theo mô hình từ trường thế giới). Đứng ở "
+                        "cửa chính, quay lưng vào nhà, giữ điện thoại nằm ngang, tránh xa xe, cột thép, loa.")
     if inp.sinh:
         s = inp.sinh.sinh()
         mq = pt.menh_quai(s["nam"], s["gioi_tinh"], s["ngay"], s["moc_nam"])
@@ -203,6 +264,8 @@ def api_huong_ban_do(inp: HuongBanDoInput) -> dict:
     do = mb.bearing(*inp.tam, *inp.truoc)
     ra = api_do_huong(DoHuongInput(do_huong=do, sinh=inp.sinh))
     ra["khoang_cach_m"] = kc
+    # LECH-TU: bản đồ cho bắc thật; kèm độ la bàn tương ứng ở chính chỗ này để so với la kinh / điện thoại.
+    ra["lech_tu"] = _khoi_lech_tu(ra["do_huong"], inp.tam, "that")
     ra["luu_y"] = (L("pt.bd.luu_y_1", "Hướng lấy từ hai điểm trên bản đồ là hướng theo bắc thật (không lệch từ), sai số khoảng 1–2° khi hai điểm cách "
                      "nhau trên 10 m. ") + (L("pt.bd.qua_gan", "Hai điểm quá gần (dưới 5 m) — chọn điểm trước mặt xa hơn cho chắc. ") if kc < 5 else "")
                    + L("pt.bd.luu_y_2", "Vẫn nên đối chiếu với la bàn ở cửa nếu đo được."))

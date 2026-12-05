@@ -263,3 +263,29 @@ test("Chrome có requestPermission + bắn cả sự kiện TƯƠNG ĐỐI lệc
   expect(than.mau.every((x) => Math.abs(x - 184) < 0.5)).toBe(true);   // không mẫu nào 160°
   await expect(phieu.getByTestId("phieu-do-so")).toContainText("184");
 });
+
+test("LECH-TU: chốt hướng → 'Tính độ lệch từ' gửi vị trí đã làm tròn 0,1° → bắc từ ↔ bắc thật; đổi gốc bắc lưu số mới", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 43.26694, longitude: 76.92971, accuracy: 30 });   // Almaty: lệch Đông ~5°
+  const o = await moTrang(page);
+  await o.getByLabel("Độ hướng nhà").fill("185");
+  await o.getByRole("button", { name: "Xem", exact: true }).click();
+  const kq = o.getByTestId("ket-qua-do-huong");
+  await expect(kq).toContainText("Ngọ");
+  const lt = kq.getByTestId("lech-tu");
+  const guiDi = page.waitForRequest((r) => r.url().includes("/api/phongthuy/do-huong") && r.method() === "POST");
+  await lt.getByTestId("lech-tu-nut").click();
+  const than = (await guiDi).postDataJSON() as { toa_do: [number, number]; do_huong: number; bac: string };
+  expect(than.toa_do).toEqual([43.3, 76.9]);                    // làm tròn trên máy trước khi gửi
+  expect(than.do_huong).toBe(185);
+  expect(than.bac).toBe("tu");
+  await expect(lt).toHaveAttribute("data-bac", "tu");
+  await expect(lt.getByTestId("lech-tu-loi")).toContainText("Đông");
+  await expect(lt.getByTestId("lech-tu-loi")).toContainText("Đinh");    // theo bắc thật sang sơn khác
+  await lt.getByTestId("lech-tu-doi-bac").click();
+  await expect(o.getByTestId("lech-tu")).toHaveAttribute("data-bac", "that");
+  await expect(kq).toContainText("Đinh");
+  const h = await nha(page) as { huong_do: number } | null;
+  expect(h!.huong_do).toBeGreaterThan(189);                     // hồ sơ nhà lưu số theo gốc bắc vừa chọn
+  expect(JSON.stringify(await page.evaluate(() => ({ ...localStorage })))).not.toContain("76.9");   // không lưu vị trí
+});

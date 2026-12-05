@@ -10,12 +10,17 @@ const Input = z.object({
   sai_so: z.number().min(-1).max(360).optional(),
   mau_2: z.array(z.number().min(0).lt(360)).min(1).max(240).optional(),
   sai_so_2: z.number().min(-1).max(360).optional(),
+  // LECH-TU: vị trí gần đúng (máy đã làm tròn 0,1°) chỉ để engine tính độ lệch từ — không lưu, không ghi nhật ký.
+  toa_do: z.tuple([z.number().min(-90).max(90), z.number().min(-180).max(180)]).optional(),
+  bac: z.enum(["tu", "that"]).optional(),
   sinh: z.object({
     birth_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     gender: z.enum(["nam", "nu"]),
     moc_nam: z.enum(["lap_xuan", "tet_viet", "tet_trung"]).optional(),
   }).strict().optional(),
-}).strict().refine((v) => (v.do_huong == null) !== (v.mau == null), { message: "cần đúng một trong hai: do_huong hoặc mau" });
+}).strict()
+  .refine((v) => (v.do_huong == null) !== (v.mau == null), { message: "cần đúng một trong hai: do_huong hoặc mau" })
+  .refine((v) => v.bac !== "that" || v.toa_do != null, { message: "bac = that cần toa_do" });
 
 export function POST(req: Request) {
   return goiEngine(req, Input, "/v1/phongthuy/do-huong");

@@ -493,6 +493,16 @@ export const CHU_PHONG_THUY_UI = {
   "dh.bac_tu": m(DH, "Sắt thép, xe, thiết bị điện gần cửa có thể kéo lệch la bàn mà máy không tự biết. Đo thêm một lần ở chỗ khác, hoặc so với cách chọn trên ảnh vệ tinh, sẽ chắc hơn.", "Steel, vehicles and electrical gear near the door can pull the compass off without the phone noticing. A second reading from another spot, or a check against the satellite view, makes it surer."),
   "dh.hinh_so_8": m(DH, "Cầm máy vẽ hình số 8 trong không khí", "Move the phone in a figure-8 in the air"),
   "dh.ve_cau_tra_loi": m(DH, "Xem câu trả lời", "See the answer"),
+  "dh.lt_nut": m(DH, "Tính độ lệch từ tại chỗ bạn đứng", "Work out magnetic declination where you stand"),
+  "dh.lt_dang": m(DH, "Đang lấy vị trí gần đúng…", "Getting your approximate location…"),
+  "dh.lt_giai_thich": m(DH, "La bàn chỉ bắc từ, bản đồ tính theo bắc thật. Máy lấy vị trí gần đúng (làm tròn ~10 km) chỉ để tính độ lệch — không lưu.", "A compass points to magnetic north, a map uses true north. Your rough location (rounded to ~10 km) is used only to work out the offset — nothing is saved."),
+  "dh.lt_tieu_de": m(DH, "Bắc từ ↔ bắc thật", "Magnetic ↔ true north"),
+  "dh.lt_so": m(DH, "Lệch từ {d}° · góc từ khuynh {i}°", "Declination {d}° · inclination {i}°"),
+  "dh.lt_dang_dung_tu": m(DH, "Kết quả trên đang theo bắc từ (như la kinh truyền thống).", "The result above uses magnetic north (like a traditional luopan)."),
+  "dh.lt_dang_dung_that": m(DH, "Kết quả trên đang theo bắc thật (như bản đồ).", "The result above uses true north (like a map)."),
+  "dh.lt_dung_that": m(DH, "Dùng số theo bắc thật", "Use the true-north reading"),
+  "dh.lt_dung_tu": m(DH, "Dùng số theo bắc từ", "Use the magnetic reading"),
+  "dh.lt_loi_vi_tri": m(DH, "Chưa lấy được vị trí — bạn vẫn dùng được kết quả theo bắc từ như la kinh.", "Couldn't get your location — the magnetic-north result still works, like a luopan."),
 
   // ---------------------------------------------------------------- cách làm (CachLam.tsx)
   "cl.nut": m(CL, "Cách làm (30 giây)", "How to do it (30 seconds)"),
