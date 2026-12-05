@@ -1,0 +1,76 @@
+{
+ "_nguon": "TS-TEN — nghĩa sáu chỉ số theo tên còn thiếu của thần số Pythagoras hiện đại: đam mê ẩn (kèm bảng cường độ), số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối. Cách tính theo quy ước phổ biến của sách thần số phương Tây cuối thế kỷ 20 (chỉ rút ý, không chép lời sách còn bản quyền); lời Việt do AI soạn nháp, chờ chủ dự án đọc duyệt.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source": {
+  "id": "nhap_ai_2026_chi_so_ten",
+  "ten": "Thần số học Pythagoras hiện đại — chỉ số theo tên (ban biên tập soạn nháp)",
+  "luu_y": "Nháp AI theo truyền thống thần số phương Tây; không chép văn sách còn bản quyền. Chờ duyệt."
+ },
+ "source_id": "nhap_ai_2026_chi_so_ten",
+ "school_id": "pythagoras_vn",
+ "trang_thai": "nhap_ai",
+ "giai_thich": {
+  "dam_me_an": {"ten": "Đam mê ẩn", "cach_tinh": "Chữ số xuất hiện nhiều lần nhất khi đổi từng chữ cái trong họ tên ra số.", "doc": "Một khả năng bạn hay quay về dùng, kể cả khi không ai giao."},
+  "can_bang": {"ten": "Số cân bằng", "cach_tinh": "Cộng giá trị chữ cái đầu của mỗi tiếng trong họ tên, rút về 1–9.", "doc": "Cách lấy lại thăng bằng khi gặp chuyện khó."},
+  "tu_duy": {"ten": "Tư duy lý trí", "cach_tinh": "Số của tên gọi (tiếng cuối họ tên) cộng số ngày sinh, rút gọn.", "doc": "Kiểu suy nghĩ khi cần quyết định một việc."},
+  "tiem_thuc": {"ten": "Tiềm thức", "cach_tinh": "Lấy 9 trừ số chữ số 1–9 không có trong tên.", "doc": "Phản ứng đầu tiên khi bị bất ngờ: tự tin bao nhiêu, rối bao nhiêu."},
+  "cau_noi": {"ten": "Số cầu nối", "cach_tinh": "Hiệu giữa hai con số (số cái quy về gốc: 11 là 2, 22 là 4, 33 là 6).", "doc": "Việc cụ thể giúp hai phần trong bạn bớt kéo về hai phía."}
+ },
+ "dam_me_an": {
+  "1": {"xu_huong": "Thường được mô tả là hay tự đứng ra làm trước, khó ngồi yên khi việc chưa ai nhận.", "mat_toi": "Ôm việc để khỏi phải chờ người khác, rồi thấy mình làm một mình.", "goi_y": "Tuần này giao hẳn một việc cho người khác và không làm lại thay họ."},
+  "2": {"xu_huong": "Thường được mô tả là hay để ý không khí trong nhóm và tự nhận vai người hoà giải.", "mat_toi": "Gánh cảm xúc của cả nhóm, nói đồng ý trước khi nghĩ xong.", "goi_y": "Khi có người nhờ, trả lời 'để mình xem lại tối nay' thay vì nhận ngay."},
+  "3": {"xu_huong": "Thường được mô tả là hay kể chuyện, viết, vẽ hoặc pha trò khi có dịp.", "mat_toi": "Mở nhiều việc vui cùng lúc, ít việc tới được đích.", "goi_y": "Chọn một thứ đang làm dở và làm xong nó trước khi mở thứ mới."},
+  "4": {"xu_huong": "Thường được mô tả là thích sắp xếp, lập danh sách, sửa cho mọi thứ chạy đều.", "mat_toi": "Bực khi người khác làm khác quy trình của mình.", "goi_y": "Để một việc nhỏ trong nhà chạy theo cách của người khác suốt một tuần."},
+  "5": {"xu_huong": "Thường được mô tả là thích đi, thử, gặp người mới; thấy ngột khi ngày nào cũng giống ngày nào.", "mat_toi": "Bỏ việc đang tốt chỉ vì thấy chán.", "goi_y": "Thêm một điều mới vào việc đang làm (một khoá học, một tuyến đường) thay vì đổi hẳn việc."},
+  "6": {"xu_huong": "Thường được mô tả là hay lo cho người thân, sửa sang nhà cửa, chăm chút cho đẹp.", "mat_toi": "Lo thay phần việc người khác tự làm được.", "goi_y": "Hỏi người nhà 'bạn có cần mình giúp không' trước khi tự làm."},
+  "7": {"xu_huong": "Thường được mô tả là hay đọc, tìm hiểu tận gốc, cần thời gian ở một mình để nghĩ.", "mat_toi": "Phân tích mãi mà chưa bắt tay làm.", "goi_y": "Đặt hạn chót cho việc tìm hiểu một chủ đề, hết hạn thì làm thử bước đầu."},
+  "8": {"xu_huong": "Thường được mô tả là hay để ý tiền, hiệu quả, ai quyết việc gì trong nhóm.", "mat_toi": "Đo mọi thứ bằng kết quả, quên hỏi người khác thấy thế nào.", "goi_y": "Trong một buổi họp, hỏi ý một người ít nói trước khi chốt."},
+  "9": {"xu_huong": "Thường được mô tả là hay giúp người lạ, quan tâm chuyện chung, dễ xúc động trước bất công.", "mat_toi": "Cho đi tới mức cạn sức rồi mới nhận ra.", "goi_y": "Ghi ra ba việc giúp người tuần này và gạch bớt một việc không phải của mình."}
+ },
+ "can_bang": {
+  "1": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là tự đứng ra, nói rõ mình muốn gì.", "mat_toi": "Dễ cãi để thắng thay vì để giải quyết.", "goi_y": "Trước khi trả lời người đang căng với mình, viết ra một câu: mình cần điều gì từ chuyện này?"},
+  "2": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là nói chuyện riêng với một người, nhẹ nhàng, không đối đầu.", "mat_toi": "Nhường mãi để giữ hoà khí, việc chính không được bàn.", "goi_y": "Hẹn một cuộc nói chuyện riêng 15 phút và nói đúng một điều mình cần."},
+  "3": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là nói ra, viết ra, tìm chỗ vui để bớt nặng.", "mat_toi": "Đùa cho qua chuyện, rồi chuyện cũ quay lại.", "goi_y": "Viết vài dòng về chuyện đang làm mình bận lòng trước khi kể với ai."},
+  "4": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là chia nhỏ việc, lập kế hoạch từng bước.", "mat_toi": "Cứng lại, chỉ thấy một cách làm đúng.", "goi_y": "Khi rối, lấy giấy chia việc thành ba bước nhỏ và chỉ làm bước đầu hôm nay."},
+  "5": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là đổi không khí một chút rồi quay lại.", "mat_toi": "Bỏ đi hẳn thay vì nghỉ một lát.", "goi_y": "Đi bộ 20 phút rồi quay về nói tiếp, thay vì quyết lúc đang nóng."},
+  "6": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là nhờ người thân, nhận giúp đỡ thay vì gánh một mình.", "mat_toi": "Lo cho mọi người ổn trước, phần mình để sau cùng.", "goi_y": "Nói với một người thân đúng một việc bạn cần họ đỡ tuần này."},
+  "7": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là lùi lại một mình, nghĩ cho rõ rồi mới nói.", "mat_toi": "Im lặng quá lâu khiến người khác đoán sai.", "goi_y": "Báo trước 'mình cần một ngày để nghĩ, mai mình nói' thay vì im lặng."},
+  "8": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là nhìn vào việc cần làm và ai làm, bớt để cảm xúc dẫn.", "mat_toi": "Cứng giọng, ra lệnh khi người khác cần được nghe.", "goi_y": "Trong lúc căng, hỏi người kia một câu trước khi nói cách giải quyết."},
+  "9": {"xu_huong": "Khi gặp chuyện khó, cách thường được gợi ý là nhìn rộng ra, hiểu vì sao người kia làm vậy.", "mat_toi": "Tha thứ quá nhanh, chuyện cần sửa không được sửa.", "goi_y": "Ghi lại điều cần thay đổi trước khi bỏ qua cho người kia."}
+ },
+ "tu_duy": {
+  "1": {"xu_huong": "Thường được mô tả là quyết nhanh, tự nghĩ ra cách của mình, ít hỏi ý người khác.", "mat_toi": "Quyết vội, bỏ qua thông tin người khác có.", "goi_y": "Với việc lớn, hỏi ý một người trước khi chốt."},
+  "2": {"xu_huong": "Thường được mô tả là nghĩ qua trò chuyện, cân nhắc ý mọi người trước khi chọn.", "mat_toi": "Chờ đồng thuận lâu tới mức lỡ lúc.", "goi_y": "Đặt hạn chót cho việc hỏi ý; tới hạn thì tự chọn."},
+  "3": {"xu_huong": "Thường được mô tả là nghĩ bằng cách nói ra, viết ra, vẽ sơ đồ.", "mat_toi": "Nhiều ý hay nhưng nhảy từ ý này sang ý khác.", "goi_y": "Viết các phương án ra giấy rồi gạch dần tới khi còn một."},
+  "4": {"xu_huong": "Thường được mô tả là nghĩ theo từng bước, cần số liệu và kế hoạch rõ.", "mat_toi": "Khựng lại khi thiếu dữ kiện, ngại làm thử.", "goi_y": "Chọn một việc chưa đủ dữ kiện và làm thử một bước nhỏ có thể sửa."},
+  "5": {"xu_huong": "Thường được mô tả là nghĩ nhanh, linh hoạt, thích thử rồi sửa.", "mat_toi": "Đổi ý giữa chừng khiến người làm cùng khó theo.", "goi_y": "Khi đổi ý, báo lại người làm cùng ngay trong ngày."},
+  "6": {"xu_huong": "Thường được mô tả là nghĩ theo việc gì tốt cho những người liên quan.", "mat_toi": "Quyết theo điều người khác muốn hơn điều đúng.", "goi_y": "Trước khi chọn, viết riêng: nếu chỉ tính cho mình thì mình chọn gì?"},
+  "7": {"xu_huong": "Thường được mô tả là nghĩ sâu, tìm hiểu tận gốc, tin vào phân tích của chính mình.", "mat_toi": "Nghĩ mãi không ra quyết định; khó nhận ý trái chiều.", "goi_y": "Nhờ một người phản biện kế hoạch của mình trước khi làm."},
+  "8": {"xu_huong": "Thường được mô tả là nghĩ theo hiệu quả: tốn bao nhiêu, được bao nhiêu.", "mat_toi": "Bỏ sót điều không đo được bằng tiền hay số.", "goi_y": "Thêm một dòng 'ảnh hưởng tới người khác' vào bảng cân nhắc."},
+  "9": {"xu_huong": "Thường được mô tả là nghĩ theo bức tranh lớn và điều gì có ích cho nhiều người.", "mat_toi": "Bỏ qua chi tiết thực tế cần làm trước.", "goi_y": "Với một ý tưởng lớn, ghi ba việc cụ thể làm được trong tháng này."},
+  "11": {"xu_huong": "Thường được mô tả là nghĩ theo linh cảm, thấy được điều người khác chưa nói ra; là dạng đậm của số 2.", "mat_toi": "Tin linh cảm tới mức bỏ qua số liệu, rồi lo âu vì chưa chắc.", "goi_y": "Ghi lại linh cảm, rồi tìm một dữ kiện để kiểm nó trước khi quyết."},
+  "22": {"xu_huong": "Thường được mô tả là nghĩ theo kế hoạch lớn, dài hơi, có cấu trúc; là dạng đậm của số 4.", "mat_toi": "Đặt kế hoạch lớn quá sức, hoãn vì chưa đủ điều kiện.", "goi_y": "Chia kế hoạch lớn thành phần làm được trong 30 ngày và bắt đầu phần đó."}
+ },
+ "tiem_thuc": {
+  "1": {"xu_huong": "Được mô tả là dễ rối khi bị bất ngờ, cần người khác giúp nhìn lại tình hình.", "mat_toi": "Phản ứng vội khi chưa rõ chuyện.", "goi_y": "Khi gặp chuyện bất ngờ, đợi hết 10 phút rồi mới trả lời."},
+  "2": {"xu_huong": "Được mô tả là dễ lo khi bị bất ngờ, hay hỏi nhiều người cùng lúc.", "mat_toi": "Nghe quá nhiều ý nên càng rối.", "goi_y": "Chỉ hỏi một người tin cậy nhất khi có chuyện gấp."},
+  "3": {"xu_huong": "Được mô tả là phản ứng mạnh lúc đầu, cần thời gian để lấy lại bình tĩnh.", "mat_toi": "Nói ra điều mình chưa nghĩ kỹ khi đang bất ngờ.", "goi_y": "Có sẵn một câu để dùng khi bất ngờ: 'cho mình chút thời gian nhé'."},
+  "4": {"xu_huong": "Được mô tả là dễ bị cuốn theo việc trước mắt khi có chuyện, cần nhìn lại ưu tiên.", "mat_toi": "Lo việc nhỏ trong khi việc chính chưa xử lý.", "goi_y": "Khi có chuyện, viết ra một việc quan trọng nhất phải xử lý trước."},
+  "5": {"xu_huong": "Được mô tả là phản ứng linh hoạt nhưng có lúc tản mát khi nhiều việc dồn tới.", "mat_toi": "Làm nhiều việc cùng lúc, việc nào cũng dở.", "goi_y": "Khi việc dồn, chọn hai việc làm trước và báo lại phần còn lại."},
+  "6": {"xu_huong": "Được mô tả là khi có chuyện thường lo trước cho người thân, gia đình.", "mat_toi": "Quên lo cho chính mình trong lúc rối.", "goi_y": "Trong lúc có chuyện, vẫn giữ giờ ăn ngủ của mình như thường."},
+  "7": {"xu_huong": "Được mô tả là khá điềm khi bị bất ngờ, hay phân tích trước rồi mới làm.", "mat_toi": "Có lúc tỏ ra bình thản nên người khác tưởng không quan tâm.", "goi_y": "Nói ra một câu cho người bên cạnh biết mình đang nghĩ gì."},
+  "8": {"xu_huong": "Được mô tả là vững khi có chuyện, thường đứng ra lo liệu, sắp xếp.", "mat_toi": "Nhận hết phần khó về mình rồi mệt mà không nói.", "goi_y": "Khi đứng ra lo việc gấp, chia ít nhất một phần cho người khác."},
+  "9": {"xu_huong": "Được mô tả là có nhiều cách ứng phó, ít khi rối khi bị bất ngờ.", "mat_toi": "Tự tin tới mức xem nhẹ dấu hiệu nhỏ.", "goi_y": "Sau mỗi chuyện gấp, ghi lại một điều suýt bỏ sót."}
+ },
+ "cau_noi": {
+  "0": {"y_nghia": "Hai con số cùng gốc nên không có khoảng cách cần nối — hai phần này thường đi cùng hướng.", "goi_y": "Để ý mặt trái của việc hai phần giống nhau: dễ thiếu góc nhìn khác, nên hỏi ý một người nghĩ khác hẳn mình trước việc lớn."},
+  "1": {"y_nghia": "Khoảng cách được nối bằng việc tự quyết: chọn một hướng và đứng ra làm.", "goi_y": "Tuần này tự quyết một việc nhỏ mà bạn vẫn đang chờ người khác cho phép."},
+  "2": {"y_nghia": "Khoảng cách được nối bằng sự kiên nhẫn và lắng nghe: để hai bên nói hết trước khi chọn.", "goi_y": "Trước khi quyết việc đang phân vân, viết ra lý do của cả hai phía."},
+  "3": {"y_nghia": "Khoảng cách được nối bằng việc nói ra: điều mình nghĩ, điều mình cần.", "goi_y": "Nói thẳng với một người điều bạn muốn họ hiểu về mình."},
+  "4": {"y_nghia": "Khoảng cách được nối bằng nếp đều đặn: làm từng chút một cách bền bỉ.", "goi_y": "Đặt một việc nhỏ làm mỗi ngày cùng giờ trong hai tuần."},
+  "5": {"y_nghia": "Khoảng cách được nối bằng sự linh hoạt: thử cách khác khi cách cũ không còn hợp.", "goi_y": "Đổi cách làm một việc quen mà bạn thấy đang bế tắc."},
+  "6": {"y_nghia": "Khoảng cách được nối bằng trách nhiệm có giới hạn: lo cho người khác mà vẫn chừa phần mình.", "goi_y": "Ghi ra một việc bạn đang làm hộ người khác và trả lại cho họ."},
+  "7": {"y_nghia": "Khoảng cách được nối bằng thời gian một mình để hiểu mình thật sự muốn gì.", "goi_y": "Dành một buổi không điện thoại để viết ra điều bạn muốn trong năm tới."},
+  "8": {"y_nghia": "Khoảng cách được nối bằng việc dám đặt mục tiêu rõ và nhận trách nhiệm cho kết quả.", "goi_y": "Viết một mục tiêu đo được cho ba tháng tới và nói với một người."}
+ }
+}

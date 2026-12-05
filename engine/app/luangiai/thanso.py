@@ -18,7 +18,7 @@ from __future__ import annotations
 import datetime
 
 from app.config import hom_nay_vn as _hom_nay_vn  # EN-1: ngày mặc định theo giờ VN
-from app.calc import thanso, thanso_dong_doi, thanso_mo_rong as mr
+from app.calc import thanso, thanso_dong_doi, thanso_mo_rong as mr, thanso_chi_so_ten as cst
 from app.config import ENGINE_VERSION
 from app.kb import store, thanso_v2 as kb2
 from app.kb.loi import L
@@ -124,6 +124,50 @@ def luan_mo_rong(ten: str, ngay: int, thang: int, nam: int,
                            for s in cs["bai_hoc_nghiep"]],
         "trich_nguon": kb2.meta_phu()["nguon"],
         "trang_thai": kb2.meta_phu()["trang_thai"],
+    }
+
+
+def _ghep_vi_tri(so: int, chinh: dict) -> list[str]:
+    """Các vị trí cốt lõi có CÙNG GỐC với `so` (số cái quy về gốc)."""
+    return [_ten_vt(v) for v in VI_TRI_THU_TU if mr.so_goc(chinh[v]) == so]
+
+
+def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "tong_het") -> dict:
+    """TS-TEN — sáu chỉ số theo tên còn thiếu (đam mê ẩn + bảng cường độ, cân bằng, tư duy lý trí, tiềm thức, hai số
+    cầu nối) kèm nghĩa KB và câu ghép tất định với bốn số cốt lõi. Chỉ ghép KB; thiếu nghĩa → None (im lặng)."""
+    cs = cst.chi_so_ten(ten, ngay, thang, nam, quy_uoc)
+    chinh = cs["cot_loi"]
+    gt = kb2.giai_thich_ten()
+    dm = cs["dam_me_an"]
+    if not dm:
+        ghi_dm = L("thanso.ten.dm_khong", "Không chữ số nào lặp lại trong tên, nên không có một đam mê ẩn nổi rõ.")
+    elif len(dm) > 2:
+        ghi_dm = L("thanso.ten.dm_rai", "Nhiều chữ số cùng xuất hiện nhiều nhất ({ds}) — các khả năng rải đều, không có một "
+                   "đam mê ẩn trội hẳn.", ds=", ".join(map(str, dm)))
+    else:
+        trung = [L("thanso.ten.dm_trung", "số {so} trùng gốc với {vt}", so=s, vt=", ".join(_ghep_vi_tri(s, chinh)))
+                 for s in dm if _ghep_vi_tri(s, chinh)]
+        ghi_dm = L("thanso.ten.dm_dam", "Nét này càng đậm vì {ds}.", ds="; ".join(trung)) if trung else ""
+    dd, sm, lh, nc = chinh["duong_doi"], chinh["su_menh"], chinh["linh_hon"], chinh["nhan_cach"]
+    dem = cs["bang_cuong_do"]
+    return {
+        "bang_cuong_do": [{"so": s, "lan": dem.get(s, 0)} for s in range(1, 10)],
+        "dam_me_an": {**gt["dam_me_an"], "so": dm, "ghi_chu": ghi_dm,
+                      "nghia": [{"so": s, **(kb2.nghia_ten("dam_me_an", s) or {})} for s in dm] if 0 < len(dm) <= 2 else []},
+        "can_bang": {**gt["can_bang"], "so": cs["can_bang"], "nghia": kb2.nghia_ten("can_bang", cs["can_bang"])},
+        "tu_duy": {**gt["tu_duy"], "so": cs["tu_duy"],
+                   "nghia": kb2.nghia_ten("tu_duy", cs["tu_duy"])},
+        "tiem_thuc": {**gt["tiem_thuc"], "so": cs["tiem_thuc"], "nghia": kb2.nghia_ten("tiem_thuc", cs["tiem_thuc"])},
+        "cau_noi": [
+            {**gt["cau_noi"], "giua": L("thanso.ten.giua", "{a} {x} và {b} {y}", a=_ten_vt("duong_doi"), x=dd,
+                                        b=_ten_vt("su_menh"), y=sm), "so": cs["cau_noi_dd_sm"],
+             "nghia": kb2.nghia_ten("cau_noi", cs["cau_noi_dd_sm"])},
+            {**gt["cau_noi"], "giua": L("thanso.ten.giua", "{a} {x} và {b} {y}", a=_ten_vt("linh_hon"), x=lh,
+                                        b=_ten_vt("nhan_cach"), y=nc), "so": cs["cau_noi_lh_nc"],
+             "nghia": kb2.nghia_ten("cau_noi", cs["cau_noi_lh_nc"])},
+        ],
+        "trich_nguon": kb2.meta_ten()["nguon"],
+        "trang_thai": kb2.meta_ten()["trang_thai"],
     }
 
 
@@ -307,6 +351,8 @@ def luan_giai(ho_ten: list[str], ngay: int, thang: int, nam: int, quy_uoc: str =
         "mo_rong": luan_mo_rong(ten_chinh, ngay, thang, nam, quy_uoc=quy_uoc),
         "chan_dung": luan_chan_dung(chinh, ngay, thang, nam),
         # Chỉ lên tiếng khi tên thường gọi cho số khác tên khai sinh (không có gì lệch → chuỗi rỗng, giao diện không hiện).
+        # TS-TEN: chỉ số theo tên còn thiếu (bản Anh: bản phủ en/thanso_chi_so_ten.json).
+        "chi_so_ten": luan_chi_so_ten(ten_chinh, ngay, thang, nam, quy_uoc),
         "tom_tat_do_tin": _tom_tat_ten(ho_ten, chinh, theo_bien_the),
         "cach_doc": L("thanso.cach_doc",
             "Mỗi con số đi kèm MẶT TỐI và một CÂU PHẢN CHỨNG — câu hỏi để bạn "

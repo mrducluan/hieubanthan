@@ -1,0 +1,9 @@
+{
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "_ghi_chu": "TS-TEN — câu ghép khối chỉ số theo tên (luangiai/thanso.luan_chi_so_ten). Nháp AI, chờ người bản xứ duyệt.",
+ "thanso.ten.dm_khong": "No digit repeats in your name, so there is no clear hidden passion.",
+ "thanso.ten.dm_rai": "Several digits tie for most frequent ({ds}) — your skills are spread evenly, with no single hidden passion standing out.",
+ "thanso.ten.dm_trung": "{so} shares its root with your {vt}",
+ "thanso.ten.dm_dam": "This trait is stronger because {ds}.",
+ "thanso.ten.giua": "{a} {x} and {b} {y}"
+}

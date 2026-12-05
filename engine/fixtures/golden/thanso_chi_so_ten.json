@@ -1,0 +1,47 @@
+{
+  "_nguon": "Tính TAY từng ca (không sinh bằng code) — đáp án độc lập cho app/calc/thanso_chi_so_ten.py. Quy ước: bảng chữ Pythagoras A=1…I=9 (J=1…), Đ→D, bỏ dấu. Đam mê ẩn = chữ số 1–9 xuất hiện NHIỀU NHẤT trong giá trị chữ cái của họ tên (≥ 2 lần; hoà thì liệt kê cả). Số cân bằng = tổng chữ cái ĐẦU mỗi tiếng, rút về 1–9. Tư duy lý trí = tên gọi (tiếng CUỐI của họ tên Việt) rút về 1–9 + ngày sinh rút về 1–9, rút gọn GIỮ số cái 11/22. Tiềm thức = 9 − số chữ số 1–9 vắng mặt trong tên. Cầu nối = |gốc A − gốc B| (số cái về gốc 11→2, 22→4, 33→6), cặp Đường đời–Sứ mệnh và Linh hồn–Nhân cách.",
+  "cac_ca": [
+    {
+      "ten_ca": "nguyen_van_an",
+      "ho_ten": "Nguyễn Văn An", "ngay": 24, "thang": 10, "nam": 1988, "quy_uoc": "tung_phan",
+      "dem": {"1": 2, "3": 1, "4": 1, "5": 5, "7": 2},
+      "dam_me_an": [5], "can_bang": 1, "tu_duy": 3, "tiem_thuc": 5,
+      "cau_noi_dd_sm": 3, "cau_noi_lh_nc": 1
+    },
+    {
+      "ten_ca": "pham_minh_tuan_hoa_bon_so",
+      "ho_ten": "Phạm Minh Tuấn", "ngay": 13, "thang": 4, "nam": 1985, "quy_uoc": "tung_phan",
+      "dem": {"1": 2, "2": 1, "3": 1, "4": 2, "5": 2, "7": 1, "8": 2, "9": 1},
+      "dam_me_an": [1, 4, 5, 8], "can_bang": 4, "tu_duy": 6, "tiem_thuc": 8,
+      "cau_noi_dd_sm": 1, "cau_noi_lh_nc": 2
+    },
+    {
+      "ten_ca": "hoang_yen_hai_tieng",
+      "ho_ten": "Hoàng Yến", "ngay": 22, "thang": 2, "nam": 2002, "quy_uoc": "tung_phan",
+      "dem": {"1": 1, "5": 3, "6": 1, "7": 2, "8": 1},
+      "dam_me_an": [5], "can_bang": 6, "tu_duy": 3, "tiem_thuc": 5,
+      "cau_noi_dd_sm": 7, "cau_noi_lh_nc": 2
+    },
+    {
+      "ten_ca": "dang_ngoc_anh_chu_d",
+      "ho_ten": "Đặng Ngọc Ánh", "ngay": 1, "thang": 1, "nam": 2010, "quy_uoc": "tung_phan",
+      "dem": {"1": 2, "3": 1, "4": 1, "5": 3, "6": 1, "7": 2, "8": 1},
+      "dam_me_an": [5], "can_bang": 1, "tu_duy": 6, "tiem_thuc": 7,
+      "cau_noi_dd_sm": 2, "cau_noi_lh_nc": 0
+    },
+    {
+      "ten_ca": "tran_an_tu_duy_so_cai",
+      "ho_ten": "Trần An", "ngay": 5, "thang": 3, "nam": 1990, "quy_uoc": "tong_het",
+      "dem": {"1": 2, "2": 1, "5": 2, "9": 1},
+      "dam_me_an": [1, 5], "can_bang": 3, "tu_duy": 11, "tiem_thuc": 4,
+      "cau_noi_dd_sm": 4, "cau_noi_lh_nc": 1
+    },
+    {
+      "ten_ca": "duong_doi_so_cai_33_ve_goc",
+      "ho_ten": "Nguyễn Văn An", "ngay": 24, "thang": 10, "nam": 1988, "quy_uoc": "tong_het",
+      "dem": {"1": 2, "3": 1, "4": 1, "5": 5, "7": 2},
+      "dam_me_an": [5], "can_bang": 1, "tu_duy": 3, "tiem_thuc": 5,
+      "cau_noi_dd_sm": 3, "cau_noi_lh_nc": 1
+    }
+  ]
+}

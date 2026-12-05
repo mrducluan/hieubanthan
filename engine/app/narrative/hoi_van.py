@@ -99,7 +99,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
         return f"Ô số {m['so']} ({m['y_nghia_o']}) — ngày sinh {lan}: {m['mo_ta']}", None
     if l == "no_nghiep":
         return f"{m['ten']}: {m['y_nghia']} Gợi ý: {m['goi_y']}", None
-    if l in ("khong_no_nghiep", "bai_hoc_nghiep", "ngay_sinh", "truong_thanh", "thai_do"):
+    if l in ("khong_no_nghiep", "bai_hoc_nghiep", "ngay_sinh", "truong_thanh", "thai_do", "chi_so_ten"):
         return m["noi_dung"], None
     if l == "giai_thich":
         return f"{m['tieu_de']}: {m['noi_dung']}", None
