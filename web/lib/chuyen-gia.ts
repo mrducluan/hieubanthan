@@ -34,7 +34,7 @@ export const CHUYEN_GIA: Record<string, ChuyenGia> = {
       "Quan điểm của anh: các hệ thống này là di sản văn hoá để tự soi, không phải lời phán định mệnh. Vì vậy mọi bài đều nêu cả mặt sáng lẫn mặt tối, ghi nguồn và trường phái, và không bàn chuyện bệnh tật, sống chết hay \"giải hạn\".",
     ],
     // Chủ dự án gửi 2026-11-17 (trang Facebook cá nhân công khai của Đức Luân) + 2026-12-05 (LinkedIn — ENT-1).
-    sameAs: ["https://www.facebook.com/ducluan.hieuban/", "https://www.linkedin.com/in/luan-duc-7a0544454/"],
+    sameAs: ["https://www.facebook.com/ducluan.hieuban/", "https://www.linkedin.com/in/ducluan/"],
     tenKhac: ["Duc Luan"],
   },
 };

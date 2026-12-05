@@ -59,7 +59,7 @@
 
 LinkedIn Company Page `https://www.linkedin.com/company/hieuban/` đã nằm sẵn trong code (`MXH_MAC_DINH` ở
 `web/lib/van-hanh.ts` → `sameAs` tổ chức + nút chân trang); env `MXH_LINKEDIN` chỉ để ghi đè. Hồ sơ cá nhân
-`https://www.linkedin.com/in/luan-duc-7a0544454/` nằm ở Person Đức Luân (`web/lib/chuyen-gia.ts`) — **không** vào `MXH_LINKEDIN`.
+`https://www.linkedin.com/in/ducluan/` nằm ở Person Đức Luân (`web/lib/chuyen-gia.ts`) — **không** vào `MXH_LINKEDIN`.
 
 Ảnh đại diện: dùng đúng một logo (`docs/brand/Hieuban-Brand-Kit.zip`, avatar 512) ở mọi kênh.
 
