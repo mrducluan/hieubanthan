@@ -16,6 +16,7 @@ import { datChanDocXong } from "@/lib/doc-xong-cho";
 import { doanCoThuatNgu, KhungGiaiNghia } from "@/components/hoi/ThuatNgu";
 import { useTyLe } from "@/lib/ty-le-kiem-chung";
 import { cn } from "@/lib/utils";
+import { luoiMucLuc } from "@/lib/luoi";
 import { BieuDoNguHanh, DaiVanHaiCach, ThanhThan } from "./BieuDoBatTu";
 import { DongMuoiNam } from "./DongMuoiNam";
 import { SaoLuuNam } from "./SaoLuuNam";
@@ -211,7 +212,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
         {cotLoi.length > 0 && (
           <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
             <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
-            <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
               {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={i === hopTronHang ? "md:col-span-2" : undefined} />)}
             </div>
           </section>
@@ -381,7 +382,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
         {c.dong_nam && c.dong_nam.length > 0 && <DongMuoiNam ds={c.dong_nam} thang={c.thang_toi} />}
         {c.sao_luu && c.sao_luu.muc.length > 0 && <SaoLuuNam sl={c.sao_luu} />}
         {hop.length > 0 && (
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
             {hop.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} className={k === tronHop ? "md:col-span-2" : undefined} />)}
           </div>
         )}
@@ -392,7 +393,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
           </div>
         )}
         <ItLienQuan so={hopGap.length} testId="it-lien-quan-hop">
-          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
             {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} className={k === tronHopGap ? "md:col-span-2" : undefined} />)}
           </div>
         </ItLienQuan>
@@ -555,16 +556,4 @@ export function tronHang(ds: Hop[], dauTruoc = false): number {
   const coThan = (h: Hop) => Boolean(h.noi_dung || h.huong_xu_ly);
   const thu = dauTruoc ? [0, ds.length - 1] : [ds.length - 1, 0];
   return thu.find((i) => coThan(ds[i]!)) ?? ds.length - 1;
-}
-
-/** Mục lục chương: chọn số cột máy tính (2–4) ít ô trống nhất, ô cuối trải nốt hàng; điện thoại ngang 2 cột, số lẻ thì ô
- *  cuối trải trọn hàng. Lớp Tailwind viết nguyên chuỗi để bộ dựng CSS nhặt được. */
-export function luoiMucLuc(n: number): { ol: string; cuoi: string } {
-  const COT = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" } as const;
-  const TRAI = { 2: "lg:col-span-2", 3: "lg:col-span-3" } as const;
-  const c = n <= 4 ? (Math.max(2, n) as 2 | 3 | 4) : ([3, 4, 2] as const).reduce((tot, k) => ((k - (n % k)) % k < (tot - (n % tot)) % tot ? k : tot), 3 as 2 | 3 | 4);
-  const du = (c - (n % c)) % c;
-  const smLe = n % 2 === 1;
-  const cuoi = [smLe ? "sm:col-span-2" : "", du > 0 ? TRAI[(du + 1) as 2 | 3] : smLe ? "lg:col-span-1" : ""].filter(Boolean).join(" ");
-  return { ol: COT[c], cuoi };
 }

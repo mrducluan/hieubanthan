@@ -11,6 +11,7 @@ import { ghi } from "@/lib/do-luong";
 import { useKyUc } from "@/lib/ky-uc";
 import type { QuyUocDD } from "@/lib/quy-uoc-dd";
 import { cn } from "@/lib/utils";
+import { LUOI_DEU, lopODeu } from "@/lib/luoi";
 import { maNgonNguTrang } from "@/lib/ngon-ngu";
 import { fetchNN, useChuThanSo } from "./chu-than-so";
 
@@ -86,9 +87,9 @@ export function NoiDau({ hoSo, onHoi, theoPitago = false, quyUoc = "tong_het" }:
       </div>
       <p className="mt-2 text-sm text-fg-muted">{tru.mo_ta}</p>
       {theoPitago && <p className="mt-1 text-xs text-moon" data-testid="noi-dau-theo-pitago">{c("nd.theo_pitago")}</p>}
-      <div role="tabpanel" aria-label={tru.ten} className="mt-4 grid gap-3 md:grid-cols-2">
-        {tru.cau_hoi.map((q) => (
-          <article key={q.ma} data-testid={`noi-dau-${q.ma}`} className="flex flex-col rounded-xl border border-line/70 bg-bg/40 p-4">
+      <div role="tabpanel" aria-label={tru.ten} className={cn("mt-4", LUOI_DEU)}>
+        {tru.cau_hoi.map((q, i) => (
+          <article key={q.ma} data-testid={`noi-dau-${q.ma}`} className={cn("flex flex-col rounded-xl border border-line/70 bg-bg/40 p-4", lopODeu(i, tru.cau_hoi.length))}>
             <h3 className="text-base">“{q.noi_dau}”</h3>
             <p className="mt-1 text-sm text-fg-muted">{q.cau}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={c("nd.aria_so")}>
