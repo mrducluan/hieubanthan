@@ -17,6 +17,9 @@ export interface VanHanh {
   /** Link xác nhận "Đã thông báo Bộ Công Thương" (online.gov.vn) — chỉ có khi đã đăng ký. */
   boCongThuong: string | null;
   mangXaHoi: { ten: string; url: string }[];
+  /** ENT-1: link nhận diện thực thể CHỈ đưa vào schema `sameAs` (không thành nút chân trang) — Wikidata, trang tra cứu
+   *  đăng ký kinh doanh, Crunchbase… Env `THUC_THE_SAME_AS`, link https cách nhau dấu phẩy. */
+  thucTheSameAs: string[];
 }
 
 const v = (k: string) => (process.env[k] ?? "").trim() || null;
@@ -42,8 +45,17 @@ export function vanHanh(): VanHanh {
     emailDuLieu: v("THONG_TIN_EMAIL_DU_LIEU") ?? email,
     dienThoai: v("THONG_TIN_DIEN_THOAI"),
     boCongThuong: v("THONG_TIN_BO_CONG_THUONG_URL"),
+    thucTheSameAs: dsLinkHttps(v("THUC_THE_SAME_AS")),
     mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k); return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
   };
+}
+
+/** Tách danh sách link (dấu phẩy / xuống dòng), chỉ giữ https hợp lệ, bỏ trùng. */
+export function dsLinkHttps(chuoi: string | null | undefined): string[] {
+  return [...new Set((chuoi ?? "").split(/[,\s]+/).map((x) => x.trim()).filter((x) => {
+    if (!/^https:\/\/\S+$/.test(x)) return false;
+    try { return Boolean(new URL(x).hostname); } catch { return false; }
+  }))];
 }
 
 export const DANG_CAP_NHAT = "đang cập nhật";

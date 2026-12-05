@@ -372,7 +372,7 @@ export const SO_TRANG: readonly MucSoTrang[] = [
   { duong: "/gioi-thieu", nhom: "tinh", ten: "Giới thiệu & phương pháp", o: ["seo", "dau_trang", "muc", "khoi_cuoi"], mac_dinh: {
     tieu_de_seo: "Giới thiệu & phương pháp", h1: "Giới thiệu & phương pháp",
     mo_ta_seo: "Hiểu Bản Thân là gì, làm việc ra sao, ai biên soạn và thẩm định, kho tri thức dựa trên những cổ thư nào.",
-    muc: [{ id: "su-menh", tieu_de: "Chúng tôi làm gì" }, { id: "phuong-phap", tieu_de: "Cách chúng tôi làm" }, { id: "quy-trinh", tieu_de: "Ai biên soạn, ai thẩm định" }, { id: "nguon", tieu_de: "Nguồn tri thức" }, { id: "cam-ket", tieu_de: "Cam kết" }, { id: "ung-ho", tieu_de: "Ủng hộ đội ngũ" }, { id: "van-hanh", tieu_de: "Đơn vị vận hành" }],
+    muc: [{ id: "su-menh", tieu_de: "Chúng tôi làm gì" }, { id: "phuong-phap", tieu_de: "Cách chúng tôi làm" }, { id: "quy-trinh", tieu_de: "Ai biên soạn, ai thẩm định" }, { id: "nguon", tieu_de: "Nguồn tri thức" }, { id: "nhan-dien", tieu_de: "Thông tin nhận diện & kênh chính thức" }, { id: "cam-ket", tieu_de: "Cam kết" }, { id: "ung-ho", tieu_de: "Ủng hộ đội ngũ" }, { id: "van-hanh", tieu_de: "Đơn vị vận hành" }],
   } },
   // Hồ sơ chuyên gia giữ trong code (E-E-A-T, đổi bằng PR lib/chuyen-gia.ts) — CMS chỉ thêm khối cuối trang.
   { duong: "/tac-gia", nhom: "tinh", ten: "Đội ngũ chuyên gia", o: ["khoi_cuoi"], mac_dinh: {} },

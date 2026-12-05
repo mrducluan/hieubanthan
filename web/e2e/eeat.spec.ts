@@ -53,6 +53,24 @@ test("hồ sơ /tac-gia/duc-luan: h1, ProfilePage + Person, số bài, link từ
   expect((await request.get("/tac-gia/khong-co")).status()).toBe(404);
 });
 
+// ENT-1: /gioi-thieu là "nhà" của thực thể tổ chức; tổ chức + người sáng lập nối nhau bằng @id; câu định nghĩa có "Hieuban".
+test("ENT-1: AboutPage → Organization, câu định nghĩa, Person có LinkedIn", async ({ page, request }) => {
+  const ld = await ldCua(request, "/gioi-thieu");
+  const ab = ld.find((n) => n["@type"] === "AboutPage")!;
+  const org = ld.find((n) => n["@type"] === "Organization")!;
+  expect(ab).toBeTruthy();
+  expect((ab.mainEntity as { "@id": string })["@id"]).toBe(org["@id"]);
+  expect(ld.filter((n) => n["@type"] === "Organization")).toHaveLength(1);
+  expect(String(org.disambiguatingDescription)).toContain("Hieuban, hieuban.com");
+  expect(String(org.mainEntityOfPage)).toMatch(/\/gioi-thieu$/);
+  expect((org.founder as { "@id": string })["@id"]).toMatch(/\/tac-gia\/duc-luan#nguoi$/);
+  await page.goto("/gioi-thieu");
+  await expect(page.getByRole("heading", { name: /Thông tin nhận diện & kênh chính thức/ })).toBeVisible();
+  const nguoi = (await ldCua(request, "/tac-gia/duc-luan")).find((n) => n["@type"] === "Person")!;
+  expect(nguoi.sameAs).toEqual(expect.arrayContaining([expect.stringMatching(/^https:\/\/www\.linkedin\.com\/in\//)]));
+  expect(nguoi.alternateName).toEqual(["Duc Luan"]);
+});
+
 // BM-1: chi tiết kỹ thuật nội bộ (thư viện, bộ đối chiếu, nhà cung cấp, phiên bản, nhãn nháp AI) không hiện ra trang công khai.
 const LO = /iztro|lasotuvi|lunar-typescript|VSOP|TuViMCP|anko|tianji|aov\.cc|ctext|OpenRouter|Vercel|\bRender\b|Supabase|PostHog|Sentry|\bMIT\b|Balliett|Jordan|Hồ Ngọc Đức|mã nguồn mở|localStorage|hbt\.|AI hỗ trợ|nháp AI|AI nháp|chờ chuyên gia thẩm định/;
 for (const duong of ["/gioi-thieu", "/chinh-sach-rieng-tu", "/mien-tru-trach-nhiem", "/dieu-khoan", "/tac-gia/duc-luan",
