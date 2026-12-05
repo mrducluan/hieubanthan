@@ -10,7 +10,7 @@ import { MoiLapLaSo } from "@/components/huyen-hoc/MoiLapLaSo";
 import { LuanGiaiToanBo } from "@/components/huyen-hoc/LuanGiaiToanBo";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { MaTranBaCach, type MaTran } from "@/components/chan-dung/MaTranBaCach";
-import { laSoTuHoSo, useHoSo } from "@/lib/hoso";
+import { kemTinhTrang, laSoTuHoSo, useHoSo } from "@/lib/hoso";
 import { demTraLoi, useTraLoi } from "@/lib/nhan-tuong";
 import { useChuChanDung } from "@/components/chan-dung/chu-chan-dung";
 import { Dam } from "@/components/nhan-tuong/chu-nhan-tuong";
@@ -25,7 +25,9 @@ export function ChanDung() {
   const d = useDuong();
   const hs = useHoSo();
   const traLoi = useTraLoi();
-  const laSo = laSoTuHoSo(hs);
+  // HC-2e: điều người dùng tự khai (chỉ trên máy) đi kèm lá số — engine đổi lời / gập phần không hợp hoàn cảnh, không lưu;
+  // route bỏ ba trường này khỏi khoá trừ Sao.
+  const laSo = kemTinhTrang(laSoTuHoSo(hs), hs);
   const soCau = demTraLoi(traLoi);
   // Chỉ gửi câu trả lời đã có (mã); không có thì engine đọc hai lá số.
   const than = useMemo(() => (laSo ? { la_so: laSo, ...(soCau ? { tra_loi: traLoi } : {}) } : null), [laSo, traLoi, soCau]);
