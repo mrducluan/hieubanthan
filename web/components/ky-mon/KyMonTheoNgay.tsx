@@ -32,6 +32,7 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
   const [n, setN] = useState<NgayKM | null>(null);
   const [dangTai, setDangTai] = useState(false);
   const [hong, setHong] = useState(false);
+  const [lan, setLan] = useState(0);              // bấm "Thử lại" → tăng để gọi lại engine
   useEffect(() => {
     const ctrl = new AbortController();
     setDangTai(true);
@@ -42,8 +43,9 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
       if (j) setN(j); else setHong(true);
     });
     return () => ctrl.abort();
-  }, [ngay, viec]);
-  if (hong && !n) return null;
+  }, [ngay, viec, lan]);
+  if (hong && !n) return null;                    // engine chưa trả lời lần nào → không hiện khối (như trước)
+  const dungViec = n?.viec?.ma === viec;
   return (
     <section aria-labelledby="km-theo-ngay" aria-busy={dangTai} className="mt-8 rounded-2xl border border-line/70 p-5" data-testid="ky-mon-theo-ngay">
       <h2 id="km-theo-ngay" className="text-xl">Giờ và hướng theo việc ngày {nhan}</h2>
@@ -55,7 +57,16 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
             className={cn("vung-cham rounded-full border px-3 py-1.5 text-sm", viec === v.ma ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg")}>{v.ten}</button>
         ))}
       </div>
-      {n?.viec && n.viec.ma === viec && (
+      {dangTai && !dungViec && (
+        <p className="mt-3 text-sm text-fg-muted" role="status" data-testid="km-theo-ngay-dang-tinh">Đang tính giờ cho việc này…</p>
+      )}
+      {hong && !dangTai && (
+        <p className="mt-3 text-sm text-fg-muted" role="status" data-testid="km-theo-ngay-loi">
+          Chưa tính được giờ cho việc này.{" "}
+          <button type="button" onClick={() => setLan((x) => x + 1)} className="vung-cham text-gold underline">Thử lại</button>
+        </p>
+      )}
+      {n?.viec && dungViec && (
         n.viec.gio_tot.length > 0 ? (
           <ul className="mt-3 space-y-1.5 text-sm">
             {n.viec.gio_tot.map((g) => <li key={g.luc}>{g.loi}{g.ban_dem ? <span className="text-fg-faint"> (giờ đêm)</span> : null}</li>)}

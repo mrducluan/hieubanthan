@@ -61,8 +61,10 @@ const body = Be_Vietnam_Pro({
   display: "swap",
 });
 
-// Chữ Hán trên lá số & câu trích cổ thư (紫微斗數, 八字…) — nạp cả 400 + 600 để font-normal và font-semibold đều khớp, không preload.
-const han = Noto_Serif_TC({ weight: ["400", "600"], subsets: ["latin"], variable: "--font-han", display: "swap", preload: false });
+// Chữ Hán trên lá số & câu trích cổ thư (紫微斗數, 八字…) — phông BIẾN THIÊN (không khai `weight`): một bộ khai báo @font-face
+// phủ mọi độ đậm 200–900, nên font-normal và font-semibold đều đúng mà CSS mọi trang không phình (khai ["400","600"] làm
+// CSS bố cục +35 KB nén — web/ngan-sach.json chặn). Không preload: lát phông chỉ tải khi trang có chữ Hán.
+const han = Noto_Serif_TC({ subsets: ["latin"], variable: "--font-han", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

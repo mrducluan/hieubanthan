@@ -3,7 +3,8 @@
 // thuật ngữ có trong đoạn văn (tra từ điển KB, `thuat_ngu`); web chỉ gạch chân đúng các chữ đã khớp và hiện
 // lời giải nghĩa — không tự tìm hay tự viết nghĩa.
 import Link from "@/components/khung/Lien";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useDuong } from "@/components/khung/NgonNgu";
@@ -11,6 +12,8 @@ import { banAnh } from "@/lib/duong-en";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_HOI_DAP } from "@/lib/chu/hoi-dap";
 import { maNgonNguTrang } from "@/lib/ngon-ngu";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
+import { viTriNoi, type ViTri } from "@/lib/vi-tri-noi";
 
 /** EN-ALL: Từ điển chưa có bản Anh → bản Anh không trỏ sang trang tiếng Việt (link hiện lại khi /tu-dien mở bản Anh). */
 const coTuDien = (en: boolean) => !en || Boolean(banAnh("/tu-dien"));
@@ -26,43 +29,68 @@ export interface ThuatNgu {
   khop: string[];
 }
 
+/** Hộp giải nghĩa hiện ở TẦNG TRÊN CÙNG của trang (portal vào <body>, `position: fixed`): không bị khung cha có overflow
+ *  hidden cắt (.glass), không nằm dưới đoạn văn sau (mỗi bước / mục tạo stacking context riêng), không vướng bẫy `fixed`
+ *  trong phần tử có backdrop-filter. Vị trí do `viTriNoi` (hàm thuần, có test): lề 16px hai bên, lật lên trên khi sát
+ *  đáy hoặc thanh tab dưới. HARNESS: e2e/cong-bo-cuc.spec.ts kiểm hộp nằm trọn màn hình và không bị che. */
 function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
   const [mo, setMo] = useState(false);
-  const [lechPhai, setLechPhai] = useState(false);
+  const [vt, setVt] = useState<ViTri | null>(null);
   const hd = useChuHoiDap();
   const d = useDuong();
-  const goc = useRef<HTMLSpanElement>(null);
+  const id = useId();
+  const nut = useRef<HTMLButtonElement>(null);
+  const hop = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!mo) return;
     const dong = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !goc.current?.contains(e.target as Node)) setMo(false);
+      if (e instanceof KeyboardEvent) { if (e.key === "Escape") { setMo(false); nut.current?.focus(); } return; }
+      const o = e.target as Node;
+      if (!nut.current?.contains(o) && !hop.current?.contains(o)) setMo(false);
     };
     document.addEventListener("mousedown", dong);
     document.addEventListener("keydown", dong);
     return () => { document.removeEventListener("mousedown", dong); document.removeEventListener("keydown", dong); };
   }, [mo]);
-  const batTat = () => {
-    if (!mo && typeof window !== "undefined") {
-      const r = goc.current?.getBoundingClientRect();
-      setLechPhai(Boolean(r && r.left > window.innerWidth / 2));
-    }
-    setMo((v) => !v);
-  };
+  useLayoutEffect(() => {
+    if (!mo) { setVt(null); return; }
+    const dat = () => {
+      const ds = nut.current?.getClientRects();
+      if (!ds?.length || !hop.current) return;
+      const dau = ds[0]!, cuoi = ds[ds.length - 1]!;   // ds.length > 0 đã kiểm ở trên
+      // Vùng thật sự nhìn thấy: dưới thanh đầu trang (dính), trên thanh tab dưới của điện thoại.
+      const tab = document.querySelector<HTMLElement>("[data-thanh-duoi]")?.getBoundingClientRect();
+      const day = tab && tab.height > 0 && tab.top < window.innerHeight ? tab.top : window.innerHeight;
+      const dau_trang = document.querySelector<HTMLElement>("header")?.getBoundingClientRect();
+      const dinh = dau_trang && dau_trang.bottom > 0 ? dau_trang.bottom : 0;
+      setVt(viTriNoi({ trai: dau.left, tren: dau.top, duoi: cuoi.bottom },
+        { rong: hop.current.offsetWidth, cao: hop.current.offsetHeight },
+        { khung: document.documentElement.clientWidth, day, dinh }));
+    };
+    dat();
+    window.addEventListener("resize", dat);
+    window.addEventListener("scroll", dat, { capture: true, passive: true });
+    return () => { window.removeEventListener("resize", dat); window.removeEventListener("scroll", dat, { capture: true }); };
+  }, [mo]);
   return (
-    <span ref={goc} className="relative inline">
-      <button type="button" aria-expanded={mo} onClick={batTat} data-thuat-ngu={t.ma}
+    <>
+      <button ref={nut} type="button" aria-expanded={mo} aria-controls={mo ? id : undefined} onClick={() => setMo((v) => !v)} data-thuat-ngu={t.ma}
         className="cursor-help rounded-sm underline decoration-gold/60 decoration-dotted decoration-2 underline-offset-[3px] hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
         {children}
       </button>
-      {mo && (
-        <span role="tooltip" className={`absolute ${lechPhai ? "right-0" : "left-0"} top-full z-30 mt-1.5 block w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card`}>
-          <span className="block font-semibold text-gold">{t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}</span>
+      {mo && createPortal(
+        // Lần vẽ đầu chưa có vị trí: đặt ẩn (visibility) để đo kích thước, rồi mới hiện đúng chỗ — không nháy.
+        <span ref={hop} id={id} role="tooltip" data-thuat-ngu-hop={t.ma}
+          style={{ left: vt?.left ?? 0, top: vt?.top ?? 0, visibility: vt ? "visible" : "hidden" }}
+          className="fixed z-50 block w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card">
+          <span className="block font-semibold text-gold">{t.ten}{t.han && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}</span>
           <span className="mt-1 block leading-relaxed">{t.de_hieu}</span>
           {t.vi_du && <span className="mt-1 block text-fg-muted">{`${hd.c("vi_du")} `}{t.vi_du}</span>}
           {coTuDien(hd.en) && <Link href={d(`/tu-dien#${t.ma}`)} className="mt-1.5 block text-xs text-gold underline">{hd.c("xem_tu_dien")}</Link>}
-        </span>
+        </span>,
+        document.body,
       )}
-    </span>
+    </>
   );
 }
 
@@ -123,7 +151,7 @@ export function KhungGiaiNghia({ ds, moSan = false }: { ds: ThuatNgu[] | undefin
         {ds.map((t) => (
           <div key={t.ma}>
             <dt className="font-semibold text-fg">
-              {t.ten}{t.han && <span className="ml-1.5 font-normal text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{t.han}</span>}
+              {t.ten}{t.han && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}
             </dt>
             <dd className="leading-relaxed text-fg-muted">
               {t.de_hieu}{t.vi_du && <> <span className="text-fg-faint">{`${hd.c("vi_du")} `}{t.vi_du}</span></>}

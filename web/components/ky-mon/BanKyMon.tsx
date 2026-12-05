@@ -310,7 +310,7 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
           <span className="text-xs text-fg-muted">Hợp việc:</span>
           {hop.map((v) => (
             <button key={v.ma} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
-              className={cn("vung-cham min-h-11 rounded-full border px-3 text-xs sm:min-h-8 sm:px-2.5", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
+              className={cn("vung-cham min-h-8 rounded-full border px-2.5 text-xs", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
               {v.ten}
             </button>
           ))}
