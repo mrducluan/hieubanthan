@@ -53,7 +53,7 @@ def _chu(x):
 
 
 def test_loi_khong_phan_khong_hieu_chien():
-    cum_cam = json.loads((DATA / "tuvi_doi_song_kb.json").read_text("utf-8"))["cum_cam"]
+    cum_cam = __import__("app.kb.tuvi_doi_song_kb", fromlist=["x"]).cum_cam()
     sat = {m["y"] for _, m in sg.cac_muc(KB) if m.get("sat")}            # SX-C3: nghĩa sát nguyên văn — luật riêng `kiem_sat`
     for t in _chu(KB):
         if t in sat:

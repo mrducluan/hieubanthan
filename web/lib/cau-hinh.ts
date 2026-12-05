@@ -84,6 +84,9 @@ export const CAI_DAT: readonly CaiDat[] = [
   // HTT-2 H5: AI chỉ diễn đạt LẠI các hộp "Điểm giao thoa" đã ghép (bản tất định vẫn hiện), qua bộ kiểm chung; chỉ bản Việt.
   { khoa: "giao_thoa.dien_dat", nhom: "Điểm giao thoa", loai: "bat_tat", macDinh: false,
     ten: "AI diễn đạt lại hộp giao thoa", moTa: "Tắt = chỉ bản mẫu tất định. Bật = thêm một đoạn AI diễn đạt lại đúng các hộp đã ghép (không thêm dữ kiện; không qua kiểm thì không hiện), tốn lượt AI. Nên bật sau khi hộp giao thoa có ≥ 30 phiếu \"Đúng với mình\"." },
+  // NL-1 ý 4 (2026-12-05): đo câu tóm tắt chương Bát tự dựng từ hộp của lá số so với câu KB cũ (mã `….tom.hop.*` / `….tom.kb.*`).
+  { khoa: "luan_giai.tom_tat_hop.battu", nhom: "Luận giải toàn bộ", loai: "bat_tat", macDinh: true,
+    ten: "Bát tự: câu tóm tắt chương dựng từ lá số", moTa: "Bật = đầu mỗi chương nói điểm mạnh + chỗ dễ vấp của chính lá số, kèm khối \"mảng mạnh nhất / cần để tâm nhất\". Tắt = câu tóm tắt chung theo mức (bản cũ) — tắt vài tuần để có mốc so tỉ lệ \"Đúng với mình\" ở /quan-tri/hoc." },
   { khoa: "luan_giai.thu_sao", nhom: "Luận giải toàn bộ", loai: "bat_tat", macDinh: false, env: "LUAN_GIAI_THU_SAO",
     ten: "Thu Sao cho Luận giải toàn bộ", moTa: "Tắt = miễn phí thử nghiệm. Chưa đặt ở đây thì theo env LUAN_GIAI_THU_SAO." },
   // SAO-V: bật thu Sao TỪNG mảng (chạy thử Bản đồ con số trước). Mảng thu khi công tắc chung HOẶC công tắc mảng bật.

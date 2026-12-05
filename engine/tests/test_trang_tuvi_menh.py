@@ -11,7 +11,7 @@ from app.calc import tuvi_vi_tri as vt
 from app.kb import trang, trang_tuvi
 
 _DATA = Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
-_CUM = [c.lower() for c in json.loads((_DATA / "tuvi_doi_song_kb.json").read_text("utf-8"))["cum_cam"] if c != "khắc"]
+_CUM = [c.lower() for c in __import__("app.kb.tuvi_doi_song_kb", fromlist=["x"]).cum_cam() if c != "khắc"]
 _VONG = list(json.loads((_DATA / "tuvi_kb.json").read_text("utf-8"))["cung"])
 
 

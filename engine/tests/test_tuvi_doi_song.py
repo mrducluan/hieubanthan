@@ -31,8 +31,9 @@ MUC = {"thuan", "can_bang", "can_chu_dong"}
 # thuật ngữ: độ sáng, tên tứ hoá ("tiêu hoá", "văn hoá" là chữ thường, không tính), tam phương
 THUAT_NGU = re.compile(r"Miếu|Hãm|(?<!\w)[Hh]oá (?:Lộc|Quyền|Khoa|Kỵ)|(?<!\w)tự hoá|tam phương")
 # Cấm doạ / phán (mục 2.4) — so theo ranh giới âm tiết
-DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "đại hạn xấu", "khắc", "phá sản",
-       "ly hôn", "chết", "tai nạn", "hạn nặng"]
+# NL-1 (2026-12-05): Tầng 1 khoá cứng ở mọi chỗ; Tầng 2 (khắc, ly hôn, tai nạn, đại hạn xấu…) kiểm vị trí bằng
+# `doi_song_khuon.kiem_tang_2`.
+DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "phá sản", "chết"]
 BENH = ["bệnh", "ung thư", "tiểu đường", "cao huyết áp", "tăng huyết áp", "sẽ ốm", "đột quỵ", "viêm", "khối u", "sẽ bị", "bạn có bị",
         "trầm cảm", "suy thận", "xơ gan"]
 _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_60.json").read_text("utf-8"))["cases"]
@@ -198,8 +199,10 @@ def test_khong_thuat_ngu_trong_hop_va_tom_tat(bc):
 
 
 def test_khong_cum_cam_khong_doa(bc):
-    cum = kb.cum_cam()
+    from app.luangiai import doi_song_khuon as kh
+    cum = [*kb.cum_giong_ai(), *kb.cam_an_toan()]          # NL-1: Tầng 3 + Tầng 1 chặn mọi chỗ
     assert len(cum) >= 20
+    assert not kh.kiem_tang_2(bc), kh.kiem_tang_2(bc)[:3]  # Tầng 2 chỉ đúng chỗ
     for s in _chu(bc):
         assert not kb.tim_cum_cam(s, cum), (kb.tim_cum_cam(s, cum), s)
         assert not kb.tim_cum_cam(s, DOA), s
@@ -309,14 +312,14 @@ def test_kb_phu_du():
 def test_kb_loi_van_sach():
     """Mọi câu KB không chứa cụm cấm của chính nó, không doạ, không tên bệnh."""
     d = kb._d()
-    cum = kb.cum_cam()
+    cum = [*kb.cum_giong_ai(), *kb.cam_an_toan()]    # NL-1: KB được dùng Tầng 2 (vị trí kiểm ở báo cáo)
 
     def chuoi(x):
         if isinstance(x, str):
             yield x
         elif isinstance(x, dict):
             for k, v in x.items():
-                if k not in ("cum_cam", "_nguon", "source"):
+                if k not in ("cum_cam", "cum_giong_ai", "cam_an_toan", "tang_2", "_nguon", "source"):
                     yield from chuoi(v)
         elif isinstance(x, list):
             for v in x:

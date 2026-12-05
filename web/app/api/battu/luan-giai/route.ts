@@ -5,6 +5,7 @@ import { z } from "zod";
 import { LaSoVao } from "@/lib/la-so-vao";
 import { luanGiaiCoSao } from "@/lib/luan-giai-sao";
 import { themHocLuanGiai } from "@/lib/hoc-tuvi";
+import { layCauHinh } from "@/lib/cau-hinh";
 
 const Input = z.object({ la_so: LaSoVao }).strict();
 
@@ -12,6 +13,10 @@ const Input = z.object({ la_so: LaSoVao }).strict();
 export const maxDuration = 60;
 
 export function POST(req: Request) {
-  return luanGiaiCoSao(req, Input, "/v1/battu/luan-giai", "battu", undefined,
-    () => themHocLuanGiai({ loai: "doi_song", tienTo: "ds.bt." }));
+  // NL-1 ý 4: công tắc quản trị chọn câu tóm tắt chương (dựng từ hộp · câu KB cũ) — không tính vào khoá "đã mở hôm nay".
+  return luanGiaiCoSao(req, Input, "/v1/battu/luan-giai", "battu", undefined, async () => {
+    const [hoc, hop] = await Promise.all([themHocLuanGiai({ loai: "doi_song", tienTo: "ds.bt." }),
+      layCauHinh<boolean>("luan_giai.tom_tat_hop.battu").catch(() => true)]);
+    return { ...hoc, tom_tat_kieu: hop === false ? "kb" : "hop" };
+  });
 }

@@ -38,6 +38,8 @@ su_nghiep, tai_chinh, hoc_tap, suc_khoe (tinh thần), ban_be_xa_hoi, cuoc_song`
 4. **Cấm** (test chặn): "bạn sẽ", "chắc chắn sẽ", "định mệnh", "số phận", "không thể tránh",
    "bẩm sinh", "vốn dĩ", "lời nguyền", "xui xẻo", "tai hoạ", "chết", "phá sản"… Không dự đoán
    sự kiện, không khuyên đầu tư cụ thể, không nói về bệnh.
+   NL-1 (CLAUDE.md): mặt tối viết thẳng, cụ thể theo hành vi — không nhạt kiểu "ai cũng đúng"; từ Tầng 2
+   (`tuvi_doi_song_kb.json` → `tang_2`) chỉ trong thân mục có việc nên làm; "vật phẩm" không bao giờ gợi ý mua.
 5. **Cụ thể hơn chung chung.** Phép thử: câu này có mô tả SAI một người nào không? Nếu
    không sai với ai → viết lại. Gợi ý phải là một việc làm được trong tuần này.
 6. **Không sao chép sách.** Viết lại bằng lời mình; tên mũi tên/thuật ngữ phổ biến được
