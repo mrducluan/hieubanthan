@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import random
+import re
 
 import pytest
 
@@ -23,7 +24,8 @@ XEM = dt.date(2026, 12, 5)
 
 
 def _bc(nam, thang, ngay, gio, gt="nam", **kw):
-    kw.setdefault("tom_tat_kieu", "hop")      # pilot: chỉ bài Luận giải toàn bộ (`toan_bo.battu`) dùng "hop"
+    kw.setdefault("tom_tat_kieu", "hop")
+    kw.setdefault("tom_nho", True)            # như `toan_bo.battu`: bài cho cha mẹ đọc hộ dùng `tom_tat_nho`      # pilot: chỉ bài Luận giải toàn bộ (`toan_bo.battu`) dùng "hop"
     return bds.lap({"lich": dt.datetime(nam, thang, ngay, gio, 0), "gioi_tinh": gt}, ngay_xem=XEM, **kw)
 
 
@@ -32,7 +34,8 @@ def test_ba_tang_tach_rieng_va_hop_lai():
     ai, an, t2 = kds.cum_giong_ai(), kds.cam_an_toan(), kds.tang_2()
     assert {"hành trình", "năng lượng vũ trụ", "chìa khoá vàng"} <= set(ai)
     assert {"phá sản", "chết", "định mệnh", "bạn sẽ"} <= set(an)
-    assert {"khắc", "ly hôn", "hao tài", "tai nạn", "kiện tụng", "thế xấu", "hai lần đò"} <= set(t2)
+    assert {"khắc", "hình khắc", "ly hôn", "tai nạn", "kiện tụng", "thế xấu", "hai lần đò"} <= set(t2)
+    assert not ({"xung khắc", "hao tài", "chịu thiệt"} & set(kds.cum_cam_ai()))   # NL-1b: lời thường, mở mọi chỗ
     assert not (set(ai) & set(an)) and not (set(an) & set(t2)) and not (set(ai) & set(t2))
     assert kds.cum_cam() == list(dict.fromkeys([*ai, *an]))           # chặn mọi chỗ
     assert kds.cum_cam_ai() == list(dict.fromkeys([*ai, *an, *t2]))   # chỗ không xét được vị trí: hợp ba tầng
@@ -84,7 +87,7 @@ def _bao(hop: dict, **c) -> dict:
 
 
 _HOP_DU = {"loai": "luu_y", "tieu_de": "Tiền dễ ra vì bạn bè", "ma_mau": "ds.bt.tien_bac.x.vap",
-           "noi_dung": "Thế lá số dễ hao tài khi góp vốn miệng.", "can_cu": ["Kiếp Tài lộ can tháng"],
+           "noi_dung": "Thế lá số dễ vướng kiện tụng khi góp vốn miệng.", "can_cu": ["Kiếp Tài lộ can tháng"],
            "huong_xu_ly": "Nên ghi giấy mọi khoản góp vốn."}
 
 
@@ -95,7 +98,7 @@ def test_tang_2_trong_than_hop_du_dieu_kien_thi_duoc():
 @pytest.mark.parametrize("sua,bao", [
     ({"can_cu": []}, "hop.noi_dung"),                                   # thiếu căn cứ
     ({"huong_xu_ly": ""}, "hop.noi_dung"),                              # thiếu việc nên làm
-    ({"tieu_de": "Dễ hao tài vì bạn bè"}, "hop.tieu_de"),               # tiêu đề
+    ({"tieu_de": "Dễ kiện tụng vì bạn bè"}, "hop.tieu_de"),               # tiêu đề
 ])
 def test_tang_2_sai_cho_trong_hop(sua, bao):
     loi = kh.kiem_tang_2(_bao({**_HOP_DU, **sua}))
@@ -103,7 +106,7 @@ def test_tang_2_sai_cho_trong_hop(sua, bao):
 
 
 @pytest.mark.parametrize("c,bao", [
-    ({"tom_tat": "Mảng này dễ hao tài."}, "chuong.tom_tat"),
+    ({"tom_tat": "Mảng này dễ kiện tụng."}, "chuong.tom_tat"),
     ({"doan": ["Năm sau dễ ly hôn nếu không nói chuyện."]}, "chuong.doan"),
     ({"vai_doc": "cha_me"}, "hop.noi_dung"),                            # bài cho cha mẹ đọc hộ: không đâu cả
 ])
@@ -118,6 +121,16 @@ def test_khac_phuc_khong_phai_tang_2():
     assert nl1.co_tang_2("Dễ có người thứ ba nếu thiếu ranh giới.") == ["người thứ ba"]
 
 
+def test_nl1b_ba_tu_thuong_khong_con_la_tang_2():
+    """Chủ dự án 2026-12-05: "xung khắc", "hao tài", "chịu thiệt" dùng được ở mọi chỗ; "khắc" trần, "hình khắc" vẫn kiểm vị trí."""
+    assert nl1.co_tang_2("Dễ xung khắc quan điểm, hao tài hoặc chịu thiệt khi làm miệng.") == []
+    from app.kb import sach_ghi
+    assert "chịu thiệt" not in sach_ghi._CAM_CUM and "sa sút" in sach_ghi._CAM_CUM   # lời tóm sách cũng thôi chặn
+    assert kh.kiem_tang_2(_bao(dict(_HOP_DU), tom_tat="Mảng này dễ hao tài, dễ xung khắc và chịu thiệt.")) == []
+    assert nl1.co_tang_2("Hai tuổi khắc nhau.") == ["khắc"]
+    assert set(nl1.co_tang_2("Sách ghi hình khắc người thân.")) == {"khắc", "hình khắc"}
+
+
 def test_cho_muon_chuong_giu_cau_kb():
     """Hỏi đáp, Chân dung, Nhà Tôi gọi `lap` không truyền kiểu → câu KB (câu từ hộp chỉ ở bài Luận giải toàn bộ)."""
     bc = bds.lap({"lich": dt.datetime(1988, 10, 24, 14, 0), "gioi_tinh": "nu"}, ngay_xem=XEM)
@@ -129,7 +142,7 @@ def test_cho_muon_chuong_giu_cau_kb():
 
 def test_bo_loc_luc_chay_bo_hop_va_doan_sai_cho():
     bc = _bao({**_HOP_DU, "can_cu": []}, doan=["Đoạn đầu.", "Năm sau dễ ly hôn."])
-    bc["cot_loi"] = [{**_HOP_DU, "tieu_de": "Dễ hao tài"}]
+    bc["cot_loi"] = [{**_HOP_DU, "tieu_de": "Dễ kiện tụng"}]
     assert kh.chan_tang_2(bc) == 3
     assert bc["chuong"][0]["hop"] == [] and bc["chuong"][0]["doan"] == ["Đoạn đầu."] and bc["cot_loi"] == []
     ok = _bao(dict(_HOP_DU))
@@ -217,16 +230,46 @@ def test_tre_duoi_16_giu_cau_kb_khong_tuong_phan_khong_tang_2():
     assert not next(c for c in bc["chuong"] if c["ma"] == "tong_quan").get("tuong_phan")
     assert all(".tom.kb." in c["tom_kc"]["ma_mau"] for c in bc["chuong"] if c.get("tom_kc"))
     assert kh.kiem_tang_2(bc) == []
+    # NL-1 đợt 2b: bài cho cha mẹ đọc hộ dùng `tom_tat_nho` — nói về "con", viết cho cha mẹ, không phải câu của người lớn
+    for c in bc["chuong"]:
+        if c.get("tom_kc"):
+            assert c["tom_tat"] == bkb.tom_tat(c["ma"], c["muc"], nho=True)
+            if bkb._lay("tom_tat_nho", c["ma"], c["muc"]):
+                assert "con" in c["tom_tat"].lower().split() and c["tom_tat"] != bkb.tom_tat(c["ma"], c["muc"])
+    lon = _bc(1988, 10, 24, 14, "nu", tom_tat_kieu="kb")
+    assert all(c["tom_tat"] == bkb.tom_tat(c["ma"], c["muc"]) for c in lon["chuong"] if c.get("tom_kc"))
+    # nơi mượn chương (hỏi đáp, Chân dung…) gọi `lap` không bật `tom_nho` → giữ câu chung, không lẫn "con" vào lời xưng "bạn"
+    muon = bds.lap({"lich": dt.datetime(2016, 5, 10, 9, 0), "gioi_tinh": "nam"}, ngay_xem=XEM)
+    assert all(c["tom_tat"] == bkb.tom_tat(c["ma"], c["muc"]) for c in muon["chuong"] if c.get("tom_kc"))
+
+
+def test_tom_tat_nho_du_o_gon_va_sach():
+    """`tom_tat_nho` (vi + en): đủ ô cho mọi chương có câu KB trừ Tình cảm (trẻ < 16 không có chương này), ≤ 35 từ
+    (gọn trên điện thoại), không Tầng 1 / 2 / 3, không lời vợ chồng – làm ăn."""
+    from app import ngon_ngu
+    from app.kb import nap
+    for ng in ("vi", "en"):
+        with ngon_ngu.dung(ng):
+            d = nap.doc("battu_doi_song_kb.json")
+            tt, nho = d["tom_tat"], d["tom_tat_nho"]
+            assert set(nho) == set(tt) - {"tinh_cam"}, ng
+            for ch, m in nho.items():
+                assert set(m) == {"thuan", "can_bang", "can_chu_dong"}, (ng, ch)
+                for muc, s in m.items():
+                    assert len(s.split()) <= 35, (ng, ch, muc, len(s.split()))
+                    if ng == "vi":
+                        assert not nl1.co_tang_2(s) and not kds.tim_cum_cam(s, kds.cum_cam()), (ch, muc, s)
+                        assert not re.search(r"vợ|chồng|người ấy|hôn nhân|đối tác|hùn hạp|sếp", s), (ch, muc, s)
 
 
 def test_kb_tom_tat_khong_co_tang_2():
     """Câu tóm tắt KB (Bát tự + Tử vi) hiện ở đầu chương — không mang từ Tầng 2."""
     from app.kb import nap
     for tep in ("battu_doi_song_kb.json", "tuvi_doi_song_kb.json"):
-        tt = nap.doc(tep).get("tom_tat") or {}
-        for ch, m in tt.items():
-            for muc, s in (m or {}).items():
-                assert not nl1.co_tang_2(s), (tep, ch, muc, s)
+        for khoa in ("tom_tat", "tom_tat_nho"):
+            for ch, m in (nap.doc(tep).get(khoa) or {}).items():
+                for muc, s in (m or {}).items():
+                    assert not nl1.co_tang_2(s), (tep, khoa, ch, muc, s)
 
 
 def test_ban_anh_cung_hop_cung_ma():

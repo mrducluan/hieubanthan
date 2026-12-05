@@ -192,7 +192,12 @@ def van_han_loi(*khoa: str) -> dict | None:
     return {k: _chuoi(m.get(k)) for k in VAN_HAN_KHOA} if m else None
 
 
-def tom_tat(chuong: str, muc: str) -> str | None:
+def tom_tat(chuong: str, muc: str, nho: bool = False) -> str | None:
+    """`nho` (TUOI-16, bài cho cha mẹ đọc hộ): lời `tom_tat_nho` nói về con, viết cho cha mẹ; thiếu ô thì về câu chung."""
+    if nho:
+        t = _chuoi(_lay("tom_tat_nho", chuong, muc))
+        if t:
+            return t
     return _chuoi(_lay("tom_tat", chuong, muc))
 
 

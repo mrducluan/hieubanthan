@@ -3,7 +3,8 @@
 
 - Tầng 3 `cum_giong_ai` + Tầng 1 `cam_an_toan` (KB `tuvi_doi_song_kb.json`, cộng danh sách riêng của Kinh Dịch / Phong thuỷ):
   chặn ở MỌI chỗ.
-- Tầng 2 `tang_2` (khắc, ly hôn, hao tài, tai nạn, kiện tụng, thế xấu…): được nói nhưng máy KIỂM VỊ TRÍ — chỉ trong thân
+- Tầng 2 `tang_2` (khắc, hình khắc, ly hôn, tai nạn, kiện tụng, thế xấu…; "xung khắc", "hao tài",
+  "chịu thiệt" đã rời danh sách — chủ dự án 2026-12-05: lời thường, không hù doạ): được nói nhưng máy KIỂM VỊ TRÍ — chỉ trong thân
   một hộp có căn cứ (`can_cu`) và việc nên làm (`huong_xu_ly`), người đọc từ 16 tuổi; không ở tiêu đề chương / hộp, câu tóm
   tắt, thân bài, "Điều quan trọng nhất" (tiêu đề), khung "Cần lưu ý" (tên mảng). Luật ở `doi_song_khuon.kiem_tang_2`.
 - "Vật phẩm": chữ trần đã mở (nói về đồ vật trong nhà, tập quán). Vẫn chặn mọi lời GỢI Ý MUA / sắm / thỉnh vật phẩm và

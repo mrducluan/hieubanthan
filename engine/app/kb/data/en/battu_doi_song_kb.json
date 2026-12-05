@@ -1450,6 +1450,48 @@
    "can_chu_dong": "Your outside environment can wear you out; choose the people you work with carefully and keep boundaries."
   }
  },
+ "tom_tat_nho": {
+  "tong_quan": {
+   "thuan": "Your child has a bright, adaptable foundation; a steady daily routine lets their natural strengths blossom.",
+   "can_bang": "Your child blends clear strengths with areas still growing; patient, consistent guidance helps them thrive.",
+   "can_chu_dong": "Your child is sensitive or strong-willed; calm listening and predictable routines help them settle in smoothly."
+  },
+  "ngu_hanh": {
+   "thuan": "Your child's elements are well balanced; regular sleep, meals, and active play keep their energy steady.",
+   "can_bang": "One element leans slightly higher; balancing study time with outdoor play and rest will help noticeably.",
+   "can_chu_dong": "Your child's elements lean unevenly; protect early bedtimes and avoid heavy academic pressure too soon."
+  },
+  "su_nghiep": {
+   "thuan": "Long-term aptitudes point toward healthy independence; broad hands-on skills early on will serve them well.",
+   "can_bang": "Future work strengths grow through steady habits; nurturing patience and teamwork now is the best investment.",
+   "can_chu_dong": "Your child responds best to clear, gentle coaching rather than pressure; practice small achievable goals first."
+  },
+  "tien_bac": {
+   "thuan": "Your child shows good sense with belongings and allowance; teaching simple saving habits early will pay off.",
+   "can_bang": "Your child can be impulsive with wants; guiding them to pause and choose priorities builds lasting habits.",
+   "can_chu_dong": "Introduce simple budgeting and caring for belongings early instead of saying yes to every instant wish."
+  },
+  "gia_dinh": {
+   "thuan": "Your child bonds warmly with family; a supportive home atmosphere is their strongest anchor.",
+   "can_bang": "Your child cares deeply yet may keep feelings inside; gentle check-ins help them open up.",
+   "can_chu_dong": "Your child has a distinct will and may withdraw under harsh scolding; calm conversation builds lasting trust."
+  },
+  "hoc_tap": {
+   "thuan": "Your child picks up ideas quickly with good focus; encourage curiosity alongside steady reading habits.",
+   "can_bang": "Your child learns best when lessons make sense rather than by rote; break tasks down in a quiet study space.",
+   "can_chu_dong": "Overpacked schedules drain focus fast; prioritize solid fundamentals and praise effort over grades alone."
+  },
+  "suc_khoe": {
+   "thuan": "Your child's baseline vitality is steady; outdoor activity and consistent bedtimes support smooth growth.",
+   "can_bang": "Energy follows sleep and meal rhythms closely; trim evening screen time for deeper rest.",
+   "can_chu_dong": "Your child tires more easily when routines shift; keep regular meals, warm sleep habits, and routine checkups."
+  },
+  "quan_he": {
+   "thuan": "Your child makes friends easily and is well liked; group play and shared activities let that grow naturally.",
+   "can_bang": "Your child prefers a few close friends to a crowd; no need to push sociability, just know who they spend time with.",
+   "can_chu_dong": "Your child may give in to friends or withdraw in groups; teach them how to say no and ask about their friends each week."
+  }
+ },
  "cau_tu_soi": {
   "ngu_hanh": "When do you feel full of energy, when do you feel drained, and what are you doing at those times?",
   "cuoc_doi": "Looking back over the past ten years, what do you want to keep and what do you want to drop in the next ten?",

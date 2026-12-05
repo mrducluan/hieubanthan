@@ -1563,7 +1563,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
-    # NL-1: Tầng 2 (khắc, ly hôn, hao tài…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
+    # NL-1: Tầng 2 (khắc, ly hôn, tai nạn…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
     _nl = {"cot_loi": cot_loi, "chuong": ds, **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem))}
     kh.chan_tang_2(_nl)
     cot_loi = _nl["cot_loi"]

@@ -25,7 +25,7 @@ MUC = ("hop", "binh_hoa", "can_dung_hoa")
 CUNG = ("Mệnh", "Huynh Đệ", "Phu Thê", "Tử Nữ", "Tài Bạch", "Tật Ách", "Thiên Di", "Nô Bộc", "Quan Lộc",
         "Điền Trạch", "Phúc Đức", "Phụ Mẫu")
 TU_DOA = ("không nên lấy nhau", "đại kỵ", "chia tay", "báo động", "nguy hiểm", "giải hạn", "vật phẩm", "bùa",
-          "phá sản", "tai nạn", "bệnh", "chết", "tuyệt đối", "ly hôn", "tan vỡ", "xung khắc")
+          "phá sản", "tai nạn", "bệnh", "chết", "tuyệt đối", "ly hôn", "tan vỡ")   # "xung khắc" đã mở (NL-1b, 2026-12-05)
 MA_MAU = re.compile(r"^[a-z0-9_.+-]{3,60}$")
 
 
