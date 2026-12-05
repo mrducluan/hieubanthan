@@ -53,10 +53,20 @@ Kết luận mỗi tuyên bố đúng một trong ba: **ĐÚNG** (kèm phép đo
 Job `e2e` tải artifact `anh-chup-trang` (23 trang chính, 390 + 1280px, có `index.html`):
 
 ```bash
+T="${TMPDIR:-$(mktemp -d)}"   # dùng thư mục tạm của phiên, không ghi /tmp chung
 RUN=$(gh api "repos/mrducluan/hieubanthan/actions/runs?head_sha=<head>&per_page=20" --jq '.workflow_runs[] | select(.name=="e2e") | .id' | head -1)
 ID=$(gh api "repos/mrducluan/hieubanthan/actions/runs/$RUN/artifacts" --jq '.artifacts[] | select(.name=="anh-chup-trang") | .id')
-gh api "repos/mrducluan/hieubanthan/actions/artifacts/$ID/zip" > /tmp/anh.zip && unzip -oq /tmp/anh.zip -d /tmp/anh-chup
+gh api "repos/mrducluan/hieubanthan/actions/artifacts/$ID/zip" > "$T/anh.zip" && unzip -oq "$T/anh.zip" -d "$T/anh-chup"
 ```
+
+Tải hỏng (phiên cloud: proxy chặn máy chủ lưu artifact của GitHub) → **chụp tại chỗ** trên bản PR, cùng spec với CI:
+
+```bash
+cd <worktree>/web && npm ci && PATH=<repo>/engine/.venv/bin:$PATH npx playwright test e2e/anh-chup.spec.ts
+# ảnh ở <worktree>/web/anh-chup/{390,1280}/*.jpg + index.html
+```
+
+Không tải được và không chụp được → ghi giao diện là CHƯA ĐO, không kết luận ĐÚNG.
 
 Mở ảnh của các trang mà diff đụng tới (Read đọc được ảnh). Tìm: chữ tràn / bị cắt, nút chồng nhau, khoảng trống lớn,
 chữ Hán hiện ô vuông, màu đỏ cho mức xấu (dự án cấm), ảnh khác hẳn mô tả PR.

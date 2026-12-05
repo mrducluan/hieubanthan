@@ -2,7 +2,11 @@
 
 Golden đầu ra đóng băng đồng hồ bằng cách thay tên `datetime` CẤP MODULE của các module `app.*` (tests/_dau_ra.dong_bang).
 Hàm nào tự `import datetime` BÊN TRONG thân rồi gọi `.now()` / `.today()` thì đọc đồng hồ thật, bộ đóng băng không với tới:
-golden đổi theo ngày chạy (CD-C3: `config.hom_nay_vn` làm golden Thần số hỏng khi sang tháng). Cửa: cấm mẫu đó trong `app/`.
+golden đổi theo ngày chạy (CD-C3: `config.hom_nay_vn` làm golden Thần số hỏng khi sang tháng). Riêng `config.hom_nay_vn`, sau
+CD-C3 bộ đóng băng thay luôn cả hàm (tests/_dau_ra.py) — cửa này giữ cho MỌI hàm khác trong `app/` không lặp lại lỗi đó.
+
+Phạm vi (cố ý): chỉ lời gọi qua tên `datetime` / `date` import trong hàm. Không bắt `time.time()` (engine dùng hợp lệ để đo
+thời gian, hạn mức — bộ đóng băng cũng không thay), không bắt gán bí danh rồi gọi (`x = datetime; x.now()`).
 """
 from __future__ import annotations
 
