@@ -54,11 +54,12 @@
 | TikTok | Hiểu Bản Thân · Hieuban | câu ngắn | hieuban.com |
 | YouTube | Hiểu Bản Thân (Hieuban) | câu đầy đủ ở "Giới thiệu" + link "Trang web" | hieuban.com |
 | X | Hiểu Bản Thân (Hieuban) | câu ngắn | hieuban.com |
-| LinkedIn **Company Page** (nên tạo) | Hiểu Bản Thân (Hieuban) | câu đầy đủ; ngành "Online Media / Internet Publishing" | hieuban.com |
+| LinkedIn Company Page `linkedin.com/company/hieuban` (đã tạo) | Hiểu Bản Thân (Hieuban) | câu đầy đủ; ngành "Online Media / Internet Publishing" | hieuban.com |
 | Zalo OA (nếu có) | Hiểu Bản Thân (Hieuban) | câu ngắn | hieuban.com |
 
-Sau khi tạo LinkedIn Company Page: đặt env `MXH_LINKEDIN` = link trang công ty (**không** dán link hồ sơ cá nhân vào
-`MXH_LINKEDIN` — hồ sơ cá nhân đã nằm ở Person Đức Luân).
+LinkedIn Company Page `https://www.linkedin.com/company/hieuban/` đã nằm sẵn trong code (`MXH_MAC_DINH` ở
+`web/lib/van-hanh.ts` → `sameAs` tổ chức + nút chân trang); env `MXH_LINKEDIN` chỉ để ghi đè. Hồ sơ cá nhân
+`https://www.linkedin.com/in/luan-duc-7a0544454/` nằm ở Person Đức Luân (`web/lib/chuyen-gia.ts`) — **không** vào `MXH_LINKEDIN`.
 
 Ảnh đại diện: dùng đúng một logo (`docs/brand/Hieuban-Brand-Kit.zip`, avatar 512) ở mọi kênh.
 
@@ -73,7 +74,7 @@ Nguồn độc lập = nơi **không phải anh tự đăng**. Kênh mạng xã 
 
 1. **Đăng ký kinh doanh thật** (cổng đăng ký doanh nghiệp + các trang tra mã số thuế tự có bản ghi) — nguồn mạnh nhất ở
    Việt Nam. Có rồi thì đặt `THONG_TIN_CHU_SO_HUU`, `THONG_TIN_MA_SO`, `THONG_TIN_DIA_CHI` và thêm link trang tra cứu vào
-   `THUC_THE_SAME_AS`. **Lưu ý:** site + URL LinkedIn đang ghi "Hieu Ban Co Ltd"; nếu chưa có công ty đăng ký thì đây là dữ
+   `THUC_THE_SAME_AS`. **Lưu ý:** site đang ghi "Hieu Ban Co Ltd"; nếu chưa có công ty đăng ký thì đây là dữ
    kiện Google không đối chiếu được — chốt pháp nhân rồi dùng ĐÚNG tên đăng ký ở mọi nơi.
 2. **Google Business Profile** tên "Hiểu Bản Thân (hieuban.com)" → env `MXH_GOOGLE`. Thêm **Bing Places** (Copilot và
    ChatGPT tìm kiếm dựa vào Bing).

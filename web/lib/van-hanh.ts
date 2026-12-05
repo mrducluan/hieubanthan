@@ -27,6 +27,11 @@ const v = (k: string) => (process.env[k] ?? "").trim() || null;
 /** Thông tin chủ dự án đã công bố (2026-10-08). */
 export const DON_VI_MAC_DINH = { ten: "Hieu Ban Co Ltd", email: "contact@hieuban.com" } as const;
 
+/** Kênh chủ dự án đã gửi (ENT-1, 2026-12-05) — env cùng tên vẫn ghi đè. */
+export const MXH_MAC_DINH: Record<string, string> = {
+  MXH_LINKEDIN: "https://www.linkedin.com/company/hieuban/",
+};
+
 export function vanHanh(): VanHanh {
   const email = v("THONG_TIN_EMAIL") ?? DON_VI_MAC_DINH.email;
   const mxh: [string, string][] = [
@@ -46,7 +51,7 @@ export function vanHanh(): VanHanh {
     dienThoai: v("THONG_TIN_DIEN_THOAI"),
     boCongThuong: v("THONG_TIN_BO_CONG_THUONG_URL"),
     thucTheSameAs: dsLinkHttps(v("THUC_THE_SAME_AS")),
-    mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k); return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
+    mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k) ?? MXH_MAC_DINH[k] ?? null; return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
   };
 }
 
