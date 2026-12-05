@@ -19,9 +19,9 @@ const VIEC: { ma: ViecKM; ten: string }[] = [
 ];
 const utcMay = () => Math.round((-new Date().getTimezoneOffset() / 60) * 4) / 4;
 
-async function layNgay(than: object): Promise<NgayKM | null> {
+async function layNgay(than: object, signal?: AbortSignal): Promise<NgayKM | null> {
   try {
-    const r = await fetch("/api/ky-mon/ngay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(than) });
+    const r = await fetch("/api/ky-mon/ngay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(than), signal });
     const j = r.ok ? ((await r.json()) as NgayKM) : null;
     return j?.gio ? j : null;
   } catch { return null; }
@@ -30,15 +30,22 @@ async function layNgay(than: object): Promise<NgayKM | null> {
 export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
   const [viec, setViec] = useState<ViecKM>("gap_go");
   const [n, setN] = useState<NgayKM | null>(null);
+  const [dangTai, setDangTai] = useState(false);
   const [hong, setHong] = useState(false);
   useEffect(() => {
-    let song = true;
-    void layNgay({ ngay, viec, utc: 7 }).then((j) => { if (!song) return; if (j) setN(j); else setHong(true); });
-    return () => { song = false; };
+    const ctrl = new AbortController();
+    setDangTai(true);
+    setHong(false);
+    void layNgay({ ngay, viec, utc: 7 }, ctrl.signal).then((j) => {
+      if (ctrl.signal.aborted) return;
+      setDangTai(false);
+      if (j) setN(j); else setHong(true);
+    });
+    return () => ctrl.abort();
   }, [ngay, viec]);
   if (hong && !n) return null;
   return (
-    <section aria-labelledby="km-theo-ngay" className="mt-8 rounded-2xl border border-line/70 p-5" data-testid="ky-mon-theo-ngay">
+    <section aria-labelledby="km-theo-ngay" aria-busy={dangTai} className="mt-8 rounded-2xl border border-line/70 p-5" data-testid="ky-mon-theo-ngay">
       <h2 id="km-theo-ngay" className="text-xl">Giờ và hướng theo việc ngày {nhan}</h2>
       <p className="mt-1 text-sm text-fg-muted">Ngày đã chọn rồi thì chọn tiếp giờ và hướng, theo bàn Kỳ Môn của từng canh giờ (giờ Việt Nam).</p>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Việc định làm">
