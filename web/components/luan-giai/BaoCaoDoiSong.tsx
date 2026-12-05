@@ -338,7 +338,10 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   }, [onCuoi, mo]);
   return (
     <section id={`lg-${c.ma}`} aria-labelledby={`lg-tieu-de-${c.ma}`} data-mo={mo ? "1" : "0"}
-      className={cn("scroll-mt-32 rounded-2xl transition-colors lg:scroll-mt-24", mo ? "pb-8" : "border border-line/60 bg-surface/30 p-4 sm:p-5 print:border-0 print:p-0")}
+      // NL-1 đợt 2b: thẻ chương đang gập có vạch màu theo MỨC chương (cùng bảng màu chip mức) — lướt mục lục là thấy
+      // chương nào thuận, chương nào cần lưu ý. Chỉ trang trí: mức vẫn đọc được bằng chữ ở chip cạnh tiêu đề.
+      data-gap-muc={!mo && c.muc ? c.muc : undefined}
+      className={cn("scroll-mt-32 rounded-2xl transition-colors lg:scroll-mt-24", mo ? "pb-8" : "chuong-gap border border-line/60 bg-surface/30 p-4 sm:p-5 print:border-0 print:p-0")}
       data-testid={`lg-chuong-${c.ma}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <h3 id={`lg-tieu-de-${c.ma}`} className="min-w-0 font-serif text-2xl">
