@@ -416,6 +416,8 @@ def lop_doi_thuong(bc: dict) -> list[str]:
         ra.extend([r.get("ten", ""), r.get("luu_y") or "", r.get("viec") or "", r.get("ranh_gioi") or ""])
     for c in bc.get("chuong") or []:
         ra.extend([c.get("tieu_de", ""), c.get("tom_tat") or "", c.get("cau_tu_soi") or ""])
+        for m in ((c.get("tuong_phan") or {}).get(k) for k in ("manh", "can_tam")):     # NL-1 ý 2
+            ra.append((m or {}).get("diem") or "")
         for h in c.get("hop", []):
             _hop(h)
         for h in (c.get("goc_nhin_khac") or {}).get("y") or []:     # TV-YBS: khung "Góc nhìn khác"
@@ -426,21 +428,108 @@ def lop_doi_thuong(bc: dict) -> list[str]:
 
 
 def cum_cam_chung() -> list[str]:
-    """Hợp các danh sách `cum_cam` của mọi KB đời sống (Tử vi, Kinh Dịch, Phong thuỷ) — một bộ test giọng văn cho mọi mảng."""
+    """NL-1: Tầng 3 (giọng AI) + Tầng 1 (khoá cứng) của mọi KB đời sống (Tử vi, Kinh Dịch, Phong thuỷ) — chặn ở MỌI chỗ.
+    Tầng 2 không nằm ở đây: nó được nói có điều kiện, máy kiểm VỊ TRÍ (`kiem_tang_2`)."""
     from app.kb import kinhdich_doi_song_kb, phongthuy_doi_song_kb, tuvi_doi_song_kb  # noqa: PLC0415
-    ds: list[str] = []
-    for c in [*tuvi_doi_song_kb.cum_cam(), *kinhdich_doi_song_kb.cum_cam(), *phongthuy_doi_song_kb.cum_cam()]:
-        if c not in ds:
-            ds.append(c)
-    return ds
+    return list(dict.fromkeys([*tuvi_doi_song_kb.cum_giong_ai(), *tuvi_doi_song_kb.cam_an_toan(),
+                               *kinhdich_doi_song_kb.cum_cam_cung(), *phongthuy_doi_song_kb.cum_cam_cung()]))
 
 
 # Tên chỉ số / thuật ngữ trùng chữ với cụm giọng AI nhưng là tên riêng của mảng (không phải giọng văn) — được phép.
 NGOAI_LE = {"thanso": ("sứ mệnh",)}
 
 
+def _hop_du_dieu_kien(h: dict) -> bool:
+    """NL-1 Tầng 2: thân hộp nói được từ nặng khi hộp có căn cứ (thế lá số / sách) VÀ việc nên làm."""
+    return bool([c for c in h.get("can_cu") or [] if c]) and bool((h.get("huong_xu_ly") or "").strip())
+
+
+def _cho_tang_2(bc: dict):
+    """(vị trí, chuỗi, được phép) cho mọi chuỗi lớp đời thường — một nguồn cho bộ kiểm (`kiem_tang_2`) và bộ lọc lúc chạy."""
+    tre = bc.get("vai_doc") == "cha_me"           # TUOI-16: bài cho cha mẹ đọc hộ — Tầng 2 không ở đâu cả
+
+    def hop(h: dict, noi: str):
+        yield f"{noi}.tieu_de", h.get("tieu_de", ""), False
+        duoc = not tre and _hop_du_dieu_kien(h)
+        yield f"{noi}.noi_dung", h.get("noi_dung", ""), duoc
+        yield f"{noi}.huong_xu_ly", h.get("huong_xu_ly") or "", duoc
+        yb = h.get("y_bo_sung") or {}       # TV-YBS: ý bổ sung mang việc nên làm riêng (`viec`) + căn cứ của hộp chứa nó
+        duoc_yb = not tre and bool([c for c in h.get("can_cu") or [] if c]) and bool((yb.get("viec") or "").strip())
+        yield f"{noi}.y_bo_sung", f"{yb.get('noi_dung') or ''} {yb.get('viec') or ''}", duoc_yb
+
+    for k in ("ket_luan", "tom_tat", "cau_tu_soi", "ket"):
+        if isinstance(bc.get(k), str):
+            yield k, bc[k], False
+    for h in bc.get("cot_loi") or []:
+        yield from hop(h, "cot_loi")
+    for h in bc.get("hop") or []:
+        yield from hop(h, "hop")
+    for r in bc.get("luu_y_mang") or []:
+        yield "luu_y_mang.ten", r.get("ten", ""), False
+        yield "luu_y_mang", f"{r.get('luu_y') or ''} {r.get('viec') or ''}", not tre and bool(r.get("viec"))
+    for c in bc.get("chuong") or []:
+        for k in ("tieu_de", "tom_tat", "cau_tu_soi"):
+            yield f"chuong.{k}", c.get(k) or "", False
+        for m in ((c.get("tuong_phan") or {}).get(k) for k in ("manh", "can_tam")):
+            yield "chuong.tuong_phan", (m or {}).get("diem") or "", False
+        for d in c.get("doan") or []:
+            yield "chuong.doan", d, False
+        yield "chuong.moi_xem", ((c.get("moi_xem") or {}).get("diem_nhan") or ""), False
+        for h in c.get("hop") or []:
+            yield from hop(h, "hop")
+        for h in (c.get("goc_nhin_khac") or {}).get("y") or []:
+            yield from hop(h, "goc_nhin_khac")
+        for n in c.get("hanh_dong") or []:
+            for v in (n.get("viec", []) if isinstance(n, dict) else []):
+                yield "hanh_dong", v, not tre
+
+
+def kiem_tang_2(bc: dict) -> list[tuple[str, str, str]]:
+    """NL-1 — [(từ Tầng 2, vị trí, chuỗi)] nằm SAI chỗ: tiêu đề, tóm tắt, thân bài, lời mời chương khoá, hộp thiếu căn cứ
+    hoặc thiếu việc nên làm, mọi chỗ trong bài cho trẻ chưa đủ 16 tuổi. Rỗng = đạt."""
+    from app.kb import nl1  # noqa: PLC0415
+    return [(w, vi, s[:120]) for vi, s, duoc in _cho_tang_2(bc) if s and not duoc for w in nl1.co_tang_2(s)]
+
+
+def chan_tang_2(bc: dict) -> int:
+    """Bộ lọc LÚC CHẠY (máy kiểm thật, không chỉ test): bỏ hộp / đoạn thân bài mang từ Tầng 2 ở chỗ không được phép.
+    Quyết theo bản Việt (`quyet`) — bản dịch bỏ đúng cùng hộp. Câu tóm tắt dựng từ tiêu đề hộp nên tự sạch. → số mục bỏ."""
+    from app.kb import nl1  # noqa: PLC0415
+    tre = bc.get("vai_doc") == "cha_me"
+
+    def sai(h: dict) -> bool:
+        if nl1.co_tang_2(h.get("tieu_de", "")):
+            return True
+        than = f"{h.get('noi_dung', '')} {h.get('huong_xu_ly') or ''}"
+        return bool(nl1.co_tang_2(than)) and (tre or not _hop_du_dieu_kien(h))
+
+    bo = 0
+    for noi in [bc, *(bc.get("chuong") or [])]:
+        for k in ("cot_loi", "hop"):
+            if not isinstance(noi.get(k), list):
+                continue
+            giu = []
+            for i, h in enumerate(noi[k]):
+                if quyet(("nl1.hop", noi.get("ma"), k, h.get("ma_mau") or i), sai(h)):
+                    bo += 1
+                else:
+                    giu.append(h)
+            noi[k] = giu
+        if isinstance(noi.get("doan"), list) and noi is not bc:
+            giu = []
+            for i, d in enumerate(noi["doan"]):
+                if quyet(("nl1.doan", noi.get("ma"), i), bool(nl1.co_tang_2(d))):
+                    bo += 1
+                else:
+                    giu.append(d)
+            noi["doan"] = giu
+    return bo
+
+
 def kiem_giong_van(bc: dict, ds: list[str] | None = None, mo_dun: str | None = None) -> list[tuple[str, str]]:
-    """→ [(cụm cấm, chuỗi chứa nó)] trên lớp đời thường. Rỗng = đạt. `mo_dun` để miễn tên chỉ số riêng (NGOAI_LE)."""
+    """→ [(cụm cấm, chuỗi chứa nó)] trên lớp đời thường. Rỗng = đạt. `mo_dun` để miễn tên chỉ số riêng (NGOAI_LE).
+    NL-1: Tầng 1 + Tầng 3 chặn mọi chỗ; Tầng 2 sai vị trí ("tầng 2 @<vị trí>: <từ>"); gợi ý mua vật phẩm."""
+    from app.kb import nl1  # noqa: PLC0415
     from app.kb.tuvi_doi_song_kb import tim_cum_cam  # noqa: PLC0415
     ds = ds if ds is not None else cum_cam_chung()
     mo_dun = mo_dun or bc.get("mo_dun")
@@ -449,4 +538,112 @@ def kiem_giong_van(bc: dict, ds: list[str] | None = None, mo_dun: str | None = N
     for s in lop_doi_thuong(bc):
         for c in tim_cum_cam(s, ds):
             loi.append((c, s[:120]))
+        for c in nl1.goi_y_mua(s):
+            loi.append((f"gợi ý mua: {c}", s[:120]))
+    loi += [(f"tầng 2 @{vi}: {w}", s) for w, vi, s in kiem_tang_2(bc)]
     return loi
+
+
+# ------------------------------------------------------------------ NL-1 ý 1 + ý 2: sắc bằng chính lá số
+# Hộp dùng được cho câu tóm tắt / khối tương phản: hộp riêng của người đọc (không hộp mức chung `.muc.`, không ý bổ sung,
+# không "năm nên chú ý", không lời hoàn cảnh), chưa bị hạ / gập.
+_MA_CHUNG = (".muc.", ".yb.", ".chu_y.", ".hoan_canh.", ".hoi.", ".cd.")
+_HANH = ("Kim", "Mộc", "Thủy", "Thuỷ", "Hỏa", "Hoả", "Thổ")
+
+
+def _hop_rieng(c: dict, loai: str) -> list[dict]:
+    ds = [h for h in c.get("hop") or [] if h.get("loai") == loai and not h.get("tham_chieu") and not h.get("dang_xem_lai")
+          and not h.get("it_lien_quan") and not h.get("_chua_dung") and len((h.get("tieu_de") or "").strip()) >= 12
+          and not any(m in str(h.get("ma_mau") or "") for m in _MA_CHUNG)]
+    return sorted(ds, key=lambda h: -float(h.get("_w") or 0))
+
+
+def _chon_hop(c: dict, loai: str) -> dict | None:
+    """Hộp nặng nhất của loại ấy — chọn theo bản Việt (`quyet` theo mã kiểm chứng) để bản dịch dùng đúng cùng hộp."""
+    tot = next(iter(_hop_rieng(c, loai)), None)
+    ma = quyet(("nl1.chon", c.get("ma"), loai), (tot or {}).get("ma_mau"))
+    return next((h for h in c.get("hop") or [] if h.get("ma_mau") == ma), None) if ma else None
+
+
+def _cum(tieu_de: str) -> str:
+    """Tiêu đề hộp thành một vế câu: bỏ dấu chấm cuối, hạ chữ đầu (trừ tên hành, tên riêng viết hoa ở chữ thứ hai)."""
+    t = " ".join(tieu_de.split()).rstrip(".… ")
+    dau = t.split(" ", 1)[0]
+    return t if dau.rstrip(":,") in _HANH else t[:1].lower() + t[1:]
+
+
+def tom_tu_hop(c: dict) -> str | None:
+    """NL-1 ý 1 — câu tóm tắt chương dựng từ CHÍNH hộp của người đọc: điểm mạnh nặng nhất + chỗ cần để ý nặng nhất, theo
+    mức chương (thuận nói dứt khoát; cần lưu ý nói thẳng + điểm tựa). Câu "Nên …" của hộp KHÔNG chép vào đây (thân bài
+    đoạn đầu = câu tóm tắt, và thân bài không chép hộp) — việc nên làm nằm ngay trong hộp. Không thêm dữ kiện ngoài tiêu
+    đề hộp. Thiếu hộp riêng → None (dùng câu KB)."""
+    from app.kb.loi import L  # noqa: PLC0415
+    muc = c.get("muc")
+    dm, ly = _chon_hop(c, "diem_manh"), _chon_hop(c, "luu_y")
+    if muc not in ("thuan", "can_bang", "can_chu_dong") or not (dm or ly):
+        return None
+    d = _cum(dm["tieu_de"]) if dm else ""
+    v = _cum(ly["tieu_de"]) if ly else ""
+    if muc == "thuan":
+        return (L("khuon.tom.thuan_hai", f"Đây là mảng thuận của bạn: {d}. Chỉ cần giữ một điều: {v}.", d=d, v=v) if d and v
+                else L("khuon.tom.thuan", f"Đây là mảng thuận của bạn: {d}.", d=d) if d
+                else L("khuon.tom.thuan_vap", f"Mảng này thuận, chỉ cần giữ một điều: {v}.", v=v))
+    if muc == "can_bang":
+        return (L("khuon.tom.bang_hai", f"Hai mặt rõ: {d}; còn chỗ dễ vấp là {v}.", d=d, v=v) if d and v
+                else L("khuon.tom.bang_manh", f"Điểm tựa rõ nhất ở mảng này: {d}.", d=d) if d
+                else L("khuon.tom.bang_vap", f"Chỗ dễ vấp nhất ở mảng này: {v}.", v=v))
+    if not v:
+        return L("khuon.tom.dong_manh", f"Mảng này cần bạn chủ động, nhưng có điểm tựa: {d}.", d=d)
+    cau = L("khuon.tom.dong", f"Mảng này cần bạn chủ động: {v}.", v=v)
+    if d:
+        cau += " " + L("khuon.tom.dong_tua", f"Điểm tựa: {d}.", d=d)
+    return cau
+
+
+# Sức khoẻ (tiêu đề hộp là nhãn cố định "Phần cơ thể nên chăm sóc"; SK-1 không đưa lên đầu bài) và Năng lượng ngũ hành
+# (tiêu đề dạng "Thổ nhiều: …") giữ câu KB.
+CHUONG_TUONG_PHAN = ("su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "hoc_tap", "quan_he")
+
+
+def tuong_phan(ds_chuong: list[dict]) -> dict | None:
+    """NL-1 ý 2 — "mảng mạnh nhất · mảng cần để tâm nhất" đầu bài: chương Thuận lợi có điểm mạnh nặng nhất và chương Cần
+    lưu ý có chỗ vấp nặng nhất (chỉ ĐỌC mức đã chấm + tiêu đề hộp). Không có chương Thuận lợi thì không bịa "mạnh nhất".
+    Chỉ tên chương + mức + một tiêu đề hộp (như lời mời chương khoá — SAO-2 không lộ thân chương)."""
+    from app.kb.loi import L  # noqa: PLC0415
+
+    def chon(muc: str, loai: str):
+        tot = None
+        for c in ds_chuong:
+            if c.get("ma") not in CHUONG_TUONG_PHAN or c.get("muc") != muc:
+                continue
+            h = _chon_hop(c, loai)
+            if h and (tot is None or float(h.get("_w") or 0) > float(tot[1].get("_w") or 0)):
+                tot = (c, h)
+        if not tot:
+            return None
+        c, h = tot
+        return {"ma": c["ma"], "ten": c.get("tieu_de", ""), "muc": muc, "nhan_muc": c.get("nhan_muc"),
+                "diem": h["tieu_de"].strip().rstrip(".") + "."}
+
+    manh, tam = chon("thuan", "diem_manh"), chon("can_chu_dong", "luu_y")
+    if not manh and not tam:
+        return None
+    return {"manh": manh, "can_tam": tam,
+            "nhan_manh": L("khuon.tp.manh", "Mảng mạnh nhất"), "nhan_tam": L("khuon.tp.tam", "Mảng cần để tâm nhất")}
+
+
+def ap_tom_tu_hop(ds_chuong: list[dict], tien_to: str, phai: str, kieu: str = "hop") -> None:
+    """Đặt câu tóm tắt chương (ý 1) + mã kiểm chứng của câu ấy (ý 4: `<tiền tố>.<chương>.tom.<hop|kb>.<mức>` — đo
+    "Đúng với mình" của câu dựng từ hộp so với câu KB cũ). `kieu="kb"` giữ câu KB (công tắc quản trị để có mốc so)."""
+    for c in ds_chuong:
+        if c.get("ma") not in CHUONG_TUONG_PHAN or c.get("muc") not in ("thuan", "can_bang", "can_chu_dong"):
+            continue
+        moi = tom_tu_hop(c) if kieu == "hop" else None
+        cu = c.get("tom_tat")
+        dung = quyet(("nl1.tom", c["ma"]), bool(moi)) and bool(moi)
+        if dung:
+            c["tom_tat"] = moi
+            if c.get("doan") and c["doan"][0] == cu:      # đoạn đầu = câu tóm tắt (lời mời SAO-2 / diễn đạt AI)
+                c["doan"][0] = moi
+        nguon = "hop" if dung else "kb"
+        c["tom_kc"] = {"ma_mau": f"{tien_to}.{c['ma']}.tom.{nguon}.{c['muc']}", "phai": phai}

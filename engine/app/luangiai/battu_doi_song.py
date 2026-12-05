@@ -1794,9 +1794,11 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
-        bo_chu: bool = True, cach_doc: bool = True) -> dict:
+        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb") -> dict:
     """`sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
-    moi_xem / phí — `toan_bo.battu` gắn)."""
+    moi_xem / phí — `toan_bo.battu` gắn). `tom_tat_kieu` "hop" (NL-1, câu tóm tắt dựng từ hộp — chỉ bài Luận giải toàn bộ,
+    `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
+    câu hỏi khi đứng một mình)."""
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     ls = {**ls, "_gioi_tinh": sinh["gioi_tinh"]} if ls else _la_so(sinh)
     pt = phan_tich(ls)
@@ -1858,6 +1860,19 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
+    # NL-1: Tầng 2 (khắc, ly hôn, hao tài…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
+    _nl = {"cot_loi": cot_loi, "chuong": ds, **dsc.vai_doc(tuoi)}
+    kh.chan_tang_2(_nl)
+    cot_loi = _nl["cot_loi"]
+    # NL-1 ý 1 + ý 4 (pilot Bát tự): câu tóm tắt chương dựng từ hộp của chính lá số, có mã kiểm chứng để đo với câu KB.
+    # Bài cho cha mẹ đọc hộ (< 16 tuổi) giữ câu KB: không đưa tiêu đề hộp lên đầu chương / đầu bài.
+    kieu = "kb" if _nho(tuoi) else tom_tat_kieu
+    kh.ap_tom_tu_hop(ds, "ds.bt", "tu_binh", kieu)
+    tp = kh.tuong_phan(ds) if kieu == "hop" else None     # NL-1 ý 2: mạnh nhất · cần để tâm nhất
+    if tp:
+        for c in ds:
+            if c["ma"] == "tong_quan":
+                c["tuong_phan"] = tp
     tgb_ra = [{k: v for k, v in g.items() if k != "thap_than"} for g in tgb]
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415
     luu_y_mang = lym.dung(ds, "battu", muc_mang={k: v.get("muc") for k, v in cm.items() if isinstance(v, dict)},

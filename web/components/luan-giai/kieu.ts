@@ -174,7 +174,14 @@ export interface ChuongDoiSongMo {
   khung_khai?: string;
   /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
   hoan_canh_mau?: Hop & { tu_chuong: string; ten_chuong: string };
+  /** NL-1 ý 4: mã kiểm chứng của câu tóm tắt chương (`….tom.hop.<mức>` dựng từ hộp · `….tom.kb.<mức>` câu KB cũ). */
+  tom_kc?: { ma_mau: string; phai?: string };
+  /** NL-1 ý 2 (chương 1): mảng mạnh nhất · mảng cần để tâm nhất — chỉ tên chương + mức + một tiêu đề hộp. */
+  tuong_phan?: TuongPhan;
 }
+
+export interface TuongPhanMuc { ma: string; ten: string; muc: Muc; nhan_muc?: string; diem: string }
+export interface TuongPhan { manh: TuongPhanMuc | null; can_tam: TuongPhanMuc | null; nhan_manh: string; nhan_tam: string }
 export type CauMau = TraLoiThang & { tu_chuong: string; ten_chuong: string; con: number };
 /** LH-1 — câu người ta hay hỏi + câu trả lời thẳng (engine dựng; web chỉ vẽ). */
 export interface TraLoiThang {

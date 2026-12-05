@@ -172,7 +172,7 @@ def test_kb_nam_khong_giong_ai():
     from pathlib import Path
 
     data = Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
-    cum = json.loads((data / "tuvi_doi_song_kb.json").read_text(encoding="utf-8"))["cum_cam"]
+    cum = __import__("app.kb.tuvi_doi_song_kb", fromlist=["x"]).cum_cam()
     cum = [c.lower() for c in cum if c.lower() not in {"khắc"}]
     kb = json.loads((data / "nam_tong_quan_kb.json").read_text(encoding="utf-8"))
 

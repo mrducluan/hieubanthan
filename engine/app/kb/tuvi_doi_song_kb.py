@@ -157,9 +157,36 @@ def cach_cuc_doi_thuong(ma: str, ten: str | None = None) -> str | None:
     return _chuoi(_lay("cach_cuc_doi_thuong", ma)) or (_chuoi(_lay("cach_cuc_doi_thuong", ten)) if ten else None)
 
 
-def cum_cam() -> list[str]:
-    x = _lay("cum_cam")
+def _ds(khoa: str) -> list[str]:
+    x = _lay(khoa)
     return [s.strip() for s in x if isinstance(s, str) and s.strip()] if isinstance(x, list) else []
+
+
+def cum_giong_ai() -> list[str]:
+    """NL-1 Tầng 3 — văn mẫu AI sáo rỗng: chặn ở MỌI chỗ, mọi mảng."""
+    return _ds("cum_giong_ai")
+
+
+def cam_an_toan() -> list[str]:
+    """NL-1 Tầng 1 — từ phán / doạ khoá cứng (chết, định mệnh, phá sản, "bạn sẽ"…): chặn ở mọi chỗ."""
+    return _ds("cam_an_toan")
+
+
+def tang_2() -> list[str]:
+    """NL-1 Tầng 2 — từ nặng nói được CÓ ĐIỀU KIỆN (khắc, ly hôn, hao tài, tai nạn, kiện tụng, thế xấu…): chỉ trong thân
+    hộp có căn cứ + việc nên làm, người đọc từ 16 tuổi; không ở tiêu đề / tóm tắt / thân bài (`doi_song_khuon.kiem_tang_2`)."""
+    return _ds("tang_2")
+
+
+def cum_cam() -> list[str]:
+    """NL-1: Tầng 3 + Tầng 1 — chặn ở MỌI chỗ (Tầng 2 nói được có điều kiện, kiểm vị trí ở báo cáo)."""
+    return list(dict.fromkeys([*cum_giong_ai(), *cam_an_toan()]))
+
+
+def cum_cam_ai() -> list[str]:
+    """Hợp ba tầng — cho chỗ KHÔNG xét được vị trí (lời nhắc + bộ kiểm lời AI "cấm khi nguồn không có", thẻ gợi ý ngắn):
+    ở đó từ Tầng 2 chỉ đi qua khi chính nguồn đã có."""
+    return list(dict.fromkeys([*cum_cam(), *tang_2()]))
 
 
 def cum_chung_chung() -> list[str]:
@@ -170,7 +197,9 @@ def cum_chung_chung() -> list[str]:
 
 
 # Cụm ngắn trùng với từ ghép vô hại: "khắc" ≠ "khắc phục", "xui" ≠ "xui khiến". So khớp theo ranh giới âm tiết.
-_NGOAI_LE = {"khắc": ("phục", "khoải", "ghi", "hoạ", "sâu", "kỷ", "khổ"), "xui": ("khiến", "giục")}
+_NGOAI_LE = {"khắc": ("phục", "khoải", "ghi", "hoạ", "sâu", "kỷ", "khổ"), "xui": ("khiến", "giục"),
+             # NL-1 Tầng 2: "người thứ ba trung lập / làm chứng" là người hoà giải, không phải nghĩa ngoại tình
+             "người thứ ba": ("trung lập", "làm chứng", "hoà giải", "hòa giải", "đứng giữa")}
 _NGOAI_LE_TRUOC = {"khắc": ("nghiêm", "khoảnh", "điêu", "chạm", "tạc", "thời"), "xui": ("giục",),
                    "cúng": ("ấm",)}       # CY-1: "ấm cúng" (nhà ấm cúng) không phải chuyện cúng bái
 

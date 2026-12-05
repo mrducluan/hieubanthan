@@ -66,7 +66,7 @@ def goc_nhin_o(loai: str, slug: str) -> dict | None:
 # chết, không bán vật phẩm/giải hạn, không dẫn liên hệ ra ngoài. `ghi_chu` là ghi chú NỘI BỘ (đã sửa gì) — không lộ.
 GOC_NHIN_TOI_THIEU, GOC_NHIN_TOI_DA = 60, 800
 _CAM_GOC_NHIN = [*hoi_van.CAM, "lời nguyền", "khắc chết", "chết yểu", "phá sản", "ly hôn chắc", "hoá giải",
-                 "giải hạn", "vật phẩm", "bùa", "cúng sao", "dâng sao", "chữa bệnh", "trúng số", "lô đề"]
+                 "giải hạn", "mua vật phẩm", "bùa", "cúng sao", "dâng sao", "chữa bệnh", "trúng số", "lô đề"]
 # SK-1 (2026-11-04): chuyên gia được viết hệ cơ quan + việc đi khám + năm nên chú ý sức khoẻ; vẫn cấm tên bệnh, lời đoán
 # ốm, sống chết — danh sách lấy từ KB `suc_khoe_kb.cum_cam` (một nguồn với bộ kiểm AI và báo cáo).
 _CAM_GOC_NHIN += [c for c in suc_khoe_kb.cum_cam() if c not in _CAM_GOC_NHIN]

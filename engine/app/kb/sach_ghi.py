@@ -65,7 +65,7 @@ _CAM_CUM = ("đoản mệnh", "đoản thọ", "tổn thọ", "giảm thọ", "m
             "đê tiện", "hèn hạ", "ti tiện", "bần tiện", "nghèo hèn", "ăn mày", "ăn xin", "tù tội", "ngồi tù", "tàn tật",
             "tật nguyền", "tự tử", "tự sát", "ung thư", "đột quỵ", "suy thận", "phá sản", "ly hôn", "ly dị", "bỏ chồng",
             "bỏ vợ", "ngoại tình", "lăng loàn", "tai hoạ", "tai họa", "tai ương", "đại hung", "cực hung", "chắc chắn",
-            "bạn sẽ", "sẽ bị", "sẽ gặp", "sẽ mất", "sẽ mắc", "số bạn", "giải hạn", "vật phẩm", "cúng sao", "trấn yểm",
+            "bạn sẽ", "sẽ bị", "sẽ gặp", "sẽ mất", "sẽ mắc", "số bạn", "giải hạn", "cúng sao", "trấn yểm",
             "hình khắc", "tuổi thọ", "thọ yểu", "năm mất", "đoán bệnh",
             # Thai sản được nói (chủ dự án 2026-11-15) nhưng chỉ dạng giữ gìn / đi khám — không đoán kết quả của thai.
             "sảy thai", "đoạ thai", "khó sinh", "sinh nở khó", "hao người", "trẻ khó nuôi",
@@ -75,12 +75,14 @@ _CAM_CUM = ("đoản mệnh", "đoản thọ", "tổn thọ", "giảm thọ", "m
 _TEN_RIENG = re.compile(r"破軍|破军|七殺|七杀|絕命|绝命|天刑|劫殺|劫杀|劫煞|病符|弔客|吊客|喪門|丧门|亡神|孤辰|寡宿|六煞|五鬼|禍害|祸害|"
                         r"化忌|忌星|地劫|羊刃|陽刃|阳刃|白虎|官符|死符|歲破|岁破|大耗|小耗|災煞|灾煞|傷官|伤官|七煞|天哭|破碎|截路")
 _GIOI_HAN = {"han": 80, "y": 280, "ham_y": 200, "viec": 200}
-# SX-C3: `sat` nói sát nguyên văn — chỉ còn cấm nhóm phán rất nặng + lời gán cho người đọc + vật phẩm.
+# SX-C3: `sat` nói sát nguyên văn — chỉ còn cấm nhóm phán rất nặng + lời gán cho người đọc. NL-1 (2026-12-05): thêm
+# "phá sản" (chủ dự án giữ cấm — nói "hao tán cơ nghiệp", "khó thu hồi vốn"); chữ "vật phẩm" trần đã mở, lời GỢI Ý MUA vật
+# phẩm / vật phẩm hứa đổi vận vẫn chặn (`nl1.goi_y_mua`, dùng ở `kiem_muc`, `kiem_sat`, `kiem_loi`).
 _CAM_SAT_TU = re.compile(r"(?<![\wÀ-ỹ])(chết|yểu|giết|ngục|dâm|mù|què|điên|bùa|ngải)(?![\wÀ-ỹ])", re.I)
 _CAM_SAT = ("đoản mệnh", "đoản thọ", "tổn thọ", "giảm thọ", "tuổi thọ", "thọ yểu", "mất sớm", "năm mất", "tự tử", "tự sát",
             "sảy thai", "đoạ thai", "khó sinh", "tuyệt tự", "tuyệt tử", "tuyệt hậu", "ung thư", "đột quỵ", "suy thận",
             "tù tội", "ngồi tù", "hạ tiện", "đê tiện", "ăn mày", "ăn xin", "tàn tật", "tật nguyền", "lăng loàn",
-            "giải hạn", "cúng sao", "trấn yểm", "vật phẩm", "chắc chắn", "bạn sẽ", "sẽ bị", "sẽ gặp", "sẽ mất", "sẽ mắc",
+            "phá sản", "giải hạn", "cúng sao", "trấn yểm", "chắc chắn", "bạn sẽ", "sẽ bị", "sẽ gặp", "sẽ mất", "sẽ mắc",
             "số bạn", "đoán bệnh")
 
 # Sách chỉ có bản dịch hiện đại → chỉ tóm ý (mục `tom_y: true`); tên hiển thị một chỗ.
@@ -191,9 +193,16 @@ def kiem_muc(m: dict, vi_tri: str = "") -> list[str]:
         for c in _CAM_CUM:
             if c in t.lower():
                 them(f"`{k}` có cụm chưa nói giảm: «{c}»")
+        for c in _goi_y_mua(t):
+            them(f"`{k}` gợi ý mua vật phẩm: «{c}»")
         if re.search(r"[一-鿿]", t):
             them(f"`{k}` còn chữ Hán")
     return loi
+
+
+def _goi_y_mua(t: str) -> list[str]:
+    from app.kb import nl1  # noqa: PLC0415
+    return nl1.goi_y_mua(t or "")
 
 
 def kiem_sat(t: str) -> list[str]:
@@ -202,6 +211,7 @@ def kiem_sat(t: str) -> list[str]:
     if (x := _CAM_SAT_TU.search(t or "")):
         loi.append(f"`sat` có từ phải nói giảm: «{x.group()}»")
     loi += [f"`sat` có cụm phải nói giảm: «{c}»" for c in _CAM_SAT if c in (t or "").lower()]
+    loi += [f"`sat` gợi ý mua vật phẩm: «{c}»" for c in _goi_y_mua(t)]
     if re.search(r"[一-鿿]", t or ""):
         loi.append("`sat` còn chữ Hán")
     return loi
@@ -213,6 +223,7 @@ def kiem_loi(t: str) -> list[str]:
     if (x := _CAM_TU.search(t or "")):
         loi.append(f"từ chưa nói giảm: «{x.group()}»")
     loi += [f"cụm chưa nói giảm: «{c}»" for c in _CAM_CUM if c in (t or "").lower()]
+    loi += [f"gợi ý mua vật phẩm: «{c}»" for c in _goi_y_mua(t)]
     if re.search(r"[一-鿿]", t or ""):
         loi.append("còn chữ Hán")
     return loi

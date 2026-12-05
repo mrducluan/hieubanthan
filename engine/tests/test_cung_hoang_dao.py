@@ -133,7 +133,7 @@ def test_bang_trang_khop_bo_tinh():
 
 
 def test_loi_khong_phan_khong_chan_doan_va_cum_cam():
-    cum = nap.doc("tuvi_doi_song_kb.json")["cum_cam"]
+    cum = __import__("app.kb.tuvi_doi_song_kb", fromlist=["x"]).cum_cam()
     for t in _trang_cung():
         chu = " ".join(do_rieng.chu_trang(t))
         for c in [*cum, *_CAM_THEM]:

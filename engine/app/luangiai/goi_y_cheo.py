@@ -94,7 +94,7 @@ def _que_hao() -> dict:
 
 @nap.nho
 def _cum_cam() -> tuple[str, ...]:
-    return tuple(kb_tv.cum_cam())
+    return tuple(kb_tv.cum_cam_ai())       # NL-1: thẻ gợi ý ngắn (gần tiêu đề) — không mang từ Tầng 2
 
 
 def _sach(s: str | None) -> bool:
