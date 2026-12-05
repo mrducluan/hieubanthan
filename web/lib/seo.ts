@@ -5,6 +5,15 @@ export const TEN_SITE = "Hiểu Bản Thân";
 export const MO_TA_SITE =
   "Khám phá bản thân qua thần số học và huyền học phương Đông (Tử vi, Bát tự, Kinh Dịch, Phong thuỷ) — tính toán minh bạch, diễn giải có nguồn, câu hỏi để tự soi. Tham khảo văn hoá, không phải dự báo.";
 
+/** ENT-1 (thực thể thương hiệu, chủ dự án duyệt 2026-12-05): MỘT câu định nghĩa cố định để Google / AI gom mọi nơi nhắc
+ *  tới thương hiệu về một thực thể. "Hiểu bản thân" là cụm từ thông thường → luôn đi kèm "(Hieuban, hieuban.com)" để phân
+ *  biệt với nghĩa "know yourself". Dùng nguyên văn ở: Organization.disambiguatingDescription, đầu trang /gioi-thieu,
+ *  llms.txt, và bio các kênh mạng xã hội (docs/BO-NHAN-DIEN-THUC-THE.md). Sửa câu này = sửa cả bio các kênh cho khớp. */
+export const DINH_NGHIA_THUONG_HIEU =
+  "Hiểu Bản Thân (Hieuban, hieuban.com) là nền tảng huyền học tiếng Việt do Đức Luân sáng lập: tính thần số học, lá số Tử vi, Bát tự, quẻ Kinh Dịch, phong thuỷ, nhân tướng, Tarot, Kỳ Môn và chiêm tinh, diễn giải có nguồn để tự soi — tham khảo văn hoá, không phải lời phán.";
+export const DINH_NGHIA_THUONG_HIEU_EN =
+  "Hieuban (hieuban.com, Vietnamese name: Hieu Ban Than) is a metaphysics platform founded by Duc Luan that calculates numerology, Zi Wei Dou Shu, BaZi, I Ching, feng shui, face reading, tarot, Qimen and astrology charts, with sourced interpretations for self-reflection — cultural reference, not prediction.";
+
 /** SEO-K (mục 7): cụm từ người Việt hay tìm quanh các công cụ của site — gồm cả kiểu bỏ dấu cũ ("thủy", "hỏa") vì
  *  người dùng gõ cả hai kiểu. Dùng cho WebSite/WebApplication.keywords (JSON-LD; SEO-M bỏ thẻ meta keywords — Google bỏ qua). Đối chiếu lại bằng số Search
  *  Console (VIEC-CUA-ANH mục M7) — thêm cụm mới khi thấy trang có hiển thị mà chưa có ở đây. */
@@ -88,12 +97,17 @@ export function ldToChuc(ngonNgu: "vi" | "en" = "vi") {
     url: siteUrl(),
     logo: { "@type": "ImageObject", url: urlDayDu("/thuong-hieu/avatar-512.png"), width: 512, height: 512 },
     description: en ? MO_TA_SITE_EN : MO_TA_SITE,
+    disambiguatingDescription: en ? DINH_NGHIA_THUONG_HIEU_EN : DINH_NGHIA_THUONG_HIEU,
+    // ENT-1: trang "nhà" của thực thể — mọi nguồn ngoài nên link về đây.
+    mainEntityOfPage: urlDayDu("/gioi-thieu"),
     ...(vh.email ? {
       email: vh.email,
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: vh.email, availableLanguage: ["vi", "en"] },
     } : {}),
     ...(vh.diaChi ? { address: vh.diaChi } : {}),
-    ...(vh.mangXaHoi.length ? { sameAs: vh.mangXaHoi.map((m) => m.url) } : {}),
+    // ENT-1: sameAs = kênh chính thức (MXH_*) + mã nhận diện ngoài chỉ để schema (THUC_THE_SAME_AS: Wikidata, trang tra
+    // cứu đăng ký kinh doanh…). Chỉ link https chủ dự án tự đặt — không tự điền.
+    ...(vh.mangXaHoi.length || vh.thucTheSameAs.length ? { sameAs: [...new Set([...vh.mangXaHoi.map((m) => m.url), ...vh.thucTheSameAs])] } : {}),
     // EEAT-1: người sáng lập / chủ biên (Person đầy đủ ở /tac-gia/duc-luan).
     founder: { "@type": "Person", "@id": `${siteUrl()}/tac-gia/duc-luan#nguoi`, name: en ? "Duc Luan" : "Đức Luân", url: urlDayDu("/tac-gia/duc-luan") },
     // EN-ALL GĐ 4: bản Anh không mang chữ Việt trong JSON-LD — tên thực thể tiếng Anh, chỉ nguồn không phải Wikipedia tiếng Việt.

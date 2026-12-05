@@ -12,6 +12,7 @@ from app.kb import chi_tay_tay_kb as kb_tay
 from app.kb import tuong_hoc_dot4_kb
 
 DO_TIN = "bien_tap_tu_dat"
+NGUONG_HIEN_CV = 0.18  # cùng ngưỡng "đủ rõ" của web (`NGUONG_HIEN`)
 
 
 def _k() -> dict:
@@ -69,12 +70,15 @@ def ghep_tay_phuong_tay(kq: dict, tay: str) -> dict:
 
     duong_chi_cv = kq.get("duong_chi_goi_y")
     duong = []
-    for ma in ("tam_dao", "tri_dao", "sinh_dao", "dinh_menh"):
+    for ma in chi_tay_do.DUONG_CV:
         muc = duong_kd.get(ma)
         if not muc:
             continue
         sg = muc.get("sach_ghi") or {}
         tin_hieu = (duong_chi_cv or {}).get(ma) if isinstance(duong_chi_cv, dict) else None
+        # Đường phụ mới (CT-CV3) chỉ hiện khi máy thấy rõ trên ảnh — nhiều bàn tay không có, kê đủ mười mục thì rối.
+        if ma in chi_tay_do.DUONG_PHU_CV[1:] and not (tin_hieu and tin_hieu.get("do_ro", 0) >= NGUONG_HIEN_CV):
+            continue
         duong.append({
             "ma": ma, "ten": muc["ten"], "mat_tich_cuc": muc["mat_tich_cuc"],
             "mat_tieu_cuc_can_chu_y": muc["mat_tieu_cuc_can_chu_y"],

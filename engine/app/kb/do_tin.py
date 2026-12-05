@@ -214,12 +214,15 @@ SO: dict[str, dict] = {
                                          "tests/test_rs3_chitay_kinh_dien.py::test_moi_cau_trich_la_chuoi_con_kho_nguon",
                                          "RS-3: 4 đường chính + 7 gò; 11 câu trích tiếng Anh khớp kho nguồn Cheiro, Palmistry "
                                          "for All (1916) và Dale, Indian Palmistry (1895) (chi_tay_dale_indian_palmistry.json, "
-                                         "bản Gutenberg); lời Việt hai mặt ban biên tập viết, nháp")},
+                                         "bản Gutenberg); CT-CV3 thêm 6 đường phụ máy dò trên ảnh, câu trích Benham 1900 / "
+                                         "Cheiro 1894 (chi_tay_benham_laws_1900.json, chi_tay_cheiro_language_of_the_hand.json); "
+                                         "lời Việt hai mặt ban biên tập viết, nháp")},
     "chi_tay_tay_kb.json": {"mang": "nhantuong", **_nv("chi_tay_cheiro_language_of_the_hand.json",
                                                     "tests/test_tk2_chi_tay_tay.py::test_moi_cau_trich_la_chuoi_con_kho_nguon",
                                                     "TK-2 chỉ tay phương Tây: câu trích tiếng Anh Cheiro 1894 + Benham 1900 (kho nguồn lớp chữ "
                                                     "nhận dạng, can_doi_chieu) khớp từng câu; lời Việt ban biên tập; ngưỡng số đo `do_tay` "
-                                                    "giả định, can_doi_chieu; không nhóm C")},
+                                                    "giả định, can_doi_chieu; không nhóm C; CT-CV3 thêm đường Thuỷ Tinh, vòng cổ tay (lời nhắc "
+                                                    "giữ sức + không thay bác sĩ), Hoả Tinh, Trực giác, vòng Solomon, một đường ngang")},
     "chi_tay_kb.json": {"mang": "nhantuong", **_nv("than_tuong_toan_bien.json", "tests/test_chi_tay.py::test_moi_cau_la_nguyen_van",
                                              "Chỉ tay: 67 bài thơ vân tay quyển 10 + câu đồ hình tám cung («根基所屬», Luận thủ) khớp kho nguồn; "
                                              "CT-2: câu theo số đo bàn tay (`sach_do_tay`: «論手», «相指掌») + vai và lựa chọn từng cung "

@@ -4,8 +4,14 @@
   "source_id": "chitay_phuong_tay_kinh_dien",
   "school_id": "western_palmistry",
   "sach_goc": [
-    {"ten": "Palmistry for All", "tac_gia": "Cheiro (1916)"},
-    {"ten": "Indian Palmistry", "tac_gia": "Mrs. J. B. Dale (1895)"}
+    {
+      "ten": "Palmistry for All",
+      "tac_gia": "Cheiro (1916)"
+    },
+    {
+      "ten": "Indian Palmistry",
+      "tac_gia": "Mrs. J. B. Dale (1895)"
+    }
   ],
   "duong_chinh": {
     "sinh_dao": {
@@ -42,6 +48,60 @@
       "sach_ghi": {
         "trich": "Although one may never be able to explain why it is, this line undoubtedly appears to indicate at least the main events of one's career.",
         "nguon": "Cheiro, Palmistry for All (1916) — Part I, Chapter V: The Line of Destiny or Fate"
+      }
+    },
+    "thai_duong": {
+      "ten": "Đường Thái Dương (Line of Apollo — Công danh, may mắn)",
+      "mat_tich_cuc": "Đường dọc rõ lên gò dưới ngón áp út: sách phương Tây đọc là tài năng dễ được người khác thấy, việc mình làm có tiếng, có thêm duyên với tiền bạc từ chính tài mình.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: không có hoặc mờ không có nghĩa là thiếu tài, chỉ là bạn ít khi tự kể việc mình làm. Thử chọn một kết quả tốt trong tháng và kể lại cho người cần biết.",
+      "sach_ghi": {
+        "trich": "The Line of Apollo accentuates the Mount of Apollo, and brings out strongly the brilliant qualities of that type.",
+        "nguon": "William G. Benham, The Laws of Scientific Hand Reading (1900) — The Line of Apollo"
+      }
+    },
+    "thuy_tinh": {
+      "ten": "Đường Thuỷ Tinh (Line of Mercury — Sức khoẻ, giao tiếp)",
+      "mat_tich_cuc": "Đường chéo rõ lên gò dưới ngón út, đứng tách khỏi đường Sinh: sách phương Tây đọc là đầu óc nhanh nhạy, khéo ăn nói, hợp việc buôn bán, thương lượng.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý nhịp làm – nghỉ khi đường này đứt khúc hoặc chạm đường Sinh: sách cũ gọi nó là đường sức khoẻ. Ăn đúng bữa, ngủ đủ, khám tổng quát định kỳ — lời sách không thay lời bác sĩ.",
+      "sach_ghi": {
+        "trich": "The Mercury line is exceedingly useful as a guide to business success",
+        "nguon": "William G. Benham, The Laws of Scientific Hand Reading (1900) — The Line of Mercury"
+      }
+    },
+    "hoa_tinh": {
+      "ten": "Đường Hoả Tinh (Line of Mars)",
+      "mat_tich_cuc": "Đường chạy song song phía trong đường Sinh: sách gọi là đường chị em của đường Sinh, đọc là có thêm sức bền, sức bật khi gặp việc nặng.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: sức bền dư thì dễ làm quá tay. Xếp việc nặng xen ngày nghỉ, đừng dồn liền nhiều ngày.",
+      "sach_ghi": {
+        "trich": "its effect is to strengthen its sister line",
+        "nguon": "William G. Benham, The Laws of Scientific Hand Reading (1900) — The Minor Lines: Line of Mars"
+      }
+    },
+    "dai_venus": {
+      "ten": "Vòng Kim Tinh (Girdle of Venus)",
+      "mat_tich_cuc": "Vòng cung phía trên đường Tâm: Cheiro thấy vòng này hay gặp ở người nhạy cảm, giàu trí tưởng tượng, dễ hứng khởi với điều mình thích.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý tâm trạng dễ lên xuống thất thường. Khi đang buồn bực, hoãn quyết định lớn một ngày.",
+      "sach_ghi": {
+        "trich": "this mark is as a rule associated with highly sensitive, intellectual natures",
+        "nguon": "Cheiro, Language of the Hand (1894) — The Girdle of Venus"
+      }
+    },
+    "hon_nhan": {
+      "ten": "Vạch tình cảm (Lines of Affection)",
+      "mat_tich_cuc": "Vạch ngang ngắn ở cạnh bàn tay dưới ngón út: sách phương Tây đọc là những mối gắn bó sâu trong đời — người thân, bạn đời, bạn tri kỷ.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: số vạch không phải số lần cưới; Benham cũng dặn không đọc riêng vạch này. Điều đáng xem là cách bạn giữ những mối quan hệ đang có.",
+      "sach_ghi": {
+        "trich": "In some hands there are none of these lines and in others many are seen.",
+        "nguon": "William G. Benham, The Laws of Scientific Hand Reading (1900) — The Lines of Affection"
+      }
+    },
+    "vong_co_tay": {
+      "ten": "Vòng cổ tay (Rascette, Bracelets)",
+      "mat_tich_cuc": "Vạch ngang sâu, rõ ở cổ tay: sách phương Tây đọc là thêm một dấu của thể trạng bền, nhất là khi đường Sinh cũng rõ.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý giữ sức khi vạch cổ tay mờ, đứt: vận động nhẹ đều, ngủ đủ, khám định kỳ — lời sách không thay lời bác sĩ.",
+      "sach_ghi": {
+        "trich": "With a deep Life line, a deeply cut Rascette will prove an added strength.",
+        "nguon": "William G. Benham, The Laws of Scientific Hand Reading (1900) — The Rascettes"
       }
     }
   },

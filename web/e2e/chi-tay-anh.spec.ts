@@ -40,7 +40,7 @@ async function moTrang(page: Page, moc: unknown) {
   await expect(page.getByTestId("chup-ban-tay")).toBeVisible();
 }
 
-test("chụp lòng bàn tay: nút chụp / tải khoá tới khi tích thoả thuận ct2", async ({ page }) => {
+test("chụp lòng bàn tay: nút chụp / tải khoá tới khi tích thoả thuận ct3", async ({ page }) => {
   await page.goto("/chi-tay");
   const khoi = page.getByTestId("chup-ban-tay");
   // khối chụp đứng TRƯỚC đồ hình sách
@@ -113,7 +113,7 @@ test("chụp lòng bàn tay (móc 21 điểm + engine giả): vòng cung trên �
   const luu = await page.evaluate(() => localStorage.getItem("hbt.chi_tay.v1"));
   expect(JSON.parse(luu!)).toMatchObject({ cung: { ly: "day" }, van: [] });
   expect(luu).not.toContain("0.");
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.dong_y_chi_tay.v1") ?? "null")?.phien_ban)).toBe("ct2");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.dong_y_chi_tay.v1") ?? "null")?.phien_ban)).toBe("ct3");
 
   // khối "Xem sách xưa nói gì" phía dưới gửi kèm cung (không cần chọn vân)
   await expect(page.getByTestId("chon-tom-tat")).toContainText("1 cung trên ảnh tay");
@@ -239,6 +239,8 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
     sinh_dao: { do_ro: 0.4, chieu_dai_uoc_luong: 0.8, do_cong: 0.5 },
     polylines: { tam_dao: DUONG(0.62), tri_dao: DUONG(0.68), sinh_dao: DUONG(0.76) },
     do_tin: "goi_y_tham_khao",
+    // CT-CV2: chẩn đoán chỉ ở máy người dùng — không được lọt vào thân gửi (khoá bị so đúng bên dưới)
+    chan_doan: { phien_ban: 2, tuong_phan: 0.08, duong: { tam_dao: { diem: 0.6, lien: 0.9, dai: 0.7, tuyet_doi: 0.05 } } },
   };
   const doTay: Record<string, unknown>[] = [], haiTay: Record<string, unknown>[] = [];
   await page.route("**/api/chi-tay/do-tay", async (route) => { doTay.push(route.request().postDataJSON()); await route.fulfill({ json: KQ_DO }); });
@@ -275,8 +277,8 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
   expect(sk[0]).toMatchObject({ su_kien: "chart_interacted", mo_dun: "chitay", muc: "chua_khop", tay: "trai" });
 
   // route: schema chặt — nét vẽ, khoá lạ, số ngoài 0..1 đều bị từ chối trước khi tới engine
-  const { polylines: _bo, ...so } = CV;
-  void _bo;
+  const { polylines: _bo, chan_doan: _cd, ...so } = CV;
+  void _bo; void _cd;
   const than = (d: unknown) => ({ dong_y: true, tay: "trai", ty_le: 0.75, diem: DIEM, duong_chi_goi_y: d });
   expect((await request.post("/api/chi-tay/do-tay", { data: than(CV) })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/do-tay", { data: than({ ...so, ghi_chu: "chữ tự do" }) })).status()).toBe(422);
@@ -284,4 +286,83 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
   expect((await request.post("/api/chi-tay/do-tay", { data: than({ ...so, do_tin: "chac_chan" }) })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/luan-giai-hai-tay", { data: { dong_y: true, trai: { ty_le: 0.75, diem: DIEM, duong_chi_goi_y: CV } } })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/do-tay", { data: than(so) })).status()).not.toBe(422);
+});
+
+// CT-CV2 — máy không đủ chắc thì KHÔNG vẽ: đường mờ báo tên để tự soi; không đường nào rõ → lời nhắc chụp lại (không hỏi "Khớp").
+test("ba đường chỉ máy dò: đường mờ không vẽ, có lời nhắc tự soi / chụp lại", async ({ page }) => {
+  const DUONG = (y: number): [number, number][] => [[0.36, y], [0.44, y - 0.01], [0.52, y - 0.015], [0.6, y - 0.01]];
+  const MO = { do_ro: 0.12, chieu_dai_uoc_luong: 0, do_cong: 0 };
+  await page.route("**/api/chi-tay/do-tay", (route) => route.fulfill({ json: KQ_DO }));
+  await page.route("**/api/chi-tay/luan-giai-hai-tay", (route) => route.fulfill({ json: {} }));
+  await moTrang(page, {
+    diem: DIEM,
+    duong_chi: {
+      do_ro_tong: 0.4, tam_dao: { do_ro: 0.7, chieu_dai_uoc_luong: 0.8, do_cong: 0.2 }, tri_dao: { do_ro: 0.5, chieu_dai_uoc_luong: 0.6, do_cong: 0.2 },
+      sinh_dao: MO, polylines: { tam_dao: DUONG(0.62), tri_dao: DUONG(0.68), sinh_dao: [] }, do_tin: "goi_y_tham_khao",
+      chan_doan: { phien_ban: 2, tuong_phan: 0.06 },
+    },
+  });
+  await page.getByTestId("ct-dong-y").check();
+  await page.getByTestId("ct-input-tai").setInputFiles({ name: "tay.webp", mimeType: "image/webp", buffer: ANH });
+  await expect(page.getByTestId("ct-xuong").locator("polyline")).toHaveCount(2);
+  await expect(page.getByTestId("ct-duong-phan-hoi-trai")).toContainText("Sinh Đạo mờ trên ảnh");
+  await expect(page.getByTestId("ct-duong-mo-trai")).toHaveCount(0);
+});
+
+test("ba đường chỉ máy dò: ảnh mờ → không vẽ đường nào, nhắc chụp lại", async ({ page }) => {
+  const MO = { do_ro: 0, chieu_dai_uoc_luong: 0, do_cong: 0 };
+  await page.route("**/api/chi-tay/do-tay", (route) => route.fulfill({ json: KQ_DO }));
+  await page.route("**/api/chi-tay/luan-giai-hai-tay", (route) => route.fulfill({ json: {} }));
+  await moTrang(page, {
+    diem: DIEM,
+    duong_chi: {
+      do_ro_tong: 0, tam_dao: MO, tri_dao: MO, sinh_dao: MO, polylines: { tam_dao: [], tri_dao: [], sinh_dao: [] },
+      do_tin: "goi_y_tham_khao", chan_doan: { phien_ban: 2, tuong_phan: 0.01, ly_do: "anh_mo" },
+    },
+  });
+  await page.getByTestId("ct-dong-y").check();
+  await page.getByTestId("ct-input-tai").setInputFiles({ name: "tay.webp", mimeType: "image/webp", buffer: ANH });
+  await expect(page.getByTestId("ct-cung")).toHaveCount(3);
+  await expect(page.getByTestId("ct-xuong").locator("polyline")).toHaveCount(0);
+  await expect(page.getByTestId("ct-duong-phan-hoi-trai")).toHaveCount(0);
+  await expect(page.getByTestId("ct-duong-mo-trai")).toContainText("chưa thấy rõ ba đường chỉ");
+});
+
+// CT-CV3 — đường phụ: chỉ vẽ + chỉ gửi đường máy thấy rõ; chú giải nêu đúng đường đang vẽ; gợi ý "một đường ngang".
+test("đường phụ máy dò: vẽ nét chấm đường thấy rõ, thân gửi chỉ có đường đó, chú giải + gợi ý một đường ngang", async ({ page }) => {
+  const DUONG = (y: number): [number, number][] => [[0.36, y], [0.44, y - 0.01], [0.52, y - 0.015], [0.6, y - 0.01]];
+  const DOC = (x: number): [number, number][] => [[x, 0.82], [x + 0.005, 0.76], [x + 0.01, 0.7]];
+  const RO = { do_ro: 0.55, chieu_dai_uoc_luong: 0.5, do_cong: 0.1 };
+  const MO = { do_ro: 0.12, chieu_dai_uoc_luong: 0, do_cong: 0 };
+  const doTay: Record<string, unknown>[] = [];
+  await page.route("**/api/chi-tay/do-tay", async (route) => { doTay.push(route.request().postDataJSON()); await route.fulfill({ json: KQ_DO }); });
+  await page.route("**/api/chi-tay/luan-giai-hai-tay", (route) => route.fulfill({ json: {} }));
+  await moTrang(page, {
+    diem: DIEM,
+    duong_chi: {
+      do_ro_tong: 0.4, tam_dao: MO, tri_dao: { do_ro: 0.6, chieu_dai_uoc_luong: 0.8, do_cong: 0.1 }, sinh_dao: RO,
+      thai_duong: RO, vong_co_tay: RO, thuy_tinh: MO,
+      polylines: { tam_dao: [], tri_dao: DUONG(0.66), sinh_dao: DUONG(0.76), thai_duong: DOC(0.55), vong_co_tay: DUONG(0.92), thuy_tinh: [] },
+      nhanh: [{ ma: "vong_co_tay", line: DUONG(0.95) }],
+      mot_duong_ngang: true,
+      do_tin: "goi_y_tham_khao", chan_doan: { phien_ban: 3, tuong_phan: 0.07 },
+    },
+  });
+  await page.getByTestId("ct-dong-y").check();
+  await page.getByTestId("ct-input-tai").setInputFiles({ name: "tay.webp", mimeType: "image/webp", buffer: ANH });
+  const xuong = page.getByTestId("ct-xuong");
+  await expect(xuong.locator("polyline")).toHaveCount(5); // Trí, Sinh + Thái Dương + hai vạch cổ tay
+  await expect(xuong.locator("polyline[data-duong=thai_duong]")).toHaveCount(1);
+  await expect(xuong.locator("polyline[data-duong=vong_co_tay]")).toHaveCount(2);
+  await expect(xuong.locator("polyline[data-duong=thuy_tinh]")).toHaveCount(0);
+  const hoi = page.getByTestId("ct-duong-phan-hoi-trai");
+  await expect(hoi).toContainText("Máy còn thấy: Thái Dương, Vòng cổ tay");
+  await expect(hoi).toContainText("một đường ngang");
+  await expect(page.getByTestId("ct-chu-giai-thai_duong")).toBeVisible();
+  await expect(page.getByTestId("ct-chu-giai-thuy_tinh")).toHaveCount(0);
+  expect(doTay).toHaveLength(1);
+  const g = doTay[0]!.duong_chi_goi_y as Record<string, unknown>;
+  expect(Object.keys(g).sort()).toEqual(["do_ro_tong", "do_tin", "sinh_dao", "tam_dao", "thai_duong", "tri_dao", "vong_co_tay"]);
+  expect(JSON.stringify(doTay[0])).not.toContain("polylines");
+  expect(JSON.stringify(doTay[0])).not.toContain("mot_duong_ngang");
 });

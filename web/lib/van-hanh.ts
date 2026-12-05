@@ -17,12 +17,20 @@ export interface VanHanh {
   /** Link xác nhận "Đã thông báo Bộ Công Thương" (online.gov.vn) — chỉ có khi đã đăng ký. */
   boCongThuong: string | null;
   mangXaHoi: { ten: string; url: string }[];
+  /** ENT-1: link nhận diện thực thể CHỈ đưa vào schema `sameAs` (không thành nút chân trang) — Wikidata, trang tra cứu
+   *  đăng ký kinh doanh, Crunchbase… Env `THUC_THE_SAME_AS`, link https cách nhau dấu phẩy. */
+  thucTheSameAs: string[];
 }
 
 const v = (k: string) => (process.env[k] ?? "").trim() || null;
 
 /** Thông tin chủ dự án đã công bố (2026-10-08). */
 export const DON_VI_MAC_DINH = { ten: "Hieu Ban Co Ltd", email: "contact@hieuban.com" } as const;
+
+/** Kênh chủ dự án đã gửi (ENT-1, 2026-12-05) — env cùng tên vẫn ghi đè. */
+export const MXH_MAC_DINH: Record<string, string> = {
+  MXH_LINKEDIN: "https://www.linkedin.com/company/hieuban/",
+};
 
 export function vanHanh(): VanHanh {
   const email = v("THONG_TIN_EMAIL") ?? DON_VI_MAC_DINH.email;
@@ -42,10 +50,19 @@ export function vanHanh(): VanHanh {
     emailDuLieu: v("THONG_TIN_EMAIL_DU_LIEU") ?? email,
     dienThoai: v("THONG_TIN_DIEN_THOAI"),
     boCongThuong: v("THONG_TIN_BO_CONG_THUONG_URL"),
-    mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k); return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
+    thucTheSameAs: dsLinkHttps(v("THUC_THE_SAME_AS")),
+    mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k) ?? MXH_MAC_DINH[k] ?? null; return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
   };
+}
+
+/** Tách danh sách link (dấu phẩy / xuống dòng), chỉ giữ https hợp lệ, bỏ trùng. */
+export function dsLinkHttps(chuoi: string | null | undefined): string[] {
+  return [...new Set((chuoi ?? "").split(/[,\s]+/).map((x) => x.trim()).filter((x) => {
+    if (!/^https:\/\/\S+$/.test(x)) return false;
+    try { return Boolean(new URL(x).hostname); } catch { return false; }
+  }))];
 }
 
 export const DANG_CAP_NHAT = "đang cập nhật";
 /** Ngày hiệu lực của bộ chính sách hiện hành — đổi khi sửa nội dung trang pháp lý. */
-export const NGAY_HIEU_LUC = "04/12/2026";
+export const NGAY_HIEU_LUC = "05/12/2026";

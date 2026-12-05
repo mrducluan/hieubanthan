@@ -126,8 +126,16 @@ def test_du_bay_dang_tay_bay_go_va_cac_duong():
         assert d["vi_tri"]
         for c in d["cau"]:
             assert 2 <= len(c["lua_chon"]) <= 4, c["ma"]
-    # Đường "sức khoẻ" (Hepatica) sách chỉ đọc về bệnh → không có mục chọn, nêu rõ là không đọc.
-    assert "suc_khoe" not in duong and any("sức khoẻ" in x["ten"].lower() for x in tv["khong_dua_vao"])
+    # CT-CV3 (chủ dự án 2026-12-05, thay phần loại của TK-2): đường Thuỷ Tinh (Hepatica) + vòng cổ tay đọc được, nhưng chỉ
+    # là lời nhắc giữ sức kèm "không thay lời bác sĩ"; phần đoán bệnh / lúc đau ốm của sách vẫn nêu rõ là không đọc.
+    assert {"thuy_tinh", "vong_co_tay", "hoa_tinh", "truc_giac", "vong_solomon", "mot_duong_ngang"} <= set(duong)
+    assert any("sức khoẻ" in x["ten"].lower() and "bác sĩ" in x["ly_do"] for x in tv["khong_dua_vao"])
+    for ma_d in ("thuy_tinh", "vong_co_tay"):
+        for c in duong[ma_d]["cau"]:
+            for lc in c["lua_chon"]:
+                loi = f"{lc.get('y', '')} {lc.get('ham_y', '')}".lower()
+                if "sức khoẻ" in loi:
+                    assert "không thay lời bác sĩ" in loi, lc["ma"]
     # Đường Sinh: nói rõ độ dài KHÔNG phải chuyện sống bao lâu, kèm lời chính Benham.
     assert "không" in tv["luu_y_do_dai"]["y"] and tv["luu_y_do_dai"]["trich"]
 

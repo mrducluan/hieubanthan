@@ -16,6 +16,8 @@ export interface ChuyenGia {
   gioiThieu: string[];
   /** Hồ sơ mạng xã hội / trang cá nhân do chuyên gia cung cấp (schema sameAs). */
   sameAs: string[];
+  /** ENT-1: cách viết tên khác (không dấu…) để Google gom các nơi nhắc tới cùng một người. */
+  tenKhac?: string[];
 }
 
 export const CHUYEN_GIA: Record<string, ChuyenGia> = {
@@ -31,8 +33,9 @@ export const CHUYEN_GIA: Record<string, ChuyenGia> = {
       "Anh tự biên soạn phần ý nghĩa 12 con số thần số học Pythagoras bản tiếng Việt — nền của mọi bài đọc thần số trên trang — và chịu trách nhiệm biên tập toàn bộ kho tri thức: chọn trường phái mặc định (âm lịch Việt Nam, độ sáng sao Nam phái, Hoả Linh lối Việt…), đặt ranh giới nội dung, và thẩm định từng bài trước khi gỡ nhãn chờ duyệt.",
       "Quan điểm của anh: các hệ thống này là di sản văn hoá để tự soi, không phải lời phán định mệnh. Vì vậy mọi bài đều nêu cả mặt sáng lẫn mặt tối, ghi nguồn và trường phái, và không bàn chuyện bệnh tật, sống chết hay \"giải hạn\".",
     ],
-    // Chủ dự án gửi 2026-11-17 (trang Facebook cá nhân công khai của Đức Luân).
-    sameAs: ["https://www.facebook.com/ducluan.hieuban/"],
+    // Chủ dự án gửi 2026-11-17 (trang Facebook cá nhân công khai của Đức Luân) + 2026-12-05 (LinkedIn — ENT-1).
+    sameAs: ["https://www.facebook.com/ducluan.hieuban/", "https://www.linkedin.com/in/ducluan/"],
+    tenKhac: ["Duc Luan"],
   },
 };
 
@@ -64,7 +67,10 @@ export function ldNguoi(cg: ChuyenGia) {
     "@type": "Person",
     "@id": idChuyenGia(cg.slug),
     name: cg.ten,
+    ...(cg.tenKhac?.length ? { alternateName: cg.tenKhac } : {}),
     url: urlDayDu(duongChuyenGia(cg.slug)),
+    // ENT-1: trang hồ sơ là "nhà" của thực thể người.
+    mainEntityOfPage: urlDayDu(duongChuyenGia(cg.slug)),
     jobTitle: cg.vaiTro,
     description: cg.tomTat,
     knowsAbout: cg.linhVuc,
