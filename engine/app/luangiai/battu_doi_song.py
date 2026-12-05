@@ -817,8 +817,8 @@ def _hai_cach_muc(x: dict) -> dict:
     return {"hai_cach_muc": {"cach_1": x["muc_cach_1"], "cach_2": x["muc_cach_2"]}} if "muc_cach_1" in x else {}
 
 
-def _tom(ma: str, muc: str) -> str:
-    return kb.tom_tat(ma, muc) or L("bt_ds.tom", f"{_hoa_dau(TEN_MANG.get(ma, ma))}: {kb.nhan_muc(muc).lower()}. {_TOM_MAC_DINH[muc]}",
+def _tom(ma: str, muc: str, nho: bool = False) -> str:
+    return kb.tom_tat(ma, muc, nho=nho) or L("bt_ds.tom", f"{_hoa_dau(TEN_MANG.get(ma, ma))}: {kb.nhan_muc(muc).lower()}. {_TOM_MAC_DINH[muc]}",
                                     mang=_hoa_dau(_ten_mang(ma)), muc=kb.nhan_muc(muc).lower(),
                                     cau=L(f"bt_ds.tom_mac_dinh.{muc}", _TOM_MAC_DINH[muc]))
 
@@ -883,7 +883,7 @@ def _chuong_mang(ma: str, cm: dict, pt: dict, hoc: tuple, da_dung: set[str], the
         if h:
             cand.append(h)
     hop, xem_lai = _chon(ma, cand, hoc, da_dung, x["muc"], x["can_cu"])
-    tom = _tom(ma, x["muc"])
+    tom = _tom(ma, x["muc"], nho=bool(pt.get("tom_nho")))
     can_cu = [c for h in hop for c in h["can_cu"]] + x["can_cu"] + xem_lai
     nho = (L("bt_ds.mang.nho", "Với người còn nhỏ tuổi, chương này nói về xu hướng khi lớn lên, để cha mẹ hiểu con hơn.")
            if ma in ("su_nghiep", "tien_bac", "tinh_cam") and pt.get("tuoi") is not None and pt["tuoi"] < TUOI_NHO else "")
@@ -974,8 +974,9 @@ def _chuong_tong_quan(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict
                "muc": pt["than"], "nhan": kb.nhan_than(pt["than"])}
     # Trục 1 (2026-10-26): "Con người bạn" không mang chip mức (như Lời khuyên, Vận hạn — VH-1): không câu "mức", không
     # "hai cách khác nhau ở mảng này"; câu thứ hai là lời tóm tắt trung tính của KB (bậc cân bằng). Mức vẫn chấm (cột lõi).
-    tom = n.get("chan_dung") or kb.tom_tat("tong_quan", "can_bang") or _tom("tong_quan", "can_bang")
-    return _chuong("tong_quan", None, tom, hop, [tom, kb.tom_tat("tong_quan", "can_bang") or "",
+    nho = bool(pt.get("tom_nho"))
+    tom = n.get("chan_dung") or kb.tom_tat("tong_quan", "can_bang", nho=nho) or _tom("tong_quan", "can_bang", nho=nho)
+    return _chuong("tong_quan", None, tom, hop, [tom, kb.tom_tat("tong_quan", "can_bang", nho=nho) or "",
                                                  L("bt_ds.khung_hai_cach", KHUNG_HAI_CACH)],
                    can_cu, soi or L("bt_ds.tq.soi", "Bạn đang dùng điểm mạnh nào nhiều nhất, và điểm nào còn để quên?"),
                    than_do=than_do)
@@ -1101,7 +1102,7 @@ def _chuong_ngu_hanh(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict:
         cand.append(hnc)
     x = cm["ngu_hanh"]
     hop, xem_lai = _chon("ngu_hanh", cand, hoc, da_dung, x["muc"], [cu_diem])
-    tom = _tom("ngu_hanh", x["muc"])
+    tom = _tom("ngu_hanh", x["muc"], nho=bool(pt.get("tom_nho")))
     khac = ("" if not h1 or set(h1) == set(h2) else
             L("bt_ds.nh.khac", " Hai cách ở đây gợi ý khác nhau — hãy thử từng cách trong vài tuần và giữ cách bạn thấy hợp."))
     doan = [tom, _cau_muc_mang(x),
@@ -1355,7 +1356,7 @@ def _chuong_suc_khoe(pt: dict, cm: dict, hoc: tuple, dong: list[dict] | None = N
             cand.insert(1 if cand else 0, h_nam)
     hop, xem_lai = _ap_hoc(cand, *hoc)
     chung = kb.suc_khoe_chung()
-    tom = _tom("suc_khoe", x["muc"])
+    tom = _tom("suc_khoe", x["muc"], nho=bool(pt.get("tom_nho")))
     doan = [tom, L("bt_ds.sk.doan", "Các gợi ý dưới đây xoay quanh nếp ăn ngủ, vận động và khám định kỳ — làm đều mỗi ngày quan "
                    "trọng hơn làm nhiều một lúc."), chung]
     can_cu = [*(c for h in hop for c in h["can_cu"]),
@@ -1794,7 +1795,7 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
-        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb") -> dict:
+        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb", tom_nho: bool = False) -> dict:
     """`sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
     moi_xem / phí — `toan_bo.battu` gắn). `tom_tat_kieu` "hop" (NL-1, câu tóm tắt dựng từ hộp — chỉ bài Luận giải toàn bộ,
     `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
@@ -1805,6 +1806,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     d0 = sinh["lich"]
     tuoi = ngay_xem.year - d0.year - ((ngay_xem.month, ngay_xem.day) < (d0.month, d0.day))   # EN-1 B11: tuổi tròn
     pt["tuoi"] = tuoi
+    # NL-1 đợt 2b: câu tóm tắt "nói về con, viết cho cha mẹ" (`tom_tat_nho`) chỉ ở bài Luận giải toàn bộ của trẻ < 16 —
+    # nơi mượn chương (hỏi đáp, Chân dung, Nhà Tôi) ghép câu vào lời xưng "bạn" nên giữ câu chung.
+    pt["tom_nho"] = tom_nho and _nho(tuoi)
     cm = cham_mang(pt, tuoi)
     hoc = (trong_so, ca_nhan)
     da_dung: set[str] = set()
@@ -1860,7 +1864,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
-    # NL-1: Tầng 2 (khắc, ly hôn, hao tài…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
+    # NL-1: Tầng 2 (khắc, ly hôn, tai nạn…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
     _nl = {"cot_loi": cot_loi, "chuong": ds, **dsc.vai_doc(tuoi)}
     kh.chan_tang_2(_nl)
     cot_loi = _nl["cot_loi"]

@@ -173,7 +173,7 @@ def cam_an_toan() -> list[str]:
 
 
 def tang_2() -> list[str]:
-    """NL-1 Tầng 2 — từ nặng nói được CÓ ĐIỀU KIỆN (khắc, ly hôn, hao tài, tai nạn, kiện tụng, thế xấu…): chỉ trong thân
+    """NL-1 Tầng 2 — từ nặng nói được CÓ ĐIỀU KIỆN (khắc, ly hôn, tai nạn, kiện tụng, thế xấu…): chỉ trong thân
     hộp có căn cứ + việc nên làm, người đọc từ 16 tuổi; không ở tiêu đề / tóm tắt / thân bài (`doi_song_khuon.kiem_tang_2`)."""
     return _ds("tang_2")
 
@@ -200,7 +200,9 @@ def cum_chung_chung() -> list[str]:
 _NGOAI_LE = {"khắc": ("phục", "khoải", "ghi", "hoạ", "sâu", "kỷ", "khổ"), "xui": ("khiến", "giục"),
              # NL-1 Tầng 2: "người thứ ba trung lập / làm chứng" là người hoà giải, không phải nghĩa ngoại tình
              "người thứ ba": ("trung lập", "làm chứng", "hoà giải", "hòa giải", "đứng giữa")}
-_NGOAI_LE_TRUOC = {"khắc": ("nghiêm", "khoảnh", "điêu", "chạm", "tạc", "thời"), "xui": ("giục",),
+# NL-1b (chủ dự án 2026-12-05): "xung khắc", "hao tài", "chịu thiệt" là lời thường, không hù doạ → rời Tầng 2;
+# "khắc" đứng sau "xung" vì vậy không tính ("hình khắc", "khắc" trần vẫn là Tầng 2).
+_NGOAI_LE_TRUOC = {"khắc": ("nghiêm", "khoảnh", "điêu", "chạm", "tạc", "thời", "xung"), "xui": ("giục",),
                    "cúng": ("ấm",)}       # CY-1: "ấm cúng" (nhà ấm cúng) không phải chuyện cúng bái
 
 

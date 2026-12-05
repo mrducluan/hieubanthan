@@ -21,7 +21,9 @@ MA = ["tien_bac", "cong_viec", "tinh_cam", "con_cai", "di_lai", "giay_to", "suc_
 SINH_TV = {"ngay": dt.date(1990, 5, 17), "ti": 6, "gioi_tinh": "nam"}
 SINH_BT = {"lich": dt.datetime(1990, 5, 17, 11, 30), "gioi_tinh": "nam"}
 NGAY = dt.date(2026, 10, 28)
-CAM = ("tai nạn", "kiện tụng", "chết", "bệnh", "phá sản", "ly hôn", "khắc", "xui", "đại hạn", "lưu niên", "hoá kỵ", "hoá lộc",
+# NL-1: từ Tầng 2 (tai nạn, kiện tụng, ly hôn, khắc…) không chép tay ở đây nữa — máy kiểm theo vị trí và tuổi người đọc
+# (`kiem_giong_van` → `kiem_tang_2`, một nguồn `nl1.tang_2`); danh sách dưới chỉ còn Tầng 1 + thuật ngữ.
+CAM = ("chết", "bệnh", "phá sản", "xui", "đại hạn", "lưu niên", "hoá kỵ", "hoá lộc",
        "tử nữ", "thiên di", "nô bộc", "quan lộc", "tài bạch", "thất sát", "thương quan", "kiếp sát")
 _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_60.json").read_text("utf-8"))["cases"][:12]
 _GB = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json").read_text("utf-8"))["cases"]
@@ -46,7 +48,8 @@ def _kiem(ds: list[dict], mo_dun: str, bo_tre: bool = False) -> None:
     if not bo_tre:
         assert ranh["con_cai"] and "bác sĩ" in ranh["con_cai"]
     assert ranh["di_lai"] and "không ai nói được" in ranh["di_lai"]
-    assert not kh.kiem_giong_van({"mo_dun": mo_dun, "chuong": [], "luu_y_mang": ds})
+    assert not kh.kiem_giong_van({"mo_dun": mo_dun, "chuong": [], "luu_y_mang": ds,
+                                  "vai_doc": "cha_me" if bo_tre else "ban_than"})
 
 
 def test_tuvi_co_khung():

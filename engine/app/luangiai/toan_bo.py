@@ -160,7 +160,7 @@ def battu(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = N
     """BT-ĐS: báo cáo `doi_song_1` cùng khung Tử vi (cot_loi, thoi_gian_bieu đại vận, 13 chương có hop/doan/can_cu) +
     các trường cũ (mo_dun, chuong[].ma/tieu_de/cau_hoi/doan/moi_xem, ket, trang_thai, phi) cho SAO-2 và diễn đạt."""
     from app.luangiai import ung_dung_co_dien as ud  # noqa: PLC0415
-    bc = ds_battu.lap(sinh, ngay_xem, trong_so=trong_so, ca_nhan=ca_nhan, tom_tat_kieu=tom_tat_kieu)
+    bc = ds_battu.lap(sinh, ngay_xem, trong_so=trong_so, ca_nhan=ca_nhan, tom_tat_kieu=tom_tat_kieu, tom_nho=True)
     chuong = [{**c, "moi_xem": _moi_xem("battu", c["ma"], c["doan"], c)} for c in bc["chuong"]]
     for c in chuong:            # EN-ALL: câu hỏi mở của lời mời theo ngôn ngữ (bản Việt giữ nguyên chữ)
         c["moi_xem"]["cau_hoi"] = L(f"bt_ds.moi_xem.{c['ma']}", c["moi_xem"]["cau_hoi"])

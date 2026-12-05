@@ -1653,6 +1653,48 @@
    "can_chu_dong": "Môi trường bên ngoài dễ làm bạn mệt; bạn cần chọn kỹ người cùng làm và giữ ranh giới."
   }
  },
+ "tom_tat_nho": {
+  "tong_quan": {
+   "thuan": "Con có nền tảng nội lực khá sáng và dễ thích nghi; cha mẹ chỉ cần giữ nếp sinh hoạt đều để con phát huy tự nhiên.",
+   "can_bang": "Con có cả nét nổi trội lẫn chỗ cần rèn thêm; cha mẹ theo sát đều đặn sẽ giúp con lớn lên vững vàng.",
+   "can_chu_dong": "Con thuộc nhóm nhạy cảm hoặc cá tính mạnh: cha mẹ càng kiên nhẫn lắng nghe và giữ nếp sống ổn định, con càng dễ vào guồng."
+  },
+  "ngu_hanh": {
+   "thuan": "Ngũ hành trong lá số của con khá hài hoà; cha mẹ duy trì giờ ăn ngủ và vận động đều là con giữ sức tốt.",
+   "can_bang": "Ngũ hành của con có hành trội và hành thiếu nhẹ; bổ sung qua thói quen vận động, không gian học và nghỉ ngơi sẽ rất có lợi.",
+   "can_chu_dong": "Ngũ hành của con hơi lệch: cha mẹ chú ý điều hoà nhịp sinh hoạt, tránh để con thức khuya hoặc căng thẳng học hành quá sớm."
+  },
+  "su_nghiep": {
+   "thuan": "Xu hướng lớn lên của con khá thuận về năng lực tự lập; cha mẹ cho con trải nghiệm sớm nhiều kỹ năng nền tảng sẽ rất tốt.",
+   "can_bang": "Xu hướng công việc sau này của con thiên về bền bỉ từng bước; rèn tính kiên trì và làm việc nhóm từ nhỏ là vốn quý.",
+   "can_chu_dong": "Con hợp môi trường có người hướng dẫn rõ ràng thay vì thúc ép; cha mẹ rèn cho con thói quen đặt mục tiêu nhỏ trước."
+  },
+  "tien_bac": {
+   "thuan": "Con có tư duy quản lý đồ đạc và tiền tiêu vặt khá tốt; cha mẹ dạy con thói quen tiết kiệm sớm sẽ phát huy mạnh.",
+   "can_bang": "Con dễ hào hứng mua theo cảm xúc khi nhỏ; cha mẹ hướng dẫn con ghi chép và chọn món thật cần sẽ rất hữu ích.",
+   "can_chu_dong": "Cha mẹ nên rèn cho con thói quen giữ gìn đồ dùng và hiểu giá trị đồng tiền từ sớm, tránh chiều theo mọi mong muốn tức thì."
+  },
+  "gia_dinh": {
+   "thuan": "Con gắn bó và dễ mở lòng với người thân; không khí gia đình ấm áp chính là điểm tựa lớn nhất của con.",
+   "can_bang": "Con thương gia đình nhưng đôi lúc ít nói ra cảm xúc; cha mẹ chủ động hỏi han nhẹ nhàng sẽ giúp con chia sẻ nhiều hơn.",
+   "can_chu_dong": "Con có cá tính riêng và dễ thu mình nếu bị la mắng nặng lời; cha mẹ giữ cách trò chuyện bình tĩnh sẽ giúp hai bên gần nhau hơn."
+  },
+  "hoc_tap": {
+   "thuan": "Con tiếp thu nhanh và có sức tập trung tốt; cha mẹ khuyến khích con học sâu môn mình thích kết hợp đọc sách đều.",
+   "can_bang": "Con học tốt khi hiểu rõ ý nghĩa bài học hơn là học vẹt; cha mẹ giúp con chia nhỏ bài và giữ góc học yên tĩnh.",
+   "can_chu_dong": "Con dễ mất tập trung nếu lịch học quá dày; cha mẹ ưu tiên rèn nền tảng vững, khen nỗ lực nhỏ thay vì chỉ nhìn điểm số."
+  },
+  "suc_khoe": {
+   "thuan": "Thể trạng nền của con khá vững; cha mẹ duy trì vận động ngoài trời và giờ ngủ đúng giấc là con phát triển đều.",
+   "can_bang": "Sức của con phụ thuộc rõ vào giấc ngủ và nếp ăn uống; cha mẹ hạn chế màn hình buổi tối để con ngủ sâu hơn.",
+   "can_chu_dong": "Con dễ mệt khi thay đổi thời tiết hoặc sinh hoạt thất thường; cha mẹ giữ ấm, ăn ngủ đúng giờ và khám định kỳ cho con."
+  },
+  "quan_he": {
+   "thuan": "Con dễ kết bạn và được bạn bè quý; cha mẹ tạo dịp cho con chơi nhóm, tham gia hoạt động chung là con phát huy tự nhiên.",
+   "can_bang": "Con chơi thân với vài bạn hơn là đông bạn; cha mẹ không cần ép con hoà đồng, chỉ cần biết con đang chơi với ai.",
+   "can_chu_dong": "Con dễ nể bạn hoặc thu mình ở chỗ đông người; cha mẹ dạy con cách nói không và hỏi chuyện bạn bè của con mỗi tuần."
+  }
+ },
  "cau_tu_soi": {
   "ngu_hanh": "Lúc nào bạn thấy mình đầy sức, lúc nào thấy cạn, và khi ấy bạn đang làm gì?",
   "cuoc_doi": "Nhìn lại mười năm vừa qua, điều gì bạn muốn giữ và điều gì muốn bỏ ở mười năm tới?",
