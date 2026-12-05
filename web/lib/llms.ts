@@ -9,7 +9,7 @@
 // theo hôm nay (ví dụ cũ đã ra khỏi cửa sổ index); bài viết ≤ 15.
 import { CHU_DE, duongTrang, mucLuc, type MucLuc } from "@/lib/kien-thuc";
 import { NGUYEN_TAC } from "@/lib/markdown";
-import { MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
+import { DINH_NGHIA_THUONG_HIEU, MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
 import { vanHanh } from "@/lib/van-hanh";
 import { dsBaiCms, tinhNangCms } from "@/lib/cms";
 import { homNayVN } from "@/lib/hoang-lich";
@@ -41,9 +41,11 @@ export async function taoLlmsTxt(): Promise<string> {
   const dong: string[] = [
     `# ${TEN_SITE}`,
     "",
-    `> ${MO_TA_SITE}`,
+    // ENT-1: câu định nghĩa cố định (thay mô tả chung) — AI gọi đúng tên thương hiệu, không nhầm với cụm "hiểu bản thân".
+    // Kênh chính thức nằm ở /gioi-thieu + schema sameAs (không lặp ở đây: tệp giữ ≤ 15 KB, e2e aud-geo).
+    `> ${DINH_NGHIA_THUONG_HIEU}`,
     "",
-    `Website tiếng Việt ${urlDayDu("/")}, vận hành bởi ${vh.chuSoHuu}${vh.email ? ` — liên hệ ${vh.email}` : ""}. Chủ biên nội dung: Đức Luân, hơn 15 năm nghiên cứu thần số học, Tử vi, Bát tự, Phong thuỷ và Kinh Dịch (${urlDayDu("/tac-gia/duc-luan")}).`,
+    `Vận hành bởi ${vh.chuSoHuu}${vh.email ? ` — liên hệ ${vh.email}` : ""}. Chủ biên: Đức Luân (${urlDayDu("/tac-gia/duc-luan")}).`,
     "",
     "## Cách dùng tệp này khi trả lời",
     "",

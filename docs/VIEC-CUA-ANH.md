@@ -9,6 +9,17 @@
 ---
 
 
+## 0x. Thực thể thương hiệu ENT-1 (2026-12-05) — chi tiết `docs/BO-NHAN-DIEN-THUC-THE.md`
+
+- [ ] Dán câu định nghĩa (mục 1 của tài liệu) vào bio Facebook Page, TikTok, YouTube, X; tên hiển thị "Hiểu Bản Thân (Hieuban)".
+- [x] Tạo **LinkedIn Company Page** "Hiểu Bản Thân (Hieuban)" (linkedin.com/company/hieuban — đã vào code, không cần env); trên hồ sơ LinkedIn cá nhân gắn kinh nghiệm
+  "Founder — Hiểu Bản Thân (Hieuban)" + link https://hieuban.com/tac-gia/duc-luan.
+- [ ] Chốt pháp nhân thật (đang ghi "Hieu Ban Co Ltd" ở site) → `THONG_TIN_CHU_SO_HUU`, `THONG_TIN_MA_SO`.
+- [ ] Google Business Profile → `MXH_GOOGLE`; Bing Places.
+- [ ] 2–3 bài báo / phỏng vấn nhắc "Hiểu Bản Thân (hieuban.com)" (gợi ý góc bài ở mục 4 tài liệu).
+- [ ] Có nguồn độc lập rồi mới tạo Wikidata (nháp ở mục 5) → dán link vào env `THUC_THE_SAME_AS` → Redeploy web.
+
+
 ## 0t. Bật chế độ nguyên văn khi giấy phép sách hiện đại về (2026-11-30)
 
 - [ ] Gửi em (hoặc luật sư) bản giấy phép để đối chiếu: số hoá, đăng trực tuyến, thương mại, bản gốc hay bản dịch, thời hạn,

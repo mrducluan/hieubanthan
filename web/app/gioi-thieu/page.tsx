@@ -9,6 +9,8 @@ import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import Link from "@/components/khung/Lien";
 import { Bang, TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
 import { vanHanh } from "@/lib/van-hanh";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DINH_NGHIA_THUONG_HIEU, goiLd, siteUrl, urlDayDu } from "@/lib/seo";
 import { coUngHo } from "@/lib/ung-ho";
 
 const META: Metadata = {
@@ -30,8 +32,10 @@ export default async function GioiThieu() {
       id: "su-menh", tieuDe: "Chúng tôi làm gì",
       noiDung: (
         <>
-          <p>Hiểu Bản Thân đưa năm hệ thống văn hoá phương Đông và phương Tây (thần số học, Tử vi, Bát tự, Kinh Dịch,
-            Phong thuỷ) về một nơi. Cách trình bày dễ hiểu, minh bạch về cách tính, và không phán xét.</p>
+          {/* ENT-1: câu định nghĩa cố định (một nguồn với schema Organization + bio các kênh). */}
+          <p>{DINH_NGHIA_THUONG_HIEU}</p>
+          <p>Các hệ thống văn hoá phương Đông và phương Tây được đưa về một nơi, trình bày dễ hiểu, minh bạch về cách tính,
+            và không phán xét.</p>
           <p>Mục tiêu không phải đoán trước tương lai, mà là cho bạn thêm một tấm gương để nhìn lại tính cách, nhịp
             sống và các lựa chọn của mình.</p>
         </>
@@ -83,6 +87,34 @@ export default async function GioiThieu() {
       ),
     },
     {
+      // ENT-1: thông tin nhận diện + kênh chính thức — người đọc biết đâu là kênh thật (chống mạo danh), Google / AI thấy
+      // site xác nhận ngược các hồ sơ ngoài (hai chiều site ↔ kênh).
+      id: "nhan-dien", tieuDe: "Thông tin nhận diện & kênh chính thức",
+      noiDung: (
+        <>
+          <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[10rem_1fr]">
+            <dt className="text-fg-faint">Tên thương hiệu</dt><dd>Hiểu Bản Thân</dd>
+            <dt className="text-fg-faint">Tên gọi khác</dt><dd>Hieuban · hieuban.com</dd>
+            <dt className="text-fg-faint">Trang web chính thức</dt><dd><a href={siteUrl()} className="underline">hieuban.com</a></dd>
+            <dt className="text-fg-faint">Người sáng lập</dt><dd><Link href="/tac-gia/duc-luan" className="text-gold underline">Đức Luân</Link> (chủ biên nội dung)</dd>
+            {vh.email && <><dt className="text-fg-faint">Liên hệ</dt><dd><a href={`mailto:${vh.email}`} className="underline">{vh.email}</a></dd></>}
+          </dl>
+          {vh.mangXaHoi.length > 0 && (
+            <>
+              <p>Kênh chính thức của Hiểu Bản Thân:</p>
+              <ul>
+                {vh.mangXaHoi.map((m) => (
+                  <li key={m.url}><a href={m.url} rel="me noopener" className="underline">{m.ten}</a></li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p>Chúng tôi chỉ nói chuyện với bạn qua các kênh trên. Tài khoản khác dùng tên hay logo Hiểu Bản Thân để bán vật
+            phẩm, "giải hạn" hay xin chuyển khoản không phải của chúng tôi — xin báo qua trang <Link href="/lien-he" className="text-gold underline">Liên hệ</Link>.</p>
+        </>
+      ),
+    },
+    {
       id: "cam-ket", tieuDe: "Cam kết",
       noiDung: (
         <ul>
@@ -103,10 +135,26 @@ export default async function GioiThieu() {
       noiDung: <p>{vh.chuSoHuu}{vh.maSo ? ` · Mã số ${vh.maSo}` : ""}{vh.diaChi ? ` · ${vh.diaChi}` : ""}.</p>,
     }] : []),
   ];
+  // ENT-1: trang này là "nhà" của thực thể tổ chức — AboutPage có mainEntity = Organization (@id dùng chung toàn site).
+  const ld = goiLd(
+    {
+      "@type": "AboutPage",
+      "@id": `${urlDayDu(DUONG)}#trang`,
+      url: urlDayDu(DUONG),
+      name: nd.dau.h1 ?? "Giới thiệu & phương pháp",
+      inLanguage: "vi-VN",
+      isPartOf: { "@id": `${siteUrl()}/#website` },
+      // Organization đầy đủ đã có trong layout (cùng @id) — không lặp nút ở đây.
+      mainEntity: { "@id": `${siteUrl()}/#to-chuc` },
+    },
+  );
   return (
+    <>
+    <JsonLd data={ld} />
     <TrangPhapLy nhan="Về chúng tôi" tieuDe={nd.dau.h1 ?? "Giới thiệu & phương pháp"} duongDan={DUONG} muc={gopMucCms(muc, nd)} hieuLuc={false}
       khoiCuoi={<KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-12" />}
       moDau={<LoiDanCms nd={nd}>Một nơi để hiểu mình hơn qua những hệ thống văn hoá lâu đời, với cách tính minh bạch, nguồn rõ ràng
         và tôn trọng quyền riêng tư.</LoiDanCms>} />
+    </>
   );
 }
