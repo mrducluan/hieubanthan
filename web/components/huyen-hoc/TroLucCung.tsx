@@ -409,8 +409,11 @@ export function TroLucCung({
                 {en ? "Built-in Backing" : "Điểm tựa sẵn có"}
               </p>
               <div className={cn("grid gap-2", !caHaiCot && data.tro_luc.length > 1 && "md:grid-cols-2")}>
-                {data.tro_luc.map((m) => (
-                  <div key={m.ma} className="rounded-xl border border-gold/25 bg-gold/[0.05] p-3">
+                {data.tro_luc.map((m, idx) => (
+                  <div key={m.ma} className={cn(
+                    "rounded-xl border border-gold/25 bg-gold/[0.05] p-3",
+                    !caHaiCot && data.tro_luc.length > 2 && data.tro_luc.length % 2 === 1 && idx === data.tro_luc.length - 1 && "md:col-span-2",
+                  )}>
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-medium text-fg">{m.nhan}</span>
                       <span className={cn(
@@ -440,8 +443,11 @@ export function TroLucCung({
                 {en ? "Where You Lead Solo" : "Chỗ dễ phải tự gánh"}
               </p>
               <div className={cn("grid gap-2", !caHaiCot && data.diem_tu_ganh.length > 1 && "md:grid-cols-2")}>
-                {data.diem_tu_ganh.map((m) => (
-                  <div key={m.ma} className="rounded-xl border border-line/70 bg-bg/40 p-3">
+                {data.diem_tu_ganh.map((m, idx) => (
+                  <div key={m.ma} className={cn(
+                    "rounded-xl border border-line/70 bg-bg/40 p-3",
+                    !caHaiCot && data.diem_tu_ganh.length > 2 && data.diem_tu_ganh.length % 2 === 1 && idx === data.diem_tu_ganh.length - 1 && "md:col-span-2",
+                  )}>
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-medium text-fg">{m.nhan}</span>
                       <span className={cn(

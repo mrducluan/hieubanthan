@@ -195,8 +195,8 @@ export function TrucBayGioBatTu({
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs text-fg-muted">
               <span className="font-medium text-fg">{en ? `${namXem} interactions:` : `Tương tác ${namXem}:`}</span>
               {ln.quan_he.slice(0, 3).map((q, idx) => (
-                <span key={idx} className="rounded-full border border-line/80 bg-bg/50 px-2 py-0.5 text-[11px]">
-                  {q.mo_ta.split(": ")[0]}
+                <span key={idx} className="rounded-full border border-line/80 bg-bg/50 px-2.5 py-0.5 text-[11px]">
+                  <b className="text-gold">{ten("quan_he", q.loai)}</b> · {q.mo_ta.split(": ")[0]}
                 </span>
               ))}
             </div>
