@@ -1,14 +1,14 @@
 {
- "_nguon": "TS-TEN — nghĩa sáu chỉ số theo tên còn thiếu của thần số Pythagoras hiện đại: đam mê ẩn (kèm bảng cường độ), số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối. Cách tính theo quy ước phổ biến của sách thần số phương Tây cuối thế kỷ 20 (chỉ rút ý, không chép lời sách còn bản quyền); lời Việt do AI soạn nháp, chờ chủ dự án đọc duyệt.",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_nguon": "TS-TEN — nghĩa sáu chỉ số theo tên còn thiếu của thần số Pythagoras hiện đại: đam mê ẩn (kèm bảng cường độ), số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối. Cách tính theo quy ước phổ biến của sách thần số phương Tây cuối thế kỷ 20 (chỉ rút ý, không chép lời sách còn bản quyền); lời Việt ban biên tập soạn, chủ dự án đọc duyệt 2026-12-05.",
+ "_trang_thai": "bien_tap",
  "source": {
   "id": "nhap_ai_2026_chi_so_ten",
-  "ten": "Thần số học Pythagoras hiện đại — chỉ số theo tên (ban biên tập soạn nháp)",
-  "luu_y": "Nháp AI theo truyền thống thần số phương Tây; không chép văn sách còn bản quyền. Chờ duyệt."
+  "ten": "Thần số học Pythagoras hiện đại — chỉ số theo tên (ban biên tập soạn)",
+  "luu_y": "Theo truyền thống thần số phương Tây; không chép văn sách còn bản quyền. Chủ dự án duyệt 2026-12-05."
  },
  "source_id": "nhap_ai_2026_chi_so_ten",
  "school_id": "pythagoras_vn",
- "trang_thai": "nhap_ai",
+ "trang_thai": "da_duyet",
  "giai_thich": {
   "dam_me_an": {"ten": "Đam mê ẩn", "cach_tinh": "Chữ số xuất hiện nhiều lần nhất khi đổi từng chữ cái trong họ tên ra số.", "doc": "Một khả năng bạn hay quay về dùng, kể cả khi không ai giao."},
   "can_bang": {"ten": "Số cân bằng", "cach_tinh": "Cộng giá trị chữ cái đầu của mỗi tiếng trong họ tên, rút về 1–9.", "doc": "Cách lấy lại thăng bằng khi gặp chuyện khó."},

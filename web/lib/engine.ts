@@ -134,6 +134,19 @@ export interface MoRong {
   trich_nguon: string;
   trang_thai: string;
 }
+/** TS-TEN — sáu chỉ số theo tên (engine `luan_chi_so_ten`). */
+export interface NghiaChiSoTen { xu_huong?: string; mat_toi?: string; goi_y?: string; y_nghia?: string }
+interface ChiSoTenMuc { ten: string; cach_tinh: string; doc: string }
+export interface ChiSoTen {
+  bang_cuong_do: { so: number; lan: number }[];
+  dam_me_an: ChiSoTenMuc & { so: number[]; ghi_chu: string; nghia: (NghiaChiSoTen & { so: number })[] };
+  can_bang: ChiSoTenMuc & { so: number; nghia: NghiaChiSoTen | null };
+  tu_duy: ChiSoTenMuc & { so: number; theo_ten_khai: boolean; ghi_chu: string; nghia: NghiaChiSoTen | null };
+  tiem_thuc: ChiSoTenMuc & { so: number; nghia: NghiaChiSoTen | null };
+  cau_noi: (ChiSoTenMuc & { giua: string; so: number; nghia: NghiaChiSoTen | null })[];
+  trich_nguon: string;
+  trang_thai: string;
+}
 export interface LuanGiaiResult {
   engine_version: string;
   ngay_sinh: string;
@@ -147,6 +160,7 @@ export interface LuanGiaiResult {
   chieu_sau: ChieuSau;
   mo_rong?: MoRong;
   chan_dung?: ChanDung | null;
+  chi_so_ten?: ChiSoTen | null;
   tom_tat_do_tin: string;
   cach_doc: string;
   trich_nguon_chung: string;

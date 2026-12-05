@@ -55,9 +55,9 @@ def _chuoi(x):
             yield from _chuoi(v)
 
 
-def test_kb_co_nguon_va_trang_thai_nhap():
+def test_kb_co_nguon_va_trang_thai_da_duyet():
     assert KB["source_id"] and KB["school_id"] and KB["source"]["id"] == KB["source_id"]
-    assert KB["trang_thai"] == "nhap_ai" and KB["_trang_thai"] == "nhap_ai_cho_duyet"
+    assert KB["trang_thai"] == "da_duyet" and KB["_trang_thai"] == "bien_tap"
 
 
 def test_kb_du_moi_gia_tri_tinh_ra():
@@ -189,3 +189,15 @@ def test_ten_goi_khong_doi_theo_ngon_ngu():
     vi = lg.luan_giai(["John Smith"], 5, 6, 1990)["chi_so_ten"]["tu_duy"]["so"]
     with nn.dung("en"):
         assert lg.luan_giai(["John Smith"], 5, 6, 1990)["chi_so_ten"]["tu_duy"]["so"] == vi
+
+
+def test_hoi_dap_tinh_tu_duy_theo_ten_thuong_goi_nhu_bai_doc():
+    """Hỏi đáp và bài đọc phải ra cùng một số Tư duy lý trí khi hồ sơ có tên thường gọi."""
+    import datetime as _dt
+    from app.luangiai import hoi
+    from app.luangiai.thanso import luan_chi_so_ten
+    nguoi = {"ho_ten": ["Nguyễn Văn An", "Bin"], "ngay": 24, "thang": 10, "nam": 1988}
+    cs = hoi._chi_so_nguoi(nguoi, _dt.date(2026, 12, 5))
+    bd = luan_chi_so_ten("Nguyễn Văn An", 24, 10, 1988, "tong_het", "Bin")
+    assert cs["chi_so_ten"]["tu_duy"] == bd["tu_duy"]["so"]
+    assert cs["chi_so_ten"]["ten_goi_khai"] is True

@@ -52,7 +52,10 @@ const VI_TRI_NO = new Set(["ngay_sinh", "duong_doi", "su_menh", "linh_hon", "nha
 export function ChiSoPhu({ mo }: { mo: MoRong }) {
   const { c } = useChuThanSo();
   const so = (n: number) => c("phu.so", { so: String(n) });
+  const tcn = mo.thang_ca_nhan;
   const muc = [
+    tcn?.nghia && { ten: c("phu.thang", { thang: String(tcn.thang), nam: String(tcn.nam) }), tag: so(tcn.so),
+      noi: tcn.nghia.chu_de, nen: tcn.nghia.nen, tranh: tcn.nghia.tranh },
     mo.so_ngay_sinh.nghia && { ten: c("phu.ngay_sinh"), tag: so(mo.so_ngay_sinh.so), noi: mo.so_ngay_sinh.nghia },
     mo.so_thai_do.nghia && { ten: c("phu.thai_do"), tag: so(mo.so_thai_do.so), noi: mo.so_thai_do.nghia },
     mo.so_truong_thanh.nghia && { ten: c("phu.truong_thanh"), tag: so(mo.so_truong_thanh.so), noi: mo.so_truong_thanh.nghia },
@@ -61,17 +64,19 @@ export function ChiSoPhu({ mo }: { mo: MoRong }) {
       ten: c("phu.bai_hoc"), tag: c("phu.so_vang", { ds: mo.bai_hoc_nghiep.map((b) => b.so).join(", ") }),
       noi: mo.bai_hoc_nghiep.map((b) => b.nghia).filter(Boolean).join(" "),
     },
-  ].filter(Boolean) as { ten: string; tag: string; noi: string; goi_y?: string }[];
+  ].filter(Boolean) as { ten: string; tag: string; noi: string; goi_y?: string; nen?: string; tranh?: string }[];
   return (
     <div className="grid gap-3 md:grid-cols-2">
-      {muc.map((m) => (
-        <article key={m.ten + m.tag} className="rounded-xl border border-line/70 bg-bg/40 p-4">
+      {muc.map((m, i) => (
+        <article key={m.ten + m.tag} className={cn("rounded-xl border border-line/70 bg-bg/40 p-4",
+          muc.length % 2 === 1 && i === muc.length - 1 && "md:col-span-2")}>
           <div className="flex items-baseline justify-between gap-3">
             <h4 className="font-serif text-lg">{m.ten}</h4>
             <span className="shrink-0 text-xs text-gold">{m.tag}</span>
           </div>
           <p className="mt-1 text-sm">{m.noi}</p>
           {m.goi_y && <p className="mt-1 text-sm text-jade">{c("bd.goi_y")} {m.goi_y}</p>}
+          {m.nen && <p className="mt-1 text-sm"><span className="text-jade">{c("nam.nen")}</span> {m.nen}{m.tranh && <> · <span className="text-cinnabar">{c("nam.tranh")}</span> {m.tranh}</>}</p>}
         </article>
       ))}
       <p className="text-xs text-fg-faint md:col-span-2">
