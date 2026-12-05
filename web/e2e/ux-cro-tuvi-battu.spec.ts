@@ -48,6 +48,10 @@ test("Tử vi: bấm đại hạn đang chứa năm nay giữ nguyên năm hiệ
   await dangChayBtn.click();
   await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(String(namNay));
   await expect(page.locator("#tieu-de-luu-nguyet")).not.toContainText("Lưu nguyệt năm Kỷ Hợi");
+
+  // 5. Đổi năm nhanh ngay trên thẻ Gương soi đầu trang → đồng bộ cùng một state namXem với thanh điều khiển và Lưu nguyệt
+  await page.getByTestId("guong-soi-tuvi").getByRole("button", { name: "Tiến một chu kỳ năm" }).click();
+  await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(String(namNay + 1));
 });
 
 test("Bát tự: Trục Bây Giờ, Dụng thần song song, 12 lưu nguyệt SVG & Upsell Hội viên Năm khi khoá Sao", async ({ page }) => {

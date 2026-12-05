@@ -24,7 +24,30 @@ export function ThanhMucLucNhanh({
   ariaLabel: string;
 }) {
   const [dang, setDang] = useState<string>(muc[0]?.id ?? "");
+  const [topPx, setTopPx] = useState<number>(60);
   const khoaMuc = muc.map((m) => m.id).join(",");
+
+  useEffect(() => {
+    let raf = 0;
+    const doCao = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const dau = document.querySelector<HTMLElement>("[data-thanh-dau]")?.getBoundingClientRect().bottom ?? 56;
+        const tmEl = document.querySelector<HTMLElement>("[data-thanh-mang]");
+        const tm = tmEl && tmEl.dataset.an !== "1" ? tmEl.getBoundingClientRect().bottom : 0;
+        setTopPx(Math.max(52, Math.round(Math.max(dau, tm)) + 6));
+      });
+    };
+    doCao();
+    window.addEventListener("resize", doCao);
+    window.addEventListener("scroll", doCao, { passive: true });
+    return () => {
+      window.removeEventListener("resize", doCao);
+      window.removeEventListener("scroll", doCao);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     const ids = khoaMuc.split(",").filter(Boolean);
@@ -60,7 +83,8 @@ export function ThanhMucLucNhanh({
   if (!muc.length) return null;
   return (
     <nav aria-label={ariaLabel} data-testid={`muc-luc-nhanh-${moDun}`}
-      className="sticky top-[calc(3.5rem+4px)] z-10 w-full max-w-full overflow-x-auto overscroll-x-contain rounded-full border border-line/70 bg-surface/85 px-2 py-1.5 backdrop-blur-md [scrollbar-width:none] print:hidden">
+      style={{ top: `${topPx}px` }}
+      className="sticky z-10 w-full max-w-full overflow-x-auto overscroll-x-contain rounded-full border border-line/70 bg-surface/90 px-2 py-1.5 shadow-sm backdrop-blur-md [scrollbar-width:none] print:hidden">
       <ol className="flex min-w-max items-center gap-1.5">
         {muc.map((m) => {
           const Icon = m.Icon;

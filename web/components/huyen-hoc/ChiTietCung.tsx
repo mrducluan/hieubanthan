@@ -113,9 +113,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
                     : trangThaiDh === "sap_toi" ? "border-gold/40 bg-gold/10 text-gold"
                     : "border-line text-fg-faint",
                 )}>
-                {trangThaiDh === "dang_chay" ? (en ? "Current period" : "Đang chạy")
-                  : trangThaiDh === "sap_toi" ? (en ? "Upcoming" : "Sắp tới")
-                  : (en ? "Past · For verification" : "Đã qua · Kiểm chứng")}
+                {t(`ct.tt_${trangThaiDh}`)}
               </span>
             )}
           </p>
@@ -130,21 +128,13 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
       {trangThaiDh === "da_qua" && (
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/60 bg-bg/35 px-3 py-2 text-xs text-fg-muted" data-testid="ct-nhac-dai-han-qua">
           <span>
-            {c.la_menh
-              ? (en
-                  ? `Stars in your Life Palace describe your lifelong core character; the ages ${c.dai_han.tu_tuoi}–${c.dai_han.den_tuoi} period here is in the past.`
-                  : `Sao ở cung Mệnh nói tính cách gốc trọn đời; riêng đại hạn ${c.dai_han.tu_tuoi}–${c.dai_han.den_tuoi} tuổi tại cung này đã qua.`)
-              : (en
-                  ? `The ages ${c.dai_han.tu_tuoi}–${c.dai_han.den_tuoi} period here is in the past — use it to cross-check earlier years.`
-                  : `Đại hạn ${c.dai_han.tu_tuoi}–${c.dai_han.den_tuoi} tuổi tại cung này đã qua — dùng để đối chiếu những năm cũ.`)}
+            {t(c.la_menh ? "ct.nhac_menh_qua" : "ct.nhac_cung_qua", { tu: String(c.dai_han.tu_tuoi), den: String(c.dai_han.den_tuoi) })}
           </span>
           {onChonCung && cungDangChay && cungDangChay.chi !== chi && (
             <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "chon_cung_dai_han_hien_tai" }); onChonCung(cungDangChay.chi); }}
               className="vung-cham shrink-0 rounded-full border border-[rgb(126_172_255)]/45 bg-[rgb(126_172_255)]/12 px-2.5 py-1 font-medium text-[rgb(126_172_255)] transition-colors hover:bg-[rgb(126_172_255)]/20"
               data-testid="ct-xem-dai-han-dang-chay">
-              {en
-                ? `See current period: ${tn("cung", cungDangChay.ten)} (${cungDangChay.dai_han.tu_tuoi}–${cungDangChay.dai_han.den_tuoi}) →`
-                : `Xem đại hạn đang chạy: ${tn("cung", cungDangChay.ten)} (${cungDangChay.dai_han.tu_tuoi}–${cungDangChay.dai_han.den_tuoi}t) →`}
+              {t("ct.xem_dh_dang_chay", { cung: tn("cung", cungDangChay.ten), tu: String(cungDangChay.dai_han.tu_tuoi), den: String(cungDangChay.dai_han.den_tuoi) })}
             </button>
           )}
         </div>

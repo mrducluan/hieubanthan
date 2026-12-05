@@ -207,12 +207,12 @@ export function TuVi() {
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
 
   const mucLucNhanh: MucNhanh[] = ls ? [
-    { id: "guong-soi-dau", nhan: en ? "Mirror & Timing" : "Gương soi & Năm nay", Icon: Sparkles, noiBat: true },
-    ...(!nt ? [{ id: "luan-giai", nhan: en ? "13-Chapter Reading" : "Luận giải 13 chương", Icon: BookOpenText, noiBat: true }] : []),
-    ...(!khongBietGio ? [{ id: "ban-do-12-cung", nhan: en ? "12-Palace Wheel" : "Bản đồ & Đường bay", Icon: Compass }] : []),
-    { id: "la-so-chuyen-sau", nhan: en ? "Traditional Chart" : "Lá số 12 cung & Trợ lực", Icon: Orbit },
-    { id: "cong-cu-chuyen-sau", nhan: en ? "Monthly & Deep Tools" : "Lưu nguyệt & Công cụ", Icon: CalendarRange },
-    { id: "hoi-tu-vi", nhan: en ? "Ask AI" : "Hỏi đáp", Icon: MessageCircleQuestion },
+    { id: "guong-soi-dau", nhan: ct("gs.muc_luc.guong_soi"), Icon: Sparkles, noiBat: true },
+    ...(!nt ? [{ id: "luan-giai", nhan: ct("gs.muc_luc.luan_giai"), Icon: BookOpenText, noiBat: true }] : []),
+    ...(!khongBietGio ? [{ id: "ban-do-12-cung", nhan: ct("gs.muc_luc.ban_do"), Icon: Compass }] : []),
+    { id: "la-so-chuyen-sau", nhan: ct("gs.muc_luc.la_so"), Icon: Orbit },
+    { id: "cong-cu-chuyen-sau", nhan: ct("gs.muc_luc.cong_cu"), Icon: CalendarRange },
+    { id: "hoi-tu-vi", nhan: ct("gs.muc_luc.hoi"), Icon: MessageCircleQuestion },
   ] : [];
 
   if (hoSo === undefined) return <div>{dau}<KhungTai /></div>;
@@ -236,7 +236,7 @@ export function TuVi() {
               <ThanhMucLucNhanh
                 moDun="tuvi"
                 muc={mucLucNhanh}
-                ariaLabel={en ? "Chart sections" : "Mục lục nhanh trang Tử vi"}
+                ariaLabel={ct("gs.muc_luc.aria")}
               />
 
               {/* TẦNG 1: Gương soi Bản mệnh + Trục Bây Giờ + 2 Biểu đồ Trực quan */}
@@ -247,6 +247,7 @@ export function TuVi() {
                   lnm={lnm && lnm.nam_am === namXem ? lnm : null}
                   bd={bd}
                   namXem={namXem}
+                  setNamXem={setNamXem}
                   laNguoiThan={Boolean(nt)}
                   onChonCung={xemCung}
                   onChonThang={xemThangLuuNguyet}
@@ -370,8 +371,8 @@ export function TuVi() {
 
                 {laSoGocChuan && laSo && (
                   <HopCongCuTuVi
-                    tieuDeNhom={en ? "Deep Specialized Tools" : "Công cụ phân tích chuyên sâu"}
-                    moTaNhom={en ? "Select a tab to load on demand" : "Chọn từng công cụ để xem chuyên sâu"}
+                    tieuDeNhom={ct("gs.cong_cu.tieu_de")}
+                    moTaNhom={ct("gs.cong_cu.mo_ta")}
                     muc={[
                       {
                         id: "phi-hoa",

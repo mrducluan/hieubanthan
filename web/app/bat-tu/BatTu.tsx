@@ -118,11 +118,11 @@ export function BatTu() {
   ];
 
   const mucLucNhanh: MucNhanh[] = ls ? [
-    { id: "guong-soi-battu", nhan: en ? "Mirror & Timing" : "Gương soi & Dụng thần", Icon: Sparkles, noiBat: true },
-    { id: "luan-giai", nhan: en ? "13-Chapter Reading" : "Luận giải 13 chương", Icon: BookOpenText, noiBat: true },
-    { id: "ban-do-bat-tu", nhan: en ? "Life & 5-Element Wheel" : "Bánh xe đời & 5 hành", Icon: Compass },
-    { id: "bang-tu-tru-chuyen-sau", nhan: en ? "4-Pillar Table" : "Bảng Tứ trụ chi tiết", Icon: TableProperties },
-    { id: "hoi-bat-tu", nhan: en ? "Ask AI" : "Hỏi đáp", Icon: MessageCircleQuestion },
+    { id: "guong-soi-battu", nhan: cb("gs.muc_luc.guong_soi"), Icon: Sparkles, noiBat: true },
+    { id: "luan-giai", nhan: cb("gs.muc_luc.luan_giai"), Icon: BookOpenText, noiBat: true },
+    { id: "ban-do-bat-tu", nhan: cb("gs.muc_luc.ban_do"), Icon: Compass },
+    { id: "bang-tu-tru-chuyen-sau", nhan: cb("gs.muc_luc.bang"), Icon: TableProperties },
+    { id: "hoi-bat-tu", nhan: cb("gs.muc_luc.hoi"), Icon: MessageCircleQuestion },
   ] : [];
 
   return (
@@ -140,7 +140,7 @@ export function BatTu() {
             <ThanhMucLucNhanh
               moDun="battu"
               muc={mucLucNhanh}
-              ariaLabel={en ? "BaZi sections" : "Mục lục nhanh trang Bát tự"}
+              ariaLabel={cb("gs.muc_luc.aria")}
             />
 
             {/* TẦNG 1a: Lời thường về Nhật chủ (giữ nguyên thứ tự đầu tiên & hợp đồng test) */}

@@ -1,9 +1,10 @@
 "use client";
 // Khối chuyên môn Bát tự đầu trang /bat-tu (đặt ngay dưới lời mở đầu Nhật chủ):
-//  1) 4 thẻ Trục "Bây Giờ" (Nhật chủ & Sức tự thân · Đại vận đang chạy · Lưu niên năm xem · Cách cục Tử Bình)
-//  2) Đối sánh song song 2 pháp Dụng thần (Phù ức vs Điều hậu — 0 chọn thay, 0 màu đỏ) + kiểm tra hành năm đang xem
-//  3) Biểu đồ SVG 12 Lưu nguyệt Thập thần của năm xem (`ln.luu_nguyet`) + Quan hệ Hợp–Xung với tứ trụ gốc (`ln.quan_he`)
-// Chỉ VẼ dữ liệu đã tải sẵn từ /api/battu/la-so và /api/battu/luu-nien — 0 request tăng thêm.
+//  1) Dải Tứ trụ gốc 4 cột (Năm · Tháng · Nhật chủ ★ · Giờ) tô màu Ngũ hành — nhận diện ngay 8 chữ của mình
+//  2) 4 thẻ Trục "Bây Giờ" (Nhật chủ & Sức tự thân · Đại vận đang chạy · Lưu niên năm xem · Định cách Tử Bình)
+//  3) Đối sánh song song 2 pháp Dụng thần (Phù ức vs Điều hậu — 0 chọn thay, 0 màu đỏ) + độ khớp năm đang xem
+//  4) Biểu đồ SVG 12 Lưu nguyệt Thập thần của năm xem (`ln.luu_nguyet`) + Quan hệ Hợp–Xung với tứ trụ gốc (`ln.quan_he`)
+// Chỉ VẼ dữ liệu đã tải sẵn từ /api/battu/la-so và /api/battu/luu-nien — 0 request tăng thêm, 100% từ điển lib/chu/bat-tu.ts.
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Compass, Crown, Flame, Sparkles, TrendingUp } from "lucide-react";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
@@ -17,6 +18,7 @@ import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 
 const mauHanh = (h?: string) => (h && MAU_HANH[h]?.mau) || "rgb(214 211 230)";
+const hoaDau = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 
 export function TrucBayGioBatTu({
   ls,
@@ -31,7 +33,7 @@ export function TrucBayGioBatTu({
   setNamXem: (fn: (n: number) => number) => void;
   onMoChiTiet: () => void;
 }) {
-  const { c: cb, en } = useChuBatTu();
+  const { c: cb, en, tru } = useChuBatTu();
   const ten = useTen();
   const cuaLg = useCuaLuanGiai();
   const [thangChon, setThangChon] = useState<number>(0);
@@ -55,148 +57,186 @@ export function TrucBayGioBatTu({
 
   const ccTb = m?.cach_cuc_tbct;
   const dangKhoa = !en && cuaLg?.moDun === "battu" && (cuaLg.soKhoa ?? 0) > 0;
+  const hanhCanBu = (ls.ngu_hanh.thieu.length ? ls.ngu_hanh.thieu : Array.from(tapDungChung))
+    .map((h) => ten("hanh", h))
+    .join(", ") || ten("hanh", ls.nhat_chu.ngu_hanh);
 
   const dsThang = ln?.luu_nguyet ?? [];
   const thangHien = dsThang[Math.min(thangChon, Math.max(0, dsThang.length - 1))];
 
   return (
-    <section aria-label={en ? "BaZi active timing and dual useful elements" : "Trục vận Bát tự đang chạy và Dụng thần song song"}
+    <section aria-label={cb("gs.aria")}
       className="glass space-y-4 rounded-2xl border border-gold/25 p-4 sm:p-6" data-testid="truc-bay-gio-battu">
+      {/* Dải Tứ trụ gốc tóm tắt 4 cột (Năm · Tháng · Nhật chủ ★ · Giờ) */}
+      <div className="space-y-2" data-testid="battu-tu-tru-tom">
+        <div className="flex items-center justify-between gap-2">
+          <p className="eyebrow text-gold">{cb("gs.tu_tru_tom")}</p>
+          <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "tu_tru_tom_mo_chi_tiet" }); onMoChiTiet(); }}
+            className="vung-cham text-xs font-medium text-fg-muted underline underline-offset-4 hover:text-gold">
+            {cb("gs.mo_bang")}
+          </button>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {ls.tru.map((t, idx) => {
+            const laNhatChu = idx === 2;
+            const ttCan = ls.thap_than_can[idx];
+            const nap = m?.nap_am[idx];
+            return (
+              <div key={idx}
+                className={cn(
+                  "min-w-0 rounded-xl border px-2.5 py-2.5 text-center",
+                  laNhatChu ? "border-gold/55 bg-gold/[0.08]" : "border-line/70 bg-bg/40",
+                )}>
+                <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-fg-muted">
+                  {tru(idx, "tru")}{laNhatChu ? " ★" : ""}
+                </p>
+                <p className="mt-1 font-serif text-lg font-semibold leading-snug sm:text-xl">
+                  <span style={{ color: mauHanh(hanhCan(t.can)) }}>{ten("can", t.can)}</span>{" "}
+                  <span style={{ color: mauHanh(hanhChi(t.chi)) }}>{ten("chi", t.chi)}</span>
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-fg-faint">
+                  {laNhatChu ? cb("gs.ban_than") : (ttCan ? ten("thap_than", ttCan) : "")}
+                  {nap ? ` · ${ten("nap_am", nap.ten)}` : ""}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* 4 Thẻ Trục "Bây Giờ" Bát Tự */}
       <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <div className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-gold/30 bg-gold/[0.06] p-3">
-          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-            {en ? "Day Master" : "Nhật chủ & Sức tự thân"}
+          <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
+            {cb("gs.kpi_nhat_chu")}
           </span>
-          <span className="mt-1 truncate font-serif text-base font-semibold text-gold sm:text-lg">
+          <span className="mt-1 font-serif text-base font-semibold leading-snug text-gold sm:text-lg">
             {ten("can", ls.nhat_chu.can)} · {ten("hanh", ls.nhat_chu.ngu_hanh)}
           </span>
-          <span className="mt-0.5 truncate text-xs text-fg-faint">
-            {ten("than_vuong", ls.than.ket_luan)} ({Math.round(ls.than.ti_le * 100)}%)
+          <span className="mt-0.5 text-xs leading-snug text-fg-faint">
+            {hoaDau(ten("than_vuong", ls.than.ket_luan))} ({Math.round(ls.than.ti_le * 100)}%)
           </span>
         </div>
 
         <div className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-[rgb(126_172_255)]/35 bg-[rgb(126_172_255)]/[0.07] p-3">
-          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-            {en ? "10-year luck" : "Đại vận đang chạy"}
+          <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
+            {cb("gs.kpi_dai_van")}
           </span>
-          <span className="mt-1 truncate font-serif text-base font-semibold text-[rgb(126_172_255)] sm:text-lg">
-            {dvHienTai ? `${ten("can", dvHienTai.can)} ${ten("chi", dvHienTai.chi)}` : (en ? "Pre-luck" : "Trước khởi vận")}
+          <span className="mt-1 font-serif text-base font-semibold leading-snug text-[rgb(126_172_255)] sm:text-lg">
+            {dvHienTai ? `${ten("can", dvHienTai.can)} ${ten("chi", dvHienTai.chi)}` : cb("gs.truoc_khoi_van")}
           </span>
-          <span className="mt-0.5 truncate text-xs text-fg-faint tabular-nums">
+          <span className="mt-0.5 text-xs leading-snug text-fg-faint tabular-nums">
             {dvHienTai
               ? `${dvHienTai.tu_nam}–${dvHienTai.den_nam}${dvThapThan ? ` · ${ten("thap_than", dvThapThan)}` : ""}`
-              : (en ? "Childhood" : "Giai đoạn tiểu vận")}
+              : cb("gs.tieu_van")}
           </span>
         </div>
 
         <div className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-jade/30 bg-jade/[0.06] p-3">
-          <div className="flex min-w-0 items-center justify-between gap-1">
-            <span className="truncate text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-              {en ? "Annual" : "Lưu niên"}
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-1">
+            <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
+              {cb("gs.kpi_luu_nien")}
             </span>
             <div className="inline-flex shrink-0 items-center gap-0.5">
-              <button type="button" onClick={() => setNamXem((n) => Math.max(1900, n - 1))}
-                aria-label={en ? "Step back one year" : "Lùi một chu kỳ"}
+              <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "truc_dau_nam_doi" }); setNamXem((n) => Math.max(1900, n - 1)); }}
+                aria-label={cb("gs.lui_nam")}
                 className="vung-cham grid size-6 place-items-center rounded-full text-fg-muted hover:bg-surface-2 hover:text-fg">
                 <ChevronLeft className="size-3.5" aria-hidden />
               </button>
               <span className="px-0.5 text-xs font-semibold tabular-nums text-fg">{namXem}</span>
-              <button type="button" onClick={() => setNamXem((n) => Math.min(2100, n + 1))}
-                aria-label={en ? "Step forward one year" : "Tiến một chu kỳ"}
+              <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "truc_dau_nam_doi" }); setNamXem((n) => Math.min(2100, n + 1)); }}
+                aria-label={cb("gs.tien_nam")}
                 className="vung-cham grid size-6 place-items-center rounded-full text-fg-muted hover:bg-surface-2 hover:text-fg">
                 <ChevronRight className="size-3.5" aria-hidden />
               </button>
             </div>
           </div>
-          <span className="mt-0.5 truncate font-serif text-base font-semibold text-jade sm:text-lg">
+          <span className="mt-0.5 font-serif text-base font-semibold leading-snug text-jade sm:text-lg">
             {ln ? `${ten("can", ln.can)} ${ten("chi", ln.chi)}` : String(namXem)}
           </span>
-          <span className="mt-0.5 truncate text-xs text-fg-faint">
+          <span className="mt-0.5 text-xs leading-snug text-fg-faint">
             {ln ? `${ten("thap_than", ln.thap_than)} · ${ten("nap_am", ln.nap_am.ten)}` : "…"}
           </span>
         </div>
 
         <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "kpi_mo_tu_tru" }); onMoChiTiet(); }}
           className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-line/80 bg-surface/60 p-3 text-left transition-colors hover:border-gold/60">
-          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-fg-muted">
-            {en ? "Structure" : "Định cách Tử Bình"}
+          <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
+            {cb("gs.kpi_cach_cuc")}
           </span>
-          <span className="mt-1 truncate font-serif text-base font-semibold text-fg sm:text-lg">
-            {ccTb ? ten("cach_cuc_bt", ccTb.ten) : (ls.dung_than.cach_cuc ? ten("cach_cuc_bt", ls.dung_than.cach_cuc.ten) : `${ls.tru.length} ${en ? "pillars" : "trụ"}`)}
+          <span className="mt-1 font-serif text-base font-semibold leading-snug text-fg sm:text-lg">
+            {ccTb ? ten("cach_cuc_bt", ccTb.ten) : (ls.dung_than.cach_cuc ? ten("cach_cuc_bt", ls.dung_than.cach_cuc.ten) : cb("gs.so_tru", { so: String(ls.tru.length) }))}
           </span>
-          <span className="mt-0.5 truncate text-xs text-gold">
+          <span className="mt-0.5 text-xs leading-snug text-gold">
             {ls.ngu_hanh.thieu.length
-              ? `${en ? "Lacks:" : "Khuyết:"} ${ls.ngu_hanh.thieu.map((h) => ten("hanh", h)).join(", ")}`
-              : (en ? "Full table ↓" : "Mở bảng tứ trụ ↓")}
+              ? cb("gs.khuyet", { ds: ls.ngu_hanh.thieu.map((h) => ten("hanh", h)).join(", ") })
+              : cb("gs.mo_bang")}
           </span>
         </button>
       </div>
 
       {/* 2 Khối Chuyên Môn Bát Tự Song Song */}
       <div className="grid gap-4 lg:grid-cols-2">
-        {/* Khối 1: Đối sánh Song Song 2 Pháp Dụng Thần (Phù ức vs Điều hậu) */}
-        <div className="min-w-0 rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-3" data-testid="battu-dung-than-kep">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <Flame className="size-4 text-gold" aria-hidden />
-              <h3 className="text-sm font-semibold text-fg">
-                {en ? "Dual Useful-Element Lens (Parallel)" : "Hai pháp Dụng thần song song (Không chọn thay)"}
-              </h3>
-            </div>
-            <span className="text-[11px] text-fg-faint">
-              {en ? "Strength vs Climate" : "Phù ức · Điều hậu"}
-            </span>
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            <div className="rounded-xl border border-line/70 bg-surface/45 p-3 space-y-1.5">
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-fg">{cb("dt.phu_uc")}</span>
-                {namHopPhuUc && (
-                  <span className="rounded-full border border-jade/40 bg-jade/15 px-2 py-0.5 text-[10px] font-medium text-jade">
-                    {en ? `${namXem} match` : `Hợp ${namXem}`}
-                  </span>
-                )}
+        {/* Khối 1: Đối sánh Song Song 2 Pháp Dụng Thần */}
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-3" data-testid="battu-dung-than-kep">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Flame className="size-4 text-gold" aria-hidden />
+                <h3 className="text-sm font-semibold text-fg">{cb("gs.dt_tieu_de")}</h3>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ls.dung_than.phu_uc.hanh.length ? ls.dung_than.phu_uc.hanh.map((h) => (
-                  <span key={h} className="rounded-full border px-2.5 py-0.5 font-serif text-sm font-semibold"
-                    style={{ color: mauHanh(h), borderColor: mauHanh(h) }}>
-                    {ten("hanh", h)}
-                  </span>
-                )) : <span className="text-xs text-fg-faint">{cb("dt.khong_bu")}</span>}
-              </div>
-              <p className="line-clamp-3 text-xs leading-relaxed text-fg-muted">{ls.dung_than.phu_uc.giai_thich}</p>
+              <span className="text-[11px] text-fg-faint">{cb("gs.dt_phu")}</span>
             </div>
 
-            <div className="rounded-xl border border-line/70 bg-surface/45 p-3 space-y-1.5">
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-fg">{cb("dt.dieu_hau")}</span>
-                {namHopDieuHau && (
-                  <span className="rounded-full border border-gold/40 bg-gold/15 px-2 py-0.5 text-[10px] font-medium text-gold">
-                    {en ? `${namXem} match` : `Hợp ${namXem}`}
-                  </span>
-                )}
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="rounded-xl border border-line/70 bg-surface/45 p-3 space-y-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-semibold text-fg">{cb("dt.phu_uc")}</span>
+                  {namHopPhuUc && (
+                    <span className="rounded-full border border-jade/40 bg-jade/15 px-2 py-0.5 text-[10px] font-medium text-jade">
+                      {cb("gs.hop_nam", { nam: String(namXem) })}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {ls.dung_than.phu_uc.hanh.length ? ls.dung_than.phu_uc.hanh.map((h) => (
+                    <span key={h} className="rounded-full border px-2.5 py-0.5 font-serif text-sm font-semibold"
+                      style={{ color: mauHanh(h), borderColor: mauHanh(h) }}>
+                      {ten("hanh", h)}
+                    </span>
+                  )) : <span className="text-xs text-fg-faint">{cb("dt.khong_bu")}</span>}
+                </div>
+                <p className="line-clamp-3 text-xs leading-relaxed text-fg-muted">{hoaDau(ls.dung_than.phu_uc.giai_thich)}</p>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {ls.dung_than.dieu_hau.hanh.length ? ls.dung_than.dieu_hau.hanh.map((h) => (
-                  <span key={h} className="rounded-full border px-2.5 py-0.5 font-serif text-sm font-semibold"
-                    style={{ color: mauHanh(h), borderColor: mauHanh(h) }}>
-                    {ten("hanh", h)}
-                  </span>
-                )) : <span className="text-xs text-fg-faint">{cb("dt.khong_bu")}</span>}
+
+              <div className="rounded-xl border border-line/70 bg-surface/45 p-3 space-y-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-semibold text-fg">{cb("dt.dieu_hau")}</span>
+                  {namHopDieuHau && (
+                    <span className="rounded-full border border-gold/40 bg-gold/15 px-2 py-0.5 text-[10px] font-medium text-gold">
+                      {cb("gs.hop_nam", { nam: String(namXem) })}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {ls.dung_than.dieu_hau.hanh.length ? ls.dung_than.dieu_hau.hanh.map((h) => (
+                    <span key={h} className="rounded-full border px-2.5 py-0.5 font-serif text-sm font-semibold"
+                      style={{ color: mauHanh(h), borderColor: mauHanh(h) }}>
+                      {ten("hanh", h)}
+                    </span>
+                  )) : <span className="text-xs text-fg-faint">{cb("dt.khong_bu")}</span>}
+                </div>
+                <p className="line-clamp-3 text-xs leading-relaxed text-fg-muted">{hoaDau(ls.dung_than.dieu_hau.giai_thich)}</p>
               </div>
-              <p className="line-clamp-3 text-xs leading-relaxed text-fg-muted">{ls.dung_than.dieu_hau.giai_thich}</p>
             </div>
           </div>
 
           {ln && ln.quan_he.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs text-fg-muted">
-              <span className="font-medium text-fg">{en ? `${namXem} interactions:` : `Tương tác ${namXem}:`}</span>
+              <span className="font-medium text-fg">{cb("gs.tuong_tac", { nam: String(namXem) })}</span>
               {ln.quan_he.slice(0, 3).map((q, idx) => (
                 <span key={idx} className="rounded-full border border-line/80 bg-bg/50 px-2.5 py-0.5 text-[11px]">
-                  <b className="text-gold">{ten("quan_he", q.loai)}</b> · {q.mo_ta.split(": ")[0]}
+                  <b className="text-gold">{hoaDau(ten("quan_he", q.loai))}</b> · {q.mo_ta.split(": ")[0]}
                 </span>
               ))}
             </div>
@@ -204,17 +244,15 @@ export function TrucBayGioBatTu({
         </div>
 
         {/* Khối 2: Biểu đồ Sóng 12 Lưu Nguyệt Thập Thần Năm Xem */}
-        <div className="min-w-0 rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-2.5" data-testid="bieu-do-luu-nguyet-battu">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-2.5" data-testid="bieu-do-luu-nguyet-battu">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <TrendingUp className="size-4 text-jade" aria-hidden />
-              <h3 className="text-sm font-semibold text-fg">
-                {en ? `12 Monthly Stems & Ten Gods (${namXem})` : `Nhịp 12 lưu nguyệt & Dụng thần (${namXem})`}
-              </h3>
+              <h3 className="text-sm font-semibold text-fg">{cb("gs.ln_tieu_de", { nam: String(namXem) })}</h3>
             </div>
             <span className="inline-flex items-center gap-1.5 text-[11px] text-fg-faint">
               <span className="size-2 rounded-full bg-[rgb(111_211_160)]" aria-hidden />
-              {en ? "Carries needed element" : "Tháng mang hành cần bù"}
+              {cb("gs.ln_chu_thich")}
             </span>
           </div>
 
@@ -224,7 +262,7 @@ export function TrucBayGioBatTu({
             return (
               <>
                 <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img"
-                  aria-label={en ? `12 monthly BaZi pillars for ${namXem}` : `Biểu đồ 12 tháng lưu nguyệt Bát tự năm ${namXem}`}>
+                  aria-label={cb("gs.ln_aria", { nam: String(namXem) })}>
                   {[28, 62, 96].map((y) => (
                     <line key={y} x1={padX} y1={y} x2={W - padX} y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
                   ))}
@@ -252,7 +290,7 @@ export function TrucBayGioBatTu({
                         )}
                         <text x={x} y={116} textAnchor="middle" fontSize="9.5"
                           fill={active ? "rgb(233 196 106)" : "rgba(210,214,228,0.68)"} fontWeight={active ? 700 : 500}>
-                          {en ? `M${t.thang}` : `T${t.thang}`}
+                          {cb("gs.thang_tat", { so: String(t.thang) })}
                         </text>
                       </g>
                     );
@@ -262,7 +300,7 @@ export function TrucBayGioBatTu({
                 {thangHien && (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/60 bg-surface/50 px-3 py-2 text-xs">
                     <span className="text-fg-muted">
-                      <b className="text-gold">{en ? `Month ${thangHien.thang}` : `Tháng ${thangHien.thang}`}</b>
+                      <b className="text-gold">{cb("gs.thang_day", { so: String(thangHien.thang) })}</b>
                       {" · "}
                       <b style={{ color: mauHanh(hanhCan(thangHien.can)) }}>{ten("can", thangHien.can)}</b>{" "}
                       <b style={{ color: mauHanh(hanhChi(thangHien.chi)) }}>{ten("chi", thangHien.chi)}</b>
@@ -270,7 +308,7 @@ export function TrucBayGioBatTu({
                     </span>
                     <a href="#ban-do-bat-tu" className="inline-flex items-center gap-1 font-medium text-gold underline underline-offset-4 hover:text-fg">
                       <Compass className="size-3.5" aria-hidden />
-                      {en ? "5-Element Wheel ↓" : "Bánh xe 5 hành ↓"}
+                      {cb("gs.banh_xe_5_hanh")}
                     </a>
                   </div>
                 )}
@@ -282,21 +320,21 @@ export function TrucBayGioBatTu({
         </div>
       </div>
 
-      {/* Cổng Mở Khoá Sớm & Hội Viên Năm trên trang Bát Tự */}
+      {/* Cổng Mở Khoá Sớm cá nhân hoá theo hành cần bù */}
       {dangKhoa && (
         <div className="flex flex-col gap-3 rounded-xl border border-gold/40 bg-gold/[0.07] p-3.5 sm:flex-row sm:items-center sm:justify-between"
           data-testid="battu-cta-sao">
-          <div className="text-xs leading-relaxed text-fg-muted sm:text-sm">
-            <b className="text-fg">Đọc miễn phí Chương 1 ngay bên dưới</b> · Mở trọn {cuaLg.soKhoa} chương Bát tự chuyên sâu &amp; la bàn nghề nghiệp theo hành cần bù.
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <p className="text-xs leading-relaxed text-fg-muted sm:text-sm">
+            {cb("gs.cta_khuyet", { hanh: hanhCanBu, so: String(cuaLg.soKhoa) })}
+          </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Button size="sm" onClick={() => { ghi("sao_cta_clicked", { tu: "truc_dau_battu", mo_dun: "battu" }); cuaLg.mo(); }}
               className="nut-sang" data-testid="battu-mo-khoa-dau">
-              <Sparkles aria-hidden /> Mở trọn 13 chương
+              <Sparkles aria-hidden /> {cb("gs.mo_tron_13")}
             </Button>
             <Button asChild variant="outline" size="sm" className="min-h-9 border-gold/35 text-xs text-gold hover:border-gold hover:bg-gold/10"
               onClick={() => ghi("sao_cta_clicked", { tu: "truc_dau_hoi_vien", mo_dun: "battu" })}>
-              <Link href="/hoi-vien"><Crown className="size-3.5" aria-hidden /> Hội viên Năm</Link>
+              <Link href="/hoi-vien"><Crown className="size-3.5" aria-hidden /> {cb("gs.hoi_vien_nam")}</Link>
             </Button>
           </div>
         </div>
