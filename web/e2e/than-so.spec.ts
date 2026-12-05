@@ -259,3 +259,28 @@ test("chưa có hồ sơ: đầu trang theo khung Huyền học (H1 có từ kho
   await expect(page.getByTestId("moi-lap-la-so")).toBeVisible();
   await expect(page.getByTestId("moi-lap-la-so").locator("#ho-ten")).toBeVisible();
 });
+
+test("TS-TEN: tab Theo tên hiện đủ sáu chỉ số + bảng chữ số; Tư duy lý trí theo tên thường gọi khai trong hồ sơ", async ({ page }) => {
+  await napHoSo(page, LUAN);
+  await page.goto("/than-so#theo-ten");
+  const k = page.getByTestId("chi-so-ten");
+  await expect(k).toBeVisible();
+  await expect(k.getByRole("cell", { name: "3: 5 lần" })).toBeVisible();
+  for (const ma of ["dam_me_an_3", "can_bang", "tu_duy", "tiem_thuc", "cau_noi_0"]) {
+    await expect(k.getByTestId(`chi-so-ten-${ma}`)).toBeVisible();
+  }
+  // Hai số cầu nối cùng ra 3 → gộp một thẻ nêu cả hai cặp, không lặp lời.
+  await expect(k.getByTestId("chi-so-ten-cau_noi_1")).toHaveCount(0);
+  await expect(k.getByTestId("chi-so-ten-cau_noi_0")).toContainText("Nối Linh hồn 6 và Nhân cách 3");
+  await expect(k.getByTestId("chi-so-ten-tu_duy")).toContainText("số 9");
+  await expect(k.getByTestId("chi-so-ten-tu_duy")).toContainText("tiếng cuối họ tên");
+  await expect(k.getByTestId("chi-so-ten-cau_noi_0")).toContainText("Nối Đường đời 6 và Sứ mệnh 9");
+  // Tab Chỉ số phụ có thêm tháng cá nhân.
+  await page.getByRole("tab", { name: "Chỉ số phụ" }).click();
+  await expect(page.getByText(/^Tháng cá nhân \d+\/\d{4}$/)).toBeVisible();
+
+  await napHoSo(page, { ...LUAN, ten_khac: "Bin" });
+  await page.reload();   // cùng URL + hash: goto chỉ đổi hash, không tải lại trang
+  await expect(page.getByTestId("chi-so-ten-tu_duy")).toContainText("Tính từ tên thường gọi bạn khai trong hồ sơ.");
+  await expect(page.getByTestId("chi-so-ten-tu_duy")).toContainText("số 4");
+});

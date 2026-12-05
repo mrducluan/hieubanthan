@@ -532,7 +532,10 @@ def _chi_so_nguoi(nguoi: dict, ngay_xem: _dt.date) -> dict:
     cs["thu_thach_chinh"] = thanso.thu_thach(d, m, y)["thu_thach_chinh"]
     cs["tuoi"] = ngay_xem.year - y - ((ngay_xem.month, ngay_xem.day) < (m, d))
     if ten:
-        cs["chi_so_ten"] = cst.chi_so_ten(ten, d, m, y, qu)   # TS-TEN: đam mê ẩn, cân bằng, tư duy, tiềm thức, cầu nối
+        ds_ten = nguoi.get("ho_ten") or []
+        khai = ds_ten[1] if len(ds_ten) > 1 and ds_ten[1] and ds_ten[1].strip() else None
+        # TS-TEN: đam mê ẩn, cân bằng, tư duy (theo tên thường gọi khai trong hồ sơ — như bài đọc), tiềm thức, cầu nối
+        cs["chi_so_ten"] = cst.chi_so_ten(ten, d, m, y, qu, khai)
     return cs
 
 

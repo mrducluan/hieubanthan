@@ -17,6 +17,7 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { DaiDoi } from "@/components/than-so/DaiDoi";
 import { DongDoi } from "@/components/than-so/DongDoi";
 import { BieuDoNgaySinh, ChiSoPhu } from "@/components/than-so/BieuDoNgaySinh";
+import { ChiSoTen } from "@/components/than-so/ChiSoTen";
 import { TheBaLop } from "@/components/than-so/TheBaLop";
 import { useBaiDoc } from "@/lib/bai-doc";
 import { BaoLoi } from "@/components/khung/BaoLoi";
@@ -154,15 +155,18 @@ export function ThanSo() {
     ghiQuyUocDD(q);
     ghi("school_switched", { mo_dun: "thanso_duong_doi", phai: q });
   }
-  // Link "/than-so#dong-doi" (từ chân dung) mở thẳng tab Dòng đời.
+  // Link "/than-so#dong-doi" (từ chân dung) mở thẳng tab Dòng đời; "#theo-ten" mở tab sáu chỉ số theo tên.
   useEffect(() => {
-    const doc = () => { if (location.hash === "#dong-doi") setTab("dong-doi"); };
+    const doc = () => {
+      if (location.hash === "#dong-doi") setTab("dong-doi");
+      else if (location.hash === "#theo-ten") setTab("theo-ten");
+    };
     doc();
     window.addEventListener("hashchange", doc);
     return () => window.removeEventListener("hashchange", doc);
   }, []);
   useEffect(() => {
-    if (kq && tab === "dong-doi" && location.hash === "#dong-doi") document.getElementById("chieu-sau")?.scrollIntoView({ block: "start" });
+    if (kq && ((tab === "dong-doi" && location.hash === "#dong-doi") || (tab === "theo-ten" && location.hash === "#theo-ten"))) document.getElementById("chieu-sau")?.scrollIntoView({ block: "start" });
   }, [kq, tab]);
 
   // QH-BT: /than-so là BÀI ĐỌC và cửa vào — người mới nhập hồ sơ (ở đây hoặc trang chủ → /than-so?moi=1) xem nghi thức
@@ -331,6 +335,7 @@ export function ThanSo() {
               <TabsTrigger value="nam">{t("tab.nam")}</TabsTrigger>
               {kq.mo_rong && <TabsTrigger value="bieu-do">{t("tab.bieu_do")}</TabsTrigger>}
               {kq.mo_rong && <TabsTrigger value="phu">{t("tab.phu")}</TabsTrigger>}
+              {kq.chi_so_ten && <TabsTrigger value="theo-ten" data-testid="tab-theo-ten">{t("tab.theo_ten")}</TabsTrigger>}
             </TabsList>
           </div>
 
@@ -384,7 +389,9 @@ export function ThanSo() {
 
           {kq.mo_rong && <TabsContent value="bieu-do"><BieuDoNgaySinh mo={kq.mo_rong} /></TabsContent>}
           {kq.mo_rong && <TabsContent value="phu"><ChiSoPhu mo={kq.mo_rong} /></TabsContent>}
+          {kq.chi_so_ten && <TabsContent value="theo-ten"><ChiSoTen cs={kq.chi_so_ten} /></TabsContent>}
         </Tabs>
+        {cs.trich_nguon && (tab === "dai-doi" || tab === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
       </section>
 
       <CuoiBaiDoc moDun="thanso_sau" khongGopY khongCta={en} />

@@ -24,7 +24,7 @@
 | Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
 | Tarot | 1 |  | 1 |  |  | 1 |  |
 | Kỳ Môn |  | 1 |  |  | 1 |  |  |
-| Thần số |  |  |  | 11 | 13 | 2 |  |
+| Thần số |  |  |  | 11 | 14 | 1 |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 2 | 1 |  |
 | Liên mảng · kỹ thuật |  | 1 |  |  | 16 | 2 | 7 |
 
@@ -203,7 +203,7 @@
 | Thần số | `thanso_chaldean.json` | kep | Có nguyên văn đối chiếu | TK-2: 43/43 số kép có câu Cheiro (OCR, can_doi_chieu); bảng chữ 23/26 khớp; lời Việt là tóm ý trung tính |
 | Thần số | `thanso_chan_dung.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Thần số | `thanso_chi_so_phu.json` |  | Tập quán / truyền khẩu phổ thông |  |
-| Thần số | `thanso_chi_so_ten.json` |  | Nháp AI chờ chủ dự án duyệt | TS-TEN: nghĩa đam mê ẩn, số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối (thần số Pythagoras hiện đại, rút ý, không chép sách còn bản quyền) — nháp AI chờ chủ dự án đọc duyệt |
+| Thần số | `thanso_chi_so_ten.json` |  | Ban biên tập soạn | TS-TEN: nghĩa đam mê ẩn, số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối (thần số Pythagoras hiện đại, rút ý, không chép sách còn bản quyền) — chủ dự án đọc duyệt 2026-12-05 |
 | Thần số | `thanso_da_phai_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 3.3: nháp AI so sánh phụ 5 trường phái Thần số (câu Balliett theo đúng số ngày sinh; Westcott, Chaldea dùng chung bo_sung_so / thanso_chaldean), chờ chủ dự án đọc duyệt |
 | Thần số | `thanso_depth.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Thần số | `thanso_do_thi.json` |  | Ban biên tập soạn |  |
