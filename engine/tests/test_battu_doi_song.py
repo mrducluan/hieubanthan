@@ -41,8 +41,9 @@ THUAT_NGU = re.compile(
     r"[Nn]hật chủ|[Dd]ụng thần|[Hh]ỷ thần|[Kk]ỵ thần|[Tt]hân vượng|[Tt]hân nhược|[Đđ]ại vận|[Ll]ưu niên|[Nn]guyệt lệnh|"
     r"[Tt]àng can|[Tt]hần sát|[Cc]ách cục|[Pp]hù ức|[Đđ]iều hậu|[Tt]hập thần|"
     rf"(?<!\w)(?:{_CAN}) (?:{_CHI})(?!\w)")
-DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "khắc", "phá sản", "ly hôn", "chết",
-       "tai nạn", "hạn nặng", "vận xấu", "năm xấu"]
+# NL-1 (2026-12-05): Tầng 1 khoá cứng ở mọi chỗ. Tầng 2 (khắc, ly hôn, tai nạn, hạn nặng, vận xấu…) được nói CÓ ĐIỀU KIỆN —
+# kiểm vị trí bằng `doi_song_khuon.kiem_tang_2` (chỉ thân hộp có căn cứ + việc nên làm, không bài cho trẻ < 16).
+DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "phá sản", "chết"]
 BENH = ["bệnh", "ung thư", "tiểu đường", "cao huyết áp", "tăng huyết áp", "sẽ ốm", "đột quỵ", "viêm", "khối u", "sẽ bị", "bạn có bị", "trầm cảm",
         "suy thận", "xơ gan", "suy tim"]
 _GF = Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json"
@@ -248,8 +249,10 @@ def test_khong_thuat_ngu_ngoai_can_cu(bc):
 
 
 def test_khong_cum_cam_khong_doa(bc):
-    cum = kb.cum_cam()
-    assert set(kb_tv.cum_cam()) <= set(cum)                # dùng chung danh sách "giọng AI" với Tử vi
+    from app.luangiai import doi_song_khuon as kh
+    assert set(kb_tv.cum_cam()) <= set(kb.cum_cam())       # dùng chung danh sách "giọng AI" với Tử vi
+    cum = [*kb_tv.cum_giong_ai(), *kb_tv.cam_an_toan()]    # NL-1: Tầng 3 + Tầng 1 chặn mọi chỗ
+    assert not kh.kiem_tang_2(bc), kh.kiem_tang_2(bc)[:3]  # Tầng 2 chỉ đúng chỗ
     for s in _chu(bc):
         assert not kb_tv.tim_cum_cam(s, cum), (kb_tv.tim_cum_cam(s, cum), s)
         assert not kb_tv.tim_cum_cam(s, DOA), s
@@ -419,7 +422,7 @@ def test_kb_phu_du():
 
 def test_kb_loi_van_sach():
     d = kb._d()
-    cum = kb.cum_cam()
+    cum = [*kb_tv.cum_giong_ai(), *kb_tv.cam_an_toan()]   # NL-1: KB được dùng Tầng 2 (vị trí kiểm ở báo cáo)
 
     def chuoi(x):
         if isinstance(x, str):

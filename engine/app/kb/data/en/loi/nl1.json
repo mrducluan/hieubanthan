@@ -1,0 +1,14 @@
+{
+ "_nguon": "NL-1 (2026-12-05) — mẫu câu tiếng Anh cho câu tóm tắt chương dựng từ hộp của lá số và khối 'mạnh nhất / cần để tâm nhất' (doi_song_khuon.tom_tu_hop, tuong_phan). Ban biên tập viết; chờ người bản xứ duyệt.",
+ "khuon.tom.thuan_hai": "This is a strong area for you: {d}. Just keep one thing in check: {v}.",
+ "khuon.tom.thuan": "This is a strong area for you: {d}.",
+ "khuon.tom.thuan_vap": "This area runs in your favour; just keep one thing in check: {v}.",
+ "khuon.tom.bang_hai": "Two clear sides: {d}; the spot where you tend to trip is {v}.",
+ "khuon.tom.bang_manh": "Your clearest support in this area: {d}.",
+ "khuon.tom.bang_vap": "Where you most often trip in this area: {v}.",
+ "khuon.tom.dong_manh": "This area asks you to act early, but you have support: {d}.",
+ "khuon.tom.dong": "This area asks you to act early: {v}.",
+ "khuon.tom.dong_tua": "Your support: {d}.",
+ "khuon.tp.manh": "Your strongest area",
+ "khuon.tp.tam": "The area that needs the most care"
+}

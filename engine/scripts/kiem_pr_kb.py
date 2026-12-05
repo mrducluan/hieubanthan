@@ -107,7 +107,7 @@ _RE_VIET = re.compile(
     r"ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]"
 )
 _CUM_PHAN_HUNG = (
-    "ứng hung", "đại hung", "cực hung", "sát chủ", "tổn thọ", "chết yểu", "tai họa nặng",
+    "ứng hung", "đại hung", "cực hung", "sát chủ", "tổn thọ", "chết yểu", "tai họa nặng", "phá sản",
 )
 _CUM_DE_CHUNG_NAM_THUAN = (
     "giữ biên an toàn",

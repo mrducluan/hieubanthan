@@ -160,6 +160,8 @@ class LuanGiaiBTInput(BaseModel):
     # đang xem. Chỉ xếp lại / hạ hộp, không sinh câu mới.
     trong_so: dict[_MaMau, _Phieu] | None = Field(default=None, max_length=5000)
     ca_nhan: dict[_MaMau, Literal["dung", "chua_dung"]] | None = Field(default=None, max_length=500)
+    # NL-1 ý 4: "hop" = câu tóm tắt chương dựng từ hộp của lá số (mặc định); "kb" = câu KB cũ (công tắc quản trị để đo so).
+    tom_tat_kieu: Literal["hop", "kb"] = "hop"
 
 
 class DoiChieuBTInput(BaseModel):
@@ -199,7 +201,8 @@ def api_luan_giai(inp: LuanGiaiBTInput) -> dict:
     sinh, flags = _sinh(inp.la_so)
     sinh.update(inp.la_so.khai())       # EN-2 mục 5 + HC-2: chỉ báo cáo đời sống đọc
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
-    bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
+    bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan,
+                          tom_tat_kieu=inp.tom_tat_kieu)
     if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
         bc = toan_bo.gan_gio_tam(bc, "battu")
     bc = luan_giai_van.gan_thuat_ngu(luan_giai_van.dien_dat(bc, toi_da=inp.dien_dat_toi_da))
@@ -214,5 +217,6 @@ def api_luan_giai_cach_doc(inp: LuanGiaiBTInput) -> dict:
     sinh, _ = _sinh(inp.la_so)
     sinh.update(inp.la_so.khai())
     trong_so = {k: v.model_dump() for k, v in inp.trong_so.items()} if inp.trong_so else None
-    bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan)
+    bc = toan_bo.battu(sinh, ngay_xem=inp.ngay_xem, trong_so=trong_so, ca_nhan=inp.ca_nhan,
+                          tom_tat_kieu=inp.tom_tat_kieu)
     return {"engine_version": ENGINE_VERSION, "chuong": cach_doc_tai.chi_the(bc)}

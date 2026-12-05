@@ -95,9 +95,19 @@ def mau(ma: str) -> str | None:
     return _lay("mau", ma)
 
 
-def cum_cam() -> list[str]:
-    x = _lay("cum_cam")
+def _ds(khoa: str) -> list[str]:
+    x = _lay(khoa)
     return [s for s in x if isinstance(s, str) and s.strip()] if isinstance(x, list) else []
+
+
+def cum_cam_cung() -> list[str]:
+    """NL-1: Tầng 3 (giọng AI) + Tầng 1 (khoá cứng) của tệp này — chặn ở mọi chỗ."""
+    return list(dict.fromkeys([*_ds("cum_giong_ai"), *_ds("cam_an_toan")]))
+
+
+def cum_cam() -> list[str]:
+    """Hợp ba tầng (Tầng 2 của tệp này gồm trong) — cho chỗ không xét được vị trí."""
+    return list(dict.fromkeys([*cum_cam_cung(), *_ds("tang_2")]))
 
 
 def tim_cum_cam(van: str) -> list[str]:

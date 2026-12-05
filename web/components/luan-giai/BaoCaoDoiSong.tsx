@@ -9,7 +9,7 @@
 // Trục 1 "Bài đọc dài dễ đi" (2026-10-26): chương 1 mở, chương sau GẬP sẵn (tiêu đề + chip mức + câu tóm tắt, bấm để mở);
 // mục lục dính (MucLucChuong: thanh mảnh trên điện thoại, cột bên trên máy tính); hộp đã ở "Điều quan trọng nhất" thì
 // trong chương chỉ còn một dòng tham chiếu; cuối chương có nút "Chương tiếp". Gập chỉ là hiển thị.
-import { useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
+import { useContext, useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, LockKeyhole, MapPin, Star } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { datChanDocXong } from "@/lib/doc-xong-cho";
@@ -33,6 +33,8 @@ import { useCachChinhBaoCao } from "@/lib/cach-chinh-battu";
 import { ChamMuc, ChuThichMuc, CotChuong, giamChuyenDong, ThanhChuongGon, useChuongDangDoc, type MucChuong } from "./MucLucChuong";
 import { useChuBaoCao } from "./chu-bao-cao";
 import { KhaiHoanCanh } from "./KhaiHoanCanh";
+import { TuongPhan } from "./TuongPhan";
+import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { useTen } from "@/components/khung/TenHien";
 import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc } from "./kieu";
 import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
@@ -308,6 +310,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   tiep: { ma: string; so: number; tieu_de: string } | null; conKhoa: boolean; onCuoi?: () => void;
 }) {
   const { c: chu } = useChuBaoCao();
+  const kc = useContext(KiemChungBai);
   const hopHien = (c.hop ?? []).filter((h) => !h.dang_xem_lai);
   const hop = hopHien.filter((h) => !thamChieu(h) && !h.it_lien_quan);
   const hopGap = hopHien.filter((h) => !thamChieu(h) && h.it_lien_quan);
@@ -351,6 +354,13 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
       </div>
       {qua && <ChuQua />}
       {c.tom_tat && <p className={cn("mt-3 leading-relaxed text-fg", mo ? "text-lg sm:text-xl" : "text-base sm:text-lg")} data-testid="tom-tat">{c.tom_tat}</p>}
+      {/* NL-1 ý 4: câu tóm tắt có phiếu riêng — đo câu dựng từ hộp so với câu KB cũ. */}
+      {mo && c.tom_tat && c.tom_kc && !kc.tat && (
+        <div className="mt-2 max-w-xl print:hidden" data-testid="tom-tat-kiem-chung">
+          <KiemChung loai={kc.loai ?? "doi_song"} mau={c.tom_kc.ma_mau} phai={c.tom_kc.phai ?? kc.phai} tyLe={kc.tyLe[c.tom_kc.ma_mau]} gon />
+        </div>
+      )}
+      {c.tuong_phan && <TuongPhan tp={c.tuong_phan} onMo={moDich} />}
       {!mo && (
         <button type="button" onClick={doiMo} aria-controls={idThan} aria-expanded={false}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/40 px-4 text-sm font-medium text-gold transition-colors hover:bg-gold/10 print:hidden">

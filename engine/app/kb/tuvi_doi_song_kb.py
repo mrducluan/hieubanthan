@@ -157,9 +157,31 @@ def cach_cuc_doi_thuong(ma: str, ten: str | None = None) -> str | None:
     return _chuoi(_lay("cach_cuc_doi_thuong", ma)) or (_chuoi(_lay("cach_cuc_doi_thuong", ten)) if ten else None)
 
 
-def cum_cam() -> list[str]:
-    x = _lay("cum_cam")
+def _ds(khoa: str) -> list[str]:
+    x = _lay(khoa)
     return [s.strip() for s in x if isinstance(s, str) and s.strip()] if isinstance(x, list) else []
+
+
+def cum_giong_ai() -> list[str]:
+    """NL-1 Tầng 3 — văn mẫu AI sáo rỗng: chặn ở MỌI chỗ, mọi mảng."""
+    return _ds("cum_giong_ai")
+
+
+def cam_an_toan() -> list[str]:
+    """NL-1 Tầng 1 — từ phán / doạ khoá cứng (chết, định mệnh, phá sản, "bạn sẽ"…): chặn ở mọi chỗ."""
+    return _ds("cam_an_toan")
+
+
+def tang_2() -> list[str]:
+    """NL-1 Tầng 2 — từ nặng nói được CÓ ĐIỀU KIỆN (khắc, ly hôn, hao tài, tai nạn, kiện tụng, thế xấu…): chỉ trong thân
+    hộp có căn cứ + việc nên làm, người đọc từ 16 tuổi; không ở tiêu đề / tóm tắt / thân bài (`doi_song_khuon.kiem_tang_2`)."""
+    return _ds("tang_2")
+
+
+def cum_cam() -> list[str]:
+    """Hợp ba tầng — cho chỗ KHÔNG xét được vị trí (lời nhắc + bộ kiểm AI "cấm khi nguồn không có", thẻ gợi ý ngắn):
+    ở đó từ Tầng 2 chỉ đi qua khi chính nguồn đã có."""
+    return list(dict.fromkeys([*cum_giong_ai(), *cam_an_toan(), *tang_2()]))
 
 
 def cum_chung_chung() -> list[str]:

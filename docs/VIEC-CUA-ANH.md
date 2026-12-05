@@ -3,10 +3,22 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-02 (việc mới nhất ở ngay dưới — AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-05 (việc mới nhất ở ngay dưới — NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
+
+
+## 0y. NL-1 — thay PR #446 (2026-12-05) — chi tiết `docs/KE-HOACH-NOI-LUAN-GIAI-DONG-BO.md`
+
+- [ ] **Đóng PR #446** sau khi PR thay thế được merge (PR mới đã gồm phần dùng được + sửa lỗi review).
+- [ ] Deploy thứ tự nào cũng được (engine cũ từ chối trường mới thì web tự gọi lại không kèm). Không migration.
+- [ ] Mở `/bat-tu` một lá (người lớn), mở Luận giải toàn bộ: chương 1 có hai ô "Mảng mạnh nhất · Mảng cần để tâm nhất";
+      các chương Công việc / Tiền bạc / Tình cảm… mở ra có câu tóm tắt nêu đúng điểm mạnh + chỗ dễ vấp của lá số, dưới câu có
+      nút "Đúng với mình". Câu nào muốn đổi giọng thì báo em — câu dựng từ tiêu đề hộp, sửa ở KB hộp.
+- [ ] Đo: để công tắc `/quan-tri/cai-dat` → "Bát tự: câu tóm tắt chương dựng từ lá số" **tắt 2 tuần** (lấy mốc câu cũ), rồi
+      **bật 2 tuần**; so tỉ lệ "Đúng với mình" mã `.tom.kb.` và `.tom.hop.` ở `/quan-tri/hoc`. Đạt ngưỡng (mục 4 tài liệu) thì
+      em làm Đợt 2 cho Tử vi.
 
 
 ## 0x. Thực thể thương hiệu ENT-1 (2026-12-05) — chi tiết `docs/BO-NHAN-DIEN-THUC-THE.md`

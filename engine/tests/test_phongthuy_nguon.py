@@ -54,7 +54,7 @@ def test_kb_ghi_ro_doi_chieu_va_khong_nhan_nguon_chua_doc():
 
 
 def test_loi_kb_co_thu_khong_doa_khong_vat_pham():
-    cam = [c.lower() for c in json.loads((GOC / "app" / "kb" / "data" / "phongthuy_doi_song.json").read_text(encoding="utf-8"))["cum_cam"]]
+    cam = [c.lower() for c in __import__("app.kb.phongthuy_doi_song_kb", fromlist=["x"]).cum_cam()]
     for ma, m in KB["co_thu"].items():
         chu = " ".join([m["nghia"], m.get("doi_song", "")]).lower()
         assert not [c for c in cam if re.search(rf"(?<!\w){re.escape(c)}(?!\w)", chu)], ma
