@@ -239,6 +239,8 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
     sinh_dao: { do_ro: 0.4, chieu_dai_uoc_luong: 0.8, do_cong: 0.5 },
     polylines: { tam_dao: DUONG(0.62), tri_dao: DUONG(0.68), sinh_dao: DUONG(0.76) },
     do_tin: "goi_y_tham_khao",
+    // CT-CV2: chẩn đoán chỉ ở máy người dùng — không được lọt vào thân gửi (khoá bị so đúng bên dưới)
+    chan_doan: { phien_ban: 2, tuong_phan: 0.08, duong: { tam_dao: { diem: 0.6, lien: 0.9, dai: 0.7, tuyet_doi: 0.05 } } },
   };
   const doTay: Record<string, unknown>[] = [], haiTay: Record<string, unknown>[] = [];
   await page.route("**/api/chi-tay/do-tay", async (route) => { doTay.push(route.request().postDataJSON()); await route.fulfill({ json: KQ_DO }); });
@@ -275,8 +277,8 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
   expect(sk[0]).toMatchObject({ su_kien: "chart_interacted", mo_dun: "chitay", muc: "chua_khop", tay: "trai" });
 
   // route: schema chặt — nét vẽ, khoá lạ, số ngoài 0..1 đều bị từ chối trước khi tới engine
-  const { polylines: _bo, ...so } = CV;
-  void _bo;
+  const { polylines: _bo, chan_doan: _cd, ...so } = CV;
+  void _bo; void _cd;
   const than = (d: unknown) => ({ dong_y: true, tay: "trai", ty_le: 0.75, diem: DIEM, duong_chi_goi_y: d });
   expect((await request.post("/api/chi-tay/do-tay", { data: than(CV) })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/do-tay", { data: than({ ...so, ghi_chu: "chữ tự do" }) })).status()).toBe(422);
@@ -284,4 +286,44 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
   expect((await request.post("/api/chi-tay/do-tay", { data: than({ ...so, do_tin: "chac_chan" }) })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/luan-giai-hai-tay", { data: { dong_y: true, trai: { ty_le: 0.75, diem: DIEM, duong_chi_goi_y: CV } } })).status()).toBe(422);
   expect((await request.post("/api/chi-tay/do-tay", { data: than(so) })).status()).not.toBe(422);
+});
+
+// CT-CV2 — máy không đủ chắc thì KHÔNG vẽ: đường mờ báo tên để tự soi; không đường nào rõ → lời nhắc chụp lại (không hỏi "Khớp").
+test("ba đường chỉ máy dò: đường mờ không vẽ, có lời nhắc tự soi / chụp lại", async ({ page }) => {
+  const DUONG = (y: number): [number, number][] => [[0.36, y], [0.44, y - 0.01], [0.52, y - 0.015], [0.6, y - 0.01]];
+  const MO = { do_ro: 0.12, chieu_dai_uoc_luong: 0, do_cong: 0 };
+  await page.route("**/api/chi-tay/do-tay", (route) => route.fulfill({ json: KQ_DO }));
+  await page.route("**/api/chi-tay/luan-giai-hai-tay", (route) => route.fulfill({ json: {} }));
+  await moTrang(page, {
+    diem: DIEM,
+    duong_chi: {
+      do_ro_tong: 0.4, tam_dao: { do_ro: 0.7, chieu_dai_uoc_luong: 0.8, do_cong: 0.2 }, tri_dao: { do_ro: 0.5, chieu_dai_uoc_luong: 0.6, do_cong: 0.2 },
+      sinh_dao: MO, polylines: { tam_dao: DUONG(0.62), tri_dao: DUONG(0.68), sinh_dao: [] }, do_tin: "goi_y_tham_khao",
+      chan_doan: { phien_ban: 2, tuong_phan: 0.06 },
+    },
+  });
+  await page.getByTestId("ct-dong-y").check();
+  await page.getByTestId("ct-input-tai").setInputFiles({ name: "tay.webp", mimeType: "image/webp", buffer: ANH });
+  await expect(page.getByTestId("ct-xuong").locator("polyline")).toHaveCount(2);
+  await expect(page.getByTestId("ct-duong-phan-hoi-trai")).toContainText("Sinh Đạo mờ trên ảnh");
+  await expect(page.getByTestId("ct-duong-mo-trai")).toHaveCount(0);
+});
+
+test("ba đường chỉ máy dò: ảnh mờ → không vẽ đường nào, nhắc chụp lại", async ({ page }) => {
+  const MO = { do_ro: 0, chieu_dai_uoc_luong: 0, do_cong: 0 };
+  await page.route("**/api/chi-tay/do-tay", (route) => route.fulfill({ json: KQ_DO }));
+  await page.route("**/api/chi-tay/luan-giai-hai-tay", (route) => route.fulfill({ json: {} }));
+  await moTrang(page, {
+    diem: DIEM,
+    duong_chi: {
+      do_ro_tong: 0, tam_dao: MO, tri_dao: MO, sinh_dao: MO, polylines: { tam_dao: [], tri_dao: [], sinh_dao: [] },
+      do_tin: "goi_y_tham_khao", chan_doan: { phien_ban: 2, tuong_phan: 0.01, ly_do: "anh_mo" },
+    },
+  });
+  await page.getByTestId("ct-dong-y").check();
+  await page.getByTestId("ct-input-tai").setInputFiles({ name: "tay.webp", mimeType: "image/webp", buffer: ANH });
+  await expect(page.getByTestId("ct-cung")).toHaveCount(3);
+  await expect(page.getByTestId("ct-xuong").locator("polyline")).toHaveCount(0);
+  await expect(page.getByTestId("ct-duong-phan-hoi-trai")).toHaveCount(0);
+  await expect(page.getByTestId("ct-duong-mo-trai")).toContainText("chưa thấy rõ ba đường chỉ");
 });

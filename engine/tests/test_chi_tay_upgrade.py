@@ -52,6 +52,19 @@ def test_do_tay_mo_rong_co_goc_ngon_cai_dot_ngon_va_3d():
     assert kq["duong_chi_goi_y"]["tam_dao"]["do_ro"] == 0.68
 
 
+def test_duong_chi_cv_nhan_duong_su_nghiep_tuy_chon_va_bo_khoa_la():
+    # CT-CV2: web gửi thêm "dinh_menh" (đường Sự Nghiệp) khi máy thấy; khoá lạ (chan_doan, polylines) vẫn bị bỏ
+    p = _mau._anh(_mau._tay(), "phai")
+    raw = {**_DUONG_CHI_MAU, "dinh_menh": {"do_ro": 0.44, "chieu_dai_uoc_luong": 0.3, "do_cong": 0.1},
+           "chan_doan": {"phien_ban": 2}, "polylines": {"tam_dao": [[0.1, 0.2]]}}
+    kq = ctd.do_tay_mo_rong(p, 0.75, "phai", diem_3d=_diem_3d_mau(0.015), duong_chi_goi_y=raw)
+    g = kq["duong_chi_goi_y"]
+    assert g["dinh_menh"] == {"do_ro": 0.44, "chieu_dai_uoc_luong": 0.3, "do_cong": 0.1}
+    assert "chan_doan" not in g and "polylines" not in g
+    kq2 = ctd.do_tay_mo_rong(p, 0.75, "phai", diem_3d=_diem_3d_mau(0.015), duong_chi_goi_y=_DUONG_CHI_MAU)
+    assert "dinh_menh" not in kq2["duong_chi_goi_y"]
+
+
 def test_do_tay_mo_rong_anh_loi_tra_hop_le_false():
     # Truyền tay trái nhưng khai báo tay phải → mu_ban_tay
     p = _mau._anh(_mau._tay(), "trai")

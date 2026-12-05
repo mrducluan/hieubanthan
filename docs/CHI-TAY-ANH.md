@@ -87,3 +87,59 @@ Từ «論手», «相指掌», «許負相手篇» (kho nguồn `than_tuong_toa
 - Chỉ tay của chính mình; không nhận dạng danh tính; không lưu ảnh / toạ độ; không điểm số; không "đọc đường đời / tuổi thọ".
 - Thiếu mô hình / thiết bị yếu → vẫn dùng được phần tự chọn vân + chạm cung trên đồ hình sách (như hiện tại).
 - Chính sách riêng tư mục ảnh (`#anh-mat`) thêm đoạn ảnh bàn tay.
+
+## 7. CT-CV2 — audit + viết lại bộ dò ba đường chỉ (05/12/2026)
+
+**Lỗi của bản CV-1** (`web/lib/duong-chi-tay-cv.ts` cũ) — tái hiện đúng hình trên site bằng chính ảnh chủ dự án gửi:
+
+| # | Lỗi | Hậu quả thấy được |
+|---|---|---|
+| 1 | Đo trên khung ảnh gốc, bán kính lọc 3–9 px cố định | Ảnh xa / gần cho kết quả khác; lọc bắt vân da thay vì nếp chỉ |
+| 2 | Dải tìm dịch theo MỘT vectơ cố định (cổ tay → gốc ngón giữa) cho cả ba đường | Đường Sinh thành nét thẳng đứng giữa lòng tay, không uốn quanh gò ngón cái |
+| 3 | Dải đường Tâm (0,18–0,42 chiều dài lòng tay) và đường Trí chồng lên nhau, không ràng buộc trên / dưới | Hai đường bắt cùng một nếp hoặc đổi chỗ cho nhau |
+| 4 | Điểm nếp = "tối hơn xung quanh" + max đạo hàm 4 hướng, không xét HƯỚNG nếp | Nếp cắt ngang, bóng, mép tay đều được tính |
+| 5 | Quy hoạch động 14 bước × 11 mẫu, nhảy ±2 ô, đầu–cuối ép cố định | Nét gợn sóng răng cưa; đường ngắn vẫn bị kéo hết dải |
+| 6 | Mặt nạ lòng tay = đa giác 7 điểm mốc (cắt mất mép ngón út, nơi đường Tâm bắt đầu) | Đầu đường Tâm / cuối đường Trí bị cụt |
+| 7 | Luôn trả nét kể cả khi ảnh mờ / không có nếp (độ rõ 0,57 trên lòng tay trơn) | "Độ chính xác giả" — đúng điều CT-2 đã cảnh báo |
+
+**Bản mới** (chi tiết trong đầu tệp): khung chuẩn lòng bàn tay từ điểm mốc (bất biến xoay / co giãn / soi gương) →
+mặt nạ da theo màu → san phẳng ánh sáng → Hessian nhiều thang (độ mạnh + hướng nếp) → tích phân dọc hướng nếp (giữ rãnh dài,
+hạ vân da) → mỗi đường một đường mẫu giải phẫu + quy hoạch động trên dải pháp tuyến có thưởng cos² hướng, đầu–cuối tự do,
+cắt đầu yếu → thứ tự Sinh → Trí → Tâm (xoá đường đã chọn, Tâm luôn trên Trí) → không đủ chắc thì không vẽ. Vẫn là JS thuần
+trên máy người dùng (~100–250 ms trên máy tính), **không thêm dependency, không mô hình mới, ảnh không rời máy**; khuôn số
+gửi engine không đổi (engine không sửa). Giao diện: đường mờ không vẽ và được nêu tên để tự soi; không đường nào rõ → nhắc
+chụp lại (hoặc "tay hơi nhỏ trong ảnh").
+
+**QC trên ảnh thật** (2 ảnh lòng bàn tay chủ dự án gửi qua chat — KHÔNG đưa vào repo; ảnh 2 là ảnh chụp màn hình site đã xoá
+lớp phủ cũ). Mắt người soi trên ảnh phóng to: bản mới bám đúng ba nếp (ảnh 1: cả ba; ảnh 2: Sinh + Trí đúng, đường Tâm đoạn mép
+ngón út bị lớp phủ cũ che nên chỉ vẽ đoạn đầu). Kiểm bất biến: biến đổi ảnh → MediaPipe tìm lại điểm mốc → dò lại → đưa nét
+về khung ảnh gốc, lệch trung bình (px, ảnh 960 px chiều ngang) so với nét trên ảnh gốc:
+
+| Biến đổi (ảnh 1) | Bản cũ tâm / trí / sinh | Bản mới tâm / trí / sinh |
+|---|---|---|
+| xoay 25° | 149 / 93 / 37 | 1,6 / 1,3 / 3,0 |
+| xoay −30° | 69 / 90 / 74 | 1,5 / 1,3 / 1,7 |
+| soi gương (thành tay phải) | 76 / 90 / 25 | 1,5 / 1,1 / 5,1 |
+| thu nhỏ 0,35 | 75 / 94 / 19 | 1,7 / 1,2 / 1,4 |
+| tối 0,5 · sáng 1,35 | 73–68 / 83–88 / 23–15 | 1,2–2,0 / 1,3 / 6,0–6,2 |
+| đèn vàng ấm | 74 / 85 / 57 | 2,2 / 1,4 / 1,7 |
+| nhiễu σ 12 · JPEG q30 | 70 / 87–95 / 52–25 | 1,6–1,9 / 1,4–1,8 / 1,3–1,4 |
+| mờ σ 3 · mờ σ 6 | 69 / 87 / 21 · không vẽ 2 đường | 2,3 / 1,7 / 7,5 · 4,3 / 8,2 / 16 |
+
+(Bản cũ lệch 70–90 px ngay trên ảnh gốc so với nếp thật — các con số cột cũ chủ yếu đo độ sai, không phải độ dao động.)
+Kiểm thử tự động `web/lib/duong-chi-tay-cv.test.mjs` dùng ảnh TỔNG HỢP (nếp biết trước toạ độ + vân da + đổ bóng): bản mới
+qua 7/7 (lệch ≤ 5 px kể cả xoay ±35°, soi gương, thu nhỏ; nếp mờ 12 % giữa vân da dày; lòng tay không có nếp lớn → không vẽ);
+bản cũ trượt 4/7 (lệch 55 px, vẽ bừa trên lòng tay trơn).
+
+**Đối chiếu nét chủ dự án vẽ tay (05/12/2026, ảnh 1)**: ba nét đỏ máy chưa vẽ đều là nếp có thật (bản đồ nếp của máy có thấy,
+độ mạnh 0,2–0,4 so với 0,55–1,2 của ba đường chính) nhưng KHÔNG thuộc ba đường chính: (1) nét dọc giữa lòng tay + (2) đoạn
+dưới sát cổ tay = **đường Sự Nghiệp** đứt / so le → đã thêm dò đường này (thứ tư, `dinh_menh`; ảnh 1 hiện vẽ được nửa trên,
+đoạn dưới quá mờ); (3) nét chéo lên phía ngón út = đường Thuỷ Tinh (Sức khoẻ) → không dò, TK-2 đã bỏ đường sức khoẻ. Thử thêm
+4 ảnh tay khác chủ dự án gửi (2 ảnh chụp thật, 2 ảnh mẫu trên mạng): bản mới đúng dáng ở 3/4 ảnh; ảnh tay phải độ phân giải
+cao nền gỗ còn lẫn đường Sinh với một nếp dọc, ảnh mẫu tay nghiêng thiếu đường Tâm → đúng là chỗ cần mô hình học máy.
+
+**Giới hạn còn lại**: ngưỡng hiệu chỉnh trên 2 bàn tay thật + ảnh tổng hợp — cần thêm ảnh (nhiều màu da, ánh đèn, tay
+nhiều nếp) và số "Khớp / Chưa khớp" thật (`chart_interacted{kind=duong_cv_phan_hoi}`) để chỉnh; vân da rất sâu (≥ 25 %)
+có thể bị xâu thành đường giả; đường kép / đứt / "đường chỉ ngang" (Tâm + Trí nhập một) máy chỉ gán cho một đường, đường kia
+để trống. Mô hình phân đoạn học sâu (U-Net…) chính xác hơn nhưng cần bộ ảnh có nhãn + giấy phép + thêm dung lượng tải —
+chưa làm, chờ chủ dự án quyết.

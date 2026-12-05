@@ -16,6 +16,7 @@ const DuongChiGoiY = z.object({
   tam_dao: TinHieuDuong,
   tri_dao: TinHieuDuong,
   sinh_dao: TinHieuDuong,
+  dinh_menh: TinHieuDuong.optional(),   // CT-CV2: đường Sự Nghiệp (đường phụ, có thể không có)
   do_tin: z.literal("goi_y_tham_khao"),
 }).strict();
 

@@ -245,6 +245,7 @@ export function ChupBanTay() {
           tam_dao: s.duongChi.tam_dao,
           tri_dao: s.duongChi.tri_dao,
           sinh_dao: s.duongChi.sinh_dao,
+          ...(s.duongChi.dinh_menh ? { dinh_menh: s.duongChi.dinh_menh } : {}),
           do_tin: s.duongChi.do_tin,
         },
       } : {}),
@@ -479,7 +480,10 @@ export function ChupBanTay() {
     const roTam = Boolean(st.duongChi && st.duongChi.tam_dao.do_ro >= 0.18 && st.duongChi.polylines.tam_dao.length > 1);
     const roTri = Boolean(st.duongChi && st.duongChi.tri_dao.do_ro >= 0.18 && st.duongChi.polylines.tri_dao.length > 1);
     const roSinh = Boolean(st.duongChi && st.duongChi.sinh_dao.do_ro >= 0.18 && st.duongChi.polylines.sinh_dao.length > 1);
+    const roDinh = Boolean(st.duongChi?.dinh_menh && st.duongChi.dinh_menh.do_ro >= 0.18 && (st.duongChi.polylines.dinh_menh?.length ?? 0) > 1);
     const coPolyline = roTam || roTri || roSinh;
+    const thieuDuong = [!roTam && "Tâm Đạo", !roTri && "Trí Đạo", !roSinh && "Sinh Đạo"].filter((x): x is string => Boolean(x));
+    const MAU_DUONG: Record<string, string> = { tam_dao: "#f59e0b", tri_dao: "#38bdf8", sinh_dao: "#34d399", dinh_menh: "#a78bfa" };
     const duongSai = st.duongPhanHoi === "chua_khop";
 
     return (
@@ -572,6 +576,10 @@ export function ChupBanTay() {
                       {roTam && <polyline points={diemPolyline(st.duongChi.polylines.tam_dao, st.tyLe)} stroke="#f59e0b" strokeDasharray="1.8 1.2" />}
                       {roTri && <polyline points={diemPolyline(st.duongChi.polylines.tri_dao, st.tyLe)} stroke="#38bdf8" strokeDasharray="1.8 1.2" />}
                       {roSinh && <polyline points={diemPolyline(st.duongChi.polylines.sinh_dao, st.tyLe)} stroke="#34d399" strokeDasharray="1.8 1.2" />}
+                      {roDinh && <polyline points={diemPolyline(st.duongChi.polylines.dinh_menh!, st.tyLe)} stroke="#a78bfa" strokeDasharray="1.8 1.2" />}
+                      {(st.duongChi.nhanh ?? []).filter((n) => n.line.length > 1 && (n.ma !== "dinh_menh" || roDinh)).map((n, i) => (
+                        <polyline key={`nhanh-${i}`} points={diemPolyline(n.line, st.tyLe!)} stroke={MAU_DUONG[n.ma]} strokeDasharray="1.8 1.2" />
+                      ))}
                     </g>
                   )}
                 </svg>
@@ -663,10 +671,21 @@ export function ChupBanTay() {
                       className="min-h-[36px] rounded-full border border-line px-3 text-fg hover:border-gold/50">
                       Chưa khớp
                     </button>
-                    <span className="basis-full text-[11px] text-fg-faint">Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.</span>
+                    <span className="basis-full text-[11px] text-fg-faint">
+                      Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.
+                      {thieuDuong.length > 0 && ` Máy chỉ vẽ đường đủ rõ — ${thieuDuong.join(", ")} mờ trên ảnh, bạn tự soi trên tay thật.`}
+                    </span>
                   </div>
                 )}
               </div>
+            )}
+
+            {!coPolyline && st.duongChi && (
+              <p className="mt-2 rounded-xl border border-line/70 bg-bg/60 px-3 py-2 text-xs text-fg-muted" role="status" data-testid={`ct-duong-mo-${t}`}>
+                {st.duongChi.chan_doan?.ly_do === "tay_nho"
+                  ? "Bàn tay hơi nhỏ trong ảnh nên máy chưa dò được đường chỉ — chụp gần hơn để lòng bàn tay chiếm gần hết khung."
+                  : "Máy chưa thấy rõ ba đường chỉ trên ảnh này (ảnh mờ, thiếu sáng hoặc nếp chỉ nhạt). Thử chụp lại nơi đủ sáng, tay duỗi phẳng — hoặc tự soi ở phần bên dưới."}
+              </p>
             )}
 
             <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
@@ -797,6 +816,7 @@ export function ChupBanTay() {
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-amber-400" /> Tâm Đạo</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-sky-400" /> Trí Đạo</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-emerald-400" /> Sinh Đạo</span>
+            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-violet-400" /> Sự Nghiệp (nếu thấy)</span>
           </div>
         )}
 

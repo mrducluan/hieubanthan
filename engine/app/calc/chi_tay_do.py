@@ -210,7 +210,7 @@ def _lam_sach_duong_chi(raw: dict | None) -> dict | None:
     ra: dict = {"do_tin": "goi_y_tham_khao"}
     if isinstance(raw.get("do_ro_tong"), (int, float)) and math.isfinite(raw["do_ro_tong"]):
         ra["do_ro_tong"] = _r(min(1.0, max(0.0, float(raw["do_ro_tong"]))))
-    for ten in ("tam_dao", "tri_dao", "sinh_dao"):
+    for ten in ("tam_dao", "tri_dao", "sinh_dao", "dinh_menh"):  # dinh_menh: CT-CV2, tuỳ chọn
         muc = raw.get(ten)
         if isinstance(muc, dict):
             s = {}
