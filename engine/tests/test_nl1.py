@@ -23,6 +23,7 @@ XEM = dt.date(2026, 12, 5)
 
 
 def _bc(nam, thang, ngay, gio, gt="nam", **kw):
+    kw.setdefault("tom_tat_kieu", "hop")      # pilot: chỉ bài Luận giải toàn bộ (`toan_bo.battu`) dùng "hop"
     return bds.lap({"lich": dt.datetime(nam, thang, ngay, gio, 0), "gioi_tinh": gt}, ngay_xem=XEM, **kw)
 
 
@@ -33,7 +34,8 @@ def test_ba_tang_tach_rieng_va_hop_lai():
     assert {"phá sản", "chết", "định mệnh", "bạn sẽ"} <= set(an)
     assert {"khắc", "ly hôn", "hao tài", "tai nạn", "kiện tụng", "thế xấu", "hai lần đò"} <= set(t2)
     assert not (set(ai) & set(an)) and not (set(an) & set(t2)) and not (set(ai) & set(t2))
-    assert kds.cum_cam() == list(dict.fromkeys([*ai, *an, *t2]))      # chỗ không xét được vị trí: hợp ba tầng
+    assert kds.cum_cam() == list(dict.fromkeys([*ai, *an]))           # chặn mọi chỗ
+    assert kds.cum_cam_ai() == list(dict.fromkeys([*ai, *an, *t2]))   # chỗ không xét được vị trí: hợp ba tầng
     assert "phá sản" in kh.cum_cam_chung() and "khắc" not in kh.cum_cam_chung()
 
 
@@ -112,6 +114,17 @@ def test_tang_2_sai_cho_ngoai_hop(c, bao):
 
 def test_khac_phuc_khong_phai_tang_2():
     assert nl1.co_tang_2("Nên khắc phục thói quen đổi ý.") == []
+    assert nl1.co_tang_2("Ngồi lại một buổi có người thứ ba trung lập.") == []      # người hoà giải
+    assert nl1.co_tang_2("Dễ có người thứ ba nếu thiếu ranh giới.") == ["người thứ ba"]
+
+
+def test_cho_muon_chuong_giu_cau_kb():
+    """Hỏi đáp, Chân dung, Nhà Tôi gọi `lap` không truyền kiểu → câu KB (câu từ hộp chỉ ở bài Luận giải toàn bộ)."""
+    bc = bds.lap({"lich": dt.datetime(1988, 10, 24, 14, 0), "gioi_tinh": "nu"}, ngay_xem=XEM)
+    assert all(".tom.kb." in c["tom_kc"]["ma_mau"] for c in bc["chuong"] if c.get("tom_kc"))
+    from app.luangiai import toan_bo
+    tb = toan_bo.battu({"lich": dt.datetime(1988, 10, 24, 14, 0), "gioi_tinh": "nu"}, XEM)
+    assert any(".tom.hop." in c["tom_kc"]["ma_mau"] for c in tb["chuong"] if c.get("tom_kc"))
 
 
 def test_bo_loc_luc_chay_bo_hop_va_doan_sai_cho():

@@ -1794,9 +1794,11 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
-        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "hop") -> dict:
+        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb") -> dict:
     """`sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
-    moi_xem / phí — `toan_bo.battu` gắn). `tom_tat_kieu` "hop" (NL-1, câu tóm tắt dựng từ hộp) | "kb" (câu KB cũ)."""
+    moi_xem / phí — `toan_bo.battu` gắn). `tom_tat_kieu` "hop" (NL-1, câu tóm tắt dựng từ hộp — chỉ bài Luận giải toàn bộ,
+    `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
+    câu hỏi khi đứng một mình)."""
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     ls = {**ls, "_gioi_tinh": sinh["gioi_tinh"]} if ls else _la_so(sinh)
     pt = phan_tich(ls)

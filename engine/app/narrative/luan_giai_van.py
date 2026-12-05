@@ -76,7 +76,7 @@ _CUM_CAM_EN_LOI_NHAC = ["guaranteed", "accurate prediction", "doomed", "cursed",
 
 def _cum_cam() -> list[str]:
     from app.kb import tuvi_doi_song_kb
-    return tuvi_doi_song_kb.cum_cam()
+    return tuvi_doi_song_kb.cum_cam_ai()    # NL-1: Tầng 2 chỉ giữ được khi chính đoạn gốc có
 
 
 def kiem_tra_chuong(van: str, nguon: str) -> list[str]:

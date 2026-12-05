@@ -106,8 +106,8 @@ def cum_cam_cung() -> list[str]:
 
 
 def cum_cam() -> list[str]:
-    """Hợp ba tầng (Tầng 2 của tệp này gồm trong) — cho chỗ không xét được vị trí."""
-    return list(dict.fromkeys([*cum_cam_cung(), *_ds("tang_2")]))
+    """NL-1: như `cum_cam_cung` — Tầng 2 của tệp (`tang_2`) nói được có điều kiện, kiểm vị trí ở báo cáo."""
+    return cum_cam_cung()
 
 
 def tim_cum_cam(van: str) -> list[str]:

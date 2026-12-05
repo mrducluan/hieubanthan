@@ -453,8 +453,9 @@ def _cho_tang_2(bc: dict):
         duoc = not tre and _hop_du_dieu_kien(h)
         yield f"{noi}.noi_dung", h.get("noi_dung", ""), duoc
         yield f"{noi}.huong_xu_ly", h.get("huong_xu_ly") or "", duoc
-        yb = h.get("y_bo_sung") or {}
-        yield f"{noi}.y_bo_sung", f"{yb.get('noi_dung') or ''} {yb.get('viec') or ''}", duoc
+        yb = h.get("y_bo_sung") or {}       # TV-YBS: ý bổ sung mang việc nên làm riêng (`viec`) + căn cứ của hộp chứa nó
+        duoc_yb = not tre and bool([c for c in h.get("can_cu") or [] if c]) and bool((yb.get("viec") or "").strip())
+        yield f"{noi}.y_bo_sung", f"{yb.get('noi_dung') or ''} {yb.get('viec') or ''}", duoc_yb
 
     for k in ("ket_luan", "tom_tat", "cau_tu_soi", "ket"):
         if isinstance(bc.get(k), str):

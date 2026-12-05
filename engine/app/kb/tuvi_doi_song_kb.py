@@ -179,9 +179,14 @@ def tang_2() -> list[str]:
 
 
 def cum_cam() -> list[str]:
-    """Hợp ba tầng — cho chỗ KHÔNG xét được vị trí (lời nhắc + bộ kiểm AI "cấm khi nguồn không có", thẻ gợi ý ngắn):
+    """NL-1: Tầng 3 + Tầng 1 — chặn ở MỌI chỗ (Tầng 2 nói được có điều kiện, kiểm vị trí ở báo cáo)."""
+    return list(dict.fromkeys([*cum_giong_ai(), *cam_an_toan()]))
+
+
+def cum_cam_ai() -> list[str]:
+    """Hợp ba tầng — cho chỗ KHÔNG xét được vị trí (lời nhắc + bộ kiểm lời AI "cấm khi nguồn không có", thẻ gợi ý ngắn):
     ở đó từ Tầng 2 chỉ đi qua khi chính nguồn đã có."""
-    return list(dict.fromkeys([*cum_giong_ai(), *cam_an_toan(), *tang_2()]))
+    return list(dict.fromkeys([*cum_cam(), *tang_2()]))
 
 
 def cum_chung_chung() -> list[str]:
@@ -192,7 +197,9 @@ def cum_chung_chung() -> list[str]:
 
 
 # Cụm ngắn trùng với từ ghép vô hại: "khắc" ≠ "khắc phục", "xui" ≠ "xui khiến". So khớp theo ranh giới âm tiết.
-_NGOAI_LE = {"khắc": ("phục", "khoải", "ghi", "hoạ", "sâu", "kỷ", "khổ"), "xui": ("khiến", "giục")}
+_NGOAI_LE = {"khắc": ("phục", "khoải", "ghi", "hoạ", "sâu", "kỷ", "khổ"), "xui": ("khiến", "giục"),
+             # NL-1 Tầng 2: "người thứ ba trung lập / làm chứng" là người hoà giải, không phải nghĩa ngoại tình
+             "người thứ ba": ("trung lập", "làm chứng", "hoà giải", "hòa giải", "đứng giữa")}
 _NGOAI_LE_TRUOC = {"khắc": ("nghiêm", "khoảnh", "điêu", "chạm", "tạc", "thời"), "xui": ("giục",),
                    "cúng": ("ấm",)}       # CY-1: "ấm cúng" (nhà ấm cúng) không phải chuyện cúng bái
 

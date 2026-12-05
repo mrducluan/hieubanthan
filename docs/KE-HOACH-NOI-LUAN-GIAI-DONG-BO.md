@@ -19,12 +19,15 @@
 - **Tầng 1** `cam_an_toan` + `sach_ghi._CAM_SAT` + bộ kiểm AI — chết, yểu, định mệnh, "bạn sẽ", chắc chắn, bùa, giải hạn,
   cúng sao, lô đề, bệnh hiểm nghèo, đoán thai, và **"phá sản"**: chặn mọi chỗ.
 - **Tầng 2** `tang_2` — khắc, xung khắc, hình khắc, ly hôn, ly dị, hai lần đò, đổ vỡ, người thứ ba, ngoại tình, hao tài,
-  chịu thiệt, sa sút, mất tiền, nợ nần, tai nạn, kiện tụng, thế xấu, bất lợi, trắc trở, hạn nặng, đại hạn nặng / xấu, vận
+  chịu thiệt, sa sút, nợ nần, tai nạn, kiện tụng, thế xấu, hạn nặng, đại hạn nặng / xấu, vận
   xấu, năm xấu. **Được nói chỉ khi**: nằm trong thân một hộp có `can_cu` (thế lá số / câu sách) và `huong_xu_ly` (việc nên
   làm), người đọc từ 16 tuổi. **Không bao giờ** ở tiêu đề chương / hộp, câu tóm tắt chương, thân bài, lời mời chương khoá,
   tiêu đề "Điều quan trọng nhất", tên dòng khung "Cần lưu ý", bài cho cha mẹ đọc hộ.
-- "va chạm", "thị phi", "tranh chấp" đã có sẵn trong tiêu đề hộp được duyệt (đo 120 lá) → giữ ngoài Tầng 2.
-- Chỗ không xét được vị trí (lời nhắc AI, bộ kiểm "cấm khi nguồn không có", thẻ gợi ý ngắn) dùng `cum_cam()` = hợp ba tầng:
+- "va chạm", "thị phi", "tranh chấp" đã có sẵn trong tiêu đề hộp được duyệt (đo 120 lá), "bất lợi", "trắc trở", "mất tiền"
+  có trong lời / câu hỏi đã duyệt (Tử Bình Chân Thuyên tóm ý, câu hỏi "Luận theo câu hỏi") → giữ ngoài Tầng 2.
+- Câu tóm tắt dựng từ hộp chỉ ở bài **Luận giải toàn bộ**: hỏi đáp, Chân dung tổng hợp, Nhà Tôi mượn chương vẫn dùng câu KB
+  (câu từ hộp đứng một mình trong câu trả lời dễ lạc ý câu hỏi — test hỏi đáp "thi cử", "nhà chồng" bắt được).
+- Chỗ không xét được vị trí (lời nhắc AI, bộ kiểm "cấm khi nguồn không có", thẻ gợi ý ngắn) dùng `cum_cam_ai()` = hợp ba tầng:
   AI chỉ giữ từ Tầng 2 khi chính nguồn đã có.
 
 ## 3. Sắc bằng chính lá số (pilot Bát tự)
