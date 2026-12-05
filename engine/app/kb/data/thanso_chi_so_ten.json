@@ -12,7 +12,7 @@
  "giai_thich": {
   "dam_me_an": {"ten": "Đam mê ẩn", "cach_tinh": "Chữ số xuất hiện nhiều lần nhất khi đổi từng chữ cái trong họ tên ra số.", "doc": "Một khả năng bạn hay quay về dùng, kể cả khi không ai giao."},
   "can_bang": {"ten": "Số cân bằng", "cach_tinh": "Cộng giá trị chữ cái đầu của mỗi tiếng trong họ tên, rút về 1–9.", "doc": "Cách lấy lại thăng bằng khi gặp chuyện khó."},
-  "tu_duy": {"ten": "Tư duy lý trí", "cach_tinh": "Số của tên gọi (tiếng cuối họ tên) cộng số ngày sinh, rút gọn.", "doc": "Kiểu suy nghĩ khi cần quyết định một việc."},
+  "tu_duy": {"ten": "Tư duy lý trí", "cach_tinh": "Số của tên thường gọi (bạn khai trong hồ sơ; không khai thì lấy tiếng cuối họ tên) cộng số ngày sinh, rút gọn.", "doc": "Kiểu suy nghĩ khi cần quyết định một việc."},
   "tiem_thuc": {"ten": "Tiềm thức", "cach_tinh": "Lấy 9 trừ số chữ số 1–9 không có trong tên.", "doc": "Phản ứng đầu tiên khi bị bất ngờ: tự tin bao nhiêu, rối bao nhiêu."},
   "cau_noi": {"ten": "Số cầu nối", "cach_tinh": "Hiệu giữa hai con số (số cái quy về gốc: 11 là 2, 22 là 4, 33 là 6).", "doc": "Việc cụ thể giúp hai phần trong bạn bớt kéo về hai phía."}
  },

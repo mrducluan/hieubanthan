@@ -132,10 +132,17 @@ def _ghep_vi_tri(so: int, chinh: dict) -> list[str]:
     return [_ten_vt(v) for v in VI_TRI_THU_TU if mr.so_goc(chinh[v]) == so]
 
 
-def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "tong_het") -> dict:
+def _ten_goi_khai(ho_ten: list[str]) -> str | None:
+    """Tên gọi cho Tư duy lý trí: tên thường gọi người dùng khai (biến thể thứ hai, ô `ten_khac`) thắng; không khai thì
+    CALC lấy tiếng cuối họ tên. Không đổi theo ngôn ngữ — bản Anh và bản Việt phải ra cùng một con số."""
+    return ho_ten[1] if len(ho_ten) > 1 and ho_ten[1].strip() else None
+
+
+def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "tong_het",
+                    ten_khai: str | None = None) -> dict:
     """TS-TEN — sáu chỉ số theo tên còn thiếu (đam mê ẩn + bảng cường độ, cân bằng, tư duy lý trí, tiềm thức, hai số
     cầu nối) kèm nghĩa KB và câu ghép tất định với bốn số cốt lõi. Chỉ ghép KB; thiếu nghĩa → None (im lặng)."""
-    cs = cst.chi_so_ten(ten, ngay, thang, nam, quy_uoc)
+    cs = cst.chi_so_ten(ten, ngay, thang, nam, quy_uoc, ten_khai)
     chinh = cs["cot_loi"]
     gt = kb2.giai_thich_ten()
     dm = cs["dam_me_an"]
@@ -155,7 +162,11 @@ def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "t
         "dam_me_an": {**gt["dam_me_an"], "so": dm, "ghi_chu": ghi_dm,
                       "nghia": [{"so": s, **(kb2.nghia_ten("dam_me_an", s) or {})} for s in dm] if 0 < len(dm) <= 2 else []},
         "can_bang": {**gt["can_bang"], "so": cs["can_bang"], "nghia": kb2.nghia_ten("can_bang", cs["can_bang"])},
-        "tu_duy": {**gt["tu_duy"], "so": cs["tu_duy"],
+        # Không trả lại chữ tên (dữ liệu người dùng; web đã có) — chỉ nói tính từ phần tên nào.
+        "tu_duy": {**gt["tu_duy"], "so": cs["tu_duy"], "theo_ten_khai": cs["ten_goi_khai"],
+                   "ghi_chu": L("thanso.ten.tu_duy_khai", "Tính từ tên thường gọi bạn khai trong hồ sơ.") if cs["ten_goi_khai"]
+                   else L("thanso.ten.tu_duy_cuoi", "Tính từ tên gọi (tiếng cuối họ tên). Người ta gọi bạn bằng tên khác "
+                          "thì thêm tên thường gọi vào hồ sơ."),
                    "nghia": kb2.nghia_ten("tu_duy", cs["tu_duy"])},
         "tiem_thuc": {**gt["tiem_thuc"], "so": cs["tiem_thuc"], "nghia": kb2.nghia_ten("tiem_thuc", cs["tiem_thuc"])},
         "cau_noi": [
@@ -352,7 +363,7 @@ def luan_giai(ho_ten: list[str], ngay: int, thang: int, nam: int, quy_uoc: str =
         "chan_dung": luan_chan_dung(chinh, ngay, thang, nam),
         # Chỉ lên tiếng khi tên thường gọi cho số khác tên khai sinh (không có gì lệch → chuỗi rỗng, giao diện không hiện).
         # TS-TEN: chỉ số theo tên còn thiếu (bản Anh: bản phủ en/thanso_chi_so_ten.json).
-        "chi_so_ten": luan_chi_so_ten(ten_chinh, ngay, thang, nam, quy_uoc),
+        "chi_so_ten": luan_chi_so_ten(ten_chinh, ngay, thang, nam, quy_uoc, _ten_goi_khai(ho_ten)),
         "tom_tat_do_tin": _tom_tat_ten(ho_ten, chinh, theo_bien_the),
         "cach_doc": L("thanso.cach_doc",
             "Mỗi con số đi kèm MẶT TỐI và một CÂU PHẢN CHỨNG — câu hỏi để bạn "

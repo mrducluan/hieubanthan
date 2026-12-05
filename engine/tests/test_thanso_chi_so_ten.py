@@ -156,3 +156,36 @@ def test_cau_doi_thuong_khong_bi_bat():
     for cau in ("Làm sao cân bằng giữa công việc và gia đình?", "Câu nói nào hợp với số của tôi?"):
         _, g = _hoi(cau)
         assert not any(m.get("loai") == "chi_so_ten" for m in g["muc"]), cau
+
+
+def test_tu_duy_dung_ten_thuong_goi_khi_khai():
+    """Tên thường gọi người dùng khai thắng tiếng cuối (tên kép "Ngọc Ánh"); không khai → tiếng cuối."""
+    from app.calc import thanso, thanso_chi_so_ten as cst
+    assert cst.ten_goi("Nguyễn Ngọc Ánh") == "Ánh"
+    assert cst.ten_goi("Nguyễn Ngọc Ánh", "Ngọc Ánh") == "Ngọc Ánh"
+    assert cst.ten_goi("Nguyễn Ngọc Ánh", "  ") == "Ánh"
+    tg = thanso.gia_tri_xac_dinh("Ngọc Ánh", "su_menh", giu_master=False)
+    assert cst.tu_duy_ly_tri("Nguyễn Ngọc Ánh", 5, "Ngọc Ánh") == thanso.rut_gon(tg + 5, giu_master=True)
+    cs = cst.chi_so_ten("Nguyễn Ngọc Ánh", 5, 6, 1990, ten_khai="Ngọc Ánh")
+    assert cs["ten_goi"] == "Ngọc Ánh" and cs["ten_goi_khai"] is True
+
+
+def test_luan_giai_lay_bien_the_thu_hai_lam_ten_goi():
+    from app.luangiai import thanso as lg
+    bc = lg.luan_giai(["Nguyễn Ngọc Ánh", "Ngọc Ánh"], 5, 6, 1990)
+    td = bc["chi_so_ten"]["tu_duy"]
+    assert td["theo_ten_khai"] is True and "bạn khai" in td["ghi_chu"]
+    assert td["so"] == lg.cst.tu_duy_ly_tri("Nguyễn Ngọc Ánh", 5, "Ngọc Ánh")
+    td1 = lg.luan_giai(["Nguyễn Ngọc Ánh"], 5, 6, 1990)["chi_so_ten"]["tu_duy"]
+    assert td1["theo_ten_khai"] is False and "tiếng cuối" in td1["ghi_chu"]
+    assert td1["so"] == lg.cst.tu_duy_ly_tri("Nguyễn Ngọc Ánh", 5)
+
+
+def test_ten_goi_khong_doi_theo_ngon_ngu():
+    from app import ngon_ngu as nn
+    from app.luangiai import thanso as lg
+    assert lg._ten_goi_khai(["Nguyen Ngoc Anh"]) is None
+    assert lg._ten_goi_khai(["John Smith", "Johnny"]) == "Johnny"
+    vi = lg.luan_giai(["John Smith"], 5, 6, 1990)["chi_so_ten"]["tu_duy"]["so"]
+    with nn.dung("en"):
+        assert lg.luan_giai(["John Smith"], 5, 6, 1990)["chi_so_ten"]["tu_duy"]["so"] == vi

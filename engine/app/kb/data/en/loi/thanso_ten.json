@@ -5,5 +5,7 @@
  "thanso.ten.dm_rai": "Several digits tie for most frequent ({ds}) — your skills are spread evenly, with no single hidden passion standing out.",
  "thanso.ten.dm_trung": "{so} shares its root with your {vt}",
  "thanso.ten.dm_dam": "This trait is stronger because {ds}.",
- "thanso.ten.giua": "{a} {x} and {b} {y}"
+ "thanso.ten.giua": "{a} {x} and {b} {y}",
+ "thanso.ten.tu_duy_khai": "Based on the name you go by.",
+ "thanso.ten.tu_duy_cuoi": "Based on your given name. If people call you by another name, add it to your profile."
 }

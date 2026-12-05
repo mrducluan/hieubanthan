@@ -7,7 +7,7 @@
  "giai_thich": {
   "dam_me_an": {"ten": "Hidden passion", "cach_tinh": "The digit that appears most often when each letter of your full name is turned into a number.", "doc": "A skill you keep coming back to, even when nobody asks."},
   "can_bang": {"ten": "Balance number", "cach_tinh": "Add the first letter of each part of your name and reduce to 1–9.", "doc": "How you get your footing back when things get hard."},
-  "tu_duy": {"ten": "Rational thought", "cach_tinh": "The number of your given name (the last word of a Vietnamese name) plus your birth-day number, reduced.", "doc": "How you think when a decision has to be made."},
+  "tu_duy": {"ten": "Rational thought", "cach_tinh": "The number of the name you go by (from your profile; otherwise the first name, or the last word of a Vietnamese name) plus your birth-day number, reduced.", "doc": "How you think when a decision has to be made."},
   "tiem_thuc": {"ten": "Subconscious self", "cach_tinh": "Nine minus the count of digits 1–9 missing from your name.", "doc": "Your first reaction when caught off guard: how steady, how rattled."},
   "cau_noi": {"ten": "Bridge number", "cach_tinh": "The difference between two core numbers (master numbers taken at their root: 11 as 2, 22 as 4, 33 as 6).", "doc": "A concrete habit that helps two sides of you stop pulling apart."}
  },
