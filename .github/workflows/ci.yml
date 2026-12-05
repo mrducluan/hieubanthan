@@ -87,7 +87,13 @@ jobs:
       - run: npm run typecheck
       - name: Test đơn vị (node --test, hàm thuần trong lib/)
         run: npm test
+      # HARNESS đợt 1 (docs/harness/HARNESS.md): chữ Hán qua ChuHan, effect gắn sự kiện có mảng phụ thuộc — sổ nợ chỉ giảm.
+      - name: Cửa luật tĩnh web
+        run: node scripts/kiem-luat-web.mjs
       - run: npm run build
+      # HARNESS đợt 1: CSS / JS / @font-face mọi trang phải tải không vượt web/ngan-sach.json.
+      - name: Cửa ngân sách tải trang
+        run: node scripts/kiem-ngan-sach.mjs
 
   # Migration Supabase trên Postgres thật: lên 3 vòng → xuống → lên lại, rồi gọi thử hàm Sao / quản trị / thanh toán
   # như người dùng + service role (supabase/kiem_thu/chay.sh). Lỗi ngoài dòng "phải bị chặn" → job đỏ.
@@ -108,6 +114,9 @@ jobs:
       PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
+      # HARNESS đợt 1: migration mới phải có rollback, test, dấu hiệu "đã chạy", mục việc của chủ dự án.
+      - name: Cửa sổ đăng ký migration
+        run: python3 supabase/kiem_thu/kiem_dang_ky.py
       - run: bash supabase/kiem_thu/chay.sh
       # Sao lưu DB (workflow sao-luu-db): trọn vòng sao lưu mã hoá → khôi phục vào DB trống → số dòng từng bảng phải khớp.
       - run: bash supabase/sao-luu/thu-vong.sh

@@ -1,0 +1,31 @@
+# HARNESS đợt 1 — cửa "tuyên bố ↔ bằng chứng": mô tả PR phải theo mẫu .github/pull_request_template.md và mỗi tuyên bố chỉ
+# ra được bằng chứng (scripts/harness/kiem_mo_ta_pr.py). Thân PR là dữ liệu không tin cậy: chỉ đi qua biến môi trường,
+# không ghép vào lệnh shell. Chỉ áp cho PR mở từ 2026-12-06 (PR cũ viết trước khi có mẫu); bỏ qua Dependabot.
+name: mo-ta-pr
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mo-ta-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  mo-ta-pr:
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.created_at >= '2026-12-06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Kiểm mô tả PR
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/harness/kiem_mo_ta_pr.py

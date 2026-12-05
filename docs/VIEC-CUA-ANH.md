@@ -20,6 +20,10 @@
       **bật 2 tuần**; so tỉ lệ "Đúng với mình" mã `.tom.kb.` và `.tom.hop.` ở `/quan-tri/hoc`. Đạt ngưỡng (mục 4 tài liệu) thì
       em làm Đợt 2 cho Tử vi.
 
+## HARNESS-1 — cửa CI mới (2026-12-05)
+
+- [ ] (Tuỳ chọn, nên làm) GitHub → Settings → Branches → luật cho `main` → "Require status checks": thêm `mo-ta-pr` để PR thiếu bằng chứng không merge được. Chưa đặt thì cửa vẫn chạy và hiện đỏ, nhưng không chặn nút Merge.
+- [ ] Dặn AICoworker: trước khi đẩy chạy `bash scripts/harness/truoc-khi-day.sh`, mô tả PR theo mẫu mới (`docs/harness/HARNESS.md`).
 
 ## 0x. Thực thể thương hiệu ENT-1 (2026-12-05) — chi tiết `docs/BO-NHAN-DIEN-THUC-THE.md`
 
