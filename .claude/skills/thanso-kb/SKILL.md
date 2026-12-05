@@ -33,11 +33,10 @@ su_nghiep, tai_chinh, hoc_tap, suc_khoe (tinh thần), ban_be_xa_hoi, cuoc_song`
 2. **Chống Barnum.** Mỗi mục số × lĩnh vực bắt buộc có `mat_toi` và `cau_tu_soi` (kết
    thúc bằng dấu `?`). Câu tự soi phải hỏi về HÀNH VI cụ thể có thể trả lời "có/không",
    không hỏi cảm nhận mơ hồ.
-3. **Giọng tham khảo.** `xu_huong` phải là mô tả truyền thống: "thường…", "được mô tả là…".
-   Không khẳng định con người.
-4. **Cấm** (test chặn): "bạn sẽ", "chắc chắn sẽ", "định mệnh", "số phận", "không thể tránh",
-   "bẩm sinh", "vốn dĩ", "lời nguyền", "xui xẻo", "tai hoạ", "chết", "phá sản"… Không dự đoán
-   sự kiện, không khuyên đầu tư cụ thể, không nói về bệnh.
+3. **Nói thẳng hai chiều sắc nét theo NL-1 (2026-12-02).** Không viết trung tính, ba phải; nêu rõ mặt mạnh lẫn điểm gãy/rủi ro cần chú ý kèm điều kiện và việc làm cụ thể (như chuẩn `thanso_phillips_kb.json`). Không khẳng định tuyệt đối con người.
+4. **Cấm** (Tầng 1 + `cum_giong_ai`, test chặn): "bạn sẽ", "chắc chắn sẽ", "định mệnh", "số phận", "không thể tránh",
+   "bẩm sinh", "vốn dĩ", "lời nguyền", "chết", "phá sản" (thay bằng "khó thu hồi vốn / rủi ro mất vốn / kẹt dòng tiền")… Không dự đoán
+   sự kiện cố định ngày tháng, không khuyên mã đầu tư cụ thể, không chẩn đoán bệnh hiểm nghèo.
 5. **Cụ thể hơn chung chung.** Phép thử: câu này có mô tả SAI một người nào không? Nếu
    không sai với ai → viết lại. Gợi ý phải là một việc làm được trong tuần này.
 6. **Không sao chép sách.** Viết lại bằng lời mình; tên mũi tên/thuật ngữ phổ biến được

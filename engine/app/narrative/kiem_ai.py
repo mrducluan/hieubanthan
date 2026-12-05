@@ -12,7 +12,8 @@ import unicodedata
 from functools import lru_cache
 
 _LIEN_KET = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|vn|net|org|io|xyz|info|me)\b", re.IGNORECASE)
-CAM = ["chắc chắn sẽ", "bạn sẽ", "định mệnh", "số phận đã", "không thể tránh", "bẩm sinh", "vốn dĩ", "100%", "tiền định"]
+CAM = ["chắc chắn sẽ", "bạn sẽ", "định mệnh", "số phận đã", "không thể tránh", "bẩm sinh", "vốn dĩ", "100%", "tiền định",
+       "phá sản"]
 # SK-1 (2026-11-04): tên hệ cơ quan + việc đi khám ("tim mạch", "đo huyết áp", "khám phổi") nay có trong chính nguồn
 # (chương sức khoẻ, hộp "Năm nên chú ý sức khoẻ hơn") nên AI DIỄN ĐẠT lại được; AI tự thêm khi nguồn không có vẫn là thêm
 # dữ kiện → vi phạm. Tên bệnh, lời đoán ốm / sống chết lấy từ KB `suc_khoe_kb.cum_cam` (một nguồn với mọi bộ kiểm).
@@ -23,8 +24,8 @@ def _y_te() -> list[str]:
     from app.kb import suc_khoe_kb  # noqa: PLC0415
     # SK-2: tên bệnh KB cho phép nêu cũng là "từ y tế" — AI chỉ được giữ khi CHÍNH nguồn có (không tự thêm).
     return list(dict.fromkeys([*Y_TE, *(c.lower() for c in suc_khoe_kb.cum_cam()), *suc_khoe_kb.ten_benh()]))
-# Ranh giới cứng: không bán / gợi vật phẩm "hoá giải", lễ giải hạn — chỉ chặn khi nguồn không có
-VAT_PHAM = ["vòng tay", "thạch anh", "tỳ hưu", "tì hưu", "linh vật", "vật phẩm", "đá phong thuỷ", "đá phong thủy",
+# Ranh giới cứng: không bán / gợi bùa, lễ giải hạn hay vật phẩm hứa hoá giải — chỉ chặn khi nguồn không có (NL-1: mở chữ "vật phẩm" trần)
+VAT_PHAM = ["vòng tay", "thạch anh", "tỳ hưu", "tì hưu", "linh vật", "vật phẩm giải hạn", "đá phong thuỷ", "đá phong thủy",
             "bùa", "giải hạn", "cúng sao", "dâng sao", "trấn yểm", "hoá giải bằng", "hóa giải bằng", "cóc ngậm tiền",
             "thiềm thừ", "gương bát quái", "chuông gió"]
 _SO_CHU = {"không": 0, "một": 1, "mốt": 1, "hai": 2, "ba": 3, "bốn": 4, "tư": 4, "năm": 5, "lăm": 5, "sáu": 6,

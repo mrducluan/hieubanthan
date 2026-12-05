@@ -56,7 +56,7 @@ CAM, CUM = kds.cum_cam(), kds.cum_chung_chung()
 
 
 def _kiem_loi(y: str) -> list[str]:
-    loi = sg.kiem_loi(y) + kds.tim_cum_cam(y, CAM) + kds.tim_cum_cam(y, CUM)
+    loi = sg.kiem_nl1(y) + kds.tim_cum_cam(y, CAM) + kds.tim_cum_cam(y, CUM)
     for c in ("bạn sẽ", "sẽ bị", "sẽ mắc", "sẽ ly hôn", "sẽ phá sản"):
         if c in y.lower():
             loi.append(c)

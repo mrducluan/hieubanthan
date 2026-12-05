@@ -972,10 +972,9 @@ def _chuong_tong_quan(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict
     td = THANG_DIEM
     than_do = {"ti_le": ls["than"]["ti_le"], "vuong_tu": td["vuong_tu"], "nhuoc_duoi": td["nhuoc_duoi"],
                "muc": pt["than"], "nhan": kb.nhan_than(pt["than"])}
-    # Trục 1 (2026-10-26): "Con người bạn" không mang chip mức (như Lời khuyên, Vận hạn — VH-1): không câu "mức", không
-    # "hai cách khác nhau ở mảng này"; câu thứ hai là lời tóm tắt trung tính của KB (bậc cân bằng). Mức vẫn chấm (cột lõi).
-    tom = n.get("chan_dung") or kb.tom_tat("tong_quan", "can_bang") or _tom("tong_quan", "can_bang")
-    return _chuong("tong_quan", None, tom, hop, [tom, kb.tom_tat("tong_quan", "can_bang") or "",
+    # NL-1 (2026-12-02): bỏ ép câu tóm tắt trung tính `can_bang` ở Tổng quan — lấy đúng mức `x["muc"]` đã chấm để nêu rõ thế lá số.
+    tom = n.get("chan_dung") or kb.tom_tat("tong_quan", x["muc"]) or _tom("tong_quan", x["muc"])
+    return _chuong("tong_quan", None, tom, hop, [tom, kb.tom_tat("tong_quan", x["muc"]) or "",
                                                  L("bt_ds.khung_hai_cach", KHUNG_HAI_CACH)],
                    can_cu, soi or L("bt_ds.tq.soi", "Bạn đang dùng điểm mạnh nào nhiều nhất, và điểm nào còn để quên?"),
                    than_do=than_do)

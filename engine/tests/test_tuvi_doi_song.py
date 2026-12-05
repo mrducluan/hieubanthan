@@ -30,9 +30,8 @@ LOAI_HOP = {"cot_loi", "diem_manh", "luu_y", "loi_khuyen", "thoi_diem"}
 MUC = {"thuan", "can_bang", "can_chu_dong"}
 # thuật ngữ: độ sáng, tên tứ hoá ("tiêu hoá", "văn hoá" là chữ thường, không tính), tam phương
 THUAT_NGU = re.compile(r"Miếu|Hãm|(?<!\w)[Hh]oá (?:Lộc|Quyền|Khoa|Kỵ)|(?<!\w)tự hoá|tam phương")
-# Cấm doạ / phán (mục 2.4) — so theo ranh giới âm tiết
-DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "đại hạn xấu", "khắc", "phá sản",
-       "ly hôn", "chết", "tai nạn", "hạn nặng"]
+# Cấm doạ / phán (NL-1, 2026-12-02) — giữ khóa cứng Tầng 1 + "phá sản", so theo ranh giới âm tiết
+DOA = ["chắc chắn", "định mệnh", "số phận", "phá sản", "chết", "đại hung", "cực hung"]
 BENH = ["bệnh", "ung thư", "tiểu đường", "cao huyết áp", "tăng huyết áp", "sẽ ốm", "đột quỵ", "viêm", "khối u", "sẽ bị", "bạn có bị",
         "trầm cảm", "suy thận", "xơ gan"]
 _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_60.json").read_text("utf-8"))["cases"]
@@ -316,7 +315,7 @@ def test_kb_loi_van_sach():
             yield x
         elif isinstance(x, dict):
             for k, v in x.items():
-                if k not in ("cum_cam", "_nguon", "source"):
+                if k not in ("cum_cam", "cum_giong_ai", "cam_an_toan", "_nguon", "source"):
                     yield from chuoi(v)
         elif isinstance(x, list):
             for v in x:

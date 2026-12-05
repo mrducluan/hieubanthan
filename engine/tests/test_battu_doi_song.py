@@ -41,8 +41,8 @@ THUAT_NGU = re.compile(
     r"[Nn]hật chủ|[Dd]ụng thần|[Hh]ỷ thần|[Kk]ỵ thần|[Tt]hân vượng|[Tt]hân nhược|[Đđ]ại vận|[Ll]ưu niên|[Nn]guyệt lệnh|"
     r"[Tt]àng can|[Tt]hần sát|[Cc]ách cục|[Pp]hù ức|[Đđ]iều hậu|[Tt]hập thần|"
     rf"(?<!\w)(?:{_CAN}) (?:{_CHI})(?!\w)")
-DOA = ["chắc chắn", "định mệnh", "số phận", "tai hoạ", "tai họa", "xui xẻo", "khắc", "phá sản", "ly hôn", "chết",
-       "tai nạn", "hạn nặng", "vận xấu", "năm xấu"]
+# NL-1 (2026-12-02): giữ khóa cứng Tầng 1 + "phá sản"; nới Tầng 2 (khắc, ly hôn, tai nạn, thế bất lợi) có điều kiện.
+DOA = ["chắc chắn", "định mệnh", "số phận", "phá sản", "chết", "đại hung", "cực hung"]
 BENH = ["bệnh", "ung thư", "tiểu đường", "cao huyết áp", "tăng huyết áp", "sẽ ốm", "đột quỵ", "viêm", "khối u", "sẽ bị", "bạn có bị", "trầm cảm",
         "suy thận", "xơ gan", "suy tim"]
 _GF = Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json"

@@ -36,7 +36,7 @@ def test_khong_con_chu_han_va_ghi_ro_tom_y(ten):
 
 
 def _kiem_loi(y: str) -> list[str]:
-    loi = sg.kiem_loi(y) + kds.tim_cum_cam(y, CAM) + kds.tim_cum_cam(y, CUM)
+    loi = sg.kiem_nl1(y) + kds.tim_cum_cam(y, CAM) + kds.tim_cum_cam(y, CUM)
     for c in ("bạn sẽ", "sẽ bị", "sẽ mắc"):
         if c in y.lower():
             loi.append(c)

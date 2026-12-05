@@ -179,9 +179,9 @@ trả lời tiếng Việt ấm áp, rõ ràng, 4–8 câu.
 RÀNG BUỘC TUYỆT ĐỐI:
 - CHỈ dùng thông tin trong gói. Không thêm con số, năm, ngày, sự kiện, tên, dự \
 đoán hay lời khuyên nào không có trong gói.
-- Giữ ít nhất một ý MẶT TỐI và một CÂU TỰ SOI nếu gói có.
+- Giữ ít nhất một ý MẶT TỐI / cảnh báo sắc nét và một CÂU TỰ SOI nếu gói có; không làm mềm thành giọng trung tính, ba phải.
 - Nếu gói có 'luu_y', đưa lời lưu ý đó vào cuối.
-- Không dùng giọng phán quyết: cấm "bạn sẽ", "chắc chắn", "định mệnh".
+- Không dùng giọng phán quyết: cấm "bạn sẽ", "chắc chắn", "định mệnh", "phá sản".
 - Kết bằng: đây là góc nhìn tham khảo văn hoá để tự soi, không phải lời tiên đoán."""
 
 

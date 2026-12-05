@@ -101,7 +101,7 @@ def test_kiem_tra_chuong_cum_cam_kb():
     assert lgv.kiem_tra_chuong("Bạn nhanh trí, nên khắc phục thói quen đổi ý.", nguon) == []
     loi = lgv.kiem_tra_chuong("Trên hành trình khám phá bản thân, bạn nhanh trí và sẽ thăng hoa.", nguon)
     assert {"cụm cấm: hành trình", "cụm cấm: khám phá bản thân", "cụm cấm: thăng hoa"} <= set(loi)
-    assert "cụm cấm: khắc" in lgv.kiem_tra_chuong("Hai người tương khắc.", nguon)   # EN-4: + thuật ngữ lạ "Tương khắc"
+    assert "cụm cấm: phá sản" in lgv.kiem_tra_chuong("Làm ăn dễ phá sản.", nguon)        # NL-1: giữ cấm "phá sản"
 
 
 def test_cum_cam_ai_roi_ve_ban_mau(monkeypatch):

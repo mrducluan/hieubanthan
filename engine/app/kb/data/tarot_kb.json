@@ -14333,10 +14333,6 @@
   }
  },
  "cum_cam": [
-  "điềm xấu",
-  "điềm gở",
-  "vận rủi",
-  "xui xẻo",
   "bạn sẽ gặp",
   "sẽ xảy ra",
   "tiên đoán",
@@ -14348,7 +14344,6 @@
   "bùa",
   "cúng",
   "giải hạn",
-  "vật phẩm",
   "xem bói",
   "thầy bói"
  ],
@@ -14884,5 +14879,21 @@
     "nghia": "Ba lá 2: sắp xếp lại, có người giới thiệu."
    }
   }
- }
+ },
+ "cum_giong_ai": [],
+ "cam_an_toan": [
+  "bạn sẽ gặp",
+  "sẽ xảy ra",
+  "tiên đoán",
+  "lá bài nói rằng bạn sẽ",
+  "trừng phạt",
+  "nghiệp báo",
+  "ma quỷ",
+  "hồn ma",
+  "bùa",
+  "cúng",
+  "giải hạn",
+  "xem bói",
+  "thầy bói"
+ ]
 }

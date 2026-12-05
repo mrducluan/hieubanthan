@@ -22,9 +22,7 @@ Mục `giai_thich` bắt buộc `tu_khoa` (không dấu, dùng cho bộ định 
 
 ## 2. Luật nội dung (thực thi bởi `scripts/vong_cai_thien_huyenhoc.py kiem-kb` + `tests/test_huyenhoc_kho.py`)
 
-1. **Giọng tham khảo, không phán.** Cấm: "bạn sẽ", "chắc chắn sẽ", "định mệnh", "số phận đã",
-   "không thể tránh", "bẩm sinh", "vốn dĩ", "tiền định", "khắc chết", "phá sản"… (danh sách `CAM_KB`
-   + `hoi_van.CAM`). Kể cả dùng để phủ định — viết lại câu.
+1. **Nói thẳng hai chiều theo NL-1 (2026-12-02), không trung tính nhạt, không phán tuyệt đối.** Cấm Tầng 1: "bạn sẽ", "chắc chắn sẽ", "định mệnh", "số phận đã", "không thể tránh", "bẩm sinh", "vốn dĩ", "tiền định", "khắc chết", "phá sản" (thay bằng "làm ăn khó thu hồi vốn / rủi ro mất vốn nặng / kẹt dòng tiền kéo dài")… và 100% cụm giọng AI (`cum_giong_ai`). Nới có điều kiện Tầng 2 (`khắc`, `ly hôn`, `hao tài`, `chịu thiệt`, `tai nạn`, `kiện tụng`, `thế xấu`) khi gắn thế lá số/sách + điều kiện + việc làm (≥ 16 tuổi). Chữ `"vật phẩm"` đã mở (vẫn cấm bùa/trấn yểm/giải hạn).
 2. **Mặt tối + câu tự soi** cho mọi mục mô tả con người (chính tinh, quẻ, nhật chủ, thập thần). Câu tự
    soi hỏi về hành vi cụ thể, kết thúc bằng `?`.
 3. **Ranh giới cứng:** không chẩn đoán bệnh, không phán thọ/tai nạn/kiện tụng/con số tiền, không "khắc"

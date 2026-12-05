@@ -347,7 +347,7 @@ việc nên làm. Kết bằng ý "quẻ không quyết thay bạn" nếu ghi ch
 RÀNG BUỘC TUYỆT ĐỐI:
 - CHỈ dùng ý có trong ghi chú. Không thêm con số, ngày, tên quẻ, tên hào, thuật ngữ, sự kiện, dự đoán hay lời khuyên \
 nào không có trong đó. Không đổi chiều nghiêng (không biến "chưa nên vội" thành "nên").
-- Không nói "quẻ xấu", "quẻ tốt", "hung", "cát", "sẽ thành", "sẽ thất bại", "chắc chắn", "định mệnh", "số phận".
+- Không dùng giọng phán quyết tuyệt đối: cấm "sẽ thành", "sẽ thất bại", "chắc chắn", "định mệnh", "số phận", "phá sản". Giữ nguyên độ thẳng và cảnh báo có trong ghi chú — không viết trung tính, ba phải.
 - KHÔNG dùng các cụm sau: {cum_cam}.
 - Không chào hỏi, không tiêu đề, không gạch đầu dòng, không kết luận chung chung ngoài ghi chú."""
 

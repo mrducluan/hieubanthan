@@ -1608,49 +1608,49 @@
  },
  "tom_tat": {
   "tong_quan": {
-   "thuan": "Bạn có nhiều điểm tựa sẵn trong người; biết mình mạnh ở đâu thì đi nhanh.",
-   "can_bang": "Bạn có điểm mạnh rõ và vài chỗ dễ vấp; hiểu cả hai thì dễ chọn đường.",
-   "can_chu_dong": "Bạn phải tự cân lại nhiều hơn người khác; đổi lại, bạn hiểu mình sớm và kỹ."
+   "thuan": "Thế lá số có lực đỡ rõ: bạn dễ bật lên sớm khi chọn đúng việc, nhưng mặt trái là dễ chủ quan, bỏ qua cảnh báo nhỏ ở giai đoạn đang thắng.",
+   "can_bang": "Lá số chia rõ hai cực: có mũi nhọn kiếm kết quả tốt nhưng cũng có điểm gãy dễ hao sức hoặc mất đà nếu ôm quá nhiều việc cùng lúc.",
+   "can_chu_dong": "Thế lá số lệch mạnh và ít lực đỡ tự nhiên: bạn hay phải tự gánh phần khó từ sớm, dễ đuối sức hoặc chịu thiệt nếu không đặt kỷ luật rõ ràng."
   },
   "ngu_hanh": {
-   "thuan": "Năng lượng của bạn khá cân; phần cần thêm đã có sẵn trong lá số.",
-   "can_bang": "Năng lượng của bạn lệch về một phía; thêm đúng phần thiếu thì dễ chịu hơn.",
-   "can_chu_dong": "Năng lượng của bạn lệch rõ; nên chủ động bù phần thiếu qua nếp sống hằng ngày."
+   "thuan": "Ngũ hành trong lá số lưu thông khá đều: ít xung khắc gắt, nhưng vẫn cần giữ đúng hành cần bù ở các năm vận đổi chiều để không hụt nhịp.",
+   "can_bang": "Ngũ hành nghiêng hẳn về một phía: hành vượng giúp bạn làm việc quyết liệt nhưng cũng tạo điểm xung khiến tâm trạng và quyết định dễ cực đoan.",
+   "can_chu_dong": "Ngũ hành lệch nặng và thiếu hành điều hoà: bạn dễ rơi vào trạng thái quá tải, nóng vội hoặc kẹt lực ở những năm hành kỵ dồn tới — cần bù hành rõ trong môi trường sống và lịch làm việc."
   },
   "su_nghiep": {
-   "thuan": "Công việc là mảng bạn dễ ra kết quả nếu chọn đúng môi trường.",
-   "can_bang": "Công việc của bạn có điểm tựa, nhưng kết quả tuỳ nhiều vào nơi bạn chọn và cách bạn làm.",
-   "can_chu_dong": "Công việc ít khi tự trôi chảy; bạn cần chọn kỹ môi trường và tự đặt khung cho mình."
+   "thuan": "Mảng sự nghiệp có thế bật rõ: bạn dễ nắm vị trí chủ chốt nếu đánh đúng sở trường, nhưng cần tránh ôm quyền một mình khiến đồng đội rút lui.",
+   "can_bang": "Sự nghiệp lên xuống theo đúng môi trường bạn đứng: vào chỗ hợp thì tiến rất nhanh, đứng sai chỗ hoặc sai sếp thì dễ bị kìm chân và mất động lực.",
+   "can_chu_dong": "Đường công việc nhiều lực cản và cạnh tranh ngầm: rất dễ vướng thị phi, chịu thiệt khi làm không có văn bản rõ — bắt buộc chọn kỹ đối tác và chốt ranh giới trách nhiệm ngay từ đầu."
   },
   "tien_bac": {
-   "thuan": "Tiền bạc là mảng bạn nắm được: kiếm ra và giữ lại đều trong tầm tay.",
-   "can_bang": "Tiền bạc của bạn vào ra khá đều; giữ được bao nhiêu tuỳ thói quen chi tiêu.",
-   "can_chu_dong": "Tiền bạc cần bạn để tâm nhiều hơn; có cách quản rõ ràng thì đỡ hao hụt."
+   "thuan": "Mảng tiền bạc có lực: bạn nhạy với cơ hội kiếm tiền và có khả năng tích sản tốt, nhưng cần khóa kỷ luật chi tiêu lớn ở các năm dễ hao tài.",
+   "can_bang": "Tiền vào không ít nhưng cũng dễ thoát nhanh qua các quyết định cảm tính hoặc cả nể; không tách quỹ giữ gốc thì cuối năm dễ thấy làm nhiều mà dư ít.",
+   "can_chu_dong": "Đây là mảng dễ thất thoát của lá số: rất dễ kẹt dòng tiền, làm ăn khó thu hồi vốn hoặc mất tiền oan khi hùn hạp miệng — tuyệt đối không bảo lãnh vay hộ và luôn giữ quỹ dự phòng tách riêng."
   },
   "tinh_cam": {
-   "thuan": "Chuyện tình cảm có nền tốt; bạn dễ gắn bó lâu khi gặp đúng người.",
-   "can_bang": "Tình cảm của bạn có ngọt có va; hiểu nhịp của nhau thì êm hơn nhiều.",
-   "can_chu_dong": "Tình cảm cần bạn chủ động nói rõ và vun đắp; để tự nhiên thì dễ lệch nhịp."
+   "thuan": "Cung tình cảm có nền vững: bạn dễ gặp người gắn bó lâu dài, miễn là không vì quá tự tin mà lơ là việc trò chuyện thẳng thắn.",
+   "can_bang": "Tình cảm có lực hút nhưng cũng dễ va chạm cái tôi: lúc hợp thì rất sâu, lúc lệch nhịp lại dễ im lặng kéo dài khiến khoảng cách lớn dần.",
+   "can_chu_dong": "Mảng tình cảm nhiều sóng gió và dễ xung khắc quan điểm: nếu chọn vội hoặc thiếu ranh giới rõ ràng thì rất dễ đổ vỡ, rạn nứt — cần chậm lại khi cam kết và nói rõ kỳ vọng từ đầu."
   },
   "gia_dinh": {
-   "thuan": "Gia đình là chỗ dựa của bạn; bạn nhận được nhiều và cũng cho lại nhiều.",
-   "can_bang": "Gia đình có chỗ gần, chỗ xa; mỗi người một nếp, cần chút khéo để êm.",
-   "can_chu_dong": "Chuyện gia đình đòi bạn tự lo sớm và giữ ranh giới rõ."
+   "thuan": "Gia đạo là chỗ dựa thật sự của bạn: dễ nhận được sự nâng đỡ từ người thân, nhưng vẫn cần tránh để chuyện tiền bạc chung làm mờ ranh giới.",
+   "can_bang": "Gia đình vừa có chỗ ấm vừa có điểm khắc khẩu thế hệ: gần quá dễ va chạm, xa quá lại thấy lạnh — cần giữ khoảng cách vừa đủ và minh bạch chuyện chung.",
+   "can_chu_dong": "Duyên nương tựa gia đình mỏng hơn người khác: bạn dễ phải tự lập sớm, gánh việc nhà hoặc chịu áp lực từ kỳ vọng của người thân — cần đặt ranh giới rõ để không kiệt sức."
   },
   "hoc_tap": {
-   "thuan": "Bạn học nhanh và biết cách biến điều học được thành việc làm.",
-   "can_bang": "Bạn học tốt khi đúng cách học của mình; sai cách thì dễ nản.",
-   "can_chu_dong": "Việc học cần lộ trình rõ và người kèm; tự mày mò dễ đứt giữa chừng."
+   "thuan": "Bạn tiếp thu nhanh và biến kiến thức thành kết quả thực tế tốt; điểm cần tránh là học rộng nhưng thiếu chiều sâu ở một mũi nhọn.",
+   "can_bang": "Học rất vào khi đúng chủ đề mình thích, nhưng dễ chán và bỏ dở nếu gặp khung lý thuyết khô cứng — cần gắn ngay vào dự án thật có hạn chót.",
+   "can_chu_dong": "Việc học và thi cử dễ bị phân tán hoặc mất phong độ lúc áp lực cao: tự bơi một mình dễ đứt gãy giữa chừng, nên có lộ trình chia nhỏ và người kèm sát."
   },
   "suc_khoe": {
-   "thuan": "Nhịp sức của bạn khá đều; giữ nếp sinh hoạt là giữ được sức.",
-   "can_bang": "Nhịp sức của bạn lúc lên lúc xuống, tuỳ nhiều vào nếp ăn ngủ.",
-   "can_chu_dong": "Bạn dễ hao sức hơn mình nghĩ; nên chủ động nghỉ trước khi mệt."
+   "thuan": "Nền thể lực khá ổn định, nhưng mặt trái là hay cậy sức làm quá giờ dẫn tới tích tụ mệt mỏi âm thầm — vẫn nên khám định kỳ hằng năm.",
+   "can_bang": "Sức khoẻ lên xuống mạnh theo mức căng thẳng công việc: chỉ cần thức khuya hoặc bỏ bữa vài tuần là tụt sức rõ — cần giữ lịch ngủ cố định và đi khám khi có dấu hiệu kéo dài.",
+   "can_chu_dong": "Nền sức bền mỏng hơn mức bạn đang ép mình chạy: rất dễ suy nhược do ôm việc và căng thẳng kéo dài — ưu tiên khám tổng quát định kỳ và cắt bớt lịch làm việc quá tải."
   },
   "quan_he": {
-   "thuan": "Người xung quanh hay giúp bạn; bạn đi xa nhờ làm cùng người khác.",
-   "can_bang": "Bên ngoài có người giúp, có người làm phiền; chọn người là việc đáng để tâm.",
-   "can_chu_dong": "Môi trường bên ngoài dễ làm bạn mệt; bạn cần chọn kỹ người cùng làm và giữ ranh giới."
+   "thuan": "Bạn dễ gặp quý nhân và đối tác hợp lực; điểm cần giữ là chia rõ quyền lợi ngay từ đầu để không mất bạn vì chuyện tiền bạc.",
+   "can_bang": "Môi trường bên ngoài phân hoá mạnh: có người nâng đỡ thật nhưng cũng dễ vướng người tranh công hoặc nói sau lưng — cần chọn kỹ người để tin.",
+   "can_chu_dong": "Quan hệ xã giao dễ gặp xung khắc, thị phi hoặc bị lợi dụng lòng tốt: hợp tác không có hợp đồng rõ rất dễ chịu thiệt — nên giữ vòng tin cậy gọn và kiểm chứng bằng hành động."
   }
  },
  "cau_tu_soi": {
