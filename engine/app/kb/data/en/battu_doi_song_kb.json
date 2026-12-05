@@ -1405,49 +1405,49 @@
  },
  "tom_tat": {
   "tong_quan": {
-   "thuan": "You have plenty of inner support already; know where you are strong and you move fast.",
-   "can_bang": "You have clear strengths and a few weak spots; understand both and choosing your path gets easier.",
-   "can_chu_dong": "You need to rebalance yourself more than most; in return, you get to know yourself early and well."
+   "thuan": "Your chart has strong internal backing: you decide fast and hold your ground under pressure, but you risk overconfidence and dismissing early warnings from people around you.",
+   "can_bang": "Your chart shows clear strengths alongside sharp friction points: when you pick the right partner and role, you rise quickly; when you overextend solo, momentum drops fast.",
+   "can_chu_dong": "Your chart runs light on inner support and drains energy quickly: you spot ideas fast, yet you easily burn out mid-way or face cash-flow strain if you carry big risks alone."
   },
   "ngu_hanh": {
-   "thuan": "Your energy is fairly balanced; what you need more of is already in your chart.",
-   "can_bang": "Your energy leans to one side; adding the right missing part makes life easier.",
-   "can_chu_dong": "Your energy is clearly lopsided; make up for what is missing through your daily routines."
+   "thuan": "Your five elements reinforce each other well: what you need is already in the chart, though lean years still require steady habits rather than coasting.",
+   "can_bang": "Your elements tilt noticeably to one side: life flows much better when you deliberately reinforce the missing element through your work setting and daily rhythm.",
+   "can_chu_dong": "Your elements are heavily skewed: unchecked habits quickly trigger fatigue, irritability, and rushed calls—balancing the missing element is a top priority."
   },
   "su_nghiep": {
-   "thuan": "Work is an area where you get results easily if you choose the right setting.",
-   "can_bang": "Your work has support, but results depend a lot on where you choose to work and how you work.",
-   "can_chu_dong": "Work rarely runs smoothly on its own; choose your setting carefully and set your own structure."
+   "thuan": "Work is your strongest arena: you gain traction fast in the right setting, but watch out for taking on too many fronts at once and creating friction with peers.",
+   "can_bang": "Your career has real backing, yet outcomes swing sharply with the environment: the right team multiplies your output, while a rigid boss can stall you for years.",
+   "can_chu_dong": "Career rarely coasts on autopilot: without clear boundaries and written accountability, you easily absorb others' mistakes or lose credit for your work."
   },
   "tien_bac": {
-   "thuan": "Money is an area you have a grip on: earning it and keeping it are both within reach.",
-   "can_bang": "Money flows in and out fairly evenly; how much you keep depends on your spending habits.",
-   "can_chu_dong": "Money needs more of your attention; a clear way of managing it cuts the losses."
+   "thuan": "Money is a real strength: you spot earning opportunities early and build assets well, provided you lock spending limits during high-outflow years.",
+   "can_bang": "Money comes in steadily yet leaks just as easily through impulse spending or informal deals—without hard savings rules, little stays behind.",
+   "can_chu_dong": "Money is your highest-friction area: verbal partnerships, co-signing loans, or unhedged bets carry heavy capital-loss and prolonged cash-flow risk—keep written contracts and a cash buffer."
   },
   "tinh_cam": {
-   "thuan": "Love has a good foundation; you bond for the long term once you meet the right person.",
-   "can_bang": "Your love life has its sweet moments and its bumps; understanding each other's rhythm makes it much smoother.",
-   "can_chu_dong": "Love needs you to speak clearly and nurture it; left to chance, your rhythms drift apart."
+   "thuan": "Love has a solid foundation for long-term commitment, though taking stability for granted and going silent during stress can still cool the bond.",
+   "can_bang": "Your love life carries both strong pull and sharp clashes of ego: honest rules keep it warm, while bottling up resentment leads to cold distance.",
+   "can_chu_dong": "Relationships are a sensitive pressure point: rushing in too fast or leaving boundaries blurry easily triggers repeated friction or third-party strain—slow down and align expectations early."
   },
   "gia_dinh": {
-   "thuan": "Family is your support; you receive a lot and give a lot back.",
-   "can_bang": "Family has close parts and distant parts; everyone has their own ways, so a little tact keeps things calm.",
-   "can_chu_dong": "Family matters ask you to look after yourself early and keep clear boundaries."
+   "thuan": "Family is a real anchor that backs you up, though leaning too heavily on family approval can delay your own independent moves.",
+   "can_bang": "Family brings both warmth and generational friction: keep clear financial and personal boundaries so care does not turn into interference.",
+   "can_chu_dong": "Family ties carry tension and early self-reliance: avoid mixing shared money without clear terms, and protect your own space to prevent recurring arguments."
   },
   "hoc_tap": {
-   "thuan": "You learn fast and know how to turn what you learn into action.",
-   "can_bang": "You learn well when you learn your own way; the wrong way quickly discourages you.",
-   "can_chu_dong": "Learning needs a clear path and someone to guide you; figuring it out alone tends to stall halfway."
+   "thuan": "You grasp new concepts quickly and turn study into practical output, though impatience can make you skip foundational details.",
+   "can_bang": "You learn fast with hands-on methods and clear goals, yet rigid rote study drains your focus quickly.",
+   "can_chu_dong": "Self-study without structure stalls halfway: commit to one concrete roadmap, tight deadlines, and a mentor who checks your output."
   },
   "suc_khoe": {
-   "thuan": "Your energy is fairly steady; keep your routines and you keep your strength.",
-   "can_bang": "Your energy goes up and down, depending a lot on how you eat and sleep.",
-   "can_chu_dong": "You wear out faster than you think; rest before you get tired."
+   "thuan": "Your baseline stamina is steady, but pushing through late nights because you feel fine today can quietly build up chronic fatigue.",
+   "can_bang": "Your stamina rises and drops sharply with sleep and stress: irregular routines show up quickly as exhaustion and low focus.",
+   "can_chu_dong": "Your energy drains faster than you notice: overwork and skipped rest quickly push you into burnout—schedule recovery before warning signs hit."
   },
   "quan_he": {
-   "thuan": "People around you often help; you go further by working with others.",
-   "can_bang": "Out in the world, some people help and some get in the way; choosing your people is worth the effort.",
-   "can_chu_dong": "Your outside environment can wear you out; choose the people you work with carefully and keep boundaries."
+   "thuan": "People around you often open doors and back your plans, yet choosing the wrong close circle still creates unnecessary gossip or obligation.",
+   "can_bang": "Your network mixes genuine allies with quiet friction: invest in reliable peers and keep clear terms on favors and shared money.",
+   "can_chu_dong": "Social friction drains you easily: avoid office politics, document commitments in writing, and keep firm boundaries with draining contacts."
   }
  },
  "cau_tu_soi": {

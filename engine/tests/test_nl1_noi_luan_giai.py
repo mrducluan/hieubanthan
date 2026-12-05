@@ -60,3 +60,18 @@ def test_tang_2_co_dieu_kien_di_qua_nl1():
 ])
 def test_tang_3_giong_ai_van_bi_chan_100(cum_ai):
     assert kds.tim_cum_cam(cum_ai, kh.cum_cam_chung()), f"Phải chặn giọng AI: {cum_ai}"
+
+
+def test_duoi_16_tuoi_giu_nguyen_khoa_tuoi_16b():
+    """NL-1 vùng khóa cứng #2: trẻ dưới 16 tuổi vẫn giữ vai_doc='cha_me', ẩn chương tình cảm và sạch 'phá sản'."""
+    import datetime as dt
+    from app.luangiai import battu_doi_song as bt_ds
+
+    bc = bt_ds.lap({"lich": dt.datetime(2016, 5, 10, 9, 0), "gioi_tinh": "nam"}, ngay_xem=dt.date(2026, 12, 5))
+    assert bc.get("vai_doc") == "cha_me"
+    ma_chuong = [c["ma"] for c in bc["chuong"]]
+    assert "tinh_cam" not in ma_chuong
+    toan_van = " ".join(c.get("tom_tat", "") for c in bc["chuong"]).lower()
+    assert "phá sản" not in toan_van
+    assert "người thứ ba" not in toan_van
+
