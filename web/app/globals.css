@@ -300,8 +300,13 @@
 .hop-nb .hop-nhan, .hop-nb .hop-icon { color: rgb(var(--hop)); }
 .chip-muc { --muc: 170 180 214; color: rgb(var(--muc)); border: 1px solid rgb(var(--muc) / 0.45); background: rgb(var(--muc) / 0.08); }
 .cham-muc { --muc: 170 180 214; background: rgb(var(--muc)); }
-:is(.chip-muc, .cham-muc)[data-muc="thuan"] { --muc: 111 211 181; }
-:is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"] { --muc: 245 170 80; }
+:is(.chip-muc, .cham-muc)[data-muc="thuan"], .chuong-gap[data-gap-muc="thuan"] { --muc: 111 211 181; }
+:is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: 245 170 80; }
+/* NL-1 đợt 2b — thẻ chương đang gập (components/luan-giai/BaoCaoDoiSong): vạch đứng 3px theo mức chương, nằm TRONG thẻ
+   và lùi khỏi hai góc bo (viền trái dày trên thẻ bo góc sẽ cong theo góc). Không đổi kích thước thẻ. */
+.chuong-gap { --muc: 170 180 214; position: relative; }
+.chuong-gap[data-gap-muc]::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px;
+  border-radius: 0 3px 3px 0; background: rgb(var(--muc) / 0.75); pointer-events: none; }
 /* VH-1 — dòng 10 năm của chương Vận hạn (components/luan-giai/DongMuoiNam): lục = thuận lợi · vàng = cân bằng ·
    hổ phách = cần lưu ý (không dùng đỏ). Giấy cổ dùng tông đậm cho nền sáng. */
 :root { --vh-thuan: 111 211 181; --vh-bang: 233 196 106; --vh-can: 240 140 60; }
@@ -321,10 +326,11 @@
 .la-so-giay .hop-nb[data-loai="luu_y"] { --hop: 150 80 10; }
 .la-so-giay .hop-nb[data-loai="loi_khuyen"] { --hop: 98 72 178; }
 .la-so-giay .hop-nb[data-loai="thoi_diem"] { --hop: 29 78 137; }
-.la-so-giay :is(.chip-muc, .cham-muc) { --muc: 80 80 110; }
-.la-so-giay :is(.chip-muc, .cham-muc)[data-muc="thuan"] { --muc: 27 116 58; }
-.la-so-giay :is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"] { --muc: 150 80 10; }
+.la-so-giay :is(.chip-muc, .cham-muc, .chuong-gap) { --muc: 80 80 110; }
+.la-so-giay :is(.chip-muc, .cham-muc)[data-muc="thuan"], .la-so-giay .chuong-gap[data-gap-muc="thuan"] { --muc: 27 116 58; }
+.la-so-giay :is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .la-so-giay .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: 150 80 10; }
 @media print {
+  .chuong-gap[data-gap-muc]::before { display: none !important; }
   .hop-nb, .hop-nb[data-loai] { background: #fff !important; border: 1px solid #000 !important; color: #000 !important; break-inside: avoid; }
   .hop-nb[data-loai="cot_loi"] { border-width: 2px !important; }
   .hop-nb .hop-nhan, .hop-nb .hop-icon, .hop-nb * { color: #000 !important; }
