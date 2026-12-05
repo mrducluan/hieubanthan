@@ -300,6 +300,19 @@
     "nen xem so nao truoc",
     "so nao chinh xac hon"
    ]
+  },
+  "chi_so_ten_them": {
+   "tieu_de": "Đam mê ẩn, số cân bằng, tư duy lý trí, tiềm thức, số cầu nối",
+   "noi_dung": "Đây là các chỉ số phụ tính từ họ tên. Đam mê ẩn là chữ số lặp nhiều nhất khi đổi từng chữ cái ra số. Số cân bằng cộng chữ cái đầu của mỗi tiếng, nói về cách lấy lại thăng bằng khi gặp chuyện khó. Tư duy lý trí cộng số của tên gọi với số ngày sinh, nói về kiểu suy nghĩ khi phải quyết định. Tiềm thức lấy 9 trừ số chữ số không có trong tên, nói về phản ứng khi bị bất ngờ. Số cầu nối là hiệu giữa hai con số chính, gợi việc giúp hai phần trong bạn bớt kéo về hai phía. Các chỉ số này chỉ bổ sung cho bốn số chính, không thay chúng.",
+   "tu_khoa": [
+    "dam me an",
+    "so can bang",
+    "tu duy ly tri",
+    "so tiem thuc",
+    "chi so tiem thuc",
+    "so cau noi",
+    "bang cuong do"
+   ]
   }
  }
 }
