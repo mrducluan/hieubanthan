@@ -8,7 +8,7 @@ test("câu trả lời Tử vi gạch chân thuật ngữ, bấm ra lời giải
   const nut = ans.locator('button[data-thuat-ngu="tham_lang"]');
   await expect(nut).toHaveCount(1);                       // chỉ gạch lần xuất hiện đầu
   await nut.click();
-  const tip = ans.getByRole("tooltip");
+  const tip = page.getByRole("tooltip");   // hộp giải nghĩa hiện ở tầng trên cùng (portal vào body)
   await expect(tip).toContainText("Tham Lang");
   await expect(tip.getByRole("link", { name: "Xem trong Từ điển" })).toHaveAttribute("href", "/tu-dien#tham_lang");
   await page.keyboard.press("Escape");

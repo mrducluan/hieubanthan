@@ -20,6 +20,11 @@
       **bật 2 tuần**; so tỉ lệ "Đúng với mình" mã `.tom.kb.` và `.tom.hop.` ở `/quan-tri/hoc`. Đạt ngưỡng (mục 4 tài liệu) thì
       em làm Đợt 2 cho Tử vi.
 
+## UI-449 — thay PR #449 (2026-12-05)
+
+- [ ] **Đóng PR #449** sau khi PR thay thế được merge (PR mới gồm phần dùng được của #449; migration 0044 không dùng — lý do ở CLAUDE.md, không cần chạy).
+- [ ] Mở `/tu-vi/la-so-mau/menh-vo-chinh-dieu` trên điện thoại, bấm vài thuật ngữ sát mép phải: hộp giải nghĩa nằm trọn màn hình.
+
 ## HARNESS-1 — cửa CI mới (2026-12-05)
 
 - [ ] (Tuỳ chọn, nên làm) GitHub → Settings → Branches → luật cho `main` → "Require status checks": thêm `mo-ta-pr` để PR thiếu bằng chứng không merge được. Chưa đặt thì cửa vẫn chạy và hiện đỏ, nhưng không chặn nút Merge.

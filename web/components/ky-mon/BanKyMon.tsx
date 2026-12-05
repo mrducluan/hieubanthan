@@ -310,7 +310,7 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
           <span className="text-xs text-fg-muted">Hợp việc:</span>
           {hop.map((v) => (
             <button key={v.ma} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
-              className={cn("min-h-8 rounded-full border px-2.5 text-xs", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
+              className={cn("vung-cham min-h-8 rounded-full border px-2.5 text-xs", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
               {v.ten}
             </button>
           ))}
@@ -332,12 +332,12 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
           {cd.sach_ghi?.han && (
             <p className="mt-2 border-l-2 border-gold/40 pl-2 text-xs text-fg-faint">
               {cd.sach_ghi.loi && <span className="block text-fg-muted">Sách xưa ghi: {cd.sach_ghi.loi}</span>}
-              <span lang="zh-Hant">{cd.sach_ghi.han}</span> {cd.sach_ghi.nguon ? `— ${cd.sach_ghi.nguon}` : ""}
+              <ChuHan>{cd.sach_ghi.han}</ChuHan> {cd.sach_ghi.nguon ? `— ${cd.sach_ghi.nguon}` : ""}
             </p>
           )}
           {cd.sach_ghi_khac?.han && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="km-cuu-don-khac">
-              {cd.sach_ghi_khac.loi} <span lang="zh-Hant">{cd.sach_ghi_khac.han}</span>
+              {cd.sach_ghi_khac.loi} <ChuHan>{cd.sach_ghi_khac.han}</ChuHan>
             </p>
           )}
           {cd.dien_giai_theo && <p className="mt-1 text-xs text-fg-faint">Lời đời thường: {cd.dien_giai_theo}</p>}
