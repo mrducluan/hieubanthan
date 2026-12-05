@@ -21,7 +21,8 @@ MA = ["tien_bac", "cong_viec", "tinh_cam", "con_cai", "di_lai", "giay_to", "suc_
 SINH_TV = {"ngay": dt.date(1990, 5, 17), "ti": 6, "gioi_tinh": "nam"}
 SINH_BT = {"lich": dt.datetime(1990, 5, 17, 11, 30), "gioi_tinh": "nam"}
 NGAY = dt.date(2026, 10, 28)
-CAM = ("tai nạn", "kiện tụng", "chết", "bệnh", "phá sản", "ly hôn", "khắc", "xui", "đại hạn", "lưu niên", "hoá kỵ", "hoá lộc",
+# NL-1 (2026-12-02): giữ khóa cứng Tầng 1 ('chết', 'bệnh', 'phá sản', 'xui') và thuật ngữ cổ; nới Tầng 2 có điều kiện.
+CAM = ("chết", "bệnh", "phá sản", "xui", "đại hạn", "lưu niên", "hoá kỵ", "hoá lộc",
        "tử nữ", "thiên di", "nô bộc", "quan lộc", "tài bạch", "thất sát", "thương quan", "kiếp sát")
 _G = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "lasotuvi_60.json").read_text("utf-8"))["cases"][:12]
 _GB = json.loads((Path(__file__).parents[1] / "fixtures" / "golden" / "battu_doi_song.json").read_text("utf-8"))["cases"]
