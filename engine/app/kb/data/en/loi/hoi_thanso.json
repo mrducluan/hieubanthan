@@ -110,5 +110,8 @@
  "hoi.dhr.chuyen_nguoi_cung_lam_an_co_dang_tin_khong": "whether the people you do business with can be trusted",
  "tsq.hoi.tieu_van_han": "What to watch this year and next",
  "tsq.hoi.tieu_suc_khoe": "Years to look after your health more",
- "tsq.hoi.tieu_khong_noi_chac": "What the numbers can tell you"
+ "tsq.hoi.tieu_khong_noi_chac": "What the numbers can tell you",
+ "tsq.ten.dam_me": "Your hidden passion is {so} (the digit repeated most in your name): {x} Where it can slip: {t} Try this: {g}",
+ "tsq.ten.cau_noi": "The bridge number between Life Path {a} and Expression {b} is {so}: {y} Try this: {g}",
+ "tsq.ten.chung": "Your {ten} is {so}: {x} Where it can slip: {t} Try this: {g}"
 }

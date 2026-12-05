@@ -236,3 +236,26 @@ test("TS-PHAI-3: Kim Tự Tháp Phillips — cạnh Đỉnh 4 không cắt vòng
   });
   expect(hong).toEqual([]);
 });
+
+// UI-TS (2026-12-04): một số chủ đạo cho cả trang = số của phái đang xem. Trước số lớn luôn là số Pitago (33) trong khi bài
+// đọc bên dưới theo Phillips (6) — người đọc thấy hai số không biết tin số nào.
+test("Phillips + cộng hết: số lớn, thẻ Số của bạn và bài đọc cùng là 6; nói rõ Pitago ra 33", async ({ page }) => {
+  test.setTimeout(120_000);
+  await napHoSo(page, { v: 1, ho_ten: "Nguyễn Đức Luân", ngay: 24, thang: 10, nam: 1988, tao_luc: "2026-09-30T00:00:00Z" });
+  await page.addInitScript(() => { localStorage.setItem("hbt.thanso_dd", "tong_het"); localStorage.setItem("hbt.thanso_phai", "phillips"); });
+  await page.goto("/than-so?moi=1");
+  await expect(page.getByTestId("so-duong-doi")).toHaveText("6", { timeout: 60_000 });
+  await expect(page.getByTestId("so-lon-theo")).toContainText("Phillips");
+  await expect(page.getByTestId("so-lon-theo")).toContainText("33");
+  await page.goto("/than-so");
+  await expect(page.getByTestId("so-cua-ban-so")).toHaveText("6", { timeout: 60_000 });
+  await expect(page.getByTestId("so-cua-ban-khac")).toContainText("33");
+  await expect(page.getByTestId("phillips-doc")).toContainText("Số Chủ Đạo 6");
+});
+
+test("chưa có hồ sơ: đầu trang theo khung Huyền học (H1 có từ khoá) + khối nhập ngay trên trang", async ({ page }) => {
+  await page.goto("/than-so");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Xem thần số học: bạn là số mấy?");
+  await expect(page.getByTestId("moi-lap-la-so")).toBeVisible();
+  await expect(page.getByTestId("moi-lap-la-so").locator("#ho-ten")).toBeVisible();
+});

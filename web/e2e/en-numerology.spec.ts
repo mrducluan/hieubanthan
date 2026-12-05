@@ -68,7 +68,7 @@ test.describe("/en/numerology trên trình duyệt", () => {
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/\/en\/numerology$/);
     expect(await page.locator('link[rel="alternate"][hreflang="vi"]').getAttribute("href")).toMatch(/\/than-so$/);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toContainText("Enter your name and date of birth");
+    await expect(page.locator("h1")).toContainText("what's your number");
     expect(await chuViet(page)).toEqual([]);
     const ld = await ldTrang(page);
     expect(ld).toContain('"inLanguage":"en"');

@@ -15,7 +15,7 @@ import datetime as _dt
 import re
 import unicodedata
 
-from app.calc import thanso, thanso_mo_rong as mr
+from app.calc import thanso, thanso_mo_rong as mr, thanso_chi_so_ten as cst
 from app.kb import store, thanso_v2 as kb
 from app.kb.loi import L
 from app.luangiai import an_toan as _at
@@ -531,6 +531,8 @@ def _chi_so_nguoi(nguoi: dict, ngay_xem: _dt.date) -> dict:
     cs["dinh_cao"] = thanso.dinh_cao(d, m, y, cs["duong_doi"])
     cs["thu_thach_chinh"] = thanso.thu_thach(d, m, y)["thu_thach_chinh"]
     cs["tuoi"] = ngay_xem.year - y - ((ngay_xem.month, ngay_xem.day) < (m, d))
+    if ten:
+        cs["chi_so_ten"] = cst.chi_so_ten(ten, d, m, y, qu)   # TS-TEN: đam mê ẩn, cân bằng, tư duy, tiềm thức, cầu nối
     return cs
 
 
@@ -697,7 +699,46 @@ def _them_nghiep(muc: list, cs: dict, t: str, so_nhac: dict):
             muc.append({"loai": "bai_hoc_nghiep", "so": s, "noi_dung": n, **kb.meta_phu()})
 
 
+# TS-TEN: câu nhắc đúng tên chỉ số → mục số của chính người hỏi (cụm dài, không bắt "cân bằng" / "câu nói" đời thường).
+_TS_TEN = [(r"dam me an|bang cuong do", "dam_me_an"), (r"so can bang", "can_bang"), (r"tu duy ly tri", "tu_duy"),
+           (r"tiem thuc", "tiem_thuc"), (r"so cau noi", "cau_noi")]
+
+
+def _them_chi_so_ten(muc: list, cs: dict, t: str):
+    cst_ = cs.get("chi_so_ten")
+    if not cst_:
+        return
+    for mau, khoi in _TS_TEN:
+        if not re.search(mau, t):
+            continue
+        if khoi == "dam_me_an":
+            for so in cst_["dam_me_an"][:2] if len(cst_["dam_me_an"]) <= 2 else []:
+                n = kb.nghia_ten("dam_me_an", so)
+                if n:
+                    muc.append({"loai": "chi_so_ten", "khoi": khoi, "so": so, **kb.meta_ten(),
+                                "noi_dung": L("tsq.ten.dam_me", "Đam mê ẩn của bạn là số {so} (chữ số lặp nhiều nhất trong tên): {x} "
+                                              "Mặt dễ lệch: {t} Gợi ý: {g}", so=so, x=n["xu_huong"], t=n["mat_toi"], g=n["goi_y"])})
+            continue
+        if khoi == "cau_noi":
+            cot = cs.get("duong_doi"), cs.get("su_menh")
+            so = cst_["cau_noi_dd_sm"]
+            n = kb.nghia_ten("cau_noi", so)
+            if n and None not in cot:
+                muc.append({"loai": "chi_so_ten", "khoi": khoi, "so": so, **kb.meta_ten(),
+                            "noi_dung": L("tsq.ten.cau_noi", "Số cầu nối giữa Đường đời {a} và Sứ mệnh {b} là {so}: {y} Gợi ý: {g}",
+                                          a=cot[0], b=cot[1], so=so, y=n["y_nghia"], g=n["goi_y"])})
+            continue
+        so = cst_[khoi]
+        n = kb.nghia_ten(khoi, so)
+        if n:
+            ten = kb.giai_thich_ten()[khoi]["ten"]
+            muc.append({"loai": "chi_so_ten", "khoi": khoi, "so": so, **kb.meta_ten(),
+                        "noi_dung": L("tsq.ten.chung", "{ten} của bạn là số {so}: {x} Mặt dễ lệch: {t} Gợi ý: {g}",
+                                      ten=ten, so=so, x=n["xu_huong"], t=n["mat_toi"], g=n["goi_y"])})
+
+
 def _them_phu(muc: list, cs: dict, t: str, lv: str, so_nhac: dict):
+    _them_chi_so_ten(muc, cs, t)
     if "ngay_sinh" in so_nhac or re.search(r"sinh ngay|tai nang|nang khieu|so ngay sinh", t):
         d = so_nhac.get("ngay_sinh")
         n = kb.nghia_phu("ngay_sinh", d) if d else None
@@ -985,6 +1026,9 @@ def goi_bang_chung(pl: dict, nguoi: dict, nguoi_kia: dict | None, ngay_xem: _dt.
         muc.insert(0, {"loai": "giai_thich", "ma": "khong_noi_chac", "tieu_de": L("tsq.hoi.tieu_khong_noi_chac", "Điều con số nói được"),
                        "noi_dung": f"{cykb.mau('khong_noi_chac')} {cykb.mau('thanso_dau')}",
                        "source_id": "thanso_pitago", "school_id": "pitago"})
+    # TS-TEN: câu hỏi nhắc đúng tên chỉ số phụ → số của chính người hỏi đứng đầu (trả lời trước, chân dung sau).
+    if ten_ := [m for m in muc if m.get("loai") == "chi_so_ten"]:
+        muc[:] = ten_ + [m for m in muc if m.get("loai") != "chi_so_ten"]
     ma_luu_y = (LUU_Y_THEO_LV.get(lv) or ("thoi_diem" if pl["y_dinh"] == "thoi_diem" else None)
                 or ("quyet_dinh" if pl["y_dinh"] == "quyet_dinh" else None))
     if dt_ == "con":

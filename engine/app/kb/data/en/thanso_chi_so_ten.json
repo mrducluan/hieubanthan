@@ -1,0 +1,71 @@
+{
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source": {
+  "ten": "Modern Pythagorean numerology — name-based numbers (editorial draft)",
+  "luu_y": "AI draft in the modern Western numerology tradition; no text copied from in-copyright books. Awaiting review."
+ },
+ "giai_thich": {
+  "dam_me_an": {"ten": "Hidden passion", "cach_tinh": "The digit that appears most often when each letter of your full name is turned into a number.", "doc": "A skill you keep coming back to, even when nobody asks."},
+  "can_bang": {"ten": "Balance number", "cach_tinh": "Add the first letter of each part of your name and reduce to 1–9.", "doc": "How you get your footing back when things get hard."},
+  "tu_duy": {"ten": "Rational thought", "cach_tinh": "The number of the name you go by (from your profile; otherwise the first name, or the last word of a Vietnamese name) plus your birth-day number, reduced.", "doc": "How you think when a decision has to be made."},
+  "tiem_thuc": {"ten": "Subconscious self", "cach_tinh": "Nine minus the count of digits 1–9 missing from your name.", "doc": "Your first reaction when caught off guard: how steady, how rattled."},
+  "cau_noi": {"ten": "Bridge number", "cach_tinh": "The difference between two core numbers (master numbers taken at their root: 11 as 2, 22 as 4, 33 as 6).", "doc": "A concrete habit that helps two sides of you stop pulling apart."}
+ },
+ "dam_me_an": {
+  "1": {"xu_huong": "Often described as the one who steps up first and cannot sit still while a task has no owner.", "mat_toi": "Taking jobs on just to avoid waiting, then ending up working alone.", "goi_y": "This week, hand a task fully to someone else and do not redo it for them."},
+  "2": {"xu_huong": "Often described as tuning in to the mood of a group and taking on the peacemaker role.", "mat_toi": "Carrying everyone's feelings and saying yes before thinking it through.", "goi_y": "When someone asks a favour, answer 'let me check tonight' instead of agreeing on the spot."},
+  "3": {"xu_huong": "Often described as telling stories, writing, drawing or joking whenever there is a chance.", "mat_toi": "Starting many fun things at once and finishing few.", "goi_y": "Pick one unfinished thing and complete it before starting something new."},
+  "4": {"xu_huong": "Often described as loving to organise, make lists and fix things so they run smoothly.", "mat_toi": "Getting annoyed when others do it differently.", "goi_y": "Let one small household task run someone else's way for a whole week."},
+  "5": {"xu_huong": "Often described as loving to travel, try things and meet new people; feeling boxed in when every day is the same.", "mat_toi": "Leaving something that works just because it feels dull.", "goi_y": "Add something new to what you already do (a course, a different route) instead of changing everything."},
+  "6": {"xu_huong": "Often described as looking after family, fixing up the home and making things look good.", "mat_toi": "Doing for others what they could do themselves.", "goi_y": "Ask 'do you want me to help?' before stepping in."},
+  "7": {"xu_huong": "Often described as reading, digging to the root of things and needing time alone to think.", "mat_toi": "Analysing for so long that nothing gets started.", "goi_y": "Set a deadline for researching a topic; when it arrives, try the first step."},
+  "8": {"xu_huong": "Often described as noticing money, efficiency and who decides what in a group.", "mat_toi": "Measuring everything by results and forgetting to ask how people feel.", "goi_y": "In one meeting, ask a quiet person's view before deciding."},
+  "9": {"xu_huong": "Often described as helping strangers, caring about the common good and being moved by unfairness.", "mat_toi": "Giving until worn out before noticing.", "goi_y": "List three ways you are helping people this week and drop one that is not yours to carry."}
+ },
+ "can_bang": {
+  "1": {"xu_huong": "When things get hard, the usual suggestion is to step forward and say clearly what you want.", "mat_toi": "Arguing to win rather than to solve.", "goi_y": "Before replying to someone you are at odds with, write one line: what do I need from this?"},
+  "2": {"xu_huong": "When things get hard, the usual suggestion is a quiet one-to-one talk, gentle and not confrontational.", "mat_toi": "Giving way so often that the real issue never gets discussed.", "goi_y": "Book a private 15-minute talk and say exactly one thing you need."},
+  "3": {"xu_huong": "When things get hard, the usual suggestion is to talk it out, write it out, find something light to ease the weight.", "mat_toi": "Joking it away until the same issue comes back.", "goi_y": "Write a few lines about what is bothering you before telling anyone."},
+  "4": {"xu_huong": "When things get hard, the usual suggestion is to break the work into small steps and plan.", "mat_toi": "Going rigid and seeing only one right way.", "goi_y": "When overwhelmed, split the task into three small steps and do only the first today."},
+  "5": {"xu_huong": "When things get hard, the usual suggestion is a short change of scene, then coming back.", "mat_toi": "Walking away for good instead of taking a break.", "goi_y": "Take a 20-minute walk and come back to the talk, rather than deciding while heated."},
+  "6": {"xu_huong": "When things get hard, the usual suggestion is to lean on family and accept help instead of carrying it alone.", "mat_toi": "Making sure everyone else is fine first and leaving yourself for last.", "goi_y": "Tell one family member exactly one thing you need help with this week."},
+  "7": {"xu_huong": "When things get hard, the usual suggestion is to step back alone, think it through, then speak.", "mat_toi": "Staying silent so long that others guess wrong.", "goi_y": "Say 'I need a day to think, I will talk tomorrow' instead of going quiet."},
+  "8": {"xu_huong": "When things get hard, the usual suggestion is to focus on what needs doing and who does it, letting feelings lead less.", "mat_toi": "Turning hard and giving orders when the other person needs to be heard.", "goi_y": "In a tense moment, ask the other person one question before proposing a fix."},
+  "9": {"xu_huong": "When things get hard, the usual suggestion is to look at the bigger picture and understand why the other person acted that way.", "mat_toi": "Forgiving so fast that what needed fixing never gets fixed.", "goi_y": "Write down what needs to change before letting it go."}
+ },
+ "tu_duy": {
+  "1": {"xu_huong": "Often described as deciding fast, working out your own way and rarely asking others.", "mat_toi": "Deciding in a hurry and missing what others know.", "goi_y": "On big matters, ask one person before you settle it."},
+  "2": {"xu_huong": "Often described as thinking through conversation and weighing everyone's view before choosing.", "mat_toi": "Waiting for agreement so long that the moment passes.", "goi_y": "Set a deadline for gathering opinions; when it comes, choose yourself."},
+  "3": {"xu_huong": "Often described as thinking out loud, on paper or with sketches.", "mat_toi": "Many good ideas, jumping from one to the next.", "goi_y": "Write the options down and cross them out one by one until one is left."},
+  "4": {"xu_huong": "Often described as thinking step by step, needing data and a clear plan.", "mat_toi": "Stalling when information is missing and avoiding trial runs.", "goi_y": "Pick something without full data and take one small step you can still adjust."},
+  "5": {"xu_huong": "Often described as quick, flexible thinking that likes to try and then correct.", "mat_toi": "Changing course midway so others struggle to follow.", "goi_y": "When you change your mind, tell the people working with you the same day."},
+  "6": {"xu_huong": "Often described as thinking about what is good for everyone involved.", "mat_toi": "Choosing what others want over what is right.", "goi_y": "Before choosing, write privately: if it were only up to me, what would I pick?"},
+  "7": {"xu_huong": "Often described as deep thinking that digs to the root and trusts its own analysis.", "mat_toi": "Thinking without reaching a decision; finding opposing views hard to take.", "goi_y": "Ask someone to challenge your plan before acting on it."},
+  "8": {"xu_huong": "Often described as thinking in terms of efficiency: what it costs, what it returns.", "mat_toi": "Missing what cannot be measured in money or numbers.", "goi_y": "Add a line for 'effect on other people' to your list of pros and cons."},
+  "9": {"xu_huong": "Often described as thinking about the big picture and what helps many people.", "mat_toi": "Skipping the practical details that need to come first.", "goi_y": "For one big idea, write three concrete things you can do this month."},
+  "11": {"xu_huong": "Often described as thinking by intuition, sensing what others have not said; a stronger form of 2.", "mat_toi": "Trusting a hunch over the facts, then worrying because nothing is certain.", "goi_y": "Write the hunch down, then find one fact to test it before deciding."},
+  "22": {"xu_huong": "Often described as thinking in large, long-range, structured plans; a stronger form of 4.", "mat_toi": "Setting plans too big to carry and postponing until conditions are perfect.", "goi_y": "Cut the big plan into the part you can do in 30 days and start that part."}
+ },
+ "tiem_thuc": {
+  "1": {"xu_huong": "Described as easily thrown when surprised, needing someone to help take stock.", "mat_toi": "Reacting before the situation is clear.", "goi_y": "When something unexpected happens, wait a full 10 minutes before replying."},
+  "2": {"xu_huong": "Described as getting anxious when surprised and asking many people at once.", "mat_toi": "Hearing so many opinions that things get more confusing.", "goi_y": "When something is urgent, ask only the one person you trust most."},
+  "3": {"xu_huong": "Described as reacting strongly at first and needing time to settle.", "mat_toi": "Saying things you have not thought through while caught off guard.", "goi_y": "Keep a ready line for surprises: 'give me a moment, please'."},
+  "4": {"xu_huong": "Described as getting caught up in what is right in front of you when trouble comes, needing to check priorities.", "mat_toi": "Handling small things while the main issue waits.", "goi_y": "When trouble comes, write the one most important thing to deal with first."},
+  "5": {"xu_huong": "Described as reacting flexibly but sometimes scattering when many things land at once.", "mat_toi": "Doing several things at once and finishing none.", "goi_y": "When work piles up, pick two things to do first and update people on the rest."},
+  "6": {"xu_huong": "Described as thinking first of family and loved ones when something happens.", "mat_toi": "Forgetting to look after yourself in the rush.", "goi_y": "In a crisis, keep your own meal and sleep times as usual."},
+  "7": {"xu_huong": "Described as fairly calm when surprised, analysing before acting.", "mat_toi": "Looking so composed that others think you do not care.", "goi_y": "Say one sentence so the person beside you knows what you are thinking."},
+  "8": {"xu_huong": "Described as steady when things happen, usually stepping in to organise.", "mat_toi": "Taking all the hard parts and tiring without saying so.", "goi_y": "When you take charge of something urgent, hand at least one part to someone else."},
+  "9": {"xu_huong": "Described as having many ways to cope and rarely rattled by surprises.", "mat_toi": "Being confident enough to overlook small warning signs.", "goi_y": "After each urgent episode, note one thing you nearly missed."}
+ },
+ "cau_noi": {
+  "0": {"y_nghia": "The two numbers share a root, so there is no gap to bridge — these two sides of you usually pull in the same direction.", "goi_y": "Watch the flip side of the two being alike: you may miss other angles, so ask someone who thinks very differently before big decisions."},
+  "1": {"y_nghia": "The gap is bridged by deciding for yourself: choosing a direction and stepping up.", "goi_y": "This week, decide one small thing you have been waiting for permission on."},
+  "2": {"y_nghia": "The gap is bridged by patience and listening: letting both sides finish before choosing.", "goi_y": "Before deciding what you are torn on, write down the reasons on both sides."},
+  "3": {"y_nghia": "The gap is bridged by saying it out loud: what you think and what you need.", "goi_y": "Tell one person plainly something you want them to understand about you."},
+  "4": {"y_nghia": "The gap is bridged by steady routine: a little, consistently.", "goi_y": "Set one small task to do at the same time every day for two weeks."},
+  "5": {"y_nghia": "The gap is bridged by flexibility: trying another way when the old one no longer fits.", "goi_y": "Change how you do one familiar task that feels stuck."},
+  "6": {"y_nghia": "The gap is bridged by responsibility with limits: caring for others while keeping a share for yourself.", "goi_y": "Write down one task you are doing for someone else and hand it back."},
+  "7": {"y_nghia": "The gap is bridged by time alone to understand what you really want.", "goi_y": "Spend one phone-free session writing what you want from the coming year."},
+  "8": {"y_nghia": "The gap is bridged by setting a clear goal and owning the result.", "goi_y": "Write one measurable goal for the next three months and tell one person."}
+ }
+}
