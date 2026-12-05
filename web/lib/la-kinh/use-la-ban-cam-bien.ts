@@ -39,6 +39,8 @@ export function useLaBanCamBien() {
   const [pha, setPha] = useState<PhaCamBien>("nghi");
   const [doSong, setDoSong] = useState<number | null>(null);
   const [nghieng, setNghieng] = useState(false);
+  /** LV-1: độ nghiêng máy (beta trước–sau, gamma trái–phải, độ nguyên) — chỉ để vẽ bọt thuỷ ở màn hình đo. */
+  const [bot, setBot] = useState<{ b: number; g: number } | null>(null);
   const [tienDo, setTienDo] = useState(0);
   const [loi, setLoi] = useState<LoiCamBien | null>(null);
 
@@ -49,7 +51,7 @@ export function useLaBanCamBien() {
   const thu = useRef<DangThu | null>(null);
   const cuoi = useRef<MauGiaiMa | null>(null);   // sự kiện mới nhất (kể cả nghiêng)
   const gan = useRef<number[]>([]);
-  const daVe = useRef<{ luc: number; do: number | null; nghieng: boolean }>({ luc: -Infinity, do: null, nghieng: false });
+  const daVe = useRef<{ luc: number; do: number | null; nghieng: boolean; b: number; g: number }>({ luc: -Infinity, do: null, nghieng: false, b: 0, g: 0 });
 
   const datPha = useCallback((p: PhaCamBien) => { phaRef.current = p; if (conSong.current) setPha(p); }, []);
 
@@ -66,7 +68,7 @@ export function useLaBanCamBien() {
       t.xong(ketQua(t));
     }
     datPha("nghi");
-    if (conSong.current) { setTienDo(0); setNghieng(false); }
+    if (conSong.current) { setTienDo(0); setNghieng(false); setBot(null); }
   }, [datPha]);
 
   const dung = useCallback(() => ngat(() => null), [ngat]);
@@ -80,7 +82,7 @@ export function useLaBanCamBien() {
   const batDau = useCallback(async (): Promise<boolean> => {
     ngat(() => null);
     const luot = theHe.current;
-    cuoi.current = null; gan.current = []; daVe.current = { luc: -Infinity, do: null, nghieng: false };
+    cuoi.current = null; gan.current = []; daVe.current = { luc: -Infinity, do: null, nghieng: false, b: 0, g: 0 };
     setLoi(null); setDoSong(null);
     if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) { setLoi("khong_la_ban"); return false; }
     const DOE = window.DeviceOrientationEvent as CoXinQuyen;
@@ -119,10 +121,13 @@ export function useLaBanCamBien() {
       const k = kimMuot(gan.current);
       const hien = k == null ? null : doHienThi(k);
       const v = daVe.current, luc = performance.now();
-      if (luc - v.luc < NHIP_VE_MS || (hien === v.do && m.nghieng === v.nghieng)) return;
-      daVe.current = { luc, do: hien, nghieng: m.nghieng };
+      const b = Math.round(typeof sk.beta === "number" && Number.isFinite(sk.beta) ? sk.beta : 0);
+      const g = Math.round(typeof sk.gamma === "number" && Number.isFinite(sk.gamma) ? sk.gamma : 0);
+      if (luc - v.luc < NHIP_VE_MS || (hien === v.do && m.nghieng === v.nghieng && b === v.b && g === v.g)) return;
+      daVe.current = { luc, do: hien, nghieng: m.nghieng, b, g };
       if (hien != null) setDoSong(hien);
       setNghieng(m.nghieng);
+      setBot({ b, g });
     };
     const khiAn = () => { if (document.hidden) ngat(() => null); };
     const cho = window.setTimeout(() => {
@@ -172,7 +177,7 @@ export function useLaBanCamBien() {
     });
   }, [ngat, datPha]);
 
-  return { pha, doSong, nghieng, tienDo, loi, batDau, giuYen, dung };
+  return { pha, doSong, nghieng, bot, tienDo, loi, batDau, giuYen, dung };
 }
 
 export type TrangThaiCamBien = ReturnType<typeof useLaBanCamBien>;

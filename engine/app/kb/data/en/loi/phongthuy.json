@@ -311,5 +311,16 @@
  "pt.c3.gy.cua_hop_trach": "Front door: currently faces {h} ({dn}) — a good direction for this house; keep it, and keep the entrance bright and tidy",
  "pt.hai_cung.cung_nhom": "You are both in the {nhom} group, so you share all four good directions ({ds}). Face the main door and living room toward the best direction of the main earner; for a shared bed, pick a direction that is good for both.",
  "pt.hai_cung.khac_nhom": "You are in different groups ({a} and {b}), so there is no good direction you share. The common practice: the main door follows the person who anchors the household (the one at home most, or whose name is on the house); private rooms, desks and single beds follow each person. No layout is perfect for both, and this says nothing about whether two people get along.",
- "pt.hai_cung.luu_y": "Birth year only: if you were born before Li Chun (around 3–5 February), enter the previous year."
+ "pt.hai_cung.luu_y": "Birth year only: if you were born before Li Chun (around 3–5 February), enter the previous year.",
+ "pt.do.luu_y_toa": "Magnetic declination has been worked out for where you are standing (using the world magnetic model). Stand at the front door with your back to the house, hold the phone flat, and keep away from cars, steel posts and speakers.",
+ "pt.lt.bac_that": "true north (map)",
+ "pt.lt.bac_tu": "magnetic north (compass, luopan)",
+ "pt.lt.dong": "East",
+ "pt.lt.tay": "West",
+ "pt.lt.trung": "Where you are standing, magnetic north is almost the same as true north ({d}° apart) — compass and map give the same result.",
+ "pt.lt.lech": "Where you are standing, the compass needle points {d}° {phia} of true north. Measured from {bac_khac}, the home faces {do_khac}° ({huong_khac}, mountain {son_khac}).",
+ "pt.lt.doi_son": " The two readings fall in TWO DIFFERENT mountains ({son} ↔ {son_khac}) — a traditional luopan reads magnetic north, a map or satellite image uses true north; for Flying Stars, keep one reference for every reading.",
+ "pt.lt.doi_huong": " The two readings even differ in the 8 directions ({huong} ↔ {huong_khac}) — measure again at a few points before you settle.",
+ "pt.lt.gan_cuc": " You are close to the magnetic pole: a compass can no longer be trusted, so take the direction from a map.",
+ "pt.lt.het_han": " The magnetic model covers 2025–2030; outside that window the declination is only approximate."
 }

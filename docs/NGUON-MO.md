@@ -52,3 +52,8 @@ Smith vẽ, A. E. Waite chỉ đạo; phạm vi công cộng: VN đời tác gi�
 mục `rider-waite-small-jpeg` (Public Domain Mark 1.0), thu về 360 px, webp. **Không** dùng bản tô màu lại năm 1971 của
 U.S. Games Systems (còn bản quyền) hay bộ "Universal / Radiant Waite". Nếu có khiếu nại: đổi sang nét đen trắng trong sách
 *The Pictorial Key to the Tarot* (1910, Project Gutenberg #43548) — chỉ cần thay tệp ảnh, mã không đổi.
+
+**Mô hình Từ trường Thế giới WMM2025 (LECH-TU, 2026-12-05)** — `engine/app/calc/data/wmm_2025.cof`: tệp hệ số WMM.COF của
+NOAA NCEI + BGS (công trình của chính phủ Mỹ — phạm vi công cộng), hiệu lực 2025.0–2030.0. Thuật toán tự cài trong
+`calc/tu_truong.py` theo báo cáo kỹ thuật WMM. Oracle: số mẫu trong tài liệu gói pygeomag 1.1.0 (MIT) — chỉ đọc số, không
+chạy, không cài. Năm 2030 cần thay tệp WMM2030 + chạy lại `tests/test_tu_truong.py` (mốc Seattle đổi theo tài liệu mới).
