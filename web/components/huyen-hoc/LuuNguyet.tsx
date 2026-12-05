@@ -1,7 +1,7 @@
 "use client";
 // TV-LN — lưu nguyệt (hạn từng tháng) theo phái người dùng chọn. Engine tính hết (cung tháng, sao, tứ hoá tháng,
 // quan hệ với đại hạn/lưu niên/tiểu hạn, cung tháng theo cả 5 phái); web chỉ hiển thị và cho chọn tháng.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarRange, MessageCircleQuestion, MousePointerClick } from "lucide-react";
 import type { LuuNguyetOutputT } from "@/app/api/tuvi/schema";
 import { Button } from "@/components/ui/button";
@@ -22,8 +22,9 @@ function tenThang(t: LuuNguyetOutputT["thang"][number], c: ChuLN["c"]) {
   return `${c("ln.thang", { thang: String(t.thang) })}${t.nhuan ? c("ln.nhuan") : ""}${t.phan === "nua_dau" ? c("ln.nua_dau") : t.phan === "nua_sau" ? c("ln.nua_sau") : ""}`;
 }
 
-export function LuuNguyet({ d, onChonCung, onHoi }: {
+export function LuuNguyet({ d, onChonCung, onHoi, chonNgoai }: {
   d: LuuNguyetOutputT; onChonCung: (chi: string) => void; onHoi: (cau: string) => void;
+  chonNgoai?: { chiSo: number; lan: number } | null;
 }) {
   const homNay = homNayVN();
   const tv = useChuTuVi();
@@ -32,6 +33,11 @@ export function LuuNguyet({ d, onChonCung, onHoi }: {
   const ts = (x: string) => ten("sao", x);
   const macDinh = Math.max(0, d.thang.findIndex((t) => t.tu <= homNay && homNay <= t.den));
   const [i, setI] = useState(macDinh);
+  const chiSoNgoai = chonNgoai?.chiSo;
+  const lanNgoai = chonNgoai?.lan;
+  useEffect(() => {
+    if (typeof chiSoNgoai === "number") setI(chiSoNgoai);
+  }, [chiSoNgoai, lanNgoai]);
   const t = d.thang[Math.min(i, d.thang.length - 1)];
   const cacPhai = Object.entries(d.so_sanh_phai);
   if (!t) return null;

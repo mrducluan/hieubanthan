@@ -51,14 +51,17 @@ const CHI_DANH_SACH = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ"
 
 export function BanDoTuVi({
   laSo,
+  duLieu,
   coBaoCao = true,
   onChonCung,
 }: {
   laSo: ChartInputVao;
+  duLieu?: BD | null;
   coBaoCao?: boolean;
   onChonCung?: (chi: string) => void;
 }) {
-  const { data } = usePost<BD>("/api/tuvi/ban-do", { la_so: laSo });
+  const { data: tuTai } = usePost<BD>("/api/tuvi/ban-do", duLieu === undefined ? { la_so: laSo } : null);
+  const data = duLieu !== undefined ? duLieu : tuTai;
   if (!data?.o?.length) return null;
   return (
     <TenHienProvider ten={[data.ten_hien]}>
