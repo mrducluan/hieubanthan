@@ -289,3 +289,44 @@ test("LECH-TU: chốt hướng → 'Tính độ lệch từ' gửi vị trí đ�
   expect(h!.huong_do).toBeGreaterThan(189);                     // hồ sơ nhà lưu số theo gốc bắc vừa chọn
   expect(JSON.stringify(await page.evaluate(() => ({ ...localStorage })))).not.toContain("76.9");   // không lưu vị trí
 });
+
+test.describe("LV-1 điện thoại: màn hình la bàn toàn màn hình", () => {
+  test.use({ viewport: { width: 412, height: 839 }, hasTouch: true, isMobile: true });
+
+  test("ngắm mở màn hình đo (bọt thuỷ theo độ nghiêng) → đo xong tự đóng, phiếu đo hiện trong trang; Esc / nút đóng dừng cảm biến", async ({ page, context }) => {
+    await context.grantPermissions(["accelerometer", "gyroscope", "magnetometer"]);
+    const o = await moTrang(page);
+    await ban(page, [190, 190.2, 189.9], { beta: 2, gamma: 1 });
+    await expect(async () => {
+      if ((await o.getAttribute("data-pha")) !== "ngam") await o.getByTestId("la-ban-bat-dau").click({ timeout: 2_000 });
+      await expect(o).toHaveAttribute("data-pha", "ngam", { timeout: 1_500 });
+    }).toPass();
+    const man = page.getByTestId("man-do");
+    await expect(man).toBeVisible();
+    await expect(man.getByTestId("man-do-so")).toContainText("190");
+    await expect(man.getByTestId("man-do-so")).toContainText("Đinh");
+    await expect(man.getByTestId("bot-thuy")).toHaveAttribute("data-muc", "phang");
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");   // trang sau không cuộn
+    await ban(page, [190], { beta: 14, gamma: -6 });
+    await expect(man.getByTestId("bot-thuy")).toHaveAttribute("data-muc", "vua");
+    await ban(page, [190], { beta: 75 });
+    await expect(man.getByTestId("bot-thuy")).toHaveAttribute("data-muc", "lech");
+    await expect(man.getByTestId("la-ban-giu-yen")).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(man).toHaveCount(0);
+    await expect(o).toHaveAttribute("data-pha", "nghi");
+
+    await ban(page, [133, 133.2], { beta: 1, gamma: 0 });
+    await expect(async () => {
+      if ((await o.getAttribute("data-pha")) !== "ngam") await o.getByTestId("la-ban-bat-dau").click({ timeout: 2_000 });
+      await expect(o).toHaveAttribute("data-pha", "ngam", { timeout: 1_500 });
+    }).toPass();
+    await expect(man.getByTestId("la-ban-giu-yen")).toBeEnabled();
+    await man.getByTestId("la-ban-giu-yen").click();
+    const phieu = o.getByTestId("phieu-do");
+    await expect(phieu).toBeVisible({ timeout: 20_000 });
+    await expect(man).toHaveCount(0);
+    await expect(phieu.getByTestId("phieu-do-so")).toContainText("Đông Nam");
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+  });
+});

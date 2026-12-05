@@ -162,14 +162,18 @@ def _khoi_lech_tu(do_chinh: float, toa_do: tuple[float, float], bac: str) -> dic
     doi_son, doi_huong = a["son_huong"] != b["son_huong"], a["huong"] != b["huong"]
     bac_khac = L("pt.lt.bac_that", "bắc thật (bản đồ)") if bac == "tu" else L("pt.lt.bac_tu", "bắc từ (la bàn, la kinh)")
     from app.kb import ten  # noqa: PLC0415
-    kw = {"d": abs(d), "phia": L("pt.lt.dong", "Đông") if d > 0 else L("pt.lt.tay", "Tây"), "bac_khac": bac_khac,
-          "do_khac": b["do_huong"], "huong": ten.ten("huong", a["huong"]), "huong_khac": ten.ten("huong", b["huong"]),
-          "son": ten.ten("son", a["son_huong"]), "son_khac": ten.ten("son", b["son_huong"])}
-    loi = L("pt.lt.trung", LOI_LECH_TU["trung"], **kw) if abs(d) < 0.5 else L("pt.lt.lech", LOI_LECH_TU["lech"], **kw)
+    phia = L("pt.lt.dong", "Đông") if d > 0 else L("pt.lt.tay", "Tây")
+    hg, hk_ = ten.ten("huong", a["huong"]), ten.ten("huong", b["huong"])
+    sg, sk = ten.ten("son", a["son_huong"]), ten.ten("son", b["son_huong"])
+    if abs(d) < 0.5:
+        loi = L("pt.lt.trung", LOI_LECH_TU["trung"], d=abs(d))
+    else:
+        loi = L("pt.lt.lech", LOI_LECH_TU["lech"], d=abs(d), phia=phia, bac_khac=bac_khac, do_khac=b["do_huong"],
+                huong_khac=hk_, son_khac=sk)
     if doi_huong:
-        loi += L("pt.lt.doi_huong", LOI_LECH_TU["doi_huong"], **kw)
+        loi += L("pt.lt.doi_huong", LOI_LECH_TU["doi_huong"], huong=hg, huong_khac=hk_)
     elif doi_son:
-        loi += L("pt.lt.doi_son", LOI_LECH_TU["doi_son"], **kw)
+        loi += L("pt.lt.doi_son", LOI_LECH_TU["doi_son"], son=sg, son_khac=sk)
     if t["gan_cuc_tu"]:
         loi += L("pt.lt.gan_cuc", LOI_LECH_TU["gan_cuc"])
     if t["ngoai_hieu_luc"]:
