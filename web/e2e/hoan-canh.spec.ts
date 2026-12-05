@@ -114,3 +114,21 @@ test("HC-2c: có \"Đã ly hôn, ly thân\" và \"Goá\"; máy đã lưu \"Đã 
   await tt.selectOption("goa");
   await expect(tt.locator('option[value="tung_ket_hon"]')).toHaveCount(0);
 });
+
+test("HC-2e: Chân dung tổng hợp gửi kèm điều tự khai, chương Công việc & tiền có dòng \"Với bạn lúc này\"", async ({ page }) => {
+  await napHoSo(page, { ...HO_SO_MAU, tinh_trang: "doc_than", cong_viec: "tim_viec" });
+  const [req, res] = await Promise.all([
+    page.waitForRequest((r) => r.url().endsWith("/api/chan-dung") && r.method() === "POST"),
+    page.waitForResponse((r) => r.url().endsWith("/api/chan-dung")),
+    page.goto("/chan-dung"),
+  ]);
+  const ls = req.postDataJSON().la_so;
+  expect([ls.tinh_trang, ls.cong_viec]).toEqual(["doc_than", "tim_viec"]);
+  expect(res.status()).toBe(200);
+  const bc = await res.json();
+  expect(JSON.stringify(bc)).not.toContain("tim_viec");          // đầu ra không mang giá trị đã khai
+  type C = { ma: string; loi_hoan_canh?: { ma_mau?: string } };
+  const cv = (bc.chuong as C[]).find((c) => c.ma === "cong_viec_tien");
+  expect(cv?.loi_hoan_canh).toBeTruthy();
+  expect(cv?.loi_hoan_canh?.ma_mau).toBeUndefined();
+});
