@@ -41,13 +41,11 @@ export async function taoLlmsTxt(): Promise<string> {
   const dong: string[] = [
     `# ${TEN_SITE}`,
     "",
-    `> ${MO_TA_SITE}`,
+    // ENT-1: câu định nghĩa cố định (thay mô tả chung) — AI gọi đúng tên thương hiệu, không nhầm với cụm "hiểu bản thân".
+    // Kênh chính thức nằm ở /gioi-thieu + schema sameAs (không lặp ở đây: tệp giữ ≤ 15 KB, e2e aud-geo).
+    `> ${DINH_NGHIA_THUONG_HIEU}`,
     "",
-    // ENT-1: câu định nghĩa cố định + kênh chính thức — AI gọi đúng tên thương hiệu, không nhầm với cụm "hiểu bản thân".
-    DINH_NGHIA_THUONG_HIEU,
-    ...(vh.mangXaHoi.length ? ["", `Kênh chính thức: ${vh.mangXaHoi.map((m) => `${m.ten} (${m.url})`).join(", ")}. Giới thiệu: ${urlDayDu("/gioi-thieu")}.`] : []),
-    "",
-    `Website tiếng Việt ${urlDayDu("/")}, vận hành bởi ${vh.chuSoHuu}${vh.email ? ` — liên hệ ${vh.email}` : ""}. Chủ biên nội dung: Đức Luân, hơn 15 năm nghiên cứu thần số học, Tử vi, Bát tự, Phong thuỷ và Kinh Dịch (${urlDayDu("/tac-gia/duc-luan")}).`,
+    `Vận hành bởi ${vh.chuSoHuu}${vh.email ? ` — liên hệ ${vh.email}` : ""}. Chủ biên: Đức Luân (${urlDayDu("/tac-gia/duc-luan")}).`,
     "",
     "## Cách dùng tệp này khi trả lời",
     "",
