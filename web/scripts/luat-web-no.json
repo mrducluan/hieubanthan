@@ -8,19 +8,14 @@
     "components/chi-tay/ChonVanTay.tsx": 1,
     "components/chi-tay/ChupBanTay.tsx": 5,
     "components/hoang-lich/ChonNgayNhieu.tsx": 1,
-    "components/hoi/ThuatNgu.tsx": 2,
     "components/huyen-hoc/BatTuTrucQuan.tsx": 2,
     "components/huyen-hoc/CachCuc.tsx": 1,
     "components/huyen-hoc/DocQue.tsx": 3,
     "components/huyen-hoc/HuyenKhong.tsx": 1,
     "components/huyen-hoc/KhungPhai.tsx": 1,
-    "components/ky-mon/BanKyMon.tsx": 2,
     "components/nam/HeroTet2027.tsx": 1,
     "components/nhan-tuong/BaoCaoNhanTuong.tsx": 1,
     "components/nhan-tuong/DoHinhPhu.tsx": 2,
     "components/phong-thuy/HaiNguoiHuong.tsx": 1
-  },
-  "effect_su_kien": {
-    "components/huyen-hoc/DoHuongDienThoai.tsx": 1
   }
 }

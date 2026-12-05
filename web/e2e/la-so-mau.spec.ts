@@ -14,7 +14,7 @@ test("mục lục 6 lá → lá Mệnh vô chính diệu: lá số SVG, 7 bướ
   await expect(buoc.nth(3)).toContainText("Minh châu xuất hải");
   const nut = buoc.nth(0).locator("button[data-thuat-ngu]").first();
   await nut.click();
-  await expect(buoc.nth(0).getByRole("tooltip")).toBeVisible();
+  await expect(page.getByRole("tooltip")).toBeVisible();   // portal vào body
   await page.getByTestId("cta-la-so").getByRole("link", { name: "Xem lá số của bạn" }).click();
   await expect(page).toHaveURL(/\/tu-vi$/);
 });

@@ -24,3 +24,14 @@ test("coHan", () => {
   assert.equal(coHan("Thiên Y 天乙"), true);
   assert.equal(coHan("Thiên Y"), false);
 });
+
+test("CJK Ext-B+ và dấu câu CJK liên tiếp kề chữ Hán vẫn gom vào đoạn Hán; dấu đứng một mình giữ đoạn Việt", () => {
+  assert.deepEqual(tachHan("「世爲己。」"), [{ chu: "「世爲己。」", han: true }]);
+  assert.deepEqual(tachHan("Sách 《𠀀字》 ghi."), [
+    { chu: "Sách ", han: false },
+    { chu: "《𠀀字》", han: true },
+    { chu: " ghi.", han: false },
+  ]);
+  assert.equal(coHan("𠀀"), true);
+  assert.deepEqual(tachHan("Chỉ có dấu「」không có Hán"), [{ chu: "Chỉ có dấu「」không có Hán", han: false }]);
+});
