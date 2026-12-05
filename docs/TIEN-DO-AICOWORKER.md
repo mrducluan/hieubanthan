@@ -19,6 +19,11 @@ giờ; phiên nào cần thì hỏi thẳng GitHub (danh sách PR, check run c�
   mục 1, KT-TT6). Không bao giờ ghi "đã thẩm định" khi chuyên gia chưa đọc (EEAT-1).
 - **Không lộ nội bộ** (BM-1): không đường dẫn máy cá nhân, tên máy, tên kho dữ liệu cục bộ trong tệp đưa lên GitHub —
   kể cả trong test.
+- **Harness (bắt buộc từ 2026-12-06)**: trước khi đẩy chạy `bash scripts/harness/truoc-khi-day.sh` (thêm `--build`
+  khi đụng phông / CSS / bố cục gốc, `--e2e` khi đụng giao diện); mô tả PR theo `.github/pull_request_template.md` —
+  mỗi tuyên bố trỏ tới test hoặc số đo, chưa kiểm thì ghi mục "Chưa kiểm được", không viết "sẽ được xác nhận trên CI".
+  Sổ nợ (`web/scripts/luat-web-no.json`, `web/e2e/no-bo-cuc.json`, `web/ngan-sach.json`) chỉ được giảm. Chi tiết:
+  `docs/harness/HARNESS.md`.
 - **Mô tả PR nói đúng phạm vi**: nguồn mới không "giải đáp" một quyết định đang treo nếu sách đó không bàn đúng câu
   hỏi ấy (vd sách phái Tam Hợp về phân kim không phải căn cứ cho ngưỡng kiêm hướng Huyền Không — PT-NG3).
 

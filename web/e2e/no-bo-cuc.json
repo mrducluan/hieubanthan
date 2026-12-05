@@ -1,0 +1,12 @@
+{
+  "_ghi_chu": "Sổ nợ của e2e/cong-bo-cuc.spec.ts (HARNESS đợt 1). Mốc main efa2380, 2026-12-05. Chỉ được giảm. tooltip: hộp giải nghĩa thuật ngữ tràn màn hình — sửa ở PR thay cho #449 (kẹp vào màn hình). vung_cham: nút 'Theo sách xưa / Theo đời sống' (22px) ở /phong-thuy, nút sao trong lá số SVG (23px) ở lá số mẫu.",
+  "ra_ngoai": {},
+  "vung_cham": {
+    "/phong-thuy": 4,
+    "/tu-vi/la-so-mau/menh-vo-chinh-dieu": 5
+  },
+  "tooltip": {
+    "360": "Hộp giải nghĩa thuật ngữ tràn màn hình (~40 chỗ ở lá số mẫu) — sửa ở PR thay cho #449",
+    "390": "Hộp giải nghĩa thuật ngữ tràn màn hình (~36 chỗ ở lá số mẫu) — sửa ở PR thay cho #449"
+  }
+}
