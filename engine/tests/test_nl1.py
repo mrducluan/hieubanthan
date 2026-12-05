@@ -124,6 +124,8 @@ def test_khac_phuc_khong_phai_tang_2():
 def test_nl1b_ba_tu_thuong_khong_con_la_tang_2():
     """Chủ dự án 2026-12-05: "xung khắc", "hao tài", "chịu thiệt" dùng được ở mọi chỗ; "khắc" trần, "hình khắc" vẫn kiểm vị trí."""
     assert nl1.co_tang_2("Dễ xung khắc quan điểm, hao tài hoặc chịu thiệt khi làm miệng.") == []
+    from app.kb import sach_ghi
+    assert "chịu thiệt" not in sach_ghi._CAM_CUM and "sa sút" in sach_ghi._CAM_CUM   # lời tóm sách cũng thôi chặn
     assert kh.kiem_tang_2(_bao(dict(_HOP_DU), tom_tat="Mảng này dễ hao tài, dễ xung khắc và chịu thiệt.")) == []
     assert nl1.co_tang_2("Hai tuổi khắc nhau.") == ["khắc"]
     assert set(nl1.co_tang_2("Sách ghi hình khắc người thân.")) == {"khắc", "hình khắc"}
