@@ -18,7 +18,7 @@ chay() { local ten="$1"; shift; echo "▶ $ten"; if "$@"; then echo "  ✓ $ten"
 
 if co '^engine/'; then
   chay "engine: kiem_pr_kb --diff" bash -c "cd engine && PYTHONPATH=. ../$PY scripts/kiem_pr_kb.py --diff $BASE"
-  chay "engine: test harness" bash -c "cd engine && ../$PY -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_kiem_pr_kb.py"
+  chay "engine: test harness" bash -c "cd engine && ../$PY -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_harness_dong_ho.py tests/test_kiem_pr_kb.py"
 fi
 if co '^(supabase/|web/lib/migration-qt\.ts|docs/VIEC-CUA-ANH\.md)'; then
   chay "supabase: sổ đăng ký migration" python3 supabase/kiem_thu/kiem_dang_ky.py

@@ -9,17 +9,12 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { TRANG } from "./trang-chinh";
 
 const NO = JSON.parse(fs.readFileSync(path.join(__dirname, "no-bo-cuc.json"), "utf8")) as {
   ra_ngoai: Record<string, number>; vung_cham: Record<string, number>; tooltip: Record<string, string>;
 };
 
-// Trang trụ + trang hay vào: chỉ trạng thái ban đầu (không hồ sơ) — nhanh, tất định.
-export const TRANG = [
-  "/", "/than-so", "/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/tarot", "/ky-mon", "/huyen-hoc", "/xem-ngay-tot",
-  "/lich-am", "/blog", "/goi-xem", "/chi-tay", "/chiem-tinh", "/nhan-tuong", "/hop-doi", "/tu-dien", "/hom-nay",
-  "/ban-than", "/quan-ly-nhan-su", "/co-van", "/tu-vi/la-so-mau/menh-vo-chinh-dieu",
-];
 const RONG = [360, 390, 1280];
 const LA_SO_MAU = "/tu-vi/la-so-mau/menh-vo-chinh-dieu";
 

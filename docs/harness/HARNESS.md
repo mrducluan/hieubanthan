@@ -34,7 +34,7 @@ hiệu / mục việc, và mô tả hứa "sẽ được xác nhận trên job e
 Test của chính các cửa: `web/lib/kiem-luat-web.test.mjs`, `web/lib/kiem-ngan-sach.test.mjs`,
 `engine/tests/test_harness_migration.py`, `engine/tests/test_harness_mo_ta_pr.py` — mỗi cửa có ca dựng lại đúng lỗi của PR #449.
 
-Cửa mô tả PR chỉ kiểm CÓ bằng chứng, không kiểm bằng chứng ĐÚNG — phần đó là việc của người soát (đợt 2).
+Cửa mô tả PR chỉ kiểm CÓ bằng chứng, không kiểm bằng chứng ĐÚNG — phần đó là việc của người soát (đợt 2, skill `soat-pr`).
 
 ### Chạy trước khi đẩy
 
@@ -50,15 +50,20 @@ MO_TA=mo_ta.md bash scripts/harness/truoc-khi-day.sh   # thêm kiểm mô tả P
 Lỗi lọt qua CI → (1) viết test dựng lại đúng lỗi, thấy đỏ; (2) viết cửa tổng quát cho loại lỗi đó; (3) đo trên `main`, ghi
 nợ cũ có tên vào sổ; (4) thêm dòng vào bảng trên; (5) nối vào CI và `truoc-khi-day.sh`.
 
-## Đợt 2 — soát độc lập (chưa làm)
+## Đợt 2 — soát độc lập (đang chạy)
 
-Skill `soat-pr` dùng chung hai harness: agent soát mở phiên sạch, chỉ nhận diff + luật, phải thử bác từng tuyên bố bằng
-phép đo; ảnh chụp 390 / 1280px các trang chính làm artifact CI; `docs/harness/LOI-LOT.md` ghi từng lỗi lọt.
+Cửa đợt 1 kiểm được CÓ bằng chứng; đợt 2 lo phần máy không tự kết luận được: bằng chứng có ĐÚNG không, giao diện trông ra sao.
 
-**Đã làm — hook trước `git push`** (Claude Code): `.claude/settings.json` gắn `scripts/harness/hook-truoc-push.sh` vào
-mọi lệnh Bash; lệnh có `git push` → chạy `truoc-khi-day.sh`, đỏ → chặn lượt đẩy (mã 2) và đưa báo cáo lại cho phiên.
-Bỏ qua có chủ ý: thêm `BO_QUA_HARNESS=1` vào lệnh đẩy và ghi lý do ở mục "Chưa kiểm được" của PR. Phiên chưa có
-`engine/.venv` thì cửa engine có thể đỏ vì thiếu môi trường — cài môi trường hoặc bỏ qua kèm lý do.
+| Phần | Tệp | Làm gì |
+| --- | --- | --- |
+| Skill soát PR | `.claude/skills/soat-pr/SKILL.md` | Chạy trong phiên con tách riêng (`context: fork`), chỉ nhận số PR: đọc diff + mô tả, thử BÁC từng tuyên bố bằng phép đo của mình (chạy test được trỏ, lật ngược thay đổi xem test có đỏ không, đo lại số), xem ảnh chụp, đối chiếu luật theo vùng diff đụng. Trả bảng ĐÚNG / SAI / CHƯA ĐO + kết luận merge. Không sửa mã, không đẩy, không bình luận GitHub. AICoworker làm theo cùng các bước bằng tay. |
+| Ảnh chụp trang | `web/e2e/anh-chup.spec.ts` (danh sách trang: `web/e2e/trang-chinh.ts`) | Job `e2e` chụp 23 trang chính ở 390 và 1280px từ đầu trang tới ~6 màn hình (JPEG) + `index.html` hai cột, tải lên artifact `anh-chup-trang` (luôn tải, kể cả khi e2e đỏ; giữ 14 ngày). Không so ảnh — để người soát nhìn thật. |
+| Hook trước `git push` | `.claude/settings.json` → `scripts/harness/hook-truoc-push.sh` | Lệnh Bash có `git push` → chạy `truoc-khi-day.sh`, đỏ → chặn lượt đẩy (mã 2) và đưa báo cáo lại cho phiên. Bỏ qua có chủ ý: `BO_QUA_HARNESS=1` trong lệnh đẩy + ghi lý do ở mục "Chưa kiểm được". Phiên chưa có `engine/.venv` thì cửa engine có thể đỏ vì thiếu môi trường. |
+| Sổ lỗi lọt | `docs/harness/LOI-LOT.md` | Mỗi lỗi lọt qua CI một dòng: vì sao không thấy, cửa nào được thêm (hoặc "chưa tự động" + ai soát thay). Dựng ngược 10 lỗi từ 2026-11 tới nay. |
+| Cửa đồng hồ trong hàm | `engine/tests/test_harness_dong_ho.py` | Lỗi lọt CD-C3: cấm đọc đồng hồ qua `datetime` import trong thân hàm (`engine/app`) — bộ đóng băng của golden không với tới. |
+
+Khi nào soát: trước khi merge mọi PR do agent viết (`/soat-pr <số>` hoặc gọi skill). Người soát phát hiện lỗi lẽ ra cửa
+phải bắt → thêm dòng vào sổ lỗi lọt và viết cửa.
 
 ## Đợt 3 — chỉ dẫn theo vùng (chưa làm, cần duyệt riêng)
 
