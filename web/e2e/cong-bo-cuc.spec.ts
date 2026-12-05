@@ -1,7 +1,8 @@
 // HARNESS đợt 1 — cửa bố cục + vùng chạm (docs/harness/HARNESS.md). Kiểm TÍNH CHẤT trên nhiều trang thay vì từng ca:
 //   1. ra_ngoai   — ở 360 / 390 / 1280px không cuộn ngang, không phần tử nào nằm ngoài màn hình mà không bị khung cắt.
 //   2. vung_cham  — ở 390px mọi nút / tab có vùng bấm ≥ 24×24px (WCAG 2.2 mức AA; lớp `vung-cham` được tính).
-//   3. tooltip    — bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa phải nằm trọn trong màn hình
+//   3. tooltip    — bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa phải nằm trọn trong màn hình và
+//                   không bị khung cha cắt / nội dung khác che
 //                   (lỗi PR #449: lật trái/phải theo nửa màn hình vẫn tràn).
 // Nợ cũ ghi theo trang trong e2e/no-bo-cuc.json, luật "bánh cóc": vượt sổ → đỏ; ít hơn sổ → cũng đỏ, đòi hạ sổ (sổ không
 // bao giờ rộng hơn thực tế). Nợ nào sửa ở PR nào thì ghi trong `_ghi_chu`.
@@ -121,6 +122,15 @@ for (const rong of [360, 390]) {
       const r = await page.getByRole("tooltip").first().boundingBox();
       expect(r, `thuật ngữ thứ ${i + 1} không mở hộp giải nghĩa`).not.toBeNull();
       if (r && (r.x < 0 || r.x + r.width > rong)) tran.push(`"${(await el.textContent())?.trim()}" [${Math.round(r.x)}..${Math.round(r.x + r.width)}]`);
+      // Nằm trong màn hình chưa đủ: khung cha có overflow hidden (vd .glass) hay nội dung xếp lớp trên có thể CẮT / CHE hộp.
+      // Bốn điểm trong của hộp phải thuộc chính hộp khi hỏi trình duyệt "điểm này là phần tử nào". Lùi 14px vào trong:
+      // góc hộp bo tròn 12px, điểm sát góc nằm ngoài phần bo nên trình duyệt trả phần tử phía sau (báo nhầm).
+      else if (await page.getByRole("tooltip").first().evaluate((t) => {
+        const r = t.getBoundingClientRect();
+        const L = 14;
+        const goc: [number, number][] = [[r.left + L, r.top + L], [r.right - L, r.top + L], [r.left + L, r.bottom - L], [r.right - L, r.bottom - L]];
+        return goc.some(([x, y]) => y < innerHeight && !t.contains(document.elementFromPoint(x, y)));
+      })) tran.push(`"${(await el.textContent())?.trim()}" bị khung cha cắt / che`);
       await page.keyboard.press("Escape");
     }
     expect(tran, `Hộp giải nghĩa tràn màn hình ${rong}px ở ${tran.length} thuật ngữ:\n  ${tran.slice(0, 12).join("\n  ")}`).toEqual([]);

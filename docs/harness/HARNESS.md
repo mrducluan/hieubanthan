@@ -27,7 +27,7 @@ hiệu / mục việc, và mô tả hứa "sẽ được xác nhận trên job e
 | Ngân sách tải trang | `web/scripts/kiem-ngan-sach.mjs` | CI `web`, sau build | CSS + JS bố cục gốc (mọi trang tải) theo byte nén; số `@font-face` mỗi phông | `web/ngan-sach.json` (nới = sửa số trong chính PR, ghi lý do) |
 | Bố cục | `web/e2e/cong-bo-cuc.spec.ts` | CI `e2e` | 23 trang ở 360 / 390 / 1280px: không cuộn ngang, không phần tử nào ra ngoài màn hình mà không bị khung cắt | `web/e2e/no-bo-cuc.json` `ra_ngoai` |
 | Vùng chạm | cùng tệp | CI `e2e` | Nút / tab ở 390px có vùng bấm ≥ 24×24px (WCAG 2.2 AA; lớp `vung-cham` được tính) | `vung_cham` (theo trang) |
-| Tooltip thuật ngữ | cùng tệp | CI `e2e` | Bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa nằm trọn trong màn hình | `tooltip` (có / không: đang nợ thì test được kỳ vọng hỏng; sửa xong mà chưa gỡ nợ → đỏ) |
+| Tooltip thuật ngữ | cùng tệp | CI `e2e` | Bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa nằm trọn trong màn hình, không bị khung cha cắt hay nội dung khác che | `tooltip` (có / không: đang nợ thì test được kỳ vọng hỏng; sửa xong mà chưa gỡ nợ → đỏ) |
 | Sổ đăng ký migration | `supabase/kiem_thu/kiem_dang_ky.py` | CI `supabase` | Từ 0044: rollback, test `thu_*NNNN*.sql` được `chay.sh` gọi, dấu hiệu ở `da_chay_chua.sql` + `web/lib/migration-qt.ts` (hoặc `-- dau-hieu: khong <lý do>`), mục ở `docs/VIEC-CUA-ANH.md`; mọi số: có rollback, không trùng, liền mạch | — |
 | Mô tả PR | `scripts/harness/kiem_mo_ta_pr.py` + `.github/workflows/mo-ta-pr.yml` | Mỗi PR mở từ 2026-12-06 | Đủ 5 mục của `.github/pull_request_template.md`; mỗi dòng bảng Bằng chứng trỏ tới tệp trong diff / test có sẵn / «đo: <số>»; không hứa "sẽ được xác nhận" ngoài mục "Chưa kiểm được" | — |
 
