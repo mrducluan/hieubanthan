@@ -11,6 +11,8 @@
 //    đi qua máy chủ tính toán một lượt để đo, không lưu, không bên thứ ba: 21 điểm mốc 2D + 3D mỗi bàn tay (tối đa hai bàn
 //    tay) + tỉ lệ khung ảnh + tín hiệu ƯỚC LƯỢNG ba đường chỉ (độ rõ, độ dài, độ cong — chỉ con số, không gửi nét vẽ).
 //    `ct2` (24/11/2026) vì bản `ct1` chỉ nói "21 toạ độ". Người dùng bấm "Chưa khớp" → tín hiệu đường chỉ của tay đó không gửi.
+//    `ct3` (05/12/2026, CT-CV3): tín hiệu ước lượng gồm cả ĐƯỜNG PHỤ máy thấy (Sự Nghiệp, Thái Dương, Thuỷ Tinh, Hoả Tinh,
+//    vòng Kim Tinh, vạch tình cảm, vòng cổ tay) — cùng loại con số, nhưng bản cũ ghi "ba đường chỉ" → hỏi lại.
 // Mỗi thoả thuận lưu trên máy `{ phien_ban, luc }`; đổi phiên bản khi nội dung xử lý đổi → hỏi lại (khoá localStorage giữ nguyên). `xoaHoSo()` xoá cả hai
 // (KHOA_THEO_HO_SO). Chỉ gửi mã bản lên đo lường.
 import { useSyncExternalStore } from "react";
@@ -72,7 +74,7 @@ export const DONG_Y_DO_MAT = taoDongY(KHOA_DONG_Y_DO_MAT, "dm2");
 export const DONG_Y_ANH_AI = taoDongY(KHOA_DONG_Y_ANH_MAT, "am1");
 export const KHOA_DONG_Y_CHI_TAY = "hbt.dong_y_chi_tay.v1";
 /** CT-2: đo bàn tay trên ảnh (21 điểm mốc 2D + 3D mỗi tay + tín hiệu ước lượng ba đường chỉ, không ảnh). */
-export const DONG_Y_CHI_TAY = taoDongY(KHOA_DONG_Y_CHI_TAY, "ct2");
+export const DONG_Y_CHI_TAY = taoDongY(KHOA_DONG_Y_CHI_TAY, "ct3");
 
 export function ngayDongYAnhMat(d: DongYAnhMat | null | undefined, ngonNgu: "vi" | "en" = "vi"): string | null {
   if (!d) return null;

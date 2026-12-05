@@ -3,7 +3,7 @@
 // Tay Trái (Tiên Thiên · Bản tính gốc) và Tay Phải (Hậu Thiên · Hiện tại & hành động).
 // Ảnh chỉ hiện bằng `blob:` trên máy (giải mã lại qua canvas — xoay đúng chiều, bỏ EXIF), KHÔNG tải lên.
 // MediaPipe Hand Landmarker chạy trên trình duyệt → 21 toạ độ 2D + 3D worldLandmarks + tín hiệu đường chỉ ROI tham khảo
-// → gửi `/api/chi-tay/luan-giai-hai-tay` (dự phòng `/api/chi-tay/do-tay`) sau thoả thuận `ct2`.
+// → gửi `/api/chi-tay/luan-giai-hai-tay` (dự phòng `/api/chi-tay/do-tay`) sau thoả thuận `ct3`.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Camera, Check, Compass, Eye, EyeOff, Hand, ImagePlus, Loader2, RotateCcw, ShieldCheck, Sparkles, Sun, X } from "lucide-react";
 import Link from "@/components/khung/Lien";
@@ -12,7 +12,7 @@ import { ghi } from "@/lib/do-luong";
 import { urlAnhSach } from "@/lib/anh-tren-may";
 import { DONG_Y_CHI_TAY, ngayDongYAnhMat } from "@/lib/dong-y-anh-mat";
 import type { DiemTay, DiemTay3D, KetQuaTimTay } from "@/lib/ban-tay-tu-dong";
-import type { KetQuaDuongChiCV } from "@/lib/duong-chi-tay-cv";
+import { DUONG_PHU, NGUONG_HIEN, type KetQuaDuongChiCV, type MaDuong } from "@/lib/duong-chi-tay-cv";
 import { datCung, datTay, useChonChiTay, type Tay } from "@/lib/chi-tay-chon";
 import { usePhaiChiTay } from "@/lib/chi-tay-phai";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
@@ -20,6 +20,21 @@ import { cn } from "@/lib/utils";
 import { TheDangBanTayFuzzy, type FuzzyTayBridge } from "@/components/nhan-tuong/TheFuzzyTuong";
 
 interface LuaChonCung { ma: string; ten: string }
+
+/** Màu + nét vẽ từng đường máy dò (CT-CV3). Ba đường chính nét gạch; đường phụ nét chấm, mảnh hơn. Không dùng màu đỏ. */
+const DUONG_VE: Record<MaDuong, { ten: string; mau: string; net: string; day: number }> = {
+  tam_dao: { ten: "Tâm Đạo", mau: "#f59e0b", net: "1.8 1.2", day: 0.8 },
+  tri_dao: { ten: "Trí Đạo", mau: "#38bdf8", net: "1.8 1.2", day: 0.8 },
+  sinh_dao: { ten: "Sinh Đạo", mau: "#34d399", net: "1.8 1.2", day: 0.8 },
+  dinh_menh: { ten: "Sự Nghiệp", mau: "#a78bfa", net: "1.8 1.2", day: 0.8 },
+  thai_duong: { ten: "Thái Dương", mau: "#fde047", net: "0.9 0.9", day: 0.65 },
+  thuy_tinh: { ten: "Thuỷ Tinh", mau: "#2dd4bf", net: "0.9 0.9", day: 0.65 },
+  hoa_tinh: { ten: "Hoả Tinh", mau: "#86efac", net: "0.9 0.9", day: 0.65 },
+  dai_venus: { ten: "Vòng Kim Tinh", mau: "#f9a8d4", net: "0.9 0.9", day: 0.65 },
+  hon_nhan: { ten: "Vạch tình cảm", mau: "#f0abfc", net: "0.9 0.9", day: 0.65 },
+  vong_co_tay: { ten: "Vòng cổ tay", mau: "#e5e7eb", net: "0.9 0.9", day: 0.65 },
+};
+
 export interface CungTay { ma: string; han: string; ten: string; ten_ngan?: string; vt: [number, number]; y: string; lua_chon: LuaChonCung[] }
 interface NhanDo { ma: string; ten: string; y?: string; vua?: boolean }
 interface SachGhiDo { ma: string; han?: string; nhom?: string; loi: string; viec?: string }
@@ -245,6 +260,9 @@ export function ChupBanTay() {
           tam_dao: s.duongChi.tam_dao,
           tri_dao: s.duongChi.tri_dao,
           sinh_dao: s.duongChi.sinh_dao,
+          ...(s.duongChi.dinh_menh ? { dinh_menh: s.duongChi.dinh_menh } : {}),
+          // CT-CV3: đường phụ khác chỉ gửi khi máy thấy rõ (đủ ngưỡng vẽ) — ít dữ liệu nhất có thể.
+          ...Object.fromEntries(DUONG_PHU.filter((m) => m !== "dinh_menh" && (s.duongChi![m]?.do_ro ?? 0) >= NGUONG_HIEN).map((m) => [m, s.duongChi![m]])),
           do_tin: s.duongChi.do_tin,
         },
       } : {}),
@@ -479,7 +497,9 @@ export function ChupBanTay() {
     const roTam = Boolean(st.duongChi && st.duongChi.tam_dao.do_ro >= 0.18 && st.duongChi.polylines.tam_dao.length > 1);
     const roTri = Boolean(st.duongChi && st.duongChi.tri_dao.do_ro >= 0.18 && st.duongChi.polylines.tri_dao.length > 1);
     const roSinh = Boolean(st.duongChi && st.duongChi.sinh_dao.do_ro >= 0.18 && st.duongChi.polylines.sinh_dao.length > 1);
+    const phuRo = DUONG_PHU.filter((m) => Boolean(st.duongChi?.[m] && st.duongChi[m]!.do_ro >= NGUONG_HIEN && (st.duongChi.polylines[m]?.length ?? 0) > 1));
     const coPolyline = roTam || roTri || roSinh;
+    const thieuDuong = [!roTam && "Tâm Đạo", !roTri && "Trí Đạo", !roSinh && "Sinh Đạo"].filter((x): x is string => Boolean(x));
     const duongSai = st.duongPhanHoi === "chua_khop";
 
     return (
@@ -572,6 +592,12 @@ export function ChupBanTay() {
                       {roTam && <polyline points={diemPolyline(st.duongChi.polylines.tam_dao, st.tyLe)} stroke="#f59e0b" strokeDasharray="1.8 1.2" />}
                       {roTri && <polyline points={diemPolyline(st.duongChi.polylines.tri_dao, st.tyLe)} stroke="#38bdf8" strokeDasharray="1.8 1.2" />}
                       {roSinh && <polyline points={diemPolyline(st.duongChi.polylines.sinh_dao, st.tyLe)} stroke="#34d399" strokeDasharray="1.8 1.2" />}
+                      {phuRo.map((m) => (
+                        <polyline key={m} data-duong={m} points={diemPolyline(st.duongChi!.polylines[m]!, st.tyLe!)} stroke={DUONG_VE[m].mau} strokeDasharray={DUONG_VE[m].net} strokeWidth={DUONG_VE[m].day} />
+                      ))}
+                      {(st.duongChi.nhanh ?? []).filter((n) => n.line.length > 1 && (phuRo as readonly MaDuong[]).includes(n.ma)).map((n, i) => (
+                        <polyline key={`nhanh-${i}`} data-duong={n.ma} points={diemPolyline(n.line, st.tyLe!)} stroke={DUONG_VE[n.ma].mau} strokeDasharray={DUONG_VE[n.ma].net} strokeWidth={DUONG_VE[n.ma].day} />
+                      ))}
                     </g>
                   )}
                 </svg>
@@ -663,10 +689,23 @@ export function ChupBanTay() {
                       className="min-h-[36px] rounded-full border border-line px-3 text-fg hover:border-gold/50">
                       Chưa khớp
                     </button>
-                    <span className="basis-full text-[11px] text-fg-faint">Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.</span>
+                    <span className="basis-full text-[11px] text-fg-faint">
+                      Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.
+                      {thieuDuong.length > 0 && ` Máy chỉ vẽ đường đủ rõ — ${thieuDuong.join(", ")} mờ trên ảnh, bạn tự soi trên tay thật.`}
+                      {phuRo.length > 0 && ` Máy còn thấy: ${phuRo.map((m) => DUONG_VE[m].ten).join(", ")}.`}
+                      {st.duongChi.mot_duong_ngang && " Máy chỉ thấy một đường ngang chạy suốt lòng bàn tay (đường Tâm và đường Trí như nhập một) — tự soi lại và chọn ở mục “Chỉ một đường ngang” bên dưới."}
+                    </span>
                   </div>
                 )}
               </div>
+            )}
+
+            {!coPolyline && st.duongChi && (
+              <p className="mt-2 rounded-xl border border-line/70 bg-bg/60 px-3 py-2 text-xs text-fg-muted" role="status" data-testid={`ct-duong-mo-${t}`}>
+                {st.duongChi.chan_doan?.ly_do === "tay_nho"
+                  ? "Bàn tay hơi nhỏ trong ảnh nên máy chưa dò được đường chỉ — chụp gần hơn để lòng bàn tay chiếm gần hết khung."
+                  : "Máy chưa thấy rõ ba đường chỉ trên ảnh này (ảnh mờ, thiếu sáng hoặc nếp chỉ nhạt). Thử chụp lại nơi đủ sáng, tay duỗi phẳng — hoặc tự soi ở phần bên dưới."}
+              </p>
             )}
 
             <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
@@ -746,7 +785,7 @@ export function ChupBanTay() {
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line px-3 text-xs text-fg-muted hover:border-gold/50 hover:text-fg"
             >
               {hienDuongChi ? <Eye className="size-3.5 text-gold" aria-hidden /> : <EyeOff className="size-3.5" aria-hidden />}
-              {hienDuongChi ? "Đang hiện gợi ý 3 đường chỉ" : "Hiện gợi ý 3 đường chỉ"}
+              {hienDuongChi ? "Đang hiện gợi ý đường chỉ" : "Hiện gợi ý đường chỉ"}
             </button>
           )}
         </div>
@@ -759,7 +798,7 @@ export function ChupBanTay() {
                 <ShieldCheck className="size-4 text-gold" aria-hidden /> Thoả thuận đo bàn tay trên ảnh
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-                Ảnh chỉ xử lý trên máy bạn, không rời máy. Thứ được gửi lên máy chủ tính toán một lượt để đo: 21 điểm mốc 2D và 3D của mỗi bàn tay (tối đa hai bàn tay), tỉ lệ khung ảnh và tín hiệu ước lượng ba đường chỉ do máy bạn dò (độ rõ, độ dài, độ cong) — chỉ con số, không có ảnh; không lưu, không chuyển cho bên thứ ba, không dùng để
+                Ảnh chỉ xử lý trên máy bạn, không rời máy. Thứ được gửi lên máy chủ tính toán một lượt để đo: 21 điểm mốc 2D và 3D của mỗi bàn tay (tối đa hai bàn tay), tỉ lệ khung ảnh và tín hiệu ước lượng các đường chỉ do máy bạn dò (ba đường chính và đường phụ máy thấy rõ; mỗi đường độ rõ, độ dài, độ cong) — chỉ con số, không có ảnh; không lưu, không chuyển cho bên thứ ba, không dùng để
                 nhận ra bạn. Rút thoả thuận ở đây hoặc ở <Link href="/tai-khoan#du-lieu-cua-toi" className="text-gold underline underline-offset-2">Dữ liệu của tôi</Link> ·{" "}
                 <Link href="/chinh-sach-rieng-tu#anh-mat" className="text-gold underline underline-offset-2">Chính sách riêng tư</Link>.
               </p>
@@ -771,7 +810,7 @@ export function ChupBanTay() {
                   onChange={(e) => setTick(e.target.checked)}
                   data-testid="ct-dong-y"
                 />
-                <span>Tôi đồng ý: ảnh chỉ xử lý trên máy tôi; điểm mốc bàn tay và tín hiệu ước lượng ba đường chỉ (chỉ con số) được gửi lên để đo, không lưu.</span>
+                <span>Tôi đồng ý: ảnh chỉ xử lý trên máy tôi; điểm mốc bàn tay và tín hiệu ước lượng các đường chỉ (chỉ con số) được gửi lên để đo, không lưu.</span>
               </label>
               {!duocChon && <p className="mt-1 text-xs text-fg-faint">Tích ô đồng ý ở trên để chụp hoặc tải ảnh.</p>}
             </div>
@@ -790,13 +829,22 @@ export function ChupBanTay() {
           {renderSlot("phai")}
         </div>
 
-        {/* Chú giải 3 đường chỉ gợi ý CV */}
+        {/* Chú giải đường chỉ gợi ý CV: ba đường chính + đường phụ đang vẽ (CT-CV3) */}
         {coBatKyAnh && hienDuongChi && ((haiTay.trai.duongChi && haiTay.trai.duongPhanHoi !== "chua_khop") || (haiTay.phai.duongChi && haiTay.phai.duongPhanHoi !== "chua_khop")) && (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-fg-muted">
             <span className="font-medium text-fg">Gợi ý đường chỉ (tham khảo):</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-amber-400" /> Tâm Đạo</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-sky-400" /> Trí Đạo</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-emerald-400" /> Sinh Đạo</span>
+            {DUONG_PHU.filter((m) => (["trai", "phai"] as const).some((t) => {
+              const d = haiTay[t].duongChi;
+              return d && haiTay[t].duongPhanHoi !== "chua_khop" && (d[m]?.do_ro ?? 0) >= NGUONG_HIEN && (d.polylines[m]?.length ?? 0) > 1;
+            })).map((m) => (
+              <span key={m} className="inline-flex items-center gap-1" data-testid={`ct-chu-giai-${m}`}>
+                <span className="inline-block h-0.5 w-4" style={{ backgroundColor: DUONG_VE[m].mau }} /> {DUONG_VE[m].ten}
+              </span>
+            ))}
+            <span className="basis-full text-fg-faint">Đường phụ (nét chấm) chỉ hiện khi máy thấy rõ — nhiều bàn tay không có, không phải điều xấu.</span>
           </div>
         )}
 

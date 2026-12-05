@@ -204,13 +204,20 @@ def _tinh_chi_so_3d(p3: list[tuple[float, float, float]]) -> dict | None:
     }
 
 
+# Đường máy dò được trên ảnh (web `lib/duong-chi-tay-cv.ts`). Ba đường đầu là đường chính; còn lại là đường phụ, tuỳ chọn
+# (CT-CV2: Sự Nghiệp; CT-CV3: Thái Dương, Thuỷ Tinh, Hoả Tinh, vòng Kim Tinh, vạch tình cảm, vòng cổ tay). Khoá lạ bị bỏ.
+DUONG_CV = ("tam_dao", "tri_dao", "sinh_dao", "dinh_menh", "thai_duong", "thuy_tinh", "hoa_tinh", "dai_venus", "hon_nhan",
+            "vong_co_tay")
+DUONG_PHU_CV = DUONG_CV[3:]
+
+
 def _lam_sach_duong_chi(raw: dict | None) -> dict | None:
     if not isinstance(raw, dict):
         return None
     ra: dict = {"do_tin": "goi_y_tham_khao"}
     if isinstance(raw.get("do_ro_tong"), (int, float)) and math.isfinite(raw["do_ro_tong"]):
         ra["do_ro_tong"] = _r(min(1.0, max(0.0, float(raw["do_ro_tong"]))))
-    for ten in ("tam_dao", "tri_dao", "sinh_dao"):
+    for ten in DUONG_CV:
         muc = raw.get(ten)
         if isinstance(muc, dict):
             s = {}
