@@ -45,6 +45,7 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
+from app.kb import chu_di_the
 
 _GOC = Path(__file__).resolve().parents[2]
 _NGUON = _GOC / "fixtures" / "nguon"
@@ -104,8 +105,9 @@ CAU_KET_SUC_KHOE = "Chuyện sức khoẻ thì nghe bác sĩ, không nghe sách 
 
 
 def chuan(t: str) -> str:
-    """Bỏ dấu câu + khoảng trắng — kho nguồn không giữ dấu câu (dấu câu Wikisource là CC BY-SA)."""
-    return _DAU.sub("", t or "")
+    """Bỏ dấu câu + khoảng trắng — kho nguồn không giữ dấu câu (dấu câu Wikisource là CC BY-SA). Chữ dị thể / kiêng huý
+    đổi về chữ chuẩn ở CẢ HAI vế (DT-1, `chu_di_the`) — KB viết chữ chuẩn vẫn khớp kho nguồn giữ chữ bản khắc."""
+    return chu_di_the.hien(_DAU.sub("", t or ""))
 
 
 def _chuoi(x) -> list[str]:
