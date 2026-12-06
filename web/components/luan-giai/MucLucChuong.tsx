@@ -189,7 +189,7 @@ export function CotChuong({ ds, dang, onChon, moTatCa }: {
   const { c: chu } = useChuBaoCao();
   const daMo = ds.filter((c) => c.mo).length, coThe = ds.filter((c) => !c.khoa).length;
   return (
-    <nav aria-label={chu("cac_chuong")} className="sticky top-[calc(6rem+var(--tm-h,0px))] hidden self-start text-sm lg:block print:hidden" data-testid="lg-cot-chuong">
+    <nav aria-label={chu("cac_chuong")} className="sticky top-[calc(6rem+var(--tm-h,0px)+var(--ml-h,0px))] hidden self-start text-sm lg:block print:hidden" data-testid="lg-cot-chuong">
       <div className="rounded-2xl border border-line/70 bg-surface/50 p-3">
         <div className="flex items-center justify-between px-2">
           <span className="eyebrow">{chu("chuong_x", { so: String(viTri + 1), tong: String(ds.length) })}</span>

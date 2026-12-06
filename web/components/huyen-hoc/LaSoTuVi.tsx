@@ -83,8 +83,8 @@ function dongSaoCot(c: CungT, phai: PhaiDoSang, tc: ChuLS): { trai: DongSao[]; p
 // chi tiết (`.ls-chi-tiet`: phụ tinh, can chi, tuổi, vòng Trường sinh, nhãn hạn, Tuần/Triệt, dòng nhỏ khung giữa) và hiện
 // lớp gọn (`.ls-gon`: tên cung + chính tinh + mức sáng, chữ ≥ 25 đơn vị ≈ 9px ở 390px). Lớp gọn mặc định `display="none"`
 // → ảnh tải về (tai-anh-svg chép SVG, không mang stylesheet trang) vẫn là bản đầy đủ như cũ; máy tính / phóng to không đổi.
-const CHI_TIET = "ls-chi-tiet max-sm:group-data-[gon=1]/ls:hidden";
-const GON = "ls-gon max-sm:group-data-[gon=1]/ls:inline";
+const CHI_TIET = "ls-chi-tiet max-sm:group-data-[gon=1]/ls:hidden group-data-[noi=1]/ls:hidden";
+const GON = "ls-gon max-sm:group-data-[gon=1]/ls:inline group-data-[noi=1]/ls:inline";
 const CO_GON = 27;          // cỡ chữ lớp gọn (đơn vị viewBox) — 1000 đơn vị ≈ 343px ở màn 375px → ~9.3px (390px: 9.7px)
 const RONG_GON = 226;       // bề rộng tối đa một dòng trong ô (W − lề)
 /** Ép dòng gọn không tràn ô: ước bề rộng theo số ký tự; dài quá thì textLength co lại vừa RONG_GON. */

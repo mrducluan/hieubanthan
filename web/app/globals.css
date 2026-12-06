@@ -31,7 +31,17 @@
   /* UD-3: thẻ ưu đãi nổi nằm dưới thanh đầu trang + thanh mảng + (điện thoại) thanh chương của báo cáo khi đang hiện. */
   :root { --tc-h: 0px; }
   @media (max-width: 1023px) { html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) { --tc-h: 3rem; } }
-  .ud-troi { top: calc(4rem + var(--tm-h) + var(--tc-h) + 0.5rem); transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  /* UX-GS2: thanh mục lục nhanh (/tu-vi, /bat-tu) dính dưới thanh đầu trang. Điện thoại: khi thanh chương của báo cáo
+     đang hiện thì thanh mục lục lùi đi (một thanh ngữ cảnh mỗi lúc); thẻ ưu đãi nổi né xuống dưới thanh này. */
+  :root { --ml-h: 0px; }
+  html:has([data-muc-luc-dinh="1"]) { --ml-h: 3rem; }
+  .muc-luc-nhanh { transition: transform 200ms, opacity 200ms, top 200ms; }
+  @media (prefers-reduced-motion: reduce) { .muc-luc-nhanh { transition: none; } }
+  @media (max-width: 1023px) {
+    html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) { --ml-h: 0px; }
+    html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { transform: translateY(-120%); opacity: 0; pointer-events: none; visibility: hidden; }
+  }
+  .ud-troi { top: calc(4rem + var(--tm-h) + var(--tc-h) + var(--ml-h) + 0.5rem); transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   body {
     @apply bg-bg text-fg font-sans antialiased;
     font-size: 16px;
