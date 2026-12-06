@@ -381,11 +381,7 @@ export function BatTu() {
         />
       </section>
 
-      {laSo && ls && (
-        <div className="mt-10">
-          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />
-        </div>
-      )}
+      {laSo && ls && <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />}
     </div>
     </TenHienProvider>
   );

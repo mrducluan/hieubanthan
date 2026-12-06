@@ -52,6 +52,11 @@ test("Tử vi: bấm đại hạn đang chứa năm nay giữ nguyên năm hiệ
   // 5. Đổi năm nhanh ngay trên thẻ Gương soi đầu trang → đồng bộ cùng một state namXem với thanh điều khiển và Lưu nguyệt
   await page.getByTestId("guong-soi-tuvi").getByRole("button", { name: "Tiến một chu kỳ năm" }).click();
   await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(String(namNay + 1));
+
+  // 6. Khối CuoiBaiDoc nằm dưới khối Hỏi đáp ở cuối trang (không kẹt giữa trang)
+  const chatY = (await page.locator("#hoi-tu-vi").boundingBox())!.y;
+  const cuoiY = (await page.getByTestId("doc-xong-tuvi").boundingBox())!.y;
+  expect(cuoiY).toBeGreaterThan(chatY);
 });
 
 test("Bát tự: Trục Bây Giờ, Dụng thần song song, 12 lưu nguyệt SVG & Upsell Hội viên Năm khi khoá Sao", async ({ page }) => {
@@ -80,10 +85,13 @@ test("Bát tự: Trục Bây Giờ, Dụng thần song song, 12 lưu nguyệt SV
   await expect(page.getByTestId("lg-mo-khoa")).toContainText("69 Sao");
   await expect(page.getByTestId("lg-upsell-hoi-vien")).toHaveAttribute("href", "/hoi-vien");
 
-  // Thứ tự ưu tiên: Luận giải nằm TRƯỚC bảng tứ trụ chuyên sâu
+  // Thứ tự ưu tiên: Luận giải nằm TRƯỚC bảng tứ trụ chuyên sâu; CuoiBaiDoc nằm SAU khối Hỏi đáp ở cuối trang
   const yLg = await page.locator("#luan-giai").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   const yBang = await page.locator("#bang-tu-tru-chuyen-sau").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const yHoi = await page.locator("#hoi-bat-tu").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const yCuoi = await page.getByTestId("doc-xong-battu").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   expect(yLg).toBeLessThan(yBang);
+  expect(yCuoi).toBeGreaterThan(yHoi);
 });
 
 test("360px/390px không tràn ngang & trang tiếng Anh /en/zi-wei-dou-shu + /en/bazi sạch chữ Việt", async ({ page }) => {

@@ -463,11 +463,7 @@ export function TuVi() {
             </HanhDongTrucQuan.Provider>
           </section>
 
-          {laSo && ls && !nt && (
-            <div className="mt-10">
-              <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
-            </div>
-          )}
+          {laSo && !nt && <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />}
         </div>
         </XemNguoiThanCtx.Provider>
       </div>
