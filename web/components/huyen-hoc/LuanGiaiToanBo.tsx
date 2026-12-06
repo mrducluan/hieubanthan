@@ -380,6 +380,7 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
   const phut = khoa.reduce((t, c) => t + c.moi_xem.phut_doc, 0);
   const soCau = khoa.reduce((t, c) => t + (c.moi_xem.cau_tra_loi?.length ?? 0), 0);
   const { sao, so_du, dang_nhap, thuong_chao_mung, uu_dai: ud } = bc.phi;
+  const { en } = useChuGiaoDien();
   const muc = useMucSao();
   // Cửa Sao v2: giá trị trước ("Đọc tiếp N chương"), rồi lối rẻ nhất — gồm lối miễn phí (quà + mời bạn) khi đủ.
   const goiY = goiYThanhKhoa({ sao, dangNhap: Boolean(dang_nhap), soDu: so_du, thuongChaoMung: thuong_chao_mung, moiBan: muc?.moi_ban ?? 0 });
@@ -456,9 +457,17 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
               {ud && <p className="mt-0.5 text-xs text-gold/90" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
               <p className="mt-0.5 flex items-start gap-1.5 text-fg-muted" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>
             </div>
-            <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang">
-              <Sparkles aria-hidden /> {dang ? "Đang mở…" : `Mở toàn bộ · ${sao} Sao`}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang">
+                <Sparkles aria-hidden /> {dang ? "Đang mở…" : `Mở toàn bộ · ${sao} Sao`}
+              </Button>
+              {!en && (
+                <Button asChild variant="outline" size="sm" className="min-h-10 border-gold/35 text-xs text-gold hover:border-gold hover:bg-gold/10"
+                  onClick={() => ghi("sao_cta_clicked", { tu: "upsell_hoi_vien", mo_dun: bc.mo_dun })}>
+                  <Link href="/hoi-vien" data-testid="lg-upsell-hoi-vien">Gói Hội viên Năm (mở đa môn)</Link>
+                </Button>
+              )}
+            </div>
           </div>
           {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
           <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-2 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">

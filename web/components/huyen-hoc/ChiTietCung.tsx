@@ -36,11 +36,12 @@ interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang
 const nguon = (s: { do_sang_nam_phai?: string | null; do_sang: string | null }) =>
   s.do_sang_nam_phai ? "nam" : s.do_sang ? "trung" : undefined;   // mã nguồn độ sáng → chữ: ct.nam_phai / ct.phai_trung
 
-export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, phai = "nam", moDun = "tuvi", laSo, namXem }: {
+export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, onChonCung, phai = "nam", moDun = "tuvi", laSo, namXem }: {
   ls: LaSoOutputT; chi: string; vanHan?: VanHanOutputT | null; onHoi: (cau: string) => void; phai?: PhaiDoSang;
   /** Lớp hạn đang bật trên lá số — dòng vòng sao theo hạn chỉ hiện cho lớp đang bật. */ lop?: { dai_han: boolean; luu_nien: boolean };
   /** Vận hạn của năm xem cho thẻ sao (kể cả khi lớp hạn đang tắt trên lá số). */ hanSao?: VanHanOutputT | null;
   /** Điền sẵn câu vào khung hỏi đáp (không gửi). Không có → dùng onHoi. */ onDienCau?: (cau: string) => void;
+  /** Chuyển nhanh sang cung khác (vd cung đại hạn đang chạy). */ onChonCung?: (chi: string) => void;
   moDun?: string;
   /** Dữ liệu đầu vào lá số (khi biết giờ sinh) để hiện Bản đồ Trợ lực & Kích hoạt theo năm ngay dưới chi tiết cung. */
   laSo?: ChartInputVao | null;
@@ -81,6 +82,18 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, ph
     if (mo) ghi("chart_interacted", { mo_dun: moDun, kind: "chon_sao" });
   };
   const han = hanSao ?? vanHan;
+  const namHienTai = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
+  const tuNam = c.dai_han.tu_nam;
+  const denNam = typeof tuNam === "number" ? (c.dai_han.den_nam ?? tuNam + 9) : undefined;
+  const trangThaiDh = typeof tuNam === "number" && denNam !== undefined
+    ? (denNam < namHienTai ? "da_qua" : tuNam > namHienTai ? "sap_toi" : "dang_chay")
+    : null;
+  const cungDangChay = ls.cung.find((x) => {
+    const tn0 = x.dai_han.tu_nam;
+    if (typeof tn0 !== "number") return false;
+    const dn0 = x.dai_han.den_nam ?? tn0 + 9;
+    return tn0 <= namHienTai && namHienTai <= dn0;
+  });
   const theSao = (m: MucSao) => (
     <TheSao m={m} cung={c.ten} han={han}
       onHoi={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "hoi_sao" }); (onDienCau ?? onHoi)(t("ct.cau_sao", { sao: tn("sao", m.ten), cung: tenCung })); }} />
@@ -90,7 +103,20 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, ph
     <section aria-labelledby="ten-cung-chon" className="glass rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="eyebrow">{tn("can", c.can)} {tn("chi", c.chi)}{t("ct.dau_1")}{c.dai_han.tu_tuoi}–{c.dai_han.den_tuoi}{t("ct.dau_2")}</p>
+          <p className="eyebrow flex flex-wrap items-center gap-2">
+            <span>{tn("can", c.can)} {tn("chi", c.chi)}{t("ct.dau_1")}{c.dai_han.tu_tuoi}–{c.dai_han.den_tuoi}{t("ct.dau_2")}</span>
+            {trangThaiDh && (
+              <span data-testid="ct-trang-thai-dai-han" data-trang-thai={trangThaiDh}
+                className={cn(
+                  "rounded-full border px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal",
+                  trangThaiDh === "dang_chay" ? "border-[rgb(126_172_255)]/50 bg-[rgb(126_172_255)]/15 text-[rgb(126_172_255)]"
+                    : trangThaiDh === "sap_toi" ? "border-gold/40 bg-gold/10 text-gold"
+                    : "border-line text-fg-faint",
+                )}>
+                {t(`ct.tt_${trangThaiDh}`)}
+              </span>
+            )}
+          </p>
           <h2 id="ten-cung-chon" className="mt-1 text-2xl sm:text-3xl">
             {t("ct.cung_truoc")}{tenCung}{c.la_than ? <span className="ml-2 align-middle text-sm text-moon">{t("ct.than_cu")}</span> : null}
           </h2>
@@ -99,6 +125,20 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, ph
           <MessageCircleQuestion aria-hidden />{` ${t("ct.hoi_cung")}`}
         </Button>
       </div>
+      {trangThaiDh === "da_qua" && (
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/60 bg-bg/35 px-3 py-2 text-xs text-fg-muted" data-testid="ct-nhac-dai-han-qua">
+          <span>
+            {t(c.la_menh ? "ct.nhac_menh_qua" : "ct.nhac_cung_qua", { tu: String(c.dai_han.tu_tuoi), den: String(c.dai_han.den_tuoi) })}
+          </span>
+          {onChonCung && cungDangChay && cungDangChay.chi !== chi && (
+            <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "chon_cung_dai_han_hien_tai" }); onChonCung(cungDangChay.chi); }}
+              className="vung-cham shrink-0 rounded-full border border-[rgb(126_172_255)]/45 bg-[rgb(126_172_255)]/12 px-2.5 py-1 font-medium text-[rgb(126_172_255)] transition-colors hover:bg-[rgb(126_172_255)]/20"
+              data-testid="ct-xem-dai-han-dang-chay">
+              {t("ct.xem_dh_dang_chay", { cung: tn("cung", cungDangChay.ten), tu: String(cungDangChay.dai_han.tu_tuoi), den: String(cungDangChay.dai_han.den_tuoi) })}
+            </button>
+          )}
+        </div>
+      )}
       <p className="mt-2 text-xs text-fg-faint">{t("ct.cham")}</p>
 
       <div className="mt-4 grid gap-5 md:grid-cols-[1.1fr_1fr]">

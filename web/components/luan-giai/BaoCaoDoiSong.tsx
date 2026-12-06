@@ -332,7 +332,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   useEffect(() => {
     const el = cuoiRef.current;
     if (!onCuoi || !mo || !el) return;
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { onCuoi(); io.disconnect(); } });
+    const io = new IntersectionObserver(([e]) => { if (e && (e.isIntersecting || e.boundingClientRect.top < 0)) { onCuoi(); io.disconnect(); } });
     io.observe(el);
     return () => io.disconnect();
   }, [onCuoi, mo]);

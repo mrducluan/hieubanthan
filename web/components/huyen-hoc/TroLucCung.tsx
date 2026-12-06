@@ -398,17 +398,22 @@ export function TroLucCung({
         </div>
       )}
 
-      {data.co_tin_hieu && (data.tro_luc.length > 0 || data.diem_tu_ganh.length > 0) && (
-        <div className="grid gap-3 md:grid-cols-2">
+      {data.co_tin_hieu && (data.tro_luc.length > 0 || data.diem_tu_ganh.length > 0) && (() => {
+        const caHaiCot = data.tro_luc.length > 0 && data.diem_tu_ganh.length > 0;
+        return (
+        <div className={cn("grid gap-3", caHaiCot && "md:grid-cols-2")}>
           {data.tro_luc.length > 0 && (
             <div className="space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-medium text-gold">
                 <Handshake className="size-3.5" aria-hidden />
                 {en ? "Built-in Backing" : "Điểm tựa sẵn có"}
               </p>
-              <div className="space-y-2">
-                {data.tro_luc.map((m) => (
-                  <div key={m.ma} className="rounded-xl border border-gold/25 bg-gold/[0.05] p-3">
+              <div className={cn("grid gap-2", !caHaiCot && data.tro_luc.length > 1 && "md:grid-cols-2")}>
+                {data.tro_luc.map((m, idx) => (
+                  <div key={m.ma} className={cn(
+                    "rounded-xl border border-gold/25 bg-gold/[0.05] p-3",
+                    !caHaiCot && data.tro_luc.length > 2 && data.tro_luc.length % 2 === 1 && idx === data.tro_luc.length - 1 && "md:col-span-2",
+                  )}>
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-medium text-fg">{m.nhan}</span>
                       <span className={cn(
@@ -437,9 +442,12 @@ export function TroLucCung({
                 <ShieldAlert className="size-3.5" aria-hidden />
                 {en ? "Where You Lead Solo" : "Chỗ dễ phải tự gánh"}
               </p>
-              <div className="space-y-2">
-                {data.diem_tu_ganh.map((m) => (
-                  <div key={m.ma} className="rounded-xl border border-line/70 bg-bg/40 p-3">
+              <div className={cn("grid gap-2", !caHaiCot && data.diem_tu_ganh.length > 1 && "md:grid-cols-2")}>
+                {data.diem_tu_ganh.map((m, idx) => (
+                  <div key={m.ma} className={cn(
+                    "rounded-xl border border-line/70 bg-bg/40 p-3",
+                    !caHaiCot && data.diem_tu_ganh.length > 2 && data.diem_tu_ganh.length % 2 === 1 && idx === data.diem_tu_ganh.length - 1 && "md:col-span-2",
+                  )}>
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-medium text-fg">{m.nhan}</span>
                       <span className={cn(
@@ -462,7 +470,8 @@ export function TroLucCung({
             </div>
           )}
         </div>
-      )}
+        );
+      })()}
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div className="flex flex-wrap items-center gap-2">

@@ -68,12 +68,14 @@ test("dải 10 năm ↔ lá số: chạm giai đoạn → ô ĐẠI HẠN đúng
   // Giai đoạn đang xem khớp ô ĐẠI HẠN.
   const tenCung = async (nut: Locator) => (await nut.getAttribute("aria-label"))!.match(/cung ([^,]+),/)![1]!;
   await expect(oCo(laSo, "dai_han")).toHaveAccessibleName(new RegExp(`^Cung ${await tenCung(dai.locator("[aria-current='true']"))}`));
+  const namHienTai = new Date().getFullYear();
   for (const k of [0, 3, 7]) {
     const nut = dai.getByRole("button").nth(k);
     const nhan = (await nut.getAttribute("aria-label"))!;
-    const nam = nhan.match(/từ năm (\d{4})/)![1]!;
+    const namDau = Number(nhan.match(/từ năm (\d{4})/)![1]!);
+    const namKyVong = namHienTai >= namDau && namHienTai <= namDau + 9 ? String(namHienTai) : String(namDau);
     await nut.click();
-    await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(nam);
+    await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(namKyVong);
     await expect(dai.locator("[aria-current='true']")).toHaveAttribute("aria-label", nhan);
     await expect(oCo(laSo, "dai_han")).toHaveAccessibleName(new RegExp(`^Cung ${await tenCung(nut)}`));
     await expect(page.getByTestId("dong-hoa-han").locator("[data-lop='dh']")).toContainText(nhan.match(/^(\d+–\d+) tuổi/)![1]!);
