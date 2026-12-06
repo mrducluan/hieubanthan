@@ -306,6 +306,17 @@ export const CHU_TU_VI_UI = {
   "ct.khong_hoa_han": m(CT, "đại hạn và năm {nam} không hoá sao này", "neither the 10-year period nor {nam} transforms this star"),
   "ct.doc_ky": m(CT, "Đọc kỹ", "Read more"),
   "ct.hoi_sao": m(CT, "Hỏi về sao này", "Ask about this star"),
+  // UX-TD: giai đoạn 10 năm của cung đang xem đã qua / đang đi / sắp tới + lối sang cung của giai đoạn đang đi
+  "ct.tt_dang_chay": m(CT, "Đang đi", "Current period"),
+  "ct.tt_sap_toi": m(CT, "Sắp tới", "Upcoming"),
+  "ct.tt_da_qua": m(CT, "Đã qua", "Past"),
+  "ct.nhac_menh_qua": m(CT, "Sao ở cung Mệnh nói tính cách gốc cả đời; riêng giai đoạn {tu}–{den} tuổi của cung này đã qua.",
+    "Stars in your Life Palace describe your lifelong core character; the ages {tu}–{den} period here is in the past."),
+  "ct.nhac_cung_qua": m(CT, "Giai đoạn {tu}–{den} tuổi của cung này đã qua — dùng để đối chiếu những năm cũ.",
+    "The ages {tu}–{den} period here is in the past — use it to cross-check earlier years."),
+  "ct.xem_dh_dang_chay": m(CT, "Xem giai đoạn đang đi: {cung} ({tu}–{den} tuổi) →", "See current period: {cung} ({tu}–{den}) →"),
+  "cong_cu.tieu_de": m(T, "Công cụ đào sâu lá số", "Deeper chart tools"),
+  "cong_cu.mo_ta": m(T, "Bấm một ô để mở — chỉ tính khi bạn mở", "Tap a tool to open — computed on demand"),
 
   // ---------------------------------------------------------------- lưu nguyệt (LuuNguyet.tsx)
   "ln.tieu_de": m(LN, "Lưu nguyệt năm {nam}", "Month by month, {nam}"),
