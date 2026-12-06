@@ -3,6 +3,7 @@
 // trạng thái nào (chưa tải / còn N chương khoá / đã mở hết) và hàm mở — để nút cuối trang đi đúng luồng SAO-2 sẵn có
 // (hộp đăng nhập / đồng ý / nạp nhanh qua HopThoaiSao), không tạo luồng trừ Sao thứ hai.
 import { useSyncExternalStore } from "react";
+import type { TomBaoCao } from "@/lib/tom-dau";
 
 export interface CuaLuanGiai {
   moDun: string;
@@ -12,6 +13,11 @@ export interface CuaLuanGiai {
   tongChuong: number;
   /** Bấm "Mở N chương còn lại" → cùng hàm với nút "Mở toàn bộ" của báo cáo. */
   mo: () => void;
+  /** UX-TD: phần tóm của báo cáo đã tải (mức 7 mảng, câu trả lời mẫu, câu hỏi chương khoá…) cho khối "Tóm tắt lá số" đầu
+   *  trang — đọc từ đúng bản xem trước đã qua SAO-2, không gọi engine thêm. */
+  tom?: TomBaoCao | null;
+  /** UX-TD: Hội viên năm đang bán (máy chủ báo qua /api/luan-giai/phi) → nơi mời mở khoá kèm được lời mời Hội viên. */
+  hoiVien?: { gia_vnd: number; sao_thang: number } | null;
   /** Chưa tải → tải bản xem trước (chương đầu miễn phí) như nút "Đọc miễn phí chương đầu". */
   doc: () => void;
 }

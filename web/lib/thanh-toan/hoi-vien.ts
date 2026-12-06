@@ -90,6 +90,16 @@ export const dongHoiVien = (hv: Pick<HoiVien, "gia_vnd" | "sao_thang"> & Partial
   return `Hoặc hội viên năm ${coCg ? "từ " : ""}${vnd(hv.gia_vnd)}: mở mọi chương Luận giải toàn bộ, ${hv.sao_thang} Sao tặng mỗi tháng — mua một lần, không tự gia hạn.`;
 };
 
+/** UX-TD: lời mời Hội viên cạnh nút mở khoá một báo cáo — so sánh THẬT từ bảng giá: hội viên bằng giá mấy lần mở báo
+ *  cáo này (1 Sao ≈ 1.000 ₫). Chỉ nêu phép so khi hoà vốn từ lần mở thứ 2–6 (xa hơn thì phép so làm hội viên trông đắt,
+ *  không giúp người đọc quyết); giá báo cáo 0 → không so. */
+export function loiNeoHoiVien(hv: { gia_vnd: number; sao_thang: number }, saoBaoCao: number): string {
+  const lan = saoBaoCao > 0 ? Math.ceil(hv.gia_vnd / (saoBaoCao * 1000)) : 0;
+  const dau = lan >= 2 && lan <= 6 ? `Định đọc từ ${lan} báo cáo trong năm? ` : "";
+  const tang = hv.sao_thang > 0 ? `, tặng ${hv.sao_thang} Sao mỗi tháng` : "";
+  return `${dau}Hội viên năm ${vnd(hv.gia_vnd)} mở mọi chương của mọi báo cáo trong 365 ngày${tang} — mua một lần, không tự gia hạn.`;
+}
+
 /** Câu nâng hạng ở thẻ tài khoản (trung tính, nói rõ cách tính). null = không nâng được. */
 export function loiNangHang(hv: HoiVien): string | null {
   if (!hv.dang_la || !hv.nang_hang_duoc || hv.gia_nang_hang == null) return null;

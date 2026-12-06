@@ -1,6 +1,8 @@
 "use client";
 // VZ-2 — trang Tử vi: lá số lớn (2 giao diện, lớp vận hạn theo năm xem) → chi tiết cung đang chọn
 // → hỏi đáp AI ở DƯỚI, chiếm hết chiều ngang (chủ dự án chốt 2026-10-01).
+// UX-TD (2026-12-06, thay PR #461): thứ tự đọc = Tóm tắt lá số (dữ kiện engine) → lá số + chi tiết cung (giữ VZ-2) → Luận
+// giải toàn bộ → phần đào sâu (bản đồ 12 cung, lưu nguyệt, hộp bốn công cụ, cách cục) → sách xưa → hỏi đáp.
 import { caoDinhTren } from "@/lib/thanh-mang";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
@@ -24,7 +26,9 @@ import { NutXuongForm } from "@/components/huyen-hoc/NutXuongForm";
 import { MoiLapLaSo } from "@/components/huyen-hoc/MoiLapLaSo";
 import { LuanGiaiToanBo } from "@/components/huyen-hoc/LuanGiaiToanBo";
 import { LuuNguyet } from "@/components/huyen-hoc/LuuNguyet";
-import { KhoiMoLuoi } from "@/components/huyen-hoc/KhoiMoLuoi";
+import { HopCongCuTuVi } from "@/components/huyen-hoc/HopCongCuTuVi";
+import { TomDauLaSo } from "@/components/huyen-hoc/TomDauLaSo";
+import type { BanDoTuVi as BanDoTuViT } from "@/lib/tuvi-ban-do";
 import { PhiHoa } from "@/components/huyen-hoc/PhiHoa";
 import { NhipBaThang } from "@/components/huyen-hoc/NhipBaThang";
 import { DinhGioSinh } from "@/components/huyen-hoc/DinhGioSinh";
@@ -45,7 +49,7 @@ import { usePost } from "@/lib/goi-api";
 import { hoiMang, type HoiMangRes } from "@/lib/hoi-mang";
 import { useGoiYDau } from "@/lib/goi-y-dau";
 import { useChuHoiDap } from "@/components/luan-giai/chu-bao-cao";
-import { gioHienThi, kemTinhTrang, laSoTuHoSo, useHoSo } from "@/lib/hoso";
+import { gioHienThi, kemTinhTrang, laSoTuHoSo, tenGoi, useHoSo } from "@/lib/hoso";
 import { laSoNguoiThan, tenHien, useNguoiThan, type NguoiThan } from "@/lib/nguoi-than";
 import { taiAnhSvg } from "@/lib/tai-anh-svg";
 import { cn } from "@/lib/utils";
@@ -107,6 +111,12 @@ export function TuVi() {
   const [namXem, setNamXem] = useState(namNayVN);
   const { data: vh } = usePost<VanHanOutputT>("/api/tuvi/van-han", laSoGoc ? { la_so: laSoGoc, nam_xem: namXem } : null);
   const { data: lnm } = usePost<LuuNguyetOutputT>("/api/tuvi/luu-nguyet", laSo ? { la_so: laSo, nam_am: namXem } : null);
+  // UX-TD: bản đồ 12 cung tải MỘT lần ở đây — dùng chung cho khối Tóm tắt (mức năm nay, mười năm) và Bản đồ 12 cung.
+  const khongBietGioHs = !nt && hoSo?.do_tin_gio === "unknown";
+  const { data: bdTv, loi: bdLoi } = usePost<BanDoTuViT>("/api/tuvi/ban-do", laSoGoc && !khongBietGioHs ? { la_so: laSoGoc } : null);
+  // Giai đoạn 10 năm đang đi HÔM NAY theo engine (đổi năm ở Tết) — cho nhãn Đã qua / Đang đi / Sắp tới và dải giai đoạn.
+  const oDangDi = bdTv?.o?.find((o) => o.dai_han?.dang_di);
+  const dangDi = oDangDi && typeof bdTv?.thoi_gian?.nam_xem === "number" ? { chi: oDangDi.chi, nam: bdTv.thoi_gian.nam_xem } : null;
   const [lop, setLop] = useState({ dai_han: false, luu_nien: true });
   const [giaoDien, doiGiaoDien] = useGiaoDien("tuvi");
   const [phaiDoSang, setPhaiDoSang] = useState<PhaiDoSang>("nam");
@@ -214,9 +224,19 @@ export function TuVi() {
         {laSo && <p className="text-sm text-fg-faint">
           {ct("la_so_mau.moi")} <Link href={d("/tu-vi/la-so-mau")} className="text-gold underline">{ct("la_so_mau.link")}</Link>{ct("la_so_mau.sau")}
         </p>}
-        {/* CRO-2 (như Bát tự CRO-1): bài luận đời thường nằm dưới lá số + 4 khối nâng cao (~6 màn hình điện thoại) — một nút
-            ngay đầu lá số đưa người mới vào thẳng chương 1 (đã tự tải). Chỉ lá số của chính mình, chỉ bản Việt. */}
+        {/* UX-TD: khối Tóm tắt lá số (thay hàng nút CRO-2) — năm nay, mức từng mảng, câu bài đọc trả lời; mọi dữ kiện do
+            engine trả, lời mời khớp bài trả Sao. Chỉ lá số của chính mình, chỉ bản Việt. */}
         {ls && !nt && !en && (
+          <>
+            <TomDauLaSo moDun="tuvi" ten={hoSo ? tenGoi(hoSo) : null} banDo={khongBietGio ? null : bdTv ?? (bdLoi ? null : undefined)} />
+            <p className="text-sm text-fg-muted">
+              Có câu hỏi riêng?{" "}
+              <a href="#hoi-tu-vi" className="vung-cham text-gold underline underline-offset-4" data-testid="tu-vi-den-hoi"
+                onClick={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "den_hoi" })}>{ct("nut.hoi_la_so")}</a>
+            </p>
+          </>
+        )}
+        {ls && !nt && en && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button asChild size="lg">
               <a href="#luan-giai" data-testid="tu-vi-den-luan-giai"
@@ -225,8 +245,6 @@ export function TuVi() {
               </a>
             </Button>
             <span className="text-xs text-fg-faint">{ct("nut.doc_luan_giai_phu")}</span>
-            <a href="#hoi-tu-vi" className="text-sm text-gold underline underline-offset-4" data-testid="tu-vi-den-hoi"
-              onClick={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "den_hoi" })}>{ct("nut.hoi_la_so")}</a>
           </div>
         )}
         {laSo && !ls && !loi && <KhungTai dong={6} />}
@@ -320,53 +338,14 @@ export function TuVi() {
                 }} />
             </KhungLaSo>
             <DongHoaHan vh={vh} lop={lop} namXem={namXem} />
-            <DaiHanNhay ls={ls} vh={vh} namXem={namXem} tieuDe={c("dai_han.tieu_de")} onNhay={nhayDaiHan} />
+            <DaiHanNhay ls={ls} vh={vh} namXem={namXem} tieuDe={c("dai_han.tieu_de")} onNhay={nhayDaiHan} dangDi={dangDi} />
             <CungSaoMenh d={ls.cung_sao_menh} />
-            {laSoGoc && !khongBietGio && (
-              <BanDoTuVi laSo={laSoGoc} coBaoCao={!nt} onChonCung={xemCung} />
-            )}
 
             <div ref={chiTietRef} id="chi-tiet-cung" className="scroll-mt-20">
               <ChiTietCung ls={ls} chi={chiChon} phai={phaiDoSang} vanHan={lop.dai_han || lop.luu_nien ? vh : null} lop={lop}
-                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau}
+                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau} onChonCung={xemCung} chiDangDi={dangDi?.chi}
                 laSo={!khongBietGio ? laSoGoc : null} namXem={namXem} />
             </div>
-            {lnm && lnm.nam_am === namXem ? (
-              <LuuNguyet d={lnm} onHoi={hoi} onChonCung={xemCung} />
-            ) : <KhungTai dong={3} />}
-            {/* TV-V2: bốn khối nâng cao — mỗi khối chỉ gọi engine khi người dùng mở (không 4 request mỗi lần vào trang). */}
-            {laSoGoc && laSo && (
-              <div className="space-y-3">
-                <KhoiMoLuoi id="phi-hoa" Icon={Waypoints} tieuDe={ct("khoi.phi_hoa.tieu_de")}
-                  moTa={ct("khoi.phi_hoa.mo_ta")}
-                  onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "phi_hoa" })}>
-                  <PhiHoa laSo={laSoGoc} namXem={namXem} onChonCung={xemCung} onHoi={hoi} />
-                </KhoiMoLuoi>
-                <KhoiMoLuoi id="nhip-3-thang" Icon={CalendarClock} tieuDe={ct("khoi.nhip.tieu_de")}
-                  moTa={ct("khoi.nhip.mo_ta")}
-                  onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "nhip_3_thang" })}>
-                  <NhipBaThang laSo={laSo} onHoi={hoi} onChonCungTen={(ten) => { const c = ls.cung.find((k) => k.ten === ten); if (c) xemCung(c.chi); }} />
-                </KhoiMoLuoi>
-                {/* NT-1: định giờ (sửa giờ trong hồ sơ của bạn) và xem 2 người (so với lá số của bạn) chỉ cho lá số của chính bạn. */}
-                {!nt && <>
-                <KhoiMoLuoi id="dinh-gio" Icon={Clock3} tieuDe={ct("khoi.dinh_gio.tieu_de")}
-                  moTa={khongBietGio ? ct("khoi.dinh_gio.mo_ta_khong") : ct("khoi.dinh_gio.mo_ta")}
-                  onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "dinh_gio_mo" })}>
-                  <DinhGioSinh laSo={laSoGoc} hoSo={hoSo} khongBietGio={khongBietGio} />
-                </KhoiMoLuoi>
-                <KhoiMoLuoi id="hop-tham" Icon={HeartHandshake} tieuDe={ct("khoi.hop_tham.tieu_de")}
-                  moTa={ct("khoi.hop_tham.mo_ta")}
-                  onMoLanDau={() => ghi("chart_interacted", { mo_dun: "tuvi", kind: "hop_tham" })}>
-                  <HopThamTuVi laSo={laSoGoc} onHoi={hoi} />
-                </KhoiMoLuoi>
-                </>}
-              </div>
-            )}
-            <ChuGiai />
-            {ls.cach_cuc && <CachCuc ds={ls.cach_cuc} luuY={ls.cach_cuc_luu_y} onHoi={hoi} />}
-            {ls.co_canh_bao.length > 0 && (
-              <p className="text-xs text-fg-faint">{ls.co_canh_bao.map((c) => (CO_CO_LOI.has(c.loai) ? ct(`co.${c.loai}`) : c.chi_tiet)).join(" ")}</p>
-            )}
           </>
         )}
       </section>
@@ -378,6 +357,44 @@ export function TuVi() {
           <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
           {/* EN-ALL: bản Anh chưa có lối đi chéo mảng → bỏ khối CTA, giữ mốc đọc xong + góp ý (như Bát tự). */}
           <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
+        </section>
+      )}
+
+      {/* UX-TD: phần đào sâu nằm SAU bài luận — người mới đọc lời đời thường trước; người rành tìm ở đây. */}
+      {ls && (
+        <section id="dao-sau" aria-label={en ? "Deeper chart tools" : "Đào sâu lá số"} className="mt-10 scroll-mt-24 space-y-4">
+            {laSoGoc && !khongBietGio && (
+              <BanDoTuVi laSo={laSoGoc} duLieu={bdTv} coBaoCao={!nt} onChonCung={xemCung} />
+            )}
+            {lnm && lnm.nam_am === namXem ? (
+              <LuuNguyet d={lnm} onHoi={hoi} onChonCung={xemCung} />
+            ) : <KhungTai dong={3} />}
+            {/* TV-V2 + UX-TD: bốn công cụ nâng cao gom vào một hộp tab — mỗi công cụ chỉ gọi engine khi người dùng mở. */}
+            {laSoGoc && laSo && (
+              <HopCongCuTuVi tieuDeNhom={ct("cong_cu.tieu_de")} moTaNhom={ct("cong_cu.mo_ta")} muc={[
+                { id: "phi-hoa", Icon: Waypoints, tieuDe: ct("khoi.phi_hoa.tieu_de"), moTa: ct("khoi.phi_hoa.mo_ta"),
+                  onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "phi_hoa" }),
+                  noiDung: <PhiHoa laSo={laSoGoc} namXem={namXem} onChonCung={xemCung} onHoi={hoi} /> },
+                { id: "nhip-3-thang", Icon: CalendarClock, tieuDe: ct("khoi.nhip.tieu_de"), moTa: ct("khoi.nhip.mo_ta"),
+                  onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "nhip_3_thang" }),
+                  noiDung: <NhipBaThang laSo={laSo} onHoi={hoi} onChonCungTen={(ten) => { const c = ls.cung.find((k) => k.ten === ten); if (c) xemCung(c.chi); }} /> },
+                // NT-1: định giờ (sửa giờ trong hồ sơ của bạn) và xem 2 người (so với lá số của bạn) chỉ cho lá số của chính bạn.
+                ...(nt ? [] : [
+                  { id: "dinh-gio", Icon: Clock3, tieuDe: ct("khoi.dinh_gio.tieu_de"), nhac: khongBietGio,
+                    moTa: khongBietGio ? ct("khoi.dinh_gio.mo_ta_khong") : ct("khoi.dinh_gio.mo_ta"),
+                    onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "dinh_gio_mo" }),
+                    noiDung: <DinhGioSinh laSo={laSoGoc} hoSo={hoSo} khongBietGio={khongBietGio} /> },
+                  { id: "hop-tham", Icon: HeartHandshake, tieuDe: ct("khoi.hop_tham.tieu_de"), moTa: ct("khoi.hop_tham.mo_ta"),
+                    onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "hop_tham" }),
+                    noiDung: <HopThamTuVi laSo={laSoGoc} onHoi={hoi} /> },
+                ]),
+              ]} />
+            )}
+            <ChuGiai />
+            {ls.cach_cuc && <CachCuc ds={ls.cach_cuc} luuY={ls.cach_cuc_luu_y} onHoi={hoi} />}
+            {ls.co_canh_bao.length > 0 && (
+              <p className="text-xs text-fg-faint">{ls.co_canh_bao.map((c) => (CO_CO_LOI.has(c.loai) ? ct(`co.${c.loai}`) : c.chi_tiet)).join(" ")}</p>
+            )}
         </section>
       )}
 

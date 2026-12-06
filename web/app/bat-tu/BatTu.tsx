@@ -24,6 +24,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CachChinhBatTu, khoaLaSo, useCachChinh } from "@/lib/cach-chinh-battu";
 import { ghi } from "@/lib/do-luong";
 import { cuonToiLuanGiai, useCuaLuanGiai } from "@/lib/cta-sao";
+import { TomDauLaSo } from "@/components/huyen-hoc/TomDauLaSo";
+import type { BanDoBatTu as BanDoBatTuT } from "@/lib/battu-ban-do";
 import type { LaSoBatTu, LuuNienBatTu } from "@/lib/battu-kieu";
 import { useGiaoDien, type GiaoDien } from "@/lib/giao-dien-la-so";
 import { usePost } from "@/lib/goi-api";
@@ -77,6 +79,8 @@ export function BatTu() {
   const { data: ls, loi, thuLai } = usePost<LaSoBatTu>("/api/battu/la-so", laSo);
   const [namXem, setNamXem] = useState(namNayVN);
   const { data: ln } = usePost<LuuNienBatTu>("/api/battu/luu-nien", laSo ? { la_so: laSo, nam_xem: namXem } : null);
+  // UX-TD: bản đồ lá số tải MỘT lần ở đây — dùng chung cho khối Tóm tắt (mức năm nay, mười năm) và Bản đồ lá số.
+  const { data: bdBt, loi: bdLoi } = usePost<BanDoBatTuT>("/api/battu/ban-do", laSo ? { la_so: laSo } : null);
   const [giaoDien, doiGiaoDien] = useGiaoDien("battu");
   const chatRef = useRef<HTMLElement>(null);
   const tuTruRef = useRef<HTMLDivElement>(null);
@@ -135,6 +139,9 @@ export function BatTu() {
             </p>
             {ls.loi_thuong?.chan_dung && <p className="font-serif text-xl leading-snug sm:text-2xl">{ls.loi_thuong.chan_dung}</p>}
             {ls.loi_thuong?.cau_tu_soi && <p className="text-sm italic text-moon">“{ls.loi_thuong.cau_tu_soi}”</p>}
+            {/* UX-TD: bản Việt — nút xuống bài luận nằm trong khối Tóm tắt lá số ngay dưới; bản Anh giữ nút ở đây. */}
+            {en && (
+            <>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
               <Button asChild size="lg">
                 <a href="#luan-giai" data-testid="bat-tu-den-luan-giai"
@@ -151,10 +158,14 @@ export function BatTu() {
               </Button>
               <span className="text-xs text-fg-faint">{cb("nut.doc_luan_giai_phu")}</span>
             </div>
+            </>
+            )}
           </div>
         )}
+        {/* UX-TD: Tóm tắt lá số — năm nay, mức từng mảng, câu bài đọc trả lời (dữ kiện engine, khớp bài trả Sao). */}
+        {ls && !en && <TomDauLaSo moDun="battu" ten={hoSo ? tenGoi(hoSo) : null} banDo={bdBt ?? (bdLoi ? null : undefined)} />}
         {/* BD-1: bản đồ lá số bấm được — ngay sau lời mở đầu, trước bảng kỹ thuật (phương án 4 chủ dự án duyệt). */}
-        {laSo && ls && <BanDoBatTu laSo={laSo} />}
+        {laSo && ls && <BanDoBatTu laSo={laSo} duLieu={bdBt} />}
         {ls && (
           <button type="button" onClick={doiChiTiet} aria-expanded={moChiTiet} aria-controls="la-so-chi-tiet"
             className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line/70 px-4 py-3 text-left transition-colors hover:border-gold/50"

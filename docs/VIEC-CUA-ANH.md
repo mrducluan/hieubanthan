@@ -3,11 +3,21 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-05 (việc mới nhất ở ngay dưới — NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-06 (việc mới nhất ở ngay dưới — UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## 0z. UX-TD — thay PR #461 (2026-12-06)
+
+- [ ] **Đóng PR #461** sau khi PR thay thế được merge (PR mới gồm phần dùng được của #461 + sửa lỗi soát).
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel)** — engine có lời mới cho câu "kích / tăng tài lộc"; web không phụ thuộc trường mới nào của engine nên lệch thứ tự cũng không vỡ trang. Không migration, không env mới.
+- [ ] Mở `/tu-vi` và `/bat-tu` bằng hồ sơ của anh: đầu trang có khối **"Tóm tắt lá số"** (năm nay + nên làm / nên tránh, mười năm, mức từng mảng, câu trả lời mẫu, các câu chương khoá trả lời). Bấm một mảng / một câu hỏi → tới đúng chương của bài luận.
+- [ ] `/tu-vi`: bấm giai đoạn 10 năm đang đi trên dải → năm xem giữ năm nay (trước nhảy lùi về 2019); bốn công cụ (đường bay, 3 tháng tới, định giờ, xem 2 người) gom trong một khung gập dưới bài luận.
+- [ ] Hỏi đáp Tử vi / Bát tự thử câu "Làm sao kích tài lộc năm nay?" và "Đeo gì để tăng tài lộc?": câu đầu nói thẳng vào điều hỏi, không gợi ý mua / đeo vật gì.
+- [ ] Khi anh bật **Hội viên năm** (`sao.hoi_vien.bat` + cổng nạp): hộp mở khoá của mọi báo cáo và khối Tóm tắt tự hiện một dòng mời Hội viên (giá lấy từ cài đặt). Chưa bật thì không hiện ở đâu, `/hop-doi` cũng không còn thẻ dẫn vào trang "Sắp có".
+- [ ] Đo sau 2 tuần ở PostHog: `sao_cta_clicked{tu: tom_dau | tom_dau_cau | hop_mo_khoa}`, `chart_interacted{kind: tom_dau_mang | tom_dau_nam | tom_dau_van_han | tom_dau_cau_mau}` so với `unlock_clicked{mo_dun: tuvi | battu}`.
 
 ## 0y. NL-1 — thay PR #446 (2026-12-05) — chi tiết `docs/KE-HOACH-NOI-LUAN-GIAI-DONG-BO.md`
 

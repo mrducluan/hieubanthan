@@ -212,6 +212,8 @@ NHAN_RO: list[tuple[str, tuple[str, ...], list[str]]] = [
     ("chuyện đi công tác", ("di_xa",), [r"(di|chuyen di|dot) cong tac"]),
     ("chuyện xin việc, phỏng vấn", ("doi_viec",), [r"phong van", r"xin viec", r"(nop|gui) (don|ho so|cv)", r"tim viec"]),
     ("chuyện nghỉ việc", ("doi_viec",), [r"nghi viec", r"bo viec", r"xin nghi"]),
+    ("chuyện làm cho tài lộc khá lên", ("lam_giau",), [r"(kich hoat|kich|hut|thu hut|chieu|tang|cai thien) (them |duoc |cho |cung )*(tai loc|tai van|van tai)",
+                                                      r"(?<!\w)(hut|chieu) (tien|tai loc)(?!\w)"]),
     ("chuyện lương, xin tăng lương", ("thang_tien", "lam_giau"), [r"(tang|len|deal|dam phan|xin) luong", r"(?<!\w)luong (thang|co|len|tang)"]),
     ("chuyện chốt đơn hàng, đàm phán", ("kinh_doanh",), [r"don hang", r"chot (don|hop dong|deal)", r"dam phan"]),
     ("chuyện mở thêm chi nhánh", ("kinh_doanh",), [r"mo (them )?chi nhanh", r"chi nhanh (moi|thu)"]),
@@ -724,6 +726,41 @@ def hoi_dau_tu(t: str, dieu: dict | None = None) -> bool:
     return (dieu or {}).get("ma") == "dau_tu" or _co(t, _DAU_TU)
 
 
+# UX-TD (2026-12-06): câu "kích / hút / chiêu / tăng tài lộc", "đeo gì cho có lộc" — người hỏi muốn MỘT CÁCH làm cho tiền vào
+# nhiều hơn. Trước, đoạn mở đầu chỉ nêu mức mảng tiền bạc như mọi câu về tiền. Nay nói thẳng trước: lá số không có nút
+# "kích" tài lộc — tiền vào nhờ cách kiếm hợp và đúng lúc (mức, việc nên làm, điều nên để ý của chính lá số theo sau như cũ).
+# Hỏi vật đeo / vật đặt: nói rõ hệ thống không gợi ý mua hay đeo vật gì (NL-1 — câu phủ định, không phải lời gợi ý mua).
+KICH_LOC = ("Lá số không có nút nào để “kích” tài lộc; tiền vào nhiều hơn là nhờ làm đúng cách kiếm tiền hợp với bạn và "
+            "chọn đúng lúc")
+KHONG_VAT_DEO = ("Về vật đeo, vật đặt trong nhà: Hiểu Bản Thân không gợi ý mua hay đeo vật gì để đổi vận, vì điều ấy không "
+                 "nằm trong phép tính của lá số.")
+# So khớp: người dùng gõ CÓ dấu → so trên câu có dấu (chữ bỏ dấu trùng nhau: tài / tại / tai nạn / tam tai, lộc / lốc, vượng /
+# vướng, đặt / đạt / đất); gõ KHÔNG dấu → chỉ nhận cụm ghép rõ nghĩa ("tai loc", "tai van") — `chung.khop_dau` (EN-5).
+_LOC_CD = r"(tài lộc|tài vận|vận tài|tài khí|(?<!\w)lộc(?! tồn)(?!\w))"
+_KICH_CD = [rf"(kích hoạt|kích|hút|thu hút|chiêu|cầu|đón|tăng|cải thiện)( (thêm|được|cho|cung))* {_LOC_CD}",
+            rf"{_LOC_CD} (vượng|khá|tốt|mạnh) (lên|hơn)", r"(?<!\w)(chiêu|hút|kích) tài(?!\w)", r"hút tiền"]
+_LOC_KD = r"(tai loc|tai van|van tai)"
+_KICH_KD = [rf"(kich hoat|kich|hut|thu hut|chieu|cau|don|tang|cai thien)( (them|duoc|cho|cung))* {_LOC_KD}"]
+_DEO_CD = [r"(?<!\w)(đeo|đặt|bày|trưng|treo|thỉnh) (cái |con |cây |màu |vật |đồ )?(gì|nào)(?!\w)", r"vật phẩm",
+           r"vòng (tay|đá|phong thu[ỷủ])", r"đá phong thu[ỷủ]", r"(?<!\w)(tỳ hưu|thiềm thừ|cóc ba chân|cây kim tiền)(?!\w)",
+           r"(?<!\w)(đeo|đặt|bày|treo|thỉnh) (vòng|nhẫn|đá|tượng|tranh|cây|bùa|linh vật)(?!\w)"]
+_DEO_KD = [r"(?<!\w)deo (cai |con |mau |vat )?(gi|nao)(?!\w)", r"vat pham", r"vong (tay|da|phong thuy)", r"da phong thuy",
+           r"(?<!\w)(ty huu|thiem thu|coc ba chan|cay kim tien)(?!\w)", r"(?<!\w)(deo|thinh) (vong|nhan|da|tuong|bua|linh vat)(?!\w)"]
+_TIEN_CD = [_LOC_CD, r"(?<!\w)(chiêu|hút|kích) tài(?!\w)", r"hút tiền", r"tiền (vào|về)", r"(?<!\w)tiền bạc(?!\w)", r"may mắn về tiền"]
+_TIEN_KD = [_LOC_KD, r"chieu tai loc", r"hut tai loc"]
+
+
+def hoi_vat_deo(t: str, raw: str | None = None) -> bool:
+    from app.hoidap import chung  # noqa: PLC0415
+    return chung.khop_dau(raw, t, _DEO_CD, _DEO_KD)
+
+
+def hoi_kich_loc(t: str, raw: str | None = None) -> bool:
+    """Câu hỏi cách làm cho tài lộc khá lên (kể cả hỏi vật đeo, vật đặt để có lộc)."""
+    from app.hoidap import chung  # noqa: PLC0415
+    return chung.khop_dau(raw, t, _KICH_CD, _KICH_KD) or (hoi_vat_deo(t, raw) and chung.khop_dau(raw, t, _TIEN_CD, _TIEN_KD))
+
+
 def la_quyet_dinh(t: str) -> bool:
     """Câu hỏi một quyết định lớn ("có nên … không", "… hay …") — đoạn mở đầu không trả lời có / không."""
     from app.hoidap import hieu_cau  # noqa: PLC0415
@@ -1216,6 +1253,13 @@ def doi_song_mo(goi: dict, t: str, mon: str, raw: str | None = None, khoa: tuple
         phan.append(L("hoi.md.khong_dau_tu", KHONG_DAU_TU))
     if la_quyet_dinh(t):
         phan.append(L("hoi.md.khong_quyet", KHONG_QUYET))
+    if _nn.la_viet() and ((dieu or {}).get("mang") == "tien_bac" or (ds or {}).get("chuong") == "tien_bac") \
+            and hoi_kich_loc(t, raw or goc):
+        # UX-TD: chỉ khi điều được hỏi thuộc mảng TIỀN — nói thẳng vào điều được hỏi trước; mức + việc + điều nên để ý của
+        # lá số theo sau như mọi câu về tiền.
+        phan.insert(0, KICH_LOC)
+        if hoi_vat_deo(t, raw or goc):
+            phan.append(KHONG_VAT_DEO)
     dieu0 = dieu
     if dieu and ds and chuong_cua(dieu) and chuong_cua(dieu) != ds.get("chuong") and not (sn or th_cau or cs) \
             and ds.get("chuong") not in _CHUONG_GAN.get(chuong_cua(dieu), ()):
