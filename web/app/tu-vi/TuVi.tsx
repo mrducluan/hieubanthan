@@ -258,7 +258,6 @@ export function TuVi() {
               {laSo && !nt && (
                 <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="scroll-mt-24 pt-2">
                   <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
-                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
                 </section>
               )}
 
@@ -463,6 +462,12 @@ export function TuVi() {
             />
             </HanhDongTrucQuan.Provider>
           </section>
+
+          {laSo && ls && !nt && (
+            <div className="mt-10">
+              <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
+            </div>
+          )}
         </div>
         </XemNguoiThanCtx.Provider>
       </div>

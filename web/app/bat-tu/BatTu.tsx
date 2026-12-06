@@ -189,7 +189,6 @@ export function BatTu() {
           <CachChinhBatTu.Provider value={{ cach: cachChinh }}>
             <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
           </CachChinhBatTu.Provider>
-          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />
         </section>
       )}
 
@@ -381,6 +380,12 @@ export function BatTu() {
           gui={(cau) => hoiMang("/api/battu/hoi", { cau_hoi: cau, ...(laSo ? { la_so: kemTinhTrang(laSo, hoSo) } : {}) })}
         />
       </section>
+
+      {laSo && ls && (
+        <div className="mt-10">
+          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />
+        </div>
+      )}
     </div>
     </TenHienProvider>
   );
