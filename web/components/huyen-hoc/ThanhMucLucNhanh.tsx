@@ -84,7 +84,7 @@ export function ThanhMucLucNhanh({
   return (
     <nav aria-label={ariaLabel} data-testid={`muc-luc-nhanh-${moDun}`}
       style={{ top: `${topPx}px` }}
-      className="sticky z-10 w-full max-w-full overflow-x-auto overscroll-x-contain rounded-full border border-line/70 bg-surface/90 px-2 py-1.5 shadow-sm backdrop-blur-md [scrollbar-width:none] print:hidden">
+      className="w-full max-w-full overflow-x-auto overscroll-x-contain rounded-full border border-line/70 bg-surface/90 px-2 py-1.5 shadow-sm backdrop-blur-md [scrollbar-width:none] lg:sticky lg:z-10 print:hidden">
       <ol className="flex min-w-max items-center gap-1.5">
         {muc.map((m) => {
           const Icon = m.Icon;

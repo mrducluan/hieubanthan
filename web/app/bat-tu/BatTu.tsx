@@ -113,7 +113,7 @@ export function BatTu() {
   const phaiDangDung: PhaiDangDung[] = [
     { nhan: gioTy === "da_ty" ? cb("phai.gio_ty_giu") : cb("phai.gio_ty_doi"), khac: gioTy !== "da_ty" },
     { nhan: gioSinh === "mat_troi" ? cb("phai.gio_mat_troi") : cb("phai.gio_dong_ho"), khac: gioSinh === "mat_troi" },
-    ...(namBanCau ? [{ nhan: dieuHau === "noi_sinh" ? cb("phai.mua_noi_sinh") : cb("phai.dieu_hau.bac"), khac: dieuHau === "noi_sinh" }] : []),
+    ...(namBanCau ? [{ nhan: dieuHau === "noi_sinh" ? cb("phai.mua_noi_sinh") : cb("phai.mua_tiet_khi"), khac: dieuHau === "noi_sinh" }] : []),
     { nhan: cb("phai.tiet_khi") },
   ];
 

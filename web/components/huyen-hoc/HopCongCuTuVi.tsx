@@ -71,47 +71,43 @@ export function HopCongCuTuVi({
           const mo = dangMo === m.id;
           const Icon = m.Icon;
           return (
-            <div key={m.id} id={m.id} data-testid={m.id} className="scroll-mt-24">
-              <button
-                type="button"
-                aria-expanded={mo}
-                aria-controls={`noi-dung-${m.id}`}
-                onClick={() => kichHoat(m)}
-                className={cn(
-                  "flex h-full min-h-12 w-full flex-col justify-between gap-2 rounded-xl border p-3.5 text-left transition-colors",
-                  mo
-                    ? "border-gold bg-gold/12 text-fg shadow-sm"
-                    : m.nhac
-                      ? "border-moon/50 bg-moon/[0.08] text-fg hover:border-gold/60"
-                      : "border-line/70 bg-bg/35 text-fg hover:border-line hover:bg-surface-2/50",
-                )}>
-                <span className="flex w-full items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-serif text-base font-semibold text-fg">
-                    <Icon className={cn("size-4 shrink-0", mo ? "text-gold" : "text-gold/85")} aria-hidden />
-                    <span>{m.tieuDe}</span>
+            <div key={m.id} data-testid={m.id} className="contents">
+              <div id={m.id} className="order-1 scroll-mt-24">
+                <button
+                  type="button"
+                  aria-expanded={mo}
+                  aria-controls={`noi-dung-${m.id}`}
+                  onClick={() => kichHoat(m)}
+                  className={cn(
+                    "flex h-full min-h-12 w-full flex-col justify-between gap-2 rounded-xl border p-3.5 text-left transition-colors",
+                    mo
+                      ? "border-gold bg-gold/12 text-fg shadow-sm"
+                      : m.nhac
+                        ? "border-moon/50 bg-moon/[0.08] text-fg hover:border-gold/60"
+                        : "border-line/70 bg-bg/35 text-fg hover:border-line hover:bg-surface-2/50",
+                  )}>
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-serif text-base font-semibold text-fg">
+                      <Icon className={cn("size-4 shrink-0", mo ? "text-gold" : "text-gold/85")} aria-hidden />
+                      <span>{m.tieuDe}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      {m.nhac && <span className="size-2 rounded-full bg-moon" aria-hidden />}
+                      <ChevronDown className={cn("size-4 shrink-0 text-fg-faint transition-transform motion-reduce:transition-none", mo && "rotate-180 text-gold")} aria-hidden />
+                    </span>
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    {m.nhac && <span className="size-2 rounded-full bg-moon" aria-hidden />}
-                    <ChevronDown className={cn("size-4 shrink-0 text-fg-faint transition-transform motion-reduce:transition-none", mo && "rotate-180 text-gold")} aria-hidden />
-                  </span>
-                </span>
-                <span className="line-clamp-2 text-xs leading-relaxed text-fg-muted">{m.moTa}</span>
-              </button>
+                  <span className="line-clamp-2 text-xs leading-relaxed text-fg-muted">{m.moTa}</span>
+                </button>
+              </div>
+              {daMo[m.id] && (
+                <div ref={mo ? panelRef : undefined} id={`noi-dung-${m.id}`} hidden={dangMo !== m.id}
+                  className="order-2 col-span-full mt-2 rounded-xl border border-line/70 bg-bg/45 p-4 sm:p-5">
+                  {m.noiDung}
+                </div>
+              )}
             </div>
           );
         })}
-      </div>
-
-      {/* Đã mở một lần thì giữ trong DOM (ẩn khi chuyển tab) để không gọi lại engine. */}
-      <div ref={panelRef}>
-        {muc.map((m) =>
-          daMo[m.id] ? (
-            <div key={m.id} id={`noi-dung-${m.id}`} hidden={dangMo !== m.id}
-              className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 sm:p-5">
-              {m.noiDung}
-            </div>
-          ) : null,
-        )}
       </div>
     </section>
   );
