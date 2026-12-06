@@ -61,17 +61,21 @@ test("vòng sao theo hạn: ô lưu niên có Thái Tuế của năm, ô đại 
   await expect(page.getByTestId("vong-han")).toHaveCount(0);
 });
 
-test("dải 10 năm ↔ lá số: chạm giai đoạn → ô ĐẠI HẠN đúng cung đó, năm xem = năm đầu giai đoạn", async ({ page }) => {
+test("dải 10 năm ↔ lá số: chạm giai đoạn → ô ĐẠI HẠN đúng cung đó, năm xem = năm đầu giai đoạn (giai đoạn đang đi giữ năm nay — UX-TD)", async ({ page }) => {
   const laSo = await moLaSo(page, HO_SO.nhuan);
   await batLop(page, true, false);
   const dai = page.getByTestId("dai-han-nhay");
   // Giai đoạn đang xem khớp ô ĐẠI HẠN.
   const tenCung = async (nut: Locator) => (await nut.getAttribute("aria-label"))!.match(/cung ([^,]+),/)![1]!;
   await expect(oCo(laSo, "dai_han")).toHaveAccessibleName(new RegExp(`^Cung ${await tenCung(dai.locator("[aria-current='true']"))}`));
+  // UX-TD: giai đoạn đang đi (engine báo qua bản đồ lá số) giữ NĂM NAY, không nhảy lùi về năm đầu giai đoạn.
+  await expect(page.getByTestId("tom-dau-nam")).toBeVisible();
+  const nhanDangDi = (await dai.locator("[aria-current='true']").getAttribute("aria-label"))!;
+  const namNay = (await page.getByRole("group", { name: "Năm xem hạn" }).innerText()).match(/\d{4}/)![0]!;
   for (const k of [0, 3, 7]) {
     const nut = dai.getByRole("button").nth(k);
     const nhan = (await nut.getAttribute("aria-label"))!;
-    const nam = nhan.match(/từ năm (\d{4})/)![1]!;
+    const nam = nhan === nhanDangDi ? namNay : nhan.match(/từ năm (\d{4})/)![1]!;
     await nut.click();
     await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(nam);
     await expect(dai.locator("[aria-current='true']")).toHaveAttribute("aria-label", nhan);
