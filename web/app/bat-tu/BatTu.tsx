@@ -22,6 +22,7 @@ import { ChipPhai, DongGhiChu, DongPhai, KhungPhai, type PhaiDangDung } from "@/
 import { BanDoBatTu } from "@/components/huyen-hoc/BanDoBatTu";
 import { TrucBayGioBatTu } from "@/components/huyen-hoc/TrucBayGioBatTu";
 import { ThanhMucLucNhanh, type MucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
+import { LaSoNoi } from "@/components/huyen-hoc/LaSoNoi";
 import { ChanLaSo } from "@/components/huyen-hoc/ChanLaSo";
 import { SachXuaNoi } from "@/components/huyen-hoc/SachXuaNoi";
 import { SachXuaGhi } from "@/components/huyen-hoc/SachXuaGhi";
@@ -145,6 +146,27 @@ export function BatTu() {
               muc={mucLucNhanh}
               ariaLabel={cb("gs.muc_luc.aria")}
             />
+
+            {/* UX-GS2: nút tròn nổi — xem lại bảng tứ trụ ở bất cứ đâu trên trang. */}
+            <LaSoNoi moDun="battu" Icon={TableProperties} anTheoId="bang-tu-tru-chuyen-sau"
+              chu={{ nut: cb("noi.nut"), tieuDe: cb("noi.tieu_de"), phong: cb("noi.phong"), thu: cb("noi.thu"), an: cb("noi.an") }}
+              chan={(dong) => (
+                <button type="button" data-testid="la-so-noi-day-du"
+                  onClick={() => { dong(); ghi("chart_interacted", { mo_dun: "battu", kind: "la_so_noi_chi_tiet" }); moBangChiTiet(); }}
+                  className="inline-flex min-h-10 items-center rounded-full border border-gold/50 bg-gold/10 px-4 text-sm font-medium text-fg transition-colors hover:bg-gold/20">
+                  {cb("noi.day_du")}
+                </button>
+              )}>
+              {(to) => (
+                <div className={cn(`la-so-${giaoDien}`, "space-y-3 rounded-2xl p-3 sm:p-4")} style={{ background: "var(--ls-nen)", color: "var(--ls-chu)" }}>
+                  <p className="text-sm text-[var(--ls-mo)]">
+                    {cb("nhat_chu")} <b style={{ color: "var(--ls-nhan)" }}>{ten("can", ls.nhat_chu.can)}</b> · {ten("am_duong", ls.nhat_chu.am_duong)} {ten("hanh", ls.nhat_chu.ngu_hanh)}
+                  </p>
+                  {/* Bảng gọn: thu nhỏ cả bảng cho vừa khung (bốn trụ luôn thấy đủ); phóng to: cỡ thật, vuốt ngang khi hẹp. */}
+                  <div className="overflow-x-auto"><div className={cn(en ? "min-w-[42rem]" : "min-w-[30rem]", !to && (en ? "[zoom:0.5] sm:[zoom:0.58]" : "[zoom:0.68] sm:[zoom:0.8]"))}><BangTuTru ls={ls} /></div></div>
+                </div>
+              )}
+            </LaSoNoi>
 
             {/* TẦNG 1a: Lời thường về Nhật chủ (giữ nguyên thứ tự đầu tiên & hợp đồng test) */}
             <div id="guong-soi-battu" className="glass scroll-mt-24 space-y-3 rounded-2xl p-5 sm:p-6" data-testid="bat-tu-loi-thuong">

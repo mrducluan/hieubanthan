@@ -34,6 +34,7 @@ import { LuuNguyet } from "@/components/huyen-hoc/LuuNguyet";
 import { GuongSoiTuVi } from "@/components/huyen-hoc/GuongSoiTuVi";
 import { HopCongCuTuVi } from "@/components/huyen-hoc/HopCongCuTuVi";
 import { ThanhMucLucNhanh, type MucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
+import { LaSoNoi } from "@/components/huyen-hoc/LaSoNoi";
 import { PhiHoa } from "@/components/huyen-hoc/PhiHoa";
 import { NhipBaThang } from "@/components/huyen-hoc/NhipBaThang";
 import { DinhGioSinh } from "@/components/huyen-hoc/DinhGioSinh";
@@ -82,7 +83,7 @@ const namNayVN = () => Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho
 export function TuVi() {
   const hoSo = useHoSo();
   const c = useChu();
-  const { c: ct, en } = useChuTuVi();
+  const { c: ct, en, ten: tenTv } = useChuTuVi();
   const d = useDuong();
   const GOI_Y = useGoiYDau("tuvi", en, GOI_Y_KHOA.map((g) => ({ nhom: ct(g.nhom), cau: g.cau.map((k) => ct(k)) })), useChuHoiDap().c("goi_y"));
   const [hoaLinh, setHoaLinh] = useState<"viet" | "trung">("viet");
@@ -241,6 +242,33 @@ export function TuVi() {
                 muc={mucLucNhanh}
                 ariaLabel={ct("gs.muc_luc.aria")}
               />
+
+              {/* UX-GS2: nút tròn nổi — xem lại lá số ở bất cứ đâu trên trang, không mất chỗ đang đọc. */}
+              <LaSoNoi moDun="tuvi" Icon={Orbit} anTheoId="la-so-chuyen-sau"
+                chu={{ nut: ct("noi.nut"), tieuDe: ct("noi.tieu_de"), phong: ct("noi.phong"), thu: ct("noi.thu"), an: ct("noi.an") }}
+                chan={(dong) => (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" data-testid="la-so-noi-chi-tiet"
+                      onClick={() => { dong(); ghi("chart_interacted", { mo_dun: "tuvi", kind: "la_so_noi_chi_tiet" }); xemCung(chiChon); }}
+                      className="inline-flex min-h-10 items-center rounded-full border border-gold/50 bg-gold/10 px-4 text-sm font-medium text-fg transition-colors hover:bg-gold/20">
+                      {ct("noi.chi_tiet", { cung: tenTv("cung", ls.cung.find((x) => x.chi === chiChon)?.ten ?? "") })}
+                    </button>
+                    <p className="text-xs text-fg-faint">{ct("noi.goi_y")}</p>
+                  </div>
+                )}>
+                {(to) => (
+                  <div className="group/ls" data-gon={to ? "0" : "1"} data-noi={to ? "0" : "1"}>
+                    <div className={cn(to && "overflow-x-auto overscroll-x-contain")}>
+                      <div className={cn("overflow-hidden rounded-2xl", to && "min-w-[760px] sm:min-w-0")}>
+                        <LaSoTuVi ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien}
+                          ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten}
+                          gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)} chon={chiChon} phaiDoSang={phaiDoSang}
+                          onChon={(c) => { setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung", noi: 1 }); }} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </LaSoNoi>
 
               {/* TẦNG 1: Gương soi Bản mệnh + Trục Bây Giờ + 2 Biểu đồ Trực quan */}
               <div id="guong-soi-dau" className="scroll-mt-24">

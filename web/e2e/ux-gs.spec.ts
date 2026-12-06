@@ -147,3 +147,62 @@ for (const rong of [360, 390]) {
     }
   });
 }
+
+// UX-GS2 — thanh mục lục dính trên điện thoại + nút tròn nổi mở lá số.
+for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-tu", "battu", "ban-do-bat-tu"]] as const) {
+  test(`${duong}, 390px: thanh mục lục dính dưới thanh đầu trang, vuốt ngang được, không làm tràn trang`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await napHoSo(page, LUAN);
+    await page.goto(duong);
+    const nav = page.getByTestId(`muc-luc-nhanh-${md}`);
+    await expect(nav).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator("[data-muc-luc-dinh]")).toHaveAttribute("data-muc-luc-dinh", "0");
+    await page.locator(`#${banDo}`).waitFor({ timeout: 60_000 });
+    await page.evaluate((i) => document.getElementById(i)?.scrollIntoView(), banDo);
+    await expect(page.locator("[data-muc-luc-dinh]")).toHaveAttribute("data-muc-luc-dinh", "1");
+    const o = await page.evaluate((m) => {
+      const k = document.querySelector<HTMLElement>(`[data-testid="muc-luc-nhanh-${m}"]`)!;
+      const r = k.getBoundingClientRect();
+      const dau = document.querySelector<HTMLElement>("[data-thanh-dau]")!.getBoundingClientRect().bottom;
+      return { top: r.top, bottom: r.bottom, dau, cuon: k.scrollWidth > k.clientWidth, tran: document.documentElement.scrollWidth - innerWidth };
+    }, md);
+    expect(o.top).toBeGreaterThanOrEqual(o.dau - 1);   // không chui dưới thanh đầu trang
+    expect(o.bottom).toBeLessThan(220);                 // vẫn nằm sát đỉnh màn hình sau khi cuộn
+    expect(o.cuon).toBe(true);                          // nhiều mục hơn bề ngang → vuốt ngang
+    expect(o.tran).toBeLessThanOrEqual(0);
+    // Mục đang đọc được đưa vào tầm mắt của dải cuộn.
+    const cur = nav.locator('[aria-current="location"]');
+    await expect(cur).toBeVisible();
+    await expect(cur).toBeInViewport();
+  });
+
+  test(`${duong}, 390px: nút tròn nổi mở lá số → phóng to → thu gọn → ẩn về nút tròn`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await napHoSo(page, LUAN);
+    await page.goto(duong);
+    const nut = page.getByTestId(`la-so-noi-nut-${md}`);
+    await expect(nut).toBeVisible({ timeout: 60_000 });
+    const hop = await nut.boundingBox();
+    expect(hop!.width).toBeGreaterThanOrEqual(44);
+    expect(hop!.x + hop!.width).toBeLessThanOrEqual(390);
+    await nut.click();
+    const bang = page.getByTestId(`la-so-noi-${md}`);
+    await expect(bang).toHaveAttribute("data-trang-thai", "gon");
+    await expect(bang.locator(md === "tuvi" ? "svg.la-so" : "[role=table]").first()).toBeVisible();
+    const b = await bang.boundingBox();
+    expect(b!.x).toBeGreaterThanOrEqual(0);
+    expect(b!.x + b!.width).toBeLessThanOrEqual(390);
+    await page.getByTestId(`la-so-noi-co-${md}`).click();
+    await expect(bang).toHaveAttribute("data-trang-thai", "to");
+    await page.getByTestId(`la-so-noi-co-${md}`).click();
+    await expect(bang).toHaveAttribute("data-trang-thai", "gon");
+    await page.keyboard.press("Escape");
+    await expect(bang).toHaveCount(0);
+    await expect(nut).toBeVisible();
+    await nut.click();
+    await page.getByTestId(`la-so-noi-an-${md}`).click();
+    await expect(bang).toHaveCount(0);
+    await expect(nut).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
