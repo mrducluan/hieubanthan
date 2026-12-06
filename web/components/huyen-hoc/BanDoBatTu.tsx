@@ -40,8 +40,9 @@ const MAU_MUC: Record<string, string> = { thuan: "rgb(111 211 160)", can_bang: "
 
 type LaSo = { birth_date: string; birth_time?: string | null; gender?: string } & Record<string, unknown>;
 
-export function BanDoBatTu({ laSo }: { laSo: LaSo }) {
-  const { data } = usePost<BD>("/api/battu/ban-do", { la_so: laSo });
+export function BanDoBatTu({ laSo, duLieu }: { laSo: LaSo; /** UX-TD: dữ liệu trang đã tải sẵn (dùng chung với khối Tóm tắt) — không gọi engine lần hai. */ duLieu?: BD | null }) {
+  const { data: tuTai } = usePost<BD>("/api/battu/ban-do", duLieu === undefined ? { la_so: laSo } : null);
+  const data = duLieu !== undefined ? duLieu : tuTai;
   if (!data?.o?.length || !data.ngu_hanh) return null;
   return <TenHienProvider ten={[data.ten_hien]}><BanDo bd={data} khoa={khoaLaSo(laSo)} /></TenHienProvider>;
 }

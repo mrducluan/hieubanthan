@@ -1,7 +1,7 @@
 "use client";
-// Sub-Tab Hub cho 4 công cụ Tử vi chuyên sâu (Đường bay tứ hoá, 3 tháng tới, Định giờ sinh, Xem lá số 2 người).
-// Thay thế 4 khối dọc dài bằng lưới Sub-Tab ngang gọn: chỉ dựng nội dung và gọi engine khi người dùng bấm mở lần đầu,
-// giữ nguyên id / data-testid / aria-controls="noi-dung-<id>" để hỗ trợ link neo (#hop-tham…) và kiểm thử tự động.
+// UX-TD — một khung gom 4 công cụ Tử vi nâng cao (đường bay tứ hoá, 3 tháng tới, định giờ sinh, xem lá số 2 người):
+// bốn dòng gập gọn thay bốn khối rời; chỉ dựng nội dung và gọi engine khi người dùng mở lần đầu; mở một công cụ thì công
+// cụ đang mở tự đóng. Giữ id / data-testid / aria-controls="noi-dung-<id>" của từng công cụ (link #hop-tham…, test cũ).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ChevronDown } from "lucide-react";
@@ -30,7 +30,6 @@ export function HopCongCuTuVi({
   const [daMo, setDaMo] = useState<Record<string, boolean>>({});
   const daGoiRef = useRef<Set<string>>(new Set());
   const khungRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
   const khoaIds = muc.map((m) => m.id).join(",");
 
   const kichHoat = (m: MucCongCuTuVi, cuon = false) => {
@@ -66,53 +65,33 @@ export function HopCongCuTuVi({
         <p className="text-xs text-fg-faint">{moTaNhom}</p>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Mỗi công cụ một dòng gập; nội dung nằm TRONG chính phần tử mang id / data-testid của công cụ (link #hop-tham… và
+          các test cũ tìm nội dung trong đó). Mở một công cụ thì công cụ đang mở tự đóng. */}
+      <ul className="divide-y divide-line/50 overflow-hidden rounded-xl border border-line/60 bg-bg/35">
         {muc.map((m) => {
           const mo = dangMo === m.id;
           const Icon = m.Icon;
           return (
-            <div key={m.id} id={m.id} data-testid={m.id} className="scroll-mt-24">
-              <button
-                type="button"
-                aria-expanded={mo}
-                aria-controls={`noi-dung-${m.id}`}
-                onClick={() => kichHoat(m)}
-                className={cn(
-                  "flex h-full min-h-12 w-full flex-col justify-between gap-2 rounded-xl border p-3.5 text-left transition-colors",
-                  mo
-                    ? "border-gold bg-gold/12 text-fg shadow-sm"
-                    : m.nhac
-                      ? "border-moon/50 bg-moon/[0.08] text-fg hover:border-gold/60"
-                      : "border-line/70 bg-bg/35 text-fg hover:border-line hover:bg-surface-2/50",
-                )}>
-                <span className="flex w-full items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-serif text-base font-semibold text-fg">
-                    <Icon className={cn("size-4 shrink-0", mo ? "text-gold" : "text-gold/85")} aria-hidden />
-                    <span>{m.tieuDe}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    {m.nhac && <span className="size-2 rounded-full bg-moon" aria-hidden />}
-                    <ChevronDown className={cn("size-4 shrink-0 text-fg-faint transition-transform motion-reduce:transition-none", mo && "rotate-180 text-gold")} aria-hidden />
-                  </span>
+            <li key={m.id} id={m.id} data-testid={m.id} className="scroll-mt-24">
+              <button type="button" aria-expanded={mo} aria-controls={`noi-dung-${m.id}`} onClick={() => kichHoat(m)}
+                className={cn("flex min-h-12 w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors sm:px-4",
+                  mo ? "bg-gold/10" : "hover:bg-surface-2/50")}>
+                <Icon className="size-4 shrink-0 text-gold" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-base font-semibold text-fg">{m.tieuDe}</span>
+                  <span className="block text-xs leading-relaxed text-fg-muted">{m.moTa}</span>
                 </span>
-                <span className="line-clamp-2 text-xs leading-relaxed text-fg-muted">{m.moTa}</span>
+                {m.nhac && <span className="size-2 shrink-0 rounded-full bg-moon" aria-hidden />}
+                <ChevronDown className={cn("size-4 shrink-0 text-fg-faint transition-transform motion-reduce:transition-none", mo && "rotate-180 text-gold")} aria-hidden />
               </button>
-            </div>
+              {/* Đã mở một lần thì giữ trong DOM (ẩn khi đóng) để không gọi lại engine. */}
+              {daMo[m.id] && (
+                <div id={`noi-dung-${m.id}`} hidden={!mo} className="border-t border-line/50 p-3.5 sm:p-5">{m.noiDung}</div>
+              )}
+            </li>
           );
         })}
-      </div>
-
-      {/* Đã mở một lần thì giữ trong DOM (ẩn khi chuyển tab) để không gọi lại engine. */}
-      <div ref={panelRef}>
-        {muc.map((m) =>
-          daMo[m.id] ? (
-            <div key={m.id} id={`noi-dung-${m.id}`} hidden={dangMo !== m.id}
-              className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 sm:p-5">
-              {m.noiDung}
-            </div>
-          ) : null,
-        )}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -32,7 +32,7 @@ const QUAN_HE = [
 ] as const;
 type MaQuanHe = (typeof QUAN_HE)[number]["ma"];
 
-export function HopDoi() {
+export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang mở (đọc ở máy chủ) — chưa mở thì không mời. */ dichVu?: { hoiVien: boolean; chuyenGia: boolean } } = {}) {
   const hoSo = useHoSo();
   const quyUoc = useQuyUocDD();   // TS-V3: cùng cách cộng Đường đời đã chọn ở /than-so
   const router = useRouter();
@@ -192,7 +192,7 @@ export function HopDoi() {
                 </p>
               </>
             )}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={dichVu?.hoiVien || dichVu?.chuyenGia ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
               <Card className="flex flex-col justify-between border-gold/30 bg-gold/[0.04]">
                 <div>
                   <p className="eyebrow text-gold">Nhịp 12 tháng tới</p>
@@ -203,16 +203,20 @@ export function HopDoi() {
                   <Link href="/thoi-gian-toi">Xem Năm Mới của tôi</Link>
                 </Button>
               </Card>
-              <Card className="flex flex-col justify-between border-jade/30 bg-jade/[0.04]">
+              {(dichVu?.hoiVien || dichVu?.chuyenGia) && (
+              <Card className="flex flex-col justify-between border-jade/30 bg-jade/[0.04]" data-testid="hop-doi-dich-vu">
                 <div>
-                  <p className="eyebrow text-jade">Hội viên &amp; Chuyên gia</p>
-                  <p className="mt-1 font-serif text-lg text-fg">Hội viên năm &amp; Hỏi chuyên gia</p>
-                  <p className="mt-1 text-sm text-fg-muted">Gom quyền lợi Sao hàng tháng và lượt hỏi chuyên gia trực tiếp (mức giá và trạng thái mở gói hiển thị theo cài đặt hiện hành).</p>
+                  <p className="eyebrow text-jade">{dichVu.hoiVien ? "Hội viên năm" : "Hỏi chuyên gia"}</p>
+                  <p className="mt-1 font-serif text-lg text-fg">{dichVu.hoiVien ? "Đọc mọi báo cáo trong một năm" : "Gửi một câu hỏi cho chuyên gia"}</p>
+                  <p className="mt-1 text-sm text-fg-muted">{dichVu.hoiVien
+                    ? "Mở mọi chương của mọi báo cáo trong 365 ngày, có Sao tặng mỗi tháng — mua một lần, không tự gia hạn."
+                    : "Chuyên gia đọc câu hỏi của bạn và trả lời bằng văn bản; quá hạn chưa trả lời thì hoàn tiền."}</p>
                 </div>
                 <Button asChild size="sm" className="mt-4 self-start">
-                  <Link href="/hoi-vien">Xem quyền lợi Hội viên</Link>
+                  {dichVu.hoiVien ? <Link href="/hoi-vien">Xem quyền lợi Hội viên</Link> : <Link href="/hoi-chuyen-gia">Hỏi chuyên gia</Link>}
                 </Button>
               </Card>
+              )}
             </div>
           </section>
           <div className="mx-auto max-w-5xl"><CuoiPhanXem mang="hop_doi" /></div>

@@ -79,7 +79,7 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
 }) {
   const kq = useTongKet(hoSo, homNay, mayChu, noi === "ban_than");
   const [dong, setDong] = useState<string | null | undefined>(undefined);
-  const [phi, setPhi] = useState<{ thu: boolean; gia: number } | null>(null);
+  const [phi, setPhi] = useState<{ thu: boolean; gia: number; hv?: boolean } | null>(null);
   const [the, setThe] = useState<{ ma: string; tu: string; url: string } | null>(null);
   const [dang, setDang] = useState(false);
   const [moHop, setMoHop] = useState(false);
@@ -90,7 +90,7 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
   useEffect(() => { setDong(docDaDong()); }, []);
   useEffect(() => {
     fetch("/api/luan-giai/phi").then((r) => (r.ok ? r.json() : null))
-      .then((d: { thu?: boolean; gia?: number } | null) => setPhi({ thu: Boolean(d?.thu), gia: Number(d?.gia) || 0 }))
+      .then((d: { thu?: boolean; gia?: number; hoi_vien?: unknown } | null) => setPhi({ thu: Boolean(d?.thu), gia: Number(d?.gia) || 0, hv: Boolean(d?.hoi_vien) }))
       .catch(() => setPhi({ thu: false, gia: 0 }));
   }, []);
   const hien = Boolean(kq && dong !== undefined && nenHienTongKet(kq.tk, dong ?? null));
@@ -126,7 +126,7 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
   }
 
   const cau = loiTongKet(tk, (ma) => DANH_MUC[ma as keyof typeof DANH_MUC]?.ten ?? ma);
-  const loiSao = phi === null ? "" : !phi.thu ? "Đang miễn phí" : phi.gia > 0 ? `${phi.gia} Sao · hội viên mở sẵn` : "";
+  const loiSao = phi === null ? "" : !phi.thu ? "Đang miễn phí" : phi.gia > 0 ? `${phi.gia} Sao${phi.hv ? " · hội viên mở sẵn" : ""}` : "";
   return (
     <section aria-labelledby="tong-ket-thang" className={`glass relative rounded-2xl p-5 ${className}`} data-testid="tong-ket-thang" data-nguon={nguon} data-so-ngay={tk.so_ngay}>
       <button type="button" onClick={dongLai} aria-label="Đóng tổng kết tháng" data-testid="tong-ket-dong"

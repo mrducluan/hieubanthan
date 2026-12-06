@@ -132,7 +132,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
           </span>
           {onChonCung && cungDangChay && cungDangChay.chi !== chi && (
             <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "chon_cung_dai_han_hien_tai" }); onChonCung(cungDangChay.chi); }}
-              className="vung-cham shrink-0 rounded-full border border-[rgb(126_172_255)]/45 bg-[rgb(126_172_255)]/12 px-2.5 py-1 font-medium text-[rgb(126_172_255)] transition-colors hover:bg-[rgb(126_172_255)]/20"
+              className="vung-cham max-w-full rounded-2xl border border-[rgb(126_172_255)]/45 text-left bg-[rgb(126_172_255)]/12 px-2.5 py-1 font-medium text-[rgb(126_172_255)] transition-colors hover:bg-[rgb(126_172_255)]/20"
               data-testid="ct-xem-dai-han-dang-chay">
               {t("ct.xem_dh_dang_chay", { cung: tn("cung", cungDangChay.ten), tu: String(cungDangChay.dai_han.tu_tuoi), den: String(cungDangChay.dai_han.den_tuoi) })}
             </button>

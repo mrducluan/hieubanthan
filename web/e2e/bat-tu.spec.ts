@@ -10,7 +10,8 @@ test("tứ trụ từ hồ sơ + dụng thần hai cách", async ({ page }) => {
   const lt = page.getByTestId("bat-tu-loi-thuong");
   await expect(lt).toContainText("hành Thủy");                              // nhật chủ Nhâm
   await expect(lt).toContainText("Bạn giống");
-  await expect(lt.getByTestId("bat-tu-den-luan-giai")).toHaveAttribute("href", "#luan-giai");
+  // UX-TD: nút xuống bài luận nằm trong khối Tóm tắt lá số ngay dưới lời mở đầu.
+  await expect(page.getByTestId("tom-dau-battu").getByTestId("bat-tu-den-luan-giai")).toHaveAttribute("href", "#luan-giai");
   await expect(page.getByTestId("tu-tru")).toHaveCount(0);
   await expect(page.getByTestId("truong-phai-bat-tu")).toHaveCount(0);    // không sinh 23:xx → khung trường phái cũng gập
   await page.getByTestId("bat-tu-chi-tiet-mo").click();

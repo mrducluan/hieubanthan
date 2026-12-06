@@ -16,11 +16,13 @@ import { giaVnd, goiYThanhKhoa } from "@/lib/loi-sao";
 import { ConSuat, DemNguoc, MocUuDai, UuDaiTroi } from "@/components/sao/UuDai";
 import { loiTietKiem, type UuDai } from "@/lib/uu-dai";
 import { useMucSao } from "@/lib/muc-sao";
+import { NeoHoiVien, type HoiVienBan } from "@/components/sao/NeoHoiVien";
 import { ghi } from "@/lib/do-luong";
 import { datGiaTriMeta } from "@/lib/meta-pixel";
 import { postJson } from "@/lib/goi-api";
 import { MO_BAM, dangChoMo, ghiChoMo, xoaChoMo } from "@/lib/sao-client";
 import { dangKyCuaLuanGiai } from "@/lib/cta-sao";
+import { tomTuBaoCao } from "@/lib/tom-dau";
 import { useHoSo } from "@/lib/hoso";
 import type { MoiXem } from "@/lib/sao-xem-truoc";
 import { doanCoThuatNgu, KhungGiaiNghia, type ThuatNgu } from "@/components/hoi/ThuatNgu";
@@ -69,7 +71,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [goc, setGoc] = useState(false);
-  const [phi, setPhi] = useState<{ thu: boolean; gia: number; uu_dai?: UuDai } | null>(null);
+  const [phi, setPhi] = useState<{ thu: boolean; gia: number; uu_dai?: UuDai; hoi_vien?: HoiVienBan } | null>(null);
   const { c: cg, en } = useChuGiaoDien();
   const { c: cbc } = useChuBaoCao();
   // Báo cáo chờ mở gắn với NGƯỜI (dữ liệu sinh), không với lựa chọn trường phái — các công tắc phái không lưu qua lượt
@@ -133,10 +135,12 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
   // CTA-1: báo trạng thái báo cáo cho nút Sao ở khối "Đọc tiếp" cuối trang — nút đó gọi đúng hàm mở của báo cáo này.
   const taiRef = useRef(tai);
   taiRef.current = tai;
+  const tom = useMemo(() => (bc ? tomTuBaoCao(bc) : null), [bc]);
+  const hoiVienBan = phi?.hoi_vien ?? null;
   useEffect(() => dangKyCuaLuanGiai({
-    moDun: maCua, daTai: Boolean(bc), soKhoa: bc?.so_khoa ?? 0, tongChuong: bc?.chuong.length ?? 0,
+    moDun: maCua, daTai: Boolean(bc), soKhoa: bc?.so_khoa ?? 0, tongChuong: bc?.chuong.length ?? 0, tom, hoiVien: hoiVienBan,
     mo: () => void taiRef.current(true), doc: () => void taiRef.current(),
-  }), [maCua, bc]);
+  }), [maCua, bc, tom, hoiVienBan]);
 
   // Quay lại sau khi đăng nhập / nạp Sao → tự mở đúng báo cáo đang xem dở (cùng lá số, trong 30 phút). Một lần.
   const daTuMo = useRef(false);
@@ -302,7 +306,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           </Button>
         </>}
         moKhoaNgay={(nguon) => (!en && bc.so_khoa && (bc as unknown as BaoCao).phi?.uu_dai ? <MocUuDai nguon={nguon} /> : null)}
-        phanKhoa={bc.so_khoa ? <PhanKhoa bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
+        phanKhoa={bc.so_khoa ? <PhanKhoa hoiVien={phi?.hoi_vien} bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
         chanTrang={!en && !bc.so_khoa && banLuu ? (
           <div className="mt-6">
             <LuuBaiLuan moDun={bc.mo_dun} tieuDe={`${tenLuu} — ${hs?.ho_ten ?? "hồ sơ của bạn"}`} noiDung={banLuu}
@@ -365,7 +369,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           </section>
         ); })}
       </div>
-      {bc.so_khoa ? <PhanKhoa bc={bc} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
+      {bc.so_khoa ? <PhanKhoa hoiVien={phi?.hoi_vien} bc={bc} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
       <p className="mt-8 border-t border-line pt-4 text-sm text-fg-faint">{bc.ket}</p>
       {tang}
     </article>
@@ -373,7 +377,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
 }
 
 /** Phần chương bị khoá: tiến độ đọc, mỗi chương một thẻ (điểm nhấn đã tính + câu hỏi mở), nút mở dính đáy màn hình. */
-function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean; loi: string | null; moKhoa: () => void;
+function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVienBan; bc: BaoCao; dang: boolean; loi: string | null; moKhoa: () => void;
   /** UD-1: đồng hồ ưu đãi về 0 → tải lại bản xem trước để giá về giá thường. */ lamMoi: () => void }) {
   const khoa = bc.chuong.filter((c): c is ChuongKhoa => c.khoa === true);
   const daDoc = bc.chuong.length - khoa.length;
@@ -461,6 +465,7 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi }: { bc: BaoCao; dang: boolean
             </Button>
           </div>
           {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
+          <NeoHoiVien hv={hoiVien} sao={sao} moDun={bc.mo_dun} tu="hop_mo_khoa" className="mt-2" />
           <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-2 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
             <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
             <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
