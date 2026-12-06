@@ -66,7 +66,7 @@ export function TrucBayGioBatTu({
 
   return (
     <section aria-label={cb("gs.aria")}
-      className="glass space-y-4 overflow-x-clip rounded-2xl border border-gold/25 p-4 sm:p-6" data-testid="truc-bay-gio-battu">
+      className="glass space-y-4 rounded-2xl border border-gold/25 p-4 sm:p-6" data-testid="truc-bay-gio-battu">
       {/* Dải Tứ trụ gốc tóm tắt 4 cột (Năm · Tháng · Nhật chủ ★ · Giờ) */}
       <div className="space-y-2" data-testid="battu-tu-tru-tom">
         <div className="flex items-center justify-between gap-2">

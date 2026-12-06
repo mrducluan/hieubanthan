@@ -154,7 +154,7 @@ export function BatTu() {
               {ls.loi_thuong?.chan_dung && <p className="font-serif text-xl leading-snug sm:text-2xl">{ls.loi_thuong.chan_dung}</p>}
               {ls.loi_thuong?.cau_tu_soi && <p className="text-sm italic text-moon">“{ls.loi_thuong.cau_tu_soi}”</p>}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="h-auto max-w-full whitespace-normal py-3 text-center">
                   <a href="#luan-giai" data-testid="bat-tu-den-luan-giai"
                     onClick={(e) => {
                       ghi("chart_interacted", { mo_dun: "battu", kind: "den_luan_giai" });
