@@ -23,7 +23,13 @@ KICH = ["Làm sao kích tài lộc năm nay?", "Làm gì để hút tài lộc, 
 DEO = ["Đeo gì để tăng tài lộc?", "Tôi nên đeo vòng đá gì cho hút tài lộc?", "Đặt tỳ hưu ở đâu để kích tài lộc?",
        "mua vật phẩm gì để chiêu tài"]
 KHONG = ["Tiền bạc của tôi thế nào?", "Năm nay tôi có nên đầu tư không?", "Tôi có giữ được tiền không?",
-         "Lộc Tồn ở cung Tài Bạch nghĩa là gì?", "Hoá Lộc của tôi ở cung nào?", "Tôi đeo kính có hợp không?"]
+         "Lộc Tồn ở cung Tài Bạch nghĩa là gì?", "Hoá Lộc của tôi ở cung nào?", "Tôi đeo kính có hợp không?",
+         # lượt soát PR #462: chữ bỏ dấu trùng nhau (tại / tai nạn / tam tai, vướng, đất nào, đạt gì, thăng tiến)
+         "Năm nay tôi có vướng tai nạn không?", "Tôi nên nộp đơn tại công ty nào?", "Lương tôi có tăng tại công ty này không?",
+         "Tôi nên mua đất nào để làm ăn?", "Năm nay tôi đạt gì về tiền bạc?", "Cậu tại sao lại nợ tiền tôi?",
+         "Tôi mang theo gì khi đi làm ăn xa?", "đeo vòng phong thuỷ hợp mệnh có giải hạn tam tai ko",
+         "đặt tượng ngựa trên bàn làm việc để thăng tiến có được không", "nam nay toi co vuong tai nan khong",
+         "toi nen nop don tai cong ty nao", "Tăng ca tại công ty có lộc không?"]
 
 
 def _t(cau: str) -> str:
@@ -32,17 +38,66 @@ def _t(cau: str) -> str:
 
 @pytest.mark.parametrize("cau", KICH + DEO)
 def test_nhan_ra_cau_kich_loc(cau):
-    assert mo_dau.hoi_kich_loc(_t(cau)), cau
+    assert mo_dau.hoi_kich_loc(_t(cau), cau), cau
 
 
 @pytest.mark.parametrize("cau", DEO)
 def test_nhan_ra_cau_vat_deo(cau):
-    assert mo_dau.hoi_vat_deo(_t(cau)), cau
+    assert mo_dau.hoi_vat_deo(_t(cau), cau), cau
 
 
 @pytest.mark.parametrize("cau", KHONG)
 def test_cau_tien_binh_thuong_khong_dinh(cau):
-    assert not mo_dau.hoi_kich_loc(_t(cau)), cau
+    assert not mo_dau.hoi_kich_loc(_t(cau), cau), cau
+
+
+@pytest.mark.parametrize("mang", ["tuvi", "battu"])
+@pytest.mark.parametrize("cau", KHONG)
+def test_cau_thuong_khong_bi_chen_loi_kich_loc(mang, cau):
+    tl = _hoi(mang, cau)
+    assert "“kích” tài lộc" not in tl and mo_dau.KHONG_VAT_DEO not in tl, tl[:200]
+
+
+def _moi_cau_fixture():
+    """Mọi chuỗi trông như câu hỏi trong fixtures/cau_hoi (json / jsonl) — quét để luật mới không nhận nhầm câu thường."""
+    import json
+    from pathlib import Path
+    goc = Path(__file__).resolve().parents[1] / "fixtures" / "cau_hoi"
+    ra: set[str] = set()
+
+    def di(x):
+        if isinstance(x, str):
+            if 8 <= len(x) <= 300 and " " in x:
+                ra.add(x)
+        elif isinstance(x, dict):
+            for v in x.values():
+                di(v)
+        elif isinstance(x, list):
+            for v in x:
+                di(v)
+    for f in sorted(goc.glob("*.json*")):
+        van = f.read_text(encoding="utf-8")
+        try:
+            di(json.loads(van))
+        except json.JSONDecodeError:
+            for dong in van.splitlines():
+                if dong.strip():
+                    try:
+                        di(json.loads(dong))
+                    except json.JSONDecodeError:
+                        pass
+    return sorted(ra)
+
+
+def test_quet_kho_cau_hoi_khong_nhan_nham():
+    """Lỗi lọt PR #462: mọi câu trong kho mà luật nhận là "kích tài lộc" phải thật sự nói tới tài lộc / chiêu tài / hút tiền."""
+    import re
+    that = re.compile(r"tài lộc|tài vận|vận tài|tài khí|chiêu tài|hút tài|kích tài|hút tiền|(?<!\w)lộc(?!\w)|tai loc|tai van|van tai", re.I)
+    ds = _moi_cau_fixture()
+    assert len(ds) > 3000
+    khop = [c for c in ds if mo_dau.hoi_kich_loc(_t(c), c)]
+    sai = [c for c in khop if not that.search(c)]
+    assert not sai, sai[:10]
 
 
 def _hoi(mang: str, cau: str) -> str:

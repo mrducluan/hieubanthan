@@ -209,7 +209,7 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
                   <p className="eyebrow text-jade">{dichVu.hoiVien ? "Hội viên năm" : "Hỏi chuyên gia"}</p>
                   <p className="mt-1 font-serif text-lg text-fg">{dichVu.hoiVien ? "Đọc mọi báo cáo trong một năm" : "Gửi một câu hỏi cho chuyên gia"}</p>
                   <p className="mt-1 text-sm text-fg-muted">{dichVu.hoiVien
-                    ? "Mở mọi chương của mọi báo cáo trong 365 ngày, có Sao tặng mỗi tháng — mua một lần, không tự gia hạn."
+                    ? "Mở mọi chương của mọi báo cáo trong 365 ngày — mua một lần, không tự gia hạn."
                     : "Chuyên gia đọc câu hỏi của bạn và trả lời bằng văn bản; quá hạn chưa trả lời thì hoàn tiền."}</p>
                 </div>
                 <Button asChild size="sm" className="mt-4 self-start">

@@ -36,7 +36,8 @@ interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang
 const nguon = (s: { do_sang_nam_phai?: string | null; do_sang: string | null }) =>
   s.do_sang_nam_phai ? "nam" : s.do_sang ? "trung" : undefined;   // mã nguồn độ sáng → chữ: ct.nam_phai / ct.phai_trung
 
-export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, onChonCung, phai = "nam", moDun = "tuvi", laSo, namXem }: {
+export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, onChonCung, chiDangDi, phai = "nam", moDun = "tuvi", laSo, namXem }: {
+  /** Chi của cung có giai đoạn 10 năm ĐANG ĐI hôm nay (engine: bản đồ 12 cung `o[].dai_han.dang_di`). */ chiDangDi?: string | null;
   ls: LaSoOutputT; chi: string; vanHan?: VanHanOutputT | null; onHoi: (cau: string) => void; phai?: PhaiDoSang;
   /** Lớp hạn đang bật trên lá số — dòng vòng sao theo hạn chỉ hiện cho lớp đang bật. */ lop?: { dai_han: boolean; luu_nien: boolean };
   /** Vận hạn của năm xem cho thẻ sao (kể cả khi lớp hạn đang tắt trên lá số). */ hanSao?: VanHanOutputT | null;
@@ -82,18 +83,11 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
     if (mo) ghi("chart_interacted", { mo_dun: moDun, kind: "chon_sao" });
   };
   const han = hanSao ?? vanHan;
-  const namHienTai = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
-  const tuNam = c.dai_han.tu_nam;
-  const denNam = typeof tuNam === "number" ? (c.dai_han.den_nam ?? tuNam + 9) : undefined;
-  const trangThaiDh = typeof tuNam === "number" && denNam !== undefined
-    ? (denNam < namHienTai ? "da_qua" : tuNam > namHienTai ? "sap_toi" : "dang_chay")
-    : null;
-  const cungDangChay = ls.cung.find((x) => {
-    const tn0 = x.dai_han.tu_nam;
-    if (typeof tn0 !== "number") return false;
-    const dn0 = x.dai_han.den_nam ?? tn0 + 9;
-    return tn0 <= namHienTai && namHienTai <= dn0;
-  });
+  // UX-TD: giai đoạn 10 năm của cung này đã qua / đang đi / sắp tới — theo cung ĐANG ĐI engine báo (`chiDangDi`, bản đồ 12
+  // cung, đổi năm ở Tết), so thứ tự tuổi engine trả; web không tự so năm dương lịch của máy. Chưa có → không hiện nhãn.
+  const cungDangChay = chiDangDi ? ls.cung.find((x) => x.chi === chiDangDi) : undefined;
+  const trangThaiDh = !cungDangChay ? null
+    : c.chi === cungDangChay.chi ? "dang_chay" : c.dai_han.tu_tuoi < cungDangChay.dai_han.tu_tuoi ? "da_qua" : "sap_toi";
   const theSao = (m: MucSao) => (
     <TheSao m={m} cung={c.ten} han={han}
       onHoi={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "hoi_sao" }); (onDienCau ?? onHoi)(t("ct.cau_sao", { sao: tn("sao", m.ten), cung: tenCung })); }} />

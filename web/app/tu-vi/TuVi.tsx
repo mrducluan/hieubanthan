@@ -114,6 +114,9 @@ export function TuVi() {
   // UX-TD: bản đồ 12 cung tải MỘT lần ở đây — dùng chung cho khối Tóm tắt (mức năm nay, mười năm) và Bản đồ 12 cung.
   const khongBietGioHs = !nt && hoSo?.do_tin_gio === "unknown";
   const { data: bdTv, loi: bdLoi } = usePost<BanDoTuViT>("/api/tuvi/ban-do", laSoGoc && !khongBietGioHs ? { la_so: laSoGoc } : null);
+  // Giai đoạn 10 năm đang đi HÔM NAY theo engine (đổi năm ở Tết) — cho nhãn Đã qua / Đang đi / Sắp tới và dải giai đoạn.
+  const oDangDi = bdTv?.o?.find((o) => o.dai_han?.dang_di);
+  const dangDi = oDangDi && typeof bdTv?.thoi_gian?.nam_xem === "number" ? { chi: oDangDi.chi, nam: bdTv.thoi_gian.nam_xem } : null;
   const [lop, setLop] = useState({ dai_han: false, luu_nien: true });
   const [giaoDien, doiGiaoDien] = useGiaoDien("tuvi");
   const [phaiDoSang, setPhaiDoSang] = useState<PhaiDoSang>("nam");
@@ -335,12 +338,12 @@ export function TuVi() {
                 }} />
             </KhungLaSo>
             <DongHoaHan vh={vh} lop={lop} namXem={namXem} />
-            <DaiHanNhay ls={ls} vh={vh} namXem={namXem} tieuDe={c("dai_han.tieu_de")} onNhay={nhayDaiHan} />
+            <DaiHanNhay ls={ls} vh={vh} namXem={namXem} tieuDe={c("dai_han.tieu_de")} onNhay={nhayDaiHan} dangDi={dangDi} />
             <CungSaoMenh d={ls.cung_sao_menh} />
 
             <div ref={chiTietRef} id="chi-tiet-cung" className="scroll-mt-20">
               <ChiTietCung ls={ls} chi={chiChon} phai={phaiDoSang} vanHan={lop.dai_han || lop.luu_nien ? vh : null} lop={lop}
-                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau} onChonCung={xemCung}
+                hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau} onChonCung={xemCung} chiDangDi={dangDi?.chi}
                 laSo={!khongBietGio ? laSoGoc : null} namXem={namXem} />
             </div>
           </>

@@ -51,10 +51,12 @@ export function DongHoaHan({ vh, lop, namXem }: { vh: VanHanOutputT | null | und
   );
 }
 
-export function DaiHanNhay({ ls, vh, namXem, tieuDe, onNhay }: {
+export function DaiHanNhay({ ls, vh, namXem, tieuDe, onNhay, dangDi }: {
   ls: LaSoOutputT; vh: VanHanOutputT | null | undefined; namXem: number; tieuDe: string; onNhay: (nam: number) => void;
+  /** UX-TD: giai đoạn ĐANG ĐI hôm nay theo engine (chi của cung + năm đang xem của engine) — bấm giai đoạn ấy thì giữ năm
+   *  hiện tại thay vì nhảy lùi về năm đầu giai đoạn. Chưa có → như cũ (nhảy về năm đầu). */
+  dangDi?: { chi: string; nam: number } | null;
 }) {
-  const namHienTai = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
   const ds = ls.cung.map((c, i) => ({ c, i })).filter(({ c }) => typeof c.dai_han.tu_nam === "number")
     .sort((a, b) => a.c.dai_han.tu_tuoi - b.c.dai_han.tu_tuoi);
   // Đồng hạn (tuổi mụ < tuổi khởi hạn đầu): chưa vào giai đoạn 10 năm nào — không sáng ô nào, hiện nhãn riêng trước dải
@@ -89,13 +91,11 @@ export function DaiHanNhay({ ls, vh, namXem, tieuDe, onNhay }: {
           {ds.map(({ c, i }) => {
             const laDang = i === dang;
             const tuNam = c.dai_han.tu_nam!;
-            const denNam = c.dai_han.den_nam ?? tuNam + 9;
-            const chuaNamNay = tuNam <= namHienTai && namHienTai <= denNam;
             return (
               <li key={c.chi} className="lg:flex-1">
                 <button type="button" aria-current={laDang ? "true" : undefined}
                   aria-label={t("han.aria", { tu: String(c.dai_han.tu_tuoi), den: String(c.dai_han.den_tuoi), cung: ten("cung", c.ten), nam: String(tuNam) })}
-                  onClick={() => onNhay(chuaNamNay ? namHienTai : tuNam)}
+                  onClick={() => onNhay(dangDi && dangDi.chi === c.chi ? dangDi.nam : tuNam)}
                   className={cn("flex min-h-11 w-[5.25rem] flex-col items-center justify-center rounded-xl border px-1.5 py-1.5 text-center transition-colors lg:w-full",
                     laDang ? "border-[rgb(126_172_255)] bg-[rgb(126_172_255)]/15 text-fg" : "border-line/70 text-fg-muted hover:border-line hover:text-fg")}>
                   <span className="text-sm font-semibold tabular-nums">{c.dai_han.tu_tuoi}–{c.dai_han.den_tuoi}</span>
