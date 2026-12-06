@@ -128,6 +128,7 @@ test("Trẻ chưa đủ 16 tuổi: khối tóm tắt không có mảng tình c�
     const tom = page.getByTestId(`tom-dau-${ma}`);
     await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
     await expect(tom.getByTestId("tom-dau-mang-dong").first()).toBeVisible();
+    await expect(tom.getByRole("heading", { level: 2 })).toContainText("cha mẹ nên biết");   // bài cho cha mẹ đọc hộ (cờ engine)
     const chu = await tom.innerText();
     expect(chu).not.toMatch(/Tình cảm|hôn nhân|Con cái|vợ chồng|ngoại tình/i);
   }

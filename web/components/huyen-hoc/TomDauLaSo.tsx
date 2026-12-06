@@ -30,6 +30,8 @@ export function TomDauLaSo({ moDun, ten, banDo }: {
   const tom = cua?.tom ?? null;
   const bd = banDo ? tomTuBanDo(banDo) : null;
   const [namChon, setNamChon] = useState<number | null>(null);
+  // TUOI-16: engine báo người được xem chưa đủ 16 tuổi (`nguoi_lon: false`) → bài viết cho cha mẹ đọc hộ; nhãn gọi "con".
+  const ai = bd && !bd.nguoi_lon ? "con" : "bạn";
 
   const toiLuanGiai = () => document.getElementById("luan-giai")?.scrollIntoView({ behavior: giam() ? "auto" : "smooth", block: "start" });
   /** Mở đúng chương của bài đọc (chương còn khoá → tới thẻ mời của chương đó). */
@@ -59,7 +61,7 @@ export function TomDauLaSo({ moDun, ten, banDo }: {
       className="glass rounded-2xl p-4 sm:p-6">
       <p className="eyebrow text-gold">Tóm tắt lá số</p>
       <h2 id={`tom-dau-${moDun}-td`} className="mt-1 font-serif text-xl sm:text-2xl">
-        {ten ? `${ten}, đây là ba điều đáng biết trước` : "Ba điều đáng biết trước"}
+        {ai === "con" ? `${ten ? `${ten}: ba` : "Ba"} điều cha mẹ nên biết trước` : ten ? `${ten}, đây là ba điều đáng biết trước` : "Ba điều đáng biết trước"}
       </h2>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:gap-8">
@@ -67,7 +69,7 @@ export function TomDauLaSo({ moDun, ten, banDo }: {
         <div className="min-h-[9rem]" data-testid="tom-dau-nam">
           <h3 className="flex items-center gap-2 font-sans text-sm font-semibold text-fg">
             <CalendarRange className="size-4 text-gold" aria-hidden />
-            {bd?.nam_nay ? <>Năm {bd.nam_nay.nam} của bạn <Chip muc={bd.nam_nay.muc} nhan={bd.nam_nay.nhan_muc} /></> : "Năm nay của bạn"}
+            {bd?.nam_nay ? <>Năm {bd.nam_nay.nam} của {ai} <Chip muc={bd.nam_nay.muc} nhan={bd.nam_nay.nhan_muc} /></> : `Năm nay của ${ai}`}
           </h3>
           {banDo === undefined && <div className="mt-3 space-y-2" aria-hidden><div className="h-3 w-11/12 rounded bg-fg-faint/15" /><div className="h-3 w-4/5 rounded bg-fg-faint/15" /></div>}
           {bd?.nam_nay && (
@@ -133,7 +135,7 @@ export function TomDauLaSo({ moDun, ten, banDo }: {
 
         {/* 2 — CÁC MẢNG hay hỏi */}
         <div className="min-h-[9rem]" data-testid="tom-dau-mang">
-          <h3 className="font-sans text-sm font-semibold text-fg">Từng mảng đời sống của bạn</h3>
+          <h3 className="font-sans text-sm font-semibold text-fg">Từng mảng đời sống của {ai}</h3>
           {!cua?.daTai && <div className="mt-3 space-y-2.5" aria-hidden>{[0, 1, 2, 3].map((i) => <div key={i} className="h-4 rounded bg-fg-faint/15" />)}</div>}
           {mangLech.length > 0 && (
             <ul className="mt-2 divide-y divide-line/40">
@@ -173,7 +175,7 @@ export function TomDauLaSo({ moDun, ten, banDo }: {
       {/* 3 — Bài đọc trả lời câu gì */}
       {tom && (tom.cau_mau || cauHoi.length > 0) && (
         <div className="mt-5 border-t border-line/50 pt-4" data-testid="tom-dau-cau-hoi">
-          <h3 className="flex items-center gap-2 font-sans text-sm font-semibold text-fg"><MessageCircleQuestion className="size-4 text-gold" aria-hidden />Bài đọc trả lời thẳng những câu bạn hay hỏi</h3>
+          <h3 className="flex items-center gap-2 font-sans text-sm font-semibold text-fg"><MessageCircleQuestion className="size-4 text-gold" aria-hidden />Bài đọc trả lời thẳng những câu {ai === "con" ? "cha mẹ" : "bạn"} hay hỏi</h3>
           {tom.cau_mau && (
             <div className="mt-2 rounded-xl border border-gold/30 bg-gold/[0.05] p-3" data-testid="tom-dau-cau-mau">
               <p className="text-sm font-medium text-gold">“{tom.cau_mau.cau}”</p>
