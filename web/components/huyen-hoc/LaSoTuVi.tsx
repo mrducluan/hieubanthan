@@ -10,6 +10,10 @@ import {
   type HoaHan, type MaHoa, type NhomSao,
 } from "@/lib/tuvi-hien-thi";
 import type { GiaoDien } from "@/lib/giao-dien-la-so";
+import { duongQr, maHoaQr, type MaQr } from "@/lib/qr";
+import { GOC_QR, TEN_MIEN } from "@/lib/the-chia-se";
+import { linkQrManHinh } from "@/lib/ma-man-hinh";
+import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { tenGon, useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
 
 /** EN-ALL GĐ 4: chữ lá số (lib/chu/tu-vi.ts) + tên hiển thị mã (ten_hien) — bản Việt: đúng chữ cũ, mã hiện nguyên. */
@@ -143,10 +147,12 @@ interface Props {
   chon: string;
   onChon: (chi: string) => void;
   phaiDoSang?: PhaiDoSang;
+  /** Đường dẫn trang để in mã QR + hieuban.com ở đáy phần giữa lá số (chụp màn hình vẫn mang link về web). Không truyền = không in. */
+  qrDuong?: string;
 }
 
 export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
-  { ls, vanHan, lop = { dai_han: false, luu_nien: false }, giaoDien, ten, gioSinh, chon, onChon, phaiDoSang = "nam" }, ref,
+  { ls, vanHan, lop = { dai_han: false, luu_nien: false }, giaoDien, ten, gioSinh, chon, onChon, phaiDoSang = "nam", qrDuong }, ref,
 ) {
   const [di, setDi] = useState<string | null>(null);
   const t = useChuTuVi();
@@ -198,6 +204,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
           strokeDasharray="6 6" initial={giam ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45 }} />
       </g>
       <ThongTinGiua ls={ls} vanHan={vanHan} ten={ten} gioSinh={gioSinh} tru={tru} cungThan={cungThan} t={t} />
+      {qrDuong && <GocQr duong={qrDuong} />}
 
       {/* ---------- 12 cung ---------- */}
       {ls.cung.map((c, i) => {
@@ -530,6 +537,27 @@ function BatQuai({ cx, cy, r }: { cx: number; cy: number; r: number }) {
           </g>
         );
       })}
+    </g>
+  );
+}
+
+// Góc dưới phần giữa lá số: "hieuban.com" + dòng mời quét (trái) và mã QR về đúng trang (phải). QR tự vẽ (lib/qr.ts), nền sáng để
+// máy quét đọc được ở cả hai giao diện. Nhóm mang data-bo-tai: ảnh tải về (lib/tai-anh-svg) đã có dải chân QR riêng nên bỏ nhóm này.
+const QR_CANH = 120;
+function GocQr({ duong }: { duong: string }) {
+  const { c } = useChuGiaoDien();
+  const qr = useMemo<MaQr | null>(() => { try { return maHoaQr(linkQrManHinh(GOC_QR, duong)); } catch { return null; } }, [duong]);
+  if (!qr) return null;
+  const n = qr.kichThuoc + 4;
+  const x = 3 * W - 18 - QR_CANH, y = 3 * H - 14 - QR_CANH;
+  return (
+    <g data-bo-tai="1" data-testid="la-so-goc-qr" role="img" aria-label={c("qr.aria", { url: `${TEN_MIEN}${duong}` })}>
+      <text x={W + 40} y={3 * H - 40} fontSize={28} fontWeight={700} fill="var(--ls-nhan)" style={{ letterSpacing: "0.02em" }}>{TEN_MIEN}</text>
+      <text x={W + 40} y={3 * H - 16} fontSize={18} fill="var(--ls-mo)" {...vuaO(c("qr.la_so"), 18, x - W - 60)}>{c("qr.la_so")}</text>
+      <svg x={x} y={y} width={QR_CANH} height={QR_CANH} viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges">
+        <rect width={n} height={n} rx={2} fill="#f4efe2" />
+        <path d={duongQr(qr, 2)} fill="#0a0a17" />
+      </svg>
     </g>
   );
 }

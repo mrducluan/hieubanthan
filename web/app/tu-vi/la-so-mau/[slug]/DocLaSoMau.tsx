@@ -6,7 +6,6 @@ import type { LaSoOutputT } from "@/app/api/tuvi/schema";
 import { ChiTietCung } from "@/components/huyen-hoc/ChiTietCung";
 import { LaSoTuVi } from "@/components/huyen-hoc/LaSoTuVi";
 import { KhungLaSo } from "@/components/huyen-hoc/KhungLaSo";
-import { ChanLaSo } from "@/components/huyen-hoc/ChanLaSo";
 import { doanCoThuatNgu, KhungGiaiNghia } from "@/components/hoi/ThuatNgu";
 import type { LaSoMau } from "@/lib/kien-thuc";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
@@ -24,8 +23,8 @@ export function DocLaSoMau({ duLieu }: { duLieu: LaSoMau }) {
   return (
     // EN-ALL GĐ 4: mã trong lá số (sao, cung, can, chi…) hiện qua `ten_hien` của phản hồi (bản Việt: nguyên mã).
     <TenHienProvider ten={[(duLieu as { ten_hien?: TenHien }).ten_hien]}>
-      <KhungLaSo chon={chon} testId="la-so-mau" className="mt-8" chan={<ChanLaSo giaoDien="dem" tieuDe={c("lsm.chan")} />}>
-        <LaSoTuVi ls={ls} giaoDien="dem" ten={duLieu.ten} gioSinh={duLieu.gio} chon={chon} onChon={setChon} />
+      <KhungLaSo chon={chon} testId="la-so-mau" className="mt-8">
+        <LaSoTuVi ls={ls} giaoDien="dem" qrDuong={d("/tu-vi")} ten={duLieu.ten} gioSinh={duLieu.gio} chon={chon} onChon={setChon} />
       </KhungLaSo>
       <div className="mt-4">
         <ChiTietCung ls={ls} chi={chon} onHoi={() => router.push(d("/tu-vi"))} />

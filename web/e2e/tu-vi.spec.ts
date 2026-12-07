@@ -90,13 +90,14 @@ test("luận giải toàn bộ theo chương (miễn phí thử nghiệm)", asyn
   await expect(bc.getByRole("navigation", { name: "Mục lục" })).toBeVisible();
 });
 
-test("lá số trên màn hình có dải chân hieuban.com + mã QR (chụp màn hình vẫn mang link về web)", async ({ page }) => {
+test("lá số trên màn hình có hieuban.com + mã QR ngay trong phần giữa (chụp màn hình vẫn mang link về web)", async ({ page }) => {
   await napHoSo(page);
   await page.goto("/tu-vi");
-  const chan = page.getByTestId("chan-la-so");
-  await expect(chan).toBeVisible();
-  await expect(chan).toContainText("hieuban.com");
-  await expect(chan.getByRole("img", { name: /Mã QR mở hieuban\.com\/tu-vi/ })).toBeVisible();
+  const goc = page.getByTestId("la-so-tu-vi").getByTestId("la-so-goc-qr");
+  await expect(goc).toBeVisible();
+  await expect(goc).toContainText("hieuban.com");
+  await expect(goc).toHaveAttribute("aria-label", /Mã QR mở hieuban\.com\/tu-vi/);
+  await expect(page.getByTestId("chan-la-so")).toHaveCount(0);   // không còn dải chân thứ hai dưới lá số
 });
 
 test("tải ảnh lá số: ra file PNG", async ({ page }) => {
