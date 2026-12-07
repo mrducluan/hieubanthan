@@ -83,3 +83,94 @@ test("Nhà Tôi: có trong menu Bản thân, thẻ Bản thân hiện số ngư�
   await page.goto("/tai-khoan");
   await expect(page.getByTestId("dl-gia-dinh-mo")).toHaveAttribute("href", "/gia-dinh");
 });
+
+// GD-FORM (2026-12-07): một chỗ nhập ngày sinh (Ngày · Tháng · Năm, dương / âm) thay cặp ô "Năm sinh" + ô ngày trình duyệt;
+// phần gập giờ + nơi sinh → lá số đầy đủ lưu vào "Lá số người thân" (một nguồn), mở được trên /tu-vi; chặn trùng; sửa tại chỗ.
+async function ngaySinh(page: Page, ngay: string, thang: string, nam: string, lich: "duong" | "am" = "duong") {
+  const f = page.getByTestId("form-nguoi-nha");
+  await f.getByTestId(`gd-lich-${lich}`).click();
+  await f.locator("#gd-ngay").fill(ngay);
+  await f.locator("#gd-thang").fill(thang);
+  await f.locator("#gd-nam").fill(nam);
+}
+
+test("Nhà Tôi: một ô ngày sinh — thiếu tháng thì báo, đủ ngày gửi ngày dương, trùng người thì chặn", async ({ page }) => {
+  await napHoSo(page, HO_SO_MAU);
+  const gui: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/api/gia-dinh")) gui.push(r.postData() ?? ""); });
+  await page.goto("/gia-dinh");
+  const f = page.getByTestId("form-nguoi-nha");
+  await expect(f.locator('input[type="date"]')).toHaveCount(0);   // không còn ô ngày của trình duyệt (mm/dd)
+  await f.locator("#gd-vai").selectOption("me");
+  await ngaySinh(page, "12", "", "1966");
+  await f.getByTestId("gd-dong-y").check();
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(f.getByRole("alert")).toContainText("đủ cả ngày và tháng");
+  await f.locator("#gd-thang").fill("3");
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(page.getByTestId("ds-nguoi-nha")).toContainText("12/3/1966");
+  await expect(page.getByTestId("bang-nha")).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => gui.some((g) => g.includes('"ngay_sinh":"1966-03-12"'))).toBe(true);
+  // cùng ngày sinh + cùng giới tính (ở đây cùng "không chọn") → trùng người, dù vai khác
+  await f.locator("#gd-vai").selectOption("ong_ba");
+  await ngaySinh(page, "12", "3", "1966");
+  await f.getByTestId("gd-dong-y").check();
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(f.getByRole("alert")).toContainText("đã có trong danh sách");
+  await expect(page.getByTestId("ds-nguoi-nha").locator("li")).toHaveCount(2);
+});
+
+test("Nhà Tôi: ngày âm do engine đổi; sửa tại chỗ không thêm dòng mới", async ({ page }) => {
+  await napHoSo(page, HO_SO_MAU);
+  const gui: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/api/gia-dinh")) gui.push(r.postData() ?? ""); });
+  await page.goto("/gia-dinh");
+  const f = page.getByTestId("form-nguoi-nha");
+  await f.locator("#gd-vai").selectOption("bo");
+  await f.locator("#gd-gt").selectOption("nam");
+  await ngaySinh(page, "15", "12", "1960", "am");   // 15/12 Canh Tý âm = 31/01/1961 dương — vẫn tuổi Tý
+  await f.getByTestId("gd-dong-y").check();
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(page.getByTestId("ds-nguoi-nha")).toContainText("15/12/1960 âm");
+  await expect.poll(() => gui.some((g) => g.includes('"ngay_sinh":"1961-01-31"'))).toBe(true);
+  const the = page.getByTestId("the-nguoi-nha");
+  await expect(the).toContainText("Canh Tý", { timeout: 20_000 });
+  // Sửa: nạp lại đúng ngày âm đã gõ, đổi giới tính → vẫn 2 người
+  await page.getByRole("button", { name: "Sửa Bố" }).click();
+  await expect(f.locator("#gd-ngay")).toHaveValue("15");
+  await expect(f.getByTestId("gd-lich-am")).toHaveAttribute("aria-checked", "true");
+  await f.locator("#gd-ten").fill("Bố Hùng");
+  await f.getByTestId("gd-dong-y").check();
+  await f.getByRole("button", { name: "Lưu thay đổi" }).click();
+  await expect(page.getByTestId("ds-nguoi-nha").locator("li")).toHaveCount(2);
+  await expect(page.getByTestId("ds-nguoi-nha")).toContainText("Bố Hùng");
+});
+
+test("Nhà Tôi: có giờ + nơi sinh → lưu lá số người thân, mở thẳng trên /tu-vi; thiếu nơi sinh thì báo", async ({ page }) => {
+  await napHoSo(page, HO_SO_MAU);
+  await page.goto("/gia-dinh");
+  const f = page.getByTestId("form-nguoi-nha");
+  await f.locator("#gd-vai").selectOption("con");
+  await f.locator("#gd-ten").fill("Đức Anh");
+  await f.locator("#gd-gt").selectOption("nam");
+  await ngaySinh(page, "5", "9", "2015");
+  await f.getByTestId("gd-la-so").locator("summary").click();
+  await f.locator("#gd-gio").fill("07:30");
+  await f.getByTestId("gd-dong-y").check();
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(f.getByRole("alert")).toContainText("nơi sinh");
+  await expect(f.locator("#gd-noi-sinh option").nth(2)).toBeAttached({ timeout: 15_000 });
+  await f.locator("#gd-noi-sinh").selectOption({ index: 2 });
+  await f.getByRole("button", { name: "Lưu người này" }).click();
+  await expect(page.getByTestId("gd-bao")).toContainText("lá số Tử vi");
+  const nt = await page.evaluate(() => localStorage.getItem("hbt.nguoi_than.v1"));
+  expect(nt).toContain("07:30");
+  // giờ / nơi sinh nằm ở lá số người thân, không chép vào kho gia đình
+  const gd = await page.evaluate(() => localStorage.getItem("hbt.gia_dinh.v1"));
+  expect(gd).not.toContain("07:30");
+  const link = page.getByTestId("gd-xem-la-so");
+  await expect(link).toHaveAttribute("href", /\/tu-vi\?nguoi=nt_/);
+  await link.click();
+  await expect(page).toHaveURL(/\/tu-vi\?nguoi=nt_/);
+  await expect(page.getByTestId("nguoi-than-dang-xem")).toHaveText("Đức Anh", { timeout: 20_000 });
+});

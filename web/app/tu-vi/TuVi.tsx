@@ -139,6 +139,16 @@ export function TuVi() {
   ].filter(Boolean).join(" ");
   const chiChon = chon ?? chiMenh;
 
+  // GD-FORM: "Xem lá số" ở Nhà Tôi → /tu-vi?nguoi=<id lá số người thân> mở thẳng lá số người đó (chỉ id trên máy này).
+  const daChonNguoiUrl = useRef(false);
+  useEffect(() => {
+    if (!dsNguoiThan || daChonNguoiUrl.current) return;
+    daChonNguoiUrl.current = true;
+    const id = new URLSearchParams(window.location.search).get("nguoi");
+    const x = id ? dsNguoiThan.find((n) => n.id === id) : undefined;
+    if (x) chonNguoi(x);
+  }, [dsNguoiThan]);   // eslint-disable-line react-hooks/exhaustive-deps
+
   const daChonTuUrl = useRef(false);
   useEffect(() => {
     if (!ls || nt || daChonTuUrl.current) return;

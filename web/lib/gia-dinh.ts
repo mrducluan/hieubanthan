@@ -24,6 +24,11 @@ const Nguoi = z.object({
   gioi_tinh: z.enum(["nam", "nu"]).optional(),
   /** Có khi thêm từ "Lá số người thân" (dương lịch) — để engine biết sinh trước hay sau Tết. */
   ngay_sinh: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /** GD-FORM: ngày âm người dùng gõ (chỉ để hiện lại đúng như đã nhập); `ngay_sinh` là ngày dương engine đã đổi. */
+  am: z.object({ ngay: z.number().int().min(1).max(30), thang: z.number().int().min(1).max(12), nam: z.number().int(), nhuan: z.boolean().optional() }).optional(),
+  /** GD-FORM: có giờ + nơi sinh → lá số đầy đủ nằm ở "Lá số người thân" (`lib/nguoi-than`, id `nt_…`); ở đây chỉ trỏ tới,
+   *  không chép lại giờ / nơi sinh (một nguồn). Không bao giờ gửi engine. */
+  nt: z.string().regex(/^nt_[a-z0-9]{4,20}$/).optional(),
 });
 export type NguoiNha = z.infer<typeof Nguoi>;
 const Kho = z.object({ v: z.literal(1), ds: z.array(Nguoi).max(TOI_DA_GIA_DINH) });
@@ -68,18 +73,29 @@ export function useGiaDinh(): NguoiNha[] | undefined {
   return useSyncExternalStore<NguoiNha[] | undefined>(dangKy, doc, () => undefined);
 }
 
-export type KetQuaThem = { ok: true } | { ok: false; ly_do: "chua_dong_y" | "day" | "khong_hop_le" | "trung_vai" };
+export type KetQuaThem = { ok: true; id: string } | { ok: false; ly_do: "chua_dong_y" | "day" | "khong_hop_le" | "trung_vai" | "trung_nguoi" };
 
-export function themNguoiNha(vao: Omit<NguoiNha, "id">, dongY: boolean): KetQuaThem {
+/** Cùng một người: cùng ngày sinh đầy đủ + cùng giới tính (khác vai cũng là trùng — một người không đứng hai chỗ), hoặc
+ *  — khi một bên chỉ có năm — cùng vai + cùng năm sinh. */
+export function laCungNguoi(a: Pick<NguoiNha, "vai" | "nam_sinh" | "gioi_tinh" | "ngay_sinh">, b: Pick<NguoiNha, "vai" | "nam_sinh" | "gioi_tinh" | "ngay_sinh">): boolean {
+  if (a.ngay_sinh && b.ngay_sinh) return a.ngay_sinh === b.ngay_sinh && (a.gioi_tinh ?? "") === (b.gioi_tinh ?? "");
+  return a.vai === b.vai && a.nam_sinh === b.nam_sinh;
+}
+
+/** Thêm (hoặc sửa khi có `thayId`) một người nhà. Ô đồng ý do người dùng TỰ TÍCH. */
+export function themNguoiNha(vao: Omit<NguoiNha, "id">, dongY: boolean, thayId?: string): KetQuaThem {
   if (dongY !== true) return { ok: false, ly_do: "chua_dong_y" };
   const ds = doc();
-  if (ds.length >= TOI_DA_GIA_DINH) return { ok: false, ly_do: "day" };
-  if (vao.vai === "vo_chong" && ds.some((x) => x.vai === "vo_chong")) return { ok: false, ly_do: "trung_vai" };
-  const id = `g${Math.random().toString(36).slice(2, 8).padEnd(4, "0")}`;
+  const khac = ds.filter((x) => x.id !== thayId);
+  if (!thayId && ds.length >= TOI_DA_GIA_DINH) return { ok: false, ly_do: "day" };
+  if (vao.vai === "vo_chong" && khac.some((x) => x.vai === "vo_chong")) return { ok: false, ly_do: "trung_vai" };
+  if (khac.some((x) => laCungNguoi(x, vao))) return { ok: false, ly_do: "trung_nguoi" };
+  const id = thayId && ds.some((x) => x.id === thayId) ? thayId : `g${Math.random().toString(36).slice(2, 8).padEnd(4, "0")}`;
   const p = Nguoi.safeParse({ ...vao, id, ten_goi: vao.ten_goi?.trim() || undefined });
   if (!p.success || p.data.nam_sinh > new Date().getFullYear()) return { ok: false, ly_do: "khong_hop_le" };
-  ghiKho([...ds, p.data]);
-  return { ok: true };
+  if (p.data.ngay_sinh && Number(p.data.ngay_sinh.slice(0, 4)) !== p.data.nam_sinh) return { ok: false, ly_do: "khong_hop_le" };
+  ghiKho(thayId ? ds.map((x) => (x.id === thayId ? p.data : x)) : [...ds, p.data]);
+  return { ok: true, id };
 }
 
 /** GD-1 đợt 3: nhập người nhà tải từ tài khoản (chỉ vai + năm sinh + giới tính) — bỏ người trùng vai + năm sinh đã có
@@ -95,6 +111,11 @@ export function nhapTuTaiKhoan(vao: Pick<NguoiNha, "vai" | "nam_sinh" | "gioi_ti
   }
   if (them) ghiKho(ds);
   return them;
+}
+
+/** Vai trong nhà → quan hệ của "Lá số người thân" (để lá số đầy đủ của người nhà nằm đúng nhóm trên /tu-vi). */
+export function quanHeTuVai(vai: (typeof VAI_GIA_DINH)[number]): "vo_chong" | "cha_me_con" | "gia_dinh" {
+  return vai === "vo_chong" ? "vo_chong" : vai === "con" || vai === "bo" || vai === "me" ? "cha_me_con" : "gia_dinh";
 }
 
 export function xoaNguoiNha(id: string) { ghiKho(doc().filter((x) => x.id !== id)); }
