@@ -19,6 +19,7 @@ export async function taiAnhSvg(svg: SVGSVGElement, tenFile: string, tiLe = 2, c
       bien.push(`--ls-${k}:${cs.getPropertyValue(`--ls-${k}`)}`);
     }
   }
+  banSao.querySelectorAll("[data-bo-tai]").forEach((el) => el.remove());   // vd. QR giữa lá số: ảnh tải về đã có dải chân QR riêng
   banSao.setAttribute("style", `${bien.join(";")};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif`);
   banSao.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   const vb = svg.viewBox.baseVal;

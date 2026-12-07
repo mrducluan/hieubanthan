@@ -44,7 +44,6 @@ import { ChonYDinh, XacNhanYDinh, type GoiYVec } from "@/components/huyen-hoc/Xa
 import { BanDoTuVi } from "@/components/huyen-hoc/BanDoTuVi";
 import { LaSoTuVi, type PhaiDoSang } from "@/components/huyen-hoc/LaSoTuVi";
 import { KhungLaSo } from "@/components/huyen-hoc/KhungLaSo";
-import { ChanLaSo } from "@/components/huyen-hoc/ChanLaSo";
 import { BaoLoi } from "@/components/khung/BaoLoi";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { Button } from "@/components/ui/button";
@@ -260,7 +259,7 @@ export function TuVi() {
                   <div className="group/ls" data-gon={to ? "0" : "1"} data-noi={to ? "0" : "1"}>
                     <div className={cn(to && "overflow-x-auto overscroll-x-contain")}>
                       <div className={cn("overflow-hidden rounded-2xl", to && "min-w-[760px] sm:min-w-0")}>
-                        <LaSoTuVi ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien}
+                        <LaSoTuVi ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")}
                           ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten}
                           gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)} chon={chiChon} phaiDoSang={phaiDoSang}
                           onChon={(c) => { setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung", noi: 1 }); }} />
@@ -378,8 +377,8 @@ export function TuVi() {
                   </div>
                 )}
 
-                <KhungLaSo chon={chiChon} chan={<ChanLaSo giaoDien={giaoDien} tieuDe={ct("chan.tieu_de")} duong={d("/tu-vi")} />}>
-                  <LaSoTuVi ref={svgRef} ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten} gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)}
+                <KhungLaSo chon={chiChon}>
+                  <LaSoTuVi ref={svgRef} ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")} ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten} gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)}
                     chon={chiChon} phaiDoSang={phaiDoSang} onChon={(c) => {
                       setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung" });
                       if (window.matchMedia("(max-width: 639px)").matches) requestAnimationFrame(() => chiTietRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
