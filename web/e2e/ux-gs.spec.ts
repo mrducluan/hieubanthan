@@ -220,3 +220,26 @@ test("/tu-vi, 390px: nút tròn 'Lá số' lùi đi khi hộp mở khoá Sao đa
   const box = await page.getByTestId("guong-soi-cta-sao-nut").boundingBox();
   expect(box!.height).toBeLessThanOrEqual(48);
 });
+
+test("hộp mở khoá dính đáy (390px) gọn ~2 dòng; đóng hộp nạp khi thiếu Sao → không có dòng đỏ lặp lại 'Cần … Sao'", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page, LUAN);
+  await khoaSao(page, "tuvi", false);
+  // Đã đăng nhập, ví thiếu: bấm Mở → máy chủ trả 402 'nap' → hộp nạp hiện; người dùng đóng hộp.
+  await page.route("**/api/tuvi/luan-giai", async (r) => {
+    if (!r.request().headers()["x-mo-khoa"]) return r.fallback();
+    await r.fulfill({ status: 402, json: { error: "Cần 69 Sao, ví bạn còn 5 Sao.", can: "nap", gia: 69, so_du: 5 } });
+  });
+  await page.goto("/tu-vi");
+  const hop = page.getByTestId("lg-hop-mo");
+  await expect(hop).toBeAttached({ timeout: 60_000 });
+  await hop.scrollIntoViewIfNeeded();
+  const cao = (await hop.boundingBox())!.height;
+  expect(cao).toBeLessThanOrEqual(150);   // đo trước sửa: 236px (đã đăng nhập) — sau: 126px
+  await page.getByTestId("lg-mo-khoa").click();
+  await expect(page.getByTestId("hop-thoai-sao")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("hop-thoai-sao")).toHaveCount(0);
+  await expect(page.getByTestId("lg-mo-khoa")).toBeEnabled();
+  await expect(hop.getByRole("alert")).toHaveCount(0);
+});

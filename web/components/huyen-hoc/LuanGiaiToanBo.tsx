@@ -19,7 +19,7 @@ import { useMucSao } from "@/lib/muc-sao";
 import { NeoHoiVien, type HoiVienBan } from "@/components/sao/NeoHoiVien";
 import { ghi } from "@/lib/do-luong";
 import { datGiaTriMeta } from "@/lib/meta-pixel";
-import { postJson } from "@/lib/goi-api";
+import { LoiSaoDaHoi, postJson } from "@/lib/goi-api";
 import { MO_BAM, dangChoMo, ghiChoMo, xoaChoMo } from "@/lib/sao-client";
 import { dangKyCuaLuanGiai } from "@/lib/cta-sao";
 import { tomTuBaoCao } from "@/lib/tom-dau";
@@ -122,6 +122,8 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
       else if (d.so_khoa) ghi("paywall_viewed", { mo_dun: d.mo_dun, kind: xemTruocTuDong ? "luan_giai_tu_dong" : "luan_giai_toan_bo" });
     } catch (e) {
       if (so !== luot.current || ac.signal.aborted) return;
+      // Hộp thoại Sao đã nói thiếu bao nhiêu và lối nạp — không lặp lại bằng dòng đỏ dưới nút.
+      if (e instanceof LoiSaoDaHoi) return;
       const m = e instanceof Error ? e.message : "";
       setLoi(m && !en ? m : cg("lg.loi"));
       // Giá vừa đổi (ưu đãi kết thúc) → tải lại bản xem trước để thanh mở khoá hiện đúng giá mới; giữ lời báo.
@@ -438,38 +440,39 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVie
       {/* Dính đáy, nền ĐẶC (không để chữ bên dưới lộ qua). Điện thoại: tựa sát thanh tab dưới (h-16 + viền 1px) — khe hở
           giữa hai thanh từng lộ một dòng chữ đang cuộn bên dưới. */}
       <div className="sticky bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-10 mt-6 md:bottom-4">
-        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface p-3.5 sm:p-4" data-testid="lg-hop-mo" data-che-noi>
+        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface px-3 py-2.5 sm:p-4" data-testid="lg-hop-mo" data-che-noi>
           {ud && (
-            <div className="ud-hien mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gold/20 pb-3" data-testid="lg-uu-dai">
+            <div className="ud-hien mb-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-gold/20 pb-2 sm:mb-3 sm:pb-3" data-testid="lg-uu-dai">
               <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">{ud.ten}</span>
               <DemNguoc hetLuc={ud.het_luc} khiHet={lamMoi} />
               <ConSuat u={ud} className="min-w-40 flex-1 sm:max-w-56" />
             </div>
           )}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="flex-1 text-sm">
-              <p className="font-medium text-fg">
-                Đọc tiếp {khoa.length} chương còn lại <span className="font-normal text-fg-muted">· </span>
+          {/* Điện thoại: một hàng (chữ trái, nút phải) — hộp dính đáy chỉ còn ~2 dòng, không che nửa bài. */}
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1 text-sm">
+              <p className="font-medium leading-snug text-fg">
+                Đọc tiếp {khoa.length} chương<span className="hidden sm:inline"> còn lại</span>{" "}
                 {ud ? <span className="whitespace-nowrap">
                   <span className="font-semibold text-gold">{sao} Sao</span>{" "}
                   <s className="font-normal text-fg-faint" aria-label={`Giá thường ${ud.gia_goc} Sao`}>{ud.gia_goc} Sao</s>{" "}
-                  <span className="ud-nhan inline-block rounded-full bg-cinnabar/15 px-2 py-0.5 text-xs font-semibold text-cinnabar">−{ud.giam_pt}%</span>
-                </span> : <span className="font-normal text-fg-muted">{sao} Sao</span>}
-                {" "}<span className="whitespace-nowrap text-xs font-normal text-fg-faint" data-testid="lg-gia-vnd">(≈ {giaVnd(sao)})</span>
+                  <span className="ud-nhan inline-block rounded-full bg-cinnabar/15 px-1.5 py-0.5 text-xs font-semibold text-cinnabar">−{ud.giam_pt}%</span>
+                </span> : <span className="whitespace-nowrap font-normal text-fg-muted">· {sao} Sao</span>}
+                {" "}<span className="whitespace-nowrap text-xs font-normal text-fg-faint" data-testid="lg-gia-vnd">≈ {giaVnd(sao)}</span>
               </p>
-              {ud && <p className="mt-0.5 text-xs text-gold/90" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
-              <p className="mt-0.5 flex items-start gap-1.5 text-fg-muted" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>
+              {ud && <p className="mt-0.5 hidden text-xs text-gold/90 sm:block" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
+              <p className="mt-0.5 flex items-start gap-1.5 text-xs leading-snug text-fg-muted sm:text-sm" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>
             </div>
-            <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang">
-              <Sparkles aria-hidden /> {dang ? "Đang mở…" : `Mở toàn bộ · ${sao} Sao`}
+            <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang shrink-0 px-4">
+              <Sparkles aria-hidden /> {dang ? "Đang mở…" : <>Mở<span className="hidden sm:inline"> toàn bộ · {sao} Sao</span></>}
             </Button>
           </div>
           {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
-          <NeoHoiVien hv={hoiVien} sao={sao} moDun={bc.mo_dun} tu="hop_mo_khoa" className="mt-2" />
-          <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-2 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
-            <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />Chuyển khoản QR ngân hàng, không lưu thẻ</span>
-            <Link href="/dieu-khoan#sao" className="hover:text-fg">Nạp nhầm, chưa dùng Sao: hoàn tiền trong 7 ngày</Link>
-            <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Cần hỗ trợ</Link>
+          <NeoHoiVien hv={hoiVien} sao={sao} moDun={bc.mo_dun} tu="hop_mo_khoa" className="mt-2 hidden sm:flex" />
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-1.5 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
+            <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />QR ngân hàng<span className="hidden sm:inline">, không lưu thẻ</span></span>
+            <Link href="/dieu-khoan#sao" className="hover:text-fg">Hoàn tiền 7 ngày<span className="hidden sm:inline"> nếu nạp nhầm, chưa dùng Sao</span></Link>
+            <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Hỗ trợ</Link>
           </p>
         </div>
       </div>
