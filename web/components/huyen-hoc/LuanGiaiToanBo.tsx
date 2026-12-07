@@ -438,7 +438,7 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVie
       {/* Dính đáy, nền ĐẶC (không để chữ bên dưới lộ qua). Điện thoại: tựa sát thanh tab dưới (h-16 + viền 1px) — khe hở
           giữa hai thanh từng lộ một dòng chữ đang cuộn bên dưới. */}
       <div className="sticky bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-10 mt-6 md:bottom-4">
-        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface p-3.5 sm:p-4" data-testid="lg-hop-mo">
+        <div className="glass hop-sao rounded-2xl border border-gold/50 bg-surface p-3.5 sm:p-4" data-testid="lg-hop-mo" data-che-noi>
           {ud && (
             <div className="ud-hien mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gold/20 pb-3" data-testid="lg-uu-dai">
               <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">{ud.ten}</span>

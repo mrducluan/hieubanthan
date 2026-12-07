@@ -209,6 +209,17 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
   }
   if (!khoa) return NextResponse.json({ error: "Chưa cấu hình thu Sao, thử lại sau." }, { status: 503 });
 
+  // Ví chắc chắn không đủ → báo cần nạp NGAY, không gọi engine dựng trọn báo cáo rồi bỏ (mỗi lần bấm ở paywall tốn một
+  // lượt engine + vài giây chờ). `dung_sao` bên dưới vẫn là chỗ quyết định; đọc số dư lỗi thì bỏ qua bước này.
+  if (!daMo) {
+    const { data: soDuTruoc, error: loiSoDu } = await phien.sb.rpc("so_du_sao");
+    if (!loiSoDu && typeof soDuTruoc === "number" && soDuTruoc < gia) {
+      return NextResponse.json({
+        error: `Cần ${gia} Sao, ví bạn còn ${soDuTruoc} Sao.`, can: "nap", gia, so_du: soDuTruoc,
+        chao_mung: await chaoMungConNhan(phien), ...(uuDai ? { uu_dai: uuDai } : {}),
+      }, { status: 402 });
+    }
+  }
   const kq = await goiEngineDaKiem(parsed.data, path, dauNguoiGoi(req));
   if (!kq.ok) return kq.res;                                  // engine lỗi → chưa trừ Sao
   if (daMo) return NextResponse.json({ ...(kq.body as object), phi: { sao: 0, ly_do: "da_mo_hom_nay" } });
