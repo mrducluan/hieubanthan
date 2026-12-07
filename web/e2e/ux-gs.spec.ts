@@ -206,3 +206,17 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test("/tu-vi, 390px: nút tròn 'Lá số' lùi đi khi hộp mở khoá Sao đang trong màn hình (không đè nút Mở)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page, LUAN);
+  await khoaSao(page, "tuvi", false);
+  await page.goto("/tu-vi");
+  const hop = page.getByTestId("lg-hop-mo");
+  await expect(hop).toBeAttached({ timeout: 60_000 });
+  await hop.scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("la-so-noi-nut-tuvi")).toHaveAttribute("aria-hidden", "true");
+  // nút mở trọn ở khối đầu trang: một dòng, cao vừa vùng chạm
+  const box = await page.getByTestId("guong-soi-cta-sao-nut").boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(48);
+});
