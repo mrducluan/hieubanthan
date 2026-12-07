@@ -47,7 +47,7 @@ test("thuần: phép tính + câu chữ ba lối mở", () => {
   expect(goiYThanhKhoa({ sao: 59, dangNhap: false, thuongChaoMung: 10, moiBan: 20 })).toContain("mời bạn bè hoặc nạp nhanh bằng QR");
   expect(goiYThanhKhoa({ sao: 29, dangNhap: false, thuongChaoMung: null, moiBan: 20 })).toBe("Đăng nhập để dùng Sao.");
   // Đã đăng nhập.
-  expect(goiYThanhKhoa({ sao: 29, dangNhap: true, soDu: 30, moiBan: 20 })).toBe("Ví có 30 Sao — đủ mở ngay, xem lại cả ngày không trừ thêm.");
+  expect(goiYThanhKhoa({ sao: 29, dangNhap: true, soDu: 30, moiBan: 20 })).toBe("Ví có 30 Sao — đủ mở ngay, mở một lần đọc lại mãi.");
   expect(goiYThanhKhoa({ sao: 29, dangNhap: true, soDu: 10, moiBan: 20 })).toBe("Ví có 10 Sao. Mời 1 bạn là đủ (miễn phí), hoặc nạp nhanh bằng QR.");
   expect(goiYThanhKhoa({ sao: 29, dangNhap: true, soDu: 0, moiBan: 0 })).toBe("Ví có 0 Sao — nạp nhanh bằng QR, xong quay lại đúng chỗ này.");
   // Thẻ mời bạn.

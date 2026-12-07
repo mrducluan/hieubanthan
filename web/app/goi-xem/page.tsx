@@ -53,7 +53,7 @@ export default async function Page() {
   const hoiDap = [
     { hoi: "Xem ở Hiểu Bản Thân có mất tiền không?", dap: `Lá số, quẻ, hướng nhà, lịch, kiến thức và chương đầu của mọi luận giải luôn miễn phí, không cần tài khoản. ${dangThu ? "Các chương sau của Luận giải toàn bộ mở bằng Sao." : "Hiện các chương sau cũng đang miễn phí."}` },
     { hoi: "Sao là gì, mua rồi có hết hạn không?", dap: "Sao là điểm dùng trong Hiểu Bản Thân để mở Luận giải toàn bộ và hỏi thêm câu khi hết lượt miễn phí. Sao bạn mua không hết hạn. Sao không đổi ra tiền và không chuyển cho người khác." },
-    { hoi: "Mở một luận giải rồi có xem lại được không?", dap: "Trong ngày bạn xem lại bao nhiêu lần cũng không trừ thêm. Bạn có thể bấm Lưu để giữ bài trong tài khoản và đọc lại về sau." },
+    { hoi: "Mở một luận giải rồi có xem lại được không?", dap: "Được, mãi mãi. Đã mở bằng Sao thì báo cáo của đúng người đó (cùng ngày, giờ sinh, giới tính) mở luôn cho tài khoản của bạn: quay lại hôm nào cũng đọc, đổi trường phái hay cách xem cũng không trừ thêm. Riêng báo cáo Thời gian tới tính theo từng năm." },
     { hoi: "Tôi nên mua lẻ, mua gói hay hội viên?", dap: "Chỉ muốn đọc một báo cáo của mình: gói một lần xem là đủ. Muốn đọc hai, ba mảng hoặc xem cho người thân: gói nhiều lần xem rẻ hơn mỗi lần. Đọc nhiều báo cáo trong năm cho cả nhà: hội viên năm mở mọi luận giải trong 365 ngày." },
     { hoi: "Trả tiền bằng cách nào, có tự gia hạn không?", dap: "Quét mã QR bằng app ngân hàng hoặc ví có VietQR. Mỗi lần là một lần trả, không lưu thẻ, không tự gia hạn. Nạp nhầm và chưa dùng Sao thì liên hệ trong 7 ngày để hoàn tiền." },
   ];

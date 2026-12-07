@@ -1,7 +1,7 @@
 "use client";
 // LG — "Luận giải toàn bộ": báo cáo theo chương do engine ghép từ kho tri thức (cùng bộ lọc an toàn
 // như hỏi đáp). Miễn phí thử nghiệm; khi bật công tắc thu Sao (SAO-LG/SAO-2): đọc miễn phí chương đầu, các chương sau
-// hiện tiêu đề + điểm nhấn đã tính + câu hỏi mở, mở toàn bộ bằng Sao (trừ ở máy chủ, xem lại trong ngày không mất thêm).
+// hiện tiêu đề + điểm nhấn đã tính + câu hỏi mở, mở toàn bộ bằng Sao (trừ ở máy chủ; MV-1: đã trả là đọc lại mãi).
 // Không lưu ở máy chủ — trừ khi người dùng đã đăng nhập tự bấm "Lưu vào tài khoản" (LG-ĐS, báo cáo đời sống).
 // Báo cáo `phien_ban: "doi_song_1"` (Tử vi LG-ĐS + Bát tự BT-ĐS, docs/LUAN-GIAI-DOI-SONG.md) hiện bằng
 // components/luan-giai/BaoCaoDoiSong; báo cáo khác (Bản đồ con số thần số) giữ cách hiện cũ bên dưới.
@@ -234,7 +234,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           <p className="font-serif text-xl">{cg("lg.tieu_de", { ten })}</p>
           <p className="text-sm text-fg-muted" data-testid="gia-luan-giai">
             {cg("lg.mo_ta")}{" "}
-            {phi?.thu ? <>chương đầu miễn phí, toàn bộ <b className="text-gold">{phi.gia} Sao</b> <span className="whitespace-nowrap text-fg-faint">(≈ {giaVnd(phi.gia)})</span>{phi.uu_dai && <> <s className="text-fg-faint">{phi.uu_dai.gia_goc} Sao</s> <span className="text-gold/90">({loiTietKiem(phi.uu_dai).toLowerCase()})</span></>}, xem lại trong ngày không mất thêm</> : cg("lg.mien_phi")}{cg("lg.khong_luu")}
+            {phi?.thu ? <>chương đầu miễn phí, toàn bộ <b className="text-gold">{phi.gia} Sao</b> <span className="whitespace-nowrap text-fg-faint">(≈ {giaVnd(phi.gia)})</span>{phi.uu_dai && <> <s className="text-fg-faint">{phi.uu_dai.gia_goc} Sao</s> <span className="text-gold/90">({loiTietKiem(phi.uu_dai).toLowerCase()})</span></>}, mở một lần đọc lại mãi</> : cg("lg.mien_phi")}{cg("lg.khong_luu")}
           </p>
           {!en && phi?.thu && phi.uu_dai && <span className="mt-2 block"><DemNguoc hetLuc={phi.uu_dai.het_luc} /></span>}
           {/* Trục 1 (báo cáo UX mục 9): đang miễn phí thì nói trước, trung tính, Sao là gì + giá dự kiến (lấy từ API phí,
