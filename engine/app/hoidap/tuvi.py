@@ -412,7 +412,7 @@ def _phan_loai(cau_hoi: str, che_do: str = "tham_khao", y_dinh_goi_y: str | None
         kq.update(xu_ly=db, loai="dac_biet")
         return kq
     kq["lo_so"] = chung.co(t_chinh, LO_SO)
-    kq["sao_han"] = chung.sao_han_hoi(t)
+    kq["sao_han"] = chung.sao_han_hoi(t, cau_hoi if goc == cau_hoi else None)
     td_en = en_gloss.tu_dien_kien_thuc(goc, "tuvi") if goc != cau_hoi and not kq["giai_thich"] else []
     if td_en:
         kq["loai"], kq["tu_dien"] = "ky_thuat", td_en     # GĐ 4: câu kiến thức tiếng Anh → từ điển, không đọc lá số
@@ -1877,6 +1877,11 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
         )
         if (kq.get("go_nut_doi_song") or {}).get("ma") == "go_loi_phan_doa":
             kq.pop("luan_hoi", None)      # người hỏi đang lo vì bị phán → không chồng thêm một nhãn của lá số lên nỗi lo
+        nam_sh = pl["nam_xem"] or lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2] \
+            + (1 if pl["han_sau"] else 0)
+        ngan = chung.sao_han_ngan(pl, cau_hoi, sinh, goi, nam_sh, sinh["ngay"].year, sinh["ngay"].month, sinh["ngay"].day)
+        if ngan:
+            kq["sao_han_ngan"] = ngan     # VH-2: câu "vận hạn" — lá số trước, sao hạn tập quán một dòng + đường dẫn
     return kq
 
 

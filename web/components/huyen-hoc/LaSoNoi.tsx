@@ -59,12 +59,16 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
       {tt === "nut" && (
         <button ref={nut} type="button" data-testid={`la-so-noi-nut-${moDun}`} aria-label={chu.tieuDe} aria-haspopup="dialog"
           onClick={() => { setTt("gon"); ghi("chart_interacted", { mo_dun: moDun, kind: "la_so_noi_mo" }); }}
-          className={cn("la-so-noi-nut fixed right-3 z-30 grid size-[3.75rem] place-items-center rounded-full border-2 border-gold/70 bg-[radial-gradient(circle_at_30%_25%,rgb(var(--gold)/0.35),rgb(var(--bg))_70%)] text-gold shadow-[0_10px_28px_-8px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none print:hidden sm:right-5",
+          className={cn("la-so-noi-nut fixed right-3 z-30 grid size-[3.75rem] place-items-center rounded-full border-2 border-gold/70 bg-[radial-gradient(circle_at_30%_25%,rgb(var(--gold)/0.35),rgb(var(--bg))_70%)] text-gold shadow-[0_10px_28px_-8px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none print:hidden sm:right-5",
             "bottom-[calc(9.25rem+env(safe-area-inset-bottom))] md:bottom-6",
             trongTam && "pointer-events-none scale-90 opacity-0")}
           tabIndex={trongTam ? -1 : 0} aria-hidden={trongTam || undefined}>
-          <span className="flex flex-col items-center gap-0.5 leading-none">
-            <Icon className="size-5" aria-hidden />
+          {/* UX-GS3 — chuyển động (chỉ khi máy không bật giảm chuyển động, xem globals.css): vòng nét đứt quay chậm như
+              vành la bàn, ba nhịp quầng lan ra lúc nút vừa hiện để người đọc nhận ra, biểu tượng "thở" nhẹ. */}
+          <span aria-hidden className="lsn-lan pointer-events-none absolute inset-0 rounded-full border-2 border-gold/70 opacity-0" />
+          <span aria-hidden className="lsn-vong pointer-events-none absolute -inset-[5px] rounded-full border border-dashed border-gold/45" />
+          <span className="lsn-trong flex flex-col items-center gap-0.5 leading-none">
+            <Icon className="lsn-icon size-5" aria-hidden />
             <span className="text-[0.6875rem] font-semibold text-fg">{chu.nut}</span>
           </span>
         </button>
@@ -74,20 +78,22 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
           {to && <div aria-hidden className="fixed inset-0 z-[64] bg-black/60 backdrop-blur-sm print:hidden" onClick={dong} />}
           <div ref={bang} role="dialog" aria-modal={to || undefined} aria-labelledby={idTieuDe} tabIndex={-1}
             data-testid={`la-so-noi-${moDun}`} data-trang-thai={tt}
-            className={cn("fixed z-[65] flex flex-col overflow-hidden border border-gold/40 bg-[rgb(var(--bg))] shadow-[0_24px_64px_-16px_rgb(0_0_0/0.85)] outline-none animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none print:hidden",
+            className={cn("fixed z-[65] flex flex-col overflow-hidden border border-gold/40 bg-[rgb(var(--bg))] shadow-[0_24px_64px_-16px_rgb(0_0_0/0.85)] outline-none origin-bottom-right animate-[lsn-mo_240ms_cubic-bezier(0.2,0.9,0.3,1.1)] motion-reduce:animate-none print:hidden",
               to
                 ? "inset-0 sm:inset-4 sm:mx-auto sm:max-w-5xl sm:rounded-3xl"
                 : "inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] max-h-[min(72vh,36rem)] rounded-3xl sm:inset-x-auto sm:right-5 sm:w-[27rem] md:bottom-5")}>
-            <div className="flex items-center gap-2 border-b border-line/60 px-4 py-2.5">
+            <div className="flex items-center gap-2 border-b border-line/60 px-3 py-2.5 sm:px-4">
               <Icon className="size-4 shrink-0 text-gold" aria-hidden />
               <p id={idTieuDe} className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">{chu.tieuDe}</p>
-              <button type="button" data-testid={`la-so-noi-co-${moDun}`} aria-label={to ? chu.thu : chu.phong} title={to ? chu.thu : chu.phong}
+              {/* Nút có CHỮ ("Phóng to" / "Thu gọn") — biểu tượng trần trên điện thoại khó đoán. */}
+              <button type="button" data-testid={`la-so-noi-co-${moDun}`}
                 onClick={() => { setTt(to ? "gon" : "to"); ghi("chart_interacted", { mo_dun: moDun, kind: to ? "la_so_noi_thu" : "la_so_noi_phong" }); }}
-                className="grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg">
+                className="inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gold/45 bg-gold/[0.08] px-3 text-sm font-medium text-gold transition-colors hover:border-gold hover:bg-gold/15">
                 {to ? <Minimize2 className="size-4" aria-hidden /> : <Maximize2 className="size-4" aria-hidden />}
+                {to ? chu.thu : chu.phong}
               </button>
               <button type="button" data-testid={`la-so-noi-an-${moDun}`} onClick={dong}
-                className="inline-flex min-h-10 items-center gap-1 rounded-full border border-line px-3 text-sm text-fg-muted transition-colors hover:border-gold/50 hover:text-fg">
+                className="inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line px-3 text-sm text-fg-muted transition-colors hover:border-gold/50 hover:text-fg">
                 <ChevronDown className="size-4" aria-hidden />{chu.an}
               </button>
             </div>

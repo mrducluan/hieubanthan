@@ -8,7 +8,7 @@
 //   5. Trẻ chưa đủ 16 tuổi: khối đầu không có trục / chữ về tình cảm, hôn nhân, con cái (engine quyết, web không đoán).
 //   6. Có hồ sơ: 360 / 390px không cuộn ngang; nút trong khối đầu ≥ 24×24px.
 import { test, expect, type Page } from "@playwright/test";
-import { HO_SO_MAU, napHoSo } from "./_hoso";
+import { HO_SO_MAU, hoi, napHoSo } from "./_hoso";
 
 const LUAN = { ...HO_SO_MAU, ngay: 2, thang: 12, nam: 1988, gio: "23:00" };
 const namNayVN = () => Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
@@ -43,6 +43,13 @@ test("Tử vi: Gương soi vẽ đúng mức engine, thứ tự trang, mốc đ�
   // 1. một nguồn: mức năm trên thẻ Lưu niên là của engine; hai biểu đồ có mặt
   await expect(gs.getByTestId("tuvi-muc-nam")).toHaveText(nam0.nhan_muc);
   await expect(gs.getByTestId("bieu-do-nhip-12-thang")).toBeVisible();
+  // VH-2: dải 12 tháng chỉ MÔ TẢ (tháng nào rơi vào mảng nào) — không chấm thuận / khó; mức tháng trỏ về chương Năm nay
+  const dai = gs.getByTestId("bieu-do-nhip-12-thang");
+  expect(await dai.getByTestId("thang-o").count()).toBeGreaterThanOrEqual(12);
+  await expect(dai).not.toContainText(/Thuận|Cần kỹ|vận khí/);
+  await expect(dai.getByTestId("thang-ghi-chu")).toContainText("chưa nói tháng ấy thuận hay cần lưu ý");
+  await dai.getByTestId("thang-o").nth(2).click();
+  await expect(dai.getByTestId("thang-chon")).toContainText(/Tháng \d+ ÂL \(\d+\/\d+ – \d+\/\d+\) · rơi vào cung/);
   await expect(gs.getByTestId("bieu-do-radar-6-mang")).toBeVisible();
   await expect(gs.getByTestId("tu-vi-den-luan-giai")).toHaveAttribute("href", "#luan-giai");
   await expect(page.getByTestId("muc-luc-nhanh-tuvi").getByRole("link")).toHaveCount(6);
@@ -158,7 +165,12 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     await expect(nav).toBeVisible({ timeout: 60_000 });
     await expect(page.locator("[data-muc-luc-dinh]")).toHaveAttribute("data-muc-luc-dinh", "0");
     await page.locator(`#${banDo}`).waitFor({ timeout: 60_000 });
+    // Chờ bài luận tải xong rồi mới cuộn: bài luận nằm TRÊN bản đồ, tải xong trang dài ra → vị trí vừa cuộn rơi vào giữa
+    // báo cáo (ở đó thanh chương của báo cáo thay thanh mục lục, đúng thiết kế) — đo sớm thì kết quả tuỳ may rủi.
+    await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+    await page.waitForLoadState("networkidle").catch(() => {});
     await page.evaluate((i) => document.getElementById(i)?.scrollIntoView(), banDo);
+    await expect(page.getByTestId("lg-thanh-chuong")).not.toHaveAttribute("data-hien", "1");
     await expect(page.locator("[data-muc-luc-dinh]")).toHaveAttribute("data-muc-luc-dinh", "1");
     const o = await page.evaluate((m) => {
       const k = document.querySelector<HTMLElement>(`[data-testid="muc-luc-nhanh-${m}"]`)!;
@@ -192,8 +204,18 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     const b = await bang.boundingBox();
     expect(b!.x).toBeGreaterThanOrEqual(0);
     expect(b!.x + b!.width).toBeLessThanOrEqual(390);
-    await page.getByTestId(`la-so-noi-co-${md}`).click();
+    // UX-GS3: nút phóng to có CHỮ cạnh nút Ẩn, cả hai nằm trọn trong màn hình 390px
+    const co = page.getByTestId(`la-so-noi-co-${md}`);
+    await expect(co).toHaveText("Phóng to");
+    for (const n of [co, page.getByTestId(`la-so-noi-an-${md}`)]) {
+      const h = await n.boundingBox();
+      expect(h!.x).toBeGreaterThanOrEqual(0);
+      expect(h!.x + h!.width).toBeLessThanOrEqual(390);
+      expect(h!.height).toBeGreaterThanOrEqual(40);
+    }
+    await co.click();
     await expect(bang).toHaveAttribute("data-trang-thai", "to");
+    await expect(co).toHaveText("Thu gọn");
     await page.getByTestId(`la-so-noi-co-${md}`).click();
     await expect(bang).toHaveAttribute("data-trang-thai", "gon");
     await page.keyboard.press("Escape");
@@ -204,5 +226,18 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     await expect(bang).toHaveCount(0);
     await expect(nut).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+// VH-2 — câu "vận hạn năm 2027": lá số trả lời trước; sao hạn tập quán chỉ còn MỘT dòng kèm lối sang bảng sao hạn của năm.
+for (const duong of ["/tu-vi", "/bat-tu"]) {
+  test(`VH-2 ${duong}: hỏi "vận hạn 2027" không mở bằng sao hạn, có dòng dẫn sang bảng sao hạn`, async ({ page }) => {
+    await napHoSo(page, LUAN);
+    await page.goto(duong);
+    const ans = await hoi(page, "Vận hạn năm 2027 của tôi thế nào?");
+    await expect(ans).not.toContainText("Theo tục xếp theo tuổi");
+    const dong = ans.getByTestId("hoi-sao-han-ngan");
+    await expect(dong).toContainText("không tính từ lá số");
+    await expect(dong.getByRole("link")).toHaveAttribute("href", "/xem-sao-han/2027");
   });
 }

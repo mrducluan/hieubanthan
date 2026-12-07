@@ -343,7 +343,7 @@ export const CHU_BAT_TU_UI = {
     mac_dinh: "Lá số của bạn gọi tên hành {hanh}. Chương đầu đọc miễn phí ngay bên dưới; các chương sau trả lời những câu này.",
     en: "Your chart points to {hanh}. Chapter 1 is free below; later chapters answer these questions." },
   "noi.nut": { nhom: T, nhan: "Nút nổi: nhãn", mac_dinh: "Tứ trụ", en: "Pillars" },
-  "noi.tieu_de": { nhom: T, nhan: "Bảng nổi: tiêu đề", mac_dinh: "Bảng Tứ trụ của bạn", en: "Your Four Pillars" },
+  "noi.tieu_de": { nhom: T, nhan: "Bảng nổi: tiêu đề", mac_dinh: "Tứ trụ của bạn", en: "Your Four Pillars" },
   "noi.phong": { nhom: T, nhan: "Bảng nổi: phóng to", mac_dinh: "Phóng to", en: "Expand" },
   "noi.thu": { nhom: T, nhan: "Bảng nổi: thu gọn", mac_dinh: "Thu gọn", en: "Shrink" },
   "noi.an": { nhom: T, nhan: "Bảng nổi: ẩn", mac_dinh: "Ẩn", en: "Hide" },

@@ -223,14 +223,43 @@ def xac_nhan(t: str) -> bool:
 
 # MT-ĐS B3 — câu hỏi sao hạn Cửu Diệu / Bát hạn (tập quán theo tuổi). "Thái Dương / Thái Âm" trùng tên chính tinh Tử vi
 # → chỉ nhận khi đi kèm "sao hạn / chiếu mệnh / cúng sao"; các tên khác đủ riêng.
-SAO_HAN_KW = [r"sao han", r"sao (gi|nao) chieu (menh|mang)", r"(sao )?(la hau|ke do|thai bach|tho tu|thuy dieu|van han|van hon|moc duc)(?!\w)",
+SAO_HAN_KW = [r"sao han", r"sao (gi|nao) chieu (menh|mang)", r"(sao )?(la hau|ke do|thai bach|tho tu|thuy dieu|moc duc)(?!\w)",
               r"(thai duong|thai am) .{0,20}(chieu menh|sao han)", r"(chieu menh|cung sao|sao han|nam nay) .{0,20}(thai duong|thai am)",
               r"(huynh tuyen|tam kheo|ngu mo|thien tinh|toan tan|thien la|dia vong|diem vuong)(?!\w)", r"han (gi|nao) nam nay",
               r"cung sao", r"dang sao", r"han hang nam", r"nam nay .{0,15}sao (gi|nao)"]
 
 
-def sao_han_hoi(t: str) -> bool:
-    return co(t, SAO_HAN_KW)
+# VH-2: sao "Vân Hán / Vân Hớn" bỏ dấu trùng "vận hạn" (câu hỏi về lá số, hay gặp nhất) → gõ CÓ dấu thì so chữ có dấu;
+# gõ không dấu thì chỉ nhận khi có ngữ cảnh sao hạn ("sao van han", "van han chieu").
+_VAN_HAN_SAO_KD = [r"(?<!tai )(?<!vi )(?<!lam )sao van h[ao]n(?!\w)", r"van h[ao]n chieu", r"(gap|bi|pham|dinh|trung) van hon(?!\w)"]
+_VAN_HAN_SAO_CD = [r"vân h[áớ]n(?!\w)", r"(?<!tại )(?<!vì )(?<!làm )sao van h[ao]n(?!\w)", r"van h[ao]n chi[eế]u"]
+
+
+def sao_han_hoi(t: str, raw: str | None = None) -> bool:
+    return co(t, SAO_HAN_KW) or khop_dau(raw, t, _VAN_HAN_SAO_CD, _VAN_HAN_SAO_KD)
+
+
+def van_han_hoi(t: str, raw: str | None = None) -> bool:
+    """VH-2: câu nói "vận hạn" (của lá số) mà KHÔNG hỏi sao hạn theo tuổi."""
+    return co(t, [r"van han"]) and not sao_han_hoi(t, raw)
+
+
+def sao_han_ngan(pl: dict, raw: str, sinh: dict | None, goi: dict, nam_am: int, nam_sinh: int,
+                 thang_sinh: int | None = None, ngay_sinh: int | None = None) -> dict | None:
+    """VH-2: MỘT dòng sao hạn theo tuổi cho câu "vận hạn" — trường riêng của phản hồi (không vào gói bằng chứng, không
+    vào lời AI), kèm đường dẫn bảng sao hạn của năm. Chỉ bản Việt; câu đặc biệt / cần thêm dữ kiện → không có."""
+    if not _nn.la_viet() or not sinh or not sinh.get("gioi_tinh") or goi.get("can_them") or pl.get("xu_ly") in DAC_BIET:
+        return None
+    if pl.get("sao_han") or not van_han_hoi(pl.get("cau_chuan_hoa") or "", raw):
+        return None
+    m = muc_sao_han(nam_am, nam_sinh, sinh["gioi_tinh"], thang_sinh, ngay_sinh)
+    if not m.get("sao"):
+        return None
+    gioi = "nam" if m["gioi_tinh"] == "nam" else "nữ"
+    loi = (f"Riêng theo tục xếp sao hạn theo tuổi (tập quán, không tính từ lá số): năm {can_chi_hien(m['nam']['can_chi'])} "
+           f"({m['nam']['nam']}), {gioi} {m['tuoi_mu']} tuổi mụ gặp sao {m['sao']['ten']}"
+           + (f", hạn {m['han']['ten']}" if m.get("han") else "") + ".")
+    return {"loi": loi, "duong": f"/xem-sao-han/{m['nam']['nam']}", "ten": f"Xem bảng sao hạn theo tuổi năm {m['nam']['nam']}"}
 
 
 def muc_sao_han(nam_xem: int, nam_sinh: int, gioi_tinh: str, thang_sinh: int | None = None,

@@ -107,6 +107,8 @@ export interface KetQuaHoi {
   doiSongLienKet?: DoiSongLienKetChat;
   /** Chặng 1 — hộp gỡ nút đời sống hai mặt (Sau ly hôn, Vợ chồng, Góp vốn, Giải oan lời phán dọa). */
   goNutDoiSong?: GoNutDoiSongChat;
+  /** VH-2 — câu "vận hạn": một dòng sao hạn tập quán + lối sang bảng sao hạn của năm. */
+  saoHanNgan?: { loi: string; duong: string; ten: string };
 }
 
 interface Tin extends KetQuaHoi {
