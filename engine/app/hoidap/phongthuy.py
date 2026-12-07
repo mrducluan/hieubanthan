@@ -814,7 +814,7 @@ def _tra_loi(cau_hoi: str, sinh: dict | None = None, ngay_xem: dt.date | None = 
     if len(cac) >= 2:
         pl["cac_nam_hoi"] = cac                 # EN-3: hỏi so hai năm (tuổi làm nhà từng năm)
     goi = goi_bang_chung(pl, sinh, nam_xem, nam_am)
-    if chung.sao_han_hoi(pl["cau_chuan_hoa"]) and sinh and sinh.get("gioi_tinh") and not goi["can_them"] \
+    if chung.sao_han_hoi(pl["cau_chuan_hoa"], cau_hoi if ngon_ngu.la_viet() else None) and sinh and sinh.get("gioi_tinh") and not goi["can_them"] \
             and pl["xu_ly"] not in chung.DAC_BIET:   # MT-ĐS B3 — không chèn trước lời hỗ trợ / từ chối / dẫn hướng
         ng = sinh.get("ngay")
         goi["muc"].insert(0, chung.muc_sao_han(nam_am, sinh["nam"], sinh["gioi_tinh"], ng.month if ng else None, ng.day if ng else None))

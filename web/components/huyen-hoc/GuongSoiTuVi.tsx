@@ -1,10 +1,12 @@
 "use client";
 // Gương soi Bản mệnh, Trục "Bây Giờ" & 2 Biểu đồ Trực quan đầu trang /tu-vi:
-//  1) Đường cong Vận khí 12 Tháng Âm Lịch — vẽ thuần SVG từ `lnm.thang` (`xu_huong.ket` do engine tính, 0 số tự bịa).
+//  1) Dải 12 tháng âm "tháng nào rơi vào mảng nào" — chỉ MÔ TẢ (cung + chủ đề của tháng do engine trả ở `lnm.thang`).
+//     VH-2 (2026-12-07): bỏ đường cong thuận – khó; "xu hướng" của lưu nguyệt khác luật với mức tháng của chương
+//     "Năm nay & 3 tháng tới" (18 % tháng ngược nhau) nên mức tháng chỉ còn MỘT nguồn: chương ấy.
 //  2) Bản đồ Radar 6 Mảng Đời Sống — vẽ thuần SVG từ `bd.o` (/api/tuvi/ban-do: `muc`, `nhan_muc`, `chinh_tinh`, `la_gi`,
 //     `chuong` đều do engine tính), kèm thanh chi tiết trục đối xứng quang học và lời mời mở khoá cá nhân hoá theo mảng.
 import { useState } from "react";
-import { ArrowDown, ChevronLeft, ChevronRight, Compass, LockKeyhole, TrendingUp } from "lucide-react";
+import { ArrowDown, CalendarRange, ChevronLeft, ChevronRight, Compass, LockKeyhole } from "lucide-react";
 import type { LaSoOutputT, LuuNguyetOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { CungSaoMenh } from "@/components/huyen-hoc/CungSaoMenh";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
@@ -14,18 +16,6 @@ import { cuonToiLuanGiai, useCuaLuanGiai } from "@/lib/cta-sao";
 import { ghi } from "@/lib/do-luong";
 import type { BanDoTuVi as BD, MaCung, MucCung } from "@/lib/tuvi-ban-do";
 import { cn } from "@/lib/utils";
-
-const MAU_KET_DIEM: Record<string, string> = {
-  "thuận hơn": "rgb(111 211 160)",
-  "cân bằng": "rgb(150 148 186)",
-  "nhiều thử thách hơn": "rgb(217 151 58)",
-};
-
-const Y_KET: Record<string, number> = {
-  "thuận hơn": 32,
-  "cân bằng": 66,
-  "nhiều thử thách hơn": 100,
-};
 
 const SAU_TRUC: MaCung[] = ["menh", "quan_loc", "tai_bach", "phu_the", "dien_trach", "phuc_duc"];
 
@@ -43,18 +33,8 @@ const MAU_MUC: Record<MucCung, string> = {
 
 const homNayVN = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 
-function duongMuotSvg(pts: [number, number][]): string {
-  if (!pts.length) return "";
-  if (pts.length === 1) return `M ${pts[0]![0]} ${pts[0]![1]}`;
-  let d = `M ${pts[0]![0].toFixed(1)} ${pts[0]![1].toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0] = pts[i]!;
-    const [x1, y1] = pts[i + 1]!;
-    const cx = ((x0 + x1) / 2).toFixed(1);
-    d += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
-  }
-  return d;
-}
+/** "2027-03-08" → "8/3" (chỉ đổi cách viết ngày engine trả). */
+const ngayNgan = (iso: string) => { const [, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}`; };
 
 export function GuongSoiTuVi({
   ls,
@@ -94,15 +74,13 @@ export function GuongSoiTuVi({
     ? ls.cung[dhHienTai.chi_so]
     : ls.cung.find((x) => typeof x.dai_han.tu_nam === "number" && x.dai_han.tu_nam <= namXem && namXem <= (x.dai_han.den_nam ?? x.dai_han.tu_nam + 9));
 
-  const soThuan = lnm?.thang.filter((t) => t.xu_huong.ket === "thuận hơn").length ?? 0;
-  const soCanBang = lnm?.thang.filter((t) => t.xu_huong.ket === "cân bằng").length ?? 0;
-  const soThuThach = lnm?.thang.filter((t) => t.xu_huong.ket === "nhiều thử thách hơn").length ?? 0;
 
   const dangKhoa = !en && !laNguoiThan && cuaLg?.moDun === "tuvi" && (cuaLg.soKhoa ?? 0) > 0;
   const idxChon = thangXemIdx !== null && lnm && thangXemIdx < lnm.thang.length
     ? thangXemIdx
     : (thangHienTaiIdx >= 0 ? thangHienTaiIdx : 0);
   const thangDangChon = lnm?.thang[idxChon];
+  const thangNay = lnm ? (lnm.thang[thangHienTaiIdx] ?? null) : null;
 
   const oTheoMa = bd?.o?.length === 12
     ? (Object.fromEntries(bd.o.map((x) => [x.ma, x])) as Record<MaCung, BD["o"][number]>)
@@ -217,12 +195,12 @@ export function GuongSoiTuVi({
           <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
             {ct("gs.kpi_thang")}
           </span>
-          <span className="mt-1 font-serif text-base font-semibold leading-snug tabular-nums text-jade sm:text-lg">
-            {lnm ? ct("gs.so_thuan", { so: String(soThuan) }) : "—"}
+          <span className="mt-1 font-serif text-base font-semibold leading-snug tabular-nums text-jade sm:text-lg" data-testid="tuvi-kpi-thang">
+            {thangNay ? ct("gs.thang_day", { so: String(thangNay.thang) }) : "—"}
           </span>
-          <span className="mt-0.5 text-xs leading-snug text-fg-faint">
-            {lnm
-              ? ct("gs.tom_thang", { cb: String(soCanBang), tt: String(soThuThach) })
+          <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-fg-faint">
+            {thangNay
+              ? ct("gs.thang_mang", { cung: ten("cung", thangNay.cung_goc) })
               : ct("gs.dang_tinh_thang")}
           </span>
         </button>
@@ -247,90 +225,75 @@ export function GuongSoiTuVi({
       {/* 2 Biểu đồ Trực quan song song (cân xứng chiều cao quang học, 100% từ dữ liệu Engine) */}
       {(lnm?.thang.length || oTheoMa) ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          {/* Biểu đồ 1: Đường cong Nhịp 12 Tháng Âm Lịch */}
-          {lnm && lnm.thang.length > 0 && (() => {
-            const W = 440, H = 136, padX = 24;
-            const n = lnm.thang.length;
-            const step = n > 1 ? (W - padX * 2) / (n - 1) : 0;
-            const pts: [number, number][] = lnm.thang.map((t, k) => [
-              padX + k * step,
-              Y_KET[t.xu_huong.ket] ?? 66,
-            ]);
-            const pathLine = duongMuotSvg(pts);
-            const pathArea = `${pathLine} L ${pts[pts.length - 1]![0].toFixed(1)} 118 L ${pts[0]![0].toFixed(1)} 118 Z`;
-            return (
-              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4" data-testid="bieu-do-nhip-12-thang">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <TrendingUp className="size-4 text-gold" aria-hidden />
-                      <h3 className="text-sm font-semibold text-fg">
-                        {ct("gs.bd_thang_tieu_de", { nam: lnm.can_chi_nam })}
-                      </h3>
-                    </div>
-                    <span className="flex items-center gap-2 text-[11px] text-fg-faint">
-                      <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-[rgb(111_211_160)]" aria-hidden />{ct("gs.muc_thuan")}</span>
-                      <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-[rgb(150_148_186)]" aria-hidden />{ct("gs.muc_binh")}</span>
-                      <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-[#d9973a]" aria-hidden />{ct("gs.muc_ky")}</span>
-                    </span>
-                  </div>
-
-                  <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block h-auto w-full" role="img"
-                    aria-label={ct("gs.bd_thang_aria", { nam: lnm.can_chi_nam })}>
-                    <defs>
-                      <linearGradient id="tv-rhythm-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="rgb(233 196 106)" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="rgb(233 196 106)" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                    {[32, 66, 100].map((y) => (
-                      <line key={y} x1={padX - 8} y1={y} x2={W - padX + 8} y2={y} stroke="rgba(255,255,255,0.07)" strokeDasharray="3 4" />
-                    ))}
-                    <path d={pathArea} fill="url(#tv-rhythm-grad)" />
-                    <path d={pathLine} fill="none" stroke="rgb(233 196 106)" strokeWidth="2.2" />
-                    {pts.map(([x, y], k) => {
-                      const item = lnm.thang[k]!;
-                      const mau = MAU_KET_DIEM[item.xu_huong.ket] ?? "rgb(150 148 186)";
-                      const laHienTai = k === thangHienTaiIdx;
-                      const laChon = k === idxChon;
-                      return (
-                        <g key={`${item.thang}-${item.nhuan}-${k}`}
-                          className="cursor-pointer"
+          {/* Biểu đồ 1: dải 12 tháng âm — tháng nào rơi vào mảng nào (mô tả, không chấm thuận / khó) */}
+          {lnm && lnm.thang.length > 0 && (
+            <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4" data-testid="bieu-do-nhip-12-thang">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <CalendarRange className="size-4 shrink-0 text-gold" aria-hidden />
+                  <h3 className="text-sm font-semibold text-fg">{ct("gs.bd_thang_tieu_de", { nam: lnm.can_chi_nam })}</h3>
+                </div>
+                <ol className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6" aria-label={ct("gs.bd_thang_aria", { nam: lnm.can_chi_nam })}>
+                  {lnm.thang.map((item, k) => {
+                    const laHienTai = k === thangHienTaiIdx;
+                    const laChon = k === idxChon;
+                    const daQua = thangHienTaiIdx >= 0 && k < thangHienTaiIdx;
+                    return (
+                      <li key={`${item.thang}-${item.nhuan}-${item.phan ?? ""}-${k}`} className="min-w-0">
+                        <button type="button" aria-pressed={laChon} aria-current={laHienTai ? "date" : undefined}
+                          data-testid="thang-o" data-hien-tai={laHienTai ? "1" : undefined}
                           onClick={() => {
                             setThangXemIdx(k);
                             ghi("chart_interacted", { mo_dun: "tuvi", kind: "bieu_do_thang_chon" });
-                          }}>
-                          <circle cx={x} cy={y} r={12} fill="transparent" />
-                          {(laHienTai || laChon) && (
-                            <circle cx={x} cy={y} r={8} fill="none" stroke={laChon ? "rgb(233 196 106)" : "rgb(126 172 255)"} strokeWidth="1.6" />
-                          )}
-                          <circle cx={x} cy={y} r={4.5} fill={mau} stroke="#0e1220" strokeWidth="1.4" />
-                          <text x={x} y={128} textAnchor="middle" fontSize="9.5"
-                            fill={laChon ? "rgb(233 196 106)" : "rgba(210,214,228,0.68)"} fontWeight={laChon ? 700 : 500}>
-                            {ct("gs.thang_tat", { so: String(item.thang) })}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
+                          }}
+                          className={cn(
+                            "relative flex min-h-[3.25rem] w-full flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1.5 text-center transition-colors",
+                            laChon ? "border-gold bg-gold/15 text-fg" : "border-line/60 bg-surface/40 text-fg-muted hover:border-gold/50",
+                            daQua && !laChon && "opacity-60",
+                          )}>
+                          {laHienTai && <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-[rgb(126_172_255)]" />}
+                          <span className={cn("text-xs font-semibold tabular-nums", laChon ? "text-gold" : "text-fg")}>
+                            {ct("gs.thang_tat", { so: String(item.thang) })}{item.nhuan ? "+" : ""}
+                          </span>
+                          <span className="w-full truncate text-[0.6875rem] leading-tight">{ten("cung", item.cung_goc)}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-2 flex items-start gap-1.5 text-[0.6875rem] text-fg-faint">
+                  <span aria-hidden className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-[rgb(126_172_255)]" />{ct("gs.thang_dang_di")}
+                </p>
+              </div>
 
-                {thangDangChon && (
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/60 bg-surface/50 px-3 py-2 text-xs">
-                    <span className="min-w-0 flex-1 line-clamp-2 text-fg-muted">
+              {thangDangChon && (
+                <div className="mt-2 rounded-xl border border-line/60 bg-surface/50 px-3 py-2 text-xs" data-testid="thang-chon">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <p className="min-w-0 flex-1 text-fg-muted">
                       <b className="text-gold">{ct("gs.thang_day", { so: String(thangDangChon.thang) })}</b>
-                      {" · "}{ten("cung", thangDangChon.cung_goc)} — {thangDangChon.chu_de}
-                    </span>
+                      <span className="text-fg-faint"> ({ngayNgan(thangDangChon.tu)} – {ngayNgan(thangDangChon.den)})</span>
+                      {" · "}{ct("gs.thang_mang", { cung: ten("cung", thangDangChon.cung_goc) })}
+                      <span className="mt-0.5 block">{thangDangChon.chu_de}</span>
+                    </p>
                     <button type="button"
                       onClick={() => onChonThang(idxChon)}
                       className="vung-cham shrink-0 font-medium text-gold underline underline-offset-4 hover:text-fg">
                       {ct("gs.chi_tiet_thang")}
                     </button>
                   </div>
-                )}
-              </div>
-            );
-          })()}
+                </div>
+              )}
+              {!en && !laNguoiThan && (
+                <p className="mt-2 text-[0.75rem] leading-relaxed text-fg-faint" data-testid="thang-ghi-chu">
+                  {ct("gs.thang_ghi_chu")}{" "}
+                  <button type="button" onClick={() => moChuongHoacKhoa("nam_nay")} data-testid="thang-mo-chuong"
+                    className="vung-cham font-medium text-gold underline underline-offset-4 hover:text-fg">
+                    {ct("gs.thang_mo_chuong")}
+                  </button>
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Biểu đồ 2: Radar 6 Mảng Đời Sống (100% từ Engine /api/tuvi/ban-do) */}
           {oTheoMa && (() => {

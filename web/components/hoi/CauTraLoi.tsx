@@ -93,6 +93,13 @@ function Than({ t, cauHoi, moDun, dang, daHoi, hoi, maMoi }: Props) {
       <KhungGiaiNghia ds={t.thuatNgu} />
       {!t.loi && t.goNutDoiSong && <HopGoNutDoiSong gn={t.goNutDoiSong} moDun={moDun} />}
       {!hd.en && !t.loi && !t.luanHoi && t.doiSongLienKet && <LienKetDoiSongChat lk={t.doiSongLienKet} moDun={moDun} />}
+      {!hd.en && !t.loi && !t.dacBiet && t.saoHanNgan && /^\/xem-sao-han\/\d{4}$/.test(t.saoHanNgan.duong) && (
+        <p className="rounded-xl border border-line/60 bg-surface/30 px-3 py-2 text-xs leading-relaxed text-fg-muted" data-testid="hoi-sao-han-ngan">
+          {t.saoHanNgan.loi}{" "}
+          <Link href={t.saoHanNgan.duong} onClick={() => ghi("cross_cta_clicked", { tu: "hoi_van_han", den: "xem_sao_han" })}
+            className="font-medium text-gold underline underline-offset-4 hover:text-fg">{t.saoHanNgan.ten}</Link>
+        </p>
+      )}
       {t.canhBao?.map((c) => (
         <p key={c} className="flex gap-2 rounded-xl bg-moon/10 px-3 py-2 text-xs text-moon"><Info className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {c}</p>
       ))}

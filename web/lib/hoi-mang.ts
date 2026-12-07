@@ -33,6 +33,8 @@ export interface HoiMangRes {
   luan_hoi?: LuanHoiChat;
   doi_song_lien_ket?: DoiSongLienKetChat;
   go_nut_doi_song?: GoNutDoiSongChat;
+  /** VH-2: câu "vận hạn" — một dòng sao hạn tập quán + đường dẫn bảng sao hạn của năm (engine dựng). */
+  sao_han_ngan?: { loi: string; duong: string; ten: string };
 }
 
 /** Câu khủng hoảng / từ chối / dẫn hướng tâm linh (engine `chung.DAC_BIET` + từ chối cứng). */
@@ -75,6 +77,7 @@ export async function hoiMang<T extends HoiMangRes>(
     luanHoi: d.luan_hoi,
     doiSongLienKet: d.doi_song_lien_ket,
     goNutDoiSong: d.go_nut_doi_song,
+    saoHanNgan: d.sao_han_ngan,
     phu: phu?.(d),
     canhBao: d.co_canh_bao?.filter((c) => !boQuaCanhBao.includes(c.loai)).map((c) => c.chi_tiet),
     ghiChu: d.che_do === "llm" ? c("ghi_chu_llm") : c("ghi_chu_ghep"),
