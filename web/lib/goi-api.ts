@@ -13,11 +13,19 @@ export function nguonCuaUrl(url: string, them: Record<string, string> = {}): "lu
   return ROUTE_BAO_CAO.some((d) => url.includes(d)) ? "luan_giai" : "hoi";
 }
 
+/** Lỗi 402 về Sao (thiếu Sao / cần đăng nhập) sau khi hộp thoại Sao đã hiện: người dùng đã thấy lời giải thích và lối
+ *  nạp ở đó — nơi gọi không cần hiện thêm dòng lỗi đỏ lặp lại ("Cần 99 Sao, ví bạn còn…"). */
+export class LoiSaoDaHoi extends Error {}
+
 export async function postJson<T>(url: string, body: unknown, them: Record<string, string> = {}, signal?: AbortSignal): Promise<T> {
   const r = await fetchSao(url, { method: "POST", headers: { "content-type": "application/json", ...them }, body: JSON.stringify(body), signal },
     nguonCuaUrl(url, them));
   const d = (await r.json().catch(() => ({}))) as T & { error?: string };
-  if (!r.ok) throw new Error(d.error ?? (maNgonNguTrang() === "vi" ? "Chưa tính được lúc này." : "Could not work this out right now."));
+  if (!r.ok) {
+    const m = d.error ?? (maNgonNguTrang() === "vi" ? "Chưa tính được lúc này." : "Could not work this out right now.");
+    if (r.status === 402 && (d as { can?: string }).can) throw new LoiSaoDaHoi(m);
+    throw new Error(m);
+  }
   return d;
 }
 

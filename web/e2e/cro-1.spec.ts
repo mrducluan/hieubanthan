@@ -131,8 +131,8 @@ test("Bản đồ con số (/than-so): bấm Mở toàn bộ khi chưa đăng nh
   await page.goto("/than-so");
   const nut = page.getByTestId("lg-mo-khoa");
   await expect(nut).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId("lg-gia-vnd")).toHaveText("(≈ 34.000 ₫)");
-  await expect(page.getByTestId("lg-tin-cay")).toContainText("hoàn tiền trong 7 ngày");
+  await expect(page.getByTestId("lg-gia-vnd")).toHaveText("≈ 34.000 ₫");
+  await expect(page.getByTestId("lg-tin-cay")).toContainText("Hoàn tiền 7 ngày");
   await nut.click();
   await expect(page).toHaveURL(/\/dang-nhap\?tiep=%2Fthan-so&tu=bao_cao&qua=10$/);
   await expect(page.getByText("Hết câu hỏi miễn phí hôm nay")).toHaveCount(0);
