@@ -18,7 +18,7 @@ export function goiYThanhKhoa(d: {
   const { sao, dangNhap, moiBan } = d;
   if (dangNhap) {
     const soDu = d.soDu ?? 0;
-    if (soDu >= sao) return `Ví có ${soDu} Sao — đủ mở ngay, xem lại cả ngày không trừ thêm.`;
+    if (soDu >= sao) return `Ví có ${soDu} Sao — đủ mở ngay, mở một lần đọc lại mãi.`;
     const k = soBanCanMoi(sao - soDu, moiBan);
     return k
       ? `Ví có ${soDu} Sao. Mời ${k} bạn là đủ (miễn phí), hoặc nạp nhanh bằng QR.`

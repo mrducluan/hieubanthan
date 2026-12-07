@@ -35,7 +35,7 @@ export const CHU_BAO_CAO = {
   "td.vi_sao": { nhom: K, nhan: "Tóm tắt lá số: lối tới chương đầu", mac_dinh: "Vì sao nói vậy — đọc trong chương đầu, miễn phí", en: "Why we say so — read it in the first chapter, free" },
   "td.doc_dau": { nhom: K, nhan: "Tóm tắt lá số: nút đọc chương đầu", mac_dinh: "Đọc chương đầu miễn phí", en: "Read the first chapter free" },
   "td.doc_bai": { nhom: K, nhan: "Tóm tắt lá số: nút đọc bài luận", mac_dinh: "Đọc bài luận đời thường", en: "Read the plain-language reading" },
-  "td.mo": { nhom: K, nhan: "Tóm tắt lá số: nút mở trọn ({so} chương, {sao} Sao)", mac_dinh: "Mở {so} chương còn lại · {sao} Sao", en: "Unlock the remaining {so} chapters · {sao} Stars" },
+  "td.mo": { nhom: K, nhan: "Tóm tắt lá số: nút mở trọn ({so} chương, {sao} Sao)", mac_dinh: "Mở {so} chương · {sao} Sao", en: "Unlock {so} chapters · {sao} Stars" },
   // SX-1 — khối "Sách xưa nói gì về lá số của bạn" (Tử vi, Bát tự). Câu sách + lời tóm ý do engine trả theo ngôn ngữ.
   "sach_xua.tieu_de": { nhom: K, nhan: "Sách xưa: tiêu đề khối", mac_dinh: "Sách xưa nói gì về lá số của bạn", en: "What the classics say about your chart" },
   "sach_xua.mo_ta": { nhom: K, nhan: "Sách xưa: lời dẫn ({so} = số câu)", mac_dinh: "{so} câu chép trong cổ thư ứng với đúng lá số này. Lời Việt là phần tóm ý của ban biên tập; bấm vào từng câu để xem nguyên văn.",

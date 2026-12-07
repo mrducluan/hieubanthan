@@ -35,6 +35,25 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
     io.observe(el);
     return () => io.disconnect();
   }, [anTheoId]);
+  // Nút tròn không đè lên hộp mở khoá / lời mời Sao (đánh dấu `data-che-noi`): khi một hộp như vậy đang trong màn hình
+  // thì nút lùi đi như khi lá số trong trang đang hiện. Hộp có thể tới sau (bài luận tải chậm) → quét lại khi trang đổi.
+  const [cheNoi, setCheNoi] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const dangThay = new Set<Element>();
+    const io = new IntersectionObserver((ds) => {
+      for (const e of ds) { if (e.isIntersecting) dangThay.add(e.target); else dangThay.delete(e.target); }
+      setCheNoi(dangThay.size > 0);
+    });
+    const daTheo = new Set<Element>();
+    const quet = () => document.querySelectorAll("[data-che-noi]").forEach((el) => { if (!daTheo.has(el)) { daTheo.add(el); io.observe(el); } });
+    quet();
+    let khung = 0;
+    const mo = new MutationObserver(() => { if (!khung) khung = requestAnimationFrame(() => { khung = 0; quet(); }); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); if (khung) cancelAnimationFrame(khung); };
+  }, []);
+  const an = trongTam || cheNoi;
 
   const dong = () => { setTt("nut"); requestAnimationFrame(() => nut.current?.focus()); };
   useEffect(() => {
@@ -61,8 +80,8 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
           onClick={() => { setTt("gon"); ghi("chart_interacted", { mo_dun: moDun, kind: "la_so_noi_mo" }); }}
           className={cn("la-so-noi-nut fixed right-3 z-30 grid size-[3.75rem] place-items-center rounded-full border-2 border-gold/70 bg-[radial-gradient(circle_at_30%_25%,rgb(var(--gold)/0.35),rgb(var(--bg))_70%)] text-gold shadow-[0_10px_28px_-8px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none print:hidden sm:right-5",
             "bottom-[calc(9.25rem+env(safe-area-inset-bottom))] md:bottom-6",
-            trongTam && "pointer-events-none scale-90 opacity-0")}
-          tabIndex={trongTam ? -1 : 0} aria-hidden={trongTam || undefined}>
+            an && "pointer-events-none scale-90 opacity-0")}
+          tabIndex={an ? -1 : 0} aria-hidden={an || undefined}>
           <span className="flex flex-col items-center gap-0.5 leading-none">
             <Icon className="size-5" aria-hidden />
             <span className="text-[0.6875rem] font-semibold text-fg">{chu.nut}</span>

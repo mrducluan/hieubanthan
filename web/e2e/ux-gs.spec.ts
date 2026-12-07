@@ -77,8 +77,8 @@ test("Bát tự đang khoá Sao: nút mở trọn lấy số từ báo cáo, câ
   const bd = await (await choBd).json();
   const khoi = page.getByTestId("truc-bay-gio-battu");
   const cta = khoi.getByTestId("battu-cta-sao");
-  await expect(cta.getByTestId("battu-cta-sao-nut")).toContainText(`Mở ${bc.so_khoa} chương còn lại · 69 Sao`);
-  await expect(cta.getByTestId("battu-cta-sao-nut")).toContainText("69.000");
+  await expect(cta.getByTestId("battu-cta-sao-nut")).toContainText(`Mở ${bc.so_khoa} chương · 69 Sao`);
+  await expect(cta).toContainText("69.000");
   // mức năm trên thẻ Lưu niên = mức engine (bản đồ lá số); biểu đồ tháng nói rõ chưa phải mức của tháng
   const nam0 = bd.thoi_gian.nam.find((n: { nam: number }) => n.nam === bd.thoi_gian.nam_xem);
   await expect(khoi.getByTestId("battu-muc-nam")).toHaveText(nam0.nhan_muc);
@@ -206,3 +206,17 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test("/tu-vi, 390px: nút tròn 'Lá số' lùi đi khi hộp mở khoá Sao đang trong màn hình (không đè nút Mở)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page, LUAN);
+  await khoaSao(page, "tuvi", false);
+  await page.goto("/tu-vi");
+  const hop = page.getByTestId("lg-hop-mo");
+  await expect(hop).toBeAttached({ timeout: 60_000 });
+  await hop.scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("la-so-noi-nut-tuvi")).toHaveAttribute("aria-hidden", "true");
+  // nút mở trọn ở khối đầu trang: một dòng, cao vừa vùng chạm
+  const box = await page.getByTestId("guong-soi-cta-sao-nut").boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(48);
+});

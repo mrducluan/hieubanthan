@@ -107,6 +107,12 @@ test("báo cáo: khách đọc chương 1 → mở khoá → đăng nhập OTP �
   const theDaMo = (await (await page.request.post("/api/tuvi/luan-giai/cach-doc", { data: thanLaSo })).json()) as { chuong: { ma: string }[] };
   expect(theDaMo.chuong.some((c) => maKhoa.has(c.ma))).toBe(true);
   expect((await so(EMAIL)).dem("dung")).toBe(1);
+  // MV-1 — đã trả là mở theo NGƯỜI: đổi lịch / phái xem vẫn đọc trọn, không trừ thêm; khoá sổ là khoá vĩnh viễn `lg:v:`.
+  const doiPhai = { la_so: { ...(thanLaSo.la_so as Record<string, unknown>), lich: "trung", hoa_linh: "trung" } };
+  const bcDoi = (await (await page.request.post("/api/tuvi/luan-giai", { data: doiPhai, headers: { "x-mo-khoa": "1" } })).json()) as { so_khoa?: number; phi: { ly_do: string } };
+  expect(bcDoi.phi.ly_do).toBe("da_mo_hom_nay");
+  expect(bcDoi.so_khoa ?? 0).toBe(0);
+  expect((await so(EMAIL)).dem("dung")).toBe(1);
 
   // 5. Bát tự: ví 0, đã nhận quà → nạp nhanh (cổng giả) → /nap-sao/ket-qua → tự về /bat-tu → tự mở, trừ 10.
   await page.goto("/bat-tu");   // CRO-1: chương 1 tự mở, nút "Mở toàn bộ" hiện thẳng

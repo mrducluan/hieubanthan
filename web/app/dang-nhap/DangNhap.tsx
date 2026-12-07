@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { coTaiKhoan, supabase } from "@/lib/supabase/trinh-duyet";
 import { cachDangNhap, type NhaCungCap } from "@/lib/dang-nhap";
 import { laEmailZalo } from "@/lib/zalo-email";
+import { loiDangNhap } from "@/lib/loi-dang-nhap";
 import { appNhung, xepNhaCungCap, type AppNhung } from "@/lib/trinh-duyet-nhung";
 
 /** 0912345678 / 84912345678 / +84912345678 → +84912345678; sai định dạng → null. */
@@ -49,6 +50,7 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(() => {
     if (!params.get("loi")) return null;
+    if (params.get("loi") !== "zalo") return loiDangNhap(params.get("b"));
     // Zalo: kèm tên bước lỗi (chỉ chữ thường + gạch dưới) để chủ dự án / hỗ trợ biết lỗi ở đâu.
     const buoc = params.get("loi") === "zalo" ? (params.get("b") ?? "").replace(/[^a-z_]/g, "").slice(0, 20) : "";
     if (buoc === "mat_cookie" || buoc === "state")
