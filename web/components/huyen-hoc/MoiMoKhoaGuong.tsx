@@ -23,15 +23,17 @@ export function MoiMoKhoaGuong({ moDun, loi, tu, testid }: { moDun: "tuvi" | "ba
     else window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: moDun, ma } }));
   };
   return (
-    <div className="space-y-3 rounded-xl border border-gold/40 bg-gold/[0.07] p-3.5" data-testid={testid}>
+    <div className="space-y-3 rounded-xl border border-gold/40 bg-gold/[0.07] p-3.5" data-testid={testid} data-che-noi>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-fg-muted">{loi}</p>
-        <Button size="lg" data-testid={`${testid}-nut`}
-          className="nut-sang h-auto min-h-11 max-w-full shrink-0 flex-wrap whitespace-normal py-2"
-          onClick={() => { ghi("sao_cta_clicked", { tu, mo_dun: moDun, so_chuong: tom.so_khoa }); cua.mo(); }}>
-          <Sparkles aria-hidden /> {c("td.mo", { so: String(tom.so_khoa), sao: String(tom.sao) })}
-          <span className="text-xs font-normal opacity-80">(≈ {giaVnd(tom.sao)})</span>
-        </Button>
+        {/* Nút một dòng cỡ thường (trước size lg + flex-wrap: điện thoại vỡ 3 dòng, icon đứng riêng một dòng); giá ≈ ₫ ở dòng nhỏ dưới. */}
+        <div className="flex shrink-0 flex-col items-stretch gap-1 sm:items-end">
+          <Button data-testid={`${testid}-nut`} className="nut-sang w-full whitespace-nowrap sm:w-auto"
+            onClick={() => { ghi("sao_cta_clicked", { tu, mo_dun: moDun, so_chuong: tom.so_khoa }); cua.mo(); }}>
+            <Sparkles aria-hidden /> {c("td.mo", { so: String(tom.so_khoa), sao: String(tom.sao) })}
+          </Button>
+          <span className="text-center text-xs text-fg-faint sm:text-right">≈ {giaVnd(tom.sao)}</span>
+        </div>
       </div>
       {cauHoi.length > 0 && (
         <ul className="grid gap-2 sm:grid-cols-2" data-testid={`${testid}-cau`}>

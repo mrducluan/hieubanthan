@@ -150,6 +150,28 @@ export function boTinhTrangKhoa(d: Record<string, unknown>): Record<string, unkn
   return { ...d, la_so: con };
 }
 
+/** MV-1 (chủ dự án duyệt 2026-12-07): đã trả Sao thì MỞ VĨNH VIỄN báo cáo của đúng NGƯỜI đó trong mảng đó — khoá theo dữ kiện
+ *  sinh (ngày, giờ, giới tính), KHÔNG theo ngày xem, KHÔNG theo lựa chọn trường phái / lịch / nơi sinh / điều tự khai: đổi
+ *  cách xem hay sửa tỉnh sinh sau khi trả không bị thu lại, còn đổi sang ngày / giờ / giới tính khác (người khác) thì là báo
+ *  cáo khác. "Không biết giờ" là một giờ riêng ("?"). Thời gian tới: theo ngày sinh + NĂM được xem (mỗi năm một báo cáo);
+ *  thiếu năm (engine tự chọn) → giữ khoá theo ngày như trước để không mở nhầm năm khác. */
+export function khoaNguoiMacDinh(d: Record<string, unknown>, ngayVn: string): unknown {
+  const ls = d.la_so && typeof d.la_so === "object" ? d.la_so as Record<string, unknown> : null;
+  if (typeof d.ngay_sinh === "string") return { s: d.ngay_sinh, nam: typeof d.nam === "number" ? d.nam : `ngay:${ngayVn}` };
+  if (ls) return { s: ls.birth_date, g: ls.do_tin_gio === "unknown" ? "?" : ls.birth_time, t: ls.gender };
+  return boTinhTrangKhoa(d);
+}
+
+/** Khoá sổ Sao của lần mở vĩnh viễn — tiền tố `lg:` giữ nguyên (0025 tìm 'dung:<uid>:lg:%' cho quà tặng chương). */
+export function taoKhoaVinhVien(biMatMay: string, moDun: string, nguoi: unknown): string {
+  return `lg:v:${createHmac("sha256", biMatMay).update(`vv|${moDun}|${JSON.stringify(nguoi)}`).digest("hex").slice(0, 40)}`;
+}
+
+/** Ngày giờ VN (YYYY-MM-DD) lùi `lui` ngày từ `goc` — để nhận cả các lần trả theo khoá NGÀY cũ (trước MV-1). */
+export function ngayVnLui(goc: Date, lui: number): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(goc.getTime() - lui * 86_400_000));
+}
+
 export function taoKhoaGiaoDichLuanGiai(biMatMay: string, moDun: string, duLieuDaBoTinhTrang: unknown, ngayVn: string): string {
   return `lg:${createHmac("sha256", biMatMay).update(`${moDun}|${JSON.stringify(duLieuDaBoTinhTrang)}|${ngayVn}`).digest("hex").slice(0, 40)}`;
 }

@@ -12,7 +12,7 @@ import type { ZodTypeAny } from "zod";
 import { dauNguoiGoi, goiEngineDaKiem as goiEngine, laBanAnh, loiChung, mienPhiBanAnh } from "@/lib/proxy";
 import { layCauHinh } from "@/lib/cau-hinh";
 import { biMat, chaoMungConNhan, coTaiKhoan, phienNguoiDung } from "@/lib/cua-sao";
-import { boTinhTrangKhoa, catXemTruoc, khoaLaBiCat, taoKhoaGiaoDichLuanGiai, xetQuyenDocHoi, type BaoCaoDay, type QuyenDocHoi } from "@/lib/sao-xem-truoc";
+import { boTinhTrangKhoa, catXemTruoc, khoaLaBiCat, khoaNguoiMacDinh, ngayVnLui, taoKhoaGiaoDichLuanGiai, taoKhoaVinhVien, xetQuyenDocHoi, type BaoCaoDay, type QuyenDocHoi } from "@/lib/sao-xem-truoc";
 import { baoLoi } from "@/lib/giam-sat";
 import { mangLuanGiai } from "@/lib/luan-giai-mang";
 import { congDangBat } from "@/lib/thanh-toan/cong";
@@ -112,8 +112,33 @@ const TEN: Record<string, string> = { tuvi: "Tử vi", battu: "Bát tự", thans
  *  khoá "đã mở hôm nay" (đổi lựa chọn trong ngày không bị trừ Sao lần hai). */
 export const boTinhTrang = boTinhTrangKhoa;
 
+/** MV-1: số ngày lùi để vẫn nhận các lần trả theo khoá NGÀY cũ (trước MV-1; thu Sao báo cáo bật từ 16/11/2026). */
+const LUI_KHOA_NGAY = 60;
+
+/** MV-1: khoá vĩnh viễn của báo cáo + đã trả chưa (khoá vĩnh viễn, hoặc khoá ngày cũ trong LUI_KHOA_NGAY ngày qua).
+ *  `khoaTu` của route (vd Bản đồ con số: tên chính + ngày sinh) dùng cho cả hai; không có → theo người (khoaNguoiMacDinh)
+ *  cho khoá mới, toàn bộ đầu vào trừ điều tự khai (khoá cũ). Đọc sổ lỗi → coi như chưa trả (không mở nhầm). */
+type Phien = NonNullable<Awaited<ReturnType<typeof phienNguoiDung>>>;
+async function khoaDaTra(phien: Phien | null,
+                         biMatMay: string, moDun: string, d: Record<string, unknown>,
+                         khoaTu?: (d: Record<string, unknown>) => unknown): Promise<{ khoa: string; daMo: boolean }> {
+  const bay = new Date();
+  const homNay = ngayVnLui(bay, 0);
+  const khoa = taoKhoaVinhVien(biMatMay, moDun, khoaTu ? khoaTu(d) : khoaNguoiMacDinh(d, homNay));
+  if (!phien) return { khoa, daMo: false };
+  const cu = (khoaTu ?? boTinhTrang)(d);
+  const tatCa = [khoa, ...Array.from({ length: LUI_KHOA_NGAY + 1 }, (_, i) => taoKhoaGiaoDichLuanGiai(biMatMay, moDun, cu, ngayVnLui(bay, i)))]
+    .map((k) => `dung:${phien.user.id}:${k}`);
+  const nhom: string[][] = [];
+  for (let i = 0; i < tatCa.length; i += 20) nhom.push(tatCa.slice(i, i + 20));
+  try {
+    const kq = await Promise.all(nhom.map((n) => phien.sb.from("so_cai_sao").select("id").in("khoa", n).limit(1)));
+    return { khoa, daMo: kq.some((r) => Boolean(r.data?.length)) };
+  } catch { return { khoa, daMo: false }; }
+}
+
 export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: string, moDun: string,
-                                    khoaTu: (d: Record<string, unknown>) => unknown = boTinhTrang,
+                                    khoaTu?: (d: Record<string, unknown>) => unknown,
                                     them?: () => Promise<Record<string, unknown>>): Promise<NextResponse> {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: loiChung("dau_vao", laBanAnh(req)) }, { status: 422 });
@@ -145,10 +170,9 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
   // SEC-1: khoá giao dịch ký HMAC bằng bí mật máy chủ (người dùng không tự tính được để gọi thẳng dung_sao rẻ hơn).
   // Không gồm giá: đổi giá giữa ngày thì báo cáo đã mở vẫn xem lại được, không trừ lần hai.
   const bi_mat = biMat();
-  const ngay = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
-  const khoa = bi_mat
-    ? taoKhoaGiaoDichLuanGiai(bi_mat, moDun, khoaTu(parsed.data as Record<string, unknown>), ngay)
-    : null;
+  // MV-1: khoá theo NGƯỜI + mảng, không theo ngày — đã trả là đọc lại được mãi (cả khoá ngày cũ trước MV-1).
+  const traCuu = bi_mat ? await khoaDaTra(phien, bi_mat, moDun, parsed.data as Record<string, unknown>, khoaTu) : null;
+  const khoa = traCuu?.khoa ?? null;
 
   // SAO-HV (0028): hội viên năm đang hiệu lực → báo cáo đầy đủ, KHÔNG trừ Sao (kể cả lượt xem trước), ghi "đã mở" bằng
   // khoá báo cáo (chỉ đếm, cho chính sách hoàn tiền 14 ngày). Lỗi / chưa chạy 0028 → coi như không phải hội viên.
@@ -159,12 +183,8 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
     return NextResponse.json({ ...(kq.body as object), phi: { sao: 0, ly_do: "hoi_vien" } });
   }
 
-  // Đã mở hôm nay? (RLS: người dùng đọc được sổ Sao của chính mình.)
-  let daMo = false;
-  if (phien && khoa) {
-    const { data } = await phien.sb.from("so_cai_sao").select("id").eq("khoa", `dung:${phien.user.id}:${khoa}`).limit(1);
-    daMo = Boolean(data?.length);
-  }
+  // Đã trả rồi? (RLS: người dùng đọc được sổ Sao của chính mình.)
+  const daMo = Boolean(traCuu?.daMo);
   // LX-2027 (0042, LX-QUYEN): hồ sơ đã gắn một bao lì xì → đọc trọn báo cáo năm đó, không trừ Sao. Còn bao chưa gắn mà
   // người dùng BẤM mở (và chưa trả Sao mở báo cáo này hôm nay) → dùng bao (không trừ Sao) cho đúng hồ sơ này. Chỉ xem trước → báo còn bao để giao diện nói rõ.
   const lx = moDun === "thoi_gian" && phien && bi_mat ? await liXiCho(phien, parsed.data as Record<string, unknown>, bi_mat) : null;
@@ -209,6 +229,17 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
   }
   if (!khoa) return NextResponse.json({ error: "Chưa cấu hình thu Sao, thử lại sau." }, { status: 503 });
 
+  // Ví chắc chắn không đủ → báo cần nạp NGAY, không gọi engine dựng trọn báo cáo rồi bỏ (mỗi lần bấm ở paywall tốn một
+  // lượt engine + vài giây chờ). `dung_sao` bên dưới vẫn là chỗ quyết định; đọc số dư lỗi thì bỏ qua bước này.
+  if (!daMo) {
+    const { data: soDuTruoc, error: loiSoDu } = await phien.sb.rpc("so_du_sao");
+    if (!loiSoDu && typeof soDuTruoc === "number" && soDuTruoc < gia) {
+      return NextResponse.json({
+        error: `Cần ${gia} Sao, ví bạn còn ${soDuTruoc} Sao.`, can: "nap", gia, so_du: soDuTruoc,
+        chao_mung: await chaoMungConNhan(phien), ...(uuDai ? { uu_dai: uuDai } : {}),
+      }, { status: 402 });
+    }
+  }
   const kq = await goiEngineDaKiem(parsed.data, path, dauNguoiGoi(req));
   if (!kq.ok) return kq.res;                                  // engine lỗi → chưa trừ Sao
   if (daMo) return NextResponse.json({ ...(kq.body as object), phi: { sao: 0, ly_do: "da_mo_hom_nay" } });
@@ -262,15 +293,8 @@ export async function daMoBaoCaoHoi(req: Request, moDun: "tuvi" | "battu", laSo:
   if (!bi_mat) {
     return xetQuyenDocHoi({ coLaSo, mienPhiAnh, thuSaoBat: true, coPhien: true, chuSoHuu: false, hoiVien: false, coBiMat: false, daMoHomNay: false, moDun, soChuongMo });
   }
-  const ngay = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
-  const khoa = taoKhoaGiaoDichLuanGiai(bi_mat, moDun, boTinhTrang({ la_so: laSo }), ngay);
-  let daMoHomNay = false;
-  try {
-    const { data } = await phien.sb.from("so_cai_sao").select("id").eq("khoa", `dung:${phien.user.id}:${khoa}`).limit(1);
-    daMoHomNay = Boolean(data?.length);
-  } catch {
-    daMoHomNay = false;
-  }
+  // MV-1: cùng khoá vĩnh viễn với báo cáo (đã trả mở báo cáo → hỏi đáp cũng mở, mọi ngày sau).
+  const { daMo: daMoHomNay } = await khoaDaTra(phien, bi_mat, moDun, { la_so: laSo });
   return xetQuyenDocHoi({ coLaSo, mienPhiAnh, thuSaoBat: true, coPhien: true, chuSoHuu: false, hoiVien: false, coBiMat: true, daMoHomNay, moDun, soChuongMo });
 }
 
