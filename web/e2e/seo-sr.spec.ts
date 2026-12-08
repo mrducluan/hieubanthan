@@ -7,8 +7,8 @@ import { TRANG } from "./trang-chinh";
 
 // &amp; giải mã SAU CÙNG (giải trước thì "&amp;quot;" thành dấu nháy — giải mã hai lần, CodeQL).
 const giaiMa = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-/** Bỏ thẻ tới khi hết dấu "<" (một lượt replace có thể để sót "<script" ghép lại — CodeQL). Chỉ để so chữ, không render. */
-const boThe = (s: string) => { let t = s; for (let k = 0; k < 10 && /[<>]/.test(t); k++) t = t.replace(/<[^>]*>?/g, "").replace(/>/g, ""); return t; };
+/** Bỏ thẻ để so chữ (không render): bỏ cặp <…> rồi bỏ mọi dấu < > còn sót — không chuỗi nào ghép lại thành thẻ (CodeQL). */
+const boThe = (s: string) => s.replace(/<[^>]*>/g, " ").replace(/[<>]/g, "");
 
 test("mọi trang chính: không WebApplication thiếu đánh giá, <title> khác H1", async ({ request }) => {
   const ds = [...new Set(["/", ...TRANG, "/co-van", "/chi-tay", "/chiem-tinh", "/quan-ly-nhan-su",
