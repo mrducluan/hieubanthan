@@ -64,7 +64,7 @@ export default async function TrangChu() {
           TC-HOOK2 (2026-10-29): cột trái rộng cố định (form không bị kéo giãn), lời dẫn ngắn, hai chip dời xuống dưới
           hình → hai cột cao gần bằng nhau, hết khoảng trống trên/dưới vòng số; nút "Đồng ý và xem kết quả" vẫn lọt màn
           đầu 1440×900 và 390×844. */}
-      <section className="relative grid items-center gap-8 rounded-3xl p-4 sm:p-6 md:pt-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-10 lg:p-8 xl:gap-14 xl:grid-cols-[minmax(0,33rem)_minmax(0,1fr)]" data-testid="hero">
+      <section className="relative grid items-center gap-8 rounded-3xl sm:p-6 md:pt-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-10 lg:p-8 xl:gap-14 xl:grid-cols-[minmax(0,33rem)_minmax(0,1fr)]" data-testid="hero">
         {/* UI-V2: nền sao chỉ giữ rất nhẹ ở vùng Hero trang chủ Dark Mode (tắt ở Light Mode). */}
         <div className="star-field-hero" aria-hidden />
         <div className="relative z-10">
