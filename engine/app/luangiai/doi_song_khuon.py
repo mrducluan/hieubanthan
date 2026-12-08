@@ -242,7 +242,6 @@ def _thuong_khong_dau_cau(s: str) -> str:
     return " ".join((s or "").lower().split()).rstrip(".!?…:; ")
 
 
-_DIEM_DUOI_EN = re.compile(r"(?<!UTC)(?<!offset)\s+[+−-][1-9]\d*(?=(?:\s*[;→—–]|$))")
 _TREO_CAT_EN = frozenset({"the", "a", "an", "of", "with", "for", "and", "or", "to", "in", "on", "at", "by", "your", "from"})
 
 
@@ -259,14 +258,6 @@ def cat_tieu_de(s: str, toi_da_vi: int = 60, toi_da_en: int = 140) -> str:
     while len(w) > 3 and w[-1].lower() in _TREO_CAT_EN:
         w.pop()
     return " ".join(w) if w else t[:toi_da_en].rstrip()
-
-
-def gon_can_cu_en(s: str) -> str:
-    """Bản Anh: bỏ đuôi điểm thô (+1 / −1 / −2 / 0) trong dòng `can_cu` để căn cứ đọc tự nhiên, giữ nguyên bản Việt."""
-    from app import ngon_ngu  # noqa: PLC0415
-    if ngon_ngu.la_viet() or not isinstance(s, str):
-        return s
-    return _DIEM_DUOI_EN.sub("", s).strip()
 
 
 def _mo_rong_tieu_de(tieu_de: str, noi_dung: str, toi_da: int | None = None) -> str | None:
@@ -417,20 +408,6 @@ def gon_bao_cao(bc: dict, gon_doan: bool = True) -> dict:
         h["tieu_de"] = doi_tieu_de.get((h.get("ma_mau") or "", h.get("tieu_de", "")), h.get("tieu_de", ""))
         h["noi_dung"] = g["noi_dung"] if g else than_khong_lap_tieu_de(h.get("tieu_de", ""), h.get("noi_dung", "")) \
             or h.get("noi_dung", "")
-        if h.get("can_cu"):
-            h["can_cu"] = [gon_can_cu_en(x) for x in h["can_cu"]]
-    from app import ngon_ngu as _nn  # noqa: PLC0415
-    if not _nn.la_viet():
-        def _gon_cu_de_quy(x) -> None:
-            if isinstance(x, dict):
-                if isinstance(x.get("can_cu"), list):
-                    x["can_cu"] = [gon_can_cu_en(s) if isinstance(s, str) else s for s in x["can_cu"]]
-                for v in x.values():
-                    _gon_cu_de_quy(v)
-            elif isinstance(x, list):
-                for v in x:
-                    _gon_cu_de_quy(v)
-        _gon_cu_de_quy(bc)
     da: dict[str, str] = {h["ma_mau"]: "cot_loi" for h in bc.get("cot_loi") or [] if h.get("ma_mau")}
     for c in chuong_ds:
         for h in c.get("hop") or []:

@@ -355,13 +355,6 @@ def test_unit_step1_tarot_can_cu_ten_va_tuvi_tinh_cam():
         assert tr._ten_khong_the("The Fool") == "Fool"
         assert tr._ten_khong_the("Death") == "Death"
 
-        assert kh.gon_can_cu_en("house 0") == "house 0"
-        assert kh.gon_can_cu_en("age 0") == "age 0"
-        assert kh.gon_can_cu_en("UTC +7") == "UTC +7"
-        assert kh.gon_can_cu_en("offset +2") == "offset +2"
-        assert kh.gon_can_cu_en("wood element +1") == "wood element"
-        assert kh.gon_can_cu_en("career −2") == "career"
-
         assert ten.nhom_ma("cung", "o", "luoi_nam") in ("quai", "cung_hk")
         assert ten.nhom_ma("cung", "o", "") == "cung"
         assert ten.nhom_ma("tu", "cap", "so_do") == "quai"
