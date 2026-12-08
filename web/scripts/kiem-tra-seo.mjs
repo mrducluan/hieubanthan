@@ -49,7 +49,17 @@ const rEn = process.argv.includes("--bo-en") ? null : await lay(`${goc}/sitemap-
 const urlsEn = rEn && rEn.status === 200 ? docLoc(await rEn.text()) : [];
 if (rEn && rEn.status !== 200) loi.push(`/sitemap-en.xml: HTTP ${rEn.status}`);
 const chiEn = process.argv.includes("--chi-en");
-const urls = chiEn ? urlsEn : [...urlsChinh, ...(process.argv.includes("--het-ngay") ? urlsNgay : urlsNgay.slice(0, 30)), ...urlsEn];
+const tatCa = chiEn ? urlsEn : [...urlsChinh, ...(process.argv.includes("--het-ngay") ? urlsNgay : urlsNgay.slice(0, 30)), ...urlsEn];
+// SEO-SR: `--mau N` — quét nhanh sau mỗi lần deploy: mọi trang nông (≤ 1 cấp đường dẫn: trang trụ, công cụ) + N trang sâu
+// chọn ỔN ĐỊNH theo băm đường dẫn (hai lần chạy cùng mẫu → so được với nhau). Quét đủ để lịch hằng tuần.
+const iMau = process.argv.indexOf("--mau");
+const soMau = iMau > 0 ? Number(process.argv[iMau + 1]) : 0;
+const bamUrl = (u) => { let h = 0; for (const c of u) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const urls = soMau > 0
+  ? [...tatCa.filter((u) => new URL(u).pathname.split("/").filter(Boolean).length <= 1),
+     ...tatCa.filter((u) => new URL(u).pathname.split("/").filter(Boolean).length > 1).sort((a, b) => bamUrl(a) - bamUrl(b)).slice(0, soMau)]
+  : tatCa;
+if (soMau > 0) console.log(`Quét mẫu: ${urls.length}/${tatCa.length} URL (--mau ${soMau})`);
 console.log(`Sitemap: ${urlsChinh.length} URL + sitemap ngày ${urlsNgay.length} URL (quét ${chiEn ? 0 : Math.min(urlsNgay.length, process.argv.includes("--het-ngay") ? Infinity : 30)}) + sitemap-en ${urlsEn.length} URL${chiEn ? " (chỉ quét bản Anh)" : ""}`);
 const doTtfb = [];
 
