@@ -90,18 +90,37 @@ export function HinhBauTroi({ className }: { className?: string }) {
 }
 
 export type KieuMang = "than-so" | "tu-vi" | "kinh-dich" | "bat-tu" | "phong-thuy" | "nhan-tuong" | "tarot" | "ky-mon" | "chiem-tinh";
+export const MOI_KIEU_MANG: readonly KieuMang[] = ["than-so", "tu-vi", "kinh-dich", "bat-tu", "phong-thuy", "nhan-tuong", "tarot", "ky-mon", "chiem-tinh"];
 
 /** Hình nhỏ cho thẻ từng mảng (thay icon chung chung). */
-export function HinhMang({ kieu, className }: { kieu: KieuMang; className?: string }) {
+export function HinhMang({ kieu, className, dung }: { kieu: KieuMang; className?: string; dung?: boolean }) {
   return (
     <svg viewBox="0 0 120 80" aria-hidden className={cn("h-16 w-auto", className)}>
-      <HoaTietMang kieu={kieu} />
+      <HoaTietMang kieu={kieu} dung={dung} />
+    </svg>
+  );
+}
+
+/** SEO-SR: bộ hoạ tiết dùng chung cho trang lặp nhiều hình mảng (/huyen-hoc ~60 hình, trang chủ, thư viện kiến thức).
+ *  Mỗi hoạ tiết vẽ MỘT lần trong <symbol>, các chỗ dùng chỉ là <use href="#ht-…"> — HTML và dữ liệu RSC (bị chép lại cả
+ *  cây trang) đều nhẹ đi; hình hiển thị y hệt (CSS .hoa-tiet áp lên phần tử gốc trong symbol, bản dùng thừa hưởng).
+ *  Trang dùng `dung` thì PHẢI đặt <BoHoaTiet ds={…}/> đủ các kiểu nó dùng (một lần, đầu trang). */
+export function BoHoaTiet({ ds }: { ds: readonly KieuMang[] }) {
+  return (
+    <svg aria-hidden width="0" height="0" focusable="false" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
+      <defs>
+        {[...new Set(ds)].map((k) => (
+          <symbol key={k} id={`ht-${k}`} viewBox="0 0 120 80"><HoaTietMang kieu={k} /></symbol>
+        ))}
+      </defs>
     </svg>
   );
 }
 
 /** Nét vẽ của hình mảng (hệ toạ độ 120×80) — để lồng vào hình lớn hơn (vd hình năm mảng ở /huyen-hoc). */
-export function HoaTietMang({ kieu }: { kieu: KieuMang }) {
+export function HoaTietMang({ kieu, dung }: { kieu: KieuMang; dung?: boolean }) {
+  // SEO-SR: `dung` → chỉ trỏ tới symbol của <BoHoaTiet> trên cùng trang.
+  if (dung) return <use href={`#ht-${kieu}`} width="120" height="80" />;
   // .hoa-tiet: lớp ánh kim cho phần tô vàng + nét đậm hơn ở nền Sáng (globals.css, UI-V2c).
   return <g className="hoa-tiet">
     {kieu === "tu-vi" && <LaSoNho />}

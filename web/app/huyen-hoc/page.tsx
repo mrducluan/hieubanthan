@@ -11,7 +11,7 @@ import {
   Layers, ListOrdered, MessageCircleQuestion, MoonStar, Navigation, Repeat, ScanFace, Sparkles, Star, Sun, Target, UserRound, type LucideIcon,
 } from "lucide-react";
 import { BaiLienQuanMang } from "@/components/blog/BaiLienQuanMang";
-import { HinhMang, type KieuMang } from "@/components/minh-hoa/TrangTri";
+import { BoHoaTiet, HinhMang, MOI_KIEU_MANG, type KieuMang } from "@/components/minh-hoa/TrangTri";
 import { HinhNguMang } from "@/components/trang-huyen-hoc/HinhNguMang";
 import { ChipCan, DongHoSo } from "@/components/trang-huyen-hoc/HoSoHub";
 import { HOI_HH, MANG_HH, TRA_CUU_THEM, lichHH, namNayVn } from "@/lib/huyen-hoc";
@@ -60,6 +60,8 @@ export default async function HuyenHoc() {
 
   return (
     <>
+      {/* SEO-SR: ~60 hình mảng trên trang → vẽ mỗi hoạ tiết một lần (symbol), các chỗ dùng chỉ <use>. */}
+      <BoHoaTiet ds={MOI_KIEU_MANG} />
       <JsonLd data={goiLd(
         // AIO/GEO: CollectionPage nối tổ chức (publisher), ảnh đại diện, bản Markdown; ItemList = mọi công cụ con của hub.
         { "@type": "CollectionPage", "@id": `${urlDayDu(DUONG)}#trang`, url: urlDayDu(DUONG), name: h1, headline: h1,
@@ -102,7 +104,7 @@ export default async function HuyenHoc() {
         </div>
         <div className="relative">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-gold/10 blur-3xl" aria-hidden />
-          <HinhNguMang className="relative mx-auto max-w-[19rem] sm:max-w-[25rem] lg:max-w-[32rem]" />
+          <HinhNguMang dung className="relative mx-auto max-w-[19rem] sm:max-w-[25rem] lg:max-w-[32rem]" />
         </div>
       </section>
 
@@ -140,7 +142,7 @@ export default async function HuyenHoc() {
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-20 w-28 shrink-0 place-items-center rounded-2xl border border-gold/25 bg-gradient-to-br from-gold/15 via-surface/40 to-transparent">
                   <AnhCmsHoac anh={nd.hinh[`the.${khoa}`]} co="nho" className="h-14 w-auto object-contain">
-                    <HinhMang kieu={kieu} className="h-14 transition-transform duration-300 group-hover:scale-110" />
+                    <HinhMang dung kieu={kieu} className="h-14 transition-transform duration-300 group-hover:scale-110" />
                   </AnhCmsHoac>
                 </span>
                 <ChipCan khoa={khoa} can={c(`the.${khoa}_can`)} sanSang={c("ho_so.san_sang")} canThem={c("ho_so.can_them")} />
@@ -214,7 +216,7 @@ export default async function HuyenHoc() {
           <ul className="grid grid-cols-3 gap-2 text-center text-sm" aria-label="Ba cách nhìn">
             {([["tu-vi", "Tử vi", "hoàn cảnh quanh bạn"], ["bat-tu", "Bát tự", "sức của chính bạn"], ["nhan-tuong", "Nhân tướng", "điều bạn đang thấy"]] as const).map(([k, ten, mo]) => (
               <li key={k} className="glass rounded-2xl p-3">
-                <HinhMang kieu={k} className="mx-auto h-9" />
+                <HinhMang dung kieu={k} className="mx-auto h-9" />
                 <span className="mt-2 block font-serif text-base text-fg">{ten}</span>
                 <span className="block text-xs leading-snug text-fg-muted">{mo}</span>
               </li>
@@ -268,7 +270,7 @@ export default async function HuyenHoc() {
                 <tr key={khoa} className="block border-b border-line/40 px-5 py-4 last:border-0 md:table-row md:p-0">
                   <th scope="row" className="block pb-2 font-normal md:table-cell md:whitespace-nowrap md:px-5 md:py-4 md:align-top">
                     <Link href={href} className="inline-flex min-h-11 items-center gap-2 font-serif text-lg text-fg hover:text-gold">
-                      <HinhMang kieu={kieu} className="h-7" />{c(`the.${khoa}_ten`)}
+                      <HinhMang dung kieu={kieu} className="h-7" />{c(`the.${khoa}_ten`)}
                     </Link>
                   </th>
                   {(["dua", "tra", "goc"] as const).map((k, j) => (

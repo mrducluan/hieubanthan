@@ -11,7 +11,8 @@ const giaiMa = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g,
 const boThe = (s: string) => { let t = s; for (let k = 0; k < 10 && /[<>]/.test(t); k++) t = t.replace(/<[^>]*>?/g, "").replace(/>/g, ""); return t; };
 
 test("mọi trang chính: không WebApplication thiếu đánh giá, <title> khác H1", async ({ request }) => {
-  const ds = [...new Set(["/", ...TRANG, "/co-van", "/chi-tay", "/chiem-tinh", "/quan-ly-nhan-su"])];
+  const ds = [...new Set(["/", ...TRANG, "/co-van", "/chi-tay", "/chiem-tinh", "/quan-ly-nhan-su",
+    "/tu-vi/sao-o-cung/liem-trinh-cung-tu-nu", "/en/tarot/cards/the-fool", "/en/numerology/life-path/7"])];
   for (const duong of ds) {
     const r = await request.get(duong);
     if (r.status() !== 200) continue;

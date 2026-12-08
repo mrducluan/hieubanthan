@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chuTieuDe, tieuDeSeo } from "./tieu-de-seo.ts";
+import { botVe, chuTieuDe, tieuDeSeo } from "./tieu-de-seo.ts";
 
 const MAU = [
   "Liêm Trinh ở cung Tử Nữ: ý nghĩa, sáng hãm, sao đi cùng",
@@ -30,4 +30,9 @@ test("tiêu đề dài bỏ vế cuối thay vì cắt giữa chữ", () => {
   const t = chuTieuDe(MAU[7]);
   assert.match(t, / · Hieuban$/);
   assert.ok(!t.includes("…"), t);
+});
+
+test("botVe (dùng cho bản Anh): bỏ vế cuối, không cắt quá ngắn", () => {
+  assert.equal(botVe("The Fool tarot card meaning: upright, reversed, love and work", 60), "The Fool tarot card meaning: upright, reversed");
+  assert.equal(botVe("Một câu liền không dấu phẩy nào dài hơn giới hạn cho phép rất nhiều chữ", 30), null);
 });

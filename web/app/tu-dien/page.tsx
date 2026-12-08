@@ -5,7 +5,7 @@ import { BookOpen } from "lucide-react";
 import { tuDien } from "@/lib/kien-thuc";
 import { TEN_MANG } from "@/lib/markdown";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { goiLd, ldDuongDan, siteUrl, urlDayDu } from "@/lib/seo";
+import { goiLd, ldDuongDan, siteUrl, urlDayDu, catMoTa } from "@/lib/seo";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
@@ -37,10 +37,13 @@ export default async function Trang() {
             "@type": "DefinedTermSet", "@id": `${urlDayDu("/tu-dien")}#tu-dien`, name: "Từ điển thuật ngữ huyền học",
             url: urlDayDu("/tu-dien"), inLanguage: "vi-VN", publisher: { "@id": `${siteUrl()}/#to-chuc` },
             hasDefinedTerm: muc.map((m) => ({
-              // SEO-K: mỗi thuật ngữ có @id/url = neo trên trang (#mã) → AI dẫn thẳng tới định nghĩa.
-              "@type": "DefinedTerm", "@id": `${urlDayDu("/tu-dien")}#${m.ma}`, url: `${urlDayDu("/tu-dien")}#${m.ma}`,
-              name: m.ten, description: m.de_hieu, termCode: m.ma,
-              ...(m.han ? { alternateName: m.han } : {}), inDefinedTermSet: `${urlDayDu("/tu-dien")}#tu-dien`,
+              // SEO-K: mỗi thuật ngữ có @id = neo trên trang (#mã) → AI dẫn thẳng tới định nghĩa.
+              // SEO-SR: bỏ `url` (trùng @id) và `inDefinedTermSet` (đã ngầm định vì nằm trong hasDefinedTerm) — khối JSON-LD này bị
+              // chép hai lần (HTML + dữ liệu RSC), 221 thuật ngữ × ~120 byte thừa. Giữ đủ tên + định nghĩa cho AEO; định nghĩa
+              // dài cắt ≤ 300 ký tự ở ranh giới từ (bản đầy đủ vẫn hiện trên trang ngay cạnh neo).
+              "@type": "DefinedTerm", "@id": `${urlDayDu("/tu-dien")}#${m.ma}`,
+              name: m.ten, description: catMoTa(m.de_hieu, 300), termCode: m.ma,
+              ...(m.han ? { alternateName: m.han } : {}),
             })),
           },
           ldDuongDan([{ ten: "Trang chủ", duong: "/" }, { ten: "Từ điển", duong: "/tu-dien" }]),

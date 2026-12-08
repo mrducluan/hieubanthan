@@ -16,7 +16,7 @@ export function catMoTa(s: string, toiDa = 160): string {
 }
 
 /** Bỏ dần vế cuối (sau ", " " — " " – " " | ") tới khi ≤ toiDa; giữ tối thiểu 25 ký tự để còn nghĩa. */
-function botVe(t: string, toiDa: number): string | null {
+export function botVe(t: string, toiDa: number): string | null {
   let s = t;
   while (s.length > toiDa) {
     const m = s.match(/^(.*)(?:, | — | – | \| )[^,—–|]*$/);
