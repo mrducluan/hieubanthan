@@ -48,21 +48,21 @@ test("trang chủ + blog có tiêu đề chứa từ khoá; WebSite có keywords
 });
 
 // SEO-N (2026-11-10) & SEO-GEO (2026-11-24): trang dịch vụ tự đứng tên từ khoá + thương hiệu,
-// trang chủ không tranh từ "Tử vi", "Bát tự", "Thần số học"; WebApplication của site chỉ ở trang chủ.
+// trang chủ không tranh từ "Tử vi", "Bát tự", "Thần số học"; Service của site chỉ ở trang chủ (SEO-SR: thay WebApplication).
 test("SEO-N: trang dịch vụ có từ khoá + thương hiệu trong tiêu đề; trang chủ không tranh từ khoá", async ({ request }) => {
   const chu = await (await request.get("/")).text();
   const tieuDeChu = /<title>([^<]*)<\/title>/.exec(chu)?.[1] ?? "";
   expect(tieuDeChu).toContain("Hiểu Bản Thân");
   expect(tieuDeChu).not.toMatch(/Tử vi|Bát tự|Thần số học/i);
-  expect(chu).toMatch(/"@type":"WebApplication","@id":"[^"]*\/#ung-dung"/);
+  expect(chu).toMatch(/"@type":"Service","@id":"[^"]*\/#ung-dung"/);
   for (const [duong, tu] of [["/tu-vi", "Xem Tử vi"], ["/bat-tu", "Xem Bát tự"], ["/kinh-dich", "Gieo quẻ Kinh Dịch"], ["/phong-thuy", "Xem hướng nhà hợp tuổi"], ["/than-so", "Xem thần số học"]] as const) {
     const html = await (await request.get(duong)).text();
     const t = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
     expect(t.startsWith(tu), `${duong}: ${t}`).toBe(true);
     expect(t.endsWith("· Hiểu Bản Thân"), `${duong}: ${t}`).toBe(true);
     expect(t.length).toBeLessThanOrEqual(70);
-    expect(html).not.toMatch(/"@type":"WebApplication","@id":"[^"]*\/#ung-dung"/);
-    expect(html).toMatch(new RegExp(`"@type":"WebApplication","@id":"[^"]*${duong}#ung-dung"`));
+    expect(html).not.toMatch(/"@type":"Service","@id":"[^"]*\/#ung-dung"/);
+    expect(html).toMatch(new RegExp(`"@type":"Service","@id":"[^"]*${duong}#ung-dung"`));
   }
 });
 
@@ -110,9 +110,9 @@ test("trang kiến thức: ảnh đại diện theo mảng, about có sameAs Wik
   expect(anh.headers()["content-type"]).toContain("image/png");
 });
 
-test("công cụ có WebApplication riêng; từ điển có @id từng thuật ngữ; làm nhà có WebPage + link cùng tuổi", async ({ request }) => {
+test("công cụ có Service riêng (SEO-SR); từ điển có @id từng thuật ngữ; làm nhà có WebPage + link cùng tuổi", async ({ request }) => {
   const tv = await (await request.get("/tu-vi")).text();
-  expect(tv).toMatch(/"@type":"WebApplication","@id":"[^"]*\/tu-vi#ung-dung"/);
+  expect(tv).toMatch(/"@type":"Service","@id":"[^"]*\/tu-vi#ung-dung"/);
   const td = await (await request.get("/tu-dien")).text();
   expect(td).toMatch(/"@type":"DefinedTerm","@id":"[^"]*\/tu-dien#[a-z_0-9-]+"/);
   const ln = await (await request.get("/xem-tuoi-lam-nha/2027/tuoi-1990")).text();
@@ -199,7 +199,7 @@ test("SEO-GEO: cẩm nang pillar mở, /quan-ly-nhan-su & /chi-tay đủ schema,
     const t = (/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "").replace(/&amp;/g, "&");
     expect(t, duong).toContain("· Hiểu Bản Thân");
     expect(t.length, `${duong}: ${t}`).toBeLessThanOrEqual(70);
-    expect(html, duong).toContain('"@type":"WebApplication"');
+    expect(html, duong).toContain('"@type":"Service"');
     expect(html, duong).toContain('"@type":"FAQPage"');
     expect(html, duong).toContain('"@type":"BreadcrumbList"');
   }

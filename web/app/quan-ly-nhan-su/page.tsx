@@ -15,7 +15,7 @@ import { CHU_DOANH_CHU } from "@/lib/chu/doanh-chu";
 import { apDungSeo, layNoiDungTrang, metaMacDinh } from "@/lib/noi-dung-trang";
 import { layDanhMucQuanLy } from "@/lib/quan-ly-danh-muc";
 import { hinhQL, urlHinhQL } from "@/lib/quan-ly-hinh";
-import { goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, siteUrl, urlDayDu } from "@/lib/seo";
+import { goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, urlDayDu, ldCongCu } from "@/lib/seo";
 
 const DUONG = "/quan-ly-nhan-su";
 const CAP_NHAT = "2026-11-25";
@@ -82,20 +82,7 @@ export default async function Page() {
           primaryImageOfPage: ldAnh(urlHinhQL("quy-trinh"), hinhQL("quy-trinh", null)?.chuThich ?? h1),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` },
         },
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu(DUONG)}#ung-dung`,
-          name: "Bản đồ quản lý nhân sự",
-          url: urlDayDu(DUONG),
-          description: CHU_DOANH_CHU.meta.mo_ta,
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Web",
-          inLanguage: "vi-VN",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: DUONG, ten: "Bản đồ quản lý nhân sự", moTa: CHU_DOANH_CHU.meta.mo_ta, loai: "Công cụ quản lý nhân sự theo ngũ hành" }),
         ldDuongDan(dd),
         ldHoiDap(HOI_DAP),
       )} />
