@@ -10,12 +10,18 @@ Các quy tắc dưới đây do chủ dự án chốt khi duyệt lô v28–31 (
 - Chọn ngày sinh của **người dùng tiềm năng**: năm sinh thuộc nhóm đông người, đang đi làm, đang lo chuyện kinh doanh, học thêm, mua nhà, mua xe,
   con nhỏ (ưu tiên sinh 1985–2000, tức 27–42 tuổi vào năm 2027). Ngày tháng chọn ngẫu nhiên. Tránh ngày đặc biệt dễ gây chú ý
   (ngày lễ, 29/02, giờ Tý sát nửa đêm) trừ khi video nói về chính trường hợp đó.
+- **Mỗi video một năm sinh khác nhau** (chủ dự án nhắc 08/12/2026, lô v32–34 lặp 1989): nếu buộc trùng năm sinh thì khác giới tính;
+  hạn chế trùng năm sinh giữa các video đăng gần nhau. Lên bảng nhân vật **theo từng video** (năm sinh, giới tính, tuổi năm đăng) trước khi viết kịch bản.
+- **Tuổi hợp chủ đề**: hợp đôi, ra mắt nhà người yêu, cưới hỏi chọn người đang **20–30 tuổi**; mua nhà, làm nhà, mở hàng có thể 30–40 tuổi.
 - Trên màn hình luôn ghi "Nhân vật minh hoạ" (hoặc "Một lần gieo minh hoạ") khi hiện ngày sinh.
 
 | Lô | Nhân vật | Ngày giờ sinh | Nơi sinh |
 |---|---|---|---|
 | v6–27 | Minh Anh, nữ | 24/10/1988 · 9:30 | Hà Nội |
 | v28–31 | Thu Hà, nữ | 12/09/1992 · 7:30 | TP. Hồ Chí Minh |
+| v32–34 | Hoàng Nam, nam | 03/04/1989 · 15:20 | Đà Nẵng |
+| v35 | Bảo Ngọc, nữ | 16/09/1999 · 06:45 | Cần Thơ |
+| v36 | Minh Khoa, nam + Thu Trang, nữ | 21/11/1997 · 08:30 + 05/03/2001 · 19:15 | TP. Hồ Chí Minh + Hà Nội |
 
 ## 2. Không dùng từ kỹ thuật với người xem
 
