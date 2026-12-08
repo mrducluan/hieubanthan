@@ -39,7 +39,7 @@
     --tot-chu: 3 94 68;        /* #035E44 — chữ "thuận" (≥ 4,5:1 trên nền thẻ "thuận" pha màu) */
     --chuy: 194 98 14;         /* #C2620E — HỔ PHÁCH viền/chấm "cần lưu ý" (3,6:1, không đỏ — VH-1) */
     --chuy-chu: 146 64 6;      /* #924006 — chữ hổ phách "cần lưu ý" (6,2:1; 5,0:1 trên nền pha) */
-    --sao-1: #F59E0B; --sao-2: #C2410C;
+    --sao-1: #F2BE45; --sao-2: #C98A10; --sao-3: #8C5A06; /* số lớn: vàng ánh kim (UI-V2d) */
     --st-hi: 255 255 255 / 0.72;
     --cta-from: 4 120 87;      /* #047857 — chữ trắng 5,5:1 */
     --cta-to: 6 95 70;         /* #065F46 — chữ trắng 7,7:1 */
@@ -93,7 +93,7 @@
       --tot-chu: 52 211 153;   /* #34D399 */
       --chuy: 240 140 60;      /* hổ phách "cần lưu ý" (VH-1) */
       --chuy-chu: 245 170 80;  /* chữ hổ phách (9,2:1) */
-      --sao-1: #FEF08A; --sao-2: #F59E0B;
+      --sao-1: #FEF08A; --sao-2: #F59E0B; --sao-3: #F59E0B;
       --st-hi: 255 255 255 / 0.10;
       --cta-from: 45 212 191;  /* #2DD4BF */
       --cta-to: 14 165 164;    /* #0EA5A4 */
@@ -143,7 +143,7 @@
     --tot-chu: 52 211 153;
     --chuy: 240 140 60;
     --chuy-chu: 245 170 80;
-    --sao-1: #FEF08A; --sao-2: #F59E0B;
+    --sao-1: #FEF08A; --sao-2: #F59E0B; --sao-3: #F59E0B;
     --st-hi: 255 255 255 / 0.10;
     --cta-from: 45 212 191;
     --cta-to: 14 165 164;
@@ -266,7 +266,7 @@
   .btn-primary-v2:hover {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 30px -6px rgb(var(--jade) / 0.56);
   }
-  .chu-sao { background: linear-gradient(135deg, var(--sao-1), var(--sao-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .chu-sao { background: linear-gradient(160deg, var(--sao-1) 0%, var(--sao-2) 48%, var(--sao-3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .nhan-sao { background: linear-gradient(135deg, #B45309, #9A3412); color: #fff; box-shadow: 0 6px 16px -4px rgb(180 83 9 / 0.4); }  /* chữ trắng 5,0–7,3:1 */
   .the-tot { --st: var(--tot); }
   .the-chuy { --st: var(--chuy); }
