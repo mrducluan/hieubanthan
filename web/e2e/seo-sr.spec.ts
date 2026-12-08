@@ -36,5 +36,7 @@ test("/co-van?cau=… canonical về /co-van; robots chặn biến thể ?cau=",
   const html = await (await request.get("/co-van?cau=" + encodeURIComponent("Năm sau tôi có nên kết hôn không?"))).text();
   expect(html).toMatch(/<link rel="canonical" href="[^"]*\/co-van"/);
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Disallow: /co-van?");
+  expect(robots).toContain("Disallow: /co-van?cau=");
+  expect(robots).toContain("Disallow: /kinh-dich?cach=");
+  expect(robots).not.toMatch(/Disallow: [^\n]*[?&]tu=/);   // ?tu= chia sẻ giữ mở (ảnh xem trước)
 });
