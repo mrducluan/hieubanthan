@@ -166,7 +166,7 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
         <span>Tôi xác nhận đã được từng người đồng ý cho dùng ngày sinh. Dữ liệu chỉ dùng để tính trong lượt xem này, không lưu lại.</span>
       </label>
 
-      {loi && <p role="alert" className="flex gap-2 text-sm text-amber-300"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{loi}</p>}
+      {loi && <p role="alert" className="flex gap-2 text-sm font-medium text-[rgb(var(--chuy-chu))]"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />{loi}</p>}
       <button type="button" onClick={xem} disabled={dang} data-testid="gop-von-xem"
         className={cn("inline-flex min-h-11 items-center rounded-full bg-gold px-5 py-2 text-sm font-semibold text-bg",
           dang && "opacity-60")}>
@@ -190,7 +190,7 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
             ))}
           </div>
           {kq.khau_con_trong.length > 0 && (
-            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm">
+            <div className="the-chuy rounded-2xl border p-4 text-sm">
               <p className="font-medium text-fg">Khâu chưa ai nghiêng hẳn</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-muted">{kq.khau_con_trong.map((k) => <li key={k.ma}>{k.loi}</li>)}</ul>
             </div>

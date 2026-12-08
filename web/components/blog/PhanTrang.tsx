@@ -9,7 +9,7 @@ export function PhanTrang({ goc, n, tong }: { goc: string; n: number; tong: numb
       {n > 1 && <Link href={duongTrangSo(goc, n - 1)} rel="prev" className="rounded-full border border-line px-3.5 py-2 text-fg-muted hover:border-gold/50 hover:text-fg">← Trang trước</Link>}
       {Array.from({ length: tong }, (_, i) => i + 1).map((k) => (
         <Link key={k} href={duongTrangSo(goc, k)} aria-current={k === n ? "page" : undefined}
-          className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border px-3 ${k === n ? "border-gold text-gold" : "border-line text-fg-muted hover:border-gold/50 hover:text-fg"}`}>
+          className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border px-3 ${k === n ? "btn-primary-v2 border-transparent font-semibold" : "border-line bg-surface/80 text-fg-muted hover:border-jade/50 hover:text-fg"}`}>
           {k}
         </Link>
       ))}

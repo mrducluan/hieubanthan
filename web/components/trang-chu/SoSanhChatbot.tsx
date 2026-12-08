@@ -96,7 +96,7 @@ export function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
               <tr key={i} className="hien-tung group block py-3 first:pt-1 md:table-row md:py-0" style={{ "--i": i } as React.CSSProperties}>
                 <th scope="row" className="block pb-2 font-normal md:table-cell md:border-t md:border-line/50 md:px-5 md:py-4 md:align-top">
                   <span className="flex items-center gap-2 font-serif text-base text-fg">
-                    <Icon className="size-4 shrink-0 text-gold/80" aria-hidden /> {c(`so_sanh.hang_${i + 1}_tieu_chi`)}
+                    <Icon className="size-4 shrink-0 text-gold" aria-hidden /> {c(`so_sanh.hang_${i + 1}_tieu_chi`)}
                   </span>
                 </th>
                 <td className="block rounded-xl border border-gold/35 bg-gold/[0.07] p-3 md:table-cell md:rounded-none md:border-x md:border-b-0 md:border-t md:border-t-line/50 md:bg-gold/[0.09] md:px-5 md:py-4 md:align-top md:transition-colors md:group-hover:bg-gold/[0.14] md:group-last:border-b md:group-last:border-b-gold/40">

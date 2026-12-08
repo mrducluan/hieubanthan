@@ -76,7 +76,7 @@ export default async function Page() {
       <section className="mt-3 grid gap-3 sm:grid-cols-3" aria-label="Quyền lợi chung của hội viên" data-testid="hoi-vien-quyen-loi">
         {quyenLoi.map(({ Icon, tieuDe, mo_ta }) => (
           <div key={tieuDe} className="glass rounded-2xl p-5">
-            <Icon className="size-6 text-gold" aria-hidden />
+            <Icon className="size-6 text-amber-500" aria-hidden />
             <h3 className="mt-3 font-serif text-lg text-fg">{tieuDe}</h3>
             <p className="mt-1 text-sm text-fg-muted">{mo_ta}</p>
           </div>

@@ -49,9 +49,9 @@ export function YNghiaLa({ muc, chon, onChon, tieuDe: tieuDeVao, ghiChu, classNa
               chon === m.so ? "border-gold bg-gold/10" : "border-line/60 hover:border-gold/40")}>
             <MatTruoc la={m.la} nguoc={m.nguoc} nhanNguoc={chuLa.nhan_nguoc} gap />
             <span className="mt-1.5 block truncate text-[11px] text-fg-faint">{m.so + 1}. {m.viTri}</span>
-            <span className="block truncate text-xs font-medium text-fg">{m.la.ten}{m.nguoc && <span className="font-normal text-[#f0b35c]">{chuLa.nguoc_nhan}</span>}</span>
+            <span className="block truncate text-xs font-medium text-fg">{m.la.ten}{m.nguoc && <span className="font-normal text-gold">{chuLa.nguoc_nhan}</span>}</span>
             {m.nguoc && m.greerNguoc && (
-              <span className="mt-1 inline-block rounded-full border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] px-2 py-0.5 text-[10px] font-medium text-[#f0b35c]">{c("ynl.greer_pill")}</span>
+              <span className="mt-1 inline-block rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">{c("ynl.greer_pill")}</span>
             )}
           </button>
         ))}
@@ -77,8 +77,8 @@ export function YNghiaLa({ muc, chon, onChon, tieuDe: tieuDeVao, ghiChu, classNa
                     </div>
                   )}
                   {dang.greerNguoc.mat_tieu_cuc_can_chu_y && (
-                    <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed text-fg">
-                      <p className="font-semibold text-[#f0b35c]">{c("ynl.nen_chu_y_nguoc")}</p>
+                    <div className="rounded-xl border border-gold/35 bg-gold/10 p-3 text-xs leading-relaxed text-fg">
+                      <p className="font-semibold text-gold">{c("ynl.nen_chu_y_nguoc")}</p>
                       <p className="mt-1 text-fg-muted">{dang.greerNguoc.mat_tieu_cuc_can_chu_y}</p>
                     </div>
                   )}

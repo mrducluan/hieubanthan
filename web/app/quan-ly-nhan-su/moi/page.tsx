@@ -32,7 +32,7 @@ export default async function Page({
         {moi && raw ? (
           <XacNhanThanhVien maMoi={raw} tenNhom={moi.ten_nhom} />
         ) : (
-          <div className="rounded-2xl border border-[#ef8a6f]/45 bg-[#ef8a6f]/10 p-5 text-sm text-[#ef8a6f]">
+          <div className="the-chuy rounded-2xl border p-5 text-sm font-medium text-[rgb(var(--chuy-chu))]">
             {CHU_DOANH_CHU.trang_moi.link_loi}
           </div>
         )}

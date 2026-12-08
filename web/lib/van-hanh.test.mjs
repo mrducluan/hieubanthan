@@ -25,3 +25,20 @@ test("ENT-1: LinkedIn Company Page có sẵn khi chưa đặt env; env ghi đè 
     assert.ok(vanHanh().mangXaHoi.some((m) => m.url === "https://www.linkedin.com/company/khac/"));
   } finally { delete process.env.MXH_LINKEDIN; }
 });
+
+test("mỗi kênh mạng xã hội có logo thương hiệu (chân trang chỉ hiện logo)", async () => {
+  const { KENH_MXH } = await import("./van-hanh.ts");
+  const { LOGO_MXH } = await import("./logo-mxh.ts");
+  for (const [ten] of KENH_MXH) {
+    assert.ok(LOGO_MXH[ten], `thiếu logo cho kênh ${ten}`);
+    assert.match(LOGO_MXH[ten].d, /^M[\d.\s,-]/);
+    assert.match(LOGO_MXH[ten].mau, /^#[0-9A-Fa-f]{6}$/);
+  }
+});
+
+test("env kênh đặt sai (không https) → dùng link mặc định, không mất kênh", () => {
+  const cu = process.env.MXH_LINKEDIN;
+  process.env.MXH_LINKEDIN = "linkedin.com/company/sai";
+  assert.ok(vanHanh().mangXaHoi.some((m) => m.ten === "LinkedIn" && m.url === "https://www.linkedin.com/company/hieuban/"));
+  if (cu === undefined) delete process.env.MXH_LINKEDIN; else process.env.MXH_LINKEDIN = cu;
+});

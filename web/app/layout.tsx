@@ -18,6 +18,8 @@ import { namThoiGianToi } from "@/lib/nam";
 import { banVietTrangEn } from "@/lib/kien-thuc";
 import { COT_CHAN_TRANG } from "@/lib/menu-chan-trang";
 import { ThanhTren, TabDuoi } from "@/components/khung/DieuHuong";
+import { ThanhBenTrai } from "@/components/khung/ThanhBenTrai";
+import { MA_KHOI_DONG_CHU_DE } from "@/components/khung/ChuDe";
 import { ThanhMang } from "@/components/khung/ThanhMang";
 import { ThanhMangDem } from "@/components/khung/ThanhMangDem";
 import { TabDuoiCms, ThanhTrenCms } from "@/components/khung/MenuCms";
@@ -98,10 +100,21 @@ export const metadata: Metadata = {
 // trong <head> của HTML máy chủ — Meta không đọc thẻ do JavaScript chèn hay metadata stream. Env FACEBOOK_DOMAIN_VERIFICATION
 // ghi đè, "off" để bỏ.
 const FB_XAC_MINH = (process.env.FACEBOOK_DOMAIN_VERIFICATION ?? "yc7164ai9ptzswsj79rn9aen2eduk8").trim();
-const DauXacMinh = () => (/^[a-z0-9]{10,64}$/.test(FB_XAC_MINH)
-  ? <head><meta name="facebook-domain-verification" content={FB_XAC_MINH} /></head> : null);
+const DauXacMinh = ({ nonce }: { nonce?: string }) => (
+  <head>
+    {/^[a-z0-9]{10,64}$/.test(FB_XAC_MINH) ? <meta name="facebook-domain-verification" content={FB_XAC_MINH} /> : null}
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: MA_KHOI_DONG_CHU_DE }} />
+  </head>
+);
 
-export const viewport: Viewport = { themeColor: "#0a0a17", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ebf0f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#080b12" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
 
 /** ND-6: dải "đang xem bản nháp" khi bật chế độ nháp từ CMS. */
 async function XemNhap() {
@@ -136,21 +149,25 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
     const banVietEn = await banVietTrangEn(hienThi);
     return (
-      <html lang={langHtml(maNn)} className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
-        <DauXacMinh />
+      <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+        <DauXacMinh nonce={nonce} />
         <body>
           <GtmNoScript />
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
-          <div className="star-field" aria-hidden />
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-bg">Skip to content</a>
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
             <ChuChung chu={{}}>
               <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
                 <ThanhTrenEn banViet={{ cho: hienThi, ve: banVietEn }} />
               </Suspense>
-              <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
-              <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
-              <ChanTrangEn banViet={banVietEn} />
+              <div className="mx-auto flex w-full max-w-[1440px]">
+                <ThanhBenTrai />
+                <div className="min-w-0 flex-1">
+                  <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
+                  <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
+                  <ChanTrangEn banViet={banVietEn} />
+                </div>
+              </div>
               <Suspense fallback={<TabDuoi muc={menuCho} />}><TabDuoiEn /></Suspense>
               <HoiDongYCookie />
             </ChuChung>
@@ -176,28 +193,33 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const hrefEn = banTiengAnh(duongDangMo);
   const goiYEn = Boolean(hrefEn) && uuTien.startsWith("en") && !coTiengViet && !(await cookies()).get("hbt-goi-y-en");
   return (
-    <html lang="vi" className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
-      <DauXacMinh />
+    <html lang="vi" suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+      <DauXacMinh nonce={nonce} />
       <body>
         <GtmNoScript />
         {goiYEn && hrefEn && <GoiYTiengAnh href={hrefEn} />}
         {/* SEO-N: WebApplication của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
             "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có WebApplication của riêng nó. */}
         <JsonLd data={duongDangMo === "/" ? goiLd(ldToChuc(), ldWebsite(), ldUngDung()) : goiLd(ldToChuc(), ldWebsite())} />
-        <div className="star-field" aria-hidden />
-        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-bg">
+        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">
           Bỏ qua điều hướng
         </a>
         {/* Nội dung từ CMS chạy song song, không chặn byte đầu của trang khi CMS chậm (audit 2026-10-12). */}
         <Suspense fallback={null}><XemNhap /></Suspense>
         <Suspense fallback={null}><ThongBaoSite /></Suspense>
         <Suspense fallback={<ThanhTren />}><ThanhTrenCms /></Suspense>
-        {/* TM-1: thanh mảng (chỉ hiện ở trang của 6 mảng) — hiện ngay, số trang mỗi cụm điền vào khi engine trả. */}
-        <ChuChung chu={chuChung}><Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense></ChuChung>
-        <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10">
-          <ChuChung chu={chuChung}>{children}</ChuChung>
-        </main>
-        <Suspense fallback={<KhungChanTrang cot={COT_CHAN_TRANG} />}><ChanTrang /></Suspense>
+        <div className="mx-auto flex w-full max-w-[1440px]">
+          {/* Chữ thanh bên sửa ở CMS "Chữ dùng chung" (khoá tb.*) → cần ngữ cảnh ChuChung. */}
+          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung>
+          <div className="min-w-0 flex-1">
+            {/* TM-1: thanh mảng (chỉ hiện ở trang của 6 mảng) — hiện ngay, số trang mỗi cụm điền vào khi engine trả. */}
+            <ChuChung chu={chuChung}><Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense></ChuChung>
+            <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10">
+              <ChuChung chu={chuChung}>{children}</ChuChung>
+            </main>
+            <Suspense fallback={<KhungChanTrang cot={COT_CHAN_TRANG} />}><ChanTrang /></Suspense>
+          </div>
+        </div>
         <Suspense fallback={<TabDuoi />}><TabDuoiCms /></Suspense>
         <GhiGioiThieu />
         <GiamSat />

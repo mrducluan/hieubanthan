@@ -41,7 +41,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
           const dang = nam === n;
           return (
             <button key={n} type="button" onClick={() => { setNam(n); ghi("chart_interacted", { mo_dun: "thoi_gian", kind: "chon_nam", nam: n }); }}
-              aria-pressed={nam === n} className={`rounded-full border px-3 py-1.5 text-sm ${dang ? "border-gold bg-gold/10 text-gold" : "border-line text-fg-muted hover:border-gold/50"}`}>
+              aria-pressed={nam === n} className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${dang ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg"}`}>
               {i === 0 ? t("tg.nam_dang_di", { nam: String(n) }) : t("tg.nam_toi", { nam: String(n) })}
             </button>
           );

@@ -486,7 +486,7 @@ export function StudioDoanhChu() {
                         <button
                           type="button"
                           onClick={() => xoaDongTuNhap(tv.id)}
-                          className="inline-flex items-center gap-1 text-xs text-fg-faint hover:text-[#ef8a6f]"
+                          className="inline-flex items-center gap-1 text-xs text-fg-faint hover:text-cinnabar"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>{CHU_DOANH_CHU.buoc_nhap.xoa_thanh_vien}</span>
@@ -587,7 +587,7 @@ export function StudioDoanhChu() {
               )}
 
               {/* Checkbox cam kết bắt buộc (mặc định CHƯA tích) theo Luật BVDLCN 91/2025/QH15 & DC-1 */}
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed text-[#f0b35c]">
+              <label className="the-chuy flex cursor-pointer items-start gap-2.5 rounded-2xl border p-3 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">
                 <input
                   type="checkbox"
                   checked={camKetThoaThuan}
@@ -687,7 +687,7 @@ export function StudioDoanhChu() {
                       <button
                         type="button"
                         onClick={() => setDsMaTv((prev) => prev.filter((x) => x.id !== tv.id))}
-                        className="inline-flex items-center gap-1 text-fg-faint hover:text-[#ef8a6f]"
+                        className="inline-flex items-center gap-1 text-fg-faint hover:text-cinnabar"
                         aria-label={CHU_DOANH_CHU.buoc_nhap.xoa_thanh_vien}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -727,7 +727,7 @@ export function StudioDoanhChu() {
       )}
 
       {loi && (
-        <div className="rounded-2xl border border-[#ef8a6f]/45 bg-[#ef8a6f]/10 p-4 text-sm text-[#ef8a6f]">
+        <div className="the-chuy rounded-2xl border p-4 text-sm font-medium text-[rgb(var(--chuy-chu))]">
           {loi}
         </div>
       )}
@@ -798,7 +798,7 @@ export function StudioDoanhChu() {
           </section>
 
           {/* Ranh giới pháp lý bắt buộc (Luật BVDLCN 91/2025/QH15 + BLLĐ 2019 Điều 8) */}
-          <aside className="rounded-2xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-4 text-xs leading-relaxed text-[#f0b35c]">
+          <aside className="the-chuy rounded-2xl border p-4 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">
             {ketQua.ranh_gioi_phap_ly}
           </aside>
         </div>

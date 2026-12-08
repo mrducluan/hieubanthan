@@ -35,9 +35,9 @@ function Cau({ so, ten, tuKhoa, tre }: { so: number; ten: string; tuKhoa: string
   return (
     <motion.div className="flex w-28 flex-col items-center text-center sm:w-36"
       {...(giam ? {} : { initial: { opacity: 0, scale: 0.7 }, animate: { opacity: 1, scale: 1 }, transition: { delay: tre, duration: 0.7, ease: EASE } })}>
-      <div className="relative grid size-24 place-items-center rounded-full border border-gold/50 bg-gold/10 shadow-glow sm:size-28">
-        {!giam && <motion.span className="absolute inset-0 rounded-full border border-gold/30" animate={{ scale: [1, 1.18, 1], opacity: [0.6, 0, 0.6] }} transition={{ duration: 3.2, repeat: Infinity, delay: tre }} aria-hidden />}
-        <span className="text-gradient-gold font-serif text-5xl">{so}</span>
+      <div className="ktt-san glass relative grid size-24 place-items-center rounded-full border-gold/50 shadow-glow sm:size-28">
+        {!giam && <motion.span className="absolute inset-0 rounded-full border border-jade/40" animate={{ scale: [1, 1.18, 1], opacity: [0.6, 0, 0.6] }} transition={{ duration: 3.2, repeat: Infinity, delay: tre }} aria-hidden />}
+        <span className="chu-sao font-serif text-5xl font-semibold">{so}</span>
       </div>
       <p className="mt-3 font-serif text-lg leading-tight">{ten}</p>
       {tuKhoa && <p className="mt-0.5 text-xs text-fg-muted">{tuKhoa}</p>}
@@ -53,8 +53,8 @@ function TheVai({ v, tieuDe, tre, phu }: { v: VaiT; tieuDe: string; tre: number;
   const giam = useReducedMotion();
   const dong = [
     { Icon: Sparkles, nhan: "Thường thể hiện", noi: v.vai, mau: "text-gold" },
-    { Icon: Target, nhan: "Cần", noi: v.can, mau: "text-jade" },
-    { Icon: Ban, nhan: "Nên tránh", noi: v.tranh, mau: "text-cinnabar" },
+    { Icon: Target, nhan: "Cần", noi: v.can, mau: "text-[rgb(var(--tot-chu))]" },
+    { Icon: Ban, nhan: "Nên tránh", noi: v.tranh, mau: "text-[rgb(var(--chuy-chu))]" },
     { Icon: MessagesSquare, nhan: "Cách nói chuyện hợp", noi: v.cach_noi, mau: "text-moon" },
   ].filter((d) => d.noi);
   return (
@@ -144,10 +144,10 @@ export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: stri
               <span className="font-serif text-lg text-gold">{c.so_a} × {c.so_b}</span>
             </header>
             {c.nghia ? (
-              <dl className="mt-4 space-y-3 text-[0.95rem]">
-                <div className="flex gap-3"><dt><Sparkles className="mt-1 size-4 text-jade" aria-label="Điểm hoà" /></dt><dd><b className="text-jade">Điểm hoà.</b> {c.nghia.hoa}</dd></div>
-                <div className="flex gap-3"><dt><Zap className="mt-1 size-4 text-cinnabar" aria-label="Điểm va" /></dt><dd><b className="text-cinnabar">Điểm va.</b> {c.nghia.va}</dd></div>
-                <div className="flex gap-3"><dt><Handshake className="mt-1 size-4 text-gold" aria-label="Cùng làm" /></dt><dd><b className="text-gold">Cùng làm.</b> {c.nghia.cung_lam}</dd></div>
+              <dl className="mt-4 space-y-2.5 text-[0.95rem]">
+                <div className="the-tot flex gap-3 rounded-xl border p-3"><dt><Sparkles className="mt-1 size-4 text-[rgb(var(--tot-chu))]" aria-label="Điểm hoà" /></dt><dd><b className="text-[rgb(var(--tot-chu))]">Điểm hoà.</b> {c.nghia.hoa}</dd></div>
+                <div className="the-chuy flex gap-3 rounded-xl border p-3"><dt><Zap className="mt-1 size-4 text-[rgb(var(--chuy-chu))]" aria-label="Điểm va" /></dt><dd><b className="text-[rgb(var(--chuy-chu))]">Điểm va.</b> {c.nghia.va}</dd></div>
+                <div className="glass-read flex gap-3 rounded-xl p-3"><dt><Handshake className="mt-1 size-4 text-gold" aria-label="Cùng làm" /></dt><dd><b className="text-gold">Cùng làm.</b> {c.nghia.cung_lam}</dd></div>
               </dl>
             ) : <p className="mt-3 text-sm text-fg-faint">Kho tri thức chưa có nghĩa cho cặp {c.cap}.</p>}
           </article>

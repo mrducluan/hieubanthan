@@ -109,7 +109,7 @@ export function ThanhMucLucNhanh({
     <div ref={moc} className="h-12 print:hidden" data-testid={`muc-luc-nhanh-${moDun}-moc`}>
     <div data-muc-luc-dinh={dinh ? "1" : "0"}
       className={cn("muc-luc-nhanh", dinh
-        ? "fixed inset-x-0 top-[calc(4rem+var(--tm-h,0px))] z-30 border-b border-line/60 bg-bg/90 shadow-[0_8px_24px_-14px_rgb(0_0_0/0.6)] backdrop-blur-lg"
+        ? "fixed inset-x-0 top-[calc(4rem+var(--tm-h,0px))] z-30 border-b border-line/60 bg-bg/95 shadow-sm backdrop-blur-lg"
         : "relative")}>
     <div className={cn("relative", dinh && "mx-auto max-w-5xl px-3 sm:px-6")}>
     <nav ref={khung} aria-label={ariaLabel} data-testid={`muc-luc-nhanh-${moDun}`}

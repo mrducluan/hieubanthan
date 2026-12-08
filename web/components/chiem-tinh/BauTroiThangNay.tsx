@@ -36,7 +36,7 @@ export function BauTroiThangNay({ hoSo }: { hoSo: HoSo }) {
       tomTat={`${t0.ten_transit} ${t0.ten_loai.toLowerCase()} ${t0.ten_natal} trong bản đồ gốc của bạn`}>
       <ul className="space-y-2 text-sm">
         {ds.map((t) => (
-          <li key={`${t.ten_transit}-${t.ten_natal}-${t.ten_loai}`} className="border-l-2 border-sky-400/50 pl-3">
+          <li key={`${t.ten_transit}-${t.ten_natal}-${t.ten_loai}`} className="border-l-2 border-moon/50 pl-3">
             <b className="text-fg">{t.ten_transit} {t.ten_loai.toLowerCase()} {t.ten_natal}</b>
             <span className="text-fg-faint"> (lệch {String(t.sai_so).replace(".", ",")}°)</span>
             <span className="block text-fg-muted">{t.cach_doc}</span>

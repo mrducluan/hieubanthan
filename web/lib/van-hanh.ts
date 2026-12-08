@@ -32,15 +32,18 @@ export const MXH_MAC_DINH: Record<string, string> = {
   MXH_LINKEDIN: "https://www.linkedin.com/company/hieuban/",
 };
 
+export const KENH_MXH: readonly (readonly [string, string])[] = [
+  ["Facebook", "MXH_FACEBOOK"], ["Zalo", "MXH_ZALO"], ["TikTok", "MXH_TIKTOK"], ["YouTube", "MXH_YOUTUBE"],
+  // SEO-K (mục 7): thêm kênh cho schema sameAs của tổ chức + nút ở chân trang (đặt env trên Vercel, chỉ https).
+  ["X (Twitter)", "MXH_X"], ["Instagram", "MXH_INSTAGRAM"], ["LinkedIn", "MXH_LINKEDIN"], ["Threads", "MXH_THREADS"],
+  // SEO-Q: hồ sơ Google Business Profile (link maps.google.com / g.page) — nối thương hiệu với hồ sơ doanh nghiệp trên Google.
+  ["Google", "MXH_GOOGLE"],
+];
+
+/** Mỗi kênh phải có logo ở lib/logo-mxh.ts (test van-hanh). */
 export function vanHanh(): VanHanh {
   const email = v("THONG_TIN_EMAIL") ?? DON_VI_MAC_DINH.email;
-  const mxh: [string, string][] = [
-    ["Facebook", "MXH_FACEBOOK"], ["Zalo", "MXH_ZALO"], ["TikTok", "MXH_TIKTOK"], ["YouTube", "MXH_YOUTUBE"],
-    // SEO-K (mục 7): thêm kênh cho schema sameAs của tổ chức + nút ở chân trang (đặt env trên Vercel, chỉ https).
-    ["X (Twitter)", "MXH_X"], ["Instagram", "MXH_INSTAGRAM"], ["LinkedIn", "MXH_LINKEDIN"], ["Threads", "MXH_THREADS"],
-    // SEO-Q: hồ sơ Google Business Profile (link maps.google.com / g.page) — nối thương hiệu với hồ sơ doanh nghiệp trên Google.
-    ["Google", "MXH_GOOGLE"],
-  ];
+  const mxh = KENH_MXH;
   return {
     chuSoHuu: v("THONG_TIN_CHU_SO_HUU") ?? DON_VI_MAC_DINH.ten,
     maSo: v("THONG_TIN_MA_SO"),
@@ -51,7 +54,11 @@ export function vanHanh(): VanHanh {
     dienThoai: v("THONG_TIN_DIEN_THOAI"),
     boCongThuong: v("THONG_TIN_BO_CONG_THUONG_URL"),
     thucTheSameAs: dsLinkHttps(v("THUC_THE_SAME_AS")),
-    mangXaHoi: mxh.flatMap(([ten, k]) => { const url = v(k) ?? MXH_MAC_DINH[k] ?? null; return url && /^https:\/\//.test(url) ? [{ ten, url }] : []; }),
+    // env đặt sai (không https) thì rơi về link mặc định đã biết, không làm mất kênh khỏi chân trang.
+    mangXaHoi: mxh.flatMap(([ten, k]) => {
+      const url = [v(k), MXH_MAC_DINH[k]].find((u) => u && /^https:\/\//.test(u));
+      return url ? [{ ten, url }] : [];
+    }),
   };
 }
 

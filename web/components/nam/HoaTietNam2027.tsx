@@ -48,7 +48,7 @@ export function IconDuKienTet({ loai }: { loai: "can_chi" | "menh" | "tet" }) {
     );
   }
   return (
-    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-[#fca5a5]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-cinnabar" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
       <ellipse cx="12" cy="12" rx="6" ry="7" />
       <path d="M9 5h6M9 19h6M12 2v3M12 19v3" strokeLinecap="round" />
     </svg>

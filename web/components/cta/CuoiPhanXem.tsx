@@ -55,7 +55,7 @@ function TheGoi({ t, i, tu, bienThe, giam }: { t: TheGoiY; i: number; tu: MangTr
         className="glass relative flex h-full flex-col rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
         <ChomGoc i={i} />
         <div className="flex items-center gap-2.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/50 bg-[#1a1530] text-gold">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/15 text-gold">
             <BieuTuong ma={t.mang} className="size-5" />
           </span>
           <div className="min-w-0">
@@ -159,7 +159,7 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
   return (
     <section ref={ref} aria-labelledby={`doc-tiep-${mang}`} className="mt-12 space-y-5" data-nosnippet="" data-testid="cuoi-phan-xem" data-tu={mang}>
       <header>
-        <p className="eyebrow text-gold/80">{d.ca_nhan ? "Viết riêng từ ngày sinh của bạn" : "Mỗi môn nhìn bạn một góc"}</p>
+        <p className="eyebrow text-gold">{d.ca_nhan ? "Viết riêng từ ngày sinh của bạn" : "Mỗi môn nhìn bạn một góc"}</p>
         <h2 id={`doc-tiep-${mang}`} className="mt-1 font-serif text-2xl sm:text-3xl" data-bien-the={tieu.ma}>{tieu.lon}</h2>
         <p className="mt-1 text-sm text-fg-muted">{d.ca_nhan ? tieu.nho : "Nhập ngày sinh một lần — mọi mảng tự viết riêng cho bạn."}</p>
       </header>

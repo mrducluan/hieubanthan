@@ -70,10 +70,10 @@ export function ViSao({ daLuuHoSo }: { daLuuHoSo: boolean }) {
   return (
     <Card className="space-y-5" data-testid="vi-sao">
       <div className="flex items-center gap-4">
-        <span className="grid size-12 place-items-center rounded-2xl bg-gold/15 text-gold"><Sparkles className="size-6" aria-hidden /></span>
+        <span className="grid size-12 place-items-center rounded-2xl border border-gold/40 bg-gold/15 text-amber-500"><Sparkles className="size-6" aria-hidden /></span>
         <div>
           <p className="text-sm text-fg-muted">Sao của bạn</p>
-          <p className="font-serif text-4xl text-gold" data-testid="so-sao">{vi.so_du}</p>
+          <p className="chu-sao font-serif text-4xl font-semibold" data-testid="so-sao">{vi.so_du}</p>
         </div>
         <Button asChild size="sm" className="ml-auto"><Link href="/nap-sao">Nạp Sao</Link></Button>
       </div>

@@ -6,6 +6,9 @@
 // Dòng ©, thông tin đơn vị vận hành (env) luôn giữ trong code. (Đường dây khẩn cấp đã bỏ khỏi chân trang — TC-HOOK; lời
 // hỗ trợ khủng hoảng nằm trong hỏi đáp + trang Miễn trừ.)
 import Link from "@/components/khung/Lien";
+import type { CSSProperties } from "react";
+import { LogoMxh, mauMxh } from "./LogoMxh";
+import { LOGO_MXH } from "@/lib/logo-mxh";
 import { BadgeCheck, BookOpen, Compass, HeartHandshake, Lock, Mail, MapPin, Phone, Scale, Server, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { coUngHo } from "@/lib/ung-ho";
 import { vanHanh } from "@/lib/van-hanh";
@@ -44,7 +47,7 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
   const camKet = chu?.camKet ?? CAM_KET_CHAN_TRANG;
   const nam = new Date().getFullYear();
   return (
-    <footer className="vach-sang mt-8 border-t border-line/60 bg-surface/30 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10" data-testid="chan-trang">
+    <footer className="vach-sang mt-10 border-t border-line/60 bg-surface/55 pb-[calc(5.5rem+env(safe-area-inset-bottom))] backdrop-blur-md md:pb-10" data-testid="chan-trang">
       <div className="container grid gap-10 pt-10 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <Link href={en ? "/en" : "/"} className="inline-flex items-center gap-2.5" aria-label={k.ve_trang_chu}>
@@ -60,12 +63,14 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
             })}
           </ul>
           {vh.mangXaHoi.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label={k.mang_xa_hoi}>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label={k.mang_xa_hoi} data-testid="chan-trang-mxh">
               {vh.mangXaHoi.map((m) => (
                 <li key={m.ten}>
-                  <a href={m.url} target="_blank" rel="noopener noreferrer me" aria-label={k.tren(m.ten)}
-                    className="inline-flex h-8 items-center rounded-full border border-line px-3 text-xs text-fg-muted hover:border-gold hover:text-fg">
-                    {m.ten}
+                  {/* Logo thương hiệu, không chữ (chủ dự án 2026-12-08); tên kênh vẫn đọc được qua aria-label + title. */}
+                  <a href={m.url} target="_blank" rel="noopener noreferrer me" aria-label={k.tren(m.ten)} title={m.ten}
+                    style={mauMxh(m.ten) ? ({ "--mxh": mauMxh(m.ten) } as CSSProperties) : undefined}
+                    className="grid size-10 place-items-center rounded-full border border-line text-fg-muted transition-colors hover:border-[color:var(--mxh,rgb(var(--fg)))] hover:text-[color:var(--mxh,rgb(var(--fg)))]">
+                    {LOGO_MXH[m.ten] ? <LogoMxh ten={m.ten} /> : <span className="px-1 text-xs">{m.ten}</span>}
                   </a>
                 </li>
               ))}

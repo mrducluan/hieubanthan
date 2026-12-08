@@ -38,21 +38,21 @@ interface Tuan {
 }
 
 const MAU_NB: Record<DongNoiBat["loai"], string> = {
-  thuan: "border-jade/40 bg-jade/[0.06]", hop_tuoi: "border-jade/40 bg-jade/[0.06]", cham: "border-[#f0b35c]/40 bg-[#f0b35c]/[0.06]",
+  thuan: "the-tot", hop_tuoi: "the-tot", cham: "the-chuy",
   mo_dau: "border-gold/40 bg-gold/[0.06]", khep: "border-moon/40 bg-moon/[0.06]",
 };
-// Nhịp chung của ngày (engine chấm từ hai lớp có mức: lịch + tuổi). Hổ phách thay đỏ.
+// Nhịp chung của ngày (engine chấm từ hai lớp có mức: lịch + tuổi).
 const NHIP: Record<Nhip, { ten: string; cham: string; chu: string }> = {
-  thuan: { ten: "Thuận", cham: "bg-jade", chu: "text-jade" },
-  kha: { ten: "Khá thuận", cham: "bg-jade/50", chu: "text-jade" },
+  thuan: { ten: "Thuận", cham: "bg-[rgb(var(--tot))]", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
+  kha: { ten: "Khá thuận", cham: "bg-[rgb(var(--tot))]", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
   binh: { ten: "Bình thường", cham: "bg-fg-faint/60", chu: "text-fg-muted" },
   lech: { ten: "Hai chiều", cham: "bg-moon", chu: "text-moon" },
-  cham: { ten: "Nên đi chậm", cham: "bg-[#f0b35c]", chu: "text-[#f0b35c]" },
+  cham: { ten: "Nên đi chậm", cham: "bg-[rgb(var(--chuy))]", chu: "font-semibold text-[rgb(var(--chuy-chu))]" },
 };
 const MUC: Record<Exclude<Muc, null>, { ten: string; lop: string }> = {
-  thuan: { ten: "Thuận", lop: "border-jade/50 text-jade" },
-  binh: { ten: "Bình thường", lop: "border-line text-fg-muted" },
-  cham: { ten: "Nên chậm", lop: "border-[#f0b35c]/60 text-[#f0b35c]" },
+  thuan: { ten: "Thuận", lop: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] font-semibold text-[rgb(var(--tot-chu))]" },
+  binh: { ten: "Bình thường", lop: "border-line bg-surface text-fg-muted" },
+  cham: { ten: "Nên chậm", lop: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] font-semibold text-[rgb(var(--chuy-chu))]" },
 };
 const dm = (iso: string) => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
 const THU_NGAN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];

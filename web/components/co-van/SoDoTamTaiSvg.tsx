@@ -73,44 +73,44 @@ function sacTheoMuc(muc: Muc | null): {
 } {
   if (muc === "thuan") {
     return {
-      vien: "#34D399",
-      nen: "rgba(52, 211, 153, 0.14)",
-      chu: "#34D399",
-      tia: "rgba(52, 211, 153, 0.65)",
-      cham: "#34D399",
-      badgeClass: "border-jade/45 bg-jade/10 text-jade",
+      vien: "rgb(var(--tot))",
+      nen: "rgb(var(--tot) / 0.14)",
+      chu: "rgb(var(--tot-chu))",
+      tia: "rgb(var(--tot) / 0.7)",
+      cham: "rgb(var(--tot))",
+      badgeClass: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]",
       netDut: false,
     };
   }
   if (muc === "can_bang") {
     return {
-      vien: "#E5C76B",
-      nen: "rgba(229, 199, 107, 0.14)",
-      chu: "#E5C76B",
-      tia: "rgba(229, 199, 107, 0.65)",
-      cham: "#E5C76B",
+      vien: "rgb(var(--gold))",
+      nen: "rgb(var(--gold) / 0.12)",
+      chu: "rgb(var(--gold))",
+      tia: "rgb(var(--gold) / 0.65)",
+      cham: "rgb(var(--gold))",
       badgeClass: "border-gold/45 bg-gold/10 text-gold",
       netDut: false,
     };
   }
   if (muc === "can_chu_dong") {
     return {
-      vien: "#FBBF24",
-      nen: "rgba(251, 191, 36, 0.14)",
-      chu: "#FBBF24",
-      tia: "rgba(251, 191, 36, 0.65)",
-      cham: "#FBBF24",
-      badgeClass: "border-amber-400/45 bg-amber-500/10 text-amber-300",
+      vien: "rgb(var(--chuy))",
+      nen: "rgb(var(--chuy) / 0.14)",
+      chu: "rgb(var(--chuy-chu))",
+      tia: "rgb(var(--chuy) / 0.65)",
+      cham: "rgb(var(--chuy))",
+      badgeClass: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
       netDut: false,
     };
   }
   return {
-    vien: "#94A3B8",
-    nen: "rgba(148, 163, 184, 0.08)",
-    chu: "#94A3B8",
-    tia: "rgba(148, 163, 184, 0.38)",
-    cham: "#94A3B8",
-    badgeClass: "border-line/70 bg-bg/60 text-fg-muted",
+    vien: "rgb(var(--fg-faint))",
+    nen: "rgb(var(--surface-2) / 0.7)",
+    chu: "rgb(var(--fg-muted))",
+    tia: "rgb(var(--fg-faint) / 0.4)",
+    cham: "rgb(var(--fg-faint))",
+    badgeClass: "border-line/70 bg-surface text-fg-muted",
     netDut: true,
   };
 }
@@ -157,21 +157,21 @@ export function SoDoTamTaiSvg({
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-fg-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#34D399]" aria-hidden /> Thuận lợi
+            <span className="size-2 rounded-full bg-[rgb(var(--tot))]" aria-hidden /> Thuận lợi
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#E5C76B]" aria-hidden /> Cân bằng
+            <span className="size-2 rounded-full bg-gold" aria-hidden /> Cân bằng
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#FBBF24]" aria-hidden /> Cần lưu ý
+            <span className="size-2 rounded-full bg-[rgb(var(--chuy))]" aria-hidden /> Cần lưu ý
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full border border-dashed border-[#94A3B8]" aria-hidden /> Chưa đủ dữ kiện
+            <span className="size-2 rounded-full border border-dashed border-fg-faint" aria-hidden /> Chưa đủ dữ kiện
           </span>
         </div>
       </div>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-line/60 bg-bg/70 p-2 sm:p-3">
+      <div className="glass-read mt-3 overflow-hidden rounded-xl p-2 sm:p-3">
         <svg
           viewBox="0 0 520 340"
           className="mx-auto h-auto w-full max-w-[520px] select-none"
@@ -181,17 +181,17 @@ export function SoDoTamTaiSvg({
         >
           <defs>
             <radialGradient id="tam-tai-hub-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#E5C76B" stopOpacity="0.22" />
-              <stop offset="65%" stopColor="#7DD3FC" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#0B1020" stopOpacity="0" />
+              <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.16" />
+              <stop offset="65%" stopColor="rgb(var(--moon))" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="rgb(var(--surface))" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="tam-tai-star-bg" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#0B1020" stopOpacity="0" />
+              <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="rgb(var(--surface))" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Nền sao đêm nhẹ */}
+          {/* Nền nhẹ */}
           <rect x="0" y="0" width="520" height="340" rx="14" fill="url(#tam-tai-star-bg)" />
           <circle cx={cx} cy={cy} r="132" fill="url(#tam-tai-hub-glow)" />
           <circle
@@ -199,8 +199,7 @@ export function SoDoTamTaiSvg({
             cy={cy}
             r="112"
             fill="none"
-            stroke="#94A3B8"
-            strokeOpacity="0.18"
+            stroke="var(--chart-axis)"
             strokeDasharray="3 5"
           />
           <circle
@@ -258,8 +257,8 @@ export function SoDoTamTaiSvg({
               cx={cx}
               cy={cy}
               r="42"
-              fill="rgba(15, 23, 42, 0.92)"
-              stroke="#E5C76B"
+              fill="rgb(var(--surface))"
+              stroke="rgb(var(--gold))"
               strokeOpacity="0.7"
               strokeWidth="1.6"
             />
@@ -268,15 +267,15 @@ export function SoDoTamTaiSvg({
               cy={cy}
               r="36"
               fill="none"
-              stroke="#7DD3FC"
-              strokeOpacity="0.28"
+              stroke="rgb(var(--moon))"
+              strokeOpacity="0.3"
               strokeDasharray="2 3"
             />
             <text
               x={cx}
               y={cy - (dongTen.length > 1 ? 12 : 7)}
               textAnchor="middle"
-              fill="#7DD3FC"
+              fill="rgb(var(--moon))"
               fontSize="9.5"
               fontWeight="600"
               letterSpacing="0.06em"
@@ -289,7 +288,7 @@ export function SoDoTamTaiSvg({
                 x={cx}
                 y={cy + (ds.length > 1 ? 4 + i * 13 : 10)}
                 textAnchor="middle"
-                fill="#F8FAFC"
+                fill="rgb(var(--fg))"
                 fontSize="11.5"
                 fontWeight="600"
               >
@@ -348,7 +347,7 @@ export function SoDoTamTaiSvg({
                   width={boxW}
                   height={boxH}
                   rx="14"
-                  fill="rgba(15, 23, 42, 0.94)"
+                  fill="rgb(var(--surface))"
                   stroke={sac.vien}
                   strokeWidth={dangChon ? 2.2 : 1.4}
                   strokeDasharray={sac.netDut ? "5 3" : undefined}
@@ -367,7 +366,7 @@ export function SoDoTamTaiSvg({
                 <text
                   x={boxX + 27}
                   y={boxY + 22}
-                  fill="#F8FAFC"
+                  fill="rgb(var(--fg))"
                   fontSize="12.5"
                   fontWeight="700"
                 >
@@ -378,7 +377,7 @@ export function SoDoTamTaiSvg({
                   x={dinh.x}
                   y={boxY + 39}
                   textAnchor="middle"
-                  fill="#94A3B8"
+                  fill="rgb(var(--fg-muted))"
                   fontSize="10"
                 >
                   {nhanNguonNgan(tru.nguon)}

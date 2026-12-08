@@ -157,7 +157,7 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
                   <p className="font-semibold text-fg">{k.ten}</p>
                   {k.vi_tri_m && <p className="text-sm text-gold" data-testid="khu-vi-tri-m">Đặt {k.vi_tri_m}.</p>}
                   <p className="text-fg">{k.thuan_loi}</p>
-                  <p className="mt-0.5 text-fg-muted"><span className="text-[#f0b35c]">Nên chú ý: </span>{k.nen_chu_y}</p>
+                  <p className="mt-0.5 text-fg-muted"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý: </span>{k.nen_chu_y}</p>
                 </li>
               ))}
             </ul>

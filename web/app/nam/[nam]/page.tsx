@@ -146,8 +146,8 @@ export default async function Page(p: P) {
                   tieuDiem
                     ? `rounded-2xl border p-3.5 shadow-sm ${
                         laMenh
-                          ? "border-jade/35 bg-gradient-to-br from-[#0e433b]/30 to-surface/80"
-                          : "border-gold/35 bg-gradient-to-br from-[#9e1b22]/20 to-surface/80"
+                          ? "border-jade/35 bg-gradient-to-br from-jade/15 to-surface/80"
+                          : "border-gold/35 bg-gradient-to-br from-gold/15 to-surface/80"
                       } ${idx === 2 ? "col-span-2 sm:col-span-1" : ""}`
                     : `rounded-xl border border-line/70 p-3 ${laTet2027 ? "bg-surface/45 transition-colors hover:border-gold/40" : ""}`
                 }
@@ -156,7 +156,7 @@ export default async function Page(p: P) {
                   <span>{k}</span>
                   {tieuDiem && <IconDuKienTet loai={iconTieuDiem[idx]!} />}
                 </dt>
-                <dd className={tieuDiem ? `mt-1 font-serif text-lg font-medium leading-snug ${laMenh ? "text-jade" : "text-[#fff7e6]"}` : "mt-0.5 text-sm text-fg"}>
+                <dd className={tieuDiem ? `mt-1 font-serif text-lg font-medium leading-snug ${laMenh ? "text-jade" : "text-fg"}` : "mt-0.5 text-sm text-fg"}>
                   {v}
                 </dd>
               </div>

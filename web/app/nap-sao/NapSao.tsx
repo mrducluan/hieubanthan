@@ -98,12 +98,12 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
         </p>
       )}
       {!cong && (
-        <p id="ly-do-chua-mo" className="flex items-start gap-2 rounded-2xl border border-line/70 bg-surface/40 px-4 py-3 text-sm text-fg-muted" data-testid="nap-chua-mo">
-          <LockKeyhole className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+        <p id="ly-do-chua-mo" className="flex items-start gap-2 rounded-2xl border border-gold/40 bg-surface/90 px-4 py-3 text-sm text-fg-muted shadow-sm" data-testid="nap-chua-mo">
+          <LockKeyhole className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
           <span><b className="text-fg">Nạp Sao chưa mở</b> nên chưa chọn gói được. Bảng giá dưới đây để bạn xem trước.</span>
         </p>
       )}
-      <fieldset disabled={!cong} aria-describedby={cong ? undefined : "ly-do-chua-mo"} className={cong ? undefined : "opacity-60"} data-testid="khoi-goi">
+      <fieldset disabled={!cong} aria-describedby={cong ? undefined : "ly-do-chua-mo"} data-testid="khoi-goi">
         <legend className="sr-only">Chọn gói Sao</legend>
         <div className={`grid gap-3 ${lopCot(goi.length)}`}>
           {goi.map((x) => {
@@ -112,27 +112,30 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
             // GIA-99: số thật từ chính bảng giá (không gạch giá): giá mỗi lần xem + rẻ hơn bao nhiêu so với mua lẻ.
             const moiLan = bc > 1 ? giaMoiLanXem(x, giaBaoCao) : null;
             const tk = tietKiemPhanTram(x, goi);
+            const noiBat = Boolean(x.nhan) || chon === x.ma;
             return (
               <label key={x.ma} data-testid={`goi-${x.ma}`}
-                className={`glass relative flex flex-col gap-1 rounded-2xl border p-5 transition-colors ${!cong ? "cursor-not-allowed border-line/70" : chon === x.ma ? "cursor-pointer border-gold" : "cursor-pointer border-line/70 hover:border-gold/50"}`}>
+                className={`glass relative flex flex-col gap-1 rounded-2xl border p-5 transition-all ${!cong ? "cursor-not-allowed" : "cursor-pointer hover:border-gold/70"} ${noiBat ? "border-gold/70 ring-1 ring-gold/40" : "border-line/80"}`}>
                 <input type="radio" name="goi" value={x.ma} checked={chon === x.ma} onChange={() => setChon(x.ma)} className="sr-only" />
-                {x.nhan && <span className="absolute -top-2.5 right-4 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-semibold text-bg">{x.nhan}</span>}
-                <span className="text-sm text-fg-muted">{x.ten}</span>
-                <span className="flex items-center gap-1.5 font-serif text-3xl text-gold"><Sparkles className="size-5" aria-hidden />{x.sao} Sao</span>
-                <span className="text-lg text-fg">{vnd(x.gia_vnd)}</span>
+                {x.nhan && <span className="nhan-sao absolute -top-3 right-4 rounded-full px-3 py-0.5 text-[11px] font-semibold tracking-wide">{x.nhan}</span>}
+                <span className="text-sm font-medium text-fg-muted">{x.ten}</span>
+                <span className="mt-0.5 flex items-center gap-1.5 font-serif text-3xl font-semibold tracking-tight"><Sparkles className="size-6 shrink-0 text-amber-500" aria-hidden /><span className="chu-sao">{x.sao} Sao</span></span>
+                <span className="text-lg font-semibold tabular-nums text-fg">{vnd(x.gia_vnd)}</span>
                 {bc > 0 && <span className="text-xs text-fg-muted" data-testid="so-bao-cao">≈ {bc} báo cáo Luận giải toàn bộ</span>}
-                {moiLan && <span className="text-xs text-fg" data-testid="gia-moi-lan">≈ {vnd(moiLan)} mỗi lần xem{tk > 0 ? ` · rẻ hơn ${tk}% so với mua lẻ` : ""}</span>}
-                {tang > 0 && <span className="text-xs text-gold" data-testid="sao-tang-dau">+{tang} Sao tặng nếu là lần nạp đầu</span>}
+                {moiLan && <span className="text-xs font-medium text-fg" data-testid="gia-moi-lan">≈ {vnd(moiLan)} mỗi lần xem{tk > 0 ? ` · rẻ hơn ${tk}% so với mua lẻ` : ""}</span>}
+                {tang > 0 && <span className="text-xs font-medium text-gold" data-testid="sao-tang-dau">+{tang} Sao tặng nếu là lần nạp đầu</span>}
                 {x.mo_ta && <span className="text-xs text-fg-faint">{x.mo_ta}</span>}
-                {chon === x.ma && <Check className="absolute bottom-4 right-4 size-4 text-gold" aria-hidden />}
+                {chon === x.ma && <Check className="absolute bottom-4 right-4 size-4 text-amber-500" aria-hidden />}
               </label>
             );
           })}
         </div>
       </fieldset>
 
-      <div className={`glass flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center ${cong ? "" : "opacity-60"}`}>
-        <QrCode className="size-8 shrink-0 text-gold" aria-hidden />
+      <div className="glass flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-gold/15 text-gold">
+          <QrCode className="size-6" aria-hidden />
+        </span>
         <div className="flex-1 text-sm">
           <p className="font-medium text-fg">Chuyển khoản QR — app ngân hàng hoặc ví bất kỳ</p>
           <p className="text-fg-muted">Quét mã, xác nhận là xong. Sao vào ví trong vài giây sau khi tiền về. Sao mua không hết hạn.</p>
@@ -149,7 +152,7 @@ export function NapSao({ goi: goiDu, cong, giaBaoCao, napDau: napDauBanDau, mien
         )}
       </div>
       {cong === "gia" && <p className="text-xs text-fg-faint">Đang chạy cổng THỬ: không thu tiền thật.</p>}
-      {loi && <p role="alert" className="text-sm text-red-300">{loi}</p>}
+      {loi && <p role="alert" className="text-sm font-medium text-cinnabar">{loi}</p>}
     </div>
   );
 }

@@ -129,7 +129,7 @@ function SoDoMachHoiSvg({
     n.nhan.length ? catNgan(n.nhan[0]!, 24) : macDinh;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line/70 bg-[radial-gradient(circle_at_50%_48%,rgba(212,175,100,0.08),rgba(10,12,18,0.68)_74%)]" data-testid="so-do-mach-hoi">
+    <div className="overflow-hidden rounded-2xl border border-line/70 bg-[#0B101D]" data-testid="so-do-mach-hoi">
       <svg viewBox="0 0 640 296" className="block h-auto w-full" role="img"
         aria-label={en ? `Support constellation for ${data.cung_xet}` : `Sơ đồ Mạch Hội Cung ${data.cung_xet}`}>
         <defs>
@@ -411,7 +411,7 @@ export function TroLucCung({
               <div className={cn("grid gap-2", !caHaiCot && data.tro_luc.length > 1 && "md:grid-cols-2")}>
                 {data.tro_luc.map((m, idx) => (
                   <div key={m.ma} className={cn(
-                    "rounded-xl border border-gold/25 bg-gold/[0.05] p-3",
+                    "glass-read rounded-xl border-gold/35 p-3",
                     !caHaiCot && data.tro_luc.length > 2 && data.tro_luc.length % 2 === 1 && idx === data.tro_luc.length - 1 && "md:col-span-2",
                   )}>
                     <div className="flex items-start justify-between gap-2">

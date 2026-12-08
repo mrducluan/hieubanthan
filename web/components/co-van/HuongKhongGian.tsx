@@ -97,7 +97,7 @@ export function HuongKhongGian({ loai, nhan, lyDo, nhaHoSo, cuaHangHoSo, ngaySin
           <button type="button" onClick={nhapTay} data-testid="co-van-huong-nhap"
             className="min-h-10 rounded-full bg-gold px-4 text-xs font-semibold text-bg hover:opacity-95">Dùng số này</button>
         </div>
-        {loi && <p role="alert" className="mt-1.5 text-xs text-amber-300">{loi}</p>}
+        {loi && <p role="alert" className="mt-1.5 text-xs font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
       </div>
 
       {moLaBan && (

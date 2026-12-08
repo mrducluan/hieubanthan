@@ -87,7 +87,7 @@ export function CtaBlog({ mang, className }: { mang: MangBlog; className?: strin
         className="relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-br from-gold/[0.09] via-surface/70 to-moon/[0.07] p-6 shadow-card sm:p-8">
         <ChomSao />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-gold/50 bg-[#1a1530] text-gold shadow-glow">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-gold/45 bg-gold/10 text-gold shadow-glow">
             <BieuTuong mang={mang} className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
@@ -139,7 +139,7 @@ export function CtaBen({ mang }: { mang: MangBlog }) {
   return (
     <Link href={tt.duong} onClick={() => ghi("cross_cta_clicked", { tu: "blog_ben", den: mang, ca_nhan: 0 })} data-testid="cta-ben" data-mang={mang}
       className="glass group flex items-center gap-3 rounded-2xl p-3.5 text-sm">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-gold/40 bg-[#1a1530] text-gold">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-gold/40 bg-gold/10 text-gold">
         <BieuTuong mang={mang} className="size-5" />
       </span>
       <span className="min-w-0 flex-1">

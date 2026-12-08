@@ -52,19 +52,27 @@ interface BangKq {
   lich_nha?: LichNhaKq; la_so_cua_ban?: LaSoKq | null; la_so_goi_y?: string | null;
 }
 
-// Nhịp của một cặp / một lớp — không đỏ, không điểm số: lục = thuận, vàng = cần nhường / nói rõ, xám = bình thường.
+// Nhịp của một cặp / một lớp: xanh ngọc = điểm sáng, đỏ son = nên để ý, vàng = hai mặt, kính sáng = bình thường.
 const NHIP: Record<Nhip, { nhan: string; chu: string; vien: string; cham: string }> = {
-  thuan: { nhan: "Điểm sáng", chu: "text-jade", vien: "border-jade/35 bg-jade/[0.04]", cham: "bg-jade" },
-  hai_mat: { nhan: "Hai mặt", chu: "text-gold", vien: "border-line/80 bg-surface/50", cham: "bg-gold/60" },
-  de_y: { nhan: "Nên để ý", chu: "text-gold", vien: "border-gold/35 bg-gold/[0.04]", cham: "bg-gold" },
-  binh: { nhan: "Bình thường", chu: "text-fg-muted", vien: "border-line/80 bg-surface/50", cham: "bg-fg-faint/50" },
+  thuan: { nhan: "Điểm sáng", chu: "font-semibold text-[rgb(var(--tot-chu))]", vien: "the-tot", cham: "bg-[rgb(var(--tot))]" },
+  hai_mat: { nhan: "Hai mặt", chu: "font-semibold text-gold", vien: "glass border-gold/40", cham: "bg-gold" },
+  de_y: { nhan: "Nên để ý", chu: "font-semibold text-[rgb(var(--chuy-chu))]", vien: "the-chuy", cham: "bg-[rgb(var(--chuy))]" },
+  binh: { nhan: "Bình thường", chu: "text-fg-muted", vien: "glass", cham: "bg-fg-faint/50" },
 };
 const nhipCua = (c: CapKq): Nhip => c.nhip ?? (c.loai === "diem_sang" ? "thuan" : "de_y");
-const MUC_DS: Record<string, string> = { thuan: "border-jade/45 text-jade", can_bang: "border-line text-fg-muted", can_chu_dong: "border-gold/45 text-gold" };
+const MUC_DS: Record<string, string> = {
+  thuan: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] font-medium text-[rgb(var(--tot-chu))]",
+  can_bang: "border-line bg-surface/60 font-medium text-fg-muted",   // cân bằng = trung tính (main), không vàng — tránh lẫn với hổ phách "cần lưu ý"
+  can_chu_dong: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] font-medium text-[rgb(var(--chuy-chu))]",
+};
 
 const MAU_NHAN: Record<string, string> = {
-  tam_tai: "border-gold/45 text-gold", trung: "border-gold/45 text-gold", xung: "border-gold/45 text-gold",
-  hinh: "border-line text-fg-muted", hai: "border-line text-fg-muted", hop: "border-jade/45 text-jade", binh: "border-line text-fg-muted",
+  tam_tai: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] font-medium text-[rgb(var(--chuy-chu))]",
+  trung: "border-gold/45 bg-gold/10 font-medium text-gold",
+  xung: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] font-medium text-[rgb(var(--chuy-chu))]",
+  hinh: "border-gold/45 text-gold", hai: "border-[rgb(var(--chuy)/0.55)] text-[rgb(var(--chuy-chu))]",
+  hop: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] font-medium text-[rgb(var(--tot-chu))]",
+  binh: "border-line text-fg-muted",
 };
 
 /** Ngày sinh hiện trên chip — đúng như người dùng đã nhập (âm có chữ "âm"; chỉ năm thì chỉ năm). */
@@ -116,7 +124,7 @@ export function BangNhaMinh() {
   return (
     <div className="space-y-8">
       {!hoSo && (
-        <p className="rounded-xl border border-gold/30 bg-gold/5 p-4 text-sm text-fg-muted">
+        <p className="glass rounded-xl border-gold/40 p-4 text-sm text-fg-muted">
           Chưa có hồ sơ của bạn trên máy này. <Link href="/than-so" className="text-gold underline">Nhập tên và ngày sinh</Link> để
           bạn cũng có mặt trong bảng nhà.
         </p>
@@ -128,7 +136,7 @@ export function BangNhaMinh() {
           {ds.length > 0 && <button type="button" className="text-xs text-fg-faint underline hover:text-fg" onClick={() => { if (window.confirm("Xoá cả danh sách người nhà trên máy này?")) xoaCaNha(); }}>Xoá tất cả</button>}
         </div>
         <ul className="mt-3 flex flex-wrap gap-2" data-testid="ds-nguoi-nha">
-          {hoSo && <li className="rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-sm">{tenGoi(hoSo)} · <span className="text-fg-muted">Bạn · {hoSo.nam}</span></li>}
+          {hoSo && <li className="the-tot rounded-full border px-3 py-1.5 text-sm font-medium text-[rgb(var(--tot-chu))]">{tenGoi(hoSo)} · <span className="text-fg-muted">Bạn · {hoSo.nam}</span></li>}
           {ds.map((x) => {
             const tenX = x.ten_goi || TEN_VAI[x.vai];
             const coLaSo = Boolean(x.nt && nt?.some((n) => n.id === x.nt));
@@ -237,11 +245,11 @@ export function BangNhaMinh() {
               <p className="mt-2 text-sm leading-relaxed text-fg">{kq.lich_nha.goi_y}</p>
               <ol className="mt-3 grid gap-2 sm:grid-cols-5">
                 {kq.lich_nha.nam.map((r) => (
-                  <li key={r.nam} className={`rounded-xl border p-3 ${r.nam === kq.lich_nha!.nam_nhe ? "border-jade/45 bg-jade/[0.05]" : "border-line/70"}`}>
+                  <li key={r.nam} className={`rounded-xl border p-3 ${r.nam === kq.lich_nha!.nam_nhe ? "the-tot" : "glass"}`}>
                     <p className="font-serif text-lg leading-none">{r.nam}</p>
                     <p className="mt-0.5 text-xs text-fg-faint">{r.can_chi}</p>
                     {r.muc.length === 0
-                      ? <p className="mt-2 text-xs text-jade">Không ai vướng</p>
+                      ? <p className="mt-2 text-xs font-semibold text-[rgb(var(--tot-chu))]">Không ai vướng</p>
                       : <ul className="mt-2 space-y-1 text-xs text-fg-muted">{r.muc.map((m) => <li key={`${m.id}-${m.ma}`}><b className="font-medium text-fg">{ten[m.id]}</b>: {m.nhan}</li>)}</ul>}
                   </li>
                 ))}
@@ -251,7 +259,7 @@ export function BangNhaMinh() {
           )}
 
           {kq.la_so_cua_ban ? <LaSoCuaBan d={kq.la_so_cua_ban} ten={ten} /> : kq.la_so_goi_y && hoSo && (
-            <p className="rounded-xl border border-gold/30 bg-gold/5 p-4 text-sm text-fg-muted" data-testid="la-so-goi-y">
+            <p className="glass rounded-xl border-gold/40 p-4 text-sm text-fg-muted" data-testid="la-so-goi-y">
               {kq.la_so_goi_y} <Link href="/tu-vi" className="text-gold underline">Bổ sung ở trang Tử vi</Link>
             </p>
           )}
@@ -448,7 +456,7 @@ function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThan
           <div role="radiogroup" aria-label="Loại lịch" className="flex rounded-full border border-line p-0.5 text-xs">
             {(["duong", "am"] as const).map((l) => (
               <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)} data-testid={`gd-lich-${l}`}
-                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "bg-gold text-bg" : "text-fg-muted hover:text-fg")}>
+                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "btn-primary-v2 font-semibold" : "text-fg-muted hover:text-fg")}>
                 {l === "duong" ? "Dương lịch" : "Âm lịch"}
               </button>
             ))}
@@ -530,8 +538,9 @@ function SoDoNha({ nguoi, cap, ten }: { nguoi: NguoiKq[]; cap: CapKq[]; ten: Rec
         {cap.map((c) => {
           const a = vt.get(c.a), b = vt.get(c.b), n = nhipCua(c);
           if (!a || !b || n === "binh") return null;
-          return <line key={`${c.a}-${c.b}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={n === "thuan" ? "stroke-jade" : "stroke-gold"}
-            strokeWidth={n === "hai_mat" ? 1 : 2} strokeOpacity={n === "hai_mat" ? 0.45 : 0.9} strokeDasharray={n === "de_y" ? "5 4" : undefined} />;
+          return <line key={`${c.a}-${c.b}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+            stroke={n === "thuan" ? "rgb(var(--tot))" : n === "de_y" ? "rgb(var(--chuy))" : "rgb(var(--gold))"}
+            strokeWidth={n === "hai_mat" ? 1.2 : 2.2} strokeOpacity={n === "hai_mat" ? 0.55 : 0.9} strokeDasharray={n === "de_y" ? "5 4" : undefined} />;
         })}
         {nguoi.map((p) => {
           const v = vt.get(p.id)!;
@@ -544,9 +553,9 @@ function SoDoNha({ nguoi, cap, ten }: { nguoi: NguoiKq[]; cap: CapKq[]; ten: Rec
         })}
       </svg>
       <figcaption className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-fg-muted">
-        <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 bg-jade" aria-hidden />Dễ đồng lòng</span>
-        <span className="inline-flex items-center gap-1.5"><span className="h-px w-5 bg-gold/50" aria-hidden />Hai mặt</span>
-        <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 border-t-2 border-dashed border-gold" aria-hidden />Nên nói rõ với nhau</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 bg-[rgb(var(--tot))]" aria-hidden />Dễ đồng lòng</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-px w-5 bg-gold" aria-hidden />Hai mặt</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 border-t-2 border-dashed border-[rgb(var(--chuy)/0.55)]" aria-hidden />Nên nói rõ với nhau</span>
       </figcaption>
     </figure>
   );

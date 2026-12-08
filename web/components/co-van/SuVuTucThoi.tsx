@@ -68,7 +68,7 @@ interface KetQuaSuVu {
 
 function mauMuc(m?: string) {
   if (m === "thuan") return "border-jade/45 bg-jade/10 text-jade";
-  if (m === "can_chu_dong") return "border-amber-400/45 bg-amber-500/10 text-amber-300";
+  if (m === "can_chu_dong") return "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]";
   return "border-gold/45 bg-gold/10 text-gold";
 }
 
@@ -222,7 +222,7 @@ export function SuVuTucThoi() {
           </div>
         )}
 
-        {loi && <p role="alert" className="text-sm text-amber-300">{loi}</p>}
+        {loi && <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
 
         <button
           type="submit"
@@ -236,8 +236,8 @@ export function SuVuTucThoi() {
       </form>
 
       {kq?.an_toan_chan && (
-        <div className="rounded-2xl border border-amber-400/40 bg-amber-500/10 p-5 text-sm text-fg" data-testid="su-vu-an-toan">
-          <p className="flex items-center gap-2 font-semibold text-amber-300">
+        <div className="the-chuy rounded-2xl border p-5 text-sm text-fg" data-testid="su-vu-an-toan">
+          <p className="flex items-center gap-2 font-semibold text-[rgb(var(--chuy-chu))]">
             <ShieldAlert className="size-4" aria-hidden /> {C.an_toan}
           </p>
           <p className="mt-2 leading-relaxed">{kq.an_toan_chan.cau_tra_loi}</p>

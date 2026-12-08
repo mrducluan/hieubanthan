@@ -115,7 +115,7 @@ export function TheMatBangNhap({ mb, i, sua, xoa, moDo, setMoDo, sinh, coTheXoa 
           className="min-h-11 flex-1 rounded-xl border border-line bg-bg px-3 text-base font-medium text-fg" />
         {coTheXoa && (
           <button type="button" onClick={xoa} aria-label={`Bỏ ${mb.ten_diem || `mặt bằng ${i + 1}`}`}
-            className="inline-flex size-11 items-center justify-center rounded-xl text-fg-faint hover:text-[#f0b35c]">
+            className="inline-flex size-11 items-center justify-center rounded-xl text-fg-faint hover:text-cinnabar">
             <Trash2 className="size-5" aria-hidden />
           </button>
         )}

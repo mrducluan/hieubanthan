@@ -16,7 +16,7 @@ import { useCuaLuanGiai } from "@/lib/cta-sao";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 
-const mauHanh = (h?: string) => (h && MAU_HANH[h]?.mau) || "rgb(214 211 230)";
+const mauHanh = (h?: string) => (h && MAU_HANH[h]?.mau) || "var(--hanh-kim, rgb(var(--fg)))";
 const hoaDau = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 
 export function TrucBayGioBatTu({
@@ -86,8 +86,8 @@ export function TrucBayGioBatTu({
             return (
               <div key={idx}
                 className={cn(
-                  "min-w-0 rounded-xl border px-2.5 py-2.5 text-center",
-                  laNhatChu ? "border-gold/55 bg-gold/[0.08]" : "border-line/70 bg-bg/40",
+                  "min-w-0 rounded-2xl border px-2.5 py-2.5 text-center shadow-sm",
+                  laNhatChu ? "border-gold/55 bg-gold/[0.10]" : "border-line/75 bg-surface/80",
                 )}>
                 <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-fg-muted">
                   {tru(idx, "tru")}{laNhatChu ? " ★" : ""}
@@ -120,11 +120,11 @@ export function TrucBayGioBatTu({
           </span>
         </div>
 
-        <div className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-[rgb(126_172_255)]/35 bg-[rgb(126_172_255)]/[0.07] p-3">
+        <div className="flex min-h-16 min-w-0 flex-col justify-between rounded-2xl border border-moon/35 bg-moon/[0.08] p-3">
           <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
             {cb("gs.kpi_dai_van")}
           </span>
-          <span className="mt-1 font-serif text-base font-semibold leading-snug text-[rgb(126_172_255)] sm:text-lg">
+          <span className="mt-1 font-serif text-base font-semibold leading-snug text-moon sm:text-lg">
             {dvHienTai ? `${ten("can", dvHienTai.can)} ${ten("chi", dvHienTai.chi)}` : cb("gs.truoc_khoi_van")}
           </span>
           <span className="mt-0.5 text-xs leading-snug text-fg-faint tabular-nums">
@@ -181,7 +181,7 @@ export function TrucBayGioBatTu({
       {/* 2 Khối Chuyên Môn Bát Tự Song Song */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Khối 1: Đối sánh Song Song 2 Pháp Dụng Thần */}
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-3" data-testid="battu-dung-than-kep">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 space-y-3 shadow-sm" data-testid="battu-dung-than-kep">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -196,7 +196,7 @@ export function TrucBayGioBatTu({
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-fg">{cb("dt.phu_uc")}</span>
                   {namHopPhuUc && (
-                    <span className="rounded-full border border-jade/40 bg-jade/15 px-2 py-0.5 text-[10px] font-medium text-jade">
+                    <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2 py-0.5 text-[10px] font-semibold text-[rgb(var(--tot-chu))]">
                       {cb("gs.hop_nam", { nam: String(namXem) })}
                     </span>
                   )}
@@ -216,7 +216,7 @@ export function TrucBayGioBatTu({
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-fg">{cb("dt.dieu_hau")}</span>
                   {namHopDieuHau && (
-                    <span className="rounded-full border border-gold/40 bg-gold/15 px-2 py-0.5 text-[10px] font-medium text-gold">
+                    <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2 py-0.5 text-[10px] font-semibold text-[rgb(var(--tot-chu))]">
                       {cb("gs.hop_nam", { nam: String(namXem) })}
                     </span>
                   )}
@@ -247,27 +247,33 @@ export function TrucBayGioBatTu({
         </div>
 
         {/* Khối 2: Biểu đồ Sóng 12 Lưu Nguyệt Thập Thần Năm Xem */}
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4 space-y-2.5" data-testid="bieu-do-luu-nguyet-battu">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 space-y-2.5 shadow-sm" data-testid="bieu-do-luu-nguyet-battu">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <TrendingUp className="size-4 text-jade" aria-hidden />
               <h3 className="text-sm font-semibold text-fg">{cb("gs.ln_tieu_de", { nam: String(namXem) })}</h3>
             </div>
             <span className="inline-flex items-center gap-1.5 text-[11px] text-fg-faint">
-              <span className="size-2 rounded-full bg-[rgb(111_211_160)]" aria-hidden />
+              <span className="size-2 rounded-full bg-jade" aria-hidden />
               {cb("gs.ln_chu_thich")}
             </span>
           </div>
 
           {dsThang.length > 0 ? (() => {
-            const W = 440, H = 122, padX = 18;
+            const W = 440, H = 124, padX = 18;
             const bw = (W - padX * 2) / dsThang.length;
             return (
               <>
                 <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img"
                   aria-label={cb("gs.ln_aria", { nam: String(namXem) })}>
+                  <defs>
+                    <linearGradient id="bt-bar-jade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="rgb(var(--jade))" stopOpacity="0.45" />
+                    </linearGradient>
+                  </defs>
                   {[28, 62, 96].map((y) => (
-                    <line key={y} x1={padX} y1={y} x2={W - padX} y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
+                    <line key={y} x1={padX} y1={y} x2={W - padX} y2={y} stroke="var(--chart-grid)" strokeDasharray="3 4" />
                   ))}
                   {dsThang.map((t, idx) => {
                     const hc = hanhCan(t.can);
@@ -277,7 +283,7 @@ export function TrucBayGioBatTu({
                     const x = padX + idx * bw + bw / 2;
                     const yTop = 102 - barH;
                     const active = idx === thangChon;
-                    const fill = diemHop >= 1 ? "rgb(111 211 160)" : "rgb(150 148 186)";
+                    const fill = diemHop >= 1 ? "url(#bt-bar-jade)" : "rgb(var(--moon))";
                     return (
                       <g key={t.thang} className="cursor-pointer"
                         onClick={() => {
@@ -285,14 +291,14 @@ export function TrucBayGioBatTu({
                           ghi("chart_interacted", { mo_dun: "battu", kind: "bieu_do_thang_battu" });
                         }}>
                         <rect x={x - bw * 0.34} y={14} width={bw * 0.68} height={92} fill="transparent" />
-                        <rect x={x - bw * 0.28} y={yTop} width={bw * 0.56} height={barH} rx={5}
-                          fill={fill} fillOpacity={active ? 0.92 : diemHop >= 1 ? 0.68 : 0.34}
-                          stroke={active ? "rgb(233 196 106)" : "none"} strokeWidth={active ? 1.6 : 0} />
+                        <rect x={x - bw * 0.28} y={yTop} width={bw * 0.56} height={barH} rx={6}
+                          fill={fill} fillOpacity={active ? 1 : diemHop >= 1 ? 0.78 : 0.36}
+                          stroke={active ? "rgb(var(--gold))" : "none"} strokeWidth={active ? 1.8 : 0} />
                         {diemHop === 2 && (
-                          <text x={x} y={yTop - 4} textAnchor="middle" fontSize="9" fill="rgb(233 196 106)">✦</text>
+                          <text x={x} y={yTop - 4} textAnchor="middle" fontSize="9.5" fill="rgb(var(--gold))">✦</text>
                         )}
-                        <text x={x} y={116} textAnchor="middle" fontSize="9.5"
-                          fill={active ? "rgb(233 196 106)" : "rgba(210,214,228,0.68)"} fontWeight={active ? 700 : 500}>
+                        <text x={x} y={117} textAnchor="middle" fontSize="9.5"
+                          fill={active ? "rgb(var(--gold))" : "var(--chart-label)"} fontWeight={active ? 700 : 500} opacity={active ? 1 : 0.75}>
                           {cb("gs.thang_tat", { so: String(t.thang) })}
                         </text>
                       </g>

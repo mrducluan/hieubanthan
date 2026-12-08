@@ -106,7 +106,7 @@ export function TimNhanhNamSinh({ nam, bang }: Props) {
               </div>
               <Link
                 href={ketQua.coTrang ? `/nam/${nam}/tuoi-${namSo}` : `/thoi-gian-toi?nam=${nam}`}
-                className="text-xs font-semibold text-gold underline underline-offset-2 hover:text-[#fde68a]"
+                className="text-xs font-semibold text-gold underline underline-offset-2 hover:text-fg"
               >
                 {ketQua.coTrang ? `Xem tử vi ${nam} tuổi ${namSo} →` : `Xem năm ${nam} của riêng bạn →`}
               </Link>

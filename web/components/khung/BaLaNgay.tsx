@@ -208,8 +208,8 @@ export function BaLaNgay({ baLa, ngay, hoSo, tieuDe = "Ba lá của ngày", tenH
             {sap && (en ? <p className="text-fg-muted">{c(sap.dang ? "bl.con" : "bl.nua", { than: sap.gio.than, con: conPhut(sap.conPhut) })}</p>
               : <p className="text-fg-muted">{sap.gio.than} · {sap.dang ? `còn ${chuConPhut(sap.conPhut)}` : `${chuConPhut(sap.conPhut)} nữa`}. Hợp để bắt đầu việc bạn đã chuẩn bị.</p>)}
             {!sap && <p className="text-fg-muted">{c("bl.toi")}</p>}
-            {tk.nen.length > 0 && <p><span className="text-jade">{c("bl.nen")}</span> {tk.nen.join(", ")}</p>}
-            {tk.kieng.length > 0 && <p><span className="text-[#f0b35c]">{c("bl.kieng")}</span> {tk.kieng.join(", ")}</p>}
+            {tk.nen.length > 0 && <p><span className="font-semibold text-[rgb(var(--tot-chu))]">{c("bl.nen")}</span> {tk.nen.join(", ")}</p>}
+            {tk.kieng.length > 0 && <p><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("bl.kieng")}</span> {tk.kieng.join(", ")}</p>}
             {tk.que && (en ? (
               <p><b>{c("bl.que_dau", { ten: tenQue })}</b> {tk.que.y}{" "}
                 {tk.que.duong && <Link href={d(duongMoi(tk.que.duong))} className="text-gold hover:underline">{c("bl.doc_que")}</Link>}</p>

@@ -477,7 +477,7 @@ export function KhungChiemTinh() {
               type="submit"
               disabled={dangTai || !ngaySinh}
               data-testid="ct-nut-lap"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-50"
+              className="btn-primary-v2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all disabled:opacity-50"
             >
               <Orbit className="size-4" aria-hidden />
               {dangTai
@@ -486,7 +486,7 @@ export function KhungChiemTinh() {
             </button>
           </div>
         </div>
-        {loi && <p role="alert" className="text-xs text-amber-300">{loi}</p>}
+        {loi && <p role="alert" className="text-xs text-gold">{loi}</p>}
       </form>
 
       {/* THANH CHUYỂN 3 CHẾ ĐỘ */}
@@ -601,7 +601,7 @@ export function KhungChiemTinh() {
                   aria-describedby={loiTransit ? "ct-loi-transit" : undefined}
                   className="h-9 w-full rounded-lg border border-line bg-bg/70 px-2.5 text-xs text-fg sm:h-8 sm:w-auto"
                 />
-                {loiTransit && <p id="ct-loi-transit" role="alert" className="text-xs text-amber-300 sm:basis-full">{loiTransit}</p>}
+                {loiTransit && <p id="ct-loi-transit" role="alert" className="text-xs text-gold sm:basis-full">{loiTransit}</p>}
               </div>
             )}
           </div>
@@ -879,7 +879,7 @@ export function KhungChiemTinh() {
                   type="submit"
                   disabled={dangTaiSyn || !nsDoiTac}
                   data-testid="syn-nut-soi"
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 text-xs font-semibold text-bg hover:opacity-90 disabled:opacity-50"
+                  className="btn-primary-v2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold transition-all disabled:opacity-50"
                 >
                   {dangTaiSyn
                     ? (en ? "Comparing charts…" : "Đang đối chiếu…")
@@ -899,7 +899,7 @@ export function KhungChiemTinh() {
                 ? "I confirm the other person has voluntarily consented to sharing their birth date for this comparison (never stored on our servers)."
                 : "Tôi xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh để cùng xem đối chiếu (không lưu máy chủ)."}
             </label>
-            {loiSyn && <p role="alert" className="text-xs text-amber-300">{loiSyn}</p>}
+            {loiSyn && <p role="alert" className="text-xs text-gold">{loiSyn}</p>}
           </form>
 
           {kqSyn && (
@@ -975,7 +975,7 @@ export function KhungChiemTinh() {
                       <p className="mt-1 leading-relaxed text-fg-muted">{kqSyn.ban_do_composite.gioi_thieu}</p>
                       <p className="mt-1.5 font-medium text-fg">{kqSyn.ban_do_composite.sac_thai_mat_troi_chung}</p>
                       {kqSyn.ban_do_composite.luu_y_khuyet_gio && (
-                        <p className="mt-1.5 text-[11px] text-amber-300">{kqSyn.ban_do_composite.luu_y_khuyet_gio}</p>
+                        <p className="mt-1.5 text-[11px] text-gold">{kqSyn.ban_do_composite.luu_y_khuyet_gio}</p>
                       )}
                       {kqSyn.ban_do_composite.quy_uoc && (
                         <p className="mt-1.5 text-[11px] text-fg-muted" data-testid="composite-quy-uoc">{kqSyn.ban_do_composite.quy_uoc}</p>
@@ -1005,7 +1005,7 @@ export function KhungChiemTinh() {
                                     : <>{p.cung_ky_hieu} {p.cung_ten} {dc(p.do_cung)}°</>}
                                 {p.nha ? (en ? ` · H${p.nha}` : ` · Nhà ${p.nha}`) : ""}
                               </p>
-                              {p.ghi_chu && <p className="mt-1 text-[10.5px] leading-snug text-amber-300" data-testid="composite-ghi-chu">{p.ghi_chu}</p>}
+                              {p.ghi_chu && <p className="mt-1 text-[10.5px] leading-snug text-gold" data-testid="composite-ghi-chu">{p.ghi_chu}</p>}
                             </div>
                           ))}
                         </div>

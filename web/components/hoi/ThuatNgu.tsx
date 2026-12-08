@@ -82,7 +82,7 @@ function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
         // Lần vẽ đầu chưa có vị trí: đặt ẩn (visibility) để đo kích thước, rồi mới hiện đúng chỗ — không nháy.
         <span ref={hop} id={id} role="tooltip" data-thuat-ngu-hop={t.ma}
           style={{ left: vt?.left ?? 0, top: vt?.top ?? 0, visibility: vt ? "visible" : "hidden" }}
-          className="fixed z-50 block w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-3 text-left text-sm font-normal not-italic text-fg shadow-card">
+          className="glass-read fixed z-50 block w-72 max-w-[calc(100vw-2rem)] rounded-2xl p-3.5 text-left text-sm font-normal not-italic text-fg backdrop-blur-xl">
           <span className="block font-semibold text-gold">{t.ten}{t.han && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}</span>
           <span className="mt-1 block leading-relaxed">{t.de_hieu}</span>
           {t.vi_du && <span className="mt-1 block text-fg-muted">{`${hd.c("vi_du")} `}{t.vi_du}</span>}
@@ -141,7 +141,7 @@ export function KhungGiaiNghia({ ds, moSan = false }: { ds: ThuatNgu[] | undefin
   const d = useDuong();
   if (!ds?.length) return null;
   return (
-    <details open={moSan} className="group rounded-xl border border-line/70 bg-bg/30 px-4 py-2.5 text-sm" data-testid="giai-nghia">
+    <details open={moSan} className="group rounded-xl border border-line/70 bg-surface-2/60 px-4 py-2.5 text-sm" data-testid="giai-nghia">
       <summary className="flex cursor-pointer list-none items-center gap-2 text-fg-muted marker:hidden hover:text-fg">
         <BookOpen className="size-4 text-gold" aria-hidden />
         {hd.en ? <>{hd.c("giai_nghia", { so: String(ds.length) })} <span className="text-xs text-fg-faint group-open:hidden">{hd.c("bam_mo")}</span></>

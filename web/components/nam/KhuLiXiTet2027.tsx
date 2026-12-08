@@ -46,10 +46,10 @@ export function KhuLiXiTet2027({ thongTin }: { thongTin?: Pick<ThongTinLiXi, "ba
       aria-labelledby="tieu-de-li-xi-2027"
       data-testid="khu-li-xi-tet-2027"
       data-nosnippet=""
-      className="relative overflow-x-clip rounded-3xl border border-gold/40 p-5 shadow-card sm:p-6"
+      className="nen-toi relative overflow-x-clip rounded-3xl border border-gold/40 p-5 text-fg shadow-card sm:p-6"
       style={{
         background:
-          "radial-gradient(80% 80% at 0% 50%, rgba(158, 27, 34, 0.28), transparent 60%), radial-gradient(60% 60% at 100% 0%, rgba(233, 196, 106, 0.14), transparent 55%), rgba(18, 18, 42, 0.82)",
+          "radial-gradient(80% 80% at 0% 50%, rgba(158, 27, 34, 0.36), transparent 60%), radial-gradient(60% 60% at 100% 0%, rgba(233, 196, 106, 0.16), transparent 55%), linear-gradient(145deg, #210a14 0%, #14122a 55%, #0c1226 100%)",
       }}
     >
       <div className="grid items-center gap-6 md:grid-cols-[0.95fr_1.05fr]">
@@ -95,13 +95,13 @@ export function KhuLiXiTet2027({ thongTin }: { thongTin?: Pick<ThongTinLiXi, "ba
             <h2 id="tieu-de-li-xi-2027" className="mt-1 font-serif text-2xl font-medium leading-snug text-[#fff7e6]">
               Tặng Lì Xì Tri Thức — Mở trọn 12 tháng Đinh Mùi 2027
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+            <p className="mt-1.5 text-sm leading-relaxed text-fg/85">
               Chọn nhanh chất liệu giấy Tết tại đây. Người nhận tự mở bao và nhập ngày sinh của chính họ (bảo vệ riêng tư, người tặng không thấy) để đọc trọn báo cáo Tử vi · Bát tự · Thần số 2027.
             </p>
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-fg-faint">Chọn thử chất liệu giấy Tết</p>
+            <p className="mb-2 text-xs font-medium text-fg-muted">Chọn thử chất liệu giấy Tết</p>
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="Chọn chất liệu giấy Tết">
               {DANH_SACH_MAU_THIEP.map((m) => {
                 const dangChon = m.ma === mau;
@@ -156,7 +156,7 @@ export function KhuLiXiTet2027({ thongTin }: { thongTin?: Pick<ThongTinLiXi, "ba
               <Gift className="size-4" aria-hidden />
               Thiết kế & Gửi mẫu {thongTinMau.ten} →
             </Link>
-            <span className="inline-flex items-center gap-1 text-xs text-fg-faint">
+            <span className="inline-flex items-center gap-1 text-xs text-fg-muted">
               <Sparkles className="size-3 text-gold" aria-hidden />
               Gửi link qua Zalo / Messenger
             </span>

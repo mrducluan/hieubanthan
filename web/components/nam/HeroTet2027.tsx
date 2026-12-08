@@ -47,7 +47,7 @@ export function HeroTet2027({
 
   return (
     <section
-      className="relative overflow-hidden rounded-3xl border border-gold/40 p-5 shadow-card sm:p-7"
+      className="nen-toi relative overflow-hidden rounded-3xl border border-gold/40 p-5 text-fg shadow-card sm:p-7"
       style={{
         background:
           "radial-gradient(90% 80% at 12% 8%, rgba(158, 27, 34, 0.52), transparent 62%), radial-gradient(75% 65% at 92% 88%, rgba(111, 211, 181, 0.14), transparent 58%), radial-gradient(60% 60% at 82% 14%, rgba(233, 196, 106, 0.16), transparent 55%), linear-gradient(145deg, #270911 0%, #150c24 55%, #0d1226 100%)",
@@ -85,13 +85,13 @@ export function HeroTet2027({
         {/* Cột trái: Breadcrumb + Triện + H1 + Trả lời nhanh + CTA kép */}
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <nav aria-label={nhanDuongDan} className="text-sm text-fg-muted">
-              <Link href={hrefVeMuc} className="hover:text-fg hover:underline">{nhanVeMuc}</Link>
+            <nav aria-label={nhanDuongDan} className="text-sm text-fg/85">
+              <Link href={hrefVeMuc} className="hover:text-gold hover:underline">{nhanVeMuc}</Link>
             </nav>
             <button
               type="button"
               onClick={() => setHoaRoi((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-full border border-gold/30 bg-bg/50 px-2.5 py-1 text-[11px] text-fg-muted transition-colors hover:border-gold/60 hover:text-gold"
+              className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-bg/65 px-2.5 py-1 text-[11px] font-medium text-fg/90 backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
               aria-pressed={hoaRoi}
             >
               <Flower2 className="size-3 text-gold" aria-hidden />

@@ -34,16 +34,16 @@ type Chon = { loai: "o"; ma: MaCung } | { loai: "chuoi"; idx: number } | null;
 
 /** Bảng màu chuẩn không đỏ: lục thuận · xám lam cân bằng · hổ phách cần lưu ý. */
 const MAU_MUC: Record<string, string> = {
-  thuan: "rgb(111 211 160)",
-  can_bang: "rgb(150 148 186)",
-  can_chu_dong: "rgb(217 151 58)",
+  thuan: "rgb(var(--tot-chu))",
+  can_bang: "rgb(var(--fg-muted))",
+  can_chu_dong: "rgb(var(--chuy-chu))",
 };
 /** Bảng màu Tứ Hoá không đỏ: Lộc xanh ngọc · Quyền vàng kim · Khoa lam sao · Kỵ hổ phách. */
 const MAU_HOA: Record<string, string> = {
-  "Lộc": "rgb(111 211 160)",
-  "Quyền": "rgb(233 196 106)",
-  "Khoa": "rgb(126 172 255)",
-  "Kỵ": "rgb(217 151 58)",
+  "Lộc": "rgb(var(--jade))",
+  "Quyền": "rgb(var(--gold))",
+  "Khoa": "var(--hanh-thuy)",
+  "Kỵ": "var(--hanh-tho)",
 };
 const mauH = (h: string) => MAU_HANH[h]?.mau ?? "rgb(214 211 230)";
 
@@ -220,7 +220,7 @@ function BanDo({
     <section
       aria-labelledby="tvbd-tieu-de"
       data-testid="ban-do-tu-vi"
-      className="relative overflow-hidden rounded-3xl border border-line/70 bg-[radial-gradient(ellipse_at_30%_0%,rgb(233_196_106/0.08),transparent_55%),radial-gradient(ellipse_at_80%_100%,rgb(126_172_255/0.07),transparent_60%)] p-4 sm:p-6"
+      className="glass relative overflow-hidden rounded-3xl p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
@@ -240,7 +240,7 @@ function BanDo({
               data-testid={`bd-che-${x}`}
               className={cn(
                 "rounded-full px-4 py-1.5 text-sm transition-colors",
-                che === x ? "bg-gold text-[#1a1406] shadow-[0_0_18px_rgb(233_196_106/0.35)]" : "text-fg-muted hover:text-fg",
+                che === x ? "bg-gold text-[rgb(var(--gold-fg))] shadow-[0_0_18px_rgb(var(--gold)/0.35)]" : "text-fg-muted hover:text-fg",
               )}
             >
               {c(`bd.che.${x}`)}
@@ -307,7 +307,7 @@ function BanDo({
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="min-w-0">
-          <div className="-mx-3 sm:mx-auto sm:w-full sm:max-w-[37rem]">
+          <div className="mx-auto w-full max-w-[37rem] overflow-hidden rounded-3xl border border-line/60 bg-[#0B101D] p-2 text-[#F1F5F9] shadow-lg sm:p-3">
             {che === "banh_xe" ? (
               <BanhXe12Cung
                 bd={bd}
@@ -361,7 +361,9 @@ function BanDo({
                     >
                       <span className={cn(
                         "inline-block rounded-full px-2 py-0.5 text-[0.68rem] font-semibold",
-                        ch.loai === "loc_chuyen_ky" ? "bg-jade/15 text-jade" : "bg-[rgb(217_151_58/0.16)] text-[rgb(217_151_58)]",
+                        ch.loai === "loc_chuyen_ky"
+            ? "border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]"
+            : "border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
                       )}>
                         {c(ch.loai === "loc_chuyen_ky" ? "bd.chuoi.lck" : "bd.chuoi.kck")}
                       </span>
@@ -588,7 +590,7 @@ function BanhXe12Cung({
               : o.la_menh
                 ? "rgb(233 196 106 / 0.65)"
                 : o.la_than
-                  ? "rgb(111 211 160 / 0.6)"
+                  ? "rgb(var(--jade) / 0.65)"
                   : "rgb(52 52 92)";
 
           return (
@@ -636,7 +638,7 @@ function BanhXe12Cung({
 
               {/* Huy hiệu Thân / Lai nhân cung */}
               {o.la_than && !nho && (
-                <text x={tx} y={ty + 18} textAnchor="middle" fontSize={7.8} fontWeight={600} fill="rgb(111 211 160)">
+                <text x={tx} y={ty + 18} textAnchor="middle" fontSize={7.8} fontWeight={600} fill="var(--hanh-moc-s)">
                   {c("bd.than_ngan")}
                 </text>
               )}
@@ -1020,7 +1022,7 @@ function ThanhNamTV({
           onClick={() => { if (!chay && nam >= cuoi) setNam(dau); setChay(!chay); }}
           aria-label={chay ? c("bd.nam.dung") : c("bd.nam.chay")}
           data-testid="bd-chay"
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-[#1a1406] shadow-[0_0_16px_rgb(233_196_106/0.4)]"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-[rgb(var(--gold-fg))] shadow-glow"
         >
           {chay ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
         </button>
@@ -1257,7 +1259,7 @@ function BangCung({
             type="button"
             onClick={() => moChuong(o.chuong)}
             data-testid="bd-doc-chuong"
-            className="w-full rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-[#1a1406] hover:brightness-105"
+            className="w-full rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-[rgb(var(--gold-fg))] hover:brightness-105"
           >
             {c("bd.doc_chuong", { chuong: c(`bd.chuong.${o.chuong}`) })}
           </button>
@@ -1293,7 +1295,9 @@ function BangChuoi({
       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
         <span className={cn(
           "rounded-full px-2.5 py-0.5 font-semibold",
-          ch.loai === "loc_chuyen_ky" ? "bg-jade/15 text-jade" : "bg-[rgb(217_151_58/0.16)] text-[rgb(217_151_58)]",
+          ch.loai === "loc_chuyen_ky"
+            ? "border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]"
+            : "border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
         )}>
           {c(ch.loai === "loc_chuyen_ky" ? "bd.chuoi.lck" : "bd.chuoi.kck")}
         </span>
@@ -1383,14 +1387,14 @@ function TheNamTV({
         {(namDang.nen_tranh || namDang.nen_lam) && (
           <div className="mt-3 grid gap-2 sm:grid-cols-2" data-testid="bd-nen-tranh">
             {namDang.nen_tranh && (
-              <div className="rounded-xl border border-[rgb(217_151_58/0.45)] bg-[rgb(217_151_58/0.07)] p-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(217_151_58)]">{c("bd.nam.nen_tranh")}</p>
+              <div className="the-chuy rounded-xl border p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(var(--chuy-chu))]">{c("bd.nam.nen_tranh")}</p>
                 <p className="mt-1 text-sm text-fg">{namDang.nen_tranh}</p>
               </div>
             )}
             {namDang.nen_lam && (
-              <div className="rounded-xl border border-[rgb(111_211_160/0.45)] bg-[rgb(111_211_160/0.07)] p-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(111_211_160)]">{c("bd.nam.nen_lam")}</p>
+              <div className="the-tot rounded-xl border p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(var(--tot-chu))]">{c("bd.nam.nen_lam")}</p>
                 <p className="mt-1 text-sm text-fg">{namDang.nen_lam}</p>
               </div>
             )}
@@ -1406,7 +1410,7 @@ function TheNamTV({
             <button
               type="button"
               onClick={() => moChuong("van_han")}
-              className="shrink-0 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[#1a1406]"
+              className="shrink-0 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[rgb(var(--gold-fg))]"
             >
               {c("bd.nam.mo_chuong")}
             </button>

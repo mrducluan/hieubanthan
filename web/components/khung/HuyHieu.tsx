@@ -72,8 +72,8 @@ export function HuyHieu() {
           const td = tienDoHuyHieu(h, kq.nl);
           return (
             <li key={h.ma} data-testid={`hh-${h.ma}`} data-dat={h.dat ? 1 : 0}
-              className={`flex gap-3 rounded-2xl border p-4 ${h.dat ? "border-gold/50 bg-gold/[0.06]" : td && td.co > 0 ? "border-moon/40" : "border-line/70"}`}>
-              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${h.dat ? "bg-gold/20 text-gold" : td && td.co > 0 ? "bg-moon/15 text-moon" : "bg-surface-2 text-fg-faint"}`} aria-hidden>
+              className={`flex gap-3 rounded-2xl border p-4 ${h.dat ? "the-tot" : td && td.co > 0 ? "glass border-moon/40" : "glass"}`}>
+              <span className={`grid size-10 shrink-0 place-items-center rounded-full border ${h.dat ? "the-tot text-[rgb(var(--tot-chu))]" : td && td.co > 0 ? "border-moon/40 bg-moon/15 text-moon" : "border-line bg-surface-2 text-fg-faint"}`} aria-hidden>
                 <Icon className="size-5" />
               </span>
               <div className="min-w-0 flex-1 text-sm">
@@ -120,7 +120,7 @@ export function TomTatHuyHieu({ taiBanThan = false, className }: { taiBanThan?: 
       </span>
     </>
   );
-  const lop = `inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border border-gold/35 bg-gold/5 px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-gold hover:text-fg ${className ?? ""}`;
+  const lop = `glass inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border-gold/40 px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-gold hover:text-fg ${className ?? ""}`;
   if (!taiBanThan) return <Link href="/ban-than#huy-hieu" className={lop} data-testid="huy-hieu-tom-tat">{chu}</Link>;
   return (
     <a href="#huy-hieu" className={lop} data-testid="huy-hieu-tom-tat"

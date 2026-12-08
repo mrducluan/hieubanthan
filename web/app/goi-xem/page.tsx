@@ -70,8 +70,8 @@ export default async function Page() {
         {nd.dau.loiDan ?? "Mỗi gói là một bài luận giải viết riêng từ ngày giờ sinh của bạn. Lá số và chương đầu luôn miễn phí: đọc thử, thấy đúng với mình rồi mới mở phần còn lại."}
       </p>
       {!dangThu && (
-        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-jade/40 bg-jade/10 px-4 py-3 text-fg" data-testid="goi-xem-mien-phi">
-          <Check className="mt-0.5 size-5 shrink-0 text-jade" aria-hidden />
+        <p className="the-tot mt-4 flex items-start gap-2 rounded-2xl border px-4 py-3 text-fg" data-testid="goi-xem-mien-phi">
+          <Check className="mt-0.5 size-5 shrink-0 text-[rgb(var(--tot-chu))]" aria-hidden />
           <span>Hiện mọi luận giải đang miễn phí — bạn chưa cần nạp Sao.</span>
         </p>
       )}
@@ -95,9 +95,9 @@ export default async function Page() {
                 <p className="mt-3 text-xs text-fg-faint">Cần: {g.can}</p>
                 <p className="mt-3 flex flex-wrap items-baseline gap-x-2" data-testid="gia-goi-xem">
                   {p.thu ? <>
-                    {ud ? <GiaUuDai u={ud} /> : <span className="inline-flex items-center gap-1 font-serif text-2xl text-gold"><Sparkles className="size-4" aria-hidden />{p.gia} Sao</span>}
+                    {ud ? <GiaUuDai u={ud} /> : <span className="inline-flex items-center gap-1 font-serif text-2xl font-semibold"><Sparkles className="size-4 text-amber-500" aria-hidden /><span className="chu-sao">{p.gia} Sao</span></span>}
                     <span className="text-xs text-fg-muted">{g.chuong ? `${g.chuong} chương · ${mienPhi > 0 ? `${mienPhi} chương đầu miễn phí` : "xem trước tiêu đề"}` : ""}</span>
-                  </> : <span className="rounded-full bg-jade/15 px-2.5 py-0.5 text-sm font-medium text-jade">{g.maGia ? "Đang miễn phí" : "Miễn phí"}</span>}
+                  </> : <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2.5 py-0.5 text-sm font-semibold text-[rgb(var(--tot-chu))]">{g.maGia ? "Đang miễn phí" : "Miễn phí"}</span>}
                 </p>
                 <Link href={g.duong} className="mt-3 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-gold/60 px-4 text-sm font-medium text-gold hover:bg-gold/10">
                   {g.nut} <ArrowRight className="size-4" aria-hidden />
@@ -124,17 +124,17 @@ export default async function Page() {
               <Link href="/nap-sao" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-4 text-sm text-fg hover:border-gold/60">Nạp gói này</Link>
             </div>
             {dich && (
-              <div className="glass relative flex flex-col rounded-2xl border border-gold p-5" data-testid="cot-dich">
-                {dich.goi.nhan && <span className="absolute -top-2.5 right-4 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-semibold text-bg">{dich.goi.nhan}</span>}
+              <div className="glass relative flex flex-col rounded-2xl border border-amber-500/70 p-5 ring-1 ring-amber-400/40" data-testid="cot-dich">
+                {dich.goi.nhan && <span className="nhan-sao absolute -top-3 right-4 rounded-full px-3 py-0.5 text-[11px] font-semibold">{dich.goi.nhan}</span>}
                 <h3 className="text-sm text-fg-muted">Nhiều lần · {dich.goi.ten}</h3>
-                <p className="mt-1 font-serif text-3xl text-gold">{vnd(dich.goi.gia_vnd)}</p>
+                <p className="chu-sao mt-1 font-serif text-3xl font-semibold">{vnd(dich.goi.gia_vnd)}</p>
                 <ul className="mt-3 flex-1 space-y-1.5 text-sm text-fg-muted">
                   <li>{dich.goi.sao} Sao · {dich.baoCao} luận giải{dich.moiLan ? ` (≈ ${vnd(dich.moiLan)} mỗi lần)` : ""}</li>
                   {tietKiemPhanTram(dich.goi, goi) > 0 && <li className="text-fg">Rẻ hơn {tietKiemPhanTram(dich.goi, goi)}% mỗi lần so với mua từng lần</li>}
                   <li>Hợp khi xem vài mảng, hoặc xem cho người thân</li>
                   <li>Sao mua không hết hạn</li>
                 </ul>
-                <Link href="/nap-sao" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-gold px-4 text-sm font-semibold text-bg hover:opacity-90">Nạp gói này</Link>
+                <Link href="/nap-sao" className="btn-primary-v2 mt-4 inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold transition-all">Nạp gói này</Link>
               </div>
             )}
             {hoiVienMo && (

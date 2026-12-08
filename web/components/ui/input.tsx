@@ -7,8 +7,8 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        "h-12 w-full rounded-xl border border-line bg-bg/60 px-4 text-base text-fg placeholder:text-fg-faint",
-        "transition-colors hover:border-gold/30 focus-visible:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30",
+        "h-12 w-full rounded-xl border border-line bg-surface/85 px-4 text-base text-fg placeholder:text-fg-faint shadow-sm",
+        "transition-colors hover:border-jade/45 focus-visible:border-jade/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade/30",
         "disabled:opacity-50",
         className,
       )}
@@ -24,8 +24,8 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
       <select
         ref={ref}
         className={cn(
-          "h-12 w-full appearance-none rounded-xl border border-line bg-bg/60 pl-4 pr-10 text-base text-fg",
-          "focus-visible:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30",
+          "h-12 w-full appearance-none rounded-xl border border-line bg-surface/85 pl-4 pr-10 text-base text-fg shadow-sm",
+          "focus-visible:border-jade/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade/30",
           "disabled:opacity-50 [&>option]:bg-surface [&>option]:text-fg",
           className,
         )}
@@ -44,8 +44,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
     <textarea
       ref={ref}
       className={cn(
-        "w-full resize-none rounded-xl border border-line bg-bg/60 px-4 py-3 text-base text-fg placeholder:text-fg-faint",
-        "focus-visible:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30",
+        "w-full resize-none rounded-xl border border-line bg-surface/85 px-4 py-3 text-base text-fg placeholder:text-fg-faint shadow-sm",
+        "focus-visible:border-jade/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade/30",
         className,
       )}
       {...props}

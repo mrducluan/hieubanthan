@@ -133,12 +133,12 @@ export function BanCoMaHoaE2EE({
             <button
               type="button"
               onClick={() => { xoaGoiBanCoMay(); setGoiTrenMay(null); setThongBao("Đã xoá sổ nháp cũ trên máy."); }}
-              className="mt-3 text-xs text-fg-faint underline hover:text-amber-300"
+              className="mt-3 text-xs text-fg-faint underline hover:text-cinnabar"
             >
               Quên mật khẩu? Xoá sổ trên máy để tạo sổ mới
             </button>
           )}
-          {loi && <p role="alert" className="mt-2.5 text-xs text-amber-300" data-testid="e2ee-loi">{loi}</p>}
+          {loi && <p role="alert" className="mt-2.5 text-xs font-medium text-[rgb(var(--chuy-chu))]" data-testid="e2ee-loi">{loi}</p>}
           {thongBao && <p className="mt-2.5 text-xs text-jade">{thongBao}</p>}
         </div>
       ) : (
@@ -179,7 +179,7 @@ export function BanCoMaHoaE2EE({
           </div>
 
           {thongBao && <p className="text-xs text-jade" data-testid="e2ee-thong-bao">{thongBao}</p>}
-          {loi && <p role="alert" className="text-xs text-amber-300">{loi}</p>}
+          {loi && <p role="alert" className="text-xs font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -241,7 +241,7 @@ export function BanCoMaHoaE2EE({
                   type="button"
                   onClick={() => setBanCo({ ...banCo, doi_tac: banCo.doi_tac.filter((x) => x.id !== dtItem.id) })}
                   aria-label="Xoá đối tác"
-                  className="justify-self-end text-fg-faint hover:text-amber-300"
+                  className="justify-self-end text-fg-faint hover:text-cinnabar"
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -311,7 +311,7 @@ export function BanCoMaHoaE2EE({
                   type="button"
                   onClick={() => setBanCo({ ...banCo, mat_bang: banCo.mat_bang.filter((x) => x.id !== mbItem.id) })}
                   aria-label="Xoá mặt bằng"
-                  className="justify-self-end text-fg-faint hover:text-amber-300"
+                  className="justify-self-end text-fg-faint hover:text-cinnabar"
                 >
                   <Trash2 className="size-4" />
                 </button>

@@ -31,9 +31,9 @@ export function ThanhThan({ than }: { than: ThanDo }) {
       <div className="relative mt-3 h-3 rounded-full" role="img"
         aria-label={c("bd.than_aria", { pt: String(vi), duoi: String(duoi), tren: String(tren) })}>
         <div className="absolute inset-0 flex overflow-hidden rounded-full">
-          <span className="h-full bg-[rgb(245_170_80/0.35)]" style={{ width: `${duoi}%` }} />
-          <span className="h-full bg-[rgb(170_180_214/0.3)]" style={{ width: `${tren - duoi}%` }} />
-          <span className="h-full flex-1 bg-[rgb(111_211_181/0.35)]" />
+          <span className="h-full" style={{ width: `${duoi}%`, backgroundColor: "rgb(var(--chuy) / 0.34)" }} />
+          <span className="h-full" style={{ width: `${tren - duoi}%`, backgroundColor: "rgb(var(--gold) / 0.34)" }} />
+          <span className="h-full flex-1" style={{ backgroundColor: "rgb(var(--tot) / 0.36)" }} />
         </div>
         <motion.span aria-hidden data-testid="kim-than"
           className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-gold shadow-glow"
@@ -71,8 +71,8 @@ export function BieuDoNguHanh({ bd, haiCach }: { bd: BieuDoT; haiCach?: HaiCach 
             <span className="text-right text-xs tabular-nums text-fg-muted">{pct(h.ty_le)}%</span>
             <span className="col-start-2 col-end-4 flex min-w-0 flex-wrap items-center gap-1.5 text-[0.7rem] text-fg-faint">
               <span className="min-w-0">{ten("nhom_thap_than", h.nhom)}</span>
-              {h.trang_thai === "thieu" && <span className="rounded-full border border-[rgb(245_170_80/0.6)] px-1.5 text-[rgb(245_170_80)]">{c("bd.thieu")}</span>}
-              {h.trang_thai === "thua" && <span className="rounded-full border border-line px-1.5">{c("bd.du")}</span>}
+              {h.trang_thai === "thieu" && <span className="rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 font-medium text-[rgb(var(--chuy-chu))]">{c("bd.thieu")}</span>}
+              {h.trang_thai === "thua" && <span className="rounded-full border border-gold/50 bg-gold/10 px-1.5 font-medium text-gold">{c("bd.du")}</span>}
               {h.cach_1 && <span className="rounded-full bg-moon/15 px-1.5 text-moon" data-testid="goi-y-cach-1">{c("bd.cach_1_bu")}</span>}
               {h.cach_2 && <span className="rounded-full border border-moon/50 px-1.5 text-moon" data-testid="goi-y-cach-2">{c("bd.cach_2_bu")}</span>}
             </span>

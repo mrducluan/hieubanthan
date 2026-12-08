@@ -849,7 +849,7 @@ export function ChupBanTay() {
         )}
 
         {loiChung && (
-          <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200" role="alert" data-testid="ct-loi">
+          <div className="the-chuy mt-4 rounded-xl p-3 text-sm font-medium text-[rgb(var(--chuy-chu))]" role="alert" data-testid="ct-loi">
             {loiChung}
           </div>
         )}
@@ -1065,7 +1065,7 @@ export function ChupBanTay() {
                           <p className="mt-1 text-fg-faint">{dk.mat_tieu_cuc_can_chu_y}</p>
                           {dk.trich && (
                             <details className="mt-1 text-[11px] text-fg-faint">
-                              <summary className="cursor-pointer text-gold/80 hover:underline">Nguyên văn sách cổ</summary>
+                              <summary className="cursor-pointer text-gold hover:underline">Nguyên văn sách cổ</summary>
                               <p lang="en" className="mt-1 italic">“{dk.trich}”</p>
                               {dk.nguon && <p className="mt-0.5">— {dk.nguon}</p>}
                             </details>
@@ -1157,7 +1157,7 @@ export function ChupBanTay() {
                         <p className="mt-1 text-fg-faint">{g.mat_tieu_cuc_can_chu_y}</p>
                         {g.trich && (
                           <details className="mt-auto pt-1.5 text-[11px] text-fg-faint">
-                            <summary className="cursor-pointer text-gold/80 hover:underline">Nguyên văn</summary>
+                            <summary className="cursor-pointer text-gold hover:underline">Nguyên văn</summary>
                             <p lang="en" className="mt-1 italic">“{g.trich}”</p>
                             {g.nguon && <p className="mt-0.5">— {g.nguon}</p>}
                           </details>

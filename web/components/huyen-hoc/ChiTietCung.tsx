@@ -22,13 +22,13 @@ import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
 
 const MAU_HANH: Record<string, string> = {
-  "Kim": "text-fg", "Mộc": "text-jade", "Thủy": "text-[rgb(126_172_255)]", "Hỏa": "text-cinnabar", "Thổ": "text-gold",
+  "Kim": "text-fg", "Mộc": "text-jade", "Thủy": "text-[var(--hanh-thuy)]", "Hỏa": "text-cinnabar", "Thổ": "text-gold",
 };
 const MAU_HOA: Record<string, string> = {
-  "Lộc": "bg-jade/15 text-jade", "Quyền": "bg-cinnabar/15 text-cinnabar", "Khoa": "bg-[rgb(126_172_255)]/15 text-[rgb(126_172_255)]", "Kỵ": "bg-fg/10 text-fg",
+  "Lộc": "bg-jade/15 text-jade", "Quyền": "bg-cinnabar/15 text-cinnabar", "Khoa": "bg-moon/15 text-[var(--hanh-thuy)]", "Kỵ": "bg-fg/10 text-fg",
 };
 const NHOM_THU_TU: NhomSao[] = ["cat", "sat", "dao_hoa", "trung"];   // tên nhóm: khoá ct.nhom.<mã> (lib/chu/tu-vi.ts)
-const MAU_NHOM: Record<NhomSao, string> = { cat: "text-gold", sat: "text-cinnabar", dao_hoa: "text-[rgb(244_154_193)]", trung: "text-fg-muted" };
+const MAU_NHOM: Record<NhomSao, string> = { cat: "text-gold", sat: "text-cinnabar", dao_hoa: "text-cinnabar", trung: "text-fg-muted" };
 
 /** Một sao trong thẻ chi tiết: tên hiển thị + dữ liệu engine để mở thẻ sao. */
 interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang?: string; tuHoa: string | null; trang?: string | null; nghia?: string | null }
@@ -103,7 +103,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
               <span data-testid="ct-trang-thai-dai-han" data-trang-thai={trangThaiDh}
                 className={cn(
                   "rounded-full border px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal",
-                  trangThaiDh === "dang_chay" ? "border-[rgb(126_172_255)]/50 bg-[rgb(126_172_255)]/15 text-[rgb(126_172_255)]"
+                  trangThaiDh === "dang_chay" ? "border-moon/50 bg-moon/15 text-[var(--hanh-thuy)]"
                     : trangThaiDh === "sap_toi" ? "border-gold/40 bg-gold/10 text-gold"
                     : "border-line text-fg-faint",
                 )}>
@@ -126,7 +126,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
           </span>
           {onChonCung && cungDangChay && cungDangChay.chi !== chi && (
             <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: moDun, kind: "chon_cung_dai_han_hien_tai" }); onChonCung(cungDangChay.chi); }}
-              className="vung-cham max-w-full rounded-2xl border border-[rgb(126_172_255)]/45 text-left bg-[rgb(126_172_255)]/12 px-2.5 py-1 font-medium text-[rgb(126_172_255)] transition-colors hover:bg-[rgb(126_172_255)]/20"
+              className="vung-cham max-w-full rounded-2xl border border-moon/45 text-left bg-moon/10 px-2.5 py-1 font-medium text-[var(--hanh-thuy)] transition-colors hover:bg-moon/20"
               data-testid="ct-xem-dai-han-dang-chay">
               {t("ct.xem_dh_dang_chay", { cung: tn("cung", cungDangChay.ten), tu: String(cungDangChay.dai_han.tu_tuoi), den: String(cungDangChay.dai_han.den_tuoi) })}
             </button>

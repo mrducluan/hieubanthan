@@ -9,12 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary:
-          "bg-gradient-to-b from-[#f5d98f] to-gold text-[#1a1406] shadow-glow hover:brightness-110 hover:shadow-[0_0_48px_-6px_rgb(var(--gold)/0.6)]",
-        secondary: "glass text-fg hover:border-gold/50 hover:shadow-[0_0_28px_-10px_rgb(var(--gold)/0.45)]",
-        ghost: "text-fg-muted hover:text-fg hover:bg-surface-2/60",
-        outline: "border border-line text-fg hover:border-gold/60 hover:text-gold",
-        link: "text-gold underline-offset-4 hover:underline rounded-none px-0",
+        primary: "btn-primary-v2 hover:brightness-105",
+        secondary: "glass text-fg hover:border-jade/55 hover:text-jade",
+        ghost: "text-fg-muted hover:text-fg hover:bg-surface-2/75",
+        outline: "border border-line text-fg hover:border-jade/60 hover:text-jade",
+        link: "text-jade underline-offset-4 hover:underline rounded-none px-0",
       },
       size: {
         sm: "h-9 px-4 text-sm",

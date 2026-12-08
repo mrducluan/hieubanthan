@@ -71,17 +71,17 @@ export interface MocChuKyDoi {
 }
 
 const KY_HIEU_GOC: Record<string, { ky: string; lop: string }> = {
-  trung_hop: { ky: "☌", lop: "text-sky-300 bg-sky-400/10 border-sky-400/35" },
+  trung_hop: { ky: "☌", lop: "text-moon bg-moon/10 border-moon/35" },
   luc_hop: { ky: "⚹", lop: "text-jade bg-jade/10 border-jade/35" },
   tam_hop: { ky: "△", lop: "text-jade bg-jade/15 border-jade/45" },
-  vuong_goc: { ky: "□", lop: "text-amber-300 bg-amber-400/10 border-amber-400/40" },
+  vuong_goc: { ky: "□", lop: "text-gold bg-gold/10 border-gold/40" },
   doi_xung: { ky: "☍", lop: "text-gold bg-gold/15 border-gold/45" },
 };
 
 const NHAN_NGUYEN_TO: Record<string, { vi: string; en: string; mau: string; thanh: string }> = {
-  lua: { vi: "Lửa (Nhiệt huyết)", en: "Fire (Initiative)", mau: "text-amber-300 border-amber-400/35 bg-amber-400/10", thanh: "bg-amber-300" },
-  dat: { vi: "Đất (Thực chất)", en: "Earth (Grounded)", mau: "text-gold border-gold/35 bg-gold/10", thanh: "bg-gold" },
-  khi: { vi: "Khí (Tư duy)", en: "Air (Dialogue)", mau: "text-sky-300 border-sky-400/35 bg-sky-400/10", thanh: "bg-sky-300" },
+  lua: { vi: "Lửa (Nhiệt huyết)", en: "Fire (Initiative)", mau: "text-gold border-gold/40 bg-gold/10", thanh: "bg-gold" },
+  dat: { vi: "Đất (Thực chất)", en: "Earth (Grounded)", mau: "text-fg border-line bg-surface-2", thanh: "bg-fg-muted" },
+  khi: { vi: "Khí (Tư duy)", en: "Air (Dialogue)", mau: "text-moon border-moon/35 bg-moon/10", thanh: "bg-moon" },
   nuoc: { vi: "Nước (Thấu cảm)", en: "Water (Empathy)", mau: "text-jade border-jade/35 bg-jade/10", thanh: "bg-jade" },
 };
 
@@ -285,14 +285,14 @@ export function HeTrucQuanChiemTinh({
                       onClick={() => onChonHanhTinh?.(p.ma)}
                       className={cn(
                         "rounded-xl border p-3 text-left text-xs motion-safe:transition-colors",
-                        thuan ? "border-jade/40 bg-jade/5 hover:border-jade/70" : "border-amber-400/35 bg-amber-400/5 hover:border-amber-400/65",
+                        thuan ? "border-jade/40 bg-jade/5 hover:border-jade/70" : "border-gold/35 bg-gold/5 hover:border-gold/65",
                       )}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="font-semibold text-fg">
                           {p.ky_hieu} {p.ten} · {p.cung_ky_hieu} {p.cung_ten} ({en ? p.do_cung : String(p.do_cung).replace(".", ",")}°)
                         </span>
-                        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-amber-400/15 text-amber-300")}>
+                        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>
                           {pg.ten}
                         </span>
                       </div>
@@ -439,7 +439,7 @@ export function HeTrucQuanChiemTinh({
           data-testid="chu-ky-doi-timeline"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-moon">
               {en ? "Planetary Life-Cycle Milestones (1926–2049)" : "Đường thời gian Cột mốc Chu kỳ Hành tinh"}
             </p>
             <h3 className="mt-0.5 font-serif text-lg text-fg">
@@ -486,13 +486,13 @@ export function HeTrucQuanChiemTinh({
           </div>
 
           {mocDangXem && (
-            <div className="rounded-xl border border-sky-400/35 bg-sky-400/5 p-3.5 text-xs">
+            <div className="rounded-xl border border-moon/35 bg-moon/5 p-3.5 text-xs">
               <p className="font-semibold text-fg">
                 {mocDangXem.ky_hieu} {mocDangXem.ten} · {khoangMoc(mocDangXem)} ({en ? `from age ${mocDangXem.tuoi}` : `từ ${mocDangXem.tuoi} tuổi`})
               </p>
               {soLan(mocDangXem, en) && <p className="mt-0.5 text-[11px] text-fg-muted">{soLan(mocDangXem, en)}</p>}
               {mocDangXem.cat_pham_vi && (
-                <p className="mt-0.5 text-[11px] text-amber-300">
+                <p className="mt-0.5 text-[11px] text-gold">
                   {en ? "Part of this window lies beyond 2049, outside the calculation range — there may be later passes." : "Một phần khoảng này nằm sau năm 2049, ngoài phạm vi lịch tính — có thể còn lần đi qua sau đó."}
                 </p>
               )}

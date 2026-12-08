@@ -31,7 +31,7 @@ export function GoiYCoVan({ cau, moDun }: { cau: string; moDun: string }) {
       <span className="min-w-0 flex-1 text-fg-muted">Đây là một quyết định ({nd.viec.ten}). Cố vấn xem thêm tháng nào hợp, cần chuẩn bị gì và hướng cửa.</span>
       <button type="button" data-testid="goi-y-co-van-nut"
         onClick={() => { ghi("cross_cta_clicked", { tu: `hoi_dap_${moDun}`, den: "co_van", ca_nhan: 0 }); datCauChoCoVan(cau); router.push("/co-van"); }}
-        className="inline-flex min-h-10 items-center gap-1 rounded-full bg-gold px-4 text-xs font-semibold text-bg hover:opacity-95">
+        className="btn-primary-v2 inline-flex min-h-10 items-center gap-1 rounded-full px-4 text-xs font-semibold transition-all">
         Xem ba cách nhìn <ArrowRight className="size-3.5" aria-hidden />
       </button>
     </div>

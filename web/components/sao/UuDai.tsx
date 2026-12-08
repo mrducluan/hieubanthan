@@ -48,9 +48,9 @@ export function DemNguoc({ hetLuc, khiHet, className = "" }: { hetLuc: string; k
 export function GiaUuDai({ u, lon = false }: { u: UuDai; lon?: boolean }) {
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2" data-testid="ud-gia">
-      <span className={`font-serif text-gold ${lon ? "text-3xl" : "text-xl"}`}>{u.gia} Sao</span>
+      <span className={`chu-sao font-serif font-semibold ${lon ? "text-3xl" : "text-xl"}`}>{u.gia} Sao</span>
       <s className="text-sm text-fg-faint" aria-label={`Giá thường ${u.gia_goc} Sao`}>{u.gia_goc} Sao</s>
-      <span className="ud-nhan rounded-full bg-cinnabar/15 px-2 py-0.5 text-xs font-semibold text-cinnabar">−{u.giam_pt}%</span>
+      <span className="ud-nhan rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-2 py-0.5 text-xs font-semibold text-[rgb(var(--chuy-chu))]">−{u.giam_pt}%</span>
     </span>
   );
 }
@@ -169,10 +169,10 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
         <button type="button" onClick={bat} tabIndex={hien ? 0 : -1} data-testid="ud-troi-vien"
           aria-label={`${u.ten}: mở ${khoa} chương còn ${u.gia} Sao, giá thường ${u.gia_goc} Sao. Bấm để xem`}
           className="hop-sao pointer-events-auto ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/60 bg-surface/95 px-3.5 text-sm shadow-lg backdrop-blur-md">
-          <Sparkles className="size-4 text-gold" aria-hidden />
-          <span className="font-semibold text-gold">{u.gia} Sao</span>
+          <Sparkles className="size-4 text-amber-500" aria-hidden />
+          <span className="chu-sao font-semibold">{u.gia} Sao</span>
           <s className="text-xs text-fg-faint">{u.gia_goc}</s>
-          <span className="rounded-full bg-cinnabar/15 px-1.5 py-0.5 text-[11px] font-semibold text-cinnabar">−{u.giam_pt}%</span>
+          <span className="rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--chuy-chu))]">−{u.giam_pt}%</span>
           <ChevronDown className="size-4 text-fg-faint" aria-hidden />
         </button>
       ) : (
@@ -193,9 +193,9 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
                 <span className="truncate">{khoa > 0 ? `Mở ${khoa} chương còn lại` : "Mở toàn bộ báo cáo"}</span>
               </p>
               <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5" data-testid="ud-gia">
-                <span className="font-serif text-xl text-gold">{u.gia} Sao</span>
+                <span className="chu-sao font-serif text-xl font-semibold">{u.gia} Sao</span>
                 <s className="text-xs text-fg-faint" aria-label={`Giá thường ${u.gia_goc} Sao`}>{u.gia_goc} Sao</s>
-                <span className="ud-nhan rounded-full bg-cinnabar/15 px-1.5 py-0.5 text-[11px] font-semibold text-cinnabar">−{u.giam_pt}%</span>
+                <span className="ud-nhan rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--chuy-chu))]">−{u.giam_pt}%</span>
               </p>
             </div>
             <button type="button" onClick={() => moKhoa(nguon)} disabled={dang} tabIndex={hien ? 0 : -1} data-testid="ud-mo-khoa-nut"

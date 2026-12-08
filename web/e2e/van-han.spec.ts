@@ -63,8 +63,13 @@ test("Tử vi: dòng 10 năm — năm nay, cờ dân gian, bấm năm cần lưu
   // Màu chấm: hổ phách cho "Cần lưu ý", không đỏ.
   const can = c.dong_nam.find((g) => g.muc === "can_chu_dong")!;
   const nut = dong.locator(`[data-testid=nam-van-han][data-nam="${can.nam}"]`);
+  // UI-V2: màu theo chủ đề Sáng / Tối — kiểm SẮC hổ phách (15–50°), không so một mã cố định (ui-v2-cua.spec.ts đo cả hai chế độ).
   const mau = await nut.locator(".cham-vh").evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(mau).toBe("rgb(240, 140, 60)");
+  const [r, g, b] = (mau.match(/\d+/g) ?? []).map(Number).map((v) => v / 255) as [number, number, number];
+  const M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+  const sac = Math.round(((M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360);
+  expect(sac, `màu ${mau}`).toBeGreaterThanOrEqual(15);
+  expect(sac, `màu ${mau}`).toBeLessThanOrEqual(50);
   // Mặc định mở năm cần lưu ý gần nhất; bấm năm khác rồi bấm lại.
   const ct = dong.getByTestId("nam-chi-tiet");
   await expect(ct).toHaveAttribute("data-nam", String(can.nam));

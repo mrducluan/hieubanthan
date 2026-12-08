@@ -69,7 +69,7 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach, cauHan }:
         {canCu?.length ? doanCoThuatNgu(canCu.join("\n\n"), thuatNgu) : null}
         {cauHan?.map((x) => <CauHan key={`${x.han}|${x.sach ?? ""}`} han={x.han} am={x.am} sach={x.sach} ngoac />)}
         {canCuSach?.map((x) => (
-          <div key={`${x.nguon}|${x.ten}`} className="rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-fg-muted" data-testid="can-cu-sach">
+          <div key={`${x.nguon}|${x.ten}`} className="rounded-xl border border-gold/30 bg-surface-2/70 px-3 py-2 text-fg-muted" data-testid="can-cu-sach">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="text-[11px] font-semibold text-gold">{x.nguon}</span>
               {x.trang && <span className="rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">{x.trang}</span>}
@@ -113,8 +113,13 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
     : typeof hop.tu_tuoi === "number" && typeof hop.den_tuoi === "number" ? chu("tuoi_khoang", { tu: String(hop.tu_tuoi), den: String(hop.den_tuoi) })
     // CY-1 / SK-1: hộp "Năm nên chú ý … hơn" — hàng dưới nêu các năm (lời nhắc chủ động, không có chip mức)
     : hop.cac_nam?.length ? chu("nam_ds", { ds: hop.cac_nam.join(" · ") }) : null;
+  const sac = hop.loai === "cot_loi"
+    ? (hop.loai_goc === "diem_manh" || hop.muc === "thuan" ? "tot"
+      : hop.loai_goc === "luu_y" || hop.muc === "can_chu_dong" ? "chuy"
+      : hop.loai_goc === "loi_khuyen" ? "soi" : undefined)
+    : undefined;
   return (
-    <section role="note" aria-labelledby={idTieuDe} data-loai={hop.loai} data-testid="hop-noi-bat"
+    <section role="note" aria-labelledby={idTieuDe} data-loai={hop.loai} data-muc={hop.muc || undefined} data-sac={sac} data-testid="hop-noi-bat"
       data-chu-y={hop.chu_y?.join(" ") || undefined}
       className={cn("hop-nb flex flex-col rounded-2xl p-4", className)}>
       {/* Mức của hộp thời điểm đứng cùng hàng nhãn, góc phải — lướt qua lưới 12 tháng / dòng giai đoạn là thấy ngay

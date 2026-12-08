@@ -120,8 +120,8 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
           <p className="mt-3 flex flex-wrap justify-center gap-1.5 text-xs">
             <span className={`rounded-full border px-2.5 py-0.5 ${thang.so_ngay === 30 ? "border-gold/40 text-gold" : "border-line text-fg-muted"}`}>{thang.so_ngay === 30 ? "Tháng đủ · 30 ngày" : "Tháng thiếu · 29 ngày"}</span>
             {thang.nhuan && <span className="rounded-full border border-moon/45 px-2.5 py-0.5 text-moon">Tháng nhuận</span>}
-            <span className="rounded-full border border-line px-2.5 py-0.5 text-fg-muted"><b className="text-gold">{thang.so_hoang_dao}</b> ngày hoàng đạo</span>
-            {thang.so_dep > 0 && <span className="rounded-full border border-jade/35 px-2.5 py-0.5 text-jade">✦ {thang.so_dep} ngày đẹp</span>}
+            <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2.5 py-0.5 text-fg-muted"><b className="text-[rgb(var(--tot-chu))]">{thang.so_hoang_dao}</b> ngày hoàng đạo</span>
+            {thang.so_dep > 0 && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">✦ {thang.so_dep} ngày đẹp</span>}
           </p>
           {suKien.length > 0 && (
             <ul className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" aria-label={`Ngày lễ và tiết khí trong ${thang.ten.replace(/^Tháng/, "tháng")}`}>
@@ -155,11 +155,11 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
             <label htmlFor="lich-am-tra" className="text-fg-muted">Tra theo ngày dương lịch:</label>
             <input id="lich-am-tra" type="date" min={d.tet} max={d.thang[d.thang.length - 1]!.cuoi} value={ngay.d} data-testid="lich-am-tra"
               onChange={(e) => { const v = viTri.get(e.target.value); if (v) chon(v, "tra_ngay"); }}
-              className="min-h-11 rounded-lg border border-line bg-bg/60 px-2 text-sm text-fg [color-scheme:dark] sm:min-h-9" />
+              className="min-h-11 rounded-lg border border-line bg-bg/60 px-2 text-sm text-fg sm:min-h-9" />
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs text-fg-muted" aria-label="Chú thích">
-            <li className="inline-flex items-center gap-1.5"><span className="font-serif text-[15px] text-gold" aria-hidden>7</span>Số vàng: hoàng đạo</li>
-            <li className="inline-flex items-center gap-1.5"><span className="text-jade" aria-hidden>✦</span>Ngày đẹp</li>
+            <li className="inline-flex items-center gap-1.5"><span className="font-serif text-[15px] font-semibold text-[rgb(var(--tot-chu))]" aria-hidden>7</span>Số xanh: hoàng đạo</li>
+            <li className="inline-flex items-center gap-1.5"><span className="text-gold" aria-hidden>✦</span>Ngày đẹp</li>
             <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full border-[1.5px] border-moon" aria-hidden />Mùng 1</li>
             <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full bg-moon" aria-hidden />Rằm</li>
             <li className="inline-flex items-center gap-1.5"><span className="h-[3px] w-[11px] rounded bg-gold" aria-hidden />Ngày lễ</li>
@@ -174,8 +174,8 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
             {d.thang.map((t, i) => <TheThang key={`${t.thang}${t.nhuan ? "n" : ""}`} t={t} homNay={homNay} onClick={() => chonThang(i, "chon_thang")} />)}
           </ul>
           <ul className="mt-4 flex flex-wrap gap-x-3.5 gap-y-1.5 border-t border-line/60 pt-3 text-xs text-fg-muted" aria-label="Chú thích">
-            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-gold/80" aria-hidden />Hoàng đạo</li>
-            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-jade" aria-hidden />Ngày đẹp</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-[rgb(var(--tot))]" aria-hidden />Hoàng đạo</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-gold" aria-hidden />Ngày đẹp</li>
             <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-fg-faint/30" aria-hidden />Ngày thường</li>
             <li className="inline-flex items-center gap-1.5"><span className="size-[7px] rounded-full bg-moon" aria-hidden />Rằm</li>
             <li>Mỗi vạch là một ngày âm, từ mùng 1 tới cuối tháng. Bấm một tháng để mở tờ lịch.</li>
@@ -196,17 +196,17 @@ function ONgay({ n, chon, nay, lienKet, onClick }: { n: NgayAm; chon: boolean; n
         className={`relative flex min-h-[3.75rem] w-full flex-col items-center justify-center rounded-xl border px-0.5 pb-3 pt-4 transition-colors sm:min-h-[4.25rem]
           ${chon ? "border-fg bg-surface-2" : n.le?.length ? "border-gold/40 bg-gold/[0.06] hover:border-gold/70" : "border-line/55 bg-bg/30 hover:border-fg-muted/50"}
           ${nay ? "shadow-[inset_0_0_0_1.5px_rgb(var(--gold))]" : ""}`}>
-        {nay && <span className="absolute -top-[7px] left-1 rounded-md bg-gold px-1 text-[11px] font-semibold leading-[1.15] text-bg" aria-hidden>Nay</span>}
+        {nay && <span className="absolute -top-[7px] left-1 rounded-md bg-gold px-1 text-[11px] font-semibold leading-[1.15] text-[rgb(var(--gold-fg))]" aria-hidden>Nay</span>}
         {(n.a === 1 || n.a === 15) && <span className={`absolute left-[5px] size-[9px] rounded-full border-[1.5px] border-moon ${nay ? "top-[9px]" : "top-1"} ${n.a === 15 ? "bg-moon shadow-[0_0_8px_rgb(var(--moon)/0.7)]" : ""}`} aria-hidden />}
         <span className="absolute right-[5px] top-1 text-[11px] leading-none tabular-nums text-fg-faint" aria-hidden>
           {Number(n.d.slice(8))}<span className={dauThangDuong ? "" : "hidden sm:inline"}>/{Number(n.d.slice(5, 7))}</span>
         </span>
-        <span className={`font-serif text-[1.3rem] leading-none sm:text-2xl ${n.hd ? "text-gold" : "text-fg"}`} aria-hidden>{n.a}</span>
+        <span className={`font-serif text-[1.3rem] leading-none sm:text-2xl ${n.hd ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-fg"}`} aria-hidden>{n.a}</span>
         <span className="absolute bottom-1 left-[5px] flex gap-[3px]" aria-hidden>
           {n.le?.length ? <span className="h-[3px] w-2.5 rounded bg-gold" /> : null}
           {n.tiet ? <span className="h-[3px] w-2.5 rounded bg-moon" /> : null}
         </span>
-        {n.dep && <span className="absolute bottom-0.5 right-1 text-[11px] leading-none text-jade" aria-hidden>✦</span>}
+        {n.dep && <span className="absolute bottom-0.5 right-1 text-[11px] leading-none text-gold" aria-hidden>✦</span>}
       </Nut>
     </li>
   );
@@ -235,21 +235,21 @@ function TheNgayAm({ n, thang, nam, nay, dangXem, tiet, truoc, sau, dauNam, cuoi
       <p className="mt-1 font-serif text-[1.55rem] leading-tight"><span className="text-gold">{ngayAmChu(n.a)}</span> {thang.ten.replace(/^Tháng/, "tháng")}</p>
       <p className="mt-0.5 text-[13px] text-fg-muted">Ngày {n.cc} · tháng {thang.can_chi} · năm {nam.can_chi}</p>
       <p className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
-        <span className={`rounded-full border px-2.5 py-0.5 ${n.hd ? "border-gold/45 text-gold" : "border-line text-fg-muted"}`}>{n.hd ? "Hoàng đạo" : "Hắc đạo"} · {n.th}</span>
-        {n.dep && <span className="rounded-full border border-jade/40 px-2.5 py-0.5 text-jade">✦ Ngày đẹp</span>}
+        <span className={`rounded-full border px-2.5 py-0.5 font-semibold ${n.hd ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>{n.hd ? "Hoàng đạo" : "Hắc đạo"} · {n.th}</span>
+        {n.dep && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">✦ Ngày đẹp</span>}
       </p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13.5px]">
         {n.le?.length ? <><dt className="text-fg-faint">Ngày lễ</dt><dd className="text-gold">{n.le.join(" · ")}</dd></> : null}
         {tiet ? <><dt className="text-fg-faint">Tiết khí</dt><dd><span className="text-moon">{tiet.ten}</span> <span className="tabular-nums text-fg-muted">({tiet.gio})</span>
           <span className="block text-xs text-fg-muted">{tiet.nghia}</span></dd></> : null}
         <dt className="text-fg-faint">Trực</dt><dd>{n.tr}</dd>
-        {n.ky?.length ? <><dt className="text-fg-faint">Dân gian kiêng</dt><dd>{n.ky.join(", ")}<span className="block text-xs text-fg-muted">Tập quán, để tham khảo.</span></dd></> : null}
+        {n.ky?.length ? <><dt className="text-fg-faint">Dân gian kiêng</dt><dd className="text-[rgb(var(--chuy-chu))]">{n.ky.join(", ")}<span className="block text-xs text-fg-muted">Tập quán, để tham khảo.</span></dd></> : null}
       </dl>
       {dangXem ? (
-        <p className="mt-3.5 flex min-h-11 items-center justify-center rounded-full border border-gold/45 px-4 text-sm text-gold" data-testid="lich-am-dang-xem">Bạn đang xem ngày này</p>
+        <p className="mt-3.5 flex min-h-11 items-center justify-center rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-4 text-sm font-medium text-[rgb(var(--tot-chu))]" data-testid="lich-am-dang-xem">Bạn đang xem ngày này</p>
       ) : (
         <Link href={duongNgay(n.d)} onClick={() => ghiDo("mo_ngay")} data-testid="lich-am-mo-ngay"
-          className="mt-3.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-gold px-4 text-sm font-semibold text-bg hover:brightness-105">Giờ tốt, việc nên làm <ArrowRight className="size-4" aria-hidden /></Link>
+          className="btn-primary-v2 mt-3.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold">Giờ tốt, việc nên làm <ArrowRight className="size-4" aria-hidden /></Link>
       )}
       <div className="mt-2 flex gap-2">
         <button type="button" onClick={truoc} disabled={dauNam} className="min-h-11 flex-1 rounded-full border border-line text-[13px] text-fg-muted enabled:hover:text-fg disabled:opacity-35">‹ Ngày trước</button>
@@ -276,7 +276,7 @@ function TheThang({ t, homNay, onClick }: { t: ThangAmNgay; homNay: string; onCl
           {t.ngay.map((n) => (
             <span key={n.d} className="relative flex-1">
               {n.a === 15 && <span className="absolute -top-2 left-1/2 size-[5px] -translate-x-1/2 rounded-full bg-moon" />}
-              <span className={`block h-3.5 rounded-[2px] ${n.dep ? "bg-jade" : n.hd ? "bg-gold/80" : "bg-fg-faint/25"} ${n.d === homNay ? "outline outline-[1.5px] outline-offset-1 outline-fg" : ""}`} />
+              <span className={`block h-3.5 rounded-[2px] ${n.dep ? "bg-gold" : n.hd ? "bg-[rgb(var(--tot))]" : "bg-fg-faint/25"} ${n.d === homNay ? "outline outline-[1.5px] outline-offset-1 outline-fg" : ""}`} />
               {n.le?.length ? <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-gold" /> : n.tiet ? <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-moon" /> : null}
             </span>
           ))}
@@ -285,7 +285,7 @@ function TheThang({ t, homNay, onClick }: { t: ThangAmNgay; homNay: string; onCl
           {le.slice(0, 2).map((n) => <span key={n.d} className="block truncate"><span className="tabular-nums text-gold">{n.a}</span> · {leGon(n.le![0]!)} <span className="text-fg-faint">({THU[n.thu]} {dm(n.d)})</span></span>)}
           {le.length < 2 && tiet.slice(0, 2 - le.length).map((n) => <span key={n.d} className="block truncate"><span className="tabular-nums text-moon">{n.a}</span> · tiết {n.tiet} <span className="text-fg-faint">({dm(n.d)})</span></span>)}
         </span>
-        <span className="mt-1 block text-[11px] text-fg-faint"><b className="font-normal text-gold">{t.so_hoang_dao}</b> hoàng đạo{t.so_dep ? <> · <span className="text-jade">{t.so_dep} đẹp</span></> : null}{coNay ? " · tháng này" : ""}</span>
+        <span className="mt-1 block text-[11px] text-fg-faint"><b className="font-semibold text-[rgb(var(--tot-chu))]">{t.so_hoang_dao}</b> hoàng đạo{t.so_dep ? <> · <span className="text-gold">{t.so_dep} đẹp</span></> : null}{coNay ? " · tháng này" : ""}</span>
       </button>
     </li>
   );

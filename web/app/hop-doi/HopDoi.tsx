@@ -111,8 +111,8 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
                   {QUAN_HE.map((q) => (
                     <button key={q.ma} type="button" onClick={() => setQuanHe(q.ma)} aria-pressed={quanHe === q.ma}
                       data-testid={`quan-he-${q.ma}`}
-                      className={cn("rounded-full border px-4 py-1.5 text-sm transition-colors",
-                        quanHe === q.ma ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg")}>
+                      className={cn("rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+                        quanHe === q.ma ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg")}>
                       {q.ten}
                     </button>
                   ))}
@@ -177,7 +177,7 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
           <section className="mx-auto max-w-3xl space-y-4" data-testid="hop-doi-mo-rong-bac-1">
             {(kq.quan_he?.ma === "dong_nghiep" || kq.quan_he?.ma === "sep") && (
               <>
-                <Card className="flex flex-col justify-between gap-3 border-gold/35 bg-gold/[0.06] sm:flex-row sm:items-center" data-testid="cau-noi-ban-do-doi-ngu">
+                <Card className="flex flex-col justify-between gap-3 border-gold/40 sm:flex-row sm:items-center" data-testid="cau-noi-ban-do-doi-ngu">
                   <div>
                     <p className="eyebrow text-gold">Phối hợp cả đội ngũ</p>
                     <p className="mt-1 font-serif text-lg text-fg">Đang quản lý hoặc làm chung nhóm 2–8 người?</p>
@@ -193,7 +193,7 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
               </>
             )}
             <div className={dichVu?.hoiVien || dichVu?.chuyenGia ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
-              <Card className="flex flex-col justify-between border-gold/30 bg-gold/[0.04]">
+              <Card className="flex flex-col justify-between border-gold/40">
                 <div>
                   <p className="eyebrow text-gold">Nhịp 12 tháng tới</p>
                   <p className="mt-1 font-serif text-lg text-fg">Xem Năm Mới của bạn</p>
@@ -204,7 +204,7 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
                 </Button>
               </Card>
               {(dichVu?.hoiVien || dichVu?.chuyenGia) && (
-              <Card className="flex flex-col justify-between border-jade/30 bg-jade/[0.04]" data-testid="hop-doi-dich-vu">
+              <Card className="flex flex-col justify-between border-[rgb(var(--tot)/0.6)]" data-testid="hop-doi-dich-vu">
                 <div>
                   <p className="eyebrow text-jade">{dichVu.hoiVien ? "Hội viên năm" : "Hỏi chuyên gia"}</p>
                   <p className="mt-1 font-serif text-lg text-fg">{dichVu.hoiVien ? "Đọc mọi báo cáo trong một năm" : "Gửi một câu hỏi cho chuyên gia"}</p>

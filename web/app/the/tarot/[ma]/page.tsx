@@ -15,7 +15,7 @@ import { MatTruoc } from "@/components/tarot/LaBai";
 interface Props { params: Promise<{ ma: string }> }
 
 const tenThe = (t: string) => (t.trim() ? `Lá bài trả lời ${t.trim()}` : "Lá bài trả lời tôi");
-const MAU_NG = { tien: "text-jade", dieu_kien: "text-gold", cho: "text-[#f0b35c]" } as const;
+const MAU_NG = { tien: "text-[rgb(var(--tot-chu))]", dieu_kien: "text-gold", cho: "text-[rgb(var(--chuy-chu))]" } as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ma } = await params;

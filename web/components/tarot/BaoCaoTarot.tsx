@@ -48,7 +48,7 @@ export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb:
             </p>
             <details className="mt-2 text-xs text-fg-faint">
               <summary className="cursor-pointer select-none hover:text-fg-muted">{c("bai_doc.cach_doc")}</summary>
-              <p className="mt-1">{c("bai_doc.cach_doc_1", { tiep: c("suc.tiep_suc"), kim: c("suc.bi_kim") })} <b className="text-[#f0b35c]">{chuLa.nhan_nguoc}</b>{c("bai_doc.cach_doc_2")}</p>
+              <p className="mt-1">{c("bai_doc.cach_doc_1", { tiep: c("suc.tiep_suc"), kim: c("suc.bi_kim") })} <b className="text-gold">{chuLa.nhan_nguoc}</b>{c("bai_doc.cach_doc_2")}</p>
             </details>
           </div>
         </div>

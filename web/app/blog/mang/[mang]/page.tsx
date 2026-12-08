@@ -66,7 +66,7 @@ export default async function Page({ params }: P) {
         <div>
           <h2 id="di-tiep" className="text-2xl">Thử {tt.ten} với chính bạn</h2>
           <p className="mt-2 text-sm text-fg-muted">{tt.loi}</p>
-          <Link href={tt.duong} className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-5 font-medium text-[#1a1406] hover:brightness-110">{tt.nut} <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href={tt.duong} className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-5 font-medium text-[rgb(var(--gold-fg))] hover:brightness-110">{tt.nut} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
         {kt.length > 0 && (
           <div>

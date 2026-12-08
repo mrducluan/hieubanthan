@@ -15,12 +15,12 @@ export function NhipHienTai({ kq }: { kq: LuanGiaiResult }) {
       {o.map((x) => (
         <article key={x.nhan} className="glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-sm text-fg-muted"><CalendarDays className="size-4" aria-hidden /> {x.nhan}</span>
-            <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-sm font-semibold text-gold">số {x.so}</span>
+            <span className="flex items-center gap-2 text-sm text-fg-muted"><CalendarDays className="size-4 text-jade" aria-hidden /> {x.nhan}</span>
+            <span className="nhan-sao rounded-full px-2.5 py-0.5 text-xs font-semibold">số {x.so}</span>
           </div>
           <h3 className="mt-3 text-xl">{x.chu_de}</h3>
-          <p className="mt-2 text-sm"><span className="text-jade">Hợp để:</span> {x.nen}</p>
-          <p className="mt-1 text-sm"><span className="text-cinnabar">Để ý:</span> {x.tranh}</p>
+          <p className="mt-2 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">Hợp để:</span> {x.nen}</p>
+          <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Để ý:</span> {x.tranh}</p>
         </article>
       ))}
     </div>

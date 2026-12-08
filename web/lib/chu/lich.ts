@@ -90,7 +90,7 @@ export const CHU_LICH_UI = {
   "lich.o": m(L, "{ngay}/{thang}, âm {am}, {dao} {than}, trực {truc}{dep}{ky}{hom_nay}", "{ngay}, lunar {am}, {dao}, {than}, Day Officer {truc}{dep}{ky}{hom_nay}"),
   "lich.dep": m(L, ", ngày đẹp", ", good day"),
   "lich.hom_nay": m(L, ", hôm nay", ", today"),
-  "lich.chu_vang": m(L, "Số vàng", "Gold number"),
+  "lich.chu_vang": m(L, "Số xanh", "Green number"),
   "lich.chu_vang_y": m(L, ": hoàng đạo", ": Yellow Path"),
   "lich.dep_y": m(L, " ngày đẹp (hoàng đạo, trực tốt)", " good day (Yellow Path, good Day Officer)"),
   "lich.so_nho": m(L, "Số nhỏ: ngày âm", "Small number: lunar date"),

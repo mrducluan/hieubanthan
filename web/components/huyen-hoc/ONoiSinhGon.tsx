@@ -35,7 +35,7 @@ export function ONoiSinhGon({ id, nhan, giaTri, doi, en }: {
         {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
       </select>
       {loi && (
-        <button type="button" onClick={thuLai} className="text-xs text-amber-300 underline">
+        <button type="button" onClick={thuLai} className="text-xs font-medium text-[rgb(var(--chuy-chu))] underline">
           {loi} {en ? "Retry" : "Thử lại"}
         </button>
       )}

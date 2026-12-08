@@ -368,7 +368,7 @@ export function TuVi() {
                         {(["dai_han", "luu_nien"] as const).map((k) => (
                           <button key={k} type="button" aria-pressed={lop[k]} onClick={() => setLop((l) => ({ ...l, [k]: !l[k] }))}
                             className={cn("min-h-10 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
-                              lop[k] ? (k === "dai_han" ? "border-[rgb(126_172_255)] bg-[rgb(126_172_255)]/15 text-fg" : "border-gold bg-gold/15 text-fg") : "border-line text-fg-muted hover:text-fg")}>
+                              lop[k] ? (k === "dai_han" ? "border-moon bg-moon/15 text-fg" : "border-gold bg-gold/15 text-fg") : "border-line text-fg-muted hover:text-fg")}>
                             {k === "dai_han" ? ct("lop.dai_han") : ct("lop.luu_nien")}
                           </button>
                         ))}
@@ -515,7 +515,7 @@ export function TuVi() {
 
 function ChuGiai() {
   const { c, ten } = useChuTuVi();
-  const hanh = [["Kim", "bg-[rgb(214_211_230)]"], ["Mộc", "bg-jade"], ["Thủy", "bg-[rgb(126_172_255)]"], ["Hỏa", "bg-cinnabar"], ["Thổ", "bg-gold"]];
+  const hanh = [["Kim", "bg-[var(--hanh-kim)]"], ["Mộc", "bg-jade"], ["Thủy", "bg-[var(--hanh-thuy)]"], ["Hỏa", "bg-cinnabar"], ["Thổ", "bg-gold"]];
   return (
     <details className="group rounded-2xl border border-line/70 bg-surface/40 px-4 py-3 text-sm">
       <summary className="cursor-pointer text-fg-muted hover:text-fg">{c("chu_giai.tieu_de")}</summary>

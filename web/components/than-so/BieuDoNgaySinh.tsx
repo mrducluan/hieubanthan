@@ -3,43 +3,88 @@ import type { MoRong } from "@/lib/engine";
 import { cn } from "@/lib/utils";
 import { useChuThanSo } from "./chu-than-so";
 
-// Lưới 3×3 (3-6-9 / 2-5-8 / 1-4-7) + mũi tên — chỉ hiển thị dữ liệu engine.
+// Lưới 3×3 (3-6-9 / 2-5-8 / 1-4-7) + lớp mũi tên SVG trực quan nối các trục kích hoạt / trục trống.
 const O = [[3, 6, 9], [2, 5, 8], [1, 4, 7]];
+// Toạ độ tâm từng số trên lưới 3×3 (viewBox 0 0 300 300) để vẽ mũi tên nối trực tiếp qua 3 ô.
+const TAM_SO: Record<number, [number, number]> = {
+  3: [50, 50], 6: [150, 50], 9: [250, 50],
+  2: [50, 150], 5: [150, 150], 8: [250, 150],
+  1: [50, 250], 4: [150, 250], 7: [250, 250],
+};
+
+function dauCuoiMuiTen(ma: string): [[number, number], [number, number]] | null {
+  const ds = (ma.match(/[1-9]/g) ?? []).map(Number);
+  if (ds.length < 2) return null;
+  const a = TAM_SO[ds[0]!], b = TAM_SO[ds[ds.length - 1]!];
+  if (!a || !b) return null;
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+  if (len < 48) return [a, b];
+  const lui = 22;
+  return [
+    [a[0] + (dx / len) * lui, a[1] + (dy / len) * lui],
+    [b[0] - (dx / len) * lui, b[1] - (dy / len) * lui],
+  ];
+}
 
 export function BieuDoNgaySinh({ mo }: { mo: MoRong }) {
   const bd = mo.bieu_do;
   const { c } = useChuThanSo();
   return (
-    <div className="grid gap-6 md:grid-cols-[15rem_1fr]" data-testid="bieu-do">
-      <div role="table" aria-label={c("bd.aria")} className="grid gap-1.5 self-start">
-        {O.map((hang, i) => (
-          <div role="row" key={i} className="grid grid-cols-3 gap-1.5">
-            {hang.map((so, j) => {
-              const n = bd.luoi[i]?.[j] ?? 0;
-              return (
-                <div role="cell" key={so} aria-label={c("bd.o", { so: String(so), n: String(n) })}
-                  className={cn("grid aspect-square place-items-center rounded-xl text-center font-serif text-lg",
-                    n ? "border border-gold/40 bg-gold/10 text-gold" : "border border-dashed border-line text-fg-faint")}>
-                  {n ? String(so).repeat(n) : so}
-                </div>
-              );
-            })}
+    <div className="grid gap-6 md:grid-cols-[16rem_1fr]" data-testid="bieu-do">
+      <div className="self-start">
+        <div className="relative rounded-2xl border border-line/75 bg-surface/75 p-2.5 shadow-sm">
+          <div role="table" aria-label={c("bd.aria")} className="relative z-10 grid gap-2">
+            {O.map((hang, i) => (
+              <div role="row" key={i} className="grid grid-cols-3 gap-2">
+                {hang.map((so, j) => {
+                  const n = bd.luoi[i]?.[j] ?? 0;
+                  return (
+                    <div role="cell" key={so} aria-label={c("bd.o", { so: String(so), n: String(n) })}
+                      className={cn(
+                        "grid aspect-square place-items-center rounded-xl text-center font-serif text-lg font-semibold transition-all",
+                        n
+                          ? "border border-jade/55 bg-jade/12 text-jade shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"
+                          : "border border-dashed border-line/80 bg-surface-2/40 text-fg-faint",
+                      )}>
+                      {n ? String(so).repeat(n) : so}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
-        ))}
-        {bd.so_thieu.length > 0 && <p className="mt-2 text-sm text-fg-muted">{c("bd.vang", { ds: bd.so_thieu.join(", ") })}</p>}
+          {bd.mui_ten.length > 0 && (
+            <svg viewBox="0 0 300 300" className="pointer-events-none absolute inset-2.5 z-0 size-[calc(100%-1.25rem)]" aria-hidden>
+              {bd.mui_ten.map((m) => {
+                const cap = dauCuoiMuiTen(m.ma);
+                if (!cap) return null;
+                const [[x1, y1], [x2, y2]] = cap;
+                return (
+                  <line key={`${m.ma}-${m.trong}`} x1={x1} y1={y1} x2={x2} y2={y2}
+                    stroke={m.trong ? "rgb(var(--chuy))" : "rgb(var(--tot))"}
+                    strokeWidth={m.trong ? 2.5 : 3.2}
+                    strokeDasharray={m.trong ? "6 6" : undefined}
+                    strokeLinecap="round"
+                    opacity={m.trong ? 0.6 : 0.72} />
+                );
+              })}
+            </svg>
+          )}
+        </div>
+        {bd.so_thieu.length > 0 && <p className="mt-2.5 text-sm text-fg-muted">{c("bd.vang", { ds: bd.so_thieu.join(", ") })}</p>}
       </div>
       <div className="space-y-3">
         {bd.mui_ten.length === 0 && <p className="text-sm text-fg-muted">{c("bd.khong_mui_ten")}</p>}
         {bd.mui_ten.map((m) => (
-          <article key={`${m.ma}-${m.trong}`} className="rounded-xl border border-line/70 bg-bg/40 p-4">
+          <article key={`${m.ma}-${m.trong}`} className="glass-read rounded-2xl p-4">
             <div className="flex items-baseline justify-between gap-3">
               <h4 className="font-serif text-lg">{m.ten ?? m.ma}</h4>
-              <span className="text-xs text-fg-faint">{m.ma}</span>
+              <span className={cn("rounded-full border px-2 py-0.5 text-xs font-semibold", m.trong ? "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]" : "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]")}>{m.ma}</span>
             </div>
-            {m.y_nghia && <p className="mt-1 text-sm">{m.y_nghia}</p>}
+            {m.y_nghia && <p className="mt-1 text-sm text-fg-muted">{m.y_nghia}</p>}
             {m.trong
-              ? m.goi_y && <p className="mt-1 text-sm text-jade">{c("bd.goi_y")} {m.goi_y}</p>
-              : m.mat_toi && <p className="mt-1 text-sm text-cinnabar">{c("bd.mat_toi")} {m.mat_toi}</p>}
+              ? m.goi_y && <p className="mt-1.5 text-sm font-medium text-[rgb(var(--tot-chu))]">{c("bd.goi_y")} {m.goi_y}</p>
+              : m.mat_toi && <p className="mt-1.5 text-sm font-medium text-[rgb(var(--chuy-chu))]">{c("bd.mat_toi")} {m.mat_toi}</p>}
           </article>
         ))}
       </div>

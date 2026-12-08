@@ -4,11 +4,11 @@
 import { useId, type SVGProps } from "react";
 
 export const MAU_HANH: Record<string, { mau: string; sang: string }> = {
-  "Hỏa": { mau: "rgb(242 128 104)", sang: "rgb(255 205 140)" },
-  "Thủy": { mau: "rgb(126 172 255)", sang: "rgb(200 225 255)" },
-  "Mộc": { mau: "rgb(111 211 160)", sang: "rgb(200 245 210)" },
-  "Kim": { mau: "rgb(214 211 230)", sang: "rgb(255 255 255)" },
-  "Thổ": { mau: "rgb(233 196 106)", sang: "rgb(255 236 180)" },
+  "Hỏa": { mau: "var(--hanh-hoa, rgb(251 113 133))", sang: "var(--hanh-hoa-s, rgb(255 205 140))" },
+  "Thủy": { mau: "var(--hanh-thuy, rgb(126 172 255))", sang: "var(--hanh-thuy-s, rgb(200 225 255))" },
+  "Mộc": { mau: "var(--hanh-moc, rgb(45 212 191))", sang: "var(--hanh-moc-s, rgb(167 243 208))" },
+  "Kim": { mau: "var(--hanh-kim, rgb(214 221 235))", sang: "var(--hanh-kim-s, rgb(255 255 255))" },
+  "Thổ": { mau: "var(--hanh-tho, rgb(251 191 36))", sang: "var(--hanh-tho-s, rgb(254 240 138))" },
 };
 
 type P = { hanh: string; co?: number; x?: number; y?: number; dong?: boolean; mo?: number } & Omit<SVGProps<SVGGElement>, "x" | "y">;

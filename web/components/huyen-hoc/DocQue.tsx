@@ -137,7 +137,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               </span>
             )}
             {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ten && (
-              <span className="rounded-full border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] px-2.5 py-0.5 text-xs font-medium text-[#f0b35c]">
+              <span className="rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-2.5 py-0.5 text-xs font-medium text-[rgb(var(--chuy-chu))]">
                 {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.ten}
               </span>
             )}
@@ -161,15 +161,15 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
             return (
               <div className={cn("mt-3 grid gap-3", tot.length && luuY.length && "sm:grid-cols-2")}>
                 {tot.length > 0 && (
-                  <div className="rounded-xl border border-jade/35 bg-jade/10 p-3 text-xs leading-relaxed text-fg">
-                    <p className="font-semibold text-jade">{c("dq.lh_thuan_loi")}</p>
-                    {tot.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-jade/20 pt-1.5" : "mt-1")}>{x}</p>)}
+                  <div className="the-tot rounded-xl border p-3 text-xs leading-relaxed text-fg">
+                    <p className="font-semibold text-[rgb(var(--tot-chu))]">{c("dq.lh_thuan_loi")}</p>
+                    {tot.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-line/50 pt-1.5" : "mt-1")}>{x}</p>)}
                   </div>
                 )}
                 {luuY.length > 0 && (
-                  <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed text-fg">
-                    <p className="font-semibold text-[#f0b35c]">{c("dq.lh_nen_chu_y")}</p>
-                    {luuY.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-[rgb(245_170_80/0.2)] pt-1.5" : "mt-1")}>{x}</p>)}
+                  <div className="the-chuy rounded-xl border p-3 text-xs leading-relaxed text-fg">
+                    <p className="font-semibold text-[rgb(var(--chuy-chu))]">{c("dq.lh_nen_chu_y")}</p>
+                    {luuY.map((x, i) => <p key={i} className={cn("text-fg-muted", i ? "mt-1.5 border-t border-line/50 pt-1.5" : "mt-1")}>{x}</p>)}
                   </div>
                 )}
               </div>

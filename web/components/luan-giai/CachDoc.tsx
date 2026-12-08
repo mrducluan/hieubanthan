@@ -161,7 +161,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
         <p className="mt-1.5 flex flex-wrap gap-1.5 print:hidden" data-testid="cach-doc-phai">
           {tenPhai.map(({ nhan, chieu }) => (
             <span key={nhan} data-chieu={chieu} className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs",
-              chieu === "dan_ky_hon" ? "border-amber-500/40 text-amber-300" : chieu === "cung_chieu" ? "border-jade/40 text-jade" : "border-line text-fg-muted")}>
+              chieu === "dan_ky_hon" ? "border-gold/45 text-gold" : chieu === "cung_chieu" ? "border-jade/40 text-jade" : "border-line text-fg-muted")}>
               {chieu && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />}
               {nhan}{chieu && <span className="opacity-85">· {c(`cd2.${chieu}_ngan`)}</span>}
             </span>
@@ -222,7 +222,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
               ...(t.sach?.han ? [{ han: t.sach.han, am: t.sach.am ?? null, sach: null }] : []),
               ...(t.trich?.han ? [{ han: t.trich.han, am: null, sach: t.trich.sach }] : []),
             ];
-            const vienHuong = t.so_voi_muc === "dan_ky_hon" ? "border-l-[3px] border-l-amber-500/60"
+            const vienHuong = t.so_voi_muc === "dan_ky_hon" ? "border-l-[3px] border-l-gold/60"
               : t.so_voi_muc === "cung_chieu" ? "border-l-[3px] border-l-jade/60" : "";
             return (
               <li key={t.ma_mau} className={cn("rounded-xl border border-line/70 bg-surface/40 px-3.5 py-3", vienHuong, t.xem_lai && "opacity-70")}
@@ -231,7 +231,7 @@ export function CachDoc({ cd, gnk, chuong, moDun, thuatNgu }: {
                   <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">{t.nhan}</span>
                   {t.so_voi_muc && (
                     <span data-testid="cach-doc-so-voi" className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs",
-                      t.so_voi_muc === "cung_chieu" ? "bg-jade/10 text-jade" : t.so_voi_muc === "dan_ky_hon" ? "bg-amber-500/10 text-amber-300" : "bg-surface text-fg-muted")}>
+                      t.so_voi_muc === "cung_chieu" ? "bg-jade/10 text-jade" : t.so_voi_muc === "dan_ky_hon" ? "bg-gold/10 text-gold" : "bg-surface text-fg-muted")}>
                       <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />
                       {c(`cd2.${t.so_voi_muc}`)}
                     </span>

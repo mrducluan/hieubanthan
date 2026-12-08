@@ -3,6 +3,7 @@
 // thành phần mã nguồn mở + giấy phép giữ nội bộ ở docs/NGUON-MO.md (giấy phép MIT không bắt buộc công bố khi chỉ chạy
 // trên máy chủ, nhưng vẫn giữ ghi công trong repo).
 import type { Metadata } from "next";
+import { LogoMxh } from "@/components/khung/LogoMxh";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
@@ -104,7 +105,7 @@ export default async function GioiThieu() {
               <p>Kênh chính thức của Hiểu Bản Thân:</p>
               <ul>
                 {vh.mangXaHoi.map((m) => (
-                  <li key={m.url}><a href={m.url} rel="me noopener" className="underline">{m.ten}</a></li>
+                  <li key={m.url}><a href={m.url} rel="me noopener" className="inline-flex items-center gap-2 underline"><LogoMxh ten={m.ten} className="size-4 shrink-0" />{m.ten}</a></li>
                 ))}
               </ul>
             </>

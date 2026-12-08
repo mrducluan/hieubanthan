@@ -102,8 +102,8 @@ export function TheNguHanhGuongMat({
             </div>
           )}
           {nb.mat_tieu_cuc_can_chu_y && (
-            <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-[#f0b35c]">{en ? "Things to watch" : "Nên chú ý"}</p>
+            <div className="the-chuy rounded-xl border p-3 text-xs leading-relaxed">
+              <p className="font-semibold text-[rgb(var(--chuy-chu))]">{en ? "Things to watch" : "Nên chú ý"}</p>
               <p className="mt-1 text-fg-muted">{nb.mat_tieu_cuc_can_chu_y}</p>
             </div>
           )}
@@ -164,8 +164,8 @@ export function TheDangBanTayFuzzy({ bridge }: { bridge?: FuzzyTayBridge | null 
             </div>
           )}
           {dt.mat_tieu_cuc_can_chu_y && (
-            <div className="rounded-xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-[#f0b35c]">Nên chú ý</p>
+            <div className="the-chuy rounded-xl border p-3 text-xs leading-relaxed">
+              <p className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý</p>
               <p className="mt-1 text-fg-muted">{dt.mat_tieu_cuc_can_chu_y}</p>
             </div>
           )}
