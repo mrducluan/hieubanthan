@@ -325,9 +325,9 @@ export function HomNay() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenGoi(hoSo)}, hôm nay là</>}</p>
-                <h2 className="mt-1 text-2xl">{h("the.ngay_cn")}<span className="text-gold" data-testid="so-ngay-ca-nhan">{the.ngay_ca_nhan.so}</span></h2>
+                <h2 className="mt-1 text-2xl">{h("the.ngay_cn")}<span className="chu-sao font-semibold" data-testid="so-ngay-ca-nhan">{the.ngay_ca_nhan.so}</span></h2>
               </div>
-              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-4xl text-gold" aria-hidden>{the.ngay_ca_nhan.so}</span>
+              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-4xl font-semibold" aria-hidden><span className="chu-sao">{the.ngay_ca_nhan.so}</span></span>
             </div>
             {/* Câu ghép (ngày cá nhân + tháng + lịch) là câu chính; engine cũ chưa có thì hiện nghĩa ngày như trước. */}
             {the.tom_lai

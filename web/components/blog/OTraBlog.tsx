@@ -67,7 +67,7 @@ async function tra(loai: LoaiOTra, d: DauVao, namXem: number): Promise<KetQua> {
     const r = await postJson<{ duong_doi: number }>("/api/thanso/chu-ky",
       { ngay: d.ngay, thang: d.thang, nam: d.nam, tu_nam: namXem, den_nam: namXem, quy_uoc_duong_doi: docQuyUocDD() });
     return {
-      diem: <span className={`${O_DIEM} font-serif text-5xl text-gold`} aria-hidden>{r.duong_doi}</span>,
+      diem: <span className={`${O_DIEM} font-serif text-5xl font-semibold`} aria-hidden><span className="chu-sao">{r.duong_doi}</span></span>,
       dong: `Số chủ đạo (đường đời) của bạn là ${r.duong_doi} — con số nói về hướng đi lớn của cả đời.`,
       chinh: { nhan: `Đọc số chủ đạo ${r.duong_doi}`, duong: `/than-so/y-nghia-so/so-${r.duong_doi}` },
       them: { nhan: "Xem đủ bốn con số", duong: "/than-so" },

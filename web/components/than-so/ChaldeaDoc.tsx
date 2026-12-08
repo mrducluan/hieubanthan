@@ -68,7 +68,7 @@ function TheSo({ s }: { s: SoChaldea }) {
           <h3 className="text-xl">{s.ten}{s.ten_goi ? <span className="text-fg-muted"> · “{s.ten_goi}”</span> : null}</h3>
           <p className="mt-1 text-xs text-fg-muted">{s.mo_ta}</p>
         </div>
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-3xl text-gold" aria-label={c("ch.so_goc", { so: String(s.goc) })}>{s.goc}</span>
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-3xl font-semibold" aria-label={c("ch.so_goc", { so: String(s.goc) })}><span className="chu-sao">{s.goc}</span></span>
       </div>
       <KhoiLop loai="tinh">
         <p className="break-words font-mono text-xs leading-relaxed text-fg-muted">{s.cach_tinh}</p>

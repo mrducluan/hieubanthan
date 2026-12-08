@@ -86,7 +86,7 @@ export function HaiNguoiHomNay({ hoSo, ngay }: { hoSo: HoSo; ngay: string }) {
                 {[{ nhan: "Bạn", ...kq.ban }, { nhan: "Người ấy", ...kq.nguoi_kia }].map((x) => (
                   <div key={x.nhan} className="rounded-xl border border-line/70 bg-bg/40 p-3 text-center">
                     <p className="text-xs text-fg-muted">{x.nhan} · ngày cá nhân</p>
-                    <p className="font-serif text-4xl leading-tight text-gold">{x.so}</p>
+                    <p className="chu-sao font-serif text-4xl font-semibold leading-tight">{x.so}</p>
                     <p className="text-xs text-fg-muted">{x.nghia}</p>
                   </div>
                 ))}

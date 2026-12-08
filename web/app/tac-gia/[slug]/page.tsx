@@ -106,7 +106,7 @@ export default async function Page({ params }: Props) {
             {the.map((x) => (
               <div key={x.nhan} className="glass rounded-2xl p-4">
                 <dt className="text-xs text-fg-faint">{x.nhan}</dt>
-                <dd className="mt-1 font-serif text-3xl text-gold">{x.so}</dd>
+                <dd className="chu-sao mt-1 font-serif text-3xl font-semibold">{x.so}</dd>
               </div>
             ))}
           </dl>
