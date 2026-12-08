@@ -90,7 +90,7 @@ export const CHU_TAROT_UI = {
   "xao.tieu_de": m(B, "Nhấn giữ để xáo bài", "Hold to shuffle"),
   "xao.mo_ta": m(B, "Giữ nút ít nhất một giây, trong lúc giữ cứ rê nhẹ ngón tay hoặc chuột. Nhịp tay của bạn thành hạt giống xáo bài — chỉ một chuỗi băm rời máy, không phải toạ độ.",
     "Hold the button for at least a second and move your finger or mouse a little. The rhythm of your hand becomes the shuffle seed — only a hash leaves your device, never coordinates."),
-  "xao.nguoc": m(B, "Dùng lá ngược (lối Waite). Bỏ chọn → đọc theo lá bên cạnh (lối Marseille / Thoth).", "Use reversed cards (Waite). Untick to read by neighbouring cards instead (Marseille / Thoth)."),
+  "xao.nguoc": m(B, "Dùng lá ngược (lối Waite). Bỏ chọn → đọc theo lá bên cạnh (lối Marseille / Thoth).", "Use reversed cards (Waite). Untick to read by neighboring cards instead (Marseille / Thoth)."),
   "xao.dang": m(B, "Đang xáo…", "Shuffling…"),
   "xao.giu": m(B, "Giữ… rê nhẹ tay", "Hold… move gently"),
   "xao.nhan": m(B, "Nhấn giữ để xáo", "Hold to shuffle"),

@@ -1,15 +1,13 @@
-// GET /og/huy-hieu?ma=chuoi_7[&tu=hh.…][&khung=doc] — thẻ chia sẻ huy hiệu (SAO-HH, khâu MỜI). Concept "một vì sao được
-// thắp": huy chương vàng giữa trời đêm, ngôi sao năm cánh trong vòng nguyệt quế, các tia sáng toả ra. CHỈ mã huy hiệu
-// (danh mục công khai, không tên, không ngày đạt) → không cần ký mã (docs/THE-CHIA-SE.md). Mã lạ → ảnh mời chung, vẫn có
-// QR. 1200×630 (xem trước link) · 1080×1350 (tải về, đăng story).
+// GET /og/huy-hieu?ma=chuoi_7[&tu=hh.…][&khung=doc][&lang=en] — thẻ chia sẻ huy hiệu.
 import { ImageResponse } from "next/og";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { DANH_MUC, duongTheHuyHieu, laMaHuyHieu, THE_HUY_HIEU } from "@/lib/huy-hieu";
 import { GOC_QR, MAU_TU } from "@/lib/the-chia-se";
+import { DANH_MUC_HH_EN } from "@/lib/chu/tai-khoan";
+import { THE_HUY_HIEU_EN } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
-/** Huy chương: tia sáng, vòng nguyệt quế, đĩa vàng, sao năm cánh. Gọi như hàm (satori không nhận fragment trong svg). */
 function huyChuong(cx: number, cy: number, r: number) {
   const tia = Array.from({ length: 16 }, (_, i) => {
     const g = (i / 16) * Math.PI * 2, dai = i % 2 ? 1.55 : 1.8;
@@ -38,6 +36,8 @@ function huyChuong(cx: number, cy: number, r: number) {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const maTho = url.searchParams.get("ma") ?? "";
   const ma = laMaHuyHieu(maTho) ? maTho : null;
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -46,24 +46,26 @@ export async function GET(req: Request) {
   const fonts = await napPhong();
   const tuThamSo = url.searchParams.get("tu") ?? "";
   const tu = MAU_TU.test(tuThamSo) ? tuThamSo : null;
-  const qr = `${GOC_QR}${ma ? duongTheHuyHieu(ma) : "/"}${tu ? `?tu=${tu}` : ""}`;
+  const duong = ma ? (en ? `/en/card/huy-hieu/${ma.replace(/_/g, "-")}` : duongTheHuyHieu(ma)) : (en ? "/en" : "/");
+  const qr = `${GOC_QR}${duong}${tu ? `?tu=${tu}` : ""}`;
   const sao = saoRai(bam(`hh${ma ?? ""}`), doc ? 90 : 70, W, H);
-  const the = ma ? THE_HUY_HIEU[ma] : null;
+  const the = ma ? (en ? THE_HUY_HIEU_EN[ma] : THE_HUY_HIEU[ma]) : null;
+  const tenHh = ma ? (en ? DANH_MUC_HH_EN[ma].ten : DANH_MUC[ma].ten) : (en ? "Your personal milestones" : "Những dấu mốc của riêng bạn");
   const hc = doc ? { cx: W / 2, cy: 290, r: 130 } : { cx: 930, cy: 285, r: 125 };
 
   const chu = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: doc ? "center" : "flex-start", textAlign: doc ? "center" : "left" }}>
       <div style={{ display: "flex", fontSize: doc ? 30 : 22, letterSpacing: 6, color: MAU.vang, textTransform: "uppercase" }}>
-        {ma ? "Một dấu mốc mới" : "Huy hiệu Hiểu Bản Thân"}
+        {en ? (ma ? "A new milestone" : "Hieuban Badges") : (ma ? "Một dấu mốc mới" : "Huy hiệu Hiểu Bản Thân")}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 84 : 64, marginTop: doc ? 18 : 12, fontFamily: "Serif", lineHeight: 1.08, maxWidth: doc ? 940 : 640 }}>
-        {ma ? DANH_MUC[ma].ten : "Những dấu mốc của riêng bạn"}
+        {tenHh}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 34 : 26, marginTop: doc ? 24 : 18, color: MAU.mo2, maxWidth: doc ? 900 : 620, lineHeight: 1.35 }}>
-        {the ? the.cau : "Ghé mỗi ngày, rủ bạn bè, giữ lời hẹn với chính mình."}
+        {the ? the.cau : (en ? "Check in daily, invite friends, and keep small promises to yourself." : "Ghé mỗi ngày, rủ bạn bè, giữ lời hẹn với chính mình.")}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 34 : 24, marginTop: doc ? 30 : 22, color: MAU.chu, maxWidth: doc ? 900 : 620 }}>
-        {the ? the.moi : "Bắt đầu từ bốn con số của bạn — miễn phí."}
+        {the ? the.moi : (en ? "Start with your four core numbers — free." : "Bắt đầu từ bốn con số của bạn — miễn phí.")}
       </div>
     </div>
   );
@@ -85,12 +87,12 @@ export async function GET(req: Request) {
 
         {doc ? (
           <div style={{ display: "flex", position: "absolute", top: H - 56 - 190 - 60, left: 0, width: W, justifyContent: "center" }}>
-            <ChanQr url={qr} canh={190} loiMoi="Quét để bắt đầu hành trình của bạn" doc />
+            <ChanQr url={qr} canh={190} loiMoi={en ? "Scan to start your own profile" : "Quét để bắt đầu hành trình của bạn"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ display: "flex", position: "absolute", top: H - 22 - 120, left: 64, width: W - 64 - 30, justifyContent: "space-between", alignItems: "flex-end" }}>
-            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>Hiểu Bản Thân · Huy hiệu</div>
-            <ChanQr url={qr} canh={120} loiMoi="Quét để bắt đầu hành trình của bạn" />
+            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>{en ? "Hieuban · Badges" : "Hiểu Bản Thân · Huy hiệu"}</div>
+            <ChanQr url={qr} canh={120} loiMoi={en ? "Scan to start your own profile" : "Quét để bắt đầu hành trình của bạn"} lang={lang} />
           </div>
         )}
       </div>

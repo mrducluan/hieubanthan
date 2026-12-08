@@ -57,7 +57,7 @@ export const CHU_TU_VI_UI = {
   "khoi.phi_hoa.tieu_de": m(T, "Đường bay tứ hoá", "Flying Four Transformations"),
   "khoi.phi_hoa.mo_ta": m(T, "Can của từng cung hoá Lộc, Quyền, Khoa, Kỵ bay đến đâu trên lá số — những đường đáng để ý nhất.", "Where each palace's stem sends its Lu, Quan, Ke and Ji transformations on your chart — the paths most worth noticing."),
   "khoi.nhip.tieu_de": m(T, "3 tháng tới", "The next 3 months"),
-  "khoi.nhip.mo_ta": m(T, "Nhịp từng tháng âm lịch sắp tới: thuận, bình hay cần thận trọng — kèm lý do, gợi ý và câu tự soi.", "The rhythm of each coming lunar month — favourable, steady or go carefully — with the reasons, suggestions and a question to reflect on."),
+  "khoi.nhip.mo_ta": m(T, "Nhịp từng tháng âm lịch sắp tới: thuận, bình hay cần thận trọng — kèm lý do, gợi ý và câu tự soi.", "The rhythm of each coming lunar month — favorable, steady or go carefully — with the reasons, suggestions and a question to reflect on."),
   "khoi.dinh_gio.tieu_de": m(T, "Định giờ sinh", "Find your birth hour"),
   "khoi.dinh_gio.mo_ta_khong": m(T, "Chưa biết giờ sinh? Đối chiếu đủ 12 canh giờ với những năm bạn nhớ rõ.", "Don't know your birth time? Compare all 12 two-hour periods with years you remember clearly."),
   "khoi.dinh_gio.mo_ta": m(T, "Không chắc giờ sinh? So lá số giờ trước, giờ đã nhập và giờ sau với những năm bạn nhớ rõ.", "Not sure of your birth time? Compare the chart for the hour before, the hour you entered and the hour after with years you remember clearly."),
@@ -90,10 +90,10 @@ export const CHU_TU_VI_UI = {
     "The main stars and the Four Transformations have been checked independently; Xun and Jie follow the Vietnamese method; a few minor stars specific to the Vietnamese method are still being added."),
   // ---- chú giải "Cách đọc lá số"
   "chu_giai.tieu_de": m(T, "Cách đọc lá số", "How to read the chart"),
-  "chu_giai.mau": m(T, "Màu sao theo ngũ hành:", "Star colour by element:"),
+  "chu_giai.mau": m(T, "Màu sao theo ngũ hành:", "Star color by element:"),
   "chu_giai.do_sang": m(T, "Độ sáng:", "Brightness:"),
   "chu_giai.do_sang_chu": m(T, " (M) miếu · (V) vượng · (Đ) đắc · (L) lợi · (B) bình/bất · (H) hãm. Mặc định theo bảng Nam phái (sách Tử vi Việt) cho 14 chính tinh; chuyển \"Phái Trung\" để xem bảng Trung Hoa (có cả phụ tinh).",
-    " (M) temple, brightest · (W) prosperous · (D) favourable · (L) beneficial · (P) neutral · (B) unfavourable · (X) fallen, dimmest — the letters are the pinyin initials of the Chinese terms. By default the 14 main stars follow the Vietnamese (Southern school) table; switch to \"Chinese school\" to see the Chinese table (which also rates the minor stars)."),
+    " (M) temple, brightest · (W) prosperous · (D) favorable · (L) beneficial · (P) neutral · (B) unfavorable · (X) fallen, dimmest — the letters are the pinyin initials of the Chinese terms. By default the 14 main stars follow the Vietnamese (Southern school) table; switch to \"Chinese school\" to see the Chinese table (which also rates the minor stars)."),
   "chu_giai.cot": m(T, "Hai cột phụ tinh:", "Two columns of minor stars:"),
   "chu_giai.cot_chu": m(T, " trái là cát tinh và Hoá Lộc/Quyền/Khoa; phải là sát tinh, Hoá Kỵ và sao khác.", " on the left, helpful stars and Hua Lu / Quan / Ke; on the right, harsh stars, Hua Ji and other stars."),
   "chu_giai.tam_phuong": m(T, "Tam phương tứ chính:", "Triad and opposite palace:"),
@@ -147,11 +147,11 @@ export const CHU_TU_VI_UI = {
   "ls.tru_ngay": m(LS, "Ngày", "Day"),
   "ls.tru_gio": m(LS, "Giờ", "Hour"),
   // Bản Anh: chữ đầu pinyin của độ sáng (廟 Miao · 旺 Wang · 得 De · 利 Li · 平 Ping · 不 Bu · 陷 Xian) — không trùng nhau
-  // (chữ đầu tên Anh trùng: Favourable / Fallen); dòng chú giải ls.chu_giai_ds in ngay trên lá số bản Anh.
+  // (chữ đầu tên Anh trùng: Favorable / Fallen); dòng chú giải ls.chu_giai_ds in ngay trên lá số bản Anh.
   "tat.mieu": m(LS, "M", "M"), "tat.vuong": m(LS, "V", "W"), "tat.dac": m(LS, "Đ", "D"), "tat.loi": m(LS, "L", "L"),
   "tat.binh": m(LS, "B", "P"), "tat.bat": m(LS, "B", "B"), "tat.ham": m(LS, "H", "X"),
-  "ls.chu_giai_ds_1": m(LS, "Độ sáng: (M) miếu · (V) vượng · (Đ) đắc · (L) lợi", "Brightness: M temple · W prosperous · D favourable · L beneficial"),
-  "ls.chu_giai_ds_2": m(LS, "(B) bình/bất · (H) hãm", "P neutral · B unfavourable · X fallen"),
+  "ls.chu_giai_ds_1": m(LS, "Độ sáng: (M) miếu · (V) vượng · (Đ) đắc · (L) lợi", "Brightness: M temple · W prosperous · D favorable · L beneficial"),
+  "ls.chu_giai_ds_2": m(LS, "(B) bình/bất · (H) hãm", "P neutral · B unfavorable · X fallen"),
 
   // ---------------------------------------------------------------- khung lá số điện thoại (KhungLaSo.tsx)
   "khung.phong_goi_y": m(LS, "Vuốt ngang để xem trọn lá số · chạm một cung để xem chi tiết.", "Swipe sideways to see the whole chart · tap a palace for details."),
@@ -233,7 +233,7 @@ export const CHU_TU_VI_UI = {
   "phai.nam_phai": m(PH, "Nam phái", "Vietnamese"),
   "phai.phai_trung": m(PH, "Phái Trung", "Chinese"),
   "phai.ds_goi_y": m(PH, "Bảng miếu/vượng/đắc/hãm và tên vòng Thái Tuế (Việt: Thái Tuế, Thiếu Dương, Tử Phù…; Trung: Tuế Kiện, Hối Khí, Tiểu Hao…). Vị trí sao không đổi.",
-    "The brightness table (temple, prosperous, favourable, fallen…) and the names in the Tai Sui ring differ between the two traditions. Star positions do not change."),
+    "The brightness table (temple, prosperous, favorable, fallen…) and the names in the Tai Sui ring differ between the two traditions. Star positions do not change."),
   "phai.hl": m(PH, "Hoả Tinh, Linh Tinh", "Huo Xing and Ling Xing"),
   "phai.hl_nhan": m(PH, "Cách an Hoả Tinh, Linh Tinh", "How Huo Xing and Ling Xing are placed"),
   "phai.loi_viet": m(PH, "Lối Việt", "Vietnamese"),
@@ -517,7 +517,7 @@ export const CHU_TU_VI_UI = {
   "nb.nen_lam": m(NB, "Nên làm", "Try this"),
   "nb.goi_y": m(NB, "Gợi ý cho tháng", "A suggestion for the month"),
   "nb.ba_thang": m(NB, "Ba tháng âm lịch tới", "The next three lunar months"),
-  "nb.truc_thuan": m(NB, "Thuận", "Favourable"),
+  "nb.truc_thuan": m(NB, "Thuận", "Favorable"),
   "nb.truc_binh": m(NB, "Bình", "Steady"),
   "nb.truc_can_than": m(NB, "Thận trọng", "Go carefully"),
   "nb.aria_bieu_do": m(NB, "Nhịp ba tháng — {mo_ta}", "Rhythm of the next three months — {mo_ta}"),
@@ -602,7 +602,7 @@ export const CHU_TU_VI_UI = {
   "bd.chuoi.lck": m(BD, "Lộc chuyển Kỵ", "Lu-to-Ji chain"),
   "bd.chuoi.nen_lam": m(BD, "Gợi ý giữ nhịp:", "Pacing tip:"),
   "bd.chu_giai_banh_xe": m(BD, "Ngọ ở đỉnh (Nam), Tý ở đáy (Bắc). Tam giác vàng nối cung đang chọn với hai cung tam hợp; đường đứt nối cung đối diện. Vạch màu vành ngoài là mức mười năm tới: xanh thuận lợi · xám cân bằng · hổ phách cần lưu ý.",
-    "Wu sits at the top (South) and Zi at the bottom (North). The gold triangle links the selected palace with its triad; the dashed line points to the opposite palace. Outer coloured ticks show the next ten years: green favourable · grey balanced · amber needs care."),
+    "Wu sits at the top (South) and Zi at the bottom (North). The gold triangle links the selected palace with its triad; the dashed line points to the opposite palace. Outer colored ticks show the next ten years: green favorable · gray balanced · amber needs care."),
   "bd.chu_giai_bay": m(BD, "Đường xanh ngọc: Hoá Lộc · vàng: Hoá Quyền · lam: Hoá Khoa · nét đứt hổ phách: Hoá Kỵ. Ký hiệu ① → ② là chuỗi chuyển tiếp qua hai chặng.",
     "Jade arc: Hua Lu · gold: Hua Quan · blue: Hua Ke · dashed amber: Hua Ji. ① → ② marks a two-step chain across palaces."),
 
@@ -632,7 +632,7 @@ export const CHU_TU_VI_UI = {
   "gs.thang_day": m(T, "Tháng {so} ÂL", "Month {so}"),
   "gs.thang_mang": m(T, "rơi vào cung {cung}", "falls in the {cung} palace"),
   "gs.thang_dang_di": m(T, "Chấm xanh: tháng đang đi. Chạm một tháng để xem tháng ấy nói về chuyện gì.", "Blue dot: the current month. Tap a month to see what it is about."),
-  "gs.thang_ghi_chu": m(T, "Dải này cho biết mỗi tháng xoay quanh mảng nào, chưa nói tháng ấy thuận hay cần lưu ý. Mức của từng tháng và việc nên làm nằm ở", "This strip shows which area each month centres on, not whether it is favourable."),
+  "gs.thang_ghi_chu": m(T, "Dải này cho biết mỗi tháng xoay quanh mảng nào, chưa nói tháng ấy thuận hay cần lưu ý. Mức của từng tháng và việc nên làm nằm ở", "This strip shows which area each month centers on, not whether it is favorable."),
   "gs.thang_mo_chuong": m(T, "chương Năm nay & 3 tháng tới →", "This year & next 3 months →"),
   "gs.chi_tiet_thang": m(T, "Chi tiết tháng ↓", "Month details ↓"),
   "gs.radar_tieu_de": m(T, "Bản đồ cân bằng 6 mảng đời sống", "6-Area Life Balance Map"),

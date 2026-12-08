@@ -5,14 +5,18 @@ import { Compass, Dices } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CongCoVanTamTai } from "./CongCoVanTamTai";
 import { SuVuTucThoi } from "./SuVuTucThoi";
-import { CHU_SU_VU } from "@/lib/chu/co-van-su-vu";
+import { chuSuVu } from "@/lib/chu/co-van-su-vu";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 export function KhungTrangCoVan() {
   const [tab, setTab] = useState<"tam_tai" | "su_vu">("tam_tai");
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const c = chuSuVu(ngonNgu);
 
   return (
     <div className="space-y-6" data-testid="khung-trang-co-van">
-      <div className="flex flex-wrap gap-2 border-b border-line/70 pb-3" role="tablist" aria-label="Chọn tầng cố vấn">
+      <div className="flex flex-wrap gap-2 border-b border-line/70 pb-3" role="tablist" aria-label={en ? "Select advisor mode" : "Chọn tầng cố vấn"}>
         <button
           type="button"
           role="tab"
@@ -24,7 +28,7 @@ export function KhungTrangCoVan() {
             tab === "tam_tai" ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg",
           )}
         >
-          <Compass className="size-4" aria-hidden /> Quyết định dài hạn
+          <Compass className="size-4" aria-hidden /> {en ? "Major decisions" : "Quyết định dài hạn"}
         </button>
         <button
           type="button"
@@ -37,7 +41,7 @@ export function KhungTrangCoVan() {
             tab === "su_vu" ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg",
           )}
         >
-          <Dices className="size-4" aria-hidden /> {CHU_SU_VU.tab}
+          <Dices className="size-4" aria-hidden /> {c.tab}
         </button>
       </div>
 

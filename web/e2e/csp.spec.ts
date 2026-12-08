@@ -11,10 +11,12 @@ function ghiViPham(page: Page): string[] {
 }
 
 test("Q-I3 phân vùng thuần: allowlist trang công khai, loại trừ /goi-xem & trang theo giờ/ngày, bypass cookie đăng nhập / nháp / ?kw=", () => {
-  for (const ok of ["/", "/than-so", "/tu-vi", "/than-so/y-nghia-so/so-7", "/phong-thuy/huong-hop-tuoi/cung-kham-bac", "/hop-doi", "/hop-doi/cap-so/so-chu-dao-1-va-2", "/quan-ly-nhan-su", "/tu-dien"]) {
+  for (const ok of ["/", "/than-so", "/tu-vi", "/than-so/y-nghia-so/so-7", "/phong-thuy/huong-hop-tuoi/cung-kham-bac", "/hop-doi", "/hop-doi/cap-so/so-chu-dao-1-va-2", "/quan-ly-nhan-su", "/tu-dien", "/en/numerology/life-path/7", "/en/bazi/ten-gods/friend", "/en/tarot/cards/the-fool", "/en/glossary", "/en/privacy"]) {
     expect(laDuongCongKhaiCache(ok), ok).toBe(true);
     expect(coTheCacheCongKhai({ method: "GET", pathname: ok, search: "", cookieNames: [] }), ok).toBe(true);
   }
+  // Trình duyệt chỉ-tiếng-Anh trên trang KB /en/* vẫn được cache Edge.
+  expect(coTheCacheCongKhai({ method: "GET", pathname: "/en/bazi/ten-gods/friend", search: "", cookieNames: [], acceptLanguage: "en-US,en;q=0.9" })).toBe(true);
   for (const no of ["/quan-tri", "/quan-tri/cai-dat", "/tai-khoan", "/nap-sao", "/hoi-vien", "/ban-than", "/goi-xem", "/hom-nay", "/xem-ngay-tot", "/ky-mon", "/thoi-gian-toi", "/hoi-chuyen-gia", "/dang-nhap", "/hop-doi/abc123", "/quan-ly-nhan-su/moi", "/en", "/en/numerology"]) {
     expect(laDuongCongKhaiCache(no), no).toBe(false);
     expect(coTheCacheCongKhai({ method: "GET", pathname: no, search: "", cookieNames: [] }), no).toBe(false);
@@ -63,11 +65,31 @@ test("Trang công khai: nonce ổn định theo đường dẫn, script Next man
   for (const [duong, headers] of [
     ["/than-so/y-nghia-so/so-7", { cookie: "sb-test-auth-token=1" }],
     ["/than-so?kw=ngay-sinh", {}],
+    ["/en/bazi/ten-gods/friend", { cookie: "sb-test-auth-token=1" }],
+    ["/en/glossary?kw=bazi", {}],
   ] as const) {
     const r = await request.get(duong, { headers });
     expect(r.headers()["x-hbt-cache-zone"], duong).toBe("public-bypass");
     expect(r.headers()["vercel-cdn-cache-control"], duong).toBe("private, no-store");
     expect(r.headers()["content-security-policy"] ?? "", duong).toContain("'strict-dynamic'");
+  }
+  // Cụm kiến thức tĩnh /en/* (rewrite 2 lượt qua proxy HMAC): public-edge, nonce ổn định, không Vary: Accept-Language.
+  for (const duong of ["/en/bazi/ten-gods/friend", "/en/tarot/cards/the-fool", "/en/glossary"]) {
+    const r = await request.get(duong, { headers: { "accept-language": "en-US,en;q=0.9" } });
+    expect(r.status(), duong).toBe(200);
+    expect(r.headers()["x-hbt-cache-zone"], duong).toBe("public-edge");
+    expect(r.headers()["vercel-cdn-cache-control"], duong).toMatch(/^public, s-maxage=\d+/);
+    expect(r.headers()["content-language"], duong).toBe("en");
+    expect((r.headers()["vary"] ?? "").toLowerCase(), duong).not.toContain("accept-language");
+    const csp = r.headers()["content-security-policy"] ?? "";
+    const nonce = /'nonce-([A-Za-z0-9+/=]+)'/.exec(csp)?.[1];
+    expect(nonce, duong).toBeTruthy();
+    const r2 = await request.get(duong, { headers: { cookie: "sb-test-auth-token=1", "accept-language": "en-GB,en;q=0.9" } });
+    expect(r2.headers()["content-security-policy"], duong).toContain(`'nonce-${nonce}'`);
+    const html = await r.text();
+    const scripts = [...html.matchAll(/<script(?![^>]*application\/ld\+json)([^>]*)>/g)].map((m) => m[1]!);
+    expect(scripts.length, duong).toBeGreaterThan(0);
+    for (const s of scripts) expect(s, duong).toContain(`nonce="${nonce}"`);
   }
 });
 

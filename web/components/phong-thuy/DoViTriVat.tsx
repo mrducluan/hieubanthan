@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Compass, Crosshair, ImagePlus, Layers, Minus, Plus, RotateCw, Ruler, Sun, Trash2, Undo2, X } from "lucide-react";
 import Link from "@/components/khung/Lien";
+import { useDuong } from "@/components/khung/NgonNgu";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { KetQuaTamYeu, SachTamYeu, type TamYeuRes } from "@/components/phong-thuy/TamYeuCuaChuBep";
 import { KetQuaNhieuLop, type NhieuLopRes } from "@/components/phong-thuy/NhaNhieuLop";
@@ -191,6 +192,7 @@ const hetKhongDau = (s: string) => !/[àáạảãâầấậẩẫăằắặ�
 
 export function DoViTriVat({ sinh }: { sinh?: { birth_date: string; gender: "nam" | "nu"; moc_nam?: string } | null }) {
   const { c, en } = useChuPT();
+  const duongTheoNgonNgu = useDuong();
   const hoSo = useHoSoNha();
   const huongNha = hoSo?.huong_do ?? null;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -1560,7 +1562,7 @@ export function DoViTriVat({ sinh }: { sinh?: { birth_date: string; gender: "nam
                         </button>
                         {g.nen_xu_ly_truoc && <span className="rounded-full border border-gold/50 px-2 py-0.5 text-gold" data-testid={`vi-tri-gy-truoc-${g.ma}`}>{c("dv.gy.truoc")}</span>}
                         {typeof g.trang === "string" && g.trang.startsWith("/") && !g.trang.startsWith("//") && (
-                          <Link href={g.trang} className="inline-flex min-h-9 items-center text-gold underline">{c("dv.gy.doc_ky")}</Link>
+                          <Link href={duongTheoNgonNgu(g.trang)} className="inline-flex min-h-9 items-center text-gold underline">{c("dv.gy.doc_ky")}</Link>
                         )}
                       </div>
                     </li>

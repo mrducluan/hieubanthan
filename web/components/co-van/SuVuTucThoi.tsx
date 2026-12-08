@@ -6,11 +6,12 @@ import { ArrowUpRight, Clock, Compass, Dices, ShieldAlert, Sparkles } from "luci
 import Link from "@/components/khung/Lien";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
-import { CHU_SU_VU as C, MA_TINH_HUONG_SU_VU, dienChu, type MaTinhHuongSuVu } from "@/lib/chu/co-van-su-vu";
+import { chuSuVu, MA_TINH_HUONG_SU_VU, dienChu, type MaTinhHuongSuVu } from "@/lib/chu/co-van-su-vu";
 import { ghi } from "@/lib/do-luong";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { loiTheoNgonNgu } from "@/lib/loi-ngon-ngu";
 import { cn } from "@/lib/utils";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 
 type MaTinhHuong = MaTinhHuongSuVu;
 const cauTrich = (t: { sach: string; han: string }) => `${t.sach}: 「${t.han}」`;
@@ -73,6 +74,10 @@ function mauMuc(m?: string) {
 }
 
 export function SuVuTucThoi() {
+  const { ngonNgu, ma } = useNgonNgu();
+  const dg = useDuong();
+  const en = ngonNgu === "en";
+  const C = chuSuVu(ngonNgu);
   const hs = useHoSo();
   const [tinhHuong, setTinhHuong] = useState<MaTinhHuong>("dam_phan_thuong_vu");
   const [cauHoi, setCauHoi] = useState(C.tinh_huong.dam_phan_thuong_vu.goi_y);
@@ -85,9 +90,9 @@ export function SuVuTucThoi() {
   const coBaiSuVu = Boolean(kq && !kq.an_toan_chan && !kq.chuyen_huong_tuoi && !kq.chuyen_huong);
   useBatDauDoc("su_vu_kd", coBaiSuVu);
 
-  function chonTinhHuong(ma: MaTinhHuong) {
-    setTinhHuong(ma);
-    setCauHoi(C.tinh_huong[ma].goi_y);
+  function chonTinhHuong(maChon: MaTinhHuong) {
+    setTinhHuong(maChon);
+    setCauHoi(C.tinh_huong[maChon].goi_y);
   }
 
   async function guiXem(e: React.FormEvent) {
@@ -101,7 +106,7 @@ export function SuVuTucThoi() {
       const homNay = !ngayXem || ngayXem === may.ngay;
       const res = await fetch("/api/co-van/su-vu", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", ...(en ? { "x-ngon-ngu": ma } : {}) },
         body: JSON.stringify({
           cau_hoi: cauHoi.trim(),
           tinh_huong: tinhHuong,
@@ -114,7 +119,7 @@ export function SuVuTucThoi() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setLoi(loiTheoNgonNgu(body.error, false, C.loi));
+        setLoi(loiTheoNgonNgu(body.error, en, C.loi));
         return;
       }
       setKq(body as KetQuaSuVu);
@@ -297,9 +302,11 @@ export function SuVuTucThoi() {
                 ]} />
               </div>
 
-              <Link href="/ky-mon" className="inline-flex min-h-11 items-center gap-1 text-sm text-gold hover:underline">
-                {C.mo_ky_mon} <ArrowUpRight className="size-3.5" aria-hidden />
-              </Link>
+              {!en && (
+                <Link href="/ky-mon" className="inline-flex min-h-11 items-center gap-1 text-sm text-gold hover:underline">
+                  {C.mo_ky_mon} <ArrowUpRight className="size-3.5" aria-hidden />
+                </Link>
+              )}
             </div>
 
             {/* GÓC NHÌN 2: LỤC HÀO NẠP GIÁP */}
@@ -340,7 +347,7 @@ export function SuVuTucThoi() {
 
               <p className="text-xs leading-relaxed text-fg-muted">{kq.goc_luc_hao.trich_co_thu.y_nghia}</p>
 
-              <Link href="/kinh-dich" className="inline-flex min-h-11 items-center gap-1 text-sm text-gold hover:underline">
+              <Link href={dg("/kinh-dich")} className="inline-flex min-h-11 items-center gap-1 text-sm text-gold hover:underline">
                 {C.mo_kinh_dich} <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             </div>
@@ -364,7 +371,7 @@ export function SuVuTucThoi() {
               )}
             </div>
           )}
-          <CuoiBaiDoc moDun="su_vu_kd" cauHoi="Hai góc nhìn bàn giờ và quẻ này có giúp bạn chuẩn bị cho buổi làm việc sắp tới không?" />
+          <CuoiBaiDoc moDun="su_vu_kd" khongCta={en} cauHoi={en ? "Did these two lenses help you prepare for your upcoming meeting or action?" : "Hai góc nhìn bàn giờ và quẻ này có giúp bạn chuẩn bị cho buổi làm việc sắp tới không?"} />
         </div>
       )}
     </section>

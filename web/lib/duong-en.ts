@@ -5,7 +5,7 @@
 // Bảng là danh sách TIỀN TỐ: "/bat-tu/thap-than" ↔ "/en/bazi/ten-gods"; phần đuôi (năm, slug) đi nguyên. Slug tiếng Anh
 // của từng trang kiến thức do engine sinh (`slug_en`) → trang truyền qua `duoi` khi dựng link; chiều ngược lại trang Việt
 // nhận slug Anh từ URL và hỏi engine (giai đoạn 2).
-import bang from "./duong-en.json";
+import bang from "./duong-en.json" with { type: "json" };
 
 export type NgonNgu = "vi" | "en";
 export interface CapDuong { vi: string; en: string; mo: boolean; rieng?: boolean; la?: boolean }
@@ -115,13 +115,66 @@ export function capHreflang(duongVi: string, duoiEn?: string): { vi: string; en:
 /** Trang Việt này cố ý không có bản Anh? (ẩn nút đổi ngôn ngữ / hiện "Available in the Vietnamese edition"). */
 export const khongCoBanAnh = (duongVi: string) => KHONG_CO_BAN_ANH.some((t) => duongVi === t || duongVi.startsWith(t + "/"));
 
+const VIEC_EN_SANG_VI: Readonly<Record<string, string>> = {
+  weddings: "cuoi-hoi",
+  "business-opening": "khai-truong",
+  "moving-in": "nhap-trach",
+  "breaking-ground": "dong-tho",
+  travel: "xuat-hanh",
+  "buying-a-car": "mua-xe",
+};
+
 /** Bản Việt của trang Anh đang mở cho NÚT ĐỔI NGÔN NGỮ khi trang không tự khai hreflang: bảng + mẫu trang riêng cũ
- *  ("/en/numerology/life-path/7" → "/than-so/y-nghia-so/so-7"); không suy được → trang chủ Việt. */
+ *  ("/en/numerology/life-path/7" → "/than-so/y-nghia-so/so-7"); các cụm có slug riêng rút về hub Việt 200 OK để
+ *  client nâng cấp qua hreflang; không suy được → trang chủ Việt. */
 export function banVietCuaTrang(duongEn: string): string {
   const [p, sau] = tachDuong(duongEn);
-  const m = p.match(/^\/en\/numerology\/life-path\/(\d{1,2})$/);
-  if (m) return `/than-so/y-nghia-so/so-${m[1]}`;
-  return banViet(p + sau) ?? "/";
+  const lp = p.match(/^\/en\/numerology\/life-path\/(\d{1,2})$/);
+  if (lp) return `/than-so/y-nghia-so/so-${lp[1]}${sau}`;
+  const cs = p.match(/^\/en\/compatibility\/number-pairs\/(\d{1,2})-and-(\d{1,2})$/);
+  if (cs) return `/hop-doi/cap-so/so-chu-dao-${cs[1]}-va-${cs[2]}${sau}`;
+  if (p.startsWith("/en/auspicious-dates/")) {
+    const duoi = p.slice("/en/auspicious-dates/".length);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(duoi)) return `/xem-ngay-tot/${duoi}${sau}`;
+    const th = duoi.match(/^(\d{4})-(\d{2})$/);
+    if (th) return `/xem-ngay-tot/thang-${Number(th[2])}-${th[1]}${sau}`;
+    const vc = duoi.match(/^([a-z-]+)-(\d{4})-(\d{2})$/);
+    const viViec = vc ? VIEC_EN_SANG_VI[vc[1]!] : undefined;
+    if (vc && viViec) return `/xem-ngay-tot/${viViec}-thang-${Number(vc[3])}-${vc[2]}${sau}`;
+    return `/xem-ngay-tot${sau}`;
+  }
+  const k = capCuaEn(p);
+  if (!k) return "/";
+  const viGoc = (k.cap.vi === "/" ? "" : k.cap.vi) || "/";
+  if (k.duoi === "" || DUOI_GIU_BAN_ANH.has(k.cap.vi) || k.cap.vi === "/lich-am") {
+    return (k.cap.vi === "/" ? "" : k.cap.vi) + k.duoi + sau || "/";
+  }
+  return viGoc + sau;
+}
+
+const DUOI_GIU_BAN_ANH = new Set([
+  "/nam",
+  "/xem-sao-han",
+  "/xem-tuoi-lam-nha",
+  "/tuoi-xong-dat",
+  "/phong-thuy/huong-xau-nam",
+  "/phong-thuy/huong-hop-tuoi",
+  "/sinh-o-nuoc-ngoai",
+]);
+
+/** Bản Anh của trang Việt đang mở cho NÚT ĐỔI NGÔN NGỮ: bảng + mẫu "/than-so/y-nghia-so/so-7" → "/en/numerology/life-path/7";
+ *  trang chi tiết có slug Việt riêng (vd bài blog) rút về trang hub Anh 200 OK để client nâng cấp qua hreflang; chưa mở → "/en". */
+export function banAnhCuaTrang(duongVi: string): string {
+  const [p, sau] = tachDuong(duongVi);
+  if (laDuongEn(p)) return p + sau;
+  const m = p.match(/^\/than-so\/y-nghia-so\/so-(\d{1,2})$/);
+  if (m && ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"].includes(m[1]!)) {
+    return `/en/numerology/life-path/${m[1]}${sau}`;
+  }
+  const k = capCuaVi(p);
+  if (!k || !k.cap.mo) return "/en";
+  if (k.duoi === "" || DUOI_GIU_BAN_ANH.has(k.cap.vi)) return k.cap.en + k.duoi + sau;
+  return k.cap.en + sau;
 }
 
 /** Đường dẫn Việt "tương đương" của trang đang mở, CHỈ để so khớp (mục menu nào sáng, thanh mảng nào hiện): trang Việt →

@@ -11,13 +11,13 @@ import type { CotChanTrang } from "@/lib/menu-chan-trang";
 /** Chữ tiếng Anh của từng mục menu đầu trang, theo ĐƯỜNG DẪN VIỆT của mục (đường dẫn có "{nam}" giữ nguyên mẫu).
  *  Khoá mục cha có tiền tố "cha:" (cùng đường dẫn với một menu con vd "/hop-doi" vừa là mục cha vừa là menu con).
  *  e2e/en-khung.spec.ts kiểm mọi mục của MENU_DAU_TRANG đều có chữ ở đây — thêm mục menu bản Việt mà quên bản Anh là test đỏ. */
-export const TEN_MENU_EN: Readonly<Record<string, { ten: string; mo_ta?: string }>> = {
+export const TEN_MENU_EN: Readonly<Record<string, { ten: string; ten_di_dong?: string; mo_ta?: string }>> = {
   "cha:/ban-than": { ten: "Me" },
   "/than-so": { ten: "Numerology", mo_ta: "Your four core numbers, number map, personal year" },
   "/hom-nay": { ten: "Your day", mo_ta: "Personal day, lunar date and one question to reflect on" },
   "/xem-ngay-tot": { ten: "Auspicious dates", mo_ta: "Lucky hours, what suits the day, find a good date" },
   "/gia-dinh": { ten: "My family", mo_ta: "What each family member should watch this year, whose signs get along" },
-  "cha:/hop-doi": { ten: "Compatibility" },
+  "cha:/hop-doi": { ten: "Compatibility", ten_di_dong: "Match" },
   "/hop-doi": { ten: "Numerology compatibility", mo_ta: "Two Life Path numbers, no score" },
   "/tu-vi#hop-tham": { ten: "Compare two charts", mo_ta: "Where two charts meet and how to meet halfway" },
   "/hop-doi/cap-so": { ten: "Number pairs", mo_ta: "45 pairs: where they click, where they clash" },
@@ -29,13 +29,13 @@ export const TEN_MENU_EN: Readonly<Record<string, { ten: string; mo_ta?: string 
   "/phong-thuy": { ten: "Feng Shui", mo_ta: "Compass reading, home check, room layout" },
   "/nhan-tuong": { ten: "Face reading", mo_ta: "A guided look in the mirror, eight-chapter reading, no photo needed" },
   "/tarot": { ten: "Tarot", mo_ta: "Shuffle, draw, seven spreads, 78 sourced cards" },
-  "/ky-mon": { ten: "Qi Men Dun Jia", mo_ta: "Which direction favours this hour, and for what" },
+  "/ky-mon": { ten: "Qi Men Dun Jia", mo_ta: "Which direction favors this hour, and for what" },
   "/chiem-tinh": { ten: "Western astrology", mo_ta: "Birth chart wheel, live transits, composite chart and East-West bridge" },
   "/co-van": { ten: "Ask about a decision", mo_ta: "Opening a shop, buying a home, changing jobs: which month fits, what to prepare" },
   "/co-van-kinh-doanh": { ten: "Business advisor", mo_ta: "Opening a cafe, pooling capital, choosing premises: ask a decision, draft partner notes" },
   "/xem-tuoi-lam-nha": { ten: "Building and wedding years", mo_ta: "Vietnamese customs: Kim Lau, Hoang Oc, Tam Tai" },
   "/tu-vi/sao-o-cung": { ten: "Stars in each palace", mo_ta: "14 main stars across 12 palaces" },
-  "/bat-tu/menh-theo-nam": { ten: "Element by birth year", mo_ta: "Stem and branch, Na Yin, colours, 1950–2027" },
+  "/bat-tu/menh-theo-nam": { ten: "Element by birth year", mo_ta: "Stem and branch, Na Yin, colors, 1950–2027" },
   "/phong-thuy/huong-hop-tuoi": { ten: "Best directions by birth year", mo_ta: "Your four good and four weaker directions" },
   "/phong-thuy/dau-hieu": { ten: "Signs in the home", mo_ta: "23 things to check: doors, kitchen, bathroom, stairs" },
   "cha:/nam/{nam}": { ten: "Year {nam}" },
@@ -76,9 +76,9 @@ export function menuEn(mau: readonly MucMenu[], nam: number | null = null): MucM
     });
     const hrefCha = duong(banAnh(m.href));
     const tCha = tenMuc(`cha:${m.href}`);
-    if (hrefCha && tCha && !hrefCha.includes("{nam}")) { ra.push({ ...m, href: hrefCha, ten: chu(tCha.ten), con }); continue; }
+    if (hrefCha && tCha && !hrefCha.includes("{nam}")) { ra.push({ ...m, href: hrefCha, ten: chu(tCha.ten), ...(tCha.ten_di_dong ? { ten_di_dong: chu(tCha.ten_di_dong) } : {}), con }); continue; }
     if (con.length === 1) { ra.push({ ...m, href: con[0]!.href, ten: con[0]!.ten, con: [] }); continue; }
-    if (con.length > 1 && tCha) ra.push({ ...m, href: con[0]!.href, ten: chu(tCha.ten), con });
+    if (con.length > 1 && tCha) ra.push({ ...m, href: con[0]!.href, ten: chu(tCha.ten), ...(tCha.ten_di_dong ? { ten_di_dong: chu(tCha.ten_di_dong) } : {}), con });
   }
   // Trùng đường dẫn mục trên cùng (hai mục cha cùng rút về một trang) → giữ mục đầu.
   return ra.filter((m, i) => ra.findIndex((x) => x.href === m.href) === i);
@@ -90,11 +90,13 @@ const COT_EN: readonly CotChanTrang[] = [
   { ten: "Explore", ds: [
     ["/than-so", "Numerology"], ["/tarot", "Tarot"], ["/chiem-tinh", "Western Astrology"], ["/bat-tu", "BaZi (Four Pillars)"], ["/tu-vi", "Zi Wei Dou Shu"],
     ["/kinh-dich", "I Ching"], ["/phong-thuy", "Feng Shui"], ["/nhan-tuong", "Face reading"], ["/hop-doi", "Compatibility"],
+    ["/co-van", "Decision advisor"], ["/co-van-kinh-doanh", "Business advisor"],
     ["/huyen-hoc", "All topics"], ["/hom-nay", "Your day"], ["/thoi-gian-toi", "Your year ahead"],
     ["/xem-ngay-tot", "Auspicious dates"], ["/doi-lich-am-duong", "Lunar–solar converter"],
   ] },
   { ten: "Learn", ds: [
     ["/kien-thuc", "Library"], ["/than-so/y-nghia-so", "Life Path numbers"], ["/tarot/la-bai", "The 78 tarot cards"],
+    ["/chiem-tinh/cung-hoang-dao", "The 12 zodiac signs"], ["/phong-thuy/huong-hop-tuoi", "Best directions by birth year"],
     ["/kinh-dich/que", "The 64 hexagrams"], ["/tu-vi/chinh-tinh", "The 14 main stars"], ["/tu-dien", "Glossary"], ["/blog", "Blog"],
   ] },
   { ten: "About us", ds: [

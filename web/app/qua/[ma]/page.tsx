@@ -4,13 +4,20 @@
 import type { Metadata } from "next";
 import { MA_QUA } from "@/lib/luan-giai-mang";
 import { docQua } from "@/lib/qua-chuong";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_THE_CHIA_SE } from "@/lib/chu/the-chia-se";
 import { NhanQua } from "./NhanQua";
 
-export const metadata: Metadata = {
-  title: "Một chương được tặng",
-  description: "Một người bạn tặng bạn một chương luận giải — đọc trong báo cáo của chính bạn.",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { ngonNgu } = await ngonNguMayChu();
+  const c = taoChu(CHU_THE_CHIA_SE, null, ngonNgu);
+  return {
+    title: c("qua.meta_td"),
+    description: c("qua.meta_mo"),
+    robots: { index: false, follow: false },
+  };
+}
 
 interface Props { params: Promise<{ ma: string }> }
 

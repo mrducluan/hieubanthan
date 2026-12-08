@@ -16,6 +16,7 @@ import {
 import { NutTuyChonCookie } from "@/components/khung/HoiDongYCookie";
 import { Logo } from "./Logo";
 import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { NutDoiGiaoDien } from "./GiaoDien";
 import { CAM_KET_CHAN_TRANG_EN, CHU_KHUNG, GIOI_THIEU_CHAN_TRANG_EN, MIEN_TRU_CHAN_TRANG_EN, cotChanTrangEn } from "@/lib/khung-en";
 import type { NgonNgu } from "@/lib/duong-en";
 
@@ -31,13 +32,13 @@ export async function ChanTrang() {
 
 /** EN-ALL: chân trang bản Anh — cùng khung, chữ tiếng Anh (lib/khung-en.ts), chỉ link có bản Anh đã mở, không CMS
  *  (chữ CMS là bản Việt — giai đoạn 10 thêm localization), không nút ủng hộ (ví / ngân hàng Việt Nam). `banViet` = trang
- *  Việt tương đương cho dòng "Tiếng Việt". */
-export function ChanTrangEn({ banViet }: { banViet: string }) {
+ *  Việt tương đương (hoặc { cho, ve } để tự đồng bộ theo pathname hiện tại khi soft-nav). */
+export function ChanTrangEn({ banViet }: { banViet: string | { cho: string; ve: string } }) {
   return <KhungChanTrang cot={cotChanTrangEn()} ngonNgu="en" banViet={banViet}
     chu={{ gioiThieu: GIOI_THIEU_CHAN_TRANG_EN, camKet: [...CAM_KET_CHAN_TRANG_EN], mienTru: MIEN_TRU_CHAN_TRANG_EN, nhanUngHo: null }} />;
 }
 
-export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: readonly CotChanTrang[]; chu?: ChuChanTrangCms | null; ngonNgu?: NgonNgu; banViet?: string }) {
+export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: readonly CotChanTrang[]; chu?: ChuChanTrangCms | null; ngonNgu?: NgonNgu; banViet?: string | { cho: string; ve: string } }) {
   const vh = vanHanh();
   const en = ngonNgu === "en";
   const k = CHU_KHUNG[ngonNgu];
@@ -116,7 +117,12 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
             </Link>
           )}
           {en ? <p>{k.ban_quyen(nam)} <NutTuyChonCookie /></p> : <p>© {nam} Hiểu Bản Thân (hieuban.com). Bảo lưu mọi quyền. <NutTuyChonCookie /></p>}
-          {en && banViet && <NutDoiNgonNgu href={banViet} sang="vi" className="hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>}
+          <div className="flex flex-wrap items-center gap-2">
+            <NutDoiGiaoDien kieu="ba_nut" />
+            {en
+              ? <NutDoiNgonNgu banGoc={typeof banViet === "object" ? banViet : undefined} href={typeof banViet === "string" ? banViet : banViet?.ve} sang="vi" className="inline-flex items-center justify-center rounded-full border border-line/70 p-1 text-fg-muted hover:border-gold/60 hover:text-fg" />
+              : <NutDoiNgonNgu sang="en" className="inline-flex items-center justify-center rounded-full border border-line/70 p-1 text-fg-muted hover:border-gold/60 hover:text-fg" />}
+          </div>
         </div>
       </div>
       </div>

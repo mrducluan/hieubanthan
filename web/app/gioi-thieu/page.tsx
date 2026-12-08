@@ -5,13 +5,15 @@
 import type { Metadata } from "next";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
-import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import Link from "@/components/khung/Lien";
 import { Bang, TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
 import { vanHanh } from "@/lib/van-hanh";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DINH_NGHIA_THUONG_HIEU, goiLd, siteUrl, urlDayDu } from "@/lib/seo";
 import { coUngHo } from "@/lib/ung-ho";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { metaEn } from "@/lib/en/seo";
 
 const META: Metadata = {
   title: "Giới thiệu & phương pháp",
@@ -22,11 +24,149 @@ const META: Metadata = {
 const DUONG = "/gioi-thieu";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    return metaEn({
+      title: "About Hieuban & Our Method — Hieuban",
+      description: "Who builds Hieuban, how our deterministic calculation engine works, which classical and modern texts we cite, and our commitments to privacy and transparency.",
+      path: "/en/about",
+      vi: DUONG,
+    });
+  }
+  return kemHreflang(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 export default async function GioiThieu() {
-  const vh = vanHanh(), nd = await layNoiDungTrang(DUONG);
+  const vh = vanHanh();
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    const mucEn: Muc[] = [
+      {
+        id: "mission",
+        tieuDe: "What we do",
+        noiDung: (
+          <>
+            <p>
+              Hieuban (&ldquo;Know Yourself&rdquo;) brings Eastern and Western self-understanding systems into one private workspace: Numerology, Tarot, Western Astrology, BaZi (Four Pillars), Zi Wei Dou Shu, Feng Shui, the I Ching, and Face Reading.
+            </p>
+            <p>
+              Our goal is not to predict your future, but to offer clear, structured mirrors for examining your habits, blind spots, timing, and choices — with transparent math and named sources.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "method",
+        tieuDe: "How our system works",
+        noiDung: (
+          <ul>
+            <li><b>Deterministic calculations:</b> Every number, BaZi pillar, Zi Wei star placement, astrological chart, hexagram, and compass reading is computed by our own deterministic engine. Identical inputs always produce identical outputs and are verified against reference charts.</li>
+            <li><b>Historical calendars &amp; time zones:</b> Birth dates and times are converted using historical time zones, daylight saving rules, solar terms, and Vietnamese/Chinese lunar calendars, with toggles whenever schools disagree.</li>
+            <li><b>Sourced editorial knowledge base:</b> Interpretations come from a curated knowledge base with named books and schools — never unchecked improvisation.</li>
+          </ul>
+        ),
+      },
+      {
+        id: "editorial",
+        tieuDe: "Editorial oversight",
+        noiDung: (
+          <>
+            <p>
+              Hieuban was founded by editor-in-chief <b>Duc Luan</b>, with over 15 years studying Numerology, Zi Wei Dou Shu, BaZi, Feng Shui, and the I Ching. He defines the editorial standards, school defaults, and review criteria across both Vietnamese and English editions.
+            </p>
+            <p>
+              The Hieuban editorial team compiles every interpretation from classical texts and named reference works under strict rules: pair strengths with blind spots, show sources, refuse fear-based verdicts, and never sell &ldquo;cure&rdquo; objects.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "sources",
+        tieuDe: "Primary reference sources",
+        noiDung: (
+          <>
+            <Bang
+              dau={["System", "Classical & reference traditions"]}
+              dong={[
+                ["I Ching", "Zhouyi (Classic text & Ten Wings), Plum Blossom Numerology (Shao Yong), Zengshan Buyi (Yehe Laoren)"],
+                ["Zi Wei Dou Shu", "Zi Wei Dou Shu Quan Shu, Gu Sui Fu; Southern (Vietnamese) & Chinese brightness tables"],
+                ["BaZi (Four Pillars)", "Yuanhai Ziping, Ziping Zhenquan, Di Tian Sui, San Ming Tong Hui"],
+                ["Feng Shui", "Yang Zhai San Yao (Eight Mansions), Shen's Xuan Kong Flying Stars, Yang Zhai Shi Shu"],
+                ["Face Reading", "Ma Yi Shen Xiang, Bing Jian, Huangdi Neijing"],
+                ["Numerology", "Modern Pythagorean numerology, Chaldean numerology (Cheiro), David A. Phillips (The Complete Book of Numerology)"],
+                ["Tarot", "Waite's Pictorial Key (1910), Golden Dawn Book T, Mathers (1888), Tarot de Marseille"],
+                ["Western Astrology", "Classical Hellenistic & Ptolemaic dignities, Whole Sign & Placidus houses, public-domain ephemeris"],
+              ]}
+            />
+            <p>
+              Classical public-domain texts are quoted with translation; modern copyrighted works are summarized and attributed without verbatim reproduction. Global birthplace autocomplete uses <a href="https://www.geonames.org" rel="noopener" className="underline">GeoNames</a> under CC BY 4.0.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "identity",
+        tieuDe: "Official channels & brand identity",
+        noiDung: (
+          <>
+            <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[11rem_1fr]">
+              <dt className="text-fg-faint">Brand</dt><dd>Hieuban</dd>
+              <dt className="text-fg-faint">Official website</dt><dd><a href={siteUrl()} className="underline">hieuban.com</a></dd>
+              <dt className="text-fg-faint">Founder &amp; Editor-in-Chief</dt><dd>Duc Luan</dd>
+              {vh.email && <><dt className="text-fg-faint">Contact</dt><dd><a href={`mailto:${vh.email}`} className="underline">{vh.email}</a></dd></>}
+            </dl>
+            <p>
+              We never solicit private payments for lucky charms, rituals, or fortune-telling cures. If you see an account impersonating Hieuban, please report it via our <Link href="/en/contact" className="text-gold underline">Contact page</Link>.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "commitments",
+        tieuDe: "Our commitments",
+        noiDung: (
+          <ul>
+            <li><b>School transparency:</b> Always state which school is active and let you compare alternatives.</li>
+            <li><b>Privacy by default:</b> Your profile stays in your browser. See our <Link href="/en/privacy" className="text-gold underline">Privacy Policy</Link>.</li>
+            <li><b>Zero fear-mongering:</b> No medical diagnoses, death/accident predictions, or upsells for lucky items.</li>
+            <li><b>Open to corrections:</b> Spot a calculation bug or editorial issue? Let us know on our <Link href="/en/contact" className="text-gold underline">Contact page</Link>.</li>
+          </ul>
+        ),
+      },
+      ...(vh.chuSoHuu ? [{
+        id: "operator",
+        tieuDe: "Operator",
+        noiDung: <p>{vh.chuSoHuu}{vh.maSo ? ` · Registration no. ${vh.maSo}` : ""}{vh.diaChi ? ` · ${vh.diaChi}` : ""}.</p>,
+      }] : []),
+    ];
+    const ldEn = goiLd({
+      "@type": "AboutPage",
+      "@id": `${urlDayDu("/en/about")}#trang`,
+      url: urlDayDu("/en/about"),
+      name: "About Hieuban & Our Method",
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${siteUrl()}/#website` },
+      mainEntity: { "@id": `${siteUrl()}/#to-chuc` },
+    });
+    return (
+      <>
+        <JsonLd data={ldEn} />
+        <TrangPhapLy
+          ngonNgu="en"
+          nhan="About us"
+          tieuDe="About Hieuban & Our Method"
+          duongDan="/en/about"
+          muc={mucEn}
+          hieuLuc={false}
+          moDau={
+            <p>
+              One place to explore Eastern and Western self-understanding traditions with deterministic math, named sources, and privacy by default.
+            </p>
+          }
+        />
+      </>
+    );
+  }
+
+  const nd = await layNoiDungTrang(DUONG);
   const muc: Muc[] = [
     {
       id: "su-menh", tieuDe: "Chúng tôi làm gì",

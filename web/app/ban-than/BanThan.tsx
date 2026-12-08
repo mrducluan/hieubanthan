@@ -1,14 +1,16 @@
 "use client";
 // BT-UI (2026-11-10): thêm "Bảy cách nhìn về bạn" (mỗi môn một câu riêng + còn thiếu gì), "Đang dang dở", "Điều bạn đã xác nhận".
 // QH-BT — /ban-than là TRANG CỦA TÔI để quay lại mỗi ngày (khâu QUAY LẠI + MỜI): danh tính gọn, nhịp hôm nay → năm,
-// tóm tắt Bản đồ con số (chương nào còn khoá), ký ức, nhiệm vụ Sao, lối tắt. KHÔNG lặp bài đọc — bốn thẻ số, chân dung,
-// chiều sâu, hỏi đáp nằm ở /than-so (cửa vào + bài đọc). Người chưa có hồ sơ nhập ở đây rồi sang /than-so xem hé lộ.
+// tóm tắt Bản đồ con số (chương nào còn khoá), ký ức, nhiệm vụ Sao, lối tắt.
 import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, CalendarCheck, CalendarRange, Compass, HeartHandshake, History, MessageCircle, Pencil, Sun, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useChuChung } from "@/components/cms/ChuChung";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_TAI_KHOAN } from "@/lib/chu/tai-khoan";
 import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
@@ -49,6 +51,11 @@ function useDoLanGhe(sanSang: boolean) {
 }
 
 export function BanThan() {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
+  const c = taoChu(CHU_TAI_KHOAN, null, ngonNgu);
+
   const hoSo = useHoSo();
   const giaDinh = useGiaDinh();
   const router = useRouter();
@@ -65,9 +72,8 @@ export function BanThan() {
   if (hoSo === null) {
     return (
       <div className="mx-auto max-w-lg">
-        <TieuDeMuc cap={1} nho="Hồ sơ bản thân" lon="Bắt đầu bằng tên và ngày sinh"
-          mo_ta="Nhập một lần — dùng cho thần số, hợp đôi và cả bốn mảng huyền học." />
-        <Card><NhapHoSo onXong={() => router.push("/than-so?moi=1")} /></Card>
+        <TieuDeMuc cap={1} nho={c("bt.bat_dau_nho")} lon={c("bt.bat_dau_lon")} mo_ta={c("bt.bat_dau_mo")} />
+        <Card><NhapHoSo onXong={() => router.push(d("/than-so?moi=1"))} /></Card>
       </div>
     );
   }
@@ -84,28 +90,26 @@ export function BanThan() {
 
   return (
     <div className="space-y-12">
-      {/* BT-UI: lời chào trải hết bề ngang; dưới là hai cột CAO BẰNG NHAU — thẻ danh tính (chia sẻ + QR ngay trên thẻ) và
-          cột lối đi (bài đọc, bốn ô việc hay làm, huy hiệu) tự giãn cho kín, không còn khoảng trống hai đầu. */}
       <section aria-labelledby="muc-chao">
-        <p className="eyebrow">Bản thân</p>
-        <h1 id="muc-chao" className="mt-2 text-4xl">Chào {tenGoi(hoSo)}</h1>
-        <p className="mt-2 max-w-2xl text-fg-muted">Nhịp của bạn hôm nay, tháng này và năm nay — mỗi lần quay lại có điều mới để đặt trọng tâm.</p>
+        <p className="eyebrow">{c("bt.eyebrow")}</p>
+        <h1 id="muc-chao" className="mt-2 text-4xl">{c("bt.chao", { ten: tenGoi(hoSo) })}</h1>
+        <p className="mt-2 max-w-2xl text-fg-muted">{c("bt.mo_dau")}</p>
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-stretch">
           <TheDanhTinh kq={kq} tenHienThi={hoSo.ho_ten} className="h-full"
             chan={<ChiaSeTheHoSo hoSo={hoSo} soDuongDoi={kq.cac_vi_tri[0]?.gia_tri} matSauMo={matSau} onMatSau={() => setMatSau(true)} />} />
           <div className="flex flex-col gap-3" data-testid="ban-than-loi-di">
-            <Link href="/than-so" className="glass group flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-gold/50" data-testid="mo-bai-doc">
+            <Link href={d("/than-so")} className="glass group flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-gold/50" data-testid="mo-bai-doc">
               <span>
-                <span className="flex items-center gap-2 font-serif text-lg"><BookOpen className="size-5 text-gold" aria-hidden /> Bài đọc đầy đủ</span>
-                <span className="mt-1 block text-sm text-fg-muted">Ý nghĩa và kiểm chứng từng số, chân dung bốn mặt, dải đời, biểu đồ ngày sinh, hỏi đáp</span>
+                <span className="flex items-center gap-2 font-serif text-lg"><BookOpen className="size-5 text-gold" aria-hidden /> {c("bt.bai_doc")}</span>
+                <span className="mt-1 block text-sm text-fg-muted">{c("bt.bai_doc_mo")}</span>
               </span>
               <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <div className="grid flex-1 grid-cols-2 gap-3 [grid-auto-rows:1fr]">
               {[
-                { href: "/hop-doi", Icon: HeartHandshake, ten: "Xem hợp đôi", mo: "Bạn và người ấy hợp nhau ở đâu", noi: true },
-                { href: "/hom-nay", Icon: Sun, ten: "Hôm nay của bạn", mo: "Thẻ ngày và ba lá của riêng bạn" },
-                { href: "/thoi-gian-toi", Icon: CalendarRange, ten: "Thời gian tới", mo: "Ba tháng tới và cả năm của riêng bạn" },
+                { href: d("/hop-doi"), Icon: HeartHandshake, ten: c("bt.hop_doi"), mo: c("bt.hop_doi_mo"), noi: true },
+                { href: d("/hom-nay"), Icon: Sun, ten: c("bt.hom_nay"), mo: c("bt.hom_nay_mo") },
+                { href: d("/thoi-gian-toi"), Icon: CalendarRange, ten: c("bt.thoi_gian_toi"), mo: c("bt.thoi_gian_toi_mo") },
               ].map(({ href, Icon, ten, mo, noi }) => (
                 <Link key={href} href={href}
                   className={`group flex flex-col justify-center rounded-2xl border p-4 transition-colors ${noi ? "border-gold/50 bg-gold/10 hover:border-gold" : "glass hover:border-gold/50"}`}>
@@ -115,56 +119,51 @@ export function BanThan() {
               ))}
               <button type="button" onClick={() => setSuaMo(true)} data-testid="sua-ho-so"
                 className="glass flex flex-col justify-center rounded-2xl p-4 text-left transition-colors hover:border-gold/50">
-                <span className="flex items-center gap-2 font-medium text-fg"><Pencil className="size-5 shrink-0 text-gold" aria-hidden /> Sửa hồ sơ</span>
-                <span className="mt-1 text-sm text-fg-muted">Tên, ngày giờ sinh, nơi sinh</span>
+                <span className="flex items-center gap-2 font-medium text-fg"><Pencil className="size-5 shrink-0 text-gold" aria-hidden /> {c("bt.sua_ho_so")}</span>
+                <span className="mt-1 text-sm text-fg-muted">{c("bt.sua_ho_so_mo")}</span>
               </button>
-              {/* GD-MENU: hồ sơ gia đình "Nhà Tôi" — hàng riêng, viền vàng, hiện số người đã thêm (đọc kho trên máy). */}
-              <Link href="/gia-dinh" data-testid="loi-gia-dinh" onClick={() => ghi("cross_cta_clicked", { tu: "ban_than", den: "gia_dinh", ca_nhan: 1 })}
-                className="group col-span-2 flex items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-4 transition-colors hover:border-gold">
-                <span>
-                  <span className="flex flex-wrap items-center gap-2 font-medium text-fg"><Users className="size-5 shrink-0 text-gold" aria-hidden /> Nhà Tôi
-                    <span className="rounded-full border border-gold/40 px-2 py-0.5 text-xs font-normal text-fg-muted" data-testid="loi-gia-dinh-so">
-                      {giaDinh?.length ? `Đã có ${giaDinh.length} người` : "Thêm người nhà"}
+              {/* GD-MENU: hồ sơ gia đình "Nhà Tôi" — chỉ hiện trên bản Việt (chưa mở bản Anh). */}
+              {!en && (
+                <Link href="/gia-dinh" data-testid="loi-gia-dinh" onClick={() => ghi("cross_cta_clicked", { tu: "ban_than", den: "gia_dinh", ca_nhan: 1 })}
+                  className="group col-span-2 flex items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-4 transition-colors hover:border-gold">
+                  <span>
+                    <span className="flex flex-wrap items-center gap-2 font-medium text-fg"><Users className="size-5 shrink-0 text-gold" aria-hidden /> Nhà Tôi
+                      <span className="rounded-full border border-gold/40 px-2 py-0.5 text-xs font-normal text-fg-muted" data-testid="loi-gia-dinh-so">
+                        {giaDinh?.length ? `Đã có ${giaDinh.length} người` : "Thêm người nhà"}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-sm text-fg-muted">
+                      {giaDinh?.length ? "Năm nay cả nhà cần để ý gì, tuổi ai hợp ai, năm năm tới của nhà" : "Chỉ cần năm sinh: năm nay cả nhà cần để ý gì, tuổi ai hợp ai"}
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm text-fg-muted">
-                    {giaDinh?.length ? "Năm nay cả nhà cần để ý gì, tuổi ai hợp ai, năm năm tới của nhà" : "Chỉ cần năm sinh: năm nay cả nhà cần để ý gì, tuổi ai hợp ai"}
-                  </span>
-                </span>
-                <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
+                  <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              )}
             </div>
-            {/* Trục 2 UX: một dòng huy hiệu gần đầu trang (mục đầy đủ ở cuối trang). KV-THANG: hạng hội viên (riêng tư) cạnh đó. */}
             <div className="flex flex-wrap gap-2 empty:hidden">
               <TomTatHuyHieu taiBanThan />
-              <DongHoiVien />
+              {!en && <DongHoiVien />}
             </div>
           </div>
         </div>
-        {/* Mặt sau của thẻ: "5 mảnh ghép làm nên tôi" — khung tạo thẻ trải hết bề ngang để thẻ không bị bó trong cột hẹp. */}
         {matSau && <div className="mt-4" data-testid="khung-mat-sau"><KhungTheBanDo hoSo={hoSo} tu="ban_than" /></div>}
       </section>
 
-      {/* BT-UI: bảy môn, mỗi môn một câu riêng + còn thiếu gì; rồi việc đang dang dở trên máy này. */}
       <BayCachNhin hoSo={hoSo} quyUoc={quyUoc} onSua={() => setSuaMo(true)} />
       <DangDangDo />
 
       <section aria-labelledby="muc-nhip">
-        <TieuDeMuc id="muc-nhip" nho="Nhịp hiện tại" lon="Giai đoạn này của bạn"
-          mo_ta="Chủ đề của ngày, tháng và năm cá nhân — không phải dự báo sự kiện, mà là gợi ý để bạn đặt trọng tâm." />
-        {/* NHIP-1: ngày, tháng tới, năm cá nhân còn bao nhiêu ngày, năm tới — lý do quay lại mỗi ngày/tháng. */}
-        {/* Tháng này + năm này (kèm hợp để / để ý) một lần ở NhipHienTai; NhipCaNhan gọn chỉ thêm tháng tới, năm tới. */}
+        <TieuDeMuc id="muc-nhip" nho={c("bt.nhip_nho")} lon={c("bt.nhip_lon")} mo_ta={c("bt.nhip_mo")} />
         <NhipHienTai kq={kq} />
         <NhipCaNhan hoSo={hoSo} gon className="mt-4" />
-        <Link href="/hom-nay" className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/5 px-5 py-4 hover:border-gold"
+        <Link href={d("/hom-nay")} className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/5 px-5 py-4 hover:border-gold"
           data-testid="lien-ket-hom-nay">
-          <span><span className="block font-medium text-fg">Hôm nay của bạn</span>
-            <span className="text-sm text-fg-muted">Ngày cá nhân, âm lịch, giờ tốt và điều bạn định làm hôm nay — mỗi ngày một thẻ mới</span></span>
+          <span><span className="block font-medium text-fg">{c("bt.hom_nay")}</span>
+            <span className="text-sm text-fg-muted">{c("bt.hom_nay_dai")}</span></span>
           <ArrowRight className="size-5 shrink-0 text-gold" aria-hidden />
         </Link>
       </section>
 
-      {/* KV-THANG: tháng trước của tôi (đọc nhật ký tài khoản / máy, không ghi lượt ghé) — Bản thân đã có nhịp tháng này ở trên. */}
       <TongKetThang hoSo={hoSo} homNay={new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date())} noi="ban_than" />
 
       <BanDoTomTat hoSo={hoSo} quyUoc={quyUoc} />
@@ -172,38 +171,34 @@ export function BanThan() {
       <DieuDaXacNhan />
 
       {kyUc.dangNhap && kyUc.ds.length > 0 && (
-        <Link href="/than-so#hoi" className="glass flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-gold/50" data-testid="ban-than-ky-uc">
+        <Link href={d("/than-so#hoi")} className="glass flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-gold/50" data-testid="ban-than-ky-uc">
           <span className="flex items-center gap-3">
             <History className="size-5 text-gold" aria-hidden />
-            <span><span className="block font-medium">Lần trước bạn băn khoăn {kyUc.ds.length} điều</span>
-              <span className="text-sm text-fg-muted">Xem lại và hỏi tiếp trong bài đọc</span></span>
+            <span><span className="block font-medium">{c("bt.ky_uc_td", { so: String(kyUc.ds.length) })}</span>
+              <span className="text-sm text-fg-muted">{c("bt.ky_uc_mo")}</span></span>
           </span>
           <ArrowRight className="size-5 shrink-0 text-gold" aria-hidden />
         </Link>
       )}
 
-      {/* SAO-HH: huy hiệu thành tựu — máy chủ (đăng nhập) + máy này; không mua bán, không đổi ra Sao. */}
       <HuyHieu />
 
-      {/* SAO-3: Lưu hồ sơ · Hỏi 3 câu · Mời 1 bạn → nhận Sao (tự ẩn khi chưa bật tài khoản / công tắc tắt với khách). */}
-      <NhiemVuSao />
+      {!en && <NhiemVuSao />}
 
-      {/* Lối phụ (các môn đã có ô riêng ở "Bảy cách nhìn"): hỏi đáp, ngày tốt, bài đã lưu. */}
-      <nav aria-label="Đi tiếp" className="flex flex-wrap gap-x-5 gap-y-2 text-sm" data-testid="ban-than-loi-phu">
-        <Link href="/than-so#hoi" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><MessageCircle className="size-4" aria-hidden /> Hỏi điều bạn băn khoăn</Link>
-        <Link href="/xem-ngay-tot" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><CalendarCheck className="size-4" aria-hidden /> Xem ngày tốt</Link>
-        <Link href="/huyen-hoc" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><Compass className="size-4" aria-hidden /> Tất cả công cụ Huyền học</Link>
-        {/* Chưa bật tài khoản thì trang bài đã lưu chỉ báo "chưa mở" → không hiện link (ngõ cụt). */}
+      <nav aria-label={c("bt.di_tiep_aria")} className="flex flex-wrap gap-x-5 gap-y-2 text-sm" data-testid="ban-than-loi-phu">
+        <Link href={d("/than-so#hoi")} className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><MessageCircle className="size-4" aria-hidden /> {c("bt.hoi_dap")}</Link>
+        <Link href={d("/xem-ngay-tot")} className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><CalendarCheck className="size-4" aria-hidden /> {c("bt.ngay_tot")}</Link>
+        <Link href={d("/huyen-hoc")} className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline"><Compass className="size-4" aria-hidden /> {c("bt.huyen_hoc")}</Link>
         {coTaiKhoan() && (
-          <Link href="/ban-than/bai-da-luu" className="text-fg-muted underline-offset-4 hover:text-gold hover:underline" data-testid="lien-ket-bai-da-luu">
-            Bài luận đã lưu trong tài khoản →
+          <Link href={en ? "/en/me/saved" : d("/ban-than/bai-da-luu")} className="text-fg-muted underline-offset-4 hover:text-gold hover:underline" data-testid="lien-ket-bai-da-luu">
+            {c("bt.bai_da_luu_link")}
           </Link>
         )}
       </nav>
 
       <Sheet open={suaMo} onOpenChange={setSuaMo}>
-        <SheetContent title="Sửa hồ sơ" description="Thay đổi được lưu trên máy của bạn.">
-          <NhapHoSo macDinh={hoSo} nutGui="Lưu hồ sơ" onXong={() => setSuaMo(false)} />
+        <SheetContent title={c("tk.sua_td")} description={c("bt.sua_sheet_mo")}>
+          <NhapHoSo macDinh={hoSo} nutGui={c("tk.luu_hs")} onXong={() => setSuaMo(false)} />
         </SheetContent>
       </Sheet>
     </div>

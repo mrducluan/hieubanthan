@@ -19,7 +19,36 @@
     --jade: 111 211 181;
     --moon: 185 167 255;
     --cinnabar: 239 138 111;
+    --el-hoa: 242 128 104;
+    --el-thuy: 126 172 255;
+    --el-moc: 111 211 160;
+    --el-kim: 214 211 230;
+    --el-tho: 233 196 106;
     color-scheme: dark;
+  }
+
+  /* Giao diện Sáng "Giấy cổ ấm" (Warm Parchment — đồng điệu với .la-so-giay, tương phản WCAG AA/AAA trên nền giấy). */
+  html[data-theme="light"] {
+    --bg: 249 245 236;
+    --surface: 255 252 246;
+    --surface-2: 241 234 219;
+    --line: 214 202 178;
+    --fg: 28 24 20;
+    --fg-muted: 82 74 63;
+    --fg-faint: 115 104 90;
+    --gold: 146 95 14;
+    --jade: 15 118 90;
+    --moon: 102 68 184;
+    --cinnabar: 184 58 38;
+    --el-hoa: 186 50 37;
+    --el-thuy: 29 78 180;
+    --el-moc: 21 128 61;
+    --el-kim: 82 82 96;
+    --el-tho: 146 95 14;
+    --vh-thuan: 21 128 61;
+    --vh-bang: 146 95 14;
+    --vh-can: 180 83 9;
+    color-scheme: light;
   }
 
   /* TM-1: thanh mảng dính dưới menu chính (h-11) đang hiện → --tm-h = chiều cao của nó; neo (#mục) cộng thêm khoảng này
@@ -459,3 +488,91 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
 
 /* BLOG-14: chỗ giữ sẵn cho ô tra giữa bài (vẽ sau khi hydrate) — tránh xô chữ phía dưới. */
 .o-tra-moc { min-height: 12rem; }
+
+/* ============================================================
+   Warm Parchment Light Mode (html[data-theme="light"])
+   Đồng bộ toàn bộ nền giấy cổ, thẻ kính, hộp nổi bật, ngũ hành &
+   tự động hạ tông màu pastel-trên-nền-tối về mức mực đọc WCAG AA/AAA.
+   ============================================================ */
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(var(--gold) / 0.11), transparent 62%),
+    radial-gradient(50rem 36rem at -10% 20%, rgb(var(--jade) / 0.06), transparent 62%),
+    radial-gradient(42rem 30rem at 50% 110%, rgb(var(--moon) / 0.05), transparent 62%);
+}
+html[data-theme="light"] .star-field { opacity: 0; }
+html[data-theme="light"] .glass {
+  background-color: rgb(var(--surface) / 0.88);
+  border-color: rgb(var(--line) / 0.85);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.9) inset, 0 10px 28px -18px rgb(43 33 24 / 0.18);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-theme="light"] a.glass:hover {
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.95) inset, 0 16px 34px -18px rgb(43 33 24 / 0.24), 0 0 24px -10px rgb(var(--gold) / 0.28);
+  }
+}
+html[data-theme="light"] .bau-troi {
+  border-color: rgb(var(--gold) / 0.35);
+  background:
+    radial-gradient(110% 80% at 0% 0%, rgb(var(--gold) / 0.14), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgb(var(--moon) / 0.09), transparent 60%),
+    linear-gradient(160deg, rgb(255 252 244) 0%, rgb(244 236 218) 100%);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.9) inset, 0 14px 32px -20px rgb(43 33 24 / 0.18);
+}
+html[data-theme="light"] .bau-troi::before {
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgb(var(--gold) / 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 72%, rgb(var(--gold) / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 32% 86%, rgb(var(--moon) / 0.35), transparent 60%);
+}
+html[data-theme="light"] .text-gradient-gold {
+  background: linear-gradient(180deg, rgb(176 116 18), rgb(134 84 10) 60%, rgb(98 58 6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .vien-chay::before {
+  background: conic-gradient(from 0deg, transparent 0 62%, rgb(var(--gold)) 80%, rgb(214 162 66) 86%, transparent 94%);
+}
+html[data-theme="light"] .logo-mat,
+html[data-theme="light"] .logo-sao {
+  filter: drop-shadow(0 1px 1px rgb(43 33 24 / 0.18)) contrast(1.12) saturate(1.08);
+}
+
+/* Hộp nổi bật, chip mức, ngũ hành trên nền Giấy cổ ấm (WCAG AA ≥ 4.5:1 — đồng bộ với .la-so-giay). */
+html[data-theme="light"] .hop-nb { --hop: 139 91 16; }
+html[data-theme="light"] .hop-nb[data-loai="cot_loi"] { --hop: 139 91 16; }
+html[data-theme="light"] .hop-nb[data-loai="diem_manh"] { --hop: 21 128 61; }
+html[data-theme="light"] .hop-nb[data-loai="luu_y"] { --hop: 154 76 12; }
+html[data-theme="light"] .hop-nb[data-loai="loi_khuyen"] { --hop: 98 72 178; }
+html[data-theme="light"] .hop-nb[data-loai="thoi_diem"] { --hop: 29 78 137; }
+html[data-theme="light"] :is(.chip-muc, .cham-muc, .chuong-gap) { --muc: 82 74 63; }
+html[data-theme="light"] :is(.chip-muc, .cham-muc)[data-muc="thuan"],
+html[data-theme="light"] .chuong-gap[data-gap-muc="thuan"] { --muc: 21 128 61; }
+html[data-theme="light"] :is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"],
+html[data-theme="light"] .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: 154 76 12; }
+html[data-theme="light"] .bd-hanh { --hanh: 82 74 63; }
+html[data-theme="light"] .bd-hanh[data-hanh="kim"] { --hanh: 82 82 91; }
+html[data-theme="light"] .bd-hanh[data-hanh="moc"] { --hanh: 21 128 61; }
+html[data-theme="light"] .bd-hanh[data-hanh="thuy"] { --hanh: 29 78 216; }
+html[data-theme="light"] .bd-hanh[data-hanh="hoa"] { --hanh: 194 65 12; }
+html[data-theme="light"] .bd-hanh[data-hanh="tho"] { --hanh: 154 98 16; }
+
+/* Vòng sao quan sát (BanDoBatTu / BanDoTuVi): bản thân SVG dùng nền đêm sao sâu cố định, giữ 5 màu Ngũ hành sáng trên nền đêm. */
+html[data-theme="light"] .ban-do-sao {
+  --el-hoa: 242 128 104;
+  --el-thuy: 126 172 255;
+  --el-moc: 111 211 160;
+  --el-kim: 214 211 230;
+  --el-tho: 233 196 106;
+  background-color: rgb(12 12 28);
+  border-radius: 1.25rem;
+}
+
+/* Nâng tương phản tự động cho các lớp chữ pastel-trên-nền-tối rải rác trong các component phụ khi chuyển sang Sáng. */
+html[data-theme="light"] :is(.text-amber-200, .text-amber-300, .text-amber-300\/90) { color: rgb(146 64 14); }
+html[data-theme="light"] :is(.text-sky-200, .text-sky-300) { color: rgb(7 89 133); }
+html[data-theme="light"] :is(.text-emerald-200, .text-emerald-300) { color: rgb(6 95 70); }
+html[data-theme="light"] :is(.text-rose-200, .text-rose-300) { color: rgb(159 18 57); }
+html[data-theme="light"] :is(.text-violet-200, .text-violet-300) { color: rgb(91 33 182); }

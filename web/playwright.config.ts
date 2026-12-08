@@ -5,6 +5,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Cổng đổi được qua env (E2E_ENGINE_PORT / E2E_WEB_PORT) để nhiều bản sao repo chạy e2e song song không đụng nhau.
 const ENGINE_PORT = Number(process.env.E2E_ENGINE_PORT) || 8000;
+const ENGINE_WORKERS = Math.max(1, Number(process.env.E2E_ENGINE_WORKERS) || 1);
 const WEB_PORT = Number(process.env.E2E_WEB_PORT) || 3000;
 const BAN_BUILD = Boolean(process.env.CI) || process.env.E2E_PROD === "1";
 
@@ -75,7 +76,7 @@ export default defineConfig({
       timeout: 15_000,
     },
     {
-      command: `cd ../engine && python -m uvicorn app.main:app --port ${ENGINE_PORT}`,
+      command: `cd ../engine && python -m uvicorn app.main:app --port ${ENGINE_PORT}${ENGINE_WORKERS > 1 ? ` --workers ${ENGINE_WORKERS}` : ""}`,
       url: `http://localhost:${ENGINE_PORT}/health`,
       // Mọi yêu cầu E2E đi từ cùng một IP → nới hạn mức SEC-1 (120/phút/người gọi) để các worker song song không dính 429.
       env: { ...KHOA_TAT, ENGINE_LUOT_PHUT: "100000" },

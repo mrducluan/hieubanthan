@@ -14,8 +14,8 @@ const MAU: Record<MucVung, string> = {
 };
 const NHAN_MUC: Record<MucVung, string> = { thuan: "thuận", can_bang: "cân bằng", can_chu_dong: "nên chú ý", trung_tinh: "trung tính" };
 // EN-ALL GĐ 8: bản Anh (prop `en` — component dùng được ở máy chủ nên không đọc ngữ cảnh). Cùng chữ lib/chu/nhan-tuong.ts.
-const NHAN_MUC_EN: Record<MucVung, string> = { thuan: "favourable", can_bang: "balanced", can_chu_dong: "needs care", trung_tinh: "neutral" };
-const CHU_EN = { aria: "Face-reading map — a simplified face, nobody's face", toan_mat: "The face as a whole", chu_thich: "Colour key" };
+const NHAN_MUC_EN: Record<MucVung, string> = { thuan: "favorable", can_bang: "balanced", can_chu_dong: "needs care", trung_tinh: "neutral" };
+const CHU_EN = { aria: "Face-reading map — a simplified face, nobody's face", toan_mat: "The face as a whole", chu_thich: "Color key" };
 // Chấm màu chú thích — lớp viết đủ (Tailwind chỉ sinh lớp xuất hiện nguyên văn trong mã).
 const CHAM: Record<MucVung, string> = { thuan: "bg-jade", can_bang: "bg-gold", can_chu_dong: "bg-cinnabar", trung_tinh: "bg-moon" };
 

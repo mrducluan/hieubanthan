@@ -5,7 +5,7 @@
 // cụ thể cung cấp khi người dùng hỏi (giữ trong docs/BAO-MAT.md). Google Analytics giữ tên vì liên quan hộp hỏi cookie.
 import type { Metadata } from "next";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
-import { apDungSeo, layNoiDungTrang, ngayHienThi } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layNoiDungTrang, ngayHienThi } from "@/lib/noi-dung-trang";
 import Link from "@/components/khung/Lien";
 import { Bang, TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
 import { DANG_CAP_NHAT, vanHanh } from "@/lib/van-hanh";
@@ -19,7 +19,7 @@ const META: Metadata = {
 const DUONG = "/chinh-sach-rieng-tu";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  return kemHreflang(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 // ND-4: tiêu đề, lời mở đầu, từng mục (theo neo) và ngày hiệu lực sửa được ở CMS — chỉ Quản trị/Chủ biên, phải tích

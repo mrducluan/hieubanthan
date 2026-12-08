@@ -37,6 +37,7 @@ import { chuChungCms } from "@/lib/cms";
 import { banTiengAnh, dangXemNhap } from "@/lib/noi-dung-trang";
 import { LA_MA_EN, langHtml } from "@/lib/ngon-ngu";
 import { NgonNguProvider } from "@/components/khung/NgonNgu";
+import { SCRIPT_KHOI_TAO_GIAO_DIEN } from "@/lib/giao-dien";
 
 // Display: Newsreader — serif, chữ số đẹp cho con số lớn. Body: Be Vietnam Pro — thiết kế cho tiếng Việt.
 // PERF-1: tách nghiêng ra bản riêng KHÔNG preload — bản nghiêng (64 KB) chỉ dùng ở vài câu trích, trước đây
@@ -136,9 +137,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
     const banVietEn = await banVietTrangEn(hienThi);
     return (
-      <html lang={langHtml(maNn)} className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+      <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
         <DauXacMinh />
         <body>
+          <script id="hbt-theme-init" nonce={nonce} dangerouslySetInnerHTML={{ __html: SCRIPT_KHOI_TAO_GIAO_DIEN }} />
           <GtmNoScript />
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
           <div className="star-field" aria-hidden />
@@ -150,7 +152,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               </Suspense>
               <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
               <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
-              <ChanTrangEn banViet={banVietEn} />
+              <ChanTrangEn banViet={{ cho: hienThi, ve: banVietEn }} />
               <Suspense fallback={<TabDuoi muc={menuCho} />}><TabDuoiEn /></Suspense>
               <HoiDongYCookie />
             </ChuChung>
@@ -176,9 +178,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const hrefEn = banTiengAnh(duongDangMo);
   const goiYEn = Boolean(hrefEn) && uuTien.startsWith("en") && !coTiengViet && !(await cookies()).get("hbt-goi-y-en");
   return (
-    <html lang="vi" className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+    <html lang="vi" suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
       <DauXacMinh />
       <body>
+        <script id="hbt-theme-init" nonce={nonce} dangerouslySetInnerHTML={{ __html: SCRIPT_KHOI_TAO_GIAO_DIEN }} />
         <GtmNoScript />
         {goiYEn && hrefEn && <GoiYTiengAnh href={hrefEn} />}
         {/* SEO-N: WebApplication của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm

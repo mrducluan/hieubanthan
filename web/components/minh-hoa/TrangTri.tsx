@@ -1,6 +1,8 @@
+"use client";
 // MH-1 — hình trang trí (không mang dữ liệu): bầu trời số ở trang chủ + hình nhỏ cho từng mảng.
 // SVG nội dòng, màu theo token giao diện, không tải ảnh ngoài (hợp CSP), có <title> cho trình đọc màn hình.
 import { cn } from "@/lib/utils";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 const tron = (cx: number, cy: number, r: number, g: number) => [cx + r * Math.cos(g), cy + r * Math.sin(g)] as const;
 
@@ -14,15 +16,18 @@ const SAO: [number, number, number][] = [
  *  Chuyển động (chỉ CSS, tắt khi giảm chuyển động): hai vành sao xoay ngược chiều, sao chổi chạy quỹ đạo, chòm sao
  *  tự vẽ rồi có dòng sáng chạy dọc, chín số hiện lần lượt và sáng luân phiên, quầng trăng "thở", rê chuột số nổi lên. */
 export function HinhBauTroi({ className }: { className?: string }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const cx = 200, cy = 200, r = 128;
   const so = Array.from({ length: 9 }, (_, i) => ({ n: i + 1, p: tron(cx, cy, r, -Math.PI / 2 + (2 * Math.PI * i) / 9) }));
   const chom = [1, 4, 7, 2, 5, 8, 3, 6, 9, 1];                 // nét chòm sao nối các số
   const d = chom.map((n, i) => `${i ? "L" : "M"}${so[n - 1]!.p[0].toFixed(1)},${so[n - 1]!.p[1].toFixed(1)}`).join(" ");
   const vach = Array.from({ length: 36 }, (_, k) => tron(cx, cy, r + 46, (k * Math.PI) / 18));
   return (
-    <svg viewBox="0 0 400 400" role="img" aria-label="Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng"
+    <svg viewBox="0 0 400 400" role="img"
+      aria-label={en ? "Illustration: nine numerology numbers arranged in a star ring around a crescent moon" : "Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng"}
       className={cn("h-auto w-full overflow-visible", className)} data-testid="hinh-bau-troi">
-      <title>Chín con số thần số học xếp thành vòng sao quanh vầng trăng</title>
+      <title>{en ? "Nine numerology numbers arranged in a star ring around a crescent moon" : "Chín con số thần số học xếp thành vòng sao quanh vầng trăng"}</title>
       <defs>
         <radialGradient id="hq-trang" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.45" />

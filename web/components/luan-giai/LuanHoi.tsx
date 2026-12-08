@@ -11,6 +11,8 @@ import { useContext, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, Landmark, LockKeyhole, Sprout, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import Link from "@/components/khung/Lien";
+import { useTen } from "@/components/khung/TenHien";
+import { useDuong } from "@/components/khung/NgonNgu";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { ghi } from "@/lib/do-luong";
@@ -266,7 +268,7 @@ function DongMang({ ds, moDun, chuong }: { ds: NamMang[]; moDun: string; chuong:
           <span data-muc={g.muc} className="chip-muc rounded-full px-2 py-0 text-xs">{g.nhan_muc || nhanMuc[g.muc]}</span>
         </p>
         <p className="mt-1 leading-relaxed text-fg-muted">
-          {g.y.charAt(0).toUpperCase() + g.y.slice(1)}.{g.hy && g.muc === "thuan" && !g.y.includes("duyên") ? ` ${chu("lh.hy")}.` : ""}
+          {g.y.charAt(0).toUpperCase() + g.y.slice(1)}.{g.hy && g.muc === "thuan" && !/duyên|romance|love|relationship|partner/i.test(g.y) ? ` ${chu("lh.hy")}.` : ""}
           {g.noi && g.muc !== "can_bang" ? ` ${chu("lh.noi")}.` : ""}
         </p>
         <ViSao canCu={g.can_cu} nho />
@@ -277,12 +279,17 @@ function DongMang({ ds, moDun, chuong }: { ds: NamMang[]; moDun: string; chuong:
 
 // ------------------------------------------------------------------ la bàn nghề
 const MAU_HANH: Record<string, string> = {
-  "Mộc": "rgb(111 211 181)", "Hoả": "rgb(240 138 93)", "Thổ": "rgb(217 178 106)", "Kim": "rgb(207 214 228)", "Thuỷ": "rgb(106 169 240)",
+  "Mộc": "rgb(111 211 181)", "Wood": "rgb(111 211 181)",
+  "Hoả": "rgb(240 138 93)", "Hỏa": "rgb(240 138 93)", "Fire": "rgb(240 138 93)",
+  "Thổ": "rgb(217 178 106)", "Earth": "rgb(217 178 106)",
+  "Kim": "rgb(207 214 228)", "Metal": "rgb(207 214 228)",
+  "Thuỷ": "rgb(106 169 240)", "Thủy": "rgb(106 169 240)", "Water": "rgb(106 169 240)",
 };
 
 function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
   const giam = useReducedMotion();
   const { c: chu } = useChuBaoCao();
+  const ten = useTen();
   const idKhung = useId();
   const [chon, setChon] = useState<string>(nghe.noi_bat ?? nghe.hanh[0]?.hanh ?? "");
   const h = nghe.hanh.find((x) => x.hanh === chon) ?? nghe.hanh[0];
@@ -320,7 +327,7 @@ function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
             return (
               <span key={x.hanh} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${diem[i]!.x}%`, top: `${diem[i]!.y}%` }}>
               <motion.button type="button" aria-pressed={dang} aria-controls={idKhung} data-testid="lh-hanh" data-hanh={x.hanh}
-                data-cap={x.cap || "khong"} aria-label={`${chu("lh.nghe_hanh", { hanh: x.hanh })}: ${nhanCap(x.cap)}`}
+                data-cap={x.cap || "khong"} aria-label={`${chu("lh.nghe_hanh", { hanh: ten("hanh", x.hanh) })}: ${nhanCap(x.cap)}`}
                 onClick={() => { setChon(x.hanh); ghi("chart_interacted", { mo_dun: moDun, kind: "la_ban_nghe_chon", muc: x.cap || "khong" }); }}
                 style={{ borderColor: MAU_HANH[x.hanh], color: MAU_HANH[x.hanh],
                   backgroundColor: x.cap ? `color-mix(in srgb, ${MAU_HANH[x.hanh]} ${x.cap === "chinh" ? 22 : 10}%, transparent)` : undefined }}
@@ -328,7 +335,7 @@ function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
                 transition={giam ? { duration: 0 } : { duration: 0.4, delay: 0.3 + i * 0.1, ease: "easeOut" }}
                 className={cn("flex items-center justify-center rounded-full border font-serif focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold",
                   co, dang && "ring-2 ring-fg/70 ring-offset-2 ring-offset-bg")}>
-                {x.hanh}
+                {ten("hanh", x.hanh)}
               </motion.button>
               </span>
             );
@@ -336,7 +343,7 @@ function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
         </div>
         <div id={idKhung} aria-live="polite" className="min-w-0 text-sm" data-testid="lh-hanh-chi-tiet">
           <p className="flex flex-wrap items-center gap-2">
-            <span className="font-serif text-lg" style={{ color: MAU_HANH[h.hanh] }}>{chu("lh.nghe_hanh", { hanh: h.hanh })}</span>
+            <span className="font-serif text-lg" style={{ color: MAU_HANH[h.hanh] }}>{chu("lh.nghe_hanh", { hanh: ten("hanh", h.hanh) })}</span>
             <span className="rounded-full border border-line px-2 text-xs text-fg-muted">{nhanCap(h.cap)}</span>
           </p>
           <p className="mt-1 leading-relaxed text-fg-muted">{h.nganh.charAt(0).toUpperCase() + h.nganh.slice(1)}.</p>
@@ -366,6 +373,7 @@ function CotHoaGiai({ nhan, Icon, ds, loai }: { nhan: string; Icon: LucideIcon; 
 
 function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
   const { c: chu } = useChuBaoCao();
+  const dg = useDuong();
   return (
     <div className="mt-5" data-testid="lh-hoa-giai">
       <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{chu("lh.hoa_giai_td")}</h4>
@@ -383,7 +391,7 @@ function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
                 <li key={d.loi} className="flex gap-2">
                   <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-fg-faint" />
                   <span>{d.loi}{d.duong?.startsWith("/") && (
-                    <> <Link href={d.duong} className="whitespace-nowrap text-gold underline-offset-4 hover:underline print:hidden">{chu("lh.mo_cong_cu")}</Link></>
+                    <> <Link href={dg(d.duong)} className="whitespace-nowrap text-gold underline-offset-4 hover:underline print:hidden">{chu("lh.mo_cong_cu")}</Link></>
                   )}</span>
                 </li>
               ))}

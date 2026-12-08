@@ -83,7 +83,7 @@ export function CongCuTuoi({ kieu, namMacDinh }: { kieu: Kieu; namMacDinh: numbe
         {kq && (kieu === "lam_nha" ? <KetQuaLamNha d={kq as LamNha} ngonNgu={ngonNgu} /> : kieu === "sao_han" ? <KetQuaSaoHan d={kq as SaoHan} ngonNgu={ngonNgu} /> : <KetQuaXongDat d={kq as XongDat} ngonNgu={ngonNgu} />)}
       </div>
       {/* Thẻ xông đất theo năm: chỉ năm + can chi năm, không tuổi gia chủ vừa nhập. */}
-      {kq && !en && kieu === "xong_dat" && (kq as XongDat).nam.nam >= NAM_BANG_TU && (
+      {kq && kieu === "xong_dat" && (kq as XongDat).nam.nam >= NAM_BANG_TU && (
         <NutChiaSeXongDat nam={(kq as XongDat).nam.nam} canChi={(kq as XongDat).nam.can_chi} />
       )}
       {kq && <CuoiBaiDoc moDun={MO_DUN[kieu]} cauHoi={kieu === "sao_han" ? c("cc.hoi_sh") : c("cc.hoi_khac")} khongCta={en} />}

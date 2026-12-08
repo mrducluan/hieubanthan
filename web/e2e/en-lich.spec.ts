@@ -211,7 +211,7 @@ test.describe("/en/today", () => {
     await expect(page.getByTestId("ba-la")).toBeVisible();
     await expect(page.getByTestId("tuan-cua-toi")).toBeVisible({ timeout: 20_000 });
     // không có ở bản Anh
-    await expect(page.locator("[data-testid=chia-se-the-hom-nay]")).toHaveCount(0);
+    await expect(page.locator("[data-testid=chia-se-the-hom-nay]")).toHaveCount(1);
     // lật ba lá
     for (const ma of ["tarot", "so", "thoi_khac"]) await page.getByTestId(`ba-la-${ma}`).click();
     await expect(page.getByTestId("ba-la-ghep")).toBeVisible();

@@ -50,7 +50,7 @@ export default async function Page(p: P) {
   const [d, gan, lich] = await Promise.all([lichNamCongKhai(n), cacNamLich(Math.max(1901, n - 3), Math.min(2098, n + 5)), lichNgayCongKhai(n)]);
   if (!d) throw new Error("engine lịch không phản hồi");
   const l = await chuLichMayChu();
-  if (l.en) return <TrangNamEn n={n} d={d} l={l} />;
+  if (l.en) return <TrangNamEn n={n} d={d} l={l} lich={lich} />;
   const duong = duongLichAm(n), bien = { nam: String(n), can_chi: d.can_chi };
   const nd = await layNoiDungTrang(duong, bien), c = taoChu(CHU_LICH_AM_NAM, nd.chu);
   const tieuDe = c("dau.tieu_de", bien);
@@ -153,7 +153,7 @@ export default async function Page(p: P) {
 export const generateMetadata = async (...a: Parameters<typeof metaGoc>) => voiAnhChiaSe(await metaGoc(...a));
 
 /** EN-ALL GĐ 8 — /en/lunar-calendar/{năm}: dữ liệu engine bản Anh, chữ lib/chu/lich.ts, không CMS, không ảnh tóm tắt. */
-function TrangNamEn({ n, d, l }: { n: number; d: NonNullable<Awaited<ReturnType<typeof lichNamCongKhai>>>; l: Awaited<ReturnType<typeof chuLichMayChu>> }) {
+function TrangNamEn({ n, d, l, lich }: { n: number; d: NonNullable<Awaited<ReturnType<typeof lichNamCongKhai>>>; l: Awaited<ReturnType<typeof chuLichMayChu>>; lich: Awaited<ReturnType<typeof lichNgayCongKhai>> }) {
   const { c, ma } = l;
   const ngay = (iso: string) => dinhNgay(iso, ma, "dai");
   const duong = duongLichAm(n, true), nam = String(n);
@@ -169,6 +169,7 @@ function TrangNamEn({ n, d, l }: { n: number; d: NonNullable<Awaited<ReturnType<
       <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, ...dd]} className="mb-2" />
       <TieuDeMuc cap={1} nho={c("lan.nhan", { can_chi: d.can_chi })} lon={tieuDe} />
       <TraLoiNhanh chu={d.tra_loi_nhanh} en />
+      {lich && <LichAmNam d={lich} homNay={homNayVN()} className="mt-6" />}
       <section className="mt-8" aria-labelledby="bang-thang">
         <h2 id="bang-thang" className="text-2xl">{c("lan.bang", { nam })}</h2>
         <div className="mt-4 overflow-x-auto">

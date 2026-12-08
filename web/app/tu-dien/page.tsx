@@ -1,5 +1,6 @@
 // GN — Từ điển thuật ngữ dễ hiểu (trang công khai, SEO): giải nghĩa đời thường cho mọi thuật ngữ 5 mảng.
 // Nội dung từ KB của engine (nháp AI, luôn gắn nhãn); render phía server để máy tìm kiếm và AI đọc được.
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
 import { tuDien } from "@/lib/kien-thuc";
@@ -8,10 +9,25 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { goiLd, ldDuongDan, siteUrl, urlDayDu } from "@/lib/seo";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
-import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { TimTuDien } from "./TimTuDien";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
 
 export const revalidate = 21600;
+
+const TEN_MANG_EN: Record<string, string> = {
+  tuvi: "Zi Wei Dou Shu",
+  battu: "BaZi (Four Pillars)",
+  kinhdich: "I Ching",
+  phongthuy: "Feng Shui",
+  thanso: "Numerology",
+  nhantuong: "Face Reading",
+  tarot: "Tarot",
+  chiemtinh: "Western Astrology",
+  kymon: "Qi Men Dun Jia",
+  chung: "General",
+};
 
 const META: Metadata = {
   title: "Từ điển thuật ngữ Tử vi, Bát tự, Kinh Dịch, Phong thuỷ",
@@ -19,49 +35,68 @@ const META: Metadata = {
   alternates: { canonical: "/tu-dien", types: { "text/markdown": "/tu-dien.md" } },
 };
 
-
 const DUONG = "/tu-dien";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    return metaEn({
+      title: "Glossary of BaZi, Zi Wei, I Ching, Feng Shui & Numerology — Hieuban",
+      description: "Plain-English definitions for over 200 terms across BaZi, Zi Wei Dou Shu, Feng Shui, I Ching, Face Reading, Numerology, Tarot, and Astrology.",
+      path: "/en/glossary",
+      vi: DUONG,
+    });
+  }
+  return kemHreflang(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 export default async function Trang() {
-  const [d, nd] = await Promise.all([tuDien(), layNoiDungTrang(DUONG)]);
+  const { ngonNgu } = await ngonNguMayChu();
+  const en = ngonNgu === "en";
+  const [d, nd] = await Promise.all([tuDien(), en ? Promise.resolve(null) : layNoiDungTrang(DUONG)]);
   const muc = d?.muc ?? [];
+  const tenMangMap: Record<string, string> = en
+    ? Object.fromEntries(Object.keys(TEN_MANG).map((k) => [k, TEN_MANG_EN[k] ?? TEN_MANG[k]!]))
+    : TEN_MANG;
+  const duongChinh = en ? "/en/glossary" : "/tu-dien";
   return (
     <div className="mx-auto max-w-4xl md:py-4">
       {muc.length > 0 && (
         <JsonLd data={goiLd(
           {
-            "@type": "DefinedTermSet", "@id": `${urlDayDu("/tu-dien")}#tu-dien`, name: "Từ điển thuật ngữ huyền học",
-            url: urlDayDu("/tu-dien"), inLanguage: "vi-VN", publisher: { "@id": `${siteUrl()}/#to-chuc` },
+            "@type": "DefinedTermSet", "@id": `${urlDayDu(duongChinh)}#tu-dien`,
+            name: en ? "Hieuban Glossary of Metaphysical Terms" : "Từ điển thuật ngữ huyền học",
+            url: urlDayDu(duongChinh), inLanguage: en ? "en-US" : "vi-VN", publisher: { "@id": `${siteUrl()}/#to-chuc` },
             hasDefinedTerm: muc.map((m) => ({
-              // SEO-K: mỗi thuật ngữ có @id/url = neo trên trang (#mã) → AI dẫn thẳng tới định nghĩa.
-              "@type": "DefinedTerm", "@id": `${urlDayDu("/tu-dien")}#${m.ma}`, url: `${urlDayDu("/tu-dien")}#${m.ma}`,
+              "@type": "DefinedTerm", "@id": `${urlDayDu(duongChinh)}#${m.ma}`, url: `${urlDayDu(duongChinh)}#${m.ma}`,
               name: m.ten, description: m.de_hieu, termCode: m.ma,
-              ...(m.han ? { alternateName: m.han } : {}), inDefinedTermSet: `${urlDayDu("/tu-dien")}#tu-dien`,
+              ...(m.han ? { alternateName: m.han } : {}), inDefinedTermSet: `${urlDayDu(duongChinh)}#tu-dien`,
             })),
           },
-          ldDuongDan([{ ten: "Trang chủ", duong: "/" }, { ten: "Từ điển", duong: "/tu-dien" }]),
+          en ? ldDuongDanEn([{ ten: "Glossary", duong: "/en/glossary" }]) : ldDuongDan([{ ten: "Trang chủ", duong: "/" }, { ten: "Từ điển", duong: "/tu-dien" }]),
         )} />
       )}
       <header className="space-y-3">
-        <p className="eyebrow flex items-center gap-2"><BookOpen className="size-4" aria-hidden /> Từ điển</p>
-        <h1 className="text-4xl">{nd.dau.h1 ?? "Từ điển thuật ngữ — nói cho dễ hiểu"}</h1>
-        <LoiDanCms nd={nd} className="text-fg-muted">
-          Mỗi thuật ngữ trong lá số và lời luận giải đều có lời giải nghĩa bằng ngôn ngữ đời thường. Trong câu trả lời, chữ
-          gạch chân chấm là thuật ngữ — bấm vào để xem nhanh.
-        </LoiDanCms>
-        <p className="text-xs text-fg-faint">Ban biên tập Hiểu Bản Thân biên soạn · {d?.nguon}</p>
+        <p className="eyebrow flex items-center gap-2"><BookOpen className="size-4" aria-hidden /> {en ? "Glossary" : "Từ điển"}</p>
+        <h1 className="text-4xl">{en ? "Glossary of terms — in plain English" : (nd?.dau.h1 ?? "Từ điển thuật ngữ — nói cho dễ hiểu")}</h1>
+        {en ? (
+          <p className="text-fg-muted">
+            Every technical term that appears in a chart or reading has a plain-English definition here. Inside any reading, tap a dotted-underline term to preview its definition on the spot.
+          </p>
+        ) : (
+          <LoiDanCms nd={nd!} className="text-fg-muted">
+            Mỗi thuật ngữ trong lá số và lời luận giải đều có lời giải nghĩa bằng ngôn ngữ đời thường. Trong câu trả lời, chữ
+            gạch chân chấm là thuật ngữ — bấm vào để xem nhanh.
+          </LoiDanCms>
+        )}
+        <p className="text-xs text-fg-faint">{en ? "Compiled by the Hieuban editorial team" : "Ban biên tập Hiểu Bản Thân biên soạn"}{d?.nguon ? ` · ${d.nguon}` : ""}</p>
       </header>
-      <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mt-8" />
+      {nd && <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mt-8" />}
       {muc.length === 0 ? (
-        <p className="mt-8 text-fg-muted">Từ điển đang tải, vui lòng quay lại sau ít phút.</p>
+        <p className="mt-8 text-fg-muted">{en ? "The glossary is loading — please check back in a moment." : "Từ điển đang tải, vui lòng quay lại sau ít phút."}</p>
       ) : (
         <div className="mt-8 space-y-8">
-          <TimTuDien tenMang={TEN_MANG} tong={muc.length} />
-          {Object.entries(TEN_MANG).map(([md, ten]) => {
+          <TimTuDien tenMang={tenMangMap} tong={muc.length} />
+          {Object.entries(tenMangMap).map(([md, ten]) => {
             const ds = muc.filter((m) => m.mo_dun === md);
             if (!ds.length) return null;
             return (
@@ -76,8 +111,8 @@ export default async function Trang() {
                         {m.ten}{m.han && <span className="ml-2 text-base text-fg-faint" style={{ fontFamily: "serif" }}>{m.han}</span>}
                       </dt>
                       <dd className="mt-1 text-sm leading-relaxed text-fg-muted">{m.de_hieu}</dd>
-                      {m.vi_du && <dd className="mt-1 text-sm text-fg-faint">Ví dụ: {m.vi_du}</dd>}
-                      {m.bien_the.length > 0 && <dd className="mt-1 text-xs text-fg-faint">Còn gọi: {m.bien_the.join(", ")}</dd>}
+                      {m.vi_du && <dd className="mt-1 text-sm text-fg-faint">{en ? "Example: " : "Ví dụ: "}{m.vi_du}</dd>}
+                      {m.bien_the.length > 0 && <dd className="mt-1 text-xs text-fg-faint">{en ? "Also called: " : "Còn gọi: "}{m.bien_the.join(", ")}</dd>}
                     </div>
                   ))}
                 </dl>
@@ -86,8 +121,29 @@ export default async function Trang() {
           })}
         </div>
       )}
-      <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-12" />
-      <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-12" />
+      {en && (
+        <nav aria-label="Explore systems" className="mt-12 rounded-2xl border border-line/70 bg-surface/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Explore the systems behind these terms</p>
+          <div className="mt-3 flex flex-wrap gap-2 text-sm">
+            {([
+              ["/en/zi-wei-dou-shu", "Zi Wei Dou Shu"],
+              ["/en/bazi", "BaZi (Four Pillars)"],
+              ["/en/feng-shui", "Feng Shui"],
+              ["/en/i-ching", "I Ching"],
+              ["/en/numerology", "Numerology"],
+              ["/en/tarot", "Tarot"],
+              ["/en/astrology", "Western Astrology"],
+              ["/en/library", "Reference Library"],
+            ] as const).map(([href, label]) => (
+              <Link key={href} href={href} className="rounded-full border border-line/80 px-3.5 py-1.5 text-fg-muted transition-colors hover:border-gold/60 hover:text-gold">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+      {nd && <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-12" />}
+      {nd && <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-12" />}
     </div>
   );
 }

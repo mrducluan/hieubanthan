@@ -28,7 +28,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const r = await goiEngineDaKiem(sinh, "/v1/thanso/the-ngay", dauNguoiGoi(req));
   if (!r.ok) return r.res;
   const d = r.body as TheNgayEngine;
-  const k = (d.ngay_ca_nhan.nghia ?? "").replace(/^Ngày cá nhân \d+:\s*/, "").replace(/\.$/, "").slice(0, 90);
+  const k = (d.ngay_ca_nhan.nghia ?? "").replace(/^(?:Ngày cá nhân|Personal Day) \d+:\s*/i, "").replace(/\.$/, "").slice(0, 90);
   try {
     return NextResponse.json({ ma: kyMaNgay({ t: ten_hien_thi, n: d.ngay_ca_nhan.so, d: d.ngay_xem, ...(k ? { k } : {}),
       ...(d.so_noi_bat ? { s: d.so_noi_bat.goc } : {}) }), ngay: d.ngay_xem });

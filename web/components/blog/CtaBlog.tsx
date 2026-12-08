@@ -10,7 +10,10 @@ import { ArrowRight, BookOpenText, Check, Compass, Layers, Orbit, ScanFace } fro
 import { Button } from "@/components/ui/button";
 import { BieuTuongManh } from "@/components/chia-se/TheBanDo";
 import { CtaCuoiBai } from "@/components/khung/CtaCuoiBai";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { CHU_BLOG_EN, THONG_TIN_MANG_EN } from "@/lib/chu/blog-en";
 import { lienKetKienThuc, THONG_TIN_MANG, type MangBlog } from "@/lib/blog-mang";
+import { duongTheo } from "@/lib/duong-en";
 import { ghi } from "@/lib/do-luong";
 import { GoiYCheo, yeuCauGoiY, type TheGoiY } from "@/lib/goi-y-cheo";
 import { tenGoi, useHoSo } from "@/lib/hoso";
@@ -39,13 +42,13 @@ function ChomSao() {
 }
 
 /** Luận giải nhỏ cá nhân hoá cho mảng đích (engine), khi có hồ sơ trên máy. */
-function useTheRieng(mang: MangBlog): { the: TheGoiY | null; coHoSo: boolean; ten: string | null } {
+function useTheRieng(mang: MangBlog, en: boolean): { the: TheGoiY | null; coHoSo: boolean; ten: string | null } {
   const hs = useHoSo();
   const quyUoc = useQuyUocDD();
   const [the, setThe] = useState<TheGoiY | null>(null);
   const dich = THONG_TIN_MANG[mang].mangGoiY;
   useEffect(() => {
-    if (!hs || !dich) { setThe(null); return; }
+    if (!hs || !dich || en) { setThe(null); return; }
     let huy = false;
     // Engine trả thẻ cho MỌI mảng khác "mảng hiện tại" → khai mảng hiện tại là một mảng khác đích để chắc chắn có thẻ đích.
     const hienTai = dich === "hom_nay" ? "than_so" : "hom_nay";
@@ -58,14 +61,17 @@ function useTheRieng(mang: MangBlog): { the: TheGoiY | null; coHoSo: boolean; te
       })
       .catch(() => { if (!huy) setThe(null); });
     return () => { huy = true; };
-  }, [hs, quyUoc, dich]);
+  }, [hs, quyUoc, dich, en]);
   return { the, coHoSo: Boolean(hs), ten: hs ? tenGoi(hs) : null };
 }
 
 export function CtaBlog({ mang, className }: { mang: MangBlog; className?: string }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const tt = THONG_TIN_MANG[mang];
-  const { the, coHoSo, ten } = useTheRieng(mang);
-  const caNhan = Boolean(the?.ca_nhan);
+  const ttEn = THONG_TIN_MANG_EN[mang];
+  const { the, coHoSo, ten } = useTheRieng(mang, en);
+  const caNhan = !en && Boolean(the?.ca_nhan);
   const khung = useRef<HTMLElement>(null);
   const daDo = useRef(false);
   useEffect(() => {
@@ -77,9 +83,14 @@ export function CtaBlog({ mang, className }: { mang: MangBlog; className?: strin
     io.observe(el);
     return () => io.disconnect();
   }, [mang, caNhan]);
-  const duong = the?.duong ?? tt.duong;
+  const duong = en ? ttEn.duong : (the?.duong ?? tt.duong);
   const bam = (tu: string) => ghi("cross_cta_clicked", { tu, den: mang, ca_nhan: caNhan ? 1 : 0 });
-  const kienThuc = lienKetKienThuc(mang);
+  const kienThuc = en ? ttEn.kienThuc : lienKetKienThuc(mang);
+  const tenMang = en ? ttEn.ten : tt.ten;
+  const tieuDe = en ? ttEn.tieuDe : tt.tieuDe;
+  const loi = en ? ttEn.loi : tt.loi;
+  const diem = en ? ttEn.diem : tt.diem;
+  const nut = en ? ttEn.nut : (caNhan && the ? the.cta : tt.nut);
 
   return (
     <div className={cn("space-y-6", className)} data-nosnippet="">
@@ -91,27 +102,35 @@ export function CtaBlog({ mang, className }: { mang: MangBlog; className?: strin
             <BieuTuong mang={mang} className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="eyebrow text-gold">{caNhan && ten ? `Dành riêng cho ${ten}` : `Dành cho bạn · ${tt.ten}`}</p>
-            <h2 id="cta-blog-tieu-de" className="mt-2 font-serif text-2xl leading-tight text-fg sm:text-3xl">{tt.tieuDe}</h2>
+            <p className="eyebrow text-gold">
+              {en
+                ? (coHoSo && ten ? CHU_BLOG_EN.ctaPersonalFor(ten) : CHU_BLOG_EN.ctaForYou(tenMang))
+                : (caNhan && ten ? `Dành riêng cho ${ten}` : `Dành cho bạn · ${tenMang}`)}
+            </p>
+            <h2 id="cta-blog-tieu-de" className="mt-2 font-serif text-2xl leading-tight text-fg sm:text-3xl">{tieuDe}</h2>
             {the && caNhan ? (
               <div className="mt-3 space-y-2" data-testid="cta-blog-rieng">
                 <p className="leading-relaxed text-fg">{the.nhan ? <b className="text-gold">{the.nhan} · </b> : null}{the.cau}</p>
                 {the.cau_hoi && <p className="italic leading-relaxed text-fg-muted">{the.cau_hoi}</p>}
               </div>
             ) : (
-              <p className="mt-3 leading-relaxed text-fg-muted">{tt.loi}</p>
+              <p className="mt-3 leading-relaxed text-fg-muted">{loi}</p>
             )}
-            {the?.can_them && <p className="mt-2 text-sm text-fg-faint">{the.can_them}</p>}
+            {the?.can_them && !en && <p className="mt-2 text-sm text-fg-faint">{the.can_them}</p>}
             <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-              {tt.diem.map((d) => (
+              {diem.map((d) => (
                 <li key={d} className="flex items-start gap-2 text-sm leading-snug text-fg-muted">
                   <Check className="mt-0.5 size-4 shrink-0 text-jade" aria-hidden />{d}
                 </li>
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Button asChild size="lg"><Link href={duong} onClick={() => bam("blog")} data-testid="cta-blog-nut">{caNhan && the ? the.cta : tt.nut} <ArrowRight aria-hidden /></Link></Button>
-              <span className="text-xs text-fg-faint">{coHoSo ? "Dùng hồ sơ đã lưu trên máy bạn — không gửi đi đâu khác." : "Miễn phí · 30 giây · không cần tài khoản."}</span>
+              <Button asChild size="lg"><Link href={duong} onClick={() => bam("blog")} data-testid="cta-blog-nut">{nut} <ArrowRight aria-hidden /></Link></Button>
+              <span className="text-xs text-fg-faint">
+                {en
+                  ? (coHoSo ? CHU_BLOG_EN.ctaSavedProfile : CHU_BLOG_EN.ctaFreeFast)
+                  : (coHoSo ? "Dùng hồ sơ đã lưu trên máy bạn — không gửi đi đâu khác." : "Miễn phí · 30 giây · không cần tài khoản.")}
+              </span>
             </div>
           </div>
         </div>
@@ -119,15 +138,15 @@ export function CtaBlog({ mang, className }: { mang: MangBlog; className?: strin
 
       {kienThuc.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="cta-blog-kien-thuc">
-          <span className="text-fg-faint">Kiến thức {tt.ten.toLowerCase()}:</span>
+          <span className="text-fg-faint">{en ? CHU_BLOG_EN.ctaLearnLabel(tenMang) : `Kiến thức ${tenMang.toLowerCase()}:`}</span>
           {kienThuc.map((l) => (
-            <Link key={l.duong} href={l.duong} onClick={() => bam("blog_kien_thuc")}
+            <Link key={l.duong} href={duongTheo(ngonNgu, l.duong)} onClick={() => bam("blog_kien_thuc")}
               className="rounded-full border border-line px-3 py-1 text-fg-muted transition-colors hover:border-gold/60 hover:text-fg">{l.ten}</Link>
           ))}
         </div>
       )}
 
-      <CtaCuoiBai moDun={tt.moDun} />
+      {!en && <CtaCuoiBai moDun={tt.moDun} />}
     </div>
   );
 }
@@ -135,16 +154,21 @@ export function CtaBlog({ mang, className }: { mang: MangBlog; className?: strin
 /** Thẻ nhỏ ở cột phải (dưới mục lục): một dòng mời dùng công cụ của mảng — luôn trong tầm mắt khi đọc, như thẻ sản phẩm
  *  bên lề của blog kỹ thuật. */
 export function CtaBen({ mang }: { mang: MangBlog }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const tt = THONG_TIN_MANG[mang];
+  const ttEn = THONG_TIN_MANG_EN[mang];
   return (
-    <Link href={tt.duong} onClick={() => ghi("cross_cta_clicked", { tu: "blog_ben", den: mang, ca_nhan: 0 })} data-testid="cta-ben" data-mang={mang}
+    <Link href={en ? ttEn.duong : tt.duong} onClick={() => ghi("cross_cta_clicked", { tu: "blog_ben", den: mang, ca_nhan: 0 })} data-testid="cta-ben" data-mang={mang}
       className="glass group flex items-center gap-3 rounded-2xl p-3.5 text-sm">
       <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-gold/40 bg-[#1a1530] text-gold">
         <BieuTuong mang={mang} className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-fg">{mang === "chung" ? "Bạn là số mấy?" : `Xem ${tt.ten} của bạn`}</span>
-        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-fg-faint">{tt.ngan}</span>
+        <span className="block font-medium text-fg">
+          {en ? CHU_BLOG_EN.ctaSideHeading(ttEn.ten, mang === "chung") : (mang === "chung" ? "Bạn là số mấy?" : `Xem ${tt.ten} của bạn`)}
+        </span>
+        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-fg-faint">{en ? ttEn.ngan : tt.ngan}</span>
       </span>
       <ArrowRight className="size-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" aria-hidden />
     </Link>

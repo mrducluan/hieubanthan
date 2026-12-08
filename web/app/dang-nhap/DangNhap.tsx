@@ -8,6 +8,9 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_TAI_KHOAN, loiDangNhapTheo } from "@/lib/chu/tai-khoan";
 import { coTaiKhoan, supabase } from "@/lib/supabase/trinh-duyet";
 import { cachDangNhap, type NhaCungCap } from "@/lib/dang-nhap";
 import { laEmailZalo } from "@/lib/zalo-email";
@@ -41,8 +44,17 @@ function BieuTuong({ p }: { p: NhaCungCap }) {
 export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
+  const c = taoChu(CHU_TAI_KHOAN, null, ngonNgu);
+
   const cach = cachDangNhap();
-  const [kenh, setKenh] = useState<"email" | "sdt">(cach.email || !cach.sdt ? "email" : "sdt");
+  // EN-ALL GĐ 9: bản Anh ẩn đăng nhập Zalo và SĐT +84 Việt Nam; giữ Email OTP + Google OAuth.
+  const coSdt = !en && cach.sdt;
+  const oauth = en ? cach.oauth.filter((p) => p !== "zalo") : cach.oauth;
+
+  const [kenh, setKenh] = useState<"email" | "sdt">(cach.email || !coSdt ? "email" : "sdt");
   const [email, setEmail] = useState("");
   const [sdt, setSdt] = useState("");
   const [ma, setMa] = useState("");
@@ -50,9 +62,10 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(() => {
     if (!params.get("loi")) return null;
-    if (params.get("loi") !== "zalo") return loiDangNhap(params.get("b"));
+    if (params.get("loi") !== "zalo") return loiDangNhapTheo(params.get("b"), en, loiDangNhap);
     // Zalo: kèm tên bước lỗi (chỉ chữ thường + gạch dưới) để chủ dự án / hỗ trợ biết lỗi ở đâu.
-    const buoc = params.get("loi") === "zalo" ? (params.get("b") ?? "").replace(/[^a-z_]/g, "").slice(0, 20) : "";
+    const buoc = (params.get("b") ?? "").replace(/[^a-z_]/g, "").slice(0, 20);
+    if (en) return buoc ? `Sign-in didn't go through. Please try again. (Code: ${buoc})` : "Sign-in didn't go through. Please try again.";
     if (buoc === "mat_cookie" || buoc === "state")
       return "Đăng nhập Zalo chưa xong vì trang quay về mở ở trình duyệt khác. Hãy mở hieuban.com bằng Chrome / Safari rồi bấm lại Zalo.";
     if (buoc === "zalo_tu_choi") return "Bạn chưa cho phép đăng nhập bằng Zalo. Bấm lại nếu muốn thử tiếp.";
@@ -70,9 +83,9 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
     return (
       <Card className="mx-auto max-w-md text-center">
         <Lock className="mx-auto size-6 text-gold" aria-hidden />
-        <h1 className="mt-3 text-2xl">Tài khoản đang được chuẩn bị</h1>
-        <p className="mt-2 text-sm text-fg-muted">Hồ sơ của bạn vẫn lưu an toàn trên máy này và dùng được cho mọi mảng.</p>
-        <Button asChild variant="secondary" className="mt-5"><Link href="/ban-than">Về hồ sơ của tôi</Link></Button>
+        <h1 className="mt-3 text-2xl">{c("dn.chua_bat_td")}</h1>
+        <p className="mt-2 text-sm text-fg-muted">{c("dn.chua_bat_mo")}</p>
+        <Button asChild variant="secondary" className="mt-5"><Link href={d("/ban-than")}>{c("dn.ve_ho_so")}</Link></Button>
       </Card>
     );
   }
@@ -80,31 +93,35 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
   // ?tiep= (vd /quan-tri): chỉ nhận đường dẫn nội bộ — "//evil.com", "/\\evil.com" bị bỏ (callback cũng kiểm lại).
   // SEC-2: cấm cả khoảng trắng / tab / xuống dòng — trình duyệt bỏ tab nên "/\t/evil.com" thành "//evil.com".
   const tiepXin = params.get("tiep");
-  const tiep = tiepXin && /^\/(?![/\\])[^\s\\]*$/.test(tiepXin) ? tiepXin : "/tai-khoan";
+  const tiepMacDinh = en ? "/en/account" : "/tai-khoan";
+  const tiep = tiepXin && /^\/(?![/\\])[^\s\\]*$/.test(tiepXin) ? tiepXin : tiepMacDinh;
   // Đi thẳng từ nút "Mở toàn bộ" của báo cáo (lib/sao-client): nói rõ đăng nhập xong quay về đâu + quà chào mừng.
   const tuBaoCao = params.get("tu") === "bao_cao";
   const quaXin = Number(params.get("qua"));
   const qua = Number.isInteger(quaXin) && quaXin > 0 && quaXin <= 500 ? quaXin : 0;
-  const veLai = () => `${window.location.origin}/auth/callback?tiep=${encodeURIComponent(tiep)}`;
+  const veLai = () => `${window.location.origin}/auth/callback?tiep=${encodeURIComponent(tiep)}${en ? "&lang=en" : ""}`;
 
   async function gui(e: React.FormEvent) {
     e.preventDefault();
     setLoi(null); setDang(true);
     try {
       if (kenh === "email") {
-        if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("Email chưa đúng.");
-        if (laEmailZalo(email)) throw new Error("Tài khoản này đăng nhập bằng nút Zalo.");
-        const { error } = await (await sb()).auth.signInWithOtp({ email, options: { emailRedirectTo: veLai() } });
+        if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error(c("dn.loi_email"));
+        if (laEmailZalo(email)) throw new Error(c("dn.loi_zalo_email"));
+        const { error } = await (await sb()).auth.signInWithOtp({
+          email,
+          options: en ? { emailRedirectTo: veLai(), data: { lang: "en" } } : { emailRedirectTo: veLai() },
+        });
         if (error) throw error;
       } else {
         const p = chuanHoaSdt(sdt);
-        if (!p) throw new Error("Số điện thoại chưa đúng (vd 0912 345 678).");
+        if (!p) throw new Error(c("dn.loi_sdt"));
         const { error } = await (await sb()).auth.signInWithOtp({ phone: p });
         if (error) throw error;
       }
       setDaGui(true);
     } catch (e2) {
-      setLoi(e2 instanceof Error ? e2.message : "Chưa gửi được mã.");
+      setLoi(e2 instanceof Error ? e2.message : c("dn.loi_gui"));
     } finally {
       setDang(false);
     }
@@ -117,80 +134,87 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
       ? await (await sb()).auth.verifyOtp({ email, token: ma.trim(), type: "email" })
       : await (await sb()).auth.verifyOtp({ phone: chuanHoaSdt(sdt) ?? "", token: ma.trim(), type: "sms" });
     setDang(false);
-    if (error) setLoi("Mã chưa đúng hoặc đã hết hạn.");
+    if (error) setLoi(c("dn.loi_ma"));
     else router.push(tiep);
   }
 
+  const tenApp = app === "instagram" ? "Instagram" : "Facebook";
   return (
     <div className="mx-auto max-w-md">
-      <p className="eyebrow">Tài khoản</p>
+      <p className="eyebrow">{c("dn.eyebrow")}</p>
       {tuBaoCao ? (<>
-        <h1 className="mt-2 text-3xl">Đăng nhập để đọc tiếp</h1>
+        <h1 className="mt-2 text-3xl">{c("dn.tu_bc_td")}</h1>
         <p className="mt-3 text-fg-muted" data-testid="dang-nhap-tu-bao-cao">
-          {qua > 0 ? <>Lưu hồ sơ vào tài khoản là nhận ngay <b className="text-gold">{qua} Sao</b>. </> : null}
-          Đăng nhập xong bạn quay lại đúng báo cáo đang đọc. Không cần mật khẩu.
+          {qua > 0 ? <>{c("dn.tu_bc_qua", { qua: String(qua) })} </> : null}
+          {c("dn.tu_bc_mo")}
         </p>
       </>) : (<>
-        <h1 className="mt-2 text-4xl">Lưu hồ sơ vĩnh viễn</h1>
-        <p className="mt-3 text-fg-muted">Đăng nhập để dùng hồ sơ trên mọi thiết bị. Không cần mật khẩu.</p>
+        <h1 className="mt-2 text-4xl">{c("dn.td")}</h1>
+        <p className="mt-3 text-fg-muted">{c("dn.mo")}</p>
       </>)}
 
       <Card className="mt-6 space-y-5">
-        {app && app !== "zalo" && cach.oauth.includes("google") && (
+        {app && app !== "zalo" && oauth.includes("google") && (
           <p className="rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-xs text-fg-muted" data-testid="dang-nhap-trong-app">
-            Bạn đang mở trong ứng dụng {app === "instagram" ? "Instagram" : "Facebook"}: Google thường không cho đăng nhập ở đây.
-            {cach.oauth.includes("facebook") ? " Bấm “Tiếp tục với Facebook” là xong ngay." : " Bấm ⋯ ở góc màn hình → “Mở trong trình duyệt” rồi đăng nhập."}
+            {c("dn.trong_app", { app: tenApp })}
+            {oauth.includes("facebook") ? c("dn.trong_app_fb") : c("dn.trong_app_mo")}
           </p>
         )}
-        {xepNhaCungCap(cach.oauth, app).map((p) => p === "zalo" || (p === "google" && googleQuaSite) ? (
+        {xepNhaCungCap(oauth, app).map((p) => p === "zalo" || (p === "google" && googleQuaSite) ? (
           // DN-2 Zalo / DN-3 Google: đi qua máy chủ web (Zalo: Supabase không có sẵn; Google: không lộ tên miền Supabase)
           // — điều hướng trang thật, không fetch.
           <Button key={p} asChild variant="secondary" className="w-full" data-testid={`dang-nhap-${p}`}>
-            <a href={`/auth/${p}?tiep=${encodeURIComponent(tiep)}`}><BieuTuong p={p} />Tiếp tục với {TEN[p]}</a>
+            <a href={`/auth/${p}?tiep=${encodeURIComponent(tiep)}${en ? "&lang=en" : ""}`}><BieuTuong p={p} />{c("dn.tiep_tuc_voi", { ten: TEN[p] })}</a>
           </Button>
         ) : (
           <Button key={p} variant="secondary" className="w-full" data-testid={`dang-nhap-${p}`}
-            onClick={() => void sb().then((c) => c.auth.signInWithOAuth({ provider: p, options: { redirectTo: veLai() } }))
-              .then((r) => { if (r.error) setLoi("Chưa mở được cách đăng nhập này, thử cách khác."); })}>
+            onClick={() => void sb().then((cl) => cl.auth.signInWithOAuth({ provider: p, options: { redirectTo: veLai() } }))
+              .then((r) => { if (r.error) setLoi(c("dn.loi_oauth")); })}>
             <BieuTuong p={p} />
-            Tiếp tục với {TEN[p]}
+            {c("dn.tiep_tuc_voi", { ten: TEN[p] })}
           </Button>
         ))}
-        {(cach.email || cach.sdt) && (<>
-        <div className="flex items-center gap-3 text-xs text-fg-faint"><span className="h-px flex-1 bg-line" />{(cach.oauth.length ? "hoặc " : "") + (cach.email ? "nhận mã qua email" : "nhận mã qua tin nhắn")}<span className="h-px flex-1 bg-line" /></div>
+        {(cach.email || coSdt) && (<>
+        <div className="flex items-center gap-3 text-xs text-fg-faint">
+          <span className="h-px flex-1 bg-line" />
+          {(oauth.length ? c("dn.hoac") : "") + (cach.email ? c("dn.nhan_ma_email") : c("dn.nhan_ma_sms"))}
+          <span className="h-px flex-1 bg-line" />
+        </div>
 
         <Tabs value={kenh} onValueChange={(v) => { setKenh(v as "email" | "sdt"); setDaGui(false); setMa(""); }}>
-          {cach.sdt && cach.email && (
+          {coSdt && cach.email && (
             <TabsList className="w-full">
-              <TabsTrigger value="email" className="flex-1"><Mail className="mr-1.5 inline size-3.5" aria-hidden />Email</TabsTrigger>
-              <TabsTrigger value="sdt" className="flex-1"><Phone className="mr-1.5 inline size-3.5" aria-hidden />Số điện thoại</TabsTrigger>
+              <TabsTrigger value="email" className="flex-1"><Mail className="mr-1.5 inline size-3.5" aria-hidden />{c("dn.tab_email")}</TabsTrigger>
+              <TabsTrigger value="sdt" className="flex-1"><Phone className="mr-1.5 inline size-3.5" aria-hidden />{c("dn.tab_sdt")}</TabsTrigger>
             </TabsList>
           )}
           {!daGui ? (
             <form onSubmit={gui} className="mt-5 space-y-4">
               {cach.email && (
                 <TabsContent value="email" className="mt-0 space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ban@email.com" />
+                  <Label htmlFor="email">{c("dn.tab_email")}</Label>
+                  <Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={c("dn.email_ph")} />
                 </TabsContent>
               )}
-              {cach.sdt && (
+              {coSdt && (
                 <TabsContent value="sdt" className="mt-0 space-y-2">
-                  <Label htmlFor="sdt">Số điện thoại</Label>
+                  <Label htmlFor="sdt">{c("dn.tab_sdt")}</Label>
                   <Input id="sdt" type="tel" autoComplete="tel" inputMode="tel" value={sdt} onChange={(e) => setSdt(e.target.value)} placeholder="0912 345 678" />
                 </TabsContent>
               )}
-              <Button type="submit" className="w-full" disabled={dang}>{dang ? "Đang gửi…" : "Gửi mã đăng nhập"}</Button>
+              <Button type="submit" className="w-full" disabled={dang}>{dang ? c("dn.dang_gui") : c("dn.gui_ma")}</Button>
             </form>
           ) : (
             <form onSubmit={xacNhan} className="mt-5 space-y-4">
               <p className="text-sm text-fg-muted">
-                {kenh === "email" ? `Đã gửi thư tới ${email}. Nhập mã 6 số trong thư — hoặc bấm link trong thư.` : `Đã gửi SMS tới ${sdt}. Nhập mã 6 số.`}
+                {kenh === "email" ? c("dn.da_gui_email", { email }) : c("dn.da_gui_sms", { sdt })}
               </p>
-              <Input aria-label="Mã xác nhận" inputMode="numeric" autoComplete="one-time-code" value={ma} maxLength={8}
+              <Input aria-label={c("dn.ma_aria")} inputMode="numeric" autoComplete="one-time-code" value={ma} maxLength={8}
                 onChange={(e) => setMa(e.target.value.replace(/\D/g, ""))} className="text-center text-xl tracking-[0.5em]" />
-              <Button type="submit" className="w-full" disabled={dang || ma.length < 6}>{dang ? "Đang kiểm…" : "Xác nhận"}</Button>
-              <button type="button" className="w-full text-sm text-fg-faint hover:text-fg" onClick={() => setDaGui(false)}>Gửi lại / đổi {kenh === "email" ? "email" : "số"}</button>
+              <Button type="submit" className="w-full" disabled={dang || ma.length < 6}>{dang ? c("dn.dang_kiem") : c("dn.xac_nhan")}</Button>
+              <button type="button" className="w-full text-sm text-fg-faint hover:text-fg" onClick={() => setDaGui(false)}>
+                {kenh === "email" ? c("dn.gui_lai_email") : c("dn.gui_lai_sdt")}
+              </button>
             </form>
           )}
         </Tabs>
@@ -198,7 +222,13 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
         {loi && <p role="alert" className="text-sm text-cinnabar">{loi}</p>}
       </Card>
       <p className="mt-4 flex gap-1.5 text-xs text-fg-faint"><Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-        Đăng nhập chưa lưu gì. Hồ sơ chỉ được lưu vào tài khoản khi bạn bấm “Lưu vào tài khoản” và đồng ý.</p>
+        <span>
+          {c("dn.cam_ket")}{" "}
+          <Link href={d("/chinh-sach-rieng-tu")} className="underline hover:text-fg">{c("dn.chinh_sach")}</Link>
+          {" · "}
+          <Link href={d("/dieu-khoan")} className="underline hover:text-fg">{c("dn.dieu_khoan")}</Link>
+        </span>
+      </p>
     </div>
   );
 }

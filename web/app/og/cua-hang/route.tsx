@@ -1,13 +1,12 @@
-// GET /og/cua-hang?ma=…[&khung=doc] — CN-BV: ảnh thẻ "Sơ đồ cửa hàng" (cùng khuôn ảnh thẻ nhà: Cửu cung 3×3 Bắc trên,
-// mũi tên phía cửa). Dữ liệu CHỈ từ mã đã ký (docMaCuaHang): tên mặt bằng, hướng cửa, loại hình, năm, ≤ 6 khu, Thành Môn.
+// GET /og/cua-hang?ma=…[&khung=doc][&lang=en] — CN-BV: ảnh thẻ "Sơ đồ cửa hàng".
 import { ImageResponse } from "next/og";
 import { CUNG_9, docMaCuaHang, HUONG_8, tuTuMa } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, MAU_MUC_THE, TEN_KHU_THE, TEN_LOAI_HINH_THE, tenCuaHangThe, urlQr } from "@/lib/the-chia-se";
+import { huongEn, TEN_KHU_THE_EN, TEN_LOAI_HINH_THE_EN, tenCuaHangTheEn } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
-/** Vị trí 9 ô theo bản đồ (Bắc trên, Đông phải) — cùng LUOI_9 của SoDoNha. */
 const O_9: Record<(typeof CUNG_9)[number], [number, number]> = {
   "Tây Bắc": [0, 0], "Bắc": [1, 0], "Đông Bắc": [2, 0], "Tây": [0, 1], "Trung cung": [1, 1], "Đông": [2, 1],
   "Tây Nam": [0, 2], "Nam": [1, 2], "Đông Nam": [2, 2],
@@ -16,6 +15,8 @@ const THU_TU = { can_chu_dong: 0, can_bang: 1, thuan: 2 } as const;
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaCuaHang(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -23,16 +24,18 @@ export async function GET(req: Request) {
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("ch", ma) : null;
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/cua-hang/${ma}?tu=${tu}`, `${GOC_QR}/co-van-kinh-doanh?tu=${tu}`) : `${GOC_QR}/co-van-kinh-doanh`;
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/cua-hang/${ma}?tu=${tu}`, `${GOC_QR}/en/business-advisor?tu=${tu}`) : `${GOC_QR}/en/business-advisor`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/cua-hang/${ma}?tu=${tu}`, `${GOC_QR}/co-van-kinh-doanh?tu=${tu}`) : `${GOC_QR}/co-van-kinh-doanh`);
   const sao = saoRai(bam(ma || "cua-hang"), doc ? 100 : 70, W, H);
-  const ten = nd ? tenCuaHangThe(nd.t) : "Sơ đồ cửa hàng";
+  const ten = nd ? (en ? tenCuaHangTheEn(nd.t) : tenCuaHangThe(nd.t)) : (en ? "Storefront layout" : "Sơ đồ cửa hàng");
   const mauMuc = MAU.vang;
 
-  // Lưới: cạnh ô theo khung; đặt bên trái (ngang) hoặc giữa (dọc).
   const L = doc ? { o: 250, gap: 12, x0: 72, y0: 300, chu: 26, phong: 30, tieu: 70, qr: 190 } : { o: 150, gap: 8, x0: 64, y0: 128, chu: 17, phong: 20, tieu: 44, qr: 136 };
+  const tenKhu = en ? TEN_KHU_THE_EN : TEN_KHU_THE;
   const theoO = new Map<string, { ten: string; muc: string | null }[]>();
-  for (const [k, c, m] of nd?.k ?? []) { const l = theoO.get(c) ?? []; l.push({ ten: TEN_KHU_THE[k] ?? k, muc: m }); theoO.set(c, l); }
-  if (nd?.m) { const l = theoO.get(nd.m) ?? []; l.push({ ten: "Thành Môn", muc: "thuan" }); theoO.set(nd.m, l); }
+  for (const [k, c, m] of nd?.k ?? []) { const l = theoO.get(c) ?? []; l.push({ ten: tenKhu[k] ?? k, muc: m }); theoO.set(c, l); }
+  if (nd?.m) { const l = theoO.get(nd.m) ?? []; l.push({ ten: en ? "Castle Gate" : "Thành Môn", muc: "thuan" }); theoO.set(nd.m, l); }
   const mucO = (c: string) => {
     const ms = (theoO.get(c) ?? []).map((x) => x.muc).filter((m): m is keyof typeof THU_TU => Boolean(m));
     return ms.length ? ms.sort((a, b) => THU_TU[a] - THU_TU[b])[0]! : null;
@@ -64,14 +67,14 @@ export async function GET(req: Request) {
             );
           })}
         </svg>
-        {/* chữ trong ô (satori không vẽ text đáng tin trong svg) */}
         {CUNG_9.map((c) => {
           const [cx, cy] = O_9[c];
           const x = x0 + cx * (L.o + L.gap), y = L.y0 + cy * (L.o + L.gap);
           const ds = theoO.get(c) ?? [];
+          const nhanCung = en ? huongEn(c) : (c === "Trung cung" ? "Giữa nhà" : c);
           return (
             <div key={c} style={{ ...tuyetDoi(y + 10, x + 12, L.o - 24), flexDirection: "column", height: L.o - 20 }}>
-              <div style={{ display: "flex", fontSize: L.chu * 0.75, letterSpacing: 2, color: MAU.mo, textTransform: "uppercase" }}>{c === "Trung cung" ? "Giữa nhà" : c}</div>
+              <div style={{ display: "flex", fontSize: L.chu * 0.75, letterSpacing: 2, color: MAU.mo, textTransform: "uppercase" }}>{nhanCung}</div>
               <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
                 {ds.slice(0, 2).map((p, i) => (
                   <div key={i} style={{ display: "flex", fontFamily: "Serif", fontSize: L.phong, color: p.muc ? MAU_MUC_THE[p.muc] : MAU.chu, lineHeight: 1.15 }}>{p.ten}</div>
@@ -83,27 +86,33 @@ export async function GET(req: Request) {
 
         <div style={{ ...tuyetDoi(doc ? 70 : 30, doc ? 0 : x0 + luoiRong + 48, doc ? W : W - x0 - luoiRong - 96), flexDirection: "column", alignItems: doc ? "center" : "flex-start", textAlign: doc ? "center" : "left" }}>
           <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
-            {nd ? `${TEN_LOAI_HINH_THE[nd.l]} cửa hướng ${nd.h}` : "Mặt bằng kinh doanh"}
+            {nd
+              ? (en ? `${TEN_LOAI_HINH_THE_EN[nd.l] ?? nd.l} facing ${huongEn(nd.h)}` : `${TEN_LOAI_HINH_THE[nd.l]} cửa hướng ${nd.h}`)
+              : (en ? "Business layout" : "Mặt bằng kinh doanh")}
           </div>
           <div style={{ display: "flex", fontFamily: "Serif", fontSize: L.tieu, marginTop: 8, lineHeight: 1.1 }}>{ten}</div>
           <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 40 : 30, marginTop: 10, color: mauMuc }}>
-            {nd ? `Sơ đồ năm ${nd.n}` : "Đặt quầy, chỗ ngồi ở đâu?"}
+            {nd ? (en ? `${nd.n} floor plan` : `Sơ đồ năm ${nd.n}`) : (en ? "Where should key zones go?" : "Đặt quầy, chỗ ngồi ở đâu?")}
           </div>
           {!doc && (
             <div style={{ display: "flex", fontSize: 18, color: MAU.mo2, marginTop: 18, lineHeight: 1.4 }}>
-              Lục = nên đặt việc chính · cam = giữ yên năm nay. Bắc ở trên, mũi tên là phía cửa.
+              {en
+                ? "Green = favorable for key activity · amber = keep quiet this year. North at top, arrow marks entrance."
+                : "Lục = nên đặt việc chính · cam = giữ yên năm nay. Bắc ở trên, mũi tên là phía cửa."}
             </div>
           )}
         </div>
 
         {doc ? (
           <div style={{ ...tuyetDoi(1090, 0, W), flexDirection: "column", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: 24, color: MAU.mo2, marginBottom: 22 }}>Lục = nên đặt việc chính · cam = giữ yên năm nay · Bắc ở trên</div>
-            <ChanQr url={qr} canh={L.qr} loiMoi="Quét để lập sơ đồ mặt bằng của bạn — 2 phút" doc />
+            <div style={{ display: "flex", fontSize: 24, color: MAU.mo2, marginBottom: 22 }}>
+              {en ? "Green = favorable · amber = keep quiet this year · North at top" : "Lục = nên đặt việc chính · cam = giữ yên năm nay · Bắc ở trên"}
+            </div>
+            <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to map your storefront — 2 minutes" : "Quét để lập sơ đồ mặt bằng của bạn — 2 phút"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ ...tuyetDoi(H - L.qr - 40, W - L.qr - 48 - 300, L.qr + 300), justifyContent: "flex-end", alignItems: "flex-end" }}>
-            <ChanQr url={qr} canh={L.qr} loiMoi="Quét để lập sơ đồ của bạn" />
+            <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to map your space" : "Quét để lập sơ đồ của bạn"} lang={lang} />
           </div>
         )}
       </div>
@@ -112,5 +121,4 @@ export async function GET(req: Request) {
   );
 }
 
-// giữ HUONG_8 trong phạm vi để TypeScript không báo import thừa khi đổi concept sau này
 void HUONG_8;

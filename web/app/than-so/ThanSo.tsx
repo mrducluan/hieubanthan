@@ -53,7 +53,7 @@ import type { CHU_THAN_SO_UI } from "@/lib/chu/than-so";
 export type PhaiThanSo = "pitago" | "phillips" | "chaldea" | "tong_hop";
 const KHOA_PHAI = "hbt.thanso_phai";
 const CAC_PHAI_VI: PhaiThanSo[] = ["pitago", "phillips"];
-const CAC_PHAI_EN: PhaiThanSo[] = ["pitago", "chaldea", "tong_hop"];
+const CAC_PHAI_EN: PhaiThanSo[] = ["pitago", "phillips", "chaldea", "tong_hop"];
 const cacPhai = (en: boolean) => (en ? CAC_PHAI_EN : CAC_PHAI_VI);
 /** Phái đã nhớ trên máy; phái không còn trong khung chọn của ngôn ngữ này (vd Chaldea đã chọn trước đây) → Pitago. */
 function docPhai(en: boolean): PhaiThanSo {
@@ -138,7 +138,7 @@ export function ThanSo() {
   // lớn luôn là số Pitago, bài đọc lại theo Phillips → 33 ở trên, 6 ở dưới).
   const ph = usePhillips(hoSo, quyUoc, phai === "phillips");
   const maTheoCau = useRef(new Map<string, string>());   // câu chuẩn → mã câu (cho góp ý gắn đúng câu nỗi đau)
-  // Phái Phillips mới có bản Việt (engine + PhillipsDoc chưa có lời tiếng Anh) → bản Anh không mở lựa chọn này.
+  // Khôi phục phái đã nhớ hợp lệ theo ngôn ngữ hiện tại.
   useEffect(() => { setPhai(docPhai(en)); }, [en]);
   // TS-NOIDAU: câu bấm từ bảng nỗi đau / "hỏi tiếp" → đẩy vào khung hỏi đáp; khung hỏi đáp tự cuộn MỘT lần tới khung chờ
   // "Đang soi câu hỏi…" (trục 2 UX: hai lệnh cuộn mượt chồng nhau làm màn hình giật giữa chừng).

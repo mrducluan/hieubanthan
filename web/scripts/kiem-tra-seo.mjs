@@ -13,12 +13,26 @@ import { gzipSync } from "node:zlib";
 
 // Trang có bản .md: thư viện /kien-thuc + mọi cụm/trang kiến thức theo silo mảng (QH-URL, lib/chuyen-huong.json).
 const CHUYEN = JSON.parse(readFileSync(new URL("../lib/chuyen-huong.json", import.meta.url), "utf8"));
+const DUONG_EN = JSON.parse(readFileSync(new URL("../lib/duong-en.json", import.meta.url), "utf8"));
+const VI_ONLY_PREFIX = DUONG_EN.khong ?? [];
 const GOC_MD = ["/kien-thuc", ...Object.values(CHUYEN.chu_de), CHUYEN.tuoi_huong];
 const coBanMd = (d) => GOC_MD.some((g) => d === g || d.startsWith(`${g}/`));
 
+/** Trích mọi <link rel="alternate" hreflang="..." href="..."> (không phụ thuộc thứ tự thuộc tính). */
+function docHreflangs(html) {
+  const map = new Map();
+  for (const m of html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/gi)) {
+    const tag = m[0];
+    const lang = tag.match(/\bhreflang="([^"]+)"/i)?.[1]?.toLowerCase();
+    const href = tag.match(/\bhref="([^"]+)"/i)?.[1];
+    if (lang && href) map.set(lang, giaiMa(href));
+  }
+  return map;
+}
+const chuanPath = (u, gocCan) => (u.startsWith(gocCan) ? u.slice(gocCan.length) : u).replace(/\/+$/, "") || "/";
+
 const goc = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const iGoc = process.argv.indexOf("--goc-canonical");
-const gocCanonical = (iGoc > 0 ? process.argv[iGoc + 1] : goc).replace(/\/$/, "");
 
 const loi = [];
 const canh = [];
@@ -37,18 +51,25 @@ async function lay(url, opt = {}) {
   }
 }
 
-const docLoc = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(gocCanonical, goc));
 const sm = await (await lay(`${goc}/sitemap.xml`)).text();
-const urlsChinh = docLoc(sm);
 const rNgay = await lay(`${goc}/sitemap-ngay.xml`);
-const urlsNgay = rNgay.status === 200 ? docLoc(await rNgay.text()) : [];
+const ngayXml = rNgay.status === 200 ? await rNgay.text() : "";
 if (rNgay.status !== 200) loi.push(`/sitemap-ngay.xml: HTTP ${rNgay.status}`);
 // QTE: bản tiếng Anh có sitemap riêng (/sitemap-en.xml) — quét luôn (cùng luật kỹ thuật: title, description, canonical,
 // H1/H2, OG, JSON-LD, link nội bộ); `--chi-en` chỉ quét bản Anh (rà nhanh khi sửa /en), `--bo-en` bỏ qua.
 const rEn = process.argv.includes("--bo-en") ? null : await lay(`${goc}/sitemap-en.xml`);
-const urlsEn = rEn && rEn.status === 200 ? docLoc(await rEn.text()) : [];
+const enXml = rEn && rEn.status === 200 ? await rEn.text() : "";
 if (rEn && rEn.status !== 200) loi.push(`/sitemap-en.xml: HTTP ${rEn.status}`);
 const chiEn = process.argv.includes("--chi-en");
+const gocCanonical = (() => {
+  if (iGoc > 0) return process.argv[iGoc + 1].replace(/\/$/, "");
+  const m = (chiEn ? enXml || sm : sm || enXml).match(/<loc>([^<]+)<\/loc>/);
+  try { return m?.[1] ? new URL(m[1]).origin : goc; } catch { return goc; }
+})();
+const docLoc = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(gocCanonical, goc));
+const urlsChinh = docLoc(sm);
+const urlsNgay = ngayXml ? docLoc(ngayXml) : [];
+const urlsEn = enXml ? docLoc(enXml) : [];
 const urls = chiEn ? urlsEn : [...urlsChinh, ...(process.argv.includes("--het-ngay") ? urlsNgay : urlsNgay.slice(0, 30)), ...urlsEn];
 console.log(`Sitemap: ${urlsChinh.length} URL + sitemap ngày ${urlsNgay.length} URL (quét ${chiEn ? 0 : Math.min(urlsNgay.length, process.argv.includes("--het-ngay") ? Infinity : 30)}) + sitemap-en ${urlsEn.length} URL${chiEn ? " (chỉ quét bản Anh)" : ""}`);
 const doTtfb = [];
@@ -78,6 +99,7 @@ const dauH1 = new Map();
 const thongKe = [];
 const moTa = new Map();
 const linkNoiBo = new Set();
+const capHreflangEn = [];
 let i = 0;
 for (const url of urls) {
   i++;
@@ -101,10 +123,13 @@ for (const url of urls) {
     if (t.length < 15) ghi(canh, url, `title ngắn: "${t}"`);
     tieuDe.set(t, [...(tieuDe.get(t) ?? []), duong]);
   }
+  const laEn = duong === "/en" || duong.startsWith("/en/");
   const d = meta(html, "name", "description");
   if (!d) ghi(loi, url, "thiếu meta description");
   else {
-    if (d.length > 170) ghi(canh, url, `description dài ${d.length} ký tự (>170)`);
+    // EN-ALL mục 5.5: trang bản Anh bắt buộc meta description ≤ 160 ký tự (bản Việt cảnh báo > 170).
+    if (laEn && d.length > 160) ghi(chiEn ? loi : canh, url, `description EN dài ${d.length} ký tự (>160)`);
+    else if (!laEn && d.length > 170) ghi(canh, url, `description dài ${d.length} ký tự (>170)`);
     if (d.length < 50) ghi(canh, url, `description ngắn ${d.length} ký tự`);
     moTa.set(d, [...(moTa.get(d) ?? []), duong]);
   }
@@ -135,6 +160,8 @@ for (const url of urls) {
   if (!meta(html, "name", "twitter:card")) ghi(canh, url, "thiếu twitter:card");
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!ld.length) ghi(canh, url, "không có JSON-LD riêng của trang (chỉ có của site)");
+  let coInLangEn = false;
+  let coInLangViLech = false;
   for (const m of ld) {
     let goi;
     try { goi = JSON.parse(m[1]); } catch { ghi(loi, url, "JSON-LD hỏng"); continue; }
@@ -146,21 +173,45 @@ for (const url of urls) {
         if (!n.datePublished && !n.dateModified) ghi(canh, url, `${loai[0]} thiếu datePublished/dateModified`);
       }
       if (n.creativeWorkStatus === "Draft") ghi(loi, url, "schema công khai ghi creativeWorkStatus Draft (BM-1)");
+      if (laEn && n.inLanguage !== undefined) {
+        const langs = [n.inLanguage].flat().map((x) => String(x));
+        if (langs.some((l) => /^en(-[a-z]{2})?$/i.test(l))) coInLangEn = true;
+        if (!loai.includes("WebSite") && langs.every((l) => /^vi(-[a-z]{2})?$/i.test(l))) coInLangViLech = true;
+      }
     }
+  }
+  if (laEn && ld.length) {
+    if (!coInLangEn) ghi(chiEn ? loi : canh, url, 'JSON-LD thiếu "inLanguage":"en" (hoặc "en-US")');
+    if (coInLangViLech) ghi(loi, url, "JSON-LD trên trang /en mang inLanguage tiếng Việt");
   }
   const loaiLd = ld.map((m) => m[1].match(/"@type":"([^"]+)"/g)?.join(",")).join(",");
   if (ld.length <= 1 && !/BreadcrumbList/.test(loaiLd) && duong !== "/") ghi(canh, url, "thiếu BreadcrumbList");
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\balt="/.test(img)) ghi(loi, url, `ảnh thiếu alt: ${img.slice(0, 80)}`);
-  const laEn = duong === "/en" || duong.startsWith("/en/");
   if (laEn ? !/<html lang="en"/.test(html) : !/<html lang="vi"/.test(html)) ghi(loi, url, laEn ? "thiếu lang=en" : "thiếu lang=vi");
-  // QTE: trang /en phải khai hreflang en + x-default (bản Việt) và không lọt chữ Việt có dấu vào nội dung chính (trừ nút "Tiếng Việt").
+  // QTE + EN-ALL mục 5.5: trang /en phải khai hreflang en + x-default, không lọt chữ Việt vào nội dung chính,
+  // và không có link nội bộ trong <main> rò sang đường dẫn Việt (trừ nút "Tiếng Việt" & thông báo bản Việt có chủ đích).
   if (laEn) {
-    if (!/hreflang="en"/i.test(html)) ghi(loi, url, "trang /en thiếu hreflang=en");
-    if (!/hreflang="x-default"/i.test(html)) ghi(canh, url, "trang /en thiếu hreflang x-default");
+    const hl = docHreflangs(html);
+    if (!hl.has("en")) ghi(loi, url, "trang /en thiếu hreflang=en");
+    if (!hl.has("x-default")) ghi(canh, url, "trang /en thiếu hreflang x-default");
+    if (hl.has("vi")) capHreflangEn.push({ enPath: duong, viHref: hl.get("vi") });
     const chuChinh = giaiMa(chinh.replace(/<[^>]+>/g, " ")).replace(/Tiếng Việt/g, "");
     // Chỉ chữ cái RIÊNG của tiếng Việt (ă đ ê ô ơ ư + dấu hỏi / ngã / nặng) — é, â, ü của tên Pháp (Épée, Bâton) không tính.
     const VIET = /[ăđơưảãạẻẽẹỉĩịỏõọủũụỷỹỵấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/i;
     if (VIET.test(chuChinh)) ghi(loi, url, `chữ Việt lọt vào nội dung tiếng Anh: "${chuChinh.match(/\S*[ăđơưảãạẻẽẹỉĩịỏõọủũụỷỹỵấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]\S*/i)?.[0]}"`);
+    const BO_QUA_HREF = (h) => h === "/en" || h.startsWith("/en/") || h.startsWith("/api/") || h === "/og" || h.startsWith("/og/") || h.startsWith("/thuong-hieu/") || h.startsWith("/_next/") || h.startsWith("/md/en");
+    const viRo = new Set();
+    for (const am of chinh.matchAll(/<a\b([^>]*)\bhref="(\/[^"#?]*)"([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const attrs = `${am[1]} ${am[3]}`, href = am[2], text = giaiMa(am[4].replace(/<[^>]+>/g, " ")).trim();
+      if (BO_QUA_HREF(href)) continue;
+      if (/Tiếng Việt/i.test(text) || /\bhreflang="vi"/i.test(attrs) || /\bdata-cho-phep-vi\b/i.test(attrs)) continue;
+      const idx = am.index ?? 0;
+      const quanh = giaiMa(chinh.slice(Math.max(0, idx - 180), Math.min(chinh.length, idx + am[0].length + 180)).replace(/<[^>]+>/g, " "));
+      const laViOnly = VI_ONLY_PREFIX.some((p) => href === p || href.startsWith(`${p}/`));
+      if (laViOnly && /Vietnamese/i.test(quanh)) continue;
+      viRo.add(href);
+    }
+    if (viRo.size) ghi(chiEn ? loi : canh, url, `link trong <main> rò sang đường dẫn Việt: ${[...viRo].slice(0, 5).join(", ")}`);
   }
   for (const m of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) linkNoiBo.add(m[1]);
   if (coBanMd(duong) && !/type="text\/markdown"/.test(html)) ghi(canh, url, "thiếu link alternate .md");
@@ -181,6 +232,32 @@ for (const l of conLai) {
 for (const u of ["/robots.txt", "/llms.txt", "/manifest.webmanifest", "/index.md", "/blog/rss.xml"]) {
   const r = await lay(`${goc}${u}`);
   if (r.status !== 200) loi.push(`${u}: HTTP ${r.status}`);
+}
+
+// EN-ALL mục 5.5: kiểm tra mẫu hreflang hai chiều — tải trang Việt đối ứng từ hreflang="vi" để chắc chắn trỏ ngược về đúng URL Anh.
+if (chiEn && capHreflangEn.length) {
+  const toiDa = Math.min(25, capHreflangEn.length);
+  const buoc = capHreflangEn.length / toiDa;
+  const mau = Array.from({ length: toiDa }, (_, k) => capHreflangEn[Math.floor(k * buoc)]);
+  let dat = 0;
+  for (const { enPath, viHref } of mau) {
+    const viUrl = viHref.startsWith("http") ? viHref.replace(gocCanonical, goc) : `${goc}${viHref}`;
+    const viPath = chuanPath(viHref, gocCanonical);
+    const r = await lay(viUrl);
+    if (r.status !== 200) {
+      loi.push(`hreflang hai chiều lỗi: ${enPath} → ${viPath} trả HTTP ${r.status}`);
+      continue;
+    }
+    const hlVi = docHreflangs(await r.text());
+    const enBack = hlVi.get("en");
+    const enBackPath = enBack ? chuanPath(enBack, gocCanonical) : null;
+    if (enBackPath !== chuanPath(enPath, gocCanonical)) {
+      loi.push(`hreflang hai chiều lệch: ${enPath} → ${viPath} không trỏ ngược về ${enPath} (thấy: ${enBackPath ?? "thiếu"})`);
+    } else {
+      dat++;
+    }
+  }
+  console.log(`Hreflang hai chiều (mẫu ${mau.length}/${capHreflangEn.length}): ${dat}/${mau.length} khớp`);
 }
 
 if (doTtfb.length) {

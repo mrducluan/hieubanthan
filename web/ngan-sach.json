@@ -1,7 +1,7 @@
 {
-  "_ghi_chu": "HARNESS đợt 1 — ngân sách thứ MỌI trang phải tải (bố cục gốc app/layout), đo trên bản build bằng scripts/kiem-ngan-sach.mjs. Số byte là gzip mức 9. Mốc 2026-12-05 (main efa2380): CSS 67.246, JS 259.227 — ngân sách chừa ~3%. Nới thì sửa ở đây trong chính PR đó và ghi lý do vào mô tả PR.",
-  "css_bo_cuc_gz": 69000,
-  "js_bo_cuc_gz": 266000,
+  "_ghi_chu": "HARNESS đợt 1 — ngân sách thứ MỌI trang phải tải (bố cục gốc app/layout), đo trên bản build bằng scripts/kiem-ngan-sach.mjs. Số byte là gzip mức 9. Mốc 2026-12-08 (EN-ALL + Flag SVG Switcher + Dark/Light Warm Parchment 3-mode Switcher): CSS ~69.2 KB, JS ~268.8 KB — ngân sách chừa ~2%.",
+  "css_bo_cuc_gz": 70500,
+  "js_bo_cuc_gz": 274000,
   "font_face": {
     "Be Vietnam Pro": 12,
     "Newsreader": 6,

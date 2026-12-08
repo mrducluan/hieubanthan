@@ -242,7 +242,7 @@ function SoDoMachHoiSvg({
         <g transform="translate(320,148)">
           <circle r="39" fill="#171a24" stroke="#e8c77b" strokeWidth="2.2" />
           <text y="-4" textAnchor="middle" fill="#f6f2e9" fontFamily="Georgia, serif" fontSize="13.5" fontWeight="700">
-            {catNgan(data.cung_xet, 12)}
+            {catNgan(en ? data.cung_xet.replace(/\s*Palace$/i, "") : data.cung_xet, 12)}
           </text>
           <text y="13" textAnchor="middle" fill="#e8c77b" fontSize="10">
             {en ? `${data.so_cap_du} pair · ${data.so_don_tinh} solo` : `${data.so_cap_du} đôi · ${data.so_don_tinh} lẻ`}
@@ -318,7 +318,7 @@ export function TroLucCung({
     ghi("chart_interacted", { mo_dun: moDun, kind: "hoi_tro_luc_cung" });
     onHoi(
       en
-        ? `How should I use the support and solo points in my ${data.cung_xet} palace${namHien ? ` in ${namHien}` : ""}?`
+        ? `How should I use the support and solo points in my ${data.cung_xet.replace(/\s*Palace$/i, "")} palace${namHien ? ` in ${namHien}` : ""}?`
         : `Với cung ${data.cung_xet}${namHien ? ` năm ${namHien}` : ""}, tôi nên tận dụng trợ lực nào và tự chủ ở điểm nào?`,
     );
   };

@@ -3,17 +3,21 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { TrangBlog, metaTrangBlog } from "@/components/blog/TrangBlog";
 import { docSoTrang } from "@/lib/phan-trang";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { duongBlogTheo } from "@/lib/chu/blog-en";
 
 type Props = { params: Promise<{ n: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const n = docSoTrang((await params).n);
-  return n && n > 1 ? metaTrangBlog(n) : { robots: { index: false } };
+  const [{ ngonNgu }, p] = await Promise.all([ngonNguMayChu(), params]);
+  const n = docSoTrang(p.n);
+  return n && n > 1 ? metaTrangBlog(n, ngonNgu) : { robots: { index: false } };
 }
 
 export default async function Page({ params }: Props) {
-  const n = docSoTrang((await params).n);
-  if (n === 1) permanentRedirect("/blog");
+  const [{ ngonNgu }, p] = await Promise.all([ngonNguMayChu(), params]);
+  const n = docSoTrang(p.n);
+  if (n === 1) permanentRedirect(duongBlogTheo(ngonNgu, "/blog"));
   if (!n) notFound();
   return <TrangBlog n={n} />;
 }

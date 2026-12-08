@@ -36,6 +36,7 @@ import { ChuQua } from "@/components/luan-giai/ChuQua";
 import { TangChuong } from "@/components/luan-giai/TangChuong";
 import { mangLuanGiai } from "@/lib/luan-giai-mang";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
+import { useDuong } from "@/components/khung/NgonNgu";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
 import type { TenHien } from "@/lib/ten-hien";
@@ -308,7 +309,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           </Button>
         </>}
         moKhoaNgay={(nguon) => (!en && bc.so_khoa && (bc as unknown as BaoCao).phi?.uu_dai ? <MocUuDai nguon={nguon} /> : null)}
-        phanKhoa={bc.so_khoa ? <PhanKhoa hoiVien={phi?.hoi_vien} bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
+        phanKhoa={bc.so_khoa ? <PhanKhoa en={en} hoiVien={phi?.hoi_vien} bc={bc as unknown as BaoCao} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
         chanTrang={!en && !bc.so_khoa && banLuu ? (
           <div className="mt-6">
             <LuuBaiLuan moDun={bc.mo_dun} tieuDe={`${tenLuu} — ${hs?.ho_ten ?? "hồ sơ của bạn"}`} noiDung={banLuu}
@@ -327,29 +328,30 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
       )}
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="eyebrow">Luận giải toàn bộ</p>
+          <p className="eyebrow">{en ? "Full reading" : "Luận giải toàn bộ"}</p>
           {bc.dien_dat && bc.dien_dat !== "mau" && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="dien-dat-ai">
-              Diễn đạt tự động từ dữ liệu đã tính · mỗi chương đã kiểm: không thêm sao, cung, con số hay lời phán ngoài dữ liệu
-              {bc.dien_dat === "tron" && " (chương nào không đạt kiểm tra giữ bản gốc)"}.
+              {en
+                ? <>Automatically phrased from computed data · each chapter is checked so no extra stars, palaces, numbers, or verdicts are added{bc.dien_dat === "tron" && " (chapters that do not pass keep the original text)"}.</>
+                : <>Diễn đạt tự động từ dữ liệu đã tính · mỗi chương đã kiểm: không thêm sao, cung, con số hay lời phán ngoài dữ liệu{bc.dien_dat === "tron" && " (chương nào không đạt kiểm tra giữ bản gốc)"}.</>}
             </p>
           )}
-          <h2 className="mt-1 text-3xl">Luận giải {ten}</h2>
+          <h2 className="mt-1 text-3xl">{en ? `${ten} reading` : `Luận giải ${ten}`}</h2>
         </div>
         <div className="-ml-3 flex w-full flex-wrap gap-1 sm:ml-0 sm:w-auto sm:justify-end sm:gap-2 print:hidden">
           {bc.chuong.some((c) => !c.khoa && c.van_ai) && (
             <Button variant="ghost" size="sm" aria-pressed={goc} onClick={() => setGoc((v) => !v)}>
-              {goc ? "Xem bản diễn đạt" : "Xem bản dữ liệu gốc"}
+              {goc ? cg("lg.xem_dien_dat") : cg("lg.xem_goc")}
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> In / lưu PDF</Button>
+          <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {cg("lg.in")}</Button>
         </div>
       </header>
-      <nav aria-label="Mục lục" className="mt-4 print:hidden">
+      <nav aria-label={en ? "Contents" : "Mục lục"} className="mt-4 print:hidden">
         <ol className="flex flex-wrap gap-2 text-sm">
           {bc.chuong.map((c, i) => (
             <li key={c.ma}><a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-fg-muted hover:border-gold/60 hover:text-fg">
-              {c.khoa && <LockKeyhole className="size-3 text-gold" aria-label="đang khoá" />}{i + 1}. {c.tieu_de}</a></li>
+              {c.khoa && <LockKeyhole className="size-3 text-gold" aria-label={en ? "locked" : "đang khoá"} />}{i + 1}. {c.tieu_de}</a></li>
           ))}
         </ol>
       </nav>
@@ -365,13 +367,13 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
               {c.van_ai && !goc
                 ? doanCoThuatNgu(c.van_ai.replace(/\n\s*\n/g, "\n\n"), c.thuat_ngu)
                 : doanCoThuatNgu(c.doan.join("\n\n"), c.thuat_ngu,
-                  (d) => (d.startsWith("Câu hỏi để tự soi") ? "rounded-xl bg-moon/10 px-4 py-2 text-moon" : ""))}
+                  (d) => (/^(Câu hỏi để tự soi|Question to reflect on|A question to reflect on|Ask yourself|Self-reflection)/i.test(d) ? "rounded-xl bg-moon/10 px-4 py-2 text-moon" : ""))}
             </div>
             <div className="mt-3 print:hidden"><KhungGiaiNghia ds={c.thuat_ngu} /></div>
           </section>
         ); })}
       </div>
-      {bc.so_khoa ? <PhanKhoa hoiVien={phi?.hoi_vien} bc={bc} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
+      {bc.so_khoa ? <PhanKhoa en={en} hoiVien={phi?.hoi_vien} bc={bc} dang={dang} loi={loi} moKhoa={() => void tai(true)} lamMoi={() => void tai()} /> : null}
       <p className="mt-8 border-t border-line pt-4 text-sm text-fg-faint">{bc.ket}</p>
       {tang}
     </article>
@@ -379,8 +381,9 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
 }
 
 /** Phần chương bị khoá: tiến độ đọc, mỗi chương một thẻ (điểm nhấn đã tính + câu hỏi mở), nút mở dính đáy màn hình. */
-function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVienBan; bc: BaoCao; dang: boolean; loi: string | null; moKhoa: () => void;
+function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien, en = false }: { en?: boolean; hoiVien?: HoiVienBan; bc: BaoCao; dang: boolean; loi: string | null; moKhoa: () => void;
   /** UD-1: đồng hồ ưu đãi về 0 → tải lại bản xem trước để giá về giá thường. */ lamMoi: () => void }) {
+  const d = useDuong();
   const khoa = bc.chuong.filter((c): c is ChuongKhoa => c.khoa === true);
   const daDoc = bc.chuong.length - khoa.length;
   const phut = khoa.reduce((t, c) => t + c.moi_xem.phut_doc, 0);
@@ -395,25 +398,29 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVie
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
           <span className="block h-full rounded-full bg-gold" style={{ width: `${(daDoc / bc.chuong.length) * 100}%` }} />
         </span>
-        <span>Đã đọc {daDoc}/{bc.chuong.length} chương</span>
+        <span>{en ? `Read ${daDoc}/${bc.chuong.length} chapters` : `Đã đọc ${daDoc}/${bc.chuong.length} chương`}</span>
       </div>
-      <h3 id="lg-khoa" className="mt-5 font-serif text-2xl">Còn {khoa.length} chương viết riêng cho lá số của bạn</h3>
+      <h3 id="lg-khoa" className="mt-5 font-serif text-2xl">
+        {en ? `${khoa.length} more ${khoa.length === 1 ? "chapter" : "chapters"} written for your chart` : `Còn ${khoa.length} chương viết riêng cho lá số của bạn`}
+      </h3>
       <p className="mt-1 text-sm text-fg-muted" data-testid="lg-khoa-dan">
-        Khoảng {phut} phút đọc · {soCau > 0 ? `trả lời thẳng ${soCau} câu bạn hay hỏi, kèm hướng hoá giải từng mảng` : "mỗi chương bám đúng dữ liệu đã tính, có câu hỏi để bạn tự soi"}.
+        {en
+          ? <>About {phut} min read · {soCau > 0 ? `direct answers to ${soCau} common questions with practical guidance per area` : "each chapter stays grounded in your computed data with a self-reflection prompt"}.</>
+          : <>Khoảng {phut} phút đọc · {soCau > 0 ? `trả lời thẳng ${soCau} câu bạn hay hỏi, kèm hướng hoá giải từng mảng` : "mỗi chương bám đúng dữ liệu đã tính, có câu hỏi để bạn tự soi"}.</>}
       </p>
       <ol className="mt-5 space-y-3">
         {khoa.map((c) => (
           <li key={c.ma} className="relative overflow-hidden rounded-2xl border border-line/70 p-4 sm:p-5" data-testid="lg-chuong-khoa">
             <div className="flex items-center gap-2 text-xs text-fg-faint">
-              <LockKeyhole className="size-3.5 text-gold" aria-hidden /> Chương {bc.chuong.indexOf(c) + 1}
-              <span className="ml-auto inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />~{c.moi_xem.phut_doc} phút</span>
+              <LockKeyhole className="size-3.5 text-gold" aria-hidden /> {en ? `Chapter ${bc.chuong.indexOf(c) + 1}` : `Chương ${bc.chuong.indexOf(c) + 1}`}
+              <span className="ml-auto inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />~{c.moi_xem.phut_doc} {en ? "min" : "phút"}</span>
             </div>
             <p className="mt-1 font-serif text-xl">{c.tieu_de}</p>
             {c.moi_xem.diem_nhan && <p className="mt-2 text-sm text-gold/90">{c.moi_xem.diem_nhan}</p>}
             <p className="mt-2 text-[0.95rem] italic text-fg">{c.moi_xem.cau_hoi}</p>
             {c.moi_xem.cau_tra_loi && c.moi_xem.cau_tra_loi.length > 0 && (
               <div className="mt-3" data-testid="lg-khoa-cau">
-                <p className="text-xs font-semibold uppercase tracking-wider text-fg-faint">Chương này trả lời</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-faint">{en ? "This chapter answers" : "Chương này trả lời"}</p>
                 <ul className="mt-1.5 grid grid-cols-1 gap-x-6 gap-y-1 text-sm text-fg-muted sm:grid-cols-2">
                   {c.moi_xem.cau_tra_loi.map((q) => (
                     <li key={q.ma}>
@@ -427,7 +434,9 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVie
                   ))}
                 </ul>
                 {(c.moi_xem.so_nguoi ?? 0) > 0 && (
-                  <p className="mt-1.5 text-xs text-fg-faint">Kèm chân dung {c.moi_xem.so_nguoi} người liên quan và hướng hoá giải cho mảng này.</p>
+                  <p className="mt-1.5 text-xs text-fg-faint">
+                    {en ? `Includes profiles of ${c.moi_xem.so_nguoi} key people and tailored guidance for this area.` : `Kèm chân dung ${c.moi_xem.so_nguoi} người liên quan và hướng hoá giải cho mảng này.`}
+                  </p>
                 )}
               </div>
             )}
@@ -452,28 +461,30 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien }: { hoiVien?: HoiVie
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1 text-sm">
               <p className="font-medium leading-snug text-fg">
-                Đọc tiếp {khoa.length} chương<span className="hidden sm:inline"> còn lại</span>{" "}
+                {en ? `Read ${khoa.length} more ${khoa.length === 1 ? "chapter" : "chapters"}` : <>Đọc tiếp {khoa.length} chương<span className="hidden sm:inline"> còn lại</span></>}{" "}
                 {ud ? <span className="whitespace-nowrap">
-                  <span className="font-semibold text-gold">{sao} Sao</span>{" "}
-                  <s className="font-normal text-fg-faint" aria-label={`Giá thường ${ud.gia_goc} Sao`}>{ud.gia_goc} Sao</s>{" "}
+                  <span className="font-semibold text-gold">{sao} {en ? "Stars" : "Sao"}</span>{" "}
+                  <s className="font-normal text-fg-faint" aria-label={en ? `Regular price ${ud.gia_goc} Stars` : `Giá thường ${ud.gia_goc} Sao`}>{ud.gia_goc} {en ? "Stars" : "Sao"}</s>{" "}
                   <span className="ud-nhan inline-block rounded-full bg-cinnabar/15 px-1.5 py-0.5 text-xs font-semibold text-cinnabar">−{ud.giam_pt}%</span>
-                </span> : <span className="whitespace-nowrap font-normal text-fg-muted">· {sao} Sao</span>}
-                {" "}<span className="whitespace-nowrap text-xs font-normal text-fg-faint" data-testid="lg-gia-vnd">≈ {giaVnd(sao)}</span>
+                </span> : <span className="whitespace-nowrap font-normal text-fg-muted">· {sao} {en ? "Stars" : "Sao"}</span>}
+                {!en && <>{" "}<span className="whitespace-nowrap text-xs font-normal text-fg-faint" data-testid="lg-gia-vnd">≈ {giaVnd(sao)}</span></>}
               </p>
-              {ud && <p className="mt-0.5 hidden text-xs text-gold/90 sm:block" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
-              <p className="mt-0.5 flex items-start gap-1.5 text-xs leading-snug text-fg-muted sm:text-sm" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>
+              {!en && ud && <p className="mt-0.5 hidden text-xs text-gold/90 sm:block" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
+              {!en && <p className="mt-0.5 flex items-start gap-1.5 text-xs leading-snug text-fg-muted sm:text-sm" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>}
             </div>
             <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang shrink-0 px-4">
-              <Sparkles aria-hidden /> {dang ? "Đang mở…" : <>Mở<span className="hidden sm:inline"> toàn bộ · {sao} Sao</span></>}
+              <Sparkles aria-hidden /> {dang ? (en ? "Unlocking…" : "Đang mở…") : en ? <>Unlock<span className="hidden sm:inline"> all · {sao} Stars</span></> : <>Mở<span className="hidden sm:inline"> toàn bộ · {sao} Sao</span></>}
             </Button>
           </div>
           {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}
-          <NeoHoiVien hv={hoiVien} sao={sao} moDun={bc.mo_dun} tu="hop_mo_khoa" className="mt-2 hidden sm:flex" />
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-1.5 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
-            <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />QR ngân hàng<span className="hidden sm:inline">, không lưu thẻ</span></span>
-            <Link href="/dieu-khoan#sao" className="hover:text-fg">Hoàn tiền 7 ngày<span className="hidden sm:inline"> nếu nạp nhầm, chưa dùng Sao</span></Link>
-            <Link href="/lien-he" className="underline underline-offset-4 hover:text-fg">Hỗ trợ</Link>
-          </p>
+          {!en && <NeoHoiVien hv={hoiVien} sao={sao} moDun={bc.mo_dun} tu="hop_mo_khoa" className="mt-2 hidden sm:flex" />}
+          {!en && (
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 border-t border-line/50 pt-1.5 text-[11px] leading-snug text-fg-faint sm:mt-3 sm:pt-2.5" data-testid="lg-tin-cay">
+              <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5 text-jade" aria-hidden />QR ngân hàng<span className="hidden sm:inline">, không lưu thẻ</span></span>
+              <Link href={d("/dieu-khoan#sao")} className="hover:text-fg">Hoàn tiền 7 ngày<span className="hidden sm:inline"> nếu nạp nhầm, chưa dùng Sao</span></Link>
+              <Link href={d("/lien-he")} className="underline underline-offset-4 hover:text-fg">Hỗ trợ</Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

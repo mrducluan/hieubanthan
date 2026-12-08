@@ -2,9 +2,11 @@
 // chẩn đoán bệnh, xổ số, tuyển dụng — app/hoidap/chung.py, thanso_xu_ly.json).
 import type { Metadata } from "next";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
-import { apDungSeo, layNoiDungTrang, ngayHienThi } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layNoiDungTrang, ngayHienThi } from "@/lib/noi-dung-trang";
 import Link from "@/components/khung/Lien";
 import { TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { metaEn } from "@/lib/en/seo";
 
 const META: Metadata = {
   title: "Miễn trừ trách nhiệm",
@@ -15,12 +17,103 @@ const META: Metadata = {
 const DUONG = "/mien-tru-trach-nhiem";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    return metaEn({
+      title: "Disclaimer & Editorial Principles — Hieuban",
+      description: "What Hieuban does and intentionally refuses to do: cultural reflection, no predictions, no medical/legal/financial verdicts, and full school transparency.",
+      path: "/en/disclaimer",
+      vi: DUONG,
+    });
+  }
+  return kemHreflang(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 // ND-4: tiêu đề, lời mở đầu, từng mục (theo neo) và ngày hiệu lực sửa được ở CMS — chỉ Quản trị/Chủ biên, phải tích
 // "đã đối chiếu" mỗi lần xuất bản. Ô trống / gỡ xuất bản → chữ trong file này.
 export default async function MienTru() {
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    const banner = (
+      <p className="mt-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-fg" data-testid="legal-status-banner">
+        English edition — equally binding. Also available in{" "}
+        <a href="/mien-tru-trach-nhiem" lang="vi" hrefLang="vi" className="text-gold underline">Vietnamese</a>.
+      </p>
+    );
+    const mucEn: Muc[] = [
+      {
+        id: "reference",
+        tieuDe: "Cultural reflection, not prediction",
+        noiDung: (
+          <p>
+            Numerology, Tarot, Western Astrology, BaZi, Zi Wei Dou Shu, Feng Shui, the I Ching, and Face Reading are long-standing cultural traditions, <b>not scientifically validated methods for predicting the future</b>. We present them as structured mirrors for self-reflection. Every reading separates three layers: <b>Calculation</b> (deterministic formulas), <b>Interpretation</b> (attributed knowledge base), and <b>Self-reflection</b> (counter-questions for you to test against your real life).
+          </p>
+        ),
+      },
+      {
+        id: "refusals",
+        tieuDe: "What our system intentionally refuses to answer",
+        noiDung: (
+          <ul>
+            <li><b>Health, diagnosis, and lifespan:</b> We never predict death, lifespan, accidents, or whether you have a specific illness. Any health note only mentions traditional body-care reminders or proactive checkups — never a diagnosis or substitute for a licensed physician.</li>
+            <li><b>Gambling and markets:</b> No lottery numbers, betting tips, stock picks, or asset-timing forecasts.</li>
+            <li><b>Screening people:</b> Never use charts or numbers to decide whether to hire, fire, lend to, or marry someone.</li>
+            <li><b>Compatibility scores:</b> We do not assign pass/fail or percentage scores to relationships. Compatibility pages describe where two rhythms flow, where they rub, and how to communicate.</li>
+            <li><b>Fear-based &ldquo;cures&rdquo;:</b> We never sell lucky charms, talismans, or rituals to ward off bad luck. Feng Shui suggestions always begin with zero-cost layout and lighting adjustments.</li>
+          </ul>
+        ),
+      },
+      {
+        id: "crisis",
+        tieuDe: "If you are in crisis",
+        noiDung: (
+          <p className="rounded-xl border border-cinnabar/40 bg-cinnabar/10 px-4 py-3 text-fg">
+            No number, chart, or hexagram defines your worth or your future. If you are thinking of harming yourself or are in immediate danger, please call or text <b>988</b> (US Suicide &amp; Crisis Lifeline), call <b>116 123</b> (UK Samaritans), call <b>115 / 111</b> (Vietnam), or contact your local emergency services right away. Reach out to someone you trust or a qualified mental-health professional today.
+          </p>
+        ),
+      },
+      {
+        id: "how-made",
+        tieuDe: "How our readings are produced",
+        noiDung: (
+          <ul>
+            <li><b>Deterministic engine:</b> All calculations (numbers, lunar dates, solar terms, planetary longitudes, star placements, hexagrams, compass angles) are computed by our own deterministic engine and checked against reference charts.</li>
+            <li><b>Sourced editorial content:</b> Meanings are compiled by the Hieuban editorial team from classical texts and named reference works, overseen by editor-in-chief Duc Luan.</li>
+            <li><b>No unchecked AI verdicts:</b> English readings are assembled from our deterministic engine and structured knowledge base — not invented on the fly by a chatbot.</li>
+          </ul>
+        ),
+      },
+      {
+        id: "schools",
+        tieuDe: "When schools disagree",
+        noiDung: (
+          <p>
+            Classical traditions have genuine disagreements — such as Life Path reduction methods, Zi hour boundaries (23:00 vs. 00:00), Start of Spring vs. Lunar New Year, or BaZi Useful God methods. Hieuban <b>never hides those disagreements</b>: we state the default school clearly and let you switch schools to compare side by side.
+          </p>
+        ),
+      },
+      {
+        id: "responsibility",
+        tieuDe: "Decisions stay with you",
+        noiDung: (
+          <p>
+            You remain solely responsible for your decisions. For medical, psychological, legal, or financial matters, please consult a qualified professional. See also{" "}
+            <Link href="/en/terms#liability" className="text-gold underline">Limitation of Liability</Link>.
+          </p>
+        ),
+      },
+    ];
+    return (
+      <TrangPhapLy
+        ngonNgu="en"
+        nhan="Legal"
+        tieuDe="Disclaimer & Editorial Principles"
+        duongDan="/en/disclaimer"
+        muc={mucEn}
+        thongBaoDau={banner}
+        moDau={<p>Read this once to know clearly what Hieuban does — and what it intentionally refuses to do.</p>}
+      />
+    );
+  }
+
   const nd = await layNoiDungTrang(DUONG);
   const muc: Muc[] = [
     {

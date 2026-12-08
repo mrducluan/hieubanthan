@@ -116,7 +116,7 @@ test.describe("/en/tarot trên trình duyệt", () => {
     expect(await chuViet(page)).toEqual([]);
     // bản Anh chưa có thẻ chia sẻ câu trả lời
     await expect(page.getByTestId("nut-trai-bai-moi")).toBeVisible();
-    await expect(page.locator("[data-testid=mo-chia-se-tarot]")).toHaveCount(0);
+    await expect(page.locator("[data-testid=mo-chia-se-tarot]")).toHaveCount(1);
     // link "Full meaning of …" trỏ trang lá bản Anh
     const lk = page.getByTestId("link-la-day-du").first();
     await expect(lk).toHaveAttribute("href", /^\/en\/tarot\/cards\/[a-z0-9-]+$/);
