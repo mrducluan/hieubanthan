@@ -333,7 +333,7 @@ export function DoHuongDienThoai({ sinh, onDungToa, onChot, laBan, luuNha = true
         <ManDoLaBan
           mat={<MatLaBan doHuong={doHien} laBan={laBan} son24={son24} tienDo={cam.pha === "giu" ? cam.tienDo : null} lop="max-w-[min(88vw,24rem)] sm:w-auto" />}
           soDo={<>
-            <p className="font-serif text-5xl text-gold" data-testid="man-do-do">{doHien == null ? "—" : `${doHienThi(doHien)}°`}</p>
+            <p className="chu-sao font-serif text-5xl font-semibold" data-testid="man-do-do">{doHien == null ? "—" : `${doHienThi(doHien)}°`}</p>
             {hSong && <p className="mt-1 text-lg">{huong(hSong)}{(() => { const o = oDuoiVach(son24, doHien); return o ? <span className="text-fg-muted"> · {t("dh.son")} {en ? o.ky_hieu_han : o.son}</span> : null; })()}</p>}
           </>}
           docSong={laBan && dnSong ? (

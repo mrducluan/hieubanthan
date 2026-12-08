@@ -52,7 +52,7 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
           <motion.div className="relative size-full [transform-style:preserve-3d]"
             animate={{ rotateY: lo ? 180 : 0 }} transition={giam ? { duration: 0 } : { duration: 0.7, ease: EASE }}>
             <div className="lat-mat absolute inset-0 grid place-items-center rounded-2xl border border-gold/40 bg-gradient-to-b from-surface-2 to-bg shadow-card">
-              <span className="font-serif text-6xl text-gold">?</span>
+              <span className="chu-sao font-serif text-6xl font-semibold">?</span>
             </div>
             <div className="lat-mat absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-gold/60 bg-surface px-2 shadow-card [transform:rotateY(180deg)]"
               data-testid="dap-an">

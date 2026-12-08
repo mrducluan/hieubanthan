@@ -30,7 +30,7 @@ export function SoNoiBatNgay({ hoSo }: { hoSo: HoSo }) {
   return (
     <div className="rounded-xl border border-gold/30 bg-gold/[0.05] p-3" data-testid="so-noi-bat-ngay">
       <p className="text-xs uppercase tracking-wider text-fg-muted">{c("nb.tieu_de")}</p>
-      <p className="mt-1"><b className="font-serif text-2xl text-gold">{nb.goc}</b>
+      <p className="mt-1"><b className="chu-sao font-serif text-2xl font-semibold">{nb.goc}</b>
         {nb.tu_khoa && <span className="ml-2 text-sm">{nb.tu_khoa}</span>}</p>
       <p className="mt-1 text-xs text-fg-faint">{en ? c("nb.lan", { lan: String(nb.lan) }) : <>Gặp ở {nb.lan} cách tính độc lập của hai phái.</>}</p>
     </div>

@@ -51,8 +51,8 @@ function ChaoLai({ hoSo }: { hoSo: HoSo }) {
 
       {nhip ? (
         <div className="mt-4 flex gap-4 rounded-xl border border-gold/25 bg-gold/[0.05] p-4" data-testid="nhip-hom-nay">
-          <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/50 bg-bg/50 font-serif text-3xl text-gold shadow-glow"
-            aria-label={`Ngày cá nhân ${nhip.ngay_ca_nhan.so}`}>{nhip.ngay_ca_nhan.so}</span>
+          <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/50 bg-bg/50 font-serif text-3xl font-semibold shadow-glow"
+            aria-label={`Ngày cá nhân ${nhip.ngay_ca_nhan.so}`}><span className="chu-sao">{nhip.ngay_ca_nhan.so}</span></span>
           <div className="min-w-0 text-sm">
             <p className="text-fg-muted">Hôm nay · Ngày cá nhân <b className="text-gold">{nhip.ngay_ca_nhan.so}</b></p>
             <p className="mt-0.5">{boTienToNgay(nhip.ngay_ca_nhan.nghia)}</p>
