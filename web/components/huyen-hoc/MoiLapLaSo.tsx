@@ -127,7 +127,7 @@ function MinhHoaThanSo() {
       {o.map((t, i) => (
         <g key={t}>
           <rect x={4 + i * 64} y={4} width={56} height={64} rx={12} className={cn(i === 0 ? "fill-gold/20 stroke-gold" : "fill-surface/60 stroke-line")} strokeWidth={i === 0 ? 1.4 : 0.8} />
-          <text x={32 + i * 64} y={44} textAnchor="middle" className={cn("font-serif text-[26px]", i === 0 ? "fill-gold" : "fill-fg-muted")}>?</text>
+          <text x={32 + i * 64} y={44} textAnchor="middle" className={cn("font-serif text-[26px]", i === 0 ? "fill-gold-chu" : "fill-fg-muted")}>?</text>
           <text x={32 + i * 64} y={60} textAnchor="middle" className="fill-fg-faint text-[7.5px]">{t}</text>
         </g>
       ))}
@@ -155,7 +155,7 @@ function MinhHoaBaCach() {
         <g key={t}>
           <text x={4} y={38 + r * 30} className="fill-fg text-[9px]">{t}</text>
           {o[r]!.map((v, i) => <rect key={i} x={72 + i * 48} y={24 + r * 30} width={40} height={20} rx={10} className={mau[v]} strokeWidth={0.8} />)}
-          {new Set(o[r]).size === 1 && <text x={230} y={38 + r * 30} textAnchor="end" className="fill-jade text-[8px]">{c("moi.bc_cung_thay")}</text>}
+          {new Set(o[r]).size === 1 && <text x={230} y={38 + r * 30} textAnchor="end" className="fill-jade-chu text-[8px]">{c("moi.bc_cung_thay")}</text>}
         </g>
       ))}
     </svg>
@@ -207,8 +207,8 @@ function MinhHoaBatTu() {
         <g key={t}>
           <rect x={4 + i * 34} y={18} width={30} height={92} rx={6} className={cn(i === 2 ? "fill-gold/20 stroke-gold" : "fill-surface/60 stroke-line")} strokeWidth={i === 2 ? 1.4 : 0.8} />
           <text x={19 + i * 34} y={12} textAnchor="middle" className="fill-fg-faint text-[8px]">{t}</text>
-          <text x={19 + i * 34} y={52} textAnchor="middle" className={cn("font-serif text-[16px]", i === 2 ? "fill-gold" : "fill-fg-muted")}>?</text>
-          <text x={19 + i * 34} y={88} textAnchor="middle" className={cn("font-serif text-[16px]", i === 2 ? "fill-gold" : "fill-fg-muted")}>?</text>
+          <text x={19 + i * 34} y={52} textAnchor="middle" className={cn("font-serif text-[16px]", i === 2 ? "fill-gold-chu" : "fill-fg-muted")}>?</text>
+          <text x={19 + i * 34} y={88} textAnchor="middle" className={cn("font-serif text-[16px]", i === 2 ? "fill-gold-chu" : "fill-fg-muted")}>?</text>
         </g>
       ))}
       {hanh.map(([t, v], i) => (

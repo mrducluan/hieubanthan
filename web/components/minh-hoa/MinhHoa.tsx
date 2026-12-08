@@ -116,7 +116,7 @@ function HinhCapSo({ a, b, c }: { a: number; b: number; c: Chu }) {
     <Khung nhan={c("mh.cap_so", { a: String(a), b: String(b) })}>
       <circle cx={125} cy={118} r={70} className="fill-gold/10 stroke-gold/70" strokeWidth={1.4} />
       <circle cx={195} cy={118} r={70} className="fill-moon/10 stroke-moon/70" strokeWidth={1.4} />
-      <text x={100} y={136} textAnchor="middle" className="fill-gold font-serif" fontSize={52}>{a}</text>
+      <text x={100} y={136} textAnchor="middle" className="fill-gold-chu font-serif" fontSize={52}>{a}</text>
       <text x={220} y={136} textAnchor="middle" className="fill-moon font-serif" fontSize={52}>{b}</text>
       <text x={160} y={122} textAnchor="middle" className="fill-fg-muted" fontSize={20}>✦</text>
     </Khung>
@@ -255,7 +255,7 @@ function HinhThapThan({ ten, quan_he, cung_am_duong, c }: { ten: string; quan_he
     <Khung nhan={c("mh.thap_than", { ten, qh: c(`mh.qh_dai_${i + 1}`).toLowerCase(), ad })}>
       <VongNguHanh sang={i} theo_hanh={false} nhan_rieng={[1, 2, 3, 4, 5].map((n) => c(`mh.qh_${n}`))}
         nhan_giua={<>
-          <text x={160} y={118} textAnchor="middle" className="fill-gold font-serif" fontSize={15}>{ten}</text>
+          <text x={160} y={118} textAnchor="middle" className="fill-gold-chu font-serif" fontSize={15}>{ten}</text>
           <text x={160} y={134} textAnchor="middle" className="fill-fg-faint" fontSize={9}>{ad}</text>
         </>} />
     </Khung>
@@ -268,7 +268,7 @@ function HinhNhatChu({ can, hanh, duong, c, ten }: { can: string; hanh: string; 
   return (
     <Khung nhan={c("mh.nhat_chu", bien)}>
       <VongNguHanh ten={ten} sang={i < 0 ? 0 : i} nhan_giua={<>
-        <text x={160} y={120} textAnchor="middle" className="fill-gold font-serif" fontSize={20}>{bien.can}</text>
+        <text x={160} y={120} textAnchor="middle" className="fill-gold-chu font-serif" fontSize={20}>{bien.can}</text>
         <text x={160} y={136} textAnchor="middle" className="fill-fg-faint" fontSize={9}>{c("mh.nhat_chu_giua", bien)}</text>
       </>} />
     </Khung>
@@ -281,7 +281,7 @@ function HinhMenh({ hanh, nap_am, han, can_chi, c, ten }: { hanh: string; nap_am
   return (
     <Khung nhan={c("mh.menh", { can_chi, nap_am: ten("nap_am", nap_am), han, hanh: ten("hanh", hanh) })}>
       <VongNguHanh ten={ten} sang={i < 0 ? 0 : i} nhan_giua={<>
-        <text x={160} y={118} textAnchor="middle" className="fill-gold" fontSize={18} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</text>
+        <text x={160} y={118} textAnchor="middle" className="fill-gold-chu" fontSize={18} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</text>
         <text x={160} y={134} textAnchor="middle" className="fill-fg-faint" fontSize={8.5}>{can_chi}</text>
       </>} />
     </Khung>
@@ -372,7 +372,7 @@ function HinhCungHoangDao({ so, ten, ky_hieu, nguyen_to, c }: { so: number; ten:
           </g>
         );
       })}
-      <text x={cx} y={cy + 4} textAnchor="middle" className="fill-gold" fontSize={34}>{ky_hieu}</text>
+      <text x={cx} y={cy + 4} textAnchor="middle" className="fill-gold-chu" fontSize={34}>{ky_hieu}</text>
       <text x={cx} y={cy + 26} textAnchor="middle" className="fill-fg font-serif" fontSize={13}>{ten}</text>
     </Khung>
   );

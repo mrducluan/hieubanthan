@@ -274,7 +274,7 @@ export function BanDoSaoSvg({
         {ascKinhDo != null && (() => {
           const pAsc = toaDo(cx, cy, rCungTrong - 10, doiGocSvg(ascKinhDo, gocGoc));
           return (
-            <text x={pAsc.x} y={pAsc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--gold))" fontSize="9.5" fontWeight="700">
+            <text x={pAsc.x} y={pAsc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--gold-chu))" fontSize="9.5" fontWeight="700">
               ASC
             </text>
           );
@@ -282,7 +282,7 @@ export function BanDoSaoSvg({
         {mcKinhDo != null && (() => {
           const pMc = toaDo(cx, cy, rCungTrong - 10, doiGocSvg(mcKinhDo, gocGoc));
           return (
-            <text x={pMc.x} y={pMc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--jade))" fontSize="9.5" fontWeight="700">
+            <text x={pMc.x} y={pMc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--jade-chu))" fontSize="9.5" fontWeight="700">
               MC
             </text>
           );

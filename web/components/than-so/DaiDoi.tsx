@@ -39,7 +39,7 @@ function Ve({ W, dinhCao, tuoi, maxTuoi, className }: { W: number; dinhCao: Dinh
             <g key={p.dinh}>
               <rect x={x0} y={TOP} width={w} height={BH} rx={10} fill={`url(#${gid})`}
                 stroke={dangO ? "rgb(var(--gold))" : "rgb(var(--line))"} strokeWidth={dangO ? 1.5 : 1} />
-              <text x={cx} y={TOP + 44} textAnchor="middle" fontFamily="var(--font-display)" fontSize="36" fill="rgb(var(--gold))">{p.so}</text>
+              <text x={cx} y={TOP + 44} textAnchor="middle" fontFamily="var(--font-display)" fontSize="36" fill="rgb(var(--gold-chu))">{p.so}</text>
               <text x={cx} y={TOP + 66} textAnchor="middle" fontSize="11" fill="rgb(var(--fg-muted))">
                 {w < 110 ? c("dai_doi.dinh", { so: String(p.dinh) }) : (p.nghia?.chu_de ?? "").replace(en ? /^(?:A |The )?(?:stage|period) of /i : /^Giai đoạn /, "").slice(0, 26)}
               </text>

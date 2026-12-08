@@ -295,7 +295,7 @@ export function TrucBayGioBatTu({
                           fill={fill} fillOpacity={active ? 1 : diemHop >= 1 ? 0.78 : 0.36}
                           stroke={active ? "rgb(var(--gold))" : "none"} strokeWidth={active ? 1.8 : 0} />
                         {diemHop === 2 && (
-                          <text x={x} y={yTop - 4} textAnchor="middle" fontSize="9.5" fill="rgb(var(--gold))">✦</text>
+                          <text x={x} y={yTop - 4} textAnchor="middle" fontSize="9.5" fill="rgb(var(--gold-chu))">✦</text>
                         )}
                         <text x={x} y={117} textAnchor="middle" fontSize="9.5"
                           fill={active ? "rgb(var(--gold))" : "var(--chart-label)"} fontWeight={active ? 700 : 500} opacity={active ? 1 : 0.75}>

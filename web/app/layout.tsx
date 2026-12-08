@@ -1,3 +1,4 @@
+import { DinhNghiaKim } from "@/components/minh-hoa/TrangTri";
 import { cache, Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -154,14 +155,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <body>
           <GtmNoScript />
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
             <ChuChung chu={{}}>
               <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
                 <ThanhTrenEn banViet={{ cho: hienThi, ve: banVietEn }} />
               </Suspense>
               <div className="mx-auto flex w-full max-w-[1440px]">
-                <ThanhBenTrai />
+                <ThanhBenTrai /><DinhNghiaKim />
                 <div className="min-w-0 flex-1">
                   <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
                   <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
@@ -201,7 +202,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* SEO-N: WebApplication của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
             "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có WebApplication của riêng nó. */}
         <JsonLd data={duongDangMo === "/" ? goiLd(ldToChuc(), ldWebsite(), ldUngDung()) : goiLd(ldToChuc(), ldWebsite())} />
-        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">
+        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">
           Bỏ qua điều hướng
         </a>
         {/* Nội dung từ CMS chạy song song, không chặn byte đầu của trang khi CMS chậm (audit 2026-10-12). */}
@@ -210,7 +211,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Suspense fallback={<ThanhTren />}><ThanhTrenCms /></Suspense>
         <div className="mx-auto flex w-full max-w-[1440px]">
           {/* Chữ thanh bên sửa ở CMS "Chữ dùng chung" (khoá tb.*) → cần ngữ cảnh ChuChung. */}
-          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung>
+          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung><DinhNghiaKim />
           <div className="min-w-0 flex-1">
             {/* TM-1: thanh mảng (chỉ hiện ở trang của 6 mảng) — hiện ngay, số trang mỗi cụm điền vào khi engine trả. */}
             <ChuChung chu={chuChung}><Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense></ChuChung>
