@@ -5,7 +5,7 @@
 // Web không tính gì; không điểm số, không xếp hạng. Đo: family_member_added{vai, co_gioi_tinh}, family_viewed{so_nguoi},
 // chart_interacted{kind: gia_dinh_viec, muc} — chỉ mã.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarRange, CloudDownload, CloudUpload, Compass, Plus, ScrollText, Sparkles, Trash2, Users } from "lucide-react";
+import { CalendarRange, CloudDownload, CloudUpload, Compass, Orbit, Pencil, Plus, ScrollText, Sparkles, Trash2, Users } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -13,12 +13,16 @@ import { Input, Select } from "@/components/ui/input";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { postJson } from "@/lib/goi-api";
-import { useHoSo, tenGoi } from "@/lib/hoso";
-import { useNguoiThan } from "@/lib/nguoi-than";
+import { GIO_DAI_DIEN_KHONG_BIET, NUOC_NGOAI, useHoSo, tenGoi } from "@/lib/hoso";
+import { useDanhSachTinh } from "@/lib/dia-ly";
+import { ChonNuocThanhPho } from "@/components/hoso/ChonNuocThanhPho";
+import { cn } from "@/lib/utils";
+import { LOI_NGAY_SINH, docNgaySinh, gioHopLe, isoNgay } from "@/lib/ngay-sinh-nha";
+import { TOI_DA_NGUOI_THAN, luuNguoiThan, useNguoiThan, xoaNguoiThan } from "@/lib/nguoi-than";
 import { useNguoiDung } from "@/lib/tai-khoan";
 import { giaDinhTaiKhoan, luuGiaDinhTaiKhoan } from "@/lib/tai-khoan-gia-dinh";
 import {
-  CAM_KET_GIA_DINH, TEN_VAI, TOI_DA_GIA_DINH, VAI_GIA_DINH, nhapTuTaiKhoan, thanYeuCau, themNguoiNha, useGiaDinh, xoaCaNha, xoaNguoiNha,
+  CAM_KET_GIA_DINH, TEN_VAI, TOI_DA_GIA_DINH, VAI_GIA_DINH, nhapTuTaiKhoan, quanHeTuVai, thanYeuCau, themNguoiNha, useGiaDinh, xoaCaNha, xoaNguoiNha,
   type NguoiNha, type VaiGiaDinh,
 } from "@/lib/gia-dinh";
 
@@ -63,6 +67,13 @@ const MAU_NHAN: Record<string, string> = {
   hinh: "border-line text-fg-muted", hai: "border-line text-fg-muted", hop: "border-jade/45 text-jade", binh: "border-line text-fg-muted",
 };
 
+/** Ngày sinh hiện trên chip — đúng như người dùng đã nhập (âm có chữ "âm"; chỉ năm thì chỉ năm). */
+function ngayHien(x: NguoiNha): string {
+  if (x.am) return `${x.am.ngay}/${x.am.thang}${x.am.nhuan ? " nhuận" : ""}/${x.am.nam} âm`;
+  if (x.ngay_sinh) { const [y, m, d] = x.ngay_sinh.split("-"); return `${Number(d)}/${Number(m)}/${y}`; }
+  return String(x.nam_sinh);
+}
+
 export function BangNhaMinh() {
   const hoSo = useHoSo();
   const ds = useGiaDinh();
@@ -72,6 +83,7 @@ export function BangNhaMinh() {
   const [loi, setLoi] = useState<string | null>(null);
   const [nam, setNam] = useState<number | undefined>(undefined);
   const daDo = useRef(false);
+  const [sua, setSua] = useState<NguoiNha | null>(null);
 
   const ten = useMemo(() => {
     const m: Record<string, string> = { ban: hoSo ? tenGoi(hoSo) : "Bạn" };
@@ -117,16 +129,20 @@ export function BangNhaMinh() {
         </div>
         <ul className="mt-3 flex flex-wrap gap-2" data-testid="ds-nguoi-nha">
           {hoSo && <li className="rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-sm">{tenGoi(hoSo)} · <span className="text-fg-muted">Bạn · {hoSo.nam}</span></li>}
-          {ds.map((x) => (
-            <li key={x.id} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm">
-              {x.ten_goi || TEN_VAI[x.vai]} · <span className="text-fg-muted">{TEN_VAI[x.vai]} · {x.nam_sinh}</span>
-              <button type="button" aria-label={`Xoá ${x.ten_goi || TEN_VAI[x.vai]}`} onClick={() => xoaNguoiNha(x.id)} className="vung-cham ml-1 text-fg-faint hover:text-fg"><Trash2 className="size-3.5" aria-hidden /></button>
-            </li>
-          ))}
+          {ds.map((x) => {
+            const tenX = x.ten_goi || TEN_VAI[x.vai];
+            const coLaSo = Boolean(x.nt && nt?.some((n) => n.id === x.nt));
+            return (
+              <li key={x.id} className={cn("inline-flex flex-wrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm", sua?.id === x.id ? "border-gold" : "border-line")}>
+                {tenX} · <span className="text-fg-muted">{TEN_VAI[x.vai]} · {ngayHien(x)}</span>
+                {coLaSo && <Link href={`/tu-vi?nguoi=${x.nt}`} className="vung-cham inline-flex items-center gap-1 text-xs text-gold underline" data-testid="gd-xem-la-so"><Orbit className="size-3.5" aria-hidden />Xem lá số</Link>}
+                <button type="button" aria-label={`Sửa ${tenX}`} onClick={() => setSua(x)} className="vung-cham ml-1 text-fg-faint hover:text-fg"><Pencil className="size-3.5" aria-hidden /></button>
+                <button type="button" aria-label={`Xoá ${tenX}`} onClick={() => { if (sua?.id === x.id) setSua(null); xoaNguoiNha(x.id); }} className="vung-cham text-fg-faint hover:text-fg"><Trash2 className="size-3.5" aria-hidden /></button>
+              </li>
+            );
+          })}
         </ul>
-        {ds.length < TOI_DA_GIA_DINH
-          ? <FormThem nguoiThan={nt ?? []} />
-          : <p className="mt-3 text-sm text-fg-muted">Đã đủ {TOI_DA_GIA_DINH} người nhà. Xoá bớt một người để thêm người khác.</p>}
+        <FormThem nguoiThan={nt ?? []} dangSua={sua} xongSua={() => setSua(null)} coCho={ds.length < TOI_DA_GIA_DINH} />
         <p className="mt-3 text-xs text-fg-faint">{CAM_KET_GIA_DINH}</p>
         <LuuTaiKhoan ds={ds} />
       </section>
@@ -273,45 +289,147 @@ export function BangNhaMinh() {
   );
 }
 
-function FormThem({ nguoiThan }: { nguoiThan: { id: string; ten_goi?: string; lich_nhap: string; ngay: number; thang: number; nam: number; gioi_tinh?: string }[] }) {
+type NguoiThanDs = NonNullable<ReturnType<typeof useNguoiThan>>;
+const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
+const p2 = (n: number) => String(n).padStart(2, "0");
+const LOI_THEM: Record<"chua_dong_y" | "trung_vai" | "trung_nguoi" | "day" | "khong_hop_le", string> = {
+  chua_dong_y: "Tích ô đồng ý bên dưới trước khi lưu.", trung_vai: "Đã có vợ / chồng trong danh sách.",
+  trung_nguoi: "Người này đã có trong danh sách (trùng ngày sinh, hoặc cùng vai và cùng năm sinh). Bấm Sửa ở người đó nếu cần đổi.",
+  day: "Đã đủ người.", khong_hop_le: "Thông tin chưa hợp lệ.",
+};
+
+/** GD-FORM (2026-12-07): MỘT chỗ nhập ngày sinh (Ngày · Tháng · Năm, dương hoặc âm) thay cặp ô "Năm sinh" + ô ngày của
+ *  trình duyệt; phần gập "giờ + nơi sinh" để có lá số đầy đủ — lưu vào "Lá số người thân" (một nguồn) rồi trỏ tới, mở được
+ *  trên /tu-vi. Sửa người đã lưu tại chỗ. Ngày âm do engine đổi (`/api/lich/doi`). Tên gọi, giờ, nơi sinh không gửi /api/gia-dinh. */
+function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThanDs; dangSua: NguoiNha | null; xongSua: () => void; coCho: boolean }) {
+  const ds = useGiaDinh() ?? [];
+  const { tinh, loi: loiTinh, thuLai } = useDanhSachTinh();
   const [vai, setVai] = useState<string>("");
   const [tenGoi, setTenGoi] = useState("");
-  const [namSinh, setNamSinh] = useState("");
+  const [lich, setLich] = useState<"duong" | "am">("duong");
+  const [ngay, setNgay] = useState(""); const [thang, setThang] = useState(""); const [nam, setNam] = useState("");
+  const [nhuan, setNhuan] = useState(false);
   const [gt, setGt] = useState("");
-  const [ngay, setNgay] = useState<string | undefined>(undefined);
+  const [moLaSo, setMoLaSo] = useState(false);
+  const [gio, setGio] = useState(""); const [khongBietGio, setKhongBietGio] = useState(false);
+  const [noiSinh, setNoiSinh] = useState(""); const [vung, setVung] = useState(""); const [muiGio, setMuiGio] = useState("");
   const [dongY, setDongY] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
+  const [bao, setBao] = useState<string | null>(null);
+  const [dang, setDang] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  function nap(x: { ten_goi?: string; lich_nhap: "duong" | "am"; ngay: number | ""; thang: number | ""; nam: number; am_nhuan?: boolean; gio?: string;
+    do_tin_gio?: string; gioi_tinh?: string; noi_sinh?: string; vung?: string; mui_gio?: string }) {
+    setTenGoi(x.ten_goi ?? ""); setLich(x.lich_nhap); setNgay(String(x.ngay)); setThang(String(x.thang)); setNam(String(x.nam));
+    setNhuan(Boolean(x.am_nhuan)); setGt(x.gioi_tinh ?? "");
+    const coLaSo = Boolean(x.noi_sinh);
+    setMoLaSo(coLaSo); setKhongBietGio(x.do_tin_gio === "unknown"); setGio(x.do_tin_gio === "unknown" ? "" : x.gio ?? "");
+    setNoiSinh(x.noi_sinh ?? ""); setVung(x.vung ?? ""); setMuiGio(x.mui_gio ?? "");
+  }
+  function lamMoi() {
+    setVai(""); setTenGoi(""); setLich("duong"); setNgay(""); setThang(""); setNam(""); setNhuan(false); setGt("");
+    setMoLaSo(false); setGio(""); setKhongBietGio(false); setNoiSinh(""); setVung(""); setMuiGio(""); setDongY(false); setLoi(null);
+  }
+
+  // Bấm "Sửa" ở một người → nạp lại đúng như đã nhập (ngày âm nếu đã gõ âm; giờ + nơi sinh từ lá số người thân đã trỏ tới).
+  useEffect(() => {
+    if (!dangSua) return;
+    const x = dangSua, n = x.nt ? nguoiThan.find((t) => t.id === x.nt) : undefined;
+    setVai(x.vai); setDongY(false); setLoi(null); setBao(null);
+    if (x.am) nap({ ...n, ten_goi: x.ten_goi, lich_nhap: "am", ngay: x.am.ngay, thang: x.am.thang, nam: x.am.nam, am_nhuan: x.am.nhuan, gioi_tinh: x.gioi_tinh });
+    else if (x.ngay_sinh) { const [y = 0, m = 0, d = 0] = x.ngay_sinh.split("-").map(Number); nap({ ...n, ten_goi: x.ten_goi, lich_nhap: "duong", ngay: d, thang: m, nam: y, gioi_tinh: x.gioi_tinh }); }
+    else nap({ ten_goi: x.ten_goi, lich_nhap: "duong", ngay: "", thang: "", nam: x.nam_sinh, gioi_tinh: x.gioi_tinh });
+    formRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [dangSua]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   function tuNguoiThan(id: string) {
     const x = nguoiThan.find((n) => n.id === id);
     if (!x) return;
-    setTenGoi(x.ten_goi ?? ""); setNamSinh(String(x.nam)); setGt(x.gioi_tinh ?? "");
-    setNgay(x.lich_nhap === "duong" ? `${x.nam}-${String(x.thang).padStart(2, "0")}-${String(x.ngay).padStart(2, "0")}` : undefined);
+    nap(x);
+    if (!vai) setVai(x.quan_he === "vo_chong" ? "vo_chong" : "");
   }
 
-  function gui(e: React.FormEvent) {
+  const tinhChon = tinh?.find((t) => t.ma === noiSinh);
+  const canVung = Boolean(noiSinh) && noiSinh !== NUOC_NGOAI && tinhChon?.vung === null && nam.length === 4 && `${nam}-${p2(Number(thang) || 1)}-${p2(Number(ngay) || 1)}` < "1975-06-13";
+  const dieuLaSo = moLaSo && (gio || khongBietGio || noiSinh);
+
+  async function gui(e: React.FormEvent) {
     e.preventDefault();
+    setBao(null);
     if (!vai) return setLoi("Chọn người này là ai trong nhà.");
-    const n = Number(namSinh);
-    if (!Number.isInteger(n) || n < 1901 || n > new Date().getFullYear()) return setLoi("Nhập năm sinh (vd 1965).");
-    const r = themNguoiNha({ vai: vai as (typeof VAI_GIA_DINH)[number], ten_goi: tenGoi, nam_sinh: n,
-      ...(gt ? { gioi_tinh: gt as "nam" | "nu" } : {}), ...(ngay && Number(ngay.slice(0, 4)) === n ? { ngay_sinh: ngay } : {}) }, dongY);
-    if (!r.ok) {
-      return setLoi(r.ly_do === "chua_dong_y" ? "Tích ô đồng ý bên dưới trước khi lưu." : r.ly_do === "trung_vai" ? "Đã có vợ / chồng trong danh sách."
-        : r.ly_do === "day" ? "Đã đủ người." : "Thông tin chưa hợp lệ.");
+    const homNay = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+    const d = docNgaySinh({ lich, ngay, thang, nam, homNay });
+    if (!d.ok) return setLoi(LOI_NGAY_SINH[d.loi]);
+    if (dieuLaSo) {
+      if (d.chiNam) return setLoi("Lá số cần đủ ngày và tháng sinh. Nhập ngày, tháng hoặc bỏ phần giờ / nơi sinh.");
+      if (!khongBietGio && !gioHopLe(gio)) return setLoi("Nhập giờ sinh (vd 07:30) hoặc tích \u201cKhông biết giờ\u201d.");
+      if (!gt) return setLoi("Lá số cần giới tính.");
+      if (!noiSinh) return setLoi("Chọn nơi sinh (tỉnh / thành, hoặc nước ngoài).");
+      if (noiSinh === NUOC_NGOAI && !muiGio) return setLoi("Chọn nước và thành phố nơi sinh.");
     }
-    ghi("family_member_added", { vai, co_gioi_tinh: gt ? 1 : 0 });
-    setVai(""); setTenGoi(""); setNamSinh(""); setGt(""); setNgay(undefined); setDongY(false); setLoi(null);
+    if (!dongY) return setLoi(LOI_THEM.chua_dong_y);
+    setDang(true); setLoi(null);
+    try {
+      let namSinh = d.nam, ngaySinh: string | undefined, am: NguoiNha["am"];
+      if (!d.chiNam && d.lich === "duong") ngaySinh = isoNgay(d.nam, d.thang, d.ngay);
+      if (!d.chiNam && d.lich === "am") {
+        // Ngày âm → engine đổi sang dương (miền Nam 1960–1975 theo nơi sinh nếu đã chọn). Web không tính lịch.
+        const r = await postJson<{ duong: { ngay: number; thang: number; nam: number } }>("/api/lich/doi", {
+          chieu: "am_sang_duong", ngay: d.ngay, thang: d.thang, nam: d.nam, ...(nhuan ? { nhuan: true } : {}),
+          ...(noiSinh && noiSinh !== NUOC_NGOAI ? { noi_sinh: noiSinh } : {}) });
+        ngaySinh = isoNgay(r.duong.nam, r.duong.thang, r.duong.ngay); namSinh = r.duong.nam;
+        am = { ngay: d.ngay, thang: d.thang, nam: d.nam, ...(nhuan ? { nhuan: true } : {}) };
+        if (ngaySinh > homNay) { setDang(false); return setLoi(LOI_NGAY_SINH.tuong_lai); }
+      }
+      const vaiMa = vai as (typeof VAI_GIA_DINH)[number];
+      const goc = { vai: vaiMa, ten_goi: tenGoi, nam_sinh: namSinh, ...(gt ? { gioi_tinh: gt as "nam" | "nu" } : {}),
+        ...(ngaySinh ? { ngay_sinh: ngaySinh } : {}), ...(am ? { am } : {}) };
+      const r = themNguoiNha(goc, dongY, dangSua?.id);
+      if (!r.ok) { setDang(false); return setLoi(LOI_THEM[r.ly_do]); }
+      let laSoGhi: string | null = null;
+      if (dieuLaSo && !d.chiNam) {
+        const kq = luuNguoiThan({
+          ten_goi: tenGoi, quan_he: quanHeTuVai(vaiMa), lich_nhap: d.lich, ngay: d.ngay, thang: d.thang, nam: d.nam,
+          ...(d.lich === "am" && nhuan ? { am_nhuan: true } : {}),
+          ...(khongBietGio ? { gio: GIO_DAI_DIEN_KHONG_BIET, do_tin_gio: "unknown" as const } : { gio, do_tin_gio: "exact" as const }),
+          gioi_tinh: gt as "nam" | "nu", noi_sinh: noiSinh,
+          ...(noiSinh === NUOC_NGOAI && muiGio ? { mui_gio: muiGio } : {}),
+          ...(canVung && (vung === "north" || vung === "south") ? { vung } : {}),
+        }, true);
+        if (kq.ok) {
+          themNguoiNha({ ...goc, nt: kq.nt.id }, true, r.id);
+          // Sửa ngày / giờ của người đã có lá số → bỏ bản cũ nếu không ai khác trong nhà còn trỏ tới (không để hai bản cùng một người).
+          if (dangSua?.nt && dangSua.nt !== kq.nt.id && !ds.some((x) => x.id !== dangSua.id && x.nt === dangSua.nt)) xoaNguoiThan(dangSua.nt);
+          laSoGhi = "Đã lưu cả lá số Tử vi của người này — bấm \u201cXem lá số\u201d ở tên người ấy.";
+        } else {
+          laSoGhi = kq.ly_do === "day"
+            ? `Đã lưu người này. Lá số đầy đủ chưa lưu được vì "Lá số người thân" đã đủ ${TOI_DA_NGUOI_THAN} người — xoá bớt ở trang Tử vi rồi bấm Sửa để thêm.`
+            : "Đã lưu người này. Lá số đầy đủ chưa lưu được: ngày giờ chưa hợp lệ.";
+        }
+      } else if (dangSua?.nt && !dieuLaSo) {
+        themNguoiNha(goc, true, r.id);   // bỏ phần lá số ở form → bỏ liên kết (lá số người thân vẫn còn ở /tu-vi)
+      }
+      ghi("family_member_added", { vai, co_gioi_tinh: gt ? 1 : 0, co_ngay: d.chiNam ? 0 : 1, co_la_so: laSoGhi?.startsWith("Đã lưu cả") ? 1 : 0, sua: dangSua ? 1 : 0 });
+      lamMoi(); setBao(laSoGhi); xongSua();
+    } catch (er) {
+      setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này, thử lại sau.");
+    } finally { setDang(false); }
   }
+
+  if (!coCho && !dangSua) return <p className="mt-3 text-sm text-fg-muted">Đã đủ {TOI_DA_GIA_DINH} người nhà. Xoá bớt một người để thêm người khác.{bao && <span className="mt-1 block text-jade">{bao}</span>}</p>;
+  const chuaLien = nguoiThan.filter((n) => !ds.some((x) => x.nt === n.id));
 
   return (
-    <form onSubmit={gui} className="mt-4 space-y-3 border-t border-line/60 pt-4" data-testid="form-nguoi-nha">
-      <p className="flex items-center gap-1.5 text-sm text-fg"><Plus className="size-4 text-gold" aria-hidden />Thêm người nhà</p>
-      {nguoiThan.length > 0 && (
+    <form ref={formRef} onSubmit={gui} className="mt-4 space-y-4 border-t border-line/60 pt-4" data-testid="form-nguoi-nha" noValidate>
+      <p className="flex items-center gap-1.5 text-sm text-fg">{dangSua ? <Pencil className="size-4 text-gold" aria-hidden /> : <Plus className="size-4 text-gold" aria-hidden />}
+        {dangSua ? `Sửa: ${dangSua.ten_goi || TEN_VAI[dangSua.vai]}` : "Thêm người nhà"}</p>
+      {bao && <p role="status" className="text-sm text-jade" data-testid="gd-bao">{bao}</p>}
+      {!dangSua && chuaLien.length > 0 && (
         <label className="block text-sm text-fg-muted">Lấy từ lá số người thân đã lưu
-          <Select className="mt-1" defaultValue="" onChange={(e) => tuNguoiThan(e.target.value)}>
+          <Select className="mt-1" defaultValue="" onChange={(e) => tuNguoiThan(e.target.value)} data-testid="gd-tu-nt">
             <option value="">— Chọn —</option>
-            {nguoiThan.map((x) => <option key={x.id} value={x.id}>{x.ten_goi || `Sinh ${x.nam}`}</option>)}
+            {chuaLien.map((x) => <option key={x.id} value={x.id}>{x.ten_goi || `Sinh ${x.nam}`}</option>)}
           </Select>
         </label>
       )}
@@ -322,23 +440,78 @@ function FormThem({ nguoiThan }: { nguoiThan: { id: string; ten_goi?: string; li
             {VAI_GIA_DINH.map((v) => <option key={v} value={v}>{TEN_VAI[v]}</option>)}
           </Select></div>
         <div className="space-y-1.5"><Label htmlFor="gd-ten">Tên gọi (tuỳ chọn)</Label>
-          <Input id="gd-ten" value={tenGoi} maxLength={30} placeholder="vd Mẹ, Bé Na" onChange={(e) => setTenGoi(e.target.value)} /></div>
-        <div className="space-y-1.5"><Label htmlFor="gd-nam">Năm sinh</Label>
-          <Input id="gd-nam" inputMode="numeric" value={namSinh} maxLength={4} placeholder="vd 1965" onChange={(e) => setNamSinh(e.target.value.replace(/\D/g, ""))} /></div>
-        <div className="space-y-1.5"><Label htmlFor="gd-gt">Giới tính (để xem hướng hợp)</Label>
+          <Input id="gd-ten" value={tenGoi} maxLength={30} placeholder="vd Mẹ, Bé Na" autoComplete="off" onChange={(e) => setTenGoi(e.target.value)} /></div>
+      </div>
+      <fieldset className="space-y-2" data-testid="gd-ngay-sinh">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <legend className="text-sm font-medium text-fg-muted">Ngày sinh</legend>
+          <div role="radiogroup" aria-label="Loại lịch" className="flex rounded-full border border-line p-0.5 text-xs">
+            {(["duong", "am"] as const).map((l) => (
+              <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)} data-testid={`gd-lich-${l}`}
+                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "bg-gold text-bg" : "text-fg-muted hover:text-fg")}>
+                {l === "duong" ? "Dương lịch" : "Âm lịch"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
+          <Input id="gd-ngay" aria-label="Ngày sinh (tuỳ chọn)" inputMode="numeric" placeholder="Ngày" value={ngay} className="text-center" onChange={(e) => setNgay(chiSo(e.target.value, 2))} />
+          <Input id="gd-thang" aria-label="Tháng sinh (tuỳ chọn)" inputMode="numeric" placeholder="Tháng" value={thang} className="text-center" onChange={(e) => setThang(chiSo(e.target.value, 2))} />
+          <Input id="gd-nam" aria-label="Năm sinh" inputMode="numeric" placeholder="Năm" value={nam} className="text-center" onChange={(e) => setNam(chiSo(e.target.value, 4))} />
+        </div>
+        {lich === "am" && (
+          <label className="flex items-center gap-2 text-sm text-fg-muted">
+            <input type="checkbox" checked={nhuan} onChange={(e) => setNhuan(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" /> Tháng nhuận
+          </label>
+        )}
+        <p className="text-xs text-fg-faint">Chỉ nhớ năm sinh? Để trống ngày và tháng — năm được hiểu là năm âm lịch (năm con giáp). Có đủ ngày tháng thì xem thêm được thần số và lá số.</p>
+      </fieldset>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5"><Label htmlFor="gd-gt">Giới tính (để xem hướng hợp và lá số)</Label>
           <Select id="gd-gt" value={gt} onChange={(e) => setGt(e.target.value)}>
             <option value="">— Không chọn —</option><option value="nam">Nam</option><option value="nu">Nữ</option>
           </Select></div>
-        <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="gd-ngay">Ngày sinh dương lịch (tuỳ chọn, để xem thêm theo ngày sinh và thần số)</Label>
-          <Input id="gd-ngay" type="date" value={ngay ?? ""} min="1901-01-01" max={new Date().toISOString().slice(0, 10)}
-            onChange={(e) => { const v = e.target.value || undefined; setNgay(v); if (v) setNamSinh(v.slice(0, 4)); }} /></div>
       </div>
+      <details className="rounded-xl border border-line/70 p-3" open={moLaSo} onToggle={(e) => setMoLaSo((e.target as HTMLDetailsElement).open)} data-testid="gd-la-so">
+        <summary className="cursor-pointer text-sm text-fg">Thêm giờ sinh và nơi sinh để xem lá số Tử vi đầy đủ của người này <span className="text-fg-faint">(tuỳ chọn)</span></summary>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="gd-gio">Giờ sinh</Label>
+            <Input id="gd-gio" type="time" value={khongBietGio ? "" : gio} disabled={khongBietGio} onChange={(e) => setGio(e.target.value)} />
+            <label className="flex items-center gap-2 text-xs text-fg-muted">
+              <input type="checkbox" checked={khongBietGio} onChange={(e) => setKhongBietGio(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" data-testid="gd-khong-gio" /> Không biết giờ
+            </label>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="gd-noi-sinh">Nơi sinh</Label>
+            <Select id="gd-noi-sinh" value={noiSinh} onChange={(e) => setNoiSinh(e.target.value)} disabled={!tinh && !loiTinh}>
+              <option value="">{tinh ? "— Chọn tỉnh / thành —" : "Đang tải…"}</option>
+              <option value={NUOC_NGOAI}>Nước ngoài</option>
+              {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
+            </Select>
+            {loiTinh && <button type="button" onClick={thuLai} className="text-xs text-cinnabar underline">{loiTinh} Thử lại</button>}
+          </div>
+          {noiSinh === NUOC_NGOAI && <div className="sm:col-span-2"><ChonNuocThanhPho id="gd" giaTri={muiGio} doi={setMuiGio} /></div>}
+          {canVung && (
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="gd-vung">Lúc sinh, nơi ấy thuộc miền nào?</Label>
+              <Select id="gd-vung" value={vung} onChange={(e) => setVung(e.target.value)}>
+                <option value="">— Chọn —</option><option value="north">Miền Bắc</option><option value="south">Miền Nam</option>
+              </Select>
+            </div>
+          )}
+        </div>
+        <p className="mt-2 text-xs text-fg-faint">Lá số lưu ở mục &ldquo;Lá số người thân&rdquo; trên máy này (tối đa {TOI_DA_NGUOI_THAN} người), mở được ở trang Tử vi. Giờ và nơi sinh không gửi vào bảng nhà.</p>
+      </details>
       <label className="flex items-start gap-2 text-sm text-fg-muted">
         <input type="checkbox" checked={dongY} onChange={(e) => setDongY(e.target.checked)} className="mt-0.5 size-4 accent-[rgb(var(--gold))]" data-testid="gd-dong-y" />
-        Người này đồng ý cho tôi lưu năm sinh trên máy, hoặc tôi là cha mẹ / người giám hộ của người này.
+        Người này đồng ý cho tôi lưu ngày sinh trên máy, hoặc tôi là cha mẹ / người giám hộ của người này.
       </label>
       {loi && <p role="alert" className="text-sm text-cinnabar">{loi}</p>}
-      <Button type="submit" size="sm">Lưu người này</Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" size="sm" disabled={dang}>{dang ? "Đang lưu…" : dangSua ? "Lưu thay đổi" : "Lưu người này"}</Button>
+        {dangSua && <button type="button" className="text-sm text-fg-muted underline" onClick={() => { lamMoi(); xongSua(); }}>Huỷ sửa</button>}
+      </div>
     </form>
   );
 }
