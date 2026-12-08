@@ -6,6 +6,7 @@
 // phụ thuộc chữ: đổi nhãn nút không làm lệch số Gate.
 import type { BangChu, MucChu } from "@/lib/chu-trang";
 import { THANH_MANG, khoaChu } from "@/lib/thanh-mang";
+import { THANH_BEN } from "@/lib/thanh-ben";
 
 const HS = "Form hồ sơ", CV = "Ô vào trang chủ", HD = "Khung hỏi đáp", L = "Báo lỗi";
 const NT = "Lá số người thân (Tử vi)";
@@ -18,6 +19,15 @@ const CHU_THANH: Record<string, MucChu> = Object.fromEntries(THANH_MANG.flatMap(
   ...t.muc.map((m, i) => [khoaChu(t, m), { nhom: `Thanh mảng · ${t.ten}`,
     nhan: i === 0 ? `Mục đầu — mở công cụ (${m.duong})` : `Mục ${m.duong}`, mac_dinh: m.nhan, en: m.en, toi_da: 28 }]),
 ]));
+
+// UI-V2: chữ thanh bên trái (máy tính). Sinh từ THANH_BEN — thêm mục ở lib/thanh-ben.ts là có ô sửa ngay. Gõ "-" = ẩn mục.
+const TB = "Thanh bên trái (máy tính)";
+const CHU_BEN: Record<string, MucChu> = Object.fromEntries(THANH_BEN.flatMap((n) => [
+  [`tb.nhom.${n.ma}`, { nhom: TB, nhan: `Tên nhóm (${n.ten}) — {n} = số mục đang hiện`, mac_dinh: n.ten, en: n.en, toi_da: 40 }],
+  ...n.muc.map((m) => [`tb.${m.ma}`, { nhom: TB, nhan: `Mục ${m.duong} — gõ "-" để ẩn`, mac_dinh: m.ten, en: m.en, toi_da: 32 }]),
+]));
+CHU_BEN["tb.vua_xem"] = { nhom: TB, nhan: "Tên nhóm trang vừa xem (chỉ lưu trên máy người dùng)", mac_dinh: "Vừa xem", en: "Recently viewed", toi_da: 30 };
+CHU_BEN["tb.moi"] = { nhom: TB, nhan: "Nhãn mục mới (hiện tới ngày `moi_den` trong lib/thanh-ben.ts)", mac_dinh: "Mới", en: "New", toi_da: 12 };
 
 export const CHU_CHUNG = {
   "ho_so.ho_ten": { nhom: HS, nhan: "Nhãn ô họ tên", mac_dinh: "Họ và tên đầy đủ", en: "Full name", toi_da: 40 },
@@ -101,4 +111,5 @@ export const CHU_CHUNG = {
   "nguoi_than.da_luu": { nhom: NT, nhan: "Báo lưu xong", mac_dinh: "Đã lưu trên máy này.", en: "Saved on this device.", toi_da: 60 },
   "nguoi_than.thieu": { nhom: NT, nhan: "Ghi chú người thiếu giờ / giới tính / nơi sinh (chỉ dùng cho Xem lá số 2 người)", mac_dinh: "Chưa đủ giờ sinh, giới tính, nơi sinh — chỉ dùng để điền Xem lá số 2 người.", en: "Missing birth time, sex or place of birth — only used to fill in the two-chart comparison.", toi_da: 120 },
   ...CHU_THANH,
+  ...CHU_BEN,
 } as const satisfies BangChu;

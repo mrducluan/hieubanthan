@@ -157,6 +157,18 @@ Mở /kham-pha → chọn mảng → nếu thiếu dữ liệu thì sheet hỏi 
 trước 13/6/1975) → hiện tóm tắt trực quan (lá số / quẻ / tứ trụ / la bàn) → khung chat với câu
 hỏi gợi ý.
 
+## 6b. UI-V2 "Lăng Kính Sơn Thủy" (2026-12-08, thay phần màu nền của §7)
+
+- **Hai nền**: Sáng (kính lỏng, nền #EBF0F7) và Tối (Carbon Slate #080B12), mặc định theo máy, nút đổi trên thanh đầu
+  (nhớ ở `localStorage["hbt.theme"]`). Token ở `web/app/globals.css` (`:root`, `@media (prefers-color-scheme: dark)`,
+  `[data-theme=dark]`). Ba lớp nội dung giữ tách màu: ĐÃ TÍNH = jade · DIỄN GIẢI = gold · TỰ SOI = moon.
+- **Màu mức**: Thuận lợi = lục (`--tot`, `--tot-chu`) · Cân bằng = trung tính · **Cần lưu ý = HỔ PHÁCH** (`--chuy`,
+  `--chuy-chu`, `--vh-can`) — không bao giờ đỏ. Hắc đạo = tím trung tính (moon). Đỏ chỉ dành cho hành Hoả / hoa đào.
+- **Tương phản**: mọi chữ màu ≥ 4,5:1 trên nền pha màu của chính nó, cả hai nền — cửa `web/e2e/ui-v2-cua.spec.ts`.
+- **Thanh bên trái (máy tính)**: nhóm theo việc, cấu trúc `web/lib/thanh-ben.ts`, chữ ở CMS "Chữ dùng chung" (`tb.*`).
+  Không link trong HTML máy chủ; không nạp Supabase cho khách; Ví Sao chỉ với người đăng nhập.
+- **Kính**: `backdrop-filter` luôn viết `-webkit-` trước, chuẩn sau (bộ nén CSS xoá dòng chuẩn nếu ngược lại).
+
 ## 7. Hệ thống thiết kế "Đêm sao phương Đông"
 
 **Công nghệ** (chủ dự án duyệt 2026-09-30):

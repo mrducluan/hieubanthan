@@ -295,7 +295,7 @@ export function HomNay() {
                   <Hexagon className="size-4" aria-hidden />{en ? h("que_chip", { ten: ten("que_ten", the.que_ngay.ten) }) : <>Quẻ ngày: {the.que_ngay.ten}</>}
                 </a>
               )}
-              <Link href={d("/xem-ngay-tot")} className={`vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8125rem] font-medium transition-colors ${the.hoang_lich.hoang_dao ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" : "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]"}`}>
+              <Link href={d("/xem-ngay-tot")} className={`vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8125rem] font-medium transition-colors ${the.hoang_lich.hoang_dao ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" : "border-moon/50 bg-moon/10 text-moon"}`}>
                 <CalendarHeart className="size-4" aria-hidden />{the.hoang_lich.hoang_dao ? h("hoang_dao") : h("hac_dao")}
               </Link>
             </div>

@@ -83,14 +83,15 @@ test.describe("UI-V2 Chủ đề Sáng / Tối & mặc định theo hệ thống
 });
 
 test.describe("UI-V2 Thanh bên trái Desktop & Thanh đáy Mobile", () => {
-  test("Desktop 1440×900: hiện thanh bên trái + thẻ Ví Sao, thu gọn / mở rộng và giữ sau reload", async ({ page }) => {
+  test("Desktop 1440×900: hiện thanh bên trái (menu chung), thu gọn / mở rộng và giữ sau reload", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await moTrangOnDinh(page, "/");
 
     const sidebar = page.locator("[data-thanh-ben]");
     await expect(sidebar).toBeVisible();
-    await expect(sidebar.getByText("Ví Sao")).toBeVisible();
-    await expect(sidebar.getByTestId("sidebar-so-sao")).toBeVisible();
+    // Soát #469: khách không có thẻ Ví Sao (chỉ người đã đăng nhập); thanh bên là menu đầu trang (một nguồn).
+    await expect(sidebar.getByTestId("tb-vi")).toHaveCount(0);
+    await expect(sidebar.getByTestId("tb-menu")).toBeVisible();
 
     const boxMo = await sidebar.boundingBox();
     expect(boxMo?.width ?? 0).toBeGreaterThan(200);

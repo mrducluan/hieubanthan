@@ -21,9 +21,7 @@ const MAU_TU_KHOA = [
 export function TheDanhTinh({ kq, tenHienThi, chan, className = "" }: { kq: LuanGiaiResult; tenHienThi: string; chan?: ReactNode; className?: string }) {
   // Hai vị trí cùng số (vd Đường đời 6 + Linh hồn 6) → một từ khoá, không lặp.
   const tuKhoa = [...new Set(kq.cac_vi_tri.map((v) => v.nghia?.tu_khoa).filter(Boolean) as string[])].slice(0, 3);
-  const dd = kq.cac_vi_tri[0];
-  // Chỉ mô tả tổng quát của con số Đường đời (không bao giờ hiện ngày/tháng/năm sinh).
-  const tomTat = dd?.kiem_chung?.huong_lon || dd?.nghia?.phan_chung || null;
+  // QH-BT: /ban-than là "trang của tôi" — không lặp lời Đường đời của bài đọc /than-so, thẻ chỉ giữ số + từ khoá.
   return (
     <div className={`relative flex flex-col overflow-hidden rounded-2xl p-[1px] ${className}`} data-testid="the-danh-tinh"
       style={{ background: "linear-gradient(140deg, rgb(var(--jade) / 0.55), rgb(var(--gold) / 0.45) 50%, rgb(var(--moon) / 0.45))" }}>
@@ -50,11 +48,6 @@ export function TheDanhTinh({ kq, tenHienThi, chan, className = "" }: { kq: Luan
             <li key={t} className={`rounded-full px-3 py-1 text-xs ${MAU_TU_KHOA[i] ?? MAU_TU_KHOA[1]}`}>{t}</li>
           ))}
         </ul>
-        {chan && dd && tomTat && (
-          <p className="glass-read relative mt-4 rounded-xl px-3.5 py-2.5 text-sm leading-relaxed text-fg-muted">
-            <b className="font-semibold text-[rgb(var(--tot-chu))]">Đường đời {dd.gia_tri}:</b> {tomTat}
-          </p>
-        )}
         {chan && <div className="relative mt-auto pt-5"><div className="border-t border-line/60 pt-4">{chan}</div></div>}
       </div>
     </div>

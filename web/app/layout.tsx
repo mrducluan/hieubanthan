@@ -209,7 +209,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Suspense fallback={null}><ThongBaoSite /></Suspense>
         <Suspense fallback={<ThanhTren />}><ThanhTrenCms /></Suspense>
         <div className="mx-auto flex w-full max-w-[1440px]">
-          <ThanhBenTrai />
+          {/* Chữ thanh bên sửa ở CMS "Chữ dùng chung" (khoá tb.*) → cần ngữ cảnh ChuChung. */}
+          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung>
           <div className="min-w-0 flex-1">
             {/* TM-1: thanh mảng (chỉ hiện ở trang của 6 mảng) — hiện ngay, số trang mỗi cụm điền vào khi engine trả. */}
             <ChuChung chu={chuChung}><Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense></ChuChung>

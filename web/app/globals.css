@@ -18,19 +18,19 @@
     --fg: 15 23 42;            /* #0F172A — Tương phản > 15:1 */
     --fg-muted: 51 65 85;      /* #334155 — Tương phản 8.8:1 */
     --fg-faint: 71 85 105;     /* #475569 — Tương phản ≥ 6.5:1 cả trên nền pha màu */
-    --jade: 5 130 105;         /* #058269 — ĐÃ TÍNH & Ngọc lục bảo tươi (4.7:1) */
-    --gold: 194 78 6;          /* #C24E06 — DIỄN GIẢI & Hổ phách rạng rỡ (4.85:1) */
+    --jade: 3 98 71;           /* #036247 — ĐÃ TÍNH (≥ 4,5:1 cả trên nền pha 15% của chính nó) */
+    --gold: 118 74 0;          /* #764A00 — DIỄN GIẢI, vàng thật (≥ 4,5:1 cả trên nền pha màu — đo ui-v2-cua.spec.ts) */
     --gold-fg: 255 255 255;    /* Chữ trên nền bg-gold ở Light Mode */
     --moon: 79 70 229;         /* #4F46E5 — TỰ SOI Thiên Thanh Iris (6.3:1) */
-    --cinnabar: 220 38 66;     /* #DC2642 — Lưu ý / Chu Sa rực nét (5.1:1) */
+    --cinnabar: 194 65 12;     /* #C2410C — báo lỗi / hành Hoả (4,5:1). KHÔNG dùng cho mức "cần lưu ý". */
     --tot: 0 200 117;          /* #00C875 — Xanh ngọc neon viền/chấm Việc tốt */
-    --tot-chu: 4 120 87;       /* #047857 — Chữ xanh ngọc sắc nét (5.48:1) */
-    --chuy: 239 35 60;         /* #EF233C — Đỏ son sắc nét viền/chấm Việc chú ý */
-    --chuy-chu: 190 18 60;     /* #BE123C — Chữ đỏ son sắc nét (6.45:1) */
+    --tot-chu: 3 94 68;        /* #035E44 — chữ "thuận" (≥ 4,5:1 trên nền thẻ "thuận" pha màu) */
+    --chuy: 194 98 14;         /* #C2620E — HỔ PHÁCH viền/chấm "cần lưu ý" (3,6:1, không đỏ — VH-1) */
+    --chuy-chu: 146 64 6;      /* #924006 — chữ hổ phách "cần lưu ý" (6,2:1; 5,0:1 trên nền pha) */
     --sao-1: #F59E0B; --sao-2: #C2410C;
     --st-hi: 255 255 255 / 0.72;
-    --cta-from: 16 185 129;    /* #10B981 */
-    --cta-to: 5 150 105;       /* #059669 */
+    --cta-from: 4 120 87;      /* #047857 — chữ trắng 5,5:1 */
+    --cta-to: 6 95 70;         /* #065F46 — chữ trắng 7,7:1 */
     --cta-fg: 255 255 255;
     --glass-alpha: 0.86;
     --glass-chrome-alpha: 0.88;
@@ -45,14 +45,15 @@
     --chart-ring: rgb(255 255 255);
     --chart-label: rgb(30 41 59);
     --chart-fill: rgb(11 122 130 / 0.16);
-    --logo-gold-1: #F59E0B; --logo-gold-2: #B45309; --logo-gold-3: #78350F;
-    --logo-ring-1: #14B8A6; --logo-ring-2: #0B7A82; --logo-ring-3: #0F5E66;
+    /* BR-1: đúng màu bản logo "nền sáng" của bộ nhận diện (docs/brand) — vàng sao + lam đêm, không đổi sang ngọc. */
+    --logo-gold-1: #C99738; --logo-gold-2: #A6761E; --logo-gold-3: #7D5511;
+    --logo-ring-1: #5B95F5; --logo-ring-2: #3F7FE0; --logo-ring-3: #2554A8;
     --hanh-hoa: rgb(194 42 42); --hanh-hoa-s: rgb(239 108 77);
     --hanh-thuy: rgb(29 78 216); --hanh-thuy-s: rgb(96 165 250);
     --hanh-moc: rgb(11 122 130); --hanh-moc-s: rgb(45 212 191);
     --hanh-kim: rgb(71 85 105); --hanh-kim-s: rgb(148 163 184);
     --hanh-tho: rgb(161 98 7); --hanh-tho-s: rgb(234 179 8);
-    --vh-thuan: 0 196 116; --vh-bang: 217 119 6; --vh-can: 225 29 72;
+    --vh-thuan: 4 140 100; --vh-bang: 161 120 20; --vh-can: 194 98 14;
     color-scheme: light;
   }
 
@@ -70,11 +71,11 @@
       --gold: 251 191 36;      /* #FBBF24 — DIỄN GIẢI & Sao Hổ Phách Sáng */
       --gold-fg: 26 20 6;      /* #1A1406 — Chữ trên nền bg-gold ở Dark Mode */
       --moon: 129 140 248;     /* #818CF8 — TỰ SOI Iris Sáng */
-      --cinnabar: 251 113 133; /* #FB7185 — Lưu ý / Chu Sa */
+      --cinnabar: 239 138 111; /* san hô cũ — báo lỗi / hành Hoả */
       --tot: 16 245 160;       /* #10F5A0 — Ngọc neon Việc tốt */
       --tot-chu: 52 211 153;   /* #34D399 */
-      --chuy: 251 113 133;     /* #FB7185 — Đỏ san hô Việc chú ý */
-      --chuy-chu: 253 164 175; /* #FDA4AF */
+      --chuy: 240 140 60;      /* hổ phách "cần lưu ý" (VH-1) */
+      --chuy-chu: 245 170 80;  /* chữ hổ phách (9,2:1) */
       --sao-1: #FEF08A; --sao-2: #F59E0B;
       --st-hi: 255 255 255 / 0.10;
       --cta-from: 45 212 191;  /* #2DD4BF */
@@ -92,14 +93,14 @@
       --chart-ring: rgb(8 11 18);
       --chart-label: rgb(241 245 249);
       --chart-fill: rgb(45 212 191 / 0.18);
-      --logo-gold-1: #FFF3D1; --logo-gold-2: #FBBF24; --logo-gold-3: #D97706;
-      --logo-ring-1: #5EEAD4; --logo-ring-2: #2DD4BF; --logo-ring-3: #0EA5A4;
+      --logo-gold-1: #FFF3D1; --logo-gold-2: #E9C46A; --logo-gold-3: #B8862D;
+      --logo-ring-1: #C4DAFF; --logo-ring-2: #5B95F5; --logo-ring-3: #3F7FE0;
       --hanh-hoa: rgb(251 113 133); --hanh-hoa-s: rgb(255 205 140);
       --hanh-thuy: rgb(126 172 255); --hanh-thuy-s: rgb(200 225 255);
       --hanh-moc: rgb(45 212 191); --hanh-moc-s: rgb(167 243 208);
       --hanh-kim: rgb(214 221 235); --hanh-kim-s: rgb(255 255 255);
       --hanh-tho: rgb(251 191 36); --hanh-tho-s: rgb(254 240 138);
-      --vh-thuan: 45 212 191; --vh-bang: 251 191 36; --vh-can: 251 113 133;
+      --vh-thuan: 111 211 181; --vh-bang: 233 196 106; --vh-can: 240 140 60;
       color-scheme: dark;
     }
   }
@@ -115,11 +116,11 @@
     --gold: 251 191 36;
     --gold-fg: 26 20 6;
     --moon: 129 140 248;
-    --cinnabar: 251 113 133;
+    --cinnabar: 239 138 111;
     --tot: 16 245 160;
     --tot-chu: 52 211 153;
-    --chuy: 251 113 133;
-    --chuy-chu: 253 164 175;
+    --chuy: 240 140 60;
+    --chuy-chu: 245 170 80;
     --sao-1: #FEF08A; --sao-2: #F59E0B;
     --st-hi: 255 255 255 / 0.10;
     --cta-from: 45 212 191;
@@ -137,14 +138,14 @@
     --chart-ring: rgb(8 11 18);
     --chart-label: rgb(241 245 249);
     --chart-fill: rgb(45 212 191 / 0.18);
-    --logo-gold-1: #FFF3D1; --logo-gold-2: #FBBF24; --logo-gold-3: #D97706;
-    --logo-ring-1: #5EEAD4; --logo-ring-2: #2DD4BF; --logo-ring-3: #0EA5A4;
+    --logo-gold-1: #FFF3D1; --logo-gold-2: #E9C46A; --logo-gold-3: #B8862D;
+    --logo-ring-1: #C4DAFF; --logo-ring-2: #5B95F5; --logo-ring-3: #3F7FE0;
     --hanh-hoa: rgb(251 113 133); --hanh-hoa-s: rgb(255 205 140);
     --hanh-thuy: rgb(126 172 255); --hanh-thuy-s: rgb(200 225 255);
     --hanh-moc: rgb(45 212 191); --hanh-moc-s: rgb(167 243 208);
     --hanh-kim: rgb(214 221 235); --hanh-kim-s: rgb(255 255 255);
     --hanh-tho: rgb(251 191 36); --hanh-tho-s: rgb(254 240 138);
-    --vh-thuan: 45 212 191; --vh-bang: 251 191 36; --vh-can: 251 113 133;
+    --vh-thuan: 111 211 181; --vh-bang: 233 196 106; --vh-can: 240 140 60;
     color-scheme: dark;
   }
 
@@ -159,7 +160,7 @@
   @media (max-width: 1023px) { html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) { --tc-h: 3rem; } }
   /* UX-GS2: thanh mục lục nhanh (/tu-vi, /bat-tu) dính dưới thanh đầu trang. Điện thoại: khi thanh chương của báo cáo
      đang hiện thì thanh mục lục lùi đi (một thanh ngữ cảnh mỗi lúc); thẻ ưu đãi nổi né xuống dưới thanh này. */
-  :root { --ml-h: 0px; }
+  :root { --ml-h: 0px; --kinh-mo: blur(22px) saturate(185%); }
   html:has([data-muc-luc-dinh="1"]) { --ml-h: 3rem; }
   .muc-luc-nhanh { transition: transform 200ms, opacity 200ms, top 200ms, left 200ms; }
   @media (prefers-reduced-motion: reduce) { .muc-luc-nhanh { transition: none; } }
@@ -206,8 +207,11 @@
 
   /* UI-V2 Lăng Kính Sơn Thủy: ba cấp độ kính (Chrome nổi · Thẻ kính lỏng · Bề mặt đọc bài sạch). */
   .glass, .glass-chrome, .glass-sidebar {
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    /* Thứ tự BẮT BUỘC: -webkit- trước, chuẩn sau. Viết ngược lại thì bộ nén CSS khi build coi dòng -webkit- (viết sau)
+       đè dòng chuẩn và xoá dòng chuẩn → Chrome / Edge / Android mất mờ kính, chữ dưới thanh dính lộ ra (lỗi PR #469).
+       Cửa: e2e/ui-v2-cua.spec.ts "thanh dính có mờ kính thật". */
+    -webkit-backdrop-filter: var(--kinh-mo);
+    backdrop-filter: var(--kinh-mo);
   }
   .glass {
     background: rgb(var(--surface) / var(--glass-alpha));
@@ -236,7 +240,7 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 30px -6px rgb(var(--jade) / 0.56);
   }
   .chu-sao { background: linear-gradient(135deg, var(--sao-1), var(--sao-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .nhan-sao { background: linear-gradient(135deg, #F59E0B, #EA580C); color: #fff; box-shadow: 0 6px 16px -4px rgb(234 88 12 / 0.45); }
+  .nhan-sao { background: linear-gradient(135deg, #B45309, #9A3412); color: #fff; box-shadow: 0 6px 16px -4px rgb(180 83 9 / 0.4); }  /* chữ trắng 5,0–7,3:1 */
   .the-tot { --st: var(--tot); }
   .the-chuy { --st: var(--chuy); }
   .the-tot, .the-chuy { background: linear-gradient(155deg, rgb(var(--st) / 0.15), rgb(var(--st) / 0.05)); border-color: rgb(var(--st) / 0.68); box-shadow: inset 0 1px 0 rgb(var(--st-hi)), 0 4px 14px -6px rgb(var(--st) / 0.26); }
@@ -256,8 +260,11 @@
       radial-gradient(120% 80% at 0% 0%, rgb(var(--jade) / 0.14), transparent 55%),
       radial-gradient(90% 70% at 100% 100%, rgb(var(--gold) / 0.12), transparent 60%),
       rgb(var(--surface) / var(--glass-alpha));
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    /* Thứ tự BẮT BUỘC: -webkit- trước, chuẩn sau. Viết ngược lại thì bộ nén CSS khi build coi dòng -webkit- (viết sau)
+       đè dòng chuẩn và xoá dòng chuẩn → Chrome / Edge / Android mất mờ kính, chữ dưới thanh dính lộ ra (lỗi PR #469).
+       Cửa: e2e/ui-v2-cua.spec.ts "thanh dính có mờ kính thật". */
+    -webkit-backdrop-filter: var(--kinh-mo);
+    backdrop-filter: var(--kinh-mo);
   }
   .bau-troi::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.45;
@@ -471,7 +478,7 @@
   background: linear-gradient(160deg, rgb(var(--hop) / 0.14), rgb(var(--hop) / 0.04)); }
 .hop-nb[data-loai="diem_manh"], .hop-nb[data-loai="thoi_diem"][data-muc="thuan"], .hop-nb[data-sac="tot"] { --hop: var(--tot-chu); --hb: var(--tot); }
 .hop-nb[data-loai="luu_y"], .hop-nb[data-loai="thoi_diem"][data-muc="can_chu_dong"], .hop-nb[data-sac="chuy"] { --hop: var(--chuy-chu); --hb: var(--chuy); }
-.hop-nb[data-loai="thoi_diem"][data-muc="can_bang"] { --hop: var(--gold); --hb: var(--gold); }
+.hop-nb[data-loai="thoi_diem"][data-muc="can_bang"] { --hop: var(--fg-muted); --hb: var(--fg-faint); }
 .hop-nb:is([data-loai="diem_manh"], [data-loai="luu_y"], [data-loai="thoi_diem"][data-muc], [data-sac="tot"], [data-sac="chuy"]) { border-color: rgb(var(--hb) / 0.58); background: linear-gradient(155deg, rgb(var(--hb) / 0.14), rgb(var(--hb) / 0.04)); }
 .hop-nb:is([data-loai="loi_khuyen"], [data-sac="soi"]) { --hop: var(--moon); border-color: rgb(var(--moon) / 0.45); background: rgb(var(--moon) / 0.08); }
 .hop-nb[data-loai="thoi_diem"]:not([data-muc]) { --hop: var(--jade); }
@@ -479,7 +486,6 @@
 .chip-muc { --muc: var(--fg-muted); color: rgb(var(--muc)); border: 1px solid rgb(var(--muc) / 0.45); background: rgb(var(--muc) / 0.10); }
 .cham-muc { --muc: var(--fg-muted); background: rgb(var(--muc)); }
 :is(.chip-muc, .cham-muc)[data-muc="thuan"], .chuong-gap[data-gap-muc="thuan"] { --muc: var(--tot-chu); }
-:is(.chip-muc, .cham-muc)[data-muc="can_bang"], .chuong-gap[data-gap-muc="can_bang"] { --muc: var(--gold); }
 :is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: var(--chuy-chu); }
 /* NL-1 đợt 2b — thẻ chương đang gập: vạch đứng 3px theo mức chương. */
 .chuong-gap { --muc: var(--fg-faint); position: relative; }
@@ -614,3 +620,11 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
   html:has([data-thanh-ben]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { left: 15.25rem; }
   html[data-sb="gon"]:has([data-thanh-ben]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { left: 4.5rem; }
 }
+
+/* UI-V2 soát #469: bề rộng thanh bên do html[data-sb] quyết (script khởi động đặt trước lượt vẽ đầu) → không nháy
+   rộng → hẹp sau hydrate với người đã thu gọn. */
+[data-thanh-ben] { width: 15.25rem; }
+html[data-sb="gon"] [data-thanh-ben] { width: 4.5rem; }
+html[data-sb="gon"] [data-thanh-ben] .tb-chu { display: none; }
+html[data-sb="gon"] [data-thanh-ben] .tb-dau { justify-content: center; }
+

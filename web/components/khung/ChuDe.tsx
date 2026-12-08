@@ -5,15 +5,28 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CHU_KHUNG } from "@/lib/khung-en";
 
 export type CheDoChuDe = "system" | "light" | "dark";
 export type ChuDeThuc = "light" | "dark";
 
 export const KHOA_CHU_DE = "hbt.theme";
+/** Thanh bên trái thu gọn (máy tính) — đọc trong script khởi động để bề rộng đúng ngay lượt vẽ đầu, không nháy. */
+export const KHOA_THU_GON = "hbt.sidebar.collapsed";
+/** Màu thanh trình duyệt (meta theme-color) theo chủ đề ĐANG HIỆN — kể cả khi người dùng bấm nút, không chỉ theo máy. */
+export const MAU_THANH = { light: "#ebf0f7", dark: "#080b12" } as const;
 
-/** Script khởi động siêu nhỏ chạy trong <head> với CSP nonce: gán data-theme trước lượt vẽ đầu → 0ms chớp sai màu. */
+/** Script khởi động siêu nhỏ chạy trong <head> với CSP nonce: gán data-theme + data-sb trước lượt vẽ đầu → không chớp. */
 export const MA_KHOI_DONG_CHU_DE =
-  `(()=>{try{var m=localStorage.getItem("${KHOA_CHU_DE}")||"system";var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.dataset.themeMode=m;r.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+  `(()=>{try{var m=localStorage.getItem("${KHOA_CHU_DE}")||"system";var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.dataset.themeMode=m;r.style.colorScheme=d?"dark":"light";r.dataset.sb=localStorage.getItem("${KHOA_THU_GON}")==="1"?"gon":"mo";}catch(e){}})();`;
+
+/** Đặt mọi thẻ theme-color về màu của chủ đề đang hiện (Next sinh hai thẻ theo media; bỏ media để thẻ nào cũng đúng). */
+export function datMauThanh(thuc: "light" | "dark"): void {
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+    m.content = MAU_THANH[thuc];
+    m.removeAttribute("media");
+  });
+}
 
 export function docChuDeThuc(): ChuDeThuc {
   if (typeof document === "undefined") return "dark";
@@ -33,6 +46,7 @@ function apDungChuDe(cheDo: CheDoChuDe): ChuDeThuc {
     if (cheDo === "system") localStorage.removeItem(KHOA_CHU_DE);
     else localStorage.setItem(KHOA_CHU_DE, cheDo);
   } catch { /* bỏ qua khi trình duyệt chặn storage */ }
+  datMauThanh(thuc);
   window.dispatchEvent(new CustomEvent("hbt:theme-change", { detail: { mode: cheDo, resolved: thuc } }));
   return thuc;
 }
@@ -42,8 +56,10 @@ export function NutDoiChuDe({ className, en = false }: { className?: string; en?
   const [daGan, setDaGan] = useState(false);
 
   useEffect(() => {
-    setThuc(docChuDeThuc());
+    const dau = docChuDeThuc();
+    setThuc(dau);
     setDaGan(true);
+    if (document.documentElement.dataset.themeMode && document.documentElement.dataset.themeMode !== "system") datMauThanh(dau);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const theoMay = () => {
       const m = document.documentElement.dataset.themeMode;
@@ -66,9 +82,8 @@ export function NutDoiChuDe({ className, en = false }: { className?: string; en?
     setThuc(apDungChuDe(tiep));
   };
 
-  const nhan = en
-    ? (thuc === "dark" ? "Switch to Light mode" : "Switch to Dark mode")
-    : (thuc === "dark" ? "Chuyển sang nền Sáng (macOS)" : "Chuyển sang nền Tối");
+  const k = CHU_KHUNG[en ? "en" : "vi"];
+  const nhan = thuc === "dark" ? k.sang_nen_sang : k.sang_nen_toi;
 
   return (
     <button

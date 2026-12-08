@@ -103,7 +103,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
             </>}
             <p className="mt-3">
               <span data-testid="nhan-hoang-dao"
-                className={`inline-flex rounded-full border px-3 py-1 text-sm font-semibold ${d.hoang_dao ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>
+                className={`inline-flex rounded-full border px-3 py-1 text-sm font-semibold ${d.hoang_dao ? "the-tot text-[rgb(var(--tot-chu))]" : "border-moon/50 bg-moon/10 text-moon"}`}>
                 {nhanNgay} · {d.than.ten}
               </span>
             </p>
@@ -231,12 +231,12 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Link href={duongNgay(d.ngay_mai.ngay, en)} className="glass flex items-start gap-3 rounded-2xl p-4 hover:border-jade/50" data-testid="ngay-mai">
-          <Sunrise className={`mt-0.5 size-5 shrink-0 ${d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]"}`} aria-hidden />
+          <Sunrise className={`mt-0.5 size-5 shrink-0 ${d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-moon"}`} aria-hidden />
           {en ? <span className="text-sm"><span className="text-fg-muted">{c("the.ngay_mai", { am: d.ngay_mai.am })}</span>{" "}
             {c("the.ngay_mai_dao", { dao: d.ngay_mai.hoang_dao ? c("the.hoang_dao_ngan") : c("the.hac_dao_ngan"), truc: d.ngay_mai.truc })}
             {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${d.ngay_mai.ky_dan_gian.join(", ")}`}</span>
           : <span className="text-sm"><span className="text-fg-muted">Ngày mai ({d.ngay_mai.am} âm):</span>{" "}
-            <b className={d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]"}>{d.ngay_mai.hoang_dao ? "Hoàng đạo" : "Hắc đạo"}</b> · trực {d.ngay_mai.truc}
+            <b className={d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-moon"}>{d.ngay_mai.hoang_dao ? "Hoàng đạo" : "Hắc đạo"}</b> · trực {d.ngay_mai.truc}
             {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${d.ngay_mai.ky_dan_gian.join(", ")}`}</span>}
         </Link>
         {d.ngay_tot_gan && (

@@ -18,7 +18,7 @@ export async function NgayTotTrangChu({ className = "" }: { className?: string }
           <h2 id="ngay-tot-hom-nay" className="mt-2 text-2xl sm:text-3xl">Hôm nay {d.ngay.split("-").reverse().slice(0, 2).join("/")} có phải ngày tốt?</h2>
           <p className="mt-1 text-sm text-fg-muted">{d.thu} · âm lịch {d.am.chu} · ngày {d.can_chi.ngay}</p>
         </div>
-        <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${d.hoang_dao ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>
+        <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${d.hoang_dao ? "the-tot text-[rgb(var(--tot-chu))]" : "border-moon/50 bg-moon/10 text-moon"}`}>
           {d.hoang_dao ? "Hoàng đạo" : "Hắc đạo"} · {d.than.ten}
         </span>
       </div>

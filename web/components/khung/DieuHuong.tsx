@@ -23,13 +23,13 @@ import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
 /** Đường dẫn đang mở để so khớp mục menu: bản Việt nguyên `usePathname()`; bản Anh đổi về URL Anh (mục menu bản Anh đã là
  *  URL Anh; trang Việt được rewrite cũng về đúng URL Anh của nó). */
-function useDuongSo(): string {
+export function useDuongSo(): string {
   const path = usePathname() ?? "/";
   const { ngonNgu } = useNgonNgu();
   return ngonNgu === "en" ? duongEnDeSo(path) : path;
 }
 
-const ICON: Record<BieuTuong, LucideIcon> = {
+export const ICON_MENU: Record<BieuTuong, LucideIcon> = {
   lap_lanh: Sparkles, trai_tim: HeartHandshake, la_ban: Compass, sach: BookOpen, bao: Newspaper, sao: Star,
   lich: CalendarDays, nguoi: UserRound,
 };
@@ -106,7 +106,7 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
           <nav aria-label={k.menu_day_du} data-testid="menu-di-dong">
             <ul className="space-y-4">
               {muc.map((m) => {
-                const Icon = ICON[m.bieu_tuong] ?? Compass;
+                const Icon = ICON_MENU[m.bieu_tuong] ?? Compass;
                 return (
                   <li key={m.href + m.ten}>
                     <Link href={m.href} onClick={() => setMo(false)} className={cn("flex min-h-11 items-center gap-3 rounded-xl px-2 font-medium",
@@ -173,15 +173,7 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
           {ngonNgu === "en" ? (
             <NutDoiNgonNgu href={banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien} sang="vi"
               className="rounded-full border border-line bg-surface-2/60 px-3 py-1.5 text-sm text-fg-muted hover:border-jade/50 hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>
-          ) : (
-            <Link
-              href="/nap-sao"
-              className="hidden items-center gap-1.5 rounded-full border border-gold/40 bg-gold/12 px-3 py-1.5 text-xs font-semibold text-gold transition-colors hover:bg-gold/20 sm:inline-flex"
-            >
-              <Star className="size-3.5 fill-gold/30 text-amber-500" aria-hidden />
-              <span>Ví Sao</span>
-            </Link>
-          )}
+          ) : null}
           <NutDoiChuDe en={ngonNgu === "en"} />
           <MenuDiDong muc={muc} />
         </div>
@@ -208,7 +200,7 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
       >
         {tab.map((m, i) => {
           const on = i === sang;
-          const Icon = ICON[m.bieu_tuong] ?? Compass;
+          const Icon = ICON_MENU[m.bieu_tuong] ?? Compass;
           return (
             <li key={i}>
               <Link

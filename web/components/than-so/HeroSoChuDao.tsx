@@ -1,6 +1,6 @@
 "use client";
 // UI-V2 Phương án C ("Bento Thần Số Lăng Kính") × Phương án B Centered Emblem + Hình học thiêng Pitago 3–6–9.
-// - Thẻ trái: danh tính hồ sơ + Biểu trưng Số Chủ Đạo căn giữa trên nền Hoa Sự Sống & Vòng quỹ đạo 9 số + Tam giác đều 3–6–9.
+// - Thẻ trái: danh tính hồ sơ + Số Chủ Đạo (số ENGINE trả cho phái đang xem) trên vòng trang trí trung tính.
 // - Thẻ phải: Dock điều khiển "Cách xem · Đổi 1 chạm" (chuyển phái trực tiếp 1 chạm) + ma trận 2×2 động (4 Đỉnh Kim Tự Tháp
 //   hoặc 4 Số Cốt Lõi) + ngăn thu gọn "Chi tiết & quy ước tính" (giữ đủ data-testid cho E2E).
 import { useId } from "react";
@@ -21,7 +21,6 @@ type ChuTS = DocChu<typeof CHU_THAN_SO_UI>;
 const CX = 160;
 const CY = 130;
 const ORBIT_SO = [9, 1, 2, 3, 4, 5, 6, 7, 8] as const;
-const FLOWER_ANGLES = [0, 60, 120, 180, 240, 300] as const;
 
 /** Toạ độ trên vòng tròn tâm (160, 130) với 0° là đỉnh trên (12 giờ), đi theo chiều kim đồng hồ. */
 function pt(deg: number, r: number): [number, number] {
@@ -29,90 +28,34 @@ function pt(deg: number, r: number): [number, number] {
   return [+(CX + r * Math.cos(rad)).toFixed(2), +(CY + r * Math.sin(rad)).toFixed(2)];
 }
 
-/** Rút về chữ số gốc 1–9 để đánh dấu đúng vị trí trên vòng quỹ đạo 9 số Pitago (vd "22/4" → 4, "33" → 6, "11" → 2). */
-function soQuyDao(so: string): number | null {
-  const m = /(\d+)\s*$/.exec(so.trim());
-  const n = m ? Number(m[1]) : Number(so);
-  if (!Number.isFinite(n) || n <= 0) return null;
-  return ((n - 1) % 9) + 1;
-}
-
-/** Hình học thiêng Pitago 3–6–9 + Hoa Sự Sống căn chuẩn tâm (160, 130) trong viewBox 320×260. */
-function HinhHocTamCuu({ so }: { so: string }) {
+/** Vòng trang trí quanh Số Chủ Đạo (viewBox 320×260): quầng sáng + vòng chảy + 9 chữ số đều nhau.
+ *  Soát #469: KHÔNG tự rút số của người đọc về 1–9 để đánh dấu (33 → 6 là phép tính — chỉ engine được tính, và phái
+ *  đang xem có thể giữ số kép), KHÔNG tô nổi 3–6–9 hay "Hoa Sự Sống" (kho tri thức không có nghĩa nào cho chúng).
+ *  Mọi chữ số cùng một kiểu → hình chỉ là trang trí, không nói điều gì về người đọc. */
+function VongTrangTri() {
   const id = useId().replace(/:/g, "");
-  const goc = soQuyDao(so);
-  const v9 = pt(0, 98);
-  const v3 = pt(120, 98);
-  const v6 = pt(240, 98);
-  const triPath = `M${v9[0]},${v9[1]} L${v3[0]},${v3[1]} L${v6[0]},${v6[1]} Z`;
-  const triPoints = `${v9[0]},${v9[1]} ${v3[0]},${v3[1]} ${v6[0]},${v6[1]}`;
-
   return (
     <svg viewBox="0 0 320 260" className="pointer-events-none absolute inset-0 size-full select-none" aria-hidden>
       <defs>
         <radialGradient id={`hs-glow-${id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgb(var(--tot))" stopOpacity="0.22" />
-          <stop offset="52%" stopColor="rgb(var(--gold))" stopOpacity="0.08" />
+          <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.18" />
+          <stop offset="55%" stopColor="rgb(var(--gold))" stopOpacity="0.06" />
           <stop offset="100%" stopColor="rgb(var(--bg))" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={`hs-tri-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.72" />
-          <stop offset="50%" stopColor="rgb(var(--tot))" stopOpacity="0.65" />
-          <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0.72" />
-        </linearGradient>
       </defs>
-
-      {/* Lớp 1: Quầng sáng ngọc & hổ phách sau con số */}
       <circle cx={CX} cy={CY} r="118" fill={`url(#hs-glow-${id})`} />
-
-      {/* Lớp 2: Hoa Sự Sống (6 vòng r=42 tâm tại r=36 mỗi 60°) — xoay cực chậm */}
-      <g className="svg-tam quay-cham">
-        <circle cx={CX} cy={CY} r="42" fill="none" stroke="rgb(var(--tot) / 0.22)" strokeWidth="0.65" />
-        {FLOWER_ANGLES.map((deg, idx) => {
-          const [x, y] = pt(deg, 36);
-          return (
-            <circle key={deg} cx={x} cy={y} r="42" fill="none"
-              stroke={idx % 2 === 0 ? "rgb(var(--jade) / 0.34)" : "rgb(var(--gold) / 0.3)"}
-              strokeWidth="0.7" />
-          );
-        })}
-      </g>
-
-      {/* Lớp 4: Vòng năng lượng bên trong (r=82) chảy nhẹ quanh biểu trưng */}
-      <circle cx={CX} cy={CY} r="82" fill="none" stroke="rgb(var(--tot) / 0.3)" strokeWidth="0.85" strokeDasharray="2 6" className="svg-tam quay-nguoc" />
-      <circle cx={CX} cy={CY} r="82" pathLength={1} fill="none" stroke="rgb(var(--tot) / 0.72)" strokeWidth="1.4" strokeLinecap="round" className="dong-chay" />
-
-      {/* Lớp 3: Quỹ đạo 9 số Pitago (r=112) + Tam giác đều 3–6–9 nội tiếp chính xác trên r=98 */}
-      <circle cx={CX} cy={CY} r="98" fill="none" stroke="rgb(var(--jade) / 0.22)" strokeWidth="0.7" />
-      <polygon points={triPoints} fill="none" stroke={`url(#hs-tri-${id})`} strokeWidth="1.05" />
-      <path d={triPath} pathLength={1} fill="none" stroke="rgb(var(--gold))" strokeWidth="1.45" strokeLinecap="round" className="dong-chay" style={{ animationDelay: "1.6s" }} />
-
-      {[v9, v3, v6].map(([vx, vy], i) => (
-        <g key={i}>
-          <circle cx={vx} cy={vy} r="5.2" fill="rgb(var(--gold) / 0.16)" />
-          <circle cx={vx} cy={vy} r="2.4" fill="rgb(var(--gold))" />
-        </g>
-      ))}
-
+      <circle cx={CX} cy={CY} r="82" fill="none" stroke="rgb(var(--jade) / 0.28)" strokeWidth="0.85" strokeDasharray="2 6" className="svg-tam quay-nguoc" />
+      <circle cx={CX} cy={CY} r="82" pathLength={1} fill="none" stroke="rgb(var(--jade) / 0.6)" strokeWidth="1.3" strokeLinecap="round" className="dong-chay" />
+      <circle cx={CX} cy={CY} r="98" fill="none" stroke="rgb(var(--line))" strokeWidth="0.7" />
       {ORBIT_SO.map((num, k) => {
         const deg = k * 40;
         const [tx, ty] = pt(deg, 112);
         const [a1, b1] = pt(deg, 98);
         const [a2, b2] = pt(deg, 102);
-        const laTamCuu = num === 3 || num === 6 || num === 9;
-        const laSoBan = goc === num;
         return (
           <g key={num}>
-            <line x1={a1} y1={b1} x2={a2} y2={b2} stroke={laSoBan ? "rgb(var(--tot))" : laTamCuu ? "rgb(var(--gold) / 0.55)" : "rgb(var(--fg-faint) / 0.32)"} strokeWidth={laSoBan ? 1.2 : 0.75} />
-            {laSoBan && (
-              <circle cx={tx} cy={ty} r="9.5" fill="rgb(var(--tot) / 0.16)" stroke="rgb(var(--tot) / 0.85)" strokeWidth="1.1" />
-            )}
-            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="central"
-              fontSize={laSoBan ? 11 : laTamCuu ? 11 : 9.5}
-              fontWeight={laSoBan ? 700 : laTamCuu ? 600 : 500}
-              fill={laSoBan ? "rgb(var(--tot-chu))" : laTamCuu ? "rgb(var(--gold) / 0.75)" : "rgb(var(--fg-faint) / 0.48)"}>
-              {num}
-            </text>
+            <line x1={a1} y1={b1} x2={a2} y2={b2} stroke="rgb(var(--fg-faint) / 0.4)" strokeWidth="0.75" />
+            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight={500} fill="rgb(var(--fg-faint) / 0.6)">{num}</text>
           </g>
         );
       })}
@@ -163,11 +106,11 @@ export function HeroSoChuDao({
       ? ddVt.nghia.tu_khoa.split(/[·,–—]/).map((s) => s.trim()).filter(Boolean).slice(0, 3)
       : [];
   const tenViTri = (vt: ViTriLuanGiai) => (en ? (TEN_VI_TRI[vt.vi_tri] ? t(`vi_tri.${vt.vi_tri}`) : vt.ten) : TEN_VI_TRI[vt.vi_tri] ?? vt.ten);
-  const nhanPhaiGon = phai === "phillips" ? "Phillips · 4 Đỉnh" : t(`phai.${phai}`);
+  const nhanPhaiGon = phai === "phillips" ? t("phai.phillips_gon") : t(`phai.${phai}`);
 
   return (
     <header className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
-      {/* BENTO TRÁI: Danh tính + Biểu trưng Số Chủ Đạo căn giữa trên Hình học thiêng 3–6–9 */}
+      {/* BENTO TRÁI: Danh tính + Số Chủ Đạo trên vòng trang trí trung tính */}
       <div className="ktt-san glass relative flex flex-col justify-between overflow-hidden rounded-3xl border border-jade/25 p-5 sm:p-7 lg:col-span-7">
         {/* Thanh trên: # + tên + ngày sinh (trái) và nhãn phái hiện tại (phải) */}
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -188,14 +131,14 @@ export function HeroSoChuDao({
           </span>
         </div>
 
-        {/* Trung tâm: Biểu trưng Số Chủ Đạo (Phương án B) trên Vòng quỹ đạo 9 số & Tam giác đều 3–6–9 */}
+        {/* Trung tâm: Biểu trưng Số Chủ Đạo do engine trả cho phái đang xem */}
         {!hienSoLon && dl && (
           <div className="mt-3 flex flex-1 flex-col items-center justify-center" data-testid="so-cua-ban">
             <div className="relative mx-auto flex min-h-64 w-full max-w-xs flex-col items-center justify-center py-6">
-              <HinhHocTamCuu so={dl.so} />
+              <VongTrangTri />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <span className="eyebrow !text-[rgb(var(--tot-chu))]">
-                  {en ? "LIFE PATH" : "SỐ CHỦ ĐẠO"}
+                  {t("hero.so_chu_dao")}
                 </span>
                 <span
                   className={cn(
@@ -251,7 +194,7 @@ export function HeroSoChuDao({
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-fg">
               <Layers className="size-4 text-gold" aria-hidden />
-              {en ? "View mode · 1-tap switch" : "Cách xem · Đổi 1 chạm"}
+              {t("phai.doi_nhanh")}
             </span>
           </div>
 

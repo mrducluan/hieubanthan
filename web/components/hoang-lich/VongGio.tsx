@@ -92,15 +92,15 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
           <g key={g.chi} className="svg-tam cung-hien" style={{ animationDelay: `${i * 0.06}s` }}>
            <g className={`svg-tam nut-so ${g.hoang_dao ? "cung-lap" : ""}`} style={g.hoang_dao ? { animationDelay: `${1.5 + thuTuHd * 2}s` } : undefined}>
             <path d={cung(i)}
-              fill={g.hoang_dao ? `url(#vang-${id})` : "rgb(var(--chuy) / 0.1)"}
+              fill={g.hoang_dao ? `url(#vang-${id})` : "rgb(var(--moon) / 0.07)"}
               fillOpacity={g.hoang_dao ? 0.96 : 1}
-              stroke={dang ? "rgb(var(--fg))" : g.hoang_dao ? "rgb(var(--tot) / 0.95)" : "rgb(var(--chuy) / 0.36)"}
+              stroke={dang ? "rgb(var(--fg))" : g.hoang_dao ? "rgb(var(--tot) / 0.95)" : "rgb(var(--moon) / 0.3)"}
               strokeWidth={dang ? 1.9 : 0.9}
               filter={g.hoang_dao ? `url(#sang-${id})` : undefined}>
               <title>{`${ten(g.chi)} ${g.khung} — ${g.than} (${g.hoang_dao ? c("vong.hoang_dao") : c("vong.hac_dao")})`}</title>
             </path>
             <text x={tx} y={ty + 4} textAnchor="middle" fontSize="12.5" fontWeight={g.hoang_dao ? 700 : 600}
-              fill={g.hoang_dao ? "rgb(var(--cta-fg))" : "rgb(var(--chuy-chu))"} fillOpacity={g.hoang_dao ? 1 : 0.92}>{en ? boChuGiai(ten(g.chi)) : g.chi}</text>
+              fill={g.hoang_dao ? "rgb(var(--cta-fg))" : "rgb(var(--fg))"} fillOpacity={g.hoang_dao ? 1 : 0.85}>{en ? boChuGiai(ten(g.chi)) : g.chi}</text>
            </g>
           </g>
         );
@@ -108,7 +108,7 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
       {bay !== null && (() => {
         const [x, y] = diem(bay * 30, R_NGOAI + 6);
         const hd = gio[bay]?.hoang_dao;
-        const mauKim = hd ? "rgb(var(--tot))" : "rgb(var(--chuy))";
+        const mauKim = hd ? "rgb(var(--tot))" : "rgb(var(--moon))";  // hắc đạo = trung tính, không phải "cần lưu ý"
         return (
           <g data-testid="kim-gio">
             <circle cx={x} cy={y} r="6" fill="none" stroke={mauKim} strokeWidth="1.2" className="motion-safe:animate-twinkle" />
@@ -116,8 +116,8 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
           </g>
         );
       })()}
-      <circle cx={TAM} cy={TAM} r={R_TRONG - 4} fill="rgb(var(--surface) / 0.96)" stroke={hoangDao === false ? "rgb(var(--chuy) / 0.45)" : "rgb(var(--tot) / 0.48)"} strokeWidth="1" />
-      <circle cx={TAM} cy={TAM} r={R_TRONG - 10} fill="none" stroke={hoangDao === false ? "rgb(var(--chuy) / 0.25)" : "rgb(var(--tot) / 0.28)"} strokeWidth="0.7" strokeDasharray="1 3"
+      <circle cx={TAM} cy={TAM} r={R_TRONG - 4} fill="rgb(var(--surface) / 0.96)" stroke={hoangDao === false ? "rgb(var(--moon) / 0.45)" : "rgb(var(--tot) / 0.48)"} strokeWidth="1" />
+      <circle cx={TAM} cy={TAM} r={R_TRONG - 10} fill="none" stroke={hoangDao === false ? "rgb(var(--moon) / 0.25)" : "rgb(var(--tot) / 0.28)"} strokeWidth="0.7" strokeDasharray="1 3"
         className="svg-tam quay-nguoc" aria-hidden />
       {tamGioHienTai && bay !== null && gio[bay] ? (() => {
         const g = gio[bay]!;
@@ -128,15 +128,15 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
               fill="rgb(var(--fg))">{en ? c("vong.gio", { chi: boChuGiai(ten(g.chi)) }) : <>Giờ {g.chi}</>}</text>
             <text x={TAM} y={TAM + 15} textAnchor="middle" fontSize="8.5" fill="rgb(var(--gold))">{g.than}</text>
             <text x={TAM} y={TAM + 28} textAnchor="middle" fontSize="7.5" letterSpacing="1.2" fontWeight={700}
-              fill={g.hoang_dao ? "rgb(var(--tot-chu))" : "rgb(var(--chuy-chu))"}>{g.hoang_dao ? c("the.hoang_dao_hoa") : c("the.hac_dao_hoa")}</text>
+              fill={g.hoang_dao ? "rgb(var(--tot-chu))" : "rgb(var(--moon))"}>{g.hoang_dao ? c("the.hoang_dao_hoa") : c("the.hac_dao_hoa")}</text>
           </g>
         );
       })() : (
         <>
           <text x={TAM} y={TAM - 6} textAnchor="middle" fontSize="15" fontWeight={600} fontFamily="var(--font-display), Georgia, serif"
-            fill={hoangDao === false ? "rgb(var(--chuy-chu))" : hoangDao === true ? "rgb(var(--tot-chu))" : "rgb(var(--gold))"}>{tieuDe}</text>
+            fill={hoangDao === false ? "rgb(var(--moon))" : hoangDao === true ? "rgb(var(--tot-chu))" : "rgb(var(--gold))"}>{tieuDe}</text>
           {phuDe && <text x={TAM} y={TAM + 13} textAnchor="middle" fontSize="9" fontWeight={600} letterSpacing="1.4"
-            fill={hoangDao === false ? "rgb(var(--chuy-chu))" : hoangDao === true ? "rgb(var(--tot-chu))" : "rgb(var(--fg-muted))"}>{phuDe}</text>}
+            fill={hoangDao === false ? "rgb(var(--moon))" : hoangDao === true ? "rgb(var(--tot-chu))" : "rgb(var(--fg-muted))"}>{phuDe}</text>}
         </>
       )}
     </svg>

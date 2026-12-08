@@ -1,213 +1,220 @@
 "use client";
-// UI-V2 (Phương án 2 — Lăng Kính Sơn Thủy): Sidebar trái thu gọn được trên Desktop (lg+) lấy cảm hứng tốc độ 1 chạm của
-// NovaLive nhưng tiết chế theo ngôn ngữ kính lỏng macOS — chuyển nhanh 10+ bộ môn & xem Ví Sao ngay.
-// Dùng Link chuẩn `@/components/khung/Lien` (prefetch={false}, tránh SỰ CỐ-VERCEL); tải số dư Sao lười khi tài khoản bật.
-import { useEffect, useState } from "react";
+// UI-V2 — thanh bên trái trên máy tính (lg+), bố cục THEO VIỆC (chủ dự án duyệt 2026-12-08): Vừa xem · Hằng ngày ·
+// Các bộ môn · Quyết định & Hợp đôi — khác menu đầu trang để người dùng chọn nhanh việc mình định làm.
+// Cấu trúc ở lib/thanh-ben.ts; chữ + ẩn mục sửa ở CMS "Chữ dùng chung" (khoá tb.*). Soát PR #469 giữ bốn luật:
+// 1. Không thêm link vào HTML máy chủ: máy chủ chỉ vẽ khung rỗng đúng bề rộng; danh sách dựng sau khi trang chạy VÀ màn hình
+//    ≥ 1024px. Điện thoại không dựng gì.
+// 2. Không nạp supabase-js cho khách (PERF-2): chỉ người có phiên trên máy, sau choRanh(), khi thanh đang hiện.
+// 3. Ví Sao chỉ với người đã đăng nhập; lời mời nạp chỉ khi đang thu Sao (UX-NM).
+// 4. Bề rộng thu gọn / mở do html[data-sb] quyết (script khởi động đặt trước lượt vẽ đầu → không nháy).
+// "Vừa xem" và nhóm đang gập chỉ lưu trên máy (localStorage), không gửi đi.
+import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/khung/Lien";
 import {
-  BriefcaseBusiness, CalendarDays, CalendarRange, Compass, Eye, Flame, Hash, HeartHandshake,
-  Home, Layers, Orbit, PanelLeftClose, PanelLeftOpen, Scale, Sparkles, Star, Sun, Users, type LucideIcon,
+  BriefcaseBusiness, CalendarDays, CalendarRange, ChevronDown, Compass, Eye, Flame, Hash, HeartHandshake, History, Home,
+  Layers, Orbit, PanelLeftClose, PanelLeftOpen, Scale, Sparkles, Star, Sun, Users, Wallet, WandSparkles, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useNgonNgu } from "./NgonNgu";
-import { banAnh } from "@/lib/duong-en";
+import { CHU_KHUNG } from "@/lib/khung-en";
+import { banAnh, duongEnDeSo } from "@/lib/duong-en";
+import { AN, KHOA_DONG, KHOA_GAN_DAY, THANH_BEN, conMoi, ghiGanDay, homNayVn, maDangMo, type MucBen, type TenIcon } from "@/lib/thanh-ben";
 import { coTaiKhoan } from "@/lib/supabase/trinh-duyet";
+import { coPhienDangNhap } from "@/lib/phien-may";
+import { choRanh } from "@/lib/cho-ranh";
+import { useChuChung } from "@/components/cms/ChuChung";
+import { KHOA_THU_GON } from "./ChuDe";
+import { useNgonNgu } from "./NgonNgu";
 
-interface MucBen {
-  href: string;
-  ten: string;
-  en: string;
-  icon: LucideIcon;
-  nhan?: string;
+const ICON: Record<TenIcon, LucideIcon> = {
+  mat_troi: Sun, lich: CalendarDays, lich_nam: CalendarRange, nha: Home, quy_dao: Orbit, lop: Layers, so: Hash,
+  la_ban: Compass, lua: Flame, lap_lanh: Sparkles, sao: Star, mat: Eye, bai: WandSparkles, can: Scale,
+  cap: BriefcaseBusiness, tim: HeartHandshake, nguoi: Users,
+};
+
+function useManRong(): boolean {
+  const [rong, setRong] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const dat = () => setRong(mq.matches);
+    dat();
+    mq.addEventListener("change", dat);
+    return () => mq.removeEventListener("change", dat);
+  }, []);
+  return rong;
 }
 
-const NHOM_BEN: { tieuDe: string; en: string; muc: MucBen[] }[] = [
-  {
-    tieuDe: "Hằng ngày",
-    en: "Daily",
-    muc: [
-      { href: "/hom-nay", ten: "Hôm nay của bạn", en: "Your Today", icon: Sun, nhan: "Mới" },
-      { href: "/xem-ngay-tot", ten: "Xem ngày tốt", en: "Auspicious Days", icon: CalendarDays },
-      { href: "/thoi-gian-toi", ten: "Thời gian tới", en: "Upcoming Year", icon: CalendarRange },
-      { href: "/gia-dinh", ten: "Nhà Tôi", en: "My Family", icon: Home },
-    ],
-  },
-  {
-    tieuDe: "10 Bộ môn Huyền học",
-    en: "Metaphysics Systems",
-    muc: [
-      { href: "/tu-vi", ten: "Tử vi Đẩu số", en: "Zi Wei Dou Shu", icon: Orbit },
-      { href: "/bat-tu", ten: "Bát tự Tứ trụ", en: "BaZi Four Pillars", icon: Layers },
-      { href: "/than-so", ten: "Thần số học", en: "Numerology", icon: Hash },
-      { href: "/phong-thuy", ten: "Phong thuỷ · La kinh", en: "Feng Shui", icon: Compass },
-      { href: "/kinh-dich", ten: "Kinh Dịch", en: "I Ching", icon: Flame },
-      { href: "/ky-mon", ten: "Kỳ Môn Độn Giáp", en: "Qi Men Dun Jia", icon: Sparkles },
-      { href: "/chiem-tinh", ten: "Chiêm tinh", en: "Astrology", icon: Star },
-      { href: "/nhan-tuong", ten: "Nhân tướng · Chỉ tay", en: "Face & Palm", icon: Eye },
-      { href: "/tarot", ten: "Xem Tarot", en: "Tarot", icon: Sparkles },
-    ],
-  },
-  {
-    tieuDe: "Quyết định & Hợp đôi",
-    en: "Advisor & Bonds",
-    muc: [
-      { href: "/co-van", ten: "Hỏi quyết định", en: "Life Advisor", icon: Scale },
-      { href: "/co-van-kinh-doanh", ten: "Cố vấn Kinh doanh", en: "Business Advisor", icon: BriefcaseBusiness },
-      { href: "/hop-doi", ten: "Hợp đôi & Đội ngũ", en: "Compatibility", icon: HeartHandshake },
-      { href: "/chan-dung", ten: "Chân dung tổng hợp", en: "Full Portrait", icon: Users },
-    ],
-  },
-];
+function docJson(k: string): unknown {
+  try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; }
+}
+function ghiJson(k: string, v: unknown) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* bỏ qua */ }
+}
 
-const KHOA_THU_GON = "hbt.sidebar.collapsed";
+interface Vi { so: number; thu: boolean }
+
+/** Số dư Sao của người ĐÃ đăng nhập. Khách → null và không tải gì. */
+function useViSao(bat: boolean): Vi | null {
+  const [vi, setVi] = useState<Vi | null>(null);
+  useEffect(() => {
+    if (!bat || !coTaiKhoan() || !coPhienDangNhap()) return;
+    let huy = false;
+    void (async () => {
+      await choRanh();
+      if (huy) return;
+      try {
+        const { supabase } = await import("@/lib/supabase/trinh-duyet");
+        const sb = await supabase();
+        if (!sb || huy) return;
+        const { data: u } = await sb.auth.getUser();
+        if (!u.user || huy) return;
+        const [{ data }, phi] = await Promise.all([
+          sb.rpc("so_du_sao"),
+          fetch("/api/luan-giai/phi").then((r) => (r.ok ? r.json() as Promise<{ thu?: boolean }> : null)).catch(() => null),
+        ]);
+        if (!huy && typeof data === "number") setVi({ so: data, thu: phi?.thu === true });
+      } catch { /* chưa bật / mất mạng: không hiện ví */ }
+    })();
+    return () => { huy = true; };
+  }, [bat]);
+  return vi;
+}
 
 export function ThanhBenTrai() {
   const path = usePathname() ?? "/";
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
+  const so = en ? duongEnDeSo(path) : path;
+  const k = CHU_KHUNG[ngonNgu];
+  const c = useChuChung();
+  const rong = useManRong();
   const [thuGon, setThuGon] = useState(false);
-  const [soSao, setSoSao] = useState<number | null>(null);
+  const [dong, setDong] = useState<string[]>([]);
+  const [ganDay, setGanDay] = useState<string[]>([]);
+  const vi = useViSao(rong && !en);
+  const homNay = useMemo(() => homNayVn(), []);
 
   useEffect(() => {
-    try {
-      const luu = localStorage.getItem(KHOA_THU_GON);
-      if (luu === "1") setThuGon(true);
-    } catch { /* bỏ qua */ }
+    setThuGon(document.documentElement.dataset.sb === "gon");
+    const d = docJson(KHOA_DONG);
+    if (Array.isArray(d)) setDong(d.filter((x): x is string => typeof x === "string"));
   }, []);
 
+  // Mục đang mở → ghi vào "Vừa xem" (chỉ trên máy). Hiện nhóm "Vừa xem" KHÔNG gồm trang đang mở.
+  const dangMa = maDangMo(so);
   useEffect(() => {
-    document.documentElement.dataset.sb = thuGon ? "gon" : "mo";
-  }, [thuGon]);
+    const moi = ghiGanDay(docJson(KHOA_GAN_DAY), dangMa ?? "");   // mã rỗng: chỉ đọc + lọc, không thêm
+    if (dangMa) ghiJson(KHOA_GAN_DAY, moi);
+    setGanDay(moi);
+  }, [dangMa]);
 
-  // Đọc số dư Sao lười khi tài khoản Supabase bật (tránh kéo thư viện nặng vào gói ban đầu).
-  useEffect(() => {
-    if (en || !coTaiKhoan()) return;
-    let huy = false;
-    const t = window.setTimeout(() => {
-      void import("@/lib/supabase/trinh-duyet").then(async ({ supabase }) => {
-        const sb = await supabase();
-        if (!sb || huy) return;
-        const { data: u } = await sb.auth.getUser();
-        if (!u.user || huy) return;
-        const { data } = await sb.rpc("so_du_sao");
-        if (!huy && typeof data === "number") setSoSao(data);
-      }).catch(() => { /* chưa bật / chưa đăng nhập */ });
-    }, 600);
-    return () => { huy = true; window.clearTimeout(t); };
-  }, [en, path]);
+  // Nhóm theo chữ CMS: tên "-" = ẩn mục; bản Anh chỉ mục đã có trang tiếng Anh.
+  const nhom = useMemo(() => THANH_BEN.map((n) => {
+    const muc = n.muc.flatMap((m) => {
+      const ten = c(`tb.${m.ma}`).trim();
+      const url = en ? banAnh(m.duong) : m.duong;
+      return ten && ten !== AN && url ? [{ ...m, ten, url }] : [];
+    });
+    return { ...n, ten: c(`tb.nhom.${n.ma}`, { n: String(muc.length) }), muc };
+  }).filter((n) => n.muc.length), [c, en]);
 
-  // Ẩn trên trang quản trị (đã có bố cục riêng)
   if (path === "/quan-tri" || path.startsWith("/quan-tri/")) return null;
+
+  const theoMa = new Map(nhom.flatMap((n) => n.muc.map((m) => [m.ma, m] as const)));
+  const vuaXem = ganDay.filter((m) => m !== dangMa).map((m) => theoMa.get(m)).filter((m): m is MucBen & { url: string } => Boolean(m)).slice(0, 2);
 
   const doiThuGon = () => {
     const moi = !thuGon;
     setThuGon(moi);
+    document.documentElement.dataset.sb = moi ? "gon" : "mo";
     try { localStorage.setItem(KHOA_THU_GON, moi ? "1" : "0"); } catch { /* bỏ qua */ }
+  };
+  const doiNhom = (ma: string) => setDong((d) => {
+    const moi = d.includes(ma) ? d.filter((x) => x !== ma) : [...d, ma];
+    ghiJson(KHOA_DONG, moi);
+    return moi;
+  });
+
+  // Hàm vẽ (không phải component) → React không dựng lại link mỗi lần thanh vẽ lại.
+  const muc = (m: MucBen & { url: string }, key: string) => {
+    const on = m.ma === dangMa;
+    const Icon = ICON[m.icon] ?? Compass;
+    return (
+      <Link key={key} href={m.url} title={thuGon ? m.ten : undefined} aria-current={on ? "page" : undefined} data-ma={m.ma}
+        className={cn("group flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[0.875rem] font-medium transition-colors",
+          thuGon && "justify-center px-0",
+          on ? "bg-jade/12 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.28)]" : "text-fg-muted hover:bg-surface-2/75 hover:text-fg")}>
+        <Icon className={cn("size-[1.1rem] shrink-0", on ? "text-jade" : "text-fg-faint group-hover:text-jade")} aria-hidden />
+        {!thuGon && <span className="min-w-0 flex-1 truncate">{m.ten}</span>}
+        {!thuGon && conMoi(m, homNay) && (
+          <span className="rounded-full border border-jade/45 bg-jade/10 px-1.5 py-0.5 text-[10px] font-semibold text-jade">{c("tb.moi")}</span>
+        )}
+      </Link>
+    );
   };
 
   return (
-    <aside
-      data-thanh-ben
-      aria-label={en ? "Quick module navigation" : "Thanh chuyển nhanh bộ môn"}
-      className={cn(
-        "glass-sidebar sticky top-16 hidden h-[calc(100dvh-4rem)] shrink-0 flex-col border-r border-line/85 shadow-[4px_0_24px_-16px_rgb(15_23_42/0.14)] transition-[width] duration-200 lg:flex print:hidden",
-        thuGon ? "w-[4.5rem]" : "w-[15.25rem]",
-      )}
-    >
-      {/* Nút thu gọn / mở rộng */}
-      <div className={cn("flex items-center border-b border-line/40 px-3 py-2.5", thuGon ? "justify-center" : "justify-between")}>
-        {!thuGon && (
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-faint">
-            {en ? "Explore" : "Không gian"}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={doiThuGon}
-          aria-label={thuGon ? (en ? "Expand sidebar" : "Mở rộng thanh bên") : (en ? "Collapse sidebar" : "Thu gọn thanh bên")}
-          title={thuGon ? (en ? "Expand" : "Mở rộng") : (en ? "Collapse" : "Thu gọn")}
-          className="grid size-8 place-items-center rounded-xl text-fg-muted transition-colors hover:bg-surface-2/80 hover:text-jade"
-        >
+    <aside data-thanh-ben aria-label={k.tb_nhan}
+      className="glass-sidebar sticky top-16 hidden h-[calc(100dvh-4rem)] shrink-0 flex-col border-r border-line/85 transition-[width] duration-200 lg:flex print:hidden">
+      <div className="tb-dau flex items-center justify-between border-b border-line/40 px-3 py-2.5">
+        <span className="tb-chu text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-faint">{k.tb_tieu_de}</span>
+        <button type="button" onClick={doiThuGon} aria-expanded={!thuGon} data-testid="tb-thu-gon"
+          aria-label={thuGon ? k.tb_mo_rong : k.tb_thu_gon} title={thuGon ? k.tb_mo_rong : k.tb_thu_gon}
+          className="grid size-9 place-items-center rounded-xl text-fg-muted transition-colors hover:bg-surface-2/80 hover:text-jade">
           {thuGon ? <PanelLeftOpen className="size-4" aria-hidden /> : <PanelLeftClose className="size-4" aria-hidden />}
         </button>
       </div>
 
-      {/* Danh sách nhóm bộ môn */}
-      <nav className="flex-1 space-y-4 overflow-y-auto px-2.5 py-3 [scrollbar-width:thin]">
-        {NHOM_BEN.map((nhom) => {
-          const ds = nhom.muc
-            .map((m) => ({ ...m, url: en ? banAnh(m.href) : m.href }))
-            .filter((m): m is MucBen & { url: string } => Boolean(m.url));
-          if (!ds.length) return null;
-          return (
-            <div key={nhom.tieuDe} className="space-y-0.5">
-              {!thuGon && (
-                <p className="px-2.5 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-fg-faint">
-                  {en ? nhom.en : nhom.tieuDe}
-                </p>
-              )}
-              {ds.map((m) => {
-                const on = path === m.url || path.startsWith(m.url + "/");
-                const Icon = m.icon;
-                return (
-                  <Link
-                    key={m.url}
-                    href={m.url}
-                    title={thuGon ? (en ? m.en : m.ten) : undefined}
-                    aria-current={on ? "page" : undefined}
-                    className={cn(
-                      "group flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[0.83rem] font-medium transition-all duration-150",
-                      thuGon && "justify-center px-0",
-                      on
-                        ? "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)]"
-                        : "text-fg-muted hover:bg-surface-2/75 hover:text-fg",
-                    )}
-                  >
-                    <Icon className={cn("size-[1.05rem] shrink-0 transition-transform group-hover:scale-105", on ? "text-jade" : "text-fg-faint group-hover:text-jade")} aria-hidden />
-                    {!thuGon && <span className="min-w-0 flex-1 truncate">{en ? m.en : m.ten}</span>}
-                    {!thuGon && m.nhan && !en && (
-                      <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-1.5 py-0.5 text-[10px] font-semibold text-[rgb(var(--tot-chu))]">{m.nhan}</span>
-                    )}
-                  </Link>
-                );
-              })}
+      {rong && (
+        <nav className="flex-1 space-y-3 overflow-y-auto px-2.5 py-3 [scrollbar-width:thin]" data-testid="tb-menu">
+          {vuaXem.length > 0 && !thuGon && (
+            <div data-testid="tb-vua-xem">
+              <p className="flex items-center gap-1.5 px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-faint">
+                <History className="size-3" aria-hidden />{c("tb.vua_xem")}
+              </p>
+              {vuaXem.map((m) => muc(m, "g" + m.ma))}
             </div>
-          );
-        })}
-      </nav>
+          )}
+          {nhom.map((n) => {
+            // Nhóm chứa trang đang mở luôn mở; nhóm khác theo lựa chọn gập của người dùng (nhớ trên máy).
+            const coTrang = n.muc.some((m) => m.ma === dangMa);
+            const mo = thuGon || coTrang || !dong.includes(n.ma);
+            return (
+              <div key={n.ma} data-nhom={n.ma}>
+                {!thuGon && (
+                  <button type="button" onClick={() => doiNhom(n.ma)} aria-expanded={mo} disabled={coTrang}
+                    className="flex min-h-8 w-full items-center justify-between rounded-lg px-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-faint hover:text-fg disabled:cursor-default disabled:hover:text-fg-faint">
+                    {n.ten}
+                    {!coTrang && <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />}
+                  </button>
+                )}
+                {mo && <div className="space-y-0.5">{n.muc.map((m) => muc(m, m.ma))}</div>}
+              </div>
+            );
+          })}
+        </nav>
+      )}
 
-      {/* Khối Ví Sao ghim đáy — luôn thấy số Sao / lối mở khoá */}
-      {!en && (
-        <div className="border-t border-line/50 p-2.5">
+      {vi && (
+        <div className="border-t border-line/50 p-2.5" data-testid="tb-vi">
           {thuGon ? (
-            <Link
-              href="/nap-sao"
-              title={soSao !== null ? `Ví Sao: ${soSao} Sao` : "Ví Sao & Nạp Sao"}
-              className="mx-auto grid size-10 place-items-center rounded-xl border border-gold/40 bg-gold/12 text-gold transition-all hover:scale-105 hover:bg-gold/20"
-            >
-              <Star className="size-4 fill-gold/30" aria-hidden />
+            <Link href="/tai-khoan" title={`${k.vi_ten}: ${k.vi_so_du(vi.so)}`}
+              className="mx-auto grid size-10 place-items-center rounded-xl border border-gold/40 bg-gold/10 text-gold">
+              <Wallet className="size-4" aria-hidden />
             </Link>
           ) : (
-            <div className="rounded-2xl border border-line/70 bg-surface-2/75 p-3 shadow-sm">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg">
-                  <Star className="size-3.5 fill-gold/30 text-amber-500" aria-hidden />
-                  Ví Sao
-                </span>
-                <span className="nhan-sao rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums" data-testid="sidebar-so-sao">
-                  {soSao !== null ? `${soSao} ★` : "Mở khoá"}
-                </span>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-snug text-fg-muted">
-                Trả 1 lần, mở vĩnh viễn báo cáo cho đúng lá số của bạn.
+            <div className="rounded-2xl border border-line/70 bg-surface-2/70 p-3">
+              <p className="flex items-center justify-between gap-2 text-xs font-semibold text-fg">
+                <span className="inline-flex items-center gap-1.5"><Star className="size-3.5 text-gold" aria-hidden />{k.vi_ten}</span>
+                <span className="tabular-nums text-gold" data-testid="tb-so-sao">{k.vi_so_du(vi.so)}</span>
               </p>
-              <Link
-                href="/nap-sao"
-                className="btn-primary-v2 mt-2.5 flex h-8 w-full items-center justify-center rounded-xl text-xs font-semibold transition-all hover:brightness-105"
-              >
-                {soSao !== null ? "Nạp thêm Sao" : "Xem gói Sao"}
-              </Link>
+              {!vi.thu && <p className="mt-1.5 text-[11px] leading-snug text-fg-muted">{k.vi_mien_phi}</p>}
+              <div className="mt-2 flex flex-col gap-1">
+                {vi.thu && (
+                  <Link href="/nap-sao" className="btn-primary-v2 flex min-h-9 items-center justify-center rounded-xl text-xs font-semibold">{k.vi_nap}</Link>
+                )}
+                <Link href="/tai-khoan" className="flex min-h-9 items-center justify-center rounded-xl text-xs text-fg-muted hover:text-fg">{k.vi_xem}</Link>
+              </div>
             </div>
           )}
         </div>
