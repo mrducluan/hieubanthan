@@ -37,15 +37,42 @@ _HUA_RE = re.compile(rf"(?<!\w){_VAT}\s+(?:\w+\s+){{0,2}}?(?:để\s+)?{_HUA}(?!
 _PHU_DINH = re.compile(r"(?<!\w)(?:không|đừng|chẳng|chả|khỏi|chớ|không cần|không phải|không nên|thay vì)\s+(?:\w+\s+){0,2}$",
                        re.IGNORECASE)
 
+# EN: phát hiện lời khuyên mua / đeo vật phẩm, bùa chú, vòng đá phong thuỷ để đổi vận / giải hạn (không chạm câu phủ định).
+_DONG_TU_MUA_EN = r"(?:buy|buying|purchase|purchasing|order|ordering)"
+_DONG_TU_DEO_EN = r"(?:buy|buying|purchase|purchasing|order|ordering|wear|wearing|carry|carrying|place|placing|hang|hanging|display|displaying|get|getting|keep|keeping)"
+_VAT_EN = (r"(?:crystal|crystals|bracelet|bracelets|talisman|talismans|amulet|amulets|lucky charm|lucky charms|charm|charms"
+           r"|feng shui item|feng shui items|feng shui object|feng shui objects|feng shui remedy|remedy item|remedy items"
+           r"|pi xiu|pixiu|money frog|bagua mirror|wind chime|jade pendant)")
+_VAT_BUA_EN = (r"(?:talisman|talismans|amulet|amulets|lucky charm|lucky charms|feng shui item|feng shui items"
+               r"|feng shui object|feng shui objects|feng shui remedy|remedy item|remedy items|pi xiu|pixiu|bagua mirror)")
+_HUA_EN = (r"(?:change (?:your )?luck|improve (?:your )?luck|boost (?:your )?luck|bring (?:good )?luck|bring (?:good )?fortune"
+           r"|attract (?:wealth|money|fortune|prosperity)|ward off (?:bad luck|evil|misfortune|negative energy|harm)"
+           r"|dispel (?:bad luck|misfortune|negative energy)|resolve (?:bad luck|clash|conflict)|neutralize (?:bad luck|clash|negative energy)"
+           r"|protect against (?:bad luck|misfortune)|remedy (?:your )?chart|fix (?:your )?fate)")
+_MUA_EN = re.compile(rf"(?<!\w){_DONG_TU_MUA_EN}\s+(?:[\w'-]+\s+){{0,4}}?{_VAT_EN}(?!\w)", re.IGNORECASE)
+_DEO_BUA_EN = re.compile(rf"(?<!\w){_DONG_TU_DEO_EN}\s+(?:[\w'-]+\s+){{0,4}}?{_VAT_BUA_EN}(?!\w)", re.IGNORECASE)
+_DEO_HUA_EN = re.compile(rf"(?<!\w){_DONG_TU_DEO_EN}\s+(?:[\w'-]+\s+){{0,4}}?{_VAT_EN}\s+(?:[\w'-]+\s+){{0,4}}?(?:to\s+)?{_HUA_EN}(?!\w)", re.IGNORECASE)
+_HUA_RE_EN = re.compile(rf"(?<!\w){_VAT_EN}\s+(?:[\w'-]+\s+){{0,3}}?(?:to\s+|that\s+|will\s+)?{_HUA_EN}(?!\w)", re.IGNORECASE)
+_PHU_DINH_EN = re.compile(
+    r"(?<!\w)(?:no need to|don't|do not|never|avoid|without|instead of|rather than|not(?:\s+need(?:ed)?\s+to)?|need not)\s+(?:[\w'-]+\s+){0,2}$",
+    re.IGNORECASE,
+)
 
-def goi_y_mua(van: str) -> list[str]:
-    """Cụm GỢI Ý MUA vật phẩm / vật phẩm hứa đổi vận trong `van` (rỗng = đạt)."""
-    van = unicodedata.normalize("NFC", van or "")
-    ra = []
-    for rx in (_MUA, _HUA_RE):
+
+def _quet(van: str, rxs: tuple[re.Pattern[str], ...], phu_dinh: re.Pattern[str]) -> list[str]:
+    ra: list[str] = []
+    for rx in rxs:
         for m in rx.finditer(van):
             dau = max(van.rfind(".", 0, m.start()), van.rfind(";", 0, m.start()), van.rfind(",", 0, m.start()))
-            if _PHU_DINH.search(van[dau + 1:m.start()]):
+            if phu_dinh.search(van[dau + 1:m.start()]):
                 continue
             ra.append(m.group(0))
     return ra
+
+
+def goi_y_mua(van: str) -> list[str]:
+    """Cụm GỢI Ý MUA vật phẩm / vật phẩm hứa đổi vận trong `van` (rỗng = đạt). Hỗ trợ cả tiếng Việt và tiếng Anh."""
+    van = unicodedata.normalize("NFC", van or "")
+    ra = _quet(van, (_MUA, _HUA_RE), _PHU_DINH)
+    ra.extend(_quet(van, (_MUA_EN, _DEO_BUA_EN, _DEO_HUA_EN, _HUA_RE_EN), _PHU_DINH_EN))
+    return list(dict.fromkeys(ra))

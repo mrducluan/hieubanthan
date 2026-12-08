@@ -14,11 +14,11 @@
     },
     {
      "tieu_de": "How is a dead-end alley pointing at the house different from a main road?",
-     "doan": "A dead-end alley is usually much milder because traffic is slow and light. What to watch in an alley is the wind funnelling down it, carrying dust, litter and smells straight into the living room, especially in the dry season. A main road adds horns, headlights at night and the feeling that something is always rushing towards you. It is the same sign but at very different strengths, so go and see in person before deciding."
+     "doan": "A dead-end alley is usually much milder because traffic is slow and light. What to watch in an alley is the wind funnelling down it, carrying dust, litter and smells straight into the living room, especially in the dry season. A main road adds horns, headlights at night and the feeling that something is always rushing toward you. It is the same sign but at very different strengths, so go and see in person before deciding."
     },
     {
      "tieu_de": "Does an apartment at the end of a corridor count as a road arrow?",
-     "doan": "Yes, the old books treat any long straight path leading to a door the same way, including corridors inside a building. In an apartment block, a long corridor funnels footsteps, lift noise and shared air conditioning towards the last flat's door. The neatest fix is inside the flat: a tall shoe cabinet or half-height screen just inside the door, so people turn slightly as they come in and can't see straight into the bedroom."
+     "doan": "Yes, the old books treat any long straight path leading to a door the same way, including corridors inside a building. In an apartment block, a long corridor funnels footsteps, lift noise and shared air conditioning toward the last flat's door. The neatest fix is inside the flat: a tall shoe cabinet or half-height screen just inside the door, so people turn slightly as they come in and can't see straight into the bedroom."
     }
    ],
    "bang": {
@@ -91,7 +91,7 @@
       "T-junction: a house at the head of the stem also takes a road arrow, so it needs more attention.",
       "T-junction: a house along the crossbar mainly deals with noise and traffic waiting.",
       "Y-junction: two streams of traffic converge at the corner of the house, which catches dust and vehicles cutting close.",
-      "A small roundabout: traffic is slow and steady, usually easier to live with than a signalled crossroads."
+      "A small roundabout: traffic is slow and steady, usually easier to live with than a signaled crossroads."
      ]
     }
    ],
@@ -166,7 +166,7 @@
     },
     {
      "tieu_de": "What about a power pole facing an apartment?",
-     "doan": "For an apartment high up looking at a pole on the street, it is almost only about the view. If it bothers you, a sheer curtain or plants on the balcony are enough. On the first or second floor near power lines, keep the balcony tidy and don't hang laundry out towards the wires."
+     "doan": "For an apartment high up looking at a pole on the street, it is almost only about the view. If it bothers you, a sheer curtain or plants on the balcony are enough. On the first or second floor near power lines, keep the balcony tidy and don't hang laundry out toward the wires."
     }
    ],
    "bang": {
@@ -206,7 +206,7 @@
      "dap": "Don't do it yourself. Submit a request to the local power company; it usually comes with a cost and a site survey."
     },
     {
-     "hoi": "Does a pole set well towards the neighbour's house count?",
+     "hoi": "Does a pole set well toward the neighbor's house count?",
      "dap": "If it is clearly off your own door, it is much milder. Just keep the entrance clear and watch the wires through the storm season."
     }
    ],
@@ -231,7 +231,7 @@
     },
     {
      "tieu_de": "Should you buy a riverside house?",
-     "doan": "Check the flood-season water level carefully before admiring the view. Ask the neighbours which year the water rose highest, how far the floor sits above the road, and whether the embankment has slipped anywhere. A river curving towards the house is seen as good in the old books; a river running straight away or eating into the bank is weaker, and in practice that bank also erodes more."
+     "doan": "Check the flood-season water level carefully before admiring the view. Ask the neighbors which year the water rose highest, how far the floor sits above the road, and whether the embankment has slipped anywhere. A river curving toward the house is seen as good in the old books; a river running straight away or eating into the bank is weaker, and in practice that bank also erodes more."
     },
     {
      "tieu_de": "Is a drainage canal in front of the house the same as a river or lake?",
@@ -255,7 +255,7 @@
       "Window screens, close up late in the afternoon"
      ],
      [
-      "River curving towards the house",
+      "River curving toward the house",
       "Good",
       "Flood-season water level",
       "Ask about the highest water level; make sure the floor is high enough"
@@ -302,7 +302,7 @@
    "muc": [
     {
      "tieu_de": "Should you buy a house near a hospital?",
-     "doan": "Many families still choose one, especially with older relatives who need regular check-ups. What to test is the sound of ambulance sirens at night: a house on the route to the emergency entrance is much noisier than one by a side gate. The area around a hospital is usually crowded with stalls and parking, so your entrance often gets blocked. Visit in the evening to find out for real."
+     "doan": "Many families still choose one, especially with older relatives who need regular checkups. What to test is the sound of ambulance sirens at night: a house on the route to the emergency entrance is much noisier than one by a side gate. The area around a hospital is usually crowded with stalls and parking, so your entrance often gets blocked. Visit in the evening to find out for real."
     },
     {
      "tieu_de": "Is it all right to live opposite a cemetery?",
@@ -376,7 +376,7 @@
    "muc": [
     {
      "tieu_de": "What is the ming tang, and do townhouses have one?",
-     "doan": "The ming tang is the open, bright space right in front of the front door. Townhouses usually have a small one: the pavement, a set-back yard or a parking porch. It doesn't need to be large to be good; it needs to be clean, bright and unblocked. A two-metre yard, swept tidy and lit, still does the job of a ming tang."
+     "doan": "The ming tang is the open, bright space right in front of the front door. Townhouses usually have a small one: the pavement, a set-back yard or a parking porch. It doesn't need to be large to be good; it needs to be clean, bright and unblocked. A two-meter yard, swept tidy and lit, still does the job of a ming tang."
     },
     {
      "tieu_de": "Where is the ming tang in an apartment?",
@@ -412,7 +412,7 @@
       "Sweep it clean, a porch light, one or two low plants"
      ],
      [
-      "Single-storey or garden house",
+      "Single-story or garden house",
       "A wide front yard",
       "Don't build over the yard; keep the ground dry"
      ],
@@ -426,7 +426,7 @@
    "hoi_dap": [
     {
      "hoi": "Does the ming tang need to be wide to be good?",
-     "dap": "No. The old books favour a wide one, but for an urban home a small space that is clean, bright and unobstructed still counts as good."
+     "dap": "No. The old books favor a wide one, but for an urban home a small space that is clean, bright and unobstructed still counts as good."
     },
     {
      "hoi": "Does roofing over the front yard to park a car cost you the ming tang?",
@@ -454,7 +454,7 @@
    "muc": [
     {
      "tieu_de": "What is a plot that widens at the back, and how do you tell?",
-     "doan": "It is a plot whose back is wider than its frontage. The simple way to tell is to measure the width at the front and the back, on the title deed or with a tape measure. A difference of a few tens of centimetres is practically square; you only see a clear widening or narrowing from about a metre."
+     "doan": "It is a plot whose back is wider than its frontage. The simple way to tell is to measure the width at the front and the back, on the title deed or with a tape measure. A difference of a few tens of centimeters is practically square; you only see a clear widening or narrowing from about a meter."
     },
     {
      "tieu_de": "Should you buy a plot that narrows at the back?",
@@ -462,7 +462,7 @@
     },
     {
      "tieu_de": "Is a plot that widens at the back always good?",
-     "doan": "Not always: if it widens too much the plot becomes lopsided and hard to build square. A frontage that is too narrow compared with the back means a small front door, a cramped entrance and little light from the front. A slight widening with a frontage of at least four metres is usually the easiest to use."
+     "doan": "Not always: if it widens too much the plot becomes lopsided and hard to build square. A frontage that is too narrow compared with the back means a small front door, a cramped entrance and little light from the front. A slight widening with a frontage of at least four meters is usually the easiest to use."
     }
    ],
    "bang": {
@@ -528,7 +528,7 @@
    "muc": [
     {
      "tieu_de": "Should you buy an L-shaped house?",
-     "doan": "You can buy an L-shaped house if the missing part has a clear use and the bedrooms aren't pushed into a dark corner. What to weigh is light and circulation, not the L shape itself. When viewing, stand in the centre of the house and look around: which corner is furthest from a window, which can only be reached by going round? If that spot is just storage or the washing machine, it is nothing to worry about. If it is a young child's or an older person's bedroom, plan lighting, a fan and a way for air to flow out in advance."
+     "doan": "You can buy an L-shaped house if the missing part has a clear use and the bedrooms aren't pushed into a dark corner. What to weigh is light and circulation, not the L shape itself. When viewing, stand in the center of the house and look around: which corner is furthest from a window, which can only be reached by going round? If that spot is just storage or the washing machine, it is nothing to worry about. If it is a young child's or an older person's bedroom, plan lighting, a fan and a way for air to flow out in advance."
     },
     {
      "tieu_de": "Does a tube house with a corner cut off by the plot count as a missing corner?",
@@ -541,7 +541,7 @@
    ],
    "bang": {
     "tieu_de": "Where the missing part is and what to use it for",
-    "chu_thich": "Suggestions by position relative to the front door, for townhouses, single-storey houses and apartments.",
+    "chu_thich": "Suggestions by position relative to the front door, for townhouses, single-story houses and apartments.",
     "cot": [
      "Position of the missing part",
      "What tends to happen",
@@ -588,7 +588,7 @@
    "trich_dan": [
     {
      "sach": "The Bright Mirror of Eight Mansions",
-     "nghia": "The book reads a house through the eight palaces around its centre; a missing corner means that palace of the house is incomplete, which is why people of old valued square, balanced houses."
+     "nghia": "The book reads a house through the eight palaces around its center; a missing corner means that palace of the house is incomplete, which is why people of old valued square, balanced houses."
     },
     {
      "sach": "The Three Essentials of Yang Dwellings",
@@ -840,7 +840,7 @@
     },
     {
      "tieu_de": "What about a mirror on the ceiling or above the bed?",
-     "doan": "Take down a mirror on the ceiling or right above the bed: you see it as soon as you lie on your back, and it is hard to clean safely. A large mirror hung high above where you lie also makes many people feel uneasy when they sleep. Replace it with a light fabric picture or leave the wall plain. If poor sleep goes on, look at your daily routine and have regular check-ups; this article is not a substitute for a doctor."
+     "doan": "Take down a mirror on the ceiling or right above the bed: you see it as soon as you lie on your back, and it is hard to clean safely. A large mirror hung high above where you lie also makes many people feel uneasy when they sleep. Replace it with a light fabric picture or leave the wall plain. If poor sleep goes on, look at your daily routine and have regular checkups; this article is not a substitute for a doctor."
     }
    ],
    "bang": {
@@ -899,7 +899,7 @@
     "Lie down and look: if you can't see yourself in the mirror, it's fine",
     "Mirrored wardrobe: a ceiling-track curtain to cover it at night",
     "Take down a mirror on the ceiling or above the bed",
-    "Poor sleep that goes on: review your routine, have regular check-ups"
+    "Poor sleep that goes on: review your routine, have regular checkups"
    ]
   },
   "cua-phong-doi-nhau": {
@@ -931,7 +931,7 @@
       "Bedroom facing the bathroom",
       "Deal with it first",
       "Close the door, close the toilet lid",
-      "Extractor fan, change which way the door opens"
+      "Exhaust fan, change which way the door opens"
      ],
      [
       "Two bedrooms facing each other",
@@ -946,7 +946,7 @@
       "Bead curtain, stronger extraction"
      ],
      [
-      "Apartment door facing the neighbour's door",
+      "Apartment door facing the neighbor's door",
       "Mild",
       "Keep the door closed, don't leave things in the corridor",
       "An entrance screen or curtain inside the door"
@@ -959,7 +959,7 @@
      "dap": "A sliding door doesn't change the two door frames facing each other, but it means fewer doors banging. Worth doing when the corridor is narrow and the doors often hit each other."
     },
     {
-     "hoi": "What about a single-storey house with the front and back doors in line?",
+     "hoi": "What about a single-story house with the front and back doors in line?",
      "dap": "A strong through-draught: cool, but light things blow about and lots of dust comes in. Put a low cabinet or screen in the middle of the house to slow the air while keeping it airy."
     }
    ],
@@ -980,7 +980,7 @@
    "muc": [
     {
      "tieu_de": "Can I put in a ceiling to cover a beam over the bed in an apartment?",
-     "doan": "Yes, a flat or stepped plasterboard ceiling to hide the beam is the common way in apartments. The ceiling hangs from the slab and doesn't touch the beam, so it doesn't affect the building's structure. Before starting, ask the building management about permitted work hours and leave an inspection hatch if there are service pipes in the ceiling. Don't cut, drill deep into or chip away at the beam."
+     "doan": "Yes, a flat or stepped drywall ceiling to hide the beam is the common way in apartments. The ceiling hangs from the slab and doesn't touch the beam, so it doesn't affect the building's structure. Before starting, ask the building management about permitted work hours and leave an inspection hatch if there are service pipes in the ceiling. Don't cut, drill deep into or chip away at the beam."
     },
     {
      "tieu_de": "What if the room is too small to move the bed out from under the beam?",
@@ -1005,7 +1005,7 @@
       "Beam crossing right over your chest or head",
       "Deal with it first",
       "Move the bed 40–60 cm",
-      "Plasterboard ceiling to hide the beam"
+      "Drywall ceiling to hide the beam"
      ],
      [
       "Beam running along your body",
@@ -1030,7 +1030,7 @@
    "hoi_dap": [
     {
      "hoi": "In a house with a metal roof, do exposed purlins above the bed count as a beam?",
-     "dap": "They count, but purlins are small and high, so it is milder than a concrete beam. A plastic or plasterboard ceiling also keeps the room cooler and quieter when it rains."
+     "dap": "They count, but purlins are small and high, so it is milder than a concrete beam. A plastic or drywall ceiling also keeps the room cooler and quieter when it rains."
     },
     {
      "hoi": "Can a mosquito net hide an overhead beam?",
@@ -1104,7 +1104,7 @@
    "hoi_dap": [
     {
      "hoi": "Does a bedroom above the kitchen affect health?",
-     "dap": "What usually happens is a warmer room, smells and noise that disturb sleep. Keep the room airy, ventilate after cooking and have regular check-ups; this is not a substitute for a doctor."
+     "dap": "What usually happens is a warmer room, smells and noise that disturb sleep. Keep the room airy, ventilate after cooking and have regular checkups; this is not a substitute for a doctor."
     },
     {
      "hoi": "Does switching from gas to induction help the bedroom above?",
@@ -1128,7 +1128,7 @@
    "muc": [
     {
      "tieu_de": "A townhouse kitchen sharing a wall with the bathroom: does it need knocking down and redoing?",
-     "doan": "Usually there is no need to knock anything down. Most of the discomfort comes from smells and steam travelling through the door, ceiling gaps and vents, rarely through a brick wall. Narrow townhouses in Hanoi or Saigon often line up the kitchen and bathroom along one water pipe run to save cost. Before calling a builder, check three things: which way the bathroom door opens, where the extractor blows the air, and whether the kitchen side of the wall has yellow stains or mould."
+     "doan": "Usually there is no need to knock anything down. Most of the discomfort comes from smells and steam traveling through the door, ceiling gaps and vents, rarely through a brick wall. Narrow townhouses in Hanoi or Saigon often line up the kitchen and bathroom along one water pipe run to save cost. Before calling a builder, check three things: which way the bathroom door opens, where the extractor blows the air, and whether the kitchen side of the wall has yellow stains or mold."
     },
     {
      "tieu_de": "How do you cope with a bathroom door opening straight onto where you cook?",
@@ -1156,11 +1156,11 @@
      [
       "Stains or peeling paint on the kitchen side of the wall",
       "Damp seeping from the shower area through the base of the wall",
-      "Pull the kitchen units a few centimetres from the wall to dry out; call a waterproofing specialist if it spreads"
+      "Pull the kitchen units a few centimeters from the wall to dry out; call a waterproofing specialist if it spreads"
      ],
      [
       "From the dining table you look straight at the toilet",
-      "The door opens towards the dining table",
+      "The door opens toward the dining table",
       "A heavy fabric curtain or tall cabinet as a screen; change the door's swing when you renovate"
      ],
      [
@@ -1188,7 +1188,7 @@
    ],
    "y_chinh": [
     "Smells and damp travel through doors and ceiling gaps more than through walls",
-    "Close the bathroom door; run the extractor 15–20 minutes more",
+    "Close the bathroom door; run the exhaust fan 15–20 minutes longer",
     "Keep chopping boards, raw vegetables and spices away from the shared wall",
     "Apartments: don't move the service shaft, deal with the surface"
    ]
@@ -1274,7 +1274,7 @@
     },
     {
      "tieu_de": "How should the bed go in a bedroom sharing a wall with a central bathroom?",
-     "doan": "Put the head of the bed against another wall, not the one with the water pipes. Flushing at midnight and cold damp from the pipe wall make sleep fitful. If there is only one spot for the bed, leave a gap of a few centimetres between headboard and wall and add wooden panelling or a headboard shelf to soften the sound. This is a sleep-habit suggestion, not a substitute for a doctor."
+     "doan": "Put the head of the bed against another wall, not the one with the water pipes. Flushing at midnight and cold damp from the pipe wall make sleep fitful. If there is only one spot for the bed, leave a gap of a few centimeters between headboard and wall and add wood paneling or a headboard shelf to soften the sound. This is a sleep-habit suggestion, not a substitute for a doctor."
     }
    ],
    "bang": {
@@ -1283,7 +1283,7 @@
     "cot": [
      "Task",
      "Apartment",
-     "Townhouse, single-storey house"
+     "Townhouse, single-story house"
     ],
     "dong": [
      [
@@ -1298,7 +1298,7 @@
      ],
      [
       "Screening the view",
-      "Change the door's swing or use a concealed door in the wall colour",
+      "Change the door's swing or use a concealed door in the wall color",
       "Add a small lobby in front of the door"
      ],
      [
@@ -1339,7 +1339,7 @@
     },
     {
      "tieu_de": "What about a townhouse with the front and back doors in line?",
-     "doan": "Put a soft obstacle in the middle of the house, such as the dining table, open shelving or a tall plant, so air flows round rather than rushing straight through. A tube house twenty or thirty metres long with both ends open in the windy season has papers flying and doors slamming. In hot weather you want air flowing through, so use movable obstacles and arrange them by season."
+     "doan": "Put a soft obstacle in the middle of the house, such as the dining table, open shelving or a tall plant, so air flows round rather than rushing straight through. A tube house twenty or thirty meters long with both ends open in the windy season has papers flying and doors slamming. In hot weather you want air flowing through, so use movable obstacles and arrange them by season."
     },
     {
      "tieu_de": "Will screening the door–balcony line make the home dark and stuffy?",
@@ -1371,7 +1371,7 @@
       "Arrange by season; open it up for air in hot weather"
      ],
      [
-      "Single-storey house with a back yard",
+      "Single-story house with a back yard",
       "A wooden screen or a plant trellis outside the back door",
       "Don't block the way out to the yard"
      ]
@@ -1380,7 +1380,7 @@
    "hoi_dap": [
     {
      "hoi": "Is it all right to put a fish tank or screen right behind the front door?",
-     "dap": "A screen, shoe cabinet or open shelving all work. A fish tank right behind the door is easy to knock when carrying things, so favour something heavy, stable and easy to wipe."
+     "dap": "A screen, shoe cabinet or open shelving all work. A fish tank right behind the door is easy to knock when carrying things, so favor something heavy, stable and easy to wipe."
     },
     {
      "hoi": "In a rented home where you can't drill the walls, how do you screen it?",
@@ -1408,11 +1408,11 @@
     },
     {
      "tieu_de": "What if the apartment living room has only one place for the altar?",
-     "doan": "Keep the spot and change how the air is used. Point the unit's vanes up at the ceiling or towards the sofa, and turn off the auto-swing mode. Fit a clear plastic deflector to the indoor unit, a clip-on kind that needs no drilling. When lighting incense, turn the ceiling fan off or to its lowest setting. Add a smoke-stain guard on the ceiling so it doesn't discolour."
+     "doan": "Keep the spot and change how the air is used. Point the unit's vanes up at the ceiling or toward the sofa, and turn off the auto-swing mode. Fit a clear plastic deflector to the indoor unit, a clip-on kind that needs no drilling. When lighting incense, turn the ceiling fan off or to its lowest setting. Add a smoke-stain guard on the ceiling so it doesn't discolour."
     },
     {
      "tieu_de": "Is a wall-mounted altar in a townhouse near a ceiling fan a problem?",
-     "doan": "The thing to watch most is fire. A spinning ceiling fan scatters incense ash further and makes oil lamp and candle flames lean towards curtains and paper offerings. Put a wide ash tray under the incense bowl, use electric lights instead of candles when nobody is home, and keep curtains at least half a metre from the altar. This is a safety habit every home should have."
+     "doan": "The thing to watch most is fire. A spinning ceiling fan scatters incense ash further and makes oil lamp and candle flames lean toward curtains and paper offerings. Put a wide ash tray under the incense bowl, use electric lights instead of candles when nobody is home, and keep curtains at least half a meter from the altar. This is a safety habit every home should have."
     }
    ],
    "bang": {
@@ -1471,18 +1471,18 @@
     "Test with incense smoke: smoke rising straight up means the spot is still",
     "Point the vanes at the ceiling, turn off auto-swing",
     "Turn the ceiling fan off or to low when lighting incense",
-    "Curtains at least half a metre from the altar, with an ash tray"
+    "Curtains at least half a meter from the altar, with an ash tray"
    ]
   },
   "cau-thang-o-giua-nha": {
    "muc": [
     {
      "tieu_de": "How do you get light into a tube house with stairs in the middle?",
-     "doan": "Bring light down from above: a light well or skylight right over the stairwell is the most effective way. Tube houses four or five metres wide in old streets often only get light at the two ends. The stairwell in the middle is itself a good light shaft if the roof can be opened. If you can't renovate yet, paint the walls around the stairs a light colour and swap solid balustrades for metal or glass ones."
+     "doan": "Bring light down from above: a light well or skylight right over the stairwell is the most effective way. Tube houses four or five meters wide in old streets often only get light at the two ends. The stairwell in the middle is itself a good light shaft if the roof can be opened. If you can't renovate yet, paint the walls around the stairs a light color and swap solid balustrades for metal or glass ones."
     },
     {
      "tieu_de": "How do you deal with the bottom step pointing straight at the front door?",
-     "doan": "Put something at the foot of the stairs to catch the eye, such as a plant, a low shelf or a rug in a different colour. When you walk in, your eye stops there rather than seeing the flight of steps straight away. This has a practical benefit too: someone hurrying down is less likely to bump into a visitor just coming in. In a major renovation, you can turn the last steps or add a landing that turns sideways."
+     "doan": "Put something at the foot of the stairs to catch the eye, such as a plant, a low shelf or a rug in a different color. When you walk in, your eye stops there rather than seeing the flight of steps straight away. This has a practical benefit too: someone hurrying down is less likely to bump into a visitor just coming in. In a major renovation, you can turn the last steps or add a landing that turns sideways."
     },
     {
      "tieu_de": "Stairs in the middle carry noise to every floor — how to reduce it?",
@@ -1502,13 +1502,13 @@
      [
       "Dark middle of the house",
       "Open the doors of rooms around the stairs by day",
-      "Wall lights along the stairs, light-coloured walls",
+      "Wall lights along the stairs, light-colored walls",
       "A light well or skylight over the stairwell"
      ],
      [
       "Bottom step pointing at the door",
       "A plant or low shelf at the foot of the stairs",
-      "A rug in a different colour to mark the foot of the stairs",
+      "A rug in a different color to mark the foot of the stairs",
       "Turn the last steps, add a landing"
      ],
      [
@@ -1538,7 +1538,7 @@
    "trich_dan": [
     {
      "sach": "Vietnamese folk feng shui (oral tradition)",
-     "nghia": "Folk tradition wants the middle of the house calm and bright, so people are wary of stairs taking up the very centre. In everyday terms, it is a reminder to keep light, clear walkways and quiet in the middle of the home."
+     "nghia": "Folk tradition wants the middle of the house calm and bright, so people are wary of stairs taking up the very center. In everyday terms, it is a reminder to keep light, clear walkways and quiet in the middle of the home."
     }
    ],
    "y_chinh": [
@@ -1556,7 +1556,7 @@
     },
     {
      "tieu_de": "How far from the door should a tree be?",
-     "doan": "A large tree should be at least half its canopy height from the edge of the door, and not in the middle of the entrance. For example, a six-metre tree should be at least about three metres away, off to one side. This distance keeps roots away from the foundations, branches off the roof, and the door still gets enough light."
+     "doan": "A large tree should be at least half its canopy height from the edge of the door, and not in the middle of the entrance. For example, a six-meter tree should be at least about three meters away, off to one side. This distance keeps roots away from the foundations, branches off the roof, and the door still gets enough light."
     },
     {
      "tieu_de": "Which plants don't suit being right by the door?",
@@ -1644,7 +1644,7 @@
    ],
    "bang": {
     "tieu_de": "Fish tank placement: suitable or not yet",
-    "chu_thich": "Seen through daily life: noise, damp, electrics, sunlight, care.",
+    "chu_thich": "Seen through daily life: noise, damp, electrical wiring, sunlight, care.",
     "cot": [
      "Position",
      "Assessment",
@@ -1680,8 +1680,8 @@
    },
    "hoi_dap": [
     {
-     "hoi": "How many fish, and which colours, are lucky?",
-     "dap": "We don't choose the number or colour of fish by feng shui. Keep as many as the tank and your care can manage; healthy fish and clear water are enough."
+     "hoi": "How many fish, and which colors, are lucky?",
+     "dap": "We don't choose the number or color of fish by feng shui. Keep as many as the tank and your care can manage; healthy fish and clear water are enough."
     },
     {
      "hoi": "Is a fish tank on an ordinary cabinet or wooden shelf safe?",

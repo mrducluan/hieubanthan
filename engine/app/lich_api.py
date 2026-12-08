@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Path as FPath, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.kb.loi import L
-from app import config
+from app import config, loi_http
 from app.calc import dia_ly, lunar, mui_gio
 from app.config import Region
 from app.luangiai import lich_nam as _lich_nam
@@ -59,7 +59,7 @@ def api_noi(ma: Annotated[str, FPath(min_length=4, max_length=64)]) -> dict:
     if g is None:
         t = mui_gio.thanh_pho(ma)
         if t is None:
-            raise HTTPException(404, detail="Không có nơi này")
+            raise loi_http.loi(404, "khong_co_noi", "Không có nơi này")
         en = ngon_ngu.hien_tai() != ngon_ngu.MAC_DINH
         g = {"ma": t["ma"], "ten": (t.get("ten_en") if en else None) or t["ten"], "nuoc": t["nuoc"].upper(),
              "phu": "", "vi_do": t.get("vi_do"), "kinh_do": t.get("kinh_do"), "zone": t["zone"]}
@@ -78,11 +78,11 @@ def api_mui_gio_tai(inp: MuiGioInput) -> dict:
     """Múi giờ chuẩn + giờ mùa hè tại đúng ngày giờ (để form hồ sơ hiện dòng xác nhận; lá số tự tính lại, không tin web)."""
     g, ph = int(inp.gio[:2]), int(inp.gio[3:])
     if g > 23 or ph > 59:
-        raise HTTPException(422, detail="Giờ không hợp lệ")
+        raise loi_http.loi(422, "gio_khong_hop_le", "Giờ không hợp lệ")
     try:
         return mui_gio.tai(inp.mui_gio, inp.ngay.year, inp.ngay.month, inp.ngay.day, g, ph)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
 
 
 class DoiLichInput(BaseModel):
@@ -128,7 +128,8 @@ def api_doi_lich(inp: DoiLichInput) -> dict:
             ld, lm, ly, leap = lunar.solar_to_lunar(duong.day, duong.month, duong.year, tz)
             am = (ld, lm, ly, bool(leap))
     except ValueError as e:
-        raise HTTPException(422, detail=f"Ngày không tồn tại: {e}")
+        raise HTTPException(422, detail=f"Ngày không tồn tại: {e}" if ngon_ngu.la_viet()
+                            else loi_http.chi_tiet("ngay_khong_ton_tai_e", "Ngày không tồn tại"))
     can, chi = lunar.can_chi_nam(am[2])
     # TV-LICH: lịch Trung Quốc (UTC+8) — sổ tử vi/phần mềm Trung Quốc đổi theo lịch này; lệch thì lá số khác.
     t = lunar.solar_to_lunar(duong.day, duong.month, duong.year, 8.0)
@@ -159,7 +160,7 @@ def api_doi_lich(inp: DoiLichInput) -> dict:
 @router.get("/v1/lich/cac-nam")
 def api_lich_cac_nam(tu: Annotated[int, Query(ge=1901, le=2098)], den: Annotated[int, Query(ge=1901, le=2098)]) -> list[dict]:
     if den < tu or den - tu > 29:
-        raise HTTPException(422, "Khoảng năm từ 1 đến 30 năm.")
+        raise loi_http.loi(422, "khoang_nam_30", "Khoảng năm từ 1 đến 30 năm.")
     return _lich_nam.cac_nam(tu, den)
 
 

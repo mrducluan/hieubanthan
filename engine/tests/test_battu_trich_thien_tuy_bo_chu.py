@@ -77,7 +77,7 @@ def _kiem_muc(m: dict, viet: bool = True) -> None:
     assert set(m) == {"nguon", "nguon_ngan", "trang", "ten", "su_kien", "loi"}
     t = ccs.chuoi(m)
     assert not HAN.search(t) and not any(tok in t for tok in NOI_BO_BM1), t
-    assert m["trang"] and TRANG.search(m["trang"].replace("p.", "tr.")), t
+    assert m["trang"] and TRANG.search(re.sub(r"\bpp?\.", "tr.", m["trang"])), t
     if not viet:
         assert not VIET.search(t), f"Bản EN còn chữ Việt: {t}"
 

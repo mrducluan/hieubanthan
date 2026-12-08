@@ -10,6 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import loi_http, ngon_ngu
 from app.calc import tuvi_an_sao
 from app.config import ENGINE_VERSION, HourConfidence
 from app.luangiai import thoi_gian_toi as T
@@ -37,7 +38,7 @@ class ThoiGianToiInput(BaseModel):
 def api_thoi_gian_toi(inp: ThoiGianToiInput) -> dict:
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     if inp.ngay_sinh > hom_nay:
-        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay")
+        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
     tv_sinh = bt_sinh = None
     gioi_tinh = inp.gioi_tinh
     flags: list = []
@@ -62,7 +63,7 @@ def api_thoi_gian_toi(inp: ThoiGianToiInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, **bc, "co_canh_bao": flags}
 
 
@@ -98,12 +99,12 @@ def api_ke_hoach_danh_muc() -> dict:
 def api_ke_hoach(inp: KeHoachInput) -> dict:
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     if inp.ngay_sinh > hom_nay:
-        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay")
+        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
     gioi_tinh = inp.gioi_tinh or (inp.la_so.gender if inp.la_so else None)
     try:
         kq = KH.lap(inp.ke_hoach, inp.ngay_sinh, hom_nay, gioi_tinh, **KH.sinh_tu_la_so(inp.la_so))
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, **kq}

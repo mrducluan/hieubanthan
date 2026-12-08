@@ -8,8 +8,8 @@
   "5": "Born on the 5th: flexible, enjoys new experiences, adapts easily.",
   "6": "Born on the 6th: caring, responsible, loves beauty and family.",
   "7": "Born on the 7th: likes to dig deep into things, needs time alone.",
-  "8": "Born on the 8th: organised, with a head for business, likes clear results.",
-  "9": "Born on the 9th: tolerant, idealistic, empathises easily.",
+  "8": "Born on the 8th: organized, with a head for business, likes clear results.",
+  "9": "Born on the 9th: tolerant, idealistic, empathizes easily.",
   "10": "Born on the 10th: independent like the 1 but more flexible, finds it easy to start over.",
   "11": "Born on the 11th: sharp intuition, able to inspire others, prone to stress.",
   "12": "Born on the 12th: creative, charming, likes to express themselves.",
@@ -21,17 +21,17 @@
   "18": "Born on the 18th: idealistic, humane, with leadership ability.",
   "19": "Born on the 19th: strongly independent; seen as a day that carries a lesson about asking others for help.",
   "20": "Born on the 20th: refined, cooperates well, sensitive.",
-  "21": "Born on the 21st: cheerful, communicates well, enjoys socialising.",
+  "21": "Born on the 21st: cheerful, communicates well, enjoys socializing.",
   "22": "Born on the 22nd: practical, with a vision for building something big.",
   "23": "Born on the 23rd: flexible, communicates well, likes what is new.",
   "24": "Born on the 24th: devoted, family-oriented, needs stability.",
-  "25": "Born on the 25th: deep, intuitive, likes to analyse.",
-  "26": "Born on the 26th: a natural manager, likes organising and results.",
+  "25": "Born on the 25th: deep, intuitive, likes to analyze.",
+  "26": "Born on the 26th: a natural manager, likes organizing and results.",
   "27": "Born on the 27th: tolerant, with a gentle style of leadership.",
   "28": "Born on the 28th: independent, confident, likes to lead.",
   "29": "Born on the 29th: intuition as sharp as the 11, strong emotions.",
   "30": "Born on the 30th: creative, communicates well, optimistic.",
-  "31": "Born on the 31st: practical, hard-working, organised."
+  "31": "Born on the 31st: practical, hard-working, organized."
  },
  "thai_do": {
   "1": "Attitude number 1: others tend to see you as confident and proactive — sometimes overpowering.",
@@ -47,18 +47,18 @@
   "22": "Attitude number 22: steady, with vision — sometimes weighed down."
  },
  "truong_thanh": {
-  "1": "Maturity number 1: later in life you tend to lean towards independence and making more of your own decisions.",
+  "1": "Maturity number 1: later in life you tend to lean toward independence and making more of your own decisions.",
   "2": "Maturity number 2: later in life you come to value relationships, cooperation and harmony.",
   "3": "Maturity number 3: later in life you become more open, creative and expressive.",
-  "4": "Maturity number 4: later in life you lean towards stability and building solid foundations.",
+  "4": "Maturity number 4: later in life you lean toward stability and building solid foundations.",
   "5": "Maturity number 5: later in life you need freedom, new experiences and change.",
-  "6": "Maturity number 6: later in life you lean towards family, responsibility and caring for others.",
+  "6": "Maturity number 6: later in life you lean toward family, responsibility and caring for others.",
   "7": "Maturity number 7: later in life you turn inward, seeking depth and understanding.",
-  "8": "Maturity number 8: later in life you lean towards achievement, standing and finances.",
-  "9": "Maturity number 9: later in life you lean towards contribution, giving and meaning.",
-  "11": "Maturity number 11: later in life you lean towards inspiring others and the inner life.",
-  "22": "Maturity number 22: later in life you lean towards building something big and lasting for many people.",
-  "33": "Maturity number 33: later in life you lean towards supporting, healing and serving others."
+  "8": "Maturity number 8: later in life you lean toward achievement, standing and finances.",
+  "9": "Maturity number 9: later in life you lean toward contribution, giving and meaning.",
+  "11": "Maturity number 11: later in life you lean toward inspiring others and the inner life.",
+  "22": "Maturity number 22: later in life you lean toward building something big and lasting for many people.",
+  "33": "Maturity number 33: later in life you lean toward supporting, healing and serving others."
  },
  "thang_ca_nhan": {
   "1": {
@@ -73,17 +73,17 @@
   },
   "3": {
    "chu_de": "A month for expression",
-   "nen": "Good for socialising, creating and presenting ideas.",
+   "nen": "Good for socializing, creating and presenting ideas.",
    "tranh": "Overspending and overpromising."
   },
   "4": {
    "chu_de": "A month for building foundations",
-   "nen": "Good for detailed work, getting organised and finishing paperwork.",
+   "nen": "Good for detailed work, getting organized and finishing paperwork.",
    "tranh": "Taking shortcuts."
   },
   "5": {
    "chu_de": "A month for change",
-   "nen": "Good for trying something new, travelling and expanding.",
+   "nen": "Good for trying something new, traveling and expanding.",
    "tranh": "Impulsive decisions."
   },
   "6": {
@@ -94,7 +94,7 @@
   "7": {
    "chu_de": "A month for quiet",
    "nen": "Good for resting, studying and reflecting.",
-   "tranh": "Forcing yourself to socialise too much."
+   "tranh": "Forcing yourself to socialize too much."
   },
   "8": {
    "chu_de": "A month for results",
@@ -132,7 +132,7 @@
  "no_nghiep": {
   "13": {
    "ten": "Karmic Debt 13 (13/4)",
-   "y_nghia": "In the numerology tradition, 13 is linked to a lesson about discipline and persistence: a pull towards shortcuts, and discouragement when things take a long time.",
+   "y_nghia": "In the numerology tradition, 13 is linked to a lesson about discipline and persistence: a pull toward shortcuts, and discouragement when things take a long time.",
    "goi_y": "Pick one long-term task and work on it a little every day; this is a lesson about habits, not something imposed on you."
   },
   "14": {
@@ -148,7 +148,7 @@
   "19": {
    "ten": "Karmic Debt 19 (19/1)",
    "y_nghia": "19 is linked to a lesson about independence and asking for help: a tendency to carry everything alone and find it hard to accept support.",
-   "goi_y": "Practise asking for help with one small thing each week."
+   "goi_y": "Practice asking for help with one small thing each week."
   }
  },
  "bai_hoc_nghiep": {

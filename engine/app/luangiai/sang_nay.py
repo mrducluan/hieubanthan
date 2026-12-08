@@ -11,24 +11,19 @@ Web máy chủ gom ngày + tháng sinh của những người đã bật rồi g
 """
 from __future__ import annotations
 
-from app import ngon_ngu
-
 import datetime as dt
-import json
-from functools import lru_cache
-from pathlib import Path
 
 from app.calc import lunar, tietkhi, thanso_mo_rong as mr
 from app.config import CALENDAR_MERIDIAN_TZ
-from app.kb import thanso_v2
+from app.kb import nap, ten as _ten, thanso_v2
+from app.kb.loi import L
 
-_KB = Path(__file__).resolve().parent.parent / "kb" / "data" / "push_sang_nay.json"
+_TEP = "push_sang_nay.json"
 _VN = dt.timedelta(hours=7)
 
 
-@ngon_ngu.lru(maxsize=1)
 def _kb() -> dict:
-    return json.loads(_KB.read_text(encoding="utf-8"))
+    return nap.doc(_TEP)
 
 
 def _ngay_tiet_vn(nam: int, kinh_do: int) -> dt.date:
@@ -50,11 +45,12 @@ def moc_lich(ngay: dt.date) -> list[dict]:
         else:
             kq.append({"ma": f"tiet.{kd}", "nhom": ["giao_tiet"],
                        "tieu_de": mau["giao_tiet_tieu_de"].format(ten=t["ten"]),
-                       "noi_dung": mau["giao_tiet_noi_dung"].format(chi=t["chi"]), "duong": mau["giao_tiet_duong"]})
+                       "noi_dung": mau["giao_tiet_noi_dung"].format(chi=_ten.ten("chi", t["chi"])), "duong": mau["giao_tiet_duong"]})
     ad, am, ay, nhuan = lunar.solar_to_lunar(ngay.day, ngay.month, ngay.year, CALENDAR_MERIDIAN_TZ)
     if ad == 1 and am == 1 and not nhuan:
+        can, chi = lunar.can_chi_nam(ay)
         kq.append({"ma": f"tet.{ay}", "nhom": ["lap_xuan_tet"],
-                   "tieu_de": mau["tet_tieu_de"].format(can_chi=" ".join(lunar.can_chi_nam(ay))),
+                   "tieu_de": mau["tet_tieu_de"].format(can_chi=f"{_ten.ten('can', can)} {_ten.ten('chi', chi)}"),
                    "noi_dung": mau["tet_noi_dung"], "duong": mau["tet_duong"]})
     return kq
 
@@ -104,7 +100,8 @@ def nha_theo_tiet(ngay: dt.date, nha: list[dict]) -> list[dict | None]:
             t = pt_ds.thang_nay({"huong": huong}, ngay + dt.timedelta(days=1))
             th = t["thang"]
             nho[huong] = {"huong": huong, "chi_thang": th["chi_thang"], "muc": th["muc"],
-                          "noi_dung": mau["nha_tiet"].format(huong=huong, chi=th["chi_thang"], nhan=th["nhan_muc"].lower(),
+                          "noi_dung": mau["nha_tiet"].format(huong=_ten.ten("huong", huong), chi=_ten.ten("chi", th["chi_thang"]),
+                                                             nhan=th["nhan_muc"].lower(),
                                                              viec=t["viec"][0].rstrip(".")),
                           "duong": mau["giao_tiet_duong"]}
         ra.append(nho[huong])
@@ -119,4 +116,5 @@ def goi_sang_nay(ngay: dt.date, ngay_sinh: list[str], nha: list[dict] | None = N
             theo[s] = _theo_ngay_sinh(*dm, ngay)
     return {"ngay_xem": ngay.isoformat(), "moc_lich": moc_lich(ngay), "theo_ngay_sinh": theo,
             "nha_tiet": nha_theo_tiet(ngay, nha or []),
-            "hoi_hom_qua": _kb()["hoi_hom_qua"], "luu_y": "Nhịp gợi ý để tự soi, không phải dự báo."}
+            "hoi_hom_qua": _kb()["hoi_hom_qua"],
+            "luu_y": L("push.luu_y", "Nhịp gợi ý để tự soi, không phải dự báo.")}

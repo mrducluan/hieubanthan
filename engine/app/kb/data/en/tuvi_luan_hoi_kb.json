@@ -1,0 +1,1170 @@
+{
+  "_trang_thai": "nhap_may",
+  "_nguon": "LH-1 — Zi Wei & BaZi Q&A reading layer (English overlay), grounded in classical Zi Wei Dou Shu Quan Shu palace readings and Vietnamese Southern school conventions, with cultural folk customs clearly labeled as optional.",
+  "ghi_chu_dan_gian": "These are traditional Vietnamese folk customs, separate from the chart calculations themselves. Observing them is entirely up to your family—no charms or paid rituals are required, and they never replace the practical habits above.",
+  "ghi_chu_thang": "This reflects your chart's classical structure, never a locked-in verdict. Two people with the same pattern often live very different outcomes once they spot their tendencies early and adjust their habits.",
+  "vai": {
+    "phoi_ngau": {
+      "ten": "Spouse / Partner",
+      "ten_nam": "Your wife",
+      "ten_nu": "Your husband",
+      "goi": "your partner"
+    },
+    "cha_me": {
+      "ten": "Parents",
+      "goi": "your parents"
+    },
+    "con": {
+      "ten": "Children",
+      "goi": "your children"
+    },
+    "anh_em": {
+      "ten": "Siblings",
+      "goi": "your siblings"
+    },
+    "sep": {
+      "ten": "Managers & Seniors",
+      "goi": "your manager"
+    },
+    "ban_be": {
+      "ten": "Friends & Colleagues",
+      "goi": "friends and colleagues"
+    },
+    "nguoi_ngoai": {
+      "ten": "Outer Circle & Public",
+      "goi": "people outside your inner circle"
+    }
+  },
+  "chan_dung_mau": {
+    "ro": "{vai}: typically {kieu}.",
+    "ham": "{vai}: typically {kieu}; under pressure, watch for a tendency to become {ham}.",
+    "them": "With a secondary streak that is {ngan}.",
+    "muon": "Your dynamic with {goi} stays flexible across life chapters; most often the people you meet here are {kieu}.",
+    "khong": "No single fixed archetype dominates with {goi}: the dynamic shifts with circumstances, so read each chapter as it unfolds.",
+    "sep_ro": "The managers you tend to work under are usually {kieu}.",
+    "sep_ham": "The managers you tend to work under are usually {kieu}; when stakes spike, watch for them becoming {ham}.",
+    "sep_muon": "Your management dynamic varies from workplace to workplace; most often you work under {kieu}.",
+    "sep_khong": "No single boss archetype stands out: each workplace brings a different leadership style, so observe closely during your first few months before locking in your approach.",
+    "song_muon": "Meet {goi} where they are in each chapter rather than boxing them into a single label.",
+    "kieu_con": "Your children lean toward being {ngan}.",
+    "kieu_anh_em": "Your siblings lean toward being {ngan}.",
+    "kieu_ban_be": "The friends and colleagues who stay closest to you are typically {kieu}.",
+    "kieu_nguoi_ngoai": "The people outside your family you click with best are typically {kieu}.",
+    "kieu_ham": "Under stress, watch for them becoming {ham}.",
+    "kieu_muon": "The people who show up in this lane shift from one season of life to the next."
+  },
+  "sao_nguoi": {
+    "Tử Vi": {
+      "kieu": "poised, commanding, and proud of holding the reins",
+      "ngan": "commanding and decisive",
+      "ham": "controlling or slow to welcome criticism",
+      "song": "Let them anchor the big calls, and offer feedback privately rather than in front of an audience.",
+      "sep": {
+        "kieu": "leaders with strong presence who like owning big decisions and expect clear respect for roles",
+        "song": "Keep updates crisp and follow the chain of command; raise disagreements one-on-one, never in public."
+      }
+    },
+    "Thiên Cơ": {
+      "kieu": "quick-witted, analytical, and always thinking several moves ahead",
+      "ngan": "quick-witted and forward-thinking",
+      "ham": "caught in overthinking or shifting plans midstream",
+      "song": "Share plans early and give them time to weigh options instead of pushing for an instant yes.",
+      "sep": {
+        "kieu": "nimble strategists who pivot readily as fresh information comes in",
+        "song": "Send proposals with clear numbers early, and keep a Plan B ready in case they adjust course."
+      }
+    },
+    "Thái Dương": {
+      "kieu": "warm, candid, and quick to pitch in for the broader group",
+      "ngan": "warm and direct",
+      "ham": "impatient or pouring more energy into outsiders than home",
+      "song": "Recognize their effort out loud, and pin down clear times when you need their help.",
+      "sep": {
+        "kieu": "open, straightforward leaders who value people willing to step up",
+        "song": "Own your deliverables visibly and send steady progress notes—deliver well and they will champion you openly."
+      }
+    },
+    "Vũ Khúc": {
+      "kieu": "resilient, practical, money-smart, and sparing with sweet talk",
+      "ngan": "practical and resolute",
+      "ham": "blunt or stubborn",
+      "song": "Speak in concrete actions and numbers; judge their care by what they do rather than flowery words.",
+      "sep": {
+        "kieu": "results-driven leaders focused on metrics who dislike roundabout talk",
+        "song": "Lead with numbers and deadlines, and deliver exactly what you promise."
+      }
+    },
+    "Thiên Đồng": {
+      "kieu": "gentle, easygoing, and drawn to calm harmony",
+      "ngan": "gentle and peace-loving",
+      "ham": "avoidant of hard tasks or overly reliant on others",
+      "song": "Keep requests clear and gentle—raising your voice makes them pull back quickly.",
+      "sep": {
+        "kieu": "approachable, conflict-averse managers who prefer letting things flow smoothly",
+        "song": "Take initiative on milestones and proposals instead of waiting to be pushed."
+      }
+    },
+    "Liêm Trinh": {
+      "kieu": "sharp, principled, magnetic, and protective of their dignity",
+      "ngan": "sharp and principled",
+      "ham": "quick-tempered, jealous, or tense over slights",
+      "song": "Keep your word cleanly and stay transparent—never joke casually at the expense of their pride.",
+      "sep": {
+        "kieu": "detail-focused, high-standards managers with a long memory for slips",
+        "song": "Follow process closely, and if a mistake happens, flag it early with a fix—never hide it."
+      }
+    },
+    "Thiên Phủ": {
+      "kieu": "steady, generous, financially cautious, and drawn to stability",
+      "ngan": "steady and protective of resources",
+      "ham": "overly cautious or guarded",
+      "song": "Consult them early on big decisions, respect established routines, and introduce change step by step.",
+      "sep": {
+        "kieu": "composed, dependable leaders who prize stability and look after their teams",
+        "song": "Deliver reliably without dumping surprises on their desk, and they will protect your seat long-term."
+      }
+    },
+    "Thái Âm": {
+      "kieu": "gentle, perceptive, private, and quietly devoted to home",
+      "ngan": "gentle and observant",
+      "ham": "quietly brooding or holding hurt inside",
+      "song": "Check in regularly instead of waiting for them to speak up, and notice the quiet things they do.",
+      "sep": {
+        "kieu": "discreet, detail-sensitive leaders who pay close attention to polish and tact",
+        "song": "Keep writing and paperwork clean, and offer any feedback softly in private."
+      }
+    },
+    "Tham Lang": {
+      "kieu": "lively, versatile, and naturally well connected",
+      "ngan": "lively and outgoing",
+      "ham": "restless or distracted by too many pursuits",
+      "song": "Set clear boundaries early; you bond fastest over shared enjoyment before diving into dry business.",
+      "sep": {
+        "kieu": "ambitious, socially savvy leaders who favor quick thinkers and visible wins",
+        "song": "Show momentum quickly, and agree clearly on your incentives and upside upfront."
+      }
+    },
+    "Cự Môn": {
+      "kieu": "articulate, incisive, and quick to probe beneath the surface",
+      "ngan": "articulate and probing",
+      "ham": "argumentative, skeptical, or cutting with words",
+      "song": "Focus debates strictly on the issue rather than the person, and write things down when emotions run hot.",
+      "sep": {
+        "kieu": "sharp questioners who stress-test every claim and excel at debate",
+        "song": "Prepare thoroughly before presenting, and confirm key decisions in writing."
+      }
+    },
+    "Thiên Tướng": {
+      "kieu": "thoughtful, fair-minded, polished, and eager to help",
+      "ngan": "thoughtful and fair",
+      "ham": "over-accommodating or hesitant on tough calls",
+      "song": "Make decisions alongside them and avoid putting them in the middle of competing sides.",
+      "sep": {
+        "kieu": "fair, image-conscious leaders who value clear structure and mutual respect",
+        "song": "Back them up professionally in front of outsiders, and explain the context clearly whenever you ask for support."
+      }
+    },
+    "Thiên Lương": {
+      "kieu": "calm, protective, and naturally inclined to mentor",
+      "ngan": "calm and protective",
+      "ham": "preachy or overly perfectionistic",
+      "song": "Hear their advice all the way through before sharing your own take; asking for their counsel builds instant warmth.",
+      "sep": {
+        "kieu": "seasoned, mentor-like leaders who take pride in guiding and shielding their teams",
+        "song": "Ask for their view before tough calls, listen fully, then walk through your proposed plan."
+      }
+    },
+    "Thất Sát": {
+      "kieu": "bold, independent, and built for heavy challenges",
+      "ngan": "bold and independent",
+      "ham": "impatient, uncompromising, or slow to yield",
+      "song": "Respect their space; skip head-on clashes in the heat of the moment and talk once the dust settles.",
+      "sep": {
+        "kieu": "fast-deciding, high-demand leaders who lose patience with delays",
+        "song": "Keep updates brief, execute swiftly, and flag roadblocks before the deadline—never wait to be chased."
+      }
+    },
+    "Phá Quân": {
+      "kieu": "unconventional, change-driven, and hard to box in",
+      "ngan": "change-driven and bold",
+      "ham": "impulsive or free-spending",
+      "song": "Talk through major expenses and pivots ahead of time, and do not expect them to sit still for long.",
+      "sep": {
+        "kieu": "disruptive leaders who shake up old habits and reorganize teams quickly",
+        "song": "Stay flexible on methods while sharpening a signature skill that keeps you indispensable."
+      }
+    }
+  },
+  "tac_dong": {
+    "ban_voi_ho": {
+      "Lộc": "You naturally bring warmth, opportunity, or practical lift to {goi}.",
+      "Quyền": "You tend to step in decisively and set high bars for {goi}; it gets things done, though they can occasionally feel steered.",
+      "Khoa": "You often advocate for {goi}, protect their reputation, and offer steady guidance.",
+      "Kỵ": "You care so intensely about {goi} that worry can slip into holding on too tightly, creating unintended pressure."
+    },
+    "ho_voi_ban": {
+      "Lộc": "{Goi} can often bring ease, goodwill, or timely openings into your life.",
+      "Quyền": "{Goi} can carry a strong voice in your life, nudging you to act and decide.",
+      "Khoa": "{Goi} can boost your standing and clarify your path — worth consulting when you feel torn.",
+      "Kỵ": "{Goi} may weigh heavily on your mind, often pulling your choices around their needs."
+    },
+    "khong": "No single overpowering pull dominates between you and {goi}; you influence each other in a balanced, everyday way.",
+    "sep_viec": {
+      "Lộc": "Managers tend to steer strong assignments and fresh opportunities your way.",
+      "Quyền": "Managers hand you weighty projects along with real authority—demanding, yet great for sharpening your craft.",
+      "Khoa": "Managers often vouch for your reputation and back your credibility.",
+      "Kỵ": "Your work can draw extra scrutiny or bottlenecks from above—keep key agreements documented.",
+      "ban_Lộc": "Your output consistently creates visible value for leadership, making you someone they want to keep.",
+      "ban_Quyền": "You frequently end up carrying the heaviest operational load for your manager.",
+      "ban_Khoa": "Your solid execution reflects well on leadership and strengthens their standing.",
+      "ban_Kỵ": "You can absorb so much of a manager's workload that burnout creeps in—state your bandwidth clearly."
+    }
+  },
+  "sao_nghe": {
+    "Tử Vi": {
+      "viec": "leading teams, coordinating big systems, and carrying final ownership",
+      "nganh": [
+        "executive management and operations",
+        "public leadership and governance",
+        "large enterprises and institutions"
+      ]
+    },
+    "Thiên Cơ": {
+      "viec": "analyzing systems, designing plans, and solving shifting puzzles",
+      "nganh": [
+        "strategy, analytics, and planning",
+        "technology and engineering",
+        "consulting and education"
+      ]
+    },
+    "Thái Dương": {
+      "viec": "visible public-facing roles that serve a broader community",
+      "nganh": [
+        "teaching, media, and communications",
+        "public service and civic organizations",
+        "healthcare and diplomacy"
+      ]
+    },
+    "Vũ Khúc": {
+      "viec": "decisive, results-focused roles tied directly to resources and execution",
+      "nganh": [
+        "finance, accounting, and banking",
+        "commerce and business operations",
+        "mechanical and industrial engineering"
+      ]
+    },
+    "Thiên Đồng": {
+      "viec": "people-centered service in a steady, collegial environment",
+      "nganh": [
+        "hospitality and client care",
+        "early education and mentoring",
+        "food, travel, and lifestyle"
+      ]
+    },
+    "Liêm Trinh": {
+      "viec": "high-standards work calling for discipline, judgment, and sharp eyes",
+      "nganh": [
+        "law, compliance, and auditing",
+        "electrical and precision technology",
+        "design and performing arts"
+      ]
+    },
+    "Thiên Phủ": {
+      "viec": "safeguarding, organizing, and steadily growing established assets",
+      "nganh": [
+        "asset management and treasury",
+        "banking and real estate",
+        "administration and core operations"
+      ]
+    },
+    "Thái Âm": {
+      "viec": "patient, detail-oriented work that rewards craft and quiet depth",
+      "nganh": [
+        "finance and real estate",
+        "aesthetics, design, and writing",
+        "healthcare and restorative care"
+      ]
+    },
+    "Tham Lang": {
+      "viec": "relationship-driven roles combining persuasion, versatility, and flair",
+      "nganh": [
+        "sales, business development, and commerce",
+        "entertainment and public relations",
+        "hospitality, food, and beauty"
+      ]
+    },
+    "Cự Môn": {
+      "viec": "work powered by clear language, questioning, and persuasion",
+      "nganh": [
+        "law and advisory services",
+        "teaching and corporate training",
+        "sales, media, and research"
+      ]
+    },
+    "Thiên Tướng": {
+      "viec": "coordinating teams, advising leaders, and keeping operations fair and smooth",
+      "nganh": [
+        "human resources and operations",
+        "legal affairs and chief-of-staff roles",
+        "client experience and fashion"
+      ]
+    },
+    "Thiên Lương": {
+      "viec": "protecting, healing, advising, and upholding trusted standards",
+      "nganh": [
+        "medicine and pharmacy",
+        "education and social work",
+        "insurance, consulting, and oversight"
+      ]
+    },
+    "Thất Sát": {
+      "viec": "high-stakes execution demanding courage, speed, and poise under pressure",
+      "nganh": [
+        "defense, security, and emergency response",
+        "heavy engineering and project leadership",
+        "startups and turnarounds"
+      ]
+    },
+    "Phá Quân": {
+      "viec": "pioneering new ventures, overhauling legacy systems, and breaking fresh ground",
+      "nganh": [
+        "startups and new-market launches",
+        "logistics, shipping, and trade",
+        "construction and bold creative work"
+      ]
+    }
+  },
+  "hanh_nganh": {
+    "Mộc": "education, publishing, timber and paper, agriculture, fashion, botanicals",
+    "Hoả": "energy and utilities, technology, media, culinary arts, beauty",
+    "Thổ": "real estate, construction, agribusiness, warehousing, administration",
+    "Kim": "finance and banking, engineering, jewelry, law, machinery",
+    "Thuỷ": "trade, logistics, travel, marine industries, hospitality, consulting"
+  },
+  "nghe_mau": {
+    "tl": "You fit best with {viec}. Closest matching fields: {nganh}.",
+    "tl_muon": "Your strongest career fit rarely shows up on day one—it often clicks after one or two pivots. Your closest match is {viec}; fields worth testing: {nganh}.",
+    "tl_khong": "Your chart stays open rather than locking you into one narrow track: you can thrive across several lanes, shaped strongly by the environments you choose early on.",
+    "them_menh": "Your personal temperament also shines in {viec}, so roles blending both strengths will feel most natural.",
+    "hanh": "Looking at the Five Elements across your Life, Career, and Wealth sectors, {hanh}-aligned industries ({nganh}) stand out most strongly for you."
+  },
+  "tin_hieu": {
+    "tinh_cam": {
+      "loc": {
+        "y": "partnership tends to lift your material stability and bring shared ease",
+        "lam": "Plan finances and major household goals together—shared teamwork turns goodwill into lasting security."
+      },
+      "quyen": {
+        "y": "one partner naturally takes the lead on big decisions",
+        "lam": "Divide decision lanes clearly: own your separate domains and check in together on shared ones."
+      },
+      "khoa": {
+        "y": "mutual respect makes it easier to repair misunderstandings gracefully",
+        "lam": "Keep saying 'thank you' and 'I'm sorry' out loud—that simple habit is your relationship's greatest asset."
+      },
+      "cat": {
+        "y": "supportive people and both families help steady the bond",
+        "lam": "Nurture goodwill with both families; during tense patches, a calm voice from elders can bridge the gap quickly."
+      },
+      "sang": {
+        "y": "your partner brings clear, dependable strengths you can count on",
+        "lam": "Tell your partner specifically what you admire in them—appreciated strengths grow even steadier."
+      },
+      "ky": {
+        "y": "unspoken expectations can quietly spark worry and misreads",
+        "lam": "Set aside one phone-free check-in each week, and agree to revisit heated moments within 24 hours."
+      },
+      "sat": {
+        "y": "sudden flare-ups or sharp words can cut into closeness",
+        "lam": "Keep a firm rule: no major decisions or ultimatums in the heat of anger—sleep on it first."
+      },
+      "ham": {
+        "y": "stress can pull your partner off-balance faster than usual",
+        "lam": "When they are overwhelmed, step back briefly and address the specific issue—never their character—once calm returns."
+      },
+      "cham": {
+        "y": "lasting commitment tends to ripen later after early detours",
+        "lam": "Never rush into marriage to hit an age milestone—date long enough to watch how you both handle a real disagreement and a tight budget."
+      },
+      "co_qua": {
+        "y": "moments of quiet distance can surface even inside a committed relationship",
+        "lam": "Protect one simple recurring ritual together—even shared dinners—so you never drift into separate worlds."
+      },
+      "dao": {
+        "y": "strong personal magnetism draws plenty of outside attention",
+        "lam": "Keep crisp, transparent boundaries with outsiders from day one: if you would hesitate to tell your partner, skip it."
+      }
+    },
+    "su_nghiep": {
+      "loc": {
+        "y": "work flows to you steadily and translates well into income",
+        "lam": "Say yes to stretch assignments slightly above your comfort zone—that is where your career momentum compounds."
+      },
+      "quyen": {
+        "y": "you carry natural ownership and step comfortably into decision-making seats",
+        "lam": "Clarify your authority in writing when taking on a role—real ownership brings out your sharpest performance."
+      },
+      "khoa": {
+        "y": "professional credibility opens doors and builds instant trust",
+        "lam": "Publish, teach, or share your craft publicly—reputation is your strongest magnet for better work."
+      },
+      "cat": {
+        "y": "mentors and helpful colleagues tend to appear along the way",
+        "lam": "Stay in touch with an experienced mentor and do not hesitate to ask thoughtful questions."
+      },
+      "sang": {
+        "y": "your core career strengths have clear room to shine",
+        "lam": "Choose roles that use your signature strengths every day, even if the starting title or pay is slightly smaller."
+      },
+      "ky": {
+        "y": "work stress follows you home easily and lingers in your head",
+        "lam": "Pick three must-finish priorities each day, jot tomorrow's first step before closing your laptop, and truly log off."
+      },
+      "sat": {
+        "y": "sudden crunch times, friction, or shifting scopes pop up often",
+        "lam": "Build a one-third time buffer into tight plans and confirm tense exchanges cleanly in writing."
+      },
+      "ham": {
+        "y": "heavy pressure can push you away from your real strengths",
+        "lam": "When stress spikes, slow down one beat and bounce the call off a neutral sounding board."
+      },
+      "cham": {
+        "y": "career stride arrives later, often after a couple of thoughtful pivots",
+        "lam": "Stop measuring your timeline against peers—make sure every move leaves you with a portable skill."
+      },
+      "co_qua": {
+        "y": "you frequently end up carrying tough projects solo",
+        "lam": "Delegate proactively and share status updates early instead of waiting until you are stretched thin."
+      },
+      "ma": {
+        "y": "mobility, travel, and fresh markets unlock stronger growth",
+        "lam": "Say yes to cross-city projects, travel, or new territories—your best openings rarely sit in one fixed chair."
+      }
+    },
+    "tien_bac": {
+      "loc": {
+        "y": "fresh earning opportunities surface naturally",
+        "lam": "Whenever extra income lands, move a fixed slice straight into an untouched savings account."
+      },
+      "quyen": {
+        "y": "you thrive when you keep direct control over your financial choices",
+        "lam": "Track your own books closely—never hand over blind control of your finances, even to people you trust."
+      },
+      "khoa": {
+        "y": "income grows through skill, credentials, and a trusted name",
+        "lam": "Keep your word on every small commitment—your reputation is your top income engine."
+      },
+      "cat": {
+        "y": "helpful contacts and referrals frequently open financial doors",
+        "lam": "Express gratitude and share credit generously—your strongest deals travel through relationships."
+      },
+      "sang": {
+        "y": "your earning style aligns naturally with your strengths",
+        "lam": "Master one primary income engine thoroughly before branching into side bets."
+      },
+      "ky": {
+        "y": "money anxiety can nudge you into choices driven by fear of running short",
+        "lam": "Keep a clean monthly cash-flow sheet so real numbers replace guesswork."
+      },
+      "sat": {
+        "y": "cash flow can swing sharply, leaking through rush or favors",
+        "lam": "Pause 72 hours before any purchase larger than a month's pay, and put every loan in writing."
+      },
+      "ham": {
+        "y": "feeling financially pinched can tempt you into mismatched shortcuts",
+        "lam": "When money feels tight, consult a seasoned advisor before jumping into unfamiliar pitches—walk away from outsized return promises."
+      },
+      "cham": {
+        "y": "wealth compounds steadily step by step rather than overnight",
+        "lam": "Save consistently every month, even in modest amounts—your wealth is built through steady compounding."
+      },
+      "co_qua": {
+        "y": "financial responsibility rests squarely on your own shoulders",
+        "lam": "Build a six-month emergency fund before taking on big commitments."
+      }
+    },
+    "gia_dinh": {
+      "loc": {
+        "y": "family ties bring genuine warmth and practical support",
+        "lam": "Protect regular family meals and visits—your household's strength lives in staying connected."
+      },
+      "quyen": {
+        "y": "a strong voice naturally steers decisions at home",
+        "lam": "Discuss shared family calls together so no single person carries the full weight alone."
+      },
+      "khoa": {
+        "y": "family values run strong, with wise elders you can consult",
+        "lam": "Ask elders for their perspective on big milestones—they often spot angles you have not considered."
+      },
+      "cat": {
+        "y": "family members show up reliably when it matters",
+        "lam": "Speak up early when you need support, and show up promptly when family calls."
+      },
+      "sang": {
+        "y": "loved ones bring clear, dependable qualities you can rely on",
+        "lam": "Voice appreciation openly at home—gratitude spoken aloud keeps warmth alive."
+      },
+      "ky": {
+        "y": "family responsibilities can weigh heavily on your mind",
+        "lam": "Divide household and caregiving duties clearly: fulfill your share wholeheartedly without absorbing everyone else's."
+      },
+      "sat": {
+        "y": "voices can rise quickly at home around sudden stress",
+        "lam": "Keep family money agreements written down, and pause heated arguments to resume the next day."
+      },
+      "ham": {
+        "y": "relatives can react sharply when under strain",
+        "lam": "Skip debating logic during a family flare-up—wait for calm, then focus on concrete next steps."
+      },
+      "cham": {
+        "y": "closeness with family deepens gradually or across physical distance",
+        "lam": "If you live far apart, keep a simple regular call schedule—brief, consistent check-ins keep bonds warm."
+      },
+      "co_qua": {
+        "y": "you can occasionally feel solitary even inside a full house",
+        "lam": "Confide honestly in one trusted family member instead of carrying everything silently."
+      }
+    },
+    "quan_he": {
+      "loc": {
+        "y": "stepping out opens doors and brings generous introductions",
+        "lam": "Stay socially active—many of your best breaks arrive through fresh connections."
+      },
+      "quyen": {
+        "y": "your voice carries natural weight in groups",
+        "lam": "Step into organizing roles when groups stall—your leadership helps teams move faster."
+      },
+      "khoa": {
+        "y": "outsiders respect your name and track record",
+        "lam": "Follow through on small promises—a solid reputation opens doors before you even knock."
+      },
+      "cat": {
+        "y": "loyal friends and timely allies appear when needed",
+        "lam": "Invest regularly in your few closest friendships and return favors warmly."
+      },
+      "sang": {
+        "y": "capable, high-caliber people gather in your orbit",
+        "lam": "Collaborate with people stronger than you in complementary skills—you absorb lessons fast."
+      },
+      "ky": {
+        "y": "outside obligations or friends' troubles can drain your peace of mind",
+        "lam": "Help within comfortable limits, and keep money boundaries with friends crystal clear from day one."
+      },
+      "sat": {
+        "y": "social friction or sharp exchanges can flare up unexpectedly",
+        "lam": "Put shared commitments in writing and resist firing back immediately at provocations."
+      },
+      "ham": {
+        "y": "fair-weather contacts can shift quickly once money or status enters the picture",
+        "lam": "Test reliability on small collaborations before trusting anyone with major stakes."
+      },
+      "cham": {
+        "y": "lasting friendships mature later after early circles shift",
+        "lam": "When a group drifts apart, stay close to the one or two people of real integrity—they often become lifelong allies."
+      },
+      "co_qua": {
+        "y": "your inner circle is small and self-reliant",
+        "lam": "Prioritize depth over headcount—a small circle sharing genuine interests is plenty."
+      },
+      "ma": {
+        "y": "fresh cities, travel, and new circles energize you",
+        "lam": "Say yes to opportunities in new settings—you flourish more in dynamic environments than stagnant ones."
+      }
+    }
+  },
+  "mac_dinh": {
+    "phat_huy": {
+      "tinh_cam": "Protect your steady habit: carve out one dedicated stretch each week just for the two of you.",
+      "su_nghiep": "Pick one signature skill and deepen it every year—your career climbs through steady compounding.",
+      "tien_bac": "Keep one dependable primary income stream humming smoothly before layering on side ventures.",
+      "gia_dinh": "Protect regular meals and unhurried time together—family harmony lasts when everyone still gathers at the table.",
+      "quan_he": "Tend a few long-standing friendships deeply rather than chasing a crowded contact list."
+    },
+    "can_sua": {
+      "tinh_cam": "No major snag stands out—just avoid taking steady peace for granted.",
+      "su_nghiep": "No major snag stands out—just avoid coasting too long in one comfortable seat.",
+      "tien_bac": "No major snag stands out—just stay disciplined when cash feels abundant.",
+      "gia_dinh": "No major snag stands out—just make sure you show up for the milestones that matter.",
+      "quan_he": "No major snag stands out—just pace trust carefully with brand-new acquaintances."
+    }
+  },
+  "canh_bao": {
+    "nam": "{nam}: take a measured pace in {mang}; postpone major leaps here to a smoother year if you can.",
+    "nam_thuan": "{nam}: a supportive window for {mang}—ideal for moving important plans forward.",
+    "hai_lan_do": "Your chart calls for extra care early in marriage: avoid rushing into commitment young, hastily, or under family pressure.",
+    "muon_moi_ben": "Avoid marrying before you have weathered at least one real challenge side by side.",
+    "phia_ban": "You carry strong personal magnetism: long stretches apart or unresolved anger are when boundaries matter most.",
+    "phia_nguoi_ay": "Your partner naturally attracts outside interest: avoid prolonged separation or drifting into parallel lives.",
+    "ca_hai": "Both of you carry strong social appeal: clear, agreed-upon boundaries from the start keep trust rock-solid.",
+    "giu_kem": "Money can slip out faster than it comes in: avoid co-signing loans, acting as guarantor, or chasing outsized return pitches.",
+    "can_giay_to": "Going into business without clear written terms risks losing both money and a friendship.",
+    "thi_phi": "Outside gossip can flare up quickly: skip talking about people who are not in the room and never sign on someone else's behalf.",
+    "nen_o_gan": "Building far from home takes extra grit for your chart: if you relocate, keep a strong cash buffer and clear fallback plan.",
+    "it_duyen_gan": "Living long-term under the same roof with parents can spark daily friction—living nearby yet independently usually keeps warmth intact."
+  },
+  "dan_gian": {
+    "tinh_cam": [
+      {
+        "ma": "truoc_cuoi",
+        "loi": "Before a wedding, many Vietnamese families compare birth years, pick an auspicious date, and check the bride's Kim Lau year."
+      },
+      {
+        "ma": "cuoi_muon",
+        "loi": "When charts point to slower-ripening romance, elders traditionally suggest marrying after ages 28–30 for steadier footing."
+      },
+      {
+        "ma": "hai_le",
+        "loi": "Some families symbolically hold two ceremonies with the same partner—an intimate gathering followed by the main celebration—as a traditional nod to continuity."
+      },
+      {
+        "ma": "cau_duyen",
+        "loi": "Visiting a temple at Lunar New Year to wish for a good match is a warm cultural ritual—a quiet reminder to keep your heart open."
+      }
+    ],
+    "gia_dinh": [
+      {
+        "ma": "gio_chap",
+        "loi": "Lunar New Year and family memorials bring everyone back together; rotating hosting duties keeps any one household from feeling stretched."
+      },
+      {
+        "ma": "ban_khoan",
+        "loi": "In Vietnamese folk custom, when a young child is delicate or fussy, families sometimes perform a symbolic blessing at a temple or invite a warm-hearted godparent."
+      },
+      {
+        "ma": "cha_me_nuoi",
+        "loi": "When a child's chart shows strong independence from parents, folk custom sometimes invites trusted family friends as honorary godparents."
+      }
+    ],
+    "su_nghiep": [
+      {
+        "ma": "ngay_tot",
+        "loi": "For starting a new role, opening a business, or signing a major agreement, many people check an auspicious date and hour."
+      },
+      {
+        "ma": "ban_lam_viec",
+        "loi": "Orienting your work desk toward one of your four supportive Eight Mansions directions is a classic traditional touch."
+      },
+      {
+        "ma": "gio_to",
+        "loi": "Longtime craftspeople often observe an annual guild commemoration day as a quiet moment to honor and sharpen their craft."
+      }
+    ],
+    "tien_bac": [
+      {
+        "ma": "than_tai",
+        "loi": "Many shopkeepers observe the 10th day of the first lunar month (Wealth God Day) along with simple monthly gratitude rituals."
+      },
+      {
+        "ma": "xong_dat",
+        "loi": "At Lunar New Year, families often invite a compatible friend or relative as the year's first visitor (xong dat) to open the season warmly."
+      },
+      {
+        "ma": "dang_sao",
+        "loi": "During demanding zodiac years, folk custom advises against lending large sums or launching risky bets, and some families hold a simple New Year peace blessing."
+      }
+    ],
+    "quan_he": [
+      {
+        "ma": "xuat_hanh",
+        "loi": "Before major trips—or on the first outing of Lunar New Year—many travelers check auspicious departure directions and hours."
+      },
+      {
+        "ma": "cau_an",
+        "loi": "When gossip swirls, old proverbs remind us that one moment of restraint spares nine headaches—and a quiet New Year peace visit helps reset the mind."
+      }
+    ]
+  },
+  "cau": {
+    "tinh_cam": [
+      {
+        "ma": "hanh_phuc",
+        "cau": "Will my marriage be happy?"
+      },
+      {
+        "ma": "nguoi_ay",
+        "cau": "What is my life partner like?"
+      },
+      {
+        "ma": "ben",
+        "cau": "Does my chart favor one lasting marriage or a bumpier path?"
+      },
+      {
+        "ma": "nguoi_thu_ba",
+        "cau": "Is outside interference or infidelity a concern?"
+      },
+      {
+        "ma": "som_muon",
+        "cau": "Does love flow smoothly, and is earlier or later marriage better for me?"
+      }
+    ],
+    "gia_dinh": [
+      {
+        "ma": "cha_me",
+        "cau": "How close is my bond with my parents, and what should I watch for?"
+      },
+      {
+        "ma": "con_cai",
+        "cau": "What does my chart say about children?"
+      },
+      {
+        "ma": "anh_em",
+        "cau": "Can my siblings and I count on each other?"
+      },
+      {
+        "ma": "tac_dong_nha",
+        "cau": "How does my energy affect my household?"
+      }
+    ],
+    "su_nghiep": [
+      {
+        "ma": "nghe_hop",
+        "cau": "What careers fit me best?"
+      },
+      {
+        "ma": "chu_hay_cong",
+        "cau": "Am I better off running my own business or working in a company?"
+      },
+      {
+        "ma": "trai_nghe",
+        "cau": "What if I work outside my original field of study?"
+      },
+      {
+        "ma": "hoc_hanh",
+        "cau": "What does my chart show about education and credentials?"
+      },
+      {
+        "ma": "sep",
+        "cau": "What kind of managers do I encounter, and who brings out my best?"
+      },
+      {
+        "ma": "dong_nghiep",
+        "cau": "How do I get along with colleagues and direct reports?"
+      },
+      {
+        "ma": "di_xa",
+        "cau": "Should I relocate or build my career away from home?"
+      },
+      {
+        "ma": "trac_tro",
+        "cau": "Are career rough patches ahead, and when?"
+      }
+    ],
+    "tien_bac": [
+      {
+        "ma": "kiem_bang_gi",
+        "cau": "What is my most natural way to earn money?"
+      },
+      {
+        "ma": "giu_tien",
+        "cau": "Am I good at holding on to money?"
+      },
+      {
+        "ma": "cong_danh",
+        "cau": "What does my chart show about leadership titles and public standing?"
+      },
+      {
+        "ma": "kinh_doanh",
+        "cau": "Should I run a business or stick with steady salaried income?"
+      },
+      {
+        "ma": "giai_doan_kha",
+        "cau": "Which life chapters look strongest financially?"
+      },
+      {
+        "ma": "trac_tro",
+        "cau": "Are financial bumps ahead, and when?"
+      }
+    ],
+    "quan_he": [
+      {
+        "ma": "ban_be",
+        "cau": "Can I count on my friends?"
+      },
+      {
+        "ma": "quy_nhan",
+        "cau": "Do I have strong mentors and timely helpers?"
+      },
+      {
+        "ma": "lam_an_chung",
+        "cau": "Should I go into business with partners?"
+      },
+      {
+        "ma": "thi_phi",
+        "cau": "Am I prone to gossip or workplace politics?"
+      }
+    ]
+  },
+  "tra_loi": {
+    "hanh_phuc": {
+      "thuan": {
+        "tl": "Yes. Your Spouse Palace sits on supportive ground—marriage can be a steady, dependable anchor for you.",
+        "gt": "What keeps it thriving is continuing to share everyday goals and honest conversation."
+      },
+      "can_bang": {
+        "tl": "Steady with normal give-and-take: calm stretches mixed with seasons that ask for active care. Daily habits decide how warm it feels.",
+        "gt": "Your chart guarantees neither effortless bliss nor breakdown—the deciding factor is how you speak to each other every day."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: relationships ask more deliberate care on your chart than other lanes. Marriage settles best when you invest steady attention.",
+        "gt": "Demanding never means hopeless. Knowing where friction gathers leads you to choose a partner more thoughtfully and build wiser home habits."
+      }
+    },
+    "ben": {
+      "mot_moi_ben": {
+        "tl": "Your chart sits in the lasting-bond group: few signs of disruption, favoring a steady partnership for the long haul.",
+        "gt": "Just avoid taking peace for granted—the chart sets a warm foundation, and everyday care sustains it."
+      },
+      "ben_neu_vun": {
+        "tl": "Generally one enduring bond, though one or two stormy chapters will ask both of you to pull together.",
+        "gt": "Signs of rupture are light; the main habit to watch is letting cold silence drag on after disagreements."
+      },
+      "muon_moi_ben": {
+        "tl": "Speaking plainly: rushing into marriage early invites bumps, while marrying with maturity brings lasting steadiness.",
+        "gt": "Early romances often serve as growing chapters; the partner who arrives once you know yourself clearly is the one who stays."
+      },
+      "hai_lan_do": {
+        "tl": "Speaking plainly as classical masters read it: your chart carries a pattern linked with early relationship strain, especially if marrying young or under rush.",
+        "gt": "People with this exact chart who marry once grounded, stay open to an age gap, and keep communication honest build lifelong marriages."
+      }
+    },
+    "nguoi_thu_ba": {
+      "it_dau_hieu": {
+        "tl": "Low risk. Your chart shows little sign of third-party disruption from either you or your partner.",
+        "gt": "If distance ever invites temptation, it usually comes from prolonged separation rather than temperament."
+      },
+      "phia_ban": {
+        "tl": "Watch your own side: you carry strong Peach Blossom charm, draw attention effortlessly, and can be soft-hearted.",
+        "gt": "That warmth is a gift socially—inside marriage, clear personal boundaries keep it from becoming a snare."
+      },
+      "phia_nguoi_ay": {
+        "tl": "Watch your partner's side: they are likely engaging and widely admired, which can invite outside interest.",
+        "gt": "That does not mean disloyalty—it simply favors staying close, avoiding long stretches apart, and agreeing on clear boundaries."
+      },
+      "ca_hai": {
+        "tl": "Watch both sides: both you and your partner naturally draw outside attention, making clear trust rules essential.",
+        "gt": "Shared charm sparks lively romance early on; living together smoothly depends on transparent, mutual ground rules."
+      }
+    },
+    "som_muon": {
+      "som_thuan": {
+        "tl": "Smooth sailing. Romance unfolds naturally, so marrying earlier or later can both work well.",
+        "gt": "No need to hold back arbitrarily—when the right match and family readiness line up, move forward confidently."
+      },
+      "muon_thi_ben": {
+        "tl": "A few early bumps. You tend to thrive marrying slightly later than peers, once your career and rhythm feel settled.",
+        "gt": "Early relationships teach you what genuinely fits—treat them as wisdom gained, not wasted time."
+      },
+      "lan_dan": {
+        "tl": "Expect a few detours. Love takes several turns before settling, which strongly favors marrying with maturity.",
+        "gt": "Detours rarely mean a lack of love—they usually come from meeting the right kind of person at the wrong timing."
+      }
+    },
+    "cha_me": {
+      "thuan": {
+        "tl": "Close and supportive. Your parents serve as a genuine anchor—both in values and during tough stretches.",
+        "gt": "Consult them on major choices and show up warmly when they need you."
+      },
+      "can_bang": {
+        "tl": "Deep affection with occasional clashes of opinion. Staying close helps, yet both sides benefit from healthy breathing room.",
+        "gt": "You and your parents align well on actions—friction mostly shows up in tone and delivery."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: your chart favors loving parents from a comfortable distance—either leaving home early or clashing when living too close.",
+        "gt": "Warm distance beats tense closeness; show steady care through consistent visits and support rather than sharing one roof."
+      }
+    },
+    "con_cai": {
+      "thuan": {
+        "tl": "A warm, supportive outlook: children bring deep joy and grow into a genuine source of comfort later in life.",
+        "gt": "You click naturally—just give them room to grow into their own people."
+      },
+      "can_bang": {
+        "tl": "Balanced: parenting has demanding stretches that test patience, yet your children grow up grounded and decent.",
+        "gt": "Understanding deepens steadily—the older they get, the closer you feel."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: this lane calls for extra patience—children may arrive later or require more hands-on effort and worry.",
+        "gt": "Family planning always belongs to you, your partner, and your doctor; the chart simply reflects that parenting takes deliberate devotion here."
+      }
+    },
+    "anh_em": {
+      "thuan": {
+        "tl": "Dependable. Siblings are a real source of practical backing when life calls for it.",
+        "gt": "Keep money matters transparent and fair so affection stays effortless."
+      },
+      "can_bang": {
+        "tl": "Independent yet caring: each person handles their own lane without leaning heavily day to day.",
+        "gt": "You show up for big moments while giving each other space in everyday life."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: expect limited practical backing—siblings may live far off or walk very different paths, leaving you self-reliant.",
+        "gt": "Avoid tying finances together; keep the relationship light, warm, and centered on family gatherings."
+      }
+    },
+    "tac_dong_nha": {
+      "co": {
+        "tl": "Yes.",
+        "gt": ""
+      },
+      "khong": {
+        "tl": "You do not exert an overpowering pull on relatives: everyone lives comfortably at their own pace with balanced give-and-take.",
+        "gt": "The upside is you rarely burden anyone; the nudge is to reach out proactively so loved ones feel your warmth."
+      }
+    },
+    "chu_hay_cong": {
+      "lam_chu": {
+        "tl": "You are built for ownership—or at least leading your own domain with real decision-making authority.",
+        "gt": "Long stretches under tight micromanagement drain you. If you are not ready to launch solo, pick roles with clear autonomy."
+      },
+      "chuyen_mon": {
+        "tl": "You shine brightest as a deep specialist rather than a pure business manager—earning through distinctive craft.",
+        "gt": "You can absolutely go independent once your reputation is established, thriving as a solo expert or boutique practice."
+      },
+      "to_chuc": {
+        "tl": "You thrive inside a stable organization with clear progression rather than carrying solo entrepreneurial risk.",
+        "gt": "Shouldering all business risk alone is not your sweet spot; if you do launch a venture, bring on a strong co-founder."
+      }
+    },
+    "trai_nghe": {
+      "thuan": {
+        "tl": "You can still hold your own outside your original field because your career foundation is sturdy—it simply takes a bit longer to climb.",
+        "gt": "Whatever role you take, weave {viec} into your daily scope; that is your real edge."
+      },
+      "can_bang": {
+        "tl": "You can get by outside your natural fit, though boredom and job-hopping creep in fast unless at least part of the job plays to your strengths.",
+        "gt": "No need to quit abruptly—start adding {viec} into your current role."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: working far outside your natural strengths drains this chart quickly. Choosing the right lane matters deeply here.",
+        "gt": "If you feel mismatched now, avoid burning bridges overnight—upskill steadily and pivot toward roles featuring {viec}."
+      }
+    },
+    "hoc_hanh": {
+      "sang": {
+        "tl": "Bright academic momentum: exams, degrees, and formal credentials work strongly in your favor and lift your career.",
+        "gt": "Investing in advanced study or respected certifications pays back directly in standing and opportunity."
+      },
+      "vua": {
+        "tl": "Solid through steady persistence: you may not breeze through overnight, yet what you learn sticks permanently.",
+        "gt": "Focus on fewer subjects mastered deeply—one well-chosen credential in your core field goes a long way."
+      },
+      "it": {
+        "tl": "You learn far faster by doing than sitting in lectures: paper credentials matter less than real-world mastery.",
+        "gt": "Never let diplomas shake your confidence—apprenticeships, hands-on craft, and learning from seasoned practitioners are your winning track."
+      }
+    },
+    "sep": {
+      "thuan": {
+        "tl": "Strong alignment with leadership: you frequently encounter managers willing to mentor you and open doors.",
+        "gt": "Keep them updated consistently and raise your hand for tough work—they back people who show initiative."
+      },
+      "can_bang": {
+        "tl": "Straightforward and merit-based: deliver solid work and things stay smooth, without expecting special favors.",
+        "gt": "Your advancement rides on visible results more than office politics."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: friction with bosses shows up easily—demanding managers or frequent clashes over methods.",
+        "gt": "When job-hunting, vet your direct manager even before the salary—and always pair pushback with a concrete solution."
+      }
+    },
+    "dong_nghiep": {
+      "thuan": {
+        "tl": "Your team is a real asset: you attract trustworthy colleagues and direct reports willing to rally behind you.",
+        "gt": "Tackle ambitious goals with a team—you move modestly alone, and remarkably fast with strong teammates."
+      },
+      "can_bang": {
+        "tl": "Cordial and workable: easy to collaborate day to day, though only a few will stick through heavy weather.",
+        "gt": "Keep workplace expectations fair and crisp rather than banking on personal closeness."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: this is an easy spot to feel shortchanged—teammates who pull back under pressure or office gossip.",
+        "gt": "Own the critical pieces of key projects, document handoffs, and vet collaborators on small tasks first."
+      }
+    },
+    "di_xa": {
+      "hop_di_xa": {
+        "tl": "Yes. Stepping away from familiar turf or relocating often unlocks stronger growth and better backing.",
+        "gt": "Fresh cities tend to bring helpful contacts—say yes to travel, assignments abroad, or a well-planned move."
+      },
+      "o_gan_di_duoc": {
+        "tl": "Either works: geography does not make or break your progress.",
+        "gt": "Decide based on the actual job and family fit—your chart neither pushes you away nor holds you back."
+      },
+      "nen_o_gan": {
+        "tl": "Speaking plainly: staying closer to your home base runs smoother. Starting from scratch far away tends to bring extra uphill climbs.",
+        "gt": "If a move is necessary, pick a place where you already know trusted people and carry a solid emergency buffer."
+      }
+    },
+    "trac_tro": {
+      "it": {
+        "tl": "No major roadblocks stand out in this area over the next ten years.",
+        "gt": "Momentum looks steady—keep your good habits sharp and avoid complacency."
+      },
+      "co": {
+        "tl": "Yes. Main snag to watch: {y}.",
+        "gt": ""
+      }
+    },
+    "giu_tien": {
+      "giu_tot": {
+        "tl": "Yes—you hold on to wealth well. Earnings tend to stick and grow into lasting reserves.",
+        "gt": "Gradually channel surplus cash into durable long-term assets like property or diversified long-horizon funds."
+      },
+      "giu_vua": {
+        "tl": "Moderately well: bills stay covered, yet meaningful surplus only builds with a deliberate system.",
+        "gt": "Automate savings the day income arrives—waiting to save what is left at month's end rarely leaves much."
+      },
+      "giu_kem": {
+        "tl": "Speaking plainly: you earn far better than you retain. Cash leaks easily through generosity, impulse, or sudden expenses.",
+        "gt": "Use a built-in guardrail: locked term savings, automatic transfers, or jointly reviewed assets."
+      }
+    },
+    "cong_danh": {
+      "co_chuc": {
+        "tl": "Strong leadership track: you naturally draw formal responsibility and executive authority.",
+        "gt": "Lean into management paths—stepping up for ownership early accelerates your climb."
+      },
+      "co_tieng": {
+        "tl": "Reputation outweighs titles here: people know and respect you for standout craft.",
+        "gt": "Build a distinctive professional name—formal titles, if you want them, follow mastery."
+      },
+      "thuc_luc": {
+        "tl": "Speaking plainly: formal status is not your main arena. Practical capability and real income serve you far better than chasing titles.",
+        "gt": "Skip status games and put your energy into work that produces tangible results and strong earnings."
+      }
+    },
+    "kinh_doanh": {
+      "hop_kinh_doanh": {
+        "tl": "Entrepreneurship fits you well: you have the nerve to decide and earn in direct proportion to your drive.",
+        "gt": "Start in a market you already know with capital you can afford to risk. This is not financial advice—ground every move in real numbers."
+      },
+      "luong_cong_them": {
+        "tl": "Your sweet spot is keeping a steady main role while building a skill-based side stream.",
+        "gt": "Keep your salary intact until the side income reliably reaches at least half your paycheck. This is not financial advice."
+      },
+      "luong_on_dinh": {
+        "tl": "Speaking plainly: steady salaried work protects you far better. High-stakes ventures or big speculative bets carry sharp downside here.",
+        "gt": "Grow wealth slowly and steadily. This is not financial advice—consult a qualified professional before committing major capital."
+      }
+    },
+    "giai_doan_kha": {
+      "co": {
+        "tl": "Your strongest financial chapters are active now or ahead: {ds}.",
+        "gt": "Plan major career pushes and long-term asset building around these windows."
+      },
+      "deu": {
+        "tl": "No single dramatic spike stands out—your finances grow steadily, step by step.",
+        "gt": "With an even curve like this, consistent saving beats waiting for a lucky break every time."
+      }
+    },
+    "ban_be": {
+      "thuan": {
+        "tl": "Yes. You attract loyal, long-term friends who genuinely show up when it counts.",
+        "gt": "Cherish your core longtime friends—they are one of your greatest strengths."
+      },
+      "can_bang": {
+        "tl": "Selectively: wide circle of acquaintances, smaller core of true confidants.",
+        "gt": "Share sensitive personal or financial matters only with the one or two friends who have proven their loyalty."
+      },
+      "can_chu_dong": {
+        "tl": "Speaking plainly: friendships can easily turn lopsided or draining—this lane calls for healthy caution.",
+        "gt": "Help within your means, never co-sign, and never lend money you cannot comfortably afford to lose."
+      }
+    },
+    "quy_nhan": {
+      "nhieu": {
+        "tl": "Yes—abundantly. Timely mentors and helpers appear across multiple chapters, {ai}.",
+        "gt": "Helpful people step in fastest when you speak up clearly about what you are working toward."
+      },
+      "co": {
+        "tl": "Yes—real support arrives right when needed, {ai}.",
+        "gt": "Your true backers may be few, yet they are genuine—repay their goodwill whenever you can."
+      },
+      "tu_luc": {
+        "tl": "Speaking plainly: you are strongly self-made. Ready-made shortcuts are rare—most of what you build comes from your own grit.",
+        "gt": "The upside is complete independence with no strings attached; seek out mentors proactively rather than waiting for them to appear."
+      }
+    },
+    "lam_an_chung": {
+      "hop_tac_duoc": {
+        "tl": "Yes. Well-matched partnerships help your projects scale much faster than going solo.",
+        "gt": "Still put every term in writing upfront to protect the friendship—a chart never replaces proper due diligence."
+      },
+      "can_giay_to": {
+        "tl": "Workable—strictly with everything spelled out in writing: capital shares, profit splits, and exit terms.",
+        "gt": "Handshake promises are where trouble starts. Have a lawyer review any serious agreement."
+      },
+      "nen_tu_lam": {
+        "tl": "Speaking plainly: running things independently is safer than pooling capital. Co-owning ventures easily risks both cash and relationships.",
+        "gt": "When you need extra hands, hire or contract per project rather than tying up long-term equity."
+      }
+    },
+    "thi_phi": {
+      "it": {
+        "tl": "Minimal. Outside gossip rarely sticks to you, and people generally speak well of your work.",
+        "gt": "Simply keep your good habit of staying out of rumor mills."
+      },
+      "co": {
+        "tl": "Yes—visibility can attract whispers or petty friction, especially right as your momentum rises.",
+        "gt": "Skip trying to convince everyone; let clean documentation and steady results speak to the people who matter."
+      }
+    }
+  },
+  "nhan_tin_hieu": {
+    "do": "Supportive factor",
+    "vuong": "Friction point"
+  },
+  "nam_hy": "Favorable years for romance or commitment over the next decade: {ds}.",
+  "nam_cham": "Years best taken at a slower pace: {ds}.",
+  "nam_thuan": "Supportive years ahead: {ds}.",
+  "quy_nhan_ai": {
+    "lon": "often seniors, elders, or mentors",
+    "ngang": "often friends and peers",
+    "ca_hai": "both senior mentors and trusted peers"
+  },
+  "dong_mang": {
+    "thuan": "supportive momentum arrives",
+    "can_chu_dong": "pace yourself and postpone major leaps if possible",
+    "can_bang": "steady, even rhythm",
+    "hy": "warm openings for dating or commitment",
+    "quyen": "you hold stronger decision-making leverage",
+    "khoa": "goodwill and clear standing open doors",
+    "noi": "this area steps into focus during the year"
+  },
+  "net_them": {
+    "ky": "Unspoken concerns can linger between you and {goi}, sparking occasional misunderstandings.",
+    "loc": "Goodwill from {goi} often tips the scales in your favor.",
+    "sat": "Sparks can fly quickly here because both sides run passionate.",
+    "cham": "The bond may feel distant early on, growing far easier and warmer with time.",
+    "quyen": "{Goi} may often try to steer decisions on your behalf.",
+    "khoa": "{Goi} can often point the way and help safeguard your reputation.",
+    "cat": "A helpful intermediary often steps in to smooth things over here."
+  },
+  "the_quan_he": {
+    "con": {
+      "thuan": "A warm, close bond with your children: easy to guide early on and a genuine comfort in later years.",
+      "can_bang": "A balanced parent-child bond: deep care, with each life stage inviting a fresh way of talking together.",
+      "can_chu_dong": "Parenting asks for extra patience here: children may arrive later or demand deeper hands-on energy."
+    },
+    "anh_em": {
+      "thuan": "Your siblings are a dependable anchor—when rough patches hit, someone steps up.",
+      "can_bang": "Affectionate yet independent: each handles their own life and pitches in when truly needed.",
+      "can_chu_dong": "Practical backing from siblings is limited, and shared money or family chores can spark friction easily."
+    },
+    "sep": {
+      "thuan": "Leadership tends to notice and mentor you—you often land bosses willing to teach and promote.",
+      "can_bang": "Fair and performance-based: solid work earns respect without special favoritism.",
+      "can_chu_dong": "Management dynamics can run tense—heavy output with little credit or picky oversight."
+    },
+    "ban_be": {
+      "thuan": "Rich social goodwill: wide network, supportive colleagues, and friendships that endure.",
+      "can_bang": "Pleasant and practical day to day, though only a small core truly shows up in a crisis.",
+      "can_chu_dong": "Easy to give far more than you receive with peers—watch for one-sided favors and office whispers."
+    },
+    "nguoi_ngoai": {
+      "thuan": "Warm reception in the wider world: new contacts trust you quickly, travel brings allies, and clients or partners say yes easily.",
+      "can_bang": "Progress outside relies mainly on your own merit—few unfair roadblocks, few free passes.",
+      "can_chu_dong": "Expect picky outsiders, brisk competition, or shifting terms—keep outside dealings clear and documented."
+    }
+  }
+}

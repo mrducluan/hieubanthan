@@ -20,7 +20,7 @@ from typing import Callable
 
 from app import ngon_ngu
 from app.hoidap import chung, hieu_cau, mo_dau
-from app.kb import tuvi_luan_hoi_kb as kb_lh
+from app.kb import nap, tuvi_luan_hoi_kb as kb_lh
 
 CHUONG_5 = ("tinh_cam", "gia_dinh", "su_nghiep", "tien_bac", "quan_he")
 PHAI_MON = {"tuvi": "nam_phai_viet", "battu": "tu_binh"}
@@ -291,7 +291,11 @@ def gan_vao_hoi(
     dung_bc_khai: Callable[[], dict | None] | None = None,
 ) -> None:
     """Gắn `luan_hoi` (khi khớp 1 trong 27 câu) hoặc `doi_song_lien_ket` (khi có hộp chương đời sống) vào `kq` tại chỗ."""
-    if not ngon_ngu.la_viet() or not sinh or nguoi_than or sinh.get("gio_tam"):
+    co_ban_dich = ngon_ngu.la_viet() or (
+        nap.duong(kb_lh._TEP, ngon_ngu.hien_tai()).exists()
+        and (mo_dun != "battu" or nap.duong("battu_luan_hoi_kb.json", ngon_ngu.hien_tai()).exists())
+    )
+    if not co_ban_dich or not sinh or nguoi_than or sinh.get("gio_tam"):
         return
     if pl.get("xu_ly") in chung.DAC_BIET or kq.get("can_them"):
         return

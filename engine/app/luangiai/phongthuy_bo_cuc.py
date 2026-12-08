@@ -71,11 +71,13 @@ def chi_phi() -> dict[str, str]:
     return {k: L(f"pt.chi_phi.{k}", v) for k, v in CHI_PHI.items()}
 
 
-@ngon_ngu.theo_viet
 def duong_trang(ma: str) -> str:
     """Y5: đường dẫn trang kiến thức của dấu hiệu (`kb/trang_phongthuy.py`) — engine dựng, web chỉ hiện link."""
-    from app.kb import trang  # noqa: PLC0415
     from app.kb.trang_phongthuy import DUONG_CUM  # noqa: PLC0415
+    if not ngon_ngu.la_viet():
+        from app.kb import slug_en  # noqa: PLC0415
+        return f"{DUONG_CUM}/{slug_en.tinh('dau_hieu', ma)}"
+    from app.kb import trang  # noqa: PLC0415
     return f"{DUONG_CUM}/{trang._slug(kb.bo_tri(ma)['tieu_de'])}"
 
 

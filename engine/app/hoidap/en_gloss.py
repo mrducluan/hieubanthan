@@ -850,6 +850,33 @@ Y_DINH_CUM: dict[str, dict[str, str]] = {
         "nha_cua": "nha cua cua toi", "phap_ly": "kien tung cua toi", "ban_be": "ban be cua toi",
         "hau_van": "hau van cua toi", "ngu_hanh": "cung menh cua toi", "van_nam": "van han nam nay cua toi",
     },
+    "phongthuy": {
+        "huong_nha": "huong nha cua toi", "phong_ngu": "phong ngu giuong ngu", "bep": "bep nau huong bep",
+        "ban_tho": "ban tho", "ban_lam_viec": "ban lam viec", "nha_ve_sinh": "nha ve sinh",
+        "menh_quai": "menh quai cua toi", "van_nam": "huong xau nam nay",
+    },
+    "kinhdich": {
+        "su_nghiep": "cong viec cua toi", "tien_bac": "tien bac cua toi", "tinh_cam": "tinh cam cua toi",
+        "gia_dinh": "gia dinh cua toi", "hoc_hanh": "hoc hanh thi cu", "di_xa": "di xa chuyen di",
+        "phap_ly": "kien tung phap ly", "van_nam": "van han sap toi",
+    },
+    "thanso": {
+        "tinh_cach": "tinh cach duong doi cua toi", "su_nghiep": "cong viec nghe nghiep cua toi",
+        "tien_bac": "tien bac cua toi", "tinh_cam": "tinh cam hop doi cua toi",
+        "suc_khoe": "suc khoe nhip song cua toi", "van_nam": "nam ca nhan nam nay cua toi",
+    },
+    "tarot": {
+        "quyet_dinh": "co nen lam khong", "lua_chon": "nen chon duong nao", "tinh_cam": "tinh cam moi quan he",
+        "su_nghiep": "cong viec su nghiep", "tien_bac": "tien bac tai chinh", "hieu_minh": "diem manh bai hoc cua toi",
+    },
+    "nhan_tuong": {
+        "bo_vi": "bo vi khuon mat", "not_ruoi": "not ruoi tren mat", "luu_nien": "luu nien nam nay xem o dau",
+        "tinh_cach": "tuong mat tinh cach",
+    },
+    "co_van": {
+        "doi_viec": "doi viec", "khoi_nghiep": "khoi nghiep kinh doanh", "dau_tu": "dau tu mua nha",
+        "ket_hon": "ket hon tinh cam", "chuyen_nha": "chuyen nha di xa",
+    },
 }
 
 

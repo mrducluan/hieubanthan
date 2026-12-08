@@ -524,19 +524,76 @@ def tim(ngu_canh: dict, loai: str | tuple | list | None = None, hien_thi: str | 
     """Mục KB (hien_thi ≠ "khong") khớp lá số. `loai` / `hien_thi` lọc (một giá trị hoặc danh sách); `cung` = chỉ giữ
     mục có cung khớp thuộc danh sách. Mỗi mục là bản sao + `cung_khop` (theo thứ tự cung trên lá) + `lop_khop`; xếp mục
     cụ thể hơn lên trước (`do_cu_the`), hoà giữ thứ tự KB."""
+    from app.luangiai import doi_song_khuon as _kh  # noqa: PLC0415
+
     loai_ds, ht_ds = _ds(loai), _ds(hien_thi)
+    tat_ca = kb.tat_ca()
+    cung_map = ngu_canh.get("cung") or {}
+    dau_van_cung = tuple(
+        (
+            t,
+            cung_map[t].get("chi"),
+            cung_map[t].get("can"),
+            tuple((s["ten"], s.get("do_sang")) for s in (cung_map[t].get("chinh") or ())),
+            tuple(cung_map[t].get("phu") or ()),
+        )
+        for t in (ngu_canh.get("thu_tu") or ())
+        if t in cung_map
+    )
+    dau_van_hoa = tuple((x.get("hoa"), x.get("sao"), x.get("cung")) for x in (ngu_canh.get("tu_hoa") or ()))
+    lop_map = ngu_canh.get("lop") or {}
+    dau_van_lop = tuple(
+        (
+            k,
+            None if not lop_map.get(k) else (
+                lop_map[k].get("cung"),
+                lop_map[k].get("thu"),
+                tuple((x.get("hoa"), x.get("sao"), x.get("cung")) for x in (lop_map[k].get("tu_hoa") or ())),
+            ),
+        )
+        for k in ("dai_han", "luu_nien", "tieu_han")
+    )
+    khoa_luot = (
+        "yb.tim",
+        ngu_canh.get("nam"),
+        ngu_canh.get("tuoi_mu"),
+        ngu_canh.get("than"),
+        ngu_canh.get("gioi_tinh"),
+        tuple(ngu_canh.get("dai_han_ds") or ()),
+        dau_van_cung,
+        dau_van_hoa,
+        dau_van_lop,
+        tuple(loai_ds),
+        tuple(ht_ds),
+        tuple(cung) if cung is not None else None,
+    )
+
+    def _tinh_khop() -> list[tuple[int, int, str, list]]:
+        kq = []
+        for thu, m in enumerate(tat_ca):
+            if (loai_ds and m["loai"] not in loai_ds) or (ht_ds and m["hien_thi"] not in ht_ds):
+                continue
+            ct = chi_tiet(m, ngu_canh)
+            if cung is not None:
+                ct = [x for x in ct if x[1] in cung]
+            if ct:
+                kq.append((-do_cu_the(m), thu, m["id"], ct))
+        kq.sort(key=lambda x: (x[0], x[1]))
+        return kq
+
+    ds_khop = _kh.nho_luot(khoa_luot, _tinh_khop)
     ra = []
-    for thu, m in enumerate(kb.tat_ca()):
-        if (loai_ds and m["loai"] not in loai_ds) or (ht_ds and m["hien_thi"] not in ht_ds):
-            continue
-        ct = chi_tiet(m, ngu_canh)
-        if cung is not None:
-            ct = [x for x in ct if x[1] in cung]
-        if ct:
-            noi = {t for _, t in ct}
-            ra.append((-do_cu_the(m), thu, {**m, "cung_khop": [t for t in ngu_canh["thu_tu"] if t in noi],
-                                            "lop_khop": list(dict.fromkeys(lp for lp, _ in ct)), "_chi_tiet": ct}))
-    return [x[2] for x in sorted(ra, key=lambda x: (x[0], x[1]))]
+    for _, thu, mid, ct in ds_khop:
+        if thu < len(tat_ca) and tat_ca[thu]["id"] == mid:
+            m = tat_ca[thu]
+        else:
+            m = next((x for x in tat_ca if x["id"] == mid), None)
+            if m is None:
+                continue
+        noi = {t for _, t in ct}
+        ra.append({**m, "cung_khop": [t for t in ngu_canh["thu_tu"] if t in noi],
+                   "lop_khop": list(dict.fromkeys(lp for lp, _ in ct)), "_chi_tiet": ct})
+    return ra
 
 
 def ma_mau(chuong: str, ma: str) -> str:
@@ -678,6 +735,9 @@ def loi_hien(m: dict, nc: dict | None = None, cung: str | None = None) -> str | 
                 if g]
         if not nhom:
             return None
+        from app import ngon_ngu  # noqa: PLC0415
+        if not ngon_ngu.la_viet() and "sang" in nhom and "ham" in nhom:
+            return L("yb.sat_sang_ham.ca_hai", " ".join(hai[g] for g in ("sang", "ham")))
         return " ".join(hai[g] for g in ("sang", "ham") if g in nhom)
     s = m.get("loi_ro") or m["loi_doi_thuong"]
     if "{mang}" in s:

@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "source_id": "hbt_bien_tap_push",
+    "school_id": "chung",
+    "trang_thai": "nhap_may",
+    "ghi_chu": "Phase 9 EN — Web Push morning notification templates (opt-in, deterministic, no predictions)."
+  },
+  "tiet": {
+    "315": {"ten": "Start of Spring", "chi": "Yin"},
+    "345": {"ten": "Awakening of Insects", "chi": "Mao"},
+    "15": {"ten": "Clear and Bright", "chi": "Chen"},
+    "45": {"ten": "Start of Summer", "chi": "Si"},
+    "75": {"ten": "Grain in Ear", "chi": "Wu"},
+    "105": {"ten": "Minor Heat", "chi": "Wei"},
+    "135": {"ten": "Start of Autumn", "chi": "Shen"},
+    "165": {"ten": "White Dew", "chi": "You"},
+    "195": {"ten": "Cold Dew", "chi": "Xu"},
+    "225": {"ten": "Start of Winter", "chi": "Hai"},
+    "255": {"ten": "Major Snow", "chi": "Zi"},
+    "285": {"ten": "Minor Cold", "chi": "Chou"}
+  },
+  "mau": {
+    "sang_nay_tieu_de": "Your morning · Personal Day {so}",
+    "sang_nay_du_phong": "A fresh day to explore your own rhythm.",
+    "thang_moi_tieu_de": "Personal Month {so} begins",
+    "thang_moi_noi_dung": "{chu_de}. {nen}",
+    "giao_tiet_tieu_de": "Solar term transition today: {ten}",
+    "giao_tiet_noi_dung": "Entering the {chi} solar-term month — see what suits your home this month.",
+    "giao_tiet_duong": "/hom-nay#thang-nay-nha",
+    "nha_tiet": "For a {huong}-facing home, the {chi} month at the front door reads as {nhan}: {viec}.",
+    "lap_xuan_tieu_de": "Today is Start of Spring (Li Chun)",
+    "lap_xuan_noi_dung": "The solar-term year begins today — check which directions to keep quiet this year and your home's Yin month.",
+    "lap_xuan_duong": "/phong-thuy/huong-xau-nam",
+    "tet_tieu_de": "Happy {can_chi} Lunar New Year",
+    "tet_noi_dung": "Check compatible first-footer signs and your personal year rhythm for the new year.",
+    "tet_duong": "/tuoi-xong-dat",
+    "thang_hai_cung_tieu_de": "{thang}: Zi Wei and BaZi agree — {nhan}",
+    "thang_hai_cung_noi_dung": "Both independent charts point to the same tone ({nhan}). {tom}. One thing to focus on: {viec}.",
+    "thang_hai_khac_tieu_de": "{thang}: two charts, two angles",
+    "thang_hai_khac_noi_dung": "Zi Wei ({mat_tv}) reads this month as {tv}; BaZi ({mat_bt}) reads it as {bt}. They do not contradict each other — each looks at a different angle. What to focus on: {viec}.",
+    "thang_hai_viec_mac_dinh": {
+      "can_chu_dong": "Break big tasks into smaller steps with a backup plan; save your energy for what is well prepared",
+      "can_bang": "Keep a steady baseline routine; add only one new priority that is already prepared",
+      "thuan": "Pick the month's most important priority and start early"
+    }
+  },
+  "hoi_hom_qua": {
+    "cau": "Yesterday's note for {ten}: {nhip}. Did that feel true for you?",
+    "nhip": {
+      "thuan": "favorable rhythm",
+      "trung_tinh": "steady rhythm",
+      "can_nhac": "try a different approach"
+    },
+    "dung": "Felt right",
+    "chua_dung": "Not quite"
+  }
+}

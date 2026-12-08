@@ -232,7 +232,7 @@
       "23": "you and those after you easily misread each other. Ask before drawing conclusions."
     },
     "pha": {
-      "01": "family life in childhood tends to be interrupted, such as moving house or changing schools. Keep the long friendships you have.",
+      "01": "family life in childhood tends to be interrupted, such as moving or changing schools. Keep the long friendships you have.",
       "02": "your work tends to be interrupted midway. Break big tasks into short stages.",
       "03": "long-range plans tend to be interrupted. Keep a backup plan for long projects.",
       "12": "work and home tend to cut into each other. Keep dedicated time for each.",
@@ -243,7 +243,7 @@
   },
   "noi_bat": {
     "chi_lap": {
-      "2": "Two of the four bottom characters are {chi}: the part about {nhom_y} is emphasised in your chart.",
+      "2": "Two of the four bottom characters are {chi}: the part about {nhom_y} is emphasized in your chart.",
       "3": "Three of the four bottom characters are {chi}: the part about {nhom_y} is the strongest trait of your chart.",
       "4": "All four bottom characters are {chi}: the part about {nhom_y} runs through the whole chart."
     },

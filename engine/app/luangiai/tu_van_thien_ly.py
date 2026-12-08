@@ -83,7 +83,7 @@ def _tl_rieng() -> list[dict]:
 def _dong(nhan: str, nhan_en: str, ma: str, muc: dict, su_kien: str, mat: tuple[str, ...]) -> str:
     """Một dòng căn cứ. `mat` ⊂ {"tich_cuc", "tieu_cuc"} — mặt nào đúng với dữ kiện thì nêu mặt đó."""
     if not ngon_ngu.la_viet():
-        return f"{nhan_en} — {_TEN_EN[ma]} ({_EN_DUOI})"
+        return f"{nhan_en} — {_TEN_EN[ma]}"
     loi = [muc["nghia_doi_thuong"].strip()]
     if "tich_cuc" in mat:
         loi.append(muc["mat_tich_cuc"].strip())

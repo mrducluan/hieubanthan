@@ -17,7 +17,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from app import config, ngon_ngu
+from app import config, loi_http, ngon_ngu
 from app.narrative import phan_loai_en
 from app.kb import ten as _ten
 from app.kb.loi import L
@@ -45,7 +45,7 @@ def _loi_an_sao(e: Exception) -> HTTPException:
         sentry_sdk.capture_exception(e)
     except Exception:  # noqa: BLE001 — Sentry không cài/không bật thì thôi
         pass
-    return HTTPException(503, detail="Máy an sao Tử vi đang bận, vui lòng thử lại sau ít phút.")
+    return loi_http.loi(503, "may_an_sao_ban", "Máy an sao Tử vi đang bận, vui lòng thử lại sau ít phút.")
 
 _NGAY_THONG_NHAT_MUI_GIO = _dt.date(1975, 6, 13)
 _TET_EDGE_DAYS = 2
@@ -137,7 +137,7 @@ class _DauVao:
             try:
                 mg = mui_gio.tai(inp.mui_gio, inp.birth_date.year, inp.birth_date.month, inp.birth_date.day, gio, phut)
             except ValueError as e:
-                raise HTTPException(422, detail=str(e))
+                raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
             self.gio_mua_he, self.utc_noi_sinh, self.mui_gio = mg["gio_mua_he"], mg["utc_chuan"], mg
         vung_khai = None if nuoc_ngoai else inp.vung
         if tinh and tinh["vung"]:
@@ -158,7 +158,7 @@ class _DauVao:
                         1 if inp.am_nhuan else 0, tz,
                     )
                 except ValueError as e:
-                    raise HTTPException(422, detail=str(e))
+                    raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
                 return _dt.date(y, m, d)
             duong_goc = _doi(config.CALENDAR_MERIDIAN_TZ)
             if vung_khai is Region.SOUTH:
@@ -624,10 +624,12 @@ def api_hoi(inp: HoiTVInput, background: BackgroundTasks, request: Request) -> d
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     kq["co_canh_bao"] = flags + kq["co_canh_bao"]
     background.add_task(nhat_ky.ghi_huyenhoc, "tuvi", inp.cau_hoi, kq, inp.la_so is not None)
-    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(kq.get("cau_tra_loi", ""), "tuvi")}
+    van_td = (kq.get("cau_tra_loi", "") if ngon_ngu.la_viet()
+              else "\n".join([kq.get("cau_tra_loi", ""), *(x for x in (kq.get("can_cu") or []) if isinstance(x, str))]))
+    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(van_td, "tuvi")}
 
 
 _MaMau = Annotated[str, StringConstraints(pattern=r"^[a-z0-9_.+-]{3,60}$")]
@@ -704,7 +706,7 @@ def api_la_so_mau_chi_tiet(slug: str) -> dict:
     try:
         d = la_so_mau.doc(slug)
     except KeyError:
-        raise HTTPException(404, detail="Không có lá số mẫu này")
+        raise loi_http.loi(404, "khong_co_la_so_mau", "Không có lá số mẫu này")
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **d}

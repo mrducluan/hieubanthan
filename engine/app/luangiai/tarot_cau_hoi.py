@@ -179,7 +179,7 @@ VIEC_EN: list[tuple[str, str, str, list[str]]] = [
     ("hen_ho", "starting a relationship", "tinh_cam", [r"dat(e|ing)", r"find(ing)? (love|someone|a partner)", r"meet someone", r"new relationship", r"single", r"fall(ing)? in love", r"soulmate"]),
     ("gia_dinh", "family matters", "tinh_cam", [r"family", r"my (mother|father|mom|dad|parents|son|daughter|kids?|children|brother|sister|in laws)", r"forgive", r"having (a )?(baby|kids|children)", r"get(ting)? pregnant", r"parenting"]),
     ("chuyen_nha", "moving house", "tien_bac", [r"mov(e|ing) (house|out|to a new (place|home|apartment))", r"relocat(e|ing|ion)", r"new (apartment|flat|place to live)", r"rent(ing)? (a )?(place|apartment|flat)"]),
-    ("di_xa", "moving far away or travelling", None, [r"visa", r"travel(ling|ing)?", r"trip", r"abroad", r"emigrat(e|ing|ion)", r"immigrat(e|ing|ion)", r"move (to|back to) (another|a different|a new) (country|city|state)", r"mov(e|ing) (overseas|abroad|to [a-z]+)", r"go(ing)? back home"]),
+    ("di_xa", "moving far away or traveling", None, [r"visa", r"travel(ling|ing)?", r"trip", r"abroad", r"emigrat(e|ing|ion)", r"immigrat(e|ing|ion)", r"move (to|back to) (another|a different|a new) (country|city|state)", r"mov(e|ing) (overseas|abroad|to [a-z]+)", r"go(ing)? back home"]),
     ("suc_khoe", "your energy and health", "suc_khoe", [r"health", r"energy", r"burn ?out", r"exhausted", r"tired", r"sleep", r"insomnia", r"stress(ed)?", r"anxiety", r"anxious", r"work ?out", r"exercise", r"diet", r"rest", r"well ?being"]),
 ]
 _RX_VIEC_EN = [(ma, nhan, lv, [re.compile(rf"(?<![a-z]){p}(?![a-z])") for p in ps]) for ma, nhan, lv, ps in VIEC_EN]

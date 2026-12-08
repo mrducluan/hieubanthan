@@ -16,7 +16,7 @@
   },
   "hoc_tap": {
    "ten": "Study, exams, reading",
-   "cau_hoi": "Are you planning to study, revise for an exam or read today?"
+   "cau_hoi": "Are you planning to study, review for an exam, or read today?"
   },
   "tinh_cam": {
    "ten": "Dates, someone you love",
@@ -39,7 +39,7 @@
    "cau_hoi": "Do you want to kick off a new task or project today?"
   },
   "di_chuyen": {
-   "ten": "Travel, moving place",
+   "ten": "Travel, relocating",
    "cau_hoi": "Do you have a long trip or a move today?"
   },
   "nghi_ngoi": {
@@ -55,17 +55,17 @@
   "1": "The general mood of the day is beginning: many people want to start something new and speak their mind.",
   "2": "The general mood of the day is cooperation: good for listening, giving way and working in pairs.",
   "3": "The general mood of the day is communication: people chat, share and open up more easily.",
-  "4": "The general mood of the day is routine: good for hard work, getting organised and keeping commitments.",
+  "4": "The general mood of the day is routine: good for hard work, getting organized and keeping commitments.",
   "5": "The general mood of the day is movement: lots of small changes, good for staying flexible and trying new things.",
   "6": "The general mood of the day is care: good for looking after family, community and shared responsibilities.",
   "7": "The general mood of the day is stillness: good for reflection, careful research and a slower pace.",
-  "8": "The general mood of the day is practical: good for business talks, organising and clear decisions.",
+  "8": "The general mood of the day is practical: good for business talks, organizing and clear decisions.",
   "9": "The general mood of the day is closing: good for finishing, forgiving and giving."
  },
  "cau_hoi_noi_bat": {
   "1": [
    "Where today do you want to be the one who speaks first?",
-   "If you took just one first step towards what you have been hoping for, what would it be?",
+   "If you took just one first step toward what you have been hoping for, what would it be?",
    "What do you want to decide for yourself today without waiting for anyone?",
    "Which of your ideas deserves to be said out loud today?"
   ],
@@ -172,7 +172,7 @@
    },
    "nghi_ngoi": {
     "nhan": "Rest with a purpose of your own",
-    "cach_lam": "The day leans towards action, so turn your break into something you choose and schedule, like a solo walk or a few pages of a book.",
+    "cach_lam": "The day leans toward action, so turn your break into something you choose and schedule, like a solo walk or a few pages of a book.",
     "tu_soi": "Did you pick a specific way to rest instead of scrolling your phone to pass the time?"
    }
   },
@@ -214,7 +214,7 @@
    },
    "di_chuyen": {
     "nhan": "Travel with someone for an easier trip",
-    "cach_lam": "If you are travelling, ask someone to come along or ask a contact at your destination to show you around, and keep the schedule relaxed.",
+    "cach_lam": "If you are traveling, ask someone to come along or ask a contact at your destination to show you around, and keep the schedule relaxed.",
     "tu_soi": "Did you leave spare time in today's schedule so you did not have to rush?"
    },
    "van_dong": {
@@ -224,7 +224,7 @@
    },
    "bat_dau": {
     "nhan": "Start by asking for input",
-    "cach_lam": "The day leans towards cooperation, so the first step of a new task can be a talk with the people involved to hear their thoughts before you dive in.",
+    "cach_lam": "The day leans toward cooperation, so the first step of a new task can be a talk with the people involved to hear their thoughts before you dive in.",
     "tu_soi": "Before starting the new task, did you ask the people you will work with for their views?"
    },
    "chi_tieu": {
@@ -271,7 +271,7 @@
    },
    "di_chuyen": {
     "nhan": "Travel to meet people and see places",
-    "cach_lam": "If you are travelling, leave a gap in the schedule to stop somewhere new or chat with locals.",
+    "cach_lam": "If you are traveling, leave a gap in the schedule to stop somewhere new or chat with locals.",
     "tu_soi": "On the road today, did you stop somewhere or learn something new from someone?"
    },
    "gia_dinh": {
@@ -281,7 +281,7 @@
    },
    "nghi_ngoi": {
     "nhan": "Rest with small pleasures",
-    "cach_lam": "Rest in a light-hearted way, like a comedy, a call to an old friend or some colouring, as long as it makes you happy.",
+    "cach_lam": "Rest in a light-hearted way, like a comedy, a call to an old friend or some coloring, as long as it makes you happy.",
     "tu_soi": "Did today's break actually make you feel lighter?"
    },
    "chi_tieu": {
@@ -303,7 +303,7 @@
    },
    "chi_tieu": {
     "nhan": "Tidy up your spending",
-    "cach_lam": "Good for reviewing this month's spending, cancelling a subscription you do not use and setting a budget for next week.",
+    "cach_lam": "Good for reviewing this month's spending, canceling a subscription you do not use and setting a budget for next week.",
     "tu_soi": "Did you find a recurring cost you no longer need today?"
    },
    "van_dong": {
@@ -390,7 +390,7 @@
    },
    "nghi_ngoi": {
     "nhan": "Rest with a stroll",
-    "cach_lam": "Change scenery to rest: go to a park, a new cafe, or walk around an unfamiliar neighbourhood.",
+    "cach_lam": "Change scenery to rest: go to a park, a new cafe, or walk around an unfamiliar neighborhood.",
     "tu_soi": "Did you change your seat or surroundings to unwind today?"
    },
    "chi_tieu": {
@@ -427,7 +427,7 @@
    },
    "cong_viec": {
     "nhan": "Round off your responsibilities",
-    "cach_lam": "Prioritise the tasks other people are waiting on you for, finish them and let them know.",
+    "cach_lam": "Prioritize the tasks other people are waiting on you for, finish them and let them know.",
     "tu_soi": "Was someone waiting on your work, and did you send it today?"
    },
    "gap_go": {
@@ -457,7 +457,7 @@
    },
    "di_chuyen": {
     "nhan": "Travel, but remember those at home",
-    "cach_lam": "The day turns towards family, so if you have to travel, sort things at home first and set a time to call back.",
+    "cach_lam": "The day turns toward family, so if you have to travel, sort things at home first and set a time to call back.",
     "tu_soi": "Before the trip, did you sort things at home and set a time to keep in touch?"
    }
   },
@@ -494,12 +494,12 @@
    },
    "cong_viec": {
     "nhan": "Do the work that needs analysis",
-    "cach_lam": "Prioritise work that needs careful thought, like checking data, tracing the cause of an error or writing a proposal; move meetings to another day if you can.",
+    "cach_lam": "Prioritize work that needs careful thought, like checking data, tracing the cause of an error or writing a proposal; move meetings to another day if you can.",
     "tu_soi": "Did you make time today for the work that needs the most careful thought?"
    },
    "di_chuyen": {
     "nhan": "A trip for reflection",
-    "cach_lam": "If you are travelling, bring a notebook or a book and use the journey to think rather than just scroll.",
+    "cach_lam": "If you are traveling, bring a notebook or a book and use the journey to think rather than just scroll.",
     "tu_soi": "On the road today, did you note down a thought worth keeping?"
    },
    "gap_go": {
@@ -541,7 +541,7 @@
    },
    "hoc_tap": {
     "nhan": "Learn something you can use right away",
-    "cach_lam": "Choose a skill that directly serves your work or personal finances, and practise applying it right after learning.",
+    "cach_lam": "Choose a skill that directly serves your work or personal finances, and practice applying it right after learning.",
     "tu_soi": "Did you apply what you learned today to something real right away?"
    },
    "van_dong": {
@@ -555,7 +555,7 @@
     "tu_soi": "Did you fit several errands into today's trip?"
    },
    "gia_dinh": {
-    "nhan": "Organise the household clearly",
+    "nhan": "Organize the household clearly",
     "cach_lam": "Hold a quick family meeting to split the week's chores and agree on shared spending.",
     "tu_soi": "Has the whole family agreed who does what this week?"
    },
@@ -598,12 +598,12 @@
    },
    "cong_viec": {
     "nhan": "Finish and hand over",
-    "cach_lam": "Prioritise wrapping up projects, writing handover notes and summing up what you learned before taking on new work.",
+    "cach_lam": "Prioritize wrapping up projects, writing handover notes and summing up what you learned before taking on new work.",
     "tu_soi": "Did you write down your takeaways from the finished task before moving on?"
    },
    "hoc_tap": {
     "nhan": "Review and sum up",
-    "cach_lam": "Good for reviewing a whole chapter you have studied, summarising it on one page and noting the gaps.",
+    "cach_lam": "Good for reviewing a whole chapter you have studied, summarizing it on one page and noting the gaps.",
     "tu_soi": "Did you sum up what you learned on one page today?"
    },
    "gap_go": {
@@ -618,12 +618,12 @@
    },
    "di_chuyen": {
     "nhan": "Declutter before moving",
-    "cach_lam": "If you are moving or travelling far, take the chance to get rid of things you do not use and pack light.",
+    "cach_lam": "If you are moving or traveling far, take the chance to get rid of things you do not use and pack light.",
     "tu_soi": "Did you get rid of anything you no longer use before leaving?"
    },
    "bat_dau": {
     "nhan": "Clear space for the new",
-    "cach_lam": "The day leans towards closing, so use it to finish old work and list what the new task needs, leaving the kickoff for the next day.",
+    "cach_lam": "The day leans toward closing, so use it to finish old work and list what the new task needs, leaving the kickoff for the next day.",
     "tu_soi": "Did you close an old task to make room for the new one?"
    },
    "chi_tieu": {

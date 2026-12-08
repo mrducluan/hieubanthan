@@ -21,7 +21,7 @@
    "can_chu_dong": {
     "cua_chu": "By this book, the door and the main room do not support each other: look after quiet and sleep in the main room, and choose a supportive side for the stove to rebalance.",
     "cua_bep": "By this book, the stove does not yet suit the door: keep the kitchen dry, bright and tidy; when you next renovate, consider a better-suited side.",
-    "chu_bep": "By this book, the stove and the main room do not suit each other: keep cooking smells and heat out of the main room (a closed door, an extractor fan)."
+    "chu_bep": "By this book, the stove and the main room do not suit each other: keep cooking smells and heat out of the main room (a closed door, an exhaust fan)."
    }
   },
   "ket_luan": {
@@ -43,13 +43,13 @@
    "xoay": "Free: turn the stove so the cook faces {huong}.",
    "doi": "When you next renovate the kitchen: consider moving the stove to the {huong} side — it suits both the door and the main room.",
    "doi_cua": "When you next renovate the kitchen: consider moving the stove to the {huong} side — it suits the main door.",
-   "giu": "Free: keep a door between kitchen and main room and run the extractor while cooking."
+   "giu": "Free: keep a door between kitchen and main room and run the range hood while cooking."
   },
   "can_cu": {
    "cap": "{ten_cap}: {du_nien}.",
    "sach_khac": "Another classic (Ten Books on Dwellings) advises the opposite — set the stove on a weaker side with its mouth facing a good direction. These are two different readings; we do not choose for you."
   },
-  "luu_y_tham_khao": "These notes summarise classical texts named in each item and are for cultural reference only. They are not a personal prediction about your home and do not replace advice from an architect, doctor or lawyer; Hieuban (hieuban.com) accepts no legal responsibility for decisions made on the basis of this information.",
+  "luu_y_tham_khao": "These notes summarize classical texts named in each item and are for cultural reference only. They are not a personal prediction about your home and do not replace advice from an architect, doctor or lawyer; Hieuban (hieuban.com) accepts no legal responsibility for decisions made on the basis of this information.",
   "nhom_c_an": "The book has {n} more strongly worded notes about this layout — shown only to readers aged 16 or over.",
   "viec_tuan_tieu_de": "The stove sits on a side the Yangzhai Sanyao advises against",
   "nhieu_lop": {
@@ -60,12 +60,12 @@
      "y": "One courtyard, one row of buildings: the book reads Door – Main room – Stove as above and does not count stars by row."
     },
     "dong": {
-     "ten": "Moving house ({n} rows)",
+     "ten": "Moving ({n} rows)",
      "y": "Two to five rows: the book counts stars from the gate inwards; each row's star is produced by the element of the row before. Read the star of the row where the main (tallest) building stands."
     },
     "bien": {
      "ten": "Changing house ({n} rows)",
-     "y": "Six to ten rows: counted like a moving house, but Metal, Wood and Earth may come in pairs — two stars of the same element side by side."
+     "y": "Six to ten rows: counted like a moving, but Metal, Wood and Earth may come in pairs — two stars of the same element side by side."
     },
     "hoa": {
      "ten": "Transforming house ({n} rows)",
@@ -90,8 +90,8 @@
     "cung_khac_sao": "held down by the main building's side"
    },
    "lop_chu": {
-    "thuan": "The main building, in row {so}, gets the star {sao} ({du_nien}), {quan_he}. The book sees this as favourable: a good star in the right place.",
-    "can_bang": "The main building, in row {so}, gets the star {sao} ({du_nien}), {quan_he}. One side favourable, one side not — the book treats it as ordinary.",
+    "thuan": "The main building, in row {so}, gets the star {sao} ({du_nien}), {quan_he}. The book sees this as favorable: a good star in the right place.",
+    "can_bang": "The main building, in row {so}, gets the star {sao} ({du_nien}), {quan_he}. One side favorable, one side not — the book treats it as ordinary.",
     "can_chu_dong": "The main building, in row {so}, gets the star {sao} ({du_nien}), {quan_he}. Worth attention: the book suggests moving the height and main living space to a row with a better star when you next renovate."
    },
    "chua_lop_chu": "Choose the row with the main (tallest, largest) building to see which star falls on it.",
@@ -99,13 +99,13 @@
    "khong_nen_cao": "No row has both a good star and an element in harmony with the main building's side — keep the main building as it is and mind the Door – Main room – Stove pairs above.",
    "lop_ten": "row {so}",
    "ap_sat": "The door and the main building do not suit each other, but a good star falls on the main building. The book calls this a good star holding the clash down: the early years are often smooth, and the door–main clash shows only over time. Worth fixing the door–main pair gradually (entrance, main room) when you can.",
-   "quy_uoc": "Hieuban's convention (the book was written for old multi-courtyard houses, not today's townhouses): row 1 is the gate or front door; each further building with its own roof, separated by a courtyard or light well, adds one row. A house under one roof with no inner courtyard is a still house. For homes with several courtyards, the book takes a separate compass reading in the courtyard inside the gate (for the door), in the main courtyard (for the main room) and in the kitchen yard (for the stove); this tool measures all three from the centre of the whole property, so the door or stove side may differ from the book's method — the row-by-row stars still follow the book's count.",
+   "quy_uoc": "Hieuban's convention (the book was written for old multi-courtyard houses, not today's townhouses): row 1 is the gate or front door; each further building with its own roof, separated by a courtyard or light well, adds one row. A house under one roof with no inner courtyard is a still house. For homes with several courtyards, the book takes a separate compass reading in the courtyard inside the gate (for the door), in the main courtyard (for the main room) and in the kitchen yard (for the stove); this tool measures all three from the center of the whole property, so the door or stove side may differ from the book's method — the row-by-row stars still follow the book's count.",
    "cua_lech": "Gate set to one side: the first row's star is counted from the gate's side.",
    "bay_lop": "Seven-row house: the book only gives an example for row 6; the pairing at row 7 follows the book's rule (seven rows pair two elements).",
    "can_cu": {
     "dau": "Row 1 (gate): the you nian from the {tu} side to the facing side {huong} is {du_nien}.",
     "day": "Stars by row: {ds}.",
-    "luat_dong": "Moving house: each row's star is produced by the element of the row before (Earth → Metal → Water → Wood → Fire → Earth), one star per element.",
+    "luat_dong": "Moving: each row's star is produced by the element of the row before (Earth → Metal → Water → Wood → Fire → Earth), one star per element.",
     "luat_bien": "Changing house: Metal, Wood and Earth come in pairs (Fu Bi – Tan Lang, Lu Cun – Ju Men, Wu Qu – Po Jun); six rows pair one element, seven two, eight or more all three."
    }
   }
@@ -128,7 +128,7 @@
   },
   "canh_bao": {
    "chua_on_dinh": "The compass needle was moving while you measured — hold the phone still and point again.",
-   "sat_ranh_8": "Right on the line between {a} and {b}: step half a metre aside and point again, or read both sides.",
+   "sat_ranh_8": "Right on the line between {a} and {b}: step half a meter aside and point again, or read both sides.",
    "sat_ranh_son": "Right on the line between two mountains — the mountain name is uncertain."
   },
   "cua_tang": "On an upper floor, the top of the stairs leading up to it is taken as that floor's “door” — a common modern practice, not yet checked against the classical texts.",

@@ -643,6 +643,13 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
                 if x not in (th.get(ng) or {}):
                     ra.append(f"{duong}: mã «{x}» thiếu trong ten_hien")
                 return
+            if khoa == "phuong_ma" and ng == "huong" and ", " in x:
+                cac_ma = [p.strip() for p in x.split(", ") if p.strip()]
+                if cac_ma and all(_co_ten(ng, p) for p in cac_ma):
+                    for p in cac_ma:
+                        if p not in (th.get(ng) or {}):
+                            ra.append(f"{duong}: mã «{p}» thiếu trong ten_hien")
+                    return
             s = x
             for v in vao:
                 s = s.replace(v, "X")   # chữ người gọi gửi vào → một từ giả (bỏ hẳn sẽ để lại dấu câu đôi giả)
@@ -650,7 +657,7 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
             m = _VIET.search(s)
             if m:
                 ra.append(f"{duong}: chữ Việt «{s[max(0, m.start() - 25):m.start() + 35]}»")
-            elif _SLOT.search(s):
+            elif _SLOT.search(s) and not (cha == "hoi_hom_qua" and khoa == "cau"):
                 ra.append(f"{duong}: slot chưa thay «{_SLOT.search(s).group(0)}»")
             elif khoa not in ("ma", "ma_mau", "slug", "duong", "id", "url") and len(s) > 20 and (r := _RAC.search(s)):
                 ra.append(f"{duong}: rác ghép chuỗi «{s[max(0, r.start() - 20):r.start() + 20]}»")

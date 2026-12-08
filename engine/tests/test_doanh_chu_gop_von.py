@@ -90,6 +90,11 @@ def test_ban_tieng_anh_sach_chu_viet():
                     json={"sang_lap": [A, B, C], "cam_ket_thoa_thuan": True, "nam_xem": 2026})
     assert r.status_code == 200, r.text
     kq = r.json()
-    chu = " ".join(str(v) for k, v in kq.items() if k not in ("phan_vai",)) + " ".join(
-        f"{x['vai_tro']} {x['gia_tri']} {x['nen_de_y']}" for x in kq["phan_vai"])
+    chu = (
+        " ".join(str(v) for k, v in kq.items() if k not in ("phan_vai", "ten_hien"))
+        + " "
+        + " ".join(f"{x['vai_tro']} {x['gia_tri']} {x['nen_de_y']}" for x in kq["phan_vai"])
+        + " "
+        + " ".join(str(val) for nhom in (kq.get("ten_hien") or {}).values() if isinstance(nhom, dict) for val in nhom.values())
+    )
     assert not re.search(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", chu, re.I), chu[:300]

@@ -20,7 +20,7 @@
   "trung_chinh": {
    "ten": "Zhong Zheng (lower forehead)",
    "vi_tri": "the middle of the forehead, just above Yin Tang",
-   "nghia": "The centre of the Career palace: your career around 25 and how you hold your position."
+   "nghia": "The center of the Career palace: your career around 25 and how you hold your position."
   },
   "nhat_nguyet_giac": {
    "ten": "Sun and Moon Corners (sides of the forehead)",
@@ -30,7 +30,7 @@
   "thien_thuong": {
    "ten": "Tian Cang (temples)",
    "vi_tri": "the two corners of the forehead, above the ends of the brows",
-   "nghia": "The Travel palace: travelling far, moving, reaching outward; also the 'upper storehouse' of the Fortune palace."
+   "nghia": "The Travel palace: traveling far, moving, reaching outward; also the 'upper storehouse' of the Fortune palace."
   },
   "an_duong": {
    "ten": "Yin Tang (between the brows)",
@@ -163,7 +163,7 @@
   },
   "thien_di": {
    "ten": "Travel",
-   "noi_ve": "travelling far, moving, opening up to the outside"
+   "noi_ve": "traveling far, moving, opening up to the outside"
   },
   "quan_loc": {
    "ten": "Career",
@@ -194,8 +194,8 @@
   },
   "tang_than_khi_sac": {
    "ten": "Spirit and Complexion",
-   "ngan": "Spirit and colour",
-   "mo_ta": "Looks at whether the gaze has 'spirit' (calm, bright, not exposed) and at skin colour in each area through the seasons. The old books put 'spirit first, energy second' ahead of form."
+   "ngan": "Spirit and color",
+   "mo_ta": "Looks at whether the gaze has 'spirit' (calm, bright, not exposed) and at skin color in each area through the seasons. The old books put 'spirit first, energy second' ahead of form."
   },
   "cot_phap_nhuc_phap": {
    "ten": "Bone Method – Flesh Method",
@@ -205,7 +205,7 @@
   "y_tuong": {
    "ten": "Medical face reading (observation)",
    "ngan": "Health",
-   "mo_ta": "The face as a mirror of what is inside: the Inner Classic links each area of the face with a body system. Here it only gives preventive reminders and suggests check-ups, never names an illness."
+   "mo_ta": "The face as a mirror of what is inside: the Inner Classic links each area of the face with a body system. Here it only gives preventive reminders and suggests checkups, never names an illness."
   },
   "tam_tuong": {
    "ten": "Heart, Movement and Voice Reading",
@@ -236,8 +236,8 @@
   },
   "suc_khoe": {
    "tieu_de": "Health and daily rhythm",
-   "cau_hoi": "What does the colour of each area remind you to look after?",
-   "mo_ta": "Medical face reading after the Inner Classic: each area of the face is tied to a body system — preventive reminders and check-ups only, never an illness."
+   "cau_hoi": "What does the color of each area remind you to look after?",
+   "mo_ta": "Medical face reading after the Inner Classic: each area of the face is tied to a body system — preventive reminders and checkups only, never an illness."
   },
   "nam_nay": {
    "tieu_de": "Where to look this year",
@@ -246,8 +246,8 @@
   },
   "tuong_va_la_so": {
    "tieu_de": "Face and birth chart",
-   "cau_hoi": "Does your face shape suit the element your Bazi chart needs?",
-   "mo_ta": "The five-element shape of your face set beside the element your Bazi chart should add (two methods): is what you have built up making up for what you were born with?"
+   "cau_hoi": "Does your face shape suit the element your BaZi chart needs?",
+   "mo_ta": "The five-element shape of your face set beside the element your BaZi chart should add (two methods): is what you have built up making up for what you were born with?"
   },
   "loi_khuyen": {
    "tieu_de": "The face follows the heart: things to do",
@@ -279,7 +279,7 @@
   },
   "hoa": {
    "ten": "Fire shape",
-   "dau_hieu": "A forehead narrower than the jaw (pointed at the top, wide at the bottom), a rosy colour, thin or upright hair, bright eyes, fast speech.",
+   "dau_hieu": "A forehead narrower than the jaw (pointed at the top, wide at the bottom), a rosy color, thin or upright hair, bright eyes, fast speech.",
    "loi": "People with a Fire shape are enthusiastic, quick, with energy that spreads, and want to see results right away. The trap: hot-tempered, impatient, quick to burn out.",
    "hop": "Fire likes 'pointed and bright': fast-paced work with an audience and some competition suits it; repetitive work bores it quickly.",
    "viec": "Before answering anything important, count slowly to five."
@@ -302,11 +302,11 @@
  "not_ruoi": {
   "tran": {
    "ten": "a mole on the forehead",
-   "loi": "Folk belief sees it as the mark of someone who becomes independent early and leans little on others. A mole that is clear and neat is seen as favourable; a faint, spreading one is just a reminder to look after your skin."
+   "loi": "Folk belief sees it as the mark of someone who becomes independent early and leans little on others. A mole that is clear and neat is seen as favorable; a faint, spreading one is just a reminder to look after your skin."
   },
   "an_duong": {
    "ten": "a mole between the brows",
-   "loi": "The old books see the space between the brows as the 'seal', so they dislike marks there; in everyday terms: people with a mole here tend to be noticed and have their words scrutinised — keeping what you say concise is enough."
+   "loi": "The old books see the space between the brows as the 'seal', so they dislike marks there; in everyday terms: people with a mole here tend to be noticed and have their words scrutinized — keeping what you say concise is enough."
   },
   "long_may": {
    "ten": "a mole inside the eyebrow",
@@ -342,15 +342,15 @@
   },
   "tai": {
    "ten": "a mole on the ear",
-   "loi": "The ears stand for childhood and stamina; folk belief sees a mole on the ear as favourable, the mark of someone clever and devoted to family."
+   "loi": "The ears stand for childhood and stamina; folk belief sees a mole on the ear as favorable, the mark of someone clever and devoted to family."
   },
   "co": {
    "ten": "a mole on the neck",
-   "loi": "Folk belief sees someone easy-going who likes to help others. Neck skin is thin and moles there get rubbed: if it changes colour or size, see a dermatologist."
+   "loi": "Folk belief sees someone easy-going who likes to help others. Neck skin is thin and moles there get rubbed: if it changes color or size, see a dermatologist."
   },
   "chung": {
    "ten": "moles in general",
-   "loi": "The old books say a mole that is clear, neat and slightly raised is a 'living mark', while a faint, spreading one is a 'dead mark'. In everyday life, remember one thing: a mole that changes colour or size, or weeps, should be seen by a dermatologist — fortune-telling is no substitute for a check-up."
+   "loi": "The old books say a mole that is clear, neat and slightly raised is a 'living mark', while a faint, spreading one is a 'dead mark'. In everyday life, remember one thing: a mole that changes color or size, or weeps, should be seen by a dermatologist — fortune-telling is no substitute for a checkup."
   }
  },
  "buoc": [
@@ -580,7 +580,7 @@
   },
   {
    "hoi": "The area between the inner ends of the brows (Yin Tang)",
-   "huong_dan": "Wider than one finger counts as 'wide'; notice the colour and any vertical line.",
+   "huong_dan": "Wider than one finger counts as 'wide'; notice the color and any vertical line.",
    "lua_chon": [
     {
      "nhan": "Wide, smooth, bright"
@@ -673,10 +673,10 @@
   },
   {
    "hoi": "The area just below the eyes",
-   "huong_dan": "Look at the small pad under the eyes (with a slight smile) and at the skin colour.",
+   "huong_dan": "Look at the small pad under the eyes (with a slight smile) and at the skin color.",
    "lua_chon": [
     {
-     "nhan": "Small pad full, fresh colour"
+     "nhan": "Small pad full, fresh color"
     },
     {
      "nhan": "Dark circles, sunken"
@@ -882,7 +882,7 @@
    ]
   },
   {
-   "hoi": "Colour of your lips",
+   "hoi": "Color of your lips",
    "huong_dan": "Without lipstick, in daylight.",
    "lua_chon": [
     {
@@ -1363,7 +1363,7 @@
     "y": "Ages 12–14 are at the earlobe (Di Lun); the book says an earlobe turned toward the mouth is a peaceful shape."
    },
    {
-    "y": "At age 15 the reading moves up to the centre of the forehead (Huo Xing)."
+    "y": "At age 15 the reading moves up to the center of the forehead (Huo Xing)."
    },
    {
     "y": "Age 16 is at Tian Zhong, where the book reads that the forehead bone has taken shape."
@@ -1402,7 +1402,7 @@
     "y": "Age 31 is at Ling Yun."
    },
    {
-    "y": "Age 32 is on the right of the forehead (Zi Qi); the book hopes this spot has a bright colour."
+    "y": "Age 32 is on the right of the forehead (Zi Qi); the book hopes this spot has a bright color."
    },
    {
     "y": "Age 33 moves up to Fan Xia."
@@ -1629,7 +1629,7 @@
    "noi_dung": "Narrow at the top and wide at the bottom is a Fire-shape trait: warm, quick, with energy that spreads to others. This person wants to see results right away in whatever they do.",
    "viec": "Break big jobs into two-week milestones so your 'right now' energy has somewhere to go.",
    "sach": {
-    "y": "The Fire shape has a rosy colour and a pointed top (Tai Qing Shen Jian)."
+    "y": "The Fire shape has a rosy color and a pointed top (Tai Qing Shen Jian)."
    }
   },
   "mat_tam_giac_nguoc": {
@@ -1666,13 +1666,13 @@
    "ten": "Pale, washed-out complexion",
    "tieu_de": "Pale, washed-out complexion",
    "noi_dung": "Pale skin and pale lips are a sign of low energy and shallow breathing. The Inner Classic links white with the lungs and with qi and blood.",
-   "viec": "Practise deep breathing for 5 minutes in the morning and get some early sun; have your breathing, lungs and blood checked regularly."
+   "viec": "Practice deep breathing for 5 minutes in the morning and get some early sun; have your breathing, lungs and blood checked regularly."
   },
   "sac_toi_sam": {
    "ten": "Dark, sallow complexion",
    "tieu_de": "Dark, sallow complexion",
    "noi_dung": "A dark, greyish complexion often goes with long-term lack of sleep and overwork. The Inner Classic links black with the kidneys — in plain terms, your 'battery' is running low.",
-   "viec": "Get to bed before 11 p.m. for two weeks in a row; have your kidneys and urinary system checked regularly if the colour does not change."
+   "viec": "Get to bed before 11 p.m. for two weeks in a row; have your kidneys and urinary system checked regularly if the color does not change."
   },
   "sac_do_ung": {
    "ten": "Flushed, dry complexion",
@@ -1767,7 +1767,7 @@
   "tran_go": {
    "ten": "Bulging forehead, two corners stand out",
    "tieu_de": "Bulging forehead, two corners stand out",
-   "noi_dung": "Two prominent forehead corners (the Sun and Moon corners): someone with strong views of their own who does not fit a mould easily — suited to running their own show or to deep expertise.",
+   "noi_dung": "Two prominent forehead corners (the Sun and Moon corners): someone with strong views of their own who does not fit a mold easily — suited to running their own show or to deep expertise.",
    "viec": "When you disagree, say so rather than staying quiet and then doing it your own way.",
    "sach": {
     "y": "A forehead that is high and full does not stay in want (Tai Qing Shen Jian)."
@@ -1794,7 +1794,7 @@
   "giac_day": {
    "ten": "Both sides of the forehead full and even",
    "tieu_de": "Both sides of the forehead full and even",
-   "noi_dung": "Full, even Sun and Moon corners: the Parents palace is favourable — a steady family foundation, with emotional support from your parents (or whoever raised you).",
+   "noi_dung": "Full, even Sun and Moon corners: the Parents palace is favorable — a steady family foundation, with emotional support from your parents (or whoever raised you).",
    "viec": "Call home once this week.",
    "sach": {
     "y": "The Sun and Moon corners of the forehead are the Parents palace (Tai Qing Shen Jian)."
@@ -1834,7 +1834,7 @@
    "ten": "Unruly eyebrows that grow upward",
    "tieu_de": "Unruly eyebrows that grow upward",
    "noi_dung": "Unruly, upright brows: quick-tempered, argumentative, apt to lose friends over words. The old books say 'tend the heart and the brows lie flat' — meaning it can be trained.",
-   "viec": "Brush your eyebrows every morning and practise speaking one beat slower."
+   "viec": "Brush your eyebrows every morning and practice speaking one beat slower."
   },
   "may_giao": {
    "ten": "Eyebrows that almost meet",
@@ -1861,7 +1861,7 @@
    "ten": "Sunken upper eyelid, visible veins",
    "tieu_de": "Sunken upper eyelid, visible veins",
    "noi_dung": "A deeply sunken upper eyelid or visible blue veins often show up with too little sleep and eyes that work too hard.",
-   "viec": "Look into the distance for 20 seconds every 20 minutes of screen time; have regular eye check-ups."
+   "viec": "Look into the distance for 20 seconds every 20 minutes of screen time; have regular eye checkups."
   },
   "an_duong_rong_sang": {
    "ten": "Wide, bright space between the brows",
@@ -1887,7 +1887,7 @@
   "an_duong_toi": {
    "ten": "Dark, greyish space between the brows",
    "tieu_de": "Dark, greyish space between the brows",
-   "noi_dung": "A dark Yin Tang is a sign your energy is blocked: tired, sleeping badly, things keep stalling. The old books advise not starting anything big now; rest until the colour brightens, then act.",
+   "noi_dung": "A dark Yin Tang is a sign your energy is blocked: tired, sleeping badly, things keep stalling. The old books advise not starting anything big now; rest until the color brightens, then act.",
    "viec": "Put big decisions off for 2 weeks; sleep enough, then look at your Yin Tang again."
   },
   "an_duong_do": {
@@ -1962,7 +1962,7 @@
   "than_sac_gat": {
    "ten": "Sharp, intense gaze",
    "tieu_de": "Sharp, intense gaze",
-   "noi_dung": "'Spirit exposed' — a sharp, intense gaze: strong will, ready to push ahead, but it can make others wary and keeps your nerves taut. The old books look at the spirit both at rest and in motion: learning to let your gaze soften when you rest is worth practising.",
+   "noi_dung": "'Spirit exposed' — a sharp, intense gaze: strong will, ready to push ahead, but it can make others wary and keeps your nerves taut. The old books look at the spirit both at rest and in motion: learning to let your gaze soften when you rest is worth practicing.",
    "viec": "In difficult conversations, lower your voice a notch and blink slowly.",
    "sach": {
     "y": "To know whether the spirit is upright or off, first watch it at rest and in motion (Bing Jian, on spirit and bone)."
@@ -1992,7 +1992,7 @@
   "le_duong_day": {
    "ten": "Full, fresh area under the eyes",
    "tieu_de": "Full, fresh area under the eyes",
-   "noi_dung": "Full, fresh 'silkworm' pads: the Children palace is favourable — good at nurturing, good with children and younger people; also a sign of enough sleep.",
+   "noi_dung": "Full, fresh 'silkworm' pads: the Children palace is favorable — good at nurturing, good with children and younger people; also a sign of enough sleep.",
    "viec": "Spend one session a week with someone younger in your family.",
    "sach": {
     "y": "Silkworm pads under the eyes mean good children and grandchildren (Yu Guan Zhao Shen Ju)."
@@ -2004,19 +2004,19 @@
    "noi_dung": "Long-lasting dark circles: the Inner Classic links the area under the eyes with the kidneys and sleep — usually from late nights and long worry. This is a nudge to rest, not a prediction.",
    "viec": "Get to bed before 11 p.m. for two weeks; have your kidneys and urinary system checked regularly if nothing changes.",
    "sach": {
-    "y": "A mind weighed down by worry shows a colour like pooled ink (Bing Jian, on complexion)."
+    "y": "A mind weighed down by worry shows a color like pooled ink (Bing Jian, on complexion)."
    }
   },
   "le_duong_bong": {
    "ten": "Puffiness under the eyes in the morning",
    "tieu_de": "Puffiness under the eyes in the morning",
    "noi_dung": "Slight morning puffiness usually comes from salty food, drinking late and short sleep. The Inner Classic links it with the kidneys and water balance.",
-   "viec": "Cut down on salt, drink during the day rather than at night; have regular kidney check-ups."
+   "viec": "Cut down on salt, drink during the day rather than at night; have regular kidney checkups."
   },
   "ngu_vi_phang": {
    "ten": "Smooth, bright outer eye corners",
    "tieu_de": "Smooth, bright outer eye corners",
-   "noi_dung": "Smooth, bright outer eye corners: the Spouse palace is favourable; the old books tie it to an honest nature, so life as a couple tends to be calm, with little hidden friction.",
+   "noi_dung": "Smooth, bright outer eye corners: the Spouse palace is favorable; the old books tie it to an honest nature, so life as a couple tends to be calm, with little hidden friction.",
    "viec": "Tell your partner one thing you are grateful for this week.",
    "sach": {
     "y": "Outer eye corners that are flat, wide and bright mark someone honest and clean-living (commentary on the Ren Lun Da Tong Fu)."
@@ -2047,7 +2047,7 @@
    "ten": "Low, dipped nose root",
    "tieu_de": "Low, dipped nose root",
    "noi_dung": "A low nose root: the old books mention a turning point around 41 — work, home or energy changes rhythm. In everyday terms: prepare your finances and health for the years 38 to 43.",
-   "viec": "Get a full check-up at 40 and keep an emergency fund of 6 months' spending.",
+   "viec": "Get a full checkup at 40 and keep an emergency fund of 6 months' spending.",
    "sach": {
     "y": "The nose root should be high, not low or dipped (Shen Xiang Quan Bian, chapter on Shan Gen)."
    }
@@ -2056,16 +2056,16 @@
    "ten": "Horizontal line across the nose root",
    "tieu_de": "Horizontal line across the nose root",
    "noi_dung": "A horizontal line across the nose root: the Inner Classic links this area with the heart and circulation — common in people who carry a lot alone under long stress. This is a nudge to take care, not a prediction.",
-   "viec": "Gently warm both sides of the nose root 30 times each morning; have regular heart check-ups around 40.",
+   "viec": "Gently warm both sides of the nose root 30 times each morning; have regular heart checkups around 40.",
    "sach": {
-    "y": "The lower point (the nose root between the eyes) corresponds to the heart (Ling Shu, Five Colours)."
+    "y": "The lower point (the nose root between the eyes) corresponds to the heart (Ling Shu, Five Colors)."
    }
   },
   "son_can_nep_an_duong_toi": {
    "ten": "Line at the nose root, dark between the brows",
    "tieu_de": "Line at the nose root, dark between the brows",
    "noi_dung": "Two signs at once: your body is overloaded from too much thinking and too little sleep. The old books advise rest before planning anything else.",
-   "viec": "Take 2 full days without screens; then book a general check-up."
+   "viec": "Take 2 full days without screens; then book a general checkup."
   },
   "song_mui_thang": {
    "ten": "Straight, high nose bridge",
@@ -2197,7 +2197,7 @@
    "ten": "Shallow, faint philtrum",
    "tieu_de": "Shallow, faint philtrum",
    "noi_dung": "A shallow philtrum: the Inner Classic links this area with the kidneys and reproductive system — the reminder is to conserve your energy and not stay up late, not a prediction about children.",
-   "viec": "Sleep enough; have regular reproductive-health check-ups if you are planning a family."
+   "viec": "Sleep enough; have regular reproductive-health checkups if you are planning a family."
   },
   "nhan_trung_ngan": {
    "ten": "Short philtrum",
@@ -2230,7 +2230,7 @@
    "ten": "Smile lines that run into the mouth corners",
    "tieu_de": "Smile lines that run into the mouth corners",
    "noi_dung": "Smile lines that run straight into the corners of the mouth, which the old books call 'a snake entering the mouth' — in everyday terms: holding feelings in, mouth corners pulled down for years; also a reminder to look after your eating. Change your habits of expression and the lines open out.",
-   "viec": "Laugh out loud at least once a day; have regular digestive check-ups."
+   "viec": "Laugh out loud at least once a day; have regular digestive checkups."
   },
   "phap_lenh_lech": {
    "ten": "Uneven smile lines",
@@ -2262,7 +2262,7 @@
   "mieng_khoe_cup": {
    "ten": "Mouth corners that turn down",
    "tieu_de": "Mouth corners that turn down",
-   "noi_dung": "Downturned mouth corners: the shape of someone who holds things in and is quietly disappointed; looks sad even when not. It is a facial habit — practise lifting the corners and both face and mood brighten.",
+   "noi_dung": "Downturned mouth corners: the shape of someone who holds things in and is quietly disappointed; looks sad even when not. It is a facial habit — practice lifting the corners and both face and mood brighten.",
    "viec": "In front of the mirror each morning, lift the corners of your mouth for 10 seconds, 3 times."
   },
   "moi_day": {
@@ -2391,8 +2391,8 @@
   "nhan_trung_nong_tai_nep": {
    "ten": "Faint philtrum, creased earlobe",
    "tieu_de": "Faint philtrum, creased earlobe",
-   "noi_dung": "Two signs together point to looking after your heart and stamina: not something to worry about, but a reason to book a check-up and keep moving regularly.",
-   "viec": "Walk briskly for 30 minutes a day; book a heart check-up this month."
+   "noi_dung": "Two signs together point to looking after your heart and stamina: not something to worry about, but a reason to book a checkup and keep moving regularly.",
+   "viec": "Walk briskly for 30 minutes a day; book a heart checkup this month."
   },
   "giong_tram": {
    "ten": "Deep, warm, resonant voice",
@@ -2478,7 +2478,7 @@
   "mat_can_doi": {
    "ten": "Balanced face shape",
    "tieu_de": "Balanced face shape, no single type stands out",
-   "noi_dung": "Your face length and the width of your forehead, cheekbones and jaw fall within the usual range — not clearly square, long or round. When the old books meet a face like this, they look at other traits (complexion, bone and flesh, voice, bearing) to decide the element, rather than labelling it straight away.",
+   "noi_dung": "Your face length and the width of your forehead, cheekbones and jaw fall within the usual range — not clearly square, long or round. When the old books meet a face like this, they look at other traits (complexion, bone and flesh, voice, bearing) to decide the element, rather than labeling it straight away.",
    "viec": "Answer two more questions in the Survey, about bone and flesh and about your voice, so your element shape becomes clearer.",
    "sach": {
     "y": "When the parts look to each other and match in proportion, good fortune follows (Bing Jian, on appearance)."
@@ -2541,32 +2541,32 @@
  },
  "mau": {
   "mo_dau": "This reading is built from what YOU observed in the mirror ({so} traits), matched with how the old face-reading books read them. It speaks about tendencies and habits, not about what will happen; whether it fits is for you to judge.",
-  "thieu": "You have not answered any question about {ten} yet — a photo cannot measure this part (fullness of flesh, colour, lines, height in profile). Open the mirror Survey to add it and this chapter will fill out.",
+  "thieu": "You have not answered any question about {ten} yet — a photo cannot measure this part (fullness of flesh, color, lines, height in profile). Open the mirror Survey to add it and this chapter will fill out.",
   "khong_dau_hieu": "The traits you chose in this area are all neutral — the old books have nothing special to say, and that is usually a good sign.",
   "muc_chuong": {
-   "thuan": "Many traits in this area are favourable.",
-   "can_bang": "This area has favourable traits and some to watch — balanced.",
+   "thuan": "Many traits in this area are favorable.",
+   "can_bang": "This area has favorable traits and some to watch — balanced.",
    "can_chu_dong": "This area has a few traits worth actively looking after."
   },
-  "suc_khoe_mo": "Medical face reading does not diagnose illness. The Inner Classic links each area of the face with a body system; changes in colour usually mean changes in daily rhythm. What follows are only reminders to take care and get checked.",
+  "suc_khoe_mo": "Medical face reading does not diagnose illness. The Inner Classic links each area of the face with a body system; changes in color usually mean changes in daily rhythm. What follows are only reminders to take care and get checked.",
   "suc_khoe_mien_tru": "These notes are preventive suggestions based on old books and are not medical advice. If you have symptoms, see a doctor — do not wait for a face reading.",
   "nam_nay": "At age {tuoi} (counted the traditional East Asian way), the yearly-position book reads {ten}, in the area of {vung}{ben}. What you observed there: {quan_sat}.",
   "nam_nay_khong_quan_sat": "At age {tuoi} (counted the traditional East Asian way), the yearly-position book reads {ten}, in the area of {vung}{ben}. You have not answered any question about this area yet; open the Survey to add it.",
   "nam_toi": "{nam} (age {tuoi}): {ten} — {vung}.",
   "luu_nien_giai_thich": "The old books divide the face into 100 positions, one for each age, running from the ears (1–14) up to the forehead, down the nose and mouth to the chin (71–75), then around the face by the 12 branches (76–99). This is the books' WAY OF LOOKING, not a forecast: where the area for an age is full and bright, that age goes easier; where it has lines or is dark, that age calls for more initiative.",
   "nam_nay_muc": {
-   "thuan": "You see this year's area as favourable — a year to push things forward.",
-   "can_bang": "This year's area has favourable traits and some to watch — a steady year.",
+   "thuan": "You see this year's area as favorable — a year to push things forward.",
+   "can_bang": "This year's area has favorable traits and some to watch — a steady year.",
    "can_chu_dong": "You see traits worth caring for in this year's area — a year to go slower and look after your energy."
   },
-  "la_so_hop": "Your face shape carries the {hinh} element; your Bazi chart, read by {cach}, needs to add {can}. {quan_he}",
-  "la_so_sinh": "The element of your face shape feeds the element you need — the old books call it what you build up nourishing what you were born with: favourable.",
-  "la_so_trung": "The element of your face shape is the very element you need — the old books call it what you build up already making up for what you were born with: very favourable.",
-  "la_so_khac": "The element of your face shape restrains the element you need — nothing to worry about; your natural way of living and what the chart needs simply pull in two directions, so make it up through habits (colours, work, daily rhythm) rather than appearance.",
+  "la_so_hop": "Your face shape carries the {hinh} element; your BaZi chart, read by {cach}, needs to add {can}. {quan_he}",
+  "la_so_sinh": "The element of your face shape feeds the element you need — the old books call it what you build up nourishing what you were born with: favorable.",
+  "la_so_trung": "The element of your face shape is the very element you need — the old books call it what you build up already making up for what you were born with: very favorable.",
+  "la_so_khac": "The element of your face shape restrains the element you need — nothing to worry about; your natural way of living and what the chart needs simply pull in two directions, so make it up through habits (colors, work, daily rhythm) rather than appearance.",
   "la_so_bi_khac": "The element you need restrains the element of your face shape — in everyday terms: what the chart needs will 'bend' your natural ways; take it slowly.",
   "la_so_trung_tinh": "The two elements neither feed nor restrain each other directly: adding what the chart needs does not clash with your natural ways.",
   "la_so_pha": "Your face shape does not lean clearly toward one element (a mixed shape) — the old books advise reading it by the strongest trait; as for the chart, just add the element it needs, your face shape does not get in the way.",
-  "la_so_thieu": "This chapter needs your date and time of birth (Bazi) — add your birth time to your profile to compare your face shape with the element your chart needs.",
+  "la_so_thieu": "This chapter needs your date and time of birth (BaZi) — add your birth time to your profile to compare your face shape with the element your chart needs.",
   "loi_khuyen_mo": "'Where the heart leads, the face follows' — if the heart is there but the face is not yet, the face will grow from the heart. Every line on the face is years of habit; change the habit and the face follows. Below are free actions gathered from every chapter.",
   "ket": "The old face-reading books speak about tendencies, not about what will happen; and a face you observe yourself is always truer than a face someone else reads. Look again in three months — any line that has faded is a habit you have changed.",
   "cum_doi_thuong": "in plain words",
@@ -2598,8 +2598,8 @@
   },
   "diem": [
    {
-    "ten": "Hairline at the centre of the forehead",
-    "mo": "Where the hair starts to grow, right at the centre of the forehead. If a fringe covers it, estimate where the hairline is."
+    "ten": "Hairline at the center of the forehead",
+    "mo": "Where the hair starts to grow, right at the center of the forehead. If a fringe covers it, estimate where the hairline is."
    },
    {
     "ten": "Forehead edge, left of the photo",
@@ -2751,7 +2751,7 @@
    "tran": "In profile, the mid-forehead stands {tran_cong} of the forehead height off the line from hairline to brow (usually about 0.05: a slight curve).",
    "son_can": "The angle between forehead and nose bridge at the nose root is {goc_son_can}° (usually 115–135°; a wide angle = a high nose root, flowing from the forehead).",
    "song_mui_nghieng": "The nose bridge bulges {gu_mui} of its length off the straight root–tip line; the tip projects {nho_mui} of the nose length (usually about 0.3).",
-   "cam_nghieng": "The facial convexity angle (brow centre – nose base – chin) is {loi_mat}° (usually 8–16°; larger = a receding chin).",
+   "cam_nghieng": "The facial convexity angle (brow center – nose base – chin) is {loi_mat}° (usually 8–16°; larger = a receding chin).",
    "tai_nghieng": "In profile: the top of the ear is {dinh_tai} the brows; the earlobe is {dai_tai} the nose base (old texts: ears level with the brows and lobes reaching the nose base are good ears).",
    "canh_bao_hai_nghieng": "The two profile photos disagree on: {cau} — these features are not suggested yet; re-mark them so they match, or use one photo only.",
    "tran_thang": "The forehead (at the brow tails) is {tran_ma} of the cheekbone width and takes {thuong}% of the face length. Fullness, bulge or dip needs a profile photo."

@@ -242,9 +242,39 @@ def _thuong_khong_dau_cau(s: str) -> str:
     return " ".join((s or "").lower().split()).rstrip(".!?…:; ")
 
 
-def _mo_rong_tieu_de(tieu_de: str, noi_dung: str, toi_da: int = 60) -> str | None:
+_DIEM_DUOI_EN = re.compile(r"(?<!UTC)(?<!offset)\s+[+−-][1-9]\d*(?=(?:\s*[;→—–]|$))")
+_TREO_CAT_EN = frozenset({"the", "a", "an", "of", "with", "for", "and", "or", "to", "in", "on", "at", "by", "your", "from"})
+
+
+def cat_tieu_de(s: str, toi_da_vi: int = 60, toi_da_en: int = 140) -> str:
+    """Cắt tiêu đề hộp: bản Việt giữ nguyên `[:toi_da_vi]`; bản Anh cắt theo ranh giới từ (≤ `toi_da_en`), không cắt giữa từ."""
+    from app import ngon_ngu  # noqa: PLC0415
+    if ngon_ngu.la_viet():
+        return s[:toi_da_vi]
+    t = " ".join((s or "").split())
+    if len(t) <= toi_da_en:
+        return t
+    cat = t[:toi_da_en + 1].rsplit(" ", 1)[0].rstrip(" ,;:—–-")
+    w = cat.split()
+    while len(w) > 3 and w[-1].lower() in _TREO_CAT_EN:
+        w.pop()
+    return " ".join(w) if w else t[:toi_da_en].rstrip()
+
+
+def gon_can_cu_en(s: str) -> str:
+    """Bản Anh: bỏ đuôi điểm thô (+1 / −1 / −2 / 0) trong dòng `can_cu` để căn cứ đọc tự nhiên, giữ nguyên bản Việt."""
+    from app import ngon_ngu  # noqa: PLC0415
+    if ngon_ngu.la_viet() or not isinstance(s, str):
+        return s
+    return _DIEM_DUOI_EN.sub("", s).strip()
+
+
+def _mo_rong_tieu_de(tieu_de: str, noi_dung: str, toi_da: int | None = None) -> str | None:
     """Tiêu đề trùng hộp khác trong chương → lấy thêm vế kế tiếp của CHÍNH câu thân (vd "Bạn điềm tĩnh" →
     "Bạn điềm tĩnh, biết tổ chức và giữ của"). Không có vế kế / quá dài → None."""
+    from app import ngon_ngu  # noqa: PLC0415
+    if toi_da is None:
+        toi_da = 60 if ngon_ngu.la_viet() else 105
     t = (tieu_de or "").strip().rstrip(".!?…:; ")
     cau = re.split(r"(?<=[.!?…])\s", " ".join((noi_dung or "").split()), maxsplit=1)[0].rstrip(".!?… ")
     if len(t) < 4 or not cau.lower().startswith(t.lower()):
@@ -279,9 +309,25 @@ def tieu_de_khong_trung(hop: list[dict]) -> dict[tuple[str, str], str]:
 # `vi_quyet_dinh` — ở bản Anh chạy bản Việt trước, GHI các quyết định đó (theo khoá ổn định: mã chương, chỉ số đoạn,
 # mã kiểm chứng), rồi lượt bản Anh LÀM THEO. Bản Việt không đổi (không qua nhánh này).
 import contextvars as _cv
+import copy as _copy
 from functools import wraps as _wraps
 
 _QUYET: _cv.ContextVar[tuple[str, dict] | None] = _cv.ContextVar("doi_song_quyet", default=None)
+_BO_NHO: _cv.ContextVar[dict | None] = _cv.ContextVar("doi_song_bo_nho", default=None)
+
+
+def nho_luot(khoa: tuple, fn, *, ban_sao: bool = False):
+    """Tái dùng kết quả tính toán thuần số học (không phụ thuộc ngôn ngữ) giữa lượt 1 (ghi VI) và lượt 2 (theo EN)
+    trong cùng một lời gọi `vi_quyet_dinh`. Ngoài `vi_quyet_dinh` (kể cả toàn bộ bản Việt) chỉ gọi `fn()` trực tiếp."""
+    mem = _BO_NHO.get()
+    if mem is None:
+        return fn()
+    if khoa in mem:
+        v = mem[khoa]
+        return _copy.deepcopy(v) if ban_sao else v
+    v = fn()
+    mem[khoa] = _copy.deepcopy(v) if ban_sao else v
+    return v
 
 
 def quyet(khoa: tuple, mac_dinh):
@@ -303,24 +349,29 @@ def dang_theo() -> bool:
 
 
 def vi_quyet_dinh(fn):
-    """Bọc hàm dựng báo cáo: bản ngôn ngữ khác chạy bản Việt (ghi quyết định) rồi chạy lại theo đúng quyết định đó."""
+    """Bọc hàm dựng báo cáo: bản ngôn ngữ khác chạy bản Việt (ghi quyết định) rồi chạy lại theo đúng quyết định đó.
+    Tạo bộ nhớ tạm `_BO_NHO` theo từng lượt gọi để lượt 2 tái dùng các phép tính thuần số học đã chạy ở lượt 1."""
     @_wraps(fn)
     def boc(*a, **kw):
         from app import ngon_ngu  # noqa: PLC0415
         if ngon_ngu.la_viet() or _QUYET.get() is not None:
             return fn(*a, **kw)
         d: dict = {}
-        tok = _QUYET.set(("ghi", d))
+        tok_mem = _BO_NHO.set({})
         try:
-            with ngon_ngu.dung(ngon_ngu.MAC_DINH):
-                fn(*a, **kw)
+            tok = _QUYET.set(("ghi", d))
+            try:
+                with ngon_ngu.dung(ngon_ngu.MAC_DINH):
+                    fn(*a, **kw)
+            finally:
+                _QUYET.reset(tok)
+            tok = _QUYET.set(("theo", d))
+            try:
+                return fn(*a, **kw)
+            finally:
+                _QUYET.reset(tok)
         finally:
-            _QUYET.reset(tok)
-        tok = _QUYET.set(("theo", d))
-        try:
-            return fn(*a, **kw)
-        finally:
-            _QUYET.reset(tok)
+            _BO_NHO.reset(tok_mem)
     return boc
 
 
@@ -366,6 +417,20 @@ def gon_bao_cao(bc: dict, gon_doan: bool = True) -> dict:
         h["tieu_de"] = doi_tieu_de.get((h.get("ma_mau") or "", h.get("tieu_de", "")), h.get("tieu_de", ""))
         h["noi_dung"] = g["noi_dung"] if g else than_khong_lap_tieu_de(h.get("tieu_de", ""), h.get("noi_dung", "")) \
             or h.get("noi_dung", "")
+        if h.get("can_cu"):
+            h["can_cu"] = [gon_can_cu_en(x) for x in h["can_cu"]]
+    from app import ngon_ngu as _nn  # noqa: PLC0415
+    if not _nn.la_viet():
+        def _gon_cu_de_quy(x) -> None:
+            if isinstance(x, dict):
+                if isinstance(x.get("can_cu"), list):
+                    x["can_cu"] = [gon_can_cu_en(s) if isinstance(s, str) else s for s in x["can_cu"]]
+                for v in x.values():
+                    _gon_cu_de_quy(v)
+            elif isinstance(x, list):
+                for v in x:
+                    _gon_cu_de_quy(v)
+        _gon_cu_de_quy(bc)
     da: dict[str, str] = {h["ma_mau"]: "cot_loi" for h in bc.get("cot_loi") or [] if h.get("ma_mau")}
     for c in chuong_ds:
         for h in c.get("hop") or []:
@@ -549,6 +614,17 @@ def kiem_giong_van(bc: dict, ds: list[str] | None = None, mo_dun: str | None = N
 # không "năm nên chú ý", không lời hoàn cảnh), chưa bị hạ / gập.
 _MA_CHUNG = (".muc.", ".yb.", ".chu_y.", ".hoan_canh.", ".hoi.", ".cd.")
 _HANH = ("Kim", "Mộc", "Thủy", "Thuỷ", "Hỏa", "Hoả", "Thổ")
+_TEN_RIENG_EN = frozenset({
+    "Metal", "Wood", "Water", "Fire", "Earth",
+    "Zi", "BaZi", "Bazi", "I", "I'm", "I've", "I'll", "I'd",
+    "Tai", "Hua", "Lu", "Quan", "Ke", "Ji", "Tian", "Di", "Feng", "Qi", "Yin", "Yang",
+    "Jia", "Yi", "Bing", "Ding", "Wu", "Geng", "Xin", "Ren", "Gui",
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig",
+    "Pythagorean", "Tarot", "Numerology", "Ching",
+    "North", "South", "East", "West",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+})
 
 
 def _hop_rieng(c: dict, loai: str) -> list[dict]:
@@ -566,10 +642,24 @@ def _chon_hop(c: dict, loai: str) -> dict | None:
 
 
 def _cum(tieu_de: str) -> str:
-    """Tiêu đề hộp thành một vế câu: bỏ dấu chấm cuối, hạ chữ đầu (trừ tên hành, tên riêng viết hoa ở chữ thứ hai)."""
+    """Tiêu đề hộp thành một vế câu: bỏ dấu chấm cuối, hạ chữ đầu (trừ tên hành; bản Anh giữ viết hoa tên riêng / danh từ riêng)."""
+    from app import ngon_ngu  # noqa: PLC0415
     t = " ".join(tieu_de.split()).rstrip(".… ")
-    dau = t.split(" ", 1)[0]
-    return t if dau.rstrip(":,") in _HANH else t[:1].lower() + t[1:]
+    if not t:
+        return t
+    tu = t.split(" ")
+    dau = tu[0].rstrip(":,;-")
+    if ngon_ngu.la_viet():
+        return t if dau in _HANH else t[:1].lower() + t[1:]
+    # Bản Anh: giữ nguyên viết hoa với tên riêng (Metal, Zi Wei, BaZi, I Ching, Tai Sui, Hua Lu, Hua Ji, I ...),
+    # từ viết tắt / CamelCase (BaZi, AI), hoặc cụm danh từ riêng viết hoa liên tiếp (hai từ đầu đều viết hoa).
+    if (
+        dau in _TEN_RIENG_EN
+        or (len(dau) >= 2 and any(ch.isupper() for ch in dau[1:]))
+        or (len(tu) >= 2 and tu[1][:1].isupper() and tu[1].rstrip(":,;-") not in ("I",))
+    ):
+        return t
+    return t[:1].lower() + t[1:]
 
 
 def tom_tu_hop(c: dict) -> str | None:

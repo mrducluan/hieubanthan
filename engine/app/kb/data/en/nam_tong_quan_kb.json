@@ -66,9 +66,9 @@
     "ranh_gioi": "Having a child is a matter of chance and health. The mother's health, the family's circumstances and your doctor's advice always come before the zodiac; do not force a birth date or medical intervention just to land on a 'good' year. This is not medical advice."
   },
   "cuoi_hoi": {
-    "cach_tinh": "Folk custom checks the Kim Lau (Golden Tower) rule for weddings by the bride's lunar age: lunar age = wedding year − lunar birth year + 1; if it leaves 1, 3, 6 or 8 when divided by 9, the year counts as a Kim Lau year. Some places also check the groom or count differently — the system follows the most common way and looks at the bride only.",
-    "muon_tuoi": "Families who keep the custom and find the wedding year is a Kim Lau year usually move the wedding into the next lunar year (after Tet), or hold the asking ceremony first and the wedding later. Many couples marry as planned.",
-    "ranh_gioi": "Kim Lau is a custom to consult. How well the two of you get on, how ready you are and both families' circumstances matter more than age."
+    "cach_tinh": "Vietnamese folk custom checks the Kim Lau rule for weddings using the bride's East Asian age (tuoi mu = wedding year − lunar birth year + 1). If dividing that age by 9 leaves a remainder of 1, 3, 6, or 8, the year counts as a Kim Lau year. Regional practices vary—some families also check the groom or count differently—so this system follows the most common convention and checks the bride's age only.",
+    "muon_tuoi": "Families who observe this custom during a Kim Lau year often schedule the wedding for the next lunar year (after Lunar New Year / Tet), or hold the engagement ceremony first and the wedding later. Many modern couples simply proceed as planned.",
+    "ranh_gioi": "Kim Lau is a cultural custom to keep in mind, not a strict rule. Compatibility, emotional readiness, and both families' practical plans carry far more weight than age counts."
   },
   "theo_tuoi": {
     "chi": {

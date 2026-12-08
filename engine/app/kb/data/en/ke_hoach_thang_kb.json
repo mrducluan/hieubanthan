@@ -1,0 +1,188 @@
+{
+  "_nguon": "KH-1 — Monthly Planning by Goal for /thoi-gian-toi (US English).",
+  "_trang_thai": "nhap_may",
+  "source": {
+    "id": "kh1_bien_tap",
+    "ten": "Hieuban editorial team — compiled from Pythagorean numerology, traditional almanac, and zodiac"
+  },
+  "source_id": "kh1_bien_tap",
+  "school_id": "tong_hop",
+  "trang_thai": "bien_tap",
+  "nguon": "Pythagorean Numerology · Traditional Almanac · Zodiac · Zi Wei Dou Shu · BaZi",
+  "nhip": {
+    "thuan": "Best Fit",
+    "duoc": "Workable",
+    "binh": "Neutral",
+    "can_nhac": "Weigh Carefully",
+    "cham": "Slow Down"
+  },
+  "dau": {
+    "thanso": "personal month {so} supports {hop}",
+    "con_giap": "{chi_thang} month harmonizes with your {chi_tuoi} year",
+    "tuvi": "favorable Zi Wei month",
+    "battu": "favorable BaZi month"
+  },
+  "cham": {
+    "con_giap": "{chi_thang} month clashes with your {chi_tuoi} year",
+    "tuvi": "Zi Wei month needs care",
+    "battu": "BaZi month needs care",
+    "khong_ngay": "no ideal almanac date for this activity"
+  },
+  "cau": {
+    "tra_loi": "{viec} over the next 12 months: the best-aligned months are {thang}.",
+    "tra_loi_duoc": "{viec} over the next 12 months: no month has two clear green lights; workable months are {thang}.",
+    "tra_loi_khong": "{viec} over the next 12 months: no single month stands out — choose the window that fits your schedule and pick a supportive almanac day.",
+    "ngay": "Supportive dates for key steps in {thang}: {ds}.",
+    "lui": "If possible, hold off on major steps in {thang} ({ly_do}).",
+    "cach_xep": "Each month counts how many timing layers point forward or advise caution — without adding numeric scores. Best Fit: two or more supportive signals and no caution signals. Slow Down: caution signals present with no supportive signals.",
+    "thieu_gio": "Currently based on birth date only (numerology, zodiac, almanac). Add birth time, gender, and birthplace to include Zi Wei Dou Shu and BaZi monthly layers.",
+    "ket": "Use this rhythm to organize your timing. Real-world readiness always comes first."
+  },
+  "viec": {
+    "doi_viec": {
+      "ten": "Changing jobs or starting a new role",
+      "cau_hoi": "Which month favors changing jobs?",
+      "so_hop": {
+        "5": "career change",
+        "1": "starting something new"
+      },
+      "viec_lich": "ky_ket",
+      "viec_lam": [
+        "Update your resume and speak with two people already working at your target organization.",
+        "Wait until you hold a signed written offer before giving notice at your current job.",
+        "Keep a cash buffer covering at least three months of living expenses during the transition."
+      ],
+      "ranh_gioi": ""
+    },
+    "khoi_su": {
+      "ten": "Launching a business or opening",
+      "cau_hoi": "Which month favors launching a business?",
+      "so_hop": {
+        "1": "starting something new",
+        "3": "putting yourself forward"
+      },
+      "viec_lich": "khai_truong",
+      "viec_lam": [
+        "Run a small pilot with a few trusted early customers before the public launch.",
+        "Budget enough runway for the first six months before reaching break-even.",
+        "Verify permits, registrations, and tax obligations before opening the doors."
+      ],
+      "ranh_gioi": "This is not investment or financial advice."
+    },
+    "ky_ket": {
+      "ten": "Signing contracts, negotiating pay, closing deals",
+      "cau_hoi": "Which month favors signing contracts or negotiating pay?",
+      "so_hop": {
+        "8": "closing deals and financial talks",
+        "2": "diplomatic negotiation"
+      },
+      "viec_lich": "ky_ket",
+      "viec_lam": [
+        "Read the full agreement from start to finish in the morning when your focus is sharpest.",
+        "Write down three non-negotiable terms before the meeting begins.",
+        "Ask for an extra day to review any clause that feels unclear."
+      ],
+      "ranh_gioi": "This is not legal advice; consult a qualified attorney for major contracts."
+    },
+    "mua_nha": {
+      "ten": "Buying a home or moving in",
+      "cau_hoi": "Which month favors buying a home or moving in?",
+      "so_hop": {
+        "4": "organizing finances",
+        "6": "caring for home and family"
+      },
+      "viec_lich": "nhap_trach",
+      "viec_lam": [
+        "Verify property title, liens, and zoning records before paying any deposit.",
+        "Keep monthly mortgage or housing payments comfortably within your budget.",
+        "Visit the property at two different times of day to check light, noise, and neighborhood activity."
+      ],
+      "ranh_gioi": "This is not financial, real estate, or legal advice."
+    },
+    "xay_nha": {
+      "ten": "Building or major home renovation",
+      "cau_hoi": "Which month favors building or renovating a home?",
+      "so_hop": {
+        "4": "organizing finances and steady execution",
+        "6": "caring for home and family"
+      },
+      "viec_lich": "dong_tho",
+      "kiem_nam": "lam_nha",
+      "viec_lam": [
+        "Secure building permits before locking in a groundbreaking date.",
+        "Finalize drawings and itemized estimates first, and add a contingency reserve for overruns.",
+        "Consult a licensed structural engineer before removing walls or adding floors."
+      ],
+      "ranh_gioi": "Consult structural engineers and local permitting authorities for safety and compliance."
+    },
+    "cuoi_hoi": {
+      "ten": "Getting married",
+      "cau_hoi": "Which month favors getting married?",
+      "so_hop": {
+        "6": "relationship commitment",
+        "2": "nurturing partnership"
+      },
+      "viec_lich": "cuoi_hoi",
+      "kiem_nam": "kim_lau",
+      "viec_lam": [
+        "Bring both families together early to align on traditions and expectations.",
+        "Discuss shared finances, savings, and boundaries openly before the wedding day.",
+        "Choose a date that works practically for both partners; treat the almanac as a helpful reference."
+      ],
+      "ranh_gioi": ""
+    },
+    "di_xa": {
+      "ten": "Long-distance travel, study abroad, relocation",
+      "cau_hoi": "Which month favors relocating or studying abroad?",
+      "so_hop": {
+        "5": "traveling and trying new paths"
+      },
+      "viec_lich": "xuat_hanh",
+      "viec_lam": [
+        "Submit visa and travel paperwork at least one month ahead of deadlines.",
+        "Save encrypted copies of key documents on your phone and leave backups with family.",
+        "Confirm housing and local contacts at your destination before departure."
+      ],
+      "ranh_gioi": ""
+    },
+    "hoc_thi": {
+      "ten": "Studying, exams, skill building",
+      "cau_hoi": "Which month favors starting study or exam prep?",
+      "so_hop": {
+        "7": "deep study and research",
+        "4": "building foundational skills"
+      },
+      "viec_lich": "nhap_hoc",
+      "viec_lam": [
+        "Break your goal into weekly milestones with fixed study blocks.",
+        "Take a diagnostic practice test in week one to measure your baseline.",
+        "Prioritize a full night's sleep over late-night cramming before exam day."
+      ],
+      "ranh_gioi": "Exam outcomes depend on your preparation and effort."
+    },
+    "mua_xe": {
+      "ten": "Buying a car or major asset",
+      "cau_hoi": "Which month favors buying a vehicle or major asset?",
+      "so_hop": {
+        "4": "organizing finances",
+        "8": "closing a purchase"
+      },
+      "viec_lich": "mua_xe",
+      "viec_lam": [
+        "Compare quotes from at least three sellers before putting down a deposit.",
+        "Factor ongoing monthly costs (insurance, fuel, parking, maintenance) into your budget.",
+        "Take a test drive and read the warranty and financing terms carefully."
+      ],
+      "ranh_gioi": "This is not investment or financial advice."
+    }
+  },
+  "nam": {
+    "kim_lau_nu": "In lunar year {nam} (East Asian age {tuoi}), the traditional Kim Lau check flags caution for the bride — many families wait a year or observe customary workarounds.",
+    "kim_lau_nu_khong": "In lunar year {nam} (East Asian age {tuoi}), there is no traditional Kim Lau flag for the bride.",
+    "kim_lau_nam": "Folk tradition checks Kim Lau by the bride's East Asian age rather than the groom's.",
+    "kim_lau_thieu": "Folk tradition checks Kim Lau by the bride's East Asian age — select gender in the profile to view.",
+    "lam_nha_xau": "In lunar year {nam} (East Asian age {tuoi}), traditional building-age checks flag {xau} — many households postpone major construction or follow customary practices.",
+    "lam_nha_tot": "In lunar year {nam} (East Asian age {tuoi}), there is no traditional Kim Lau, Hoang Oc, or Tam Tai flag for building work.",
+    "tap_quan": "These are traditional folk notes only; they do not change the monthly timing rhythm above."
+  }
+}

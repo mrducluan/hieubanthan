@@ -60,8 +60,13 @@ def trang_bo_vi(ma: str, slug: str) -> dict:
     muc.append({"tieu_de": L("nt.trang.noi_ve", "{ten} nói về gì", ten=ten), "doan": mo_dau})
     if dd:
         dong = [L("nt.trang.dong", "{t}: {n} Việc nên làm: {v}", t=x['tieu_de'], n=x['noi_dung'], v=x['viec']) for _, x in dd]
-        trich_dan = [{"sach": kb.ten_nguon((x.get("sach") or {}).get("nguon")), "nguyen_van": " — ".join(v for v in ((x.get("sach") or {}).get("han"), (x.get("sach") or {}).get("trich")) if v),
-                      "nghia": (x.get("sach") or {}).get("y")} for _, x in dd if (x.get("sach") or {}).get("trich")][:3]
+        trich_dan = [
+            {"sach": kb.ten_nguon((x.get("sach") or {}).get("nguon")),
+             "nguyen_van": (" — ".join(v for v in ((x.get("sach") or {}).get("han"), (x.get("sach") or {}).get("trich")) if v)
+                            if ngon_ngu.la_viet() else ((x.get("sach") or {}).get("han") or "")),
+             "nghia": (x.get("sach") or {}).get("y")}
+            for _, x in dd if (x.get("sach") or {}).get("trich")
+        ][:3]
         muc.append({"tieu_de": L("nt.trang.cac_net", "Các nét hay gặp ở {ten} và sách xưa đọc ra sao", ten=ten.split(' (')[0]), "danh_sach": dong,
                     **({"trich_dan": trich_dan} if trich_dan else {})})
     if bv.get("he"):

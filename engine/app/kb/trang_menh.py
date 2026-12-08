@@ -41,7 +41,7 @@ def _kb() -> dict:
 def _dmy(d: dt.date) -> str:
     if ngon_ngu.la_viet():
         return d.strftime("%d/%m/%Y")
-    return f"{d.day} {L(f'trang_bt.thang.{d.month}', str(d.month))} {d.year}"   # EN-ALL: "6 February 2027"
+    return f"{L(f'trang_bt.thang.{d.month}', str(d.month))} {d.day}, {d.year}"   # EN-ALL: "February 6, 2027"
 
 
 def _doi(chi: str, nhom: set) -> str:

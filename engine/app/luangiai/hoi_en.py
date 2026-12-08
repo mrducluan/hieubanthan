@@ -51,8 +51,7 @@ def _ai(vai: str) -> str:
 
 def _ngay(iso: str) -> str:
     d = dt.date.fromisoformat(iso)
-    return L("tsq.ngay", "Ngày {d}/{m}/{y}", thu=_THU_EN[d.weekday()], d=d.day, m=d.month, ten_thang=_THANG_EN[d.month - 1],
-             y=d.year)
+    return f"{_THU_EN[d.weekday()]}, {_THANG_EN[d.month - 1]} {d.day}, {d.year}"
 
 
 def _thang(thang: int, nam: int | None) -> str:

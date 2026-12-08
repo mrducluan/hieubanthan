@@ -36,7 +36,7 @@
   },
   "nam_ca_nhan": {
    "tieu_de": "How is the Personal Year calculated?",
-   "noi_dung": "Reduce your birth day + birth month + the year in question to a single number from 1 to 9. The cycle repeats every 9 years. This site counts from 1 January; some schools change the year on your birthday, so the two methods differ in the early part of the year."
+   "noi_dung": "Reduce your birth day + birth month + the year in question to a single number from 1 to 9. The cycle repeats every 9 years. This site counts from January 1; some schools change the year on your birthday, so the two methods differ in the early part of the year."
   },
   "thang_ngay_ca_nhan": {
    "tieu_de": "Personal Month and Personal Day",
@@ -48,7 +48,7 @@
   },
   "bieu_do": {
    "tieu_de": "The birth chart",
-   "noi_dung": "A 3×3 grid holding the digits of your birth date (zeros left out): top row 3-6-9, middle 2-5-8, bottom 1-4-7. A filled square shows an emphasised strength; an empty square is something to learn."
+   "noi_dung": "A 3×3 grid holding the digits of your birth date (zeros left out): top row 3-6-9, middle 2-5-8, bottom 1-4-7. A filled square shows an emphasized strength; an empty square is something to learn."
   },
   "mui_ten": {
    "tieu_de": "Arrows in the chart",
@@ -56,7 +56,7 @@
   },
   "chi_so_phu": {
    "tieu_de": "Attitude, Maturity and Birthday numbers",
-   "noi_dung": "Attitude number = day + month of birth: the first impression you make. Maturity number = Life Path + Expression: the direction life leans towards after about 35–40. Birthday number = the day of the month reduced: a secondary talent."
+   "noi_dung": "Attitude number = day + month of birth: the first impression you make. Maturity number = Life Path + Expression: the direction life leans toward after about 35–40. Birthday number = the day of the month reduced: a secondary talent."
   },
   "chu_y": {
    "tieu_de": "Is Y a vowel or a consonant?",
@@ -72,15 +72,15 @@
   },
   "so_xui": {
    "tieu_de": "Are there unlucky or bad numbers?",
-   "noi_dung": "Pythagorean numerology has no unlucky or bad numbers: every number from 1 to 9 (and 11, 22, 33) has a strong side and a shadow side. The fear of 13 comes from Western culture, and the fear of 4 from its sound being close to the word for 'death' in Chinese — neither belongs to this system. In numerology, 13 is called 'karmic debt 13/4' when it appears while reducing the Life Path or a name number: it points to a lesson about discipline and persistence, not bad luck. A licence plate, house number or phone number with 13 says nothing about your luck."
+   "noi_dung": "Pythagorean numerology has no unlucky or bad numbers: every number from 1 to 9 (and 11, 22, 33) has a strong side and a shadow side. The fear of 13 comes from Western culture, and the fear of 4 from its sound being close to the word for 'death' in Chinese — neither belongs to this system. In numerology, 13 is called 'karmic debt 13/4' when it appears while reducing the Life Path or a name number: it points to a lesson about discipline and persistence, not bad luck. A license plate, house number or phone number with 13 says nothing about your luck."
   },
   "bai_hoc_nghiep": {
    "tieu_de": "How are karmic lessons calculated?",
    "noi_dung": "They are the digits from 1 to 9 that do not appear among the letter values of your full name. Each missing number points to a skill worth building."
   },
   "so_0_29_2": {
-   "tieu_de": "The number 0 and people born on 29 February",
-   "noi_dung": "0 is not placed in the birth chart (there is no square for 0) but still counts in the sums. People born on 29 February are calculated normally with day 29 of month 2; the Personal Year also uses 29 February."
+   "tieu_de": "The number 0 and people born on February 29",
+   "noi_dung": "0 is not placed in the birth chart (there is no square for 0) but still counts in the sums. People born on February 29 are calculated normally with day 29 of month 2; the Personal Year also uses February 29."
   },
   "khong_doi": {
    "tieu_de": "Does the Life Path number change over time?",
@@ -125,6 +125,10 @@
   "chi_so_quan_trong": {
    "tieu_de": "Which number matters most?",
    "noi_dung": "Most books put the Life Path first: it speaks of your road and your main lesson. The Expression number (from your full name) speaks of how you show yourself and what you tend to do well; the Soul Urge speaks of what you long for inside; the Personality number is the impression others see. No number 'beats' another — read them together: where the numbers agree is your clearest trait, and where they differ is where you tend to feel torn."
+  },
+  "chi_so_ten_them": {
+   "tieu_de": "Hidden Passion, Balance, Rational Thought, Subconscious Self, and Bridge Numbers",
+   "noi_dung": "These are secondary indicators derived from your full name. Your Hidden Passion is the digit that appears most often when converting your name's letters into numbers. Your Balance Number adds the initials of each part of your name, showing how you regain steadiness under stress. Rational Thought adds your first name to your birth day, reflecting how you process decisions. Subconscious Self subtracts the number of missing digits in your name from 9, showing how you react to surprises. Bridge Numbers measure the gap between two core numbers, pointing to practical habits that help competing sides of your personality work together. Together, these indicators add nuance to your four core numbers rather than replacing them."
   }
  }
 }

@@ -15,16 +15,17 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from app.calc import kinhdich
 from app.kb import tu_dien
 from app.hoidap import kinhdich as hoidap_kd
-from app import nhat_ky
+from app import loi_http, ngon_ngu, nhat_ky
 from app.config import ENGINE_VERSION
 from app.kb.loi import L
 from app.luangiai import kinhdich_hien as kd_hien
+from app.narrative import phan_loai_en
 
 router = APIRouter(prefix="/v1/kinhdich", tags=["kinhdich"])
 
@@ -45,7 +46,7 @@ class KhoiQueInput(BaseModel):
 @router.post("/khoi-que")
 def api_khoi_que(inp: KhoiQueInput) -> dict:
     if inp.truong_phai == "luc_hao" and not inp.dung_than:
-        raise HTTPException(422, detail=(
+        raise loi_http.loi(422, "luc_hao_dung_than", (
             "Lục Hào: phải chốt dụng thần TRƯỚC khi gieo (Phụ Mẫu / Huynh Đệ / Tử Tôn "
             "/ Thê Tài / Quan Quỷ). Chọn sau khi thấy quẻ là tự lừa."))
 
@@ -59,7 +60,7 @@ def api_khoi_que(inp: KhoiQueInput) -> dict:
     try:
         que = kinhdich.khoi_que(vals)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
 
     flags: list[dict] = []
     if not inp.tieu_chi_sai:
@@ -123,21 +124,22 @@ class HoiKDInput(BaseModel):
 
 
 @router.post("/hoi")
-def api_hoi(inp: HoiKDInput, background: BackgroundTasks) -> dict:
+def api_hoi(inp: HoiKDInput, background: BackgroundTasks, request: Request) -> dict:
     """HH-1: phân loại → chọn phái (+ dụng thần) → ra quẻ → gói bằng chứng KB → trả lời."""
     if inp.cach_ra_que == "gieo_tay" and inp.gia_tri_hao is None:
-        raise HTTPException(422, detail="Gieo tay: cần 6 giá trị hào (6/7/8/9, hào 1 → 6).")
+        raise loi_http.loi(422, "gieo_tay_6_hao", "Gieo tay: cần 6 giá trị hào (6/7/8/9, hào 1 → 6).")
     if inp.cach_ra_que == "mai_hoa_so" and (inp.so_mai_hoa is None or any(x <= 0 or x > 9999 for x in inp.so_mai_hoa)):
-        raise HTTPException(422, detail="Mai Hoa theo số: cần hai số nguyên dương (1–9999) bạn tự chọn.")
+        raise loi_http.loi(422, "mai_hoa_so", "Mai Hoa theo số: cần hai số nguyên dương (1–9999) bạn tự chọn.")
     if inp.cach_ra_que == "mai_hoa_phuong" and not inp.phuong_mai_hoa:
-        raise HTTPException(422, detail="Mai Hoa theo phương vị: cần chọn phương.")
+        raise loi_http.loi(422, "mai_hoa_phuong", "Mai Hoa theo phương vị: cần chọn phương.")
     try:
-        kq = hoidap_kd.tra_loi(inp.cau_hoi.strip(), inp.che_do, gia_tri_hao=inp.gia_tri_hao,
-                               thoi_diem=inp.thoi_diem.replace(tzinfo=None) if inp.thoi_diem else None,
-                               phuong_phap=inp.phuong_phap, cach_ra_que=inp.cach_ra_que, lich=inp.lich,
-                               chu_de=inp.chu_de, so_mai_hoa=inp.so_mai_hoa, phuong_mai_hoa=inp.phuong_mai_hoa)
+        with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "kinhdich", request.headers.get("x-phan-loai-ai") == "1"):
+            kq = hoidap_kd.tra_loi(inp.cau_hoi.strip(), inp.che_do, gia_tri_hao=inp.gia_tri_hao,
+                                   thoi_diem=inp.thoi_diem.replace(tzinfo=None) if inp.thoi_diem else None,
+                                   phuong_phap=inp.phuong_phap, cach_ra_que=inp.cach_ra_que, lich=inp.lich,
+                                   chu_de=inp.chu_de, so_mai_hoa=inp.so_mai_hoa, phuong_mai_hoa=inp.phuong_mai_hoa)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     if (inp.trong_so or inp.ca_nhan) and kq.get("doc_que"):
         from app.luangiai import doi_song_khuon as kh  # noqa: PLC0415
         kh.ap_hoc(kq["doc_que"], {k: v.model_dump() for k, v in (inp.trong_so or {}).items()}, inp.ca_nhan)
@@ -148,7 +150,9 @@ def api_hoi(inp: HoiKDInput, background: BackgroundTasks) -> dict:
     if kq.get("que"):                       # EN-ALL GĐ 6: câu CALC (quy tắc đọc, nguồn, ứng kỳ số) theo ngôn ngữ — sau nhật ký
         kq = {**kq, "que": kd_hien.que(kq["que"]), "mai_hoa": kd_hien.mai_hoa(kq.get("mai_hoa"))} if "mai_hoa" in kq \
             else {**kq, "que": kd_hien.que(kq["que"])}
-    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(kq.get("cau_tra_loi", ""), "kinhdich")}
+    van_td = (kq.get("cau_tra_loi", "") if ngon_ngu.la_viet()
+              else "\n".join([kq.get("cau_tra_loi", ""), *(x for x in (kq.get("can_cu") or []) if isinstance(x, str))]))
+    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(van_td, "kinhdich")}
 
 
 class QueRiengInput(BaseModel):

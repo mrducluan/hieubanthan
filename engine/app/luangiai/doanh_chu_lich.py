@@ -44,8 +44,11 @@ def _thang_tu(tu: dt.date) -> list[tuple[int, int]]:
     return ra
 
 
+_THANG_NGAN_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 def _nhan(y: int, m: int) -> str:
-    return f"T{m}/{y}"
+    return f"T{m}/{y}" if ngon_ngu.la_viet() else f"{_THANG_NGAN_EN[m - 1]} {y}"
 
 
 def lich_quyet_dinh_12_thang(ngay: int, thang: int, nam: int, gioi_tinh: str = "nam", gio: str | None = None,

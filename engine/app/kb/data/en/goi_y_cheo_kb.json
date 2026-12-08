@@ -34,7 +34,7 @@
    ],
    "cau_hoi": [
     "And what does your chart say about money and love?",
-    "What is the ten-year period you are in now most favourable for?",
+    "What is the ten-year period you are in now most favorable for?",
     "In the next three months, which month is easiest for the big thing you are planning?"
    ],
    "chung": {
@@ -54,12 +54,12 @@
    }
   },
   "bat_tu": {
-   "ten": "Bazi",
+   "ten": "BaZi",
    "nhan": "Day Master {can} {hanh}",
    "cta": "See your Four Pillars",
    "mo_dau": [
     "The day you were born carries the image of {hinh_tuong}: {tinh_chat}.",
-    "Bazi likens each person to an image from nature. Yours is {hinh_tuong} — {tinh_chat}.",
+    "BaZi likens each person to an image from nature. Yours is {hinh_tuong} — {tinh_chat}.",
     "Of the four pillars of your birth, the part that speaks about you is {hinh_tuong}: {tinh_chat}."
    ],
    "than": {
@@ -74,7 +74,7 @@
     "Which month this year is good for you to start something new?"
    ],
    "chung": {
-    "cau": "Bazi likens each person to an image from nature — a great tree, a flame, a stream, a gem… depending on the birth date.",
+    "cau": "BaZi likens each person to an image from nature — a great tree, a flame, a stream, a gem… depending on the birth date.",
     "cau_hoi": "What is your image?",
     "cta": "Enter your birth date to see"
    }
@@ -99,7 +99,7 @@
     "cta": "Enter your birth year to see"
    },
    "thieu_gioi_tinh": {
-    "cau": "Favourable directions depend on birth year and gender — in the same year, men and women suit different directions.",
+    "cau": "Favorable directions depend on birth year and gender — in the same year, men and women suit different directions.",
     "cau_hoi": "Add your gender to see which direction suits you best?",
     "cta": "Add your gender"
    }
@@ -137,7 +137,7 @@
    ],
    "cau_hoi": [
     "Where was the Moon that day, and what does it say about your private emotional rhythm?",
-    "With your birth time and place added, how does your rising horizon colour the picture?",
+    "With your birth time and place added, how does your rising horizon color the picture?",
     "Placed beside your Eastern chart, where do the two portraits echo each other?"
    ],
    "chung": {

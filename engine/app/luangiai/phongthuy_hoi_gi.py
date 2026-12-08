@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from app import ngon_ngu
 from app.calc import huyen_khong as hk
 from app.calc import phongthuy as pt
 from app.calc import tuoi_dan_gian as tdg
@@ -25,6 +26,7 @@ from app.kb import nap
 from app.kb import ten as _ten
 from app.luangiai import phongthuy_bo_cuc as bo_cuc
 from app.luangiai import phongthuy_doi_song as ds
+from app.luangiai import phongthuy_hien as _pt_hien
 
 TEP = "phongthuy_hoi_gi_kb.json"
 MA = ("cua_chinh", "bo_cuc", "gia_dinh", "han_nam", "so_sanh", "mo_quan")
@@ -119,6 +121,8 @@ def _cua_chinh(r: dict, nha: dict, sinh: dict | None) -> dict:
     mq = ds._menh(sinh)
     if do is not None:
         r["da_tinh"] = {k: v for k, v in pt.do_huong(do).items() if k in ("do_huong", "huong", "son_huong", "do_toa", "toa", "son_toa", "canh_bao")}
+        if not ngon_ngu.la_viet() and r["da_tinh"].get("canh_bao"):
+            r["da_tinh"]["canh_bao"] = _pt_hien.canh_bao_do(r["da_tinh"]["canh_bao"])
     else:
         r["da_tinh"] = {"huong": huong}
     if mq is None:
@@ -254,12 +258,16 @@ def _han_nam(r: dict, nha: dict, sinh: dict | None, nam_lx: int, nam_am: int) ->
     nhan = {}
     for p, k in ((ts, "tam_sat"), (p2, "2"), (p5, "5")):
         nhan[p] = _m(f"hn.nhan.{k}")
-    r["luoi_nam"] = {"nam": nam_lx, "can_chi": hn["can_chi"],
-                     "o": [{"cung": x["cung"], "phuong": x["phuong"], "sao": x["sao"], "nhan": nhan.get(x["phuong"])} for x in hn["phi_tinh"]]}
+    r["luoi_nam"] = {"nam": nam_lx, "can_chi": hn["can_chi"] if ngon_ngu.la_viet() else _can_chi(hn["can_chi"]),
+                     "o": [{"cung": x["cung"], "phuong": ("Center" if not ngon_ngu.la_viet() and x["phuong"] == "Giữa nhà" else x["phuong"]),
+                            "sao": x["sao"], "nhan": nhan.get(x["phuong"])} for x in hn["phi_tinh"]]}
     if sinh:
         from app.luangiai import tuoi_dan_gian as L_tdg  # noqa: PLC0415
         s_ngay = sinh.get("ngay")
         t = L_tdg.xem_tuoi_lam_nha(sinh["nam"], nam_am, s_ngay.month if s_ngay else None, s_ngay.day if s_ngay else None)
+        if not ngon_ngu.la_viet():
+            from app.luangiai import nam_tuoi_hien as _nth  # noqa: PLC0415
+            t = _nth.lam_nha(t)
         r["y"].append({"nhan": "tuoi", "noi_dung": _m("hn.tuoi", nam_am=nam_am, y=t["tra_loi_nhanh"])})
     r["lien_ket"] = _lien_ket(_kb()["cau_hoi"]["han_nam"]["lien_ket"], nam=nam_lx)
     return r

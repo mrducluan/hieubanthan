@@ -5,15 +5,15 @@
   "tu_phu_dong_cung": {
    "ten": "Zi Fu Tong Gong (Zi Wei and Tian Fu together)",
    "dieu_kien": "Zi Wei and Tian Fu both sit in the Life Palace (in Yin or Shen).",
-   "y": "The emperor star and the treasury star together: a calm presence with a gift for organising, keeping and building up; people readily trust you with big tasks.",
+   "y": "The emperor star and the treasury star together: a calm presence with a gift for organizing, keeping and building up; people readily trust you with big tasks.",
    "mat_toi": "Can be set in your ways, like to stay in control and resist change; sometimes you take on too much because you don't want to hand over authority.",
-   "loi_khuyen": "Use your steadiness to be the pillar, but practise listening and truly hand tasks over for others to decide.",
+   "loi_khuyen": "Use your steadiness to be the pillar, but practice listening and truly hand tasks over for others to decide.",
    "co_ca": "Zi Fu tong gong zhong shen fu hou — editorial translation: Zi Wei and Tian Fu in one palace: a life of ample blessings."
   },
   "tu_phu_vu_tuong": {
    "ten": "Zi Fu Wu Xiang (Zi Wei, Tian Fu, Wu Qu, Tian Xiang)",
    "dieu_kien": "The Life Palace's three supporting palaces and opposite palace hold all of Zi Wei, Tian Fu, Wu Qu and Tian Xiang.",
-   "y": "A group of stars for organising and managing: suits structured settings, taking responsibility, and managing money and people.",
+   "y": "A group of stars for organizing and managing: suits structured settings, taking responsibility, and managing money and people.",
    "mat_toi": "Heavy on order and appearances; can be rigid when a situation calls for flexibility.",
    "loi_khuyen": "Building systems and processes is your strength — keep some soft space for creativity."
   },
@@ -28,7 +28,7 @@
   "co_nguyet_dong_luong": {
    "ten": "Ji Yue Tong Liang (Tian Ji, Tai Yin, Tian Tong, Tian Liang)",
    "dieu_kien": "The Life Palace's three supporting palaces and opposite palace hold Tian Ji, Tai Yin, Tian Tong and Tian Liang.",
-   "y": "The old books say this pattern 'makes an official': suits working in organisations, specialist work, administration, education and service; life is fairly stable.",
+   "y": "The old books say this pattern 'makes an official': suits working in organizations, specialist work, administration, education and service; life is fairly stable.",
    "mat_toi": "Wary of risk and easily content with what you have; you weigh things up a lot and decide slowly.",
    "loi_khuyen": "Build on deep expertise and thoroughness; now and then, test yourself with a bigger goal.",
    "co_ca": "Ji Yue Tong Liang zuo li ren — editorial translation: Tian Ji, Tai Yin, Tian Tong and Tian Liang: one who serves as an official."
@@ -62,7 +62,7 @@
    "dieu_kien": "Qi Sha sits in the Life Palace in Zi or Wu.",
    "y": "The general star looking up to the emperor star: big ambitions, willing to take on hard work, an independent spirit.",
    "mat_toi": "A life with many ups and downs; you can go to extremes when cornered.",
-   "loi_khuyen": "Prepare thoroughly before charging in; keep a calm adviser at your side.",
+   "loi_khuyen": "Prepare thoroughly before charging in; keep a calm advisor at your side.",
    "co_ca": "Chao Dou yang Dou jue lu rong chang — editorial translation: Facing the Dipper, looking up to the Dipper: rank and income flourish."
   },
   "hung_tu_can_nguyen": {
@@ -75,7 +75,7 @@
   "nhat_le_trung_thien": {
    "ten": "Ri Li Zhong Tian (the sun shining at midday)",
    "dieu_kien": "Tai Yang sits in the Life Palace in Wu.",
-   "y": "The midday sun: generous and warm, keen to contribute and be recognised; suits public-facing work, leadership and media.",
+   "y": "The midday sun: generous and warm, keen to contribute and be recognized; suits public-facing work, leadership and media.",
    "mat_toi": "Worn out from giving too much, concerned about face, and prone to doing others' work for them.",
    "loi_khuyen": "Dare to stand in front of a crowd but save your strength; set limits on carrying others' loads."
   },
@@ -90,7 +90,7 @@
   "tho_tinh_nhap_mieu": {
    "ten": "Shou Xing Ru Miao (the Longevity Star in its temple)",
    "dieu_kien": "Tian Liang sits in the Life Palace in Wu.",
-   "y": "The protecting star well placed: a caring heart; suits counselling, healthcare, education and social work; troubles tend to find a way out.",
+   "y": "The protecting star well placed: a caring heart; suits counseling, healthcare, education and social work; troubles tend to find a way out.",
    "mat_toi": "Likes to play the teacher and lecture; easily takes on other people's problems.",
    "loi_khuyen": "Protect people by giving them the ability to stand on their own.",
    "co_ca": "Liang ju Wu wei guan zi qing xian — editorial translation: Tian Liang in Wu: an official standing that is clean and distinguished."
@@ -117,11 +117,11 @@
    "y": "Words meeting the light: suits professions that use words — teaching, media, law, diplomacy; reputation comes through openness.",
    "mat_toi": "Prone to disputes over words and arguing to win.",
    "loi_khuyen": "Use words to shed light on things, not to beat people.",
-   "co_ca": "Ju Ri tong gong guan feng san dai — editorial translation: Ju Men and Tai Yang in one palace: honours reaching three generations."
+   "co_ca": "Ju Ri tong gong guan feng san dai — editorial translation: Ju Men and Tai Yang in one palace: honors reaching three generations."
   },
   "cu_co_dong_lam": {
    "ten": "Ju Ji Tong Lin (Ju Men and Tian Ji together)",
-   "dieu_kien": "Ju Men and Tian Ji both sit in the Life Palace, in Mao or You (Rooster).",
+   "dieu_kien": "Ju Men and Tian Ji both sit in the Life Palace, in Mao or You.",
    "y": "Intelligence and speech: quick-witted, good at strategy and research, and at running a nimble small business.",
    "mat_toi": "Overthinks, changes your mind often and finds it hard to trust people.",
    "loi_khuyen": "Pick one direction for long enough that your intelligence turns into results.",
@@ -169,9 +169,9 @@
   "loc_ma_giao_tri": {
    "ten": "Lu Ma Jiao Chi (Prosperity and the Horse racing together)",
    "dieu_kien": "Tian Ma sits in the same palace as Lu Cun or Hua Lu within the Life Palace's three supporting palaces and opposite palace.",
-   "y": "The horse carrying prosperity: money comes from moving around, trading, travelling far and changing settings.",
+   "y": "The horse carrying prosperity: money comes from moving around, trading, traveling far and changing settings.",
    "mat_toi": "Busy and hard to settle; money comes fast and goes fast.",
-   "loi_khuyen": "Make the most of trips and far-flung connections; keep one financial 'safe harbour'.",
+   "loi_khuyen": "Make the most of trips and far-flung connections; keep one financial 'safe harbor'.",
    "co_ca": "Tian Lu Tian Ma jing ren jia di — editorial translation: Prosperity with the Heavenly Horse: outstanding success in the exams."
   },
   "ta_huu_dong_cung": {
@@ -187,7 +187,7 @@
    "y": "Two scholar stars: clever and good at study, with a gift for writing, the arts and languages.",
    "mat_toi": "Plenty of ideas but few followed through; easily moved and melancholy.",
    "loi_khuyen": "Choose one field to go deep in; write and study in a structured way.",
-   "co_ca": "Wen Gui Wen Hua jiu chong gui xian — editorial translation: Wen Gui and Wen Hua: honour that reaches the highest court."
+   "co_ca": "Wen Gui Wen Hua jiu chong gui xian — editorial translation: Wen Gui and Wen Hua: honor that reaches the highest court."
   },
   "ta_huu_giap_menh": {
    "ten": "Zuo You Jia Ming (Zuo Fu and You Bi flanking the Life Palace)",
@@ -202,7 +202,7 @@
    "y": "Surrounded by learning and culture: you easily find good teachers, good books and chances to study.",
    "mat_toi": "Broad knowledge that can lack practice.",
    "loi_khuyen": "Turn learning into doing: apply what you learn straight away.",
-   "co_ca": "Jia Chang jia Qu zhu gui xi — editorial translation: Flanked by Wen Chang and Wen Qu: a mark of honour."
+   "co_ca": "Jia Chang jia Qu zhu gui xi — editorial translation: Flanked by Wen Chang and Wen Qu: a mark of honor."
   },
   "khoi_viet_hoi_menh": {
    "ten": "Kui Yue Gong Ming (Tian Kui and Tian Yue supporting the Life Palace)",
@@ -230,7 +230,7 @@
   },
   "dao_hoa_pham_chu": {
    "ten": "Tao Hua Fan Zhu (the peach-blossom star meeting the ruler: Zi Wei with Tan Lang)",
-   "dieu_kien": "Zi Wei and Tan Lang both sit in the Life Palace, in Mao or You (Rooster).",
+   "dieu_kien": "Zi Wei and Tan Lang both sit in the Life Palace, in Mao or You.",
    "y": "The emperor star meets the peach-blossom star: charismatic, good socially, with many talents; a rich emotional and social life.",
    "mat_toi": "Easily drawn into pleasure and romance; it takes self-cultivation for Zi Wei to keep Tan Lang in check.",
    "loi_khuyen": "Channel your charm into your career and creativity; keep personal discipline.",
@@ -241,7 +241,7 @@
    "dieu_kien": "Qing Yang and Tuo Luo sit in the two palaces on either side of the Life Palace.",
    "y": "Squeezed between two harsh stars: you easily feel pressure and obstacles from both sides, and have to rely on yourself a lot.",
    "mat_toi": "Easily frustrated and feeling boxed in.",
-   "loi_khuyen": "Create your own space and back-up plans; be patient in getting past obstacles.",
+   "loi_khuyen": "Create your own space and backup plans; be patient in getting past obstacles.",
    "co_ca": "Jia Yang jia Tuo wei qi gai — editorial translation: Flanked by Qing Yang and Tuo Luo: the old text warns of hardship and want."
   },
   "hoa_linh_giap_menh": {
@@ -249,7 +249,7 @@
    "dieu_kien": "Huo Xing and Ling Xing sit in the two palaces on either side of the Life Palace.",
    "y": "Surrounded by hot-headed pressure: a changeable environment where staying calm matters.",
    "mat_toi": "Prone to anger and hasty decisions.",
-   "loi_khuyen": "Practise pausing before you react; choose a steadier environment."
+   "loi_khuyen": "Practice pausing before you react; choose a steadier environment."
   },
   "khong_kiep_giap_menh": {
    "ten": "Kong Jie Jia Ming (Di Kong and Di Jie flanking the Life Palace)",
@@ -316,11 +316,11 @@
    "y": "Both a civil side (refined, courteous) and a martial side (decisive, practical); suits work that needs both brains and nerve.",
    "mat_toi": "The two sides sometimes pull against each other: soft one moment, hard the next, hard to read.",
    "loi_khuyen": "Choose work that uses both strengths; say clearly which 'mode' you're in so others can work with you.",
-   "co_ca": "Ming zhong Wen Wu xi chao yuan\nRu miao ping sheng fu qi quan\nChun cui wen neng gao zhe gui\nZheng zhan wu ding zhen san bian\neditorial translation: Civil and martial stars are welcome facing the Life Palace; in their temple they bring blessings all life long. Pure, the civil side wins top honours in the exams; in campaigns, the martial side holds the frontiers."
+   "co_ca": "Ming zhong Wen Wu xi chao yuan\nRu miao ping sheng fu qi quan\nChun cui wen neng gao zhe gui\nZheng zhan wu ding zhen san bian\neditorial translation: Civil and martial stars are welcome facing the Life Palace; in their temple they bring blessings all life long. Pure, the civil side wins top honors in the exams; in campaigns, the martial side holds the frontiers."
   },
   "dan_tri_que_tri": {
    "ten": "Dan Chi – Gui Chi (the vermilion steps and the cassia steps)",
-   "dieu_kien": "Tai Yang sits in the Life Palace in Chen, Si or Wu (Dan Chi), or Tai Yin in You (Rooster), Xu or Hai (Gui Chi) — the star in a bright position.",
+   "dieu_kien": "Tai Yang sits in the Life Palace in Chen, Si or Wu (Dan Chi), or Tai Yin in You, Xu or Hai (Gui Chi) — the star in a bright position.",
    "y": "Sun by day, moon by night — the main star in its brightest place: talented and ambitious, likely to meet opportunities while still young.",
    "mat_toi": "Standing out early can bring complacency or too many expectations.",
    "loi_khuyen": "Use an early advantage to build a long-term foundation, not just to enjoy the name.",
@@ -332,11 +332,11 @@
    "y": "The rising morning sun: energetic, outgoing and full of life; often blossoms early and works with momentum.",
    "mat_toi": "Too much enthusiasm can turn into haste and showing off.",
    "loi_khuyen": "Keep your starting momentum with discipline; let results speak for you.",
-   "co_ca": "Tai Yang Mao wei gui kan kua\nBi zhu ping sheng fu gui jia\nChun cui shao nian deng jia di\nZheng zhan sheng shi dong yi hua\neditorial translation: Tai Yang in Mao is an honour worth praising, a mark of a prosperous life; pure, it brings top exam success while young; in campaigns, a reputation that stirs near and far."
+   "co_ca": "Tai Yang Mao wei gui kan kua\nBi zhu ping sheng fu gui jia\nChun cui shao nian deng jia di\nZheng zhan sheng shi dong yi hua\neditorial translation: Tai Yang in Mao is an honor worth praising, a mark of a prosperous life; pure, it brings top exam success while young; in campaigns, a reputation that stirs near and far."
   },
   "nhat_nguyet_tinh_minh": {
    "ten": "Ri Yue Bing Ming (sun and moon both bright)",
-   "dieu_kien": "Tai Yang in Si and Tai Yin in You (Rooster) both meet in the Life Palace's three supporting palaces and opposite palace (the Life Palace is usually in Chou).",
+   "dieu_kien": "Tai Yang in Si and Tai Yin in You both meet in the Life Palace's three supporting palaces and opposite palace (the Life Palace is usually in Chou).",
    "y": "Sun and moon both bright and shining on you: a mind balanced between reason and feeling, with bright prospects in study and reputation.",
    "mat_toi": "Plenty of outside advantages can leave you short on inner strength.",
    "loi_khuyen": "Turn 'borrowed' light into your own: master one trade in depth.",
@@ -347,7 +347,7 @@
    "dieu_kien": "Tai Yin sits in the Zi palace and that palace is the Property Palace (the moon rising over the sea).",
    "y": "A bright moon over the water, shining down on the house: good fortune with home and land; a settled place to live, with family assets building up slowly but lastingly.",
    "mat_toi": "Easily attached to the old home and reluctant to move; good at keeping things but slow to renew them.",
-   "loi_khuyen": "Keep your gentleness but practise saying 'no' at the right moment.",
+   "loi_khuyen": "Keep your gentleness but practice saying 'no' at the right moment.",
    "sach_ghi": {
     "y": "Tai Yin sits in the Zi palace and that palace is the Property Palace."
    }
@@ -366,7 +366,7 @@
    "ten": "Ji Liang Jia Hui (Tian Ji and Tian Liang meeting)",
    "dieu_kien": "Tian Ji and Tian Liang share the Life Palace, or the Life Palace is in Yin, Shen, Chen or Xu with Tian Ji and Tian Liang meeting in its three supporting palaces and opposite palace.",
    "y": "A strategic mind, good at analysis and at looking ahead for others; suits consulting, planning, teaching and research.",
-   "mat_toi": "Thinks and talks more than acts; easily becomes the 'adviser' who shies away from the front line.",
+   "mat_toi": "Thinks and talks more than acts; easily becomes the 'advisor' who shies away from the front line.",
    "loi_khuyen": "Turn ideas into concrete tasks with deadlines.",
    "co_ca": "Ji Liang ru miao zui kan yan\nDe di jiao jun fu shou quan\nMiao suan shen ce ying gai shi\nWei feng lin lin zhang bing quan\neditorial translation: Tian Ji and Tian Liang in their temple are most worth mention; well placed, they bring blessings throughout life; brilliant plans and strategy beyond their age, an imposing presence in command."
   },
@@ -374,7 +374,7 @@
    "ten": "Wen Liang Zhen Ji (the scholar stars and Tian Liang upholding order)",
    "dieu_kien": "Tian Liang sits in the Life Palace with Wen Chang meeting it, or Wen Chang sits in the Life Palace with Tian Liang meeting it from the three supporting palaces and opposite palace.",
    "y": "The scholar star meets the 'teacher' star: upright, principled, with a measured voice; suits upholding order, education and legal work.",
-   "mat_toi": "Can be strict and given to moralising.",
+   "mat_toi": "Can be strict and given to moralizing.",
    "loi_khuyen": "Keep your principles but say things gently; lead by example more than by lecturing.",
    "co_ca": "Wen xing geng zhi yu Tian Liang\nWei lie huang men niao fu xing\nGang ji chao zhong gong ye jian\nBi ren qing qi man qian kun\neditorial translation: An upright scholar star meeting Tian Liang ranks among the court officials and censors; upholding order at court builds lasting work, and its clear spirit fills heaven and earth."
   },
@@ -395,12 +395,12 @@
    "co_ca": "Jiang xing ru miao shi wei xiang\nWei zheng guan gao dao chu qiang\nLue di gong cheng duo miao suan\nWei feng lin lin zhen bian jiang\neditorial translation: The General Star in its temple is truly a good sign: a proper post, high office, strong everywhere; many clever plans in taking ground and cities, an imposing presence guarding the borders."
   },
   "hoa_tinh_phan_quy": {
-   "ten": "Hua Xing Fan Gui (transformed stars turning to honour)",
+   "ten": "Hua Xing Fan Gui (transformed stars turning to honor)",
    "dieu_kien": "Tian Tong sits in the Life Palace in Xu carrying Hua Quan (Ding year), or Ju Men sits in the Life Palace in Chen or Xu carrying Hua Lu (Xin year).",
    "y": "A star in a weak spot turned good by its transformation: a 'rough start, good finish' kind of person — hard early years, then better through change and effort.",
    "mat_toi": "Easily discouraged and lacking confidence early on.",
    "loi_khuyen": "See early hardship as a training stage — results show over the long road.",
-   "co_ca": "San xing bian hua zui wu qiong\nTong Xu xiang feng Ju bian long\nSheng zhi Ding Xin xu fu gui\nQing nian gong zheng miao tang zhong\neditorial translation: The three stars transform without end: Tian Tong in Xu, and Ju Men turning into a dragon; born in a Ding or Xin year, one rises to wealth and honour, upright at court while young."
+   "co_ca": "San xing bian hua zui wu qiong\nTong Xu xiang feng Ju bian long\nSheng zhi Ding Xin xu fu gui\nQing nian gong zheng miao tang zhong\neditorial translation: The three stars transform without end: Tian Tong in Xu, and Ju Men turning into a dragon; born in a Ding or Xin year, one rises to wealth and honor, upright at court while young."
   },
   "quyen_loc_hoi_menh": {
    "ten": "Quan Lu Hui Ming (Power and Prosperity meeting the Life Palace)",
@@ -416,13 +416,13 @@
    "y": "Two Prosperity stars paired like mandarin ducks: a knack with money, good at saving, and usually comfortable materially.",
    "mat_toi": "Can value money too much and be reluctant to share.",
    "loi_khuyen": "Keep your wealth by spending it in the right places — giving is also keeping.",
-   "co_ca": "Lu he yuan yang fu qi gao\nSi ren wen wu bi ying hao\nDui jin ji yu shen rong gui\nJue wei gao qian yi zi pao\neditorial translation: Prosperity paired like mandarin ducks brings great blessings; such a person is gifted in both civil and martial ways; gold and jade pile up, honour follows, and rank rises to the purple robe."
+   "co_ca": "Lu he yuan yang fu qi gao\nSi ren wen wu bi ying hao\nDui jin ji yu shen rong gui\nJue wei gao qian yi zi pao\neditorial translation: Prosperity paired like mandarin ducks brings great blessings; such a person is gifted in both civil and martial ways; gold and jade pile up, honor follows, and rank rises to the purple robe."
   },
   "loc_ma_boi_an": {
    "ten": "Lu Ma Pei Yin (Prosperity and the Horse bearing the seal)",
    "dieu_kien": "A Prosperity star (Lu Cun or Hua Lu), Tian Ma and Tian Xiang (the seal) all meet in the Life Palace's three supporting palaces and opposite palace.",
    "y": "Prosperity, a horse (movement, opportunity) and a seal (position): business and work away from home go well and bring standing.",
-   "mat_toi": "Busy travelling, with little time for family.",
+   "mat_toi": "Busy traveling, with little time for family.",
    "loi_khuyen": "Choose trips that are worth it; keep a rhythm of rest.",
    "sach_ghi": {
     "y": "The palace just ahead of Tian Ma holds Lu and Tian Xiang together."
@@ -447,10 +447,10 @@
   "khoa_quyen_loc_giap": {
    "ten": "Ke Quan Lu Jia Ming (Fame, Power and Prosperity flanking the Life Palace)",
    "dieu_kien": "The two palaces next to the Life Palace each hold at least one of Hua Ke, Hua Quan or Hua Lu, with two or more in total.",
-   "y": "'Flanked' by good things: your surroundings (siblings, parents) are favourable, and you are often helped and lifted up.",
-   "mat_toi": "Relying on a favourable setting can leave you short of your own drive.",
-   "loi_khuyen": "Use the support you have, but practise standing on your own bit by bit.",
-   "co_ca": "Jia Quan jia Ke shi suo yi — editorial translation: Flanked by Power and Fame: what the world favours."
+   "y": "'Flanked' by good things: your surroundings (siblings, parents) are favorable, and you are often helped and lifted up.",
+   "mat_toi": "Relying on a favorable setting can leave you short of your own drive.",
+   "loi_khuyen": "Use the support you have, but practice standing on your own bit by bit.",
+   "co_ca": "Jia Quan jia Ke shi suo yi — editorial translation: Flanked by Power and Fame: what the world favors."
   },
   "song_loc_giap_menh": {
    "ten": "Shuang Lu Jia Ming (double Prosperity flanking the Life Palace)",
@@ -458,7 +458,7 @@
    "y": "Two Prosperity stars on either side: you easily benefit from family, relatives or your surroundings; long stretches of want are rare.",
    "mat_toi": "Used to having things ready-made, so you may shy away from fending for yourself.",
    "loi_khuyen": "Build an income source of your own.",
-   "co_ca": "Jia gui jia Lu shao ren zhi — editorial translation: Flanked by honour and Prosperity: a blessing few people notice."
+   "co_ca": "Jia gui jia Lu shao ren zhi — editorial translation: Flanked by honor and Prosperity: a blessing few people notice."
   },
   "tai_loc_giap_ma": {
    "ten": "Cai Lu Jia Ma (wealth and Prosperity flanking the Horse)",
@@ -467,7 +467,7 @@
    "mat_toi": "Restless, and easily worn out by constant travel.",
    "loi_khuyen": "Choose a clear direction so every trip brings a return.",
    "sach_ghi": {
-    "y": "Tian Ma sits in the Life Palace with Wu Qu and Lu in the two neighbouring palaces; even better when Ma is in a place of growth or strength."
+    "y": "Tian Ma sits in the Life Palace with Wu Qu and Lu in the two neighboring palaces; even better when Ma is in a place of growth or strength."
    }
   },
   "quy_tinh_giap_menh": {
@@ -490,7 +490,7 @@
    "ten": "Ju Feng Si Sha (Ju Men meeting the four harsh stars)",
    "dieu_kien": "Ju Men sits in the Life Palace together with Qing Yang, Tuo Luo, Huo Xing or Ling Xing.",
    "y": "The star of talk and gossip meets harsh stars: easily caught in back-and-forth words, misunderstandings and arguments; life has periods of going far from home.",
-   "mat_toi": "Too blunt, causing offence; often suspicious.",
+   "mat_toi": "Too blunt, causing offense; often suspicious.",
    "loi_khuyen": "Say less, write clearly, check before you believe; choose work that puts words to good use (consulting, teaching, law).",
    "co_ca": "Ju Men luo xian zai shen gong\nSi sha pian yu ming li feng\nRuo shi ji xing wu jiu jie\nBi zao liu pei yuan fang zhong\neditorial translation: Ju Men fallen in the Body Palace, with the four harsh stars meeting in the Life Palace: if no good star eases it, the old text says one ends up far from home."
   },
@@ -536,12 +536,12 @@
    "dieu_kien": "A main star carrying Hua Ji (by the birth-year stem) sits in the Travel Palace — the palace opposite the Life Palace.",
    "y": "The palace of going out meets Ji: travel and work with strangers can bring small hitches and misunderstandings; things outside go well with careful preparation.",
    "mat_toi": "Prone to worry when you have to go out — or the opposite, careless and then caught up in needless trouble.",
-   "loi_khuyen": "When travelling or meeting new partners, prepare papers and schedules carefully and spell out agreements from the start."
+   "loi_khuyen": "When traveling or meeting new partners, prepare papers and schedules carefully and spell out agreements from the start."
   },
   "liem_sat_duong": {
    "ten": "Lian Sha Yang (Lian Zhen, Qi Sha, Qing Yang)",
    "dieu_kien": "Lian Zhen, Qi Sha and Qing Yang are all present in the Life Palace's three supporting palaces and opposite palace.",
-   "y": "The star of order, the general star and Qing Yang together: strong-willed, ready to confront, unwilling to lose out; the old books remind people with this pattern to take care when travelling and with papers and contracts.",
+   "y": "The star of order, the general star and Qing Yang together: strong-willed, ready to confront, unwilling to lose out; the old books remind people with this pattern to take care when traveling and with papers and contracts.",
    "mat_toi": "Anger easily turns into clashes; prone to skipping procedural details.",
    "loi_khuyen": "Travel slowly and safely, read papers carefully before signing; in a dispute, ask someone knowledgeable to stand in the middle."
   },
@@ -558,7 +558,7 @@
    "dieu_kien": "Ling Xing, Wen Chang, Tuo Luo and Wu Qu are all present in the Life Palace's three supporting palaces and opposite palace.",
    "y": "When these four stars meet, the old books advise keeping a sense of measure when big things happen unexpectedly and taking care around water; in everyday life it is someone who often has to handle urgent matters.",
    "mat_toi": "In a muddle you may decide hastily, or put things off until they pile up.",
-   "loi_khuyen": "Have back-up plans ready for big matters; follow safety rules when swimming or on the water.",
+   "loi_khuyen": "Have backup plans ready for big matters; follow safety rules when swimming or on the water.",
    "co_ca": "Ling Chang Luo Wu xian zhi tou he — editorial translation: Ling Xing, Wen Chang, Tuo Luo and Wu Qu: the old text warns of danger near water when the period arrives — read it as a reminder to follow water-safety rules."
   },
   "loc_ton_thu_menh": {
@@ -593,19 +593,41 @@
   "co_nguyet_dong_luong_ba": {
    "ten": "Three of Ji Yue Tong Liang (three of Tian Ji, Tai Yin, Tian Tong, Tian Liang)",
    "dieu_kien": "The Life Palace's three supporting palaces and opposite palace hold exactly three of the four stars Tian Ji, Tai Yin, Tian Tong and Tian Liang (all four make the Ji Yue Tong Liang pattern).",
-   "y": "Close to the Ji Yue Tong Liang pattern: thorough, fond of stability, suited to specialist work within an organisation; this trait is lighter than with all four stars.",
+   "y": "Close to the Ji Yue Tong Liang pattern: thorough, fond of stability, suited to specialist work within an organization; this trait is lighter than with all four stars.",
    "mat_toi": "Wary of risk, easily content to stay where it's familiar.",
    "loi_khuyen": "Become solid in your speciality, and every few years set yourself a new step forward."
   },
   "phu_bat_cung_chu": {
    "sach_ghi": {
-    "y": "Zi Wei sits in the Life Palace and the two stars Zuo Fu and You Bi turn towards it; the two stars flanking the Life Palace count the same."
+    "y": "Zi Wei sits in the Life Palace and the two stars Zuo Fu and You Bi turn toward it; the two stars flanking the Life Palace count the same."
    },
-   "ten": "Fu Bi Gong Zhu (helpers turning towards the lord)",
+   "ten": "Fu Bi Gong Zhu (helpers turning toward the lord)",
    "dieu_kien": "Zi Wei in the Life Palace; Zuo Fu and You Bi both in the Life Palace's three supporting palaces and opposite palace, or flanking the Life Palace on both sides (if both sit right in the Life Palace, it is the Jun Chen Qing Hui pattern instead).",
    "y": "The lead star has helpers on many sides: whatever you do, people easily lend a hand or speak up for you; suits being the one out in front, as long as you know how to work with people.",
    "mat_toi": "Used to having support, so you may get complacent or avoid doing the hard part yourself.",
    "loi_khuyen": "Say clearly what you need others to help with and credit their work; the final decision is still yours to carry."
   }
+ },
+ "dieu_kien_mau": {
+  "sao_hoa": "{sao} with {hoa}",
+  "vi_tri_menh": "{nhan} in the Life Palace ({chi})",
+  "vi_tri_tam_hop": "{nhan} in the {cung} ({chi}), forming a triad with the Life Palace",
+  "vi_tri_xung": "{nhan} in the {cung} ({chi}), opposite the Life Palace",
+  "vi_tri_giap": "{nhan} in the {cung} ({chi}), flanking the Life Palace",
+  "vi_tri_luc_hop": "{nhan} in the {cung} ({chi}), in Six Harmony with the Life Palace",
+  "vi_tri_khac": "{nhan} in the {cung} ({chi})",
+  "vo_chinh": "Life Palace ({chi}) has no resident major star",
+  "than_menh": "Body Palace resides in the Life Palace ({chi})",
+  "than_cu": "Body Palace resides in the {cung} ({chi})",
+  "khong_o_menh": "Life Palace is free of {ds}",
+  "khong_trong_tp": "Triad and Opposite Palaces are free of {ds}",
+  "cat_hoi": "{ds} gather in the Triad and Opposite Palaces",
+  "sang": "{sao} is {muc} at {chi}",
+  "ham": "{sao} is fallen (dimmest) at {chi}",
+  "hoa": "{sao} with {hoa}",
+  "muc_Miếu": "Temple (brightest)",
+  "muc_Vượng": "Prosperous",
+  "muc_Đắc": "Favorable",
+  "noi": ", "
  }
 }

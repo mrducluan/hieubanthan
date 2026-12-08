@@ -99,7 +99,7 @@
  "tsq.ht.gia_dinh": "What do my numbers say about family?",
  "tsq.ht.suc_khoe": "Which year should I look after my health more?",
  "tsq.cc.cot_loi": "Life Path from the birth date ({quy_uoc}); Expression, Soul Urge and Personality from the name on the birth certificate.",
- "tsq.cc.nhip": "Personal year = birth day + birth month + the calendar year, reduced to 1–9 (counted from 1 January); personal month = personal year + the month number; personal day = personal month + the day.",
+ "tsq.cc.nhip": "Personal year = birth day + birth month + the calendar year, reduced to 1–9 (counted from January 1); personal month = personal year + the month number; personal day = personal month + the day.",
  "tsq.cc.chaldea": "Chaldean numerology (Cheiro, 1926): letters valued 1–8 by sound, with weight on the name you go by.",
  "tsq.cc.nguon": "Numerology knowledge base (Pythagorean, Balliett → Jordan line) — a cultural reference, not a forecast.",
  "hoi.hl.thanso.cong_viec": "What do my numbers say about work?",

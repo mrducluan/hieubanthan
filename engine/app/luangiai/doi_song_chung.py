@@ -59,11 +59,11 @@ def _tieu_de(s: str, mac_dinh: str) -> str:
     if len(phan) > 1 and (len(v) < 8 or (dan.match(v) and len(v) < 30)):
         v = f"{v}, {phan[1]}"
     if len(v) < 8:
-        return mac_dinh[:60]
+        return kh.cat_tieu_de(mac_dinh)
     if len(v) > 60:
         cat = [m.start() for m in noi.finditer(v) if 18 <= m.start() <= 60]
         if not cat:
-            return mac_dinh[:60]
+            return kh.cat_tieu_de(mac_dinh)
         w = v[:cat[-1]].split()
         while len(w) > 3 and w[-1].lower() in treo:
             w.pop()
@@ -219,8 +219,10 @@ def chon_hop_van_han(dong: list[dict], hoc: tuple, them: list[dict] | None = Non
     for h in cand:
         if len(h["_nam_gop"]) > 1:
             nam = danh_sach([str(n) for n in h["_nam_gop"]])
-            h["tieu_de"] = h["tieu_de"].replace(L("nam.tieu_de_nam", "Năm {nam}", nam=h["_nam_gop"][0]),
-                                                L("nam.tieu_de_nam", "Năm {nam}", nam=nam), 1)[:60]
+            h["tieu_de"] = kh.cat_tieu_de(
+                h["tieu_de"].replace(L("nam.tieu_de_nam", "Năm {nam}", nam=h["_nam_gop"][0]),
+                                     L("nam.tieu_de_nam", "Năm {nam}", nam=nam), 1)
+            )
             h["nam_gop"] = list(h["_nam_gop"])
     return _ap_hoc(_sap(cand + list(them or [])), *hoc)
 

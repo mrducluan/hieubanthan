@@ -21,8 +21,11 @@ _CAP = {"cửa–chủ": ("pt.ccb.cua_chu", "cửa–chủ"), "cửa–bếp": (
 
 
 def ngay(y: int, mo: int, d: int, nam: bool = True) -> str:
-    """Ngày hiển thị không mơ hồ theo ngôn ngữ ("4 Feb 2026"; không "4/2/2026" — người Mỹ đọc thành 2 tháng 4)."""
+    """Ngày hiển thị không mơ hồ theo ngôn ngữ (bản Anh theo chuẩn Mỹ: "Feb 4, 2026" / "Feb 4")."""
+    from app import ngon_ngu  # noqa: PLC0415
     th = L(f"pt.thang_ten.{mo}", str(mo))
+    if not ngon_ngu.la_viet():
+        return f"{th} {d}, {y}" if nam else f"{th} {d}"
     return L("pt.ngay", "{d}/{thang}/{y}", d=d, thang=th, y=y) if nam else L("pt.ngay_thang", "{d}/{thang}", d=d, thang=th)
 
 
@@ -51,6 +54,11 @@ def co_canh_bao(ds: list[dict]) -> list[dict]:
                              else L("pt.co.chua_ro_ngay.tet", c["chi_tiet"]))
         ra.append(c)
     return ra
+
+
+def canh_bao_do(cb: str | None) -> str | None:
+    """Cảnh báo đo hướng từ `calc.phongthuy.do_huong` (`khong_vong` / `kiem_huong` / `ranh_gioi_8_huong`) → câu theo ngôn ngữ."""
+    return L(f"pt.do.{cb}", cb) if cb else cb
 
 
 def cap_ccb(cap: str) -> str:

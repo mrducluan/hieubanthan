@@ -132,10 +132,19 @@ def _goi_que(m: dict, cach_khoi: str) -> dict:
     so = q["quai_ban"]["so_king_wen"]
     kv = _kb_que().get(str(so), {})
     bien = q["quai_bien"]
+    if kv.get("ten"):
+        from app import ngon_ngu  # noqa: PLC0415
+        if ngon_ngu.la_viet():
+            duong = f"/kinh-dich/que/que-{so}-{trang._slug(kv['ten'])}"
+        else:
+            from app.kb import slug_en  # noqa: PLC0415
+            duong = f"/kinh-dich/que/{slug_en.tinh('que', so)}"
+    else:
+        duong = None
     return {"so": so, "ten": q["quai_ban"]["ten"], "thuong": m["thuong"], "ha": m["ha"], "hao_dong": m["hao_dong"],
             "bien": ({"so": bien["so_king_wen"], "ten": bien["ten"]} if bien else None),
             "y_chinh": kv.get("y_chinh"), "loi_khuyen": kv.get("loi_khuyen"), "cau_tu_soi": kv.get("cau_tu_soi"),
-            "duong": f"/kinh-dich/que/que-{so}-{trang._slug(kv['ten'])}" if kv.get("ten") else None,
+            "duong": duong,
             "gia_tri_hao_1_den_6": list(m["gia_tri_hao"]), "cach_khoi": cach_khoi}
 
 

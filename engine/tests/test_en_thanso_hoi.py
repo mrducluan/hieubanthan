@@ -35,7 +35,7 @@ def test_ngay_mai_la_ngay_ca_nhan_cua_ngay_mai():
     kq = _hoi("I'm catching the early flight tomorrow, good day for it?")
     ngay = [m for m in kq["bang_chung"]["muc"] if m["loai"] == "ngay_ca_nhan"]
     assert ngay and ngay[0]["ngay"] == "2026-11-11"
-    assert "Wednesday 11 November 2026" in _doan_dau(kq)
+    assert "Wednesday, November 11, 2026" in _doan_dau(kq)
 
 
 def test_con_thi_cu_khong_doc_nam_ca_nhan_cua_cha_me_nhu_cua_con():

@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.calc import doanh_chu
 from app.calc import phongthuy as pt
 from app.luangiai import doanh_chu_cam_nang, doanh_chu_gop_von, doanh_chu_lich, doanh_chu_mat_bang, doanh_chu_quan_ly
-from app import config
+from app import config, loi_http, ngon_ngu
 from app.config import ENGINE_VERSION
 
 router = APIRouter(prefix="/v1/doanh-chu", tags=["doanh-chu"])
@@ -55,22 +55,24 @@ def _kiem_ngay(tv: ThanhVienIn) -> None:
     try:
         dt.date(tv.nam, tv.thang, tv.ngay)
     except ValueError as e:
-        raise HTTPException(422, detail=f"Ngày sinh không hợp lệ: {tv.ngay}/{tv.thang}/{tv.nam}") from e
+        raise loi_http.loi(422, "ngay_sinh_khong_hop_le_ct", "Ngày sinh không hợp lệ: {ngay}/{thang}/{nam}",
+                           ngay=tv.ngay, thang=tv.thang, nam=tv.nam) from e
 
 
 @router.post("/doi-ngu")
 def phan_tich_doi_ngu(inp: DoiNguIn) -> dict:
     """Phân tích Bản Đồ Cân Bằng Ngũ Hành & Ma Trận Giao Tiếp 2 chiều (không lưu dữ liệu, bắt buộc đồng ý tự nguyện)."""
     if not inp.cam_ket_thoa_thuan:
-        raise HTTPException(
+        raise loi_http.loi(
             422,
-            detail="Chủ doanh nghiệp cần xác nhận đã có thoả thuận riêng và sự đồng ý của từng thành viên (cam_ket_thoa_thuan=true).",
+            "cam_ket_doi_ngu",
+            "Chủ doanh nghiệp cần xác nhận đã có thoả thuận riêng và sự đồng ý của từng thành viên (cam_ket_thoa_thuan=true).",
         )
     _kiem_ngay(inp.ong_chu)
     for tv in inp.doi_ngu:
         _kiem_ngay(tv)
         if not tv.dong_y_tu_nguyen:
-            raise HTTPException(422, detail="Mỗi thành viên cần tự nguyện đồng ý (dong_y_tu_nguyen=true) theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.")
+            raise loi_http.loi(422, "dong_y_thanh_vien", "Mỗi thành viên cần tự nguyện đồng ý (dong_y_tu_nguyen=true) theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.")
     kq = doanh_chu.ban_do_doi_ngu(
         inp.ong_chu.model_dump(),
         [tv.model_dump() for tv in inp.doi_ngu],
@@ -98,7 +100,7 @@ def api_ca_nhan(inp: CaNhanIn) -> dict:
     try:
         dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError as e:
-        raise HTTPException(422, detail="Ngày sinh không hợp lệ.") from e
+        raise loi_http.loi(422, "ngay_sinh_khong_hop_le", "Ngày sinh không hợp lệ.") from e
     kq = doanh_chu_quan_ly.ca_nhan(inp.ngay, inp.thang, inp.nam, inp.gioi_tinh, inp.nam_xem, inp.gio)
     return {"engine_version": ENGINE_VERSION, "khong_luu_du_lieu": True, **kq}
 
@@ -128,7 +130,8 @@ def api_lich_12_thang(inp: Lich12ThangIn) -> dict:
     try:
         dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError as e:
-        raise HTTPException(422, detail=f"Ngày sinh không hợp lệ: {inp.ngay}/{inp.thang}/{inp.nam}") from e
+        raise loi_http.loi(422, "ngay_sinh_khong_hop_le_ct", "Ngày sinh không hợp lệ: {ngay}/{thang}/{nam}",
+                           ngay=inp.ngay, thang=inp.thang, nam=inp.nam) from e
     kq = doanh_chu_lich.lich_quyet_dinh_12_thang(
         ngay=inp.ngay,
         thang=inp.thang,
@@ -160,7 +163,8 @@ def api_mat_bang(inp: MatBangIn) -> dict:
     try:
         dt.date(inp.nam_sinh, inp.thang_sinh, inp.ngay_sinh)
     except ValueError as e:
-        raise HTTPException(422, detail="ngay_sinh_khong_hop_le") from e
+        raise HTTPException(422, detail="ngay_sinh_khong_hop_le" if ngon_ngu.la_viet()
+                            else loi_http.chi_tiet("ngay_sinh_khong_hop_le", "Ngày sinh không hợp lệ.")) from e
     kq = doanh_chu_mat_bang.kiem_tra_mat_bang(
         do_huong=inp.do_huong,
         nam_xay=inp.nam_xay,
@@ -214,18 +218,18 @@ def api_gop_von(inp: GopVonIn) -> dict:
     """GV-1 — vai trò thiên hướng của 2–4 người định góp vốn (một bộ tính với Bản đồ quản lý nhân sự), khâu còn trống và
     điều lệ gợi ý; không chấm điểm, không khuyên hợp tác hay không với ai, không lưu."""
     if not inp.cam_ket_thoa_thuan or not all(tv.dong_y_tu_nguyen for tv in inp.sang_lap):
-        raise HTTPException(422, detail="Cần xác nhận đã có đồng ý của từng người trước khi xem.")
+        raise loi_http.loi(422, "dong_y_gop_von", "Cần xác nhận đã có đồng ý của từng người trước khi xem.")
     hom_nay = config.hom_nay_vn()
     for tv in inp.sang_lap:
         try:
             ngay_sinh = dt.date(tv.nam, tv.thang, tv.ngay)
         except ValueError as e:
-            raise HTTPException(422, detail="Ngày sinh không hợp lệ.") from e
+            raise loi_http.loi(422, "ngay_sinh_khong_hop_le", "Ngày sinh không hợp lệ.") from e
         tuoi = hom_nay.year - ngay_sinh.year - ((hom_nay.month, hom_nay.day) < (ngay_sinh.month, ngay_sinh.day))
         if tuoi < config.TUOI_NGUOI_LON:
-            raise HTTPException(422, detail="Mỗi người góp vốn cần đủ 16 tuổi.")
+            raise loi_http.loi(422, "gop_von_du_16", "Mỗi người góp vốn cần đủ 16 tuổi.")
     if sum(tv.ty_le_du_kien or 0 for tv in inp.sang_lap) > 100 + 1e-9:
-        raise HTTPException(422, detail="Tổng tỉ lệ góp vốn vượt 100%.")
+        raise loi_http.loi(422, "ty_le_gop_von_100", "Tổng tỉ lệ góp vốn vượt 100%.")
     kq = doanh_chu_gop_von.phan_tich([tv.model_dump() for tv in inp.sang_lap], inp.nam_xem or hom_nay.year)
     return {"engine_version": ENGINE_VERSION, "khong_luu_du_lieu": True, **kq}
 
@@ -259,7 +263,7 @@ def api_cam_nang_kinh_doanh(inp: CamNangKinhDoanhIn) -> dict:
     """Chặng 2 — Cẩm nang Chiến lược Kinh doanh 5 Trụ: Mở rộng thị trường, So sánh 1–3 địa điểm & Thành Môn Quyết,
     Phối hợp nhân sự cốt cán, Bố trí văn phòng chủ & Bài trí cửa hàng buôn bán (không lưu dữ liệu)."""
     if not (1930 <= inp.ngay_sinh.year <= 2025):
-        raise HTTPException(422, detail="Năm sinh cần nằm trong khoảng 1930–2025.")
+        raise loi_http.loi(422, "nam_sinh_1930_2025", "Năm sinh cần nằm trong khoảng 1930–2025.")
     kq = doanh_chu_cam_nang.lap_cam_nang(
         ngay_sinh=inp.ngay_sinh,
         gioi_tinh=inp.gioi_tinh,

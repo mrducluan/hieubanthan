@@ -33,10 +33,29 @@ def ngay_tot(viec: str, tu: dt.date, den: dt.date, ngay_sinh: dt.date, so: int,
     if tu > den:
         return []
     ra = hl.chon_ngay(viec, tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich)["ngay"]
+    if not ngon_ngu.la_viet() and viec in ("khai_truong", "ky_ket"):
+        # Exclude Trực Nguy (危 / Wei) from top picks for major openings and contract signings in EN.
+        truc_nguy = hl.KB["truc"]["危"]["ten"]
+        ra_loc = [x for x in ra if x.get("truc") != truc_nguy]
+        if ra_loc:
+            ra = ra_loc
     xep = sorted(enumerate(ra), key=lambda ix: (bool(ix[1].get("ky_dan_gian")), bool(ix[1].get("nhan_tap_quan")), ix[0]))
     chon = sorted((x for _, x in xep[:so]), key=lambda x: x["ngay"])
     if not ngon_ngu.la_viet():
-        chon = [{**x, **dict(zip(("diem_cong", "truc"), _nhan_en(x)))} for x in chon]
+        from app.luangiai import lich_hien as lh  # noqa: PLC0415
+        chon = [
+            {
+                **x,
+                "diem_cong": diem_en,
+                "truc": truc_en,
+                "am": lh.am_chu(x.get("am") or ""),
+                "can_chi": lh.can_chi(x.get("can_chi")) or "",
+                "ky_dan_gian": lh.ds("ky_dan_gian", list(x.get("ky_dan_gian") or [])),
+                "nhan_tap_quan": lh.ds("nhan_tap_quan", list(x.get("nhan_tap_quan") or [])),
+            }
+            for x in chon
+            for diem_en, truc_en in [_nhan_en(x)]
+        ]
     return [{"ngay": x["ngay"], "am": x.get("am", ""), "can_chi": x.get("can_chi", ""), "truc": x.get("truc", ""),
              "dep": bool(x.get("dep")), "hoang_dao": bool(x.get("hoang_dao")),
              "diem_cong": list(x.get("diem_cong") or []), "quan_he_tuoi": x.get("quan_he_tuoi"),

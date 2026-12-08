@@ -206,7 +206,15 @@ def test_ban_anh_khong_co_khoi():
     sinh = _mau_tv(1)[0]
     with ngon_ngu.dung("en"):
         assert not any(c.get("cach_doc") for c in tv.lap(sinh, NGAY_XEM)["chuong"])
-        assert not any(c.get("cach_doc") for c in bt.lap(_mau_bt(1)[0], NGAY_XEM)["chuong"])
+        bt_cd = [c["cach_doc"] for c in bt.lap(_mau_bt(1)[0], NGAY_XEM)["chuong"] if c.get("cach_doc")]
+        assert len(bt_cd) == 1 and bt_cd[0]["the"]
+        loi_en = [bt_cd[0].get("gap_nhau") or ""] + [
+            str(x)
+            for t in bt_cd[0]["the"]
+            for k in ("tieu_de", "loi", "nguon", "can_cu", "nhan", "trich")
+            for x in ([t.get(k)] if t.get(k) else [])
+        ]
+        assert not bcd._VIET_RX.search(" ".join(loi_en))
 
 
 def test_tu_vung_linh_vuc_cua_khuon_kb_khop_ma():

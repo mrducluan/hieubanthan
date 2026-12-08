@@ -5,7 +5,7 @@
   "school_id": "ky_mon_luc_hao",
   "khung": {
     "tieu_de": "Immediate Tactical Playbook (Qi Men · Six Lines)",
-    "phu_de": "Built for a concrete matter unfolding over the next few days: Qi Men selects auspicious daytime windows and seating/departure directions; Six Lines (Na Jia) weighs the Use God line and timing triggers from your cast hexagram. Both methods read independently with no averaged score.",
+    "phu_de": "Built for a concrete matter unfolding over the next few days: Qi Men selects auspicious daytime windows and seating/departure directions; Six Lines (Na Jia) weighs the Significator Line (Yong Shen) and timing triggers from your cast hexagram. Both methods read independently with no averaged score.",
     "ranh_gioi": "Use these insights to prepare practical options and pace your outreach calmly; this does not replace legal or financial counsel and never guarantees an outcome.",
     "tuoi_nho": "Tactical business and transaction readings are open only to users aged 16 and older.",
     "nhan_ky_mon": "Method 1 · Hourly Qi Men Dun Jia (timing windows & direction)",
@@ -42,7 +42,7 @@
       "trich_luc_hao": {
         "sach": "Zeng Shan Bu Yi · Scroll 3 (Six Harmonies, Ch. 19)",
         "han": "然必用神有气相宜用若失陷無益",
-        "y_nghia": "Even when surface harmony appears, the deciding Use God line must carry real seasonal vitality; if depleted, spoken goodwill has not yet solidified into real figures.",
+        "y_nghia": "Even when surface harmony appears, the deciding Significator Line (Yong Shen) must carry real seasonal vitality; if depleted, spoken goodwill has not yet solidified into real figures.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
@@ -117,7 +117,7 @@
       "trich_luc_hao": {
         "sach": "Zeng Shan Bu Yi · Scroll 2 (Returning & Wandering Souls, Ch. 26)",
         "han": "須以用神爲主然後以此參之",
-        "y_nghia": "Always anchor judgment on the real vitality of the deciding Use God line first, treating outer hexagram patterns as secondary context.",
+        "y_nghia": "Always anchor judgment on the real vitality of the deciding Significator Line (Yong Shen) first, treating outer hexagram patterns as secondary context.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
