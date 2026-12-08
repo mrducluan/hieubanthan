@@ -23,6 +23,7 @@ const config: Config = {
       },
       // UI-V2b: chữ dùng bản ĐẬM của màu nhấn (đủ tương phản); nền / viền / fill / stroke dùng bản tươi ở trên.
       textColor: { gold: c("gold-chu"), jade: c("jade-chu") },
+      borderColor: { gold: c("gold-vien") },   // UI-V2c: viền vàng đậm hơn bản tươi (khung, chip rõ trên nền bạc)
       fontFamily: {
         serif: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],

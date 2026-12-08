@@ -51,6 +51,8 @@ const MANG: { href: string; khoa: string; kieu: KieuMang }[] = [
   { href: "/phong-thuy", khoa: "phong_thuy", kieu: "phong-thuy" },
   { href: "/nhan-tuong", khoa: "nhan_tuong", kieu: "nhan-tuong" },
   { href: "/tarot", khoa: "tarot", kieu: "tarot" },
+  { href: "/ky-mon", khoa: "ky_mon", kieu: "ky-mon" },
+  { href: "/chiem-tinh", khoa: "chiem_tinh", kieu: "chiem-tinh" },
 ];
 const ICON_GHEP: Record<string, LucideIcon> = { chan_dung: Layers, thoi_gian: CalendarRange, nam: CalendarDays };
 
@@ -112,7 +114,7 @@ export default async function TrangChu() {
 
       <section aria-labelledby="kham-pha" className="hien-dan">
         <TieuDeMuc id="kham-pha" nho={c("mang.nho")} lon={c("mang.lon")} mo_ta={c("mang.mo_ta")} />
-        <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           {MANG.map(({ href, khoa, kieu }) => (
             <Link key={href} href={href} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
               <AnhCmsHoac anh={nd.hinh[`mang.${khoa}`]} co="nho" className="h-14 w-auto self-start object-contain sm:h-16">

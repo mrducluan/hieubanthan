@@ -21,10 +21,16 @@
     /* Hai bản cho mỗi màu nhấn (UI-V2b, 2026-12-08): --gold / --jade là bản TƯƠI cho nền nút, viền, icon, quầng sáng,
        nét vẽ (nền Sáng mà dùng bản đậm thì mọi điểm nhấn thành nâu đục, chìm); --gold-chu / --jade-chu là bản ĐẬM chỉ cho
        CHỮ (≥ 4,5:1 cả trên nền pha màu — đo ui-v2-cua.spec.ts). Tailwind: text-gold / text-jade tự lấy bản chữ. */
-    --jade: 14 159 136;        /* #0E9F88 — ngọc tươi (nét, viền, nền) */
+    --jade: 18 181 155;        /* #12B59B — ngọc tươi (nét, viền, nền) */
     --jade-chu: 3 98 71;       /* #036247 — chữ ĐÃ TÍNH */
     --jade-fg: 2 40 32;        /* chữ trên nền bg-jade */
-    --gold: 212 149 28;        /* #D4951C — vàng tươi (nét, viền, nền nút, quầng sáng) */
+    --gold: 237 177 47;        /* #EDB12F — vàng sáng (nét, viền, nền nút, quầng sáng) */
+    /* Ánh kim (UI-V2c): ba nấc sáng – gốc – bóng cho bề mặt vàng / ngọc đặc và hình lớn. */
+    --kim-1: 255 236 170; --kim-2: 237 177 47; --kim-3: 196 128 10;
+    --gold-vien: 196 128 10;   /* viền vàng (border-gold): đậm hơn bản tươi để khung / chip không mờ trên nền bạc */
+    --cta-sang: 10 134 105;    /* ánh ngọc mép trên của nút chính — chữ trắng vẫn ≥ 4,5:1 ở điểm sáng nhất */
+    --hinh-nen: 255 255 255; --hinh-nen-a: 0.95; --hinh-nen-b: 0.5; --hinh-net: 0.55;   /* quầng trắng hình lớn, chỉ nền Sáng */
+    --ngoc-1: 150 240 222; --ngoc-2: 18 181 155; --ngoc-3: 8 128 108;
     --gold-chu: 118 74 0;      /* #764A00 — chữ DIỄN GIẢI */
     --gold-fg: 42 27 0;        /* #2A1B00 — chữ trên nền bg-gold (≥ 7:1) */
     --moon: 79 70 229;         /* #4F46E5 — TỰ SOI Thiên Thanh Iris (6.3:1) */
@@ -76,6 +82,10 @@
       --jade: 45 212 191;      /* #2DD4BF — ĐÃ TÍNH & CTA Ngọc Lam Quang */
       --gold: 251 191 36;      /* #FBBF24 — DIỄN GIẢI & Sao Hổ Phách Sáng */
       --jade-chu: 45 212 191; --gold-chu: 251 191 36; --jade-fg: 4 19 22;
+      --kim-1: 255 240 190; --kim-2: 251 191 36; --kim-3: 214 140 12;
+      --gold-vien: 251 191 36; --cta-sang: 150 242 226;
+      --hinh-nen: initial; --hinh-nen-a: initial; --hinh-nen-b: initial; --hinh-net: initial;
+      --ngoc-1: 170 250 235; --ngoc-2: 45 212 191; --ngoc-3: 14 150 135;
       --gold-fg: 26 20 6;      /* #1A1406 — Chữ trên nền bg-gold ở Dark Mode */
       --moon: 129 140 248;     /* #818CF8 — TỰ SOI Iris Sáng */
       --cinnabar: 239 138 111; /* san hô cũ — báo lỗi / hành Hoả */
@@ -123,6 +133,10 @@
     --gold: 251 191 36;
     --gold-fg: 26 20 6;
     --jade-chu: 45 212 191; --gold-chu: 251 191 36; --jade-fg: 4 19 22;
+    --kim-1: 255 240 190; --kim-2: 251 191 36; --kim-3: 214 140 12;
+    --gold-vien: 251 191 36; --cta-sang: 150 242 226;
+    --hinh-nen: initial; --hinh-nen-a: initial; --hinh-nen-b: initial; --hinh-net: initial;
+    --ngoc-1: 170 250 235; --ngoc-2: 45 212 191; --ngoc-3: 14 150 135;
     --moon: 129 140 248;
     --cinnabar: 239 138 111;
     --tot: 16 245 160;
@@ -215,10 +229,6 @@
 
   /* Hình trang trí lớn (vòng số trang chủ, chín mảng /huyen-hoc): nền Tối có quầng tinh vân màu; nền Sáng thay bằng
      quầng TRẮNG (đĩa sáng nổi khỏi nền bạc) + nét nối đậm hơn. Biến chỉ khai ở nền Sáng; nền Tối dùng giá trị dự phòng. */
-  :root[data-theme="light"] { --hinh-nen: 255 255 255; --hinh-nen-a: 0.95; --hinh-nen-b: 0.5; --hinh-net: 0.55; }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) { --hinh-nen: 255 255 255; --hinh-nen-a: 0.95; --hinh-nen-b: 0.5; --hinh-net: 0.55; }
-  }
 
 
   /* UI-V2 Lăng Kính Sơn Thủy: ba cấp độ kính (Chrome nổi · Thẻ kính lỏng · Bề mặt đọc bài sạch). */
@@ -248,9 +258,10 @@
     box-shadow: var(--glass-shadow);
   }
   .btn-primary-v2 {
-    background: linear-gradient(135deg, rgb(var(--cta-from)), rgb(var(--cta-to)));
+    /* UI-V2c: ánh ngọc — mép trên sáng, giữa nút (chỗ chữ) là màu cũ nên chữ vẫn đủ tương phản. */
+    background: linear-gradient(172deg, rgb(var(--cta-sang)) 0%, rgb(var(--cta-from)) 38%, rgb(var(--cta-to)) 100%);
     color: rgb(var(--cta-fg));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 24px -6px rgb(var(--jade) / 0.42);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 8px 24px -6px rgb(var(--jade) / 0.5);
   }
   .btn-primary-v2:hover {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 30px -6px rgb(var(--jade) / 0.56);
@@ -652,3 +663,17 @@ html[data-sb="gon"] [data-thanh-ben] .tb-dau { justify-content: center; }
 /* Icon (svg) mang text-gold / text-jade là hình, không phải chữ → dùng bản tươi như nền Tối, không bản chữ đậm. */
 svg.text-gold { color: rgb(var(--gold)); }
 svg.text-jade { color: rgb(var(--jade)); }
+/* UI-V2c — ánh kim: bề mặt vàng / ngọc ĐẶC (nút, chip, chấm) đổ chuyển sắc sáng ở trên, đậm dần xuống, viền sáng bên
+   trong như lá kim loại. Chỉ lớp đặc (.bg-gold / .bg-jade); lớp pha mờ (bg-gold/10…) giữ màu phẳng. */
+.bg-gold {
+  background-image: linear-gradient(160deg, rgb(var(--kim-1)) 0%, rgb(var(--kim-2)) 42%, rgb(var(--kim-3)) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(var(--kim-3) / 0.5);
+}
+.bg-jade {
+  background-image: linear-gradient(160deg, rgb(var(--ngoc-1)) 0%, rgb(var(--ngoc-2)) 42%, rgb(var(--ngoc-3)) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(var(--ngoc-3) / 0.5);
+}
+/* UI-V2c — icon mảng (HoaTietMang, lớp .hoa-tiet): phần tô vàng dùng chuyển sắc ánh kim chung (#hbt-kim, khai một lần ở
+   layout); nét vàng mờ (stroke-gold/xx) đổi sang màu viền (nền Sáng: vàng đồng đậm) để lưới, khung icon không biến mất trên nền trắng. */
+.hoa-tiet .fill-gold { fill: url(#hbt-kim); }
+.hoa-tiet [class*="stroke-gold/"] { stroke: rgb(var(--gold-vien) / 0.75); }

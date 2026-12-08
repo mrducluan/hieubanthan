@@ -1,3 +1,4 @@
+import { DinhNghiaKim } from "@/components/minh-hoa/TrangTri";
 import { cache, Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -161,7 +162,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <ThanhTrenEn banViet={{ cho: hienThi, ve: banVietEn }} />
               </Suspense>
               <div className="mx-auto flex w-full max-w-[1440px]">
-                <ThanhBenTrai />
+                <ThanhBenTrai /><DinhNghiaKim />
                 <div className="min-w-0 flex-1">
                   <Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense>
                   <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10" lang="en">{children}</main>
@@ -210,7 +211,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Suspense fallback={<ThanhTren />}><ThanhTrenCms /></Suspense>
         <div className="mx-auto flex w-full max-w-[1440px]">
           {/* Chữ thanh bên sửa ở CMS "Chữ dùng chung" (khoá tb.*) → cần ngữ cảnh ChuChung. */}
-          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung>
+          <ChuChung chu={chuChung}><ThanhBenTrai /></ChuChung><DinhNghiaKim />
           <div className="min-w-0 flex-1">
             {/* TM-1: thanh mảng (chỉ hiện ở trang của 6 mảng) — hiện ngay, số trang mỗi cụm điền vào khi engine trả. */}
             <ChuChung chu={chuChung}><Suspense fallback={<ThanhMang />}><ThanhMangDem /></Suspense></ChuChung>

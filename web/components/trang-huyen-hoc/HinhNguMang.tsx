@@ -49,6 +49,11 @@ export function HinhNguMang({ className }: { className?: string }) {
           <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.35" />
           <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="nm-kim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="rgb(var(--kim-1, var(--gold)))" />
+          <stop offset="45%" stopColor="rgb(var(--kim-2, var(--gold)))" />
+          <stop offset="100%" stopColor="rgb(var(--kim-3, var(--gold)))" />
+        </linearGradient>
         <radialGradient id="nm-nut" cx="50%" cy="30%" r="75%">
           <stop offset="0%" stopColor="rgb(var(--surface))" />
           <stop offset="100%" stopColor="rgb(var(--surface-2))" />
@@ -73,8 +78,8 @@ export function HinhNguMang({ className }: { className?: string }) {
       <circle cx={cx} cy={cy} r={72} fill="url(#nm-quang)" className="svg-tam tho-trang" />
       <g className="svg-tam quay-nguoc">
         <circle cx={cx} cy={cy} r={34} className="fill-surface stroke-gold/80" strokeWidth={1.5} />
-        <path d={`M${cx},${cy - 34} A34,34 0 0 1 ${cx},${cy + 34} A17,17 0 0 1 ${cx},${cy} A17,17 0 0 0 ${cx},${cy - 34} Z`} className="fill-gold/90" />
-        <circle cx={cx} cy={cy - 17} r={5} className="fill-gold/90" />
+        <path d={`M${cx},${cy - 34} A34,34 0 0 1 ${cx},${cy + 34} A17,17 0 0 1 ${cx},${cy} A17,17 0 0 0 ${cx},${cy - 34} Z`} fill="url(#nm-kim)" />
+        <circle cx={cx} cy={cy - 17} r={5} fill="url(#nm-kim)" />
         <circle cx={cx} cy={cy + 17} r={5} className="fill-surface" />
       </g>
       {nut.map(({ kieu, ten, href, p: [x, y], lp: [lx, ly] }, i) => {

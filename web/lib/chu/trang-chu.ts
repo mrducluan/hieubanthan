@@ -46,6 +46,8 @@ const MANG: [string, string, string][] = [
   // NT-1, TR-1: hai mảng mới — không cần giờ sinh.
   ["nhan_tuong", "Nhân tướng học", "Tự soi gương, đọc theo sách tướng xưa"],
   ["tarot", "Tarot", "Tự xáo, tự rút lá cho một việc đang bí"],
+  ["ky_mon", "Kỳ Môn Độn Giáp", "Giờ nào, hướng nào thuận cho việc bạn định làm"],
+  ["chiem_tinh", "Chiêm tinh", "Bản đồ sao lúc bạn sinh, cung Mặt Trời, Mặt Trăng"],
 ];
 
 // Bài đọc ghép nhiều mảng (CD-1, NAM-1/2): đặt cạnh nhau, không thay mảng nào. Mô tả phải đúng với trang đang chạy.
@@ -99,14 +101,14 @@ export const CHU_TRANG_CHU = {
   "so_sanh.nut": { nhom: B, nhan: "Nút dưới bảng (mở /than-so)", mac_dinh: "Xem con số của bạn", toi_da: 40 },
 
   "mang.nho": { nhom: M, nhan: "Dòng nhỏ trên tiêu đề mục", mac_dinh: "Khám phá sâu hơn", toi_da: 60 },
-  "mang.lon": { nhom: M, nhan: "Tiêu đề mục", mac_dinh: "Sáu mảng huyền học, một hồ sơ", toi_da: 120 },
+  "mang.lon": { nhom: M, nhan: "Tiêu đề mục", mac_dinh: "Tám bộ môn huyền học, một hồ sơ", toi_da: 120 },
   "mang.mo_ta": { nhom: M, nhan: "Mô tả dưới tiêu đề", toi_da: 300,
     mac_dinh: "Sau thần số, bạn đi tiếp vào mảng mình tò mò — dùng luôn hồ sơ đã nhập. Tử vi, Bát tự cần thêm giờ sinh; xem tướng và Tarot thì không." },
   // Lối đi tiếp dưới thẻ mảng: trang trụ không có thẻ riêng (chỉ tay, đội ngũ) + bảng giá. Chữ link = từ khoá trang đích (SEO-1).
   "mang.lien_chi_tay": { nhom: M, nhan: "Link phụ 1 (mở /chi-tay)", mac_dinh: "Xem chỉ tay online", toi_da: 40 },
   "mang.lien_doi_ngu": { nhom: M, nhan: "Link phụ 2 (mở /quan-ly-nhan-su)", mac_dinh: "Quản lý nhân sự theo ngũ hành", toi_da: 40 },
   "mang.lien_goi_xem": { nhom: M, nhan: "Link phụ 3 (mở /goi-xem)", mac_dinh: "Các gói xem luận giải", toi_da: 40 },
-  "mang.xem_tat_ca": { nhom: M, nhan: "Link dưới các thẻ (mở /huyen-hoc)", mac_dinh: "Xem cả bảy mảng và công cụ lịch, tuổi", toi_da: 60 },
+  "mang.xem_tat_ca": { nhom: M, nhan: "Link dưới các thẻ (mở /huyen-hoc)", mac_dinh: "Xem cả chín bộ môn và công cụ lịch, tuổi", toi_da: 60 },
   ...Object.fromEntries(MANG.flatMap(([k, ten, mo]) => [
     [`mang.${k}_ten`, { nhom: M, nhan: `Thẻ ${ten} — tên`, mac_dinh: ten, toi_da: 30 }],
     [`mang.${k}_mo`, { nhom: M, nhan: `Thẻ ${ten} — mô tả`, mac_dinh: mo, toi_da: 80 }],
