@@ -77,6 +77,9 @@ def _la(ma: str) -> dict:
 
 def _greer_nguoc(ma: str) -> dict | None:
     """Đợt 2B — tải chiều sâu Lá Ngược (22 Ẩn Chính) từ Mary K. Greer (2002)."""
+    from app.ngon_ngu import la_viet  # noqa: PLC0415
+    if not la_viet():       # sách 2002 còn bản quyền: bản Việt chỉ tóm ý; chưa có bản Anh được duyệt
+        return None
     from app.kb import nap  # noqa: PLC0415
     return (nap.doc("tarot_greer_nguoc.json").get("la") or {}).get(ma)
 

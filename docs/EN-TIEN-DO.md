@@ -2,7 +2,7 @@
 
 > Thước đo tiến độ DUY NHẤT của `docs/PROMPT-EN-TOAN-BO.md`. Cập nhật sau mỗi commit đáng kể. Phiên bị ngắt: đọc tệp này +
 > `git log` rồi làm tiếp đúng chỗ.
-> Cập nhật lần cuối: 2026-11-13 (GĐ 3 đã merge qua #256; GĐ 4 Tử vi xong, GĐ 5 Phong thuỷ engine + hỏi đáp xong, web đang làm — mục 3e, 3f; hỏi đáp lai mục 6.4).
+> Cập nhật lần cuối: 2026-12-08 (EN-ALL đợt 1a — phần engine + KB tiếng Anh của PR #475 dựng lại trên main sau soát, mục 3k; phần web / push / CMS của #475 đi ở các PR sau, CHƯA merge).
 
 ## 0. Trạng thái giai đoạn
 
@@ -17,7 +17,7 @@
 | 6 | Kinh Dịch | **xong** (2026-11-14) | 6 nhóm route sạch; `/en/i-ching` + cụm 64 quẻ; hỏi đáp tiếng Anh — mục 3g |
 | 7 | Thần số + Tarot đầy đủ | **xong** (2026-11-16) | 19 nhóm route + 8 loại trang sạch, hỏi đáp đầy đủ, `/en/numerology` + `/en/tarot` một-component, 7 cụm mở — mục 3i; Hợp đôi web chưa mở |
 | 8 | Nhịp ngày, lịch, năm, tập quán, Nhân tướng, Chân dung, Thời gian tới | **xong** (2026-11-16) | 27 nhóm route + `kb.trang.bo_vi` + mục lục `kb` sạch; web mở 14 trang gốc + cụm con (lịch, Hôm nay, năm & tuổi, Nhân tướng, Chân dung, Thời gian tới) — mục 3j |
-| 9 | Tài khoản & kinh tế, Web Push theo ngôn ngữ, thẻ chia sẻ | chưa | 3 nhóm route + web |
+| 9 | Tài khoản & kinh tế, Web Push theo ngôn ngữ, thẻ chia sẻ | engine push xong (đợt 1a); web + migration chưa | lời thông báo theo ngôn ngữ ở engine; cột `ngon_ngu` của đăng ký push + trang tài khoản / thẻ `/en` ở PR sau |
 | 10 | CMS + Blog + pháp lý + hub | chưa | |
 | 11 | QC tổng | chưa | |
 
@@ -368,6 +368,31 @@ Ba nhóm song song (worktree riêng, tệp mẫu câu riêng `en/loi/{lich,nam_t
   trang. E2E `en-nhan-tuong` 12/12.
 - Sau gộp ba nhóm web: 8 spec `/en` liên quan 96/96 (một ca đỏ do bộ đệm fetch cũ trên máy, xoá `.next/cache/fetch-cache` thì qua — production
   khoá mục lục theo bản deploy).
+
+## 3k. EN-ALL đợt 1a — engine + KB tiếng Anh (2026-12-08, thay phần engine của PR #475)
+
+PR #475 (515 tệp) bị đóng sau soát độc lập; dựng lại thành 4 PR nhỏ. Đợt 1a chỉ có `engine/`:
+
+- **Bản phủ mới** (`_trang_thai: nhap_may`, chờ người bản xứ duyệt): `en/tuvi_luan_hoi_kb.json`, `en/battu_luan_hoi_kb.json`,
+  `en/thanso_phillips_kb.json`, `en/ke_hoach_thang_kb.json`, `en/push_sang_nay.json`, `en/loi/http_loi.json`, `en/loi/push.json`.
+  Bản phủ đã có được bổ sung khoá còn thiếu (`tuvi_y_bo_sung`, `kinhdich_kb`, `hoan_canh_kb`, `battu_dieu_hau` 120 ô, `tarot_kb`,
+  `tuvi_phi_hoa_kb`, `hoang_lich_kb`…) — phần thêm cũng là nháp máy, trạng thái tệp giữ như cũ.
+- **Chính tả Mỹ cho bản `en` gốc** (favorable, center, checkup, toward…) — chủ dự án đặt hàng "US-EN" ở #475. Lớp biến thể `en-us`
+  còn một khác biệt cách nói để giữ cơ chế Ý7. Tên lá **Judgement** (tên riêng của bộ bài, cũng là slug đã công bố), slug quẻ
+  `56-lu-traveller`, câu trích nguyên văn (Cheiro, Waite…) **giữ chữ gốc**; độ sáng 廟 vẫn là **Temple**.
+- **Giữ từ bản cũ** (PR #475 đã bỏ, nay trả lại): mọi ghi chú "draft / awaiting review / not yet checked" trong `_nguon`,
+  `source.*`, ghi chú thế quái chưa đối chiếu nguyên văn Thẩm thị; các dòng căn cứ "Vì sao nói vậy" có con số (+1, −2, ≥ 0,34…).
+- **Lời lỗi HTTP theo ngôn ngữ**: `app/loi_http.py` + `en/loi/http_loi.json` (cả lỗi kiểm đầu vào, khoá `pyd.<chữ Việt>`).
+- **BM-1 bản Anh**: `cong_khai.loc` chỉ chạy `QUY_TAC_EN` cho bản Anh (bảng Việt từng chèn chữ Việt vào bản Anh); đổi lại test
+  `test_bm1_ban_anh_khong_lot_ten_noi_bo` bắt mọi cụm mà bảng Việt sẽ lọc còn sót ở đầu ra tiếng Anh (đo: 0 / 4.206 lượt).
+- **Mở cho bản Anh khi có bản phủ**: lớp "Luận theo câu hỏi" (LH-1) của Tử vi + Bát tự và thẻ "Các cách đọc khác" của Bát tự
+  (cổng 16 tuổi giữ nguyên). **Chưa mở**: lá ngược theo Greer 2002 (sách còn bản quyền — chưa có bản Anh được duyệt),
+  lớp AI phân loại câu hỏi vẫn chỉ Bát tự + Tử vi và mặc định tắt (mở thêm mảng cần đo bằng khoá thật + ghi Chính sách riêng tư).
+- **Không lấy từ #475**: lọc ngày Trực Nguy chỉ ở bản Anh (hai ngôn ngữ ra hai bộ ngày tốt), đọc "Q1" thành quý 1 ở câu tiếng
+  Việt (Quận 1), link `/en/business-advisor` do engine tự gắn (engine trả đường Việt, web đổi), thuật ngữ "Radiant (Peak)".
+- **Nợ ghi lại** (không chặn): tên tháng / định dạng ngày kiểu Mỹ viết cứng ở ~10 hàm thay vì mẫu `L()` (vô hiệu lớp `en-us`
+  cho ngày tháng); tiêu đề hộp bản Anh cho phép tới 140 ký tự (cần xem ở 390px khi làm PR web); ~440 câu bản Anh cũ được viết
+  lại giọng "you" (đã lấy mẫu đối chiếu bản Việt, chưa có người bản xứ đọc hết).
 
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
 

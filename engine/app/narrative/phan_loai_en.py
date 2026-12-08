@@ -19,6 +19,7 @@ Ranh giới (tầng NARRATIVE, CLAUDE.md):
 """
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import json
 import os
@@ -27,31 +28,21 @@ import threading
 import time
 from collections import OrderedDict
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as _HetGio
 from contextlib import contextmanager
-
-import httpx
 
 from app import ngon_ngu
 from app.luangiai import nhan_ngoai
 
 MO_HINH_MAC_DINH = "google/gemini-2.5-flash-lite"
 HET_GIO = 2.0
-HET_GIO_CONNECT = 0.7
-HET_GIO_READ = 1.8
-PHIEN_BAN = "2026-12-08"              # đổi lời nhắc → bộ nhớ cũ tự hết hiệu lực
-MANG = ("battu", "tuvi", "phongthuy", "kinhdich", "thanso", "tarot", "nhan_tuong", "co_van")
-_MON = {
-    "battu": "BaZi (Four Pillars)",
-    "tuvi": "Zi Wei Dou Shu (Purple Star astrology)",
-    "phongthuy": "Feng Shui (Eight Mansions and Flying Stars)",
-    "kinhdich": "I Ching (Book of Changes)",
-    "thanso": "Pythagorean Numerology",
-    "tarot": "Tarot reading",
-    "nhan_tuong": "traditional East Asian face reading",
-    "co_van": "life decision advisor (combining timing and personal profile)",
-}
+PHIEN_BAN = "2026-11-13"              # đổi lời nhắc → bộ nhớ cũ tự hết hiệu lực
+MANG = ("battu", "tuvi")
+_MON = {"battu": "BaZi (Four Pillars)", "tuvi": "Zi Wei Dou Shu (Purple Star astrology)"}
 _TOI_DA_KY_TU = 500
 
+_THO = ThreadPoolExecutor(max_workers=4, thread_name_prefix="phan_loai_en")
 _NHO: OrderedDict[str, tuple[float, dict]] = OrderedDict()
 _NHO_KHOA = threading.Lock()
 _NHO_TOI_DA = 500
@@ -88,26 +79,8 @@ _MO_TA_Y_DINH = {
     "gia_dinh": "parents, siblings, family relations", "con_cai": "children, having kids",
     "suc_khoe": "health, energy, wellbeing", "hoc_hanh": "study, exams, education", "di_xa": "travel, moving abroad, relocating",
     "nha_cua": "home, property, buying a house", "phap_ly": "legal matters, lawsuits, contracts", "ban_be": "friends, colleagues, social life",
-    "hau_van": "old age, retirement", "ngu_hanh": "elements, lucky colors, what the chart lacks",
+    "hau_van": "old age, retirement", "ngu_hanh": "elements, lucky colours, what the chart lacks",
     "van_nam": "how a year / the coming period looks overall (luck, timing)",
-    "huong_nha": "house facing direction, front door orientation",
-    "phong_ngu": "bedroom location, bed placement, sleeping direction",
-    "bep": "kitchen location, stove placement",
-    "ban_tho": "altar placement and orientation",
-    "ban_lam_viec": "desk and workspace placement",
-    "nha_ve_sinh": "bathroom or toilet location in the house",
-    "menh_quai": "personal trigram (Kua number), East or West group",
-    "quyet_dinh": "yes/no decision, whether to take a specific action",
-    "lua_chon": "choosing between two options or paths",
-    "hieu_minh": "self-reflection, inner blind spots, personal message",
-    "bo_vi": "facial features (forehead, eyes, nose, mouth, chin, ears)",
-    "not_ruoi": "moles on the face and their traditional symbolism",
-    "luu_nien": "age-based facial positions for the current year",
-    "doi_viec": "changing jobs or making a career move",
-    "khoi_nghiep": "starting a business or partnership",
-    "dau_tu": "major investment or buying property",
-    "ket_hon": "marriage or long-term relationship commitment",
-    "chuyen_nha": "moving house or relocating",
 }
 
 
@@ -179,14 +152,13 @@ def _khoa(cau: str, mang: str) -> str:
 
 def _goi(cau: str, mang: str) -> dict | None:
     from app.narrative import ai_goi  # noqa: PLC0415
-    het_gio = httpx.Timeout(min(HET_GIO_READ, HET_GIO), connect=min(HET_GIO_CONNECT, HET_GIO))
-    van = ai_goi.goi_chat(loi_nhac(cau, mang), nhiet_do=0.0, max_tokens=80, mo_hinh=mo_hinh(), het_gio=het_gio,
+    van = ai_goi.goi_chat(loi_nhac(cau, mang), nhiet_do=0.0, max_tokens=80, mo_hinh=mo_hinh(), het_gio=HET_GIO,
                           nho=False, thu_lai=False)
     return doc_nhan(van, mang)
 
 
 def phan_loai(cau: str, mang: str) -> dict | None:
-    """Nhãn của câu (đã kiểm) hoặc None. Không bao giờ ném lỗi; dùng timeout trực tiếp của `httpx.Client`."""
+    """Nhãn của câu (đã kiểm) hoặc None. Không bao giờ ném lỗi; chờ tối đa `HET_GIO` giây."""
     if mang not in MANG or not (cau or "").strip():
         return None
     k = _khoa(cau, mang)
@@ -197,9 +169,12 @@ def phan_loai(cau: str, mang: str) -> dict | None:
             return dict(o[1]) if o[1] else None
     if not os.environ.get("OPENROUTER_API_KEY"):
         return None
+    ctx = contextvars.copy_context()           # giữ người gọi (hạn mức RL-1) + ngôn ngữ trong luồng phụ
     try:
-        nhan = _goi(cau, mang)
-    except Exception:  # noqa: BLE001 — hết giờ httpx / lỗi mạng / hết lượt / thiếu khoá: rơi về luật, không 5xx
+        nhan = _THO.submit(ctx.run, _goi, cau, mang).result(timeout=HET_GIO)
+    except _HetGio:
+        return None                            # hết hạn chót: rơi về luật (luồng phụ tự kết thúc theo hết giờ httpx)
+    except Exception:  # noqa: BLE001 — lỗi mạng / hết lượt / thiếu khoá: rơi về luật, không 5xx
         return None
     with _NHO_KHOA:
         _NHO[k] = (time.time(), dict(nhan or {}))

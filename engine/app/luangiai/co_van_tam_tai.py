@@ -373,11 +373,11 @@ def _lap(
     if ch_bt:
         nx_nhan = k["nhan"]["co_muc"].format(**f_nhan, nhan_muc=kh.nhan_muc(muc_nhan), chuong=ch_bt["tieu_de"])
         nguon_nhan = nguon["battu_chuong"].format(chuong=ch_bt["tieu_de"])
-        lk_nhan = {"ten": "Bát tự" if vi else "BaZi", "duong": "/bat-tu" if vi else "/en/bazi"}
+        lk_nhan = {"ten": "Bát tự" if vi else "BaZi", "duong": "/bat-tu"}
     else:
         nx_nhan = k["nhan"]["khong_muc"].format(**f_nhan)
         nguon_nhan = nguon["thanso_nam"].format(n=nam_cn)
-        lk_nhan = {"ten": "Thần số học" if vi else "Numerology", "duong": "/than-so" if vi else "/en/numerology"}
+        lk_nhan = {"ten": "Thần số học" if vi else "Numerology", "duong": "/than-so"}
     hd_nhan = k["nhan"]["hd"].format(vai=vai_ten)
 
     # ---- THIÊN: mức của NĂM được hỏi (không lặp chương nghề nghiệp) + lịch tháng ---------------------------------------
@@ -410,12 +410,12 @@ def _lap(
                           if c.get("ma_den_cung", c.get("den_cung")) in cung_can or c.get("qua_cung") in cung_can), None)
             if chuoi:
                 nx_thien += " " + chuoi["nghia"]
-        lk_thien = {"ten": "Tử vi" if vi else "Zi Wei Dou Shu", "duong": "/tu-vi" if vi else "/en/zi-wei-dou-shu"}
+        lk_thien = {"ten": "Tử vi" if vi else "Zi Wei Dou Shu", "duong": "/tu-vi"}
     else:
         nx_thien = k["thien"]["khong_gio"].format(**f_thien)
         nguon_thien = nguon["lich_12"].format(them="")
         lk_thien = {"ten": "Lịch quyết định 12 tháng" if vi else "12-month calendar",
-                    "duong": "/quan-ly-nhan-su#lich-12-thang" if vi else "/en/year-ahead"}
+                    "duong": "/quan-ly-nhan-su#lich-12-thang"}
     muc_thien = muc_mon["tuvi"] if (muc_mon["tuvi"] and muc_mon["tuvi"] == muc_mon["battu"]) else None
     f_hd = dict(viec_nang=vk["viec_nang"])
     if th_mo:
@@ -452,7 +452,7 @@ def _lap(
         nguon_dia = nguon["mat_bang"].format(do=round(float(huong_in["do_huong"]), 1),
                                               nam=f", {int(huong_in['nam_xay'])}" if huong_in.get("nam_xay") else "")
         lk_dia = {"ten": "Mặt bằng & Khai trương" if vi else "Premises & opening",
-                  "duong": "/quan-ly-nhan-su#mat-bang" if vi else "/en/business-advisor"}
+                  "duong": "/quan-ly-nhan-su#mat-bang"}
         ba_tru_dia = (muc_dia, nx_dia, hd_dia, nguon_dia, lk_dia)
     elif dung_dia:
         bc_pt = ptds.luan_giai(
@@ -467,7 +467,7 @@ def _lap(
         nx_dia = mau["dia_co_nha"].format(tom=ch_pt.get("tom_tat") or ch_pt["doan"][0])
         nguon_dia = nguon["phongthuy"].format(do=round(float(huong_in["do_huong"]), 1),
                                               nam=f", {int(huong_in['nam_xay'])}" if huong_in.get("nam_xay") else "")
-        lk_dia = {"ten": "Phong thuỷ" if vi else "Feng Shui", "duong": "/phong-thuy" if vi else "/en/feng-shui"}
+        lk_dia = {"ten": "Phong thuỷ" if vi else "Feng Shui", "duong": "/phong-thuy"}
         ba_tru_dia = (muc_dia, nx_dia, hd_dia, nguon_dia, lk_dia)
         if bc_pt.get("ung_dung_co_dien"):
             u_co_dien = {**bc_pt["ung_dung_co_dien"], "ma": "tam_tai_co_dien"}
@@ -491,7 +491,6 @@ def _lap(
             xs = [
                 x for x in t["ngay_dep"]
                 if x.get("diem_cong") and not x.get("ky_dan_gian")
-                and (vi or not str(x.get("truc") or "").startswith("Wei"))
             ][:2]
             if xs:
                 da.add(t["nhan_thang"])

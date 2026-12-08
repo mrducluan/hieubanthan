@@ -496,7 +496,7 @@ def _nghe(cc: dict) -> tuple[dict, dict | None, dict | None]:
     hanh = [{"hanh": h, "nganh": n, "cap": cap.get(h, "")} for h, n in (kb.lay("hanh_nganh") or {}).items()]
     noi = next((h for h in hanh if h["cap"] == "chinh"), None) or next((h for h in hanh if h["cap"]), None)
     cau = kb.chuoi("nghe_mau", "hanh").format(hanh=_ten.ten("hanh", noi["hanh"]), nganh=noi["nganh"]) if noi else ""
-    return {"hanh": hanh, "noi_bat": _ten.ten("hanh", noi["hanh"]) if noi else None, "cau": cau, "can_cu": cu}, q, oq
+    return {"hanh": hanh, "noi_bat": noi["hanh"] if noi else None, "cau": cau, "can_cu": cu}, q, oq
 
 
 def _tra_loi_tinh_cam(ls: dict, cc: dict, dm: list[dict], nq: dict[str, dict]) -> list[dict]:

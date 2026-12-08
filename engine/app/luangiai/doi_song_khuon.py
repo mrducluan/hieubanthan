@@ -648,9 +648,9 @@ def _cum(tieu_de: str) -> str:
     if not t:
         return t
     tu = t.split(" ")
-    dau = tu[0].rstrip(":,;-")
     if ngon_ngu.la_viet():
-        return t if dau in _HANH else t[:1].lower() + t[1:]
+        return t if tu[0].rstrip(":,") in _HANH else t[:1].lower() + t[1:]
+    dau = tu[0].rstrip(":,;-")
     # Bản Anh: giữ nguyên viết hoa với tên riêng (Metal, Zi Wei, BaZi, I Ching, Tai Sui, Hua Lu, Hua Ji, I ...),
     # từ viết tắt / CamelCase (BaZi, AI), hoặc cụm danh từ riêng viết hoa liên tiếp (hai từ đầu đều viết hoa).
     if (

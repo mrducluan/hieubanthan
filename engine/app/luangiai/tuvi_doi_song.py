@@ -1487,6 +1487,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
                          lambda: tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], "vi-VN",
                                                        hoa_linh=sinh.get("hoa_linh", "viet"), **kw)))
     else:
+        kh.nho_luot(("tv.giu", id(ls)), lambda: ls)     # giữ tham chiếu trong lượt: id() không bị tái dùng cho lá số khác
         khoa_sinh = ("ls_truyen", id(ls))
     vh = vh or kh.nho_luot(("tv.vh", khoa_sinh, ngay_xem),
                            lambda: az.van_han(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw))   # MT-ĐS B2: hỏi đáp đưa vh đã tính

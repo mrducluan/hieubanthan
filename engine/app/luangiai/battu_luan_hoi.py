@@ -427,7 +427,7 @@ def la_ban_nghe(pt: dict) -> dict:
         cau = ""
     khong_ro = L("lh.bt.khong_ro", "không rõ")
     noi_h = (ca_hai or mot or [{"hanh": None}])[0]["hanh"]
-    return {"hanh": hanh, "noi_bat": _ten.ten("hanh", noi_h) if noi_h else None, "cau": cau, "nhan": _kb("nghe_mau", "nhan") or {},
+    return {"hanh": hanh, "noi_bat": noi_h or None, "cau": cau, "nhan": _kb("nghe_mau", "nhan") or {},
             "can_cu": [
                 L("lh.bt.cach1_cu", "Cách 1 (cân sức): cần {ds}", ds=", ".join(_ten.ten("hanh", x) for x in h1) or khong_ro),
                 L("lh.bt.cach2_cu", "Cách 2 (theo tháng sinh, {ten}): cần {ds}",

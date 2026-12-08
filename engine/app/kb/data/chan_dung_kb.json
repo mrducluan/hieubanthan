@@ -38,15 +38,6 @@
   "khac": {
     "tieu_de": "{mang}: các cách xem nhìn khác nhau",
     "noi_dung": "{mat}. Các cách không cãi nhau — mỗi cách nhìn một mặt của cùng một mảng, nên mức có thể khác. Lấy mặt dè dặt nhất làm khung an toàn, mặt thuận để quyết việc đã chuẩn bị kỹ.",
-    "ghi_chu_phuong_phap": "",
-    "noi_dung_mang": {
-      "cong_viec": "",
-      "tien_bac": "",
-      "tinh_cam": "",
-      "gia_dinh": "",
-      "suc_khoe": "",
-      "nam_nay": ""
-    },
     "da_so": "Hai trong ba cách thấy {muc_da_so}; {mon_le} thấy {muc_le} — {mat_le}.",
     "hiem_trung": "Trên lá số mẫu, Tử vi và Bát tự hiếm khi trùng mức ở mảng {ngan} ({ti_le}% trùng, gần mức ngẫu nhiên) — coi mỗi bên là một góc nhìn, không phải hai lời trái nhau.",
     "can_cu_thong_ke": "Đồng thuận liên môn trên {n} lá số mẫu: Tử vi và Bát tự cùng mức ở mảng này {ti_le}% (kỳ vọng ngẫu nhiên {ngau_nhien}%, kappa {kappa}).",

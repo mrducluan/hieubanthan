@@ -1806,7 +1806,10 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
     câu hỏi khi đứng một mình)."""
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
-    khoa_bt = ("ls_truyen", id(ls), sinh["gioi_tinh"]) if ls else (sinh["lich"], sinh["gioi_tinh"], sinh.get("gio_ty"))
+    if ls:
+        kh.nho_luot(("bt.giu", id(ls)), lambda: ls)     # giữ tham chiếu trong lượt: id() không bị tái dùng cho lá số khác
+    khoa_bt = ("ls_truyen", id(ls), sinh["gioi_tinh"]) if ls else (
+        sinh["lich"], sinh["gioi_tinh"], sinh.get("gio_ty"), sinh.get("utc_lich"), sinh.get("nam_ban_cau"))
     ls = {**ls, "_gioi_tinh": sinh["gioi_tinh"]} if ls else kh.nho_luot(("bt.ls", khoa_bt), lambda: _la_so(sinh))
     pt = kh.nho_luot(("bt.pt", khoa_bt), lambda: phan_tich(ls), ban_sao=True)
     d0 = sinh["lich"]
