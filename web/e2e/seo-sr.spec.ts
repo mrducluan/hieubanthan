@@ -5,7 +5,10 @@
 import { expect, test } from "@playwright/test";
 import { TRANG } from "./trang-chinh";
 
-const giaiMa = (s: string) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+// &amp; giải mã SAU CÙNG (giải trước thì "&amp;quot;" thành dấu nháy — giải mã hai lần, CodeQL).
+const giaiMa = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+/** Bỏ thẻ tới khi hết dấu "<" (một lượt replace có thể để sót "<script" ghép lại — CodeQL). Chỉ để so chữ, không render. */
+const boThe = (s: string) => { let t = s; for (let k = 0; k < 10 && /[<>]/.test(t); k++) t = t.replace(/<[^>]*>?/g, "").replace(/>/g, ""); return t; };
 
 test("mọi trang chính: không WebApplication thiếu đánh giá, <title> khác H1", async ({ request }) => {
   const ds = [...new Set(["/", ...TRANG, "/co-van", "/chi-tay", "/chiem-tinh", "/quan-ly-nhan-su"])];
@@ -22,7 +25,7 @@ test("mọi trang chính: không WebApplication thiếu đánh giá, <title> kh�
       }
     }
     const t = giaiMa(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
-    const h1 = giaiMa((/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "").replace(/<[^>]+>/g, ""));
+    const h1 = giaiMa(boThe(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? ""));
     if (h1) expect(t, `${duong}: <title> trùng H1`).not.toBe(h1);
     expect(t.length, `${duong}: ${t}`).toBeLessThanOrEqual(70);
   }
