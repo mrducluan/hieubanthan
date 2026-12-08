@@ -30,7 +30,8 @@ export function NguonPhai({ diem }: { diem: DiemPhai | null }) {
   );
 }
 
-function NguonTheoMa({ ma }: { ma: string }) {
+/** Nguồn của một điểm trường phái theo mã sổ TP-1 (dùng khi chọn phái bằng ChonPhai đặt ở chỗ khác). */
+export function NguonTheoMa({ ma }: { ma: string }) {
   const { en } = useChuGiaoDien();
   return <NguonPhai diem={useDiemPhai(ma, en)} />;
 }

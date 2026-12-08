@@ -9,7 +9,7 @@
 // Thanh bên chỉ dựng ở trình duyệt khi màn hình ≥ 1024px → không thêm link vào HTML máy chủ (không ảnh hưởng SEO).
 export type TenIcon =
   | "mat_troi" | "lich" | "lich_nam" | "nha" | "quy_dao" | "lop" | "so" | "la_ban" | "lua" | "lap_lanh" | "sao"
-  | "mat" | "bai" | "can" | "cap" | "tim" | "nguoi";
+  | "mat" | "bai" | "can" | "cap" | "tim" | "nguoi" | "chan_dung";
 
 export interface MucBen {
   ma: string;           // mã cố định (khoá CMS `tb.<ma>`, đo lường) — không đổi khi đổi chữ
@@ -50,8 +50,9 @@ export const THANH_BEN: NhomBen[] = [
     muc: [
       { ma: "co_van", duong: "/co-van", ten: "Hỏi quyết định", en: "Ask a decision", icon: "can" },
       { ma: "co_van_kd", duong: "/co-van-kinh-doanh", ten: "Cố vấn kinh doanh", en: "Business advisor", icon: "cap" },
-      { ma: "hop_doi", duong: "/hop-doi", ten: "Hợp đôi & Đội ngũ", en: "Compatibility", icon: "tim" },
-      { ma: "chan_dung", duong: "/chan-dung", ten: "Chân dung tổng hợp", en: "Full portrait", icon: "nguoi" },
+      { ma: "hop_doi", duong: "/hop-doi", ten: "Xem hợp đôi", en: "Compatibility", icon: "tim" },
+      { ma: "nhan_su", duong: "/quan-ly-nhan-su", ten: "Quản lý nhân sự", en: "Team map", icon: "nguoi" },
+      { ma: "chan_dung", duong: "/chan-dung", ten: "Chân dung tổng hợp", en: "Full portrait", icon: "chan_dung" },
     ],
   },
 ];

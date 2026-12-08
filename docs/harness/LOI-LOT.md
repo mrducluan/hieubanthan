@@ -25,6 +25,7 @@ Người soát (skill `soat-pr`) gặp lỗi lẽ ra cửa phải bắt thì đ�
 | 2026-12-08 | PR #469: mô tả ghi "tương phản AA đạt" — thực tế mục menu đang chọn 3,45:1, nút chính 2,54:1, nhãn Sao 2,15:1 | Test tương phản cũ chỉ đo vùng Giấy cổ của lá số | Tương phản tính được (chồng mọi lớp nền + điểm dừng gradient kém nhất) cho chữ màu, nút chính, nhãn Sao, chip mức — 5 trang × Sáng / Tối | `web/e2e/ui-v2-cua.spec.ts` |
 | 2026-12-08 | PR #469: thanh bên nạp supabase-js cho mọi khách mọi trang | e2e tắt Supabase → nhánh "đã bật" không bao giờ chạy | Hàm thuần `coPhienDangNhap` có test + e2e "khách không gọi Supabase"; **nhánh Supabase bật chưa tự động** — đo tay bằng bản build có Supabase giả (khách 0 lượt gọi, 0 tệp) | `web/lib/phien-may.test.mjs`, `web/e2e/ui-v2-cua.spec.ts` |
 | 2026-12-08 | PR #469: mọi bề mặt kính mất mờ trên Chrome (chữ lộ dưới thanh dính) | Bộ nén CSS khi build xoá dòng `backdrop-filter` chuẩn khi dòng `-webkit-` đứng sau; e2e không kiểm style tính được | Kiểm `getComputedStyle().backdropFilter` của thanh dính trên bản build | `web/e2e/ui-v2-cua.spec.ts` |
+| 2026-12-08 | PR #469: thẻ "Trực" ở Xem ngày tốt do web tự xếp tốt / xấu (6 trực "tốt" gồm Kiến — engine chỉ 5), tô màu ngược engine; "Cân bằng" tô vàng gần hổ phách | Không cửa nào cấm web giữ danh sách xếp loại; soát lần 1 không đọc tới | Cửa tĩnh: không dòng nào trong web giữ ≥ 3 tên trực; mức cần lưu ý không dùng màu đỏ trong component. Phát hiện ở lượt soát độc lập thứ hai | `web/lib/mau-muc.test.mjs` |
 
 ## Thêm một dòng
 

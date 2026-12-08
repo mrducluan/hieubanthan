@@ -9,7 +9,7 @@ import { laVung, VUNG_MAT, type MucVung, type VungMat } from "@/lib/nhan-tuong-c
 const MAU: Record<MucVung, string> = {
   thuan: "fill-jade/35 stroke-jade",
   can_bang: "fill-gold/30 stroke-gold",
-  can_chu_dong: "fill-cinnabar/35 stroke-cinnabar",
+  can_chu_dong: "fill-[rgb(var(--chuy)/0.3)] stroke-[rgb(var(--chuy))]",   // hổ phách (VH-1), không dùng cinnabar (báo lỗi / hành Hoả)
   trung_tinh: "fill-moon/20 stroke-moon/70",
 };
 const NHAN_MUC: Record<MucVung, string> = { thuan: "thuận", can_bang: "cân bằng", can_chu_dong: "nên chú ý", trung_tinh: "trung tính" };
@@ -17,7 +17,7 @@ const NHAN_MUC: Record<MucVung, string> = { thuan: "thuận", can_bang: "cân b�
 const NHAN_MUC_EN: Record<MucVung, string> = { thuan: "favourable", can_bang: "balanced", can_chu_dong: "needs care", trung_tinh: "neutral" };
 const CHU_EN = { aria: "Face-reading map — a simplified face, nobody's face", toan_mat: "The face as a whole", chu_thich: "Colour key" };
 // Chấm màu chú thích — lớp viết đủ (Tailwind chỉ sinh lớp xuất hiện nguyên văn trong mã).
-const CHAM: Record<MucVung, string> = { thuan: "bg-jade", can_bang: "bg-gold", can_chu_dong: "bg-cinnabar", trung_tinh: "bg-moon" };
+const CHAM: Record<MucVung, string> = { thuan: "bg-jade", can_bang: "bg-gold", can_chu_dong: "bg-[rgb(var(--chuy))]", trung_tinh: "bg-moon" };
 
 type Hinh = { kieu: "rect"; x: number; y: number; w: number; h: number; rx?: number } | { kieu: "ellipse"; cx: number; cy: number; rx: number; ry: number } | { kieu: "path"; d: string };
 /** Hình của từng vùng (toạ độ 300×380, mặt nhìn thẳng, bên TRÁI của người soi = bên phải màn hình). `doi`: có bản đối xứng. */

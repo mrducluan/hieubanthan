@@ -109,7 +109,7 @@ const DauXacMinh = ({ nonce }: { nonce?: string }) => (
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e8eef6" },
+    { media: "(prefers-color-scheme: light)", color: "#ebf0f7" },
     { media: "(prefers-color-scheme: dark)", color: "#080b12" },
   ],
   width: "device-width",

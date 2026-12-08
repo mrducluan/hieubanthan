@@ -5,7 +5,7 @@
 //   hoặc 4 Số Cốt Lõi) + ngăn thu gọn "Chi tiết & quy ước tính" (giữ đủ data-testid cho E2E).
 import { useId } from "react";
 import { ChevronDown, Hash, Layers } from "lucide-react";
-import { ChonPhai, DongPhai } from "@/components/huyen-hoc/KhungPhai";
+import { ChonPhai, DongPhai, NguonTheoMa } from "@/components/huyen-hoc/KhungPhai";
 import type { SoLonDl } from "@/components/than-so/SoLon";
 import type { BaiPhillips } from "@/components/than-so/PhillipsDoc";
 import type { PhaiThanSo } from "@/app/than-so/ThanSo";
@@ -224,8 +224,8 @@ export function HeroSoChuDao({
           {phai === "phillips" && phKq ? (
             <>
               <div className="flex items-center justify-between text-xs">
-                <span className="eyebrow">4 Đỉnh Kim Tự Tháp</span>
-                <a href="#ktt-tieu-de" className="font-medium text-[rgb(var(--tot-chu))] hover:underline">Xem sơ đồ ↓</a>
+                <span className="eyebrow">{t("hero.ktt")}</span>
+                <a href="#ktt-tieu-de" className="font-medium text-[rgb(var(--tot-chu))] hover:underline">{t("hero.xem_so_do")}</a>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 {phKq.kim_tu_thap.dinh.map((p) => {
@@ -239,9 +239,9 @@ export function HeroSoChuDao({
                       )}>
                       <div className="flex items-center justify-between gap-1 text-xs">
                         <span className={cn("font-semibold", dang ? "text-[rgb(var(--tot-chu))]" : sap ? "text-gold" : "text-fg-muted")}>
-                          Đỉnh {p.dinh}
+                          {t("hero.dinh", { n: String(p.dinh) })}
                         </span>
-                        <span className="tabular-nums text-fg-faint">{p.tuoi}t</span>
+                        <span className="tabular-nums text-fg-faint">{t("hero.tuoi", { n: String(p.tuoi) })}</span>
                       </div>
                       <div className="mt-1 flex items-baseline justify-between gap-1">
                         <span className={cn("font-serif text-2xl font-semibold leading-none", dang ? "text-[rgb(var(--tot-chu))]" : sap ? "text-gold" : "text-fg")}>
@@ -249,10 +249,10 @@ export function HeroSoChuDao({
                         </span>
                         {dang ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[rgb(var(--tot-chu))]">
-                            <span className="size-1.5 rounded-full bg-[rgb(var(--tot))]" aria-hidden /> Đang đi
+                            <span className="size-1.5 rounded-full bg-[rgb(var(--tot))]" aria-hidden /> {t("hero.dang_di")}
                           </span>
                         ) : (
-                          <span className="text-[11px] text-fg-faint">{sap ? "Sắp tới" : "Đã qua"}</span>
+                          <span className="text-[11px] text-fg-faint">{sap ? t("hero.sap_toi") : t("hero.da_qua")}</span>
                         )}
                       </div>
                     </a>
@@ -263,8 +263,8 @@ export function HeroSoChuDao({
           ) : (
             <>
               <div className="flex items-center justify-between text-xs">
-                <span className="eyebrow">{en ? "4 Core Numbers" : "4 Số cốt lõi"}</span>
-                <a href="#bon-so" className="font-medium text-[rgb(var(--tot-chu))] hover:underline">{en ? "Explore ↓" : "Xem chi tiết ↓"}</a>
+                <span className="eyebrow">{phai === "pitago" ? t("hero.bon_so") : t("hero.bon_so_pitago")}</span>
+                <a href="#bon-so" className="font-medium text-[rgb(var(--tot-chu))] hover:underline">{t("hero.xem_chi_tiet")}</a>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 {kq.cac_vi_tri.slice(0, 4).map((vt) => {
@@ -297,7 +297,7 @@ export function HeroSoChuDao({
             className="flex w-full items-center justify-between gap-2 rounded-xl px-1 py-1 text-left text-xs font-semibold text-gold transition hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span className="inline-flex flex-wrap items-center gap-2">
-              <span>{en ? "Calculation rules & details" : "Chi tiết & quy ước tính"}</span>
+              <span>{t("hero.quy_uoc")}</span>
               {(phai === "pitago" || phai === "tong_hop") && kq.duong_doi_hai_cach?.lech && (
                 <span className="rounded-full bg-moon/15 px-2 py-0.5 text-[11px] font-medium text-moon">
                   {t("phai.doi_ra_khac")}
@@ -310,6 +310,8 @@ export function HeroSoChuDao({
           <div id={vungId} hidden={!moPhai} className="mt-2 space-y-2 border-t border-line/50 pt-2">
             <p className="text-xs leading-relaxed text-fg-muted">{t("phai.mo_ta")}</p>
             <p className="text-xs leading-relaxed text-fg-faint">{goiYPhai}</p>
+            {/* TP-1: nguồn của từng phái đọc từ sổ trường phái engine (bản đầu PR bỏ mất khi thay KhungPhai). */}
+            <div className="text-xs text-fg-muted" data-testid="nguon-phai-than-so"><span className="font-semibold">{t("hero.nguon_phai")}</span><NguonTheoMa ma="thanso.phai" /></div>
             {(phai === "pitago" || phai === "tong_hop") && (
               <DongPhai
                 ma="thanso.quy_uoc_duong_doi"

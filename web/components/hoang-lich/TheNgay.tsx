@@ -64,8 +64,6 @@ function Chip({ ten, nghia, tone }: { ten: string; nghia?: string; tone: "tot" |
   return <span title={nghia} className={`inline-flex rounded-full border px-2.5 py-0.5 text-sm ${lop}`}>{ten}</span>;
 }
 
-const TRUC_TOT = new Set(["Kiến", "Trừ", "Mãn", "Định", "Thành", "Khai", "Establish", "Remove", "Full", "Stable", "Success", "Open"]);
-const TRUC_CHUY = new Set(["Phá", "Nguy", "Bế", "Destruction", "Danger", "Close"]);
 
 export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
   const { c, en, ma, ngay: hienNgay } = useChuLich();
@@ -75,7 +73,6 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
   const nd = hienNgay(d.ngay);
   // EN-ALL GĐ 8: mã chi (giờ) bản Anh đọc qua `ten_hien` engine trả; bản Việt giữ nguyên mã.
   const tenChi = (x: string) => tenTheo((d as NgayTot & { ten_hien?: TenHien }).ten_hien, en)("chi", x);
-  const trucTot = TRUC_TOT.has(d.truc.ten), trucChuy = TRUC_CHUY.has(d.truc.ten);
   const mauTuoi = d.tuoi ? MAU_CON_GIAP[d.tuoi.quan_he.ma ?? ""] : undefined;
   return (
     <div className="space-y-4" data-testid="the-ngay">
@@ -114,9 +111,10 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
           </div>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className={`rounded-xl border p-3 ${trucTot ? "the-tot" : trucChuy ? "the-chuy" : "border-gold/40 bg-gold/5"}`}>
-            <p className={`text-xs font-semibold uppercase tracking-wider ${trucTot ? "text-[rgb(var(--tot-chu))]" : trucChuy ? "text-[rgb(var(--chuy-chu))]" : "text-gold"}`}>{c("the.truc")}</p>
-            <p className="mt-1 text-lg" data-testid="truc"><b className={trucTot ? "text-[rgb(var(--tot-chu))]" : trucChuy ? "text-[rgb(var(--chuy-chu))]" : "text-gold"}>{d.truc.ten}</b> <span className="text-sm text-fg-muted">— {d.truc.y}</span></p>
+          {/* Soát #469: trực KHÔNG tô tốt / xấu — engine (hoang_lich.TRUC_TOT) mới là nơi xếp, web không tự xếp. */}
+          <div className="rounded-xl border border-line/70 bg-surface/60 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">{c("the.truc")}</p>
+            <p className="mt-1 text-lg" data-testid="truc"><b className="text-fg">{d.truc.ten}</b> <span className="text-sm text-fg-muted">— {d.truc.y}</span></p>
             <p className="mt-1 text-xs text-fg-muted">{en ? c("the.hop", { hop: d.truc.hop }) : <>Hợp: {d.truc.hop}</>}</p>
           </div>
           <div className={`rounded-xl border p-3 ${d.tu.tot ? "the-tot" : "the-chuy"}`}>

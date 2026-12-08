@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 import Link from "@/components/khung/Lien";
 import {
   BriefcaseBusiness, CalendarDays, CalendarRange, ChevronDown, Compass, Eye, Flame, Hash, HeartHandshake, History, Home,
-  Layers, Orbit, PanelLeftClose, PanelLeftOpen, Scale, Sparkles, Star, Sun, Users, Wallet, WandSparkles, type LucideIcon,
+  Layers, Orbit, PanelLeftClose, PanelLeftOpen, Scale, Sparkles, Star, Sun, UserRoundSearch, Users, Wallet, WandSparkles, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CHU_KHUNG } from "@/lib/khung-en";
@@ -29,7 +29,7 @@ import { useNgonNgu } from "./NgonNgu";
 const ICON: Record<TenIcon, LucideIcon> = {
   mat_troi: Sun, lich: CalendarDays, lich_nam: CalendarRange, nha: Home, quy_dao: Orbit, lop: Layers, so: Hash,
   la_ban: Compass, lua: Flame, lap_lanh: Sparkles, sao: Star, mat: Eye, bai: WandSparkles, can: Scale,
-  cap: BriefcaseBusiness, tim: HeartHandshake, nguoi: Users,
+  cap: BriefcaseBusiness, tim: HeartHandshake, nguoi: Users, chan_dung: UserRoundSearch,
 };
 
 function useManRong(): boolean {

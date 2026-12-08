@@ -496,7 +496,7 @@ function DongThoiGian({ ds }: { ds: MocDaiHan[] }) {
           <span data-muc={m.muc} aria-hidden
             className={cn("cham-muc absolute left-0 top-1.5 size-[15px] rounded-full md:hidden print:block", m.hien_tai && "ring-2 ring-gold ring-offset-2 ring-offset-bg")} />
           <div className={cn("rounded-xl border p-3 md:h-full",
-            m.muc === "thuan" ? "the-tot" : m.muc === "can_chu_dong" ? "the-chuy" : "border-gold/45 bg-gold/10",
+            m.muc === "thuan" ? "the-tot" : m.muc === "can_chu_dong" ? "the-chuy" : "border-line bg-surface/60",
             m.hien_tai && "ring-2 ring-jade/60 shadow-glow")}>
             {m.hien_tai && (
               <p className="btn-primary-v2 mb-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold"
@@ -541,7 +541,7 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
       <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
         {ds.map((r) => (
           <li key={r.ma} className={cn("rounded-xl border p-3",
-            r.muc === "thuan" ? "the-tot" : r.muc === "can_chu_dong" ? "the-chuy" : "border-gold/45 bg-gold/10")}
+            r.muc === "thuan" ? "the-tot" : r.muc === "can_chu_dong" ? "the-chuy" : "border-line bg-surface/60")}
             data-testid="luu-y-mang" data-ma={r.ma} data-muc={r.muc} data-khoa={r.khoa ? "1" : undefined}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium text-fg">{r.ten}</p>

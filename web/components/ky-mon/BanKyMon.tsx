@@ -13,7 +13,7 @@ import { ChuHan } from "@/components/huyen-hoc/CauHan";
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
   binh: { o: "border-line bg-surface", cham: "bg-fg-faint", chu: "text-fg-muted" },
-  cham: { o: "the-chuy", cham: "bg-[rgb(var(--chuy))] ring-2 ring-cinnabar/30", chu: "font-semibold text-[rgb(var(--chuy-chu))]" },
+  cham: { o: "the-chuy", cham: "bg-[rgb(var(--chuy))] ring-2 ring-[rgb(var(--chuy)/0.3)]", chu: "font-semibold text-[rgb(var(--chuy-chu))]" },
 };
 
 type TuyChon = { phep: PhepKM; gio_ty: GioTyKM; utc: number };

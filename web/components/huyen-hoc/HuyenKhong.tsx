@@ -303,7 +303,7 @@ export function HuyenKhong() {
             const yc = cungChon?.y_cap;
             if (!cungChon || !yc) return null;
             const mucNhan = yc.muc === "thuan" ? (en ? "Favorable" : "Thuận") : yc.muc === "can_chu_dong" ? (en ? "Needs care" : "Cần chủ động") : (en ? "Balanced" : "Cân bằng");
-            const mucMau = yc.muc === "thuan" ? "text-jade border-jade/40 bg-jade/10" : yc.muc === "can_chu_dong" ? "text-cinnabar border-cinnabar/40 bg-cinnabar/10" : "text-moon border-moon/40 bg-moon/10";
+            const mucMau = yc.muc === "thuan" ? "text-jade border-jade/40 bg-jade/10" : yc.muc === "can_chu_dong" ? "text-[rgb(var(--chuy-chu))] border-[rgb(var(--chuy)/0.4)] bg-[rgb(var(--chuy)/0.1)]" : "text-moon border-moon/40 bg-moon/10";
             return (
               <div className="rounded-xl border border-gold/40 bg-bg/50 p-4 text-sm space-y-3" data-testid="hk-chi-tiet-cung" aria-live="polite">
                 <div className="flex flex-wrap items-center justify-between gap-2">

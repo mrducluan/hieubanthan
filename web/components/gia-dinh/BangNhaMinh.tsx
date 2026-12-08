@@ -62,7 +62,7 @@ const NHIP: Record<Nhip, { nhan: string; chu: string; vien: string; cham: string
 const nhipCua = (c: CapKq): Nhip => c.nhip ?? (c.loai === "diem_sang" ? "thuan" : "de_y");
 const MUC_DS: Record<string, string> = {
   thuan: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] font-medium text-[rgb(var(--tot-chu))]",
-  can_bang: "border-gold/45 bg-gold/10 font-medium text-gold",
+  can_bang: "border-line bg-surface/60 font-medium text-fg-muted",   // cân bằng = trung tính (main), không vàng — tránh lẫn với hổ phách "cần lưu ý"
   can_chu_dong: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] font-medium text-[rgb(var(--chuy-chu))]",
 };
 
