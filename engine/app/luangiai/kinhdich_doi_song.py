@@ -321,13 +321,16 @@ def _goc_nhin_luc_hao(pt: dict | None, que: dict | None = None) -> dict | None:
 
 
 def _thoi_diem(que: dict, gn: dict, chinh: str, thoi_diem: dt.datetime | dt.date | None) -> tuple[str, list[dict]]:
+    from app import ngon_ngu as _nn  # noqa: PLC0415
+    from app.luangiai import lich_hien as _lh  # noqa: PLC0415
     ung_ky = (gn.get("luc_hao") or {}).get("ung_ky") or []
     phan: list[str] = []
     if chinh == "luc_hao" and ung_ky:
         u = ung_ky[0]
         d = dt.date.fromisoformat(u["ngay_gan_nhat"])
+        ngay_hien = L("kd.td.dd_mm", "{d:02d}/{m:02d}", d=d.day, m=d.month) if _nn.la_viet() else _lh.dm(d)
         phan.append(L("kd.td.moc", "Mốc gần nhất đáng để ý: ngày {chi} ({ngay}), {ly} — sau {n} ngày.", chi=_tn.ten("chi", u["chi"]),
-                      ngay=L("kd.td.dd_mm", "{d:02d}/{m:02d}", d=d.day, m=d.month), ly=u["ly_do"], n=u["sau_bao_nhieu_ngay"]))
+                      ngay=ngay_hien, ly=u["ly_do"], n=u["sau_bao_nhieu_ngay"]))
     mhk = (gn.get("mai_hoa") or {}).get("ung_ky_so")
     if chinh == "mai_hoa" and mhk:
         phan.append(mhk["y"])
@@ -338,8 +341,10 @@ def _thoi_diem(que: dict, gn: dict, chinh: str, thoi_diem: dt.datetime | dt.date
         phan.append(kb.mau("khong_hao_dong") or "")
     if ung_ky and chinh != "luc_hao":
         u = ung_ky[0]
+        d_u = dt.date.fromisoformat(u["ngay_gan_nhat"])
+        ngay_u = L("kd.td.dd_mm", "{d:02d}/{m:02d}", d=d_u.day, m=d_u.month) if _nn.la_viet() else _lh.dm(d_u)
         phan.append(L("kd.td.theo_lh", "Theo Lục Hào, mốc gần nhất là ngày {chi} ({ngay}).", chi=_tn.ten("chi", u["chi"]),
-                      ngay=L("kd.td.dd_mm", "{d:02d}/{m:02d}", d=int(u["ngay_gan_nhat"][8:10]), m=int(u["ngay_gan_nhat"][5:7]))))
+                      ngay=ngay_u))
     return " ".join(p for p in phan if p), ung_ky
 
 

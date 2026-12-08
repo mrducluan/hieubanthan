@@ -429,6 +429,16 @@ def hoi(cau: str, tra_loi: dict | None = None, *, nam_sinh: dt.date | int | None
         ngay_xem: dt.date | None = None) -> dict:
     """Hỏi đáp theo bộ vị / cung / nốt ruồi / tuổi lưu niên. An toàn (khủng hoảng, bệnh, sống chết) dùng MỘT bộ chặn chung;
     xem tướng NGƯỜI KHÁC hoặc chọn người theo tướng → từ chối (luật riêng của mảng)."""
+    kq = _hoi(cau, tra_loi, nam_sinh=nam_sinh, gioi_tinh=gioi_tinh, ngay_xem=ngay_xem)
+    if not ngon_ngu.la_viet() and kq.get("xu_ly") != "an_toan":
+        from app.luangiai import an_toan as _at  # noqa: PLC0415
+        if _at.ho_tro_mem_en(cau or ""):
+            kq["ho_tro"] = _at.loi_ho_tro_mem()
+    return kq
+
+
+def _hoi(cau: str, tra_loi: dict | None = None, *, nam_sinh: dt.date | int | None = None, gioi_tinh: str | None = None,
+         ngay_xem: dt.date | None = None) -> dict:
     from app.hoidap import chung  # noqa: PLC0415
     from app.kb import kinhdich_kb  # noqa: PLC0415 — mẫu an toàn / từ chối dùng chung các mảng
     from app.luangiai.hoi import chuan_hoa  # noqa: PLC0415

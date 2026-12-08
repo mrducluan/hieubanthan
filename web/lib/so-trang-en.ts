@@ -41,7 +41,7 @@ export const CUM_EN: Readonly<Record<string, CumEn>> = {
     ten: "The 14 main stars", h1: "The 14 main stars of Zi Wei Dou Shu",
     tieu_de_seo: "The 14 main stars of Zi Wei Dou Shu: nature and meaning · Hieuban",
     mo_ta: "Zi Wei, Tian Ji, Tai Yang and the other main stars: element, strengths, blind spots, how each behaves bright or dim, and what it means in the 12 palaces.",
-    tra_loi: "Zi Wei Dou Shu reads a chart mainly through 14 main stars, from Zi Wei (the Emperor) to Po Jun (the Breaker). Each has an element and a character, shows its best side when bright and its harder side when dim, and colours whichever palace it sits in. This section has {so} pages, one for each main star.",
+    tra_loi: "Zi Wei Dou Shu reads a chart mainly through 14 main stars, from Zi Wei (the Emperor) to Po Jun (the Breaker). Each has an element and a character, shows its best side when bright and its harder side when dim, and colors whichever palace it sits in. This section has {so} pages, one for each main star.",
   },
   "/tu-vi/cung": {
     ten: "The 12 palaces", h1: "The 12 palaces of a Zi Wei Dou Shu chart",
@@ -83,13 +83,13 @@ export const CUM_EN: Readonly<Record<string, CumEn>> = {
     ten: "Careers by Life Path", h1: "Which careers suit each Life Path number",
     tieu_de_seo: "Careers by Life Path number: strengths, roles, traps · Hieuban",
     mo_ta: "Which kinds of work tend to suit each Life Path number: strengths, the environment that helps, roles, the career trap to watch and money habits.",
-    tra_loi: "Numerology does not pick a job for you, but each Life Path number tends to do best in certain kinds of work: some start things, some build, some care for people, some analyse. This section has {so} pages, one per Life Path number: strengths at work, the environment and roles that suit, the trap to watch, and habits around money.",
+    tra_loi: "Numerology does not pick a job for you, but each Life Path number tends to do best in certain kinds of work: some start things, some build, some care for people, some analyze. This section has {so} pages, one per Life Path number: strengths at work, the environment and roles that suit, the trap to watch, and habits around money.",
   },
   "/than-so/tinh-yeu": {
     ten: "Life Path numbers in love", h1: "How each Life Path number loves",
     tieu_de_seo: "Life Path numbers in love: how they love, blind spots · Hieuban",
     mo_ta: "How each Life Path number tends to love: what it needs, its blind spots, the kind of person who suits it, and signs the rhythm is off. No scores.",
-    tra_loi: "Your Life Path number colours how you love: what you need from a partner, how you show care, and where you tend to trip. This section has {so} pages, one per Life Path number, covering how it loves, its blind spots, the kind of person who suits it, signs that the rhythm is off, and a question to ask yourself. No compatibility scores.",
+    tra_loi: "Your Life Path number colors how you love: what you need from a partner, how you show care, and where you tend to trip. This section has {so} pages, one per Life Path number, covering how it loves, its blind spots, the kind of person who suits it, signs that the rhythm is off, and a question to ask yourself. No compatibility scores.",
   },
   "/than-so/nam-ca-nhan": {
     ten: "Personal Years 1–9", h1: "Personal Years 1 to 9 in numerology",
@@ -100,8 +100,8 @@ export const CUM_EN: Readonly<Record<string, CumEn>> = {
   "/than-so/no-nghiep": {
     ten: "Karmic debt 13, 14, 16, 19", h1: "Karmic debt numbers 13, 14, 16 and 19",
     tieu_de_seo: "Karmic debt 13, 14, 16, 19 in numerology: meaning · Hieuban",
-    mo_ta: "What karmic debt numbers 13, 14, 16 and 19 mean in numerology, when they count as present, and how to read them as lessons to practise, not a sentence.",
-    tra_loi: "In numerology a karmic debt number is 13, 14, 16 or 19 showing up as an unreduced total on the way to a core number. It is read as a lesson to practise, not a punishment. This section has {so} pages, one per number: what it means, when it counts as present, and a concrete way to work with it.",
+    mo_ta: "What karmic debt numbers 13, 14, 16 and 19 mean in numerology, when they count as present, and how to read them as lessons to practice, not a sentence.",
+    tra_loi: "In numerology a karmic debt number is 13, 14, 16 or 19 showing up as an unreduced total on the way to a core number. It is read as a lesson to practice, not a punishment. This section has {so} pages, one per number: what it means, when it counts as present, and a concrete way to work with it.",
   },
   "/than-so/so-kep": {
     ten: "Chaldean compound numbers 10–52", h1: "Chaldean compound numbers 10 to 52",
@@ -123,9 +123,9 @@ export const CUM_EN: Readonly<Record<string, CumEn>> = {
   },
   "/kinh-dich/que": {
     ten: "The 64 hexagrams", h1: "The 64 hexagrams of the I Ching",
-    tieu_de_seo: "The 64 I Ching hexagrams: meaning, lines and judgement · Hieuban",
-    mo_ta: "All 64 I Ching hexagrams: the judgement and six line texts in the original Chinese, with a plain-English meaning and how each reads for your question.",
-    tra_loi: "The I Ching (Book of Changes) has 64 hexagrams, each made of six lines that are either solid (yang) or broken (yin). This section has {so} pages, one for each hexagram: the judgement and the six line texts in the original Chinese, a translation, a plain-English meaning, and how it tends to read when you ask about work, money, love or a decision.",
+    tieu_de_seo: "The 64 I Ching hexagrams: meaning, lines and judgment · Hieuban",
+    mo_ta: "All 64 I Ching hexagrams: the judgment and six line texts in the original Chinese, with a plain-English meaning and how each reads for your question.",
+    tra_loi: "The I Ching (Book of Changes) has 64 hexagrams, each made of six lines that are either solid (yang) or broken (yin). This section has {so} pages, one for each hexagram: the judgment and the six line texts in the original Chinese, a translation, a plain-English meaning, and how it tends to read when you ask about work, money, love or a decision.",
   },
   "/phong-thuy/dau-hieu": {
     ten: "Home feng shui signs", h1: "Common feng shui signs in the home",
@@ -139,6 +139,18 @@ export const CUM_EN: Readonly<Record<string, CumEn>> = {
     tieu_de_seo: "Face reading areas: forehead, Yin Tang, nose, chin · Hieuban",
     mo_ta: "The 25 areas of the face in classic Chinese face reading, from forehead to chin: where each sits, the ages it is read for, and what to look for.",
     tra_loi: "Classic Chinese face reading divides the face into three zones (forehead, nose, chin), five features (brows, eyes, ears, nose, mouth) and named areas such as Yin Tang between the brows or Shan Gen at the root of the nose. Each area is linked to one part of life and to the ages it is read for. This section has {so} pages, one per area: where it is, what the old books say, how to look at it in a mirror, and a question to reflect on.",
+  },
+  "/chiem-tinh/cung-hoang-dao": {
+    ten: "The 12 zodiac signs", h1: "The 12 Western zodiac signs",
+    tieu_de_seo: "The 12 zodiac signs: dates, elements, traits & shadow side · Hieuban",
+    mo_ta: "Aries through Pisces: exact solar ingress dates, element, modality, ruling planet, strengths, blind spots, and reflection questions.",
+    tra_loi: "Western astrology divides the Sun's yearly path into 12 zodiac signs, from Aries at the spring equinox to Pisces at the close of winter. Each sign pairs one of four elements (Fire, Earth, Air, Water) with one of three modalities (Cardinal, Fixed, Mutable). This section has {so} pages — one per sign — plus this year's exact ingress schedule.",
+  },
+  "/phong-thuy/huong-hop-tuoi": {
+    ten: "Best directions by birth year", h1: "Best feng shui directions by birth year (Eight Mansions)",
+    tieu_de_seo: "Feng shui Kua number & best directions by birth year · Hieuban",
+    mo_ta: "Look up your Eight Mansions Kua number (1960–2005), your four favorable and four weaker directions, and room-by-room placement for doors, beds, stoves, and desks.",
+    tra_loi: "In Eight Mansions (Ba Zhai) feng shui, your birth year and sex determine your Kua number (life trigram), placing you in the East or West group with four favorable directions and four weaker ones. This section covers all {so} Kua profiles plus a 1960–2005 birth-year lookup table.",
   },
 
 };
@@ -166,9 +178,9 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
         { hoi: "What are BaZi and the Four Pillars?", dap: "BaZi means “eight characters”: the stem and branch of your birth year, month, day and hour. Each stem–branch pair is one pillar, so there are four pillars. From these eight characters, the old books look at how much Metal, Wood, Water, Fire and Earth there is, and where your own element — the Day Master, taken from the stem of your birth day — stands among them." },
         { hoi: "What is the Useful God, and why are there two methods?", dap: "The Useful God is the element that brings the chart into better balance. The books give several ways to find it; this page shows two common ones: balancing strength (also weighing heat and cold by birth season) and following the birth month. Sometimes they agree, sometimes not. When they differ, “Which reading fits you?” helps you compare them with your own past years." },
         { hoi: "Can I use it without knowing my birth time?", dap: "Yes, with limits. Choose “I do not know” and the chart uses 12:00 for now and says so. The year, month and day pillars are usually complete, so your element normally does not change unless you were born on the day a solar term or the Start of Spring begins; parts that rely on the hour pillar, such as the element balance, children and later life, are only a rough guide." },
-        { hoi: "How are the year and day counted near Lunar New Year or at 23:00?", dap: "In BaZi the year changes at the Start of Spring (around 4 February), not on Lunar New Year, and each month changes at its solar term. If you were born 23:00–23:59, the default keeps that day and takes the next day's Zi hour for the hour pillar; under “Schools and options” you can switch to starting the new day at 23:00." },
+        { hoi: "How are the year and day counted near Lunar New Year or at 23:00?", dap: "In BaZi the year changes at the Start of Spring (around February 4), not on Lunar New Year, and each month changes at its solar term. If you were born 23:00–23:59, the default keeps that day and takes the next day's Zi hour for the hour pillar; under “Schools and options” you can switch to starting the new day at 23:00." },
         { hoi: "I was born outside Vietnam. Is the time handled correctly?", dap: "Pick your country and city: the time zone and any daylight saving time at your birth are worked out from that place's history, and the chart uses your local clock time. Born in the Southern Hemisphere, you can also choose to read the climate element by the actual season where you were born." },
-        { hoi: "Is it free? How reliable is it?", dap: "The calculation is fixed: the same birth details always give the same four pillars and the same five-element chart. The chart and the full reading are free in English. The reading is cultural reference, not a prediction; each box has a “Resonates with me / Not quite me” button so you can judge it yourself." },
+        { hoi: "Is it free? How reliable is it?", dap: "The calculation is fixed: the same birth details always give the same four pillars and the same five-element chart. The chart and the full reading are free in English. The reading is cultural reference, not a prediction; each card has a “Resonates with me / Not quite me” button so you can judge it yourself." },
         { hoi: "Is my birth data stored?", dap: "By default your profile stays only on your device; no account is needed. Your birth details pass through one calculation and are then discarded — they are not sent to third parties." },
       ],
       doc_them: { tieu_de: "Also in English:", lien_ket: [
@@ -201,7 +213,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
-        { hoi: "What is Zi Wei Dou Shu?", dap: "Zi Wei Dou Shu, often called Purple Star Astrology, is a Chinese system that places stars into twelve palaces from your lunar birth date and hour. Each palace stands for one area of life, such as self, wealth, career or relationships, and the stars in it and around it colour how that area tends to go." },
+        { hoi: "What is Zi Wei Dou Shu?", dap: "Zi Wei Dou Shu, often called Purple Star Astrology, is a Chinese system that places stars into twelve palaces from your lunar birth date and hour. Each palace stands for one area of life, such as self, wealth, career or relationships, and the stars in it and around it color how that area tends to go." },
         { hoi: "What do I need to enter?", dap: "Your birth date, birth time, sex and birthplace. The hour matters a lot: each two-hour period gives a different chart. Your sex sets the direction of the 10-year periods, and your birthplace turns the time into the right local clock time at your birth." },
         { hoi: "Can I use it without knowing my birth time?", dap: "Yes, with limits. Choose “I do not know” and the chart is set up for now at 12:00, clearly marked. The “Find your birth hour” panel lets you compare all twelve two-hour periods with years you remember clearly, then correct the time yourself." },
         { hoi: "Why does my chart differ from another website?", dap: "Mostly because of the calendar and the school. Vietnamese and Chinese lunar calendars occasionally differ by a day or a month, and schools differ on brightness, a few star placements and leap months. Open “Display” to see which options this page uses and switch them." },
@@ -234,12 +246,12 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       doan: [
         "This page uses two classical schools of home feng shui. Eight Mansions (Ba Zhai) looks at your Kua number — from your birth year and sex — and the direction your home faces, and sorts the eight directions into four that suit you and four that are weaker. Flying Stars (Xuan Kong) looks at the year a home was built or you moved in and its direction, and shows how the energy of each side changes by year and by month.",
         "Form comes first: what you can actually see — a road pointing at the door, a beam over the bed, a bathroom in the middle of the house — matters more than any star. If you confirm a major sign, the reading caps the related part at Balanced until you mark it as dealt with. Every suggestion starts with things that cost nothing: moving the bed, turning the desk, changing how a room is used.",
-        "Different books start the year on different dates when working out the Kua number. The default is the Start of Spring (around 4 February); under “Schools and options” you can switch to Lunar New Year and see whether it changes anything for you. The reading is cultural reference for arranging your home more sensibly, not a prediction about health or money.",
+        "Different books start the year on different dates when working out the Kua number. The default is the Start of Spring (around February 4); under “Schools and options” you can switch to Lunar New Year and see whether it changes anything for you. The reading is cultural reference for arranging your home more sensibly, not a prediction about health or money.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
         { hoi: "What is a Kua number?", dap: "Your Kua number (also called your life trigram) comes from your birth year and sex. It places you in the East or West group and gives you four good directions — Sheng Qi, Tian Yi, Yan Nian and Fu Wei — and four weaker ones. The year is counted from the Start of Spring by default, so if you were born in January or early February, check the Schools and options panel." },
-        { hoi: "How do I find which way my home faces?", dap: "Stand at the front door with your back to the house, hold your phone flat and take the compass reading. In an apartment, measure at the balcony or largest window. If the compass is unreliable, you can pick the centre of the home and a point in front of it on a map, or type the degrees from a real compass." },
+        { hoi: "How do I find which way my home faces?", dap: "Stand at the front door with your back to the house, hold your phone flat and take the compass reading. In an apartment, measure at the balcony or largest window. If the compass is unreliable, you can pick the center of the home and a point in front of it on a map, or type the degrees from a real compass." },
         { hoi: "My home doesn't face one of my good directions. What should I do?", dap: "That is very common, and moving house is not the answer. Eight Mansions suggests making up for it inside: put the head of the bed, your desk and the stove's control side toward your good directions where you can. The reading lists these room by room, starting with changes that cost nothing." },
         { hoi: "What are Flying Stars, and do I need them?", dap: "Flying Stars works from the year your home was built (or you moved in) and its exact direction. It shows which sides are lively and which are better kept quiet in a given year or month — useful mainly for timing repairs. If you don't know the year, the rest of the reading still works." },
         { hoi: "Do I need to buy anything to fix bad feng shui?", dap: "No. This page never recommends or sells objects to “cure” anything. Light, fresh air, safe walkways and a layout that suits how you live matter more than direction. Every suggestion starts with what you can do for free." },
@@ -253,7 +265,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
     },
     kien_thuc: {
       tieu_de: "Learn feng shui",
-      cum: Object.fromEntries(["/phong-thuy/dau-hieu"].map((d) => [d, { ten: CUM_EN[d]!.ten, mo_ta: CUM_EN[d]!.mo_ta }])),
+      cum: Object.fromEntries(["/phong-thuy/dau-hieu", "/phong-thuy/huong-hop-tuoi"].map((d) => [d, { ten: CUM_EN[d]!.ten, mo_ta: CUM_EN[d]!.mo_ta }])),
     },
   },
   "/than-so": {
@@ -304,13 +316,13 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       tieu_de: "About the tarot reading",
       doan: [
         "Ask about one matter in your own life — a decision, a relationship, work, money — and draw your own cards. You shuffle by holding a button; the rhythm of your hand is hashed on your device into the shuffle seed, so only a hash leaves your device. Or let the machine shuffle.",
-        "Card meanings follow Waite's Pictorial Key to the Tarot (1910) and Mathers (1888), with the Golden Dawn's elemental dignities (Book T) for how neighbouring cards strengthen or hold each other back, and the Marseille way of reading where a figure is looking. A reversed card is read as a quality that is blocked or turned inward — never as a bad omen.",
+        "Card meanings follow Waite's Pictorial Key to the Tarot (1910) and Mathers (1888), with the Golden Dawn's elemental dignities (Book T) for how neighboring cards strengthen or hold each other back, and the Marseille way of reading where a figure is looking. A reversed card is read as a quality that is blocked or turned inward — never as a bad omen.",
         "The reading opens with the answer to what you asked, then the story the cards tell together, each position, and three small things to do. It does not predict events, does not give scores, and does not read other people. Decisions stay with you.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
         { hoi: "Is the shuffle really random?", dap: "You shuffle by holding the button and moving your finger; the rhythm is hashed in your browser into a seed, and the server shuffles from it. Only the hash leaves your device. You can also let the machine shuffle." },
-        { hoi: "Which tarot tradition is used?", dap: "Meanings follow Waite's Pictorial Key (1910) and Mathers (1888), with Golden Dawn elemental dignities (Book T) for how neighbouring cards affect each other, and the Marseille reading of numbers and gaze." },
+        { hoi: "Which tarot tradition is used?", dap: "Meanings follow Waite's Pictorial Key (1910) and Mathers (1888), with Golden Dawn elemental dignities (Book T) for how neighboring cards affect each other, and the Marseille reading of numbers and gaze." },
         { hoi: "Do reversed cards mean something bad?", dap: "No. A reversed card means the quality is blocked, turned inward, delayed or overdone — the reading says so and gives a small step to take." },
         { hoi: "Which spread should I choose?", dap: "One card for a quick focus, three cards for a situation, the obstacle and advice, Two choices when you are weighing A against B, When for timing, and the Celtic Cross for a full picture. When you type a question, the page picks the spread that fits it; you can change it." },
         { hoi: "Can it read another person?", dap: "No. The cards here read the person asking. Ask what you should do about a situation and the spread can answer that." },
@@ -340,7 +352,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       tieu_de: "About the I Ching reading",
       doan: [
         "Unsure about one thing — taking an offer, moving house, opening a shop, getting back in touch with someone? Cast one hexagram and get a short answer in plain words: whether the matter is flowing or needs a different approach, and what to do this week. The hexagram can be cast by the computer, by the hour, by two numbers or a direction you choose (Plum Blossom), or with real coins that you enter yourself — no step picks the hexagram for you.",
-        "The reading covers the primary hexagram, the changing lines and the resulting hexagram, and quotes the Book of Changes in the original Chinese (the judgement, the line texts and the Commentary on the Judgement) with a translation and a plain explanation. Each reading also notes the downside and gives you a question to reflect on.",
+        "The reading covers the primary hexagram, the changing lines and the resulting hexagram, and quotes the Book of Changes in the original Chinese (the judgment, the line texts and the Commentary on the Judgment) with a translation and a plain explanation. Each reading also notes the downside and gives you a question to reflect on.",
         "If you ask the same thing again within a short time, the page reminds you, in the spirit of hexagram 4 (Youthful Folly): asking again and again muddies the answer. The reading is cultural reference; decisions stay with you.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
@@ -348,7 +360,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
         { hoi: "How should I ask the I Ching a question?", dap: "Ask about one specific matter that depends on your own choice, ideally with a time frame — for example, whether to accept this job offer this quarter. Avoid yes/no questions about fate, and avoid putting several options into one question." },
         { hoi: "What is the difference between the casting methods?", dap: "The computer casting simulates three coins; Plum Blossom builds the hexagram from the lunar year, month, day and hour of asking (or from two numbers or a direction you pick); casting by hand means you toss real coins and enter the results. The hexagram is read the same way whichever method you use." },
         { hoi: "What are changing lines?", dap: "When all three coins land the same way, that line is “moving” — it is where the matter is changing. Flip those lines and you get the resulting hexagram, which shows where things are heading." },
-        { hoi: "What if no lines are changing?", dap: "Then the main text is the judgement of the hexagram itself, with the Commentary on the Judgement translated alongside." },
+        { hoi: "What if no lines are changing?", dap: "Then the main text is the judgment of the hexagram itself, with the Commentary on the Judgment translated alongside." },
         { hoi: "Why are there three ways of reading the same hexagram?", dap: "Different schools read a hexagram differently: Meaning and Principle reads the classic text, Plum Blossom weighs the trigrams against each other, and Six Lines (Na Jia) looks at the line that stands for your matter and how the day and month support it. The page says which one leads your answer and keeps the other two folded below." },
         { hoi: "Is it free? Is my question stored?", dap: "The I Ching reading is free in English. Your question passes through one reading and is not stored on our side; the list of hexagrams you have cast stays only on your device, and you can delete it at any time." },
       ],
@@ -462,13 +474,13 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
     mo_ta_seo: "The sides feng shui tradition says to leave undisturbed this year: Grand Duke, Year Breaker, Three Killings, Five Yellow, Two Black, with the flying star grid.",
     tra_loi_nhanh: {
       hoi: "Which directions should be left undisturbed this year?",
-      dap: "Each year tradition marks a few sides of the home not to dig, demolish or renovate heavily: the Grand Duke (Tai Sui) at the year's branch, the Year Breaker opposite it, the Three Killings, and where the Five Yellow and Two Black stars fly. The feng shui year changes at the Start of Spring, around 4 February.",
+      dap: "Each year tradition marks a few sides of the home not to dig, demolish or renovate heavily: the Grand Duke (Tai Sui) at the year's branch, the Year Breaker opposite it, the Three Killings, and where the Five Yellow and Two Black stars fly. The feng shui year changes at the Start of Spring, around February 4.",
     },
     gioi_thieu: {
       tieu_de: "About the annual afflictions page",
       doan: [
         "The Grand Duke (Tai Sui) sits at the direction of the year's branch, and the Year Breaker opposite it. The Three Killings are the three mountains opposite the year's triad. The Five Yellow and Two Black are where stars 5 and 2 fly in the annual flying star grid (Xuan Kong).",
-        "The feng shui year changes at the Start of Spring (around 4 February), not on 1 January or Lunar New Year.",
+        "The feng shui year changes at the Start of Spring (around February 4), not on January 1 or Lunar New Year.",
         "Tradition advises leaving these sides undisturbed: no ground-breaking, no knocking through, no major renovation. We do not recommend or sell remedies.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
@@ -499,7 +511,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       doan: [
         "Classic Chinese face reading looks at the face in three zones (forehead, middle face, lower face), five features and twelve named palaces, and links each area to one part of life. This page turns that into a guided look in the mirror: you choose what you see, area by area, and the reading puts it together in eight chapters — your face shape by the five elements, character, work and money, love and family, health habits, which area to watch this year, face and birth chart, and things to do.",
         "You can also measure a straight-on photo of yourself. Your device finds about twenty landmarks in the browser and you check them; only those coordinates are sent for one calculation of the classic proportions, then discarded. The photo never leaves your device and is not stored. Things a photo cannot show — skin tone, lines, the look in your eyes — you answer in the survey.",
-        "The reading is cultural reference and self-reflection, not a judgement of anyone. There are no scores, it does not read other people, and it never suggests changing your face. Old books wrote for their own time; health notes are reminders to look after yourself, not a diagnosis.",
+        "The reading is cultural reference and self-reflection, not a judgment of anyone. There are no scores, it does not read other people, and it never suggests changing your face. Old books wrote for their own time; health notes are reminders to look after yourself, not a diagnosis.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
@@ -533,13 +545,13 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       tieu_de: "About the combined portrait",
       doan: [
         "Each system looks at you from a different side: Zi Wei Dou Shu looks at your circumstances (work, money, home, people), BaZi at your own energy (which elements are strong or thin), and face reading at what you see in yourself now. This page does not blend them into one number; it sets them side by side for each area of life and says clearly where they agree, where they differ, and why.",
-        "It needs your birth time, sex and place of birth for the two charts. The face reading survey adds a third view; without it, the page still reads the two charts. Each box in the reading is the original box from one system, so when you mark it as true for you, the vote goes back to that system.",
+        "It needs your birth time, sex and place of birth for the two charts. The face reading survey adds a third view; without it, the page still reads the two charts. Each card in the reading is the original section from one system, so when you mark it as true for you, the vote goes back to that system.",
         "The portrait is free in English. Your birth details are not stored on our side.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
-        { hoi: "Does it add the three systems into a score?", dap: "No. Each area only shows the level each system gave in its own reading — Favourable, Balanced or Needs care — and then says whether they agree or see different sides. There is no total and no ranking." },
-        { hoi: "When they disagree, which one should I trust?", dap: "None of them is wrong; each shows one side. The page suggests using the most careful reading as your safety margin and the favourable one for plans you have prepared well. An area where several systems agree is more reliable than one only a single system mentions." },
+        { hoi: "Does it add the three systems into a score?", dap: "No. Each area only shows the level each system gave in its own reading — Favorable, Balanced or Needs care — and then says whether they agree or see different sides. There is no total and no ranking." },
+        { hoi: "When they disagree, which one should I trust?", dap: "None of them is wrong; each shows one side. The page suggests using the most careful reading as your safety margin and the favorable one for plans you have prepared well. An area where several systems agree is more reliable than one only a single system mentions." },
         { hoi: "What if I have not done the face reading survey?", dap: "You can still read the portrait with the two charts. The face reading column stays empty until you answer the mirror survey (about five minutes, no photo needed)." },
         { hoi: "Is numerology part of it?", dap: "Not yet. Numerology works from the solar birth date and does not give a level for each area of life the way these three systems do, so it stays on its own page." },
       ],
@@ -569,9 +581,9 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
-        { hoi: "How are the three views different?", dap: "Numerology counts Personal Months and Years from your solar birth day and month (the year starts on 1 January). Zi Wei Dou Shu reads each lunar month through the month's transformations on your chart. BaZi reads solar-term months, which change on the day each solar term begins, with the year starting at Li Chun. Because the calendars differ, the month boundaries do not line up exactly." },
+        { hoi: "How are the three views different?", dap: "Numerology counts Personal Months and Years from your solar birth day and month (the year starts on January 1). Zi Wei Dou Shu reads each lunar month through the month's transformations on your chart. BaZi reads solar-term months, which change on the day each solar term begins, with the year starting at Li Chun. Because the calendars differ, the month boundaries do not line up exactly." },
         { hoi: "When they disagree, which should I follow?", dap: "Start with the larger layers: the ten-year period, then the year, then the month. Months where both charts give the same level are listed first in the twelve-month chapter." },
-        { hoi: "When does the coming year start?", dap: "The lunar year starts at Lunar New Year (Vietnamese lunar calendar); the BaZi year starts at Li Chun (around 4 February); the numerology Personal Year starts on 1 January. Each part of the reading states which boundary it uses." },
+        { hoi: "When does the coming year start?", dap: "The lunar year starts at Lunar New Year (Vietnamese lunar calendar); the BaZi year starts at Li Chun (around February 4); the numerology Personal Year starts on January 1. Each part of the reading states which boundary it uses." },
         { hoi: "Is it free?", dap: "Yes, the whole year-ahead reading is free in English." },
       ],
       doc_them: { tieu_de: "Also in English:", lien_ket: [
@@ -585,17 +597,17 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
   "/xem-ngay-tot": {
     ten: "Auspicious dates",
     tieu_de_seo: "Auspicious dates: is today a good day? Chinese almanac · Hieuban",
-    mo_ta_seo: "Today in the Chinese almanac: Yellow or Black Path day, auspicious hours, what the almanac lists as favourable or to avoid, and good days for your plans.",
+    mo_ta_seo: "Today in the Chinese almanac: Yellow or Black Path day, auspicious hours, what the almanac lists as favorable or to avoid, and good days for your plans.",
     tra_loi_nhanh: {
       hoi: "How do I know if a date is auspicious?",
-      dap: "Look at three things in the traditional Chinese almanac: whether the day is a Yellow Path (auspicious) or Black Path day, its Day Officer, and the activities the almanac lists as favourable or to avoid. A date suits a plan when that activity is listed as favourable and nothing gets in the way. Add your date of birth to leave out days that clash with your birth year. The almanac is cultural reference, not a forecast.",
+      dap: "Look at three things in the traditional Chinese almanac: whether the day is a Yellow Path (auspicious) or Black Path day, its Day Officer, and the activities the almanac lists as favorable or to avoid. A date suits a plan when that activity is listed as favorable and nothing gets in the way. Add your date of birth to leave out days that clash with your birth year. The almanac is cultural reference, not a forecast.",
       lien_ket: [{ href: "/en/lunar-calendar", ten: "Lunar calendar by year" }, { href: "/en/lunar-converter", ten: "Lunar–solar date converter" }],
     },
     gioi_thieu: {
       tieu_de: "About the auspicious-dates tool",
       doan: [
         "Each day has one of twelve spirits on duty: six Yellow Path (auspicious) spirits — Azure Dragon, Bright Hall, Golden Coffer, Heavenly Virtue, Jade Hall and Life Governor — and six Black Path ones. The Day Officer (Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Success, Receive, Open, Close) comes from the day's branch and the solar month.",
-        "The lists of favourable and avoid activities follow the Xieji Bianfang Shu, the Qing-dynasty date-selection manual most almanacs draw on. The page also notes the folk taboo days kept in Vietnam (Tam Nuong, Moon taboo days, Duong Cong days).",
+        "The lists of favorable and avoid activities follow the Xieji Bianfang Shu, the Qing-dynasty date-selection manual most almanacs draw on. The page also notes the folk taboo days kept in Vietnam (Tam Nuong, Moon taboo days, Duong Cong days).",
         "If your date of birth is saved on this device, the page shows whether a day clashes with, suits or is neutral to your birth year, and leaves clashing days out when you search. Your date of birth is used for the calculation only and not stored on our side.",
         "The almanac is cultural knowledge to consult, not a prediction — important plans still rest on practical preparation.",
       ],
@@ -656,7 +668,7 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       doan: [
         "Your personal day number comes from your birth day and month plus today's date, reduced to 1–9 as in Pythagorean numerology. Each number has a theme for the day and a question to reflect on.",
         "The three cards change every day: a tarot card that is yours for the day, a number card with a small task that fits it, and an hour card with the next auspicious hour by the traditional calendar. Everything is worked out on our side from the same rules every time — no draw for prizes, nothing to unlock.",
-        "You can also pick up to three things you plan to do today, or type a short note, and see how each one fits the rhythm of the day. Your note is only used to recognise the kind of task and is not stored.",
+        "You can also pick up to three things you plan to do today, or type a short note, and see how each one fits the rhythm of the day. Your note is only used to recognize the kind of task and is not stored.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
@@ -702,6 +714,134 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
         { href: "/en/numerology", ten: "Numerology reading" },
         { href: "/en/tarot", ten: "Tarot spread" },
       ] },
+    },
+    kien_thuc: {
+      tieu_de: "Learn Western astrology",
+      cum: Object.fromEntries(["/chiem-tinh/cung-hoang-dao"].map((d) => [d, { ten: CUM_EN[d]!.ten, mo_ta: CUM_EN[d]!.mo_ta }])),
+    },
+  },
+  "/hop-doi": {
+    ten: "Compatibility",
+    tieu_de_seo: "Free numerology compatibility by relationship role · Hieuban",
+    mo_ta_seo: "Compare two people's Life Path numbers by relationship role — where you flow, where you clash, and what to try together. Free, with no scores.",
+    tra_loi_nhanh: {
+      hoi: "How does Hieuban numerology compatibility work?",
+      dap: "Pick the relationship role (partner, friend, coworker, manager, or family) and enter the other person's birth date — or send an invite link so they enter it themselves. You get each person's tendencies in that role, both Personal Year rhythms, where your core numbers flow or clash, and one practical habit to try together. No compatibility scores.",
+      lien_ket: [{ href: "/en/compatibility/number-pairs", ten: "All 45 Life Path pairs" }, { href: "/en/numerology", ten: "Your numerology reading" }],
+    },
+    gioi_thieu: {
+      tieu_de: "About numerology compatibility",
+      doan: [
+        "Numerology does not grade relationships as pass or fail. Two people with different numbers can build an effortless rhythm, while two identical numbers can amplify the same blind spots. This tool compares your core numbers through the actual role you share — romantic partner, friend, coworker, manager, or family member.",
+        "If you do not know the other person's birth date (or prefer not to enter someone else's data), generate a signed invite link instead. The link carries only your display name and reduced numbers — never your birth date — so the other person can enter their own date and see the two-way reading privately.",
+        "Everything is presented for communication and reflection, never as a verdict on whether to stay together, hire, or marry someone.",
+      ],
+      hoi_dap_tieu_de: "Questions people ask",
+      hoi_dap: [
+        { hoi: "Why is there no compatibility percentage score?", dap: "A single percentage flattens real people into a verdict. Knowing where two styles naturally sync, where friction shows up, and how to talk through it is far more useful than a 78% badge." },
+        { hoi: "Can I invite someone without sharing my birth date?", dap: "Yes. Invite links embed a signed token containing only your display name and reduced numerology numbers — your birth date is never included in the link." },
+        { hoi: "Is the other person's birth date stored?", dap: "No. Their birth date is used in server memory for one calculation and discarded immediately. Always enter another person's birth details only with their knowledge and consent." },
+      ],
+      doc_them: { tieu_de: "Also in English:", lien_ket: [
+        { href: "/en/compatibility/number-pairs", ten: "Browse all 45 Life Path pairs" },
+        { href: "/en/astrology", ten: "Western Astrology Synastry & Composite" },
+        { href: "/en/zi-wei-dou-shu#hop-tham", ten: "Compare two Zi Wei Dou Shu charts" },
+      ] },
+    },
+    kien_thuc: {
+      tieu_de: "Learn compatibility",
+      cum: Object.fromEntries(["/hop-doi/cap-so"].map((d) => [d, { ten: CUM_EN[d]!.ten, mo_ta: CUM_EN[d]!.mo_ta }])),
+    },
+  },
+  "/co-van": {
+    ten: "Decision Advisor",
+    tieu_de_seo: "Decision Advisor: timing & three lenses for major choices · Hieuban",
+    mo_ta_seo: "Weighing a shop opening, home purchase, career move, or partnership? Ask in plain English and read three separate lenses — personal energy, timing, and space.",
+    tra_loi_nhanh: {
+      hoi: "What does the Decision Advisor give you?",
+      dap: "Describe one concrete decision (opening a business, buying a home, changing jobs, investing, or partnering) along with your birth date. The advisor reads three lenses separately — your personal readiness, timing for the year/months you ask about, and physical space/facing direction when relevant — without merging them into a single yes/no verdict.",
+      lien_ket: [{ href: "/en/auspicious-dates", ten: "Auspicious dates" }, { href: "/en/business-advisor", ten: "Business & Co-founder Advisor" }],
+    },
+    gioi_thieu: {
+      tieu_de: "About the Decision Advisor",
+      doan: [
+        "Major choices rarely hinge on one factor. The Decision Advisor separates your question into three independent lenses — Person (your BaZi/Zi Wei/Numerology capacity for the move), Timing (the year and month rhythm you are asking about), and Space (the storefront or home direction when your decision involves a physical place).",
+        "When the three lenses disagree, the page says so plainly rather than hiding the tension behind a score. For short-term matters in the next few days, switch to the Near-term Action tab for daily timing and an I Ching cast.",
+        "Everything is free and stateless — your question and birth details are discarded immediately after the calculation. This is a reflection framework, not financial or legal advice.",
+      ],
+      hoi_dap_tieu_de: "Questions people ask",
+      hoi_dap: [
+        { hoi: "Does the advisor tell me yes or no?", dap: "No. It shows whether each lens leans favorable, conditional, or cautious, highlights which months look smoother or need more prep, and lists practical groundwork to handle first. The decision stays yours." },
+        { hoi: "Do I need my exact birth time?", dap: "Your birth date and sex are enough to begin. Adding your birth time unlocks full BaZi and Zi Wei timing layers for the year you ask about." },
+        { hoi: "Are my question and birth date stored?", dap: "No. Your question and birth date are processed in memory and discarded. Partner birth dates are only accepted when you confirm they consented." },
+      ],
+      doc_them: { tieu_de: "Also in English:", lien_ket: [
+        { href: "/en/business-advisor", ten: "Business & Co-founder Advisor" },
+        { href: "/en/year-ahead", ten: "Your Year Ahead" },
+        { href: "/en/auspicious-dates", ten: "Auspicious Dates" },
+      ] },
+    },
+  },
+  "/co-van-kinh-doanh": {
+    ten: "Business Advisor",
+    tieu_de_seo: "Business & Co-founder Advisor: partnerships, premises & notes · Hieuban",
+    mo_ta_seo: "Private workspace for founders and business owners: weigh a business decision, map 2–4 co-founder tendencies, and keep local partner and premises notes.",
+    tra_loi_nhanh: {
+      hoi: "What is in the Business & Co-founder Advisor?",
+      dap: "A dedicated workspace for small business owners and co-founders: evaluate a business decision across three lenses, map natural role leanings for 2 to 4 co-founders (growth, finance, operations) without compatibility scores, and store encrypted local drafts of partner or premises notes in your own browser.",
+      lien_ket: [{ href: "/en/advisor", ten: "Personal Decision Advisor" }, { href: "/en/feng-shui", ten: "Feng Shui compass tool" }],
+    },
+    gioi_thieu: {
+      tieu_de: "About the Business & Co-founder Advisor",
+      doan: [
+        "Starting a shop, pooling capital with co-founders, or choosing a storefront involves both timing and team complementarity. This workspace brings together our Decision Advisor (business mode), a 2–4 co-founder role and gap map, a five-pillar expansion playbook, and a browser-local encrypted notebook.",
+        "Co-founder mapping highlights where partners naturally complement each other, where roles may overlap or sit uncovered, and which agreement clauses to settle before signing — never as a hiring screen or verdict.",
+      ],
+      hoi_dap_tieu_de: "Questions people ask",
+      hoi_dap: [
+        { hoi: "Do I need my co-founders' consent before entering their birth dates?", dap: "Yes. You must confirm every partner's voluntary consent and agree to use the map purely for communication and partnership planning." },
+        { hoi: "Where are my partner and premises notes saved?", dap: "Only inside your browser's local storage (optionally locked with your own local passphrase). Hieuban servers never see or store your notebook." },
+      ],
+      doc_them: { tieu_de: "Also in English:", lien_ket: [
+        { href: "/en/advisor", ten: "Decision Advisor" },
+        { href: "/en/feng-shui", ten: "Feng Shui home & shop reading" },
+      ] },
+    },
+  },
+  "/ban-than": {
+    ten: "My Page",
+    tieu_de_seo: "My Page: personal dashboard & daily rhythm · Hieuban",
+    mo_ta_seo: "Your personal dashboard: core numerology numbers, daily, monthly, and yearly cycles, plus quick links to compatibility, BaZi, Zi Wei, and feng shui.",
+    tra_loi_nhanh: {
+      hoi: "What is on My Page?",
+      dap: "Your personal dashboard summarizes your four core numerology numbers, today's daily/monthly/yearly cycle, and direct links to every open Hieuban reading.",
+      lien_ket: [{ href: "/en/numerology", ten: "Numerology" }, { href: "/en/year-ahead", ten: "Year Ahead" }],
+    },
+    gioi_thieu: {
+      tieu_de: "About My Page",
+      doan: ["Your saved profile lives in your browser and opens every Hieuban calculator and report without re-entering your birth date."],
+      hoi_dap_tieu_de: "Questions people ask",
+      hoi_dap: [
+        { hoi: "Where is my profile saved?", dap: "Locally in your browser by default, or synced across devices when you choose to sign in." },
+      ],
+    },
+  },
+  "/tai-khoan": {
+    ten: "Account",
+    tieu_de_seo: "Account: Star balance & saved readings · Hieuban",
+    mo_ta_seo: "Manage your signed-in account, Star balance, saved readings, and browser profile data.",
+    tra_loi_nhanh: {
+      hoi: "What can I manage in Account?",
+      dap: "View your signed-in profile, Star balance, referral rewards, notification preferences, and local browser data controls.",
+      lien_ket: [{ href: "/en/me", ten: "My Page" }, { href: "/en/me/saved", ten: "Saved readings" }],
+    },
+    gioi_thieu: {
+      tieu_de: "About your Account",
+      doan: ["Review your account status, Stars, saved reports, and privacy export or deletion options in one place."],
+      hoi_dap_tieu_de: "Questions people ask",
+      hoi_dap: [
+        { hoi: "Do I need an account to run free tools?", dap: "No. Core calculators work locally without signing in." },
+      ],
     },
   },
 };

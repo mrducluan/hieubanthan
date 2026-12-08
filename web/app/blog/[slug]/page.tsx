@@ -18,13 +18,16 @@ import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog } from "@/lib/the-lap";
 import { MANG_HINH } from "@/app/og/hinh";
 import { boLap } from "@/lib/the-lap-cms";
-import { anhCms, baiCms, baiLienQuan, coCms, keMuaCms, tinhNangCms } from "@/lib/cms";
+import { anhCms, baiCms, baiLienQuan, coCms, keMuaCms, slugDoiUngBaiCms, tinhNangCms } from "@/lib/cms";
 import { keMuaHienTai, ngayVN } from "@/lib/ke-mua";
 import { namTuoiSeo } from "@/lib/nam";
 import { ganIdMucLuc } from "@/lib/muc-luc";
 import { sanitizeNotFairArticleHtml } from "@/lib/notfair-article";
 import { duocXemNhap } from "@/lib/noi-dung-trang";
 import { catMoTa, goiLd, ldDuongDan, siteUrl, TEN_SITE, tieuDeSeo, urlDayDu } from "@/lib/seo";
+import { metaEn, TEN_SITE_EN, tieuDeVua } from "@/lib/en/seo";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { CHU_BLOG_EN, duongBlogTheo } from "@/lib/chu/blog-en";
 import styles from "../notfair-article.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,21 +52,53 @@ function anhNotFair(p: BaiNf): string {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const slug = slugTuUrl((await params).slug);
+  const [{ ngonNgu }, p0] = await Promise.all([ngonNguMayChu(), params]);
+  const en = ngonNgu === "en";
+  const slug = slugTuUrl(p0.slug);
   const nhap = await duocXemNhap(`bai:${slug}`);   // SEC-2: nháp chỉ mở cho đúng bài được ký
-  const c = await baiCms(slug, nhap);
+  const c = await baiCms(slug, nhap, ngonNgu);
   if (c && "bai" in c) {
     const b = c.bai;
-    const duong = duongBlog(b.slug);
+    const duong = duongBlogTheo(ngonNgu, duongBlog(b.slug));
     const tieuDe = b.meta?.title || b.tieu_de;
     const moTa = catMoTa(b.meta?.description || b.mo_ta_ngan || b.tra_loi_nhanh || b.tieu_de);
     const og = anhCms(b.meta?.image ?? b.anh_bia, "og");
+    const [tn, doiUng] = await Promise.all([tinhNangCms(), nhap ? Promise.resolve(null) : slugDoiUngBaiCms(b, ngonNgu)]);
+    if (en) {
+      const viAlt = doiUng ? duongBlog(doiUng) : undefined;
+      const base = metaEn({
+        title: tieuDeVua([`${tieuDe} · ${TEN_SITE_EN}`, tieuDe]),
+        description: moTa,
+        path: b.canonical || duong,
+        vi: viAlt,
+        noindex: Boolean(nhap || b.noindex),
+        ngayDang: b.publishedAt ?? undefined,
+        capNhat: b.updatedAt,
+        anh: og?.src,
+      });
+      return {
+        ...base,
+        alternates: {
+          ...(base.alternates ?? {}),
+          ...(tn.ban_markdown && !b.noindex ? { types: { "text/markdown": `${duong}.md` } } : {}),
+        },
+        openGraph: {
+          ...(base.openGraph ?? {}),
+          type: "article",
+          ...(b.the?.length ? { tags: b.the } : {}),
+        } as Metadata["openGraph"],
+      };
+    }
+    const enAlt = doiUng ? duongBlogTheo("en", duongBlog(doiUng)) : undefined;
     return {
       title: tieuDeSeo(tieuDe),
       description: moTa,
       // Bản .md chỉ khai khi route /md trả được (tắt ban_markdown hoặc noindex → route 404, không khai link chết).
-      alternates: { canonical: b.canonical || duong,
-        ...((await tinhNangCms()).ban_markdown && !b.noindex ? { types: { "text/markdown": `${duong}.md` } } : {}) },
+      alternates: {
+        canonical: b.canonical || duong,
+        ...(enAlt ? { languages: { vi: duong, en: enAlt, "x-default": duong } } : {}),
+        ...(tn.ban_markdown && !b.noindex ? { types: { "text/markdown": `${duong}.md` } } : {}),
+      },
       ...(nhap || b.noindex ? { robots: { index: false, follow: !nhap } } : {}),
       openGraph: {
         type: "article", title: tieuDe, description: moTa, url: duong, locale: "vi_VN", siteName: TEN_SITE,
@@ -74,6 +109,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title: tieuDe, description: moTa, images: [og ? og.src : "/og"] },
     };
   }
+  if (en) return { title: CHU_BLOG_EN.notFound, robots: { index: false } };
   const p = await baiBlog(slug);
   if (!p) return { title: "Không tìm thấy", robots: { index: false } };
   const duong = duongBlog(slugChuan(p.slug));
@@ -96,15 +132,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const slug = slugTuUrl((await params).slug);
+  const [{ ngonNgu }, p0] = await Promise.all([ngonNguMayChu(), params]);
+  const en = ngonNgu === "en";
+  const slug = slugTuUrl(p0.slug);
   const nhap = await duocXemNhap(`bai:${slug}`);   // SEC-2: nháp chỉ mở cho đúng bài được ký
-  const c = await baiCms(slug, nhap);
-  if (c && "chuyen" in c) permanentRedirect(duongBlog(c.chuyen));
+  const c = await baiCms(slug, nhap, ngonNgu);
+  if (c && "chuyen" in c) permanentRedirect(duongBlogTheo(ngonNgu, duongBlog(c.chuyen)));
   if (c && "bai" in c) {
-    const [tn, lienQuan, kmCms, namXem] = await Promise.all([tinhNangCms(), baiLienQuan(c.bai), keMuaCms(), namTuoiSeo()]);
-    return <BaiCms bai={c.bai} tn={tn} lienQuan={lienQuan} nhap={nhap} lapCms={await boLap()}
-      namXem={namXem} keMua={keMuaHienTai(kmCms, ngayVN())} />;
+    const [tn, lienQuan, kmCms, namXem, lapCms] = await Promise.all([
+      tinhNangCms(),
+      baiLienQuan(c.bai, 3, ngonNgu),
+      en ? Promise.resolve(null) : keMuaCms(),
+      namTuoiSeo(),
+      en ? Promise.resolve(undefined) : boLap(),
+    ]);
+    return <BaiCms bai={c.bai} tn={tn} lienQuan={lienQuan} nhap={nhap} lapCms={lapCms}
+      namXem={namXem} keMua={en ? null : keMuaHienTai(kmCms, ngayVN())} ngonNgu={ngonNgu} />;
   }
+  if (en) notFound();
   const p = await baiBlog(slug);
   if (!p) notFound();
   // BLOG-7: đường dẫn lệch chuẩn (slug gốc NotFair còn "đ", chữ hoa…) → 308 về đường dẫn không dấu, một bước.

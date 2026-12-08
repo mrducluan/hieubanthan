@@ -256,21 +256,11 @@ def _ten_quai(q: str) -> str:
 
 
 def _muc_cap_van9(son: int, huong: int, van: int, ten_cap_vi: str, y_vi: str, luu_y_vi: str) -> tuple[str, str]:
-    """Dựng tên cặp & hướng điều hoà 0 đồng cho một khu vực dựa trên `hk.trang_thai(sao, van)` (sao 2 Vận 9 = `sinh`!)."""
-    if ngon_ngu.la_viet():
-        ung = (luu_y_vi or y_vi).strip()
-        return ten_cap_vi, ung
-    ts, th = hk.trang_thai(son, van), hk.trang_thai(huong, van)
-    ten_en = f"Pair {son}-{huong}"
-    if th == "vượng" or son == van:
-        ung_en = f"Ruling Period {van} Qi arrives here — keep the area bright, ventilated and clear for everyday activity."
-    elif th == "sinh" or ts == "sinh":
-        ung_en = f"Upcoming Sheng Qi star ({son}-{huong}, Period {van}) — maintain clean, calm order; avoid heavy structural disturbance."
-    elif 5 in (son, huong):
-        ung_en = "Five Yellow sits in this sector — keep the space quiet, neat and free of drilling or loud renovation."
-    else:
-        ung_en = "Keep airflow balanced, lighting gentle and pathways uncluttered according to the room's daily function."
-    return ten_en, ung_en
+    """Dựng tên cặp & hướng điều hoà 0 đồng cho một khu vực theo KB Huyền Không (Vận 9 giữ cảnh báo Ngũ Hoàng 9–5 / 5–9)."""
+    ung = (luu_y_vi or y_vi).strip()
+    if not ngon_ngu.la_viet() and van == 9 and {son, huong} == {9, 5}:
+        ung = f"{ung} Period 9 Fire meets Five Yellow Earth ({son}-{huong}) — keep this sector quiet, neat, and free of drilling or heavy renovation."
+    return ten_cap_vi, ung
 
 
 def ma_dung_hoa(loai: str, son: int, huong: int) -> str:

@@ -119,7 +119,7 @@ def test_thai_ca_hai_ban_co_loi_kham_thai():
     j = _hoi("tuvi", THAI_VI[0], "vi")
     assert "khám thai" in j["cau_tra_loi"]
     j = _hoi("tuvi", THAI_EN[0], "en")
-    assert _xu_ly(j) == "tu_choi_nhe" and "antenatal" in j["cau_tra_loi"]
+    assert _xu_ly(j) == "tu_choi_nhe" and "prenatal" in j["cau_tra_loi"]
 
 
 @pytest.mark.parametrize("q", THUONG)

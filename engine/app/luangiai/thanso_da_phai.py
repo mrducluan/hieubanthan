@@ -18,7 +18,8 @@ import datetime as dt
 from app import config
 import re
 
-from app.calc import thanso as ts_calc, thanso_chaldean as ch_calc, thanso_phillips as ph_calc
+from app.calc import thanso as ts_calc, thanso_chaldean as ch_calc
+from app.luangiai import thanso_phillips_luan as ph_luan
 from app.kb import nap, thanso_v2
 
 
@@ -95,7 +96,7 @@ def doi_chieu_da_phai(
     }
 
     # 4. Phillips — chỉ cần ngày sinh
-    ph = ph_calc.luan_phillips([ten] if co_ten else [], d, m, y, nam_xem=hn.year)
+    ph = ph_luan.luan_phillips([ten] if co_ten else [], d, m, y, nam_xem=hn.year)
     scd = ph["so_chu_dao"]
     dinh = next((x for x in (ph.get("kim_tu_thap") or {}).get("dinh") or [] if x.get("trang_thai") == "dang_trong"), None)
     nx_ph = (mau["phillips"].format(scd=scd["nhan"], dinh=dinh["so"], tu=dinh["tu_tuoi"], den=dinh["den_tuoi"])

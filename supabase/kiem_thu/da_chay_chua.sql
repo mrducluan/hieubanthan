@@ -63,6 +63,12 @@ select * from (values
   ('0041 chuyển đổi offline Google Ads (mã lượt bấm theo đơn)', exists (select 1 from information_schema.tables
                                            where table_schema = 'public' and table_name = 'google_don')),
   ('0042 Lì xì Tết 2027 (một bao = một người)', exists (select 1 from pg_proc where proname = 'li_xi_dung')),
-  ('0043 số dư Sao xét hạn theo ngày giờ Việt Nam', exists (select 1 from pg_proc where proname = 'sao_ngay_vn'))
+  ('0043 số dư Sao xét hạn theo ngày giờ Việt Nam', exists (select 1 from pg_proc where proname = 'sao_ngay_vn')),
+  ('0044 ngôn ngữ Web Push (push_dang_ky, push_tuy_chon)', exists (select 1 from information_schema.columns
+                                           where table_schema = 'public' and table_name = 'push_dang_ky'
+                                             and column_name = 'ngon_ngu')
+                                       and exists (select 1 from information_schema.columns
+                                           where table_schema = 'public' and table_name = 'push_tuy_chon'
+                                             and column_name = 'ngon_ngu'))
 ) as t(migration, da_chay)
 order by 1;

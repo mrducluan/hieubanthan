@@ -122,8 +122,8 @@ def bon_dinh_kim_tu_thap(d: int, m: int, y: int, nam_xem: int | None = None,
 
 
 def _kb() -> dict:
-    from app.kb import nap  # noqa: PLC0415 — một hàm đọc KB (lớp phủ ngôn ngữ, nhớ theo ngôn ngữ)
-    return nap.doc("thanso_phillips_kb.json")
+    from app.luangiai.thanso_phillips_luan import _kb as _luan_kb  # noqa: PLC0415
+    return _luan_kb()
 
 
 def luan_phillips(
@@ -134,49 +134,6 @@ def luan_phillips(
     quy_uoc_pitago: str = "tung_phan",
     nam_xem: int | None = None,
 ) -> dict:
-    """Bài đọc hoàn chỉnh theo trường phái Phillips (Số Chủ Đạo + 4 Đỉnh Kim Tự Tháp + Biểu đồ ngày sinh + Đối chiếu Pitago)."""
-    hom_nay = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
-    nam_hien_tai = nam_xem or hom_nay.year
-    ngay_xem = hom_nay if nam_hien_tai == hom_nay.year else _dt.date(nam_hien_tai, 12, 31)
-    kb = _kb()
-    scd = so_chu_dao(d, m, y)
-    ktt = bon_dinh_kim_tu_thap(d, m, y, nam_xem=nam_hien_tai, ngay_xem=ngay_xem)
-    bieu_do = thanso_mo_rong.bieu_do_ngay_sinh(d, m, y)
-    dd_pitago = thanso.duong_doi(d, m, y, quy_uoc_pitago, giu_master=True)
-
-    khac_pitago = str(dd_pitago) != scd["ma"] and not (dd_pitago == 22 and scd["ma"] == "22/4")
-    if scd["ma"] == "10" and dd_pitago == 1:
-        ly_do_lech = "Phái Phillips dừng ở số 10 (không dùng số 1), còn Pitago rút tiếp 1 + 0 = 1."
-    elif scd["so"] == 6 and dd_pitago == 33:
-        ly_do_lech = "Phái Phillips không giữ số 33 mà rút tiếp 3 + 3 = 6 (33/6), còn Pitago giữ số bậc thầy 33."
-    elif khac_pitago:
-        # UI-TS: không lộ mã quy ước (tong_het / tung_phan) ra lời người đọc.
-        cach = "cộng hết từng chữ số" if quy_uoc_pitago == "tong_het" else "rút gọn từng phần ngày, tháng, năm"
-        ly_do_lech = f"Phái Phillips cộng ngang tất cả chữ số ngày sinh ra {scd['dang_day_du']}, còn Pitago ({cach}) ra {dd_pitago}."
-    else:
-        ly_do_lech = None
-
-    nghia_scd = kb["so_chu_dao"][scd["ma"]]
-    dinh_kem_nghia = [
-        {**p, "nghia": kb["dinh_cao"][str(p["so"])]}
-        for p in ktt["dinh"]
-    ]
-
-    return {
-        "phai": "phillips",
-        "ten_phai": kb["ten_phai"],
-        "gioi_thieu": kb["gioi_thieu"],
-        "sach_goc": kb.get("sach_goc"),
-        "ho_ten": ho_ten[0] if ho_ten else "",
-        "ngay_sinh": f"{d:02d}/{m:02d}/{y}",
-        "so_chu_dao": {**scd, "nghia": nghia_scd},
-        "kim_tu_thap": {**ktt, "dinh": dinh_kem_nghia},
-        "bieu_do": bieu_do,
-        "doi_chieu_pitago": {
-            "so_pitago": dd_pitago,
-            "so_phillips": scd["nhan"],
-            "lech": khac_pitago,
-            "ly_do": ly_do_lech,
-        },
-        "luu_y": kb["luu_y"],
-    }
+    """Re-export tương thích ngược (nghiệp vụ luận nằm ở `luangiai/thanso_phillips_luan.py`)."""
+    from app.luangiai.thanso_phillips_luan import luan_phillips as _luan  # noqa: PLC0415
+    return _luan(ho_ten, d, m, y, quy_uoc_pitago=quy_uoc_pitago, nam_xem=nam_xem)

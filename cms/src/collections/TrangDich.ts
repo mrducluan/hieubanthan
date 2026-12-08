@@ -94,10 +94,10 @@ export const TrangDich: CollectionConfig = {
   },
   hooks: { beforeValidate: [slugTuTruong("tieu_de")], afterChange: [lamMoiKhiDoi] },
   fields: [
-    { name: "tieu_de", label: "Tiêu đề trang (SEO, H1)", type: "text", required: true, maxLength: 90 },
-    { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, admin: { description: "≤ 160 ký tự, hiện trên Google + thẻ chia sẻ." } },
+    { name: "tieu_de", label: "Tiêu đề trang (SEO, H1)", type: "text", required: true, maxLength: 90, localized: true },
+    { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, localized: true, admin: { description: "≤ 160 ký tự, hiện trên Google + thẻ chia sẻ." } },
     { name: "anh_chia_se", label: "Ảnh chia sẻ (OG)", type: "upload", relationTo: "media" },
-    { name: "khoi", label: "Các khối", type: "blocks", blocks: KHOI, minRows: 1, maxRows: 20 },
+    { name: "khoi", label: "Các khối", type: "blocks", blocks: KHOI, minRows: 1, maxRows: 20, localized: true },
     slugField({ useAsSlug: "tieu_de", slugify: taoSlug }),
     { name: "het_han", label: "Kết thúc lúc", type: "date", admin: { position: "sidebar", date: { pickerAppearance: "dayAndTime" },
       description: "Sau thời điểm này web báo \"đã kết thúc\" và không cho Google index. Để trống = không hết hạn." } },

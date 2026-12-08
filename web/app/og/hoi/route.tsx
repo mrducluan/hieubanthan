@@ -1,19 +1,19 @@
-// GET /og/hoi?ma=…[&khung=doc] — HD-CS đợt 3 (ý 2): ảnh thẻ "một câu trả lời". Concept: câu hỏi chuẩn ở trên, hình của câu
-// trả lời vẽ lớn giữa trời đêm (cột năm hành · con số · bàn 12 cung · vòng 9 năm), QR + hieuban.com ở chân.
-// Dữ liệu CHỈ từ mã đã ký (docMaHoi): mảng, câu hỏi chuẩn, khối dạng gọn — không chữ người dùng gõ, không ngày sinh.
+// GET /og/hoi?ma=…[&khung=doc][&lang=en] — HD-CS đợt 3 (ý 2): ảnh thẻ "một câu trả lời".
 import { ImageResponse } from "next/og";
 import { docMaHoi, tuTuMa } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, urlQr } from "@/lib/the-chia-se";
 import { DUONG_MANG, TEN_MANG, tieuDeThe, veKhoi, type TheGon } from "@/lib/the-hoi";
+import { duongTheo } from "@/lib/duong-en";
+import { TEN_MANG_HOI_EN, tieuDeTheHoiEn, veKhoiEn } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
 const SAC: Record<string, string> = { chinh: MAU.vang, hop: MAU.ngoc, trung: MAU.trang, nhat: "#3a3a63" };
 const F = { display: "flex" } as const;
 
-function Hinh({ g, rong, cao }: { g: TheGon; rong: number; cao: number }) {
-  const k = veKhoi(g);
+function Hinh({ g, rong, cao, en }: { g: TheGon; rong: number; cao: number; en: boolean }) {
+  const k = en ? veKhoiEn(g) : veKhoi(g);
   switch (k.kieu) {
     case "cot": {
       const lon = Math.max(1, ...k.muc.map((m) => Number(m.gia_tri)));
@@ -50,12 +50,16 @@ function Hinh({ g, rong, cao }: { g: TheGon; rong: number; cao: number }) {
                 background: s === k.hien_tai ? MAU.vang : s < k.hien_tai ? "#3b3524" : "#1d1d3a", color: s === k.hien_tai ? MAU.nen : MAU.mo2 }}>{String(s)}</div>
             ))}
           </div>
-          <div style={{ ...F, fontSize: 28, color: MAU.mo2 }}>{`Năm cá nhân số ${k.hien_tai}`}</div>
+          <div style={{ ...F, fontSize: 28, color: MAU.mo2 }}>{en ? `Personal Year ${k.hien_tai}` : `Năm cá nhân số ${k.hien_tai}`}</div>
         </div>
       );
     case "cung": {
-      const vt: Record<string, [number, number]> = { "Tỵ": [0, 0], "Ngọ": [0, 1], "Mùi": [0, 2], "Thân": [0, 3], "Thìn": [1, 0], "Dậu": [1, 3],
-        "Mão": [2, 0], "Tuất": [2, 3], "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3] };
+      const vt: Record<string, [number, number]> = {
+        "Tỵ": [0, 0], "Ngọ": [0, 1], "Mùi": [0, 2], "Thân": [0, 3], "Thìn": [1, 0], "Dậu": [1, 3],
+        "Mão": [2, 0], "Tuất": [2, 3], "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
+        Si: [0, 0], Wu: [0, 1], Wei: [0, 2], Shen: [0, 3], Chen: [1, 0], You: [1, 3],
+        Mao: [2, 0], Xu: [2, 3], Yin: [3, 0], Chou: [3, 1], Zi: [3, 2], Hai: [3, 3],
+      };
       const c = Math.min(rong, cao) / 4;
       const hoi = k.muc.find((m) => m.vai === "hoi");
       return (
@@ -83,6 +87,8 @@ function Hinh({ g, rong, cao }: { g: TheGon; rong: number; cao: number }) {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaHoi(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -90,8 +96,11 @@ export async function GET(req: Request) {
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("hq", ma) : null;
-  const dich = nd ? DUONG_MANG[nd.m] : "/huyen-hoc";
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/hoi/${ma}?tu=${tu}`, `${GOC_QR}${dich}?tu=${tu}`) : `${GOC_QR}${dich}`;
+  const dichVi = nd ? DUONG_MANG[nd.m] : "/huyen-hoc";
+  const dich = en ? duongTheo("en", dichVi) : dichVi;
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/hoi/${ma}?tu=${tu}`, `${GOC_QR}${dich}?tu=${tu}`) : `${GOC_QR}${dich}`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/hoi/${ma}?tu=${tu}`, `${GOC_QR}${dich}?tu=${tu}`) : `${GOC_QR}${dich}`);
   const sao = saoRai(bam(ma || "hoi"), doc ? 110 : 70, W, H);
   const g: TheGon = nd?.g ?? { t: "cot", v: [20, 20, 20, 20, 20] };
   const L = doc ? { hinhW: 920, hinhH: 620, qr: 190, top: 330 } : { hinhW: 560, hinhH: 430, qr: 136, top: 120 };
@@ -105,24 +114,28 @@ export async function GET(req: Request) {
         </svg>
         <div style={{ display: "flex", position: "absolute", top: doc ? 90 : 70, left: doc ? 80 : 64, width: doc ? W - 160 : 470, flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
-            {nd ? TEN_MANG[nd.m] : "Hiểu Bản Thân"} · Hỏi đáp chuyên sâu
+            {en ? `${nd ? TEN_MANG_HOI_EN[nd.m] : "Hieuban"} · Chart Q&A` : `${nd ? TEN_MANG[nd.m] : "Hiểu Bản Thân"} · Hỏi đáp chuyên sâu`}
           </div>
           <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 60 : 42, marginTop: 10, lineHeight: 1.15 }}>
-            {nd ? `“${nd.c}”` : "Hỏi một câu về chính bạn"}
+            {nd ? `“${nd.c}”` : (en ? "Ask a question about your chart" : "Hỏi một câu về chính bạn")}
           </div>
-          <div style={{ display: "flex", fontSize: doc ? 30 : 22, marginTop: 14, color: MAU.vang }}>{tieuDeThe(g)}</div>
-          {!doc && <div style={{ display: "flex", fontSize: 18, color: MAU.mo2, marginTop: 18, lineHeight: 1.4 }}>Thẻ chỉ mang hình của câu trả lời — không ngày sinh, không lời trả lời.</div>}
+          <div style={{ display: "flex", fontSize: doc ? 30 : 22, marginTop: 14, color: MAU.vang }}>{en ? tieuDeTheHoiEn(g) : tieuDeThe(g)}</div>
+          {!doc && (
+            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2, marginTop: 18, lineHeight: 1.4 }}>
+              {en ? "Visual snapshot only — never includes birth dates or private answers." : "Thẻ chỉ mang hình của câu trả lời — không ngày sinh, không lời trả lời."}
+            </div>
+          )}
         </div>
         <div style={{ display: "flex", position: "absolute", top: L.top, left: doc ? (W - L.hinhW) / 2 : W - L.hinhW - 60, width: L.hinhW, height: L.hinhH, justifyContent: "center", alignItems: "center" }}>
-          <Hinh g={g} rong={L.hinhW} cao={L.hinhH} />
+          <Hinh g={g} rong={L.hinhW} cao={L.hinhH} en={en} />
         </div>
         {doc ? (
           <div style={{ display: "flex", position: "absolute", top: 1060, left: 0, width: W, flexDirection: "column", alignItems: "center" }}>
-            <ChanQr url={qr} canh={L.qr} loiMoi="Quét để hỏi câu này về chính bạn" doc />
+            <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to ask this about your chart" : "Quét để hỏi câu này về chính bạn"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ display: "flex", position: "absolute", top: H - L.qr - 40, left: 64, width: 470 }}>
-            <ChanQr url={qr} canh={L.qr} loiMoi="Quét để hỏi câu này về chính bạn" />
+            <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to ask this about your chart" : "Quét để hỏi câu này về chính bạn"} lang={lang} />
           </div>
         )}
       </div>

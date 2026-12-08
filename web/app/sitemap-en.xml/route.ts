@@ -5,26 +5,31 @@
 import { engineEn } from "@/lib/en/engine";
 import { BAN_TIENG_ANH } from "@/lib/noi-dung-trang";
 import { urlDayDu } from "@/lib/seo";
-import { CAP_DUONG } from "@/lib/duong-en";
+import { banAnh, banAnhRewrite, CAP_DUONG, duongTheo } from "@/lib/duong-en";
 import { mucSoTrang } from "@/lib/so-trang";
-import { banAnhRewrite } from "@/lib/duong-en";
 import { CHU_DE, type MucLuc } from "@/lib/kien-thuc";
 import { GOC_EN, NGAY_SAU, THANG_SAU, THANG_TRUOC, VIEC_SEO, VIEC_THANG_SAU, congNgay, demViecThang, duoiEn, duongNgay, duongThang,
   duongViecThang, homNayVN } from "@/lib/hoang-lich";
 import { duongLichAm } from "@/lib/lich-am";
-import { banAnh } from "@/lib/duong-en";
 import { duongNamTuoiSitemap } from "@/lib/sitemap-nam-tuoi";
+import { daHetHan, dsBaiCms, dsTrangDichCms, tinhNangCms } from "@/lib/cms";
+import { duongBlog, tuCms } from "@/lib/blog-gop";
+import { chuyenMucCoBai, duongChuyenMuc } from "@/components/blog/LuoiBai";
+import { CHUYEN_GIA, duongChuyenGia } from "@/lib/chuyen-gia";
 
 export const revalidate = 21600;
 
-const LA_CONG_CU_EN = (vi: string) => mucSoTrang(vi)?.nhom === "cong_cu" || vi === "/chiem-tinh";
+// Trang công cụ, hub, tĩnh và pháp lý mở bản Anh qua rewrite (loại trừ /lich-am đã xử lý riêng với ±10 năm, và các trang noindex).
+const NOINDEX_EN = new Set(["/ban-than", "/tai-khoan", "/co-van-kinh-doanh", "/dang-nhap", "/the", "/qua"]);
+const TRANG_TINH_EN = new Set(["/co-van", "/huyen-hoc", "/kien-thuc", "/tu-dien", "/gioi-thieu", "/lien-he", "/mien-tru-trach-nhiem"]);
+const LA_TRANG_REWRITE_EN = (vi: string) => !NOINDEX_EN.has(vi) && (mucSoTrang(vi)?.nhom === "cong_cu" || vi === "/chiem-tinh" || TRANG_TINH_EN.has(vi));
 const VI_CUA_EN: Record<string, string> = { ...Object.fromEntries(Object.entries(BAN_TIENG_ANH).map(([vi, en]) => [en, vi])),
   "/en/privacy": "/chinh-sach-rieng-tu", "/en/terms": "/dieu-khoan",
-  // EN-ALL: trang công cụ mở bản Anh qua rewrite (một cây component) — lấy từ bảng lib/duong-en.json (cờ `mo`, không `rieng`).
-  ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => [c.en, c.vi])) };
-// Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang công cụ rewrite.
+  // EN-ALL: trang công cụ / hub / tĩnh / pháp lý mở bản Anh qua rewrite (một cây component) — lấy từ bảng lib/duong-en.json (cờ `mo`, không `rieng`).
+  ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_TRANG_REWRITE_EN(c.vi)).map((c) => [c.en, c.vi])) };
+// Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang rewrite đã mở.
 const TINH = [...CAP_DUONG.filter((c) => c.mo && c.rieng).map((c) => c.en),
-  ...CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => c.en)];
+  ...CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_TRANG_REWRITE_EN(c.vi)).map((c) => c.en)];
 
 // EN-ALL GĐ 3d: cụm kiến thức mở bản Anh (rewrite của trang cụm Việt) — trang cụm + mọi trang con có index, slug Anh từ
 // mục lục bản Anh của engine, hreflang về trang Việt CÙNG mục.
@@ -47,6 +52,13 @@ export async function GET() {
     const ds = await engineEn<{ ds: { slug: string }[] }>("/v1/tuvi/la-so-mau");
     muc.push({ en: lsm, vi: "/tu-vi/la-so-mau" });
     if (ds.ok) for (const x of ds.data.ds) muc.push({ en: `${lsm}/${x.slug}`, vi: `/tu-vi/la-so-mau/${x.slug}` });
+  }
+  // Phong thuỷ — hướng hợp tuổi & 8 cung phi (không phải cụm KB — engine /v1/phongthuy/cung-phi, slug giống bản Việt).
+  const hht = banAnhRewrite("/phong-thuy/huong-hop-tuoi");
+  if (hht) {
+    const ds = await engineEn<{ cung: { slug: string }[] }>("/v1/phongthuy/cung-phi");
+    muc.push({ en: hht, vi: "/phong-thuy/huong-hop-tuoi" });
+    if (ds.ok) for (const x of ds.data.cung) muc.push({ en: `${hht}/${x.slug}`, vi: `/phong-thuy/huong-hop-tuoi/${x.slug}` });
   }
   // EN-ALL GĐ 8: lịch âm (trang "tinh", không phải công cụ) + năm ±10; Xem ngày tốt theo cùng cửa sổ index bản Việt:
   // ngày −7…+NGAY_SAU, tháng −THANG_TRUOC…+THANG_SAU, việc trong tháng tháng này…+VIEC_THANG_SAU (tháng 0 ngày tốt bỏ).
@@ -76,6 +88,41 @@ export async function GET() {
   for (const vi of await duongNamTuoiSitemap().catch(() => [] as string[])) {
     const en = banAnh(vi);
     if (en && !muc.some((m) => m.en === en)) muc.push({ en, vi });
+  }
+  // EN-ALL Phase 10: blog EN, chuyên mục có bài, đội ngũ tác giả, và trang đích còn hạn (không noindex).
+  const [tn, baiEn, suKienEn, suKienVi] = await Promise.all([
+    tinhNangCms(),
+    dsBaiCms("en"),
+    dsTrangDichCms("en"),
+    dsTrangDichCms("vi"),
+  ]);
+  if (banAnh("/tac-gia")) {
+    muc.push({ en: "/en/authors", vi: "/tac-gia" });
+    for (const cg of Object.values(CHUYEN_GIA)) muc.push({ en: `/en/authors/${cg.slug}`, vi: duongChuyenGia(cg.slug) });
+  }
+  if (tn.blog_bat && banAnh("/blog")) {
+    muc.push({ en: "/en/blog", vi: "/blog" });
+    const baiIndex = baiEn.filter((b) => !b.noindex);
+    for (const b of baiIndex) {
+      const bg = b.ban_goc && typeof b.ban_goc === "object" && b.ban_goc.slug && b.ban_goc.ngon_ngu !== "en"
+        ? duongBlog(b.ban_goc.slug) : undefined;
+      muc.push({ en: duongTheo("en", duongBlog(b.slug)), vi: bg, lastmod: (b.updatedAt ?? b.publishedAt)?.slice(0, 10) });
+    }
+    for (const cm of chuyenMucCoBai(baiIndex.map(tuCms), "en")) {
+      const bg = cm.ban_goc && typeof cm.ban_goc === "object" && cm.ban_goc.slug && cm.ban_goc.ngon_ngu !== "en"
+        ? duongChuyenMuc(cm.ban_goc.slug, "vi") : undefined;
+      muc.push({ en: duongChuyenMuc(cm.slug, "en"), vi: bg });
+    }
+  }
+  if (banAnh("/su-kien")) {
+    const viSuKienSlugs = new Set(suKienVi.filter((x) => !x.noindex && !daHetHan(x)).map((x) => x.slug));
+    for (const t of suKienEn.filter((x) => !x.noindex && !daHetHan(x))) {
+      muc.push({
+        en: `/en/events/${t.slug}`,
+        ...(viSuKienSlugs.has(t.slug) ? { vi: `/su-kien/${t.slug}` } : {}),
+        lastmod: t.updatedAt?.slice(0, 10),
+      });
+    }
   }
   const dong = muc.map((m) => {
     const alt = [`<xhtml:link rel="alternate" hreflang="en" href="${xmlThoat(urlDayDu(m.en))}"/>`];

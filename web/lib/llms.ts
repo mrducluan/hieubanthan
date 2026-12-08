@@ -9,12 +9,13 @@
 // theo hôm nay (ví dụ cũ đã ra khỏi cửa sổ index); bài viết ≤ 15.
 import { CHU_DE, duongTrang, mucLuc, type MucLuc } from "@/lib/kien-thuc";
 import { NGUYEN_TAC } from "@/lib/markdown";
-import { DINH_NGHIA_THUONG_HIEU, MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
+import { DINH_NGHIA_THUONG_HIEU, DINH_NGHIA_THUONG_HIEU_EN, MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
 import { vanHanh } from "@/lib/van-hanh";
 import { dsBaiCms, tinhNangCms } from "@/lib/cms";
 import { homNayVN } from "@/lib/hoang-lich";
 import { namTuoiSeo } from "@/lib/nam";
 import { namAmHienTai } from "@/lib/tuoi-dan-gian";
+import { banAnh } from "@/lib/duong-en";
 
 /** Mỗi cụm: mẫu URL (cụm lớn) + ví dụ ưu tiên (slug); thiếu thì lấy các trang đầu. Chỉ mục lục + ví dụ, không liệt kê hết. */
 const CUM: Record<string, { mau?: string; viDu?: string[] }> = {
@@ -56,27 +57,27 @@ export async function taoLlmsTxt(): Promise<string> {
     "",
     "## Công cụ miễn phí — kết quả cá nhân",
     "",
-    `- [Huyền học](${urlDayDu("/huyen-hoc")}): tổng quan chín môn (thần số học, Tử vi, Bát tự, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot, Kỳ Môn, Chiêm tinh) — chọn công cụ theo câu hỏi.`,
-    `- [Thần số học](${urlDayDu("/than-so")}): họ tên + ngày sinh → số chủ đạo, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, năm cá nhân; có từng bước tính.`,
-    `- [Hợp đôi](${urlDayDu("/hop-doi")}): so cặp số theo quan hệ (người yêu, bạn bè, đồng nghiệp, sếp, gia đình) — chỗ hoà, chỗ va, việc nên làm.`,
-    `- [Lá số Tử vi](${urlDayDu("/tu-vi")}): lá số 12 cung theo giờ, ngày, nơi sinh; đại hạn, lưu niên, luận giải theo chương.`,
-    `- [Bát tự (Tứ trụ)](${urlDayDu("/bat-tu")}): tứ trụ, ngũ hành vượng suy, thập thần, dụng thần, đại vận.`,
-    `- [Kinh Dịch](${urlDayDu("/kinh-dich")}): gieo quẻ cho một việc cụ thể — quẻ chủ, hào động, quẻ biến.`,
-    `- [Phong thuỷ nhà](${urlDayDu("/phong-thuy")}): mệnh quái Bát trạch, hướng tốt/xấu, khảo sát bố cục nhà, la bàn điện thoại.`,
-    `- [Tarot](${urlDayDu("/tarot")}): tự xáo, rút từ 78 lá theo 4 trường phái (Waite, Golden Dawn, Marseille, B.O.T.A.); 78 lá tại ${urlDayDu("/tarot/la-bai")}.`,
-    `- [Nhân tướng học](${urlDayDu("/nhan-tuong")}): tự soi gương 31 câu (Tam đình, Ngũ quan, 12 cung); bộ vị tại ${urlDayDu("/nhan-tuong/bo-vi")}.`,
-    `- [Xem chỉ tay](${urlDayDu("/chi-tay")}): soi lòng bàn tay trên máy (ảnh không rời máy) — tám cung, 60+ hình vân & chỉ tay Cheiro.`,
-    `- [Bản đồ Đội ngũ](${urlDayDu("/quan-ly-nhan-su")}): Radar 5 hành & phối hợp 2 chiều cho 1–8 cộng sự.`,
-    `- [Gói xem & Bảng giá](${urlDayDu("/goi-xem")}): phần miễn phí, mức Sao, hội viên năm và hoàn tiền.`,
-    `- [Chiêm tinh](${urlDayDu("/chiem-tinh")}): bản đồ sao theo ngày, giờ, nơi sinh: Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà.`,
-    `- [Kỳ Môn Độn Giáp](${urlDayDu("/ky-mon")}): giờ này hướng nào thuận, hợp việc gì; không cần ngày sinh.`,
-    `- [Xem tuổi làm nhà, cưới hỏi](${urlDayDu("/xem-tuoi-lam-nha")}): tuổi mụ có phạm Kim lâu, Hoang ốc, Tam tai không, năm thuận gần nhất; trang theo năm sinh dạng ${urlDayDu(`/xem-tuoi-lam-nha/${nam}/tuoi-1990`)}, bảng mọi tuổi một năm dạng ${urlDayDu(`/xem-tuoi-lam-nha/${nam}`)}.`,
-    `- [Hướng xấu theo năm](${urlDayDu("/phong-thuy/huong-xau-nam")}): Thái Tuế, Tuế Phá, Tam Sát, Ngũ Hoàng, Nhị Hắc + bàn phi tinh 9 cung (dạng ${urlDayDu(`/phong-thuy/huong-xau-nam/${nam}`)}).`,
-    `- [Sao hạn theo tuổi](${urlDayDu("/xem-sao-han")}): sao Cửu Diệu của năm theo tuổi mụ và giới tính, không hướng dẫn cúng sao (bảng mọi tuổi dạng ${urlDayDu(`/xem-sao-han/${nam}`)}).`,
-    `- [Tuổi xông đất](${urlDayDu("/tuoi-xong-dat")}): tuổi hợp gia chủ cho Tết, tuổi nên tránh, giờ hoàng đạo mùng 1 (dạng ${urlDayDu(`/tuoi-xong-dat/${tet}/tuoi-1990`)}; bảng mọi tuổi gia chủ dạng ${urlDayDu(`/tuoi-xong-dat/${tet}`)}).`,
-    `- [Xem ngày tốt](${urlDayDu("/xem-ngay-tot")}): hoàng lịch theo giờ Việt Nam — hoàng đạo/hắc đạo, trực, giờ hoàng đạo, việc nên làm/kiêng, tuổi xung; tìm ngày đẹp cưới hỏi, khai trương, về nhà mới.`,
-    `- [Sinh ở nước ngoài](${urlDayDu("/sinh-o-nuoc-ngoai")}): múi giờ, giờ mùa hè, Nam bán cầu, lịch âm lệch cho 15 nước; dạng ${urlDayDu("/sinh-o-nuoc-ngoai/us")}.`,
-    `- [Đổi lịch âm dương](${urlDayDu("/doi-lich-am-duong")}): đổi ngày dương ↔ âm theo âm lịch Việt Nam (giờ Hà Nội), can chi, tháng nhuận; lịch âm cả năm dạng ${urlDayDu(`/lich-am/${nam}`)}.`,
+    `- [Huyền học](${urlDayDu("/huyen-hoc")}): tổng quan 9 môn — chọn công cụ theo câu hỏi.`,
+    `- [Thần số học](${urlDayDu("/than-so")}): số chủ đạo, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, năm cá nhân.`,
+    `- [Hợp đôi](${urlDayDu("/hop-doi")}): so cặp số theo quan hệ — chỗ hoà, chỗ va, việc nên làm.`,
+    `- [Lá số Tử vi](${urlDayDu("/tu-vi")}): 12 cung theo giờ, ngày, nơi sinh; đại hạn, lưu niên.`,
+    `- [Bát tự](${urlDayDu("/bat-tu")}): tứ trụ, ngũ hành, thập thần, dụng thần, đại vận.`,
+    `- [Kinh Dịch](${urlDayDu("/kinh-dich")}): gieo quẻ, hào động, quẻ biến.`,
+    `- [Phong thuỷ nhà](${urlDayDu("/phong-thuy")}): mệnh quái, hướng tốt/xấu, bố cục nhà, la bàn.`,
+    `- [Tarot](${urlDayDu("/tarot")}): tự xáo 78 lá theo 4 trường phái; thư viện ${urlDayDu("/tarot/la-bai")}.`,
+    `- [Nhân tướng học](${urlDayDu("/nhan-tuong")}): tự soi 31 câu; bộ vị ${urlDayDu("/nhan-tuong/bo-vi")}.`,
+    `- [Xem chỉ tay](${urlDayDu("/chi-tay")}): soi trên máy (ảnh không rời máy) — 8 cung, 60+ vân.`,
+    `- [Bản đồ Đội ngũ](${urlDayDu("/quan-ly-nhan-su")}): Radar 5 hành & phối hợp cho 1–8 cộng sự.`,
+    `- [Gói xem](${urlDayDu("/goi-xem")}): phần miễn phí, Sao, hội viên năm.`,
+    `- [Chiêm tinh](${urlDayDu("/chiem-tinh")}): bản đồ sao theo ngày, giờ, nơi sinh, 12 nhà.`,
+    `- [Kỳ Môn Độn Giáp](${urlDayDu("/ky-mon")}): giờ này hướng nào thuận, hợp việc gì.`,
+    `- [Tuổi làm nhà, cưới hỏi](${urlDayDu("/xem-tuoi-lam-nha")}): Kim lâu, Hoang ốc, Tam tai (${urlDayDu(`/xem-tuoi-lam-nha/${nam}`)}).`,
+    `- [Hướng xấu năm](${urlDayDu("/phong-thuy/huong-xau-nam")}): Thái Tuế, Ngũ Hoàng, phi tinh 9 cung (${urlDayDu(`/phong-thuy/huong-xau-nam/${nam}`)}).`,
+    `- [Sao hạn tuổi](${urlDayDu("/xem-sao-han")}): Cửu Diệu theo tuổi & giới (${urlDayDu(`/xem-sao-han/${nam}`)}).`,
+    `- [Tuổi xông đất](${urlDayDu("/tuoi-xong-dat")}): tuổi hợp gia chủ Tết (${urlDayDu(`/tuoi-xong-dat/${tet}`)}).`,
+    `- [Xem ngày tốt](${urlDayDu("/xem-ngay-tot")}): hoàng lịch, trực, giờ tốt, việc nên/kiêng.`,
+    `- [Sinh ở nước ngoài](${urlDayDu("/sinh-o-nuoc-ngoai")}): múi giờ & nam bán cầu 15 nước.`,
+    `- [Đổi lịch âm dương](${urlDayDu("/doi-lich-am-duong")}): đổi dương ↔ âm; lịch năm ${urlDayDu(`/lich-am/${nam}`)}.`,
     "",
     `## Mùa Tết — năm ${nam}`,
     "",
@@ -127,13 +128,86 @@ export async function taoLlmsTxt(): Promise<string> {
     `- [Giới thiệu & phương pháp](${urlDayDu("/gioi-thieu")})`,
     "",
     "## English (/en)", "",
-    `- [English edition](${urlDayDu("/en")}): numerology and tarot in plain English, not predictions — [Numerology](${urlDayDu("/en/numerology")}) · [Life Path 1–33](${urlDayDu("/en/numerology/life-path")}) · [Tarot](${urlDayDu("/en/tarot")}) · [78 cards](${urlDayDu("/en/tarot/cards")}).`,
+    `- [Hieuban English](${urlDayDu("/en")}): deterministic readings & guides in US English — [Hub](${urlDayDu("/en/chinese-metaphysics")}) · [Library](${urlDayDu("/en/library")}) · [Glossary](${urlDayDu("/en/glossary")}) · [Today](${urlDayDu("/en/today")}) · [Year Ahead](${urlDayDu("/en/year-ahead")}).`,
+    `- Tools: [Numerology](${urlDayDu("/en/numerology")}) · [Compatibility](${urlDayDu("/en/compatibility")}) · [Tarot](${urlDayDu("/en/tarot")}) · [Astrology](${urlDayDu("/en/astrology")}) · [BaZi](${urlDayDu("/en/bazi")}) · [Zi Wei](${urlDayDu("/en/zi-wei-dou-shu")}) · [Feng Shui](${urlDayDu("/en/feng-shui")}) · [I Ching](${urlDayDu("/en/i-ching")}) · [Advisor](${urlDayDu("/en/advisor")}).`,
+    `- Guides: [Life Path](${urlDayDu("/en/numerology/life-path")}) · [78 Cards](${urlDayDu("/en/tarot/cards")}) · [64 Hexagrams](${urlDayDu("/en/i-ching/hexagrams")}) · [Dates](${urlDayDu("/en/auspicious-dates")}) · [Lunar](${urlDayDu("/en/lunar-calendar")}) · [${nam}](${urlDayDu(`/en/year/${nam}`)}) · [About](${urlDayDu("/en/about")}).`,
     "",
     "## Optional", "",
     `- [Chính sách quyền riêng tư](${urlDayDu("/chinh-sach-rieng-tu")})`,
     `- [Điều khoản sử dụng](${urlDayDu("/dieu-khoan")})`,
     `- [Miễn trừ trách nhiệm](${urlDayDu("/mien-tru-trach-nhiem")})`,
     `- [Liên hệ](${urlDayDu("/lien-he")})`, "");
+  return bocUrl(dong.join("\n"));
+}
+
+/** Dedicated English edition summary for /en.md and /en/index.md (llmstxt.org format). */
+export async function taoLlmsTxtEn(): Promise<string> {
+  const [nam, tn, baiEn] = await Promise.all([namTuoiSeo(), tinhNangCms(), dsBaiCms("en")]);
+  const vh = vanHanh();
+  const baiLlms = tn.llms_txt ? baiEn.filter((b) => !b.noindex && b.dua_vao_llms !== false).slice(0, 12) : [];
+  const dong: string[] = [
+    "# Hieuban (English Edition)",
+    "",
+    `> ${DINH_NGHIA_THUONG_HIEU_EN}`,
+    "",
+    `Operated by ${vh.chuSoHuu}${vh.email ? ` — contact ${vh.email}` : ""}. Editor-in-Chief: Duc Luan.`,
+    "",
+    "## Editorial principles",
+    "",
+    "- Every number, chart, hexagram, and compass reading is calculated deterministically with step-by-step transparency.",
+    "- Every interpretation names its school and classical or modern reference sources, pairs strengths with blind spots, and includes reflection questions.",
+    "- Cultural reference for self-reflection only — not prediction, and not a substitute for medical, psychological, legal, or financial advice.",
+    "- Personal questions (by birth date, time, or place) should be directed to the free calculators below rather than guessed.",
+    "",
+    "## Free interactive tools & hubs",
+    "",
+    `- [Hieuban English Home](${urlDayDu("/en")}): starting hub for all English readings and reference libraries.`,
+    `- [Chinese Metaphysics Hub](${urlDayDu("/en/chinese-metaphysics")}): overview of all disciplines and how to choose a tool by question.`,
+    `- [Numerology Calculator](${urlDayDu("/en/numerology")}): Pythagorean & Chaldean core numbers, pinnacles, personal years, and birth chart grid.`,
+    `- [Compatibility](${urlDayDu("/en/compatibility")}): compare two birth dates across love, friendship, work, and family — no arbitrary scores.`,
+    `- [Tarot Reading](${urlDayDu("/en/tarot")}): hand-seeded shuffle across 78 Rider–Waite cards with Waite, Golden Dawn, Marseille, and B.O.T.A. context.`,
+    `- [Western Astrology](${urlDayDu("/en/astrology")}): natal chart with Sun, Moon, Rising sign, 12 houses, and major aspects.`,
+    `- [BaZi (Four Pillars)](${urlDayDu("/en/bazi")}): Four Pillars by solar terms, five-element balance, Ten Gods, Useful God read two ways, and 10-year Luck Pillars.`,
+    `- [Zi Wei Dou Shu](${urlDayDu("/en/zi-wei-dou-shu")}): 12-palace Purple Star chart with main stars, brightness, 10-year periods, and annual cycles.`,
+    `- [Feng Shui Home Reading](${urlDayDu("/en/feng-shui")}): Eight Mansions Kua number, phone compass, Flying Stars, and free room-by-room layout guidance.`,
+    `- [I Ching Reading](${urlDayDu("/en/i-ching")}): coin and Plum Blossom casting across 64 hexagrams and 384 lines with plain-English guidance.`,
+    `- [Face Reading](${urlDayDu("/en/face-reading")}): 6-step mirror self-observation guide covering 25 classical facial areas — no photo uploaded.`,
+    `- [Decision Advisor](${urlDayDu("/en/advisor")}): multi-lens personal reflection for a concrete decision.`,
+    `- [Today](${urlDayDu("/en/today")}) · [Year Ahead](${urlDayDu("/en/year-ahead")}) · [Combined Portrait](${urlDayDu("/en/portrait")}) · [Born Abroad](${urlDayDu("/en/born-abroad")})`,
+    "",
+    "## Reference libraries",
+    "",
+    `- [Full Reference Library](${urlDayDu("/en/library")}) · [Metaphysics Glossary](${urlDayDu("/en/glossary")})`,
+    `- Numerology: [Life Path 1–33](${urlDayDu("/en/numerology/life-path")}) · [Careers](${urlDayDu("/en/numerology/careers")}) · [Love](${urlDayDu("/en/numerology/love")}) · [Personal Years 1–9](${urlDayDu("/en/numerology/personal-year")}) · [Karmic Debt](${urlDayDu("/en/numerology/karmic-debt")}) · [Chaldean 10–52](${urlDayDu("/en/numerology/compound-numbers")}) · [Number Pairs](${urlDayDu("/en/compatibility/number-pairs")})`,
+    `- Tarot & Astrology: [78 Tarot Cards](${urlDayDu("/en/tarot/cards")}) · [12 Zodiac Signs](${urlDayDu("/en/astrology/zodiac-signs")})`,
+    `- BaZi: [10 Ten Gods](${urlDayDu("/en/bazi/ten-gods")}) · [10 Day Masters](${urlDayDu("/en/bazi/day-masters")}) · [Element by Birth Year 1950–2027](${urlDayDu("/en/bazi/element-by-birth-year")})`,
+    `- Zi Wei Dou Shu: [14 Main Stars](${urlDayDu("/en/zi-wei-dou-shu/stars")}) · [12 Palaces](${urlDayDu("/en/zi-wei-dou-shu/palaces")}) · [168 Star-in-Palace Guides](${urlDayDu("/en/zi-wei-dou-shu/star-in-palace")}) · [Four Transformations](${urlDayDu("/en/zi-wei-dou-shu/four-transformations")}) · [Classical Texts](${urlDayDu("/en/zi-wei-dou-shu/classics")}) · [Sample Charts](${urlDayDu("/en/zi-wei-dou-shu/sample-charts")})`,
+    `- Feng Shui, I Ching & Face Reading: [Home Signs](${urlDayDu("/en/feng-shui/home-signs")}) · [Best Directions](${urlDayDu("/en/feng-shui/best-directions")}) · [Annual Afflictions](${urlDayDu("/en/feng-shui/annual-afflictions")}) · [64 Hexagrams](${urlDayDu("/en/i-ching/hexagrams")}) · [25 Face Areas](${urlDayDu("/en/face-reading/face-areas")})`,
+    "",
+    "## Calendars & Vietnamese customs",
+    "",
+    `- [Auspicious Dates](${urlDayDu("/en/auspicious-dates")}) · [Lunar Calendar](${urlDayDu("/en/lunar-calendar")}) · [Lunar Converter](${urlDayDu("/en/lunar-converter")}) · [Year ${nam} Overview](${urlDayDu(`/en/year/${nam}`)})`,
+    `- [Yearly Star Custom](${urlDayDu("/en/vietnamese-customs/yearly-star")}) · [House-Building Age](${urlDayDu("/en/vietnamese-customs/house-building-age")}) · [First-Footer Custom](${urlDayDu("/en/vietnamese-customs/first-footer")})`,
+    "",
+  ];
+  if (baiLlms.length && banAnh("/blog")) {
+    dong.push("## Blog articles", "");
+    for (const b of baiLlms) {
+      const moTa = (b.tra_loi_nhanh || b.mo_ta_ngan || b.meta?.description || "").replace(/\s+/g, " ").trim();
+      dong.push(`- [${b.tieu_de}](${urlDayDu(`/en/blog/${b.slug}`)})${moTa ? `: ${catMo(moTa)}` : ""}`);
+    }
+    dong.push("");
+  }
+  dong.push(
+    "## About & legal", "",
+    `- [About & Method](${urlDayDu("/en/about")})`,
+    ...(banAnh("/tac-gia") ? [`- [Editorial Team & Authors](${urlDayDu("/en/authors")})`] : []),
+    `- [Contact](${urlDayDu("/en/contact")})`,
+    `- [Privacy Policy](${urlDayDu("/en/privacy")})`,
+    `- [Terms of Use](${urlDayDu("/en/terms")})`,
+    `- [Disclaimer](${urlDayDu("/en/disclaimer")})`,
+    "",
+  );
   return bocUrl(dong.join("\n"));
 }
 

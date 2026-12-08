@@ -9,14 +9,14 @@ import {
   InlineToolbarFeature, LinkFeature, lexicalEditor, lexicalHTMLField,
 } from "@payloadcms/richtext-lexical";
 import { MetaDescriptionField, MetaImageField, MetaTitleField, OverviewField, PreviewField } from "@payloadcms/plugin-seo/fields";
-import { APIError, slugField, type CollectionBeforeChangeHook, type CollectionBeforeValidateHook, type CollectionConfig } from "payload";
+import { APIError, type CollectionBeforeChangeHook, type CollectionBeforeValidateHook, type CollectionConfig, type Where } from "payload";
 import { chiChuBien, daDangNhap, laNguoiViet, daXuatBanHoacNoiBo, docPhienBan, laChuBien, laCongTacVien, suaBai, taoBai, truongBienTap, truongChuBien, truongNoiBo } from "../access";
 import { KHOI } from "../blocks";
 import { lamMoiKhiDoiBai, lamMoiKhiXoaBai } from "../hooks/lamMoiWeb";
 import { chuanHoaDuLieu, kiemDinhBai, slugViet, TIEU_DE_TAM, type BaiKiem } from "../kiem-dinh/kiem-dinh";
-import { boChuyenHtml } from "../lib/html";
+import { bocTruongHtml, boChuyenHtml } from "../lib/html";
 import { kiemTrung } from "../lib/trung-lap";
-import { taoSlug } from "../lib/slug";
+import { kiemTrungSlugNgonNgu, NGON_NGU, slugTheoNgonNgu } from "../lib/slug";
 import { linkXemTruoc, webUrl } from "../lib/web";
 import { coKhoaNotFair, dsNotFair, nguonNotFair, nhapBaiNotFair } from "../lib/notfair";
 import { chuanHoaMotBai, chuanHoaTatCaNotFair, dsBaiNotFairCms } from "../lib/chuan-hoa-notfair";
@@ -145,16 +145,17 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
   labels: { singular: "Bài viết", plural: "Bài viết" },
   admin: {
     useAsTitle: "tieu_de",
-    defaultColumns: ["tieu_de", "loai_bai", "mang", "trang_thai_duyet", "diem_kiem_dinh", "_status", "updatedAt"],
+    defaultColumns: ["tieu_de", "ngon_ngu", "loai_bai", "mang", "trang_thai_duyet", "diem_kiem_dinh", "_status", "updatedAt"],
     listSearchableFields: ["tieu_de", "slug", "tu_khoa_chinh"],
     group: "Nội dung",
-    description: "Bài hiện ở hieuban.com/blog/{đường dẫn}. Biên tập viên lưu nháp; Chủ biên bấm Xuất bản.",
-    preview: (doc) => linkXemTruoc((doc as { slug?: string }).slug),
+    description: "Bài hiện ở hieuban.com/blog/{đường dẫn} (vi) hoặc hieuban.com/en/blog/{đường dẫn} (en). Biên tập viên lưu nháp; Chủ biên bấm Xuất bản.",
+    preview: (doc) => linkXemTruoc((doc as { slug?: string; ngon_ngu?: string }).slug, (doc as { ngon_ngu?: string }).ngon_ngu),
     pagination: { defaultLimit: 25 },
     // BLOG-3: bảng bài NotFair + nút "Nhập vào CMS để sửa" ở đầu danh sách bài.
     components: { beforeListTable: ["/components/ChuanHoaNotFair#ChuanHoaNotFair", "/components/NhapNotFair#NhapNotFair"] },
   },
-  defaultPopulate: { tieu_de: true, slug: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true },
+  indexes: [{ fields: ["ngon_ngu", "slug"], unique: true }],
+  defaultPopulate: { tieu_de: true, slug: true, ngon_ngu: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true },
   access: { read: daXuatBanHoacNoiBo, create: taoBai, update: suaBai, delete: chiChuBien, readVersions: docPhienBan },
   versions: {
     drafts: { autosave: { interval: 2000 }, schedulePublish: true },
@@ -299,13 +300,16 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         const body = (typeof req.json === "function" ? await req.json().catch(() => ({})) : {}) as Record<string, unknown>;
         const goc = vectoBai(body);
         if (!Object.keys(goc).length) return Response.json({ ds: [] });
+        const nn = body.ngon_ngu === "en" ? "en" : "vi";
         const [bai, trang] = await Promise.all([
-          req.payload.find({ collection: "bai-viet", where: { _status: { equals: "published" } }, limit: 500, depth: 0,
+          req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } },
+            nn === "en" ? { ngon_ngu: { equals: "en" } } : { ngon_ngu: { not_equals: "en" } }] }, limit: 500, depth: 0,
             select: { tieu_de: true, slug: true, vecto: true }, overrideAccess: false, req }),
           trangNoiBo(),
         ]);
+        const prefix = nn === "en" ? "/en/blog" : "/blog";
         const ung = [
-          ...bai.docs.filter((b) => b.slug && b.vecto).map((b) => ({ id: `bai:${b.id}`, v: b.vecto as Vecto, tieu_de: b.tieu_de, url: `/blog/${b.slug}`, loai: "bai" })),
+          ...bai.docs.filter((b) => b.slug && b.vecto).map((b) => ({ id: `bai:${b.id}`, v: b.vecto as Vecto, tieu_de: b.tieu_de, url: `${prefix}/${b.slug}`, loai: "bai" })),
           ...trang.map((t) => ({ id: `trang:${t.url}`, v: vectoVan([[t.tieu_de, 4], [t.mo_ta ?? "", 1]]), tieu_de: t.tieu_de, url: t.url, loai: "trang" })),
         ];
         const boId = body.id != null ? `bai:${String(body.id)}` : undefined;
@@ -338,7 +342,7 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
   ],
   hooks: {
     beforeValidate: [chuanHoaTiengViet, tieuDeTam, slugTuTieuDe],
-    beforeChange: [quyTrinhDuyet, ngayXuatBan, giuSlugCu, kiemDinhTruocKhiLuu,
+    beforeChange: [quyTrinhDuyet, ngayXuatBan, giuSlugCu, kiemTrungSlugNgonNgu("bai-viet"), kiemDinhTruocKhiLuu,
       // CMS-4: vectơ từ khoá cho "bài liên quan theo nghĩa" (web xếp hạng bằng cosine + idf). Luôn tính lại khi lưu.
       ({ data, originalDoc }) => ({ ...data, vecto: vectoBai({ ...(originalDoc ?? {}), ...data }) })],
     afterChange: [lamMoiKhiDoiBai],
@@ -380,7 +384,10 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
                 ],
               }),
             },
-            lexicalHTMLField({ htmlFieldName: "noi_dung_html", lexicalFieldName: "noi_dung", converters: boChuyenHtml }),
+            bocTruongHtml(
+              lexicalHTMLField({ htmlFieldName: "noi_dung_html", lexicalFieldName: "noi_dung", converters: boChuyenHtml }),
+              ({ data, siblingData }) => ((siblingData?.ngon_ngu ?? data?.ngon_ngu) === "en" ? "en" : "vi"),
+            ),
             {
               name: "hoi_dap", label: "Hỏi đáp (FAQ)", type: "array", maxRows: 10,
               labels: { singular: "Câu hỏi", plural: "Câu hỏi" },
@@ -449,7 +456,25 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       name: "tro_ly_ai", type: "ui",
       admin: { position: "sidebar", components: { Field: "/components/TroLyAI#TroLyAI" } },
     },
-    slugField({ useAsSlug: "tieu_de", slugify: taoSlug }),
+    slugTheoNgonNgu("tieu_de"),
+    {
+      name: "ngon_ngu", label: "Ngôn ngữ", type: "select", required: true, defaultValue: "vi",
+      options: NGON_NGU, index: true,
+      admin: { position: "sidebar", description: "Mỗi ngôn ngữ một bài riêng (vi → /blog/{slug}, en → /en/blog/{slug})." },
+    },
+    {
+      name: "ban_goc", label: "Bản ngôn ngữ gốc / tương ứng (hreflang)", type: "relationship", relationTo: "bai-viet",
+      index: true,
+      filterOptions: ({ id, siblingData }) => {
+        const nn = (siblingData as { ngon_ngu?: string } | undefined)?.ngon_ngu;
+        const conds: Where[] = [];
+        if (id) conds.push({ id: { not_equals: id } });
+        if (nn === "en") conds.push({ ngon_ngu: { equals: "vi" } });
+        else if (nn === "vi") conds.push({ ngon_ngu: { equals: "en" } });
+        return conds.length ? { and: conds } : true;
+      },
+      admin: { position: "sidebar", description: "Nối bài EN với bài VI tương ứng (tuỳ chọn) để web xuất hreflang hai chiều." },
+    },
     {
       name: "trang_thai_duyet", label: "Duyệt bài", type: "select", required: true, defaultValue: "dang_viet",
       options: TRANG_THAI_DUYET, index: true, access: { read: truongNoiBo },
@@ -478,7 +503,14 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       name: "loai_bai", label: "Loại bài", type: "select", required: true, defaultValue: "bai_viet", options: LOAI_BAI,
       admin: { position: "sidebar", description: "Tin tức → schema NewsArticle (Google News/Discover), ghi rõ ngày giờ đăng và cập nhật." },
     },
-    { name: "chuyen_muc", label: "Chuyên mục", type: "relationship", relationTo: "chuyen-muc", hasMany: true, admin: { position: "sidebar" } },
+    {
+      name: "chuyen_muc", label: "Chuyên mục", type: "relationship", relationTo: "chuyen-muc", hasMany: true,
+      filterOptions: ({ siblingData }) => {
+        const nn = (siblingData as { ngon_ngu?: string } | undefined)?.ngon_ngu;
+        return nn === "en" ? { ngon_ngu: { equals: "en" } } : { ngon_ngu: { not_equals: "en" } };
+      },
+      admin: { position: "sidebar" },
+    },
     { name: "the", label: "Thẻ", type: "text", hasMany: true, maxRows: 12,
       admin: { position: "sidebar", components: { Field: "/components/NhapThe#NhapThe" } } },
     {

@@ -120,11 +120,33 @@ def thu(i: int) -> str:
     return L(f"lich.thu.{i}", THU[i])
 
 
+_AM_RE = re.compile(r"^(\d{1,2})/(\d{1,2})(?:\s*(nhuận|\(leap\)|leap))?$", re.I)
+
+
 def dm(d: dt.date) -> str:
-    """Ngày-tháng ngắn: "17/11" (Việt) · "17 Nov" (Anh)."""
+    """Ngày-tháng ngắn: "17/11" (Việt) · "Nov 17" (Anh chuẩn Mỹ)."""
     if la_viet():
         return f"{d.day}/{d.month}"
-    return L("pt.ngay_thang", "{d}/{thang}", d=d.day, thang=L(f"pt.thang_ten.{d.month}", str(d.month)))
+    th = L(f"pt.thang_ten.{d.month}", str(d.month))
+    return f"{th} {d.day}"
+
+
+def am_chu(s: str | None, *, co_tien_to: bool = True) -> str:
+    """Ngày âm lịch "10/11" → bản Việt giữ nguyên; bản Anh "Lunar Nov 10" (hoặc "Nov 10" khi câu đã có chữ "lunar")."""
+    if not s or la_viet():
+        return s or ""
+    t = s.strip()
+    if t.startswith("Lunar "):
+        return t if co_tien_to else t[6:]
+    m = _AM_RE.match(t)
+    if not m:
+        return s
+    ngay, thang, nhuan = int(m.group(1)), int(m.group(2)), bool(m.group(3))
+    if not (1 <= thang <= 12):
+        return s
+    th = L(f"pt.thang_ten.{thang}", str(thang))
+    goc = f"Lunar {th} {ngay}" if co_tien_to else f"{th} {ngay}"
+    return goc + (" (leap)" if nhuan else "")
 
 
 def tom_tat_ngay(t: dict | None) -> dict | None:
@@ -132,6 +154,8 @@ def tom_tat_ngay(t: dict | None) -> dict | None:
     if not t or la_viet():
         return t
     t = dict(t)
+    if t.get("am"):
+        t["am"] = am_chu(t["am"])
     t["can_chi"] = can_chi(t.get("can_chi"))
     t["truc"] = ten("truc", t.get("truc"))
     t["than"] = ten("than", t.get("than"))
@@ -158,6 +182,8 @@ def hoang_lich_hom_nay(h: dict) -> dict:
     if la_viet():
         return h
     h = copy.deepcopy(h)
+    if isinstance(h.get("am"), str):
+        h["am"] = am_chu(h["am"])
     truc_vi = h["truc"]
     h["truc"] = ten("truc", truc_vi)
     h["truc_y"] = truc(truc_vi, "y")

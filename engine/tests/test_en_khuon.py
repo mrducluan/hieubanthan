@@ -66,7 +66,7 @@ def test_mau_tieng_anh_sach_va_slot_khop():
 def test_khuon_doi_song_tieng_anh():
     from app.luangiai import doi_song_chung as dsc, doi_song_khuon as kh
     with ngon_ngu.dung("en"):
-        assert kh.nhan_muc("can_chu_dong") == "Needs care" and kh.nhan_muc("thuan") == "Favourable"
+        assert kh.nhan_muc("can_chu_dong") == "Needs care" and kh.nhan_muc("thuan") == "Favorable"
         n = "You stay calm under pressure, and people trust you with money. Keep a written budget."
         assert kh.than_khong_lap_tieu_de("You stay calm under pressure", n) == "People trust you with money. Keep a written budget."
         t, than = kh.tach_tieu_de("You stay calm under pressure", n)

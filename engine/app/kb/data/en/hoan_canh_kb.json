@@ -1,861 +1,1240 @@
 {
- "_trang_thai": "bien_tap",
- "chuong": {
-  "su_nghiep": {
-   "thuan": {
-    "t18_24": {
-     "tieu_de": "New to work and in a good phase: learn as fast as you can now",
-     "noi_dung": "Take on harder tasks within reach and ask a senior for feedback on each; one year of careful work beats three years of sloppy work."
+  "_trang_thai": "bien_tap",
+  "chuong": {
+    "su_nghiep": {
+      "thuan": {
+        "t18_24": {
+          "tieu_de": "New to work and in a good phase: learn as fast as you can now",
+          "noi_dung": "Take on harder tasks within reach and ask a senior for feedback on each; one year of careful work beats three years of sloppy work."
+        },
+        "t25_44": {
+          "tieu_de": "Building your career: a good phase for taking on a bigger role",
+          "noi_dung": "Propose one project you lead from start to finish, and record the results in numbers for your next negotiation."
+        },
+        "t45_59": {
+          "tieu_de": "Your experience is your edge: a good time to hold your position and mentor others",
+          "noi_dung": "Pick one or two younger people to train, and turn your way of working into a process, so the work runs while you are away."
+        },
+        "t60": {
+          "tieu_de": "Familiar work still goes smoothly: do just enough and keep your joy in the craft",
+          "noi_dung": "Take on advisory or part-time work at your own pace, and choose work you enjoy over work that pays the most."
+        }
+      },
+      "can_bang": {
+        "t18_24": {
+          "tieu_de": "Early working years at a steady pace: try many things to find what suits you",
+          "noi_dung": "Each quarter, try one new skill linked to your current job, and note which tasks make you lose track of time."
+        },
+        "t25_44": {
+          "tieu_de": "Work is steady: you move up through skill, not luck",
+          "noi_dung": "Choose one skill that helps you stand out in your team and practice it for 3 months before you think about changing jobs."
+        },
+        "t45_59": {
+          "tieu_de": "Work is stable: a good time to rearrange things and lighten the load",
+          "noi_dung": "Drop one draining task that adds little value, and give that time to the work you do best."
+        },
+        "t60": {
+          "tieu_de": "Regular work keeps your mind sharp",
+          "noi_dung": "Keep one activity on a fixed weekly schedule, such as teaching, gardening or helping with a relative's shop, so your days have a rhythm."
+        }
+      },
+      "can_chu_dong": {
+        "t18_24": {
+          "tieu_de": "New to work and hitting bumps: learn the ropes before rushing to change jobs",
+          "noi_dung": "Stay long enough to learn one full cycle of the work, and ask your manager directly what you should fix first."
+        },
+        "t25_44": {
+          "tieu_de": "Work calls for a slower pace: secure your footing before any big move",
+          "noi_dung": "Before changing jobs or starting a business, save at least 6 months of expenses and find one person who will give you honest feedback."
+        },
+        "t45_59": {
+          "tieu_de": "A high-pressure phase at work: protect what you already have first",
+          "noi_dung": "Learn the new skills your field now needs and keep good relations with younger colleagues; talk big decisions over with your family first."
+        },
+        "t60": {
+          "tieu_de": "Keep extra work light and avoid heavy responsibilities",
+          "noi_dung": "Do not borrow or act as guarantor for a new venture; take on work that suits your health, with someone alongside you."
+        }
+      }
     },
-    "t25_44": {
-     "tieu_de": "Building your career: a good phase for taking on a bigger role",
-     "noi_dung": "Propose one project you lead from start to finish, and record the results in numbers for your next negotiation."
+    "tien_bac": {
+      "thuan": {
+        "t18_24": {
+          "tieu_de": "Money comes in easily: build the habit of keeping some from now on",
+          "noi_dung": "Each payday, move a share into a separate savings account first, then spend the rest."
+        },
+        "t25_44": {
+          "tieu_de": "Money flows well: a good time to build savings and plan for big assets",
+          "noi_dung": "First build an emergency fund that covers 6 months of expenses; only put the surplus into long-term options you clearly understand."
+        },
+        "t45_59": {
+          "tieu_de": "Good money at this age is best set aside for life after work",
+          "noi_dung": "Work out what you will need after retiring and for big family costs, split it into parts, and do not keep it all in one place."
+        },
+        "t60": {
+          "tieu_de": "Enough money to live on: put safety ahead of returns",
+          "noi_dung": "Keep your money where you can withdraw it when needed, write down your asset papers clearly for your family, and say no to offers of high interest."
+        }
+      },
+      "can_bang": {
+        "t18_24": {
+          "tieu_de": "Money in and out evenly: learn to track spending before you learn to invest",
+          "noi_dung": "Record your spending for a full month to see where it goes; cut one small expense that repeats every day."
+        },
+        "t25_44": {
+          "tieu_de": "Money is fine but there is little to spare: keep discipline rather than chase opportunities",
+          "noi_dung": "Set a limit on instalment payments, and wait one more week before deciding on any big purchase."
+        },
+        "t45_59": {
+          "tieu_de": "Finances are steady: review your fixed costs every year",
+          "noi_dung": "Look again at your insurance, your loans and the money you have lent; trim whatever you no longer need."
+        },
+        "t60": {
+          "tieu_de": "Steady spending: keep the habit of spending to a plan",
+          "noi_dung": "Split your money by month and set aside a separate amount for health checkups and surprises."
+        }
+      },
+      "can_chu_dong": {
+        "t18_24": {
+          "tieu_de": "Money runs short easily in this phase: do not borrow to keep up with friends",
+          "noi_dung": "Avoid buy-now-pay-later for things you can wait for; if in debt, clear high-interest debt first."
+        },
+        "t25_44": {
+          "tieu_de": "Money calls for a slower pace: keep your emergency fund before any plan",
+          "noi_dung": "Do not lend or invest with others without clear paperwork; discuss big moves with the person who shares your expenses."
+        },
+        "t45_59": {
+          "tieu_de": "A time to guard money rather than earn more",
+          "noi_dung": "Do not act as guarantor or put all your money in one place; wait a quarter before any new investment."
+        },
+        "t60": {
+          "tieu_de": "Money at this age needs careful protection",
+          "noi_dung": "Be wary of calls and investment offers that promise quick returns; always have a trusted relative look over any large transaction with you."
+        }
+      }
     },
-    "t45_59": {
-     "tieu_de": "Your experience is your edge: a good time to hold your position and mentor others",
-     "noi_dung": "Pick one or two younger people to train, and turn your way of working into a process, so the work runs while you are away."
+    "suc_khoe": {
+      "thuan": {
+        "t18_24": {
+          "tieu_de": "Your energy is good: build healthy routines while it is still easy",
+          "noi_dung": "Keep a regular bedtime and one form of exercise you enjoy; these habits last a long time."
+        },
+        "t25_44": {
+          "tieu_de": "Your health is good, but busy years make it easy to neglect",
+          "noi_dung": "Get a general checkup once a year even if you feel well, and keep three exercise sessions a week."
+        },
+        "t45_59": {
+          "tieu_de": "Health is good: keep your rhythm, do not overdo it",
+          "noi_dung": "Get the regular checkups recommended for your age, walk every day, and eat a little less salt."
+        },
+        "t60": {
+          "tieu_de": "Your health is good: light exercise every day keeps you strong for longer",
+          "noi_dung": "Walk, do gentle exercises or garden regularly; keep the checkup schedule your doctor sets."
+        }
+      },
+      "can_bang": {
+        "t18_24": {
+          "tieu_de": "Your health is normal: watch your sleep and screen time",
+          "noi_dung": "Turn off your phone half an hour before bed, drink enough water, and eat breakfast regularly."
+        },
+        "t25_44": {
+          "tieu_de": "Your health is holding up: you need a clear rest routine",
+          "noi_dung": "Keep one day a week free of work, sleep a full 7 hours, and get checked if tiredness drags on."
+        },
+        "t45_59": {
+          "tieu_de": "Your health needs steady care: small habits matter more than supplements",
+          "noi_dung": "Eat at regular times, get up and move after each hour of sitting, and get checkups for your age."
+        },
+        "t60": {
+          "tieu_de": "Your health needs regular care: rest on time and exercise within your limits",
+          "noi_dung": "Keep fixed times for meals and sleep, follow your doctor's instructions if you are in treatment, and let a relative know your checkup schedule."
+        }
+      },
+      "can_chu_dong": {
+        "t18_24": {
+          "tieu_de": "Your body is asking you to stay up less and push less",
+          "noi_dung": "Sleep before midnight and do not skip meals to work; if tiredness drags on, get checked early."
+        },
+        "t25_44": {
+          "tieu_de": "Work and home are stretching you thin: take rest on purpose",
+          "noi_dung": "Hand some housework and work tasks to others; get a health checkup this quarter, do not wait."
+        },
+        "t45_59": {
+          "tieu_de": "A phase to look after your health more actively than in other years",
+          "noi_dung": "Get the regular checkups for your age, stay up late less, cut the habits that tire you, and do light exercise every day."
+        },
+        "t60": {
+          "tieu_de": "Your health needs your family's attention too",
+          "noi_dung": "Go to checkups with someone, keep your home bright and walkways clear, and tell your doctor right away if anything feels unusual."
+        }
+      }
     },
-    "t60": {
-     "tieu_de": "Familiar work still goes smoothly: do just enough and keep your joy in the craft",
-     "noi_dung": "Take on advisory or part-time work at your own pace, and choose work you enjoy over work that pays the most."
+    "tinh_cam": {
+      "thuan": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Young and in a good phase: easy to meet someone suitable",
+            "noi_dung": "Widen your circle through things you truly enjoy, such as clubs or classes; the right people are often found there."
+          },
+          "co_doi": {
+            "tieu_de": "In a relationship during a good phase: grow together",
+            "noi_dung": "Set one small shared goal, like learning something new or saving for a trip, so you have something to do together."
+          },
+          "chua_noi": {
+            "tieu_de": "Love in your young years is going well",
+            "noi_dung": "Spend time with the people you care about, and say what you think honestly and gently."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "Single and in a good phase for love: a good time to open up seriously",
+            "noi_dung": "Tell close friends you are ready to meet someone new; favor people who share your direction in life."
+          },
+          "co_doi": {
+            "tieu_de": "Together and going well: a good time to talk long term",
+            "noi_dung": "Set aside time alone to talk about the next few years (where to live, money, what each of you hopes for) while you are both in good spirits."
+          },
+          "chua_noi": {
+            "tieu_de": "Love is going well: a good time to nurture it",
+            "noi_dung": "Keep a regular weekly date with the person who matters to you."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "On your own at this age, still a good time to meet someone suitable",
+            "noi_dung": "Go where people share your interests; get to know someone slowly and understand each other before thinking further ahead."
+          },
+          "co_doi": {
+            "tieu_de": "Together at this age: a good phase to grow closer",
+            "noi_dung": "Make time again just for the two of you, like a short trip or a new shared hobby."
+          },
+          "chua_noi": {
+            "tieu_de": "Love at this age is going well: a good time to say thank you",
+            "noi_dung": "Tell a loved one one thing you are grateful for in them; a small thing that lasts."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "Later in life, the timing is still good for a close companion",
+            "noi_dung": "Join groups of people your age, go to services or exercise classes; someone to talk to each day is already good."
+          },
+          "co_doi": {
+            "tieu_de": "Someone by your side at this age: a good phase to enjoy life together",
+            "noi_dung": "Keep one small daily habit together, like a morning walk or afternoon tea."
+          },
+          "chua_noi": {
+            "tieu_de": "Love at this age is calm: a good time for get-togethers",
+            "noi_dung": "Call or meet an old friend or relative you have not seen for a long while."
+          }
+        }
+      },
+      "can_bang": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Love at a steady pace: no rush, know yourself first",
+            "noi_dung": "Notice which kind of people you are happy around; relationships that start as friendships often last longer."
+          },
+          "co_doi": {
+            "tieu_de": "In a relationship at a steady pace: keep asking about each other",
+            "noi_dung": "Each day, ask one real question about the other person's day, and listen fully before giving advice."
+          },
+          "chua_noi": {
+            "tieu_de": "Love is normal right now, nothing urgent",
+            "noi_dung": "Put your energy into study and work; the right person comes when you live at your own pace."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "Single at a steady pace: meet people on purpose rather than wait",
+            "noi_dung": "Accept one new meeting each month; say early on what you need in a relationship."
+          },
+          "co_doi": {
+            "tieu_de": "Together at a steady pace: do not let work crowd each other out",
+            "noi_dung": "Agree on who handles what at home, and keep one phone-free evening a week."
+          },
+          "chua_noi": {
+            "tieu_de": "Love is stable and needs care, just like work",
+            "noi_dung": "Book time for the person who matters to you as you would a meeting, and keep it."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "On your own at this age: live comfortably first, meet someone later",
+            "noi_dung": "Keep your own life full; the right person comes more easily when you are content with yourself."
+          },
+          "co_doi": {
+            "tieu_de": "Together at this age: refresh the way you talk to each other",
+            "noi_dung": "Bring up old issues less and do more new things together; when angry, agree to talk again once you are both calm."
+          },
+          "chua_noi": {
+            "tieu_de": "Love at this age is steady: a good time for small gestures",
+            "noi_dung": "Remember the important days of those close to you; a timely word of care beats a big gift."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "At this age, having someone to talk to matters more than anything",
+            "noi_dung": "Stay in regular touch with old friends and neighbors, and accept invitations to gatherings with people your age."
+          },
+          "co_doi": {
+            "tieu_de": "Two people at a steady pace: give way on small things",
+            "noi_dung": "Share chores by what each can manage, go to checkups together, and keep each other on regular meals and sleep."
+          },
+          "chua_noi": {
+            "tieu_de": "Love at this age is peaceful: keep up regular get-togethers",
+            "noi_dung": "Set a fixed day each week to meet or call relatives and friends."
+          }
+        }
+      },
+      "can_chu_dong": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Young love bruises easily right now: slow down so you do not get hurt",
+            "noi_dung": "Do not rush to believe every promise; keep your own studies, work and friends."
+          },
+          "co_doi": {
+            "tieu_de": "In a relationship and quick to argue: learn to talk when you are calm",
+            "noi_dung": "When angry, pause and agree to talk again in a few hours; do not decide big things in the heat of the moment."
+          },
+          "chua_noi": {
+            "tieu_de": "Love calls for being gentle with yourself right now",
+            "noi_dung": "Put your sleep, your studies and trusted friends first; love matters do not need deciding right now."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "Single at a slower pace: choose carefully rather than quickly",
+            "noi_dung": "Watch how the other person keeps their word and treats the people around them before going further."
+          },
+          "co_doi": {
+            "tieu_de": "Together at a slower pace: raise small issues early, before they pile up",
+            "noi_dung": "Each week, spend fifteen minutes calmly talking about the home and money; if needed, ask someone outside for advice."
+          },
+          "chua_noi": {
+            "tieu_de": "Love needs active care right now",
+            "noi_dung": "Promise less and do more; a timely apology keeps a lot intact."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "On your own at this age: be careful with new acquaintances",
+            "noi_dung": "Get to know people slowly, meet in public places, and do not discuss money or property early on."
+          },
+          "co_doi": {
+            "tieu_de": "Together at this age: you need more patience with each other",
+            "noi_dung": "When you disagree, talk about the issue, not the person; find someone you both trust for advice when needed."
+          },
+          "chua_noi": {
+            "tieu_de": "Love at this age needs more care than usual",
+            "noi_dung": "Ask after your loved ones more and blame less; choose a quiet moment for hard conversations."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "On your own at a slower pace: seek out someone to talk to",
+            "noi_dung": "Join activities in your neighborhood or community groups; tell your family when you need someone by your side."
+          },
+          "co_doi": {
+            "tieu_de": "You two clash easily over small things: give way a little",
+            "noi_dung": "Each keep a hobby of your own, and sit together in the evening to share your day."
+          },
+          "chua_noi": {
+            "tieu_de": "At this age, family should look in on you more",
+            "noi_dung": "Arrange regular calls with your family, and say clearly when you feel sad or tired."
+          }
+        }
+      }
+    },
+    "gia_dinh": {
+      "thuan": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Home life is calm: a time to grow closer to family",
+            "noi_dung": "Call or visit your relatives regularly, and share your plans with a trusted family member before you decide."
+          },
+          "co_doi": {
+            "tieu_de": "Both families get along: get to know each other gradually",
+            "noi_dung": "Visit your partner's family at a relaxed time, bring a small gift, and listen more than you talk."
+          },
+          "chua_noi": {
+            "tieu_de": "The family mood is good",
+            "noi_dung": "Lend a hand with housework, and keep one meal a week with the whole family."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "Family life is going well: a good time to help your relatives",
+            "noi_dung": "Agree in advance with your family how to share household tasks, so no one carries them alone."
+          },
+          "co_doi": {
+            "tieu_de": "Your shared life is going well: a good time to set routines",
+            "noi_dung": "Agree on a few shared routines (meals together, how you spend money, who does which chores) and keep them up."
+          },
+          "chua_noi": {
+            "tieu_de": "Family life is going well: a good time for shared plans",
+            "noi_dung": "Invite the whole family on a short trip or to a get-together, and share housework evenly."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "Family life is going well: a good time to bridge the generations",
+            "noi_dung": "Host a family gathering and help younger relatives learn more about your family."
+          },
+          "co_doi": {
+            "tieu_de": "Home is going well: both your families need you",
+            "noi_dung": "Schedule visits to the elders on both sides if they are still with you; if you have children, talk with them as adults."
+          },
+          "chua_noi": {
+            "tieu_de": "Family life is good: a time to tend it",
+            "noi_dung": "Note down everyone's important occasions, and help organize a family meal each month."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "Your family feels close: enjoy the gatherings",
+            "noi_dung": "Tell the younger ones in the family stories from the old days, and teach them a family dish or a family skill."
+          },
+          "co_doi": {
+            "tieu_de": "You two and your family are in harmony",
+            "noi_dung": "Keep a fixed day for gatherings, so the whole family can come home at once."
+          },
+          "chua_noi": {
+            "tieu_de": "Family life is going well: pass on family ways",
+            "noi_dung": "Write down recipes, family stories and important papers for your relatives to keep."
+          }
+        }
+      },
+      "can_bang": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Home life at a steady pace: become independent while staying in touch",
+            "noi_dung": "Cover part of your own expenses, and call home at least once a week."
+          },
+          "co_doi": {
+            "tieu_de": "Your two families are still strangers: take it step by step",
+            "noi_dung": "Let the two families get to know each other naturally, without forcing meetings, and respect the other family's ways."
+          },
+          "chua_noi": {
+            "tieu_de": "Family at a steady pace, everyone with their own role",
+            "noi_dung": "Ask your family what help they need this week, and take on one regular chore of your own."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "Family at a steady pace: keep boundaries without growing distant",
+            "noi_dung": "Talk gently with your family about your choices; help at home as you can, without promising beyond your means."
+          },
+          "co_doi": {
+            "tieu_de": "You two at a steady pace: divide tasks clearly to avoid friction",
+            "noi_dung": "Write down who handles which chores and shared tasks, and review it each month when your schedules change."
+          },
+          "chua_noi": {
+            "tieu_de": "Family at a steady pace: give each person a little care",
+            "noi_dung": "Each week, check in with one family member on their own, beyond the group conversations."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "Steady home life: care for the elders and for yourself at once",
+            "noi_dung": "Share the care of the elders with your relatives on a schedule, and keep rest time for yourself."
+          },
+          "co_doi": {
+            "tieu_de": "You two at a steady pace: agree first, tell others later",
+            "noi_dung": "Agree between yourselves before telling relatives; if you have children, ask their views before decisions that affect them."
+          },
+          "chua_noi": {
+            "tieu_de": "Family at a steady pace: keep up the get-togethers",
+            "noi_dung": "One shared meal each week; whoever is busy calls in at that time."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "Family at a steady pace: tell your relatives clearly what you want",
+            "noi_dung": "Let your family know how you want to live and what help you need, so everyone can plan more easily."
+          },
+          "co_doi": {
+            "tieu_de": "You two at a steady pace: respect each household's privacy",
+            "noi_dung": "Help relatives when asked and give advice when asked; keep your own routines as a couple."
+          },
+          "chua_noi": {
+            "tieu_de": "Family at a steady pace: put papers and household matters in order",
+            "noi_dung": "Keep important papers in one place, and tell one trusted relative where they are."
+          }
+        }
+      },
+      "can_chu_dong": {
+        "t18_24": {
+          "doc_than": {
+            "tieu_de": "Disagreements come easily at home: reason gently instead of arguing",
+            "noi_dung": "Choose a time when the elders at home are relaxed to say what you want, and hear their reasons in full first."
+          },
+          "co_doi": {
+            "tieu_de": "Your two families still have friction: do not force it, give it time",
+            "noi_dung": "Do not make your partner pick sides; be polite and patient with their family."
+          },
+          "chua_noi": {
+            "tieu_de": "Home life needs a gentler touch right now",
+            "noi_dung": "When you disagree, pause and talk again later; ask an older relative the whole family trusts for advice."
+          }
+        },
+        "t25_44": {
+          "doc_than": {
+            "tieu_de": "A lot of pressure at home: share the load, do not carry it alone",
+            "noi_dung": "Sit down with your family to divide housework and money matters clearly, and write it down so no one misunderstands."
+          },
+          "co_doi": {
+            "tieu_de": "Shared matters are tense right now: put talking ahead of who is right",
+            "noi_dung": "Each week, set aside time for the two of you to talk calmly about the home and money; if needed, see a counselor."
+          },
+          "chua_noi": {
+            "tieu_de": "Your family needs you to keep the peace actively",
+            "noi_dung": "Talk less when you are tired, write down household money matters clearly, and raise anything that bothers you early."
+          }
+        },
+        "t45_59": {
+          "doc_than": {
+            "tieu_de": "Family tasks are piling up: rearrange them to match your energy",
+            "noi_dung": "Write down what the elders need and what you need, ask for help where you can, and keep one day off each week."
+          },
+          "co_doi": {
+            "tieu_de": "Lots of pressure: you two need to stand on the same side",
+            "noi_dung": "Agree first on money and on the elders on both sides before talking to anyone outside."
+          },
+          "chua_noi": {
+            "tieu_de": "Your family needs your patience right now",
+            "noi_dung": "Talk about property and inheritance early, with paperwork; talk about feelings at a quiet time."
+          }
+        },
+        "t60": {
+          "doc_than": {
+            "tieu_de": "Family matters need to be said clearly so your relatives feel at ease",
+            "noi_dung": "Sort out your papers, your assets and your wishes for care if you fall ill, and tell your relatives together."
+          },
+          "co_doi": {
+            "tieu_de": "You two need more help from family: just say so",
+            "noi_dung": "Say clearly which tasks you need help with, and give each person a task so no one is overloaded."
+          },
+          "chua_noi": {
+            "tieu_de": "Your family needs you to speak first",
+            "noi_dung": "Call a relative you have not talked to in a long time; close old matters with a gentle word."
+          }
+        }
+      }
     }
-   },
-   "can_bang": {
-    "t18_24": {
-     "tieu_de": "Early working years at a steady pace: try many things to find what suits you",
-     "noi_dung": "Each quarter, try one new skill linked to your current job, and note which tasks make you lose track of time."
-    },
-    "t25_44": {
-     "tieu_de": "Work is steady: you move up through skill, not luck",
-     "noi_dung": "Choose one skill that helps you stand out in your team and practise it for 3 months before you think about changing jobs."
-    },
-    "t45_59": {
-     "tieu_de": "Work is stable: a good time to rearrange things and lighten the load",
-     "noi_dung": "Drop one draining task that adds little value, and give that time to the work you do best."
-    },
-    "t60": {
-     "tieu_de": "Regular work keeps your mind sharp",
-     "noi_dung": "Keep one activity on a fixed weekly schedule, such as teaching, gardening or helping with a relative's shop, so your days have a rhythm."
-    }
-   },
-   "can_chu_dong": {
-    "t18_24": {
-     "tieu_de": "New to work and hitting bumps: learn the ropes before rushing to change jobs",
-     "noi_dung": "Stay long enough to learn one full cycle of the work, and ask your manager directly what you should fix first."
-    },
-    "t25_44": {
-     "tieu_de": "Work calls for a slower pace: secure your footing before any big move",
-     "noi_dung": "Before changing jobs or starting a business, save at least 6 months of expenses and find one person who will give you honest feedback."
-    },
-    "t45_59": {
-     "tieu_de": "A high-pressure phase at work: protect what you already have first",
-     "noi_dung": "Learn the new skills your field now needs and keep good relations with younger colleagues; talk big decisions over with your family first."
-    },
-    "t60": {
-     "tieu_de": "Keep extra work light and avoid heavy responsibilities",
-     "noi_dung": "Do not borrow or act as guarantor for a new venture; take on work that suits your health, with someone alongside you."
-    }
-   }
   },
-  "tien_bac": {
-   "thuan": {
-    "t18_24": {
-     "tieu_de": "Money comes in easily: build the habit of keeping some from now on",
-     "noi_dung": "Each payday, move a share into a separate savings account first, then spend the rest."
+  "theo_khai": {
+    "tinh_cam": {
+      "hen_ho": {
+        "thuan": {
+          "tieu_de": "Dating, a smooth stretch: let this bond grow at its own pace",
+          "noi_dung": "Meet regularly and talk honestly about what each of you hopes for next; no need to promise far ahead yet."
+        },
+        "can_bang": {
+          "tieu_de": "Dating, an even pace: get to know each other through small things first",
+          "noi_dung": "Do one small thing together, like cooking a meal or a short trip, to see how the other person handles real tasks."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Dating, this area asks you to go slowly: don't decide in the first rush",
+          "noi_dung": "Give the relationship more time; ask plainly about money and where you would live before planning far."
+        }
+      },
+      "ket_hon": {
+        "thuan": {
+          "tieu_de": "Married, a smooth stretch: keep the good habits you two already have",
+          "noi_dung": "Keep one evening a week just for the two of you, no household talk; thank each other for small things."
+        },
+        "can_bang": {
+          "tieu_de": "Married, an even pace: say shared matters out loud instead of holding them in",
+          "noi_dung": "Sit down once a month about money, chores and plans; raise what bothers you when you are both calm."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Married, this area needs tending: start with how you talk",
+          "noi_dung": "When you disagree, hear the other person out before replying; if tension lasts, see a marriage counselor together."
+        }
+      },
+      "tung_ket_hon": {
+        "thuan": {
+          "tieu_de": "After a marriage that has ended, love is still open to you",
+          "noi_dung": "Make time for yourself first; when you meet someone who fits, be clear about your situation from the start."
+        },
+        "can_bang": {
+          "tieu_de": "After a past marriage: look after yourself before anything new",
+          "noi_dung": "Keep a steady routine and see old friends again; let a new relationship arrive slowly and clearly."
+        },
+        "can_chu_dong": {
+          "tieu_de": "After a past marriage, this area asks you to be gentle with yourself",
+          "noi_dung": "Don't blame yourself; if the sadness is still heavy, talk to someone you trust or a counselor, and don't rush anything new."
+        }
+      },
+      "goa": {
+        "thuan": {
+          "tieu_de": "After a loss, there is still room in your life for joy",
+          "noi_dung": "Keep small plans with friends and family; whether someone walks with you again is your choice alone."
+        },
+        "can_bang": {
+          "tieu_de": "You have lost your spouse: look after yourself first, the rest can wait",
+          "noi_dung": "Keep regular meal and sleep times; on days you miss them most, call someone close instead of staying alone."
+        },
+        "can_chu_dong": {
+          "tieu_de": "You have lost your spouse; this area needs support",
+          "noi_dung": "Don't carry the grief alone; talk with someone you trust, or a counselor if sleep and appetite stay hard for weeks."
+        }
+      }
     },
-    "t25_44": {
-     "tieu_de": "Money flows well: a good time to build savings and plan for big assets",
-     "noi_dung": "First build an emergency fund that covers 6 months of expenses; only put the surplus into long-term options you clearly understand."
+    "gia_dinh": {
+      "hen_ho": {
+        "thuan": {
+          "tieu_de": "Dating, family matters run smoothly: introduce your partner once you're sure",
+          "noi_dung": "Pick a relaxed occasion for people to meet; don't turn the first visit into a formal ordeal."
+        },
+        "can_bang": {
+          "tieu_de": "Dating, an even pace at home: keep a line between the relationship and family",
+          "noi_dung": "Share with relatives just enough; sort out what is between the two of you first."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Dating, family matters need tact: relatives may not warm up right away",
+          "noi_dung": "Listen to your family and show it through actions rather than arguments; give everyone time."
+        }
+      },
+      "ket_hon": {
+        "thuan": {
+          "tieu_de": "Married, home life runs smoothly: keep sharing the load fairly",
+          "noi_dung": "Visit both families regularly; talk big household decisions through together before acting."
+        },
+        "can_bang": {
+          "tieu_de": "Married, an even pace at home: be clear about who handles what",
+          "noi_dung": "Write down chores and in-law duties and who covers them; review monthly as schedules change."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Married, home life needs you to take the lead: keep both families at a healthy distance",
+          "noi_dung": "Agree between the two of you before answering relatives; keep money with relatives clear in numbers."
+        }
+      },
+      "tung_ket_hon": {
+        "thuan": {
+          "tieu_de": "After a change in your marriage, home is still a place to lean on",
+          "noi_dung": "Tell your family what you need; accepting help is also a way to stay close."
+        },
+        "can_bang": {
+          "tieu_de": "After a change in your marriage: reset the household so it runs simply",
+          "noi_dung": "Rearrange chores, paperwork and spending for the new situation; ask early for help where you need it."
+        },
+        "can_chu_dong": {
+          "tieu_de": "After a change in your marriage, home matters need patience",
+          "noi_dung": "Ask a lawyer about shared paperwork and assets; with relatives, talk little but often and avoid going over the past."
+        }
+      },
+      "chua_co": {
+        "thuan": {
+          "tieu_de": "No children yet, home life runs smoothly: use this time for shared plans",
+          "noi_dung": "Talk with the people you live with about where you'll live and what to save over the next few years."
+        },
+        "can_bang": {
+          "tieu_de": "No children yet, an even pace at home: keep a steady routine",
+          "noi_dung": "Keep regular meal and sleep times and one shared chore session a week; if you are planning a child, get a checkup first as your doctor advises."
+        },
+        "can_chu_dong": {
+          "tieu_de": "No children yet, take the lead at home: don't let other people's pressure set the course",
+          "noi_dung": "Whether and when to have children is your decision; when relatives ask, answer briefly and kindly."
+        }
+      },
+      "con_nho": {
+        "thuan": {
+          "tieu_de": "Young children, home life runs smoothly: they set the rhythm for the whole family",
+          "noi_dung": "Spend a few minutes a day playing with your child, phone away; split pick-ups and meals clearly."
+        },
+        "can_bang": {
+          "tieu_de": "Young children, an even pace at home: a steady routine tires everyone less",
+          "noi_dung": "Keep your child's bedtime fixed; take turns with childcare so the adults still get rest."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Young children, home life needs you to take the lead: drop some tasks to save energy for your child",
+          "noi_dung": "Get relatives or a service to take some housework; when the adults are worn out, say so early instead of pushing through alone."
+        }
+      },
+      "con_lon": {
+        "thuan": {
+          "tieu_de": "Grown-up children, home life runs smoothly: move from guiding to being a friend",
+          "noi_dung": "Ask your children's views on household and big decisions; praise effort, not only results."
+        },
+        "can_bang": {
+          "tieu_de": "Grown-up children, an even pace at home: respect their own choices",
+          "noi_dung": "Say what worries you once, clearly, then let them decide; keep one shared meal a week."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Grown-up children, home life needs tact: step back so they can come closer",
+          "noi_dung": "Bring up the past less and compare less; keep money matters with them as clear as with any adult."
+        }
+      },
+      "goa": {
+        "thuan": {
+          "tieu_de": "After a loss, home is still a place to lean on",
+          "noi_dung": "Tell your family what you need; accepting help is also a way to stay close."
+        },
+        "can_bang": {
+          "tieu_de": "After a loss: reset the household one task at a time",
+          "noi_dung": "Rearrange paperwork, spending and chores to what you can manage; ask early for help where you need it."
+        },
+        "can_chu_dong": {
+          "tieu_de": "After a loss, home matters need patience",
+          "noi_dung": "Ask a lawyer to make paperwork and assets clear; with relatives, talk little but often, and leave big decisions for a while."
+        }
+      }
     },
-    "t45_59": {
-     "tieu_de": "Good money at this age is best set aside for life after work",
-     "noi_dung": "Work out what you will need after retiring and for big family costs, split it into parts, and do not keep it all in one place."
+    "su_nghiep": {
+      "di_hoc": {
+        "thuan": {
+          "tieu_de": "Studying, a smooth stretch: pair learning with real work",
+          "noi_dung": "Take a part-time job or small project in your field to see which part suits you."
+        },
+        "can_bang": {
+          "tieu_de": "Studying, an even pace: choose fewer subjects and go deep",
+          "noi_dung": "Set one concrete skill goal each term; ask people in the field about their real day-to-day work."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Studying, take the lead here: build the basics before chasing many directions",
+          "noi_dung": "Keep your core grades up; if you feel lost, talk to a teacher or someone in the trade before switching fields."
+        }
+      },
+      "lam_cong": {
+        "thuan": {
+          "tieu_de": "Employed, a smooth stretch: ask for the harder pieces of work",
+          "noi_dung": "Volunteer for a project slightly beyond your size; record the results for your next pay talk."
+        },
+        "can_bang": {
+          "tieu_de": "Employed, an even pace: get better at one skill your workplace needs",
+          "noi_dung": "Ask your manager which skill the team lacks and learn it over the next three months."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Employed, take the lead here: keep your job solid before thinking of a change",
+          "noi_dung": "Get your tasks agreed in writing; if you want to move, land the new job before you leave."
+        }
+      },
+      "kinh_doanh": {
+        "thuan": {
+          "tieu_de": "Running a business, a smooth stretch: grow step by step with numbers",
+          "noi_dung": "Try new things on a small scale first, measure with real revenue, then scale up."
+        },
+        "can_bang": {
+          "tieu_de": "Running a business, an even pace: look after existing customers before chasing new ones",
+          "noi_dung": "Ask regular customers what they're not happy with; fix one thing each month."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Running a business, take the lead here: protect cash flow before any plan",
+          "noi_dung": "Track income and costs weekly and keep a few months in reserve; don't expand until cash flow is steady."
+        }
+      },
+      "tim_viec": {
+        "thuan": {
+          "tieu_de": "Job hunting, a good moment: apply where you truly want to work",
+          "noi_dung": "Send a few targeted applications each week, written for each place; ask contacts for referrals when you can."
+        },
+        "can_bang": {
+          "tieu_de": "Job hunting, an even pace: refresh your resume and skills together",
+          "noi_dung": "Tailor your resume to each role; while you wait, take a short course in your field."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Job hunting, this area needs patience: keep a daily rhythm",
+          "noi_dung": "Set fixed job-search hours each day like a workday; take temporary work you can manage to keep some income."
+        }
+      },
+      "nghi_huu": {
+        "thuan": {
+          "tieu_de": "Retired, a smooth stretch: use your experience the way you enjoy",
+          "noi_dung": "Take on something light, like mentoring younger people or joining a group, to keep a weekly rhythm."
+        },
+        "can_bang": {
+          "tieu_de": "Retired, an even pace: give your days a steady schedule",
+          "noi_dung": "Keep fixed times to wake, walk and see friends; learn one small new thing each week."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Retired, take the lead here: find meaningful activity so the days don't feel empty",
+          "noi_dung": "Join a class, a volunteer group or tend a garden; meet people outside the family regularly."
+        }
+      }
     },
-    "t60": {
-     "tieu_de": "Enough money to live on: put safety ahead of returns",
-     "noi_dung": "Keep your money where you can withdraw it when needed, write down your asset papers clearly for your family, and say no to offers of high interest."
+    "tien_bac": {
+      "di_hoc": {
+        "thuan": {
+          "tieu_de": "Studying, money runs smoothly: practice saving from small amounts",
+          "noi_dung": "Set aside part of your part-time pay or allowance; note your spending each week."
+        },
+        "can_bang": {
+          "tieu_de": "Studying, an even pace with money: spend to a monthly budget",
+          "noi_dung": "Split the month's money into food, study and transport; when one part is used up, stop there."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Studying, take the lead with money: avoid borrowing to spend",
+          "noi_dung": "Don't borrow through apps; for anything big, wait a week before deciding."
+        }
+      },
+      "lam_cong": {
+        "thuan": {
+          "tieu_de": "Employed, money runs smoothly: save the moment your pay arrives",
+          "noi_dung": "Move part of your salary to a separate account on payday; raise it when your pay rises."
+        },
+        "can_bang": {
+          "tieu_de": "Employed, an even pace with money: build an emergency fund",
+          "noi_dung": "Save up a few months of expenses before planning other things."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Employed, take the lead with money: keep instalments under control",
+          "noi_dung": "List every instalment and clear the high-interest ones first; don't open new ones yet."
+        }
+      },
+      "kinh_doanh": {
+        "thuan": {
+          "tieu_de": "Running a business, money runs smoothly: keep household money apart from business money",
+          "noi_dung": "Open a separate business account and pay yourself a monthly salary. This is not investment advice."
+        },
+        "can_bang": {
+          "tieu_de": "Running a business, an even pace with money: watch receivables closely",
+          "noi_dung": "Each week check who still owes you and what you owe; collect early, pay on time."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Running a business, take the lead with money: don't put all your capital in one place",
+          "noi_dung": "Keep a separate reserve; work out stock purchases and new loans with real numbers. This is not investment advice."
+        }
+      },
+      "tim_viec": {
+        "thuan": {
+          "tieu_de": "Job hunting, money runs smoothly: keep spending as if you were still paid",
+          "noi_dung": "Set a budget for the next few months; postpone what can wait until you have work."
+        },
+        "can_bang": {
+          "tieu_de": "Job hunting, an even pace with money: cut what isn't needed right now",
+          "noi_dung": "Pause rarely used subscriptions; put rent, food and transport first."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Job hunting, take the lead with money: avoid high-interest borrowing now",
+          "noi_dung": "Don't take app loans or payday loans; if you need money urgently, ask someone you trust and write down when you'll repay."
+        }
+      },
+      "nghi_huu": {
+        "thuan": {
+          "tieu_de": "Retired, money runs smoothly: keep your savings somewhere safe",
+          "noi_dung": "Prefer clear, regulated places for your money; think hard about any offer to invest. This is not investment advice."
+        },
+        "can_bang": {
+          "tieu_de": "Retired, an even pace with money: live on your monthly pension",
+          "noi_dung": "Keep a separate pot for health checkups and surprises; keep simple spending notes."
+        },
+        "can_chu_dong": {
+          "tieu_de": "Retired, take the lead with money: be wary of get-rich-quick offers",
+          "noi_dung": "Never transfer money after an unexpected call; check any investment offer with someone you trust first."
+        }
+      }
     }
-   },
-   "can_bang": {
-    "t18_24": {
-     "tieu_de": "Money in and out evenly: learn to track spending before you learn to invest",
-     "noi_dung": "Record your spending for a full month to see where it goes; cut one small expense that repeats every day."
-    },
-    "t25_44": {
-     "tieu_de": "Money is fine but there is little to spare: keep discipline rather than chase opportunities",
-     "noi_dung": "Set a limit on instalment payments, and wait one more week before deciding on any big purchase."
-    },
-    "t45_59": {
-     "tieu_de": "Finances are steady: review your fixed costs every year",
-     "noi_dung": "Look again at your insurance, your loans and the money you have lent; trim whatever you no longer need."
-    },
-    "t60": {
-     "tieu_de": "Steady spending: keep the habit of spending to a plan",
-     "noi_dung": "Split your money by month and set aside a separate amount for health check-ups and surprises."
-    }
-   },
-   "can_chu_dong": {
-    "t18_24": {
-     "tieu_de": "Money runs short easily in this phase: do not borrow to keep up with friends",
-     "noi_dung": "Avoid buy-now-pay-later for things you can wait for; if in debt, clear high-interest debt first."
-    },
-    "t25_44": {
-     "tieu_de": "Money calls for a slower pace: keep your emergency fund before any plan",
-     "noi_dung": "Do not lend or invest with others without clear paperwork; discuss big moves with the person who shares your expenses."
-    },
-    "t45_59": {
-     "tieu_de": "A time to guard money rather than earn more",
-     "noi_dung": "Do not act as guarantor or put all your money in one place; wait a quarter before any new investment."
-    },
-    "t60": {
-     "tieu_de": "Money at this age needs careful protection",
-     "noi_dung": "Be wary of calls and investment offers that promise quick returns; always have a trusted relative look over any large transaction with you."
-    }
-   }
   },
-  "suc_khoe": {
-   "thuan": {
-    "t18_24": {
-     "tieu_de": "Your energy is good: build healthy routines while it is still easy",
-     "noi_dung": "Keep a regular bedtime and one form of exercise you enjoy; these habits last a long time."
+  "cau_theo_khai": {
+    "tinh_cam": {
+      "doc_than": {
+        "doi_cau": {
+          "hanh_phuc": "Will my future marriage be happy?",
+          "nguoi_ay": "What kind of partner will I be drawn to in the future?"
+        }
+      },
+      "hen_ho": {
+        "doi_cau": {
+          "som_muon": "Is my love life rocky, and should I marry early?"
+        }
+      },
+      "co_doi": {},
+      "ket_hon": {
+        "doi_cau": {
+          "nguoi_ay": "What is my spouse like on my chart?",
+          "hanh_phuc": "Is my current marriage on solid ground?"
+        },
+        "voi_ban": {
+          "hanh_phuc": "You are already married: treat any friction the chart highlights as an area to tend together, not a verdict on your future."
+        }
+      },
+      "tung_ket_hon": {
+        "doi_cau": {
+          "som_muon": "Will my love life feel smoother moving forward?",
+          "hanh_phuc": "If I remarry, can the next chapter be happy?",
+          "nguoi_ay": "What kind of partner might walk beside me next?"
+        },
+        "voi_ban": {
+          "som_muon": "After a past marriage, 'early' or 'late' simply means whenever you feel genuinely ready—not a timetable tied to age."
+        }
+      },
+      "goa": {
+        "doi_cau": {
+          "som_muon": "What does my love life look like if I open up again later?",
+          "hanh_phuc": "If I choose a partner again later in life, can that bond be peaceful?",
+          "nguoi_ay": "What kind of companion might suit me later on?"
+        },
+        "voi_ban": {
+          "nguoi_ay": "You have lost your spouse: this section speaks only about a companion who may walk with you later, if and when you want that; there is no rush."
+        }
+      }
     },
-    "t25_44": {
-     "tieu_de": "Your health is good, but busy years make it easy to neglect",
-     "noi_dung": "Get a general check-up once a year even if you feel well, and keep three exercise sessions a week."
+    "gia_dinh": {
+      "chua_co": {
+        "doi_cau": {
+          "con_cai": "What does my chart suggest about having children later?"
+        },
+        "voi_ban": {
+          "con_cai": "You do not have children yet: this reflects your chart's general pattern; whether and when to have children is always a personal decision made with your doctor."
+        }
+      },
+      "con_nho": {
+        "voi_ban": {
+          "con_cai": "Your children are still young: read this as a practical guide to your parenting rhythm over the coming years."
+        }
+      },
+      "con_lon": {
+        "doi_cau": {
+          "con_cai": "How can I stay close with my grown children?"
+        }
+      }
     },
-    "t45_59": {
-     "tieu_de": "Health is good: keep your rhythm, do not overdo it",
-     "noi_dung": "Get the regular check-ups recommended for your age, walk every day, and eat a little less salt."
+    "su_nghiep": {
+      "di_hoc": {
+        "doi_cau": {
+          "sep": "Once I start working, what kind of manager will suit me best?",
+          "dong_nghiep": "Once I enter the workplace, how will I work with colleagues?"
+        }
+      },
+      "lam_cong": {},
+      "kinh_doanh": {
+        "doi_cau": {
+          "dong_nghiep": "How do I work best with my team and business partners?"
+        },
+        "voi_ban": {
+          "chu_hay_cong": "You run your own business: if the reading leans toward salaried roles, take that as a reminder to share responsibility with a strong partner and scale at a manageable pace—not to give up what you have built."
+        }
+      },
+      "tim_viec": {},
+      "nghi_huu": {
+        "doi_cau": {
+          "nghe_hop": "In retirement, what kinds of projects or activities suit me best?"
+        },
+        "voi_ban": {
+          "nghe_hop": "You are retired: read this as inspiration for consulting, volunteering, hobbies, or meaningful part-time work."
+        }
+      }
     },
-    "t60": {
-     "tieu_de": "Your health is good: light exercise every day keeps you strong for longer",
-     "noi_dung": "Walk, do gentle exercises or garden regularly; keep the check-up schedule your doctor sets."
+    "tien_bac": {
+      "di_hoc": {},
+      "lam_cong": {},
+      "kinh_doanh": {
+        "doi_cau": {
+          "kinh_doanh": "Does running a business suit me over the long haul?"
+        },
+        "voi_ban": {
+          "kinh_doanh": "You run your own business: if the reading leans toward steady salaried income, take that as a cue to keep your scope disciplined and protect a solid cash reserve—not to walk away from your venture."
+        }
+      },
+      "tim_viec": {},
+      "nghi_huu": {}
     }
-   },
-   "can_bang": {
-    "t18_24": {
-     "tieu_de": "Your health is normal: watch your sleep and screen time",
-     "noi_dung": "Turn off your phone half an hour before bed, drink enough water, and eat breakfast regularly."
-    },
-    "t25_44": {
-     "tieu_de": "Your health is holding up: you need a clear rest routine",
-     "noi_dung": "Keep one day a week free of work, sleep a full 7 hours, and get checked if tiredness drags on."
-    },
-    "t45_59": {
-     "tieu_de": "Your health needs steady care: small habits matter more than supplements",
-     "noi_dung": "Eat at regular times, get up and move after each hour of sitting, and get check-ups for your age."
-    },
-    "t60": {
-     "tieu_de": "Your health needs regular care: rest on time and exercise within your limits",
-     "noi_dung": "Keep fixed times for meals and sleep, follow your doctor's instructions if you are in treatment, and let a relative know your check-up schedule."
-    }
-   },
-   "can_chu_dong": {
-    "t18_24": {
-     "tieu_de": "Your body is asking you to stay up less and push less",
-     "noi_dung": "Sleep before midnight and do not skip meals to work; if tiredness drags on, get checked early."
-    },
-    "t25_44": {
-     "tieu_de": "Work and home are stretching you thin: take rest on purpose",
-     "noi_dung": "Hand some housework and work tasks to others; get a health check-up this quarter, do not wait."
-    },
-    "t45_59": {
-     "tieu_de": "A phase to look after your health more actively than in other years",
-     "noi_dung": "Get the regular check-ups for your age, stay up late less, cut the habits that tire you, and do light exercise every day."
-    },
-    "t60": {
-     "tieu_de": "Your health needs your family's attention too",
-     "noi_dung": "Go to check-ups with someone, keep your home bright and walkways clear, and tell your doctor right away if anything feels unusual."
-    }
-   }
   },
-  "tinh_cam": {
-   "thuan": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Young and in a good phase: easy to meet someone suitable",
-      "noi_dung": "Widen your circle through things you truly enjoy, such as clubs or classes; the right people are often found there."
-     },
-     "co_doi": {
-      "tieu_de": "In a relationship during a good phase: grow together",
-      "noi_dung": "Set one small shared goal, like learning something new or saving for a trip, so you have something to do together."
-     },
-     "chua_noi": {
-      "tieu_de": "Love in your young years is going well",
-      "noi_dung": "Spend time with the people you care about, and say what you think honestly and gently."
-     }
+  "luan_theo_khai": {
+    "tra_loi": {
+      "ket_hon": {
+        "ben": {
+          "mot_moi_ben": {
+            "tl": "Your marriage sits in the steady group: few signs of disruption, and keeping consistent daily habits helps the bond endure.",
+            "gt": "The main safeguard is not taking each other for granted; your chart offers a solid base, and everyday care does the rest."
+          },
+          "ben_neu_vun": {
+            "tl": "Your marriage has staying power, though one or two testing stretches will ask both of you to pull together.",
+            "gt": "Signs of rupture are limited; the main pattern to watch is letting silence drag on after disagreements."
+          },
+          "muon_moi_ben": {
+            "tl": "Your chart settles more smoothly with time. For someone already married, early years can bring sharper adjustments before the partnership steadies.",
+            "gt": "The roughest stretch usually comes while you are still learning each other's daily rhythms; once past that, the bond grows firmer."
+          },
+          "hai_lan_do": {
+            "tl": "Speaking plainly: your chart carries a pattern tradition links with marital strain. Since you are married, treat this as a reminder to guard your relationship with extra care—not as a prediction of breakup.",
+            "gt": "Couples with this exact pattern who talk openly, divide responsibilities clearly, and avoid long stretches apart stay together for life."
+          }
+        },
+        "hanh_phuc": {
+          "can_chu_dong": {
+            "tl": "Speaking plainly: relationships ask more deliberate work on your chart than other areas. Your marriage thrives when you invest active effort.",
+            "gt": "Demanding does not mean broken. Knowing where friction gathers lets both of you tend the right spots: regular check-ins, clear division of chores, and not letting resentment linger overnight."
+          }
+        }
+      },
+      "tung_ket_hon": {
+        "som_muon": {
+          "som_thuan": {
+            "tl": "Not especially rocky. If you decide to remarry, connection can come naturally; timing depends on when you feel ready.",
+            "gt": "When you meet someone who fits, get to know each other thoroughly without feeling rushed."
+          },
+          "muon_thi_ben": {
+            "tl": "A later chapter tends to arrive slowly and stay steady: the right match often shows up once your own life feels grounded again.",
+            "gt": "Avoid rushing into commitment out of loneliness; give any new relationship time to prove itself."
+          },
+          "lan_dan": {
+            "tl": "There are a few twists along the way. Your love path afterward benefits from moving unhurriedly and observing carefully.",
+            "gt": "Detours do not mean you are unsuited for love; let a new bond weather a few seasons before making big promises."
+          }
+        },
+        "nguoi_thu_ba": {
+          "it_dau_hieu": {
+            "tl": "Few warning signs. Looking ahead to a future relationship, your chart shows little outside interference from either side.",
+            "gt": "When outside pull ever arises, it usually stems from prolonged distance rather than temperament."
+          },
+          "phia_ban": {
+            "tl": "Yes, leaning toward your side: you carry Peach Blossom charm, draw attention easily, and can be soft-hearted. Once committed, clear personal boundaries matter.",
+            "gt": "This warmth is an asset socially; simply be upfront about your boundaries from the start of any relationship."
+          },
+          "phia_nguoi_ay": {
+            "tl": "Yes, leaning toward your partner's side: a future partner may be charismatic and draw plenty of outside interest.",
+            "gt": "That does not mean disloyalty; it means staying emotionally close and avoiding long periods apart once committed."
+          },
+          "ca_hai": {
+            "tl": "Yes, on both sides: both you and a future partner tend to be socially magnetic.",
+            "gt": "Shared charm sparks strong chemistry early on; building a home together works best with clear, mutual ground rules."
+          }
+        }
+      },
+      "doc_than": {
+        "nguoi_thu_ba": {
+          "it_dau_hieu": {
+            "tl": "Few warning signs. Once you are partnered, your chart shows little sign of third-party disruption from either side.",
+            "gt": "If temptation ever appears, it usually comes from long stretches apart rather than character."
+          },
+          "phia_ban": {
+            "tl": "Yes, leaning toward your side: you carry Peach Blossom appeal, draw attention easily, and can soften quickly. Once in a relationship, setting clear boundaries protects what you build.",
+            "gt": "That warmth serves you well socially; just clarify expectations early when a relationship becomes serious."
+          },
+          "phia_nguoi_ay": {
+            "tl": "Yes, leaning toward your partner's side: a future partner is likely to be engaging and noticed by others.",
+            "gt": "That does not mean they will stray; it simply favors staying connected and not letting distance grow once you commit."
+          },
+          "ca_hai": {
+            "tl": "Yes, on both sides: both you and a future partner naturally draw outside attention.",
+            "gt": "Mutual charisma makes dating lively; living together thrives on transparent, agreed-upon boundaries."
+          }
+        }
+      },
+      "hen_ho": {
+        "nguoi_thu_ba": {
+          "it_dau_hieu": {
+            "tl": "Few warning signs. In the relationship you are exploring, your chart shows little sign of outside interference from either side.",
+            "gt": "If distance ever creeps in, it tends to come from time apart rather than wandering eyes."
+          },
+          "phia_ban": {
+            "tl": "Yes, leaning toward your side: you draw attention easily and can be soft-hearted. In the relationship you are building, keep your own boundaries crisp.",
+            "gt": "Be clear with outside admirers right from now."
+          },
+          "phia_nguoi_ay": {
+            "tl": "Yes, leaning toward your partner's side: the person you are seeing likely has natural charm that others notice.",
+            "gt": "That does not mean they will be unfaithful; it simply encourages staying close once you commit."
+          },
+          "ca_hai": {
+            "tl": "Yes, on both sides: both you and the person you are seeing tend to draw outside interest.",
+            "gt": "Shared magnetism makes courtship exciting; if you plan a long-term future, agree on clear boundaries early."
+          }
+        }
+      },
+      "con_lon": {
+        "con_cai": {
+          "thuan": {
+            "tl": "A supportive outlook with your children: grown children tend to be a dependable source of comfort, especially in later years.",
+            "gt": "Respect their space and their own households; the more trusted they feel, the closer they stay."
+          },
+          "can_bang": {
+            "tl": "A balanced bond: both generations care deeply, even if you warm up to each other's viewpoints slowly; regular conversation bridges the gap.",
+            "gt": "One relaxed shared meal a week does more good than long stretches of advice."
+          },
+          "can_chu_dong": {
+            "tl": "Speaking plainly: your bond with your children calls for steady patience. With grown children, that means listening without rushing in and keeping contact consistent.",
+            "gt": "Avoid comparing them with others; voice a concern once clearly, then let them make their own call."
+          }
+        }
+      },
+      "goa": {
+        "som_muon": {
+          "som_thuan": {
+            "tl": "Not especially rocky. If you ever wish to welcome a companion again, connection can unfold gently on your own timetable.",
+            "gt": "If someone genuine appears, take all the time you need to get to know them."
+          },
+          "muon_thi_ben": {
+            "tl": "Companionship later on tends to arrive slowly and feel steadier once your own life has found a calm rhythm.",
+            "gt": "Never feel pressured to move forward just to avoid being alone; let any new tie grow naturally."
+          },
+          "lan_dan": {
+            "tl": "A few bumps along the way—if you choose to date again, take things slowly and let trust build step by step.",
+            "gt": "Moving slowly is not a drawback; give any new relationship a few seasons before deciding."
+          }
+        }
+      }
     },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "Single and in a good phase for love: a good time to open up seriously",
-      "noi_dung": "Tell close friends you are ready to meet someone new; favour people who share your direction in life."
-     },
-     "co_doi": {
-      "tieu_de": "Together and going well: a good time to talk long term",
-      "noi_dung": "Set aside time alone to talk about the next few years (where to live, money, what each of you hopes for) while you are both in good spirits."
-     },
-     "chua_noi": {
-      "tieu_de": "Love is going well: a good time to nurture it",
-      "noi_dung": "Keep a regular weekly date with the person who matters to you."
-     }
+    "nguoi": {
+      "doc_than": {
+        "phoi_ngau": {
+          "ten": "Future partner"
+        }
+      },
+      "hen_ho": {
+        "phoi_ngau": {
+          "ten": "Current or future partner"
+        }
+      },
+      "tung_ket_hon": {
+        "phoi_ngau": {
+          "ten": "Future companion"
+        }
+      },
+      "di_hoc": {
+        "sep": {
+          "ten": "Teachers and future managers"
+        }
+      },
+      "kinh_doanh": {
+        "sep": {
+          "ten": "Key partners and major clients"
+        }
+      },
+      "nghi_huu": {
+        "sep": {
+          "an": true
+        }
+      },
+      "chua_co": {
+        "con": {
+          "ten": "Future children"
+        }
+      },
+      "goa": {
+        "phoi_ngau": {
+          "ten": "A possible companion later in life"
+        }
+      }
     },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "On your own at this age, still a good time to meet someone suitable",
-      "noi_dung": "Go where people share your interests; get to know someone slowly and understand each other before thinking further ahead."
-     },
-     "co_doi": {
-      "tieu_de": "Together at this age: a good phase to grow closer",
-      "noi_dung": "Make time again just for the two of you, like a short trip or a new shared hobby."
-     },
-     "chua_noi": {
-      "tieu_de": "Love at this age is going well: a good time to say thank you",
-      "noi_dung": "Tell a loved one one thing you are grateful for in them; a small thing that lasts."
-     }
-    },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "Later in life, the timing is still good for a close companion",
-      "noi_dung": "Join groups of people your age, go to services or exercise classes; someone to talk to each day is already good."
-     },
-     "co_doi": {
-      "tieu_de": "Someone by your side at this age: a good phase to enjoy life together",
-      "noi_dung": "Keep one small daily habit together, like a morning walk or afternoon tea."
-     },
-     "chua_noi": {
-      "tieu_de": "Love at this age is calm: a good time for get-togethers",
-      "noi_dung": "Call or meet an old friend or relative you have not seen for a long while."
-     }
+    "khung": {
+      "tinh_cam": {
+        "doc_than": "You are single: wherever the reading says \"your partner\" or \"spouse\", read it as a future partner.",
+        "hen_ho": "You are dating: wherever the reading says \"your partner\", read it as the person you are seeing or will marry.",
+        "tung_ket_hon": "You have been married before: wherever the reading says \"your partner\", read it as the person who may walk with you next; it does not judge what has passed.",
+        "goa": "You have lost your spouse: wherever the reading says \"your partner\", read it as someone who may walk with you later, if you wish; it does not speak about the person you lost."
+      },
+      "gia_dinh": {
+        "chua_co": "You have no children yet: the parts about children are for if and when you have them.",
+        "con_lon": "Your children are grown: read the parenting parts as how two generations understand each other.",
+        "doc_than": "You are not married: the parts about children, if you have none yet, are for later.",
+        "goa": "You have lost your spouse: the parts about the household are ways to reset home life at your own pace, not blame on anyone."
+      },
+      "su_nghiep": {
+        "di_hoc": "You are studying: the parts about bosses, colleagues and workplaces are for when you start working; the study parts apply now.",
+        "kinh_doanh": "You run a business: read \"boss\" as your major partners or clients, and \"colleagues\" as your staff and co-workers.",
+        "tim_viec": "You are looking for work: use the suited fields and good years to choose where to apply.",
+        "nghi_huu": "You are retired: what follows describes how you work — use it for side work, groups, volunteering or home projects."
+      },
+      "tien_bac": {
+        "di_hoc": "You are studying: mentions of salary or business are for when you work; the saving advice applies now.",
+        "nghi_huu": "You are retired: wherever the reading says \"a month's salary\", read it as your pension or monthly income."
+      }
     }
-   },
-   "can_bang": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Love at a steady pace: no rush, know yourself first",
-      "noi_dung": "Notice which kind of people you are happy around; relationships that start as friendships often last longer."
-     },
-     "co_doi": {
-      "tieu_de": "In a relationship at a steady pace: keep asking about each other",
-      "noi_dung": "Each day, ask one real question about the other person's day, and listen fully before giving advice."
-     },
-     "chua_noi": {
-      "tieu_de": "Love is normal right now, nothing urgent",
-      "noi_dung": "Put your energy into study and work; the right person comes when you live at your own pace."
-     }
-    },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "Single at a steady pace: meet people on purpose rather than wait",
-      "noi_dung": "Accept one new meeting each month; say early on what you need in a relationship."
-     },
-     "co_doi": {
-      "tieu_de": "Together at a steady pace: do not let work crowd each other out",
-      "noi_dung": "Agree on who handles what at home, and keep one phone-free evening a week."
-     },
-     "chua_noi": {
-      "tieu_de": "Love is stable and needs care, just like work",
-      "noi_dung": "Book time for the person who matters to you as you would a meeting, and keep it."
-     }
-    },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "On your own at this age: live comfortably first, meet someone later",
-      "noi_dung": "Keep your own life full; the right person comes more easily when you are content with yourself."
-     },
-     "co_doi": {
-      "tieu_de": "Together at this age: refresh the way you talk to each other",
-      "noi_dung": "Bring up old issues less and do more new things together; when angry, agree to talk again once you are both calm."
-     },
-     "chua_noi": {
-      "tieu_de": "Love at this age is steady: a good time for small gestures",
-      "noi_dung": "Remember the important days of those close to you; a timely word of care beats a big gift."
-     }
-    },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "At this age, having someone to talk to matters more than anything",
-      "noi_dung": "Stay in regular touch with old friends and neighbours, and accept invitations to gatherings with people your age."
-     },
-     "co_doi": {
-      "tieu_de": "Two people at a steady pace: give way on small things",
-      "noi_dung": "Share chores by what each can manage, go to check-ups together, and keep each other on regular meals and sleep."
-     },
-     "chua_noi": {
-      "tieu_de": "Love at this age is peaceful: keep up regular get-togethers",
-      "noi_dung": "Set a fixed day each week to meet or call relatives and friends."
-     }
-    }
-   },
-   "can_chu_dong": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Young love bruises easily right now: slow down so you do not get hurt",
-      "noi_dung": "Do not rush to believe every promise; keep your own studies, work and friends."
-     },
-     "co_doi": {
-      "tieu_de": "In a relationship and quick to argue: learn to talk when you are calm",
-      "noi_dung": "When angry, pause and agree to talk again in a few hours; do not decide big things in the heat of the moment."
-     },
-     "chua_noi": {
-      "tieu_de": "Love calls for being gentle with yourself right now",
-      "noi_dung": "Put your sleep, your studies and trusted friends first; love matters do not need deciding right now."
-     }
-    },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "Single at a slower pace: choose carefully rather than quickly",
-      "noi_dung": "Watch how the other person keeps their word and treats the people around them before going further."
-     },
-     "co_doi": {
-      "tieu_de": "Together at a slower pace: raise small issues early, before they pile up",
-      "noi_dung": "Each week, spend fifteen minutes calmly talking about the home and money; if needed, ask someone outside for advice."
-     },
-     "chua_noi": {
-      "tieu_de": "Love needs active care right now",
-      "noi_dung": "Promise less and do more; a timely apology keeps a lot intact."
-     }
-    },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "On your own at this age: be careful with new acquaintances",
-      "noi_dung": "Get to know people slowly, meet in public places, and do not discuss money or property early on."
-     },
-     "co_doi": {
-      "tieu_de": "Together at this age: you need more patience with each other",
-      "noi_dung": "When you disagree, talk about the issue, not the person; find someone you both trust for advice when needed."
-     },
-     "chua_noi": {
-      "tieu_de": "Love at this age needs more care than usual",
-      "noi_dung": "Ask after your loved ones more and blame less; choose a quiet moment for hard conversations."
-     }
-    },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "On your own at a slower pace: seek out someone to talk to",
-      "noi_dung": "Join activities in your neighbourhood or community groups; tell your family when you need someone by your side."
-     },
-     "co_doi": {
-      "tieu_de": "You two clash easily over small things: give way a little",
-      "noi_dung": "Each keep a hobby of your own, and sit together in the evening to share your day."
-     },
-     "chua_noi": {
-      "tieu_de": "At this age, family should look in on you more",
-      "noi_dung": "Arrange regular calls with your family, and say clearly when you feel sad or tired."
-     }
-    }
-   }
   },
-  "gia_dinh": {
-   "thuan": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Home life is calm: a time to grow closer to family",
-      "noi_dung": "Call or visit your relatives regularly, and share your plans with a trusted family member before you decide."
-     },
-     "co_doi": {
-      "tieu_de": "Both families get along: get to know each other gradually",
-      "noi_dung": "Visit your partner's family at a relaxed time, bring a small gift, and listen more than you talk."
-     },
-     "chua_noi": {
-      "tieu_de": "The family mood is good",
-      "noi_dung": "Lend a hand with housework, and keep one meal a week with the whole family."
-     }
+  "lech_khai": {
+    "nghi_huu": {
+      "gap": [
+        "boss",
+        "manager",
+        "supervisor",
+        "colleague",
+        "coworker",
+        "subordinate",
+        "promotion",
+        "promoted",
+        "pay raise",
+        "salary raise",
+        "job hopping",
+        "switch jobs",
+        "change careers",
+        "workplace",
+        "career ladder",
+        "senior role",
+        "apply for a job",
+        "strict corporate process"
+      ],
+      "thay": null
     },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "Family life is going well: a good time to help your relatives",
-      "noi_dung": "Agree in advance with your family how to share household tasks, so no one carries them alone."
-     },
-     "co_doi": {
-      "tieu_de": "Your shared life is going well: a good time to set routines",
-      "noi_dung": "Agree on a few shared routines (meals together, how you spend money, who does which chores) and keep them up."
-     },
-     "chua_noi": {
-      "tieu_de": "Family life is going well: a good time for shared plans",
-      "noi_dung": "Invite the whole family on a short trip or to a get-together, and share housework evenly."
-     }
+    "di_hoc": {
+      "gap": [
+        "pay raise",
+        "promotion",
+        "promoted",
+        "salary review"
+      ],
+      "thay": null
     },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "Family life is going well: a good time to bridge the generations",
-      "noi_dung": "Host a family gathering and help younger relatives learn more about your family."
-     },
-     "co_doi": {
-      "tieu_de": "Home is going well: both your families need you",
-      "noi_dung": "Schedule visits to the elders on both sides if they are still with you; if you have children, talk with them as adults."
-     },
-     "chua_noi": {
-      "tieu_de": "Family life is good: a time to tend it",
-      "noi_dung": "Note down everyone's important occasions, and help organise a family meal each month."
-     }
+    "tim_viec": {
+      "gap": [
+        "pay raise",
+        "salary review"
+      ],
+      "thay": null
     },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "Your family feels close: enjoy the gatherings",
-      "noi_dung": "Tell the younger ones in the family stories from the old days, and teach them a family dish or a family skill."
-     },
-     "co_doi": {
-      "tieu_de": "You two and your family are in harmony",
-      "noi_dung": "Keep a fixed day for gatherings, so the whole family can come home at once."
-     },
-     "chua_noi": {
-      "tieu_de": "Family life is going well: pass on family ways",
-      "noi_dung": "Write down recipes, family stories and important papers for your relatives to keep."
-     }
+    "kinh_doanh": {
+      "gap": [
+        "pay raise",
+        "promotion",
+        "promoted",
+        "apply for a job"
+      ],
+      "thay": null
+    },
+    "doc_than": {
+      "gap": [],
+      "thay": null
+    },
+    "ket_hon": {
+      "gap": [],
+      "thay": null
+    },
+    "tung_ket_hon": {
+      "gap": [
+        "first marriage"
+      ],
+      "thay": null
+    },
+    "goa": {
+      "gap": [
+        "first marriage",
+        "marry on time"
+      ],
+      "thay": null
+    },
+    "con_nho": {
+      "gap": [
+        "having children"
+      ],
+      "thay": null
+    },
+    "con_lon": {
+      "gap": [
+        "homework",
+        "schoolwork",
+        "having children"
+      ],
+      "thay": null
+    },
+    "chua_co": {
+      "gap": [
+        "parenting",
+        "raising children",
+        "your children",
+        "young children",
+        "childcare",
+        "play with your child",
+        "assign to your child",
+        "agree with your child",
+        "child's studies",
+        "homework"
+      ],
+      "thay": null
+    },
+    "_tuoi_50": {
+      "gap": [],
+      "thay": null
     }
-   },
-   "can_bang": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Home life at a steady pace: become independent while staying in touch",
-      "noi_dung": "Cover part of your own expenses, and call home at least once a week."
-     },
-     "co_doi": {
-      "tieu_de": "Your two families are still strangers: take it step by step",
-      "noi_dung": "Let the two families get to know each other naturally, without forcing meetings, and respect the other family's ways."
-     },
-     "chua_noi": {
-      "tieu_de": "Family at a steady pace, everyone with their own role",
-      "noi_dung": "Ask your family what help they need this week, and take on one regular chore of your own."
-     }
-    },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "Family at a steady pace: keep boundaries without growing distant",
-      "noi_dung": "Talk gently with your family about your choices; help at home as you can, without promising beyond your means."
-     },
-     "co_doi": {
-      "tieu_de": "You two at a steady pace: divide tasks clearly to avoid friction",
-      "noi_dung": "Write down who handles which chores and shared tasks, and review it each month when your schedules change."
-     },
-     "chua_noi": {
-      "tieu_de": "Family at a steady pace: give each person a little care",
-      "noi_dung": "Each week, check in with one family member on their own, beyond the group conversations."
-     }
-    },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "Steady home life: care for the elders and for yourself at once",
-      "noi_dung": "Share the care of the elders with your relatives on a schedule, and keep rest time for yourself."
-     },
-     "co_doi": {
-      "tieu_de": "You two at a steady pace: agree first, tell others later",
-      "noi_dung": "Agree between yourselves before telling relatives; if you have children, ask their views before decisions that affect them."
-     },
-     "chua_noi": {
-      "tieu_de": "Family at a steady pace: keep up the get-togethers",
-      "noi_dung": "One shared meal each week; whoever is busy calls in at that time."
-     }
-    },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "Family at a steady pace: tell your relatives clearly what you want",
-      "noi_dung": "Let your family know how you want to live and what help you need, so everyone can plan more easily."
-     },
-     "co_doi": {
-      "tieu_de": "You two at a steady pace: respect each household's privacy",
-      "noi_dung": "Help relatives when asked and give advice when asked; keep your own routines as a couple."
-     },
-     "chua_noi": {
-      "tieu_de": "Family at a steady pace: put papers and household matters in order",
-      "noi_dung": "Keep important papers in one place, and tell one trusted relative where they are."
-     }
-    }
-   },
-   "can_chu_dong": {
-    "t18_24": {
-     "doc_than": {
-      "tieu_de": "Disagreements come easily at home: reason gently instead of arguing",
-      "noi_dung": "Choose a time when the elders at home are relaxed to say what you want, and hear their reasons in full first."
-     },
-     "co_doi": {
-      "tieu_de": "Your two families still have friction: do not force it, give it time",
-      "noi_dung": "Do not make your partner pick sides; be polite and patient with their family."
-     },
-     "chua_noi": {
-      "tieu_de": "Home life needs a gentler touch right now",
-      "noi_dung": "When you disagree, pause and talk again later; ask an older relative the whole family trusts for advice."
-     }
-    },
-    "t25_44": {
-     "doc_than": {
-      "tieu_de": "A lot of pressure at home: share the load, do not carry it alone",
-      "noi_dung": "Sit down with your family to divide housework and money matters clearly, and write it down so no one misunderstands."
-     },
-     "co_doi": {
-      "tieu_de": "Shared matters are tense right now: put talking ahead of who is right",
-      "noi_dung": "Each week, set aside time for the two of you to talk calmly about the home and money; if needed, see a counsellor."
-     },
-     "chua_noi": {
-      "tieu_de": "Your family needs you to keep the peace actively",
-      "noi_dung": "Talk less when you are tired, write down household money matters clearly, and raise anything that bothers you early."
-     }
-    },
-    "t45_59": {
-     "doc_than": {
-      "tieu_de": "Family tasks are piling up: rearrange them to match your energy",
-      "noi_dung": "Write down what the elders need and what you need, ask for help where you can, and keep one day off each week."
-     },
-     "co_doi": {
-      "tieu_de": "Lots of pressure: you two need to stand on the same side",
-      "noi_dung": "Agree first on money and on the elders on both sides before talking to anyone outside."
-     },
-     "chua_noi": {
-      "tieu_de": "Your family needs your patience right now",
-      "noi_dung": "Talk about property and inheritance early, with paperwork; talk about feelings at a quiet time."
-     }
-    },
-    "t60": {
-     "doc_than": {
-      "tieu_de": "Family matters need to be said clearly so your relatives feel at ease",
-      "noi_dung": "Sort out your papers, your assets and your wishes for care if you fall ill, and tell your relatives together."
-     },
-     "co_doi": {
-      "tieu_de": "You two need more help from family: just say so",
-      "noi_dung": "Say clearly which tasks you need help with, and give each person a task so no one is overloaded."
-     },
-     "chua_noi": {
-      "tieu_de": "Your family needs you to speak first",
-      "noi_dung": "Call a relative you have not talked to in a long time; close old matters with a gentle word."
-     }
-    }
-   }
   }
- },
- "theo_khai": {
-  "tinh_cam": {
-   "hen_ho": {
-    "thuan": {
-     "tieu_de": "Dating, a smooth stretch: let this bond grow at its own pace",
-     "noi_dung": "Meet regularly and talk honestly about what each of you hopes for next; no need to promise far ahead yet."
-    },
-    "can_bang": {
-     "tieu_de": "Dating, an even pace: get to know each other through small things first",
-     "noi_dung": "Do one small thing together, like cooking a meal or a short trip, to see how the other person handles real tasks."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Dating, this area asks you to go slowly: don't decide in the first rush",
-     "noi_dung": "Give the relationship more time; ask plainly about money and where you would live before planning far."
-    }
-   },
-   "ket_hon": {
-    "thuan": {
-     "tieu_de": "Married, a smooth stretch: keep the good habits you two already have",
-     "noi_dung": "Keep one evening a week just for the two of you, no household talk; thank each other for small things."
-    },
-    "can_bang": {
-     "tieu_de": "Married, an even pace: say shared matters out loud instead of holding them in",
-     "noi_dung": "Sit down once a month about money, chores and plans; raise what bothers you when you are both calm."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Married, this area needs tending: start with how you talk",
-     "noi_dung": "When you disagree, hear the other person out before replying; if tension lasts, see a marriage counsellor together."
-    }
-   },
-   "tung_ket_hon": {
-    "thuan": {
-     "tieu_de": "After a marriage that has ended, love is still open to you",
-     "noi_dung": "Make time for yourself first; when you meet someone who fits, be clear about your situation from the start."
-    },
-    "can_bang": {
-     "tieu_de": "After a past marriage: look after yourself before anything new",
-     "noi_dung": "Keep a steady routine and see old friends again; let a new relationship arrive slowly and clearly."
-    },
-    "can_chu_dong": {
-     "tieu_de": "After a past marriage, this area asks you to be gentle with yourself",
-     "noi_dung": "Don't blame yourself; if the sadness is still heavy, talk to someone you trust or a counsellor, and don't rush anything new."
-    }
-   },
-   "goa": {
-    "thuan": {
-     "tieu_de": "After a loss, there is still room in your life for joy",
-     "noi_dung": "Keep small plans with friends and family; whether someone walks with you again is your choice alone."
-    },
-    "can_bang": {
-     "tieu_de": "You have lost your spouse: look after yourself first, the rest can wait",
-     "noi_dung": "Keep regular meal and sleep times; on days you miss them most, call someone close instead of staying alone."
-    },
-    "can_chu_dong": {
-     "tieu_de": "You have lost your spouse; this area needs support",
-     "noi_dung": "Don't carry the grief alone; talk with someone you trust, or a counsellor if sleep and appetite stay hard for weeks."
-    }
-   }
-  },
-  "gia_dinh": {
-   "hen_ho": {
-    "thuan": {
-     "tieu_de": "Dating, family matters run smoothly: introduce your partner once you're sure",
-     "noi_dung": "Pick a relaxed occasion for people to meet; don't turn the first visit into a formal ordeal."
-    },
-    "can_bang": {
-     "tieu_de": "Dating, an even pace at home: keep a line between the relationship and family",
-     "noi_dung": "Share with relatives just enough; sort out what is between the two of you first."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Dating, family matters need tact: relatives may not warm up right away",
-     "noi_dung": "Listen to your family and show it through actions rather than arguments; give everyone time."
-    }
-   },
-   "ket_hon": {
-    "thuan": {
-     "tieu_de": "Married, home life runs smoothly: keep sharing the load fairly",
-     "noi_dung": "Visit both families regularly; talk big household decisions through together before acting."
-    },
-    "can_bang": {
-     "tieu_de": "Married, an even pace at home: be clear about who handles what",
-     "noi_dung": "Write down chores and in-law duties and who covers them; review monthly as schedules change."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Married, home life needs you to take the lead: keep both families at a healthy distance",
-     "noi_dung": "Agree between the two of you before answering relatives; keep money with relatives clear in numbers."
-    }
-   },
-   "tung_ket_hon": {
-    "thuan": {
-     "tieu_de": "After a change in your marriage, home is still a place to lean on",
-     "noi_dung": "Tell your family what you need; accepting help is also a way to stay close."
-    },
-    "can_bang": {
-     "tieu_de": "After a change in your marriage: reset the household so it runs simply",
-     "noi_dung": "Rearrange chores, paperwork and spending for the new situation; ask early for help where you need it."
-    },
-    "can_chu_dong": {
-     "tieu_de": "After a change in your marriage, home matters need patience",
-     "noi_dung": "Ask a lawyer about shared paperwork and assets; with relatives, talk little but often and avoid going over the past."
-    }
-   },
-   "chua_co": {
-    "thuan": {
-     "tieu_de": "No children yet, home life runs smoothly: use this time for shared plans",
-     "noi_dung": "Talk with the people you live with about where you'll live and what to save over the next few years."
-    },
-    "can_bang": {
-     "tieu_de": "No children yet, an even pace at home: keep a steady routine",
-     "noi_dung": "Keep regular meal and sleep times and one shared chore session a week; if you are planning a child, get a check-up first as your doctor advises."
-    },
-    "can_chu_dong": {
-     "tieu_de": "No children yet, take the lead at home: don't let other people's pressure set the course",
-     "noi_dung": "Whether and when to have children is your decision; when relatives ask, answer briefly and kindly."
-    }
-   },
-   "con_nho": {
-    "thuan": {
-     "tieu_de": "Young children, home life runs smoothly: they set the rhythm for the whole family",
-     "noi_dung": "Spend a few minutes a day playing with your child, phone away; split pick-ups and meals clearly."
-    },
-    "can_bang": {
-     "tieu_de": "Young children, an even pace at home: a steady routine tires everyone less",
-     "noi_dung": "Keep your child's bedtime fixed; take turns with childcare so the adults still get rest."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Young children, home life needs you to take the lead: drop some tasks to save energy for your child",
-     "noi_dung": "Get relatives or a service to take some housework; when the adults are worn out, say so early instead of pushing through alone."
-    }
-   },
-   "con_lon": {
-    "thuan": {
-     "tieu_de": "Grown-up children, home life runs smoothly: move from guiding to being a friend",
-     "noi_dung": "Ask your children's views on household and big decisions; praise effort, not only results."
-    },
-    "can_bang": {
-     "tieu_de": "Grown-up children, an even pace at home: respect their own choices",
-     "noi_dung": "Say what worries you once, clearly, then let them decide; keep one shared meal a week."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Grown-up children, home life needs tact: step back so they can come closer",
-     "noi_dung": "Bring up the past less and compare less; keep money matters with them as clear as with any adult."
-    }
-   },
-   "goa": {
-    "thuan": {
-     "tieu_de": "After a loss, home is still a place to lean on",
-     "noi_dung": "Tell your family what you need; accepting help is also a way to stay close."
-    },
-    "can_bang": {
-     "tieu_de": "After a loss: reset the household one task at a time",
-     "noi_dung": "Rearrange paperwork, spending and chores to what you can manage; ask early for help where you need it."
-    },
-    "can_chu_dong": {
-     "tieu_de": "After a loss, home matters need patience",
-     "noi_dung": "Ask a lawyer to make paperwork and assets clear; with relatives, talk little but often, and leave big decisions for a while."
-    }
-   }
-  },
-  "su_nghiep": {
-   "di_hoc": {
-    "thuan": {
-     "tieu_de": "Studying, a smooth stretch: pair learning with real work",
-     "noi_dung": "Take a part-time job or small project in your field to see which part suits you."
-    },
-    "can_bang": {
-     "tieu_de": "Studying, an even pace: choose fewer subjects and go deep",
-     "noi_dung": "Set one concrete skill goal each term; ask people in the field about their real day-to-day work."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Studying, take the lead here: build the basics before chasing many directions",
-     "noi_dung": "Keep your core grades up; if you feel lost, talk to a teacher or someone in the trade before switching fields."
-    }
-   },
-   "lam_cong": {
-    "thuan": {
-     "tieu_de": "Employed, a smooth stretch: ask for the harder pieces of work",
-     "noi_dung": "Volunteer for a project slightly beyond your size; record the results for your next pay talk."
-    },
-    "can_bang": {
-     "tieu_de": "Employed, an even pace: get better at one skill your workplace needs",
-     "noi_dung": "Ask your manager which skill the team lacks and learn it over the next three months."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Employed, take the lead here: keep your job solid before thinking of a change",
-     "noi_dung": "Get your tasks agreed in writing; if you want to move, land the new job before you leave."
-    }
-   },
-   "kinh_doanh": {
-    "thuan": {
-     "tieu_de": "Running a business, a smooth stretch: grow step by step with numbers",
-     "noi_dung": "Try new things on a small scale first, measure with real revenue, then scale up."
-    },
-    "can_bang": {
-     "tieu_de": "Running a business, an even pace: look after existing customers before chasing new ones",
-     "noi_dung": "Ask regular customers what they're not happy with; fix one thing each month."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Running a business, take the lead here: protect cash flow before any plan",
-     "noi_dung": "Track income and costs weekly and keep a few months in reserve; don't expand until cash flow is steady."
-    }
-   },
-   "tim_viec": {
-    "thuan": {
-     "tieu_de": "Job hunting, a good moment: apply where you truly want to work",
-     "noi_dung": "Send a few targeted applications each week, written for each place; ask contacts for referrals when you can."
-    },
-    "can_bang": {
-     "tieu_de": "Job hunting, an even pace: refresh your CV and skills together",
-     "noi_dung": "Tailor your CV to each role; while you wait, take a short course in your field."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Job hunting, this area needs patience: keep a daily rhythm",
-     "noi_dung": "Set fixed job-search hours each day like a workday; take temporary work you can manage to keep some income."
-    }
-   },
-   "nghi_huu": {
-    "thuan": {
-     "tieu_de": "Retired, a smooth stretch: use your experience the way you enjoy",
-     "noi_dung": "Take on something light, like mentoring younger people or joining a group, to keep a weekly rhythm."
-    },
-    "can_bang": {
-     "tieu_de": "Retired, an even pace: give your days a steady schedule",
-     "noi_dung": "Keep fixed times to wake, walk and see friends; learn one small new thing each week."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Retired, take the lead here: find meaningful activity so the days don't feel empty",
-     "noi_dung": "Join a class, a volunteer group or tend a garden; meet people outside the family regularly."
-    }
-   }
-  },
-  "tien_bac": {
-   "di_hoc": {
-    "thuan": {
-     "tieu_de": "Studying, money runs smoothly: practise saving from small amounts",
-     "noi_dung": "Set aside part of your part-time pay or allowance; note your spending each week."
-    },
-    "can_bang": {
-     "tieu_de": "Studying, an even pace with money: spend to a monthly budget",
-     "noi_dung": "Split the month's money into food, study and transport; when one part is used up, stop there."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Studying, take the lead with money: avoid borrowing to spend",
-     "noi_dung": "Don't borrow through apps; for anything big, wait a week before deciding."
-    }
-   },
-   "lam_cong": {
-    "thuan": {
-     "tieu_de": "Employed, money runs smoothly: save the moment your pay arrives",
-     "noi_dung": "Move part of your salary to a separate account on payday; raise it when your pay rises."
-    },
-    "can_bang": {
-     "tieu_de": "Employed, an even pace with money: build an emergency fund",
-     "noi_dung": "Save up a few months of expenses before planning other things."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Employed, take the lead with money: keep instalments under control",
-     "noi_dung": "List every instalment and clear the high-interest ones first; don't open new ones yet."
-    }
-   },
-   "kinh_doanh": {
-    "thuan": {
-     "tieu_de": "Running a business, money runs smoothly: keep household money apart from business money",
-     "noi_dung": "Open a separate business account and pay yourself a monthly salary. This is not investment advice."
-    },
-    "can_bang": {
-     "tieu_de": "Running a business, an even pace with money: watch receivables closely",
-     "noi_dung": "Each week check who still owes you and what you owe; collect early, pay on time."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Running a business, take the lead with money: don't put all your capital in one place",
-     "noi_dung": "Keep a separate reserve; work out stock purchases and new loans with real numbers. This is not investment advice."
-    }
-   },
-   "tim_viec": {
-    "thuan": {
-     "tieu_de": "Job hunting, money runs smoothly: keep spending as if you were still paid",
-     "noi_dung": "Set a budget for the next few months; postpone what can wait until you have work."
-    },
-    "can_bang": {
-     "tieu_de": "Job hunting, an even pace with money: cut what isn't needed right now",
-     "noi_dung": "Pause rarely used subscriptions; put rent, food and transport first."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Job hunting, take the lead with money: avoid high-interest borrowing now",
-     "noi_dung": "Don't take app loans or payday loans; if you need money urgently, ask someone you trust and write down when you'll repay."
-    }
-   },
-   "nghi_huu": {
-    "thuan": {
-     "tieu_de": "Retired, money runs smoothly: keep your savings somewhere safe",
-     "noi_dung": "Prefer clear, regulated places for your money; think hard about any offer to invest. This is not investment advice."
-    },
-    "can_bang": {
-     "tieu_de": "Retired, an even pace with money: live on your monthly pension",
-     "noi_dung": "Keep a separate pot for health check-ups and surprises; keep simple spending notes."
-    },
-    "can_chu_dong": {
-     "tieu_de": "Retired, take the lead with money: be wary of get-rich-quick offers",
-     "noi_dung": "Never transfer money after an unexpected call; check any investment offer with someone you trust first."
-    }
-   }
-  }
- },
- "cau_theo_khai": null,
- "luan_theo_khai": {
-  "_ghi_chu": null,
-  "tra_loi": null,
-  "nguoi": null,
-  "bo_dan_gian": null,
-  "khung": {
-   "tinh_cam": {
-    "doc_than": "You are single: wherever the reading says \"your partner\" or \"spouse\", read it as a future partner.",
-    "hen_ho": "You are dating: wherever the reading says \"your partner\", read it as the person you are seeing or will marry.",
-    "tung_ket_hon": "You have been married before: wherever the reading says \"your partner\", read it as the person who may walk with you next; it does not judge what has passed.",
-    "goa": "You have lost your spouse: wherever the reading says \"your partner\", read it as someone who may walk with you later, if you wish; it does not speak about the person you lost."
-   },
-   "gia_dinh": {
-    "chua_co": "You have no children yet: the parts about children are for if and when you have them.",
-    "con_lon": "Your children are grown: read the parenting parts as how two generations understand each other.",
-    "doc_than": "You are not married: the parts about children, if you have none yet, are for later.",
-    "goa": "You have lost your spouse: the parts about the household are ways to reset home life at your own pace, not blame on anyone."
-   },
-   "su_nghiep": {
-    "di_hoc": "You are studying: the parts about bosses, colleagues and workplaces are for when you start working; the study parts apply now.",
-    "kinh_doanh": "You run a business: read \"boss\" as your major partners or clients, and \"colleagues\" as your staff and co-workers.",
-    "tim_viec": "You are looking for work: use the suited fields and good years to choose where to apply.",
-    "nghi_huu": "You are retired: what follows describes how you work — use it for side work, groups, volunteering or home projects."
-   },
-   "tien_bac": {
-    "di_hoc": "You are studying: mentions of salary or business are for when you work; the saving advice applies now.",
-    "nghi_huu": "You are retired: wherever the reading says \"a month's salary\", read it as your pension or monthly income."
-   }
-  }
- },
- "lech_khai": null
 }

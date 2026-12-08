@@ -22,21 +22,33 @@ import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldThucThe, metaTrang, urlDa
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { ChuNhan } from "@/components/cms/ChuNhan";
-import { apDungSeo, layDauNhieuTrang, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layDauNhieuTrang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { boNhan, taoChu } from "@/lib/chu-trang";
 import { CHU_HUYEN_HOC, SO_HOI_DAP_HUYEN_HOC } from "@/lib/chu/trang-tinh";
 import { mucSoTrang } from "@/lib/so-trang";
 import { thongTinChuyenGia } from "@/lib/chuyen-gia-may-chu";
 import { CHU_DE, dsCumTru, mucLuc } from "@/lib/kien-thuc";
 import { AnhCmsHoac } from "@/components/cms/AnhCmsHoac";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { banAnh, duongTheo } from "@/lib/duong-en";
+import { CUM_EN } from "@/lib/so-trang-en";
+import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
 
 const DUONG = "/huyen-hoc";
 // Chữ SEO / H1 / lời dẫn mặc định một nguồn ở sổ trang (lib/so-trang.ts) — đọc lúc chạy, không lúc nạp module.
 const macDinh = () => mucSoTrang(DUONG)!.mac_dinh;
 
 export async function generateMetadata(): Promise<Metadata> {
+  if ((await ngonNguMayChu()).ngonNgu === "en") {
+    return metaEn({
+      title: "Chinese Metaphysics & Western Self-Understanding Systems — Hieuban",
+      description: "Compare BaZi, Zi Wei Dou Shu, Feng Shui, I Ching, Face Reading, Numerology, Tarot, and Western Astrology in one profile — sources, differences, and free tools.",
+      path: "/en/chinese-metaphysics",
+      vi: DUONG,
+    });
+  }
   const md = macDinh();
-  return apDungSeo(metaTrang({ tieuDe: md.tieu_de_seo!, moTa: md.mo_ta_seo!, duong: DUONG, md: `${DUONG}.md` }), await layNoiDungTrang(DUONG));
+  return kemHreflang(apDungSeo(metaTrang({ tieuDe: md.tieu_de_seo!, moTa: md.mo_ta_seo!, duong: DUONG, md: `${DUONG}.md` }), await layNoiDungTrang(DUONG)), DUONG);
 }
 
 // Biểu tượng theo vị trí: câu băn khoăn (HOI_HH) và công cụ lịch & tuổi (lichHH) — đích + chữ ở lib/huyen-hoc.ts / bảng chữ.
@@ -45,22 +57,36 @@ const ICON_LICH: LucideIcon[] = [Sun, CalendarCheck, Home, DoorOpen, Sparkles, C
 const CACH: LucideIcon[] = [ListOrdered, BookOpen, MoonStar];   // SO_CACH_HH lớp
 
 export default async function HuyenHoc() {
-  const [nd, ds, chuyenGia] = await Promise.all([layNoiDungTrang(DUONG), mucLuc(), thongTinChuyenGia()]);
-  const c = taoChu(CHU_HUYEN_HOC, nd.chu);
+  const { ngonNgu } = await ngonNguMayChu();
+  const en = ngonNgu === "en";
+  const dg = (d: string) => duongTheo(ngonNgu, d);
+  const [nd, ds, chuyenGia] = await Promise.all([
+    en ? Promise.resolve(null) : layNoiDungTrang(DUONG),
+    mucLuc(),
+    en ? Promise.resolve({ bat: false }) : thongTinChuyenGia(),
+  ]);
+  const c = taoChu(CHU_HUYEN_HOC, nd?.chu, ngonNgu);
   const MD = macDinh();
   const nam = namNayVn();
+  const mangHien = en ? MANG_HH.filter((m) => banAnh(m.href) !== null) : MANG_HH;
   // TM-1: đủ mọi cụm của mảng (trước cắt còn 4 → mất Nợ nghiệp, Số kép, Lá số mẫu…; trùng đường dẫn thì bỏ bản sau).
-  const cum = Object.fromEntries(MANG_HH.map((m) => [m.khoa, [...dsCumTru(m.href), ...(TRA_CUU_THEM[m.khoa] ?? [])]
-    .filter((x, i, tat) => tat.findIndex((y) => y.duong === x.duong) === i)]));
-  const dau = await layDauNhieuTrang(Object.values(cum).flat().map((x) => x.duong));
+  const cum = Object.fromEntries(mangHien.map((m) => [m.khoa, [...dsCumTru(m.href), ...(TRA_CUU_THEM[m.khoa] ?? [])]
+    .filter((x, i, tat) => tat.findIndex((y) => y.duong === x.duong) === i)
+    .filter((x) => !en || banAnh(x.duong) !== null)]));
+  const dau = en ? {} : await layDauNhieuTrang(Object.values(cum).flat().map((x) => x.duong));
   const soBai = (khoa: string | null) => (khoa ? ds.filter((t) => t.loai === CHU_DE[khoa]!.loai).length : 0);
   const hoiDap = Array.from({ length: SO_HOI_DAP_HUYEN_HOC }, (_, i) => ({ hoi: c(`hoi_dap.hoi_${i + 1}`), dap: c(`hoi_dap.dap_${i + 1}`) }));
-  const h1 = boNhan(nd.dau.h1 ?? MD.h1!);   // JSON-LD: chữ thuần, bỏ dấu nhấn *…* của CMS
+  const h1 = en ? "Chinese metaphysics & self-understanding — eight lenses" : boNhan(nd?.dau.h1 ?? MD.h1!);
   const lich = lichHH(nam);
 
   return (
     <>
-      <JsonLd data={goiLd(
+      <JsonLd data={en ? goiLd(
+        { "@type": "CollectionPage", "@id": `${urlDayDu("/en/chinese-metaphysics")}#trang`, url: urlDayDu("/en/chinese-metaphysics"), name: h1, headline: h1,
+          inLanguage: "en-US", isPartOf: { "@id": `${siteUrl()}/#website` }, publisher: { "@id": `${siteUrl()}/#to-chuc` }, isAccessibleForFree: true },
+        ldDuongDanEn([{ ten: "Chinese Metaphysics", duong: "/en/chinese-metaphysics" }]),
+        ldHoiDap(hoiDap),
+      ) : goiLd(
         // AIO/GEO: CollectionPage nối tổ chức (publisher), ảnh đại diện, bản Markdown; ItemList = mọi công cụ con của hub.
         { "@type": "CollectionPage", "@id": `${urlDayDu(DUONG)}#trang`, url: urlDayDu(DUONG), name: h1, headline: h1,
           description: MD.mo_ta_seo, inLanguage: "vi-VN", isPartOf: { "@id": `${siteUrl()}/#website` },
@@ -77,17 +103,25 @@ export default async function HuyenHoc() {
       )} />
     {/* JSON-LD đứng NGOÀI lưới space-y (thẻ <script> là phần tử con → đẩy đầu trang xuống thêm một khoảng). */}
     <div className="space-y-16 md:space-y-24">
-      {/* Đầu trang: chữ + hai nút bên trái, hình sáu mảng bên phải (≥ lg). Điện thoại: chữ → nút → hình nhỏ. */}
+      {/* Đầu trang: chữ + hai nút bên trái, hình các mảng bên phải (≥ lg). */}
       <section className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-10" data-testid="hero-huyen-hoc">
         <div>
           <p className="eyebrow flex items-center gap-2"><Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden /> {c("dau.nhan_tren")}</p>
           <h1 className="mt-3 text-4xl leading-[1.1] sm:text-5xl lg:text-[3.4rem]">
-            {nd.dau.h1 && nd.dau.h1 !== MD.h1
-              ? <ChuNhan chu={nd.dau.h1} lopNhan="text-gradient-gold italic" />
-              : <><span className="text-gradient-gold italic">Huyền học</span> — chín cách nhìn lại mình</>}
+            {en
+              ? <><span className="text-gradient-gold italic">Metaphysics</span> — eight lenses for self-understanding</>
+              : nd?.dau.h1 && nd.dau.h1 !== MD.h1
+                ? <ChuNhan chu={nd.dau.h1} lopNhan="text-gradient-gold italic" />
+                : <><span className="text-gradient-gold italic">Huyền học</span> — chín cách nhìn lại mình</>}
           </h1>
-          <LoiDanCms nd={nd} className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">{MD.loi_dan}</LoiDanCms>
-          <ul className="mt-5 hidden flex-wrap gap-2 text-sm text-fg-muted sm:flex" aria-label="Điểm khác biệt">
+          {en ? (
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">
+              BaZi, Zi Wei Dou Shu, Feng Shui, I Ching, Face Reading, Numerology, Tarot, and Western Astrology in one private profile — transparent calculations, named classical sources, and reflection questions instead of verdicts.
+            </p>
+          ) : (
+            <LoiDanCms nd={nd!} className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">{MD.loi_dan}</LoiDanCms>
+          )}
+          <ul className="mt-5 hidden flex-wrap gap-2 text-sm text-fg-muted sm:flex" aria-label={en ? "Key principles" : "Điểm khác biệt"}>
             {([[Check, "text-jade", 1], [Check, "text-gold", 2], [Check, "text-moon", 3]] as const).map(([Icon, mau, i]) => (
               <li key={i} className="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-surface/50 px-3 py-1 backdrop-blur">
                 <Icon className={`size-3.5 ${mau}`} aria-hidden />{c(`dau.chip_${i}`)}
@@ -95,7 +129,7 @@ export default async function HuyenHoc() {
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link href="/than-so">{c("dau.nut_chinh")} <ArrowRight aria-hidden /></Link></Button>
+            <Button asChild size="lg"><Link href={dg("/than-so")}>{c("dau.nut_chinh")} <ArrowRight aria-hidden /></Link></Button>
             <Button asChild size="lg" variant="secondary"><Link href="#ban-can-gi">{c("dau.nut_phu")}</Link></Button>
           </div>
           <DongHoSo chao={c("ho_so.chao")} thieu={c("ho_so.thieu")} />
@@ -106,7 +140,7 @@ export default async function HuyenHoc() {
         </div>
       </section>
 
-      <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" />
+      {nd && <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" />}
 
       {/* Chọn theo câu hỏi: người mới không cần biết tên môn, chỉ cần biết mình đang băn khoăn gì. */}
       <section aria-labelledby="ban-can-gi" className="scroll-mt-24">
@@ -114,7 +148,7 @@ export default async function HuyenHoc() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="chon-theo-cau-hoi">
           {HOI_HH.map((href, i) => { const Icon = ICON_HOI[i]!; return (
             <li key={i}>
-              <Link href={href} className="glass group flex h-full items-center gap-4 rounded-2xl p-4 hover:border-gold/50 sm:p-5">
+              <Link href={dg(href)} className="glass group flex h-full items-center gap-4 rounded-2xl p-4 hover:border-gold/50 sm:p-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/40 bg-gold/10 text-gold"><Icon className="size-5" aria-hidden /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-balance font-serif text-lg leading-snug text-fg">{c(`hoi.cau_${i + 1}`)}</span>
@@ -127,19 +161,18 @@ export default async function HuyenHoc() {
         </ul>
       </section>
 
-      {/* Năm thẻ mảng: câu hỏi gốc, lời đời thường, ba điều nhận được, cần gì (đổi theo hồ sơ trên máy), nút, cụm tra cứu.
-          Cả thẻ bấm được nhờ link nút phủ kín thẻ (after:inset-0); link tra cứu nằm trên lớp đó (z-10). */}
+      {/* Thẻ mảng */}
       <section aria-labelledby="nam-mang">
         <TieuDeMuc id="nam-mang" nho={c("mang.nho")} lon={c("mang.lon")} />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-          {MANG_HH.map(({ khoa, href, kieu, han, lop }) => (
+          {mangHien.map(({ khoa, href, kieu, han, lop }) => (
             <article key={khoa} data-testid={`the-mang-${khoa}`}
               className={`glass group relative flex flex-col overflow-hidden rounded-2xl p-5 transition-colors hover:border-gold/50 sm:p-6 ${lop}`}>
               <span aria-hidden className="pointer-events-none absolute right-4 top-16 select-none text-[5.5rem] leading-none text-gold/[0.05] sm:text-[6.5rem]"
                 lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</span>
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-20 w-28 shrink-0 place-items-center rounded-2xl border border-gold/25 bg-gradient-to-br from-gold/15 via-surface/40 to-transparent">
-                  <AnhCmsHoac anh={nd.hinh[`the.${khoa}`]} co="nho" className="h-14 w-auto object-contain">
+                  <AnhCmsHoac anh={nd?.hinh[`the.${khoa}`]} co="nho" className="h-14 w-auto object-contain">
                     <HinhMang kieu={kieu} className="h-14 transition-transform duration-300 group-hover:scale-110" />
                   </AnhCmsHoac>
                 </span>
@@ -153,9 +186,8 @@ export default async function HuyenHoc() {
                   <li key={i} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-jade" aria-hidden />{c(`the.${khoa}_nhan_${i}`)}</li>
                 ))}
               </ul>
-              {/* Nút + cụm tra cứu cùng dính đáy (mt-auto) → nút các thẻ cùng hàng thẳng hàng. */}
               <div className="mt-auto pt-5">
-                <Link href={href} className="inline-flex min-h-11 w-fit items-center gap-1.5 font-medium text-gold after:absolute after:inset-0 after:rounded-2xl after:content-['']
+                <Link href={dg(href)} className="inline-flex min-h-11 w-fit items-center gap-1.5 font-medium text-gold after:absolute after:inset-0 after:rounded-2xl after:content-['']
                   focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold">
                   {c(`the.${khoa}_nut`)} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
@@ -164,10 +196,13 @@ export default async function HuyenHoc() {
                     <span className="text-fg-faint">{c("the.kien_thuc")}</span>
                     {cum[khoa]!.map((x) => {
                       const n = soBai(x.khoa);
+                      const nhanCum = en
+                        ? ((x as { en?: string }).en ?? CUM_EN[x.duong]?.ten ?? (x.duong === "/phong-thuy/huong-xau-nam" ? "Annual afflictions" : x.ten))
+                        : (dau[x.duong]?.ten ?? x.ten);
                       return (
-                        <Link key={x.duong} href={x.duong}
+                        <Link key={x.duong} href={dg(x.duong)}
                           className="vung-cham rounded-full border border-line/70 bg-bg/40 px-2.5 py-1 text-fg-muted transition-colors hover:border-gold/50 hover:text-gold">
-                          {dau[x.duong]?.ten ?? x.ten}{n ? <span className="text-fg-faint"> · {n}</span> : null}
+                          {nhanCum}{n ? <span className="text-fg-faint"> · {n}</span> : null}
                         </Link>
                       );
                     })}
@@ -179,15 +214,15 @@ export default async function HuyenHoc() {
         </div>
       </section>
 
-      <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" />
+      {nd && <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" />}
 
-      {/* Công cụ theo lịch & tuổi dân gian — đều là con của hub này ở breadcrumb. */}
+      {/* Công cụ theo lịch & tuổi dân gian */}
       <section aria-labelledby="lich-tuoi">
         <TieuDeMuc id="lich-tuoi" nho={c("lich.nho")} lon={c("lich.lon")} />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="cong-cu-lich">
           {lich.map((href, i) => { const Icon = ICON_LICH[i]!; return (
             <li key={href}>
-              <Link href={href} className="glass group flex h-full items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
+              <Link href={dg(href)} className="glass group flex h-full items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
                 <Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-base leading-snug text-fg sm:text-lg">{c(`lich.ten_${i + 1}`, { nam: String(nam) })}</span>
@@ -200,7 +235,7 @@ export default async function HuyenHoc() {
         </ul>
       </section>
 
-      {/* CD-1: chân dung tổng hợp — ba môn phương Đông đặt cạnh nhau theo mảng đời (engine chỉ đọc mức đã chấm). */}
+      {/* CD-1: chân dung tổng hợp */}
       <section aria-labelledby="chan-dung" data-testid="khoi-chan-dung"
         className="relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-gold/[0.08] via-surface/70 to-bg/40 p-6 sm:p-8">
         <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-gold/10 blur-3xl" aria-hidden />
@@ -209,10 +244,13 @@ export default async function HuyenHoc() {
             <p className="eyebrow text-gold">{c("chan_dung.nho")}</p>
             <h2 id="chan-dung" className="mt-2 text-3xl">{c("chan_dung.lon")}</h2>
             <p className="mt-3 max-w-2xl text-fg-muted">{c("chan_dung.mo")}</p>
-            <div className="mt-5"><Button asChild size="lg"><Link href="/chan-dung">{c("chan_dung.nut")} <ArrowRight aria-hidden /></Link></Button></div>
+            <div className="mt-5"><Button asChild size="lg"><Link href={dg("/chan-dung")}>{c("chan_dung.nut")} <ArrowRight aria-hidden /></Link></Button></div>
           </div>
-          <ul className="grid grid-cols-3 gap-2 text-center text-sm" aria-label="Ba cách nhìn">
-            {([["tu-vi", "Tử vi", "hoàn cảnh quanh bạn"], ["bat-tu", "Bát tự", "sức của chính bạn"], ["nhan-tuong", "Nhân tướng", "điều bạn đang thấy"]] as const).map(([k, ten, mo]) => (
+          <ul className="grid grid-cols-3 gap-2 text-center text-sm" aria-label={en ? "Three perspectives" : "Ba cách nhìn"}>
+            {(en
+              ? [["tu-vi", "Zi Wei", "environment around you"], ["bat-tu", "BaZi", "your internal elements"], ["nhan-tuong", "Face Reading", "what shows in the mirror"]] as const
+              : [["tu-vi", "Tử vi", "hoàn cảnh quanh bạn"], ["bat-tu", "Bát tự", "sức của chính bạn"], ["nhan-tuong", "Nhân tướng", "điều bạn đang thấy"]] as const
+            ).map(([k, ten, mo]) => (
               <li key={k} className="glass rounded-2xl p-3">
                 <HinhMang kieu={k} className="mx-auto h-9" />
                 <span className="mt-2 block font-serif text-base text-fg">{ten}</span>
@@ -223,39 +261,41 @@ export default async function HuyenHoc() {
         </div>
       </section>
 
-      {/* CV-3: hai trang trước đây không có lối vào nào ngoài đường dẫn trực tiếp: Cố vấn quyết định và Chiêm tinh. */}
+      {/* CV-3: hai lối khác */}
       <section aria-label={c("them.nho")} data-testid="khoi-hai-loi-khac">
         <p className="eyebrow">{c("them.nho")}</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <Link href="/co-van" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50" data-testid="the-co-van">
+          <Link href={dg("/co-van")} className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50" data-testid="the-co-van">
             <Target className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
             <span><b className="text-fg">{c("them.cv_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("them.cv_mo")}</span></span>
           </Link>
-          <Link href="/chiem-tinh" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50" data-testid="the-chiem-tinh">
+          <Link href={dg(en ? "/co-van-kinh-doanh" : "/chiem-tinh")} className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50" data-testid="the-chiem-tinh">
             <Star className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
             <span><b className="text-fg">{c("them.ct_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("them.ct_mo")}</span></span>
           </Link>
         </div>
       </section>
 
-      {/* RS-2: lối vào hai trang trả phí trước đây chỉ tới được từ Nạp Sao / Tài khoản. Hỏi chuyên gia chỉ hiện khi đang mở. */}
-      <section aria-label={c("sau_hon.nho")} data-testid="khoi-sau-hon">
-        <p className="eyebrow">{c("sau_hon.nho")}</p>
-        <div className={`mt-3 grid gap-3 ${chuyenGia.bat ? "sm:grid-cols-2" : ""}`}>
-          <Link href="/goi-xem" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
-            <Sparkles className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
-            <span><b className="text-fg">{c("sau_hon.goi_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("sau_hon.goi_mo")}</span></span>
-          </Link>
-          {chuyenGia.bat && (
-            <Link href="/hoi-chuyen-gia" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
-              <MessageCircleQuestion className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
-              <span><b className="text-fg">{c("sau_hon.cg_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("sau_hon.cg_mo")}</span></span>
+      {/* RS-2: lối vào hai trang trả phí — chỉ hiện ở bản Việt */}
+      {!en && (
+        <section aria-label={c("sau_hon.nho")} data-testid="khoi-sau-hon">
+          <p className="eyebrow">{c("sau_hon.nho")}</p>
+          <div className={`mt-3 grid gap-3 ${chuyenGia.bat ? "sm:grid-cols-2" : ""}`}>
+            <Link href="/goi-xem" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
+              <Sparkles className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
+              <span><b className="text-fg">{c("sau_hon.goi_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("sau_hon.goi_mo")}</span></span>
             </Link>
-          )}
-        </div>
-      </section>
+            {chuyenGia.bat && (
+              <Link href="/hoi-chuyen-gia" className="glass group flex items-start gap-3 rounded-2xl p-4 hover:border-gold/50">
+                <MessageCircleQuestion className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
+                <span><b className="text-fg">{c("sau_hon.cg_ten")}</b><span className="mt-1 block text-sm text-fg-muted">{c("sau_hon.cg_mo")}</span></span>
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
 
-      {/* Bảng so sánh: máy tính là bảng 4 cột; điện thoại mỗi hàng thành một thẻ (nhãn cột hiện bằng data-nhan). */}
+      {/* Bảng so sánh */}
       <section aria-labelledby="so-sanh">
         <TieuDeMuc id="so-sanh" nho={c("so_sanh.nho")} lon={c("so_sanh.lon")} />
         <div className="glass overflow-hidden rounded-2xl">
@@ -264,10 +304,10 @@ export default async function HuyenHoc() {
               <tr>{[1, 2, 3, 4].map((i) => <th key={i} scope="col" className="px-5 py-3 font-semibold">{c(`so_sanh.cot_${i}`)}</th>)}</tr>
             </thead>
             <tbody>
-              {MANG_HH.map(({ khoa, href, kieu }) => (
+              {mangHien.map(({ khoa, href, kieu }) => (
                 <tr key={khoa} className="block border-b border-line/40 px-5 py-4 last:border-0 md:table-row md:p-0">
                   <th scope="row" className="block pb-2 font-normal md:table-cell md:whitespace-nowrap md:px-5 md:py-4 md:align-top">
-                    <Link href={href} className="inline-flex min-h-11 items-center gap-2 font-serif text-lg text-fg hover:text-gold">
+                    <Link href={dg(href)} className="inline-flex min-h-11 items-center gap-2 font-serif text-lg text-fg hover:text-gold">
                       <HinhMang kieu={kieu} className="h-7" />{c(`the.${khoa}_ten`)}
                     </Link>
                   </th>
@@ -285,7 +325,7 @@ export default async function HuyenHoc() {
         <p className="mt-3 text-sm text-fg-muted">{c("so_sanh.ket")}</p>
       </section>
 
-      {/* Ba lớp tách bạch (Cách tính / Diễn giải / Tự soi — docs/THIET-KE-UI.md). */}
+      {/* Ba lớp tách bạch */}
       <section aria-labelledby="cach-lam">
         <TieuDeMuc id="cach-lam" nho={c("cach.nho")} lon={c("cach.lon")} />
         <ol className="grid gap-4 md:grid-cols-3">
@@ -300,7 +340,7 @@ export default async function HuyenHoc() {
         </ol>
       </section>
 
-      {/* Hỏi đáp: <details> thuần (không JS) — chữ nằm sẵn trong HTML cho máy tìm kiếm; FAQPage ở JSON-LD trên. */}
+      {/* Hỏi đáp */}
       <section aria-labelledby="hoi-dap" className="mx-auto max-w-3xl">
         <h2 id="hoi-dap" className="text-2xl sm:text-3xl">{c("hoi_dap.lon")}</h2>
         <div className="mt-5 divide-y divide-line/50 rounded-2xl border border-line/60">
@@ -317,19 +357,19 @@ export default async function HuyenHoc() {
       </section>
 
       <section className="glass flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <Link href="/kien-thuc" className="group flex items-start gap-3 text-fg-muted hover:text-fg">
+        <Link href={dg("/kien-thuc")} className="group flex items-start gap-3 text-fg-muted hover:text-fg">
           <BookOpen className="mt-0.5 size-6 shrink-0 text-gold" aria-hidden />
-          <span><b className="text-fg">{c("thu_vien.dam")}</b> {c("thu_vien.chu", { n: ds.length ? String(ds.length) : "hàng trăm" })}
+          <span><b className="text-fg">{c("thu_vien.dam")}</b> {c("thu_vien.chu", { n: ds.length ? String(ds.length) : (en ? "hundreds of" : "hàng trăm") })}
             <ArrowRight className="ml-1 inline size-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
         </Link>
         <span className="flex shrink-0 gap-4 text-sm">
-          <Link href="/tu-dien" className="inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline">{c("thu_vien.tu_dien")}</Link>
-          <Link href="/tu-vi/la-so-mau" className="inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline">{c("thu_vien.la_so_mau")}</Link>
+          <Link href={dg("/tu-dien")} className="inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline">{c("thu_vien.tu_dien")}</Link>
+          <Link href={dg("/tu-vi/la-so-mau")} className="inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline">{c("thu_vien.la_so_mau")}</Link>
         </span>
       </section>
 
-      <Suspense fallback={null}><BaiLienQuanMang mang={null} tieuDe="Bài viết mới" boQua={[DUONG]} duong={DUONG} /></Suspense>
-      <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" />
+      {!en && <Suspense fallback={null}><BaiLienQuanMang mang={null} tieuDe="Bài viết mới" boQua={[DUONG]} duong={DUONG} /></Suspense>}
+      {nd && <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" />}
     </div>
     </>
   );

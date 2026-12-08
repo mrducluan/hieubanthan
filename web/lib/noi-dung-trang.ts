@@ -257,7 +257,7 @@ export function banTiengAnh(duong: string): string | undefined {
   return BAN_TIENG_ANH[duong] ?? (cap?.duoi === "" || (cap && DUOI_GIU.has(cap.cap.vi)) ? capHreflang(duong)?.en : undefined);
 }
 /** EN-ALL GĐ 8: cụm có đuôi đường dẫn GIỮ NGUYÊN ở bản Anh (năm, năm sinh, mã nước) → trang con cũng có bản Anh tương đương. */
-const DUOI_GIU = new Set(["/nam", "/xem-sao-han", "/xem-tuoi-lam-nha", "/tuoi-xong-dat", "/phong-thuy/huong-xau-nam", "/sinh-o-nuoc-ngoai"]);
+const DUOI_GIU = new Set(["/nam", "/xem-sao-han", "/xem-tuoi-lam-nha", "/tuoi-xong-dat", "/phong-thuy/huong-xau-nam", "/phong-thuy/huong-hop-tuoi", "/sinh-o-nuoc-ngoai"]);
 
 /** EN-ALL GĐ 8: gắn hreflang hai chiều cho metadata trang dựng thẳng bằng `metaTrang` (không qua `metaMacDinh`) khi trang có
  *  bản Anh đã mở. Không có bản Anh → trả nguyên metadata. */

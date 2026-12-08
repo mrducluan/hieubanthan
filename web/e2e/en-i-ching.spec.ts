@@ -89,7 +89,7 @@ test.describe("/en/i-ching trên trình duyệt", () => {
     await expect(page.getByTestId("ten-que-ban").last()).toContainText("Dui");
     await expect(page.getByTestId("ten-que-ban").last()).toContainText("hexagram 58");
     await expect(page.getByTestId("giai-thich-dong").last()).toContainText("changing lines");
-    await expect(page.getByTestId("mo-chia-se-que")).toHaveCount(0);
+    await expect(page.getByTestId("mo-chia-se-que")).toHaveCount(1);
     const dq = page.getByTestId("doc-que").last();
     await expect(dq).toContainText("Topic:");
     await dq.getByTestId("goc-nhin").getByRole("button").first().click();

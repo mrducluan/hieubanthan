@@ -6,6 +6,8 @@
 // Tôn trọng prefers-reduced-motion: cuộn tức thì, không chuyển động vạch.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronDown, ListTree } from "lucide-react";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { CHU_BLOG_EN } from "@/lib/chu/blog-en";
 import type { MucLuc } from "@/lib/muc-luc";
 import { cn } from "@/lib/utils";
 
@@ -120,8 +122,8 @@ function DaiVach({ muc, viTri, tienDo, className }: { muc: MucLuc[]; viTri: numb
 }
 
 /** Thanh mục lục dính cho màn hình nhỏ: đặt trong cột bài (cột dài bằng bài → dính suốt bài), ngay dưới thanh đầu trang. */
-function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }: {
-  muc: MucLuc[]; tieuDe: string; hoatDong: string | null; tienDo: number; chuaToi: boolean; phut?: number | null;
+function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut, en }: {
+  muc: MucLuc[]; tieuDe: string; hoatDong: string | null; tienDo: number; chuaToi: boolean; phut?: number | null; en: boolean;
 }) {
   const [mo, setMo] = useState(false);
   const [dinh, setDinh] = useState(false);
@@ -129,7 +131,7 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
   const bang = useRef<HTMLOListElement>(null);
   const viTri = Math.max(0, muc.findIndex((m) => m.id === hoatDong));
   // Chưa cuộn tới mục đầu tiên → thanh hiện "Mục lục bài viết" thay vì tên mục.
-  const ten = dauMuc ? "Mục lục bài viết" : muc[viTri]?.text ?? tieuDe;
+  const ten = dauMuc ? (en ? CHU_BLOG_EN.tocTitle : "Mục lục bài viết") : muc[viTri]?.text ?? tieuDe;
   const conPhut = phut && tienDo < 100 ? Math.max(1, Math.round(phut * (100 - tienDo) / 100)) : null;
 
   // Đã dính chưa (để đổi nền đậm + bo góc): đo vị trí so với mốc 64px của thanh đầu trang.
@@ -158,7 +160,7 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
   return (
     <div ref={goc} className="sticky top-16 z-30 -mx-4 mt-6 sm:mx-0 lg:hidden" data-testid="muc-luc-gon" data-mo={mo ? "1" : "0"} data-tien-do={tienDo}>
       <button type="button" onClick={() => setMo((x) => !x)} aria-expanded={mo} aria-controls="muc-luc-gon-bang"
-        aria-label={`Mục lục — đang đọc: ${ten}, đã đọc ${tienDo}%`}
+        aria-label={en ? CHU_BLOG_EN.tocMobileAria(ten, tienDo) : `Mục lục — đang đọc: ${ten}, đã đọc ${tienDo}%`}
         className={cn("relative flex h-12 w-full items-center gap-2.5 border-y px-4 text-left backdrop-blur-lg transition-[background-color,border-color,border-radius] duration-200 sm:rounded-xl sm:border",
           dinh || mo ? "border-line/70 bg-bg/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)]" : "border-line/50 bg-surface/50")}>
         <ListTree className="size-[1.125rem] shrink-0 text-gold" aria-hidden />
@@ -174,13 +176,13 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
         </span>
       </button>
 
-      <div id="muc-luc-gon-bang" role="region" aria-label="Mục lục bài viết" hidden={!mo}
+      <div id="muc-luc-gon-bang" role="region" aria-label={en ? CHU_BLOG_EN.tocAria : "Mục lục bài viết"} hidden={!mo}
         className="absolute inset-x-0 top-full origin-top border-b border-line/70 bg-bg/95 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.75)] backdrop-blur-xl animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none sm:mt-1.5 sm:rounded-xl sm:border">
         <div className="flex items-center justify-between px-4 pb-1 pt-3 text-xs text-fg-faint">
-          <span>{muc.length} mục{conPhut ? ` · còn ~${conPhut} phút` : ""}</span>
+          <span>{en ? `${CHU_BLOG_EN.tocSections(muc.length)}${conPhut ? ` · ${CHU_BLOG_EN.tocRemaining(conPhut)}` : ""}` : `${muc.length} mục${conPhut ? ` · còn ~${conPhut} phút` : ""}`}</span>
           <button type="button" onClick={() => { setMo(false); window.scrollTo({ top: 0, behavior: giamChuyenDong() ? "auto" : "smooth" }); }}
             className="inline-flex min-h-9 items-center gap-1 hover:text-fg">
-            <ArrowUp className="size-3.5" aria-hidden /> Lên đầu bài
+            <ArrowUp className="size-3.5" aria-hidden /> {en ? CHU_BLOG_EN.tocBackToTop : "Lên đầu bài"}
           </button>
         </div>
         <ol ref={bang} className="relative max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain px-2 pb-3">
@@ -227,6 +229,8 @@ export function MucLucBai({ muc, thanId, tieuDe, bien = "canh", phut }: {
   muc: MucLuc[]; /** id phần tử bọc thân bài — để tính % đã đọc */ thanId: string; tieuDe: string; bien?: "canh" | "gon";
   /** số phút đọc cả bài → "còn ~N phút" theo % đã đọc */ phut?: number | null;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const { hoatDong, tienDo, chuaToi } = useTheoDoiDoc(muc, thanId, bien === "gon" ? MOC_GON : MOC_DAU);
   // #neo theo mục đang đọc ở cả điện thoại (thanh địa chỉ đổi theo) — mỗi bản chỉ chạy ở màn hình của nó.
   const dungManHinh = useManHinh(bien);
@@ -250,25 +254,27 @@ export function MucLucBai({ muc, thanId, tieuDe, bien = "canh", phut }: {
 
   if (muc.length === 0) return null;
 
-  if (bien === "gon") return <ThanhMucLucGon muc={muc} tieuDe={tieuDe} hoatDong={hoatDong} tienDo={tienDo} chuaToi={chuaToi} phut={phut} />;
+  if (bien === "gon") return <ThanhMucLucGon muc={muc} tieuDe={tieuDe} hoatDong={hoatDong} tienDo={tienDo} chuaToi={chuaToi} phut={phut} en={en} />;
+
+  const conPhut = phut && tienDo < 100 ? Math.max(1, Math.round(phut * (100 - tienDo) / 100)) : null;
 
   return (
-    <nav aria-label="Mục lục" className="text-sm" data-testid="muc-luc" data-tien-do={tienDo}>
+    <nav aria-label={en ? CHU_BLOG_EN.tocAria : "Mục lục"} className="text-sm" data-testid="muc-luc" data-tien-do={tienDo}>
       <div className="rounded-2xl border border-line/70 bg-surface/50 p-4" data-testid="dang-doc">
         <div className="flex items-center justify-between">
-          <span className="eyebrow">Đang đọc</span>
+          <span className="eyebrow">{en ? CHU_BLOG_EN.tocReading : "Đang đọc"}</span>
           <span className="font-mono text-xs tabular-nums text-gold">
-            {phut && tienDo < 100 ? <span className="mr-2 font-sans text-fg-faint" data-testid="con-phut">còn ~{Math.max(1, Math.round(phut * (100 - tienDo) / 100))} phút</span> : null}
+            {conPhut ? <span className="mr-2 font-sans text-fg-faint" data-testid="con-phut">{en ? CHU_BLOG_EN.tocRemaining(conPhut) : `còn ~${conPhut} phút`}</span> : null}
             <span data-testid="tien-do">{tienDo}%</span>
           </span>
         </div>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-line/70" role="progressbar" aria-label="Đã đọc" aria-valuemin={0} aria-valuemax={100} aria-valuenow={tienDo}>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-line/70" role="progressbar" aria-label={en ? CHU_BLOG_EN.tocProgressAria : "Đã đọc"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={tienDo}>
           <div className="h-full rounded-full bg-gold transition-[width] duration-150 ease-out motion-reduce:transition-none" style={{ width: `${tienDo}%` }} />
         </div>
         <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-fg-muted">{tieuDe}</p>
       </div>
 
-      <p className="eyebrow mt-6 px-1">Mục lục bài viết</p>
+      <p className="eyebrow mt-6 px-1">{en ? CHU_BLOG_EN.tocTitle : "Mục lục bài viết"}</p>
       <div ref={khung} className="relative mt-2.5 max-h-[calc(100vh-19rem)] overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin] [scrollbar-color:rgb(var(--line))_transparent]">
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-line/70" />
         {vach && (
@@ -295,14 +301,14 @@ export function MucLucBai({ muc, thanId, tieuDe, bien = "canh", phut }: {
               i < viTri ? "bg-gold/70" : i === viTri ? "bg-gold" : "bg-line/80")} />
           ))}
         </div>
-        <span className="hidden text-[0.65rem] tracking-wide text-fg-faint xl:inline" title="Phím J: mục sau · K: mục trước">
-          <kbd className="rounded border border-line px-1 font-mono">J</kbd> / <kbd className="rounded border border-line px-1 font-mono">K</kbd> nhảy mục
+        <span className="hidden text-[0.65rem] tracking-wide text-fg-faint xl:inline" title={en ? CHU_BLOG_EN.tocJumpTitle : "Phím J: mục sau · K: mục trước"}>
+          <kbd className="rounded border border-line px-1 font-mono">J</kbd> / <kbd className="rounded border border-line px-1 font-mono">K</kbd> {en ? CHU_BLOG_EN.tocJumpKeys : "nhảy mục"}
         </span>
       </div>
       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: giamChuyenDong() ? "auto" : "smooth" })}
         className={cn("mt-4 inline-flex items-center gap-1.5 px-1 text-xs text-fg-faint transition-opacity hover:text-fg", tienDo < 8 && "pointer-events-none opacity-0")}
         aria-hidden={tienDo < 8} tabIndex={tienDo < 8 ? -1 : 0}>
-        <ArrowUp className="size-3.5" aria-hidden /> Lên đầu bài
+        <ArrowUp className="size-3.5" aria-hidden /> {en ? CHU_BLOG_EN.tocBackToTop : "Lên đầu bài"}
       </button>
     </nav>
   );

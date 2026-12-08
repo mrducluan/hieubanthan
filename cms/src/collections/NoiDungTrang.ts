@@ -17,7 +17,7 @@ import { KHOI_TRANG, truongKieuChu, VI_TRI_KHOI } from "../blocks/trang";
 import { DUONG_TRONG_SITE, truongLienKet } from "../globals/DieuHuong";
 import { chuanHoaDuLieu } from "../kiem-dinh/kiem-dinh";
 import { bangCua, bangHinhCua, chupHinh, locChuCms } from "../lib/chu-trang";
-import { boChuyenHtml } from "../lib/html";
+import { bocTruongHtml, boChuyenHtml } from "../lib/html";
 import { coTrangKb, type NguonKb } from "../lib/kb-trang";
 import { kiemTrang } from "../lib/noi-dung-trang";
 import { regexMau } from "../lib/so-trang";
@@ -161,10 +161,11 @@ export const locHinh: CollectionBeforeChangeHook = async ({ data, originalDoc, r
 const kiemDinh: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (req.context?.boQuaKiemDinh) return data;
   const d = { ...(originalDoc ?? {}), ...data } as Doc;
+  const locale = req?.locale;
   // CTA-2: chữ thẻ "Lối đi tiếp" qua luật ranh giới chung — chặn cả khi lưu nháp (thẻ không có bản nháp riêng ngoài trang).
-  const loiThe = kiemTheLoiDi(((d as { loi_di_tiep?: { ten?: unknown; mo_ta?: unknown }[] }).loi_di_tiep) ?? []);
+  const loiThe = kiemTheLoiDi(((d as { loi_di_tiep?: { ten?: unknown; mo_ta?: unknown }[] }).loi_di_tiep) ?? [], { locale });
   if (loiThe.length) throw new APIError("Chưa lưu được — thẻ Lối đi tiếp: " + loiThe.join(" · "), 400, null, true);
-  const kq = kiemTrang(d, { mucNoiQuyTrinh: d.duong === "/gioi-thieu" || d.nhom === "phap_ly" });
+  const kq = kiemTrang(d, { mucNoiQuyTrinh: d.duong === "/gioi-thieu" || d.nhom === "phap_ly", locale });
   if (xuatBan(data) && kq.chan.length) {
     throw new APIError("Chưa xuất bản được — sửa các lỗi sau: " + kq.chan.map((m) => m.thong_diep).join(" · "), 400, null, true);
   }
@@ -195,7 +196,7 @@ export const tabKhoi = (dieuKien: (d: Partial<Doc>) => boolean, voiCheDo: boolea
   admin: { condition: dieuKien, description: "Banner, video, đoạn văn, nút mời… đặt quanh nội dung trang (mỗi vị trí ≤ 6 khối)." },
   fields: [
     ...VI_TRI_KHOI.map((v): Field => ({
-      name: v.name, label: v.label, type: "blocks", blocks: KHOI_TRANG, maxRows: 6,
+      name: v.name, label: v.label, type: "blocks", blocks: KHOI_TRANG, maxRows: 6, localized: true,
       admin: { initCollapsed: true, condition: (d: Partial<Doc>) => !d?.nhom || cho(v.name)(d) },
     })),
     ...(voiCheDo ? [{
@@ -219,7 +220,7 @@ export const tabChu = {
     condition: (d: Partial<Doc>) => Object.keys(bangCua(d?.mac_dinh)).length > 0,
     description: "Mọi đoạn chữ cố định của trang (nhãn, tiêu đề mục, nút, bảng…). Gõ chữ mới để thay; để trống = chữ gốc.",
   },
-  fields: [{ name: "chu", label: "Chữ trên trang", type: "json", admin: { components: { Field: "/components/ChuTrenTrang#ChuTrenTrang" } } } as Field],
+  fields: [{ name: "chu", label: "Chữ trên trang", type: "json", localized: true, admin: { components: { Field: "/components/ChuTrenTrang#ChuTrenTrang" } } } as Field],
 };
 
 /** ND-7 đợt 2 — tab "Hình trên trang": hiện khi bảng hình của URL (mac_dinh.hinh, từ sổ trang) có khoá. */
@@ -255,7 +256,7 @@ export const NoiDungTrang: CollectionConfig = {
     description: "Mỗi URL của hieuban.com là một dòng (tự đồng bộ). Ô để trống = web hiện chữ đang có trong code. Trang kiến thức: dùng \"Mẫu cụm trang\", hoặc tạo ghi đè cho một URL.",
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
     // ND-6: mở web ở chế độ nháp (cookie phiên, chỉ trình duyệt này) → thấy bản đang soạn trước khi Xuất bản.
-    preview: (doc) => (typeof doc.duong === "string" && DUONG_TRONG_SITE.test(doc.duong) ? linkXemTrang(doc.duong) : null),
+    preview: (doc, { locale }) => (typeof doc.duong === "string" && DUONG_TRONG_SITE.test(doc.duong) ? linkXemTrang(doc.duong, locale) : null),
     components: { beforeListTable: ["/components/DongBoSoTrang#DongBoSoTrang"] },
     pagination: { defaultLimit: 50 },
   },
@@ -320,26 +321,26 @@ export const NoiDungTrang: CollectionConfig = {
         {
           label: "SEO", admin: { condition: cho("seo") },
           fields: [
-            { name: "tieu_de_seo", label: "Tiêu đề SEO", type: "text", maxLength: 70,
+            { name: "tieu_de_seo", label: "Tiêu đề SEO", type: "text", maxLength: 70, localized: true,
               admin: { description: "≤ 70 ký tự (kể cả hậu tố thương hiệu). Để trống = tiêu đề trong code." } },
-            { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, admin: { description: "≤ 160 ký tự. Để trống = mô tả trong code." } },
+            { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, localized: true, admin: { description: "≤ 160 ký tự. Để trống = mô tả trong code." } },
             { name: "anh_chia_se", label: "Ảnh chia sẻ (OG)", type: "upload", relationTo: "media" },
           ],
         },
         {
           label: "Đầu trang", admin: { condition: cho("dau_trang") },
           fields: [
-            { name: "h1", label: "Tiêu đề trang (H1)", type: "text", maxLength: 120 },
-            { name: "loi_dan", label: "Lời dẫn", type: "textarea", maxLength: 400 },
+            { name: "h1", label: "Tiêu đề trang (H1)", type: "text", maxLength: 120, localized: true },
+            { name: "loi_dan", label: "Lời dẫn", type: "textarea", maxLength: 400, localized: true },
             truongKieuChu,
           ],
         },
         {
           label: "Giới thiệu & hỏi đáp", admin: { condition: cho("gioi_thieu"), description: "Phần \"Về công cụ\" cuối trang công cụ (Google + AI đọc được)." },
           fields: [
-            { name: "doan", label: "Đoạn giới thiệu", type: "array", maxRows: 6, labels: { singular: "Đoạn", plural: "Đoạn" },
+            { name: "doan", label: "Đoạn giới thiệu", type: "array", maxRows: 6, localized: true, labels: { singular: "Đoạn", plural: "Đoạn" },
               fields: [{ name: "chu", label: "Đoạn văn", type: "textarea", required: true, maxLength: 800 }] },
-            { name: "hoi_dap", label: "Hỏi đáp (FAQPage)", type: "array", maxRows: 10, labels: { singular: "Câu hỏi", plural: "Câu hỏi" },
+            { name: "hoi_dap", label: "Hỏi đáp (FAQPage)", type: "array", maxRows: 10, localized: true, labels: { singular: "Câu hỏi", plural: "Câu hỏi" },
               fields: [
                 { name: "cau_hoi", label: "Câu hỏi", type: "text", required: true, maxLength: 160 },
                 { name: "tra_loi", label: "Trả lời", type: "textarea", required: true, maxLength: 800 },
@@ -367,13 +368,16 @@ export const NoiDungTrang: CollectionConfig = {
               admin: { initCollapsed: true },
               fields: [
                 { name: "neo", label: "Neo (id, vd quyen)", type: "text", required: true, maxLength: 60 },
-                { name: "tieu_de", label: "Tiêu đề mục (H2)", type: "text", required: true, maxLength: 120 },
-                { name: "noi_dung", label: "Nội dung", type: "richText",
+                { name: "tieu_de", label: "Tiêu đề mục (H2)", type: "text", required: true, maxLength: 120, localized: true },
+                { name: "noi_dung", label: "Nội dung", type: "richText", localized: true,
                   editor: lexicalEditor({ features: ({ rootFeatures }) => [
                     ...rootFeatures.filter((f) => !["relationship", "heading", "link", "checklist", "blocks"].includes(f.key)),   // ảnh (upload) được phép — ND-4/5
                     HeadingFeature({ enabledHeadingSizes: ["h3", "h4"] }), LinkFeature({ enabledCollections: ["bai-viet"] }), FixedToolbarFeature(),
                   ] }) },
-                lexicalHTMLField({ htmlFieldName: "noi_dung_html", lexicalFieldName: "noi_dung", converters: boChuyenHtml }),
+                { ...bocTruongHtml(
+                  lexicalHTMLField({ htmlFieldName: "noi_dung_html", lexicalFieldName: "noi_dung", converters: boChuyenHtml }),
+                  ({ req }) => (req?.locale === "en" ? "en" : "vi"),
+                ), localized: true },
               ],
             },
           ],

@@ -16,10 +16,13 @@ import threading
 from typing import Annotated, Literal
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app import config, giam_sat, gioi_han
+from app import config, giam_sat, gioi_han, loi_http
 from app.cong_khai import PhanHoiCongKhai
 from app.kb import tu_dien
 from app.kb.loi import L
@@ -36,7 +39,7 @@ from app.luangiai import thanso as luangiai_thanso
 from app.luangiai import ban_do_con_so, noi_dau, phai_nao_dung, the_ngay, tong_hop
 from app.luangiai.hop_doi import luan_hop_doi, luan_hop_doi_tu_chi_so
 from app import nhat_ky
-from app.narrative import hoi_van, ngan_sach
+from app.narrative import hoi_van, ngan_sach, phan_loai_en
 from app.battu_api import router as battu_router
 from app.y_dinh_api import router as y_dinh_router
 from app.push_api import router as push_router
@@ -117,6 +120,77 @@ app = FastAPI(
 )
 
 
+_LOI_PYDANTIC_EN: dict[str, str] = {
+    "Tên tối đa 80 ký tự": "Name must be 80 characters or fewer.",
+    "Cần ít nhất một tên không rỗng": "At least one non-empty name is required.",
+    "Khoảng năm không hợp lệ (tối đa 30 năm)": "Invalid year range (maximum 30 years).",
+    "Hai số khởi quẻ cần là số nguyên dương 1–9999.": "The two casting numbers must be positive integers between 1 and 9999.",
+    "mã câu / lựa chọn không hợp lệ": "Invalid question or option code.",
+    "quá nhiều câu trả lời": "Too many answers provided.",
+    "tên chỉ số 3D không hợp lệ": "Invalid 3D landmark name.",
+    "mỗi bên tối đa một ảnh nghiêng": "At most one profile photo per side.",
+    "cần đồng ý xử lý điểm đo gương mặt": "Consent to process facial landmarks is required.",
+    "cần đồng ý xử lý ảnh gương mặt": "Consent to process face photos is required.",
+    "mỗi góc chụp một ảnh": "Only one photo per camera angle is allowed.",
+    "cần một ảnh chính diện": "A front-facing photo is required.",
+    "toạ độ phải trong khoảng 0..1": "Coordinates must be between 0 and 1.",
+    "toạ độ 3D phải là số hữu hạn": "3D coordinates must be finite numbers.",
+    "mã vân không hợp lệ": "Invalid print code.",
+    "phái Tây không nhận vân / cung của sách tướng xưa": "Western palmistry does not accept classical palm mounts or prints.",
+    "cần ít nhất một lựa chọn dáng tay, gò hoặc đường chỉ": "Select at least one hand shape, mount, or palm line.",
+    "dáng tay / gò chỉ có ở phái Tây": "Hand shapes and mounts are only available in the Western system.",
+    "cần ít nhất một vân, một lựa chọn cung hoặc một lựa chọn đường chỉ": "Select at least one print, mount, or palm line.",
+    "cần người dùng đồng ý": "User consent is required.",
+    "cần ít nhất một bàn tay (trai hoặc phai)": "At least one hand (left or right) is required.",
+    "cần birth_date hoặc birth_year": "Either birth_date or birth_year is required.",
+    "Toạ độ không hợp lệ": "Invalid coordinates.",
+    "bac = 'that' cần toa_do để tính độ lệch từ": "True north (bac='that') requires coordinates to calculate magnetic declination.",
+    "cần đúng một trong hai: do_huong hoặc mau": "Provide exactly one of do_huong or mau.",
+    "mau_2 / sai_so chỉ đi cùng mau": "mau_2 and sai_so can only be used together with mau.",
+    "số độ phải trong [0, 360)": "Degree value must be in [0, 360).",
+    "Mỗi ảnh tối đa khoảng 1,2 MB — hãy thu nhỏ ảnh trước khi gửi.": "Each image can be at most ~1.2 MB — please resize before uploading.",
+    "Dữ liệu ảnh không phải base64 hợp lệ (bỏ tiền tố data: nếu có).": "Image data is not valid base64 (strip any data: prefix).",
+    "Tổng dung lượng ảnh quá lớn — gửi tối đa 6 ảnh, mỗi ảnh đã thu nhỏ.": "Total image size is too large — send at most 6 resized images.",
+    "chỉ gửi một trong hai: nam_xay hoặc van_xay": "Provide only one of nam_xay or van_xay.",
+    "cần đúng một trong ba: toa, do hoặc huong_do": "Provide exactly one of toa, do, or huong_do.",
+    "cần nam_xay hoặc van_xay": "Either nam_xay or van_xay is required.",
+    "cần huong_do hoặc huong": "Either huong_do or huong is required.",
+    "mỗi vật cần đúng một trong hai: mau (la bàn) hoặc diem (khung)": "Each item requires exactly one of mau (compass) or diem (floorplan point).",
+    "kich_thuoc / huong_cua chỉ đi với điểm trên khung": "kich_thuoc and huong_cua only apply with floorplan points.",
+    "kích thước phòng phải trong 0,3–200 m": "Room dimensions must be between 0.3 and 200 m.",
+    "điểm phải trong khung 0..1": "Point coordinates must be within 0..1.",
+    "mỗi loại vật chỉ một lần mỗi tầng": "Each item type may appear only once per floor.",
+    "mỗi tầng chỉ một lần": "Each floor may appear only once.",
+    "số độ trục phải trong [0, 360)": "Axis degree value must be in [0, 360).",
+    "có điểm trên khung thì cần kích thước khung": "Floorplan dimensions are required when floorplan points are provided.",
+}
+
+
+def _dich_loi_validation_en(msg: str) -> str:
+    tien_to = "Value error, " if msg.startswith("Value error, ") else ""
+    than = msg[len(tien_to):]
+    if than in _LOI_PYDANTIC_EN:
+        return tien_to + _LOI_PYDANTIC_EN[than]
+    if any(ord(c) > 127 for c in than):
+        return tien_to + loi_http.chi_tiet("du_lieu_khong_hop_le", "Dữ liệu đầu vào không hợp lệ.")
+    return msg
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    if ngon_ngu.la_viet():
+        return await request_validation_exception_handler(request, exc)
+    errs = []
+    for e in exc.errors():
+        x = dict(e)
+        if isinstance(x.get("msg"), str):
+            x["msg"] = _dich_loi_validation_en(x["msg"])
+        if isinstance(x.get("ctx"), dict) and "error" in x["ctx"]:
+            x["ctx"] = {**x["ctx"], "error": _dich_loi_validation_en(str(x["ctx"]["error"]))}
+        errs.append(x)
+    return JSONResponse(status_code=422, content={"detail": jsonable_encoder(errs)})
+
+
 # --------------------------------------------------------------------------- #
 # Xác thực service-to-service: chỉ web (biết khoá) mới gọi được engine.
 # TẮT HOÀN TOÀN khi ENGINE_API_KEY không set → dev local và test không đổi.
@@ -127,24 +201,30 @@ app = FastAPI(
 @app.middleware("http")
 async def require_engine_key(request: Request, call_next):
     expected = os.environ.get("ENGINE_API_KEY")
+    _nn_tho = request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu")
     try:
         dai = int(request.headers.get("content-length") or 0)
     except ValueError:
         dai = -1
     tran = _TRAN_THAN.get(request.url.path, _TRAN_THAN_MAC_DINH)
     if dai < 0 or dai > tran:
-        return JSONResponse({"detail": "Dữ liệu gửi lên quá lớn"}, status_code=413)
+        with ngon_ngu.dung(_nn_tho):
+            return JSONResponse({"detail": loi_http.chi_tiet("du_lieu_qua_lon", "Dữ liệu gửi lên quá lớn")}, status_code=413)
     if expected and request.url.path != "/health":
         # SEC-1: so sánh hằng thời gian (không lộ khoá qua thời gian phản hồi).
         if not hmac.compare_digest(request.headers.get("x-engine-key", "").encode(), expected.encode()):
-            return JSONResponse(
-                {"detail": "Thiếu hoặc sai X-Engine-Key"}, status_code=401
-            )
+            with ngon_ngu.dung(_nn_tho):
+                return JSONResponse(
+                    {"detail": loi_http.chi_tiet("sai_khoa_engine", "Thiếu hoặc sai X-Engine-Key")}, status_code=401
+                )
     # RL-1: web chuyển IP người dùng qua `x-nguoi-goi` → băm ngay (hạn mức lượt AI + hạn mức yêu cầu SEC-1).
     ai = ngan_sach.bam(request.headers.get("x-nguoi-goi"))
     if request.url.path.startswith("/v1/") and not gioi_han.xin(ai):
-        return JSONResponse({"detail": "Bạn thao tác quá nhanh — vui lòng chờ một phút rồi thử lại."},
-                            status_code=429, headers={"Retry-After": "60"})
+        with ngon_ngu.dung(_nn_tho):
+            return JSONResponse(
+                {"detail": loi_http.chi_tiet("qua_nhanh", "Bạn thao tác quá nhanh — vui lòng chờ một phút rồi thử lại.")},
+                status_code=429, headers={"Retry-After": "60"},
+            )
     if not request.headers.get("content-length") and request.method in ("POST", "PUT", "PATCH"):
         # EN-1 (sau kiểm khoá + hạn mức — review): gửi "chunked" (không có content-length) lách được trần ở trên → đếm byte thật khi đọc; Starlette giữ lại
         # thân đã đọc cho route phía sau.
@@ -152,7 +232,8 @@ async def require_engine_key(request: Request, call_next):
         async for khuc in request.stream():
             da += len(khuc)
             if da > tran:
-                return JSONResponse({"detail": "Dữ liệu gửi lên quá lớn"}, status_code=413)
+                with ngon_ngu.dung(_nn_tho):
+                    return JSONResponse({"detail": loi_http.chi_tiet("du_lieu_qua_lon", "Dữ liệu gửi lên quá lớn")}, status_code=413)
             phan.append(khuc)
         request._body = b"".join(phan)          # Starlette phát lại thân đã đọc cho route phía sau
     # TP-1: công tắc trường phái theo ngữ cảnh (lịch: Dương Công kỵ) — header `x-<mã>` (web chuyển tiếp) thắng query
@@ -167,13 +248,12 @@ async def require_engine_key(request: Request, call_next):
                 for _m, _t in reversed(tok_tp):
                     truong_phai.bo(_m, _t)
                 from app.kb.loi import L as _Lp  # noqa: PLC0415
-                with ngon_ngu.dung(request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu")):
+                with ngon_ngu.dung(_nn_tho):
                     _thong = _Lp("tp.loi.gia_tri", "Lựa chọn trường phái không hợp lệ: {muc}", muc=_ma)
                 return JSONResponse({"detail": _thong}, status_code=422)
     tok = ngan_sach.NGUOI_GOI.set(ai)
     # QTE-2: ngôn ngữ của lượt gọi — header `x-ngon-ngu` (web gửi) thắng query `?ngon_ngu=`; lạ → "vi". Chỉ lớp CHỮ
     # (kb.nap, kb.ten, lời RULES) đọc; phép tính không đổi theo ngôn ngữ.
-    _nn_tho = request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu")
     tok_nn = ngon_ngu.HIEN_TAI.set(ngon_ngu.chuan(_nn_tho))
     tok_bt = ngon_ngu.BIEN_THE.set(ngon_ngu.bien_the_cua(_nn_tho))   # Ý7: biến thể thị trường (en-us…) nếu có bản phủ
     try:
@@ -246,7 +326,7 @@ def api_kb_trang() -> dict:
 def api_kb_trang_mot(loai: str, slug: str) -> dict:
     t = kb_trang.lay(loai, slug) if loai in kb_trang.LOAI else None
     if t is None:
-        raise HTTPException(status_code=404, detail="Không có trang này")
+        raise loi_http.loi(404, "khong_co_trang", "Không có trang này")
     return t
 
 
@@ -255,7 +335,7 @@ def api_chuyen_gia(slug: str) -> dict:
     """EEAT-1 — số trang chuyên gia làm chủ biên / tác giả / đã thẩm định (cho trang /tac-gia/{slug})."""
     hs = kb_tham_dinh.ho_so(slug)
     if hs is None:
-        raise HTTPException(status_code=404, detail="Không có chuyên gia này")
+        raise loi_http.loi(404, "khong_co_chuyen_gia", "Không có chuyên gia này")
     return {"engine_version": ENGINE_VERSION, **hs}
 
 
@@ -291,8 +371,8 @@ class ThanSoInput(BaseModel):
         try:
             _dt.date(self.nam, self.thang, self.ngay)
         except ValueError:
-            raise HTTPException(422, detail=f"Ngày không tồn tại: "
-                                            f"{self.ngay:02d}/{self.thang:02d}/{self.nam}")
+            raise loi_http.loi(422, "ngay_khong_ton_tai_ct", "Ngày không tồn tại: {ngay:02d}/{thang:02d}/{nam}",
+                               ngay=self.ngay, thang=self.thang, nam=self.nam)
 
 
 @app.post("/v1/thanso/do-nhay")
@@ -354,7 +434,7 @@ def api_chaldea(inp: ThanSoInput) -> dict:
 def api_phillips(inp: ThanSoInput) -> dict:
     """Đợt 2A — thần số phái David A. Phillips: 11 Số Chủ Đạo (2–11 & 22/4), 4 Đỉnh Kim Tự Tháp,
     biểu đồ ngày sinh và đối chiếu nhanh với phái Pitago. Không lưu."""
-    from app.calc import thanso_phillips as tp
+    from app.luangiai import thanso_phillips_luan as tp
     inp.kiem_tra_ngay()
     return {"engine_version": ENGINE_VERSION, **tp.luan_phillips(inp.ho_ten, inp.ngay, inp.thang, inp.nam,
                                                                   inp.quy_uoc_duong_doi)}
@@ -407,7 +487,7 @@ def api_the_ngay(inp: TheNgayInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày không tồn tại")
+        raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     return {"engine_version": ENGINE_VERSION,
             **the_ngay.the_ngay(inp.ho_ten, inp.ngay, inp.thang, inp.nam, inp.ngay_xem or _hom_nay_vn(),
                                 inp.quy_uoc_duong_doi)}
@@ -549,7 +629,7 @@ def api_goi_y_dau(mang: str) -> dict:
 
 
 @app.post("/v1/thanso/hoi")
-def api_hoi(inp: HoiInput, background: BackgroundTasks) -> dict:
+def api_hoi(inp: HoiInput, background: BackgroundTasks, request: Request) -> dict:
     """Q&A v2 — phân loại câu hỏi (RULES) → gói bằng chứng từ KB → diễn đạt.
 
     Chạy được KHÔNG cần LLM (template). Có key OpenRouter thì LLM chỉ diễn đạt
@@ -562,7 +642,7 @@ def api_hoi(inp: HoiInput, background: BackgroundTasks) -> dict:
         try:
             _dt.date(inp.nguoi_kia.nam, inp.nguoi_kia.thang, inp.nguoi_kia.ngay)
         except ValueError:
-            raise HTTPException(422, detail="Ngày sinh người thứ hai không tồn tại")
+            raise loi_http.loi(422, "ngay_sinh_nguoi_hai", "Ngày sinh người thứ hai không tồn tại")
         kia = inp.nguoi_kia.model_dump()
     nguoi = {"ho_ten": inp.ho_ten, "ngay": inp.ngay, "thang": inp.thang, "nam": inp.nam,
              "quy_uoc": inp.quy_uoc_duong_doi}
@@ -570,7 +650,8 @@ def api_hoi(inp: HoiInput, background: BackgroundTasks) -> dict:
         # EN-ALL GĐ 7 (nhóm H): tiếng Anh → cùng bộ phân loại + gói bằng chứng bản Việt, lời theo ngôn ngữ (hoi_en);
         # từ điển / câu liên quan là chữ Việt nên để trống.
         from app.luangiai import hoi_en  # noqa: PLC0415
-        kq = hoi_en.tra_loi(inp.cau_hoi.strip(), nguoi, inp.ngay_xem, kia, phai=inp.phai)
+        with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "thanso", request.headers.get("x-phan-loai-ai") == "1"):
+            kq = hoi_en.tra_loi(inp.cau_hoi.strip(), nguoi, inp.ngay_xem, kia, phai=inp.phai)
         background.add_task(nhat_ky.ghi, inp.cau_hoi, kq)
         return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": [], "cau_lien_quan": []}
     kq = hoi_van.tra_loi(inp.cau_hoi.strip(), nguoi, kia, inp.ngay_xem, phai=inp.phai)
@@ -585,13 +666,13 @@ def api_so(so: int) -> dict:
     + năm cá nhân (số 1–9). Chỉ tra KB, không nhận dữ liệu cá nhân."""
     from app.kb import thanso_v2 as kb2  # noqa: PLC0415
     if so not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33):
-        raise HTTPException(404, detail="Không có số này")
+        raise loi_http.loi(404, "khong_co_so", "Không có số này")
     m = luangiai_thanso._nghia_cua(so)
     if not m:
-        raise HTTPException(404, detail="Chưa có nghĩa cho số này")
+        raise loi_http.loi(404, "chua_co_nghia_so", "Chưa có nghĩa cho số này")
     cd = kb2.chan_dung(so) or {}
     from app.kb import ngay_cap_nhat as _ncn  # noqa: PLC0415
-    dang, sua = _ncn.ngay("en_so", str(so), _ncn.CAP_NHAT_EN)
+    dang, sua = (_ncn.CAP_NHAT_EN, _ncn.CAP_NHAT_EN) if ngon_ngu.la_viet() else _ncn.ngay("en_so", str(so), _ncn.CAP_NHAT_EN)
     return {"engine_version": ENGINE_VERSION, "so": so, "ngay_dang": dang, "cap_nhat": sua, "nghia": m,
             "chan_dung": {k: cd.get(k) for k in ("tong_quan", "tinh_cam", "cong_viec", "bien_co")},
             "ten_mat": kb2.ten_mat_chan_dung(),
@@ -632,7 +713,7 @@ def api_hop_doi(inp: HopDoiInput) -> dict:
         try:
             _dt.date(n.nam, n.thang, n.ngay)
         except ValueError:
-            raise HTTPException(422, detail="Ngày sinh không tồn tại")
+            raise loi_http.loi(422, "ngay_sinh_khong_ton_tai", "Ngày sinh không tồn tại")
     return luan_hop_doi(inp.a.model_dump(), inp.b.model_dump(), inp.quan_he, quy_uoc=inp.quy_uoc_duong_doi)
 
 
@@ -675,11 +756,11 @@ def api_doi_chieu_nam(inp: DoiChieuNamInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày sinh không tồn tại")
+        raise loi_http.loi(422, "ngay_sinh_khong_ton_tai", "Ngày sinh không tồn tại")
     ra = []
     for n in inp.cac_nam:
         if n < inp.nam or n > inp.nam + 120:
-            raise HTTPException(422, detail=f"Năm {n} nằm ngoài đời người này")
+            raise loi_http.loi(422, "nam_ngoai_doi", "Năm {nam} nằm ngoài đời người này", nam=n)
         r = thanso_dong_doi.doi_chieu_nam(inp.ngay, inp.thang, inp.nam, n)
         ra.append({**r,
                    "nghia_nam": kb_store.nghia_nam_ca_nhan(r["nam_ca_nhan"]),
@@ -728,7 +809,7 @@ def api_hom_nay(inp: HomNayInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày không tồn tại")
+        raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     ngay_xem = inp.ngay_xem or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
     return {"engine_version": ENGINE_VERSION, **hom_nay.the_hom_nay(inp.ngay, inp.thang, inp.nam, ngay_xem,
                                                                           inp.y_dinh, inp.du_dinh)}
@@ -750,7 +831,7 @@ def api_tuan(inp: TuanInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày không tồn tại")
+        raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     return {"engine_version": ENGINE_VERSION, **tuan_hai_nguoi.tuan(inp.ngay, inp.thang, inp.nam, inp.ngay_xem or config.hom_nay_vn(), inp.gioi_tinh)}
 
 
@@ -780,7 +861,7 @@ def api_hom_nay_hai(inp: HomNayHaiInput) -> dict:
                                       quan_he=inp.quan_he, kia_lich=inp.kia_lich, kia_nam=inp.kia_nam, kia_nhuan=inp.kia_nhuan,
                                       kia_vung=inp.kia_vung, kia_lich_am=inp.kia_lich_am)
     except ValueError:
-        raise HTTPException(422, detail="Ngày sinh không hợp lệ")
+        raise loi_http.loi(422, "ngay_sinh_khong_hop_le", "Ngày sinh không hợp lệ")
     return {"engine_version": ENGINE_VERSION, **kq}
 
 
@@ -797,7 +878,7 @@ def api_nhip(inp: NhipInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày không tồn tại")
+        raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     ngay_xem = inp.ngay_xem or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
     return {"engine_version": ENGINE_VERSION, **nhip.nhip_ca_nhan(inp.ngay, inp.thang, inp.nam, ngay_xem)}
 
@@ -808,7 +889,7 @@ def api_chu_ky(inp: ChuKyInput) -> dict:
     try:
         _dt.date(inp.nam, inp.thang, inp.ngay)
     except ValueError:
-        raise HTTPException(422, detail="Ngày không tồn tại")
+        raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     dd = thanso.duong_doi(inp.ngay, inp.thang, inp.nam, inp.quy_uoc_duong_doi)
     return {
         "engine_version": ENGINE_VERSION,
@@ -850,7 +931,7 @@ def api_timebase(inp: TimebaseInput) -> dict:
     try:
         clock_dt = _dt.datetime(inp.nam, inp.thang, inp.ngay, inp.gio, inp.phut)
     except ValueError:
-        raise HTTPException(422, detail="Ngày giờ không tồn tại")
+        raise loi_http.loi(422, "ngay_gio_khong_ton_tai", "Ngày giờ không tồn tại")
 
     kq = timebase.to_calendar_time(clock_dt, inp.vung)
 

@@ -62,7 +62,7 @@
   "lop_thanso": "Numerology",
   "lop_battu": "BaZi",
   "bt_muc": {
-    "thuan": "BaZi: month {cc} is favourable under both useful-element methods.",
+    "thuan": "BaZi: month {cc} is favorable under both useful-element methods.",
     "can_bang": "BaZi: month {cc} is balanced (the two methods do not lean the same way strongly).",
     "can_chu_dong": "BaZi: month {cc} needs care under both useful-element methods."
   },

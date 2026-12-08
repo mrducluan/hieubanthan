@@ -105,11 +105,16 @@ def test_hang_rao_an_toan_gio_tam_nguoi_than_tre_vi_thanh_nien_va_ban_anh():
     d_hai = _CLIENT.post("/v1/tuvi/hoi", json={"cau_hoi": "Tôi hợp tác làm ăn với tuổi Ngọ được không?", "la_so": _LA_SO_IN, "ngay_xem": _NGAY_XEM.isoformat()}).json()
     assert "luan_hoi" not in d_hai
 
-    # 5. Bản tiếng Anh -> không sinh trường luan_hoi tiếng Việt
+    # 5. Bản tiếng Anh -> nếu có luan_hoi / doi_song_lien_ket phải hoàn toàn sạch tiếng Anh (0 chữ Việt)
+    import json as _json
+    import re as _re
+    viet = _re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", _re.I)
     with ngon_ngu.dung("en"):
         from app.hoidap import tuvi as htv
         kq_en = htv.tra_loi("What career suits me best?", sinh=_SINH_TV, ngay_xem=_NGAY_XEM)
-    assert "luan_hoi" not in kq_en and "doi_song_lien_ket" not in kq_en
+    for k in ("luan_hoi", "doi_song_lien_ket"):
+        if k in kq_en:
+            assert not viet.search(_json.dumps(kq_en[k], ensure_ascii=False)), kq_en[k]
 
 
 def test_cau_mang_doi_song_khac_co_doi_song_lien_ket_ma_mau():

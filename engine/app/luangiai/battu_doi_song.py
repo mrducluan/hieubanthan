@@ -189,7 +189,7 @@ def _ten_mang(ma: str) -> str:
 
 
 def _d_en(d: dt.date, nam: bool = False) -> str:
-    return f"{d.day} {_THANG_EN[d.month - 1]}" + (f" {d.year}" if nam else "")
+    return f"{_THANG_EN[d.month - 1]} {d.day}" + (f", {d.year}" if nam else "")
 
 
 def _khu_trung(khoa: tuple, ds: list) -> list:
@@ -223,7 +223,7 @@ def _muc_do(r: float) -> str:
 
 def _hop(loai: str, tieu_de: str, noi_dung: str, can_cu: list[str], ma_mau: str, trong: float,
          huong: str | None = None, **them) -> dict:
-    h = {"loai": loai, "tieu_de": tieu_de[:60], "noi_dung": noi_dung.strip(), "can_cu": [c for c in can_cu if c],
+    h = {"loai": loai, "tieu_de": kh.cat_tieu_de(tieu_de), "noi_dung": noi_dung.strip(), "can_cu": [c for c in can_cu if c],
          "ma_mau": ma_mau, "_w": trong}
     if loai == "luu_y":
         h["huong_xu_ly"] = huong or L("bt_ds.hop.huong_mac_dinh",
@@ -612,13 +612,15 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
 
     def _bu(ds_h: list[str], khong_can: int = 1) -> tuple[int, str]:
         if not ds_h:
-            return khong_can, L("bt_ds.bu.khong_can", f"không cần bù rõ {'+1' if khong_can else '0'}",
-                                diem="+1" if khong_can else "0")
+            cu = L("bt_ds.bu.khong_can", f"không cần bù rõ {'+1' if khong_can else '0'}",
+                   diem=("+1" if khong_can else "0") if ngon_ngu.la_viet() else "")
+            return khong_can, cu if ngon_ngu.la_viet() else cu.rstrip()
         if any(pt["ty_le_hanh"][h] >= NGUONG_VUA for h in ds_h):
             return 1, L("bt_ds.bu.co", f"hành cần thêm ({', '.join(ds_h)}) đã có mặt rõ +1", ds=_ds_hanh(ds_h))
         if all(pt["ty_le_hanh"][h] == 0 for h in ds_h):
             return -1, L("bt_ds.bu.vang", f"hành cần thêm ({', '.join(ds_h)}) vắng hẳn −1", ds=_ds_hanh(ds_h))
-        return 0, L("bt_ds.bu.mong", f"hành cần thêm ({', '.join(ds_h)}) còn mỏng 0", ds=_ds_hanh(ds_h))
+        cu = L("bt_ds.bu.mong", f"hành cần thêm ({', '.join(ds_h)}) còn mỏng 0", ds=_ds_hanh(ds_h))
+        return 0, cu if ngon_ngu.la_viet() else cu.removesuffix(" 0")
 
     lon_nh = max(pt["ty_le_hanh"].values())
     thieu_nh = [h for h in THU_TU_HANH if pt["diem"][h] == 0]
@@ -641,7 +643,8 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
         m.cong_cach("cach_2", 1, L("bt_ds.bu.ky_nhe", f"kỵ: hành nên bớt ({', '.join(ky2) or 'không có'}) không nổi +1",
                                    ds=_ds_hanh(ky2) or L("bt_ds.bu.khong_co", "không có")))
     else:
-        m.cong_cach("cach_2", 0, L("bt_ds.bu.ky_vua", f"kỵ: hành nên bớt ({', '.join(ky2)}) vừa phải 0", ds=_ds_hanh(ky2)))
+        cu_ky = L("bt_ds.bu.ky_vua", f"kỵ: hành nên bớt ({', '.join(ky2)}) vừa phải 0", ds=_ds_hanh(ky2))
+        m.cong_cach("cach_2", 0, cu_ky if ngon_ngu.la_viet() else cu_ky.removesuffix(" 0"))
     ra["ngu_hanh"] = m.ra(hai_cach=True, nguong=NGUONG_MANG["ngu_hanh"])
 
     # sức khoẻ — theo độ lệch, không theo "tốt xấu"
@@ -1596,7 +1599,9 @@ def muoi_hai_thang(pt: dict, ngay_xem: dt.date) -> list[dict]:
                    "hai_cach_khac": a != b, "mang": o.get("mang") or _van_kb(t["thap_than"], pt.get("tuoi"))["chu_de"],
                    "_cu": L("bt_ds.vh.cu_thang", f"Tháng tiết {t['can']} {t['chi']} ({t['thap_than']}) từ {t['tu'].isoformat()}: cách 1 "
                             f"{kb.nhan_muc(a).lower()}, cách 2 {kb.nhan_muc(b).lower()}", cc=_cc(t["can"], t["chi"]),
-                            tt=_tt(t["thap_than"]), tu=t["tu"].isoformat(), muc_1=kb.nhan_muc(a).lower(),
+                            tt=_tt(t["thap_than"]),
+                            tu=t["tu"].isoformat() if ngon_ngu.la_viet() else _d_en(t["tu"], True),
+                            muc_1=kb.nhan_muc(a).lower(),
                             muc_2=kb.nhan_muc(b).lower())})
     return ra
 
@@ -1801,8 +1806,9 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
     câu hỏi khi đứng một mình)."""
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
-    ls = {**ls, "_gioi_tinh": sinh["gioi_tinh"]} if ls else _la_so(sinh)
-    pt = phan_tich(ls)
+    khoa_bt = ("ls_truyen", id(ls), sinh["gioi_tinh"]) if ls else (sinh["lich"], sinh["gioi_tinh"], sinh.get("gio_ty"))
+    ls = {**ls, "_gioi_tinh": sinh["gioi_tinh"]} if ls else kh.nho_luot(("bt.ls", khoa_bt), lambda: _la_so(sinh))
+    pt = kh.nho_luot(("bt.pt", khoa_bt), lambda: phan_tich(ls), ban_sao=True)
     d0 = sinh["lich"]
     tuoi = ngay_xem.year - d0.year - ((ngay_xem.month, ngay_xem.day) < (d0.month, d0.day))   # EN-1 B11: tuổi tròn
     pt["tuoi"] = tuoi

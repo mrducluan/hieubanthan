@@ -11,7 +11,11 @@ import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { KhungTrangCoVan } from "@/components/co-van/KhungTrangCoVan";
 import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu } from "@/lib/seo";
-import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { duongTheo } from "@/lib/duong-en";
+import { ldDuongDanEn, metaCongCuEn } from "@/lib/en/seo";
+import { trangCongCuEn } from "@/lib/so-trang-en";
 
 const DUONG = "/co-van";
 const MAC = {
@@ -36,16 +40,45 @@ const HOI_DAP = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(metaTrang({ tieuDe: MAC.tieuDe, moTa: MAC.moTa, duong: DUONG }), await layNoiDungTrang(DUONG));
+  if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(DUONG);
+  return kemHreflang(apDungSeo(metaTrang({ tieuDe: MAC.tieuDe, moTa: MAC.moTa, duong: DUONG }), await layNoiDungTrang(DUONG)), DUONG);
 }
 
 export default async function CoVanPage() {
-  const nd = await layNoiDungTrang(DUONG);
-  const h1 = nd.dau.h1 ?? MAC.h1;
-  const dd = [{ ten: "Trang chủ", duong: "/" }, { ten: "Hỏi một quyết định", duong: DUONG }];
+  const { ngonNgu } = await ngonNguMayChu();
+  const en = ngonNgu === "en";
+  const dg = (d: string) => duongTheo(ngonNgu, d);
+  const nd = en ? null : await layNoiDungTrang(DUONG);
+  const tEn = en ? trangCongCuEn(DUONG) : null;
+  const h1 = en ? "Weighing a major decision? Read three lenses separately" : (nd?.dau.h1 ?? MAC.h1);
+  const loiDan = en
+    ? "Describe what you are considering and enter your birth date (works with or without a birth time). Three lenses are read independently — your personal readiness, timing for the year/months you ask about, and space when relevant. When they disagree, we say so plainly."
+    : (nd?.dau.loiDan ?? MAC.loiDan);
+  const dd = en
+    ? [{ ten: "Home", duong: "/en" }, { ten: "Decision Advisor", duong: "/en/advisor" }]
+    : [{ ten: "Trang chủ", duong: "/" }, { ten: "Hỏi một quyết định", duong: DUONG }];
+  const hoiDap = en ? (tEn?.gioi_thieu.hoi_dap ?? []) : HOI_DAP;
+  const traLoi = en ? (tEn?.tra_loi_nhanh.dap ?? "") : TRA_LOI;
   return (
     <div className="mx-auto max-w-5xl">
-      <JsonLd data={goiLd(
+      <JsonLd data={en ? goiLd(
+        {
+          "@type": "WebApplication",
+          "@id": `${urlDayDu("/en/advisor")}#ung-dung`,
+          name: h1,
+          url: urlDayDu("/en/advisor"),
+          description: tEn?.mo_ta_seo ?? "",
+          applicationCategory: "LifestyleApplication",
+          operatingSystem: "Web",
+          inLanguage: "en-US",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          publisher: { "@id": `${siteUrl()}/#to-chuc` },
+          isPartOf: { "@id": `${siteUrl()}/#website` },
+        },
+        ldDuongDanEn([{ ten: "Decision Advisor", duong: "/en/advisor" }]),
+        ldHoiDap(hoiDap),
+      ) : goiLd(
         { ...ldTrangWeb({ duong: DUONG, ten: h1, tomTat: MAC.moTa, about: ["Quyết định", "Chọn thời điểm", "Kinh doanh"] }),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` } },
         {
@@ -54,7 +87,7 @@ export default async function CoVanPage() {
           name: h1,
           url: urlDayDu(DUONG),
           description: MAC.moTa,
-          image: ldAnh(anhBai({ tieuDe: h1 }), h1),        // Image metadata: creator, creditText, copyrightNotice, license, acquireLicensePage
+          image: ldAnh(anhBai({ tieuDe: h1 }), h1),
           applicationCategory: "LifestyleApplication",
           operatingSystem: "Web",
           inLanguage: "vi-VN",
@@ -66,19 +99,20 @@ export default async function CoVanPage() {
         ldDuongDan(dd), ldHoiDap(HOI_DAP),
       )} />
       <DuongDan ds={dd} className="mb-2" />
-      <TieuDeMuc cap={1} nho="Cố vấn · Nhân – Thiên – Địa" lon={h1} mo_ta={nd.dau.loiDan ?? MAC.loiDan} />
-      <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanh chu={TRA_LOI} /></div>
+      <TieuDeMuc cap={1} nho={en ? "Decision Advisor · Person – Timing – Space" : "Cố vấn · Nhân – Thiên – Địa"} lon={h1} mo_ta={loiDan} />
+      {nd && <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mb-6" />}
+      {traLoi && <div className="mb-8"><TraLoiNhanh chu={traLoi} en={en} /></div>}
       <KhungTrangCoVan />
-      <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-10" />
-      <div className="mt-12"><HoiDapHien ds={HOI_DAP} /></div>
+      {nd && <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-10" />}
+      {hoiDap.length > 0 && <div className="mt-12"><HoiDapHien ds={hoiDap} tieuDe={en ? "Questions people ask" : undefined} /></div>}
       <p className="mt-10 text-sm text-fg-muted">
-        Đọc thêm: <Link href="/xem-ngay-tot" className="text-gold underline">Xem ngày tốt</Link> ·{" "}
-        <Link href="/thoi-gian-toi" className="text-gold underline">Thời gian tới của bạn</Link> ·{" "}
-        <Link href="/co-van-kinh-doanh" className="text-gold underline">Cố vấn kinh doanh</Link> ·{" "}
-        <Link href="/huyen-hoc" className="text-gold underline">Huyền học</Link>
+        {en ? "Explore next: " : "Đọc thêm: "}
+        <Link href={dg("/xem-ngay-tot")} className="text-gold underline">{en ? "Auspicious Dates" : "Xem ngày tốt"}</Link> ·{" "}
+        <Link href={dg("/thoi-gian-toi")} className="text-gold underline">{en ? "Your Year Ahead" : "Thời gian tới của bạn"}</Link> ·{" "}
+        <Link href={dg("/co-van-kinh-doanh")} className="text-gold underline">{en ? "Business & Co-founder Advisor" : "Cố vấn kinh doanh"}</Link> ·{" "}
+        <Link href={dg("/huyen-hoc")} className="text-gold underline">{en ? "All Systems" : "Huyền học"}</Link>
       </p>
-      <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-10" />
+      {nd && <KhoiCms ds={nd.khoi.cuoi} duong={DUONG} viTri="cuoi" className="mt-10" />}
     </div>
   );
 }

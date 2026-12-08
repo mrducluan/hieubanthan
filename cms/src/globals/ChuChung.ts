@@ -12,7 +12,7 @@ const locVaKiem: GlobalBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (req.context?.dongBo) return data;
   data.mac_dinh = (originalDoc as { mac_dinh?: unknown } | undefined)?.mac_dinh ?? null;
   data.chu = locChuCms(bangCua(data.mac_dinh), data.chu);
-  const kq = kiemTrang({ chu: data.chu });
+  const kq = kiemTrang({ chu: data.chu }, { locale: req?.locale });
   if (kq.chan.length) throw new APIError("Chưa lưu được — sửa các lỗi sau: " + kq.chan.map((m) => m.thong_diep).join(" · "), 400, null, true);
   return data;
 };
@@ -26,6 +26,6 @@ export const ChuChung: GlobalConfig = {
   hooks: { beforeChange: [locVaKiem], afterChange: [lamMoiGlobal] },
   fields: [
     { name: "mac_dinh", label: "Chữ gốc trong code", type: "json", access: { update: () => false }, admin: { hidden: true } },
-    { name: "chu", label: "Chữ trên trang", type: "json", admin: { components: { Field: "/components/ChuTrenTrang#ChuTrenTrang" } } },
+    { name: "chu", label: "Chữ trên trang", type: "json", localized: true, admin: { components: { Field: "/components/ChuTrenTrang#ChuTrenTrang" } } },
   ],
 };

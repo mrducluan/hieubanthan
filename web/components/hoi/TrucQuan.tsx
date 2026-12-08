@@ -252,10 +252,12 @@ function Cot({ k }: { k: Extract<KhoiTrucQuan, { kieu: "cot" }> }) {
 }
 
 function ChuKy({ k }: { k: Extract<KhoiTrucQuan, { kieu: "chu_ky" }> }) {
+  const { en } = useChuHoiDap();
   const giam = useGiamChuyenDong();
   return (
     <>
-      <ol className="grid gap-1" style={{ gridTemplateColumns: `repeat(${k.so_nac}, minmax(0, 1fr))` }} aria-label={`Đang ở năm số ${k.hien_tai} của vòng ${k.so_nac} năm`}>
+      <ol className="grid gap-1" style={{ gridTemplateColumns: `repeat(${k.so_nac}, minmax(0, 1fr))` }}
+        aria-label={en ? `Year ${k.hien_tai} of a ${k.so_nac}-year cycle` : `Đang ở năm số ${k.hien_tai} của vòng ${k.so_nac} năm`}>
         {Array.from({ length: k.so_nac }, (_, i) => i + 1).map((s) => {
           const nay = s === k.hien_tai;
           return (

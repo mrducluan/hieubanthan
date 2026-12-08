@@ -62,7 +62,7 @@ THUAT_NGU = [r"que (bien|ho|chu|ban|thuan)", r"hao (dong|bien|the|ung|tinh)", r"
 
 _NGHIENG_THE = [(re.compile(r"(?i)\bquẻ nghiêng về (nên làm|có)\b"), "thế quẻ đang thuận"),
                 (re.compile(r"(?i)\bquẻ nghiêng về (chưa nên lúc này|không)\b"), "thế quẻ khuyên chậm lại lúc này"),
-                (re.compile(r"(?i)\bthe hexagram leans towards (doing it|yes)\b"), "the shape of the hexagram is favourable"),
+                (re.compile(r"(?i)\bthe hexagram leans towards (doing it|yes)\b"), "the shape of the hexagram is favorable"),
                 (re.compile(r"(?i)\bthe hexagram leans towards not now\b"), "the shape of the hexagram says slow down for now")]
 
 

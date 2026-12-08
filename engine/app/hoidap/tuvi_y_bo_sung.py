@@ -133,6 +133,13 @@ def _noi_tien(m: dict) -> bool:
     return bool(_TIEN.search(f"{g.get('loi_doi_thuong', '')} {g.get('viec_nen_lam', '')}"))
 
 
+def _tinh_cam_hop(m: dict, cung_hoi: set[str], han: bool) -> bool:
+    """Câu tình cảm (Phu Thê / Phúc Đức): chỉ giữ luật hôn nhân hoặc luật nêu đích danh cung hỏi."""
+    if not han and cung_hoi and cung_hoi <= {"Phu Thê", "Phúc Đức"}:
+        return m.get("loai") == "hon_nhan" or bool(_cung_neu(m) & cung_hoi)
+    return True
+
+
 def _neu_cung(pl: dict) -> bool:
     """Câu hỏi nêu đích danh tên cung (không phải cung mặc định của bộ phân loại)."""
     from app.hoidap import tuvi  # noqa: PLC0415 — tránh vòng import
@@ -183,6 +190,8 @@ def chon(pl: dict, nc: dict) -> list[dict]:
             return False
         if not han and cung_hoi == {"Tài Bạch"} and not _noi_tien(m):
             return False                         # câu tiền bạc: ý nói về thăng tiến / nghề (cùng nhóm luật) là lạc mảng
+        if not ngon_ngu.la_viet() and not _tinh_cam_hop(m, cung_hoi, han):
+            return False                         # câu tình cảm (bản EN): chỉ giữ luật hôn nhân hoặc luật nêu đích danh cung hỏi
         if chat:                                 # góc nhìn khác: luật phải nêu đích danh cung đang hỏi
             return bool(_cung_neu(m) & cung_hoi and noi & cung_hoi)
         if han:

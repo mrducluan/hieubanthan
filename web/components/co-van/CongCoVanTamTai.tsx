@@ -18,7 +18,9 @@ import { useMatBang } from "@/lib/mat-bang";
 import { cn } from "@/lib/utils";
 import { huongTuCuaHang, huongTuHoSoNha, type HuongChon } from "@/lib/huong-co-van";
 import { cauTuUrl, layCauChoCoVan } from "@/lib/cau-hoi-co-van";
-import { HuongKhongGian, TEN_NGUON_HUONG, type NguonHuong } from "./HuongKhongGian";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { dinhNgay } from "@/lib/dinh-dang";
+import { HuongKhongGian, TEN_NGUON_HUONG, TEN_NGUON_HUONG_EN, type NguonHuong } from "./HuongKhongGian";
 import { SoDoTamTaiSvg } from "./SoDoTamTaiSvg";
 
 interface TruTamTai {
@@ -94,11 +96,27 @@ const GOI_Y_DOI_SONG = [
   "Dạo này làm việc quá tải mất ngủ, nên lấy lại sức thế nào?",
 ];
 
+const GOI_Y_DOI_SONG_EN = [
+  "Should I leave my job to work for myself next year?",
+  "With savings on hand, should I invest or hold cash?",
+  "Is late this year favorable for buying a home and moving?",
+  "My partner and I keep arguing over small things — how can we smooth things over?",
+  "Should I get married next year?",
+  "I have been overworked and losing sleep — how should I rebuild my stamina?",
+];
+
 const GOI_Y_KINH_DOANH = [
   "Quý tới có nên mở thêm chi nhánh hay giữ chắc điểm hiện tại?",
   "Tôi định hùn vốn mở quán với bạn thân, cần rào chắn điều gì?",
   "Có nên thuê mặt bằng mới để mở cửa hàng lúc này không?",
   "Đang kẹt dòng tiền công nợ, nên thu hẹp hay xoay vốn ngắn hạn?",
+];
+
+const GOI_Y_KINH_DOANH_EN = [
+  "Next quarter, should I open another branch or stabilize my current location?",
+  "I plan to pool capital with a close friend to open a shop — what safeguards should we set?",
+  "Should I lease a new storefront right now?",
+  "Cash flow is tight with receivables — should I scale down or arrange short-term working capital?",
 ];
 
 const MAU_NHIP: Record<Nhip, string> = { day_manh: "bg-jade/70", can_bang: "bg-gold/55", phong_thu: "bg-amber-400/70" };
@@ -107,6 +125,7 @@ const MAU_NGHIENG: Record<string, string> = {
   thuan: "border-jade/45 bg-jade/10 text-jade", can_nhac: "border-gold/45 bg-gold/10 text-gold", chuan_bi: "border-amber-400/45 bg-amber-500/10 text-amber-300",
 };
 const CHU_NGHIENG: Record<string, string> = { thuan: "Nghiêng về thuận", can_nhac: "Làm được, chọn thời điểm", chuan_bi: "Nên chuẩn bị thêm" };
+const CHU_NGHIENG_EN: Record<string, string> = { thuan: "Leaning favorable", can_nhac: "Workable — pick the timing", chuan_bi: "Worth preparing more" };
 
 function mauMuc(m: Muc | null) {
   if (m === "thuan") return "border-jade/45 bg-jade/10 text-jade";
@@ -132,6 +151,9 @@ const Y_DINH_MACH: Record<string, string> = {
 };
 
 export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: "doi_song" | "kinh_doanh" }) {
+  const { ngonNgu, ma } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const dg = useDuong();
   const [cauHoi, setCauHoi] = useState("");
   const [ngaySinh, setNgaySinh] = useState("");
   const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
@@ -188,12 +210,12 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
     const cauGui = (ghiDe?.cau ?? cauHoi).trim();
     if (cauGui.length < 3 || !ngaySinh || dang) return;
     if (noiSinh.tinh === NUOC_NGOAI && !maNoiSinh(noiSinh)) {
-      setLoi("Bạn chọn thêm thành phố sinh ở nước ngoài (hoặc đổi lại tỉnh/thành trong nước) nhé.");
+      setLoi(en ? "Please choose your overseas birth city (or switch back to a Vietnam province)." : "Bạn chọn thêm thành phố sinh ở nước ngoài (hoặc đổi lại tỉnh/thành trong nước) nhé.");
       return;
     }
     const coDoiTac = moBac3 && /^\d{4}-\d{2}-\d{2}$/.test(ngaySinhDoiTac);
     if (coDoiTac && !dongYDoiTac) {
-      setLoi("Cần đánh dấu người liên quan đã đồng ý cho dùng ngày sinh, hoặc xoá ngày sinh người ấy.");
+      setLoi(en ? "Please confirm the other person consented to using their birth date, or clear their birth date." : "Cần đánh dấu người liên quan đã đồng ý cho dùng ngày sinh, hoặc xoá ngày sinh người ấy.");
       return;
     }
     setDang(true);
@@ -225,12 +247,12 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
       };
       const res = await fetch("/api/co-van", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", ...(en ? { "x-ngon-ngu": ma } : {}) },
         body: JSON.stringify(body),
       });
       const data = (await res.json().catch(() => null)) as (KetQuaTamTai & { error?: string }) | null;
       if (!res.ok || !data) {
-        setLoi(data?.error ?? "Chưa tải được lời cố vấn lúc này, bạn thử lại sau ít giây nhé.");
+        setLoi(data?.error ?? (en ? "Could not load the advisor reading right now. Please try again in a moment." : "Chưa tải được lời cố vấn lúc này, bạn thử lại sau ít giây nhé."));
         return;
       }
       setKq(data);
@@ -240,13 +262,16 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
       });
       setDoiHuong(false);
     } catch {
-      setLoi("Kết nối tạm gián đoạn, bạn kiểm tra mạng rồi thử lại nhé.");
+      setLoi(en ? "Connection was interrupted. Please check your internet and try again." : "Kết nối tạm gián đoạn, bạn kiểm tra mạng rồi thử lại nhé.");
     } finally {
       setDang(false);
     }
   }
 
-  const dsGoiY = macDinhCheDo === "kinh_doanh" ? GOI_Y_KINH_DOANH : GOI_Y_DOI_SONG;
+  const dsGoiY = macDinhCheDo === "kinh_doanh" ? (en ? GOI_Y_KINH_DOANH_EN : GOI_Y_KINH_DOANH) : (en ? GOI_Y_DOI_SONG_EN : GOI_Y_DOI_SONG);
+  const chuNghieng = en ? CHU_NGHIENG_EN : CHU_NGHIENG;
+  const tenNguonHuong = en ? TEN_NGUON_HUONG_EN : TEN_NGUON_HUONG;
+  const dinhNgayDep = (iso: string) => (en ? dinhNgay(iso, ma, "day_du") : ngayVi(iso));
 
   return (
     <div className="space-y-8" data-testid="cong-co-van-tam-tai">
@@ -256,14 +281,14 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         data-testid="co-van-form"
       >
         <label htmlFor="cv-cau-hoi" className="block text-sm font-medium text-fg">
-          Điều bạn đang cân nhắc hoặc sắp quyết định
+          {en ? "What decision are you weighing or planning?" : "Điều bạn đang cân nhắc hoặc sắp quyết định"}
         </label>
         <textarea
           id="cv-cau-hoi"
           rows={2}
           value={cauHoi}
           onChange={(e) => setCauHoi(e.target.value)}
-          placeholder="Ví dụ: Năm tới tôi có nên chuyển việc không?"
+          placeholder={en ? "Example: Should I change jobs next year?" : "Ví dụ: Năm tới tôi có nên chuyển việc không?"}
           data-testid="co-van-o-cau-hoi"
           className="mt-2 w-full rounded-xl border border-line bg-bg/80 px-3.5 py-2.5 text-base text-fg placeholder:text-fg-faint focus:border-gold focus:outline-none"
         />
@@ -280,7 +305,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
             <label htmlFor="cv-ngay-sinh" className="block text-xs font-medium text-fg-muted">
-              Ngày sinh dương lịch (chưa biết giờ vẫn xem được)
+              {en ? "Birth date (Gregorian — works without birth time)" : "Ngày sinh dương lịch (chưa biết giờ vẫn xem được)"}
             </label>
             <input
               id="cv-ngay-sinh"
@@ -296,7 +321,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           </div>
           <div>
             <label htmlFor="cv-gioi-tinh" className="block text-xs font-medium text-fg-muted">
-              Giới tính
+              {en ? "Gender" : "Giới tính"}
             </label>
             <select
               id="cv-gioi-tinh"
@@ -305,11 +330,11 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               data-testid="co-van-gioi-tinh"
               className="mt-1 min-h-11 w-full rounded-xl border border-line bg-bg/80 px-3 text-sm text-fg focus:border-gold focus:outline-none"
             >
-              <option value="nam">Nam</option>
-              <option value="nu">Nữ</option>
+              <option value="nam">{en ? "Male" : "Nam"}</option>
+              <option value="nu">{en ? "Female" : "Nữ"}</option>
             </select>
           </div>
-          <ONoiSinhGon id="cv" nhan="Nơi sinh (đổi lịch âm, múi giờ)" giaTri={noiSinh} doi={setNoiSinh} en={false} />
+          <ONoiSinhGon id="cv" nhan={en ? "Birthplace (adjusts lunar date & timezone)" : "Nơi sinh (đổi lịch âm, múi giờ)"} giaTri={noiSinh} doi={setNoiSinh} en={en} />
         </div>
 
         {/* THANH MỞ BẬC 2 & BẬC 3 TUỲ CHỌN */}
@@ -325,7 +350,9 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             )}
           >
             <Layers className="size-3.5" aria-hidden />
-            {moBac2 ? "Đang dùng giờ sinh (Bát tự đủ tám chữ, Tử vi)" : "+ Thêm giờ sinh (mở Bát tự đủ tám chữ và Tử vi)"}
+            {moBac2
+              ? (en ? "Using birth time (full 8-character BaZi & Zi Wei)" : "Đang dùng giờ sinh (Bát tự đủ tám chữ, Tử vi)")
+              : (en ? "+ Add birth time (unlocks full BaZi & Zi Wei Dou Shu)" : "+ Thêm giờ sinh (mở Bát tự đủ tám chữ và Tử vi)")}
           </button>
           <button
             type="button"
@@ -338,13 +365,15 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             )}
           >
             <Layers className="size-3.5" aria-hidden />
-            {moBac3 ? "Đang dùng người liên quan" : "+ Thêm đối tác / người thương (nếu việc này có người cùng làm)"}
+            {moBac3
+              ? (en ? "Including a partner" : "Đang dùng người liên quan")
+              : (en ? "+ Add a partner / co-founder (if doing this together)" : "+ Thêm đối tác / người thương (nếu việc này có người cùng làm)")}
           </button>
         </div>
 
         {moBac2 && (
           <div className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3.5 sm:max-w-xs" data-testid="co-van-khung-bac-2">
-            <label htmlFor="cv-gio-sinh" className="block text-xs text-fg-muted">Giờ sinh chính xác (HH:MM)</label>
+            <label htmlFor="cv-gio-sinh" className="block text-xs text-fg-muted">{en ? "Exact birth time (HH:MM)" : "Giờ sinh chính xác (HH:MM)"}</label>
             <input
               id="cv-gio-sinh"
               type="time"
@@ -359,7 +388,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         {moBac3 && (
           <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line/60 bg-bg/40 p-3.5 sm:grid-cols-3" data-testid="co-van-khung-bac-3">
             <div>
-              <label htmlFor="cv-dt-ngay" className="block text-xs text-fg-muted">Ngày sinh đối tác / người thương</label>
+              <label htmlFor="cv-dt-ngay" className="block text-xs text-fg-muted">{en ? "Partner's birth date" : "Ngày sinh đối tác / người thương"}</label>
               <input
                 id="cv-dt-ngay"
                 type="date"
@@ -372,22 +401,24 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               />
             </div>
             <div>
-              <label htmlFor="cv-dt-gt" className="block text-xs text-fg-muted">Giới tính người liên quan</label>
+              <label htmlFor="cv-dt-gt" className="block text-xs text-fg-muted">{en ? "Partner's gender" : "Giới tính người liên quan"}</label>
               <select
                 id="cv-dt-gt"
                 value={gioiTinhDoiTac}
                 onChange={(e) => setGioiTinhDoiTac(e.target.value as "nam" | "nu")}
                 className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
               >
-                <option value="nu">Nữ</option>
-                <option value="nam">Nam</option>
+                <option value="nu">{en ? "Female" : "Nữ"}</option>
+                <option value="nam">{en ? "Male" : "Nam"}</option>
               </select>
             </div>
             {ngaySinhDoiTac && (
               <label className="flex items-start gap-2 text-xs text-fg-muted sm:col-span-3">
                 <input type="checkbox" checked={dongYDoiTac} onChange={(e) => setDongYDoiTac(e.target.checked)}
                   data-testid="co-van-doi-tac-dong-y" className="mt-0.5" />
-                <span>Người này đã đồng ý cho dùng ngày sinh để tính. Ngày sinh chỉ gửi đi để tính rồi bỏ, không lưu, không in lại trong kết quả.</span>
+                <span>{en
+                  ? "This person has consented to using their birth date for this calculation. It is discarded right after computing — never stored or printed in the result."
+                  : "Người này đã đồng ý cho dùng ngày sinh để tính. Ngày sinh chỉ gửi đi để tính rồi bỏ, không lưu, không in lại trong kết quả."}</span>
               </label>
             )}
           </div>
@@ -401,16 +432,16 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-bg transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             <Sparkles className="size-4" aria-hidden />
-            {dang ? "Đang xem ba cách…" : "Xem ba cách nhìn"}
+            {dang ? (en ? "Reading three lenses…" : "Đang xem ba cách…") : (en ? "See three lenses" : "Xem ba cách nhìn")}
           </button>
           {macDinhCheDo === "doi_song" && (
-            <Link href="/co-van-kinh-doanh" className="inline-flex items-center gap-1 text-xs font-medium text-gold hover:underline">
-              <span>Dành cho chủ cơ sở và người định góp vốn</span>
+            <Link href={dg("/co-van-kinh-doanh")} className="inline-flex items-center gap-1 text-xs font-medium text-gold hover:underline">
+              <span>{en ? "For business owners and co-founders" : "Dành cho chủ cơ sở và người định góp vốn"}</span>
               <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           )}
         </div>
-        <p className="mt-3 text-xs text-fg-faint">Miễn phí. Không lưu câu hỏi hay ngày sinh. Hệ thống không quyết thay bạn.</p>
+        <p className="mt-3 text-xs text-fg-faint">{en ? "Free. Neither your question nor your birth date is stored. The system never decides for you." : "Miễn phí. Không lưu câu hỏi hay ngày sinh. Hệ thống không quyết thay bạn."}</p>
       </form>
 
       {loi && (
@@ -422,7 +453,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
       {kq?.an_toan_chan && (
         <section className="rounded-2xl border border-amber-400/50 bg-surface/60 p-5" data-testid="co-van-an-toan">
-          <p className="flex items-center gap-2 text-sm font-semibold text-amber-300"><ShieldAlert className="size-4" aria-hidden /> Điều quan trọng trước tiên</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-amber-300"><ShieldAlert className="size-4" aria-hidden /> {en ? "First and foremost" : "Điều quan trọng trước tiên"}</p>
           <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-fg">{kq.an_toan_chan.cau_tra_loi}</p>
         </section>
       )}
@@ -432,7 +463,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           <p className="text-base leading-relaxed text-fg">{kq.chuyen_huong.cau}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {kq.chuyen_huong.lien_ket.map((l) => (
-              <Link key={l.duong + l.ten} href={l.duong}
+              <Link key={l.duong + l.ten} href={dg(l.duong)}
                 className="inline-flex min-h-10 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-gold hover:bg-gold/20">
                 {l.ten} <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
@@ -454,7 +485,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           {/* CÂU TRẢ LỜI ĐỨNG ĐẦU — đúng việc, đúng khung thời gian, điều kiện và việc đầu tiên */}
           <section className="rounded-2xl border border-gold/45 bg-surface-2/50 p-5 sm:p-6" data-testid="co-van-tra-loi">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={cn("rounded-full border px-3 py-0.5 text-[11px] font-semibold", MAU_NGHIENG[kq.tra_loi.nghieng])}>{CHU_NGHIENG[kq.tra_loi.nghieng]}</span>
+              <span className={cn("rounded-full border px-3 py-0.5 text-[11px] font-semibold", MAU_NGHIENG[kq.tra_loi.nghieng])}>{chuNghieng[kq.tra_loi.nghieng]}</span>
               <span className="text-[11px] uppercase tracking-wider text-gold">{kq.hieu_cau.viec.ten}</span>
             </div>
             <p className="mt-3 font-serif text-xl leading-snug text-fg sm:text-2xl" data-testid="co-van-tra-loi-cau">{kq.tra_loi.cau}</p>
@@ -473,7 +504,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               </div>
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-sm font-medium text-fg">Việc đầu tiên nên làm</h3>
+                  <h3 className="text-sm font-medium text-fg">{en ? "First step to take" : "Việc đầu tiên nên làm"}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-muted" data-testid="co-van-truoc-het">{kq.tra_loi.truoc_het}</p>
                 </div>
                 <div>
@@ -488,7 +519,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           {/* CV-4: thử khung khác — câu hỏi tiếp dựng sẵn (tháng thuận đầu tiên, năm kế tiếp), bấm là hỏi lại ngay */}
           {kq.tiep_theo && kq.tiep_theo.length > 0 && (
             <div className="flex flex-wrap items-center gap-2" data-testid="co-van-tiep-theo">
-              <span className="text-xs text-fg-muted">Thử khung khác:</span>
+              <span className="text-xs text-fg-muted">{en ? "Try another timeframe:" : "Thử khung khác:"}</span>
               {kq.tiep_theo.map((t) => (
                 <button key={t.cau} type="button" disabled={dang}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "tam_tai", kind: "co_van_tiep_theo", loai: t.loai }); setCauHoi(t.cau); void guiCoVan({ cau: t.cau }); }}
@@ -503,8 +534,8 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           {(kq.can_bo_sung || doiHuong) && kq.hieu_cau.viec.khong_gian !== "khong" && (
             <HuongKhongGian
               loai={(kq.can_bo_sung?.loai ?? kq.hieu_cau.viec.khong_gian) as "mat_bang" | "nha_o"}
-              nhan={kq.can_bo_sung?.nhan ?? "Đổi hướng"}
-              lyDo={kq.can_bo_sung?.ly_do ?? "Chọn một hướng khác để xem lại phần Địa — kết quả cập nhật ngay."}
+              nhan={kq.can_bo_sung?.nhan ?? (en ? "Change direction" : "Đổi hướng")}
+              lyDo={kq.can_bo_sung?.ly_do ?? (en ? "Choose another facing direction to refresh the Earth pillar — results update immediately." : "Chọn một hướng khác để xem lại phần Địa — kết quả cập nhật ngay.")}
               nhaHoSo={nhaHoSo}
               cuaHangHoSo={cuaHangHoSo}
               ngaySinh={ngaySinh}
@@ -522,8 +553,11 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           {/* DÒNG THỜI GIAN — chỉ năm / khung được hỏi; tháng giống nhau gộp lại */}
           {kq.thoi_gian && (
             <section className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5" data-testid="co-van-nhip-12">
-              <h3 className="flex items-center gap-2 font-serif text-lg text-fg"><CalendarClock className="size-4 text-gold" aria-hidden /> Thời điểm trong {kq.hieu_cau.khung.mac_dinh ? "12 tháng tới" : `năm ${kq.thoi_gian.nam}`}</h3>
-              <div className="mt-3 grid grid-cols-12 gap-1" role="img" aria-label="Nhịp từng tháng: xanh là thuận, vàng là đều nhịp, hổ phách là nên đi chậm">
+              <h3 className="flex items-center gap-2 font-serif text-lg text-fg"><CalendarClock className="size-4 text-gold" aria-hidden /> {en
+                ? `Timing across ${kq.hieu_cau.khung.mac_dinh ? "the next 12 months" : kq.thoi_gian.nam}`
+                : `Thời điểm trong ${kq.hieu_cau.khung.mac_dinh ? "12 tháng tới" : `năm ${kq.thoi_gian.nam}`}`}</h3>
+              <div className="mt-3 grid grid-cols-12 gap-1" role="img"
+                aria-label={en ? "Monthly rhythm: jade is favorable, gold is steady, amber is take it slow" : "Nhịp từng tháng: xanh là thuận, vàng là đều nhịp, hổ phách là nên đi chậm"}>
                 {kq.thoi_gian.luoi.map((t) => {
                   const hoi = kq.tra_loi?.thang_hoi?.nhan === t.thang;
                   return (
@@ -549,10 +583,10 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               </div>
               {kq.thoi_gian.ngay_dep.length > 0 && (
                 <div className="mt-4" data-testid="co-van-ngay-dep">
-                  <p className="text-sm font-medium text-fg">Ngày hợp việc trong các tháng ấy</p>
+                  <p className="text-sm font-medium text-fg">{en ? "Favorable dates in those months" : "Ngày hợp việc trong các tháng ấy"}</p>
                   <ul className="mt-1.5 space-y-1 text-xs text-fg-muted">
                     {kq.thoi_gian.ngay_dep.map((nd) => (
-                      <li key={nd.ngay}><span className="font-medium text-fg">{ngayVi(nd.ngay)}</span>{nd.am_lich ? ` (âm ${nd.am_lich})` : ""} — {nd.ly_do}</li>
+                      <li key={nd.ngay}><span className="font-medium text-fg">{dinhNgayDep(nd.ngay)}</span>{nd.am_lich ? (en ? (/^lunar\b/i.test(nd.am_lich) ? ` (${nd.am_lich})` : ` (lunar ${nd.am_lich})`) : ` (âm ${nd.am_lich})`) : ""} — {nd.ly_do}</li>
                     ))}
                   </ul>
                 </div>
@@ -564,7 +598,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           <SoDoTamTaiSvg
             tenMach={kq.hieu_cau?.viec.ten ?? kq.ten_mach}
             baTru={kq.ba_tru_tam_tai}
-            onChonTru={(ma) => ghi("chart_interacted", { mo_dun: "tam_tai", kind: "chon_dinh_tam_tai", tru: ma })}
+            onChonTru={(maTru) => ghi("chart_interacted", { mo_dun: "tam_tai", kind: "chon_dinh_tam_tai", tru: maTru })}
           />
 
           <div className={cn("grid grid-cols-1 gap-4", kq.ba_tru_tam_tai.dia ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
@@ -574,25 +608,25 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
                   <h3 className="font-serif text-lg text-fg">{tru.ten_tru}</h3>
                   {tru.nhan_tung_mon && (tru.nhan_tung_mon.tuvi || tru.nhan_tung_mon.battu) ? (
                     <span className="flex flex-wrap gap-1">
-                      {tru.nhan_tung_mon.tuvi && <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc_tung_mon?.tuvi ?? null))}>Tử vi · {tru.nhan_tung_mon.tuvi}</span>}
-                      {tru.nhan_tung_mon.battu && <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc_tung_mon?.battu ?? null))}>Bát tự · {tru.nhan_tung_mon.battu}</span>}
+                      {tru.nhan_tung_mon.tuvi && <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc_tung_mon?.tuvi ?? null))}>{en ? "Zi Wei" : "Tử vi"} · {tru.nhan_tung_mon.tuvi}</span>}
+                      {tru.nhan_tung_mon.battu && <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc_tung_mon?.battu ?? null))}>{en ? "BaZi" : "Bát tự"} · {tru.nhan_tung_mon.battu}</span>}
                     </span>
                   ) : (
-                    <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc))}>{tru.nhan_muc ?? "Không chấm mức"}</span>
+                    <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", mauMuc(tru.muc))}>{tru.nhan_muc ?? (en ? "Unscored" : "Không chấm mức")}</span>
                   )}
                 </div>
-                <p className="mt-1 text-[11px] leading-snug text-fg-faint">Nguồn: {tru.nguon}</p>
+                <p className="mt-1 text-[11px] leading-snug text-fg-faint">{en ? "Source:" : "Nguồn:"} {tru.nguon}</p>
                 <p className="mt-2 text-sm leading-relaxed text-fg">{tru.nhan_xet}</p>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted"><span className="font-medium text-fg">Nên làm: </span>{tru.hanh_dong}</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted"><span className="font-medium text-fg">{en ? "Suggested step: " : "Nên làm: "}</span>{tru.hanh_dong}</p>
                 {tru.ma === "dia" && nguonDia && (
                   <p className="mt-2 text-[11px] text-fg-faint" data-testid="co-van-nguon-huong">
-                    Hướng lấy từ {TEN_NGUON_HUONG[nguonDia]}.{" "}
-                    <button type="button" onClick={() => setDoiHuong(true)} className="text-gold hover:underline" data-testid="co-van-doi-huong">Đổi hướng</button>
+                    {en ? `Direction from ${tenNguonHuong[nguonDia]}. ` : `Hướng lấy từ ${tenNguonHuong[nguonDia]}. `}
+                    <button type="button" onClick={() => setDoiHuong(true)} className="text-gold hover:underline" data-testid="co-van-doi-huong">{en ? "Change direction" : "Đổi hướng"}</button>
                   </p>
                 )}
                 {tru.can_cu.length > 0 && <ViSao canCu={tru.can_cu} />}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
-                  <Link href={tru.lien_ket.duong} className="inline-flex items-center gap-1 text-xs font-medium text-gold hover:underline">
+                  <Link href={dg(tru.lien_ket.duong)} className="inline-flex items-center gap-1 text-xs font-medium text-gold hover:underline">
                     {tru.lien_ket.ten} <ArrowUpRight className="size-3.5" aria-hidden />
                   </Link>
                   <KiemChung loai="doi_song" mau={tru.ma_mau} phai="tam_tai" />
@@ -610,8 +644,10 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
           {kq.bieu_do_ngu_hanh && (
             <details className="rounded-2xl border border-line/70 bg-surface/40 p-4" data-testid="co-van-ngu-hanh">
-              <summary className="cursor-pointer font-serif text-lg text-fg">Năm hành trong ngày sinh · Nhật chủ {kq.bieu_do_ngu_hanh.nhat_chu}</summary>
-              <p className="mt-2 text-xs text-fg-faint">{kq.bieu_do_ngu_hanh.co_gio ? "Đủ tám chữ (có giờ sinh)" : "Sáu chữ (chưa có giờ sinh)"}</p>
+              <summary className="cursor-pointer font-serif text-lg text-fg">{en ? `Five Elements in your birth date · Day Master ${kq.bieu_do_ngu_hanh.nhat_chu}` : `Năm hành trong ngày sinh · Nhật chủ ${kq.bieu_do_ngu_hanh.nhat_chu}`}</summary>
+              <p className="mt-2 text-xs text-fg-faint">{kq.bieu_do_ngu_hanh.co_gio
+                ? (en ? "Full 8 characters (with birth time)" : "Đủ tám chữ (có giờ sinh)")
+                : (en ? "6 characters (no birth time)" : "Sáu chữ (chưa có giờ sinh)")}</p>
               <div className="mt-3 space-y-1.5">
                 {kq.bieu_do_ngu_hanh.hanh.map((h) => (
                   <div key={h.hanh_ma} className="flex items-center gap-2 text-xs">
@@ -630,7 +666,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
           {kq.goi_y_nang_bac && kq.goi_y_nang_bac.length > 0 && (
             <section className="rounded-2xl border border-line/70 bg-bg/40 p-4 text-sm" data-testid="co-van-nang-bac">
-              <p className="flex items-center gap-2 font-medium text-fg"><Layers className="size-4 text-gold" aria-hidden /> Thêm dữ kiện để có thêm cách xem</p>
+              <p className="flex items-center gap-2 font-medium text-fg"><Layers className="size-4 text-gold" aria-hidden /> {en ? "Add details to unlock more lenses" : "Thêm dữ kiện để có thêm cách xem"}</p>
               <ul className="mt-2 space-y-1.5 text-xs text-fg-muted">
                 {kq.goi_y_nang_bac.map((g) => <li key={g.nhan}><span className="font-medium text-fg">{g.nhan}</span> — {g.ly_do}</li>)}
               </ul>
@@ -638,14 +674,14 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           )}
 
           {kq.lien_ket_mach && (
-            <Link href={kq.lien_ket_mach.duong}
+            <Link href={dg(kq.lien_ket_mach.duong)}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-medium text-gold hover:bg-gold/20">
-              <Compass className="size-4" aria-hidden /> Xem kỹ hơn: {kq.lien_ket_mach.ten}
+              <Compass className="size-4" aria-hidden /> {en ? "Read deeper:" : "Xem kỹ hơn:"} {kq.lien_ket_mach.ten}
             </Link>
           )}
           {kq.ket && <p className="text-xs leading-relaxed text-fg-faint">{kq.ket}</p>}
-          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null}
-            cauHoi="Ba cách nhìn này có giúp bạn quyết định không?" />
+          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null} khongCta={en}
+            cauHoi={en ? "Did these three perspectives help you think through your decision?" : "Ba cách nhìn này có giúp bạn quyết định không?"} />
         </div>
       )}
     </div>

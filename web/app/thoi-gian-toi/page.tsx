@@ -42,8 +42,13 @@ export default async function Page(p: P) {
         {!en && <div className="-mt-5 mb-5"><NutXuongForm moDun="thoi_gian" nhan="Nhập ngày sinh · xem ngay" chon={'[data-testid="tgt-nhap"]'} /></div>}
         <ThoiGianToi cacNam={n.cac_nam} namBanDau={banDau} />
         {/* CV-4: người xem thời gian tới thường có một việc cụ thể trong năm → Cố vấn trả lời đúng việc ấy. */}
-        {!en && <MoiHoiQuyetDinh className="mt-8" tu="thoi_gian_toi" tieuDe="Đang cân nhắc một việc cụ thể trong năm?"
-          loiDan="Mở shop, mua nhà, nghỉ việc: Cố vấn đọc đúng việc ấy, nói tháng nào hợp, cần chuẩn bị gì và hướng cửa có hợp không." />}
+        {en ? (
+          <MoiHoiQuyetDinh en className="mt-8" tu="thoi_gian_toi" tieuDe="Weighing a specific decision this year?"
+            loiDan="Opening a shop, buying a home, changing jobs: the Decision Advisor looks at your exact question — which months fit, what to prepare, and whether the door direction helps." />
+        ) : (
+          <MoiHoiQuyetDinh className="mt-8" tu="thoi_gian_toi" tieuDe="Đang cân nhắc một việc cụ thể trong năm?"
+            loiDan="Mở shop, mua nhà, nghỉ việc: Cố vấn đọc đúng việc ấy, nói tháng nào hợp, cần chuẩn bị gì và hướng cửa có hợp không." />
+        )}
         {/* EN-ALL GĐ 8: trang năm (/nam) chưa mở bản Anh → bản Anh không có dòng link này. */}
         {!en && (
           <div className="mt-8 space-y-2 text-sm text-fg-muted">

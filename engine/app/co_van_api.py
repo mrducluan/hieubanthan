@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.calc import tuvi_an_sao
@@ -13,8 +13,9 @@ from app.config import ENGINE_VERSION
 from app.luangiai import co_van_tam_tai as cv
 from app.luangiai import su_vu_tuc_thoi as sv
 from app.kb.loi import L
-from app import config
+from app import config, loi_http
 from app.config import Region
+from app.narrative import phan_loai_en
 from app.tuvi_api import TuanTrietInput, _DauVao, _loi_an_sao
 
 router = APIRouter(tags=["co-van"])
@@ -63,18 +64,18 @@ class CoVanIn(BaseModel):
 
 
 @router.post("/v1/co-van")
-def api_co_van(inp: CoVanIn) -> dict:
+def api_co_van(inp: CoVanIn, request: Request) -> dict:
     if not (1930 <= inp.ngay_sinh.year <= 2025):
-        raise HTTPException(422, detail="Năm sinh cần nằm trong khoảng 1930–2025.")
+        raise loi_http.loi(422, "nam_sinh_1930_2025", "Năm sinh cần nằm trong khoảng 1930–2025.")
     if inp.doi_tac:
         if not inp.doi_tac.dong_y_tu_nguyen:
-            raise HTTPException(422, detail="Cần xác nhận người liên quan đã đồng ý cho dùng ngày sinh.")
+            raise loi_http.loi(422, "dong_y_nguoi_lien_quan", "Cần xác nhận người liên quan đã đồng ý cho dùng ngày sinh.")
         if not (1930 <= inp.doi_tac.ngay_sinh.year <= 2025):
-            raise HTTPException(422, detail="Năm sinh người liên quan cần nằm trong khoảng 1930–2025.")
+            raise loi_http.loi(422, "nam_sinh_nguoi_lien_quan", "Năm sinh người liên quan cần nằm trong khoảng 1930–2025.")
         hn = inp.ngay_xem or config.hom_nay_vn()
         ns = inp.doi_tac.ngay_sinh
         if hn.year - ns.year - ((hn.month, hn.day) < (ns.month, ns.day)) < config.TUOI_NGUOI_LON:
-            raise HTTPException(422, detail="Người liên quan cần đủ 16 tuổi.")
+            raise loi_http.loi(422, "nguoi_lien_quan_du_16", "Người liên quan cần đủ 16 tuổi.")
     co_gio = bool(inp.gio_sinh and inp.do_tin_gio != "unknown")
     ngay_sinh = inp.ngay_sinh
     gio_sinh = inp.gio_sinh if co_gio else None
@@ -99,25 +100,26 @@ def api_co_van(inp: CoVanIn) -> dict:
                 "Chưa khai múi giờ nơi sinh: Bát tự đang so mốc giao tiết theo giờ Việt Nam. Người sinh sát ngày giao tiết "
                 "(đầu tháng dương lịch) có thể lệch trụ tháng, trụ năm — khai múi giờ nơi sinh trong hồ sơ để tính đúng."))})
     try:
-        kq = cv.lap(
-            cau_hoi=inp.cau_hoi,
-            ngay_sinh=ngay_sinh,
-            gioi_tinh=inp.gioi_tinh,
-            gio_sinh=gio_sinh,
-            do_tin_gio=inp.do_tin_gio if co_gio else "unknown",
-            noi_sinh=inp.noi_sinh,
-            tz_lich=tz_lich,
-            utc_lich=utc_lich,
-            nha=inp.nha.model_dump() if inp.nha else None,
-            mat_bang=inp.mat_bang.model_dump() if inp.mat_bang else None,
-            doi_tac=inp.doi_tac.model_dump() if inp.doi_tac else None,
-            che_do=inp.che_do,
-            ngay_xem=inp.ngay_xem,
-        )
+        with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "co_van", request.headers.get("x-phan-loai-ai") == "1"):
+            kq = cv.lap(
+                cau_hoi=inp.cau_hoi,
+                ngay_sinh=ngay_sinh,
+                gioi_tinh=inp.gioi_tinh,
+                gio_sinh=gio_sinh,
+                do_tin_gio=inp.do_tin_gio if co_gio else "unknown",
+                noi_sinh=inp.noi_sinh,
+                tz_lich=tz_lich,
+                utc_lich=utc_lich,
+                nha=inp.nha.model_dump() if inp.nha else None,
+                mat_bang=inp.mat_bang.model_dump() if inp.mat_bang else None,
+                doi_tac=inp.doi_tac.model_dump() if inp.doi_tac else None,
+                che_do=inp.che_do,
+                ngay_xem=inp.ngay_xem,
+            )
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)) from e
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e)) from e
     return {"engine_version": ENGINE_VERSION, **kq, **({"co_canh_bao": canh_bao} if canh_bao else {})}
 
 
@@ -144,23 +146,24 @@ class SuVuIn(BaseModel):
 
 
 @router.post("/v1/co-van/su-vu")
-def api_co_van_su_vu(inp: SuVuIn) -> dict:
+def api_co_van_su_vu(inp: SuVuIn, request: Request) -> dict:
     if inp.ngay_sinh and not (1900 <= inp.ngay_sinh.year and inp.ngay_sinh <= config.hom_nay_vn()):
         # Chỉ cần ngày sinh cho cổng TUOI-16 → nhận mọi ngày hợp lệ, không chặn người sinh trước 1930 / sau 2025.
         raise HTTPException(422, detail=L("chang3.ngay_sinh", "Ngày sinh cần trong khoảng từ năm 1900 đến hôm nay."))
     try:
-        kq = sv.xem_su_vu(
-            cau_hoi=inp.cau_hoi,
-            tinh_huong=inp.tinh_huong,
-            ngay_xem=inp.ngay_xem,
-            gio_xem=inp.gio_xem,
-            utc=inp.utc,
-            gia_tri_hao=list(inp.gia_tri_hao) if inp.gia_tri_hao else None,
-            hat_giong=inp.hat_giong,
-            ngay_sinh=inp.ngay_sinh,
-        )
+        with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "co_van", request.headers.get("x-phan-loai-ai") == "1"):
+            kq = sv.xem_su_vu(
+                cau_hoi=inp.cau_hoi,
+                tinh_huong=inp.tinh_huong,
+                ngay_xem=inp.ngay_xem,
+                gio_xem=inp.gio_xem,
+                utc=inp.utc,
+                gia_tri_hao=list(inp.gia_tri_hao) if inp.gia_tri_hao else None,
+                hat_giong=inp.hat_giong,
+                ngay_sinh=inp.ngay_sinh,
+            )
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)) from e
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e)) from e
     return {"engine_version": ENGINE_VERSION, **kq}
 
 

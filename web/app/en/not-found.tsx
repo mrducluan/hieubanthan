@@ -2,6 +2,7 @@
 // không lọt chữ Việt; noindex.
 import type { Metadata } from "next";
 import Lien from "@/components/khung/Lien";
+import { CoVietNam } from "@/components/khung/CoNgonNgu";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: { absolute: "Page not found — Hieuban" }, robots: { index: false, follow: true } };
@@ -16,7 +17,7 @@ export default function NotFoundEn() {
         <Button asChild><Lien href="/en/numerology">Numerology</Lien></Button>
         <Button asChild variant="secondary"><Lien href="/en/tarot">Tarot</Lien></Button>
       </div>
-      <p className="mt-6 text-sm text-fg-muted"><Lien href="/en" className="text-gold hover:underline">English home</Lien> · <Lien href="/" hrefLang="vi" className="text-gold hover:underline">Tiếng Việt</Lien></p>
+      <p className="mt-6 text-sm text-fg-muted"><Lien href="/en" className="text-gold hover:underline">English home</Lien> · <a href="/" lang="vi" hrefLang="vi" className="inline-flex items-center gap-1.5 text-gold hover:underline"><CoVietNam className="inline h-3.5 w-5" /> Vietnamese</a></p>
     </div>
   );
 }

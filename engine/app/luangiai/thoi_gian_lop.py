@@ -165,7 +165,11 @@ def hang_lop(o: dict, truoc: dict | None = None) -> list[dict]:
     thiếu giới tính thì lời mời bổ sung chỉ nói ở tháng đầu."""
     cg, pt, nd = o["con_giap"], o["phong_thuy"], o["ngay_dep"]
     kn = _kb()["ngay_dep"]
-    ds = ", ".join(L("tgl.ngay_am", "{ngay} (âm {am})", ngay=_dm(x['ngay']), am=x['am']) for x in nd)
+    if ngon_ngu.la_viet():
+        ds = ", ".join(L("tgl.ngay_am", "{ngay} (âm {am})", ngay=_dm(x['ngay']), am=x['am']) for x in nd)
+    else:
+        from app.luangiai import lich_hien as _lh  # noqa: PLC0415
+        ds = ", ".join(L("tgl.ngay_am", "{ngay} (âm {am})", ngay=_dm(x['ngay']), am=_lh.am_chu(x['am'], co_tien_to=False)) for x in nd)
     yen = pt.get("yen") or []
     if not truoc:
         cau_yen = pt.get("loi_yen") or ""

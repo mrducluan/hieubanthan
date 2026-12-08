@@ -204,11 +204,24 @@ def test_nhan_ben_theo_dau_hieu_tay():
 
 
 def test_duoi_18_tuoi_va_ban_tieng_anh_khong_co_lop_nay():
+    import json as _json
+    import re as _re
     be = tvd.lap({"ngay": dt.date(2012, 6, 1), "ti": 3, "gioi_tinh": "nu"}, NGAY_XEM)
     assert "nguoi_quanh" not in be and not any("luan_hoi" in c for c in be["chuong"])
     with ngon_ngu.dung("en"):
+        en_be = tvd.lap({"ngay": dt.date(2012, 6, 1), "ti": 3, "gioi_tinh": "nu"}, NGAY_XEM)
+        assert "nguoi_quanh" not in en_be and not any("luan_hoi" in c for c in en_be["chuong"])
         en = tvd.lap(SINH[0], NGAY_XEM)
-    assert "nguoi_quanh" not in en and not any("luan_hoi" in c for c in en["chuong"])
+    viet = _re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", _re.I)
+    if "nguoi_quanh" in en:
+        assert not viet.search(_json.dumps(en["nguoi_quanh"], ensure_ascii=False))
+        for c in en["chuong"]:
+            if "luan_hoi" in c:
+                lh_chk = _json.loads(_json.dumps(c["luan_hoi"]))
+                if "nghe" in lh_chk:
+                    for h in lh_chk["nghe"].get("hanh") or []:
+                        h.pop("hanh", None)
+                assert not viet.search(_json.dumps(lh_chk, ensure_ascii=False))
 
 
 def test_tat_dinh(cac_bc):

@@ -121,7 +121,7 @@ export const MenuDauTrang: GlobalConfig = {
             description: "Để trống = mục cha chỉ là một liên kết, không có bảng thả xuống." },
           fields: [
             ...truongLienKet,
-            { name: "mo_ta", label: "Mô tả ngắn (một dòng dưới tên)", type: "text", maxLength: 80 },
+            { name: "mo_ta", label: "Mô tả ngắn (một dòng dưới tên)", type: "text", maxLength: 80, localized: true },
           ],
         },
       ],

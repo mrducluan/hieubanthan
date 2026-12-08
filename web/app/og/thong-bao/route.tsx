@@ -1,18 +1,15 @@
-// GET /og/thong-bao?loai=…&d=yyyy-mm-dd[&so=N] — ảnh BANNER của thông báo Web Push ("rich notification"), tỉ lệ 2:1
-// (1024×512 — Android, Windows, ChromeOS hiện ảnh lớn dưới chữ; iPhone / macOS chỉ hiện biểu tượng app).
-// Chữ trong ảnh CHỈ từ danh mục cố định theo loại + con số + ngày — không nhận chữ tự do (không ai chèn nội dung lạ vào
-// thông báo của site). Không phải thẻ chia sẻ nên không có mã QR. Cache lâu: cùng tham số → cùng ảnh.
+// GET /og/thong-bao?loai=…&d=yyyy-mm-dd[&so=N][&lang=en] — ảnh BANNER của thông báo Web Push ("rich notification").
 import { ImageResponse } from "next/og";
-import { bam, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { SVG_BIEU_TUONG } from "@/lib/bieu-tuong";
 import { LOAI_THONG_BAO, type LoaiThongBao } from "@/lib/web-push";
+import { mdyUs } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
 const W = 1024, H = 512;
 
-/** Nhãn nhỏ · tiêu đề lớn · dòng phụ — theo loại. `{so}` thay bằng con số khi có. */
-const CHU: Record<LoaiThongBao, { nhan: string; tieu: string; phu: string; mau: string }> = {
+const CHU_VI: Record<LoaiThongBao, { nhan: string; tieu: string; phu: string; mau: string }> = {
   ngay: { nhan: "Sáng nay của bạn", tieu: "Ngày cá nhân {so}", phu: "Một câu tự soi cho hôm nay", mau: MAU.vang },
   thang: { nhan: "Tháng mới của bạn", tieu: "Tháng cá nhân {so}", phu: "Nhịp của 30 ngày tới", mau: MAU.vang },
   tuan: { nhan: "Sáng thứ Hai", tieu: "Tuần này của bạn", phu: "Ngày thuận · ngày nên đi chậm", mau: MAU.ngoc },
@@ -23,9 +20,20 @@ const CHU: Record<LoaiThongBao, { nhan: string; tieu: string; phu: string; mau: 
   thu: { nhan: "Thông báo thử", tieu: "Thiết bị này đã nhận", phu: "Thông báo hình ảnh đang chạy", mau: MAU.ngoc },
 };
 
-const THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const CHU_EN: Record<LoaiThongBao, { nhan: string; tieu: string; phu: string; mau: string }> = {
+  ngay: { nhan: "Your morning prompt", tieu: "Personal Day {so}", phu: "One reflection prompt for today", mau: MAU.vang },
+  thang: { nhan: "Your new month", tieu: "Personal Month {so}", phu: "Theme for the next 30 days", mau: MAU.vang },
+  tuan: { nhan: "Monday morning", tieu: "Your week ahead", phu: "Favorable days · days to pace yourself", mau: MAU.ngoc },
+  tiet: { nhan: "Solar term", tieu: "New energy month", phu: "Monthly rhythm for your home", mau: MAU.ngoc },
+  xuan: { nhan: "Li Chun · Lunar New Year", tieu: "New solar year", phu: "Opening a fresh cycle", mau: MAU.vang },
+  hai_la_so: { nhan: "Start of the month", tieu: "Zi Wei & BaZi", phu: "What both charts highlight this month", mau: MAU.trang },
+  moc: { nhan: "Today", tieu: "Your saved reminder", phu: "A gentle prompt, not a prediction", mau: MAU.vang },
+  thu: { nhan: "Test notification", tieu: "Notifications are active", phu: "Rich banner alerts are working here", mau: MAU.ngoc },
+};
 
-/** Biểu tượng bên phải cho loại không có con số: vòng lịch / trăng / hai vòng giao nhau. */
+const THU_VI = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const THU_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
 function Hinh({ loai, mau }: { loai: LoaiThongBao; mau: string }) {
   const c = 150;
   return (
@@ -57,6 +65,7 @@ function Hinh({ loai, mau }: { loai: LoaiThongBao; mau: string }) {
 
 export async function GET(req: Request) {
   const u = new URL(req.url);
+  const en = langTuThamSo(u.searchParams.get("lang")) === "en";
   const loaiTs = u.searchParams.get("loai") ?? "";
   const loai: LoaiThongBao = (LOAI_THONG_BAO as readonly string[]).includes(loaiTs) ? (loaiTs as LoaiThongBao) : "moc";
   const soTs = Number(u.searchParams.get("so"));
@@ -64,8 +73,9 @@ export async function GET(req: Request) {
   const d = u.searchParams.get("d") ?? "";
   const ngay = /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T00:00:00Z`) : null;
   const dongNgay = ngay && !Number.isNaN(ngay.getTime())
-    ? `${THU[ngay.getUTCDay()]}, ${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "";
-  const c = CHU[loai];
+    ? (en ? `${THU_EN[ngay.getUTCDay()]}, ${mdyUs(d)}` : `${THU_VI[ngay.getUTCDay()]}, ${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`)
+    : "";
+  const c = (en ? CHU_EN : CHU_VI)[loai];
   const tieu = c.tieu.replace(" {so}", so ? ` ${so}` : "");
   const fonts = await napPhong();
   const sao = saoRai(bam(`${loai}${d}${so ?? ""}`), 70, W, H);
@@ -82,7 +92,7 @@ export async function GET(req: Request) {
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt="" width={48} height={48} src={bieuTuong} style={{ borderRadius: 12 }} />
-            <div style={{ display: "flex", fontSize: 24, color: MAU.mo2 }}>Hiểu Bản Thân</div>
+            <div style={{ display: "flex", fontSize: 24, color: MAU.mo2 }}>{en ? "Hieuban" : "Hiểu Bản Thân"}</div>
           </div>
           <div style={{ display: "flex", marginTop: 54, fontSize: 24, letterSpacing: 4, textTransform: "uppercase", color: c.mau }}>{c.nhan}</div>
           <div style={{ display: "flex", marginTop: 10, fontSize: 64, lineHeight: 1.1, fontFamily: "Serif" }}>{tieu}</div>

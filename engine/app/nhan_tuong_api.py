@@ -16,16 +16,17 @@ import datetime as _dt
 import math
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app import config
+from app import config, loi_http
 from app.config import ENGINE_VERSION
 from app.kb.loi import L
 from app.calc import nhan_tuong as calc
 from app.calc import nhan_tuong_do as calc_do
 from app.kb import nhan_tuong_do_hinh as do_hinh_kb
 from app.luangiai import nhan_tuong as nt
+from app.narrative import phan_loai_en
 from app.tuvi_api import TuanTrietInput, _MaMau, _Phieu
 
 router = APIRouter(prefix="/v1/nhan-tuong", tags=["nhan-tuong"])
@@ -202,8 +203,9 @@ def api_luan_giai(inp: LuanGiaiNTInput) -> dict:
 
 
 @router.post("/hoi")
-def api_hoi(inp: HoiNTInput) -> dict:
-    kq = nt.hoi(inp.cau_hoi, inp.tra_loi, nam_sinh=inp.nam_sinh, gioi_tinh=inp.gioi_tinh)
+def api_hoi(inp: HoiNTInput, request: Request) -> dict:
+    with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "nhan_tuong", request.headers.get("x-phan-loai-ai") == "1"):
+        kq = nt.hoi(inp.cau_hoi, inp.tra_loi, nam_sinh=inp.nam_sinh, gioi_tinh=inp.gioi_tinh)
     return {"engine_version": ENGINE_VERSION, "pham_vi": "nhan_tuong_hoi", **kq}
 
 
@@ -211,7 +213,7 @@ def api_hoi(inp: HoiNTInput) -> dict:
 def api_do_anh(inp: DoAnhInput) -> dict:
     kq = calc.tam_dinh_tu_diem(inp.model_dump())
     if kq is None:
-        raise HTTPException(422, detail="Bốn điểm phải đi từ chân tóc xuống cằm (trên → dưới).")
+        raise loi_http.loi(422, "bon_diem_mat", "Bốn điểm phải đi từ chân tóc xuống cằm (trên → dưới).")
     return {"engine_version": ENGINE_VERSION, "pham_vi": "nhan_tuong_tam_dinh", "tam_dinh": kq}
 
 
@@ -222,7 +224,7 @@ def api_do_mat(inp: DoMatInput) -> dict:
                             [{"goc": n.goc, "ti_le": n.ti_le, "diem": {k: v.model_dump() for k, v in n.diem.items()}} for n in inp.nghieng],
                             dac_trung_3d=inp.dac_trung_3d)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, "pham_vi": "nhan_tuong_do_mat", "can_xac_nhan": True, **kq}
 
 

@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import type { KetQuaHopDoiT } from "@/components/hop-doi/KetQuaHopDoi";
 import { chepLink } from "@/components/chia-se/GuiLink";
 import { ghi } from "@/lib/do-luong";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 interface Props {
   kq: KetQuaHopDoiT;
@@ -36,7 +37,7 @@ function catDong(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxL
   return lines;
 }
 
-function veTheStory(kq: KetQuaHopDoiT, tenA: string, tenB: string): string | null {
+function veTheStory(kq: KetQuaHopDoiT, tenA: string, tenB: string, en: boolean): string | null {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
@@ -68,7 +69,9 @@ function veTheStory(kq: KetQuaHopDoiT, tenA: string, tenB: string): string | nul
   ctx.strokeRect(48, 48, 984, 1254);
 
   // Eyebrow + nhãn quan hệ
-  const nhanQH = kq.quan_he?.ten ? `HỢP ĐÔI · ${kq.quan_he.ten.toUpperCase()}` : "HỢP ĐÔI THẦN SỐ";
+  const nhanQH = en
+    ? (kq.quan_he?.ten ? `COMPATIBILITY · ${kq.quan_he.ten.toUpperCase()}` : "NUMEROLOGY COMPATIBILITY")
+    : (kq.quan_he?.ten ? `HỢP ĐÔI · ${kq.quan_he.ten.toUpperCase()}` : "HỢP ĐÔI THẦN SỐ");
   ctx.fillStyle = "#d6b56c";
   ctx.font = "600 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
   ctx.textAlign = "center";
@@ -116,9 +119,9 @@ function veTheStory(kq: KetQuaHopDoiT, tenA: string, tenB: string): string | nul
 
   const capChinh = kq.cac_cap[0]?.nghia;
   const khoi = [
-    { nhan: "DỄ HOÀ Ở ĐÂU", mau: "#6ec4a7", noi: capChinh?.hoa ?? kq.cach_doc },
-    { nhan: "NÊN CHÚ Ý ĐỂ ÊM", mau: "#f0b35c", noi: capChinh?.va ?? "" },
-    { nhan: "VIỆC NÊN CÙNG LÀM", mau: "#d6b56c", noi: capChinh?.cung_lam ?? kq.quan_he?.cau_hoi_chung ?? "" },
+    { nhan: en ? "WHERE YOU FLOW" : "DỄ HOÀ Ở ĐÂU", mau: "#6ec4a7", noi: capChinh?.hoa ?? kq.cach_doc },
+    { nhan: en ? "WATCH OUT FOR" : "NÊN CHÚ Ý ĐỂ ÊM", mau: "#f0b35c", noi: capChinh?.va ?? "" },
+    { nhan: en ? "TRY TOGETHER" : "VIỆC NÊN CÙNG LÀM", mau: "#d6b56c", noi: capChinh?.cung_lam ?? kq.quan_he?.cau_hoi_chung ?? "" },
   ].filter((x) => x.noi);
 
   let y = 665;
@@ -147,35 +150,37 @@ function veTheStory(kq: KetQuaHopDoiT, tenA: string, tenB: string): string | nul
   ctx.textAlign = "center";
   ctx.fillStyle = "#d6b56c";
   ctx.font = "600 26px Georgia, serif";
-  ctx.fillText("Hiểu Bản Thân · hieuban.com/hop-doi", 540, 1230);
+  ctx.fillText(en ? "Hieuban · hieuban.com/en/compatibility" : "Hiểu Bản Thân · hieuban.com/hop-doi", 540, 1230);
   ctx.fillStyle = "#8a96ad";
   ctx.font = "400 21px ui-sans-serif, system-ui, sans-serif";
-  ctx.fillText("Thẻ tóm tắt không hiển thị ngày sinh · Chỉ để tham khảo phối hợp", 540, 1268);
+  ctx.fillText(en ? "Summary card hides birth dates · For reflection only" : "Thẻ tóm tắt không hiển thị ngày sinh · Chỉ để tham khảo phối hợp", 540, 1268);
 
   return canvas.toDataURL("image/png");
 }
 
 export function TheChiaSeHopDoi({ kq, tenA, tenB }: Props) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const [daChep, setDaChep] = useState(false);
   const [daTai, setDaTai] = useState(false);
 
   const capChinh = kq.cac_cap[0]?.nghia;
-  const nhanQH = kq.quan_he?.ten ?? "Hai người";
+  const nhanQH = kq.quan_he?.ten ?? (en ? "Two people" : "Hai người");
 
   async function taiAnhStory() {
     if (typeof document !== "undefined" && "fonts" in document) {
       await document.fonts.ready.catch(() => undefined);
     }
-    const url = veTheStory(kq, tenA, tenB);
+    const url = veTheStory(kq, tenA, tenB, en);
     if (!url) return;
-    const tenTep = `hop-doi-${kq.a.duong_doi}-${kq.b.duong_doi}.png`;
+    const tenTep = `${en ? "compatibility" : "hop-doi"}-${kq.a.duong_doi}-${kq.b.duong_doi}.png`;
     // Ưu tiên Web Share API với tệp ảnh trên điện thoại (iOS Safari); fallback tải trực tiếp trên máy tính.
     try {
       if (typeof navigator !== "undefined" && "canShare" in navigator && typeof fetch !== "undefined") {
         const blob = await (await fetch(url)).blob();
         const file = new File([blob], tenTep, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Hợp đôi ${kq.a.duong_doi} & ${kq.b.duong_doi}` });
+          await navigator.share({ files: [file], title: en ? `Compatibility ${kq.a.duong_doi} & ${kq.b.duong_doi}` : `Hợp đôi ${kq.a.duong_doi} & ${kq.b.duong_doi}` });
           setDaTai(true);
           setTimeout(() => setDaTai(false), 2500);
           ghi("share_created", { kind: "hop_doi_story", quan_he: kq.quan_he?.ma ?? "nguoi_yeu" });
@@ -195,13 +200,19 @@ export function TheChiaSeHopDoi({ kq, tenA, tenB }: Props) {
   }
 
   async function chepTomTat() {
-    const dong = [
+    const dong = (en ? [
+      `✨ Compatibility (${nhanQH}): ${tenA} (Life Path ${kq.a.duong_doi}) & ${tenB} (Life Path ${kq.b.duong_doi})`,
+      capChinh?.hoa ? `• Flow: ${capChinh.hoa}` : "",
+      capChinh?.va ? `• Watch out: ${capChinh.va}` : "",
+      capChinh?.cung_lam ? `• Try together: ${capChinh.cung_lam}` : "",
+      "Compare your numbers privately: https://hieuban.com/en/compatibility",
+    ] : [
       `✨ Hợp đôi (${nhanQH}): ${tenA} (số ${kq.a.duong_doi}) & ${tenB} (số ${kq.b.duong_doi})`,
       capChinh?.hoa ? `• Dễ hoà: ${capChinh.hoa}` : "",
       capChinh?.va ? `• Nên chú ý: ${capChinh.va}` : "",
       capChinh?.cung_lam ? `• Việc nên cùng làm: ${capChinh.cung_lam}` : "",
       `Xem cặp số của hai bạn (không lưu ngày sinh): https://hieuban.com/hop-doi`,
-    ].filter(Boolean).join("\n");
+    ]).filter(Boolean).join("\n");
     const res = await chepLink(dong);
     if (res === "da_chep") {
       setDaChep(true);
@@ -215,21 +226,23 @@ export function TheChiaSeHopDoi({ kq, tenA, tenB }: Props) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="eyebrow flex items-center gap-1.5 text-gold">
-            <Sparkles className="size-3.5" aria-hidden /> Thẻ tóm tắt chia sẻ
+            <Sparkles className="size-3.5" aria-hidden /> {en ? "Shareable summary card" : "Thẻ tóm tắt chia sẻ"}
           </p>
           <p className="mt-1 font-serif text-lg text-fg">
-            Lưu thẻ cặp số {kq.a.duong_doi} &amp; {kq.b.duong_doi} ({nhanQH})
+            {en ? `Save card for ${kq.a.duong_doi} & ${kq.b.duong_doi} (${nhanQH})` : `Lưu thẻ cặp số ${kq.a.duong_doi} & ${kq.b.duong_doi} (${nhanQH})`}
           </p>
           <p className="mt-1 text-xs text-fg-muted">
-            Thẻ chỉ hiện tên hiển thị, con số Đường đời và điểm hoà — tuyệt đối không ghi ngày sinh hay tuổi.
+            {en
+              ? "Shows display names, Life Path numbers, and key flow notes only — never your birth date or age."
+              : "Thẻ chỉ hiện tên hiển thị, con số Đường đời và điểm hoà — tuyệt đối không ghi ngày sinh hay tuổi."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button type="button" size="sm" onClick={() => void taiAnhStory()} data-testid="tai-the-story-hop-doi">
-            <Download aria-hidden /> {daTai ? "Đã tải ảnh Story" : "Tải ảnh Story"}
+            <Download aria-hidden /> {daTai ? (en ? "Story card saved" : "Đã tải ảnh Story") : (en ? "Save Story card" : "Tải ảnh Story")}
           </Button>
           <Button type="button" size="sm" variant="secondary" onClick={() => void chepTomTat()} data-testid="chep-tom-tat-hop-doi">
-            {daChep ? <Check aria-hidden /> : <Copy aria-hidden />} {daChep ? "Đã sao chép" : "Chép tóm tắt"}
+            {daChep ? <Check aria-hidden /> : <Copy aria-hidden />} {daChep ? (en ? "Copied" : "Đã sao chép") : (en ? "Copy summary" : "Chép tóm tắt")}
           </Button>
         </div>
       </div>

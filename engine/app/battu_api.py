@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Literal
 
-from app import config, ngon_ngu
+from app import config, loi_http, ngon_ngu
 from app.narrative import phan_loai_en
 from app.kb.loi import L
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
@@ -37,7 +37,7 @@ def _sinh(inp: TuanTrietInput) -> tuple[dict, list[dict]]:
             "(đầu tháng dương lịch) có thể lệch trụ tháng, trụ năm — khai múi giờ nơi sinh trong hồ sơ để tính đúng."))})
     # HTT-2 H1: điều hậu theo mùa thực nơi sinh — chỉ khi người dùng chọn VÀ nơi sinh ngoài chí tuyến Nam.
     if inp.dieu_hau == "noi_sinh" and dv.vi_do is None:
-        raise HTTPException(422, detail="Điều hậu theo mùa nơi sinh cần nơi sinh có toạ độ (chọn đúng thành phố trong danh sách)")
+        raise loi_http.loi(422, "dieu_hau_toa_do", "Điều hậu theo mùa nơi sinh cần nơi sinh có toạ độ (chọn đúng thành phố trong danh sách)")
     nam_ban_cau = inp.dieu_hau == "noi_sinh" and nam_ban_cau_kha_dung(dv.vi_do)
     if nam_ban_cau:
         flags.append({"loai": "dieu_hau_nam_ban_cau", "chi_tiet": L("co.dieu_hau_nam_ban_cau", (
@@ -142,10 +142,12 @@ def api_hoi(inp: HoiBTInput, background: BackgroundTasks, request: Request) -> d
         with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "battu", request.headers.get("x-phan-loai-ai") == "1"):
             kq = hoidap_bt.tra_loi(inp.cau_hoi.strip(), sinh=sinh, ngay_xem=inp.ngay_xem)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     kq["co_canh_bao"] = flags + kq["co_canh_bao"]
     background.add_task(nhat_ky.ghi_huyenhoc, "battu", inp.cau_hoi, kq, inp.la_so is not None)
-    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(kq.get("cau_tra_loi", ""), "battu")}
+    van_td = (kq.get("cau_tra_loi", "") if ngon_ngu.la_viet()
+              else "\n".join([kq.get("cau_tra_loi", ""), *(x for x in (kq.get("can_cu") or []) if isinstance(x, str))]))
+    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(van_td, "battu")}
 
 
 class LuanGiaiBTInput(BaseModel):

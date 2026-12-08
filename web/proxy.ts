@@ -5,8 +5,9 @@
 // hieuban.com, giữ nguyên đường dẫn — tránh Google index hai bản trùng nhau. Preview deploy (VERCEL_ENV=preview)
 // và chạy máy không bị ảnh hưởng.
 // QT-0: riêng /quan-tri (+ /api/quan-tri) — làm mới phiên Supabase (Server Component không ghi được cookie) + header noindex.
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { langHtml, maNgonNguEn } from "@/lib/ngon-ngu";
+import { LA_MA_EN, langHtml, maNgonNguEn } from "@/lib/ngon-ngu";
 import { dichRewrite, suaDuongLac } from "@/lib/duong-en";
 import { createServerClient } from "@supabase/ssr";
 import { SITE_CHINH } from "@/lib/seo";
@@ -40,7 +41,66 @@ export const config = {
   ],
 };
 
+function khoaRewrite(): string {
+  return (
+    process.env.CSP_NONCE_SECRET
+    || process.env.LOI_MOI_SECRET
+    || process.env.SAO_KHOA_SECRET
+    || process.env.ENGINE_API_KEY
+    || process.env.SUPABASE_SERVICE_ROLE_KEY
+    || process.env.CRON_SECRET
+    || (!process.env.VERCEL ? "hbt-rewrite-noi-bo-local-dev" : `${process.env.VERCEL_PROJECT_ID || ""}|${process.env.VERCEL_DEPLOYMENT_ID || ""}`)
+  );
+}
+
+function kyRewrite(
+  dichVi: string, maNn: string, hienThi: string, nonce: string, edgeZone: string, edgeCc: string,
+): string {
+  const payload = `${process.env.VERCEL_DEPLOYMENT_ID || "local"}|${dichVi}|${maNn}|${hienThi}|${nonce}|${edgeZone}|${edgeCc}`;
+  return createHmac("sha256", khoaRewrite()).update(payload).digest("hex");
+}
+
+function hopLeRewrite(
+  tok: string, dichVi: string, maNn: string, hienThi: string, nonce: string, edgeZone: string, edgeCc: string,
+): boolean {
+  if (!tok) return false;
+  const expected = kyRewrite(dichVi, maNn, hienThi, nonce, edgeZone, edgeCc);
+  const a = Buffer.from(tok, "utf8");
+  const b = Buffer.from(expected, "utf8");
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export async function proxy(req: NextRequest): Promise<NextResponse> {
+  // Next 16 chạy lại `proxy` trên đích rewrite nội bộ (/en/* → /*): xác thực HMAC đa worker trên (đích, ngôn ngữ,
+  // đường dẫn hiển thị, nonce, vùng cache), xoá token khỏi header request chuyển tiếp và giữ nguyên các header ở lượt 1.
+  const tok = req.headers.get("x-hbt-rewrite-tok");
+  if (tok) {
+    const maNn = req.headers.get("x-ngon-ngu") ?? "";
+    const hienThi = req.headers.get("x-duong-hien-thi") ?? "";
+    const nonce = req.headers.get("x-nonce") ?? "";
+    const edgeZone = req.headers.get("x-hbt-edge-zone") ?? "private-nonce";
+    const edgeCc = req.headers.get("x-hbt-edge-cc") ?? "";
+    if (hopLeRewrite(tok, req.nextUrl.pathname, maNn, hienThi, nonce, edgeZone, edgeCc)) {
+      const hd = new Headers(req.headers);
+      hd.delete("x-hbt-rewrite-tok");
+      hd.delete("x-hbt-edge-zone");
+      hd.delete("x-hbt-edge-cc");
+      const res = NextResponse.next({ request: { headers: hd } });
+      const csp = req.headers.get("content-security-policy");
+      if (csp) res.headers.set("content-security-policy", csp);
+      res.headers.set("x-hbt-cache-zone", edgeZone);
+      if (edgeCc) {
+        res.headers.set("vercel-cdn-cache-control", edgeCc);
+        res.headers.set("cdn-cache-control", edgeCc);
+      }
+      if (LA_MA_EN.test(maNn)) {
+        res.headers.set("content-language", langHtml(maNn));
+        // Trang public-edge EN chuẩn hoá về một bản "en" thống nhất → không phát Vary: Accept-Language làm phân mảnh CDN cache.
+        if (edgeZone !== "public-edge") res.headers.append("Vary", "Accept-Language");
+      }
+      return res;
+    }
+  }
   const host = req.headers.get("host") ?? "";
   if (process.env.VERCEL_ENV === "production" && host.endsWith(".vercel.app")) {
     const dich = new URL(req.nextUrl.pathname + req.nextUrl.search, process.env.NEXT_PUBLIC_SITE_URL || SITE_CHINH);
@@ -61,10 +121,11 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   // theo header. Bảng `lib/duong-en.json` là nguồn duy nhất; trang chưa mở không rewrite (404 tiếng Anh).
   const dichVi = tiengAnh ? dichRewrite(pathname) : null;
   // Q-I3 — cache HTML trang công khai ở CDN mà vẫn giữ CSP-2 (nonce + 'strict-dynamic'):
-  // - Trang công khai KHÔNG query: nonce ổn định theo (bản deploy, đường dẫn) cho MỌI lượt (kể cả người đã đăng nhập —
-  //   CDN có thể trả bản đã cache cho họ, header phải khớp nonce trong HTML đó). Chỉ khách vãng lai mới được ghi vào cache.
-  // - Còn lại (có query, /en, quản trị, tài khoản, thanh toán…): nonce ngẫu nhiên mỗi lượt, không cache.
-  const duongCongKhai = !quanTri && !tiengAnh && laDuongCongKhaiCache(pathname);
+  // - Trang công khai KHÔNG query (cả VI và cụm kiến thức tĩnh /en/*): nonce ổn định theo (bản deploy, đường dẫn) cho MỌI
+  //   lượt (kể cả người đã đăng nhập — CDN có thể trả bản đã cache cho họ, header phải khớp nonce trong HTML đó). Chỉ khách
+  //   vãng lai mới được ghi vào cache.
+  // - Còn lại (có query, /en trang chủ & công cụ động, quản trị, tài khoản, thanh toán…): nonce ngẫu nhiên mỗi lượt, không cache.
+  const duongCongKhai = !quanTri && laDuongCongKhaiCache(pathname);
   const khongQuery = !req.nextUrl.search || req.nextUrl.search === "?";
   const nonceCoDinh = duongCongKhai && khongQuery ? await nonceOnDinh(pathname) : null;
   const ghiCache = nonceCoDinh ? coTheCacheCongKhai({
@@ -75,14 +136,20 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
     acceptLanguage: req.headers.get("accept-language"),
   }) : false;
   const headerCache = ghiCache ? headerCacheEdge() : null;
+  const edgeZone = headerCache ? "public-edge" : duongCongKhai ? "public-bypass" : "private-nonce";
+  const edgeCc = headerCache ?? (duongCongKhai ? "private, no-store" : "");
   const nonce = nonceCoDinh ?? taoNonce();
   const csp = taoCsp(nonce);
   const dau = new Headers(req.headers);   // chép SAU khi làm mới phiên → cookie mới đi kèm request
+  dau.delete("x-hbt-rewrite-tok");
+  dau.delete("x-hbt-edge-zone");
+  dau.delete("x-hbt-edge-cc");
   dau.set("x-nonce", nonce);
   dau.set("content-security-policy", csp);
   // QTE: bản tiếng Anh ở /en — layout đọc `x-ngon-ngu` để dựng khung tiếng Anh; route API chuyển tiếp header này tới engine.
-  // Ý7: biến thể thị trường (en-us) theo Accept-Language — chỉ khi engine có bản phủ; còn lại "en".
-  const maEn = tiengAnh ? maNgonNguEn(req.headers.get("accept-language")) : "vi";
+  // Ý7: biến thể thị trường (en-us) theo Accept-Language giữ cho trang chủ & công cụ động; cụm kiến thức tĩnh /en/*
+  // (public-edge) dùng một bản "en" thống nhất (KB đã chuẩn hoá 100% US English) để CDN đạt tỷ lệ hit tối đa.
+  const maEn = tiengAnh ? (duongCongKhai ? "en" : maNgonNguEn(req.headers.get("accept-language"))) : "vi";
   dau.set("x-ngon-ngu", maEn);
   dau.set("x-duong-dan", pathname);   // HTT-1: layout biết trang đang mở (dải gợi ý bản tiếng Anh chỉ ở trang có bản Anh)
   dau.set("x-duong-hien-thi", pathname);   // EN-ALL: URL người dùng thấy (trước rewrite) → canonical, hreflang, nút đổi ngôn ngữ
@@ -90,25 +157,25 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   if (dichVi) {
     const u = req.nextUrl.clone();
     u.pathname = dichVi;
+    dau.set("x-hbt-edge-zone", edgeZone);
+    if (edgeCc) dau.set("x-hbt-edge-cc", edgeCc);
+    dau.set("x-hbt-rewrite-tok", kyRewrite(dichVi, maEn, pathname, nonce, edgeZone, edgeCc));
     res = NextResponse.rewrite(u, { request: { headers: dau } });
   } else {
     res = NextResponse.next({ request: { headers: dau } });
   }
   res.headers.set("content-security-policy", csp);
-  if (headerCache) {
+  res.headers.set("x-hbt-cache-zone", edgeZone);
+  if (edgeCc) {
     // CDN Vercel ưu tiên Vercel-CDN-Cache-Control / CDN-Cache-Control hơn Cache-Control mặc định của Next (trình duyệt vẫn
     // không cache). Deploy mới = khoá cache mới (cache tách theo bản deploy).
-    res.headers.set("vercel-cdn-cache-control", headerCache);
-    res.headers.set("cdn-cache-control", headerCache);
-    res.headers.set("x-hbt-cache-zone", "public-edge");
-  } else if (duongCongKhai) {
-    res.headers.set("vercel-cdn-cache-control", "private, no-store");
-    res.headers.set("cdn-cache-control", "private, no-store");
-    res.headers.set("x-hbt-cache-zone", "public-bypass");
-  } else {
-    res.headers.set("x-hbt-cache-zone", "private-nonce");
+    res.headers.set("vercel-cdn-cache-control", edgeCc);
+    res.headers.set("cdn-cache-control", edgeCc);
   }
-  if (tiengAnh) { res.headers.set("content-language", langHtml(maEn)); res.headers.append("vary", "Accept-Language"); }
+  if (tiengAnh) {
+    res.headers.set("content-language", langHtml(maEn));
+    if (edgeZone !== "public-edge") res.headers.append("vary", "Accept-Language");
+  }
   cookieMoi.forEach((c) => res.cookies.set(c.name, c.value, c.options));
   if (quanTri) {
     res.headers.set("x-robots-tag", "noindex, nofollow");

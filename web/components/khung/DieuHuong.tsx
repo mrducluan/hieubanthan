@@ -17,8 +17,9 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { useNgonNgu } from "./NgonNgu";
 import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { NutDoiGiaoDien } from "./GiaoDien";
 import { CHU_KHUNG } from "@/lib/khung-en";
-import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
+import { duongEnDeSo } from "@/lib/duong-en";
 
 /** Đường dẫn đang mở để so khớp mục menu: bản Việt nguyên `usePathname()`; bản Anh đổi về URL Anh (mục menu bản Anh đã là
  *  URL Anh; trang Việt được rewrite cũng về đúng URL Anh của nó). */
@@ -88,11 +89,12 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
   );
 }
 
-function MenuDiDong({ muc }: { muc: MucMenu[] }) {
+function MenuDiDong({ muc, banViet }: { muc: MucMenu[]; banViet?: { cho: string; ve: string } }) {
   const [mo, setMo] = useState(false);
-  const path = usePathname();
+  const path = usePathname() ?? "/";
   const so = useDuongSo();
-  const k = CHU_KHUNG[useNgonNgu().ngonNgu];
+  const { ngonNgu } = useNgonNgu();
+  const k = CHU_KHUNG[ngonNgu];
   useEffect(() => setMo(false), [path]);
   return (
     <>
@@ -128,6 +130,16 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
                 );
               })}
             </ul>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line/60 pt-4">
+              {ngonNgu === "en" ? (
+                <NutDoiNgonNgu banGoc={banViet} sang="vi"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-3 py-1.5 text-fg-muted hover:border-gold/60 hover:text-fg" />
+              ) : (
+                <NutDoiNgonNgu sang="en"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-3 py-1.5 text-fg-muted hover:border-gold/60 hover:text-fg" />
+              )}
+              <NutDoiGiaoDien kieu="ba_nut" />
+            </div>
           </nav>
         </SheetContent>
       </Sheet>
@@ -169,12 +181,20 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
           })}
         </nav>
         {ngonNgu === "en" ? (
-          <div className="flex items-center gap-1">
-            <NutDoiNgonNgu href={banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien} sang="vi"
-              className="rounded-full border border-line px-3 py-1.5 text-sm text-fg-muted hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>
+          <div className="flex items-center gap-1.5">
+            <NutDoiGiaoDien />
+            <NutDoiNgonNgu banGoc={banViet} sang="vi"
+              className="inline-flex items-center justify-center rounded-full border border-line p-1.5 text-fg-muted hover:border-gold/60 hover:text-fg" />
+            <MenuDiDong muc={muc} banViet={banViet} />
+          </div>
+        ) : (
+          <div className="flex items-center gap-1.5">
+            <NutDoiGiaoDien />
+            <NutDoiNgonNgu sang="en"
+              className="inline-flex items-center justify-center rounded-full border border-line p-1.5 text-fg-muted hover:border-gold/60 hover:text-fg" />
             <MenuDiDong muc={muc} />
           </div>
-        ) : <MenuDiDong muc={muc} />}
+        )}
       </div>
     </header>
   );
@@ -203,12 +223,12 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
                 href={m.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-fg-muted transition-[color,transform] active:scale-95",
-                  on && "text-gold before:absolute before:inset-x-6 before:top-0 before:h-0.5 before:rounded-full before:bg-gold before:shadow-[0_0_12px_rgb(var(--gold)/0.8)]",
+                  "relative flex h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium leading-tight text-fg-muted transition-[color,transform] active:scale-95",
+                  on && "text-gold before:absolute before:inset-x-4 before:top-0 before:h-0.5 before:rounded-full before:bg-gold before:shadow-[0_0_12px_rgb(var(--gold)/0.8)]",
                 )}
               >
-                <Icon className={cn("size-5", on && "drop-shadow-[0_0_8px_rgb(var(--gold)/0.6)]")} aria-hidden />
-                {m.ten}
+                <Icon className={cn("size-5 shrink-0", on && "drop-shadow-[0_0_8px_rgb(var(--gold)/0.6)]")} aria-hidden />
+                <span className="max-w-full truncate" title={m.ten}>{m.ten_di_dong ?? m.ten}</span>
               </Link>
             </li>
           );

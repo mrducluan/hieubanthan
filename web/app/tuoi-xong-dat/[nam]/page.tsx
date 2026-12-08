@@ -59,7 +59,7 @@ export default async function Page(p: P) {
       <section aria-label={t("c.tra_loi_nhanh")} className="rounded-2xl border border-gold/30 bg-gold/5 p-5">
         <p className="eyebrow">{t("c.tra_loi_nhanh")}</p>
         <p className="mt-2 leading-relaxed text-fg">{d.tra_loi_nhanh}</p>
-        {!en && <NutChiaSeXongDat nam={n} canChi={d.nam.can_chi} nho className="mt-4" />}
+        <NutChiaSeXongDat nam={n} canChi={d.nam.can_chi} nho className="mt-4" />
       </section>
       {/* QC-G: khách đến từ quảng cáo "tuổi xông đất" → lối sang bài đọc năm của chính họ (trang thu Sao mùa Tết). */}
       {!en && <p className="mt-4"><Link href={`/thoi-gian-toi?nam=${n}`} data-testid="xd-sang-thoi-gian-toi"

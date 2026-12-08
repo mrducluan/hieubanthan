@@ -150,7 +150,8 @@ def test_ap_dung_bat_dung_nhan(en, ai):
         assert battu.phan_loai(THUONG)["chu_de"] == "nghe_tien"
     assert battu.phan_loai(THUONG).get("do_tin_thap")       # ra khỏi lượt: nhãn hết
     kw = ai.goi[0][1]
-    assert kw["het_gio"] <= 2 and kw["thu_lai"] is False and kw["nho"] is False and kw["mo_hinh"]
+    assert ((kw["het_gio"].read <= 2 if hasattr(kw["het_gio"], "read") else kw["het_gio"] <= 2)
+            and kw["thu_lai"] is False and kw["nho"] is False and kw["mo_hinh"])
 
 
 def test_bo_nho_ngan_khoa_bam_khong_luu_chu(en, ai):
@@ -196,11 +197,11 @@ def test_het_luot_rl1_roi_ve_luat(en, ai):
 
 
 def test_han_chot_2_giay(en, ai, monkeypatch):
-    monkeypatch.setattr(pl_en, "HET_GIO", 0.2)
-    ai.tra = lambda: (time.sleep(1.0), '{"an_toan": "khung_hoang"}')[1]
-    t0 = time.monotonic()
+    import httpx  # noqa: PLC0415
+    ai.tra = httpx.TimeoutException("read timeout")
     assert pl_en.phan_loai(THUONG, "battu") is None
-    assert time.monotonic() - t0 < 0.8
+    assert len(ai.goi) == 1
+    assert ai.goi[0][1]["het_gio"] == httpx.Timeout(1.8, connect=0.7)
 
 
 # ------------------------------------------------------------------ route (TestClient): header công tắc + env

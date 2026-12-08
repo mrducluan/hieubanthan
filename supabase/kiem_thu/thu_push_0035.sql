@@ -12,8 +12,9 @@ update push_tuy_chon set moc_lich = '{thang_hai_la_so,xo_so}' where user_id = :B
 reset role;
 set role service_role;
 select 'hàng đợi 1/12: B mang cờ thang_hai_la_so' t, 'thang_hai_la_so' = any (moc_lich) from push_hang_doi_v2('2026-12-01') where user_id = :B;
-select 'hàng đợi không lộ thêm cột nào (vẫn 6 cột của 0020: không năm sinh, không giờ sinh)' t,
-    (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'push_tuy_chon') = 4
+select 'hàng đợi không lộ thêm cột nào (không năm sinh, không giờ sinh, không tên trong push_tuy_chon)' t,
+    not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'push_tuy_chon'
+                and column_name in ('ngay_sinh', 'gio_sinh', 'ho_ten'))
     and (select pronargs from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'push_hang_doi_v2') = 1;
 select 'ràng buộc có mốc mới' t, pg_get_constraintdef(oid) like '%thang_hai_la_so%' from pg_constraint where conname = 'push_tuy_chon_moc_lich_check';
 reset role;

@@ -7,10 +7,13 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 
-const CHAN = ["/api/", "/md/", "/quan-tri", "/tai-khoan", "/dang-nhap", "/auth/", "/chia-se", "/hop-doi/", "/quan-ly-nhan-su/moi", "/the/", "/qua/", "/li-xi/", "/khung/"];
+const CHAN = [
+  "/api/", "/md/", "/quan-tri", "/tai-khoan", "/dang-nhap", "/auth/", "/chia-se", "/hop-doi/", "/quan-ly-nhan-su/moi", "/the/", "/qua/", "/li-xi/", "/khung/",
+  "/en/account", "/en/sign-in", "/en/card/", "/en/gift/", "/en/compatibility/",
+];
 /** Mở lại cụm kiến thức nằm dưới đường dẫn bị chặn (QH-URL: cặp số dời về /hop-doi/cap-so, còn /hop-doi/{mã} là link mời).
  *  Google/Bing lấy luật khớp DÀI NHẤT → Allow này thắng Disallow "/hop-doi/". */
-const MO = ["/hop-doi/cap-so"];
+const MO = ["/hop-doi/cap-so", "/en/compatibility/number-pairs"];
 /** Bot AI trả lời / tìm kiếm (dẫn link về trang gốc) — mở. */
 export const BOT_AI_TRA_LOI = [
   "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",

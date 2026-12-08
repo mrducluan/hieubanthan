@@ -36,12 +36,16 @@ def thang_ten(m: int) -> str:
 
 
 def ngay_dai(d: dt.date) -> str:
-    """"10 November 2026"."""
+    """"November 10, 2026" (EN US) / "10/11/2026" (VI)."""
+    if not la_viet():
+        return f"{thang_ten(d.month)} {d.day}, {d.year}"
     return L("lich.ngay_dai", "{d}/{m}/{y}", d=d.day, m=thang_ten(d.month), y=d.year)
 
 
 def ngay_thu(d: dt.date) -> str:
-    """"Tuesday 10 November 2026"."""
+    """"Tuesday, November 10, 2026" (EN US)."""
+    if not la_viet():
+        return f"{lh.thu(d.weekday())}, {ngay_dai(d)}"
     return L("lich.ngay_thu", "{thu}, {ngay}", thu=lh.thu(d.weekday()), ngay=ngay_dai(d))
 
 
@@ -49,8 +53,12 @@ def _iso(s: str) -> dt.date:
     return dt.date.fromisoformat(s)
 
 
-def am(ngay: int, thang: int, nhuan: bool = False) -> str:
-    """Ngày âm "2/10" (+ " (leap)")."""
+def am(ngay: int, thang: int, nhuan: bool = False, *, co_tien_to: bool = False) -> str:
+    """Ngày âm "2/10" (VI) / "Oct 2" hoặc "Lunar Oct 2" (+ " (leap)") (EN)."""
+    if not la_viet():
+        th = L(f"pt.thang_ten.{thang}", str(thang))
+        goc = f"Lunar {th} {ngay}" if co_tien_to else f"{th} {ngay}"
+        return goc + (L("lich.nhuan", " nhuận") if nhuan else "")
     return f"{ngay}/{thang}" + (L("lich.nhuan", " nhuận") if nhuan else "")
 
 
@@ -220,7 +228,7 @@ def ngay_xem(kq: dict) -> dict:
     for k in ("ten", "y", "hop", "tranh"):
         kq["truc"][k] = lh.truc(truc_vi, k)
     kq["thu"] = lh.thu(d.weekday())
-    kq["am"]["chu"] = am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"]))
+    kq["am"]["chu"] = am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"]), co_tien_to=True)
     kq["can_chi"] = {k: lh.can_chi(v) for k, v in kq["can_chi"].items()}
     kq["than"]["ten"] = lh.ten("than", kq["than"]["ten"])
     kq["tu"]["ten"] = (kb.get("tu") or {}).get(kq["tu"]["han"]) or kq["tu"]["ten"]
@@ -268,7 +276,8 @@ def ngay_xem(kq: dict) -> dict:
     gio_hd = [L("lich.tl.gio_muc", "{chi} ({khung})", chi=con_giap(g["chi"]), khung=g["khung"]) for g in kq["gio_hoang_dao"]]
     kq["tra_loi_nhanh"] = (
         L("lich.tl.mo", "{thu}, {ngay} (âm lịch {am}, ngày {gz}) là ngày {hd} ({than}), trực {truc} — hợp {hop}.",
-          thu=kq["thu"], ngay=ngay_dai(d), am=kq["am"]["chu"], gz=kq["can_chi"]["ngay"], hd=_hoang_dao(c["hoang_dao"]),
+          thu=kq["thu"], ngay=ngay_dai(d), am=am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"])),
+          gz=kq["can_chi"]["ngay"], hd=_hoang_dao(c["hoang_dao"]),
           than=kq["than"]["ten"], truc=kq["truc"]["ten"], hop=kq["truc"]["hop"])
         + (L("lich.tl.nghi", " Sách lịch ghi nên: {ds}.", ds=_noi(nghi3)) if nghi3 else "")
         + _cau_viec_lon(kq["viec_lon"])
@@ -363,7 +372,7 @@ def viec_thang(kq: dict) -> dict:
     kq["dep_nhat"] = dep
     kq["thang_am"] = thang_am_hien(nam, th)
     tn = thang_nam(th, nam)
-    am_ = lambda x: L("lich.vt.ngay", "{ngay} (âm {am}, {gz})", ngay=_dmy(x["ngay"]), am=x["am"], gz=x["can_chi"])  # noqa: E731
+    am_ = lambda x: L("lich.vt.ngay", "{ngay} (âm {am}, {gz})", ngay=_dmy(x["ngay"]), am=lh.am_chu(x["am"], co_tien_to=False), gz=x["can_chi"])  # noqa: E731
     so_hd = sum(x["hoang_dao"] for x in ds)
     kq["tieu_de"] = L("lich.vt.tieu_de", "Ngày tốt {viec} tháng {tn}", viec=ten, tn=tn)
     tra_loi = ((L("lich.vt.tl", "Tháng {tn} ({am}) có {so} ngày tốt cho {viec} theo hoàng lịch", tn=tn, am=kq["thang_am"],

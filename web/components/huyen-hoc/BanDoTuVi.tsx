@@ -481,7 +481,7 @@ function BanhXe12Cung({
       viewBox="-310 -310 620 620"
       role="group"
       aria-label={c("bd.aria_hinh")}
-      className="h-auto w-full touch-pan-y select-none"
+      className="ban-do-sao h-auto w-full touch-pan-y select-none"
       onPointerMove={(e) => { if (keo.current) theoTro(e); }}
       onPointerUp={() => { keo.current = false; }}
       onPointerCancel={() => { keo.current = false; }}
@@ -788,7 +788,7 @@ function MangDuongBay({
   const rCung = 180;
 
   return (
-    <svg viewBox="-310 -310 620 620" role="group" aria-label={c("bd.aria_bay")} className="h-auto w-full select-none">
+    <svg viewBox="-310 -310 620 620" role="group" aria-label={c("bd.aria_bay")} className="ban-do-sao h-auto w-full select-none">
       <defs>
         <marker id="tvbd-mui-loc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M0 0L10 5L0 10z" fill={MAU_HOA["Lộc"]} />

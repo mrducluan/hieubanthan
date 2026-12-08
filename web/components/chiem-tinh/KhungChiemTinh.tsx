@@ -698,7 +698,7 @@ export function KhungChiemTinh() {
             </div>
           </div>
 
-          {!en && vaoBanDo && (
+          {vaoBanDo && (
             <div className="flex justify-center" data-testid="ct-chia-se-sao">
               <NutChiaSeBanDoSao
                 nguoi={vaoBanDo.nguoi}
@@ -1029,7 +1029,7 @@ export function KhungChiemTinh() {
                   </div>
                 )
               )}
-              {!en && vaoSyn && (
+              {vaoSyn && (
                 <div className="flex justify-center pt-2" data-testid="syn-chia-se">
                   <NutChiaSeHopDoiSao
                     nguoiA={vaoSyn.a}

@@ -1,0 +1,257 @@
+{
+  "_trang_thai": "bien_tap",
+  "_nguon": "LH-2 — BaZi Q&A reading layer (English overlay), summarizing classical Zi Ping Six Relations and career structures (Zi Ping Zhen Quan, Yuan Hai Zi Ping).",
+  "vai": {
+    "phoi_ngau": {
+      "ten": "Your spouse or partner",
+      "ten_nam": "Your wife",
+      "ten_nu": "Your husband",
+      "goi": "your partner"
+    },
+    "cha_me": {
+      "ten": "Parents",
+      "goi": "your parents"
+    },
+    "con": {
+      "ten": "Children",
+      "goi": "your children"
+    },
+    "anh_em": {
+      "ten": "Siblings & Peers",
+      "goi": "siblings and peers"
+    },
+    "sep": {
+      "ten": "Managers & Mentors",
+      "goi": "managers and seniors"
+    },
+    "nguoi_ngoai": {
+      "ten": "Juniors & Mentees",
+      "goi": "juniors and mentees"
+    }
+  },
+  "thap_than_nguoi": {
+    "Chính Quan": {
+      "kieu": "someone principled, orderly, conscientious, and true to their word",
+      "song": "Respect their standards, keep them in the loop early, and avoid springing last-minute surprises."
+    },
+    "Thất Sát": {
+      "kieu": "someone decisive, forceful, commanding, and quick to heat up under pressure",
+      "song": "Avoid locking horns when tension is high—keep your points crisp, direct, and honor every promise."
+    },
+    "Chính Tài": {
+      "kieu": "someone hardworking, grounded, practical, and skilled at building steady security",
+      "song": "Be transparent about finances; they relax most when clear plans and budgets are in place."
+    },
+    "Thiên Tài": {
+      "kieu": "someone resourceful, generous, well connected, and quick on their feet",
+      "song": "Give them room to network and explore, while agreeing upfront on limits for major spending."
+    },
+    "Chính Ấn": {
+      "kieu": "someone warm, protective, thoughtful, and drawn to learning and steady values",
+      "song": "Ask for their perspective when you are weighing a choice—feeling trusted brings out their deepest loyalty."
+    },
+    "Thiên Ấn": {
+      "kieu": "someone perceptive, private, reflective, and absorbed in distinct personal interests",
+      "song": "Respect their need for quiet space instead of pressing them to open up before they are ready."
+    },
+    "Thực Thần": {
+      "kieu": "someone easygoing, appreciative of life's comforts, crafty, and approachable",
+      "song": "Sharing good meals and unhurried time builds closeness fastest; nudge them gently when deadlines loom."
+    },
+    "Thương Quan": {
+      "kieu": "someone sharp, inventive, expressive, and candid with their opinions",
+      "song": "Acknowledge their talent before offering feedback, and skip point-scoring debates."
+    },
+    "Tỷ Kiên": {
+      "kieu": "someone independent, strong-minded, and very much your equal",
+      "song": "Treat them as a peer on level ground and divide shared tasks cleanly so neither steps on the other's toes."
+    },
+    "Kiếp Tài": {
+      "kieu": "someone quick-moving, socially outgoing, and bold with money",
+      "song": "Keep personal and shared finances distinct from day one, and make big spending calls together."
+    }
+  },
+  "chan_dung_mau": {
+    "phoi_ngau": "{vai} tends to be {kieu}.",
+    "ro": "In your chart, the bond with {goi} shows up clearly — this relationship plays a meaningful role in your life.",
+    "dam": "In your chart, the role of {goi} carries strong weight — their influence strongly shapes your choices.",
+    "mong": "In your chart, the tie with {goi} sits lightly — affection is there, yet each side tends to manage their own lane.",
+    "vang": "In your chart, the focus on {goi} stays quiet — you learned early to stand on your own rather than leaning heavily here.",
+    "con_dam": "The children star is prominent in your chart—your children occupy a central place in your heart and energy.",
+    "con_ro": "The children star is clearly present in your chart—raising and guiding children deeply shapes your priorities.",
+    "con_mong": "The children star sits lightly in your chart—parenthood may arrive later than expected, or understanding between you grows gradually over time.",
+    "con_vang": "The children star is subtle in your chart—this chapter often unfolds later and benefits from patient, proactive care."
+  },
+  "tac_dong": {
+    "Ấn": {
+      "hop": "Your parents—especially your mother—are a genuine anchor: their counsel and backing tend to match what you need.",
+      "nang": "Your parents care so intently that it can feel overly protective or tempting to lean on them too heavily.",
+      "mo": "You have had less direct backing from parents, learning most of life's lessons through your own initiative.",
+      "vua": "Your parents offer steady roots and guidance without boxing you in."
+    },
+    "Tỷ Kiếp": {
+      "hop": "Siblings and close peers strengthen your footing—having them in your corner helps you stand steadier.",
+      "nang": "Siblings or friends can pull heavily on your time and budget; help willingly, but set clear boundaries.",
+      "mo": "You have fewer peers to lean on directly and tend to carry tough stretches yourself.",
+      "vua": "Your bond with siblings and peers is balanced—independent day to day, yet there when it counts."
+    },
+    "Quan Sát": {
+      "hop": "Structured leadership and high expectations bring out your best—strong mentors help you level up.",
+      "nang": "Top-down pressure can exceed what feels sustainable, leaving you tense or swallowing unfair loads.",
+      "mo": "You bristle under heavy micromanagement and do far better with autonomy than inside rigid hierarchies.",
+      "vua": "Your dynamic with managers is steady—clear expectations without suffocating control."
+    },
+    "Thực Thương": {
+      "hop": "You shine when mentoring or leading juniors—students, younger peers, and direct reports bring out your talents.",
+      "nang": "You can pour so much energy into mentoring and performing that you quietly burn yourself out.",
+      "mo": "You tend to hold back feedback and coaching, leaving juniors guessing what you expect.",
+      "vua": "Working with juniors runs smoothly as long as roles and deliverables stay clear."
+    },
+    "Tài": {
+      "hop": "You manage money and practical responsibilities capably, giving those who rely on you real stability.",
+      "nang": "Financial and household obligations can outpace your energy, risking exhaustion from carrying everyone's load.",
+      "mo": "You care less about controlling material details, so loved ones may occasionally wish for steadier practical backing.",
+      "vua": "You handle practical provision for family at a sustainable, well-paced level."
+    },
+    "phoi_ngau": {
+      "hop": "Your partner is a true stabilizer—with them beside you, life and work move more smoothly.",
+      "nang": "Your partner's influence can outweigh your own; watch the habit of conceding so much that you lose your voice.",
+      "mo": "Your partner tends to stay hands-off in your personal affairs, which can drift into living parallel lives unless you stay intentional.",
+      "vua": "You and your partner influence each other evenly without either side overpowering the other.",
+      "xung": "Everyday habits can easily rub the wrong way; the closer you live, the more clear ground rules for disagreements help.",
+      "hop_chi": "There is a natural warmth between you—even after sharp arguments, you find your way back to each other easily."
+    },
+    "con": {
+      "hop": "Children bring deep joy and purpose; you guide them best through the example of your own daily habits.",
+      "nang": "Deep concern for your children can tempt you to step in and do things for them—leave them space to learn by doing.",
+      "mo": "You and your children may take time to read each other well; carve out unhurried one-on-one moments intentionally.",
+      "vua": "Your bond with your children is calm and balanced—close without crowding each other.",
+      "xung": "Differences of opinion can sharpen as your children grow older; shared agreements work far better than top-down orders."
+    }
+  },
+  "cach_nghe": {
+    "chinh_quan": {
+      "viec": "structured work with clear titles, standards, and step-by-step advancement",
+      "nganh": [
+        "public administration and management",
+        "legal compliance, audit, and governance",
+        "established corporations and institutions"
+      ]
+    },
+    "that_sat": {
+      "viec": "high-stakes work calling for fast decisions and poise under pressure",
+      "nganh": [
+        "project leadership and executive operations",
+        "defense, policing, security, and crisis response",
+        "startups and competitive ventures"
+      ]
+    },
+    "chinh_tai": {
+      "viec": "steady income-building grounded in consistent craft and reliable follow-through",
+      "nganh": [
+        "accounting and corporate finance",
+        "operations, supply chain, and asset management",
+        "steady retail and service businesses"
+      ]
+    },
+    "thien_tai": {
+      "viec": "commercial work built on capital flow, relationships, and timely opportunity",
+      "nganh": [
+        "commerce, trading, and entrepreneurship",
+        "sales, brokerage, and deal-making",
+        "investing and market expansion"
+      ]
+    },
+    "chinh_an": {
+      "viec": "trusted work grounded in deep study, credentials, and long-term reputation",
+      "nganh": [
+        "education, teaching, and training",
+        "healthcare, medicine, and caregiving",
+        "research and institutional service"
+      ]
+    },
+    "thien_an": {
+      "viec": "specialized, niche work that rewards independent thinking",
+      "nganh": [
+        "R&D and specialized engineering",
+        "technology, software, and data analysis",
+        "fine arts and niche consulting"
+      ]
+    },
+    "thuc_than": {
+      "viec": "hands-on craft and service that make life noticeably better for others",
+      "nganh": [
+        "culinary arts and hospitality",
+        "artisan craft and creative production",
+        "teaching, coaching, and wellness"
+      ]
+    },
+    "thuong_quan": {
+      "viec": "expressive work driven by original ideas, voice, and distinctive skill",
+      "nganh": [
+        "creative direction, design, and media",
+        "law, public speaking, and training",
+        "independent consulting and solo practice"
+      ]
+    },
+    "ty_kiep": {
+      "viec": "independent roles or equal-footing collaborations built on grit",
+      "nganh": [
+        "owner-operated ventures and partnerships",
+        "freelancing and athletics",
+        "sales and endurance-driven fields"
+      ]
+    }
+  },
+  "nghe_mau": {
+    "tl": "You fit best with {viec}. The closest fields include: {nganh}.",
+    "hanh_ca_hai": "By Five Elements, both reading methods agree your chart benefits from more {hanh}: industries tied to {nganh} naturally support your energy.",
+    "hanh_mot": "By Five Elements, the two methods highlight different elements: {ds}. Fields linked to either are worth exploring—the choice stays yours.",
+    "nhan": {
+      "chinh": "Recommended by both methods",
+      "phu": "Recommended by one method",
+      "khong": "No extra boost needed"
+    },
+    "than_yeu": "Because your Day Master is on the lighter side, build your footing through a strong craft or inside a solid organization first before risking major solo capital."
+  },
+  "tra_loi": {
+    "kiem_bang_gi": {
+      "chinh_tai": {
+        "tl": "You earn best through steady core work: dependable salary, predictable revenue, and disciplined monthly saving.",
+        "gt": "Your wealth grows from consistent effort. Reliable streams and steady compounding suit you far better than quick gambles."
+      },
+      "thien_tai": {
+        "tl": "You earn best through commerce, nimble capital, and multiple income channels.",
+        "gt": "Your income tends to arrive in waves driven by relationships and opportunity—keep a solid cash reserve for quieter months."
+      },
+      "thuc_thuong": {
+        "tl": "You earn best through your own craft, expertise, and products: the sharper your skill, the stronger your income.",
+        "gt": "Money follows mastery here. Investing in your skill set and personal reputation delivers your surest return."
+      },
+      "quan_an": {
+        "tl": "You earn best through standing, credentials, and professional authority: as your role rises, income follows.",
+        "gt": "Your chart favors reputation over fast cash. Stay faithful to your career ladder rather than chasing shortcuts."
+      }
+    },
+    "hanh_phuc": {
+      "thuan": {
+        "tl": "Yes. Your partnership sector sits on supportive ground—marriage can be a real source of strength and stability.",
+        "gt": "What keeps it thriving is continuing to share goals and talk openly through everyday life."
+      }
+    },
+    "quy_nhan": {
+      "nhieu": {
+        "tl": "Yes—abundantly. Your chart carries strong Noble Helper stars, meaning timely support often shows up when you hit a snag.",
+        "gt": "Helpful people respond best when you speak up clearly about what you need."
+      },
+      "co": {
+        "tl": "Yes—you have genuine helpers who step in at key moments, few in number but real.",
+        "gt": "Nurture those ties by showing up just as reliably when they need a hand."
+      }
+    }
+  },
+  "dong_mang": {
+    "hy": "a year when the partnership star activates—opening room for dating, milestones, or commitment",
+    "thuan": "both reading methods agree this year lends support to this area"
+  }
+}

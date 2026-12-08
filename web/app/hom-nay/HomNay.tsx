@@ -339,8 +339,8 @@ export function HomNay() {
             </div>
             <SoNoiBatNgay hoSo={hoSo} />
             <div className="flex flex-wrap items-center gap-2 border-t border-line/60 pt-4">
-              {!en && <NutChiaSeNgay hoSo={hoSo} soNgay={the.ngay_ca_nhan.so} chuDe={boTienTo(the.ngay_ca_nhan.nghia).replace(/\.$/, "").toLowerCase()}
-                kind="hom_nay" testId="chia-se-the-hom-nay" nho />}
+              <NutChiaSeNgay hoSo={hoSo} soNgay={the.ngay_ca_nhan.so} chuDe={boTienTo(the.ngay_ca_nhan.nghia).replace(/\.$/, "").toLowerCase()}
+                kind="hom_nay" testId="chia-se-the-hom-nay" nho />
               <a href="#y-dinh" className="vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-gold hover:underline">{`${h("the.y_dinh")} `}<ArrowDown className="size-4" aria-hidden /></a>
             </div>
           </Card>

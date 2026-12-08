@@ -9,6 +9,17 @@
 ---
 
 
+## 0aa. EN-ALL Hoàn thiện Đợt 1 — toàn bộ site EN US-English (`feat/en-all-complete`, 2026-12-08)
+
+- [ ] **Thứ tự deploy bắt buộc:** **Deploy Engine (Render) TRƯỚC, rồi mới tới CMS & Web (Vercel)** — web bản EN gọi thêm các trường `battu_cach_doc`, `thanso_phillips`, `tuvi_luan_hoi`, `battu_luan_hoi`, `push` EN và `loi_http` EN từ engine.
+- [ ] **Supabase Migration `0044`:** mở Supabase → SQL Editor → chạy `supabase/migrations/0044_push_ngon_ngu.sql` (thêm cột `ngon_ngu` cho `push_dang_ky` và `push_tuy_chon`, tương thích ngược nếu chưa chạy). Xong kiểm ở `/quan-tri` thẻ "Migration Supabase" báo `0044` xanh.
+- [ ] **Supabase Auth — mẫu email OTP song ngữ:** vào Supabase Dashboard → Authentication → Email Templates (Magic Link / OTP) bọc điều kiện theo `user_metadata.lang`:
+  `{{ if eq .Data.lang "en" }}Your Hieuban sign-in code is {{ .Token }}{{ else }}Mã đăng nhập Hiểu Bản Thân của bạn là {{ .Token }}{{ end }}`
+- [ ] **Payload CMS Localization Migration:** khi deploy `cms/`, chạy `cd cms && npm ci && npm run generate:types && npm run payload migrate` (migration `20261208_100000_en_localization.ts` có `down()` hoàn tác an toàn) rồi chạy `npm test && npm run test:tich-hop`. Sau đó vào Admin CMS chuyển locale sang `English (en)` để đăng các bài blog tiếng Anh đầu tiên (`ngon_ngu = en`).
+- [ ] **Luật sư rà soát 3 trang pháp lý bản EN:** `/en/privacy`, `/en/terms`, `/en/disclaimer` đã là bản tiếng Anh đầy đủ (hiện gắn banner *"awaiting legal counsel sign-off"*). Khi luật sư duyệt xong thì gỡ dòng banner đó.
+- [ ] **Google Search Console `/en/`:** sau khi deploy production, gửi lại `/sitemap-en.xml` (hiện có ~1.114 URL bản EN gồm toàn bộ Hub, Compatibility, Advisor, Zodiac, Best Directions, Glossary, Library, Blog) và kiểm tra đối chiếu `hreflang` hai chiều.
+- [ ] **Hội nhập nhánh:** nhánh `feat/en-all-complete` được tạo sạch từ `origin/main` (không đụng worktree `hieubanthan-ui-v2` đang dở). Khi anh duyệt UI v2 xong, có thể merge lần lượt 2 PR vào `main` (ưu tiên kiểm tra kỹ `web/proxy.ts` giữ nguyên bản vá Next.js 16 `MA_REWRITE_NOI_BO`!).
+
 ## 0z. UX-TD — thay PR #461 (2026-12-06)
 
 - [ ] **Đóng PR #461** sau khi PR thay thế được merge (PR mới gồm phần dùng được của #461 + sửa lỗi soát).

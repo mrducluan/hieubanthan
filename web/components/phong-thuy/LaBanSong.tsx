@@ -9,6 +9,7 @@ import { useState } from "react";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { CauHan } from "@/components/huyen-hoc/CauHan";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 export interface HuongSong {
   huong: string; du_nien?: string; cat: boolean; hang?: number | null;
@@ -17,9 +18,16 @@ export interface HuongSong {
 }
 export interface SaoNamTrung { huong: string; sao: string[] }
 
-const HUONG = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
+const HUONG_VI = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
+const HUONG_EN = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
+const HUONG_EN_NGAN = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const VI_TO_IDX: Record<string, number> = Object.fromEntries([
+  ...HUONG_VI.map((h, i) => [h, i]),
+  ...HUONG_EN.map((h, i) => [h, i]),
+  ...HUONG_EN_NGAN.map((h, i) => [h, i]),
+]);
 const DAM = [0, 0.5, 0.36, 0.26, 0.18];   // độ đậm theo hạng 1–4
-const so = (x: number) => (Number.isInteger(x) ? String(x) : String(x).replace(".", ","));
+const so = (x: number, en: boolean) => (Number.isInteger(x) ? String(x) : en ? String(x) : String(x).replace(".", ","));
 
 function cung(i: number, r0: number, r1: number) {
   const a0 = ((i * 45 - 22.5 - 90) * Math.PI) / 180, a1 = ((i * 45 + 22.5 - 90) * Math.PI) / 180;
@@ -37,40 +45,49 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
   namNay?: { nam: number; trung: SaoNamTrung[] } | null;
   maDo?: string; gon?: boolean;
 }) {
-  const theo = new Map(huong.map((h) => [h.huong, h]));
-  const dau = huong.find((h) => h.hang === 1)?.huong ?? huong[0]?.huong ?? "Bắc";
-  const [chon, setChon] = useState(dau);
-  const h = theo.get(chon);
-  const iChon = HUONG.indexOf(chon);
-  const trungNam = new Map((namNay?.trung ?? []).map((t) => [t.huong, t.sao]));
-  const xepHang = [...huong].sort((a, b) => (a.hang ?? 9) - (b.hang ?? 9) || HUONG.indexOf(a.huong) - HUONG.indexOf(b.huong));
-  const bam = (x: string) => {
-    setChon(x);
-    ghi("chart_interacted", { mo_dun: "phongthuy", kind: maDo, huong: x });
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const theoIdx = new Map(huong.map((h) => [VI_TO_IDX[h.huong] ?? -1, h]));
+  const dauH = huong.find((h) => h.hang === 1) ?? huong[0];
+  const dauIdx = dauH ? (VI_TO_IDX[dauH.huong] ?? 0) : 0;
+  const [chonIdx, setChonIdx] = useState(dauIdx);
+  const h = theoIdx.get(chonIdx);
+  const trungNamIdx = new Map((namNay?.trung ?? []).map((t) => [VI_TO_IDX[t.huong] ?? -1, t.sao]));
+  const xepHang = [...huong].sort((a, b) => (a.hang ?? 9) - (b.hang ?? 9) || (VI_TO_IDX[a.huong] ?? 9) - (VI_TO_IDX[b.huong] ?? 9));
+  const nhanHuong = (idx: number, goc?: string) => (en ? (HUONG_EN[idx] ?? goc ?? "") : (goc ?? HUONG_VI[idx] ?? ""));
+  const bam = (idx: number, ten: string) => {
+    setChonIdx(idx);
+    ghi("chart_interacted", { mo_dun: "phongthuy", kind: maDo, huong: ten });
   };
 
   return (
     <div className={cn("grid items-start gap-5", !gon && "md:grid-cols-[minmax(0,22rem)_1fr]")} data-testid="la-ban-song">
       <figure className="mx-auto w-full max-w-[22rem]">
-        <svg viewBox="0 0 200 200" role="group" aria-label={`La bàn 8 hướng cung ${quai}: bấm từng hướng để xem chi tiết`} className="h-auto w-full select-none">
-          {HUONG.map((x, i) => {
-            const m = theo.get(x);
+        <svg viewBox="0 0 200 200" role="group"
+          aria-label={en ? `8-direction compass for Kua ${quai}: tap any direction for details` : `La bàn 8 hướng cung ${quai}: bấm từng hướng để xem chi tiết`}
+          className="h-auto w-full select-none">
+          {HUONG_VI.map((vi, i) => {
+            const m = theoIdx.get(i);
             const cat = !!m?.cat;
             const t = diem(i, 72);
-            const dangChon = x === chon;
+            const dangChon = i === chonIdx;
+            const tenFull = nhanHuong(i, m?.huong);
+            const tenSvg = en ? HUONG_EN_NGAN[i]! : vi;
             return (
-              <g key={x} role="button" tabIndex={0} aria-pressed={dangChon}
-                aria-label={`${x}${m?.du_nien ? `, ${m.du_nien}` : ""}${m?.hang ? `, hướng tốt hạng ${m.hang}` : cat ? "" : ", nên tránh"}`}
+              <g key={vi} role="button" tabIndex={0} aria-pressed={dangChon}
+                aria-label={en
+                  ? `${tenFull}${m?.du_nien ? `, ${m.du_nien}` : ""}${m?.hang ? `, favorable rank ${m.hang}` : cat ? "" : ", weaker direction"}`
+                  : `${vi}${m?.du_nien ? `, ${m.du_nien}` : ""}${m?.hang ? `, hướng tốt hạng ${m.hang}` : cat ? "" : ", nên tránh"}`}
                 className="cursor-pointer outline-none [&:focus-visible>path]:stroke-gold [&:focus-visible>path]:stroke-[1.6]"
-                onClick={() => bam(x)}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bam(x); } }}>
+                onClick={() => bam(i, tenFull)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bam(i, tenFull); } }}>
                 <path d={cung(i, 34, 96)}
                   fill={cat ? `rgb(var(--jade) / ${DAM[m?.hang ?? 4] ?? 0.18})` : "rgb(var(--cinnabar) / 0.07)"}
                   stroke={dangChon ? "rgb(var(--gold))" : "rgb(var(--line))"} strokeWidth={dangChon ? 1.6 : 0.6}
                   className="transition-[stroke,stroke-width] duration-300 motion-reduce:transition-none" />
-                <text x={t.x} y={t.y - 4} textAnchor="middle" fontSize="8" fill="rgb(var(--fg))" pointerEvents="none">{x}</text>
+                <text x={t.x} y={t.y - 4} textAnchor="middle" fontSize="8" fill="rgb(var(--fg))" pointerEvents="none">{tenSvg}</text>
                 {m?.du_nien && (
-                  <text x={t.x} y={t.y + 6} textAnchor="middle" fontSize="6.6" pointerEvents="none"
+                  <text x={t.x} y={t.y + 6} textAnchor="middle" fontSize={en ? "5.6" : "6.6"} pointerEvents="none"
                     fill={cat ? "rgb(var(--jade))" : "rgb(var(--cinnabar))"}>{m.du_nien}</text>
                 )}
                 {m?.hang ? (() => {
@@ -84,7 +101,7 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
                     </g>
                   );
                 })() : null}
-                {trungNam.has(x) && (() => {
+                {trungNamIdx.has(i) && (() => {
                   const s = diem(i, 89);
                   return <circle cx={s.x} cy={s.y} r="2.6" fill="rgb(var(--moon))" pointerEvents="none" />;
                 })()}
@@ -92,7 +109,7 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
             );
           })}
           {/* kim la bàn: quay về hướng đang chọn (0° = Bắc ở trên) */}
-          <g style={{ transform: `rotate(${iChon * 45}deg)`, transformOrigin: "100px 100px", transformBox: "view-box" }}
+          <g style={{ transform: `rotate(${chonIdx * 45}deg)`, transformOrigin: "100px 100px", transformBox: "view-box" }}
             className="transition-transform duration-700 ease-out motion-reduce:transition-none" aria-hidden>
             <path d="M100 70 L104 100 L100 106 L96 100 Z" fill="rgb(var(--gold))" />
           </g>
@@ -101,49 +118,67 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
           <text x="100" y="109" textAnchor="middle" fontSize="5.4" fill="rgb(var(--fg-muted))" pointerEvents="none">{nhom}</text>
         </svg>
         <figcaption className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-fg-muted">
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-jade/50" /> Hướng tốt (số = thứ hạng)</span>
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-cinnabar/30" /> Nên tránh</span>
-          {trungNam.size > 0 && <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-moon" /> Năm {namNay?.nam}: nên giữ yên</span>}
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-jade/50" /> {en ? "Favorable (1 = strongest)" : "Hướng tốt (số = thứ hạng)"}</span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-cinnabar/30" /> {en ? "Weaker" : "Nên tránh"}</span>
+          {trungNamIdx.size > 0 && <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-moon" /> {en ? `${namNay?.nam}: keep calm` : `Năm ${namNay?.nam}: nên giữ yên`}</span>}
         </figcaption>
       </figure>
 
       <div className="min-w-0">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Chọn hướng">
-          {xepHang.map((x) => (
-            <li key={x.huong}>
-              <button type="button" onClick={() => bam(x.huong)} aria-pressed={x.huong === chon}
-                className={cn("inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1.5 text-xs transition-colors",
-                  x.huong === chon ? "border-gold bg-gold/10 text-fg" : x.cat ? "border-jade/40 text-fg-muted hover:text-fg" : "border-line text-fg-faint hover:text-fg")}>
-                {x.hang ? <b className="text-jade">{x.hang}</b> : null} {x.huong}
-              </button>
-            </li>
-          ))}
+        <ul className="flex flex-wrap gap-1.5" aria-label={en ? "Select direction" : "Chọn hướng"}>
+          {xepHang.map((x) => {
+            const idx = VI_TO_IDX[x.huong] ?? 0;
+            const ten = nhanHuong(idx, x.huong);
+            return (
+              <li key={x.huong}>
+                <button type="button" onClick={() => bam(idx, ten)} aria-pressed={idx === chonIdx}
+                  className={cn("inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1.5 text-xs transition-colors",
+                    idx === chonIdx ? "border-gold bg-gold/10 text-fg" : x.cat ? "border-jade/40 text-fg-muted hover:text-fg" : "border-line text-fg-faint hover:text-fg")}>
+                  {x.hang ? <b className="text-jade">{x.hang}</b> : null} {ten}
+                </button>
+              </li>
+            );
+          })}
         </ul>
         {/* Vùng thông báo giữ nguyên (không đổi key) để trình đọc màn hình đọc nội dung mới; khối bên trong đổi key để chạy hiệu ứng. */}
         <div aria-live="polite">
         {h && (
-          <div key={chon} data-testid="la-ban-chi-tiet"
+          <div key={chonIdx} data-testid="la-ban-chi-tiet"
             className={cn("mt-3 rounded-2xl border p-4 motion-safe:animate-[muc-hien_0.35s_ease-out]", h.cat ? "border-jade/40 bg-jade/5" : "border-line bg-cinnabar/5")}>
-            <p className="text-sm text-fg-faint">{h.hang ? `Hướng tốt hạng ${h.hang}` : h.cat ? "Hướng tốt" : "Hướng nên tránh"}</p>
-            <p className="mt-0.5 text-xl text-fg"><b>{h.huong}</b>{h.du_nien ? <> · <span className={h.cat ? "text-jade" : "text-cinnabar"}>{h.du_nien}</span></> : null}</p>
+            <p className="text-sm text-fg-faint">
+              {en
+                ? (h.hang ? `Favorable direction #${h.hang}` : h.cat ? "Favorable direction" : "Weaker direction")
+                : (h.hang ? `Hướng tốt hạng ${h.hang}` : h.cat ? "Hướng tốt" : "Hướng nên tránh")}
+            </p>
+            <p className="mt-0.5 text-xl text-fg"><b>{nhanHuong(chonIdx, h.huong)}</b>{h.du_nien ? <> · <span className={h.cat ? "text-jade" : "text-cinnabar"}>{h.du_nien}</span></> : null}</p>
             {h.mot_cau && <p className="mt-2 leading-relaxed text-fg">{h.mot_cau[0]!.toUpperCase() + h.mot_cau.slice(1)}.</p>}
-            {h.dung && <p className="mt-1 text-sm text-fg-muted">{h.cat ? "Hợp đặt" : "Nên để"}: {h.dung}.</p>}
+            {h.dung && <p className="mt-1 text-sm text-fg-muted">{en ? (h.cat ? "Best for" : "Better suited for") : (h.cat ? "Hợp đặt" : "Nên để")}: {h.dung}.</p>}
             {h.do && h.son?.length ? (
-              <p className="mt-2 text-sm text-fg-muted">Trên la bàn: từ {so(h.do.tu)}° đến {so(h.do.den)}° (ba sơn {h.son.join(", ")}).</p>
+              <p className="mt-2 text-sm text-fg-muted">
+                {en
+                  ? `Compass arc: ${so(h.do.tu, true)}° to ${so(h.do.den, true)}° (Three Mountains: ${h.son.join(", ")}).`
+                  : `Trên la bàn: từ ${so(h.do.tu, false)}° đến ${so(h.do.den, false)}° (ba sơn ${h.son.join(", ")}).`}
+              </p>
             ) : null}
-            {trungNam.has(chon) && (
+            {trungNamIdx.has(chonIdx) && (
               <p className="mt-2 rounded-xl border border-moon/40 bg-moon/10 px-3 py-2 text-sm text-fg-muted">
-                Năm {namNay?.nam} có {trungNam.get(chon)!.join(", ")} bay tới phía này: hướng vẫn tốt, chỉ nên giữ yên năm đó (tránh đào sửa, khởi công).
+                {en
+                  ? `In ${namNay?.nam}, ${trungNamIdx.get(chonIdx)!.join(", ")} visits this sector: the direction remains favorable for you, just avoid heavy renovations or digging here this year.`
+                  : `Năm ${namNay?.nam} có ${trungNamIdx.get(chonIdx)!.join(", ")} bay tới phía này: hướng vẫn tốt, chỉ nên giữ yên năm đó (tránh đào sửa, khởi công).`}
               </p>
             )}
             {h.sach?.han && (
               <details className="mt-3 text-sm">
-                <summary className="cursor-pointer text-gold">Sách xưa ghi</summary>
+                <summary className="cursor-pointer text-gold">{en ? "Classical text note" : "Sách xưa ghi"}</summary>
                 <p className="mt-1.5 leading-relaxed text-fg-muted">{h.sach.y}</p>
                 <p className="mt-1 border-l-2 border-gold/40 pl-3 text-fg-faint"><CauHan han={h.sach.han} am={h.sach.trich} /></p>
               </details>
             )}
-            {!h.du_nien && !h.cat && <p className="mt-2 text-sm text-fg-muted">Một trong bốn hướng nên tránh của cung {quai}.</p>}
+            {!h.du_nien && !h.cat && (
+              <p className="mt-2 text-sm text-fg-muted">
+                {en ? `One of the four weaker directions for Kua ${quai}.` : `Một trong bốn hướng nên tránh của cung ${quai}.`}
+              </p>
+            )}
           </div>
         )}
         </div>

@@ -17,10 +17,34 @@ export function dungKhoaCron(req: Request): boolean {
 }
 
 type Hang = NguoiNhan & { user_id: string; thiet_bi: (DangKyPush & { id: string })[] };
+type Lang = "vi" | "en";
 
-/** KC-4 GĐ1–GĐ2: gửi Web Push buổi sáng — mốc người dùng tự đánh dấu (nhac_viec, 0018), và nếu đã tự bật (0020): mốc
- *  lịch + "Sáng nay của bạn". ≤ 1 thông báo / thiết bị / ngày — SQL chỉ trả thiết bị chưa nhận nên chạy lại không trùng.
- *  Chưa chạy 0020 → hàng đợi 0019 (chỉ mốc tự đánh dấu). Thiếu VAPID → bỏ qua (không lỗi). */
+/** EN-ALL GĐ 9: đọc `ngon_ngu` từ `push_tuy_chon` và `push_dang_ky` (0044). Chưa chạy 0044 → bỏ qua nhẹ nhàng, mặc định "vi". */
+async function ganNgonNguNguoiNhan(dv: SupabaseClient, hang: Hang[]): Promise<void> {
+  if (!hang.length) return;
+  const map = new Map<string, Lang>();
+  for (let i = 0; i < hang.length; i += 200) {
+    const ids = hang.slice(i, i + 200).map((h) => h.user_id);
+    const { data, error } = await dv.from("push_tuy_chon").select("user_id,ngon_ngu").in("user_id", ids);
+    if (error) return;   // 0044 chưa chạy → giữ mặc định "vi"
+    for (const r of (data ?? []) as { user_id: string; ngon_ngu?: string | null }[]) {
+      if (r.ngon_ngu === "en" || r.ngon_ngu === "vi") map.set(r.user_id, r.ngon_ngu);
+    }
+    const thieu = ids.filter((id) => !map.has(id));
+    if (thieu.length) {
+      const { data: dk } = await dv.from("push_dang_ky").select("user_id,ngon_ngu").in("user_id", thieu);
+      for (const r of (dk ?? []) as { user_id: string; ngon_ngu?: string | null }[]) {
+        if (!map.has(r.user_id) && (r.ngon_ngu === "en" || r.ngon_ngu === "vi")) map.set(r.user_id, r.ngon_ngu);
+      }
+    }
+  }
+  for (const h of hang) h.ngon_ngu = map.get(h.user_id) ?? "vi";
+}
+
+const langCua = (h: Hang): Lang => (h.ngon_ngu === "en" ? "en" : "vi");
+const dauLang = (lang: Lang): Record<string, string> => (lang === "en" ? { "x-ngon-ngu": "en" } : {});
+
+/** KC-4 GĐ1–GĐ2 + EN-ALL GĐ 9: gửi Web Push buổi sáng theo đúng ngôn ngữ từng người nhận (`vi` | `en`). */
 export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, unknown>> {
   const k = khoaVapid();
   const ngay = homNayVn();
@@ -34,40 +58,46 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
     if (v1.error) return { ngay, loi: "Chưa đọc được hàng đợi (chạy migration 0018 + 0019?)" };
     hang = ((v1.data ?? []) as Hang[]).map((h) => ({ ...h, sang_nay: false, moc_lich: [], ngay_sinh: null }));
   }
-  // Chữ sáng nay + mốc lịch: MỘT lời gọi engine cho cả lượt, chỉ gửi ngày-tháng sinh (không năm, không tên).
-  let sn: GoiSangNay | null = null;
-  if (hang.some((h) => h.sang_nay || h.moc_lich?.length)) {
-    const ngaySinh = [...new Set(hang.map((h) => h.ngay_sinh).filter((x): x is string => Boolean(x)))];
-    const r = await goiEngineDaKiem({ ngay_xem: ngay, ngay_sinh: ngaySinh }, "/v1/push/sang-nay");
-    if (r.ok) sn = r.body as GoiSangNay;
+  await ganNgonNguNguoiNhan(dv, hang);
+
+  const langs: Lang[] = hang.some((h) => langCua(h) === "en") ? ["vi", "en"] : ["vi"];
+  const snTheo: Record<Lang, GoiSangNay | null> = { vi: null, en: null };
+  for (const lang of langs) {
+    const nhom = hang.filter((h) => langCua(h) === lang && (h.sang_nay || h.moc_lich?.length));
+    if (!nhom.length) continue;
+    const ngaySinh = [...new Set(nhom.map((h) => h.ngay_sinh).filter((x): x is string => Boolean(x)))];
+    const r = await goiEngineDaKiem({ ngay_xem: ngay, ngay_sinh: ngaySinh }, "/v1/push/sang-nay", dauLang(lang));
+    if (r.ok) snTheo[lang] = r.body as GoiSangNay;
   }
-  // Y3 "nhắc theo mùa của nhà": chỉ ngày giao tiết (12 lần / năm), người chọn nhận mốc giao tiết VÀ đã tự lưu nhà vào tài
-  // khoản (ho_so_nha, 0018) → đọc đúng HƯỚNG nhà (không năm xây, không bố cục), một lời gọi engine, không lưu thêm gì.
+
   let soNha = 0;
-  if (sn?.moc_lich.some((m) => m.nhom.includes("giao_tiet"))) soNha = await ganNhaTiet(dv, hang, ngay);
-  // Ý1 (0035) "tháng này hai lá số cùng nói": chỉ ngày 1 dương lịch, người đã tự tích mốc `thang_hai_la_so` → đọc LÁ SỐ
-  // (ngày giờ sinh, giới tính, nơi sinh / múi giờ — không tên) trong ho_so của chính họ, một lời gọi engine, không lưu thêm gì.
-  let soThang = 0;
-  if (ngay.endsWith("-01")) soThang = await ganThangHaiLaSo(dv, hang, ngay);
-  // 0036 "Tuần này của bạn": chỉ sáng thứ Hai, người đã tự tích mốc `tuan_cua_toi` → đọc NGÀY SINH (không tên, không giờ sinh)
-  // trong ho_so của chính họ, một lời gọi engine, không lưu thêm gì.
-  let soTuan = 0;
-  if (laThuHai(ngay)) soTuan = await ganTuanCuaToi(dv, hang, ngay);
-  // PUSH-3 Ý4: có người nhận mốc TỰ ĐÁNH DẤU hôm nay → MỘT lời gọi engine lấy giờ thuận Kỳ Môn của ngày (chỉ gửi ngày,
-  // bàn Kỳ Môn là của thời điểm — cùng cho mọi người). Engine lỗi / cũ → thông báo như trước.
-  let kyMon: GioThuanKyMon | null = null;
-  if (hang.some((h) => h.nhac?.length)) {
-    const r = await goiEngineDaKiem({ ngay_xem: ngay }, "/v1/push/ky-mon");
-    if (r.ok) kyMon = ((r.body as { gio_thuan?: GioThuanKyMon | null }).gio_thuan) ?? null;
+  for (const lang of langs) {
+    if (snTheo[lang]?.moc_lich.some((m) => m.nhom.includes("giao_tiet"))) {
+      soNha += await ganNhaTiet(dv, hang.filter((h) => langCua(h) === lang), ngay, lang);
+    }
   }
+  let soThang = 0;
+  if (ngay.endsWith("-01")) {
+    for (const lang of langs) soThang += await ganThangHaiLaSo(dv, hang.filter((h) => langCua(h) === lang), ngay, lang);
+  }
+  let soTuan = 0;
+  if (laThuHai(ngay)) {
+    for (const lang of langs) soTuan += await ganTuanCuaToi(dv, hang.filter((h) => langCua(h) === lang), ngay, lang);
+  }
+  const kyMonTheo: Record<Lang, GioThuanKyMon | null> = { vi: null, en: null };
+  for (const lang of langs) {
+    if (hang.some((h) => langCua(h) === lang && h.nhac?.length)) {
+      const r = await goiEngineDaKiem({ ngay_xem: ngay }, "/v1/push/ky-mon", dauLang(lang));
+      if (r.ok) kyMonTheo[lang] = ((r.body as { gio_thuan?: GioThuanKyMon | null }).gio_thuan) ?? null;
+    }
+  }
+
   const dem: Record<KetQuaGui | "loi_ghi" | "khong_co_gi", number> = { ok: 0, het_han: 0, loi: 0, loi_ghi: 0, khong_co_gi: 0 };
-  // PUSH-2: mã lỗi theo nhóm máy chủ push ("apple:403": 12) — 403 hàng loạt = khoá VAPID / subject sai, nhìn log là biết.
   const ma_loi: Record<string, number> = {};
-  // Từng lô 10 người — đủ nhanh cho vài nghìn người trong 60 giây, không dồn hàng nghìn kết nối một lúc. Mỗi thiết bị
-  // gửi xong ghi ngay kết quả; ghi hỏng (loi_ghi) → thiết bị còn trong hàng đợi, lần chạy lại gửi tiếp (≤ 1 / thiết bị / ngày).
   for (let i = 0; i < hang.length; i += 10) {
     await Promise.all(hang.slice(i, i + 10).flatMap((h) => {
-      const goi = ghepThongBao(h, sn, ngay, kyMon);
+      const lang = langCua(h);
+      const goi = ghepThongBao(h, snTheo[lang], ngay, kyMonTheo[lang], lang);
       if (!goi) { dem.khong_co_gi += 1; return []; }
       return (h.thiet_bi ?? []).map(async (tb) => {
         const r = await guiPushChiTiet(tb, goi, k);
@@ -80,15 +110,16 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
     }));
   }
   if (Object.keys(ma_loi).length) console.log("[cron hang-ngay] push ma_loi", JSON.stringify(ma_loi));
-  return { ngay, nguoi: hang.length, sang_nay: Boolean(sn), nha_tiet: soNha, ky_mon: Boolean(kyMon), thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem, ma_loi };
+  return {
+    ngay, nguoi: hang.length, sang_nay: Boolean(snTheo.vi || snTheo.en), nha_tiet: soNha,
+    ky_mon: Boolean(kyMonTheo.vi || kyMonTheo.en), thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem, ma_loi,
+  };
 }
 
 const COT_LA_SO_0033 = "user_id,ngay_sinh,gio_sinh,gioi_tinh,vung,noi_sinh,gio_mua_he,do_tin_gio,utc_noi_sinh";
 const COT_LA_SO_0007 = "user_id,ngay_sinh,gio_sinh,gioi_tinh,vung,noi_sinh,gio_mua_he,do_tin_gio";
 
-/** Ý1: gắn `thang_hai_la_so` cho người nhận mốc đầu tháng có lá số đủ (giờ + giới tính + nơi sinh) trong tài khoản. Trả số
- *  người được gắn. Chưa chạy 0007/0033 → lùi bộ cột; lỗi khác → 0 (các mốc khác vẫn gửi). Engine nhận ≤ 200 lá một lượt. */
-async function ganThangHaiLaSo(dv: SupabaseClient, hang: Hang[], ngay: string): Promise<number> {
+async function ganThangHaiLaSo(dv: SupabaseClient, hang: Hang[], ngay: string, lang: Lang): Promise<number> {
   const can = hang.filter((h) => h.moc_lich?.includes("thang_hai_la_so"));
   if (!can.length) return 0;
   const laSo = new Map<string, HangLaSo>();
@@ -100,24 +131,22 @@ async function ganThangHaiLaSo(dv: SupabaseClient, hang: Hang[], ngay: string): 
       return { data: (data ?? null) as unknown as Dong[] | null, error };
     };
     let { data, error } = await doc(COT_LA_SO_0033);
-    if (error) ({ data, error } = await doc(COT_LA_SO_0007));   // chưa chạy 0033
-    if (error) { if (i === 0) return 0; break; }                // chưa chạy 0007 → không dựng được; lô sau lỗi → vẫn gửi lô đã đọc
+    if (error) ({ data, error } = await doc(COT_LA_SO_0007));
+    if (error) { if (i === 0) return 0; break; }
     for (const r of data ?? []) laSo.set(r.user_id, r);
   }
   const ds = can.map((h) => ({ h, la_so: laSoTuHangHoSo(laSo.get(h.user_id)) })).filter((x) => x.la_so);
   let gan = 0;
   for (let i = 0; i < ds.length; i += 200) {
     const lo = ds.slice(i, i + 200);
-    const r = await goiEngineDaKiem({ ngay_xem: ngay, nguoi: lo.map((x) => ({ la_so: x.la_so })) }, "/v1/push/thang-hai-la-so");
+    const r = await goiEngineDaKiem({ ngay_xem: ngay, nguoi: lo.map((x) => ({ la_so: x.la_so })) }, "/v1/push/thang-hai-la-so", dauLang(lang));
     const kq = r.ok ? (r.body as { ket_qua?: (ThangHaiLaSo | null)[] }).ket_qua ?? [] : [];
     lo.forEach((x, j) => { x.h.thang_hai_la_so = kq[j] ?? null; if (kq[j]) gan += 1; });
   }
   return gan;
 }
 
-/** 0036: gắn `tuan_cua_toi` cho người nhận mốc sáng thứ Hai có ngày sinh trong tài khoản. Trả số người được gắn. Lỗi đọc /
- *  engine cũ → 0 (các mốc khác vẫn gửi). Engine nhận ≤ 500 người một lượt, chỉ ngày sinh. */
-async function ganTuanCuaToi(dv: SupabaseClient, hang: Hang[], ngay: string): Promise<number> {
+async function ganTuanCuaToi(dv: SupabaseClient, hang: Hang[], ngay: string, lang: Lang): Promise<number> {
   const can = hang.filter((h) => h.moc_lich?.includes("tuan_cua_toi"));
   if (!can.length) return 0;
   const sinh = new Map<string, string>();
@@ -132,7 +161,7 @@ async function ganTuanCuaToi(dv: SupabaseClient, hang: Hang[], ngay: string): Pr
   let gan = 0;
   for (let i = 0; i < ds.length; i += 500) {
     const lo = ds.slice(i, i + 500);
-    const r = await goiEngineDaKiem({ ngay_xem: ngay, nguoi: lo.map((h) => ({ ngay_sinh: sinh.get(h.user_id) })) }, "/v1/push/tuan");
+    const r = await goiEngineDaKiem({ ngay_xem: ngay, nguoi: lo.map((h) => ({ ngay_sinh: sinh.get(h.user_id) })) }, "/v1/push/tuan", dauLang(lang));
     if (!r.ok) baoLoi(new Error("cron_tuan_engine"), { noi: "cron", duong: "/v1/push/tuan", ma: r.res.status });
     const kq = r.ok ? (r.body as { ket_qua?: (TuanCuaToiPush | null)[] }).ket_qua ?? [] : [];
     lo.forEach((h, j) => { h.tuan_cua_toi = kq[j] ?? null; if (kq[j]) gan += 1; });
@@ -143,16 +172,14 @@ async function ganTuanCuaToi(dv: SupabaseClient, hang: Hang[], ngay: string): Pr
 const HUONG8 = new Set(["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"]);
 type HuongNha = { huong_do?: number; huong?: string };
 
-/** Y3: gắn `nha_tiet` cho người nhận mốc giao tiết có hồ sơ nhà trong tài khoản. Trả số người được gắn. Lỗi → 0 (vẫn gửi
- *  lời giao tiết chung). */
-async function ganNhaTiet(dv: SupabaseClient, hang: Hang[], ngay: string): Promise<number> {
+async function ganNhaTiet(dv: SupabaseClient, hang: Hang[], ngay: string, lang: Lang): Promise<number> {
   const can = hang.filter((h) => h.moc_lich?.includes("giao_tiet"));
   if (!can.length) return 0;
   const huong = new Map<string, HuongNha>();
   for (let i = 0; i < can.length; i += 200) {
     const { data, error } = await dv.from("ho_so_nha").select("user_id, huong_do:du_lieu->huong_do, huong:du_lieu->>huong")
       .in("user_id", can.slice(i, i + 200).map((h) => h.user_id));
-    if (error) return 0;                                        // 0018 chưa chạy → bỏ qua
+    if (error) return 0;
     for (const r of (data ?? []) as { user_id: string; huong_do: unknown; huong: unknown }[]) {
       if (typeof r.huong_do === "number" && r.huong_do >= 0 && r.huong_do < 360) huong.set(r.user_id, { huong_do: r.huong_do });
       else if (typeof r.huong === "string" && HUONG8.has(r.huong)) huong.set(r.user_id, { huong: r.huong });
@@ -160,15 +187,12 @@ async function ganNhaTiet(dv: SupabaseClient, hang: Hang[], ngay: string): Promi
   }
   const ds = can.filter((h) => huong.has(h.user_id));
   if (!ds.length) return 0;
-  const r = await goiEngineDaKiem({ ngay_xem: ngay, nha: ds.map((h) => huong.get(h.user_id)!) }, "/v1/push/sang-nay");
+  const r = await goiEngineDaKiem({ ngay_xem: ngay, nha: ds.map((h) => huong.get(h.user_id)!) }, "/v1/push/sang-nay", dauLang(lang));
   const kq = r.ok ? (r.body as { nha_tiet?: (NhaTiet | null)[] }).nha_tiet ?? [] : [];
   ds.forEach((h, i) => { h.nha_tiet = kq[i] ?? null; });
   return kq.filter(Boolean).length;
 }
 
-/** SAO-HV (0028): cấp Sao tháng cho mọi hội viên năm đang hiệu lực chưa nhận trong tháng (hàm SQL khoá theo tháng → chạy
- *  lặp không cộng hai lần; người dùng mở /tai-khoan trước thì cron bỏ qua họ). Chưa chạy 0028 (PGRST202) → null; lỗi khác
- *  báo Sentry. Service role — chỉ con số, không nội dung. */
 export async function capSaoHoiVien(dv: SupabaseClient): Promise<number | null> {
   const { data, error } = await dv.rpc("hoi_vien_cap_sao_thang_tat_ca");
   if (error) {
@@ -178,16 +202,7 @@ export async function capSaoHoiVien(dv: SupabaseClient): Promise<number | null> 
   return typeof data === "number" ? data : 0;
 }
 
-/** TS-V3 / LG-ĐS / KC-4: xoá thật dữ liệu hết hạn đúng thời hạn ghi trong Chính sách quyền riêng tư — góp ý > 12 tháng,
- *  ký ức > 180 ngày (0016); phiếu kiểm chứng > 24 tháng, bài luận đã lưu > 365 ngày (0017); mốc nhắc > 400 ngày (0018).
- *  Migration nào chưa chạy → mục đó null. */
 export async function donDuLieuHoc(dv: SupabaseClient): Promise<{ ok: boolean; ket_qua: Record<string, unknown> }> {
-  // Rà vòng HỌC 2026-10-22: ba hàm dọn chạy ĐỘC LẬP — trước đây 0016 lỗi thì dừng ngay, phiếu kiểm chứng (0017) và mốc
-  // nhắc việc (0018) không bao giờ được dọn. Hàm chưa có (migration chưa chạy, PGRST202) → null; lỗi khác báo Sentry
-  // (chỉ tên hàm).
-  // Q7 (0022): dọn phiếu sau 30 ngày hết hạn + máy GOM hàng đợi "đề xuất luật" cho người duyệt (chỉ số, không tự bật gì).
-  // SAO-V (0025): quà tặng chương > 30 ngày (kể từ khi nhận, hoặc từ khi link hết hạn mà chưa ai nhận).
-  // SAO-CG (0029): đánh dấu câu hỏi chuyên gia quá hạn trả lời + bỏ ảnh chụp hồ sơ 30 ngày sau khi trả lời / hoàn (câu hỏi + trả lời giữ).
   const [ts, tv, nv, ks, gx, qt, cgQh, cgDon] = await Promise.all(["don_du_lieu_hoc", "don_du_lieu_hoc_tuvi", "don_nhac_viec", "don_kiem_chung_sau", "gom_de_xuat_luat", "don_qua_tang_chuong",
     "danh_dau_qua_han_chuyen_gia", "don_chuyen_gia"].map(async (ham) => {
     const { data, error } = await dv.rpc(ham);
@@ -200,10 +215,6 @@ export async function donDuLieuHoc(dv: SupabaseClient): Promise<{ ok: boolean; k
   return { ok: true, ket_qua: { ...(ts as object | null ?? {}), tuvi: tv, nhac_viec: nv, kiem_chung_sau: ks, de_xuat_luat: gx, qua_tang: qt, chuyen_gia: { qua_han: cgQh, don: cgDon } } };
 }
 
-/** BLOG-9d: nhờ CMS nhập + chuẩn hoá bài NotFair MỚI (CMS làm, web chỉ gọi); BLOG-10: bài đạt điểm kiểm định thì CMS
- *  tự xuất bản, không đạt thì thành nháp chờ Chủ biên. Chưa nối CMS → bỏ qua. Có trần
- *  thời gian để cron ngày (60 giây) không bị cắt; bài còn lại để ngày sau. Lỗi không làm hỏng các việc khác của cron. */
-/** RY-1: cùng đường, gọi CMS kéo bài RankYak còn thiếu (webhook lỡ). CMS chưa có RANKYAK_API_KEY → CMS trả co_khoa=false. */
 export const tuDongRankYakCms = (conMs: number) => tuDongNotFairCms(conMs, "tu-dong-rankyak");
 
 export async function tuDongNotFairCms(conMs: number, duong = "tu-dong-notfair"): Promise<Record<string, unknown>> {

@@ -134,11 +134,12 @@ async function suKienAstro(page: Page): Promise<Record<string, unknown>[]> {
 }
 
 test.describe("CHANG-5b — sửa sau review", () => {
-  test("cụm 12 cung hoàng đạo CHƯA mở tiếng Anh: thanh mảng /en/astrology không link sang, URL Anh 404", async ({ page }) => {
+  test("cụm 12 cung hoàng đạo đã mở tiếng Anh: thanh mảng /en/astrology link sang, URL Anh 200 OK & 0 chữ Việt", async ({ page }) => {
     await page.goto("/en/astrology");
-    expect(await page.locator('a[href*="/en/astrology/cung-hoang-dao"], a[href*="/en/astrology/zodiac-signs"]').count()).toBe(0);
+    expect(await page.locator('a[href*="/en/astrology/zodiac-signs"]').count()).toBeGreaterThanOrEqual(1);
     const r = await page.goto("/en/astrology/zodiac-signs");
-    expect(r!.status()).toBe(404);
+    expect(r!.status()).toBe(200);
+    expect(await chuVietTrongMain(page)).toEqual([]);
     const html = await (await page.request.get("/en/astrology")).text();
     expect(html).not.toMatch(/JPL|DE441|Horizons|Exclusive/);
   });

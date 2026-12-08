@@ -16,7 +16,7 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
-from app import config
+from app import config, ngon_ngu
 from app.calc import lunar
 from app.luangiai import doi_song_khuon as kh
 from app.kb import nap
@@ -76,7 +76,7 @@ def _gan(h: dict, nguon: str, **them) -> dict:
 
 
 # ------------------------------------------------------------------ luật đồng thuận (thuần)
-def dong_thuan(mang: str, muc: dict[str, str | None]) -> dict | None:
+def dong_thuan(mang: str, muc: dict[str, str | None], *, kem_giai_thich: bool = True) -> dict | None:
     """`muc` = {môn: mức chương của môn đó} — cần ≥ 2 môn có mức. Cùng mức → hộp "N cách xem cùng thấy" (mang mức);
     khác mức → hộp "nhìn khác nhau" (không gán mức chung, việc nên làm theo mức dè dặt nhất). Tất định theo thứ tự MON."""
     co = {m: muc.get(m) for m in MON if muc.get(m) in kh.NHAN_MUC}
@@ -96,7 +96,14 @@ def dong_thuan(mang: str, muc: dict[str, str | None]) -> dict | None:
     thap = min(co.values(), key=_THU_TU_MUC.index)
     mat = "; ".join(L("cd.mat", "{mon} ({mat}) thấy {muc}", mon=_ten(m), mat=k['mon'][m]['mat'], muc=kh.nhan_muc(v).lower()) for m, v in co.items())
     o = k["khac"]
-    noi_dung = o["noi_dung"].format(mat=mat)
+    vi = ngon_ngu.la_viet()
+    if vi:
+        noi_dung = o["noi_dung"].format(mat=mat)
+    else:
+        mau_mang = (o.get("noi_dung_mang") or {}).get(mang)
+        noi_dung = (mau_mang or o["noi_dung"]).format(mat=mat)
+        if mau_mang and kem_giai_thich and o.get("ghi_chu_phuong_phap"):
+            noi_dung += " " + o["ghi_chu_phuong_phap"]
     if len(co) == 3:
         dem = {v: [m for m, x in co.items() if x == v] for v in set(co.values())}
         da_so = next(((v, ms) for v, ms in dem.items() if len(ms) == 2), None)
@@ -109,11 +116,16 @@ def dong_thuan(mang: str, muc: dict[str, str | None]) -> dict | None:
     # Ý4: hai lá số khác mức ở mảng mà trên lá số mẫu chúng hiếm khi trùng (kappa < 0,1) → nói thật là hai góc nhìn độc lập.
     # Chỉ thêm LỜI + căn cứ; mức, mã hộp, việc nên làm không đổi.
     tk = dtk.cua_mang(mang) if {"tuvi", "battu"} <= set(co) and co["tuvi"] != co["battu"] else None
-    if tk and tk["kappa"] < dtk.KAPPA_THAP:
+    if tk and tk["kappa"] < dtk.KAPPA_THAP and (vi or kem_giai_thich):
         noi_dung += " " + o["hiem_trung"].format(ngan=ngan, ti_le=round(tk["ti_le_cung"] * 100))
     if tk:
+        if ngon_ngu.la_viet():
+            kappa_s = f"{tk['kappa']:.2f}".replace(".", ",")
+        else:
+            kv = 0.0 if abs(tk["kappa"]) < 0.005 else tk["kappa"]
+            kappa_s = f"{kv:.2f}"
         can_cu.append(o["can_cu_thong_ke"].format(n=tk["n"], ti_le=round(tk["ti_le_cung"] * 100), ngau_nhien=round(tk["ngau_nhien"] * 100),
-                                                  kappa=f"{tk['kappa']:.2f}".replace(".", ",")))
+                                                  kappa=kappa_s))
     h = kh.hop("loi_khuyen", o["tieu_de"].format(mang=ten_mang), noi_dung, huong_xu_ly=o["huong_xu_ly"][thap].format(ngan=ngan),
                can_cu=can_cu, ma=kh.ma_mau(MO_DUN, mang, "khac", ma))
     return _gan(h, "ba_mon")
@@ -245,9 +257,12 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
 
     # ---- ma trận mảng × môn + hộp tổng hợp từng mảng
     dong, hop_mang = [], {}
+    da_ghi_khac = False
     for mang in MANG_CO_MUC:
         muc = {m: _muc_mon(bao[m], m, mang) for m in MON}
-        h = dong_thuan(mang, muc)
+        h = dong_thuan(mang, muc, kem_giai_thich=not da_ghi_khac)
+        if h and not h.get("muc"):
+            da_ghi_khac = True
         hop_mang[mang] = h
         co = [v for v in muc.values() if v]
         tt = "thieu" if h is None else "cung" if h.get("muc") else "khac"
@@ -334,8 +349,14 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         h = hop_mang[d["ma"]]
         if not h or not h.get("huong_xu_ly"):
             continue
+        td_s = h["tieu_de"].rstrip(".")
+        if not ngon_ngu.la_viet() and td_s.lower().startswith(d["ten"].lower()):
+            sau = td_s[len(d["ten"]):].lstrip(" :—–-")
+            dong_noi = f"{d['ten']} — {sau}." if sau else f"{td_s}."
+        else:
+            dong_noi = L("cd.tu_mang", "Từ mảng {mang}: {td}.", mang=d["ten"].lower(), td=td_s)
         hop8.append(_gan(kh.hop("loi_khuyen", h["huong_xu_ly"].rstrip("."),
-                                L("cd.tu_mang", "Từ mảng {mang}: {td}.", mang=d['ten'].lower(), td=h['tieu_de'].rstrip('.')),
+                                dong_noi,
                                 can_cu=h.get("can_cu"), ma=kh.ma_mau(MO_DUN, "loi_khuyen", d["ma"])), "ba_mon"))
         if len(hop8) >= TOI_DA_LOI_KHUYEN:
             break

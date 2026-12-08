@@ -40,10 +40,10 @@ export const truongTheLoiDi: Field[] = [
       { name: "duong", label: "Đường dẫn trong site (vd /hom-nay, /tu-vi#hop-tham)", type: "text", required: true, maxLength: 120,
         admin: { width: "50%" },
         validate: (v: unknown) => (typeof v === "string" && DUONG_TRONG_SITE.test(v)) || "Chỉ đường dẫn trong site, bắt đầu bằng \"/\"." },
-      { name: "ten", label: "Tên thẻ", type: "text", required: true, maxLength: 60, admin: { width: "50%" } },
+      { name: "ten", label: "Tên thẻ", type: "text", required: true, maxLength: 60, localized: true, admin: { width: "50%" } },
     ],
   },
-  { name: "mo_ta", label: "Mô tả (2 dòng)", type: "textarea", required: true, maxLength: 180 },
+  { name: "mo_ta", label: "Mô tả (2 dòng)", type: "textarea", required: true, maxLength: 180, localized: true },
   {
     type: "row",
     fields: [
@@ -54,14 +54,14 @@ export const truongTheLoiDi: Field[] = [
 ];
 
 /** Chữ trên thẻ qua luật ranh giới chung — lỗi chặn thì không lưu. */
-export function kiemTheLoiDi(ds: { ten?: unknown; mo_ta?: unknown }[]): string[] {
+export function kiemTheLoiDi(ds: { ten?: unknown; mo_ta?: unknown }[], opt: { locale?: string | null } = {}): string[] {
   const van = ds.flatMap((t) => [t.ten, t.mo_ta]).filter((x): x is string => typeof x === "string").join("\n");
-  return kiemRanhGioi(van).filter((m) => m.chan).map((m) => m.thong_diep);
+  return kiemRanhGioi(van, { locale: opt.locale }).filter((m) => m.chan).map((m) => m.thong_diep);
 }
 
-const kiem: GlobalBeforeChangeHook = ({ data }) => {
+const kiem: GlobalBeforeChangeHook = ({ data, req }) => {
   const the = ((data.nhom ?? []) as { the?: { ten?: unknown; mo_ta?: unknown }[] }[]).flatMap((n) => n.the ?? []);
-  const loi = kiemTheLoiDi(the);
+  const loi = kiemTheLoiDi(the, { locale: req?.locale });
   if (loi.length) throw new APIError("Chưa lưu được — " + loi.join(" · "), 400, null, true);
   return data;
 };

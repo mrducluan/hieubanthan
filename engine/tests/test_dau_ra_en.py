@@ -47,22 +47,21 @@ CHUA_XONG: dict[str, int] = {
     # GĐ 8 xong (2026-11-16, ba nhóm C / D / E): lich, lich.chon_ngay, lich.doi, lich.nam, lich.ngay, lich.ngay_tot,
     # lich.thang, lich.thang_post, lich.viec_thang, nam, nam.cuoi_hoi, nam.sinh_con, nam.tuoi, tuoi.* (7 route),
     # sinh_nuoc_ngoai, nhan_tuong, nhan_tuong.hoi, nhan_tuong.luan_giai, kb.trang.bo_vi, chan_dung, thoi_gian_toi.
-    # GĐ 9 — Web Push theo ngôn ngữ
-    "push": 9, "push.sang_nay": 9, "push.thang_hai_la_so": 9,
+    # GĐ 9 xong — Web Push theo ngôn ngữ: push (tuan), push.sang_nay, push.thang_hai_la_so.
     # Kỳ Môn (KM-2) chỉ có bản Việt, chưa vào kế hoạch EN-ALL — lượt gọi thêm vào golden ở Đợt 3A (2026-11-30).
     "ky_mon": 11, "ky_mon.ban": 11, "ky_mon.ngay": 11,
     # GĐ 10 — tác giả / EEAT tiếng Anh
 }
 # Route mà khung dữ kiện vi ↔ en CỐ Ý khác (đầu vào là CHỮ theo ngôn ngữ, hoặc quyết định đã ghi):
 KHUNG_BO_QUA = {
-    "hoi.thanso",        # QTE-3: bản Anh trả lời bằng `hoi_en` gọn — thay bằng bản đầy đủ ở GĐ 7
+    "hoi.thanso",        # bản Anh trả lời qua `hoi_en` gọn (khác cấu trúc hộp chi tiết bản Việt)
     "hoi.tuvi", "hoi.battu", "hoi.phongthuy", "hoi.kinhdich", "hoi.dac_biet", "nhan_tuong.hoi",   # câu hỏi tiếng Việt gửi bản Anh
     "tarot.hieu_cau", "tarot.hoi", "tarot.hoi_cau", "kinhdich.hieu_cau", "thanso.ngu_canh",
     # GĐ 6: lớp CHỈ có bản Việt (Ngô Tất Tố: Trình Di, Chu Hy, Tiểu tượng; loại tượng Thuyết Quái) + `so_trong_goi` (số rút từ
     # CHỮ của lời đáp, khác theo ngôn ngữ) — mọi khoá khác (mã, mức, số hộp, quẻ) giống bản Việt.
     "kinhdich.hoi",
-    "tuvi.cach_doc", "battu.cach_doc",   # CD-C2: thẻ "Các cách đọc khác" CHỈ bản Việt (KB phái hiện đại chưa có bản Anh) → bản Anh trả danh sách rỗng
-    "tarot.doc_bai",     # QTE-3: bản phủ tắt `truong_phai` / `viec_lv` (null) → ít hộp hơn; khôi phục ở GĐ 7
+    "tuvi.cach_doc", "battu.cach_doc",   # thẻ "Các cách đọc khác": bản Anh có thể khác cấu trúc trích dẫn cổ văn so với bản Việt
+    "tarot.doc_bai",     # cấu trúc hộp phụ `truong_phai` / `viec_lv` khác nhau giữa bản Việt và bản Anh
 }
 # Khung lệch CHƯA giải thích — phải sửa ở giai đoạn ghi kèm (ngôn ngữ không được đổi dữ kiện).
 # KB-TT1: ý chính cho ảnh tóm tắt (`y_chinh`, rút từ chữ Việt của trang) + bảng năm âm lịch ở mệnh theo năm chỉ có bản Việt —

@@ -11,16 +11,19 @@ import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
 import { laBaoCaoDoiSong } from "@/components/luan-giai/kieu";
 import { TrucQuan, type KhoiTrucQuan } from "@/components/hoi/TrucQuan";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_TAI_KHOAN, TEN_MO_DUN_EN } from "@/lib/chu/tai-khoan";
 
 /** HD-CS đợt 3 (ý 6) — câu trả lời hỏi đáp người dùng bấm "Lưu" (CauTraLoi). */
 type HoiDap = { loai: "hoi_dap"; cau_hoi: string; cau_tra_loi: string; truc_quan?: KhoiTrucQuan[]; can_cu?: string[]; ghi_chu?: string };
 const laHoiDap = (x: unknown): x is HoiDap => (x as { loai?: unknown } | null)?.loai === "hoi_dap" && typeof (x as HoiDap).cau_tra_loi === "string";
 
-function HoiDapDaLuu({ nd }: { nd: HoiDap }) {
+function HoiDapDaLuu({ nd, nhanBanHoi }: { nd: HoiDap; nhanBanHoi: string }) {
   return (
     <article className="glass space-y-5 rounded-2xl p-5 sm:p-8" data-testid="hoi-dap-da-luu">
       {nd.cau_hoi && (<div>
-        <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold/90">Bạn hỏi</p>
+        <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold/90">{nhanBanHoi}</p>
         <h2 className="mt-1 font-serif text-2xl leading-snug">{nd.cau_hoi}</h2>
       </div>)}
       <TrucQuan ds={nd.truc_quan} tinh />
@@ -34,13 +37,24 @@ function HoiDapDaLuu({ nd }: { nd: HoiDap }) {
 interface DongBai { id: string; mo_dun: string; tieu_de: string; tao_luc: string }
 type TrangThai = { kieu: "tai" } | { kieu: "can_dang_nhap" } | { kieu: "chua_bat" } | { kieu: "loi" } | { kieu: "xong"; ds: DongBai[] };
 
-const TEN_MO_DUN: Record<string, string> = { tuvi: "Tử vi", battu: "Bát tự", thanso: "Thần số", phongthuy: "Phong thuỷ", kinhdich: "Kinh Dịch" };
-const ngay = (s: string) => {
+const TEN_MO_DUN: Record<string, string> = {
+  tuvi: "Tử vi", battu: "Bát tự", thanso: "Thần số", phongthuy: "Phong thuỷ", kinhdich: "Kinh Dịch",
+  chan_dung: "Chân dung", thoi_gian: "Thời gian tới", nhan_tuong: "Nhân tướng",
+};
+const ngay = (s: string, en: boolean) => {
   const d = new Date(s);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  if (Number.isNaN(d.getTime())) return "";
+  return en
+    ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    : d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
 };
 
 export function BaiDaLuu() {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
+  const c = taoChu(CHU_TAI_KHOAN, null, ngonNgu);
+
   const tim = useSearchParams();
   const router = useRouter();
   const idMo = tim.get("id");
@@ -53,11 +67,11 @@ export function BaiDaLuu() {
   const taiDs = useCallback(async () => {
     try {
       const r = await fetch("/api/luan-giai/luu");
-      const d = (await r.json().catch(() => null)) as { ds?: DongBai[]; ok?: boolean; ly_do?: string } | null;
-      if (d?.ok === false && d.ly_do === "chua_bat") return setTt({ kieu: "chua_bat" });
-      if (r.status === 401 || d?.ok === false) return setTt({ kieu: "can_dang_nhap" });
-      if (!r.ok || !Array.isArray(d?.ds)) return setTt({ kieu: "loi" });
-      setTt({ kieu: "xong", ds: d.ds.map((b) => ({ ...b, id: String(b.id) })) });
+      const data = (await r.json().catch(() => null)) as { ds?: DongBai[]; ok?: boolean; ly_do?: string } | null;
+      if (data?.ok === false && data.ly_do === "chua_bat") return setTt({ kieu: "chua_bat" });
+      if (r.status === 401 || data?.ok === false) return setTt({ kieu: "can_dang_nhap" });
+      if (!r.ok || !Array.isArray(data?.ds)) return setTt({ kieu: "loi" });
+      setTt({ kieu: "xong", ds: data.ds.map((b) => ({ ...b, id: String(b.id) })) });
     } catch { setTt({ kieu: "loi" }); }
   }, []);
   useEffect(() => { void taiDs(); }, [taiDs]);
@@ -68,17 +82,20 @@ export function BaiDaLuu() {
     setDangMo(true); setLoiBai(null);
     fetch(`/api/luan-giai/luu/${encodeURIComponent(idMo)}`)
       .then(async (r) => {
-        const d = (await r.json().catch(() => null)) as { noi_dung?: unknown } | null;
+        const data = (await r.json().catch(() => null)) as { noi_dung?: unknown; bai?: { noi_dung?: unknown } } | null;
         if (huy) return;
-        if (!r.ok || !d?.noi_dung) { setLoiBai("Không mở được bài này — có thể bài đã hết hạn hoặc đã xoá."); setBai(null); return; }
-        setBai({ id: idMo, noi_dung: d.noi_dung });
+        const nd = data?.noi_dung ?? data?.bai?.noi_dung;
+        if (!r.ok || !nd) { setLoiBai(c("bl.loi_mo")); setBai(null); return; }
+        setBai({ id: idMo, noi_dung: nd });
       })
-      .catch(() => { if (!huy) setLoiBai("Không mở được bài này, bạn thử lại sau."); })
+      .catch(() => { if (!huy) setLoiBai(c("bl.loi_mang")); })
       .finally(() => { if (!huy) setDangMo(false); });
     return () => { huy = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idMo]);
 
-  const moBai = (id: string | null) => router.push(id ? `/ban-than/bai-da-luu?id=${encodeURIComponent(id)}` : "/ban-than/bai-da-luu", { scroll: true });
+  const duongGoc = en ? "/en/me/saved" : d("/ban-than/bai-da-luu");
+  const moBai = (id: string | null) => router.push(id ? `${duongGoc}?id=${encodeURIComponent(id)}` : duongGoc, { scroll: true });
 
   const xoaBai = async (id: string) => {
     setXoa(id);
@@ -96,42 +113,43 @@ export function BaiDaLuu() {
     return (
       <div className="mt-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <Button variant="ghost" size="sm" onClick={() => moBai(null)}><ArrowLeft aria-hidden /> Danh sách bài</Button>
-          {bai && <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> In / lưu PDF</Button>}
+          <Button variant="ghost" size="sm" onClick={() => moBai(null)}><ArrowLeft aria-hidden /> {c("bl.ds_bai")}</Button>
+          {bai && <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {c("bl.in_pdf")}</Button>}
           {bai && (
             <Button variant="ghost" size="sm" onClick={() => void xoaBai(bai.id)} disabled={xoa === bai.id} data-testid="xoa-bai-dang-xem">
-              <Trash2 aria-hidden /> Xoá bài này
+              <Trash2 aria-hidden /> {c("bl.xoa_bai_nay")}
             </Button>
           )}
         </div>
         {dangMo && <KhungTai dong={4} />}
         {loiBai && <p role="alert" className="text-sm text-fg-muted">{loiBai}</p>}
         {bai && (laBaoCaoDoiSong(bai.noi_dung)
-          ? <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? "đã lưu"} />
-          : laHoiDap(bai.noi_dung) ? <HoiDapDaLuu nd={bai.noi_dung} /> : <BaiCu noiDung={bai.noi_dung} />)}
+          ? <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? (en ? "saved reading" : "đã lưu")} />
+          : laHoiDap(bai.noi_dung) ? <HoiDapDaLuu nd={bai.noi_dung} nhanBanHoi={c("bl.ban_hoi")} /> : <BaiCu noiDung={bai.noi_dung} />)}
       </div>
     );
   }
 
   if (tt.kieu === "tai") return <div className="mt-6"><KhungTai dong={3} /></div>;
   if (tt.kieu === "can_dang_nhap") {
+    const signIn = en ? `/en/sign-in?tiep=${encodeURIComponent("/en/me/saved")}` : "/dang-nhap?tiep=%2Fban-than%2Fbai-da-luu";
     return (
       <p className="mt-6 text-fg-muted" data-testid="bai-luu-dang-nhap">
-        Đăng nhập để xem bài đã lưu.{" "}
-        <Link href="/dang-nhap?tiep=%2Fban-than%2Fbai-da-luu" className="text-gold underline">Đăng nhập</Link>
+        {c("bl.can_dang_nhap")}{" "}
+        <Link href={signIn} className="text-gold underline">{c("tk.dang_nhap")}</Link>
       </p>
     );
   }
-  if (tt.kieu === "chua_bat") return <p className="mt-6 text-fg-muted">Tính năng lưu bài chưa mở trên hệ thống.</p>;
-  if (tt.kieu === "loi") return <p role="alert" className="mt-6 text-fg-muted">Chưa tải được danh sách, bạn thử lại sau.</p>;
+  if (tt.kieu === "chua_bat") return <p className="mt-6 text-fg-muted">{c("bl.chua_bat")}</p>;
+  if (tt.kieu === "loi") return <p role="alert" className="mt-6 text-fg-muted">{c("bl.loi_tai")}</p>;
   if (!tt.ds.length) {
     return (
       <p className="mt-6 text-fg-muted" data-testid="bai-luu-trong">
-        Bạn chưa lưu bài nào. Mở <Link href="/tu-vi" className="text-gold underline">Tử vi</Link>, đọc phần Luận giải toàn bộ rồi bấm
-        “Lưu vào tài khoản”.
+        {c("bl.trong_1")}<Link href={d("/tu-vi")} className="text-gold underline">{c("bl.trong_link")}</Link>{c("bl.trong_2")}
       </p>
     );
   }
+  const tenMoDun = (m: string) => (en ? (TEN_MO_DUN_EN[m] ?? m) : (TEN_MO_DUN[m] ?? m));
   return (
     <ul className="mt-6 space-y-2" data-testid="ds-bai-luu">
       {tt.ds.map((b) => (
@@ -139,10 +157,10 @@ export function BaiDaLuu() {
           <BookOpenText className="size-5 shrink-0 text-gold" aria-hidden />
           <button type="button" onClick={() => moBai(b.id)} className="min-w-0 flex-1 text-left">
             <span className="block font-medium text-fg hover:text-gold">{b.tieu_de}</span>
-            <span className="text-xs text-fg-faint">{TEN_MO_DUN[b.mo_dun] ?? b.mo_dun} · lưu ngày {ngay(b.tao_luc)}</span>
+            <span className="text-xs text-fg-faint">{tenMoDun(b.mo_dun)} · {c("bl.luu_ngay", { ngay: ngay(b.tao_luc, en) })}</span>
           </button>
-          <Button variant="ghost" size="sm" onClick={() => void xoaBai(b.id)} disabled={xoa === b.id} aria-label={`Xoá bài ${b.tieu_de}`}>
-            <Trash2 aria-hidden /> Xoá
+          <Button variant="ghost" size="sm" onClick={() => void xoaBai(b.id)} disabled={xoa === b.id} aria-label={c("bl.xoa_aria", { ten: b.tieu_de })}>
+            <Trash2 aria-hidden /> {c("tk.xoa")}
           </Button>
         </li>
       ))}

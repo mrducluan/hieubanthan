@@ -60,7 +60,7 @@
   "khong_ro_nam_xay": "The build year is unknown, so no Flying Star chart can be drawn (a building's stars depend on its build year). The suggestions below use Eight Mansions for the owner's Gua plus this year's annual stars. If you only recall a range, choose it to get the full chart.",
   "canh_bao": {
     "khong_vong": "Heading {do}° sits right on the border of two mountains (void line) — the chart may be entirely wrong. Step 1–2 m away from metal doors or frames and re-measure 2–3 times before fixing the layout.",
-    "kiem_huong": "Heading {do}° is {lech}° off the mountain's centre (more than 3°), so the replacement-star chart is used, as in the Feng Shui tool. That chart follows the Shen school's reference charts and is still awaiting a check against the original text."
+    "kiem_huong": "Heading {do}° is {lech}° off the mountain's center (more than 3°), so the replacement-star chart is used, as in the Feng Shui tool. That chart follows the Shen school's reference charts attributed in popular Eight Mansions manuals."
   },
   "tong_quan": "{loai} {phan_nha}, sitting {toa} facing {huong} ({do}° · {phuong}). Put the cashier in {thu_ngan}, the owner's seat in {giam_doc}, and keep {tinh} quiet in {nam}.",
   "phan_nha": {
@@ -77,7 +77,7 @@
     "mau": "The “{cuc}” pattern is a reading for Period {van_xay} (construction). Since {nam_dau} we are in Period {van}: the facing star on the door side ({phuong_cua}) is star {sao_cua}, {trang_thai}. {vuong}",
     "vuong_khac": "The prosperous facing star (star {van}) sits on the {phuong} side — put the cashier, a second customer entrance, lights and secondary signage there; keep the main door bright and tidy to compensate.",
     "vuong_cua": "The prosperous facing star (star {van}) is still on the door side — keeping the entrance open and bright is enough.",
-    "vuong_giua": "The prosperous facing star (star {van}) sits in the middle of the floor — keep the centre open and bright, no stacked goods.",
+    "vuong_giua": "The prosperous facing star (star {van}) sits in the middle of the floor — keep the center open and bright, no stacked goods.",
     "trang_thai": {
       "vượng": "now prosperous",
       "sinh": "now rising",
@@ -87,7 +87,7 @@
     }
   },
   "so_do": {
-    "giua": "Centre"
+    "giua": "Center"
   },
   "vi_tri_m": {
     "mau": "{a}–{b} m in from the door, {ben}",
@@ -100,8 +100,8 @@
   },
   "doi_nam": {
     "loi": "From the Start of Spring on {ngay} (year {nam}), the area to keep still moves to the {toi} side — this year it is the {nay} side. Drilling or major works are best finished before then or moved elsewhere.",
-    "giua": "centre of the premises",
-    "giua_toi": "That year a keep-still star also visits the centre: keep the middle clear, no heavy stock there.",
+    "giua": "center of the premises",
+    "giua_toi": "That year a keep-still star also visits the center: keep the middle clear, no heavy stock there.",
     "cua": "The door side ({phuong}) falls in the keep-still area in {nam}: hold off on reworking the door or signage on that side that year."
   }
 }

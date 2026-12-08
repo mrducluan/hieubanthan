@@ -36,12 +36,12 @@ export const lichHH = (nam: number) => ["/hom-nay", "/xem-ngay-tot", "/xem-tuoi-
 export const SO_CACH_HH = 3;
 
 /** Lối tra cứu thêm cho mảng ít cụm kiến thức (chân thẻ không trơ một chip). Chỉ trang có thật trong site. */
-export const TRA_CUU_THEM: Partial<Record<KhoaMangHH, { duong: string; ten: string; khoa: null }[]>> = {
-  tu_vi: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", khoa: null }],
-  bat_tu: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", khoa: null }],
-  kinh_dich: [{ duong: "/hom-nay", ten: "Quẻ đầu ngày", khoa: null }, { duong: "/tu-dien", ten: "Từ điển thuật ngữ", khoa: null }],
-  nhan_tuong: [{ duong: "/tu-dien", ten: "Từ điển thuật ngữ", khoa: null }],
-  tarot: [{ duong: "/kinh-dich", ten: "Gieo quẻ Kinh Dịch", khoa: null }],
-  ky_mon: [{ duong: "/xem-ngay-tot", ten: "Xem ngày tốt", khoa: null }, { duong: "/phong-thuy/huong-hop-tuoi", ten: "Hướng hợp tuổi", khoa: null }],
-  chiem_tinh: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", khoa: null }, { duong: "/bat-tu", ten: "Đặt cạnh Bát tự", khoa: null }],
+export const TRA_CUU_THEM: Partial<Record<KhoaMangHH, { duong: string; ten: string; en: string; khoa: null }[]>> = {
+  tu_vi: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", en: "Born abroad", khoa: null }],
+  bat_tu: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", en: "Born abroad", khoa: null }],
+  kinh_dich: [{ duong: "/hom-nay", ten: "Quẻ đầu ngày", en: "Daily hexagram", khoa: null }, { duong: "/tu-dien", ten: "Từ điển thuật ngữ", en: "Glossary", khoa: null }],
+  nhan_tuong: [{ duong: "/tu-dien", ten: "Từ điển thuật ngữ", en: "Glossary", khoa: null }],
+  tarot: [{ duong: "/kinh-dich", ten: "Gieo quẻ Kinh Dịch", en: "Cast an I Ching hexagram", khoa: null }],
+  ky_mon: [{ duong: "/xem-ngay-tot", ten: "Xem ngày tốt", en: "Auspicious dates", khoa: null }, { duong: "/phong-thuy/huong-hop-tuoi", ten: "Hướng hợp tuổi", en: "Best directions", khoa: null }],
+  chiem_tinh: [{ duong: "/sinh-o-nuoc-ngoai", ten: "Sinh ở nước ngoài", en: "Born abroad", khoa: null }, { duong: "/bat-tu", ten: "Đặt cạnh Bát tự", en: "Compare with BaZi", khoa: null }],
 };

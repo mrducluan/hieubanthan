@@ -104,7 +104,7 @@
   {
    "ma": "tam_phuong_tu_chinh",
    "vi": "Tam phương tứ chính",
-   "en": "three-sided-four-cornered palaces",
+   "en": "Triad and Opposite Palaces",
    "mang": "tu_vi"
   },
   {
@@ -176,7 +176,7 @@
   {
    "ma": "mieu",
    "vi": "Miếu",
-   "en": "Temple (brightest)",
+   "en": "Radiant (Peak)",
    "mang": "tu_vi"
   },
   {
@@ -188,7 +188,7 @@
   {
    "ma": "dac",
    "vi": "Đắc",
-   "en": "Favourable",
+   "en": "Favorable",
    "mang": "tu_vi"
   },
   {
@@ -200,7 +200,7 @@
   {
    "ma": "ham",
    "vi": "Hãm",
-   "en": "Fallen (dim)",
+   "en": "Fallen (dimmest)",
    "mang": "tu_vi"
   },
   {
@@ -524,7 +524,7 @@
   {
    "ma": "thien_hinh",
    "vi": "Thiên Hình",
-   "en": "Tian Xing (Sky Punishment)",
+   "en": "Tian Xing (Discipline Star)",
    "mang": "tu_vi",
    "cam_en": [
     "sky torture",
@@ -552,13 +552,13 @@
   {
    "ma": "dai_hao",
    "vi": "Đại Hao",
-   "en": "Da Hao (Great Consumer)",
+   "en": "Major Drain (Da Hao)",
    "mang": "tu_vi"
   },
   {
    "ma": "tieu_hao",
    "vi": "Tiểu Hao",
-   "en": "Xiao Hao (Small Consumer)",
+   "en": "Minor Drain (Xiao Hao)",
    "mang": "tu_vi"
   },
   {
@@ -807,7 +807,7 @@
   {
    "ma": "dung_than",
    "vi": "Dụng thần",
-   "en": "Useful God (favourable element)",
+   "en": "Useful God (favorable element)",
    "mang": "bat_tu"
   },
   {
@@ -825,13 +825,13 @@
   {
    "ma": "hy_than",
    "vi": "Hỷ thần",
-   "en": "Joy God",
+   "en": "Favorable Element (Xi Shen)",
    "mang": "bat_tu"
   },
   {
    "ma": "ky_than",
    "vi": "Kỵ thần",
-   "en": "Taboo God",
+   "en": "Unfavorable Element (Ji Shen)",
    "mang": "bat_tu",
    "cam_en": [
     "evil god",
@@ -869,7 +869,7 @@
   {
    "ma": "dich_ma",
    "vi": "Dịch Mã",
-   "en": "Travelling Horse",
+   "en": "Traveling Horse",
    "mang": "bat_tu"
   },
   {
@@ -971,7 +971,7 @@
   {
    "ma": "que_bien",
    "vi": "Quẻ biến",
-   "en": "changed hexagram",
+   "en": "Resulting hexagram",
    "mang": "kinh_dich"
   },
   {
@@ -1102,7 +1102,7 @@
   {
    "ma": "dung_than_luc_hao",
    "vi": "Dụng thần",
-   "en": "Use God line",
+   "en": "Significator Line (Yong Shen)",
    "mang": "kinh_dich"
   },
   {

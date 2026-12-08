@@ -1,16 +1,13 @@
-// GET /og/ban-do?ma=…[&khung=doc] — CTA-1: ảnh thẻ "Bản đồ 5 mảng của tôi" — "chữ ký" của site.
-// Concept: chòm sao năm điểm sáng nối nhau trên nền đêm sao, ánh vàng; mỗi mảng một điểm có biểu tượng + nhãn. Đường đời
-// để dấu "?" (mời người xem đoán — trò "Đoán số" ở trang nhận). 1200×630 (xem trước link) · 1080×1350 (tải về / story —
-// bản chính). Dữ liệu CHỈ từ mã đã ký (docMaBanDo): tên hiển thị + nhãn engine đã tính — không ngày sinh.
+// GET /og/ban-do?ma=…[&khung=doc][&lang=en] — CTA-1: ảnh thẻ "Bản đồ 5 mảng của tôi".
 import { ImageResponse } from "next/og";
 import { docMaBanDo, tuTuMa } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, urlQr } from "@/lib/the-chia-se";
 import { bienThe, dien, DIEM_BAN_DO, manhBanDo, NOI_BAN_DO, type ManhBanDo } from "@/lib/the-ban-do";
+import { bienTheEn, manhBanDoEn } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
-/** Biểu tượng mảng (vẽ bằng nét, cùng hình với BieuTuongManh trên web) — gọi như hàm trong <svg> (satori). */
 function bieuTuong(ma: ManhBanDo["ma"], cx: number, cy: number, s: number, mau: string) {
   const k = s / 24, X = (v: number) => cx + (v - 12) * k, Y = (v: number) => cy + (v - 12) * k;
   const net = { fill: "none", stroke: mau, strokeWidth: 1.8 * k, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -33,6 +30,8 @@ function bieuTuong(ma: ManhBanDo["ma"], cx: number, cy: number, s: number, mau: 
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaBanDo(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -40,14 +39,16 @@ export async function GET(req: Request) {
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("bd", ma) : null;
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/ban-do/${ma}?tu=${tu}`, `${GOC_QR}/?tu=${tu}`) : GOC_QR;
-  const bt = bienThe(nd?.b ?? 0);
-  const ten = nd?.t ?? "bạn";
-  const manh = nd ? manhBanDo(nd, true)
-    : manhBanDo({ s: 1, k: "", n: "?", h: "bản chất", m: "?", c: "", g: "?", q: "?" }, true);
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/ban-do/${ma}?tu=${tu}`, `${GOC_QR}/en?tu=${tu}`) : `${GOC_QR}/en`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/ban-do/${ma}?tu=${tu}`, `${GOC_QR}/?tu=${tu}`) : GOC_QR);
+  const bt = (en ? bienTheEn : bienThe)(nd?.b ?? 0);
+  const ten = nd?.t ?? (en ? "you" : "bạn");
+  const taoManh = en ? manhBanDoEn : manhBanDo;
+  const manh = nd ? taoManh(nd, true)
+    : taoManh({ s: 1, k: "", n: "?", h: en ? "Day Master" : "bản chất", m: "?", c: "", g: "?", q: "?" }, true);
   const sao = saoRai(bam(ma || "ban-do"), doc ? 120 : 80, W, H);
 
-  // Vùng chòm sao: khung 1000×640 của DIEM_BAN_DO co vào vùng (x0, y0, rộng, cao).
   const V = doc ? { x0: 40, y0: 250, w: 1000, h: 640, r: 46, ten: 30, gt: 50, phu: 22, nhan: 400 }
     : { x0: 20, y0: 112, w: 760, h: 486, r: 34, ten: 18, gt: 34, phu: 16, nhan: 260 };
   const P = DIEM_BAN_DO.map(([x, y]) => [V.x0 + (x / 1000) * V.w, V.y0 + ((y - 60) / 640) * V.h] as const);
@@ -77,11 +78,12 @@ export async function GET(req: Request) {
         </svg>
 
         <div style={{ ...tuyetDoi(doc ? 70 : 30, doc ? 0 : 40, doc ? W : 760), flexDirection: "column", alignItems: doc ? "center" : "flex-start" }}>
-          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>Bản đồ 5 mảng</div>
+          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
+            {en ? "5-lens map" : "Bản đồ 5 mảng"}
+          </div>
           <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 64 : 44, marginTop: 6, color: MAU.chu }}>{dien(bt.tieuDe, ten)}</div>
         </div>
 
-        {/* Nhãn dưới mỗi điểm sáng */}
         {P.map(([x, y], i) => {
           const m = manh[i]!;
           return (
@@ -89,7 +91,7 @@ export async function GET(req: Request) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", background: "rgba(13,11,29,0.82)", borderRadius: 16, padding: doc ? "4px 18px 8px" : "2px 12px 6px" }}>
               <div style={{ display: "flex", fontSize: V.ten, letterSpacing: 3, color: MAU.mo, textTransform: "uppercase" }}>{m.nhom}</div>
               <div style={{ display: "flex", fontFamily: "Serif", fontSize: i === 0 ? V.gt * 1.25 : V.gt, color: i === 0 || !m.thieu ? MAU.vang : MAU.mo, lineHeight: 1.1 }}>{m.gia_tri}</div>
-              <div style={{ display: "flex", fontSize: V.phu, color: MAU.mo2, marginTop: 2 }}>{i === 0 ? `đoán xem — số mấy?` : m.phu}</div>
+              <div style={{ display: "flex", fontSize: V.phu, color: MAU.mo2, marginTop: 2 }}>{i === 0 ? (en ? "guess the number" : "đoán xem — số mấy?") : m.phu}</div>
             </div>
             </div>
           );
@@ -99,7 +101,7 @@ export async function GET(req: Request) {
           <div style={{ ...tuyetDoi(975, 0, W), flexDirection: "column", alignItems: "center" }}>
             <div style={{ display: "flex", fontFamily: "Serif", fontSize: 44, color: MAU.vang }}>{bt.loiMoi}</div>
             <div style={{ display: "flex", marginTop: 26 }}>
-              <ChanQr url={qr} canh={176} loiMoi={`Quét để đoán số của ${ten} và ghép bản đồ của bạn`} doc />
+              <ChanQr url={qr} canh={176} loiMoi={en ? `Scan to guess ${ten}'s number and build your map` : `Quét để đoán số của ${ten} và ghép bản đồ của bạn`} doc lang={lang} />
             </div>
           </div>
         ) : (
@@ -107,10 +109,10 @@ export async function GET(req: Request) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
               <div style={{ display: "flex", fontFamily: "Serif", fontSize: 36, color: MAU.vang, lineHeight: 1.2 }}>{bt.loiMoi}</div>
               <div style={{ display: "flex", fontSize: 19, color: MAU.mo2, marginTop: 14, lineHeight: 1.4 }}>
-                {`Đoán đường đời của ${ten}, rồi ghép bản đồ 5 mảng của chính bạn.`}
+                {en ? `Guess ${ten}'s Life Path number, then build your own 5-lens map.` : `Đoán đường đời của ${ten}, rồi ghép bản đồ 5 mảng của chính bạn.`}
               </div>
             </div>
-            <ChanQr url={qr} canh={140} loiMoi="Quét để chơi" />
+            <ChanQr url={qr} canh={140} loiMoi={en ? "Scan to play" : "Quét để chơi"} lang={lang} />
           </div>
         )}
       </div>

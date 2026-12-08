@@ -27,7 +27,7 @@ export const CHU_CHAN_DUNG_UI = {
   "mt.thieu_nt": m(T, "Cột Nhân tướng còn trống —", "The face reading column is still empty —"),
   "mt.thieu_nt_link": m(T, "làm khảo sát gương mặt", "do the face reading survey"),
   "mt.thieu_nt_sau": m(T, "(5 phút, không cần ảnh) rồi quay lại để có cách nhìn thứ ba.", "(5 minutes, no photo needed), then come back for a third view."),
-  "muc.thuan": m(T, "Thuận lợi", "Favourable"), "muc.can_bang": m(T, "Cân bằng", "Balanced"), "muc.can_chu_dong": m(T, "Cần lưu ý", "Needs care"),
+  "muc.thuan": m(T, "Thuận lợi", "Favorable"), "muc.can_bang": m(T, "Cân bằng", "Balanced"), "muc.can_chu_dong": m(T, "Cần lưu ý", "Needs care"),
 } as const satisfies BangChu;
 
 export const CHU_THOI_GIAN_UI = {
@@ -37,7 +37,7 @@ export const CHU_THOI_GIAN_UI = {
   "tg.nam_dang_di": m(G, "Năm âm lịch đang đi ({nam})", "Current lunar year ({nam})"),
   "tg.nam_toi": m(G, "Năm tới ({nam})", "Next year ({nam})"),
   "tg.bo_sung": m(G, "Đang đọc theo ngày sinh: thần số, con giáp, ngày đẹp{pt} và tập quán theo tuổi. Thêm *giờ sinh{gt}, nơi sinh* để mỗi tháng có thêm lá số Tử vi và Bát tự của riêng bạn{hm} — tháng nào nhiều cách cùng thuận, tháng nào nên đi chậm.",
-    "Reading from your birth date: numerology, zodiac sign, good days{pt} and the customs tied to your age. Add your *birth time{gt} and place of birth* so each month also gets your own Zi Wei Dou Shu and BaZi reading{hm} — which months several views agree are favourable, and which to take slowly."),
+    "Reading from your birth date: numerology, zodiac sign, good days{pt} and the customs tied to your age. Add your *birth time{gt} and place of birth* so each month also gets your own Zi Wei Dou Shu and BaZi reading{hm} — which months several views agree are favorable, and which to take slowly."),
   "tg.bo_sung_pt": m(G, ", góc nhà hợp bạn (phong thuỷ)", ", the corner of your home that suits you (feng shui)"),
   "tg.bo_sung_gt": m(G, ", giới tính", ", sex"),
   "tg.bo_sung_hm": m(G, ", cùng góc nhà hợp mệnh", ", plus the corner of your home that suits you"),
