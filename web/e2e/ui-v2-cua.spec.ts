@@ -178,3 +178,21 @@ test("thanh dính có mờ kính thật trên Chromium (backdrop-filter không b
   expect(loc.length).toBeGreaterThanOrEqual(2);
   for (const f of loc) expect(f).toContain("blur");
 });
+
+test("chân trang: kênh mạng xã hội là logo thương hiệu, không chữ; tên kênh vẫn có cho trình đọc màn hình", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const mxh = page.getByTestId("chan-trang-mxh");
+  const nut = mxh.locator("a");
+  await expect(nut.first()).toBeVisible();
+  const n = await nut.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    const a = nut.nth(i);
+    await expect(a.locator("svg path")).toHaveCount(1);
+    expect((await a.innerText()).trim()).toBe("");
+    await expect(a).toHaveAttribute("aria-label", /Hiểu Bản Thân trên /);
+    await expect(a).toHaveAttribute("href", /^https:\/\//);
+    const b = await a.boundingBox();
+    expect(b!.width).toBeGreaterThanOrEqual(40);
+  }
+});
