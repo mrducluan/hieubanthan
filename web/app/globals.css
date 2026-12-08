@@ -1,24 +1,150 @@
 /* ============================================================
-   Hiểu Bản Thân — "Đêm sao phương Đông" (docs/THIET-KE-UI.md §7)
-   Ba lớp nội dung luôn tách màu: ĐÃ TÍNH = jade · DIỄN GIẢI = gold · TỰ SOI = moon.
+   Hiểu Bản Thân — UI v2 "Lăng Kính Sơn Thủy" (Phương án 2)
+   - Light Mode: macOS Liquid Glass (Ngọc Lam Đậm + Hổ Phách Đậm + Iris Đậm, chuẩn WCAG AA/AAA)
+   - Dark Mode:  NovaLive Carbon Slate (#080B12 + Ngọc Lam Quang + Hổ Phách Sáng + Iris Sáng)
+   - Ba lớp nội dung luôn tách màu: ĐÃ TÍNH = jade · DIỄN GIẢI = gold · TỰ SOI = moon.
    ============================================================ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* LIGHT MODE (macOS Liquid Glass — mặc định khi hệ thống ở chế độ Sáng hoặc data-theme="light") */
   :root {
-    --bg: 10 10 23;
-    --surface: 18 18 42;
-    --surface-2: 26 26 56;
-    --line: 42 42 77;
-    --fg: 236 235 247;
-    --fg-muted: 179 177 207;
-    --fg-faint: 138 136 172;
-    --gold: 233 196 106;
-    --jade: 111 211 181;
-    --moon: 185 167 255;
-    --cinnabar: 239 138 111;
+    --bg: 235 240 247;         /* #EBF0F7 — Bạc khí mát, dịu mắt */
+    --surface: 255 255 255;    /* #FFFFFF — Bề mặt đọc sạch */
+    --surface-2: 241 245 249;  /* #F1F5F9 — Ô lồng đồng tâm */
+    --line: 203 213 225;       /* #CBD5E1 — Hairline tinh tế */
+    --fg: 15 23 42;            /* #0F172A — Tương phản > 15:1 */
+    --fg-muted: 51 65 85;      /* #334155 — Tương phản 8.8:1 */
+    --fg-faint: 71 85 105;     /* #475569 — Tương phản ≥ 6.5:1 cả trên nền pha màu */
+    --jade: 5 130 105;         /* #058269 — ĐÃ TÍNH & Ngọc lục bảo tươi (4.7:1) */
+    --gold: 194 78 6;          /* #C24E06 — DIỄN GIẢI & Hổ phách rạng rỡ (4.85:1) */
+    --gold-fg: 255 255 255;    /* Chữ trên nền bg-gold ở Light Mode */
+    --moon: 79 70 229;         /* #4F46E5 — TỰ SOI Thiên Thanh Iris (6.3:1) */
+    --cinnabar: 220 38 66;     /* #DC2642 — Lưu ý / Chu Sa rực nét (5.1:1) */
+    --tot: 0 200 117;          /* #00C875 — Xanh ngọc neon viền/chấm Việc tốt */
+    --tot-chu: 4 120 87;       /* #047857 — Chữ xanh ngọc sắc nét (5.48:1) */
+    --chuy: 239 35 60;         /* #EF233C — Đỏ son sắc nét viền/chấm Việc chú ý */
+    --chuy-chu: 190 18 60;     /* #BE123C — Chữ đỏ son sắc nét (6.45:1) */
+    --sao-1: #F59E0B; --sao-2: #C2410C;
+    --st-hi: 255 255 255 / 0.72;
+    --cta-from: 16 185 129;    /* #10B981 */
+    --cta-to: 5 150 105;       /* #059669 */
+    --cta-fg: 255 255 255;
+    --glass-alpha: 0.86;
+    --glass-chrome-alpha: 0.88;
+    --glass-read-alpha: 0.94;
+    --glass-border: 255 255 255 / 0.88;
+    --glass-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.98), 0 1px 2px rgb(15 23 42 / 0.06), 0 14px 32px -12px rgb(15 23 42 / 0.14);
+    --mesh-1: rgb(14 165 164 / 0.16);
+    --mesh-2: rgb(245 158 11 / 0.13);
+    --mesh-3: rgb(99 102 241 / 0.12);
+    --chart-grid: rgb(15 23 42 / 0.13);
+    --chart-axis: rgb(15 23 42 / 0.16);
+    --chart-ring: rgb(255 255 255);
+    --chart-label: rgb(30 41 59);
+    --chart-fill: rgb(11 122 130 / 0.16);
+    --logo-gold-1: #F59E0B; --logo-gold-2: #B45309; --logo-gold-3: #78350F;
+    --logo-ring-1: #14B8A6; --logo-ring-2: #0B7A82; --logo-ring-3: #0F5E66;
+    --hanh-hoa: rgb(194 42 42); --hanh-hoa-s: rgb(239 108 77);
+    --hanh-thuy: rgb(29 78 216); --hanh-thuy-s: rgb(96 165 250);
+    --hanh-moc: rgb(11 122 130); --hanh-moc-s: rgb(45 212 191);
+    --hanh-kim: rgb(71 85 105); --hanh-kim-s: rgb(148 163 184);
+    --hanh-tho: rgb(161 98 7); --hanh-tho-s: rgb(234 179 8);
+    --vh-thuan: 0 196 116; --vh-bang: 217 119 6; --vh-can: 225 29 72;
+    color-scheme: light;
+  }
+
+  /* DARK MODE (NovaLive Carbon Slate — tự theo OS hoặc khi data-theme="dark") */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: 8 11 18;           /* #080B12 — Carbon Slate trung tính */
+      --surface: 16 23 38;     /* #101726 — Bề mặt đọc sạch */
+      --surface-2: 24 34 56;   /* #182238 — Ô lồng bên trong */
+      --line: 42 58 86;        /* #2A3A56 — Viền hairline sắc */
+      --fg: 248 250 252;       /* #F8FAFC — Tương phản 17.8:1 */
+      --fg-muted: 156 172 196; /* #9CACC4 — Tương phản 7.6:1 */
+      --fg-faint: 140 156 182; /* #8C9CB6 — Tương phản ≥ 5.5:1 cả trên thẻ pha màu */
+      --jade: 45 212 191;      /* #2DD4BF — ĐÃ TÍNH & CTA Ngọc Lam Quang */
+      --gold: 251 191 36;      /* #FBBF24 — DIỄN GIẢI & Sao Hổ Phách Sáng */
+      --gold-fg: 26 20 6;      /* #1A1406 — Chữ trên nền bg-gold ở Dark Mode */
+      --moon: 129 140 248;     /* #818CF8 — TỰ SOI Iris Sáng */
+      --cinnabar: 251 113 133; /* #FB7185 — Lưu ý / Chu Sa */
+      --tot: 16 245 160;       /* #10F5A0 — Ngọc neon Việc tốt */
+      --tot-chu: 52 211 153;   /* #34D399 */
+      --chuy: 251 113 133;     /* #FB7185 — Đỏ san hô Việc chú ý */
+      --chuy-chu: 253 164 175; /* #FDA4AF */
+      --sao-1: #FEF08A; --sao-2: #F59E0B;
+      --st-hi: 255 255 255 / 0.10;
+      --cta-from: 45 212 191;  /* #2DD4BF */
+      --cta-to: 14 165 164;    /* #0EA5A4 */
+      --cta-fg: 4 19 22;
+      --glass-alpha: 0.74;
+      --glass-chrome-alpha: 0.90;
+      --glass-border: 45 212 191 / 0.18;
+      --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 18px 38px -14px rgb(0 0 0 / 0.72);
+      --mesh-1: rgb(20 184 166 / 0.12);
+      --mesh-2: rgb(245 158 11 / 0.09);
+      --mesh-3: rgb(129 140 248 / 0.10);
+      --chart-grid: rgb(255 255 255 / 0.11);
+      --chart-axis: rgb(255 255 255 / 0.12);
+      --chart-ring: rgb(8 11 18);
+      --chart-label: rgb(241 245 249);
+      --chart-fill: rgb(45 212 191 / 0.18);
+      --logo-gold-1: #FFF3D1; --logo-gold-2: #FBBF24; --logo-gold-3: #D97706;
+      --logo-ring-1: #5EEAD4; --logo-ring-2: #2DD4BF; --logo-ring-3: #0EA5A4;
+      --hanh-hoa: rgb(251 113 133); --hanh-hoa-s: rgb(255 205 140);
+      --hanh-thuy: rgb(126 172 255); --hanh-thuy-s: rgb(200 225 255);
+      --hanh-moc: rgb(45 212 191); --hanh-moc-s: rgb(167 243 208);
+      --hanh-kim: rgb(214 221 235); --hanh-kim-s: rgb(255 255 255);
+      --hanh-tho: rgb(251 191 36); --hanh-tho-s: rgb(254 240 138);
+      --vh-thuan: 45 212 191; --vh-bang: 251 191 36; --vh-can: 251 113 133;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"], .nen-toi {
+    --bg: 8 11 18;
+    --surface: 16 23 38;
+    --surface-2: 24 34 56;
+    --line: 42 58 86;
+    --fg: 248 250 252;
+    --fg-muted: 156 172 196;
+    --fg-faint: 140 156 182;
+    --jade: 45 212 191;
+    --gold: 251 191 36;
+    --gold-fg: 26 20 6;
+    --moon: 129 140 248;
+    --cinnabar: 251 113 133;
+    --tot: 16 245 160;
+    --tot-chu: 52 211 153;
+    --chuy: 251 113 133;
+    --chuy-chu: 253 164 175;
+    --sao-1: #FEF08A; --sao-2: #F59E0B;
+    --st-hi: 255 255 255 / 0.10;
+    --cta-from: 45 212 191;
+    --cta-to: 14 165 164;
+    --cta-fg: 4 19 22;
+    --glass-alpha: 0.74;
+    --glass-chrome-alpha: 0.90;
+    --glass-border: 45 212 191 / 0.18;
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 18px 38px -14px rgb(0 0 0 / 0.72);
+    --mesh-1: rgb(20 184 166 / 0.12);
+    --mesh-2: rgb(245 158 11 / 0.09);
+    --mesh-3: rgb(129 140 248 / 0.10);
+    --chart-grid: rgb(255 255 255 / 0.11);
+    --chart-axis: rgb(255 255 255 / 0.12);
+    --chart-ring: rgb(8 11 18);
+    --chart-label: rgb(241 245 249);
+    --chart-fill: rgb(45 212 191 / 0.18);
+    --logo-gold-1: #FFF3D1; --logo-gold-2: #FBBF24; --logo-gold-3: #D97706;
+    --logo-ring-1: #5EEAD4; --logo-ring-2: #2DD4BF; --logo-ring-3: #0EA5A4;
+    --hanh-hoa: rgb(251 113 133); --hanh-hoa-s: rgb(255 205 140);
+    --hanh-thuy: rgb(126 172 255); --hanh-thuy-s: rgb(200 225 255);
+    --hanh-moc: rgb(45 212 191); --hanh-moc-s: rgb(167 243 208);
+    --hanh-kim: rgb(214 221 235); --hanh-kim-s: rgb(255 255 255);
+    --hanh-tho: rgb(251 191 36); --hanh-tho-s: rgb(254 240 138);
+    --vh-thuan: 45 212 191; --vh-bang: 251 191 36; --vh-can: 251 113 133;
     color-scheme: dark;
   }
 
@@ -35,7 +161,7 @@
      đang hiện thì thanh mục lục lùi đi (một thanh ngữ cảnh mỗi lúc); thẻ ưu đãi nổi né xuống dưới thanh này. */
   :root { --ml-h: 0px; }
   html:has([data-muc-luc-dinh="1"]) { --ml-h: 3rem; }
-  .muc-luc-nhanh { transition: transform 200ms, opacity 200ms, top 200ms; }
+  .muc-luc-nhanh { transition: transform 200ms, opacity 200ms, top 200ms, left 200ms; }
   @media (prefers-reduced-motion: reduce) { .muc-luc-nhanh { transition: none; } }
   @media (max-width: 1023px) {
     html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) { --ml-h: 0px; }
@@ -48,69 +174,96 @@
     line-height: 1.65;
     min-height: 100dvh;
     background-image:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(var(--moon) / 0.10), transparent 60%),
-      radial-gradient(50rem 36rem at -10% 20%, rgb(var(--jade) / 0.07), transparent 60%),
-      radial-gradient(40rem 30rem at 50% 110%, rgb(var(--gold) / 0.06), transparent 60%);
+      radial-gradient(62rem 42rem at 12% -6%, var(--mesh-1), transparent 58%),
+      radial-gradient(56rem 38rem at 92% 4%, var(--mesh-2), transparent 56%),
+      radial-gradient(54rem 38rem at 50% 108%, var(--mesh-3), transparent 60%);
     background-attachment: fixed;
   }
   h1, h2, h3 { @apply font-serif font-medium tracking-tight; text-wrap: balance; }
   /* PERF-1: chữ nghiêng serif dùng bản Newsreader nghiêng riêng (không preload, chỉ tải khi trang có). */
   .font-serif.italic, :where(h1, h2, h3, .font-serif) .italic { font-family: var(--font-display-italic), var(--font-display), Georgia, serif; }
-  :focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgb(var(--gold) / 0.3); }
+  :focus-visible { outline: 2px solid rgb(var(--jade)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--jade) / 0.25); }
 }
 
 @layer components {
-  /* Trường sao: hai lớp chấm sáng bằng gradient, không dùng ảnh. */
-  .star-field {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  /* UI-V2: nền sao chỉ giữ rất nhẹ ở vùng Hero trang chủ Dark Mode (tắt hoàn toàn trên Light Mode & trang đọc dài). */
+  .star-field-hero {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; overflow: hidden; border-radius: inherit;
     background-image:
-      radial-gradient(1px 1px at 20px 30px, rgb(255 255 255 / 0.55), transparent 50%),
-      radial-gradient(1px 1px at 120px 80px, rgb(255 255 255 / 0.35), transparent 50%),
-      radial-gradient(1.5px 1.5px at 200px 160px, rgb(var(--gold) / 0.5), transparent 50%),
-      radial-gradient(1px 1px at 70px 190px, rgb(255 255 255 / 0.4), transparent 50%),
-      radial-gradient(1px 1px at 260px 20px, rgb(var(--moon) / 0.5), transparent 50%);
-    background-size: 280px 220px;
+      radial-gradient(1px 1px at 24px 36px, rgb(255 255 255 / 0.45), transparent 55%),
+      radial-gradient(1.5px 1.5px at 190px 140px, rgb(var(--jade) / 0.45), transparent 55%),
+      radial-gradient(1.2px 1.2px at 110px 76px, rgb(var(--gold) / 0.42), transparent 55%),
+      radial-gradient(1px 1px at 260px 30px, rgb(var(--moon) / 0.45), transparent 55%);
+    background-size: 300px 240px;
+    -webkit-mask-image: radial-gradient(85% 75% at 50% 35%, black 20%, transparent 95%);
+    mask-image: radial-gradient(85% 75% at 50% 35%, black 20%, transparent 95%);
   }
-  .star-field::after {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 50px 120px, rgb(255 255 255 / 0.5), transparent 50%),
-      radial-gradient(1px 1px at 170px 40px, rgb(255 255 255 / 0.3), transparent 50%);
-    background-size: 340px 260px;
-    animation: twinkle 7s ease-in-out infinite;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .star-field-hero { opacity: 0.65; }
   }
-  /* UX-2: lớp sao thứ ba trôi rất chậm (chỉ transform → chạy trên GPU, không vẽ lại). Tắt khi reduced-motion. */
-  .star-field::before {
-    content: ""; position: absolute; left: 0; right: 0; top: -300px; bottom: 0;
-    background-image:
-      radial-gradient(1px 1px at 40px 60px, rgb(var(--moon) / 0.55), transparent 50%),
-      radial-gradient(1.5px 1.5px at 230px 210px, rgb(var(--gold) / 0.45), transparent 50%),
-      radial-gradient(1px 1px at 150px 270px, rgb(255 255 255 / 0.35), transparent 50%);
-    background-size: 300px 300px;
-    animation: sao-troi 180s linear infinite;
-    will-change: transform;
+  :root[data-theme="dark"] .star-field-hero { opacity: 0.65; }
+
+  /* UI-V2 Lăng Kính Sơn Thủy: ba cấp độ kính (Chrome nổi · Thẻ kính lỏng · Bề mặt đọc bài sạch). */
+  .glass, .glass-chrome, .glass-sidebar {
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
   }
   .glass {
-    @apply bg-surface/70 border border-line/80 backdrop-blur-md shadow-card;
+    background: rgb(var(--surface) / var(--glass-alpha));
+    border: 1px solid rgb(var(--glass-border));
+    box-shadow: var(--glass-shadow);
   }
-  /* HL-1: khung "bầu trời" cho thẻ hoàng lịch — quầng vàng + quầng tím, chấm sao, viền vàng mảnh. Chữ trên khung
-     luôn dùng --fg (tương phản ≥ 7:1 trên nền tối). */
-  .bau-troi {
-    @apply relative overflow-hidden rounded-3xl border border-gold/30 shadow-card;
+  .glass-chrome {
+    background: rgb(var(--surface) / var(--glass-chrome-alpha));
+    border-color: rgb(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+  .glass-sidebar {
+    background: rgb(var(--surface) / var(--glass-chrome-alpha));
+  }
+  .glass-read {
+    background: rgb(var(--surface) / var(--glass-read-alpha));
+    border: 1px solid rgb(var(--line) / 0.75);
+    box-shadow: var(--glass-shadow);
+  }
+  .btn-primary-v2 {
+    background: linear-gradient(135deg, rgb(var(--cta-from)), rgb(var(--cta-to)));
+    color: rgb(var(--cta-fg));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 24px -6px rgb(var(--jade) / 0.42);
+  }
+  .btn-primary-v2:hover {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 12px 30px -6px rgb(var(--jade) / 0.56);
+  }
+  .chu-sao { background: linear-gradient(135deg, var(--sao-1), var(--sao-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nhan-sao { background: linear-gradient(135deg, #F59E0B, #EA580C); color: #fff; box-shadow: 0 6px 16px -4px rgb(234 88 12 / 0.45); }
+  .the-tot { --st: var(--tot); }
+  .the-chuy { --st: var(--chuy); }
+  .the-tot, .the-chuy { background: linear-gradient(155deg, rgb(var(--st) / 0.15), rgb(var(--st) / 0.05)); border-color: rgb(var(--st) / 0.68); box-shadow: inset 0 1px 0 rgb(var(--st-hi)), 0 4px 14px -6px rgb(var(--st) / 0.26); }
+  .ktt-san {
     background:
-      radial-gradient(120% 80% at 0% 0%, rgb(var(--gold) / 0.16), transparent 55%),
-      radial-gradient(90% 70% at 100% 100%, rgb(var(--moon) / 0.16), transparent 60%),
-      linear-gradient(160deg, rgb(var(--surface-2)) 0%, rgb(var(--bg)) 100%);
+      radial-gradient(66% 56% at 50% 24%, rgb(var(--tot) / 0.14), transparent 68%),
+      radial-gradient(54% 46% at 14% 88%, rgb(var(--gold) / 0.12), transparent 64%),
+      radial-gradient(54% 46% at 86% 86%, rgb(var(--moon) / 0.12), transparent 64%),
+      rgb(var(--surface) / var(--glass-alpha));
+    box-shadow: var(--glass-shadow);
+  }
+  /* HL-1 / UI-V2: khung "bầu trời" cho thẻ hoàng lịch — thích ứng cả nền sáng macOS lẫn nền tối Carbon Slate. */
+  .bau-troi {
+    @apply relative overflow-hidden rounded-3xl border border-jade/30;
+    box-shadow: var(--glass-shadow);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(var(--jade) / 0.14), transparent 55%),
+      radial-gradient(90% 70% at 100% 100%, rgb(var(--gold) / 0.12), transparent 60%),
+      rgb(var(--surface) / var(--glass-alpha));
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
   }
   .bau-troi::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.7;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.45;
     background-image:
-      radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.7), transparent 60%),
-      radial-gradient(1px 1px at 78% 14%, rgb(255 255 255 / 0.5), transparent 60%),
-      radial-gradient(1.4px 1.4px at 64% 72%, rgb(var(--gold) / 0.7), transparent 60%),
-      radial-gradient(1px 1px at 32% 86%, rgb(var(--moon) / 0.7), transparent 60%),
-      radial-gradient(1px 1px at 90% 52%, rgb(255 255 255 / 0.45), transparent 60%);
+      radial-gradient(1.4px 1.4px at 64% 72%, rgb(var(--gold) / 0.55), transparent 60%),
+      radial-gradient(1px 1px at 32% 86%, rgb(var(--jade) / 0.55), transparent 60%);
   }
   .bau-troi > * { position: relative; }
   /* Nhãn Hoàng đạo: viền vàng phát sáng nhẹ (nhịp thở chậm, tắt khi giảm chuyển động). */
@@ -142,10 +295,11 @@
   /* UD-1: hộp mở khoá Sao — quầng vàng "thở", vệt sáng lướt qua nút, nhãn giảm giá nhún nhẹ, dải ưu đãi trượt lên.
      Giảm chuyển động → mọi thứ đứng yên, vẫn có viền vàng. */
   .hop-sao { box-shadow: 0 0 0 1px rgb(var(--gold) / 0.35), 0 10px 40px -12px rgb(var(--gold) / 0.45); }
-  .nut-sang { position: relative; overflow: hidden; }
+  .nut-sang { position: relative; isolation: isolate; overflow: hidden; }
+  .nut-sang > * { position: relative; z-index: 1; }
   .nut-sang::after {
-    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
-    background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.55), transparent); transform: skewX(-18deg); opacity: 0;
+    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; z-index: 0; width: 45%; pointer-events: none;
+    background: linear-gradient(105deg, transparent, rgb(var(--gold) / 0.18), transparent); transform: skewX(-18deg); opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
     .hop-sao { animation: hop-sao-tho 2.8s ease-in-out infinite; }
@@ -167,7 +321,8 @@
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a.glass:hover {
       transform: translateY(-2px);
-      box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 18px 40px -18px rgb(0 0 0 / 0.7), 0 0 32px -10px rgb(var(--gold) / 0.35);
+      border-color: rgb(var(--jade) / 0.45);
+      box-shadow: var(--glass-shadow), 0 14px 34px -14px rgb(var(--jade) / 0.28);
     }
   }
   @media (prefers-reduced-motion: no-preference) { a.glass:active { transform: translateY(0) scale(0.99); } }
@@ -211,13 +366,12 @@
   .vach-sang { position: relative; }
   .vach-sang::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgb(var(--gold) / 0.35) 30%, rgb(var(--moon) / 0.35) 70%, transparent);
+    background: linear-gradient(90deg, transparent, rgb(var(--jade) / 0.4) 30%, rgb(var(--gold) / 0.35) 70%, transparent);
   }
-  /* Vòng thử v3 #24: nhãn đầu mục chữ HOA ≥ 12px và màu fg-muted (~9:1 trên nền tối; fg-faint chỉ ~5:1 trên thẻ kính) —
-     giãn chữ bớt một chút để nhãn dài không xuống dòng thêm trên điện thoại. */
+  /* Vòng thử v3 #24: nhãn đầu mục chữ HOA ≥ 12px và màu fg-muted — giãn chữ gọn cho điện thoại. */
   .eyebrow { @apply text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-fg-muted; }
   .text-gradient-gold {
-    background: linear-gradient(180deg, rgb(255 236 190), rgb(var(--gold)) 55%, rgb(190 140 50));
+    background: linear-gradient(135deg, rgb(var(--jade)) 0%, rgb(var(--gold)) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .prose-vn p + p { margin-top: 0.75rem; }
@@ -272,7 +426,6 @@
 @keyframes nut-luot { 0% { left: -60%; opacity: 0; } 12% { opacity: 1; } 38%, 100% { left: 130%; opacity: 0; } }
 @keyframes ud-nhun { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes ud-thanh-day { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes sao-troi { to { transform: translateY(300px); } }
 @keyframes vien-quay { to { transform: rotate(360deg); } }
 @keyframes lap-lanh { 0% { opacity: 0; transform: translate(0, 0) scale(0.2); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
 @keyframes hien-dan { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -312,39 +465,38 @@
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* LG-ĐS — hộp nổi bật + chip mức của Luận giải đời sống (components/luan-giai). Màu theo `data-loai` / `data-muc`;
-   Giấy cổ và bản in dùng màu đậm trên nền sáng (tương phản ≥ 4.5:1). "Nên để ý" = hổ phách, không dùng đỏ. */
-.hop-nb { --hop: 233 196 106; border: 1px solid rgb(var(--hop) / 0.4); background: rgb(var(--hop) / 0.06); }
-.hop-nb[data-loai="cot_loi"] { --hop: 233 196 106; border-width: 1.5px; border-color: rgb(var(--hop) / 0.75);
+/* LG-ĐS / UI-V2 — hộp nổi bật + chip mức tự động dùng token theo Sáng/Tối (tương phản ≥ 4.5:1 cả hai chế độ). */
+.hop-nb { --hop: var(--gold); border: 1px solid rgb(var(--hop) / 0.38); background: rgb(var(--hop) / 0.08); }
+.hop-nb[data-loai="cot_loi"] { --hop: var(--gold); border-width: 1.5px; border-color: rgb(var(--hop) / 0.65);
   background: linear-gradient(160deg, rgb(var(--hop) / 0.14), rgb(var(--hop) / 0.04)); }
-.hop-nb[data-loai="diem_manh"] { --hop: 111 211 181; }
-.hop-nb[data-loai="luu_y"] { --hop: 245 170 80; }
-.hop-nb[data-loai="loi_khuyen"] { --hop: 185 167 255; }
-.hop-nb[data-loai="thoi_diem"] { --hop: 126 172 255; }
+.hop-nb[data-loai="diem_manh"], .hop-nb[data-loai="thoi_diem"][data-muc="thuan"], .hop-nb[data-sac="tot"] { --hop: var(--tot-chu); --hb: var(--tot); }
+.hop-nb[data-loai="luu_y"], .hop-nb[data-loai="thoi_diem"][data-muc="can_chu_dong"], .hop-nb[data-sac="chuy"] { --hop: var(--chuy-chu); --hb: var(--chuy); }
+.hop-nb[data-loai="thoi_diem"][data-muc="can_bang"] { --hop: var(--gold); --hb: var(--gold); }
+.hop-nb:is([data-loai="diem_manh"], [data-loai="luu_y"], [data-loai="thoi_diem"][data-muc], [data-sac="tot"], [data-sac="chuy"]) { border-color: rgb(var(--hb) / 0.58); background: linear-gradient(155deg, rgb(var(--hb) / 0.14), rgb(var(--hb) / 0.04)); }
+.hop-nb:is([data-loai="loi_khuyen"], [data-sac="soi"]) { --hop: var(--moon); border-color: rgb(var(--moon) / 0.45); background: rgb(var(--moon) / 0.08); }
+.hop-nb[data-loai="thoi_diem"]:not([data-muc]) { --hop: var(--jade); }
 .hop-nb .hop-nhan, .hop-nb .hop-icon { color: rgb(var(--hop)); }
-.chip-muc { --muc: 170 180 214; color: rgb(var(--muc)); border: 1px solid rgb(var(--muc) / 0.45); background: rgb(var(--muc) / 0.08); }
-.cham-muc { --muc: 170 180 214; background: rgb(var(--muc)); }
-:is(.chip-muc, .cham-muc)[data-muc="thuan"], .chuong-gap[data-gap-muc="thuan"] { --muc: 111 211 181; }
-:is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: 245 170 80; }
-/* NL-1 đợt 2b — thẻ chương đang gập (components/luan-giai/BaoCaoDoiSong): vạch đứng 3px theo mức chương, nằm TRONG thẻ
-   và lùi khỏi hai góc bo (viền trái dày trên thẻ bo góc sẽ cong theo góc). Không đổi kích thước thẻ. */
-.chuong-gap { --muc: 170 180 214; position: relative; }
+.chip-muc { --muc: var(--fg-muted); color: rgb(var(--muc)); border: 1px solid rgb(var(--muc) / 0.45); background: rgb(var(--muc) / 0.10); }
+.cham-muc { --muc: var(--fg-muted); background: rgb(var(--muc)); }
+:is(.chip-muc, .cham-muc)[data-muc="thuan"], .chuong-gap[data-gap-muc="thuan"] { --muc: var(--tot-chu); }
+:is(.chip-muc, .cham-muc)[data-muc="can_bang"], .chuong-gap[data-gap-muc="can_bang"] { --muc: var(--gold); }
+:is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: var(--chuy-chu); }
+/* NL-1 đợt 2b — thẻ chương đang gập: vạch đứng 3px theo mức chương. */
+.chuong-gap { --muc: var(--fg-faint); position: relative; }
 .chuong-gap[data-gap-muc]::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px;
-  border-radius: 0 3px 3px 0; background: rgb(var(--muc) / 0.75); pointer-events: none; }
-/* VH-1 — dòng 10 năm của chương Vận hạn (components/luan-giai/DongMuoiNam): lục = thuận lợi · vàng = cân bằng ·
-   hổ phách = cần lưu ý (không dùng đỏ). Giấy cổ dùng tông đậm cho nền sáng. */
-:root { --vh-thuan: 111 211 181; --vh-bang: 233 196 106; --vh-can: 240 140 60; }
+  border-radius: 0 3px 3px 0; background: rgb(var(--muc) / 0.8); pointer-events: none; }
+/* VH-1 — dòng 10 năm của chương Vận hạn. */
 .la-so-giay { --vh-thuan: 27 116 58; --vh-bang: 150 110 10; --vh-can: 165 75 10; }
 .cham-vh { background: rgb(var(--vh-bang)); }
 .cham-vh[data-muc="thuan"] { background: rgb(var(--vh-thuan)); }
 .cham-vh[data-muc="can_chu_dong"] { background: rgb(var(--vh-can)); }
-/* BT-ĐS — màu ngũ hành cho biểu đồ năng lượng trong Luận giải Bát tự (ngoài khung lá số, cùng tông `.la-so-dem`). */
-.bd-hanh { --hanh: 170 180 214; }
-.bd-hanh[data-hanh="kim"] { --hanh: 214 211 230; }
-.bd-hanh[data-hanh="moc"] { --hanh: 111 211 160; }
-.bd-hanh[data-hanh="thuy"] { --hanh: 126 172 255; }
-.bd-hanh[data-hanh="hoa"] { --hanh: 242 128 104; }
-.bd-hanh[data-hanh="tho"] { --hanh: 233 196 106; }
+/* BT-ĐS — màu ngũ hành cho biểu đồ năng lượng (dùng lại --hanh-* theo Sáng/Tối). */
+.bd-hanh { --hanh: var(--fg-muted); }
+.bd-hanh[data-hanh="kim"] { --hanh: var(--fg-faint); }
+.bd-hanh[data-hanh="moc"] { --hanh: var(--jade); }
+.bd-hanh[data-hanh="thuy"] { --hanh: var(--moon); }
+.bd-hanh[data-hanh="hoa"] { --hanh: var(--cinnabar); }
+.bd-hanh[data-hanh="tho"] { --hanh: var(--gold); }
 .la-so-giay .hop-nb[data-loai="cot_loi"] { --hop: 139 91 16; }
 .la-so-giay .hop-nb[data-loai="diem_manh"] { --hop: 27 116 58; }
 .la-so-giay .hop-nb[data-loai="luu_y"] { --hop: 150 80 10; }
@@ -391,15 +543,12 @@
 }
 @keyframes quet-sang { 55%, 100% { transform: translateX(110%); } }
 
-/* BLOG-7 (chủ dự án 2026-10-26): ảnh minh hoạ bài blog nền tối chìm vào nền Đêm sao → làm sáng nhẹ + viền giấy sáng
-   + bóng đổ để ảnh nổi khỏi nền (áp cho ảnh bìa và ảnh trong thân bài, cả bài CMS lẫn bài NotFair). */
-.anh-sang {
-  background: #f4efe2;
-  padding: 5px;
-  border: 1px solid rgb(233 196 106 / 0.55);
-  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.65), 0 0 0 4px rgb(244 239 226 / 0.06);
-  filter: brightness(1.12) contrast(1.04) saturate(1.06);
-}
+/* BLOG-7 / UI-V2: trên Light Mode chỉ bọc viền mảnh thanh lịch; trên Dark Mode nâng sáng nhẹ để ảnh không chìm. */
+  .anh-sang { background: rgb(var(--surface)); padding: 4px; border: 1px solid rgb(var(--line) / 0.8); box-shadow: var(--glass-shadow); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .anh-sang { background: #f4efe2; padding: 5px; border-color: rgb(var(--gold) / 0.55); filter: brightness(1.08) contrast(1.03); }
+  }
+  :root[data-theme="dark"] .anh-sang { background: #f4efe2; padding: 5px; border-color: rgb(var(--gold) / 0.55); filter: brightness(1.08) contrast(1.03); }
 @media (prefers-contrast: more) { .anh-sang { filter: none; } }
 
 /* BLOG-8: khung chữ ký biên soạn cuối bài — phần xổ ra trượt nhẹ xuống (tắt khi người dùng chọn giảm chuyển động). */
@@ -407,12 +556,14 @@
 details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) { details[open] > .khung-ky-noi-dung { animation: none; } }
 
-/* LX-2027: hiệu ứng cánh hoa mai / hoa đào rơi và pháo hoa bung tia khi mở LÌ XÌ TẾT 2027 (sạch CSP, tôn trọng giảm chuyển động). */
+/* LX-2027: hiệu ứng cánh hoa mai / hoa đào rơi theo chiều cao khung (cqh) + lượn gió S-curve (sạch CSP, tôn trọng giảm chuyển động). */
+.lx-san-hoa { container-type: size; }
 @keyframes lx-hoa-roi {
-  0% { transform: translate3d(0, -12%, 0) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.92; }
-  85% { opacity: 0.85; }
-  100% { transform: translate3d(26px, 118%, 0) rotate(260deg); opacity: 0; }
+  0% { transform: translate3d(0, -10cqh, 0) rotate(0deg) scale(var(--lx-s, 1)); opacity: 0; }
+  10% { opacity: var(--lx-o, 0.92); }
+  36% { transform: translate3d(var(--lx-x, 28px), 34cqh, 0) rotate(125deg) scale(var(--lx-s, 1)); }
+  70% { transform: translate3d(calc(var(--lx-x, 28px) * -0.5), 74cqh, 0) rotate(255deg) scale(var(--lx-s, 1)); opacity: var(--lx-o, 0.88); }
+  100% { transform: translate3d(var(--lx-x, 28px), 114cqh, 0) rotate(370deg) scale(var(--lx-s, 1)); opacity: 0; }
 }
 @keyframes lx-phao-bung {
   0% { transform: scale(0.25); opacity: 0; }
@@ -423,7 +574,7 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
   0%, 100% { opacity: 0.45; transform: scale(0.92); }
   50% { opacity: 1; transform: scale(1.08); }
 }
-.lx-canh-roi { animation: lx-hoa-roi var(--lx-dur, 7s) linear var(--lx-delay, 0s) infinite; will-change: transform, opacity; }
+.lx-canh-roi { animation: lx-hoa-roi var(--lx-dur, 4s) linear var(--lx-delay, 0s) infinite; will-change: transform, opacity; }
 .lx-phao-no { animation: lx-phao-bung 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: center; }
 .lx-sao-nhay { animation: lx-lap-lanh 2.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
@@ -459,3 +610,7 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
 
 /* BLOG-14: chỗ giữ sẵn cho ô tra giữa bài (vẽ sau khi hydrate) — tránh xô chữ phía dưới. */
 .o-tra-moc { min-height: 12rem; }
+@media (min-width: 1024px) {
+  html:has([data-thanh-ben]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { left: 15.25rem; }
+  html[data-sb="gon"]:has([data-thanh-ben]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { left: 4.5rem; }
+}

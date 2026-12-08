@@ -509,7 +509,7 @@ function ThanhMoDay({ sao, khoa, dang, moKhoa }: { sao: number; khoa: number; da
       <div data-testid="lg-thanh-day" data-hien={hien ? "1" : "0"} aria-hidden={!hien}
         className={`fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-20 flex justify-center transition-[transform,opacity] duration-300 motion-reduce:transition-none md:bottom-4 md:px-3 print:hidden ${hien ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
         {/* Điện thoại: thanh tựa sát thanh tab dưới, trải hết bề ngang, nền đặc (khe hở cũ lộ chữ bên dưới). Từ md: thẻ nổi. */}
-        <div className="glass flex w-full max-w-xl items-center gap-3 rounded-none rounded-t-2xl border-x-0 border-b-0 border-gold/50 bg-surface px-4 py-2 shadow-lg md:rounded-2xl md:border md:px-3">
+        <div className="glass-chrome flex w-full max-w-xl items-center gap-3 rounded-none rounded-t-2xl border-x-0 border-b-0 border-jade/50 px-4 py-2.5 shadow-lg md:rounded-2xl md:border md:px-4">
           <p className="min-w-0 flex-1 text-xs leading-snug text-fg-muted sm:text-sm">
             <span className="font-medium text-fg">Đọc tiếp {khoa} chương</span> · <span className="text-gold">{sao} Sao</span>{" "}
             <span className="whitespace-nowrap text-fg-faint">(≈ {giaVnd(sao)})</span>

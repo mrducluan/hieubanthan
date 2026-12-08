@@ -107,7 +107,7 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
         <p className="mt-0.5 font-serif text-lg text-fg">{tenNhom}</p>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-4 text-xs leading-relaxed text-[#f0b35c]">
+      <div className="the-chuy space-y-2 rounded-2xl border p-4 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">
         <p>• {CHU_DOANH_CHU.trang_moi.cam_ket_1}</p>
         <p>• {CHU_DOANH_CHU.trang_moi.cam_ket_2}</p>
       </div>
@@ -220,7 +220,7 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
         <span>{CHU_DOANH_CHU.trang_moi.tick_dong_y}</span>
       </label>
 
-      {loi && <p className="text-sm text-[#ef8a6f]">{loi}</p>}
+      {loi && <p className="text-sm font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
 
       <button
         type="submit"

@@ -63,8 +63,8 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
       <div className="flex flex-wrap gap-2" role="group" aria-label="Việc bạn định làm">
         {MA_KE_HOACH.map((m) => (
           <button key={m} type="button" aria-pressed={ma === m} onClick={() => void tai(m, true)} data-testid={`kh-chip-${m}`}
-            className={cn("min-h-10 rounded-full border px-3.5 text-sm transition-colors",
-              ma === m ? "border-gold bg-gold/15 text-fg" : "border-line text-fg-muted hover:border-gold/50 hover:text-fg")}>
+            className={cn("min-h-10 rounded-full border px-3.5 text-sm font-medium transition-colors",
+              ma === m ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg")}>
             {CHIP_KE_HOACH[m]}
           </button>
         ))}
@@ -82,15 +82,22 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
             <ol className="flex min-w-max gap-1.5 px-1" aria-label="12 tháng tới">
               {kq.thang.map((x) => {
                 const tot = kq.tot_nhat.some((t) => t.thang === x.thang);
+                const muc = MUC[x.nhip];
+                const dang = chon === x.thang;
                 return (
                   <li key={x.thang}>
                     <button type="button" onClick={() => { setChon(x.thang); ghi("chart_interacted", { mo_dun: "thoi_gian", kind: "ke_hoach_thang", nhip: x.nhip }); }}
-                      aria-pressed={chon === x.thang} data-testid="kh-thang" data-nhip={x.nhip}
+                      aria-pressed={dang} data-testid="kh-thang" data-nhip={x.nhip}
                       className={cn("flex w-[4.6rem] flex-col items-center gap-1 rounded-xl border px-1.5 py-2 text-xs transition-colors",
-                        chon === x.thang ? "border-gold bg-gold/10" : "border-line/70 hover:border-gold/50")}>
-                      <span className="font-medium text-fg">{x.thang}</span>
-                      <span data-muc={MUC[x.nhip]} className={cn("chip-muc rounded-full px-1.5 py-0.5 text-[10px] leading-tight", x.nhip === "duoc" && "opacity-75")}>{x.nhan_nhip}</span>
-                      {tot && <Sparkles className="size-3 text-gold" aria-label="tháng hợp nhất" />}
+                        dang ? "btn-primary-v2 border-transparent"
+                          : muc === "thuan" ? "the-tot"
+                            : muc === "can_chu_dong" ? "the-chuy"
+                              : "glass hover:border-jade/50")}>
+                      <span className={cn("font-semibold", dang ? "" : "text-fg")}>{x.thang}</span>
+                      <span data-muc={muc} className={cn("rounded-full px-1.5 py-0.5 text-[10px] leading-tight",
+                        dang ? "bg-surface/20 font-semibold" : "chip-muc",
+                        !dang && x.nhip === "duoc" && "opacity-80")}>{x.nhan_nhip}</span>
+                      {tot && <Sparkles className={cn("size-3", dang ? "" : "text-gold")} aria-label="tháng hợp nhất" />}
                     </button>
                   </li>
                 );
@@ -99,11 +106,13 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
           </div>
 
           {th && (
-            <div className="rounded-xl border border-line/70 p-4 text-sm" data-testid="kh-chi-tiet">
-              <p className="font-medium text-fg">Tháng {th.thang}: <span className="text-gold">{th.nhan_nhip}</span>
+            <div className={cn("rounded-xl border p-4 text-sm",
+              MUC[th.nhip] === "thuan" ? "the-tot" : MUC[th.nhip] === "can_chu_dong" ? "the-chuy" : "glass")} data-testid="kh-chi-tiet">
+              <p className="font-medium text-fg">Tháng {th.thang}:{" "}
+                <span className={cn("font-semibold", MUC[th.nhip] === "thuan" ? "text-[rgb(var(--tot-chu))]" : MUC[th.nhip] === "can_chu_dong" ? "text-[rgb(var(--chuy-chu))]" : "text-gold")}>{th.nhan_nhip}</span>
                 <span className="font-normal text-fg-muted"> · tháng cá nhân {th.so} ({th.nhan_so.toLowerCase()})</span></p>
-              {th.dau.length > 0 && <p className="mt-2 text-fg-muted"><span className="text-jade">Thuận:</span> {th.dau.join("; ")}.</p>}
-              {th.cham.length > 0 && <p className="mt-1 text-fg-muted"><span className="text-moon">Nên để ý:</span> {th.cham.join("; ")}.</p>}
+              {th.dau.length > 0 && <p className="mt-2 text-fg-muted"><span className="font-semibold text-[rgb(var(--tot-chu))]">Thuận:</span> {th.dau.join("; ")}.</p>}
+              {th.cham.length > 0 && <p className="mt-1 text-fg-muted"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Nên để ý:</span> {th.cham.join("; ")}.</p>}
               {!th.dau.length && !th.cham.length && <p className="mt-2 text-fg-muted">Không cách xem nào lệch hẳn — tháng đều nhịp.</p>}
               {th.ngay.length > 0
                 ? <p className="mt-2"><span className="text-fg-muted">Ngày sách lịch ghi hợp việc này ({th.so_ngay} ngày, không xung tuổi bạn):</span>{" "}

@@ -21,7 +21,7 @@ import { useChuBaoCao } from "./chu-bao-cao";
 import type { CauMau as CauMauT, HoaGiai, LaBanNghe as KieuLaBan, LuanHoi, Muc, NamMang, NguoiQuanh, TraLoiThang } from "./kieu";
 
 /** Màu ba mức cho nét SVG (cùng bộ màu chip mức: lục · lam xám · hổ phách — không đỏ). */
-const MAU_MUC: Record<Muc, string> = { thuan: "rgb(111 211 181)", can_bang: "rgb(170 180 214)", can_chu_dong: "rgb(245 170 80)" };
+const MAU_MUC: Record<Muc, string> = { thuan: "rgb(var(--jade))", can_bang: "rgb(var(--fg-muted))", can_chu_dong: "rgb(var(--gold))" };
 
 function Cham({ muc, className }: { muc: Muc; className?: string }) {
   return <span data-muc={muc} aria-hidden className={cn("cham-muc inline-block size-2.5 shrink-0 rounded-full", className)} />;
@@ -68,7 +68,7 @@ export function BanDoNguoi({ ds, moDun, soChuong, tenChuong, onMo }: {
                       transition={{ duration: 2.4, delay: 1 + i * 0.3, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }} />
                   )}
                   {!giam && !x.khoa && (x.ho_voi_ban?.length ?? 0) > 0 && (
-                    <motion.circle r={0.9} fill="rgb(233 196 106)" initial={{ cx: p.x, cy: y, opacity: 0 }}
+                    <motion.circle r={0.9} fill="rgb(var(--gold))" initial={{ cx: p.x, cy: y, opacity: 0 }}
                       animate={{ cx: [p.x, 50], cy: [y, 45], opacity: [0, 1, 1, 0] }}
                       transition={{ duration: 2.4, delay: 2.2 + i * 0.3, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }} />
                   )}
@@ -277,7 +277,7 @@ function DongMang({ ds, moDun, chuong }: { ds: NamMang[]; moDun: string; chuong:
 
 // ------------------------------------------------------------------ la bàn nghề
 const MAU_HANH: Record<string, string> = {
-  "Mộc": "rgb(111 211 181)", "Hoả": "rgb(240 138 93)", "Thổ": "rgb(217 178 106)", "Kim": "rgb(207 214 228)", "Thuỷ": "rgb(106 169 240)",
+  "Mộc": "var(--hanh-moc)", "Hoả": "var(--hanh-hoa)", "Thổ": "var(--hanh-tho)", "Kim": "var(--hanh-kim)", "Thuỷ": "var(--hanh-thuy)",
 };
 
 function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
@@ -354,7 +354,7 @@ function CotHoaGiai({ nhan, Icon, ds, loai }: { nhan: string; Icon: LucideIcon; 
   return (
     <div className="min-w-0 rounded-xl border border-line/70 p-3.5" data-testid={`lh-hg-${loai}`} data-loai={loai}>
       <p className={cn("flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider",
-        loai === "phat_huy" ? "text-[rgb(111_211_181)]" : loai === "canh_bao" ? "text-[rgb(245_170_80)]" : "text-fg-faint")}>
+        loai === "phat_huy" ? "text-jade" : loai === "canh_bao" ? "text-gold" : "text-fg-faint")}>
         <Icon className="size-3.5" aria-hidden /> {nhan}
       </p>
       <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-fg-muted">

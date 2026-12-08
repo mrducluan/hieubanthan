@@ -415,7 +415,7 @@ function BanCung({ k }: { k: Extract<KhoiTrucQuan, { kieu: "cung" }> }) {
 }
 
 // Màu theo loại hoá — không có đỏ (Kỵ là hổ phách, như mọi chỗ "cần lưu ý" của site).
-const HOA_BAY: [string, string][] = [["Lộc", "rgb(var(--jade))"], ["Quyền", "rgb(var(--gold))"], ["Khoa", "rgb(var(--moon))"], ["Kỵ", "#d9973a"]];
+const HOA_BAY: [string, string][] = [["Lộc", "rgb(var(--jade))"], ["Quyền", "rgb(var(--gold))"], ["Khoa", "rgb(var(--moon))"], ["Kỵ", "var(--hanh-tho)"]];
 const MAU_HOA = Object.fromEntries(HOA_BAY);
 
 /** Mũi tên đường bay tứ hoá vẽ đè lên bàn 12 cung (toạ độ = tâm ô trong lưới 4×4); không bắt sự kiện bấm. */

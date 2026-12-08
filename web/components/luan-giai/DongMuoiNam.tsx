@@ -83,22 +83,22 @@ export function DongMuoiNam({ ds, thang }: { ds: NamVanHan[]; thang?: ThangToi[]
       </div>
 
       <div id={idKhung} role="region" aria-live="polite" aria-label={cg("mn.nam_aria", { nam: String(g.nam) })} data-testid="nam-chi-tiet" data-nam={g.nam}
-        className="mt-3 rounded-xl border border-line/70 bg-bg/40 p-3.5">
+        className={`mt-3 rounded-xl border p-3.5 ${g.muc === "thuan" ? "the-tot" : g.muc === "can_chu_dong" ? "the-chuy" : "border-gold/45 bg-gold/10"}`}>
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <b className="text-fg">{cg("mn.nam_aria", { nam: String(g.nam) })}</b>
           <span className="text-fg-faint">{cg("mn.tuoi", { tuoi: String(g.tuoi) })}</span>
-          <span data-muc={g.muc} className="chip-muc rounded-full px-2 py-0 text-xs" data-testid="nam-chi-tiet-muc">{NHAN_MUC[g.muc]}</span>
+          <span data-muc={g.muc} className="chip-muc rounded-full px-2 py-0 text-xs font-semibold" data-testid="nam-chi-tiet-muc">{NHAN_MUC[g.muc]}</span>
           {g.hai_cach_khac && <span className="text-[0.7rem] text-moon">{cg("mn.hai_cach")}</span>}
         </p>
         <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{g.y}</p>
         {g.nen_tranh && (
           <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg" data-testid="nen-tranh">
-            <b className="font-semibold text-[rgb(var(--vh-can))]">{cg("mn.nen_tranh")}</b> {g.nen_tranh}.
+            <b className="font-semibold text-[rgb(var(--chuy-chu))]">{cg("mn.nen_tranh")}</b> {g.nen_tranh}.
           </p>
         )}
         {g.nen_lam && (
           <p className="mt-1 text-[0.95rem] leading-relaxed text-fg" data-testid="nen-lam">
-            <b className="font-semibold text-[rgb(var(--vh-thuan))]">{cg("mn.nen_lam")}</b> {g.nen_lam}.
+            <b className="font-semibold text-[rgb(var(--tot-chu))]">{cg("mn.nen_lam")}</b> {g.nen_lam}.
           </p>
         )}
         {g.co.filter((c) => c.y).map((c) => (

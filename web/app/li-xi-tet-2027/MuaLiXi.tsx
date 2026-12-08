@@ -555,7 +555,7 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
               </Button>
             </div>
           ) : (
-            <div className="rounded-xl border border-gold/25 bg-gold/[0.05] p-4 text-sm text-fg-muted" data-testid="lx-chua-mo">
+            <div className="glass-read rounded-xl border-gold/35 p-4 text-sm text-fg-muted" data-testid="lx-chua-mo">
               <p className="font-medium text-fg">Lì xì Tết 2027 chưa mở bán</p>
               <p className="mt-1 text-xs">
                 {tt.ly_do === "cong_tac_tat" ? "Lì xì Tết 2027 sắp mở bán, bạn quay lại sau nhé."

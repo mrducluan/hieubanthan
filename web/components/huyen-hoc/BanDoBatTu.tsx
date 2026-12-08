@@ -36,7 +36,7 @@ const MAU_LOAI: Record<LoaiNoi, string> = {
 const NET_LOAI: Record<LoaiNoi, string | undefined> = { hop: undefined, trung: undefined, xung: "7 6", hinh: "2 5", hai: "2 5", pha: "2 5" };
 const mauH = (h: string) => MAU_HANH[h]?.mau ?? "rgb(214 211 230)";
 /** Màu mức năm (một nguồn với chương Vận hạn): lục thuận · xám cân bằng · hổ phách cần lưu ý — không đỏ. */
-const MAU_MUC: Record<string, string> = { thuan: "rgb(111 211 160)", can_bang: "rgb(150 148 186)", can_chu_dong: "rgb(217 151 58)" };
+const MAU_MUC: Record<string, string> = { thuan: "rgb(var(--tot-chu))", can_bang: "rgb(var(--fg-muted))", can_chu_dong: "rgb(var(--chuy-chu))" };
 
 type LaSo = { birth_date: string; birth_time?: string | null; gender?: string } & Record<string, unknown>;
 
@@ -160,7 +160,7 @@ function BanDo({ bd, khoa }: { bd: BD; khoa: string | null }) {
 
   return (
     <section aria-labelledby="bd-tieu-de" data-testid="ban-do-bat-tu"
-      className="relative overflow-hidden rounded-3xl border border-line/70 bg-[radial-gradient(ellipse_at_30%_0%,rgb(233_196_106/0.08),transparent_55%),radial-gradient(ellipse_at_80%_100%,rgb(126_172_255/0.07),transparent_60%)] p-4 sm:p-6">
+      className="glass relative overflow-hidden rounded-3xl p-4 sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <h2 id="bd-tieu-de" className="flex items-center gap-2 font-serif text-2xl">
@@ -171,8 +171,8 @@ function BanDo({ bd, khoa }: { bd: BD; khoa: string | null }) {
         <div role="tablist" aria-label={c("bd.xem_theo")} className="flex rounded-full border border-line/70 p-1">
           {(["banh_xe", "nam_hanh"] as const).map((x) => (
             <button key={x} type="button" role="tab" aria-selected={che === x} onClick={() => doiChe(x)} data-testid={`bd-che-${x}`}
-              className={cn("rounded-full px-4 py-1.5 text-sm transition-colors",
-                che === x ? "bg-gold text-[#1a1406] shadow-[0_0_18px_rgb(233_196_106/0.35)]" : "text-fg-muted hover:text-fg")}>
+              className={cn("rounded-full px-4 py-1.5 text-sm font-medium transition-all",
+                che === x ? "btn-primary-v2" : "text-fg-muted hover:text-fg")}>
               {c(`bd.che.${x}`)}
             </button>
           ))}
@@ -221,7 +221,7 @@ function BanDo({ bd, khoa }: { bd: BD; khoa: string | null }) {
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="min-w-0">
-          <div className="-mx-3 sm:mx-auto sm:w-full sm:max-w-[36rem]">
+          <div className="mx-auto w-full max-w-[36rem] overflow-hidden rounded-3xl border border-line/60 bg-[#0B101D] p-2 text-[#F1F5F9] shadow-lg sm:p-3">
             {che === "banh_xe"
               ? <BanhXe bd={bd} oTheoMa={oTheoMa} namDang={namDang} setNam={(n) => { setChay(false); setNam(n); }}
                   chon={chon?.loai === "o" ? chon.ma : null} sang={sang} traLoi={traLoi} chonO={chonO} giam={giam} />
@@ -435,7 +435,7 @@ function NgoiSao({ bd, namDang, chon, chonO, chonHanh }: {
     <svg viewBox="-300 -300 600 600" role="group" aria-label={c("bd.che.nam_hanh")} className="h-auto w-full select-none">
       <defs>
         <marker id="bd-mui" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0L10 5L0 10z" fill="rgb(111 211 160)" />
+          <path d="M0 0L10 5L0 10z" fill="rgb(var(--jade))" />
         </marker>
         <filter id="bd-sang2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" /></filter>
       </defs>
@@ -449,7 +449,7 @@ function NgoiSao({ bd, namDang, chon, chonO, chonHanh }: {
       <g className="bd-vao-vong" style={{ animationDelay: "0.2s" }}>
         {nh.map((h, k) => {
           const [x1, y1] = diemTron(208, k * 72 + 17), [x2, y2] = diemTron(208, k * 72 + 55);
-          return <path key={h.hanh} d={`M${x1} ${y1}A208 208 0 0 1 ${x2} ${y2}`} fill="none" stroke="rgb(111 211 160)" strokeWidth={1.6}
+          return <path key={h.hanh} d={`M${x1} ${y1}A208 208 0 0 1 ${x2} ${y2}`} fill="none" stroke="rgb(var(--jade))" strokeWidth={1.6}
             strokeDasharray="6 6" opacity={0.65} markerEnd="url(#bd-mui)" className="bd-chay" />;
         })}
       </g>
@@ -522,7 +522,7 @@ function ThanhNam({ bd, nam, setNam, traLoi, chay, setChay }: {
       <div className="flex items-center gap-2">
         <button type="button" onClick={() => { if (!chay && nam >= cuoi) setNam(dau); setChay(!chay); }}
           aria-label={chay ? c("bd.nam.dung") : c("bd.nam.chay")} data-testid="bd-chay"
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-[#1a1406] shadow-[0_0_16px_rgb(233_196_106/0.4)]">
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-[rgb(var(--gold-fg))] shadow-glow">
           {chay ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
         </button>
         <button type="button" onClick={() => setNam(Math.max(dau, nam - 1))} aria-label={c("bd.nam.truoc")} className="rounded-full border border-line/70 p-1.5"><ChevronLeft className="size-4" aria-hidden /></button>
@@ -638,7 +638,7 @@ function BangO({ o, oTheoMa, onDong, onChon, moChuong }: {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-fg-muted">{o.vi_sao.map((x) => <li key={x}>{x}</li>)}</ul>
       </details>
       <button type="button" onClick={() => moChuong(o.chuong)} data-testid="bd-doc-chuong"
-        className="mt-4 w-full rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-[#1a1406] hover:brightness-105">
+        className="mt-4 w-full rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-[rgb(var(--gold-fg))] hover:brightness-105">
         {c("bd.doc_chuong", { chuong: c(`bd.chuong.${o.chuong}`) })}
       </button>
     </TamBang>
@@ -733,14 +733,14 @@ function TheNam({ bd, namDang, traLoi, khoa, chinh, moChuong, anMayTinh }: {
         {(namDang.nen_tranh || namDang.nen_lam) && (
           <div className="mt-3 grid gap-2 sm:grid-cols-2" data-testid="bd-nen-tranh">
             {namDang.nen_tranh && (
-              <div className="rounded-xl border border-[rgb(217_151_58/0.45)] bg-[rgb(217_151_58/0.07)] p-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(217_151_58)]">{c("bd.nam.nen_tranh")}</p>
+              <div className="the-chuy rounded-xl border p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(var(--chuy-chu))]">{c("bd.nam.nen_tranh")}</p>
                 <p className="mt-1 text-sm text-fg">{namDang.nen_tranh}</p>
               </div>
             )}
             {namDang.nen_lam && (
-              <div className="rounded-xl border border-[rgb(111_211_160/0.45)] bg-[rgb(111_211_160/0.07)] p-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(111_211_160)]">{c("bd.nam.nen_lam")}</p>
+              <div className="the-tot rounded-xl border p-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(var(--tot-chu))]">{c("bd.nam.nen_lam")}</p>
                 <p className="mt-1 text-sm text-fg">{namDang.nen_lam}</p>
               </div>
             )}
@@ -749,7 +749,7 @@ function TheNam({ bd, namDang, traLoi, khoa, chinh, moChuong, anMayTinh }: {
         {namDang.khoa && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/40 bg-gold/[0.06] px-3 py-2" data-testid="bd-nam-khoa">
             <p className="text-sm text-fg">{c("bd.nam.khoa", { nam: String(namDang.nam) })}</p>
-            <button type="button" onClick={() => moChuong("van_han")} className="shrink-0 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[#1a1406]">
+            <button type="button" onClick={() => moChuong("van_han")} className="shrink-0 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[rgb(var(--gold-fg))]">
               {c("bd.nam.mo_chuong")}
             </button>
           </div>
@@ -789,7 +789,7 @@ function TheNam({ bd, namDang, traLoi, khoa, chinh, moChuong, anMayTinh }: {
                 <p className="flex flex-wrap items-center gap-1.5 text-fg">
                   <span className={cn("inline-block size-2 rounded-full", i ? "border-2 border-moon" : "bg-moon")} aria-hidden />
                   <b className="font-medium">{tg.cach[k].ten}</b>
-                  {chinh === k && <span className="rounded-full bg-gold px-1.5 py-px text-[0.65rem] font-semibold text-[#1a1406]">{c("bd.nam.cach_chinh")}</span>}
+                  {chinh === k && <span className="rounded-full bg-gold px-1.5 py-px text-[0.65rem] font-semibold text-[rgb(var(--gold-fg))]">{c("bd.nam.cach_chinh")}</span>}
                 </p>
                 <p className="mt-0.5 text-xs text-fg-muted">{tg.cach[k].mo_ta}</p>
               </div>

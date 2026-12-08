@@ -48,20 +48,20 @@ const NHAN_KENH: Record<Kenh, string> = {
 };
 
 function BieuTuong({ k }: { k: Kenh }) {
-  const vong = "flex size-8 shrink-0 items-center justify-center rounded-full text-white";
+  const vong = "flex size-8 shrink-0 items-center justify-center rounded-full";
   switch (k) {
-    case "zalo": return <span className={`${vong} bg-[#0068FF] text-[0.62rem] font-bold tracking-tight`} aria-hidden>Zalo</span>;
-    case "messenger": return <span className={`${vong} bg-gradient-to-br from-[#0099FF] via-[#A033FF] to-[#FF5280]`} aria-hidden><MessageCircle className="size-4" /></span>;
+    case "zalo": return <span className={`${vong} bg-[#0068FF] text-[0.62rem] font-bold tracking-tight text-white`} aria-hidden>Zalo</span>;
+    case "messenger": return <span className={`${vong} bg-gradient-to-br from-[#0099FF] via-[#A033FF] to-[#FF5280] text-white`} aria-hidden><MessageCircle className="size-4" /></span>;
     case "facebook": return (
       // Dấu hiệu Facebook chính thức: đĩa xanh #1877F2, chữ f trắng (khoét trong đường vẽ, nền span trắng lộ ra).
       <span className={`${vong} bg-white`} aria-hidden>
         <svg viewBox="0 0 24 24" className="size-8" fill="#1877F2"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
       </span>
     );
-    case "anh": return <span className={`${vong} bg-gold text-ink`} aria-hidden><ImageUp className="size-4" /></span>;
-    case "chep": return <span className={`${vong} bg-surface-2 text-fg`} aria-hidden><Copy className="size-4" /></span>;
-    case "luu_anh": return <span className={`${vong} bg-surface-2 text-fg`} aria-hidden><Download className="size-4" /></span>;
-    case "khac": return <span className={`${vong} bg-surface-2 text-fg`} aria-hidden><Share2 className="size-4" /></span>;
+    case "anh": return <span className={`${vong} btn-primary-v2`} aria-hidden><ImageUp className="size-4" /></span>;
+    case "chep": return <span className={`${vong} border border-jade/40 bg-jade/15 text-jade`} aria-hidden><Copy className="size-4" /></span>;
+    case "luu_anh": return <span className={`${vong} border border-gold/45 bg-gold/15 text-gold`} aria-hidden><Download className="size-4" /></span>;
+    case "khac": return <span className={`${vong} border border-moon/45 bg-moon/15 text-moon`} aria-hidden><Share2 className="size-4" /></span>;
   }
 }
 
@@ -204,7 +204,7 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
             <div className="space-y-1.5" role="radiogroup" aria-label="Chọn lời nhắn">
               {loiNhan.map((l, i) => (moLoi || chon === i) && (
                 <label key={l.ma} className={`flex cursor-pointer gap-2 rounded-xl border px-3 py-2 text-sm transition-colors ${
-                  chon === i ? "border-gold/60 bg-gold/[0.07] text-fg" : "border-line text-fg-muted hover:border-gold/40"}`}>
+                  chon === i ? "glass border-gold/60 text-fg" : "border-line text-fg-muted hover:border-gold/40"}`}>
                   <input type="radio" name={`loi-nhan-${kind}`} className="mt-1 accent-[rgb(var(--gold))]" checked={chon === i}
                     onChange={() => { setChon(i); setMoLoi(false); }} data-testid={`loi-nhan-${i}`} />
                   <span>{l.chu}</span>
@@ -224,7 +224,7 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         ) : (
           <button key={k} type="button" onClick={() => void bam(k)} data-testid={`kenh-${k}`}
             className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm font-medium text-fg hover:border-gold/50 ${
-              k === kenh[0] ? "border-gold/50 bg-gold/[0.06]" : "border-line bg-surface-2/40"}`}>
+              k === kenh[0] ? "glass border-gold/55" : "border-line bg-surface-2/40"}`}>
             <BieuTuong k={k} /> {NHAN_KENH[k]}
           </button>
         ))}
@@ -272,10 +272,10 @@ export function NutRuBan({ nhan, phu, onClick, dang, testId, nho = false, classN
   const coPhu = Boolean(phu && !nho);
   return (
     <button type="button" onClick={onClick} disabled={dang} data-testid={testId} aria-label={nhan} aria-describedby={coPhu ? idPhu : undefined}
-      className={`nut-sang group inline-flex max-w-full items-center gap-3 rounded-2xl border border-gold/60 bg-gold/[0.08] text-left
-        text-fg shadow-[0_8px_30px_-12px_rgb(var(--gold)/0.55)] transition-colors hover:bg-gold/[0.14] disabled:opacity-70
+      className={`nut-sang glass group inline-flex max-w-full items-center gap-3 rounded-2xl border-gold/55 text-left
+        text-fg transition-colors hover:border-gold disabled:opacity-70
         ${nho ? "min-h-10 px-3 py-1.5" : "min-h-12 px-4 py-2.5"} ${className}`}>
-      <span className={`flex shrink-0 items-center justify-center rounded-full bg-gold text-ink ${nho ? "size-7" : "size-9"}`} aria-hidden>
+      <span className={`btn-primary-v2 flex shrink-0 items-center justify-center rounded-full ${nho ? "size-7" : "size-9"}`} aria-hidden>
         {dang ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
       </span>
       <span className="min-w-0">

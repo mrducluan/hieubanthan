@@ -101,7 +101,7 @@ function DongChep({ nhan, giaTri, hien, noiBat = false, ma }: { nhan: string; gi
         </span>
       </div>
       <button type="button" onClick={() => void chep()} data-testid={`chep-${ma}`}
-        className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-3 text-[13px] ${noiBat ? "bg-gold font-medium text-[#1a1406]" : "border border-gold/40 text-gold"}`}
+        className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-3 text-[13px] ${noiBat ? "bg-gold font-medium text-[rgb(var(--gold-fg))]" : "border border-gold/40 text-gold"}`}
         aria-label={`Chép ${nhan.toLowerCase()}`}>
         {da ? <><Check className="size-3.5" aria-hidden /> Đã chép</> : <><Copy className="size-3.5" aria-hidden /> Chép</>}
       </button>

@@ -36,7 +36,7 @@ export default function Page() {
           <section key={m.href} className="glass flex flex-col rounded-2xl p-6">
             <h2 className="text-2xl">{m.ten}</h2>
             <p className="mt-2 flex-1 text-fg-muted">{m.mo_ta}</p>
-            <Lien href={m.href} className="mt-4 inline-flex w-fit rounded-full bg-gold px-5 py-2 text-sm font-medium text-bg hover:opacity-90" data-testid={m.testId}>{m.nut}</Lien>
+            <Lien href={m.href} className="btn-primary-v2 mt-4 inline-flex w-fit rounded-full px-5 py-2.5 text-sm font-semibold transition-all" data-testid={m.testId}>{m.nut}</Lien>
           </section>
         ))}
       </div>

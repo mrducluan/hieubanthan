@@ -26,9 +26,9 @@ const BAN_KINH_MUC: Record<MucCung, number> = {
 };
 
 const MAU_MUC: Record<MucCung, string> = {
-  thuan: "rgb(111 211 160)",
-  can_bang: "rgb(150 148 186)",
-  can_chu_dong: "rgb(217 151 58)",
+  thuan: "rgb(var(--tot))",
+  can_bang: "rgb(var(--moon))",
+  can_chu_dong: "rgb(var(--chuy))",
 };
 
 const homNayVN = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
@@ -141,11 +141,11 @@ export function GuongSoiTuVi({
       <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4" data-testid="truc-bay-gio-tuvi">
         <button type="button"
           onClick={() => { if (cungDh) { ghi("chart_interacted", { mo_dun: "tuvi", kind: "kpi_dai_han" }); onChonCung(cungDh.chi); } }}
-          className="flex min-h-16 min-w-0 flex-col justify-between rounded-xl border border-[rgb(126_172_255)]/35 bg-[rgb(126_172_255)]/[0.07] p-3 text-left transition-colors hover:border-[rgb(126_172_255)]/70">
+          className="flex min-h-16 min-w-0 flex-col justify-between rounded-2xl border border-moon/35 bg-moon/[0.08] p-3 text-left transition-all hover:border-moon/70">
           <span className="text-[11px] font-medium uppercase leading-tight tracking-wider text-fg-muted">
             {dhHienTai?.dong_han ? ct("gs.kpi_dong_han") : ct("gs.kpi_dai_han")}
           </span>
-          <span className="mt-1 font-serif text-base font-semibold leading-snug tabular-nums text-[rgb(126_172_255)] sm:text-lg">
+          <span className="mt-1 font-serif text-base font-semibold leading-snug tabular-nums text-moon sm:text-lg">
             {dhHienTai
               ? ct("gs.khoang_tuoi", { tu: String(dhHienTai.tu_tuoi), den: String(dhHienTai.den_tuoi) })
               : cungDh ? ct("gs.khoang_tuoi", { tu: String(cungDh.dai_han.tu_tuoi), den: String(cungDh.dai_han.den_tuoi) }) : "—"}
@@ -227,7 +227,7 @@ export function GuongSoiTuVi({
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Biểu đồ 1: dải 12 tháng âm — tháng nào rơi vào mảng nào (mô tả, không chấm thuận / khó) */}
           {lnm && lnm.thang.length > 0 && (
-            <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4" data-testid="bieu-do-nhip-12-thang">
+            <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 shadow-sm" data-testid="bieu-do-nhip-12-thang">
               <div>
                 <div className="flex items-center gap-1.5">
                   <CalendarRange className="size-4 shrink-0 text-gold" aria-hidden />
@@ -247,22 +247,22 @@ export function GuongSoiTuVi({
                             ghi("chart_interacted", { mo_dun: "tuvi", kind: "bieu_do_thang_chon" });
                           }}
                           className={cn(
-                            "relative flex min-h-[3.25rem] w-full flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1.5 text-center transition-colors",
-                            laChon ? "border-gold bg-gold/15 text-fg" : "border-line/60 bg-surface/40 text-fg-muted hover:border-gold/50",
+                            "relative flex min-h-[3.25rem] w-full flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 py-1.5 text-center transition-colors sm:px-1",
+                            laChon ? "border-jade bg-jade/15 text-fg shadow-sm" : "border-line/70 bg-surface-2/60 text-fg-muted hover:border-jade/50",
                             daQua && !laChon && "opacity-60",
                           )}>
-                          {laHienTai && <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-[rgb(126_172_255)]" />}
-                          <span className={cn("text-xs font-semibold tabular-nums", laChon ? "text-gold" : "text-fg")}>
+                          {laHienTai && <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-moon" />}
+                          <span className={cn("text-xs font-semibold tabular-nums", laChon ? "text-jade" : "text-fg")}>
                             {ct("gs.thang_tat", { so: String(item.thang) })}{item.nhuan ? "+" : ""}
                           </span>
-                          <span className="w-full truncate text-[0.6875rem] leading-tight">{ten("cung", item.cung_goc)}</span>
+                          <span className="w-full break-words text-[10px] leading-tight sm:truncate sm:text-[11px]">{ten("cung", item.cung_goc)}</span>
                         </button>
                       </li>
                     );
                   })}
                 </ol>
                 <p className="mt-2 flex items-start gap-1.5 text-[0.6875rem] text-fg-faint">
-                  <span aria-hidden className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-[rgb(126_172_255)]" />{ct("gs.thang_dang_di")}
+                  <span aria-hidden className="mt-[0.3rem] size-1.5 shrink-0 rounded-full bg-moon" />{ct("gs.thang_dang_di")}
                 </p>
               </div>
 
@@ -319,7 +319,7 @@ export function GuongSoiTuVi({
               : ct("gs.vo_chinh_dieu");
 
             return (
-              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/70 bg-bg/45 p-4" data-testid="bieu-do-radar-6-mang">
+              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 shadow-sm" data-testid="bieu-do-radar-6-mang">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
@@ -327,7 +327,7 @@ export function GuongSoiTuVi({
                       <h3 className="text-sm font-semibold text-fg">{ct("gs.radar_tieu_de")}</h3>
                     </div>
                     {dangKhoa ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] font-medium text-gold">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/12 px-2 py-0.5 text-[11px] font-medium text-gold">
                         <LockKeyhole className="size-3" aria-hidden /> {ct("gs.radar_cho_mo")}
                       </span>
                     ) : (
@@ -338,7 +338,7 @@ export function GuongSoiTuVi({
                             onClick={() => { setTrucChon(d.ma); ghi("chart_interacted", { mo_dun: "tuvi", kind: "radar_chon_truc", cung: d.ma }); }}
                             className={cn(
                               "vung-cham rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors",
-                              d.ma === trucChon ? "border-gold/60 bg-gold/15 text-gold" : "border-line/70 text-fg-faint hover:text-fg",
+                              d.ma === trucChon ? "border-jade/60 bg-jade/15 text-jade" : "border-line/70 text-fg-faint hover:text-fg",
                             )}>
                             {d.nhan}
                           </button>
@@ -347,17 +347,24 @@ export function GuongSoiTuVi({
                     )}
                   </div>
 
-                  <svg viewBox="0 0 300 174" className="mt-1 block h-auto max-h-44 w-full" role="img"
+                  <svg viewBox="0 0 300 178" className="mt-1.5 block h-auto max-h-48 w-full" role="img"
                     aria-label={ct("gs.radar_aria")}>
-                    {[0.42, 0.65, 0.9].map((tl) => (
-                      <polygon key={tl} points={daGiac(tl)} fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
+                    <defs>
+                      <radialGradient id="gs-radar-fill" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.34" />
+                        <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0.10" />
+                      </radialGradient>
+                    </defs>
+                    {[0.42, 0.65, 0.9].map((tl, gi) => (
+                      <polygon key={tl} points={daGiac(tl)} fill={gi === 2 ? "rgb(var(--surface-2) / 0.35)" : "none"}
+                        stroke="var(--chart-grid)" strokeWidth="1" />
                     ))}
                     {trucDung.map((_, idx) => {
                       const [ex, ey] = diem(R, idx);
-                      return <line key={idx} x1={cx} y1={cy} x2={ex} y2={ey} stroke="rgba(255,255,255,0.08)" />;
+                      return <line key={idx} x1={cx} y1={cy} x2={ex} y2={ey} stroke="var(--chart-axis)" strokeDasharray="2 3" />;
                     })}
-                    <polygon points={polyUser} fill="rgba(89, 207, 163, 0.18)" stroke="rgb(111 211 160)" strokeWidth="2" />
-                    {dinh.map((d, idx) => {
+                    <polygon points={polyUser} fill="url(#gs-radar-fill)" stroke="rgb(var(--jade))" strokeWidth="2.2" strokeLinejoin="round" />
+                    {dinh.map((d) => {
                       const khoaTruc = dangKhoa && d.ma !== "menh";
                       const laChon = d.ma === trucChon;
                       const anchor = Math.abs(d.lx - cx) < 6 ? "middle" : d.lx > cx ? "start" : "end";
@@ -367,10 +374,15 @@ export function GuongSoiTuVi({
                             setTrucChon(d.ma);
                             ghi("chart_interacted", { mo_dun: "tuvi", kind: "radar_chon_truc", cung: d.ma });
                           }}>
-                          {laChon && <circle cx={d.x} cy={d.y} r={8} fill="none" stroke="rgb(233 196 106)" strokeWidth="1.5" />}
-                          <circle cx={d.x} cy={d.y} r={4.6} fill={MAU_MUC[d.muc]} stroke="#0e1220" strokeWidth="1.4" />
-                          <text x={d.lx} y={d.ly + 3} textAnchor={anchor} fontSize="10"
-                            fill={laChon ? "rgb(233 196 106)" : khoaTruc ? "rgba(233,196,106,0.85)" : "rgba(235,232,224,0.9)"}
+                          {laChon && (
+                            <>
+                              <circle cx={d.x} cy={d.y} r={10} fill="rgb(var(--gold) / 0.18)" />
+                              <circle cx={d.x} cy={d.y} r={7.5} fill="none" stroke="rgb(var(--gold))" strokeWidth="1.6" />
+                            </>
+                          )}
+                          <circle cx={d.x} cy={d.y} r={4.8} fill={MAU_MUC[d.muc]} stroke="var(--chart-ring)" strokeWidth="1.8" />
+                          <text x={d.lx} y={d.ly + 3} textAnchor={anchor} fontSize="10.5"
+                            fill={laChon ? "rgb(var(--gold))" : khoaTruc ? "rgb(var(--gold))" : "var(--chart-label)"}
                             fontWeight={laChon ? "700" : "600"}>
                             {d.nhan}{khoaTruc ? " 🔒" : ""}
                           </text>
@@ -384,7 +396,7 @@ export function GuongSoiTuVi({
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/60 bg-surface/50 px-3 py-2 text-xs">
                   <span className="min-w-0 flex-1 line-clamp-2 text-fg-muted">
                     <b className="text-gold">{dangTruc.nhan}</b>
-                    {dangTruc.o?.nhan_muc ? ` (${dangTruc.o.nhan_muc})` : ""}
+                    {dangTruc.o?.nhan_muc ? <> (<span className={dangTruc.muc === "thuan" ? "font-semibold text-[rgb(var(--tot-chu))]" : dangTruc.muc === "can_chu_dong" ? "font-semibold text-[rgb(var(--chuy-chu))]" : "text-fg-muted"}>{dangTruc.o.nhan_muc}</span>)</> : ""}
                     {" · "}{saoTruc}
                     {dangTruc.o?.la_gi[0] ? ` — ${dangTruc.o.la_gi[0]}` : ""}
                   </span>

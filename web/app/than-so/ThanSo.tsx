@@ -23,7 +23,7 @@ import { useBaiDoc } from "@/lib/bai-doc";
 import { BaoLoi } from "@/components/khung/BaoLoi";
 import { hoTenList, ngaySinhIso, tenGoi, useHoSo, type HoSo } from "@/lib/hoso";
 import { DoiChieuDaPhaiThanSo } from "@/components/than-so/DoiChieuDaPhaiThanSo";
-import { DongPhai, KhungPhai } from "@/components/huyen-hoc/KhungPhai";
+import { HeroSoChuDao } from "@/components/than-so/HeroSoChuDao";
 import { ChaldeaDoc } from "@/components/than-so/ChaldeaDoc";
 import { PhillipsDoc, usePhillips } from "@/components/than-so/PhillipsDoc";
 import { DauMang } from "@/components/huyen-hoc/KhungMang";
@@ -242,68 +242,27 @@ export function ThanSo() {
         khac: hai?.lech ? t("so_lon.cach_kia", { cach: cachKia, so: String(quyUoc === "tung_phan" ? hai.tong_het : hai.tung_phan) }) : undefined,
       } : null;
   const hienSoLon = nghiThuc === "xong";
+  const ngaySinhHien = t("ket_qua.sinh", {
+    ngay: en ? dinhNgay(`${hoSo.nam}-${String(hoSo.thang).padStart(2, "0")}-${String(hoSo.ngay).padStart(2, "0")}`, ma) : kq.ngay_sinh,
+  });
+  const goiYPhai = phai === "chaldea"
+    ? (hoSo.ten_khac ? t("phai.ten_goi_khac", { ten: hoSo.ten_khac }) : t("phai.ten_goi", { ten: hoSo.ho_ten.trim().split(/\s+/).pop() ?? "" }))
+    : phai === "phillips" ? t("phai.goi_y_phillips")
+    : phai === "tong_hop" ? t("phai.goi_y_tong_hop")
+    : t("phai.goi_y_pitago");
   return (
     <div className="space-y-14">
       {/* Khoảnh khắc hé lộ chỉ ngay sau lần nhập đầu — lần sau vào thẳng bài đọc. Số theo đúng phái đang xem. */}
       {hienSoLon && dl && <SoLon dl={dl} cap="h2"
         dan={t(phai === "phillips" ? "so_lon.dan_phillips" : "so_lon.dan", { ten: tenGoi(hoSo) })} />}
-      <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-x-12">
-        <div>
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold shadow-[0_0_24px_-8px_rgb(var(--gold)/0.6)]"><Hash className="size-5" aria-hidden /></span>
-            <p className="eyebrow">{c("ket_qua.nhan_tren")}</p>
-          </div>
-          <h1 className="mt-4 text-4xl leading-[1.12] sm:text-5xl" data-testid="ten-chinh">{kq.ten_chinh}</h1>
-          <p className="mt-2 text-sm text-fg-muted" data-testid="ngay-sinh">{t("ket_qua.sinh", { ngay: en ? dinhNgay(`${hoSo.nam}-${String(hoSo.thang).padStart(2, "0")}-${String(hoSo.ngay).padStart(2, "0")}`, ma) : kq.ngay_sinh })}</p>
-          {kq.tom_tat_do_tin && <p className="mt-1 text-sm text-moon" data-testid="ten-lech">{kq.tom_tat_do_tin}</p>}
-        </div>
-        {/* Thẻ "Số của bạn": một nguồn sự thật ở đầu bài — số của phái đang xem, phái kia ra số mấy, nút đổi cách xem.
-            Ngay sau lần nhập đầu số lớn đã nói điều này → không lặp thẻ. */}
-        {!hienSoLon && dl && (
-          <div className="rounded-2xl border border-gold/40 bg-gradient-to-br from-gold/[0.08] via-surface/60 to-bg/40 p-5" data-testid="so-cua-ban">
-            <p className="eyebrow text-gold">{t("so_lon.nhan_the")}</p>
-            <div className="mt-2 flex items-center gap-4">
-              <span className="text-gradient-gold font-serif text-6xl leading-none" data-testid="so-cua-ban-so">{dl.so}</span>
-              <div className="min-w-0">
-                {dl.dayDu && <p className="font-mono text-xs text-fg-faint">{dl.dayDu}</p>}
-                {dl.tieuDe && <p className="font-serif text-lg leading-snug text-fg">{dl.tieuDe}</p>}
-              </div>
-            </div>
-            <p className="mt-3 text-xs text-fg-muted">{dl.theo}</p>
-            {dl.khac && <p className="mt-1 text-xs text-moon" data-testid="so-cua-ban-khac">{dl.khac}
-              {phai === "phillips" && <> · <a href="#vi-sao-hai-so" className="underline underline-offset-2">{t("so_lon.vi_sao")}</a></>}</p>}
-          </div>
-        )}
-      </header>
+      <HeroSoChuDao
+        t={t} en={en} nhanTren={c("ket_qua.nhan_tren")} tenChinh={kq.ten_chinh}
+        ngaySinhHien={ngaySinhHien} tenLech={kq.tom_tat_do_tin}
+        dl={dl} hienSoLon={hienSoLon} phai={phai} dsPhai={cacPhai(en)} doiPhai={doiPhai}
+        quyUoc={quyUoc} doiQuyUoc={doiQuyUoc} moPhai={moPhai} doiMoPhai={setMoPhai}
+        goiYPhai={goiYPhai} kq={kq} phKq={ph.kq} ddVt={ddVt}
+      />
       {dauCms.khoiTren}
-
-      {/* Người mới không cần chọn phái trước khi đọc: khung thu gọn thành một dòng "Cách xem", bấm cả hàng mới mở.
-          Câu "cách còn lại ra số …" đã nằm trong dòng đang xem (màu trăng) nên không lặp lại ở `nhac`. */}
-      <div id="cach-xem" className="scroll-mt-28">
-      <KhungPhai testId="truong-phai-than-so" tieuDe={t("phai.cach_xem")} mo={moPhai} doiMo={setMoPhai}
-        tomTat={<span data-testid="dang-xem">{t("phai.dang_xem")} <b className="text-fg">{t(`phai.${phai}`)}</b>
-          {(phai === "pitago" || phai === "tong_hop") && <> {t("phai.so_dd")} <b className="text-fg">{quyUoc === "tung_phan" ? t("phai.rut_gon") : t("phai.cong_het")}</b></>}
-          {(phai === "pitago" || phai === "tong_hop") && kq.duong_doi_hai_cach?.lech && (
-            <span className="text-moon">{t("phai.cach_con_lai", { so: String(quyUoc === "tung_phan" ? kq.duong_doi_hai_cach.tong_het : kq.duong_doi_hai_cach.tung_phan) })}</span>
-          )}</span>}
-        moTa={<>{t("phai.mo_ta")}</>}>
-        <DongPhai ma="thanso.phai" ten={t("phai.truong_phai")} nhan={t("phai.chon_truong_phai")} giaTri={phai} doi={doiPhai}
-          luaChon={cacPhai(en).map((p) => [p, t(p === "tong_hop" ? "phai.tong_hop_chon" : `phai.${p}`)] as [PhaiThanSo, string])}
-          goiY={phai === "chaldea"
-            ? (hoSo.ten_khac ? t("phai.ten_goi_khac", { ten: hoSo.ten_khac }) : t("phai.ten_goi", { ten: hoSo.ho_ten.trim().split(/\s+/).pop() ?? "" }))
-            : phai === "phillips" ? t("phai.goi_y_phillips")
-            : phai === "tong_hop" ? t("phai.goi_y_tong_hop")
-            : t("phai.goi_y_pitago")} />
-        {(phai === "pitago" || phai === "tong_hop") && (
-          <DongPhai ma="thanso.quy_uoc_duong_doi" ten={t("phai.cach_tinh_dd")} nhan={t("phai.chon_cach_tinh_dd")} giaTri={quyUoc} doi={doiQuyUoc}
-            luaChon={[["tung_phan", t("phai.nhan_rut_gon")], ["tong_het", t("phai.nhan_cong_het")]]}
-            noiBat={Boolean(kq.duong_doi_hai_cach?.lech)} nhanNoiBat={t("phai.doi_ra_khac")}
-            goiY={<span data-testid="goi-y-duong-doi">{kq.giai_thich_quy_uoc?.[quyUoc]}{kq.duong_doi_hai_cach?.lech
-              ? t("phai.hai_so", { a: String(kq.duong_doi_hai_cach.tung_phan), b: String(kq.duong_doi_hai_cach.tong_het), dung: String(quyUoc === "tung_phan" ? kq.duong_doi_hai_cach.tung_phan : kq.duong_doi_hai_cach.tong_het) })
-              : ""}</span>} />
-        )}
-      </KhungPhai>
-      </div>
 
       {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
         : phai === "chaldea" ? <><ChaldeaDoc hoSo={hoSo} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>

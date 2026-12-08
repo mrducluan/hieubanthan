@@ -46,7 +46,7 @@ function OMon({ o, onSua }: { o: O; onSua: () => void }) {
   const than = (
     <>
       <div className="flex items-center gap-2.5">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-full border bg-[#1a1530]", o.san_sang ? "border-gold/50 text-gold" : "border-line text-fg-muted")}>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-full border", o.san_sang ? "the-tot text-[rgb(var(--tot-chu))]" : "border-line bg-surface/90 text-fg-muted")}>
           <BieuTuong ma={o.mang} className="size-5" />
         </span>
         <div className="min-w-0">
@@ -56,7 +56,7 @@ function OMon({ o, onSua }: { o: O; onSua: () => void }) {
       </div>
       <p className="mt-3 text-[0.95rem] leading-relaxed text-fg" data-testid="cach-nhin-cau">{o.cau}</p>
       <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
-        <span className={cn("rounded-full border px-2.5 py-0.5 text-xs", o.san_sang ? "border-jade/40 text-jade" : "border-moon/40 text-moon")} data-testid="cach-nhin-trang-thai">{o.trang_thai}</span>
+        <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-medium", o.san_sang ? "the-tot text-[rgb(var(--tot-chu))]" : "border-moon/40 bg-moon/10 text-moon")} data-testid="cach-nhin-trang-thai">{o.trang_thai}</span>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold">{o.cta} {o.can_them ? <PencilLine className="size-4" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}</span>
       </span>
     </>

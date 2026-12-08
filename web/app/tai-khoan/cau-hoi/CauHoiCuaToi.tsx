@@ -92,7 +92,7 @@ export function CauHoiCuaToi() {
         <Card key={c.id} data-testid="cg-cau" data-trang-thai={c.trang_thai} className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
             <span className="text-fg-muted">{TEN_MANG_CG[c.mang]} · {ngayGio(c.tao_luc)}{c.mien_phi_hoi_vien ? " · lượt hội viên" : c.gia_vnd ? ` · ${dinhDangVnd(c.gia_vnd)}` : ""}</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs ${c.trang_thai === "da_tra_loi" ? "bg-jade/15 text-jade" : c.trang_thai === "cho_tra_loi" ? "bg-gold/15 text-gold" : "bg-surface-2 text-fg-muted"}`}>
+            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${c.trang_thai === "da_tra_loi" ? "the-tot text-[rgb(var(--tot-chu))]" : c.trang_thai === "cho_tra_loi" ? "border-gold/45 bg-gold/10 text-gold" : "border-line bg-surface-2 text-fg-muted"}`}>
               {TEN_TRANG_THAI[c.trang_thai] ?? c.trang_thai}
             </span>
           </div>
@@ -117,8 +117,8 @@ export function CauHoiCuaToi() {
             </div>
           )}
           {c.tra_loi && (
-            <div className="rounded-2xl border border-gold/25 bg-gold/[0.05] p-4" data-testid="cg-tra-loi">
-              <p className="flex items-center gap-2 text-xs text-gold"><CheckCircle2 className="size-4" aria-hidden /> Chuyên gia Đức Luân trả lời{c.tra_loi_luc ? ` · ${ngayGio(c.tra_loi_luc)}` : ""}</p>
+            <div className="glass-read rounded-2xl border-gold/40 p-4" data-testid="cg-tra-loi">
+              <p className="flex items-center gap-2 text-xs font-semibold text-[rgb(var(--tot-chu))]"><CheckCircle2 className="size-4" aria-hidden /> Chuyên gia Đức Luân trả lời{c.tra_loi_luc ? ` · ${ngayGio(c.tra_loi_luc)}` : ""}</p>
               <p className="mt-2 whitespace-pre-wrap leading-relaxed text-fg">{c.tra_loi}</p>
               <p className="mt-3 text-xs text-fg-faint">Góc nhìn tham khảo để bạn tự cân nhắc — không thay lời bác sĩ, luật sư hay chuyên gia tài chính.</p>
               <div className="mt-3 flex flex-wrap items-center gap-1 text-sm" role="group" aria-label="Đánh giá câu trả lời">

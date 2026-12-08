@@ -129,7 +129,7 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
         </div>
       </form>
 
-      {loi && <p role="alert" className="mt-3 text-sm text-amber-300">{loi}</p>}
+      {loi && <p role="alert" className="mt-3 text-sm font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
 
       {kq?.chuyen_huong_tuoi && (
         <p className="mt-4 rounded-xl border border-line/60 bg-bg/50 p-3 text-sm text-fg-muted">{kq.chuyen_huong_tuoi.thong_bao}</p>

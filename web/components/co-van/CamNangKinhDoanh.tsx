@@ -24,7 +24,13 @@ const MAU: MatBangNhap[] = [
   { ...moiMatBang(2), ten_diem: "Mẫu B · góc phố", do_huong: "270", nguon_do: "tay", cach_nam: "khong_ro", rong: "8", sau: "10", mat_phu: "phai", mat_phu_cua: true },
 ];
 const THU = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
-const MAU_HANH: Record<string, string> = { "Kim": "rgb(214 211 230)", "Mộc": "rgb(111 211 160)", "Thủy": "rgb(126 172 255)", "Hỏa": "rgb(240 179 92)", "Thổ": "rgb(233 196 106)" };
+const MAU_HANH: Record<string, string> = {
+  "Kim": "var(--hanh-kim, rgb(var(--fg-muted)))",
+  "Mộc": "var(--hanh-moc, rgb(var(--jade)))",
+  "Thủy": "var(--hanh-thuy, rgb(var(--moon)))",
+  "Hỏa": "var(--hanh-hoa, rgb(var(--cinnabar)))",
+  "Thổ": "var(--hanh-tho, rgb(var(--gold)))",
+};
 
 function ngayVN(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
@@ -251,7 +257,7 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
         </div>
 
         {loi && (
-          <p role="alert" className="mt-4 flex items-center gap-2 rounded-xl bg-[#f0b35c]/10 px-4 py-2.5 text-base text-[#f0b35c]">
+          <p role="alert" className="the-chuy mt-4 flex items-center gap-2 rounded-xl border px-4 py-2.5 text-base font-medium text-[rgb(var(--chuy-chu))]">
             <AlertTriangle className="size-4 shrink-0" aria-hidden /> {loi}
           </p>
         )}
@@ -299,8 +305,8 @@ export function CamNangKinhDoanh({ matBangTuBanCo }: { matBangTuBanCo?: MatBangB
                   </p>
                 )}
                 {mb.canh_bao_kiem_huong && (
-                  <p className="flex items-start gap-2.5 rounded-2xl border border-[#f0b35c]/45 bg-[#f0b35c]/10 p-4 text-base text-fg">
-                    <AlertTriangle className="mt-1 size-4 shrink-0 text-[#f0b35c]" aria-hidden /> {mb.canh_bao_kiem_huong}
+                  <p className="the-chuy flex items-start gap-2.5 rounded-2xl border p-4 text-base text-fg">
+                    <AlertTriangle className="mt-1 size-4 shrink-0 text-[rgb(var(--chuy-chu))]" aria-hidden /> {mb.canh_bao_kiem_huong}
                   </p>
                 )}
                 {mb.so_do && <SoDoMatBang soDo={mb.so_do} khuVuc={mb.danh_sach_khu_vuc} ten={mb.ten_diem} khung={mb.khung} matPhu={mb.mat_phu} />}
@@ -560,7 +566,7 @@ function NgayKhaiTruong({ ds, cach }: { ds: NgayKt[]; cach?: string | null }) {
                   {(n.diem_cong ?? []).map((d) => <span key={d} className="rounded-full border border-jade/40 px-2 py-0.5 text-sm text-jade">{d}</span>)}
                 </p>
               )}
-              {luuY.length > 0 && <p className="mt-2 text-sm text-[#f0b35c]">Lưu ý: {luuY.join("; ")}</p>}
+              {luuY.length > 0 && <p className="mt-2 text-sm font-medium text-[rgb(var(--chuy-chu))]">Lưu ý: {luuY.join("; ")}</p>}
               {(n.gio_ky_mon ?? []).length > 0 && (
                 <p className="mt-2 text-sm text-fg">
                   Giờ thuận: {(n.gio_ky_mon ?? []).map((g) => `${g.chi} ${g.khung} (hướng ${g.phuong}${g.hop_menh ? ", hợp mệnh" : ""})`).join("; ")}

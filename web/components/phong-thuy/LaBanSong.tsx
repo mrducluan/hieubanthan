@@ -65,22 +65,22 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
                 onClick={() => bam(x)}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bam(x); } }}>
                 <path d={cung(i, 34, 96)}
-                  fill={cat ? `rgb(var(--jade) / ${DAM[m?.hang ?? 4] ?? 0.18})` : "rgb(var(--cinnabar) / 0.07)"}
+                  fill={cat ? `rgb(var(--tot) / ${DAM[m?.hang ?? 4] ?? 0.22})` : "rgb(var(--chuy) / 0.14)"}
                   stroke={dangChon ? "rgb(var(--gold))" : "rgb(var(--line))"} strokeWidth={dangChon ? 1.6 : 0.6}
                   className="transition-[stroke,stroke-width] duration-300 motion-reduce:transition-none" />
                 <text x={t.x} y={t.y - 4} textAnchor="middle" fontSize="8" fill="rgb(var(--fg))" pointerEvents="none">{x}</text>
                 {m?.du_nien && (
-                  <text x={t.x} y={t.y + 6} textAnchor="middle" fontSize="6.6" pointerEvents="none"
-                    fill={cat ? "rgb(var(--jade))" : "rgb(var(--cinnabar))"}>{m.du_nien}</text>
+                  <text x={t.x} y={t.y + 6} textAnchor="middle" fontSize="6.6" fontWeight="600" pointerEvents="none"
+                    fill={cat ? "rgb(var(--tot-chu))" : "rgb(var(--chuy-chu))"}>{m.du_nien}</text>
                 )}
                 {m?.hang ? (() => {
                   const b = diem(i, 50);
                   return (
                     <g pointerEvents="none">
                       <circle cx={b.x} cy={b.y} r="6" fill={m.hang === 1 ? "rgb(var(--gold))" : "rgb(var(--surface))"}
-                        stroke="rgb(var(--jade) / 0.7)" strokeWidth="0.7" />
+                        stroke="rgb(var(--tot) / 0.75)" strokeWidth="0.8" />
                       <text x={b.x} y={b.y + 2.4} textAnchor="middle" fontSize="7" fontWeight="600"
-                        fill={m.hang === 1 ? "rgb(var(--bg))" : "rgb(var(--jade))"}>{m.hang}</text>
+                        fill={m.hang === 1 ? "rgb(var(--gold-fg))" : "rgb(var(--tot-chu))"}>{m.hang}</text>
                     </g>
                   );
                 })() : null}
@@ -101,8 +101,8 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
           <text x="100" y="109" textAnchor="middle" fontSize="5.4" fill="rgb(var(--fg-muted))" pointerEvents="none">{nhom}</text>
         </svg>
         <figcaption className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-fg-muted">
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-jade/50" /> Hướng tốt (số = thứ hạng)</span>
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-cinnabar/30" /> Nên tránh</span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[rgb(var(--tot))]" /> Hướng tốt (số = thứ hạng)</span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[rgb(var(--chuy))]" /> Nên tránh</span>
           {trungNam.size > 0 && <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-moon" /> Năm {namNay?.nam}: nên giữ yên</span>}
         </figcaption>
       </figure>
@@ -112,9 +112,9 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
           {xepHang.map((x) => (
             <li key={x.huong}>
               <button type="button" onClick={() => bam(x.huong)} aria-pressed={x.huong === chon}
-                className={cn("inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1.5 text-xs transition-colors",
-                  x.huong === chon ? "border-gold bg-gold/10 text-fg" : x.cat ? "border-jade/40 text-fg-muted hover:text-fg" : "border-line text-fg-faint hover:text-fg")}>
-                {x.hang ? <b className="text-jade">{x.hang}</b> : null} {x.huong}
+                className={cn("inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                  x.huong === chon ? "btn-primary-v2 border-transparent" : x.cat ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" : "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]")}>
+                {x.hang ? <b className={x.huong === chon ? undefined : "text-[rgb(var(--tot-chu))]"}>{x.hang}</b> : null} {x.huong}
               </button>
             </li>
           ))}
@@ -123,9 +123,9 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
         <div aria-live="polite">
         {h && (
           <div key={chon} data-testid="la-ban-chi-tiet"
-            className={cn("mt-3 rounded-2xl border p-4 motion-safe:animate-[muc-hien_0.35s_ease-out]", h.cat ? "border-jade/40 bg-jade/5" : "border-line bg-cinnabar/5")}>
+            className={cn("mt-3 rounded-2xl border p-4 motion-safe:animate-[muc-hien_0.35s_ease-out]", h.cat ? "the-tot" : "the-chuy")}>
             <p className="text-sm text-fg-faint">{h.hang ? `Hướng tốt hạng ${h.hang}` : h.cat ? "Hướng tốt" : "Hướng nên tránh"}</p>
-            <p className="mt-0.5 text-xl text-fg"><b>{h.huong}</b>{h.du_nien ? <> · <span className={h.cat ? "text-jade" : "text-cinnabar"}>{h.du_nien}</span></> : null}</p>
+            <p className="mt-0.5 text-xl text-fg"><b>{h.huong}</b>{h.du_nien ? <> · <span className={cn("font-semibold", h.cat ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>{h.du_nien}</span></> : null}</p>
             {h.mot_cau && <p className="mt-2 leading-relaxed text-fg">{h.mot_cau[0]!.toUpperCase() + h.mot_cau.slice(1)}.</p>}
             {h.dung && <p className="mt-1 text-sm text-fg-muted">{h.cat ? "Hợp đặt" : "Nên để"}: {h.dung}.</p>}
             {h.do && h.son?.length ? (

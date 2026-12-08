@@ -56,7 +56,7 @@ export function TheBanDo({ tieuDe, manh, loiMoi, className, testId = "the-ban-do
   return (
     <figure className={cn("bau-troi overflow-hidden px-2 py-4 sm:p-6", className)} data-testid={testId}>
       <figcaption className="text-center">
-        <p className="eyebrow text-gold/80">hieuban.com · bản đồ 5 mảng</p>
+        <p className="eyebrow text-gold">hieuban.com · bản đồ 5 mảng</p>
         <p className="mt-1 font-serif text-2xl leading-tight sm:text-3xl">{tieuDe}</p>
       </figcaption>
       <div className="relative mx-auto mt-2 aspect-[4/5] w-full max-w-xl sm:aspect-[16/9]">
@@ -81,10 +81,10 @@ export function TheBanDo({ tieuDe, manh, loiMoi, className, testId = "the-ban-do
               style={{ left: `${x}%`, top: `${y}%`, marginTop: "-1.4rem" }} data-testid={`manh-${m.ma}`}>
             <motion.div className="flex flex-col items-center text-center" {...hien(i)}>
               <span className={cn("relative grid size-11 place-items-center rounded-full border sm:size-12",
-                m.thieu ? "border-line bg-surface/80 text-fg-faint" : "border-gold/60 bg-[#1a1530] text-gold nhan-sang")}>
+                m.thieu ? "border-line bg-surface/80 text-fg-faint" : "border-gold/60 bg-gold/15 text-gold nhan-sang")}>
                 <BieuTuongManh ma={m.ma} className="size-5 sm:size-6" />
               </span>
-              <span className="mt-1 flex flex-col items-center rounded-lg bg-[#0d0b1d]/75 px-1.5 pb-0.5">
+              <span className="mt-1 flex flex-col items-center rounded-lg bg-surface/90 px-1.5 pb-0.5">
               <span className="mt-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.06em] text-fg-faint sm:text-[0.62rem] sm:tracking-[0.14em]">{m.nhom}</span>
               <span className={cn("font-serif leading-tight", i === 0 ? "text-3xl text-gradient-gold" : "text-[0.95rem] text-fg sm:text-lg",
                 m.thieu && "text-fg-faint")} data-testid={i === 0 ? "ban-do-so" : undefined}>

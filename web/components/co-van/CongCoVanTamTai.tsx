@@ -101,18 +101,18 @@ const GOI_Y_KINH_DOANH = [
   "Đang kẹt dòng tiền công nợ, nên thu hẹp hay xoay vốn ngắn hạn?",
 ];
 
-const MAU_NHIP: Record<Nhip, string> = { day_manh: "bg-jade/70", can_bang: "bg-gold/55", phong_thu: "bg-amber-400/70" };
-const CHU_NHIP: Record<Nhip, string> = { day_manh: "text-jade", can_bang: "text-gold", phong_thu: "text-amber-300" };
+const MAU_NHIP: Record<Nhip, string> = { day_manh: "bg-[rgb(var(--tot))]", can_bang: "bg-gold", phong_thu: "bg-[rgb(var(--chuy))]" };
+const CHU_NHIP: Record<Nhip, string> = { day_manh: "font-semibold text-[rgb(var(--tot-chu))]", can_bang: "text-gold", phong_thu: "font-semibold text-[rgb(var(--chuy-chu))]" };
 const MAU_NGHIENG: Record<string, string> = {
-  thuan: "border-jade/45 bg-jade/10 text-jade", can_nhac: "border-gold/45 bg-gold/10 text-gold", chuan_bi: "border-amber-400/45 bg-amber-500/10 text-amber-300",
+  thuan: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]", can_nhac: "border-gold/45 bg-gold/10 text-gold", chuan_bi: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
 };
 const CHU_NGHIENG: Record<string, string> = { thuan: "Nghiêng về thuận", can_nhac: "Làm được, chọn thời điểm", chuan_bi: "Nên chuẩn bị thêm" };
 
 function mauMuc(m: Muc | null) {
-  if (m === "thuan") return "border-jade/45 bg-jade/10 text-jade";
-  if (m === "can_chu_dong") return "border-amber-400/45 bg-amber-500/10 text-amber-300";
+  if (m === "thuan") return "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]";
+  if (m === "can_chu_dong") return "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]";
   if (m === "can_bang") return "border-gold/45 bg-gold/10 text-gold";
-  return "border-line/70 bg-bg/60 text-fg-muted";
+  return "border-line/70 bg-surface text-fg-muted";
 }
 
 const THU = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -414,15 +414,15 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
       </form>
 
       {loi && (
-        <div role="alert" className="flex items-center gap-2.5 rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm text-amber-200" data-testid="co-van-loi">
+        <div role="alert" className="the-chuy flex items-center gap-2.5 rounded-xl border p-4 text-sm font-medium text-[rgb(var(--chuy-chu))]" data-testid="co-van-loi">
           <AlertTriangle className="size-4 shrink-0" aria-hidden />
           <span>{loi}</span>
         </div>
       )}
 
       {kq?.an_toan_chan && (
-        <section className="rounded-2xl border border-amber-400/50 bg-surface/60 p-5" data-testid="co-van-an-toan">
-          <p className="flex items-center gap-2 text-sm font-semibold text-amber-300"><ShieldAlert className="size-4" aria-hidden /> Điều quan trọng trước tiên</p>
+        <section className="the-chuy rounded-2xl border p-5" data-testid="co-van-an-toan">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[rgb(var(--chuy-chu))]"><ShieldAlert className="size-4" aria-hidden /> Điều quan trọng trước tiên</p>
           <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-fg">{kq.an_toan_chan.cau_tra_loi}</p>
         </section>
       )}
@@ -448,7 +448,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             <span>{kq.hieu_cau.cau}</span>
           </div>
           {kq.hieu_cau.ghi_chu && (
-            <p className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200" data-testid="co-van-ghi-chu-khung">{kq.hieu_cau.ghi_chu}</p>
+            <p className="the-chuy rounded-xl border px-4 py-2.5 text-xs font-medium text-[rgb(var(--chuy-chu))]" data-testid="co-van-ghi-chu-khung">{kq.hieu_cau.ghi_chu}</p>
           )}
 
           {/* CÂU TRẢ LỜI ĐỨNG ĐẦU — đúng việc, đúng khung thời gian, điều kiện và việc đầu tiên */}

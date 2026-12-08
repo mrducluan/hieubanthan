@@ -254,7 +254,7 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
             : "Tài khoản và hồ sơ trong đó bị xoá vĩnh viễn, không khôi phục được."}>
           <div className="flex gap-2">
             <Button variant="secondary" className="flex-1" onClick={() => setXacNhanXoa(null)}>Huỷ</Button>
-            <Button className="flex-1 bg-none bg-cinnabar text-bg shadow-none" disabled={dang} onClick={() => {
+            <Button className="flex-1 bg-none bg-cinnabar text-white shadow-none" disabled={dang} onClick={() => {
               const v = xacNhanXoa; setXacNhanXoa(null);
               if (v === "may") { xoaHoSo(); setBao({ loai: "ok", noi: "Đã xoá hồ sơ khỏi máy này." }); }
               else if (v === "tk" && user) void lam(async () => { await xoaHoSoTaiKhoan(user.id); setTk(null); }, "Đã xoá hồ sơ khỏi tài khoản.");

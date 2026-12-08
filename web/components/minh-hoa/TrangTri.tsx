@@ -34,23 +34,27 @@ export function HinhBauTroi({ className }: { className?: string }) {
           <stop offset="100%" stopColor="rgb(var(--moon))" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hq-duoi" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0" />
-          <stop offset="100%" stopColor="rgb(255 236 190)" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0" />
+          <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0.95" />
         </linearGradient>
         <radialGradient id="hq-so" cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="rgb(var(--surface-2))" />
-          <stop offset="100%" stopColor="rgb(var(--bg))" />
+          <stop offset="0%" stopColor="rgb(var(--surface))" />
+          <stop offset="100%" stopColor="rgb(var(--surface-2))" />
         </radialGradient>
+        <mask id="hq-trang-khuyet">
+          <rect x="0" y="0" width="400" height="400" fill="white" />
+          <circle cx={cx + 15} cy={cy - 10} r={34} fill="black" />
+        </mask>
       </defs>
       <circle cx={cx} cy={cy} r={190} fill="url(#hq-tinh-van)" />
       {SAO.map(([x, y, rr], i) => <circle key={i} cx={x} cy={y} r={rr} className="animate-twinkle fill-fg/70" style={{ animationDelay: `${i * 0.45}s` }} />)}
       {/* vành ngoài: vạch chia như mặt la bàn, xoay chậm */}
       <g className="svg-tam quay-cham" aria-hidden>
-        <circle cx={cx} cy={cy} r={r + 46} className="fill-none stroke-gold/20" strokeWidth={1} />
+        <circle cx={cx} cy={cy} r={r + 46} className="fill-none stroke-gold/25" strokeWidth={1} />
         {vach.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k % 9 === 0 ? 2.2 : k % 3 === 0 ? 1.3 : 0.7} className={k % 9 === 0 ? "fill-gold/80" : "fill-fg/40"} />)}
       </g>
       <g className="svg-tam quay-nguoc" aria-hidden>
-        <circle cx={cx} cy={cy} r={r + 28} className="fill-none stroke-jade/20" strokeWidth={1} strokeDasharray="1 9" />
+        <circle cx={cx} cy={cy} r={r + 28} className="fill-none stroke-jade/25" strokeWidth={1} strokeDasharray="1 9" />
         <circle cx={cx} cy={cy} r={r + 28} className="fill-none stroke-moon/25" strokeWidth={1.4} strokeDasharray="40 120" strokeLinecap="round" />
       </g>
       <circle cx={cx} cy={cy} r={r} className="fill-none stroke-moon/25" strokeWidth={1} strokeDasharray="2 6" />
@@ -58,21 +62,20 @@ export function HinhBauTroi({ className }: { className?: string }) {
       <g className="svg-tam quy-dao" aria-hidden>
         <circle cx={cx} cy={cy} r={r + 28} fill="none" stroke="none" />
         <path d={`M${cx - 70} ${cy - r - 28 + 20} Q ${cx - 30} ${cy - r - 28 + 2} ${cx} ${cy - r - 28}`} fill="none" stroke="url(#hq-duoi)" strokeWidth={2} strokeLinecap="round" />
-        <circle cx={cx} cy={cy - r - 28} r={3} fill="rgb(255 236 190)" style={{ filter: "drop-shadow(0 0 6px rgb(var(--gold)))" }} />
+        <circle cx={cx} cy={cy - r - 28} r={3} fill="rgb(var(--jade))" style={{ filter: "drop-shadow(0 0 6px rgb(var(--jade)))" }} />
       </g>
       <path d={d} pathLength={1} className="net-ve fill-none stroke-gold/35" strokeWidth={1} />
-      <path d={d} pathLength={1} className="dong-chay fill-none stroke-gold" strokeWidth={1.6} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 4px rgb(var(--gold)))" }} aria-hidden />
+      <path d={d} pathLength={1} className="dong-chay fill-none stroke-jade" strokeWidth={1.6} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 4px rgb(var(--jade)))" }} aria-hidden />
       <circle cx={cx} cy={cy} r={84} fill="url(#hq-trang)" className="svg-tam tho-trang" />
-      {/* trăng khuyết: đĩa vàng bị một đĩa màu nền che lệch */}
-      <circle cx={cx} cy={cy} r={40} className="fill-gold/90" />
-      <circle cx={cx + 16} cy={cy - 11} r={35} className="fill-bg" />
+      {/* trăng khuyết cắt bằng SVG mask trong suốt → không tạo đĩa đục che nền sáng macOS */}
+      <circle cx={cx} cy={cy} r={40} className="fill-gold/90" mask="url(#hq-trang-khuyet)" />
       {so.map(({ n, p: [x, y] }, i) => (
         <g key={n} className="svg-tam so-hien" style={{ animationDelay: `${0.25 + i * 0.12}s` }}>
           <g className="svg-tam nut-so">
             <circle cx={x} cy={y} r={20} fill="url(#hq-so)" className="stroke-gold/60" strokeWidth={1.4} />
             {/* vành sáng luân phiên: chỉ đổi opacity (mặc định ẩn → giảm chuyển động vẫn đủ hình) */}
-            <circle cx={x} cy={y} r={20} fill="none" stroke="rgb(255 236 190)" strokeWidth={1.4} opacity={0} className="so-luot"
-              style={{ animationDelay: `${2 + i}s`, filter: "drop-shadow(0 0 6px rgb(var(--gold)))" }} aria-hidden />
+            <circle cx={x} cy={y} r={20} fill="none" stroke="rgb(var(--jade))" strokeWidth={1.6} opacity={0} className="so-luot"
+              style={{ animationDelay: `${2 + i}s`, filter: "drop-shadow(0 0 6px rgb(var(--jade)))" }} aria-hidden />
             <text x={x} y={y + 7} textAnchor="middle" className="fill-fg font-serif" fontSize={20}>{n}</text>
           </g>
         </g>

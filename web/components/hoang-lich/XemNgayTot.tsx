@@ -51,8 +51,8 @@ export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
                   dep: n.dep ? c("lich.dep") : "", ky: n.ky_dan_gian.length ? ", " + n.ky_dan_gian.join(", ") : "", hom_nay: laHomNay ? c("lich.hom_nay") : "" })
                   : `${so}/${t.thang}, âm ${n.am}, ${n.hoang_dao ? "Hoàng đạo" : "Hắc đạo"} ${n.than}, trực ${n.truc}${n.dep ? ", ngày đẹp" : ""}${n.ky_dan_gian.length ? ", " + n.ky_dan_gian.join(", ") : ""}${laHomNay ? ", hôm nay" : ""}`}
                 className={`flex min-h-14 flex-col items-center justify-center rounded-lg border px-0.5 py-1 text-sm leading-tight transition-colors
-                  ${dangChon ? "border-gold bg-gold/15" : laHomNay ? "border-gold/60" : n.hoang_dao ? "border-gold/25 bg-gold/[0.04] hover:border-gold/50" : "border-line/50 hover:border-gold/40"}`}>
-                <span className={`font-semibold ${n.hoang_dao ? "text-gold" : ""}`}>{so}{n.dep && <span aria-hidden className="ml-0.5 text-[0.6rem] text-jade">★</span>}</span>
+                  ${dangChon ? "the-tot ring-2 ring-jade/50" : laHomNay ? "border-gold" : n.hoang_dao ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] hover:border-jade" : "border-line/60 bg-surface hover:border-jade/50"}`}>
+                <span className={`font-semibold ${n.hoang_dao ? "text-[rgb(var(--tot-chu))]" : ""}`}>{so}{n.dep && <span aria-hidden className="ml-0.5 text-[0.65rem] text-gold">★</span>}</span>
                 <span className="text-[0.7rem] text-fg-muted">{n.am}</span>
               </Link>
             </li>
@@ -60,12 +60,12 @@ export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
         })}
       </ol>
       {en ? <p className="mt-3 flex flex-wrap items-center gap-3 text-xs text-fg-muted">
-        <span><b className="text-gold">{c("lich.chu_vang")}</b>{c("lich.chu_vang_y")}</span>
-        <span><span className="text-jade">★</span>{c("lich.dep_y")}</span>
+        <span><b className="text-[rgb(var(--tot-chu))]">{c("lich.chu_vang")}</b>{c("lich.chu_vang_y")}</span>
+        <span><span className="text-gold">★</span>{c("lich.dep_y")}</span>
         <span>{c("lich.so_nho")}</span>
       </p> : <p className="mt-3 flex items-center gap-3 text-xs text-fg-muted">
-        <span><b className="text-gold">Số vàng</b>: hoàng đạo</span>
-        <span><span className="text-jade">★</span> ngày đẹp (hoàng đạo, trực tốt)</span>
+        <span><b className="text-[rgb(var(--tot-chu))]">Số xanh</b>: hoàng đạo</span>
+        <span><span className="text-gold">★</span> ngày đẹp (hoàng đạo, trực tốt)</span>
         <span>Số nhỏ: ngày âm</span>
       </p>}
     </section>
@@ -105,7 +105,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
       <div className="flex flex-wrap gap-2" role="group" aria-label={c("tim.chon_viec")}>
         {dsViec.map((v) => (
           <button key={v.ma} type="button" aria-pressed={viec === v.ma} onClick={() => { setViec(v.ma); setKq(null); }}
-            className={`rounded-full border px-3 py-1.5 text-sm ${viec === v.ma ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:border-gold/60"}`}>{v.ten}</button>
+            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition ${viec === v.ma ? "btn-primary-v2 border-transparent" : "border-line bg-surface text-fg-muted hover:border-jade/50 hover:text-fg"}`}>{v.ten}</button>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -128,7 +128,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
                   <Link href={duongNgay(n.ngay, en)} className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-line/70 px-3 py-2 hover:border-gold/50">
                     {en ? <span><b>{hienNgay(n.ngay)}</b> <span className="text-sm text-fg-muted">{c("tim.am", { am: n.am, can_chi: n.can_chi })}</span></span>
                       : <span><b>{n.ngay.split("-").reverse().join("/")}</b> <span className="text-sm text-fg-muted">({n.am} âm · {n.can_chi})</span></span>}
-                    <span className="text-xs text-jade">{n.diem_cong?.length ? n.diem_cong.join(" · ") : en ? c("tim.truc", { truc: n.truc }) : `trực ${n.truc}`}</span>
+                    <span className="text-xs font-semibold text-[rgb(var(--tot-chu))]">{n.diem_cong?.length ? n.diem_cong.join(" · ") : en ? c("tim.truc", { truc: n.truc }) : `trực ${n.truc}`}</span>
                   </Link>
                 </li>
               ))}

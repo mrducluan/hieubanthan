@@ -391,13 +391,13 @@ export function NapNhanh({ can = 0, kind = "nap", nguon = "luan_giai", giaCau, m
                 return (
                   <label key={x.ma} data-testid={`goi-nhanh-${x.ma}`} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-colors ${chon === x.ma ? "border-gold bg-gold/5" : "border-line/70 hover:border-gold/50"}`}>
                     <input type="radio" name="goi-nhanh" value={x.ma} checked={chon === x.ma} onChange={() => setChon(x.ma)} className="sr-only" />
-                    <Sparkles className="size-4 text-gold" aria-hidden />
-                    <span className="flex-1"><b className="text-fg">{x.sao} Sao</b>
-                      {tang > 0 && <span className="text-xs text-gold"> +{tang} tặng</span>}
+                    <Sparkles className="size-4 text-amber-500" aria-hidden />
+                    <span className="flex-1"><b className="chu-sao font-semibold">{x.sao} Sao</b>
+                      {tang > 0 && <span className="text-xs font-medium text-gold"> +{tang} tặng</span>}
                       {bc > 0 && <span className="block text-xs text-fg-muted">≈ {bc} báo cáo</span>}
                       {x.mo_ta && <span className="block text-xs text-fg-faint">{x.mo_ta}</span>}
                     </span>
-                    {x.nhan && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-semibold text-bg">{x.nhan}</span>}
+                    {x.nhan && <span className="nhan-sao rounded-full px-2.5 py-0.5 text-[11px] font-semibold">{x.nhan}</span>}
                     <span className="text-sm text-fg">{vnd(x.gia_vnd)}</span>
                   </label>
                 );

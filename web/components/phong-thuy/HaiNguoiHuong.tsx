@@ -35,9 +35,9 @@ function LaBanHai({ kq }: { kq: KetQua }) {
         const a = ((i * 45 - 90) * Math.PI) / 180;
         return (
           <g key={h}>
-            <path d={cung(i, 30, 62)} fill={m.a_cat ? "rgb(var(--jade) / 0.34)" : "rgb(var(--cinnabar) / 0.07)"} stroke="rgb(var(--line))" strokeWidth="0.6"
+            <path d={cung(i, 30, 62)} fill={m.a_cat ? "rgb(var(--tot) / 0.32)" : "rgb(var(--chuy) / 0.14)"} stroke="rgb(var(--line))" strokeWidth="0.6"
               className="origin-center [transform-box:fill-box] motion-safe:animate-[cung-hien_0.6s_ease-out_both]" style={{ animationDelay: `${i * 40}ms` }} />
-            <path d={cung(i, 64, 96)} fill={m.b_cat ? "rgb(var(--gold) / 0.3)" : "rgb(var(--cinnabar) / 0.07)"} stroke="rgb(var(--line))" strokeWidth="0.6"
+            <path d={cung(i, 64, 96)} fill={m.b_cat ? "rgb(var(--gold) / 0.3)" : "rgb(var(--chuy) / 0.14)"} stroke="rgb(var(--line))" strokeWidth="0.6"
               className="origin-center [transform-box:fill-box] motion-safe:animate-[cung-hien_0.6s_ease-out_both]" style={{ animationDelay: `${200 + i * 40}ms` }} />
             {chung.has(h) && <path d={cung(i, 30, 96)} fill="none" stroke="rgb(var(--gold))" strokeWidth="1.8" />}
             <text x={100 + 80 * Math.cos(a)} y={100 + 80 * Math.sin(a) + 2.5} textAnchor="middle" fontSize="7" fill="rgb(var(--fg))">{h}</text>
@@ -100,7 +100,7 @@ export function HaiNguoiHuong({ duongCung }: { duongCung: Record<string, string>
         <ONhap ten="Người thứ hai" nam={b.nam} gioi={b.gioi} datNam={(s) => setB({ ...b, nam: s })} datGioi={(g) => setB({ ...b, gioi: g })} />
       </div>
       <button type="button" onClick={xem} disabled={dang} data-testid="hai-nguoi-xem"
-        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-medium text-bg disabled:opacity-60">
+        className="btn-primary-v2 mt-4 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-all disabled:opacity-60">
         {dang && <Loader2 className="size-4 animate-spin" aria-hidden />} Xem hướng chung
       </button>
       {loi && <p className="mt-3 text-sm text-fg-muted" role="alert">{loi}</p>}
@@ -129,10 +129,10 @@ export function HaiNguoiHuong({ duongCung }: { duongCung: Record<string, string>
                 <thead className="text-fg-faint"><tr><th className="py-1.5 pr-3 font-normal">Hướng</th><th className="py-1.5 pr-3 font-normal">Người 1</th><th className="py-1.5 font-normal">Người 2</th></tr></thead>
                 <tbody>
                   {kq.huong.map((h) => (
-                    <tr key={h.huong} className={cn("border-t border-line/50", h.a_cat && h.b_cat && "bg-gold/5")}>
-                      <td className="py-1.5 pr-3 text-fg">{h.huong}</td>
-                      <td className={cn("py-1.5 pr-3", h.a_cat ? "text-jade" : "text-fg-faint")}>{h.du_nien_a}</td>
-                      <td className={cn("py-1.5", h.b_cat ? "text-jade" : "text-fg-faint")}>{h.du_nien_b}</td>
+                    <tr key={h.huong} className={cn("border-t border-line/50", h.a_cat && h.b_cat && "bg-[rgb(var(--tot)/0.1)]")}>
+                      <td className="py-1.5 pr-3 font-medium text-fg">{h.huong}</td>
+                      <td className={cn("py-1.5 pr-3", h.a_cat ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>{h.du_nien_a}</td>
+                      <td className={cn("py-1.5", h.b_cat ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>{h.du_nien_b}</td>
                     </tr>
                   ))}
                 </tbody>

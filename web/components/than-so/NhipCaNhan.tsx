@@ -10,13 +10,13 @@ import { batDauDoc } from "@/lib/do-luong";
 
 function O({ nhan, so, phu, chuDe, nen, noiBat = false }: { nhan: string; so: number; phu: string; chuDe: string | null; nen?: string | null; noiBat?: boolean }) {
   return (
-    <div className={`rounded-2xl border p-4 ${noiBat ? "border-gold/40 bg-gold/[0.06]" : "border-line/70 bg-surface/40"}`}>
-      <p className="eyebrow">{nhan}</p>
+    <div className={`rounded-2xl border p-4 ${noiBat ? "the-tot" : "glass"}`}>
+      <p className={`eyebrow ${noiBat ? "!text-[rgb(var(--tot-chu))]" : ""}`}>{nhan}</p>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="font-serif text-4xl text-gold">{so}</span>
+        <span className="chu-sao font-serif text-4xl font-semibold leading-none">{so}</span>
         <span className="text-xs text-fg-muted">{phu}</span>
       </div>
-      {chuDe && <p className="mt-1 text-sm">{chuDe}</p>}
+      {chuDe && <p className="mt-1.5 text-sm font-medium text-fg">{chuDe}</p>}
       {nen && <p className="mt-1 text-xs text-fg-muted">{nen}</p>}
     </div>
   );
@@ -45,7 +45,7 @@ export function NhipCaNhan({ hoSo, className = "", gon = false }: { hoSo: HoSo; 
         </div>
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={daQua} aria-valuemin={0} aria-valuemax={100}
           aria-label={`Đã qua ${daQua}% năm cá nhân ${n.so}`}>
-          <div className="h-full rounded-full bg-gradient-to-r from-gold/60 to-gold" style={{ width: `${daQua}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-jade to-gold" style={{ width: `${daQua}%` }} />
         </div>
       </div>
       <div className={`mt-4 grid gap-3 sm:grid-cols-2 ${gon ? "" : "lg:grid-cols-4"}`}>

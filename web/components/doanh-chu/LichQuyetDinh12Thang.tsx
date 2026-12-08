@@ -74,8 +74,8 @@ interface KetQuaLich12 {
 
 /** Chấm màu từng lớp: thuận = lục, cân bằng = hổ phách, trung tính = xám (không dùng đỏ). */
 const CHAM_LOP: Record<LoaiLop, string> = {
-  thuan: "bg-jade",
-  can_bang: "bg-[#f0b35c]",
+  thuan: "bg-[rgb(var(--tot))]",
+  can_bang: "bg-gold",
   trung: "bg-fg-faint",
 };
 
@@ -258,8 +258,8 @@ export function LichQuyetDinh12Thang() {
           </p>
 
           {hs.thieu_gio && (
-            <p data-testid="thieu-gio-lich-12" className="flex items-start gap-2 rounded-xl border border-[#f0b35c]/35 bg-[#f0b35c]/[0.06] px-4 py-3 text-xs leading-relaxed text-fg">
-              <Clock className="mt-0.5 size-3.5 shrink-0 text-[#f0b35c]" aria-hidden />
+            <p data-testid="thieu-gio-lich-12" className="the-chuy flex items-start gap-2 rounded-xl border px-4 py-3 text-xs leading-relaxed text-fg">
+              <Clock className="mt-0.5 size-3.5 shrink-0 text-[rgb(var(--chuy-chu))]" aria-hidden />
               <span>{hs.thieu_gio}</span>
             </p>
           )}
@@ -271,8 +271,8 @@ export function LichQuyetDinh12Thang() {
                 {kq.tong_quan_nam.thang_day_manh.length > 0 ? kq.tong_quan_nam.thang_day_manh.join(" · ") : "Nhịp đều cả 12 tháng"}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#f0b35c]/35 bg-[#f0b35c]/[0.06] p-4">
-              <p className="text-xs font-medium text-[#f0b35c]">Tháng nên giữ nhịp &amp; giữ tiền</p>
+            <div className="the-chuy rounded-2xl border p-4">
+              <p className="text-xs font-semibold text-[rgb(var(--chuy-chu))]">Tháng nên giữ nhịp &amp; giữ tiền</p>
               <p className="mt-1 font-serif text-xl text-fg">
                 {kq.tong_quan_nam.thang_phong_thu.length > 0 ? kq.tong_quan_nam.thang_phong_thu.join(" · ") : "Không có tháng nhiều cách cùng nhắc chậm"}
               </p>
@@ -327,9 +327,9 @@ export function LichQuyetDinh12Thang() {
             {dsLoc.map((t) => {
               const badgeCls =
                 t.nhip_thang === "day_manh"
-                  ? "border-jade/40 bg-jade/15 text-jade"
+                  ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]"
                   : t.nhip_thang === "phong_thu"
-                    ? "border-[#f0b35c]/40 bg-[#f0b35c]/15 text-[#f0b35c]"
+                    ? "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]"
                     : "border-moon/40 bg-moon/15 text-moon";
               return (
                 <article key={t.nhan_thang} data-testid="thang-lich-12" className="flex flex-col justify-between rounded-2xl border border-line/80 bg-surface/40 p-4">
@@ -352,8 +352,8 @@ export function LichQuyetDinh12Thang() {
                         <span>{t.nen_lam}</span>
                       </p>
                       <p className="flex items-start gap-1.5 text-fg-muted">
-                        <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-[#f0b35c]" aria-hidden />
-                        <span><b className="text-[#f0b35c]">Nên chú ý:</b> {t.nen_chu_y}</span>
+                        <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-[rgb(var(--chuy-chu))]" aria-hidden />
+                        <span><b className="text-[rgb(var(--chuy-chu))]">Nên chú ý:</b> {t.nen_chu_y}</span>
                       </p>
                     </div>
 
@@ -405,7 +405,7 @@ export function LichQuyetDinh12Thang() {
                                   <span key={d} className="rounded-full border border-line px-2 py-0.5 text-[10px] text-fg-muted">{d}</span>
                                 ))}
                                 {chuY.map((c) => (
-                                  <span key={c} className="rounded-full border border-[#f0b35c]/40 bg-[#f0b35c]/10 px-2 py-0.5 text-[10px] text-[#f0b35c]">Lưu ý: {c}</span>
+                                  <span key={c} className="rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-2 py-0.5 text-[10px] font-medium text-[rgb(var(--chuy-chu))]">Lưu ý: {c}</span>
                                 ))}
                               </div>
                             </li>

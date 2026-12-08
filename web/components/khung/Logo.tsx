@@ -14,10 +14,14 @@ export function Logo({ className = "h-7 w-auto" }: { className?: string }) {
     <svg viewBox="8 44 184 112" className={className} aria-hidden>
       <defs>
         <linearGradient id={v} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFF3D1" /><stop offset=".45" stopColor="#E9C46A" /><stop offset="1" stopColor="#B8862D" />
+          <stop offset="0" stopColor="var(--logo-gold-1, #FFF3D1)" />
+          <stop offset=".45" stopColor="var(--logo-gold-2, #FBBF24)" />
+          <stop offset="1" stopColor="var(--logo-gold-3, #B45309)" />
         </linearGradient>
         <linearGradient id={l} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#C4DAFF" /><stop offset=".55" stopColor="#5B95F5" /><stop offset="1" stopColor="#3F7FE0" />
+          <stop offset="0" stopColor="var(--logo-ring-1, #5EEAD4)" />
+          <stop offset=".55" stopColor="var(--logo-ring-2, #2DD4BF)" />
+          <stop offset="1" stopColor="var(--logo-ring-3, #0B7A82)" />
         </linearGradient>
       </defs>
       <path d="M19.1 100 A90.45 90.45 0 0 1 180.9 100 A90.45 90.45 0 0 1 19.1 100 Z" pathLength={1} className="logo-mat" fill="none" stroke={`url(#${v})`} strokeWidth="6.2" strokeLinecap="round" strokeLinejoin="round" />

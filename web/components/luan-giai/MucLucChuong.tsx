@@ -59,7 +59,7 @@ function DaiVachChuong({ ds, viTri, className }: { ds: MucChuong[]; viTri: numbe
     <div className={cn("flex gap-0.5", className)} aria-hidden>
       {ds.map((c, i) => (
         <span key={c.ma} className={cn("h-1 min-w-1 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none",
-          c.khoa ? "bg-line/40" : i < viTri ? "bg-gold/70" : i === viTri ? "bg-gold shadow-[0_0_6px_rgb(var(--gold)/0.7)]" : "bg-line/80")} />
+          c.khoa ? "bg-line/40" : i < viTri ? "bg-jade/75" : i === viTri ? "bg-[rgb(var(--tot))]" : "bg-line/80")} />
       ))}
     </div>
   );
@@ -103,7 +103,7 @@ function DongChuong({ c, i, dang, onChon, gon }: { c: MucChuong; i: number; dang
         gon ? "min-h-11 px-2 py-2 text-[0.9375rem] active:bg-surface" : "px-2 py-1.5 text-[0.8125rem] hover:text-fg",
         dang ? "bg-gold/10 font-medium text-gold" : "text-fg-muted")}>
       <span aria-hidden className={cn("grid size-5 shrink-0 place-items-center rounded-full border font-mono text-[0.625rem] tabular-nums",
-        dang ? "border-gold bg-gold text-bg" : c.mo ? "border-gold/60 text-gold/80" : "border-line text-fg-faint")}>{i + 1}</span>
+        dang ? "border-gold bg-gold text-[rgb(var(--gold-fg))]" : c.mo ? "border-gold/60 text-gold" : "border-line text-fg-faint")}>{i + 1}</span>
       <span className="min-w-0 flex-1">{c.tieu_de}</span>
       {c.khoa ? <LockKeyhole className="size-3.5 shrink-0 text-gold" aria-label={chu("dang_khoa")} />
         : c.muc ? <ChamMuc muc={c.muc} /> : null}
@@ -157,7 +157,7 @@ export function ThanhChuongGon({ ds, dang, onChon }: { ds: MucChuong[]; dang: st
         daQua ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0")}>
       <button type="button" onClick={() => setMo((x) => !x)} aria-expanded={mo} aria-controls="lg-thanh-chuong-bang"
         aria-label={chu("thanh_chuong", { so: String(viTri + 1), tong: String(ds.length), ten: hien?.tieu_de ?? "" })}
-        className="relative flex h-12 w-full items-center gap-2.5 border-y border-line/70 bg-bg/90 px-4 text-left shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] backdrop-blur-lg sm:px-6">
+        className="glass-chrome relative flex h-12 w-full items-center gap-2.5 border-y px-4 text-left sm:px-6">
         <ListTree className="size-[1.125rem] shrink-0 text-gold" aria-hidden />
         <span className="shrink-0 font-mono text-xs tabular-nums text-gold" data-testid="lg-chuong-x">{chu("chuong_x", { so: String(viTri + 1), tong: String(ds.length) })}</span>
         <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-medium text-fg">
@@ -167,7 +167,7 @@ export function ThanhChuongGon({ ds, dang, onChon }: { ds: MucChuong[]; dang: st
         <ChevronDown className={cn("size-4 shrink-0 text-fg-faint transition-transform duration-200 motion-reduce:transition-none", mo && "rotate-180")} aria-hidden />
       </button>
       <div id="lg-thanh-chuong-bang" role="region" aria-label={chu("ds_chuong")} hidden={!mo}
-        className="absolute inset-x-0 top-full origin-top border-b border-line/70 bg-bg/95 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.75)] backdrop-blur-xl animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none">
+        className="glass-chrome absolute inset-x-0 top-full origin-top border-b animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none">
         <ol ref={bang} className="max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain px-2 py-2">
           {ds.map((c, i) => (
             <li key={c.ma}><DongChuong c={c} i={i} dang={c.ma === dang} gon onChon={(ma) => { setMo(false); onChon(ma); }} /></li>

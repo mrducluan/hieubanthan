@@ -157,7 +157,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
 
   return (
     <KiemChungBai.Provider value={{ tyLe, phai, tat: !kiemChung }}>
-      <article className="bao-cao-ds glass rounded-2xl p-5 sm:p-8 print:bg-white print:text-black" data-testid="luan-giai-toan-bo"
+      <article className="bao-cao-ds glass-read rounded-2xl p-5 sm:p-8 print:bg-white print:text-black" data-testid="luan-giai-toan-bo"
         data-phien-ban={bc.phien_ban}>
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
@@ -495,10 +495,11 @@ function DongThoiGian({ ds }: { ds: MocDaiHan[] }) {
           <span className="absolute bottom-0 left-[7px] top-0 w-px bg-line md:hidden print:block" aria-hidden />
           <span data-muc={m.muc} aria-hidden
             className={cn("cham-muc absolute left-0 top-1.5 size-[15px] rounded-full md:hidden print:block", m.hien_tai && "ring-2 ring-gold ring-offset-2 ring-offset-bg")} />
-          <div className={cn("rounded-xl md:h-full md:border md:p-3",
-            m.hien_tai ? "border-gold/70 md:bg-gold/[0.07] md:shadow-glow" : "md:border-line/70")}>
+          <div className={cn("rounded-xl border p-3 md:h-full",
+            m.muc === "thuan" ? "the-tot" : m.muc === "can_chu_dong" ? "the-chuy" : "border-gold/45 bg-gold/10",
+            m.hien_tai && "ring-2 ring-jade/60 shadow-glow")}>
             {m.hien_tai && (
-              <p className="mb-1 inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[0.7rem] font-semibold text-[#1a1406]"
+              <p className="btn-primary-v2 mb-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold"
                 data-testid="ban-dang-o-day">
                 <MapPin className="size-3" aria-hidden /> {chu("dang_o_day")}
               </p>
@@ -539,10 +540,12 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
       {moKhoa}
       <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
         {ds.map((r) => (
-          <li key={r.ma} className="rounded-xl border border-line/70 bg-bg/40 p-3" data-testid="luu-y-mang" data-ma={r.ma} data-muc={r.muc} data-khoa={r.khoa ? "1" : undefined}>
+          <li key={r.ma} className={cn("rounded-xl border p-3",
+            r.muc === "thuan" ? "the-tot" : r.muc === "can_chu_dong" ? "the-chuy" : "border-gold/45 bg-gold/10")}
+            data-testid="luu-y-mang" data-ma={r.ma} data-muc={r.muc} data-khoa={r.khoa ? "1" : undefined}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium text-fg">{r.ten}</p>
-              <span data-muc={r.muc} className="chip-muc rounded-full px-2 py-0 text-xs">{r.nhan_muc ?? nhanMuc[r.muc]}</span>
+              <span data-muc={r.muc} className="chip-muc rounded-full px-2 py-0 text-xs font-semibold">{r.nhan_muc ?? nhanMuc[r.muc]}</span>
             </div>
             {r.khoa ? (
               <button type="button" onClick={() => onMo(r.tu_chuong)} className="mt-1.5 inline-flex items-center gap-1 text-sm text-gold underline">
@@ -551,7 +554,7 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
             ) : (
               <>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{r.luu_y}</p>
-                {r.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold">{chu("nen_lam")}</b> {r.viec}</p>}
+                {r.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">{chu("nen_lam")}</b> {r.viec}</p>}
                 {r.ranh_gioi && <p className="mt-1 text-xs text-fg-faint" data-nosnippet="">{r.ranh_gioi}</p>}
               </>
             )}

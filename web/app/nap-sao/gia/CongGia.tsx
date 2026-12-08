@@ -29,7 +29,7 @@ export function CongGia() {
         <Button onClick={() => void tra(false)}>Giả lập đã trả</Button>
         <Button variant="secondary" onClick={() => void tra(true)}>Huỷ</Button>
       </div>
-      {loi && <p role="alert" className="text-sm text-red-300">{loi}</p>}
+      {loi && <p role="alert" className="text-sm font-medium text-cinnabar">{loi}</p>}
     </div>
   );
 }

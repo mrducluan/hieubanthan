@@ -11,9 +11,9 @@ import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioTyKM, type HuongKM, 
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
-  thuan: { o: "border-jade/50 bg-jade/10", cham: "bg-jade", chu: "text-jade" },
-  binh: { o: "border-line bg-surface/60", cham: "bg-fg-faint", chu: "text-fg-muted" },
-  cham: { o: "border-[rgb(245_170_80/0.45)] bg-[rgb(245_170_80/0.08)]", cham: "bg-[rgb(245_170_80)]", chu: "text-[rgb(245_170_80)]" },
+  thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
+  binh: { o: "border-line bg-surface", cham: "bg-fg-faint", chu: "text-fg-muted" },
+  cham: { o: "the-chuy", cham: "bg-[rgb(var(--chuy))] ring-2 ring-cinnabar/30", chu: "font-semibold text-[rgb(var(--chuy-chu))]" },
 };
 
 type TuyChon = { phep: PhepKM; gio_ty: GioTyKM; utc: number };
@@ -88,8 +88,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
         <div className="flex flex-wrap gap-2">
           {[{ ma: null as ViecKM | null, ten: "Xem chung" }, ...viec].map((v) => (
             <button key={v.ma ?? "chung"} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
-              className={cn("vung-cham rounded-full border px-3 py-1.5 text-sm transition", chonViec === v.ma
-                ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:border-gold/50 hover:text-fg")}>{v.ten}</button>
+              className={cn("vung-cham rounded-full border px-3 py-1.5 text-sm font-medium transition", chonViec === v.ma
+                ? "btn-primary-v2 border-transparent" : "border-line bg-surface text-fg-muted hover:border-jade/50 hover:text-fg")}>{v.ten}</button>
           ))}
         </div>
       </fieldset>
@@ -97,14 +97,14 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
       <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div>
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-full border border-line/80 bg-surface/60 p-0.5 text-xs" data-testid="km-che-do-hinh" role="group" aria-label="Chế độ hiển thị bàn Kỳ Môn">
+            <div className="inline-flex rounded-full border border-line/80 bg-surface p-0.5 text-xs shadow-sm" data-testid="km-che-do-hinh" role="group" aria-label="Chế độ hiển thị bàn Kỳ Môn">
               <button
                 type="button"
                 aria-pressed={cheDoHinh === "luoi"}
                 onClick={() => setCheDoHinh("luoi")}
                 className={cn(
-                  "rounded-full px-3 py-1 font-medium transition-colors",
-                  cheDoHinh === "luoi" ? "bg-gold/20 text-gold" : "text-fg-muted hover:text-fg",
+                  "rounded-full px-3 py-1 font-semibold transition-all",
+                  cheDoHinh === "luoi" ? "btn-primary-v2" : "text-fg-muted hover:text-fg",
                 )}
               >
                 Bàn 9 cung
@@ -117,8 +117,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                   ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_che_do_hinh", muc: "la_ban" });
                 }}
                 className={cn(
-                  "rounded-full px-3 py-1 font-medium transition-colors",
-                  cheDoHinh === "la_ban" ? "bg-gold/20 text-gold" : "text-fg-muted hover:text-fg",
+                  "rounded-full px-3 py-1 font-semibold transition-all",
+                  cheDoHinh === "la_ban" ? "btn-primary-v2" : "text-fg-muted hover:text-fg",
                 )}
               >
                 La bàn 8 hướng
@@ -138,8 +138,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               {LUOI_BAC_TREN.map((k) => {
                 const h = huong.get(k);
                 if (!h) return (
-                  <div key={k} className="flex aspect-square flex-col items-center justify-center rounded-xl border border-line/60 text-center text-xs text-fg-faint">
-                    <span>{ban.ban.am_duong === "duong" ? "Dương" : "Âm"} độn</span><span className="text-base text-fg-muted">{ban.ban.cuc} cục</span>
+                  <div key={k} className="flex aspect-square flex-col items-center justify-center rounded-xl border border-line/70 bg-surface text-center text-xs text-fg-faint">
+                    <span>{ban.ban.am_duong === "duong" ? "Dương" : "Âm"} độn</span><span className="text-base font-medium text-fg">{ban.ban.cuc} cục</span>
                   </div>
                 );
                 const chon = dangXem?.cung === k;
@@ -239,11 +239,11 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               {d.viec.ranh_gioi && <p className="mt-3 text-xs text-fg-faint">{d.viec.ranh_gioi}</p>}
             </div>
           )}
-          {d.luu_y_gio.map((l) => <p key={l} className="rounded-xl border border-[rgb(245_170_80/0.4)] bg-[rgb(245_170_80/0.06)] p-3 text-sm leading-relaxed">{l}</p>)}
-          {d.hiem.map((h) => <p key={h.ma} className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-sm">{h.loi}</p>)}
+          {d.luu_y_gio.map((l) => <p key={l} className="the-chuy rounded-xl border p-3 text-sm leading-relaxed text-fg">{l}</p>)}
+          {d.hiem.map((h) => <p key={h.ma} className="the-tot rounded-xl border p-3 text-sm text-fg">{h.loi}</p>)}
 
           {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} viec={viec} chonViec={chonViec} doiViec={doiViec} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
-          {loi && <p role="alert" className="text-sm text-[rgb(245_170_80)]">Chưa lấy được bàn mới. Bạn thử lại sau ít phút.</p>}
+          {loi && <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">Chưa lấy được bàn mới. Bạn thử lại sau ít phút.</p>}
         </div>
       </div>
 
@@ -302,7 +302,7 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
   // RS-5 PR 3: engine đã tính sẵn các việc hợp cửa của hướng (`hop_viec`; hướng nên đi chậm → rỗng) — trước đây không hiện.
   const hop = (viec ?? []).filter((v) => h.hop_viec.includes(v.ma));
   return (
-    <article className="rounded-2xl border border-line/70 p-4" data-testid="km-chi-tiet" aria-live="polite">
+    <article className="glass-read rounded-2xl p-4" data-testid="km-chi-tiet" aria-live="polite">
       <h3 className="text-lg text-fg">Hướng {h.phuong}: cửa {h.cua.ten} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
       <p className="mt-2 leading-relaxed">{h.cua.loi}</p>
       {hop.length > 0 && doiViec && (
@@ -310,15 +310,15 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
           <span className="text-xs text-fg-muted">Hợp việc:</span>
           {hop.map((v) => (
             <button key={v.ma} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
-              className={cn("vung-cham min-h-8 rounded-full border px-2.5 text-xs", chonViec === v.ma ? "border-gold bg-gold/15 text-fg" : "border-jade/40 text-jade hover:bg-jade/10")}>
+              className={cn("vung-cham min-h-8 rounded-full border px-2.5 text-xs font-medium transition-colors", chonViec === v.ma ? "btn-primary-v2 border-transparent" : "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))] hover:bg-jade/15")}>
               {v.ten}
             </button>
           ))}
         </div>
       )}
       <dl className="mt-3 space-y-1.5 text-sm">
-        <div><dt className="inline text-fg-muted">Nên: </dt><dd className="inline">{h.cua.nen}</dd></div>
-        <div><dt className="inline text-fg-muted">Tránh: </dt><dd className="inline">{h.cua.tranh}</dd></div>
+        <div><dt className="inline font-semibold text-[rgb(var(--tot-chu))]">Nên: </dt><dd className="inline">{h.cua.nen}</dd></div>
+        <div><dt className="inline font-semibold text-[rgb(var(--chuy-chu))]">Tránh: </dt><dd className="inline">{h.cua.tranh}</dd></div>
       </dl>
       {h.cuu_don && h.cuu_don.length > 0 && h.cuu_don.map((cd) => (
         <div key={cd.ma} className="mt-3 rounded-xl border border-gold/40 bg-gold/5 p-3 text-sm" data-testid="km-cuu-don">
@@ -326,8 +326,8 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
           {cd.nghia_doi_thuong && <p className="mt-1 text-sm leading-relaxed text-fg">{cd.nghia_doi_thuong}</p>}
           <p className="mt-1 text-xs text-fg-muted">{cd.dieu_kien}</p>
           <div className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
-            <p className="rounded-lg border border-jade/30 bg-jade/10 p-2 leading-relaxed"><b className="text-jade">Đắc dụng:</b> {cd.mat_tich_cuc}</p>
-            <p className="rounded-lg border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-2 leading-relaxed"><b className="text-[#f0b35c]">Nên chú ý:</b> {cd.mat_tieu_cuc_can_chu_y}</p>
+            <p className="the-tot rounded-lg border p-2 leading-relaxed"><b className="font-semibold text-[rgb(var(--tot-chu))]">Đắc dụng:</b> {cd.mat_tich_cuc}</p>
+            <p className="the-chuy rounded-lg border p-2 leading-relaxed"><b className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý:</b> {cd.mat_tieu_cuc_can_chu_y}</p>
           </div>
           {cd.sach_ghi?.han && (
             <p className="mt-2 border-l-2 border-gold/40 pl-2 text-xs text-fg-faint">
@@ -344,8 +344,10 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
         </div>
       ))}
       {h.cach.map((c) => (
-        <div key={c.ma} className={cn("mt-3 rounded-xl border p-3 text-sm", c.loai === "cat" ? "border-jade/40 bg-jade/5" : "border-[rgb(245_170_80/0.4)] bg-[rgb(245_170_80/0.06)]")}>
-          <p className="text-fg">{c.loai === "cat" ? "Điểm sáng" : "Nên để ý"}: {c.ten}</p>
+        <div key={c.ma} className={cn("mt-3 rounded-xl border p-3 text-sm", c.loai === "cat" ? "the-tot" : "the-chuy")}>
+          <p className={cn("font-semibold", c.loai === "cat" ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>
+            {c.loai === "cat" ? "Điểm sáng" : "Nên để ý"}: <span className="text-fg">{c.ten}</span>
+          </p>
           <p className="mt-1 leading-relaxed text-fg-muted">{c.loi} {c.nen}</p>
         </div>
       ))}

@@ -84,9 +84,9 @@ export function DoiChieuDaPhaiThanSo({
         <p className="text-sm leading-relaxed text-fg-muted">{t("dp.dan")}</p>
         {dangTai && <p className="text-sm text-fg-muted">{t("dp.dang")}</p>}
         {loi && (
-          <p role="alert" className="text-sm text-amber-300">
+          <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">
             {loi}{" "}
-            <button type="button" onClick={() => void taiDaPhai()} className="min-h-11 font-medium text-gold underline">{t("dp.thu_lai")}</button>
+            <button type="button" onClick={() => void taiDaPhai()} className="min-h-11 font-semibold text-gold underline">{t("dp.thu_lai")}</button>
           </p>
         )}
 
@@ -94,10 +94,10 @@ export function DoiChieuDaPhaiThanSo({
           <div className="space-y-4" data-testid="ket-qua-5-phai-thanso">
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
               {kq.nam_phai.map((p) => (
-                <div key={p.ma} className="min-w-0 rounded-xl border border-line/70 bg-bg/55 p-4 text-sm">
+                <div key={p.ma} className="glass-read min-w-0 rounded-xl p-4 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-gold">{p.ten_phai}</span>
-                    <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-fg">{p.chi_so_chinh}</span>
+                    <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-gold">{p.chi_so_chinh}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">{p.nhan_xet}</p>
                   {p.trich_nguon && <ViSao nho canCu={[`${p.trich_nguon.sach}: “${p.trich_nguon.nguyen_van_en}”`]} />}
@@ -106,11 +106,11 @@ export function DoiChieuDaPhaiThanSo({
             </div>
 
             {(kq.khung?.cau_noi_dong_phuong || kq.lien_ket_mo_rong?.length) ? (
-              <div className="rounded-xl border border-jade/35 bg-jade/5 p-4 text-sm">
+              <div className="the-tot rounded-xl border p-4 text-sm">
                 {kq.khung?.cau_noi_dong_phuong && <p className="leading-relaxed text-fg-muted">{kq.khung.cau_noi_dong_phuong}</p>}
                 <div className="mt-1 flex flex-wrap gap-x-4">
                   {kq.lien_ket_mo_rong?.map((lk) => (
-                    <Link key={lk.duong} href={d(lk.duong)} className="inline-flex min-h-11 items-center gap-1 font-medium text-jade hover:underline">
+                    <Link key={lk.duong} href={d(lk.duong)} className="inline-flex min-h-11 items-center gap-1 font-semibold text-[rgb(var(--tot-chu))] hover:underline">
                       {lk.ten} <ArrowUpRight className="size-3.5" aria-hidden />
                     </Link>
                   ))}

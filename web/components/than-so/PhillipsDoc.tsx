@@ -32,10 +32,21 @@ interface BaiPhillips {
 }
 
 const TRANG_THAI: Record<string, { nhan: string; mau: string }> = {
-  da_qua: { nhan: "Đã qua", mau: "border-line text-fg-faint bg-surface/40" },
-  dang_trong: { nhan: "Đang ở chặng này", mau: "border-jade/60 text-jade bg-jade/10" },
-  sap_toi: { nhan: "Sắp tới", mau: "border-gold/50 text-gold bg-gold/10" },
+  da_qua: { nhan: "Đã qua", mau: "border-line text-fg-faint bg-surface/60" },
+  dang_trong: { nhan: "Đang ở chặng này", mau: "border-[rgb(var(--tot)/0.6)] text-[rgb(var(--tot-chu))] bg-[rgb(var(--tot)/0.1)] font-semibold" },
+  sap_toi: { nhan: "Sắp tới", mau: "border-gold/50 text-gold bg-gold/10 font-medium" },
 };
+
+const SAO_NEN = [
+  { x: 70, y: 56, r: 1.8, d: "0s", c: "tot" },
+  { x: 132, y: 102, r: 1.3, d: "1.4s", c: "gold" },
+  { x: 492, y: 60, r: 1.9, d: "0.8s", c: "tot" },
+  { x: 432, y: 108, r: 1.3, d: "2.2s", c: "gold" },
+  { x: 84, y: 174, r: 1.4, d: "3.1s", c: "gold" },
+  { x: 476, y: 178, r: 1.5, d: "1.9s", c: "tot" },
+  { x: 202, y: 54, r: 1.3, d: "2.7s", c: "gold" },
+  { x: 358, y: 54, r: 1.4, d: "0.5s", c: "tot" },
+] as const;
 
 // TS-PHAI-3: hình học sơ đồ — chân đế giãn rộng ra hai mép để cạnh Đỉnh 4 (từ Tháng lên đỉnh rồi xuống Năm) đi NGOÀI các
 // vòng Đỉnh 1, 2, 3 (trước cạnh ấy cắt ngang Đỉnh 1 và nhãn tuổi Đỉnh 3). Nhãn tuổi đặt ngay dưới vòng tròn của từng đỉnh
@@ -88,6 +99,13 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
   const ktt = kq.kim_tu_thap;
   const dinhChon = chonDinh ?? ktt.dinh.find((p) => p.trang_thai === "dang_trong")?.dinh ?? 1;
   const dinhDangXem = ktt.dinh.find((p) => p.dinh === dinhChon) ?? ktt.dinh[0]!;
+  const glowPos = POS_PEAK[Math.max(0, dinhChon - 1)] ?? POS_PEAK[0]!;
+  const kttPaths = [
+    `M${POS_BASE.thang.x},${POS_BASE.thang.y} L${POS_PEAK[0]!.x},${POS_PEAK[0]!.y} L${POS_BASE.ngay.x},${POS_BASE.ngay.y}`,
+    `M${POS_BASE.ngay.x},${POS_BASE.ngay.y} L${POS_PEAK[1]!.x},${POS_PEAK[1]!.y} L${POS_BASE.nam.x},${POS_BASE.nam.y}`,
+    `M${POS_PEAK[0]!.x},${POS_PEAK[0]!.y} L${POS_PEAK[2]!.x},${POS_PEAK[2]!.y} L${POS_PEAK[1]!.x},${POS_PEAK[1]!.y}`,
+    `M${POS_BASE.thang.x},${POS_BASE.thang.y} L${POS_PEAK[3]!.x},${POS_PEAK[3]!.y} L${POS_BASE.nam.x},${POS_BASE.nam.y}`,
+  ];
   const namSinh = hoSo.nam;
   // TUOI-1: tuổi nói với người đọc = tuổi tròn theo sinh nhật (engine tính); engine cũ chưa có trường → không nói tuổi.
   const tuoiNay = ktt.tuoi_tron ?? null;
@@ -110,30 +128,30 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
 
   return (
     <div className="space-y-10" data-testid="phillips-doc">
-      {/* 1. Hero Số Chủ Đạo Phillips */}
+      {/* 1. Giải mã Số Chủ Đạo Phillips (bổ sung cho Hero Bento phía trên, giữ nguyên từ khoá "Số Chủ Đạo …") */}
       <motion.section
         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-        className="glass rounded-2xl border border-gold/40 p-5 sm:p-7 space-y-5"
+        className="glass-read rounded-2xl border border-gold/35 p-5 sm:p-7 space-y-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="grid size-20 shrink-0 place-items-center rounded-2xl border border-gold/60 bg-gold/10 font-serif text-4xl font-semibold text-gold shadow-glow">
-              {scd.nhan}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="nhan-sao inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                <Sparkles className="size-3.5" aria-hidden /> Số Chủ Đạo {scd.nhan}
+              </span>
+              <span className="eyebrow">{kq.ten_phai}</span>
             </div>
-            <div>
-              <p className="eyebrow flex items-center gap-1.5 text-gold"><Sparkles className="size-3.5" aria-hidden /> {kq.ten_phai}</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl">{scd.nghia.ten}</h2>
-              <p className="mt-1 font-mono text-xs text-fg-faint">{scd.cach_tinh}</p>
-            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl">{scd.nghia.ten}</h2>
+            <p className="mt-1 font-mono text-xs text-fg-faint">{scd.cach_tinh}</p>
           </div>
           <Button type="button" size="sm" variant="secondary" onClick={saoChep} data-testid="phillips-copy">
-            {daChep ? <><Check className="size-4 text-jade" aria-hidden /> Đã chép tóm tắt</> : <><Copy className="size-4" aria-hidden /> Chép thẻ chia sẻ</>}
+            {daChep ? <><Check className="size-4 text-[rgb(var(--tot-chu))]" aria-hidden /> Đã chép tóm tắt</> : <><Copy className="size-4" aria-hidden /> Chép thẻ chia sẻ</>}
           </Button>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {scd.nghia.tu_khoa.map((tk) => (
-            <span key={tk} className="rounded-full border border-gold/40 bg-gold/10 px-3 py-0.5 text-xs text-gold">{tk}</span>
+            <span key={tk} className="rounded-full border border-gold/40 bg-gold/10 px-3 py-0.5 text-xs font-medium text-gold">{tk}</span>
           ))}
         </div>
 
@@ -147,12 +165,12 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
 
         {/* 2 cột rõ nét: Mặt tích cực vs Mặt tiêu cực cần chú ý */}
         <div className="grid gap-3 md:grid-cols-2 text-sm">
-          <div className="rounded-xl border border-jade/35 bg-jade/[0.07] p-4">
-            <p className="eyebrow text-jade">Mặt tích cực nổi bật</p>
+          <div className="the-tot rounded-xl border p-4">
+            <p className="eyebrow !text-[rgb(var(--tot-chu))]">Mặt tích cực nổi bật</p>
             <p className="mt-1.5 leading-relaxed text-fg">{scd.nghia.diem_manh}</p>
           </div>
-          <div className="rounded-xl border border-cinnabar/40 bg-cinnabar/[0.07] p-4">
-            <p className="eyebrow text-cinnabar">Mặt tiêu cực &amp; điều nên chú ý</p>
+          <div className="the-chuy rounded-xl border p-4">
+            <p className="eyebrow !text-[rgb(var(--chuy-chu))]">Mặt tiêu cực &amp; điều nên chú ý</p>
             <p className="mt-1.5 leading-relaxed text-fg">{scd.nghia.can_chu_y}</p>
           </div>
         </div>
@@ -184,25 +202,65 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
           mo_ta="Bấm vào từng đỉnh trên Kim Tự Tháp để xem cơ hội nổi bật, điểm tiêu cực cần chú ý và nguyên văn sách gốc."
         />
 
-        <div className="glass rounded-2xl border border-line/70 p-4 sm:p-6">
+        <div className="ktt-san glass rounded-2xl border border-jade/30 p-4 sm:p-6">
           <svg viewBox="0 0 560 330" className="mx-auto w-full max-w-2xl select-none" role="img" aria-label="Sơ đồ 4 Đỉnh Kim Tự Tháp Thần số học phái Phillips">
             <defs>
-              <linearGradient id="kttGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgb(232,194,106)" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="rgb(74,222,178)" stopOpacity="0.65" />
+              <linearGradient id="kttGold" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgb(var(--tot))" stopOpacity="0.85" />
+                <stop offset="55%" stopColor="rgb(var(--jade))" stopOpacity="0.78" />
+                <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0.9" />
               </linearGradient>
+              <linearGradient id="kttActive" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="rgb(var(--cta-from))" />
+                <stop offset="100%" stopColor="rgb(var(--cta-to))" />
+              </linearGradient>
+              <radialGradient id="kttGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="rgb(var(--tot))" stopOpacity="0.34" />
+                <stop offset="55%" stopColor="rgb(var(--tot))" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="rgb(var(--tot))" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="kttHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0" />
+              </radialGradient>
             </defs>
 
-            {[
-              `M${POS_BASE.thang.x},${POS_BASE.thang.y} L${POS_PEAK[0]!.x},${POS_PEAK[0]!.y} L${POS_BASE.ngay.x},${POS_BASE.ngay.y}`,
-              `M${POS_BASE.ngay.x},${POS_BASE.ngay.y} L${POS_PEAK[1]!.x},${POS_PEAK[1]!.y} L${POS_BASE.nam.x},${POS_BASE.nam.y}`,
-              `M${POS_PEAK[0]!.x},${POS_PEAK[0]!.y} L${POS_PEAK[2]!.x},${POS_PEAK[2]!.y} L${POS_PEAK[1]!.x},${POS_PEAK[1]!.y}`,
-              `M${POS_BASE.thang.x},${POS_BASE.thang.y} L${POS_PEAK[3]!.x},${POS_PEAK[3]!.y} L${POS_BASE.nam.x},${POS_BASE.nam.y}`,
-            ].map((dPath, idx) => (
+            {/* Nền vũ trụ hình học thiêng: vòng đồng tâm xoay chậm + sao nhỏ nhấp nháy + quầng ngọc sau đỉnh chọn */}
+            <g aria-hidden>
+              <circle cx="280" cy="175" r="146" fill="url(#kttHalo)" />
+              <g className="svg-tam quay-cham">
+                <circle cx="280" cy="175" r="144" fill="none" stroke="rgb(var(--jade) / 0.18)" strokeWidth="0.8" strokeDasharray="2 7" />
+                <circle cx="280" cy="31" r="2" fill="rgb(var(--gold) / 0.45)" />
+                <circle cx="424" cy="175" r="2" fill="rgb(var(--tot) / 0.45)" />
+                <circle cx="280" cy="319" r="2" fill="rgb(var(--gold) / 0.45)" />
+                <circle cx="136" cy="175" r="2" fill="rgb(var(--tot) / 0.45)" />
+              </g>
+              <g className="svg-tam quay-nguoc">
+                <circle cx="280" cy="175" r="98" fill="none" stroke="rgb(var(--gold) / 0.2)" strokeWidth="0.7" strokeDasharray="1 5" />
+              </g>
+              {SAO_NEN.map((s, i) => (
+                <circle key={i} cx={s.x} cy={s.y} r={s.r}
+                  fill={s.c === "tot" ? "rgb(var(--tot) / 0.58)" : "rgb(var(--gold) / 0.55)"}
+                  className="svg-tam tho-trang" style={{ animationDelay: s.d }} />
+              ))}
+              <circle cx={glowPos.x} cy={glowPos.y} r="64" fill="url(#kttGlow)" className="svg-tam tho-trang" />
+            </g>
+
+            {/* Dải ánh sáng năng lượng chảy lên các cạnh Kim Tự Tháp — đặt TRƯỚC 4 cạnh chính để path cuối cùng luôn là cạnh Đỉnh 4 (TS-PHAI-3). */}
+            <g aria-hidden>
+              {kttPaths.map((dPath, idx) => (
+                <path key={`dc-${idx}`} d={dPath} pathLength={1} fill="none"
+                  stroke={idx === 3 ? "rgb(var(--gold))" : "rgb(var(--tot))"}
+                  strokeWidth={2.4} strokeLinecap="round" className="dong-chay"
+                  style={{ animationDelay: `${idx * 1.4}s` }} />
+              ))}
+            </g>
+
+            {kttPaths.map((dPath, idx) => (
               <motion.path
                 key={idx} d={dPath} fill="none" stroke="url(#kttGold)"
-                strokeWidth={idx === 3 ? 1.5 : 2} strokeDasharray={idx === 3 ? "5 4" : undefined}
-                initial={{ pathLength: 0, opacity: 0.2 }} animate={{ pathLength: 1, opacity: 0.85 }}
+                strokeWidth={idx === 3 ? 1.5 : 2.1} strokeDasharray={idx === 3 ? "5 4" : undefined}
+                initial={{ pathLength: 0, opacity: 0.2 }} animate={{ pathLength: 1, opacity: 0.88 }}
                 transition={{ duration: 0.7, delay: idx * 0.12 }}
               />
             ))}
@@ -213,9 +271,9 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
               { label: "Năm", val: ktt.chan_de.nam, pos: POS_BASE.nam },
             ].map((b) => (
               <g key={b.label} transform={`translate(${b.pos.x},${b.pos.y})`}>
-                <circle r="19" fill="rgba(17,19,28,0.9)" stroke="rgba(232,194,106,0.55)" strokeWidth="1.5" />
+                <circle r="19" fill="rgb(var(--surface))" stroke="rgb(var(--jade) / 0.5)" strokeWidth="1.5" />
                 <text y="1" textAnchor="middle" dominantBaseline="central" className="fill-fg font-serif text-base font-semibold">{b.val}</text>
-                <text y="32" textAnchor="middle" className="fill-fg-faint text-[11px]">{b.label}</text>
+                <text y="32" textAnchor="middle" className="fill-fg-muted text-[11px] font-medium">{b.label}</text>
               </g>
             ))}
 
@@ -223,24 +281,27 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
               const pos = POS_PEAK[idx]!;
               const sel = dinhChon === p.dinh;
               const active = p.trang_thai === "dang_trong";
+              const sap = p.trang_thai === "sap_toi";
+              const fillNut = sel ? "url(#kttActive)" : active ? "rgb(var(--tot) / 0.18)" : sap ? "rgb(var(--gold) / 0.14)" : "rgb(var(--surface))";
+              const strokeNut = sel || active ? "rgb(var(--tot))" : sap ? "rgb(var(--gold))" : "rgb(var(--jade) / 0.52)";
+              const mauSo = sel ? "rgb(var(--cta-fg))" : active ? "rgb(var(--tot-chu))" : sap ? "rgb(var(--gold))" : "rgb(var(--fg-muted))";
+              const mauDinh = sel ? "rgb(var(--cta-fg))" : active ? "rgb(var(--tot-chu))" : "rgb(var(--fg-muted))";
+              const mauTuoi = sel || active ? "rgb(var(--tot-chu))" : sap ? "rgb(var(--gold))" : "rgb(var(--fg-muted))";
               return (
                 <g key={p.dinh} transform={`translate(${pos.x},${pos.y})`}
                   onClick={() => { setChonDinh(p.dinh); ghi("chart_interacted", { mo_dun: "thanso", kind: "phillips_chon_dinh" }); }}
                   className="cursor-pointer" role="button" tabIndex={0} aria-label={`Đỉnh ${p.dinh}: số ${p.so}, tuổi ${p.tuoi}`}>
-                  {active && (
-                    <motion.circle r="31" fill="none" stroke="rgb(74,222,178)" strokeWidth="2" style={{ transformBox: "fill-box", transformOrigin: "center" }}
-                      animate={{ scale: [1, 1.18, 1], opacity: [0.8, 0.2, 0.8] }}
+                  {(active || sel) && (
+                    <motion.circle r="31" fill="none" stroke="rgb(var(--tot))" strokeWidth="2" style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                      animate={{ scale: [1, 1.18, 1], opacity: [0.85, 0.22, 0.85] }}
                       transition={{ duration: 2.2, repeat: Infinity }} />
                   )}
-                  <circle r="24" fill="rgb(17,19,28)" />
-                  <circle r="24"
-                    fill={sel ? "rgba(232,194,106,0.22)" : active ? "rgba(74,222,178,0.16)" : "rgba(17,19,28,0.92)"}
-                    stroke={sel ? "#f7d774" : active ? "#4adeb2" : "rgba(232,194,106,0.7)"}
-                    strokeWidth={sel ? 3 : 2} />
-                  <text y="-2" textAnchor="middle" dominantBaseline="central" className="fill-gold font-serif text-xl font-bold">{p.so}</text>
-                  <text y="14" textAnchor="middle" className="fill-fg-muted text-[9px] font-medium">Đỉnh {p.dinh}</text>
+                  <circle r="24" fill="rgb(var(--surface))" />
+                  <circle r="24" fill={fillNut} stroke={strokeNut} strokeWidth={sel ? 3 : 2} />
+                  <text y="-2" textAnchor="middle" dominantBaseline="central" fill={mauSo} className="font-serif text-xl font-bold">{p.so}</text>
+                  <text y="14" textAnchor="middle" fill={mauDinh} fillOpacity={sel ? 0.92 : 1} className="text-[9px] font-semibold">Đỉnh {p.dinh}</text>
                   <text x={idx === 3 ? 36 : 0} y={idx === 3 ? 4 : 42}
-                    textAnchor={idx === 3 ? "start" : "middle"} className="fill-fg-faint text-[11px]">
+                    textAnchor={idx === 3 ? "start" : "middle"} fill={mauTuoi} className="text-[11px] font-semibold">
                     {p.tuoi}t ({p.nam})
                   </text>
                 </g>
@@ -249,25 +310,38 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
           </svg>
 
           <div className="mt-4 grid grid-cols-4 gap-2">
-            {ktt.dinh.map((p) => (
-              <button key={p.dinh} type="button" onClick={() => setChonDinh(p.dinh)} aria-pressed={dinhChon === p.dinh}
-                className={cn("rounded-xl border p-2 text-center text-xs transition",
-                  dinhChon === p.dinh ? "border-gold bg-gold/15 text-gold" : "border-line/70 bg-bg/40 text-fg-muted hover:border-gold/50")}>
-                <span className="block font-serif text-lg leading-tight text-fg">{p.so}</span>
-                <span>Đỉnh {p.dinh} · {p.tuoi}t</span>
-              </button>
-            ))}
+            {ktt.dinh.map((p) => {
+              const sel = dinhChon === p.dinh;
+              const active = p.trang_thai === "dang_trong";
+              const sap = p.trang_thai === "sap_toi";
+              return (
+                <button key={p.dinh} type="button" onClick={() => setChonDinh(p.dinh)} aria-pressed={sel}
+                  className={cn("rounded-xl border p-2 text-center text-xs transition",
+                    sel ? "btn-primary-v2 border-transparent font-semibold"
+                      : active ? "the-tot font-semibold text-[rgb(var(--tot-chu))]"
+                        : sap ? "border-gold/45 bg-gold/10 font-medium text-gold hover:border-gold"
+                          : "border-line/70 bg-surface/60 text-fg-muted hover:border-jade/50")}>
+                  <span className={cn("block font-serif text-lg leading-tight", sel ? "" : active ? "text-[rgb(var(--tot-chu))]" : sap ? "text-gold" : "text-fg")}>{p.so}</span>
+                  <span>Đỉnh {p.dinh} · {p.tuoi}t</span>
+                </button>
+              );
+            })}
           </div>
 
           <motion.article
             key={dinhDangXem.dinh}
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}
-            className="mt-5 rounded-xl border border-gold/40 bg-bg/60 p-4 sm:p-5 space-y-3"
+            className={cn("mt-5 rounded-xl border p-4 sm:p-5 space-y-3",
+              dinhDangXem.trang_thai === "dang_trong" ? "the-tot"
+                : dinhDangXem.trang_thai === "sap_toi" ? "border-gold/45 bg-gold/10"
+                  : "border-line/80 bg-surface/75")}
             data-testid="phillips-chi-tiet-dinh"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="eyebrow text-gold">
+                <p className={cn("eyebrow",
+                  dinhDangXem.trang_thai === "dang_trong" ? "!text-[rgb(var(--tot-chu))]"
+                    : dinhDangXem.trang_thai === "sap_toi" ? "!text-gold" : "")}>
                   Đỉnh {dinhDangXem.dinh} · Số {dinhDangXem.so} · {dinhDangXem.den_tuoi === null
                     ? `từ ${dinhDangXem.tu_tuoi} tuổi trở đi, đỉnh ở tuổi ${dinhDangXem.tuoi} (năm ${dinhDangXem.nam})`
                     : `từ ${dinhDangXem.tu_tuoi} đến ${dinhDangXem.tuoi} tuổi (${namSinh + dinhDangXem.tu_tuoi}–${dinhDangXem.nam})`}
@@ -284,12 +358,12 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
             <p className="text-xs font-mono text-fg-faint">Cách tính: {dinhDangXem.cong_thuc}</p>
             <p className="text-sm leading-relaxed text-fg">{dinhDangXem.nghia.y_nghia}</p>
             {dinhDangXem.nghia.can_chu_y && (
-              <p className="rounded-lg border border-cinnabar/35 bg-cinnabar/[0.07] px-3.5 py-2.5 text-sm text-fg">
+              <p className="the-chuy rounded-lg border px-3.5 py-2.5 text-sm text-fg">
                 {dinhDangXem.nghia.can_chu_y}
               </p>
             )}
-            <p className="rounded-lg border border-jade/30 bg-jade/[0.06] px-3.5 py-2.5 text-sm text-fg-muted">
-              <b className="text-jade">Gợi ý hành động:</b> {dinhDangXem.nghia.goi_y}
+            <p className="the-tot rounded-lg border px-3.5 py-2.5 text-sm text-fg">
+              <b className="text-[rgb(var(--tot-chu))]">Gợi ý hành động:</b> {dinhDangXem.nghia.goi_y}
             </p>
             {dinhDangXem.nghia.sach_ghi && (
               <p className="text-xs text-fg-faint">Tóm ý theo sách gốc, {dinhDangXem.nghia.sach_ghi.trang}</p>

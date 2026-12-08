@@ -68,7 +68,7 @@ export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | 
   return (
     <div className="space-y-4">
       {dangLa && (
-        <p className="flex items-start gap-2 rounded-xl border border-jade/40 bg-jade/10 p-3 text-sm text-jade" data-testid="hoi-vien-dang-la">
+        <p className="the-tot flex items-start gap-2 rounded-xl border p-3 text-sm font-medium text-[rgb(var(--tot-chu))]" data-testid="hoi-vien-dang-la">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>Bạn đang là hội viên tới {ngayVn(dangLa.den_ngay)} · {TEN_HANG[dangLa.hang ?? "thuong"]}.
             {dangLa.gia_han_duoc ? " Gia hạn được từ bây giờ, nối tiếp hạn hiện tại." : " Gia hạn mở khi còn 30 ngày trở xuống."}</span>
@@ -85,11 +85,11 @@ export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | 
           return (
             <section key={g.hang} aria-labelledby={`hang-${g.hang}`} data-testid={`hang-${g.hang}`}
               className={`glass flex flex-col rounded-2xl p-6 ${cg ? "border border-gold/50 shadow-[0_0_40px_-12px] shadow-gold/30" : ""}`}>
-              {cg && <p className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-medium text-gold">
+              {cg && <p className="nhan-sao mb-2 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-semibold">
                 <UserRound className="size-3.5" aria-hidden /> Có chuyên gia trả lời</p>}
               <h2 id={`hang-${g.hang}`} className="font-serif text-2xl">{TEN_HANG[g.hang]}</h2>
               <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
-                <span className="font-serif text-4xl text-gold" data-testid={`gia-hoi-vien${sfx}`}>{vnd(g.gia)}</span>
+                <span className="chu-sao font-serif text-4xl font-semibold" data-testid={`gia-hoi-vien${sfx}`}>{vnd(g.gia)}</span>
                 <span className="text-sm text-fg-muted">/ 365 ngày</span>
               </p>
               <p className="mt-1 text-xs text-fg-faint">Khoảng {vnd(giaMoiThang(g.gia))} mỗi tháng — quy đổi để so sánh, không bán theo tháng.</p>
@@ -131,7 +131,7 @@ export function ChonHangHoiVien({ cong, hang: ds, hanChung }: { cong: "pay2s" | 
       )}
       <p className="text-xs text-fg-faint">Quét QR bằng app ngân hàng hoặc ví bất kỳ có VietQR. Kích hoạt trong vài giây sau khi tiền về, rồi bạn về thẻ hội viên ở Tài khoản.</p>
       {cong === "gia" && <p className="text-xs text-fg-faint">Đang chạy cổng THỬ: không thu tiền thật.</p>}
-      {loi && <p role="alert" className="text-sm text-red-300">{loi}</p>}
+      {loi && <p role="alert" className="text-sm font-medium text-cinnabar">{loi}</p>}
       <HopChuyenKhoan ck={ck} nguon="hoi_vien" tieuDe="Chuyển khoản để kích hoạt hội viên" dong={() => setCk(null)}
         xong={() => { try { sessionStorage.removeItem(QUAY_VE); } catch { /* bỏ qua */ } window.location.href = "/tai-khoan#hoi-vien"; }} />
     </div>

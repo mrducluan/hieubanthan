@@ -211,7 +211,7 @@ export function TheChiaSeHopDoi({ kq, tenA, tenB }: Props) {
   }
 
   return (
-    <Card className="mx-auto max-w-3xl border-gold/30 bg-gold/[0.04]" data-testid="the-chia-se-hop-doi">
+    <Card className="mx-auto max-w-3xl border-gold/40" data-testid="the-chia-se-hop-doi">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="eyebrow flex items-center gap-1.5 text-gold">

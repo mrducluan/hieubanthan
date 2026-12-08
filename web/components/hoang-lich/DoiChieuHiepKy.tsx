@@ -130,7 +130,7 @@ export function DoiChieuHiepKy({ ngayMacDinh, en = false }: { ngayMacDinh: strin
                 </div>
                 <p className="mt-1 text-fg-muted">{ng.ngu_loai_y_nghia}</p>
                 {ng.luu_y_hiep_ky.map((ly, idx) => (
-                  <p key={idx} className="mt-1 text-amber-300/90">• {ly}</p>
+                  <p key={idx} className="mt-1 font-medium text-[rgb(var(--chuy-chu))]">• {ly}</p>
                 ))}
               </div>
             ))}

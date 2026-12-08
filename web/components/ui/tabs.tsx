@@ -25,7 +25,7 @@ export const TabsTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       "min-h-9 shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg",
-      "data-[state=active]:bg-gold data-[state=active]:text-[#1a1406] data-[state=active]:shadow-[0_0_18px_-6px_rgb(var(--gold)/0.7)]",
+      "data-[state=active]:bg-gold data-[state=active]:text-[rgb(var(--gold-fg))] data-[state=active]:shadow-[0_0_18px_-6px_rgb(var(--gold)/0.7)]",
       className,
     )}
     {...props}

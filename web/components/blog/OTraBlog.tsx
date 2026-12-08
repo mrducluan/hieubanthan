@@ -178,7 +178,7 @@ function O({ loai, namXem }: { loai: LoaiOTra; namXem: number }) {
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Link href={kq.chinh.duong} className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-sm font-medium !text-bg !no-underline hover:brightness-110">
+            <Link href={kq.chinh.duong} className="btn-primary-v2 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold !no-underline transition-all">
               {kq.chinh.nhan} <ArrowRight className="size-4" aria-hidden />
             </Link>
             {kq.them && <Link href={kq.them.duong} className="text-sm text-gold underline underline-offset-4">{kq.them.nhan}</Link>}
@@ -215,10 +215,10 @@ function O({ loai, namXem }: { loai: LoaiOTra; namXem: number }) {
               </div>
             </fieldset>
           )}
-          <button type="submit" disabled={dang} className="rounded-xl bg-gold px-4 py-2 font-medium text-bg disabled:opacity-60">
+          <button type="submit" disabled={dang} className="btn-primary-v2 rounded-xl px-4 py-2 font-semibold transition-all disabled:opacity-60">
             {dang ? "Đang tra…" : "Xem ngay"}
           </button>
-          {loi && <p role="alert" className="w-full text-sm text-amber-300">{loi}</p>}
+          {loi && <p role="alert" className="w-full text-sm text-gold">{loi}</p>}
           <p className="w-full text-xs text-fg-faint">{can.ngay ? "Dương lịch." : "Năm âm lịch: sinh tháng 1–2 trước Tết thì nhập năm trước."} Không lưu ngày sinh — tính xong là thôi.</p>
         </form>
       )}

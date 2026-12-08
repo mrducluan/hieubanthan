@@ -72,8 +72,8 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
       <header className="mx-auto max-w-xl text-center">
         <p className="eyebrow">Lời mời hợp đôi · {tenQH}</p>
         <h1 className="mt-3 text-4xl sm:text-5xl"><span className="text-gold">{tenMoi}</span> mời bạn xem hai người</h1>
-        <div className="mx-auto mt-6 grid size-28 place-items-center rounded-full border border-gold/50 bg-gold/10 shadow-glow">
-          <span className="text-gradient-gold font-serif text-6xl" data-testid="so-nguoi-moi">{soMoi}</span>
+        <div className="ktt-san glass mx-auto mt-6 grid size-28 place-items-center rounded-full border-gold/50 shadow-glow">
+          <span className="chu-sao font-serif text-6xl font-semibold" data-testid="so-nguoi-moi">{soMoi}</span>
         </div>
         <p className="mt-3 text-sm text-fg-muted">Số đường đời của {tenMoi}{tuKhoa ? ` — ${tuKhoa}` : ""}</p>
         <QuaNguoiNhan className="mt-4" />
@@ -94,8 +94,8 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
           {QUAN_HE.map((q) => (
             <button key={q.ma} type="button" onClick={() => setQuanHe(q.ma)} aria-pressed={quanHe === q.ma}
               data-testid={`loi-moi-qh-${q.ma}`}
-              className={cn("rounded-full border px-3.5 py-1 text-xs transition-colors",
-                quanHe === q.ma ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg")}>
+              className={cn("rounded-full border px-3.5 py-1 text-xs font-medium transition-colors",
+                quanHe === q.ma ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg")}>
               {q.ten}
             </button>
           ))}
@@ -110,8 +110,8 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
           <KetQuaHopDoi kq={kq} tenA={tenMoi} tenB={tenGoi(hoSo)} />
 
           {/* Mở khoá góc nhìn phối hợp 2 chiều khi người được mời nhập hồ sơ */}
-          <Card className="mx-auto max-w-3xl border-jade/35 bg-jade/[0.05]" data-testid="mo-khoa-hai-chieu">
-            <p className="eyebrow flex items-center gap-1.5 text-jade">
+          <Card className="the-tot mx-auto max-w-3xl" data-testid="mo-khoa-hai-chieu">
+            <p className="eyebrow flex items-center gap-1.5 !text-[rgb(var(--tot-chu))]">
               <Sparkles className="size-3.5" aria-hidden /> Đã mở góc nhìn phối hợp 2 chiều
             </p>
             <h2 className="mt-1 font-serif text-xl text-fg">
@@ -119,14 +119,14 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {capChinh?.cung_lam && (
-                <div className="rounded-xl border border-line/70 bg-surface/50 p-3.5">
-                  <p className="text-xs font-medium uppercase tracking-wide text-gold">Việc nên làm cùng nhau</p>
+                <div className="glass-read rounded-xl p-3.5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gold">Việc nên làm cùng nhau</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg">{capChinh.cung_lam}</p>
                 </div>
               )}
               {kq.quan_he?.cau_hoi_chung && (
-                <div className="rounded-xl border border-line/70 bg-surface/50 p-3.5">
-                  <p className="text-xs font-medium uppercase tracking-wide text-moon">Câu hỏi mở lời cho hai người</p>
+                <div className="glass-read rounded-xl p-3.5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-moon">Câu hỏi mở lời cho hai người</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg">{kq.quan_he.cau_hoi_chung}</p>
                 </div>
               )}
@@ -137,7 +137,7 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
 
           {(quanHe === "dong_nghiep" || quanHe === "sep") && (
             <div className="mx-auto max-w-3xl space-y-3">
-              <Card className="flex flex-col justify-between gap-3 border-gold/35 bg-gold/[0.06] sm:flex-row sm:items-center">
+              <Card className="flex flex-col justify-between gap-3 border-gold/40 sm:flex-row sm:items-center">
                 <div>
                   <p className="eyebrow text-gold">Phối hợp cả đội ngũ</p>
                   <p className="mt-1 font-serif text-lg text-fg">Làm chung nhóm 2–8 người? Xem Bản đồ Đội ngũ</p>

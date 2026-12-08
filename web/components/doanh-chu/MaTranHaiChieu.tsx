@@ -10,9 +10,9 @@ type BoLoc = "tat_ca" | MucPhoiHop;
 
 const PHONG_MUC: Record<MucPhoiHop, { badge: string; border: string; dot: string }> = {
   bu_khuyet_cao: {
-    badge: "border-jade/40 bg-jade/15 text-jade",
-    border: "border-jade/50 bg-jade/5",
-    dot: "bg-jade",
+    badge: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]",
+    border: "the-tot",
+    dot: "bg-[rgb(var(--tot))]",
   },
   bo_tro_tot: {
     badge: "border-moon/40 bg-moon/15 text-moon",
@@ -20,9 +20,9 @@ const PHONG_MUC: Record<MucPhoiHop, { badge: string; border: string; dot: string
     dot: "bg-moon",
   },
   can_quy_che_ro: {
-    badge: "border-[rgb(245_170_80/0.4)] bg-[rgb(245_170_80/0.12)] text-[#f0b35c]",
-    border: "border-[rgb(245_170_80/0.45)] bg-[rgb(245_170_80/0.06)]",
-    dot: "bg-[#f0b35c]",
+    badge: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
+    border: "the-chuy",
+    dot: "bg-[rgb(var(--chuy))]",
   },
 };
 
@@ -194,15 +194,15 @@ export function MaTranHaiChieu({
 
               {/* Đối chiếu 2 chiều: Ông Chủ cần chú ý ↔ Nhân Sự cần lưu ý */}
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#f0b35c]">
+                <div className="the-chuy rounded-2xl border p-4">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[rgb(var(--chuy-chu))]">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>{CHU_DOANH_CHU.ma_tran.cot_ong_chu}</span>
                   </div>
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-fg">
                     {dangChon.ong_chu_can_chu_y.map((dong, idx) => (
                       <li key={idx} className="flex gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f0b35c]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[rgb(var(--chuy))]" />
                         <span>{dong}</span>
                       </li>
                     ))}

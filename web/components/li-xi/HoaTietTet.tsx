@@ -150,37 +150,56 @@ export function PhaoHoaXuan({
   );
 }
 
-/** 12 cánh hoa mai / hoa đào rơi nhẹ — toạ độ cố định 100% (không Math.random → 0 hydration mismatch). */
-const CANH_ROI: { left: string; size: number; dur: string; delay: string }[] = [
-  { left: "6%", size: 13, dur: "6.8s", delay: "0s" },
-  { left: "14%", size: 10, dur: "8.2s", delay: "-2.1s" },
-  { left: "23%", size: 14, dur: "7.4s", delay: "-4.5s" },
-  { left: "32%", size: 11, dur: "6.4s", delay: "-1.3s" },
-  { left: "41%", size: 13, dur: "8.6s", delay: "-3.6s" },
-  { left: "51%", size: 10, dur: "7.1s", delay: "-5.2s" },
-  { left: "60%", size: 14, dur: "7.9s", delay: "-0.8s" },
-  { left: "69%", size: 11, dur: "6.6s", delay: "-2.9s" },
-  { left: "77%", size: 13, dur: "8.4s", delay: "-4.1s" },
-  { left: "85%", size: 10, dur: "7.2s", delay: "-1.7s" },
-  { left: "92%", size: 12, dur: "6.9s", delay: "-3.2s" },
-  { left: "46%", size: 9, dur: "9.0s", delay: "-6.0s" },
+/** 18 bông & cánh hoa mai / hoa đào rơi sinh động theo 3 lớp chiều sâu — toạ độ cố định 100% (không Math.random → 0 hydration mismatch). */
+const CANH_ROI: { left: string; size: number; dur: string; delay: string; x: string; o: number; kieu: "bong" | "canh"; dao?: boolean }[] = [
+  { left: "4%",  size: 16, dur: "3.4s", delay: "-0.3s", x: "30px",  o: 0.94, kieu: "bong" },
+  { left: "11%", size: 12, dur: "4.3s", delay: "-2.1s", x: "-24px", o: 0.78, kieu: "canh", dao: true },
+  { left: "18%", size: 15, dur: "3.1s", delay: "-1.4s", x: "26px",  o: 0.92, kieu: "canh" },
+  { left: "24%", size: 18, dur: "3.8s", delay: "-3.0s", x: "-32px", o: 0.9,  kieu: "bong", dao: true },
+  { left: "31%", size: 11, dur: "4.7s", delay: "-0.9s", x: "20px",  o: 0.72, kieu: "canh" },
+  { left: "38%", size: 16, dur: "3.3s", delay: "-2.5s", x: "-26px", o: 0.92, kieu: "bong" },
+  { left: "44%", size: 13, dur: "4.1s", delay: "-3.6s", x: "24px",  o: 0.84, kieu: "canh", dao: true },
+  { left: "51%", size: 17, dur: "3.0s", delay: "-0.7s", x: "-28px", o: 0.95, kieu: "bong" },
+  { left: "57%", size: 11, dur: "4.6s", delay: "-2.8s", x: "22px",  o: 0.74, kieu: "canh" },
+  { left: "63%", size: 15, dur: "3.5s", delay: "-1.8s", x: "-22px", o: 0.88, kieu: "canh", dao: true },
+  { left: "69%", size: 18, dur: "3.2s", delay: "-3.9s", x: "34px",  o: 0.94, kieu: "bong" },
+  { left: "75%", size: 12, dur: "4.4s", delay: "-1.1s", x: "-20px", o: 0.76, kieu: "canh" },
+  { left: "81%", size: 16, dur: "3.6s", delay: "-2.3s", x: "26px",  o: 0.9,  kieu: "bong", dao: true },
+  { left: "87%", size: 14, dur: "3.0s", delay: "-0.5s", x: "-30px", o: 0.92, kieu: "canh" },
+  { left: "93%", size: 15, dur: "4.0s", delay: "-3.3s", x: "20px",  o: 0.86, kieu: "bong" },
+  { left: "27%", size: 10, dur: "4.9s", delay: "-4.2s", x: "18px",  o: 0.68, kieu: "canh" },
+  { left: "54%", size: 13, dur: "3.7s", delay: "-1.6s", x: "-24px", o: 0.84, kieu: "canh", dao: true },
+  { left: "78%", size: 11, dur: "4.5s", delay: "-3.7s", x: "22px",  o: 0.74, kieu: "canh" },
 ];
 
 export function CanhHoaRoi({ mau }: { mau: string }) {
+  const mauPhu = mau === "#fda4af" ? "#fde047" : "#fda4af";
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden data-testid="lx-hoa-roi">
-      {CANH_ROI.map((c, i) => (
-        <svg
-          key={i}
-          viewBox="0 0 20 20"
-          width={c.size}
-          height={c.size}
-          className="lx-canh-roi absolute -top-4"
-          style={{ left: c.left, "--lx-dur": c.dur, "--lx-delay": c.delay } as CSSProperties}
-        >
-          <path d="M10,2 C14,6 15,12 10,18 C5,12 6,6 10,2 Z" fill={mau} fillOpacity="0.82" />
-        </svg>
-      ))}
+    <div className="lx-san-hoa pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden data-testid="lx-hoa-roi">
+      {CANH_ROI.map((c, i) => {
+        const sac = c.dao ? mauPhu : mau;
+        return (
+          <svg
+            key={i}
+            viewBox="0 0 24 24"
+            width={c.size}
+            height={c.size}
+            className="lx-canh-roi absolute top-0"
+            style={{ left: c.left, "--lx-dur": c.dur, "--lx-delay": c.delay, "--lx-x": c.x, "--lx-o": c.o } as CSSProperties}
+          >
+            {c.kieu === "bong" ? (
+              <g transform="translate(12 12)">
+                {[0, 72, 144, 216, 288].map((deg) => (
+                  <ellipse key={deg} cx="0" cy="-5.2" rx="3.1" ry="4.8" fill={sac} fillOpacity="0.92" transform={`rotate(${deg})`} />
+                ))}
+                <circle cx="0" cy="0" r="2.2" fill={c.dao ? "#f59e0b" : "#ea580c"} />
+              </g>
+            ) : (
+              <path d="M12,2 C17,7 18,14 12,22 C6,14 7,7 12,2 Z" fill={sac} fillOpacity="0.9" />
+            )}
+          </svg>
+        );
+      })}
     </div>
   );
 }

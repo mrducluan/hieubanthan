@@ -76,7 +76,7 @@ export function DanhSachGoiY({ ks, goiY, luuY, daTraLoi, onGoiY, onXem, onDungVa
             )}
             {!daChinh && typeof x.do_tin === "number" && <span className="text-xs text-fg-faint"> ({Math.round(x.do_tin * 100)}%)</span>}
             {!daChinh && x.do_tin === "thap" && (
-              <span className="ml-1.5 inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 align-middle text-[10px] font-medium text-amber-300">
+              <span className="ml-1.5 inline-block rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 align-middle text-[10px] font-semibold text-[rgb(var(--chuy-chu))]">
                 {t("gy.badge_roi")}
               </span>
             )}

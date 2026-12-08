@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { dangOMuc, mucDangO, MENU_DAU_DU_PHONG, type BieuTuong, type MucMenu } from "@/lib/menu-dau-trang";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
+import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
 import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
 import { CHU_KHUNG } from "@/lib/khung-en";
@@ -61,8 +62,8 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
     <div ref={goc} className="relative" onMouseEnter={() => setRe(true)} onMouseLeave={() => setRe(false)}
       onBlur={(e) => { if (!goc.current?.contains(e.relatedTarget as Node | null)) setMo(false); }}>
       <div className={cn(
-        "flex items-center rounded-full text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/60 hover:text-fg",
-        on && "bg-surface-2 text-gold shadow-[inset_0_0_0_1px_rgb(var(--gold)/0.25)] hover:text-gold",
+        "flex items-center rounded-full text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg",
+        on && "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)] hover:text-jade",
       )}>
         <Link href={m.href} aria-current={on ? "page" : undefined} className="py-2.5 pl-4 pr-1">{m.ten}</Link>
         <button ref={nut} type="button" aria-expanded={mo} aria-controls={id} aria-label={k.mo_menu_con(m.ten)}
@@ -144,8 +145,8 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
   const k = CHU_KHUNG[ngonNgu];
   const sang = mucDangO(so, muc);
   return (
-    <header data-thanh-dau className="vach-sang sticky top-0 z-40 border-b border-line/50 bg-bg/70 backdrop-blur-lg">
-      <div className="container flex h-16 items-center justify-between">
+    <header data-thanh-dau className="glass-chrome vach-sang sticky top-0 z-40 border-b">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6">
         <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 items-center gap-2.5" aria-label={k.ve_trang_chu}>
           <Logo className="h-7 w-auto transition-transform duration-500 group-hover:scale-105" />
           <span className="font-serif text-xl tracking-tight">{k.ten_site}</span>
@@ -159,8 +160,8 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
                 href={m.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/60 hover:text-fg",
-                  on && "bg-surface-2 text-gold shadow-[inset_0_0_0_1px_rgb(var(--gold)/0.25)] hover:text-gold",
+                  "rounded-full px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg",
+                  on && "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)] hover:text-jade",
                 )}
               >
                 {m.ten}
@@ -168,13 +169,22 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
             );
           })}
         </nav>
-        {ngonNgu === "en" ? (
-          <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
+          {ngonNgu === "en" ? (
             <NutDoiNgonNgu href={banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien} sang="vi"
-              className="rounded-full border border-line px-3 py-1.5 text-sm text-fg-muted hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>
-            <MenuDiDong muc={muc} />
-          </div>
-        ) : <MenuDiDong muc={muc} />}
+              className="rounded-full border border-line bg-surface-2/60 px-3 py-1.5 text-sm text-fg-muted hover:border-jade/50 hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>
+          ) : (
+            <Link
+              href="/nap-sao"
+              className="hidden items-center gap-1.5 rounded-full border border-gold/40 bg-gold/12 px-3 py-1.5 text-xs font-semibold text-gold transition-colors hover:bg-gold/20 sm:inline-flex"
+            >
+              <Star className="size-3.5 fill-gold/30 text-amber-500" aria-hidden />
+              <span>Ví Sao</span>
+            </Link>
+          )}
+          <NutDoiChuDe en={ngonNgu === "en"} />
+          <MenuDiDong muc={muc} />
+        </div>
       </div>
     </header>
   );
@@ -189,11 +199,13 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
   return (
     <nav
       data-thanh-duoi
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line/60 bg-bg/85 backdrop-blur-lg md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1 md:hidden"
       aria-label={k.dieu_huong}
     >
-      <ul className="grid" style={{ gridTemplateColumns: `repeat(${Math.max(tab.length, 1)}, minmax(0, 1fr))` }}>
+      <ul
+        className="glass-chrome grid rounded-full border px-1.5"
+        style={{ gridTemplateColumns: `repeat(${Math.max(tab.length, 1)}, minmax(0, 1fr))` }}
+      >
         {tab.map((m, i) => {
           const on = i === sang;
           const Icon = ICON[m.bieu_tuong] ?? Compass;
@@ -203,11 +215,11 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
                 href={m.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-fg-muted transition-[color,transform] active:scale-95",
-                  on && "text-gold before:absolute before:inset-x-6 before:top-0 before:h-0.5 before:rounded-full before:bg-gold before:shadow-[0_0_12px_rgb(var(--gold)/0.8)]",
+                  "relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-medium text-fg-muted transition-[color,transform] active:scale-95",
+                  on && "text-jade before:absolute before:inset-x-5 before:top-0 before:h-0.5 before:rounded-full before:bg-jade before:shadow-[0_0_10px_rgb(var(--jade)/0.75)]",
                 )}
               >
-                <Icon className={cn("size-5", on && "drop-shadow-[0_0_8px_rgb(var(--gold)/0.6)]")} aria-hidden />
+                <Icon className={cn("size-[1.15rem]", on && "drop-shadow-[0_0_6px_rgb(var(--jade)/0.5)]")} aria-hidden />
                 {m.ten}
               </Link>
             </li>

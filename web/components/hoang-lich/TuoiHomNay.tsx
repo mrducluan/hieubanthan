@@ -19,5 +19,7 @@ export function TuoiHomNay({ iso }: { iso: string }) {
   }, [hoSo, iso]);
   if (hoSo === null) return <p className="text-moon" data-testid="tuoi-goi-y">Hôm nay có xung tuổi bạn không? Nhập ngày sinh ở khung phía trên để xem.</p>;
   if (!t) return null;
-  return <p data-testid="tuoi-hom-nay"><span className="text-fg-muted">Tuổi bạn ({t.can_chi}):</span> <b>{t.quan_he.ten}</b> — {t.quan_he.nghia}.</p>;
+  const ma = t.quan_he.ma ?? "";
+  const mau = ma === "tam_hop" || ma === "luc_hop" ? "text-[rgb(var(--tot-chu))]" : ma === "xung" || ma === "hai" ? "text-[rgb(var(--chuy-chu))]" : ma === "trung" ? "text-gold" : "text-fg";
+  return <p data-testid="tuoi-hom-nay"><span className="text-fg-muted">Tuổi bạn ({t.can_chi}):</span> <b className={mau}>{t.quan_he.ten}</b> — {t.quan_he.nghia}.</p>;
 }

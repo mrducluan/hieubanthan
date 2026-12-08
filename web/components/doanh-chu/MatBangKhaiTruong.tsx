@@ -98,9 +98,9 @@ const KHOANG_NAM: { ten: string; nam: number }[] = [
 
 const NHAN_MUC: Record<Muc, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_y: "Cần lưu ý" };
 const MAU_MUC: Record<Muc, string> = {
-  thuan: "border-jade/40 bg-jade/10 text-jade",
+  thuan: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]",
   can_bang: "border-moon/40 bg-moon/10 text-moon",
-  can_chu_y: "border-[#f0b35c]/45 bg-[#f0b35c]/10 text-[#f0b35c]",
+  can_chu_y: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
 };
 const THU = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
 const QUAN_HE_TUOI: Record<string, string> = { tam_hop: "tam hợp", luc_hop: "lục hợp" };
@@ -309,7 +309,7 @@ export function MatBangKhaiTruong() {
             </div>
           </div>
 
-          {loi && <p role="alert" className="rounded-xl bg-[#f0b35c]/10 px-4 py-2.5 text-sm text-[#f0b35c]">{loi}</p>}
+          {loi && <p role="alert" className="the-chuy rounded-xl border px-4 py-2.5 text-sm font-medium text-[rgb(var(--chuy-chu))]">{loi}</p>}
 
           <button type="button" onClick={() => void xemMatBang()} disabled={dangTinh} data-testid="nut-kiem-tra-mat-bang"
             className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-60">
@@ -337,10 +337,10 @@ export function MatBangKhaiTruong() {
           <p className="rounded-2xl border border-line/80 bg-surface/50 p-4 text-sm leading-relaxed text-fg">{kq.tong_quan}</p>
 
           {mb.canh_bao_kiem_huong && (
-            <div data-testid="canh-bao-kiem-huong" className="flex items-start gap-2.5 rounded-2xl border border-[#f0b35c]/45 bg-[#f0b35c]/10 p-4 text-sm leading-relaxed text-fg">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#f0b35c]" aria-hidden />
+            <div data-testid="canh-bao-kiem-huong" className="the-chuy flex items-start gap-2.5 rounded-2xl border p-4 text-sm leading-relaxed text-fg">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[rgb(var(--chuy-chu))]" aria-hidden />
               <div>
-                <p className="font-semibold text-[#f0b35c]">
+                <p className="font-semibold text-[rgb(var(--chuy-chu))]">
                   {mb.canh_bao_ma === "khong_vong" ? "Hướng nằm sát ranh giới — nên đo lại" : "Hướng lệch khỏi chính giữa (kiêm hướng)"}
                 </p>
                 <p className="mt-0.5 text-fg-muted">{mb.canh_bao_kiem_huong}</p>
@@ -408,8 +408,8 @@ export function MatBangKhaiTruong() {
                       <span>{kv.thuan_loi}</span>
                     </p>
                     <p className="flex items-start gap-1.5 text-fg-muted">
-                      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#f0b35c]" aria-hidden />
-                      <span><b className="text-[#f0b35c]">Nên chú ý:</b> {kv.nen_chu_y}</span>
+                      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[rgb(var(--chuy-chu))]" aria-hidden />
+                      <span><b className="text-[rgb(var(--chuy-chu))]">Nên chú ý:</b> {kv.nen_chu_y}</span>
                     </p>
                   </div>
                   <details className="group mt-3 text-xs"
@@ -447,7 +447,7 @@ export function MatBangKhaiTruong() {
                         </div>
                       )}
                       {luuY.length > 0 && (
-                        <p className="mt-2 text-[11px] text-[#f0b35c]">Lưu ý: {luuY.join("; ")}</p>
+                        <p className="mt-2 text-[11px] font-medium text-[rgb(var(--chuy-chu))]">Lưu ý: {luuY.join("; ")}</p>
                       )}
                       {nd.gio_ky_mon && nd.gio_ky_mon.length > 0 && (
                         <div className="mt-2 text-xs">

@@ -21,9 +21,9 @@ import { maMoiNgay, taoLinkNgay } from "@/components/chia-se/NutChiaSeNgay";
 
 // Mặt sau theo loại lá: biểu tượng + màu nhấn + nền riêng (v3 M4). Chữ loại lấy từ `la.ngan` (lib/la-bai.ts).
 const MAT_SAU: Record<MaLaBai, { icon: LucideIcon; nhan: string; vien: string; nen: string; vong: string }> = {
-  viec: { icon: ListChecks, nhan: "text-jade", vien: "border-jade/60", nen: "bg-[linear-gradient(160deg,#143029_0%,#1a1530_75%)]", vong: "border-jade/50 bg-jade/10" },
-  cau_hoi: { icon: MessageCircleQuestion, nhan: "text-moon", vien: "border-moon/60", nen: "bg-[linear-gradient(160deg,#1d2448_0%,#1a1530_75%)]", vong: "border-moon/50 bg-moon/10" },
-  gio: { icon: Clock, nhan: "text-gold", vien: "border-gold/60", nen: "bg-[linear-gradient(160deg,#2e2412_0%,#1a1530_75%)]", vong: "border-gold/50 bg-gold/10" },
+  viec: { icon: ListChecks, nhan: "text-jade", vien: "border-jade/60", nen: "bg-gradient-to-b from-jade/15 to-surface", vong: "border-jade/50 bg-jade/10" },
+  cau_hoi: { icon: MessageCircleQuestion, nhan: "text-moon", vien: "border-moon/60", nen: "bg-gradient-to-b from-moon/15 to-surface", vong: "border-moon/50 bg-moon/10" },
+  gio: { icon: Clock, nhan: "text-gold", vien: "border-gold/60", nen: "bg-gradient-to-b from-gold/15 to-surface", vong: "border-gold/50 bg-gold/10" },
 };
 // Nhịp lật: vào–ra đều (không "ra êm" như EASE — kiểu đó qua 90° ngay khung hình đầu nên mắt không thấy lá xoay).
 const NHIP_LAT: [number, number, number, number] = [0.45, 0, 0.25, 1];
@@ -102,7 +102,7 @@ export function LaBaiDauNgay({ the, hoSo, tieuDe }: { the: NguyenLieuLaBai; hoSo
             transition={giam ? { duration: 0 } : { duration: 0.55, ease: NHIP_LAT }}>
             <button type="button" onClick={latLa} aria-label="Lật lá bài của hôm nay" disabled={lat} data-testid="la-bai-up"
               className="lat-mat absolute inset-0 grid place-items-center rounded-2xl border border-gold/40 bg-gradient-to-b from-surface-2 to-bg shadow-card transition-colors [transform:translateZ(1px)] hover:border-gold disabled:cursor-default">
-              <span className="flex flex-col items-center gap-2 text-gold/80">
+              <span className="flex flex-col items-center gap-2 text-gold">
                 <Sparkles className="size-8" aria-hidden />
                 <span className="text-xs uppercase tracking-[0.14em]">Lật lá</span>
               </span>

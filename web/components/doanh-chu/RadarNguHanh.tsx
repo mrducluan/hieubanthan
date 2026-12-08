@@ -16,10 +16,10 @@ const MAU_MAC_DINH = {
 
 const MAU_HANH: Record<string, { fill: string; stroke: string; text: string; bg: string }> = {
   Mộc: MAU_MAC_DINH,
-  Hỏa: { fill: "rgba(239, 138, 111, 0.25)", stroke: "rgb(239, 138, 111)", text: "text-[#ef8a6f]", bg: "bg-[#ef8a6f]/15 border-[#ef8a6f]/40" },
-  Thổ: { fill: "rgba(233, 196, 106, 0.25)", stroke: "rgb(233, 196, 106)", text: "text-gold", bg: "bg-gold/15 border-gold/40" },
-  Kim: { fill: "rgba(226, 232, 240, 0.22)", stroke: "rgb(226, 232, 240)", text: "text-fg", bg: "bg-surface-2/80 border-line" },
-  Thủy: { fill: "rgba(185, 167, 255, 0.25)", stroke: "rgb(185, 167, 255)", text: "text-moon", bg: "bg-moon/15 border-moon/40" },
+  Hỏa: { fill: "rgb(var(--cinnabar) / 0.22)", stroke: "rgb(var(--cinnabar))", text: "text-cinnabar", bg: "bg-cinnabar/15 border-cinnabar/40" },
+  Thổ: { fill: "rgb(var(--gold) / 0.22)", stroke: "rgb(var(--gold))", text: "text-gold", bg: "bg-gold/15 border-gold/40" },
+  Kim: { fill: "rgb(var(--fg-faint) / 0.22)", stroke: "var(--hanh-kim, rgb(var(--fg-muted)))", text: "text-fg", bg: "bg-surface-2/80 border-line" },
+  Thủy: { fill: "rgb(var(--moon) / 0.22)", stroke: "rgb(var(--moon))", text: "text-moon", bg: "bg-moon/15 border-moon/40" },
 };
 
 const CX = 180;
@@ -87,8 +87,8 @@ export function RadarNguHanh({
           >
             <defs>
               <radialGradient id="dc-radar-fill" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stopColor="rgb(111, 211, 181)" stopOpacity="0.42" />
-                <stop offset="100%" stopColor="rgb(233, 196, 106)" stopOpacity="0.14" />
+                <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0.14" />
               </radialGradient>
               <filter id="dc-glow" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -241,8 +241,8 @@ export function RadarNguHanh({
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-fg">{canBang.nhan_xet_diem_manh}</p>
             </div>
-            <div className="rounded-2xl border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#f0b35c]">
+            <div className="the-chuy rounded-2xl border p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[rgb(var(--chuy-chu))]">
                 {CHU_DOANH_CHU.radar.hanh_thieu}: {canBang.hanh_thieu}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-fg">{canBang.nhan_xet_lo_hong}</p>

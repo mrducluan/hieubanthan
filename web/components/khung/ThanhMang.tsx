@@ -65,13 +65,13 @@ export function ThanhMang({ dem = {} }: { dem?: Record<string, number> }) {
       data-thanh-mang={t.ma} data-an={an ? "1" : "0"}
       // Bàn phím vào thanh đang ẩn (điện thoại) → hiện lại, không để focus nằm trong vùng vô hình.
       onFocusCapture={() => setAn(false)}
-      className={cn("sticky top-16 z-30 border-b border-line/50 bg-bg/85 backdrop-blur-lg transition-[transform,opacity] duration-200 print:hidden",
+      className={cn("glass-chrome sticky top-16 z-30 border-b transition-[transform,opacity] duration-200 print:hidden",
         an && "pointer-events-none -translate-y-full opacity-0")}
     >
       <nav aria-label={k.cac_muc(en ? t.en : t.ten)} className="container">
         <div ref={cuon} className="-mx-4 flex h-11 items-stretch overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0">
           <Link href={lienKet(t.tru)!} className="mr-1.5 flex shrink-0 items-center gap-2 border-r border-line/60 pr-3 font-serif text-[0.95rem] text-fg">
-            <span aria-hidden className="grid size-5 place-items-center rounded-full bg-gold/15 text-[0.6rem] text-gold">✦</span>
+            <span aria-hidden className="grid size-5 place-items-center rounded-full bg-jade/15 text-[0.6rem] text-jade">✦</span>
             {c(`thanh.${t.ma}.ten`) || (en ? t.en : t.ten)}
           </Link>
           <ul className="flex items-stretch">
@@ -85,10 +85,10 @@ export function ThanhMang({ dem = {} }: { dem?: Record<string, number> }) {
                 <li key={m.ma} className="flex">
                   <Lk href={href} onClick={() => ghi("nav_bar_clicked", { tu: t.ma, den: m.ma, trang: path })} aria-current={on ? (dungTrang(m.duong) ? "page" : "location") : undefined} data-muc={m.ma}
                     className={cn("relative flex shrink-0 items-center whitespace-nowrap px-2.5 text-[0.84rem] text-fg-muted transition-colors hover:text-fg",
-                      "focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold",
+                      "focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-jade",
                       i === 0 && "font-medium text-fg",
-                      on && "text-gold after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gold")}>
-                    {i === 0 && <span aria-hidden className="mr-1.5 size-1.5 rounded-full bg-gold" />}
+                      on && "text-jade after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-jade")}>
+                    {i === 0 && <span aria-hidden className="mr-1.5 size-1.5 rounded-full bg-jade" />}
                     {nhan}
                     {so ? <span className="ml-1.5 text-[0.7rem] tabular-nums text-fg-faint"><span className="sr-only">, </span>{so}<span className="sr-only">{k.trang}</span></span> : null}
                   </Lk>

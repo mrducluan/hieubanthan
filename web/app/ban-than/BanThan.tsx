@@ -94,44 +94,60 @@ export function BanThan() {
           <TheDanhTinh kq={kq} tenHienThi={hoSo.ho_ten} className="h-full"
             chan={<ChiaSeTheHoSo hoSo={hoSo} soDuongDoi={kq.cac_vi_tri[0]?.gia_tri} matSauMo={matSau} onMatSau={() => setMatSau(true)} />} />
           <div className="flex flex-col gap-3" data-testid="ban-than-loi-di">
-            <Link href="/than-so" className="glass group flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-gold/50" data-testid="mo-bai-doc">
-              <span>
-                <span className="flex items-center gap-2 font-serif text-lg"><BookOpen className="size-5 text-gold" aria-hidden /> Bài đọc đầy đủ</span>
-                <span className="mt-1 block text-sm text-fg-muted">Ý nghĩa và kiểm chứng từng số, chân dung bốn mặt, dải đời, biểu đồ ngày sinh, hỏi đáp</span>
+            <Link href="/than-so" className="glass group flex items-center justify-between gap-3 rounded-2xl p-5 hover:border-jade/50" data-testid="mo-bai-doc">
+              <span className="flex items-start gap-3">
+                <span className="the-tot mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border text-[rgb(var(--tot-chu))]" aria-hidden>
+                  <BookOpen className="size-4" />
+                </span>
+                <span>
+                  <span className="block font-serif text-lg font-medium text-fg">Bài đọc đầy đủ</span>
+                  <span className="mt-1 block text-sm text-fg-muted">Ý nghĩa và kiểm chứng từng số, chân dung bốn mặt, dải đời, biểu đồ ngày sinh, hỏi đáp</span>
+                </span>
               </span>
-              <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden />
+              <ArrowRight className="size-5 shrink-0 text-[rgb(var(--tot-chu))] transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <div className="grid flex-1 grid-cols-2 gap-3 [grid-auto-rows:1fr]">
               {[
-                { href: "/hop-doi", Icon: HeartHandshake, ten: "Xem hợp đôi", mo: "Bạn và người ấy hợp nhau ở đâu", noi: true },
-                { href: "/hom-nay", Icon: Sun, ten: "Hôm nay của bạn", mo: "Thẻ ngày và ba lá của riêng bạn" },
-                { href: "/thoi-gian-toi", Icon: CalendarRange, ten: "Thời gian tới", mo: "Ba tháng tới và cả năm của riêng bạn" },
-              ].map(({ href, Icon, ten, mo, noi }) => (
+                { href: "/hop-doi", Icon: HeartHandshake, ten: "Xem hợp đôi", mo: "Bạn và người ấy hợp nhau ở đâu", the: "border-[rgb(var(--chuy)/0.55)] hover:border-cinnabar", icon: "the-chuy text-[rgb(var(--chuy-chu))]" },
+                { href: "/hom-nay", Icon: Sun, ten: "Hôm nay của bạn", mo: "Thẻ ngày và ba lá của riêng bạn", the: "hover:border-gold/50", icon: "border-gold/40 bg-gold/10 text-gold" },
+                { href: "/thoi-gian-toi", Icon: CalendarRange, ten: "Thời gian tới", mo: "Ba tháng tới và cả năm của riêng bạn", the: "hover:border-moon/50", icon: "border-moon/40 bg-moon/10 text-moon" },
+              ].map(({ href, Icon, ten, mo, the, icon }) => (
                 <Link key={href} href={href}
-                  className={`group flex flex-col justify-center rounded-2xl border p-4 transition-colors ${noi ? "border-gold/50 bg-gold/10 hover:border-gold" : "glass hover:border-gold/50"}`}>
-                  <span className="flex items-center gap-2 font-medium text-fg"><Icon className="size-5 shrink-0 text-gold" aria-hidden /> {ten}</span>
-                  <span className="mt-1 text-sm text-fg-muted">{mo}</span>
+                  className={`glass group flex flex-col justify-center rounded-2xl p-4 transition-colors ${the}`}>
+                  <span className="flex items-center gap-2.5 font-medium text-fg">
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-xl border ${icon}`} aria-hidden><Icon className="size-4" /></span>
+                    <span>{ten}</span>
+                  </span>
+                  <span className="mt-2 text-sm text-fg-muted">{mo}</span>
                 </Link>
               ))}
               <button type="button" onClick={() => setSuaMo(true)} data-testid="sua-ho-so"
-                className="glass flex flex-col justify-center rounded-2xl p-4 text-left transition-colors hover:border-gold/50">
-                <span className="flex items-center gap-2 font-medium text-fg"><Pencil className="size-5 shrink-0 text-gold" aria-hidden /> Sửa hồ sơ</span>
-                <span className="mt-1 text-sm text-fg-muted">Tên, ngày giờ sinh, nơi sinh</span>
+                className="glass flex flex-col justify-center rounded-2xl p-4 text-left transition-colors hover:border-jade/50">
+                <span className="flex items-center gap-2.5 font-medium text-fg">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-jade/35 bg-jade/10 text-jade" aria-hidden><Pencil className="size-4" /></span>
+                  <span>Sửa hồ sơ</span>
+                </span>
+                <span className="mt-2 text-sm text-fg-muted">Tên, ngày giờ sinh, nơi sinh</span>
               </button>
-              {/* GD-MENU: hồ sơ gia đình "Nhà Tôi" — hàng riêng, viền vàng, hiện số người đã thêm (đọc kho trên máy). */}
+              {/* GD-MENU: hồ sơ gia đình "Nhà Tôi" — hàng riêng kính nổi, hiện số người đã thêm (đọc kho trên máy). */}
               <Link href="/gia-dinh" data-testid="loi-gia-dinh" onClick={() => ghi("cross_cta_clicked", { tu: "ban_than", den: "gia_dinh", ca_nhan: 1 })}
-                className="group col-span-2 flex items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-4 transition-colors hover:border-gold">
-                <span>
-                  <span className="flex flex-wrap items-center gap-2 font-medium text-fg"><Users className="size-5 shrink-0 text-gold" aria-hidden /> Nhà Tôi
-                    <span className="rounded-full border border-gold/40 px-2 py-0.5 text-xs font-normal text-fg-muted" data-testid="loi-gia-dinh-so">
-                      {giaDinh?.length ? `Đã có ${giaDinh.length} người` : "Thêm người nhà"}
+                className="glass group col-span-2 flex items-center justify-between gap-3 rounded-2xl border-[rgb(var(--tot)/0.6)] p-4 transition-colors hover:border-jade">
+                <span className="flex items-start gap-3">
+                  <span className="the-tot mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border text-[rgb(var(--tot-chu))]" aria-hidden>
+                    <Users className="size-4" />
+                  </span>
+                  <span>
+                    <span className="flex flex-wrap items-center gap-2 font-medium text-fg">Nhà Tôi
+                      <span className="the-tot rounded-full border px-2.5 py-0.5 text-xs font-semibold text-[rgb(var(--tot-chu))]" data-testid="loi-gia-dinh-so">
+                        {giaDinh?.length ? `Đã có ${giaDinh.length} người` : "Thêm người nhà"}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-sm text-fg-muted">
+                      {giaDinh?.length ? "Năm nay cả nhà cần để ý gì, tuổi ai hợp ai, năm năm tới của nhà" : "Chỉ cần năm sinh: năm nay cả nhà cần để ý gì, tuổi ai hợp ai"}
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm text-fg-muted">
-                    {giaDinh?.length ? "Năm nay cả nhà cần để ý gì, tuổi ai hợp ai, năm năm tới của nhà" : "Chỉ cần năm sinh: năm nay cả nhà cần để ý gì, tuổi ai hợp ai"}
-                  </span>
                 </span>
-                <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden />
+                <ArrowRight className="size-5 shrink-0 text-[rgb(var(--tot-chu))] transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </div>
             {/* Trục 2 UX: một dòng huy hiệu gần đầu trang (mục đầy đủ ở cuối trang). KV-THANG: hạng hội viên (riêng tư) cạnh đó. */}
@@ -156,10 +172,13 @@ export function BanThan() {
         {/* Tháng này + năm này (kèm hợp để / để ý) một lần ở NhipHienTai; NhipCaNhan gọn chỉ thêm tháng tới, năm tới. */}
         <NhipHienTai kq={kq} />
         <NhipCaNhan hoSo={hoSo} gon className="mt-4" />
-        <Link href="/hom-nay" className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/5 px-5 py-4 hover:border-gold"
+        <Link href="/hom-nay" className="glass mt-3 flex items-center justify-between gap-3 rounded-2xl border-gold/40 px-5 py-4 hover:border-gold"
           data-testid="lien-ket-hom-nay">
-          <span><span className="block font-medium text-fg">Hôm nay của bạn</span>
-            <span className="text-sm text-fg-muted">Ngày cá nhân, âm lịch, giờ tốt và điều bạn định làm hôm nay — mỗi ngày một thẻ mới</span></span>
+          <span className="flex items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-gold/40 bg-gold/10 text-gold" aria-hidden><Sun className="size-4" /></span>
+            <span><span className="block font-medium text-fg">Hôm nay của bạn</span>
+              <span className="text-sm text-fg-muted">Ngày cá nhân, âm lịch, giờ tốt và điều bạn định làm hôm nay — mỗi ngày một thẻ mới</span></span>
+          </span>
           <ArrowRight className="size-5 shrink-0 text-gold" aria-hidden />
         </Link>
       </section>

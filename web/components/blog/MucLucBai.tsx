@@ -159,8 +159,8 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
     <div ref={goc} className="sticky top-16 z-30 -mx-4 mt-6 sm:mx-0 lg:hidden" data-testid="muc-luc-gon" data-mo={mo ? "1" : "0"} data-tien-do={tienDo}>
       <button type="button" onClick={() => setMo((x) => !x)} aria-expanded={mo} aria-controls="muc-luc-gon-bang"
         aria-label={`Mục lục — đang đọc: ${ten}, đã đọc ${tienDo}%`}
-        className={cn("relative flex h-12 w-full items-center gap-2.5 border-y px-4 text-left backdrop-blur-lg transition-[background-color,border-color,border-radius] duration-200 sm:rounded-xl sm:border",
-          dinh || mo ? "border-line/70 bg-bg/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)]" : "border-line/50 bg-surface/50")}>
+        className={cn("relative flex h-12 w-full items-center gap-2.5 border-y px-4 text-left transition-[background-color,border-color,border-radius] duration-200 sm:rounded-xl sm:border",
+          dinh || mo ? "glass-chrome" : "border-line/50 bg-surface/50 backdrop-blur-lg")}>
         <ListTree className="size-[1.125rem] shrink-0 text-gold" aria-hidden />
         <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-medium text-fg" data-testid="muc-luc-gon-ten">
           <span key={ten} className="inline animate-[muc-hien_220ms_ease-out] motion-reduce:animate-none">{ten}</span>
@@ -175,7 +175,7 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
       </button>
 
       <div id="muc-luc-gon-bang" role="region" aria-label="Mục lục bài viết" hidden={!mo}
-        className="absolute inset-x-0 top-full origin-top border-b border-line/70 bg-bg/95 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.75)] backdrop-blur-xl animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none sm:mt-1.5 sm:rounded-xl sm:border">
+        className="glass-chrome absolute inset-x-0 top-full origin-top border-b animate-[muc-mo_180ms_ease-out] motion-reduce:animate-none sm:mt-1.5 sm:rounded-xl sm:border">
         <div className="flex items-center justify-between px-4 pb-1 pt-3 text-xs text-fg-faint">
           <span>{muc.length} mục{conPhut ? ` · còn ~${conPhut} phút` : ""}</span>
           <button type="button" onClick={() => { setMo(false); window.scrollTo({ top: 0, behavior: giamChuyenDong() ? "auto" : "smooth" }); }}
@@ -195,7 +195,7 @@ function ThanhMucLucGon({ muc, tieuDe, hoatDong, tienDo, chuaToi: dauMuc, phut }
                     dang && "bg-gold/10 font-medium text-gold")}>
                   {m.cap !== 3 && (
                     <span aria-hidden className={cn("grid size-5 shrink-0 place-items-center rounded-full border font-mono text-[0.625rem] tabular-nums",
-                      dang ? "border-gold bg-gold text-bg" : !dauMuc && i < viTri ? "border-gold/60 text-gold/80" : "border-line text-fg-faint")}>
+                      dang ? "border-gold bg-gold text-[rgb(var(--gold-fg))]" : !dauMuc && i < viTri ? "border-gold/60 text-gold" : "border-line text-fg-faint")}>
                       {muc.slice(0, i + 1).filter((x) => x.cap !== 3).length}
                     </span>
                   )}

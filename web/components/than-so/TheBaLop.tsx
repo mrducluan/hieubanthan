@@ -19,9 +19,9 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
   const d = useDuong();
   const ten = en ? (TEN_VI_TRI[vt.vi_tri] ? c(`vi_tri.${vt.vi_tri}`) : vt.ten) : TEN_VI_TRI[vt.vi_tri] ?? vt.ten;
   return (
-    <article className="glass rounded-2xl p-5" data-testid={`the-${vt.vi_tri}`} aria-label={c("the.aria", { ten, so: String(vt.gia_tri) })}>
+    <article className="glass-read rounded-2xl p-5" data-testid={`the-${vt.vi_tri}`} aria-label={c("the.aria", { ten, so: String(vt.gia_tri) })}>
       <header className="flex items-start gap-4">
-        <span className="font-serif text-5xl leading-none text-gold" data-testid="gia-tri">{vt.gia_tri}</span>
+        <span className="chu-sao font-serif text-5xl font-semibold leading-none" data-testid="gia-tri">{vt.gia_tri}</span>
         <div className="min-w-0 flex-1">
           <p className="eyebrow">{ten}</p>
           {vt.nghia && <h3 className="mt-0.5 text-xl leading-snug">{vt.nghia.tu_khoa}</h3>}
@@ -33,7 +33,7 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
         <KhoiLop loai="giai" className="mt-4">
           {/* Hướng lớn của số (kho chân dung) thay câu lặp lại tiêu đề. */}
           {vt.kiem_chung?.huong_lon && <p>{vt.kiem_chung.huong_lon}</p>}
-          <p className={vt.kiem_chung?.huong_lon ? "mt-2" : undefined}><span className="font-semibold text-cinnabar">{c("the.mat_toi")}</span> {vt.nghia.mat_toi}.</p>
+          <p className={vt.kiem_chung?.huong_lon ? "mt-2" : undefined}><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("the.mat_toi")}</span> {vt.nghia.mat_toi}.</p>
           <p className="mt-2 text-xs text-fg-faint">{c("the.nguon", { nguon: vt.nghia.trich_nguon })}</p>
           <Link href={en ? d("/than-so/y-nghia-so", `/${vt.gia_tri}`) : `/than-so/y-nghia-so/so-${vt.gia_tri}`} className="mt-2 inline-block text-xs text-gold hover:underline">{c("the.doc_them", { so: String(vt.gia_tri) })}</Link>
         </KhoiLop>
@@ -57,7 +57,7 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
                     {ct.so_hang.map((x, i) => (
                       <li key={i} className="flex min-w-[1.9rem] flex-col items-center rounded-md bg-surface-2 px-1.5 py-1 text-xs">
                         <span className="text-fg-faint">{x.ky_tu}</span>
-                        <span className="font-semibold text-jade">{x.so}</span>
+                        <span className="font-semibold text-[rgb(var(--tot-chu))]">{x.so}</span>
                       </li>
                     ))}
                   </ul>

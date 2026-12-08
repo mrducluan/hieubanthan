@@ -64,8 +64,10 @@ export default async function TrangChu() {
           TC-HOOK2 (2026-10-29): cột trái rộng cố định (form không bị kéo giãn), lời dẫn ngắn, hai chip dời xuống dưới
           hình → hai cột cao gần bằng nhau, hết khoảng trống trên/dưới vòng số; nút "Đồng ý và xem kết quả" vẫn lọt màn
           đầu 1440×900 và 390×844. */}
-      <section className="relative grid items-center gap-8 md:pt-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-10 lg:pt-0 xl:gap-14 xl:grid-cols-[minmax(0,33rem)_minmax(0,1fr)]" data-testid="hero">
-        <div>
+      <section className="relative grid items-center gap-8 rounded-3xl p-4 sm:p-6 md:pt-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-10 lg:p-8 xl:gap-14 xl:grid-cols-[minmax(0,33rem)_minmax(0,1fr)]" data-testid="hero">
+        {/* UI-V2: nền sao chỉ giữ rất nhẹ ở vùng Hero trang chủ Dark Mode (tắt ở Light Mode). */}
+        <div className="star-field-hero" aria-hidden />
+        <div className="relative z-10">
           <p className="eyebrow flex items-center gap-2 !text-xs !tracking-[0.1em] !text-fg-muted sm:!tracking-[0.18em]"><Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden /> {c("dau.nhan_tren")}</p>
           <h1 className={`mt-3 leading-[1.08] sm:mt-4 lg:mt-3 ${layCo(CO_TRANG_CHU.h1, c("co.h1"))}`}>
             {nd.dau.h1 && nd.dau.h1 !== H1_MAC_DINH
@@ -79,8 +81,8 @@ export default async function TrangChu() {
           <LoiDanCms nd={nd} className="mt-3 text-base leading-snug text-fg-muted sm:mt-4 sm:text-lg sm:leading-normal lg:mt-3" lopNhan="text-gold" />
           <div className="mt-5 sm:mt-6 lg:mt-5"><CuaVao /></div>
         </div>
-        <div className="relative flex flex-col items-center">
-          <div className="pointer-events-none absolute inset-[8%] rounded-full bg-gold/10 blur-3xl" aria-hidden />
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="pointer-events-none absolute inset-[8%] rounded-full bg-jade/12 blur-3xl" aria-hidden />
           <AnhCmsHoac anh={nd.hinh["hero.hinh"]} uuTien className="relative aspect-square h-auto w-full max-w-[19rem] object-contain sm:max-w-[24rem] lg:max-w-[34rem]">
             {/* SVG: vòng sao ngoài chỉ chiếm ~87% khung → phóng nhẹ bằng transform ở xl (không xô bố cục). */}
             <HinhBauTroi className="relative mx-auto max-w-[19rem] sm:max-w-[24rem] lg:max-w-[34rem] lg:scale-[1.04] xl:scale-[1.15]" />
@@ -110,15 +112,15 @@ export default async function TrangChu() {
 
       <section aria-labelledby="kham-pha" className="hien-dan">
         <TieuDeMuc id="kham-pha" nho={c("mang.nho")} lon={c("mang.lon")} mo_ta={c("mang.mo_ta")} />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-3">
           {MANG.map(({ href, khoa, kieu }) => (
-            <Link key={href} href={href} className="glass group flex flex-col rounded-2xl p-4 hover:border-gold/50 sm:p-5">
+            <Link key={href} href={href} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
               <AnhCmsHoac anh={nd.hinh[`mang.${khoa}`]} co="nho" className="h-14 w-auto self-start object-contain sm:h-16">
                 <HinhMang kieu={kieu} className="h-14 self-start origin-left transition-transform duration-300 group-hover:scale-105 sm:h-16" />
               </AnhCmsHoac>
               <p className="mt-3 font-serif text-lg sm:mt-4 sm:text-xl">{c(`mang.${khoa}_ten`)}</p>
               <p className="mt-1 text-sm text-fg-muted">{c(`mang.${khoa}_mo`)}</p>
-              <span className="mt-auto block pt-4"><ArrowRight className="size-4 text-fg-faint transition-transform group-hover:translate-x-1 group-hover:text-gold" aria-hidden /></span>
+              <span className="mt-auto block pt-4"><ArrowRight className="size-4 text-fg-faint transition-transform group-hover:translate-x-1 group-hover:text-jade" aria-hidden /></span>
             </Link>
           ))}
         </div>
@@ -147,16 +149,16 @@ export default async function TrangChu() {
       {/* Bài đọc ghép nhiều mảng (CD-1 chân dung, NAM-2 thời gian tới, NAM-1 theo năm). */}
       <section aria-labelledby="doc-ghep" className="hien-dan" data-testid="khoi-doc-ghep">
         <TieuDeMuc id="doc-ghep" nho={c("ghep.nho")} lon={c("ghep.lon")} mo_ta={c("ghep.mo_ta")} />
-        <ul className="grid gap-3 md:grid-cols-3">
+        <ul className="grid gap-3.5 md:grid-cols-3">
           {DS_GHEP.map(({ khoa, href }) => { const Icon = ICON_GHEP[khoa] ?? Layers; return (
             <li key={href}>
-              <Link href={href} className="glass group flex h-full items-start gap-3 rounded-2xl p-4 hover:border-gold/50 sm:p-5">
-                <Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
+              <Link href={href} className="glass group flex h-full items-start gap-3 rounded-3xl p-4 hover:border-jade/55 sm:p-5">
+                <Icon className="mt-0.5 size-5 shrink-0 text-jade" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-lg">{c(`ghep.${khoa}_ten`)}</span>
                   <span className="mt-1 block text-sm text-fg-muted">{c(`ghep.${khoa}_mo`)}</span>
                 </span>
-                <ArrowRight className="mt-1 size-4 shrink-0 text-fg-faint transition-transform group-hover:translate-x-1 group-hover:text-gold" aria-hidden />
+                <ArrowRight className="mt-1 size-4 shrink-0 text-fg-faint transition-transform group-hover:translate-x-1 group-hover:text-jade" aria-hidden />
               </Link>
             </li>
           ); })}

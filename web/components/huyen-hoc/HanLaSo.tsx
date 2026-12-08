@@ -15,7 +15,7 @@ const tenNganCung = (s: string) => s.replace(/ Palace$/, "");
 
 export const MAU_HOA_HAN: Record<MaHoa, string> = {
   loc: "border-jade/60 text-jade", quyen: "border-cinnabar/60 text-cinnabar",
-  khoa: "border-[rgb(126_172_255)]/60 text-[rgb(126_172_255)]", ky: "border-[#d9973a]/70 text-[#d9973a]",
+  khoa: "border-moon/60 text-[var(--hanh-thuy)]", ky: "border-gold/70 text-gold",
 };
 
 export function DongHoaHan({ vh, lop, namXem }: { vh: VanHanOutputT | null | undefined; lop: { dai_han: boolean; luu_nien: boolean }; namXem: number }) {
@@ -82,7 +82,7 @@ export function DaiHanNhay({ ls, vh, namXem, tieuDe, onNhay, dangDi }: {
         <ol className="flex min-w-max gap-1.5 lg:min-w-0">
           {dongHan && (
             <li className="lg:flex-1" data-testid="dong-han" aria-current="true">
-              <span className="flex min-h-11 w-[5.25rem] flex-col items-center justify-center rounded-xl border border-[rgb(126_172_255)] bg-[rgb(126_172_255)]/15 px-1.5 py-1.5 text-center text-fg lg:w-full">
+              <span className="flex min-h-11 w-[5.25rem] flex-col items-center justify-center rounded-xl border border-moon bg-moon/15 px-1.5 py-1.5 text-center text-fg lg:w-full">
                 <span className="text-sm font-semibold">{t("han.dong_han")}</span>
                 <span className="text-[0.7rem] leading-tight tabular-nums">{t("han.tuoi", { tu: String(dongHan.tu_tuoi), den: String(dongHan.den_tuoi) })}</span>
               </span>
@@ -97,7 +97,7 @@ export function DaiHanNhay({ ls, vh, namXem, tieuDe, onNhay, dangDi }: {
                   aria-label={t("han.aria", { tu: String(c.dai_han.tu_tuoi), den: String(c.dai_han.den_tuoi), cung: ten("cung", c.ten), nam: String(tuNam) })}
                   onClick={() => onNhay(dangDi && dangDi.chi === c.chi ? dangDi.nam : tuNam)}
                   className={cn("flex min-h-11 w-[5.25rem] flex-col items-center justify-center rounded-xl border px-1.5 py-1.5 text-center transition-colors lg:w-full",
-                    laDang ? "border-[rgb(126_172_255)] bg-[rgb(126_172_255)]/15 text-fg" : "border-line/70 text-fg-muted hover:border-line hover:text-fg")}>
+                    laDang ? "border-moon bg-moon/15 text-fg" : "border-line/70 text-fg-muted hover:border-line hover:text-fg")}>
                   <span className="text-sm font-semibold tabular-nums">{c.dai_han.tu_tuoi}–{c.dai_han.den_tuoi}</span>
                   <span className="max-w-full truncate text-[0.7rem] leading-tight">{tenNganCung(ten("cung", c.ten))}</span>
                   <span className="text-[0.65rem] tabular-nums text-fg-faint">{c.dai_han.tu_nam}</span>

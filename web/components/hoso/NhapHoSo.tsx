@@ -268,7 +268,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
           <div role="radiogroup" aria-label={g("hs.loai_lich")} className="flex rounded-full border border-line p-0.5 text-xs">
             {(["duong", "am"] as const).map((l) => (
               <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)}
-                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "bg-gold text-bg" : "text-fg-muted hover:text-fg")}>
+                className={cn("vung-cham rounded-full px-3 py-1.5 font-medium transition-all", lich === l ? "btn-primary-v2" : "text-fg-muted hover:text-fg")}>
                 {l === "duong" ? g("hs.duong_lich") : g("hs.am_lich")}
               </button>
             ))}
@@ -280,12 +280,12 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
             <span>{g("hs.ngay")}</span><span>{g("hs.thang")}</span><span>{g("hs.nam")}</span>
           </div>
         )}
-        <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
-          <Input aria-label={g("hs.ngay")} name="ngay-sinh-ngay" autoComplete={lich === "duong" ? "bday-day" : "off"} inputMode="numeric" placeholder={g("hs.ngay")} value={ngay} className="text-center"
+        <div className="grid grid-cols-[1fr_1fr_1.35fr] gap-2">
+          <Input aria-label={g("hs.ngay")} name="ngay-sinh-ngay" autoComplete={lich === "duong" ? "bday-day" : "off"} inputMode="numeric" placeholder={g("hs.ngay")} value={ngay} className="px-2 text-center sm:px-3"
             onChange={(e) => { const v = chiSo(e.target.value, 2); setNgay(v); if (v.length === 2) thangRef.current?.focus(); }} />
-          <Input ref={thangRef} aria-label={g("hs.thang")} name="ngay-sinh-thang" autoComplete={lich === "duong" ? "bday-month" : "off"} inputMode="numeric" placeholder={g("hs.thang")} value={thang} className="text-center"
+          <Input ref={thangRef} aria-label={g("hs.thang")} name="ngay-sinh-thang" autoComplete={lich === "duong" ? "bday-month" : "off"} inputMode="numeric" placeholder={g("hs.thang")} value={thang} className="px-2 text-center sm:px-3"
             onChange={(e) => { const v = chiSo(e.target.value, 2); setThang(v); if (v.length === 2) namRef.current?.focus(); }} />
-          <Input ref={namRef} aria-label={g("hs.nam")} name="ngay-sinh-nam" autoComplete={lich === "duong" ? "bday-year" : "off"} inputMode="numeric" placeholder={g("hs.nam")} value={nam} className="text-center"
+          <Input ref={namRef} aria-label={g("hs.nam")} name="ngay-sinh-nam" autoComplete={lich === "duong" ? "bday-year" : "off"} inputMode="numeric" placeholder={g("hs.nam")} value={nam} className="px-2 text-center sm:px-3"
             onChange={(e) => setNam(chiSo(e.target.value, 4))} />
         </div>
         {lich === "am" && (

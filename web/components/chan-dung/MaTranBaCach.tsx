@@ -51,9 +51,9 @@ export function MaTranBaCach({ mt, thieu, className }: { mt: MaTran; thieu: stri
                 ))}
                 <td className="block pt-1.5 text-xs sm:table-cell sm:px-3 sm:py-2.5 sm:align-middle">
                   {d.dong_thuan === "cung" ? (
-                    <span className="inline-flex items-center gap-1 text-jade"><Check className="size-3.5" aria-hidden /> {en ? t("mt.cung_thay", { so: String(d.so_mon) }) : <>{d.so_mon} cách cùng thấy</>}</span>
+                    <span className="the-tot inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold text-[rgb(var(--tot-chu))]"><Check className="size-3.5" aria-hidden /> {en ? t("mt.cung_thay", { so: String(d.so_mon) }) : <>{d.so_mon} cách cùng thấy</>}</span>
                   ) : d.dong_thuan === "khac" ? (
-                    <span className="inline-flex items-center gap-1 text-fg-muted"><Scale className="size-3.5" aria-hidden /> {t("mt.khac")}</span>
+                    <span className="the-chuy inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold text-[rgb(var(--chuy-chu))]"><Scale className="size-3.5" aria-hidden /> {t("mt.khac")}</span>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-fg-faint"><CircleDashed className="size-3.5" aria-hidden /> {t("mt.thieu")}</span>
                   )}

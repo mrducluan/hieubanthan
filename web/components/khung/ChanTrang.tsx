@@ -44,7 +44,7 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
   const camKet = chu?.camKet ?? CAM_KET_CHAN_TRANG;
   const nam = new Date().getFullYear();
   return (
-    <footer className="vach-sang mt-8 border-t border-line/60 bg-surface/30 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10" data-testid="chan-trang">
+    <footer className="vach-sang mt-10 border-t border-line/60 bg-surface/55 pb-[calc(5.5rem+env(safe-area-inset-bottom))] backdrop-blur-md md:pb-10" data-testid="chan-trang">
       <div className="container grid gap-10 pt-10 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <Link href={en ? "/en" : "/"} className="inline-flex items-center gap-2.5" aria-label={k.ve_trang_chu}>

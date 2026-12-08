@@ -94,7 +94,7 @@ function Than({ t, cauHoi, moDun, dang, daHoi, hoi, maMoi }: Props) {
       {!t.loi && t.goNutDoiSong && <HopGoNutDoiSong gn={t.goNutDoiSong} moDun={moDun} />}
       {!hd.en && !t.loi && !t.luanHoi && t.doiSongLienKet && <LienKetDoiSongChat lk={t.doiSongLienKet} moDun={moDun} />}
       {!hd.en && !t.loi && !t.dacBiet && t.saoHanNgan && /^\/xem-sao-han\/\d{4}$/.test(t.saoHanNgan.duong) && (
-        <p className="rounded-xl border border-line/60 bg-surface/30 px-3 py-2 text-xs leading-relaxed text-fg-muted" data-testid="hoi-sao-han-ngan">
+        <p className="rounded-xl border border-line/60 bg-surface-2/60 px-3 py-2 text-xs leading-relaxed text-fg-muted" data-testid="hoi-sao-han-ngan">
           {t.saoHanNgan.loi}{" "}
           <Link href={t.saoHanNgan.duong} onClick={() => ghi("cross_cta_clicked", { tu: "hoi_van_han", den: "xem_sao_han" })}
             className="font-medium text-gold underline underline-offset-4 hover:text-fg">{t.saoHanNgan.ten}</Link>
@@ -166,7 +166,7 @@ function HopLuanHoiChat({ lh, moDun }: { lh: LuanHoiChat; moDun: string }) {
   const tyLe = useTyLe(lh.khoa ? [] : [lh.ma_mau]);
   if (lh.khoa) {
     return (
-      <div className="rounded-2xl border border-gold/40 bg-surface-2/50 p-4" data-testid="hoi-luan-hoi-khoa" data-ma={lh.ma}>
+      <div className="glass-read rounded-2xl border-gold/40 p-4" data-testid="hoi-luan-hoi-khoa" data-ma={lh.ma}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold">
             <LockKeyhole className="size-3.5 shrink-0" aria-hidden />
@@ -189,7 +189,7 @@ function HopLuanHoiChat({ lh, moDun }: { lh: LuanHoiChat; moDun: string }) {
     );
   }
   return (
-    <div className="rounded-2xl border border-gold/40 bg-surface-2/50 p-4" data-testid="hoi-luan-hoi" data-ma={lh.ma} data-nhan={lh.nhan}>
+    <div className="glass-read rounded-2xl border-gold/40 p-4" data-testid="hoi-luan-hoi" data-ma={lh.ma} data-nhan={lh.nhan}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-gold">{hd.c("lh.tieu_de")}</span>
         <span data-muc={lh.sac} className="chip-muc inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium">
@@ -225,7 +225,7 @@ function LienKetDoiSongChat({ lk, moDun }: { lk: DoiSongLienKetChat; moDun: stri
   const tyLe = useTyLe(lk.khoa ? [] : [lk.ma_mau]);
   if (lk.khoa) {
     return (
-      <div className="rounded-2xl border border-line/70 bg-surface/30 p-3.5" data-testid="hoi-doi-song-lien-ket-khoa">
+      <div className="rounded-2xl border border-line/70 bg-surface-2/60 p-3.5" data-testid="hoi-doi-song-lien-ket-khoa">
         <button type="button" onClick={() => nhayChuongBaoCao(moDun, lk.chuong)} data-testid="hoi-doi-song-mo-chuong"
           className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-gold underline-offset-4 hover:underline">
           <LockKeyhole className="size-3.5 shrink-0" aria-hidden />
@@ -236,7 +236,7 @@ function LienKetDoiSongChat({ lk, moDun }: { lk: DoiSongLienKetChat; moDun: stri
     );
   }
   return (
-    <div className="rounded-2xl border border-line/70 bg-surface/30 p-3.5" data-testid="hoi-doi-song-lien-ket">
+    <div className="rounded-2xl border border-line/70 bg-surface-2/60 p-3.5" data-testid="hoi-doi-song-lien-ket">
       {lk.tieu_de_hop && (
         <>
           <p className="mb-2 text-sm font-medium text-fg">{lk.tieu_de_hop}</p>
@@ -263,7 +263,7 @@ function HopGoNutDoiSong({ gn, moDun }: { gn: GoNutDoiSongChat; moDun: string })
       <p className="text-xs font-semibold uppercase tracking-wider text-jade">{hd.c("gn.nhan")}</p>
       <p className="mt-1 font-serif text-lg text-fg">{gn.tieu_de}</p>
       {gn.du_kien_la_so && (
-        <p className="mt-1.5 rounded-xl border border-jade/30 bg-bg/50 px-3 py-2 text-xs font-medium leading-relaxed text-fg" data-testid="hoi-go-nut-du-kien">
+        <p className="mt-1.5 rounded-xl border border-jade/30 bg-surface/80 px-3 py-2 text-xs font-medium leading-relaxed text-fg" data-testid="hoi-go-nut-du-kien">
           {gn.du_kien_la_so}
         </p>
       )}

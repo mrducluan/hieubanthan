@@ -61,15 +61,17 @@ export function ChiaSeTheHoSo({ hoSo, soDuongDoi, onMatSau, matSauMo = false }: 
   // Thẻ hai mặt: mặt này là bốn con số; mặt sau là "5 mảnh ghép" (mỗi môn một mảnh) — cùng một người, hai cách khoe.
   const matSau = onMatSau && (
     <button type="button" onClick={() => { ghi("chart_interacted", { kind: "the_mat_sau" }); onMatSau(); }} aria-expanded={matSauMo} data-testid="the-mat-sau"
-      className="vung-cham inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-moon/40 px-3 py-2 text-sm text-moon transition-colors hover:border-moon hover:text-fg">
+      className="glass vung-cham inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border-moon/40 px-3 py-2 text-sm font-medium text-moon transition-colors hover:border-moon hover:text-fg">
       <Layers className="size-4" aria-hidden /> {matSauMo ? "Thẻ 5 mảnh ghép đang mở bên dưới" : "Mặt sau: thẻ 5 mảnh ghép làm nên tôi"}
     </button>
   );
   if (!da || !link) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" data-testid="chia-se-the-ho-so">
-        <p className="min-w-0 flex-1 text-xs text-fg-faint">Thẻ chỉ có tên và bốn con số — không có ngày sinh.</p>
-        <NutRuBan nhan={dang ? "Đang tạo…" : CTA_CHIA_SE.card.nhan} nho dang={dang} onClick={() => void tao()} testId="nut-chia-se-the" />
+      <div className="flex flex-col gap-3" data-testid="chia-se-the-ho-so">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <p className="min-w-0 flex-1 text-xs leading-snug text-fg-faint">Thẻ chỉ có tên và bốn con số — không có ngày sinh.</p>
+          <NutRuBan nhan={dang ? "Đang tạo…" : CTA_CHIA_SE.card.nhan} nho dang={dang} onClick={() => void tao()} testId="nut-chia-se-the" className="shrink-0" />
+        </div>
         {loi && <p role="alert" className="w-full text-sm text-cinnabar">{loi}</p>}
         {matSau}
       </div>

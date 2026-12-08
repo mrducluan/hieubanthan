@@ -105,9 +105,9 @@ interface QueNgay {
   y_chinh: string | null; loi_khuyen: string | null; cau_tu_soi: string | null; duong: string | null; cach_khoi: string;
 }
 const DANH_GIA_VIEC: Record<HoangLichHomNay["viec"][number]["danh_gia"], { chu: string; lop: string; khoa: "yd.hl_tot" | "yd.hl_binh" | "yd.hl_tranh" }> = {
-  tot: { chu: "Sách lịch ghi nên", lop: "text-jade", khoa: "yd.hl_tot" },
+  tot: { chu: "Sách lịch ghi nên", lop: "text-[rgb(var(--tot-chu))]", khoa: "yd.hl_tot" },
   binh: { chu: "Sách lịch không ghi riêng", lop: "text-fg-muted", khoa: "yd.hl_binh" },
-  tranh: { chu: "Sách lịch khuyên chọn ngày khác", lop: "text-moon", khoa: "yd.hl_tranh" },
+  tranh: { chu: "Sách lịch khuyên chọn ngày khác", lop: "text-[rgb(var(--chuy-chu))]", khoa: "yd.hl_tranh" },
 };
 const dmy = (iso: string) => iso.split("-").reverse().join("/");
 
@@ -115,9 +115,9 @@ interface YDinhKq { ma: string; ten: string; bieu_tuong: string; nhip: "thuan" |
 
 const ICON: Record<string, LucideIcon> = { Briefcase, Handshake, BookOpen, Heart, Home, Wallet, Dumbbell, Rocket, Plane, Coffee, Palette };
 const NHIP: Record<YDinhKq["nhip"], { chu: string; lop: string }> = {
-  thuan: { chu: "Thuận nhịp hôm nay", lop: "border-jade/40 bg-jade/[0.06] text-jade" },
-  trung_tinh: { chu: "Bình thường", lop: "border-gold/40 bg-gold/[0.06] text-gold" },
-  can_nhac: { chu: "Nên làm theo cách khác", lop: "border-moon/40 bg-moon/[0.06] text-moon" },
+  thuan: { chu: "Thuận nhịp hôm nay", lop: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" },
+  trung_tinh: { chu: "Bình thường", lop: "border-line bg-surface text-fg-muted" },
+  can_nhac: { chu: "Nên làm theo cách khác", lop: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]" },
 };
 const KHOA_NHIP = { thuan: "yd.thuan", trung_tinh: "yd.trung_tinh", can_nhac: "yd.can_nhac" } as const;
 const TOI_DA_Y_DINH = 3;
@@ -286,16 +286,16 @@ export function HomNay() {
           {the.hoang_lich && (
             <div className="flex flex-wrap items-center gap-2" data-testid="chip-hom-nay">
               <button type="button" aria-expanded={moGio} aria-controls="gio-hoang-dao" onClick={() => setMoGio((v) => !v)} data-testid="chip-gio"
-                className={`vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8125rem] transition-colors ${moGio || sapToi ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:border-gold/60 hover:text-fg"}`}>
+                className={`vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8125rem] font-medium transition-colors ${moGio || sapToi ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" : "border-line bg-surface text-fg-muted hover:border-jade/50 hover:text-fg"}`}>
                 <Clock className="size-4" aria-hidden />
                 {sapToi ? <>{sapToi.dang ? h("gio.dang") : h("gio.sap")}: <b className="font-semibold">{ten("chi", sapToi.gio.chi)}</b> {sapToi.gio.khung}</> : h("gio.hoang_dao")}
               </button>
               {the.que_ngay && (
-                <a href="#que-ngay" className="vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-[0.8125rem] text-fg-muted transition-colors hover:border-gold/60 hover:text-fg">
+                <a href="#que-ngay" className="vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-[0.8125rem] text-fg-muted transition-colors hover:border-gold/60 hover:text-fg">
                   <Hexagon className="size-4" aria-hidden />{en ? h("que_chip", { ten: ten("que_ten", the.que_ngay.ten) }) : <>Quẻ ngày: {the.que_ngay.ten}</>}
                 </a>
               )}
-              <Link href={d("/xem-ngay-tot")} className="vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-[0.8125rem] text-fg-muted transition-colors hover:border-gold/60 hover:text-fg">
+              <Link href={d("/xem-ngay-tot")} className={`vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.8125rem] font-medium transition-colors ${the.hoang_lich.hoang_dao ? "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]" : "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]"}`}>
                 <CalendarHeart className="size-4" aria-hidden />{the.hoang_lich.hoang_dao ? h("hoang_dao") : h("hac_dao")}
               </Link>
             </div>
@@ -381,7 +381,7 @@ export function HomNay() {
                 {the.y_dinh_hom_nay.map((x) => {
                   const Icon = ICON[x.bieu_tuong] ?? Sparkles;
                   return (
-                    <li key={x.ma} className="rounded-xl border border-line/70 bg-bg/40 p-4">
+                    <li key={x.ma} className={`rounded-xl border p-4 ${x.nhip === "thuan" ? "the-tot" : x.nhip === "can_nhac" ? "the-chuy" : "border-line/70 bg-surface"}`}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="inline-flex items-center gap-2 text-lg"><Icon className="size-4 text-gold" aria-hidden />{x.ten}</h3>
                         <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${NHIP[x.nhip].lop}`}>{h(KHOA_NHIP[x.nhip])}</span>
@@ -520,8 +520,8 @@ export function HomNay() {
                 <p className="text-sm">{h("hl.truc", { truc: the.hoang_lich.truc, y: the.hoang_lich.truc_y, xung: the.hoang_lich.xung_tuoi,
                   ky: the.hoang_lich.ky_dan_gian.length > 0 ? ` · ${the.hoang_lich.ky_dan_gian.join(", ")}` : "" })}</p>
                 {the.hoang_lich.tuoi && <p className="text-sm" data-testid="hl-tuoi">{h("hl.tuoi", { cc: the.hoang_lich.tuoi.can_chi })} <b>{the.hoang_lich.tuoi.quan_he.ten}</b> — {the.hoang_lich.tuoi.quan_he.nghia}.</p>}
-                {the.hoang_lich.nghi.length > 0 && <p className="text-sm"><span className="text-jade">{h("hl.nen")}</span> {the.hoang_lich.nghi.join(", ")}</p>}
-                {the.hoang_lich.ky.length > 0 && <p className="text-sm"><span className="text-cinnabar">{h("hl.kieng")}</span> {the.hoang_lich.ky.join(", ")}</p>}
+                {the.hoang_lich.nghi.length > 0 && <p className="text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">{h("hl.nen")}</span> {the.hoang_lich.nghi.join(", ")}</p>}
+                {the.hoang_lich.ky.length > 0 && <p className="text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{h("hl.kieng")}</span> {the.hoang_lich.ky.join(", ")}</p>}
                 <p className="text-sm"><Link href={d("/xem-ngay-tot")} className="text-gold hover:underline">{h("hl.link")}</Link>
                   {the.hoang_lich.ngay_tot_gan && <span className="text-fg-muted">{h("hl.gan", { ngay: dinhNgay(the.hoang_lich.ngay_tot_gan.ngay, ma, "dai") })}</span>}</p>
               </MucGap>
@@ -533,8 +533,8 @@ export function HomNay() {
                 <p className="text-sm">Trực <b>{the.hoang_lich.truc}</b> ({the.hoang_lich.truc_y}) · xung tuổi {the.hoang_lich.xung_tuoi}
                   {the.hoang_lich.ky_dan_gian.length > 0 && ` · ${the.hoang_lich.ky_dan_gian.join(", ")}`}</p>
                 {the.hoang_lich.tuoi && <p className="text-sm" data-testid="hl-tuoi">Tuổi bạn ({the.hoang_lich.tuoi.can_chi}): <b>{the.hoang_lich.tuoi.quan_he.ten}</b> — {the.hoang_lich.tuoi.quan_he.nghia}.</p>}
-                {the.hoang_lich.nghi.length > 0 && <p className="text-sm"><span className="text-jade">Nên:</span> {the.hoang_lich.nghi.join(", ")}</p>}
-                {the.hoang_lich.ky.length > 0 && <p className="text-sm"><span className="text-cinnabar">Kiêng:</span> {the.hoang_lich.ky.join(", ")}</p>}
+                {the.hoang_lich.nghi.length > 0 && <p className="text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">Nên:</span> {the.hoang_lich.nghi.join(", ")}</p>}
+                {the.hoang_lich.ky.length > 0 && <p className="text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Kiêng:</span> {the.hoang_lich.ky.join(", ")}</p>}
                 <p className="text-sm"><Link href="/xem-ngay-tot" className="text-gold hover:underline">Xem đủ giờ tốt, hướng xuất hành, tìm ngày đẹp →</Link>
                   {the.hoang_lich.ngay_tot_gan && <span className="text-fg-muted"> · Ngày đẹp gần nhất: {dmy(the.hoang_lich.ngay_tot_gan.ngay)}</span>}</p>
               </MucGap>
@@ -549,8 +549,8 @@ export function HomNay() {
                       <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
                         <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">{h("tn.so", { so: String(x.so) })}</span></div>
                       <h3 className="mt-2 text-lg">{x.chu_de}</h3>
-                      {x.nen && <p className="mt-1 text-sm"><span className="text-jade">{h("tn.hop")}</span> {x.nen}</p>}
-                      {x.tranh && <p className="mt-1 text-sm"><span className="text-cinnabar">{h("tn.de_y")}</span> {x.tranh}</p>}
+                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">{h("tn.hop")}</span> {x.nen}</p>}
+                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{h("tn.de_y")}</span> {x.tranh}</p>}
                     </article>
                   ))}
                 </div>
@@ -565,8 +565,8 @@ export function HomNay() {
                       <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
                         <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">số {x.so}</span></div>
                       <h3 className="mt-2 text-lg">{x.chu_de}</h3>
-                      {x.nen && <p className="mt-1 text-sm"><span className="text-jade">Hợp để:</span> {x.nen}</p>}
-                      {x.tranh && <p className="mt-1 text-sm"><span className="text-cinnabar">Để ý:</span> {x.tranh}</p>}
+                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">Hợp để:</span> {x.nen}</p>}
+                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Để ý:</span> {x.tranh}</p>}
                     </article>
                   ))}
                 </div>

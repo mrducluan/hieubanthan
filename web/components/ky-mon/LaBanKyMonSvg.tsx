@@ -26,22 +26,22 @@ const SAC_LA_BAN: Record<
   { nen: string; vien: string; chu: string; cham: string }
 > = {
   thuan: {
-    nen: "rgba(52, 211, 153, 0.15)",
-    vien: "rgba(52, 211, 153, 0.72)",
-    chu: "#34D399",
-    cham: "#34D399",
+    nen: "rgb(var(--tot) / 0.16)",
+    vien: "rgb(var(--tot) / 0.72)",
+    chu: "rgb(var(--tot-chu))",
+    cham: "rgb(var(--tot))",
   },
   binh: {
-    nen: "rgba(148, 163, 184, 0.09)",
-    vien: "rgba(148, 163, 184, 0.38)",
-    chu: "#94A3B8",
-    cham: "#94A3B8",
+    nen: "rgb(var(--surface))",
+    vien: "rgb(var(--line))",
+    chu: "rgb(var(--fg-muted))",
+    cham: "rgb(var(--fg-muted))",
   },
   cham: {
-    nen: "rgba(245, 170, 80, 0.13)",
-    vien: "rgba(245, 170, 80, 0.65)",
-    chu: "rgb(245, 170, 80)",
-    cham: "rgb(245, 170, 80)",
+    nen: "rgb(var(--chuy) / 0.14)",
+    vien: "rgb(var(--chuy) / 0.65)",
+    chu: "rgb(var(--chuy-chu))",
+    cham: "rgb(var(--chuy))",
   },
 };
 
@@ -92,7 +92,7 @@ export function LaBanKyMonSvg({
   const rNhanNgoai = 207;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line/70 bg-bg/75 p-2 sm:p-3">
+    <div className="glass-read overflow-hidden rounded-2xl p-2 sm:p-3">
       <svg
         viewBox="0 0 460 460"
         className="mx-auto h-auto w-full max-w-[440px] select-none"
@@ -102,9 +102,9 @@ export function LaBanKyMonSvg({
       >
         <defs>
           <radialGradient id="km-compass-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E5C76B" stopOpacity="0.16" />
-            <stop offset="65%" stopColor="#7DD3FC" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#0B1020" stopOpacity="0" />
+            <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.14" />
+            <stop offset="65%" stopColor="rgb(var(--jade))" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="rgb(var(--surface))" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -115,8 +115,7 @@ export function LaBanKyMonSvg({
           cy={cy}
           r="214"
           fill="none"
-          stroke="#94A3B8"
-          strokeOpacity="0.22"
+          stroke="var(--chart-axis)"
           strokeDasharray="2 4"
         />
 
@@ -124,8 +123,8 @@ export function LaBanKyMonSvg({
         <polygon
           points={diemBatGiac(cx, cy, 192)}
           fill="none"
-          stroke="#E5C76B"
-          strokeOpacity="0.25"
+          stroke="rgb(var(--gold))"
+          strokeOpacity="0.35"
           strokeWidth="1.2"
         />
 
@@ -139,8 +138,8 @@ export function LaBanKyMonSvg({
               x={pDo.x}
               y={pDo.y + 3.5}
               textAnchor="middle"
-              fill={laViec ? "#E5C76B" : "#7DD3FC"}
-              fillOpacity={laViec ? 1 : 0.78}
+              fill={laViec ? "rgb(var(--gold))" : "rgb(var(--moon))"}
+              fillOpacity={laViec ? 1 : 0.85}
               fontSize="10"
               fontWeight="600"
             >
@@ -159,11 +158,13 @@ export function LaBanKyMonSvg({
           const dPath = duongMiengBatGiac(cx, cy, rTrong, rNgoai, cfg.goc);
           const dViecRing = duongMiengBatGiac(cx, cy, rTrong - 3, rNgoai + 4, cfg.goc);
 
-          // Tọa độ tâm chữ trong miếng cung
-          const pPhuong = diemTheoGoc(cx, cy, 156, cfg.goc);
-          const pCua = diemTheoGoc(cx, cy, 128, cfg.goc);
-          const pMuc = diemTheoGoc(cx, cy, 104, cfg.goc);
-          const pChuyenSau = diemTheoGoc(cx, cy, 84, cfg.goc);
+          // Tọa độ tâm chữ trong miếng cung: 2 cung ngang (Đông 90° · Tây 270°) xếp dọc quanh tâm miếng để không đè chữ ngang
+          const laNgang = cfg.cung === 3 || cfg.cung === 7;
+          const pGiua = diemTheoGoc(cx, cy, 128, cfg.goc);
+          const pPhuong = laNgang ? { x: pGiua.x, y: pGiua.y - (chuyenSau ? 20 : 16) } : diemTheoGoc(cx, cy, 156, cfg.goc);
+          const pCua = laNgang ? { x: pGiua.x, y: pGiua.y - (chuyenSau ? 5 : 1) } : diemTheoGoc(cx, cy, 128, cfg.goc);
+          const pMuc = laNgang ? { x: pGiua.x, y: pGiua.y + (chuyenSau ? 11 : 14) } : diemTheoGoc(cx, cy, 104, cfg.goc);
+          const pChuyenSau = laNgang ? { x: pGiua.x, y: pGiua.y + 24 } : diemTheoGoc(cx, cy, 84, cfg.goc);
 
           const saoRutGon = h.sao.ten.replace("Thiên ", "");
           const kyHienThi = h.ky && h.ky.length > 0 ? ` · ${h.ky.join("/")}` : "";
@@ -192,7 +193,7 @@ export function LaBanKyMonSvg({
                 <path
                   d={dViecRing}
                   fill="none"
-                  stroke="#E5C76B"
+                  stroke="rgb(var(--gold))"
                   strokeWidth="2"
                   strokeDasharray="5 3"
                 />
@@ -201,7 +202,7 @@ export function LaBanKyMonSvg({
               <path
                 d={dPath}
                 fill={sac.nen}
-                stroke={chon ? "#E5C76B" : sac.vien}
+                stroke={chon ? "rgb(var(--gold))" : sac.vien}
                 strokeWidth={chon ? 2.6 : 1.4}
               />
 
@@ -210,7 +211,7 @@ export function LaBanKyMonSvg({
                 x={pPhuong.x}
                 y={pPhuong.y}
                 textAnchor="middle"
-                fill="#94A3B8"
+                fill="rgb(var(--fg-muted))"
                 fontSize="9"
                 fontWeight="600"
               >
@@ -222,7 +223,7 @@ export function LaBanKyMonSvg({
                 x={pCua.x}
                 y={pCua.y + 3}
                 textAnchor="middle"
-                fill="#F8FAFC"
+                fill="rgb(var(--fg))"
                 fontSize="13"
                 fontWeight="700"
               >
@@ -248,7 +249,7 @@ export function LaBanKyMonSvg({
                   x={pChuyenSau.x}
                   y={pChuyenSau.y + 3}
                   textAnchor="middle"
-                  fill="#7DD3FC"
+                  fill="rgb(var(--moon))"
                   fontSize="8"
                   fontWeight="500"
                 >
@@ -264,8 +265,8 @@ export function LaBanKyMonSvg({
         <g data-testid="km-la-ban-trung-cung">
           <polygon
             points={diemBatGiac(cx, cy, 58)}
-            fill="rgba(15, 23, 42, 0.95)"
-            stroke="#E5C76B"
+            fill="rgb(var(--surface))"
+            stroke="rgb(var(--gold))"
             strokeOpacity="0.65"
             strokeWidth="1.5"
           />
@@ -274,15 +275,15 @@ export function LaBanKyMonSvg({
             cy={cy}
             r="46"
             fill="none"
-            stroke="#7DD3FC"
-            strokeOpacity="0.25"
+            stroke="rgb(var(--moon))"
+            strokeOpacity="0.3"
             strokeDasharray="2 3"
           />
           <text
             x={cx}
             y={cy - 14}
             textAnchor="middle"
-            fill="#7DD3FC"
+            fill="rgb(var(--moon))"
             fontSize="9"
             fontWeight="600"
             letterSpacing="0.04em"
@@ -293,7 +294,7 @@ export function LaBanKyMonSvg({
             x={cx}
             y={cy + 3}
             textAnchor="middle"
-            fill="#F8FAFC"
+            fill="rgb(var(--fg))"
             fontSize="12"
             fontWeight="700"
           >
@@ -303,7 +304,7 @@ export function LaBanKyMonSvg({
             x={cx}
             y={cy + 19}
             textAnchor="middle"
-            fill="#E5C76B"
+            fill="rgb(var(--gold))"
             fontSize="9"
           >
             {ban.tiet.ten}

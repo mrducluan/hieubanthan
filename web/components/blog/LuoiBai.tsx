@@ -30,16 +30,19 @@ export function ChipChuyenMuc({ ds, dangChon }: { ds: (ChuyenMucCms & { so?: num
       <ul className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
         <li>
           <Link href="/blog" aria-current={dangChon ? undefined : "page"}
-            className={`${chip} ${dangChon ? "border-line/70 text-fg-muted hover:border-gold/50 hover:text-fg" : "border-gold/60 bg-gold/15 text-fg"}`}>Tất cả</Link>
+            className={`${chip} ${dangChon ? "border-line/80 bg-surface/80 text-fg-muted hover:border-jade/50 hover:text-fg" : "btn-primary-v2 border-transparent font-semibold"}`}>Tất cả</Link>
         </li>
-        {ds.map((c) => (
+        {ds.map((c) => {
+          const on = dangChon === c.slug;
+          return (
           <li key={c.slug}>
-            <Link href={duongChuyenMuc(c.slug)} aria-current={dangChon === c.slug ? "page" : undefined}
-              className={`${chip} ${dangChon === c.slug ? "border-gold/60 bg-gold/15 text-fg" : "border-line/70 text-fg-muted hover:border-gold/50 hover:text-fg"}`}>
-              {c.ten}{c.so ? <span className="ml-1.5 text-xs text-fg-faint">{c.so}</span> : null}
+            <Link href={duongChuyenMuc(c.slug)} aria-current={on ? "page" : undefined}
+              className={`${chip} ${on ? "btn-primary-v2 border-transparent font-semibold" : "border-line/80 bg-surface/80 text-fg-muted hover:border-jade/50 hover:text-fg"}`}>
+              {c.ten}{c.so ? <span className={`ml-1.5 text-xs ${on ? "opacity-85" : "text-fg-faint"}`}>{c.so}</span> : null}
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </nav>
   );
@@ -50,7 +53,7 @@ function AnhBai({ p, uuTien, lon }: { p: BaiBlog; uuTien: boolean; lon?: boolean
   // BLOG-12: alt chuẩn SEO (mô tả + chủ đề, ≤ 125 ký tự) — alt CMS rỗng / chỉ lặp tiêu đề được thay bằng "{tiêu đề} — ảnh bìa bài viết {môn}".
   const alt = altAnhBia({ alt: p.anh.alt, tieuDe: p.tieuDe, mon: THONG_TIN_MANG[mangBai(p)].ten });
   // BLOG-7: ảnh thẻ bài sáng nhẹ để không chìm vào nền tối của trang.
-  const cls = `aspect-video w-full object-cover brightness-[1.12] contrast-[1.04] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${lon ? "sm:aspect-auto sm:h-full" : ""}`;
+  const cls = `aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${lon ? "sm:aspect-auto sm:h-full" : ""}`;
   return p.nguon === "notfair" ? (
     <Image src={p.anh.src} alt={alt} width={p.anh.w} height={p.anh.h} priority={uuTien}
       sizes={lon ? "(max-width: 640px) 100vw, 640px" : "(max-width: 640px) 100vw, 480px"} className={cls} />
@@ -83,8 +86,8 @@ function TheBai({ p, i, noiBat, an }: { p: BaiBlog; i: number; noiBat?: boolean;
       {noiBat ? null : <HinhThe p={p} i={i} />}
       <div className={`flex flex-1 flex-col ${noiBat ? "order-1 p-6 sm:p-9" : "p-5"}`}>
         <p className="flex flex-wrap items-center gap-2 text-xs">
-          {noiBat && <span className="rounded-full border border-gold/50 px-2.5 py-0.5 font-medium text-gold">Mới nhất</span>}
-          {!an && <span className="font-semibold uppercase tracking-[0.14em] text-gold/90">{THONG_TIN_MANG[m].ten}</span>}
+          {noiBat && <span className="nhan-sao rounded-full px-2.5 py-0.5 font-semibold">Mới nhất</span>}
+          {!an && <span className="font-semibold uppercase tracking-[0.14em] text-gold">{THONG_TIN_MANG[m].ten}</span>}
           {loai && <span className="rounded-full bg-gold/15 px-2.5 py-0.5 font-medium text-gold" data-loai-bai={p.loai}>{loai}</span>}
           {cm && <span className="text-fg-faint">· {cm.ten}</span>}
         </p>
@@ -135,7 +138,7 @@ export function LuoiChuDe({ ds }: { ds: { mang: MangBlog; bai: BaiBlog[]; tong: 
                 </ul>
               ) : <p className="mt-4 flex-1 text-sm text-fg-muted">Bài mới nhất của môn này ở ngay phía trên.</p>}
               <div className="mt-4 flex flex-wrap gap-2 text-sm">
-                <Link href={duongMangBlog(mang)} className="inline-flex min-h-10 items-center gap-1 rounded-full border border-gold/50 px-4 text-gold hover:bg-gold/10">
+                <Link href={duongMangBlog(mang)} className="inline-flex min-h-10 items-center gap-1 rounded-full border border-jade/50 bg-jade/10 px-4 font-medium text-jade hover:bg-jade/15">
                   Chuyên đề {tt.ten} <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link href={tt.duong} className="inline-flex min-h-10 items-center rounded-full border border-line/70 px-4 text-fg-muted hover:border-gold/50 hover:text-fg">{tt.nut}</Link>
@@ -152,15 +155,18 @@ export function LuoiChuDe({ ds }: { ds: { mang: MangBlog; bai: BaiBlog[]; tong: 
 export function ThanhMangBlog({ ds, dangChon, tong }: { ds: { mang: MangBlog; so: number }[]; dangChon?: MangBlog; tong: number }) {
   if (ds.length < 2) return null;
   const chip = "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
-  const bat = "border-gold/60 bg-gold/15 text-fg", tat = "border-line/70 text-fg-muted hover:border-gold/50 hover:text-fg";
+  const bat = "btn-primary-v2 border-transparent font-semibold", tat = "border-line/80 bg-surface/80 text-fg-muted hover:border-jade/50 hover:text-fg";
   return (
     <nav aria-label="Chủ đề Huyền học" className="-mx-4 mt-6 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" data-testid="thanh-mang-blog">
       <ul className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
-        <li><Link href="/blog" aria-current={dangChon ? undefined : "page"} className={`${chip} ${dangChon ? tat : bat}`}>Tất cả <span className="text-xs text-fg-faint">{tong}</span></Link></li>
-        {ds.map(({ mang, so }) => (
-          <li key={mang}><Link href={duongMangBlog(mang)} aria-current={dangChon === mang ? "page" : undefined} className={`${chip} ${dangChon === mang ? bat : tat}`}>
-            {THONG_TIN_MANG[mang].ten} <span className="text-xs text-fg-faint">{so}</span></Link></li>
-        ))}
+        <li><Link href="/blog" aria-current={dangChon ? undefined : "page"} className={`${chip} ${dangChon ? tat : bat}`}>Tất cả <span className={`text-xs ${dangChon ? "text-fg-faint" : "opacity-85"}`}>{tong}</span></Link></li>
+        {ds.map(({ mang, so }) => {
+          const on = dangChon === mang;
+          return (
+          <li key={mang}><Link href={duongMangBlog(mang)} aria-current={on ? "page" : undefined} className={`${chip} ${on ? bat : tat}`}>
+            {THONG_TIN_MANG[mang].ten} <span className={`text-xs ${on ? "opacity-85" : "text-fg-faint"}`}>{so}</span></Link></li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -186,7 +192,7 @@ export function DanhSachGon({ ds, tieuDe }: { ds: BaiBlog[]; tieuDe: string }) {
       <ul className="divide-y divide-line/50">
         {ds.map((p) => (
           <li key={p.slug} className="group relative flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
-            <span className="w-28 shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-gold/90">{THONG_TIN_MANG[mangBai(p)].ten}</span>
+            <span className="w-28 shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-gold">{THONG_TIN_MANG[mangBai(p)].ten}</span>
             <h3 className="min-w-0 flex-1 text-base leading-snug sm:text-lg">
               <Link href={duongBlog(p.slug)} className="after:absolute after:inset-0 after:content-[''] group-hover:text-gold focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold">{p.tieuDe}</Link>
             </h3>

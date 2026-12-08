@@ -18,7 +18,7 @@ import { TenHienProvider } from "@/components/khung/TenHien";
 
 /** Màu dịu theo hoá — Kỵ dùng tông trăng, không đỏ rực. */
 export const MAU_HOA_DIU: Record<string, string> = {
-  "Lộc": "bg-jade/15 text-jade", "Quyền": "bg-gold/15 text-gold", "Khoa": "bg-[rgb(126_172_255)]/15 text-[rgb(126_172_255)]", "Kỵ": "bg-moon/15 text-moon",
+  "Lộc": "bg-jade/15 text-jade", "Quyền": "bg-gold/15 text-gold", "Khoa": "bg-moon/15 text-[var(--hanh-thuy)]", "Kỵ": "bg-moon/15 text-moon",
 };
 
 export function PhiHoa({ laSo, namXem, onChonCung, onHoi }: {
@@ -82,8 +82,8 @@ export function PhiHoaXem({ d, onChonCung, onHoi }: { d: PhiHoaOutputT; onChonCu
                       <p className="mt-2 text-[11px] text-fg-faint">— {n.luong_phai_672.nguon ?? "Liang Ruoyu"} ({n.luong_phai_672.sach_ghi.trang})</p>
                     )}
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {n.luong_phai_672.mat_tich_cuc && <p className="rounded-lg border border-jade/30 bg-jade/10 p-2 leading-relaxed text-fg"><b className="text-jade">{t("ph.diem_sang")}</b> {n.luong_phai_672.mat_tich_cuc}</p>}
-                      {n.luong_phai_672.mat_tieu_cuc_can_chu_y && <p className="rounded-lg border border-[rgb(245_170_80/0.35)] bg-[rgb(245_170_80/0.08)] p-2 leading-relaxed text-fg"><b className="text-[#f0b35c]">{t("ph.nen_chu_y")}</b> {n.luong_phai_672.mat_tieu_cuc_can_chu_y}</p>}
+                      {n.luong_phai_672.mat_tich_cuc && <p className="the-tot rounded-lg border p-2 leading-relaxed text-fg"><b className="text-[rgb(var(--tot-chu))]">{t("ph.diem_sang")}</b> {n.luong_phai_672.mat_tich_cuc}</p>}
+                      {n.luong_phai_672.mat_tieu_cuc_can_chu_y && <p className="the-chuy rounded-lg border p-2 leading-relaxed text-fg"><b className="text-[rgb(var(--chuy-chu))]">{t("ph.nen_chu_y")}</b> {n.luong_phai_672.mat_tieu_cuc_can_chu_y}</p>}
                     </div>
                   </details>
                 )}

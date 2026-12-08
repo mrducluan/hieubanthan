@@ -195,13 +195,13 @@ export function BanDoSaoSvg({
               ? "Vòng đôi Bản đồ sao 12 Cung Hoàng đạo (Bi-Wheel)"
               : "Vòng tròn Bản đồ sao 12 Cung Hoàng đạo"
         }
-        className="h-auto w-full select-none rounded-full border border-line/60 bg-bg/85 shadow-inner motion-safe:transition-all"
+        className="glass-read h-auto w-full select-none rounded-full shadow-inner motion-safe:transition-all"
       >
         <defs>
           <radialGradient id="dem-sao-bg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(212, 175, 55, 0.08)" />
-            <stop offset="70%" stopColor="rgba(15, 23, 42, 0.5)" />
-            <stop offset="100%" stopColor="rgba(9, 13, 24, 0.95)" />
+            <stop offset="0%" stopColor="rgb(var(--gold) / 0.10)" />
+            <stop offset="68%" stopColor="rgb(var(--surface) / 0.92)" />
+            <stop offset="100%" stopColor="rgb(var(--surface-2) / 0.98)" />
           </radialGradient>
         </defs>
 
@@ -210,15 +210,15 @@ export function BanDoSaoSvg({
             cx={cx}
             cy={cy}
             r={rVongNgoai}
-            fill="rgba(9, 13, 24, 0.92)"
-            stroke="rgba(125, 211, 252, 0.42)"
+            fill="rgb(var(--surface-2) / 0.94)"
+            stroke="rgb(var(--moon) / 0.48)"
             strokeWidth={1.3}
           />
         )}
 
-        <circle cx={cx} cy={cy} r={rNgoai} fill="url(#dem-sao-bg)" stroke="rgba(212,175,55,0.4)" strokeWidth={1.2} />
-        <circle cx={cx} cy={cy} r={rCungTrong} fill="none" stroke="rgba(212,175,55,0.28)" strokeWidth={1} />
-        <circle cx={cx} cy={cy} r={rNhaTrong} fill="none" stroke="rgba(148,163,184,0.25)" strokeWidth={1} />
+        <circle cx={cx} cy={cy} r={rNgoai} fill="url(#dem-sao-bg)" stroke="rgb(var(--gold) / 0.5)" strokeWidth={1.2} />
+        <circle cx={cx} cy={cy} r={rCungTrong} fill="none" stroke="rgb(var(--gold) / 0.34)" strokeWidth={1} />
+        <circle cx={cx} cy={cy} r={rNhaTrong} fill="none" stroke="var(--chart-axis)" strokeWidth={1} />
 
         {/* 12 Vách ngăn & Ký hiệu Cung Hoàng đạo */}
         {CUNG_12.map((c, idx) => {
@@ -229,13 +229,13 @@ export function BanDoSaoSvg({
           const pChu = toaDo(cx, cy, (rNgoai + rCungTrong) / 2, gocGiua);
           return (
             <g key={c.ma}>
-              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="rgba(212,175,55,0.3)" strokeWidth={1} />
+              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="rgb(var(--gold) / 0.36)" strokeWidth={1} />
               <text
                 x={pChu.x}
                 y={pChu.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill="#E5C76B"
+                fill="rgb(var(--gold))"
                 fontSize="14.5"
               >
                 <title>{laAnh ? c.tenEn : c.tenVi}</title>
@@ -259,11 +259,11 @@ export function BanDoSaoSvg({
                 y1={p1.y}
                 x2={p2.x}
                 y2={p2.y}
-                stroke={laTrucChinh ? "rgba(212,175,55,0.75)" : "rgba(148,163,184,0.22)"}
+                stroke={laTrucChinh ? "rgb(var(--gold) / 0.8)" : "var(--chart-grid)"}
                 strokeWidth={laTrucChinh ? 1.6 : 0.9}
                 strokeDasharray={laTrucChinh ? undefined : "3 3"}
               />
-              <text x={pSo.x} y={pSo.y} textAnchor="middle" dominantBaseline="central" fill="rgba(148,163,184,0.7)" fontSize="9.5">
+              <text x={pSo.x} y={pSo.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--fg-muted))" fontSize="9.5">
                 {n.so}
               </text>
             </g>
@@ -274,7 +274,7 @@ export function BanDoSaoSvg({
         {ascKinhDo != null && (() => {
           const pAsc = toaDo(cx, cy, rCungTrong - 10, doiGocSvg(ascKinhDo, gocGoc));
           return (
-            <text x={pAsc.x} y={pAsc.y} textAnchor="middle" dominantBaseline="central" fill="#D4AF37" fontSize="9.5" fontWeight="700">
+            <text x={pAsc.x} y={pAsc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--gold))" fontSize="9.5" fontWeight="700">
               ASC
             </text>
           );
@@ -282,7 +282,7 @@ export function BanDoSaoSvg({
         {mcKinhDo != null && (() => {
           const pMc = toaDo(cx, cy, rCungTrong - 10, doiGocSvg(mcKinhDo, gocGoc));
           return (
-            <text x={pMc.x} y={pMc.y} textAnchor="middle" dominantBaseline="central" fill="#34D399" fontSize="9.5" fontWeight="700">
+            <text x={pMc.x} y={pMc.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--jade))" fontSize="9.5" fontWeight="700">
               MC
             </text>
           );
@@ -301,10 +301,10 @@ export function BanDoSaoSvg({
             laCapDangChon || (dangChon != null && (gc.diem_1 === dangChon || gc.diem_2 === dangChon));
           const mau =
             gc.tinh_chat === "thuan_nhip"
-              ? "rgba(52, 211, 153, 0.56)"
+              ? "rgb(var(--jade) / 0.65)"
               : gc.tinh_chat === "hoi_tu"
-                ? "rgba(212, 175, 55, 0.7)"
-                : "rgba(251, 191, 36, 0.52)";
+                ? "rgb(var(--moon) / 0.72)"
+                : "rgb(var(--gold) / 0.65)";
           return (
             <line
               key={`inner-${gc.diem_1}-${gc.diem_2}-${idx}`}
@@ -331,10 +331,10 @@ export function BanDoSaoSvg({
             if (!laNoiBat && idx > 5) return null;
             const mau =
               gc.tinh_chat === "thuan_nhip"
-                ? "rgba(125, 211, 252, 0.65)"
+                ? "rgb(var(--moon) / 0.72)"
                 : gc.tinh_chat === "hoi_tu"
-                  ? "rgba(52, 211, 153, 0.72)"
-                  : "rgba(251, 191, 36, 0.58)";
+                  ? "rgb(var(--jade) / 0.75)"
+                  : "rgb(var(--gold) / 0.68)";
             return (
               <line
                 key={`cross-${gc.diem_ngoai}-${gc.diem_trong}-${idx}`}
@@ -369,18 +369,18 @@ export function BanDoSaoSvg({
               className="cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               <title>{moTa}</title>
-              <line x1={p.posVanhThat.x} y1={p.posVanhThat.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.38)" strokeWidth={0.9} pointerEvents="none" />
-              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgba(212,175,55,0.16)" strokeWidth={0.7} pointerEvents="none" />
+              <line x1={p.posVanhThat.x} y1={p.posVanhThat.y} x2={p.pos.x} y2={p.pos.y} stroke="rgb(var(--gold) / 0.45)" strokeWidth={0.9} pointerEvents="none" />
+              <line x1={p.posTam.x} y1={p.posTam.y} x2={p.pos.x} y2={p.pos.y} stroke="rgb(var(--gold) / 0.22)" strokeWidth={0.7} pointerEvents="none" />
               <circle
                 data-testid={`svg-ht-${p.ma}`}
                 cx={p.pos.x}
                 cy={p.pos.y}
                 r={isSel ? 13 : 11}
-                fill={isSel ? "rgba(212,175,55,0.28)" : "rgba(15,23,42,0.92)"}
-                stroke={isSel ? "#D4AF37" : "rgba(212,175,55,0.5)"}
-                strokeWidth={isSel ? 1.8 : 1}
+                fill={isSel ? "rgb(var(--gold) / 0.22)" : "rgb(var(--surface))"}
+                stroke={isSel ? "rgb(var(--gold))" : "rgb(var(--gold) / 0.55)"}
+                strokeWidth={isSel ? 1.8 : 1.1}
               />
-              <text x={p.pos.x} y={p.pos.y} textAnchor="middle" dominantBaseline="central" fill="#F8FAFC" fontSize="12" pointerEvents="none">
+              <text x={p.pos.x} y={p.pos.y} textAnchor="middle" dominantBaseline="central" fill="rgb(var(--fg))" fontSize="12" pointerEvents="none">
                 {p.ky_hieu}
               </text>
             </g>
@@ -414,7 +414,7 @@ export function BanDoSaoSvg({
                   y1={p.posVanh.y}
                   x2={p.pos.x}
                   y2={p.pos.y}
-                  stroke="rgba(125, 211, 252, 0.42)"
+                  stroke="rgb(var(--moon) / 0.48)"
                   strokeWidth={0.9}
                   pointerEvents="none"
                 />
@@ -423,16 +423,16 @@ export function BanDoSaoSvg({
                   cx={p.pos.x}
                   cy={p.pos.y}
                   r={isSel ? 11.5 : 10}
-                  fill={isSel ? "rgba(52, 211, 153, 0.25)" : "rgba(15, 23, 42, 0.94)"}
-                  stroke={isSel ? "#34D399" : "rgba(125, 211, 252, 0.65)"}
-                  strokeWidth={isSel ? 1.7 : 1}
+                  fill={isSel ? "rgb(var(--jade) / 0.22)" : "rgb(var(--surface))"}
+                  stroke={isSel ? "rgb(var(--jade))" : "rgb(var(--moon) / 0.65)"}
+                  strokeWidth={isSel ? 1.7 : 1.1}
                 />
                 <text
                   x={p.pos.x}
                   y={p.pos.y}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fill="#7DD3FC"
+                  fill="rgb(var(--moon))"
                   fontSize="11"
                   pointerEvents="none"
                 >
