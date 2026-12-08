@@ -87,3 +87,41 @@ def nhan_dien(van: str, mo_dun: str) -> list[dict]:
     ra = sorted(gap.values(), key=lambda g: g["vt"])[:TOI_DA]
     return [{"ma": g["m"]["ma"], "ten": g["m"]["ten"], "han": g["m"]["han"], "mo_dun": g["m"]["mo_dun"],
              "de_hieu": g["m"]["de_hieu"], "vi_du": g["m"]["vi_du"], "khop": g["khop"]} for g in ra]
+
+
+# ---- SEO-SR3: thuật ngữ → trang kiến thức sở hữu nó ----------------------------------------------------------------------
+# Từ điển là LỐI VÀO, không tranh từ khoá với trang riêng (SEO-1): thuật ngữ có trang riêng (14 chính tinh, 12 cung, 10 thập
+# thần) trỏ tới trang ấy; thuật ngữ khái quát trỏ tới mục lục cụm (khoá CHU_DE của web, lib/chuyen-huong.json). Chỉ TRA tên
+# đã có trong KB — không thêm nghĩa. Web dựng "Đọc kỹ" + DefinedTerm.url từ bảng này.
+CUM_HOP_LE = {"tu-vi", "cung-tu-vi", "tu-hoa", "sao-cung", "thap-than", "nhat-chu", "menh-tuoi", "kinh-dich", "than-so",
+              "nam-ca-nhan", "no-nghiep", "so-kep", "dau-hieu"}
+_CUM_THEO_MA = {
+    "chinh_tinh": "tu-vi", "cung": "cung-tu-vi", "tu_hoa": "tu-hoa", "hoa_loc": "tu-hoa", "hoa_quyen": "tu-hoa",
+    "hoa_khoa": "tu-hoa", "hoa_ky": "tu-hoa", "thap_than": "thap-than", "nhat_chu": "nhat-chu", "nap_am": "menh-tuoi",
+    "que": "kinh-dich", "so_chu_dao": "than-so", "so_duong_doi": "than-so", "nam_ca_nhan": "nam-ca-nhan",
+    "no_nghiep": "no-nghiep", "so_kep": "so-kep",
+}
+
+
+@nap.nho
+def trang_kien_thuc() -> dict[str, dict]:
+    from app.kb import trang  # noqa: PLC0415 — tránh vòng import (trang dùng tu_dien cho hình / từ khoá)
+
+    def khoa(s: str) -> str:
+        return _chuan(s).lower().removeprefix("cung ").strip()
+
+    sao = {khoa(t): s for t, s in trang._ds_sao()}
+    cung = {khoa(t): s for t, s in trang._ds_cung()}
+    tt = {khoa(t): s for t, s in trang._ds_thap_than()}
+    ra: dict[str, dict] = {}
+    for m in _d()["muc"]:
+        k, md = khoa(m["ten"]), m["mo_dun"]
+        if md == "tuvi" and m.get("nhom") == "chinh_tinh" and k in sao:
+            ra[m["ma"]] = {"loai": "sao", "slug": sao[k]}
+        elif md == "tuvi" and m["ma"] != "cung" and k in cung:
+            ra[m["ma"]] = {"loai": "cung", "slug": cung[k]}
+        elif md == "battu" and k in tt:
+            ra[m["ma"]] = {"loai": "thap_than", "slug": tt[k]}
+        elif m["ma"] in _CUM_THEO_MA:
+            ra[m["ma"]] = {"cum": _CUM_THEO_MA[m["ma"]]}
+    return ra

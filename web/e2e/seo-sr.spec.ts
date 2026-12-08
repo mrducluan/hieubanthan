@@ -40,3 +40,16 @@ test("/co-van?cau=… canonical về /co-van; robots chặn biến thể ?cau=",
   expect(robots).toContain("Disallow: /kinh-dich?cach=");
   expect(robots).not.toMatch(/Disallow: [^\n]*[?&]tu=/);   // ?tu= chia sẻ giữ mở (ảnh xem trước)
 });
+
+test("/tu-dien: thuật ngữ có trang riêng → 'Đọc kỹ' + DefinedTerm.url trỏ trang sở hữu; định nghĩa trong <dfn>", async ({ request }) => {
+  const html = await (await request.get("/tu-dien")).text();
+  expect(html).toContain('href="/tu-vi/chinh-tinh/sao-thien-co"');
+  expect(html).toMatch(/<dfn[^>]*>Thiên Cơ<\/dfn>/);
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1] ?? "{}"));
+  const tap = ld.flatMap((g) => g["@graph"] ?? [g]).find((n) => n["@type"] === "DefinedTermSet");
+  const tc = tap.hasDefinedTerm.find((t: { name: string }) => t.name === "Thiên Cơ");
+  expect(tc.url).toMatch(/\/tu-vi\/chinh-tinh\/sao-thien-co$/);
+  expect(tc["@id"]).toMatch(/\/tu-dien#thien_co$/);
+  // Thuật ngữ không có trang riêng: không bịa url.
+  expect(tap.hasDefinedTerm.filter((t: { url?: string }) => t.url).length).toBeLessThan(tap.hasDefinedTerm.length);
+});

@@ -249,8 +249,13 @@ export const duongTrang = (loai: LoaiTrang, slug: string) => `${CHU_DE[CHU_DE_TH
 // GN — từ điển thuật ngữ dễ hiểu (engine GET /v1/tu-dien).
 export interface MucTuDien { ma: string; ten: string; bien_the: string[]; han: string | null; mo_dun: string;
   nhom: string | null; de_hieu: string; vi_du: string | null }
-export async function tuDien(): Promise<{ muc: MucTuDien[]; nguon: string; trang_thai: string } | null> {
-  const d = await lay<{ muc: MucTuDien[]; nguon: string; trang_thai: string }>("/v1/tu-dien");
+/** SEO-SR3: thuật ngữ → trang kiến thức sở hữu ({loai, slug} trang riêng, {cum} mục lục cụm) — engine `tu_dien.trang_kien_thuc`. */
+export type TrangTuDien = { loai?: string; slug?: string; cum?: string };
+export async function tuDien(): Promise<{ muc: MucTuDien[]; nguon: string; trang_thai: string; trang?: Record<string, TrangTuDien> } | null> {
+  // SEO-SR3: khoá đệm theo bản deploy (như mục lục kiến thức) — đệm fetch sống qua deploy, không đổi khoá thì trường mới
+  // (`trang`) tới 6 giờ sau mới hiện.
+  const d = await lay<{ muc: MucTuDien[]; nguon: string; trang_thai: string; trang?: Record<string, TrangTuDien> }>(
+    BAN_DEPLOY ? `/v1/tu-dien?b=${BAN_DEPLOY}` : "/v1/tu-dien");
   if (!d) noStore();
   return d;
 }
