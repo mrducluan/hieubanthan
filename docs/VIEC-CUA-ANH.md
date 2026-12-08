@@ -73,6 +73,15 @@ Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn n
   "không thấy thông báo").
 - [ ] Log Vercel dòng `[cron hang-ngay] push ma_loi` (nếu có): `apple:403` hàng loạt = khoá VAPID / subject sai.
 
+### 0x. Web Push theo ngôn ngữ (EN-1C, 08/12/2026)
+
+- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0044_push_ngon_ngu.sql` (SAU 0043; chạy lại được). Thêm MỘT cột
+  `push_dang_ky.ngon_ngu` và đổi hàm `dang_ky_push` nhận thêm ngôn ngữ — **giữ nguyên bản vá chống chiếm đăng ký của 0023**.
+  Chưa chạy thì mọi thứ vẫn chạy như cũ (thông báo tiếng Việt cho mọi người).
+- [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0044 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0044 đã chạy.
+- [ ] Thứ tự: engine (PR EN-1A) lên trước → chạy 0044 → web. Người đã bật nhắc ở bản Việt không bị đổi gì; ai bật nhắc khi
+  đang xem bản `/en` thì thiết bị đó nhận thông báo tiếng Anh.
+
 ### 0w. Gói vá P0 + P1 sau kiểm toán chuỗi PR #405–#421 (AUDIT-W1, 02/12/2026)
 
 - [ ] **Quy tắc deploy cho #421 (đính chính):** nếu Render (engine) chưa lên #421 thì nhớ **deploy WEB (Vercel) TRƯỚC, rồi mới tới ENGINE (Render)** — vì #421 đổi `chuong[].thuat_ngu` từ object sang mảng mã chuỗi (`thuat_ngu_bai`), web mới đọc được cả hai dạng còn web cũ sẽ lỗi `t.khop` nếu gặp engine #421. Với riêng PR AUDIT-W1 này thì deploy thứ tự nào cũng an toàn (không đổi schema/golden).
