@@ -97,7 +97,7 @@ export function LaBanSong({ huong, quai, nhom, namNay, maDo = "la_ban_cung", gon
             <path d="M100 70 L104 100 L100 106 L96 100 Z" fill="rgb(var(--gold))" />
           </g>
           <circle cx="100" cy="100" r="22" fill="rgb(var(--surface))" stroke="rgb(var(--gold) / 0.6)" pointerEvents="none" />
-          <text x="100" y="99" textAnchor="middle" fontSize="11" fontFamily="var(--font-display)" fill="rgb(var(--gold))" pointerEvents="none">{quai}</text>
+          <text x="100" y="99" textAnchor="middle" fontSize="11" fontFamily="var(--font-display)" fill="rgb(var(--gold-chu))" pointerEvents="none">{quai}</text>
           <text x="100" y="109" textAnchor="middle" fontSize="5.4" fill="rgb(var(--fg-muted))" pointerEvents="none">{nhom}</text>
         </svg>
         <figcaption className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-fg-muted">

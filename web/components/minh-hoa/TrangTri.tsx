@@ -29,9 +29,9 @@ export function HinhBauTroi({ className }: { className?: string }) {
           <stop offset="100%" stopColor="rgb(var(--gold))" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="hq-tinh-van" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgb(var(--moon))" stopOpacity="0.22" />
-          <stop offset="60%" stopColor="rgb(var(--moon))" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="rgb(var(--moon))" stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: "rgb(var(--hinh-nen, var(--moon)))", stopOpacity: "var(--hinh-nen-a, 0.22)" }} />
+          <stop offset="60%" style={{ stopColor: "rgb(var(--hinh-nen, var(--moon)))", stopOpacity: "var(--hinh-nen-b, 0.06)" }} />
+          <stop offset="100%" style={{ stopColor: "rgb(var(--hinh-nen, var(--moon)))", stopOpacity: 0 }} />
         </radialGradient>
         <linearGradient id="hq-duoi" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0" />
@@ -64,7 +64,7 @@ export function HinhBauTroi({ className }: { className?: string }) {
         <path d={`M${cx - 70} ${cy - r - 28 + 20} Q ${cx - 30} ${cy - r - 28 + 2} ${cx} ${cy - r - 28}`} fill="none" stroke="url(#hq-duoi)" strokeWidth={2} strokeLinecap="round" />
         <circle cx={cx} cy={cy - r - 28} r={3} fill="rgb(var(--jade))" style={{ filter: "drop-shadow(0 0 6px rgb(var(--jade)))" }} />
       </g>
-      <path d={d} pathLength={1} className="net-ve fill-none stroke-gold/35" strokeWidth={1} />
+      <path d={d} pathLength={1} className="net-ve fill-none" style={{ stroke: "rgb(var(--gold) / var(--hinh-net, 0.35))" }} strokeWidth={1} />
       <path d={d} pathLength={1} className="dong-chay fill-none stroke-jade" strokeWidth={1.6} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 4px rgb(var(--jade)))" }} aria-hidden />
       <circle cx={cx} cy={cy} r={84} fill="url(#hq-trang)" className="svg-tam tho-trang" />
       {/* trăng khuyết cắt bằng SVG mask trong suốt → không tạo đĩa đục che nền sáng macOS */}

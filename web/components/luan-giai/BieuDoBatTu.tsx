@@ -118,7 +118,7 @@ export function DaiVanHaiCach({ ds }: { ds: MocDaiHan[] }) {
               <circle cx={x + w / 2 - 9} cy={y(m.muc_cach_1)} r={5} fill="rgb(var(--moon))" />
               <circle cx={x + w / 2 + 9} cy={y(m.muc_cach_2)} r={5} fill="none" stroke="rgb(var(--moon))" strokeWidth={2} />
               {m.hai_cach_khac && <text x={x + w / 2} y={70} textAnchor="middle" fontSize={11} fill="rgb(var(--fg-faint))">≠</text>}
-              <text x={x + w / 2} y={12} textAnchor="middle" fontSize={11} fill={m.hien_tai ? "rgb(var(--gold))" : "rgb(var(--fg-faint))"}>{m.tu_tuoi}</text>
+              <text x={x + w / 2} y={12} textAnchor="middle" fontSize={11} fill={m.hien_tai ? "rgb(var(--gold-chu))" : "rgb(var(--fg-faint))"}>{m.tu_tuoi}</text>
               <text x={x + w / 2} y={88} textAnchor="middle" fontSize={10} fill="rgb(var(--fg-faint))">{m.nam_tu}</text>
             </g>
           );

@@ -41,9 +41,9 @@ export function HinhNguMang({ className }: { className?: string }) {
       <title id="nm-tieu-de">Chín mảng huyền học xếp quanh Thái cực: thần số, Tử vi, Bát tự, Phong thuỷ, Kinh Dịch, Nhân tướng, Tarot, Kỳ Môn, Chiêm tinh</title>
       <defs>
         <radialGradient id="nm-tinh-van" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgb(var(--jade))" stopOpacity="0.18" />
-          <stop offset="60%" stopColor="rgb(var(--moon))" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="rgb(var(--moon))" stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: "rgb(var(--hinh-nen, var(--jade)))", stopOpacity: "var(--hinh-nen-a, 0.18)" }} />
+          <stop offset="60%" style={{ stopColor: "rgb(var(--hinh-nen, var(--moon)))", stopOpacity: "var(--hinh-nen-b, 0.06)" }} />
+          <stop offset="100%" style={{ stopColor: "rgb(var(--hinh-nen, var(--moon)))", stopOpacity: 0 }} />
         </radialGradient>
         <radialGradient id="nm-quang" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.35" />
@@ -66,7 +66,7 @@ export function HinhNguMang({ className }: { className?: string }) {
         <circle cx={cx} cy={cy} r={r + 18} className="fill-none stroke-moon/25" strokeWidth={1.4} strokeDasharray="36 110" strokeLinecap="round" />
       </g>
       <circle cx={cx} cy={cy} r={r} className="fill-none stroke-moon/25" strokeWidth={1} strokeDasharray="2 6" />
-      <path d={sao} pathLength={1} className="net-ve fill-none stroke-gold/30" strokeWidth={1} />
+      <path d={sao} pathLength={1} className="net-ve fill-none" style={{ stroke: "rgb(var(--gold) / var(--hinh-net, 0.3))" }} strokeWidth={1} />
       <path d={sao} pathLength={1} className="dong-chay fill-none stroke-jade" strokeWidth={1.6} strokeLinecap="round"
         style={{ filter: "drop-shadow(0 0 4px rgb(var(--jade)))" }} aria-hidden />
       {/* Thái cực ở tâm: quầng thở + xoay rất chậm */}

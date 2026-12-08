@@ -126,7 +126,7 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
             <text x={TAM} y={TAM - 18} textAnchor="middle" fontSize="7.5" letterSpacing="1.4" fill="rgb(var(--fg-muted))">{c("vong.bay_gio")}</text>
             <text x={TAM} y={TAM + 2} textAnchor="middle" fontSize="17" fontFamily="var(--font-display), Georgia, serif"
               fill="rgb(var(--fg))">{en ? c("vong.gio", { chi: boChuGiai(ten(g.chi)) }) : <>Giờ {g.chi}</>}</text>
-            <text x={TAM} y={TAM + 15} textAnchor="middle" fontSize="8.5" fill="rgb(var(--gold))">{g.than}</text>
+            <text x={TAM} y={TAM + 15} textAnchor="middle" fontSize="8.5" fill="rgb(var(--gold-chu))">{g.than}</text>
             <text x={TAM} y={TAM + 28} textAnchor="middle" fontSize="7.5" letterSpacing="1.2" fontWeight={700}
               fill={g.hoang_dao ? "rgb(var(--tot-chu))" : "rgb(var(--moon))"}>{g.hoang_dao ? c("the.hoang_dao_hoa") : c("the.hac_dao_hoa")}</text>
           </g>

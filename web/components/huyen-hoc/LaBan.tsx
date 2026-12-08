@@ -87,7 +87,7 @@ export function LaBan({ quai, nhom, bang, huongCat }: { quai: string; nhom: stri
           );
         })}
         <circle cx="100" cy="100" r="34" fill="rgb(var(--surface))" stroke="rgb(var(--gold) / 0.6)" />
-        <text x="100" y="98" textAnchor="middle" fontSize="14" fontFamily="var(--font-display)" fill="rgb(var(--gold))">{tq(quai)}</text>
+        <text x="100" y="98" textAnchor="middle" fontSize="14" fontFamily="var(--font-display)" fill="rgb(var(--gold-chu))">{tq(quai)}</text>
         <text x="100" y="110" textAnchor="middle" fontSize="6.2" fill="rgb(var(--fg-muted))">{tn(nhom)}</text>
       </svg>
       <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-fg-muted">

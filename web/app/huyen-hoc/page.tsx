@@ -78,7 +78,7 @@ export default async function HuyenHoc() {
     {/* JSON-LD đứng NGOÀI lưới space-y (thẻ <script> là phần tử con → đẩy đầu trang xuống thêm một khoảng). */}
     <div className="space-y-16 md:space-y-24">
       {/* Đầu trang: chữ + hai nút bên trái, hình sáu mảng bên phải (≥ lg). Điện thoại: chữ → nút → hình nhỏ. */}
-      <section className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-10" data-testid="hero-huyen-hoc">
+      <section className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10" data-testid="hero-huyen-hoc">
         <div>
           <p className="eyebrow flex items-center gap-2"><Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden /> {c("dau.nhan_tren")}</p>
           <h1 className="mt-3 text-4xl leading-[1.1] sm:text-5xl lg:text-[3.4rem]">
@@ -102,7 +102,7 @@ export default async function HuyenHoc() {
         </div>
         <div className="relative">
           <div className="pointer-events-none absolute inset-[10%] rounded-full bg-gold/10 blur-3xl" aria-hidden />
-          <HinhNguMang className="relative mx-auto max-w-[15rem] sm:max-w-[22rem] lg:max-w-[27rem]" />
+          <HinhNguMang className="relative mx-auto max-w-[19rem] sm:max-w-[25rem] lg:max-w-[32rem]" />
         </div>
       </section>
 

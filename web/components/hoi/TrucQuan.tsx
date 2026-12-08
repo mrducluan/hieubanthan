@@ -330,7 +330,7 @@ function LaBan({ muc }: { muc: Muc[] }) {
             );
           })}
           <circle cx={C} cy={C} r={r - 4} className="fill-bg stroke-gold/50" strokeWidth={1} />
-          <text x={C} y={C} textAnchor="middle" dominantBaseline="central" className="fill-gold text-[11px]">{c("tq.lb_nha")}</text>
+          <text x={C} y={C} textAnchor="middle" dominantBaseline="central" className="fill-gold-chu text-[11px]">{c("tq.lb_nha")}</text>
         </svg>
         <ul className="grid w-full grid-cols-2 gap-1.5 text-sm">
           {muc.filter((x) => x.sac === "hop").map((x) => (

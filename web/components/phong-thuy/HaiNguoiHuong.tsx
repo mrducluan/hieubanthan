@@ -45,8 +45,8 @@ function LaBanHai({ kq }: { kq: KetQua }) {
         );
       })}
       <circle cx="100" cy="100" r="28" fill="rgb(var(--surface))" stroke="rgb(var(--gold) / 0.6)" />
-      <text x="100" y="98" textAnchor="middle" fontSize="8.5" fill="rgb(var(--jade))">{kq.nguoi[0].quai}</text>
-      <text x="100" y="109" textAnchor="middle" fontSize="8.5" fill="rgb(var(--gold))">{kq.nguoi[1].quai}</text>
+      <text x="100" y="98" textAnchor="middle" fontSize="8.5" fill="rgb(var(--jade-chu))">{kq.nguoi[0].quai}</text>
+      <text x="100" y="109" textAnchor="middle" fontSize="8.5" fill="rgb(var(--gold-chu))">{kq.nguoi[1].quai}</text>
     </svg>
   );
 }

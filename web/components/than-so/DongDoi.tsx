@@ -30,7 +30,7 @@ function Ve({ W, dd, namCuoi, danhDau, className }: { W: number; dd: DongDoiT; n
           <g key={g.dinh}>
             <rect x={x0} y={TOP} width={w} height={BH} rx={10} fill={`rgb(var(--gold) / ${dangO ? 0.16 : 0.06})`}
               stroke={dangO ? "rgb(var(--gold))" : "rgb(var(--line))"} strokeWidth={dangO ? 1.5 : 1} />
-            <text x={cx} y={TOP + 38} textAnchor="middle" fontFamily="var(--font-display)" fontSize={nho ? 24 : 32} fill="rgb(var(--gold))">{g.so}</text>
+            <text x={cx} y={TOP + 38} textAnchor="middle" fontFamily="var(--font-display)" fontSize={nho ? 24 : 32} fill="rgb(var(--gold-chu))">{g.so}</text>
             {w > 22 && (
               <text x={cx} y={TOP + 60} textAnchor="middle" fontSize={nho ? 9.5 : 10.5} fill="rgb(var(--cinnabar))">
                 {w > 80 ? c("dd.thu_thach", { so: String(g.thu_thach) }) : c("dd.tt", { so: String(g.thu_thach) })}

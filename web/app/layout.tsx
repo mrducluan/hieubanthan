@@ -154,7 +154,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <body>
           <GtmNoScript />
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
             <ChuChung chu={{}}>
               <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
@@ -201,7 +201,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* SEO-N: WebApplication của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
             "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có WebApplication của riêng nó. */}
         <JsonLd data={duongDangMo === "/" ? goiLd(ldToChuc(), ldWebsite(), ldUngDung()) : goiLd(ldToChuc(), ldWebsite())} />
-        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-jade focus:px-4 focus:py-2 focus:text-white">
+        <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">
           Bỏ qua điều hướng
         </a>
         {/* Nội dung từ CMS chạy song song, không chặn byte đầu của trang khi CMS chậm (audit 2026-10-12). */}

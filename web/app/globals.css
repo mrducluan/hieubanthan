@@ -18,11 +18,17 @@
     --fg: 15 23 42;            /* #0F172A — Tương phản > 15:1 */
     --fg-muted: 51 65 85;      /* #334155 — Tương phản 8.8:1 */
     --fg-faint: 71 85 105;     /* #475569 — Tương phản ≥ 6.5:1 cả trên nền pha màu */
-    --jade: 3 98 71;           /* #036247 — ĐÃ TÍNH (≥ 4,5:1 cả trên nền pha 15% của chính nó) */
-    --gold: 118 74 0;          /* #764A00 — DIỄN GIẢI, vàng thật (≥ 4,5:1 cả trên nền pha màu — đo ui-v2-cua.spec.ts) */
-    --gold-fg: 255 255 255;    /* Chữ trên nền bg-gold ở Light Mode */
+    /* Hai bản cho mỗi màu nhấn (UI-V2b, 2026-12-08): --gold / --jade là bản TƯƠI cho nền nút, viền, icon, quầng sáng,
+       nét vẽ (nền Sáng mà dùng bản đậm thì mọi điểm nhấn thành nâu đục, chìm); --gold-chu / --jade-chu là bản ĐẬM chỉ cho
+       CHỮ (≥ 4,5:1 cả trên nền pha màu — đo ui-v2-cua.spec.ts). Tailwind: text-gold / text-jade tự lấy bản chữ. */
+    --jade: 14 159 136;        /* #0E9F88 — ngọc tươi (nét, viền, nền) */
+    --jade-chu: 3 98 71;       /* #036247 — chữ ĐÃ TÍNH */
+    --jade-fg: 2 40 32;        /* chữ trên nền bg-jade */
+    --gold: 212 149 28;        /* #D4951C — vàng tươi (nét, viền, nền nút, quầng sáng) */
+    --gold-chu: 118 74 0;      /* #764A00 — chữ DIỄN GIẢI */
+    --gold-fg: 42 27 0;        /* #2A1B00 — chữ trên nền bg-gold (≥ 7:1) */
     --moon: 79 70 229;         /* #4F46E5 — TỰ SOI Thiên Thanh Iris (6.3:1) */
-    --cinnabar: 194 65 12;     /* #C2410C — báo lỗi / hành Hoả (4,5:1). KHÔNG dùng cho mức "cần lưu ý". */
+    --cinnabar: 168 52 8;      /* #A83408 — báo lỗi / hành Hoả (≥ 4,5:1 cả trên nền pha 10% của chính nó). KHÔNG dùng cho mức "cần lưu ý". */
     --tot: 0 200 117;          /* #00C875 — Xanh ngọc neon viền/chấm Việc tốt */
     --tot-chu: 3 94 68;        /* #035E44 — chữ "thuận" (≥ 4,5:1 trên nền thẻ "thuận" pha màu) */
     --chuy: 194 98 14;         /* #C2620E — HỔ PHÁCH viền/chấm "cần lưu ý" (3,6:1, không đỏ — VH-1) */
@@ -69,6 +75,7 @@
       --fg-faint: 140 156 182; /* #8C9CB6 — Tương phản ≥ 5.5:1 cả trên thẻ pha màu */
       --jade: 45 212 191;      /* #2DD4BF — ĐÃ TÍNH & CTA Ngọc Lam Quang */
       --gold: 251 191 36;      /* #FBBF24 — DIỄN GIẢI & Sao Hổ Phách Sáng */
+      --jade-chu: 45 212 191; --gold-chu: 251 191 36; --jade-fg: 4 19 22;
       --gold-fg: 26 20 6;      /* #1A1406 — Chữ trên nền bg-gold ở Dark Mode */
       --moon: 129 140 248;     /* #818CF8 — TỰ SOI Iris Sáng */
       --cinnabar: 239 138 111; /* san hô cũ — báo lỗi / hành Hoả */
@@ -115,6 +122,7 @@
     --jade: 45 212 191;
     --gold: 251 191 36;
     --gold-fg: 26 20 6;
+    --jade-chu: 45 212 191; --gold-chu: 251 191 36; --jade-fg: 4 19 22;
     --moon: 129 140 248;
     --cinnabar: 239 138 111;
     --tot: 16 245 160;
@@ -183,7 +191,7 @@
   h1, h2, h3 { @apply font-serif font-medium tracking-tight; text-wrap: balance; }
   /* PERF-1: chữ nghiêng serif dùng bản Newsreader nghiêng riêng (không preload, chỉ tải khi trang có). */
   .font-serif.italic, :where(h1, h2, h3, .font-serif) .italic { font-family: var(--font-display-italic), var(--font-display), Georgia, serif; }
-  :focus-visible { outline: 2px solid rgb(var(--jade)); outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid rgb(var(--jade-chu)); outline-offset: 2px; border-radius: 6px; }
   ::selection { background: rgb(var(--jade) / 0.25); }
 }
 
@@ -204,6 +212,14 @@
     :root:not([data-theme="light"]) .star-field-hero { opacity: 0.65; }
   }
   :root[data-theme="dark"] .star-field-hero { opacity: 0.65; }
+
+  /* Hình trang trí lớn (vòng số trang chủ, chín mảng /huyen-hoc): nền Tối có quầng tinh vân màu; nền Sáng thay bằng
+     quầng TRẮNG (đĩa sáng nổi khỏi nền bạc) + nét nối đậm hơn. Biến chỉ khai ở nền Sáng; nền Tối dùng giá trị dự phòng. */
+  :root[data-theme="light"] { --hinh-nen: 255 255 255; --hinh-nen-a: 0.95; --hinh-nen-b: 0.5; --hinh-net: 0.55; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --hinh-nen: 255 255 255; --hinh-nen-a: 0.95; --hinh-nen-b: 0.5; --hinh-net: 0.55; }
+  }
+
 
   /* UI-V2 Lăng Kính Sơn Thủy: ba cấp độ kính (Chrome nổi · Thẻ kính lỏng · Bề mặt đọc bài sạch). */
   .glass, .glass-chrome, .glass-sidebar {
@@ -378,7 +394,7 @@
   /* Vòng thử v3 #24: nhãn đầu mục chữ HOA ≥ 12px và màu fg-muted — giãn chữ gọn cho điện thoại. */
   .eyebrow { @apply text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-fg-muted; }
   .text-gradient-gold {
-    background: linear-gradient(135deg, rgb(var(--jade)) 0%, rgb(var(--gold)) 100%);
+    background: linear-gradient(135deg, rgb(var(--jade-chu)) 0%, rgb(var(--gold-chu)) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .prose-vn p + p { margin-top: 0.75rem; }
@@ -473,15 +489,15 @@
 }
 
 /* LG-ĐS / UI-V2 — hộp nổi bật + chip mức tự động dùng token theo Sáng/Tối (tương phản ≥ 4.5:1 cả hai chế độ). */
-.hop-nb { --hop: var(--gold); border: 1px solid rgb(var(--hop) / 0.38); background: rgb(var(--hop) / 0.08); }
-.hop-nb[data-loai="cot_loi"] { --hop: var(--gold); border-width: 1.5px; border-color: rgb(var(--hop) / 0.65);
-  background: linear-gradient(160deg, rgb(var(--hop) / 0.14), rgb(var(--hop) / 0.04)); }
+.hop-nb { --hop: var(--gold-chu); --hb: var(--gold); border: 1px solid rgb(var(--hb) / 0.38); background: rgb(var(--hb) / 0.08); }
+.hop-nb[data-loai="cot_loi"] { --hop: var(--gold-chu); --hb: var(--gold); border-width: 1.5px; border-color: rgb(var(--hb) / 0.65);
+  background: linear-gradient(160deg, rgb(var(--hb) / 0.14), rgb(var(--hb) / 0.04)); }
 .hop-nb[data-loai="diem_manh"], .hop-nb[data-loai="thoi_diem"][data-muc="thuan"], .hop-nb[data-sac="tot"] { --hop: var(--tot-chu); --hb: var(--tot); }
 .hop-nb[data-loai="luu_y"], .hop-nb[data-loai="thoi_diem"][data-muc="can_chu_dong"], .hop-nb[data-sac="chuy"] { --hop: var(--chuy-chu); --hb: var(--chuy); }
 .hop-nb[data-loai="thoi_diem"][data-muc="can_bang"] { --hop: var(--fg-muted); --hb: var(--fg-faint); }
 .hop-nb:is([data-loai="diem_manh"], [data-loai="luu_y"], [data-loai="thoi_diem"][data-muc], [data-sac="tot"], [data-sac="chuy"]) { border-color: rgb(var(--hb) / 0.58); background: linear-gradient(155deg, rgb(var(--hb) / 0.14), rgb(var(--hb) / 0.04)); }
 .hop-nb:is([data-loai="loi_khuyen"], [data-sac="soi"]) { --hop: var(--moon); border-color: rgb(var(--moon) / 0.45); background: rgb(var(--moon) / 0.08); }
-.hop-nb[data-loai="thoi_diem"]:not([data-muc]) { --hop: var(--jade); }
+.hop-nb[data-loai="thoi_diem"]:not([data-muc]) { --hop: var(--jade-chu); --hb: var(--jade); border-color: rgb(var(--hb) / 0.38); background: rgb(var(--hb) / 0.08); }
 .hop-nb .hop-nhan, .hop-nb .hop-icon { color: rgb(var(--hop)); }
 .chip-muc { --muc: var(--fg-muted); color: rgb(var(--muc)); border: 1px solid rgb(var(--muc) / 0.45); background: rgb(var(--muc) / 0.10); }
 .cham-muc { --muc: var(--fg-muted); background: rgb(var(--muc)); }
@@ -503,11 +519,11 @@
 .bd-hanh[data-hanh="thuy"] { --hanh: var(--moon); }
 .bd-hanh[data-hanh="hoa"] { --hanh: var(--cinnabar); }
 .bd-hanh[data-hanh="tho"] { --hanh: var(--gold); }
-.la-so-giay .hop-nb[data-loai="cot_loi"] { --hop: 139 91 16; }
-.la-so-giay .hop-nb[data-loai="diem_manh"] { --hop: 27 116 58; }
-.la-so-giay .hop-nb[data-loai="luu_y"] { --hop: 150 80 10; }
-.la-so-giay .hop-nb[data-loai="loi_khuyen"] { --hop: 98 72 178; }
-.la-so-giay .hop-nb[data-loai="thoi_diem"] { --hop: 29 78 137; }
+.la-so-giay .hop-nb[data-loai="cot_loi"] { --hop: 139 91 16; --hb: 139 91 16; }
+.la-so-giay .hop-nb[data-loai="diem_manh"] { --hop: 27 116 58; --hb: 27 116 58; }
+.la-so-giay .hop-nb[data-loai="luu_y"] { --hop: 150 80 10; --hb: 150 80 10; }
+.la-so-giay .hop-nb[data-loai="loi_khuyen"] { --hop: 98 72 178; --hb: 98 72 178; }
+.la-so-giay .hop-nb[data-loai="thoi_diem"] { --hop: 29 78 137; --hb: 29 78 137; }
 .la-so-giay :is(.chip-muc, .cham-muc, .chuong-gap) { --muc: 80 80 110; }
 .la-so-giay :is(.chip-muc, .cham-muc)[data-muc="thuan"], .la-so-giay .chuong-gap[data-gap-muc="thuan"] { --muc: 27 116 58; }
 .la-so-giay :is(.chip-muc, .cham-muc)[data-muc="can_chu_dong"], .la-so-giay .chuong-gap[data-gap-muc="can_chu_dong"] { --muc: 150 80 10; }
@@ -628,3 +644,11 @@ html[data-sb="gon"] [data-thanh-ben] { width: 4.5rem; }
 html[data-sb="gon"] [data-thanh-ben] .tb-chu { display: none; }
 html[data-sb="gon"] [data-thanh-ben] .tb-dau { justify-content: center; }
 
+/* Ngoài @layer: Tailwind không sinh biến thể hover / group cho các luật ghép class này (sinh ra CSS hỏng). */
+/* Nút / chip nền vàng hoặc ngọc ĐẶC mà ghi chữ bằng text-bg: ở nền Sáng text-bg là màu bạc sáng → trên nền tươi
+   không đọc được; đổi sang chữ tối của từng màu. Nền Tối: --gold-fg / --jade-fg đã tối như text-bg nên không đổi. */
+.bg-gold.text-bg, .hover\:bg-gold:hover.text-bg { color: rgb(var(--gold-fg)); }
+.bg-jade.text-bg { color: rgb(var(--jade-fg)); }
+/* Icon (svg) mang text-gold / text-jade là hình, không phải chữ → dùng bản tươi như nền Tối, không bản chữ đậm. */
+svg.text-gold { color: rgb(var(--gold)); }
+svg.text-jade { color: rgb(var(--jade)); }
