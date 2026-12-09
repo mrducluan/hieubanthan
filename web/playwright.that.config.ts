@@ -18,6 +18,11 @@ const WEB_PORT = 3100;
 const BAN_BUILD = Boolean(process.env.CI) || process.env.E2E_PROD === "1";
 const TAT = { OPENROUTER_API_KEY: "", ENGINE_API_KEY: "", SUPABASE_URL: "", SUPABASE_ANON_KEY: "", NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_GTM_ID: "", NEXT_PUBLIC_GA_ID: "" };
 
+// Máy chủ thử giữ kết nối rảnh cả ngày: Playwright dùng MỘT http.Agent keep-alive cho mọi page.request của cả lượt chạy,
+// còn `next start` mặc định đóng kết nối rảnh sau 5 giây. Máy chủ đang bận (vẽ trang, ảnh /og) đúng lúc qua mốc 5 giây thì
+// đóng socket khi yêu cầu mới đã gửi lên socket đó → "read ECONNRESET" (co-van-tam-tai.spec.ts, 2026-12-09; docs/harness/LOI-LOT.md).
+const GIU_KET_NOI = "--keepAliveTimeout 86400000";
+
 export default defineConfig({
   testDir: "./e2e-that",
   fullyParallel: false,
@@ -46,7 +51,7 @@ export default defineConfig({
     {
       // Xoá bộ nhớ đệm dữ liệu (unstable_cache: bảng tỉ lệ kiểm chứng 1 giờ, cài đặt 60 giây) — tồn tại qua các lần chạy
       // trong .next/cache/fetch-cache → lượt trước (hoặc e2e thường không Supabase) để lại bảng rỗng / cài đặt cũ.
-      command: BAN_BUILD ? `rm -rf .next/cache/fetch-cache && npm run build && npm run start -- --port ${WEB_PORT}` : `rm -rf .next/cache/fetch-cache && npm run dev -- --port ${WEB_PORT}`,
+      command: BAN_BUILD ? `rm -rf .next/cache/fetch-cache && npm run build && npm run start -- --port ${WEB_PORT} ${GIU_KET_NOI}` : `rm -rf .next/cache/fetch-cache && npm run dev -- --port ${WEB_PORT}`,
       url: `http://localhost:${WEB_PORT}`,
       env: {
         ...TAT, ENGINE_URL: `http://127.0.0.1:${ENGINE_PORT}`, NEXT_PUBLIC_SITE_URL: `http://localhost:${WEB_PORT}`, NEXT_PUBLIC_E2E: "1",
