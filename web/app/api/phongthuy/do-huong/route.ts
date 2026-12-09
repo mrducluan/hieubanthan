@@ -19,8 +19,8 @@ const Input = z.object({
     moc_nam: z.enum(["lap_xuan", "tet_viet", "tet_trung"]).optional(),
   }).strict().optional(),
 }).strict()
-  .refine((v) => (v.do_huong == null) !== (v.mau == null), { message: "cần đúng một trong hai: do_huong hoặc mau" })
-  .refine((v) => v.bac !== "that" || v.toa_do != null, { message: "bac = that cần toa_do" });
+  .refine((v) => (v.do_huong == null) !== (v.mau == null), { message: "Cần đúng một cách đo: nhập số độ hoặc đo bằng la bàn điện thoại." })
+  .refine((v) => v.bac !== "that" || v.toa_do != null, { message: "Muốn đọc theo bắc thật thì cần vị trí đo để tính độ lệch từ." });
 
 export function POST(req: Request) {
   return goiEngine(req, Input, "/v1/phongthuy/do-huong");

@@ -1,12 +1,13 @@
 {
   "_nguon": "Stage 3.3 English overlay — five-school numerology comparison (optional, secondary).",
-  "_trang_thai": "nhap_may",
+  "_trang_thai": "nhap_ai_cho_duyet",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "thanso_da_phai",
   "school_id": "da_phai_thanso",
   "khung": {
-    "tieu_de": "Five-School Numerology Perspective Comparison",
-    "phu_de": "From the same birth date (and your name, if you enter it), each approach looks at a different side: the life path rhythm, the number as a musical note, the classical quality of the number, the ruling number and its peaks, and the compound number of a name. This is an extra comparison; each column is read on its own, with no combined score.",
-    "cau_noi_dong_phuong": "Numerology sketches core temperament and 9-year cycles from your solar birth date alone; to examine 12 specific life domains (career, property, partnerships) with birth hour and seasonal five-element structure, explore Zi Wei Dou Shu and BaZi alongside it.",
+    "tieu_de": "Comparing Five Schools of Numerology",
+    "phu_de": "From the same birth date (and your full name, if you enter it), each approach looks at a different side: the rhythm of your Life Path, the number as a musical note, the classical character of the number, the Ruling Number and its Peaks, and the compound number of your name. This is an extra comparison. Read each column on its own; there is no combined score.",
+    "cau_noi_dong_phuong": "Numerology gives a quick sketch of your dominant traits and your 9-year cycle from your solar birth date alone. To look more deeply at the 12 areas of life (money, home and family, partners) using your birth hour and birth season, you can also compare it with Zi Wei Dou Shu and BaZi.",
     "ten_phai": {
       "pitago_hien_dai": "Modern Pythagorean",
       "balliett_1908": "The number as a musical note (1908)",
@@ -16,28 +17,28 @@
     },
     "lien_ket": [
       {
-        "ten": "Explore the 12-Palace Zi Wei chart",
+        "ten": "See your 12-palace Zi Wei Dou Shu chart",
         "duong": "/tu-vi"
       },
       {
-        "ten": "Explore the BaZi Four Pillars by birth season",
+        "ten": "See your BaZi Four Pillars by birth season",
         "duong": "/bat-tu"
       }
     ]
   },
   "mau": {
-    "pitago": "Life Path {dd}; {nam} is Personal Year {nam_cn}. {ung_dung}",
-    "balliett": "Your reduced birth number is {so}. This approach reads the number as a musical note to be learned in full, focusing on daily habits rather than predicting events.",
-    "westcott": "The classical approach reads the number {so} as a quality and a structural proportion, not as a forecast of events.",
-    "phillips": "Ruling Number {scd}; the current Peak carries number {dinh}, from age {tu} to {den}.",
+    "pitago": "Life Path {dd}; {nam} is your Personal Year {nam_cn}. {ung_dung}",
+    "balliett": "Your reduced birth number is {so}. This approach reads the number as a musical note of your own that you learn to play in full. It focuses on how you live day to day, not on predicting events.",
+    "westcott": "The classical approach reads the number {so} as a quality and a structural proportion, not as a way to predict events.",
+    "phillips": "Ruling Number {scd}. The Peak you are in now carries the number {dinh}, from age {tu} to {den}.",
     "phillips_khong_dinh": "Ruling Number {scd}.",
-    "chaldea_ten": "Your name gives {so}; birth day {ngay} gives root {goc_ngay}.",
-    "chaldea_ngay": "Birth day {ngay} gives root {goc_ngay}. Enter your name to add the name number.",
-    "can_ho_ten": "A name is needed to compute the name number on the Chaldean letter table.",
+    "chaldea_ten": "Your full name gives {so}; your birth day {ngay} gives the root {goc_ngay}.",
+    "chaldea_ngay": "Your birth day {ngay} gives the root {goc_ngay}. Enter your full name to add the name number.",
+    "can_ho_ten": "Your full name is needed to work out the name number from the Chaldean letter table.",
     "can_cu_pitago": "Pythagorean: Life Path {dd}, Personal Year {nam_cn} (counted from January 1).",
-    "can_cu_balliett": "The Philosophy of Numbers (1908): the birth number {so} read as a musical note.",
-    "can_cu_phillips": "Phillips: Ruling Number = all birth-date digits added across ({cach}).",
-    "can_cu_chaldea": "Chaldean (Cheiro, 1926): sound-based letter table, values 1-8, compound numbers 10-52 kept."
+    "can_cu_balliett": "The Philosophy of Numbers (1908): reads the birth number {so} as a musical note.",
+    "can_cu_phillips": "Phillips: Ruling Number = the sum of every digit in the birth date ({cach}).",
+    "can_cu_chaldea": "Chaldean (Cheiro, 1926): letters valued by sound from 1 to 8; compound numbers 10–52 are kept."
   },
   "trich_co_dien": {
     "balliett_1908": {
@@ -62,51 +63,51 @@
   "theo_so": {
     "1": {
       "nhan": "Independent Initiative",
-      "ung_dung": "Lead through concrete example while inviting candid feedback before locking decisions."
+      "ung_dung": "Lead by doing the work yourself, and hear out pushback before you make the call."
     },
     "2": {
-      "nhan": "Bridge & Mediation",
-      "ung_dung": "Keep healthy personal boundaries so empathy stays constructive rather than draining."
+      "nhan": "Connection & Harmony",
+      "ung_dung": "Keep clear personal boundaries so your sensitivity doesn't turn into doing other people's work for them."
     },
     "3": {
-      "nhan": "Expression & Synthesis",
-      "ung_dung": "Ship one finished creative piece at a time instead of scattering sparks across too many drafts."
+      "nhan": "Expression & Creativity",
+      "ung_dung": "Turn ideas into finished work, on time, instead of opening too many projects you never finish."
     },
     "4": {
-      "nhan": "Structure & Craft",
-      "ung_dung": "Build reliable step-by-step systems while leaving room to adapt when conditions shift."
+      "nhan": "Foundations & Process",
+      "ung_dung": "Build systems step by step and stick with them, while leaving room to adjust when circumstances change."
     },
     "5": {
-      "nhan": "Adaptability & Exploration",
-      "ung_dung": "Anchor curiosity onto one compounding skill so variety builds long-term mastery."
+      "nhan": "Experience & Change",
+      "ung_dung": "Anchor your freedom to one deep area of skill, so that each new thing you try adds up to long-term value."
     },
     "6": {
-      "nhan": "Stewardship & Care",
-      "ung_dung": "Support family and team through shared responsibility rather than perfectionist over-carrying."
+      "nhan": "Responsibility & Care",
+      "ung_dung": "Look after your family and your team by earning trust and handing out specific tasks, not by trying to be perfect."
     },
     "7": {
-      "nhan": "Inquiry & Discernment",
-      "ung_dung": "Pair quiet analytical depth with regular, grounded communication in everyday life."
+      "nhan": "Reflection & Analysis",
+      "ung_dung": "Pair your independent research with sharing practical results in everyday life."
     },
     "8": {
-      "nhan": "Stewardship of Resources",
-      "ung_dung": "Balance operational execution with transparent governance and sustainable pacing."
+      "nhan": "Organizing & Managing Resources",
+      "ung_dung": "Measure success by the real value you create for the community, alongside solid financial discipline."
     },
     "9": {
-      "nhan": "Broad Perspective & Service",
-      "ung_dung": "Close completed chapters cleanly so generosity focuses where it genuinely helps."
+      "nhan": "Completion & Wide Service",
+      "ung_dung": "Know when to close out commitments that have run their course, so your energy goes to what truly helps."
     },
     "11": {
-      "nhan": "Heightened Insight & Inspiration (Master 11/2)",
-      "ung_dung": "Ground intuitive sensitivity in the steady daily rhythm of root number 2."
+      "nhan": "Keen Intuition & Inspiration (Master Number 11/2)",
+      "ung_dung": "Anchor your quick flashes of inspiration to the steady daily routine of root number 2, so your nerves don't get overloaded."
     },
     "22": {
-      "nhan": "Large-Scale Practical Builder (Master 22/4)",
-      "ung_dung": "Lay the disciplined bricks of root number 4 first before scaling ambitious blueprints."
+      "nhan": "Practical Building at Scale (Master Number 22/4)",
+      "ung_dung": "Lay the disciplined bricks of root number 4, one by one, before you widen the big vision."
     },
     "33": {
-      "nhan": "Compassionate Mentorship (Master 33/6)",
-      "ung_dung": "Protect personal equilibrium on root number 6 before taking on wider mentoring roles."
+      "nhan": "Dedicated Support & Guidance (Master Number 33/6)",
+      "ung_dung": "Keep your own stamina steady on the base of number 6 before you take on more responsibility for the community."
     }
   }
 }

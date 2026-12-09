@@ -41,7 +41,7 @@ class SinhInput(BaseModel):
     @model_validator(mode="after")
     def _can_nam(self) -> "SinhInput":
         if self.birth_date is None and self.birth_year is None:
-            raise ValueError("cần birth_date hoặc birth_year")
+            raise ValueError("Cần ngày sinh hoặc năm sinh.")
         return self
 
     def sinh(self) -> dict:
@@ -92,11 +92,11 @@ class DoHuongInput(BaseModel):
         if self.toa_do is not None and not (-90 <= self.toa_do[0] <= 90 and -180 <= self.toa_do[1] <= 180):
             raise ValueError("Toạ độ không hợp lệ")
         if self.bac == "that" and self.toa_do is None:
-            raise ValueError("bac = 'that' cần toa_do để tính độ lệch từ")
+            raise ValueError("Muốn đọc theo bắc thật thì cần vị trí đo để tính độ lệch từ.")
         if (self.do_huong is None) == (self.mau is None):
-            raise ValueError("cần đúng một trong hai: do_huong hoặc mau")
+            raise ValueError("Cần đúng một cách đo: nhập số độ hoặc đo bằng la bàn điện thoại.")
         if self.mau is None and (self.mau_2 is not None or self.sai_so is not None or self.sai_so_2 is not None):
-            raise ValueError("mau_2 / sai_so chỉ đi cùng mau")
+            raise ValueError("Lần đo thứ hai và sai số chỉ dùng khi đo bằng la bàn điện thoại.")
         if any(not (0 <= x < 360) for x in (self.mau or []) + (self.mau_2 or [])):
             raise ValueError("số độ phải trong [0, 360)")
         return self
@@ -305,7 +305,7 @@ class AnhVao(BaseModel):
         try:
             base64.b64decode(v, validate=True)
         except (binascii.Error, ValueError):
-            raise ValueError("Dữ liệu ảnh không phải base64 hợp lệ (bỏ tiền tố data: nếu có).")
+            raise ValueError("Ảnh gửi lên bị hỏng hoặc sai định dạng. Bạn chọn lại ảnh nhé.")
         return v
 
 
@@ -411,7 +411,7 @@ def _van_xay_field():
 
 def _mot_nam_xay(nam_xay: int | None, van_xay: int | None) -> None:
     if nam_xay is not None and van_xay is not None:
-        raise ValueError("chỉ gửi một trong hai: nam_xay hoặc van_xay")
+        raise ValueError("Chỉ chọn một: năm xây hoặc khoảng năm xây.")
 
 
 class HuyenKhongInput(BaseModel):
@@ -430,9 +430,9 @@ class HuyenKhongInput(BaseModel):
     @model_validator(mode="after")
     def _can_toa(self) -> "HuyenKhongInput":
         if sum(x is not None for x in (self.toa, self.do, self.huong_do)) != 1:
-            raise ValueError("cần đúng một trong ba: toa, do hoặc huong_do")
+            raise ValueError("Cần đúng một trong ba: toạ sơn, độ toạ hoặc độ hướng nhà.")
         if self.nam_xay is None and self.van_xay is None:
-            raise ValueError("cần nam_xay hoặc van_xay")
+            raise ValueError("Cần năm xây hoặc khoảng năm xây.")
         _mot_nam_xay(self.nam_xay, self.van_xay)
         return self
 
@@ -688,7 +688,7 @@ class ThangNayInput(BaseModel):
     @model_validator(mode="after")
     def _can_huong(self) -> "ThangNayInput":
         if self.huong_do is None and self.huong is None:
-            raise ValueError("cần huong_do hoặc huong")
+            raise ValueError("Cần hướng nhà (số độ hoặc tên hướng).")
         _mot_nam_xay(self.nam_xay, self.van_xay)
         return self
 
@@ -871,9 +871,9 @@ class VatViTriInput(BaseModel):
     @model_validator(mode="after")
     def _mot_nguon(self) -> "VatViTriInput":
         if (self.mau is None) == (self.diem is None):
-            raise ValueError("mỗi vật cần đúng một trong hai: mau (la bàn) hoặc diem (khung)")
+            raise ValueError("Mỗi chỗ cần đúng một cách ghi: đo bằng la bàn hoặc chạm trên sơ đồ.")
         if self.diem is None and (self.kich_thuoc is not None or self.huong_cua is not None):
-            raise ValueError("kich_thuoc / huong_cua chỉ đi với điểm trên khung")
+            raise ValueError("Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.")
         if self.kich_thuoc is not None and not all(0.3 <= x <= 200 for x in self.kich_thuoc):
             raise ValueError("kích thước phòng phải trong 0,3–200 m")
         if self.mau is not None and any(not (0 <= x < 360) for x in self.mau):

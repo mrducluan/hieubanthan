@@ -10,7 +10,7 @@
       "nguyen_to": "lua",
       "pham_chat": "thong_linh",
       "chu_tinh": "hoa_tinh",
-      "tom_tat": "Aries expresses direct initiative, candid candor, and quick readiness to begin."
+      "tom_tat": "Aries stands out for taking the initiative, being straightforward, and spotting the chance to begin."
     },
     "kim_nguu": {
       "ten": "Taurus",
@@ -18,7 +18,7 @@
       "nguyen_to": "dat",
       "pham_chat": "kien_dinh",
       "chu_tinh": "kim_tinh",
-      "tom_tat": "Taurus expresses steady accumulation, tangible craft, and unhurried reliability."
+      "tom_tat": "Taurus stands out for steady building, valuing what is real and substantial, and keeping a stable pace."
     },
     "song_tu": {
       "ten": "Gemini",
@@ -26,7 +26,7 @@
       "nguyen_to": "khi",
       "pham_chat": "linh_hoat",
       "chu_tinh": "thuy_tinh",
-      "tom_tat": "Gemini expresses curious inquiry, agile dialogue, and multi-threaded learning."
+      "tom_tat": "Gemini stands out for a quick nose for information, connecting in many directions, and learning on the fly."
     },
     "cu_giai": {
       "ten": "Cancer",
@@ -34,7 +34,7 @@
       "nguyen_to": "nuoc",
       "pham_chat": "thong_linh",
       "chu_tinh": "mat_trang",
-      "tom_tat": "Cancer expresses protective care, emotional memory, and devotion to safe belonging."
+      "tom_tat": "Cancer stands out for protectiveness, valuing a sense of security, and close, warm bonds."
     },
     "su_tu": {
       "ten": "Leo",
@@ -42,7 +42,7 @@
       "nguyen_to": "lua",
       "pham_chat": "kien_dinh",
       "chu_tinh": "mat_troi",
-      "tom_tat": "Leo expresses warm self-direction, generous presence, and wholehearted expression."
+      "tom_tat": "Leo stands out for warm self-direction and a need for room to create, generously and sincerely."
     },
     "xu_nu": {
       "ten": "Virgo",
@@ -50,7 +50,7 @@
       "nguyen_to": "dat",
       "pham_chat": "linh_hoat",
       "chu_tinh": "thuy_tinh",
-      "tom_tat": "Virgo expresses discerning refinement, practical service, and clean organization."
+      "tom_tat": "Virgo stands out for careful sorting, fine-tuning processes, and being practically useful."
     },
     "thien_binh": {
       "ten": "Libra",
@@ -58,7 +58,7 @@
       "nguyen_to": "khi",
       "pham_chat": "thong_linh",
       "chu_tinh": "kim_tinh",
-      "tom_tat": "Libra expresses fair-minded mediation, relational poise, and balanced proportion."
+      "tom_tat": "Libra stands out for weighing things fairly, handling relationships well, and a sense of harmony and beauty."
     },
     "bo_cap": {
       "ten": "Scorpio",
@@ -66,7 +66,7 @@
       "nguyen_to": "nuoc",
       "pham_chat": "kien_dinh",
       "chu_tinh": "hoa_tinh",
-      "tom_tat": "Scorpio expresses focused intensity, root-cause honesty, and deep loyalty."
+      "tom_tat": "Scorpio stands out for deep focus, looking straight at the heart of things, and holding firmly to commitments."
     },
     "nhan_ma": {
       "ten": "Sagittarius",
@@ -74,7 +74,7 @@
       "nguyen_to": "lua",
       "pham_chat": "linh_hoat",
       "chu_tinh": "moc_tinh",
-      "tom_tat": "Sagittarius expresses broad horizon-seeking, candid synthesis, and love of exploration."
+      "tom_tat": "Sagittarius stands out for its wide view, a love of exploring big ideas, and experiences far from home."
     },
     "ma_ket": {
       "ten": "Capricorn",
@@ -82,7 +82,7 @@
       "nguyen_to": "dat",
       "pham_chat": "thong_linh",
       "chu_tinh": "tho_tinh",
-      "tom_tat": "Capricorn expresses long-horizon discipline, structural accountability, and earned mastery."
+      "tom_tat": "Capricorn stands out for long-haul discipline, taking responsibility, and building foundations step by step."
     },
     "bao_binh": {
       "ten": "Aquarius",
@@ -90,7 +90,7 @@
       "nguyen_to": "khi",
       "pham_chat": "kien_dinh",
       "chu_tinh": "tho_tinh",
-      "tom_tat": "Aquarius expresses independent systems thinking, principled reform, and civic perspective."
+      "tom_tat": "Aquarius stands out for independent thinking, caring about better systems, and the good of the group."
     },
     "song_ngu": {
       "ten": "Pisces",
@@ -98,14 +98,14 @@
       "nguyen_to": "nuoc",
       "pham_chat": "linh_hoat",
       "chu_tinh": "moc_tinh",
-      "tom_tat": "Pisces expresses receptive empathy, imaginative synthesis, and quiet compassion."
+      "tom_tat": "Pisces stands out for subtle compassion, rich artistic intuition, and a generous heart."
     }
   },
   "hanh_tinh": {
     "mat_troi": {
       "ten": "Sun",
       "ky_hieu": "☉",
-      "vai_tro": "core conscious identity and vital direction",
+      "vai_tro": "your core sense of self and your source of self-directed vitality",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "You feel most alive when you start something new and make your own call; you bounce back fast and dare to go first.",
@@ -172,7 +172,7 @@
     "mat_trang": {
       "ten": "Moon",
       "ky_hieu": "☽",
-      "vai_tro": "instinctive emotional rhythm, habit patterns, and inner safety",
+      "vai_tro": "your natural emotional rhythm, habitual reflexes, and need for security",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "You need freedom and quick responses; feelings flare up and pass fast, and you say what you see.",
@@ -217,7 +217,7 @@
         "nhan_ma": {
           "diem_sang": "You need space and new experiences to feel happy; optimistic and quick to bounce back.",
           "nen_de_y": "You may dodge heavy feelings by going out or keeping busy; sitting with sadness is hard.",
-          "viec_ung_dung": "When something sad happens, set aside one session just to think it through before looking for something new."
+          "viec_ung_dung": "When something sad happens, set aside some time just to think it through before looking for something new to do."
         },
         "ma_ket": {
           "diem_sang": "You feel settled when things are under control and responsibilities are clear; steady and rarely complaining.",
@@ -231,7 +231,7 @@
         },
         "song_ngu": {
           "diem_sang": "You sense things finely, empathize easily and need quiet time and your own inner world.",
-          "nen_de_y": "You may absorb other people's feelings as your own and feel drained without knowing why; you may escape.",
+          "nen_de_y": "You may absorb other people's feelings as your own and feel drained without knowing why; you may want to run from it all.",
           "viec_ung_dung": "After seeing many people, give yourself quiet time; practice asking 'is this feeling mine or theirs?'."
         }
       }
@@ -239,7 +239,7 @@
     "thuy_tinh": {
       "ten": "Mercury",
       "ky_hieu": "☿",
-      "vai_tro": "information processing, reasoning style, and everyday communication",
+      "vai_tro": "how you take in information, analyze it, and put it into words",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "You think fast, speak plainly and decide quickly; you are good at opening a discussion and getting to the point.",
@@ -263,7 +263,7 @@
         },
         "su_tu": {
           "diem_sang": "You speak persuasively, tell stories well and like presenting your ideas to a group.",
-          "nen_de_y": "You may take disagreement as a matter of pride; sometimes you speak to be recognized rather than to exchange.",
+          "nen_de_y": "You may take disagreement as a matter of pride; sometimes you speak to be recognized rather than to trade ideas.",
           "viec_ung_dung": "After you present, invite one suggestion from the listeners and thank them for it in front of everyone."
         },
         "xu_nu": {
@@ -306,10 +306,10 @@
     "kim_tinh": {
       "ten": "Venus",
       "ky_hieu": "♀",
-      "vai_tro": "values, aesthetic taste, and how affection and rapport are shared",
+      "vai_tro": "how you appreciate value and beauty and build goodwill",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "In love you take the lead, like fresh feelings and show them openly; your taste is bold and eye-catching.",
+          "diem_sang": "In love you take the lead, enjoy the thrill of something new, and show it openly; your taste is bold and eye-catching.",
           "nen_de_y": "Your interest may flare fast and cool fast; you may shop on impulse.",
           "viec_ung_dung": "When you like someone or something, wait three days before deciding; if you still like it, go ahead."
         },
@@ -331,7 +331,7 @@
         "su_tu": {
           "diem_sang": "You love warmly and generously and like being appreciated openly; your taste is stylish with a touch of flair.",
           "nen_de_y": "You may feel hurt when overlooked; sometimes you spend to keep up appearances.",
-          "viec_ung_dung": "Each day praise your partner for one specific thing; the way you want to be treated is the way to give."
+          "viec_ung_dung": "Each day praise your partner for one specific thing; treat them the way you want to be treated."
         },
         "xu_nu": {
           "diem_sang": "You show affection through deeds: helping, organizing, remembering things for the other person; you like neatness and refinement.",
@@ -356,7 +356,7 @@
         "ma_ket": {
           "diem_sang": "You love seriously and open up slowly, showing care through responsibility and shared plans; you like classic, lasting things.",
           "nen_de_y": "You may come across as dry and put work ahead of feelings; you may count every coin when spending.",
-          "viec_ung_dung": "Schedule time with your partner the way you schedule work, and keep it on time."
+          "viec_ung_dung": "Schedule time with your partner the way you schedule work, and show up on time."
         },
         "bao_binh": {
           "diem_sang": "You want friendship inside love and respect personal space; your taste is unusual and unlike the crowd.",
@@ -365,7 +365,7 @@
         },
         "song_ngu": {
           "diem_sang": "You love romantically, empathize easily and will give a lot for the one you love; you are moved by art and music.",
-          "nen_de_y": "You may idealize the other person and give beyond your means; money can slip away out of politeness.",
+          "nen_de_y": "You may idealize the other person and give beyond your means; money can slip away because you find it hard to say no.",
           "viec_ung_dung": "Before helping someone with a large sum or a big effort, sleep on it and ask a clear-headed friend."
         }
       }
@@ -373,7 +373,7 @@
     "hoa_tinh": {
       "ten": "Mars",
       "ky_hieu": "♂",
-      "vai_tro": "action drive, boundary assertion, and stamina under pressure",
+      "vai_tro": "your drive to act, how you defend your boundaries, and how you handle pressure",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "You act fast, take on hard tasks and come alive with a challenge; you react at once under pressure.",
@@ -440,7 +440,7 @@
     "moc_tinh": {
       "ten": "Jupiter",
       "ky_hieu": "♃",
-      "vai_tro": "growth horizon, guiding philosophy, and constructive generosity",
+      "vai_tro": "where you broaden your understanding, your beliefs, and your generosity",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "People born while Jupiter was in Aries (a cohort of about one year) tend to do well when they open their own path; they trust their strength and get excited by new starts.",
@@ -507,7 +507,7 @@
     "tho_tinh": {
       "ten": "Saturn",
       "ky_hieu": "♄",
-      "vai_tro": "structural discipline, realistic limits, and long-term craft",
+      "vai_tro": "lessons in discipline, real-world limits, and professional maturity",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "People born while Saturn was in Aries (a cohort of about two and a half years) learn patience and self-control; they mature by seeing through what they start.",
@@ -574,7 +574,7 @@
     "thien_vuong": {
       "ten": "Uranus",
       "ky_hieu": "♅",
-      "vai_tro": "drive to refresh stale habits and protect intellectual autonomy",
+      "vai_tro": "your need to change old ways of doing things and keep room to be independent",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "The generation born while Uranus was in Aries (about six to seven years) shares a drive toward innovating through action and daring to try new methods first. This belongs to a whole generation; what is personal to you shows in the house Uranus occupies and the aspects it makes.",
@@ -627,7 +627,7 @@
           "viec_ung_dung": "Change things step by step from inside the system."
         },
         "bao_binh": {
-          "diem_sang": "The generation born while Uranus was in Aquarius (about six to seven years) shares a drive toward valuing freedom, science, networks and the common good. This belongs to a whole generation; what is personal to you shows in the house Uranus occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Uranus was in Aquarius (about six to seven years) shares a strong regard for freedom, science, networks and the common good. This belongs to a whole generation; what is personal to you shows in the house Uranus occupies and the aspects it makes.",
           "nen_de_y": "You may become emotionally distant.",
           "viec_ung_dung": "Meet friends in person, not only online."
         },
@@ -641,7 +641,7 @@
     "hai_vuong": {
       "ten": "Neptune",
       "ky_hieu": "♆",
-      "vai_tro": "imagination, ideals, and areas needing clear practical grounding",
+      "vai_tro": "imagination, humane ideals, and the hazy areas that need a practical anchor",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "The generation born while Neptune was in Aries (about twelve to fourteen years) shares an ideal of standing up for what they believe. This belongs to a whole generation; what is personal to you shows in the house Neptune occupies and the aspects it makes.",
@@ -708,65 +708,65 @@
     "diem_vuong": {
       "ten": "Pluto",
       "ky_hieu": "♇",
-      "vai_tro": "deep pruning of outgrown structures and quiet regeneration",
+      "vai_tro": "letting go of the old and rebuilding your inner strength at a deep level",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "The generation born while Pluto was in Aries (from over a decade to a few decades) lives through deep change around self-assertion and a pioneering spirit. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Aries (anywhere from about a decade to several decades) lives through deep change around self-assertion and a pioneering spirit. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may get into fierce confrontations.",
           "viec_ung_dung": "Use your strength to clear a path for others."
         },
         "kim_nguu": {
-          "diem_sang": "The generation born while Pluto was in Taurus (from over a decade to a few decades) lives through deep change around wealth, land and material values. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Taurus (anywhere from about a decade to several decades) lives through deep change around wealth, land and material values. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may cling to possessions.",
-          "viec_ung_dung": "Review now and then what truly needs keeping."
+          "viec_ung_dung": "Every so often, review what is truly worth keeping."
         },
         "song_tu": {
-          "diem_sang": "The generation born while Pluto was in Gemini (from over a decade to a few decades) lives through deep change around communication, the written word and education. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Gemini (anywhere from about a decade to several decades) lives through deep change around communication, the written word and education. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may get pulled into heated arguments.",
           "viec_ung_dung": "Choose your words carefully when writing in public."
         },
         "cu_giai": {
-          "diem_sang": "The generation born while Pluto was in Cancer (from over a decade to a few decades) lives through deep change around family, homeland and the sense of security. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Cancer (anywhere from about a decade to several decades) lives through deep change around family, homeland and the sense of security. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may carry worries about home.",
           "viec_ung_dung": "Build a steady home life from small habits."
         },
         "su_tu": {
-          "diem_sang": "The generation born while Pluto was in Leo (from over a decade to a few decades) lives through deep change around self-expression, creativity and raising children. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Leo (anywhere from about a decade to several decades) lives through deep change around self-expression, creativity and raising children. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may put too much weight on being recognized.",
           "viec_ung_dung": "Encourage young people to express themselves in their own way."
         },
         "xu_nu": {
-          "diem_sang": "The generation born while Pluto was in Virgo (from over a decade to a few decades) lives through deep change around work, technique and healthy routines. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
-          "nen_de_y": "You may be perfectionist and strict.",
+          "diem_sang": "The generation born while Pluto was in Virgo (anywhere from about a decade to several decades) lives through deep change around work, technique and healthy routines. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "nen_de_y": "You may be a perfectionist and too strict.",
           "viec_ung_dung": "Improve how you work without blaming yourself."
         },
         "thien_binh": {
-          "diem_sang": "The generation born while Pluto was in Libra (from over a decade to a few decades) lives through deep change around marriage, partnership and fairness. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Libra (anywhere from about a decade to several decades) lives through deep change around marriage, partnership and fairness. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may get into tugs of war within relationships.",
           "viec_ung_dung": "Make fair, clear agreements in close relationships."
         },
         "bo_cap": {
-          "diem_sang": "The generation born while Pluto was in Scorpio (from over a decade to a few decades) lives through deep change around power, shared money and what is kept hidden. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Scorpio (anywhere from about a decade to several decades) lives through deep change around power, shared money and what is kept hidden. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may go to extremes and find trust hard.",
           "viec_ung_dung": "Turn your depth into staying power when things get hard."
         },
         "nhan_ma": {
-          "diem_sang": "The generation born while Pluto was in Sagittarius (from over a decade to a few decades) lives through deep change around belief, education and the meeting of nations. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Sagittarius (anywhere from about a decade to several decades) lives through deep change around belief, education and the meeting of nations. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may be rigid about your views.",
           "viec_ung_dung": "Learn from many cultures."
         },
         "ma_ket": {
-          "diem_sang": "The generation born while Pluto was in Capricorn (from over a decade to a few decades) lives through deep change around institutions, work and the structure of society. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Capricorn (anywhere from about a decade to several decades) lives through deep change around institutions, work and the structure of society. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may feel pressure to achieve.",
-          "viec_ung_dung": "Build results slowly and surely, by what you value."
+          "viec_ung_dung": "Build results slowly and surely, guided by what you value."
         },
         "bao_binh": {
-          "diem_sang": "The generation born while Pluto was in Aquarius (from over a decade to a few decades) lives through deep change around technology, community and how we live together. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Aquarius (anywhere from about a decade to several decades) lives through deep change around technology, community and how we live together. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "You may lose balance between self and group.",
           "viec_ung_dung": "Keep your own voice within the group."
         },
         "song_ngu": {
-          "diem_sang": "The generation born while Pluto was in Pisces (from over a decade to a few decades) lives through deep change around inner life, compassion and art. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
+          "diem_sang": "The generation born while Pluto was in Pisces (anywhere from about a decade to several decades) lives through deep change around inner life, compassion and art. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
           "nen_de_y": "The line between you and others may blur.",
           "viec_ung_dung": "Tie your ideals to one concrete action."
         }
@@ -775,65 +775,65 @@
     "la_hau": {
       "ten": "North Node",
       "ky_hieu": "☊",
-      "vai_tro": "unfamiliar growth edge worth practicing deliberately over time",
+      "vai_tro": "a new lesson you need to practice on purpose in order to grow",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "Direction to practice: deciding for yourself and standing up for what you want.",
+          "diem_sang": "What to practice: deciding for yourself and standing up for what you want.",
           "nen_de_y": "You may be used to leaning on others' opinions before choosing.",
           "viec_ung_dung": "Each week make one small decision without asking anyone."
         },
         "kim_nguu": {
-          "diem_sang": "Direction to practice: building your own stability, slowing down, valuing what you already have.",
+          "diem_sang": "What to practice: building your own stability, slowing down, valuing what you already have.",
           "nen_de_y": "You may get swept up in turmoil and other people's business.",
           "viec_ung_dung": "Keep one steady daily habit for a month."
         },
         "song_tu": {
-          "diem_sang": "Direction to practice: being curious, asking questions, listening to many points of view.",
+          "diem_sang": "What to practice: being curious, asking questions, listening to many points of view.",
           "nen_de_y": "You may assume you already know enough.",
           "viec_ung_dung": "Ask one more question before giving your opinion."
         },
         "cu_giai": {
-          "diem_sang": "Direction to practice: caring for your home and letting yourself express feelings.",
+          "diem_sang": "What to practice: caring for your home and letting yourself express feelings.",
           "nen_de_y": "You may focus only on work and position.",
           "viec_ung_dung": "Set aside one evening a week for family."
         },
         "su_tu": {
-          "diem_sang": "Direction to practice: expressing yourself, creating, letting yourself have fun.",
+          "diem_sang": "What to practice: expressing yourself, creating, letting yourself have fun.",
           "nen_de_y": "You may hide in the crowd.",
           "viec_ung_dung": "This month take on one role in front of others."
         },
         "xu_nu": {
-          "diem_sang": "Direction to practice: working with routine, attending to detail, helping in concrete ways.",
+          "diem_sang": "What to practice: working with routine, attending to detail, helping in concrete ways.",
           "nen_de_y": "You may drift and avoid practical tasks.",
           "viec_ung_dung": "Each morning write a list of the day's tasks."
         },
         "thien_binh": {
-          "diem_sang": "Direction to practice: cooperating, listening, weighing others' views.",
+          "diem_sang": "What to practice: cooperating, listening, weighing others' views.",
           "nen_de_y": "You may be used to working alone, your own way.",
           "viec_ung_dung": "Invite someone to join your next task."
         },
         "bo_cap": {
-          "diem_sang": "Direction to practice: going deep, sharing honestly, daring to change.",
+          "diem_sang": "What to practice: going deep, sharing honestly, daring to change.",
           "nen_de_y": "You may cling to familiar safety.",
           "viec_ung_dung": "Tell someone you trust one thing you have kept to yourself."
         },
         "nhan_ma": {
-          "diem_sang": "Direction to practice: looking far ahead, learning big things, living by your own beliefs.",
+          "diem_sang": "What to practice: looking far ahead, learning big things, living by your own beliefs.",
           "nen_de_y": "You may get absorbed in small details.",
           "viec_ung_dung": "Each quarter read one book that widens your view."
         },
         "ma_ket": {
-          "diem_sang": "Direction to practice: taking responsibility and setting long-term goals.",
+          "diem_sang": "What to practice: taking responsibility and setting long-term goals.",
           "nen_de_y": "You may stay too long in the safety of family.",
           "viec_ung_dung": "Write one career goal for the next five years."
         },
         "bao_binh": {
-          "diem_sang": "Direction to practice: contributing to a group and thinking of the common good.",
-          "nen_de_y": "You may need personal attention.",
+          "diem_sang": "What to practice: contributing to a group and thinking of the common good.",
+          "nen_de_y": "You may crave being singled out for attention.",
           "viec_ung_dung": "Join a group effort without needing your name on it."
         },
         "song_ngu": {
-          "diem_sang": "Direction to practice: trusting your intuition, loosening control, living with more compassion.",
+          "diem_sang": "What to practice: trusting your intuition, loosening control, living with more compassion.",
           "nen_de_y": "You may scrutinize and worry over every detail.",
           "viec_ung_dung": "Spend ten minutes a day sitting still, doing nothing."
         }
@@ -842,7 +842,7 @@
     "ke_do": {
       "ten": "South Node",
       "ky_hieu": "☋",
-      "vai_tro": "familiar baseline strengths not to over-rely on out of habit",
+      "vai_tro": "familiar strengths you already have, but shouldn't hide in for too long",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "Familiar strength you already have: independence, quickness, daring to act alone.",
@@ -909,7 +909,7 @@
     "chiron": {
       "ten": "Chiron",
       "ky_hieu": "⚷",
-      "vai_tro": "tender sensitivity that matures into practical wisdom for others",
+      "vai_tro": "a sensitive spot of your own that helps you understand and guide people going through the same thing",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "Sensitive spot: feeling you are not brave enough or not allowed to step forward. Once you understand it, you are often good at helping people in the same situation.",
@@ -977,37 +977,37 @@
   "loi": {
     "ten_asc": "Ascendant (Asc)",
     "ten_mc": "Midheaven (MC)",
-    "tuoi_chua_du": "Detailed birth chart and transit readings are available only for users aged {tuoi} and older.",
-    "mat_trang_doi_cung": "Birth hour unknown: on this date the Moon moves from {c0} into {c1} ({d0}° -> {d1}°). Add your birth time if known to fix your Moon sign and 12 Houses.",
-    "mat_trang_mot_cung": "Even without a birth hour, the Moon stays in {c0} for all 24 hours of your birth date ({d0}° -> {d1}°).",
-    "phuong_phap_lich": "Deterministic astronomical calculation, accurate to under 0.25 arcminutes: the same date, time and place always give the same chart. No personal data is stored."
+    "tuoi_chua_du": "The detailed birth chart and transit readings are only available to people aged {tuoi} and over.",
+    "mat_trang_doi_cung": "Birth time unknown: over the course of this date the Moon moves from {c0} into {c1} ({d0}° → {d1}°). Add your birth time if you know it to pin down your Moon sign and the 12 houses.",
+    "mat_trang_mot_cung": "Even without a birth time, the Moon stays in {c0} for all 24 hours of this date ({d0}° → {d1}°).",
+    "phuong_phap_lich": "Deterministic astronomical calculation with an error under 0.25 arcminutes: the same date, time, and place always produce the same chart. No personal data is stored."
   },
   "pham_gia_ptolemy": {
     "nguon_tham_chieu": "Classical essential dignities table synthesized from Claudius Ptolemy, Tetrabiblos, Book I, Chapters 17-19 (Houses of the Planets and Exaltations of the seven classical bodies).",
     "muc": {
       "vuong_dia": {
         "ten": "Domicile (Rulership)",
-        "giai_thich": "The planet occupies its own classical sign in Ptolemy's scheme: its function expresses directly, steadily, and on its own terms."
+        "giai_thich": "The planet is in the sign it rules in Ptolemy's classical scheme: its natural abilities come out smoothly, actively, and steadily."
       },
       "vuong_ton": {
         "ten": "Exaltation",
-        "giai_thich": "The planet occupies its classical sign of honor in Ptolemy's table: its faculties are heightened and sharp when channeled with discipline."
+        "giai_thich": "The planet is in its sign of honor in Ptolemy's table: its qualities are clearly lifted, and its sharpness comes out easily with discipline."
       },
       "vuong_dia_kiem_vuong_ton": {
         "ten": "Domicile & Exaltation",
-        "giai_thich": "Mercury in Virgo holds both domicile rulership and exaltation in Ptolemy's table: analytical precision, classification, and practical craft operate at peak clarity."
+        "giai_thich": "Mercury in Virgo is both in its own sign and exalted in Ptolemy's table: analytical thinking, sorting, and practical application reach a high degree of sharpness."
       },
       "tu_dia": {
         "ten": "Detriment",
-        "giai_thich": "The planet occupies the sign opposite its classical domicile: its function works through deliberate adaptation rather than automatic habit."
+        "giai_thich": "The planet is in the sign opposite the one it rules: it needs to be used consciously and through real practice rather than on autopilot."
       },
       "suy_dia": {
         "ten": "Fall",
-        "giai_thich": "The planet occupies the sign opposite its classical exaltation: its expression matures through lived calibration and patient boundary-setting."
+        "giai_thich": "The planet is in the sign opposite its exaltation: its energy tends to turn inward, or it needs time and some friction to find the right way to express itself."
       },
       "tu_dia_kiem_suy_dia": {
         "ten": "Detriment & Fall",
-        "giai_thich": "Mercury in Pisces sits opposite Virgo in Ptolemy's scheme: perception flows through imagery and empathy rather than linear sorting, benefiting from written anchors."
+        "giai_thich": "Mercury in Pisces sits opposite Virgo: thinking leans toward intuition and the big picture rather than separating out details, so it helps to anchor it with concrete notes."
       }
     }
   }

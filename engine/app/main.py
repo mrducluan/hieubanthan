@@ -172,7 +172,7 @@ async def require_engine_key(request: Request, call_next):
         if not hmac.compare_digest(request.headers.get("x-engine-key", "").encode(), expected.encode()):
             with ngon_ngu.dung(_nn_tho):
                 return JSONResponse(
-                    {"detail": loi_http.chi_tiet("sai_khoa_engine", "Thiếu hoặc sai X-Engine-Key")}, status_code=401
+                    {"detail": loi_http.chi_tiet("sai_khoa_engine", "Thiếu hoặc sai khoá truy cập máy tính toán.")}, status_code=401
                 )
     # RL-1: web chuyển IP người dùng qua `x-nguoi-goi` → băm ngay (hạn mức lượt AI + hạn mức yêu cầu SEC-1).
     ai = ngan_sach.bam(request.headers.get("x-nguoi-goi"))
