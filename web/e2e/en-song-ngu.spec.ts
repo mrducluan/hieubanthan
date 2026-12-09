@@ -18,12 +18,14 @@ const khop = (ma: string, mau: string) => (mau.endsWith("*") ? ma.startsWith(mau
 /** Danh sách khối của trang, đợi tới khi hai lần đọc liên tiếp giống nhau (khối nằm trong Suspense / hydrate chậm). */
 async function khoiCuaTrang(page: Page, url: string): Promise<string[]> {
   await page.goto(url, { waitUntil: "domcontentloaded" });
+  // Khối nạp động (dynamic import) ở chế độ dev có thể biên dịch lâu hơn 1 giây → đợi mạng yên trước khi đọc.
+  await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {});
   const doc = () => page.evaluate(() => [...new Set([...document.querySelectorAll("main [data-testid]")].map((e) => (e as HTMLElement).dataset.testid!))].sort());
   let truoc = await doc();
   for (let i = 0; i < 20; i++) {
     await page.waitForTimeout(500);
     const nay = await doc();
-    if (JSON.stringify(nay) === JSON.stringify(truoc) && i >= 1) return nay;
+    if (JSON.stringify(nay) === JSON.stringify(truoc) && i >= 2) return nay;
     truoc = nay;
   }
   return truoc;
