@@ -531,7 +531,11 @@ def api_tu_dien(mo_dun: str | None = None) -> dict:
     """GN — từ điển thuật ngữ dễ hiểu (KB) cho trang /tu-dien và khung giải nghĩa."""
     m = tu_dien.meta()
     return {"engine_version": ENGINE_VERSION, "nguon": m["_nguon"], "trang_thai": m["trang_thai"],
-            "muc": tu_dien.tat_ca(mo_dun)}
+            "muc": tu_dien.tat_ca(mo_dun),
+            # SEO-SR3: thuật ngữ → trang kiến thức sở hữu ({loai, slug} theo bản Việt — web bản Anh chưa dùng). Trả ở MỌI ngôn
+            # ngữ: bản Anh cùng khung dữ kiện với bản Việt (test_dau_ra_en), chỉ chữ được đổi.
+            "trang": {k: v for k, v in tu_dien.trang_kien_thuc().items()
+                      if mo_dun is None or any(m["ma"] == k for m in tu_dien.tat_ca(mo_dun))}}
 
 
 @app.get("/v1/hoi/cau-chuan")
