@@ -1,0 +1,655 @@
+{
+ "_ghi_chu": "Lô v32–37 (Đón Tết Đinh Mùi 2027). Nhân vật minh hoạ Hoàng Nam 03/04/1989 15:20 Đà Nẵng. Mọi số trong chu/vo lấy từ giao diện thật (ui/*.png chụp bằng chup-ui.mjs). 'kieu': hook (ảnh + câu hỏi to, không khung web) · the (câu tự soi trên ảnh) · ket (lời mời cuối) · bỏ trống = khung web thật. 'nhin': 'ảnh/vùng' — '+' gộp thành một khung, ',' nhiều khung cùng lúc, '@cam' / '@xanh' đổi màu khung. 'vo': lời đọc cho giọng Hanh eleven_v3 (thẻ [curious]… và dấu '…' để ngắt nhấn).",
+ "nhan_vat": {
+  "ten": "Hoàng Nam",
+  "gioi": "nam",
+  "ngay": "03/04/1989",
+  "gio": "15:20",
+  "noi": "Đà Nẵng"
+ },
+ "video": [
+  {
+   "ma": "v32",
+   "mang": "Sao hạn 2027",
+   "mau": "#E9C46A",
+   "tieu_de": "Sinh năm 1989: năm 2027 gặp sao gì, tháng nào nên khoan ký?",
+   "nguon": "/xem-sao-han/2027 (bảng sao hạn, Chín sao, Tám hạn) · /thoi-gian-toi (Điều quan trọng + việc 'Ký hợp đồng, bàn lương'), hồ sơ Hoàng Nam",
+   "ket": {
+    "url": "hieuban.com/xem-sao-han",
+    "nut": "Tra sao hạn miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "den_long_pho",
+     "dong": [
+      "Sinh năm",
+      "1989?",
+      "Năm 2027 gặp *sao gì*?"
+     ],
+     "bat": "Và tháng nào nên *khoan ký*?",
+     "vo": "[curious] Sinh năm tám chín? Năm hai không hai bảy gặp sao gì… tháng nào, nên khoan ký?",
+     "bat_tu": "tháng nào"
+    },
+    {
+     "chu": "Nam 1989: sao *Thuỷ Diệu*",
+     "phu": "Hạn Thiên Tinh · 39 tuổi mụ · nhân vật minh hoạ",
+     "url": "hieuban.com/xem-sao-han/2027",
+     "nhin": [
+      "v32-bang/r89",
+      "v32-bang/nam"
+     ],
+     "so": "39",
+     "vo": "Ví dụ anh Nam, sinh tám chín, năm tới ba mươi chín tuổi mụ. Tra bảng trên hiểu bản chấm com: sao Thuỷ Diệu, hạn Thiên Tinh.",
+     "moc": [
+      "ví dụ anh",
+      "sao thuỷ"
+     ],
+     "so_tu": "ba mươi chín"
+    },
+    {
+     "chu": "Thuỷ Diệu:|cẩn thận *lời nói*",
+     "phu": "Hiểu theo đời thường",
+     "url": "hieuban.com/xem-sao-han/2027",
+     "nhin": [
+      "v32-thuy/nghia",
+      "v32-thuy/noi"
+     ],
+     "vo": "[playful] Cái tên nghe hơi sợ. Nhưng hiểu theo đời thường, đây là năm nên cẩn thận lời ăn tiếng nói. Việc quan trọng, nói trực tiếp, đừng chỉ nhắn tin.",
+     "moc": [
+      "lời ăn",
+      "việc quan"
+     ]
+    },
+    {
+     "chu": "Thiên Tinh:|rõ ràng *giấy tờ*",
+     "phu": "Hạn đi kèm, hiểu theo đời thường",
+     "url": "hieuban.com/xem-sao-han/2027",
+     "nhin": [
+      "v32-han/thien"
+     ],
+     "vo": "Còn hạn Thiên Tinh, gắn với giấy tờ, hợp đồng. Thoả thuận nào quan trọng… phải có chữ viết.",
+     "moc": [
+      "giấy tờ"
+     ]
+    },
+    {
+     "anh": "da_nang_dem",
+     "giu": 1.6,
+     "chu": "Lá số anh Nam|*cũng nhắc vậy*",
+     "phu": "Tử vi + Bát tự · 15:20 · Đà Nẵng · minh hoạ",
+     "url": "hieuban.com/thoi-gian-toi",
+     "nhin": [
+      "v32-hai-la/tieu",
+      "v32-hai-la/nen"
+     ],
+     "vo": "[curious] Thú vị là… lá số Tử vi và Bát tự của anh Nam cũng nhắc: năm hai không hai bảy, giấy tờ, tiền bạc, kiểm hai lần rồi mới ký.",
+     "moc": [
+      "cũng nhắc",
+      "giấy tờ"
+     ]
+    },
+    {
+     "chu": "Ký hợp đồng: lùi|tháng *4 · 5 · 7 · 10*",
+     "phu": "Lá số anh Nam · tháng của bạn tuỳ ngày giờ sinh",
+     "url": "hieuban.com/thoi-gian-toi",
+     "nhin": [
+      "v32-ky/chip",
+      "v32-ky/t4,t5,t7,t10@cam",
+      "v32-ky/t2,t3,t6,t9@xanh"
+     ],
+     "so": "4 · 5 · 7 · 10",
+     "vo": "Chọn việc ký hợp đồng, bàn lương. Nên lùi khỏi tháng tư, tháng năm, tháng bảy… và tháng mười. Còn tháng hai, ba, sáu, chín thì được.",
+     "moc": [
+      "chọn việc",
+      "nên lùi",
+      "còn tháng"
+     ],
+     "so_tu": "tháng tư"
+    },
+    {
+     "kieu": "the",
+     "anh": "ban_lv",
+     "dong": [
+      "Thoả thuận nào của bạn",
+      "*chỉ có lời nói miệng*?"
+     ],
+     "phu": "Câu tự soi của hạn Thiên Tinh",
+     "vo": "[warmly] Thử nghĩ xem… thoả thuận nào của bạn, hiện chỉ có lời nói miệng?"
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "Năm sinh của *bạn*",
+      "gặp sao gì?"
+     ],
+     "phu": "Không cần mua gì để hoá giải",
+     "vo": "Không cần mua gì để hoá giải. Biết trước, để sắp việc cho êm. Tra năm sinh của bạn, miễn phí, ở hiểu bản chấm com… gặp sao gì, comment nhé!"
+    }
+   ]
+  },
+  {
+   "ma": "v33",
+   "mang": "Tuổi làm nhà 2027",
+   "mau": "#E9C46A",
+   "tieu_de": "Sinh 1989 làm nhà năm 2027 được không? 10 năm tới chỉ 1 năm thuận",
+   "nguon": "/xem-tuoi-lam-nha/2027/tuoi-1989 (Trả lời nhanh, thẻ tuổi, bảng 10 năm, mượn tuổi), hồ sơ Hoàng Nam",
+   "ket": {
+    "url": "hieuban.com",
+    "nut": "Xem tuổi làm nhà miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "nha_3",
+     "dong": [
+      "Sinh 1989,",
+      "làm nhà năm",
+      "2027?",
+      "được không?"
+     ],
+     "bat": "Chỉ *1 năm* thuận!",
+     "bat_tu": "mười năm",
+     "vo": "[curious] Sinh tám chín, làm nhà năm hai không hai bảy? Khoan… mười năm tới, chỉ một năm thuận."
+    },
+    {
+     "chu": "39 tuổi mụ:|vướng *2 / 3* điều kiêng",
+     "phu": "Nhân vật minh hoạ · Kỷ Tỵ 1989 · nam",
+     "url": "hieuban.com/xem-tuoi-lam-nha/2027",
+     "nhin": [
+      "v33-tom/tuoi",
+      "v33-tom/kim,hoang@cam",
+      "v33-tom/tam@xanh"
+     ],
+     "moc": [
+      "anh nam",
+      "phạm kim",
+      "chỉ tam"
+     ],
+     "vo": "Làm nhà, người xưa xem ba điều: Kim lâu, Hoang ốc, Tam tai. Anh Nam, ba mươi chín tuổi mụ: phạm Kim lâu, phạm Hoang ốc. Chỉ Tam tai là không."
+    },
+    {
+     "chu": "10 năm tới:|chỉ *2028* thuận",
+     "phu": "Bảng làm nhà theo tuổi · nhân vật minh hoạ",
+     "url": "hieuban.com/xem-tuoi-lam-nha/2027",
+     "nhin": [
+      "v33-bang/r27@cam",
+      "v33-bang/r28@xanh"
+     ],
+     "moc": [
+      "không hai bảy",
+      "không hai tám"
+     ],
+     "so": "2028",
+     "so_tu": "duy nhất",
+     "vo": "Bảng mười năm tới trên hiểu bản chấm com. Năm hai không hai bảy: cân nhắc. Năm hai không hai tám, Tứ Tấn Tài… [excited] là năm duy nhất được ghi là thuận. Chỉ cần lùi một năm!"
+    },
+    {
+     "chu": "Không lùi được?|*Mượn tuổi*",
+     "phu": "Tập quán dân gian, để tham khảo",
+     "url": "hieuban.com/xem-tuoi-lam-nha/2027",
+     "nhin": [
+      "v33-tom/muon"
+     ],
+     "vo": "Nếu không lùi được, nhiều gia đình nhờ người thân hợp tuổi đứng ra làm lễ động thổ. Dân gian gọi là… mượn tuổi.",
+     "duoi": [
+      "v33-bang"
+     ]
+    },
+    {
+     "chu": "Cưới vợ năm 2027?|Kim lâu *xét tuổi cô dâu*",
+     "phu": "Theo trang Xem tuổi làm nhà",
+     "url": "hieuban.com/xem-tuoi-lam-nha/2027",
+     "nhin": [
+      "v33-dau/co_dau"
+     ],
+     "vo": "[playful] Còn nếu năm đó anh định cưới vợ? … Với cưới hỏi, Kim lâu chỉ xét tuổi cô dâu."
+    },
+    {
+     "kieu": "the",
+     "anh": "hoc_0",
+     "dong": [
+      "Tuổi chỉ là",
+      "một phần.",
+      "*Móng, giấy phép,*",
+      "*tiền* mới là chính."
+     ],
+     "phu": "Tập quán để tham khảo",
+     "vo": "[warmly] Nhưng xem tuổi chỉ là một phần. Móng nhà, giấy phép, và tiền… mới là phần chính."
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "Năm nào *bạn*",
+      "hợp làm nhà?"
+     ],
+     "phu": "Tập quán, không cần mua gì",
+     "vo": "Nhập năm sinh gia chủ ở hiểu bản chấm com, miễn phí. Năm nào bạn hợp làm nhà? Comment nhé!"
+    }
+   ]
+  },
+  {
+   "ma": "v34",
+   "mang": "Ngày mở hàng 2027",
+   "mau": "#E9C46A",
+   "tieu_de": "Tết Đinh Mùi mở hàng mùng mấy? Mùng 1–8 chưa ngày nào hợp khai trương",
+   "nguon": "/xem-ngay-tot/khai-truong-thang-2-2027 · /xem-ngay-tot/2027-02-11 (mùng 6) · /xem-ngay-tot/2027-02-14 (mùng 9), hồ sơ Hoàng Nam",
+   "ket": {
+    "url": "hieuban.com",
+    "nut": "Xem ngày tốt miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "shop_0",
+     "dong": [
+      "Tết Đinh Mùi,",
+      "mở hàng",
+      "mùng mấy?"
+     ],
+     "bat": "Mùng 1 → 8: *chưa ngày nào* hợp",
+     "bat_tu": "mùng một",
+     "vo": "[curious] Tết hai không hai bảy, mở hàng mùng mấy? Mùng một đến mùng tám… chưa ngày nào hợp khai trương!"
+    },
+    {
+     "chu": "Tháng 2/2027:|chỉ *4 ngày* khai trương",
+     "phu": "Hoàng lịch · mùng 1 Tết là 6/2",
+     "url": "hieuban.com/xem-ngay-tot",
+     "nhin": [
+      "v34-thang/tra",
+      "v34-thang/ds",
+      "v34-thang/d14@xanh"
+     ],
+     "moc": [
+      "tra lịch",
+      "bốn ngày",
+      "mười bốn"
+     ],
+     "so": "Mùng 9",
+     "so_tu": "mùng chín",
+     "vo": "Tra lịch tháng hai trên hiểu bản chấm com: chỉ bốn ngày hợp khai trương. Mùng một Tết là ngày sáu… nên ngày đầu tiên sau Tết là mười bốn tháng hai, tức mùng chín."
+    },
+    {
+     "chu": "Quen mở mùng 6?|Năm nay *sách ghi kiêng*",
+     "phu": "Mùng 6 Tết · 11/02/2027",
+     "url": "hieuban.com/xem-ngay-tot/2027-02-11",
+     "nhin": [
+      "v34-m6/kt@cam"
+     ],
+     "moc": [
+      "năm nay"
+     ],
+     "vo": "[playful] Nhiều nhà quen mở hàng mùng sáu. Nhưng năm nay, mùng sáu… sách lịch ghi kiêng khai trương."
+    },
+    {
+     "chu": "Mùng 9 (14/2):|hoàng đạo, trực *Khai*",
+     "phu": "Anh Nam · Kỷ Tỵ 1989 · nhân vật minh hoạ",
+     "url": "hieuban.com/xem-ngay-tot/2027-02-14",
+     "nhin": [
+      "v34-m9/hd+truc",
+      "v34-m9/tuoi@xanh"
+     ],
+     "moc": [
+      "hoàng đạo",
+      "với tuổi"
+     ],
+     "vo": "Mùng chín, ngày Giáp Tý, hoàng đạo Thanh Long, trực Khai… nghĩa là mở ra. Với tuổi Kỷ Tỵ của anh Nam: không xung."
+    },
+    {
+     "chu": "Giờ mở cửa:|*Mão* hoặc *Ngọ*",
+     "phu": "Giờ hoàng đạo mùng 9",
+     "url": "hieuban.com/xem-ngay-tot/2027-02-14",
+     "nhin": [
+      "v34-m9/mao,ngo@xanh"
+     ],
+     "moc": [
+      "giờ mão"
+     ],
+     "vo": "Giờ mở cửa? Giờ hoàng đạo buổi sáng: giờ Mão, năm đến bảy giờ sáng… hoặc giờ Ngọ, mười một giờ trưa."
+    },
+    {
+     "kieu": "the",
+     "anh": "tien_0",
+     "dong": [
+      "Ngày đẹp",
+      "không thay được",
+      "*hàng tốt,*",
+      "*khách quen*."
+     ],
+     "phu": "Hoàng lịch để tham khảo",
+     "vo": "[warmly] Chọn ngày đẹp giúp mình yên tâm. Nhưng không thay được hàng tốt… và khách quen."
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "Mở hàng ngày nào",
+      "hợp tuổi *bạn*?"
+     ],
+     "phu": "Miễn phí, không cần mua gì",
+     "vo": "Nhập năm sinh chủ hàng ở hiểu bản chấm com, mục Xem ngày tốt. Bạn mở hàng mùng mấy? Comment nhé!"
+    }
+   ]
+  },
+  {
+   "ma": "v35",
+   "mang": "Năm cá nhân 2027",
+   "mau": "#E9C46A",
+   "tieu_de": "2027 là năm số mấy của bạn? Năm số 9: khép lại, chưa nên khởi sự lớn",
+   "nguon": "/than-so (tab Năm cá nhân, Dải đời), hồ sơ Bảo Ngọc 16/09/1999 (nhân vật minh hoạ riêng của v35)",
+   "ket": {
+    "url": "hieuban.com",
+    "nut": "Xem thần số miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "phao_hoa",
+     "dong": [
+      "2027",
+      "là năm số mấy",
+      "của bạn?"
+     ],
+     "bat": "Bảo Ngọc: số 9 · *năm khép lại*",
+     "bat_tu": "số chín",
+     "vo": "[curious] Hai không hai bảy, năm số mấy của bạn? Bảo Ngọc: số chín. Năm khép lại!"
+    },
+    {
+     "kieu": "the",
+     "anh": "ban_lv",
+     "dong": [
+      "1 + 6 + 9",
+      "+ 2 + 0 + 2 + 7",
+      "= 27 → 2 + 7",
+      "= 9"
+     ],
+     "dong_tu": [
+      "mười sáu",
+      "hai không",
+      "hai mươi bảy",
+      "bằng chín"
+     ],
+     "phu": "Ngày sinh + tháng sinh + năm 2027 · rút gọn",
+     "vo": "Tính rất dễ: ngày mười sáu là một cộng sáu, tháng chín, cộng các chữ số năm hai không hai bảy… được hai mươi bảy. Hai cộng bảy… bằng chín."
+    },
+    {
+     "chu": "2027: năm *hoàn tất*",
+     "phu": "Năm cá nhân · Bảo Ngọc, 16/09/1999 · nhân vật minh hoạ",
+     "url": "hieuban.com/than-so",
+     "nhin": [
+      "v35-nam/n27t",
+      "v35-nam/n27n@cam"
+     ],
+     "moc": [
+      "năm hoàn tất",
+      "nên tránh"
+     ],
+     "vo": "Trên hiểu bản chấm com, năm số chín là năm hoàn tất: khép chu kỳ, dọn dẹp cái cũ, làm xong việc dở. Và có một điều nên tránh… khởi sự lớn mới.",
+     "duoi": [
+      "v35-cach"
+     ]
+    },
+    {
+     "chu": "Muốn làm lớn?|Đợi *2028*: năm số 1",
+     "phu": "Năm cá nhân · chu kỳ 9 năm",
+     "url": "hieuban.com/than-so",
+     "nhin": [
+      "v35-nam/n28@xanh"
+     ],
+     "moc": [
+      "hai không hai tám"
+     ],
+     "vo": "[playful] Vậy muốn làm lớn thì sao? Đợi sang hai không hai tám. Năm số một… năm khởi đầu, gieo hạt cho cả chín năm sau."
+    },
+    {
+     "chu": "2028: bước vào|*giai đoạn sự nghiệp*",
+     "phu": "Dải đời · bốn giai đoạn theo tuổi",
+     "url": "hieuban.com/than-so",
+     "nhin": [
+      "v35-dai/g3",
+      "v35-dai/g1@xanh"
+     ],
+     "moc": [
+      "năm cuối",
+      "giai đoạn số tám"
+     ],
+     "vo": "Trùng hợp hơn: hai không hai bảy là năm cuối của giai đoạn đời số bảy. Năm sau, Bảo Ngọc sang giai đoạn số tám… sự nghiệp và tiền bạc. Hai cái mới, cùng một lúc.",
+     "duoi": [
+      "v35-cach",
+      "v35-nam"
+     ]
+    },
+    {
+     "kieu": "the",
+     "anh": "hoc_0",
+     "dong": [
+      "Trước giao thừa,",
+      "viết ra *một việc*",
+      "muốn *khép lại*."
+     ],
+     "phu": "Tự soi · không phải lời tiên đoán",
+     "vo": "[warmly] Trước giao thừa, thử viết ra một việc bạn muốn khép lại… cho thật tử tế."
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "2027 là năm",
+      "số mấy của *bạn*?"
+     ],
+     "phu": "Miễn phí, không cần mua gì",
+     "vo": "Nhập ngày sinh ở hiểu bản chấm com, mục Thần số. Năm hai không hai bảy của bạn là số mấy? Comment nhé!"
+    }
+   ]
+  },
+  {
+   "ma": "v36",
+   "mang": "Ra mắt nhà Tết 2027",
+   "mau": "#F4A0B5",
+   "tieu_de": "Tết này ra mắt nhà người ấy? Khoa và Trang xem hai lá số: 67/100, hợp nếu hiểu nhau",
+   "nguon": "/tu-vi khối Xem lá số 2 người (người yêu) · /hop-doi (người yêu), Minh Khoa 21/11/1997 08:30 TP HCM + Thu Trang 05/03/2001 19:15 Hà Nội",
+   "ket": {
+    "url": "hieuban.com",
+    "nut": "Xem hợp đôi miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "doi_ban_tay",
+     "dong": [
+      "Tết này",
+      "ra mắt",
+      "nhà người ấy?"
+     ],
+     "bat": "Khoa ✕ Trang: *67/100*",
+     "bat_tu": "sáu mươi bảy",
+     "vo": "[playful] Tết này ra mắt nhà người ấy? Khoa và Trang xem thử: sáu mươi bảy trên một trăm!"
+    },
+    {
+     "chu": "Bố mẹ hỏi tuổi?|Con giáp *20/20*",
+     "phu": "Khoa 1997 · Trang 2001 · nhân vật minh hoạ",
+     "url": "hieuban.com/tu-vi",
+     "nhin": [
+      "v36-diem/diem",
+      "v36-diem/cg@xanh",
+      "v36-diem/menh@xanh"
+     ],
+     "moc": [
+      "sáu mươi bảy",
+      "con giáp",
+      "bản mệnh"
+     ],
+     "vo": "Trên hiểu bản chấm com: sáu mươi bảy điểm, hợp nếu hiểu nhau. Bố mẹ hay hỏi tuổi trước. Con giáp hai người… hợp, hai mươi trên hai mươi. Bản mệnh cũng hợp, đủ điểm."
+    },
+    {
+     "chu": "Dễ va ở:|*chọn hướng đi*",
+     "phu": "Cách nghĩ, cách quyết · 5/15",
+     "url": "hieuban.com/tu-vi",
+     "nhin": [
+      "v36-diem/cn@cam",
+      "v36-va/meo@cam"
+     ],
+     "moc": [
+      "chỗ dễ va",
+      "mẹo nhỏ"
+     ],
+     "duoi": [],
+     "vo": "[playful] Chỗ dễ va? Cách nghĩ chỉ năm trên mười lăm: khi phải chọn, mỗi người kéo một phía. Mẹo nhỏ: lần này theo em, lần sau theo anh."
+    },
+    {
+     "chu": "Thần số: *22* và *11*",
+     "phu": "Hai số cái · Hợp đôi người yêu",
+     "url": "hieuban.com/hop-doi",
+     "nhin": [
+      "v36-so/so",
+      "v36-so/trang@xanh",
+      "v36-so/khoa@xanh"
+     ],
+     "moc": [
+      "hai mươi hai",
+      "trang cần",
+      "khoa thì"
+     ],
+     "vo": "Thêm một góc nhìn: thần số của Khoa là hai mươi hai, của Trang là mười một… hai số cái hiếm gặp. Trang cần được yêu qua lời nói. Khoa thì cần kế hoạch rõ ràng."
+    },
+    {
+     "kieu": "the",
+     "anh": "tet_2",
+     "dong": [
+      "Hai người đã nói",
+      "chuyện *tiền*",
+      "và *Tết nhà ai*",
+      "hay chưa?"
+     ],
+     "phu": "Tự soi · lá số chỉ để tham khảo",
+     "vo": "[warmly] Còn một câu quan trọng hơn lá số: hai người đã nói chuyện tiền… và Tết này ăn ở nhà ai, chưa?"
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "Hai bạn hợp nhau",
+      "*chỗ nào*?"
+     ],
+     "phu": "Miễn phí, không cần mua gì",
+     "vo": "Nhập ngày sinh hai người ở hiểu bản chấm com, mục Hợp đôi. Rồi tag người ấy vào đây nhé!"
+    }
+   ]
+  },
+  {
+   "ma": "v37",
+   "mang": "Nghỉ việc sau Tết",
+   "mau": "#E9C46A",
+   "tieu_de": "Nhận thưởng Tết xong có nên nghỉ việc? Một lần gieo quẻ: Cổ biến Thăng, chưa nên vội",
+   "nguon": "/kinh-dich, chủ đề Chuyển việc; một lần gieo minh hoạ: máy gieo 08/12/2026 22:23 (giờ Hợi, ngày Bính Thìn) ra 8-7-7-8-8-9, chụp lại bằng chế độ nhập đồng xu cùng 6 hào (lời đọc trùng khớp). Nhân vật Quốc Huy, nam, 08/06/1994",
+   "ket": {
+    "url": "hieuban.com",
+    "nut": "Gieo quẻ miễn phí"
+   },
+   "canh": [
+    {
+     "kieu": "hook",
+     "anh": "ban_lv",
+     "dong": [
+      "Thưởng Tết xong,",
+      "*nghỉ*",
+      "việc không?"
+     ],
+     "bat": "Quẻ nói: *chưa nên vội*",
+     "bat_tu": "chưa nên vội",
+     "vo": "[curious] Thưởng Tết xong, nghỉ việc không? Huy gieo một quẻ… quẻ nói: chưa nên vội!"
+    },
+    {
+     "chu": "Một lần gieo:|quẻ *Cổ* → *Thăng*",
+     "phu": "Quốc Huy, 1994 · một lần gieo minh hoạ",
+     "url": "hieuban.com/kinh-dich",
+     "nhin": [
+      "v37-que/hoi",
+      "v37-que/que",
+      "v37-que/bien@xanh"
+     ],
+     "moc": [
+      "huy hỏi",
+      "quẻ cổ",
+      "biến sang"
+     ],
+     "vo": "Quốc Huy hỏi Kinh Dịch trên hiểu bản chấm com. Sáu lần gieo, ra quẻ Cổ, hào trên cùng động… biến sang quẻ Thăng.",
+     "duoi": [
+      "v37-y"
+     ]
+    },
+    {
+     "chu": "Cổ: *dọn lại* cái cũ.|Thăng: *đi lên*.",
+     "phu": "Ý nghĩa quẻ · lời thường",
+     "url": "hieuban.com/kinh-dich",
+     "nhin": [
+      "v37-y/co",
+      "v37-y/thang@xanh"
+     ],
+     "moc": [
+      "dọn lại",
+      "quẻ thăng"
+     ],
+     "duoi": [
+      "v37-viec"
+     ],
+     "vo": "Quẻ Cổ như dọn lại một nếp đã xuống cấp: dám sửa từ gốc thì hồi sinh được. Việc đang chuyển sang quẻ Thăng: như cây mọc từ đất, tích nhỏ thành lớn."
+    },
+    {
+     "chu": "Lời dặn:|*chưa nộp đơn*",
+     "phu": "Chủ đề: chuyển việc, nhận việc mới",
+     "url": "hieuban.com/kinh-dich",
+     "nhin": [
+      "v37-doc/chua",
+      "v37-doc/nen@cam"
+     ],
+     "moc": [
+      "chưa nên vội",
+      "chưa nộp đơn"
+     ],
+     "vo": "[playful] Vậy nghỉ không? Quẻ nói: chưa nên vội. Và dặn rất rõ: chưa nộp đơn nghỉ… khi chưa có việc chắc trong tay.",
+     "duoi": [
+      "v37-viec"
+     ]
+    },
+    {
+     "chu": "Trước khi quyết:|*3 việc* nên làm",
+     "phu": "Việc nên làm để rõ hơn",
+     "url": "hieuban.com/kinh-dich",
+     "nhin": [
+      "v37-viec/v1",
+      "v37-viec/v2",
+      "v37-viec/v3@xanh"
+     ],
+     "moc": [
+      "viết ra",
+      "nói chuyện",
+      "giữ cửa"
+     ],
+     "duoi": [
+      "v37-y"
+     ],
+     "vo": "Ba việc nên làm trước: viết ra ba điều được, ba điều mất khi đi. Nói chuyện thẳng với sếp hiện tại. Và giữ cửa cũ còn mở, trong lúc thử cửa mới."
+    },
+    {
+     "kieu": "the",
+     "anh": "da_nang_dem",
+     "dong": [
+      "Bạn đi *tìm*",
+      "điều mới,",
+      "hay đang *trốn*",
+      "điều cũ?"
+     ],
+     "phu": "Tự soi · quẻ để tham khảo, quyết định là của bạn",
+     "vo": "[warmly] Tự hỏi mình một câu: mình đang đi tìm điều mới… hay đang trốn điều cũ?"
+    },
+    {
+     "kieu": "ket",
+     "dong": [
+      "Bạn gieo",
+      "thì ra *quẻ gì*?"
+     ],
+     "phu": "Miễn phí, không cần mua gì",
+     "vo": "Bạn tự gieo sẽ ra quẻ khác. Gieo miễn phí ở hiểu bản chấm com, mục Kinh Dịch. Bạn ra quẻ gì? Comment nhé!"
+    }
+   ]
+  }
+ ]
+}
