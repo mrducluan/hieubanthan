@@ -148,7 +148,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const menuCho = menuEn(MENU_DAU_TRANG, null);
     // Trang Việt tương đương cho nút "Tiếng Việt" (trang con cụm kiến thức: slug Anh → slug Việt, không qua 308).
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
-    const banVietEn = await banVietTrangEn(hienThi);
+    const [banVietEn, chuChungEn] = await Promise.all([banVietTrangEn(hienThi), chuChungCms("en")]);
     return (
       <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
         <DauXacMinh nonce={nonce} />
@@ -157,7 +157,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
           <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
-            <ChuChung chu={{}}>
+            <ChuChung chu={chuChungEn}>
               <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
                 <ThanhTrenEn banViet={{ cho: hienThi, ve: banVietEn }} />
               </Suspense>

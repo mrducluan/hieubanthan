@@ -51,7 +51,7 @@ function boThe(v: string): string {
 }
 
 /** Như `locChu` nhưng so với chữ mặc định tiếng Anh (chữ CMS bản Anh). */
-function locChuEn(bang: BangChu, cms: unknown): Record<string, string> {
+export function locChuEn(bang: BangChu, cms: unknown): Record<string, string> {
   if (!cms || typeof cms !== "object" || Array.isArray(cms)) return {};
   const ra: Record<string, string> = {};
   for (const [k, v] of Object.entries(cms as Record<string, unknown>)) {
@@ -118,4 +118,4 @@ export type BangHinh = Readonly<Record<string, MucHinh>>;
 
 /** Bảng chữ gửi CMS: chỉ nhãn + mặc định + giới hạn + nhóm (đúng dạng CMS đọc). */
 export const bangChoCms = (bang: BangChu) =>
-  Object.fromEntries(Object.entries(bang).map(([k, m]) => [k, { nhan: m.nhan, mac_dinh: m.mac_dinh, toi_da: m.toi_da ?? TOI_DA_CHU, ...(m.nhom ? { nhom: m.nhom } : {}), ...(m.lua_chon ? { lua_chon: m.lua_chon } : {}) }]));
+  Object.fromEntries(Object.entries(bang).map(([k, m]) => [k, { nhan: m.nhan, mac_dinh: m.mac_dinh, toi_da: m.toi_da ?? TOI_DA_CHU, ...(m.en ? { mac_dinh_en: m.en } : {}), ...(m.nhom ? { nhom: m.nhom } : {}), ...(m.lua_chon ? { lua_chon: m.lua_chon } : {}) }]));

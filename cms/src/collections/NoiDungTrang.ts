@@ -145,7 +145,7 @@ const xacNhanPhapLy: CollectionBeforeChangeHook = ({ data, originalDoc, req }) =
 /** ND-7: ô "Chữ trên trang" chỉ giữ khoá có trong bảng chữ của URL, chữ thuần, đúng giới hạn (web lọc lại khi đọc). */
 export const locChu: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (dongBo(req) || !("chu" in data)) return data;
-  data.chu = locChuCms(bangCua(data.mac_dinh ?? (originalDoc as Doc | undefined)?.mac_dinh), data.chu);
+  data.chu = locChuCms(bangCua(data.mac_dinh ?? (originalDoc as Doc | undefined)?.mac_dinh), data.chu, req?.locale);
   return data;
 };
 

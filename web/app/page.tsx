@@ -20,6 +20,7 @@ import { NgayTotTrangChu } from "@/components/hoang-lich/NgayTotTrangChu";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { noiDungTheo } from "@/lib/nam-tuoi-nd";
 import { metaEn, themHreflangVi } from "@/lib/en/seo";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { banAnh, duongTheo } from "@/lib/duong-en";
@@ -67,11 +68,13 @@ const LIEN_PHU = [["/chi-tay", "mang.lien_chi_tay"], ["/quan-ly-nhan-su", "mang.
 const ICON_GHEP: Record<string, LucideIcon> = { chan_dung: Layers, thoi_gian: CalendarRange, nam: CalendarDays };
 
 export default async function TrangChu() {
-  const [ndVi, { ngonNgu }] = await Promise.all([layNoiDungTrang(DUONG), ngonNguMayChu()]);
+  const { ngonNgu } = await ngonNguMayChu();
   const en = ngonNgu === "en";
-  // Bản Anh: cùng bố cục, chữ `en` của bảng chữ; chữ / khối / hình / banner / bài viết CMS là bản Việt nên không dùng.
-  const nd: typeof ndVi = en ? { ...ndVi, chu: {}, hinh: {}, khoi: { tren: [], duoi: [], cuoi: [] }, dau: { ...ndVi.dau, h1: null, loiDan: EN_TRANG_CHU.loi_dan } } : ndVi;
-  const c = taoChu(CHU_TRANG_CHU, en ? null : nd.chu, ngonNgu);
+  // Bản Anh: cùng bố cục; chữ = chữ CMS tiếng Anh (ô `chu`, locale en) rồi cột `en` của bảng chữ. Khối / hình / banner / bài viết
+  // CMS là bản Việt nên không dùng (noiDungTheo trả nội dung rỗng + chữ Anh).
+  const ndGoc = await noiDungTheo(en, DUONG);
+  const nd: typeof ndGoc = en ? { ...ndGoc, dau: { ...ndGoc.dau, h1: null, loiDan: EN_TRANG_CHU.loi_dan } } : ndGoc;
+  const c = taoChu(CHU_TRANG_CHU, nd.chu, ngonNgu);
   const d = (p: string) => duongTheo(ngonNgu, p);
   const mang = en ? [...MANG.filter((m) => banAnh(m.href)), MANG_EN_THEM].slice(0, 8) : MANG;
   const lienPhu = LIEN_PHU.filter(([href]) => !en || banAnh(href));
