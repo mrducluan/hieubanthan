@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { themHreflangVi } from "@/lib/en/seo";
 import Link from "@/components/khung/Lien";
 import { Mail, MapPin, MessageSquareHeart, Phone, ShieldCheck } from "lucide-react";
 import { TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
@@ -22,7 +23,7 @@ function Thu({ email, chuDe, nhan }: { email: string | null; chuDe: string; nhan
 const DUONG = "/lien-he";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  return themHreflangVi(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 export default async function LienHe() {

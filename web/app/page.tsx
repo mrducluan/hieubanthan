@@ -20,7 +20,12 @@ import { NgayTotTrangChu } from "@/components/hoang-lich/NgayTotTrangChu";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
-import { themHreflangVi } from "@/lib/en/seo";
+import { metaEn, themHreflangVi } from "@/lib/en/seo";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { banAnh, duongTheo } from "@/lib/duong-en";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { urlDayDu } from "@/lib/seo";
+import { EN_TRANG_CHU } from "@/lib/en/trang-chu";
 
 // Mô tả trang chủ ≤ 160 ký tự (mô tả site dài hơn vẫn dùng cho schema/llms.txt).
 // SEO-1 (chủ dự án chốt 2026-11-24, sửa SEO-N): trang chủ không mang tên môn nào — tránh ăn thịt từ khoá; /than-so sở hữu
@@ -40,6 +45,8 @@ const DUONG = "/";
 const H1_MAC_DINH = "Bạn là số mấy?";
 
 export async function generateMetadata(): Promise<Metadata> {
+  // LANG-1: /en là rewrite của chính trang này (một bố cục cho hai ngôn ngữ) — metadata bản Anh riêng, không đọc CMS bản Việt.
+  if ((await ngonNguMayChu()).ngonNgu === "en") return metaEn({ title: EN_TRANG_CHU.tieu_de, description: EN_TRANG_CHU.mo_ta, path: "/en", vi: "/" });
   return themHreflangVi(apDungSeo(META, await layNoiDungTrang(DUONG), { tuyetDoi: true }), DUONG);
 }
 
@@ -54,13 +61,26 @@ const MANG: { href: string; khoa: string; kieu: KieuMang }[] = [
   { href: "/ky-mon", khoa: "ky_mon", kieu: "ky-mon" },
   { href: "/chiem-tinh", khoa: "chiem_tinh", kieu: "chiem-tinh" },
 ];
+// Bản Anh: mảng chưa mở (Kỳ Môn) không lên thẻ; thẻ Numerology thế chỗ để lưới vẫn kín 8 ô.
+const MANG_EN_THEM = { href: "/than-so", khoa: "than_so", kieu: "than-so" } as const;
+const LIEN_PHU = [["/chi-tay", "mang.lien_chi_tay"], ["/quan-ly-nhan-su", "mang.lien_doi_ngu"], ["/goi-xem", "mang.lien_goi_xem"]] as const;
 const ICON_GHEP: Record<string, LucideIcon> = { chan_dung: Layers, thoi_gian: CalendarRange, nam: CalendarDays };
 
 export default async function TrangChu() {
-  const nd = await layNoiDungTrang(DUONG);
-  const c = taoChu(CHU_TRANG_CHU, nd.chu);
+  const [ndVi, { ngonNgu }] = await Promise.all([layNoiDungTrang(DUONG), ngonNguMayChu()]);
+  const en = ngonNgu === "en";
+  // Bản Anh: cùng bố cục, chữ `en` của bảng chữ; chữ / khối / hình / banner / bài viết CMS là bản Việt nên không dùng.
+  const nd: typeof ndVi = en ? { ...ndVi, chu: {}, hinh: {}, khoi: { tren: [], duoi: [], cuoi: [] }, dau: { ...ndVi.dau, h1: null, loiDan: EN_TRANG_CHU.loi_dan } } : ndVi;
+  const c = taoChu(CHU_TRANG_CHU, en ? null : nd.chu, ngonNgu);
+  const d = (p: string) => duongTheo(ngonNgu, p);
+  const mang = en ? [...MANG.filter((m) => banAnh(m.href)), MANG_EN_THEM].slice(0, 8) : MANG;
+  const lienPhu = LIEN_PHU.filter(([href]) => !en || banAnh(href));
   return (
     <div className="space-y-14 md:space-y-20">
+      {en && <>
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Hieuban — English", url: urlDayDu("/en"), inLanguage: "en", isPartOf: { "@type": "WebSite", name: "Hieuban", url: urlDayDu("/") } }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "en", mainEntity: EN_TRANG_CHU.hoi_dap.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
+      </>}
       {/* UI-HERO: cột trái = lời giới thiệu + ô vào (form/chào lại), cột phải = vòng số lớn có chuyển động. Dưới lg
           (điện thoại, máy tính bảng dọc): một cột chữ → ô vào → hình.
           TC-HOOK2 (2026-10-29): cột trái rộng cố định (form không bị kéo giãn), lời dẫn ngắn, hai chip dời xuống dưới
@@ -72,7 +92,8 @@ export default async function TrangChu() {
         <div className="relative z-10">
           <p className="eyebrow flex items-center gap-2 !text-xs !tracking-[0.1em] !text-fg-muted sm:!tracking-[0.18em]"><Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden /> {c("dau.nhan_tren")}</p>
           <h1 className={`mt-3 leading-[1.08] sm:mt-4 lg:mt-3 ${layCo(CO_TRANG_CHU.h1, c("co.h1"))}`}>
-            {nd.dau.h1 && nd.dau.h1 !== H1_MAC_DINH
+            {en ? <ChuNhan chu={EN_TRANG_CHU.h1} lopNhan="text-gradient-gold italic" />
+              : nd.dau.h1 && nd.dau.h1 !== H1_MAC_DINH
               ? <ChuNhan chu={nd.dau.h1} lopNhan="text-gradient-gold italic" />
               : <>Bạn là <span className="text-gradient-gold italic">số mấy?</span></>}
           </h1>
@@ -87,9 +108,9 @@ export default async function TrangChu() {
           <div className="pointer-events-none absolute inset-[8%] rounded-full bg-jade/12 blur-3xl" aria-hidden />
           <AnhCmsHoac anh={nd.hinh["hero.hinh"]} uuTien className="relative aspect-square h-auto w-full max-w-[19rem] object-contain sm:max-w-[24rem] lg:max-w-[34rem]">
             {/* SVG: vòng sao ngoài chỉ chiếm ~87% khung → phóng nhẹ bằng transform ở xl (không xô bố cục). */}
-            <HinhBauTroi className="relative mx-auto max-w-[19rem] sm:max-w-[24rem] lg:max-w-[34rem] lg:scale-[1.04] xl:scale-[1.15]" />
+            <HinhBauTroi nhan={en ? "Illustration: the nine numerology digits arranged in a ring of stars around a crescent moon" : undefined} className="relative mx-auto max-w-[19rem] sm:max-w-[24rem] lg:max-w-[34rem] lg:scale-[1.04] xl:scale-[1.15]" />
           </AnhCmsHoac>
-          <ul className={`relative mt-3 flex flex-wrap justify-center gap-2 text-fg-muted lg:mt-2 xl:mt-6 ${layCo(CO_TRANG_CHU.chip, c("co.chip"))}`} aria-label="Điểm khác biệt" data-testid="hero-diem">
+          <ul className={`relative mt-3 flex flex-wrap justify-center gap-2 text-fg-muted lg:mt-2 xl:mt-6 ${layCo(CO_TRANG_CHU.chip, c("co.chip"))}`} aria-label={en ? "What makes it different" : "Điểm khác biệt"} data-testid="hero-diem">
             {([[Zap, "text-jade", c("dau.chip_1")], [ListChecks, "text-gold", c("dau.chip_2")]] as const).map(([Icon, mau, chu]) => (
               <li key={chu} className="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-surface/50 px-3 py-1 backdrop-blur">
                 <Icon className={`size-3.5 ${mau}`} aria-hidden />{chu}
@@ -104,7 +125,7 @@ export default async function TrangChu() {
 
       <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" />
 
-      <Suspense fallback={null}><BannerTrangChu /></Suspense>
+      {!en && <Suspense fallback={null}><BannerTrangChu /></Suspense>}
 
       {/* TC-HOOK: thay "Ba lớp" — so với nhóm chatbot AI đa năng (không nêu tên hãng, xem SoSanhChatbot). */}
       <section aria-labelledby="vi-sao-chon">
@@ -115,8 +136,8 @@ export default async function TrangChu() {
       <section aria-labelledby="kham-pha" className="hien-dan">
         <TieuDeMuc id="kham-pha" nho={c("mang.nho")} lon={c("mang.lon")} mo_ta={c("mang.mo_ta")} />
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-          {MANG.map(({ href, khoa, kieu }) => (
-            <Link key={href} href={href} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
+          {mang.map(({ href, khoa, kieu }) => (
+            <Link key={href} href={d(href)} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
               <AnhCmsHoac anh={nd.hinh[`mang.${khoa}`]} co="nho" className="h-14 w-auto self-start object-contain sm:h-16">
                 <HinhMang kieu={kieu} className="h-14 self-start origin-left transition-transform duration-300 group-hover:scale-105 sm:h-16" />
               </AnhCmsHoac>
@@ -127,16 +148,12 @@ export default async function TrangChu() {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <Link href="/chi-tay" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline">
-            {c("mang.lien_chi_tay")} <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
-          <Link href="/quan-ly-nhan-su" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline">
-            {c("mang.lien_doi_ngu")} <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
-          <Link href="/goi-xem" className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline">
-            {c("mang.lien_goi_xem")} <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
-          <Link href="/huyen-hoc" className="inline-flex items-center gap-1.5 text-gold underline-offset-4 hover:underline">
+          {lienPhu.map(([href, khoa]) => (
+            <Link key={href} href={d(href)} className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 hover:text-gold hover:underline">
+              {c(khoa)} <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          ))}
+          <Link href={d("/huyen-hoc")} className="inline-flex items-center gap-1.5 text-gold underline-offset-4 hover:underline">
             {c("mang.xem_tat_ca")} <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
@@ -154,7 +171,7 @@ export default async function TrangChu() {
         <ul className="grid gap-3.5 md:grid-cols-3">
           {DS_GHEP.map(({ khoa, href }) => { const Icon = ICON_GHEP[khoa] ?? Layers; return (
             <li key={href}>
-              <Link href={href} className="glass group flex h-full items-start gap-3 rounded-3xl p-4 hover:border-jade/55 sm:p-5">
+              <Link href={d(href)} className="glass group flex h-full items-start gap-3 rounded-3xl p-4 hover:border-jade/55 sm:p-5">
                 <Icon className="mt-0.5 size-5 shrink-0 text-jade" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-lg">{c(`ghep.${khoa}_ten`)}</span>
@@ -169,7 +186,30 @@ export default async function TrangChu() {
 
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" />
 
-      <Suspense fallback={null}><BaiMoiTrangChu className="hien-dan" /></Suspense>
+      {!en && <Suspense fallback={null}><BaiMoiTrangChu className="hien-dan" /></Suspense>}
+
+      {/* Bản Anh: cách dựng bài đọc + hỏi đáp (khớp FAQPage JSON-LD ở trên) — nội dung AEO của trang vào /en từ QTE. */}
+      {en && (
+        <section aria-labelledby="cach-lam" className="hien-dan grid gap-8 lg:grid-cols-2" data-testid="en-cach-lam">
+          <div>
+            <TieuDeMuc id="cach-lam" nho={EN_TRANG_CHU.cach_lam.nho} lon={EN_TRANG_CHU.cach_lam.lon} />
+            <ol className="list-decimal space-y-2 pl-5 text-fg-muted">
+              {EN_TRANG_CHU.cach_lam.buoc.map(([dam, chu]) => <li key={dam}><b className="text-fg">{dam}</b> {chu}</li>)}
+            </ol>
+          </div>
+          <div>
+            <TieuDeMuc id="hoi-dap-en" nho={EN_TRANG_CHU.hoi_dap_nho} lon={EN_TRANG_CHU.hoi_dap_lon} />
+            <div className="space-y-2">
+              {EN_TRANG_CHU.hoi_dap.map(([q, a]) => (
+                <details key={q} className="glass rounded-2xl px-4 py-3">
+                  <summary className="cursor-pointer font-medium">{q}</summary>
+                  <p className="mt-2 text-sm text-fg-muted">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="glass flex items-start gap-4 rounded-2xl p-5 sm:items-center sm:p-6">
         <Sun className="size-7 shrink-0 text-gold sm:size-8" aria-hidden />

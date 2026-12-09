@@ -245,7 +245,8 @@ export const gioiThieuTu = (nd: NoiDungTrang) => ({
 /** Metadata mặc định từ sổ trang (tiêu đề + mô tả SEO đang chạy trong code) — trang dựng meta gốc từ đây. */
 /** QTE: trang tiếng Việt có bản tiếng Anh tương ứng (hreflang hai chiều; bản Việt là x-default). */
 export const BAN_TIENG_ANH: Record<string, string> = { "/than-so": "/en/numerology", "/tarot": "/en/tarot", "/tarot/la-bai": "/en/tarot/cards", "/": "/en",
-  "/than-so/y-nghia-so": "/en/numerology/life-path", "/chinh-sach-rieng-tu": "/en/privacy", "/dieu-khoan": "/en/terms" };
+  "/than-so/y-nghia-so": "/en/numerology/life-path", "/chinh-sach-rieng-tu": "/en/privacy", "/dieu-khoan": "/en/terms",
+  "/gioi-thieu": "/en/about", "/lien-he": "/en/contact", "/mien-tru-trach-nhiem": "/en/disclaimer" };
 /** Bản tiếng Anh của một đường dẫn Việt: bảng cố định + mẫu `/than-so/y-nghia-so/so-N` → `/en/numerology/life-path/N` (trang lá bài
  *  cần tên tiếng Anh từ engine → trang tự khai qua `ban_en`, dải gợi ý không bao). */
 export function banTiengAnh(duong: string): string | undefined {

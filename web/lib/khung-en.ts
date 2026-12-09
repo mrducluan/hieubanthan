@@ -84,28 +84,39 @@ export function menuEn(mau: readonly MucMenu[], nam: number | null = null): MucM
   return ra.filter((m, i) => ra.findIndex((x) => x.href === m.href) === i);
 }
 
-/** Chân trang bản Anh: bốn cột, mỗi dòng là ĐƯỜNG DẪN VIỆT + chữ Anh; chỉ hiện dòng có bản Anh đã mở, cột trống bị bỏ.
- *  Liệt kê sẵn cả trang chưa mở — mở ở bảng đường dẫn là tự hiện. */
+/** Chân trang bản Anh (LANG-1): CÙNG bốn cột theo cụm từ khoá như bản Việt (FOOTER-2: lib/menu-chan-trang.ts) — Metaphysics
+ *  (trang trụ) · Calendar & age · Knowledge · About & legal. Mỗi dòng là ĐƯỜNG DẪN VIỆT + chữ Anh theo cách người ta tìm
+ *  bằng tiếng Anh; chỉ hiện dòng có bản Anh đã mở, cột trống bị bỏ. Liệt kê sẵn cả trang chưa mở (Kỳ Môn, About, Contact,
+ *  Blog…) — mở ở bảng đường dẫn là tự hiện. e2e/en-khung.spec.ts: mọi trang trụ / dòng của chân trang Việt có bản Anh đã mở
+ *  đều phải có mặt ở đây. */
 const COT_EN: readonly CotChanTrang[] = [
-  { ten: "Explore", ds: [
-    ["/than-so", "Numerology"], ["/tarot", "Tarot"], ["/chiem-tinh", "Western Astrology"], ["/bat-tu", "BaZi (Four Pillars)"], ["/tu-vi", "Zi Wei Dou Shu"],
-    ["/kinh-dich", "I Ching"], ["/phong-thuy", "Feng Shui"], ["/nhan-tuong", "Face reading"], ["/hop-doi", "Compatibility"],
-    ["/co-van", "Decision advisor"], ["/co-van-kinh-doanh", "Business advisor"],
-    ["/huyen-hoc", "All topics"], ["/hom-nay", "Your day"], ["/thoi-gian-toi", "Your year ahead"],
-    ["/xem-ngay-tot", "Auspicious dates"], ["/doi-lich-am-duong", "Lunar–solar converter"],
+  { ten: "Metaphysics", ds: [
+    ["/than-so", "Numerology"], ["/tu-vi", "Zi Wei Dou Shu chart"], ["/bat-tu", "BaZi (Four Pillars)"], ["/kinh-dich", "I Ching reading"],
+    ["/phong-thuy", "Feng Shui for your home"], ["/nhan-tuong", "Face reading"], ["/tarot", "Tarot reading"], ["/ky-mon", "Qi Men Dun Jia"],
+    ["/chiem-tinh", "Western astrology"], ["/hop-doi", "Compatibility"], ["/co-van", "Decision advisor"], ["/co-van-kinh-doanh", "Business advisor"],
+    ["/huyen-hoc", "All traditions"],
   ] },
-  { ten: "Learn", ds: [
-    ["/kien-thuc", "Library"], ["/than-so/y-nghia-so", "Life Path numbers"], ["/tarot/la-bai", "The 78 tarot cards"],
-    ["/chiem-tinh/cung-hoang-dao", "The 12 zodiac signs"], ["/phong-thuy/huong-hop-tuoi", "Best directions by birth year"],
-    ["/kinh-dich/que", "The 64 hexagrams"], ["/tu-vi/chinh-tinh", "The 14 main stars"], ["/tu-dien", "Glossary"], ["/blog", "Blog"],
+  { ten: "Calendar & age", ds: [
+    ["/hom-nay", "Your day"], ["/thoi-gian-toi", "Your year ahead"],
+    ["/xem-ngay-tot", "Auspicious dates"], ["/lich-am", "Lunar calendar by year"], ["/doi-lich-am-duong", "Lunar–solar converter"], ["/nam", "This year: animal and element"],
+    ["/bat-tu/menh-theo-nam", "Element by birth year"], ["/xem-tuoi-lam-nha", "House-building and wedding years"], ["/tuoi-xong-dat", "First-footer for Tet"],
+    ["/xem-sao-han", "Yearly star by age"], ["/phong-thuy/huong-hop-tuoi", "Best directions by birth year"], ["/phong-thuy/huong-xau-nam", "Afflicted directions by year"],
   ] },
-  { ten: "About us", ds: [
+  { ten: "Knowledge", ds: [
+    ["/than-so/y-nghia-so", "Life Path numbers"], ["/tu-vi/chinh-tinh", "The 14 main stars"], ["/bat-tu/thap-than", "The Ten Gods"], ["/kinh-dich/que", "The 64 hexagrams"],
+    ["/phong-thuy/dau-hieu", "Feng Shui signs in the home"], ["/nhan-tuong/bo-vi", "Areas of the face"], ["/tarot/la-bai", "The 78 tarot cards"],
+    ["/chiem-tinh/cung-hoang-dao", "The 12 zodiac signs"], ["/hop-doi/cap-so", "Number pairs"],
+    ["/tu-dien", "Glossary"], ["/kien-thuc", "Library"], ["/blog", "Blog"],
+  ] },
+  { ten: "About & legal", ds: [
     ["/gioi-thieu", "About and method"], ["/tac-gia", "Editorial team"], ["/lien-he", "Contact"],
-  ] },
-  { ten: "Legal", ds: [
+    ["/sinh-o-nuoc-ngoai", "Born outside Vietnam"],
     ["/chinh-sach-rieng-tu", "Privacy policy"], ["/dieu-khoan", "Terms of use"], ["/mien-tru-trach-nhiem", "Disclaimer"],
   ] },
 ];
+/** Đường dẫn Việt của mọi dòng chân trang bản Anh (test đối chiếu với chân trang bản Việt). */
+// Hàm (không phải hằng tính sẵn): lời gọi ở cấp module làm bundle trình duyệt không loại được bảng COT_EN (đo +~1 KB nén).
+export const duongChanTrangEn = (): string[] => COT_EN.flatMap((c) => c.ds.map(([vi]) => vi));
 
 export function cotChanTrangEn(): CotChanTrang[] {
   return COT_EN.map((c) => ({ ten: c.ten, ds: c.ds.flatMap(([vi, ten]) => { const en = banAnh(vi); return en ? [[en, ten] as const] : []; }) }))

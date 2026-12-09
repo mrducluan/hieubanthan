@@ -41,7 +41,7 @@ export const THANH_BEN: NhomBen[] = [
       { ma: "kinh_dich", duong: "/kinh-dich", ten: "Kinh Dịch", en: "I Ching", icon: "lua" },
       { ma: "ky_mon", duong: "/ky-mon", ten: "Kỳ Môn Độn Giáp", en: "Qi Men Dun Jia", icon: "lap_lanh" },
       { ma: "chiem_tinh", duong: "/chiem-tinh", ten: "Chiêm tinh", en: "Astrology", icon: "sao" },
-      { ma: "nhan_tuong", duong: "/nhan-tuong", ten: "Nhân tướng · Chỉ tay", en: "Face & palm", icon: "mat" },
+      { ma: "nhan_tuong", duong: "/nhan-tuong", ten: "Nhân tướng · Chỉ tay", en: "Face reading", icon: "mat" },
       { ma: "tarot", duong: "/tarot", ten: "Xem Tarot", en: "Tarot", icon: "bai" },
     ],
   },

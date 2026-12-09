@@ -13,14 +13,14 @@ const SAO: [number, number, number][] = [
 /** Trang chủ: vòng chín con số quanh mặt trăng khuyết, nối thành chòm sao — "con số nói gì về bạn".
  *  Chuyển động (chỉ CSS, tắt khi giảm chuyển động): hai vành sao xoay ngược chiều, sao chổi chạy quỹ đạo, chòm sao
  *  tự vẽ rồi có dòng sáng chạy dọc, chín số hiện lần lượt và sáng luân phiên, quầng trăng "thở", rê chuột số nổi lên. */
-export function HinhBauTroi({ className }: { className?: string }) {
+export function HinhBauTroi({ className, nhan = "Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng" }: { className?: string; nhan?: string }) {
   const cx = 200, cy = 200, r = 128;
   const so = Array.from({ length: 9 }, (_, i) => ({ n: i + 1, p: tron(cx, cy, r, -Math.PI / 2 + (2 * Math.PI * i) / 9) }));
   const chom = [1, 4, 7, 2, 5, 8, 3, 6, 9, 1];                 // nét chòm sao nối các số
   const d = chom.map((n, i) => `${i ? "L" : "M"}${so[n - 1]!.p[0].toFixed(1)},${so[n - 1]!.p[1].toFixed(1)}`).join(" ");
   const vach = Array.from({ length: 36 }, (_, k) => tron(cx, cy, r + 46, (k * Math.PI) / 18));
   return (
-    <svg viewBox="0 0 400 400" role="img" aria-label="Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng"
+    <svg viewBox="0 0 400 400" role="img" aria-label={nhan}
       className={cn("h-auto w-full overflow-visible", className)} data-testid="hinh-bau-troi">
       <title>Chín con số thần số học xếp thành vòng sao quanh vầng trăng</title>
       <defs>

@@ -1,7 +1,7 @@
 {
   "_ghi_chu": "EN-ALL — MỘT nguồn cặp đường dẫn Việt ↔ Anh (docs/PROMPT-EN-TOAN-BO.md mục 3.1, bảng slug 4.1 chủ dự án duyệt 2026-11-10). Mỗi mục là một TIỀN TỐ: phần đuôi sau tiền tố (năm, slug do engine sinh) đi nguyên sang bản kia. `mo`: true = bản Anh đã mở cho người dùng (proxy rewrite, menu, hreflang, sitemap); false = đã chốt slug nhưng CHƯA mở (URL Anh trả 404). `rieng`: true = bản Anh còn là trang viết riêng dưới app/en (QTE-3) — không rewrite. `la`: true = chỉ khớp ĐÚNG đường dẫn (không nhận phần đuôi). Đổi slug đã mở = thêm 308 vào `doi`.",
   "trang": [
-    { "vi": "/", "en": "/en", "mo": true, "rieng": true, "la": true },
+    { "vi": "/", "en": "/en", "mo": true, "la": true },
     { "vi": "/than-so", "en": "/en/numerology", "mo": true },
     { "vi": "/than-so/y-nghia-so", "en": "/en/numerology/life-path", "mo": true },
     { "vi": "/than-so/nghe-nghiep", "en": "/en/numerology/careers", "mo": true },
@@ -65,11 +65,11 @@
     { "vi": "/blog", "en": "/en/blog", "mo": false },
     { "vi": "/su-kien", "en": "/en/events", "mo": false },
     { "vi": "/tac-gia", "en": "/en/authors", "mo": false },
-    { "vi": "/gioi-thieu", "en": "/en/about", "mo": false },
-    { "vi": "/lien-he", "en": "/en/contact", "mo": false },
+    { "vi": "/gioi-thieu", "en": "/en/about", "mo": true, "rieng": true, "la": true },
+    { "vi": "/lien-he", "en": "/en/contact", "mo": true, "rieng": true, "la": true },
     { "vi": "/chinh-sach-rieng-tu", "en": "/en/privacy", "mo": true, "rieng": true, "la": true },
     { "vi": "/dieu-khoan", "en": "/en/terms", "mo": true, "rieng": true, "la": true },
-    { "vi": "/mien-tru-trach-nhiem", "en": "/en/disclaimer", "mo": false }
+    { "vi": "/mien-tru-trach-nhiem", "en": "/en/disclaimer", "mo": true, "rieng": true, "la": true }
   ],
   "khong": ["/quan-tri", "/nap-sao", "/hoi-vien", "/hoi-chuyen-gia", "/tai-khoan/cau-hoi", "/ung-ho", "/chia-se", "/khung", "/goi-xem", "/hop-tac-chuyen-gia", "/li-xi-tet-2027", "/li-xi"],
   "doi": []
