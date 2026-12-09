@@ -1035,7 +1035,7 @@ def thang_nay(nha: dict, ngay_xem: dt.date | None = None) -> dict:
     ngay_xem = ngay_xem or (dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))).date()
     huong, do = _huong_nha(nha)
     if not huong:
-        raise ValueError("cần hướng nhà (huong_do hoặc huong)")
+        raise ValueError("Cần hướng nhà (số độ hoặc tên hướng).")
     b = _trach_ban(nha, do, huong)
     c4 = _chuong_nam_nay(None, None, huong, b, None, ngay_xem)
     th = c4["ba_thang"][0]

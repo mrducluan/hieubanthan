@@ -55,7 +55,7 @@ PHUONG = tuple(km.QUE[k][1] for k in THU_TU_HUONG)
 def _kiem_huong_hop(huong_hop: list[str] | None) -> set[str]:
     hop = set(huong_hop or [])
     if hop - set(PHUONG):
-        raise ValueError("huong_hop chỉ nhận tên tám hướng")
+        raise ValueError("Hướng hợp chỉ nhận tên tám hướng.")
     return hop
 
 

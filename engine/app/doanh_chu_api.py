@@ -66,13 +66,13 @@ def phan_tich_doi_ngu(inp: DoiNguIn) -> dict:
         raise loi_http.loi(
             422,
             "cam_ket_doi_ngu",
-            "Chủ doanh nghiệp cần xác nhận đã có thoả thuận riêng và sự đồng ý của từng thành viên (cam_ket_thoa_thuan=true).",
+            "Chủ doanh nghiệp cần xác nhận đã có thoả thuận riêng và sự đồng ý của từng thành viên.",
         )
     _kiem_ngay(inp.ong_chu)
     for tv in inp.doi_ngu:
         _kiem_ngay(tv)
         if not tv.dong_y_tu_nguyen:
-            raise loi_http.loi(422, "dong_y_thanh_vien", "Mỗi thành viên cần tự nguyện đồng ý (dong_y_tu_nguyen=true) theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.")
+            raise loi_http.loi(422, "dong_y_thanh_vien", "Mỗi thành viên cần tự nguyện đồng ý theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.")
     kq = doanh_chu.ban_do_doi_ngu(
         inp.ong_chu.model_dump(),
         [tv.model_dump() for tv in inp.doi_ngu],
