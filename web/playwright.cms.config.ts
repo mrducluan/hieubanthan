@@ -12,6 +12,11 @@ const TAT = { ENGINE_API_KEY: "", OPENROUTER_API_KEY: "", SUPABASE_URL: "", SUPA
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "", SUPABASE_SERVICE_ROLE_KEY: "", NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_GTM_ID: "", NEXT_PUBLIC_GA_ID: "" };
 export const BI_MAT_CMS = "e2e-cms-webhook";
 
+// Máy chủ thử giữ kết nối rảnh cả ngày: Playwright dùng MỘT http.Agent keep-alive cho mọi page.request của cả lượt chạy,
+// còn `next start` mặc định đóng kết nối rảnh sau 5 giây. Máy chủ đang bận (vẽ trang, ảnh /og) đúng lúc qua mốc 5 giây thì
+// đóng socket khi yêu cầu mới đã gửi lên socket đó → "read ECONNRESET" (co-van-tam-tai.spec.ts, 2026-12-09; docs/harness/LOI-LOT.md).
+const GIU_KET_NOI = "--keepAliveTimeout 86400000";
+
 export default defineConfig({
   testDir: "./e2e-cms",
   fullyParallel: false,
@@ -39,7 +44,7 @@ export default defineConfig({
       url: `http://localhost:${ENGINE_PORT}/health`, env: { ...TAT, ENGINE_LUOT_PHUT: "100000" }, reuseExistingServer: !process.env.CI, timeout: 60_000,
     },
     {
-      command: BAN_BUILD ? `([ -f .next/BUILD_ID ] || npm run build) && npm run start -- --port ${WEB_PORT}` : `npm run dev -- --port ${WEB_PORT}`,
+      command: BAN_BUILD ? `([ -f .next/BUILD_ID ] || npm run build) && npm run start -- --port ${WEB_PORT} ${GIU_KET_NOI}` : `npm run dev -- --port ${WEB_PORT}`,
       url: `http://localhost:${WEB_PORT}`,
       env: {
         ...TAT, ENGINE_URL: `http://127.0.0.1:${ENGINE_PORT}`, NEXT_PUBLIC_SITE_URL: `http://localhost:${WEB_PORT}`, NEXT_PUBLIC_E2E: "1",
