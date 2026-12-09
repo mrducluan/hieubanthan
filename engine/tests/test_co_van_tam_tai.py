@@ -158,3 +158,7 @@ def test_co_van_hieu_cum_doi_thuong_us_en():
         kq = co_van_hieu.hieu(cau, chung.chuan_hoa_cau(cau), hom_nay)
         assert kq["viec"] is not None and kq["viec"].ma == ma_viec, cau
         assert kq["khung"]["nam"] == nam and kq["khung"]["thang"] == thang, (cau, kq["khung"])
+    # "Q1", "q2" trong câu tiếng Việt là QUẬN, không phải quý → khung mặc định, không gán tháng
+    for cau in ("Tôi muốn mở shop ở Q1 có nên không", "Mua nhà ở Q2 có nên không"):
+        kq = co_van_hieu.hieu(cau, chung.chuan_hoa_cau(cau), hom_nay)
+        assert kq["khung"]["thang"] is None, (cau, kq["khung"])

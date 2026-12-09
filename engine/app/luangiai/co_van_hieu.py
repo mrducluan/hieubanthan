@@ -85,16 +85,16 @@ def _moc_en(t: str, hom_nay: dt.date) -> list[dict]:
         th = _THANG_EN[m.group(1)]
         y = int(m.group(3)) if m.group(3) else (y0 + 1 if m.group(2) else (y0 if th >= hom_nay.month else y0 + 1))
         return [{"nam": y, "thang": th}]
-    if not ngon_ngu.la_viet():      # "q1" trong câu tiếng Việt là Quận 1, không phải quý 1
-        if re.search(r"\bnext quarter\b", t):
-            q_sau = ((hom_nay.month - 1) // 3) + 1
-            return [{"nam": y0 + 1, "thang": 1}] if q_sau >= 4 else [{"nam": y0, "thang": q_sau * 3 + 1}]
-        if re.search(r"\bthis quarter\b", t):
-            return [{"nam": y0, "thang": hom_nay.month}]
-        if (m := re.search(r"\bq([1-4])\b(?: (next year|(20[2-4]\d)))?", t)):
-            th = (int(m.group(1)) - 1) * 3 + 1
-            y = int(m.group(3)) if m.group(3) else (y0 + 1 if m.group(2) else (y0 if th >= hom_nay.month else y0 + 1))
-            return [{"nam": y, "thang": th}]
+    if re.search(r"\bnext quarter\b", t):
+        q_sau = ((hom_nay.month - 1) // 3) + 1
+        return [{"nam": y0 + 1, "thang": 1}] if q_sau >= 4 else [{"nam": y0, "thang": q_sau * 3 + 1}]
+    if re.search(r"\bthis quarter\b", t):
+        return [{"nam": y0, "thang": hom_nay.month}]
+    # "q1" trần trong câu tiếng Việt là Quận 1 — chỉ đọc là quý khi lượt không phải tiếng Việt, hoặc có năm đi kèm kiểu Anh.
+    if (m := re.search(r"\bq([1-4])\b(?: (next year|(20[2-4]\d)))?", t)) and (m.group(2) or not ngon_ngu.la_viet()):
+        th = (int(m.group(1)) - 1) * 3 + 1
+        y = int(m.group(3)) if m.group(3) else (y0 + 1 if m.group(2) else (y0 if th >= hom_nay.month else y0 + 1))
+        return [{"nam": y, "thang": th}]
     if re.search(r"\bnext year\b", t):
         return [{"nam": y0 + 1, "tuong_doi": "nam_sau"}]
     if re.search(r"\bthis year\b", t):

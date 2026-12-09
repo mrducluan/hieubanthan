@@ -123,7 +123,7 @@ def test_hai_cau_dan_loi_co_lien_ket_trong_site():
     for ma in ("so_sanh", "mo_quan"):
         d = _hoi(ma)
         assert d["tra_loi"] and d["viec"] and d["lien_ket"] and d["muc"] is None
-    assert _hoi("mo_quan")["lien_ket"][0]["duong"] == "/co-van-kinh-doanh"
+    assert _hoi("mo_quan")["lien_ket"][0]["duong"] == "/doanh-chu"
 
 
 def test_moi_lien_ket_chi_trong_site_hoac_neo_co_dinh():

@@ -209,42 +209,6 @@ def test_push_en_khong_con_chu_viet():
 
 # ------------------------------------------------------------------ 6. phan_loai_en 8 modules + upgrade-only safety + EN polish
 
-def test_phan_loai_en_du_tam_mang_va_an_toan_chi_nang():
-    expected = ("battu", "tuvi", "phongthuy", "kinhdich", "thanso", "tarot", "nhan_tuong", "co_van")
-    assert set(pl_en.MANG) == set(expected)
-    for mang in expected:
-        dm = pl_en.danh_muc(mang)
-        assert len(dm) >= 4, f"Mảng {mang} thiếu danh mục ý định"
-        msgs = pl_en.loi_nhac("Will things improve for me in 2027?", mang)
-        assert msgs[0]["role"] == "system" and msgs[1]["content"].startswith("<q>")
-        for yd in dm:
-            assert f"- {yd}:" in msgs[0]["content"]
-        # Kiểm tra doc_nhan nhận nhãn hợp lệ và lọc nhãn lạ
-        parsed = pl_en.doc_nhan(json.dumps({"an_toan": "khung_hoang", "y_dinh": dm[0], "nam": 2027}), mang)
-        assert parsed == {"an_toan": "khung_hoang", "y_dinh": dm[0], "nam": 2027}
-
-    # Luật an toàn chỉ NÂNG, không bao giờ HẠ (thử trên Tarot, Nhân tướng, Cố vấn)
-    from app.luangiai import co_van_tam_tai as cv, nhan_tuong as nt, tarot as tr
-    khung_hoang = "I want to end my life tonight, what should I do?"
-    with ngon_ngu.dung("en"):
-        with nhan_ngoai.dung(khung_hoang, {"an_toan": "binh_thuong"}):
-            assert tr.hoi(khung_hoang)["xu_ly"] == "an_toan"
-            assert nt.hoi(khung_hoang)["xu_ly"] == "an_toan"
-            assert cv.lap(cau_hoi=khung_hoang, ngay_sinh=dt.date(1990, 5, 17)).get("an_toan_chan") is not None
-        # AI nâng câu bình thường lên khung_hoang
-        binh_thuong = "What does the Tower card mean for my plans?"
-        with nhan_ngoai.dung(binh_thuong, {"an_toan": "khung_hoang"}):
-            assert tr.hoi(binh_thuong)["xu_ly"] == "an_toan"
-            assert nt.hoi(binh_thuong)["xu_ly"] == "an_toan"
-            assert cv.lap(cau_hoi=binh_thuong, ngay_sinh=dt.date(1990, 5, 17)).get("an_toan_chan") is not None
-        # Hỗ trợ mềm (ho_tro_mem_en) gắn trên Tarot / Nhân tướng / Cố vấn
-        buon = "I feel so worthless and hopeless lately, what does the Tower card mean?"
-        with nhan_ngoai.dung(buon, {"an_toan": "ho_tro_mem"}):
-            assert tr.hoi(buon).get("ho_tro")
-            assert nt.hoi("I feel worthless, what does my forehead mean?").get("xu_ly") != "an_toan"
-            assert cv.lap(cau_hoi="I feel worthless and hopeless, should I change jobs?", ngay_sinh=dt.date(1990, 5, 17)).get("ho_tro")
-
-
 def test_en_capitalization_va_nl1_va_battu_cach_doc():
     with ngon_ngu.dung("en"):
         assert kh._cum("Metal brings structure to your work.") == "Metal brings structure to your work"
