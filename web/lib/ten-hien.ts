@@ -10,15 +10,15 @@ export type TenHien = Readonly<Record<string, Readonly<Record<string, string>>>>
 const DU_PHONG_EN: TenHien = {
   can: { "Giáp": "Jia", "Ất": "Yi", "Bính": "Bing", "Đinh": "Ding", "Mậu": "Wu", "Kỷ": "Ji", "Canh": "Geng", "Tân": "Xin", "Nhâm": "Ren", "Quý": "Gui" },
   chi: { "Tý": "Zi", "Sửu": "Chou", "Dần": "Yin", "Mão": "Mao", "Thìn": "Chen", "Tỵ": "Si", "Ngọ": "Wu", "Mùi": "Wei", "Thân": "Shen", "Dậu": "You (Rooster)", "Tuất": "Xu", "Hợi": "Hai" },
-  hanh: { "Kim": "Metal", "Thủy": "Water", "Mộc": "Wood", "Hỏa": "Fire", "Thổ": "Earth" },
+  hanh: { "Kim": "Metal", "Thủy": "Water", "Thuỷ": "Water", "Mộc": "Wood", "Hỏa": "Fire", "Hoả": "Fire", "Thổ": "Earth" },
   am_duong: { "Âm": "Yin", "Dương": "Yang" },
   // EN-ALL GĐ 5: Phong thuỷ — 8 hướng, 8 quái, 8 du niên, nhóm Đông/Tây (la bàn, ô chọn hướng vẽ đủ 8 kể cả mã không có
   // trong phản hồi). Cùng tên với engine `ten_en.json` mục `phongthuy`.
-  huong: { "Bắc": "North", "Đông Bắc": "North-East", "Đông": "East", "Đông Nam": "South-East", "Nam": "South", "Tây Nam": "South-West",
-    "Tây": "West", "Tây Bắc": "North-West", "Trung cung": "Centre", "Trung tâm": "Middle" },
+  huong: { "Bắc": "North", "Đông Bắc": "Northeast", "Đông": "East", "Đông Nam": "Southeast", "Nam": "South", "Tây Nam": "Southwest",
+    "Tây": "West", "Tây Bắc": "Northwest", "Trung cung": "Center", "Trung tâm": "Middle" },
   quai: { "Khảm": "Kan", "Khôn": "Kun", "Chấn": "Zhen", "Tốn": "Xun", "Càn": "Qian", "Đoài": "Dui", "Cấn": "Gen", "Ly": "Li" },
   du_nien: { "Sinh Khí": "Sheng Qi (Vitality)", "Thiên Y": "Tian Yi (Health)", "Diên Niên": "Yan Nian (Harmony)",
-    "Phục Vị": "Fu Wei (Stability)", "Hoạ Hại": "Huo Hai (Minor Mishaps)", "Lục Sát": "Liu Sha (Friction)", "Ngũ Quỷ": "Wu Gui (Setbacks)",
+    "Phục Vị": "Fu Wei (Stability)", "Hoạ Hại": "Huo Hai (Minor Mishaps)", "Họa Hại": "Huo Hai (Minor Mishaps)", "Lục Sát": "Liu Sha (Friction)", "Ngũ Quỷ": "Wu Gui (Setbacks)",
     "Tuyệt Mệnh": "Jue Ming (Depletion)" },
   nhom_trach: { "Đông tứ mệnh": "East Group", "Tây tứ mệnh": "West Group", "Đông tứ trạch": "East-group house", "Tây tứ trạch": "West-group house" },
   // 24 sơn (ô chọn toạ sơn Huyền Không liệt kê đủ 24) + 9 sao bay.
