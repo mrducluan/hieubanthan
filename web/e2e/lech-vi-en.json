@@ -87,20 +87,8 @@
   "/chiem-tinh | /en/astrology": {
     "chi_vi": [
       {
-        "ma": "chia-se-trang",
-        "ly_do": "Trang /en/astrology dựng riêng (chưa dùng TrangCongCu): thiếu nút chia sẻ trang"
-      },
-      {
         "ma": "cum-kien-thuc-tru",
         "ly_do": "Thiếu khối kiến thức cụm 12 cung hoàng đạo (chưa mở bản Anh)"
-      },
-      {
-        "ma": "duong-dan",
-        "ly_do": "Thiếu breadcrumb hiển thị (SEO/AEO) — nên làm"
-      },
-      {
-        "ma": "tra-loi-nhanh",
-        "ly_do": "Thiếu khối Trả lời nhanh (AEO) — nên làm"
       }
     ]
   },
