@@ -12,10 +12,10 @@ Tên sách / trường phái chỉ nằm trong `can_cu` ("Vì sao nói vậy") �
 """
 from __future__ import annotations
 
+from app import ngon_ngu
 from app.calc import tarot as tr_calc
 from app.kb import nap, tarot_kb as tkb
 from app.kb.loi import L
-from app.ngon_ngu import la_viet
 
 # Mã quan hệ hiển thị (giữ tên cũ của hợp đồng API) ← mã Book T của `calc.tarot.pham_gia`.
 _MA_QH = {"manh": "cung_nguyen_to", "hop": "tuong_tro", "xung": "doi_nghich", "trung": "trung_tinh"}
@@ -44,9 +44,10 @@ def phan_tich_chieu_sau(ds_la: list[dict]) -> dict:
         raise ValueError(L("chang3.so_la", "Danh sách lá bài cần từ 1 đến 10 lá."))
     kb = _kb()
     khung = kb["khung"]
-    vi = la_viet()
+    vi = ngon_ngu.la_viet()
     bo_la = tkb.la()
-    greer = nap.doc("tarot_greer_nguoc.json")["la"] if vi else {}
+    co_greer = vi or nap.duong("tarot_greer_nguoc.json", ngon_ngu.hien_tai()).exists()
+    greer = nap.doc("tarot_greer_nguoc.json")["la"] if co_greer else {}
     ten_nt = tkb.nguyen_to()
 
     for item in ds_la:
@@ -69,13 +70,13 @@ def phan_tich_chieu_sau(ds_la: list[dict]) -> dict:
                 "chieu_nguoc_go_mo": m["chieu_nguoc_go_mo"],
                 "viec_nho_go_nut": m["viec_nho_go_nut"],
                 "cau_hoi_tu_soi": m["cau_hoi_tu_soi"],
-                "trich_waite_1910_nguoc": m["trich_waite_1910_nguoc"],
+                "trich_waite_1910_nguoc": tkb.trich_an_toan(m["trich_waite_1910_nguoc"]) or "",
                 "trich_mathers_1888_nguoc": m["trich_mathers_1888_nguoc"],
-                "can_cu": _can_cu_la(khung, m["trich_waite_1910_nguoc"], m["trich_mathers_1888_nguoc"]),
+                "can_cu": _can_cu_la(khung, tkb.trich_an_toan(m["trich_waite_1910_nguoc"]) or "", m["trich_mathers_1888_nguoc"]),
             })
             continue
         w_rev = _trich_waite_nguoc(card)
-        if vi and cid in greer:
+        if co_greer and cid in greer:
             g = greer[cid]
             go_mo, viec = g["mat_tieu_cuc_can_chu_y"], g["huong_chuyen_hoa"]
         else:

@@ -1,46 +1,47 @@
 {
   "_nguon": "Stage 4.2 & Stage 5 English overlay — Two-Chart Synastry & Composite Midpoint Chart (zero compatibility score CD-1).",
-  "_trang_thai": "nhap_may",
+  "_trang_thai": "bien_tap",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "bien_tap_chiem_tinh_2026",
   "school_id": "chiem_tinh_tay",
   "ranh_gioi": {
-    "dong_y": "Run synastry only with the counterpart's explicit consent; birth dates are processed in memory and never stored.",
-    "khong_cham_diem": "Synastry never assigns a compatibility percentage; it highlights natural rapport alongside communication habits worth agreeing on."
+    "dong_y": "We only compare charts when the other person has freely agreed to share their birth details; their birth date is not stored on our servers.",
+    "khong_cham_diem": "Synastry gives no compatibility percentage. It shows where the two of you naturally click and where it helps to agree on how you listen to each other."
   },
   "chieu_tuong_tac": {
     "mat_troi_mat_trang": {
-      "ten": "Core Rhythm & Everyday Emotional Comfort (Sun – Moon)",
-      "goi_y": "Respect how each person unwinds and recharges differently at the end of the day."
+      "ten": "Daily Rhythm & Basic Emotional Understanding (Sun – Moon)",
+      "goi_y": "Respect that each of you rests and recharges differently after work."
     },
     "kim_tinh_hoa_tinh": {
-      "ten": "Warmth, Appreciation & Initiative (Venus – Mars)",
-      "goi_y": "State appreciation and boundaries plainly rather than assuming unspoken cues."
+      "ten": "Attraction & How You Show Goodwill (Venus – Mars)",
+      "goi_y": "Spell out the ways of showing care that each of you values, instead of guessing at each other."
     },
     "thuy_tinh_giao_tiep": {
-      "ten": "Dialogue & Practical Problem-Solving (Mercury)",
-      "goi_y": "Paraphrase the other person's key point during major decisions before offering counter-proposals."
+      "ten": "Communication & Handling Shared Tasks (Mercury)",
+      "goi_y": "When you discuss something important, sum up the other person's point before you respond, so words don't get misread."
     },
     "tho_tinh_cam_ket": {
-      "ten": "Long-Term Reliability & Shared Duty (Saturn)",
-      "goi_y": "Set realistic shared commitments so accountability feels supportive rather than heavy."
+      "ten": "Long-Term Responsibility & Staying Power (Saturn)",
+      "goi_y": "Divide tasks clearly and keep commitments realistic, so worry doesn't turn into pressure."
     },
     "asc_an_tuong_dau": {
-      "ten": "Outward Presence & Teamwork Style (Ascendant)",
-      "goi_y": "Let each person's natural social pace complement the other in external settings."
+      "ten": "Social Style & Working with Others (Ascendant)",
+      "goi_y": "Let your different styles complement each other when you appear together or host people from outside."
     }
   },
   "composite": {
-    "gioi_thieu": "A Composite Midpoint chart computes the shortest-arc midpoint between each pair of planets to describe the shared atmosphere you create together as a distinct partnership.",
-    "luu_y_khuyet_gio": "Because exact birth times are not provided for both people, the Composite Moon spans a wider daily arc and Composite houses are omitted.",
+    "gioi_thieu": "A Composite chart takes the shortest-arc midpoint of each pair of planets from the two charts to sketch the shared space you create when you're close and working together — like a team of its own, separate from either person's individual personality.",
+    "luu_y_khuyet_gio": "Birth times aren't available for both people, so the Composite Moon covers a wide range and the 12 Composite houses aren't calculated.",
     "theo_nguyen_to_mat_troi": {
-      "lua": "Composite Sun in Fire: your shared rhythm thrives on active initiative, candid momentum, and tackling fresh projects side by side.",
-      "dat": "Composite Sun in Earth: the bond grows steadier through tangible shared goals, practical planning, and dependable routines.",
-      "khi": "Composite Sun in Air: dialogue, shared curiosity, and intellectual breathing room keep your connection lively and clear.",
-      "nuoc": "Composite Sun in Water: emotional candor, quiet care, and unhurried presence anchor the space between you."
+      "lua": "Composite Sun in Fire: you fire each other up to act — good for launching new projects together or for active, outdoor pursuits.",
+      "dat": "Composite Sun in Earth: the relationship is strongest when you build tangible goals together, keep money matters transparent, and stick to steady routines.",
+      "khi": "Composite Sun in Air: your shared space comes alive through open conversation, swapping what you know, and respecting each other's room to think.",
+      "nuoc": "Composite Sun in Water: your bond rests on quiet empathy, sharing what runs deep, and keeping a calm space for each other."
     },
     "hai_cung": "{c0} or {c1}",
-    "mat_trang_hai_cung": "Without both birth times, the composite Moon lies somewhere between {d0}° and {d1}°, in {c0} or {c1}. Add both birth times to fix its sign.",
-    "gan_doi_xung": "The two people have this point almost opposite each other (about 180° apart): the midpoint is sensitive to small errors and may fall on the opposite side of the wheel, so read it lightly.",
+    "mat_trang_hai_cung": "Without both birth times, the Composite Moon lies somewhere between {d0}° and {d1}°, so it could be in {c0} or {c1}. Add both birth times to pin down its sign.",
+    "gan_doi_xung": "For the two of you, this point sits nearly opposite (about 180° apart): the midpoint is sensitive to small errors and could land on the other side of the wheel, so read it lightly.",
     "quy_uoc_nha": "Composite houses use Whole Sign houses (one sign per house) counted from the sign of the Ascendant midpoint, which differs from the house system you chose for your own chart. The Ascendant and Midheaven midpoints are taken separately, so they are not necessarily 90° apart."
   }
 }

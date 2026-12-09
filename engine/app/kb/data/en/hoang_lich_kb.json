@@ -290,7 +290,7 @@
   },
   "平治道涂": {
    "ten": "Paving paths and yards",
-   "nghia": "levelling ground, building paths, pouring a yard, paving walkways",
+   "nghia": "leveling ground, building paths, pouring a yard, paving walkways",
    "ten_goc": "Pingzhi daotu (mending roads)"
   },
   "造桥": {
@@ -492,13 +492,13 @@
    "ten_goc": "Jiangui (meeting noble people)"
   },
   "乘船": {
-   "ten": "Travelling by boat",
-   "nghia": "travelling by train or boat, river and sea trips",
+   "ten": "Traveling by boat",
+   "nghia": "traveling by train or boat, river and sea trips",
    "ten_goc": "Chengchuan (taking a boat)"
   },
   "渡水": {
-   "ten": "Travelling by water",
-   "nghia": "crossing rivers, travelling by water",
+   "ten": "Traveling by water",
+   "nghia": "crossing rivers, traveling by water",
    "ten_goc": "Dushui (crossing water)"
   },
   "针灸": {
@@ -507,12 +507,12 @@
    "luu_y": "If you need to see a doctor, go now — do not wait for a good day; the almanac is only a custom for choosing dates for things that can be planned, and it is not medical advice."
   },
   "出行": {
-   "ten": "Setting out, travelling",
+   "ten": "Setting out, traveling",
    "nghia": "setting out on a long trip, business travel, holidays"
   },
   "移徙": {
-   "ten": "Moving house",
-   "nghia": "moving house, moving to a new place or office"
+   "ten": "Moving",
+   "nghia": "moving, moving to a new place or office"
   },
   "分居": {
    "ten": "Moving out on your own",
@@ -558,7 +558,7 @@
   },
   "求医": {
    "ten": "Seeing a doctor",
-   "nghia": "starting a course of check-ups or treatment that can be planned ahead",
+   "nghia": "starting a course of checkups or treatment that can be planned ahead",
    "ten_goc": "Qiuyi (seeking a physician)",
    "luu_y": "If you need to see a doctor, go now — do not wait for a good day; the almanac is only a custom for choosing dates for things that can be planned, and it is not medical advice."
   },
@@ -591,7 +591,7 @@
   },
   "立券交易": {
    "ten": "Signing contracts, deals",
-   "nghia": "signing contracts, buying and selling, notarising"
+   "nghia": "signing contracts, buying and selling, notarizing"
   },
   "交易": {
    "ten": "Deals",
@@ -612,7 +612,7 @@
   },
   "求医疗病": {
    "ten": "Seeing a doctor",
-   "nghia": "starting a course of check-ups or treatment that can be planned ahead",
+   "nghia": "starting a course of checkups or treatment that can be planned ahead",
    "ten_goc": "Qiuyi liaobing (seeking treatment)",
    "luu_y": "If you need to see a doctor, go now — do not wait for a good day; the almanac is only a custom for choosing dates for things that can be planned, and it is not medical advice."
   },
@@ -622,7 +622,7 @@
   },
   "馀事勿取": {
    "ten": "Postpone everything else",
-   "nghia": "the almanac advises doing only what is listed under Favourable and leaving everything else for another day"
+   "nghia": "the almanac advises doing only what is listed under Favorable and leaving everything else for another day"
   },
   "行丧": {
    "ten": "Holding a funeral",
@@ -677,7 +677,7 @@
    "ten": "Zhi (Initiate)",
    "y": "holding on",
    "hop": "building and repairs, planting, starting to pursue a goal",
-   "tranh": "moving house, travelling"
+   "tranh": "moving, traveling"
   },
   "破": {
    "ten": "Po (Destruction)",
@@ -686,7 +686,7 @@
    "tranh": "most new beginnings"
   },
   "危": {
-   "ten": "Wei (Danger)",
+   "ten": "Wei (Precaution)",
    "y": "precarious",
    "hop": "offerings, small tasks, work that needs care",
    "tranh": "climbing high, boat trips, risky ventures"
@@ -701,19 +701,19 @@
    "ten": "Shou (Receive)",
    "y": "gathering in",
    "hop": "collecting money, collecting debts, harvesting",
-   "tranh": "burials, travelling"
+   "tranh": "burials, traveling"
   },
   "开": {
    "ten": "Kai (Open)",
    "y": "opening up",
-   "hop": "opening a business, starting school, weddings, travelling",
+   "hop": "opening a business, starting school, weddings, traveling",
    "tranh": "burials, interments"
   },
   "闭": {
    "ten": "Bi (Close)",
    "y": "closing",
    "hop": "building embankments, filling holes, finishing things",
-   "tranh": "opening a business, travelling, starting big ventures"
+   "tranh": "opening a business, traveling, starting big ventures"
   }
  },
  "than": {
@@ -819,7 +819,7 @@
  "nhan_tap_quan": {
   "tue_pha": {
    "ten": "Year Breaker",
-   "nghia": "the day's branch clashes with the year's branch — popular date-selection books advise caution with big matters such as breaking ground or moving house",
+   "nghia": "the day's branch clashes with the year's branch — popular date-selection books advise caution with big matters such as breaking ground or moving",
    "nguon": "The Qing-dynasty almanac only treats the Year Breaker as a direction within the year; naming days after it is a habit of popular date-selection books.",
    "luu_y": "Only a label for your information; the system does not drop any day because of it."
   },
@@ -844,7 +844,7 @@
    "ten": "Breaking ground, building"
   },
   {
-   "ten": "Setting out, travelling"
+   "ten": "Setting out, traveling"
   },
   {
    "ten": "Signing contracts, deals"
@@ -908,7 +908,7 @@
   },
   "月恩": {
    "ten": "Monthly Grace (Yue En)",
-   "nghia": "the month's favour; good for happy occasions"
+   "nghia": "the month's favor; good for happy occasions"
   },
   "时阴": {
    "ten": "Seasonal Yin (Shi Yin)"
@@ -986,7 +986,7 @@
    "ten": "Universal Protection (Pu Hu)"
   },
   "驿马": {
-   "ten": "Travelling Horse (Yi Ma)",
+   "ten": "Traveling Horse (Yi Ma)",
    "nghia": "movement; good for setting out and relocating"
   },
   "天后": {
@@ -1001,7 +1001,7 @@
   },
   "天医": {
    "ten": "Heavenly Doctor (Tian Yi)",
-   "nghia": "the heavenly physician; traditionally linked with check-ups and treatment"
+   "nghia": "the heavenly physician; traditionally linked with checkups and treatment"
   },
   "司命": {
    "ten": "Life Governor (Si Ming)"
@@ -1408,22 +1408,22 @@
  },
  "phuong": {
   "坎": "North",
-  "艮": "North-East",
+  "艮": "Northeast",
   "震": "East",
-  "巽": "South-East",
+  "巽": "Southeast",
   "离": "South",
-  "坤": "South-West",
+  "坤": "Southwest",
   "兑": "West",
-  "乾": "North-West",
-  "中": "Centre",
+  "乾": "Northwest",
+  "中": "Center",
   "东": "East",
   "西": "West",
   "南": "South",
   "北": "North",
-  "东南": "South-East",
-  "东北": "North-East",
-  "西南": "South-West",
-  "西北": "North-West",
+  "东南": "Southeast",
+  "东北": "Northeast",
+  "西南": "Southwest",
+  "西北": "Northwest",
   "正东": "due East",
   "正西": "due West",
   "正南": "due South",
@@ -1461,6 +1461,140 @@
   "碓磨": "mortar and mill",
   "门房": "bedroom door",
   "床仓": "bed, storeroom"
+ },
+ "tiet_khi": {
+  "315": {
+   "ten": "Start of Spring",
+   "nghia": "beginning of spring",
+   "loai": "tiet"
+  },
+  "330": {
+   "ten": "Rain Water",
+   "nghia": "damp drizzle and spring rain",
+   "loai": "trung_khi"
+  },
+  "345": {
+   "ten": "Awakening of Insects",
+   "nghia": "hibernating insects stir at the first thunder",
+   "loai": "tiet"
+  },
+  "0": {
+   "ten": "Vernal Equinox",
+   "nghia": "midpoint of spring, day and night equal",
+   "loai": "trung_khi"
+  },
+  "15": {
+   "ten": "Clear and Bright",
+   "nghia": "crisp clear skies, season of tomb-sweeping",
+   "loai": "tiet"
+  },
+  "30": {
+   "ten": "Grain Rain",
+   "nghia": "steady showers nourishing young crops",
+   "loai": "trung_khi"
+  },
+  "45": {
+   "ten": "Start of Summer",
+   "nghia": "beginning of summer",
+   "loai": "tiet"
+  },
+  "60": {
+   "ten": "Grain Full",
+   "nghia": "grains begin to plump as rains increase",
+   "loai": "trung_khi"
+  },
+  "75": {
+   "ten": "Grain in Ear",
+   "nghia": "planting season as cereal crops ripen",
+   "loai": "tiet"
+  },
+  "90": {
+   "ten": "Summer Solstice",
+   "nghia": "midpoint of summer, longest day of the year",
+   "loai": "trung_khi"
+  },
+  "105": {
+   "ten": "Minor Heat",
+   "nghia": "early summer warmth",
+   "loai": "tiet"
+  },
+  "120": {
+   "ten": "Major Heat",
+   "nghia": "peak heat of the year",
+   "loai": "trung_khi"
+  },
+  "135": {
+   "ten": "Start of Autumn",
+   "nghia": "beginning of autumn",
+   "loai": "tiet"
+  },
+  "150": {
+   "ten": "End of Heat",
+   "nghia": "summer heat subsides and weather softens",
+   "loai": "trung_khi"
+  },
+  "165": {
+   "ten": "White Dew",
+   "nghia": "morning dew turns cool and crisp",
+   "loai": "tiet"
+  },
+  "180": {
+   "ten": "Autumn Equinox",
+   "nghia": "midpoint of autumn, day and night equal",
+   "loai": "trung_khi"
+  },
+  "195": {
+   "ten": "Cold Dew",
+   "nghia": "chilly morning dew",
+   "loai": "tiet"
+  },
+  "210": {
+   "ten": "Frost Descent",
+   "nghia": "early frost settles as temperatures drop",
+   "loai": "trung_khi"
+  },
+  "225": {
+   "ten": "Start of Winter",
+   "nghia": "beginning of winter",
+   "loai": "tiet"
+  },
+  "240": {
+   "ten": "Minor Snow",
+   "nghia": "early chill (first snow in northern latitudes)",
+   "loai": "trung_khi"
+  },
+  "255": {
+   "ten": "Major Snow",
+   "nghia": "deepening cold (heavier snow in northern latitudes)",
+   "loai": "tiet"
+  },
+  "270": {
+   "ten": "Winter Solstice",
+   "nghia": "midpoint of winter, longest night of the year",
+   "loai": "trung_khi"
+  },
+  "285": {
+   "ten": "Minor Cold",
+   "nghia": "moderate winter chill",
+   "loai": "tiet"
+  },
+  "300": {
+   "ten": "Major Cold",
+   "nghia": "coldest stretch of the year",
+   "loai": "trung_khi"
+  }
+ },
+ "le_duong": {
+  "01-01": "New Year's Day",
+  "02-14": "Valentine's Day",
+  "03-08": "International Women's Day",
+  "04-30": "Reunification Day (Vietnam)",
+  "05-01": "International Workers' Day",
+  "06-01": "International Children's Day",
+  "09-02": "Vietnam National Day",
+  "10-20": "Vietnamese Women's Day",
+  "11-20": "Vietnamese Teachers' Day",
+  "12-24": "Christmas Eve"
  },
  "source": {
   "ten": "Xieji Bianfang Shu (imperial almanac, Qing dynasty) · Vietnamese folk perpetual calendars"

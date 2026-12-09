@@ -34,7 +34,8 @@ def _utc(off: float) -> str:
 def bang_nam(nam: int) -> dict:
     """12 cung theo thứ tự hoàng đạo với giờ Mặt Trời vào / rời cung trong năm `nam` (giờ đồng hồ miền Bắc Việt Nam)."""
     if not (chd.NAM_TU <= nam < chd.NAM_DEN):
-        raise ValueError(f"chỉ tra năm {chd.NAM_TU}–{chd.NAM_DEN - 1}")
+        raise ValueError(f"chỉ tra năm {chd.NAM_TU}–{chd.NAM_DEN - 1}" if ngon_ngu.la_viet()
+                         else f"Supported years are {chd.NAM_TU}–{chd.NAM_DEN - 1}.")
     ds = []
     for k in chd.khoang_nam(nam):
         bd, kt = chd.gio_dia_phuong(k["bat_dau_utc"]), chd.gio_dia_phuong(k["ket_thuc_utc"])

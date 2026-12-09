@@ -10,20 +10,21 @@ import binascii
 import datetime as _dt
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
 
 from app.calc import phongthuy as pt
 from app.calc.huyen_khong import nam_dau_van as hk_nam_dau_van
 from app.kb import phongthuy_kb as kbp
 from app.kb import tu_dien
-from app import ngon_ngu, nhat_ky
+from app import loi_http, ngon_ngu, nhat_ky
 from app.kb.loi import L
 from app.config import ENGINE_VERSION, hom_nay_vn
 from app.hoidap import phongthuy as hoidap_pt
 from app.luangiai import phongthuy_bo_cuc as bo_cuc
 from app.luangiai import sach_ghi_mon
 from app.luangiai import phongthuy_tuoi as pt_tuoi
+from app.narrative import phan_loai_en
 
 router = APIRouter(prefix="/v1/phongthuy", tags=["phongthuy"])
 
@@ -40,7 +41,7 @@ class SinhInput(BaseModel):
     @model_validator(mode="after")
     def _can_nam(self) -> "SinhInput":
         if self.birth_date is None and self.birth_year is None:
-            raise ValueError("cần birth_date hoặc birth_year")
+            raise ValueError("Cần ngày sinh hoặc năm sinh.")
         return self
 
     def sinh(self) -> dict:
@@ -91,11 +92,11 @@ class DoHuongInput(BaseModel):
         if self.toa_do is not None and not (-90 <= self.toa_do[0] <= 90 and -180 <= self.toa_do[1] <= 180):
             raise ValueError("Toạ độ không hợp lệ")
         if self.bac == "that" and self.toa_do is None:
-            raise ValueError("bac = 'that' cần toa_do để tính độ lệch từ")
+            raise ValueError("Muốn đọc theo bắc thật thì cần vị trí đo để tính độ lệch từ.")
         if (self.do_huong is None) == (self.mau is None):
-            raise ValueError("cần đúng một trong hai: do_huong hoặc mau")
+            raise ValueError("Cần đúng một cách đo: nhập số độ hoặc đo bằng la bàn điện thoại.")
         if self.mau is None and (self.mau_2 is not None or self.sai_so is not None or self.sai_so_2 is not None):
-            raise ValueError("mau_2 / sai_so chỉ đi cùng mau")
+            raise ValueError("Lần đo thứ hai và sai số chỉ dùng khi đo bằng la bàn điện thoại.")
         if any(not (0 <= x < 360) for x in (self.mau or []) + (self.mau_2 or [])):
             raise ValueError("số độ phải trong [0, 360)")
         return self
@@ -238,7 +239,7 @@ def api_bo_cuc(inp: BoCucInput) -> dict:
     try:
         r = bo_cuc.luan(inp.bo_cuc.model_dump(exclude_none=True), inp.sinh.sinh() if inp.sinh else None, inp.goc_nhin)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     return {"engine_version": ENGINE_VERSION, **r}
 
 
@@ -264,7 +265,7 @@ def api_huong_ban_do(inp: HuongBanDoInput) -> dict:
     from app.calc import mat_bang as mb  # noqa: PLC0415
     kc = mb.khoang_cach_m(*inp.tam, *inp.truoc)
     if kc < 1:
-        raise HTTPException(422, detail="Hai điểm trùng nhau — chọn điểm trước mặt nhà cách tâm ít nhất vài mét.")
+        raise loi_http.loi(422, "hai_diem_trung", "Hai điểm trùng nhau — chọn điểm trước mặt nhà cách tâm ít nhất vài mét.")
     do = mb.bearing(*inp.tam, *inp.truoc)
     ra = api_do_huong(DoHuongInput(do_huong=do, sinh=inp.sinh))
     ra["khoang_cach_m"] = kc
@@ -283,7 +284,7 @@ def api_do_thi(y_dinh: str) -> dict:
     from app.kb import phongthuy_do_thi as do_thi  # noqa: PLC0415
     g = do_thi.theo_y_dinh(y_dinh)
     if not g:
-        raise HTTPException(404, detail="Không có ý định này trong đồ thị")
+        raise loi_http.loi(404, "khong_co_y_dinh_do_thi", "Không có ý định này trong đồ thị")
     g["dau_hieu_hoi"] = {x: bo_cuc.hoi(x) for x in g["dau_hieu"] if x in bo_cuc.DAU_HIEU}
     g["ten_phong"] = {p: bo_cuc.ten_phong(p) for p in g["phong"]}
     return {"engine_version": ENGINE_VERSION, **g, **do_thi.meta()}
@@ -304,7 +305,7 @@ class AnhVao(BaseModel):
         try:
             base64.b64decode(v, validate=True)
         except (binascii.Error, ValueError):
-            raise ValueError("Dữ liệu ảnh không phải base64 hợp lệ (bỏ tiền tố data: nếu có).")
+            raise ValueError("Ảnh gửi lên bị hỏng hoặc sai định dạng. Bạn chọn lại ảnh nhé.")
         return v
 
 
@@ -378,7 +379,7 @@ class HoiPTInput(BaseModel):
 
 
 @router.post("/hoi")
-def api_hoi(inp: HoiPTInput, background: BackgroundTasks) -> dict:
+def api_hoi(inp: HoiPTInput, background: BackgroundTasks, request: Request) -> dict:
     nha = None
     if inp.nha is not None and len(str(inp.nha)) <= 20_000:
         try:
@@ -390,13 +391,16 @@ def api_hoi(inp: HoiPTInput, background: BackgroundTasks) -> dict:
             if n.bo_cuc is not None:
                 nha["bo_cuc"] = n.bo_cuc.model_dump(exclude_none=True)
     try:
-        kq = hoidap_pt.tra_loi(inp.cau_hoi.strip(), sinh=inp.sinh.sinh() if inp.sinh else None,
-                               ngay_xem=inp.ngay_xem, nha=nha)
+        with phan_loai_en.ap_dung(inp.cau_hoi.strip(), "phongthuy", request.headers.get("x-phan-loai-ai") == "1"):
+            kq = hoidap_pt.tra_loi(inp.cau_hoi.strip(), sinh=inp.sinh.sinh() if inp.sinh else None,
+                                   ngay_xem=inp.ngay_xem, nha=nha)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     # Câu trả lời theo nhà (hướng, vị trí phòng) không vào nhật ký như dữ liệu sinh (nhat_ky.KHOI_TU_SINH: nha_rieng).
     background.add_task(nhat_ky.ghi_huyenhoc, "phongthuy", inp.cau_hoi, kq, inp.sinh is not None)
-    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(kq.get("cau_tra_loi", ""), "phongthuy")}
+    van_td = (kq.get("cau_tra_loi", "") if ngon_ngu.la_viet()
+              else "\n".join([kq.get("cau_tra_loi", ""), *(x for x in (kq.get("can_cu") or []) if isinstance(x, str))]))
+    return {"engine_version": ENGINE_VERSION, **kq, "thuat_ngu": tu_dien.nhan_dien(van_td, "phongthuy")}
 
 
 def _van_xay_field():
@@ -407,7 +411,7 @@ def _van_xay_field():
 
 def _mot_nam_xay(nam_xay: int | None, van_xay: int | None) -> None:
     if nam_xay is not None and van_xay is not None:
-        raise ValueError("chỉ gửi một trong hai: nam_xay hoặc van_xay")
+        raise ValueError("Chỉ chọn một: năm xây hoặc khoảng năm xây.")
 
 
 class HuyenKhongInput(BaseModel):
@@ -426,9 +430,9 @@ class HuyenKhongInput(BaseModel):
     @model_validator(mode="after")
     def _can_toa(self) -> "HuyenKhongInput":
         if sum(x is not None for x in (self.toa, self.do, self.huong_do)) != 1:
-            raise ValueError("cần đúng một trong ba: toa, do hoặc huong_do")
+            raise ValueError("Cần đúng một trong ba: toạ sơn, độ toạ hoặc độ hướng nhà.")
         if self.nam_xay is None and self.van_xay is None:
-            raise ValueError("cần nam_xay hoặc van_xay")
+            raise ValueError("Cần năm xây hoặc khoảng năm xây.")
         _mot_nam_xay(self.nam_xay, self.van_xay)
         return self
 
@@ -464,7 +468,7 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         b = hk.trach_ban(nam_xay, toa, the_quai=the_quai)
         ha = hk.trach_ban(nam_xay, toa) if the_quai else None
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     if ha:
         b["ha_quai"] = {"cuc": ha["cuc"], "cuc_ten": ha["cuc_ten"],
                         "cung": [{k: x[k] for k in ("cung", "son", "huong")} for x in ha["cung"]]}
@@ -553,7 +557,7 @@ def api_cung_phi_danh_sach() -> dict:
 @router.get("/cung-phi/{slug}")
 def api_cung_phi(slug: str, nam_xem: int | None = Query(default=None, ge=1900, le=2150)) -> dict:
     if pt_tuoi.cung_tu_slug(slug) is None:
-        raise HTTPException(404, detail="Không có cung phi này")
+        raise loi_http.loi(404, "khong_co_cung_phi", "Không có cung phi này")
     return {"engine_version": ENGINE_VERSION, **pt_tuoi.cung_phi(slug, nam_xem)}
 
 
@@ -650,7 +654,7 @@ def api_luan_giai(inp: LuanGiaiPTInput) -> dict:
     try:
         r = pt_ds.luan_giai(inp.sinh.sinh() if inp.sinh else None, nha, tvs, inp.ngay_xem, inp.goc_nhin, inp.y_dinh)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     if inp.trong_so or inp.ca_nhan:
         from app.luangiai import doi_song_khuon as kh  # noqa: PLC0415
         kh.ap_hoc(r, {k: v.model_dump() for k, v in (inp.trong_so or {}).items()}, inp.ca_nhan)
@@ -684,7 +688,7 @@ class ThangNayInput(BaseModel):
     @model_validator(mode="after")
     def _can_huong(self) -> "ThangNayInput":
         if self.huong_do is None and self.huong is None:
-            raise ValueError("cần huong_do hoặc huong")
+            raise ValueError("Cần hướng nhà (số độ hoặc tên hướng).")
         _mot_nam_xay(self.nam_xay, self.van_xay)
         return self
 
@@ -711,7 +715,7 @@ def api_viec_tuan(inp: ViecTuanInput) -> dict:
     try:
         return {"engine_version": ENGINE_VERSION, **bo_cuc.viec_tuan(inp.dau_hieu, inp.da_xu_ly, inp.loai_nha, ngay, bc)}
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
 
 
 @router.post("/thang-nay")
@@ -720,7 +724,7 @@ def api_thang_nay(inp: ThangNayInput) -> dict:
     try:
         r = pt_ds.thang_nay(inp.model_dump(exclude_none=True, exclude={"ngay_xem"}), inp.ngay_xem)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     return {"engine_version": ENGINE_VERSION, **r}
 
 
@@ -755,7 +759,7 @@ def api_tam_yeu_so_do(
     try:
         r = ty.so_do(cua, chu, bep, tuoi, ve_sinh=ve_sinh, ban_tho=ban_tho, menh=menh, so_lop=so_lop, lop_chu=lop_chu, cua_lech=cua_lech)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     return {"engine_version": ENGINE_VERSION, "pham_vi": "phongthuy_tam_yeu", **r}
 
 
@@ -846,7 +850,7 @@ def api_hoi_gi(inp: HoiGiInput) -> dict:
         r = hg.tra_loi(inp.ma, nha, inp.sinh.sinh() if inp.sinh else None,
                        inp.nguoi_2.model_dump() if inp.nguoi_2 else None, inp.ngay_xem or hom_nay_vn())
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     return {"engine_version": ENGINE_VERSION, **r}
 
 
@@ -867,9 +871,9 @@ class VatViTriInput(BaseModel):
     @model_validator(mode="after")
     def _mot_nguon(self) -> "VatViTriInput":
         if (self.mau is None) == (self.diem is None):
-            raise ValueError("mỗi vật cần đúng một trong hai: mau (la bàn) hoặc diem (khung)")
+            raise ValueError("Mỗi chỗ cần đúng một cách ghi: đo bằng la bàn hoặc chạm trên sơ đồ.")
         if self.diem is None and (self.kich_thuoc is not None or self.huong_cua is not None):
-            raise ValueError("kich_thuoc / huong_cua chỉ đi với điểm trên khung")
+            raise ValueError("Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.")
         if self.kich_thuoc is not None and not all(0.3 <= x <= 200 for x in self.kich_thuoc):
             raise ValueError("kích thước phòng phải trong 0,3–200 m")
         if self.mau is not None and any(not (0 <= x < 360) for x in self.mau):
@@ -955,7 +959,7 @@ def api_vi_tri_vat(inp: ViTriVatInput) -> dict:
                           inp.nam_xay if inp.nam_xay is not None else (hk_nam_dau_van(inp.van_xay) if inp.van_xay else None), tuoi)
         them = _goi_y_so_do(inp)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)[:300])
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e, gioi_han=300))
     return {"engine_version": ENGINE_VERSION, "pham_vi": "vi_tri_vat", **({"menh_quai": mq} if mq else {}), **r, **them}
 
 

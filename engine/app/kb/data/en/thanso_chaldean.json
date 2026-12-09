@@ -7,7 +7,7 @@
  },
  "gioi_thieu": {
   "ten_phai": "Chaldean",
-  "tom_tat": "By tradition, Chaldean numerology traces back to ancient Babylon and was popularised in English by Cheiro in the early twentieth century. Each letter carries a value from 1 to 8 according to its sound, while 9 is kept apart as a sacred number and given to no letter. This school puts weight on the name people actually call you and on the symbolic meaning of compound numbers.",
+  "tom_tat": "By tradition, Chaldean numerology traces back to ancient Babylon and was popularized in English by Cheiro in the early twentieth century. Each letter carries a value from 1 to 8 according to its sound, while 9 is kept apart as a sacred number and given to no letter. This school puts weight on the name people actually call you and on the symbolic meaning of compound numbers.",
   "khac_pitago": [
    "A different letter table: letters are given values 1–8 by sound and vibration, not by their A, B, C order as in Pythagorean numerology.",
    "No letter carries the number 9; 9 only appears when totals are added up.",
@@ -38,7 +38,7 @@
   "3": {
    "ten": "The expander",
    "hanh_tinh": "Jupiter",
-   "xu_huong": "3 is linked to Jupiter, so it is usually described as reaching for growth, learning and the ambition to rise. People with this number are often said to enjoy organising and teaching others what they know.",
+   "xu_huong": "3 is linked to Jupiter, so it is usually described as reaching for growth, learning and the ambition to rise. People with this number are often said to enjoy organizing and teaching others what they know.",
    "mat_toi": "Can take on too many plans at once and value the title more than finishing the job.",
    "goi_y": "This week, cross off one thing you agreed to but no longer really want to do.",
    "cau_tu_soi": "Are you chasing more than three plans without having finished any of them?"
@@ -70,7 +70,7 @@
   "7": {
    "ten": "The dreamer",
    "hanh_tinh": "Neptune",
-   "xu_huong": "7 is linked to Neptune, so it is usually described as intuitive, reflective and drawn to things that are hard to measure. People with this number are often said to like travelling far, reading deeply and needing quiet time of their own.",
+   "xu_huong": "7 is linked to Neptune, so it is usually described as intuitive, reflective and drawn to things that are hard to measure. People with this number are often said to like traveling far, reading deeply and needing quiet time of their own.",
    "mat_toi": "Can drift into imagination and put off the practical tasks in front of it.",
    "goi_y": "This week, write down an idea you have been nursing for a long time, with one small step you could take within two days.",
    "cau_tu_soi": "Have you been putting off paperwork or a household task for more than a week?"
@@ -149,13 +149,13 @@
   },
   "19": {
    "bieu_tuong": "The radiant sun",
-   "xu_huong": "Tradition calls this compound number the prince of heaven: light, recognition and the joy of having your effort seen. It is often described as favourable for setting clear goals and seeing them through.",
+   "xu_huong": "Tradition calls this compound number the prince of heaven: light, recognition and the joy of having your effort seen. It is often described as favorable for setting clear goals and seeing them through.",
    "mat_toi": "Can become complacent when praised and reluctant to hear criticism.",
    "cau_tu_soi": "The last time you received feedback, did you ask for more detail instead of explaining yourself again?"
   },
   "20": {
    "bieu_tuong": "The wake-up call",
-   "xu_huong": "The Chaldean tradition links this compound number to awakening: a call towards a new purpose, a new plan. It is often read as a good moment to revisit what you really want to pursue.",
+   "xu_huong": "The Chaldean tradition links this compound number to awakening: a call toward a new purpose, a new plan. It is often read as a good moment to revisit what you really want to pursue.",
    "mat_toi": "Can hear the call but put it off while waiting for perfect conditions.",
    "cau_tu_soi": "Do you have a plan you have been thinking about for more than six months without taking the first step?"
   },
@@ -166,14 +166,14 @@
    "cau_tu_soi": "This month, did you learn a new skill outside your usual work?"
   },
   "22": {
-   "bieu_tuong": "The daydreaming traveller",
-   "xu_huong": "By tradition this compound number carries the image of a traveller lost in daydreams, trusting others and forgetting to watch the road. The theme is keeping your ideals while still checking reality yourself.",
+   "bieu_tuong": "The daydreaming traveler",
+   "xu_huong": "By tradition this compound number carries the image of a traveler lost in daydreams, trusting others and forgetting to watch the road. The theme is keeping your ideals while still checking reality yourself.",
    "mat_toi": "Can let others make important decisions on its behalf.",
    "cau_tu_soi": "Did you look over the household spending yourself this month?"
   },
   "23": {
    "bieu_tuong": "The star of the Lion",
-   "xu_huong": "Tradition calls this compound number the royal star of the Lion: support from people in high places and favour for your own plans. It is often linked to confidence when presenting ideas.",
+   "xu_huong": "Tradition calls this compound number the royal star of the Lion: support from people in high places and favor for your own plans. It is often linked to confidence when presenting ideas.",
    "mat_toi": "Can wait for others to open the way and do little preparation itself.",
    "cau_tu_soi": "The last time you had a chance to present an idea, did you prepare it on paper beforehand?"
   },
@@ -197,7 +197,7 @@
   },
   "27": {
    "bieu_tuong": "The sceptre",
-   "xu_huong": "Tradition pictures this compound number as a sceptre: authority that comes from independent thinking and your own creativity. It is often described as favourable when you trust a plan of your own that you have thought through.",
+   "xu_huong": "Tradition pictures this compound number as a sceptre: authority that comes from independent thinking and your own creativity. It is often described as favorable when you trust a plan of your own that you have thought through.",
    "mat_toi": "Can be rigid, believing its way is the only way.",
    "cau_tu_soi": "This week, did you try doing a familiar task the way someone else suggested?"
   },
@@ -209,7 +209,7 @@
   },
   "29": {
    "bieu_tuong": "A test of trust",
-   "xu_huong": "This compound number is usually described through uncertainty in relationships and moments when truth and pretence are hard to tell apart. By tradition the theme is learning to listen to your intuition and ask directly instead of guessing.",
+   "xu_huong": "This compound number is usually described through uncertainty in relationships and moments when truth and pretense are hard to tell apart. By tradition the theme is learning to listen to your intuition and ask directly instead of guessing.",
    "mat_toi": "Can read things into other people's intentions and react to what it imagines.",
    "cau_tu_soi": "The last time you doubted someone, did you ask them directly?"
   },
@@ -227,13 +227,13 @@
   },
   "32": {
    "bieu_tuong": "Words That Connect",
-   "xu_huong": "The Chaldean tradition links this compound to the power of communication and the ability to gather many people around one idea. It is usually described as favourable when you hold on to your own judgement.",
+   "xu_huong": "The Chaldean tradition links this compound to the power of communication and the ability to gather many people around one idea. It is usually described as favorable when you hold on to your own judgment.",
    "mat_toi": "Easily swept along by the majority and forgets what you had thought through.",
    "cau_tu_soi": "The last time the whole group opposed your idea, did you keep it and give your reasons?"
   },
   "33": {
    "bieu_tuong": "An Echo of Support",
-   "xu_huong": "By tradition this compound has no colour of its own but carries the spirit of support and warm affection. It is usually read as a theme of passing on the help you once received.",
+   "xu_huong": "By tradition this compound has no color of its own but carries the spirit of support and warm affection. It is usually read as a theme of passing on the help you once received.",
    "mat_toi": "Easily helps on impulse, then drops it when busy.",
    "cau_tu_soi": "Did you keep one small promise of help this month?"
   },
@@ -251,13 +251,13 @@
   },
   "36": {
    "bieu_tuong": "An Echo of the Sceptre",
-   "xu_huong": "Tradition groups this compound with the spirit of the sceptre: authority from independent thinking. It is usually described as favouring travel and learning beyond familiar ground.",
+   "xu_huong": "Tradition groups this compound with the spirit of the sceptre: authority from independent thinking. It is usually described as favoring travel and learning beyond familiar ground.",
    "mat_toi": "Easily feels lonely in the lead without saying so.",
    "cau_tu_soi": "This year, did you go somewhere new just to learn?"
   },
   "37": {
    "bieu_tuong": "Harmonious Friendship",
-   "xu_huong": "In the Chaldean tradition this compound is linked to good friendships, harmonious affection and cooperation between two people. It is usually described as favouring working in pairs over working alone.",
+   "xu_huong": "In the Chaldean tradition this compound is linked to good friendships, harmonious affection and cooperation between two people. It is usually described as favoring working in pairs over working alone.",
    "mat_toi": "Easily depends on one close friend and widens your circle too little.",
    "cau_tu_soi": "This month, did you get to know one new person outside your usual group?"
   },
@@ -277,11 +277,11 @@
    "bieu_tuong": "An Echo of Self-Sufficiency",
    "xu_huong": "Tradition groups this compound with the spirit of the self-sufficient person. It is usually read as a theme of keeping your own rhythm amid many outside demands.",
    "mat_toi": "Easily treats asking for help as weakness.",
-   "cau_tu_soi": "In the past week, did you ask someone for a small favour you could perfectly well have done yourself?"
+   "cau_tu_soi": "In the past week, did you ask someone for a small favor you could perfectly well have done yourself?"
   },
   "41": {
    "bieu_tuong": "An Echo of Words",
-   "xu_huong": "By tradition this compound carries the power of communication and the ability to bring people together. It is usually described as favouring teaching, public speaking or writing for a wide audience.",
+   "xu_huong": "By tradition this compound carries the power of communication and the ability to bring people together. It is usually described as favoring teaching, public speaking or writing for a wide audience.",
    "mat_toi": "Easily talks more than acts, so your words lose their weight.",
    "cau_tu_soi": "This month, did you finish what you announced in front of everyone?"
   },
@@ -305,7 +305,7 @@
   },
   "45": {
    "bieu_tuong": "An Echo of Authority",
-   "xu_huong": "By tradition this compound carries the spirit of the sceptre: authority built through consistency. It is usually described as favourable when you keep your word over a long time.",
+   "xu_huong": "By tradition this compound carries the spirit of the sceptre: authority built through consistency. It is usually described as favorable when you keep your word over a long time.",
    "mat_toi": "Easily hard on people who cannot keep up with your standards.",
    "cau_tu_soi": "In the past week, did you patiently show someone again how to do a task they had got wrong?"
   },
@@ -329,7 +329,7 @@
   },
   "49": {
    "bieu_tuong": "An Echo of Independence",
-   "xu_huong": "By tradition this compound carries the spirit of the self-sufficient person. It is usually described as favouring self-study, doing things yourself and owning your choices.",
+   "xu_huong": "By tradition this compound carries the spirit of the self-sufficient person. It is usually described as favoring self-study, doing things yourself and owning your choices.",
    "mat_toi": "Easily rejects advice just to decide for yourself.",
    "cau_tu_soi": "The last time someone gave you good advice, did you follow it?"
   },
@@ -341,7 +341,7 @@
   },
   "51": {
    "bieu_tuong": "The Warrior",
-   "xu_huong": "The Chaldean tradition links this compound to the figure of the warrior: strength, rapid advance and the courage to take on the hard part. It is usually described as favouring people who build their own place.",
+   "xu_huong": "The Chaldean tradition links this compound to the figure of the warrior: strength, rapid advance and the courage to take on the hard part. It is usually described as favoring people who build their own place.",
    "mat_toi": "Easily treats everyone else as a rival and creates needless tension.",
    "cau_tu_soi": "In the past week, did you compete with someone over something small?"
   },

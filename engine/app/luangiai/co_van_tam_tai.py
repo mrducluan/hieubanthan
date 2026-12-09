@@ -31,6 +31,7 @@ from app.luangiai import (
     battu_doi_song as btd,
     doanh_chu_lich as dcl,
     doi_song_khuon as kh,
+    lich_hien as lh,
     phongthuy_doi_song as ptds,
     tuvi_doi_song as tvd,
     tuvi_phi_hoa as ph_luan,
@@ -178,17 +179,28 @@ def _hoa(s: str) -> str:
     return s[:1].upper() + s[1:]
 
 
+_THANG_NGAN_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 def _gop_nhan(thang: list[tuple[int, int]]) -> str:
-    """[(2027,8),(2027,9),(2027,12)] → "T8–T9/2027, T12/2027" (gộp tháng liền nhau)."""
+    """[(2027,8),(2027,9),(2027,12)] → "T8–T9/2027, T12/2027" (vi) / "Aug–Sep 2027, Dec 2027" (en)."""
     ra: list[list[tuple[int, int]]] = []
     for y, m in sorted(thang):
         if ra and (ra[-1][-1][0] * 12 + ra[-1][-1][1]) + 1 == y * 12 + m:
             ra[-1].append((y, m))
         else:
             ra.append([(y, m)])
-    return ", ".join(f"T{g[0][1]}/{g[0][0]}" if len(g) == 1 else
-                     (f"T{g[0][1]}–T{g[-1][1]}/{g[-1][0]}" if g[0][0] == g[-1][0] else f"T{g[0][1]}/{g[0][0]}–T{g[-1][1]}/{g[-1][0]}")
-                     for g in ra)
+    if ngon_ngu.la_viet():
+        return ", ".join(f"T{g[0][1]}/{g[0][0]}" if len(g) == 1 else
+                         (f"T{g[0][1]}–T{g[-1][1]}/{g[-1][0]}" if g[0][0] == g[-1][0] else f"T{g[0][1]}/{g[0][0]}–T{g[-1][1]}/{g[-1][0]}")
+                         for g in ra)
+    return ", ".join(
+        f"{_THANG_NGAN_EN[g[0][1] - 1]} {g[0][0]}" if len(g) == 1 else (
+            f"{_THANG_NGAN_EN[g[0][1] - 1]}–{_THANG_NGAN_EN[g[-1][1] - 1]} {g[-1][0]}" if g[0][0] == g[-1][0]
+            else f"{_THANG_NGAN_EN[g[0][1] - 1]} {g[0][0]}–{_THANG_NGAN_EN[g[-1][1] - 1]} {g[-1][0]}"
+        )
+        for g in ra
+    )
 
 
 def _doan(ds: list[dict], k: dict, vk: dict, thang_hoi: int | None) -> tuple[list[dict], list[dict]]:
@@ -202,25 +214,19 @@ def _doan(ds: list[dict], k: dict, vk: dict, thang_hoi: int | None) -> tuple[lis
         g["thang"].append(th["nhan_thang"])
     doan = []
     for g in nhom.values():
-        ym = g.pop("_ym")
+        ym = g["_ym"]
         g["nhan"] = _gop_nhan(ym)
         g["nhan_nhip"] = k["nhan_nhip_thang"][g["nhip"]]
         g["thang_hoi"] = bool(thang_hoi is not None and thang_hoi in [m for _, m in ym])
         doan.append(g)
     cach_lam = []
     for nhip in ("day_manh", "can_bang", "phong_thu"):
-        ym = [x for g in nhom.values() if g["nhip"] == nhip for x in _ym_tu_nhan(g["thang"])]
+        ym = [x for g in nhom.values() if g["nhip"] == nhip for x in g["_ym"]]
         if ym:
             cach_lam.append({"nhip": nhip, "nhan_nhip": k["nhan_nhip_thang"][nhip], "nhan": _gop_nhan(ym), "nen_lam": vk["nen_lam"][nhip]})
+    for g in doan:
+        g.pop("_ym", None)
     return doan, cach_lam
-
-
-def _ym_tu_nhan(ds: list[str]) -> list[tuple[int, int]]:
-    ra = []
-    for x in ds:
-        m, y = x[1:].split("/")
-        ra.append((int(y), int(m)))
-    return ra
 
 
 def _muc_nam(nam: int, hom_nay: dt.date, tv_sinh: dict, bt_sinh: dict, ls_tv: dict, ls_bt: dict, bc_tv: dict | None, bc_bt: dict) -> dict:
@@ -249,6 +255,33 @@ def _nghieng(muc: list[str]) -> str:
 
 
 def lap(
+    *,
+    cau_hoi: str,
+    ngay_sinh: dt.date,
+    gioi_tinh: str = "nam",
+    gio_sinh: str | None = None,
+    do_tin_gio: str = "unknown",
+    noi_sinh: str | None = None,
+    tz_lich: float = 7.0,
+    utc_lich: float = 7.0,
+    nha: dict | None = None,
+    mat_bang: dict | None = None,
+    doi_tac: dict | None = None,
+    che_do: str = "doi_song",
+    ngay_xem: dt.date | None = None,
+    **_bo_qua,
+) -> dict:
+    kq = _lap(
+        cau_hoi=cau_hoi, ngay_sinh=ngay_sinh, gioi_tinh=gioi_tinh, gio_sinh=gio_sinh, do_tin_gio=do_tin_gio,
+        noi_sinh=noi_sinh, tz_lich=tz_lich, utc_lich=utc_lich, nha=nha, mat_bang=mat_bang, doi_tac=doi_tac,
+        che_do=che_do, ngay_xem=ngay_xem, **_bo_qua,
+    )
+    if not ngon_ngu.la_viet() and not kq.get("an_toan_chan") and _at.ho_tro_mem_en(cau_hoi or ""):
+        kq["ho_tro"] = _at.loi_ho_tro_mem()
+    return kq
+
+
+def _lap(
     *,
     cau_hoi: str,
     ngay_sinh: dt.date,
@@ -340,11 +373,11 @@ def lap(
     if ch_bt:
         nx_nhan = k["nhan"]["co_muc"].format(**f_nhan, nhan_muc=kh.nhan_muc(muc_nhan), chuong=ch_bt["tieu_de"])
         nguon_nhan = nguon["battu_chuong"].format(chuong=ch_bt["tieu_de"])
-        lk_nhan = {"ten": "Bát tự" if vi else "BaZi", "duong": "/bat-tu" if vi else "/en/bazi"}
+        lk_nhan = {"ten": "Bát tự" if vi else "BaZi", "duong": "/bat-tu"}
     else:
         nx_nhan = k["nhan"]["khong_muc"].format(**f_nhan)
         nguon_nhan = nguon["thanso_nam"].format(n=nam_cn)
-        lk_nhan = {"ten": "Thần số học" if vi else "Numerology", "duong": "/than-so" if vi else "/en/numerology"}
+        lk_nhan = {"ten": "Thần số học" if vi else "Numerology", "duong": "/than-so"}
     hd_nhan = k["nhan"]["hd"].format(vai=vai_ten)
 
     # ---- THIÊN: mức của NĂM được hỏi (không lặp chương nghề nghiệp) + lịch tháng ---------------------------------------
@@ -377,11 +410,12 @@ def lap(
                           if c.get("ma_den_cung", c.get("den_cung")) in cung_can or c.get("qua_cung") in cung_can), None)
             if chuoi:
                 nx_thien += " " + chuoi["nghia"]
-        lk_thien = {"ten": "Tử vi" if vi else "Zi Wei Dou Shu", "duong": "/tu-vi" if vi else "/en/zi-wei-dou-shu"}
+        lk_thien = {"ten": "Tử vi" if vi else "Zi Wei Dou Shu", "duong": "/tu-vi"}
     else:
         nx_thien = k["thien"]["khong_gio"].format(**f_thien)
         nguon_thien = nguon["lich_12"].format(them="")
-        lk_thien = {"ten": "Lịch quyết định 12 tháng" if vi else "12-month calendar", "duong": "/quan-ly-nhan-su#lich-12-thang"}
+        lk_thien = {"ten": "Lịch quyết định 12 tháng" if vi else "12-month calendar",
+                    "duong": "/quan-ly-nhan-su#lich-12-thang"}
     muc_thien = muc_mon["tuvi"] if (muc_mon["tuvi"] and muc_mon["tuvi"] == muc_mon["battu"]) else None
     f_hd = dict(viec_nang=vk["viec_nang"])
     if th_mo:
@@ -417,7 +451,8 @@ def lap(
             tinh=(kv.get("khu_tinh") or {}).get("phuong_goi_y") or kv["cua_chinh"]["phuong_goi_y"], nam=m.get("nam_xem") or nam_k)
         nguon_dia = nguon["mat_bang"].format(do=round(float(huong_in["do_huong"]), 1),
                                               nam=f", {int(huong_in['nam_xay'])}" if huong_in.get("nam_xay") else "")
-        lk_dia = {"ten": "Mặt bằng & Khai trương" if vi else "Premises & opening", "duong": "/quan-ly-nhan-su#mat-bang"}
+        lk_dia = {"ten": "Mặt bằng & Khai trương" if vi else "Premises & opening",
+                  "duong": "/quan-ly-nhan-su#mat-bang"}
         ba_tru_dia = (muc_dia, nx_dia, hd_dia, nguon_dia, lk_dia)
     elif dung_dia:
         bc_pt = ptds.luan_giai(
@@ -432,7 +467,7 @@ def lap(
         nx_dia = mau["dia_co_nha"].format(tom=ch_pt.get("tom_tat") or ch_pt["doan"][0])
         nguon_dia = nguon["phongthuy"].format(do=round(float(huong_in["do_huong"]), 1),
                                               nam=f", {int(huong_in['nam_xay'])}" if huong_in.get("nam_xay") else "")
-        lk_dia = {"ten": "Phong thuỷ" if vi else "Feng Shui", "duong": "/phong-thuy" if vi else "/en/feng-shui"}
+        lk_dia = {"ten": "Phong thuỷ" if vi else "Feng Shui", "duong": "/phong-thuy"}
         ba_tru_dia = (muc_dia, nx_dia, hd_dia, nguon_dia, lk_dia)
         if bc_pt.get("ung_dung_co_dien"):
             u_co_dien = {**bc_pt["ung_dung_co_dien"], "ma": "tam_tai_co_dien"}
@@ -453,10 +488,13 @@ def lap(
         for t in uu_tien:
             if t["nhan_thang"] in da or len(da) >= 2:
                 continue
-            xs = [x for x in t["ngay_dep"] if x.get("diem_cong") and not x.get("ky_dan_gian")][:2]
+            xs = [
+                x for x in t["ngay_dep"]
+                if x.get("diem_cong") and not x.get("ky_dan_gian")
+            ][:2]
             if xs:
                 da.add(t["nhan_thang"])
-                ngay_dep += [{"thang": t["nhan_thang"], "ngay": x["ngay"], "am_lich": x.get("am") or "", "truc": x.get("truc") or "",
+                ngay_dep += [{"thang": t["nhan_thang"], "ngay": x["ngay"], "am_lich": lh.am_chu(x.get("am") or ""), "truc": x.get("truc") or "",
                               "ly_do": ", ".join(x["diem_cong"])} for x in xs]
 
     # ---- CÂU TRẢ LỜI ĐỨNG ĐẦU -----------------------------------------------------------------------------------------

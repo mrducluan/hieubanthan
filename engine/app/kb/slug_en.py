@@ -52,7 +52,10 @@ def tinh(loai: str, ten: object) -> str:
     if loai == "menh_nam":
         return f"born-{ten}"
     if loai == "que":
-        return f"{int(str(ten))}-{_slug(_en('que', str(int(str(ten)))))}"
+        so = int(str(ten))
+        if so == 56:
+            return "56-lu-traveller"  # slug đã công bố giữ cố định (ten_en dùng US "Traveler")
+        return f"{so}-{_slug(_en('que', str(so)))}"
     if loai == "sao":
         return _slug(_en("chinh_tinh", str(ten)))
     if loai == "cung":

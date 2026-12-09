@@ -96,7 +96,7 @@ test.describe("/en/feng-shui trên trình duyệt", () => {
     await expect(mq).toContainText("Your Kua number: 1 (Kan)", { timeout: 30_000 });
     await expect(mq).toContainText("East Group");
     const laBan = mq.locator("svg").first();
-    await expect(laBan).toContainText("South-East");
+    await expect(laBan).toContainText("Southeast");
     await expect(laBan).toContainText("Sheng Qi");
     await expect(page.getByTestId("hanh-trinh-nha")).toContainText("Your home, step by step");
 
@@ -109,13 +109,13 @@ test.describe("/en/feng-shui trên trình duyệt", () => {
     await dh.getByRole("textbox", { name: "Home direction in degrees", exact: true }).fill("135");
     await dh.getByRole("button", { name: "Check", exact: true }).click();
     const kq = page.getByTestId("ket-qua-do-huong");
-    await expect(kq).toContainText("South-East", { timeout: 30_000 });
+    await expect(kq).toContainText("Southeast", { timeout: 30_000 });
     await expect(kq).toContainText("Xun (SE2)");
     await expect(kq).toContainText("Sheng Qi");
 
     // PT-NHA: chốt hướng → thẻ "My home" (một chỗ nhập loại nhà, năm xây, người cùng ở) — chữ Anh
     const the = page.getByTestId("the-nha-cua-toi");
-    await expect(the).toContainText("Locked at 135° — the home faces South-East");
+    await expect(the).toContainText("Locked at 135° — the home faces Southeast");
     await the.getByTestId("nt-nam").getByTestId("nam-nhap").fill("2008");
     await the.getByTestId("nt-nam").getByTestId("nam-luu").click();
     await expect(the.getByTestId("nt-nam")).toContainText("2008");

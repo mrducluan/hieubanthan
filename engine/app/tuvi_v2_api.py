@@ -18,7 +18,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.calc import lunar, tuvi_an_sao
-from app import config
+from app import config, loi_http, ngon_ngu
 from app.config import ENGINE_VERSION, HourConfidence, Region
 from app.hoidap.tuvi import tom_tat
 from app.luangiai import tuvi_dinh_gio, tuvi_hop_tham, tuvi_nhip_3_thang, tuvi_phi_hoa
@@ -84,7 +84,7 @@ def api_nhip_3_thang(inp: Nhip3ThangInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
 
 
@@ -236,7 +236,8 @@ def _ung_vien(inp: DinhGioInput, dv: _DauVao) -> list[dict]:
 def api_dinh_gio(inp: DinhGioInput) -> dict:
     nam = sorted(set(inp.nam_doi_chieu)) if inp.nam_doi_chieu else tuvi_dinh_gio.nam_mac_dinh(_hom_nay())
     if any(not 1900 <= n <= 2100 for n in nam):
-        raise HTTPException(422, detail="Năm đối chiếu phải trong 1900–2100")
+        raise HTTPException(422, detail=("Năm đối chiếu phải trong 1900–2100" if ngon_ngu.la_viet()
+                                         else "Reference years must be between 1900 and 2100."))
     dv = _DauVao(inp.la_so)
     cal = dv.tb.calendar_dt
     ly_do = tuvi_dinh_gio.ly_do(cal.hour, cal.minute, inp.la_so.do_tin_gio.value)
@@ -246,7 +247,7 @@ def api_dinh_gio(inp: DinhGioInput) -> dict:
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
-        raise HTTPException(422, detail=str(e))
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
 
 

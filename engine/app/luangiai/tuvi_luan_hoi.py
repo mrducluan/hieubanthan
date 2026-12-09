@@ -23,8 +23,10 @@ from app import ngon_ngu
 from app.calc import lunar
 from app.calc import tuvi_hong_hy as hh
 from app.calc import tuvi_phi_hoa as phi_calc
+from app.kb import nap, ten as _ten
 from app.kb import tuvi_doi_song_kb as kb_ds
 from app.kb import tuvi_luan_hoi_kb as kb
+from app.kb.loi import L
 from app.luangiai import chu_y_nam as cyn
 from app.luangiai.doi_song_chung import _ma, slug
 
@@ -131,14 +133,23 @@ def _tin_chuong(ls: dict, cc: dict, chuong: str) -> list[str]:
     return ra
 
 
+def _ten_mang(chuong: str) -> str:
+    return L(f"lh.mang.{chuong}", TEN_MANG[chuong])
+
+
 def _mo_ta(ls: dict, cc: dict, ten: str) -> str:
     """Một dòng căn cứ (thuật ngữ): sao chính + độ sáng, tứ hoá, cát / sát, Tuần Triệt của cung."""
     x = cc[ten]
-    p = [f"{s['ten']} ({s['do_sang'] or 'không ghi'}{', mượn cung đối' if s['muon'] else ''})" for s in x["chinh"]] or ["vô chính diệu"]
-    p += [f"Hoá {h['hoa']} ({h['sao']})" for h in x["hoa"]]
-    p += x["cat"] + x["sat"] + x["dao_hoa"] + [s for s in _phu(ls, ten) if s in ("Cô Thần", "Quả Tú", "Thiên Mã")]
-    p += x["tuan_triet"]
-    return f"Cung {ten}: {', '.join(p)} → {kb_ds.nhan_muc(x['muc'])}"
+    khong_ghi = L("lh.tv.khong_ghi", "không ghi")
+    muon_txt = L("lh.tv.muon_cung_doi", ", mượn cung đối")
+    p = [f"{_ten.ten('sao', s['ten'])} ({_ten.ten('do_sang', s['do_sang']) if s['do_sang'] else khong_ghi}{muon_txt if s['muon'] else ''})"
+         for s in x["chinh"]] or [L("lh.tv.vo_chinh_dieu", "vô chính diệu")]
+    p += [L("lh.tv.hoa_sao", "Hoá {hoa} ({sao})", hoa=_ten.ten("hoa", h["hoa"]), sao=_ten.ten("sao", h["sao"])) for h in x["hoa"]]
+    p += [_ten.ten("sao", s) for s in (x["cat"] + x["sat"] + x["dao_hoa"]
+                                       + [s for s in _phu(ls, ten) if s in ("Cô Thần", "Quả Tú", "Thiên Mã")])]
+    p += [_ten.ten("tuan_triet", s) for s in x["tuan_triet"]]
+    return L("lh.tv.mo_ta_cung", "Cung {cung}: {ds} → {muc}",
+             cung=_ten.ten("cung", ten), ds=", ".join(p), muc=kb_ds.nhan_muc(x["muc"]))
 
 
 # ------------------------------------------------------------------ nhãn (luật công khai, cân trên 1.000 lá)
@@ -271,25 +282,32 @@ def dong_mang(ls: dict, chuong: str, nam_am_xem: int, nam_am_sinh: int, sao_luu:
     hy = {}
     if chuong == "tinh_cam":
         for x in hh.nam_hy(ls["cung"], nam_am_xem, SO_NAM, ("Mệnh", "Phu Thê")):
-            hy.setdefault(x["nam"], []).append(f"Năm {x['nam']}: {x['sao']} lưu về cung {x['cung']}")
+            hy.setdefault(x["nam"], []).append(
+                L("lh.tv.nam_hy_cu", "Năm {nam}: {sao} lưu về cung {cung}",
+                  nam=x["nam"], sao=_ten.ten("sao", x["sao"]), cung=_ten.ten("cung", x["cung"]))
+            )
     theo_chi = {c["chi"]: c["ten"] for c in ls["cung"]}
     ra = []
     for k in range(SO_NAM):
         nam = nam_am_xem + k
         can, chi = lunar.can_chi_nam(nam)
+        cc_str = f"{_ten.ten('can', can)} {_ten.ten('chi', chi)}"
         tot = next((x for x in phi_calc.phi_tu_can(can, ls["cung"]) if x["hoa"] != "Kỵ" and x["den_cung"] in cung), None)
         if nam in cham:
             muc, ly, cu = "can_chu_dong", "can_chu_dong", cham[nam]
         elif tot:
             muc, ly = "thuan", {"Lộc": "thuan", "Quyền": "quyen", "Khoa": "khoa"}[tot["hoa"]]
-            cu = [f"Năm {nam} ({can} {chi}): Hoá {tot['hoa']} năm ({tot['sao']}) nhập cung {tot['den_cung']}"] + hy.get(nam, [])
+            cu = [L("lh.tv.nam_hoa_cu", "Năm {nam} ({can_chi}): Hoá {hoa} năm ({sao}) nhập cung {cung}",
+                    nam=nam, can_chi=cc_str, hoa=_ten.ten("hoa", tot["hoa"]), sao=_ten.ten("sao", tot["sao"]),
+                    cung=_ten.ten("cung", tot["den_cung"]))] + hy.get(nam, [])
         elif nam in hy:
             muc, ly, cu = "thuan", "hy", hy[nam]
         else:
             muc, ly, cu = "can_bang", "can_bang", []
         noi = theo_chi.get(chi) in cung            # cung lưu niên của năm là cung của mảng
         if noi:
-            cu = cu + [f"Năm {nam} ({can} {chi}): cung lưu niên là {theo_chi[chi]}"]
+            cu = cu + [L("lh.tv.nam_luu_nien_cu", "Năm {nam} ({can_chi}): cung lưu niên là {cung}",
+                         nam=nam, can_chi=cc_str, cung=_ten.ten("cung", theo_chi[chi]))]
         y = kb.chuoi("dong_mang", ly)
         if noi and muc == "can_bang":
             y = kb.chuoi("dong_mang", "noi")
@@ -391,12 +409,16 @@ def _sep_viec(ls: dict) -> tuple[list[str], list[str], list[str]]:
         for x in phi_calc.phi_tu_can(can_pm, ls["cung"]):
             if x["den_cung"] == "Quan Lộc":
                 ve.append(kb.chuoi("tac_dong", "sep_viec", x["hoa"]))
-                cu.append(f"Can cung Phụ Mẫu ({can_pm}) phi Hoá {x['hoa']} ({x['sao']}) vào cung Quan Lộc")
+                cu.append(L("lh.tv.phi_cu", "Can cung {tu_cung} ({can}) phi Hoá {hoa} ({sao}) vào cung {den_cung}",
+                            tu_cung=_ten.ten("cung", "Phụ Mẫu"), can=_ten.ten("can", can_pm), hoa=_ten.ten("hoa", x["hoa"]),
+                            sao=_ten.ten("sao", x["sao"]), den_cung=_ten.ten("cung", "Quan Lộc")))
     if can_ql:
         for x in phi_calc.phi_tu_can(can_ql, ls["cung"]):
             if x["den_cung"] == "Phụ Mẫu":
                 di.append(kb.chuoi("tac_dong", "sep_viec", "ban_" + x["hoa"]))
-                cu.append(f"Can cung Quan Lộc ({can_ql}) phi Hoá {x['hoa']} ({x['sao']}) vào cung Phụ Mẫu")
+                cu.append(L("lh.tv.phi_cu", "Can cung {tu_cung} ({can}) phi Hoá {hoa} ({sao}) vào cung {den_cung}",
+                            tu_cung=_ten.ten("cung", "Quan Lộc"), can=_ten.ten("can", can_ql), hoa=_ten.ten("hoa", x["hoa"]),
+                            sao=_ten.ten("sao", x["sao"]), den_cung=_ten.ten("cung", "Phụ Mẫu")))
     return di, ve, cu
 
 
@@ -408,12 +430,16 @@ def tac_dong(ls: dict, cung_nguoi: str, goi: str) -> tuple[list[str], list[str],
         for x in phi_calc.phi_tu_can(can_menh, ls["cung"]):
             if x["den_cung"] == cung_nguoi:
                 di.append(kb.chuoi("tac_dong", "ban_voi_ho", x["hoa"]).format(goi=goi, Goi=_hoa_dau(goi)))
-                cu.append(f"Can cung Mệnh ({can_menh}) phi Hoá {x['hoa']} ({x['sao']}) vào cung {cung_nguoi}")
+                cu.append(L("lh.tv.phi_cu", "Can cung {tu_cung} ({can}) phi Hoá {hoa} ({sao}) vào cung {den_cung}",
+                            tu_cung=_ten.ten("cung", "Mệnh"), can=_ten.ten("can", can_menh), hoa=_ten.ten("hoa", x["hoa"]),
+                            sao=_ten.ten("sao", x["sao"]), den_cung=_ten.ten("cung", cung_nguoi)))
     if can_ho:
         for x in phi_calc.phi_tu_can(can_ho, ls["cung"]):
             if x["den_cung"] == "Mệnh":
                 ve.append(kb.chuoi("tac_dong", "ho_voi_ban", x["hoa"]).format(goi=goi, Goi=_hoa_dau(goi)))
-                cu.append(f"Can cung {cung_nguoi} ({can_ho}) phi Hoá {x['hoa']} ({x['sao']}) vào cung Mệnh")
+                cu.append(L("lh.tv.phi_cu", "Can cung {tu_cung} ({can}) phi Hoá {hoa} ({sao}) vào cung {den_cung}",
+                            tu_cung=_ten.ten("cung", cung_nguoi), can=_ten.ten("can", can_ho), hoa=_ten.ten("hoa", x["hoa"]),
+                            sao=_ten.ten("sao", x["sao"]), den_cung=_ten.ten("cung", "Mệnh")))
     return di, ve, cu
 
 
@@ -456,17 +482,20 @@ def _nghe(cc: dict) -> tuple[dict, dict | None, dict | None]:
     vi = [("Quan Lộc", "chinh"), ("Mệnh", "phu"), ("Tài Bạch", "phu")]
     cap: dict[str, str] = {}
     cu = []
+    muon_txt = L("lh.tv.muon_cung_doi", ", mượn cung đối")
     for c, lop in vi:
         s = _sao_dau(cc, c)
         o = kb.lay("sao_nghe", s["ten"]) if s else None
         if o:
             cap[o["hanh"]] = "chinh" if lop == "chinh" else cap.get(o["hanh"], "phu")
-            cu.append(f"Cung {c}: {s['ten']} (hành {o['hanh']}{', mượn cung đối' if s['muon'] else ''})")
+            cu.append(L("lh.tv.nghe_cu", "Cung {cung}: {sao} (hành {hanh}{muon})",
+                        cung=_ten.ten("cung", c), sao=_ten.ten("sao", s["ten"]),
+                        hanh=_ten.ten("hanh", o["hanh"]), muon=muon_txt if s["muon"] else ""))
     q = _sao_dau(cc, "Quan Lộc")
     oq = kb.lay("sao_nghe", q["ten"]) if q else None
     hanh = [{"hanh": h, "nganh": n, "cap": cap.get(h, "")} for h, n in (kb.lay("hanh_nganh") or {}).items()]
     noi = next((h for h in hanh if h["cap"] == "chinh"), None) or next((h for h in hanh if h["cap"]), None)
-    cau = kb.chuoi("nghe_mau", "hanh").format(hanh=noi["hanh"], nganh=noi["nganh"]) if noi else ""
+    cau = kb.chuoi("nghe_mau", "hanh").format(hanh=_ten.ten("hanh", noi["hanh"]), nganh=noi["nganh"]) if noi else ""
     return {"hanh": hanh, "noi_bat": noi["hanh"] if noi else None, "cau": cau, "can_cu": cu}, q, oq
 
 
@@ -512,7 +541,9 @@ def _tra_loi_gia_dinh(ls: dict, cc: dict, nq: dict[str, dict]) -> list[dict]:
         ra.append(_tl(ch, "tac_dong_nha", "co", cu, tl=f"{kb.tra_loi('tac_dong_nha', 'co').get('tl', '')} {di[0]}",
                       gt=" ".join(di[1:3])))
     else:
-        ra.append(_tl(ch, "tac_dong_nha", "khong", ["Can cung Mệnh không phi hoá nào vào cung Phu Thê, Phụ Mẫu, Tử Nữ, Huynh Đệ"]))
+        ra.append(_tl(ch, "tac_dong_nha", "khong", [
+            L("lh.tv.khong_phi_nha", "Can cung Mệnh không phi hoá nào vào cung Phu Thê, Phụ Mẫu, Tử Nữ, Huynh Đệ")
+        ]))
     return ra
 
 
@@ -546,10 +577,11 @@ def _tra_loi_su_nghiep(ls: dict, cc: dict, dm: list[dict], nq: dict[str, dict], 
                   gt=" ".join(x for x in [them, nghe["cau"]] if x))]
     ra.append(_tl(ch, "chu_hay_cong", nhan_chu_hay_cong(ls, cc), cu + [_mo_ta(ls, cc, "Mệnh")]))
     muc = cc["Quan Lộc"]["muc"]
-    ra.append(_tl(ch, "trai_nghe", muc, cu, viec=viec or "bạn làm tốt nhất"))
+    ra.append(_tl(ch, "trai_nghe", muc, cu, viec=viec or L("lh.tv.viec_mac_dinh", "bạn làm tốt nhất")))
+    van_s = ", ".join(_ten.ten("sao", s) for c in _tu_chinh(ls, cc, "Mệnh") for s in _phu(ls, c) if s in VAN_TINH)
     ra.append(_tl(ch, "hoc_hanh", nhan_hoc_hanh(ls, cc),
-                  [f"Văn tinh và Hoá Khoa ở Mệnh và ba cung chiếu: "
-                   f"{', '.join(s for c in _tu_chinh(ls, cc, 'Mệnh') for s in _phu(ls, c) if s in VAN_TINH) or 'không có'}"]))
+                  [L("lh.tv.van_tinh_cu", "Văn tinh và Hoá Khoa ở Mệnh và ba cung chiếu: {ds}",
+                     ds=van_s or L("lh.tv.khong_co", "không có"))]))
     s = nq["sep"]
     os_ = kb.tra_loi("sep", s["muc"])
     ra.append(_tl(ch, "sep", s["muc"], s["can_cu"][:1], gt=" ".join(x for x in [s["chan_dung"], os_.get("gt", "")] if x)))
@@ -575,11 +607,15 @@ def _tra_loi_tien_bac(ls: dict, cc: dict, dm: list[dict], tgb: list[dict], tuoi_
     ra.append(_tl(ch, "kinh_doanh", nhan_kinh_doanh(ls, cc), cu))
     kha = [g for g in tgb if g["muc"] == "thuan" and g["den_tuoi"] >= tuoi_mu][:3]
     if kha:
-        ds = "; ".join(f"tuổi {g['tu_tuoi']}–{g['den_tuoi']} ({g['nam_tu']}–{g['nam_den']})" for g in kha)
-        ra.append(_tl(ch, "giai_doan_kha", "co", [f"Đại hạn cung {g['cung']} ({g['tu_tuoi']}–{g['den_tuoi']} tuổi): Thuận lợi" for g in kha],
+        ds = "; ".join(L("lh.tv.tuoi_khoang", "tuổi {tu}–{den} ({nam_tu}–{nam_den})",
+                         tu=g["tu_tuoi"], den=g["den_tuoi"], nam_tu=g["nam_tu"], nam_den=g["nam_den"]) for g in kha)
+        ra.append(_tl(ch, "giai_doan_kha", "co",
+                      [L("lh.tv.dai_han_thuan_cu", "Đại hạn cung {cung} ({tu}–{den} tuổi): Thuận lợi",
+                         cung=_ten.ten("cung", g["cung"]), tu=g["tu_tuoi"], den=g["den_tuoi"]) for g in kha],
                       ds=ds))
     else:
-        ra.append(_tl(ch, "giai_doan_kha", "deu", ["Không còn đại hạn nào chấm Thuận lợi từ tuổi hiện tại"]))
+        ra.append(_tl(ch, "giai_doan_kha", "deu",
+                      [L("lh.tv.khong_dai_han_thuan", "Không còn đại hạn nào chấm Thuận lợi từ tuổi hiện tại")]))
     ra.append(_trac_tro(ch, tin_hieu(ls, cc, "Tài Bạch"), dm, cu))
     return ra
 
@@ -591,8 +627,10 @@ def _tra_loi_quan_he(ls: dict, cc: dict, nq: dict[str, dict]) -> list[dict]:
     ra = [_tl(ch, "ban_be", b["muc"], b["can_cu"][:1], gt=" ".join(x for x in [b["chan_dung"], ob.get("gt", "")] if x))]
     n, ai = _quy_nhan(ls, cc)
     cung = _tu_chinh(ls, cc, "Mệnh")
-    ds = [s for c in cung for s in _phu(ls, c) if s in ("Thiên Khôi", "Thiên Việt", "Tả Phù", "Hữu Bật")]
-    ra.append(_tl(ch, "quy_nhan", nhan_quy_nhan(ls, cc), [f"Khôi, Việt, Tả, Hữu ở Mệnh và ba cung chiếu: {', '.join(ds) or 'không có'}"],
+    ds = [_ten.ten("sao", s) for c in cung for s in _phu(ls, c) if s in ("Thiên Khôi", "Thiên Việt", "Tả Phù", "Hữu Bật")]
+    ra.append(_tl(ch, "quy_nhan", nhan_quy_nhan(ls, cc),
+                  [L("lh.tv.quy_nhan_cu", "Khôi, Việt, Tả, Hữu ở Mệnh và ba cung chiếu: {ds}",
+                     ds=", ".join(ds) or L("lh.tv.khong_co", "không có"))],
                   ai=kb.chuoi("quy_nhan_ai", ai)))
     ra.append(_tl(ch, "lam_an_chung", nhan_lam_an_chung(ls, cc), [_mo_ta(ls, cc, "Nô Bộc"), _mo_ta(ls, cc, "Tài Bạch")]))
     ra.append(_tl(ch, "thi_phi", nhan_thi_phi(ls, cc), [_mo_ta(ls, cc, "Thiên Di")]))
@@ -612,10 +650,10 @@ def hoa_giai(chuong: str, tin: list[str], dm: list[dict], nhan: dict[str, str], 
 
     phat, sua = viec(TIN_DUONG), viec((*TIN_AM, "dao"))
     canh = [kb.chuoi("canh_bao", n) for n in nhan.values() if kb.chuoi("canh_bao", n)]
-    canh += [kb.chuoi("canh_bao", "nam").format(nam=n, mang=TEN_MANG[chuong]) for n in _nam(dm, "can_chu_dong", 2)]
+    canh += [kb.chuoi("canh_bao", "nam").format(nam=n, mang=_ten_mang(chuong)) for n in _nam(dm, "can_chu_dong", 2)]
     thuan = _nam(dm, "thuan", 2)
     if thuan:
-        phat.append(kb.chuoi("canh_bao", "nam_thuan").format(nam=_noi(thuan), mang=TEN_MANG[chuong]))
+        phat.append(kb.chuoi("canh_bao", "nam_thuan").format(nam=_noi(thuan), mang=_ten_mang(chuong)))
     dg = [{k: v for k, v in d.items() if k in ("loi", "duong")} for d in kb.dan_gian(chuong)
           if d.get("khi") == "luon" or d.get("khi") in dieu_kien]
     return {"phat_huy": phat or [kb.chuoi("mac_dinh", "phat_huy", chuong)],
@@ -630,7 +668,8 @@ def ap(ds_chuong: list[dict], ls: dict, cc: dict, dong: list[dict], tgb: list[di
     TUOI-1: cổng 18 tuổi xét TUỔI TRÒN theo sinh nhật (`tuoi_tron`) — "tuổi mụ − 1" chỉ là hiệu hai năm âm, người sinh cuối
     năm chưa qua sinh nhật thứ 18 vẫn lọt. Không có ngày sinh thì dùng hiệu năm trừ thêm 1 (thận trọng)."""
     tuoi = tuoi_tron if tuoi_tron is not None else tuoi_mu - 2
-    if not ngon_ngu.la_viet() or tuoi < TUOI_TOI_THIEU or not kb.vai():
+    co_ban_dich = ngon_ngu.la_viet() or nap.duong(kb._TEP, ngon_ngu.hien_tai()).exists()
+    if not co_ban_dich or tuoi < TUOI_TOI_THIEU or not kb.vai():
         return []
     dmap = {g["nam"]: g for g in dong}
     nq = {ma: nguoi(ls, cc, ma, gioi_tinh) for ma in kb.vai()}

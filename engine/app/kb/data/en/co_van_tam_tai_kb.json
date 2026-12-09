@@ -21,16 +21,16 @@
     "phongthuy_menh_quai": "Eight Mansions Personal Trigram",
     "huyen_khong_van_9": "Period-9 Xuan Kong Flying Stars",
     "hoang_lich_30_ngay": "Almanac day selection month by month",
-    "tuong_tac_doi_tac": "Counterparty Five-Element & Branch Synergy"
+    "tuong_tac_doi_tac": "Counterparty Five-Element & Branch Alignment"
   },
   "goi_y_nang_bac": {
     "bac_2": {
-      "nhan": "Add birth time & birthplace to unlock 12-Palace Zi Wei & Ji-to-Ji chains",
-      "ly_do": "Exact birth hour unlocks your BaZi Hour Pillar (both balancing methods) plus full Zi Wei Flying Transformations."
+      "nhan": "Add birth time & birthplace for full 12-Palace Zi Wei & Hua Ji transfer chains",
+      "ly_do": "Your exact birth hour adds your BaZi Hour Pillar (both balancing methods) plus full Zi Wei Flying Transformations."
     },
     "bac_3_nha": {
-      "nhan": "Add compass facing & construction year to unlock Period-9 Flying Stars",
-      "ly_do": "Reveals the exact Mountain–Facing star pair at your entrance and Period-9 lighting/material harmony."
+      "nhan": "Add compass facing & construction year for Period-9 Flying Stars",
+      "ly_do": "Reveals the exact Mountain–Facing star pair at your entrance along with Period-9 lighting and material balance."
     },
     "bac_3_doi_tac": {
       "nhan": "Add partner or co-founder birth date",
@@ -137,27 +137,27 @@
   },
   "nguon": {
     "battu_chuong": "BaZi reading — “{chuong}” chapter",
-    "thanso_nam": "Numerology — Personal Year {n} (no birth hour, so no BaZi level is used)",
+    "thanso_nam": "Numerology — Personal Year {n} (no birth hour, so no BaZi outlook is assigned)",
     "tuvi_chuong": "Zi Wei reading — “{chuong}” chapter",
     "lich_12": "12-month decision calendar (zodiac branch, annual star, solar terms{them})",
     "lich_12_them": ", monthly Zi Wei and BaZi",
     "phongthuy": "Feng Shui — Your home (facing {do}°{nam})",
-    "menh_quai": "Eight Mansions — your personal trigram (no house direction, so no level)",
-    "nam_hai_la_so": "Zi Wei and BaZi readings — level for {nam} (This Year chapter, annual box)",
+    "menh_quai": "Eight Mansions — your personal trigram (no home direction yet, so no home rating)",
+    "nam_hai_la_so": "Zi Wei and BaZi readings — outlook for {nam} (This Year chapter, annual card)",
     "mat_bang": "Eight Mansions + Flying Stars — shop frontage (direction {do}°{nam})"
   },
   "mau": {
-    "nhan_co_gio": "In your BaZi reading, the “{chuong}” chapter is at {nhan_muc}. Element running low in your eight characters: {hanh}.",
-    "nhan_khong_gio": "Without a birth hour BaZi has six characters: the element running low is {hanh}. Personal Year {n}: {y}",
-    "thien_co_gio": "In your Zi Wei reading, the “{chuong}” chapter is at {nhan_muc}.",
+    "nhan_co_gio": "In your BaZi reading, the “{chuong}” chapter reads as {nhan_muc}. The element running low in your Four Pillars is {hanh}.",
+    "nhan_khong_gio": "Without a birth hour, BaZi reads three pillars (Year, Month, and Day): the element running low is {hanh}. Personal Year {n}: {y}",
+    "thien_co_gio": "In your Zi Wei reading, the “{chuong}” chapter reads as {nhan_muc}.",
     "thien_lich": "Over the next 12 months, months to move forward: {mo}; months to conserve energy: {giu}.",
     "khong_co": "none",
     "dia_co_nha": "From Your home: {tom}",
-    "dia_khong_nha": "Your trigram is {quai}; your Vitality direction is {huong}. Add your house direction to see a level for the home.",
+    "dia_khong_nha": "Your trigram is {quai}; your Vitality direction is {huong}. Add your home's facing direction to get a full home outlook.",
     "dia_hd_khong_nha": "For important work, you can sit facing {huong} and keep the spot bright and tidy.",
-    "tong_cung": "The views that give a level point the same way ({muc}). It is still one angle — decide by your real circumstances.",
+    "tong_cung": "The readings that provide an outlook point the same way ({muc}). Treat this as one helpful lens—base your final call on real-world facts.",
     "tong_khac": "The views disagree ({ds}). The system does not pick a side: each looks at one aspect, and you weigh them against your real circumstances.",
-    "tong_mot": "Only one view can give a level ({ds}); add a birth hour or house direction for more angles.",
+    "tong_mot": "Only one reading has enough input for an outlook ({ds}); add a birth hour or home direction for additional angles.",
     "doi_tac": "The other person leans toward the “{vai}” role ({hanh}): {gia_tri}. Agree in writing who owns which part; this is not a compatibility score.",
     "doi_tac_tieu_de": "Which role the other person leans toward",
     "nen_giu": "Worth keeping in mind",
@@ -188,15 +188,15 @@
       "ten": "opening a shop",
       "can": "keeping cash flowing through the first months with no profit, and deciding small daily matters quickly",
       "viec_nang": "signing the lease, the first stock order, opening day",
-      "giu": "Keep at least 6 months of shop costs (rent, wages, stock) as a reserve, separate from living money; avoid a long lease before a trial run.",
+      "giu": "Keep at least 6 months of shop costs (rent, wages, stock) as a reserve, separate from living expenses; avoid a long lease before a trial run.",
       "dieu_kien": [
-        "A reserve covering 6 months of fixed costs, separate from the household's living money.",
+        "A reserve covering 6 months of fixed costs, separate from the household's living expenses.",
         "A lease stating term, price and right to renovate; if possible, trial-sell from a small stall or online first.",
-        "Settle the facing direction and the till position before renovating; changing it later usually costs twice as much."
+        "Settle the storefront facing and register placement before renovating; moving them later usually costs twice as much."
       ],
       "truoc_het": "Work out your fixed monthly cost and how many months you can last without profit, then go and view premises.",
       "nen_lam": {
-        "day_manh": "Favourable month: sign the lease, place the first stock order and open if the preparation is done.",
+        "day_manh": "Favorable month: sign the lease, place the first stock order and open if the preparation is done.",
         "can_bang": "Even-paced month: do the preparation (permits, suppliers, design, trial sales); no need to rush the main step.",
         "phong_thu": "A month to slow down: no long lease and no big stock order yet; use the time to review numbers and permits."
       },
@@ -214,7 +214,7 @@
       ],
       "truoc_het": "Work out how many portions you must sell per day to break even, then ask whether the area around the site has enough customers.",
       "nen_lam": {
-        "day_manh": "Favourable month: sign the lease, buy equipment and open if the trial menu went well.",
+        "day_manh": "Favorable month: sign the lease, buy equipment and open if the trial menu went well.",
         "can_bang": "Even-paced month: do permits, choose suppliers, trial the menu; no need to rush the opening date.",
         "phong_thu": "A month to slow down: no big equipment, no long lease; use the time to recount costs."
       },
@@ -232,7 +232,7 @@
       ],
       "truoc_het": "Let the current outlet run for a week without you and see whether numbers and customers stay steady.",
       "nen_lam": {
-        "day_manh": "Favourable month: sign the new site and hire if the old outlet already runs steadily.",
+        "day_manh": "Favorable month: sign the new site and hire if the old outlet already runs steadily.",
         "can_bang": "Even-paced month: survey locations, cost it, train the manager; no need to sign in a hurry.",
         "phong_thu": "A month to slow down: strengthen the current outlet, do not sign a new site yet."
       },
@@ -241,16 +241,16 @@
     "ra_lam_rieng": {
       "ten": "going independent",
       "can": "finding your own clients and tolerating months of uneven income",
-      "viec_nang": "handing in notice (if employed), signing the first client, registering the business",
-      "giu": "Keep at least 6 months of living money, and have at least one first client or contract before giving up your current income.",
+      "viec_nang": "giving notice (if employed), signing the first client, registering the business",
+      "giu": "Keep at least 6 months of living expenses, and have at least one first client or contract before giving up your current income.",
       "dieu_kien": [
-        "Six months of living money for the household, kept apart from business capital.",
+        "Six months of living expenses for the household, kept apart from business capital.",
         "At least one first client or contract, or run it alongside your job for 2–3 months before leaving it.",
         "Talk with your household about the lowest income they can accept."
       ],
       "truoc_het": "Run it alongside your current job and count what you earn over 2–3 months.",
       "nen_lam": {
-        "day_manh": "Favourable month: sign the first client, register the business, announce the new work.",
+        "day_manh": "Favorable month: sign the first client, register the business, announce the new work.",
         "can_bang": "Even-paced month: run in parallel, find more clients, refine the offer; no need to drop your old income yet.",
         "phong_thu": "A month to slow down: keep your current income, avoid large commitments; just stay in touch with prospects."
       },
@@ -259,17 +259,17 @@
     "chuyen_viec": {
       "ten": "changing jobs or career direction",
       "can": "being clear why you want to leave and whether the new place solves exactly that",
-      "viec_nang": "accepting an offer, handing in notice",
+      "viec_nang": "accepting an offer, giving notice",
       "giu": "Resign only after a written offer; read the probation, bonus and contract term carefully; do not decide out of momentary frustration.",
       "dieu_kien": [
         "Write down three reasons for leaving and see how many the new place solves.",
         "A written offer stating pay, probation and contract term.",
-        "Three months of living money in case probation does not work out."
+        "Three months of living expenses in case probation does not work out."
       ],
       "truoc_het": "Write down what you most want to change, then ask whether the new place changes exactly that.",
       "nen_lam": {
-        "day_manh": "Favourable month: accept the offer, negotiate terms and give notice if everything is clear.",
-        "can_bang": "Even-paced month: update your profile, meet more people in the field, practise interviews; no need to decide in a hurry.",
+        "day_manh": "Favorable month: accept the offer, negotiate terms and give notice if everything is clear.",
+        "can_bang": "Even-paced month: update your profile, meet more people in the field, practice interviews; no need to decide in a hurry.",
         "phong_thu": "A month to slow down: do not give notice or sign an offer while terms are vague."
       },
       "cau_goi": "change jobs"
@@ -280,13 +280,13 @@
       "viec_nang": "committing a large sum",
       "giu": "Use only spare money set aside for this; this is not investment advice, so consult a qualified professional before committing a large sum.",
       "dieu_kien": [
-        "Spare money, not living money or short-term borrowing.",
+        "Spare money, not living expenses or short-term borrowing.",
         "Know how large a fall makes you stop.",
         "Split a large sum into several tranches instead of one."
       ],
       "truoc_het": "Decide how much you can lose without hurting daily life, then choose the channel.",
       "nen_lam": {
-        "day_manh": "Favourable month: commit in small tranches following a plan written in advance.",
+        "day_manh": "Favorable month: commit in small tranches following a plan written in advance.",
         "can_bang": "Even-paced month: study the channel and ask a professional; no need to commit in a hurry.",
         "phong_thu": "A month to slow down: no large commitment; hold cash and review the plan."
       },
@@ -304,7 +304,7 @@
       ],
       "truoc_het": "Write one page: who puts in how much, who does what, and how it is settled if one person wants out.",
       "nen_lam": {
-        "day_manh": "Favourable month: sign and transfer capital if both have read the document carefully.",
+        "day_manh": "Favorable month: sign and transfer capital if both have read the document carefully.",
         "can_bang": "Even-paced month: draft the agreement, divide roles, consult a lawyer; no need to transfer capital yet.",
         "phong_thu": "A month to slow down: do not sign or transfer yet; use the time to clarify roles."
       },
@@ -322,7 +322,7 @@
       ],
       "truoc_het": "Work out the monthly payment and what remains after paying it, then go and view homes.",
       "nen_lam": {
-        "day_manh": "Favourable month: pay the deposit, sign and take over if the legal status is clean.",
+        "day_manh": "Favorable month: pay the deposit, sign and take over if the legal status is clean.",
         "can_bang": "Even-paced month: view homes, check the legal status, work out the loan; no need to pay a deposit in a hurry.",
         "phong_thu": "A month to slow down: no deposit or signing yet; use the time to review documents."
       },
@@ -340,7 +340,7 @@
       ],
       "truoc_het": "Each person writes the three things they need most in the other, then compare.",
       "nen_lam": {
-        "day_manh": "Favourable month: have the serious talk, meet both families, settle a plan if you both agree.",
+        "day_manh": "Favorable month: have the serious talk, meet both families, settle a plan if you both agree.",
         "can_bang": "Even-paced month: talk steadily about money, housing, children; no need to fix a date yet.",
         "phong_thu": "A month to slow down: no big decision yet; listen to each other and meet more family."
       },
@@ -358,7 +358,7 @@
       ],
       "truoc_het": "Pick a calm moment this week and say one thing that bothers you, starting the sentence with “I”.",
       "nen_lam": {
-        "day_manh": "Favourable month: open the bigger topic, bring in a mediator if needed.",
+        "day_manh": "Favorable month: open the bigger topic, bring in a mediator if needed.",
         "can_bang": "Even-paced month: talk lightly and regularly, avoid piling up old matters.",
         "phong_thu": "A month to slow down: hold off heavy talk, keep the atmosphere calm."
       },
@@ -376,21 +376,21 @@
       ],
       "truoc_het": "Pick one task to drop this week and one fixed bedtime.",
       "nen_lam": {
-        "day_manh": "Favourable month: take longer leave, lighten your work rhythm.",
+        "day_manh": "Favorable month: take longer leave, lighten your work rhythm.",
         "can_bang": "Even-paced month: keep a steady bedtime and light exercise.",
-        "phong_thu": "A month to slow down: cut workload, prioritise rest, see a doctor if tiredness lasts."
+        "phong_thu": "A month to slow down: cut workload, prioritize rest, see a doctor if tiredness lasts."
       },
       "cau_goi": "recover from burnout"
     }
   },
   "hieu_cau": {
-    "dong": "You are asking: {viec} · {khung} · {kieu}.",
+    "dong": "Your question: {viec} · {khung} · {kieu}.",
     "kieu": {
-      "co_nen": "whether to",
-      "khi_nao": "when",
+      "co_nen": "deciding whether to go ahead",
+      "khi_nao": "choosing the best timing",
       "so_sanh": "comparing options",
-      "mo_ta": "how it looks",
-      "kien_thuc": "how it looks"
+      "mo_ta": "overall outlook",
+      "kien_thuc": "overall outlook"
     },
     "khung": {
       "nam": "{nam}",
@@ -402,7 +402,7 @@
   "tra_loi": {
     "cau": "{viec_hoa} {khung}: {nghieng}. {thoi_diem}",
     "nghieng": {
-      "thuan": "the readings lean favourable, and you can go ahead once the practical conditions are ready",
+      "thuan": "the readings lean favorable, and you can go ahead once the practical conditions are ready",
       "can_nhac": "it is workable, but pick the timing and prepare the weaker part carefully",
       "chuan_bi": "prepare more before deciding, and do not rush"
     },
@@ -420,22 +420,22 @@
       "day_manh": "several readings agree, a good time to start.",
       "can_bang": "even-paced, neither a highlight nor an obstacle; workable if the preparation is done.",
       "phong_thu": "better to slow down one step.",
-      "gan_nhat": " The nearest favourable month: {thang}.",
-      "khong_co": " No more favourable month in this window.",
+      "gan_nhat": " The nearest favorable month: {thang}.",
+      "khong_co": " No more favorable month in this window.",
       "mo": "{thang} you asked about: "
     },
     "nhan_manh": "These readings are for reference, to be set against your real numbers; the decision remains yours.",
     "dieu_kien_dau": "Conditions to have before starting",
-    "nam_cham": " Personal Year {n} (numerology) leans toward preparing rather than a big launch: split the work, prepare in the first half and place the main step in a favourable month."
+    "nam_cham": " Personal Year {n} (numerology) leans toward preparing rather than a big launch: split the work, prepare in the first half and place the main step in a favorable month."
   },
   "nhan": {
-    "co_muc": "{ten_hoa} needs {can}. Your strength for it reads at {nhan_muc} (BaZi, chapter “{chuong}”). The element running low in your eight characters is {hanh}: have a person or a habit cover the role “{vai}”.",
-    "khong_muc": "{ten_hoa} needs {can}. Without a birth hour no level is given; from the birth date, the element running low is {hanh}: have a person or a habit cover the role “{vai}”.",
+    "co_muc": "{ten_hoa} calls for {can}. Your personal readiness reads as {nhan_muc} (BaZi, “{chuong}” chapter). The element running low in your Four Pillars is {hanh}: let a partner or steady habit cover the “{vai}” role.",
+    "khong_muc": "{ten_hoa} calls for {can}. Without a birth hour, no BaZi outlook is assigned; from your birth date, the element running low is {hanh}: let a partner or steady habit cover the “{vai}” role.",
     "hd": "Hand the part belonging to the role “{vai}” to someone who does it better from the start, and keep the rest yourself."
   },
   "thien": {
-    "cung_muc": "Zi Wei and BaZi both read {nam} at {muc}.",
-    "khac_muc": "Zi Wei reads {nam} at {a}, BaZi at {b}: the two charts see it differently, and the system does not pick a side.",
+    "cung_muc": "Both Zi Wei and BaZi point to a {muc} outlook for {nam}.",
+    "khac_muc": "Zi Wei gives {nam} a {a} outlook while BaZi reads it as {b}: each chart highlights a different angle, and the system does not pick a side.",
     "mot_mon": "{nam} according to {mon}: {muc}.",
     "nam_ca_nhan": "Personal Year {n} (numerology): {y}",
     "khong_gio": "Without a birth hour, Zi Wei and BaZi cannot be read for {nam}. Personal Year {n} (numerology): {y}",
@@ -444,15 +444,15 @@
     "hd_cham": "Avoid {thang} for the heavy steps ({viec_nang}); schedule them in the remaining months."
   },
   "dia": {
-    "mat_bang_hd": "Place the till at {thu_ngan} and the owner's seat at {chu}; keep {tinh} calm in {nam}.",
-    "nha_o_hd": "When rearranging the new home, point the bed and desk toward your favourable directions.",
-    "mat_bang_hop": "The frontage faces {phuong} ({do}°), which is among your four favourable directions ({nhom}).",
-    "mat_bang_kem": "The frontage faces {phuong} ({do}°), which is not among your four favourable directions ({nhom}); those four are {huong_tot}."
+    "mat_bang_hd": "Place the cash register at {thu_ngan} and the owner's desk at {chu}; keep the {tinh} sector calm in {nam}.",
+    "nha_o_hd": "When rearranging the new home, point the bed and desk toward your favorable directions.",
+    "mat_bang_hop": "The frontage faces {phuong} ({do}°), which is among your four favorable directions ({nhom}).",
+    "mat_bang_kem": "The frontage faces {phuong} ({do}°), which is not among your four favorable directions ({nhom}); those four are {huong_tot}."
   },
   "can_bo_sung": {
     "mat_bang": {
       "nhan": "The shop's frontage direction",
-      "ly_do_thieu": "This question is about a shop, so the shop's own frontage direction is needed (not the residence's) to read the entrance, the till and the owner's seat.",
+      "ly_do_thieu": "Because this question is about a shop, we need the storefront's own facing direction (not your home's) to read the entrance, register, and owner's desk.",
       "ly_do_nha_o": "The direction you have is a residence's. If the shop is not in that same house, measure the shop's frontage separately; if the shop is the frontage of that residence, choose “The shop is in this same house”."
     },
     "nha_o": {

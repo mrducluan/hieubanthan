@@ -49,8 +49,8 @@ def _ten_ngan(t: dict) -> str:
 
 
 def _dmy(d: dt.date) -> str:
-    if not ngon_ngu.la_viet():   # "17 Feb 2026" — không "17/02/2026" (người Mỹ đọc thành tháng 17)
-        return L("pt.ngay", "{d}/{thang}/{y}", d=d.day, thang=L(f"pt.thang_ten.{d.month}", str(d.month)), y=d.year)
+    if not ngon_ngu.la_viet():   # "Feb 17, 2026" — chuẩn Mỹ, không "17/02/2026"
+        return f"{L(f'pt.thang_ten.{d.month}', str(d.month))} {d.day}, {d.year}"
     return f"{d.day:02d}/{d.month:02d}/{d.year}"
 
 
@@ -59,6 +59,8 @@ def _sang(he: bool) -> str:
 
 
 def _am(v) -> str:
+    if not ngon_ngu.la_viet():
+        return f"Lunar {L(f'pt.thang_ten.{v[1]}', str(v[1]))} {v[0]}" + (L("snn.nhuan", " nhuận") if v[3] else "")
     return f"{v[0]}/{v[1]}" + (L("snn.nhuan", " nhuận") if v[3] else "")
 
 

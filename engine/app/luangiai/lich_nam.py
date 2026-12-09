@@ -124,7 +124,11 @@ def _tiet_khi(tu: dt.date, den: dt.date) -> dict[dt.date, dict]:
     """24 tiết khí rơi trong [tu, den] theo NGÀY giờ Việt Nam: {ngày: {kd, ten, nghia, gio}}."""
     from app.calc import tietkhi  # noqa: PLC0415
     from app.luangiai import hoang_lich as hl  # noqa: PLC0415
-    kb = hl.KB["tiet_khi"]
+    if lh.la_viet():
+        kb = hl.KB["tiet_khi"]
+    else:
+        from app.kb import nap  # noqa: PLC0415
+        kb = nap.doc(lh.TEP).get("tiet_khi") or hl.KB["tiet_khi"]
     ra: dict[dt.date, dict] = {}
     for nam in range(tu.year, den.year + 1):
         for kd in range(0, 360, 15):
@@ -136,6 +140,9 @@ def _tiet_khi(tu: dt.date, den: dt.date) -> dict[dt.date, dict]:
 
 
 def _ten_thang(m: int, nhuan: bool) -> str:
+    if not lh.la_viet():
+        return (L("lich.nam.ten_thang_nhuan", "Lunar Month {m} (leap)", m=m) if nhuan
+                else L("lich.nam.ten_thang", "Lunar Month {m}", m=m))
     return f"Tháng {'Giêng' if m == 1 else 'Chạp' if m == 12 else m}{' nhuận' if nhuan else ''}"
 
 
@@ -143,7 +150,7 @@ def lich_ngay(nam: int) -> dict:
     """Mọi ngày của năm âm lịch `nam` (Tết → ngày trước Tết năm sau), gom theo tháng âm. Mỗi ngày: `d` dương lịch,
     `a` ngày âm, `thu` (0 = thứ Hai), `cc` can chi ngày, `hd` hoàng đạo, `th` thần, `tr` trực, `dep`/`ky` (đúng
     `hoang_lich.tom_tat` — một nguồn với trang ngày), `tiet` tiết khí giao trong ngày, `le` ngày lễ âm + dương.
-    Khoá ngắn vì trang nhận ~355 ngày một lượt. Chữ tiếng Việt (component lịch hiện chỉ có ở bản Việt)."""
+    Khoá ngắn vì trang nhận ~355 ngày một lượt."""
     from app.luangiai import hoang_lich as hl  # noqa: PLC0415
     goc = lich_nam(nam)
     tet, tet_sau = dt.date.fromisoformat(goc["tet"]), dt.date.fromisoformat(goc["tet_sau"])
@@ -151,7 +158,12 @@ def lich_ngay(nam: int) -> dict:
     le: dict[str, list[str]] = {}
     for x in goc["le"]:
         le.setdefault(x["duong"], []).append(x["ten"])
-    le_duong = {k: v for k, v in hl.KB["le_duong"].items() if not k.startswith("_")}
+    if lh.la_viet():
+        nguon_le = hl.KB["le_duong"]
+    else:
+        from app.kb import nap  # noqa: PLC0415
+        nguon_le = nap.doc(lh.TEP).get("le_duong") or hl.KB["le_duong"]
+    le_duong = {k: v for k, v in nguon_le.items() if not k.startswith("_")}
     thang = []
     for g in goc["thang"]:
         mot = dt.date.fromisoformat(g["mung_mot"])
@@ -174,10 +186,15 @@ def lich_ngay(nam: int) -> dict:
         thang.append({"thang": g["thang"], "nhuan": g["nhuan"], "ten": _ten_thang(g["thang"], g["nhuan"]),
                       "can_chi": g["can_chi"], "mung_mot": g["mung_mot"], "cuoi": g["cuoi"], "so_ngay": g["so_ngay"],
                       "so_hoang_dao": sum(x["hd"] for x in ds), "so_dep": sum(x.get("dep", False) for x in ds), "ngay": ds})
-    am = {n["d"]: f"{n['a']}/{t['thang']}{' nhuận' if t['nhuan'] else ''}" for t in thang for n in t["ngay"]}
+    am = {
+        n["d"]: (f"{n['a']}/{t['thang']}{' nhuận' if t['nhuan'] else ''}" if lh.la_viet()
+                 else lh.am_chu(f"{n['a']}/{t['thang']}{' nhuận' if t['nhuan'] else ''}"))
+        for t in thang for n in t["ngay"]
+    }
     return {"nam": nam, "can_chi": goc["can_chi"], "tet": goc["tet"], "tet_sau": goc["tet_sau"], "so_ngay": goc["so_ngay"],
             "thang_nhuan": goc["thang_nhuan"], "thang": thang,
             "tiet_khi": [{"ten": v["ten"], "nghia": v["nghia"], "loai": v["loai"], "ngay": k.isoformat(), "gio": v["gio"],
                           "am": am[k.isoformat()]} for k, v in sorted(tiet.items())],
-            "chu_thich": "Số vàng: ngày hoàng đạo. Sao: ngày hoàng đạo có trực tốt, không vướng kiêng dân gian (chưa xét tuổi). "
-                         "Tiết khí tính theo giờ Việt Nam."}
+            "chu_thich": L("lich.nam.chu_thich",
+                           "Số vàng: ngày hoàng đạo. Sao: ngày hoàng đạo có trực tốt, không vướng kiêng dân gian (chưa xét tuổi). "
+                           "Tiết khí tính theo giờ Việt Nam.")}

@@ -80,7 +80,14 @@ def test_kb_tien_bac_kinh_doanh_va_huu_co_ranh_gioi_dau_tu():
 def test_kb_ban_anh_du_va_khong_chu_viet():
     vi_dau = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹáàãéèíìóòõúùýđ]", re.I)
     en = nap.gop(nap._doc_tho(_D / "hoan_canh_kb.json"), nap._doc_tho(_D / "en" / "hoan_canh_kb.json"))
-    assert "cau_theo_khai" not in en          # lớp Luận theo câu hỏi chỉ có bản Việt
+    assert "cau_theo_khai" in en
+    for ch, theo in en["cau_theo_khai"].items():
+        if ch.startswith("_") or not isinstance(theo, dict):
+            continue
+        for gt, l in theo.items():
+            for khoa in ("doi_cau", "voi_ban"):
+                for ma_c, s in (l.get(khoa) or {}).items():
+                    assert not vi_dau.search(s), (ch, gt, khoa, ma_c, s)
     for ch, gt, m, o in _theo_khai(en):
         assert not vi_dau.search(o["tieu_de"] + o["noi_dung"]), (ch, gt, m)
 

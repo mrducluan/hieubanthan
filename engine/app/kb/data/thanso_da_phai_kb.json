@@ -1,6 +1,7 @@
 {
   "_nguon": "Chặng 3.3 — Đối chiếu Đa phái Thần số học (phần so sánh phụ, người dùng tự mở): Pitago hiện đại · Balliett · Westcott · David Phillips · Chaldea. Câu trích tiếng Anh: Balliett lấy từ kho nguồn (một đoạn, đúng con số ngày sinh), Westcott dùng chung bo_sung_so.json, Chaldea dùng chung thanso_chaldean.json (kep.*.trich).",
-  "_trang_thai": "nhap_ai_cho_duyet",
+  "_trang_thai": "bien_tap",
+  "_duyet": "Chủ dự án đọc duyệt 2026-12-09",
   "source_id": "thanso_da_phai",
   "school_id": "da_phai_thanso",
   "khung": {

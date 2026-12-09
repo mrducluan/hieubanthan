@@ -13,6 +13,7 @@ import datetime as dt
 import re
 from dataclasses import dataclass
 
+from app import ngon_ngu
 from app.hoidap import chung, hieu_cau
 
 # (mã việc, mạch của Cố vấn, không gian, loại hình mặt bằng, mẫu nhận diện — chữ thường, bỏ dấu). Việc cụ thể đứng trước.
@@ -28,10 +29,10 @@ _VIEC: list[tuple[str, str, str, str | None, list[str]]] = [
         r"\b(open .{0,20}(cafe|coffee|restaurant|bar|bakery)|cafe|coffee shop|restaurant)\b"]),
     ("mo_cua_hang", "su_nghiep_chuyen_viec", "mat_bang", "cua_hang", [
         r"(mo (them )?(shop|cua hang|tiem|showroom|spa|salon|studio|phong kham|phong tap|trung tam)|thue mat bang|mat bang (moi|kinh doanh)|\bshop\b|cua hang)",
-        r"\b(open .{0,20}(shop|store|boutique|studio|salon|spa|clinic)|retail|storefront|commercial lease|premises)\b"]),
+        r"\b(open .{0,20}(shop|store|boutique|studio|salon|spa|clinic)|retail|storefront|commercial lease|sign (?:a |the )?(?:new |commercial )?lease|lease (?:a |the )?(?:new )?(?:shop|store|storefront|space|office)|premises)\b"]),
     ("ra_lam_rieng", "su_nghiep_chuyen_viec", "khong", None, [
         r"(ra lam rieng|lam rieng|nghi viec|bo viec|khoi nghiep|mo cong ty|kinh doanh rieng|tu kinh doanh|buon ban|kinh doanh\b|lam an\b|nghi han|tach xuong)",
-        r"\b(quit my job|leave .{0,20}job|go independent|startup|start a business|own business|freelanc\w*|launch .{0,25}(company|venture))\b"]),
+        r"\b(quit my job|leave .{0,20}job|work for myself|go independent|self[ -]?employ\w*|startup|side hustle|(?:launch|start|open) .{0,20}(?:small )?(?:business|company|venture|side hustle)|own business|freelanc\w*)\b"]),
     ("chuyen_viec", "su_nghiep_chuyen_viec", "khong", None, [
         r"(nhay viec|chuyen viec|doi (viec|nghe)|thang chuc|giam doc|san dau nguoi|offer|su nghiep)",
         r"\b(change jobs?|new job|career|headhunter|director|promotion|job offer)\b"]),
@@ -40,7 +41,7 @@ _VIEC: list[tuple[str, str, str, str | None, list[str]]] = [
         r"\b(invest\w*|stocks|cashflow|receivables|debt|loan|liquidity|savings)\b"]),
     ("mua_nha", "nha_cua_mat_bang", "nha_o", None, [
         r"(mua nha|mua can ho|chung cu|nha pho|chuyen nha|chuyen cho o|chuyen dia diem|ra o rieng|sua nha|dat bep|xay nha)",
-        r"\b(buy a (house|home|flat)|apartment|relocat\w*|move house|renovat\w*|build a house)\b"]),
+        r"\b(buy (?:a |my )?(?:house|home|flat|condo|townhouse|property|place)|apartment|condo|relocat\w*|move house|renovat\w*|build a house)\b"]),
     ("gia_dao", "gia_dao_hoa_giai", "khong", None, [
         r"(vo chong|gia dinh|gia dao|con cai|nuoi day con|noi ngoai|bo me va hai vo chong).{0,45}(cai nhau|luc duc|cang thang|bat hoa|bat dong|lanh nhat|chien tranh lanh|ngot ngat|xung dot|hoa giai|go nut)",
         r"(cai nhau|luc duc|cang thang|bat hoa|bat dong|ngot ngat|xung dot).{0,45}(vo chong|gia dinh|bo me|trong nha)",
@@ -82,6 +83,16 @@ def _moc_en(t: str, hom_nay: dt.date) -> list[dict]:
     y0 = hom_nay.year
     if (m := _RE_THANG_EN.search(t)):
         th = _THANG_EN[m.group(1)]
+        y = int(m.group(3)) if m.group(3) else (y0 + 1 if m.group(2) else (y0 if th >= hom_nay.month else y0 + 1))
+        return [{"nam": y, "thang": th}]
+    if re.search(r"\bnext quarter\b", t):
+        q_sau = ((hom_nay.month - 1) // 3) + 1
+        return [{"nam": y0 + 1, "thang": 1}] if q_sau >= 4 else [{"nam": y0, "thang": q_sau * 3 + 1}]
+    if re.search(r"\bthis quarter\b", t):
+        return [{"nam": y0, "thang": hom_nay.month}]
+    # "q1" trần trong câu tiếng Việt là Quận 1 — chỉ đọc là quý khi lượt không phải tiếng Việt, hoặc có năm đi kèm kiểu Anh.
+    if (m := re.search(r"\bq([1-4])\b(?: (next year|(20[2-4]\d)))?", t)) and (m.group(2) or not ngon_ngu.la_viet()):
+        th = (int(m.group(1)) - 1) * 3 + 1
         y = int(m.group(3)) if m.group(3) else (y0 + 1 if m.group(2) else (y0 if th >= hom_nay.month else y0 + 1))
         return [{"nam": y, "thang": th}]
     if re.search(r"\bnext year\b", t):

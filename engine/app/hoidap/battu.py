@@ -770,11 +770,11 @@ def _doan(m: dict) -> tuple[str, str | None]:
 
 
 def _ngay_dai(iso: str) -> str:
-    """"1997-01-02" → bản Việt giữ nguyên; bản Anh "2 Jan 1997"."""
+    """"1997-01-02" → bản Việt giữ nguyên; bản Anh "Jan 2, 1997"."""
     if ngon_ngu.la_viet() or not isinstance(iso, str) or iso.count("-") != 2:
         return iso
     y, mo, d = iso.split("-")
-    return f"{chung.ngay_ngan(int(d), int(mo))} {y}"
+    return f"{chung.ngay_ngan(int(d), int(mo))}, {y}"
 
 
 def _vi_tri(v: str) -> str:

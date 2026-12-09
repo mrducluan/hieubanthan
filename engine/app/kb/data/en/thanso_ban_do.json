@@ -11,7 +11,7 @@
    "muon": "to decide for yourself, go first and see that you made something happen",
    "bieu_hien": "confident, decisive, a little hard-edged",
    "bi_hieu_lam": "cold, only focused on the goal, hard to approach",
-   "can": "to be trusted with real authority and recognised for results"
+   "can": "to be trusted with real authority and recognized for results"
   },
   "ket_noi": {
    "ten": "Connecting",
@@ -22,7 +22,7 @@
   },
   "bieu_dat": {
    "ten": "Expressing",
-   "muon": "to express yourself freely, try new things and live in colour",
+   "muon": "to express yourself freely, try new things and live in color",
    "bieu_hien": "fun, flexible, an engaging talker",
    "bi_hieu_lam": "shallow, quick to get bored, inconsistent",
    "can": "room to create and change without being boxed in"
@@ -56,7 +56,7 @@
    "khi_hoa": "A leader who listens — deciding quickly without anyone feeling pushed aside."
   },
   "bieu_dat|khoi_xuong": {
-   "ten": "Speed and colour",
+   "ten": "Speed and color",
    "doc": "One side wants to be in charge, the other wants the freedom to try new things — you easily start several things at once.",
    "cach_noi_ro": "Before opening something new, tell the people you work with which task you will finish first.",
    "khi_hoa": "An initiator with charm — opening the way and getting others excited to follow."
@@ -75,8 +75,8 @@
   },
   "ket_noi|ket_noi": {
    "ten": "The same inside and out",
-   "doc": "Inside and outside both turn towards people: others see exactly how caring you are.",
-   "cach_noi_ro": "Because everyone comes to you, practise saying 'I can't take this one on' without a long explanation.",
+   "doc": "Inside and outside both turn toward people: others see exactly how caring you are.",
+   "cach_noi_ro": "Because everyone comes to you, practice saying 'I can't take this one on' without a long explanation.",
    "khi_hoa": "The person a group relies on — keeping people together and keeping the mood good."
   },
   "bieu_dat|ket_noi": {
@@ -129,7 +129,7 @@
   },
   "chiem_nghiem|chiem_nghiem": {
    "ten": "The same inside and out",
-   "doc": "Inside and outside both turn towards depth: people see exactly how calm and reflective you are.",
+   "doc": "Inside and outside both turn toward depth: people see exactly how calm and reflective you are.",
    "cach_noi_ro": "Because you say little, choose one or two people to share what you are thinking with — do not keep everything in your head.",
    "khi_hoa": "Someone with a mind of their own — a point of view few people have."
   }
@@ -171,7 +171,7 @@
    "nhan": "Renewal",
    "hop_de": [
     "changing jobs",
-    "travelling, trying new things",
+    "traveling, trying new things",
     "refreshing your habits"
    ]
   },

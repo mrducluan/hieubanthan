@@ -101,8 +101,8 @@ QUY_TAC: list[tuple[re.Pattern[str], str]] = [(re.compile(m), t) for m, t in [
 ]
 
 
-# QTE: bản tiếng Anh — cùng quy tắc BM-1 nhưng chữ thay là tiếng Anh; chạy TRƯỚC bảng tiếng Việt (bảng Việt vẫn chạy sau
-# để cụm nội bộ còn sót — tên thư viện, nhãn nháp — không lọt).
+# QTE: bản tiếng Anh — cùng quy tắc BM-1 nhưng chữ thay là tiếng Anh; tách riêng khỏi QUY_TAC tiếng Việt để bản Anh
+# KHÔNG BAO GIỜ bị chèn tên cổ thư / nhãn tiếng Việt (vd "Uyên Hải Tử Bình", "phần mềm an sao").
 QUY_TAC_EN: list[tuple[re.Pattern[str], str]] = [(re.compile(m), t) for m, t in [
     (r"Reference compilation \(editorial draft, 2026\) following the Balliett[–-]Jordan tradition and common numerology books",
      "Pythagorean numerology — compiled by the editorial team from common numerology books"),
@@ -113,7 +113,26 @@ QUY_TAC_EN: list[tuple[re.Pattern[str], str]] = [(re.compile(m), t) for m, t in 
     (r"Balliett ?[–→-] ?Jordan", "modern Pythagorean numerology"),
     (r"Pythagorean \(Vietnamese edition, compiled by the project owner\)", "Pythagorean numerology"),
     (r"Modern Pythagorean numerology, United States 1905-1965 \(L\. Dow Balliett, Juno Jordan\)\.", "Modern Pythagorean numerology."),
-]]
+    # Khử nguồn nội bộ / số hoá (trung lập ngôn ngữ, trả chữ Anh sạch)
+    (r" — ctext\.org/[\w\-/]*", ""),
+    (r"; (?:bản số hoá |digitized )?opencode-tianji [\d.]+, MIT", ""),
+    (r" \((?:thuật toán )?H[ồo] Ng[ọo]c Đ[ứu]c(?: algorithm)?\)", ""),
+    (r"(?:thuật toán )?H[ồo] Ng[ọo]c Đ[ứu]c(?: algorithm)?", "astronomical calculation"),
+    (r"; nháp AI chờ (?:duyệt|thẩm định)[^.\"]*", ""),
+    (r" — nháp AI chờ duyệt\.?", "."),
+    (r" \((?:[\w.]+ — )?(?:nháp AI|AI draft)\)", ""),
+    (r"\s*\((?:AI|editorial)?\s*drafts?(?:,\s*\d{4})?(?:,?\s*awaiting[^)]*)?\)", ""),
+    (r";\s*drafts?\s+awaiting[^.]*", ""),
+    # Lưới an toàn bản Anh: tên thư viện / bộ đối chiếu nội bộ → chữ tiếng Anh
+    (r"(?<![\w\"])(?:library |software |thư viện |phần mềm )?iztro(?: \(MIT\))?(?![\w\"])", "chart engine"),
+    (r"(?<![\w\"])(?:lasotuvi|TuViMCP|anko-ki-maya|aov\.cc)(?: \(MIT\))?(?![\w\"])", "reference source"),
+]] + [
+    # Tên cổ thư chỉ ghi chữ Hán → thêm phiên âm tiếng Anh (chỉ khi là NGUYÊN giá trị chuỗi).
+    (re.compile(f'"{han}"'), f'"{en} ({han})"') for han, en in [
+        ("淵海子平", "Yuan Hai Zi Ping"), ("子平真詮", "Zi Ping Zhen Quan"), ("滴天髓", "Di Tian Sui"),
+        ("陽宅三要", "Yang Zhai San Yao"), ("葬書", "Zang Shu"), ("撼龍經", "Han Long Jing"),
+    ]
+]
 
 
 # EN-ALL GĐ 4: tên Anh có chú giải trong ngoặc ("Lu (Prosperity)", "Temple (brightest)", "Xun (Void)") ghép vào khung câu
@@ -135,12 +154,13 @@ def _gon_ngoac(van_ban: str) -> str:
 
 
 def loc(van_ban: str) -> str:
-    if not ngon_ngu.la_viet():
+    if ngon_ngu.la_viet():
+        for mau, thay in QUY_TAC:
+            van_ban = mau.sub(thay, van_ban)
+    else:
         for mau, thay in QUY_TAC_EN:
             van_ban = mau.sub(thay, van_ban)
         van_ban = _gon_ngoac(van_ban)
-    for mau, thay in QUY_TAC:
-        van_ban = mau.sub(thay, van_ban)
     # DT-1: chữ dị thể / kiêng huý của bản Tứ khố (khối mở rộng B+, phông không có) → chữ chuẩn khi trả ra người đọc.
     return chu_di_the.hien(van_ban)
 

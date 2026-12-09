@@ -1,7 +1,7 @@
 {
  "_trang_thai": "bien_tap",
  "_ghi_chu": "EN-ALL GĐ 7 — bản phủ tiếng Anh (ban biên tập, chờ người bản xứ duyệt).",
- "nguon": "Pythagorean numerology (Personal Day) · traditional Vietnamese almanac (auspicious days, Day Officers, favourable / avoid lists, zodiac clashes and harmonies) · Bazi (Ten Gods of the day) · Plum Blossom numerology (hexagram of the day) · Xuan Kong + Eight Mansions (monthly stars, favourable directions)",
+ "nguon": "Pythagorean numerology (Personal Day) · traditional Vietnamese almanac (auspicious days, Day Officers, favorable / avoid lists, zodiac clashes and harmonies) · BaZi (Ten Gods of the day) · Plum Blossom numerology (hexagram of the day) · Xuan Kong + Eight Mansions (monthly stars, favorable directions)",
  "tuan": {
   "noi_bat": {
    "thuan": {
@@ -54,7 +54,7 @@
     "binh": "Day Officer {truc} suits {hop}.",
     "hoan": "The almanac advises moving big matters to another day; everyday tasks can go ahead as usual.",
     "kieng": "Folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
-    "nen": "Day Officer {truc}: the almanac only recommends what is listed under Favourable for this day; other big matters can wait for another day."
+    "nen": "Day Officer {truc}: the almanac only recommends what is listed under Favorable for this day; other big matters can wait for another day."
    },
    "tuoi": {
     "ten": "Your zodiac sign",
@@ -64,7 +64,7 @@
     "binh_cau": "Your zodiac sign has no conflict with this day."
    },
    "bat_tu": {
-    "ten": "Bazi",
+    "ten": "BaZi",
     "nhan": "A {thap_than} day ({can_chi})"
    },
    "kinh_dich": {
@@ -73,9 +73,9 @@
    }
   },
   "tom": {
-   "thuan": "Calendar and zodiac sign both favourable — a day worth giving to something you have prepared.",
-   "thuan_viec": "Calendar and zodiac sign both favourable — the almanac lists it as good for {viec}.",
-   "kha": "One of the two views (calendar, zodiac sign) is favourable, the other is neutral.",
+   "thuan": "Calendar and zodiac sign both favorable — a day worth giving to something you have prepared.",
+   "thuan_viec": "Calendar and zodiac sign both favorable — the almanac lists it as good for {viec}.",
+   "kha": "One of the two views (calendar, zodiac sign) is favorable, the other is neutral.",
    "kha_viec": "The almanac lists it as good for {viec}; your zodiac sign has no conflict with this day.",
    "binh": "An ordinary day by both calendar and zodiac sign — good for familiar tasks.",
    "lech": "Calendar and zodiac sign point in different directions — small tasks are fine, pick another day for big ones.",
@@ -90,7 +90,7 @@
    "giao_tiet": "Solar term: {ten}",
    "giao_tiet_cau": "The solar month of {chi} begins — your home's monthly stars shift position from this day.",
    "lap_xuan": "Start of Spring",
-   "lap_xuan_cau": "The new solar year begins on this day (the year boundary used by Bazi and feng shui).",
+   "lap_xuan_cau": "The new solar year begins on this day (the year boundary used by BaZi and feng shui).",
    "tet": "Lunar New Year, {can_chi}"
   },
   "viec_tuan": {
@@ -100,18 +100,18 @@
    "ten": "Feng shui this month"
   },
   "viec_xung": "The almanac applies to everyone; this day clashes with your zodiac sign, so for your own big matters choose another day.",
-  "viec_kieng": "The almanac lists the activities above as favourable, but folk custom avoids big matters on this day ({ky}) — whether to follow it is up to your family's customs.",
+  "viec_kieng": "The almanac lists the activities above as favorable, but folk custom avoids big matters on this day ({ky}) — whether to follow it is up to your family's customs.",
   "nhan": {
    "gioi_thieu": "Your seven days through five lenses. Tap a day to read it lens by lens.",
    "nhip": {
-    "thuan": "Favourable",
-    "kha": "Fairly favourable",
+    "thuan": "Favorable",
+    "kha": "Fairly favorable",
     "binh": "Ordinary",
     "lech": "Mixed",
     "cham": "Take it slowly"
    },
    "muc": {
-    "thuan": "Favourable",
+    "thuan": "Favorable",
     "binh": "Ordinary",
     "cham": "Go slower"
    },

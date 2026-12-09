@@ -11,7 +11,7 @@
     "Zi Wei Dou Shu chart",
     "Purple Star chart"
    ],
-   "de_hieu": "A map of 12 boxes (12 palaces) drawn from the hour, day, month and year of your birth in the lunar calendar. Each box is one area of life and holds 'stars' — old symbols that describe how that area tends to go.",
+   "de_hieu": "A map of 12 palaces drawn from the hour, day, month, and year of your birth in the lunar calendar. Each palace represents one area of life and holds 'stars' — classical symbols that describe how that area tends to unfold.",
    "vi_du": "Like the floor plan of a house with 12 rooms, each room holding different furniture (stars)."
   },
   {
@@ -32,7 +32,7 @@
     "chart palace",
     "Zi Wei palace"
    ],
-   "de_hieu": "One of the 12 boxes of the chart. Each box stands for one area of life: yourself, siblings, spouse, children, money, health, travel, friends, career, home, inner life and parents."
+   "de_hieu": "One of the 12 sectors (palaces) of the chart. Each palace represents one area of life: yourself, siblings, spouse, children, money, health, travel, friends, career, home, inner life, and parents."
   },
   {
    "ma": "cung_menh",
@@ -42,7 +42,7 @@
     "Ming Palace",
     "Self Palace"
    ],
-   "de_hieu": "The most important box. It is about you: your basic character and how you respond to life. Reading a chart always starts here."
+   "de_hieu": "The central palace of the chart. It is about you: your basic character and how you respond to life. Reading a chart always starts here."
   },
   {
    "ma": "cung_than",
@@ -115,7 +115,7 @@
     "Servants Palace",
     "Subordinates Palace"
    ],
-   "de_hieu": "The palace covering friends, colleagues and people who work under you — people on your level or below."
+   "de_hieu": "The palace covering friends, colleagues and people who work under you — peers or below."
   },
   {
    "ma": "quan_loc",
@@ -151,13 +151,13 @@
     "Parents Palace",
     "Parent Palace"
    ],
-   "de_hieu": "The palace covering your parents, your mentors and how you get on with people above you."
+   "de_hieu": "The palace covering your parents, your mentors and how you get along with people above you."
   },
   {
    "ma": "tam_phuong_tu_chinh",
-   "ten": "three-sided-four-cornered palaces",
+   "ten": "Triad and Opposite Palaces",
    "bien_the": [
-    "three-sided-four-cornered palaces",
+    "Triad and Opposite Palaces",
     "San Fang Si Zheng",
     "triangle and opposite palaces",
     "three supporting palaces",
@@ -175,7 +175,7 @@
     "main stars",
     "main star"
    ],
-   "de_hieu": "The 14 main stars, which set the 'character' of each palace. The other stars only add colour."
+   "de_hieu": "The 14 main stars, which set the 'character' of each palace. The other stars only add color."
   },
   {
    "ma": "phu_tinh",
@@ -267,7 +267,7 @@
     "brightness level",
     "star strength"
    ],
-   "de_hieu": "Each star is 'strong' or 'weak' depending on the palace it sits in — like a plant that does or does not suit its soil. The levels are Temple, Prosperous, Favourable, Neutral and Fallen."
+   "de_hieu": "Each star is 'strong' or 'weak' depending on the palace it sits in — like a plant that does or does not suit its soil. The levels are Temple, Prosperous, Favorable, Neutral and Fallen."
   },
   {
    "ma": "mieu",
@@ -290,9 +290,9 @@
   },
   {
    "ma": "dac",
-   "ten": "Favourable",
+   "ten": "Favorable",
    "bien_the": [
-    "Favourable position",
+    "Favorable position",
     "Favorable position",
     "De position"
    ],
@@ -309,7 +309,7 @@
   },
   {
    "ma": "ham",
-   "ten": "Fallen (dim)",
+   "ten": "Fallen (dimmest)",
    "bien_the": [
     "Fallen position",
     "dim star",
@@ -377,7 +377,7 @@
     "Fame transformation",
     "Ke transformation"
    ],
-   "de_hieu": "The label for 'reputation and learning': in that area you are easily recognised, and helpful people lift you up."
+   "de_hieu": "The label for 'reputation and learning': in that area you are easily recognized, and helpful people lift you up."
   },
   {
    "ma": "hoa_ky",
@@ -395,7 +395,7 @@
    "bien_the": [
     "Xun Void",
     "Xun Kong",
-    "Xun (Void)",
+    "Xun Void",
     "Xun"
    ],
    "de_hieu": "A 'gap' mark placed between two palaces according to your birth year. It weakens the stars inside at first, and they only show clearly later. Difficult stars that meet the Xun Void become less harsh."
@@ -406,7 +406,7 @@
    "bien_the": [
     "Jie Void",
     "Jie Lu",
-    "Jie (Cut-off)"
+    "Jie Void"
    ],
    "de_hieu": "A 'roadblock' mark between two palaces according to the stem of your birth year. It holds things back strongly in the early part of life (usually before age 30)."
   },
@@ -466,7 +466,7 @@
     "ten-year period"
    ],
    "de_hieu": "A 10-year stage of life, each stage tied to one palace. When you read the timing of a chart, always look at the Major Period first.",
-   "vi_du": "A Major Period from 25–34 in the Career Palace: for these ten years, work is the centre of attention."
+   "vi_du": "A Major Period from 25–34 in the Career Palace: for these ten years, work is the center of attention."
   },
   {
    "ma": "tieu_han",
@@ -546,7 +546,7 @@
     "Tai Yang",
     "Sun star"
    ],
-   "de_hieu": "The 'sun' star: giving, warm-hearted, likes to be recognised. Worth watching: takes on other people's work and wears itself out easily."
+   "de_hieu": "The 'sun' star: giving, warm-hearted, likes to be recognized. Worth watching: takes on other people's work and wears itself out easily."
   },
   {
    "ma": "vu_khuc",
@@ -601,7 +601,7 @@
     "Tan Lang",
     "Desire star"
    ],
-   "de_hieu": "The 'many talents, many wants' star: good at socialising, many interests. Worth watching: easily scattered, fond of fun."
+   "de_hieu": "The 'many talents, many wants' star: good at socializing, many interests. Worth watching: easily scattered, fond of fun."
   },
   {
    "ma": "cu_mon",
@@ -610,7 +610,7 @@
     "Ju Men",
     "Great Gate star"
    ],
-   "de_hieu": "The 'speech' star: good at analysis and debate. Worth watching: draws gossip easily, and blunt words can cause offence."
+   "de_hieu": "The 'speech' star: good at analysis and debate. Worth watching: draws gossip easily, and blunt words can cause offense."
   },
   {
    "ma": "thien_tuong",
@@ -754,7 +754,7 @@
     "Ling Xing",
     "Bell Star"
    ],
-   "de_hieu": "A malefic star of 'smouldering fire': frustration held inside, hidden pressure."
+   "de_hieu": "A malefic star of 'smoldering fire': frustration held inside, hidden pressure."
   },
   {
    "ma": "dia_khong",
@@ -806,10 +806,10 @@
   },
   {
    "ma": "thien_hinh",
-   "ten": "Tian Xing (Sky Punishment)",
+   "ten": "Tian Xing (Discipline Star)",
    "bien_the": [
     "Tian Xing",
-    "Sky Punishment"
+    "Discipline Star"
    ],
    "de_hieu": "The 'discipline and law' star: strict, suited to law, the military and medicine; it also points to gossip and disputes."
   },
@@ -842,19 +842,19 @@
   },
   {
    "ma": "dai_hao",
-   "ten": "Da Hao (Great Consumer)",
+   "ten": "Major Drain (Da Hao)",
    "bien_the": [
     "Da Hao",
-    "Great Consumer"
+    "Major Drain (Da Hao)"
    ],
    "de_hieu": "The 'big spending' star: heavy spending, material loss."
   },
   {
    "ma": "tieu_hao",
-   "ten": "Xiao Hao (Small Consumer)",
+   "ten": "Minor Drain (Xiao Hao)",
    "bien_the": [
     "Xiao Hao",
-    "Small Consumer"
+    "Minor Drain (Xiao Hao)"
    ],
    "de_hieu": "The 'small spending' star: petty expenses, things slipping away."
   },
@@ -883,7 +883,7 @@
     "En Guang",
     "Grace Light"
    ],
-   "de_hieu": "The 'favour' star: receiving favours and praise."
+   "de_hieu": "The 'favor' star: receiving favors and praise."
   },
   {
    "ma": "thien_quy",
@@ -967,7 +967,7 @@
     "Zi-Fu-Wu-Xiang",
     "Zi Fu Wu Xiang"
    ],
-   "de_hieu": "A group of 4 'management and stability' stars meeting on the Life Palace: suited to organising, finance and administration."
+   "de_hieu": "A group of 4 'management and stability' stars meeting on the Life Palace: suited to organizing, finance and administration."
   },
   {
    "ma": "sat_pha_tham",
@@ -1179,7 +1179,7 @@
     "Direct Officer",
     "Zheng Guan"
    ],
-   "de_hieu": "Rules and order, the boss, honour; for a woman it also stands for the husband."
+   "de_hieu": "Rules and order, the boss, honor; for a woman it also stands for the husband."
   },
   {
    "ma": "that_sat_battu",
@@ -1230,10 +1230,10 @@
   },
   {
    "ma": "dung_than",
-   "ten": "Useful God (favourable element)",
+   "ten": "Useful God (favorable element)",
    "bien_the": [
     "Useful God",
-    "favourable element",
+    "favorable element",
     "Yong Shen"
    ],
    "de_hieu": "The element 'you need' to balance the chart. The site sets out two ways of finding it (the support-and-restrain method and the climate-adjusting method) and does not choose for you."
@@ -1259,9 +1259,9 @@
   },
   {
    "ma": "hy_than",
-   "ten": "Joy God",
+   "ten": "Favorable Element (Xi Shen)",
    "bien_the": [
-    "Joy God",
+    "Favorable Element (Xi Shen)",
     "Xi Shen",
     "helpful element"
    ],
@@ -1269,11 +1269,11 @@
   },
   {
    "ma": "ky_than",
-   "ten": "Taboo God",
+   "ten": "Unfavorable Element (Ji Shen)",
    "bien_the": [
-    "Taboo God",
+    "Unfavorable Element (Ji Shen)",
     "Ji Shen",
-    "unfavourable element"
+    "unfavorable element"
    ],
    "de_hieu": "An element or factor that works against you, throwing the chart off balance."
   },
@@ -1304,7 +1304,7 @@
     "Symbolic Stars",
     "Shen Sha"
    ],
-   "de_hieu": "The 'minor stars' of BaZi, such as the Heavenly Noble, Peach Blossom and Travelling Horse — side signals, not part of the main reading."
+   "de_hieu": "The 'minor stars' of BaZi, such as the Heavenly Noble, Peach Blossom and Traveling Horse — side signals, not part of the main reading."
   },
   {
    "ma": "thien_at_quy_nhan",
@@ -1318,13 +1318,13 @@
   },
   {
    "ma": "dich_ma",
-   "ten": "Travelling Horse",
+   "ten": "Traveling Horse",
    "bien_the": [
-    "Travelling Horse",
+    "Traveling Horse",
     "Traveling Horse",
     "Yi Ma"
    ],
-   "de_hieu": "The Shen Sha (symbolic star) of movement, moving house and working far away."
+   "de_hieu": "The Shen Sha (symbolic star) of movement, moving and working far away."
   },
   {
    "ma": "duong_nhan",
@@ -1402,7 +1402,7 @@
     "Li Chun",
     "Lichun"
    ],
-   "de_hieu": "The first solar term of the year (around 4 February, early in month 2 of the solar calendar). BaZi and Feng Shui change year at the Start of Spring, not at Lunar New Year (Tet)."
+   "de_hieu": "The first solar term of the year (around February 4, early in month 2 of the solar calendar). BaZi and Feng Shui change year at the Start of Spring, not at Lunar New Year (Tet)."
   },
   {
    "ma": "cung_thong_bao_giam",
@@ -1480,9 +1480,9 @@
   },
   {
    "ma": "que_bien",
-   "ten": "changed hexagram",
+   "ten": "resulting hexagram",
    "bien_the": [
-    "changed hexagram",
+    "resulting hexagram",
     "resulting hexagram",
     "transformed hexagram"
    ],
@@ -1528,10 +1528,10 @@
   },
   {
    "ma": "quai_tu",
-   "ten": "Judgement",
+   "ten": "Judgment",
    "bien_the": [
     "Judgment",
-    "Judgement",
+    "Judgment",
     "hexagram statement"
    ],
    "de_hieu": "The ancient words on the whole hexagram, e.g. 'origin, success, benefit, steadfastness' for Qian."
@@ -1547,13 +1547,13 @@
   },
   {
    "ma": "thoan_truyen",
-   "ten": "Commentary on the Judgement (Tuan Zhuan)",
+   "ten": "Commentary on the Judgment (Tuan Zhuan)",
    "bien_the": [
     "Tuan Zhuan",
-    "Commentary on the Judgement",
+    "Commentary on the Judgment",
     "Commentary on the Judgment"
    ],
-   "de_hieu": "The part of the Ten Wings (the commentaries of the Confucian school) that explains the Judgement."
+   "de_hieu": "The part of the Ten Wings (the commentaries of the Confucian school) that explains the Judgment."
   },
   {
    "ma": "dai_tuong",
@@ -1599,7 +1599,7 @@
     "good fortune",
     "auspicious"
    ],
-   "de_hieu": "Good and favourable — the matter is on the right track if you keep doing it this way."
+   "de_hieu": "Good and favorable — the matter is on the right track if you keep doing it this way."
   },
   {
    "ma": "hung",
@@ -1678,9 +1678,9 @@
   },
   {
    "ma": "dung_than_luc_hao",
-   "ten": "Use God line",
+   "ten": "Significator Line (Yong Shen)",
    "bien_the": [
-    "Use God line",
+    "Significator Line (Yong Shen)",
     "Yong Shen line"
    ],
    "de_hieu": "The line that stands for what you are asking about — for money look at Wealth, for work look at Officer Ghost, for papers look at Parents."
@@ -1731,7 +1731,7 @@
     "East Four Life group",
     "East-group house"
    ],
-   "de_hieu": "The group whose Kua number falls on Kan, Li, Zhen or Xun — suited to the North, South, East and South-East directions."
+   "de_hieu": "The group whose Kua number falls on Kan, Li, Zhen or Xun — suited to the North, South, East and Southeast directions."
   },
   {
    "ma": "tay_tu_menh",
@@ -1741,7 +1741,7 @@
     "West Four Life group",
     "West-group house"
    ],
-   "de_hieu": "The group whose Kua number falls on Qian, Kun, Gen or Dui — suited to North-West, South-West, North-East and West."
+   "de_hieu": "The group whose Kua number falls on Qian, Kun, Gen or Dui — suited to Northwest, Southwest, Northeast and West."
   },
   {
    "ma": "bat_trach",
@@ -1892,7 +1892,7 @@
     "9 Purple",
     "5 Yellow"
    ],
-   "de_hieu": "The nine 'stars' numbered 1–9 in Xuan Kong, each with its own colour and nature (e.g. 1 White, 5 Yellow, 9 Purple)."
+   "de_hieu": "The nine 'stars' numbered 1–9 in Xuan Kong, each with its own color and nature (e.g. 1 White, 5 Yellow, 9 Purple)."
   },
   {
    "ma": "van_tinh",
@@ -1929,7 +1929,7 @@
     "standard chart",
     "Xia Gua chart"
    ],
-   "de_hieu": "The usual way of setting up a Xuan Kong chart, when the house sits exactly in the centre of one mountain."
+   "de_hieu": "The usual way of setting up a Xuan Kong chart, when the house sits exactly in the center of one mountain."
   },
   {
    "ma": "the_quai",
@@ -1939,7 +1939,7 @@
     "replacement stars",
     "Ti Gua"
    ],
-   "de_hieu": "The chart used when the house is more than 3° off the centre of a mountain (a mixed facing): the middle number is swapped for a 'replacement star' by the traditional formula."
+   "de_hieu": "The chart used when the house is more than 3° off the center of a mountain (a mixed facing): the middle number is swapped for a 'replacement star' by the traditional formula."
   },
   {
    "ma": "vuong_son_vuong_huong",
@@ -2003,7 +2003,7 @@
     "yearly flying stars",
     "annual star"
    ],
-   "de_hieu": "The year's numbers flying into the squares — in 2026, star number 1 (White) sits in the centre. The year changes at the Start of Spring."
+   "de_hieu": "The year's numbers flying into the squares — in 2026, star number 1 (White) sits in the center. The year changes at the Start of Spring."
   },
   {
    "ma": "khong_vong_phong_thuy",

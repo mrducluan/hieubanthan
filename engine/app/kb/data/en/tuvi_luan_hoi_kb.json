@@ -1,0 +1,1171 @@
+{
+  "_trang_thai": "bien_tap",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
+  "_nguon": "LH-1 (2026-11-17): the 'Questions answered' layer of the Zi Wei life reading (English overlay). Rewritten by the editors from how the Zi Wei Dou Shu Quan Shu (book 3) and the Vietnamese Southern school read the Spouse, Parents, Children, Siblings, Friends, Travel, Career and Wealth palaces; folk customs follow Vietnamese oral tradition. Draft, awaiting expert review.",
+  "ghi_chu_dan_gian": "These are folk customs, not part of the chart calculation. Whether to follow them is up to your family. You don't need to buy anything, and they don't replace the practical steps above.",
+  "ghi_chu_thang": "This is the pattern of your chart as the old masters read it, not something already decided. People with the same pattern who see it coming and change their habits often end up on a different road.",
+  "vai": {
+    "phoi_ngau": {
+      "ten": "Your spouse",
+      "ten_nam": "Your wife",
+      "ten_nu": "Your husband",
+      "goi": "your partner"
+    },
+    "cha_me": {
+      "ten": "Your parents",
+      "goi": "your parents"
+    },
+    "con": {
+      "ten": "Children",
+      "goi": "your children"
+    },
+    "anh_em": {
+      "ten": "Siblings",
+      "goi": "your siblings"
+    },
+    "sep": {
+      "ten": "Boss and superiors",
+      "goi": "your boss"
+    },
+    "ban_be": {
+      "ten": "Friends and coworkers",
+      "goi": "friends and coworkers"
+    },
+    "nguoi_ngoai": {
+      "ten": "People in the wider world",
+      "goi": "people outside your circle"
+    }
+  },
+  "chan_dung_mau": {
+    "ro": "{vai}: usually {kieu}.",
+    "ham": "{vai}: usually {kieu}. Under stress, they can turn {ham}.",
+    "them": "With a streak of being {ngan}.",
+    "muon": "With {goi}, the picture isn't clear-cut and shifts from one stage of life to the next; most often they come across as {kieu}.",
+    "khong": "No single trait stands out: {goi} can change with circumstances, so deal with them stage by stage.",
+    "sep_ro": "The bosses you tend to get at work are usually {kieu}.",
+    "sep_ham": "The bosses you tend to get at work are usually {kieu}; when work gets tense, they can turn {ham}.",
+    "sep_muon": "Your type of boss isn't fixed and changes from job to job; the most common type is {kieu}.",
+    "sep_khong": "No one type of boss stands out: each workplace brings a different kind, so watch for the first few months before settling on how you work with them.",
+    "song_muon": "Read {goi} stage by stage before deciding how to treat them; don't box them into one type.",
+    "kieu_con": "Your children tend to be {ngan}.",
+    "kieu_anh_em": "Your siblings tend to be {ngan}.",
+    "kieu_ban_be": "The friends and coworkers who stay with you for the long run are usually {kieu}.",
+    "kieu_nguoi_ngoai": "The outsiders you get along with best are usually {kieu}.",
+    "kieu_ham": "Under stress, they can turn {ham}.",
+    "kieu_muon": "The kind of people in this part of your life isn't fixed; it changes from one stage to the next."
+  },
+  "sao_nguoi": {
+    "Tử Vi": {
+      "kieu": "commanding, someone who likes to call the shots and cares a lot about face",
+      "ngan": "commanding and decisive",
+      "ham": "domineering and hard to give feedback to",
+      "song": "Let them make the main call on big things. If you have feedback, give it in private, not in front of others.",
+      "sep": {
+        "kieu": "people with authority who like making the big decisions and want their role respected",
+        "song": "Keep reports short and go through the proper channels. If you disagree, say so one-on-one, not in front of a group."
+      }
+    },
+    "Thiên Cơ": {
+      "kieu": "quick-witted, a planner who thinks ahead and worries about what could go wrong",
+      "ngan": "quick-witted and forward-looking",
+      "ham": "anxious and quick to change their minds",
+      "song": "Share plans early and give them time to think it over; don't push for an answer on the spot.",
+      "sep": {
+        "kieu": "strategists who are good at working out the angles and change plans when new information comes in",
+        "song": "Send your proposal with numbers early, and have a plan B ready, because they often change their minds."
+      }
+    },
+    "Thái Dương": {
+      "kieu": "warm, straightforward, and always pitching in for the group",
+      "ngan": "warm and direct",
+      "ham": "short-tempered and more caught up in outside affairs than in home",
+      "song": "Thank them out loud for what they do, and when you need their help, set a specific time.",
+      "sep": {
+        "kieu": "straight shooters who work in the open and value people willing to take things on",
+        "song": "Take on work clearly and report progress regularly; do it well and they'll name you in front of the team."
+      }
+    },
+    "Vũ Khúc": {
+      "kieu": "tough, practical, good with money, but short on sweet words",
+      "ngan": "practical and tough",
+      "ham": "cold and stubborn",
+      "song": "Talk to them in concrete tasks and numbers. Don't wait for flowery words; look at what they do.",
+      "sep": {
+        "kieu": "results-and-numbers people of few words who don't like beating around the bush",
+        "song": "Talk in numbers and deadlines, and deliver exactly what you promised."
+      }
+    },
+    "Thiên Đồng": {
+      "kieu": "gentle, easygoing, and fond of a quiet life",
+      "ngan": "gentle and peace-loving",
+      "ham": "quick to dodge hard tasks and lean on others",
+      "song": "Give clear tasks and gentle reminders; don't raise your voice, because they shut down easily.",
+      "sep": {
+        "kieu": "easygoing managers who avoid conflict and let things drift along with the group",
+        "song": "Make proposals and track deadlines yourself; don't wait for them to push you."
+      }
+    },
+    "Liêm Trinh": {
+      "kieu": "sharp, principled, proud, and magnetic",
+      "ngan": "sharp and proud",
+      "ham": "hot-tempered, jealous, and quick to escalate",
+      "song": "Keep your promises and be clear about everything; never joke too far about their pride.",
+      "sep": {
+        "kieu": "sticklers for rules who keep tight control and remember mistakes for a long time",
+        "song": "Follow the process. If something goes wrong, report it early along with a fix; don't hide it."
+      }
+    },
+    "Thiên Phủ": {
+      "kieu": "mature, generous, good at holding on to what they have, and fond of stability",
+      "ngan": "mature and careful with resources",
+      "ham": "set in their ways and guarded",
+      "song": "Talk big things over with them first; respect the old ways, and if you want change, make it one step at a time.",
+      "sep": {
+        "kieu": "calm, steady hands who keep things stable and cover for their own people",
+        "song": "Do your part solidly and don't push risk up to them; in return, they'll keep a place for you for a long time."
+      }
+    },
+    "Thái Âm": {
+      "kieu": "gentle, perceptive, private, and devoted to home",
+      "ngan": "gentle and private",
+      "ham": "moody, brooding, and quiet about what hurts",
+      "song": "Check in on them regularly instead of waiting for them to speak up, and notice the small things they do.",
+      "sep": {
+        "kieu": "discreet, observant people who pay attention to details and manners",
+        "song": "Be careful with wording and paperwork, and give them feedback gently and in private."
+      }
+    },
+    "Tham Lang": {
+      "kieu": "lively, multi-talented, and widely connected",
+      "ngan": "lively and well connected",
+      "ham": "pleasure-seeking and easily carried away",
+      "song": "Set clear boundaries from the start. You'll get closer to them at fun, social occasions than over dry business talk.",
+      "sep": {
+        "kieu": "ambitious, socially skilled people who like quick, capable workers",
+        "song": "Show them results fast, and agree on what's in it for you clearly from the start."
+      }
+    },
+    "Cự Môn": {
+      "kieu": "articulate, sharp in argument, and quick to look closely at everything",
+      "ngan": "articulate and probing",
+      "ham": "argumentative, suspicious, and cutting with words",
+      "song": "Argue about the issue, not the person; when things get heated, write it down instead of saying it.",
+      "sep": {
+        "kieu": "nitpickers who grill you with questions and are good at arguing",
+        "song": "Prepare carefully before you present, and put important decisions in writing."
+      }
+    },
+    "Thiên Tướng": {
+      "kieu": "considerate, fair-minded, helpful, and neat",
+      "ngan": "considerate and fair",
+      "ham": "too eager to please and indecisive",
+      "song": "Make decisions together with them; don't put them in the middle between two sides.",
+      "sep": {
+        "kieu": "fair-minded people who care about appearances and like everyone in the right role doing the right job",
+        "song": "Help them save face in front of outsiders, and when you ask for something, explain why."
+      }
+    },
+    "Thiên Lương": {
+      "kieu": "calm, protective, and fond of giving advice",
+      "ngan": "calm and protective",
+      "ham": "preachy and perfectionistic",
+      "song": "Hear their advice all the way through before giving your view; asking for their advice is the easiest way to get close.",
+      "sep": {
+        "kieu": "older or protective types who like to teach",
+        "song": "Ask their opinion before tackling something hard; listen all the way through, then lay out your approach."
+      }
+    },
+    "Thất Sát": {
+      "kieu": "fierce, independent, and able to carry heavy loads",
+      "ngan": "fierce and independent",
+      "ham": "hot-headed, rigid, and unwilling to give ground",
+      "song": "Give them room. Don't confront them while they're angry; wait until they cool down, then talk.",
+      "sep": {
+        "kieu": "fast deciders with high demands who get angry when work is slow",
+        "song": "Answer briefly and move fast; if something isn't done, tell them before the deadline instead of waiting to be asked."
+      }
+    },
+    "Phá Quân": {
+      "kieu": "willing to throw out the old, fond of change, and hard to predict",
+      "ngan": "fond of change",
+      "ham": "impulsive and loose with money",
+      "song": "Talk money and big changes over with them beforehand, and don't expect them to sit still.",
+      "sep": {
+        "kieu": "people who like to shake things up, break old routines, and often reshuffle people and jobs",
+        "song": "Be ready to change how you work, and keep a skill of your own so you can't easily be replaced."
+      }
+    }
+  },
+  "tac_dong": {
+    "ban_voi_ho": {
+      "Lộc": "You tend to bring good things to {goi}: money, opportunities, or happiness often flow from you to them.",
+      "Quyền": "You tend to make decisions for {goi} and set high expectations; they get things done thanks to you, but can also feel pushed.",
+      "Khoa": "You tend to speak up for {goi}, protect their reputation, and show them the way.",
+      "Kỵ": "You worry about {goi} so much that it can turn into holding on too tight; your concern itself can feel like pressure to them."
+    },
+    "ho_voi_ban": {
+      "Lộc": "{Goi} will often bring good things your way; with them around, things go easier for you.",
+      "Quyền": "{Goi} will often have a strong say in your life, pushing you to act and decide.",
+      "Khoa": "{Goi} can raise your standing and show you the way; ask their opinion when you're unsure.",
+      "Kỵ": "{Goi} can weigh heavily on your heart; many of your decisions get pulled along by their situation."
+    },
+    "khong": "No particular line of influence stands out between you and {goi}; you affect each other in the usual way.",
+    "sep_viec": {
+      "Lộc": "Your superiors tend to bring good assignments and opportunities your way.",
+      "Quyền": "Your superiors tend to give you heavy work along with the authority to do it; it's pressure, but it builds your skills.",
+      "Khoa": "Your superiors tend to speak well of you and vouch for your work.",
+      "Kỵ": "Your work tends to get closely scrutinized or held up by those above you; keep everything on paper.",
+      "ban_Lộc": "Your work usually brings gains to your superiors, so they tend to want to keep you.",
+      "ban_Quyền": "You often end up carrying the hard parts of the job for your superiors.",
+      "ban_Khoa": "Your work helps your superiors look good.",
+      "ban_Kỵ": "You can take on so much of your superiors' work that it becomes too much; say clearly where your limits are."
+    }
+  },
+  "sao_nghe": {
+    "Tử Vi": {
+      "viec": "being in charge: running things and carrying the final responsibility",
+      "nganh": [
+        "management and administration",
+        "public administration",
+        "large organizations and corporations"
+      ]
+    },
+    "Thiên Cơ": {
+      "viec": "work that takes calculating, planning, and finding a way around problems",
+      "nganh": [
+        "analysis and planning",
+        "technology and engineering",
+        "consulting and education"
+      ]
+    },
+    "Thái Dương": {
+      "viec": "work in front of many people, looking after shared affairs",
+      "nganh": [
+        "teaching and media",
+        "public service and community organizations",
+        "healthcare and diplomacy"
+      ]
+    },
+    "Vũ Khúc": {
+      "viec": "work tied to money that calls for firm decisions",
+      "nganh": [
+        "finance, accounting, and banking",
+        "business",
+        "mechanical and engineering work"
+      ]
+    },
+    "Thiên Đồng": {
+      "viec": "caring for people in a stable setting",
+      "nganh": [
+        "service and customer care",
+        "early childhood education",
+        "food and travel"
+      ]
+    },
+    "Liêm Trinh": {
+      "viec": "work that needs rules, discipline, and a sharp eye",
+      "nganh": [
+        "law and inspection",
+        "electrical and electronics work",
+        "design and performance"
+      ]
+    },
+    "Thiên Phủ": {
+      "viec": "keeping and growing what's already there",
+      "nganh": [
+        "asset and treasury management",
+        "banking and real estate",
+        "administration and operations"
+      ]
+    },
+    "Thái Âm": {
+      "viec": "careful work that takes finesse and patience",
+      "nganh": [
+        "finance and real estate",
+        "beauty, the arts, and writing",
+        "caregiving and nursing"
+      ]
+    },
+    "Tham Lang": {
+      "viec": "work that takes networking, persuasion, and a range of talents",
+      "nganh": [
+        "business and sales",
+        "entertainment and public relations",
+        "food and beauty"
+      ]
+    },
+    "Cự Môn": {
+      "viec": "work that runs on words and argument",
+      "nganh": [
+        "law and consulting",
+        "teaching and training",
+        "sales, media, and research"
+      ]
+    },
+    "Thiên Tướng": {
+      "viec": "assisting, coordinating, and keeping things in good order",
+      "nganh": [
+        "human resources and administration",
+        "legal affairs and secretarial work",
+        "customer service and fashion"
+      ]
+    },
+    "Thiên Lương": {
+      "viec": "protecting, healing, and guiding others",
+      "nganh": [
+        "medicine and pharmacy",
+        "education and social work",
+        "insurance, consulting, and oversight"
+      ]
+    },
+    "Thất Sát": {
+      "viec": "hard work that calls for quick decisions under pressure",
+      "nganh": [
+        "the military and police",
+        "heavy engineering and project management",
+        "startups"
+      ]
+    },
+    "Phá Quân": {
+      "viec": "breaking new ground, renewing things, and clearing out the old",
+      "nganh": [
+        "startups and new businesses",
+        "transportation and import-export",
+        "construction and creative work"
+      ]
+    }
+  },
+  "hanh_nganh": {
+    "Mộc": "education, publishing, wood and paper, farming and forestry, fashion, medicinal herbs",
+    "Hoả": "power and energy, technology, media, food service, beauty",
+    "Thổ": "real estate, construction, farm products, warehousing and logistics, administration",
+    "Kim": "finance and banking, mechanical work, jewelry, law, machinery",
+    "Thuỷ": "trade, transportation, travel, seafood and fisheries, services, consulting"
+  },
+  "nghe_mau": {
+    "tl": "You're best suited to {viec}. The closest fields: {nganh}.",
+    "tl_muon": "Your calling doesn't show clearly at first; it often takes a change or two before you find the right fit. The closest match is {viec}; fields worth trying: {nganh}.",
+    "tl_khong": "Your chart doesn't lean strongly toward one line of work: you can do many things, and which one suits you depends on the first environment you step into.",
+    "them_menh": "As a person, you're also suited to {viec}, so work that combines both is the best fit.",
+    "hanh": "Looking at the Five Elements across the self, career, and money parts of your chart, {hanh} fields ({nganh}) stand out most for you."
+  },
+  "tin_hieu": {
+    "tinh_cam": {
+      "loc": {
+        "y": "things tend to improve after marriage; your partner brings good fortune",
+        "lam": "Discuss and decide money and home matters together; this luck only turns into real savings when you both pitch in."
+      },
+      "quyen": {
+        "y": "one person in the home holds most of the decisions",
+        "lam": "Agree on who decides what: each person decides their own area, and shared things get talked over first."
+      },
+      "khoa": {
+        "y": "you protect each other's dignity, so it's easy to talk things through after a problem",
+        "lam": "Keep saying \"thank you\" and \"I'm sorry\" out loud; that's the capital you two share."
+      },
+      "cat": {
+        "y": "there are people rooting for you, and both families help",
+        "lam": "Stay on good terms with both families; when things are tense between you, a word from an elder often gets you through."
+      },
+      "sang": {
+        "y": "your partner has clear strengths you can lean on",
+        "lam": "Tell your partner what you value in them; people who feel appreciated do even better at it."
+      },
+      "ky": {
+        "y": "a lot of worry, and misunderstandings from things left unsaid",
+        "lam": "Set aside one evening a week to talk, phones away; when you're upset, agree to talk it over again within a day."
+      },
+      "sat": {
+        "y": "sudden flare-ups and harsh words come between you",
+        "lam": "Make it a rule: no big decisions and no final words while you're angry; sleep on it first."
+      },
+      "ham": {
+        "y": "your partner can go off course under pressure",
+        "lam": "When your partner is stressed, step back and talk later; criticize the action, not the person."
+      },
+      "cham": {
+        "y": "love comes late, and the early stretch is often rocky",
+        "lam": "Don't marry just because of your age. Date long enough to see how your partner handles one real fight and one tight money stretch."
+      },
+      "co_qua": {
+        "y": "you can feel lonely even when you're with someone",
+        "lam": "Keep one thing you do together regularly, even something small like dinner; don't let each of you drift into your own world."
+      },
+      "dao": {
+        "y": "you're attractive, and many people notice you",
+        "lam": "Set clear boundaries with others from the start: if you couldn't tell your partner about it, don't do it."
+      }
+    },
+    "su_nghiep": {
+      "loc": {
+        "y": "work comes looking for you, and what you do pays",
+        "lam": "When the chance comes, take on work a little harder than you think you can handle; your career luck comes from saying yes."
+      },
+      "quyen": {
+        "y": "you get to make the calls and are easily put in charge",
+        "lam": "When you take a job, get your authority spelled out in writing; you do much better when you have real say."
+      },
+      "khoa": {
+        "y": "you have a good name in your field, and people tend to believe you",
+        "lam": "Write, teach, or share what you're good at; your reputation is what brings work to you."
+      },
+      "cat": {
+        "y": "people lift you up and show you the ropes",
+        "lam": "Find someone further along to ask for advice regularly; don't be shy about asking for help."
+      },
+      "sang": {
+        "y": "your career strengths get to show clearly",
+        "lam": "Pick a job that lets you use your strengths every day, even if the starting pay is a little lower."
+      },
+      "ky": {
+        "y": "work weighs on you, and you tend to bring it home",
+        "lam": "Each day, pick three things that must get done, then stop; write down any work worries before you leave your desk."
+      },
+      "sat": {
+        "y": "frequent rush jobs, clashes, or plans changed midstream",
+        "lam": "Always keep a third of your time as a buffer; after a clash, follow up with a message that spells out the work."
+      },
+      "ham": {
+        "y": "under pressure, you can drift away from what you do best",
+        "lam": "When things get tense, slow down a beat and ask someone outside the situation before you decide."
+      },
+      "cham": {
+        "y": "your career comes together late, after a few changes of direction",
+        "lam": "Don't compare your career timeline with other people's; every time you change jobs, keep one skill you can take with you."
+      },
+      "co_qua": {
+        "y": "you often have to carry the work alone",
+        "lam": "Hand off tasks and report progress on your own initiative; don't wait until you're worn out to speak up."
+      },
+      "ma": {
+        "y": "you suit work that involves travel and changing places",
+        "lam": "Don't turn down business trips or projects in other places; your opportunities often lie outside your usual seat."
+      }
+    },
+    "tien_bac": {
+      "loc": {
+        "y": "income tends to find its way to you",
+        "lam": "Every time extra money comes in, move a fixed share right away into an account you don't touch."
+      },
+      "quyen": {
+        "y": "you get to decide about your own money",
+        "lam": "Keep your own books; don't hand them all over to someone else, however much you trust them."
+      },
+      "khoa": {
+        "y": "money comes from your reputation and expertise",
+        "lam": "Keep your word on even small amounts; your reputation is your main earning capital."
+      },
+      "cat": {
+        "y": "people help you and point you to business leads",
+        "lam": "Remember who helped you and share with them; your deals come through people."
+      },
+      "sang": {
+        "y": "the way you earn matches your strengths",
+        "lam": "Put your effort into the one way of earning you're best at before adding others."
+      },
+      "ky": {
+        "y": "you worry about money and can make decisions out of fear of running short",
+        "lam": "Keep a real monthly income-and-spending sheet; let the numbers take the place of worry."
+      },
+      "sat": {
+        "y": "money comes and goes unevenly and leaks out through haste or doing favors",
+        "lam": "For anything bigger than a month's pay, wait three days before spending; if you lend money, put it in writing."
+      },
+      "ham": {
+        "y": "when money is tight, you can pick ways of earning that don't suit you",
+        "lam": "When you're short on money, ask someone who knows before taking an unfamiliar deal; skip anything promising unusually high returns."
+      },
+      "cham": {
+        "y": "money comes late and builds up step by step",
+        "lam": "Save a little every month, even if it's small; your wealth comes from long saving, not quick wins."
+      },
+      "co_qua": {
+        "y": "you often have to handle money on your own",
+        "lam": "Build an emergency fund covering six months of expenses before planning anything big."
+      }
+    },
+    "gia_dinh": {
+      "loc": {
+        "y": "family members bring good things your way",
+        "lam": "Keep up family get-togethers and shared meals; your family's blessing is that you can still sit down together."
+      },
+      "quyen": {
+        "y": "someone at home has a strong voice",
+        "lam": "Talk family matters over together before deciding; don't let one person carry every decision."
+      },
+      "khoa": {
+        "y": "the family has good ways, and there's someone to ask",
+        "lam": "For big decisions, ask the elders in the family first; they give you angles you don't have."
+      },
+      "cat": {
+        "y": "family members help each other when it counts",
+        "lam": "Ask for help early when you need it, and be there when family needs you."
+      },
+      "sang": {
+        "y": "family members have clear strengths you can rely on",
+        "lam": "Say out loud what you appreciate about your family; good things that get said tend to stay."
+      },
+      "ky": {
+        "y": "family matters weigh on your heart",
+        "lam": "Split up chores and caregiving clearly; do your share fully and don't take on the rest."
+      },
+      "sat": {
+        "y": "voices get raised easily at home, and sudden problems come up",
+        "lam": "Put money matters with family in writing too; when voices rise, stop and pick it up again the next day."
+      },
+      "ham": {
+        "y": "family members can go off course under pressure",
+        "lam": "When a family member is stressed, don't argue logic; wait for things to cool down, then talk about concrete steps."
+      },
+      "cham": {
+        "y": "closeness with family comes late, or you live apart",
+        "lam": "If you live far away, call home on a set schedule; seeing each other rarely but regularly still keeps things warm."
+      },
+      "co_qua": {
+        "y": "you can feel alone even surrounded by family",
+        "lam": "Pick one person in the family you can be fully honest with; don't carry everything yourself."
+      }
+    },
+    "quan_he": {
+      "loc": {
+        "y": "out in the world, good things come easily and people bring you leads",
+        "lam": "Get out and meet people often; your work often comes through new acquaintances."
+      },
+      "quyen": {
+        "y": "you have a voice out in the world",
+        "lam": "Take the lead role in groups; when you lead, the group moves faster."
+      },
+      "khoa": {
+        "y": "outsiders think well of you",
+        "lam": "Keep small promises to people outside your circle; a good name goes ahead of you and opens doors."
+      },
+      "cat": {
+        "y": "you have good friends and people who help at the right time",
+        "lam": "Stay in regular touch with a few of your best people, and help them back when they need it."
+      },
+      "sang": {
+        "y": "the people around you are capable",
+        "lam": "Work with people who are better than you at something; you learn fast from them."
+      },
+      "ky": {
+        "y": "friends' and outsiders' problems easily weigh on you",
+        "lam": "Help within your means, and be clear about money with friends from the start."
+      },
+      "sat": {
+        "y": "clashes and sharp exchanges out in the world",
+        "lam": "Put joint work into written agreements; when someone provokes you, don't answer right away."
+      },
+      "ham": {
+        "y": "people around you can change once their interests are at stake",
+        "lam": "Test people on small things before trusting them with big ones."
+      },
+      "cham": {
+        "y": "lasting friendships come late, and early circles tend to break up",
+        "lam": "When a group breaks up, keep the one or two best people; they often turn out to be the ones who help you later."
+      },
+      "co_qua": {
+        "y": "few close friends; you tend to manage on your own",
+        "lam": "Choose a few friends but see them regularly; one small group with shared interests is enough."
+      },
+      "ma": {
+        "y": "you do well traveling and changing surroundings",
+        "lam": "If an opportunity comes up somewhere else, give it a try; new places suit you better than staying put."
+      }
+    }
+  },
+  "mac_dinh": {
+    "phat_huy": {
+      "tinh_cam": "Keep the habit you already have: one evening a week just for the two of you.",
+      "su_nghiep": "Pick one core skill and go deeper every year; your career grows through steady build-up.",
+      "tien_bac": "Keep one main way of earning steady before adding side income.",
+      "gia_dinh": "Keep up shared meals and regular get-togethers; home stays peaceful because you can still sit down together.",
+      "quan_he": "Look after a few long-standing relationships well rather than knowing lots of people."
+    },
+    "can_sua": {
+      "tinh_cam": "Nothing major stands in the way; just don't take the calm for granted.",
+      "su_nghiep": "Nothing major stands in the way; just don't sit too long in one position.",
+      "tien_bac": "Nothing major stands in the way; just don't get careless when money comes easily.",
+      "gia_dinh": "Nothing major stands in the way; just be there for the family's important occasions.",
+      "quan_he": "Nothing major stands in the way; just don't trust new acquaintances too quickly."
+    }
+  },
+  "canh_bao": {
+    "nam": "In {nam}, go slow on {mang}; if you can, move big decisions in this area to another year.",
+    "nam_thuan": "In {nam}, the timing favors {mang}; get what needs doing in this area done then.",
+    "hai_lan_do": "Your marriage pattern is prone to falling apart the first time: avoid marrying young, marrying in a hurry, or marrying because of family pressure.",
+    "muon_moi_ben": "With this chart, avoid marrying before the two of you have been through one hard time together.",
+    "phia_ban": "You attract the opposite sex: times when you and your spouse are apart or angry with each other are when you're most likely to slip.",
+    "phia_nguoi_ay": "Your partner attracts the opposite sex: avoid long stretches apart, living separate lives in separate places.",
+    "ca_hai": "You both attract outsiders: this marriage needs clear agreements on boundaries from the very start.",
+    "giu_kem": "Your money tends to go out faster than it comes in: avoid borrowing in your name for others, co-signing loans, and anything promising high returns.",
+    "can_giay_to": "Doing business with others without paperwork is where you can easily lose both the money and the friendship.",
+    "thi_phi": "Out in the world you easily run into gossip: avoid talking about people who aren't there, and never sign on someone else's behalf.",
+    "nen_o_gan": "Building a life far from home is harder for you than staying close: if you do go, have emergency savings and a way back.",
+    "it_duyen_gan": "Living with your parents long-term tends to cause friction: living nearby but in your own home usually goes more smoothly."
+  },
+  "dan_gian": {
+    "tinh_cam": [
+      {
+        "ma": "truoc_cuoi",
+        "loi": "Before a wedding, many families compare the couple's ages, choose an auspicious date, and avoid the bride's Kim Lau year."
+      },
+      {
+        "ma": "cuoi_muon",
+        "loi": "For people whose love comes late, grandparents often advise marrying after 28 or 30 so the marriage lasts."
+      },
+      {
+        "ma": "hai_le",
+        "loi": "Some places keep a custom of holding the wedding twice with the same person, a small ceremony first and the main one later, so the 'two marriages' pattern is fulfilled."
+      },
+      {
+        "ma": "cau_duyen",
+        "loi": "Many people visit a temple or pagoda early in the year to pray for a good match; treat it as a chance to remind yourself to stay open."
+      }
+    ],
+    "gia_dinh": [
+      {
+        "ma": "gio_chap",
+        "loi": "Death anniversaries and Lunar New Year bring the whole family together; many families take turns hosting the anniversaries each year so no one carries it alone."
+      },
+      {
+        "ma": "ban_khoan",
+        "loi": "When a child is hard to raise and often sick, many families hold a ceremony to 'entrust' the child to a pagoda until age twelve, or ask someone with a 'lucky touch' to be the child's godparent."
+      },
+      {
+        "ma": "cha_me_nuoi",
+        "loi": "When a child doesn't do well living close to the parents, folk custom has the child take adoptive godparents, or call the parents 'uncle' and 'aunt' instead."
+      }
+    ],
+    "su_nghiep": [
+      {
+        "ma": "ngay_tot",
+        "loi": "For starting a new job, opening a business, or signing a big deal, many people choose an auspicious day and a good hour."
+      },
+      {
+        "ma": "ban_lam_viec",
+        "loi": "Set your desk facing one of the four directions that suit your birth year."
+      },
+      {
+        "ma": "gio_to",
+        "loi": "People who stay in one trade for many years often mark the yearly day honoring the trade's founder, as a time to look back on their skills."
+      }
+    ],
+    "tien_bac": [
+      {
+        "ma": "than_tai",
+        "loi": "Shopkeepers keep the custom of honoring the God of Wealth on the 10th day of the first lunar month and burning incense on the 1st and 15th of each lunar month."
+      },
+      {
+        "ma": "xong_dat",
+        "loi": "At the start of the year, choose someone whose age suits the household to be the first visitor (xong dat) and the first customer."
+      },
+      {
+        "ma": "dang_sao",
+        "loi": "In your own zodiac year or a difficult year, folk custom avoids lending money and starting big ventures; many families hold a star-offering ceremony (dang sao) early in the year."
+      }
+    ],
+    "quan_he": [
+      {
+        "ma": "xuat_hanh",
+        "loi": "Before a long trip, many people choose a day and hour to set out; on the first outing of the new year, they head toward the directions of the Joy God and the Wealth God."
+      },
+      {
+        "ma": "cau_an",
+        "loi": "When gossip comes up, the old saying goes that one moment of patience brings nine of peace, and many people visit a temple early in the year to pray for peace of mind."
+      }
+    ]
+  },
+  "cau": {
+    "tinh_cam": [
+      {
+        "ma": "hanh_phuc",
+        "cau": "Will my marriage be happy?"
+      },
+      {
+        "ma": "nguoi_ay",
+        "cau": "What is my spouse like?"
+      },
+      {
+        "ma": "ben",
+        "cau": "Will I have one marriage for life, or is it likely to fall apart in divorce?"
+      },
+      {
+        "ma": "nguoi_thu_ba",
+        "cau": "Is there a risk of an affair or a third person?"
+      },
+      {
+        "ma": "som_muon",
+        "cau": "Will my love life be rocky, and should I marry early or late?"
+      }
+    ],
+    "gia_dinh": [
+      {
+        "ma": "cha_me",
+        "cau": "Am I close to my parents, and what should I watch out for?"
+      },
+      {
+        "ma": "con_cai",
+        "cau": "What does my chart say about children?"
+      },
+      {
+        "ma": "anh_em",
+        "cau": "Can my siblings and I count on each other?"
+      },
+      {
+        "ma": "tac_dong_nha",
+        "cau": "How do I affect the people in my family?"
+      }
+    ],
+    "su_nghiep": [
+      {
+        "ma": "nghe_hop",
+        "cau": "What kind of work suits me?"
+      },
+      {
+        "ma": "chu_hay_cong",
+        "cau": "Should I be my own boss or work for someone else?"
+      },
+      {
+        "ma": "trai_nghe",
+        "cau": "What if I work outside my field?"
+      },
+      {
+        "ma": "hoc_hanh",
+        "cau": "How will I do with school and degrees?"
+      },
+      {
+        "ma": "sep",
+        "cau": "What are my bosses like, and what kind of boss suits me?"
+      },
+      {
+        "ma": "dong_nghiep",
+        "cau": "How do I get along with coworkers and the people under me?"
+      },
+      {
+        "ma": "di_xa",
+        "cau": "Should I work far from home or change my surroundings?"
+      },
+      {
+        "ma": "trac_tro",
+        "cau": "Will my work hit any setbacks, and when?"
+      }
+    ],
+    "tien_bac": [
+      {
+        "ma": "kiem_bang_gi",
+        "cau": "What's the best way for me to make money?"
+      },
+      {
+        "ma": "giu_tien",
+        "cau": "Can I hold on to money?"
+      },
+      {
+        "ma": "cong_danh",
+        "cau": "How will I do with status and position?"
+      },
+      {
+        "ma": "kinh_doanh",
+        "cau": "Should I run a business or work for a salary?"
+      },
+      {
+        "ma": "giai_doan_kha",
+        "cau": "Which period of my life is best for money?"
+      },
+      {
+        "ma": "trac_tro",
+        "cau": "Will my finances hit any setbacks, and when?"
+      }
+    ],
+    "quan_he": [
+      {
+        "ma": "ban_be",
+        "cau": "Can I trust my friends?"
+      },
+      {
+        "ma": "quy_nhan",
+        "cau": "Will I have people who help me, a benefactor?"
+      },
+      {
+        "ma": "lam_an_chung",
+        "cau": "Should I go into business with someone?"
+      },
+      {
+        "ma": "thi_phi",
+        "cau": "Do I tend to run into gossip or people who play dirty?"
+      }
+    ]
+  },
+  "tra_loi": {
+    "hanh_phuc": {
+      "thuan": {
+        "tl": "Yes. Your Spouse Palace is on the favorable side: marriage is something you can lean on.",
+        "gt": "What keeps it lasting is that you two still do things together and can still talk to each other."
+      },
+      "can_bang": {
+        "tl": "Moderately happy: some stretches are calm, others take real effort. Whether it works comes down to how you two live together.",
+        "gt": "Your chart doesn't hand you a smooth marriage, nor does it point to a breakup; what decides it is how you talk to each other day to day."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: this is a hard area of your chart. Your marriage takes more work than most to stay settled.",
+        "gt": "Hard doesn't mean it will fail. People who know where the trouble spots are tend to choose a spouse more carefully and live together more wisely."
+      }
+    },
+    "ben": {
+      "mot_moi_ben": {
+        "tl": "Your chart belongs to the 'one lasting marriage' group: few signs of a breakup, and once married you usually stay together for life.",
+        "gt": "What to watch is getting complacent; a marriage lasts because of how you live together, and the chart only gives you a good foundation."
+      },
+      "ben_neu_vun": {
+        "tl": "Usually one marriage for life, but with one or two stormy periods you'll need to get through together.",
+        "gt": "There aren't many signs of a breakup; the thing to watch is long silences."
+      },
+      "muon_moi_ben": {
+        "tl": "To be blunt: marry early and it falls apart, marry late and it lasts. The old masters called this the 'settles only when late' pattern.",
+        "gt": "Your first relationship often doesn't go the distance; the one who comes later, once you've matured, is the one who stays."
+      },
+      "hai_lan_do": {
+        "tl": "To be blunt, the way the old masters read it: your chart belongs to the 'two marriages' group. The first marriage is hard to carry all the way through, especially if you marry young or in a hurry.",
+        "gt": "People with this same pattern who marry later, choose a partner with a clear age gap, and keep talking to each other still stay together into old age."
+      }
+    },
+    "nguoi_thu_ba": {
+      "it_dau_hieu": {
+        "tl": "Few signs. Your chart doesn't point to a third person, on your side or your partner's.",
+        "gt": "If anything outside the marriage does happen, it usually comes from long periods apart, not from either person's nature."
+      },
+      "phia_ban": {
+        "tl": "Yes, and it leans toward your side: you have 'peach blossom' luck, draw attention from the opposite sex, and give in easily. An affair is where this chart is most likely to trip.",
+        "gt": "This helps you socially, but inside a marriage it's something you have to guard against yourself."
+      },
+      "phia_nguoi_ay": {
+        "tl": "Yes, and it leans toward your partner's side: your spouse is attractive, gets a lot of attention, and someone can easily come between you.",
+        "gt": "It doesn't mean your partner will stray; it means you two shouldn't spend long periods apart, and you need to be clear about boundaries."
+      },
+      "ca_hai": {
+        "tl": "Yes, on both sides: you and your partner both attract outsiders. This is the most likely source of trouble in your marriage.",
+        "gt": "Two people with 'peach blossom' luck click well while dating, but once you live together you need clear ground rules."
+      }
+    },
+    "som_muon": {
+      "som_thuan": {
+        "tl": "Not rocky. Love comes to you smoothly, and marrying early or late both work.",
+        "gt": "You don't need to wait; when you meet the right person and both families agree, go ahead."
+      },
+      "muon_thi_ben": {
+        "tl": "A bit rocky at first. You're better off marrying later than your friends, once your work and character have settled.",
+        "gt": "The first one or two relationships are usually how you learn to love; don't count them as failures."
+      },
+      "lan_dan": {
+        "tl": "Yes, it's rocky. Your love life has many twists and usually takes several relationships before it settles; you should marry late.",
+        "gt": "It's rocky not because you lack luck in love, but because you and the right person tend to meet at the wrong time."
+      }
+    },
+    "cha_me": {
+      "thuan": {
+        "tl": "Yes, you're close. Your parents are a real source of support, both in family values and in hard times.",
+        "gt": "What to do: ask your parents' opinion on big decisions, and be there when they need you."
+      },
+      "can_bang": {
+        "tl": "You love each other but often disagree. Living close helps, but each side needs some space.",
+        "gt": "You and your parents agree on what to do but often clash over how things are said."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: you're not meant to stay close to your parents. You may leave home early, or if you live near each other, you often clash.",
+        "gt": "Loving from a distance is usually smoother than clashing up close; care for your parents with regular help rather than living under one roof."
+      }
+    },
+    "con_cai": {
+      "thuan": {
+        "tl": "Children go well for you: they bring you joy and later become someone you can rely on.",
+        "gt": "Your children suit you; what they need is room to grow up on their own."
+      },
+      "can_bang": {
+        "tl": "Children are a middle area: raising them is hard at times and takes patience, but they grow up to be good people.",
+        "gt": "You and your children take time to understand each other; the older they get, the closer they come to you."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: children are harder for you than for most. They often come late, or raising them takes a lot of effort and worry.",
+        "gt": "Having children is a matter for doctors and for the two of you; the chart only says this area will need a lot of effort from you."
+      }
+    },
+    "anh_em": {
+      "thuan": {
+        "tl": "Yes. Your siblings are real, practical support; when you need them, they're there.",
+        "gt": "Keep money matters fair and square so the bond stays strong."
+      },
+      "can_bang": {
+        "tl": "Each of you has your own life: you care about each other but rarely lean on each other fully.",
+        "gt": "When something big happens, you're there for each other; day to day, everyone handles their own affairs."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: you can't count on them much. Siblings tend to drift apart or live very different lives, and you usually have to fend for yourself.",
+        "gt": "Don't count on siblings for money; keep the relationship to visits and checking in, and it stays peaceful."
+      }
+    },
+    "tac_dong_nha": {
+      "co": {
+        "tl": "Yes.",
+        "gt": ""
+      },
+      "khong": {
+        "tl": "You don't have an outsized effect on your family: everyone lives their own life and you affect each other in the usual way.",
+        "gt": "The good side is that you rarely become a burden to anyone; the thing to make up for is reaching out more on your own."
+      }
+    },
+    "chu_hay_cong": {
+      "lam_chu": {
+        "tl": "You're suited to being your own boss, or at least to being the one in charge of your own part of the work.",
+        "gt": "Working long-term under someone who manages you tightly will stifle you. If you can't go out on your own yet, pick a position where you make the calls."
+      },
+      "chuyen_mon": {
+        "tl": "You're better suited to being a skilled specialist than an owner: go deep in one area and live off your craft.",
+        "gt": "You can still go out on your own once you've made a name in your field, as an independent expert."
+      },
+      "to_chuc": {
+        "tl": "You're better suited to working in a stable organization and moving up step by step than striking out on your own.",
+        "gt": "Being an owner means carrying the risk alone, which isn't your strength; if you want to run a business, have a partner share the load."
+      }
+    },
+    "trai_nghe": {
+      "thuan": {
+        "tl": "You can still hold your own outside your field, because the career side of your chart is solid. It just takes you longer to move up.",
+        "gt": "Whatever you do, keep a share of {viec} in your work; that's where you have the edge over others."
+      },
+      "can_bang": {
+        "tl": "Outside your field you can make a living, but you get bored easily and change jobs often. You need at least part of your work to match your strengths.",
+        "gt": "No need to quit your current job; ask for, or add yourself, a share of {viec} in what you do now."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: with this chart, working outside your field is the hardest road. Your strength on the career side is limited, so choosing the right work matters even more.",
+        "gt": "If you're outside your field now, don't switch abruptly: keep learning and move gradually toward {viec}."
+      }
+    },
+    "hoc_hanh": {
+      "sang": {
+        "tl": "Your path in school looks bright: you're set up for degrees, exams tend to go well, and the more you study, the more it helps your career.",
+        "gt": "It's worth investing in advanced study or professional certificates; for you, credentials turn into positions."
+      },
+      "vua": {
+        "tl": "You can do well if you stick with it: you're not the type who learns one thing and knows ten, but what you learn stays with you.",
+        "gt": "Choose fewer subjects and learn them thoroughly; one degree or certificate in your field is enough."
+      },
+      "it": {
+        "tl": "You learn more by doing than in a classroom: degrees aren't your strong suit, but your practical skills can go far.",
+        "gt": "Don't feel small about degrees; trade school, learning on the job, and learning from people who've done it before are your path."
+      }
+    },
+    "sep": {
+      "thuan": {
+        "tl": "You get along with superiors: you often get bosses who are willing to support you and give you chances.",
+        "gt": "Report on your work regularly and ask for the hard jobs; your bosses help people who take initiative."
+      },
+      "can_bang": {
+        "tl": "Things with your boss are ordinary: do the job well and it's fine, but don't expect special support.",
+        "gt": "You move up through results more than through your relationship with your superiors."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: you don't get along easily with superiors. You tend to get difficult bosses or often disagree with whoever manages you.",
+        "gt": "When choosing a job, choose the boss first and the salary second; and always pair disagreement with a proposed solution."
+      }
+    },
+    "dong_nghiep": {
+      "thuan": {
+        "tl": "Coworkers and the people under you are a strength: you have people to work with who you can trust and who will follow you.",
+        "gt": "Do big jobs as a team; alone you're slow, with a team you're fast."
+      },
+      "can_bang": {
+        "tl": "Coworkers are a middle area: you can work together, but few will stick with you to the end.",
+        "gt": "Keep working relationships fair and clear; don't rely on personal closeness at work."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: this is where you tend to get the short end of the stick. You may run into coworkers or staff who don't give their all, or talk behind your back.",
+        "gt": "On important work, keep the main part in your own hands and get things acknowledged in writing; test people on small tasks first."
+      }
+    },
+    "di_xa": {
+      "hop_di_xa": {
+        "tl": "Yes. You do well going far and changing surroundings: you usually do better once you leave familiar ground.",
+        "gt": "In a new place you tend to find people who help; don't shy away from business trips far away or moving to another region."
+      },
+      "o_gan_di_duoc": {
+        "tl": "Going or staying both work: near or far isn't what decides whether you do well.",
+        "gt": "Choose based on the actual job; the chart neither pushes you away nor holds you back."
+      },
+      "nen_o_gan": {
+        "tl": "To be blunt: you do better staying closer. Going far out into the world tends to be harder for you and brings clashes.",
+        "gt": "If you have to go, choose a place where you know people, and prepare your paperwork and emergency savings carefully."
+      }
+    },
+    "trac_tro": {
+      "it": {
+        "tl": "No major setbacks show up in this area over the next ten years.",
+        "gt": "The pace is fairly steady; what's needed is to keep your good habits and not get complacent."
+      },
+      "co": {
+        "tl": "Yes. Where you're likely to trip: {y}.",
+        "gt": ""
+      }
+    },
+    "giu_tien": {
+      "giu_tot": {
+        "tl": "Yes, you can. You're set up to accumulate: the money you earn tends to stay and build into real assets.",
+        "gt": "Gradually move spare cash into long-term assets such as property or long-term funds."
+      },
+      "giu_vua": {
+        "tl": "You can hold on to some of it: you won't go short, but it's hard to build up much extra without a plan.",
+        "gt": "Set aside a share of your income automatically the moment it arrives; if you wait to save what's left at the end of the month, there's usually nothing left."
+      },
+      "giu_kem": {
+        "tl": "To be blunt: you can earn, but you're poor at keeping it. Money slips away through doing favors, haste, or surprise expenses.",
+        "gt": "You need someone or something to hold the money for you: a locked term deposit, or assets held in joint names."
+      }
+    },
+    "cong_danh": {
+      "co_chuc": {
+        "tl": "You're on a path to position: you're likely to be given titles and to have a say in your organization.",
+        "gt": "Go the management route; take on responsibility early and you'll move up early."
+      },
+      "co_tieng": {
+        "tl": "You're more likely to be known in your field than to hold a title: people know you because you're good at what you do.",
+        "gt": "Build your professional name; if titles come, they'll follow your skill."
+      },
+      "thuc_luc": {
+        "tl": "To be blunt: status isn't a strong suit of your chart. You're better off living by your real ability and income than by titles.",
+        "gt": "Don't spend your energy on titles; put it into work that gets results and brings in money."
+      }
+    },
+    "kinh_doanh": {
+      "hop_kinh_doanh": {
+        "tl": "You're suited to business and working for yourself: you have the nerve to decide, and you earn according to your own effort.",
+        "gt": "Start with what you already know, with capital you can handle. This is not investment advice; work it out with real numbers."
+      },
+      "luong_cong_them": {
+        "tl": "Your best fit is keeping one main job and adding a side income in your own field.",
+        "gt": "Don't quit your salary for a business while the side income is still less than half your pay. This is not investment advice."
+      },
+      "luong_on_dinh": {
+        "tl": "To be blunt: a steady salary suits you better. Running a business or making big investments is where you're likely to lose.",
+        "gt": "If you want your money to grow, choose the slow and sure route. This is not investment advice; talk to a qualified professional before putting money in."
+      }
+    },
+    "giai_doan_kha": {
+      "co": {
+        "tl": "Your best stretch for money is still ahead of you or happening now: {ds}.",
+        "gt": "Put your big money and property moves into these periods."
+      },
+      "deu": {
+        "tl": "No period shoots way up: your money moves steadily and builds step by step.",
+        "gt": "With a steady pace like this, disciplined saving matters more than waiting for the right moment."
+      }
+    },
+    "ban_be": {
+      "thuan": {
+        "tl": "Yes. You have good friends who stick around and really help each other.",
+        "gt": "Take good care of a few long-time friends; they're your real asset."
+      },
+      "can_bang": {
+        "tl": "Yes, but selectively: you have many friends, but few truly close ones.",
+        "gt": "Share private matters and money matters only with the one or two who've been tested."
+      },
+      "can_chu_dong": {
+        "tl": "To be blunt: friends can easily take advantage of you or cause you trouble. This is an area to be careful in.",
+        "gt": "Help people within your means; don't put things in your name for others, and don't lend what you can't afford to lose."
+      }
+    },
+    "quy_nhan": {
+      "nhieu": {
+        "tl": "Yes, plenty. Your chart has people helping you at many stages, {ai}.",
+        "gt": "Helpers come to people who ask; if you need something, say so."
+      },
+      "co": {
+        "tl": "You have people who help at the right moment, {ai}.",
+        "gt": "The people who help you are few but real; keep those ties by helping them in return."
+      },
+      "tu_luc": {
+        "tl": "To be blunt: you're the self-made type. Few people lift you up; most of what you have, you make yourself.",
+        "gt": "On the plus side, what you have is truly yours and you owe no one; go out and find a mentor instead of waiting for one."
+      }
+    },
+    "lam_an_chung": {
+      "hop_tac_duoc": {
+        "tl": "Yes. You do well in partnerships: with someone sharing the load, your work grows faster.",
+        "gt": "You still need clear paperwork from the start to protect the friendship. The chart doesn't replace checking out a partner."
+      },
+      "can_giay_to": {
+        "tl": "You can work with others, as long as everything is clear on paper: who puts in what, who gets what, and how to exit.",
+        "gt": "Verbal promises are where things break for you. For legal matters, ask a lawyer."
+      },
+      "nen_tu_lam": {
+        "tl": "To be blunt: you should work on your own rather than pool money with others. Doing business together is where you can easily lose both the money and the friendship.",
+        "gt": "If you need people, hire them or work together job by job; don't share long-term capital."
+      }
+    },
+    "thi_phi": {
+      "it": {
+        "tl": "Rarely. You don't often get caught up in gossip; people usually speak well of you.",
+        "gt": "Keeping your habit of not talking about others is enough."
+      },
+      "co": {
+        "tl": "Yes. Out in the world you tend to run into gossip or people who don't play fair, especially when you're on the rise.",
+        "gt": "Don't try to explain yourself to everyone; set things straight with actions and paperwork for the people who need to know."
+      }
+    }
+  },
+  "nhan_tin_hieu": {
+    "do": "What helps",
+    "vuong": "What gets in the way"
+  },
+  "nam_hy": "Years with chances to meet someone or marry in the next ten years: {ds}.",
+  "nam_cham": "Years to go slow: {ds}.",
+  "nam_thuan": "Favorable years: {ds}.",
+  "quy_nhan_ai": {
+    "lon": "usually older people or superiors",
+    "ngang": "usually friends and peers",
+    "ca_hai": "both people above you and friends your own age"
+  },
+  "dong_mang": {
+    "thuan": "good things come your way",
+    "can_chu_dong": "go slow and put big moves off",
+    "can_bang": "steady pace",
+    "hy": "chances to meet someone or marry",
+    "quyen": "you get to make the calls",
+    "khoa": "a good name, things go clearly",
+    "noi": "this area comes to the fore this year"
+  },
+  "net_them": {
+    "ky": "Between you and {goi}, some things are hard to say directly, which can lead to misunderstandings.",
+    "loc": "You tend to be favored by {goi} and get the better share.",
+    "sat": "This relationship tends to have clashes because both sides run hot.",
+    "cham": "At first you're often distant; the further along you go, the easier it gets to talk.",
+    "quyen": "{Goi} will often want to make decisions for you.",
+    "khoa": "{Goi} will often point the way and help you keep a good name.",
+    "cat": "This relationship often has someone in the middle who speaks up for you."
+  },
+  "the_quan_he": {
+    "con": {
+      "thuan": "You're close to your children: they stay near you, are easy to raise, and become emotional support for you in old age.",
+      "can_bang": "Your bond with your children is ordinary: you love each other, but at each stage you have to relearn how to talk with them.",
+      "can_chu_dong": "Children are an area that takes a lot of effort from you: they may come late, or raising them is harder than for other families."
+    },
+    "anh_em": {
+      "thuan": "Your siblings are real support: when things are hard, someone steps up to help.",
+      "can_bang": "Your siblings love each other but each has their own life; they help when needed, and otherwise you don't see much of each other.",
+      "can_chu_dong": "You and your siblings can't lean on each other much and easily disagree over money and family matters."
+    },
+    "sep": {
+      "thuan": "Superiors tend to notice and support you; at work you often get bosses willing to teach you.",
+      "can_bang": "With superiors, you get credit when you do the job well, but there's no built-in favor.",
+      "can_chu_dong": "You often find it hard to see eye to eye with superiors: you do a lot but rarely get backed up, and you're easily nitpicked."
+    },
+    "ban_be": {
+      "thuan": "You're lucky with friends: you know a lot of people, coworkers are willing to help, and your friendships last.",
+      "can_bang": "Friends and coworkers are fine: good company and good to work with, but not many who truly help when things get hard.",
+      "can_chu_dong": "Friends and coworkers are where you tend to lose out: you help more than you get helped, and people easily talk behind your back."
+    },
+    "nguoi_ngoai": {
+      "thuan": "Out in the world you're well received: new acquaintances trust you easily, and when you travel you meet people who help. If you're in business, these are the customers and partners who say yes easily.",
+      "can_bang": "Out in the world you get things done mostly on your own strength: outsiders don't make it hard for you, but they don't favor you either.",
+      "can_chu_dong": "Out in the world you often meet people who are difficult, competitive, or change their minds midway; put dealings with outsiders clearly in writing."
+    }
+  }
+}

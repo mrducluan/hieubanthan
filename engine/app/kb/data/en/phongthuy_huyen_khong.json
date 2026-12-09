@@ -23,7 +23,7 @@
  "to_hop": {
   "phu_mau_tam_ban": {
    "ten": "Parent string of three",
-   "y": "All nine palaces (period–mountain–facing) form the sets 1-4-7 / 2-5-8 / 3-6-9: qi flows across the three eras, which the old books see as highly favourable."
+   "y": "All nine palaces (period–mountain–facing) form the sets 1-4-7 / 2-5-8 / 3-6-9: qi flows across the three eras, which the old books see as highly favorable."
   },
   "lien_chau_tam_ban": {
    "ten": "Continuous bead string of three",
@@ -71,11 +71,11 @@
   },
   "son_tinh_nhap_tu": {
    "ten": "Mountain star imprisoned",
-   "y": "The mountain chart's timely star falls in the centre — its strong qi is locked in; tradition says a bright, open centre releases it."
+   "y": "The mountain chart's timely star falls in the center — its strong qi is locked in; tradition says a bright, open center releases it."
   },
   "huong_tinh_nhap_tu": {
    "ten": "Facing star imprisoned",
-   "y": "The facing chart's timely star falls in the centre — wealth qi is locked in; keep the centre open and in use."
+   "y": "The facing chart's timely star falls in the center — wealth qi is locked in; keep the center open and in use."
   },
   "that_tinh_chan_da_kiep": {
    "ten": "True Seven-Star Robbery",
@@ -125,7 +125,7 @@
   }
  },
  "the_quai": {
-  "y": "When a house is a 'replacement' facing (the back is more than 3° off the centre of its mountain), its qi is no longer purely one mountain. The Shen school uses the replacement chart: the stars entering the centre of the mountain and facing charts are swapped for 'replacement stars' by a mnemonic, while the direction of flight still follows the yin–yang of the original mountain. The period chart does not change.",
+  "y": "When a house is a 'replacement' facing (the back is more than 3° off the center of its mountain), its qi is no longer purely one mountain. The Shen school uses the replacement chart: the stars entering the center of the mountain and facing charts are swapped for 'replacement stars' by a mnemonic, while the direction of flight still follows the yin–yang of the original mountain. The period chart does not change.",
   "khau_quyet": "Zi, Gui, Jia and Shen go with Tan Lang (1); Ren, Mao, Yi, Wei and Kun with Ju Men (2); Qian, Hai, Chen, Xun, Si and Xu with Wu Qu (6); You, Xin, Chou, Gen and Bing with Po Jun (7); Yin, Wu, Geng and Ding with You Bi (9).",
   "luu_y": "Schools differ on the threshold (3° or 4.5°), on the direction of flight after the swap and on how star 5 is handled. We follow the Shen school and have no independent source to cross-check yet, so always look at the standard chart too and re-measure with a compass.",
   "nguon": "Shen's Xuan Kong Studies, book 2 (Replacement charts) — a public-domain classic; the explanation is an editorial draft."
@@ -196,7 +196,7 @@
   }
  },
  "luu_nguyet": {
-  "y": "The monthly star changes with the solar terms: the Tiger month begins at Li Chun (Start of Spring), the Rabbit month at Jing Zhe (Awakening of Insects)… In Rat, Horse, Rabbit and Rooster years the Tiger month's centre star is 8; in Dragon, Dog, Ox and Goat years 5; in Tiger, Monkey, Snake and Pig years 2; each month steps back one number.",
+  "y": "The monthly star changes with the solar terms: the Tiger month begins at Li Chun (Start of Spring), the Rabbit month at Jing Zhe (Awakening of Insects)… In Rat, Horse, Rabbit and Rooster years the Tiger month's center star is 8; in Dragon, Dog, Ox and Goat years 5; in Tiger, Monkey, Snake and Pig years 2; each month steps back one number.",
   "luu_y": "The monthly star is only a short-term layer on top of the annual star and the house chart — use it to choose when to break ground, repair or tidy a room; it is not a prediction."
  },
  "to_hop_81": {
@@ -207,7 +207,7 @@
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "Someone in the house often travels or studies; feelings drift easily — keep a habit of meeting up every week.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "workroom, study, reading corner",
@@ -223,7 +223,7 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "The mother or wife tends to carry a lot that nobody notices; share out the housework clearly.",
-    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "storage, rarely used room",
@@ -239,7 +239,7 @@
     "tien_bac": "Opportunities come fast and go fast — sign only once you have read carefully. New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here are quick-witted, travel often and make friends easily; too much Water feels cold and drifting.",
-    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "workroom, second living room",
@@ -252,7 +252,7 @@
     "tien_bac": "Money from knowledge, expertise, consulting and personal brand. Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "Children study well; good connections for the people here — keep the space tidy so connection doesn't turn into distraction.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "study, workroom, reading desk",
@@ -265,7 +265,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here are quick-witted, travel often and make friends easily; too much Water feels cold and drifting.",
-    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "storage, bathroom, places people rarely go",
@@ -281,23 +281,23 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "Parents and children, older and younger people understand each other when they sit down to work together.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "workroom, the main earner's room",
-   "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colours.",
+   "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colors.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
    ]
   },
   "1-7": {
    "ten": "1 and 7",
-   "y": "Metal produces Water, but star 7 leans towards gossip, spending and flighty romance. Mountain star 1 (1 White) speaks of the people living here: the people here are quick-witted, travel often and make friends easily; too much Water feels cold and drifting; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
+   "y": "Metal produces Water, but star 7 leans toward gossip, spending and flighty romance. Mountain star 1 (1 White) speaks of the people living here: the people here are quick-witted, travel often and make friends easily; too much Water feels cold and drifting; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
    "linh_vuc": {
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "Romance on the side easily gets talked about; be clear with each other from the start.",
-    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, reception room",
@@ -313,7 +313,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "The youngest in the house need more listening; don't let the children sleep on this side for long.",
-    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 1 with the kidneys and ears: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "living room, storage",
@@ -326,7 +326,7 @@
     "tien_bac": "Money and reputation go together in Period 9. Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "Couples get on easily; a home with laughter.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 1 with the kidneys and ears — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "living room, workroom, front door",
@@ -339,7 +339,7 @@
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "The mother or wife tends to carry a lot that nobody notices; share out the housework clearly.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "storage, rarely used room",
@@ -355,13 +355,13 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storage, bathroom",
    "luu_y": "Don't sleep or cook here; keep it airy and well lit.",
    "an_toan": [
-    "Keep it dry and airy and prevent mould; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
+    "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
    ]
   },
   "2-3": {
@@ -371,7 +371,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "A mother and her eldest son, or old and young, easily disagree; talk things over in another room.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
@@ -387,7 +387,7 @@
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "spare bedroom, workroom",
@@ -400,13 +400,13 @@
     "tien_bac": "Money drains through health, legal disputes or hasty decisions; don't sign anything big while you are tired. Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "Older family members tire for long stretches; give them a room on another side.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storage, bathroom, not for living in",
    "luu_y": "No front door, stove or bed; no ground-breaking in this palace; keep it clean and quiet.",
    "an_toan": [
-    "Keep it dry and airy and prevent mould; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
+    "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
    ]
   },
   "2-6": {
@@ -416,7 +416,7 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "room for older family members, prayer room",
@@ -424,18 +424,18 @@
   },
   "2-7": {
    "ten": "2 and 7 together",
-   "y": "Earth produces Metal, but 2 and 7 are the 'pre-heaven fire numbers': hot tempers and sharp words; take care with the stove and electrics. Mountain star 2 (2 Black) speaks of the people living here: older family members and the women of the house tire easily and feel sluggish; the home feels heavy; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
+   "y": "Earth produces Metal, but 2 and 7 are the 'pre-heaven fire numbers': hot tempers and sharp words; take care with the stove and electrical wiring. Mountain star 2 (2 Black) speaks of the people living here: older family members and the women of the house tire easily and feel sluggish; the home feels heavy; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
    "linh_vuc": {
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No stove here; check electrics and anything with a flame regularly.",
+   "luu_y": "No stove here; check electrical wiring and anything with a flame regularly.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
    ]
   },
   "2-8": {
@@ -445,11 +445,11 @@
     "tien_bac": "Wealth from land; saving slowly but surely. Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storeroom for valuables, finance workroom",
-   "luu_y": "Keep it tidy and clean. Keep it bright and airy."
+   "luu_y": "Keep the space bright, clean, and well-ventilated."
   },
   "2-9": {
    "ten": "2 and 9",
@@ -458,14 +458,14 @@
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "At home: older family members and the women of the house tire easily and feel sluggish; the home feels heavy.",
-    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 2 with the abdomen and digestion: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "rarely used room",
    "luu_y": "No stove here (Fire feeds the Earth even more); keep it cool and airy.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
-    "If the kitchen is on this side, keep it clean, store food well and run the extractor while cooking."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
+    "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
    ]
   },
   "3-1": {
@@ -475,7 +475,7 @@
     "tien_bac": "Opportunities come fast and go fast — sign only once you have read carefully. Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "workroom, second living room",
@@ -488,7 +488,7 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "A mother and her eldest son, or old and young, easily disagree; talk things over in another room.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
@@ -504,7 +504,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "workroom, exercise room",
@@ -515,12 +515,12 @@
   },
   "3-4": {
    "ten": "3 and 4",
-   "y": "Wood meets Wood, wind and thunder: romance and rumours; both are out of season in Period 9, so gossip comes easily. Mountain star 3 (3 Jade) speaks of the people living here: the people here are lively and outspoken; bickering and haste come easily; facing star 4 (4 Green) speaks of money and work: money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
+   "y": "Wood meets Wood, wind and thunder: romance and rumors; both are out of season in Period 9, so gossip comes easily. Mountain star 3 (3 Jade) speaks of the people living here: the people here are lively and outspoken; bickering and haste come easily; facing star 4 (4 Green) speaks of money and work: money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
    "linh_vuc": {
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "workroom",
@@ -536,7 +536,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "luu_y": "No ground-breaking; avoid putting a door or bed here."
@@ -548,7 +548,7 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "Father and eldest son raise their voices easily; choose a calm moment for important talks.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
@@ -561,7 +561,7 @@
     "tien_bac": "Money drains through paperwork, contracts and shareholder disputes; read carefully and keep the originals. Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "Couples and siblings easily exchange harsh words; avoid discussing money on this side.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "storage, rarely used spaces",
@@ -577,7 +577,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 3 with the liver and legs: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "playroom, spare room",
@@ -590,7 +590,7 @@
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "At home: the people here are lively and outspoken; bickering and haste come easily.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 3 with the liver and legs — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 3 with the liver and legs — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "workroom, living room",
@@ -606,7 +606,7 @@
     "tien_bac": "Money from knowledge, expertise, consulting and personal brand. Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "Children study well; good connections for the people here — keep the space tidy so connection doesn't turn into distraction.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 4 with the hips, thighs and airways — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 4 with the hips, thighs and airways — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "study, workroom, reading desk",
@@ -619,7 +619,7 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "spare bedroom, workroom",
@@ -627,12 +627,12 @@
   },
   "4-3": {
    "ten": "3 and 4",
-   "y": "Wood meets Wood, wind and thunder: romance and rumours; both are out of season in Period 9, so gossip comes easily. Mountain star 4 (4 Green) speaks of the people living here: the people here love learning and are good with people; they get carried away in romance easily; facing star 3 (3 Jade) speaks of money and work: new opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
+   "y": "Wood meets Wood, wind and thunder: romance and rumors; both are out of season in Period 9, so gossip comes easily. Mountain star 4 (4 Green) speaks of the people living here: the people here love learning and are good with people; they get carried away in romance easily; facing star 3 (3 Jade) speaks of money and work: new opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
    "linh_vuc": {
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "workroom",
@@ -648,7 +648,7 @@
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "study, workroom",
@@ -664,7 +664,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "luu_y": "No ground-breaking; no altar or bed here."
@@ -676,20 +676,20 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "An older couple gets tense over small things; give each a corner of their own.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "spare room",
-   "luu_y": "Add warm colours and soft greenery."
+   "luu_y": "Add warm colors and soft greenery."
   },
   "4-7": {
    "ten": "4 and 7",
-   "y": "Metal cuts Wood: talk and rumours, complicated romance, being badmouthed. Mountain star 4 (4 Green) speaks of the people living here: the people here love learning and are good with people; they get carried away in romance easily; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
+   "y": "Metal cuts Wood: talk and rumors, complicated romance, being badmouthed. Mountain star 4 (4 Green) speaks of the people living here: the people here love learning and are good with people; they get carried away in romance easily; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
    "linh_vuc": {
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "A third person easily meddles in romance; keep private matters private.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
@@ -702,7 +702,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "living room, spare bedroom",
@@ -715,7 +715,7 @@
     "tien_bac": "Money from reputation, writing and content — in tune with Period 9. Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "At home: the people here love learning and are good with people; they get carried away in romance easily.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 4 with the hips, thighs and airways — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 4 with the hips, thighs and airways — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "workroom, study, living room",
@@ -731,7 +731,7 @@
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "storage, bathroom, places people rarely go",
@@ -747,13 +747,13 @@
     "tien_bac": "Money drains through health, legal disputes or hasty decisions; don't sign anything big while you are tired. Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "Older family members tire for long stretches; give them a room on another side.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storage, bathroom, not for living in",
    "luu_y": "No front door, stove or bed; no ground-breaking in this palace; keep it clean and quiet.",
    "an_toan": [
-    "Keep it dry and airy and prevent mould; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
+    "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
    ]
   },
   "5-3": {
@@ -763,7 +763,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "luu_y": "No ground-breaking; avoid putting a door or bed here."
@@ -775,7 +775,7 @@
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "luu_y": "No ground-breaking; no altar or bed here."
@@ -787,13 +787,13 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "not for living in, storage",
    "luu_y": "No ground-breaking, no door, stove or bed; clean it and leave it be.",
    "an_toan": [
-    "Keep it dry and airy and prevent mould; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
+    "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
    ]
   },
   "5-6": {
@@ -803,7 +803,7 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "rarely used room",
@@ -816,7 +816,7 @@
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "rarely used room",
@@ -829,7 +829,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: the people here tire for long stretches and things often get stuck; keep this palace quiet and little used.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storage, spare room",
@@ -842,14 +842,14 @@
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "Arguments over small things come easily in hot weather; avoid family meetings on this side.",
-    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "rarely used room",
    "luu_y": "No stove; no lamps or large heat-producing appliances.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
-    "If the kitchen is on this side, keep it clean, store food well and run the extractor while cooking."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
+    "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
    ]
   },
   "6-1": {
@@ -859,11 +859,11 @@
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "Parents and children, older and younger people understand each other when they sit down to work together.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 6 with the head, lungs and bones — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 6 with the head, lungs and bones — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "workroom, the main earner's room",
-   "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colours.",
+   "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colors.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
    ]
@@ -875,7 +875,7 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: the main earner or father carries authority; when the star is out of season, rigid and lonely.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "room for older family members, prayer room",
@@ -888,7 +888,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "Father and eldest son raise their voices easily; choose a calm moment for important talks.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
@@ -901,11 +901,11 @@
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "An older couple gets tense over small things; give each a corner of their own.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "spare room",
-   "luu_y": "Add warm colours and soft greenery."
+   "luu_y": "Add warm colors and soft greenery."
   },
   "6-5": {
    "ten": "5 and 6",
@@ -914,7 +914,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the main earner or father carries authority; when the star is out of season, rigid and lonely.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "rarely used room",
@@ -927,11 +927,11 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "At home: the main earner or father carries authority; when the star is out of season, rigid and lonely.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "the main earner's room, workroom",
-   "luu_y": "Add softness and warm colours.",
+   "luu_y": "Add softness and warm colors.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
    ]
@@ -943,7 +943,7 @@
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "Two strong-willed people in the house easily clash; don't let both sit on this side for long.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "rarely used room",
@@ -959,11 +959,11 @@
     "tien_bac": "Lasting wealth; suits property, management and roles that need credibility. Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "An orderly household with a steady main earner; the children have someone to lean on.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 6 with the head, lungs and bones — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 6 with the head, lungs and bones — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, workroom, cash safe",
-   "luu_y": "Keep it bright and tidy. Keep it bright and airy."
+   "luu_y": "Keep the space bright, clean, and well-ventilated."
   },
   "6-9": {
    "ten": "6 and 9",
@@ -972,7 +972,7 @@
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "The father or eldest is easily loaded with work; share the responsibilities.",
-    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 6 with the head, lungs and bones: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "spare room",
@@ -983,12 +983,12 @@
   },
   "7-1": {
    "ten": "1 and 7",
-   "y": "Metal produces Water, but star 7 leans towards gossip, spending and flighty romance. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 1 (1 White) speaks of money and work: money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
+   "y": "Metal produces Water, but star 7 leans toward gossip, spending and flighty romance. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 1 (1 White) speaks of money and work: money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
    "linh_vuc": {
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "Romance on the side easily gets talked about; be clear with each other from the start.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, reception room",
@@ -999,18 +999,18 @@
   },
   "7-2": {
    "ten": "2 and 7 together",
-   "y": "Earth produces Metal, but 2 and 7 are the 'pre-heaven fire numbers': hot tempers and sharp words; take care with the stove and electrics. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 2 (2 Black) speaks of money and work: money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
+   "y": "Earth produces Metal, but 2 and 7 are the 'pre-heaven fire numbers': hot tempers and sharp words; take care with the stove and electrical wiring. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 2 (2 Black) speaks of money and work: money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
    "linh_vuc": {
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: the people here are talkative and cheerful; gossip and sharp words come easily.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No stove here; check electrics and anything with a flame regularly.",
+   "luu_y": "No stove here; check electrical wiring and anything with a flame regularly.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
    ]
   },
   "7-3": {
@@ -1020,7 +1020,7 @@
     "tien_bac": "Money drains through paperwork, contracts and shareholder disputes; read carefully and keep the originals. New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "Couples and siblings easily exchange harsh words; avoid discussing money on this side.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "storage, rarely used spaces",
@@ -1031,12 +1031,12 @@
   },
   "7-4": {
    "ten": "4 and 7",
-   "y": "Metal cuts Wood: talk and rumours, complicated romance, being badmouthed. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 4 (4 Green) speaks of money and work: money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
+   "y": "Metal cuts Wood: talk and rumors, complicated romance, being badmouthed. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 4 (4 Green) speaks of money and work: money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
    "linh_vuc": {
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "A third person easily meddles in romance; keep private matters private.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
@@ -1049,7 +1049,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here are talkative and cheerful; gossip and sharp words come easily.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "rarely used room",
@@ -1062,7 +1062,7 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "Two strong-willed people in the house easily clash; don't let both sit on this side for long.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "rarely used room",
@@ -1078,7 +1078,7 @@
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "At home: the people here are talkative and cheerful; gossip and sharp words come easily.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "living room, dining room",
@@ -1094,7 +1094,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: the people here are talkative and cheerful; gossip and sharp words come easily.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, spare bedroom",
@@ -1102,18 +1102,18 @@
   },
   "7-9": {
    "ten": "7 and 9",
-   "y": "Fire melts Metal: sharp words, hot tempers; take care with fire and electrics. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 9 (9 Purple) speaks of money and work: timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
+   "y": "Fire melts Metal: sharp words, hot tempers; take care with fire and electrical wiring. Mountain star 7 (7 Red) speaks of the people living here: the people here are talkative and cheerful; gossip and sharp words come easily; facing star 9 (9 Purple) speaks of money and work: timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
    "linh_vuc": {
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "At home: the people here are talkative and cheerful; gossip and sharp words come easily.",
-    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 7 with the mouth, teeth and throat: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No stove; check the electrics regularly.",
+   "luu_y": "No stove; check the electrical wiring regularly.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
    ]
   },
   "8-1": {
@@ -1123,7 +1123,7 @@
     "tien_bac": "Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "The youngest in the house need more listening; don't let the children sleep on this side for long.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "living room, storage",
@@ -1136,11 +1136,11 @@
     "tien_bac": "Wealth from land; saving slowly but surely. Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storeroom for valuables, finance workroom",
-   "luu_y": "Keep it tidy and clean. Keep it bright and airy."
+   "luu_y": "Keep the space bright, clean, and well-ventilated."
   },
   "8-3": {
    "ten": "3 and 8",
@@ -1149,7 +1149,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "playroom, spare room",
@@ -1162,7 +1162,7 @@
     "tien_bac": "Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "living room, spare bedroom",
@@ -1175,7 +1175,7 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storage, spare room",
@@ -1188,11 +1188,11 @@
     "tien_bac": "Lasting wealth; suits property, management and roles that need credibility. Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "An orderly household with a steady main earner; the children have someone to lean on.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, workroom, cash safe",
-   "luu_y": "Keep it bright and tidy. Keep it bright and airy."
+   "luu_y": "Keep the space bright, clean, and well-ventilated."
   },
   "8-7": {
    "ten": "7 and 8",
@@ -1201,7 +1201,7 @@
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 8 with the hands, back and joints: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, spare bedroom",
@@ -1214,11 +1214,11 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "At home: the people here are calm and steady; the children and young people of the house benefit.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "living room, workroom, bedroom",
-   "luu_y": "Keep it tidy and bright. Keep it bright and airy."
+   "luu_y": "Keep the space bright, clean, and well-ventilated."
   },
   "8-9": {
    "ten": "8 and 9",
@@ -1227,7 +1227,7 @@
     "tien_bac": "Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "Happy news, weddings and new family members; things go well for the children.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 8 with the hands, back and joints — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, main bedroom, front door",
@@ -1240,7 +1240,7 @@
     "tien_bac": "Money and reputation go together in Period 9. Money comes from know-how, travel and networking; in Period 9 star 1 is growing qi, so it is still good.",
     "cong_viec": "Suits research, consulting, travel and trade.",
     "gia_dao": "Couples get on easily; a home with laughter.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "living room, workroom, front door",
@@ -1253,14 +1253,14 @@
     "tien_bac": "Money moves slowly and drains through family matters and health; save gradually and don't expand on this side.",
     "cong_viec": "Suits slow but steady work: logistics, asset management; avoid work that needs a sprint.",
     "gia_dao": "At home: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily.",
-    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "rarely used room",
    "luu_y": "No stove here (Fire feeds the Earth even more); keep it cool and airy.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
-    "If the kitchen is on this side, keep it clean, store food well and run the extractor while cooking."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
+    "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
    ]
   },
   "9-3": {
@@ -1270,7 +1270,7 @@
     "tien_bac": "New opportunities arrive but arguments, paperwork costs and lawsuits come easily; put everything in writing.",
     "cong_viec": "Suits launching things and work that needs a burst of energy; avoid work full of disputes.",
     "gia_dao": "At home: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "workroom, living room",
@@ -1286,7 +1286,7 @@
     "tien_bac": "Money from reputation, writing and content — in tune with Period 9. Money from words, relationships and advice; without a practical side it drifts away — confirm things in writing.",
     "cong_viec": "Suits teaching, writing, diplomacy and personal brand.",
     "gia_dao": "At home: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "workroom, study, living room",
@@ -1302,14 +1302,14 @@
     "tien_bac": "Money gets stuck easily and drains unexpectedly; don't expand, don't make big investments and don't break ground on this side.",
     "cong_viec": "Not a place to start new work; keep current work tidy.",
     "gia_dao": "Arguments over small things come easily in hot weather; avoid family meetings on this side.",
-    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "rarely used room",
    "luu_y": "No stove; no lamps or large heat-producing appliances.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
-    "If the kitchen is on this side, keep it clean, store food well and run the extractor while cooking."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
+    "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
    ]
   },
   "9-6": {
@@ -1319,7 +1319,7 @@
     "tien_bac": "Money from position and support from elders; star 6 has retreated in Period 9, so spending needs discipline.",
     "cong_viec": "Suits management, legal work and roles that need credibility; avoid carrying everything alone.",
     "gia_dao": "The father or eldest is easily loaded with work; share the responsibilities.",
-    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "spare room",
@@ -1330,18 +1330,18 @@
   },
   "9-7": {
    "ten": "7 and 9",
-   "y": "Fire melts Metal: sharp words, hot tempers; take care with fire and electrics. Mountain star 9 (9 Purple) speaks of the people living here: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
+   "y": "Fire melts Metal: sharp words, hot tempers; take care with fire and electrical wiring. Mountain star 9 (9 Purple) speaks of the people living here: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily; facing star 7 (7 Red) speaks of money and work: money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
    "linh_vuc": {
     "tien_bac": "Money from trade and talk; drains through spending and gossip — keep your word and your wallet.",
     "cong_viec": "Suits sales, services and entertainment; be careful with verbal agreements.",
     "gia_dao": "At home: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily.",
-    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular check-ups — this is not a substitute for a doctor and not a forecast of illness.",
+    "suc_khoe": "The old books link mountain star 9 with the heart and eyes: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No stove; check the electrics regularly.",
+   "luu_y": "No stove; check the electrical wiring regularly.",
    "an_toan": [
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
    ]
   },
   "9-8": {
@@ -1351,7 +1351,7 @@
     "tien_bac": "Money from land, saving and steady work; still fairly good in Period 9 but fading.",
     "cong_viec": "Suits property, finance and long-term saving.",
     "gia_dao": "Happy news, weddings and new family members; things go well for the children.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, main bedroom, front door",
@@ -1364,16 +1364,16 @@
     "tien_bac": "Money comes fast in Period 9 when the front is open; don't let haste drag spending along with it. Timely qi of Period 9: reputation, money from creative work, technology, beauty and media.",
     "cong_viec": "Suits work that needs to stand out: media, technology, creative work, beauty.",
     "gia_dao": "At home: the people here stand out and are warm-hearted; they get hot-headed, hasty and tense easily.",
-    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular check-ups are enough; this is not a substitute for a doctor.",
+    "suc_khoe": "The people here are generally fine; the old books link mountain star 9 with the heart and eyes — a steady routine and regular checkups are enough; this is not a substitute for a doctor.",
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "living room, workroom, front door",
    "luu_y": "Keep it airy; avoid stuffy heat.",
    "an_toan": [
     "This side gets hot and stuffy easily: ventilate, shade from the sun, don't crowd heat-producing appliances; don't overload the wiring.",
-    "Take extra care with fire and electrics on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
+    "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
    ]
   }
  },
- "_nguon": "Flying Stars (Xuan Kong) — Shen's Xuan Kong Studies (Shen Zhureng, late Qing; public-domain classic), with the theory of the nine stars following the Green Bag Mysterious Sayings. Editorial draft, awaiting checking. Traditional beliefs are labelled as such; no objects to 'cure' anything are recommended."
+ "_nguon": "Flying Stars (Xuan Kong) — Shen's Xuan Kong Studies (Shen Zhureng, late Qing; public-domain classic), with the theory of the nine stars following the Green Bag Mysterious Sayings. Editorial draft, awaiting checking. Traditional beliefs are labeled as such; no objects to 'cure' anything are recommended."
 }

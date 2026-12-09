@@ -17,18 +17,25 @@ import datetime as dt
 import json
 from pathlib import Path
 
+from app import ngon_ngu
 from app.calc import thanso_mo_rong as mr
 from app.calc import tuoi_dan_gian as t
-from app.kb import thanso_v2 as kbts
+from app.kb import nap, ten as _ten, thanso_v2 as kbts
+from app.kb.loi import L as _L
 from app.luangiai import hoang_lich as hl
 from app.luangiai import thoi_gian_lop as L
 from app.luangiai import tuoi_dan_gian as tdg
 
 KB = json.loads((Path(__file__).parents[1] / "kb" / "data" / "ke_hoach_thang_kb.json").read_text(encoding="utf-8"))
+_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _kb() -> dict:
+    return KB if ngon_ngu.la_viet() else nap.doc("ke_hoach_thang_kb.json")
 
 
 def danh_muc() -> list[dict]:
-    return [{"ma": k, "ten": v["ten"], "cau_hoi": v["cau_hoi"]} for k, v in KB["viec"].items()]
+    return [{"ma": k, "ten": v["ten"], "cau_hoi": v["cau_hoi"]} for k, v in _kb()["viec"].items()]
 
 
 def sinh_tu_la_so(la_so) -> dict:
@@ -47,7 +54,12 @@ def sinh_tu_la_so(la_so) -> dict:
 
 def _dm(iso: str) -> str:
     _, m, d = iso.split("-")
-    return f"{int(d)}/{int(m)}"
+    return f"{int(d)}/{int(m)}" if ngon_ngu.la_viet() else f"{_THANG_EN[int(m) - 1]} {int(d)}"
+
+
+def _thang_en(ym: str) -> str:
+    m, y = ym.split("/")
+    return f"{_THANG_EN[int(m) - 1]} {y}"
 
 
 def _hai_la_so(tv_sinh: dict | None, bt_sinh: dict | None, tu: dt.date) -> tuple[list[dict], list[dict]]:
@@ -82,7 +94,7 @@ def _nhip(dau: list, cham: list) -> str:
 
 
 def _nam_luu_y(v: dict, ngay_sinh: dt.date, gioi_tinh: str | None, cac_nam_am: list[int]) -> list[str]:
-    k = KB["nam"]
+    k = _kb()["nam"]
     nsa = tdg.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day)
     ra = []
     if v.get("kiem_nam") == "kim_lau":
@@ -96,20 +108,35 @@ def _nam_luu_y(v: dict, ngay_sinh: dt.date, gioi_tinh: str | None, cac_nam_am: l
             ra.append(k["kim_lau_nu"].format(nam=n, tuoi=tuoi) if kl
                       else k["kim_lau_nu_khong"].format(nam=n, tuoi=tuoi))
     elif v.get("kiem_nam") == "lam_nha":
+        vi = ngon_ngu.la_viet()
+        tdg_kb = None if vi else nap.doc("tuoi_dan_gian_kb.json")
         for n in cac_nam_am:
             x = tdg._danh_gia_nam(nsa, n)
-            ra.append(k["lam_nha_xau"].format(nam=n, tuoi=x["tuoi"], xau=", ".join(x["xau"])) if x["xau"]
+            if vi:
+                xau = x["xau"]
+            else:
+                xau = [s for s in (
+                    (tdg_kb.get("kim_lau") or {}).get(x["kl"], {}).get("ten") if x["kl"] else None,
+                    (tdg_kb.get("hoang_oc") or {}).get(x["ho"], {}).get("ten") if x["ho"] in t.HOANG_OC_XAU else None,
+                    _L("pt.tl.tam_tai", "Tam tai (năm thứ {n})", n=x["tt"]) if x["tt"] else None,
+                ) if s]
+            ra.append(k["lam_nha_xau"].format(nam=n, tuoi=x["tuoi"], xau=", ".join(xau)) if xau
                       else k["lam_nha_tot"].format(nam=n, tuoi=x["tuoi"]))
     return ra
 
 
 def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | None = None,
         tv_sinh: dict | None = None, bt_sinh: dict | None = None) -> dict:
-    if ke_hoach not in KB["viec"]:
-        raise ValueError("Việc không có trong danh mục")
-    v, kd, kc = KB["viec"][ke_hoach], KB["dau"], KB["cham"]
+    kb = _kb()
+    if ke_hoach not in kb["viec"]:
+        raise ValueError("Việc không có trong danh mục" if ngon_ngu.la_viet() else "Plan category not found.")
+    vi = ngon_ngu.la_viet()
+    v, kd, kc = kb["viec"][ke_hoach], kb["dau"], kb["cham"]
     van = kbts.ban_do()
     tv, bt = _hai_la_so(tv_sinh, bt_sinh, hom_nay)
+    lh = dcn = None
+    if not vi:
+        from app.luangiai import doanh_chu_ngay as dcn, lich_hien as lh  # noqa: PLC0415
     thang, m, y = [], hom_nay.month, hom_nay.year
     cac_nam_am: list[int] = []
     for _ in range(12):
@@ -124,10 +151,12 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
         dau, cham = [], []
         if str(s) in v["so_hop"]:
             dau.append(kd["thanso"].format(so=s, hop=v["so_hop"][str(s)]))
+        chi_th = o["chi_thang"] if vi else _ten.ten("chi", o["chi_thang"])
+        chi_tu = o["chi_tuoi"] if vi else _ten.ten("chi", o["chi_tuoi"])
         if cg["loai"] == "thuan":
-            dau.append(kd["con_giap"].format(chi_thang=o["chi_thang"], chi_tuoi=o["chi_tuoi"]))
+            dau.append(kd["con_giap"].format(chi_thang=chi_th, chi_tuoi=chi_tu))
         elif cg["quan_he"] == "xung":
-            cham.append(kc["con_giap"].format(chi_thang=o["chi_thang"], chi_tuoi=o["chi_tuoi"]))
+            cham.append(kc["con_giap"].format(chi_thang=chi_th, chi_tuoi=chi_tu))
         for ma, ds in (("tuvi", tv), ("battu", bt)):
             mc = _muc_15(ds, giua) if ds else None
             if mc == "thuan":
@@ -137,10 +166,17 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
         if not ngay:
             cham.append(kc["khong_ngay"])
         nh = _nhip(dau, cham)
+        ngay_hien = sorted(
+            (
+                {"ngay": n["ngay"], "am": n["am"], "can_chi": n["can_chi"], "diem_cong": n["diem_cong"]} if vi else
+                {"ngay": n["ngay"], "am": lh.am_chu(n["am"]), "can_chi": lh.can_chi(n["can_chi"]), "diem_cong": dcn._nhan_en(n)[0]}
+                for n in ngay[:3]
+            ),
+            key=lambda n: n["ngay"],
+        )
         thang.append({"thang": f"{m}/{y}", "so": s, "nhan_so": van["thang_hop"][str(s)]["nhan"], "chi_thang": o["chi_thang"],
-                      "nhip": nh, "nhan_nhip": KB["nhip"][nh], "dau": dau, "cham": cham, "so_ngay": len(ngay),
-                      "ngay": sorted(({"ngay": n["ngay"], "am": n["am"], "can_chi": n["can_chi"], "diem_cong": n["diem_cong"]}
-                                      for n in ngay[:3]), key=lambda n: n["ngay"])})
+                      "nhip": nh, "nhan_nhip": kb["nhip"][nh], "dau": dau, "cham": cham, "so_ngay": len(ngay),
+                      "ngay": ngay_hien})
         nam_am = hl._calc(giua)["am"]["nam"]
         if nam_am not in cac_nam_am:
             cac_nam_am.append(nam_am)
@@ -151,23 +187,25 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
     duoc = sorted((x for x in thang if x["nhip"] == "duoc"), key=lambda x: (-len(x["dau"]), thu_tu[x["thang"]]))
     tot = sorted((thuan or duoc)[:3], key=lambda x: thu_tu[x["thang"]])
     lui = [x for x in thang if x["nhip"] == "cham"]
-    c = KB["cau"]
-    ten_t = ", ".join(f"tháng {x['thang']}" for x in tot)
+    c = kb["cau"]
+    ten_t = ", ".join(f"tháng {x['thang']}" if vi else _thang_en(x["thang"]) for x in tot)
     tra_loi = (c["tra_loi"] if thuan else c["tra_loi_duoc"] if duoc else c["tra_loi_khong"]).format(viec=v["ten"], thang=ten_t)
     cau = [tra_loi]
     dau_tot = next((x for x in tot if x["ngay"]), None)
     if dau_tot:
-        cau.append(c["ngay"].format(thang=f"tháng {dau_tot['thang']}", ds=", ".join(_dm(n["ngay"]) for n in dau_tot["ngay"])))
+        cau.append(c["ngay"].format(thang=f"tháng {dau_tot['thang']}" if vi else _thang_en(dau_tot["thang"]),
+                                    ds=", ".join(_dm(n["ngay"]) for n in dau_tot["ngay"])))
     if lui:
         ly = sorted({d for x in lui for d in x["cham"]})
-        cau.append(c["lui"].format(thang=", ".join(f"tháng {x['thang']}" for x in lui[:4]), ly_do="; ".join(ly)))
+        cau.append(c["lui"].format(thang=", ".join(f"tháng {x['thang']}" if vi else _thang_en(x["thang"]) for x in lui[:4]),
+                                   ly_do="; ".join(ly)))
     return {"ke_hoach": {"ma": ke_hoach, "ten": v["ten"], "cau_hoi": v["cau_hoi"]},
             "tu": hom_nay.isoformat(), "thang": thang, "tot_nhat": [{"thang": x["thang"], "dau": x["dau"], "ngay": x["ngay"]} for x in tot],
             "nen_lui": [x["thang"] for x in lui], "tra_loi": " ".join(cau),
             "viec_lam": v["viec_lam"], "ranh_gioi": v["ranh_gioi"],
             "nam_luu_y": _nam_luu_y(v, ngay_sinh, gioi_tinh, cac_nam_am),
-            "tap_quan": KB["nam"]["tap_quan"] if v.get("kiem_nam") else "",
+            "tap_quan": kb["nam"]["tap_quan"] if v.get("kiem_nam") else "",
             "cach_xep": c["cach_xep"], "thieu": [] if (tv and bt) else ["gio_sinh"],
             "thieu_loi": "" if (tv and bt) else c["thieu_gio"], "ket": c["ket"],
-            "nguon": "Thần số Pitago · sách lịch (Hiệp Kỷ Biện Phương Thư) · con giáp · Tử vi Nam phái · Bát tự Tử Bình",
-            "trang_thai": KB["trang_thai"]}
+            "nguon": kb["nguon"],
+            "trang_thai": kb["trang_thai"]}

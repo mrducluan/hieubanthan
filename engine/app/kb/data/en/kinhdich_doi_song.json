@@ -11,8 +11,8 @@
  },
  "muc": {
   "thuan": {
-   "nhan": "Favourable",
-   "mo_ta": "The hexagram leans favourable: what you asked about has momentum — the task is to keep the pace and do it the right way.",
+   "nhan": "Favorable",
+   "mo_ta": "The hexagram leans favorable: what you asked about has momentum — the task is to keep the pace and do it the right way.",
    "ket_luan": "This has momentum. Go ahead, but do it the right way."
   },
   "can_bang": {
@@ -46,7 +46,7 @@
      "Keep the old door open while you try the new one."
     ],
     "can_chu_dong": [
-     "Do not hand in your notice until you have a firm job in hand.",
+     "Do not give notice until you have a firm offer in hand.",
      "Find out about the new place properly: ask someone who works there.",
      "Let this busy spell pass, then think again."
     ]
@@ -163,7 +163,7 @@
     "can_bang": [
      "Look at two more places to have something to compare with.",
      "Work out a loan where the monthly repayment is under a third of your income.",
-     "Ask the neighbours about the area."
+     "Ask the neighbors about the area."
     ],
     "can_chu_dong": [
      "Do not pay a deposit before reading the papers carefully.",
@@ -312,7 +312,7 @@
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
      "Look at whether the things you often argue about can be solved.",
-     "See a marriage counsellor if needed."
+     "See a marriage counselor if needed."
     ]
    },
    "cau_tiep": [
@@ -397,7 +397,7 @@
    "hanh_dong": {
     "thuan": [
      "Keep a fixed bedtime and cut down screens in the evening.",
-     "Go for regular check-ups on time.",
+     "Go for regular checkups on time.",
      "Move gently every day."
     ],
     "can_bang": [
@@ -417,7 +417,7 @@
    ]
   },
   "di_xa": {
-   "ten": "Travelling far, moving home or going abroad",
+   "ten": "Traveling far, moving home or going abroad",
    "hanh_dong": {
     "thuan": [
      "Settle your accommodation and job before you go.",
@@ -600,7 +600,7 @@
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
      "Look at whether the things you often argue about can be solved.",
-     "See a marriage counsellor if needed."
+     "See a marriage counselor if needed."
     ]
    },
    "cau_tiep": [
@@ -624,7 +624,7 @@
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
      "Look at whether the things you often argue about can be solved.",
-     "See a marriage counsellor if needed."
+     "See a marriage counselor if needed."
     ]
    },
    "cau_tiep": [

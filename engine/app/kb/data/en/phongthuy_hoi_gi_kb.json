@@ -23,10 +23,12 @@
    "nguon": "Yang Zhai Shi Shu (Great Wandering Year verse) · Ba Zhai Ming Jing.",
    "lien_ket": [
     {
-     "nhan": "Measure the facing direction"
+     "nhan": "Measure the facing direction",
+     "neo": "do-huong"
     },
     {
-     "nhan": "Your four supportive directions"
+     "nhan": "Your four supportive directions",
+     "neo": "menh-quai"
     }
    ]
   },
@@ -44,13 +46,16 @@
    "nguon": "Zang Shu · Yang Zhai Shi Shu · Vietnamese folk practice.",
    "lien_ket": [
     {
-     "nhan": "Survey all 23 signs"
+     "nhan": "Survey all 23 signs",
+     "neo": "khao-sat-nha"
     },
     {
-     "nhan": "Let the system read room photos"
+     "nhan": "Let the system read room photos",
+     "neo": "doc-anh-nha"
     },
     {
-     "nhan": "Stand in the middle, point your phone"
+     "nhan": "Stand in the middle, point your phone",
+     "neo": "vi-tri-vat"
     }
    ]
   },
@@ -68,10 +73,12 @@
    "nguon": "Yang Zhai Shi Shu (couples of different groups).",
    "lien_ket": [
     {
-     "nhan": "Supportive directions by birth year"
+     "nhan": "Supportive directions by birth year",
+     "duong": "/phong-thuy/huong-hop-tuoi"
     },
     {
-     "nhan": "Your Home (add household members)"
+     "nhan": "Your Home (add household members)",
+     "neo": "nha-cua-ban"
     }
    ]
   },
@@ -89,10 +96,12 @@
    "nguon": "Xie Ji Bian Fang Shu (annual stars, Three Killings).",
    "lien_ket": [
     {
-     "nhan": "Sides to avoid renovating in {nam}"
+     "nhan": "Sides to avoid renovating in {nam}",
+     "duong": "/phong-thuy/huong-xau-nam/{nam}"
     },
     {
-     "nhan": "Building-age check"
+     "nhan": "Building-age check",
+     "duong": "/xem-tuoi-lam-nha"
     }
    ]
   },
@@ -111,7 +120,8 @@
    "nguon": "The page's 'form first, formula second' principle.",
    "lien_ket": [
     {
-     "nhan": "Your home journey (add a home, compare two)"
+     "nhan": "Your home journey (add a home, compare two)",
+     "neo": "hanh-trinh-nha"
     }
    ]
   },
@@ -130,10 +140,12 @@
    "nguon": "Yang Zhai San Yao (door – master – stove), applied to premises.",
    "lien_ket": [
     {
-     "nhan": "Premises & Opening"
+     "nhan": "Premises & Opening",
+     "duong": "/co-van-kinh-doanh"
     },
     {
-     "nhan": "Opening-day selection"
+     "nhan": "Opening-day selection",
+     "duong": "/xem-ngay-tot"
     }
    ]
   }
@@ -146,7 +158,7 @@
   "cua.cung_nhom": "House: {nhom_nha}. You: {nhom_menh}. Same group.",
   "cua.khac_nhom": "House: {nhom_nha}. You: {nhom_menh}. Different groups — choose a bedroom and desk on a side that suits you.",
   "cua.huong_hop": "Your four supportive directions: {ds}.",
-  "cua.viec_bu": "Point the bed-head or desk towards one of: {ds}.",
+  "cua.viec_bu": "Point the bed-head or desk toward one of: {ds}.",
   "cua.tran": "The home has points to deal with first ({ds}), so this part stays at 'Balanced' at most until they are handled.",
   "cua.sao_van": "Built / moved in during Period {van}; the door side holds the star pair {son}–{sao_huong}.",
   "cua.sao": "Built / moved in {nam_xay}: Period {van}; the door side holds the star pair {son}–{sao_huong}.",
@@ -158,16 +170,16 @@
   "bc.viec": "{ten}: {lam}",
   "gd.thieu": "Your supportive directions: {ds}. Add the person you live with to find shared ones.",
   "gd.viec.cung_nhom": "Same group: choose door, bed-head and desk from the four shared directions.",
-  "gd.viec.co_chung": "Prioritise the shared direction(s) ({ds}) for the bed-head.",
+  "gd.viec.co_chung": "Prioritize the shared direction(s) ({ds}) for the bed-head.",
   "gd.viec.khong_chung": "No shared direction: door and stove follow the home's owner; bed-head follows whoever sleeps worse; each desk follows its own person.",
   "gd.nguoi": "{ten}: {quai}, {nhom} — supportive: {ds}.",
   "gd.ban": "You",
   "gd.nguoi_2": "Household member",
   "hn.tra_loi": "In {nam} ({can_chi}), keep the {p5} and {p2} sides of the home undisturbed: avoid drilling, digging or major repairs there.",
-  "hn.tra_loi_trung": "In {nam} ({can_chi}), keep the centre of the home and the {p2} side undisturbed: avoid drilling or major repairs there.",
+  "hn.tra_loi_trung": "In {nam} ({can_chi}), keep the center of the home and the {p2} side undisturbed: avoid drilling or major repairs there.",
   "hn.tam_sat": "The {p} side should also be left alone this year (Three Killings).",
   "hn.thai_tue": "The {p} side (Tai Sui) and the opposite {pha} side (Sui Po): tradition avoids starting work facing these two.",
-  "hn.moc": "The year runs from Li Chun (around 4 February), not from 1 January.",
+  "hn.moc": "The year runs from Li Chun (around February 4), not from January 1.",
   "hn.phong": "In your home, the {p} side holds the {phong}.",
   "hn.tuoi": "Your age for building work in {nam_am}: {y}",
   "hn.nhan.5": "keep quiet",

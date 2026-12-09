@@ -62,7 +62,7 @@ THUAT_NGU = [r"que (bien|ho|chu|ban|thuan)", r"hao (dong|bien|the|ung|tinh)", r"
 
 _NGHIENG_THE = [(re.compile(r"(?i)\bquẻ nghiêng về (nên làm|có)\b"), "thế quẻ đang thuận"),
                 (re.compile(r"(?i)\bquẻ nghiêng về (chưa nên lúc này|không)\b"), "thế quẻ khuyên chậm lại lúc này"),
-                (re.compile(r"(?i)\bthe hexagram leans towards (doing it|yes)\b"), "the shape of the hexagram is favourable"),
+                (re.compile(r"(?i)\bthe hexagram leans towards (doing it|yes)\b"), "the shape of the hexagram is favorable"),
                 (re.compile(r"(?i)\bthe hexagram leans towards not now\b"), "the shape of the hexagram says slow down for now")]
 
 
@@ -567,9 +567,9 @@ def tra_loi(cau_hoi: str, che_do: str = "tu_dong", gia_tri_hao: list[int] | None
     `phuong_mai_hoa` (phương vị) cho `cach_ra_que` = mai_hoa_so / mai_hoa_phuong; trả thêm `doc_que`, `chu_de`,
     `can_lam_ro` (câu mơ hồ về dụng thần → hỏi lại trước khi gieo, `can_them` = ["lam_ro"])."""
     if che_do not in CHE_DO:
-        raise ValueError(f"che_do phải là một trong {CHE_DO}")
+        raise ValueError(f"Chế độ đọc phải là một trong {CHE_DO}")
     if chu_de and not kd_ds.kb.chu_de(chu_de):
-        raise ValueError("chu_de không có trong danh mục")
+        raise ValueError("Chủ đề này không có trong danh mục.")
     pl = phan_loai(cau_hoi, che_do)
     kw = dict(gia_tri_hao=gia_tri_hao, thoi_diem=thoi_diem, gieo=gieo, phuong_phap=phuong_phap, cach_ra_que=cach_ra_que,
               dung_llm=dung_llm, lich=lich, chu_de=chu_de, so_mai_hoa=so_mai_hoa, phuong_mai_hoa=phuong_mai_hoa)

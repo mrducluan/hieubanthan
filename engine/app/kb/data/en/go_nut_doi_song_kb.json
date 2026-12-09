@@ -7,7 +7,7 @@
   "mau_la_so": {
     "vcd_du_kien": "On your chart: {cung} ({chi}) has no resident major star, borrowing {sao_muon} from {cung_doi}.",
     "vcd_khong_sao": "opposing trine stars",
-    "vcd_diem_manh": "",
+    "vcd_diem_manh": " Drawing on {sao}, a key strength you can lean on is {diem_manh}.",
     "vcd_goc_nhin": "An empty {cung} is not a deficit — it acts as an adaptable mirror drawing strength from {sao_muon} across the axis.{diem_sang}",
     "kk_du_kien": "On your chart: {sao} sits in {cung} ({chi}).",
     "kk_goc_nhin": "In {cung}, {sao} carries two sides: unconventional speed and crisis agility when channeled into focused craft, balanced by watching impulsive leaps.",

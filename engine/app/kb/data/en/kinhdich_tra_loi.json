@@ -40,7 +40,7 @@
   },
   "lui": {
    "nhan": "better to stop or pull back",
-   "y": "the line text leans towards not acting, or withdrawing",
+   "y": "the line text leans toward not acting, or withdrawing",
    "vap": "forcing it through because you have already put in so much",
    "nen": "stop here, keep what can still be kept, and look for another direction"
   },
@@ -53,7 +53,7 @@
  },
  "nghieng": {
   "co": {
-   "nhan": "Leans towards yes"
+   "nhan": "Leans toward yes"
   },
   "dieu_kien": {
    "nhan": "Yes, with conditions"
@@ -69,16 +69,16 @@
   "co_nen": {
    "ten": "should I",
    "cau_dau": {
-    "co": "The hexagram leans towards doing it: {ly_do}.",
+    "co": "The hexagram leans toward doing it: {ly_do}.",
     "dieu_kien": "It can be done, but with conditions: {ly_do}.",
     "chua_voi": "Do not rush it: {ly_do}.",
-    "chua": "The hexagram leans towards not now: {ly_do}."
+    "chua": "The hexagram leans toward not now: {ly_do}."
    }
   },
   "ket_qua": {
    "ten": "will it work out",
    "cau_dau": {
-    "co": "The hexagram leans towards yes: {ly_do}.",
+    "co": "The hexagram leans toward yes: {ly_do}.",
     "dieu_kien": "Yes, but slowly and with conditions: {ly_do}.",
     "chua_voi": "Not clear yet — it needs more time: {ly_do}.",
     "chua": "Difficult for now: {ly_do}."
@@ -204,7 +204,7 @@
   }
  },
  "the_ung": {
-  "ung_sinh_the": "{nguoi} is turning towards you and wants to support you",
+  "ung_sinh_the": "{nguoi} is turning toward you and wants to support you",
   "the_sinh_ung": "you are the one giving more; {nguoi} is receiving more than giving",
   "ung_khac_the": "{nguoi} is putting pressure on you; it is not smooth yet",
   "the_khac_ung": "you hold the initiative, but it is easy to push {nguoi} too hard",
@@ -230,7 +230,7 @@
   "tuan_khong": "{ten} is falling into a gap — the time has not come yet; things will be clearer once this stretch has passed",
   "nguyet_pha": "{ten} is clashed by this month — this month is hard; look again next month",
   "nhap_mo": "{ten} is locked in — the matter is stuck and needs something to open it",
-  "hoa_xau": "the changing line turns into an unfavourable pattern ({loai}) — if you act, plan your way out",
+  "hoa_xau": "the changing line turns into an unfavorable pattern ({loai}) — if you act, plan your way out",
   "que_bien_xau": "the matter is moving into the pattern of {bien} — the hard part comes later",
   "the_sinh_dung": "you are giving more than you receive",
   "dung_khac_the": "circumstances are pressing on you"

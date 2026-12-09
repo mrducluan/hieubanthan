@@ -107,7 +107,7 @@ def test_cap_quan_ly_va_muc_tieu_doi_loi():
 
 
 def test_ban_anh_khong_chu_viet():
-    bo = {"can_chi", "luu_y_ngay", "ky_dan_gian", "quan_he_tuoi", "am"}
+    bo = {"quan_he_tuoi"}
     with ngon_ngu.dung("en"):
         for gio in ("09:30", None):
             kq = _kq(gio=gio, muc="ky_ket", cap="giam_doc")

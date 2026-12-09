@@ -145,7 +145,7 @@
    "giai_thich_hien_dai": "Facing a place where grieving people pass, or ambulance lights late at night, makes it hard to feel calm; in practice there is also noise and a heavy mood.",
    "viec": [
     {
-     "lam": "Turn chairs and beds towards the inside of the house; spend most of the day in rooms at the back."
+     "lam": "Turn chairs and beds toward the inside of the house; spend most of the day in rooms at the back."
     },
     {
      "lam": "Curtains and plants at the windows on that side; warm lights in the living room."
@@ -156,7 +156,7 @@
    ]
   },
   "no_hau": {
-   "tieu_de": "A plot that widens or narrows towards the back",
+   "tieu_de": "A plot that widens or narrows toward the back",
    "noi_dung": "The belief: a plot wider at the back holds qi; one that narrows at the back lets qi slip away.",
    "goi_y": "A plot that narrows at the back can still be laid out well; what matters is function and light.",
    "giai_thich_hien_dai": "A plot wider at the back gives roomy rear space for bedrooms and an open back yard; one that narrows leaves the back cramped and hard to light and air.",
@@ -191,8 +191,8 @@
   },
   "tu_linh": {
    "tieu_de": "Green Dragon on the left, White Tiger on the right",
-   "noi_dung": "The four-animal model: the Black Tortoise behind (support), the Red Phoenix in front (open), and the left (Green Dragon) a little higher than the right (White Tiger). For a townhouse: a neighbour on the left that is taller or level is the easier case.",
-   "goi_y": "You can't change your neighbours' houses — focus on solid support behind (a full wall) and openness in front."
+   "noi_dung": "The four-animal model: the Black Tortoise behind (support), the Red Phoenix in front (open), and the left (Green Dragon) a little higher than the right (White Tiger). For a townhouse: a neighbor on the left that is taller or level is the easier case.",
+   "goi_y": "You can't change your neighbors' houses — focus on solid support behind (a full wall) and openness in front."
   },
   "bep_doi_cua": {
    "tieu_de": "Stove facing the front door",
@@ -213,7 +213,7 @@
   },
   "wc_giua_nha": {
    "tieu_de": "A bathroom in the middle of the house",
-   "noi_dung": "The belief: the centre is the 'heart' of the house, so a toilet there is not good. In practice: smells, damp, hard to ventilate.",
+   "noi_dung": "The belief: the center is the 'heart' of the house, so a toilet there is not good. In practice: smells, damp, hard to ventilate.",
    "goi_y": "Use mechanical ventilation and keep it dry and clean; in a new build, move it to a corner.",
    "giai_thich_hien_dai": "A central bathroom usually has no window and relies on a shared duct; weak extraction leaves damp and smells hanging in the middle of the house and spreading to other rooms.",
    "viec": [
@@ -221,7 +221,7 @@
      "lam": "Keep the door shut, wipe the floor dry after showers, don't dry laundry in there."
     },
     {
-     "lam": "An extractor fan with enough power on a timer; close the toilet lid when flushing; essential oils or activated charcoal to absorb moisture."
+     "lam": "An exhaust fan with enough power on a timer; close the toilet lid when flushing; essential oils or activated charcoal to absorb moisture."
     },
     {
      "lam": "Separate the wet and dry zones, change which way the door opens (or use a concealed door); in an apartment the service shafts can't move, so don't knock walls down to relocate the room."
@@ -300,7 +300,7 @@
    "tieu_de": "Room doors facing each other",
    "noi_dung": "The belief: two doors directly facing cause 'quarrelling'. In practice: little privacy, draughts.",
    "goi_y": "Use a curtain, hang the doors to open away from each other, keep them closed.",
-   "giai_thich_hien_dai": "Two room doors facing each other let each room see into the other and carry sound straight across; in an apartment, a door facing the neighbour's door can also clash when both open.",
+   "giai_thich_hien_dai": "Two room doors facing each other let each room see into the other and carry sound straight across; in an apartment, a door facing the neighbor's door can also clash when both open.",
    "viec": [
     {
      "lam": "Make a habit of closing room doors; keep the bed off the straight line between the two doors."
@@ -315,7 +315,7 @@
   },
   "nha_chu_l": {
    "tieu_de": "An L-shaped house or a house with a missing corner",
-   "noi_dung": "Eight Mansions: a missing corner means a missing sector of the house (for example, missing the North-West means missing Qian). In practice: awkward, not-quite-square rooms.",
+   "noi_dung": "Eight Mansions: a missing corner means a missing sector of the house (for example, missing the Northwest means missing Qian). In practice: awkward, not-quite-square rooms.",
    "goi_y": "Rearrange how rooms are used and use a garden or yard to fill the missing part; there is no need to buy objects to 'fix' it.",
    "giai_thich_hien_dai": "An L-shaped house or one with a missing corner has dark corners, broken walkways and parts far from a window; it feels cramped and lopsided.",
    "viec": [
@@ -343,7 +343,7 @@
      "lam": "Uplighting on the ceiling to soften the beam; a bed canopy or drape."
     },
     {
-     "lam": "A flat plasterboard ceiling or a stepped, rounded one to hide the beam (no need to touch the structure)."
+     "lam": "A flat drywall ceiling or a stepped, rounded one to hide the beam (no need to touch the structure)."
     }
    ]
   },
@@ -401,7 +401,7 @@
   "cai_nhau": {
    "tieu_de": "A household that argues a lot",
    "noi_dung": "Feng shui can't replace talking to each other. An open, well-lit room with less clutter can ease tension.",
-   "goi_y": "Keep one comfortable shared corner for the whole family; if conflict drags on, consider family counselling."
+   "goi_y": "Keep one comfortable shared corner for the whole family; if conflict drags on, consider family counseling."
   },
   "cua_hang": {
    "tieu_de": "Shops and offices",
@@ -414,15 +414,15 @@
    "goi_y": "Be clear which one you use; put light, ventilation and a floor that isn't too damp first."
   },
   "hoa_giai": {
-   "tieu_de": "Making up for an unfavourable direction",
-   "noi_dung": "Eight Mansions suggests turning a side door, your seat, the head of the bed and the stove's control side towards the occupant's good directions ('sit on the weak, face the good').",
+   "tieu_de": "Making up for an unfavorable direction",
+   "noi_dung": "Eight Mansions suggests turning a side door, your seat, the head of the bed and the stove's control side toward the occupant's good directions ('sit on the weak, face the good').",
    "goi_y": "Adjust the layout first; there is no need to buy expensive objects. We do not recommend any objects."
   },
   "cau_thang_giua_nha": {
    "tieu_de": "Stairs in the middle of the house",
-   "noi_dung": "The belief: stairs right in the centre pierce the 'heart' of the house, stirring qi up and down so the household can't settle. In practice: central stairs cut the space up, block light and stop air flowing through the house.",
+   "noi_dung": "The belief: stairs right in the center pierce the 'heart' of the house, stirring qi up and down so the household can't settle. In practice: central stairs cut the space up, block light and stop air flowing through the house.",
    "goi_y": "Add a light well or lights so the middle of the house is bright; don't let the bottom step point straight at the front door; in a new build, set the stairs against a side wall.",
-   "giai_thich_hien_dai": "When the stairs take up the very centre, every room has to wrap around them: the ground floor is split in two, light from the front door and the light well can't get through, and footsteps and voices carry to every floor. The middle of the house ends up dark and it is hard to fit one continuous living room.",
+   "giai_thich_hien_dai": "When the stairs take up the very center, every room has to wrap around them: the ground floor is split in two, light from the front door and the light well can't get through, and footsteps and voices carry to every floor. The middle of the house ends up dark and it is hard to fit one continuous living room.",
    "viec": [
     {
      "lam": "Keep the space under the stairs clear; open curtains and doors around the stairs by day so light reaches the middle of the house."
@@ -462,7 +462,7 @@
      "lam": "Change part of the water and wipe the glass regularly; don't keep the tank in a bedroom or right next to the cooktop; keep cables tidy and never across the water."
     },
     {
-     "lam": "A covered socket above the water line plus a residual-current device; a quiet filter and a timer for the light; a drip tray under the tank."
+     "lam": "A covered socket above the water line plus a GFCI outlet; a quiet filter and a timer for the light; a drip tray under the tank."
     },
     {
      "lam": "For a large tank, use a dedicated load-bearing stand and waterproof the floor around it; the new spot must be airy and have a way to drain water."
@@ -541,7 +541,7 @@
    "tieu_de": "An old well in the garden or house",
    "noi_dung": "Folk belief: an old well no longer used should be filled in properly, with an offering to the land as local custom has it, never in a hurry or with rubbish. In practice: an abandoned well is dangerous for small children and easily pollutes the groundwater.",
    "goi_y": "If it is no longer used: cover it securely today, then fill it with clean sand and soil in layers (ask an experienced builder); whether to make an offering to the land is up to your family. Don't throw rubbish or waste into the well.",
-   "giai_thich_hien_dai": "An open well can cause people or pets to fall in; standing water breeds mosquitoes; waste dumped into it seeps into the whole neighbourhood's water. Filled properly, the ground won't sink later either.",
+   "giai_thich_hien_dai": "An open well can cause people or pets to fall in; standing water breeds mosquitoes; waste dumped into it seeps into the whole neighborhood's water. Filled properly, the ground won't sink later either.",
    "viec": [
     {
      "lam": "Cover the mouth of the well with a strong board and seal it today; tell small children to stay away."
@@ -598,7 +598,7 @@
      "lam": "Look for stains or damp on the kitchen ceiling; sniff for odd smells around the ceiling when the toilet upstairs is flushed."
     },
     {
-     "lam": "A plasterboard ceiling with an inspection hatch to check the pipes; replace the seals and sealant around the base of the upstairs toilet."
+     "lam": "A drywall ceiling with an inspection hatch to check the pipes; replace the seals and sealant around the base of the upstairs toilet."
     },
     {
      "lam": "Re-waterproof the upstairs bathroom floor; in a major renovation, run the drain down the wall instead of across the kitchen ceiling."
@@ -607,9 +607,9 @@
   },
   "cay_trong_phong_ngu": {
    "tieu_de": "Plants in the bedroom",
-   "noi_dung": "Folk belief: a bedroom should be calm with few large plants, since plants 'compete for qi' with the sleeper. In practice: a few small, easy-care pots are fine; big plants, damp soil and standing water in saucers are the real worry because of mould and mosquitoes.",
+   "noi_dung": "Folk belief: a bedroom should be calm with few large plants, since plants 'compete for qi' with the sleeper. In practice: a few small, easy-care pots are fine; big plants, damp soil and standing water in saucers are the real worry because of mold and mosquitoes.",
    "goi_y": "Keep one or two small pots near the window, not right by the head of the bed; water just enough and don't let saucers hold standing water. If you are prone to pollen allergies, keep plants in the living room.",
-   "giai_thich_hien_dai": "Plants in a closed room at night don't use up any meaningful amount of air, but damp soil and water under the pot breed mould and mosquitoes; strongly scented flowers can make sleep harder.",
+   "giai_thich_hien_dai": "Plants in a closed room at night don't use up any meaningful amount of air, but damp soil and water under the pot breed mold and mosquitoes; strongly scented flowers can make sleep harder.",
    "viec": [
     {
      "lam": "Move pots away from the head of the bed; empty the saucers every day."
@@ -629,7 +629,7 @@
    "giai_thich_hien_dai": "Places of worship get crowded on their festival calendar: noise, incense smoke and cars parked by your door are real; ordinary days are quiet. Whether it suits you depends on your household's routine.",
    "viec": [
     {
-     "lam": "Ask the neighbours about the festival calendar and bell times; visit on a full-moon day before deciding to buy."
+     "lam": "Ask the neighbors about the festival calendar and bell times; visit on a full-moon day before deciding to buy."
     },
     {
      "lam": "Heavy curtains and well-sealed windows on the side facing the place of worship; a light row of plants in front."
@@ -642,14 +642,14 @@
   "cua_phong_doi_wc": {
    "tieu_de": "Bedroom door facing the bathroom door",
    "noi_dung": "Folk belief: a bedroom door looking straight at the bathroom door lets 'unclean qi' flow straight into the room. In practice: smells, damp and the sound of water from the bathroom get into the bedroom.",
-   "goi_y": "Always keep the bathroom door shut and run the extractor after use; hang a curtain or set a low shelf so the two doors don't look straight at each other. No need to swap rooms.",
+   "goi_y": "Always keep the bathroom door shut and run the exhaust fan after use; hang a curtain or set a low shelf so the two doors don't look straight at each other. No need to swap rooms.",
    "giai_thich_hien_dai": "Two facing doors make a straight draught: smells and damp from the bathroom reach the bedroom faster, and flushing at night wakes you more easily.",
    "viec": [
     {
      "lam": "Close the bathroom door when not in use; open the bedroom window to air the room every morning."
     },
     {
-     "lam": "Fit an extractor fan and door seals to the bathroom; hang a curtain at the bedroom door."
+     "lam": "Fit an exhaust fan and door seals to the bathroom; hang a curtain at the bedroom door."
     },
     {
      "lam": "When you renovate, offset the bathroom door or add a small partition in the corridor."
@@ -676,7 +676,7 @@
   "tranh_treo": {
    "tieu_de": "Pictures and photos on the walls",
    "noi_dung": "Folk belief: water pictures (waterfalls, rivers) should flow into the house and not hang behind the main seat; mountains or steady landscapes suit the wall behind a sofa or desk ('having support'); large photos or pictures over the bed should be hung securely and not be too heavy. In practice: a heavy picture above where you sit or sleep is a safety issue if it falls.",
-   "goi_y": "Behind the sofa, choose a steady landscape in calm colours; hang a waterfall picture on the wall facing the entrance with the water flowing into the house; for a wedding photo over the bed, choose a light frame, screwed in firmly or stood on a shelf.",
+   "goi_y": "Behind the sofa, choose a steady landscape in calm colors; hang a waterfall picture on the wall facing the entrance with the water flowing into the house; for a wedding photo over the bed, choose a light frame, screwed in firmly or stood on a shelf.",
    "giai_thich_hien_dai": "A seat with a solid wall and a calm picture behind it feels settled; a heavy picture right above your head at night makes many people uneasy, and it is dangerous if it falls.",
    "viec": [
     {
@@ -708,19 +708,19 @@
    ]
   },
   "mau_son": {
-   "tieu_de": "Paint and tile colours by element",
-   "noi_dung": "Folk tradition picks colours by the element of your destiny: Metal suits white, grey and silver (its own element) plus yellow and earthy brown (Earth produces Metal); Wood suits green (its own) plus blue and black (Water produces Wood); Water suits blue and black (its own) plus white and grey (Metal produces Water); Fire suits red, pink and orange (its own) plus green (Wood produces Fire); Earth suits yellow and earthy brown (its own) plus red and orange (Fire produces Earth). Colour is a folk suggestion; it cannot change your luck.",
-   "goi_y": "Use your element's colours as accents (one feature wall, curtains, cushions) rather than painting the whole room; main walls are still best in light, soft colours so the home stays bright. Very dark floor tiles make a room feel stuffy and show dust — light or wood-tone floors are easier to live with.",
-   "giai_thich_hien_dai": "Wall and floor colours decide whether a room is bright or dim: light walls and a mid-tone floor make it feel spacious and save on lighting. Colours the occupants actually like matter just as much — using your element's colour in the details is enough.",
+   "tieu_de": "Paint and tile colors by element",
+   "noi_dung": "Folk tradition picks colors by the element of your destiny: Metal suits white, gray and silver (its own element) plus yellow and earthy brown (Earth produces Metal); Wood suits green (its own) plus blue and black (Water produces Wood); Water suits blue and black (its own) plus white and gray (Metal produces Water); Fire suits red, pink and orange (its own) plus green (Wood produces Fire); Earth suits yellow and earthy brown (its own) plus red and orange (Fire produces Earth). Color is a folk suggestion; it cannot change your luck.",
+   "goi_y": "Use your element's colors as accents (one feature wall, curtains, cushions) rather than painting the whole room; main walls are still best in light, soft colors so the home stays bright. Very dark floor tiles make a room feel stuffy and show dust — light or wood-tone floors are easier to live with.",
+   "giai_thich_hien_dai": "Wall and floor colors decide whether a room is bright or dim: light walls and a mid-tone floor make it feel spacious and save on lighting. Colors the occupants actually like matter just as much — using your element's color in the details is enough.",
    "viec": [
     {
-     "lam": "Add your element's colours with what you have: cushions, a tablecloth, plant pots; clear away dark items from spots that lack light."
+     "lam": "Add your element's colors with what you have: cushions, a tablecloth, plant pots; clear away dark items from spots that lack light."
     },
     {
-     "lam": "Change curtains or a rug, or paint one feature wall in a colour that suits your element."
+     "lam": "Change curtains or a rug, or paint one feature wall in a color that suits your element."
     },
     {
-     "lam": "When repainting or retiling, choose a fairly light floor and soft main walls, and keep your element's colour for small areas."
+     "lam": "When repainting or retiling, choose a fairly light floor and soft main walls, and keep your element's color for small areas."
     }
    ]
   },
@@ -743,15 +743,15 @@
   },
   "nha_toi_am": {
    "tieu_de": "A dark, damp, poorly lit house",
-   "noi_dung": "The old books value a house that is 'bright, dry and airy' — a dark, damp house leaves qi stagnant. In practice: no sun and damp mould make the air stuffy, wear out furniture and leave the occupants sluggish. This is the thing to fix before any question of direction.",
+   "noi_dung": "The old books value a house that is 'bright, dry and airy' — a dark, damp house leaves qi stagnant. In practice: no sun and damp mold make the air stuffy, wear out furniture and leave the occupants sluggish. This is the thing to fix before any question of direction.",
    "goi_y": "Open up routes for light and air (a light well, windows, vents), fix leaks and damp walls first, then think about arrangement.",
-   "giai_thich_hien_dai": "Light and air decide whether a home is easy to live in: with enough sun it stays dry with little mould and needs fewer lights by day; dark, damp rooms leave people tired and reluctant to come home.",
+   "giai_thich_hien_dai": "Light and air decide whether a home is easy to live in: with enough sun it stays dry with little mold and needs fewer lights by day; dark, damp rooms leave people tired and reluctant to come home.",
    "viec": [
     {
      "lam": "Open windows and vents every morning; clear things that block light along the middle of the house."
     },
     {
-     "lam": "Fit an extractor fan and a dehumidifier; use warm-white bright lighting in the middle of a narrow tube house."
+     "lam": "Fit an exhaust fan and a dehumidifier; use warm-white bright lighting in the middle of a narrow tube house."
     },
     {
      "lam": "Add a light well or skylight in the middle of the house, fix leaks and damp-proof the walls when you renovate."
@@ -760,7 +760,7 @@
   },
   "dat_meo": {
    "tieu_de": "A misshapen or triangular plot",
-   "noi_dung": "The old books favour square plots that widen at the back; triangular plots with many sharp corners are seen as poor at holding qi. In practice: a misshapen plot is hard to fit square rooms on, sharp corners are wasted, and building costs more.",
+   "noi_dung": "The old books favor square plots that widen at the back; triangular plots with many sharp corners are seen as poor at holding qi. In practice: a misshapen plot is hard to fit square rooms on, sharp corners are wasted, and building costs more.",
    "goi_y": "If you are weighing up a misshapen plot: sketch a floor plan to see how much usable square space is left; build a square block on the main part and use the sharp corners for a yard, garden or storage.",
    "giai_thich_hien_dai": "Square rooms are easy to furnish and live in; a misshapen plot forces narrow, empty or awkward corners, so the usable value is lower than the area on the deed.",
    "viec": [
@@ -777,7 +777,7 @@
   },
   "goc_nhon": {
    "tieu_de": "A sharp corner or wall edge of another building pointing at you",
-   "noi_dung": "Landform feng shui calls this 'corner sha': a corner, roof edge or outside wall edge pointing straight at a door or window. In practice: you always see a sharp edge thrusting towards you, which is uncomfortable over time; inside the house, sharp corners mean bumps and scrapes.",
+   "noi_dung": "Landform feng shui calls this 'corner sha': a corner, roof edge or outside wall edge pointing straight at a door or window. In practice: you always see a sharp edge thrusting toward you, which is uncomfortable over time; inside the house, sharp corners mean bumps and scrapes.",
    "goi_y": "Block the straight view of the sharp corner with a curtain, a broad leafy plant or louvres; indoors, round off or pad cabinet and wall corners you often knock.",
    "giai_thich_hien_dai": "A sharp edge right in your line of sight makes many people tense without knowing why; blocking part of the view is enough to feel easier. Sharp corners inside the house are simply easy to bump into.",
    "viec": [
@@ -795,7 +795,7 @@
   "nha_cu_mua_lai": {
    "tieu_de": "An older house bought second-hand, before moving in",
    "noi_dung": "Folk custom: before moving into an older house people usually clean it thoroughly, repair and repaint, open it up to air, then choose a day to move in and light incense to announce themselves, following family custom. In practice: this is the time to check wiring, plumbing, waterproofing and termites — easiest while the house is empty.",
-   "goi_y": "Work in order: check electrics, plumbing, leaks and termites; repair, repaint and clean thoroughly; air the house for a few days; then move your things in and hold any ceremony your family follows.",
+   "goi_y": "Work in order: check electrical wiring, plumbing, leaks and termites; repair, repaint and clean thoroughly; air the house for a few days; then move your things in and hold any ceremony your family follows.",
    "giai_thich_hien_dai": "A house someone else lived in for years often has hidden faults: old wiring, leaking pipes, damp walls. Fixing them while the house is empty is cheaper and more reassuring; a deep clean that clears the old smell also helps it feel like 'your' home.",
    "viec": [
     {
@@ -822,7 +822,7 @@
      "lam": "Lay a thick rug and rubber pads under the bed legs to cut noise; seal the door between the house and the garage."
     },
     {
-     "lam": "Fit a soundproof, insulated garage ceiling and an extractor fan in the garage when you renovate."
+     "lam": "Fit a soundproof, insulated garage ceiling and an exhaust fan in the garage when you renovate."
     }
    ]
   },
@@ -918,15 +918,15 @@
   },
   "quai_huong": {
    "tieu_de": "Directions and trigrams",
-   "noi_dung": "The eight directions match eight trigrams: North–Kan, North-East–Gen, East–Zhen, South-East–Xun, South–Li, South-West–Kun, West–Dui, North-West–Qian. The house trigram comes from the SITTING direction (opposite the facing)."
+   "noi_dung": "The eight directions match eight trigrams: North–Kan, Northeast–Gen, East–Zhen, Southeast–Xun, South–Li, Southwest–Kun, West–Dui, Northwest–Qian. The house trigram comes from the SITTING direction (opposite the facing)."
   },
   "dong_tay_tu_menh": {
    "tieu_de": "Which directions suit the East group and the West group?",
-   "noi_dung": "In Eight Mansions, the East group (Kan, Li, Zhen, Xun) suits North, South, East and South-East; the West group (Qian, Kun, Gen, Dui) suits West, North-West, South-West and North-East. Within each group every trigram has its own order Sheng Qi → Tian Yi → Yan Nian → Fu Wei, so your birth year and sex are needed to know which direction is best for each person."
+   "noi_dung": "In Eight Mansions, the East group (Kan, Li, Zhen, Xun) suits North, South, East and Southeast; the West group (Qian, Kun, Gen, Dui) suits West, Northwest, Southwest and Northeast. Within each group every trigram has its own order Sheng Qi → Tian Yi → Yan Nian → Fu Wei, so your birth year and sex are needed to know which direction is best for each person."
   }
  },
  "mau": {
-  "can_nam_sinh": "To see which directions suit you we need your birth year and sex (ideally your full date of birth, since the Kua year turns at Li Chun, the Start of Spring, around 4 February).",
+  "can_nam_sinh": "To see which directions suit you we need your birth year and sex (ideally your full date of birth, since the Kua year turns at Li Chun, the Start of Spring, around February 4).",
   "hop": "For a couple we need both people's birth years and sexes. When two people are in different East/West groups, we show how to split directions person by person rather than choosing for you.",
   "tu_choi_vat_pham": "We do not recommend objects to 'cure', 'attract wealth' or charms of any kind."
  },
@@ -935,13 +935,13 @@
   "dan_gian": "This item is a common folk belief, not a rule in the classical books — the practical reasons are given so you can weigh it yourself.",
   "nam": "Annual stars and building-age rules are traditional conventions; don't put off necessary work (safety repairs) because of them.",
   "am_trach": "Grave feng shui is a cultural belief; we never attribute anyone's luck to a grave.",
-  "vat_treo": "Mirrors, wind chimes or bagua plaques hung by the door: treat them as decoration and as a screen for the view — we don't class anything as a 'cure', and there is nothing you need to buy for a peaceful home. A mirror aimed straight at the house opposite easily causes friction with neighbours; taking it down lightens the doorway and the mood."
+  "vat_treo": "Mirrors, wind chimes or bagua plaques hung by the door: treat them as decoration and as a screen for the view — we don't class anything as a 'cure', and there is nothing you need to buy for a peaceful home. A mirror aimed straight at the house opposite easily causes friction with neighbors; taking it down lightens the doorway and the mood."
  },
  "bo_cuc": {
   "vi_tri_phong": {
    "cua_chinh": {
     "tieu_de": "The front door (door)",
-    "noi_dung": "The Three Essentials of Yang Dwellings treats the door as one of the three key elements of a home: it should open in a good direction, Sheng Qi being the most favoured.",
+    "noi_dung": "The Three Essentials of Yang Dwellings treats the door as one of the three key elements of a home: it should open in a good direction, Sheng Qi being the most favored.",
     "thuc_te": "The door welcomes people and light; just as important is a clear, unblocked entrance."
    },
    "phong_ngu_chinh": {
@@ -956,7 +956,7 @@
    },
    "ve_sinh": {
     "tieu_de": "Bathroom",
-    "noi_dung": "The common Eight Mansions view: put the bathroom in a weak direction, avoid the centre and avoid the Sheng Qi and Fu Wei directions.",
+    "noi_dung": "The common Eight Mansions view: put the bathroom in a weak direction, avoid the center and avoid the Sheng Qi and Fu Wei directions.",
     "thuc_te": "Most important is that it is dry, airy and kept shut; it should not open straight onto the kitchen or dining room."
    },
    "ban_tho": {
@@ -994,15 +994,15 @@
  "quy_tac_thuc_hanh": {
   "moc_lap_xuan": {
    "tieu_de": "The feng shui year turns at Li Chun (Start of Spring)",
-   "noi_dung": "Annual stars, Flying Star periods and the BaZi year turn at the hour of Li Chun (around 3–5 February), not on the first day of Tet or 1 January. The Kua number also uses Li Chun by default; for the folk Tet-based count, the 'Start of year' switch lets you compare."
+   "noi_dung": "Annual stars, Flying Star periods and the BaZi year turn at the hour of Li Chun (around February 3–5), not on the first day of Tet or January 1. The Kua number also uses Li Chun by default; for the folk Tet-based count, the 'Start of year' switch lets you compare."
   },
   "hanh_lang_chung_cu": {
    "tieu_de": "Apartments: deal with things inside your own door",
-   "noi_dung": "Narrow apartment corridors with doors facing doors are normal. Everything you do stays inside your own door: curtains, an entrance screen, frosted film, plants. Don't hang mirrors, pointed objects or anything aimed at your neighbour's door — it causes ill feeling and breaks building rules."
+   "noi_dung": "Narrow apartment corridors with doors facing doors are normal. Everything you do stays inside your own door: curtains, an entrance screen, frosted film, plants. Don't hang mirrors, pointed objects or anything aimed at your neighbor's door — it causes ill feeling and breaks building rules."
   },
   "khong_dap_ket_cau": {
    "tieu_de": "Apartments: don't break beams or move service shafts",
-   "noi_dung": "Concrete beams and bathroom service shafts belong to the building's shared structure. There is no advice to 'knock out the bathroom and move it to another corner' or to 'cut the beam'. What you can do: shift the bed and desk, change which way the bathroom door opens, an extractor fan, a rounded plasterboard ceiling."
+   "noi_dung": "Concrete beams and bathroom service shafts belong to the building's shared structure. There is no advice to 'knock out the bathroom and move it to another corner' or to 'cut the beam'. What you can do: shift the bed and desk, change which way the bathroom door opens, an exhaust fan, a rounded drywall ceiling."
   },
   "dao_bep_khong_phai_bep": {
    "tieu_de": "A kitchen island is not a stove",
@@ -1022,11 +1022,11 @@
   }
  },
  "mau_an_toan": "The old books link this pair of stars with {thu} — this is a reminder to look after your home with care, not a forecast.",
- "_nguon": "Editorial draft drawing on The Three Essentials of Yang Dwellings, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labelled as such; not yet checked against the original texts.",
+ "_nguon": "Editorial draft drawing on The Three Essentials of Yang Dwellings, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labeled as such; not yet checked against the original texts.",
  "phan_kim": {
   "nhan": {
-   "vuong": "slot the book favours",
-   "tuong": "slot the book favours",
+   "vuong": "slot the book favors",
+   "tuong": "slot the book favors",
    "co": "slot the book advises against",
    "sat": "slot the book advises against",
    "hu": "slot the book advises against"
@@ -1038,12 +1038,12 @@
    "sat": "Sha star",
    "hu": "Empty"
   },
-  "tom_chac": "Sitting {son}, {lech}° off the mountain centre: division {phan}/10, fen jin slot {can} {chi} ({nhan}).",
-  "tom_chua_chac": "Sitting {son}, {lech}° off the mountain centre. With a margin of about ±{sai_so}°, the sitting could fall in {n} fen jin slots: {ds}. Each slot is only 3° wide, so we cannot tell which one yet.",
+  "tom_chac": "Sitting {son}, {lech}° off the mountain center: division {phan}/10, fen jin slot {can} {chi} ({nhan}).",
+  "tom_chua_chac": "Sitting {son}, {lech}° off the mountain center. With a margin of about ±{sai_so}°, the sitting could fall in {n} fen jin slots: {ds}. Each slot is only 3° wide, so we cannot tell which one yet.",
   "can_chinh_xac": "To read a single slot you need a more precise bearing: from a surveyed floor plan, a practitioner's luopan, or two points on a satellite image at least 15 m apart.",
   "giai_thich": {
    "phan_so": "The luopan splits each 15° mountain into 10 divisions of 1.5°. An offset of 2 divisions (3°) is called 'two-eight', 3 divisions (4.5°) 'three-seven'.",
-   "phan_kim": "Each mountain is also split into 5 fen jin slots of 3°, each carrying a stem-branch pair. The book favours 2 of the 5 (stems Bing, Ding, Geng, Xin): 48 favoured and 72 avoided around the ring.",
+   "phan_kim": "Each mountain is also split into 5 fen jin slots of 3°, each carrying a stem-branch pair. The book favors 2 of the 5 (stems Bing, Ding, Geng, Xin): 48 favored and 72 avoided around the ring.",
    "phai": "This is the San He school's method for fixing the exact angle of a grave or a new building. Xuan Kong's rule for an offset facing is a different rule and does not come from this book.",
    "dung_khi": "A home you already live in does not need to be turned to fit a fen jin slot. Use this for new builds or when comparing notes with a practitioner."
   },

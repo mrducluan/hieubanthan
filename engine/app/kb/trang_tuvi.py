@@ -392,7 +392,7 @@ def _khi_en(dk: dict) -> str:
     ds = dk.get("do_sang")
     sang = ("" if ds is None else "bright or fallen" if isinstance(ds, list)
             else ("both " if len(sao) == 2 else "all " if len(sao) > 2 else "")
-            + ("bright (Temple, Prosperous or Favourable)" if ds == "sang" else "fallen (dim)"))
+            + ("bright (Temple, Prosperous, or Favorable)" if ds == "sang" else "fallen (dim)"))
     S = lambda x: [ts(y) for y in x]  # noqa: E731
     chu: list[str] = []
     dong_cung = False

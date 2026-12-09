@@ -1,72 +1,73 @@
 {
   "_nguon": "Stage 4.2 & Stage 5 English overlay — Planetary Cycles, Transits & Life Milestones.",
-  "_trang_thai": "nhap_may",
+  "_trang_thai": "bien_tap",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "bien_tap_chiem_tinh_2026",
   "school_id": "chiem_tinh_tay",
   "saturn_return": {
     "lan_1_29_tuoi": {
       "ten": "First Saturn Return (around ages 28–30)",
-      "y_nghia": "Saturn completes its ~29.5-year orbit back to its natal degree: a threshold for pruning borrowed expectations and committing to authentic adult structure.",
+      "y_nghia": "Saturn comes back to the exact place it held at your birth after about 29.5 years: a time to sort out which commitments are truly yours and lay the groundwork for adult responsibility.",
       "viec_nen_lam": [
-        "Clarify one core craft or vocation to build steadily over the next decade.",
-        "Audit financial commitments, agreements, and sustainable daily routines."
+        "Settle on one career track or core skill you want to pursue over the next 5–10 years.",
+        "Review your financial obligations, your contracts, and how sustainable your daily routine really is."
       ]
     },
     "lan_2_58_tuoi": {
       "ten": "Second Saturn Return (around ages 57–60)",
-      "y_nghia": "The second ~29.5-year cycle invites streamlining excess obligations and distilling lived wisdom.",
+      "y_nghia": "Saturn's second return invites you to drop the burdens you no longer need and distill your experience to pass on to the next generation.",
       "viec_nen_lam": [
-        "Rebalance workload around long-term vitality and meaningful focus.",
-        "Document or mentor practical lessons earned over decades."
+        "Rework your schedule to put lasting health and quality time first.",
+        "Turn what your career has taught you into written processes or low-key mentoring."
       ]
     },
     "ngoai_chu_ky": {
-      "ten": "Between Saturn Return Milestones",
-      "y_nghia": "Transiting Saturn is currently cultivating another sector of your chart through steady incremental practice.",
+      "ten": "Not Yet at Your Saturn Return",
+      "y_nghia": "Saturn is currently moving through a different area of your chart, steadily strengthening one part of everyday life at a time.",
       "viec_nen_lam": [
-        "Keep consistent weekly habits aligned with your current annual priorities."
+        "Keep building in small, disciplined steps around this year's priorities."
       ]
     }
   },
   "jupiter_return": {
-    "dang_trong": "Jupiter is returning to its natal sector (~12-year cycle): a favorable window for structured learning, broader horizons, and constructive alliances.",
-    "binh_thuong": "Transiting Jupiter is illuminating a new area of growth; deepen understanding before scaling commitments."
+    "dang_trong": "Jupiter is returning to its natal sign (about once every 12 years): a favorable time to expand your learning, your outlook, and a few well-chosen, goodwill connections.",
+    "binh_thuong": "Jupiter is broadening your experience in a new area, away from its natal position; go deeper in your learning before you scale up."
   },
   "solar_return": {
-    "giai_thich": "The exact UTC moment the Sun returns to its natal longitude highlights the central theme of your solar year ahead."
+    "giai_thich": "The moment the Sun returns to the exact zodiac degree it held at your birth marks the central theme of your new year of life."
   },
   "moc_chu_ky_doi": {
     "jupiter_1": {
       "ten": "First Jupiter Return",
-      "y_nghia": "Early horizon-widening curiosity and first independent learning interests."
+      "y_nghia": "Your early awareness widens and your first love of learning takes shape."
     },
     "jupiter_2": {
       "ten": "Second Jupiter Return",
-      "y_nghia": "Stepping into broader professional networks and testing an autonomous worldview."
+      "y_nghia": "Stepping into a wider world, trying out career directions, and forming a worldview of your own."
     },
     "saturn_1": {
       "ten": "First Saturn Return",
-      "y_nghia": "Threshold of grounded adulthood: choosing durable commitments and long-horizon craft."
+      "y_nghia": "The threshold of real adulthood: choosing long-term commitments and taking responsibility for your own path."
     },
     "jupiter_3": {
       "ten": "Third Jupiter Return",
-      "y_nghia": "Consolidating vocational depth, meaningful collaboration, and practical generosity."
+      "y_nghia": "Your expertise matures; you collaborate more deeply and share what you've built up more widely."
     },
     "uranus_doi_xung": {
       "ten": "Midlife Uranus Opposition",
-      "y_nghia": "Reawakening sidelined creative autonomy and refreshing stale routines with care."
+      "y_nghia": "A season that rekindles the independence you once set aside, so you can refresh the way you live — with a clear head."
     },
     "jupiter_4": {
       "ten": "Fourth Jupiter Return",
-      "y_nghia": "Seasoned synthesis, mentorship, and selective long-range stewardship."
+      "y_nghia": "A broad, seasoned outlook comes into its own, well suited to leading, mentoring, and lifelong learning."
     },
     "chiron_hoi_quy": {
       "ten": "Chiron Return",
-      "y_nghia": "Making peace with earlier tender spots and turning lived experience into calm guidance."
+      "y_nghia": "Gently making peace with old hurts and turning experience into understanding that helps others."
     },
     "saturn_2": {
       "ten": "Second Saturn Return",
-      "y_nghia": "Streamlining unessential burdens, protecting vitality, and passing on durable wisdom."
+      "y_nghia": "Letting go of burdens you no longer need, keeping your stamina, and leaving behind a solid body of experience."
     }
   }
 }

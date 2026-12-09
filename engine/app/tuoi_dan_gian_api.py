@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Path
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import loi_http
 from app.luangiai import nam_tuoi_hien as H
 from app.luangiai import trang_tuoi as TT
 from app.luangiai import tuoi_dan_gian as L
@@ -31,9 +32,9 @@ def _kiem(inp: _Sinh, nam_xem: int) -> None:
         try:
             _dt.date(inp.nam_sinh, inp.thang_sinh, inp.ngay_sinh)
         except ValueError:
-            raise HTTPException(422, detail="Ngày sinh không tồn tại")
+            raise loi_http.loi(422, "ngay_sinh_khong_ton_tai", "Ngày sinh không tồn tại")
     if inp.nam_sinh > nam_xem:
-        raise HTTPException(422, detail="Năm sinh phải trước năm xem")
+        raise loi_http.loi(422, "nam_sinh_truoc_nam_xem", "Năm sinh phải trước năm xem")
 
 
 class LamNhaInput(_Sinh):
@@ -49,7 +50,7 @@ def api_lam_nha(inp: LamNhaInput) -> dict:
 @router.get("/v1/tuoi/lam-nha/{nam}/{nam_sinh}")
 def api_lam_nha_cong_khai(nam: NamXem, nam_sinh: NamSinh, gon: bool = False) -> dict:
     if nam_sinh > nam:
-        raise HTTPException(422, detail="Năm sinh phải trước năm xem")
+        raise loi_http.loi(422, "nam_sinh_truoc_nam_xem", "Năm sinh phải trước năm xem")
     # AUD-P1: `?gon=1` (web mới) = bản trang SEO — bỏ dữ kiện chung của năm, thêm 10 năm tới. Không có → bản cũ đầy đủ
     # (web cũ còn chạy trong lúc deploy lệch không vỡ).
     return H.lam_nha(TT.lam_nha(nam, nam_sinh) if gon else L.xem_tuoi_lam_nha(nam_sinh, nam))
@@ -73,7 +74,7 @@ def api_xong_dat(inp: XongDatInput) -> dict:
 @router.get("/v1/tuoi/xong-dat/{nam}/{nam_sinh}")
 def api_xong_dat_cong_khai(nam: NamXem, nam_sinh: NamSinh, gon: bool = False) -> dict:
     if nam_sinh > nam:
-        raise HTTPException(422, detail="Năm sinh phải trước năm xem")
+        raise loi_http.loi(422, "nam_sinh_truoc_nam_xem", "Năm sinh phải trước năm xem")
     return H.xong_dat(TT.xong_dat(nam, nam_sinh) if gon else L.xong_dat_luan(nam, nam_sinh))   # AUD-P1: gon=1 → mùng 1 gọn, thêm Tết tới
 
 
@@ -127,5 +128,5 @@ def api_nam_cuoi_hoi(nam: NamBang) -> dict:
 @router.get("/v1/nam/{nam}/tuoi/{nam_sinh}")
 def api_nam_theo_tuoi(nam: NamBang, nam_sinh: Annotated[int, Path(ge=1930, le=2099)], gon: bool = False) -> dict:
     if nam_sinh >= nam:
-        raise HTTPException(422, detail="Năm sinh phải trước năm xem")
+        raise loi_http.loi(422, "nam_sinh_truoc_nam_xem", "Năm sinh phải trước năm xem")
     return H.theo_tuoi(TT.nam_tuoi(nam, nam_sinh) if gon else NTQ.theo_tuoi(nam, nam_sinh))   # AUD-P1: gon=1 → tứ hoá, sao gọn + 10 năm tới

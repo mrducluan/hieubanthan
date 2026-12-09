@@ -1080,8 +1080,9 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
             cu.append(L("tvds.vh.cu.ky_chieu", f"Hoá Kỵ năm ({ky['sao']}) ở cung {ky['den_cung']}, chiếu sang {ky['xung_cung']} −1",
                         hoa=ky_t, sao=_ts(ky["sao"]), cung=_tc(ky["den_cung"]), xung=_tc(ky["xung_cung"])))
         elif ky["den_cung"]:
-            cu.append(L("tvds.vh.cu.ky_ngoai", f"Hoá Kỵ năm ({ky['sao']}) ở cung {ky['den_cung']} (ngoài năm cung chính) 0",
-                        hoa=ky_t, sao=_ts(ky["sao"]), cung=_tc(ky["den_cung"])))
+            cu_ngoai = L("tvds.vh.cu.ky_ngoai", f"Hoá Kỵ năm ({ky['sao']}) ở cung {ky['den_cung']} (ngoài năm cung chính) 0",
+                         hoa=ky_t, sao=_ts(ky["sao"]), cung=_tc(ky["den_cung"]))
+            cu.append(cu_ngoai if ngon_ngu.la_viet() else cu_ngoai.removesuffix(" 0"))
         if loc["den_cung"] in CUNG_VAN_HAN:
             diem += 2
             tot = loc["den_cung"]
@@ -1104,9 +1105,9 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
         if dh:
             m_dh = cc[dh]["muc"]
             diem += _DIEM_DH.get(m_dh, 0)
-            dau = '+1' if m_dh == 'thuan' else '−1' if m_dh == 'can_chu_dong' else '0'
+            dau = ('+1' if m_dh == 'thuan' else '−1' if m_dh == 'can_chu_dong' else '0') if ngon_ngu.la_viet() else ''
             cu.append(L("tvds.vh.cu.dai_han", f"Đại hạn cung {dh} ({kb.nhan_muc(m_dh)}) {dau}", cung=_tc(dh),
-                        muc=kb.nhan_muc(m_dh), dau=dau))
+                        muc=kb.nhan_muc(m_dh), dau=dau).rstrip())
         # Cần lưu ý = điểm âm VÀ Kỵ năm chạm một cung chính (nhập / chiếu) — luôn gọi được tên mảng chịu tác động.
         muc = "thuan" if diem >= NGUONG_NAM[0] else "can_chu_dong" if diem < 0 and tac else "can_bang"
         co = dsc.co_dan_gian(chi_sinh, chi)
@@ -1478,22 +1479,30 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     sinh = az.chuan_sinh(sinh)                  # EN-6 BI-2
     kw = _sinh_kw(sinh)
-    az.nap_truoc_sinh(sinh, ngay_xem)       # EN-4: một lời gọi iztro cho lá số + các ngày xem báo cáo cần
+    khoa_sinh = (sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], sinh.get("hoa_linh", "viet"), tuple(sorted(kw.items())))
+    if not kh.dang_theo():
+        az.nap_truoc_sinh(sinh, ngay_xem)       # EN-4: một lời gọi iztro cho lá số + các ngày xem báo cáo cần
     if ls is None:
-        ls = tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], "vi-VN",
-                                   hoa_linh=sinh.get("hoa_linh", "viet"), **kw))
-    vh = vh or az.van_han(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw)   # MT-ĐS B2: hỏi đáp đưa vh đã tính
+        ls = kh.nho_luot(("tv.ls", khoa_sinh),
+                         lambda: tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], "vi-VN",
+                                                       hoa_linh=sinh.get("hoa_linh", "viet"), **kw)))
+    else:
+        kh.nho_luot(("tv.giu", id(ls)), lambda: ls)     # giữ tham chiếu trong lượt: id() không bị tái dùng cho lá số khác
+        khoa_sinh = ("ls_truyen", id(ls))
+    vh = vh or kh.nho_luot(("tv.vh", khoa_sinh, ngay_xem),
+                           lambda: az.van_han(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw))   # MT-ĐS B2: hỏi đáp đưa vh đã tính
     tz_xem = az.TZ_TRUNG if kw["lich"] == "trung" else config.CALENDAR_MERIDIAN_TZ
     nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, tz_xem)[2]
     nam_am_sinh = nam_am_xem - vh["tuoi_mu"] + 1
-    cc = cham_cung(ls)
+    cc = kh.nho_luot(("tv.cc", khoa_sinh), lambda: cham_cung(ls), ban_sao=True)
     hoc = (trong_so, ca_nhan)
     da_dung: set[str] = set()
     tgb = thoi_gian_bieu(ls, cc, vh["tuoi_mu"], nam_am_sinh)
     dong = dong_muoi_nam(ls, cc, nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"))
     try:                                          # sao lưu năm đang xem: chương Vận hạn + nhắc sức khoẻ (SK-1)
-        sl = {**tvsl.doc(ls, az.sao_luu_nam(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw),
-                         nam_am_xem), "nam": nam_am_xem}
+        sl_tho = kh.nho_luot(("tv.sl", khoa_sinh, ngay_xem),
+                             lambda: az.sao_luu_nam(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw))
+        sl = {**tvsl.doc(ls, sl_tho, nam_am_xem), "nam": nam_am_xem}
     except Exception:  # noqa: BLE001 — sao lưu là phần đọc thêm; lỗi không làm hỏng báo cáo
         sl = None
     # TV-YBS: ý bổ sung khớp lá số (một lần cho cả bài) — không đổi mức nào.

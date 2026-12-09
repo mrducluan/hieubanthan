@@ -25,7 +25,7 @@ NHOM: dict[str, tuple[tuple[str, str], ...]] = {
     "quan_he": (("battu", "quan_he"),), "than_vuong": (("battu", "than_vuong"),), "cach_cuc_bt": (("battu", "cach_cuc"),),
     "nhom_thap_than": (("battu", "nhom_thap_than"),), "sach_battu": (("battu", "sach"),),
     "quai": (("phongthuy", "quai"), ("kinhdich", "bat_quai")), "du_nien": (("phongthuy", "du_nien"),),
-    "huong": (("phongthuy", "huong"),), "sao_bay": (("phongthuy", "sao_bay"),), "nhom_trach": (("phongthuy", "nhom"),),
+    "huong": (("phongthuy", "huong"), ("phongthuy", "cung_trung")), "sao_bay": (("phongthuy", "sao_bay"),), "nhom_trach": (("phongthuy", "nhom"),),
     "que": (("kinhdich", "que_64"),), "hao": (("kinhdich", "hao"),), "kinhdich_khai_niem": (("kinhdich", "khai_niem"),),
     "tinh": (("dia_ly", "tinh"),),
     # EN-ALL GĐ 4 (Tử vi): nguồn Tuần/Triệt, kết luận xu hướng lưu nguyệt (mã web tô màu).
@@ -42,7 +42,7 @@ NHOM: dict[str, tuple[tuple[str, str], ...]] = {
     # EN-ALL GĐ 5 — Phong thuỷ: 24 sơn, tên cục Huyền Không, trạng thái sao theo vận; nhóm GỘP cho trường mang khi thì
     # hướng khi thì sơn (`huong`, `toa`), khi thì quái khi thì hướng (cung Huyền Không: 8 quái + "Trung cung").
     "son": (("phongthuy", "son"),), "cuc_hk": (("phongthuy", "cuc"),), "trang_thai_sao": (("phongthuy", "trang_thai_sao"),),
-    "huong_son": (("phongthuy", "huong"), ("phongthuy", "son")), "cung_hk": (("phongthuy", "quai"), ("phongthuy", "huong")),
+    "huong_son": (("phongthuy", "huong"), ("phongthuy", "son")), "cung_hk": (("phongthuy", "quai"), ("phongthuy", "cung_trung"), ("phongthuy", "huong")),
     # EN-ALL GĐ 6 — Kinh Dịch: tên 64 quẻ theo TÊN Việt (trường mã của cấu trúc quẻ), lục thân (+ Thế / Ứng khi dụng thần là hào
     # Thế / Ứng), lục thú, vượng suy theo tháng / ngày, hào động hoá, bậc thế trong bát cung, đơn vị ứng kỳ Mai Hoa.
     "que_ten": (("kinhdich", "que_ten"),), "luc_than_kd": (("kinhdich", "luc_than"), ("kinhdich", "the_ung")),
@@ -168,8 +168,6 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "nguoi_kia_vao_ban.hoa": "hoa", "nguoi_kia_vao_ban.sao": "sao", "ban_vao_nguoi_kia.hoa": "hoa",
     "ban_vao_nguoi_kia.sao": "sao", "menh_nguoi_kia_vao_ban.hoa": "hoa", "menh_nguoi_kia_vao_ban.sao": "sao",
     # TV-BD1 — Bản đồ 12 cung Tử vi + chuỗi chuyển Kỵ 2 chặng (`chuoi_chuyen_ky`)
-    "qua_cung": "cung", "can_dau": "can", "can_chuyen": "can",
-    "hoa_dau": "hoa", "sao_dau": "sao", "sao_chuyen": "sao",
     "o.cung": "cung", "hanh_cung": "hanh", "o.tuan_triet": "tuan_triet",
     "chinh_tinh.sao": "sao", "bay_cung.hoa": "hoa", "bay_cung.sao": "sao",
     "tam.cuc": "cuc", "hanh_cuc": "hanh", "tam.nap_am": "nap_am", "hanh_menh": "hanh",
@@ -187,7 +185,7 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "nghia_sao_nho": "sao_nho",
     # EN-ALL GĐ 5 — Phong thuỷ (mệnh quái, đo hướng, bố cục, Huyền Không, cung phi, Nhà của bạn): quái, hướng, sơn, du niên,
     # nhóm Đông/Tây, sao bay, cục, trạng thái sao — web dùng làm khoá (la bàn tô hướng, sơ đồ nhà theo phương, bàn 9 cung).
-    "quai": "quai", "quai_nam": "quai", "quai_nu": "quai", "nhom": "nhom_trach", "nhom_nam": "nhom_trach",
+    "quai": "quai", "menh_quai": "quai", "quai_nam": "quai", "quai_nu": "quai", "nhom": "nhom_trach", "nhom_nam": "nhom_trach",
     "nhom_nu": "nhom_trach", "huong": "huong_son", "toa": "huong_son", "son": "son", "son_huong": "son", "son_toa": "son",
     "phuong": "huong", "huong_nha": "huong", "du_nien": "du_nien", "du_nien_menh": "du_nien", "du_nien_trach": "du_nien",
     "uu_tien": "du_nien", "huong_cat": "huong", "huong_tot": "huong", "huong_chung": "huong", "nam_gioi.tot": "huong",
@@ -219,9 +217,29 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "nhip_bat_tu.nhat_chu": "can",
     # EN-ALL GĐ 8 — Xem ngày tốt: `than.loai` = "hoàng đạo" / "hắc đạo" (web tô màu theo mã).
     "than.loai": "hoang_dao",
-    # EN-ALL GĐ 8 (nhóm D) — hướng xấu theo năm: bàn phi tinh lưu niên (cung = 8 quái + "Trung cung").
+    # EN-ALL GĐ 8 (nhóm D) — hướng xấu theo năm: bàn phi tinh lưu niên (cung = 8 quái + "Trung cung"), con giáp (địa chi).
     "phi_tinh.cung": "cung_hk",
+    "luoi_nam.o.cung": "cung_hk",
+    "so_do.cap.tu": "quai", "so_do.cap.den": "quai",
+    "hanh_manh": "hanh", "hanh_can_bu": "hanh", "hanh_dung_than": "hanh", "hanh_troi": "hanh", "hanh_thieu": "hanh", "hanh_manh_ma": "hanh",
+    "phuong_ma": "huong", "ty_le_5_hanh": "hanh",
+    "cua": "quai", "chu": "quai", "bep": "quai",
+    "du_nien_cua": "du_nien", "du_nien_chu": "du_nien",
+    "con_giap": "chi",
+    "nghe.noi_bat": "hanh",       # la bàn nghề (luan_hoi): MÃ hành nổi bật — web so với hanh[].hanh
 }
+
+
+def _tra_khoa(khoa: dict, k: str, cha: str = "", ong: str = ""):
+    """Tra `ong.cha.k` → `cha.k` (kể cả `.cung`/`.ten` ở gốc `cha == ""`) → `k`."""
+    if ong and cha:
+        v = khoa.get(f"{ong}.{cha}.{k}")
+        if v is not None:
+            return v
+    v = khoa.get(f"{cha}.{k}")
+    if v is not None:
+        return v
+    return khoa.get(k)
 
 
 def ten_hien(x, khoa: dict[str, str] | None = None) -> dict[str, dict[str, str]]:
@@ -242,10 +260,10 @@ def ten_hien(x, khoa: dict[str, str] | None = None) -> dict[str, dict[str, str]]
             for k in v:
                 them(nhom, k)
 
-    def di(y, cha: str = "") -> None:
+    def di(y, cha: str = "", ong: str = "") -> None:
         if isinstance(y, dict):
             for k, v in y.items():
-                n = khoa.get(f"{cha}.{k}") or khoa.get(k)
+                n = _tra_khoa(khoa, k, cha, ong)
                 if isinstance(n, tuple):            # dict mã → mã
                     if isinstance(v, dict):
                         for kk, vv in v.items():
@@ -255,31 +273,31 @@ def ten_hien(x, khoa: dict[str, str] | None = None) -> dict[str, dict[str, str]]
                 if n:
                     them(n, v)
                 if k != "ten_hien":
-                    di(v, k)
+                    di(v, k, cha)
         elif isinstance(y, list):
             for v in y:
-                di(v, cha)
+                di(v, cha, ong)
 
     di(x)
     return ra
 
 
 def nhom_ma(khoa_: str, cha: str = "", ong: str = "") -> str | None:
-    """Nhóm tên riêng của trường `khoa_` (khoá "cha.con" thắng khoá đơn) — None nếu không phải trường mã. Dict mã → mã
-    (`KHOA_MA` giá trị là cặp): khoá con của nó thuộc nhóm thứ nhất (`khoa_` = mã, `cha` = tên dict), giá trị thuộc nhóm
-    thứ hai (gọi với `cha` = tên dict, `ong` = ông của giá trị)."""
-    n = KHOA_MA.get(f"{cha}.{khoa_}") or KHOA_MA.get(khoa_)
+    """Nhóm tên riêng của trường `khoa_` (khoá "ong.cha.con" / "cha.con" thắng khoá đơn) — None nếu không phải trường mã.
+    Dict mã → mã (`KHOA_MA` giá trị là cặp): khoá con của nó thuộc nhóm thứ nhất (`khoa_` = mã, `cha` = tên dict), giá trị
+    thuộc nhóm thứ hai (gọi với `cha` = tên dict, `ong` = ông của giá trị)."""
+    n = _tra_khoa(KHOA_MA, khoa_, cha, ong)
     if isinstance(n, tuple):
         return None
     if n:
         return n
-    cap = KHOA_MA.get(f"{ong}.{cha}") or KHOA_MA.get(cha)
+    cap = (KHOA_MA.get(f"{ong}.{cha}") if ong and cha else None) or (KHOA_MA.get(cha) if cha else None)
     return cap[1] if isinstance(cap, tuple) else None
 
 
 def nhom_khoa(cha: str, ong: str = "") -> str | None:
     """Nhóm của KHOÁ trong dict theo mã (dict tên `cha`, nằm dưới `ong`)."""
-    n = KHOA_MA.get(f"{ong}.{cha}") or KHOA_MA.get(cha)
+    n = (KHOA_MA.get(f"{ong}.{cha}") if ong and cha else None) or (KHOA_MA.get(cha) if cha else None)
     return n[0] if isinstance(n, tuple) else n
 
 

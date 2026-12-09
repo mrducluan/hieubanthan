@@ -10,7 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import config
+from app import config, loi_http
 from app.config import ENGINE_VERSION
 from app.luangiai import cung_hoang_dao as chd
 
@@ -34,7 +34,7 @@ def api_bang_nam(nam: int) -> dict:
     try:
         return {"engine_version": ENGINE_VERSION, **chd.bang_nam(nam)}
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)) from None
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e)) from None
 
 
 @router.post("/tra")
@@ -42,4 +42,4 @@ def api_tra(inp: TraIn) -> dict:
     try:
         return {"engine_version": ENGINE_VERSION, **chd.tra_cuu(inp.ngay, inp.gio, inp.vung)}
     except ValueError as e:
-        raise HTTPException(422, detail=str(e)) from None
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e)) from None

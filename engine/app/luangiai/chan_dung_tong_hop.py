@@ -16,7 +16,7 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
-from app import config
+from app import config, ngon_ngu
 from app.calc import lunar
 from app.luangiai import doi_song_khuon as kh
 from app.kb import nap
@@ -112,8 +112,13 @@ def dong_thuan(mang: str, muc: dict[str, str | None]) -> dict | None:
     if tk and tk["kappa"] < dtk.KAPPA_THAP:
         noi_dung += " " + o["hiem_trung"].format(ngan=ngan, ti_le=round(tk["ti_le_cung"] * 100))
     if tk:
+        if ngon_ngu.la_viet():
+            kappa_s = f"{tk['kappa']:.2f}".replace(".", ",")
+        else:
+            kv = 0.0 if abs(tk["kappa"]) < 0.005 else tk["kappa"]
+            kappa_s = f"{kv:.2f}"
         can_cu.append(o["can_cu_thong_ke"].format(n=tk["n"], ti_le=round(tk["ti_le_cung"] * 100), ngau_nhien=round(tk["ngau_nhien"] * 100),
-                                                  kappa=f"{tk['kappa']:.2f}".replace(".", ",")))
+                                                  kappa=kappa_s))
     h = kh.hop("loi_khuyen", o["tieu_de"].format(mang=ten_mang), noi_dung, huong_xu_ly=o["huong_xu_ly"][thap].format(ngan=ngan),
                can_cu=can_cu, ma=kh.ma_mau(MO_DUN, mang, "khac", ma))
     return _gan(h, "ba_mon")
@@ -334,8 +339,14 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         h = hop_mang[d["ma"]]
         if not h or not h.get("huong_xu_ly"):
             continue
+        td_s = h["tieu_de"].rstrip(".")
+        if not ngon_ngu.la_viet() and td_s.lower().startswith(d["ten"].lower()):
+            sau = td_s[len(d["ten"]):].lstrip(" :—–-")
+            dong_noi = f"{d['ten']} — {sau}." if sau else f"{td_s}."
+        else:
+            dong_noi = L("cd.tu_mang", "Từ mảng {mang}: {td}.", mang=d["ten"].lower(), td=td_s)
         hop8.append(_gan(kh.hop("loi_khuyen", h["huong_xu_ly"].rstrip("."),
-                                L("cd.tu_mang", "Từ mảng {mang}: {td}.", mang=d['ten'].lower(), td=h['tieu_de'].rstrip('.')),
+                                dong_noi,
                                 can_cu=h.get("can_cu"), ma=kh.ma_mau(MO_DUN, "loi_khuyen", d["ma"])), "ba_mon"))
         if len(hop8) >= TOI_DA_LOI_KHUYEN:
             break

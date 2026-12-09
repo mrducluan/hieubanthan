@@ -389,13 +389,13 @@
    "viec_ngan": "work out repayments, keep a reserve"
   },
   "cham_cha_me": {
-   "ten": "caring for ageing parents",
-   "viec": "take your parents for regular check-ups and keep a note of medicines and follow-up dates; arrange for someone nearby when needed, and call or visit regularly",
+   "ten": "caring for aging parents",
+   "viec": "take your parents for regular checkups and keep a note of medicines and follow-up dates; arrange for someone nearby when needed, and call or visit regularly",
    "de_y": "warning signs ignored because your parents do not like to complain, slippery spots at home, and all the caring falling on one person",
    "ranh_gioi": "This is a reminder about care, not a substitute for a doctor; if your parents show unusual signs, take them to a doctor right away.",
    "sang_chung": "the time you give your parents now is what they feel most clearly",
-   "viec_nay": "book regular check-ups for your parents and check the house for slippery spots",
-   "viec_ngan": "regular check-ups and regular visits"
+   "viec_nay": "book regular checkups for your parents and check the house for slippery spots",
+   "viec_ngan": "regular checkups and regular visits"
   },
   "nha_chong": {
    "ten": "your in-laws",
@@ -436,12 +436,12 @@
   "hoc_con_la_so": "This is your own chart, so it speaks to how you support your child; for your child's own studies, set up your child's chart.",
   "pt_sang": "the directions {huong} suit you; face your desk or bed head toward one of them",
   "pt_sk_sang": "an airy, well-lit, uncluttered bedroom is something you can do right away, at no cost",
-  "pt_sk_viec": "What to do: book regular check-ups for the whole household; air out the bedroom every morning and clear things away from around the bed.",
+  "pt_sk_viec": "What to do: book regular checkups for the whole household; air out the bedroom every morning and clear things away from around the bed.",
   "nam_de_y": "Worth watching: piling several big things into the same stretch, and signing or lending before reading everything.",
   "nam_viec": "What to do: split the year's big tasks by quarter, keep a cash buffer, and book a routine health check early in the year.",
   "nam_tuoi": "By custom, your own zodiac year is a year to slow down and take a little more care, not a bad year.",
   "dc_sang": "Bright spot: pausing to ask, rather than acting straight away, is already a way of looking after yourself.",
-  "dc_viec": "What to do: write down what you have actually seen, separate from what you suspect; choose a calm moment for both of you to talk plainly; if needed, find someone you trust or a couples counsellor to think it through with.",
+  "dc_viec": "What to do: write down what you have actually seen, separate from what you suspect; choose a calm moment for both of you to talk plainly; if needed, find someone you trust or a couples counselor to think it through with.",
   "dc_de_y": "Worth watching: drawing conclusions from one or two signs, and making big decisions while angry."
  },
  "hoi": {

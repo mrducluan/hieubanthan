@@ -572,8 +572,8 @@ _THANG_EN = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", 
 
 
 def ngay_ngan(d: int, m: int) -> str:
-    """Ngày ngắn theo ngôn ngữ: "7/11" (Việt) · "7 Nov" (Anh)."""
-    return f"{d}/{m}" if _nn.la_viet() else f"{d} {_THANG_EN[m]}"
+    """Ngày ngắn theo ngôn ngữ: "7/11" (Việt) · "Nov 7" (Anh chuẩn Mỹ)."""
+    return f"{d}/{m}" if _nn.la_viet() else f"{_THANG_EN[m]} {d}"
 
 
 def _ten_thang_cs(x: dict) -> str:

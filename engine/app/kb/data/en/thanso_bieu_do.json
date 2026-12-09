@@ -6,7 +6,7 @@
    "thieu": "May find it hard to put feelings into words; others have to guess.",
    "mot": "Moderate expression; sometimes hard to voice deeper things.",
    "hai": "Balanced expression; can speak both reason and feeling.",
-   "ba_tro_len": "Talks a lot; may dominate, or withdraw when not heard; worth practising listening."
+   "ba_tro_len": "Talks a lot; may dominate, or withdraw when not heard; worth practicing listening."
   },
   "2": {
    "y_nghia": "Intuition, sensitivity to other people's feelings.",
@@ -24,13 +24,13 @@
   },
   "4": {
    "y_nghia": "Practicality, order, working with the hands.",
-   "thieu": "May lack patience for detail and organising.",
+   "thieu": "May lack patience for detail and organizing.",
    "mot": "Practical-minded, gets things done neatly.",
-   "hai": "Very practical, good at organising, can be rigid.",
+   "hai": "Very practical, good at organizing, can be rigid.",
    "ba_tro_len": "Heavy on material things and rules; finds it hard to be flexible."
   },
   "5": {
-   "y_nghia": "Emotion, freedom, drive (the centre cell).",
+   "y_nghia": "Emotion, freedom, drive (the center cell).",
    "thieu": "May lack motivation and find it hard to show affection; worth finding what excites you.",
    "mot": "Emotionally balanced, motivated.",
    "hai": "Lots of energy, forceful, sometimes impulsive.",
@@ -46,29 +46,29 @@
   "7": {
    "y_nghia": "Learning through experience, including loss.",
    "thieu": "May repeat old lessons because they have not yet sunk in.",
-   "mot": "Learns from their own experience.",
-   "hai": "Goes through many ups and downs and grows through them.",
+   "mot": "You learn fastest from direct firsthand experience.",
+   "hai": "You weather real ups and downs and turn them into lasting wisdom.",
    "ba_tro_len": "Life brings many hard lessons; worth taking good care of your inner life."
   },
   "8": {
    "y_nghia": "Independence, finesse in handling things.",
    "thieu": "May lack patience for detail; needs someone to help.",
-   "mot": "Thorough, takes responsibility for their own work.",
-   "hai": "Refined, independent, likes to do things themselves.",
-   "ba_tro_len": "Prone to perfectionism; uncomfortable when things do not go their way."
+   "mot": "Thorough and dependable — you take full ownership of your work.",
+   "hai": "Refined, independent, and eager to handle things yourself.",
+   "ba_tro_len": "Prone to perfectionism, and easily irritated when things do not go your way."
   },
   "9": {
    "y_nghia": "Ideals, ambition, responsibility to the community.",
    "thieu": "(Rare — anyone born in the 1900s always has a 9.) May lack outward-looking motivation.",
    "mot": "Has ideals, wants to do something useful.",
    "hai": "Clear ambition; tends to set high standards for others.",
-   "ba_tro_len": "Very high ideals; prone to criticising, hard to satisfy."
+   "ba_tro_len": "Very high ideals; prone to criticizing, hard to satisfy."
   }
  },
  "mui_ten_du": {
   "1-2-3": {
    "ten": "Arrow of Planning",
-   "y_nghia": "Tends to plan and organise before acting.",
+   "y_nghia": "Tends to plan and organize before acting.",
    "mat_toi": "May dislike surprises and feel irritated when others do not follow the plan."
   },
   "4-5-6": {
@@ -78,7 +78,7 @@
   },
   "7-8-9": {
    "ten": "Arrow of Activity",
-   "y_nghia": "Likes to get on with things, learns by doing.",
+   "y_nghia": "Likes to get things done, learns by doing.",
    "mat_toi": "May get restless when made to wait; acts first, thinks later."
   },
   "3-6-9": {
@@ -131,7 +131,7 @@
   "2-5-8": {
    "ten": "Empty arrow of Emotion (Sensitivity)",
    "y_nghia": "Tends to be sensitive and easily hurt, finding it hard to express feelings.",
-   "goi_y": "Practise naming your feelings; share them with someone you trust."
+   "goi_y": "Practice naming your feelings; share them with someone you trust."
   },
   "1-4-7": {
    "ten": "Empty arrow of Practicality",
@@ -144,9 +144,9 @@
    "goi_y": "Break tasks into small pieces and set deadlines that someone else knows about."
   },
   "3-5-7": {
-   "ten": "Empty arrow of Spirituality (Scepticism)",
-   "y_nghia": "Tends to be sceptical, needing proof before believing.",
-   "goi_y": "Keep a healthy scepticism, but try trusting one small thing and watch what happens."
+   "ten": "Empty arrow of Spirituality (Skepticism)",
+   "y_nghia": "Tends to be skeptical, needing proof before believing.",
+   "goi_y": "Keep a healthy skepticism, but try trusting one small thing and watch what happens."
   }
  },
  "source": {

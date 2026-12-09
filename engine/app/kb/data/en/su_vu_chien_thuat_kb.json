@@ -1,180 +1,181 @@
 {
-  "_nguon": "Stage 3.1 English overlay — Tactical Immediate Event layer (Qi Men Dun Jia hourly timing + Liu Yao Six Lines hexagram analysis). Independent readings, zero merged score (CD-1).",
-  "_trang_thai": "nhap_may",
+  "_nguon": "Stage 3.1 English overlay — short-term matters, tactical layer: Hourly Qi Men (doors, stems, hour direction) and Six Lines Na Jia (deciding line, feeding / opposing lines, timing). The two are read separately, with no combined score (CD-1). Chinese quotations are verbatim from ky_mon_co_kim_do_thu.json and tang_san_boc_dich.json.",
+  "_trang_thai": "bien_tap",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "su_vu_chien_thuat",
   "school_id": "ky_mon_luc_hao",
   "khung": {
-    "tieu_de": "Immediate Tactical Playbook (Qi Men · Six Lines)",
-    "phu_de": "Built for a concrete matter unfolding over the next few days: Qi Men selects auspicious daytime windows and seating/departure directions; Six Lines (Na Jia) weighs the Use God line and timing triggers from your cast hexagram. Both methods read independently with no averaged score.",
-    "ranh_gioi": "Use these insights to prepare practical options and pace your outreach calmly; this does not replace legal or financial counsel and never guarantees an outcome.",
-    "tuoi_nho": "Tactical business and transaction readings are open only to users aged 16 and older.",
-    "nhan_ky_mon": "Method 1 · Hourly Qi Men Dun Jia (timing windows & direction)",
-    "nhan_luc_hao": "Method 2 · Six Lines Na Jia (deciding line strength & timing trigger)",
-    "chua_co_gio_tot": "Daytime hours on the selected date carry cautionary chart formations; focus on document preparation or check the following day if timing is flexible.",
-    "ung_ky_ghi_chu": "Timing triggers point to the nearest stem-branch days when the deciding line is released (emerging from Void, roused by clash, or supported) — useful for pacing a polite follow-up, not a guaranteed deadline.",
+    "tieu_de": "Short-Term Matters: Tactical Timing (Qi Men · Six Lines)",
+    "phu_de": "For one specific matter coming up in the next few days. Qi Men picks the hour and the direction to sit facing or set out toward, based on the moment. Six Lines looks at the strength of the line that stands for your matter (the deciding line) and the timing it points to in the hexagram you just cast. The two views are read separately, with no combined score.",
+    "ranh_gioi": "Use the results to prepare your options and choose a calm pace for talks. They don't replace legal or financial advice, and they don't promise who wins or loses.",
+    "tuoi_nho": "Readings for business deals and transactions are open only to people 16 and older.",
+    "nhan_ky_mon": "View 1 · Hourly Qi Men Dun Jia (choosing the hour and direction to act)",
+    "nhan_luc_hao": "View 2 · Six Lines Na Jia (the deciding line and its timing)",
+    "chua_co_gio_tot": "On this day, every daytime hour runs into a chart pattern that calls for slowing down. Put your effort into preparing your paperwork carefully, or move it to the next day if it isn't urgent.",
+    "ung_ky_ghi_chu": "The timing point is the nearest stem-branch day when the deciding line is freed up (it comes out of Void, is stirred by a clash, or meets a day that supports it). Use it to time a reminder message, not as a firm promise.",
     "ly_do_dung_than": "This matter takes {ten} as the main line ({chinh}){phu}.",
-    "ly_do_phu": "; also check {ten} ({lt})",
-    "ly_do_ky": "; watch {ten} ({lt})",
+    "ly_do_phu": "; also look at {ten} ({lt})",
+    "ly_do_ky": "; keep an eye on {ten} ({lt})",
     "muc_gio_nhan": {
       "thuan": "Has a favorable direction",
       "binh": "Ordinary",
-      "cham": "Better to keep a steady pace"
+      "cham": "Hold a steady pace"
     },
     "loi_viec_mau": {
-      "thuan": "For this task, the best direction in this hour is {phuong}.",
-      "binh": "This hour can serve small steps for this task; no direction is fully clear.",
-      "cham": "For this task, keep a steady pace in this hour and prepare rather than push."
+      "thuan": "For this matter, the best direction in that hour is {phuong}.",
+      "binh": "This hour works for small tasks; no direction stands out clearly.",
+      "cham": "For this matter, hold a steady pace in that hour and prepare instead of pushing hard."
     }
   },
   "tinh_huong": {
     "dam_phan_thuong_vu": {
-      "ten": "Commercial Negotiation · Partner Meeting",
-      "mo_ta": "Discussing partnership terms, pitching services, meeting a key client, or negotiating commercial conditions.",
+      "ten": "Business Negotiation · Meeting a Partner",
+      "mo_ta": "Talking through partnership terms, quoting a price for your services, meeting a major client, or negotiating terms.",
       "viec_ky_mon": "gap_go",
       "viec_kinh_dich": "hop_tac",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (Audience & Meetings)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (Seeking an Audience)",
         "han": "休門宮分為所見之人時干宮為干謁之人",
-        "y_nghia": "The Rest Door palace represents the counterpart you meet while the Hour Stem palace represents the initiator; harmonious generation eases opening dialogue.",
+        "y_nghia": "The palace with the Rest Door stands for the person you are going to see; the palace of the hour stem stands for you, the one making the visit. When the door is calm and the two palaces support each other, the conversation opens up more easily.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 3 (Six Harmonies, Ch. 19)",
+        "sach": "Zeng Shan Bu Yi · Volume 3 (Six Harmonies, Ch. 19)",
         "han": "然必用神有气相宜用若失陷無益",
-        "y_nghia": "Even when surface harmony appears, the deciding Use God line must carry real seasonal vitality; if depleted, spoken goodwill has not yet solidified into real figures.",
+        "y_nghia": "Even when the hexagram looks harmonious on the surface, what counts is whether the deciding line has real strength. If that line is weak or sunk, promises have not yet turned into real numbers.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Define your walk-away threshold and backup alternative clearly before entering the room.",
-        "Use the first conversation to uncover the counterpart's core constraint rather than forcing every clause at once if the deciding line is quiet or in Void.",
-        "Send a concise written recap of agreed items right after the meeting."
+        "Settle your maximum concession and your fallback option before you sit down to negotiate.",
+        "Use the first meeting to hear what the other side really needs. If the deciding line is still quiet or in Void, don't push to close every term in one go.",
+        "Write up and confirm the points you agreed on right after the meeting."
       ]
     },
     "ky_ket_hop_dong": {
-      "ten": "Contract Signing · Formal Paperwork",
-      "mo_ta": "Signing a lease, purchase agreement, co-founder charter, or filing official documentation.",
+      "ten": "Signing a Contract · Finalizing Paperwork",
+      "mo_ta": "Signing a commercial lease, a sales contract, or a capital contribution agreement, or filing paperwork with an agency.",
       "viec_ky_mon": "ky_ket",
       "viec_kinh_dich": "giay_to",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (Transactions)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (Divining Transactions)",
         "han": "直符為買物之人生門為所買之物",
-        "y_nghia": "Chief Star marks the initiating party and Life Door marks the asset or subject of exchange; mutual support favors smooth execution.",
+        "y_nghia": "The Chief (Zhi Fu) is the party driving the deal, and the Life Door is the asset or item being traded. When the two palaces support each other, signing goes smoothly for both sides.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 2 (Use God, Ch. 8)",
+        "sach": "Zeng Shan Bu Yi · Volume 2 (Choosing the Deciding Line, Ch. 8)",
         "han": "皆以父母爻爲用神",
-        "y_nghia": "All matters involving written covenants, property deeds, certificates, and formal filings take the Parents line as the primary reference.",
+        "y_nghia": "Anything to do with contracts, documents, houses, vehicles, or formal petitions takes the Parents line as its base to judge how clear things are.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Verify penalty clauses, early-exit conditions, and payment milestone definitions line by line.",
-        "If the Parents line meets Void or Month Break, double-check signatory authority, missing annexes, or supporting certificates.",
-        "Archive a dated comparison copy immediately before final signature."
+        "Read the penalty clauses, early-termination terms, and acceptance and payment milestones closely.",
+        "If the Parents line falls in Void or is broken by the month (Month Break), recheck the authorized signatures, the attached appendices, and any original documents still missing.",
+        "Keep a side-by-side copy for comparison before you sign the final version."
       ]
     },
     "thu_hoi_cong_no": {
-      "ten": "Receivables Collection · Payment Follow-Up",
-      "mo_ta": "Following up on overdue invoices, reconciling delivery sign-offs, and collecting receivables.",
+      "ten": "Collecting a Debt · Following Up on Payment",
+      "mo_ta": "Reminding a partner to settle a debt that's come due, and reconciling acceptance records so you get paid.",
       "viec_ky_mon": "thu_no",
       "viec_kinh_dich": "tien_no",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (Collecting Debts)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (Divining Debt Collection)",
         "han": "甲子戊會開門加內地時干其債速還",
-        "y_nghia": "When Jiazi-Wu meets the Open Door on the inner plate in harmony with the Hour Stem, reconciliation and settlement move swiftly.",
+        "y_nghia": "When Wu (of Jia Zi) meets the Open Door on the inner plate and the hour stem is clear, reconciling and collecting the debt goes quickly.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 2 (Original & Rival Gods, Ch. 9)",
+        "sach": "Zeng Shan Bu Yi · Volume 2 (Deciding Line, Feeding Line, and Opposing Line, Ch. 9)",
         "han": "元神生用神之神卽爲元神忌神克用神之爻也",
-        "y_nghia": "An active Original God (Offspring) opens cash-flow channels supporting Wealth, whereas an active Rival God (Siblings) signals installment delays.",
+        "y_nghia": "When the Feeding line (Offspring) moves, there is a way to free up cash that feeds the Wealth line. When the Opposing line (Siblings) moves, payment tends to be put off or split into small installments.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Attach signed delivery confirmation and a clean statement of account before calling.",
-        "If the Wealth line is hidden or quiet, propose a structured 2–3 installment schedule with concrete dates instead of an all-or-nothing demand.",
-        "Time your calm follow-up around the suggested stem-branch trigger days."
+        "Send a debt reconciliation statement with clear acceptance documents before you call or meet in person.",
+        "If the Wealth line is quiet or hidden, offer a 2–3 installment plan with specific dates instead of pressing for everything at once.",
+        "Time your reminder for the timing day the hexagram suggests, when the other side's cash flow is easier to move."
       ]
     },
     "ra_mat_khai_truong": {
-      "ten": "Product Launch · Storefront Opening",
-      "mo_ta": "Launching a new offering, opening a commercial space, or kicking off a market campaign.",
+      "ten": "Product Launch · Opening for Business",
+      "mo_ta": "Launching a new product line, opening a store, or kicking off a campaign to reach the market.",
       "viec_ky_mon": "ra_mat",
       "viec_kinh_dich": "kinh_doanh",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (Seeking Wealth)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (Divining for Wealth)",
         "han": "生門之上好求財上下兩盤仔細猜",
-        "y_nghia": "The Life Door is the primary sector for commercial openings, yet both heaven and earth plates must be weighed carefully before committing full budget.",
+        "y_nghia": "The Life Door is the main direction for opening shop and seeking profit, but look closely at how the heaven plate and the earth plate work together before you go all in.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 2 (Returning & Wandering Souls, Ch. 26)",
+        "sach": "Zeng Shan Bu Yi · Volume 2 (Returning and Wandering Souls, Ch. 26)",
         "han": "須以用神爲主然後以此參之",
-        "y_nghia": "Always anchor judgment on the real vitality of the deciding Use God line first, treating outer hexagram patterns as secondary context.",
+        "y_nghia": "When judging an expansion, always start from the real strength of the deciding line, then use the hexagram's outward clash or harmony patterns only as a second reference.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Dry-run customer checkout, fulfillment, and staffing before the main opening hour.",
-        "Lead with one or two clear flagship offerings on day one rather than an overloaded menu.",
-        "Review real customer questions from the first seven days to refine pricing or display."
+        "Do a small test run of greeting customers, checkout, and logistics before the official opening hour.",
+        "Focus on one or two easy-to-grasp flagship products instead of spreading out over too many choices on day one.",
+        "Watch feedback from your first customers closely during the first 7 days so you can adjust prices or displays."
       ]
     },
     "hoa_giai_bat_dong": {
-      "ten": "Resolving Friction · De-escalating Tension",
-      "mo_ta": "Clearing misunderstandings with a co-worker, business partner, client, or family member.",
+      "ten": "Settling a Disagreement · Easing a Conflict",
+      "mo_ta": "Sitting down to clear up a misunderstanding with a business partner, a client with a complaint, or a family member when things are tense.",
       "viec_ky_mon": "hoa_giai",
       "viec_kinh_dich": "tranh_chap",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (Eight Doors)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (What the Eight Doors Govern)",
         "han": "開門宜遠行征討所向通達休門宜集萬事治兵習業生門宜見貴人營造百事",
-        "y_nghia": "Each door serves its season: Open Door suits outward travel, Life Door suits building anew, while the calm Rest Door best suits reconciliation.",
+        "y_nghia": "Each door has its own use: the Open Door suits long trips, the Life Door suits starting something new, and the calm Rest Door is best for working things out and making peace.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 3 (Six Clashes, Ch. 20)",
+        "sach": "Zeng Shan Bu Yi · Volume 3 (Six Clashes, Ch. 20)",
         "han": "用神旺𨿽沖不破用神失陷凶而又凶",
-        "y_nghia": "When underlying goodwill remains strong, a clash merely surfaces unspoken concerns without breaking the bond; when both sides are exhausted, pause first.",
+        "y_nghia": "In a disagreement, if the underlying goodwill (the deciding line) is still strong, the clash is only a passing moment that lets you speak your minds. If it is worn out, take a break and let things cool down before you talk.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Choose a quiet Rest Door window for a private one-on-one conversation rather than debating in front of a group.",
-        "Open by naming the shared goal both sides want to protect, keeping past grievances out of scope.",
-        "Write down one clear operating agreement for how similar decisions will be handled next time."
+        "Pick a quiet Rest Door hour and meet privately with just a few people, rather than arguing it out in front of a big group.",
+        "Start by restating the shared goal both sides want to keep. Don't bring up old mistakes beyond the matter at hand.",
+        "Agree on clear ground rules for working together in the next stretch so the same blind spot doesn't come back."
       ]
     },
     "cho_tin_ket_qua": {
-      "ten": "Awaiting Approval · Pending Decision",
-      "mo_ta": "Waiting for application review, bid feedback, regulatory clearance, or executive sign-off.",
+      "ten": "Waiting to Hear Back · Seeking Approval",
+      "mo_ta": "Waiting on a review of your application, a reply to a quote, or an appointment from an agency or a decision-maker.",
       "viec_ky_mon": "giay_to",
       "viec_kinh_dich": "giay_to",
       "trich_ky_mon": {
-        "sach": "Complete Classics Collection · Qi Men Dun Jia (News from afar)",
+        "sach": "Gujin Tushu Jicheng · Qi Men Dun Jia (News from Afar)",
         "han": "六丁落宮為信時干落宮內外為遲速臨外信遲內主速",
-        "y_nghia": "The palace holding Ding stands for the news; whether the Hour Stem's palace lies inside or outside tells whether word comes fast or slow: outside means slower, inside means sooner.",
+        "y_nghia": "The palace holding Ding stands for the news. Whether the hour stem's palace sits on the inner or outer ring tells you if news comes fast or slow: outer means slower, inner means sooner.",
         "source_id": "ky_mon_co_kim_do_thu",
         "school_id": "ky_mon"
       },
       "trich_luc_hao": {
-        "sach": "Zeng Shan Bu Yi · Scroll 2 (Timing Summary, Ch. 26)",
+        "sach": "Zeng Shan Bu Yi · Volume 2 (General Notes on Timing by Category, Ch. 26)",
         "han": "大象吉而受克須待克神受克",
-        "y_nghia": "When the overall structure is sound but held back by one bottleneck, progress arrives on the stem-branch window that restrains the blocking factor.",
+        "y_nghia": "When the overall picture is favorable but one step is still holding things back, you only need to wait for the day that restrains that obstacle, and the reply will come through.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
-        "Verify spam folders, portal status messages, and completeness of submitted attachments.",
-        "Send a brief, courteous status check during an auspicious Qi Men hour or the hexagram's trigger day rather than nudging daily.",
-        "Advance a parallel contingency option so your schedule never depends on a single reply."
+        "Double-check your contact channels, your spam or secondary inbox, and whether all the files you submitted were complete.",
+        "Send a short, polite check-in during a favorable Qi Men hour or on the hexagram's timing day, instead of nudging every day.",
+        "Keep a backup plan running in parallel so you stay in control of your timeline."
       ]
     }
   }

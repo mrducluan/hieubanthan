@@ -27,7 +27,7 @@
     },
     "t25_44": {
      "tieu_de": "Work is steady: you move up through skill, not luck",
-     "noi_dung": "Choose one skill that helps you stand out in your team and practise it for 3 months before you think about changing jobs."
+     "noi_dung": "Choose one skill that helps you stand out in your team and practice it for 3 months before you think about changing jobs."
     },
     "t45_59": {
      "tieu_de": "Work is stable: a good time to rearrange things and lighten the load",
@@ -91,7 +91,7 @@
     },
     "t60": {
      "tieu_de": "Steady spending: keep the habit of spending to a plan",
-     "noi_dung": "Split your money by month and set aside a separate amount for health check-ups and surprises."
+     "noi_dung": "Split your money by month and set aside a separate amount for health checkups and surprises."
     }
    },
    "can_chu_dong": {
@@ -121,15 +121,15 @@
     },
     "t25_44": {
      "tieu_de": "Your health is good, but busy years make it easy to neglect",
-     "noi_dung": "Get a general check-up once a year even if you feel well, and keep three exercise sessions a week."
+     "noi_dung": "Get a general checkup once a year even if you feel well, and keep three exercise sessions a week."
     },
     "t45_59": {
      "tieu_de": "Health is good: keep your rhythm, do not overdo it",
-     "noi_dung": "Get the regular check-ups recommended for your age, walk every day, and eat a little less salt."
+     "noi_dung": "Get the regular checkups recommended for your age, walk every day, and eat a little less salt."
     },
     "t60": {
      "tieu_de": "Your health is good: light exercise every day keeps you strong for longer",
-     "noi_dung": "Walk, do gentle exercises or garden regularly; keep the check-up schedule your doctor sets."
+     "noi_dung": "Walk, do gentle exercises or garden regularly; keep the checkup schedule your doctor sets."
     }
    },
    "can_bang": {
@@ -143,11 +143,11 @@
     },
     "t45_59": {
      "tieu_de": "Your health needs steady care: small habits matter more than supplements",
-     "noi_dung": "Eat at regular times, get up and move after each hour of sitting, and get check-ups for your age."
+     "noi_dung": "Eat at regular times, get up and move after each hour of sitting, and get checkups for your age."
     },
     "t60": {
      "tieu_de": "Your health needs regular care: rest on time and exercise within your limits",
-     "noi_dung": "Keep fixed times for meals and sleep, follow your doctor's instructions if you are in treatment, and let a relative know your check-up schedule."
+     "noi_dung": "Keep fixed times for meals and sleep, follow your doctor's instructions if you are in treatment, and let a relative know your checkup schedule."
     }
    },
    "can_chu_dong": {
@@ -157,15 +157,15 @@
     },
     "t25_44": {
      "tieu_de": "Work and home are stretching you thin: take rest on purpose",
-     "noi_dung": "Hand some housework and work tasks to others; get a health check-up this quarter, do not wait."
+     "noi_dung": "Hand some housework and work tasks to others; get a health checkup this quarter, do not wait."
     },
     "t45_59": {
      "tieu_de": "A phase to look after your health more actively than in other years",
-     "noi_dung": "Get the regular check-ups for your age, stay up late less, cut the habits that tire you, and do light exercise every day."
+     "noi_dung": "Get the regular checkups for your age, stay up late less, cut the habits that tire you, and do light exercise every day."
     },
     "t60": {
      "tieu_de": "Your health needs your family's attention too",
-     "noi_dung": "Go to check-ups with someone, keep your home bright and walkways clear, and tell your doctor right away if anything feels unusual."
+     "noi_dung": "Go to checkups with someone, keep your home bright and walkways clear, and tell your doctor right away if anything feels unusual."
     }
    }
   },
@@ -188,7 +188,7 @@
     "t25_44": {
      "doc_than": {
       "tieu_de": "Single and in a good phase for love: a good time to open up seriously",
-      "noi_dung": "Tell close friends you are ready to meet someone new; favour people who share your direction in life."
+      "noi_dung": "Tell close friends you are ready to meet someone new; favor people who share your direction in life."
      },
      "co_doi": {
       "tieu_de": "Together and going well: a good time to talk long term",
@@ -274,11 +274,11 @@
     "t60": {
      "doc_than": {
       "tieu_de": "At this age, having someone to talk to matters more than anything",
-      "noi_dung": "Stay in regular touch with old friends and neighbours, and accept invitations to gatherings with people your age."
+      "noi_dung": "Stay in regular touch with old friends and neighbors, and accept invitations to gatherings with people your age."
      },
      "co_doi": {
       "tieu_de": "Two people at a steady pace: give way on small things",
-      "noi_dung": "Share chores by what each can manage, go to check-ups together, and keep each other on regular meals and sleep."
+      "noi_dung": "Share chores by what each can manage, go to checkups together, and keep each other on regular meals and sleep."
      },
      "chua_noi": {
       "tieu_de": "Love at this age is peaceful: keep up regular get-togethers",
@@ -332,7 +332,7 @@
     "t60": {
      "doc_than": {
       "tieu_de": "On your own at a slower pace: seek out someone to talk to",
-      "noi_dung": "Join activities in your neighbourhood or community groups; tell your family when you need someone by your side."
+      "noi_dung": "Join activities in your neighborhood or community groups; tell your family when you need someone by your side."
      },
      "co_doi": {
       "tieu_de": "You two clash easily over small things: give way a little",
@@ -386,7 +386,7 @@
      },
      "chua_noi": {
       "tieu_de": "Family life is good: a time to tend it",
-      "noi_dung": "Note down everyone's important occasions, and help organise a family meal each month."
+      "noi_dung": "Note down everyone's important occasions, and help organize a family meal each month."
      }
     },
     "t60": {
@@ -484,7 +484,7 @@
      },
      "co_doi": {
       "tieu_de": "Shared matters are tense right now: put talking ahead of who is right",
-      "noi_dung": "Each week, set aside time for the two of you to talk calmly about the home and money; if needed, see a counsellor."
+      "noi_dung": "Each week, set aside time for the two of you to talk calmly about the home and money; if needed, see a counselor."
      },
      "chua_noi": {
       "tieu_de": "Your family needs you to keep the peace actively",
@@ -549,7 +549,7 @@
     },
     "can_chu_dong": {
      "tieu_de": "Married, this area needs tending: start with how you talk",
-     "noi_dung": "When you disagree, hear the other person out before replying; if tension lasts, see a marriage counsellor together."
+     "noi_dung": "When you disagree, hear the other person out before replying; if tension lasts, see a marriage counselor together."
     }
    },
    "tung_ket_hon": {
@@ -563,7 +563,7 @@
     },
     "can_chu_dong": {
      "tieu_de": "After a past marriage, this area asks you to be gentle with yourself",
-     "noi_dung": "Don't blame yourself; if the sadness is still heavy, talk to someone you trust or a counsellor, and don't rush anything new."
+     "noi_dung": "Don't blame yourself; if the sadness is still heavy, talk to someone you trust or a counselor, and don't rush anything new."
     }
    },
    "goa": {
@@ -577,7 +577,7 @@
     },
     "can_chu_dong": {
      "tieu_de": "You have lost your spouse; this area needs support",
-     "noi_dung": "Don't carry the grief alone; talk with someone you trust, or a counsellor if sleep and appetite stay hard for weeks."
+     "noi_dung": "Don't carry the grief alone; talk with someone you trust, or a counselor if sleep and appetite stay hard for weeks."
     }
    }
   },
@@ -631,7 +631,7 @@
     },
     "can_bang": {
      "tieu_de": "No children yet, an even pace at home: keep a steady routine",
-     "noi_dung": "Keep regular meal and sleep times and one shared chore session a week; if you are planning a child, get a check-up first as your doctor advises."
+     "noi_dung": "Keep regular meal and sleep times and one shared chore session a week; if you are planning a child, get a checkup first as your doctor advises."
     },
     "can_chu_dong": {
      "tieu_de": "No children yet, take the lead at home: don't let other people's pressure set the course",
@@ -730,8 +730,8 @@
      "noi_dung": "Send a few targeted applications each week, written for each place; ask contacts for referrals when you can."
     },
     "can_bang": {
-     "tieu_de": "Job hunting, an even pace: refresh your CV and skills together",
-     "noi_dung": "Tailor your CV to each role; while you wait, take a short course in your field."
+     "tieu_de": "Job hunting, an even pace: refresh your resume and skills together",
+     "noi_dung": "Tailor your resume to each role; while you wait, take a short course in your field."
     },
     "can_chu_dong": {
      "tieu_de": "Job hunting, this area needs patience: keep a daily rhythm",
@@ -756,7 +756,7 @@
   "tien_bac": {
    "di_hoc": {
     "thuan": {
-     "tieu_de": "Studying, money runs smoothly: practise saving from small amounts",
+     "tieu_de": "Studying, money runs smoothly: practice saving from small amounts",
      "noi_dung": "Set aside part of your part-time pay or allowance; note your spending each week."
     },
     "can_bang": {
@@ -817,7 +817,7 @@
     },
     "can_bang": {
      "tieu_de": "Retired, an even pace with money: live on your monthly pension",
-     "noi_dung": "Keep a separate pot for health check-ups and surprises; keep simple spending notes."
+     "noi_dung": "Keep a separate pot for health checkups and surprises; keep simple spending notes."
     },
     "can_chu_dong": {
      "tieu_de": "Retired, take the lead with money: be wary of get-rich-quick offers",
@@ -826,12 +826,288 @@
    }
   }
  },
- "cau_theo_khai": null,
+ "cau_theo_khai": {
+  "tinh_cam": {
+   "doc_than": {
+    "doi_cau": {
+     "hanh_phuc": "Will my future marriage be happy?",
+     "nguoi_ay": "What kind of partner will I be drawn to in the future?"
+    }
+   },
+   "hen_ho": {
+    "doi_cau": {
+     "som_muon": "Is my love life rocky, and should I marry early?"
+    }
+   },
+   "co_doi": {},
+   "ket_hon": {
+    "doi_cau": {
+     "nguoi_ay": "What is my spouse like on my chart?",
+     "hanh_phuc": "Is my current marriage on solid ground?"
+    },
+    "voi_ban": {
+     "hanh_phuc": "You are already married: treat any friction the chart highlights as an area to tend together, not a verdict on your future."
+    }
+   },
+   "tung_ket_hon": {
+    "doi_cau": {
+     "som_muon": "Will my love life feel smoother moving forward?",
+     "hanh_phuc": "If I remarry, can the next chapter be happy?",
+     "nguoi_ay": "What kind of partner might walk beside me next?"
+    },
+    "voi_ban": {
+     "som_muon": "After a past marriage, 'early' or 'late' simply means whenever you feel genuinely ready—not a timetable tied to age."
+    }
+   },
+   "goa": {
+    "doi_cau": {
+     "som_muon": "What does my love life look like if I open up again later?",
+     "hanh_phuc": "If I choose a partner again later in life, can that bond be peaceful?",
+     "nguoi_ay": "What kind of companion might suit me later on?"
+    },
+    "voi_ban": {
+     "nguoi_ay": "You have lost your spouse: this section speaks only about a companion who may walk with you later, if and when you want that; there is no rush."
+    }
+   }
+  },
+  "gia_dinh": {
+   "chua_co": {
+    "doi_cau": {
+     "con_cai": "What does my chart suggest about having children later?"
+    },
+    "voi_ban": {
+     "con_cai": "You do not have children yet: this reflects your chart's general pattern; whether and when to have children is always a personal decision made with your doctor."
+    }
+   },
+   "con_nho": {
+    "voi_ban": {
+     "con_cai": "Your children are still young: read this as a practical guide to your parenting rhythm over the coming years."
+    }
+   },
+   "con_lon": {
+    "doi_cau": {
+     "con_cai": "How can I stay close with my grown children?"
+    }
+   }
+  },
+  "su_nghiep": {
+   "di_hoc": {
+    "doi_cau": {
+     "sep": "Once I start working, what kind of manager will suit me best?",
+     "dong_nghiep": "Once I enter the workplace, how will I work with colleagues?"
+    }
+   },
+   "lam_cong": {},
+   "kinh_doanh": {
+    "doi_cau": {
+     "dong_nghiep": "How do I work best with my team and business partners?"
+    },
+    "voi_ban": {
+     "chu_hay_cong": "You run your own business: if the reading leans toward salaried roles, take that as a reminder to share responsibility with a strong partner and scale at a manageable pace—not to give up what you have built."
+    }
+   },
+   "tim_viec": {},
+   "nghi_huu": {
+    "doi_cau": {
+     "nghe_hop": "In retirement, what kinds of projects or activities suit me best?"
+    },
+    "voi_ban": {
+     "nghe_hop": "You are retired: read this as inspiration for consulting, volunteering, hobbies, or meaningful part-time work."
+    }
+   }
+  },
+  "tien_bac": {
+   "di_hoc": {},
+   "lam_cong": {},
+   "kinh_doanh": {
+    "doi_cau": {
+     "kinh_doanh": "Does running a business suit me over the long haul?"
+    },
+    "voi_ban": {
+     "kinh_doanh": "You run your own business: if the reading leans toward steady salaried income, take that as a cue to keep your scope disciplined and protect a solid cash reserve—not to walk away from your venture."
+    }
+   },
+   "tim_viec": {},
+   "nghi_huu": {}
+  }
+ },
  "luan_theo_khai": {
-  "_ghi_chu": null,
-  "tra_loi": null,
-  "nguoi": null,
-  "bo_dan_gian": null,
+  "tra_loi": {
+   "ket_hon": {
+    "ben": {
+     "mot_moi_ben": {
+      "tl": "Your marriage sits in the steady group: few signs of disruption, and keeping consistent daily habits helps the bond endure.",
+      "gt": "The main safeguard is not taking each other for granted; your chart offers a solid base, and everyday care does the rest."
+     },
+     "ben_neu_vun": {
+      "tl": "Your marriage has staying power, though one or two testing stretches will ask both of you to pull together.",
+      "gt": "Signs of rupture are limited; the main pattern to watch is letting silence drag on after disagreements."
+     },
+     "muon_moi_ben": {
+      "tl": "Your chart settles more smoothly with time. For someone already married, early years can bring sharper adjustments before the partnership steadies.",
+      "gt": "The roughest stretch usually comes while you are still learning each other's daily rhythms; once past that, the bond grows firmer."
+     },
+     "hai_lan_do": {
+      "tl": "Speaking plainly: your chart carries a pattern tradition links with marital strain. Since you are married, treat this as a reminder to guard your relationship with extra care—not as a prediction of breakup.",
+      "gt": "Couples with this exact pattern who talk openly, divide responsibilities clearly, and avoid long stretches apart stay together for life."
+     }
+    },
+    "hanh_phuc": {
+     "can_chu_dong": {
+      "tl": "Speaking plainly: relationships ask more deliberate work on your chart than other areas. Your marriage thrives when you invest active effort.",
+      "gt": "Demanding does not mean broken. Knowing where friction gathers lets both of you tend the right spots: regular check-ins, clear division of chores, and not letting resentment linger overnight."
+     }
+    }
+   },
+   "tung_ket_hon": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Not especially rocky. If you decide to remarry, connection can come naturally; timing depends on when you feel ready.",
+      "gt": "When you meet someone who fits, get to know each other thoroughly without feeling rushed."
+     },
+     "muon_thi_ben": {
+      "tl": "A later chapter tends to arrive slowly and stay steady: the right match often shows up once your own life feels grounded again.",
+      "gt": "Avoid rushing into commitment out of loneliness; give any new relationship time to prove itself."
+     },
+     "lan_dan": {
+      "tl": "There are a few twists along the way. Your love path afterward benefits from moving unhurriedly and observing carefully.",
+      "gt": "Detours do not mean you are unsuited for love; let a new bond weather a few seasons before making big promises."
+     }
+    },
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Few warning signs. Looking ahead to a future relationship, your chart shows little outside interference from either side.",
+      "gt": "When outside pull ever arises, it usually stems from prolonged distance rather than temperament."
+     },
+     "phia_ban": {
+      "tl": "Yes, leaning toward your side: you carry Peach Blossom charm, draw attention easily, and can be soft-hearted. Once committed, clear personal boundaries matter.",
+      "gt": "This warmth is an asset socially; simply be upfront about your boundaries from the start of any relationship."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Yes, leaning toward your partner's side: a future partner may be charismatic and draw plenty of outside interest.",
+      "gt": "That does not mean disloyalty; it means staying emotionally close and avoiding long periods apart once committed."
+     },
+     "ca_hai": {
+      "tl": "Yes, on both sides: both you and a future partner tend to be socially magnetic.",
+      "gt": "Shared charm sparks strong chemistry early on; building a home together works best with clear, mutual ground rules."
+     }
+    }
+   },
+   "doc_than": {
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Few warning signs. Once you are partnered, your chart shows little sign of third-party disruption from either side.",
+      "gt": "If temptation ever appears, it usually comes from long stretches apart rather than character."
+     },
+     "phia_ban": {
+      "tl": "Yes, leaning toward your side: you carry Peach Blossom appeal, draw attention easily, and can soften quickly. Once in a relationship, setting clear boundaries protects what you build.",
+      "gt": "That warmth serves you well socially; just clarify expectations early when a relationship becomes serious."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Yes, leaning toward your partner's side: a future partner is likely to be engaging and noticed by others.",
+      "gt": "That does not mean they will stray; it simply favors staying connected and not letting distance grow once you commit."
+     },
+     "ca_hai": {
+      "tl": "Yes, on both sides: both you and a future partner naturally draw outside attention.",
+      "gt": "Mutual charisma makes dating lively; living together thrives on transparent, agreed-upon boundaries."
+     }
+    }
+   },
+   "hen_ho": {
+    "nguoi_thu_ba": {
+     "it_dau_hieu": {
+      "tl": "Few warning signs. In the relationship you are exploring, your chart shows little sign of outside interference from either side.",
+      "gt": "If distance ever creeps in, it tends to come from time apart rather than wandering eyes."
+     },
+     "phia_ban": {
+      "tl": "Yes, leaning toward your side: you draw attention easily and can be soft-hearted. In the relationship you are building, keep your own boundaries crisp.",
+      "gt": "Be clear with outside admirers right from now."
+     },
+     "phia_nguoi_ay": {
+      "tl": "Yes, leaning toward your partner's side: the person you are seeing likely has natural charm that others notice.",
+      "gt": "That does not mean they will be unfaithful; it simply encourages staying close once you commit."
+     },
+     "ca_hai": {
+      "tl": "Yes, on both sides: both you and the person you are seeing tend to draw outside interest.",
+      "gt": "Shared magnetism makes courtship exciting; if you plan a long-term future, agree on clear boundaries early."
+     }
+    }
+   },
+   "con_lon": {
+    "con_cai": {
+     "thuan": {
+      "tl": "A supportive outlook with your children: grown children tend to be a dependable source of comfort, especially in later years.",
+      "gt": "Respect their space and their own households; the more trusted they feel, the closer they stay."
+     },
+     "can_bang": {
+      "tl": "A balanced bond: both generations care deeply, even if you warm up to each other's viewpoints slowly; regular conversation bridges the gap.",
+      "gt": "One relaxed shared meal a week does more good than long stretches of advice."
+     },
+     "can_chu_dong": {
+      "tl": "Speaking plainly: your bond with your children calls for steady patience. With grown children, that means listening without rushing in and keeping contact consistent.",
+      "gt": "Avoid comparing them with others; voice a concern once clearly, then let them make their own call."
+     }
+    }
+   },
+   "goa": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Not especially rocky. If you ever wish to welcome a companion again, connection can unfold gently on your own timetable.",
+      "gt": "If someone genuine appears, take all the time you need to get to know them."
+     },
+     "muon_thi_ben": {
+      "tl": "Companionship later on tends to arrive slowly and feel steadier once your own life has found a calm rhythm.",
+      "gt": "Never feel pressured to move forward just to avoid being alone; let any new tie grow naturally."
+     },
+     "lan_dan": {
+      "tl": "A few bumps along the way—if you choose to date again, take things slowly and let trust build step by step.",
+      "gt": "Moving slowly is not a drawback; give any new relationship a few seasons before deciding."
+     }
+    }
+   }
+  },
+  "nguoi": {
+   "doc_than": {
+    "phoi_ngau": {
+     "ten": "Future partner"
+    }
+   },
+   "hen_ho": {
+    "phoi_ngau": {
+     "ten": "Current or future partner"
+    }
+   },
+   "tung_ket_hon": {
+    "phoi_ngau": {
+     "ten": "Future companion"
+    }
+   },
+   "di_hoc": {
+    "sep": {
+     "ten": "Teachers and future managers"
+    }
+   },
+   "kinh_doanh": {
+    "sep": {
+     "ten": "Key partners and major clients"
+    }
+   },
+   "nghi_huu": {
+    "sep": {
+     "an": true
+    }
+   },
+   "chua_co": {
+    "con": {
+     "ten": "Future children"
+    }
+   },
+   "goa": {
+    "phoi_ngau": {
+     "ten": "A possible companion later in life"
+    }
+   }
+  },
   "khung": {
    "tinh_cam": {
     "doc_than": "You are single: wherever the reading says \"your partner\" or \"spouse\", read it as a future partner.",
@@ -857,5 +1133,108 @@
    }
   }
  },
- "lech_khai": null
+ "lech_khai": {
+  "nghi_huu": {
+   "gap": [
+    "boss",
+    "manager",
+    "supervisor",
+    "colleague",
+    "coworker",
+    "subordinate",
+    "promotion",
+    "promoted",
+    "pay raise",
+    "salary raise",
+    "job hopping",
+    "switch jobs",
+    "change careers",
+    "workplace",
+    "career ladder",
+    "senior role",
+    "apply for a job",
+    "strict corporate process"
+   ],
+   "thay": null
+  },
+  "di_hoc": {
+   "gap": [
+    "pay raise",
+    "promotion",
+    "promoted",
+    "salary review"
+   ],
+   "thay": null
+  },
+  "tim_viec": {
+   "gap": [
+    "pay raise",
+    "salary review"
+   ],
+   "thay": null
+  },
+  "kinh_doanh": {
+   "gap": [
+    "pay raise",
+    "promotion",
+    "promoted",
+    "apply for a job"
+   ],
+   "thay": null
+  },
+  "doc_than": {
+   "gap": [],
+   "thay": null
+  },
+  "ket_hon": {
+   "gap": [],
+   "thay": null
+  },
+  "tung_ket_hon": {
+   "gap": [
+    "first marriage"
+   ],
+   "thay": null
+  },
+  "goa": {
+   "gap": [
+    "first marriage",
+    "marry on time"
+   ],
+   "thay": null
+  },
+  "con_nho": {
+   "gap": [
+    "having children"
+   ],
+   "thay": null
+  },
+  "con_lon": {
+   "gap": [
+    "homework",
+    "schoolwork",
+    "having children"
+   ],
+   "thay": null
+  },
+  "chua_co": {
+   "gap": [
+    "parenting",
+    "raising children",
+    "your children",
+    "young children",
+    "childcare",
+    "play with your child",
+    "assign to your child",
+    "agree with your child",
+    "child's studies",
+    "homework"
+   ],
+   "thay": null
+  },
+  "_tuoi_50": {
+   "gap": [],
+   "thay": null
+  }
+ }
 }

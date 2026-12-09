@@ -1,44 +1,45 @@
 {
   "_nguon": "Stage 4.2 English overlay — East–West Bridge.",
-  "_trang_thai": "nhap_may",
+  "_trang_thai": "bien_tap",
+  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "bien_tap_cau_noi_dong_tay_2026",
   "school_id": "lien_mon_dong_tay",
   "nguyen_tac_cau_noi": {
-    "tieu_de": "East–West Bridge: Complementary Coordinate Systems Without False Equivalence",
-    "giai_thich": "BaZi measures seasonal solar climate through Five Phases, Zi Wei Dou Shu maps 12 functional life palaces on the lunisolar calendar, while Western Astrology measures real ecliptic geometry of the planets. Reading them side by side illuminates both inner psychological drivers and external timing without forcing a merged score."
+    "tieu_de": "East–West Bridge: Two Complementary Frameworks, No Forced Equivalence",
+    "giai_thich": "BaZi measures the climate of your birth season through the solar terms and the cycle of the Five Elements; Zi Wei Dou Shu lays out 12 functional palaces on the lunisolar calendar; Western astrology measures the actual geometric angles of the planets along the zodiac. Side by side, they show both your inner psychological drives and the timing around you — without merging them into a single score."
   },
   "bon_chieu_doi_chieu": {
     "ban_nga_noi_luc": {
-      "ten": "1. Core Identity & Inner Temperament",
-      "phuong_dong": "Your BaZi Day Master and Zi Wei Life Palace suggest structural resilience and natural stance under pressure.",
-      "phuong_tay": "Your Sun, Moon, and Ascendant triad describes conscious purpose, instinctive emotional needs, and outward approach."
+      "ten": "1. Core Character & Inner Reflexes",
+      "phuong_dong": "Your BaZi Day Master and Zi Wei Life Palace suggest how much you can carry and how you naturally hold your ground in any situation.",
+      "phuong_tay": "The Sun–Moon–Ascendant trio describes your conscious goals, your underlying emotional needs, and the first impression you give."
     },
     "su_nghiep_vai_tro": {
-      "ten": "2. Vocation & Public Stewardship",
-      "phuong_dong": "Career/Wealth palaces and seasonal balance in BaZi clarify organizational role and resource pacing.",
-      "phuong_tay": "Midheaven (MC), the 10th and 6th Houses, Saturn, and Jupiter highlight where disciplined craft builds lasting standing."
+      "ten": "2. Career Path & Contribution to Society",
+      "phuong_dong": "The Career and Wealth palaces, plus the elements your BaZi chart needs to build up, show how you manage resources and where you fit in an organization.",
+      "phuong_tay": "The Midheaven (MC), the 10th and 6th houses, and where Saturn and Jupiter sit point to the kind of work that gives your growth lasting meaning."
     },
     "gan_ket_doi_tac": {
-      "ten": "3. Relationships & One-to-One Alliances",
-      "phuong_dong": "The BaZi Day Branch and Spouse/Peers palaces reflect household harmony and collaborative chemistry.",
-      "phuong_tay": "Venus, the Moon, and the 7th House clarify how affection is shared and what fairness means in mutual agreements."
+      "ten": "3. Love & Equal Partnerships",
+      "phuong_dong": "The BaZi Day Branch and the Spouse and Friends palaces show your patterns at home and how well you click when you work together.",
+      "phuong_tay": "Venus, the Moon, and the 7th house show how you offer affection and what fairness you expect in a two-way commitment."
     },
     "nhip_thoi_van": {
-      "ten": "4. Timing & Developmental Milestones",
-      "phuong_dong": "Ten-year Luck Pillars and Annual Charts help tell expansion seasons from consolidation years.",
-      "phuong_tay": "Saturn Return (~29.5y), Jupiter cycles (~12y), and outer-planet Transits suggest structural maturation milestones."
+      "ten": "4. Cycles of Change Over Time",
+      "phuong_dong": "Ten-year Luck Pillars and the annual BaZi / Zi Wei readings suggest seasons to expand and seasons to save your strength and consolidate.",
+      "phuong_tay": "Saturn's return (~29.5 years), Jupiter's cycle (~12 years), and transit aspects suggest the years that build maturity and backbone."
     }
   },
   "loi": {
     "dong_bat_tu": "BaZi Day Master: {can} ({hanh})",
-    "dong_tu_vi": " · Zi Wei Life Palace stars: {sao}.",
+    "dong_tu_vi": " · Major stars in your Zi Wei Life Palace: {sao}.",
     "dong_tu_vi_muon": " · Your Zi Wei Life Palace has no major star, so it borrows the opposite palace: {sao}.",
     "dong_thieu_gio": " (add your birth hour to compare your Zi Wei Life Palace).",
-    "dong_thieu_noi_sinh": " (Zi Wei Life Palace not compared: choose a birthplace from the province or overseas city list).",
+    "dong_thieu_noi_sinh": " (Zi Wei Life Palace not compared: we need a birthplace from the list of provinces, cities, or overseas cities).",
     "dong_thieu_khong_chinh_tinh": ".",
     "noi": ", ",
     "tay": "Sun in {mat_troi} · Moon in {mat_trang}",
     "tay_asc": " · {asc} Rising.",
-    "tay_khong_asc": " (Ascendant omitted without birth hour)."
+    "tay_khong_asc": " (birth hour unknown, so no Ascendant is assigned)."
   }
 }

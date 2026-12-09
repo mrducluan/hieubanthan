@@ -9,7 +9,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app import config
+from app import config, loi_http, ngon_ngu
 from app.config import ENGINE_VERSION
 from app.luangiai import goi_y_cheo as gy
 
@@ -51,11 +51,13 @@ class _HoSoInput(BaseModel):
         if not any(co) and not bat_buoc:
             return None
         if not all(co):
-            raise HTTPException(422, detail="Cần đủ ngày, tháng, năm sinh")
+            raise HTTPException(422, detail="Cần đủ ngày, tháng, năm sinh" if ngon_ngu.la_viet()
+                                else "Full birth date (day, month, year) is required.")
         try:
             _dt.date(self.nam, self.thang, self.ngay)
         except ValueError:
-            raise HTTPException(422, detail="Ngày không tồn tại")
+            raise HTTPException(422, detail="Ngày không tồn tại" if ngon_ngu.la_viet()
+                                else loi_http.chi_tiet("ngay_khong_ton_tai", "Ngày không tồn tại"))
         return gy.HoSo(ngay=self.ngay, thang=self.thang, nam=self.nam, gio=self.gio, gioi_tinh=self.gioi_tinh,
                        ho_ten=self.ho_ten, noi_sinh=self.noi_sinh, vung=self.vung, gio_mua_he=self.gio_mua_he,
                        do_tin_gio=self.do_tin_gio, lich=self.lich, quy_uoc=self.quy_uoc_duong_doi)

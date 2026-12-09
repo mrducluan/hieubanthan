@@ -14,7 +14,7 @@
   },
   "Huynh Đệ": {
    "y_nghia": "Relationships between equals: siblings, close friends, partners on the same level.",
-   "xem_duoc": "how you cooperate and share with people on your level",
+   "xem_duoc": "how you cooperate and share with peers",
    "khong_tra_loi": "cannot say what will happen to your siblings",
    "cau_tu_soi": "With siblings and friends, are you usually the one who gives or the one who receives?"
   },
@@ -43,7 +43,7 @@
    "cau_tu_soi": "Which sign of tiredness does your body give that you tend to ignore?"
   },
   "Thiên Di": {
-   "y_nghia": "You out in the world, travelling, meeting strangers; the image other people see in you.",
+   "y_nghia": "You out in the world, traveling, meeting strangers; the image other people see in you.",
    "xem_duoc": "how you adapt to new surroundings and the openings that come with moving",
    "khong_tra_loi": "cannot say whether any particular trip is safe or dangerous",
    "cau_tu_soi": "In an unfamiliar place, are you more open or more guarded than at home?"
@@ -82,7 +82,7 @@
  "chinh_tinh": {
   "Tử Vi": {
    "tinh_chat": "The Emperor star: self-respecting, wants to lead, likes order and being respected.",
-   "diem_manh": "stepping up to carry the load, organising, upholding standards",
+   "diem_manh": "stepping up to carry the load, organizing, upholding standards",
    "mat_toi": "can feel lonely at the top, worries about face, finds feedback hard to take",
    "bieu_hien": "often takes over the decision when the group is stuck",
    "khi_sang": "Bright: natural dignity that earns respect; knows how to use people well and carry big tasks while keeping a sense of measure — the 'king' quality in the right place.",
@@ -91,10 +91,10 @@
   },
   "Thiên Cơ": {
    "tinh_chat": "The Strategist star: quick-witted, loves to think things through, often switches plans.",
-   "diem_manh": "planning, analysing, advising",
+   "diem_manh": "planning, analyzing, advising",
    "mat_toi": "thinks a lot and does little, worries ahead, wavers easily",
    "bieu_hien": "usually has plan B and plan C ready before starting",
-   "khi_sang": "Bright: quick-witted, plans at the right moment, good at planning and improvising; trusted as an adviser.",
+   "khi_sang": "Bright: quick-witted, plans at the right moment, good at planning and improvising; trusted as an advisor.",
    "khi_ham": "Fallen: thinking goes in circles, worries ahead, changes mind unpredictably; many small schemes but few finished — needs to settle on one direction and see it through.",
    "cau_tu_soi": "Which plan have you thought through carefully but not yet started?"
   },
@@ -127,7 +127,7 @@
   },
   "Liêm Trinh": {
    "tinh_chat": "The Prisoner star: principled, strong emotions, magnetic and ambitious.",
-   "diem_manh": "upright once convinced, persistent, able to organise",
+   "diem_manh": "upright once convinced, persistent, able to organize",
    "mat_toi": "hot-tempered, stubborn, easily caught up in gossip and disputes",
    "bieu_hien": "often reacts strongly to anything that breaks a principle",
    "khi_sang": "Bright: serious, principled, precise; gifted in work that needs discipline (administration, engineering, legal and compliance work).",
@@ -153,7 +153,7 @@
    "cau_tu_soi": "Does what you are holding inside need to be said out loud?"
   },
   "Tham Lang": {
-   "tinh_chat": "The Romance star: hungry for life, many talents, good at socialising, many desires.",
+   "tinh_chat": "The Romance star: hungry for life, many talents, good at socializing, many desires.",
    "diem_manh": "flexible, attractive, quick to learn many things",
    "mat_toi": "eager at first then quickly bored, easily lost in pleasure",
    "bieu_hien": "often has several hobbies at once",
@@ -162,12 +162,12 @@
    "cau_tu_soi": "Of all the things you want, which do you really need?"
   },
   "Cự Môn": {
-   "tinh_chat": "The Dark star: sharp, a good talker, questions and analyses everything to the end.",
+   "tinh_chat": "The Dark star: sharp, a good talker, questions and analyzes everything to the end.",
    "diem_manh": "arguing a case, critical thinking, work that uses words",
    "mat_toi": "suspicious, words can stir up disputes, slow to trust people",
    "bieu_hien": "often asks 'why' more than others",
    "khi_sang": "Bright: words that carry weight — good at reasoning and analysis, suited to work with words (teaching, law, consulting, media).",
-   "khi_ham": "Fallen: words that stir up trouble, easily misunderstood or giving offence; often suspicious — better to say less and check more.",
+   "khi_ham": "Fallen: words that stir up trouble, easily misunderstood or giving offense; often suspicious — better to say less and check more.",
    "cau_tu_soi": "What was the last thing you said that you regretted?"
   },
   "Thiên Tướng": {
@@ -212,7 +212,7 @@
    "Mệnh": "Strong self-respect, wants to run their own life; suited to leading roles but needs to learn to listen.",
    "Huynh Đệ": "Siblings or close friends often have strong personalities; things go well when each respects the other's place.",
    "Phu Thê": "Expects a partner with standing and backbone; clashes come when both want to make the call.",
-   "Tử Nữ": "High hopes for the children; needs to avoid pressing their own mould onto them.",
+   "Tử Nữ": "High hopes for the children; needs to avoid pressing their own mold onto them.",
    "Tài Bạch": "Money comes through position and reputation rather than luck; spending to keep up appearances is where it leaks.",
    "Tật Ách": "Stress tends to build from carrying responsibility alone; share the load and rest at the right time.",
    "Thiên Di": "Out in the world they are respected and meet helpful people; new settings often open a bigger role.",
@@ -220,7 +220,7 @@
    "Quan Lộc": "Suited to management and leadership in a clearly structured place; uncomfortable when treated as a subordinate.",
    "Điền Trạch": "Sees the home as a mark of standing; usually wants a proper, settled place to live.",
    "Phúc Đức": "The inner self needs respect and meaning; peace comes from work of lasting value.",
-   "Phụ Mẫu": "Relations with parents and bosses lean towards rules and protocol; learns a lot from people of standing."
+   "Phụ Mẫu": "Relations with parents and bosses lean toward rules and protocol; learns a lot from people of standing."
   },
   "Thiên Cơ": {
    "Mệnh": "Quick-witted, full of ideas, loves to think things through; the skill to build is reaching a decision and sticking to it.",
@@ -232,12 +232,12 @@
    "Thiên Di": "Likes moving around and learning from new places; often changes jobs or homes.",
    "Nô Bộc": "Varied, clever friends who come and go; few relationships last very long.",
    "Quan Lộc": "Suited to planning, analysis, technical and advisory work; needs a place with room for new ideas.",
-   "Điền Trạch": "May move house a few times; likes a practical, well-thought-out home.",
+   "Điền Trạch": "May relocate a few times; likes a practical, well-thought-out home.",
    "Phúc Đức": "A restless mind that finds stillness hard; peace comes from learning and understanding something new.",
    "Phụ Mẫu": "Parents and bosses are often tactful people; you learn how to think things through from them."
   },
   "Thái Dương": {
-   "Mệnh": "Outgoing, generous, likes to be recognised; tends to take on other people's work.",
+   "Mệnh": "Outgoing, generous, likes to be recognized; tends to take on other people's work.",
    "Huynh Đệ": "Often the one who looks after siblings and friends; should avoid carrying everything for them.",
    "Phu Thê": "Expects a decent, honourable partner; can get so busy outside that little time is left for home.",
    "Tử Nữ": "Wants to be a role model for the children; the children are often open and like to express themselves.",
@@ -283,7 +283,7 @@
    "Huynh Đệ": "Relations with siblings get tense at times because everyone holds their ground; be direct but gentle.",
    "Phu Thê": "Intense love that expects total faithfulness; prone to jealousy or tension.",
    "Tử Nữ": "Raises the children strictly with high moral standards; should avoid being rigid.",
-   "Tài Bạch": "Money comes through organising ability; avoid 'quick' money that isn't transparent.",
+   "Tài Bạch": "Money comes through organizing ability; avoid 'quick' money that isn't transparent.",
    "Tật Ách": "Stress easily bursts out as anger; find healthy ways to let off pressure.",
    "Thiên Di": "Magnetic out in the world but easily caught up in gossip; keep to transparent principles.",
    "Nô Bộc": "A complicated network; keep people and tasks clearly separate.",
@@ -316,7 +316,7 @@
    "Thiên Di": "Reserved at first when out in the world but liked for being thoughtful.",
    "Nô Bộc": "Few friends but deep ones; many people come to them to confide.",
    "Quan Lộc": "Suited to beauty, care, finance, real estate and detailed work.",
-   "Điền Trạch": "Values the home deeply; likes a quiet, cosy home and tends to build up property.",
+   "Điền Trạch": "Values the home deeply; likes a quiet, cozy home and tends to build up property.",
    "Phúc Đức": "A deep, emotional inner life; peace comes from art and nature.",
    "Phụ Mẫu": "The mother has a big influence; learns thoughtfulness from her."
   },
@@ -327,7 +327,7 @@
    "Tử Nữ": "Lively children with many interests; parents need to model moderation.",
    "Tài Bạch": "Money comes from networking, business and entertainment; easily spent on pleasure.",
    "Tật Ách": "Prone to overeating and late nights; set a fixed bedtime and cut down on alcohol.",
-   "Thiên Di": "Great at socialising out in the world, many openings; stay alert to temptation.",
+   "Thiên Di": "Great at socializing out in the world, many openings; stay alert to temptation.",
    "Nô Bộc": "A wide network of social contacts; choose friends wisely to save energy.",
    "Quan Lộc": "Suited to business, sales, entertainment, the arts and diplomacy.",
    "Điền Trạch": "Homes may change; likes beautiful, comfortable spaces.",
@@ -355,7 +355,7 @@
    "Tử Nữ": "Raises the children with good manners; an orderly parent–child relationship.",
    "Tài Bạch": "Money comes from stable work and a trusted position; suited to a regular income.",
    "Tật Ách": "Stress comes from trying to please everyone; needs to learn to say 'no'.",
-   "Thiên Di": "Trusted out in the world, often asked for favours.",
+   "Thiên Di": "Trusted out in the world, often asked for favors.",
    "Nô Bộc": "Colleagues and staff are good when rules are clear; you are often the one in the middle sorting things out when two sides disagree.",
    "Quan Lộc": "Suited to administration, HR, legal work, coordination and senior assistant roles.",
    "Điền Trạch": "A neat, tidy home; likes things in order.",
@@ -368,7 +368,7 @@
    "Phu Thê": "Expects a mature partner; may prefer someone older, or be the one who protects the other.",
    "Tử Nữ": "Wants to teach the children right from wrong; the children are well protected but need room to learn for themselves.",
    "Tài Bạch": "Money comes steadily, without chasing quick gains; suited to service and insurance work.",
-   "Tật Ách": "Staying calm in difficulty is a strength; regular check-ups as your doctor advises still matter.",
+   "Tật Ách": "Staying calm in difficulty is a strength; regular checkups as your doctor advises still matter.",
    "Thiên Di": "Often meets helpers out in the world, or is the helper for others.",
    "Nô Bộc": "The network treats them as a guide; needs to keep boundaries.",
    "Quan Lộc": "Suited to healthcare, education, insurance, social work and advisory roles.",
@@ -391,7 +391,7 @@
    "Phụ Mẫu": "Relations with parents and bosses are tense at times; likes to decide for themselves."
   },
   "Phá Quân": {
-   "Mệnh": "Loves change and breaking moulds; needs to learn to finish before starting over.",
+   "Mệnh": "Loves change and breaking molds; needs to learn to finish before starting over.",
    "Huynh Đệ": "Relations with siblings shift, sometimes close, sometimes distant.",
    "Phu Thê": "Love goes through ups and downs and craves constant renewal; commitment needs nurturing.",
    "Tử Nữ": "Independent children who like to be different; parents need to be flexible.",
@@ -409,7 +409,7 @@
   "Miếu": "The star in its strongest position: its good qualities show clearly and its blind spots are held in check.",
   "Vượng": "The star in a strong position: it works well.",
   "Đắc": "The star in a fairly good position: it can do its work.",
-  "Lợi": "The star in a relatively favourable position.",
+  "Lợi": "The star in a relatively favorable position.",
   "Bình": "The star in an average position: good or bad depends on the stars with it.",
   "Bất": "The star in a weak position: its good qualities struggle to show.",
   "Hãm": "The star in a fallen position: its blind spots show easily, and it needs good stars alongside to balance it."
@@ -425,7 +425,7 @@
   },
   "Khoa": {
    "y_nghia": "Hua Ke: reputation, learning and gentle relief in the area the palace rules.",
-   "luu_y": "Better for your name than for your purse."
+   "luu_y": "Better for your name than for your wallet."
   },
   "Kỵ": {
    "y_nghia": "Hua Ji: a sticking point, where you care a lot and things snag easily in the area the palace rules.",
@@ -440,8 +440,8 @@
    "Tử Nữ": "Your children, or what you create (products, students), make you proud and can even become a source of income. Make time for your children while things are going well.",
    "Tài Bạch": "Money comes fairly easily, often with extras beyond the salary such as bonuses or side work. Put part of every extra aside straight away.",
    "Tật Ách": "Health is generally fine, but you can overdo eating and lounging when relaxed. Keep meals moderate even when celebrating.",
-   "Thiên Di": "Going out, travelling or changing settings often brings openings: business contacts, new work, helpful people. Take trips with a clear purpose.",
-   "Nô Bộc": "Friends, colleagues and customers bring business and referrals. Stay in touch even when you don't need a favour.",
+   "Thiên Di": "Going out, traveling or changing settings often brings openings: business contacts, new work, helpful people. Take trips with a clear purpose.",
+   "Nô Bộc": "Friends, colleagues and customers bring business and referrals. Stay in touch even when you don't need a favor.",
    "Quan Lộc": "Work goes fairly smoothly: good assignments, bonuses and recognition come your way. Choose work that fits your strengths instead of taking everything.",
    "Điền Trạch": "You may gain property, valuable belongings or inherit assets from the family. Get the paperwork clear from the start.",
    "Phúc Đức": "You know how to find small joys and rarely let sadness drag on; relatives tend to support each other. Set aside a fund for your hobbies so you can enjoy them without worry.",
@@ -467,7 +467,7 @@
    "Phu Thê": "The two of you respect each other and rarely raise your voices; your partner is often educated and well regarded. Keep the habit of saying clearly what you think.",
    "Tử Nữ": "Your children love learning and easily earn a good name at school or work. Praise the specific things they do well.",
    "Tài Bạch": "Money comes through reputation, expertise and qualifications rather than luck. Invest in learning to raise your own value.",
-   "Tật Ách": "When you are worn out someone usually looks after you, and good care is easy to find. Keep up regular check-ups.",
+   "Tật Ách": "When you are worn out someone usually looks after you, and good care is easy to find. Keep up regular checkups.",
    "Thiên Di": "Out in the world you are trusted and easily build a name in new places. Keep your records and references complete when you move.",
    "Nô Bộc": "Friends and colleagues are often educated people who introduce you to good contacts. Keep up your professional relationships.",
    "Quan Lộc": "Work is tied to expertise and qualifications, and you can build a name in your field. Write, teach or share your expertise to become known.",
@@ -481,8 +481,8 @@
    "Phu Thê": "The two of you easily misunderstand each other over things left unsaid. Set aside one time each week to talk openly, without blame.",
    "Tử Nữ": "You worry about your children more than needed and get tense when they don't do things your way. Hear them out before giving your view.",
    "Tài Bạch": "Money in and out often snags: unexpected costs, late payments. Keep an emergency fund and track spending every month.",
-   "Tật Ách": "Stress tends to build up and sleep gets shallow when something is on your mind. Keep a fixed bedtime and have regular check-ups as your doctor advises.",
-   "Thiên Di": "Going out or travelling can bring small hitches: delays, forgotten documents, changed plans. Prepare a day ahead and leave earlier than planned.",
+   "Tật Ách": "Stress tends to build up and sleep gets shallow when something is on your mind. Keep a fixed bedtime and have regular checkups as your doctor advises.",
+   "Thiên Di": "Going out or traveling can bring small hitches: delays, forgotten documents, changed plans. Prepare a day ahead and leave earlier than planned.",
    "Nô Bộc": "Misunderstandings with colleagues or friends come easily, or you help people who then forget it. Make clear who does what, and write money matters down.",
    "Quan Lộc": "Work often weighs on your mind: pressure, changes of direction, standards set too high. Settle on one goal per quarter instead of taking on many.",
    "Điền Trạch": "Home matters can take a lot of effort: repairs, unclear papers, second thoughts about where to live. Check the paperwork carefully before paying.",
@@ -525,7 +525,7 @@
    "y_nghia": "A malefic star: hot-tempered, flares up fast."
   },
   "Linh Tinh": {
-   "y_nghia": "A malefic star: smouldering, a hidden unease."
+   "y_nghia": "A malefic star: smoldering, a hidden unease."
   },
   "Địa Không": {
    "y_nghia": "A malefic star: let-downs, unusual ideas; losses come easily with risky moves."
@@ -564,22 +564,22 @@
    "y_nghia": "A sorrow star: emptiness, a sense of loss."
   },
   "Tuần Không": {
-   "y_nghia": "Xun (Void): slows things down, puts them on hold; in the Southern school it counts only for the palace it sits in."
+   "y_nghia": "Xun Void: slows things down, puts them on hold; in the Southern school it counts only for the palace it sits in."
   },
   "Triệt Lộ": {
-   "y_nghia": "Jie (Cut-off): cuts things short, blocks them; strongest in the early part of life."
+   "y_nghia": "Jie Void: cuts things short, blocks them; strongest in the early part of life."
   }
  },
  "nhom_cach": {
-  "Tử Phủ Vũ Tướng": "The Zi–Fu–Wu–Xiang group: leans towards organising, managing and stability; suited to structured settings.",
-  "Sát Phá Tham": "The Sha–Po–Lang group: leans towards change, pushing forward and starting things; a life with many shifts.",
-  "Cơ Nguyệt Đồng Lương": "The Ji–Yue–Tong–Liang group: leans towards expertise, service and stability, working within a system.",
-  "Cự Nhật": "The Ju–Ri group: leans towards speaking, communicating and public work."
+  "Tử Phủ Vũ Tướng": "The Zi–Fu–Wu–Xiang group: leans toward organizing, managing and stability; suited to structured settings.",
+  "Sát Phá Tham": "The Sha–Po–Lang group: leans toward change, pushing forward and starting things; a life with many shifts.",
+  "Cơ Nguyệt Đồng Lương": "The Ji–Yue–Tong–Liang group: leans toward expertise, service and stability, working within a system.",
+  "Cự Nhật": "The Ju–Ri group: leans toward speaking, communicating and public work."
  },
  "chu_de_han": {
   "Mệnh": "A Life Palace stage: reshaping your own way of living, your career and your goals.",
   "Huynh Đệ": "A Siblings Palace stage: relationships with siblings, friends and partners come to the table.",
-  "Phu Thê": "A Spouse Palace stage: love, marriage and close partnerships take centre stage.",
+  "Phu Thê": "A Spouse Palace stage: love, marriage and close partnerships take center stage.",
   "Tử Nữ": "A Children Palace stage: children, the next generation, creativity, investing in what you create.",
   "Tài Bạch": "A Wealth Palace stage: money, income and how you manage your finances.",
   "Tật Ách": "A Health Palace stage: health, daily rhythm and how you handle pressure need looking after.",
@@ -593,7 +593,7 @@
  "chu_de_han_ngan": {
   "Mệnh": "reshaping your own way of living, your career and your goals",
   "Huynh Đệ": "relationships with siblings, friends and partners come to the table",
-  "Phu Thê": "love, marriage and close partnerships take centre stage",
+  "Phu Thê": "love, marriage and close partnerships take center stage",
   "Tử Nữ": "children, the next generation, creativity, investing in what you create",
   "Tài Bạch": "money, income and how you manage your finances",
   "Tật Ách": "health, daily rhythm and how you handle pressure need looking after",
@@ -632,7 +632,7 @@
   },
   "chinh_tinh": {
    "tieu_de": "Step 2 · Main stars in the Life Palace and their brightness",
-   "cach_doc": "The main stars are the 14 big stars, like the 'lead characters' of each palace. The same star in a bright spot (Temple, Prosperous, Favourable) shows its good side; in a fallen spot its blind side shows more easily. A palace with no main star borrows the stars of the opposite palace to be read."
+   "cach_doc": "The main stars are the 14 big stars, like the 'lead characters' of each palace. The same star in a bright spot (Temple, Prosperous, Favorable) shows its good side; in a fallen spot its blind side shows more easily. A palace with no main star borrows the stars of the opposite palace to be read."
   },
   "tam_phuong": {
    "tieu_de": "Step 3 · The trine and opposite palaces",
@@ -658,15 +658,15 @@
  "giai_thich": {
   "tuan_triet": {
    "tieu_de": "What are Xun and Jie?",
-   "noi_dung": "Xun (Void) and Jie (Cut-off) are two 'blocking zones' in the chart, placed by the stem and branch of the birth year. Jie is like a cut — strong early in life, then fading; Xun is like being put on hold — slow and lasting, growing stronger later in life. In the Vietnamese Southern school they count only for the palace they sit in (a narrow reading)."
+   "noi_dung": "Xun Void and Jie Void are two 'blocking zones' in the chart, placed by the stem and branch of the birth year. Jie is like a cut — strong early in life, then fading; Xun is like being put on hold — slow and lasting, growing stronger later in life. In the Vietnamese Southern school they count only for the palace they sit in (a narrow reading)."
   },
   "tu_hoa": {
    "tieu_de": "What are the Four Transformations?",
    "noi_dung": "The Four Transformations are four changes — Hua Lu, Hua Quan, Hua Ke and Hua Ji — attached to four stars according to the stem of the birth year (the natal transformations). Vietnamese Zi Wei uses the natal transformations and does not use the flying-star technique by each palace's stem."
   },
   "mieu_ham": {
-   "tieu_de": "Temple, Prosperous, Favourable, Fallen",
-   "noi_dung": "A star's brightness depends on its palace position: Temple is strongest, then Prosperous, Favourable, Beneficial, Neutral, Unfavourable, and Fallen is weakest. A fallen star shows its blind side more easily; a star in its Temple shows its good side."
+   "tieu_de": "Temple, Prosperous, Favorable, Fallen",
+   "noi_dung": "A star's brightness depends on its palace position: Temple is strongest, then Prosperous, Favorable, Beneficial, Neutral, Unfavorable, and Fallen is weakest. A fallen star shows its blind side more easily; a star in its Temple shows its good side."
   },
   "dai_han": {
    "tieu_de": "10-year periods, minor yearly limits, year charts",
@@ -726,11 +726,11 @@
   },
   "luu_nguyet": {
    "tieu_de": "Reading by month",
-   "noi_dung": "The monthly chart looks at which palace serves as the 'Life Palace of the month'. Schools differ on where the first lunar month starts: the most common is Dou Jun (count backwards from the Tai Sui palace of the year to the birth month, then forwards to the birth hour); some schools start from the minor yearly limit, from the palace of the year chart, or from the earthly branch of the month. You choose the school in the 'School' panel. The monthly chart is the thinnest layer of Zi Wei: a month only adds colour to the year and the 10-year period, and cannot predict events."
+   "noi_dung": "The monthly chart looks at which palace serves as the 'Life Palace of the month'. Schools differ on where the first lunar month starts: the most common is Dou Jun (count backwards from the Tai Sui palace of the year to the birth month, then forwards to the birth hour); some schools start from the minor yearly limit, from the palace of the year chart, or from the earthly branch of the month. You choose the school in the 'School' panel. The monthly chart is the thinnest layer of Zi Wei: a month only adds color to the year and the 10-year period, and cannot predict events."
   }
  },
  "sao_nho_nguon": {
-  "tu_vi_dau_so_tan_bien": "Tu Vi Dau So Tan Bien — Van Dang Thai Thu Lang (Tin Duc publishing house, 1956), chapter on star qualities: summarised and rewritten in today's words, not quoted.",
+  "tu_vi_dau_so_tan_bien": "Tu Vi Dau So Tan Bien — Van Dang Thai Thu Lang (Tin Duc publishing house, 1956), chapter on star qualities: summarized and rewritten in today's words, not quoted.",
   "trung_chau_tap_dieu": "Names and placement follow the Zhongzhou school; the classic texts only give the star names, the meanings follow today's common reading (editorial draft)."
  },
  "sao_nho_luu_y": "Minor stars only add shading to a palace; the main reading still comes from the major stars, their brightness and the four transformations.",
@@ -741,7 +741,7 @@
   },
   "Thiên Quý": {
    "nhom": "Minor star",
-   "y_nghia": "Paired with En Guang: a mild temper, remembers favours, and often meets someone who helps when needed."
+   "y_nghia": "Paired with En Guang: a mild temper, remembers favors, and often meets someone who helps when needed."
   },
   "Long Trì": {
    "nhom": "Minor star",
@@ -809,7 +809,7 @@
   },
   "Thiên Sứ": {
    "nhom": "Minor star",
-   "y_nghia": "Always placed in the Health Palace, paired with Tian Shang: a reminder to save your strength, since things stall when you push too hard — keep a regular routine and have regular check-ups. This is a preventive reminder, not a substitute for a doctor's advice."
+   "y_nghia": "Always placed in the Health Palace, paired with Tian Shang: a reminder to save your strength, since things stall when you push too hard — keep a regular routine and have regular checkups. This is a preventive reminder, not a substitute for a doctor's advice."
   },
   "Thiên Không": {
    "nhom": "Minor star",
@@ -833,7 +833,7 @@
   },
   "Thiên Nguyệt": {
    "nhom": "Minor star",
-   "y_nghia": "A star that reminds you about long-running health matters: keep a steady routine and have regular check-ups. This is a preventive reminder, not a substitute for a doctor's advice."
+   "y_nghia": "A star that reminds you about long-running health matters: keep a steady routine and have regular checkups. This is a preventive reminder, not a substitute for a doctor's advice."
   },
   "Không Vong": {
    "nhom": "Minor star",
@@ -845,7 +845,7 @@
   },
   "Mục Dục": {
    "nhom": "Growth cycle",
-   "y_nghia": "The 'bathing' stage: changeable, easily bored, likes looking good; practise seeing things through."
+   "y_nghia": "The 'bathing' stage: changeable, easily bored, likes looking good; practice seeing things through."
   },
   "Quan Đới": {
    "nhom": "Growth cycle",
@@ -921,7 +921,7 @@
   },
   "Đại Hao": {
    "nhom": "Bo Shi cycle · Tai Sui cycle",
-   "y_nghia": "Big outflows: large expenses, distance, scattered effort; in a favourable spot it marks someone who dares to spend on big things."
+   "y_nghia": "Big outflows: large expenses, distance, scattered effort; in a favorable spot it marks someone who dares to spend on big things."
   },
   "Phục Binh": {
    "nhom": "Bo Shi cycle",
@@ -1013,7 +1013,7 @@
   },
   "Tuế Phá": {
    "nhom": "Tai Sui cycle",
-   "y_nghia": "Contrary, likes breaking with the old: suits reorganising; tell the people involved in advance."
+   "y_nghia": "Contrary, likes breaking with the old: suits reorganizing; tell the people involved in advance."
   },
   "Long Đức": {
    "nhom": "Tai Sui cycle",
@@ -1025,14 +1025,14 @@
   },
   "Bạch Hổ": {
    "nhom": "Tai Sui cycle",
-   "y_nghia": "Strong and fierce: easy friction and losses; in a favourable spot it helps a career. Take care with safety when travelling or doing heavy work."
+   "y_nghia": "Strong and fierce: easy friction and losses; in a favorable spot it helps a career. Take care with safety when traveling or doing heavy work."
   },
   "Điếu Khách": {
    "nhom": "Tai Sui cycle",
    "y_nghia": "Gossip, and occasions to visit people in mourning: speak carefully and show off less."
   }
  },
- "phu_tinh_cung_nguon": "Tu Vi Dau So Toan Shu (紫微斗數全書), volume 3, the section on the twelve palaces — `trich` = the original passage about that star in that palace; `y` = the editorial team's summary (draft, phrased as behaviour, with something to do). Only the 6 palaces about work and way of life (Wealth, Career, Travel, Fortune, Property, Friends). The 6 palaces about family and the body are not done: there the book predicts numbers of siblings and children, clashes and injuries — against our reading rules.",
+ "phu_tinh_cung_nguon": "Tu Vi Dau So Toan Shu (紫微斗數全書), volume 3, the section on the twelve palaces — `trich` = the original passage about that star in that palace; `y` = the editorial team's summary (draft, phrased as behavior, with something to do). Only the 6 palaces about work and way of life (Wealth, Career, Travel, Fortune, Property, Friends). The 6 palaces about family and the body are not done: there the book predicts numbers of siblings and children, clashes and injuries — against our reading rules.",
  "phu_tinh_cung": {
   "Văn Xương": {
    "Tài Bạch": {
@@ -1073,10 +1073,10 @@
   },
   "Tả Phù": {
    "Tài Bạch": {
-    "y": "The book says it leans towards enough in any palace; with good stars people help with money. With difficult stars it is sometimes gain, sometimes shortfall, hard to keep — track income and spending and slow down before big amounts."
+    "y": "The book says it leans toward enough in any palace; with good stars people help with money. With difficult stars it is sometimes gain, sometimes shortfall, hard to keep — track income and spending and slow down before big amounts."
    },
    "Quan Lộc": {
-    "y": "Suits supporting and organising roles; the book says work that needs action stands out more than desk work. With difficult stars your reputation rises and falls — keeping your word is the root."
+    "y": "Suits supporting and organizing roles; the book says work that needs action stands out more than desk work. With difficult stars your reputation rises and falls — keeping your word is the root."
    },
    "Thiên Di": {
     "y": "The more you travel and work, the more help you get. With difficult stars people under you cause trouble and gossip — make the work clear from the start."
@@ -1093,7 +1093,7 @@
   },
   "Hữu Bật": {
    "Tài Bạch": {
-    "y": "The book says it leans towards enough in any palace; with good stars people help with money. With difficult stars it is sometimes gain, sometimes shortfall, hard to keep — ask one more person before a big expense."
+    "y": "The book says it leans toward enough in any palace; with good stars people help with money. With difficult stars it is sometimes gain, sometimes shortfall, hard to keep — ask one more person before a big expense."
    },
    "Quan Lộc": {
     "y": "Suits carrying things out and supporting; with good stars both work and money look good. Weak or with difficult stars, your position may be moved at times — make the scope of your responsibility clear."
@@ -1179,7 +1179,7 @@
     "y": "Alone, you are restless away from home; with good stars you earn money in busy places; with difficult stars you easily get caught up in gossip — wait a beat before reacting."
    },
    "Phúc Đức": {
-    "y": "Hard to sit still, often overworks; with good stars later life goes as you wish — practise resting before you are tired."
+    "y": "Hard to sit still, often overworks; with good stars later life goes as you wish — practice resting before you are tired."
    },
    "Điền Trạch": {
     "y": "Alone, it is hard to rely on an existing home; with good stars, nothing at first, something later — home is something you build yourself."

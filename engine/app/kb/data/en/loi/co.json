@@ -1,7 +1,7 @@
 {
  "_nguon": "EN-ALL GĐ 3 — cờ cảnh báo hồ sơ / lá số (chung Tử vi, Bát tự): câu tiếng Anh viết lại từ nghĩa, {slot} giữ nguyên.",
  "_trang_thai": "bien_tap",
- "co.sinh_nuoc_ngoai": "Born abroad: the chart uses the local clock time where you were born, not Vietnam time.",
+ "co.sinh_nuoc_ngoai": "Birthplace time zone: the chart uses the local clock time at your birthplace.",
  "co.gio_mua_he": "One hour of daylight saving time has been taken off: local standard time {gio}.",
  "co.gio_doi_mui": "Your birth time falls right when clocks changed there (daylight saving starting or ending), so the clock may have been an hour off from the chart shown. If you know the standard time for sure, enter it by hand under \"Can't find my city\".",
  "co.mui_gio_lam_tron": "At that time your birthplace kept a local time with odd minutes; it has been rounded to the nearest time zone to compare against the solar terms.",

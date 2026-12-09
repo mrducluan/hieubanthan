@@ -77,8 +77,8 @@
    },
    "cuoc_song": {
     "xu_huong": "1 tends to like arranging their own space and pace of life, and doesn't put up with sharing for long.",
-    "mat_toi": "Can move house or change big plans just to 'start over'.",
-    "goi_y": "Before a big change, write down what you are running from and what you are running towards.",
+    "mat_toi": "Can relocate or change big plans just to 'start over'.",
+    "goi_y": "Before a big change, write down what you are running from and what you are running toward.",
     "cau_tu_soi": "What did your last 'fresh start' actually solve?"
    }
   },
@@ -206,7 +206,7 @@
     "cau_tu_soi": "Do you understand it deeply, or just well enough to talk about it?"
    },
    "ban_be_xa_hoi": {
-    "xu_huong": "3 tends to have many friends and be the centre of the group.",
+    "xu_huong": "3 tends to have many friends and be the center of the group.",
     "mat_toi": "Can be wide but shallow; says things and forgets them.",
     "goi_y": "Choose two or three people to invest in more deeply.",
     "cau_tu_soi": "If something happened at midnight, who could you call?"
@@ -342,13 +342,13 @@
     "cau_tu_soi": "Which skill have you learned deeply enough that someone would pay you for it?"
    },
    "ban_be_xa_hoi": {
-    "xu_huong": "5 tends to know lots of people, strike up conversations easily and get on with many types.",
+    "xu_huong": "5 tends to know lots of people, strike up conversations easily and get along with many types.",
     "mat_toi": "Can vanish and reappear, so friends find them hard to rely on.",
     "goi_y": "Stay in regular touch with a few of your closest people wherever you are.",
     "cau_tu_soi": "Who would notice if you disappeared for a month?"
    },
    "cuoc_song": {
-    "xu_huong": "5 tends to like travelling and moving, and can live in many places.",
+    "xu_huong": "5 tends to like traveling and moving, and can live in many places.",
     "mat_toi": "Can lack roots and move away whenever they feel stuck.",
     "goi_y": "Before moving, list what the new place solves that the old one doesn't.",
     "cau_tu_soi": "The new place will be different — but what old things will you bring with you?"
@@ -416,7 +416,7 @@
     "cau_tu_soi": "Do you have a friend who checks in on you first?"
    },
    "cuoc_song": {
-    "xu_huong": "6 tends to take care of the home and love a beautiful, cosy space.",
+    "xu_huong": "6 tends to take care of the home and love a beautiful, cozy space.",
     "mat_toi": "Can be a perfectionist about the home and annoyed when others do things differently.",
     "goi_y": "Give one corner of the home to someone close to arrange as they like.",
     "cau_tu_soi": "Is your beautiful home for people to see, or for people to live in?"
@@ -461,7 +461,7 @@
    },
    "con_cai": {
     "xu_huong": "As a parent, 7 tends to encourage children to ask questions, read and think for themselves.",
-    "mat_toi": "Can show little affection and lean towards reasoning.",
+    "mat_toi": "Can show little affection and lean toward reasoning.",
     "goi_y": "Hug your child and say 'I love you' for no reason.",
     "cau_tu_soi": "Does your child feel your love, or mostly hear your lectures?"
    },
@@ -524,7 +524,7 @@
    "suc_khoe": {
     "xu_huong": "Number 8 tends to have stamina and can take heavy pressure.",
     "mat_toi": "Can push through and ignore the body's signals until it gives out.",
-    "goi_y": "Book regular check-ups and real time off, and put them in the calendar ahead of time.",
+    "goi_y": "Book regular checkups and real time off, and put them in the calendar ahead of time.",
     "cau_tu_soi": "When was the last time you took leave without opening your email?"
    },
    "con_cai": {
@@ -536,7 +536,7 @@
    "tre_em": {
     "xu_huong": "A child with 8 tends to like being in charge, likes winning and understands the value of things early.",
     "mat_toi": "Can be very competitive, hate losing and boss friends around.",
-    "goi_y": "Let the child manage a small amount of money; play win-or-lose games to practise losing well.",
+    "goi_y": "Let the child manage a small amount of money; play win-or-lose games to practice losing well.",
     "cau_tu_soi": "Is the child just competitive, or learning from adults how to measure worth?"
    },
    "hoc_tap": {
@@ -609,7 +609,7 @@
    },
    "hoc_tap": {
     "xu_huong": "9 tends to learn broadly and enjoy culture, languages and the humanities.",
-    "mat_toi": "Can spread their learning thin without one deep specialism.",
+    "mat_toi": "Can spread their learning thin without one deep specialty.",
     "goi_y": "Choose one main field to go deep in and keep the rest for breadth.",
     "cau_tu_soi": "If you had to pick one field for the next ten years, what would it be?"
    },
@@ -620,7 +620,7 @@
     "cau_tu_soi": "Which friendship are you keeping out of duty rather than enjoyment?"
    },
    "cuoc_song": {
-    "xu_huong": "9 tends to like travelling, experiencing other cultures and living close to a community.",
+    "xu_huong": "9 tends to like traveling, experiencing other cultures and living close to a community.",
     "mat_toi": "Can hold on to old things and old memories and find it hard to clear out.",
     "goi_y": "Each season, give away a bag of things you don't use.",
     "cau_tu_soi": "Which object are you keeping for its memories when its job is actually done?"
@@ -738,7 +738,7 @@
     "cau_tu_soi": "Is the plan for your child theirs, or yours?"
    },
    "tre_em": {
-    "xu_huong": "A child with 22 tends to mature early, like building things and be organised.",
+    "xu_huong": "A child with 22 tends to mature early, like building things and be organized.",
     "mat_toi": "Can put pressure on themselves and fear failure.",
     "goi_y": "Praise the child for trying and getting it wrong, not only for succeeding.",
     "cau_tu_soi": "Does the child dare to break something without being afraid?"
@@ -820,7 +820,7 @@
    "ban_be_xa_hoi": {
     "xu_huong": "33 tends to be the forgiving friend everyone wants to turn to.",
     "mat_toi": "Can be taken advantage of and find it hard to say no.",
-    "goi_y": "Practise saying 'I can't help this time'.",
+    "goi_y": "Practice saying 'I can't help this time'.",
     "cau_tu_soi": "Is there a relationship that exists only because you always give?"
    },
    "cuoc_song": {

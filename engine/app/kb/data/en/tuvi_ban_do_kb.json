@@ -3,16 +3,16 @@
   "source": [
     "Zi Wei Dou Shu Quan Shu — the twelve palaces and their triad / opposite axes",
     "Liang Ruoyu — Flying Star Zi Wei Dou Shu (editorial summary of two-step transformation chains)",
-    "Hieu Ban Than Editorial Team — plain-language notes for the 12-Palace Map"
+    "Hieuban Editorial Team — plain-language notes for the 12-Palace Map"
   ],
   "can_gio": "A birth time is needed to build the 12-palace Zi Wei map",
   "nhan_muc": {
-    "thuan": "Favourable",
+    "thuan": "Favorable",
     "can_bang": "Balanced",
     "can_chu_dong": "Needs care"
   },
   "muc_thuong": {
-    "thuan": "favourable",
+    "thuan": "favorable",
     "can_bang": "balanced",
     "can_chu_dong": "needing extra care"
   },
@@ -156,7 +156,7 @@
       "tu_hoa": "Within {ngan}, {y_hoa_ngan} rises from your own choices and loops right back here."
     },
     "nam": {
-      "cham": "Year {nam} ({cc}): {ly_do} — the year's overall level is {muc}.",
+      "cham": "Year {nam} ({cc}): {ly_do} — overall outlook: {muc}.",
       "ly_do": {
         "luu_nien": "the year's main focus passes directly through {ngan}",
         "loc_nam": "annual ease and resources touch {ngan}",
@@ -175,7 +175,7 @@
     "thoi_gian": {
       "nam": "Year {nam} ({cc}, lunar age {tuoi}): the annual focus moves through {ngan_ln}.",
       "nam_cham": " Touches {n} palaces on your map.",
-      "dai_van": "Ages {tu_tuoi}–{den_tuoi} ({tu_nam}–{den_nam}): centred on {chu_de} — {muc}.",
+      "dai_van": "Ages {tu_tuoi}–{den_tuoi} ({tu_nam}–{den_nam}): centered on {chu_de} — {muc}.",
       "hoi_dan": "Drag the gold hand on the outer ring or slide the bar to see which palaces each year touches.",
       "nam_toi": "The next ten years share the exact same calculation as the Timing chapter in your full reading."
     },

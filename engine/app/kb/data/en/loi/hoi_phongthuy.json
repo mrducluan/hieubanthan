@@ -27,7 +27,7 @@
  "hoi.pt.nha.theo_menh": "against your Kua",
  "hoi.pt.nha.theo_trach": "against the house itself (no birth year yet)",
  "hoi.pt.nha.chua_xet": "Your {p} is on the {c} side. The home profile has no facing direction and you haven't entered a birth year, so we can't yet say whether this side suits. {nen}",
- "hoi.pt.nha.trung_cung": "Your {p} sits in the middle of the house (the centre sector). {nen}",
+ "hoi.pt.nha.trung_cung": "Your {p} sits in the middle of the house (the center sector). {nen}",
  "hoi.pt.nha.dung": " — as the classical books advise.",
  "hoi.pt.nha.chua_dung": " — not quite as the classical books advise.",
  "hoi.pt.nha.phong": "Your {p} is on the {c} side: {theo} that is {dn}{dg} {nen}",
@@ -106,5 +106,5 @@
  "hoi.pt.sk.he": ", especially {he}; book {kham} early in the year",
  "hoi.pt.sk.cuoi": ", and keep the room airy, clean and uncluttered. Save your home profile (bedroom position) to see the exact years for your house.",
  "hoi.pt.du_nien.tron": "{ten}, {loai}: {y} Good for: {dc}.",
- "hoi.pt.nha_nguy_hiem": "This sounds like a safety emergency in your home right now, not a feng shui question. Get everyone out to fresh air first; if you smell gas or see smoke, sparks or water near electrics, don't touch switches or plugs, turn off the gas or mains only if it is safe, and call your local emergency number or the gas / electricity emergency line. If the structure is cracking or sagging, leave the room and get it checked before going back. Once everyone is safe, come back and ask again."
+ "hoi.pt.nha_nguy_hiem": "This sounds like a safety emergency in your home right now, not a feng shui question. Get everyone out to fresh air first; if you smell gas or see smoke, sparks or water near electrical wiring, don't touch switches or plugs, turn off the gas or mains only if it is safe, and call your local emergency number or the gas / electricity emergency line. If the structure is cracking or sagging, leave the room and get it checked before going back. Once everyone is safe, come back and ask again."
 }

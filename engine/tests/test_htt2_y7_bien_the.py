@@ -49,7 +49,7 @@ def test_ban_phu_en_us_chong_len_en():
         assert us[k] == phu[k] and en[k] != us[k], k
         assert k in en, f"biến thể không được thêm khoá mới ngoài bản en: {k}"
     assert {k: v for k, v in us.items() if k not in khoa and not k.startswith("_")} == {k: v for k, v in en.items() if k not in khoa and not k.startswith("_")}
-    assert "Favorable" in us["muc.thuan"] and "Favourable" in en["muc.thuan"]
+    assert "Pause for a beat" in us["hop.huong_mac_dinh"] and "Slow down for a beat" in en["hop.huong_mac_dinh"]
     assert loi.bang("vi") == {}
 
 
@@ -87,10 +87,10 @@ def test_nap_doc_chong_bien_the(tmp_path, monkeypatch):
 
 def test_loi_L_theo_bien_the():
     with ngon_ngu.dung("en"):
-        a = loi.L("muc.thuan", "Thuận lợi")
+        a = loi.L("hop.huong_mac_dinh", "Chậm lại một nhịp và hỏi người có kinh nghiệm trước khi quyết.")
     with ngon_ngu.dung("en-us"):
-        b = loi.L("muc.thuan", "Thuận lợi")
-    assert (a, b) == ("Favourable", "Favorable")
+        b = loi.L("hop.huong_mac_dinh", "Chậm lại một nhịp và hỏi người có kinh nghiệm trước khi quyết.")
+    assert a.startswith("Slow down for a beat") and b.startswith("Pause for a beat")
 
 
 def test_header_en_us_qua_middleware():

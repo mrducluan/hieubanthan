@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from functools import lru_cache
+
+from app import ngon_ngu
 
 _LIEN_KET = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|vn|net|org|io|xyz|info|me)\b", re.IGNORECASE)
 CAM = ["chắc chắn sẽ", "bạn sẽ", "định mệnh", "số phận đã", "không thể tránh", "bẩm sinh", "vốn dĩ", "100%", "tiền định",
@@ -47,7 +48,7 @@ def _bo_dau(s: str) -> str:
 _BO_TU_KD = {_bo_dau(w) for w in _BO_TU}      # so khớp trên chữ đã bỏ dấu
 
 
-@lru_cache(maxsize=1)
+@ngon_ngu.lru(maxsize=4)
 def _thuat_ngu() -> tuple[str, ...]:
     """Thuật ngữ ≥ 2 âm tiết của từ điển 5 mảng (từ đơn như "Tuần", "Bình", "Cung", "Hướng" trùng chữ thường → bỏ)."""
     from app.kb import tu_dien  # noqa: PLC0415
@@ -76,9 +77,19 @@ Y_TE_EN = ["cancer", "tumor", "tumour", "diabetes", "stroke", "heart attack", "d
            "miscarriage", "infertility", "dementia", "diagnosis", "diagnosed with"]
 VAT_PHAM_EN = ["crystal", "amulet", "talisman", "lucky charm", "bracelet", "pi xiu", "pixiu", "feng shui item", "ritual to",
                "cleansing ritual", "remove the curse", "curse removal", "bagua mirror", "wind chime", "money frog"]
+_SO_DON_VI_EN = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                  "six": 6, "seven": 7, "eight": 8, "nine": 9}
 _SO_CHU_EN = {"ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
               "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
               "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000}
+_DOAN_BENH_EN = re.compile(
+    r"\b(?:you\s+)?(?:will|are\s+going\s+to|may|might|could|likely\s+to|prone\s+to)\s+"
+    r"(?:get|develop|have|suffer\s+from|catch|experience|be\s+diagnosed\s+with)\s+"
+    r"(?:a\s+|an\s+)?(?:disease|illness|disorder|condition|cancer|tumou?r|diabetes|stroke|infection|"
+    r"asthma|bronchitis|sinusitis|gastritis|acid\s+reflux|fatty\s+liver|gallstones|kidney\s+stones|"
+    r"high\s+blood\s+pressure|high\s+cholesterol|irregular\s+heartbeat|depression)\b",
+    re.IGNORECASE,
+)
 _BO_TU_EN = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "with", "you", "your", "it", "is", "are", "be",
              "this", "that", "as", "if", "not", "no", "but", "so", "than", "then", "there", "here", "what", "when", "how", "can",
              "will", "do", "does", "have", "has", "from", "by", "into", "about", "one", "more", "most", "very", "just", "also",
@@ -86,11 +97,10 @@ _BO_TU_EN = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for",
 
 
 def _la_en() -> bool:
-    from app import ngon_ngu  # noqa: PLC0415
     return ngon_ngu.hien_tai() == "en"
 
 
-@lru_cache(maxsize=1)
+@ngon_ngu.lru(maxsize=4)
 def _cum_cam_en() -> tuple[re.Pattern, ...]:
     """Regex cụm cấm tiếng Anh của KB `thuat_ngu_en.json` (`cum_cam_en`: giọng phán, "accurate", giọng AI sáo, bệnh / chết,
     lô đề, lời khuyên mua bán, vật phẩm) — một nguồn với máy chuyển ngữ (QT-0)."""
@@ -108,11 +118,42 @@ def _cum_cam_en() -> tuple[re.Pattern, ...]:
     return tuple(ra)
 
 
+def _y_te_en() -> list[str]:
+    from app.kb import suc_khoe_kb  # noqa: PLC0415
+    return list(dict.fromkeys([*Y_TE_EN, *(c.lower() for c in suc_khoe_kb.cum_cam()), *suc_khoe_kb.ten_benh()]))
+
+
 def _so_chu_en(s: str) -> set[int]:
+    """Đọc số tiếng Anh viết bằng chữ (cả số ghép: twenty-five, two hundred, one thousand two hundred)."""
+    tokens = re.findall(r"[a-z]+", s.lower())
     ra: set[int] = set()
-    for w in re.findall(r"[a-z]+", s.lower()):
-        if w in _SO_CHU_EN:
-            ra.add(_SO_CHU_EN[w])
+    total = cur = 0
+    in_num = False
+    for i, w in enumerate(tokens):
+        if w in _SO_DON_VI_EN or w in _SO_CHU_EN:
+            in_num = True
+            if w in _SO_DON_VI_EN:
+                cur += _SO_DON_VI_EN[w]
+            elif w == "hundred":
+                cur = (cur or 1) * 100
+            elif w == "thousand":
+                total += (cur or 1) * 1000
+                cur = 0
+            else:
+                cur += _SO_CHU_EN[w]
+        elif w == "and" and in_num and (total > 0 or cur >= 100) and i + 1 < len(tokens) and (
+            tokens[i + 1] in _SO_DON_VI_EN or tokens[i + 1] in _SO_CHU_EN
+        ):
+            continue
+        else:
+            if in_num:
+                val = total + cur
+                if val >= 10:
+                    ra.add(val)
+                total = cur = 0
+                in_num = False
+    if in_num and (total + cur) >= 10:
+        ra.add(total + cur)
     return ra
 
 
@@ -138,9 +179,14 @@ def _kiem_en(van: str, nguon: str, so_duoc: set[int] | None, cum_them: list[str]
         m = rx.search(van)
         if m and not rx.search(nguon):
             loi.append(f"cụm cấm: {m.group(0)}")
-    loi += [f"từ y tế: {c}" for c in Y_TE_EN if re.search(r"(?<!\w)" + re.escape(c), thap) and not re.search(r"(?<!\w)" + re.escape(c), goc)]
+    loi += [f"từ y tế: {c}" for c in _y_te_en() if re.search(r"(?<!\w)" + re.escape(c) + r"(?!\w)", thap)
+            and not re.search(r"(?<!\w)" + re.escape(c) + r"(?!\w)", goc)]
+    for m in _DOAN_BENH_EN.finditer(van):
+        loi.append(f"từ y tế: gán bệnh — {m.group(0)}")
     loi += [f"vật phẩm: {c}" for c in VAT_PHAM_EN if re.search(r"(?<!\w)" + re.escape(c) + r"(?!\w)", thap)
             and not re.search(r"(?<!\w)" + re.escape(c) + r"(?!\w)", goc)]
+    from app.kb import nl1  # noqa: PLC0415
+    loi += [f"vật phẩm: gợi ý mua — {c}" for c in nl1.goi_y_mua(van)]
     if kiem_y_moi:
         tu_nguon = set(_tu_en(nguon))
         for cau in re.split(r"(?<=[.!?…])\s+", van):

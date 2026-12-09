@@ -21,12 +21,12 @@
 | Tử vi | 1 | 3 | 4 | 5 | 9 |  |  |
 | Kinh Dịch | 4 | 2 |  | 1 | 2 |  |  |
 | Phong thuỷ | 2 | 2 | 1 | 1 | 5 |  |  |
-| Nhân tướng | 6 | 2 |  | 1 | 1 | 1 |  |
-| Tarot | 1 |  | 1 |  |  | 1 |  |
+| Nhân tướng | 6 | 2 |  | 1 | 2 |  |  |
+| Tarot | 1 |  | 1 |  | 1 |  |  |
 | Kỳ Môn |  | 1 |  |  | 1 |  |  |
-| Thần số |  |  |  | 11 | 14 | 1 |  |
-| Lịch · tuổi · tập quán |  | 1 |  | 5 | 2 | 1 |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 16 | 2 | 7 |
+| Thần số |  |  |  | 11 | 15 |  |  |
+| Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 18 |  | 7 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -178,8 +178,8 @@
 | Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | quy_tac_co_thu | Có nguyên văn đối chiếu | PR #320 (2026-11-20): 81/150 quy tắc giữ lại, mỗi câu Hán khớp kho nguồn Liễu Trang tướng pháp / Thần Tướng Toàn Biên (than_tuong_toan_bien.json); lời Việt khuôn SX-C do ban biên tập viết |
 | Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | quy_tac_khong_dua | Ban biên tập soạn | 69 quy tắc không đưa ra người dùng, chỉ còn mã + lý do |
 | Nhân tướng | `tuong_do_anh_kb.json` |  | Ban biên tập soạn | PR #338: ngưỡng + lời phép đo ước lượng trên ảnh (mặt 3D, vùng ảnh, bàn tay) — ban biên tập tự đặt, chưa hiệu chỉnh trên ảnh thật |
-| Nhân tướng | `tuong_menh_doi_chieu_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 3.2: nháp AI đối chiếu nhịp năm lá số & tướng lưu niên (calc.nhan_tuong) / chỉ tay Saint-Germain, Practical Palmistry 1897 (câu trích trọn câu, khớp kho nguồn), chờ chủ dự án đọc duyệt |
-| Tarot | `tarot_an_phu_nguoc_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 3.3: nháp AI 56 lời lá Ẩn Phụ ngược viết sát nghĩa ngược của Waite 1910 (Mathers 1888 phụ); phẩm giá tính bằng calc.tarot (Book T), chờ chủ dự án đọc duyệt |
+| Nhân tướng | `tuong_menh_doi_chieu_kb.json` |  | Ban biên tập soạn | Chặng 3.2: nháp AI đối chiếu nhịp năm lá số & tướng lưu niên (calc.nhan_tuong) / chỉ tay Saint-Germain, Practical Palmistry 1897 (câu trích trọn câu, khớp kho nguồn), chủ dự án đọc duyệt 2026-12-09 |
+| Tarot | `tarot_an_phu_nguoc_kb.json` |  | Ban biên tập soạn | Chặng 3.3: nháp AI 56 lời lá Ẩn Phụ ngược viết sát nghĩa ngược của Waite 1910 (Mathers 1888 phụ); phẩm giá tính bằng calc.tarot (Book T), chủ dự án đọc duyệt 2026-12-09 |
 | Tarot | `tarot_greer_nguoc.json` |  | Tiên đề logic sách hiện đại (ghi trang) | Đợt 2B: 22 Lá Ẩn Chính ngược rút ý 2 mặt từ Mary K. Greer (2002), không nguyên văn, giữ trang |
 | Tarot | `tarot_kb.json` |  | Có nguyên văn đối chiếu | câu trích khớp Waite / Mathers / Book T / Papus 1892 / Case 1920 / Ouspensky 1913; lời lớp Marseille, B.O.T.A., Thoth vẫn là tóm ý (Marseille đã soát với Mathers + Papus, B.O.T.A. ẩn chính với Case 1920) |
 | Kỳ Môn | `ky_mon_bi_kip_cuu_don.json` |  | Tóm ý cổ thư, chưa khớp từng câu | Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21; câu sách đi kèm (`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json qua tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem (PR #320, 2026-11-20) |
@@ -204,7 +204,7 @@
 | Thần số | `thanso_chan_dung.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Thần số | `thanso_chi_so_phu.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Thần số | `thanso_chi_so_ten.json` |  | Ban biên tập soạn | TS-TEN: nghĩa đam mê ẩn, số cân bằng, tư duy lý trí, tiềm thức, hai số cầu nối (thần số Pythagoras hiện đại, rút ý, không chép sách còn bản quyền) — chủ dự án đọc duyệt 2026-12-05 |
-| Thần số | `thanso_da_phai_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 3.3: nháp AI so sánh phụ 5 trường phái Thần số (câu Balliett theo đúng số ngày sinh; Westcott, Chaldea dùng chung bo_sung_so / thanso_chaldean), chờ chủ dự án đọc duyệt |
+| Thần số | `thanso_da_phai_kb.json` |  | Ban biên tập soạn | Chặng 3.3: nháp AI so sánh phụ 5 trường phái Thần số (câu Balliett theo đúng số ngày sinh; Westcott, Chaldea dùng chung bo_sung_so / thanso_chaldean), chủ dự án đọc duyệt 2026-12-09 |
 | Thần số | `thanso_depth.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Thần số | `thanso_do_thi.json` |  | Ban biên tập soạn |  |
 | Thần số | `thanso_doi_chieu.json` |  | Tập quán / truyền khẩu phổ thông |  |
@@ -222,10 +222,10 @@
 | Lịch · tuổi · tập quán | `nam_tong_quan_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Lịch · tuổi · tập quán | `sao_han_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
-| Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 4.3: nháp đối chiếu Trạch Nhật Hiệp Kỷ Biện Phương Thư (câu Hán khớp hiep_ky_bien_phuong_thu_du_bo, lời Việt tóm ý theo đúng chữ sách), chờ chủ dự án đọc duyệt; chỗ thẻ ngày lệch sách ghi ở docs/GHI-CHU-HIEP-KY-TU-LY.md |
+| Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` |  | Ban biên tập soạn | Chặng 4.3: nháp đối chiếu Trạch Nhật Hiệp Kỷ Biện Phương Thư (câu Hán khớp hiep_ky_bien_phuong_thu_du_bo, lời Việt tóm ý theo đúng chữ sách), chủ dự án đọc duyệt 2026-12-09; chỗ thẻ ngày lệch sách ghi ở docs/GHI-CHU-HIEP-KY-TU-LY.md |
 | Lịch · tuổi · tập quán | `truong_phai.json` |  | Ban biên tập soạn | TP-1: sổ các chỗ người dùng chọn trường phái — mô tả ban biên tập, câu Hán (trich) khớp kho nguồn (tests/test_truong_phai.py) |
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
-| Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 4.2: nháp AI Cầu nối Chiêm tinh Phương Tây × Bát tự & Tử vi Phương Đông, chờ chủ dự án đọc duyệt |
+| Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI Cầu nối Chiêm tinh Phương Tây × Bát tự & Tử vi Phương Đông, chủ dự án đọc duyệt 2026-12-09 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `chu_y_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` |  | Ban biên tập soạn | nghĩa đời nay do ban biên tập viết |
@@ -243,7 +243,7 @@
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `slug_en.json` |  | Tệp kỹ thuật |  |
-| Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` |  | Nháp AI chờ chủ dự án duyệt | Chặng 3.1: nháp AI Chiến thuật Sự vụ tức thời (Kỳ Môn Thời Gia · Lục Hào đọc riêng; dụng thần lấy từ kinhdich_tra_loi.dung_than_viec; câu Hán trích nguyên văn ky_mon_co_kim_do_thu & tang_san_boc_dich), chờ chủ dự án đọc duyệt |
+| Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` |  | Ban biên tập soạn | Chặng 3.1: nháp AI Chiến thuật Sự vụ tức thời (Kỳ Môn Thời Gia · Lục Hào đọc riêng; dụng thần lấy từ kinhdich_tra_loi.dung_than_viec; câu Hán trích nguyên văn ky_mon_co_kim_do_thu & tang_san_boc_dich), chủ dự án đọc duyệt 2026-12-09 |
 | Liên mảng · kỹ thuật | `suc_khoe_kb.json` |  | Tóm ý cổ thư, chưa khớp từng câu | hành ↔ tạng phủ theo Nội Kinh; tên bệnh hay gặp là kiến thức phổ thông (SK-2) |
 | Liên mảng · kỹ thuật | `ten_en.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `tham_dinh.json` |  | Tệp kỹ thuật |  |

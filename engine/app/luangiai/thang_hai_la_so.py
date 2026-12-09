@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 
 from app.calc import phongthuy as P
+from app.kb.loi import L as _L
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai import nhat_quan
 from app.luangiai import thoi_gian_lop as L
@@ -40,16 +41,19 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | None, tv_sinh: di
         return None                                   # một lá không có tháng phủ ngày 15 (biên lịch) → không báo
     muc = hop.get("muc")
     viec = hop.get("huong_xu_ly") or ""
+    ten_thang = _L(f"push.thang.{hom_nay.month}", str(hom_nay.month))
     if muc:
-        nhan = kh.NHAN_MUC[muc].lower()
-        tieu_de = mau["thang_hai_cung_tieu_de"].format(thang=hom_nay.month, nhan=nhan)
+        nhan = (kh.nhan_muc(muc) or kh.NHAN_MUC[muc]).lower()
+        tieu_de = mau["thang_hai_cung_tieu_de"].format(thang=ten_thang, nhan=nhan)
         noi_dung = mau["thang_hai_cung_noi_dung"].format(nhan=nhan, tom=hop["noi_dung"].rstrip("."), viec=viec.rstrip("."))
     else:
         mat = nhat_quan.kb()["nam"]["mat"]
         thap = min((a["muc"], b["muc"]), key=_THU_TU.index)
-        tieu_de = mau["thang_hai_khac_tieu_de"].format(thang=hom_nay.month)
+        tieu_de = mau["thang_hai_khac_tieu_de"].format(thang=ten_thang)
         noi_dung = mau["thang_hai_khac_noi_dung"].format(
-            tv=kh.NHAN_MUC[a["muc"]].lower(), bt=kh.NHAN_MUC[b["muc"]].lower(), mat_tv=mat["tuvi"], mat_bt=mat["battu"],
+            tv=(kh.nhan_muc(a["muc"]) or kh.NHAN_MUC[a["muc"]]).lower(),
+            bt=(kh.nhan_muc(b["muc"]) or kh.NHAN_MUC[b["muc"]]).lower(),
+            mat_tv=mat["tuvi"], mat_bt=mat["battu"],
             viec=(viec or mau["thang_hai_viec_mac_dinh"][thap]).rstrip("."))
     return {"thang": thang, "cung": bool(muc), "muc": muc, "tieu_de": tieu_de.strip(), "noi_dung": " ".join(noi_dung.split()),
             "duong": DUONG, "ma_mau": hop.get("ma_mau")}

@@ -140,3 +140,25 @@ def test_cam_nang_khong_xep_hang_va_thanh_mon_chi_khi_co_nam_xay():
         assert ten_sach not in tm and "dòng tiền" not in tm
     van_vp = json.dumps(d["bo_tri_van_phong_chu"], ensure_ascii=False) + json.dumps(d["mo_rong_thi_truong"], ensure_ascii=False)
     assert "phuong_vi_uu_tien" not in van_vp and "tông" not in van_vp
+
+
+def test_co_van_hieu_cum_doi_thuong_us_en():
+    import datetime as dt
+    from app.luangiai import co_van_hieu
+    from app.hoidap import chung
+
+    hom_nay = dt.date(2026, 11, 15)
+    cases = [
+        ("Should I launch my small business this quarter or prepare more?", "ra_lam_rieng", 2026, 11),
+        ("Is Q2 next year a good time to buy a condo?", "mua_nha", 2027, 4),
+        ("Should I sign the lease next quarter?", "mo_cua_hang", 2027, 1),
+        ("Thinking about starting a side hustle next year", "ra_lam_rieng", 2027, None),
+    ]
+    for cau, ma_viec, nam, thang in cases:
+        kq = co_van_hieu.hieu(cau, chung.chuan_hoa_cau(cau), hom_nay)
+        assert kq["viec"] is not None and kq["viec"].ma == ma_viec, cau
+        assert kq["khung"]["nam"] == nam and kq["khung"]["thang"] == thang, (cau, kq["khung"])
+    # "Q1", "q2" trong câu tiếng Việt là QUẬN, không phải quý → khung mặc định, không gán tháng
+    for cau in ("Tôi muốn mở shop ở Q1 có nên không", "Mua nhà ở Q2 có nên không"):
+        kq = co_van_hieu.hieu(cau, chung.chuan_hoa_cau(cau), hom_nay)
+        assert kq["khung"]["thang"] is None, (cau, kq["khung"])

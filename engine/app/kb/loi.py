@@ -61,7 +61,7 @@ def co(ma: str, ngon_ngu_: str | None = None) -> bool:
     return ma in bang(ngon_ngu_)
 
 
-def L(ma: str, vi: str, **slot) -> str:  # noqa: N802 — tên ngắn cố ý, đọc như "lời"
+def L(ma: str, vi: str, /, **slot) -> str:  # noqa: N802 — tên ngắn cố ý, đọc như "lời"
     """Chuỗi hiển thị theo ngôn ngữ hiện tại. `vi` là bản tiếng Việt (mặc định, cũng là tài liệu cho người dịch)."""
     mau = bang().get(ma)
     s = mau if isinstance(mau, str) else vi
