@@ -221,6 +221,9 @@ def test_duoi_18_tuoi_va_ban_tieng_anh_khong_co_lop_nay():
                 if "nghe" in lh_chk:
                     for h in lh_chk["nghe"].get("hanh") or []:
                         h.pop("hanh", None)
+                    # noi_bat là MÃ hành (trùng một hanh[].hanh) — web chọn sẵn hành ấy trên la bàn
+                    assert c["luan_hoi"]["nghe"]["noi_bat"] in {h["hanh"] for h in c["luan_hoi"]["nghe"]["hanh"]} | {None}
+                    lh_chk["nghe"].pop("noi_bat", None)
                 assert not viet.search(_json.dumps(lh_chk, ensure_ascii=False))
 
 

@@ -228,7 +228,7 @@ test("bản tiếng Anh /en/feng-shui: nút, phiếu đo và lời engine đều
   await expect(o.getByTestId("la-ban-dung")).toContainText("Stop");
   const phieu = await giuYen(page);
   await expect(phieu).toContainText("This reading");
-  await expect(phieu).toContainText("South-East");
+  await expect(phieu).toContainText("Southeast");
   await expect(phieu.getByTestId("phieu-chot")).toContainText("Set this direction");
   await expect(phieu.getByTestId("phieu-do-lai")).toContainText("Measure again");
   await expect(phieu.getByTestId("phieu-do-lan-2")).toContainText("Measure once more");
