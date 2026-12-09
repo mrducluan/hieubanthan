@@ -11,7 +11,7 @@ export default function Page() {
     <article className="prose-vn mx-auto max-w-3xl">
       <JsonLd data={ldDuongDanEn([{ ten: "Disclaimer", duong: "/en/disclaimer" }])} />
       <h1>Disclaimer</h1>
-      <p className="text-fg-muted">A plain-language summary. The binding text is the Vietnamese <Lien href="/mien-tru-trach-nhiem" hrefLang="vi" className="text-gold hover:underline">Miễn trừ trách nhiệm</Lien> and <Lien href="/dieu-khoan" hrefLang="vi" className="text-gold hover:underline">Terms</Lien>.</p>
+      <p className="text-fg-muted">A plain-language summary. The binding text is the Vietnamese <Lien href="/mien-tru-trach-nhiem" hrefLang="vi" className="text-gold hover:underline">Vietnamese disclaimer</Lien> and <Lien href="/dieu-khoan" hrefLang="vi" className="text-gold hover:underline">Vietnamese Terms</Lien>.</p>
       <h2>A reference to think with, not a prediction</h2>
       <p>Numerology, Zi Wei Dou Shu, BaZi, the I Ching, feng shui, tarot and the other systems here have long cultural histories, but <b>they have not been shown by science to predict the future</b>. We present them as lenses for looking at yourself. Each reading separates three layers: how it was <b>calculated</b>, how it is <b>interpreted</b> from the knowledge base, and what is left for you to <b>reflect on</b>.</p>
       <h2>What the system does not answer</h2>

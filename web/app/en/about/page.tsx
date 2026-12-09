@@ -50,11 +50,11 @@ export default function Page() {
       </ul>
       <h2>Official identity</h2>
       <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[10rem_1fr]">
-        <dt className="text-fg-faint">Brand</dt><dd>Hieuban (Vietnamese: Hiểu Bản Thân)</dd>
+        <dt className="text-fg-faint">Brand</dt><dd>Hieuban (also written Hieu Ban Than)</dd>
         <dt className="text-fg-faint">Website</dt><dd><a href={siteUrl()} className="underline">hieuban.com</a></dd>
         {vh.email && <><dt className="text-fg-faint">Contact</dt><dd><a href={`mailto:${vh.email}`} className="underline">{vh.email}</a></dd></>}
       </dl>
-      <p className="text-xs text-fg-faint">Geographic place data outside Vietnam: <a href="https://www.geonames.org" rel="noopener" className="underline">GeoNames</a>, licensed CC BY 4.0. The full Vietnamese page is <Lien href="/gioi-thieu" hrefLang="vi" className="text-gold hover:underline">Giới thiệu</Lien>.</p>
+      <p className="text-xs text-fg-faint">Geographic place data outside Vietnam: <a href="https://www.geonames.org" rel="noopener" className="underline">GeoNames</a>, licensed CC BY 4.0. The full Vietnamese page is <Lien href="/gioi-thieu" hrefLang="vi" className="text-gold hover:underline">Vietnamese About page</Lien>.</p>
     </article>
   );
 }
