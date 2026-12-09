@@ -121,17 +121,38 @@ export const NEO_NHAC = "/hom-nay#nhac-hom-nay", NEO_THE = "/hom-nay#the-hom-nay
 const duongTrongSite = (d: string | null | undefined) =>
   (d && /^\/[a-z0-9/_?=&.#-]{0,120}$/.test(d) && !d.startsWith("//") ? d : null);
 
+// ---------------------------------------------------------------- EN-1C (0044): thông báo theo ngôn ngữ của thiết bị
+/** Ngôn ngữ của thông báo = cột `push_dang_ky.ngon_ngu` (0044). Lời NỘI DUNG do engine soạn theo header `x-ngon-ngu`; ở đây
+ *  chỉ có NHÃN giao diện cố định ("· +N mốc" ↔ "· +N more"…). Bản "vi" giữ đúng từng chữ như trước 0044. */
+export type NgonNguPush = "vi" | "en";
+/** Đổi đường dẫn Việt sang bản của ngôn ngữ thông báo. Tệp này giữ thuần (test `node --test` nạp thẳng) nên KHÔNG tự nạp
+ *  bảng đường dẫn: nơi gọi (cron, gửi thử) truyền `duongTheo("en", …)` của lib/duong-en.ts — hàm ấy chỉ trả "/en/…" khi
+ *  trang ĐÃ MỞ bản Anh, chưa mở thì giữ đường bản Việt (không trỏ vào 404). Không truyền → giữ đường bản Việt. */
+export type DoiDuong = (duongVi: string) => string;
+const GIU_DUONG: DoiDuong = (d) => d;
+const CHU_PUSH = {
+  vi: { them: "mốc", moc: "Mốc bạn đã đánh dấu", than: "Mốc bạn đã đánh dấu cho hôm nay — nhịp gợi ý, không phải dự báo.",
+    than_ngan: "Mốc bạn đã đánh dấu cho hôm nay", ngay_ca_nhan: "Ngày cá nhân", sap: "vi" },
+  en: { them: "more", moc: "A date you marked", than: "A date you marked for today — a suggested rhythm, not a forecast.",
+    than_ngan: "A date you marked for today", ngay_ca_nhan: "Personal Day", sap: "en" },
+} as const;
+/** Đường dẫn theo ngôn ngữ, kiểm lại sau khi đổi (hàm đổi lạ trả đường ngoài site → giữ đường bản Việt). */
+const duongNn = (d: string, nn: NgonNguPush, doi: DoiDuong) => (nn === "en" ? duongTrongSite(doi(d)) ?? d : d);
+
 /** Gói thông báo từ các mốc của một người trong ngày (nhãn do engine soạn, đường dẫn trong site). */
-export function goiThongBao(nhac: { nhan: string; duong: string | null }[], ngay: string) {
-  const ds = [...nhac].sort((a, b) => a.nhan.localeCompare(b.nhan, "vi"));
-  const dau = ds[0] ?? { nhan: "Mốc bạn đã đánh dấu", duong: null };
+export function goiThongBao(nhac: { nhan: string; duong: string | null }[], ngay: string, nn: NgonNguPush = "vi", doi: DoiDuong = GIU_DUONG) {
+  const c = CHU_PUSH[nn];
+  const ds = [...nhac].sort((a, b) => a.nhan.localeCompare(b.nhan, c.sap));
+  const dau = ds[0] ?? { nhan: c.moc, duong: null };
   return {
-    title: ds.length > 1 ? `${dau.nhan} · +${ds.length - 1} mốc` : dau.nhan,
-    body: "Mốc bạn đã đánh dấu cho hôm nay — nhịp gợi ý, không phải dự báo.",
-    url: (ds.length === 1 && duongTrongSite(dau.duong)) || NEO_NHAC,
+    title: ds.length > 1 ? `${dau.nhan} · +${ds.length - 1} ${c.them}` : dau.nhan,
+    body: c.than,
+    url: duongNn((ds.length === 1 && duongTrongSite(dau.duong)) || NEO_NHAC, nn, doi),
     tag: `nhac-${ngay}`,
     loai: "moc" as LoaiThongBao,
+    // Ảnh banner: /og/thong-bao chưa đọc tham số ngôn ngữ (chữ trong ảnh là danh mục cố định tiếng Việt) → cùng ảnh cho mọi ngôn ngữ.
     image: anhThongBao("moc", ngay),
+    ...(nn === "en" ? { lang: "en" as const } : {}),   // sw.js: nhãn nút + `lang` của thông báo; bản Việt không mang trường này
   };
 }
 
@@ -171,16 +192,22 @@ export function laThuHai(ngay: string): boolean {
 /** PUSH-3 Ý4: dòng "Giờ thuận hôm nay (Kỳ Môn): …" engine rút từ bàn Kỳ Môn của ngày (không dữ liệu người dùng). */
 export interface GioThuanKyMon { loi: string }
 
-export function ghepThongBao(n: NguoiNhan, sn: GoiSangNay | null, ngay: string, kyMon: GioThuanKyMon | null = null) {
+/** EN-1C: `nn` = ngôn ngữ thiết bị (mặc định "vi" — y như trước); `sn` phải là gói engine soạn ĐÚNG ngôn ngữ ấy (cron gọi engine
+ *  theo nhóm ngôn ngữ). Bản "en": nhãn cố định tiếng Anh, đường dẫn qua `doi`, KHÔNG nối dòng Kỳ Môn (engine chỉ có bản Việt). */
+export function ghepThongBao(n: NguoiNhan, sn: GoiSangNay | null, ngay: string, kyMon: GioThuanKyMon | null = null,
+  nn: NgonNguPush = "vi", doi: DoiDuong = GIU_DUONG) {
+  const c = CHU_PUSH[nn];
+  const lang = nn === "en" ? { lang: "en" as const } : {};
   const rieng = n.ngay_sinh ? sn?.theo_ngay_sinh[n.ngay_sinh] ?? null : null;
   const sang = n.sang_nay ? rieng : null;
   const hoi = sn?.hoi_hom_qua ? { hoi: sn.hoi_hom_qua } : {};
-  const kem = (body: string) => (sang ? `${body} · Ngày cá nhân ${sang.so_ngay}: ${sang.noi_dung}` : body);
+  const kem = (body: string) => (sang ? `${body} · ${c.ngay_ca_nhan} ${sang.so_ngay}: ${sang.noi_dung}` : body);
   if (n.nhac.length) {
-    const g = goiThongBao(n.nhac, ngay);
-    const than = sang ? `Mốc bạn đã đánh dấu cho hôm nay · Ngày cá nhân ${sang.so_ngay}: ${sang.noi_dung}` : g.body;
+    const g = goiThongBao(n.nhac, ngay, nn, doi);
+    const than = sang ? `${c.than_ngan} · ${c.ngay_ca_nhan} ${sang.so_ngay}: ${sang.noi_dung}` : g.body;
     // Ý4: ngày có việc tự đánh dấu → thêm giờ thuận Kỳ Môn (chung cho mọi người — bàn của thời điểm), chỉ khi chữ hợp lệ.
-    const km = kyMon && typeof kyMon.loi === "string" && /^Giờ thuận hôm nay \(Kỳ Môn\): .{3,100}\.$/.test(kyMon.loi) ? kyMon.loi : null;
+    // EN-1C: engine `/v1/push/ky-mon` với `x-ngon-ngu: en` vẫn trả dòng tiếng Việt (Kỳ Môn chưa có bản Anh) → bản "en" không nối.
+    const km = nn === "vi" && kyMon && typeof kyMon.loi === "string" && /^Giờ thuận hôm nay \(Kỳ Môn\): .{3,100}\.$/.test(kyMon.loi) ? kyMon.loi : null;
     return { ...g, body: km ? `${than}\n${km}` : than, ...hoi };
   }
   const chon = new Set(n.moc_lich);
@@ -211,12 +238,12 @@ export function ghepThongBao(n: NguoiNhan, sn: GoiSangNay | null, ngay: string, 
     const body = m.nhom?.includes("tuan_cua_toi") ? than : kem(than);
     const loai: LoaiThongBao = lapXuan ? "xuan" : m.nhom?.includes("giao_tiet") ? "tiet" : m.nhom?.includes("tuan_cua_toi") ? "tuan"
       : m.nhom?.includes("thang_hai_la_so") ? "hai_la_so" : m.nhom?.includes("thang_ca_nhan") ? "thang" : "moc";
-    return { title: moc.length > 1 ? `${m.tieu_de} · +${moc.length - 1} mốc` : m.tieu_de, body,
-      url: duongTrongSite(nha && !lapXuan ? nha.duong : m.duong) ?? NEO_THE, tag: `nhac-${ngay}`,
-      loai, image: anhThongBao(loai, ngay, loai === "thang" ? m.so : null), ...hoi };
+    return { title: moc.length > 1 ? `${m.tieu_de} · +${moc.length - 1} ${c.them}` : m.tieu_de, body,
+      url: duongNn(duongTrongSite(nha && !lapXuan ? nha.duong : m.duong) ?? NEO_THE, nn, doi), tag: `nhac-${ngay}`,
+      loai, image: anhThongBao(loai, ngay, loai === "thang" ? m.so : null), ...lang, ...hoi };
   }
-  if (sang) return { title: sang.tieu_de, body: sang.noi_dung, url: NEO_THE, tag: `nhac-${ngay}`,
-    loai: "ngay" as LoaiThongBao, image: anhThongBao("ngay", ngay, sang.so_ngay), ...hoi };
+  if (sang) return { title: sang.tieu_de, body: sang.noi_dung, url: duongNn(NEO_THE, nn, doi), tag: `nhac-${ngay}`,
+    loai: "ngay" as LoaiThongBao, image: anhThongBao("ngay", ngay, sang.so_ngay), ...lang, ...hoi };
   return null;
 }
 

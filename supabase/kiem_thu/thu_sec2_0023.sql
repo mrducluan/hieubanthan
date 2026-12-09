@@ -31,8 +31,18 @@ select 'B đè bằng khoá khác' t, dang_ky_push('https://fcm.googleapis.com/f
 reset role;
 select '→ thiết bị vẫn của A, khoá cũ' t, user_id::text || '/' || auth from push_dang_ky
     where endpoint = 'https://fcm.googleapis.com/fcm/send/sec2';
+do $$ begin   -- ASSERT (trước chỉ in ra: migration sau chép thân hàm cũ làm mất bản vá mà test vẫn xanh)
+    if (select user_id::text || '/' || auth from push_dang_ky where endpoint = 'https://fcm.googleapis.com/fcm/send/sec2')
+       is distinct from '11111111-1111-1111-1111-111111111111/BTBZMqHH6r4Tts7J_aSIgg'
+    then raise exception 'SEC-2: B chiếm được đăng ký push của A'; end if;
+end $$;
 set role authenticated;
 select 'B đăng nhập trên chính trình duyệt đó (cùng khoá)' t, dang_ky_push('https://fcm.googleapis.com/fcm/send/sec2', :K, :S);
 reset role;
 select '→ chuyển sang B' t, user_id::text from push_dang_ky where endpoint = 'https://fcm.googleapis.com/fcm/send/sec2';
+do $$ begin
+    if (select user_id::text from push_dang_ky where endpoint = 'https://fcm.googleapis.com/fcm/send/sec2')
+       is distinct from '22222222-2222-2222-2222-222222222222'
+    then raise exception 'SEC-2: cùng khoá trình duyệt mà không chuyển được sang B'; end if;
+end $$;
 select 'sec2 (0023): OK' t;

@@ -33,9 +33,9 @@ def test_repo_that_dat():
 
 def test_migration_0044_cua_pr_449_bi_chan(kho: Path):
     mig = kho / "supabase" / "migrations"
-    (mig / "0044_sao_ngay_vn_quyen.sql").write_text(
+    (mig / "0045_sao_ngay_vn_quyen.sql").write_text(
         "revoke all on function public.sao_ngay_vn() from public, anon, authenticated;\n", encoding="utf-8")
-    (mig / "0044_sao_ngay_vn_quyen.down.sql").write_text(
+    (mig / "0045_sao_ngay_vn_quyen.down.sql").write_text(
         "grant execute on function public.sao_ngay_vn() to public;\n", encoding="utf-8")
     loi = kdk.kiem(kho)
     assert any("thiếu tệp test" in x for x in loi)
@@ -46,13 +46,13 @@ def test_migration_0044_cua_pr_449_bi_chan(kho: Path):
 
 def test_migration_moi_du_bon_thu_thi_qua(kho: Path):
     mig, kt = kho / "supabase" / "migrations", kho / "supabase" / "kiem_thu"
-    (mig / "0044_vi_du.sql").write_text("-- dau-hieu: khong chỉ đổi quyền, API không nhìn thấy\nselect 1;\n", encoding="utf-8")
-    (mig / "0044_vi_du.down.sql").write_text("select 1;\n", encoding="utf-8")
-    (kt / "thu_vi_du_0044.sql").write_text("select 1;\n", encoding="utf-8")
+    (mig / "0045_vi_du.sql").write_text("-- dau-hieu: khong chỉ đổi quyền, API không nhìn thấy\nselect 1;\n", encoding="utf-8")
+    (mig / "0045_vi_du.down.sql").write_text("select 1;\n", encoding="utf-8")
+    (kt / "thu_vi_du_0045.sql").write_text("select 1;\n", encoding="utf-8")
     with (kt / "chay.sh").open("a", encoding="utf-8") as f:
-        f.write('psql -d "$DB" -v ON_ERROR_STOP=1 -f kiem_thu/thu_vi_du_0044.sql\n')
+        f.write('psql -d "$DB" -v ON_ERROR_STOP=1 -f kiem_thu/thu_vi_du_0045.sql\n')
     with (kho / "docs" / "VIEC-CUA-ANH.md").open("a", encoding="utf-8") as f:
-        f.write("- [ ] chạy 0044_vi_du.sql\n")
+        f.write("- [ ] chạy 0045_vi_du.sql\n")
     assert kdk.kiem(kho) == []
 
 
