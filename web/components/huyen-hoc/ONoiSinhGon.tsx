@@ -14,21 +14,24 @@ export function maNoiSinh(n: NoiSinhChon): string | null {
   return n.tinh || null;
 }
 
-export function ONoiSinhGon({ id, nhan, giaTri, doi, en }: {
+export function ONoiSinhGon({ id, nhan, giaTri, doi, en, lopO = "h-10", lopNhan = "block text-xs font-medium text-fg-muted" }: {
   id: string; nhan: string; giaTri: NoiSinhChon; doi: (n: NoiSinhChon) => void; en: boolean;
+  /** Lớp chiều cao ô chọn (form khác dùng ô cao hơn để thẳng hàng). */
+  lopO?: string;
+  lopNhan?: string;
 }) {
   const { tinh, loi, thuLai } = useDanhSachTinh();
   const tinhChon = tinh?.find((t) => t.ma === giaTri.tinh);
   return (
     <div className="space-y-2">
-      <label htmlFor={`${id}-tinh`} className="block text-xs font-medium text-fg-muted">{nhan}</label>
+      <label htmlFor={`${id}-tinh`} className={lopNhan}>{nhan}</label>
       <select
         id={`${id}-tinh`}
         data-testid={`${id}-chon-noi`}
         value={giaTri.tinh}
         onChange={(e) => doi({ ...NOI_TRONG, tinh: e.target.value })}
         disabled={!tinh && !loi}
-        className="h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+        className={`${lopO} w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg`}
       >
         <option value="">{tinh ? (en ? "Select birthplace" : "Chọn nơi sinh") : (en ? "Loading…" : "Đang tải…")}</option>
         <option value={NUOC_NGOAI}>{en ? "Born outside Vietnam" : "Sinh ở nước ngoài"}</option>
@@ -47,7 +50,7 @@ export function ONoiSinhGon({ id, nhan, giaTri, doi, en }: {
           aria-label={en ? "North or South of the 17th parallel?" : "Nơi sinh thuộc phía nào của vĩ tuyến 17"}
           value={giaTri.vung}
           onChange={(e) => doi({ ...giaTri, vung: e.target.value as NoiSinhChon["vung"] })}
-          className="h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+          className={`${lopO} w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg`}
         >
           <option value="">{en ? "North or South of 17th parallel?" : "Phía Bắc hay Nam vĩ tuyến 17?"}</option>
           <option value="north">{en ? "North" : "Phía Bắc"}</option>
