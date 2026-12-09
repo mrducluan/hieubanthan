@@ -2,6 +2,8 @@
 """Tầng KB — Tarot (TR-1). Chỉ TRA `tarot_kb.json`; thiếu khoá → None / rỗng. Không sinh nghĩa mới."""
 from __future__ import annotations
 
+import copy
+import re
 from pathlib import Path
 from app.kb import nap
 
@@ -20,13 +22,31 @@ TEN_NGUON = {
 TEN_NGUYEN_TO = {"hoa": "Lửa", "thuy": "Nước", "khi": "Khí", "dat": "Đất"}
 
 
+# Câu trích sách có lời đoán chuyện thai (thụ thai, sinh nở) không hiện cho người đọc ở bất kỳ ngôn ngữ nào
+# (SX-C2 / SX-C3: không đoán kết quả của thai — chủ dự án duyệt 2026-12-09). Kho tri thức giữ nguyên văn để đối chiếu.
+_THAI = re.compile(r"childbirth", re.I)
+
+
+def trich_an_toan(s: str | None) -> str | None:
+    """Câu trích được phép hiện; câu nói về thai → None."""
+    return None if s and _THAI.search(s) else s
+
+
 @nap.nho
 def _d() -> dict:
     try:
         d = nap.doc(_F.name)
     except (OSError, ValueError):
         return {}
-    return d if isinstance(d, dict) else {}
+    if not isinstance(d, dict):
+        return {}
+    d = copy.deepcopy(d)
+    for l in (d.get("la") or {}).values():
+        for t in l.get("trich") or []:
+            for k in ("nguyen_van_nguoc",):
+                if isinstance(t.get(k), str) and trich_an_toan(t[k]) is None:
+                    t.pop(k)
+    return d
 
 
 def _lay(*khoa):

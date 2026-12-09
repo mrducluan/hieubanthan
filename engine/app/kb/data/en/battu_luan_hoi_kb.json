@@ -77,6 +77,8 @@
     "ro": "In your chart, the presence of {goi} is clear: this is a relationship with a real effect on your life.",
     "dam": "In your chart, the weight of {goi} is very large: they strongly sway your decisions.",
     "mong": "In your chart, the presence of {goi} is faint: the affection is there, but each side usually looks after itself.",
+    "mong_sep": "In your chart, the presence of {goi} is faint: you rarely get close guidance from the people above you, so you mostly handle things yourself and speak up for yourself.",
+    "mong_nguoi_ngoai": "In your chart, the presence of {goi} is faint: you seldom have people under you to help, so you often do the work yourself or train newcomers on your own.",
     "vang": "In your chart, there's almost no sign of {goi}: you learned early to manage on your own and rely little on this relationship.",
     "con_dam": "The children star is very strong in your chart: children take up a large share of your heart and energy.",
     "con_ro": "The children star is clearly present in your chart: children are a real bond and weigh heavily in your choices.",
