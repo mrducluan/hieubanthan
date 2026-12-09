@@ -70,7 +70,17 @@ const docLoc = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1
 const urlsChinh = docLoc(sm);
 const urlsNgay = ngayXml ? docLoc(ngayXml) : [];
 const urlsEn = enXml ? docLoc(enXml) : [];
-const urls = chiEn ? urlsEn : [...urlsChinh, ...(process.argv.includes("--het-ngay") ? urlsNgay : urlsNgay.slice(0, 30)), ...urlsEn];
+const tatCa = chiEn ? urlsEn : [...urlsChinh, ...(process.argv.includes("--het-ngay") ? urlsNgay : urlsNgay.slice(0, 30)), ...urlsEn];
+// SEO-SR: `--mau N` — quét nhanh sau mỗi lần deploy: mọi trang nông (≤ 1 cấp đường dẫn: trang trụ, công cụ) + N trang sâu
+// chọn ỔN ĐỊNH theo băm đường dẫn (hai lần chạy cùng mẫu → so được với nhau). Quét đủ để lịch hằng tuần.
+const iMau = process.argv.indexOf("--mau");
+const soMau = iMau > 0 ? Number(process.argv[iMau + 1]) : 0;
+const bamUrl = (u) => { let h = 0; for (const c of u) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const urls = soMau > 0
+  ? [...tatCa.filter((u) => new URL(u).pathname.split("/").filter(Boolean).length <= 1),
+     ...tatCa.filter((u) => new URL(u).pathname.split("/").filter(Boolean).length > 1).sort((a, b) => bamUrl(a) - bamUrl(b)).slice(0, soMau)]
+  : tatCa;
+if (soMau > 0) console.log(`Quét mẫu: ${urls.length}/${tatCa.length} URL (--mau ${soMau})`);
 console.log(`Sitemap: ${urlsChinh.length} URL + sitemap ngày ${urlsNgay.length} URL (quét ${chiEn ? 0 : Math.min(urlsNgay.length, process.argv.includes("--het-ngay") ? Infinity : 30)}) + sitemap-en ${urlsEn.length} URL${chiEn ? " (chỉ quét bản Anh)" : ""}`);
 const doTtfb = [];
 
@@ -96,6 +106,7 @@ const doTtfb = [];
 
 const tieuDe = new Map();
 const dauH1 = new Map();
+const tiLeChu = [];
 const thongKe = [];
 const moTa = new Map();
 const linkNoiBo = new Set();
@@ -149,6 +160,11 @@ for (const url of urls) {
   for (let k = 1; k < hds.length; k++) if (hds[k].cap > hds[k - 1].cap + 1) { ghi(canh, url, `heading nhảy cấp h${hds[k - 1].cap} → h${hds[k].cap} ("${hds[k].chu.slice(0, 40)}")`); break; }
   const h1 = hds.find((h) => h.cap === 1)?.chu;
   if (h1) dauH1.set(h1, [...(dauH1.get(h1) ?? []), duong]);
+  // SEO-SR: <title> trùng nguyên văn H1 → tieuDeSeo (lib/tieu-de-seo.ts) phải thêm thương hiệu / rút vế.
+  if (h1 && t && h1 === t) ghi(canh, url, `<title> trùng nguyên văn H1: "${t}"`);
+  // SEO-SR: tỉ lệ chữ / HTML (Semrush cảnh báo < 10 %) — chỉ ghi số để theo dõi, không phải tín hiệu xếp hạng của Google.
+  const chuTrang = giaiMa(than.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+  tiLeChu.push({ duong, tiLe: Buffer.byteLength(chuTrang) / Buffer.byteLength(html) });
   // Nội dung mỏng: đếm chữ trong <main> (bỏ script/style/nav/footer). Trang kiến thức nên ≥ 300 chữ.
   const chinh = (than.match(/<main[\s\S]*?<\/main>/)?.[0] ?? than).replace(/<(script|style|nav|footer)\b[\s\S]*?<\/\1>/g, " ");
   const soChu = giaiMa(chinh.replace(/<[^>]+>/g, " ")).split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
@@ -178,6 +194,9 @@ for (const url of urls) {
         if (langs.some((l) => /^en(-[a-z]{2})?$/i.test(l))) coInLangEn = true;
         if (!loai.includes("WebSite") && langs.every((l) => /^vi(-[a-z]{2})?$/i.test(l))) coInLangViLech = true;
       }
+      // SEO-SR: Google bắt buộc aggregateRating/review cho loại ứng dụng — không có đánh giá thật thì dùng Service (lib/seo.ts ldCongCu).
+      if (loai.some((x) => ["WebApplication", "SoftwareApplication", "MobileApplication"].includes(x)) && !n.aggregateRating && !n.review)
+        ghi(loi, url, `${loai[0]} thiếu aggregateRating/review — dùng Service (ldCongCu), không bịa đánh giá`);
     }
   }
   if (laEn && ld.length) {
@@ -260,6 +279,11 @@ if (chiEn && capHreflangEn.length) {
   console.log(`Hreflang hai chiều (mẫu ${mau.length}/${capHreflangEn.length}): ${dat}/${mau.length} khớp`);
 }
 
+if (tiLeChu.length) {
+  const xep = [...tiLeChu].sort((a, b) => a.tiLe - b.tiLe);
+  const tb = tiLeChu.reduce((s, x) => s + x.tiLe, 0) / tiLeChu.length;
+  console.log(`\nTỉ lệ chữ / HTML (${tiLeChu.length} trang): trung bình ${(tb * 100).toFixed(1)} % · thấp nhất ${xep.slice(0, 3).map((x) => `${x.duong} ${(x.tiLe * 100).toFixed(1)} %`).join(", ")}`);
+}
 if (doTtfb.length) {
   const xep = [...doTtfb].sort((a, b) => a.ttfb - b.ttfb);
   const pv = (q) => Math.round(xep[Math.min(xep.length - 1, Math.floor(q * xep.length))].ttfb);

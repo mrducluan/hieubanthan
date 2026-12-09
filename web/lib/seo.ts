@@ -142,32 +142,46 @@ export function ldWebsite(ngonNgu: "vi" | "en" = "vi") {
   };
 }
 
-export function ldUngDung() {
+
+/** SEO-SR (Semrush 2026-12-08): mỗi công cụ là một **Service** (dịch vụ miễn phí trên web), KHÔNG khai WebApplication /
+ *  SoftwareApplication — Google bắt buộc loại ấy có aggregateRating hoặc review (rich result "Software App"), mà site không có
+ *  đánh giá sao thật và KHÔNG bịa (chính sách dữ liệu có cấu trúc + Luật Quảng cáo). Service không có yêu cầu đó, vẫn nói đúng
+ *  bản chất: nhà cung cấp, đường vào, miễn phí. Giữ @id "<url>#ung-dung" để mọi chỗ trỏ tới (WebPage.mainEntity…) không gãy.
+ *  Bộ rà scripts/kiem-tra-seo.mjs báo LỖI nếu trang nào còn WebApplication / SoftwareApplication thiếu đánh giá. */
+export function ldCongCu(o: { duong: string; ten: string; moTa: string; en?: boolean; loai?: string; anh?: object;
+  them?: Record<string, unknown> }) {
+  const url = urlDayDu(o.duong);
   return {
-    "@type": "WebApplication",
-    "@id": `${siteUrl()}/#ung-dung`,
-    name: TEN_SITE,
-    keywords: TU_KHOA_SITE.join(", "),
-    url: siteUrl(),
-    applicationCategory: "LifestyleApplication",
-    operatingSystem: "Web",
-    inLanguage: "vi-VN",
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-    featureList: [
-      "Thần số học: đường đời, sứ mệnh, linh hồn, nhân cách, năm cá nhân, biểu đồ ngày sinh",
-      "Tử vi: lá số 12 cung, đại hạn, lưu niên, tiểu hạn",
-      "Bát tự: tứ trụ, ngũ hành, dụng thần, đại vận",
-      "Kinh Dịch: gieo quẻ, 64 quẻ",
-      "Phong thuỷ: mệnh quái, tám hướng, hướng nhà hợp tuổi, hướng xấu theo năm",
-      "Xem ngày tốt: hoàng lịch, giờ hoàng đạo, ngày kiêng; xem tuổi làm nhà, tuổi xông đất",
-      "Hợp đôi theo thần số (không chấm điểm hợp khắc)",
-    ],
-    // SEO-N: nối ứng dụng của site với từng trang dịch vụ (mỗi trang có WebApplication riêng, @id = <url>#ung-dung).
-    hasPart: ["/than-so", "/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/hop-doi"]
-      .map((d) => ({ "@id": `${urlDayDu(d)}#ung-dung` })),
-    publisher: { "@id": `${siteUrl()}/#to-chuc` },
+    "@type": "Service",
+    "@id": `${url}#ung-dung`,
+    name: o.ten,
+    url,
+    description: o.moTa,
+    serviceType: o.loai ?? (o.en ? "Online self-reflection tool" : "Công cụ tra cứu, luận giải trực tuyến"),
+    ...(o.anh ? { image: o.anh } : {}),
+    provider: { "@id": `${siteUrl()}/#to-chuc` },
+    areaServed: o.en ? ["US", "GB", "AU", "CA", "SG"] : "VN",
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: url, availableLanguage: o.en ? "en" : "vi" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: o.en ? "USD" : "VND", url },
+    ...(o.them ?? {}),
   };
+}
+
+export function ldUngDung() {
+  // SEO-SR: dịch vụ của cả site (trang chủ) — Service + danh mục công cụ (thay WebApplication.hasPart).
+  return ldCongCu({
+    duong: "/", ten: TEN_SITE, moTa: MO_TA_SITE, loai: "Huyền học và thấu hiểu bản thân trực tuyến",
+    them: {
+      alternateName: ["Hieuban", "hieuban.com"],
+      keywords: TU_KHOA_SITE.join(", "),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Công cụ miễn phí của Hiểu Bản Thân",
+        itemListElement: ["/than-so", "/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/hop-doi"]
+          .map((d) => ({ "@type": "Offer", price: "0", priceCurrency: "VND", itemOffered: { "@id": `${urlDayDu(d)}#ung-dung` } })),
+      },
+    },
+  });
 }
 
 export function ldDuongDan(cap: { ten: string; duong: string }[]) {
@@ -188,20 +202,9 @@ export function goiLd(...nut: object[]) {
   return { "@context": "https://schema.org", "@graph": nut };
 }
 
-/** Google cắt tiêu đề ~60 ký tự: tiêu đề dài thì bỏ hậu tố " · Hiểu Bản Thân" (dùng title.absolute). */
-export function tieuDeSeo(t: string): string | { absolute: string } {
-  // SEO-M: tiêu đề nguồn ngoài (bài NotFair, CMS) dài > 70 ký tự → cắt ở ranh giới từ (rà site thật 2026-10-23).
-  if (t.length > 70) return { absolute: catMoTa(t, 68) };
-  // SEO-N: hậu tố " · Hiểu Bản Thân" dài 16 ký tự → tiêu đề ≤ 54 vẫn vừa 70 và mang thương hiệu (trước: 52).
-  return t.length > 54 ? { absolute: t } : t;
-}
-
-/** Mô tả meta ≤ 160 ký tự, cắt ở ranh giới từ. */
-export function catMoTa(s: string, toiDa = 160): string {
-  if (s.length <= toiDa) return s;
-  const cat = s.slice(0, toiDa - 1);
-  return `${cat.slice(0, cat.lastIndexOf(" ")).replace(/[,;:—–-]\s*$/, "")}…`;
-}
+// SEO-SR: tieuDeSeo / catMoTa sống ở lib/tieu-de-seo.ts (hàm thuần có test) — xuất lại để chỗ gọi cũ không đổi.
+import { catMoTa, tieuDeSeo } from "./tieu-de-seo";
+export { catMoTa, tieuDeSeo };
 
 /** SEO-K: ảnh đại diện bài 1200×630 có hình theo mảng (la bàn, 12 cung, quẻ, tứ trụ, vòng số, lịch) — /og vẽ. */
 export type MangAnh = "than-so" | "tu-vi" | "bat-tu" | "kinh-dich" | "phong-thuy" | "nhan-tuong" | "tarot" | "ky-mon" | "chiem-tinh" | "lich";

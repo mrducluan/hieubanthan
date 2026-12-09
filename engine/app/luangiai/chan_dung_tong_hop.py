@@ -76,7 +76,7 @@ def _gan(h: dict, nguon: str, **them) -> dict:
 
 
 # ------------------------------------------------------------------ luật đồng thuận (thuần)
-def dong_thuan(mang: str, muc: dict[str, str | None], *, kem_giai_thich: bool = True) -> dict | None:
+def dong_thuan(mang: str, muc: dict[str, str | None]) -> dict | None:
     """`muc` = {môn: mức chương của môn đó} — cần ≥ 2 môn có mức. Cùng mức → hộp "N cách xem cùng thấy" (mang mức);
     khác mức → hộp "nhìn khác nhau" (không gán mức chung, việc nên làm theo mức dè dặt nhất). Tất định theo thứ tự MON."""
     co = {m: muc.get(m) for m in MON if muc.get(m) in kh.NHAN_MUC}
@@ -96,14 +96,7 @@ def dong_thuan(mang: str, muc: dict[str, str | None], *, kem_giai_thich: bool = 
     thap = min(co.values(), key=_THU_TU_MUC.index)
     mat = "; ".join(L("cd.mat", "{mon} ({mat}) thấy {muc}", mon=_ten(m), mat=k['mon'][m]['mat'], muc=kh.nhan_muc(v).lower()) for m, v in co.items())
     o = k["khac"]
-    vi = ngon_ngu.la_viet()
-    if vi:
-        noi_dung = o["noi_dung"].format(mat=mat)
-    else:
-        mau_mang = (o.get("noi_dung_mang") or {}).get(mang)
-        noi_dung = (mau_mang or o["noi_dung"]).format(mat=mat)
-        if mau_mang and kem_giai_thich and o.get("ghi_chu_phuong_phap"):
-            noi_dung += " " + o["ghi_chu_phuong_phap"]
+    noi_dung = o["noi_dung"].format(mat=mat)
     if len(co) == 3:
         dem = {v: [m for m, x in co.items() if x == v] for v in set(co.values())}
         da_so = next(((v, ms) for v, ms in dem.items() if len(ms) == 2), None)
@@ -116,7 +109,7 @@ def dong_thuan(mang: str, muc: dict[str, str | None], *, kem_giai_thich: bool = 
     # Ý4: hai lá số khác mức ở mảng mà trên lá số mẫu chúng hiếm khi trùng (kappa < 0,1) → nói thật là hai góc nhìn độc lập.
     # Chỉ thêm LỜI + căn cứ; mức, mã hộp, việc nên làm không đổi.
     tk = dtk.cua_mang(mang) if {"tuvi", "battu"} <= set(co) and co["tuvi"] != co["battu"] else None
-    if tk and tk["kappa"] < dtk.KAPPA_THAP and (vi or kem_giai_thich):
+    if tk and tk["kappa"] < dtk.KAPPA_THAP:
         noi_dung += " " + o["hiem_trung"].format(ngan=ngan, ti_le=round(tk["ti_le_cung"] * 100))
     if tk:
         if ngon_ngu.la_viet():
@@ -257,12 +250,9 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
 
     # ---- ma trận mảng × môn + hộp tổng hợp từng mảng
     dong, hop_mang = [], {}
-    da_ghi_khac = False
     for mang in MANG_CO_MUC:
         muc = {m: _muc_mon(bao[m], m, mang) for m in MON}
-        h = dong_thuan(mang, muc, kem_giai_thich=not da_ghi_khac)
-        if h and not h.get("muc"):
-            da_ghi_khac = True
+        h = dong_thuan(mang, muc)
         hop_mang[mang] = h
         co = [v for v in muc.values() if v]
         tt = "thieu" if h is None else "cung" if h.get("muc") else "khac"

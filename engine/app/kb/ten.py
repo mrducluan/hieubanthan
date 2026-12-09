@@ -226,6 +226,7 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "cua": "quai", "chu": "quai", "bep": "quai",
     "du_nien_cua": "du_nien", "du_nien_chu": "du_nien",
     "con_giap": "chi",
+    "nghe.noi_bat": "hanh",       # la bàn nghề (luan_hoi): MÃ hành nổi bật — web so với hanh[].hanh
 }
 
 

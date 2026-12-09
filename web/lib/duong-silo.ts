@@ -48,6 +48,13 @@ export function duongTrangKb(loai: string, slug: string): string | null {
   return goc && /^[a-z0-9-]+$/.test(slug) ? `${goc}/${slug}` : null;
 }
 
+/** SEO-SR3: đường tới trang sở hữu một thuật ngữ từ điển (trang riêng hoặc mục lục cụm); lạ → null. */
+export function duongTuDien(t: { loai?: string; slug?: string; cum?: string } | undefined): string | null {
+  if (!t) return null;
+  if (t.loai && t.slug) return duongTrangKb(t.loai, t.slug);
+  return t.cum ? ((CHUYEN.chu_de as Record<string, string>)[t.cum] ?? null) : null;
+}
+
 /** Trang công cụ = trang trụ (pillar) của silo; tên hiện ở breadcrumb và khối "Kiến thức {mảng}". Dùng được ở trình duyệt. */
 export const TEN_MANG_SILO: Record<string, string> = {
   "/than-so": "Thần số học", "/hop-doi": "Hợp đôi", "/tu-vi": "Tử vi", "/bat-tu": "Bát tự", "/kinh-dich": "Kinh Dịch", "/phong-thuy": "Phong thuỷ",

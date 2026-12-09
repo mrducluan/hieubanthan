@@ -1,0 +1,11 @@
+# sinh ra được từ kich-ban.json + chup-ui.mjs + giong.py + dung.mjs
+ra/
+giong/*.mp3
+*.mp4
+*.mp3
+*.wav
+hf-*/
+ui/
+kiem-*/
+xem-truoc-*.jpg
+.DS_Store

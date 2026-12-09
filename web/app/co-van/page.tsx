@@ -10,7 +10,7 @@ import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { KhungTrangCoVan } from "@/components/co-van/KhungTrangCoVan";
-import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu } from "@/lib/seo";
+import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu, ldCongCu } from "@/lib/seo";
 import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { duongTheo } from "@/lib/duong-en";
@@ -62,40 +62,13 @@ export default async function CoVanPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <JsonLd data={en ? goiLd(
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu("/en/advisor")}#ung-dung`,
-          name: h1,
-          url: urlDayDu("/en/advisor"),
-          description: tEn?.mo_ta_seo ?? "",
-          applicationCategory: "LifestyleApplication",
-          operatingSystem: "Web",
-          inLanguage: "en-US",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: "/en/advisor", ten: h1, moTa: tEn?.mo_ta_seo ?? "", en: true }),
         ldDuongDanEn([{ ten: "Decision Advisor", duong: "/en/advisor" }]),
         ldHoiDap(hoiDap),
       ) : goiLd(
         { ...ldTrangWeb({ duong: DUONG, ten: h1, tomTat: MAC.moTa, about: ["Quyết định", "Chọn thời điểm", "Kinh doanh"] }),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` } },
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu(DUONG)}#ung-dung`,
-          name: h1,
-          url: urlDayDu(DUONG),
-          description: MAC.moTa,
-          image: ldAnh(anhBai({ tieuDe: h1 }), h1),
-          applicationCategory: "LifestyleApplication",
-          operatingSystem: "Web",
-          inLanguage: "vi-VN",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: DUONG, ten: h1, moTa: MAC.moTa, anh: ldAnh(anhBai({ tieuDe: h1 }), h1) }),
         ldDuongDan(dd), ldHoiDap(HOI_DAP),
       )} />
       <DuongDan ds={dd} className="mb-2" />

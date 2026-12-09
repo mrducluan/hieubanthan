@@ -61,15 +61,6 @@
   "khac": {
     "tieu_de": "{mang}: the readings see different sides",
     "noi_dung": "{mat}. The readings do not contradict one another—each examines a different angle of the same area, so their outlooks can differ. Use the most cautious reading as your safety guardrail and lean on the favorable reading for well-prepared moves.",
-    "ghi_chu_phuong_phap": "Because each method reads a different layer (environment, personal stamina, and present-day expression), differing outlooks are complementary rather than contradictory: use the more cautious angle as your guardrail and lean on the favorable side where your preparation is solid.",
-    "noi_dung_mang": {
-      "cong_viec": "{mat}. When work readings diverge, look at whether the friction comes from role and external timing or from your own energy and pacing.",
-      "tien_bac": "{mat}. When money readings diverge, separate steady earning capacity from short-term cash-flow pressure before making major commitments.",
-      "tinh_cam": "{mat}. In relationships, differing outlooks often distinguish emotional connection from day-to-day expectations or practical timing.",
-      "gia_dinh": "{mat}. In family matters, differing angles point to where household ties feel easy versus where extra patience is needed.",
-      "suc_khoe": "{mat}. For health habits, let the more cautious angle guide your rest and preventive checkups rather than pushing through fatigue.",
-      "nam_nay": "{mat}. For the year ahead, weigh external opportunities against how much personal bandwidth you want to spend."
-    },
     "da_so": "Two of the three readings see {muc_da_so}; {mon_le} sees {muc_le} — it {mat_le}.",
     "hiem_trung": "Across sample charts, Zi Wei and BaZi rarely land on the same outlook for {ngan} ({ti_le}% agreement, close to chance)—treat each as an independent angle rather than conflicting verdicts.",
     "can_cu_thong_ke": "Cross-method agreement across {n} sample charts: Zi Wei and BaZi share the same outlook in this area {ti_le}% of the time (chance baseline {ngau_nhien}%, kappa {kappa}).",
