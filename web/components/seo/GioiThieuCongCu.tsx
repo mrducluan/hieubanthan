@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { camNangPillar } from "@/lib/cam-nang-pillar";
 import { ldThucTheEn } from "@/lib/en/seo";
 import { TEN_MANG_SILO, truCua } from "@/lib/kien-thuc";
-import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldThucThe, mangTheoDuong, siteUrl, urlDayDu } from "@/lib/seo";
+import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldThucThe, mangTheoDuong, siteUrl, urlDayDu, ldCongCu } from "@/lib/seo";
 
 export interface NoiDungCongCu {
   duong: string;
@@ -34,10 +34,7 @@ export function GioiThieuCongCu({ duong, ten, moTa, doan, hoiDap, lienKet = [], 
             // Thực thể chung (Wikipedia/Wikidata) với tên tiếng Anh, bỏ link Wikipedia tiếng Việt — bản Việt dùng tên Việt + alternateName.
             about: [ldThucTheEn(mangTheoDuong(banViet(duong) ?? duong)), { "@type": "Thing", name: ten }].filter(Boolean),
             mainEntity: { "@id": `${urlDayDu(duong)}#ung-dung` } },
-          { "@type": "WebApplication", "@id": `${urlDayDu(duong)}#ung-dung`, name: ten, url: urlDayDu(duong), description: moTa,
-            applicationCategory: "LifestyleApplication", operatingSystem: "Web", inLanguage: "en", isAccessibleForFree: true,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${siteUrl()}/#to-chuc` },
-            isPartOf: { "@id": `${siteUrl()}/#website` } },
+          ldCongCu({ duong, ten, moTa, en: true }),
           { ...ldHoiDap(hoiDap), inLanguage: "en" },
         )} />
         <h2 id="gioi-thieu-cong-cu" className="text-2xl text-fg">{nhan.tieuDe}</h2>
@@ -69,12 +66,10 @@ export function GioiThieuCongCu({ duong, ten, moTa, doan, hoiDap, lienKet = [], 
           about: [ldThucThe(mangTheoDuong(duong)), { "@type": "Thing", name: ten }].filter(Boolean),
           mainEntity: { "@id": `${urlDayDu(duong)}#ung-dung` },
           primaryImageOfPage: ldAnh(anhBai({ tieuDe: ten, mang: mangTheoDuong(duong) }), ten) },
-        // SEO-K (mục 7): mỗi công cụ là một WebApplication riêng (miễn phí, chạy trên web) — thay UseAction target chuỗi.
-        { "@type": "WebApplication", "@id": `${urlDayDu(duong)}#ung-dung`, name: ten, url: urlDayDu(duong), description: moTa,
-          applicationCategory: "LifestyleApplication", operatingSystem: "Web", inLanguage: "vi-VN", isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" }, publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-          potentialAction: { "@type": "UseAction", target: { "@type": "EntryPoint", urlTemplate: urlDayDu(duong), actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } },
+        // SEO-K (mục 7) → SEO-SR: mỗi công cụ là một dịch vụ riêng (Service, miễn phí, chạy trên web) — không WebApplication
+        // vì loại ấy đòi đánh giá sao mà site không có (lib/seo.ts ldCongCu).
+        ldCongCu({ duong, ten, moTa, them: {
+          potentialAction: { "@type": "UseAction", target: { "@type": "EntryPoint", urlTemplate: urlDayDu(duong), actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } } } }),
         // QH-URL: công cụ nằm trong silo (vd /phong-thuy/huong-xau-nam) → cha là trang trụ; công cụ gốc → cha là hub Huyền học.
         // TM-1: trang thuộc 6 mảng — TrangCongCu đã phát BreadcrumbList cùng dải hiển thị (lib/duong-dan.ts) → không lặp.
         ...(thanhCua(duong) ? [] : [ldDuongDan([{ ten: "Trang chủ", duong: "/" },

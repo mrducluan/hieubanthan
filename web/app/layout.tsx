@@ -12,12 +12,11 @@ import { DangKyApp } from "@/components/khung/DangKyApp";
 import { CapNhatApp } from "@/components/khung/CapNhatApp";
 import { ThongBaoTrongApp } from "@/components/khung/ThongBaoTrongApp";
 import { GhiVaoTrang } from "@/components/khung/GhiVaoTrang";
-import { ChanTrang, ChanTrangEn, KhungChanTrang } from "@/components/khung/ChanTrang";
+import { ChanTrang, ChanTrangEn } from "@/components/khung/ChanTrang";
 import { menuEn } from "@/lib/khung-en";
 import { MENU_DAU_TRANG } from "@/lib/menu-dau-trang";
 import { namThoiGianToi } from "@/lib/nam";
 import { banVietTrangEn } from "@/lib/kien-thuc";
-import { COT_CHAN_TRANG } from "@/lib/menu-chan-trang";
 import { ThanhTren, TabDuoi } from "@/components/khung/DieuHuong";
 import { ThanhBenTrai } from "@/components/khung/ThanhBenTrai";
 import { MA_KHOI_DONG_CHU_DE } from "@/components/khung/ChuDe";
@@ -199,8 +198,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <GtmNoScript />
         {goiYEn && hrefEn && <GoiYTiengAnh href={hrefEn} />}
-        {/* SEO-N: WebApplication của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
-            "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có WebApplication của riêng nó. */}
+        {/* SEO-N → SEO-SR: dịch vụ (Service) của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
+            "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có Service của riêng nó (lib/seo.ts ldCongCu). */}
         <JsonLd data={duongDangMo === "/" ? goiLd(ldToChuc(), ldWebsite(), ldUngDung()) : goiLd(ldToChuc(), ldWebsite())} />
         <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">
           Bỏ qua điều hướng
@@ -218,7 +217,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10">
               <ChuChung chu={chuChung}>{children}</ChuChung>
             </main>
-            <Suspense fallback={<KhungChanTrang cot={COT_CHAN_TRANG} />}><ChanTrang /></Suspense>
+            {/* SEO-SR: fallback của Suspense bị React chép NGUYÊN vào dữ liệu RSC của MỌI trang (kể cả khi CMS trả kịp và HTML chỉ
+                có chân trang thật) → chân trang đầy đủ làm fallback = gửi chân trang hai lần (~15 KB mỗi trang, kéo tỉ lệ chữ / HTML
+                xuống). Fallback chỉ giữ chỗ; CMS lỗi thì ChanTrang tự dùng mặc định trong code (COT_CHAN_TRANG). */}
+            <Suspense fallback={<footer className="mt-8 min-h-[28rem] border-t border-line/60 bg-surface/30" aria-hidden />}><ChanTrang /></Suspense>
           </div>
         </div>
         <Suspense fallback={<TabDuoi />}><TabDuoiCms /></Suspense>

@@ -1,4 +1,5 @@
 // QTE — metadata cho trang /en: canonical + hreflang (en ↔ vi, bản Việt là x-default), Open Graph tiếng Anh, ảnh /og chung.
+import { botVe } from "@/lib/tieu-de-seo";
 import type { Metadata } from "next";
 import { siteUrl, urlDayDu, THUC_THE, type MangAnh } from "@/lib/seo";
 import { banAnh } from "@/lib/duong-en";
@@ -14,8 +15,17 @@ export function anhOgEn(tieuDe: string): string {
 
 /** Tiêu đề ≤ 70 ký tự: chọn ứng viên đầu tiên vừa (cùng luật bộ rà SEO); không ứng viên nào vừa → cắt ứng viên cuối. */
 export function tieuDeVua(ung: string[], toiDa = 70): string {
-  return ung.find((t) => t.length <= toiDa) ?? ung[ung.length - 1]!.slice(0, toiDa - 1).replace(/\s+\S*$/, "") + "…";
+  const vua = ung.find((t) => t.length <= toiDa);
+  // SEO-SR: ứng viên vừa mà KHÔNG mang thương hiệu thường chính là H1 → <title> trùng H1 (Semrush). Bỏ vế cuối của ứng viên
+  // có thương hiệu đầu tiên cho vừa thay vì rơi về chữ trần.
+  if (vua && vua.includes(HAU)) return vua;
+  const coHau = ung.find((t) => t.endsWith(HAU));
+  const goc = coHau ? coHau.slice(0, -HAU.length) : undefined;
+  const gon = goc ? botVe(goc, toiDa - HAU.length) : null;
+  if (gon) return gon + HAU;
+  return vua ?? ung[ung.length - 1]!.slice(0, toiDa - 1).replace(/\s+\S*$/, "") + "…";
 }
+const HAU = " · Hieuban";
 
 /** Mô tả ≤ 160 ký tự, cắt ở ranh giới từ (bộ rà SEO cảnh báo > 170). */
 export function catMoTaEn(s: string, toiDa = 160): string {
