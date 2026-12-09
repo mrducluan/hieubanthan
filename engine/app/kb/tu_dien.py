@@ -103,6 +103,7 @@ _CUM_THEO_MA = {
 }
 
 
+@ngon_ngu.theo_viet  # khoá / slug ổn định giữa các ngôn ngữ (bản Anh cùng khung dữ kiện với bản Việt)
 @nap.nho
 def trang_kien_thuc() -> dict[str, dict]:
     from app.kb import trang  # noqa: PLC0415 — tránh vòng import (trang dùng tu_dien cho hình / từ khoá)

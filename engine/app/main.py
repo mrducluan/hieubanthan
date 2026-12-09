@@ -532,9 +532,10 @@ def api_tu_dien(mo_dun: str | None = None) -> dict:
     m = tu_dien.meta()
     return {"engine_version": ENGINE_VERSION, "nguon": m["_nguon"], "trang_thai": m["trang_thai"],
             "muc": tu_dien.tat_ca(mo_dun),
-            # SEO-SR3: thuật ngữ → trang kiến thức sở hữu (chỉ bản Việt: trang Anh có slug riêng, web bản Anh chưa dùng).
+            # SEO-SR3: thuật ngữ → trang kiến thức sở hữu ({loai, slug} theo bản Việt — web bản Anh chưa dùng). Trả ở MỌI ngôn
+            # ngữ: bản Anh cùng khung dữ kiện với bản Việt (test_dau_ra_en), chỉ chữ được đổi.
             "trang": {k: v for k, v in tu_dien.trang_kien_thuc().items()
-                      if ngon_ngu.hien_tai() == ngon_ngu.MAC_DINH and (mo_dun is None or any(m["ma"] == k for m in tu_dien.tat_ca(mo_dun)))}}
+                      if mo_dun is None or any(m["ma"] == k for m in tu_dien.tat_ca(mo_dun))}}
 
 
 @app.get("/v1/hoi/cau-chuan")
