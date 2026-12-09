@@ -6,7 +6,7 @@
 //  - bản Việt giữ nguyên khung cũ (chữ, không có nút đổi ngôn ngữ). So từng byte HTML: scripts/chup-html.mjs.
 import { test, expect, type Page } from "@playwright/test";
 import { MENU_DAU_TRANG } from "../lib/menu-dau-trang";
-import { DUONG_CHAN_TRANG_EN, TEN_MENU_EN, cotChanTrangEn, menuEn } from "../lib/khung-en";
+import { duongChanTrangEn, TEN_MENU_EN, cotChanTrangEn, menuEn } from "../lib/khung-en";
 import { COT_CHAN_TRANG } from "../lib/menu-chan-trang";
 import { THANH_MANG } from "../lib/thanh-mang";
 import { CHU_CHUNG } from "../lib/chu/chung";
@@ -50,7 +50,7 @@ test.describe("catalog khung", () => {
 
   test("LANG-1: chân trang bản Anh đủ như bản Việt — mọi dòng chân trang Việt có bản Anh đã mở đều có mặt, đủ bốn cột", () => {
     const viCoEn = COT_CHAN_TRANG.flatMap((c) => c.ds.map(([h]) => h.split("#")[0]!)).filter((h) => banAnh(h));
-    for (const h of new Set(viCoEn)) expect(DUONG_CHAN_TRANG_EN, h).toContain(h);
+    for (const h of new Set(viCoEn)) expect(duongChanTrangEn(), h).toContain(h);
     const cot = cotChanTrangEn();
     expect(cot).toHaveLength(4);
     const hrefs = cot.flatMap((c) => c.ds.map(([h]) => h));

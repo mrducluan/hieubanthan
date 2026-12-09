@@ -9,9 +9,12 @@ import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
 import { capCuaVi, type NgonNgu } from "@/lib/duong-en";
 import { cn } from "@/lib/utils";
 
+const CO = "h-3.5 w-[1.3125rem] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]";
+const CHEO = "M0 0l60 40M60 0L0 40", THANG = "M30 0v40M0 20h60";
+
 export function CoViet({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 30 20" aria-hidden className={cn("h-3.5 w-[1.3125rem] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]", className)}>
+    <svg viewBox="0 0 30 20" aria-hidden className={cn(CO, className)}>
       <rect width="30" height="20" fill="#DA251D" />
       <path fill="#FFDD00" d="M15 4l1.35 4.14h4.36l-3.53 2.56 1.35 4.15L15 12.29l-3.53 2.56 1.35-4.15-3.53-2.56h4.36z" />
     </svg>
@@ -20,20 +23,18 @@ export function CoViet({ className }: { className?: string }) {
 
 export function CoAnh({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 60 40" aria-hidden className={cn("h-3.5 w-[1.3125rem] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]", className)}>
+    <svg viewBox="0 0 60 40" aria-hidden className={cn(CO, className)}>
       <rect width="60" height="40" fill="#012169" />
-      <path d="M0 0l60 40M60 0L0 40" stroke="#fff" strokeWidth="8" />
-      <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" strokeWidth="3" />
-      <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="12" />
-      <path d="M30 0v40M0 20h60" stroke="#C8102E" strokeWidth="7" />
+      <path d={CHEO} stroke="#fff" strokeWidth="8" />
+      <path d={CHEO} stroke="#C8102E" strokeWidth="3" />
+      <path d={THANG} stroke="#fff" strokeWidth="12" />
+      <path d={THANG} stroke="#C8102E" strokeWidth="7" />
     </svg>
   );
 }
 
 const O = "inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide";
-// Chữ mô tả viết bằng NGÔN NGỮ ĐANG XEM (trang Anh không mang thuộc tính chữ Việt — e2e/en-visual-gate); tên ngôn ngữ đích
-// (Tiếng Việt / English) tự đứng trong `lang` của nó nên vẫn đọc đúng.
-const NHAN = { vi: { ma: "VI", ten: "Tiếng Việt" }, en: { ma: "EN", ten: "English" } } as const;
+// Chữ mô tả viết bằng NGÔN NGỮ ĐANG XEM (trang Anh không mang thuộc tính chữ Việt — e2e/en-visual-gate).
 const SANG = { vi: { en: "Chuyển sang tiếng Anh (English)", vi: "" }, en: { vi: "Switch to Vietnamese", en: "" } } as const;
 
 /** Trang Anh tương đương của một đường dẫn Việt để đặt sẵn trong HTML máy chủ: chỉ khi ĐÚNG trang của bảng (không đuôi slug —
@@ -51,16 +52,16 @@ export function DoiNgonNgu({ ngonNgu, href, gon = false, className }: {
     const Co = nn === "vi" ? CoViet : CoAnh;
     if (nn === ngonNgu) {
       return (
-        <span key={nn} aria-current="true" title={NHAN[nn].ten} data-testid={`ngon-ngu-dang-xem-${nn}`}
+        <span key={nn} aria-current="true" data-testid={`ngon-ngu-dang-xem-${nn}`}
           className={cn(O, "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)]", gon && "hidden sm:inline-flex")}>
-          <Co /><span lang={nn}>{NHAN[nn].ma}</span><span className="sr-only" lang={nn}> — {NHAN[nn].ten}</span>
+          <Co />{nn.toUpperCase()}
         </span>
       );
     }
     return (
       <NutDoiNgonNgu key={nn} href={href} sang={nn} tieuDe={SANG[ngonNgu][nn]}
         className={cn(O, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>
-        <Co /><span>{NHAN[nn].ma}</span>
+        <Co />{nn.toUpperCase()}
       </NutDoiNgonNgu>
     );
   };

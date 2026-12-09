@@ -115,7 +115,8 @@ const COT_EN: readonly CotChanTrang[] = [
   ] },
 ];
 /** Đường dẫn Việt của mọi dòng chân trang bản Anh (test đối chiếu với chân trang bản Việt). */
-export const DUONG_CHAN_TRANG_EN: readonly string[] = COT_EN.flatMap((c) => c.ds.map(([vi]) => vi));
+// Hàm (không phải hằng tính sẵn): lời gọi ở cấp module làm bundle trình duyệt không loại được bảng COT_EN (đo +~1 KB nén).
+export const duongChanTrangEn = (): string[] => COT_EN.flatMap((c) => c.ds.map(([vi]) => vi));
 
 export function cotChanTrangEn(): CotChanTrang[] {
   return COT_EN.map((c) => ({ ten: c.ten, ds: c.ds.flatMap(([vi, ten]) => { const en = banAnh(vi); return en ? [[en, ten] as const] : []; }) }))
