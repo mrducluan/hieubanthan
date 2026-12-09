@@ -1,6 +1,7 @@
 {
   "_nguon": "Chặng 3.1 — Tầng Chiến thuật Sự vụ tức thời: phối hợp Kỳ Môn Thời Gia (cửa, kỳ, hướng giờ) và Lục Hào Nạp Giáp (dụng thần, nguyên/kỵ thần, ứng kỳ). Hai môn đọc độc lập, không gộp điểm (CD-1). Câu chữ Hán trích nguyên văn từ ky_mon_co_kim_do_thu.json và tang_san_boc_dich.json.",
-  "_trang_thai": "nhap_ai_cho_duyet",
+  "_trang_thai": "bien_tap",
+  "_duyet": "Chủ dự án đọc duyệt 2026-12-09",
   "source_id": "su_vu_chien_thuat",
   "school_id": "ky_mon_luc_hao",
   "khung": {

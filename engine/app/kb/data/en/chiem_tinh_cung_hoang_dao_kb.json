@@ -1,6 +1,6 @@
 {
  "_nguon": "CHT-1 — English overlay of chiem_tinh_cung_hoang_dao_kb.json (editorial team).",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_trang_thai": "bien_tap",
  "_duyet_en": "Native-speaker editor (AI agent) read, edited and approved on behalf of the project owner 2026-12-09, checked key by key against the Vietnamese file (written in English: tests require this file to contain no Vietnamese characters)",
  "nguyen_to": {
   "lua": {

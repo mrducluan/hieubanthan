@@ -2,6 +2,8 @@ engine/.venv/
 __pycache__/
 *.pyc
 node_modules/
+# node_modules dạng liên kết (worktree dùng chung thư viện) — mẫu "node_modules/" chỉ khớp thư mục
+**/node_modules
 .next/
 .env*.local
 # SEC-1: không bao giờ commit file biến môi trường thật (chỉ giữ mẫu .env.example)
