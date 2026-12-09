@@ -38,6 +38,11 @@ const KHOA_TAT = {
 // (vd. /opt/pw-browsers/chromium) thay vì chạy `playwright install`.
 const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 
+// Máy chủ thử giữ kết nối rảnh cả ngày: Playwright dùng MỘT http.Agent keep-alive cho mọi page.request của cả lượt chạy,
+// còn `next start` mặc định đóng kết nối rảnh sau 5 giây. Máy chủ đang bận (vẽ trang, ảnh /og) đúng lúc qua mốc 5 giây thì
+// đóng socket khi yêu cầu mới đã gửi lên socket đó → "read ECONNRESET" (co-van-tam-tai.spec.ts, 2026-12-09; docs/harness/LOI-LOT.md).
+const GIU_KET_NOI = "--keepAliveTimeout 86400000";
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: false,
@@ -86,7 +91,7 @@ export default defineConfig({
       // CI: chạy trên BẢN BUILD (next build + next start) — next dev biên dịch từng route lúc chạy, trên runner CI
       // vừa phình bộ nhớ (tự khởi động lại khi heap > 80%) vừa chậm bất chợt (> 15 s/trang) → mỗi lượt hỏng một test
       // khác nhau (2026-10-11). Máy cá nhân vẫn dùng dev (nhanh khi sửa). Ép chạy bản build: E2E_PROD=1.
-      command: BAN_BUILD ? `npm run build && npm run start -- --port ${WEB_PORT}` : `npm run dev -- --port ${WEB_PORT}`,
+      command: BAN_BUILD ? `npm run build && npm run start -- --port ${WEB_PORT} ${GIU_KET_NOI}` : `npm run dev -- --port ${WEB_PORT}`,
       url: `http://localhost:${WEB_PORT}`,
       // ENGINE_URL dùng 127.0.0.1 (không "localhost"): Node 20 thử ::1 rồi 127.0.0.1 với hạn 250 ms mỗi địa chỉ
       // (autoSelectFamily) → khi runner CI đang bận, fetch tới engine có thể hỏng "fetch failed" giả.
