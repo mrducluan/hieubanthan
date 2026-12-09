@@ -5,6 +5,9 @@
 //     tiếng Việt, FAQPage khớp câu hỏi hiển thị, sitemap-en có trang + hreflang.
 import { test, expect, type Page } from "@playwright/test";
 import so from "./lech-vi-en.json" with { type: "json" };
+import { CAM_NANG_PILLAR } from "../lib/cam-nang-pillar";
+import { CAM_NANG_PILLAR_EN } from "../lib/cam-nang-pillar-en";
+import { banAnh } from "../lib/duong-en";
 
 const ORIGIN = `http://localhost:${Number(process.env.E2E_WEB_PORT) || 3000}`;
 
@@ -104,5 +107,36 @@ test.describe("SEO / AEO / chia sẻ trang chủ /en", () => {
     expect(sm).toMatch(new RegExp(`<loc>[^<]*/en</loc>`));
     expect(sm).toMatch(/hreflang="vi"/);
     expect(await (await request.get("/robots.txt")).text()).toContain("sitemap-en.xml");
+  });
+});
+
+test.describe("cẩm nang AEO trang trụ bản Anh (LANG-4)", () => {
+  const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
+
+  test("mỗi trang trụ có cẩm nang Việt và đã mở bản Anh thì có cẩm nang Anh, không chữ Việt, link nào cũng là URL Anh", () => {
+    for (const vi of Object.keys(CAM_NANG_PILLAR)) if (banAnh(vi)) expect(CAM_NANG_PILLAR_EN[vi], `thiếu cẩm nang Anh cho ${vi}`).toBeTruthy();
+    for (const [vi, cn] of Object.entries(CAM_NANG_PILLAR_EN)) {
+      expect(CAM_NANG_PILLAR[vi], `cẩm nang Anh ${vi} không có bản Việt tương ứng`).toBeTruthy();
+      const chu = JSON.stringify(cn);
+      expect(chu, vi).not.toMatch(VIET);
+      const links = [...cn.muc.flatMap((m) => (m.href ? [m.href] : [])), ...(cn.trangCon?.ds.map((x) => x.href) ?? [])];
+      for (const h of links) expect(h, `${vi}: ${h}`).toMatch(/^\/en\//);
+    }
+  });
+
+  test("mọi link trong cẩm nang Anh mở được (200)", async ({ request }) => {
+    test.setTimeout(120_000);
+    const links = new Set(Object.values(CAM_NANG_PILLAR_EN).flatMap((cn) => [...cn.muc.flatMap((m) => (m.href ? [m.href] : [])), ...(cn.trangCon?.ds.map((x) => x.href) ?? [])]));
+    for (const h of links) expect((await request.get(h)).status(), h).toBe(200);
+  });
+
+  test("trang trụ bản Anh hiện cẩm nang + ngày cập nhật, WebPage có dateModified", async ({ page }) => {
+    await page.goto("/en/bazi");
+    const k = page.getByTestId("cam-nang-pillar");
+    await expect(k).toContainText("Day Master");
+    expect(await k.innerText()).not.toMatch(VIET);
+    await expect(page.locator("#gioi-thieu-cong-cu").locator("..").locator("time")).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+    const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+    expect(ld).toMatch(/"dateModified":"\d{4}-\d{2}-\d{2}"/);
   });
 });
