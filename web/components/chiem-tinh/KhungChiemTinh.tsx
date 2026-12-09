@@ -14,8 +14,9 @@ import { ghi } from "@/lib/do-luong";
 import { ngaySinhIso, NUOC_NGOAI, useHoSo } from "@/lib/hoso";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { cn } from "@/lib/utils";
-import { BanDoSaoSvg, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
+import { BanDoSaoSvg, ChuGiaiBanDo, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
+import { BaoCaoSao } from "./BaoCaoSao";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -137,6 +138,10 @@ interface KetQuaSynastry {
 
 type NguoiThe = { ngay_sinh: string; gio_sinh: string | null; noi_sinh: string; vung_vn?: "north" | "south" };
 
+const LOP_NHAN = "mb-2 block whitespace-nowrap text-xs font-medium text-fg-muted";
+const LOP_O = "h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg";
+const LOP_GOI_Y = "mt-1 text-[11px] leading-snug text-fg-faint";
+
 /** Câu engine viết có khi mở đầu bằng đúng tiêu đề thẻ ("Cung Mọc Xử Nữ: …") → bỏ phần lặp. */
 const boLapDau = (cau: string, tieu: string) => (cau.toLowerCase().startsWith(tieu.toLowerCase())
   ? cau.slice(tieu.length).replace(/^\s*[:—-]\s*/, "").replace(/^./, (c) => c.toUpperCase()) : cau);
@@ -233,6 +238,8 @@ export function KhungChiemTinh() {
   const luotRef = useRef(0);
   const thanDaLapRef = useRef<{ than: Record<string, unknown>; nguoi: NguoiThe } | null>(null);
   const henTransitRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Thân yêu cầu của bản đồ đang hiện, dạng state để báo cáo (CT-DB) tải lại khi lập bản đồ mới.
+  const [thanBaoCao, setThanBaoCao] = useState<Record<string, unknown> | null>(null);
   useEffect(() => () => { if (henTransitRef.current) clearTimeout(henTransitRef.current); }, []);
   const [capGocChon, setCapGocChon] = useState<[string, string] | null>(null);
 
@@ -301,6 +308,7 @@ export function KhungChiemTinh() {
       setKq(duLieu);
       if (!laTransit) {
         thanDaLapRef.current = { than, nguoi };
+        setThanBaoCao(than);
         // Đổi hồ sơ gốc A → xoá kết quả Hợp đôi cũ (tránh lệch dữ liệu giữa Tab 1 và Tab 3)
         setKqSyn(null);
         setVaoSyn(null);
@@ -412,12 +420,16 @@ export function KhungChiemTinh() {
   return (
     <div className="space-y-6" data-testid="khung-chiem-tinh">
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
-      <form onSubmit={lapBanDo} className="space-y-4 rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          <div>
-            <label htmlFor="ct-ngay-sinh" className="block text-xs font-medium text-fg-muted">
-              {en ? "Solar birth date" : "Ngày sinh dương lịch"}
-            </label>
+      <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="font-serif text-lg text-fg">{en ? "Your birth details" : "Thông tin lúc sinh"}</h2>
+          <p className="text-xs text-fg-muted">
+            {en ? "The more exact the birth time, the more exact the Rising sign and 12 houses." : "Giờ sinh càng đúng, Cung Mọc và 12 nhà càng chính xác."}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <label htmlFor="ct-ngay-sinh" className={LOP_NHAN}>{en ? "Birth date (solar)" : "Ngày sinh (dương lịch)"}</label>
             <input
               id="ct-ngay-sinh"
               data-testid="ct-ngay-sinh"
@@ -425,68 +437,66 @@ export function KhungChiemTinh() {
               value={ngaySinh}
               onChange={(e) => setNgaySinh(e.target.value)}
               required
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              className={LOP_O}
             />
           </div>
-          <div>
-            <label htmlFor="ct-gio-sinh" className="block text-xs font-medium text-fg-muted">
-              {en ? "Birth time (leave blank if unknown)" : "Giờ sinh (để trống nếu chưa biết)"}
-            </label>
+          <div className="lg:col-span-2">
+            <label htmlFor="ct-gio-sinh" className={LOP_NHAN}>{en ? "Birth time" : "Giờ sinh"}</label>
             <input
               id="ct-gio-sinh"
               data-testid="ct-gio-sinh"
               type="time"
               value={gioSinh}
               onChange={(e) => setGioSinh(e.target.value)}
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              aria-describedby="ct-gio-goi-y"
+              className={LOP_O}
             />
+            <p id="ct-gio-goi-y" className={LOP_GOI_Y}>{en ? "Leave blank if unknown" : "Để trống nếu chưa biết"}</p>
           </div>
-          <div>
-            <label htmlFor="ct-gioi-tinh" className="block text-xs font-medium text-fg-muted">
-              {en ? "Gender (for East–West bridge)" : "Giới tính (Cầu nối Đông–Tây)"}
-            </label>
+          <div className="lg:col-span-2">
+            <label htmlFor="ct-gioi-tinh" className={LOP_NHAN}>{en ? "Gender" : "Giới tính"}</label>
             <select
               id="ct-gioi-tinh"
               data-testid="ct-gioi-tinh"
               value={gioiTinh}
               onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              aria-describedby="ct-gioi-goi-y"
+              className={LOP_O}
             >
               <option value="nam">{en ? "Male" : "Nam"}</option>
               <option value="nu">{en ? "Female" : "Nữ"}</option>
             </select>
+            <p id="ct-gioi-goi-y" className={LOP_GOI_Y}>{en ? "Used for the East–West bridge" : "Cho Cầu nối Đông – Tây"}</p>
           </div>
-          <ONoiSinhGon id="ct" nhan={en ? "Birthplace" : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} />
-          <div>
-            <label htmlFor="ct-he-nha" className="block text-xs font-medium text-fg-muted">
-              {en ? "House system" : "Hệ chia 12 Nhà"}
-            </label>
+          <div className="sm:col-span-2 lg:col-span-5">
+            <ONoiSinhGon id="ct" nhan={en ? "Birthplace" : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} lopO="h-11" lopNhan="block whitespace-nowrap text-xs font-medium text-fg-muted" />
+          </div>
+          <div className="lg:col-span-5">
+            <label htmlFor="ct-he-nha" className={LOP_NHAN}>{en ? "House system" : "Cách chia 12 nhà"}</label>
             <select
               id="ct-he-nha"
               data-testid="ct-he-nha"
               value={heNha}
               onChange={(e) => setHeNha(e.target.value as "whole_sign" | "placidus")}
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
+              className={LOP_O}
             >
-              <option value="whole_sign">{en ? "Whole Sign (Classical)" : "Whole Sign (Trọn cung cổ điển)"}</option>
-              <option value="placidus">{en ? "Placidus (Semi-arc)" : "Placidus (Bán cung ngày đêm)"}</option>
+              <option value="whole_sign">{en ? "Whole Sign (classical)" : "Trọn cung (Whole Sign, cổ điển)"}</option>
+              <option value="placidus">{en ? "Placidus (semi-arc)" : "Placidus (chia theo cung ngày đêm)"}</option>
             </select>
           </div>
-          <div className="flex items-end">
+          <div className="flex items-end sm:col-span-1 lg:col-span-4 lg:col-start-9">
             <button
               type="submit"
               disabled={dangTai || !ngaySinh}
               data-testid="ct-nut-lap"
-              className="btn-primary-v2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all disabled:opacity-50"
+              className="btn-primary-v2 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-sm font-semibold transition-all disabled:opacity-50"
             >
-              <Orbit className="size-4" aria-hidden />
-              {dangTai
-                ? (en ? "Computing…" : "Đang tính lịch…")
-                : (en ? "Calculate Chart" : "Lập Bản đồ sao")}
+              <Orbit className={cn("size-4", dangTai && "motion-safe:animate-spin")} aria-hidden />
+              {dangTai ? (en ? "Computing…" : "Đang tính…") : (en ? "Calculate chart" : "Lập bản đồ sao")}
             </button>
           </div>
         </div>
-        {loi && <p role="alert" className="text-xs text-gold">{loi}</p>}
+        {loi && <p role="alert" className="mt-3 text-xs text-[rgb(var(--chuy-chu))]">{loi}</p>}
       </form>
 
       {/* THANH CHUYỂN 3 CHẾ ĐỘ */}
@@ -607,7 +617,7 @@ export function KhungChiemTinh() {
           </div>
 
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-7">
               <BanDoSaoSvg
                 hanhTinh={kq.hanh_tinh}
                 gocChieu={kq.goc_chieu ?? []}
@@ -628,12 +638,13 @@ export function KhungChiemTinh() {
                 }
                 gocChieuCheo={cheDoVong === "biwheel" ? gocCheoTransit : undefined}
               />
+              <ChuGiaiBanDo en={en} />
               {kq.phuong_phap_lich && (
                 <p className="mt-2.5 text-center text-[11px] text-fg-faint">{kq.phuong_phap_lich}</p>
               )}
             </div>
 
-            <div className="space-y-4 lg:col-span-7">
+            <div className="space-y-4 lg:col-span-5">
               {kq.truc && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-xs">
@@ -761,6 +772,9 @@ export function KhungChiemTinh() {
             }}
             onChonCapGoc={(cap) => setCapGocChon(cap)}
           />
+
+          {/* CT-DB: báo cáo chiêm tinh — chủ đề đời sống, 12 tháng tới, năm hạn, Điểm Phúc */}
+          <BaoCaoSao than={thanBaoCao} en={en} />
         </div>
       )}
 
@@ -770,8 +784,8 @@ export function KhungChiemTinh() {
           {!kq?.cau_noi_dong_tay ? (
             <p className="text-sm text-fg-muted">
               {en
-                ? "Click “Calculate Chart” above to open the side-by-side East–West comparison."
-                : "Bấm «Lập Bản đồ sao» phía trên để mở đối chiếu song song Đông – Tây."}
+                ? "Click “Calculate chart” above to open the side-by-side East–West comparison."
+                : "Bấm «Lập bản đồ sao» phía trên để mở đối chiếu song song Đông – Tây."}
             </p>
           ) : (
             <>

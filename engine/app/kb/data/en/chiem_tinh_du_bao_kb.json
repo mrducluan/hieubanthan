@@ -1,0 +1,213 @@
+{
+ "_trang_thai": "nhap_may",
+ "nhip": {
+  "mo_rong": {
+   "ten": "Expanding",
+   "y": "A month that opens more doors in this area: reach out, propose, try something new."
+  },
+  "sap_xep": {
+   "ten": "Consolidate",
+   "y": "A month to pay closer attention here: firm up each task, review commitments, hold off on expanding."
+  },
+  "hai_mat": {
+   "ten": "Two-sided",
+   "y": "Both an opening and something to tighten: expand selectively and keep discipline with what you already hold."
+  },
+  "binh": {
+   "ten": "Steady",
+   "y": "No slow planet touches this area strongly: keep a steady rhythm."
+  }
+ },
+ "chu_de": {
+  "tien_bac": {
+   "ten": "Money & assets",
+   "mo_ta": "The 2nd house is the money you earn yourself and how you keep it; the 8th house is shared money, loans, joint investments and what others bring in.",
+   "ranh_gioi": "This is an astrological rhythm, not investment or financial advice; base big decisions on real figures and qualified people.",
+   "viec": [
+    "Track income and spending for 30 days to see where money really goes.",
+    "“Expanding” months suit asking for a raise, taking on extra work, quoting new prices.",
+    "“Consolidate” months suit paying down debt, reading contracts closely, not signing large loans."
+   ]
+  },
+  "cong_viec": {
+   "ten": "Work & standing",
+   "mo_ta": "The 10th house and Midheaven are your position, reputation and long-term direction; the 6th house is daily work, colleagues and work rhythm.",
+   "ranh_gioi": "The chart suggests rhythm and strengths; it does not replace an honest look at your skills and the job market.",
+   "viec": [
+    "Write down one career goal for the next 12 months and three small steps toward it.",
+    "“Expanding” months suit applying, pitching projects, being more visible.",
+    "“Consolidate” months suit refining processes, learning core skills, closing open tasks."
+   ]
+  },
+  "tinh_cam": {
+   "ten": "Love & partnership",
+   "mo_ta": "The 5th house is attraction, dating and joy; the 7th house is your partner, marriage and one-to-one partnerships.",
+   "ranh_gioi": "No prediction of who you will meet or whether a relationship lasts; this helps you understand your own needs.",
+   "viec": [
+    "Tell the other person one wish of yours in a concrete sentence.",
+    "“Expanding” months suit meeting people, going out, refreshing shared habits.",
+    "“Consolidate” months suit frank talks about responsibilities, shared money, long-term plans."
+   ]
+  },
+  "gia_dinh": {
+   "ten": "Family & home",
+   "mo_ta": "The 4th house is your roots, parents, where you live and feeling safe at home.",
+   "ranh_gioi": "Buying, selling or renovating a home should rest on legal checks and your real budget.",
+   "viec": [
+    "Set aside one evening this month for a meal and a talk with family.",
+    "“Expanding” months suit rearranging your living space and hosting relatives.",
+    "“Consolidate” months suit repairs and settling long-pending household matters."
+   ]
+  },
+  "hoc_xa": {
+   "ten": "Study & travel",
+   "mo_ta": "The 9th house is higher learning, long journeys, beliefs and vision; the 3rd house is practical skills, short trips, paperwork and siblings.",
+   "ranh_gioi": "The chart does not replace preparation; use the monthly rhythm to choose when to enrol, apply or set off.",
+   "viec": [
+    "Pick one skill and practise 20 minutes a day for a month.",
+    "“Expanding” months suit enrolling, travelling, submitting applications.",
+    "“Consolidate” months suit reviewing the basics and double-checking paperwork."
+   ]
+  }
+ },
+ "vai_tro": {
+  "tien_bac": {
+   "kim_tinh": "Venus shows what you like to spend on, and that money comes through what you value.",
+   "moc_tinh": "Jupiter shows where you tend to receive more, get help — and spend freely."
+  },
+  "cong_viec": {
+   "tho_tinh": "Saturn shows where you must work steadily and carry long-term responsibility to see results.",
+   "mat_troi": "The Sun shows how you want to be recognised at work."
+  },
+  "tinh_cam": {
+   "kim_tinh": "Venus shows how you love and what moves you.",
+   "hoa_tinh": "Mars shows how you pursue what you want and how you get angry."
+  },
+  "gia_dinh": {
+   "mat_trang": "The Moon shows what you need to feel settled at home and how you care for family."
+  },
+  "hoc_xa": {
+   "thuy_tinh": "Mercury shows how you learn and speak.",
+   "moc_tinh": "Jupiter shows where your understanding grows most easily."
+  }
+ },
+ "loi": {
+  "chu_nha": "House {so} ({cung}) is ruled by {ht}; {ht} sits in {cung_ht}, house {nha_ht} — matters of {linh_vuc_goc} are tied to {linh_vuc_ht}.",
+  "chu_nha_tai_cho": "House {so} ({cung}) is ruled by {ht}, and {ht} sits right in this house — {linh_vuc_goc} is emphasised and largely in your own hands.",
+  "chu_nha_khong_nha": "House {so} ({cung}) is ruled by {ht}; {ht} sits in {cung_ht}.",
+  "trong_nha": "Planets in house {so}: {ds}.",
+  "trong_nha_trong": "House {so} holds no planets — it is read mainly through its ruler; that is not a lack.",
+  "sao": "{vai_tro} Your {ht} is in {cung}{nha}.",
+  "sao_nha": ", house {nha}",
+  "thang_mo": "Expanding months: {ds}.",
+  "thang_siet": "Months to watch more closely: {ds}.",
+  "thang_khong": "No slow planet touches this area strongly in the next 12 months — keep a steady rhythm.",
+  "can_gio": "Add your birth time to read this area by house (rulers, planets in the house, months Jupiter / Saturn pass through).",
+  "moc_qua_nha": "Jupiter passing house {nha}",
+  "tho_qua_nha": "Saturn passing house {nha}",
+  "cham": "{tr} {loai} {na}",
+  "ngay_lan": "{ngay} (passes {n} times due to retrograde)"
+ },
+ "moc_nha": {
+  "1": "Jupiter through the 1st house: you get noticed and feel more confident; good for starting something for yourself — watch health and weight, it is easy to overdo.",
+  "2": "Jupiter through the 2nd house: extra income comes more easily and you can raise your worth; spending also loosens, so set a limit first.",
+  "3": "Jupiter through the 3rd house: quick learning, more travel, smooth paperwork; good for writing, speaking and connecting nearby.",
+  "4": "Jupiter through the 4th house: home and family grow; good for arranging where you live and drawing close to family.",
+  "5": "Jupiter through the 5th house: joy, creativity and dating expand; good for doing what you love and playing with children.",
+  "6": "Jupiter through the 6th house: daily work increases and extra work comes; good for improving routines and steady health habits.",
+  "7": "Jupiter through the 7th house: one-to-one relationships, partnerships and marriage expand; good for meeting partners and talking about the future.",
+  "8": "Jupiter through the 8th house: shared money, loans and joint investment open up; read the terms closely, it is easy to take on more than you can repay.",
+  "9": "Jupiter through the 9th house: higher study, travel, wider vision; good for enrolling, travelling, finding a mentor.",
+  "10": "Jupiter through the 10th house: position and reputation can rise; good for taking a new role and being seen by decision-makers.",
+  "11": "Jupiter through the 11th house: friends, community and income from your work expand; good for joining groups and finding like-minded people.",
+  "12": "Jupiter through the 12th house: good for rest, inner work and helping others; much happens quietly before results show."
+ },
+ "tho_nha": {
+  "1": "Saturn through the 1st house: you feel you carry more; good for discipline, steady health and resetting personal goals.",
+  "2": "Saturn through the 2nd house: pay more attention to money — trim spending, build a reserve, strengthen your main income.",
+  "3": "Saturn through the 3rd house: study, paperwork and travel need care; good for structured learning and checking contracts.",
+  "4": "Saturn through the 4th house: home and parents ask for more responsibility; good for fixing foundations and settling household backlog.",
+  "5": "Saturn through the 5th house: joy and love become more serious; good for clear commitments and consistent parenting.",
+  "6": "Saturn through the 6th house: daily work gets heavier; good for organising processes, resting on time and regular check-ups.",
+  "7": "Saturn through the 7th house: one-to-one bonds are tested for durability; good for clear responsibilities and written agreements.",
+  "8": "Saturn through the 8th house: pay more attention to shared money and debt — pay some down, clarify joint assets, hold off new loans.",
+  "9": "Saturn through the 9th house: study and travel need careful preparation; good for going deep in one direction.",
+  "10": "Saturn through the 10th house: work asks for bigger responsibility; results come slowly but last if done right.",
+  "11": "Saturn through the 11th house: good for filtering friends and groups to those truly aligned; long goals need a clear plan.",
+  "12": "Saturn through the 12th house: good for closing old matters, resting and clearing out — groundwork for a new cycle."
+ },
+ "cham_tinh_chat": {
+  "moc_tinh": {
+   "thuan_nhip": "Jupiter gently opens a door here: take the initiative and results come easily.",
+   "co_xat_truong_thanh": "Jupiter pushes this point to grow fast: opportunity, but easy to take on too much.",
+   "hoi_tu": "Jupiter sits right on this point: the clearest growth window of the year for what it stands for."
+  },
+  "tho_tinh": {
+   "thuan_nhip": "Saturn steadies this point: consistent work brings lasting results.",
+   "co_xat_truong_thanh": "Saturn tests this point: pay closer attention, go slow and sure, keep discipline.",
+   "hoi_tu": "Saturn sits right on this point: a time to reset foundations and take clearer responsibility."
+  },
+  "thien_vuong": {
+   "thuan_nhip": "Uranus brings welcome change to this point.",
+   "co_xat_truong_thanh": "Uranus brings surprises to this point: leave slack and keep a backup plan.",
+   "hoi_tu": "Uranus sits on this point: you want to do things differently and be freer; change in steps is easier than all at once."
+  },
+  "hai_vuong": {
+   "thuan_nhip": "Neptune softens this point and brings inspiration.",
+   "co_xat_truong_thanh": "Neptune blurs this point: check information, papers and promises before trusting them.",
+   "hoi_tu": "Neptune sits on this point: lots of inspiration but easy to drift; write down clearly what you want."
+  },
+  "diem_vuong": {
+   "thuan_nhip": "Pluto strengthens this point from within.",
+   "co_xat_truong_thanh": "Pluto asks for root-level change here: let go of what is outworn, keep what you truly need.",
+   "hoi_tu": "Pluto sits on this point: a deep transformation phase; go slowly and keep someone you trust close."
+  }
+ },
+ "diem_y": {
+  "mat_troi": "self, vitality, direction",
+  "mat_trang": "emotions, home, need for care",
+  "kim_tinh": "love, spending, what you value",
+  "hoa_tinh": "drive, competition",
+  "thuy_tinh": "study, communication, paperwork",
+  "moc_tinh": "beliefs, opportunity, growth",
+  "tho_tinh": "responsibility, discipline, long commitments",
+  "asc": "how you show up, appearance, physical vitality",
+  "mc": "career, position, reputation"
+ },
+ "tong_quan": {
+  "tren": "Most planets sit above the horizon (houses 7–12): you face outward — position, other people, public life.",
+  "duoi": "Most planets sit below the horizon (houses 1–6): you face inward — private life, family, daily work; results often grow from foundations you build.",
+  "dong": "Most planets sit in the eastern half (around the Ascendant): you are used to taking the initiative and deciding your own path.",
+  "tay": "Most planets sit in the western half (around the 7th house): you do well with others and grow through relationships.",
+  "can_bang": "Planets are spread fairly evenly: no single orientation dominates.",
+  "goc_hai_hoa": "Many easy aspects (sextiles, trines): much comes fairly smoothly — the task is to actively use it.",
+  "goc_thu_thach": "Many tense aspects (squares, oppositions): you grow through challenge and rebound well under pressure.",
+  "goc_hoi_tu": "Many conjunctions: strong focus on a few themes.",
+  "goc_can_bang": "Easy and tense aspects are fairly balanced: both support and drive."
+ },
+ "nam_han": {
+  "gioi_thieu": "Annual profection (a Hellenistic technique): each year of age, the focus moves to the next house counted from the Ascendant; the planet ruling that house is the “lord of the year”.",
+  "loi": "From {tu} to {den} (age {tuoi}), the profected year falls on house {nha} ({cung}): {linh_vuc}. The lord of the year is {ht}, in {cung_ht}{nha_ht}.",
+  "nha_ht": ", house {n}",
+  "tiep": "From your next birthday the focus moves to house {n}: {linh_vuc}.",
+  "can_gio": "Birth time is needed for profections (the Ascendant must be known).",
+  "chu_nam": {
+   "mat_troi": "A year to be seen and to step forward.",
+   "mat_trang": "A year of small changes, with feelings and home matters in focus.",
+   "thuy_tinh": "A year of learning, paperwork and lots of exchange.",
+   "kim_tinh": "A year where love, spending and beauty come forward.",
+   "hoa_tinh": "A year that needs quick action and brings friction — stay calm.",
+   "moc_tinh": "A year of growth and helpful people.",
+   "tho_tinh": "A year of building to last and taking responsibility; results come slowly."
+  }
+ },
+ "diem_phuc": {
+  "gioi_thieu": "The Lot of Fortune is a point computed from the Ascendant, Sun and Moon; ancient texts used it to see where material fortune tends to flow.",
+  "loi": "Your Lot of Fortune is at {do}° {cung}{nha}: {linh_vuc}. This sign is ruled by {ht} — watch {ht} to follow your money rhythm.",
+  "nha": ", house {n}",
+  "ngay": "You were born by day (Sun above the horizon), so it is Ascendant + Moon − Sun.",
+  "dem": "You were born by night (Sun below the horizon), so it is Ascendant + Sun − Moon.",
+  "can_gio": "Birth time is needed to compute the Lot of Fortune.",
+  "ranh_gioi": "The Lot of Fortune suggests where to invest your effort; it is not a promise of wealth or investment advice."
+ }
+}

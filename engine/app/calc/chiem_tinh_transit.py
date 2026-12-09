@@ -224,3 +224,7 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
         "thien_the_transit": bau_troi_nay,
         "moc_chu_ky_doi": tinh_moc_chu_ky_doi(natal, ngay_xem),
     }
+
+
+# Tên công khai cho tầng CALC khác (dự báo 12 tháng) — một hàm tìm lần đi qua, không chép thuật toán.
+lan_di_qua = _lan_di_qua

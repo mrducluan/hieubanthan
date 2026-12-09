@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app import ngon_ngu
 from app.calc.chiem_tinh_natal import LoiNoiSinh
 from app.config import ENGINE_VERSION
-from app.luangiai import chiem_tinh as ct
+from app.luangiai import chiem_tinh as ct, chiem_tinh_du_bao as ctdb
 
 router = APIRouter(prefix="/v1/chiem-tinh", tags=["chiem-tinh"])
 
@@ -116,6 +116,25 @@ def api_hop_doi_chiem_tinh(inp: HopDoiSaoIn) -> dict:
             nguoi_a=inp.nguoi_a.model_dump(),
             nguoi_b=inp.nguoi_b.model_dump(),
             ngay_xem=inp.ngay_xem,
+        )
+    except LoiNoiSinh as e:
+        raise _loi_noi_sinh(e) from e
+    except ValueError as e:
+        raise HTTPException(422, detail=str(e)) from e
+    return {"engine_version": ENGINE_VERSION, **kq}
+
+
+@router.post("/du-bao")
+def api_du_bao_chiem_tinh(inp: BanDoSaoIn) -> dict:
+    """CT-DB — Báo cáo chiêm tinh: chủ đề đời sống, 12 tháng tới, năm hạn, Điểm Phúc (cùng đầu vào bản đồ sao)."""
+    if not (1926 <= inp.ngay_sinh.year <= 2049):
+        raise _loi_nn("Năm sinh cần nằm trong phạm vi 1926–2049.", "Birth year must be within 1926–2049.")
+    if inp.ngay_xem and not (1926 <= inp.ngay_xem.year <= 2049):
+        raise _loi_nn("Năm xem cần nằm trong phạm vi 1926–2049.", "Target year must be within 1926–2049.")
+    try:
+        kq = ctdb.doc_du_bao(
+            ngay_sinh=inp.ngay_sinh, gio_sinh=inp.gio_sinh, noi_sinh=inp.noi_sinh, vung_vn=inp.vung_vn,
+            vi_do=inp.vi_do, kinh_do=inp.kinh_do, utc_lech=inp.utc_lech, he_nha=inp.he_nha, ngay_xem=inp.ngay_xem,
         )
     except LoiNoiSinh as e:
         raise _loi_noi_sinh(e) from e

@@ -1,0 +1,293 @@
+{
+ "_nguon": "CT-DB — Báo cáo chiêm tinh: chủ đề đời sống theo nhà, 12 tháng tới (Mộc tinh / Thổ tinh qua nhà gốc, hành tinh chậm chạm điểm gốc), năm hạn (annual profection, Vettius Valens — Anthology IV) và Điểm Phúc (Lot of Fortune, Ptolemy — Tetrabiblos III.10). Ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích nguyên văn sách nào; nháp AI chờ chủ dự án đọc duyệt.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "nhip": {
+  "mo_rong": {
+   "ten": "Mở rộng",
+   "y": "Tháng dễ mở thêm cơ hội ở mảng này: nên chủ động gặp người, đề xuất, thử điều mới.",
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "sap_xep": {
+   "ten": "Sắp xếp lại",
+   "y": "Tháng nên chú ý mảng này hơn: làm chắc từng việc, rà lại cam kết, chưa vội mở rộng.",
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "hai_mat": {
+   "ten": "Hai mặt",
+   "y": "Có cả cửa mở lẫn việc phải siết lại: mở có chọn lọc, giữ kỷ luật với phần đã nhận.",
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "binh": {
+   "ten": "Bình thường",
+   "y": "Không có hành tinh chậm nào chạm mạnh vào mảng này: giữ nhịp đều.",
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  }
+ },
+ "chu_de": {
+  "tien_bac": {
+   "ten": "Tiền bạc & tài sản",
+   "nha": [
+    2,
+    8
+   ],
+   "hanh_tinh": [
+    "kim_tinh",
+    "moc_tinh"
+   ],
+   "diem": [
+    "kim_tinh",
+    "moc_tinh"
+   ],
+   "mo_ta": "Nhà 2 nói về tiền bạn tự làm ra và cách giữ tiền; nhà 8 nói về tiền chung, vay nợ, đầu tư chung và tài sản người khác góp vào.",
+   "ranh_gioi": "Đây là nhịp gợi ý theo chiêm tinh, không phải lời khuyên đầu tư hay tài chính; quyết định lớn nên dựa trên số liệu thật và người có chuyên môn.",
+   "viec": [
+    "Ghi lại thu chi trong 30 ngày để thấy tiền thật sự đi đâu.",
+    "Tháng “Mở rộng” hợp để đề nghị tăng thu nhập, nhận thêm việc, chào giá mới.",
+    "Tháng “Sắp xếp lại” hợp để trả bớt nợ, đọc kỹ hợp đồng, chưa ký khoản vay lớn."
+   ],
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "cong_viec": {
+   "ten": "Công việc & vị trí",
+   "nha": [
+    10,
+    6
+   ],
+   "hanh_tinh": [
+    "tho_tinh",
+    "mat_troi"
+   ],
+   "diem": [
+    "mat_troi",
+    "mc",
+    "tho_tinh"
+   ],
+   "mo_ta": "Nhà 10 và Thiên Đỉnh nói về vị trí, danh tiếng, hướng nghề lâu dài; nhà 6 nói về việc hằng ngày, đồng nghiệp và nhịp làm việc.",
+   "ranh_gioi": "Lá số gợi nhịp và thế mạnh, không thay cho đánh giá năng lực thật và thông tin thị trường.",
+   "viec": [
+    "Viết ra một mục tiêu nghề cho 12 tháng và ba bước nhỏ để đi tới.",
+    "Tháng “Mở rộng” hợp để ứng tuyển, đề xuất dự án, xuất hiện nhiều hơn.",
+    "Tháng “Sắp xếp lại” hợp để hoàn thiện quy trình, học kỹ năng nền, chốt việc dở."
+   ],
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "tinh_cam": {
+   "ten": "Tình cảm & hôn nhân",
+   "nha": [
+    5,
+    7
+   ],
+   "hanh_tinh": [
+    "kim_tinh",
+    "hoa_tinh"
+   ],
+   "diem": [
+    "kim_tinh",
+    "hoa_tinh",
+    "mat_trang"
+   ],
+   "mo_ta": "Nhà 5 nói về rung động, hẹn hò, niềm vui; nhà 7 nói về người bạn đời, hôn nhân và các quan hệ đối tác một-một.",
+   "ranh_gioi": "Không đoán trước bạn gặp ai hay chuyện hợp tan; đây là gợi ý để hiểu nhu cầu của mình trong quan hệ.",
+   "viec": [
+    "Nói rõ một mong muốn của mình với người ấy, bằng câu cụ thể.",
+    "Tháng “Mở rộng” hợp để gặp gỡ, đi chơi, làm mới thói quen của hai người.",
+    "Tháng “Sắp xếp lại” hợp để nói chuyện thẳng về trách nhiệm, tiền chung, kế hoạch dài."
+   ],
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "gia_dinh": {
+   "ten": "Gia đình & nhà cửa",
+   "nha": [
+    4
+   ],
+   "hanh_tinh": [
+    "mat_trang"
+   ],
+   "diem": [
+    "mat_trang"
+   ],
+   "mo_ta": "Nhà 4 nói về gốc gác, cha mẹ, nơi ở và cảm giác an toàn trong nhà.",
+   "ranh_gioi": "Việc mua bán, sửa chữa nhà cần dựa trên pháp lý và khả năng tài chính thật.",
+   "viec": [
+    "Dành một buổi trong tháng để ăn cơm, trò chuyện với người nhà.",
+    "Tháng “Mở rộng” hợp để sắp xếp lại không gian sống, đón người thân.",
+    "Tháng “Sắp xếp lại” hợp để sửa chỗ hỏng, giải quyết việc tồn đọng trong nhà."
+   ],
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  },
+  "hoc_xa": {
+   "ten": "Học hành & đi xa",
+   "nha": [
+    9,
+    3
+   ],
+   "hanh_tinh": [
+    "thuy_tinh",
+    "moc_tinh"
+   ],
+   "diem": [
+    "thuy_tinh",
+    "moc_tinh"
+   ],
+   "mo_ta": "Nhà 9 nói về học cao, đi xa, niềm tin và tầm nhìn; nhà 3 nói về học kỹ năng, đi lại gần, giấy tờ và anh chị em.",
+   "ranh_gioi": "Lá số không thay cho ôn luyện; dùng nhịp tháng để chọn lúc đăng ký, nộp hồ sơ, lên đường.",
+   "viec": [
+    "Chọn một kỹ năng và học đều 20 phút mỗi ngày trong một tháng.",
+    "Tháng “Mở rộng” hợp để đăng ký khoá học, đi xa, nộp hồ sơ.",
+    "Tháng “Sắp xếp lại” hợp để ôn lại kiến thức nền, soát kỹ giấy tờ trước khi nộp."
+   ],
+   "source_id": "bien_tap_chiem_tinh_2026",
+   "school_id": "chiem_tinh_tay"
+  }
+ },
+ "vai_tro": {
+  "tien_bac": {
+   "kim_tinh": "Kim tinh cho thấy bạn thích tiêu tiền vào đâu và tiền đến với bạn qua những gì bạn yêu quý.",
+   "moc_tinh": "Mộc tinh cho thấy nơi bạn dễ được thêm, được giúp và dễ tiêu rộng tay."
+  },
+  "cong_viec": {
+   "tho_tinh": "Thổ tinh cho thấy nơi bạn phải làm bền, chịu trách nhiệm lâu dài để có thành quả.",
+   "mat_troi": "Mặt Trời cho thấy cách bạn muốn được nhìn nhận trong công việc."
+  },
+  "tinh_cam": {
+   "kim_tinh": "Kim tinh cho thấy bạn yêu thế nào và điều gì làm bạn rung động.",
+   "hoa_tinh": "Hoả tinh cho thấy cách bạn chủ động theo đuổi và cách bạn nổi nóng."
+  },
+  "gia_dinh": {
+   "mat_trang": "Mặt Trăng cho thấy bạn cần gì để thấy yên trong nhà và cách bạn chăm sóc người thân."
+  },
+  "hoc_xa": {
+   "thuy_tinh": "Thuỷ tinh cho thấy cách bạn học và nói.",
+   "moc_tinh": "Mộc tinh cho thấy nơi bạn dễ mở rộng hiểu biết."
+  }
+ },
+ "loi": {
+  "chu_nha": "Nhà {so} ({cung}) do {ht} cai quản; {ht} đang ở {cung_ht}, nhà {nha_ht} — chuyện {linh_vuc_goc} gắn với {linh_vuc_ht}.",
+  "chu_nha_khong_nha": "Nhà {so} ({cung}) do {ht} cai quản; {ht} đang ở {cung_ht}.",
+  "trong_nha": "Hành tinh nằm trong nhà {so}: {ds}.",
+  "trong_nha_trong": "Nhà {so} không có hành tinh nào — mảng này chủ yếu đọc qua chủ tinh của nó, không có nghĩa là thiếu.",
+  "sao": "{vai_tro} {ht} của bạn ở {cung}{nha}.",
+  "sao_nha": ", nhà {nha}",
+  "thang_mo": "Các tháng mở rộng: {ds}.",
+  "thang_siet": "Các tháng nên chú ý hơn: {ds}.",
+  "thang_khong": "12 tháng tới không có hành tinh chậm nào chạm mạnh vào mảng này — giữ nhịp đều.",
+  "can_gio": "Thêm giờ sinh để xem mảng này theo nhà (chủ tinh, hành tinh trong nhà, tháng Mộc tinh / Thổ tinh đi qua).",
+  "moc_qua_nha": "Mộc tinh đi qua nhà {nha}",
+  "tho_qua_nha": "Thổ tinh đi qua nhà {nha}",
+  "cham": "{tr} {loai} {na}",
+  "ngay_lan": "{ngay} (đi qua {n} lần do nghịch hành)",
+  "chu_nha_tai_cho": "Nhà {so} ({cung}) do {ht} cai quản và {ht} đang ở ngay trong nhà này — chuyện {linh_vuc_goc} được nhấn mạnh, bạn tự quyết nhiều ở mảng này."
+ },
+ "moc_nha": {
+  "1": "Mộc tinh đi qua nhà 1: dễ được chú ý, tự tin hơn, hợp để bắt đầu điều mới cho bản thân; giữ sức khoẻ và cân nặng vì dễ quá đà.",
+  "2": "Mộc tinh đi qua nhà 2: dễ có thêm nguồn thu, hợp để tăng giá trị bản thân; cũng dễ tiêu rộng tay, nên đặt mức chi trước.",
+  "3": "Mộc tinh đi qua nhà 3: học nhanh, đi lại nhiều, giấy tờ thuận; hợp để viết, nói, kết nối với người quanh mình.",
+  "4": "Mộc tinh đi qua nhà 4: chuyện nhà cửa, gia đình được mở rộng; hợp để sắp xếp chỗ ở, gần gũi người thân.",
+  "5": "Mộc tinh đi qua nhà 5: niềm vui, sáng tạo, hẹn hò được mở rộng; hợp để làm điều mình thích, chơi cùng con trẻ.",
+  "6": "Mộc tinh đi qua nhà 6: việc hằng ngày nhiều lên, dễ có thêm việc; hợp để cải thiện nếp làm việc và chăm sức khoẻ đều đặn.",
+  "7": "Mộc tinh đi qua nhà 7: quan hệ một-một, hợp tác, hôn nhân được mở rộng; hợp để gặp đối tác, nói chuyện tương lai với người ấy.",
+  "8": "Mộc tinh đi qua nhà 8: tiền chung, vay vốn, đầu tư chung dễ có cửa; cần đọc kỹ điều khoản vì dễ nhận nhiều hơn sức trả.",
+  "9": "Mộc tinh đi qua nhà 9: học cao, đi xa, mở tầm nhìn; hợp để đăng ký học, du lịch, tìm người thầy.",
+  "10": "Mộc tinh đi qua nhà 10: vị trí và danh tiếng dễ được nâng; hợp để nhận vai mới, xuất hiện trước người quyết định.",
+  "11": "Mộc tinh đi qua nhà 11: bạn bè, cộng đồng, thu nhập từ nghề dễ mở rộng; hợp để tham gia nhóm, tìm người cùng chí hướng.",
+  "12": "Mộc tinh đi qua nhà 12: hợp để nghỉ ngơi, học nội tâm, giúp người; nhiều việc diễn ra âm thầm, chưa lộ kết quả."
+ },
+ "tho_nha": {
+  "1": "Thổ tinh đi qua nhà 1: thấy mình phải gánh nhiều hơn; hợp để sống kỷ luật, chăm sức khoẻ bền, đặt lại mục tiêu cho bản thân.",
+  "2": "Thổ tinh đi qua nhà 2: nên chú ý tiền bạc hơn — siết chi tiêu, lập quỹ dự phòng, làm bền nguồn thu chính.",
+  "3": "Thổ tinh đi qua nhà 3: học hành, giấy tờ, đi lại cần cẩn thận; hợp để học bài bản và soát kỹ hợp đồng.",
+  "4": "Thổ tinh đi qua nhà 4: chuyện nhà cửa, cha mẹ cần nhiều trách nhiệm hơn; hợp để sửa nền móng, giải quyết việc tồn đọng trong nhà.",
+  "5": "Thổ tinh đi qua nhà 5: niềm vui và tình cảm cần nghiêm túc hơn; hợp để cam kết rõ ràng, nuôi dạy con có nề nếp.",
+  "6": "Thổ tinh đi qua nhà 6: việc hằng ngày nặng hơn; hợp để sắp xếp quy trình, nghỉ ngơi đúng giờ, đi khám định kỳ.",
+  "7": "Thổ tinh đi qua nhà 7: quan hệ một-một được thử độ bền; hợp để nói rõ trách nhiệm, viết thoả thuận khi hợp tác.",
+  "8": "Thổ tinh đi qua nhà 8: nên chú ý tiền chung, vay nợ hơn — trả bớt nợ, rõ ràng tài sản chung, chưa vội vay thêm.",
+  "9": "Thổ tinh đi qua nhà 9: học cao, đi xa cần chuẩn bị kỹ; hợp để học sâu một hướng thay vì nhiều hướng.",
+  "10": "Thổ tinh đi qua nhà 10: công việc đòi trách nhiệm lớn hơn; thành quả đến chậm nhưng bền nếu làm đúng.",
+  "11": "Thổ tinh đi qua nhà 11: hợp để lọc bạn bè, nhóm, giữ người thật sự cùng hướng; mục tiêu dài cần kế hoạch rõ.",
+  "12": "Thổ tinh đi qua nhà 12: hợp để khép lại việc cũ, nghỉ ngơi, dọn dẹp; chuẩn bị nền cho chu kỳ mới."
+ },
+ "cham_tinh_chat": {
+  "moc_tinh": {
+   "thuan_nhip": "Mộc tinh mở cửa nhẹ nhàng ở điểm này: chủ động thì dễ có kết quả.",
+   "co_xat_truong_thanh": "Mộc tinh đẩy điểm này lớn lên nhanh: có cơ hội nhưng dễ ôm quá sức.",
+   "hoi_tu": "Mộc tinh chập đúng điểm này: thời gian mở rộng rõ nhất của năm cho điều điểm này đại diện."
+  },
+  "tho_tinh": {
+   "thuan_nhip": "Thổ tinh giúp điểm này vững hơn: làm đều thì thành quả bền.",
+   "co_xat_truong_thanh": "Thổ tinh thử điểm này: nên chú ý hơn, làm chậm và chắc, giữ kỷ luật.",
+   "hoi_tu": "Thổ tinh chập đúng điểm này: giai đoạn đặt lại nền, nhận trách nhiệm rõ hơn."
+  },
+  "thien_vuong": {
+   "thuan_nhip": "Thiên Vương mang thay đổi dễ chịu ở điểm này.",
+   "co_xat_truong_thanh": "Thiên Vương mang thay đổi bất ngờ ở điểm này: nên chừa khoảng trống, có phương án dự phòng.",
+   "hoi_tu": "Thiên Vương chập điểm này: muốn làm khác, muốn tự do hơn; đổi từng bước sẽ dễ hơn đổi một lần."
+  },
+  "hai_vuong": {
+   "thuan_nhip": "Hải Vương làm điểm này mềm và giàu cảm hứng.",
+   "co_xat_truong_thanh": "Hải Vương làm điểm này mờ đi: nên chú ý kiểm tra thông tin, giấy tờ, lời hứa trước khi tin.",
+   "hoi_tu": "Hải Vương chập điểm này: nhiều cảm hứng nhưng dễ mơ hồ; viết rõ điều mình muốn."
+  },
+  "diem_vuong": {
+   "thuan_nhip": "Diêm Vương giúp điểm này mạnh lên từ bên trong.",
+   "co_xat_truong_thanh": "Diêm Vương đòi điểm này thay đổi tận gốc: buông điều đã cũ, giữ điều thật sự cần.",
+   "hoi_tu": "Diêm Vương chập điểm này: giai đoạn chuyển mình sâu, nên đi chậm và có người tin cậy bên cạnh."
+  }
+ },
+ "diem_y": {
+  "mat_troi": "bản thân, sức sống, hướng đi",
+  "mat_trang": "cảm xúc, nhà cửa, nhu cầu được chăm",
+  "kim_tinh": "tình cảm, tiền tiêu, điều bạn quý",
+  "hoa_tinh": "sức hành động, cạnh tranh",
+  "thuy_tinh": "học hành, giao tiếp, giấy tờ",
+  "moc_tinh": "niềm tin, cơ hội, mở rộng",
+  "tho_tinh": "trách nhiệm, kỷ luật, cam kết dài",
+  "asc": "cách bạn bước ra ngoài, dáng vẻ, sức khoẻ thể chất",
+  "mc": "nghề nghiệp, vị trí, danh tiếng"
+ },
+ "tong_quan": {
+  "tren": "Phần lớn hành tinh ở nửa trên đường chân trời (nhà 7–12): bạn hướng ra ngoài, quan tâm vị trí, người khác và đời sống xã hội.",
+  "duoi": "Phần lớn hành tinh ở nửa dưới đường chân trời (nhà 1–6): bạn hướng vào đời sống riêng, gia đình, việc hằng ngày; thành quả hay đến từ nền tảng tự xây.",
+  "dong": "Phần lớn hành tinh ở nửa phía Đông (quanh Cung Mọc): bạn quen tự chủ động, tự quyết đường đi của mình.",
+  "tay": "Phần lớn hành tinh ở nửa phía Tây (quanh nhà 7): bạn làm tốt khi có người cùng, hay phát triển qua các mối quan hệ.",
+  "can_bang": "Hành tinh chia khá đều các phía: không nghiêng hẳn về một hướng sống nào.",
+  "goc_hai_hoa": "Nhiều góc chiếu êm (lục hợp, tam hợp): nhiều thứ đến khá thuận, điều cần là chủ động dùng tới.",
+  "goc_thu_thach": "Nhiều góc chiếu căng (vuông, đối xung): bạn lớn lên qua thử thách, có sức bật khi gặp áp lực.",
+  "goc_hoi_tu": "Nhiều điểm chập (trùng tụ): sức tập trung lớn vào ít chủ đề.",
+  "goc_can_bang": "Góc chiếu êm và căng khá cân: vừa có điểm tựa, vừa có động lực."
+ },
+ "nam_han": {
+  "gioi_thieu": "Năm hạn (cách đếm của chiêm tinh Hy Lạp cổ): mỗi năm tuổi, trọng tâm dời sang một nhà kế tiếp tính từ Cung Mọc; hành tinh cai quản nhà đó là “chủ năm”.",
+  "loi": "Từ {tu} đến {den} (tuổi {tuoi}), năm hạn rơi vào nhà {nha} ({cung}): {linh_vuc}. Chủ năm là {ht}, đang ở {cung_ht}{nha_ht}.",
+  "nha_ht": ", nhà {n}",
+  "tiep": "Từ sinh nhật tới, trọng tâm dời sang nhà {n}: {linh_vuc}.",
+  "can_gio": "Cần giờ sinh để tính năm hạn (phải biết Cung Mọc).",
+  "chu_nam": {
+   "mat_troi": "Năm hợp để được nhìn nhận, tự đứng ra làm.",
+   "mat_trang": "Năm nhiều thay đổi nhỏ, cảm xúc và chuyện nhà nổi lên.",
+   "thuy_tinh": "Năm học hỏi, giấy tờ, trao đổi nhiều.",
+   "kim_tinh": "Năm chuyện tình cảm, tiền tiêu, cái đẹp nổi lên.",
+   "hoa_tinh": "Năm cần hành động nhanh, dễ va chạm — giữ bình tĩnh.",
+   "moc_tinh": "Năm dễ mở rộng, gặp người giúp.",
+   "tho_tinh": "Năm làm bền, nhận trách nhiệm, thành quả đến chậm."
+  }
+ },
+ "diem_phuc": {
+  "gioi_thieu": "Điểm Phúc (Lot of Fortune) là một điểm tính từ Cung Mọc, Mặt Trời và Mặt Trăng; sách cổ dùng nó để xem chỗ của cải và may mắn vật chất dễ chảy về.",
+  "loi": "Điểm Phúc của bạn ở {cung} {do}°{nha}: {linh_vuc}. Cung này do {ht} cai quản — theo dõi {ht} sẽ thấy nhịp tiền bạc của bạn.",
+  "nha": ", nhà {n}",
+  "ngay": "Bạn sinh ban ngày (Mặt Trời trên đường chân trời) nên tính ASC + Mặt Trăng − Mặt Trời.",
+  "dem": "Bạn sinh ban đêm (Mặt Trời dưới đường chân trời) nên tính ASC + Mặt Trời − Mặt Trăng.",
+  "can_gio": "Cần giờ sinh để tính Điểm Phúc.",
+  "ranh_gioi": "Điểm Phúc gợi ý nơi nên đầu tư sức lực, không phải lời hứa giàu có hay lời khuyên đầu tư."
+ }
+}
