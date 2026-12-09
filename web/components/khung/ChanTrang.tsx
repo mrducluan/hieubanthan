@@ -18,7 +18,7 @@ import {
 } from "@/lib/menu-chan-trang";
 import { NutTuyChonCookie } from "@/components/khung/HoiDongYCookie";
 import { Logo } from "./Logo";
-import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { DoiNgonNguChan } from "./DoiNgonNgu";
 import { CAM_KET_CHAN_TRANG_EN, CHU_KHUNG, GIOI_THIEU_CHAN_TRANG_EN, MIEN_TRU_CHAN_TRANG_EN, cotChanTrangEn } from "@/lib/khung-en";
 import type { NgonNgu } from "@/lib/duong-en";
 
@@ -121,7 +121,7 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
             </Link>
           )}
           {en ? <p>{k.ban_quyen(nam)} <NutTuyChonCookie /></p> : <p>© {nam} Hiểu Bản Thân (hieuban.com). Bảo lưu mọi quyền. <NutTuyChonCookie /></p>}
-          {en && banViet && <NutDoiNgonNgu href={banViet} sang="vi" className="hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>}
+          <DoiNgonNguChan ngonNgu={ngonNgu} banViet={banViet} />
         </div>
       </div>
       </div>

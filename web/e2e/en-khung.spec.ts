@@ -6,7 +6,8 @@
 //  - bản Việt giữ nguyên khung cũ (chữ, không có nút đổi ngôn ngữ). So từng byte HTML: scripts/chup-html.mjs.
 import { test, expect, type Page } from "@playwright/test";
 import { MENU_DAU_TRANG } from "../lib/menu-dau-trang";
-import { TEN_MENU_EN, cotChanTrangEn, menuEn } from "../lib/khung-en";
+import { DUONG_CHAN_TRANG_EN, TEN_MENU_EN, cotChanTrangEn, menuEn } from "../lib/khung-en";
+import { COT_CHAN_TRANG } from "../lib/menu-chan-trang";
 import { THANH_MANG } from "../lib/thanh-mang";
 import { CHU_CHUNG } from "../lib/chu/chung";
 import { CHU_BAO_CAO } from "../lib/chu/bao-cao";
@@ -45,6 +46,16 @@ test.describe("catalog khung", () => {
     expect(chuMenu(coNam)).toContain("Year 2027");
     expect(coNam.flatMap((m) => m.con.map((c) => c.href))).toContain("/en/year/2027");
     for (const c of cotChanTrangEn()) for (const [h, ten] of c.ds) { expect(h).toMatch(/^\/en(\/|$)/); expect(ten).not.toMatch(VIET); }
+  });
+
+  test("LANG-1: chân trang bản Anh đủ như bản Việt — mọi dòng chân trang Việt có bản Anh đã mở đều có mặt, đủ bốn cột", () => {
+    const viCoEn = COT_CHAN_TRANG.flatMap((c) => c.ds.map(([h]) => h.split("#")[0]!)).filter((h) => banAnh(h));
+    for (const h of new Set(viCoEn)) expect(DUONG_CHAN_TRANG_EN, h).toContain(h);
+    const cot = cotChanTrangEn();
+    expect(cot).toHaveLength(4);
+    const hrefs = cot.flatMap((c) => c.ds.map(([h]) => h));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    for (const tru of ["/en/numerology", "/en/zi-wei-dou-shu", "/en/bazi", "/en/i-ching", "/en/feng-shui", "/en/face-reading", "/en/tarot", "/en/astrology", "/en/compatibility", "/en/chinese-metaphysics"]) expect(hrefs, tru).toContain(tru);
   });
 
   test("thanh mảng + Chữ dùng chung: mọi khoá có chữ tiếng Anh", () => {
@@ -115,7 +126,39 @@ test.describe("trên trình duyệt", () => {
     expect(await chuKhung(page)).not.toMatch(VIET);
   });
 
-  test("bản Việt giữ khung cũ: chữ Việt, không có nút đổi ngôn ngữ trong khung", async ({ page }) => {
+  test("LANG-1: cờ đổi ngôn ngữ ở cả hai bản — bản Việt sang đúng trang Anh tương đương, trang chưa có bản Anh về /en", async ({ page }) => {
+    await page.goto("/tarot");
+    const sang = page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]");
+    await expect(sang).toHaveAttribute("href", "/en/tarot");
+    await expect(sang.locator("svg")).toHaveCount(1);
+    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(1);
+    await expect(page.locator("[data-testid=chan-trang] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot");
+    await page.goto("/tarot/la-bai/chang-kho");
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot/cards/the-fool");   // hreflang của trang
+    await page.goto("/ky-mon");
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en");
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/en/tarot");
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeVisible();
+    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-en]")).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
+  test("LANG-1: trang chủ /en cùng bố cục trang chủ bản Việt (hình vòng số, ô vào, bảng so sánh, lưới mảng), link không rơi khỏi /en", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.getByTestId("hero").locator("svg").first()).toBeVisible();
+    await expect(page.getByTestId("hero-diem")).toContainText("No account needed");
+    await expect(page.getByTestId("khoi-doc-ghep")).toContainText("Your Year Ahead");
+    await expect(page.getByTestId("en-cach-lam")).toContainText("How a reading is built");
+    const ngoai = await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>("main a")].filter((a) => a.origin === location.origin).map((a) => a.pathname).filter((h) => !h.startsWith("/en")));
+    expect(ngoai).toEqual([]);
+    expect(await page.locator("main").innerText()).not.toMatch(VIET);
+    await page.goto("/");
+    await expect(page.getByTestId("en-cach-lam")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Bạn là");
+  });
+
+  test("bản Việt giữ khung cũ: chữ Việt, không có nút đổi sang tiếng Việt trong khung", async ({ page }) => {
     await page.goto("/tarot");
     await expect(page.getByRole("banner")).toContainText("Hiểu Bản Thân");
     await expect(page.getByRole("contentinfo")).toContainText("Bảo lưu mọi quyền");

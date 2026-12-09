@@ -17,7 +17,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
-import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { DoiNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
 import { CHU_KHUNG } from "@/lib/khung-en";
 import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
@@ -170,10 +170,9 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
           })}
         </nav>
         <div className="flex items-center gap-1.5">
-          {ngonNgu === "en" ? (
-            <NutDoiNgonNgu href={banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien} sang="vi"
-              className="rounded-full border border-line bg-surface-2/60 px-3 py-1.5 text-sm text-fg-muted hover:border-jade/50 hover:text-fg">{k.doi_ngon_ngu}</NutDoiNgonNgu>
-          ) : null}
+          {/* LANG-1: cờ VI | EN ở cả hai bản; đích = trang tương đương. */}
+          <DoiNgonNgu gon ngonNgu={ngonNgu}
+            href={ngonNgu === "en" ? (banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien) : banAnhAnToan(hien)} />
           <NutDoiChuDe en={ngonNgu === "en"} />
           <MenuDiDong muc={muc} />
         </div>

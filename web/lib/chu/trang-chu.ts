@@ -123,12 +123,12 @@ export const CHU_TRANG_CHU = {
   "so_sanh.nut": { nhom: B, nhan: "Nút dưới bảng (mở /than-so)", mac_dinh: "Xem con số của bạn", en: "Get my numbers", toi_da: 40 },
 
   "mang.nho": { nhom: M, nhan: "Dòng nhỏ trên tiêu đề mục", mac_dinh: "Khám phá sâu hơn", en: "Go deeper", toi_da: 60 },
-  "mang.lon": { nhom: M, nhan: "Tiêu đề mục", mac_dinh: "Tám bộ môn huyền học, một hồ sơ", en: "Six traditions, one profile", toi_da: 120 },
+  "mang.lon": { nhom: M, nhan: "Tiêu đề mục", mac_dinh: "Tám bộ môn huyền học, một hồ sơ", en: "Eight traditions, one profile", toi_da: 120 },
   "mang.mo_ta": { nhom: M, nhan: "Mô tả dưới tiêu đề", toi_da: 300,
     mac_dinh: "Sau thần số, bạn đi tiếp vào mảng mình tò mò — dùng luôn hồ sơ đã nhập. Tử vi, Bát tự cần thêm giờ sinh; xem tướng và Tarot thì không.",
     en: "After Numerology, step into any tradition you are curious about using the same saved profile. Zi Wei and BaZi use your birth time; Face Reading and Tarot do not." },
   // Lối đi tiếp dưới thẻ mảng: trang trụ không có thẻ riêng (chỉ tay, đội ngũ) + bảng giá. Chữ link = từ khoá trang đích (SEO-1).
-  "mang.lien_chi_tay": { nhom: M, nhan: "Link phụ 1 (mở /chi-tay)", mac_dinh: "Xem chỉ tay online", en: "Palmistry (Vietnamese edition)", toi_da: 40 },
+  "mang.lien_chi_tay": { nhom: M, nhan: "Link phụ 1 (mở /chi-tay)", mac_dinh: "Xem chỉ tay online", en: "Palmistry", toi_da: 40 },
   "mang.lien_doi_ngu": { nhom: M, nhan: "Link phụ 2 (mở /quan-ly-nhan-su)", mac_dinh: "Quản lý nhân sự theo ngũ hành", en: "Five-Element team map", toi_da: 40 },
   "mang.lien_goi_xem": { nhom: M, nhan: "Link phụ 3 (mở /goi-xem)", mac_dinh: "Các gói xem luận giải", en: "Reading plans", toi_da: 40 },
   "mang.xem_tat_ca": { nhom: M, nhan: "Link dưới các thẻ (mở /huyen-hoc)", mac_dinh: "Xem cả chín bộ môn và công cụ lịch, tuổi", en: "Explore all traditions, calendar & age tools", toi_da: 60 },
@@ -158,9 +158,13 @@ export const CHU_TRANG_CHU = {
     [`ghep.${k}_mo`, { nhom: G, nhan: `Thẻ ${ten} — mô tả`, mac_dinh: mo, en: moEn, toi_da: 100 }],
   ])),
 
-  "rieng_tu.dam": { nhom: R, nhan: "Phần in đậm", mac_dinh: "Riêng tư theo mặc định.", toi_da: 60 },
+  // Thẻ Numerology chỉ có ở lưới bản Anh (thế chỗ mảng chưa mở bản Anh); bản Việt đã có thần số ở đầu trang.
+  "mang.than_so_ten": { nhom: M, nhan: "Thẻ Thần số học (chỉ bản Anh) — tên", mac_dinh: "Thần số học", en: "Numerology", toi_da: 30 },
+  "mang.than_so_mo": { nhom: M, nhan: "Thẻ Thần số học (chỉ bản Anh) — mô tả", mac_dinh: "Bốn con số cốt lõi, năm cá nhân", en: "Four core numbers, your personal year", toi_da: 80 },
+  "rieng_tu.dam": { nhom: R, nhan: "Phần in đậm", mac_dinh: "Riêng tư theo mặc định.", en: "Private by default.", toi_da: 60 },
   "rieng_tu.chu": { nhom: R, nhan: "Phần còn lại (phải khớp Chính sách quyền riêng tư)", toi_da: 300,
-    mac_dinh: "Tên và ngày sinh lưu trên máy của bạn. Chỉ khi bạn bấm “Lưu vào tài khoản” thì hồ sơ mới được lưu trên máy chủ — và bạn xoá được bất cứ lúc nào." },
+    mac_dinh: "Tên và ngày sinh lưu trên máy của bạn. Chỉ khi bạn bấm “Lưu vào tài khoản” thì hồ sơ mới được lưu trên máy chủ — và bạn xoá được bất cứ lúc nào.",
+    en: "Your name and date of birth stay in your browser and are sent only to compute your reading. Readings are not stored with your identity." },
 } as const satisfies BangChu;
 
 /** ND-7 đợt 2 — hình trang chủ thay được bằng ảnh thư viện CMS (tab "Hình trên trang"). */

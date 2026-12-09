@@ -15,7 +15,7 @@ test("khung /en: lang=en, hreflang hai chiều, không chữ Việt trong nội 
   const vi = await (await request.get("/than-so")).text();
   expect(vi).toMatch(new RegExp(`hreflang="en" href="${ORIGIN_RE}\\/en\\/numerology"`, "i"));
   await page.goto("/en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Know yourself");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("your number");
   // Lúc trang tải dần, menu dự phòng (Suspense) và menu thật có thể cùng nằm trong DOM — chờ còn một menu rồi mới đọc.
   await expect(page.locator("header nav")).toHaveCount(1);
   expect(await page.locator("header nav").innerText()).not.toContain("Huyền học");

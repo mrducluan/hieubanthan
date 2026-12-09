@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 const QUERY_GIU = ["cach", "so"];
 
-export function NutDoiNgonNgu({ href, sang, children, className }: { href: string; sang: "vi" | "en"; children: React.ReactNode; className?: string }) {
+export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: "vi" | "en"; children: React.ReactNode; className?: string; tieuDe?: string }) {
   const [dich, setDich] = useState(href);
   const duong = usePathname();
   useEffect(() => {
@@ -22,5 +22,5 @@ export function NutDoiNgonNgu({ href, sang, children, className }: { href: strin
     setDich(d.split(/[?#]/)[0] + (q.size ? `?${q}` : "") + (/^#[\w-]{1,60}$/.test(location.hash) ? location.hash : ""));
   }, [href, sang, duong]);
   // <a> thường (không next/link): đổi ngôn ngữ là tải lại cả khung trang (html lang, khung, catalog đều đổi).
-  return <a href={dich} lang={sang} hrefLang={sang} className={className} data-testid={sang === "vi" ? "doi-tieng-viet" : "doi-tieng-anh"}>{children}</a>;
+  return <a href={dich} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={sang === "vi" ? "doi-tieng-viet" : "doi-tieng-anh"}>{children}</a>;
 }
