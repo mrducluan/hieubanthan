@@ -1,7 +1,7 @@
 // CHANG-3 — chữ cố định của khối "Việc sắp làm trong vài ngày" (components/co-van/SuVuTucThoi.tsx) ở /co-van và
-// /co-van-kinh-doanh. Chỉ bản Việt (hai trang chưa có bản Anh). Mã tình huống phải khớp danh sách engine nhận
-// (`TinhHuongSuVu` ở engine/app/co_van_api.py) — engine chưa có route trả danh sách nên nhãn + câu mẫu ở đây.
+// /co-van-kinh-doanh. Mã tình huống phải khớp danh sách engine nhận (`TinhHuongSuVu` ở engine/app/co_van_api.py).
 // Lời luận (giờ, hướng, quẻ, việc chuẩn bị) do engine trả. Thuật ngữ chỉ ở phần "Vì sao nói vậy".
+import type { NgonNgu } from "@/lib/duong-en";
 
 export const MA_TINH_HUONG_SU_VU = [
   "dam_phan_thuong_vu",
@@ -55,6 +55,51 @@ export const CHU_SU_VU = {
   mo_kinh_dich: "Mở trang Kinh Dịch đầy đủ",
   chuan_bi: "Việc chuẩn bị thực tế trước khi làm",
 };
+
+export const CHU_SU_VU_EN: typeof CHU_SU_VU = {
+  tinh_huong: {
+    dam_phan_thuong_vu: { ten: "Negotiation & partner meeting", goi_y: "What hour and pace fit our client pricing negotiation this week?" },
+    ky_ket_hop_dong: { ten: "Signing a contract", goi_y: "Before signing our lease agreement, what terms should we review and which hour fits best?" },
+    thu_hoi_cong_no: { ten: "Following up on invoices", goi_y: "When is the best window to follow up on an overdue client payment?" },
+    ra_mat_khai_truong: { ten: "Launch & opening", goi_y: "How does timing look for our upcoming product launch and opening hour?" },
+    hoa_giai_bat_dong: { ten: "Resolving a disagreement", goi_y: "Which calm window suits sitting down to clear up a misunderstanding with a partner?" },
+    cho_tin_ket_qua: { ten: "Waiting on a reply or approval", goi_y: "When is a good rhythm to check back on the proposal we submitted?" },
+  },
+  tab: "Near-term action (next few days)",
+  nho: "Upcoming action in the next few days · two separate lenses",
+  tieu_de: "When to act and what to prepare",
+  mo_ta: "Pick the upcoming situation. Lens 1 checks favorable hours and directions for the day; Lens 2 casts a six-line I Ching hexagram to read momentum and likely response windows. Both lenses stay separate — no combined score.",
+  chon_aria: "Select situation type",
+  o_cau: "Describe the specific action you are preparing for (3–500 characters)",
+  o_ngay: "Planned date (leave blank for today)",
+  tu_gieo: "I already tossed three physical coins and want to enter all 6 lines",
+  hao: "Toss #{n}",
+  hao_tu_duoi: "Enter from the first toss (bottom line) up to the sixth toss (top line).",
+  hao_7: "Solid line (2 tails, 1 head)",
+  hao_8: "Broken line (2 heads, 1 tail)",
+  hao_9: "Changing solid line (3 heads)",
+  hao_6: "Changing broken line (3 tails)",
+  nut: "Check timing & cast hexagram",
+  dang: "Checking…",
+  loi: "Could not load this reading right now — please try again in a moment.",
+  loi_mang: "Temporary connection error — please try again shortly.",
+  an_toan: "Safety note first",
+  ngay_xem: "Date checked: {ngay}",
+  gio: "{chi} hour ({khung})",
+  huong: "{phuong} direction",
+  vi_sao_gio: "{chi} hour: {cua} gate, {phuong} direction.",
+  mo_ky_mon: "Open full hour & direction chart",
+  que: "Hexagram {ten}",
+  que_bien: " → changes to {ten}",
+  que_tinh: " (no changing lines)",
+  dung_than: "Line representing this matter: {x}",
+  ung_ky: "Likely response window",
+  ung_ky_dong: "Nearest {chi} day ({ngay}, in about {n} days)",
+  mo_kinh_dich: "Open full I Ching reading",
+  chuan_bi: "Practical groundwork before you act",
+};
+
+export const chuSuVu = (nn: NgonNgu) => (nn === "en" ? CHU_SU_VU_EN : CHU_SU_VU);
 
 export function dienChu(s: string, bien: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k: string) => String(bien[k] ?? ""));

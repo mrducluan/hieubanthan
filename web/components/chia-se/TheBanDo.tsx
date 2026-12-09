@@ -1,19 +1,13 @@
 "use client";
-// CTA-1 — thẻ "Bản đồ 5 mảng" trên web: chòm sao năm điểm sáng (mỗi mảng một điểm có biểu tượng + nhãn), nền đêm sao, ánh
-// vàng. Khi hiện: năm điểm lần lượt bật, đường nối vẽ dần, số đường đời đếm lên. Tắt hết khi người dùng chọn giảm
-// chuyển động (hiện tĩnh, đủ chữ). Chỉ vẽ dữ liệu từ mã đã ký / engine — không tính gì.
+// CTA-1 — thẻ "Bản đồ 5 mảng" trên web: chòm sao năm điểm sáng (mỗi mảng một điểm có biểu tượng + nhãn), nền đêm sao, ánh vàng.
 import { useEffect, useLayoutEffect, useState } from "react";
 import { animate, motion, useReducedMotion } from "motion/react";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { EASE } from "@/lib/chuyen-dong";
 import { DIEM_BAN_DO, NOI_BAN_DO, type ManhBanDo } from "@/lib/the-ban-do";
 import { cn } from "@/lib/utils";
 
-// Toạ độ % tâm điểm sáng trong khung (dọc trên điện thoại, ngang từ sm) — cùng hình chòm sao với ảnh chia sẻ
-// (DIEM_BAN_DO), dồn lên trên để chữ dưới mỗi điểm không tràn khung.
 const PT = DIEM_BAN_DO.map(([x, y]) => [16 + (x - 200) * (68 / 600), 7 + ((y - 150) / 370) * 56] as const);
-
-// Trang nhận thẻ render ở máy chủ: máy chủ không biết "giảm chuyển động" → mọi giá trị render ban đầu phải giống nhau ở
-// hai phía (số đã đủ, motion cùng `initial`); chỉ thời lượng chuyển động đổi theo lựa chọn của người dùng.
 const useTruocVe = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function useDemSo(den: number | null, giam: boolean, tre: number) {
@@ -28,7 +22,6 @@ function useDemSo(den: number | null, giam: boolean, tre: number) {
   return n;
 }
 
-/** Biểu tượng nhỏ trong điểm sáng (SVG 24×24, nét vàng). */
 export function BieuTuongManh({ ma, className }: { ma: ManhBanDo["ma"]; className?: string }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
@@ -46,6 +39,8 @@ export function BieuTuongManh({ ma, className }: { ma: ManhBanDo["ma"]; classNam
 export function TheBanDo({ tieuDe, manh, loiMoi, className, testId = "the-ban-do" }: {
   tieuDe: string; manh: ManhBanDo[]; loiMoi?: string; className?: string; testId?: string;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const giam = Boolean(useReducedMotion());
   const soDD = manh[0] && /^\d+$/.test(manh[0].gia_tri) ? Number(manh[0].gia_tri) : null;
   const dem = useDemSo(soDD, giam, 0.35);
@@ -56,7 +51,7 @@ export function TheBanDo({ tieuDe, manh, loiMoi, className, testId = "the-ban-do
   return (
     <figure className={cn("bau-troi overflow-hidden px-2 py-4 sm:p-6", className)} data-testid={testId}>
       <figcaption className="text-center">
-        <p className="eyebrow text-gold">hieuban.com · bản đồ 5 mảng</p>
+        <p className="eyebrow text-gold">{en ? "hieuban.com · 5-lens map" : "hieuban.com · bản đồ 5 mảng"}</p>
         <p className="mt-1 font-serif text-2xl leading-tight sm:text-3xl">{tieuDe}</p>
       </figcaption>
       <div className="relative mx-auto mt-2 aspect-[4/5] w-full max-w-xl sm:aspect-[16/9]">

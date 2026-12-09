@@ -45,7 +45,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const b = randomInt(3);
   try {
     const the = {
-      t: ten_hien_thi, s: x.duong_doi.so, k: cat(x.duong_doi.tu_khoa, 60), n: cat(x.nhat_chu.nhan, 16),
+      t: ten_hien_thi, s: x.duong_doi.so, k: cat(x.duong_doi.tu_khoa, 60), n: cat(x.nhat_chu.nhan, 40),
       h: cat(x.nhat_chu.hinh_tuong, 40), m: cat(x.sao_menh?.nhan, 30), c: cat(x.cung_phi?.quai, 8), g: cat(x.cung_phi?.huong, 12),
       q: cat(x.que_ngay.ten, 16), o: x.doan.lua_chon, b, r: x.sao_menh?.cung?.mot_trong ?? 0,
     };

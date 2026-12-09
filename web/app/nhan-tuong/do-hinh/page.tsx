@@ -1,7 +1,9 @@
 // Mục lục "Đồ hình sách xưa" (Nhân tướng): các bản khắc gỗ Thần Tướng Toàn Biên có lớp phủ chú giải tiếng Việt.
 // Engine trả danh mục (tầng KB); web chỉ hiển thị. Lỗi engine → 5xx (không dựng trang rỗng).
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "@/components/khung/Lien";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { DuongDan } from "@/components/khung/DuongDan";
@@ -18,10 +20,12 @@ const MAC = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
+  if ((await ngonNguMayChu()).ngonNgu === "en") return {};
   return apDungSeo(metaTrang({ ...MAC, duong: DUONG_DO_HINH }), await layNoiDungTrang(DUONG_DO_HINH));
 }
 
 export default async function Page() {
+  if ((await ngonNguMayChu()).ngonNgu === "en") notFound();
   const [d, nd] = await Promise.all([danhMucDoHinh(), layNoiDungTrang(DUONG_DO_HINH)]);
   const h1 = nd.dau.h1 ?? "Đồ hình nhân tướng trong sách xưa";
   const dd = duongDanCum({ ten: "Đồ hình sách xưa", duong: DUONG_DO_HINH });

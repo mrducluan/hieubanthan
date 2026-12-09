@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/khung/Lien";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { DuongDan } from "@/components/khung/DuongDan";
@@ -17,6 +18,7 @@ import { anhDoHinh, layDoHinh, DUONG_DO_HINH } from "@/lib/do-hinh";
 type P = { params: Promise<{ ma: string }> };
 
 async function metaGoc(p: P): Promise<Metadata> {
+  if ((await ngonNguMayChu()).ngonNgu === "en") return {};
   const dh = await layDoHinh((await p.params).ma);
   if (!dh) return {};
   return metaTrang({ tieuDe: `${dh.ten} — đồ hình nhân tướng`, moTa: catMoTa(dh.mo_ta), duong: dh.duong });
@@ -24,6 +26,7 @@ async function metaGoc(p: P): Promise<Metadata> {
 export const generateMetadata = async (...a: Parameters<typeof metaGoc>) => voiAnhChiaSe(await metaGoc(...a));
 
 export default async function Page(p: P) {
+  if ((await ngonNguMayChu()).ngonNgu === "en") notFound();
   const dh = await layDoHinh((await p.params).ma);
   if (!dh) notFound();
   const nd = await layNoiDungTrang(dh.duong, { ten: dh.ten });

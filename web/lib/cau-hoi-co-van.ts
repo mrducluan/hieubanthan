@@ -14,6 +14,15 @@ export const CAU_QUYET_DINH: readonly string[] = [
   "Năm sau tôi có nên kết hôn không?",
 ];
 
+export const CAU_QUYET_DINH_EN: readonly string[] = [
+  "Should I open a retail shop next year?",
+  "Should I open a cafe early next year?",
+  "Should I leave my job to work for myself next year?",
+  "Should I buy a home late next year?",
+  "Should I pool capital with a friend to start a business?",
+  "Should I get married next year?",
+];
+
 const chuanHoa = (c: string) => c.replace(/\s+/g, " ").trim().slice(0, DO_DAI_CAU);
 type Kho = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const kho = (): Kho | null => { try { return globalThis.sessionStorage ?? null; } catch { return null; } };
@@ -38,7 +47,11 @@ export function layCauChoCoVan(k: Kho | null = kho()): string | null {
 /** Câu từ ?cau= — chỉ nhận câu thuộc danh mục cố định (không điền chữ lạ từ URL do người khác dựng). */
 export function cauTuUrl(v: string | null): string | null {
   const c = v ? chuanHoa(v) : "";
-  return CAU_QUYET_DINH.includes(c) ? c : null;
+  return CAU_QUYET_DINH.includes(c) || CAU_QUYET_DINH_EN.includes(c) ? c : null;
 }
 
-export const duongCoVan = (cauCoDinh?: string) => (cauCoDinh && CAU_QUYET_DINH.includes(cauCoDinh) ? `/co-van?cau=${encodeURIComponent(cauCoDinh)}` : "/co-van");
+export const duongCoVan = (cauCoDinh?: string, en = false) => {
+  const goc = en ? "/en/advisor" : "/co-van";
+  const hopLe = cauCoDinh && (CAU_QUYET_DINH.includes(cauCoDinh) || CAU_QUYET_DINH_EN.includes(cauCoDinh));
+  return hopLe ? `${goc}?cau=${encodeURIComponent(cauCoDinh)}` : goc;
+};

@@ -6,6 +6,7 @@ import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import { COOKIE_PHAM_VI, maXemTruoc, soKhop, taoPhamVi } from "@/lib/cms";
+import { duongTheo } from "@/lib/duong-en";
 import { duongHopLe } from "@/lib/noi-dung-trang";
 import { khopMauCum, MAU_CUM, mucSoTrang, viDuMau } from "@/lib/so-trang";
 
@@ -27,6 +28,7 @@ export async function GET(req: Request) {
   const het = Number(u.searchParams.get("het"));
   const bay = Math.floor(Date.now() / 1000);
   if (!Number.isInteger(het) || het < bay || het > bay + HAN_TOI_DA) return sai();
+  const nn = u.searchParams.get("ngon_ngu") === "en" ? "en" : "vi";
   const duong = u.searchParams.get("duong");
   if (duong !== null) {
     // Chỉ URL có trong sổ trang / thuộc một mẫu cụm, hoặc chính một mẫu cụm — không mở chuyển hướng tuỳ ý.
@@ -35,10 +37,10 @@ export async function GET(req: Request) {
     if (!den || !soKhop(ma, maXemTruoc(`trang:${duong}`, het))) return sai();
     if (!mau && !mucSoTrang(den) && !khopMauCum(den)) return sai();
     if (!(await bat(`trang:${den}`, het))) return sai();
-    redirect(den);
+    redirect(nn === "en" ? duongTheo("en", den) : den);
   }
   const slug = u.searchParams.get("slug") ?? "";
   if (!/^[a-z0-9-]{1,120}$/.test(slug) || !soKhop(ma, maXemTruoc(slug, het))) return sai();
   if (!(await bat(`bai:${slug}`, het))) return sai();
-  redirect(`/blog/${slug}`);
+  redirect(nn === "en" ? `/en/blog/${slug}` : `/blog/${slug}`);
 }

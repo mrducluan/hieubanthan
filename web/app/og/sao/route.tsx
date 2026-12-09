@@ -1,27 +1,35 @@
-// GET /og/sao?ma=…[&khung=doc] — CHANG-4: ảnh thẻ "Bản đồ sao của tôi". Concept: vòng hoàng đạo 12 cung giữa trời đêm, ba
-// điểm sáng — Mặt Trời (vàng), Mặt Trăng (bạc tím), cung Mọc (ngọc). 1200×630 (xem trước link) · 1080×1350 (tải về).
-// Dữ liệu CHỈ từ mã đã ký (docMaSao): tên hiển thị + ba cung — không ngày giờ, nơi sinh.
+// GET /og/sao?ma=…[&khung=doc][&lang=en] — CHANG-4: ảnh thẻ "Bản đồ sao của tôi".
 import { ImageResponse } from "next/og";
 import { docMaSao, tuTuMa } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { VongHoangDao, type DiemSao } from "@/lib/og-sao";
 import { GOC_QR, urlQr } from "@/lib/the-chia-se";
 import { tenTheSao } from "@/lib/the-sao";
+import { CUNG_HOANG_DAO_EN, tenTheSaoEn } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaSao(ma);
   const doc = khungTuThamSo(url.searchParams.get("khung")) === "doc";
   const { width: W, height: H } = CO_ANH[doc ? "doc" : "ngang"];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("st", ma) : null;
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/sao/${ma}?tu=${tu}`, `${GOC_QR}/chiem-tinh?tu=${tu}`) : `${GOC_QR}/chiem-tinh`;
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/sao/${ma}?tu=${tu}`, `${GOC_QR}/en/astrology?tu=${tu}`) : `${GOC_QR}/en/astrology`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/sao/${ma}?tu=${tu}`, `${GOC_QR}/chiem-tinh?tu=${tu}`) : `${GOC_QR}/chiem-tinh`);
   const sao = saoRai(bam(ma || "sao"), doc ? 110 : 70, W, H);
-  const dong: [string, string, string | null][] = [
-    ["Mặt Trời", MAU.vang, nd?.s[1] ?? null], ["Mặt Trăng", MAU.trang, nd?.m?.[1] ?? null], ["Cung Mọc", MAU.ngoc, nd?.a?.[1] ?? null],
+  const sun = nd ? (en ? (CUNG_HOANG_DAO_EN[nd.s[0]] ?? nd.s[1]) : nd.s[1]) : null;
+  const moon = nd?.m ? (en ? (CUNG_HOANG_DAO_EN[nd.m[0]] ?? nd.m[1]) : nd.m[1]) : null;
+  const rising = nd?.a ? (en ? (CUNG_HOANG_DAO_EN[nd.a[0]] ?? nd.a[1]) : nd.a[1]) : null;
+  const dong: [string, string, string | null, boolean][] = en ? [
+    ["Sun", MAU.vang, sun, false], ["Moon", MAU.trang, moon, false], ["Rising", MAU.ngoc, rising, true],
+  ] : [
+    ["Mặt Trời", MAU.vang, sun, false], ["Mặt Trăng", MAU.trang, moon, false], ["Cung Mọc", MAU.ngoc, rising, true],
   ];
   const ds: DiemSao[] = nd ? [
     { cung: nd.s[0], mau: MAU.vang, ban_kinh: doc ? 16 : 12 },
@@ -41,25 +49,31 @@ export async function GET(req: Request) {
           {VongHoangDao({ cx, cy, r, ds })}
         </svg>
         <div style={{ ...tuyetDoi(doc ? 70 : 70, doc ? 0 : 580, doc ? W : 560), flexDirection: "column", alignItems: doc ? "center" : "flex-start", textAlign: doc ? "center" : "left" }}>
-          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>Chiêm tinh · bản đồ sao</div>
-          <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 64 : 46, marginTop: 8, lineHeight: 1.1 }}>{nd ? tenTheSao(nd.t) : "Bản đồ sao của bạn"}</div>
+          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
+            {en ? "Astrology · Birth chart" : "Chiêm tinh · bản đồ sao"}
+          </div>
+          <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 64 : 46, marginTop: 8, lineHeight: 1.1 }}>
+            {en ? (nd ? tenTheSaoEn(nd.t) : "Your birth chart") : (nd ? tenTheSao(nd.t) : "Bản đồ sao của bạn")}
+          </div>
         </div>
         <div style={{ ...tuyetDoi(doc ? 900 : 230, doc ? 140 : 580, doc ? W - 280 : 560), flexDirection: "column" }}>
-          {dong.map(([nhan, mau, ten]) => (
+          {dong.map(([nhan, mau, ten, laMoc]) => (
             <div key={nhan} style={{ display: "flex", alignItems: "center", marginBottom: doc ? 16 : 12 }}>
               <div style={{ display: "flex", width: doc ? 22 : 16, height: doc ? 22 : 16, borderRadius: 99, background: mau, marginRight: 14 }} />
               <div style={{ display: "flex", fontSize: doc ? 32 : 24, color: MAU.mo2, width: doc ? 220 : 170 }}>{nhan}</div>
-              <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 40 : 30, color: ten ? MAU.chu : MAU.mo }}>{ten ?? (nhan === "Cung Mọc" ? "cần giờ sinh" : "chưa chắc")}</div>
+              <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 40 : 30, color: ten ? MAU.chu : MAU.mo }}>
+                {ten ?? (laMoc ? (en ? "needs birth time" : "cần giờ sinh") : (en ? "uncertain" : "chưa chắc"))}
+              </div>
             </div>
           ))}
         </div>
         {doc ? (
           <div style={{ ...tuyetDoi(1110, 0, W), flexDirection: "column", alignItems: "center" }}>
-            <ChanQr url={qr} canh={150} loiMoi="Quét để xem bản đồ sao của bạn — không cần tài khoản" doc />
+            <ChanQr url={qr} canh={150} loiMoi={en ? "Scan to see your birth chart — no account needed" : "Quét để xem bản đồ sao của bạn — không cần tài khoản"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ ...tuyetDoi(H - 136 - 40, W - 136 - 48 - 300, 136 + 300), justifyContent: "flex-end", alignItems: "flex-end" }}>
-            <ChanQr url={qr} canh={136} loiMoi="Quét để xem bản đồ sao của bạn" />
+            <ChanQr url={qr} canh={136} loiMoi={en ? "Scan to see your birth chart" : "Quét để xem bản đồ sao của bạn"} lang={lang} />
           </div>
         )}
       </div>

@@ -1,16 +1,14 @@
-// GET /og/hai?ma=…[&khung=doc] — TCS-1: ảnh thẻ "Điểm hai người" (Xem lá số 2 người).
-// Concept: vòng điểm ở giữa + hai chòm sao hai bên nối vào nhau. 1200×630 (xem trước link) · 1080×1350 (tải về / story).
-// Dữ liệu CHỈ từ mã đã ký (lib/ma-moi.ts docMaHai): tên hiển thị, quan hệ, điểm, mức, ≤ 3 tiêu chí — không ngày sinh.
+// GET /og/hai?ma=…[&khung=doc][&lang=en] — TCS-1: ảnh thẻ "Điểm hai người".
 import { ImageResponse } from "next/og";
 import { docMaHai, tuTuMa, type NoiDungMaHai } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import {
   GOC_QR, MAU_MUC_HAI, NHAN_MUC_HAI, TEN_QUAN_HE_HAI, TEN_TIEU_CHI_HAI, tenHai, urlQr,
 } from "@/lib/the-chia-se";
+import { NHAN_MUC_HAI_EN, TEN_QUAN_HE_HAI_EN, TEN_TIEU_CHI_HAI_EN, tenHaiEn } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 
-// Hai chòm sao (toạ độ tương đối trong ô 260×200), chòm phải là ảnh guong — điểm 0 là sao nối vào vòng điểm.
 const CHOM: [number, number][] = [[250, 100], [180, 60], [120, 95], [60, 40], [40, 140], [130, 170]];
 const NOI: [number, number][] = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 0]];
 
@@ -40,14 +38,15 @@ function VongDiem({ cx, cy, r, diem, mau, day }: { cx: number; cy: number; r: nu
   );
 }
 
-function TieuChi({ nd, rong, co }: { nd: NoiDungMaHai; rong: number; co: number }) {
+function TieuChi({ nd, rong, co, en }: { nd: NoiDungMaHai; rong: number; co: number; en: boolean }) {
   const mau = MAU_MUC_HAI[nd.m] ?? MAU.vang;
+  const ten = en ? TEN_TIEU_CHI_HAI_EN : TEN_TIEU_CHI_HAI;
   return (
     <div style={{ display: "flex", gap: Math.round(co * 1.4) }}>
       {nd.c.map(([ma, pt]) => (
         <div key={ma} style={{ display: "flex", flexDirection: "column", width: rong }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: co, color: MAU.mo2 }}>
-            <span>{TEN_TIEU_CHI_HAI[ma]}</span><span style={{ color: MAU.chu, marginLeft: 8 }}>{pt}%</span>
+            <span>{ten[ma] ?? ma}</span><span style={{ color: MAU.chu, marginLeft: 8 }}>{pt}%</span>
           </div>
           <div style={{ display: "flex", height: Math.round(co * 0.45), borderRadius: 99, background: "rgba(255,255,255,0.09)", marginTop: 8 }}>
             <div style={{ display: "flex", width: `${Math.max(pt, 3)}%`, height: "100%", borderRadius: 99, background: mau }} />
@@ -60,6 +59,8 @@ function TieuChi({ nd, rong, co }: { nd: NoiDungMaHai; rong: number; co: number 
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaHai(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -67,12 +68,13 @@ export async function GET(req: Request) {
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("hp", ma) : null;
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/hai/${ma}?tu=${tu}`, `${GOC_QR}/tu-vi?tu=${tu}#hop-tham`) : `${GOC_QR}/tu-vi#hop-tham`;
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/hai/${ma}?tu=${tu}`, `${GOC_QR}/en/zi-wei-dou-shu?tu=${tu}#hop-tham`) : `${GOC_QR}/en/zi-wei-dou-shu#hop-tham`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/hai/${ma}?tu=${tu}`, `${GOC_QR}/tu-vi?tu=${tu}#hop-tham`) : `${GOC_QR}/tu-vi#hop-tham`);
   const mau = nd ? MAU_MUC_HAI[nd.m] ?? MAU.vang : MAU.vang;
-  const [a, b] = nd ? tenHai(nd.a, nd.q) : ["Bạn", "Người ấy"];
+  const [a, b] = nd ? (en ? tenHaiEn(nd.a, nd.q) : tenHai(nd.a, nd.q)) : (en ? ["You", "Someone special"] : ["Bạn", "Người ấy"]);
   const sao = saoRai(bam(ma || "hai"), doc ? 90 : 70, W, H);
 
-  // Bố cục (toạ độ tuyệt đối — satori không hỗ trợ fragment / bottom đáng tin): vòng điểm giữa, hai chòm sao hai bên.
   const L = doc
     ? { R: 165, cy: 560, day: 24, chomY: 150, chomX: 70, ten: 46, so: 150, muc: 54, mucY: 790, tcY: 890, tcRong: 290, tcCo: 28, qr: 200 }
     : { R: 112, cy: 250, day: 18, chomY: 120, chomX: 60, ten: 36, so: 96, muc: 38, mucY: 392, tcY: 476, tcRong: 196, tcCo: 19, qr: 132 };
@@ -84,6 +86,9 @@ export async function GET(req: Request) {
   const noiPhai = [chomPhai.x + 10, chomPhai.y + 100] as const;
   const tuyetDoi = (top: number, left: number, width: number) => ({ display: "flex", position: "absolute" as const, top, left, width });
 
+  const qh = nd ? (en ? (TEN_QUAN_HE_HAI_EN[nd.q] ?? nd.q) : TEN_QUAN_HE_HAI[nd.q]) : "";
+  const nhanMuc = nd ? (en ? (NHAN_MUC_HAI_EN[nd.m] ?? nd.m) : NHAN_MUC_HAI[nd.m]) : (en ? "Where do two charts align and differ?" : "Hai người hoà ở đâu, khác ở đâu?");
+
   return new ImageResponse(
     (
       <div style={{
@@ -94,46 +99,43 @@ export async function GET(req: Request) {
           {sao.map(([x, y, r, o], i) => <circle key={i} cx={x} cy={y} r={r} fill={MAU.chu} fillOpacity={o} />)}
           {ChomSao({ x: chomTrai.x, y: chomTrai.y, guong: false, tl: 1, mau: MAU.trang })}
           {ChomSao({ x: chomPhai.x, y: chomPhai.y, guong: true, tl: 1, mau: MAU.trang })}
-          {/* hai sợi nối từ hai chòm vào vòng điểm */}
           <path d={`M${noiTrai[0]} ${noiTrai[1]} Q ${(noiTrai[0] + cx - R) / 2} ${(noiTrai[1] + cy) / 2 + 40} ${cx - R - day} ${cy}`} fill="none" stroke={MAU.vang} strokeOpacity="0.6" strokeWidth="2" strokeDasharray="2 8" />
           <path d={`M${noiPhai[0]} ${noiPhai[1]} Q ${(noiPhai[0] + cx + R) / 2} ${(noiPhai[1] + cy) / 2 + 40} ${cx + R + day} ${cy}`} fill="none" stroke={MAU.vang} strokeOpacity="0.6" strokeWidth="2" strokeDasharray="2 8" />
           {VongDiem({ cx, cy, r: R, diem: nd?.p ?? 0, mau, day })}
         </svg>
 
         <div style={{ ...tuyetDoi(doc ? 64 : 30, 0, W), justifyContent: "center", fontSize: doc ? 28 : 21, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
-          {nd ? `Xem lá số 2 người · ${TEN_QUAN_HE_HAI[nd.q]}` : "Xem lá số 2 người"}
+          {en ? (nd ? `Two-chart comparison · ${qh}` : "Two-chart comparison") : (nd ? `Xem lá số 2 người · ${qh}` : "Xem lá số 2 người")}
         </div>
 
-        {/* Tên hai người dưới hai chòm sao */}
         <div style={{ ...tuyetDoi(chomTrai.y + 196, chomTrai.x - 20, 300), justifyContent: "center", fontFamily: "Serif", fontSize: L.ten }}>{a}</div>
         <div style={{ ...tuyetDoi(chomPhai.y + 196, chomPhai.x - 20, 300), justifyContent: "center", fontFamily: "Serif", fontSize: L.ten }}>{b}</div>
 
-        {/* Số điểm giữa vòng */}
         <div style={{ ...tuyetDoi(cy - L.so * 0.72, cx - 160, 320), flexDirection: "column", alignItems: "center" }}>
           <div style={{ display: "flex", fontFamily: "Serif", fontSize: L.so, lineHeight: 1, color: nd ? MAU.chu : MAU.vang }}>{nd ? String(nd.p) : "?"}</div>
-          <div style={{ display: "flex", fontSize: Math.round(L.so * 0.2), color: MAU.mo, marginTop: 4 }}>{nd ? "/ 100" : "điểm hai người"}</div>
+          <div style={{ display: "flex", fontSize: Math.round(L.so * 0.2), color: MAU.mo, marginTop: 4 }}>{nd ? "/ 100" : (en ? "two-chart score" : "điểm hai người")}</div>
         </div>
 
         <div style={{ ...tuyetDoi(L.mucY, 0, W), justifyContent: "center", fontFamily: "Serif", fontSize: L.muc, color: mau }}>
-          {nd ? NHAN_MUC_HAI[nd.m] : "Hai người hoà ở đâu, khác ở đâu?"}
+          {nhanMuc}
         </div>
 
         {doc ? (
           <div style={{ ...tuyetDoi(L.tcY, 0, W), flexDirection: "column", alignItems: "center" }}>
-            {nd && <TieuChi nd={nd} rong={L.tcRong} co={L.tcCo} />}
+            {nd && <TieuChi nd={nd} rong={L.tcRong} co={L.tcCo} en={en} />}
             <div style={{ display: "flex", marginTop: nd ? 70 : 150 }}>
-              <ChanQr url={qr} canh={L.qr} loiMoi="Quét để xem điểm của bạn với người ấy" doc />
+              <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to compare your two charts" : "Quét để xem điểm của bạn với người ấy"} doc lang={lang} />
             </div>
           </div>
         ) : (
           <div style={{ ...tuyetDoi(L.tcY, 56, W - 112), justifyContent: "space-between", alignItems: "flex-end" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              {nd && <TieuChi nd={nd} rong={L.tcRong} co={L.tcCo} />}
+              {nd && <TieuChi nd={nd} rong={L.tcRong} co={L.tcCo} en={en} />}
               <div style={{ display: "flex", fontSize: 16, color: MAU.mo, marginTop: 22 }}>
-                Điểm tham khảo theo sách cổ — mối quan hệ do hai người vun đắp
+                {en ? "Reference score from classical texts — relationships grow through care" : "Điểm tham khảo theo sách cổ — mối quan hệ do hai người vun đắp"}
               </div>
             </div>
-            <ChanQr url={qr} canh={L.qr} loiMoi="Quét để xem của bạn" />
+            <ChanQr url={qr} canh={L.qr} loiMoi={en ? "Scan to check yours" : "Quét để xem của bạn"} lang={lang} />
           </div>
         )}
       </div>

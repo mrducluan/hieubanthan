@@ -2,7 +2,7 @@
 // cms/src/globals/MenuDauTrang.ts — e2e/so-lieu-ngoai.spec.ts kiểm hai bản khớp nhau.
 export type BieuTuong = "lap_lanh" | "trai_tim" | "la_ban" | "sach" | "bao" | "sao" | "lich" | "nguoi";
 export type MenuCon = { href: string; ten: string; mo_ta?: string };
-export type MucMenu = { href: string; ten: string; bieu_tuong: BieuTuong; di_dong: boolean; con: MenuCon[] };
+export type MucMenu = { href: string; ten: string; ten_di_dong?: string; bieu_tuong: BieuTuong; di_dong: boolean; con: MenuCon[] };
 
 export const MENU_DAU_TRANG: MucMenu[] = [
   { href: "/ban-than", ten: "Bản thân", bieu_tuong: "lap_lanh", di_dong: true, con: [

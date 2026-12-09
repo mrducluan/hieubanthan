@@ -297,7 +297,7 @@ export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiY
             ) : (
               <motion.div key={t.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="-mt-2" data-testid="cau-tra-loi">
                 <CauTraLoi t={t} cauHoi={cauTruoc(t.id)} moDun={moDun} dang={dang} daHoi={daHoi.map((h) => h.van ?? "")} hoi={(c) => void hoi(c)} maMoi={maMoi} />
-                {!hd.en && t.id === idTraLoiCuoi && !t.loi && cauTruoc(t.id) && <GoiYCoVan cau={cauTruoc(t.id)!} moDun={moDun} />}
+                {t.id === idTraLoiCuoi && !t.loi && cauTruoc(t.id) && <GoiYCoVan cau={cauTruoc(t.id)!} moDun={moDun} />}
               </motion.div>
             ),
           )}

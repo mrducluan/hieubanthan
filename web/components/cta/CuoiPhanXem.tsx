@@ -18,6 +18,7 @@ import { giaVnd } from "@/lib/loi-sao";
 import { chiSoNgay, GoiYCheo, LUAN_GIAI_CUA_TRANG, TIEU_DE_KHOI, yeuCauGoiY, type MangTrang, type TheGoiY } from "@/lib/goi-y-cheo";
 import { useHoSo } from "@/lib/hoso";
 import { useQuyUocDD } from "@/lib/quy-uoc-dd";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
 
 const SO_THE = 3;
@@ -118,6 +119,7 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt }: { tu: MangTrang; thu: boolean;
 }
 
 export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
+  const en = useNgonNgu().ngonNgu === "en";
   const hs = useHoSo();
   const quyUoc = useQuyUocDD();
   const giam = Boolean(useReducedMotion());
@@ -126,7 +128,7 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
   const [moThe, setMoThe] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
-  const khoa = hs === undefined ? null : JSON.stringify(yeuCauGoiY(mang, hs, quyUoc));
+  const khoa = en || hs === undefined ? null : JSON.stringify(yeuCauGoiY(mang, hs, quyUoc));
   useEffect(() => {
     if (khoa === null) return;
     let huy = false;
@@ -154,7 +156,7 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
     return () => io.disconnect();
   }, [d, mang, tieu.ma]);
 
-  if (!d) return null;
+  if (en || !d) return null;
   const the = d.the.slice(0, SO_THE);
   return (
     <section ref={ref} aria-labelledby={`doc-tiep-${mang}`} className="mt-12 space-y-5" data-nosnippet="" data-testid="cuoi-phan-xem" data-tu={mang}>

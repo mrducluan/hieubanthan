@@ -12,6 +12,9 @@ import { TheHoiVien } from "@/components/tai-khoan/TheHoiVien";
 import { BatNhacPush } from "@/components/khung/BatNhacPush";
 import { TomTatHuyHieu } from "@/components/khung/HuyHieu";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_TAI_KHOAN } from "@/lib/chu/tai-khoan";
 import { coTaiKhoan } from "@/lib/supabase/trinh-duyet";
 import { coGoogle } from "@/lib/dong-y";
 import type { DichVuMo } from "@/lib/thanh-toan/dich-vu";
@@ -23,8 +26,12 @@ import { laEmailZalo } from "@/lib/zalo-email";
 
 type HoSoTK = Awaited<ReturnType<typeof hoSoTaiKhoan>>;
 
-const moTa = (h: Pick<HoSo, "ho_ten" | "ngay" | "thang" | "nam" | "gio" | "do_tin_gio">) =>
-  `${h.ho_ten} · ${String(h.ngay).padStart(2, "0")}/${String(h.thang).padStart(2, "0")}/${h.nam}${h.do_tin_gio === "unknown" ? " · không rõ giờ" : h.gio ? ` · ${h.gio}` : ""}`;
+function moTa(h: Pick<HoSo, "ho_ten" | "ngay" | "thang" | "nam" | "gio" | "do_tin_gio">, en: boolean, khongRoGio: string) {
+  const d = String(h.ngay).padStart(2, "0");
+  const m = String(h.thang).padStart(2, "0");
+  const ngay = en ? `${m}/${d}/${h.nam}` : `${d}/${m}/${h.nam}`;
+  return `${h.ho_ten} · ${ngay}${h.do_tin_gio === "unknown" ? ` · ${khongRoGio}` : h.gio ? ` · ${h.gio}` : ""}`;
+}
 
 function giongNhau(a: HoSo, b: NonNullable<HoSoTK>): boolean {
   return a.ho_ten === b.ho_ten && a.ngay === b.ngay && a.thang === b.thang && a.nam === b.nam &&
@@ -41,6 +48,11 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
   /** Rà UX mục 17: dịch vụ trả tiền đang MỞ thật (máy chủ đọc công tắc + cổng). Tắt → không có lối vào nào. */
   dichVu?: DichVuMo;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
+  const c = taoChu(CHU_TAI_KHOAN, null, ngonNgu);
+
   const hoSo = useHoSo();
   const user = useNguoiDung();
   const [tk, setTk] = useState<HoSoTK | undefined>(undefined);
@@ -65,8 +77,9 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
       mayTrongLucMo.current = false;
       const { cap_nhat_luc: _bo, ...h } = tk;
       luuHoSo(h);
-      setBao({ loai: "ok", noi: "Đã tải hồ sơ từ tài khoản về máy này." });
+      setBao({ loai: "ok", noi: c("tk.da_tai_ve_may") });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hoSo, tk]);
 
   async function lam(viec: () => Promise<string | void>, thanhCong: string) {
@@ -77,71 +90,76 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
 
   if (hoSo === undefined) return <KhungTai />;
 
+  const khongRoGio = c("tk.khong_ro_gio");
+  const camKetRiengTu = [
+    c("tk.rt_1", { cookie: coGoogle() ? c("tk.rt_cookie") : "" }),
+    c("tk.rt_2"),
+    c("tk.rt_3"),
+    c("tk.rt_4"),
+    c("tk.rt_5"),
+  ];
+
   return (
     <div className="mx-auto max-w-2xl space-y-10">
       <header>
-        <p className="eyebrow">Tài khoản</p>
-        <h1 className="mt-2 text-4xl">Hồ sơ & quyền riêng tư</h1>
+        <p className="eyebrow">{c("tk.eyebrow")}</p>
+        <h1 className="mt-2 text-4xl">{c("tk.h1")}</h1>
       </header>
 
       <section aria-labelledby="tren-may">
-        <TieuDeMuc id="tren-may" nho="Trên máy này" lon={hoSo ? "Hồ sơ đang dùng" : "Chưa có hồ sơ"} />
+        <TieuDeMuc id="tren-may" nho={c("tk.tren_may")} lon={hoSo ? c("tk.ho_so_dang_dung") : c("tk.chua_co_ho_so")} />
         <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Smartphone className="size-6 shrink-0 text-jade" aria-hidden />
-          <p className="flex-1 text-fg" data-testid="ho-so-may">{hoSo ? moTa(hoSo) : "Tạo hồ sơ để xem con số và dùng mọi mảng."}</p>
+          <p className="flex-1 text-fg" data-testid="ho-so-may">{hoSo ? moTa(hoSo, en, khongRoGio) : c("tk.tao_ho_so_mo")}</p>
           {hoSo ? (
             <div className="flex gap-2">
-              <Button variant="secondary" size="sm" onClick={() => setSuaMo(true)}><Pencil aria-hidden /> Sửa</Button>
-              <Button variant="ghost" size="sm" onClick={() => setXacNhanXoa("may")}><Trash2 aria-hidden /> Xoá khỏi máy</Button>
+              <Button variant="secondary" size="sm" onClick={() => setSuaMo(true)}><Pencil aria-hidden /> {c("tk.sua")}</Button>
+              <Button variant="ghost" size="sm" onClick={() => setXacNhanXoa("may")}><Trash2 aria-hidden /> {c("tk.xoa_khoi_may")}</Button>
             </div>
-          ) : <Button asChild size="sm"><Link href="/">Tạo hồ sơ</Link></Button>}
+          ) : <Button asChild size="sm"><Link href={d("/")}>{c("tk.tao_ho_so")}</Link></Button>}
         </Card>
         {/* SAO-HH: dòng tóm tắt huy hiệu (máy chủ khi đăng nhập + máy này). */}
         <div className="mt-3"><TomTatHuyHieu /></div>
       </section>
 
       <section aria-labelledby="tai-khoan">
-        <TieuDeMuc id="tai-khoan" nho="Tài khoản" lon="Dùng trên mọi thiết bị" />
+        <TieuDeMuc id="tai-khoan" nho={c("tk.tai_khoan")} lon={c("tk.moi_thiet_bi")} />
         {!coTaiKhoan() && (
-          <Card className="text-sm text-fg-muted" data-testid="tk-chua-bat">Tài khoản đang được chuẩn bị. Hồ sơ vẫn an toàn trên máy này.</Card>
+          <Card className="text-sm text-fg-muted" data-testid="tk-chua-bat">{c("tk.chua_bat")}</Card>
         )}
         {coTaiKhoan() && user === undefined && <KhungTai dong={1} />}
         {coTaiKhoan() && user === null && (
           <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Cloud className="size-6 shrink-0 text-gold" aria-hidden />
-            <p className="flex-1 text-sm text-fg-muted">Đăng nhập bằng Google, Zalo hoặc Facebook để giữ hồ sơ khi đổi máy.</p>
-            <Button asChild><Link href="/dang-nhap">Đăng nhập</Link></Button>
+            <p className="flex-1 text-sm text-fg-muted">{c("tk.moi_dang_nhap")}</p>
+            <Button asChild><Link href={en ? "/en/sign-in" : d("/dang-nhap")}>{c("tk.dang_nhap")}</Link></Button>
           </Card>
         )}
         {user && (
           <Card className="space-y-5">
-            <p className="text-sm text-fg-muted">Đang đăng nhập: <b className="text-fg">{laEmailZalo(user.email) ? "tài khoản Zalo" : (user.email ?? user.phone)}</b></p>
+            <p className="text-sm text-fg-muted">{c("tk.dang_dang_nhap")} <b className="text-fg">{laEmailZalo(user.email) ? c("tk.tk_zalo") : (user.email ?? user.phone)}</b></p>
             {tk === undefined ? <KhungTai dong={1} /> : (
               <>
                 {tk && hoSo && giongNhau(hoSo, tk) && (
-                  <p className="flex items-center gap-2 text-jade"><CheckCircle2 className="size-4" aria-hidden /> Hồ sơ đã được lưu trong tài khoản.</p>
+                  <p className="flex items-center gap-2 text-jade"><CheckCircle2 className="size-4" aria-hidden /> {c("tk.da_luu_tk")}</p>
                 )}
                 {tk && hoSo && !giongNhau(hoSo, tk) && (
                   <div className="space-y-3 text-sm">
-                    <p>Tài khoản đang lưu: <b>{moTa(tk)}</b></p>
+                    <p>{c("tk.tk_dang_luu")} <b>{moTa(tk, en, khongRoGio)}</b></p>
                     <div className="flex flex-wrap gap-2">
                       <Button size="sm" disabled={dang} onClick={() => lam(async () => {
                         await luuVaoTaiKhoan(user.id, hoSo);
                         const kq = await nhanThuongSauLuu("tai_khoan");   // SAO-V: nhận thưởng ngay sau khi lưu
                         await tai();
-                        return baoNhanThuong(kq);
-                      }, "Đã cập nhật tài khoản theo máy này.")}>Cập nhật tài khoản theo máy này</Button>
+                        return en ? undefined : baoNhanThuong(kq);
+                      }, c("tk.da_cap_nhat_tk"))}>{c("tk.cap_nhat_tk")}</Button>
                       <Button size="sm" variant="secondary" onClick={() => {
                         const { cap_nhat_luc: _bo, cot_utc: _cot, ...h } = tk;
-                        // EN-6 BI-3: tài khoản chưa mang múi giờ nơi sinh (0033 chưa chạy, hoặc lưu trước đó) → giữ múi giờ
-                        // đã khai trên máy nếu cùng nơi sinh.
                         const giu = typeof h.utc_noi_sinh !== "number" && hoSo && typeof hoSo.utc_noi_sinh === "number" &&
                           hoSo.noi_sinh === h.noi_sinh ? { utc_noi_sinh: hoSo.utc_noi_sinh } : {};
-                        // EN-2 mục 5 + HC-2: tình trạng · con cái · công việc chỉ lưu trên máy (không đồng bộ tài khoản) → giữ lựa chọn của máy này, CHỈ
-                        // khi hồ sơ tài khoản là cùng một người (review T2: không mang sang người khác).
                         const cungNguoi = hoSo && hoSo.ho_ten === h.ho_ten && hoSo.ngay === h.ngay && hoSo.thang === h.thang && hoSo.nam === h.nam;
                         luuHoSo({ ...h, ...giu, ...(cungNguoi ? khaiHoanCanh(hoSo) : {}) });
-                      }}>Dùng bản trong tài khoản</Button>
+                      }}>{c("tk.dung_ban_tk")}</Button>
                     </div>
                   </div>
                 )}
@@ -149,16 +167,16 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
                   <div className="space-y-3">
                     <label className="flex items-start gap-3 text-sm">
                       <input type="checkbox" checked={dongY} onChange={(e) => setDongY(e.target.checked)} className="mt-1 size-4 accent-[rgb(var(--gold))]" />
-                      <span>Tôi đồng ý lưu <b>họ tên, ngày giờ sinh, giới tính, nơi sinh</b> (kèm múi giờ nếu sinh ở nước ngoài) vào tài khoản để dùng trên máy khác. Tôi có thể xoá bất cứ lúc nào. Nội dung bài đọc và câu hỏi không được lưu.{" "}
-                        <Link href="/chinh-sach-rieng-tu#du-lieu" className="text-gold underline">Chính sách quyền riêng tư</Link></span>
+                      <span>{c("tk.dong_y_1")}<b>{c("tk.dong_y_bold")}</b>{c("tk.dong_y_2")}
+                        <Link href={d("/chinh-sach-rieng-tu#du-lieu")} className="text-gold underline">{c("dn.chinh_sach")}</Link></span>
                     </label>
                     <Button disabled={!dongY || dang} onClick={() => lam(async () => {
                       await luuVaoTaiKhoan(user.id, hoSo); ghi("profile_created", { kind: "tai_khoan" });
                       const kq = await nhanThuongSauLuu("tai_khoan");   // SAO-V: Sao chào mừng + lời mời ngay sau khi lưu
                       await tai();
-                      return baoNhanThuong(kq);
-                    }, "Đã lưu hồ sơ vào tài khoản.")}>
-                      <Cloud aria-hidden /> Lưu vào tài khoản
+                      return en ? undefined : baoNhanThuong(kq);
+                    }, c("tk.da_luu_vao_tk"))}>
+                      <Cloud aria-hidden /> {c("tk.luu_vao_tk")}
                     </Button>
                   </div>
                 )}
@@ -166,9 +184,9 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
             )}
             <BatNhacPush />
             <div className="flex flex-wrap gap-2 border-t border-line/70 pt-4">
-              <Button variant="ghost" size="sm" onClick={() => void dangXuat()}><LogOut aria-hidden /> Đăng xuất</Button>
-              {tk && <Button variant="ghost" size="sm" onClick={() => setXacNhanXoa("tk")}><Trash2 aria-hidden /> Xoá hồ sơ khỏi tài khoản</Button>}
-              <Button variant="ghost" size="sm" className="text-cinnabar" onClick={() => setXacNhanXoa("tai_khoan")}><Trash2 aria-hidden /> Xoá tài khoản</Button>
+              <Button variant="ghost" size="sm" onClick={() => void dangXuat()}><LogOut aria-hidden /> {c("tk.dang_xuat")}</Button>
+              {tk && <Button variant="ghost" size="sm" onClick={() => setXacNhanXoa("tk")}><Trash2 aria-hidden /> {c("tk.xoa_hs_tk")}</Button>}
+              <Button variant="ghost" size="sm" className="text-cinnabar" onClick={() => setXacNhanXoa("tai_khoan")}><Trash2 aria-hidden /> {c("tk.xoa_tk")}</Button>
             </div>
           </Card>
         )}
@@ -177,21 +195,20 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
 
       {user && tk !== undefined && (
         <section aria-labelledby="hoi-vien">
-          <TieuDeMuc id="hoi-vien" nho="Hội viên" lon="Hội viên năm" />
+          <TieuDeMuc id="hoi-vien" nho={c("tk.hoi_vien_nho")} lon={c("tk.hoi_vien_lon")} />
           <TheHoiVien />
         </section>
       )}
 
       {user && tk !== undefined && (
         <section aria-labelledby="sao">
-          <TieuDeMuc id="sao" nho="Sao" lon="Mời bạn, cùng nhận Sao" />
+          <TieuDeMuc id="sao" nho={c("tk.sao_nho")} lon={c("tk.sao_lon")} />
           <ViSao daLuuHoSo={Boolean(tk)} />
         </section>
       )}
 
-      {/* Rà UX mục 17: lối vào Hội viên năm / Hỏi chuyên gia chỉ khi đang mở (không quảng cáo thứ chưa mua được). Đã đăng
-          nhập thì Hội viên đã có thẻ riêng ở mục "Hội viên" phía trên → không lặp. */}
-      {((dichVu.hoiVien && !user) || dichVu.chuyenGia) && (
+      {/* Rà UX mục 17 + EN-ALL §6.1: Hội viên năm / Hỏi chuyên gia chỉ mở trên bản Việt khi công tắc bật. */}
+      {!en && ((dichVu.hoiVien && !user) || dichVu.chuyenGia) && (
         <section aria-labelledby="dich-vu" data-testid="tk-dich-vu">
           <TieuDeMuc id="dich-vu" nho="Dịch vụ thêm" lon="Đọc sâu hơn, hỏi người thật" />
           <div className="grid gap-3 sm:grid-cols-2">
@@ -215,10 +232,10 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
 
       {/* ĐY-1: mọi đồng ý đã cho (trên máy + tài khoản), mỗi dòng rút / xoá được ngay; bản sao dữ liệu qua email. */}
       <section aria-labelledby="du-lieu-cua-toi">
-        <TieuDeMuc id="du-lieu-cua-toi" nho="Dữ liệu của tôi" lon="Những gì bạn đã đồng ý — rút lại bất cứ lúc nào" />
+        <TieuDeMuc id="du-lieu-cua-toi" nho={c("tk.dl_nho")} lon={c("tk.dl_lon")} />
         <DuLieuCuaToi emailDuLieu={emailDuLieu} />
       </section>
-      {user && (
+      {!en && user && (
         <section aria-labelledby="chuyen-gia">
           <TieuDeMuc id="chuyen-gia" nho="Hỏi chuyên gia" lon="Câu hỏi của tôi" />
           <Card className="flex flex-col gap-3 text-sm sm:flex-row sm:items-center">
@@ -229,37 +246,31 @@ export function TaiKhoan({ emailDuLieu = null, dichVu = { hoiVien: false, chuyen
       )}
 
       <section aria-labelledby="rieng-tu">
-        <TieuDeMuc id="rieng-tu" nho="Quyền riêng tư" lon="Chúng tôi giữ gì, không giữ gì" />
+        <TieuDeMuc id="rieng-tu" nho={c("tk.rt_nho")} lon={c("tk.rt_lon")} />
         <ul className="space-y-2 text-sm text-fg-muted">
-          {[
-            `Mặc định mọi thứ nằm trên máy của bạn${coGoogle() ? " (trừ cookie thống kê)" : ""}. Ngày sinh chỉ gửi đi lúc tính toán (sau khi bạn bấm đồng ý ở form hồ sơ), không lưu lại.`,
-            "Chỉ khi bạn bấm “Lưu vào tài khoản” và đồng ý, hồ sơ mới được lưu — chỉ bạn đọc được.",
-            "Không lưu nội dung bài đọc hay câu hỏi gắn với bạn. Nhật ký cải thiện hệ thống là ẩn danh, đã lọc năm/ngày/số điện thoại.",
-            "Link chia sẻ chỉ mang tên hiển thị và các con số — không có ngày sinh. Link mời có thêm mã mời ngẫu nhiên (không lộ tài khoản) để cộng Sao.",
-            "Xoá hồ sơ hay xoá tài khoản có hiệu lực ngay, không giữ bản sao.",
-          ].map((t) => <li key={t} className="flex gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-jade" aria-hidden />{t}</li>)}
+          {camKetRiengTu.map((t) => <li key={t} className="flex gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-jade" aria-hidden />{t}</li>)}
         </ul>
       </section>
 
       <Sheet open={suaMo} onOpenChange={setSuaMo}>
-        <SheetContent title="Sửa hồ sơ" description="Thay đổi lưu trên máy; nếu đã đăng nhập, bạn có thể cập nhật tài khoản sau.">
-          {hoSo && <NhapHoSo macDinh={hoSo} nutGui="Lưu hồ sơ" onXong={() => setSuaMo(false)} />}
+        <SheetContent title={c("tk.sua_td")} description={c("tk.sua_mo")}>
+          {hoSo && <NhapHoSo macDinh={hoSo} nutGui={c("tk.luu_hs")} onXong={() => setSuaMo(false)} />}
         </SheetContent>
       </Sheet>
 
       <Sheet open={xacNhanXoa !== null} onOpenChange={(o) => !o && setXacNhanXoa(null)}>
-        <SheetContent title={xacNhanXoa === "tai_khoan" ? "Xoá hẳn tài khoản?" : "Xoá hồ sơ?"}
-          description={xacNhanXoa === "may" ? "Hồ sơ trên máy này sẽ bị xoá. Tài khoản (nếu có) không bị ảnh hưởng."
-            : xacNhanXoa === "tk" ? "Hồ sơ trong tài khoản sẽ bị xoá ngay. Hồ sơ trên máy này vẫn giữ."
-            : "Tài khoản và hồ sơ trong đó bị xoá vĩnh viễn, không khôi phục được."}>
+        <SheetContent title={xacNhanXoa === "tai_khoan" ? c("tk.xoa_tk_td") : c("tk.xoa_hs_td")}
+          description={xacNhanXoa === "may" ? c("tk.xoa_may_mo")
+            : xacNhanXoa === "tk" ? c("tk.xoa_tk_hs_mo")
+            : c("tk.xoa_tk_mo")}>
           <div className="flex gap-2">
-            <Button variant="secondary" className="flex-1" onClick={() => setXacNhanXoa(null)}>Huỷ</Button>
+            <Button variant="secondary" className="flex-1" onClick={() => setXacNhanXoa(null)}>{c("tk.huy")}</Button>
             <Button className="flex-1 bg-none bg-cinnabar text-white shadow-none" disabled={dang} onClick={() => {
               const v = xacNhanXoa; setXacNhanXoa(null);
-              if (v === "may") { xoaHoSo(); setBao({ loai: "ok", noi: "Đã xoá hồ sơ khỏi máy này." }); }
-              else if (v === "tk" && user) void lam(async () => { await xoaHoSoTaiKhoan(user.id); setTk(null); }, "Đã xoá hồ sơ khỏi tài khoản.");
-              else if (v === "tai_khoan") void lam(xoaTaiKhoan, "Đã xoá tài khoản.");
-            }}>Xoá</Button>
+              if (v === "may") { xoaHoSo(); setBao({ loai: "ok", noi: c("tk.da_xoa_may") }); }
+              else if (v === "tk" && user) void lam(async () => { await xoaHoSoTaiKhoan(user.id); setTk(null); }, c("tk.da_xoa_hs_tk"));
+              else if (v === "tai_khoan") void lam(xoaTaiKhoan, c("tk.da_xoa_tk"));
+            }}>{c("tk.xoa")}</Button>
           </div>
         </SheetContent>
       </Sheet>

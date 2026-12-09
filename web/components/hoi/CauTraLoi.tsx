@@ -14,8 +14,9 @@ import { postJson } from "@/lib/goi-api";
 import { useNguoiDung } from "@/lib/tai-khoan";
 import { laMangThe, tuKhoi } from "@/lib/the-hoi";
 import { BangGui, NutRuBan } from "@/components/chia-se/HopChiaSe";
-import { CTA_CHIA_SE, loiNhanThe } from "@/lib/loi-nhan-chia-se";
+import { CTA_CHIA_SE, loiNhanThe, type LoiNhan } from "@/lib/loi-nhan-chia-se";
 import { useChuChung } from "@/components/cms/ChuChung";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { doanCoThuatNgu, KhungGiaiNghia } from "@/components/hoi/ThuatNgu";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
@@ -111,8 +112,7 @@ function Than({ t, cauHoi, moDun, dang, daHoi, hoi, maMoi }: Props) {
         </p>
       )}
       {t.ghiLuot && <p className="text-xs text-gold" data-testid="ghi-luot">{t.ghiLuot}</p>}
-      {/* EN-ALL: Lưu (tài khoản) và thẻ chia sẻ câu trả lời chưa có bản Anh (GĐ 9) → ẩn ở bản Anh. */}
-      {t.van && !t.loi && !hd.en && (
+      {t.van && !t.loi && (
         <div className="flex flex-wrap items-start gap-2" data-testid="hanh-dong-tra-loi">
           <NutLuu t={t} cauHoi={cauHoi} moDun={moDun} />
           <NutChiaSe ds={t.trucQuan} moDun={moDun} maMoi={maMoi ?? null} />
@@ -292,6 +292,9 @@ function HopGoNutDoiSong({ gn, moDun }: { gn: GoNutDoiSongChat; moDun: string })
 
 /** Ý 6 — lưu câu trả lời vào "Bài đã lưu" (chỉ người đã đăng nhập; tài khoản chưa bật trên site → ẩn sau lần thử đầu). */
 function NutLuu({ t, cauHoi, moDun }: { t: KetQuaHoi; cauHoi?: string; moDun: string }) {
+  const hd = useChuHoiDap();
+  const { ma } = useNgonNgu();
+  const d = useDuong();
   const nguoi = useNguoiDung();
   const [trang, setTrang] = useState<"" | "dang" | "da" | "an">("");
   const [loi, setLoi] = useState<string | null>(null);
@@ -301,34 +304,39 @@ function NutLuu({ t, cauHoi, moDun }: { t: KetQuaHoi; cauHoi?: string; moDun: st
   if (trang === "da") {
     return (
       <Button asChild size="sm" variant="ghost" data-testid="da-luu-tra-loi">
-        <Link href="/ban-than/bai-da-luu"><BookmarkCheck aria-hidden /> Đã lưu · xem</Link>
+        <Link href={d("/ban-than/bai-da-luu")}><BookmarkCheck aria-hidden /> {hd.en ? "Saved · view" : "Đã lưu · xem"}</Link>
       </Button>
     );
   }
   async function luu() {
     setTrang("dang"); setLoi(null);
+    const loiTam = hd.en ? "Could not save yet — please try again later." : "Chưa lưu được, bạn thử lại sau.";
     try {
       const r = await fetch("/api/luan-giai/luu", {
-        method: "POST", headers: { "content-type": "application/json" },
+        method: "POST",
+        headers: { "content-type": "application/json", ...(hd.en ? { "x-ngon-ngu": ma } : {}) },
         body: JSON.stringify({
-          mo_dun: moDun, tieu_de: `Hỏi đáp · ${(cauHoi ?? "").slice(0, 150) || "câu trả lời"}`,
+          mo_dun: moDun,
+          tieu_de: `${hd.en ? "Q&A" : "Hỏi đáp"} · ${(cauHoi ?? "").slice(0, 150) || (hd.en ? "answer" : "câu trả lời")}`,
           noi_dung: { loai: "hoi_dap", mo_dun: moDun, cau_hoi: cauHoi ?? "", cau_tra_loi: t.van ?? "", truc_quan: t.trucQuan ?? [],
             can_cu: t.canCu ?? [], ghi_chu: t.ghiChu ?? "" },
         }),
       });
-      const d = (await r.json().catch(() => null)) as { ok?: boolean; ly_do?: string; id?: unknown; error?: string } | null;
-      if (d?.ok === false && d.ly_do === "chua_bat") { setTrang("an"); return; }
-      if (r.ok && d?.id != null) { setTrang("da"); ghi("chart_interacted", { mo_dun: moDun, kind: "luu_tra_loi" }); return; }
-      setLoi(d?.error ?? "Chưa lưu được, bạn thử lại sau."); setTrang("");
-    } catch { setLoi("Chưa lưu được, bạn thử lại sau."); setTrang(""); }
+      const res = (await r.json().catch(() => null)) as { ok?: boolean; ly_do?: string; id?: unknown; error?: string } | null;
+      if (res?.ok === false && res.ly_do === "chua_bat") { setTrang("an"); return; }
+      if (r.ok && res?.id != null) { setTrang("da"); ghi("chart_interacted", { mo_dun: moDun, kind: "luu_tra_loi" }); return; }
+      setLoi(res?.error ?? loiTam); setTrang("");
+    } catch { setLoi(loiTam); setTrang(""); }
   }
   return (
     <span className="inline-flex flex-col">
       <Button size="sm" variant="secondary" onClick={() => void luu()} disabled={trang === "dang"} data-testid="luu-tra-loi"
-        title="Lưu cả câu bạn hỏi và câu trả lời vào tài khoản của bạn — xoá được bất cứ lúc nào ở Bài đã lưu.">
-        <BookmarkPlus aria-hidden /> Lưu
+        title={hd.en ? "Saves both your question and the answer to your account — delete any time in Saved." : "Lưu cả câu bạn hỏi và câu trả lời vào tài khoản của bạn — xoá được bất cứ lúc nào ở Bài đã lưu."}>
+        <BookmarkPlus aria-hidden /> {hd.en ? "Save" : "Lưu"}
       </Button>
-      <span className="mt-1 max-w-[14rem] text-[0.7rem] leading-snug text-fg-faint">Lưu cả câu bạn hỏi vào tài khoản của bạn, xoá được bất cứ lúc nào.</span>
+      <span className="mt-1 max-w-[14rem] text-[0.7rem] leading-snug text-fg-faint">
+        {hd.en ? "Saves your question and answer to your account; delete any time." : "Lưu cả câu bạn hỏi vào tài khoản của bạn, xoá được bất cứ lúc nào."}
+      </span>
       {loi && <span role="alert" className="mt-1 text-xs text-cinnabar">{loi}</span>}
     </span>
   );
@@ -337,6 +345,7 @@ function NutLuu({ t, cauHoi, moDun }: { t: KetQuaHoi; cauHoi?: string; moDun: st
 /** Ý 2 — thẻ chia sẻ: lấy khối đầu tiên có câu hỏi chuẩn + dạng gọn hợp lệ; không có → không hiện nút. */
 function NutChiaSe({ ds, moDun, maMoi: maCuaToi }: { ds?: KhoiTrucQuan[]; moDun: string; maMoi: string | null }) {
   const c = useChuChung();
+  const hd = useChuHoiDap();
   const [the, setThe] = useState<{ ma: string; tu: string; link: string } | null>(null);
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
@@ -351,27 +360,39 @@ function NutChiaSe({ ds, moDun, maMoi: maCuaToi }: { ds?: KhoiTrucQuan[]; moDun:
     setDang(true); setLoi(null);
     try {
       const { ma, tu } = await postJson<{ ma: string; tu: string }>("/api/chia-se/hoi", { mang: moDun, cau, khoi: gon });
-      const u = new URL(`/the/hoi/${ma}`, window.location.origin);
+      const u = new URL(`${hd.en ? "/en/card" : "/the"}/hoi/${ma}`, window.location.origin);
       u.searchParams.set("tu", tu);
       if (maCuaToi) u.searchParams.set("gt", maCuaToi);
       setThe({ ma, tu, link: u.toString() });
       ghi("share_created", { kind: "hoi", ma_moi: tu, kieu: gon.t });
     } catch (e) {
-      setLoi(e instanceof Error ? e.message : "Chưa tạo được thẻ.");
+      setLoi(e instanceof Error ? e.message : (hd.en ? "Could not create card." : "Chưa tạo được thẻ."));
     } finally {
       setDang(false);
     }
   }
+  const loiNhan: LoiNhan[] = hd.en
+    ? [
+        { ma: "hoi.en.1", chu: `Curious what this question looks like on your chart? Ask "${cau}":` },
+        { ma: "hoi.en.2", chu: `Here is a question I explored on Hieuban — try it with your own birth details:` },
+      ]
+    : loiNhanThe("hoi", { ten: cau });
   return (
     <div className={cn("flex flex-col gap-2", the && "w-full")}>
-      {!the && <NutRuBan nhan={dang ? c("chia_se.dang_tao") : CTA_CHIA_SE.hoi.nhan} nho dang={dang} onClick={() => void tao()} testId="chia-se-tra-loi" className="self-start" />}
+      {!the && <NutRuBan nhan={dang ? c("chia_se.dang_tao") : (hd.en ? "Share this question" : CTA_CHIA_SE.hoi.nhan)} nho dang={dang} onClick={() => void tao()} testId="chia-se-tra-loi" className="self-start" />}
       {loi && <p role="alert" className="text-xs text-cinnabar">{loi}</p>}
       {the && (
         <div className="w-full space-y-3 rounded-xl border border-gold/30 bg-gold/[0.05] p-3" data-testid="the-tra-loi">
-          <p className="text-xs text-fg-muted">Thẻ chỉ có câu hỏi và hình — không ngày sinh, không lời trả lời. Người nhận bấm là hỏi được câu này về chính họ.</p>
-          <BangGui kind="hoi" url={the.link} tu={the.tu} tieuDe="Hiểu Bản Thân" testIdLink="link-the-hoi" testIdAnh="tai-anh-the-hoi"
-            anh={`/og/hoi?ma=${encodeURIComponent(the.ma)}`} anhDoc={`/og/hoi?ma=${encodeURIComponent(the.ma)}&khung=doc`} tenTep="cau-hoi-cua-toi.png"
-            onLuuAnh={() => ghi("share_created", { kind: "hoi_anh", ma_moi: the.tu })} loiNhan={loiNhanThe("hoi", { ten: cau })} />
+          <p className="text-xs text-fg-muted">
+            {hd.en
+              ? "The card shows only the question and graphic — no birth date and no answer. Anyone who opens it can ask this question for themselves."
+              : "Thẻ chỉ có câu hỏi và hình — không ngày sinh, không lời trả lời. Người nhận bấm là hỏi được câu này về chính họ."}
+          </p>
+          <BangGui kind="hoi" url={the.link} tu={the.tu} tieuDe={hd.en ? "Hieuban" : "Hiểu Bản Thân"} testIdLink="link-the-hoi" testIdAnh="tai-anh-the-hoi"
+            anh={`/og/hoi?ma=${encodeURIComponent(the.ma)}${hd.en ? "&lang=en" : ""}`}
+            anhDoc={`/og/hoi?ma=${encodeURIComponent(the.ma)}&khung=doc${hd.en ? "&lang=en" : ""}`}
+            tenTep={hd.en ? "my-question-card.png" : "cau-hoi-cua-toi.png"}
+            onLuuAnh={() => ghi("share_created", { kind: "hoi_anh", ma_moi: the.tu })} loiNhan={loiNhan} />
         </div>
       )}
     </div>

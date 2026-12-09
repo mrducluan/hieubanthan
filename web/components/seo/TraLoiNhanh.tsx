@@ -11,8 +11,7 @@ export function TraLoiNhanh({ chu, en = false }: { chu?: string | null; en?: boo
     <section aria-label={nhan} className="rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
       <p className="eyebrow">{nhan}</p>
       <p className="mt-2 leading-relaxed text-fg">{chu}</p>
-      {/* HCS-1: gửi trang kèm câu trả lời ngắn này làm lời nhắn (chưa có bản Anh của hộp chia sẻ). */}
-      {!en && <NutChiaSeTrang traLoi={chu} className="mt-3" />}
+      <NutChiaSeTrang traLoi={chu} className="mt-3" />
     </section>
   );
 }

@@ -286,9 +286,9 @@ export function KinhDich() {
               {c("xem_lai.ghi_chu", { t: nhanLuc(laXemLai.luc, en ? "en" : "vi"), phu: tdg ? c("xem_lai.phu", { can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay), chi_gio: tn("chi", tdg.chi_gio) }) : "" })}
             </p>
           )}
-          {giaTri && !en && (
+          {giaTri && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <NutChiaSeQue giaTri={giaTri} chuDe={d.chu_de?.ma ?? null} tenChuDe={d.chu_de?.ten ?? null} tenQue={que.quai_ban.ten} idSuffix={`-${idDq}`} />
+              <NutChiaSeQue giaTri={giaTri} chuDe={d.chu_de?.ma ?? null} tenChuDe={d.chu_de?.ten ?? null} tenQue={tn("que_ten", que.quai_ban.ten)} idSuffix={`-${idDq}`} />
             </div>
           )}
         </div>

@@ -1,19 +1,33 @@
-// GET /og/xong-dat?nam=2027[&tu=xd.…][&khung=doc] — thẻ chia sẻ "Tết {can chi} {năm}: ai xông đất nhà bạn?" (TDG-1 tiếp, khâu MỜI).
-// Concept "bước chân đầu năm": cánh cửa ngày Tết, hai đèn lồng, nhành mai, dấu chân đi vào cửa; mã QR + hieuban.com.
-// CHỈ dữ liệu công khai của NĂM (can chi năm, mùng 1, giờ hoàng đạo, hướng — engine `/v1/tuoi/xong-dat-nam`) — không có tuổi
-// gia chủ hay danh sách tuổi hợp (suy ngược được con giáp gia chủ — docs/THE-CHIA-SE.md). Năm ngoài bảng / engine lỗi →
-// ảnh mời chung, vẫn có QR. 1200×630 (xem trước link) · 1080×1350 (tải về, đăng story).
+// GET /og/xong-dat?nam=2027[&tu=xd.…][&khung=doc][&lang=en] — thẻ chia sẻ xông đất.
 import { ImageResponse } from "next/og";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, MAU_TU } from "@/lib/the-chia-se";
+import { duongTheo } from "@/lib/duong-en";
 import { docNamBang, duongXongDatNam, xongDatNamCongKhai, type XongDatNam } from "@/lib/tuoi-dan-gian";
+import { huongEn, mdyUs } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
+
+const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
+const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
+
+async function layXongDatNam(nam: number, lang: "vi" | "en"): Promise<XongDatNam | null> {
+  if (lang !== "en") return xongDatNamCongKhai(nam);
+  try {
+    const r = await fetch(`${ENGINE_URL}/v1/tuoi/xong-dat-nam/${nam}?ngon_ngu=en`, {
+      headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), "x-ngon-ngu": "en" },
+      next: { revalidate: 60 * 60 * 24 },
+      signal: AbortSignal.timeout(15_000),
+    });
+    return r.ok ? ((await r.json()) as XongDatNam) : null;
+  } catch {
+    return null;
+  }
+}
 
 const SON = "#5a1f2b", SON_SANG = "#7a2d3a", HONG_MAI = "#f2c8d0";
 const dmy = (iso: string) => iso.split("-").reverse().join("/");
 
-/** Cánh cửa + đèn lồng + nhành mai + dấu chân — toạ độ theo khung (x, y góc trên trái cửa, rộng w). Gọi như hàm (satori). */
 function canhCua(x: number, y: number, w: number) {
   const h = w * 1.35, r = w / 2;
   const den = (cx: number) => [
@@ -45,16 +59,19 @@ function canhCua(x: number, y: number, w: number) {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const n = docNamBang(url.searchParams.get("nam") ?? "");
   let d: XongDatNam | null = null;
-  if (n) { try { d = await xongDatNamCongKhai(n); } catch { d = null; } }
+  if (n) { try { d = await layXongDatNam(n, lang); } catch { d = null; } }
   const khung = khungTuThamSo(url.searchParams.get("khung"));
   const doc = khung === "doc";
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tuThamSo = url.searchParams.get("tu") ?? "";
   const tu = MAU_TU.test(tuThamSo) ? tuThamSo : null;
-  const qr = `${GOC_QR}${d && n ? duongXongDatNam(n) : "/tuoi-xong-dat"}${tu ? `?tu=${tu}` : ""}`;
+  const duongVi = d && n ? duongXongDatNam(n) : "/tuoi-xong-dat";
+  const qr = `${GOC_QR}${en ? duongTheo("en", duongVi) : duongVi}${tu ? `?tu=${tu}` : ""}`;
   const sao = saoRai(bam(`xd${n ?? 0}`), doc ? 90 : 70, W, Math.round(H * (doc ? 0.45 : 0.9)));
   const gio = d ? d.mung_mot.gio_hoang_dao.slice(0, 4).map((g) => g.chi).join(", ") : "";
   const cua = doc ? { x: 430, y: 140, w: 220 } : { x: 880, y: 105, w: 190 };
@@ -62,18 +79,26 @@ export async function GET(req: Request) {
   const chu = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: doc ? "center" : "flex-start", textAlign: doc ? "center" : "left" }}>
       <div style={{ display: "flex", fontSize: doc ? 32 : 24, letterSpacing: 6, color: MAU.vang, textTransform: "uppercase" }}>
-        {d && n ? `Tết ${d.nam.can_chi} ${n}` : "Tết đến nhà"}
+        {en ? (d && n ? `Lunar New Year ${n}` : "Lunar New Year Custom") : (d && n ? `Tết ${d.nam.can_chi} ${n}` : "Tết đến nhà")}
       </div>
-      <div style={{ display: "flex", fontSize: doc ? 88 : 66, marginTop: doc ? 18 : 12, fontFamily: "Serif", lineHeight: 1.08 }}>Ai xông đất nhà bạn?</div>
+      <div style={{ display: "flex", fontSize: doc ? 88 : 66, marginTop: doc ? 18 : 12, fontFamily: "Serif", lineHeight: 1.08 }}>
+        {en ? "Who is your first-footer?" : "Ai xông đất nhà bạn?"}
+      </div>
       {d && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: doc ? "center" : "flex-start", marginTop: doc ? 30 : 22, fontSize: doc ? 32 : 24, color: MAU.mo2 }}>
-          <div style={{ display: "flex" }}>{`Mùng 1 Tết: ${dmy(d.mung_mot.ngay)} · ngày ${d.mung_mot.can_chi}`}</div>
-          {gio && <div style={{ display: "flex", marginTop: 8 }}>{`Giờ hoàng đạo: ${gio}`}</div>}
-          <div style={{ display: "flex", marginTop: 8 }}>{`Hỷ thần ${d.mung_mot.huong.hy_than} · Tài thần ${d.mung_mot.huong.tai_than}`}</div>
+          <div style={{ display: "flex" }}>
+            {en ? `Lunar New Year's Day: ${mdyUs(d.mung_mot.ngay)}` : `Mùng 1 Tết: ${dmy(d.mung_mot.ngay)} · ngày ${d.mung_mot.can_chi}`}
+          </div>
+          {gio && <div style={{ display: "flex", marginTop: 8 }}>{en ? `Auspicious hours: ${gio}` : `Giờ hoàng đạo: ${gio}`}</div>}
+          <div style={{ display: "flex", marginTop: 8 }}>
+            {en
+              ? `Joy direction: ${huongEn(d.mung_mot.huong.hy_than)} · Wealth direction: ${huongEn(d.mung_mot.huong.tai_than)}`
+              : `Hỷ thần ${d.mung_mot.huong.hy_than} · Tài thần ${d.mung_mot.huong.tai_than}`}
+          </div>
         </div>
       )}
       <div style={{ display: "flex", fontSize: doc ? 38 : 28, marginTop: doc ? 36 : 26, color: MAU.chu, maxWidth: doc ? 900 : 700 }}>
-        Gõ năm sinh gia chủ — biết ngay 3 tuổi hợp
+        {en ? "Enter the homeowner's birth year — see 3 auspicious zodiac matches" : "Gõ năm sinh gia chủ — biết ngay 3 tuổi hợp"}
       </div>
     </div>
   );
@@ -95,12 +120,12 @@ export async function GET(req: Request) {
 
         {doc ? (
           <div style={{ display: "flex", position: "absolute", top: H - 56 - 190 - 60, left: 0, width: W, justifyContent: "center" }}>
-            <ChanQr url={qr} canh={190} loiMoi="Quét để xem tuổi hợp nhà bạn" doc />
+            <ChanQr url={qr} canh={190} loiMoi={en ? "Scan to check auspicious ages for your home" : "Quét để xem tuổi hợp nhà bạn"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ display: "flex", position: "absolute", top: H - 22 - 120, left: 64, width: W - 64 - 30, justifyContent: "space-between", alignItems: "flex-end" }}>
-            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>Hiểu Bản Thân · Tuổi xông đất</div>
-            <ChanQr url={qr} canh={120} loiMoi="Quét để xem tuổi hợp nhà bạn" />
+            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>{en ? "Hieuban · Vietnamese New Year Custom" : "Hiểu Bản Thân · Tuổi xông đất"}</div>
+            <ChanQr url={qr} canh={120} loiMoi={en ? "Scan to check your home" : "Quét để xem tuổi hợp nhà bạn"} lang={lang} />
           </div>
         )}
       </div>

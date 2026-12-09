@@ -1,12 +1,12 @@
 // SEO-K — hình minh hoạ theo mảng cho ảnh chia sẻ / ảnh đại diện bài (1200×630, Google Discover / ảnh tìm kiếm).
 // Chỉ VẼ theo tham số công khai (mảng, hướng tốt, số, hào) — không có dữ liệu cá nhân, không tự suy ra kiến thức.
-// Satori (next/og) vẽ <svg> thành ảnh nhưng không có font cho <text> trong svg → nhãn chữ đặt bằng <div> tuyệt đối.
-
 export const MANG_HINH = ["than-so", "tu-vi", "bat-tu", "kinh-dich", "phong-thuy", "nhan-tuong", "tarot", "lich"] as const;
 export type MangHinh = (typeof MANG_HINH)[number];
 
 const VANG = "#e9c46a", NGOC = "#5fc4a5", CHU = "#e07a5f", MO = "rgba(236,235,247,0.55)", VIEN = "rgba(233,196,106,0.35)";
 const HUONG = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
+const HUONG_EN_NGAN = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const HUONG_EN_DAY = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
 const CX = 930, CY = 315;
 
 const p = (r: number, doGoc: number) => {
@@ -22,17 +22,18 @@ function Nhan({ x, y, chu, mau = MO, co = 22 }: { x: number; y: number; chu: str
   );
 }
 
-function LaBan({ tot }: { tot: string[] }) {
+function LaBan({ tot, en = false }: { tot: string[]; en?: boolean }) {
   const quat = (i: number, r0: number, r1: number) => {
     const [a, b] = [i * 45 - 22.5, i * 45 + 22.5];
     const [x0, y0] = p(r0, a), [x1, y1] = p(r1, a), [x2, y2] = p(r1, b), [x3, y3] = p(r0, b);
     return `M ${x0} ${y0} L ${x1} ${y1} A ${r1} ${r1} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${r0} ${r0} 0 0 0 ${x0} ${y0} Z`;
   };
+  const laTot = (i: number) => tot.includes(HUONG[i]!) || tot.includes(HUONG_EN_DAY[i]!) || tot.includes(HUONG_EN_NGAN[i]!);
   return (
     <>
       <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0 }}>
         {HUONG.map((h, i) => (
-          <path key={h} d={quat(i, 70, 215)} fill={tot.includes(h) ? "rgba(95,196,165,0.28)" : tot.length ? "rgba(224,122,95,0.10)" : "rgba(233,196,106,0.06)"}
+          <path key={h} d={quat(i, 70, 215)} fill={laTot(i) ? "rgba(95,196,165,0.28)" : tot.length ? "rgba(224,122,95,0.10)" : "rgba(233,196,106,0.06)"}
             stroke={VIEN} strokeWidth="2" />
         ))}
         <circle cx={CX} cy={CY} r="235" fill="none" stroke="rgba(185,167,255,0.25)" strokeWidth="2" strokeDasharray="4 12" />
@@ -40,13 +41,16 @@ function LaBan({ tot }: { tot: string[] }) {
         {[0, 90, 180, 270].map((g) => { const [x, y] = p(56, g); return <line key={g} x1={CX} y1={CY} x2={x} y2={y} stroke={VANG} strokeWidth="3" />; })}
         <circle cx={CX} cy={CY} r="7" fill={VANG} />
       </svg>
-      {HUONG.map((h, i) => { const [x, y] = p(150, i * 45); return <Nhan key={h} x={x} y={y} chu={h} mau={tot.includes(h) ? NGOC : MO} co={h.length > 4 ? 19 : 22} />; })}
+      {HUONG.map((h, i) => {
+        const [x, y] = p(150, i * 45);
+        const label = en ? HUONG_EN_NGAN[i]! : h;
+        return <Nhan key={h} x={x} y={y} chu={label} mau={laTot(i) ? NGOC : MO} co={label.length > 4 ? 19 : 22} />;
+      })}
     </>
   );
 }
 
 function VongCung() {
-  // 12 ô cung Tử vi quanh một khung vuông (bố cục lá số truyền thống), ô Mệnh tô vàng.
   const o = 108, x0 = CX - 2 * o, y0 = CY - 2 * o;
   const vt: [number, number][] = [[3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2]];
   return (
@@ -67,7 +71,7 @@ function Que({ hao }: { hao: number[] }) {
     <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0 }}>
       <circle cx={CX} cy={CY} r="225" fill="none" stroke={VIEN} strokeWidth="2" />
       {ds.map((h, i) => {
-        const y = CY + 150 - i * 60;                         // hào 1 ở dưới
+        const y = CY + 150 - i * 60;
         return h ? <rect key={i} x={CX - 150} y={y - 16} width="300" height="32" rx="6" fill={VANG} />
           : <g key={i}><rect x={CX - 150} y={y - 16} width="125" height="32" rx="6" fill={VANG} /><rect x={CX + 25} y={y - 16} width="125" height="32" rx="6" fill={VANG} /></g>;
       })}
@@ -75,8 +79,8 @@ function Que({ hao }: { hao: number[] }) {
   );
 }
 
-function BonTru() {
-  const ten = ["Năm", "Tháng", "Ngày", "Giờ"];
+function BonTru({ en = false }: { en?: boolean }) {
+  const ten = en ? ["Year", "Month", "Day", "Hour"] : ["Năm", "Tháng", "Ngày", "Giờ"];
   return (
     <>
       <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0 }}>
@@ -122,18 +126,17 @@ function Lich() {
   );
 }
 
-export function HinhMang({ mang, tot, so, hao }: { mang: MangHinh; tot: string[]; so: string; hao: number[] }) {
-  if (mang === "phong-thuy") return <LaBan tot={tot} />;
+export function HinhMang({ mang, tot, so, hao, en = false }: { mang: MangHinh; tot: string[]; so: string; hao: number[]; en?: boolean }) {
+  if (mang === "phong-thuy") return <LaBan tot={tot} en={en} />;
   if (mang === "tu-vi") return <VongCung />;
   if (mang === "kinh-dich") return <Que hao={hao} />;
-  if (mang === "bat-tu") return <BonTru />;
+  if (mang === "bat-tu") return <BonTru en={en} />;
   if (mang === "lich") return <Lich />;
   if (mang === "nhan-tuong") return <GuongMat />;
   if (mang === "tarot") return <BaLaBai />;
   return <VongSo so={so} />;
 }
 
-/** TR-1: ba lá bài xoè quạt, lá giữa ngửa có ngôi sao (hình trang trí, không phải tranh của bộ bài nào). */
 function BaLaBai() {
   return (
     <svg width={380} height={380} viewBox="0 0 120 120" style={{ position: "absolute", left: CX - 190, top: CY - 190 }}>
@@ -146,7 +149,6 @@ function BaLaBai() {
   );
 }
 
-/** NT-1: gương mặt giản lược với ba vạch tam đình (hình trang trí, không phải mặt ai). */
 function GuongMat() {
   return (
     <svg width={380} height={380} viewBox="0 0 120 120" style={{ position: "absolute", left: CX - 190, top: CY - 190 }}>
@@ -163,4 +165,8 @@ function GuongMat() {
 
 export const NHAN_MANG: Record<MangHinh, string> = {
   "than-so": "Thần số học", "tu-vi": "Tử vi", "bat-tu": "Bát tự", "kinh-dich": "Kinh Dịch", "phong-thuy": "Phong thuỷ", "nhan-tuong": "Nhân tướng học", tarot: "Tarot", lich: "Lịch âm · ngày tốt",
+};
+
+export const NHAN_MANG_EN: Record<MangHinh, string> = {
+  "than-so": "Numerology", "tu-vi": "Zi Wei Dou Shu", "bat-tu": "BaZi", "kinh-dich": "I Ching", "phong-thuy": "Feng Shui", "nhan-tuong": "Face Reading", tarot: "Tarot", lich: "Lunar Calendar · Dates",
 };

@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_CHEP_TAY } from "@/lib/chu/chep-tay";
 
 export type KetQuaGui = "da_gui" | "da_chep" | "huy" | "khong_duoc";
 
@@ -45,6 +48,7 @@ function chonTuDau(el: HTMLInputElement) {
 /** Khi máy không cho chép tự động. Có `url` → hiện ô link (chọn sẵn, hiện từ đầu) + nút "Chép"; không có → chỉ một dòng
  *  nhắc (dùng ở khung đã có sẵn ô link). */
 export function ChepTay({ url, className = "" }: { url?: string; className?: string }) {
+  const c = taoChu(CHU_CHEP_TAY, null, useNgonNgu().ngonNgu);
   const o = useRef<HTMLInputElement>(null);
   const [kq, setKq] = useState<"" | "da_chep" | "tu_chep">("");
   useEffect(() => {
@@ -70,18 +74,18 @@ export function ChepTay({ url, className = "" }: { url?: string; className?: str
   return (
     <div role="status" className={`space-y-1.5 ${className}`} data-testid="chep-tay">
       <p className="text-sm text-fg-muted">
-        {url ? "Máy chưa cho chép tự động — bạn chép link dưới đây nhé:" : "Máy chưa cho chép tự động — bấm vào ô link rồi chép nhé."}
+        {url ? c("cs.chep_tay_url") : c("cs.chep_tay_ko")}
       </p>
       {url && (
         <div className="flex gap-2">
-          <Input ref={o} readOnly value={url} aria-label="Link chia sẻ" onFocus={(e) => chonTuDau(e.currentTarget)}
+          <Input ref={o} readOnly value={url} aria-label={c("cs.link_aria")} onFocus={(e) => chonTuDau(e.currentTarget)}
             className="h-11 min-w-0 flex-1 text-sm" data-testid="chep-tay-o" />
           <Button type="button" variant="secondary" className="h-11 shrink-0" onClick={() => void chep()} data-testid="chep-tay-nut">
-            {kq === "da_chep" ? <Check aria-hidden /> : <Copy aria-hidden />}{kq === "da_chep" ? "Đã chép" : "Chép"}
+            {kq === "da_chep" ? <Check aria-hidden /> : <Copy aria-hidden />}{kq === "da_chep" ? c("cs.da_chep") : c("cs.chep")}
           </Button>
         </div>
       )}
-      {kq === "tu_chep" && <p className="text-xs text-fg-muted">Link đã được chọn sẵn — nhấn giữ vào ô rồi chọn “Sao chép”.</p>}
+      {kq === "tu_chep" && <p className="text-xs text-fg-muted">{c("cs.chep_tay_tu")}</p>}
     </div>
   );
 }

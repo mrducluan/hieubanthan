@@ -1,22 +1,20 @@
-// GET /og/thang?ma=…[&tu=tk.…][&khung=doc] — KV-THANG: ảnh thẻ "Tháng N của {tên}: những buổi sáng được thắp".
-// Concept: lịch tháng 7 cột trên nền đêm, ngày đã ghé là chấm vàng sáng (như sao thắp), con số tháng lớn + "tháng cá nhân K";
-// mã QR + hieuban.com. Dữ liệu CHỈ từ mã đã ký (docMaThang) — không ngày sinh, không chuỗi, không huy hiệu, không hạng.
-// 1200×630 (xem trước link) · 1080×1350 (tải về, đăng story). Mã hỏng → ảnh mời chung, vẫn có QR về /hom-nay.
+// GET /og/thang?ma=…[&tu=tk.…][&khung=doc][&lang=en] — KV-THANG: ảnh thẻ "Tháng N của {tên}".
 import { ImageResponse } from "next/og";
 import { docMaThang, tuTuMa } from "@/lib/ma-moi";
-import { bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, MAU_TU, urlQr } from "@/lib/the-chia-se";
 import { oLichThang, THU_NGAN } from "@/lib/lich-thang";
+import { TEN_THANG_EN, THU_NGAN_EN } from "@/lib/chu/tai-khoan";
 
 export const runtime = "nodejs";
 
-/** Lưới lịch 7 cột bằng flex (satori không nhận <text> trong SVG): ô ngày đã ghé = tròn vàng sáng có số, ngày khác = chấm mờ. */
-function Luoi({ o, nam, thang, ghe }: { o: number; nam: number; thang: number; ghe: Set<number> }) {
+function Luoi({ o, nam, thang, ghe, en }: { o: number; nam: number; thang: number; ghe: Set<number>; en: boolean }) {
   const cells = oLichThang(nam, thang);
+  const thu = en ? THU_NGAN_EN : THU_NGAN;
   return (
     <div style={{ display: "flex", flexDirection: "column", width: 7 * o }}>
       <div style={{ display: "flex" }}>
-        {THU_NGAN.map((t) => (
+        {thu.map((t) => (
           <div key={t} style={{ display: "flex", width: o, height: o * 0.6, alignItems: "center", justifyContent: "center", fontSize: o * 0.26, color: MAU.mo, letterSpacing: 1 }}>{t}</div>
         ))}
       </div>
@@ -40,6 +38,8 @@ function Luoi({ o, nam, thang, ghe }: { o: number; nam: number; thang: number; g
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaThang(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -48,27 +48,32 @@ export async function GET(req: Request) {
   const fonts = await napPhong();
   const tuThamSo = url.searchParams.get("tu") ?? "";
   const tu = MAU_TU.test(tuThamSo) ? tuThamSo : nd ? tuTuMa("tk", ma) : null;
-  const duPhong = `${GOC_QR}/hom-nay${tu ? `?tu=${tu}` : ""}`;
-  const qr = nd ? urlQr(`${GOC_QR}/the/thang/${ma}${tu ? `?tu=${tu}` : ""}`, duPhong) : duPhong;
+  const duPhong = `${GOC_QR}${en ? "/en/today" : "/hom-nay"}${tu ? `?tu=${tu}` : ""}`;
+  const qr = nd ? urlQr(`${GOC_QR}${en ? "/en/card/thang" : "/the/thang"}/${ma}${tu ? `?tu=${tu}` : ""}`, duPhong) : duPhong;
   const sao = saoRai(bam(ma || "thang"), doc ? 90 : 70, W, H);
   const ghe = new Set(nd?.g ?? []);
-  const o = doc ? 92 : 60;                                     // cạnh ô lịch
+  const o = doc ? 92 : 60;
   const lx = doc ? (W - 7 * o) / 2 : W - 64 - 7 * o, ly = doc ? 130 : 110;
   const soHang = nd ? oLichThang(nd.y, nd.m).length / 7 : 5;
+  const monEn = nd ? (TEN_THANG_EN[nd.m] ?? `Month ${nd.m}`) : "";
 
   const chu = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: doc ? "center" : "flex-start", textAlign: doc ? "center" : "left" }}>
       <div style={{ display: "flex", fontSize: doc ? 30 : 22, letterSpacing: 6, color: MAU.vang, textTransform: "uppercase" }}>
-        {nd ? `Tháng ${nd.m}/${nd.y} của ${nd.t}` : "Tháng của bạn"}
+        {en ? (nd ? `${nd.t}'s ${monEn} ${nd.y}` : "Your month") : (nd ? `Tháng ${nd.m}/${nd.y} của ${nd.t}` : "Tháng của bạn")}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 72 : 56, marginTop: doc ? 14 : 10, fontFamily: "Serif", lineHeight: 1.1, maxWidth: doc ? 940 : 560 }}>
-        {nd ? `${nd.g.length} buổi sáng được thắp` : "Những buổi sáng được thắp"}
+        {en
+          ? (nd ? `${nd.g.length} morning${nd.g.length === 1 ? "" : "s"} lit up` : "Mornings lit up")
+          : (nd ? `${nd.g.length} buổi sáng được thắp` : "Những buổi sáng được thắp")}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 32 : 24, marginTop: doc ? 20 : 14, color: MAU.mo2, maxWidth: doc ? 900 : 560, lineHeight: 1.35 }}>
-        {nd ? `Theo thần số, tháng ${nd.m} là tháng cá nhân ${nd.k}.` : "Mỗi ngày một con số, một câu tự soi của riêng bạn."}
+        {en
+          ? (nd ? `In numerology, ${monEn} was Personal Month ${nd.k}.` : "One daily number and reflection prompt of your own.")
+          : (nd ? `Theo thần số, tháng ${nd.m} là tháng cá nhân ${nd.k}.` : "Mỗi ngày một con số, một câu tự soi của riêng bạn.")}
       </div>
       <div style={{ display: "flex", fontSize: doc ? 32 : 22, marginTop: doc ? 26 : 18, color: MAU.chu, maxWidth: doc ? 900 : 560 }}>
-        Còn tháng này của bạn là tháng mấy?
+        {en ? "What Personal Month are you in?" : "Còn tháng này của bạn là tháng mấy?"}
       </div>
     </div>
   );
@@ -84,7 +89,7 @@ export async function GET(req: Request) {
         </svg>
         {nd && (
           <div style={{ display: "flex", position: "absolute", top: ly, left: lx }}>
-            <Luoi o={o} nam={nd.y} thang={nd.m} ghe={ghe} />
+            <Luoi o={o} nam={nd.y} thang={nd.m} ghe={ghe} en={en} />
           </div>
         )}
 
@@ -94,12 +99,12 @@ export async function GET(req: Request) {
 
         {doc ? (
           <div style={{ display: "flex", position: "absolute", top: H - 56 - 190 - 60, left: 0, width: W, justifyContent: "center" }}>
-            <ChanQr url={qr} canh={190} loiMoi="Quét để xem tháng này của bạn" doc />
+            <ChanQr url={qr} canh={190} loiMoi={en ? "Scan to see your month" : "Quét để xem tháng này của bạn"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ display: "flex", position: "absolute", top: H - 22 - 120, left: 64, width: W - 64 - 30, justifyContent: "space-between", alignItems: "flex-end" }}>
-            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>Hiểu Bản Thân · Tháng của tôi</div>
-            <ChanQr url={qr} canh={120} loiMoi="Quét để xem tháng này của bạn" />
+            <div style={{ display: "flex", fontSize: 18, color: MAU.mo2 }}>{en ? "Hieuban · My month" : "Hiểu Bản Thân · Tháng của tôi"}</div>
+            <ChanQr url={qr} canh={120} loiMoi={en ? "Scan to see your month" : "Quét để xem tháng này của bạn"} lang={lang} />
           </div>
         )}
       </div>

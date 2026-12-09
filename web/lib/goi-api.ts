@@ -1,7 +1,7 @@
 "use client";
 // Gọi route handler của web từ client (không gọi engine trực tiếp).
 import { useEffect, useState } from "react";
-import { fetchSao } from "@/lib/sao-client";
+import { fetchSao, kemNgonNgu } from "@/lib/sao-client";
 import { maNgonNguTrang } from "@/lib/ngon-ngu";
 
 /** CRO-1: route báo cáo trả Sao không mang chữ "luan-giai" trong đường dẫn (Bản đồ con số, Thời gian tới, Chân dung,
@@ -18,8 +18,8 @@ export function nguonCuaUrl(url: string, them: Record<string, string> = {}): "lu
 export class LoiSaoDaHoi extends Error {}
 
 export async function postJson<T>(url: string, body: unknown, them: Record<string, string> = {}, signal?: AbortSignal): Promise<T> {
-  const r = await fetchSao(url, { method: "POST", headers: { "content-type": "application/json", ...them }, body: JSON.stringify(body), signal },
-    nguonCuaUrl(url, them));
+  const init = kemNgonNgu(url, { method: "POST", headers: { "content-type": "application/json", ...them }, body: JSON.stringify(body), signal });
+  const r = await fetchSao(url, init, nguonCuaUrl(url, them));
   const d = (await r.json().catch(() => ({}))) as T & { error?: string };
   if (!r.ok) {
     const m = d.error ?? (maNgonNguTrang() === "vi" ? "Chưa tính được lúc này." : "Could not work this out right now.");

@@ -9,6 +9,7 @@ import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang } from "@/lib/seo";
 import { namAmHienTai } from "@/lib/tuoi-dan-gian";
 import { cacNamLich, duongLichAm, lichNgayCongKhai } from "@/lib/lich-am";
 import { LichAmNam } from "@/components/lich-am/LichAmNam";
+import { DuongDan } from "@/components/khung/DuongDan";
 import { homNayVN } from "@/lib/hoang-lich";
 import { AnhTomTat } from "@/components/seo/AnhTomTat";
 import { TraLoiNhanh, HoiDapHien } from "@/components/seo/TraLoiNhanh";
@@ -109,7 +110,7 @@ async function TrangEn() {
   const { c, ma } = await chuLichMayChu();
   const namAm = await namAmHienTai();
   const ds = Array.from({ length: 6 }, (_, i) => namAm - 2 + i);
-  const bang = await cacNamLich(namAm - 2, namAm + 12);
+  const [bang, lich] = await Promise.all([cacNamLich(namAm - 2, namAm + 12), lichNgayCongKhai(namAm)]);
   const ngay = (iso: string) => dinhNgay(iso, ma, "dai");
   const toi = bang?.find((x) => x.nam === namAm + 1);
   const tl = toi ? c("la.tl", { nam: String(toi.nam), can_chi: toi.can_chi, tet: ngay(toi.tet),
@@ -127,8 +128,10 @@ async function TrangEn() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": `${urlDayDu(DUONG_EN)}#trang`, url: urlDayDu(DUONG_EN), name: h1,
         description: c("la.seo_mo_ta"), inLanguage: "en", about: [{ "@type": "Thing", name: c("la.ld_about") }] }} />
       <JsonLd data={ldDuongDanEn([{ ten: c("la.nhan"), duong: DUONG_EN }])} />
+      <DuongDan ds={[{ ten: "Home", duong: "/en" }, { ten: c("la.nhan"), duong: DUONG_EN }]} className="mb-3" />
       <TieuDeMuc cap={1} nho={c("la.nhan")} lon={h1} mo_ta={c("la.dan")} />
       {tl && <div className="mb-6"><TraLoiNhanh chu={tl} en /></div>}
+      {lich && <LichAmNam d={lich} homNay={homNayVN()} className="mb-6" />}
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {ds.map((n) => (
           <li key={n}><Link href={duongLichAm(n, true)} className="block rounded-xl border border-line/70 p-4 text-center hover:border-gold/50">

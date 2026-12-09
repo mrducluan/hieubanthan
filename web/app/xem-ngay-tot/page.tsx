@@ -41,6 +41,8 @@ export default async function Page() {
           <XemNgayTot banDau={d} thang={t} />
           <p className="mt-4 text-xs text-fg-faint">{c("xnt.co_dinh")} <Link href={duongNgay(iso, true)} className="text-gold underline">{duongNgay(iso, true)}</Link></p>
           <NgayTotTheoViec className="mt-10" />
+          <MoiHoiQuyetDinh en className="mt-10" tu="xem_ngay_tot" tieuDe="Found a date, but still unsure whether to go ahead?"
+            loiDan="Auspicious dates answer “which day”. The Decision Advisor answers “whether to proceed, which month fits best, and what to prepare” for your exact plan." />
           <DoiChieuHiepKy ngayMacDinh={iso} en />
         </div>
       </TrangCongCu>

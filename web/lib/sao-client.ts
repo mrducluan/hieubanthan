@@ -2,7 +2,7 @@
 // SAO-2 — phía trình duyệt: mọi lời gọi có thể gặp "cửa Sao" (402 + can) đi qua fetchSao. Hộp thoại dùng chung
 // (components/sao/HopThoaiSao, gắn ở layout) hỏi người dùng: đăng nhập / đồng ý trừ Sao / nạp nhanh.
 // Đồng ý trừ Sao → gửi lại đúng yêu cầu kèm header x-dong-y-sao: 1 (máy chủ trừ SAU khi trả lời được).
-import { maNgonNguTrang } from "@/lib/ngon-ngu";
+import { LA_MA_EN, maNgonNguTrang } from "@/lib/ngon-ngu";
 import { dauTruongPhai } from "@/lib/truong-phai";
 import type { UuDai } from "@/lib/uu-dai";
 
@@ -88,7 +88,8 @@ export async function fetchSao(url: string, init: RequestInit, nguon: YeuCauSao[
     const tiep = `${window.location.pathname}${window.location.search}`;
     try { sessionStorage.setItem(QUAY_VE, tiep); } catch { /* chế độ riêng tư */ }
     const qua = typeof d.thuong === "number" && d.thuong > 0 ? `&qua=${d.thuong}` : "";
-    window.location.assign(`/dang-nhap?tiep=${encodeURIComponent(tiep)}&tu=bao_cao${qua}`);
+    const dangNhap = LA_MA_EN.test(maNgonNguTrang()) ? "/en/sign-in" : "/dang-nhap";
+    window.location.assign(`${dangNhap}?tiep=${encodeURIComponent(tiep)}&tu=bao_cao${qua}`);
     return new Promise<Response>(() => {});
   }
   const dongY = d.can === "xac_nhan_sao" && doc(TU_DONG_Y) === "1" ? true : await hoiSao({ ...d, nguon });

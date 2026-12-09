@@ -1,16 +1,17 @@
-// GET /og/ba-la?ma=…[&khung=doc] — BT-UI: ảnh thẻ "Ba lá của {tên} hôm nay". Concept: ba lá bài giấy ngà xoè nhẹ trên trời
-// đêm — lá Tarot (tên lá), lá Con số (số ngày cá nhân lớn), lá Thời khắc (đồng hồ + tên quẻ đầu ngày); QR + hieuban.com. 1200×630 · 1080×1350.
-// Dữ liệu CHỈ từ mã đã ký (docMaBaLa): tên hiển thị, số ngày, tên quẻ, ngày xem, lá Tarot khi mã có mang — không có ngày sinh.
+// GET /og/ba-la?ma=…[&khung=doc][&lang=en] — BT-UI: ảnh thẻ "Ba lá của {tên} hôm nay".
 import { ImageResponse } from "next/og";
 import { docMaBaLa, tuTuMa } from "@/lib/ma-moi";
-import { anhLaOg, bam, ChanQr, CO_ANH, khungTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
+import { anhLaOg, bam, ChanQr, CO_ANH, khungTuThamSo, langTuThamSo, MAU, napPhong, saoRai } from "@/lib/og-chung";
 import { GOC_QR, urlQr } from "@/lib/the-chia-se";
+import { mdUs } from "@/lib/chu/the-chia-se";
 
 export const runtime = "nodejs";
 const MUC = "#2a2140";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  const lang = langTuThamSo(url.searchParams.get("lang"));
+  const en = lang === "en";
   const ma = url.searchParams.get("ma") ?? "";
   const nd = docMaBaLa(ma);
   const khung = khungTuThamSo(url.searchParams.get("khung"));
@@ -18,19 +19,24 @@ export async function GET(req: Request) {
   const { width: W, height: H } = CO_ANH[khung];
   const fonts = await napPhong();
   const tu = nd ? tuTuMa("bl", ma) : null;
-  const qr = nd && tu ? urlQr(`${GOC_QR}/the/ba-la/${ma}?tu=${tu}`, `${GOC_QR}/hom-nay?tu=${tu}`) : `${GOC_QR}/hom-nay`;
+  const qr = en
+    ? (nd && tu ? urlQr(`${GOC_QR}/en/card/ba-la/${ma}?tu=${tu}`, `${GOC_QR}/en/today?tu=${tu}`) : `${GOC_QR}/en/today`)
+    : (nd && tu ? urlQr(`${GOC_QR}/the/ba-la/${ma}?tu=${tu}`, `${GOC_QR}/hom-nay?tu=${tu}`) : `${GOC_QR}/hom-nay`);
   const sao = saoRai(bam(ma || "ba-la"), doc ? 110 : 70, W, H);
-  const ngay = nd ? nd.d.split("-").reverse().slice(0, 2).join("/") : "";
+  const ngay = nd ? (en ? mdUs(nd.d) : nd.d.split("-").reverse().slice(0, 2).join("/")) : "";
   const rong = doc ? 250 : 170;
   const cao = Math.round(rong * (200 / 120));
   const abs = (top: number, left: number, width: number) => ({ display: "flex", position: "absolute" as const, top, left, width });
-  const la = [
+  const la = en ? [
+    { nhan: "Tarot", lon: null as string | null, ten: nd?.l?.[1] ?? "Flip to reveal", xoay: -6, y: 18 },
+    { nhan: "Number", lon: nd ? String(nd.n) : "?", ten: "Personal Day", xoay: 0, y: 0 },
+    { nhan: "Timing", lon: null, ten: nd?.q ? nd.q : "Favorable hours", xoay: 6, y: 18 },
+  ] : [
     { nhan: "Lá Tarot", lon: null as string | null, ten: nd?.l?.[1] ?? "Lật mới thấy", xoay: -6, y: 18 },
     { nhan: "Lá Con số", lon: nd ? String(nd.n) : "?", ten: "Ngày cá nhân", xoay: 0, y: 0 },
     { nhan: "Lá Thời khắc", lon: null, ten: nd?.q ? `Quẻ ${nd.q}` : "Giờ tốt · quẻ ngày", xoay: 6, y: 18 },
   ];
 
-  // TR-5: lá Tarot riêng (chỉ khi mã có mang) vẽ bằng tranh lá thật; thiếu tệp → ngôi sao như cũ.
   const tranh = nd?.l?.[0] ? await anhLaOg(nd.l[0]) : null;
   const hangLa = (
     <div style={{ display: "flex", gap: doc ? 26 : 22, justifyContent: "center", alignItems: "flex-start" }}>
@@ -47,7 +53,6 @@ export async function GET(req: Request) {
             ) : i === 0 ? (
               <svg width={rong * 0.46} height={rong * 0.46} viewBox="0 0 20 20"><path d="M10,0 L12.2,7.8 L20,10 L12.2,12.2 L10,20 L7.8,12.2 L0,10 L7.8,7.8 Z" fill={MUC} fillOpacity={0.85} /></svg>
             ) : (
-              /* Đồng hồ (không vẽ quẻ: hình quẻ phải đúng 6 hào thật, thẻ chỉ mang TÊN quẻ). */
               <svg width={rong * 0.46} height={rong * 0.46} viewBox="0 0 20 20">
                 <circle cx="10" cy="10" r="8.6" fill="none" stroke={MUC} strokeOpacity={0.85} strokeWidth="1.3" />
                 <path d="M10 4.6 V10 L13.6 12.2" fill="none" stroke={MUC} strokeOpacity={0.85} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -68,19 +73,27 @@ export async function GET(req: Request) {
           {sao.map(([x, y, r, o], i) => <circle key={i} cx={x} cy={y} r={r} fill={MAU.chu} fillOpacity={o} />)}
         </svg>
         <div style={{ ...abs(doc ? 90 : 40, 0, W), flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>Ba lá của ngày</div>
-          <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 64 : 44, marginTop: 8 }}>{nd ? `Ba lá của ${nd.t} ngày ${ngay}` : "Ba lá của bạn hôm nay"}</div>
-          <div style={{ display: "flex", fontSize: doc ? 30 : 22, marginTop: 8, color: MAU.vang }}>Còn ba lá của bạn là gì?</div>
+          <div style={{ display: "flex", fontSize: doc ? 26 : 17, letterSpacing: 6, color: MAU.mo, textTransform: "uppercase" }}>
+            {en ? "Three daily cards" : "Ba lá của ngày"}
+          </div>
+          <div style={{ display: "flex", fontFamily: "Serif", fontSize: doc ? 64 : 44, marginTop: 8 }}>
+            {en ? (nd ? `${nd.t}'s three cards · ${ngay}` : "Your three cards today") : (nd ? `Ba lá của ${nd.t} ngày ${ngay}` : "Ba lá của bạn hôm nay")}
+          </div>
+          <div style={{ display: "flex", fontSize: doc ? 30 : 22, marginTop: 8, color: MAU.vang }}>
+            {en ? "What are your three cards?" : "Còn ba lá của bạn là gì?"}
+          </div>
         </div>
         <div style={{ ...abs(doc ? 380 : 200, 0, W), justifyContent: "center" }}>{hangLa}</div>
         {doc ? (
           <div style={{ ...abs(1060, 0, W), flexDirection: "column", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: 22, color: MAU.mo2, marginBottom: 20 }}>Mỗi ngày ba lá mới, theo ngày sinh của bạn</div>
-            <ChanQr url={qr} canh={190} loiMoi="Quét để lật ba lá của bạn — miễn phí, không cần tài khoản" doc />
+            <div style={{ display: "flex", fontSize: 22, color: MAU.mo2, marginBottom: 20 }}>
+              {en ? "Three fresh cards each day, tailored to your birth date" : "Mỗi ngày ba lá mới, theo ngày sinh của bạn"}
+            </div>
+            <ChanQr url={qr} canh={190} loiMoi={en ? "Scan to flip your three cards — free, no account needed" : "Quét để lật ba lá của bạn — miễn phí, không cần tài khoản"} doc lang={lang} />
           </div>
         ) : (
           <div style={{ ...abs(H - 176, W - 136 - 48 - 300, 136 + 300), justifyContent: "flex-end", alignItems: "flex-end" }}>
-            <ChanQr url={qr} canh={136} loiMoi="Quét để lật ba lá của bạn" />
+            <ChanQr url={qr} canh={136} loiMoi={en ? "Scan to flip your three cards" : "Quét để lật ba lá của bạn"} lang={lang} />
           </div>
         )}
       </div>

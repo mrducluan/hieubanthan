@@ -93,12 +93,13 @@ test.describe("bảng đường dẫn", () => {
     expect(duongTheo("vi", "/than-so")).toBe("/than-so");
     expect(duongTheo("en", "/than-so")).toBe("/en/numerology");
     expect(duongTheo("en", "/tarot#la-ngay")).toBe("/en/tarot#la-ngay");
-    expect(duongTheo("en", "/huyen-hoc")).toBe("/huyen-hoc");       // chưa mở → link sang bản Việt (GĐ 8 đã mở /nhan-tuong)
+    expect(duongTheo("en", "/huyen-hoc")).toBe("/en/chinese-metaphysics");
+    expect(duongTheo("en", "/ky-mon")).toBe("/ky-mon");              // chưa mở → link sang bản Việt
     expect(duongTheo("en", "https://example.com/tu-vi")).toBe("https://example.com/tu-vi");
     expect(duongTheo("en", "/en/tarot")).toBe("/en/tarot");
     expect(duongTheo("en", "#neo")).toBe("#neo");
     expect(capHreflang("/than-so?x=1")).toEqual({ vi: "/than-so", en: "/en/numerology" });
-    expect(capHreflang("/huyen-hoc")).toBeNull();                   // GĐ 8 đã mở /nhan-tuong
+    expect(capHreflang("/ky-mon")).toBeNull();
     expect(khongCoBanAnh("/quan-tri/cai-dat")).toBe(true);
     expect(khongCoBanAnh("/tu-vi")).toBe(false);
     expect(banVietCuaTrang("/en/numerology/life-path/7")).toBe("/than-so/y-nghia-so/so-7");
@@ -109,13 +110,13 @@ test.describe("bảng đường dẫn", () => {
 
 test.describe("định dạng theo ngôn ngữ", () => {
   test("ngày, khoảng ngày, giờ", () => {
-    expect(dinhNgay("2026-11-10", "en")).toBe("10 November 2026");
+    expect(dinhNgay("2026-11-10", "en")).toBe("November 10, 2026");
     expect(dinhNgay("2026-11-10", "en-us")).toBe("November 10, 2026");
-    expect(dinhNgay("2026-11-10", "en", "day_du")).toBe("Tuesday, 10 November 2026");
-    expect(dinhNgay({ nam: 2027, thang: 2, ngay: 6 }, "en", "ngan")).toBe("6 Feb 2027");
+    expect(dinhNgay("2026-11-10", "en", "day_du")).toBe("Tuesday, November 10, 2026");
+    expect(dinhNgay({ nam: 2027, thang: 2, ngay: 6 }, "en", "ngan")).toBe("Feb 6, 2027");
     expect(dinhNgay("2026-11-10", "vi")).toContain("2026");
-    expect(dinhKhoangNgay("2027-02-04", "2027-03-05", "en")).toMatch(/^4 Feb\s*–\s*5 Mar 2027$/);
-    expect(dinhGio("14:05", "en")).toBe("14:05");
+    expect(dinhKhoangNgay("2027-02-04", "2027-03-05", "en")).toMatch(/^Feb 4\s*–\s*Mar 5, 2027$/);
+    expect(dinhGio("14:05", "en").replace(/ /g, " ")).toBe("2:05 PM");
     expect(dinhGio("14:05", "en-us").replace(/ /g, " ")).toBe("2:05 PM");
     expect(dinhGio("00:30", "en-us").replace(/ /g, " ")).toBe("12:30 AM");
   });
@@ -124,7 +125,7 @@ test.describe("định dạng theo ngôn ngữ", () => {
     expect(soNhieu(1, "en", { one: "{n} card", other: "{n} cards" })).toBe("1 card");
     expect(soNhieu(3, "en", { one: "{n} card", other: "{n} cards" })).toBe("3 cards");
     expect(soNhieu(1, "vi", { other: "{n} lá" })).toBe("1 lá");
-    expect(dinhDanhSach(["A", "B", "C"], "en")).toBe("A, B and C");
+    expect(dinhDanhSach(["A", "B", "C"], "en")).toBe("A, B, and C");
     expect(dinhDanhSach(["A", "B"], "en", "hoac")).toBe("A or B");
     expect(dinhTien(19000, "en").replace(/ /g, " ")).toMatch(/19,000/);
     expect(dinhTien(4.5, "en-us", "USD")).toBe("$4.50");
@@ -172,7 +173,7 @@ test.describe("trên trình duyệt", () => {
   });
 
   test("URL Anh của trang CHƯA mở: 404 tiếng Anh, không rewrite sang chữ Việt, không chuyển hướng", async ({ page }) => {
-    for (const u of ["/en/feng-shui/best-directions", "/en/chinese-metaphysics", "/en/huyen-hoc"]) {
+    for (const u of ["/en/qi-men", "/en/palmistry", "/en/family"]) {
       const r = await page.goto(u);
       expect(r!.status(), u).toBe(404);
       expect(new URL(page.url()).pathname, u).toBe(u);

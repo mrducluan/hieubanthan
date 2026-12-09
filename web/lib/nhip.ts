@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { postJson } from "@/lib/goi-api";
 import type { HoSo } from "@/lib/hoso";
+import { maNgonNguTrang } from "@/lib/ngon-ngu";
 
 export interface NhipThang { so: number; thang: number; nam: number; chu_de: string | null; nen: string | null }
 export interface NhipNam { so: number; nam: number; chu_de: string | null; nen: string | null }
@@ -18,10 +19,13 @@ const boNho = new Map<string, Nhip>();
 const khoaNgay = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 
 /** "Ngày cá nhân 6: hợp dành cho gia đình…" → "Hợp dành cho gia đình…". */
-export const boTienToNgay = (s: string) => { const t = s.replace(/^Ngày cá nhân \d+:\s*/, ""); return t.charAt(0).toUpperCase() + t.slice(1); };
+export const boTienToNgay = (s: string) => {
+  const t = s.replace(/^(?:Ngày cá nhân|Personal Day) \d+:\s*/i, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 
 export function useNhip(h: HoSo | null | undefined): Nhip | null {
-  const khoa = h ? `${h.ngay}-${h.thang}-${h.nam}|${khoaNgay()}` : "";
+  const khoa = h ? `${h.ngay}-${h.thang}-${h.nam}|${khoaNgay()}|${maNgonNguTrang()}` : "";
   const [kq, setKq] = useState<Nhip | null>(boNho.get(khoa) ?? null);
   useEffect(() => {
     if (!h) { setKq(null); return; }

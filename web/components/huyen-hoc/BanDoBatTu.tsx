@@ -295,7 +295,7 @@ function BanhXe({ bd, oTheoMa, namDang, setNam, chon, sang, traLoi, chonO, giam 
   const diemNoi = (ma: MaO) => diemTron(84, gocO(oTheoMa[ma]) + (ma[0] === "c" ? -16 : 16));
 
   return (
-    <svg ref={svg} viewBox="-300 -300 600 600" role="group" aria-label={c("bd.aria_hinh")} className="h-auto w-full touch-pan-y select-none"
+    <svg ref={svg} viewBox="-300 -300 600 600" role="group" aria-label={c("bd.aria_hinh")} className="ban-do-sao h-auto w-full touch-pan-y select-none"
       onPointerMove={(e) => { if (keo.current) theoTro(e); }} onPointerUp={() => { keo.current = false; }} onPointerCancel={() => { keo.current = false; }}>
       <defs>
         <radialGradient id="bd-tam" cx="50%" cy="40%" r="65%">
@@ -432,7 +432,7 @@ function NgoiSao({ bd, namDang, chon, chonO, chonHanh }: {
   const namH = new Set([namDang.hanh_can, namDang.hanh_chi]);
   const rNut = (h: HanhBanDo) => 24 + Math.sqrt(Math.max(h.phan_tram, 0) / 100) * 52;
   return (
-    <svg viewBox="-300 -300 600 600" role="group" aria-label={c("bd.che.nam_hanh")} className="h-auto w-full select-none">
+    <svg viewBox="-300 -300 600 600" role="group" aria-label={c("bd.che.nam_hanh")} className="ban-do-sao h-auto w-full select-none">
       <defs>
         <marker id="bd-mui" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M0 0L10 5L0 10z" fill="rgb(var(--jade))" />

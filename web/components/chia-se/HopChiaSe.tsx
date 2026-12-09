@@ -1,45 +1,35 @@
 "use client";
 // HCS-1 — MỘT giao diện chia sẻ cho mọi thẻ và mọi trang (docs/HOP-CHIA-SE.md):
-//  · `BangGui` — phần gửi: ảnh xem trước (đúng ảnh bạn bè thấy khi nhận link) · chọn lời nhắn soạn sẵn theo thẻ / trang ·
-//    kênh gửi xếp theo nơi người dùng đứng (Zalo, Messenger, Facebook, Gửi ảnh, Chép, Lưu ảnh, Khác) · ô link + Chép.
-//  · `HopGui` — `BangGui` trong hộp trượt (Sheet) cho các nút một chạm (thẻ ngày, xông đất, huy hiệu, trang công khai).
-//  · `NutRuBan` — nút mời chia sẻ chung (viền vàng + vệt sáng, dòng phụ nói rõ thẻ KHÔNG có gì riêng tư).
-// "Gửi ảnh" gửi thẳng TỆP ảnh dọc qua hộp chia sẻ của máy (Zalo, Messenger, Story) — tệp được tải sẵn lúc hộp mở để lần bấm
-// vẫn còn là "cú bấm của người dùng" (Safari mất quyền chia sẻ nếu chờ mạng sau khi bấm). Trình duyệt trong app không lưu được
-// ảnh bằng <a download> → nhắc "nhấn giữ ảnh để lưu". Không SDK bên thứ ba; Facebook mở link chia sẻ công khai ở tab mới.
+//  · `BangGui` — phần gửi: ảnh xem trước · chọn lời nhắn soạn sẵn · kênh gửi · ô link + Chép.
+//  · `HopGui` — `BangGui` trong hộp trượt (Sheet).
+//  · `NutRuBan` — nút mời chia sẻ chung.
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Download, ImageUp, Loader2, MessageCircle, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ChepTay, chepLink } from "@/components/chia-se/GuiLink";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { taoChu } from "@/lib/chu-trang";
+import { CHU_HOP_CHIA_SE, NHAN_KENH_EN } from "@/lib/chu/hop-chia-se";
 import { ghi } from "@/lib/do-luong";
 import { appNhung, type AppNhung } from "@/lib/trinh-duyet-nhung";
 import { ghepLoiNhan, laDienThoai, thuTuKenh, urlFacebook, urlMessenger, type Kenh } from "@/lib/kenh-chia-se";
 import type { LoiNhan } from "@/lib/loi-nhan-chia-se";
 
 export interface BangGuiProps {
-  /** Mã loại cho đo lường (share_target{kind}). */
   kind: string;
-  /** Link gửi đi (đã gắn ?tu=, ?gt=). */
   url: string;
-  /** Mã ?tu= của link (đo). */
   tu?: string | null;
-  /** Ảnh ngang 1200×630 — đúng ảnh hiện khi dán link vào Zalo / Messenger. */
   anh?: string | null;
-  /** Ảnh dọc 1080×1350 có QR — để gửi tệp / lưu đăng story. Thiếu → dùng ảnh ngang. */
   anhDoc?: string | null;
   tenTep?: string;
-  /** Tiêu đề cho hộp chia sẻ của máy. */
   tieuDe: string;
   loiNhan: LoiNhan[];
   testIdLink?: string;
   testIdAnh?: string;
-  /** Đo thêm khi lưu ảnh (giữ sự kiện cũ share_created{kind: …_anh}). */
   onLuuAnh?: () => void;
-  /** Gọi MỘT lần khi người dùng bấm kênh gửi / chép / lưu ảnh đầu tiên (thẻ tạo sẵn mà không gửi thì không tính là đã chia sẻ). */
   onGuiDau?: () => void;
-  /** Dòng thưởng mời, quyền riêng tư… đặt dưới cùng. */
   children?: ReactNode;
 }
 
@@ -53,7 +43,6 @@ function BieuTuong({ k }: { k: Kenh }) {
     case "zalo": return <span className={`${vong} bg-[#0068FF] text-[0.62rem] font-bold tracking-tight text-white`} aria-hidden>Zalo</span>;
     case "messenger": return <span className={`${vong} bg-gradient-to-br from-[#0099FF] via-[#A033FF] to-[#FF5280] text-white`} aria-hidden><MessageCircle className="size-4" /></span>;
     case "facebook": return (
-      // Dấu hiệu Facebook chính thức: đĩa xanh #1877F2, chữ f trắng (khoét trong đường vẽ, nền span trắng lộ ra).
       <span className={`${vong} bg-white`} aria-hidden>
         <svg viewBox="0 0 24 24" className="size-8" fill="#1877F2"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
       </span>
@@ -65,7 +54,6 @@ function BieuTuong({ k }: { k: Kenh }) {
   }
 }
 
-/** Tải sẵn ảnh dọc thành tệp để gửi qua hộp chia sẻ của máy. Không gửi được tệp → null. */
 function useTepAnh(src: string | null | undefined, ten: string): File | null {
   const [tep, setTep] = useState<File | null>(null);
   useEffect(() => {
@@ -87,8 +75,12 @@ function useTepAnh(src: string | null | undefined, ten: string): File | null {
 
 export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.png", tieuDe, loiNhan, testIdLink = "link-chia-se",
   testIdAnh = "luu-anh-chia-se", onLuuAnh, onGuiDau, children }: BangGuiProps) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const c = taoChu(CHU_HOP_CHIA_SE, null, ngonNgu);
+
   const [chon, setChon] = useState(0);
-  const [sua, setSua] = useState<string | null>(null);   // người dùng sửa lời → dùng chữ của họ
+  const [sua, setSua] = useState<string | null>(null);
   const [moLoi, setMoLoi] = useState(false);
   const [bao, setBao] = useState<string | null>(null);
   const [chepTay, setChepTay] = useState<string | null>(null);
@@ -107,8 +99,12 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
 
   const loi = loiNhan[Math.min(chon, loiNhan.length - 1)] ?? { ma: "chung", chu: "" };
   const chu = sua ?? loi.chu;
-  const kenh = useMemo(() => thuTuKenh({ dienThoai: moiTruong.dienThoai, app: moiTruong.app, coGuiTep: Boolean(tep), coAnh: Boolean(anhGui) }),
-    [moiTruong, tep, anhGui]);
+  // Trên bản Anh bỏ kênh Zalo (chỉ thị trường Việt Nam).
+  const kenh = useMemo(() => {
+    const ds = thuTuKenh({ dienThoai: moiTruong.dienThoai, app: moiTruong.app, coGuiTep: Boolean(tep), coAnh: Boolean(anhGui) });
+    return en ? ds.filter((k) => k !== "zalo") : ds;
+  }, [moiTruong, tep, anhGui, en]);
+  const nhanKenh = en ? NHAN_KENH_EN : NHAN_KENH;
 
   function baoTam(s: string) { setBao(s); window.setTimeout(() => setBao((x) => (x === s ? null : x)), 4000); }
   function doKenh(k: Kenh, ket: string) {
@@ -129,7 +125,7 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
       doKenh(k, "da_gui");
     } catch (e) {
       if ((e as { name?: string } | null)?.name === "AbortError") { doKenh(k, "huy"); return; }
-      await chepChu(k, "Máy chưa mở được hộp chia sẻ — đã chép lời nhắn và link, bạn dán vào ứng dụng muốn gửi.");
+      await chepChu(k, c("cs.loi_share_fallback"));
     }
   }
 
@@ -137,9 +133,8 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
     switch (k) {
       case "zalo":
         if (moiTruong.coShare) return chiaSeMay(k);
-        return chepChu(k, "Đã chép lời nhắn và link — mở Zalo rồi dán vào cuộc trò chuyện.");
+        return chepChu(k, c("cs.chep_zalo"));
       case "messenger":
-        // Messenger chỉ nhận link → chép lời nhắn trước để người gửi dán thêm nếu muốn.
         await chepLink(chu);
         doKenh(k, "mo_app");
         window.location.href = urlMessenger(url);
@@ -152,10 +147,10 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         if (tep) return chiaSeMay(k, [tep]);
         return;
       case "chep":
-        return chepChu(k, "Đã chép lời nhắn và link.");
+        return chepChu(k, c("cs.da_chep_full"));
       case "khac":
         if (moiTruong.coShare) return chiaSeMay(k);
-        return chepChu(k, "Đã chép lời nhắn và link.");
+        return chepChu(k, c("cs.da_chep_full"));
       default:
         return;
     }
@@ -172,36 +167,35 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
       {anh && (
         <figure className="space-y-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- ảnh /og động, không qua bộ tối ưu ảnh */}
-          <img src={anh} alt="Ảnh bạn bè sẽ thấy khi nhận link" width={1200} height={630} loading="eager"
+          <img src={anh} alt={c("cs.xem_truoc_alt")} width={1200} height={630} loading="eager"
             className="mx-auto aspect-[1200/630] w-full max-w-[22rem] rounded-xl border border-line bg-surface-2 object-cover sm:max-w-none" data-testid="xem-truoc-chia-se" />
           <figcaption className="text-xs text-fg-faint">
-            Bạn bè sẽ thấy ảnh này khi nhận link — không có ngày sinh của bạn.
-            {moiTruong.dienThoai && !tep ? " Nhấn giữ ảnh để lưu." : ""}
+            {c("cs.xem_truoc_cap")}
+            {moiTruong.dienThoai && !tep ? c("cs.nhan_giu") : ""}
           </figcaption>
         </figure>
       )}
 
       {loiNhan.length > 0 && (
-        // Lời đang chọn hiện gọn ngay trên các nút gửi; "Đổi lời nhắn" mở danh sách — kênh gửi luôn nằm trong màn đầu điện thoại.
         <fieldset className="space-y-2">
           <legend className="flex w-full items-center justify-between gap-2 text-sm font-medium text-fg">
-            <span>Lời nhắn gửi kèm</span>
+            <span>{c("cs.loi_nhan_td")}</span>
             {sua === null && (
               <span className="flex gap-3 text-xs font-normal">
                 {loiNhan.length > 1 && (
                   <button type="button" className="text-gold hover:underline" aria-expanded={moLoi} onClick={() => setMoLoi((x) => !x)} data-testid="doi-loi-nhan">
-                    {moLoi ? "Thu gọn" : `Đổi lời (${loiNhan.length})`}
+                    {moLoi ? c("cs.thu_gon") : c("cs.doi_loi", { so: String(loiNhan.length) })}
                   </button>
                 )}
-                <button type="button" className="text-gold hover:underline" onClick={() => { setSua(loi.chu); setMoLoi(false); }} data-testid="sua-loi-nhan">Sửa</button>
+                <button type="button" className="text-gold hover:underline" onClick={() => { setSua(loi.chu); setMoLoi(false); }} data-testid="sua-loi-nhan">{c("cs.sua")}</button>
               </span>
             )}
           </legend>
           {sua !== null ? (
-            <textarea value={sua} maxLength={280} rows={3} onChange={(e) => setSua(e.target.value)} aria-label="Lời nhắn của bạn"
+            <textarea value={sua} maxLength={280} rows={3} onChange={(e) => setSua(e.target.value)} aria-label={c("cs.o_loi_aria")}
               className="w-full rounded-xl border border-line bg-surface p-3 text-sm text-fg focus:border-gold focus:outline-none" data-testid="o-loi-nhan" />
           ) : (
-            <div className="space-y-1.5" role="radiogroup" aria-label="Chọn lời nhắn">
+            <div className="space-y-1.5" role="radiogroup" aria-label={c("cs.chon_loi_aria")}>
               {loiNhan.map((l, i) => (moLoi || chon === i) && (
                 <label key={l.ma} className={`flex cursor-pointer gap-2 rounded-xl border px-3 py-2 text-sm transition-colors ${
                   chon === i ? "glass border-gold/60 text-fg" : "border-line text-fg-muted hover:border-gold/40"}`}>
@@ -219,13 +213,13 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         {kenh.map((k) => k === "luu_anh" && anhGui ? (
           <a key={k} href={anhGui} download={tenTep} onClick={() => { doKenh(k, "tai"); onLuuAnh?.(); }} data-testid={testIdAnh}
             className="flex min-h-12 items-center gap-2.5 rounded-xl border border-line bg-surface-2/40 px-3 py-2 text-sm font-medium text-fg hover:border-gold/50">
-            <BieuTuong k={k} /> {NHAN_KENH[k]}
+            <BieuTuong k={k} /> {nhanKenh[k]}
           </a>
         ) : (
           <button key={k} type="button" onClick={() => void bam(k)} data-testid={`kenh-${k}`}
             className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm font-medium text-fg hover:border-gold/50 ${
               k === kenh[0] ? "glass border-gold/55" : "border-line bg-surface-2/40"}`}>
-            <BieuTuong k={k} /> {NHAN_KENH[k]}
+            <BieuTuong k={k} /> {nhanKenh[k]}
           </button>
         ))}
       </div>
@@ -233,9 +227,9 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
       {chepTay && <ChepTay url={chepTay} />}
 
       <div className="flex gap-2">
-        <Input readOnly value={url} aria-label="Link chia sẻ" onFocus={(e) => e.currentTarget.select()} className="text-sm" data-testid={testIdLink} />
+        <Input readOnly value={url} aria-label={c("cs.link_aria")} onFocus={(e) => e.currentTarget.select()} className="text-sm" data-testid={testIdLink} />
         <Button variant="secondary" onClick={() => void chepChiLink()} className="shrink-0" data-testid="chep-link-chia-se">
-          {daChepLink ? <Check aria-hidden /> : <Copy aria-hidden />}{daChepLink ? "Đã chép" : "Chép link"}
+          {daChepLink ? <Check aria-hidden /> : <Copy aria-hidden />}{daChepLink ? c("cs.da_chep") : c("cs.chep_link")}
         </Button>
       </div>
       {children}
@@ -243,11 +237,12 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
   );
 }
 
-/** Hộp trượt chứa `BangGui` — cho nút một chạm. `gui` null trong lúc máy chủ ký link. */
 export function HopGui({ mo, onMoChange, tieuDeHop, moTa, dang, loi, gui, children }: {
   mo: boolean; onMoChange: (mo: boolean) => void; tieuDeHop: string; moTa?: string; dang?: boolean; loi?: string | null;
   gui: BangGuiProps | null; children?: ReactNode;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const c = taoChu(CHU_HOP_CHIA_SE, null, ngonNgu);
   return (
     <Sheet open={mo} onOpenChange={onMoChange}>
       <SheetContent title={tieuDeHop} description={moTa} data-testid="hop-chia-se">
@@ -255,7 +250,7 @@ export function HopGui({ mo, onMoChange, tieuDeHop, moTa, dang, loi, gui, childr
           <p role="alert" className="text-sm text-cinnabar">{loi}</p>
         ) : (
           <p className="flex items-center gap-2 text-sm text-fg-muted" role="status">
-            <Loader2 className={`size-4 ${dang ? "animate-spin" : ""}`} aria-hidden /> Đang chuẩn bị thẻ…
+            <Loader2 className={`size-4 ${dang ? "animate-spin" : ""}`} aria-hidden /> {c("cs.dang_chuan_bi")}
           </p>
         )}
       </SheetContent>
@@ -263,11 +258,9 @@ export function HopGui({ mo, onMoChange, tieuDeHop, moTa, dang, loi, gui, childr
   );
 }
 
-/** Nút mời chia sẻ chung: viền vàng, vệt sáng (tắt khi giảm chuyển động — .nut-sang), dòng phụ nói rõ thẻ có gì / không có gì. */
 export function NutRuBan({ nhan, phu, onClick, dang, testId, nho = false, className = "" }: {
   nhan: string; phu?: string; onClick: () => void; dang?: boolean; testId?: string; nho?: boolean; className?: string;
 }) {
-  // Tên nút cho trình đọc màn hình = chính nhãn; dòng phụ là mô tả (aria-describedby).
   const idPhu = useId();
   const coPhu = Boolean(phu && !nho);
   return (

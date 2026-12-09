@@ -6,21 +6,25 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Target } from "lucide-react";
 import Link from "@/components/khung/Lien";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { ghi } from "@/lib/do-luong";
-import { CAU_QUYET_DINH, datCauChoCoVan, duongCoVan } from "@/lib/cau-hoi-co-van";
+import { CAU_QUYET_DINH, CAU_QUYET_DINH_EN, datCauChoCoVan, duongCoVan } from "@/lib/cau-hoi-co-van";
 
 /** `chu`: chữ đã chọn ở máy chủ (hàm tra chữ không đi qua ranh giới server → client). */
 export interface ChuHoiQuyetDinh { nho: string; o_goi_y: string; nut: string; chip_nhan: string; ghi_chu: string; lien_kinh_doanh: string }
 export function HoiQuyetDinh({ chu }: { chu: ChuHoiQuyetDinh }) {
   const router = useRouter();
+  const en = useNgonNgu().ngonNgu === "en";
+  const dg = useDuong();
   const [cau, setCau] = useState("");
   const gui = (e: React.FormEvent) => {
     e.preventDefault();
     if (cau.trim().length < 3) return;
     ghi("cross_cta_clicked", { tu: "trang_chu", den: "co_van", kind: "o_hoi" });   // chỉ mã, không có chữ người dùng
     datCauChoCoVan(cau);
-    router.push("/co-van");
+    router.push(dg("/co-van"));
   };
+  const chips = en ? CAU_QUYET_DINH_EN : CAU_QUYET_DINH;
   return (
     <div className="glass rounded-3xl p-5 sm:p-7" data-testid="hoi-quyet-dinh">
       <form onSubmit={gui} className="flex flex-col gap-3 sm:flex-row">
@@ -34,9 +38,9 @@ export function HoiQuyetDinh({ chu }: { chu: ChuHoiQuyetDinh }) {
         </button>
       </form>
       <ul className="mt-3 flex flex-wrap gap-2" aria-label={chu.chip_nhan}>
-        {CAU_QUYET_DINH.map((q) => (
+        {chips.map((q) => (
           <li key={q}>
-            <Link href={duongCoVan(q)} onClick={() => ghi("cross_cta_clicked", { tu: "trang_chu", den: "co_van", kind: "chip" })}
+            <Link href={duongCoVan(q, en)} onClick={() => ghi("cross_cta_clicked", { tu: "trang_chu", den: "co_van", kind: "chip" })}
               className="inline-flex min-h-10 items-center gap-1 rounded-full border border-line/70 bg-bg/50 px-3.5 py-1.5 text-xs text-fg-muted transition-colors hover:border-gold/50 hover:text-fg">
               {q}
             </Link>
@@ -45,7 +49,7 @@ export function HoiQuyetDinh({ chu }: { chu: ChuHoiQuyetDinh }) {
       </ul>
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-faint">
         <span>{chu.ghi_chu}</span>
-        <Link href="/co-van-kinh-doanh" className="inline-flex items-center gap-1 text-gold hover:underline">{chu.lien_kinh_doanh} <ArrowRight className="size-3" aria-hidden /></Link>
+        <Link href={dg("/co-van-kinh-doanh")} className="inline-flex items-center gap-1 text-gold hover:underline">{chu.lien_kinh_doanh} <ArrowRight className="size-3" aria-hidden /></Link>
       </p>
     </div>
   );

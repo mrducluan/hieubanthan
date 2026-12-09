@@ -7,6 +7,7 @@ import { BookOpen, Briefcase, Check, Copy, Sparkles } from "lucide-react";
 import { BaoLoi } from "@/components/khung/BaoLoi";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
 import { Button } from "@/components/ui/button";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { ghi } from "@/lib/do-luong";
 import { hoTenList, type HoSo } from "@/lib/hoso";
 import { cn } from "@/lib/utils";
@@ -31,10 +32,10 @@ interface BaiPhillips {
   luu_y: string;
 }
 
-const TRANG_THAI: Record<string, { nhan: string; mau: string }> = {
-  da_qua: { nhan: "Đã qua", mau: "border-line text-fg-faint bg-surface/60" },
-  dang_trong: { nhan: "Đang ở chặng này", mau: "border-[rgb(var(--tot)/0.6)] text-[rgb(var(--tot-chu))] bg-[rgb(var(--tot)/0.1)] font-semibold" },
-  sap_toi: { nhan: "Sắp tới", mau: "border-gold/50 text-gold bg-gold/10 font-medium" },
+const TRANG_THAI: Record<string, { nhan: string; en: string; mau: string }> = {
+  da_qua: { nhan: "Đã qua", en: "Past", mau: "border-line text-fg-faint bg-surface/60" },
+  dang_trong: { nhan: "Đang ở chặng này", en: "Current pinnacle", mau: "border-[rgb(var(--tot)/0.6)] text-[rgb(var(--tot-chu))] bg-[rgb(var(--tot)/0.1)] font-semibold" },
+  sap_toi: { nhan: "Sắp tới", en: "Upcoming", mau: "border-gold/50 text-gold bg-gold/10 font-medium" },
 };
 
 const SAO_NEN = [
@@ -61,25 +62,28 @@ const POS_PEAK = [
 
 /** Tải bài đọc Phillips — dùng chung cho số lớn đầu trang và bài đọc bên dưới (một lượt gọi, hai chỗ cùng một số). */
 export function usePhillips(hoSo: HoSo | null | undefined, quyUoc: "tong_het" | "tung_phan", bat: boolean) {
+  const { ngonNgu, ma } = useNgonNgu();
+  const en = ngonNgu === "en";
   const [kq, setKq] = useState<BaiPhillips | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
-  const khoa = hoSo ? `${hoSo.ho_ten}|${hoSo.ngay}|${hoSo.thang}|${hoSo.nam}|${quyUoc}` : "";
+  const khoa = hoSo ? `${hoSo.ho_ten}|${hoSo.ngay}|${hoSo.thang}|${hoSo.nam}|${quyUoc}|${ma}` : "";
   const tai = async () => {
     if (!hoSo) return;
     setLoi(null);
+    const errMacDinh = en ? "Could not load the Phillips numerology reading right now." : "Chưa tải được bài đọc phái Phillips.";
     try {
       const res = await fetch("/api/thanso/phillips", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", ...(en ? { "x-ngon-ngu": ma } : {}) },
         body: JSON.stringify({
           ho_ten: hoTenList(hoSo), ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam, quy_uoc_duong_doi: quyUoc,
         }),
       });
       const d = (await res.json()) as BaiPhillips & { error?: string };
-      if (!res.ok) throw new Error(d.error || "Chưa tải được bài đọc phái Phillips.");
+      if (!res.ok) throw new Error(d.error || errMacDinh);
       setKq(d);
     } catch (e) {
-      setLoi(e instanceof Error ? e.message : "Chưa tải được bài đọc phái Phillips.");
+      setLoi(e instanceof Error ? e.message : errMacDinh);
     }
   };
   useEffect(() => { setKq(null); if (bat && hoSo) void tai(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [khoa, bat]);
@@ -88,12 +92,14 @@ export function usePhillips(hoSo: HoSo | null | undefined, quyUoc: "tong_het" | 
 export type { BaiPhillips };
 
 export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof usePhillips> }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const { kq, loi, tai } = du;
   const [chonDinh, setChonDinh] = useState<number | null>(null);
   const [daChep, setDaChep] = useState(false);
 
   if (loi) return <BaoLoi loi={loi} thuLai={tai} />;
-  if (!kq) return <KhungTai dong={4} nhan="Đang dựng 4 Đỉnh Kim Tự Tháp…" />;
+  if (!kq) return <KhungTai dong={4} nhan={en ? "Building your 4 Pyramids…" : "Đang dựng 4 Đỉnh Kim Tự Tháp…"} />;
 
   const scd = kq.so_chu_dao;
   const ktt = kq.kim_tu_thap;
@@ -112,12 +118,19 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
   const tacGia = kq.sach_goc ? `${kq.sach_goc.tac_gia} · ${kq.sach_goc.ten}` : "David A. Phillips, Ph.D.";
 
   const saoChep = async () => {
-    const tom = [
-      `✨ ${kq.ho_ten} — Thần số học phái Phillips`,
-      `• Số Chủ Đạo: ${scd.dang_day_du} (${scd.nghia.ten})`,
-      `• 4 Đỉnh Kim Tự Tháp: ${ktt.dinh.map((p) => `Đỉnh ${p.dinh}: số ${p.so} (${p.tuoi}t · ${p.nam})`).join(" | ")}`,
-      `Xem tại https://hieuban.com/than-so`,
-    ].join("\n");
+    const tom = en
+      ? [
+          `✨ ${kq.ho_ten} — Phillips Numerology`,
+          `• Ruling Number: ${scd.dang_day_du} (${scd.nghia.ten})`,
+          `• 4 Pyramids: ${ktt.dinh.map((p) => `Peak ${p.dinh}: #${p.so} (age ${p.tuoi} · ${p.nam})`).join(" | ")}`,
+          `Read at https://hieuban.com/en/numerology`,
+        ].join("\n")
+      : [
+          `✨ ${kq.ho_ten} — Thần số học phái Phillips`,
+          `• Số Chủ Đạo: ${scd.dang_day_du} (${scd.nghia.ten})`,
+          `• 4 Đỉnh Kim Tự Tháp: ${ktt.dinh.map((p) => `Đỉnh ${p.dinh}: số ${p.so} (${p.tuoi}t · ${p.nam})`).join(" | ")}`,
+          `Xem tại https://hieuban.com/than-so`,
+        ].join("\n");
     try {
       await navigator.clipboard.writeText(tom);
       setDaChep(true);
@@ -145,7 +158,7 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
             <p className="mt-1 font-mono text-xs text-fg-faint">{scd.cach_tinh}</p>
           </div>
           <Button type="button" size="sm" variant="secondary" onClick={saoChep} data-testid="phillips-copy">
-            {daChep ? <><Check className="size-4 text-[rgb(var(--tot-chu))]" aria-hidden /> Đã chép tóm tắt</> : <><Copy className="size-4" aria-hidden /> Chép thẻ chia sẻ</>}
+            {daChep ? <><Check className="size-4 text-[rgb(var(--tot-chu))]" aria-hidden /> {en ? "Summary copied" : "Đã chép tóm tắt"}</> : <><Copy className="size-4" aria-hidden /> {en ? "Copy share card" : "Chép thẻ chia sẻ"}</>}
           </Button>
         </div>
 
@@ -157,7 +170,7 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
 
         {kq.doi_chieu_pitago.lech && kq.doi_chieu_pitago.ly_do && (
           <div className="rounded-xl border border-moon/40 bg-moon/[0.07] px-4 py-3 text-sm text-fg" data-testid="phillips-lech-pitago" id="vi-sao-hai-so">
-            <b className="text-moon">Vì sao khác phái Pitago?</b> {kq.doi_chieu_pitago.ly_do}
+            <b className="text-moon">{en ? "Why does this differ from Pythagorean?" : "Vì sao khác phái Pitago?"}</b> {kq.doi_chieu_pitago.ly_do}
           </div>
         )}
 
@@ -166,11 +179,11 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
         {/* 2 cột rõ nét: Mặt tích cực vs Mặt tiêu cực cần chú ý */}
         <div className="grid gap-3 md:grid-cols-2 text-sm">
           <div className="the-tot rounded-xl border p-4">
-            <p className="eyebrow !text-[rgb(var(--tot-chu))]">Mặt tích cực nổi bật</p>
+            <p className="eyebrow !text-[rgb(var(--tot-chu))]">{en ? "Key strengths" : "Mặt tích cực nổi bật"}</p>
             <p className="mt-1.5 leading-relaxed text-fg">{scd.nghia.diem_manh}</p>
           </div>
           <div className="the-chuy rounded-xl border p-4">
-            <p className="eyebrow !text-[rgb(var(--chuy-chu))]">Mặt tiêu cực &amp; điều nên chú ý</p>
+            <p className="eyebrow !text-[rgb(var(--chuy-chu))]">{en ? "Shadow side & watch-outs" : "Mặt tiêu cực & điều nên chú ý"}</p>
             <p className="mt-1.5 leading-relaxed text-fg">{scd.nghia.can_chu_y}</p>
           </div>
         </div>
@@ -178,18 +191,18 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
         {scd.nghia.nghe_phu_hop && (
           <div className="flex items-start gap-2.5 rounded-xl border border-line/70 bg-surface/40 px-4 py-3 text-sm text-fg-muted">
             <Briefcase className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-            <p><b className="text-fg">Hướng nghề hợp sở trường:</b> {scd.nghia.nghe_phu_hop}</p>
+            <p><b className="text-fg">{en ? "Career paths that fit your strengths:" : "Hướng nghề hợp sở trường:"}</b> {scd.nghia.nghe_phu_hop}</p>
           </div>
         )}
 
         {scd.nghia.sach_ghi && (
           <p className="flex items-center gap-1.5 text-xs text-fg-faint">
-            <BookOpen className="size-3.5" aria-hidden /> Tóm ý theo {tacGia}, {scd.nghia.sach_ghi.trang}
+            <BookOpen className="size-3.5" aria-hidden /> {en ? `Summarized from ${tacGia}, ${scd.nghia.sach_ghi.trang}` : `Tóm ý theo ${tacGia}, ${scd.nghia.sach_ghi.trang}`}
           </p>
         )}
 
         <p className="rounded-xl border border-line/70 bg-bg/50 px-4 py-3 text-sm italic text-fg-muted">
-          Tự soi: “{scd.nghia.tu_soi}”
+          {en ? "Reflect:" : "Tự soi:"} “{scd.nghia.tu_soi}”
         </p>
       </motion.section>
 
@@ -197,13 +210,15 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
       <section aria-labelledby="ktt-tieu-de" className="space-y-5">
         <TieuDeMuc
           id="ktt-tieu-de"
-          nho="4 Đỉnh Kim Tự Tháp · Chu kỳ 9 năm"
-          lon="Bốn cột mốc trưởng thành của bạn"
-          mo_ta="Bấm vào từng đỉnh trên Kim Tự Tháp để xem cơ hội nổi bật, điểm tiêu cực cần chú ý và nguyên văn sách gốc."
+          nho={en ? "4 Pyramids · 9-Year Cycles" : "4 Đỉnh Kim Tự Tháp · Chu kỳ 9 năm"}
+          lon={en ? "Your four maturity milestones" : "Bốn cột mốc trưởng thành của bạn"}
+          mo_ta={en
+            ? "Tap each peak on the Pyramid diagram to explore its main opportunity, watch-outs, and source reference."
+            : "Bấm vào từng đỉnh trên Kim Tự Tháp để xem cơ hội nổi bật, điểm tiêu cực cần chú ý và nguyên văn sách gốc."}
         />
 
         <div className="ktt-san glass rounded-2xl border border-jade/30 p-4 sm:p-6">
-          <svg viewBox="0 0 560 330" className="mx-auto w-full max-w-2xl select-none" role="img" aria-label="Sơ đồ 4 Đỉnh Kim Tự Tháp Thần số học phái Phillips">
+          <svg viewBox="0 0 560 330" className="mx-auto w-full max-w-2xl select-none" role="img" aria-label={en ? "Phillips Numerology 4 Pyramids diagram" : "Sơ đồ 4 Đỉnh Kim Tự Tháp Thần số học phái Phillips"}>
             <defs>
               <linearGradient id="kttGold" x1="0%" y1="100%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="rgb(var(--tot))" stopOpacity="0.85" />
@@ -266,9 +281,9 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
             ))}
 
             {[
-              { label: "Tháng", val: ktt.chan_de.thang, pos: POS_BASE.thang },
-              { label: "Ngày", val: ktt.chan_de.ngay, pos: POS_BASE.ngay },
-              { label: "Năm", val: ktt.chan_de.nam, pos: POS_BASE.nam },
+              { label: en ? "Month" : "Tháng", val: ktt.chan_de.thang, pos: POS_BASE.thang },
+              { label: en ? "Day" : "Ngày", val: ktt.chan_de.ngay, pos: POS_BASE.ngay },
+              { label: en ? "Year" : "Năm", val: ktt.chan_de.nam, pos: POS_BASE.nam },
             ].map((b) => (
               <g key={b.label} transform={`translate(${b.pos.x},${b.pos.y})`}>
                 <circle r="19" fill="rgb(var(--surface))" stroke="rgb(var(--jade) / 0.5)" strokeWidth="1.5" />
@@ -290,7 +305,7 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
               return (
                 <g key={p.dinh} transform={`translate(${pos.x},${pos.y})`}
                   onClick={() => { setChonDinh(p.dinh); ghi("chart_interacted", { mo_dun: "thanso", kind: "phillips_chon_dinh" }); }}
-                  className="cursor-pointer" role="button" tabIndex={0} aria-label={`Đỉnh ${p.dinh}: số ${p.so}, tuổi ${p.tuoi}`}>
+                  className="cursor-pointer" role="button" tabIndex={0} aria-label={en ? `Peak ${p.dinh}: number ${p.so}, age ${p.tuoi}` : `Đỉnh ${p.dinh}: số ${p.so}, tuổi ${p.tuoi}`}>
                   {(active || sel) && (
                     <motion.circle r="31" fill="none" stroke="rgb(var(--tot))" strokeWidth="2" style={{ transformBox: "fill-box", transformOrigin: "center" }}
                       animate={{ scale: [1, 1.18, 1], opacity: [0.85, 0.22, 0.85] }}
@@ -299,10 +314,10 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
                   <circle r="24" fill="rgb(var(--surface))" />
                   <circle r="24" fill={fillNut} stroke={strokeNut} strokeWidth={sel ? 3 : 2} />
                   <text y="-2" textAnchor="middle" dominantBaseline="central" fill={mauSo} className="font-serif text-xl font-bold">{p.so}</text>
-                  <text y="14" textAnchor="middle" fill={mauDinh} fillOpacity={sel ? 0.92 : 1} className="text-[9px] font-semibold">Đỉnh {p.dinh}</text>
+                  <text y="14" textAnchor="middle" fill={mauDinh} fillOpacity={sel ? 0.92 : 1} className="text-[9px] font-semibold">{en ? `Peak ${p.dinh}` : `Đỉnh ${p.dinh}`}</text>
                   <text x={idx === 3 ? 36 : 0} y={idx === 3 ? 4 : 42}
                     textAnchor={idx === 3 ? "start" : "middle"} fill={mauTuoi} className="text-[11px] font-semibold">
-                    {p.tuoi}t ({p.nam})
+                    {en ? `age ${p.tuoi} (${p.nam})` : `${p.tuoi}t (${p.nam})`}
                   </text>
                 </g>
               );
@@ -322,7 +337,7 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
                         : sap ? "border-gold/45 bg-gold/10 font-medium text-gold hover:border-gold"
                           : "border-line/70 bg-surface/60 text-fg-muted hover:border-jade/50")}>
                   <span className={cn("block font-serif text-lg leading-tight", sel ? "" : active ? "text-[rgb(var(--tot-chu))]" : sap ? "text-gold" : "text-fg")}>{p.so}</span>
-                  <span>Đỉnh {p.dinh} · {p.tuoi}t</span>
+                  <span>{en ? `Peak ${p.dinh} · age ${p.tuoi}` : `Đỉnh ${p.dinh} · ${p.tuoi}t`}</span>
                 </button>
               );
             })}
@@ -342,20 +357,24 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
                 <p className={cn("eyebrow",
                   dinhDangXem.trang_thai === "dang_trong" ? "!text-[rgb(var(--tot-chu))]"
                     : dinhDangXem.trang_thai === "sap_toi" ? "!text-gold" : "")}>
-                  Đỉnh {dinhDangXem.dinh} · Số {dinhDangXem.so} · {dinhDangXem.den_tuoi === null
-                    ? `từ ${dinhDangXem.tu_tuoi} tuổi trở đi, đỉnh ở tuổi ${dinhDangXem.tuoi} (năm ${dinhDangXem.nam})`
-                    : `từ ${dinhDangXem.tu_tuoi} đến ${dinhDangXem.tuoi} tuổi (${namSinh + dinhDangXem.tu_tuoi}–${dinhDangXem.nam})`}
+                  {en
+                    ? `Peak ${dinhDangXem.dinh} · Number ${dinhDangXem.so} · ${dinhDangXem.den_tuoi === null
+                        ? `from age ${dinhDangXem.tu_tuoi} onward, peaking at age ${dinhDangXem.tuoi} (${dinhDangXem.nam})`
+                        : `ages ${dinhDangXem.tu_tuoi}–${dinhDangXem.tuoi} (${namSinh + dinhDangXem.tu_tuoi}–${dinhDangXem.nam})`}`
+                    : `Đỉnh ${dinhDangXem.dinh} · Số ${dinhDangXem.so} · ${dinhDangXem.den_tuoi === null
+                        ? `từ ${dinhDangXem.tu_tuoi} tuổi trở đi, đỉnh ở tuổi ${dinhDangXem.tuoi} (năm ${dinhDangXem.nam})`
+                        : `từ ${dinhDangXem.tu_tuoi} đến ${dinhDangXem.tuoi} tuổi (${namSinh + dinhDangXem.tu_tuoi}–${dinhDangXem.nam})`}`}
                 </p>
                 <h3 className="mt-0.5 text-lg font-medium text-fg">{dinhDangXem.nghia.chu_de}</h3>
               </div>
               {dinhDangXem.trang_thai && TRANG_THAI[dinhDangXem.trang_thai] && (
                 <span className={cn("rounded-full border px-2.5 py-0.5 text-xs", TRANG_THAI[dinhDangXem.trang_thai]!.mau)}>
-                  {TRANG_THAI[dinhDangXem.trang_thai]!.nhan}
-                  {dinhDangXem.trang_thai === "dang_trong" && tuoiNay !== null && ` · bạn đang ${tuoiNay} tuổi`}
+                  {en ? TRANG_THAI[dinhDangXem.trang_thai]!.en : TRANG_THAI[dinhDangXem.trang_thai]!.nhan}
+                  {dinhDangXem.trang_thai === "dang_trong" && tuoiNay !== null && (en ? ` · you are ${tuoiNay}` : ` · bạn đang ${tuoiNay} tuổi`)}
                 </span>
               )}
             </div>
-            <p className="text-xs font-mono text-fg-faint">Cách tính: {dinhDangXem.cong_thuc}</p>
+            <p className="text-xs font-mono text-fg-faint">{en ? "Formula:" : "Cách tính:"} {dinhDangXem.cong_thuc}</p>
             <p className="text-sm leading-relaxed text-fg">{dinhDangXem.nghia.y_nghia}</p>
             {dinhDangXem.nghia.can_chu_y && (
               <p className="the-chuy rounded-lg border px-3.5 py-2.5 text-sm text-fg">
@@ -363,10 +382,10 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
               </p>
             )}
             <p className="the-tot rounded-lg border px-3.5 py-2.5 text-sm text-fg">
-              <b className="text-[rgb(var(--tot-chu))]">Gợi ý hành động:</b> {dinhDangXem.nghia.goi_y}
+              <b className="text-[rgb(var(--tot-chu))]">{en ? "Action step:" : "Gợi ý hành động:"}</b> {dinhDangXem.nghia.goi_y}
             </p>
             {dinhDangXem.nghia.sach_ghi && (
-              <p className="text-xs text-fg-faint">Tóm ý theo sách gốc, {dinhDangXem.nghia.sach_ghi.trang}</p>
+              <p className="text-xs text-fg-faint">{en ? `Summarized from the book, ${dinhDangXem.nghia.sach_ghi.trang}` : `Tóm ý theo sách gốc, ${dinhDangXem.nghia.sach_ghi.trang}`}</p>
             )}
           </motion.article>
         </div>

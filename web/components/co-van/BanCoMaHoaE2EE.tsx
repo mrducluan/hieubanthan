@@ -15,8 +15,9 @@ import {
   type GoiMaHoaBanCo,
   type MatBangBanCo,
 } from "@/lib/ma-hoa-ban-co";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
-const BAN_CO_RONG: DuLieuBanCoKinhDoanh = {
+const BAN_CO_RONG_VI: DuLieuBanCoKinhDoanh = {
   phien_ban: 1,
   ten_ban_co: "Sổ nháp đối tác & mặt bằng của tôi",
   ghi_chu: "",
@@ -28,6 +29,18 @@ const BAN_CO_RONG: DuLieuBanCoKinhDoanh = {
     { id: "mb-1", ten_diem: "Mặt bằng dự kiến #1", loai_hinh: "cua_hang", do_huong: 180, nam_xay: null },
   ],
 };
+const BAN_CO_RONG_EN: DuLieuBanCoKinhDoanh = {
+  phien_ban: 1,
+  ten_ban_co: "My partner & premises notebook",
+  ghi_chu: "",
+  doi_tac: [
+    { id: "dt-1", ten: "Partner A", vai_tro_du_kien: "Finance", ngay: 15, thang: 5, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 50 },
+    { id: "dt-2", ten: "Partner B", vai_tro_du_kien: "Growth", ngay: 20, thang: 9, nam: 1992, gioi_tinh: "nu", ty_le_du_kien: 50 },
+  ],
+  mat_bang: [
+    { id: "mb-1", ten_diem: "Candidate site #1", loai_hinh: "cua_hang", do_huong: 180, nam_xay: null },
+  ],
+};
 
 export function BanCoMaHoaE2EE({
   onChuyenSangGopVon,
@@ -36,6 +49,9 @@ export function BanCoMaHoaE2EE({
   onChuyenSangGopVon?: (ds: DoiTacBanCo[]) => void;
   onChuyenSangCamNang?: (ds: MatBangBanCo[]) => void;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const banRong = en ? BAN_CO_RONG_EN : BAN_CO_RONG_VI;
   const [goiTrenMay, setGoiTrenMay] = useState<GoiMaHoaBanCo | null>(null);
   const [matKhau, setMatKhau] = useState("");
   const [banCo, setBanCo] = useState<DuLieuBanCoKinhDoanh | null>(null);
@@ -53,16 +69,16 @@ export function BanCoMaHoaE2EE({
       if (goiTrenMay) {
         const plain = await giaiMaBanCo(goiTrenMay, matKhau);
         setBanCo(plain);
-        setThongBao("Đã giải mã bàn cờ thành công ngay trên trình duyệt.");
+        setThongBao(en ? "Notebook decrypted locally in your browser." : "Đã giải mã bàn cờ thành công ngay trên trình duyệt.");
       } else {
-        const goi = await maHoaBanCo(BAN_CO_RONG, matKhau);
+        const goi = await maHoaBanCo(banRong, matKhau);
         luuGoiBanCoMay(goi);
         setGoiTrenMay(goi);
-        setBanCo(BAN_CO_RONG);
-        setThongBao("Đã tạo sổ nháp và khoá bằng mật khẩu trên máy này.");
+        setBanCo(banRong);
+        setThongBao(en ? "Notebook created and locked with your passphrase on this device." : "Đã tạo sổ nháp và khoá bằng mật khẩu trên máy này.");
       }
     } catch (e) {
-      setLoi(e instanceof Error ? e.message : "Không thể mở khoá bàn cờ.");
+      setLoi(e instanceof Error ? e.message : (en ? "Could not unlock notebook — check your passphrase." : "Không thể mở khoá bàn cờ."));
     }
   }
 
@@ -73,9 +89,9 @@ export function BanCoMaHoaE2EE({
       const goi = await maHoaBanCo(banCo, matKhau);
       luuGoiBanCoMay(goi);
       setGoiTrenMay(goi);
-      setThongBao("Đã lưu sổ nháp trên trình duyệt này (khoá bằng mật khẩu, việc lưu không gửi gì lên mạng).");
+      setThongBao(en ? "Saved encrypted in this browser — nothing was sent over the network." : "Đã lưu sổ nháp trên trình duyệt này (khoá bằng mật khẩu, việc lưu không gửi gì lên mạng).");
     } catch (e) {
-      setLoi(e instanceof Error ? e.message : "Chưa lưu được bàn cờ.");
+      setLoi(e instanceof Error ? e.message : (en ? "Could not save notebook." : "Chưa lưu được bàn cờ."));
     }
   }
 
@@ -85,7 +101,7 @@ export function BanCoMaHoaE2EE({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "so-nhap-kinh-doanh.hbt.json";
+    a.download = en ? "business-notebook.hbt.json" : "so-nhap-kinh-doanh.hbt.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -95,25 +111,29 @@ export function BanCoMaHoaE2EE({
       <div className="rounded-2xl border border-jade/35 bg-jade/5 p-4 text-xs leading-relaxed text-fg-muted">
         <p className="flex items-center gap-2 font-semibold text-jade">
           <ShieldCheck className="size-4 shrink-0" aria-hidden />
-          <span>Sổ nháp chỉ lưu trên trình duyệt này, khoá bằng mật khẩu của bạn</span>
+          <span>{en ? "Saved only in this browser, locked with your own passphrase" : "Sổ nháp chỉ lưu trên trình duyệt này, khoá bằng mật khẩu của bạn"}</span>
         </p>
         <p className="mt-1">
-          Sổ được khoá bằng mật khẩu rồi cất trong trình duyệt này; lưu và mở khoá không gửi gì lên mạng. Khi bạn bấm
-          <strong> đưa sang Góp vốn hoặc Cẩm nang</strong>, ngày sinh và hướng mặt bằng sẽ được gửi lên máy chủ để tính rồi bỏ, không lưu.
-          Ngày sinh của người khác chỉ ghi vào sổ khi người đó đồng ý. <strong>Quên mật khẩu thì không mở lại được</strong> — tải tệp sao lưu khi cần.
+          {en ? (
+            <>Your notebook is encrypted locally (AES-GCM 256-bit) and stored only in this browser; saving and unlocking never touch the network. Only when you click <strong>Send to Co-founder roles</strong> are birth dates sent for one transient calculation and discarded. Enter another person&apos;s birth date only with their consent. <strong>If you forget your passphrase, the notebook cannot be recovered</strong> — download a backup file when needed.</>
+          ) : (
+            <>Sổ được khoá bằng mật khẩu rồi cất trong trình duyệt này; lưu và mở khoá không gửi gì lên mạng. Khi bạn bấm
+              <strong> đưa sang Góp vốn hoặc Cẩm nang</strong>, ngày sinh và hướng mặt bằng sẽ được gửi lên máy chủ để tính rồi bỏ, không lưu.
+              Ngày sinh của người khác chỉ ghi vào sổ khi người đó đồng ý. <strong>Quên mật khẩu thì không mở lại được</strong> — tải tệp sao lưu khi cần.</>
+          )}
         </p>
       </div>
 
       {!banCo ? (
         <div className="rounded-2xl border border-line/80 bg-surface/40 p-5" data-testid="e2ee-khung-khoa">
           <h3 className="font-serif text-xl text-fg">
-            {goiTrenMay ? "Mở sổ nháp đã lưu trên máy này" : "Tạo sổ nháp mới"}
+            {goiTrenMay ? (en ? "Unlock your saved notebook on this device" : "Mở sổ nháp đã lưu trên máy này") : (en ? "Create a new encrypted notebook" : "Tạo sổ nháp mới")}
           </h3>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <input
               type="password"
               minLength={8}
-              placeholder="Mật khẩu của sổ (tối thiểu 8 ký tự)"
+              placeholder={en ? "Notebook passphrase (min. 8 characters)" : "Mật khẩu của sổ (tối thiểu 8 ký tự)"}
               value={matKhau}
               onChange={(e) => setMatKhau(e.target.value)}
               data-testid="e2ee-mat-khau"
@@ -126,16 +146,16 @@ export function BanCoMaHoaE2EE({
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2 text-sm font-semibold text-bg"
             >
               {goiTrenMay ? <Unlock className="size-4" aria-hidden /> : <KeyRound className="size-4" aria-hidden />}
-              <span>{goiTrenMay ? "Mở sổ" : "Tạo sổ"}</span>
+              <span>{goiTrenMay ? (en ? "Unlock" : "Mở sổ") : (en ? "Create notebook" : "Tạo sổ")}</span>
             </button>
           </div>
           {goiTrenMay && (
             <button
               type="button"
-              onClick={() => { xoaGoiBanCoMay(); setGoiTrenMay(null); setThongBao("Đã xoá sổ nháp cũ trên máy."); }}
+              onClick={() => { xoaGoiBanCoMay(); setGoiTrenMay(null); setThongBao(en ? "Deleted the local notebook on this device." : "Đã xoá sổ nháp cũ trên máy."); }}
               className="mt-3 text-xs text-fg-faint underline hover:text-cinnabar"
             >
-              Quên mật khẩu? Xoá sổ trên máy để tạo sổ mới
+              {en ? "Forgot passphrase? Clear local notebook and start fresh" : "Quên mật khẩu? Xoá sổ trên máy để tạo sổ mới"}
             </button>
           )}
           {loi && <p role="alert" className="mt-2.5 text-xs font-medium text-[rgb(var(--chuy-chu))]" data-testid="e2ee-loi">{loi}</p>}
@@ -148,7 +168,7 @@ export function BanCoMaHoaE2EE({
               type="text"
               value={banCo.ten_ban_co}
               onChange={(e) => setBanCo({ ...banCo, ten_ban_co: e.target.value })}
-              aria-label="Tên bàn cờ"
+              aria-label={en ? "Notebook name" : "Tên bàn cờ"}
               className="rounded-lg border border-line bg-bg px-3 py-1.5 font-serif text-lg text-fg"
             />
             <div className="flex flex-wrap gap-2">
@@ -158,14 +178,14 @@ export function BanCoMaHoaE2EE({
                 data-testid="e2ee-nut-luu"
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-bg"
               >
-                Lưu mã hoá
+                {en ? "Save encrypted" : "Lưu mã hoá"}
               </button>
               <button
                 type="button"
                 onClick={taiBanSaoLuu}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-fg-muted hover:text-fg"
               >
-                <Download className="size-3.5" aria-hidden /> Tải bản sao lưu (.e2ee.json)
+                <Download className="size-3.5" aria-hidden /> {en ? "Download backup (.json)" : "Tải bản sao lưu (.e2ee.json)"}
               </button>
               <button
                 type="button"
@@ -173,7 +193,7 @@ export function BanCoMaHoaE2EE({
                 data-testid="e2ee-nut-khoa-lai"
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-fg-muted hover:text-fg"
               >
-                <Lock className="size-3.5" aria-hidden /> Khoá lại
+                <Lock className="size-3.5" aria-hidden /> {en ? "Lock" : "Khoá lại"}
               </button>
             </div>
           </div>
@@ -183,16 +203,16 @@ export function BanCoMaHoaE2EE({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-gold">Danh sách Đối tác / Co-founder đang cân nhắc</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-gold">{en ? "Prospective partners / co-founders" : "Danh sách Đối tác / Co-founder đang cân nhắc"}</h4>
               <button
                 type="button"
                 onClick={() => setBanCo({
                   ...banCo,
-                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: "Đối tác mới", vai_tro_du_kien: "Vận hành", ngay: 1, thang: 1, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 30 }],
+                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: en ? "New partner" : "Đối tác mới", vai_tro_du_kien: en ? "Operations" : "Vận hành", ngay: 1, thang: 1, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 30 }],
                 })}
                 className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
               >
-                <Plus className="size-3.5" /> Thêm đối tác
+                <Plus className="size-3.5" /> {en ? "Add partner" : "Thêm đối tác"}
               </button>
             </div>
             {banCo.doi_tac.map((dtItem, idx) => (
@@ -200,6 +220,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="text"
                   value={dtItem.ten}
+                  aria-label={en ? "Partner name" : "Tên đối tác"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
                     m[idx] = { ...dtItem, ten: e.target.value };
@@ -210,6 +231,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="number"
                   value={dtItem.ngay}
+                  aria-label={en ? "Birth day" : "Ngày sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
                     m[idx] = { ...dtItem, ngay: Number(e.target.value) };
@@ -220,6 +242,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="number"
                   value={dtItem.thang}
+                  aria-label={en ? "Birth month" : "Tháng sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
                     m[idx] = { ...dtItem, thang: Number(e.target.value) };
@@ -230,6 +253,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="number"
                   value={dtItem.nam}
+                  aria-label={en ? "Birth year" : "Năm sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
                     m[idx] = { ...dtItem, nam: Number(e.target.value) };
@@ -240,7 +264,7 @@ export function BanCoMaHoaE2EE({
                 <button
                   type="button"
                   onClick={() => setBanCo({ ...banCo, doi_tac: banCo.doi_tac.filter((x) => x.id !== dtItem.id) })}
-                  aria-label="Xoá đối tác"
+                  aria-label={en ? "Remove partner" : "Xoá đối tác"}
                   className="justify-self-end text-fg-faint hover:text-cinnabar"
                 >
                   <Trash2 className="size-4" />
@@ -254,23 +278,25 @@ export function BanCoMaHoaE2EE({
                 data-testid="e2ee-dua-sang-gop-von"
                 className="mt-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-xs font-medium text-gold hover:bg-gold/20"
               >
-                Đưa {banCo.doi_tac.length} người này sang Khi góp vốn (gửi ngày sinh để tính) →
+                {en
+                  ? `Send these ${banCo.doi_tac.length} partners to Co-founder roles →`
+                  : `Đưa ${banCo.doi_tac.length} người này sang Khi góp vốn (gửi ngày sinh để tính) →`}
               </button>
             )}
           </div>
 
           <div className="space-y-2 border-t border-line/50 pt-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-gold">Mặt bằng / Địa điểm đang khảo sát</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-gold">{en ? "Candidate premises / locations" : "Mặt bằng / Địa điểm đang khảo sát"}</h4>
               <button
                 type="button"
                 onClick={() => setBanCo({
                   ...banCo,
-                  mat_bang: [...banCo.mat_bang, { id: `mb-${Date.now()}`, ten_diem: `Mặt bằng #${banCo.mat_bang.length + 1}`, loai_hinh: "cua_hang", do_huong: 135, nam_xay: null }],
+                  mat_bang: [...banCo.mat_bang, { id: `mb-${Date.now()}`, ten_diem: en ? `Candidate site #${banCo.mat_bang.length + 1}` : `Mặt bằng #${banCo.mat_bang.length + 1}`, loai_hinh: "cua_hang", do_huong: 135, nam_xay: null }],
                 })}
                 className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
               >
-                <Plus className="size-3.5" /> Thêm mặt bằng
+                <Plus className="size-3.5" /> {en ? "Add site" : "Thêm mặt bằng"}
               </button>
             </div>
             {banCo.mat_bang.map((mbItem, idx) => (
@@ -278,6 +304,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="text"
                   value={mbItem.ten_diem}
+                  aria-label={en ? "Site name" : "Tên địa điểm"}
                   onChange={(e) => {
                     const m = [...banCo.mat_bang];
                     m[idx] = { ...mbItem, ten_diem: e.target.value };
@@ -289,6 +316,7 @@ export function BanCoMaHoaE2EE({
                   type="number"
                   step="0.1"
                   value={mbItem.do_huong}
+                  aria-label={en ? "Facing degrees" : "Độ hướng"}
                   onChange={(e) => {
                     const m = [...banCo.mat_bang];
                     m[idx] = { ...mbItem, do_huong: Number(e.target.value) };
@@ -299,7 +327,7 @@ export function BanCoMaHoaE2EE({
                 <input
                   type="number"
                   value={mbItem.nam_xay ?? ""}
-                  placeholder="Năm xây (nếu biết)"
+                  placeholder={en ? "Year built (optional)" : "Năm xây (nếu biết)"}
                   onChange={(e) => {
                     const m = [...banCo.mat_bang];
                     m[idx] = { ...mbItem, nam_xay: e.target.value ? Number(e.target.value) : null };
@@ -310,7 +338,7 @@ export function BanCoMaHoaE2EE({
                 <button
                   type="button"
                   onClick={() => setBanCo({ ...banCo, mat_bang: banCo.mat_bang.filter((x) => x.id !== mbItem.id) })}
-                  aria-label="Xoá mặt bằng"
+                  aria-label={en ? "Remove site" : "Xoá mặt bằng"}
                   className="justify-self-end text-fg-faint hover:text-cinnabar"
                 >
                   <Trash2 className="size-4" />

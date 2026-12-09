@@ -4,7 +4,7 @@
 // KHÔNG giờ gieo, KHÔNG lời đọc.
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { dauNguoiGoi, goiEngineDaKiem } from "@/lib/proxy";
+import { dauNguoiGoi, engineTheoReq, goiEngineDaKiem, laBanAnh, loiChung } from "@/lib/proxy";
 import { kyMaQue, tuTuMa } from "@/lib/ma-moi";
 import { traLoiChiaSe } from "@/lib/loi-chia-se";
 
@@ -18,14 +18,20 @@ const Input = z.object({
 }).strict();
 
 const Que = z.object({
-  quai_ban: z.object({ ten: z.string().min(1).max(24) }).passthrough(),
-  quai_bien: z.object({ ten: z.string().min(1).max(24) }).passthrough().nullable(),
+  quai_ban: z.object({ ten: z.string().min(1).max(80) }).passthrough(),
+  quai_bien: z.object({ ten: z.string().min(1).max(80) }).passthrough().nullable(),
 }).passthrough();
 
-async function tenChuDe(ma: string | undefined): Promise<string | null> {
+const gonTenQue = (s: string) => (s.length <= 24 ? s : (s.match(/\(([^)]+)\)/)?.[1]?.slice(0, 24) ?? s.slice(0, 24)));
+
+async function tenChuDe(ma: string | undefined, req: Request): Promise<string | null> {
   if (!ma) return null;
   try {
-    const r = await fetch(`${ENGINE_URL}/v1/kinhdich/chu-de`, { headers: ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}, next: { revalidate: 3600 } });
+    const { duong, dau } = engineTheoReq(req, "/v1/kinhdich/chu-de");
+    const r = await fetch(`${ENGINE_URL}${duong}`, {
+      headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...dau },
+      next: { revalidate: 3600 },
+    });
     const d = (await r.json().catch(() => null)) as { chu_de?: { ma: string; ten: string }[] } | null;
     const cd = d?.chu_de?.find((x) => x.ma === ma);
     return cd?.ten?.slice(0, 40) ?? null;
@@ -33,18 +39,25 @@ async function tenChuDe(ma: string | undefined): Promise<string | null> {
 }
 
 export async function POST(req: Request): Promise<NextResponse> {
+  const en = laBanAnh(req);
   const p = Input.safeParse(await req.json().catch(() => null));
-  if (!p.success) return NextResponse.json({ error: "Đầu vào không hợp lệ" }, { status: 422 });
+  if (!p.success) return NextResponse.json({ error: en ? loiChung("dau_vao", true) : "Đầu vào không hợp lệ" }, { status: 422 });
   const { gia_tri_hao, chu_de, ten_hien_thi } = p.data;
   const [r, c] = await Promise.all([
     goiEngineDaKiem({ cau_hoi: "Thẻ chia sẻ quẻ", truong_phai: "nghia_ly", gia_tri_hao }, "/v1/kinhdich/khoi-que", dauNguoiGoi(req)),
-    tenChuDe(chu_de),
+    tenChuDe(chu_de, req),
   ]);
   if (!r.ok) return r.res;
   const q = Que.safeParse(r.body);
-  if (!q.success) return NextResponse.json({ error: "Chưa đọc lại được quẻ." }, { status: 502 });
+  if (!q.success) return NextResponse.json({ error: en ? "Could not read the hexagram." : "Chưa đọc lại được quẻ." }, { status: 502 });
   try {
-    const ma = kyMaQue({ t: ten_hien_thi, g: gia_tri_hao, q: q.data.quai_ban.ten, b: q.data.quai_bien?.ten ?? null, c });
+    const ma = kyMaQue({
+      t: ten_hien_thi,
+      g: gia_tri_hao,
+      q: gonTenQue(q.data.quai_ban.ten),
+      b: q.data.quai_bien?.ten ? gonTenQue(q.data.quai_bien.ten) : null,
+      c,
+    });
     return NextResponse.json({ ma, tu: tuTuMa("qu", ma) });
   } catch (e) {
     return traLoiChiaSe(e, "que");
