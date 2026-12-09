@@ -250,7 +250,7 @@ test.describe("/en/bazi trên trình duyệt", () => {
     await expect(tl.getByTestId("luoi-an-toan")).toContainText("988");
 
     // Nút đổi ngôn ngữ → trang tương đương, hồ sơ dùng chung
-    await page.getByRole("link", { name: "Tiếng Việt" }).first().click();
+    await page.getByTestId("doi-tieng-viet").first().click();   // LANG-1: nút đổi ngôn ngữ là cờ VI (không còn chữ "Tiếng Việt")
     await expect(page).toHaveURL(/\/bat-tu$/);
     await expect(page.getByTestId("bat-tu-loi-thuong")).toContainText("bạn thuộc hành Kim", { timeout: 30_000 });
   });

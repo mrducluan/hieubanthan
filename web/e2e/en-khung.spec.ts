@@ -127,18 +127,23 @@ test.describe("trên trình duyệt", () => {
   });
 
   test("LANG-1: cờ đổi ngôn ngữ ở cả hai bản — bản Việt sang đúng trang Anh tương đương, trang chưa có bản Anh về /en", async ({ page }) => {
+    const mot = () => expect(page.locator("[data-thanh-dau]")).toHaveCount(1);
     await page.goto("/tarot");
+    await mot();
     const sang = page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]");
     await expect(sang).toHaveAttribute("href", "/en/tarot");
     await expect(sang.locator("svg")).toHaveCount(1);
     await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(1);
     await expect(page.locator("[data-testid=chan-trang] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot");
     await page.goto("/tarot/la-bai/chang-kho");
+    await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot/cards/the-fool");   // hreflang của trang
     await page.goto("/ky-mon");
+    await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en");
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("/en/tarot");
+    await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeVisible();
     await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-en]")).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -161,26 +166,34 @@ test.describe("trên trình duyệt", () => {
   });
 
   test("LANG-1: chấm \"có bản Anh\" chỉ ở trang có trang Anh tương đương; bấm cờ nhớ lựa chọn và thẻ \"Continue in English\" chỉ hiện cho người đã chọn EN", async ({ page }) => {
+    // Lúc trang tải dần, thanh đầu trang dự phòng (Suspense) và thanh thật có thể cùng nằm trong DOM — chờ còn một thanh.
+    const mot = () => expect(page.locator("[data-thanh-dau]")).toHaveCount(1);
     await page.goto("/tarot");
+    await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=co-ban-anh]")).toHaveCount(1);
     await page.goto("/ky-mon");
+    await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=co-ban-anh]")).toHaveCount(0);
     // chưa chọn gì → không có thẻ
     await page.goto("/tarot");
+    await mot();
     await expect(page.getByTestId("goi-y-ngon-ngu-nho")).toHaveCount(0);
     // bấm cờ EN → nhớ; quay lại bản Việt → thẻ trỏ đúng trang tương đương
     await page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]").click();
     await page.waitForURL(/\/en\/tarot$/);
     expect(await page.evaluate(() => localStorage.getItem("hbt.ngon_ngu"))).toBe("en");
     await page.goto("/tarot");
+    await mot();
     await expect(page.getByTestId("goi-y-ngon-ngu-nho")).toBeVisible();
     await expect(page.getByTestId("goi-y-ngon-ngu-nho").locator("a")).toHaveAttribute("href", "/en/tarot");
     // đóng → không hiện lại trong phiên
     await page.getByTestId("goi-y-ngon-ngu-nho").getByRole("button", { name: "Dismiss" }).click();
     await page.goto("/than-so");
+    await mot();
     await expect(page.getByTestId("goi-y-ngon-ngu-nho")).toHaveCount(0);
     // chọn VI ở cờ bản Anh → không bao giờ thấy thẻ
     await page.goto("/en/tarot");
+    await mot();
     await page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]").click();
     await page.waitForURL(/\/tarot$/);
     await page.evaluate(() => sessionStorage.clear());
