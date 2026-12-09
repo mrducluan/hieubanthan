@@ -20,6 +20,8 @@ export const revalidate = 21600;
 const LA_CONG_CU_EN = (vi: string) => mucSoTrang(vi)?.nhom === "cong_cu" || vi === "/chiem-tinh";
 const VI_CUA_EN: Record<string, string> = { ...Object.fromEntries(Object.entries(BAN_TIENG_ANH).map(([vi, en]) => [en, vi])),
   "/en/privacy": "/chinh-sach-rieng-tu", "/en/terms": "/dieu-khoan",
+  // LANG-1: các trang viết riêng khác (About, Contact, Disclaimer) lấy cặp Việt ↔ Anh từ bảng đường dẫn.
+  ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && c.rieng && c.vi !== "/").map((c) => [c.en, c.vi])),
   // EN-ALL: trang công cụ mở bản Anh qua rewrite (một cây component) — lấy từ bảng lib/duong-en.json (cờ `mo`, không `rieng`).
   ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => [c.en, c.vi])) };
 // Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang công cụ rewrite.

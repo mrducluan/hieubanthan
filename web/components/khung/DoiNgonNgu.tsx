@@ -62,6 +62,8 @@ export function DoiNgonNgu({ ngonNgu, href, gon = false, className }: {
       <NutDoiNgonNgu key={nn} href={href} sang={nn} tieuDe={SANG[ngonNgu][nn]}
         className={cn(O, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>
         <Co />{nn.toUpperCase()}
+        {/* Trang Việt này CÓ đúng trang Anh tương đương (không chỉ về trang vào /en) → chấm vàng báo cho người tò mò. */}
+        {nn === "en" && href !== "/en" && <span aria-hidden data-testid="co-ban-anh" className="ml-0.5 size-1.5 rounded-full bg-gold shadow-[0_0_6px_rgb(var(--gold)/0.8)]" />}
       </NutDoiNgonNgu>
     );
   };

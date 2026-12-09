@@ -7,6 +7,7 @@ import { LogoMxh } from "@/components/khung/LogoMxh";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
+import { themHreflangVi } from "@/lib/en/seo";
 import Link from "@/components/khung/Lien";
 import { Bang, TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
 import { vanHanh } from "@/lib/van-hanh";
@@ -23,7 +24,7 @@ const META: Metadata = {
 const DUONG = "/gioi-thieu";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  return themHreflangVi(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 export default async function GioiThieu() {

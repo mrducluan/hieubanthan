@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const QUERY_GIU = ["cach", "so"];
+/** Lựa chọn ngôn ngữ được nhớ TRÊN MÁY (localStorage, không cookie → không đụng cache CDN của trang công khai). */
+export const KHOA_NGON_NGU = "hbt.ngon_ngu";
 
 export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: "vi" | "en"; children: React.ReactNode; className?: string; tieuDe?: string }) {
   const [dich, setDich] = useState(href);
@@ -22,5 +24,6 @@ export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { hre
     setDich(d.split(/[?#]/)[0] + (q.size ? `?${q}` : "") + (/^#[\w-]{1,60}$/.test(location.hash) ? location.hash : ""));
   }, [href, sang, duong]);
   // <a> thường (không next/link): đổi ngôn ngữ là tải lại cả khung trang (html lang, khung, catalog đều đổi).
-  return <a href={dich} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={sang === "vi" ? "doi-tieng-viet" : "doi-tieng-anh"}>{children}</a>;
+  const nho = () => { try { localStorage.setItem(KHOA_NGON_NGU, sang); sessionStorage.removeItem("hbt.goi_y_ngon_ngu.an"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
+  return <a href={dich} onClick={nho} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={sang === "vi" ? "doi-tieng-viet" : "doi-tieng-anh"}>{children}</a>;
 }

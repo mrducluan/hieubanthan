@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { gopMucCms, LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang, ngayHienThi } from "@/lib/noi-dung-trang";
+import { themHreflangVi } from "@/lib/en/seo";
 import Link from "@/components/khung/Lien";
 import { TrangPhapLy, type Muc } from "@/components/phap-ly/TrangPhapLy";
 
@@ -15,7 +16,7 @@ const META: Metadata = {
 const DUONG = "/mien-tru-trach-nhiem";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return apDungSeo(META, await layNoiDungTrang(DUONG));
+  return themHreflangVi(apDungSeo(META, await layNoiDungTrang(DUONG)), DUONG);
 }
 
 // ND-4: tiêu đề, lời mở đầu, từng mục (theo neo) và ngày hiệu lực sửa được ở CMS — chỉ Quản trị/Chủ biên, phải tích

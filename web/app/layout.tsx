@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { cookies, headers } from "next/headers";
 import { GoiYTiengAnh } from "@/components/khung/GoiYTiengAnh";
+import { GoiYNgonNguDaChon } from "@/components/khung/GoiYNgonNguDaChon";
 import { Newsreader, Be_Vietnam_Pro, Noto_Serif_TC } from "next/font/google";
 import { HopThoaiSao } from "@/components/sao/HopThoaiSao";
 import { ThuongVe } from "@/components/sao/ThuongVe";
@@ -198,6 +199,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <GtmNoScript />
         {goiYEn && hrefEn && <GoiYTiengAnh href={hrefEn} />}
+        {/* LANG-1: người đã bấm cờ EN từ lần trước — thẻ nổi chạy ở trình duyệt (HTML này được CDN cache chung). */}
+        {hrefEn && <GoiYNgonNguDaChon href={hrefEn} />}
         {/* SEO-N → SEO-SR: dịch vụ (Service) của cả site (url = trang chủ) chỉ phát ở trang chủ — phát mọi trang là bảo máy tìm kiếm
             "ứng dụng Tử vi nằm ở trang chủ". Trang công cụ có Service của riêng nó (lib/seo.ts ldCongCu). */}
         <JsonLd data={duongDangMo === "/" ? goiLd(ldToChuc(), ldWebsite(), ldUngDung()) : goiLd(ldToChuc(), ldWebsite())} />
