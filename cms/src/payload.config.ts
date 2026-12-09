@@ -70,6 +70,17 @@ export default buildConfig({
     routes: { unauthorized: "/xac-thuc-2-buoc" },
   },
   i18n: { supportedLanguages: { vi, en }, fallbackLanguage: "vi" },
+  localization: {
+    locales: [
+      { label: "Tiếng Việt", code: "vi" },
+      { label: "English", code: "en" },
+    ],
+    defaultLocale: "vi",
+    // PHẢI bật: REST không kèm ?locale (cách web bản Việt đang gọi) chỉ được Payload đưa về locale mặc định khi
+    // fallback bật — tắt thì locale rỗng và mọi ô theo locale trả về trống (mất chữ tiếng Việt trên web).
+    // Bản Anh muốn "chưa dịch thì để trống" gọi kèm ?locale=en&fallback-locale=none.
+    fallback: true,
+  },
   collections: [BaiViet, ChuyenMuc, TacGia, Media, TrangDich, NoiDungTrang, MauCum, BienTapVien],
   globals: [TrangChu, MenuDauTrang, DieuHuong, LoiDiTiep, KeMua, TinhNang, ChuChung],
   editor: lexicalEditor(),
@@ -123,7 +134,11 @@ export default buildConfig({
         const a = (doc as { anh_bia?: number | { id: number } }).anh_bia;
         return typeof a === "object" && a ? a.id : (a as number);
       },
-      generateURL: ({ doc }) => `${webUrl()}/blog/${(doc as { slug?: string }).slug || slugViet(String((doc as { tieu_de?: string }).tieu_de ?? ""))}`,
+      generateURL: ({ doc }) => {
+        const d = doc as { slug?: string; tieu_de?: string; ngon_ngu?: string };
+        const prefix = d.ngon_ngu === "en" ? "/en/blog" : "/blog";
+        return `${webUrl()}${prefix}/${d.slug || slugViet(String(d.tieu_de ?? ""))}`;
+      },
     }),
     s3Storage({
       enabled: coS3,

@@ -34,7 +34,7 @@ export const TrangChu: GlobalConfig = {
       admin: { description: "Một dòng chữ thuần (vd \"Tuần này mời bạn được 40 Sao\"). Tắt hoặc để trống = không hiện." },
       fields: [
         { name: "bat", label: "Bật", type: "checkbox", defaultValue: false },
-        { name: "chu", label: "Nội dung", type: "text", maxLength: 160 },
+        { name: "chu", label: "Nội dung", type: "text", maxLength: 160, localized: true },
         duongTuyChon("link", "Link khi bấm (để trống = không có link)"),
         ...lich,
       ],
@@ -44,12 +44,12 @@ export const TrangChu: GlobalConfig = {
       admin: { description: "Khung nổi bật trên trang chủ, ngay dưới phần giới thiệu. Ảnh ngang (≥ 1200px), chữ ngắn." },
       fields: [
         { name: "bat", label: "Bật", type: "checkbox", defaultValue: false },
-        { name: "nhan", label: "Nhãn nhỏ phía trên (vd \"Mới\", \"Sự kiện\")", type: "text", maxLength: 30 },
-        { name: "tieu_de", label: "Tiêu đề", type: "text", maxLength: 90 },
-        { name: "mo_ta", label: "Mô tả", type: "textarea", maxLength: 240 },
+        { name: "nhan", label: "Nhãn nhỏ phía trên (vd \"Mới\", \"Sự kiện\")", type: "text", maxLength: 30, localized: true },
+        { name: "tieu_de", label: "Tiêu đề", type: "text", maxLength: 90, localized: true },
+        { name: "mo_ta", label: "Mô tả", type: "textarea", maxLength: 240, localized: true },
         { name: "anh", label: "Ảnh (tuỳ chọn)", type: "upload", relationTo: "media" },
         { type: "row", fields: [
-          { name: "nut_chu", label: "Chữ trên nút", type: "text", maxLength: 30, admin: { width: "50%" } },
+          { name: "nut_chu", label: "Chữ trên nút", type: "text", maxLength: 30, localized: true, admin: { width: "50%" } },
           { ...duongTuyChon("nut_link", "Link của nút"), admin: { width: "50%" } } as Field,
         ] },
         ...lich,
@@ -59,7 +59,7 @@ export const TrangChu: GlobalConfig = {
       name: "bai_viet", label: "Khối \"Bài viết mới\" trên trang chủ", type: "group",
       fields: [
         { name: "bat", label: "Bật", type: "checkbox", defaultValue: true },
-        { name: "tieu_de", label: "Tiêu đề khối", type: "text", defaultValue: "Bài viết mới", maxLength: 60 },
+        { name: "tieu_de", label: "Tiêu đề khối", type: "text", defaultValue: "Bài viết mới", maxLength: 60, localized: true },
         { name: "so_bai", label: "Số bài", type: "number", defaultValue: 3, min: 2, max: 6 },
         {
           name: "ghim", label: "Ghim bài (để trống = tự lấy bài mới nhất)", type: "relationship", relationTo: "bai-viet",

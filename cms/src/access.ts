@@ -58,11 +58,29 @@ const cuaToi = (req: PayloadRequest, truong = "nguoi_tao"): Where => ({ [truong]
 
 /** Đọc bài: khách chỉ thấy bản đã xuất bản; ban biên tập (và máy đọc xem trước) thấy cả nháp;
  *  cộng tác viên thấy bài đã xuất bản + bài của chính mình. */
-export const daXuatBanHoacNoiBo: Access = ({ req }): boolean | Where => {
-  if (laNoiBo(req)) return true;
-  if (laCongTacVien(req)) return { or: [{ _status: { equals: "published" } }, cuaToi(req)] };
-  return { _status: { equals: "published" } };
+/** QTE-1b — Bài viết / Chuyên mục mỗi ngôn ngữ một tài liệu. Lượt đọc của WEB (khách, hoặc khoá Máy đọc khi xem trước)
+ *  mà KHÔNG nêu `ngon_ngu` trong điều kiện và không xin `?locale=en` → chỉ nhận bản tiếng Việt. Nhờ vậy bản web chưa
+ *  biết tới bản Anh (không lọc theo ngôn ngữ) không bao giờ lẫn bài tiếng Anh vào /blog, sitemap, RSS hay tra theo slug.
+ *  Ban biên tập (admin) không bị lọc. Script máy chủ dùng overrideAccess nên không qua đây. */
+export const locNgonNguWeb = (req: PayloadRequest): Where | null => {
+  const v = vaiTro(req);
+  if (v && v !== "may_doc") return null;
+  if (req.locale === "en") return null;
+  let dk = "";
+  try { dk = JSON.stringify((req.query as { where?: unknown } | undefined)?.where ?? ""); } catch { dk = ""; }
+  return dk.includes('"ngon_ngu"') ? null : { ngon_ngu: { not_equals: "en" } };
 };
+const kem = (kq: boolean | Where, them: Where | null): boolean | Where =>
+  !them || kq === false ? kq : kq === true ? them : { and: [kq, them] };
+
+export const daXuatBanHoacNoiBo: Access = ({ req }): boolean | Where => {
+  const nn = locNgonNguWeb(req);
+  if (laNoiBo(req)) return kem(true, nn);
+  if (laCongTacVien(req)) return { or: [{ _status: { equals: "published" } }, cuaToi(req)] };
+  return kem({ _status: { equals: "published" } }, nn);
+};
+/** Chuyên mục: ai cũng đọc được, web không nêu ngôn ngữ thì chỉ thấy chuyên mục tiếng Việt. */
+export const docChuyenMuc: Access = ({ req }) => kem(true, locNgonNguWeb(req));
 
 /** Tạo bài: ban biên tập + cộng tác viên, chỉ Chủ biên được tạo thẳng ở trạng thái xuất bản. */
 export const taoBai: Access = ({ req, data }) => {

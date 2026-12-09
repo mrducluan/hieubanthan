@@ -45,12 +45,12 @@ export function gomChu(d: Dong, { mucNoiQuyTrinh = false } = {}) {
     khoi: khoi.filter(Boolean).join("\n"), lienKetNgoai, mucNoiQuyTrinh };
 }
 
-export function kiemTrang(d: Dong, opt: { mucNoiQuyTrinh?: boolean; bien?: string[] } = {}): { muc: MucKiem[]; chan: MucKiem[] } {
+export function kiemTrang(d: Dong, opt: { mucNoiQuyTrinh?: boolean; bien?: string[]; locale?: string | null } = {}): { muc: MucKiem[]; chan: MucKiem[] } {
   const g = gomChu(d, opt);
   const muc: MucKiem[] = [
-    ...kiemRanhGioi(g.tuDo),
-    ...kiemRanhGioi(g.muc, { choThamDinh: Boolean(opt.mucNoiQuyTrinh) }),
-    ...kiemRanhGioi(g.loiMoi, { loiMoi: true }),
+    ...kiemRanhGioi(g.tuDo, { locale: opt.locale }),
+    ...kiemRanhGioi(g.muc, { choThamDinh: Boolean(opt.mucNoiQuyTrinh), locale: opt.locale }),
+    ...kiemRanhGioi(g.loiMoi, { loiMoi: true, locale: opt.locale }),
   ];
   if (g.lienKetNgoai.length) muc.push({ ma: "lien_ket_ngoai", nhom: "noi_dung", muc_do: "loi", chan: true,
     thong_diep: `Mục văn bản có link ra ngoài site (${g.lienKetNgoai.slice(0, 3).join(", ")}) — chỉ dùng đường dẫn trong site.` });

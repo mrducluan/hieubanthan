@@ -15,20 +15,22 @@ export function maXemTruoc(slug: string, het: number, bi = process.env.CMS_PREVI
 }
 const hetMoi = () => Math.floor(Date.now() / 1000) + HAN_XEM_TRUOC_GIAY;
 
-export function linkXemTruoc(slug: string | undefined | null): string | null {
+export function linkXemTruoc(slug: string | undefined | null, ngonNgu?: string | null): string | null {
   if (!slug) return null;
   const het = hetMoi(), ma = maXemTruoc(slug, het);
   if (!ma) return null;
-  return `${webUrl()}/api/cms/xem-truoc?slug=${encodeURIComponent(slug)}&het=${het}&ma=${ma}`;
+  const nn = ngonNgu === "en" ? "&ngon_ngu=en" : "";
+  return `${webUrl()}/api/cms/xem-truoc?slug=${encodeURIComponent(slug)}&het=${het}&ma=${ma}${nn}`;
 }
 
 /** ND-6: nút "Xem trước" của Trang website / Mẫu cụm → web bật chế độ nháp rồi mở URL (mẫu cụm: web mở một trang ví dụ
  *  của cụm). Mã ký trên "trang:<đường dẫn hoặc mẫu>" — cùng bí mật CMS_PREVIEW_SECRET, khác miền với link bài viết. */
-export function linkXemTrang(duong: string | undefined | null): string | null {
+export function linkXemTrang(duong: string | undefined | null, locale?: string | null): string | null {
   if (!duong || !duong.startsWith("/")) return null;
   const het = hetMoi(), ma = maXemTruoc(`trang:${duong}`, het);
   if (!ma) return null;
-  return `${webUrl()}/api/cms/xem-truoc?duong=${encodeURIComponent(duong)}&het=${het}&ma=${ma}`;
+  const nn = locale === "en" ? "&ngon_ngu=en" : "";
+  return `${webUrl()}/api/cms/xem-truoc?duong=${encodeURIComponent(duong)}&het=${het}&ma=${ma}${nn}`;
 }
 
 /** Báo web xoá cache (thẻ "cms"; ND: kèm `duong` → web xoá thêm thẻ "trang:<duong>"). Không chặn lưu bài khi web

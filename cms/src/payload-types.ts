@@ -100,7 +100,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('vi' | 'en') | ('vi' | 'en')[];
   globals: {
     'trang-chu': TrangChu;
     'menu-dau-trang': MenuDauTrang;
@@ -121,7 +121,7 @@ export interface Config {
     'chu-chung': ChuChungSelect<false> | ChuChungSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
-  locale: null;
+  locale: 'vi' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -157,7 +157,7 @@ export interface BienTapVienAuthOperations {
   };
 }
 /**
- * Bài hiện ở hieuban.com/blog/{đường dẫn}. Biên tập viên lưu nháp; Chủ biên bấm Xuất bản.
+ * Bài hiện ở hieuban.com/blog/{đường dẫn} (vi) hoặc hieuban.com/en/blog/{đường dẫn} (en). Biên tập viên lưu nháp; Chủ biên bấm Xuất bản.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bai-viet".
@@ -249,6 +249,14 @@ export interface BaiViet {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Mỗi ngôn ngữ một bài riêng (vi → /blog/{slug}, en → /en/blog/{slug}).
+   */
+  ngon_ngu: 'vi' | 'en';
+  /**
+   * Nối bài EN với bài VI tương ứng (tuỳ chọn) để web xuất hreflang hai chiều.
+   */
+  ban_goc?: (number | null) | BaiViet;
   /**
    * Cộng tác viên viết xong chọn "Gửi duyệt". Chủ biên đọc, ghi chỗ cần sửa hoặc duyệt rồi xuất bản.
    */
@@ -422,6 +430,14 @@ export interface ChuyenMuc {
   id: number;
   ten: string;
   mo_ta?: string | null;
+  /**
+   * Mỗi ngôn ngữ một chuyên mục riêng (vi → /blog/chuyen-muc/{slug}, en → /en/blog/category/{slug}).
+   */
+  ngon_ngu: 'vi' | 'en';
+  /**
+   * Nối chuyên mục EN với chuyên mục VI tương ứng (tuỳ chọn) để xuất hreflang.
+   */
+  ban_goc?: (number | null) | ChuyenMuc;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1678,6 +1694,8 @@ export interface BaiVietSelect<T extends boolean = true> {
   vecto?: T;
   generateSlug?: T;
   slug?: T;
+  ngon_ngu?: T;
+  ban_goc?: T;
   trang_thai_duyet?: T;
   ghi_chu_duyet?: T;
   nguoi_tao?: T;
@@ -1710,6 +1728,8 @@ export interface BaiVietSelect<T extends boolean = true> {
 export interface ChuyenMucSelect<T extends boolean = true> {
   ten?: T;
   mo_ta?: T;
+  ngon_ngu?: T;
+  ban_goc?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;

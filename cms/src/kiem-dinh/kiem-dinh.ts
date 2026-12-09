@@ -8,6 +8,10 @@
 export type BaiKiem = {
   tieu_de?: string | null;
   slug?: string | null;
+  /** Ngôn ngữ bài viết ("vi" | "en"). "en" bật bộ kiểm tiếng Anh (BM-1, cum_cam_en, nl1, giọng AI). */
+  ngon_ngu?: "vi" | "en" | string | null;
+  /** Locale tuỳ chọn khi kiểm định ngoài bài viết (fallback nếu không có `ngon_ngu`). */
+  locale?: "vi" | "en" | string | null;
   /** BLOG-12: tin tức / sự kiện được ngắn; mọi loại khác dưới `TOI_THIEU_CHU` chữ không xuất bản được. */
   loai_bai?: string | null;
   tu_khoa_chinh?: string | null;
@@ -215,10 +219,130 @@ const GIONG_PHAN = ["chắc chắn sẽ", "định mệnh", "số phận đã", 
 // BM-1: trang công khai không nêu thư viện, bộ đối chiếu, nhà cung cấp hạ tầng.
 const TEN_NOI_BO = [/\b(iztro|lasotuvi|lunar[- ]?typescript|lunar-lite|horosa|mingyu|aov\.cc|openrouter|supabase|vercel|anko-ki-maya|tuvimcp|opencode-tianji|ctext\.org|posthog|sentry)\b/i,
   /\bRender\b/];
+// Bản tiếng Anh: thêm tên hệ quản trị nội dung (không áp cho chữ tiếng Việt — luật bài tiếng Việt giữ nguyên).
+const TEN_NOI_BO_EN = [...TEN_NOI_BO, /\bPayload\b/, /\bpayload\s*cms\b/i];
 const LIEN_HE_CHU = /\b\d[\d .]{8,}\d\b|[\w.+-]+@[\w-]+\.[\w.]+|\bzalo\b|\bhotline\b/i;
 // KW-6T (2026-11-11): thêm công cụ lịch & tuổi, năm, Tarot, Nhân tướng — bài mùa Tết dẫn sang /tuoi-xong-dat, /xem-sao-han…
 const CONG_CU = /^(https?:\/\/(www\.)?hieuban\.com)?\/(than-so|tu-vi|bat-tu|kinh-dich|phong-thuy|hop-doi|hom-nay|tarot|nhan-tuong|xem-ngay-tot|xem-tuoi-lam-nha|tuoi-xong-dat|xem-sao-han|nam|thoi-gian-toi|chan-dung|doi-lich-am-duong)(\/|$|\?|#)/;
+const CONG_CU_EN = /^(https?:\/\/(www\.)?hieuban\.com)?\/en\/(numerology|zi-wei-dou-shu|bazi|i-ching|feng-shui|compatibility|today|tarot|face-reading|auspicious-dates|lunar-calendar|lunar-converter|year|year-ahead|portrait|chinese-metaphysics|vietnamese-customs)(\/|$|\?|#)/;
 const CAU_HOI = /\?\s*$|là gì|thế nào|như nào|tại sao|vì sao|bao nhiêu|có nên|ở đâu|khi nào|ra sao|có phải/i;
+const CAU_HOI_EN = /\?\s*$|\b(what is|what are|how to|how does|how do|why does|why do|when to|which|can you|should you)\b/i;
+
+// ------------------------------------------------------------------ luật nội dung tiếng Anh (QTE-1 / thuat_ngu_en.json / nl1.py)
+
+export const laTiengAnh = (ngonNgu?: string | null, locale?: string | null): boolean =>
+  (ngonNgu ?? locale ?? "").toLowerCase().startsWith("en");
+
+type LuatEn = { re: RegExp; mienPhuDinh?: boolean };
+const PHU_DINH_LOI_KHUYEN_EN = /\b(?:not|no|never|isn't|is not|neither|nor|without|not a substitute for|does not provide|doesn't provide|do not provide|don't provide|cannot replace|not intended as)\s+(?:a\s+|an\s+|any\s+|professional\s+)?$/i;
+
+// Cụm cấm chặn xuất bản tiếng Anh: định mệnh/phán quyết, cam kết tuyệt đối, xổ số, tư vấn tài chính/pháp lý/y tế (trừ câu miễn trừ).
+const CAM_CHAN_EN: LuatEn[] = [
+  { re: /\byou will die\b/i },
+  { re: /\b(?:year|date|age) of (?:your )?death\b/i },
+  { re: /\bdie young\b/i },
+  { re: /\bshort(?:ened)? lifespan\b/i },
+  { re: /\byou will divorce\b/i },
+  { re: /\byou will go bankrupt\b/i },
+  { re: /\byou will (?:get|become|fall) (?:sick|ill)\b/i },
+  { re: /\bdestiny is fixed\b/i },
+  { re: /\byour fate is\b/i },
+  { re: /\bguarantee(?:d|s)?\b/i },
+  { re: /\b100\s?%\s*(?:accurate|certain|guaranteed)\b/i },
+  { re: /\baccurate (?:prediction|reading|forecast)s?\b/i },
+  { re: /\bwill (?:definitely|certainly|inevitably|surely|undoubtedly)\b/i },
+  { re: /\b(?:destined|fated|doomed) (?:to|for)\b/i },
+  { re: /\bdoom(?:ed)?\b/i },
+  { re: /\bcursed?\b/i },
+  { re: /\binevitabl(?:e|y)\b/i },
+  { re: /\bbad omen\b/i },
+  { re: /\blottery numbers?\b/i },
+  { re: /\bwin the lottery\b/i },
+  { re: /\b(?:buy|sell) (?:this|these) (?:stock|shares|coin|crypto)s?\b/i },
+  { re: /\b(?:cure|heal)(?:s|d|ed)? (?:cancer|diabetes|disease|illness|depression)\b/i },
+  { re: /\b(?:medical|financial|investment|legal) advice\b/i, mienPhuDinh: true },
+];
+
+// Tên bệnh cấm tiếng Anh (SK-1 + thuat_ngu_en.json `cum_cam_en`).
+const TEN_BENH_EN = /\b(?:cancer|diabetes|tumou?r|stroke|heart failure|kidney failure|liver failure|cirrhosis|hypertension|high blood pressure)\b/gi;
+const DU_DOAN_TRAM_CAM_EN = /\b(?:will|likely to|prone to|at risk of|risk of|develop|get|suffer from)\b[^.!?;]{0,40}\bdepression\b/i;
+
+// Giọng AI tiếng Anh (thuat_ngu_en.json `cum_cam_en` — HTT-1).
+const GIONG_AI_EN: RegExp[] = [
+  /\bdelve(?:s|d|ing)?\b/i,
+  /\b(?:rich )?tapestry\b/i,
+  /\btestament to\b/i,
+  /\bbeacon of\b/i,
+  /\bsymphony of\b/i,
+  /\bunlock (?:your )?(?:true |full |hidden )?potential\b/i,
+  /\bjourney of self-discovery\b/i,
+  /\bin conclusion\b/i,
+  /\bnavigat(?:e|ing) the (?:complexities|landscape|intricacies)\b/i,
+  /\bembark(?:s|ed|ing)? on\b/i,
+  /\bgame[- ]changer\b/i,
+  /\bit is important to note\b/i,
+];
+
+// NL-1 tiếng Anh: lời khuyên mua / đeo vật phẩm, bùa chú, vòng đá để đổi vận / giải hạn (bỏ qua câu phủ định).
+const DONG_TU_MUA_EN = "(?:buy|buying|purchase|purchasing|order|ordering)";
+const DONG_TU_DEO_EN = "(?:buy|buying|purchase|purchasing|order|ordering|wear|wearing|carry|carrying|place|placing|hang|hanging|display|displaying|get|getting|keep|keeping)";
+const VAT_EN = "(?:crystal|crystals|bracelet|bracelets|talisman|talismans|amulet|amulets|lucky charm|lucky charms|charm|charms|feng shui item|feng shui items|feng shui object|feng shui objects|feng shui remedy|remedy item|remedy items|pi xiu|pixiu|money frog|bagua mirror|wind chime|jade pendant)";
+const VAT_BUA_EN = "(?:talisman|talismans|amulet|amulets|lucky charm|lucky charms|feng shui item|feng shui items|feng shui object|feng shui objects|feng shui remedy|remedy item|remedy items|pi xiu|pixiu|bagua mirror)";
+const HUA_EN = "(?:change (?:your )?luck|improve (?:your )?luck|boost (?:your )?luck|bring (?:good )?luck|bring (?:good )?fortune|attract (?:wealth|money|fortune|prosperity)|ward off (?:bad luck|evil|misfortune|negative energy|harm)|dispel (?:bad luck|misfortune|negative energy)|resolve (?:bad luck|clash|conflict)|neutralize (?:bad luck|clash|negative energy)|protect against (?:bad luck|misfortune)|remedy (?:your )?chart|fix (?:your )?fate|(?:fix|cure|remove) (?:bad luck|your fate|misfortune|clash))";
+const RX_MUA_EN = [
+  new RegExp(`(?<![\\w])${DONG_TU_MUA_EN}\\s+(?:[\\w'-]+\\s+){0,4}?${VAT_EN}(?![\\w])`, "gi"),
+  new RegExp(`(?<![\\w])${DONG_TU_DEO_EN}\\s+(?:[\\w'-]+\\s+){0,4}?${VAT_BUA_EN}(?![\\w])`, "gi"),
+  new RegExp(`(?<![\\w])${DONG_TU_DEO_EN}\\s+(?:[\\w'-]+\\s+){0,4}?${VAT_EN}\\s+(?:[\\w'-]+\\s+){0,4}?(?:to\\s+)?${HUA_EN}(?![\\w])`, "gi"),
+  new RegExp(`(?<![\\w])${VAT_EN}\\s+(?:[\\w'-]+\\s+){0,3}?(?:to\\s+|that\\s+|will\\s+)?${HUA_EN}(?![\\w])`, "gi"),
+];
+const PHU_DINH_MUA_EN = /(?<!\w)(?:no need to|don't|do not|never|avoid|without|instead of|rather than|not(?:\s+need(?:ed)?\s+to)?|need not)\s+(?:[\w'-]+\s+){0,2}$/i;
+
+export function goiYMuaEn(van: string): string[] {
+  const s = van.normalize("NFC");
+  const ra: string[] = [];
+  for (const rx of RX_MUA_EN) {
+    for (const m of s.matchAll(rx)) {
+      const idx = m.index ?? 0;
+      const truoc = s.slice(0, idx).split(/[.;,\n]/).pop() ?? "";
+      if (PHU_DINH_MUA_EN.test(truoc)) continue;
+      if (!ra.includes(m[0])) ra.push(m[0]);
+    }
+  }
+  return ra;
+}
+
+function timLuatEn(van: string, ds: LuatEn[]): string[] {
+  const s = van.normalize("NFC");
+  const ra: string[] = [];
+  for (const { re, mienPhuDinh } of ds) {
+    const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
+    for (const m of s.matchAll(g)) {
+      if (mienPhuDinh) {
+        const idx = m.index ?? 0;
+        const truoc = s.slice(Math.max(0, idx - 60), idx).split(/[.!?;\n]/).pop() ?? "";
+        if (PHU_DINH_LOI_KHUYEN_EN.test(truoc)) continue;
+      }
+      const hit = m[0].toLowerCase();
+      if (!ra.includes(hit)) ra.push(hit);
+    }
+  }
+  return ra;
+}
+
+const timBenhEn = (van: string) => {
+  const s = van.normalize("NFC");
+  const benh = [...new Set([...s.matchAll(TEN_BENH_EN)].map((m) => m[0].toLowerCase()))];
+  const coTramCam = /\bdepression\b/i.test(s);
+  const doanTramCam = coTramCam && DU_DOAN_TRAM_CAM_EN.test(s);
+  return {
+    chan: [...benh, ...(doanTramCam ? ["depression"] : [])],
+    canh_bao: coTramCam && !doanTramCam ? ["depression"] : [],
+  };
+};
+
+// Ký tự có dấu tiếng Việt lọt sang bản EN (trừ danh từ riêng văn hoá được phép như "Tết", "Đức Luân").
+const DAU_VIET = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const BO_DANH_TU_VIET_CHO_PHEP = /(?<![\p{L}\p{N}])(?:Tết|Đức Luân|Tiếng Việt)(?![\p{L}\p{N}])/giu;
 
 // Khớp TRỌN TỪ: "ung thư" không được khớp "cung thường", "dùng thường" (2026-11-06: hai bài bị chặn oan).
 const thoatRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -264,6 +388,7 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   const them = (ma: string, nhom: Nhom, muc_do: MucDo, thong_diep: string, chan = false) =>
     muc.push({ ma, nhom, muc_do, thong_diep, ...(chan ? { chan: true } : {}) });
 
+  const en = laTiengAnh(bai.ngon_ngu, bai.locale);
   // Dữ liệu đến từ form đang gõ dở → mọi trường có thể sai kiểu; ép về chuỗi/mảng an toàn.
   const meta = bai.meta && typeof bai.meta === "object" ? bai.meta : {};
   const tieuDe = chuoi(bai.tieu_de).startsWith(TIEU_DE_TAM) ? "" : chuoi(bai.tieu_de);
@@ -296,7 +421,7 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   if (!slug) them("slug", "seo", "canh_bao", "Chưa có đường dẫn (slug).");
   else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 75)
     them("slug", "seo", "canh_bao", "Đường dẫn nên viết thường, không dấu, nối bằng gạch ngang, dưới 75 ký tự.");
-  else them("slug", "seo", "dat", `Đường dẫn /blog/${slug}`);
+  else them("slug", "seo", "dat", `Đường dẫn ${en ? "/en/blog" : "/blog"}/${slug}`);
 
   if (!tk) them("tu_khoa", "seo", "canh_bao", "Chưa đặt từ khoá chính — đặt để kiểm tiêu đề, mô tả, đoạn mở đầu.");
   else {
@@ -347,9 +472,11 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
     const trong = d.lienKetTrong.length;
     them("lien_ket_noi_bo", "seo", trong >= 2 ? "dat" : "canh_bao",
       trong >= 2 ? `${trong} liên kết nội bộ.` : `Mới ${trong} liên kết nội bộ — nên ít nhất 2 (trang kiến thức, từ điển, công cụ).`);
-    const cc = d.lienKetTrong.some((u) => CONG_CU.test(u));
+    const cc = d.lienKetTrong.some((u) => (en ? CONG_CU_EN.test(u) || CONG_CU.test(u) : CONG_CU.test(u)));
     them("cta_cong_cu", "seo", cc ? "dat" : "canh_bao",
-      cc ? "Có liên kết tới công cụ (người đọc thử ngay được)." : "Thêm liên kết tới một công cụ (vd /than-so, /tu-vi) để người đọc tự xem.");
+      cc ? "Có liên kết tới công cụ (người đọc thử ngay được)."
+        : en ? "Thêm liên kết tới một công cụ bản Anh (vd /en/numerology, /en/bazi, /en/zi-wei-dou-shu)."
+          : "Thêm liên kết tới một công cụ (vd /than-so, /tu-vi) để người đọc tự xem.");
     them("alt_anh", "seo", d.anhThieuAlt ? "canh_bao" : "dat",
       d.anhThieuAlt ? `${d.anhThieuAlt} ảnh thiếu mô tả (alt).` : d.anh ? `${d.anh} ảnh đều có alt.` : "Không có ảnh trong thân bài.");
     them("doan_dai", "seo", d.doanDaiNhat > 150 ? "canh_bao" : "dat",
@@ -371,9 +498,11 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   else them("hoi_dap", "geo", "canh_bao", `Mới ${hoiDap.length} câu hỏi đáp — nên 3–6 câu người đọc hay hỏi.`);
 
   if (d.tieuDe.length) {
-    const ok = d.tieuDe.some((h) => CAU_HOI.test(h.text)) || hoiDap.length > 0;
+    const ok = d.tieuDe.some((h) => (en ? CAU_HOI_EN : CAU_HOI).test(h.text)) || hoiDap.length > 0;
     them("tieu_de_cau_hoi", "geo", ok ? "dat" : "canh_bao",
-      ok ? "Có tiêu đề dạng câu hỏi." : "Đặt ít nhất một tiêu đề phụ dạng câu hỏi (\"… là gì?\", \"Vì sao …?\").");
+      ok ? "Có tiêu đề dạng câu hỏi."
+        : en ? "Đặt ít nhất một tiêu đề phụ dạng câu hỏi (\"What is …?\", \"How does …?\")."
+          : "Đặt ít nhất một tiêu đề phụ dạng câu hỏi (\"… là gì?\", \"Vì sao …?\").");
   } else if (d.soTu > 0) them("tieu_de_cau_hoi", "geo", "canh_bao", "Chưa có tiêu đề phụ dạng câu hỏi.");
 
   them("nguon", "geo", nguon.length ? "dat" : "canh_bao",
@@ -383,9 +512,9 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
       d.danhSach + d.bang > 0 ? "Có danh sách/bảng (dễ trích)." : "Thêm một danh sách hoặc bảng tóm tắt ý chính.");
   }
   if (tk && d.doanDau) {
-    const ok = boDau(d.doanDau).includes(tkK) && / là /i.test(d.doanDau);
+    const ok = boDau(d.doanDau).includes(tkK) && (en ? /\b(?:is|are|refers to|means)\b/i : / là /i).test(d.doanDau);
     them("dinh_nghia", "geo", ok ? "dat" : "canh_bao",
-      ok ? "Đoạn mở đầu định nghĩa rõ chủ đề." : `Mở bài bằng câu định nghĩa: "${tk} là …".`);
+      ok ? "Đoạn mở đầu định nghĩa rõ chủ đề." : en ? `Mở bài bằng câu định nghĩa: "${tk} is …".` : `Mở bài bằng câu định nghĩa: "${tk} là …".`);
   }
 
   // ---------------- E-E-A-T (EEAT-1, BM-1, DX-1)
@@ -406,25 +535,42 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   // ---------------- Ranh giới nội dung
   const toanVan = [tieuDe, metaTitle, moTa, chuoi(bai.mo_ta_ngan), tln, d.van,
     ...hoiDap.flatMap((h) => [chuoi(h.cau_hoi), chuoi(h.tra_loi)])].join("\n");
-  const cam = timCum(toanVan, CAM_CHAN);
-  if (cam.length) them("vung_cam", "noi_dung", "loi", `Ngoài ranh giới nội dung: ${cam.map((c) => `"${c}"`).join(", ")}.`, true);
-  else them("vung_cam", "noi_dung", "dat", "Không có nội dung ngoài ranh giới.");
-  const benh = timBenh(toanVan);
-  if (benh.chan.length) them("ten_benh", "noi_dung", "loi", LOI_TEN_BENH(benh.chan), true);
-  if (benh.canh_bao.length) them("ten_benh_ho_tro", "noi_dung", "canh_bao", LOI_BENH_HO_TRO(benh.canh_bao));
-  const nhay = timCum(toanVan, NHAY_CAM);
-  if (nhay.length) them("nhay_cam", "noi_dung", "canh_bao",
-    `Có cụm nhạy cảm ${nhay.map((c) => `"${c}"`).join(", ")} — đọc lại: chỉ giải thích, không khuyên làm, không doạ.`);
-  const phan = timCum(toanVan, GIONG_PHAN);
-  them("giong_phan", "noi_dung", phan.length ? "canh_bao" : "dat",
-    phan.length ? `Giọng phán quyết: ${phan.map((c) => `"${c}"`).join(", ")} — viết giọng tham khảo ("thường được mô tả là").`
-      : "Giọng tham khảo, không phán.");
+  if (en) {
+    const camEn = timLuatEn(toanVan, CAM_CHAN_EN);
+    if (camEn.length) them("vung_cam", "noi_dung", "loi", `Ngoài ranh giới nội dung (EN): ${camEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    else them("vung_cam", "noi_dung", "dat", "Không có cụm cấm / phán quyết tiếng Anh.");
+    const muaEn = goiYMuaEn(toanVan);
+    if (muaEn.length) them("vat_pham_en", "noi_dung", "loi",
+      `Cấm gợi ý mua / đeo vật phẩm đổi vận (NL-1 EN): ${muaEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    const benhEn = timBenhEn(toanVan);
+    if (benhEn.chan.length) them("ten_benh", "noi_dung", "loi",
+      `Tên bệnh cấm (EN): ${benhEn.chan.map((c) => `"${c}"`).join(", ")} — dùng lời phòng ngừa + "not medical advice — see a doctor".`, true);
+    if (benhEn.canh_bao.length) them("ten_benh_ho_tro", "noi_dung", "canh_bao",
+      `Có "${benhEn.canh_bao.join('", "')}" — chỉ nhắc khi giải thích hoặc khuyên gặp bác sĩ, không dự đoán.`);
+    const giongAiEn = timLuatEn(toanVan, GIONG_AI_EN.map((re) => ({ re })));
+    if (giongAiEn.length) them("giong_ai_en", "noi_dung", "loi",
+      `Cụm giọng AI bị cấm (EN): ${giongAiEn.map((c) => `"${c}"`).join(", ")} — viết tiếng Anh tự nhiên, trực tiếp.`, true);
+  } else {
+    const cam = timCum(toanVan, CAM_CHAN);
+    if (cam.length) them("vung_cam", "noi_dung", "loi", `Ngoài ranh giới nội dung: ${cam.map((c) => `"${c}"`).join(", ")}.`, true);
+    else them("vung_cam", "noi_dung", "dat", "Không có nội dung ngoài ranh giới.");
+    const benh = timBenh(toanVan);
+    if (benh.chan.length) them("ten_benh", "noi_dung", "loi", LOI_TEN_BENH(benh.chan), true);
+    if (benh.canh_bao.length) them("ten_benh_ho_tro", "noi_dung", "canh_bao", LOI_BENH_HO_TRO(benh.canh_bao));
+    const nhay = timCum(toanVan, NHAY_CAM);
+    if (nhay.length) them("nhay_cam", "noi_dung", "canh_bao",
+      `Có cụm nhạy cảm ${nhay.map((c) => `"${c}"`).join(", ")} — đọc lại: chỉ giải thích, không khuyên làm, không doạ.`);
+    const phan = timCum(toanVan, GIONG_PHAN);
+    them("giong_phan", "noi_dung", phan.length ? "canh_bao" : "dat",
+      phan.length ? `Giọng phán quyết: ${phan.map((c) => `"${c}"`).join(", ")} — viết giọng tham khảo ("thường được mô tả là").`
+        : "Giọng tham khảo, không phán.");
+  }
   const lienHe = LIEN_HE_CHU.test(toanVan) || d.lienKetNgoai.some((u) => /^(mailto|tel|sms):/i.test(u) || /zalo\.me/i.test(u));
   // RY-3 (2026-11-29, chủ dự án): bài được phép có email / số điện thoại / Zalo (vd bài giới thiệu nơi tư vấn) — chỉ nhắc đọc lại.
   if (lienHe) them("lien_he", "noi_dung", "canh_bao", "Có số điện thoại, email, Zalo hoặc link liên hệ riêng — kiểm tra thông tin đúng và còn dùng được.");
   if (d.van.includes("[Ảnh chưa nhập")) them("anh_chua_nhap", "noi_dung", "loi",
     "Còn đoạn \"[Ảnh chưa nhập …]\" (ảnh bài NotFair chưa vào Thư viện ảnh) — tải ảnh lên rồi chèn thay đoạn đó.", true);
-  const noiBo = TEN_NOI_BO.flatMap((r) => toanVan.match(new RegExp(r.source, r.flags + "g")) ?? []);
+  const noiBo = (en ? TEN_NOI_BO_EN : TEN_NOI_BO).flatMap((r) => toanVan.match(new RegExp(r.source, r.flags + "g")) ?? []);
   if (noiBo.length) them("ten_noi_bo", "noi_dung", "loi",
     `Có tên nội bộ không được công khai: ${[...new Set(noiBo)].join(", ")} — ghi nguồn kiểu sách/trường phái.`, true);
 
@@ -438,15 +584,23 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
       : "Giữ đủ link của bài trao đổi NotFair.");
   }
 
-  // ---------------- Tiếng Việt (chữ tổ hợp + kiểu bỏ dấu)
-  const toHop = TO_HOP.test(toanVan) || TO_HOP.test(slug) || TO_HOP.test(tk);
-  them("tieng_viet", "noi_dung", toHop ? "canh_bao" : "dat",
-    toHop ? "Có chữ dạng tổ hợp (thường do dán từ Word/Mac) — hệ thống tự chuẩn hoá NFC khi lưu."
-      : "Chữ tiếng Việt chuẩn (NFC).");
-  const kd = demKieuDau(toanVan);
-  if (kd.moi && kd.cu) them("kieu_dau", "noi_dung", "canh_bao",
-    `Bài trộn hai kiểu bỏ dấu (${kd.moi} chữ kiểu "hoà, thuỷ", ${kd.cu} chữ kiểu "hòa, thủy") — site dùng kiểu "hoà, thuỷ", nên thống nhất.`);
-  else them("kieu_dau", "noi_dung", "dat", kd.cu ? "Thống nhất một kiểu bỏ dấu (kiểu \"hòa, thủy\")." : "Thống nhất một kiểu bỏ dấu.");
+  // ---------------- Tiếng Việt / kiểm rò tiếng Việt ở bản EN
+  if (en) {
+    const sachTenRieng = toanVan.normalize("NFC").replace(BO_DANH_TU_VIET_CHO_PHEP, "");
+    const lotViet = DAU_VIET.test(sachTenRieng);
+    them("con_tieng_viet", "noi_dung", lotViet ? "loi" : "dat",
+      lotViet ? "Bài tiếng Anh còn sót chữ tiếng Việt có dấu — kiểm tra và viết lại bằng tiếng Anh."
+        : "Không sót chữ tiếng Việt có dấu.", lotViet);
+  } else {
+    const toHop = TO_HOP.test(toanVan) || TO_HOP.test(slug) || TO_HOP.test(tk);
+    them("tieng_viet", "noi_dung", toHop ? "canh_bao" : "dat",
+      toHop ? "Có chữ dạng tổ hợp (thường do dán từ Word/Mac) — hệ thống tự chuẩn hoá NFC khi lưu."
+        : "Chữ tiếng Việt chuẩn (NFC).");
+    const kd = demKieuDau(toanVan);
+    if (kd.moi && kd.cu) them("kieu_dau", "noi_dung", "canh_bao",
+      `Bài trộn hai kiểu bỏ dấu (${kd.moi} chữ kiểu "hoà, thuỷ", ${kd.cu} chữ kiểu "hòa, thủy") — site dùng kiểu "hoà, thuỷ", nên thống nhất.`);
+    else them("kieu_dau", "noi_dung", "dat", kd.cu ? "Thống nhất một kiểu bỏ dấu (kiểu \"hòa, thủy\")." : "Thống nhất một kiểu bỏ dấu.");
+  }
 
   // ---------------- điểm
   let co = 0, tong = 0;
@@ -466,22 +620,61 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
 // DX-1 / EEAT-1: ô tự do không được tự nhận "đã thẩm định" — chữ ký thẩm định chỉ đến từ sổ thẩm định / bài có xác nhận.
 const KHAI_THAM_DINH = [/(?:đã|được)\s+(?:chuyên\s+gia\s+)?thẩm\s+định/iu, /thẩm\s+định\s+bởi/iu,
   /chuyên\s+gia\s+(?:\S+\s+){0,4}(?:đã\s+)?(?:duyệt|kiểm\s+duyệt|xác\s+nhận)/iu];
+const KHAI_THAM_DINH_EN = [
+  /\b(?:expert[- ]reviewed|reviewed by (?:an? )?expert|verified by (?:an? )?expert|medically reviewed|certified by (?:an? )?(?:master|expert))\b/i,
+];
 // SAO-2: lời mời / nút kêu gọi không doạ, không đếm ngược giả.
 const DOA = ["xui xẻo", "tai hoạ", "hạn nặng", "kẻo", "nếu không sẽ", "chỉ còn", "sắp hết", "hết hạn trong", "đếm ngược",
   "cơ hội cuối", "duy nhất hôm nay"];
+const DOA_EN = ["bad luck", "misfortune", "disaster", "before it's too late", "last chance", "only today", "expires in",
+  "countdown", "limited spots", "spots left"];
 
 /** Ranh giới nội dung cho chữ CMS NGOÀI bài viết (trang website, mẫu cụm, chân trang). Lỗi chặn (chan: true):
  *  vùng cấm, số điện thoại/email/Zalo gõ tay, tên nội bộ (BM-1), tự nhận "đã thẩm định" (trừ khi `choThamDinh`),
- *  doạ/đếm ngược (khi `loiMoi`). Cảnh báo: cụm nhạy cảm, giọng phán. */
-export function kiemRanhGioi(van: string, { choThamDinh = false, loiMoi = false } = {}): MucKiem[] {
+ *  doạ/đếm ngược (khi `loiMoi`). Hỗ trợ `locale: "en"` (hoặc `ngonNgu: "en"`). */
+export function kiemRanhGioi(
+  van: string,
+  { choThamDinh = false, loiMoi = false, locale, ngonNgu }: { choThamDinh?: boolean; loiMoi?: boolean; locale?: string | null; ngonNgu?: string | null } = {},
+): MucKiem[] {
   const muc: MucKiem[] = [];
   const them = (ma: string, muc_do: MucDo, thong_diep: string, chan = false) =>
     muc.push({ ma, nhom: "noi_dung", muc_do, thong_diep, ...(chan ? { chan: true } : {}) });
+  const en = laTiengAnh(ngonNgu, locale);
+
+  const lienHeNoiBo = () => {
+    if (LIEN_HE_CHU.test(van)) them("lien_he", "loi", "Có số điện thoại, email hoặc Zalo gõ tay — thông tin liên hệ lấy từ cấu hình đơn vị vận hành, không gõ vào ô chữ.", true);
+    const noiBo = (en ? TEN_NOI_BO_EN : TEN_NOI_BO).flatMap((r) => van.match(new RegExp(r.source, r.flags + "g")) ?? []);
+    if (noiBo.length) them("ten_noi_bo", "loi", `Có tên nội bộ không được công khai: ${[...new Set(noiBo)].join(", ")}.`, true);
+  };
+
+  if (en) {
+    lienHeNoiBo();
+    const camEn = timLuatEn(van, CAM_CHAN_EN);
+    if (camEn.length) them("vung_cam", "loi", `Ngoài ranh giới nội dung (EN): ${camEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    const muaEn = goiYMuaEn(van);
+    if (muaEn.length) them("vat_pham_en", "loi", `Cấm gợi ý mua / đeo vật phẩm đổi vận (NL-1 EN): ${muaEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    const giongAiEn = timLuatEn(van, GIONG_AI_EN.map((re) => ({ re })));
+    if (giongAiEn.length) them("giong_ai_en", "loi", `Cụm giọng AI bị cấm (EN): ${giongAiEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    if (!choThamDinh && KHAI_THAM_DINH_EN.some((r) => r.test(van.normalize("NFC")))) {
+      them("tham_dinh_gia", "loi", "Không ghi \"expert-reviewed\" / \"medically reviewed\" ở ô tự do — chữ ký thẩm định chỉ có trên trang chuyên gia đã đọc và duyệt.", true);
+    }
+    if (loiMoi) {
+      const doaEn = timCum(van, DOA_EN);
+      if (doaEn.length) them("doa", "loi", `Lời mời không doạ, không đếm ngược (EN): ${doaEn.map((c) => `"${c}"`).join(", ")}.`, true);
+    }
+    const benhEn = timBenhEn(van);
+    if (benhEn.chan.length) them("ten_benh", "loi", `Tên bệnh cấm (EN): ${benhEn.chan.map((c) => `"${c}"`).join(", ")}.`, true);
+    if (benhEn.canh_bao.length) them("ten_benh_ho_tro", "canh_bao", `Có "${benhEn.canh_bao.join('", "')}" — chỉ nhắc khi giải thích hoặc hướng tới hỗ trợ.`);
+    const sachTenRieng = van.normalize("NFC").replace(BO_DANH_TU_VIET_CHO_PHEP, "");
+    if (DAU_VIET.test(sachTenRieng)) {
+      them("con_tieng_viet", "loi", "Nội dung tiếng Anh còn sót chữ tiếng Việt có dấu.", true);
+    }
+    return muc;
+  }
+
   const cam = timCum(van, CAM_CHAN);
   if (cam.length) them("vung_cam", "loi", `Ngoài ranh giới nội dung: ${cam.map((c) => `"${c}"`).join(", ")}.`, true);
-  if (LIEN_HE_CHU.test(van)) them("lien_he", "loi", "Có số điện thoại, email hoặc Zalo gõ tay — thông tin liên hệ lấy từ cấu hình đơn vị vận hành, không gõ vào ô chữ.", true);
-  const noiBo = TEN_NOI_BO.flatMap((r) => van.match(new RegExp(r.source, r.flags + "g")) ?? []);
-  if (noiBo.length) them("ten_noi_bo", "loi", `Có tên nội bộ không được công khai: ${[...new Set(noiBo)].join(", ")}.`, true);
+  lienHeNoiBo();   // thứ tự mục của chữ tiếng Việt giữ như trước khi có bản tiếng Anh: vùng cấm → liên hệ → tên nội bộ
   if (!choThamDinh && KHAI_THAM_DINH.some((r) => r.test(van.normalize("NFC")))) {
     them("tham_dinh_gia", "loi", "Không ghi \"đã thẩm định\" / \"chuyên gia đã duyệt\" ở ô tự do — chữ ký thẩm định chỉ có trên trang chuyên gia đã đọc và duyệt.", true);
   }
