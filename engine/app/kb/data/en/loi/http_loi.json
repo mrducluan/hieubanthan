@@ -193,5 +193,6 @@
  "pyd.Cần năm xây hoặc khoảng năm xây.": "Please give the year the house was built or its construction period.",
  "pyd.Cần hướng nhà (số độ hoặc tên hướng).": "Please give the facing degree or the facing direction.",
  "pyd.Mỗi chỗ cần đúng một cách ghi: đo bằng la bàn hoặc chạm trên sơ đồ.": "Each item needs either a compass reading or a point on the floor plan, not both.",
- "pyd.Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.": "Room size and door direction only go with a point on the floor plan."
+ "pyd.Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.": "Room size and door direction only go with a point on the floor plan.",
+ "http.ky_mon_khong_lap": "A Qi Men chart can't be built for this moment. Charts cover the years 1890–2140, and directions must be one of the eight compass points."
 }

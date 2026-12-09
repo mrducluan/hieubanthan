@@ -1,4 +1,5 @@
 "use client";
+import { kemNgonNgu } from "@/lib/sao-client";
 // Bàn Kỳ Môn theo giờ — CHỈ VẼ dữ liệu engine đã lập và đã đọc (mức, lời, cách cục). La bàn tám hướng (Bắc ở trên) tô theo
 // mức engine chấm (lục / xám / hổ phách — không đỏ, không điểm số); chọn việc → engine chỉ hướng + giờ hợp trong ngày;
 // bấm một khung giờ → xin engine bàn của giờ ấy. Không tên, không ngày sinh; không lưu gì.
@@ -9,6 +10,10 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { cn } from "@/lib/utils";
 import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { chuKm } from "@/lib/chu/ky-mon";
+import { gopTenHien, tenTheo, type DocTen } from "@/lib/ten-hien";
+import { dinhNgay } from "@/lib/dinh-dang";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
@@ -20,7 +25,7 @@ type TuyChon = { phep: PhepKM; gio_ty: GioTyKM; utc: number };
 
 async function goi<T>(duong: string, than: unknown): Promise<T | null> {
   try {
-    const r = await fetch(duong, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(than) });
+    const r = await fetch(duong, kemNgonNgu(duong, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(than) }));
     return r.ok ? ((await r.json()) as T) : null;
   } catch { return null; }
 }
@@ -28,7 +33,9 @@ async function goi<T>(duong: string, than: unknown): Promise<T | null> {
 const ngayCua = (thoiDiem: string) => thoiDiem.slice(0, 10);
 /** Giờ đầu của khung chứa `thoiDiem`, dạng "HH" khớp `luc` engine trả (00, 01, 03 … 21, 23). */
 const khungCua = (thoiDiem: string) => { const h = Number(thoiDiem.slice(11, 13)); return String(h === 0 || h % 2 ? h : h - 1).padStart(2, "0"); };
-const docNgay = (iso: string) => { const [y, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}/${y}`; };
+const docNgayVi = (iso: string) => { const [y, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}/${y}`; };
+/** Ngày hiển thị: bản Việt giữ d/m/yyyy như cũ; bản Anh qua Intl ("June 10, 2026"). */
+const docNgayTheo = (en: boolean) => (iso: string) => (en ? dinhNgay(iso, "en", "dai") : docNgayVi(iso));
 
 export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: NgayKM; viec: DanhMucKM["viec"] }) {
   const [ban, setBan] = useState(banDau);
@@ -42,6 +49,10 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const [dangTai, setDangTai] = useState(false);
   const [loi, setLoi] = useState(false);
   const luot = useRef(0);
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const t = chuKm(en);
+  const docNgay = docNgayTheo(en);
 
   const tai = useCallback(async (o: { thoiDiem?: string; viec?: ViecKM | null; tc?: TuyChon }) => {
     const t = o.tc ?? tc;
@@ -71,6 +82,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   }, []);
 
   const d = ban.doc;
+  const ten = tenTheo(gopTenHien(ban.ten_hien, ngay.ten_hien), en);
   const huong = new Map(d.huong.map((h) => [h.cung, h]));
   const dangXem: HuongKM | null = (chonCung ? huong.get(chonCung) : null) ?? (d.viec?.cung ? huong.get(d.viec.cung) ?? null : null);
   const khungDangXem = khungCua(ban.thoi_diem);
@@ -84,9 +96,9 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   return (
     <div data-testid="ban-ky-mon" aria-busy={dangTai}>
       <fieldset className="mb-5" data-testid="km-chon-viec">
-        <legend className="mb-2 text-sm text-fg-muted">Bạn định làm việc gì?</legend>
+        <legend className="mb-2 text-sm text-fg-muted">{t.viec_hoi}</legend>
         <div className="flex flex-wrap gap-2">
-          {[{ ma: null as ViecKM | null, ten: "Xem chung" }, ...viec].map((v) => (
+          {[{ ma: null as ViecKM | null, ten: t.xem_chung }, ...viec].map((v) => (
             <button key={v.ma ?? "chung"} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
               className={cn("vung-cham rounded-full border px-3 py-1.5 text-sm font-medium transition", chonViec === v.ma
                 ? "btn-primary-v2 border-transparent" : "border-line bg-surface text-fg-muted hover:border-jade/50 hover:text-fg")}>{v.ten}</button>
@@ -97,7 +109,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
       <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div>
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-full border border-line/80 bg-surface p-0.5 text-xs shadow-sm" data-testid="km-che-do-hinh" role="group" aria-label="Chế độ hiển thị bàn Kỳ Môn">
+            <div className="inline-flex rounded-full border border-line/80 bg-surface p-0.5 text-xs shadow-sm" data-testid="km-che-do-hinh" role="group" aria-label={t.che_do_aria}>
               <button
                 type="button"
                 aria-pressed={cheDoHinh === "luoi"}
@@ -107,7 +119,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                   cheDoHinh === "luoi" ? "btn-primary-v2" : "text-fg-muted hover:text-fg",
                 )}
               >
-                Bàn 9 cung
+                {t.ban_9}
               </button>
               <button
                 type="button"
@@ -121,25 +133,25 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                   cheDoHinh === "la_ban" ? "btn-primary-v2" : "text-fg-muted hover:text-fg",
                 )}
               >
-                La bàn 8 hướng
+                {t.la_ban_8}
               </button>
             </div>
             <label className="flex cursor-pointer items-center gap-1.5 text-xs text-fg-muted">
               <input type="checkbox" className="accent-[rgb(var(--gold))]" checked={chuyenSau} onChange={(e) => setChuyenSau(e.target.checked)} />
-              Hiện Sao · Thần
+              {t.hien_sao_than}
             </label>
           </div>
           <p className="mb-2 text-sm text-fg-muted" data-testid="km-gio">
-            Giờ <span className="text-fg">{d.gio.chi}</span> ({d.gio.khung}) ngày {docNgay(ngayCua(ban.thoi_diem))} ·{" "}
+            {t.gio} <span className="text-fg">{ten("chi", d.gio.chi)}</span> ({d.gio.khung}) {t.ngay} {docNgay(ngayCua(ban.thoi_diem))} ·{" "}
             <span className={MAU[d.gio.muc].chu}>{d.gio.muc_nhan}</span>
           </p>
           {cheDoHinh === "luoi" ? (
-            <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="La bàn tám hướng của giờ này, Bắc ở trên">
+            <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t.luoi_aria}>
               {LUOI_BAC_TREN.map((k) => {
                 const h = huong.get(k);
                 if (!h) return (
                   <div key={k} className="flex aspect-square flex-col items-center justify-center rounded-xl border border-line/70 bg-surface text-center text-xs text-fg-faint">
-                    <span>{ban.ban.am_duong === "duong" ? "Dương" : "Âm"} độn</span><span className="text-base font-medium text-fg">{ban.ban.cuc} cục</span>
+                    <span>{t.dun(ban.ban.am_duong === "duong")}</span><span className="text-base font-medium text-fg">{t.cuc(ban.ban.cuc)}</span>
                   </div>
                 );
                 const chon = dangXem?.cung === k;
@@ -148,7 +160,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                     onClick={() => { setChonCung(k); ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_huong", muc: h.muc }); }}
                     className={cn("relative flex aspect-square flex-col items-center justify-center rounded-xl border p-1 text-center transition",
                       MAU[h.muc].o, chon && "ring-2 ring-gold", d.viec?.cung === k && "outline outline-1 outline-gold/70")}>
-                    <span className="text-[0.7rem] uppercase tracking-wide text-fg-faint">{h.phuong}</span>
+                    <span className="text-[0.7rem] uppercase tracking-wide text-fg-faint">{ten("huong", h.phuong)}</span>
                     <span className="mt-0.5 text-lg leading-tight text-fg">{h.cua.ten}</span>
                     <span className={cn("mt-0.5 text-[0.7rem] leading-tight", MAU[h.muc].chu)}>{h.muc_nhan}{h.noi_bat ? " ★" : ""}</span>
                     {chuyenSau && (
@@ -167,17 +179,19 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               dangXemCung={dangXem?.cung ?? null}
               viecCung={d.viec?.cung}
               chuyenSau={chuyenSau}
+              en={en}
+              ten={ten}
               onChonCung={(cung, muc) => {
                 setChonCung(cung);
                 ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_huong", muc });
               }}
             />
           )}
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-faint" aria-label="Chú thích màu">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-faint" aria-label={t.chu_thich_aria}>
             {(["thuan", "binh", "cham"] as MucKM[]).map((m) => (
-              <li key={m} className="flex items-center gap-1.5"><span className={cn("h-2 w-2 rounded-full", MAU[m].cham)} aria-hidden />{m === "thuan" ? "Thuận" : m === "binh" ? "Bình thường" : "Nên chậm"}</li>
+              <li key={m} className="flex items-center gap-1.5"><span className={cn("h-2 w-2 rounded-full", MAU[m].cham)} aria-hidden />{t.muc[m]}</li>
             ))}
-            <li>★ có thêm «kỳ» hoặc thế tốt</li>
+            <li>{t.sao_ghi}</li>
           </ul>
         </div>
 
@@ -189,13 +203,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               <p className="mt-1.5 leading-relaxed">{d.viec.loi}</p>
               {ngay.viec && ngay.viec.gio_tot.length > 0 && (
                 <>
-                  <p className="mt-3 text-sm text-fg-muted">Giờ hợp việc này trong ngày {docNgay(ngay.ngay)}:</p>
+                  <p className="mt-3 text-sm text-fg-muted">{t.gio_hop_viec(docNgay(ngay.ngay))}</p>
                   <ul className="mt-1.5 space-y-1 text-sm">
                     {ngay.viec.gio_tot.map((g) => (
                       <li key={g.luc}>
                         <button type="button" className="text-left underline decoration-gold/50 underline-offset-4 hover:text-gold"
                           onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_tot" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
-                          {g.loi}</button>{g.ban_dem ? <span className="text-fg-faint"> (giờ đêm)</span> : null}
+                          {g.loi}</button>{g.ban_dem ? <span className="text-fg-faint">{t.gio_dem}</span> : null}
                       </li>
                     ))}
                   </ul>
@@ -204,11 +218,11 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               {ngay.viec?.loi && <p className="mt-3 text-sm text-fg-muted">{ngay.viec.loi}</p>}
               {((d.viec.chuyen_nghia?.length ?? 0) > 0 || d.viec.sach) && (
                 <details className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3 text-sm" data-testid="km-chuyen-nghia">
-                  <summary className="cursor-pointer text-fg">Sách xưa nói gì về việc này?</summary>
+                  <summary className="cursor-pointer text-fg">{t.sach_viec_hoi}</summary>
                   <ul className="mt-2 space-y-3">
                     {d.viec.sach && (
                       <li data-testid="km-viec-sach">
-                        <p className="text-fg">Câu sách về cửa hợp việc này</p>
+                        <p className="text-fg">{t.cau_sach_cua}</p>
                         <p className="mt-0.5 text-xs leading-relaxed text-fg-faint">
                           <ChuHan>{d.viec.sach.han}</ChuHan>{d.viec.sach.am ? ` (${d.viec.sach.am})` : ""} — {d.viec.sach.y}
                           {d.viec.sach.ham_y ? ` ${d.viec.sach.ham_y}` : ""}
@@ -220,7 +234,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={c.ma}>
                         <p className="text-fg">{c.ten_co}</p>
                         <p className="mt-0.5 text-xs text-fg-faint"><ChuHan>{c.sach.han}</ChuHan>{c.sach.am ? ` (${c.sach.am})` : ""} — {c.sach.y}</p>
-                        {c.hom_nay && <p className="mt-1">Ngày nay{c.linh_vuc_ten ? ` (${c.linh_vuc_ten.toLowerCase()})` : ""}: {c.hom_nay}</p>}
+                        {c.hom_nay && <p className="mt-1">{t.ngay_nay}{c.linh_vuc_ten ? ` (${c.linh_vuc_ten.toLowerCase()})` : ""}: {c.hom_nay}</p>}
                       </li>
                     ))}
                     {d.viec.nguyen_tac && (
@@ -242,14 +256,14 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
           {d.luu_y_gio.map((l) => <p key={l} className="the-chuy rounded-xl border p-3 text-sm leading-relaxed text-fg">{l}</p>)}
           {d.hiem.map((h) => <p key={h.ma} className="the-tot rounded-xl border p-3 text-sm text-fg">{h.loi}</p>)}
 
-          {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} viec={viec} chonViec={chonViec} doiViec={doiViec} /> : <p className="text-sm text-fg-muted">Chạm vào một hướng trên la bàn để đọc kỹ.</p>}
-          {loi && <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">Chưa lấy được bàn mới. Bạn thử lại sau ít phút.</p>}
+          {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} viec={viec} chonViec={chonViec} doiViec={doiViec} en={en} ten={ten} /> : <p className="text-sm text-fg-muted">{t.cham_huong}</p>}
+          {loi && <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">{t.loi_tai}</p>}
         </div>
       </div>
 
       <section aria-labelledby="km-ngay" className="mt-8">
-        <h2 id="km-ngay" className="text-xl">Mười ba khung giờ của ngày {docNgay(ngay.ngay)}</h2>
-        <p className="mt-1 text-sm text-fg-muted">Bấm một khung giờ để xem la bàn của giờ ấy.</p>
+        <h2 id="km-ngay" className="text-xl">{t.muoi_ba(docNgay(ngay.ngay))}</h2>
+        <p className="mt-1 text-sm text-fg-muted">{t.bam_khung}</p>
         <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" data-testid="km-13-gio">
           {ngay.gio.map((g) => {
             const dang = ngay.ngay === ngayCua(ban.thoi_diem) && g.luc.slice(0, 2) === khungDangXem;
@@ -258,9 +272,9 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 <button type="button" aria-current={dang ? "time" : undefined} data-muc={g.muc}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: g.muc }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}
                   className={cn("w-full rounded-xl border p-2.5 text-left text-sm transition", MAU[g.muc].o, dang && "ring-2 ring-gold")}>
-                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{g.chi}</span><span className="text-xs text-fg-faint">{g.khung}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi)}</span><span className="text-xs text-fg-faint">{g.khung}</span></span>
                   <span className={cn("mt-1 block text-xs leading-snug", MAU[g.muc].chu)}>
-                    {g.viec ? `${g.viec.phuong} · cửa ${g.viec.cua}` : g.huong_thuan.length ? g.huong_thuan.join(", ") : g.luu_y[0] ?? g.muc_nhan}
+                    {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(", ") : g.luu_y[0] ?? g.muc_nhan}
                   </span>
                 </button>
               </li>
@@ -270,44 +284,46 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
       </section>
 
       <details className="mt-6 rounded-2xl border border-line/70 p-4 text-sm" data-testid="km-cach-tinh">
-        <summary className="cursor-pointer text-fg">Cách tính của bàn này</summary>
+        <summary className="cursor-pointer text-fg">{t.cach_tinh}</summary>
         <p className="mt-3 text-fg-muted">
-          {ban.ban.am_duong === "duong" ? "Dương" : "Âm"} độn {ban.ban.cuc} cục ({ban.ban.tiet.ten}), ngày {ban.ban.can_chi.ngay}, giờ {ban.ban.can_chi.gio},
-          tuần {ban.ban.tuan_thu}. Trực phù {ban.ban.truc_phu.sao}, trực sử cửa {ban.ban.truc_su.cua}. Giờ tính theo múi UTC{tc.utc >= 0 ? "+" : ""}{tc.utc} của máy bạn.
+          {t.cach_tinh_p({ dun: `${t.dun(ban.ban.am_duong === "duong")} ${t.cuc(ban.ban.cuc)}`, tiet: ten("tiet_km", ban.ban.tiet.ten),
+            ngay: ten("giap_tu", ban.ban.can_chi.ngay), gio: ten("giap_tu", ban.ban.can_chi.gio), tuan: ten("giap_tu", ban.ban.tuan_thu),
+            phu: ten("sao_km", ban.ban.truc_phu.sao), su: ten("cua_km", ban.ban.truc_su.cua), utc: `${tc.utc >= 0 ? "+" : ""}${tc.utc}` })}
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="block"><span className="text-fg-muted">Phép định cục</span>
+          <label className="block"><span className="text-fg-muted">{t.phep}</span>
             <select className="mt-1 w-full rounded-lg border border-line bg-surface p-2" value={tc.phep}
               onChange={(e) => { const moi = { ...tc, phep: e.target.value as PhepKM }; setTc(moi); ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_phai", muc: moi.phep }); void tai({ tc: moi, thoiDiem: ban.thoi_diem }); }}>
-              <option value="sach_bo">Sách bổ (theo tiết khí đang đi — phổ biến ngày nay)</option>
-              <option value="tri_nhuan">Trí nhuận (phép sách cổ trình bày)</option>
+              <option value="sach_bo">{t.phep_sach_bo}</option>
+              <option value="tri_nhuan">{t.phep_tri_nhuan}</option>
             </select></label>
-          <label className="block"><span className="text-fg-muted">Giờ 23:00–23:59</span>
+          <label className="block"><span className="text-fg-muted">{t.gio_23}</span>
             <select className="mt-1 w-full rounded-lg border border-line bg-surface p-2" value={tc.gio_ty}
               onChange={(e) => { const moi = { ...tc, gio_ty: e.target.value as GioTyKM }; setTc(moi); void tai({ tc: moi, thoiDiem: ban.thoi_diem }); }}>
-              <option value="da_ty">Vẫn tính ngày hôm đó (như Bát tự ở đây)</option>
-              <option value="sang_ngay">Tính sang ngày hôm sau</option>
+              <option value="da_ty">{t.gio_ty_da}</option>
+              <option value="sang_ngay">{t.gio_ty_sang}</option>
             </select></label>
         </div>
         {ban.tuy_chon.phep_ghi_chu && <p className="mt-2 text-xs text-fg-faint">{ban.tuy_chon.phep_ghi_chu}</p>}
       </details>
-      <CuoiBaiDoc moDun="kymon" cauHoi="Bàn giờ này có giúp bạn chọn giờ, chọn hướng không?" />
+      <CuoiBaiDoc moDun="kymon" cauHoi={t.cuoi_cau} />
     </div>
   );
 }
 
-function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
-  h: HuongKM; cauKet?: string; viec?: DanhMucKM["viec"]; chonViec?: ViecKM | null; doiViec?: (v: ViecKM) => void;
+function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
+  h: HuongKM; cauKet?: string; viec?: DanhMucKM["viec"]; chonViec?: ViecKM | null; doiViec?: (v: ViecKM) => void; en: boolean; ten: DocTen;
 }) {
+  const t = chuKm(en);
   // RS-5 PR 3: engine đã tính sẵn các việc hợp cửa của hướng (`hop_viec`; hướng nên đi chậm → rỗng) — trước đây không hiện.
   const hop = (viec ?? []).filter((v) => h.hop_viec.includes(v.ma));
   return (
     <article className="glass-read rounded-2xl p-4" data-testid="km-chi-tiet" aria-live="polite">
-      <h3 className="text-lg text-fg">Hướng {h.phuong}: cửa {h.cua.ten} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
+      <h3 className="text-lg text-fg">{t.huong_cua(ten("huong", h.phuong), h.cua.ten)} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
       <p className="mt-2 leading-relaxed">{h.cua.loi}</p>
       {hop.length > 0 && doiViec && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5" data-testid="km-hop-viec">
-          <span className="text-xs text-fg-muted">Hợp việc:</span>
+          <span className="text-xs text-fg-muted">{t.hop_viec}</span>
           {hop.map((v) => (
             <button key={v.ma} type="button" onClick={() => doiViec(v.ma)} aria-pressed={chonViec === v.ma}
               className={cn("vung-cham min-h-8 rounded-full border px-2.5 text-xs font-medium transition-colors", chonViec === v.ma ? "btn-primary-v2 border-transparent" : "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))] hover:bg-jade/15")}>
@@ -317,8 +333,8 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
         </div>
       )}
       <dl className="mt-3 space-y-1.5 text-sm">
-        <div><dt className="inline font-semibold text-[rgb(var(--tot-chu))]">Nên: </dt><dd className="inline">{h.cua.nen}</dd></div>
-        <div><dt className="inline font-semibold text-[rgb(var(--chuy-chu))]">Tránh: </dt><dd className="inline">{h.cua.tranh}</dd></div>
+        <div><dt className="inline font-semibold text-[rgb(var(--tot-chu))]">{t.nen}</dt><dd className="inline">{h.cua.nen}</dd></div>
+        <div><dt className="inline font-semibold text-[rgb(var(--chuy-chu))]">{t.tranh}</dt><dd className="inline">{h.cua.tranh}</dd></div>
       </dl>
       {h.cuu_don && h.cuu_don.length > 0 && h.cuu_don.map((cd) => (
         <div key={cd.ma} className="mt-3 rounded-xl border border-gold/40 bg-gold/5 p-3 text-sm" data-testid="km-cuu-don">
@@ -346,23 +362,23 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec }: {
       {h.cach.map((c) => (
         <div key={c.ma} className={cn("mt-3 rounded-xl border p-3 text-sm", c.loai === "cat" ? "the-tot" : "the-chuy")}>
           <p className={cn("font-semibold", c.loai === "cat" ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>
-            {c.loai === "cat" ? "Điểm sáng" : "Nên để ý"}: <span className="text-fg">{c.ten}</span>
+            {c.loai === "cat" ? t.diem_sang : t.nen_de_y}: <span className="text-fg">{c.ten}</span>
           </p>
           <p className="mt-1 leading-relaxed text-fg-muted">{c.loi} {c.nen}</p>
         </div>
       ))}
       <p className="mt-3 text-sm text-fg-muted">
-        Đi cùng: sao {h.sao.ten} ({h.sao.tom.toLowerCase()}) và thần {h.than.ten} ({h.than.tom.toLowerCase()}).
+        {t.di_cung(h.sao.ten, h.sao.tom.toLowerCase(), h.than.ten, h.than.tom.toLowerCase())}
         {h.can_cu[1] ? <span className="block mt-1 text-xs text-fg-faint">{h.can_cu[1]}</span> : null}
       </p>
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-fg-muted">Vì sao nói vậy</summary>
+        <summary className="cursor-pointer text-fg-muted">{t.vi_sao}</summary>
         <ul className="mt-2 space-y-1.5 text-fg-muted">
           {h.can_cu.map((c) => <li key={c}>{c}</li>)}
           {h.cach.map((c) => <li key={c.ma}>{c.ten}{c.han ? ` (${c.han})` : ""}: {c.dieu_kien}</li>)}
-          {[h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].filter(Boolean).map((s) => <li key={s as string} lang="vi">{s}</li>)}
+          {[h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].filter(Boolean).map((s) => <li key={s as string} lang={en ? undefined : "vi"}>{s}</li>)}
         </ul>
-        {cauKet && /nguyên văn «/.test([h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].join(" ")) && (
+        {cauKet && /nguyên văn «|word for word/.test([h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].join(" ")) && (
           <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-cau-ket-huong">{cauKet}</p>
         )}
       </details>

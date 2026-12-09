@@ -6,10 +6,17 @@ import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { KyMonHuongHop } from "./KyMonTheoNgay";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { chuKm } from "@/lib/chu/ky-mon";
+import { tenTheo } from "@/lib/ten-hien";
 
 export function KyMonCuaBan() {
   const hs = useHoSo();
   const [huong, setHuong] = useState<string[] | null>(null);
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const t = chuKm(en);
+  const duong = useDuong();
   const gt = hs?.gioi_tinh === "nam" || hs?.gioi_tinh === "nu" ? hs.gioi_tinh : null;
   const ngay = hs ? ngaySinhIso(hs) : null;
   useEffect(() => {
@@ -25,14 +32,14 @@ export function KyMonCuaBan() {
   if (!gt) {
     return (
       <p className="mt-4 rounded-xl border border-line/60 p-3 text-sm text-fg-muted" data-testid="ky-mon-can-gioi-tinh">
-        Thêm giới tính vào hồ sơ để trang đánh dấu giờ thuận cho bốn hướng hợp mệnh của bạn.{" "}
-        <Link href="/phong-thuy#menh-quai" className="text-gold underline">Xem hướng hợp mệnh</Link>
+        {t.cb_can_gioi_tinh}{" "}
+        <Link href={`${duong("/phong-thuy")}#menh-quai`} className="text-gold underline">{t.cb_xem_huong}</Link>
       </p>
     );
   }
   if (!huong) return null;
   return (
-    <KyMonHuongHop huongCat={huong} khongLink tieuDe={`Hôm nay, bốn hướng hợp mệnh của bạn (${huong.join(", ")}) thuận vào giờ nào?`}
-      ghiChu="Bốn hướng tốt theo năm sinh (Bát trạch) ghép với hướng thuận của từng canh giờ theo Kỳ Môn." />
+    <KyMonHuongHop huongCat={huong} khongLink tieuDe={t.cb_tieu_de(huong.map((p) => tenTheo(null, en)("huong", p)).join(", "))}
+      ghiChu={t.cb_ghi_chu} />
   );
 }

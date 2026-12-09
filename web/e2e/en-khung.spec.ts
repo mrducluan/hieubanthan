@@ -138,7 +138,7 @@ test.describe("trên trình duyệt", () => {
     await page.goto("/tarot/la-bai/chang-kho");
     await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot/cards/the-fool");   // hreflang của trang
-    await page.goto("/ky-mon");
+    await page.goto("/gia-dinh");
     await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en");
     await page.setViewportSize({ width: 360, height: 740 });
@@ -171,7 +171,7 @@ test.describe("trên trình duyệt", () => {
     await page.goto("/tarot");
     await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=co-ban-anh]")).toHaveCount(1);
-    await page.goto("/ky-mon");
+    await page.goto("/gia-dinh");
     await mot();
     await expect(page.locator("[data-thanh-dau] [data-testid=co-ban-anh]")).toHaveCount(0);
     // chưa chọn gì → không có thẻ

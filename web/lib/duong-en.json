@@ -37,7 +37,7 @@
     { "vi": "/nhan-tuong/do-hinh", "en": "/en/face-reading/classic-charts", "mo": false },
     { "vi": "/co-van", "en": "/en/advisor", "mo": true },
     { "vi": "/co-van-kinh-doanh", "en": "/en/business-advisor", "mo": true },
-    { "vi": "/ky-mon", "en": "/en/qi-men", "mo": false },
+    { "vi": "/ky-mon", "en": "/en/qi-men", "mo": true },
     { "vi": "/chi-tay", "en": "/en/palmistry", "mo": false },
     { "vi": "/gia-dinh", "en": "/en/family", "mo": false },
     { "vi": "/quan-ly-nhan-su", "en": "/en/team-map", "mo": false },
