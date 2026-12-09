@@ -105,17 +105,5 @@ def test_luat_tom_y_khong_chua_nguyen_van_han():
 
 def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y():
     ai = {d["tep"] for d in do_tin.bang() if not d["phan"] and d["muc"] == "nhap_ai_cho_duyet"}
-    assert ai == {
-        "su_vu_chien_thuat_kb.json",
-        "tuong_menh_doi_chieu_kb.json",
-        "thanso_da_phai_kb.json",
-        "tarot_an_phu_nguoc_kb.json",
-        "chiem_tinh_hanh_tinh_cung_kb.json", "chiem_tinh_cung_hoang_dao_kb.json",
-        "chiem_tinh_nha_kb.json",
-        "chiem_tinh_goc_chieu_kb.json",
-        "chiem_tinh_van_han_kb.json",
-        "chiem_tinh_hop_doi_kb.json",
-        "astro_east_west_bridge_kb.json",
-        "trach_nhat_hiep_ky_kb.json",
-    }, ai   # thêm / bớt tệp = quyết định có chủ đích
+    assert ai == set(), ai   # thêm / bớt tệp = quyết định có chủ đích (12 tệp Chặng 3–4 chủ dự án duyệt 2026-12-09)
     assert not ai & set(_tep_luat_tom_y())
