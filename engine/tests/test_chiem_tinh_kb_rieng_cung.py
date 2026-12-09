@@ -101,7 +101,7 @@ def test_ban_anh_sach_chu_viet_va_cum_cam_en():
             assert not m.search(bo), (m.pattern, s)
 
 
-@pytest.mark.parametrize("tien,trang_thai", [("", "nhap_ai_cho_duyet"), ("en/", "nhap_may")])
+@pytest.mark.parametrize("tien,trang_thai", [("", "bien_tap"), ("en/", "bien_tap")])
 def test_giu_nguon_va_trang_thai(tien, trang_thai):
     for d in (_ht(tien), _nha(tien)):
         assert d["_trang_thai"] == trang_thai
