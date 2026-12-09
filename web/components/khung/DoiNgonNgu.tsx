@@ -34,6 +34,8 @@ export function CoAnh({ className }: { className?: string }) {
 }
 
 const O = "inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide";
+// Điện thoại (gon): nút chỉ có cờ, vùng chạm 44px, không viền pill — tên thương hiệu không bị ép rớt dòng.
+const O_GON = "max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center max-sm:gap-0 max-sm:px-0";
 // Chữ mô tả viết bằng NGÔN NGỮ ĐANG XEM (trang Anh không mang thuộc tính chữ Việt — e2e/en-visual-gate).
 const SANG = { vi: { en: "Chuyển sang tiếng Anh (English)", vi: "" }, en: { vi: "Switch to Vietnamese", en: "" } } as const;
 
@@ -60,8 +62,9 @@ export function DoiNgonNgu({ ngonNgu, href, gon = false, className }: {
     }
     return (
       <NutDoiNgonNgu key={nn} href={href} sang={nn} tieuDe={SANG[ngonNgu][nn]}
-        className={cn(O, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>
-        <Co />{nn.toUpperCase()}
+        className={cn(O, gon && O_GON, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>
+        <Co className={gon ? "max-sm:h-[1.0625rem] max-sm:w-[1.59375rem]" : undefined} />
+        <span className={gon ? "max-sm:sr-only" : undefined}>{nn.toUpperCase()}</span>
         {/* Trang Việt này CÓ đúng trang Anh tương đương (không chỉ về trang vào /en) → chấm vàng báo cho người tò mò. */}
         {nn === "en" && href !== "/en" && <span aria-hidden data-testid="co-ban-anh" className="ml-0.5 size-1.5 rounded-full bg-gold shadow-[0_0_6px_rgb(var(--gold)/0.8)]" />}
       </NutDoiNgonNgu>
@@ -69,7 +72,7 @@ export function DoiNgonNgu({ ngonNgu, href, gon = false, className }: {
   };
   return (
     <div role="group" aria-label={ngonNgu === "en" ? "Language" : "Ngôn ngữ"} data-testid="doi-ngon-ngu"
-      className={cn("inline-flex items-center gap-0.5 rounded-full border border-line bg-surface-2/60 p-0.5", className)}>
+      className={cn("inline-flex items-center gap-0.5 rounded-full border border-line bg-surface-2/60 p-0.5", gon && "max-sm:border-0 max-sm:bg-transparent max-sm:p-0", className)}>
       {o("vi")}{o("en")}
     </div>
   );

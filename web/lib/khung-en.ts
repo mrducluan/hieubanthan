@@ -137,6 +137,7 @@ export const CHU_KHUNG = {
     cookie_chi_tiet: "Chi tiết", cookie_tu_choi: "Từ chối", cookie_dong_y: "Đồng ý",
     // UI-V2: nút đổi chủ đề + thanh bên trái (máy tính).
     sang_nen_sang: "Chuyển sang nền sáng", sang_nen_toi: "Chuyển sang nền tối",
+    menu_ngon_ngu: "Ngôn ngữ", menu_giao_dien: "Giao diện",
     tb_nhan: "Chuyển nhanh giữa các trang", tb_tieu_de: "Đi nhanh", tb_mo_rong: "Mở rộng thanh bên", tb_thu_gon: "Thu gọn thanh bên",
     tb_mo_nhom: (ten: string) => `Mở nhóm ${ten}`,
     vi_ten: "Ví Sao", vi_so_du: (n: number) => `${n} Sao`, vi_mien_phi: "Luận giải đang miễn phí — chưa cần nạp Sao.",
@@ -153,6 +154,7 @@ export const CHU_KHUNG = {
     cookie_loi: "May we use Google Analytics (analytics cookies) to learn which pages help? We never send your name or birth date, and we show no ads. You can change your mind at any time from the footer.",
     cookie_chi_tiet: "Details", cookie_tu_choi: "Decline", cookie_dong_y: "Accept",
     sang_nen_sang: "Switch to light mode", sang_nen_toi: "Switch to dark mode",
+    menu_ngon_ngu: "Language", menu_giao_dien: "Appearance",
     tb_nhan: "Quick navigation", tb_tieu_de: "Jump to", tb_mo_rong: "Expand sidebar", tb_thu_gon: "Collapse sidebar",
     tb_mo_nhom: (ten: string) => `Open ${ten}`,
     vi_ten: "Star wallet", vi_so_du: (n: number) => `${n} Stars`, vi_mien_phi: "Readings are free right now.",

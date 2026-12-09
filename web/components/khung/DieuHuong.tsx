@@ -89,11 +89,12 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
   );
 }
 
-function MenuDiDong({ muc }: { muc: MucMenu[] }) {
+function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string }) {
   const [mo, setMo] = useState(false);
   const path = usePathname();
   const so = useDuongSo();
-  const k = CHU_KHUNG[useNgonNgu().ngonNgu];
+  const { ngonNgu } = useNgonNgu();
+  const k = CHU_KHUNG[ngonNgu];
   useEffect(() => setMo(false), [path]);
   return (
     <>
@@ -103,6 +104,17 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
       </button>
       <Sheet open={mo} onOpenChange={setMo}>
         <SheetContent title={k.menu}>
+          {/* Ngôn ngữ + giao diện: tiện ích ít đổi nên nằm đầu bảng menu, thanh trên điện thoại chỉ còn logo · tên · cờ · menu. */}
+          <div className="mb-3 border-b border-line pb-2" data-testid="menu-tien-ich">
+            <div className="flex min-h-12 items-center justify-between gap-3">
+              <span className="text-sm text-fg-muted">{k.menu_ngon_ngu}</span>
+              <DoiNgonNgu ngonNgu={ngonNgu} href={hrefNgonNgu} />
+            </div>
+            <div className="flex min-h-12 items-center justify-between gap-3">
+              <span className="text-sm text-fg-muted">{k.menu_giao_dien}</span>
+              <NutDoiChuDe en={ngonNgu === "en"} />
+            </div>
+          </div>
           <nav aria-label={k.menu_day_du} data-testid="menu-di-dong">
             <ul className="space-y-4">
               {muc.map((m) => {
@@ -144,12 +156,13 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
   const { ngonNgu } = useNgonNgu();
   const k = CHU_KHUNG[ngonNgu];
   const sang = mucDangO(so, muc);
+  const hrefNgonNgu = ngonNgu === "en" ? (banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien) : banAnhAnToan(hien);
   return (
     <header data-thanh-dau className="glass-chrome vach-sang sticky top-0 z-40 border-b">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6">
-        <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 items-center gap-2.5" aria-label={k.ve_trang_chu}>
+        <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5" aria-label={k.ve_trang_chu}>
           <Logo className="h-7 w-auto transition-transform duration-500 group-hover:scale-105" />
-          <span className="font-serif text-xl tracking-tight">{k.ten_site}</span>
+          <span className="whitespace-nowrap font-serif text-xl tracking-tight">{k.ten_site}</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label={k.dieu_huong} data-testid="menu-dau-trang">
           {muc.map((m, i) => {
@@ -169,12 +182,12 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
             );
           })}
         </nav>
-        <div className="flex items-center gap-1.5">
-          {/* LANG-1: cờ VI | EN ở cả hai bản; đích = trang tương đương. */}
-          <DoiNgonNgu gon ngonNgu={ngonNgu}
-            href={ngonNgu === "en" ? (banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien) : banAnhAnToan(hien)} />
-          <NutDoiChuDe en={ngonNgu === "en"} />
-          <MenuDiDong muc={muc} />
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          {/* LANG-1: cờ VI | EN ở cả hai bản; đích = trang tương đương. Điện thoại: chỉ cờ của ngôn ngữ sẽ chuyển tới. */}
+          <DoiNgonNgu gon ngonNgu={ngonNgu} href={hrefNgonNgu} />
+          {/* Sáng/tối: từ md ở thanh trên; điện thoại nằm trong bảng menu. */}
+          <NutDoiChuDe en={ngonNgu === "en"} className="max-md:hidden" />
+          <MenuDiDong muc={muc} hrefNgonNgu={hrefNgonNgu} />
         </div>
       </div>
     </header>
