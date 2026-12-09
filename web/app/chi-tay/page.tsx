@@ -15,7 +15,7 @@ import { ChupBanTay } from "@/components/chi-tay/ChupBanTay";
 import { CongTacPhai, TheoPhai } from "@/components/chi-tay/PhaiChiTay";
 import { ChonChiTayTay, MucTayView } from "@/components/chi-tay/ChonChiTayTay";
 import { DoiChieuTuongMenh } from "@/components/nhan-tuong/DoiChieuTuongMenh";
-import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu } from "@/lib/seo";
+import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, urlDayDu, ldCongCu } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { anhDoHinh } from "@/lib/do-hinh";
@@ -77,20 +77,7 @@ export default async function Page() {
           dateModified: CAP_NHAT,
           mainEntity: { "@id": `${urlDayDu(DUONG_CHI_TAY)}#ung-dung` },
         },
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu(DUONG_CHI_TAY)}#ung-dung`,
-          name: h1,
-          url: urlDayDu(DUONG_CHI_TAY),
-          description: MAC.moTa,
-          applicationCategory: "LifestyleApplication",
-          operatingSystem: "Web",
-          inLanguage: "vi-VN",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: DUONG_CHI_TAY, ten: h1, moTa: MAC.moTa }),
         ldDuongDan(dd),
         ldHoiDap(HOI_DAP_CHI_TAY),
         ...(tv.do_hinh ? [{ "@type": "ImageObject", contentUrl: urlDayDu(anhDoHinh(tv.do_hinh.tep)), width: tv.do_hinh.rong,

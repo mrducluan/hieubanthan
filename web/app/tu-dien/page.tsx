@@ -3,9 +3,11 @@
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
 import { tuDien } from "@/lib/kien-thuc";
+import { duongTuDien } from "@/lib/duong-silo";
+import Link from "@/components/khung/Lien";
 import { TEN_MANG } from "@/lib/markdown";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { goiLd, ldDuongDan, siteUrl, urlDayDu } from "@/lib/seo";
+import { goiLd, ldDuongDan, siteUrl, urlDayDu, catMoTa } from "@/lib/seo";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { LoiDanCms } from "@/components/cms/DauTrangCms";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
@@ -29,6 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Trang() {
   const [d, nd] = await Promise.all([tuDien(), layNoiDungTrang(DUONG)]);
   const muc = d?.muc ?? [];
+  // SEO-SR3: thuật ngữ có trang riêng / cụm → "Đọc kỹ" + DefinedTerm.url trỏ tới trang sở hữu (SEO-1: từ điển không tranh từ khoá).
+  const chu = (ma: string) => duongTuDien(d?.trang?.[ma]);
   return (
     <div className="mx-auto max-w-4xl md:py-4">
       {muc.length > 0 && (
@@ -37,10 +41,14 @@ export default async function Trang() {
             "@type": "DefinedTermSet", "@id": `${urlDayDu("/tu-dien")}#tu-dien`, name: "Từ điển thuật ngữ huyền học",
             url: urlDayDu("/tu-dien"), inLanguage: "vi-VN", publisher: { "@id": `${siteUrl()}/#to-chuc` },
             hasDefinedTerm: muc.map((m) => ({
-              // SEO-K: mỗi thuật ngữ có @id/url = neo trên trang (#mã) → AI dẫn thẳng tới định nghĩa.
-              "@type": "DefinedTerm", "@id": `${urlDayDu("/tu-dien")}#${m.ma}`, url: `${urlDayDu("/tu-dien")}#${m.ma}`,
-              name: m.ten, description: m.de_hieu, termCode: m.ma,
-              ...(m.han ? { alternateName: m.han } : {}), inDefinedTermSet: `${urlDayDu("/tu-dien")}#tu-dien`,
+              // SEO-K: mỗi thuật ngữ có @id = neo trên trang (#mã) → AI dẫn thẳng tới định nghĩa.
+              // SEO-SR: bỏ `url` (trùng @id) và `inDefinedTermSet` (đã ngầm định vì nằm trong hasDefinedTerm) — khối JSON-LD này bị
+              // chép hai lần (HTML + dữ liệu RSC), 221 thuật ngữ × ~120 byte thừa. Giữ đủ tên + định nghĩa cho AEO; định nghĩa
+              // dài cắt ≤ 300 ký tự ở ranh giới từ (bản đầy đủ vẫn hiện trên trang ngay cạnh neo).
+              "@type": "DefinedTerm", "@id": `${urlDayDu("/tu-dien")}#${m.ma}`,
+              ...(chu(m.ma) ? { url: urlDayDu(chu(m.ma)!) } : {}),
+              name: m.ten, description: catMoTa(m.de_hieu, 300), termCode: m.ma,
+              ...(m.han ? { alternateName: m.han } : {}),
             })),
           },
           ldDuongDan([{ ten: "Trang chủ", duong: "/" }, { ten: "Từ điển", duong: "/tu-dien" }]),
@@ -73,11 +81,19 @@ export default async function Trang() {
                       className="glass scroll-mt-24 rounded-xl p-4 target:ring-2 target:ring-gold">
                       <dt className="font-serif text-lg">
                         {/* Chữ Hán dùng phông hệ thống: 221 mục × phông Noto Serif TC tải ~1,2 MB (PERF-1). */}
-                        {m.ten}{m.han && <span className="ml-2 text-base text-fg-faint" style={{ fontFamily: "serif" }}>{m.han}</span>}
+                        {/* <dfn>: đánh dấu đây là ĐỊNH NGHĨA của thuật ngữ (máy trả lời đọc "X là gì"). */}
+                        <dfn className="not-italic">{m.ten}</dfn>{m.han && <span className="ml-2 text-base text-fg-faint" style={{ fontFamily: "serif" }}>{m.han}</span>}
                       </dt>
                       <dd className="mt-1 text-sm leading-relaxed text-fg-muted">{m.de_hieu}</dd>
                       {m.vi_du && <dd className="mt-1 text-sm text-fg-faint">Ví dụ: {m.vi_du}</dd>}
                       {m.bien_the.length > 0 && <dd className="mt-1 text-xs text-fg-faint">Còn gọi: {m.bien_the.join(", ")}</dd>}
+                      {chu(m.ma) && (
+                        <dd className="mt-2 text-sm">
+                          <Link href={chu(m.ma)!} className="text-gold underline-offset-4 hover:underline">
+                            {d?.trang?.[m.ma]?.slug ? `Đọc kỹ về ${m.ten}` : `Xem thêm về ${m.ten}`} →
+                          </Link>
+                        </dd>
+                      )}
                     </div>
                   ))}
                 </dl>
