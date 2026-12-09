@@ -58,7 +58,7 @@ export const BIEU_TUONG_CAM_KET = [
 ];
 
 /** Chữ chân trang: chặn vùng cấm, liên hệ gõ tay, tên nội bộ, tự nhận thẩm định (luật chung kiem-dinh.ts). */
-const kiemChanTrang: GlobalBeforeChangeHook = ({ data }) => {
+const kiemChanTrang: GlobalBeforeChangeHook = ({ data, req }) => {
   // Hook này chạy TRƯỚC bước kiểm từng ô của Payload: còn liên kết sai (đường dẫn lạ, thiếu bài / chuyên mục) thì để bước kiểm
   // ô báo lỗi cụ thể của nó, không đè bằng lỗi "thiếu trang trụ".
   const lk = (Array.isArray(data.cot) ? data.cot : []).flatMap((c: { lien_ket?: unknown }) => (Array.isArray(c?.lien_ket) ? c.lien_ket : [])) as
@@ -70,13 +70,13 @@ const kiemChanTrang: GlobalBeforeChangeHook = ({ data }) => {
   const th = (data.thuong_hieu ?? {}) as { gioi_thieu?: string; cam_ket?: { chu?: string }[] };
   const van = [th.gioi_thieu, ...(th.cam_ket ?? []).map((c) => c?.chu), data.mien_tru, data.nhan_ung_ho]
     .filter((x): x is string => typeof x === "string").join("\n");
-  const chan = kiemRanhGioi(van).filter((m) => m.chan);
+  const chan = kiemRanhGioi(van, { locale: req?.locale }).filter((m) => m.chan);
   if (chan.length) throw new APIError("Chưa lưu được — " + chan.map((m) => m.thong_diep).join(" · "), 400, null, true);
   return data;
 };
 
 export const truongLienKet: Field[] = [
-  { name: "nhan", label: "Chữ hiển thị", type: "text", required: true, maxLength: 60 },
+  { name: "nhan", label: "Chữ hiển thị", type: "text", required: true, maxLength: 60, localized: true },
   {
     name: "loai", label: "Trỏ tới", type: "radio", defaultValue: "duong_dan",
     options: [
@@ -124,7 +124,7 @@ export const DieuHuong: GlobalConfig = {
       defaultValue: MENU_MAC_DINH.map((c) => ({ ...c, lien_ket: c.lien_ket.map((l) => ({ ...l, loai: "duong_dan" })) })),
       admin: { initCollapsed: true, components: { RowLabel: "/components/NhanDong#NhanCot" } },
       fields: [
-        { name: "ten", label: "Tên cột", type: "text", required: true, maxLength: 40 },
+        { name: "ten", label: "Tên cột", type: "text", required: true, maxLength: 40, localized: true },
         {
           name: "lien_ket", label: "Liên kết", type: "array", maxRows: 15,
           labels: { singular: "Liên kết", plural: "Liên kết" },
@@ -137,25 +137,25 @@ export const DieuHuong: GlobalConfig = {
       name: "thuong_hieu", label: "Khối thương hiệu (cột trái chân trang)", type: "group",
       admin: { description: "Để trống = chữ đang chạy trong code." },
       fields: [
-        { name: "gioi_thieu", label: "Lời giới thiệu", type: "textarea", maxLength: 300, defaultValue: CHAN_TRANG_MAC_DINH.gioi_thieu },
+        { name: "gioi_thieu", label: "Lời giới thiệu", type: "textarea", maxLength: 300, localized: true, defaultValue: CHAN_TRANG_MAC_DINH.gioi_thieu },
         {
           name: "cam_ket", label: "Cam kết dữ liệu", type: "array", maxRows: 3,
           labels: { singular: "Cam kết", plural: "Cam kết" },
           defaultValue: CHAN_TRANG_MAC_DINH.cam_ket,
           admin: { description: "⚠ Đây là cam kết quyền riêng tư — phải khớp trang Chính sách quyền riêng tư. Tối đa 3 dòng." },
           fields: [{ type: "row", fields: [
-            { name: "chu", label: "Chữ", type: "text", required: true, maxLength: 120, admin: { width: "70%" } },
+            { name: "chu", label: "Chữ", type: "text", required: true, maxLength: 120, localized: true, admin: { width: "70%" } },
             { name: "bieu_tuong", label: "Biểu tượng", type: "select", required: true, defaultValue: "khien", options: BIEU_TUONG_CAM_KET, admin: { width: "30%" } },
           ] }],
         },
       ],
     },
     {
-      name: "mien_tru", label: "Lời miễn trừ (cuối mọi trang)", type: "textarea", required: true, maxLength: 600,
+      name: "mien_tru", label: "Lời miễn trừ (cuối mọi trang)", type: "textarea", required: true, maxLength: 600, localized: true,
       defaultValue: CHAN_TRANG_MAC_DINH.mien_tru, access: { update: truongChuBien },
       admin: { description: "Bắt buộc, chỉ Chủ biên sửa. Đường dây khẩn cấp 115 · 113 · 111 luôn hiện ngay dưới (giữ trong code)." },
     },
-    { name: "nhan_ung_ho", label: "Nhãn nút ủng hộ", type: "text", maxLength: 40, defaultValue: CHAN_TRANG_MAC_DINH.nhan_ung_ho },
+    { name: "nhan_ung_ho", label: "Nhãn nút ủng hộ", type: "text", maxLength: 40, localized: true, defaultValue: CHAN_TRANG_MAC_DINH.nhan_ung_ho },
     { type: "ui", name: "loi_tat", label: "Sửa nội dung các trang trong chân trang",
       admin: { components: { Field: "/components/LoiTatChanTrang#LoiTatChanTrang" } } },
   ],

@@ -9,6 +9,13 @@
 ---
 
 
+## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
+
+- [ ] **Trước khi merge / deploy CMS: chạy sao lưu DB** (workflow `sao-luu-db`, hoặc Supabase → Backups). Migration `20261209_005918_en_localization` chạy tự động lúc Vercel build CMS: nó DỜI chữ menu, chân trang, trang chủ, lối đi tiếp, chữ dùng chung, Trang website, Mẫu cụm sang bảng `*_locales` (locale `vi`) rồi mới xoá cột cũ. Em đã thử up / down / up trên DB có dữ liệu mẫu và DB trống, chưa thử được trên bản sao DB thật.
+- [ ] Deploy xong mở hieuban.com: menu đầu trang, chân trang, dải thông báo, một trang công cụ có chữ CMS (vd `/tu-vi`) vẫn đúng chữ tiếng Việt. Sai → Vercel "Promote" bản CMS trước + báo em (rollback DB: `payload migrate:down` một bước, chữ tiếng Việt được chép ngược).
+- [ ] Web bản Việt KHÔNG cần đổi gì (REST không kèm `?locale` vẫn ra tiếng Việt; bài / chuyên mục tiếng Anh không lẫn vào `/blog`). Web bản Anh khi làm: gọi kèm `?locale=en&fallback-locale=none` và `where[ngon_ngu][equals]=en`.
+- [ ] Trong admin CMS có nút chọn ngôn ngữ (Tiếng Việt / English) ở Trang website, Mẫu cụm và các global giao diện. Bài viết / Chuyên mục: mỗi ngôn ngữ một bài, chọn ở ô "Ngôn ngữ". Lưu ý: sửa menu / chân trang bằng script thay cả mảng sẽ làm mất nhãn tiếng Anh của mục bị thay.
+
 ## 0z. UX-TD — thay PR #461 (2026-12-06)
 
 - [ ] **Đóng PR #461** sau khi PR thay thế được merge (PR mới gồm phần dùng được của #461 + sửa lỗi soát).

@@ -26,7 +26,7 @@ const giuHeThong: CollectionBeforeChangeHook = ({ data, originalDoc, operation, 
 const kiemDinh: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (req.context?.boQuaKiemDinh) return data;
   const d = { ...(originalDoc ?? {}), ...data } as Doc;
-  const kq = kiemTrang(d, { bien: Array.isArray(d.bien) ? (d.bien as string[]) : [] });
+  const kq = kiemTrang(d, { bien: Array.isArray(d.bien) ? (d.bien as string[]) : [], locale: req?.locale });
   if (xuatBan(data) && kq.chan.length) {
     throw new APIError("Chưa xuất bản được — sửa các lỗi sau: " + kq.chan.map((m) => m.thong_diep).join(" · "), 400, null, true);
   }
@@ -51,7 +51,7 @@ export const MauCum: CollectionConfig = {
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
     pagination: { defaultLimit: 50 },
     // ND-6: web mở một trang ví dụ của cụm ở chế độ nháp.
-    preview: (doc) => linkXemTrang(typeof doc.mau_duong === "string" ? doc.mau_duong : null),
+    preview: (doc, { locale }) => linkXemTrang(typeof doc.mau_duong === "string" ? doc.mau_duong : null, locale),
   },
   versions: { drafts: { autosave: { interval: 2000 }, schedulePublish: true }, maxPerDoc: 30 },
   access: {
