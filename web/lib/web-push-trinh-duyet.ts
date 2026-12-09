@@ -7,6 +7,7 @@ import { luuNhacTaiKhoan } from "@/lib/tai-khoan-nhac";
 import { dsNhacTrenMay } from "@/lib/nhac-viec";
 import { dangChayApp } from "@/lib/che-do-app";
 import type { PhanHoiThu } from "@/lib/push-chan-doan";
+import { LA_MA_EN, maNgonNguTrang } from "@/lib/ngon-ngu";
 
 const KHOA_BAT = "hbt.push.v1";   // = user id đã bật nhắc trên thiết bị này (nút "Nhắc tôi" tự lưu mốc vào tài khoản; máy dùng
                                   //   chung: tài khoản khác đăng nhập KHÔNG được kế thừa thiết bị khi chưa tự bấm "Bật nhắc")
@@ -64,11 +65,21 @@ function cungKhoa(sub: PushSubscription, khoa: Uint8Array): boolean {
   return a.length === khoa.length && a.every((x, i) => x === khoa[i]);
 }
 
-async function ghiThietBi(sub: PushSubscription): Promise<void> {
+/** EN-1C (0044): ngôn ngữ thông báo của thiết bị = ngôn ngữ trang đang xem lúc người dùng BẤM bật nhắc (trang /en → "en"). */
+type NgonNguThietBi = "vi" | "en";
+const ngonNguTrang = (): NgonNguThietBi => (LA_MA_EN.test(maNgonNguTrang()) ? "en" : "vi");
+
+/** `nn` = ngôn ngữ ghi kèm thiết bị (0044); null = không gửi (bản 3 tham số — DB ghi "vi"). DB chưa chạy 0044 chỉ có hàm 3
+ *  tham số → PostgREST không tìm thấy bản 4 tham số (PGRST202) → gọi lại như cũ, bật nhắc không hỏng vì thiếu migration. */
+async function ghiThietBi(sub: PushSubscription, nn: NgonNguThietBi | null): Promise<void> {
   const j = sub.toJSON();
   const sb = await supabase();
   if (!sb || !j.endpoint || !j.keys?.p256dh || !j.keys.auth) throw new Error("Tài khoản chưa được bật trên hệ thống.");
-  const { error } = await sb.rpc("dang_ky_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+  const ba = { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth };
+  let { error } = nn ? await sb.rpc("dang_ky_push", { ...ba, p_ngon_ngu: nn }) : await sb.rpc("dang_ky_push", ba);
+  if (error && nn && (error.code === "PGRST202" || /could not find the function/i.test(error.message ?? ""))) {
+    ({ error } = await sb.rpc("dang_ky_push", ba));
+  }
   if (error) throw new Error("Chưa lưu được thiết bị (máy chủ có thể chưa bật nhắc qua thông báo).");
 }
 
@@ -85,7 +96,7 @@ export async function batPush(userId: string): Promise<void> {
   let sub = await reg.pushManager.getSubscription();
   if (sub && !cungKhoa(sub, khoaByte)) { await sub.unsubscribe().catch(() => false); sub = null; }   // máy chủ đã đổi khoá VAPID
   sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: khoaByte });
-  await ghiThietBi(sub);
+  await ghiThietBi(sub, ngonNguTrang());   // người dùng vừa bấm bật / bật lại → ngôn ngữ thông báo theo trang đang xem
   datCo(userId);
   const homNay = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
   await Promise.all(dsNhacTrenMay().filter((n) => n.ngay >= homNay).map((n) => luuNhacTaiKhoan(userId, n).catch(() => null)));
@@ -114,9 +125,15 @@ export async function dongBoThietBi(userId: string, doiMoi = false): Promise<boo
   const sb = await supabase();
   if (!sb) return false;
   const { data } = await sb.from("push_dang_ky").select("id").eq("endpoint", sub.endpoint).maybeSingle();   // RLS: chỉ hàng của mình
-  if (data) { datCo(userId); return true; }
+  if (data) { datCo(userId); return true; }   // EN-1C: đang đăng ký → KHÔNG ghi lại, không đổi ngôn ngữ theo trang đang mở
   if (!doiMoi && !pushDangBatTrenMay(userId)) return false;
-  try { await ghiThietBi(sub); datCo(userId); return true; } catch { return false; }
+  // EN-1C: ghi lại vì trình duyệt tự đổi subscription (không phải người dùng bấm) → giữ ngôn ngữ đã chọn = của thiết bị
+  // đăng ký gần nhất trong tài khoản (RLS: chỉ hàng của mình). Không còn hàng nào → theo trang đang mở; chưa chạy 0044
+  // (không có cột) → bản 3 tham số như cũ.
+  const cu = await sb.from("push_dang_ky").select("ngon_ngu").order("tao_luc", { ascending: false }).limit(1).maybeSingle();
+  const nn: NgonNguThietBi | null = cu.error ? null
+    : cu.data ? ((cu.data as { ngon_ngu?: string | null }).ngon_ngu === "en" ? "en" : "vi") : ngonNguTrang();
+  try { await ghiThietBi(sub, nn); datCo(userId); return true; } catch { return false; }
 }
 
 // ---------------------------------------------------------------- KC-4 GĐ2: tuỳ chọn nhận thêm (push_tuy_chon, 0020)

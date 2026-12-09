@@ -8,7 +8,9 @@
 // PUSH-2 (2026-12-03): thông báo "giàu" — ảnh banner (`image`, chỉ /og/thong-bao của site), biểu tượng nhỏ đơn sắc
 // (`badge`), rung, chấm số trên biểu tượng app (Badging API), báo trang đang mở để hiện thẻ + phát âm thanh trong app.
 // Web Push KHÔNG cho chọn tiếng riêng: âm thanh của thông báo là tiếng mặc định của hệ điều hành (silent: false).
-const PHIEN_BAN_SW = "2026-12-03.2";
+// EN-1C (2026-12-08): gói mang `lang: "en"` (thiết bị bật nhắc ở trang /en, cột push_dang_ky.ngon_ngu) → `lang` của thông báo
+// + nhãn nút "Open"; chữ title / body do máy chủ gửi sẵn đúng ngôn ngữ. Gói không có `lang` → y như trước (tiếng Việt).
+const PHIEN_BAN_SW = "2026-12-08.1";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("message", (e) => {
   if (e.data && e.data.loai === "phien_ban_sw" && e.source) e.source.postMessage({ loai: "phien_ban_sw", ban: PHIEN_BAN_SW });
@@ -146,7 +148,7 @@ function tuyChon(d) {
     silent: false,               // tiếng mặc định của máy (Web Push không có tiếng riêng)
     vibrate: [90, 50, 90],
     timestamp: Date.now(),
-    lang: "vi",
+    lang: d.lang === "en" ? "en" : "vi",
     dir: "ltr",
     // Thông báo thử nằm lại trên máy tính tới khi người dùng bấm (để kịp nhìn thấy); thông báo buổi sáng tự ẩn như thường.
     requireInteraction: thu,
@@ -163,7 +165,8 @@ self.addEventListener("push", (e) => {
     const veHomNay = /^\/hom-nay(#|$)/.test(trongSite(d.url));
     // Không có câu hỏi lại hôm qua → thử câu hỏi lại 30 ngày (một thông báo chỉ một câu hỏi). Chỉ khi thông báo trỏ Hôm nay
     // (khối hỏi lại nằm ở đó); thông báo trỏ trang khác (vd cửa nhà tháng tiết) giữ nguyên.
-    const s30 = !h && veHomNay && d.loai !== "thu" ? await hoiSau30().catch(() => null) : null;
+    // EN-1C: câu hỏi lại 30 ngày dựng tại đây bằng tiếng Việt → không nối vào thông báo tiếng Anh.
+    const s30 = !h && veHomNay && d.loai !== "thu" && d.lang !== "en" ? await hoiSau30().catch(() => null) : null;
     const body = s30 ? `${body0}\n${s30.cau}` : body0;
     const url = h && veHomNay ? "/hom-nay#hom-qua" : s30 ? `/hom-nay?kc=${encodeURIComponent(s30.mau)}#hoi-sau-30` : trongSite(d.url);
     const o = tuyChon(d);
@@ -175,7 +178,7 @@ self.addEventListener("push", (e) => {
       data: { url, mau: h ? h.mau : null },
       // Android / máy tính hiện nút; iPhone không có nút → bấm mở Hôm nay, khối "Hôm qua của bạn" hỏi lại.
       ...(h ? { actions: [{ action: "dung", title: h.dung }, { action: "chua_dung", title: h.chua }] }
-        : { actions: [{ action: "mo", title: "Xem ngay" }] }),
+        : { actions: [{ action: "mo", title: d.lang === "en" ? "Open" : "Xem ngay" }] }),
     });
     await datCham();
     // Trang của site đang mở (app hoặc tab) → báo để hiện thẻ trong trang + phát tiếng chuông nhỏ (người dùng tắt được).
