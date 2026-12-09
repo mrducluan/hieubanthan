@@ -9,6 +9,8 @@ import { ArrowRight, Eye } from "lucide-react";
 import { QuaNguoiNhan } from "@/components/sao/QuaNguoiNhan";
 import { Button } from "@/components/ui/button";
 import { TheBanDo } from "@/components/chia-se/TheBanDo";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { bienTheEn, manhBanDoEn } from "@/lib/chu/the-chia-se";
 import { ghi } from "@/lib/do-luong";
 import { EASE } from "@/lib/chuyen-dong";
 import { bienThe, dien, manhBanDo } from "@/lib/the-ban-do";
@@ -28,10 +30,13 @@ function LapLanh() {
 }
 
 export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
   const [chon, setChon] = useState<number | null>(null);
   const [boQua, setBoQua] = useState(false);
   const giam = Boolean(useReducedMotion());
-  const bt = bienThe(nd.b);
+  const bt = en ? bienTheEn(nd.b) : bienThe(nd.b);
   const lo = chon !== null || boQua;
   const dung = chon === nd.s;
   const maBien = `b${nd.b}`;
@@ -44,7 +49,7 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
 
   return (
     <div className="space-y-6">
-      <TheBanDo tieuDe={dien(bt.tieuDe, nd.t)} manh={manhBanDo(nd, !lo)} />
+      <TheBanDo tieuDe={dien(bt.tieuDe, nd.t)} manh={(en ? manhBanDoEn : manhBanDo)(nd, !lo)} />
 
       <section aria-labelledby="doan-so" className="glass rounded-2xl p-5 text-center" data-testid="doan-so">
         <h2 id="doan-so" className="font-serif text-2xl leading-snug">{dien(bt.doan, nd.t)}</h2>
@@ -56,7 +61,7 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
             </div>
             <div className="lat-mat absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-gold/60 bg-surface px-2 shadow-card [transform:rotateY(180deg)]"
               data-testid="dap-an">
-              <span className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-fg-faint">Đường đời</span>
+              <span className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-fg-faint">{en ? "Life Path" : "Đường đời"}</span>
               <span className="text-gradient-gold font-serif text-6xl leading-none">{lo ? nd.s : ""}</span>
             </div>
             {dung && <LapLanh />}
@@ -65,7 +70,7 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
 
         {!lo ? (
           <>
-            <div className="mt-5 flex justify-center gap-3" role="group" aria-label="Chọn một con số">
+            <div className="mt-5 flex justify-center gap-3" role="group" aria-label={en ? "Pick a number" : "Chọn một con số"}>
               {nd.o.map((x) => (
                 <button key={x} type="button" onClick={() => doan(x)} data-testid={`doan-${x}`}
                   className="grid size-14 place-items-center rounded-full border border-gold/50 bg-surface font-serif text-2xl text-fg transition hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
@@ -74,17 +79,23 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
               ))}
             </div>
             <button type="button" onClick={() => setBoQua(true)} className="mt-4 inline-flex items-center gap-1.5 text-xs text-fg-faint hover:text-fg">
-              <Eye className="size-3.5" aria-hidden /> Xem luôn, không đoán
+              <Eye className="size-3.5" aria-hidden /> {en ? "Reveal without guessing" : "Xem luôn, không đoán"}
             </button>
           </>
         ) : (
           <div className="mt-5 space-y-2" aria-live="polite">
             {chon !== null && (
               <p className={cn("font-serif text-xl", dung ? "text-jade" : "text-gold")} data-testid="ket-qua-doan">
-                {dung ? `Trúng rồi! Bạn hiểu ${nd.t} hơn bạn nghĩ.` : `Chưa trúng — đường đời của ${nd.t} là ${nd.s}.`}
+                {en
+                  ? (dung ? `Spot on! You know ${nd.t} well.` : `Not quite — ${nd.t}'s Life Path is ${nd.s}.`)
+                  : (dung ? `Trúng rồi! Bạn hiểu ${nd.t} hơn bạn nghĩ.` : `Chưa trúng — đường đời của ${nd.t} là ${nd.s}.`)}
               </p>
             )}
-            <p className="text-sm text-fg-muted">Số {nd.s} thường được tả là: <b className="text-fg">{nd.k.toLowerCase()}</b>.</p>
+            <p className="text-sm text-fg-muted">
+              {en
+                ? <>Life Path {nd.s} is often described as: <b className="text-fg">{nd.k.toLowerCase()}</b>.</>
+                : <>Số {nd.s} thường được tả là: <b className="text-fg">{nd.k.toLowerCase()}</b>.</>}
+            </p>
           </div>
         )}
       </section>
@@ -95,13 +106,15 @@ export function DoanSo({ nd, tu }: { nd: Omit<NoiDungMaBanDo, "v">; tu: string }
           <p className="font-serif text-2xl">{bt.sauDoan}</p>
           <p className="mt-1 text-sm text-fg-muted">{bt.loiMoi}</p>
           <Button asChild size="lg" className="mt-4">
-            <Link href={`/?tu=${tu}`} data-testid="xem-ban-do-cua-ban"
+            <Link href={d(`/?tu=${tu}`)} data-testid="xem-ban-do-cua-ban"
               onClick={() => ghi("cross_cta_clicked", { tu: "the_ban_do", den: "trang_chu", bien_the: maBien, ca_nhan: 0 })}>
               {bt.nutXem} <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <QuaNguoiNhan className="mt-3" />
-          <p className="mt-2 text-xs text-fg-faint">Không cần tài khoản · ngày sinh của bạn chỉ dùng để tính</p>
+          {!en && <QuaNguoiNhan className="mt-3" />}
+          <p className="mt-2 text-xs text-fg-faint">
+            {en ? "No account needed · your birth date is used only to calculate" : "Không cần tài khoản · ngày sinh của bạn chỉ dùng để tính"}
+          </p>
         </motion.section>
       )}
     </div>

@@ -1,16 +1,12 @@
 "use client";
 // KV-THANG — "Tháng của tôi": tổng kết tháng TRƯỚC (kể lại, thì quá khứ) + thẻ chia sẻ + lối sang chương "12 tháng tới".
-//   Nguồn số: tài khoản (diem_danh 0032 trả thang_truoc; ở Bản thân đọc thẳng bảng nhat_ky_ghe qua RLS — không ghi lượt ghé)
-//   → không có thì nhật ký trên máy của đúng hồ sơ này (lib/nhat-ky-ngay). Chỉ hiện khi tháng trước ghé ≥ 3 ngày và chưa bấm
-//   đóng tháng đó (máy nhớ). Không "mục tiêu / kỷ lục / còn N ngày", không so % với tháng trước, không hứa Sao.
-//   Thẻ chia sẻ: máy chủ ký (/api/chia-se/thang, engine tính tháng cá nhân) — chỉ tên gọi + tháng + tháng cá nhân + ngày đã
-//   ghé; link /the/thang/<mã>?tu=tk.… (+ ?gt= khi đã đăng nhập). Ảnh /og/thang (dọc) có QR + hieuban.com.
-//   CTA Sao: Link sang /than-so#ban-do-con-so (chương "12 tháng tới" thuộc Bản đồ con số, mở cả gói theo SAO-2) — hộp thoại
-//   Sao chỉ sống khi báo cáo đang mount nên ở đây không trừ Sao, chỉ dẫn đường; thu_sao tắt → "đang miễn phí".
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { ArrowRight, BookOpen, X } from "lucide-react";
 import { HopGui, NutRuBan } from "@/components/chia-se/HopChiaSe";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { loiTongKetEn, TEN_THANG_EN, THU_NGAN_EN } from "@/lib/chu/tai-khoan";
+import { CTA_CHIA_SE_EN, loiNhanTheEn } from "@/lib/chu/the-chia-se";
 import { CTA_CHIA_SE, loiNhanThe } from "@/lib/loi-nhan-chia-se";
 import { ghi, maNgauNhien } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
@@ -27,9 +23,6 @@ export const maMoiThang = () => `tk.${maNgauNhien(10)}`;
 
 type Nguon = "may" | "tai_khoan";
 
-/** Thống kê tháng trước: ưu tiên máy chủ (diem_danh / bảng), rồi máy. `thangNay` của engine chỉ thêm vào khi được truyền. */
-/** Thống kê tháng trước: `mayChu` undefined = còn chờ /api/sao/chuoi (chỉ chờ khi có tài khoản), null = máy chủ không có số.
- *  Máy chủ có số nhưng dưới ngưỡng hiện (vd. tháng trước còn là khách) mà nhật ký máy đủ → dùng máy. */
 function useTongKet(hoSo: HoSo, homNay: string, mayChu: DiemDanh["thang_truoc"] | null | undefined, docBang: boolean): { tk: TongKet; nguon: Nguon } | null | undefined {
   const [kq, setKq] = useState<{ tk: TongKet; nguon: Nguon } | null | undefined>(undefined);
   useEffect(() => {
@@ -38,14 +31,12 @@ function useTongKet(hoSo: HoSo, homNay: string, mayChu: DiemDanh["thang_truoc"] 
     const ds = docNhatKy(hoSo);
     const may = thongKeThang(ds, nam, thang);
     const tien = `${nam}-${String(thang).padStart(2, "0")}-`;
-    // Huy hiệu máy đạt trong tháng đó (ngày đạt nằm trong tháng); huy hiệu tài khoản tính ở máy chủ không kéo về đây (gọn).
     const hhMoi = huyHieuMay(hoSo).filter((h) => h.dat && h.luc?.startsWith(tien)).map((h) => h.ma);
     const ghep = (t: ThongKeThang, nguon: Nguon) => {
       if (nguon === "tai_khoan" && t.so_ngay < NGUONG_NGAY_TONG_KET && may.so_ngay >= NGUONG_NGAY_TONG_KET) { t = may; nguon = "may"; }
-      // Lá Tarot đã gặp luôn lấy từ nhật ký MÁY (máy chủ không giữ mã lá Tarot).
       setKq({ tk: { ...t, thang_ca_nhan: t.thang_ca_nhan ?? may.thang_ca_nhan, tarot: may.tarot, huy_hieu_moi: hhMoi }, nguon });
     };
-    if (mayChu === undefined && !docBang && coTaiKhoan()) { setKq(undefined); return; }   // chờ máy chủ, không đo "may" rồi đổi
+    if (mayChu === undefined && !docBang && coTaiKhoan()) { setKq(undefined); return; }
     if (mayChu && mayChu.nam === nam && mayChu.thang === thang) {
       ghep({ nam, thang, so_ngay: mayChu.so_ngay, ngay: mayChu.ngay, so_la: mayChu.so_la, so_khac: mayChu.so_khac, du_9: mayChu.du_9, thang_ca_nhan: may.thang_ca_nhan }, "tai_khoan");
       return;
@@ -56,7 +47,7 @@ function useTongKet(hoSo: HoSo, homNay: string, mayChu: DiemDanh["thang_truoc"] 
         const sb = await supabase();
         const uid = (await sb?.auth.getSession())?.data.session?.user.id;
         if (!sb || !uid) { if (!huy) ghep(may, "may"); return; }
-        const tu = `${tien}01`, den = `${tien}${String(soNgayTrongThang(nam, thang)).padStart(2, "0")}`;   // "-31" ở tháng 30 ngày → Postgres báo 400
+        const tu = `${tien}01`, den = `${tien}${String(soNgayTrongThang(nam, thang)).padStart(2, "0")}`;
         const { data, error } = await sb.from("nhat_ky_ghe").select("ngay,so,la").gte("ngay", tu).lte("ngay", den);
         if (huy) return;
         if (error || !data) { ghep(may, "may"); return; }
@@ -66,17 +57,20 @@ function useTongKet(hoSo: HoSo, homNay: string, mayChu: DiemDanh["thang_truoc"] 
       } catch { if (!huy) ghep(may, "may"); }
     })();
     return () => { huy = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- hoSo đổi thì trang dựng lại
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [homNay, mayChu, docBang]);
   return kq;
 }
 
 export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = "" }: {
   hoSo: HoSo; homNay: string; mayChu?: DiemDanh["thang_truoc"] | null;
-  /** Tháng cá nhân của THÁNG NÀY (engine /hom-nay trả) — chỉ truyền ở Hôm nay; Bản thân đã có khối nhịp riêng. */
   thangNay?: { so: number; chu_de: string | null; nen: string | null } | null;
   noi: "hom_nay" | "ban_than"; className?: string;
 }) {
+  const { ngonNgu, ma: maNn } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const d = useDuong();
+
   const kq = useTongKet(hoSo, homNay, mayChu, noi === "ban_than");
   const [dong, setDong] = useState<string | null | undefined>(undefined);
   const [phi, setPhi] = useState<{ thu: boolean; gia: number; hv?: boolean } | null>(null);
@@ -90,7 +84,7 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
   useEffect(() => { setDong(docDaDong()); }, []);
   useEffect(() => {
     fetch("/api/luan-giai/phi").then((r) => (r.ok ? r.json() : null))
-      .then((d: { thu?: boolean; gia?: number; hoi_vien?: unknown } | null) => setPhi({ thu: Boolean(d?.thu), gia: Number(d?.gia) || 0, hv: Boolean(d?.hoi_vien) }))
+      .then((x: { thu?: boolean; gia?: number; hoi_vien?: unknown } | null) => setPhi({ thu: Boolean(x?.thu), gia: Number(x?.gia) || 0, hv: Boolean(x?.hoi_vien) }))
       .catch(() => setPhi({ thu: false, gia: 0 }));
   }, []);
   const hien = Boolean(kq && dong !== undefined && nenHienTongKet(kq.tk, dong ?? null));
@@ -102,6 +96,7 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
   if (!hien || !kq) return null;
   const { tk, nguon } = kq;
   const ghe = new Set(tk.ngay);
+  const tenThangEn = TEN_THANG_EN[tk.thang] ?? `Month ${tk.thang}`;
 
   const dongLai = () => { ghiDaDong(tk.nam, tk.thang); setDong(`${tk.nam}-${String(tk.thang).padStart(2, "0")}`); ghi("recap_closed", { so_thang: tk.thang, so_ngay: tk.so_ngay }); };
 
@@ -112,64 +107,73 @@ export function TongKetThang({ hoSo, homNay, mayChu, thangNay, noi, className = 
       if (!t) {
         const { ma, tu } = await postJson<{ ma: string; tu: string }>("/api/chia-se/thang", {
           ten_hien_thi: tenGoi(hoSo), ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam, nam_xem: tk.nam, thang_xem: tk.thang, ngay_ghe: tk.ngay,
-        });
-        const u = new URL(`/the/thang/${ma}`, window.location.origin);
+        }, en ? { "x-ngon-ngu": maNn } : {});
+        const u = new URL(en ? `/en/card/thang/${ma}` : `/the/thang/${ma}`, window.location.origin);
         u.searchParams.set("tu", tu);
         if (maCuaToi) u.searchParams.set("gt", maCuaToi);
         t = { ma, tu, url: u.toString() };
         setThe(t);
         ghi("share_created", { kind: "thang", ma_moi: tu, co_ma: Boolean(maCuaToi) });
       }
-      setMoHop(true);   // HCS-1: hộp chia sẻ chung
+      setMoHop(true);
     } catch { /* lỗi ký mã: nút vẫn ở đó để thử lại */ }
     finally { setDang(false); }
   }
 
-  const cau = loiTongKet(tk, (ma) => DANH_MUC[ma as keyof typeof DANH_MUC]?.ten ?? ma);
-  const loiSao = phi === null ? "" : !phi.thu ? "Đang miễn phí" : phi.gia > 0 ? `${phi.gia} Sao${phi.hv ? " · hội viên mở sẵn" : ""}` : "";
+  const cau = en ? loiTongKetEn(tk) : loiTongKet(tk, (ma) => DANH_MUC[ma as keyof typeof DANH_MUC]?.ten ?? ma);
+  const loiSao = en
+    ? "Free"
+    : phi === null ? "" : !phi.thu ? "Đang miễn phí" : phi.gia > 0 ? `${phi.gia} Sao${phi.hv ? " · hội viên mở sẵn" : ""}` : "";
+  const thuNgan = en ? THU_NGAN_EN : THU_NGAN;
+  const langParam = en ? "&lang=en" : "";
+
   return (
     <section aria-labelledby="tong-ket-thang" className={`glass relative rounded-2xl p-5 ${className}`} data-testid="tong-ket-thang" data-nguon={nguon} data-so-ngay={tk.so_ngay}>
-      <button type="button" onClick={dongLai} aria-label="Đóng tổng kết tháng" data-testid="tong-ket-dong"
+      <button type="button" onClick={dongLai} aria-label={en ? "Dismiss monthly recap" : "Đóng tổng kết tháng"} data-testid="tong-ket-dong"
         className="vung-cham absolute right-3 top-3 grid size-9 place-items-center rounded-full text-fg-muted hover:bg-surface-2 hover:text-fg">
         <X className="size-4" aria-hidden />
       </button>
-      <p className="eyebrow">Tháng của tôi</p>
-      <h2 id="tong-ket-thang" className="mt-1 text-xl">Tháng {tk.thang} vừa rồi của bạn</h2>
+      <p className="eyebrow">{en ? "My month" : "Tháng của tôi"}</p>
+      <h2 id="tong-ket-thang" className="mt-1 text-xl">{en ? `Your ${tenThangEn} recap` : `Tháng ${tk.thang} vừa rồi của bạn`}</h2>
       <div className={`mt-4 grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start ${noi === "hom_nay" ? "lg:grid-cols-1" : ""}`}>
-        <div className={`mx-auto grid w-full max-w-[17rem] grid-cols-7 gap-1 sm:mx-0 sm:w-56 ${noi === "hom_nay" ? "lg:mx-auto lg:w-full" : ""}`} role="img" aria-label={`Lịch tháng ${tk.thang}: ${tk.so_ngay} ngày đã ghé`} data-testid="tong-ket-lich">
-          {THU_NGAN.map((t) => <span key={t} className="text-center text-[0.6rem] uppercase tracking-wider text-fg-faint">{t}</span>)}
-          {oLichThang(tk.nam, tk.thang).map((d, i) => (
-            <span key={i} className={`grid aspect-square place-items-center rounded-full text-[0.7rem] tabular-nums ${d === null ? "" : ghe.has(d) ? "bg-gold font-semibold text-bg" : "text-fg-faint"}`}
-              data-ghe={d !== null && ghe.has(d) ? 1 : undefined}>{d ?? ""}</span>
+        <div className={`mx-auto grid w-full max-w-[17rem] grid-cols-7 gap-1 sm:mx-0 sm:w-56 ${noi === "hom_nay" ? "lg:mx-auto lg:w-full" : ""}`}
+          role="img" aria-label={en ? `${tenThangEn} calendar: ${tk.so_ngay} days visited` : `Lịch tháng ${tk.thang}: ${tk.so_ngay} ngày đã ghé`} data-testid="tong-ket-lich">
+          {thuNgan.map((t) => <span key={t} className="text-center text-[0.6rem] uppercase tracking-wider text-fg-faint">{t}</span>)}
+          {oLichThang(tk.nam, tk.thang).map((day, i) => (
+            <span key={i} className={`grid aspect-square place-items-center rounded-full text-[0.7rem] tabular-nums ${day === null ? "" : ghe.has(day) ? "bg-gold font-semibold text-bg" : "text-fg-faint"}`}
+              data-ghe={day !== null && ghe.has(day) ? 1 : undefined}>{day ?? ""}</span>
           ))}
         </div>
         <div className="min-w-0 space-y-2 text-sm">
           <ul className="space-y-1" data-testid="tong-ket-cau">
             {cau.map((c) => <li key={c}>{c}</li>)}
           </ul>
-          {nguon === "may" && <p className="text-xs text-fg-faint">Đếm trên máy này. Đăng nhập để giữ trên mọi máy.</p>}
+          {nguon === "may" && <p className="text-xs text-fg-faint">{en ? "Counted on this device. Sign in to sync across devices." : "Đếm trên máy này. Đăng nhập để giữ trên mọi máy."}</p>}
           {thangNay && thangNay.chu_de && (
             <p className="rounded-xl border border-moon/30 bg-moon/5 px-3 py-2" data-testid="tong-ket-thang-nay">
-              Tháng này là <b>tháng cá nhân {thangNay.so}</b> — {thangNay.chu_de}{thangNay.nen ? `. ${thangNay.nen}` : "."}
+              {en
+                ? <>This month is <b>Personal Month {thangNay.so}</b> — {thangNay.chu_de}{thangNay.nen ? `. ${thangNay.nen}` : "."}</>
+                : <>Tháng này là <b>tháng cá nhân {thangNay.so}</b> — {thangNay.chu_de}{thangNay.nen ? `. ${thangNay.nen}` : "."}</>}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <NutRuBan nhan={dang ? "Đang tạo…" : CTA_CHIA_SE.thang.nhan} nho dang={dang} onClick={() => void chiaSe()} testId="tong-ket-chia-se" />
+            <NutRuBan nhan={dang ? (en ? "Creating…" : "Đang tạo…") : (en ? CTA_CHIA_SE_EN.thang.nhan : CTA_CHIA_SE.thang.nhan)} nho dang={dang} onClick={() => void chiaSe()} testId="tong-ket-chia-se" />
           </div>
-          <HopGui mo={moHop} onMoChange={setMoHop} tieuDeHop={`Tháng ${tk.thang} của tôi`}
+          <HopGui mo={moHop} onMoChange={setMoHop} tieuDeHop={en ? `My ${tenThangEn}` : `Tháng ${tk.thang} của tôi`}
             gui={the && {
-              kind: "thang", url: the.url, tu: the.tu, tieuDe: "Tháng của tôi",
-              anh: `/og/thang?ma=${encodeURIComponent(the.ma)}&tu=${the.tu}`, anhDoc: `/og/thang?ma=${encodeURIComponent(the.ma)}&tu=${the.tu}&khung=doc`,
-              tenTep: `thang-${tk.thang}-cua-toi.png`, testIdAnh: "tong-ket-tai-anh",
+              kind: "thang", url: the.url, tu: the.tu, tieuDe: en ? "My month" : "Tháng của tôi",
+              anh: `/og/thang?ma=${encodeURIComponent(the.ma)}&tu=${the.tu}${langParam}`,
+              anhDoc: `/og/thang?ma=${encodeURIComponent(the.ma)}&tu=${the.tu}&khung=doc${langParam}`,
+              tenTep: en ? `my-month-${tk.thang}.png` : `thang-${tk.thang}-cua-toi.png`, testIdAnh: "tong-ket-tai-anh",
               onLuuAnh: () => ghi("share_created", { kind: "thang_anh", ma_moi: the.tu, co_ma: false }),
-              loiNhan: loiNhanThe("thang", { thang: tk.thang, soNgayGhe: tk.so_ngay, so: thangNay?.so ?? null }),
+              loiNhan: (en ? loiNhanTheEn : loiNhanThe)("thang", { thang: tk.thang, soNgayGhe: tk.so_ngay, so: thangNay?.so ?? null }),
             }} />
-          <Link href="/than-so#ban-do-con-so" onClick={() => ghi("sao_cta_clicked", { tu: "tong_ket", so_chuong: 3 })}
+          <Link href={d("/than-so#ban-do-con-so")} onClick={() => ghi("sao_cta_clicked", { tu: "tong_ket", so_chuong: 3 })}
             className="mt-1 flex items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold/5 px-4 py-3 hover:border-gold" data-testid="tong-ket-12-thang">
             <span className="flex items-start gap-2">
               <BookOpen className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-              <span><span className="block font-medium text-fg">Đọc kỹ 12 tháng tới của bạn</span>
-                <span className="text-xs text-fg-muted">Chương "12 tháng tới" trong Bản đồ con số{loiSao ? ` · ${loiSao}` : ""}</span></span>
+              <span><span className="block font-medium text-fg">{en ? "Read your next 12 months in detail" : "Đọc kỹ 12 tháng tới của bạn"}</span>
+                <span className="text-xs text-fg-muted">{en ? `“Next 12 Months” chapter in Numerology Map${loiSao ? ` · ${loiSao}` : ""}` : `Chương "12 tháng tới" trong Bản đồ con số${loiSao ? ` · ${loiSao}` : ""}`}</span></span>
             </span>
             <ArrowRight className="size-4 shrink-0 text-gold" aria-hidden />
           </Link>

@@ -286,11 +286,11 @@ const CHU = {
     nhan: ["Bắc", "ĐB", "Đông", "ĐN", "Nam", "TN", "Tây", "TB"], van: "Vận", bac: "B", trung: "Trung cung",
   },
   en: {
-    t1: "Centre of home (drag to adjust)", t2: "In front of the home (drag to adjust)",
+    t1: "Center of home (drag to adjust)", t2: "In front of the home (drag to adjust)",
     title: "Satellite map", aria: "Satellite map: tap the roof, then the street in front of the door",
     khong: "No satellite map", ts: "language=en", vung: {},
     co: "Size", mo: "Opacity", anLb: "Hide compass", hienLb: "Show compass", hud: "Flying Star compass controls",
-    nhan: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], van: "Period", bac: "N", trung: "Centre palace",
+    nhan: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], van: "Period", bac: "N", trung: "Center palace",
   },
 } as const;
 

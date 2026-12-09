@@ -116,7 +116,7 @@ export const CHU_GIAO_DIEN = {
   "bd.dv_tuoi": { nhom: B, nhan: "Một mục trong tên dải ({tu}, {den}, {muc})", mac_dinh: "{tu}–{den} tuổi {muc}", en: "ages {tu}–{den} {muc}" },
   "bd.dv_cach_1": { nhom: B, nhan: "Chú thích chấm cách 1", mac_dinh: "cách 1 — cân sức", en: "method 1 — strength balance" },
   "bd.dv_cach_2": { nhom: B, nhan: "Chú thích chấm cách 2", mac_dinh: "cách 2 — theo tháng sinh", en: "method 2 — by birth month" },
-  "bd.dv_chu_thich": { nhom: B, nhan: "Chú thích dải", mac_dinh: "chấm cao = thuận, giữa = cân bằng, thấp = cần lưu ý · ≠ hai cách khác nhau", en: "high dot = favourable, middle = balanced, low = needs care · ≠ the two readings differ" },
+  "bd.dv_chu_thich": { nhom: B, nhan: "Chú thích dải", mac_dinh: "chấm cao = thuận, giữa = cân bằng, thấp = cần lưu ý · ≠ hai cách khác nhau", en: "high dot = favorable, middle = balanced, low = needs care · ≠ the two readings differ" },
   "bd.qr_dai_van": { nhom: B, nhan: "QR dưới dải đại vận", mac_dinh: "Quét để xem đại vận của bạn", en: "Scan to see your Luck Pillars" },
 
   // ---------------------------------------------------------------- mười năm tới
@@ -220,7 +220,7 @@ export const CHU_GIAO_DIEN = {
   "hs.mui_gio_chuan": { nhom: H, nhan: "Nhãn múi giờ chuẩn", mac_dinh: "Múi giờ chuẩn nơi sinh", en: "Standard time zone of birthplace" },
   "hs.khong_ro": { nhom: H, nhan: "Lựa chọn không rõ", mac_dinh: "Không rõ", en: "Not sure" },
   "hs.chi_dung_khi": { nhom: H, nhan: "Ghi chú khai tay", mac_dinh: "Chỉ dùng khi chưa chọn thành phố ở trên (đã chọn thành phố thì hai ô này không được dùng).", en: "Only used if you have not picked a city above (once a city is picked, these two fields are ignored)." },
-  "hs.vung": { nhom: H, nhan: "Nhãn bờ sông Bến Hải", mac_dinh: "Quảng Trị trước 13/6/1975: sinh ở bờ nào sông Bến Hải?", en: "Quang Tri before 13 June 1975: which bank of the Ben Hai river?" },
+  "hs.vung": { nhom: H, nhan: "Nhãn bờ sông Bến Hải", mac_dinh: "Quảng Trị trước 13/6/1975: sinh ở bờ nào sông Bến Hải?", en: "Quang Tri before June 13, 1975: which bank of the Ben Hai river?" },
   "hs.vung_bac": { nhom: H, nhan: "Bờ Bắc", mac_dinh: "Bờ Bắc (Vĩnh Linh)", en: "North bank (Vinh Linh)" },
   "hs.vung_nam": { nhom: H, nhan: "Bờ Nam", mac_dinh: "Bờ Nam (Gio Linh, Đông Hà, Quảng Trị…)", en: "South bank (Gio Linh, Dong Ha, Quang Tri…)" },
   "hs.hoan_canh_tieu_de": { nhom: H, nhan: "Tiêu đề khối hoàn cảnh", mac_dinh: "Hoàn cảnh của bạn (tuỳ chọn) — để bài đọc nói đúng chỗ bạn đang đứng", en: "Your situation (optional) — so the reading speaks to where you are now" },
@@ -254,7 +254,7 @@ export const CHU_GIAO_DIEN = {
   "hs.duong": { nhom: H, nhan: "Chữ dương (trong lỗi)", mac_dinh: "dương", en: "Gregorian" },
   "hs.loi_day_du": { nhom: H, nhan: "Lỗi thiếu giờ/giới tính/nơi sinh", mac_dinh: "Mảng này cần giờ sinh (hoặc chọn “Không biết giờ”), giới tính và nơi sinh.", en: "This needs your birth time (or choose “I do not know”), sex and place of birth." },
   "hs.loi_gioi_tinh": { nhom: H, nhan: "Lỗi thiếu giới tính", mac_dinh: "Mảng này cần giới tính.", en: "This needs your sex." },
-  "hs.loi_vung": { nhom: H, nhan: "Lỗi thiếu bờ sông", mac_dinh: "Sinh ở Quảng Trị trước 13/6/1975: chọn bờ Bắc hay Nam sông Bến Hải.", en: "Born in Quang Tri before 13 June 1975: choose the north or south bank of the Ben Hai river." },
+  "hs.loi_vung": { nhom: H, nhan: "Lỗi thiếu bờ sông", mac_dinh: "Sinh ở Quảng Trị trước 13/6/1975: chọn bờ Bắc hay Nam sông Bến Hải.", en: "Born in Quang Tri before June 13, 1975: choose the north or south bank of the Ben Hai river." },
   "hs.loi_doi_am": { nhom: H, nhan: "Lỗi đổi ngày âm", mac_dinh: "Chưa đổi được ngày âm.", en: "Could not convert the lunar date." },
   "hs.loi_doi_lich": { nhom: H, nhan: "Lỗi xem trước đổi lịch", mac_dinh: "Chưa đổi được lịch.", en: "Could not convert the date." },
   "hs.loi_chua_toi": { nhom: H, nhan: "Lỗi ngày chưa tới", mac_dinh: "Ngày sinh chưa đúng — ngày này chưa tới.", en: "That date of birth is in the future." },

@@ -14,6 +14,7 @@ import { GopY } from "./GopY";
 import { CtaCuoiBai } from "./CtaCuoiBai";
 import { GoiMoCheo, type GoiMo } from "./GoiMoCheo";
 import { useChuGiaoDien } from "./chu-giao-dien";
+import { useNgonNgu } from "./NgonNgu";
 
 /** Ghi reading_started một lần khi `sanSang` (kết quả của mảng đã hiện). */
 export function useBatDauDoc(moDun: string, sanSang: boolean): void {
@@ -57,6 +58,7 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
   maYDinh?: string | null; goiMo?: GoiMo | null; khongCta?: boolean;
 }) {
   const { c } = useChuGiaoDien();
+  const en = useNgonNgu().ngonNgu === "en";
   return (
     <section aria-label={c("cuoi.gop_y")} className="mt-10 space-y-6">
       <MocDocXong moDun={moDun} />
@@ -65,8 +67,8 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
       {/* Hợp nhất CTA-1 + KC-5: (1) KC-3 gợi mở theo ĐÚNG nỗi băn khoăn người dùng vừa hỏi (chỉ khi bài đọc có ý định);
           (2) CTA-1 "Đọc tiếp về bạn" — luận giải nhỏ cá nhân sang mảng khác + Sao + Bản đồ 5 mảng + mời + ủng hộ.
           Mảng chưa có trong CTA-1 → khối KC-5 cũ (CtaCuoiBai). Không hiện hai lưới gợi ý chồng nhau. */}
-      {!khongCta && (goiMo || maYDinh) && MANG_TU_MO_DUN[moDun] && <GoiMoCheo goiMo={goiMo} moDun={moDun} ma={goiMo ? undefined : maYDinh} />}
-      {!khongCta && (MANG_TU_MO_DUN[moDun]
+      {!khongCta && !en && (goiMo || maYDinh) && MANG_TU_MO_DUN[moDun] && <GoiMoCheo goiMo={goiMo} moDun={moDun} ma={goiMo ? undefined : maYDinh} />}
+      {!khongCta && !en && (MANG_TU_MO_DUN[moDun]
         ? <CuoiPhanXem mang={MANG_TU_MO_DUN[moDun]} />
         : <CtaCuoiBai moDun={moDun} maYDinh={maYDinh} goiMo={goiMo} />)}
     </section>

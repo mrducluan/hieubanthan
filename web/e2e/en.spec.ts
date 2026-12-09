@@ -4,14 +4,16 @@
 import { test, expect } from "@playwright/test";
 
 const VI = /[ăâđêôơưàáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ]/i;
+const ORIGIN = `http://localhost:${Number(process.env.E2E_WEB_PORT) || 3000}`;
+const ORIGIN_RE = ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test("khung /en: lang=en, hreflang hai chiều, không chữ Việt trong nội dung chính", async ({ page, request }) => {
   const html = await (await request.get("/en")).text();
   expect(html).toContain('<html lang="en"');
-  expect(html).toMatch(/hreflang="vi" href="http:\/\/localhost:3000\/?"/i);
+  expect(html).toMatch(new RegExp(`hreflang="vi" href="${ORIGIN_RE}\\/?"`, "i"));
   // không menu Huyền học của bản Việt (RSC của not-found gốc có chữ Việt nhưng không hiện — kiểm phần nhìn thấy bằng trình duyệt ở dưới)
   const vi = await (await request.get("/than-so")).text();
-  expect(vi).toMatch(/hreflang="en" href="http:\/\/localhost:3000\/en\/numerology"/i);
+  expect(vi).toMatch(new RegExp(`hreflang="en" href="${ORIGIN_RE}\\/en\\/numerology"`, "i"));
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Know yourself");
   // Lúc trang tải dần, menu dự phòng (Suspense) và menu thật có thể cùng nằm trong DOM — chờ còn một menu rồi mới đọc.
@@ -56,24 +58,24 @@ test("/en: 404 tiếng Anh cho URL lạ và lá không có; không chữ Việt 
 test("/en: OG tiếng Anh, BreadcrumbList + Article có ngày, hreflang tới trang tương đương, sitemap-en + llms", async ({ request }) => {
   const la = (await (await request.get("/en/tarot/cards/the-fool")).text()).replace(/<!-- -->/g, "");
   expect(la).toMatch(/property="og:image" content="[^"]*\/og\?lang=en&amp;tieu_de=/);
-  expect(la).toMatch(/hrefLang="vi" href="http:\/\/localhost:3000\/tarot\/la-bai\/chang-kho"/i);
-  expect(la).toMatch(/hrefLang="x-default" href="http:\/\/localhost:3000\/tarot\/la-bai\/chang-kho"/i);
+  expect(la).toMatch(new RegExp(`hrefLang="vi" href="${ORIGIN_RE}\\/tarot\\/la-bai\\/chang-kho"`, "i"));
+  expect(la).toMatch(new RegExp(`hrefLang="x-default" href="${ORIGIN_RE}\\/tarot\\/la-bai\\/chang-kho"`, "i"));
   expect(la).toContain('"@type":"BreadcrumbList"');
   expect(la).toMatch(/"@type":"Article"[^<]*"datePublished":"\d{4}-\d{2}-\d{2}"/);
   expect(la).toMatch(/<title>The Fool tarot card meaning[^<]{0,60}<\/title>/);
   expect((la.match(/<title>([^<]*)<\/title>/)?.[1] ?? "").length).toBeLessThanOrEqual(70);
   // bản Việt của cùng lá trỏ ngược lại bản Anh
   const vi = (await (await request.get("/tarot/la-bai/chang-kho")).text());
-  expect(vi).toMatch(/hrefLang="en" href="http:\/\/localhost:3000\/en\/tarot\/cards\/the-fool"/i);
+  expect(vi).toMatch(new RegExp(`hrefLang="en" href="${ORIGIN_RE}\\/en\\/tarot\\/cards\\/the-fool"`, "i"));
   const lp = (await (await request.get("/en/numerology/life-path/22")).text());
-  expect(lp).toMatch(/hrefLang="vi" href="http:\/\/localhost:3000\/than-so\/y-nghia-so\/so-22"/i);
+  expect(lp).toMatch(new RegExp(`hrefLang="vi" href="${ORIGIN_RE}\\/than-so\\/y-nghia-so\\/so-22"`, "i"));
   expect(lp).toContain('"@type":"BreadcrumbList"');
   const sm = await (await request.get("/sitemap-en.xml")).text();
-  expect(sm).toMatch(/<loc>http:\/\/localhost:3000\/en\/tarot\/cards\/the-tower<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><xhtml:link rel="alternate" hreflang="en"[^>]*\/><xhtml:link rel="alternate" hreflang="vi" href="http:\/\/localhost:3000\/tarot\/la-bai\/thap"\/><xhtml:link rel="alternate" hreflang="x-default"/);
+  expect(sm).toMatch(new RegExp(`<loc>${ORIGIN_RE}\\/en\\/tarot\\/cards\\/the-tower<\\/loc><lastmod>\\d{4}-\\d{2}-\\d{2}<\\/lastmod><xhtml:link rel="alternate" hreflang="en"[^>]*\\/><xhtml:link rel="alternate" hreflang="vi" href="${ORIGIN_RE}\\/tarot\\/la-bai\\/thap"\\/><xhtml:link rel="alternate" hreflang="x-default"`));
   expect(sm).toMatch(/\/en\/numerology\/life-path\/22<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   const llms = await (await request.get("/llms.txt")).text();
   expect(llms).toContain("## English (/en)");
-  expect(llms).toContain("http://localhost:3000/en/tarot/cards");
+  expect(llms).toContain(`${ORIGIN}/en/tarot/cards`);
   // trang vào: Organization tiếng Anh + FAQ + nội dung đủ dày
   const home = await (await request.get("/en")).text();
   expect(home).toContain('"slogan":"What your numbers say about you"');

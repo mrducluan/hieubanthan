@@ -119,7 +119,7 @@ export const CHU_BAT_TU_UI = {
   "phai.am_lich.ten": { nhom: T, nhan: "Dòng ghi chú âm lịch — tên", mac_dinh: "Âm lịch", en: "Lunar calendar" },
   "phai.am_lich.mo_ta": { nhom: T, nhan: "Dòng ghi chú âm lịch — nội dung", toi_da: 400,
     mac_dinh: "Bát tự tính theo tiết khí (vị trí Mặt Trời), không theo ngày âm — chọn lịch Việt hay Trung Quốc không làm đổi tứ trụ. Năm đổi tại Lập xuân, tháng đổi tại tiết.",
-    en: "BaZi follows the solar terms (the Sun's position), not lunar dates — choosing the Vietnamese or the Chinese lunar calendar does not change your pillars. The year turns at the Start of Spring (around 4 February) and each month at its solar term." },
+    en: "BaZi follows the solar terms (the Sun's position), not lunar dates — choosing the Vietnamese or the Chinese lunar calendar does not change your pillars. The year turns at the Start of Spring (around February 4) and each month at its solar term." },
 
   // ---------------------------------------------------------------- bảng tứ trụ
   "tru.nam": { nhom: BS, nhan: "Cột trụ năm", mac_dinh: "Trụ năm", en: "Year" },
@@ -277,7 +277,7 @@ export const CHU_BAT_TU_UI = {
   "bd.tuoi_vong": { nhom: BD, nhan: "Nhãn vòng tuổi", mac_dinh: "tuổi", en: "age" },
   "bd.chu_giai_banh_xe": { nhom: BD, nhan: "Chú giải bánh xe", toi_da: 400,
     mac_dinh: "Tâm là chính bạn. Vòng trong là bốn chữ trên, vòng giữa là bốn chữ dưới — bốn góc là gốc, mầm, hoa, quả. Vòng ngoài là cả đời 0–90 tuổi, mỗi chặng mười năm. Kéo kim vàng hoặc thanh năm: chữ nào năm ấy chạm vào sẽ sáng lên.",
-    en: "You are at the centre. The inner ring holds the four upper characters, the middle ring the four lower ones — the four quarters are root, sprout, flower and fruit. The outer ring is a whole life, ages 0–90, ten years per stretch. Drag the gold hand or the year bar: characters touched that year light up." },
+    en: "You are at the center. The inner ring holds the four upper characters, the middle ring the four lower ones — the four quarters are root, sprout, flower and fruit. The outer ring is a whole life, ages 0–90, ten years per stretch. Drag the gold hand or the year bar: characters touched that year light up." },
   "bd.chu_giai_nam_hanh": { nhom: BD, nhan: "Chú giải năm hành", toi_da: 400,
     mac_dinh: "Năm hành xếp theo vòng nuôi nhau (mũi tên xanh); đường đứt bên trong là hành chế hành. Vòng càng to, hành ấy càng nhiều trong lá số. Tám chữ là các vệ tinh quanh hành của mình. Vòng vàng: hai cách đọc thấy bạn nên thêm hành ấy — hệ thống không chọn thay bạn.",
     en: "The five elements sit in their feeding cycle (green arrows); the dashed lines inside show which element checks which. The bigger the circle, the more of that element in your chart. Your eight characters orbit their own element. A gold ring means the readings say you need more of it — we don't pick a reading for you." },
@@ -300,7 +300,7 @@ export const CHU_BAT_TU_UI = {
   "bd.loai_ngan.hai": { nhom: BD, nhan: "Nhãn ngắn trong ô: hại", mac_dinh: "lệch nhịp", en: "off-beat" },
   "bd.loai_ngan.pha": { nhom: BD, nhan: "Nhãn ngắn trong ô: phá", mac_dinh: "ngắt quãng", en: "breaks" },
   "bd.loai_ngan.trung": { nhom: BD, nhan: "Nhãn ngắn trong ô: lặp lại", mac_dinh: "lặp lại", en: "repeats" },
-  "bd.chu_giai_muc": { nhom: BD, nhan: "Chú giải vạch mức năm", mac_dinh: "Vạch màu sát vòng ngoài là mức từng năm trong mười năm tới: xanh thuận lợi · xám cân bằng · hổ phách cần lưu ý.", en: "The coloured ticks on the outer ring show each of the next ten years: green favourable · grey balanced · amber needs care." },
+  "bd.chu_giai_muc": { nhom: BD, nhan: "Chú giải vạch mức năm", mac_dinh: "Vạch màu sát vòng ngoài là mức từng năm trong mười năm tới: xanh thuận lợi · xám cân bằng · hổ phách cần lưu ý.", en: "The colored ticks on the outer ring show each of the next ten years: green favorable · gray balanced · amber needs care." },
   "bd.nam.muc_chung": { nhom: BD, nhan: "Nhãn mức chung", mac_dinh: "Mức chung của năm", en: "Overall level" },
   "bd.nam.nen_tranh": { nhom: BD, nhan: "Nhãn nên tránh", mac_dinh: "Nên tránh", en: "Better to avoid" },
   "bd.nam.nen_lam": { nhom: BD, nhan: "Nhãn nên làm", mac_dinh: "Nên làm", en: "Worth doing" },

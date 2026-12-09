@@ -31,7 +31,7 @@ const MOI_TU_VI: MoiLap = {
     tran_an: "Don't remember your birth time? Choose “I do not know” under “This time is” — the chart is still set up and marked as provisional.",
     nhan_tieu_de: "What you get",
     ghi_chu_nhan: "The chart and the full reading are free.",
-    nhan: ["A 12-palace chart drawn right away — tap any palace to see its stars", "A *Favourable, Balanced or Needs care* level for each area of life", "Which of the next 10 years to watch for money, work and love", "The next three months: when to push ahead, when to slow down"],
+    nhan: ["A 12-palace chart drawn right away — tap any palace to see its stars", "A *Favorable, Balanced or Needs care* level for each area of life", "Which of the next 10 years to watch for money, work and love", "The next three months: when to push ahead, when to slow down"],
     minh_hoa: "Illustration. Your real chart appears as soon as you enter your details.",
     chua_san_sang: "Not ready to enter anything? You can still ask general questions in the box below.",
     la_so_mau: "Or see 6 sample charts read step by step.",
@@ -182,10 +182,10 @@ export const CHU_THAN_SO = gopBang(KHUNG, moiLap(MOI_THAN_SO), {
 });
 
 export const CHU_HOP_DOI = gopBang(KHUNG, {
-  "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ trên tiêu đề", mac_dinh: "Hợp đôi", toi_da: 60 },
-  "dau.dang_tai": { nhom: DAU, nhan: "Tiêu đề lúc đang tải", mac_dinh: "Hợp đôi theo thần số học", toi_da: 120 },
-  "dau.chua_ho_so": { nhom: DAU, nhan: "Tiêu đề khi chưa có hồ sơ", mac_dinh: "Trước hết, con số của bạn", toi_da: 120 },
-  "dau.chua_ho_so_dan": { nhom: DAU, nhan: "Lời dẫn khi chưa có hồ sơ", mac_dinh: "Nhập tên và ngày sinh của bạn, rồi mới đến người ấy.", toi_da: 200 },
+  "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ trên tiêu đề", mac_dinh: "Hợp đôi", en: "Compatibility", toi_da: 60 },
+  "dau.dang_tai": { nhom: DAU, nhan: "Tiêu đề lúc đang tải", mac_dinh: "Hợp đôi theo thần số học", en: "Numerology compatibility", toi_da: 120 },
+  "dau.chua_ho_so": { nhom: DAU, nhan: "Tiêu đề khi chưa có hồ sơ", mac_dinh: "Trước hết, con số của bạn", en: "First, your own numbers", toi_da: 120 },
+  "dau.chua_ho_so_dan": { nhom: DAU, nhan: "Lời dẫn khi chưa có hồ sơ", mac_dinh: "Nhập tên và ngày sinh của bạn, rồi mới đến người ấy.", en: "Enter your name and birth date first, then compare with the other person.", toi_da: 200 },
 });
 
 export const CHU_HOM_NAY = gopBang(KHUNG, {
@@ -241,7 +241,7 @@ const MOI_CHAN_DUNG: MoiLap = {
     tran_an: "Don't remember your birth time? Choose “I do not know” under “This time is” — the page marks which parts read from a provisional time.",
     nhan_tieu_de: "What you get",
     ghi_chu_nhan: "The matrix and the full portrait are free.",
-    nhan: ["A matrix of *area of life × view*: work, money, love, family, health, this year", "Which areas the three views *agree* on, which they see differently and why", "The original box from each system, so you can mark what is true for you", "The element your charts need next to your face shape, and things to do gathered from all three"],
+    nhan: ["A matrix of *area of life × view*: work, money, love, family, health, this year", "Which areas the three views *agree* on, which they see differently and why", "The original card from each system, so you can mark what is true for you", "The element your charts need next to your face shape, and things to do gathered from all three"],
     minh_hoa: "Illustration. Your real matrix appears as soon as you enter your details.",
     chua_san_sang: "Not ready to enter anything? Look at each system first on its own page.",
   },

@@ -212,7 +212,7 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
                 )}
               >
                 <Icon className={cn("size-[1.15rem]", on && "drop-shadow-[0_0_6px_rgb(var(--jade)/0.5)]")} aria-hidden />
-                {m.ten}
+                {m.ten_di_dong ?? m.ten}
               </Link>
             </li>
           );

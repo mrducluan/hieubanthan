@@ -17,13 +17,14 @@ import { batDauDoc, ghi, maMoiTuToken, nhoMaMoi } from "@/lib/do-luong";
 import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
 import { GopY } from "@/components/khung/GopY";
 import { cn } from "@/lib/utils";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 
 const QUAN_HE = [
-  { ma: "nguoi_yeu", ten: "Người yêu" },
-  { ma: "ban_be", ten: "Bạn bè" },
-  { ma: "dong_nghiep", ten: "Đồng nghiệp" },
-  { ma: "sep", ten: "Sếp" },
-  { ma: "gia_dinh", ten: "Gia đình" },
+  { ma: "nguoi_yeu", ten: "Người yêu", en: "Partner" },
+  { ma: "ban_be", ten: "Bạn bè", en: "Friend" },
+  { ma: "dong_nghiep", ten: "Đồng nghiệp", en: "Coworker" },
+  { ma: "sep", ten: "Sếp", en: "Manager" },
+  { ma: "gia_dinh", ten: "Gia đình", en: "Family" },
 ] as const;
 type MaQuanHe = (typeof QUAN_HE)[number]["ma"];
 
@@ -37,6 +38,9 @@ interface Props {
 
 export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_yeu" }: Props) {
   const hoSo = useHoSo();
+  const { ngonNgu } = useNgonNgu();
+  const dg = useDuong();
+  const en = ngonNgu === "en";
   const { kq: baiDoc, loi: loiDoc } = useBaiDoc(hoSo);
   const [quanHe, setQuanHe] = useState<MaQuanHe>(quanHeBanDau);
   const [kq, setKq] = useState<KetQuaHopDoiT | null>(null);
@@ -60,43 +64,56 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
         ghi("compatibility_created", { kind: "loi_moi", ma_moi: maMoiTuToken(ma), quan_he: quanHe });
         batDauDoc("hopdoi", { kind: "loi_moi" });
       })
-      .catch((e: unknown) => { if (!huy) setLoi(e instanceof Error ? e.message : "Chưa tính được lúc này."); });
+      .catch((e: unknown) => { if (!huy) setLoi(e instanceof Error ? e.message : (en ? "Could not compute this right now." : "Chưa tính được lúc này.")); });
     return () => { huy = true; };
-  }, [baiDoc, ma, quanHe]);
+  }, [baiDoc, ma, quanHe, en]);
 
-  const tenQH = QUAN_HE.find((q) => q.ma === quanHe)?.ten ?? "Người yêu";
+  const qhObj = QUAN_HE.find((q) => q.ma === quanHe);
+  const tenQH = en ? (qhObj?.en ?? "Partner") : (qhObj?.ten ?? "Người yêu");
   const capChinh = kq?.cac_cap[0]?.nghia;
+  const linkMoi = (m: string) => {
+    const goc = dg(`/hop-doi/${m}`);
+    return quanHe === "nguoi_yeu" ? goc : `${goc}?qh=${quanHe}`;
+  };
 
   return (
     <div className="space-y-10">
       <header className="mx-auto max-w-xl text-center">
-        <p className="eyebrow">Lời mời hợp đôi · {tenQH}</p>
-        <h1 className="mt-3 text-4xl sm:text-5xl"><span className="text-gold">{tenMoi}</span> mời bạn xem hai người</h1>
+        <p className="eyebrow">{en ? `Compatibility invite · ${tenQH}` : `Lời mời hợp đôi · ${tenQH}`}</p>
+        <h1 className="mt-3 text-4xl sm:text-5xl">
+          {en ? <><span className="text-gold">{tenMoi}</span> invited you to compare numbers</> : <><span className="text-gold">{tenMoi}</span> mời bạn xem hai người</>}
+        </h1>
         <div className="ktt-san glass mx-auto mt-6 grid size-28 place-items-center rounded-full border-gold/50 shadow-glow">
           <span className="chu-sao font-serif text-6xl font-semibold" data-testid="so-nguoi-moi">{soMoi}</span>
         </div>
-        <p className="mt-3 text-sm text-fg-muted">Số đường đời của {tenMoi}{tuKhoa ? ` — ${tuKhoa}` : ""}</p>
-        <QuaNguoiNhan className="mt-4" />
+        <p className="mt-3 text-sm text-fg-muted">
+          {en ? `${tenMoi}'s Life Path number${tuKhoa ? ` — ${tuKhoa}` : ""}` : `Số đường đời của ${tenMoi}${tuKhoa ? ` — ${tuKhoa}` : ""}`}
+        </p>
+        {!en && <QuaNguoiNhan className="mt-4" />}
       </header>
 
       {hoSo === undefined && <KhungTai />}
 
       {hoSo === null && (
         <Card className="mx-auto max-w-lg">
-          <p className="font-serif text-xl">Con số của bạn là gì?</p>
-          <p className="mb-5 mt-1 text-sm text-fg-muted">Nhập tên và ngày sinh để mở góc nhìn 2 chiều với {tenMoi} — và bài đọc riêng của bạn.</p>
-          <NhapHoSo nutGui="Mở kết quả hai người" onXong={() => { /* useHoSo cập nhật → tự tính */ }} />
+          <p className="font-serif text-xl">{en ? "What is your number?" : "Con số của bạn là gì?"}</p>
+          <p className="mb-5 mt-1 text-sm text-fg-muted">
+            {en
+              ? `Enter your name and birth date to unlock the two-way view with ${tenMoi} — plus your own numerology reading.`
+              : `Nhập tên và ngày sinh để mở góc nhìn 2 chiều với ${tenMoi} — và bài đọc riêng của bạn.`}
+          </p>
+          <NhapHoSo nutGui={en ? "Open two-way reading" : "Mở kết quả hai người"} onXong={() => { /* useHoSo cập nhật → tự tính */ }} />
         </Card>
       )}
 
       {hoSo && (
-        <div className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2" role="group" aria-label="Chọn mối quan hệ">
+        <div className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2" role="group" aria-label={en ? "Select relationship role" : "Chọn mối quan hệ"}>
           {QUAN_HE.map((q) => (
             <button key={q.ma} type="button" onClick={() => setQuanHe(q.ma)} aria-pressed={quanHe === q.ma}
               data-testid={`loi-moi-qh-${q.ma}`}
               className={cn("rounded-full border px-3.5 py-1 text-xs font-medium transition-colors",
                 quanHe === q.ma ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg")}>
-              {q.ten}
+              {en ? q.en : q.ten}
             </button>
           ))}
         </div>
@@ -112,21 +129,21 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
           {/* Mở khoá góc nhìn phối hợp 2 chiều khi người được mời nhập hồ sơ */}
           <Card className="the-tot mx-auto max-w-3xl" data-testid="mo-khoa-hai-chieu">
             <p className="eyebrow flex items-center gap-1.5 !text-[rgb(var(--tot-chu))]">
-              <Sparkles className="size-3.5" aria-hidden /> Đã mở góc nhìn phối hợp 2 chiều
+              <Sparkles className="size-3.5" aria-hidden /> {en ? "Two-way view unlocked" : "Đã mở góc nhìn phối hợp 2 chiều"}
             </p>
             <h2 className="mt-1 font-serif text-xl text-fg">
-              Gợi ý thực tế cho {tenMoi} &amp; {tenGoi(hoSo)} ({tenQH})
+              {en ? `Practical notes for ${tenMoi} & ${tenGoi(hoSo)} (${tenQH})` : `Gợi ý thực tế cho ${tenMoi} & ${tenGoi(hoSo)} (${tenQH})`}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {capChinh?.cung_lam && (
                 <div className="glass-read rounded-xl p-3.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gold">Việc nên làm cùng nhau</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gold">{en ? "Try doing together" : "Việc nên làm cùng nhau"}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg">{capChinh.cung_lam}</p>
                 </div>
               )}
               {kq.quan_he?.cau_hoi_chung && (
                 <div className="glass-read rounded-xl p-3.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-moon">Câu hỏi mở lời cho hai người</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-moon">{en ? "Conversation starter" : "Câu hỏi mở lời cho hai người"}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg">{kq.quan_he.cau_hoi_chung}</p>
                 </div>
               )}
@@ -137,42 +154,62 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
 
           {(quanHe === "dong_nghiep" || quanHe === "sep") && (
             <div className="mx-auto max-w-3xl space-y-3">
-              <Card className="flex flex-col justify-between gap-3 border-gold/40 sm:flex-row sm:items-center">
-                <div>
-                  <p className="eyebrow text-gold">Phối hợp cả đội ngũ</p>
-                  <p className="mt-1 font-serif text-lg text-fg">Làm chung nhóm 2–8 người? Xem Bản đồ Đội ngũ</p>
-                  <p className="mt-1 text-sm text-fg-muted">Cân bằng 5 hành, sở trường từng cộng sự và gợi ý ghép cặp dự án — không lưu ngày sinh.</p>
-                </div>
-                <Button asChild size="sm" className="shrink-0 self-start sm:self-center">
-                  <Link href="/quan-ly-nhan-su">Mở Bản đồ Đội ngũ</Link>
-                </Button>
-              </Card>
+              {!en && (
+                <Card className="flex flex-col justify-between gap-3 border-gold/40 sm:flex-row sm:items-center">
+                  <div>
+                    <p className="eyebrow text-gold">Phối hợp cả đội ngũ</p>
+                    <p className="mt-1 font-serif text-lg text-fg">Làm chung nhóm 2–8 người? Xem Bản đồ Đội ngũ</p>
+                    <p className="mt-1 text-sm text-fg-muted">Cân bằng 5 hành, sở trường từng cộng sự và gợi ý ghép cặp dự án — không lưu ngày sinh.</p>
+                  </div>
+                  <Button asChild size="sm" className="shrink-0 self-start sm:self-center">
+                    <Link href="/quan-ly-nhan-su">Mở Bản đồ Đội ngũ</Link>
+                  </Button>
+                </Card>
+              )}
               <p className="rounded-xl border border-line/70 bg-surface/40 px-4 py-3 text-xs leading-relaxed text-fg-muted">
-                <b className="text-fg">Lưu ý ranh giới ứng dụng:</b> Nội dung đối chiếu trong môi trường công việc chỉ dùng để tham khảo giao tiếp và văn hóa phối hợp — không dùng làm tiêu chí sàng lọc tuyển dụng hay đánh giá nhân sự.
+                {en
+                  ? <><b className="text-fg">Scope note:</b> Workplace compatibility is strictly for reflection on communication and collaboration styles — never for hiring screens or performance evaluations.</>
+                  : <><b className="text-fg">Lưu ý ranh giới ứng dụng:</b> Nội dung đối chiếu trong môi trường công việc chỉ dùng để tham khảo giao tiếp và văn hóa phối hợp — không dùng làm tiêu chí sàng lọc tuyển dụng hay đánh giá nhân sự.</>}
               </p>
             </div>
           )}
 
-          <div className="mx-auto max-w-3xl"><MocDocXong moDun="hopdoi" them={{ kind: "loi_moi" }} /><GopY moDun="hopdoi" cauHoi="Phần so hai người có giúp bạn hiểu mối quan hệ này hơn?" /></div>
+          <div className="mx-auto max-w-3xl">
+            <MocDocXong moDun="hopdoi" them={{ kind: "loi_moi" }} />
+            <GopY moDun="hopdoi" cauHoi={en ? "Did this comparison help you understand the relationship better?" : "Phần so hai người có giúp bạn hiểu mối quan hệ này hơn?"} />
+          </div>
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <Card className="flex flex-col justify-between">
               <div>
-                <p className="font-serif text-lg">Bài đọc riêng của bạn</p>
-                <p className="mt-1 text-sm text-fg-muted">Bốn con số cốt lõi: ý nghĩa, thẻ kiểm chứng, cách tính.</p>
+                <p className="font-serif text-lg">{en ? "Your own reading" : "Bài đọc riêng của bạn"}</p>
+                <p className="mt-1 text-sm text-fg-muted">{en ? "Your four core numbers: meaning, reflection checklist, and step-by-step math." : "Bốn con số cốt lõi: ý nghĩa, thẻ kiểm chứng, cách tính."}</p>
               </div>
-              <Button asChild className="mt-4"><Link href="/ban-than">Mở hồ sơ của tôi <ArrowRight aria-hidden /></Link></Button>
+              <Button asChild className="mt-4">
+                <Link href={en ? "/en/numerology" : "/ban-than"}>{en ? "Open my numerology" : "Mở hồ sơ của tôi"} <ArrowRight aria-hidden /></Link>
+              </Button>
             </Card>
             {/* HN-2: khép vòng — người mời mở link của bạn là thấy cùng kết quả hai người (giữ nguyên quan_he). */}
             <Card className="border-gold/40" data-testid="gui-lai-loi-moi">
-              <p className="font-serif text-lg">Gửi kết quả lại cho {tenMoi}</p>
-              <p className="mb-4 mt-1 text-sm text-fg-muted">{tenMoi} chưa thấy kết quả hai người. Gửi link của bạn để {tenMoi} mở ra là thấy đúng vai {tenQH.toLowerCase()} — cũng dùng để mời thêm bạn thân, người yêu, đồng nghiệp.</p>
-              <NutChiaSe loai="invite" hoSo={hoSo} duongDan={(m) => quanHe === "nguoi_yeu" ? `/hop-doi/${m}` : `/hop-doi/${m}?qh=${quanHe}`} nutTao={`Tạo link gửi ${tenMoi}`}
-                loiNhan={`${tenGoi(hoSo)} đã xem hợp đôi (${tenQH}) với bạn — mở link để thấy kết quả hai người.`} />
+              <p className="font-serif text-lg">{en ? `Send results back to ${tenMoi}` : `Gửi kết quả lại cho ${tenMoi}`}</p>
+              <p className="mb-4 mt-1 text-sm text-fg-muted">
+                {en
+                  ? `${tenMoi} hasn't seen your side yet. Send your link so ${tenMoi} opens the exact ${tenQH.toLowerCase()} view — or invite anyone else.`
+                  : `${tenMoi} chưa thấy kết quả hai người. Gửi link của bạn để ${tenMoi} mở ra là thấy đúng vai ${tenQH.toLowerCase()} — cũng dùng để mời thêm bạn thân, người yêu, đồng nghiệp.`}
+              </p>
+              <NutChiaSe loai="invite" hoSo={hoSo} duongDan={linkMoi} nutTao={en ? `Create link for ${tenMoi}` : `Tạo link gửi ${tenMoi}`}
+                loiNhan={en
+                  ? `${tenGoi(hoSo)} compared numerology (${tenQH}) with you — open the link to see both sides.`
+                  : `${tenGoi(hoSo)} đã xem hợp đôi (${tenQH}) với bạn — mở link để thấy kết quả hai người.`} />
             </Card>
           </div>
         </>
       )}
-      <p className="flex items-center justify-center gap-1.5 text-xs text-fg-faint"><Lock className="size-3.5" aria-hidden /> {tenMoi} không thấy ngày sinh của bạn; bạn cũng không thấy ngày sinh của {tenMoi}.</p>
+      <p className="flex items-center justify-center gap-1.5 text-xs text-fg-faint">
+        <Lock className="size-3.5" aria-hidden />{" "}
+        {en
+          ? `${tenMoi} never sees your birth date, and you never see ${tenMoi}'s.`
+          : `${tenMoi} không thấy ngày sinh của bạn; bạn cũng không thấy ngày sinh của ${tenMoi}.`}
+      </p>
     </div>
   );
 }

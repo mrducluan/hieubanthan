@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Ban, Handshake, HeartHandshake, MessagesSquare, Moon, Sparkles, Target, Zap } from "lucide-react";
 import { EASE } from "@/lib/chuyen-dong";
 import { cn } from "@/lib/utils";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 export interface VaiT {
   so: number; vai_cua_ban: string;
@@ -28,7 +29,8 @@ export interface KetQuaHopDoiT {
   nguon: { nguon?: string | null; trang_thai?: string | null };
 }
 
-const TEN_VAI: Record<string, string> = { nguoi_yeu: "người yêu", ban_be: "bạn", dong_nghiep: "người cùng làm việc", sep: "sếp", gia_dinh: "người thân" };
+const TEN_VAI_VI: Record<string, string> = { nguoi_yeu: "người yêu", ban_be: "bạn", dong_nghiep: "người cùng làm việc", sep: "sếp", gia_dinh: "người thân" };
+const TEN_VAI_EN: Record<string, string> = { nguoi_yeu: "partner", ban_be: "friend", dong_nghiep: "coworker", sep: "manager", gia_dinh: "family member" };
 
 function Cau({ so, ten, tuKhoa, tre }: { so: number; ten: string; tuKhoa: string | null; tre: number }) {
   const giam = useReducedMotion();
@@ -49,14 +51,15 @@ function Cau({ so, ten, tuKhoa, tre }: { so: number; ten: string; tuKhoa: string
 export const vaiTrung = (a: VaiT, b: VaiT) =>
   a.so === b.so && a.vai === b.vai && a.can === b.can && a.tranh === b.tranh && a.cach_noi === b.cach_noi;
 
-function TheVai({ v, tieuDe, tre, phu }: { v: VaiT; tieuDe: string; tre: number; phu?: string }) {
+function TheVai({ v, tieuDe, tre, phu, en }: { v: VaiT; tieuDe: string; tre: number; phu?: string; en: boolean }) {
   const giam = useReducedMotion();
   const dong = [
-    { Icon: Sparkles, nhan: "Thường thể hiện", noi: v.vai, mau: "text-gold" },
-    { Icon: Target, nhan: "Cần", noi: v.can, mau: "text-[rgb(var(--tot-chu))]" },
-    { Icon: Ban, nhan: "Nên tránh", noi: v.tranh, mau: "text-[rgb(var(--chuy-chu))]" },
-    { Icon: MessagesSquare, nhan: "Cách nói chuyện hợp", noi: v.cach_noi, mau: "text-moon" },
+    { Icon: Sparkles, nhan: en ? "Tends to show up as" : "Thường thể hiện", noi: v.vai, mau: "text-gold" },
+    { Icon: Target, nhan: en ? "Needs" : "Cần", noi: v.can, mau: "text-[rgb(var(--tot-chu))]" },
+    { Icon: Ban, nhan: en ? "Watch out for" : "Nên tránh", noi: v.tranh, mau: "text-[rgb(var(--chuy-chu))]" },
+    { Icon: MessagesSquare, nhan: en ? "How to talk with them" : "Cách nói chuyện hợp", noi: v.cach_noi, mau: "text-moon" },
   ].filter((d) => d.noi);
+  const vaiTen = en ? (TEN_VAI_EN[v.vai_cua_ban] ?? v.vai_cua_ban) : (TEN_VAI_VI[v.vai_cua_ban] ?? v.vai_cua_ban);
   return (
     <motion.article className="glass rounded-2xl p-5" data-testid="the-vai"
       {...(giam ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: tre, duration: 0.5, ease: EASE } })}>
@@ -64,7 +67,9 @@ function TheVai({ v, tieuDe, tre, phu }: { v: VaiT; tieuDe: string; tre: number;
         <span className="grid size-10 place-items-center rounded-full border border-gold/50 font-serif text-xl text-gold">{v.so}</span>
         <div>
           <h3 className="text-lg leading-tight">{tieuDe}</h3>
-          <p className="text-xs text-fg-faint">{phu ?? `trong vai ${TEN_VAI[v.vai_cua_ban] ?? v.vai_cua_ban} · số Đường đời ${v.so}`}</p>
+          <p className="text-xs text-fg-faint">
+            {phu ?? (en ? `as a ${vaiTen} · Life Path ${v.so}` : `trong vai ${vaiTen} · số Đường đời ${v.so}`)}
+          </p>
         </div>
       </header>
       <dl className="mt-4 space-y-3 text-[0.95rem]">
@@ -79,7 +84,7 @@ function TheVai({ v, tieuDe, tre, phu }: { v: VaiT; tieuDe: string; tre: number;
   );
 }
 
-function NhipNam({ nn, tenA, tenB }: { nn: NonNullable<KetQuaHopDoiT["nhip_nam"]>; tenA: string; tenB: string }) {
+function NhipNam({ nn, tenA, tenB, en }: { nn: NonNullable<KetQuaHopDoiT["nhip_nam"]>; tenA: string; tenB: string; en: boolean }) {
   const o = (ten: string, x: { so: number; chu_de: string | null; y_nghia: string | null }) => (
     <div className="flex flex-1 flex-col items-center text-center">
       <div className="grid size-16 place-items-center rounded-full border border-moon/50 bg-moon/10 font-serif text-3xl text-moon">{x.so}</div>
@@ -90,8 +95,8 @@ function NhipNam({ nn, tenA, tenB }: { nn: NonNullable<KetQuaHopDoiT["nhip_nam"]
   );
   return (
     <section className="glass rounded-2xl p-5" aria-labelledby="nhip-nam" data-testid="nhip-nam">
-      <p className="eyebrow flex items-center gap-1.5 text-moon"><Moon className="size-3.5" aria-hidden /> Nhịp năm {nn.nam}</p>
-      <h3 id="nhip-nam" className="mt-1 text-xl">Hai người đang ở năm cá nhân nào</h3>
+      <p className="eyebrow flex items-center gap-1.5 text-moon"><Moon className="size-3.5" aria-hidden /> {en ? `${nn.nam} rhythm` : `Nhịp năm ${nn.nam}`}</p>
+      <h3 id="nhip-nam" className="mt-1 text-xl">{en ? "Which Personal Year each of you is in" : "Hai người đang ở năm cá nhân nào"}</h3>
       <div className="mt-4 flex items-start gap-4">{o(tenA, nn.a)}<div className="mt-8 h-px w-10 shrink-0 bg-moon/40" aria-hidden />{o(tenB, nn.b)}</div>
       <p className="mt-4 text-center text-xs text-fg-faint">{nn.cach_doc}</p>
     </section>
@@ -102,6 +107,8 @@ function NhipNam({ nn, tenA, tenB }: { nn: NonNullable<KetQuaHopDoiT["nhip_nam"]
 // Không có điểm số hợp/khắc.
 export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: string; tenB: string }) {
   const giam = useReducedMotion();
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   return (
     <div className="space-y-8" data-testid="ket-qua-hop-doi">
       {kq.quan_he && (
@@ -122,19 +129,21 @@ export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: stri
       <p className="mx-auto max-w-xl text-center text-sm text-fg-muted">{kq.cach_doc}</p>
 
       {kq.trong_vai && vaiTrung(kq.trong_vai.a, kq.trong_vai.b) && (
-        <section aria-label="Hai người cùng số" className="mx-auto max-w-2xl">
-          <TheVai v={kq.trong_vai.a} tieuDe={`Hai người cùng số ${kq.trong_vai.a.so}`} tre={0.1}
-            phu={`Cả ${tenA} và ${tenB} cùng số Đường đời ${kq.trong_vai.a.so} — điều dưới đây đúng với cả hai.`} />
+        <section aria-label={en ? "Both share the same number" : "Hai người cùng số"} className="mx-auto max-w-2xl">
+          <TheVai v={kq.trong_vai.a} en={en} tieuDe={en ? `Both share Life Path ${kq.trong_vai.a.so}` : `Hai người cùng số ${kq.trong_vai.a.so}`} tre={0.1}
+            phu={en
+              ? `Both ${tenA} and ${tenB} share Life Path ${kq.trong_vai.a.so} — these notes apply to both of you.`
+              : `Cả ${tenA} và ${tenB} cùng số Đường đời ${kq.trong_vai.a.so} — điều dưới đây đúng với cả hai.`} />
         </section>
       )}
       {kq.trong_vai && !vaiTrung(kq.trong_vai.a, kq.trong_vai.b) && (
-        <section aria-label="Mỗi người trong vai của mình" className="grid gap-4 md:grid-cols-2">
-          <TheVai v={kq.trong_vai.b} tieuDe={`Điều nên biết về ${tenB}`} tre={0.1} />
-          <TheVai v={kq.trong_vai.a} tieuDe={`Điều ${tenB} nên biết về ${tenA}`} tre={0.2} />
+        <section aria-label={en ? "Each person in this role" : "Mỗi người trong vai của mình"} className="grid gap-4 md:grid-cols-2">
+          <TheVai v={kq.trong_vai.b} en={en} tieuDe={en ? `What helps to know about ${tenB}` : `Điều nên biết về ${tenB}`} tre={0.1} />
+          <TheVai v={kq.trong_vai.a} en={en} tieuDe={en ? `What helps ${tenB} know about ${tenA}` : `Điều ${tenB} nên biết về ${tenA}`} tre={0.2} />
         </section>
       )}
 
-      {kq.nhip_nam && <NhipNam nn={kq.nhip_nam} tenA={tenA} tenB={tenB} />}
+      {kq.nhip_nam && <NhipNam nn={kq.nhip_nam} tenA={tenA} tenB={tenB} en={en} />}
 
       <div className="grid gap-4 md:grid-cols-2">
         {kq.cac_cap.map((c) => (
@@ -145,11 +154,11 @@ export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: stri
             </header>
             {c.nghia ? (
               <dl className="mt-4 space-y-2.5 text-[0.95rem]">
-                <div className="the-tot flex gap-3 rounded-xl border p-3"><dt><Sparkles className="mt-1 size-4 text-[rgb(var(--tot-chu))]" aria-label="Điểm hoà" /></dt><dd><b className="text-[rgb(var(--tot-chu))]">Điểm hoà.</b> {c.nghia.hoa}</dd></div>
-                <div className="the-chuy flex gap-3 rounded-xl border p-3"><dt><Zap className="mt-1 size-4 text-[rgb(var(--chuy-chu))]" aria-label="Điểm va" /></dt><dd><b className="text-[rgb(var(--chuy-chu))]">Điểm va.</b> {c.nghia.va}</dd></div>
-                <div className="glass-read flex gap-3 rounded-xl p-3"><dt><Handshake className="mt-1 size-4 text-gold" aria-label="Cùng làm" /></dt><dd><b className="text-gold">Cùng làm.</b> {c.nghia.cung_lam}</dd></div>
+                <div className="the-tot flex gap-3 rounded-xl border p-3"><dt><Sparkles className="mt-1 size-4 text-[rgb(var(--tot-chu))]" aria-label={en ? "Where you flow" : "Điểm hoà"} /></dt><dd><b className="text-[rgb(var(--tot-chu))]">{en ? "Where you flow." : "Điểm hoà."}</b> {c.nghia.hoa}</dd></div>
+                <div className="the-chuy flex gap-3 rounded-xl border p-3"><dt><Zap className="mt-1 size-4 text-[rgb(var(--chuy-chu))]" aria-label={en ? "Where you rub" : "Điểm va"} /></dt><dd><b className="text-[rgb(var(--chuy-chu))]">{en ? "Where you rub." : "Điểm va."}</b> {c.nghia.va}</dd></div>
+                <div className="glass-read flex gap-3 rounded-xl p-3"><dt><Handshake className="mt-1 size-4 text-gold" aria-label={en ? "Try together" : "Cùng làm"} /></dt><dd><b className="text-gold">{en ? "Try together." : "Cùng làm."}</b> {c.nghia.cung_lam}</dd></div>
               </dl>
-            ) : <p className="mt-3 text-sm text-fg-faint">Kho tri thức chưa có nghĩa cho cặp {c.cap}.</p>}
+            ) : <p className="mt-3 text-sm text-fg-faint">{en ? `No knowledge-base entry yet for pair ${c.cap}.` : `Kho tri thức chưa có nghĩa cho cặp ${c.cap}.`}</p>}
           </article>
         ))}
       </div>
@@ -161,7 +170,7 @@ export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: stri
       )}
       {kq.nguon.nguon && (
         <p className="text-center text-xs text-fg-faint">
-          Nguồn: {kq.nguon.nguon}
+          {en ? "Source: " : "Nguồn: "}{kq.nguon.nguon}
         </p>
       )}
     </div>

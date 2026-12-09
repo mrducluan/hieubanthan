@@ -4,7 +4,7 @@ import type { CauSachXua } from "@/components/huyen-hoc/SachXuaNoi";
 
 import { duongTheoLuot, ganNgonNgu } from "@/lib/engine-ngon-ngu";
 import type { TenHien } from "@/lib/ten-hien";
-import { banAnhRewrite, banVietCuaTrang, tachDuong } from "@/lib/duong-en";
+import { banAnhRewrite, banViet, banVietCuaTrang, tachDuong } from "@/lib/duong-en";
 import { unstable_noStore as noStore } from "next/cache";
 import type { MinhHoaDuLieu } from "@/components/minh-hoa/MinhHoa";
 import type { KieuMang } from "@/components/minh-hoa/TrangTri";
@@ -232,7 +232,8 @@ export async function slugViCua(loai: LoaiTrang, slugEn: string): Promise<string
  *  không đi qua 308. Trang khác: không gọi engine. */
 export async function banVietTrangEn(duongEn: string): Promise<string> {
   const vi = banVietCuaTrang(duongEn);
-  const [p] = tachDuong(vi);
+  const rawVi = banViet(duongEn) ?? vi;
+  const [p] = tachDuong(rawVi);
   const cd = Object.values(CHU_DE).find((c) => p.startsWith(`${c.duong}/`) && banAnhRewrite(c.duong));
   const slugEn = cd ? p.slice(cd.duong.length + 1) : "";
   if (!cd || !slugEn || slugEn.includes("/")) return vi;

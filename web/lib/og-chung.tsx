@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { duongQr, maHoaQr } from "@/lib/qr";
-import { TEN_MIEN } from "@/lib/the-chia-se";
+import { GOC_QR, TEN_MIEN } from "@/lib/the-chia-se";
 
 export const MAU = {
   nen: "#0a0a17", nen2: "#14142e", chu: "#ecebf7", mo: "#8a88ac", mo2: "#b3b1cf",
@@ -18,6 +18,7 @@ export const CO_ANH: Record<KhungAnh, { width: number; height: number }> = {
   doc: { width: 1080, height: 1350 },
 };
 export const khungTuThamSo = (v: string | null): KhungAnh => (v === "doc" ? "doc" : "ngang");
+export const langTuThamSo = (v: string | null): "vi" | "en" => (v && v.toLowerCase().startsWith("en") ? "en" : "vi");
 
 async function font(ten: string): Promise<ArrayBuffer | null> {
   try {
@@ -62,20 +63,24 @@ export function KhoiQr({ url, canh, toi = MAU.nen, nen = MAU.giay }: { url: stri
   );
 }
 
-/** Cụm QR + tên miền + lời mời quét. `doc`: chữ dưới mã; mặc định: chữ bên trái mã. */
-export function ChanQr({ url, canh, loiMoi, doc = false, mauChu = MAU.chu, mauMo = MAU.mo2 }: {
-  url: string; canh: number; loiMoi: string; doc?: boolean; mauChu?: string; mauMo?: string;
+/** Cụm QR + tên miền + lời mời quét. `doc`: chữ dưới mã; mặc định: chữ bên trái mã.
+ *  EN-ALL GĐ 9: `lang === "en"` hiển thị thương hiệu "Hieuban · hieuban.com" và đảm bảo URL gốc trỏ về `/en`. */
+export function ChanQr({ url, canh, loiMoi, doc = false, mauChu = MAU.chu, mauMo = MAU.mo2, lang = "vi" }: {
+  url: string; canh: number; loiMoi: string; doc?: boolean; mauChu?: string; mauMo?: string; lang?: "vi" | "en";
 }) {
+  const en = lang === "en";
+  const urlDich = en && (url === GOC_QR || url === `${GOC_QR}/`) ? `${GOC_QR}/en` : url;
+  const nhanThuongHieu = en ? `Hieuban · ${TEN_MIEN}` : TEN_MIEN;
   const chu = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: doc ? "center" : "flex-end", marginRight: doc ? 0 : 18, marginTop: doc ? 12 : 0 }}>
-      <div style={{ display: "flex", fontSize: Math.round(canh * 0.17), color: mauChu, letterSpacing: 1 }}>{TEN_MIEN}</div>
+      <div style={{ display: "flex", fontSize: Math.round(canh * (en ? 0.145 : 0.17)), color: mauChu, letterSpacing: 1 }}>{nhanThuongHieu}</div>
       <div style={{ display: "flex", fontSize: Math.round(canh * 0.105), color: mauMo, marginTop: 4 }}>{loiMoi}</div>
     </div>
   );
   return (
     <div style={{ display: "flex", flexDirection: doc ? "column" : "row", alignItems: "center" }}>
       {!doc && chu}
-      <KhoiQr url={url} canh={canh} />
+      <KhoiQr url={urlDich} canh={canh} />
       {doc && chu}
     </div>
   );

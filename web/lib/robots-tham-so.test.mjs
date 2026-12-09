@@ -7,7 +7,7 @@ import { dongChanThamSo, THAM_SO_CHAN, THAM_SO_CHAN_MOI_TRANG, THAM_SO_GIU } fro
 
 const GOC = new URL("..", import.meta.url).pathname;
 // Đường dẫn đã chặn cả trang trong robots.ts (CHAN) hoặc không phải trang HTML — không cần phân loại tham số.
-const BO_QUA = /^\/(api|og|the|md|_next|v1|khung|dang-nhap|tai-khoan|quan-tri|auth|chia-se|qua|li-xi)(\/|$)|^\/(nap-sao|ban-than)\//;
+const BO_QUA = /^\/(api|og|the|md|_next|v1|khung|dang-nhap|tai-khoan|quan-tri|auth|chia-se|qua|li-xi)(\/|$)|^\/(nap-sao|ban-than)\/|^\/en\/(sign-in|account)(\/|$)/;
 
 function* tep(d) {
   for (const t of readdirSync(d)) {

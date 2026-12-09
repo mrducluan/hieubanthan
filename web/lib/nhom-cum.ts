@@ -37,6 +37,19 @@ const QUAI: Record<string, string> = {
 };
 const THUAN: Record<string, string> = { can: "thien", khon: "dia", chan: "loi", ton: "phong", kham: "thuy", ly: "hoa", doai: "trach" };
 const QUE = /^Quẻ \d+ (\S+) (\S+)/;
+const QUAI_EN: Record<string, string> = {
+  thien: "Qian · Heaven", dia: "Kun · Earth", loi: "Zhen · Thunder", phong: "Xun · Wind",
+  thuy: "Kan · Water", hoa: "Li · Fire", son: "Gen · Mountain", trach: "Dui · Lake",
+};
+const TUONG_EN_MA: Record<string, string> = {
+  heaven: "thien", earth: "dia", thunder: "loi", wind: "phong",
+  water: "thuy", fire: "hoa", mountain: "son", lake: "trach",
+};
+const QUE_EN = /,\s*(Heaven|Earth|Thunder|Wind|Water|Fire|Mountain|Lake)\s+(?:over|doubled)\b/i;
+function quaiTrenEn(tieuDe: string): string | null {
+  const m = tieuDe.match(QUE_EN);
+  return m ? (TUONG_EN_MA[m[1]!.toLowerCase()] ?? null) : null;
+}
 function quaiTren(tieuDe: string): string | null {
   const m = tieuDe.match(QUE);
   if (!m) return null;
@@ -56,6 +69,8 @@ const LUAT: Record<string, Luat> = {
     en: { nhanNhom: "By transformation", viDu: "Hua Ji, Wealth Palace…", tieuDe: (t) => `${t} in the 12 palaces`, tach: tachSaoCungEn, loc: { nhan: "By palace", thuTu: THU_TU_CUNG_EN } },
     tach: (b) => { const m = b.tieu_de.match(SAO_CUNG); return m ? { nhom: cap(m[1]!), phu: [cap(m[2]!)] } : { nhom: null, phu: [] }; } },
   "kinh-dich": { nhanNhom: "Theo quái trên", tieuDe: (t) => `Quẻ có quái trên ${t.replace(" · ", " (")})`, viDu: "Càn, Thái, Vị Tế…", thuTuNhom: Object.keys(QUAI),
+    en: { nhanNhom: "By upper trigram", viDu: "Qian, Tai, Wei Ji…", tieuDe: (t) => `Hexagrams with upper trigram ${t.replace(" · ", " (")})`,
+      tach: (b) => { const q = quaiTrenEn(b.tieu_de); return { nhom: q ? [q, QUAI_EN[q]!] : null, phu: [] }; } },
     tach: (b) => { const q = quaiTren(b.tieu_de); return { nhom: q ? [q, QUAI[q]!] : null, phu: [] }; } },
   "menh-tuoi": { nhanNhom: "Theo thập niên", tieuDe: (t) => `Sinh năm ${t} mệnh gì`, viDu: "1990, Canh Ngọ, Lộ Bàng Thổ…",
     en: { nhanNhom: "By decade", viDu: "1990, Geng Wu, Roadside Earth…", tieuDe: (t) => `Element by birth year, born ${t}` },

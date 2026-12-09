@@ -78,8 +78,9 @@ export async function lichNgayChoNgay(iso: string): Promise<LichNgay | null> {
 export async function lichNgayCongKhai(nam: number): Promise<LichNgay | null> {
   if (nam < 1901 || nam > 2098) return null;
   try {
-    const r = await fetch(`${ENGINE_URL}/v1/lich/nam-ngay/${nam}`, {
-      headers: ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {},
+    const nn = await duongTheoLuot(`/v1/lich/nam-ngay/${nam}`);
+    const r = await fetch(`${ENGINE_URL}${nn.duong}`, {
+      headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...nn.dau },
       next: { revalidate: 60 * 60 * 24 * 7 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) return (await r.json()) as LichNgay;

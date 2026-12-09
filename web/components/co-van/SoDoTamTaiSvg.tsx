@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Compass, Sparkles, User } from "lucide-react";
 import type { Muc } from "@/components/luan-giai/kieu";
 import { cn } from "@/lib/utils";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 /** Phần của một trụ (đầu ra `/v1/co-van`) mà sơ đồ cần — kiểu đầy đủ nằm ở CongCoVanTamTai. */
 export interface TruSoDo {
@@ -19,13 +20,13 @@ export interface TruSoDo {
 }
 
 /** Nhãn ngắn trên đỉnh: mức chung nếu có; không thì nói đúng thế của hai lá số, không tự chọn bên. */
-export function nhanDinh(tru: TruSoDo): string {
+export function nhanDinh(tru: TruSoDo, en = false): string {
   if (tru.nhan_muc) return tru.nhan_muc;
   const a = tru.nhan_tung_mon?.tuvi, b = tru.nhan_tung_mon?.battu;
-  if (a && b) return a === b ? a : "Hai lá số nói khác nhau";
-  if (a) return `Tử vi · ${a}`;
-  if (b) return `Bát tự · ${b}`;
-  return "Không chấm mức";
+  if (a && b) return a === b ? a : (en ? "Two charts differ" : "Hai lá số nói khác nhau");
+  if (a) return en ? `Zi Wei · ${a}` : `Tử vi · ${a}`;
+  if (b) return en ? `BaZi · ${b}` : `Bát tự · ${b}`;
+  return en ? "Not rated" : "Không chấm mức";
 }
 
 interface CauHinhDinh {
@@ -124,6 +125,8 @@ export function SoDoTamTaiSvg({
   baTru: { nhan: TruSoDo; thien: TruSoDo; dia?: TruSoDo | null };
   onChonTru?: (ma: "nhan" | "thien" | "dia") => void;
 }) {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
   const [dangChonTru, setDangChonTru] = useState<"nhan" | "thien" | "dia">("thien");
   const dinhHien = DINH_TAM_TAI.filter((d) => Boolean(baTru[d.ma]));
 
@@ -139,34 +142,34 @@ export function SoDoTamTaiSvg({
   if (!truDangXem) return null;
   const cx = 260;
   const cy = 182;
-  const dongTen = tachTenMach(tenMach ?? "Tam Tài");
+  const dongTen = tachTenMach(tenMach ?? (en ? "Three Lenses" : "Tam Tài"));
 
   return (
     <section
       className="rounded-2xl border border-line/80 bg-surface/50 p-4 sm:p-5"
-      aria-label="Sơ đồ Tam Tài trực giao Thiên Nhân Địa"
+      aria-label={en ? "Three Lenses diagram: Timing, Person, Space" : "Sơ đồ Tam Tài trực giao Thiên Nhân Địa"}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-gold">
-            Tam Tài trực giao · Ba hệ quy chiếu độc lập
+            {en ? "Three Lenses · Independent reference frames" : "Tam Tài trực giao · Ba hệ quy chiếu độc lập"}
           </p>
           <p className="mt-0.5 text-xs text-fg-muted">
-            Chạm vào từng đỉnh Thiên · Nhân · Địa để đọc sâu căn cứ và việc nên làm (mỗi trục đọc riêng)
+            {en ? "Tap each vertex (Timing · Person · Space) to jump to its reasoning and action notes" : "Chạm vào từng đỉnh Thiên · Nhân · Địa để đọc sâu căn cứ và việc nên làm (mỗi trục đọc riêng)"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-fg-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[rgb(var(--tot))]" aria-hidden /> Thuận lợi
+            <span className="size-2 rounded-full bg-[rgb(var(--tot))]" aria-hidden /> {en ? "Favorable" : "Thuận lợi"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-gold" aria-hidden /> Cân bằng
+            <span className="size-2 rounded-full bg-gold" aria-hidden /> {en ? "Balanced" : "Cân bằng"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[rgb(var(--chuy))]" aria-hidden /> Cần lưu ý
+            <span className="size-2 rounded-full bg-[rgb(var(--chuy))]" aria-hidden /> {en ? "Needs care" : "Cần lưu ý"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full border border-dashed border-fg-faint" aria-hidden /> Chưa đủ dữ kiện
+            <span className="size-2 rounded-full border border-dashed border-fg-faint" aria-hidden /> {en ? "Needs more info" : "Chưa đủ dữ kiện"}
           </span>
         </div>
       </div>
@@ -177,7 +180,7 @@ export function SoDoTamTaiSvg({
           className="mx-auto h-auto w-full max-w-[520px] select-none"
           data-testid="so-do-tam-tai-svg"
           role="group"
-          aria-label={`Sơ đồ Tam Tài cho mạch ${tenMach ?? "quyết định"}`}
+          aria-label={en ? `Three Lenses diagram for ${tenMach ?? "decision"}` : `Sơ đồ Tam Tài cho mạch ${tenMach ?? "quyết định"}`}
         >
           <defs>
             <radialGradient id="tam-tai-hub-glow" cx="50%" cy="50%" r="50%">
@@ -280,7 +283,7 @@ export function SoDoTamTaiSvg({
               fontWeight="600"
               letterSpacing="0.06em"
             >
-              MẠCH XEM
+              {en ? "FOCUS" : "MẠCH XEM"}
             </text>
             {dongTen.map((dong, i, ds) => (
               <text
@@ -302,7 +305,7 @@ export function SoDoTamTaiSvg({
             const tru = baTru[dinh.ma]!;
             const sac = sacTheoMuc(tru.muc);
             const dangChon = dangChonTru === dinh.ma;
-            const nhanMuc = nhanDinh(tru);
+            const nhanMuc = nhanDinh(tru, en);
             const boxW = 168;
             const boxH = 66;
             const boxX = dinh.x - boxW / 2;
@@ -400,7 +403,7 @@ export function SoDoTamTaiSvg({
       </div>
 
       {/* Thanh chuyển nhanh & Ngăn chi tiết trụ đang chọn ngay dưới sơ đồ */}
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Chọn trụ Tam Tài để đọc chi tiết">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={en ? "Select a lens to read details" : "Chọn trụ Tam Tài để đọc chi tiết"}>
         {dinhHien.map((dinh) => {
           const tru = baTru[dinh.ma]!;
           const dangChon = dangChonTru === dinh.ma;
@@ -425,7 +428,7 @@ export function SoDoTamTaiSvg({
                 <Compass className="size-3.5" aria-hidden />
               )}
               <span>{tru.ten_tru}</span>
-              <span className="text-[11px] opacity-80">· {nhanDinh(tru)}</span>
+              <span className="text-[11px] opacity-80">· {nhanDinh(tru, en)}</span>
             </button>
           );
         })}

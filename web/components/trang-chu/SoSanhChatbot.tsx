@@ -1,9 +1,12 @@
+// Server component: reads server locale and localized route helpers directly instead of client hooks.
 import Link from "@/components/khung/Lien";
 import {
   ArrowRight, BookOpen, Calculator, CalendarDays, Check, ListChecks, ListOrdered, Lock, Minus, Scale, Sparkles, Split, X,
   type LucideIcon,
 } from "lucide-react";
 import { ChuNhan } from "@/components/cms/ChuNhan";
+import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
+import { duongTheo } from "@/lib/duong-en";
 import type { DocChu } from "@/lib/chu-trang";
 import type { CHU_TRANG_CHU } from "@/lib/chu/trang-chu";
 import { HienKhiThay } from "./HienKhiThay";
@@ -23,27 +26,30 @@ const HANG: { Icon: LucideIcon; muc: MucAi }[] = [
 const BUOC_A = ["2", "4", "1", "0", "1", "9", "8", "8"];
 const BUOC_B = ["24 → 6", "10 → 1", "1988 → 26 → 8"];
 
-function DauCo({ i }: { i: number }) {
+function DauCo({ i, en }: { i: number; en: boolean }) {
   return (
     <span className="dau-nay mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-jade/15 text-jade ring-1 ring-jade/40" style={{ "--i": i } as React.CSSProperties}>
-      <Check className="size-3.5" strokeWidth={3} aria-label="Có" />
+      <Check className="size-3.5" strokeWidth={3} aria-label={en ? "Yes" : "Có"} />
     </span>
   );
 }
 
-function DauAi({ muc }: { muc: MucAi }) {
+function DauAi({ muc, en }: { muc: MucAi; en: boolean }) {
   return muc === "khong" ? (
     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-cinnabar/10 text-cinnabar/80 ring-1 ring-cinnabar/30">
-      <X className="size-3.5" strokeWidth={3} aria-label="Không" />
+      <X className="size-3.5" strokeWidth={3} aria-label={en ? "No" : "Không"} />
     </span>
   ) : (
     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-fg-faint/10 text-fg-faint ring-1 ring-fg-faint/30">
-      <Minus className="size-3.5" strokeWidth={3} aria-label="Tuỳ lúc" />
+      <Minus className="size-3.5" strokeWidth={3} aria-label={en ? "Sometimes" : "Tuỳ lúc"} />
     </span>
   );
 }
 
-export function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
+export async function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
+  const { ngonNgu } = await ngonNguMayChu();
+  const en = ngonNgu === "en";
+  const d = (p: string) => duongTheo(ngonNgu, p);
   return (
     <HienKhiThay className="space-y-5" data-testid="so-sanh-chatbot">
       {/* Bằng chứng nhỏ trước bảng: cùng một ngày sinh, hai cách cộng đều đang được dùng, ra hai số khác hẳn. */}
@@ -74,7 +80,11 @@ export function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
 
       <div className="glass overflow-hidden rounded-3xl p-3 md:p-0">
         <table className="w-full border-separate border-spacing-0 text-left text-sm">
-          <caption className="sr-only">So sánh Hiểu Bản Thân với chatbot AI đa năng khi xem thần số học và huyền học</caption>
+          <caption className="sr-only">
+            {en
+              ? "Comparison between Hieuban and general-purpose AI chatbots for numerology and metaphysics readings"
+              : "So sánh Hiểu Bản Thân với chatbot AI đa năng khi xem thần số học và huyền học"}
+          </caption>
           <thead className="hidden md:table-header-group">
             <tr>
               <th scope="col" className="w-[20%] px-5 pb-4 pt-6 align-bottom"><span className="eyebrow !text-xs !text-fg-muted">{c("so_sanh.cot_tieu_chi")}</span></th>
@@ -101,11 +111,11 @@ export function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
                 </th>
                 <td className="block rounded-xl border border-gold/35 bg-gold/[0.07] p-3 md:table-cell md:rounded-none md:border-x md:border-b-0 md:border-t md:border-t-line/50 md:bg-gold/[0.09] md:px-5 md:py-4 md:align-top md:transition-colors md:group-hover:bg-gold/[0.14] md:group-last:border-b md:group-last:border-b-gold/40">
                   <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gold md:hidden">{c("so_sanh.cot_hbt")}</span>
-                  <span className="flex gap-2.5 text-fg"><DauCo i={i} />{c(`so_sanh.hang_${i + 1}_hbt`)}</span>
+                  <span className="flex gap-2.5 text-fg"><DauCo i={i} en={en} />{c(`so_sanh.hang_${i + 1}_hbt`)}</span>
                 </td>
                 <td className="mt-2 block rounded-xl border border-line/50 p-3 md:mt-0 md:table-cell md:rounded-none md:border-0 md:border-t md:border-line/50 md:px-5 md:py-4 md:align-top">
                   <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-fg-muted md:hidden">{c("so_sanh.cot_ai")}</span>
-                  <span className="flex gap-2.5 text-fg-muted"><DauAi muc={muc} />{c(`so_sanh.hang_${i + 1}_ai`)}</span>
+                  <span className="flex gap-2.5 text-fg-muted"><DauAi muc={muc} en={en} />{c(`so_sanh.hang_${i + 1}_ai`)}</span>
                 </td>
               </tr>
             ))}
@@ -117,7 +127,7 @@ export function SoSanhChatbot({ c }: { c: DocChu<typeof CHU_TRANG_CHU> }) {
         <p className="max-w-2xl text-sm text-fg-muted">
           {c("so_sanh.ket")}
         </p>
-        <Link href="/than-so" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-bg shadow-glow transition-transform hover:-translate-y-0.5">
+        <Link href={d("/than-so")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-bg shadow-glow transition-transform hover:-translate-y-0.5">
           {c("so_sanh.nut")} <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
