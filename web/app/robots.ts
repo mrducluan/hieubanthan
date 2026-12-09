@@ -6,8 +6,12 @@
 // Applebot-Extended tương tự (Applebot vẫn index cho Siri/Spotlight).
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
+import { dongChanThamSo } from "@/lib/robots-tham-so";
 
-const CHAN = ["/api/", "/md/", "/quan-tri", "/tai-khoan", "/dang-nhap", "/auth/", "/chia-se", "/hop-doi/", "/quan-ly-nhan-su/moi", "/the/", "/qua/", "/li-xi/", "/khung/"];
+const CHAN = ["/api/", "/md/", "/quan-tri", "/tai-khoan", "/dang-nhap", "/auth/", "/chia-se", "/hop-doi/", "/quan-ly-nhan-su/moi", "/the/", "/qua/", "/li-xi/", "/khung/",
+  // SEO-SR: biến thể có tham số chỉ là trạng thái giao diện (/co-van?cau=, /kinh-dich?cach=…) — một danh sách ở
+  // lib/robots-tham-so.ts (thay dòng "/co-van?" của đợt 1, vốn chặn cả ?tu= chia sẻ → mất ảnh xem trước trên X).
+  ...dongChanThamSo()];
 /** Mở lại cụm kiến thức nằm dưới đường dẫn bị chặn (QH-URL: cặp số dời về /hop-doi/cap-so, còn /hop-doi/{mã} là link mời).
  *  Google/Bing lấy luật khớp DÀI NHẤT → Allow này thắng Disallow "/hop-doi/". */
 const MO = ["/hop-doi/cap-so"];

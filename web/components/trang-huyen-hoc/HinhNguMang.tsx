@@ -25,7 +25,7 @@ const SAO: [number, number, number][] = [
   [300, 388, 1.2], [52, 140, 0.8], [360, 168, 0.8], [206, 12, 1], [16, 330, 0.9], [150, 52, 0.7], [250, 360, 0.7],
 ];
 
-export function HinhNguMang({ className }: { className?: string }) {
+export function HinhNguMang({ className, dung }: { className?: string; dung?: boolean }) {
   const cx = 200, cy = 200, r = 136;
   const nut = NUT.map((n, i) => {
     const g = -Math.PI / 2 + (2 * Math.PI * i) / NUT.length;
@@ -92,7 +92,7 @@ export function HinhNguMang({ className }: { className?: string }) {
                 <circle cx={x} cy={y} r={31} fill="url(#nm-nut)" strokeWidth={1.5}
                   className="stroke-jade/55 group-hover/nut:stroke-jade group-focus-visible/nut:stroke-jade" />
                 <circle cx={x} cy={y} r={36} fill="none" strokeWidth={2} className="stroke-transparent group-focus-visible/nut:stroke-jade" aria-hidden />
-                <svg x={x - 23} y={y - 16} width={46} height={32} viewBox="0 0 120 80" aria-hidden><HoaTietMang kieu={kieu} /></svg>
+                <svg x={x - 23} y={y - 16} width={46} height={32} viewBox="0 0 120 80" aria-hidden><HoaTietMang kieu={kieu} dung={dung} /></svg>
                 <text x={lx} y={ly + dy} textAnchor={anchor} className="fill-fg font-serif font-medium" fontSize={14.5} aria-hidden>{ten}</text>
               </g>
             </g>

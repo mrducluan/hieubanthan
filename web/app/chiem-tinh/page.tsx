@@ -10,7 +10,7 @@ import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { KhungChiemTinh } from "@/components/chiem-tinh/KhungChiemTinh";
 import { CumKienThucTru } from "@/components/kien-thuc/CumKienThucTru";
-import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu } from "@/lib/seo";
+import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu, ldCongCu } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
@@ -63,19 +63,7 @@ export default async function ChiemTinhPage() {
             isPartOf: { "@id": `${siteUrl()}/#website` },
             mainEntity: { "@id": `${urlDayDu(DUONG_EN)}#ung-dung` },
           },
-          {
-            "@type": "WebApplication",
-            "@id": `${urlDayDu(DUONG_EN)}#ung-dung`,
-            name: h1En,
-            url: urlDayDu(DUONG_EN),
-            description: t.mo_ta_seo,
-            applicationCategory: "LifestyleApplication",
-            operatingSystem: "Web",
-            inLanguage: "en",
-            isAccessibleForFree: true,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          },
+          ldCongCu({ duong: DUONG_EN, ten: h1En, moTa: t.mo_ta_seo, en: true }),
           ldDuongDanEn([{ ten: t.ten, duong: DUONG_EN }]),
           ldHoiDap(t.gioi_thieu.hoi_dap),
         )} />
@@ -136,21 +124,7 @@ export default async function ChiemTinhPage() {
       <JsonLd data={goiLd(
         { ...ldTrangWeb({ duong: DUONG, ten: h1, tomTat: MAC.moTa, about: ["Chiêm tinh", "Bản đồ sao", "Cung hoàng đạo"] }),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` } },
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu(DUONG)}#ung-dung`,
-          name: h1,
-          url: urlDayDu(DUONG),
-          description: MAC.moTa,
-          image: ldAnh(anhBai({ tieuDe: h1 }), h1),        // Image metadata (bản quyền ảnh) — cùng khối với primaryImageOfPage của WebPage
-          applicationCategory: "LifestyleApplication",
-          operatingSystem: "Web",
-          inLanguage: "vi-VN",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: DUONG, ten: h1, moTa: MAC.moTa, anh: ldAnh(anhBai({ tieuDe: h1 }), h1) }),
         ldDuongDan(dd), ldHoiDap(HOI_DAP),
       )} />
       <DuongDan ds={dd} className="mb-2" />

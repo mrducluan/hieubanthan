@@ -187,7 +187,7 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     const chuLs = (await ls.textContent()) ?? "";
     expect(chuLs).toContain("ZI WEI DOU SHU");
     // Chú giải chữ viết tắt độ sáng (chữ đầu pinyin, không trùng nhau) có ngay trên lá số bản Anh
-    expect(chuLs).toContain("M temple · W prosperous · D favorable · L beneficial");
+    expect(chuLs).toContain("M temple · W prosperous · D favourable · L beneficial");
     expect(chuLs).not.toMatch(/\((T|F|N|U)\)/);
     expect(chuLs).toMatch(/LIFE\d|LIFE ·/);
     expect(chuLs.replaceAll(TEN, "")).not.toMatch(VIET);

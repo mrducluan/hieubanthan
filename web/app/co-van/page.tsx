@@ -10,7 +10,7 @@ import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { KhungTrangCoVan } from "@/components/co-van/KhungTrangCoVan";
-import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu } from "@/lib/seo";
+import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, urlDayDu, ldCongCu } from "@/lib/seo";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 
 const DUONG = "/co-van";
@@ -48,21 +48,7 @@ export default async function CoVanPage() {
       <JsonLd data={goiLd(
         { ...ldTrangWeb({ duong: DUONG, ten: h1, tomTat: MAC.moTa, about: ["Quyết định", "Chọn thời điểm", "Kinh doanh"] }),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` } },
-        {
-          "@type": "WebApplication",
-          "@id": `${urlDayDu(DUONG)}#ung-dung`,
-          name: h1,
-          url: urlDayDu(DUONG),
-          description: MAC.moTa,
-          image: ldAnh(anhBai({ tieuDe: h1 }), h1),        // Image metadata: creator, creditText, copyrightNotice, license, acquireLicensePage
-          applicationCategory: "LifestyleApplication",
-          operatingSystem: "Web",
-          inLanguage: "vi-VN",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-          publisher: { "@id": `${siteUrl()}/#to-chuc` },
-          isPartOf: { "@id": `${siteUrl()}/#website` },
-        },
+        ldCongCu({ duong: DUONG, ten: h1, moTa: MAC.moTa, anh: ldAnh(anhBai({ tieuDe: h1 }), h1) }),
         ldDuongDan(dd), ldHoiDap(HOI_DAP),
       )} />
       <DuongDan ds={dd} className="mb-2" />
