@@ -361,7 +361,7 @@
   "nguyen_tac": "Set the structure by the month commander: if one of the hidden stems of the month branch is revealed on the year, month or hour stem, take the revealed stem (main qi first, then middle qi, then residual qi). If none is revealed, take the main qi. If the month branch is the Prosperity (Lu) or the Rob Wealth of the Day Master, do not build the structure on it; look at the other revealed stems to use. Whether a structure succeeds or fails also depends on its supporting elements and on punishments and clashes; the table below is only a starting point.",
   "cach": {
    "chinh_quan": {
-    "y": "The Officer presses on the Day Master with goodwill (opposite yin and yang): someone who fits order and values honor.",
+    "y": "The Direct Officer presses on the Day Master with goodwill (opposite yin and yang): someone who fits order and values honor.",
     "doi_thuong": "You do well with clear order and rules, and you value honor and keeping your word.",
     "hy": "Wealth producing the Officer, a Resource protecting the Officer; a clean Officer (one Officer, not mixed with Seven Killings).",
     "ky": "The Hurting Officer attacking the Officer, the Officer and Seven Killings mixed together, a punishment or clash on the month commander."
@@ -373,32 +373,32 @@
     "ky": "Wealth feeding Seven Killings while the Day Master is weak, Seven Killings left uncontrolled, Seven Killings mixed with the Officer."
    },
    "chinh_tai": {
-    "y": "Wealth is what the Day Master controls and holds: practical, good at managing.",
+    "y": "Direct Wealth is what the Day Master controls and holds: practical, good at managing.",
     "doi_thuong": "You are practical and good at keeping and managing what you earn.",
     "hy": "A strong Day Master to carry the Wealth; Eating God and Hurting Officer producing Wealth; the Officer protecting the Wealth from peers (Friend and Rob Wealth).",
     "ky": "Peers (Friend and Rob Wealth) taking the Wealth; plenty of Wealth but a weak Day Master."
    },
    "thien_tai": {
     "y": "Indirect Wealth is money from outside and opportunity: quick-witted, suited to trade.",
-    "doi_thuong": "You notice outside opportunities quickly and suit trading, deal-making and keeping resources moving.",
+    "doi_thuong": "You're quick to spot outside opportunities and suit trading, deal-making, and keeping resources moving.",
     "hy": "A strong Day Master; Eating God and Hurting Officer producing Wealth; an Officer to protect it.",
     "ky": "Peers (Friend and Rob Wealth) competing for it; a weak Day Master unable to carry the Wealth."
    },
    "chinh_an": {
-    "y": "The Resource produces the Day Master with goodwill: eager to learn, well protected, values solid foundations.",
+    "y": "The Direct Resource produces the Day Master with goodwill: eager to learn, well protected, values solid foundations.",
     "doi_thuong": "You love learning, value solid foundations and often have someone who supports and protects you.",
     "hy": "The Officer or Seven Killings producing the Resource; for a weak Day Master, using the Resource works well.",
     "ky": "Wealth breaking the Resource; too much Resource makes the Day Master lazy, with nowhere to grow."
    },
    "thien_an": {
     "y": "The Indirect Resource (Owl) produces the Day Master but off-center: independent thinking, original, expertise that is narrow but deep.",
-    "doi_thuong": "You think in your own way and suit going deep into one narrow speciality.",
+    "doi_thuong": "You think in your own way and suit going deep into one narrow specialty.",
     "hy": "Wealth controlling the Owl when it is too heavy; the Officer or Seven Killings producing the Resource.",
     "ky": "The Owl seizing the Eating God (meeting the Eating God with no Wealth to rescue it)."
    },
    "thuc_than": {
     "y": "The Eating God is the Day Master's energy flowing out gently: talented, knows how to enjoy life, good at creating value.",
-    "doi_thuong": "You have a gentle talent, know how to enjoy life and turn what you do into real value.",
+    "doi_thuong": "You have a gentle talent, know how to enjoy life, and are good at turning your work into real value.",
     "hy": "The Eating God producing Wealth; the Eating God controlling Seven Killings; a Day Master with enough energy.",
     "ky": "The Indirect Resource (Owl) seizing the Eating God; a very weak Day Master drained by the Eating God."
    },

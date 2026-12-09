@@ -365,7 +365,9 @@ def nguoi(pt: dict, cm: dict, ma: str) -> dict:
               L("lh.bt.tru_gio_con", "Trụ giờ là cung con cái")]
     else:
         g = v["nhom"]
-        cd = lh._hoa_dau(_chuoi("chan_dung_mau", {"dam": "dam", "vua": "ro", "mong": "mong", "vang": "vang"}[pt["muc_do"][g]]).format(goi=goi))
+        k = {"dam": "dam", "vua": "ro", "mong": "mong", "vang": "vang"}[pt["muc_do"][g]]
+        # Lời riêng theo vai khi có (vd "mỏng" với sếp không nói "tình cảm"), không thì lời chung.
+        cd = lh._hoa_dau((_chuoi("chan_dung_mau", f"{k}_{ma}") or _chuoi("chan_dung_mau", k)).format(goi=goi))
         muc = muc_nhom(pt, g)
         cau = _chuoi("tac_dong", g, _the(pt, g))
         (di if g == "Thực Thương" else ve).append(cau)

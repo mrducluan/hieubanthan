@@ -46,7 +46,7 @@ def _kiem_diem_3d(v: list[tuple[float, float, float]] | None) -> list[tuple[floa
     if v is None:
         return None
     if len(v) != chi_tay_do.SO_DIEM:
-        raise ValueError(f"diem_3d phải có đúng {chi_tay_do.SO_DIEM} điểm")
+        raise ValueError(f"Bàn tay cần đúng {chi_tay_do.SO_DIEM} điểm mốc")
     if any(not (math.isfinite(x) and math.isfinite(y) and math.isfinite(z)) for x, y, z in v):
         raise ValueError("toạ độ 3D phải là số hữu hạn")
     return v

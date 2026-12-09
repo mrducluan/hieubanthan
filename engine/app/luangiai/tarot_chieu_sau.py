@@ -70,9 +70,9 @@ def phan_tich_chieu_sau(ds_la: list[dict]) -> dict:
                 "chieu_nguoc_go_mo": m["chieu_nguoc_go_mo"],
                 "viec_nho_go_nut": m["viec_nho_go_nut"],
                 "cau_hoi_tu_soi": m["cau_hoi_tu_soi"],
-                "trich_waite_1910_nguoc": m["trich_waite_1910_nguoc"],
+                "trich_waite_1910_nguoc": tkb.trich_an_toan(m["trich_waite_1910_nguoc"]) or "",
                 "trich_mathers_1888_nguoc": m["trich_mathers_1888_nguoc"],
-                "can_cu": _can_cu_la(khung, m["trich_waite_1910_nguoc"], m["trich_mathers_1888_nguoc"]),
+                "can_cu": _can_cu_la(khung, tkb.trich_an_toan(m["trich_waite_1910_nguoc"]) or "", m["trich_mathers_1888_nguoc"]),
             })
             continue
         w_rev = _trich_waite_nguoc(card)
