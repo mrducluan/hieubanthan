@@ -97,6 +97,10 @@ test("/chiem-tinh: thẻ hành tinh có 'Đang nối với'; chọn cặp ở l�
   const cap = noi.getByRole("button").first();
   await cap.click();
   await expect(cap).toHaveAttribute("aria-pressed", "true");
+  // Chọn một dòng thì lời của đúng cặp ấy hiện ngay dưới (điểm sáng + nên để ý khi engine có lời riêng).
+  const loi = noi.getByTestId("ct-noi-voi-loi");
+  await expect(loi).toBeVisible();
+  expect((await loi.innerText()).length).toBeGreaterThan(20);
   // Chọn một dòng góc chiếu sát nhất (xa vòng) → nút nổi hiện, bấm thì vòng vào màn hình và nút ẩn.
   await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().scrollIntoViewIfNeeded();
   await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().click();
