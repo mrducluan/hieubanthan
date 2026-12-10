@@ -15,8 +15,8 @@ test("/chiem-tinh: lịch nhịp 6 mảng, ô tháng có lời riêng, dải n�
   const lich = page.getByTestId("ct-lich-nhip");
   await expect(lich).toBeVisible({ timeout: 30_000 });
   await lich.scrollIntoViewIfNeeded();
-  // 2 hàng hành tinh + 6 mảng (có Sức khoẻ & nếp sống)
-  await expect(lich.locator("tbody tr")).toHaveCount(8);
+  // 2 hàng hành tinh + 6 mảng (có Sức khoẻ & nếp sống); hàng "mốc chạm" nằm riêng, không tính
+  await expect(lich.locator('tbody tr:not([data-testid="ct-lich-moc-cham"])')).toHaveCount(8);
   await expect(lich).toContainText("Sức khoẻ & nếp sống");
   // Bấm lần lượt 12 ô của mảng Tiền bạc, gom lời từng ô: không được cùng một lời cho cả năm.
   const hang = lich.locator("tbody tr").nth(2);
