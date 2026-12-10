@@ -10,9 +10,7 @@ export function maChip(m: MucMb | null | undefined): string | undefined {
 
 /** Mức cung Tử vi (`cham_cung`) — cùng thang báo cáo đời sống. */
 export type MucCung = "thuan" | "can_bang" | "can_chu_dong";
-export const NHAN_MUC_CUNG: Record<MucCung, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_dong: "Cần lưu ý" };
 
-export const NHAN_MUC_MB: Record<MucMb, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_y: "Cần lưu ý" };
 
 export interface OSoDo {
   hang?: number;
@@ -129,10 +127,3 @@ export interface KetQuaCamNang {
   ngay_cach_chon?: string | null;
 }
 
-export const TEN_KHU: Record<string, string> = {
-  thu_ngan: "Quầy thu ngân",
-  giam_doc: "Chỗ ngồi của chủ",
-  cua_chinh: "Cửa chính",
-  phong_hop: "Bàn tiếp khách",
-  khu_tinh: "Giữ yên năm nay",
-};

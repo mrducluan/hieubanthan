@@ -7,23 +7,26 @@ import { useMemo, useState } from "react";
 import { DoorOpen, Navigation2 } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
-import { maChip, NHAN_MUC_MB, TEN_KHU, type KhuVuc, type MatPhu, type OSoDo } from "./kieu";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { chuCamNang } from "@/lib/chu/cam-nang";
+import { maChip, type KhuVuc, type MatPhu, type OSoDo } from "./kieu";
 
 const VONG = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"] as const;
 const VI_TRI: [number, number][] = [[0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0], [0, 0]];
-const TT: Record<string, string> = { vuong: "đang vượng", sinh: "đang lên", thoai: "đã lui", suy: "đã yếu", tu: "đã yếu" };
 /** Tỉ lệ sâu/ngang vẽ được mà ô vẫn đủ chỗ chữ; quá thì thu gọn và ghi rõ. */
 const TI_LE_MIN = 0.55;
 const TI_LE_MAX = 2.1;
 
-function nhoMet(x: number): string {
-  return `${String(Math.round(x * 10) / 10).replace(".", ",")} m`;
+function nhoMet(x: number, en = false): string {
+  const so = String(Math.round(x * 10) / 10);
+  return `${en ? so : so.replace(".", ",")} m`;
 }
 
 export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
   soDo: OSoDo[]; khuVuc: KhuVuc[]; ten: string;
   khung?: { rong: number; sau: number } | null; matPhu?: MatPhu | null;
 }) {
+  const { c, en } = chuCamNang(useNgonNgu().ngonNgu);
   const cua = soDo.find((o) => o.cua);
   const luoi = useMemo(() => {
     const g: (OSoDo | null)[] = Array(9).fill(null);
@@ -58,9 +61,9 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
     <div className="grid gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
       <figure className="w-full" data-testid="so-do-mat-bang">
         <div className="mb-2 flex items-center justify-between gap-2 text-sm text-fg-muted">
-          <span>Sơ đồ {ten} · nhìn từ trên xuống</span>
-          <span className="inline-flex shrink-0 items-center gap-1" title="Phía Bắc thật">
-            <Navigation2 className="size-4 text-gold" style={{ transform: `rotate(${gocBac}deg)` }} aria-hidden /> Bắc
+          <span>{c("sd.so_do", { ten })}</span>
+          <span className="inline-flex shrink-0 items-center gap-1" title={c("sd.bac_that")}>
+            <Navigation2 className="size-4 text-gold" style={{ transform: `rotate(${gocBac}deg)` }} aria-hidden /> {c("sd.bac")}
           </span>
         </div>
         <div className="flex items-stretch gap-1.5">
@@ -69,7 +72,7 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
             <div
               className="relative mx-auto grid grid-cols-3 grid-rows-3 gap-1.5 pb-4"
               style={khung ? { aspectRatio: `1 / ${tiLe}`, maxHeight: "34rem", width: tiLe > 1.25 ? `min(100%, ${34 / tiLe}rem)` : "100%", minWidth: "14rem" } : undefined}
-              role="group" aria-label={`Sơ đồ chín phía của ${ten}, cửa ở cạnh dưới`}
+              role="group" aria-label={c("sd.aria", { ten })}
               data-testid="so-do-luoi"
             >
               {luoi.map((x, i) => {
@@ -95,35 +98,35 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
                   >
                     <span className="text-sm font-medium text-fg">{x.phuong}</span>
                     <span className="text-xs text-fg-muted tabular-nums">
-                      {x.sao_huong != null ? `${x.sao_son} · ${x.sao_huong} · ${x.sao_nam}` : `sao năm ${x.sao_nam}`}
+                      {x.sao_huong != null ? `${x.sao_son} · ${x.sao_huong} · ${x.sao_nam}` : c("sd.sao_nam", { n: x.sao_nam })}
                     </span>
                     <span className="mt-auto space-y-0.5 pt-1">
-                      {x.khu.map((k) => <span key={k} className="block text-[13px] font-semibold leading-tight">{TEN_KHU[k] ?? k}</span>)}
-                      {x.thanh_mon && <span className="block text-[13px] leading-tight text-gold">Thành Môn</span>}
+                      {x.khu.map((k) => <span key={k} className="block text-[13px] font-semibold leading-tight">{c(`khu.${k}` as never) || k}</span>)}
+                      {x.thanh_mon && <span className="block text-[13px] leading-tight text-gold">{c("sd.thanh_mon")}</span>}
                     </span>
                   </button>
                 );
               })}
               {cua && (
                 <span className="pointer-events-none absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-bg">
-                  <DoorOpen className="size-3.5" aria-hidden /> Cửa
+                  <DoorOpen className="size-3.5" aria-hidden /> {c("sd.cua")}
                 </span>
               )}
             </div>
             {khung && (
               <p className="mt-1 text-center text-sm text-fg-muted tabular-nums">
-                ngang {nhoMet(khung.rong)} · sâu {nhoMet(khung.sau)}{thuGon ? " (hình thu gọn tỉ lệ)" : ""}
+                {c("sd.kich_thuoc", { rong: nhoMet(khung.rong, en), sau: nhoMet(khung.sau, en), gon: thuGon ? c("sd.thu_gon") : "" })}
               </p>
             )}
           </div>
           {matPhu?.ben === "phai" && <DuongPhu />}
         </div>
-        <p className="mt-2 border-t-2 border-dashed border-line pt-1.5 text-center text-sm text-fg-faint">Mặt đường phía trước</p>
+        <p className="mt-2 border-t-2 border-dashed border-line pt-1.5 text-center text-sm text-fg-faint">{c("sd.mat_duong")}</p>
         <figcaption className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-muted">
-          <span className="inline-flex items-center gap-1.5"><i className="chip-muc inline-block size-3 rounded" data-muc="thuan" />Nên đặt việc chính</span>
-          <span className="inline-flex items-center gap-1.5"><i className="chip-muc inline-block size-3 rounded" data-muc="can_chu_dong" />Giữ yên năm nay</span>
-          {matPhu && <span className="inline-flex items-center gap-1.5"><i className="inline-block h-3 w-1 rounded bg-gold" />Đoạn nên mở lối phụ</span>}
-          {coSao && <span>Ba số: sao núi · sao hướng · sao năm</span>}
+          <span className="inline-flex items-center gap-1.5"><i className="chip-muc inline-block size-3 rounded" data-muc="thuan" />{c("sd.nen_dat")}</span>
+          <span className="inline-flex items-center gap-1.5"><i className="chip-muc inline-block size-3 rounded" data-muc="can_chu_dong" />{c("sd.giu_yen")}</span>
+          {matPhu && <span className="inline-flex items-center gap-1.5"><i className="inline-block h-3 w-1 rounded bg-gold" />{c("sd.loi_phu")}</span>}
+          {coSao && <span>{c("sd.ba_so")}</span>}
         </figcaption>
       </figure>
 
@@ -131,23 +134,22 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
         <div className="rounded-2xl border border-line/70 bg-surface/40 p-4" aria-live="polite" data-testid="so-do-chi-tiet">
           <div className="flex flex-wrap items-center gap-2">
             <h5 className="font-serif text-xl text-fg">{o.phuong}</h5>
-            <span className="chip-muc rounded-full px-2.5 py-0.5 text-sm" data-muc={maChip(o.muc)}>{NHAN_MUC_MB[o.muc]}</span>
+            <span className="chip-muc rounded-full px-2.5 py-0.5 text-sm" data-muc={maChip(o.muc)}>{c(`mc.${o.muc}` as never)}</span>
             {o.du_nien && (
               <span className={cn("rounded-full border px-2.5 py-0.5 text-sm", o.hop_menh ? "border-jade/40 text-jade" : "border-line text-fg-muted")}>
-                {o.du_nien} với mệnh chủ
+                {c("sd.du_nien_chu", { du_nien: o.du_nien })}
               </span>
             )}
           </div>
           {o.y && (
             <p className="mt-2 text-[15px] text-fg" data-testid="so-do-met">
-              Vùng này cách cửa {nhoMet(o.y[0]).replace(" m", "")}–{nhoMet(o.y[1])},{" "}
-              {o.cot === 0 ? "sát tường bên trái" : o.cot === 2 ? "sát tường bên phải" : "khoảng giữa"} (nhìn từ cửa vào).
+              {c("sd.cach_cua", { a: nhoMet(o.y[0], en).replace(" m", ""), b: nhoMet(o.y[1], en),
+                vi_tri: c(o.cot === 0 ? "sd.sat_trai" : o.cot === 2 ? "sd.sat_phai" : "sd.giua") })}
             </p>
           )}
           {o.sao_huong != null && (
             <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
-              Sao hướng {o.sao_huong} ({TT[o.trang_thai_huong ?? ""] ?? ""}) — sao lo việc tiền, khách; sao núi {o.sao_son} lo người ngồi lâu;
-              năm nay sao năm {o.sao_nam} ghé.
+              {c("sd.sao_huong_ghi", { h: o.sao_huong, tt: c(`sd.tt.${o.trang_thai_huong ?? "suy"}` as never), s: o.sao_son ?? "", n: o.sao_nam })}
             </p>
           )}
           {khuCuaO.length > 0 ? (
@@ -155,14 +157,14 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
               {khuCuaO.map((k) => (
                 <li key={k.ma} className="text-[15px] leading-relaxed">
                   <p className="font-semibold text-fg">{k.ten}</p>
-                  {k.vi_tri_m && <p className="text-sm text-gold" data-testid="khu-vi-tri-m">Đặt {k.vi_tri_m}.</p>}
+                  {k.vi_tri_m && <p className="text-sm text-gold" data-testid="khu-vi-tri-m">{c("sd.dat", { vi_tri: k.vi_tri_m })}</p>}
                   <p className="text-fg">{k.thuan_loi}</p>
-                  <p className="mt-0.5 text-fg-muted"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý: </span>{k.nen_chu_y}</p>
+                  <p className="mt-0.5 text-fg-muted"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("sd.nen_chu_y")}</span>{k.nen_chu_y}</p>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-[15px] text-fg-muted">Phía này chưa đặt việc chính — dùng làm kệ hàng, lối đi hoặc khu phụ.</p>
+            <p className="mt-3 text-[15px] text-fg-muted">{c("sd.chua_viec")}</p>
           )}
         </div>
       )}
@@ -171,9 +173,10 @@ export function SoDoMatBang({ soDo, khuVuc, ten, khung, matPhu }: {
 }
 
 function DuongPhu() {
+  const { c } = chuCamNang(useNgonNgu().ngonNgu);
   return (
     <div className="flex w-6 shrink-0 items-center justify-center border-x-2 border-dashed border-line" aria-hidden>
-      <span className="text-xs text-fg-faint [writing-mode:vertical-rl]">Mặt đường phụ</span>
+      <span className="text-xs text-fg-faint [writing-mode:vertical-rl]">{c("sd.mat_duong_phu")}</span>
     </div>
   );
 }
