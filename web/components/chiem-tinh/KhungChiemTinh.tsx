@@ -19,7 +19,7 @@ import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
-import { KhungTransit, type KhungThoiGian } from "./KhungTransit";
+import { KhungTransit, QuaNha, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -87,7 +87,9 @@ interface KetQuaBanDo {
       /** CT-NB đợt 3: xếp theo độ riêng (engine), ba mục đầu `top`; khung vào / chạm / ra sai số. */
       top?: boolean;
       khung?: KhungThoiGian | null;
+      doc?: DocTransit | null;
     }[];
+    qua_nha?: { hanh_tinh: string; ten: string; nha: number; doc?: DocTransit | null }[];
     hanh_tinh_transit?: HanhTinhBieuDo[];
     moc_chu_ky_doi?: MocChuKyDoi[];
   };
@@ -782,11 +784,20 @@ export function KhungChiemTinh() {
                     <li key={idx} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
                       <span className="font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</span>{" "}
                       <span className="text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
-                      <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                      {t.doc ? (
+                        <>
+                          <p className="mt-0.5 font-medium text-fg">{t.doc.tieu_de}</p>
+                          <p className="mt-0.5 text-fg-muted">{t.doc.tom_tat}</p>
+                          <p className="mt-0.5 text-jade">{t.doc.viec_ung_dung}</p>
+                        </>
+                      ) : (
+                        <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                      )}
                       <KhungTransit k={t.khung} en={en} />
                     </li>
                   ))}
                 </ul>
+                <QuaNha ds={kq.van_han.qua_nha} en={en} />
               </div>
             </div>
           )}

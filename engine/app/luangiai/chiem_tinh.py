@@ -44,6 +44,10 @@ def _kb_ht_nha() -> dict:
     return nap.doc("chiem_tinh_hanh_tinh_nha_kb.json")
 
 
+def _kb_tr() -> dict:
+    return nap.doc("chiem_tinh_transit_kb.json")
+
+
 def _kb_vh() -> dict:
     return nap.doc("chiem_tinh_van_han_kb.json")
 
@@ -178,6 +182,20 @@ def _xep_transit(ds: list[dict], natal: dict) -> list[dict]:
     xep = sorted(ds, key=lambda t: (t["natal"] not in rieng, t["loai"] not in _GOC_MANH,
                                     t["transit"] not in _HT_NANG, t["sai_so"]))
     return [{**t, "top": i < 3} for i, t in enumerate(xep)]
+
+
+def _qua_nha(natal: dict, transit: dict) -> list[dict]:
+    """CT-NB đợt 3: nhà gốc mà 5 hành tinh chậm đang đi qua (cần giờ sinh) + lời của đúng hành tinh × nhà."""
+    if not natal.get("nha"):
+        return []
+    dinh = [n["kinh_do"] for n in natal["nha"]]
+    kb = _kb_tr()
+    ra = []
+    for ma in ctt.HANH_TINH_NGOAI:
+        so = ctl.nha_cua_kinh_do(transit["thien_the_transit"][ma]["kinh_do"], dinh)
+        ra.append({"hanh_tinh": ma, "ten": _kb_ht()["hanh_tinh"][ma]["ten"], "nha": so,
+                   "doc": kb["nha"].get(f"{ma}:{so}")})
+    return ra
 
 
 def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict, theo_cap: bool = False) -> list[dict]:
@@ -399,10 +417,13 @@ def doc_ban_do_chiem_tinh(
                 "cach_doc": kb_gc["loai_goc"][t["loai"]]["cach_doc"],
                 # CT-NB đợt 3: vào / ra sai số + các lần chạm đúng (giờ VN); None khi không xác định được.
                 "khung": ctt.khung_thoi_gian_transit(natal, t["transit"], t["loai"], t["natal"], hn),
+                # Lời riêng của đúng góc transit (kho viết lại 724 mục); thiếu mục thì None, web dùng `cach_doc`.
+                "doc": _kb_tr()["goc_chieu"].get(f"{t['transit']}:{t['loai']}:{t['natal']}"),
             }
             for t in _xep_transit(transit["goc_chieu_transit"][:12], natal)
         ],
         "hanh_tinh_transit": ds_ht_transit,
+        "qua_nha": _qua_nha(natal, transit),
         "moc_chu_ky_doi": moc_doi,
     }
 

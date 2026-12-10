@@ -28,3 +28,28 @@ export function KhungTransit({ k, en }: { k?: KhungThoiGian | null; en: boolean 
     </p>
   );
 }
+
+/** Lời một mục kho transit (bản viết lại, CT-NB đợt 3). */
+export interface DocTransit { tieu_de: string; tom_tat: string; diem_sang: string; nen_de_y: string; viec_ung_dung: string }
+
+/** Nhà gốc mà 5 hành tinh chậm đang đi qua (cần giờ sinh) — gập từng mục, chỉ vẽ lời engine trả. */
+export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha: number; doc?: DocTransit | null }[]; en: boolean }) {
+  const co = (ds ?? []).filter((x) => x.doc);
+  if (!co.length) return null;
+  return (
+    <div className="space-y-1.5 pt-2" data-testid="ct-qua-nha">
+      <p className="font-semibold uppercase tracking-wider text-jade">{en ? "Slow planets moving through your houses" : "Hành tinh chậm đang đi qua nhà nào của bạn"}</p>
+      {co.map((x) => (
+        <details key={x.hanh_tinh} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
+          <summary className="cursor-pointer select-none font-semibold text-fg">
+            {x.ten} · {en ? `house ${x.nha}` : `nhà ${x.nha}`}
+          </summary>
+          <p className="mt-1 font-medium text-fg">{x.doc!.tieu_de}</p>
+          <p className="mt-0.5 text-fg-muted">{x.doc!.tom_tat}</p>
+          <p className="mt-0.5 text-fg-muted">{x.doc!.nen_de_y}</p>
+          <p className="mt-0.5 text-jade">{x.doc!.viec_ung_dung}</p>
+        </details>
+      ))}
+    </div>
+  );
+}

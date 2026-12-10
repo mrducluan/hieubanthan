@@ -58,3 +58,64 @@ def test_lan_cham_la_ngay_vn_cua_thoi_diem_that(ma):
     for x in k["lan_dinh"]:
         d = dt.date.fromisoformat(x)
         assert min(_lech(ma, d + dt.timedelta(days=i), lon) for i in (-1, 0, 1)) < 0.1
+
+
+# --- Kho transit viết lại (724 mục) ----------------------------------------------------------------------------------
+import json as _json
+import re as _re
+from pathlib import Path as _Path
+
+from app.kb.tuvi_doi_song_kb import tim_cum_cam
+from app.luangiai.doi_song_khuon import cum_cam_chung
+
+_KB = _Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
+_VIET = _re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", _re.I)
+_SEC = ("tong_quan", "nha", "goc_chieu")
+# Lời sức khoẻ chỉ ở mức nhịp sinh hoạt: không gắn bộ phận cơ thể / thuốc với một transit (SK-1).
+_BO_PHAN = _re.compile(r"tim mạch|xương khớp|huyết áp|tiêu hóa|tiêu hoá|nội tiết|hệ thần kinh|thuốc men|viêm nhiễm|"
+                       r"cardiovascular|blood pressure|digestive|hormonal|medication|infection", _re.I)
+
+
+def _kb(tien: str = "") -> dict:
+    return _json.loads((_KB / tien / "chiem_tinh_transit_kb.json").read_text("utf-8"))
+
+
+def _chuoi(d):
+    return [s for sec in _SEC for o in d[sec].values() for s in o.values() if isinstance(s, str)]
+
+
+def test_kho_transit_du_724_muc_va_hai_ban_cung_khoa():
+    vi, en = _kb(), _kb("en")
+    assert (len(vi["tong_quan"]), len(vi["nha"]), len(vi["goc_chieu"])) == (10, 120, 594)
+    for sec in _SEC:
+        assert set(vi[sec]) == set(en[sec])
+        for k in vi[sec]:
+            assert set(vi[sec][k]) == set(en[sec][k]), (sec, k)
+    assert vi["source_id"] and vi["school_id"]
+
+
+def test_kho_transit_khong_cum_cam_khong_gan_bo_phan_co_the():
+    ds = cum_cam_chung()
+    loi = [(c, s[:80]) for s in _chuoi(_kb()) for c in tim_cum_cam(s, ds)]
+    assert not loi, loi[:5]
+    for tien in ("", "en"):
+        bad = [s[:80] for s in _chuoi(_kb(tien)) if _BO_PHAN.search(s)]
+        assert not bad, bad[:5]
+    assert not [s for s in _chuoi(_kb("en")) if _VIET.search(s)]
+
+
+def test_bai_doc_gan_loi_transit_va_qua_nha():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    c = TestClient(app)
+    b = {"ngay_sinh": "1990-05-15", "gio_sinh": "08:30", "noi_sinh": "ha-noi", "kem_cau_noi_dong_tay": False,
+         "ngay_xem": "2026-12-10"}
+    vh = c.post("/v1/chiem-tinh/ban-do", json=b).json()["van_han"]
+    t = vh["transit_noi_bat"][0]
+    assert t["top"] and t["doc"] == _kb()["goc_chieu"][f"{t['transit']}:{t['loai']}:{t['natal']}"]
+    assert [q["hanh_tinh"] for q in vh["qua_nha"]] == ["moc_tinh", "tho_tinh", "thien_vuong", "hai_vuong", "diem_vuong"]
+    assert all(q["doc"] for q in vh["qua_nha"])
+    b.pop("gio_sinh")
+    assert c.post("/v1/chiem-tinh/ban-do", json=b).json()["van_han"]["qua_nha"] == []
