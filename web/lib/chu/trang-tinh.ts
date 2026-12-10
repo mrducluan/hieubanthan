@@ -7,7 +7,7 @@ const THE = "Thẻ các hệ thống";
 const MANG: [string, string, string, string, [string, string, string], string, string][] = [
   ["than_so", "Thần số học", "Mình là người thế nào, đang ở nhịp năm nào?",
     "Bốn con số cốt lõi từ họ tên và ngày sinh. Mỗi số kèm 3 điểm mạnh, 3 điểm mù — bạn tự tích xem nó nói trúng mấy điều.",
-    ["Cách tính từng bước, tự kiểm lại được", "Hai phái Pythagoras và Chaldea", "Năm, tháng, ngày cá nhân"], "Cần tên, ngày sinh", "Xem con số của bạn"],
+    ["Cách tính từng bước, tự kiểm lại được", "Hai phái Pitago và Phillips", "Năm, tháng, ngày cá nhân"], "Cần tên, ngày sinh", "Xem con số của bạn"],
   ["tu_vi", "Tử vi", "Mười hai mặt đời mình, mặt nào thuận, mặt nào cần lưu ý?",
     "Lá số 12 cung an theo âm lịch Việt Nam, tính cả múi giờ cũ trước 1975. Lời thường đọc trước, thuật ngữ để sau.",
     ["Từng chặng 10 năm và năm nay", "Nhịp 3 tháng tới", "Xem lá số 2 người"], "Cần giờ sinh, giới tính, nơi sinh", "Lập lá số Tử vi"],
@@ -37,7 +37,7 @@ const MANG: [string, string, string, string, [string, string, string], string, s
 const MANG_EN: Record<string, [string, string, string, [string, string, string], string, string]> = {
   than_so: ["Numerology", "How am I wired, and what cycle am I in?",
     "Four core numbers from your name and birth date. Each number pairs strengths with blind spots so you check what rings true.",
-    ["Step-by-step math you can verify", "Pythagorean, Chaldean & Phillips schools", "Personal Year, Month & Day rhythm"], "Needs name & birth date", "See my numbers"],
+    ["Step-by-step math you can verify", "Pythagorean & Phillips schools", "Personal Year, Month & Day rhythm"], "Needs name & birth date", "See my numbers"],
   tu_vi: ["Zi Wei Dou Shu", "Across 12 areas of life, where is the wind at my back?",
     "A 12-palace Purple Star chart set up by historical time zones and lunar calendar. Plain English first, classical terms in notes.",
     ["10-year periods and this year", "Next 3 months at a glance", "Compare two charts side by side"], "Needs birth time, sex & birthplace", "Draw my Zi Wei chart"],
@@ -91,8 +91,8 @@ const LICH: [string, string, string, string][] = [
 ];
 
 const SO_SANH: [string, string, string, string, string, string, string, string][] = [
-  ["than_so", "Thần số học", "Họ tên, ngày sinh", "Tính cách, điểm mạnh – điểm mù, nhịp năm – tháng – ngày", "Pythagoras; Chaldea (Cheiro, 1926)",
-    "Name & birth date", "Tendencies, blind spots, and Personal Year/Month/Day rhythm", "Pythagorean, Chaldean (Cheiro) & David A. Phillips"],
+  ["than_so", "Thần số học", "Họ tên, ngày sinh", "Tính cách, điểm mạnh – điểm mù, nhịp năm – tháng – ngày", "Pythagoras; David A. Phillips",
+    "Name & birth date", "Tendencies, blind spots, and Personal Year/Month/Day rhythm", "Pythagorean & David A. Phillips"],
   ["tu_vi", "Tử vi", "Ngày giờ sinh (dương hoặc âm lịch), giới tính, nơi sinh", "12 mặt đời sống, từng giai đoạn 10 năm, năm nay", "Tử vi Đẩu Số, Nam phái lối Việt",
     "Birth date, time, sex & birthplace", "12 life palaces, 10-year periods, and this year", "Zi Wei Dou Shu (Southern & Chinese schools)"],
   ["bat_tu", "Bát tự", "Ngày giờ sinh theo tiết khí", "Ngũ hành mạnh – yếu, đại vận 10 năm", "Tử Bình Chân Thuyên",

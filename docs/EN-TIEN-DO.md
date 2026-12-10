@@ -433,6 +433,32 @@ PR #475 (515 tệp) bị đóng sau soát độc lập; dựng lại thành 4 PR
   khi `mienPhiBanAnh`); không thẻ ủng hộ (tài khoản ngân hàng Việt). Khối KC-5 cũ (`CtaCuoiBai`) vẫn chỉ bản Việt.
 - e2e: `cta-cuoi-phan-xem.spec.ts` thêm `/en/bazi`, `/en/zi-wei-dou-shu`, `/en/numerology`.
 
+## 3n. EN ↔ VI liên thông — Thần số cùng hai phái + cửa sổ KB (2026-12-10)
+
+Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn Pythagorean · Chaldean · Both schools → "EN ⇔ VI phải update như nhau".
+
+**Đã đo trước khi sửa** (số thật, không đoán):
+- Engine: `/v1/thanso/{phillips,luan-giai,chaldea,tong-hop}` bản Anh trả **0 chuỗi tiếng Việt**; `tests/test_dau_ra_en.py` 4/4 đạt trên ~10.000 lượt gọi. KB thần số bản Anh đủ (`thanso_phillips_kb` 0 khoá vắng; `thanso_noi_dau` chỉ vắng `bien_the` = từ khoá nhận diện câu gõ TIẾNG VIỆT, cố ý). Phân loại câu hỏi dùng chung bản Việt (`hoi_en` chỉ đổi lời). → **Chỗ lệch là web**: `CAC_PHAI_EN` ≠ `CAC_PHAI_VI`.
+- Cửa sổ lệch cũ (`e2e/lech-vi-en.json`) chỉ so danh sách KHỐI, không thấy lệch BÊN TRONG một khối (danh sách phái) nên không bắt được.
+
+**Đã làm**: khung "Cách xem" `/en/numerology` = bản Việt (Pythagorean + Phillips; Chaldean + "Both schools" ra khỏi khung, giữ ở mã — phái đã nhớ trên máy → về Pythagorean, cùng luật TS-PHAI-3). Sửa chữ Việt khoá cứng lọt vào bản Anh ở chế độ Phillips ("Số Chủ Đạo" → "Ruling Number", e2e bắt được). Đồng bộ chữ: mô tả khung phái, SEO / giới thiệu / FAQ (+ câu hỏi "Pythagorean khác Phillips") ở `so-trang-en.ts`, `chu/trang-tinh.ts` (cả hai ngôn ngữ), bảng cẩm nang AEO có cột Phillips, trang About. Trang Số kép Chaldean + nguồn Cheiro vẫn ở cả hai bản (chờ quyết riêng).
+
+**Cửa mới `engine/tests/test_kb_en_phu.py`** (sổ `fixtures/golden/kb_en_vang.json`, cùng khuôn "sổ chỉ giảm" của web): với mỗi tệp KB có bản phủ `en/`, đếm chuỗi Việt của bản gốc mà bản phủ HOÀN TOÀN không có khoá (khoá `null` = cố ý tắt; danh sách nhận diện `bien_the`, `cum_cam`… không tính) + danh sách tệp KB chưa có bản `en/`. VI thêm chuỗi mà EN không thêm → đỏ; EN bù → đỏ tới khi ghi lại (`GHI_SO_KB_EN=1`).
+
+**EN-VI-2 — Tử vi `phi_hoa` + `luan_hoi` (2026-12-10).** Phân tích trước khi dịch cho thấy đếm khoá thô đã thổi phồng nợ:
+- Giá trị chỉ gồm TÊN RIÊNG của `ten_en.json` (cung, sao, hành, chi: `cung_tv: "Phu Thê"`, `hanh: "Thuỷ"`…) là **mã định danh** dùng để tra cứu trong code — phải giữ chữ Việt, dịch đi là hỏng tra cứu; hiển thị đã đi qua `kb.ten`. Cửa `test_kb_en_phu.py` nay không tính chúng: nợ dịch thật **3.755 → 2.057 chuỗi** (22 tệp); sau khi gộp `main` (thêm bản Anh Kỳ Môn / Chỉ tay nhưng còn vắng một phần) sổ ghi **2.201** / 22 tệp, 22 tệp KB chưa có bản `en/`.
+- `tuvi_luan_hoi_kb`: 86 khoá "vắng" đều là mã định danh → **cần dịch 0**. `tuvi_phi_hoa_kb`: cần dịch 26 chuỗi (5 nhóm `vai_tro_sao` cặp sao + 6 nhãn nguồn / trường phái) → đã bù. `vai_tro_sao()` hiện không có nơi nào gọi nên không lọt ra đầu ra; bù cho đủ bộ.
+- Quét đủ **1.556 lượt hỏi đáp Tử vi** bằng tiếng Anh (bộ `test_dau_ra_en` chỉ lấy mẫu 1/15 lượt hỏi đáp): **0 chữ Việt lọt**. Nhãn nguồn viết "Nguyen Phat Loc" không dấu vì cửa `kiem_pr_kb` chặn dấu tiếng Việt trong bản phủ `en/`.
+- Môi trường chạy test engine cần `cd engine/ziwei && npm ci` (iztro); thiếu thì `test_dau_ra_vi_bat_bien` lệch 1.344/10.743 lượt Tử vi.
+
+**Nợ còn lại (sổ ghi nợ thật sau khi bỏ mã định danh; 27 tệp chưa có bản `en/`)** — phần lớn là lớp "sách xưa / nhóm C" đã ghi là chỉ bản Việt (Tam Yếu 1.133, Cốt Tuỷ Phú 378, tarot `nghia` 539, Huyền Không 235, ý bổ sung Tử vi 513, điều hậu 177…) và Kỳ Môn, Chỉ tay, Nhân tướng sách ghi, Gia đình. Việc làm tiếp (theo thứ tự đề xuất): (1) Tử vi `tuvi_phi_hoa_kb` 130 + `tuvi_luan_hoi_kb` 86 (hộp người đọc thấy ở bản Anh); (2) `kinhdich_doi_song` 84 + `kinhdich_tra_loi` 64; (3) `phongthuy_kb` 208 + `phongthuy_doi_song` 52; (4) Kỳ Môn + Chỉ tay (mở bản Anh cần quyết định riêng).
+
+**EN-VI-3 — Kinh Dịch + bản rà "còn gì chưa làm" (2026-12-10).**
+- Kinh Dịch bản Anh **đã đủ ở mặt người dùng**: gieo quẻ (xu / số / phương / theo giờ), bài đọc, Lục Hào + Mai Hoa, hỏi đáp (`hoi.kinhdich` 0 chữ Việt), 64 trang quẻ, "Sách xưa nói gì về việc bạn hỏi" (11 việc). Nợ ở sổ chỉ là chữ nằm trong KB nhưng KHÔNG hiện ra bản Anh: `kinhdich_tra_loi.sach_xua_viec` (35, trước nằm ở `loi_khuon.json` — nay chuyển về bản phủ `en/kinhdich_tra_loi.json`, `sach_xua.kinhdich` đọc thẳng từ KB, một nguồn) và `kinhdich_luc_hao_thuc_chien.sach_goc` (3 tên sách, không nơi nào hiển thị). Sổ 2.201 → 2.163.
+- **Còn chỉ có bản Việt** (cố ý, ghi ở 3g): lớp Ngô Tất Tố (Tiểu tượng truyện, Trình Di, Chu Hy; KB 1,2 MB), loại tượng tám quái (Thuyết Quái), Tự Quái, Tiêu Thị Dịch Lâm (4.096 bài). Bản Anh thay bằng James Legge 1882 — chỉ **29/64 quẻ** có chữ OCR đủ sạch; 35 quẻ còn lại trang quẻ bản Anh ngắn hơn bản Việt một mục. Muốn bù: dịch thẳng từ nguyên văn chữ Hán (Trình Di / Chu Hy / Tiểu tượng đã có trong kho nguồn `chu_dich_truyen_nghia.json`, phạm vi công cộng), KHÔNG dịch lại bản Ngô Tất Tố.
+- **Web chưa mở bản Anh** (`duong-en.json` `mo: false`, 15 mục): `/chiem-tinh/cung-hoang-dao` (engine xong, KB chờ duyệt), `/phong-thuy/huong-hop-tuoi`, `/nhan-tuong/do-hinh`, `/gia-dinh`, `/quan-ly-nhan-su`, `/ban-than` (+ bài đã lưu), `/dang-nhap`, `/tai-khoan`, thẻ `/the`, quà `/qua`, `/blog` (+ chuyên mục), `/su-kien`, `/tac-gia`. Không có mục `duong-en` (cố ý theo mục 6.1 / 5): Nạp Sao, Hội viên, Gói xem, Hỏi chuyên gia, Ủng hộ, Lì xì, Hợp tác chuyên gia, chia sẻ.
+- **Nợ KB lớn nhất** (sổ `kb_en_vang.json`): Tam Yếu 733 · Tarot 400 (lá ngược Greer chưa nạp, bản quyền) · Huyền Không 234 · Chỉ tay 188 · `phongthuy_kb` 182 · `tuvi_y_bo_sung` 149 · Nhân tướng 105 · `tuvi_co_thu` 90 · `tuvi_kb` 36. 22 tệp KB chưa có `en/` (mọi lớp "sách ghi" SX-C của Tử vi / Bát tự / Nhân tướng / Phong thuỷ, Trung Châu, Lương 672 tượng, Tử Vân – Thiên Lý, Thái Tuế…): đều là lớp sách xưa viết theo khuôn tiếng Việt — bản Anh cần quyết định có đưa không (lệch SX-C: câu Hán giữ, lời nói giảm theo tiếng Anh, nhóm C cổng 16 tuổi).
+
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
 
 - Đối tác / nhân viên có trung thực không: trả lời phía người hỏi ở mọi mảng (cả bản Anh); vẫn chặn chọn / xếp hạng / sa thải theo lá số.

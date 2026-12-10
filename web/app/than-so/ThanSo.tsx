@@ -53,7 +53,8 @@ import type { CHU_THAN_SO_UI } from "@/lib/chu/than-so";
 export type PhaiThanSo = "pitago" | "phillips" | "chaldea" | "tong_hop";
 const KHOA_PHAI = "hbt.thanso_phai";
 const CAC_PHAI_VI: PhaiThanSo[] = ["pitago", "phillips"];
-const CAC_PHAI_EN: PhaiThanSo[] = ["pitago", "chaldea", "tong_hop"];
+// Một danh sách phái cho cả hai ngôn ngữ (chủ dự án 2026-12-10: EN ↔ VI liên thông). Chaldea + Tổng hợp giữ ở mã, ra khỏi khung chọn.
+const CAC_PHAI_EN: PhaiThanSo[] = CAC_PHAI_VI;
 const cacPhai = (en: boolean) => (en ? CAC_PHAI_EN : CAC_PHAI_VI);
 /** Phái đã nhớ trên máy; phái không còn trong khung chọn của ngôn ngữ này (vd Chaldea đã chọn trước đây) → Pitago. */
 function docPhai(en: boolean): PhaiThanSo {
