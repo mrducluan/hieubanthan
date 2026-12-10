@@ -4,11 +4,17 @@
 Chỉ ĐỌC số của `calc.chiem_tinh_du_bao` (một bộ tính) và ghép lời từ KB `chiem_tinh_du_bao_kb.json` (+ tên hành tinh,
 cung, nhà, góc chiếu từ các KB chiêm tinh đã có). Không điểm số. Nhịp tháng theo CY-1: "Mở rộng" / "Sắp xếp lại"
 ("nên chú ý") / "Hai mặt" / "Bình thường" — không phán sự kiện, không hứa tiền; mảng tiền bạc kèm câu ranh giới.
-Luật nhịp tháng (công khai, tất định) cho mỗi mảng:
-  - "mở rộng": Mộc tinh (ngày 15) ở một nhà của mảng, HOẶC Mộc tinh chạm một điểm của mảng bằng góc êm / trùng tụ;
-  - "sắp xếp": Thổ tinh (ngày 15) ở một nhà của mảng, HOẶC Thổ tinh / ba hành tinh ngoài chạm điểm của mảng bằng góc căng
-    (hoặc Thổ tinh trùng tụ);
-  - có cả hai → "hai mặt"; không có → "bình thường".
+Luật nhịp tháng CT-NT (công khai, tất định) cho mỗi mảng — thay luật CT-DB "Mộc / Thổ tinh đang ở nhà của mảng" (hành
+tinh chậm nằm một nhà 1–2,5 năm nên 12 ô ra cùng một lời). Mộc / Thổ tinh ĐANG Ở nhà của mảng nay là NỀN (`nen`), không
+vào nhịp tháng. Tín hiệu của từng tháng:
+  - "mở": Kim tinh đi qua nhà của mảng (≥ 10 ngày, không đi lùi); Mộc tinh bước VÀO nhà của mảng trong tháng; Mộc tinh
+    chạm một điểm của mảng bằng góc êm / trùng tụ;
+  - "siết": Hoả tinh đi qua nhà của mảng; Thuỷ / Kim / Hoả tinh đi lùi ≥ 7 ngày trong nhà của mảng; Thổ tinh bước VÀO
+    nhà của mảng; Thổ tinh / ba hành tinh ngoài chạm điểm của mảng bằng góc căng (hoặc Thổ tinh trùng tụ);
+  - "trọng tâm" (không nghiêng bên nào): Mặt Trời, Thuỷ tinh đi qua nhà của mảng; trăng mới, trăng tròn rơi vào nhà
+    của mảng; năm hạn chia tháng trỏ vào nhà của mảng; mốc chạm khác;
+  - có mở và siết → "hai mặt"; chỉ mở → "mở rộng"; chỉ siết → "sắp xếp lại"; chỉ trọng tâm → "trọng tâm"; không có →
+    "bình thường". Mỗi tín hiệu mang đủ Điểm tốt · Cần lưu ý · Việc nên làm (KB `chiem_tinh_nhip_thang_kb.json`).
 Điểm của mảng = hành tinh chủ đề + chủ tinh các nhà của mảng (khi có giờ) + Thiên Đỉnh (công việc).
 """
 from __future__ import annotations
@@ -19,11 +25,21 @@ from app import config, ngon_ngu
 from app.calc import chiem_tinh_du_bao as cdb, chiem_tinh_natal as ctn
 from app.kb import nap
 
-THU_TU_CHU_DE = ("tien_bac", "cong_viec", "tinh_cam", "gia_dinh", "hoc_xa")
+THU_TU_CHU_DE = ("tien_bac", "cong_viec", "tinh_cam", "gia_dinh", "hoc_xa", "suc_khoe")
+# Hành tinh nhanh đi qua nhà của mảng → (mã tín hiệu, loại). Kim tinh là "mở", Hoả tinh là "nên chú ý"; Mặt Trời và
+# Thuỷ tinh chỉ đánh dấu mảng đang được soi tới ("trọng tâm"), không nghiêng thuận hay khó.
+_TIN_HIEU_NHANH = {"mat_troi": ("mat_troi_qua", "tieu_diem"), "thuy_tinh": ("thuy_qua", "tieu_diem"),
+                   "kim_tinh": ("kim_qua", "mo"), "hoa_tinh": ("hoa_qua", "siet")}
+NGAY_QUA_NHA_TOI_THIEU = 10      # hành tinh phải ở trong nhà ít nhất 10 ngày của tháng mới tính là "đi qua"
+NGAY_NGHICH_TOI_THIEU = 7        # đi lùi ít nhất 7 ngày trong nhà mới tính là "đi lùi"
 
 
 def _kb() -> dict:
     return nap.doc("chiem_tinh_du_bao_kb.json")
+
+
+def _kb_nt() -> dict:
+    return nap.doc("chiem_tinh_nhip_thang_kb.json")
 
 
 def _ten_diem(ma: str, kb_ht: dict) -> str:
@@ -38,9 +54,9 @@ def _ky(ma: str, kb_ht: dict) -> str:
     return "AC" if ma == "asc" else "MC"
 
 
-def _diem_chu_de(ma_cd: str, natal: dict, kb: dict) -> list[str]:
-    cd = kb["chu_de"][ma_cd]
-    ds = [d for d in cd["diem"] if d not in ("mc", "mat_trang") or natal.get("truc")]
+def _diem_chu_de(ma_cd: str, natal: dict, cdm: dict) -> list[str]:
+    cd = cdm[ma_cd]
+    ds = [d for d in cd["diem"] if d not in ("mc", "asc", "mat_trang") or natal.get("truc")]
     if natal.get("nha"):
         for so in cd["nha"]:
             chu = cdb.chu_tinh_nha(natal, so)
@@ -58,8 +74,18 @@ def _so(x: float) -> str:
     return str(x).replace(".", ",") if ngon_ngu.la_viet() else str(x)
 
 
-def _nhip(mo: bool, siet: bool) -> str:
-    return "hai_mat" if mo and siet else "mo_rong" if mo else "sap_xep" if siet else "binh"
+def _ngay_ngan(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day}/{d.month}" if ngon_ngu.la_viet() else d.strftime("%b %-d")
+
+
+def _thang_nhan(ym: str) -> str:
+    d = dt.date.fromisoformat(ym + "-01")
+    return f"{d.month}/{d.year}" if ngon_ngu.la_viet() else d.strftime("%b %Y")
+
+
+def _nhip(mo: bool, siet: bool, tieu_diem: bool = False) -> str:
+    return "hai_mat" if mo and siet else "mo_rong" if mo else "sap_xep" if siet else "tieu_diem" if tieu_diem else "binh"
 
 
 def doc_du_bao(
@@ -83,6 +109,9 @@ def doc_du_bao(
             "mo_dun": "chiem_tinh",
             "chuyen_huong_tuoi": {"tuoi": tuoi, "thong_bao": kb_ht["loi"]["tuoi_chua_du"].format(tuoi=config.TUOI_NGUOI_LON)},
         }
+    knt = _kb_nt()
+    cdm = {**kb["chu_de"], **knt["chu_de_them"]}
+    vai_tro = {**kb["vai_tro"], **knt["vai_tro_them"]}
     kb_nha = nap.doc("chiem_tinh_nha_kb.json")
     kb_gc = nap.doc("chiem_tinh_goc_chieu_kb.json")
     loi = kb["loi"]
@@ -96,11 +125,19 @@ def doc_du_bao(
     co_gio = bool(natal.get("nha"))
     tt = natal["thien_the"]
 
-    # ---- 12 tháng tới: Mộc tinh / Thổ tinh qua nhà + chạm điểm gốc
-    diem_moi_cd = {cd: _diem_chu_de(cd, natal, kb) for cd in THU_TU_CHU_DE}
+    # ---- 12 tháng tới (CT-NT): NỀN cả giai đoạn (Mộc tinh / Thổ tinh nằm lâu một nhà) tách khỏi NHỊP từng tháng
+    # (hành tinh nhanh qua nhà, trăng mới / tròn, đi lùi, năm hạn chia tháng, Mộc / Thổ tinh đổi nhà, mốc chạm đúng).
+    khuon = knt["khuon"]
+    nha_ngan = knt["nha_ngan"]
+    diem_moi_cd = {cd: _diem_chu_de(cd, natal, cdm) for cd in THU_TU_CHU_DE}
     them = tuple({d for ds in diem_moi_cd.values() for d in ds})
     cham_raw = cdb.cham_dinh(natal, hn, them=them)
-    hanh_trinh = cdb.hanh_trinh_thang(natal, hn)
+    dau = dt.date(hn.year, hn.month, 1)
+    truoc_dau = (dau - dt.timedelta(days=1)).replace(day=1)
+    ht13 = cdb.hanh_trinh_thang(natal, truoc_dau, 13)
+    hanh_trinh = ht13[1:]
+    qua_theo = {x["thang"]: x for x in (cdb.qua_nha_thang(natal, hn) or [])}
+    trang = [{**x, "nha": cdb.nha_cua(natal, x["kinh_do"])} for x in cdb.tuan_trang(hn)] if co_gio else []
     cham = []
     for c in cham_raw:
         tc = kb_gc["loai_goc"][c["loai"]]["tinh_chat"]
@@ -120,48 +157,123 @@ def doc_du_bao(
             "loi": kb["cham_tinh_chat"][c["transit"]][tc],
         })
 
-    def _mo_siet_cham(c: dict) -> tuple[bool, bool]:
-        mo = c["transit"] == "moc_tinh" and c["tinh_chat"] in ("thuan_nhip", "hoi_tu")
-        siet = (c["transit"] != "moc_tinh" and c["tinh_chat"] == "co_xat_truong_thanh") or (
-            c["transit"] == "tho_tinh" and c["tinh_chat"] == "hoi_tu")
-        return mo, siet
+    def _loai_cham(c: dict) -> str:
+        if c["transit"] == "moc_tinh" and c["tinh_chat"] in ("thuan_nhip", "hoi_tu"):
+            return "mo"
+        if (c["transit"] != "moc_tinh" and c["tinh_chat"] == "co_xat_truong_thanh") or (
+                c["transit"] == "tho_tinh" and c["tinh_chat"] == "hoi_tu"):
+            return "siet"
+        return "tieu_diem"
+
+    def _muc(ma: str, loai: str, cd: str, nhan: str, mo_dau: str) -> dict:
+        k = knt["tin_hieu"][ma][cd]
+        return {"ma": ma, "loai": loai, "nhan": nhan, "mo_dau": mo_dau, "tot": k["tot"], "luu_y": k["luu_y"],
+                "viec": k["viec"], "y": f"{mo_dau}: {k['tot']} {k['luu_y']}"}
+
+    def _tin_hieu(cd: str, h: dict, h_truoc: dict) -> list[dict]:
+        th = h["thang"]
+        nha_cd = cdm[cd]["nha"]
+        ra: list[dict] = []
+        for c in cham:                                     # 1. mốc chạm đúng của hành tinh chậm
+            if cd in c["chu_de"] and th in c["thang"]:
+                loai = _loai_cham(c)
+                ngay = ", ".join(_ngay_ngan(n) for n in c["ngay"] if n.startswith(th))
+                ten_loai = c["ten_loai"].split(" (")[0].lower()
+                mo_dau = (khuon["cham"] if c["y_diem"] else khuon["cham_tron"]).format(
+                    tr=c["ten_transit"], loai=ten_loai, na=c["ten_natal"], ngay=ngay, y_diem=c["y_diem"])
+                ra.append({"ma": "cham", "loai": loai,
+                           "nhan": loi["cham"].format(tr=c["ten_transit"], loai=ten_loai, na=c["ten_natal"]),
+                           "mo_dau": mo_dau, "tot": None if loai == "siet" else c["loi"],
+                           "luu_y": c["loi"] if loai == "siet" else None, "viec": None, "y": f"{mo_dau}: {c['loi']}"})
+        if not co_gio:
+            return ra
+        for ma, ma_th, loai in (("moc_tinh", "moc_vao", "mo"), ("tho_tinh", "tho_vao", "siet")):   # 2. đổi nhà
+            n = h[ma]["nha"]
+            if n in nha_cd and n != h_truoc[ma]["nha"]:
+                ten = _ten_diem(ma, kb_ht)
+                ra.append(_muc(ma_th, loai, cd, khuon["nhan_vao"].format(ht=ten, nha=n),
+                               khuon["vao"].format(ht=ten, nha=n, nha_ngan=nha_ngan[str(n)])))
+        q = qua_theo.get(th, {})
+        so_ngay_thang = sum(x["so_ngay"] for x in q.get("mat_troi", []))
+        for ma in cdb.HANH_TINH_NHANH:                     # 3. hành tinh nhanh qua nhà / đi lùi trong nhà
+            ten = _ten_diem(ma, kb_ht)
+            for x in q.get(ma, []):
+                n = x["nha"]
+                if n not in nha_cd:
+                    continue
+                kw = {"ht": ten, "nha": n, "nha_ngan": nha_ngan[str(n)]}
+                if x["nghich_ngay"] >= NGAY_NGHICH_TOI_THIEU:
+                    ra.append(_muc(f"nghich_{ma}", "siet", cd, khuon["nhan_nghich"].format(**kw), khuon["nghich"].format(
+                        **kw, tu=_ngay_ngan(x["nghich_tu"]), den=_ngay_ngan(x["nghich_den"]))))
+                elif x["so_ngay"] >= NGAY_QUA_NHA_TOI_THIEU:
+                    ma_th, loai = _TIN_HIEU_NHANH[ma]
+                    mo_dau = (khuon["qua_mot"].format(**kw) if x["so_ngay"] == so_ngay_thang else
+                              khuon["qua"].format(**kw, tu=_ngay_ngan(x["tu"]), den=_ngay_ngan(x["den"])))
+                    ra.append(_muc(ma_th, loai, cd, khuon["nhan_qua"].format(**kw), mo_dau))
+        for x in trang:                                    # 4. trăng mới / trăng tròn rơi vào nhà của mảng
+            if x["thang"] == th and x["nha"] in nha_cd:
+                kw = {"ngay": _ngay_ngan(x["ngay"]), "cung": ten_cung(x["cung"]), "nha": x["nha"],
+                      "nha_ngan": nha_ngan[str(x["nha"])]}
+                ra.append(_muc(x["loai"], "tieu_diem", cd, khuon["nhan_" + x["loai"]].format(**kw),
+                               khuon[x["loai"]].format(**kw)))
+        y_, m_ = map(int, th.split("-"))
+        hthang = cdb.thang_han(natal, dt.date(y_, m_, 15))  # 5. năm hạn chia tháng (xét ngày 15)
+        if hthang and hthang["nha"] in nha_cd:
+            kw = {"nha": hthang["nha"], "nha_ngan": nha_ngan[str(hthang["nha"])]}
+            ra.append(_muc("thang_han", "tieu_diem", cd, khuon["nhan_thang_han"].format(**kw), khuon["thang_han"].format(
+                **kw, tu=_ngay_ngan(hthang["tu_ngay"]), den=_ngay_ngan(hthang["den_ngay"]))))
+        return ra
 
     thang_ra = []
-    for h in hanh_trinh:
-        th = h["thang"]
+    for i, h in enumerate(hanh_trinh):
         nhip_cd = {}
         ly_do_cd: dict[str, list[str]] = {}
+        tin_hieu_cd: dict[str, list[dict]] = {}
         for cd in THU_TU_CHU_DE:
-            nha_cd = kb["chu_de"][cd]["nha"]
-            mo = bool(co_gio and h["moc_tinh"]["nha"] in nha_cd)
-            siet = bool(co_gio and h["tho_tinh"]["nha"] in nha_cd)
-            ly: list[str] = []
-            if mo:
-                ly.append(loi["moc_qua_nha"].format(nha=h["moc_tinh"]["nha"]))
-            if siet:
-                ly.append(loi["tho_qua_nha"].format(nha=h["tho_tinh"]["nha"]))
-            for c in cham:
-                if cd in c["chu_de"] and th in c["thang"]:
-                    m_, s_ = _mo_siet_cham(c)
-                    if m_ or s_:
-                        ly.append(loi["cham"].format(tr=c["ten_transit"], loai=c["ten_loai"].split(" (")[0].lower(), na=c["ten_natal"]))
-                    mo, siet = mo or m_, siet or s_
-            nhip_cd[cd] = _nhip(mo, siet)
-            ly_do_cd[cd] = ly
+            ds = _tin_hieu(cd, h, ht13[i])
+            loai = {x["loai"] for x in ds}
+            nhip_cd[cd] = _nhip("mo" in loai, "siet" in loai, "tieu_diem" in loai)
+            ly_do_cd[cd] = [x["nhan"] for x in ds]
+            tin_hieu_cd[cd] = ds
         thang_ra.append({
-            "thang": th,
+            "thang": h["thang"],
             "moc_tinh": {**h["moc_tinh"], "cung_ten": ten_cung(h["moc_tinh"]["cung"]),
                          "y": kb["moc_nha"][str(h["moc_tinh"]["nha"])] if h["moc_tinh"]["nha"] else None},
             "tho_tinh": {**h["tho_tinh"], "cung_ten": ten_cung(h["tho_tinh"]["cung"]),
                          "y": kb["tho_nha"][str(h["tho_tinh"]["nha"])] if h["tho_tinh"]["nha"] else None},
             "nhip": nhip_cd,
             "ly_do": ly_do_cd,
+            "tin_hieu": tin_hieu_cd,
         })
+
+    def _nen(cd: str) -> list[dict]:
+        """Mộc tinh / Thổ tinh nằm trong một nhà của mảng: gộp các tháng liền nhau thành MỘT dải nền."""
+        ra: list[dict] = []
+        if not co_gio:
+            return ra
+        for ma, loai, bang in (("moc_tinh", "mo", kb["moc_nha"]), ("tho_tinh", "siet", kb["tho_nha"])):
+            dai: dict | None = None
+            for h in hanh_trinh:
+                n = h[ma]["nha"]
+                if n in cdm[cd]["nha"] and dai and dai["nha"] == n:
+                    dai["den_thang"], dai["so_thang"] = h["thang"], dai["so_thang"] + 1
+                elif n in cdm[cd]["nha"]:
+                    dai = {"hanh_tinh": ma, "ten": _ten_diem(ma, kb_ht), "ky_hieu": _ky(ma, kb_ht), "nha": n, "loai": loai,
+                           "tu_thang": h["thang"], "den_thang": h["thang"], "so_thang": 1, "y": bang[str(n)]}
+                    ra.append(dai)
+                else:
+                    dai = None
+        for d in ra:
+            d["ca_giai_doan"] = d["so_thang"] == len(hanh_trinh)
+            d["tieu_de"] = khuon["nen_tieu_de"].format(ht=d["ten"], nha=d["nha"], nha_ngan=nha_ngan[str(d["nha"])])
+            d["khoang"] = khuon["nen_ca"] if d["ca_giai_doan"] else khuon["nen_khoang"].format(
+                tu=_thang_nhan(d["tu_thang"]), den=_thang_nhan(d["den_thang"]))
+        return ra
 
     # ---- Chủ đề đời sống
     chu_de = []
     for cd in THU_TU_CHU_DE:
-        k = kb["chu_de"][cd]
+        k = cdm[cd]
         goc = []
         trong = []
         if co_gio:
@@ -197,7 +309,7 @@ def doc_du_bao(
                 "ma": ma, "ten": _ten_diem(ma, kb_ht), "ky_hieu": _ky(ma, kb_ht),
                 "cung_ten": ten_cung(p["cung"]), "nha": p["nha"],
                 "loi": loi["sao"].format(
-                    vai_tro=kb["vai_tro"][cd][ma], ht=_ten_diem(ma, kb_ht), cung=ten_cung(p["cung"]),
+                    vai_tro=vai_tro[cd][ma], ht=_ten_diem(ma, kb_ht), cung=ten_cung(p["cung"]),
                     nha=loi["sao_nha"].format(nha=p["nha"]) if p["nha"] else ""),
             })
         thang_mo = [t["thang"] for t in thang_ra if t["nhip"][cd] in ("mo_rong", "hai_mat")]
@@ -212,6 +324,8 @@ def doc_du_bao(
             "sao": sao,
             "thang_mo_rong": thang_mo,
             "thang_sap_xep": thang_siet,
+            "thang_tieu_diem": [t["thang"] for t in thang_ra if t["nhip"][cd] == "tieu_diem"],
+            "nen": _nen(cd),
             "viec": k["viec"],
             "ranh_gioi": k["ranh_gioi"],
             "can_gio": None if co_gio else loi["can_gio"],
@@ -283,7 +397,8 @@ def doc_du_bao(
         "mo_dun": "chiem_tinh",
         "ngay_xem": hn.isoformat(),
         "co_gio_sinh": co_gio,
-        "nhip": kb["nhip"],
+        "nhip": knt["nhip"],
+        "nhan": {k_: khuon[k_] for k_ in ("nhan_tot", "nhan_luu_y", "nhan_viec", "nen_giai_thich")},
         "tong_quan": {
             "ban_cau": ban_cau,
             "goc_chieu": {**dem, "loi": loi_goc},

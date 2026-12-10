@@ -227,3 +227,117 @@ def cham_dinh(natal: dict, ngay_xem: dt.date, them: tuple[str, ...] = (), so_nga
                 })
     ra.sort(key=lambda x: x["ngay"][0])
     return ra
+
+
+# ---------------------------------------------------------------- CT-NT: tín hiệu riêng của TỪNG THÁNG
+# Mộc tinh / Thổ tinh nằm một nhà 1–2,5 năm nên không phân biệt được tháng này với tháng sau. Ba phép dưới đây cho
+# mỗi tháng một bộ dữ kiện riêng: hành tinh nhanh đi qua nhà gốc, trăng mới / trăng tròn, và năm hạn chia tháng.
+
+HANH_TINH_NHANH = ("mat_troi", "thuy_tinh", "kim_tinh", "hoa_tinh")
+_GIO_VN = dt.timedelta(hours=7)      # ngày của trăng mới / trăng tròn ghi theo giờ Việt Nam (khớp mùng 1 âm lịch Việt)
+
+
+def _cuoi_thang(d: dt.date) -> dt.date:
+    return (dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1)) - dt.timedelta(days=1)
+
+
+def qua_nha_thang(natal: dict, ngay_xem: dt.date, so_thang: int = 12) -> list[dict] | None:
+    """Mỗi tháng dương lịch: Mặt Trời, Thuỷ tinh, Kim tinh, Hoả tinh ở nhà gốc nào, từ ngày nào tới ngày nào, bao nhiêu
+    ngày, trong đó bao nhiêu ngày đi lùi (lấy mẫu 12:00 UTC từng ngày). Cần giờ sinh; không có → None."""
+    dinh = _dinh_12(natal)
+    if not dinh:
+        return None
+    ra = []
+    for d0 in _thang_dau(ngay_xem, so_thang):
+        dong: dict = {"thang": d0.strftime("%Y-%m")}
+        so_ngay = _cuoi_thang(d0).day
+        for ma in HANH_TINH_NHANH:
+            theo: dict[int, dict] = {}
+            for i in range(so_ngay):
+                ng = d0 + dt.timedelta(days=i)
+                lon, v = ctl.vi_tri_hanh_tinh(ma, dt.datetime(ng.year, ng.month, ng.day, 12, 0))
+                nha = ctl.nha_cua_kinh_do(lon, dinh)
+                o = theo.setdefault(nha, {"nha": nha, "tu": ng.isoformat(), "den": ng.isoformat(), "so_ngay": 0,
+                                          "nghich_ngay": 0, "nghich_tu": None, "nghich_den": None})
+                o["den"] = ng.isoformat()
+                o["so_ngay"] += 1
+                if v < 0:
+                    o["nghich_ngay"] += 1
+                    o["nghich_tu"] = o["nghich_tu"] or ng.isoformat()
+                    o["nghich_den"] = ng.isoformat()
+            dong[ma] = sorted(theo.values(), key=lambda x: x["tu"])
+        ra.append(dong)
+    return ra
+
+
+def _lech_trang(t: dt.datetime) -> float:
+    ms, _ = ctl.vi_tri_hanh_tinh("mat_troi", t)
+    mn, _ = ctl.vi_tri_hanh_tinh("mat_trang", t)
+    return (mn - ms) % 360.0
+
+
+def tuan_trang(ngay_xem: dt.date, so_thang: int = 12) -> list[dict]:
+    """Mọi lần trăng mới (Mặt Trăng trùng Mặt Trời) và trăng tròn (đối Mặt Trời) trong `so_thang` tháng dương lịch kể từ
+    tháng của `ngay_xem` — thời điểm thật (chia đôi tới < 1 phút). `ngay`, `thang` theo giờ Việt Nam."""
+    ds_thang = _thang_dau(ngay_xem, so_thang)
+    tu = dt.datetime(ds_thang[0].year, ds_thang[0].month, 1) - _GIO_VN
+    c = _cuoi_thang(ds_thang[-1])
+    den = dt.datetime(c.year, c.month, c.day) + dt.timedelta(days=1) - _GIO_VN
+    ra: list[dict] = []
+    t0, e0 = tu, _lech_trang(tu)
+    while t0 < den:
+        t1 = min(t0 + dt.timedelta(days=1), den)
+        e1 = _lech_trang(t1)
+        loai = "trang_moi" if e0 > 270.0 and e1 < 90.0 else "trang_tron" if e0 < 180.0 <= e1 else None
+        if loai:
+            dich = 0.0 if loai == "trang_moi" else 180.0
+            f = lambda t: ((_lech_trang(t) - dich + 180.0) % 360.0) - 180.0   # noqa: E731
+            a, b = t0, t1
+            for _ in range(22):
+                m = a + (b - a) / 2
+                if f(m) < 0:
+                    a = m
+                else:
+                    b = m
+            tm = (a + (b - a) / 2).replace(microsecond=0)
+            lon, _ = ctl.vi_tri_hanh_tinh("mat_trang", tm)
+            ng_vn = (tm + _GIO_VN).date()
+            ra.append({
+                "loai": loai,
+                "thoi_diem_utc": tm.isoformat(),
+                "ngay": ng_vn.isoformat(),
+                "thang": ng_vn.strftime("%Y-%m"),
+                "kinh_do": round(lon, 4),
+                "cung": _cung(lon),
+                "do_cung": _do_cung(lon),
+            })
+        t0, e0 = t1, e1
+    return ra
+
+
+def thang_han(natal: dict, ngay: dt.date) -> dict | None:
+    """Năm hạn chia tháng (monthly profection — Vettius Valens, Anthology IV): từ nhà của năm hạn, mỗi "tháng tuổi"
+    (tính từ ngày sinh trong tháng) trọng tâm dời thêm một nhà trọn cung. Cần giờ sinh."""
+    nam = nam_han(natal, ngay)
+    if not nam:
+        return None
+    ns = dt.date.fromisoformat(natal["dau_vao_da_chuan"]["ngay_sinh"])
+    sn = dt.date.fromisoformat(nam["tu_ngay"])                       # sinh nhật gần nhất
+
+    def _moc(k: int) -> dt.date:                                     # ngày bắt đầu tháng tuổi thứ k kể từ sinh nhật
+        y, m = sn.year + (sn.month - 1 + k) // 12, (sn.month - 1 + k) % 12 + 1
+        return dt.date(y, m, min(ns.day, _cuoi_thang(dt.date(y, m, 1)).day))
+
+    k = (ngay.year - sn.year) * 12 + ngay.month - sn.month
+    if _moc(k) > ngay:
+        k -= 1
+    so = (nam["nha"] - 1 + k) % 12 + 1
+    idx_asc = ctl.CUNG_HOANG_DAO.index(natal["truc"]["asc"]["cung"])
+    cung = ctl.CUNG_HOANG_DAO[(idx_asc + so - 1) % 12]
+    return {
+        "nha": so,
+        "cung": cung,
+        "thang_tuoi": k + 1,
+        "tu_ngay": _moc(k).isoformat(),
+        "den_ngay": (_moc(k + 1) - dt.timedelta(days=1)).isoformat(),
+    }

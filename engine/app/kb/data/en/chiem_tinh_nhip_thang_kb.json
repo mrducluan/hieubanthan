@@ -1,0 +1,482 @@
+{
+ "_nguon": "CT-NT — month-by-month rhythm for the astrology report: Sun, Mercury, Venus and Mars through the natal houses; New and Full Moons in the natal houses; retrogrades; monthly profections (Vettius Valens, Anthology IV); Jupiter and Saturn changing house. Written by the editorial team in the Western tradition; no book quoted. Machine draft pending native review.",
+ "_trang_thai": "nhap_may",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "nhip": {
+  "mo_rong": {
+   "ten": "Opening",
+   "y": "A month with a favorable signal for this area: reach out, propose, try something new."
+  },
+  "sap_xep": {
+   "ten": "Regroup",
+   "y": "A month to give this area more care: slow down a notch and review your tasks and promises."
+  },
+  "hai_mat": {
+   "ten": "Mixed",
+   "y": "A door opens while something else needs tightening: say yes selectively and keep discipline with what you already hold."
+  },
+  "tieu_diem": {
+   "ten": "In focus",
+   "y": "This area is lit up this month: neither easy nor hard, simply worth your time."
+  },
+  "binh": {
+   "ten": "Steady",
+   "y": "No signal of its own for this area this month: keep a steady pace on the year's backdrop."
+  }
+ },
+ "chu_de_them": {
+  "suc_khoe": {
+   "ten": "Health & daily rhythm",
+   "nha": [
+    6,
+    1
+   ],
+   "hanh_tinh": [
+    "mat_troi",
+    "hoa_tinh"
+   ],
+   "diem": [
+    "mat_troi",
+    "asc"
+   ],
+   "mo_ta": "The 6th house covers daily routines, eating and sleeping habits and how you keep your strength; the 1st house covers the body and vitality in general.",
+   "ranh_gioi": "These are lifestyle reminders following astrological rhythm, not a diagnosis and not medical advice; if something feels off, see a doctor.",
+   "viec": [
+    "Keep a fixed bedtime and wake time for 30 days.",
+    "An “Opening” month suits starting a form of exercise or an eating plan you can sustain.",
+    "A “Regroup” month suits doing less, catching up on sleep and booking a routine check-up."
+   ]
+  }
+ },
+ "vai_tro_them": {
+  "suc_khoe": {
+   "mat_troi": "The Sun shows the source of your vitality and what recharges you.",
+   "hoa_tinh": "Mars shows how you spend your energy and when you tend to push too hard."
+  }
+ },
+ "nha_ngan": {
+  "1": "self, body",
+  "2": "money you earn",
+  "3": "skills, paperwork, short trips",
+  "4": "home, family",
+  "5": "dating, joy",
+  "6": "daily work, routines",
+  "7": "partner, one-to-one ties",
+  "8": "shared money, debt",
+  "9": "higher learning, long trips",
+  "10": "career, standing",
+  "11": "friends, groups",
+  "12": "rest, behind-the-scenes"
+ },
+ "khuon": {
+  "qua": "{ht} moves through your house {nha} ({nha_ngan}) from {tu} to {den}",
+  "nghich": "{ht} is retrograde in your house {nha} ({nha_ngan}) from {tu} to {den}",
+  "trang_moi": "New Moon on {ngay} in {cung}, falling in your house {nha} ({nha_ngan})",
+  "trang_tron": "Full Moon on {ngay} in {cung}, falling in your house {nha} ({nha_ngan})",
+  "thang_han": "From {tu} to {den}, the monthly profection puts the focus on house {nha} ({nha_ngan})",
+  "vao": "{ht} enters your house {nha} ({nha_ngan}) this month",
+  "cham": "{tr} {loai} your {na} ({ngay}) — {na} stands for {y_diem}",
+  "nhan_qua": "{ht} in house {nha}",
+  "nhan_nghich": "{ht} retrograde in house {nha}",
+  "nhan_trang_moi": "New Moon {ngay}, house {nha}",
+  "nhan_trang_tron": "Full Moon {ngay}, house {nha}",
+  "nhan_thang_han": "Monthly profection in house {nha}",
+  "nhan_vao": "{ht} enters house {nha}",
+  "nen_tieu_de": "{ht} in house {nha} ({nha_ngan})",
+  "nen_ca": "throughout the next 12 months",
+  "nen_khoang": "from {tu} to {den}",
+  "nen_giai_thich": "This part does not change month to month; read each month's rhythm in the grid against it.",
+  "qua_mot": "{ht} is in your house {nha} ({nha_ngan}) all month",
+  "cham_tron": "{tr} {loai} your {na} ({ngay})",
+  "nhan_tot": "Upside",
+  "nhan_luu_y": "Watch for",
+  "nhan_viec": "What to do"
+ },
+ "tin_hieu": {
+  "mat_troi_qua": {
+   "tien_bac": {
+    "tot": "Money matters are plain to see: which items pay off and which ones drain.",
+    "luu_y": "Spending to be noticed or to save face comes easily.",
+    "viec": "Review last month's income and spending and set one savings figure for this month."
+   },
+   "cong_viec": {
+    "tot": "Your work is more visible; a good time to report results and take the lead part.",
+    "luu_y": "You may take all the credit and forget your co-workers.",
+    "viec": "Pick one finished piece of work and present it to the person who needs to know."
+   },
+   "tinh_cam": {
+    "tot": "You are magnetic and can say clearly what you want in love.",
+    "luu_y": "You may ask for more attention than your partner can give.",
+    "viec": "Plan one evening just for the two of you, or for yourself if you are single."
+   },
+   "gia_dinh": {
+    "tot": "It is easier to draw close to family and be home more.",
+    "luu_y": "Home fills your mind and outside duties may slip.",
+    "viec": "Arrange one meal this month with everyone at the table."
+   },
+   "hoc_xa": {
+    "tot": "You are eager to learn and travel and may find a direction that excites you.",
+    "luu_y": "You may start too many things and finish none.",
+    "viec": "Choose one topic you want to understand and finish one book on it."
+   },
+   "suc_khoe": {
+    "tot": "Vitality rises; a good time to reset sleep and meals.",
+    "luu_y": "You may overestimate your strength and pay for it later.",
+    "viec": "Log your bedtime and wake time for one week."
+   }
+  },
+  "thuy_qua": {
+   "tien_bac": {
+    "tot": "Negotiating, asking prices and doing the sums all go smoothly.",
+    "luu_y": "With many numbers and papers at once, you may sign before reading everything.",
+    "viec": "Gather your money-related bills and contracts in one place and reread them."
+   },
+   "cong_viec": {
+    "tot": "Your ideas are heard; meetings, writing and presenting go well.",
+    "luu_y": "Messages and meetings pile up and dilute your main task.",
+    "viec": "Write your proposal on one page and send it."
+   },
+   "tinh_cam": {
+    "tot": "Talking comes easily between you two; a good time to say what you kept inside.",
+    "luu_y": "Much talking and little listening turns into arguing over who is right.",
+    "viec": "Ask your partner one question you have never asked, then listen to the whole answer."
+   },
+   "gia_dinh": {
+    "tot": "What needs discussing at home is easy to raise and agree on.",
+    "luu_y": "Talk may go round in circles with no one taking the task.",
+    "viec": "Call a relative you have not spoken to in a long time."
+   },
+   "hoc_xa": {
+    "tot": "You take in material quickly; good for exams, applications and bookings.",
+    "luu_y": "You may skim: knowing a lot, mastering little.",
+    "viec": "Check the documents and deadlines for your studies or upcoming trip."
+   },
+   "suc_khoe": {
+    "tot": "It is easier to learn what your body needs.",
+    "luu_y": "Reading too much breeds worry; ask a professional when unsure.",
+    "viec": "Write down the questions you want to ask a doctor if something is on your mind."
+   }
+  },
+  "kim_qua": {
+   "tien_bac": {
+    "tot": "Money feels easier: small sums, gifts or helpful people come your way.",
+    "luu_y": "Impulse buys and spending on pretty things you do not need come easily.",
+    "viec": "Set aside a fixed amount for fun in advance and save the rest."
+   },
+   "cong_viec": {
+    "tot": "Work relationships are smooth and goodwill and help come easily.",
+    "luu_y": "You may be too obliging and accept tasks that are not yours.",
+    "viec": "Thank one colleague specifically and ask for what you need."
+   },
+   "tinh_cam": {
+    "tot": "Affection warms up; meeting people and making up come easily.",
+    "luu_y": "You may keep the peace and dodge what needs saying.",
+    "viec": "Suggest a date yourself, or accept an invitation you usually decline."
+   },
+   "gia_dinh": {
+    "tot": "The mood at home is gentle; good for decorating, hosting and mending ties.",
+    "luu_y": "Spending on the home and on gatherings may run high.",
+    "viec": "Refresh one corner of your home to make it more pleasant."
+   },
+   "hoc_xa": {
+    "tot": "Study and travel bring joy and you may meet like-minded people far away.",
+    "luu_y": "Fun may crowd out coursework and travel budgets may overrun.",
+    "viec": "Go somewhere you have never been, even for a day."
+   },
+   "suc_khoe": {
+    "tot": "Your body feels at ease; a good time for gentle self-care.",
+    "luu_y": "Sweets and skipping exercise are tempting.",
+    "viec": "Pick one pleasant habit for your body: an afternoon walk, or bed 30 minutes earlier."
+   }
+  },
+  "hoa_qua": {
+   "tien_bac": {
+    "tot": "You have the drive and nerve to earn more and to collect what you are owed.",
+    "luu_y": "Money goes out fast and impatience pushes hasty decisions.",
+    "viec": "For any large expense, sleep on it before deciding."
+   },
+   "cong_viec": {
+    "tot": "You can push ahead and finish hard tasks long left undone.",
+    "luu_y": "Work piles up and friction with co-workers comes easily.",
+    "viec": "Put your energy into the single most important task; answer harsh words the next day."
+   },
+   "tinh_cam": {
+    "tot": "Attraction is strong and you dare to make the first move.",
+    "luu_y": "Heated arguments and harsh words come easily.",
+    "viec": "When things heat up, agree to continue the talk in 20 minutes."
+   },
+   "gia_dinh": {
+    "tot": "You have the energy for repairs, clearing out and overdue chores.",
+    "luu_y": "Voices rise more easily at home.",
+    "viec": "Channel the heat into physical chores: clear the storage, fix what is broken."
+   },
+   "hoc_xa": {
+    "tot": "You set off eagerly and intensive study pays off.",
+    "luu_y": "Haste on the road and with paperwork, and arguing too hard, are likely.",
+    "viec": "Travel a notch slower than usual and check documents twice."
+   },
+   "suc_khoe": {
+    "tot": "Energy is high; good for regular training.",
+    "luu_y": "Overdoing it and bumps from rushing come easily.",
+    "viec": "Move every day to burn off steam and warm up properly before exercise."
+   }
+  },
+  "nghich_thuy_tinh": {
+   "tien_bac": {
+    "tot": "A good time to check the books and reclaim wrongly charged sums.",
+    "luu_y": "Missed bills, mixed-up numbers and misread money terms come easily.",
+    "viec": "Check your statements and automatic payments; read any new contract twice."
+   },
+   "cong_viec": {
+    "tot": "A good time to fix old work, finish open tasks and revive old contacts.",
+    "luu_y": "Messages, schedules and documents glitch more often.",
+    "viec": "Back up files, reconfirm meetings and finish open tasks before taking new ones."
+   },
+   "tinh_cam": {
+    "tot": "A good time to clear up an old matter that still snags.",
+    "luu_y": "Words are easily misunderstood; old flames and old stories resurface.",
+    "viec": "Say important things in person rather than by text; ask again when the meaning is unclear."
+   },
+   "gia_dinh": {
+    "tot": "A good time to find lost papers and get back in touch with relatives.",
+    "luu_y": "Old family matters get stirred up; property papers are easily incomplete.",
+    "viec": "Find and reorganize your family's important documents."
+   },
+   "hoc_xa": {
+    "tot": "A good time to review, correct and relearn the gaps.",
+    "luu_y": "Travel plans and applications are prone to errors and delays.",
+    "viec": "Leave extra time for every trip; review old material rather than starting new."
+   },
+   "suc_khoe": {
+    "tot": "A good time to return to a good habit you dropped.",
+    "luu_y": "Timing slips easily and the mind feels tense.",
+    "viec": "Return to one good habit you dropped; if you have an appointment, reconfirm the time."
+   }
+  },
+  "nghich_kim_tinh": {
+   "tien_bac": {
+    "tot": "A good time to see which spending truly feels worthwhile.",
+    "luu_y": "Things bought now may lose their appeal later.",
+    "viec": "Postpone costly beauty or leisure purchases; review your monthly subscriptions."
+   },
+   "cong_viec": {
+    "tot": "A good time to mend a work relationship that has cooled.",
+    "luu_y": "You may feel under-recognized and lose interest.",
+    "viec": "Write down what you want to be recognized for and choose a calm moment to say it."
+   },
+   "tinh_cam": {
+    "tot": "A good time to understand again what you need in love.",
+    "luu_y": "Love dips and an ex may get in touch; hold off on big joint decisions.",
+    "viec": "Ask yourself what you need from the relationship; hold off on big joint decisions."
+   },
+   "gia_dinh": {
+    "tot": "A good time to say thank you and make up over old matters at home.",
+    "luu_y": "Self-pity and comparison within the family come easily.",
+    "viec": "Say a thank-you you still owe someone at home."
+   },
+   "hoc_xa": {
+    "tot": "A good time to choose again what you truly enjoy learning.",
+    "luu_y": "Enthusiasm for study and travel dips.",
+    "viec": "Drop one course or travel plan that no longer brings you joy."
+   },
+   "suc_khoe": {
+    "tot": "A good time to rest and care for yourself simply.",
+    "luu_y": "You may over-indulge or be too hard on yourself; hold off on major changes to your looks.",
+    "viec": "Keep meals and sleep regular; hold off on major changes to your appearance."
+   }
+  },
+  "nghich_hoa_tinh": {
+   "tien_bac": {
+    "tot": "A good time to fix ways of earning that cost effort for little return.",
+    "luu_y": "Earning feels slow and frustrating; hold off on new ventures.",
+    "viec": "Review how you earn and fix what costs effort for little return; hold off on new ventures."
+   },
+   "cong_viec": {
+    "tot": "A good time to polish what you have and fix old errors.",
+    "luu_y": "Progress slows, some work must be redone and anger gets bottled up.",
+    "viec": "Polish what you already have rather than launching a new project."
+   },
+   "tinh_cam": {
+    "tot": "A good time to understand what irritates you in the relationship.",
+    "luu_y": "Irritation builds unspoken.",
+    "viec": "Say what bothers you with a sentence that starts with “I feel…”."
+   },
+   "gia_dinh": {
+    "tot": "A good time to settle one lingering household matter.",
+    "luu_y": "Old conflicts flare up again; home repairs run late.",
+    "viec": "Settle one lingering household matter rather than starting a big repair."
+   },
+   "hoc_xa": {
+    "tot": "A good time to learn slowly but surely, in small steps.",
+    "luu_y": "Travel plans and exams are prone to postponement; studying feels sluggish.",
+    "viec": "Break study goals down into one manageable part a day."
+   },
+   "suc_khoe": {
+    "tot": "A good time for light exercise and recovery.",
+    "luu_y": "Energy drops faster than usual and pushing too hard wears you out.",
+    "viec": "Lower exercise intensity and sleep enough; rest when tired, and see a doctor if tiredness lingers."
+   }
+  },
+  "trang_moi": {
+   "tien_bac": {
+    "tot": "A good time to start a new money habit.",
+    "luu_y": "It is only a seed; do not expect money to arrive right away.",
+    "viec": "Open a small savings pot or set an income goal for six months."
+   },
+   "cong_viec": {
+    "tot": "A good time to begin a task, a role or a new way of working.",
+    "luu_y": "Information is still thin at the start; avoid promising tight deadlines.",
+    "viec": "Write down one thing you want to start and take the first step that same week."
+   },
+   "tinh_cam": {
+    "tot": "A good time for beginnings: meeting someone, a first date, or resetting how you two spend time.",
+    "luu_y": "Feelings are still new; do not rush to label the relationship.",
+    "viec": "Name one thing you want the two of you to do together this month."
+   },
+   "gia_dinh": {
+    "tot": "A good time to start something at home: moving in, rearranging a room, a new routine.",
+    "luu_y": "A new routine needs everyone's agreement; imposed, it will not last.",
+    "viec": "Choose one shared household routine and begin it that week."
+   },
+   "hoc_xa": {
+    "tot": "A good time to enroll, begin a subject or plan a trip.",
+    "luu_y": "Early zeal fades fast, so choose a manageable load.",
+    "viec": "Sign up or schedule study time for what you intend to start."
+   },
+   "suc_khoe": {
+    "tot": "A good time to begin a new daily habit.",
+    "luu_y": "Starting too hard makes it difficult to keep up.",
+    "viec": "Pick one small habit and keep it for 21 days."
+   }
+  },
+  "trang_tron": {
+   "tien_bac": {
+    "tot": "You see the results of recent months' earning and spending; a good time to close out one item.",
+    "luu_y": "Emotional spending comes easily around this date.",
+    "viec": "Close out one item: pay it off, collect it, or decide to let it go."
+   },
+   "cong_viec": {
+    "tot": "A piece of work reaches its conclusion and results are plain to see.",
+    "luu_y": "Feelings at work run high and words may go too far.",
+    "viec": "Finish and hand over one open task."
+   },
+   "tinh_cam": {
+    "tot": "Feelings get spoken and you see where the two of you stand.",
+    "luu_y": "Emotions peak; sulking and overreacting come easily.",
+    "viec": "Say one true thing, in a gentle voice."
+   },
+   "gia_dinh": {
+    "tot": "Family matters are faced directly and understanding grows once things are said.",
+    "luu_y": "Emotions run high and a relative's pride is easily hurt.",
+    "viec": "Spend one evening at home and let a family member say everything."
+   },
+   "hoc_xa": {
+    "tot": "A stretch of study or a journey reaches its summing-up and you see how far you have come.",
+    "luu_y": "Impatience rises when results fall short of hopes.",
+    "viec": "Write down three things you have learned in the past half year."
+   },
+   "suc_khoe": {
+    "tot": "Your body makes its needs clear.",
+    "luu_y": "Light sleep and restlessness are common around this date.",
+    "viec": "Go to bed early for a few days around the Full Moon and cut afternoon coffee."
+   }
+  },
+  "thang_han": {
+   "tien_bac": {
+    "tot": "Money tasks done this month tend to get finished.",
+    "luu_y": "Left alone, pending money matters roll into next month.",
+    "viec": "Deal with one money matter you have been putting off."
+   },
+   "cong_viec": {
+    "tot": "Hours put into work this month show clear results.",
+    "luu_y": "You may borrow time from family and from sleep.",
+    "viec": "Block two sessions a week for your most important task."
+   },
+   "tinh_cam": {
+    "tot": "Time given to your partner, or to finding one, means more this month.",
+    "luu_y": "High expectations make small things disappointing.",
+    "viec": "Give one full weekend day to your love life."
+   },
+   "gia_dinh": {
+    "tot": "Household and parental matters handled this month tend to be completed well.",
+    "luu_y": "Home takes up space; give notice at work in advance.",
+    "viec": "Visit home or complete one thing you promised a relative."
+   },
+   "hoc_xa": {
+    "tot": "Time spent studying this month stays with you.",
+    "luu_y": "You may want too much; choose one thing.",
+    "viec": "Give 30 minutes a day to study all month."
+   },
+   "suc_khoe": {
+    "tot": "Caring for your body this month makes a visible difference.",
+    "luu_y": "Long-ignored tiredness may surface; if it lingers, see a doctor.",
+    "viec": "Book a routine check-up if it has been more than a year."
+   }
+  },
+  "moc_vao": {
+   "tien_bac": {
+    "tot": "This opens a long stretch with more chances for extra income and helpful people around money.",
+    "luu_y": "Loose spending and lending or borrowing beyond your means also come easily.",
+    "viec": "Write down two ways to raise your income that you want to try in the coming year."
+   },
+   "cong_viec": {
+    "tot": "This opens a long stretch with more work and more roles coming your way.",
+    "luu_y": "You may take on too much and over-promise.",
+    "viec": "Tell your manager the direction you want to grow in."
+   },
+   "tinh_cam": {
+    "tot": "This opens a long stretch with wider doors in love and a better chance of meeting a good match.",
+    "luu_y": "You may promise more than you can keep.",
+    "viec": "Say yes more often to chances to meet people."
+   },
+   "gia_dinh": {
+    "tot": "This opens a long stretch of growth in home and family matters.",
+    "luu_y": "Housing plans may outgrow your budget.",
+    "viec": "Discuss one plan about where you live with your family."
+   },
+   "hoc_xa": {
+    "tot": "This opens a long stretch that favors higher learning and long trips.",
+    "luu_y": "You may follow many directions and complete none.",
+    "viec": "Choose one course or one major trip for the coming year."
+   },
+   "suc_khoe": {
+    "tot": "This opens a long stretch where the body recovers easily.",
+    "luu_y": "Weight is easily gained from too much comfort.",
+    "viec": "Choose a form of exercise you enjoy enough to keep up."
+   }
+  },
+  "tho_vao": {
+   "tien_bac": {
+    "tot": "This opens a long stretch suited to steadying your income and paying down debt.",
+    "luu_y": "Money comes in more slowly and burdens are clearer; avoid large loans.",
+    "viec": "List your debts and fixed payments and choose one to reduce first."
+   },
+   "cong_viec": {
+    "tot": "This opens a long stretch in which steady effort builds a solid position.",
+    "luu_y": "Responsibility grows heavier and results come slowly.",
+    "viec": "Choose one foundational skill and learn it thoroughly."
+   },
+   "tinh_cam": {
+    "tot": "This opens a long stretch in which a serious relationship is strengthened.",
+    "luu_y": "Relationships are tested; distance grows when you talk little.",
+    "viec": "State plainly which responsibilities each of you carries."
+   },
+   "gia_dinh": {
+    "tot": "This opens a long stretch suited to foundations: housing, papers, caring for parents.",
+    "luu_y": "Family duties weigh more.",
+    "viec": "Review property papers and the plan for looking after your parents."
+   },
+   "hoc_xa": {
+    "tot": "This opens a long stretch suited to deep study in one direction and to earning a qualification.",
+    "luu_y": "Study feels heavy and trips need careful preparation.",
+    "viec": "Choose one main field of study and drop a side one."
+   },
+   "suc_khoe": {
+    "tot": "This opens a long stretch suited to building a disciplined routine.",
+    "luu_y": "Late nights and skipped meals cost more than before; a general check-up is wise.",
+    "viec": "Get a general check-up as a baseline, then keep a fixed bedtime."
+   }
+  }
+ }
+}

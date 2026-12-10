@@ -1,0 +1,482 @@
+{
+ "_nguon": "CT-NT — nhịp từng tháng của Báo cáo chiêm tinh: Mặt Trời, Thuỷ tinh, Kim tinh, Hoả tinh đi qua nhà gốc; trăng mới, trăng tròn rơi vào nhà gốc; hành tinh đi lùi; năm hạn chia tháng (monthly profection, Vettius Valens — Anthology IV); Mộc tinh, Thổ tinh đổi nhà. Ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích nguyên văn sách nào. Bản nháp do máy soạn, chờ chủ dự án đọc duyệt.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "nhip": {
+  "mo_rong": {
+   "ten": "Mở rộng",
+   "y": "Tháng có tín hiệu thuận cho mảng này: nên chủ động gặp người, đề xuất, thử điều mới."
+  },
+  "sap_xep": {
+   "ten": "Sắp xếp lại",
+   "y": "Tháng nên chú ý mảng này hơn: làm chậm lại một nhịp, rà lại việc và lời đã hứa."
+  },
+  "hai_mat": {
+   "ten": "Hai mặt",
+   "y": "Tháng vừa có cửa mở vừa có việc cần siết lại: mở có chọn lọc, giữ kỷ luật với phần đã nhận."
+  },
+  "tieu_diem": {
+   "ten": "Trọng tâm",
+   "y": "Tháng mảng này được soi tới: không nghiêng về thuận hay khó, đáng dành thời gian cho nó."
+  },
+  "binh": {
+   "ten": "Bình thường",
+   "y": "Tháng không có tín hiệu riêng cho mảng này: giữ nhịp đều theo nền chung của năm."
+  }
+ },
+ "chu_de_them": {
+  "suc_khoe": {
+   "ten": "Sức khoẻ & nếp sống",
+   "nha": [
+    6,
+    1
+   ],
+   "hanh_tinh": [
+    "mat_troi",
+    "hoa_tinh"
+   ],
+   "diem": [
+    "mat_troi",
+    "asc"
+   ],
+   "mo_ta": "Nhà 6 nói về nếp sinh hoạt hằng ngày, thói quen ăn ngủ và cách bạn giữ sức; nhà 1 nói về cơ thể và sức sống nói chung.",
+   "ranh_gioi": "Đây là lời nhắc giữ nếp sống theo nhịp chiêm tinh, không phải chẩn đoán và không thay lời bác sĩ; có dấu hiệu bất thường thì nên đi khám.",
+   "viec": [
+    "Giữ giờ ngủ và giờ dậy cố định trong 30 ngày.",
+    "Tháng “Mở rộng” hợp để bắt đầu một môn vận động, một chế độ ăn dễ theo.",
+    "Tháng “Sắp xếp lại” hợp để bớt việc, ngủ bù, đi khám định kỳ."
+   ]
+  }
+ },
+ "vai_tro_them": {
+  "suc_khoe": {
+   "mat_troi": "Mặt Trời cho thấy nguồn sức sống của bạn và điều giúp bạn nạp lại sức.",
+   "hoa_tinh": "Hoả tinh cho thấy cách bạn dùng sức, lúc nào dễ cố quá."
+  }
+ },
+ "nha_ngan": {
+  "1": "bản thân, cơ thể",
+  "2": "tiền tự làm ra",
+  "3": "học kỹ năng, giấy tờ, đi lại gần",
+  "4": "nhà cửa, gia đình",
+  "5": "hẹn hò, niềm vui",
+  "6": "việc hằng ngày, nếp sinh hoạt",
+  "7": "bạn đời, đối tác",
+  "8": "tiền chung, vay nợ",
+  "9": "học cao, đi xa",
+  "10": "nghề nghiệp, vị trí",
+  "11": "bạn bè, nhóm",
+  "12": "nghỉ ngơi, việc phía sau"
+ },
+ "khuon": {
+  "qua": "{ht} đi qua nhà {nha} ({nha_ngan}) từ {tu} đến {den}",
+  "nghich": "{ht} đi lùi trong nhà {nha} ({nha_ngan}) từ {tu} đến {den}",
+  "trang_moi": "Trăng mới ngày {ngay} ở {cung}, rơi vào nhà {nha} ({nha_ngan})",
+  "trang_tron": "Trăng tròn ngày {ngay} ở {cung}, rơi vào nhà {nha} ({nha_ngan})",
+  "thang_han": "Từ {tu} đến {den}, phép năm hạn chia tháng đặt trọng tâm vào nhà {nha} ({nha_ngan})",
+  "vao": "{ht} bước vào nhà {nha} ({nha_ngan}) trong tháng này",
+  "cham": "{tr} {loai} {na} của bạn ({ngay}) — {na} nói về {y_diem}",
+  "nhan_qua": "{ht} qua nhà {nha}",
+  "nhan_nghich": "{ht} đi lùi ở nhà {nha}",
+  "nhan_trang_moi": "Trăng mới {ngay}, nhà {nha}",
+  "nhan_trang_tron": "Trăng tròn {ngay}, nhà {nha}",
+  "nhan_thang_han": "Tháng năm hạn ở nhà {nha}",
+  "nhan_vao": "{ht} vào nhà {nha}",
+  "nen_tieu_de": "{ht} ở nhà {nha} ({nha_ngan})",
+  "nen_ca": "suốt 12 tháng tới",
+  "nen_khoang": "từ {tu} đến {den}",
+  "nen_giai_thich": "Phần này không đổi theo tháng; nhịp từng tháng trong bảng đọc trên nền này.",
+  "qua_mot": "{ht} ở nhà {nha} ({nha_ngan}) cả tháng",
+  "cham_tron": "{tr} {loai} {na} của bạn ({ngay})",
+  "nhan_tot": "Điểm tốt",
+  "nhan_luu_y": "Cần lưu ý",
+  "nhan_viec": "Việc nên làm"
+ },
+ "tin_hieu": {
+  "mat_troi_qua": {
+   "tien_bac": {
+    "tot": "Chuyện tiền hiện rõ, dễ thấy khoản nào đang sinh lời, khoản nào đang hao.",
+    "luu_y": "Dễ tiêu để được nhìn nhận, mua vì sĩ diện.",
+    "viec": "Tổng kết thu chi của tháng trước, chốt một con số để dành cho tháng này."
+   },
+   "cong_viec": {
+    "tot": "Việc bạn làm được nhìn thấy nhiều hơn, hợp để báo cáo kết quả, nhận phần việc chính.",
+    "luu_y": "Dễ ôm hết về mình, quên ghi công người cùng làm.",
+    "viec": "Chọn một việc đã xong và trình bày với người cần biết."
+   },
+   "tinh_cam": {
+    "tot": "Bạn có sức hút và dễ nói rõ điều mình muốn trong chuyện tình cảm.",
+    "luu_y": "Dễ đòi được chú ý nhiều hơn mức người ấy cho được.",
+    "viec": "Hẹn một buổi riêng cho hai người, hoặc cho chính mình nếu đang một mình."
+   },
+   "gia_dinh": {
+    "tot": "Dễ gần lại với người thân, có mặt ở nhà nhiều hơn.",
+    "luu_y": "Chuyện nhà chiếm nhiều tâm trí, dễ lơ việc bên ngoài.",
+    "viec": "Sắp một bữa cơm đủ người trong tháng."
+   },
+   "hoc_xa": {
+    "tot": "Ham học, ham đi, dễ tìm được hướng mới làm mình hứng khởi.",
+    "luu_y": "Dễ ôm nhiều thứ cùng lúc, học đâu bỏ đó.",
+    "viec": "Chọn một chủ đề muốn hiểu và đọc xong một cuốn sách về nó."
+   },
+   "suc_khoe": {
+    "tot": "Sức sống lên, hợp để chỉnh lại giờ ngủ, bữa ăn.",
+    "luu_y": "Dễ ỷ sức, làm quá rồi mệt dồn.",
+    "viec": "Ghi giờ đi ngủ và giờ dậy trong một tuần."
+   }
+  },
+  "thuy_qua": {
+   "tien_bac": {
+    "tot": "Thương lượng, hỏi giá, tính toán về tiền đều trôi chảy.",
+    "luu_y": "Nhiều con số, giấy tờ cùng lúc, dễ ký khi chưa đọc hết.",
+    "viec": "Gom hoá đơn, hợp đồng liên quan tới tiền vào một chỗ và đọc lại."
+   },
+   "cong_viec": {
+    "tot": "Ý kiến của bạn dễ được nghe; họp, viết, trình bày đều thuận.",
+    "luu_y": "Tin nhắn, cuộc họp dồn dập, dễ loãng việc chính.",
+    "viec": "Viết gọn đề xuất của bạn trong một trang rồi gửi đi."
+   },
+   "tinh_cam": {
+    "tot": "Hai người dễ nói chuyện, hợp để nói điều còn để trong lòng.",
+    "luu_y": "Nói nhiều mà nghe ít thì dễ thành tranh lý.",
+    "viec": "Hỏi người ấy một câu bạn chưa từng hỏi, rồi nghe hết câu trả lời."
+   },
+   "gia_dinh": {
+    "tot": "Chuyện cần bàn trong nhà dễ nói ra và thống nhất.",
+    "luu_y": "Dễ bàn tới bàn lui mà chưa ai nhận làm.",
+    "viec": "Gọi cho một người thân lâu chưa nói chuyện."
+   },
+   "hoc_xa": {
+    "tot": "Học nhanh vào, hợp thi cử, nộp hồ sơ, đặt vé.",
+    "luu_y": "Dễ học lướt, biết nhiều mà chưa chắc.",
+    "viec": "Soát lại giấy tờ và hạn nộp của việc học hoặc chuyến đi sắp tới."
+   },
+   "suc_khoe": {
+    "tot": "Dễ tìm hiểu và hiểu rõ hơn cơ thể mình cần gì.",
+    "luu_y": "Dễ đọc nhiều rồi tự lo; thắc mắc thì hỏi người có chuyên môn.",
+    "viec": "Viết ra các câu muốn hỏi bác sĩ nếu đang có điều băn khoăn."
+   }
+  },
+  "kim_qua": {
+   "tien_bac": {
+    "tot": "Tiền bạc dễ chịu hơn, dễ có khoản vào nhỏ, quà, hay người giúp.",
+    "luu_y": "Dễ mua sắm theo thích, tiêu cho thứ đẹp mà chưa cần.",
+    "viec": "Đặt trước một khoản được phép tiêu cho niềm vui, phần còn lại để dành."
+   },
+   "cong_viec": {
+    "tot": "Quan hệ nơi làm việc êm, dễ được quý mến và giúp đỡ.",
+    "luu_y": "Dễ cả nể, nhận lời việc không phải của mình.",
+    "viec": "Cảm ơn cụ thể một đồng nghiệp, mở lời nhờ điều bạn cần."
+   },
+   "tinh_cam": {
+    "tot": "Tình cảm ấm lên, dễ gặp gỡ, dễ làm lành.",
+    "luu_y": "Dễ chiều nhau cho êm mà né chuyện cần nói.",
+    "viec": "Chủ động rủ một buổi hẹn, hoặc nhận lời mời bạn hay từ chối."
+   },
+   "gia_dinh": {
+    "tot": "Không khí trong nhà dịu, hợp để trang trí, đón khách, làm lành với người thân.",
+    "luu_y": "Dễ chi nhiều cho nhà cửa, tiệc tùng.",
+    "viec": "Sửa sang một góc nhà cho dễ chịu hơn."
+   },
+   "hoc_xa": {
+    "tot": "Việc học và chuyến đi mang lại niềm vui, dễ gặp người hợp ý ở nơi xa.",
+    "luu_y": "Ham vui dễ lơ bài vở, tiêu quá tay khi đi chơi.",
+    "viec": "Đi một nơi chưa từng tới, dù chỉ trong ngày."
+   },
+   "suc_khoe": {
+    "tot": "Cơ thể dễ chịu, hợp để chăm mình nhẹ nhàng.",
+    "luu_y": "Dễ ăn ngọt, lười vận động.",
+    "viec": "Chọn một thói quen dễ chịu cho cơ thể: đi bộ buổi chiều, ngủ sớm hơn 30 phút."
+   }
+  },
+  "hoa_qua": {
+   "tien_bac": {
+    "tot": "Có sức và có gan để kiếm thêm, đòi khoản người khác đang nợ mình.",
+    "luu_y": "Tiền ra nhanh, dễ quyết vội vì nóng lòng.",
+    "viec": "Khoản chi lớn: chờ qua một đêm rồi mới quyết."
+   },
+   "cong_viec": {
+    "tot": "Có sức bứt lên, làm được việc khó đã để lâu.",
+    "luu_y": "Việc dồn dập, dễ va chạm với người cùng làm.",
+    "viec": "Chọn một việc quan trọng nhất để dồn sức; lời khó nghe thì để hôm sau mới trả lời."
+   },
+   "tinh_cam": {
+    "tot": "Sức hút mạnh, dám chủ động.",
+    "luu_y": "Dễ cãi nhau vì nóng, nói lời nặng.",
+    "viec": "Khi nóng lên, hẹn nói tiếp sau 20 phút."
+   },
+   "gia_dinh": {
+    "tot": "Có sức để sửa sang, dọn dẹp, giải quyết việc nhà tồn đọng.",
+    "luu_y": "Trong nhà dễ to tiếng.",
+    "viec": "Dồn sức nóng vào việc tay chân: dọn kho, sửa thứ đang hỏng."
+   },
+   "hoc_xa": {
+    "tot": "Hăng hái lên đường, học kiểu nước rút có hiệu quả.",
+    "luu_y": "Dễ vội khi đi đường và khi nộp giấy tờ, tranh luận quá đà.",
+    "viec": "Đi đường chậm hơn thường lệ một nhịp; soát giấy tờ hai lần."
+   },
+   "suc_khoe": {
+    "tot": "Năng lượng cao, hợp để tập luyện đều.",
+    "luu_y": "Dễ quá sức, va quệt vì vội.",
+    "viec": "Vận động đều mỗi ngày để xả sức, khởi động kỹ trước khi tập."
+   }
+  },
+  "nghich_thuy_tinh": {
+   "tien_bac": {
+    "tot": "Hợp để soát lại sổ sách, đòi lại khoản bị tính sai.",
+    "luu_y": "Dễ sót hoá đơn, nhầm số, hiểu lệch điều khoản về tiền.",
+    "viec": "Soát lại sao kê và các khoản trừ tự động; hợp đồng mới thì đọc hai lần."
+   },
+   "cong_viec": {
+    "tot": "Hợp để sửa việc cũ, làm xong việc dở, nối lại mối liên hệ cũ.",
+    "luu_y": "Thư từ, lịch hẹn, tài liệu dễ trục trặc.",
+    "viec": "Sao lưu tài liệu, xác nhận lại lịch họp, làm xong việc dở trước khi nhận việc mới."
+   },
+   "tinh_cam": {
+    "tot": "Hợp để nói lại cho rõ một chuyện cũ còn vướng.",
+    "luu_y": "Dễ hiểu lầm lời nói; người cũ, chuyện cũ hay được nhắc lại.",
+    "viec": "Chuyện quan trọng thì nói trực tiếp thay vì nhắn tin; hỏi lại khi chưa rõ ý."
+   },
+   "gia_dinh": {
+    "tot": "Hợp để tìm lại giấy tờ, nối lại liên lạc với họ hàng.",
+    "luu_y": "Chuyện cũ trong nhà dễ bị khơi lại; giấy tờ nhà cửa dễ thiếu sót.",
+    "viec": "Tìm và sắp lại giấy tờ quan trọng của gia đình."
+   },
+   "hoc_xa": {
+    "tot": "Hợp để ôn lại, sửa bài, học lại phần còn hổng.",
+    "luu_y": "Lịch đi lại, hồ sơ dễ sai sót, chậm trễ.",
+    "viec": "Chừa thêm thời gian cho mỗi chuyến đi; ôn lại bài cũ thay vì học bài mới."
+   },
+   "suc_khoe": {
+    "tot": "Hợp để quay lại một thói quen tốt đã bỏ.",
+    "luu_y": "Giờ giấc dễ xáo trộn, đầu óc căng.",
+    "viec": "Quay lại một thói quen tốt đã bỏ; nếu có lịch khám thì xác nhận lại giờ."
+   }
+  },
+  "nghich_kim_tinh": {
+   "tien_bac": {
+    "tot": "Hợp để nhìn lại mình tiêu tiền vào đâu thì thấy đáng.",
+    "luu_y": "Món mua lúc này dễ hết thích sau đó.",
+    "viec": "Hoãn món mua đắt để làm đẹp, hưởng thụ; xem lại các gói đang trả hằng tháng."
+   },
+   "cong_viec": {
+    "tot": "Hợp để hàn gắn một quan hệ công việc đã nguội.",
+    "luu_y": "Dễ thấy mình chưa được ghi nhận, sinh chán.",
+    "viec": "Viết ra điều bạn muốn được ghi nhận, chọn lúc bình tĩnh để nói."
+   },
+   "tinh_cam": {
+    "tot": "Hợp để hiểu lại mình cần gì trong tình cảm.",
+    "luu_y": "Tình cảm chùng xuống, người cũ có thể liên lạc; chưa nên quyết chuyện lớn của hai người.",
+    "viec": "Tự hỏi mình cần gì trong mối quan hệ; chưa vội quyết chuyện lớn của hai người."
+   },
+   "gia_dinh": {
+    "tot": "Hợp để nói lời cảm ơn, làm lành chuyện cũ trong nhà.",
+    "luu_y": "Dễ tủi thân, so bì trong nhà.",
+    "viec": "Nói một lời cảm ơn còn nợ với người trong nhà."
+   },
+   "hoc_xa": {
+    "tot": "Hợp để chọn lại điều mình thật sự thích học.",
+    "luu_y": "Hứng thú với việc học, chuyến đi chùng xuống.",
+    "viec": "Bỏ bớt một khoá học hay kế hoạch đi xa bạn không còn thấy vui."
+   },
+   "suc_khoe": {
+    "tot": "Hợp để nghỉ ngơi, chăm mình theo cách đơn giản.",
+    "luu_y": "Dễ chiều mình quá hoặc chê mình quá; chưa nên thay đổi lớn về ngoại hình.",
+    "viec": "Giữ bữa ăn, giấc ngủ đều; chưa vội làm thay đổi lớn về ngoại hình."
+   }
+  },
+  "nghich_hoa_tinh": {
+   "tien_bac": {
+    "tot": "Hợp để sửa cách kiếm tiền đang tốn sức mà ít kết quả.",
+    "luu_y": "Kiếm tiền thấy chậm, dễ bực; chưa nên mở khoản mới.",
+    "viec": "Rà lại cách đang kiếm tiền, sửa chỗ tốn sức mà ít kết quả; chưa mở khoản mới."
+   },
+   "cong_viec": {
+    "tot": "Hợp để hoàn thiện việc đang có, sửa lỗi cũ.",
+    "luu_y": "Tiến độ chậm, có việc phải làm lại, dễ nén giận.",
+    "viec": "Hoàn thiện việc đang có thay vì khởi động dự án mới."
+   },
+   "tinh_cam": {
+    "tot": "Hợp để hiểu điều gì làm mình bực trong quan hệ.",
+    "luu_y": "Bực bội dễ dồn lại không nói ra.",
+    "viec": "Nói điều làm mình khó chịu bằng câu bắt đầu bằng “mình thấy…”."
+   },
+   "gia_dinh": {
+    "tot": "Hợp để xử lý một việc tồn đọng trong nhà.",
+    "luu_y": "Mâu thuẫn cũ dễ nổi lại; việc sửa nhà hay chậm.",
+    "viec": "Xử lý một việc tồn đọng trong nhà thay vì bắt đầu việc sửa chữa lớn."
+   },
+   "hoc_xa": {
+    "tot": "Hợp để học chậm mà chắc, chia nhỏ mục tiêu.",
+    "luu_y": "Kế hoạch đi xa, thi cử dễ bị lùi; học thấy ì.",
+    "viec": "Chia nhỏ mục tiêu học, mỗi ngày một phần vừa sức."
+   },
+   "suc_khoe": {
+    "tot": "Hợp để tập nhẹ, cho cơ thể hồi sức.",
+    "luu_y": "Sức xuống nhanh hơn thường lệ, cố quá dễ đuối.",
+    "viec": "Giảm cường độ tập, ngủ đủ; cơ thể báo mệt thì nghỉ, mệt kéo dài thì đi khám."
+   }
+  },
+  "trang_moi": {
+   "tien_bac": {
+    "tot": "Hợp để bắt đầu một thói quen tiền bạc mới.",
+    "luu_y": "Mới gieo, chưa nên kỳ vọng tiền về ngay.",
+    "viec": "Mở một khoản tiết kiệm nhỏ hoặc đặt một mục tiêu thu nhập cho sáu tháng."
+   },
+   "cong_viec": {
+    "tot": "Hợp để mở đầu một việc, một vai trò, một cách làm mới.",
+    "luu_y": "Mới bắt đầu nên còn thiếu thông tin, chưa nên hứa hạn chót chặt.",
+    "viec": "Viết ra một việc muốn bắt đầu và làm bước đầu tiên ngay trong tuần ấy."
+   },
+   "tinh_cam": {
+    "tot": "Hợp để mở đầu: làm quen, hẹn lần đầu, hoặc đặt lại cách hai người ở bên nhau.",
+    "luu_y": "Cảm xúc còn mới, chưa nên vội gọi tên mối quan hệ.",
+    "viec": "Nói ra một điều bạn muốn hai người cùng làm trong tháng."
+   },
+   "gia_dinh": {
+    "tot": "Hợp để bắt đầu việc trong nhà: dọn về, sắp lại phòng, đặt nếp mới.",
+    "luu_y": "Nếp mới cần cả nhà đồng ý, áp đặt thì khó giữ.",
+    "viec": "Chọn một nếp chung cho cả nhà và bắt đầu từ tuần ấy."
+   },
+   "hoc_xa": {
+    "tot": "Hợp để ghi danh, bắt đầu một môn học, lên kế hoạch chuyến đi.",
+    "luu_y": "Dễ hăng lúc đầu rồi bỏ, nên chọn mức vừa sức.",
+    "viec": "Đăng ký hoặc lên lịch học cho việc bạn định bắt đầu."
+   },
+   "suc_khoe": {
+    "tot": "Hợp để bắt đầu một thói quen sinh hoạt mới.",
+    "luu_y": "Bắt đầu quá nặng thì khó theo lâu.",
+    "viec": "Chọn một thói quen nhỏ và giữ 21 ngày."
+   }
+  },
+  "trang_tron": {
+   "tien_bac": {
+    "tot": "Thấy rõ kết quả của cách thu chi mấy tháng qua, hợp để chốt một khoản.",
+    "luu_y": "Dễ chi theo cảm xúc quanh ngày này.",
+    "viec": "Chốt sổ một khoản: trả xong, thu về, hoặc quyết bỏ."
+   },
+   "cong_viec": {
+    "tot": "Một việc tới hồi chốt, kết quả được thấy rõ.",
+    "luu_y": "Cảm xúc ở chỗ làm dâng cao, dễ nói quá lời.",
+    "viec": "Hoàn tất và bàn giao một việc đang dở."
+   },
+   "tinh_cam": {
+    "tot": "Tình cảm được nói ra, thấy rõ hai người đang ở đâu.",
+    "luu_y": "Cảm xúc lên cao, dễ giận dỗi, làm quá.",
+    "viec": "Nói thật một điều, bằng giọng nhẹ."
+   },
+   "gia_dinh": {
+    "tot": "Chuyện trong nhà được nhìn thẳng, dễ hiểu nhau hơn sau khi nói.",
+    "luu_y": "Dễ xúc động, chạm tự ái người thân.",
+    "viec": "Dành một buổi tối ở nhà, nghe người thân nói hết."
+   },
+   "hoc_xa": {
+    "tot": "Một chặng học, một chuyến đi tới lúc tổng kết, thấy mình đã đi được bao xa.",
+    "luu_y": "Dễ sốt ruột vì kết quả chưa như mong.",
+    "viec": "Viết lại ba điều bạn đã học được trong nửa năm qua."
+   },
+   "suc_khoe": {
+    "tot": "Cơ thể báo rõ nó đang cần gì.",
+    "luu_y": "Dễ khó ngủ, bồn chồn quanh ngày này.",
+    "viec": "Ngủ sớm mấy hôm quanh ngày trăng tròn, bớt cà phê buổi chiều."
+   }
+  },
+  "thang_han": {
+   "tien_bac": {
+    "tot": "Việc về tiền làm trong tháng này dễ đi tới nơi.",
+    "luu_y": "Để trôi thì việc tiền tồn đọng dồn sang tháng sau.",
+    "viec": "Giải quyết một việc tiền bạc bạn đang trì hoãn."
+   },
+   "cong_viec": {
+    "tot": "Dồn giờ cho công việc trong tháng này có kết quả rõ.",
+    "luu_y": "Dễ lấy giờ của người thân, của giấc ngủ để bù.",
+    "viec": "Chặn riêng hai buổi trong tuần cho việc quan trọng nhất."
+   },
+   "tinh_cam": {
+    "tot": "Thời gian dành cho người ấy, hoặc cho việc tìm một người, tháng này có ý nghĩa hơn.",
+    "luu_y": "Kỳ vọng nhiều dễ thất vọng vì chuyện nhỏ.",
+    "viec": "Dành trọn một ngày cuối tuần cho chuyện tình cảm."
+   },
+   "gia_dinh": {
+    "tot": "Việc nhà, việc với cha mẹ làm tháng này dễ trọn vẹn.",
+    "luu_y": "Việc nhà chiếm chỗ, nên báo trước ở chỗ làm.",
+    "viec": "Về thăm nhà hoặc làm xong một việc bạn đã hứa với người thân."
+   },
+   "hoc_xa": {
+    "tot": "Thời gian bỏ ra cho việc học tháng này đọng lại lâu.",
+    "luu_y": "Dễ tham nhiều, nên chọn một thứ.",
+    "viec": "Dành mỗi ngày 30 phút cho việc học trong suốt tháng."
+   },
+   "suc_khoe": {
+    "tot": "Chăm cơ thể tháng này thấy khác biệt rõ.",
+    "luu_y": "Dấu hiệu mệt đã bỏ qua lâu dễ lộ ra; kéo dài thì nên đi khám.",
+    "viec": "Đặt lịch khám định kỳ nếu đã quá một năm chưa đi."
+   }
+  },
+  "moc_vao": {
+   "tien_bac": {
+    "tot": "Mở đầu một quãng dài dễ có thêm nguồn thu, có người giúp về tiền.",
+    "luu_y": "Cũng dễ tiêu rộng tay, nhận lời vay mượn quá sức.",
+    "viec": "Viết ra hai cách tăng thu nhập muốn thử trong năm tới."
+   },
+   "cong_viec": {
+    "tot": "Mở đầu một quãng dài dễ được giao thêm việc, thêm vai trò.",
+    "luu_y": "Dễ nhận quá nhiều, hứa quá tay.",
+    "viec": "Nói với người quản lý hướng bạn muốn phát triển."
+   },
+   "tinh_cam": {
+    "tot": "Mở đầu một quãng dài chuyện tình cảm rộng cửa, dễ gặp người hợp.",
+    "luu_y": "Dễ hứa hẹn nhiều hơn mức mình giữ được.",
+    "viec": "Nhận lời nhiều hơn với các dịp gặp gỡ."
+   },
+   "gia_dinh": {
+    "tot": "Mở đầu một quãng dài chuyện nhà cửa, gia đình được nới rộng.",
+    "luu_y": "Dễ tính chuyện nhà to hơn túi tiền.",
+    "viec": "Bàn với người nhà một dự định về chỗ ở."
+   },
+   "hoc_xa": {
+    "tot": "Mở đầu một quãng dài thuận cho học cao, đi xa.",
+    "luu_y": "Dễ ôm nhiều hướng mà không đi tới cùng hướng nào.",
+    "viec": "Chọn một khoá học hoặc một chuyến đi lớn cho năm tới."
+   },
+   "suc_khoe": {
+    "tot": "Mở đầu một quãng dài cơ thể dễ hồi sức.",
+    "luu_y": "Dễ tăng cân vì thoải mái quá.",
+    "viec": "Chọn một môn vận động bạn thấy vui để theo lâu."
+   }
+  },
+  "tho_vao": {
+   "tien_bac": {
+    "tot": "Mở đầu một quãng dài hợp để làm bền nguồn thu, trả bớt nợ.",
+    "luu_y": "Tiền vào chậm hơn, khoản phải gánh rõ hơn; chưa nên vay lớn.",
+    "viec": "Lập bảng nợ và khoản phải trả cố định, chọn một khoản để giảm trước."
+   },
+   "cong_viec": {
+    "tot": "Mở đầu một quãng dài xây được vị trí vững nếu làm đều.",
+    "luu_y": "Trách nhiệm nặng hơn, thành quả đến chậm.",
+    "viec": "Chọn một kỹ năng nền và học cho tới nơi."
+   },
+   "tinh_cam": {
+    "tot": "Mở đầu một quãng dài quan hệ nghiêm túc được củng cố.",
+    "luu_y": "Quan hệ được thử độ bền, dễ thấy xa cách nếu ít nói chuyện.",
+    "viec": "Nói rõ với nhau mỗi người chịu phần việc nào."
+   },
+   "gia_dinh": {
+    "tot": "Mở đầu một quãng dài hợp để lo nền móng: nhà cửa, giấy tờ, chăm cha mẹ.",
+    "luu_y": "Việc nhà nặng vai hơn.",
+    "viec": "Xem lại giấy tờ nhà và kế hoạch chăm sóc cha mẹ."
+   },
+   "hoc_xa": {
+    "tot": "Mở đầu một quãng dài hợp để học sâu một hướng, lấy bằng cấp.",
+    "luu_y": "Học thấy nặng, chuyến đi cần chuẩn bị kỹ.",
+    "viec": "Chọn một hướng học chính và bỏ bớt hướng phụ."
+   },
+   "suc_khoe": {
+    "tot": "Mở đầu một quãng dài hợp để xây nếp sống kỷ luật.",
+    "luu_y": "Thức khuya, bỏ bữa dễ trả giá hơn trước; nên khám tổng quát.",
+    "viec": "Đi khám tổng quát để có mốc so sánh, rồi giữ giờ ngủ cố định."
+   }
+  }
+ }
+}

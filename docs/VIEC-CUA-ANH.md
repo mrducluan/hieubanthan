@@ -9,6 +9,13 @@
 ---
 
 
+## CT-NT — lịch 12 tháng chiêm tinh có nhịp tháng thật (2026-12-10)
+
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel).** Web mới gặp engine cũ vẫn chạy (hiện bảng chi tiết kiểu cũ); engine mới gặp web cũ cũng chạy (web cũ bỏ qua trường mới, ô "Trọng tâm" hiện màu nền mặc định).
+- [ ] **Đọc duyệt kho lời mới** `engine/app/kb/data/chiem_tinh_nhip_thang_kb.json` (72 ô = 12 tín hiệu × 6 mảng, mỗi ô có Điểm tốt · Cần lưu ý · Việc nên làm; thêm mảng "Sức khoẻ & nếp sống"). Đang ở mức `nhap_ai_cho_duyet` — anh duyệt thì nhắn em chuyển sang `bien_tap`. Bản Anh là nháp máy.
+- [ ] Mở `/chiem-tinh` bằng hồ sơ của anh: mảng Tiền bạc không còn 12 ô "Sắp xếp lại" cùng một câu; "Thổ tinh ở nhà 8" nằm ở khối **"Nền của cả giai đoạn"** và là vạch mảnh dưới các ô; bấm từng ô thấy lời riêng của tháng.
+- [ ] PR này đụng `BaoCaoSao.tsx` (PR #497 cũng sửa), `do_tin.py` + `test_do_tin_kb.py` + `CLAUDE.md` + tệp này (PR #498 cũng sửa) — merge PR nào sau thì gộp tay mấy dòng đó.
+
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
 
 - [ ] **Trước khi merge / deploy CMS: chạy sao lưu DB** (workflow `sao-luu-db`, hoặc Supabase → Backups). Migration `20261209_005918_en_localization` chạy tự động lúc Vercel build CMS: nó DỜI chữ menu, chân trang, trang chủ, lối đi tiếp, chữ dùng chung, Trang website, Mẫu cụm sang bảng `*_locales` (locale `vi`) rồi mới xoá cột cũ. Em đã thử up / down / up trên DB có dữ liệu mẫu và DB trống, chưa thử được trên bản sao DB thật.
