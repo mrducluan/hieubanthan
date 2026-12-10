@@ -50,7 +50,7 @@ def phan_tich_ma(ma: str) -> dict | None:
     """`ds.bt.su_nghiep.chinh_tai.thuan.hien_tai` → {mon: battu, chuong: su_nghiep, mang: cong_viec, muc: thuan}. Mã lạ / mã
     của chính lớp này → None."""
     p = (ma or "").split(".")
-    if len(p) < 3 or p[0] != "ds" or p[1] == MO_DUN:
+    if len(p) < 3 or p[0] != "ds" or p[1] in (MO_DUN, "chiem_tinh"):    # chiêm tinh chưa có mảng đời / mức: không gán nhầm Tử vi
         return None
     if p[1] in _MON_TIEN_TO:
         mon, chuong, con = _MON_TIEN_TO[p[1]], p[2], p[3:]

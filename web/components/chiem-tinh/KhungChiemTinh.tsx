@@ -18,6 +18,9 @@ import { cn } from "@/lib/utils";
 import { BanDoSaoSvg, ChuGiaiBanDo, MAU_GOC, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
+import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
+import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+import { HaiVe, KhungTransit, QuaNha, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -34,6 +37,8 @@ interface HanhTinhChiTiet extends HanhTinhBieuDo {
   nen_de_y: string;
   viec_ung_dung: string;
   y_nha?: string | null;
+  /** CT-NB: lời riêng của hành tinh ở đúng nhà này (engine cũ không có → dùng `y_nha`). */
+  theo_nha?: { diem_sang: string; nen_de_y: string; viec_ung_dung: string; ma_mau?: string; phai?: string } | null;
 }
 
 interface KetQuaBanDo {
@@ -52,6 +57,7 @@ interface KetQuaBanDo {
   /** Thiếu giờ và Mặt Trăng đổi cung trong ngày (engine cũ không có → coi như có ghi chú là chưa chắc). */
   mat_trang_doi_cung?: boolean;
   hanh_tinh?: HanhTinhChiTiet[];
+  noi_bat?: NoiBat | null;
   goc_chieu?: GocChieuDayDu[];
   tat_ca_goc_chieu?: GocChieuDayDu[];
   phan_bo_nguyen_to?: { lua: number; dat: number; khi: number; nuoc: number };
@@ -79,7 +85,16 @@ interface KetQuaBanDo {
       sai_so: number;
       tinh_chat?: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
       cach_doc: string;
+      /** CT-NB đợt 3: xếp theo độ riêng (engine), ba mục đầu `top`; khung vào / chạm / ra sai số. */
+      top?: boolean;
+      khung?: KhungThoiGian | null;
+      /** Giai đoạn của đợt (sắp chạm / đang chạm / giữa các lần / đang tách) — lời engine dựng từ ngày chạm đúng. */
+      giai_doan?: { ma: string; loi: string } | null;
+      /** Mảng diễn ra: nhà hành tinh transit đi qua × nhà điểm gốc (cần giờ sinh). */
+      noi_dien_ra?: { nha_transit: number; nha_goc: number; loi: string } | null;
+      doc?: DocTransit | null;
     }[];
+    qua_nha?: { hanh_tinh: string; ten: string; nha: number; doc?: DocTransit | null }[];
     hanh_tinh_transit?: HanhTinhBieuDo[];
     moc_chu_ky_doi?: MocChuKyDoi[];
   };
@@ -610,6 +625,17 @@ export function KhungChiemTinh() {
 
           <BaDiemNoiBat kq={kq} en={en} />
 
+          <NoiBatBanDo
+            nb={kq.noi_bat}
+            en={en}
+            onChon={(ma) => {
+              setHtChon(ma);
+              setCapGocChon(null);
+              ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "noi_bat_xem", muc: ma });
+              document.querySelector('[data-testid="ct-chi-tiet-hanh-tinh"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+          />
+
           {/* Chuyển Vòng đơn Natal ↔ Vòng đôi Bi-Wheel Transit + Chọn ngày xem */}
           <div
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line/70 bg-surface/35 px-4 py-3"
@@ -754,10 +780,22 @@ export function KhungChiemTinh() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-fg">{chiTietChon.diem_sang}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-fg-muted">{chiTietChon.nen_de_y}</p>
+                  <HaiVe sang={chiTietChon.diem_sang} y={chiTietChon.nen_de_y} en={en} nho />
                   <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.viec_ung_dung}</p>
-                  {chiTietChon.y_nha && (
+                  {chiTietChon.theo_nha ? (
+                    <div className="mt-2 border-t border-line/50 pt-2" data-testid="ct-theo-nha">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                        {en ? `In house ${chiTietChon.nha}` : `Ở nhà ${chiTietChon.nha}`}
+                      </p>
+                      <HaiVe sang={chiTietChon.theo_nha.diem_sang} y={chiTietChon.theo_nha.nen_de_y} en={en} nho />
+                      <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.theo_nha.viec_ung_dung}</p>
+                      {chiTietChon.theo_nha.ma_mau && chiTietChon.theo_nha.phai && (
+                        <div className="mt-2">
+                          <KiemChung loai="doi_song" mau={chiTietChon.theo_nha.ma_mau} phai={chiTietChon.theo_nha.phai} gon />
+                        </div>
+                      )}
+                    </div>
+                  ) : chiTietChon.y_nha && (
                     <p className="mt-1.5 border-t border-line/50 pt-1.5 text-[11px] text-fg-muted">{chiTietChon.y_nha}</p>
                   )}
                   {noiVoi.length > 0 && (
@@ -843,14 +881,27 @@ export function KhungChiemTinh() {
                 </p>
                 <p className="text-fg-muted">{kq.van_han.jupiter_return.dien_giai}</p>
                 <ul className="space-y-2 pt-1">
-                  {kq.van_han.transit_noi_bat.slice(0, 4).map((t, idx) => (
+                  {kq.van_han.transit_noi_bat.slice(0, 3).map((t, idx) => (
                     <li key={idx} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
                       <span className="font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</span>{" "}
                       <span className="text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
-                      <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                      {t.doc ? (
+                        <>
+                          <p className="mt-0.5 font-medium text-fg">{t.doc.tieu_de}</p>
+                          <p className="mt-0.5 text-fg-muted">{t.doc.tom_tat}</p>
+                          <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
+                          <p className="mt-0.5 text-jade">{t.doc.viec_ung_dung}</p>
+                        </>
+                      ) : (
+                        <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                      )}
+                      <KhungTransit k={t.khung} en={en} />
+                      {t.giai_doan && <p className="mt-1 text-[11px] text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
+                      {t.noi_dien_ra && <p className="mt-0.5 text-[11px] text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
                     </li>
                   ))}
                 </ul>
+                <QuaNha ds={kq.van_han.qua_nha} en={en} />
               </div>
             </div>
           )}

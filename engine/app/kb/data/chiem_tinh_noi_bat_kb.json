@@ -1,0 +1,203 @@
+{
+ "_nguon": "CT-NB đợt 1: lời cho khối \"Điều nổi bật nhất của bản đồ sao\" (chủ tinh bản đồ, cụm sao, nguyên tố và phẩm chất trội / thiếu, góc chiếu sát, hành tinh mạnh) theo truyền thống chiêm tinh phương Tây; ban biên tập tự viết, không trích sách.",
+ "_trang_thai": "bien_tap",
+ "_duyet": "Chủ dự án đọc duyệt 2026-12-10",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "tieu_de_khoi": "Điều nổi bật nhất của bản đồ sao",
+ "dan_khoi": "Vài nét làm bản đồ của bạn khác người khác, xếp từ rõ nhất xuống. Đây là nét tính cách và cách làm, không phải lời đoán việc sẽ xảy ra.",
+ "vai_truc": {
+  "asc": "cách bạn bước vào chỗ mới và người khác thấy bạn lần đầu",
+  "mc": "hướng nghề và vai trò ngoài xã hội"
+ },
+ "chu_tinh": {
+  "tieu_de": "{ht} dẫn cả bản đồ",
+  "loi": "{ht} là sao cai quản cung Mọc {cung_moc} của bạn, nên nét của nó thấm vào mọi phần khác. {y} {ht} nằm ở {cung}, nhà {nha}: đời bạn hay xoay về {linh_vuc}.",
+  "loi_khong_nha": "{ht} là sao cai quản cung Mọc {cung_moc} của bạn, nên nét của nó thấm vào mọi phần khác. {y} {ht} nằm ở {cung}.",
+  "can_cu": "Chủ tinh cổ điển của {cung_moc} là {ht} (bảng nhà của Ptolemy); {ht} ở {cung}{pg}.",
+  "theo_ht": {
+   "mat_troi": {
+    "y": "Bạn sống theo cảm giác mình đang làm điều có ý nghĩa và được là chính mình.",
+    "viec": "Mỗi quý tự hỏi: việc mình đang làm có còn là việc mình chọn không.",
+    "nen_de_y": "Khi việc không còn ý nghĩa với mình, bạn dễ mất lửa rất nhanh; nên có vài việc nhỏ làm vì trách nhiệm, không cần hứng."
+   },
+   "mat_trang": {
+    "y": "Bạn đi theo cảm xúc và nhu cầu được an toàn nhiều hơn người ta nghĩ.",
+    "viec": "Trước quyết định lớn, ngủ một đêm rồi mới chốt, để cảm xúc lắng xuống.",
+    "nen_de_y": "Tâm trạng lên xuống dễ kéo theo quyết định; việc lớn nên chờ lúc lòng yên rồi mới chốt."
+   },
+   "thuy_tinh": {
+    "y": "Bạn hiểu đời qua chữ nghĩa, câu hỏi và trao đổi; đầu óc là công cụ chính của bạn.",
+    "viec": "Ghi lại suy nghĩ mỗi ngày vài dòng; viết ra giúp bạn thấy rõ hơn nghĩ thầm.",
+    "nen_de_y": "Nghĩ nhiều dễ thành nghĩ mãi không làm; nên đặt hạn cho mỗi lần cân nhắc."
+   },
+   "kim_tinh": {
+    "y": "Bạn hướng về sự hài hoà, cái đẹp và quan hệ dễ chịu với người khác.",
+    "viec": "Khi phải chọn giữa êm ả và nói thật, thử nói thật bằng giọng nhẹ.",
+    "nen_de_y": "Muốn êm dễ làm bạn né điều khó nói; chuyện cần rõ thì vẫn nên nói sớm."
+   },
+   "hoa_tinh": {
+    "y": "Bạn sống bằng hành động, cần mục tiêu để dồn sức và không ngại va chạm.",
+    "viec": "Luôn có một mục tiêu vận động hoặc công việc rõ ràng để sức mạnh có chỗ đi.",
+    "nen_de_y": "Hăng quá dễ va người và hụt sức; nên nghỉ giữa các đợt dồn sức."
+   },
+   "moc_tinh": {
+    "y": "Bạn có khuynh hướng mở rộng, học thêm, tin vào điều tốt và rộng tay với người khác.",
+    "viec": "Mỗi lần muốn mở thêm việc mới, xem lại việc cũ đã xong chưa.",
+    "nen_de_y": "Dễ hứa rộng, ôm nhiều; nên chọn ít việc mà làm tới."
+   },
+   "tho_tinh": {
+    "y": "Bạn đi đường dài, coi trọng trách nhiệm, càng về sau càng vững.",
+    "viec": "Đặt mốc nhỏ để thấy mình đã tiến, đừng chỉ nhìn đích xa.",
+    "nen_de_y": "Dễ khắt khe với mình và chậm vui; nên ghi nhận từng bước nhỏ đã qua."
+   }
+  }
+ },
+ "cum_sao": {
+  "tieu_de": "Nhiều sao dồn vào {cung}",
+  "loi": "{so} hành tinh ({ds}) cùng nằm ở {cung}{o_nha}. Phần này của đời bạn được dồn nhiều sức. {y}",
+  "o_nha": ", nhà {nha} — chuyện {linh_vuc}",
+  "can_cu": "Cụm sao (stellium): {so}/10 hành tinh chính cùng cung {cung}.",
+  "theo_nguyen_to": {
+   "lua": {
+    "y": "Ở chỗ này bạn hăng hái, muốn làm ngay và làm lớn.",
+    "viec": "Chọn một việc trong mảng này để làm tới nơi trước khi mở thêm việc khác.",
+    "nen_de_y": "Sức dồn một chỗ dễ làm bạn nóng vội và bỏ quên mảng khác của đời."
+   },
+   "dat": {
+    "y": "Ở chỗ này bạn thực tế, kiên nhẫn và muốn thấy kết quả cầm nắm được.",
+    "viec": "Đặt một chỉ số đo được cho mảng này và xem lại mỗi tháng.",
+    "nen_de_y": "Quá chú tâm vào kết quả dễ làm bạn cứng nhắc và ít nghỉ."
+   },
+   "khi": {
+    "y": "Ở chỗ này bạn nghĩ nhiều, nói nhiều, cần người để trao đổi.",
+    "viec": "Biến một ý trong mảng này thành việc làm cụ thể trong tuần.",
+    "nen_de_y": "Nghĩ và nói nhiều dễ thành loãng sức, thiếu việc làm tới nơi."
+   },
+   "nuoc": {
+    "y": "Ở chỗ này bạn nhạy cảm, đặt nhiều tình cảm và nhớ lâu.",
+    "viec": "Có một người tin cậy để nói chuyện về mảng này khi thấy nặng lòng.",
+    "nen_de_y": "Đặt nhiều tình cảm dễ làm bạn ôm chuyện lâu và dễ tổn thương ở mảng này."
+   }
+  },
+  "o_nha_ngan": ", nhà {nha}"
+ },
+ "nguyen_to": {
+  "tieu_de_troi": "Nghiêng hẳn về {ten}",
+  "tieu_de_thieu": "Vắng hẳn {ten}",
+  "tieu_de_ca_hai": "Nhiều {troi}, vắng {thieu}",
+  "can_cu": "Đếm 10 hành tinh chính theo nguyên tố: Lửa {lua}, Đất {dat}, Khí {khi}, Nước {nuoc}.",
+  "ten": {
+   "lua": "Lửa",
+   "dat": "Đất",
+   "khi": "Khí",
+   "nuoc": "Nước"
+  },
+  "troi": {
+   "lua": {
+    "y": "Nửa bản đồ trở lên ở cung Lửa: bạn sống bằng hứng khởi, dám bắt đầu và cần việc có sinh khí.",
+    "viec": "Giữ sức cho đoạn cuối: mỗi việc mới, ghi ngày hoàn thành ngay từ đầu.",
+    "nen_de_y": "Hứng lên nhanh thì cũng dễ nguội; việc dài hơi dễ bỏ giữa chừng."
+   },
+   "dat": {
+    "y": "Nửa bản đồ trở lên ở cung Đất: bạn thực tế, bền bỉ, tin vào thứ nhìn thấy và làm ra được.",
+    "viec": "Thỉnh thoảng thử một việc chưa có kế hoạch rõ, để bớt cứng.",
+    "nen_de_y": "Dễ cứng nhắc, ngại thử điều chưa rõ kết quả."
+   },
+   "khi": {
+    "y": "Nửa bản đồ trở lên ở cung Khí: bạn sống bằng ý tưởng, trò chuyện và quan hệ.",
+    "viec": "Mỗi tuần chọn một ý và làm nó thành việc thật.",
+    "nen_de_y": "Dễ sống trong đầu nhiều hơn thực tế, cảm xúc của mình và người khác dễ bị bỏ qua."
+   },
+   "nuoc": {
+    "y": "Nửa bản đồ trở lên ở cung Nước: bạn sống bằng cảm nhận, đọc được người khác và gắn bó sâu.",
+    "viec": "Có giờ giấc cố định để cảm xúc không kéo lệch cả ngày.",
+    "nen_de_y": "Dễ mang cảm xúc người khác vào mình và mệt vì nghĩ ngợi."
+   }
+  },
+  "thieu": {
+   "lua": {
+    "y": "Không hành tinh nào ở cung Lửa: bạn có thể cần lâu mới tự khởi động được.",
+    "viec": "Làm việc khó nhất ngay đầu ngày, trước khi kịp đắn đo.",
+    "diem_sang": "Bù lại, bạn ít bốc đồng, làm việc gì cũng có cân nhắc."
+   },
+   "dat": {
+    "y": "Không hành tinh nào ở cung Đất: chuyện tiền, giấy tờ, nếp sinh hoạt đều đặn có thể là chỗ bạn hay bỏ quên.",
+    "viec": "Đặt lịch nhắc cho việc định kỳ: trả tiền, giấy tờ, ngủ nghỉ.",
+    "diem_sang": "Bù lại, bạn không bị đóng khung, dễ nghĩ ra cách làm khác thường."
+   },
+   "khi": {
+    "y": "Không hành tinh nào ở cung Khí: bạn có thể thấy khó nói ra điều mình nghĩ hoặc khó lùi lại nhìn chuyện cho khách quan.",
+    "viec": "Khi rối, viết ra hai phía của vấn đề trên giấy rồi mới quyết.",
+    "diem_sang": "Bù lại, bạn sống thật với cảm nhận và hành động thay vì nói nhiều."
+   },
+   "nuoc": {
+    "y": "Không hành tinh nào ở cung Nước: bạn có thể khó gọi tên cảm xúc của mình và của người khác.",
+    "viec": "Mỗi tối hỏi mình một câu: hôm nay mình thấy thế nào, vì sao.",
+    "diem_sang": "Bù lại, bạn giữ được bình tĩnh và quyết khách quan khi người khác rối."
+   }
+  }
+ },
+ "pham_chat": {
+  "tieu_de_troi": "Thiên về {ten}",
+  "tieu_de_thieu": "Thiếu {ten}",
+  "can_cu": "Đếm 10 hành tinh chính theo phẩm chất: Khởi xướng {thong_linh}, Kiên định {kien_dinh}, Linh hoạt {linh_hoat}.",
+  "ten": {
+   "thong_linh": "khởi xướng",
+   "kien_dinh": "kiên định",
+   "linh_hoat": "linh hoạt"
+  },
+  "troi": {
+   "thong_linh": {
+    "y": "Bạn giỏi mở đầu, đưa việc vào guồng, quyết nhanh.",
+    "viec": "Có người hoặc lịch nhắc giúp bạn theo việc tới cuối.",
+    "nen_de_y": "Dễ khởi nhiều việc cùng lúc rồi để dở."
+   },
+   "kien_dinh": {
+    "y": "Bạn giỏi giữ nhịp, theo một việc lâu dài và không dễ bỏ.",
+    "viec": "Mỗi năm xem lại một thói quen cũ còn hợp hay không.",
+    "nen_de_y": "Dễ bám cách cũ khi hoàn cảnh đã đổi."
+   },
+   "linh_hoat": {
+    "y": "Bạn giỏi thích nghi, đổi cách làm khi hoàn cảnh đổi.",
+    "viec": "Chọn một việc giữ cố định dù mọi thứ khác thay đổi.",
+    "nen_de_y": "Dễ đổi hướng quá nhiều, khó thấy kết quả lâu dài."
+   }
+  },
+  "thieu": {
+   "thong_linh": {
+    "y": "Bạn có thể chờ người khác khởi động trước rồi mới vào cuộc.",
+    "viec": "Mỗi tháng tự đề xuất một việc mới trước khi được giao.",
+    "diem_sang": "Bù lại, bạn ít khởi động vội, hay vào cuộc đúng lúc."
+   },
+   "kien_dinh": {
+    "y": "Bạn có thể khó theo một việc đủ lâu để thấy kết quả.",
+    "viec": "Cam kết với một việc ít nhất ba tháng rồi mới đánh giá.",
+    "diem_sang": "Bù lại, bạn không bị kẹt lâu ở việc đã hết hợp."
+   },
+   "linh_hoat": {
+    "y": "Bạn có thể khó xoay khi kế hoạch bị đổi.",
+    "viec": "Với việc lớn, chuẩn bị sẵn một phương án B.",
+    "diem_sang": "Bù lại, bạn giữ hướng vững, không dễ bị cuốn theo người khác."
+   }
+  }
+ },
+ "goc_sat": {
+  "tieu_de": "{a} và {b} gần như đúng góc",
+  "loi": "{a} ({vai_a}) và {b} ({vai_b}) tạo góc {loai} chỉ lệch {orb}°, sát hơn hầu hết góc chiếu khác nên nét này hiện rõ. {cach_doc}",
+  "can_cu": "{a} {loai} {b}, lệch {orb}° (góc chiếu sát dưới 2°).",
+  "viec": {
+   "hoi_tu": "Nhận ra hai nhu cầu này luôn đi cùng nhau ở bạn, và dùng chúng cho cùng một việc.",
+   "thuan_nhip": "Dùng sự trơn tru này cho một việc có mục tiêu rõ, đừng để nó trôi.",
+   "co_xat_truong_thanh": "Khi hai nhu cầu này giằng nhau, đặt cho mỗi bên một khoảng thời gian riêng trong tuần."
+  }
+ },
+ "hanh_tinh_manh": {
+  "tieu_de": "{ht} là thế mạnh dễ dùng",
+  "loi": "{ht} ở {cung} — {pg}{o_nha}. Phần {vai} là chỗ bạn dùng được tự nhiên nhất.",
+  "o_nha": ", lại ở nhà {nha} là một góc nhà nên rất lộ ra ngoài",
+  "can_cu": "{ht} ở {cung}: {pg} theo bảng Ptolemy{nha}.",
+  "viec": "Khi việc khó, bắt đầu từ thế mạnh này rồi mới tới phần còn yếu.",
+  "nen_de_y": "Thế mạnh dễ dùng cũng dễ thành lối quen; nên để ý những phần khác của mình đang ít được dùng tới."
+ }
+}

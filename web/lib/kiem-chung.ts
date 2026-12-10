@@ -69,9 +69,9 @@ export function mangCuaMa(loai: string, mau: string): string {
   if (loai !== "doi_song") return "tuvi";
   const m = mau.split(".")[1] ?? "";
   if (m === "bt") return "battu";
-  return ["phongthuy", "kinhdich", "thanso", "nhantuong", "chan_dung", "tarot", "giao_thoa", "tgt", "tam_tai"].includes(m) ? m : "tuvi";
+  return ["phongthuy", "kinhdich", "thanso", "nhantuong", "chan_dung", "tarot", "giao_thoa", "tgt", "tam_tai", "chiem_tinh"].includes(m) ? m : "tuvi";
 }
-export const TEN_MANG: Record<string, string> = { tuvi: "Tử vi", battu: "Bát tự", phongthuy: "Phong thuỷ", kinhdich: "Kinh Dịch", thanso: "Thần số", nhantuong: "Nhân tướng", chan_dung: "Chân dung tổng hợp", tarot: "Tarot", giao_thoa: "Điểm giao thoa (HTT-1)", tgt: "Thời gian tới", tam_tai: "Cố vấn Tam Tài" };
+export const TEN_MANG: Record<string, string> = { tuvi: "Tử vi", battu: "Bát tự", phongthuy: "Phong thuỷ", kinhdich: "Kinh Dịch", thanso: "Thần số", nhantuong: "Nhân tướng", chan_dung: "Chân dung tổng hợp", tarot: "Tarot", giao_thoa: "Điểm giao thoa (HTT-1)", tgt: "Thời gian tới", tam_tai: "Cố vấn Tam Tài", chiem_tinh: "Chiêm tinh" };
 export const TEN_CHUONG_BT: Record<string, string> = {
   tong_quan: "Con người bạn", ngu_hanh: "Năng lượng (ngũ hành)", cuoc_doi: "Các giai đoạn cuộc đời", su_nghiep: "Công việc",
   tien_bac: "Tiền bạc", tinh_cam: "Tình yêu & hôn nhân", gia_dinh: "Gia đình", hoc_tap: "Học & nghĩ",

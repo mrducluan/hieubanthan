@@ -11,33 +11,33 @@
   "chieu_tuong_tac": {
     "mat_troi_mat_trang": {
       "ten": "Daily Rhythm & Basic Emotional Understanding (Sun – Moon)",
-      "goi_y": "Respect that each of you rests and recharges differently after work."
+      "goi_y": "The upside: you can understand each other's rhythm if you observe it. Watch for: different ways of resting and recharging can look like indifference — respect each person's downtime after work."
     },
     "kim_tinh_hoa_tinh": {
       "ten": "Attraction & How You Show Goodwill (Venus – Mars)",
-      "goi_y": "Spell out the ways of showing care that each of you values, instead of guessing at each other."
+      "goi_y": "The upside: attraction and the drive to do good things for each other. Watch for: each shows care differently, and guessing leads to disappointment — say clearly what you value."
     },
     "thuy_tinh_giao_tiep": {
       "ten": "Communication & Handling Shared Tasks (Mercury)",
-      "goi_y": "When you discuss something important, sum up the other person's point before you respond, so words don't get misread."
+      "goi_y": "The upside: talking things through can produce good ideas. Watch for: the same word means different things to each of you — when it matters, sum up the other's point before replying."
     },
     "tho_tinh_cam_ket": {
       "ten": "Long-Term Responsibility & Staying Power (Saturn)",
-      "goi_y": "Divide tasks clearly and keep commitments realistic, so worry doesn't turn into pressure."
+      "goi_y": "The upside: durability and a shared sense of responsibility. Watch for: worry turning into pressure — split tasks clearly and commit to what is realistic."
     },
     "asc_an_tuong_dau": {
       "ten": "Social Style & Working with Others (Ascendant)",
-      "goi_y": "Let your different styles complement each other when you appear together or host people from outside."
+      "goi_y": "The upside: your styles complement each other when you appear together or host others. Watch for: different first impressions can let one overshadow the other — agree on roles before meeting people."
     }
   },
   "composite": {
     "gioi_thieu": "A Composite chart takes the shortest-arc midpoint of each pair of planets from the two charts to sketch the shared space you create when you're close and working together — like a team of its own, separate from either person's individual personality.",
     "luu_y_khuyet_gio": "Birth times aren't available for both people, so the Composite Moon covers a wide range and the 12 Composite houses aren't calculated.",
     "theo_nguyen_to_mat_troi": {
-      "lua": "Composite Sun in Fire: you fire each other up to act — good for launching new projects together or for active, outdoor pursuits.",
-      "dat": "Composite Sun in Earth: the relationship is strongest when you build tangible goals together, keep money matters transparent, and stick to steady routines.",
-      "khi": "Composite Sun in Air: your shared space comes alive through open conversation, swapping what you know, and respecting each other's room to think.",
-      "nuoc": "Composite Sun in Water: your bond rests on quiet empathy, sharing what runs deep, and keeping a calm space for each other."
+      "lua": "The composite Sun is in a Fire sign. The upside: you spark each other into action, good for starting projects or outdoor activities together. Watch for: haste and competing to lead — agree on who decides what.",
+      "dat": "The composite Sun is in an Earth sign. The upside: strong when building tangible goals, clear finances and steady routines together. Watch for: becoming all business — keep time for fun that has nothing to do with money.",
+      "khi": "The composite Sun is in an Air sign. The upside: open conversation and shared ideas brighten the bond. Watch for: lots of talk, little action, and feelings passed over — settle concrete next steps after each discussion.",
+      "nuoc": "The composite Sun is in a Water sign. The upside: a bond of fine empathy and deep sharing. Watch for: absorbing each other's moods and quiet resentment — voice what upsets you early."
     },
     "hai_cung": "{c0} or {c1}",
     "mat_trang_hai_cung": "Without both birth times, the Composite Moon lies somewhere between {d0}° and {d1}°, so it could be in {c0} or {c1}. Add both birth times to pin down its sign.",

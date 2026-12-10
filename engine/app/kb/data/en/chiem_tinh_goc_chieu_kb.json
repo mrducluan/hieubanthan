@@ -8,27 +8,37 @@
     "trung_hop": {
       "ten": "Conjunction (0°)",
       "tinh_chat": "hoi_tu",
-      "cach_doc": "Two forces merge into a single point of emphasis: very focused, but you need to watch yourself from time to time to keep an objective distance."
+      "cach_doc": "Two forces merge into a single point of emphasis: very focused, but you need to watch yourself from time to time to keep an objective distance.",
+      "diem_sang": "Two forces merge into one point, so you are highly focused in this area.",
+      "nen_de_y": "It can be hard to see yourself from outside; ask someone you trust for feedback."
     },
     "luc_hop": {
       "ten": "Sextile (60°)",
       "tinh_chat": "thuan_nhip",
-      "cach_doc": "Easy chances to work things together show up once you take the first step."
+      "cach_doc": "Easy chances to work things together show up once you take the first step.",
+      "diem_sang": "There is ready, easy cooperation between these two parts of you.",
+      "nen_de_y": "The chance will not come if you wait; take the first step."
     },
     "vuong_goc": {
       "ten": "Square (90°)",
       "tinh_chat": "co_xat_truong_thanh",
-      "cach_doc": "A practical push to grow: two needs prod each other into action and build solid, hard-won skills."
+      "cach_doc": "A practical push to grow: two needs prod each other into action and build solid, hard-won skills.",
+      "diem_sang": "Two needs push each other, so friction builds solid ability.",
+      "nen_de_y": "You may feel torn and frustrated when blocked; give each need its own time."
     },
     "tam_hop": {
       "ten": "Trine (120°)",
       "tinh_chat": "thuan_nhip",
-      "cach_doc": "A natural flow within the same element: it's easy to use your strengths, but don't get complacent and skip the practice."
+      "cach_doc": "A natural flow within the same element: it's easy to use your strengths, but don't get complacent and skip the practice.",
+      "diem_sang": "Your strengths flow naturally and take little effort to use.",
+      "nen_de_y": "Ease can breed complacency and skipped practice; set a slightly harder goal."
     },
     "doi_xung": {
       "ten": "Opposition (180°)",
       "tinh_chat": "co_xat_truong_thanh",
-      "cach_doc": "A mirror axis with two ends: you learn to balance your own needs with working alongside the person across from you."
+      "cach_doc": "A mirror axis with two ends: you learn to balance your own needs with working alongside the person across from you.",
+      "diem_sang": "You learn a lot through the person across from you, like a mirror.",
+      "nen_de_y": "You may blame the other side or lean too far one way; rebalance both people's needs."
     }
   }
 }
