@@ -49,5 +49,331 @@
     "tay": "Mặt Trời {mat_troi} · Mặt Trăng {mat_trang}",
     "tay_asc": " · Cung Mọc {asc}.",
     "tay_khong_asc": " (chưa rõ giờ sinh nên không gán Cung Mọc)."
+  },
+  "cau_noi_v2": {
+    "_trang_thai": "bien_tap",
+    "tieu_de": "Đông và Tây cùng nhìn năm mảng đời của bạn",
+    "giai_thich": "Phía Đông là mức mà Luận giải Tử vi và Bát tự đã chấm cho từng mảng. Phía Tây đếm các dấu hiệu trên bản đồ sao của bạn: hành tinh nằm trong nhà của mảng, sức của chủ tinh nhà ấy, và các lần hành tinh chậm chạm vào điểm gốc. Hai bên không quy đổi sang nhau và không cộng thành một điểm; chỗ cùng thấy thì chắc hơn, chỗ thấy khác nhau thì mỗi bên soi một mặt.",
+    "thieu_gio": "Chưa có giờ sinh: phía Đông chưa đối chiếu được, và phía Tây chỉ đọc được cốt cách (Mặt Trời, Mặt Trăng) với năm nay.",
+    "thieu_noi_sinh": "Chưa đối chiếu được phía Đông: cần nơi sinh trong danh sách tỉnh, thành hoặc thành phố nước ngoài.",
+    "tom": {
+      "cung": "Ở {mang}, Đông và Tây cùng thấy một hướng.",
+      "lech": "Ở {mang}, hai bên thấy khác nhau — đọc kỹ phần đối chiếu.",
+      "khong": "Chưa có mảng nào đủ dữ kiện ở cả hai phía."
+    },
+    "he": {
+      "tuvi": "Tử vi",
+      "battu": "Bát tự",
+      "tay": "Bản đồ sao"
+    },
+    "chieu": {
+      "mo": "Dấu hiệu mở",
+      "siet": "Dấu hiệu siết"
+    },
+    "it_dau_hieu": "Bản đồ sao không có dấu hiệu nổi rõ ở mảng này — phía Tây để ở mức cân bằng.",
+    "pham_gia": {
+      "vuong_dia": "đang ở nhà của chính nó (mạnh)",
+      "vuong_ton": "đang ở cung được tôn (mạnh)",
+      "vuong_dia_kiem_vuong_ton": "vừa ở nhà mình vừa được tôn (rất mạnh)",
+      "tu_dia": "đang ở cung đối nghịch (khó phát huy)",
+      "suy_dia": "đang ở cung bị yếu (khó phát huy)"
+    },
+    "goc": {
+      "trung_hop": "trùng tụ",
+      "tam_hop": "tam hợp",
+      "luc_hop": "lục hợp",
+      "vuong_goc": "vuông góc",
+      "doi_xung": "đối xung"
+    },
+    "diem": {
+      "mat_troi": "Mặt Trời gốc",
+      "mat_trang": "Mặt Trăng gốc",
+      "asc": "Cung Mọc",
+      "mc": "Thiên Đỉnh"
+    },
+    "mau_dau_hieu": {
+      "cat_trong_nha": "{ht} nằm ở nhà {nha}",
+      "hung_trong_nha": "{ht} nằm ở nhà {nha}",
+      "chu_manh": "Chủ tinh nhà {nha} là {ht}, {pg}",
+      "chu_kem": "Chủ tinh nhà {nha} là {ht}, {pg}",
+      "chu_o_goc": "Chủ tinh nhà {nha} là {ht}, đứng ở nhà góc {nha_chu}",
+      "chu_o_kho": "Chủ tinh nhà {nha} là {ht}, đứng ở nhà {nha_chu} (nhà khó)",
+      "sang_manh": "{ht} ở {cung}, {pg}",
+      "sang_kem": "{ht} ở {cung}, {pg}",
+      "chu_ban_do_manh": "Chủ tinh bản đồ {ht} ở {cung}, {pg}",
+      "chu_ban_do_kem": "Chủ tinh bản đồ {ht} ở {cung}, {pg}",
+      "chu_ban_do_goc": "Chủ tinh bản đồ {ht} đứng ở nhà góc {nha_chu}",
+      "nam_han_manh": "Năm hạn rơi vào nhà {nha}, chủ tinh của năm là {ht} {pg}",
+      "nam_han_kem": "Năm hạn rơi vào nhà {nha}, chủ tinh của năm là {ht} {pg}",
+      "moc_cham": "{ht} {goc} với {diem} (lần đầu {ngay})",
+      "cham_cang": "{ht} {goc} với {diem} (lần đầu {ngay})"
+    },
+    "truc": {
+      "ban_nga": {
+        "ten": "Cốt cách tự thân",
+        "cau_hoi": "Tôi đứng vững tới đâu khi một mình gánh việc?",
+        "dong": {
+          "tuvi": "mức cung Mệnh",
+          "battu": "chương Năng lượng"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Hai phía cùng thấy bạn có nền tự thân vững",
+            "diem_sang": "Bạn tự đứng được khi không có ai đỡ, và người xung quanh dễ tin giao việc cho bạn.",
+            "nen_de_y": "Nền vững dễ thành ôm hết, ít nhờ ai, tới lúc mệt mới nhận ra.",
+            "viec": "Tuần này giao bớt một việc bạn vẫn tự làm cho người khác, và để họ làm theo cách của họ."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Hai phía cùng thấy sức tự thân vừa phải, dao động theo hoàn cảnh",
+            "diem_sang": "Bạn biết lúc nào nên tiến, lúc nào nên dựa, không cứng nhắc.",
+            "nen_de_y": "Khi môi trường xáo trộn, bạn dễ mất nhịp hơn lúc mọi thứ yên.",
+            "viec": "Giữ một thói quen cố định mỗi ngày (giờ ngủ, giờ đi bộ) làm điểm tựa khi việc khác thay đổi."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Hai phía cùng thấy bạn cần điểm tựa bên ngoài nhiều hơn",
+            "diem_sang": "Bạn nhạy với người khác, làm việc nhóm tốt hơn làm một mình.",
+            "nen_de_y": "Gánh một mình lâu dễ cạn sức và nghi ngờ bản thân.",
+            "viec": "Chọn một người bạn tin để trao đổi trước mỗi quyết định lớn, và hẹn họ một buổi trong tháng này."
+          },
+          "tay_cao": {
+            "tieu_de": "Bản đồ sao thấy bạn mạnh hơn mức lá số phương Đông chấm",
+            "diem_sang": "Về tính cách, bạn có ý chí và cách thể hiện rõ ràng.",
+            "nen_de_y": "Lá số phương Đông cho thấy sức bền hoặc hoàn cảnh nền chưa dày bằng ý chí — dễ hứa nhiều hơn sức.",
+            "viec": "Trước khi nhận việc mới, ghi ra số giờ thật bạn có trong tuần; nhận theo con số ấy chứ không theo hứng."
+          },
+          "tay_thap": {
+            "tieu_de": "Lá số phương Đông thấy nền tốt hơn điều bản đồ sao cho thấy",
+            "diem_sang": "Hoàn cảnh và sức bền của bạn đỡ được bạn khá nhiều.",
+            "nen_de_y": "Bên trong bạn có thể hay tự nghi ngờ, ngại thể hiện, nên chưa dùng hết cái nền mình có.",
+            "viec": "Mỗi tuần nói ra một ý kiến ở chỗ đông người, dù nhỏ, để quen dùng cái nền mình đang có."
+          },
+          "xen": {
+            "tieu_de": "Mỗi cách soi một mặt của cốt cách",
+            "diem_sang": "Có mặt bạn rất vững, có mặt còn đang tập.",
+            "nen_de_y": "Dễ đánh giá mình theo ngày tốt nhất hoặc ngày tệ nhất, cả hai đều lệch.",
+            "viec": "Ghi lại ba việc bạn tự làm xong tháng này mà không cần ai nhắc — đó là phần vững thật."
+          },
+          "mot_phia": {
+            "tieu_de": "Mới đọc được một phía",
+            "diem_sang": "Phía đã có vẫn cho bạn một gợi ý về cách mình tự đứng.",
+            "nen_de_y": "Một phía chưa đủ để nói chắc.",
+            "viec": "Bổ sung giờ sinh và nơi sinh để hai phía cùng đối chiếu."
+          }
+        }
+      },
+      "cong_viec": {
+        "ten": "Công việc & vị trí",
+        "cau_hoi": "Tôi có nên đẩy mạnh công việc, đổi vai trò không?",
+        "dong": {
+          "tuvi": "chương Công việc",
+          "battu": "chương Công việc"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Hai phía cùng thấy công việc là mảng bạn dễ được nhìn nhận",
+            "diem_sang": "Bạn có lợi thế khi nhận vai có trách nhiệm rõ, có tên mình đứng ra.",
+            "nen_de_y": "Thuận dễ khiến bạn nhận quá nhiều vai cùng lúc, chất lượng tụt.",
+            "viec": "Chọn một mục tiêu nghề nghiệp cho 6 tháng tới và nói với cấp trên hoặc khách chính bằng một câu cụ thể."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Hai phía cùng thấy công việc đi đều, kết quả theo công sức",
+            "diem_sang": "Không có trở ngại lớn; làm chắc thì giữ được chỗ đứng.",
+            "nen_de_y": "Cũng không có cú đẩy lớn — chờ thời cơ tự tới thường lâu.",
+            "viec": "Học thêm một kỹ năng làm tăng giá trị việc đang làm, ghi ngày hoàn thành cụ thể."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Hai phía cùng thấy công việc là mảng cần chủ động nhiều hơn",
+            "diem_sang": "Việc khó giúp bạn học nhanh và biết rõ mình muốn gì.",
+            "nen_de_y": "Dễ va với cấp trên hoặc quy trình; đổi việc trong lúc bực dễ chọn nhầm.",
+            "viec": "Trước khi quyết đổi việc, làm bảng ba cột: điều được, điều mất, điều chưa biết — và hỏi một người trong nghề."
+          },
+          "tay_cao": {
+            "tieu_de": "Bản đồ sao thấy động lực nghề mạnh hơn mức lá số phương Đông chấm",
+            "diem_sang": "Bạn có tham vọng và sức muốn đi lên rõ.",
+            "nen_de_y": "Hoàn cảnh hoặc thời điểm theo lá số phương Đông chưa đỡ hết tham vọng ấy — dễ sốt ruột.",
+            "viec": "Giữ tham vọng nhưng chia thành bước 3 tháng; mỗi bước có một kết quả đo được."
+          },
+          "tay_thap": {
+            "tieu_de": "Lá số phương Đông thấy cơ hội nghề tốt hơn điều bạn đang tự tin",
+            "diem_sang": "Môi trường và quý nhân trong công việc khá đỡ bạn.",
+            "nen_de_y": "Bạn có thể đang tự đánh giá thấp mình, bỏ qua lời mời tốt.",
+            "viec": "Lần tới có người đề nghị vai mới, hỏi thêm chi tiết trước khi từ chối."
+          },
+          "xen": {
+            "tieu_de": "Mỗi cách soi một mặt của công việc",
+            "diem_sang": "Có mặt thuận (người, cơ hội) và có mặt cần gắng (sức, quy trình).",
+            "nen_de_y": "Dễ quyết theo mặt đang nổi trong tuần đó.",
+            "viec": "Tách rõ: việc nào nhờ người, việc nào nhờ sức mình — đầu tư vào phần còn yếu."
+          },
+          "mot_phia": {
+            "tieu_de": "Mới đọc được một phía",
+            "diem_sang": "Phía đã có vẫn cho một hướng về công việc.",
+            "nen_de_y": "Thiếu giờ sinh nên chưa có nhà 10 và chương Công việc để so.",
+            "viec": "Bổ sung giờ sinh để đối chiếu đủ hai phía."
+          }
+        }
+      },
+      "tien_bac": {
+        "ten": "Tiền bạc & tài sản",
+        "cau_hoi": "Tôi giữ tiền, kiếm tiền tốt không?",
+        "dong": {
+          "tuvi": "chương Tiền bạc",
+          "battu": "chương Tiền bạc"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Hai phía cùng thấy tiền bạc là mảng có nền thuận",
+            "diem_sang": "Bạn có khả năng làm ra tiền và biết nắm cơ hội tài chính.",
+            "nen_de_y": "Thuận dễ làm bạn chủ quan, chi lớn trước khi tiền về.",
+            "viec": "Đặt quy tắc: khoản chi trên một tháng thu nhập phải chờ 7 ngày mới quyết. Đây không phải lời khuyên đầu tư."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Hai phía cùng thấy tiền bạc đủ dùng, tăng nhờ kỷ luật",
+            "diem_sang": "Không có lỗ hổng lớn trong cách bạn giữ tiền.",
+            "nen_de_y": "Tiền khó tự tăng nếu không có kế hoạch rõ.",
+            "viec": "Tự động chuyển một phần cố định vào tài khoản riêng ngay ngày nhận lương. Đây không phải lời khuyên đầu tư."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Hai phía cùng thấy tiền bạc cần được giữ chặt hơn",
+            "diem_sang": "Một khi có quy tắc, bạn làm theo được và thấy kết quả rõ.",
+            "nen_de_y": "Tiền chung, cho vay, chi theo cảm xúc dễ làm hụt.",
+            "viec": "Không cho vay hay góp vốn khi chưa có giấy tờ ghi rõ; trả bớt khoản nợ lãi cao nhất trước. Đây không phải lời khuyên đầu tư."
+          },
+          "tay_cao": {
+            "tieu_de": "Bản đồ sao thấy bạn dễ làm ra tiền hơn mức lá số phương Đông chấm",
+            "diem_sang": "Bạn có đầu óc và động lực kiếm tiền.",
+            "nen_de_y": "Lá số phương Đông nhắc chuyện giữ tiền — kiếm được nhưng dễ hao.",
+            "viec": "Theo dõi chi tiêu 30 ngày để thấy tiền đi đâu, rồi cắt một khoản lớn nhất không cần. Đây không phải lời khuyên đầu tư."
+          },
+          "tay_thap": {
+            "tieu_de": "Lá số phương Đông thấy tài lộc tốt hơn cách bạn đang dùng tiền",
+            "diem_sang": "Nền tài chính và cơ hội đến từ bên ngoài khá ổn.",
+            "nen_de_y": "Bạn có thể quá dè dặt hoặc lo xa, bỏ lỡ cách làm tiền hợp mình.",
+            "viec": "Tìm hiểu một nguồn thu thêm vừa sức trong tháng này, hỏi người đã làm trước khi bắt đầu. Đây không phải lời khuyên đầu tư."
+          },
+          "xen": {
+            "tieu_de": "Mỗi cách soi một mặt của tiền bạc",
+            "diem_sang": "Có mặt dễ (làm ra tiền, cơ hội) và có mặt cần gắng (giữ lại, chi tiêu) — mỗi hệ nhấn một mặt.",
+            "nen_de_y": "Dễ nhìn một phía rồi quyết lớn.",
+            "viec": "Tách hai việc: một sổ ghi thu, một sổ ghi chi; xem mặt nào yếu thì sửa mặt đó trước. Đây không phải lời khuyên đầu tư."
+          },
+          "mot_phia": {
+            "tieu_de": "Mới đọc được một phía",
+            "diem_sang": "Phía đã có vẫn cho một gợi ý về tiền bạc.",
+            "nen_de_y": "Thiếu giờ sinh nên chưa có nhà 2, nhà 8 và chương Tiền bạc để so.",
+            "viec": "Bổ sung giờ sinh để đối chiếu đủ hai phía."
+          }
+        }
+      },
+      "tinh_cam": {
+        "ten": "Tình cảm & người bạn đời",
+        "cau_hoi": "Chuyện tình cảm, hôn nhân của tôi thế nào?",
+        "dong": {
+          "tuvi": "chương Tình yêu",
+          "battu": "chương Tình yêu"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Hai phía cùng thấy tình cảm là mảng có nhiều thiện ý",
+            "diem_sang": "Bạn dễ gặp người hợp và giữ được sự ấm áp lâu.",
+            "nen_de_y": "Thuận dễ làm bạn coi mối quan hệ là chuyện hiển nhiên, ít vun.",
+            "viec": "Tuần này dành một buổi không điện thoại cho người thân nhất, hỏi họ một điều bạn chưa từng hỏi."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Hai phía cùng thấy tình cảm ổn định, tốt lên nhờ trò chuyện",
+            "diem_sang": "Không có trở ngại lớn; hai người hiểu nhau là đi được xa.",
+            "nen_de_y": "Lâu ngày dễ nhạt vì ai cũng bận.",
+            "viec": "Hẹn một thói quen chung nhỏ mỗi tuần (bữa ăn, đi bộ) và giữ đều."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Hai phía cùng thấy tình cảm cần bạn chủ động nói rõ hơn",
+            "diem_sang": "Bạn có chiều sâu, khi đã gắn bó thì rất thật.",
+            "nen_de_y": "Dễ hiểu lầm vì im lặng hoặc giữ trong lòng; kỳ vọng hai bên lệch nhau.",
+            "viec": "Khi có điều không vui, nói trong vòng một ngày bằng câu 'mình thấy… vì…', không đợi tích lại."
+          },
+          "tay_cao": {
+            "tieu_de": "Bản đồ sao thấy bạn sẵn lòng yêu thương hơn mức lá số phương Đông chấm",
+            "diem_sang": "Bạn có sức hút và mong muốn gắn kết rõ.",
+            "nen_de_y": "Lá số phương Đông nhắc hoàn cảnh, thời điểm hoặc người bên cạnh chưa dễ — tình cảm nhiều chưa chắc hợp.",
+            "viec": "Trước khi cam kết lớn, cho mối quan hệ đi qua ít nhất một lần bất đồng thật để xem hai người xử lý thế nào."
+          },
+          "tay_thap": {
+            "tieu_de": "Lá số phương Đông thấy duyên tốt hơn điều bạn đang tin",
+            "diem_sang": "Bên cạnh bạn có người hoặc cơ hội tình cảm tốt.",
+            "nen_de_y": "Bạn có thể dè dặt, ngại mở lòng nên bỏ qua.",
+            "viec": "Nhận lời một cuộc gặp hoặc chủ động nhắn một người bạn quý trong tháng này."
+          },
+          "xen": {
+            "tieu_de": "Mỗi cách soi một mặt của tình cảm",
+            "diem_sang": "Có mặt ấm (cảm xúc) và có mặt cần gắng (hoàn cảnh, cách nói).",
+            "nen_de_y": "Dễ để một lần va chạm che mất cả phần tốt.",
+            "viec": "Viết ra ba điều bạn quý ở người kia và ba điều muốn đổi; nói cả hai, phần quý trước."
+          },
+          "mot_phia": {
+            "tieu_de": "Mới đọc được một phía",
+            "diem_sang": "Phía đã có vẫn cho một gợi ý về tình cảm.",
+            "nen_de_y": "Thiếu giờ sinh nên chưa có nhà 7, nhà 5 và chương Tình yêu để so.",
+            "viec": "Bổ sung giờ sinh để đối chiếu đủ hai phía."
+          }
+        }
+      },
+      "nam_nay": {
+        "ten": "Năm nay",
+        "cau_hoi": "Năm nay tôi nên tiến hay nên giữ?",
+        "dong": {
+          "tuvi": "chương Năm nay",
+          "battu": "chương Năm nay"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Hai phía cùng thấy năm nay mở cho bạn",
+            "diem_sang": "Hợp bắt đầu việc mới, mở rộng quan hệ, nhận vai lớn hơn.",
+            "nen_de_y": "Năm mở dễ làm bạn ôm nhiều việc cùng lúc.",
+            "viec": "Chọn tối đa hai việc lớn cho năm nay, ghi tháng bắt đầu cụ thể."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Hai phía cùng thấy năm nay đi đều",
+            "diem_sang": "Hợp củng cố việc đang có, làm cho chắc.",
+            "nen_de_y": "Ít cú đẩy bất ngờ; muốn tiến nhanh thì phải tự tạo đà.",
+            "viec": "Hoàn tất một việc dang dở từ năm trước trước khi mở việc mới."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Hai phía cùng thấy năm nay nên đi chậm, chắc",
+            "diem_sang": "Năm tốt để sửa nền, học, chuẩn bị cho năm sau.",
+            "nen_de_y": "Quyết lớn vội vàng (đổi việc, vay, góp vốn) dễ phải sửa lại.",
+            "viec": "Quyết định lớn để qua một tuần mới chốt, và hỏi ý một người ngoài cuộc."
+          },
+          "tay_cao": {
+            "tieu_de": "Bản đồ sao thấy năm nay mở hơn mức lá số phương Đông chấm",
+            "diem_sang": "Năm này dễ đến động lực, ý tưởng và lời mời mới.",
+            "nen_de_y": "Nhịp năm theo lá số phương Đông chưa thuận bằng — làm được nhưng tốn sức hơn dự tính.",
+            "viec": "Nhận cơ hội nhưng dự trù gấp rưỡi thời gian và tiền so với kế hoạch."
+          },
+          "tay_thap": {
+            "tieu_de": "Lá số phương Đông thấy năm nay thuận hơn cảm giác của bạn",
+            "diem_sang": "Hoàn cảnh năm nay đỡ bạn khá nhiều.",
+            "nen_de_y": "Bên trong bạn có thể đang mệt hoặc chịu áp lực, nên thấy năm nặng hơn thực tế.",
+            "viec": "Giữ sức trước (ngủ đủ, bớt việc phụ), rồi tận dụng cơ hội khi nó tới."
+          },
+          "xen": {
+            "tieu_de": "Mỗi cách soi một mặt của năm nay",
+            "diem_sang": "Có mặt thuận và có mặt cần giữ, tuỳ việc.",
+            "nen_de_y": "Dễ áp một nhãn cho cả năm.",
+            "viec": "Dùng bảng 12 tháng ở thẻ Bản đồ sao & vận hạn để chọn thời điểm cho từng việc, thay vì quyết cho cả năm."
+          },
+          "mot_phia": {
+            "tieu_de": "Mới đọc được một phía",
+            "diem_sang": "Phía đã có vẫn cho một gợi ý về năm nay.",
+            "nen_de_y": "Một phía chưa đủ để nói chắc.",
+            "viec": "Bổ sung giờ sinh để đối chiếu đủ hai phía."
+          }
+        }
+      }
+    },
+    "xen_ghep": "Bản đồ sao cùng thấy {muc} như {cung}; {khac}.",
+    "xen_khac": "{he} chấm {muc}",
+    "ban_do_mot": "Trên bản đồ sao của bạn, dấu hiệu rõ nhất ở mảng này: {dh}.",
+    "ban_do_hai": "Trên bản đồ sao của bạn, mảng này có hai lực kéo nhau: {mo} (mở) và {siet} (siết).",
+    "_duyet": "Chủ dự án đọc duyệt bản VI và EN 2026-12-10"
   }
 }

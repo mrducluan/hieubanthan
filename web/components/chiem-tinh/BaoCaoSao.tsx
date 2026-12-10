@@ -219,21 +219,6 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
         )}
         <span>{en ? "Numbers = natal house the planet passes" : "Số = nhà gốc hành tinh đang đi qua"}</span>
       </div>
-      {nenGop.size > 0 && (
-        <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-nen">
-          <p className="font-semibold text-fg">{en ? "Backdrop of the period" : "Nền của cả giai đoạn"}</p>
-          {kq.nhan?.nen_giai_thich && <p className="mt-1 text-xs text-fg-muted">{kq.nhan.nen_giai_thich}</p>}
-          <ul className="mt-2 space-y-2">
-            {[...nenGop.values()].map(({ n, mang }) => (
-              <li key={`${n.hanh_tinh}${n.nha}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
-                <span className={cn("mr-1 text-base", n.loai === "mo" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kyChu(n.ky_hieu)}</span>
-                <b className="text-fg">{n.tieu_de}</b> · {n.khoang} · {mang.join(", ")}
-                <span className="mt-0.5 block">{n.y}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
       {t && cd && (
         <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-lich-chi-tiet" aria-live="polite">
           <p className="font-semibold text-fg">
@@ -273,6 +258,21 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             </p>
           ))}
           {tinHieu && <p className="mt-3 text-[11px] text-fg-faint">{cd.ranh_gioi}</p>}
+        </div>
+      )}
+      {nenGop.size > 0 && (
+        <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-nen">
+          <p className="font-semibold text-fg">{en ? "Backdrop of the period" : "Nền của cả giai đoạn"}</p>
+          {kq.nhan?.nen_giai_thich && <p className="mt-1 text-xs text-fg-muted">{kq.nhan.nen_giai_thich}</p>}
+          <ul className="mt-2 space-y-2">
+            {[...nenGop.values()].map(({ n, mang }) => (
+              <li key={`${n.hanh_tinh}${n.nha}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
+                <span className={cn("mr-1 text-base", n.loai === "mo" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kyChu(n.ky_hieu)}</span>
+                <b className="text-fg">{n.tieu_de}</b> · {n.khoang} · {mang.join(", ")}
+                <span className="mt-0.5 block">{n.y}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </Khoi>

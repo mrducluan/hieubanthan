@@ -9,6 +9,11 @@
 ---
 
 
+## CN-2 — cầu nối Đông – Tây theo 5 mảng đời (2026-12-10)
+
+- [x] Đọc duyệt lời mục `cau_noi_v2` (VI + EN) — anh duyệt 2026-12-10.
+- [ ] Deploy engine trước web (web gọi route mới `/v1/chiem-tinh/cau-noi`). Mở `/chiem-tinh` → thẻ Cầu nối Đông – Tây, xem đủ 5 mảng.
+
 ## CT-NB — chiêm tinh đợt 1 (2026-12-10)
 - [ ] Deploy engine (Render) TRƯỚC, rồi web (Vercel). Không migration, không env mới.
 - [ ] Mở `/chiem-tinh`, lập bản đồ có giờ sinh: dưới "Ba điểm nổi bật" có khối **"Điều nổi bật nhất của bản đồ sao"** (3–6 mục); bấm một hành tinh → chi tiết có phần "Ở nhà N".
