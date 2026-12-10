@@ -1,0 +1,111 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử 4 nâng cấp Chiêm tinh Transit:
+1. Dòng thời gian Transit (Exact date, 3-pass Retrograde, station áp sát, thiếu giờ sinh, API /transit-lich).
+2. Cầu nối Vận Hạn Đông–Tây (CD-1 song song, không chấm điểm, VI/EN).
+3. Chống cào Tầng 2 (rate-limit 2 tầng phút/giờ cho /transit-doc-sau).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import time
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from app.calc import chiem_tinh_natal as ctn, chiem_tinh_transit as ctt
+from app.main import app
+
+_C = TestClient(app)
+
+
+def test_transit_lich_mot_lan_chinh_xac_mat_troi():
+    """Mặt Trời đi qua đúng vị trí Mặt Trời gốc mỗi năm 1 lần duy nhất (không nghịch hành)."""
+    natal = ctn.lap_ban_do_natal(ngay_sinh=dt.date(1994, 9, 10), gio_sinh="09:30", noi_sinh="ha-noi")
+    lich = ctt.tinh_dong_thoi_gian_transit(natal, "mat_troi", "trung_hop", "mat_troi", dt.date(2026, 9, 10))
+    assert lich["dang_trong_orb"] is True
+    assert lich["loai_dinh"] == "mot_lan_chinh_xac"
+    assert lich["so_lan_di_qua"] == 1
+    assert len(lich["cac_lan_dinh"]) == 1
+    dinh = lich["cac_lan_dinh"][0]
+    assert dinh["nghich_hanh"] is False
+    assert dinh["ngay"].startswith("2026-09-")
+    assert lich["tu_ngay"] <= dinh["ngay"] <= lich["den_ngay"]
+    assert lich["canh_bao_gio_sinh"] is False
+
+
+def test_transit_lich_nhieu_lan_nghich_hanh_tho_tinh():
+    """Thổ Tinh đi qua điểm nằm trong vòng nghịch hành 2026 (~14° Bạch Dương → lùi về ~7° Bạch Dương) cho đúng 3 lần đạt đỉnh."""
+    natal = ctn.lap_ban_do_natal(ngay_sinh=dt.date(1994, 9, 10), gio_sinh="09:30", noi_sinh="ha-noi")
+    # Đặt tạm Mặt Trời gốc tại 11° Bạch Dương (kinh độ 11.0°) — nằm giữa dải nghịch hành Thổ Tinh 2026 (~7.9°–14.4°)
+    natal_3pass = {
+        **natal,
+        "thien_the": {
+            **natal["thien_the"],
+            "mat_troi": {**natal["thien_the"]["mat_troi"], "kinh_do": 11.0},
+        },
+    }
+    lich = ctt.tinh_dong_thoi_gian_transit(natal_3pass, "tho_tinh", "trung_hop", "mat_troi", dt.date(2026, 9, 15))
+    assert lich["loai_dinh"] == "nhieu_lan_nghich_hanh"
+    assert lich["so_lan_di_qua"] == 3
+    assert [x["nghich_hanh"] for x in lich["cac_lan_dinh"]] == [False, True, False]
+    assert lich["tu_ngay"] < lich["cac_lan_dinh"][0]["ngay"] < lich["cac_lan_dinh"][1]["ngay"] < lich["cac_lan_dinh"][2]["ngay"] < lich["den_ngay"]
+
+
+def test_transit_lich_station_ap_sat_khong_cham():
+    """Nếu hành tinh tiến vào orb rồi quay đầu mà không cắt qua 0° (station grazing), phải báo `ap_sat_khong_cham`."""
+    natal = ctn.lap_ban_do_natal(ngay_sinh=dt.date(1994, 9, 10), gio_sinh="09:30", noi_sinh="ha-noi")
+    natal_graze = {
+        **natal,
+        "thien_the": {
+            **natal["thien_the"],
+            "mat_troi": {**natal["thien_the"]["mat_troi"], "kinh_do": 100.0},
+        },
+    }
+    base_ord = dt.date(2026, 7, 1).toordinal()
+
+    # Quỹ đạo parabol tiến tới 98.8° (cách đích 100.0° đúng 1.2°, trong orb 2.0°) rồi lùi hẳn ra ngoài
+    def fake_lon(_ht: str, d_ord: int) -> float:
+        delta = d_ord - base_ord
+        return 98.8 - 0.04 * (delta * delta)
+
+    with patch.object(ctt, "_kinh_do_ngay", side_effect=fake_lon):
+        lich = ctt.tinh_dong_thoi_gian_transit(natal_graze, "thuy_tinh", "trung_hop", "mat_troi", dt.date(2026, 7, 1))
+    assert lich["loai_dinh"] == "ap_sat_khong_cham"
+    assert lich["so_lan_di_qua"] == 0
+    assert len(lich["cac_lan_dinh"]) == 1
+    assert lich["cac_lan_dinh"][0]["loai"] == "ap_sat_khong_cham"
+    assert lich["cac_lan_dinh"][0]["ngay"] == "2026-07-01"
+    assert lich["cac_lan_dinh"][0]["sai_so"] == 1.2
+
+
+def test_transit_lich_thieu_gio_sinh_va_api():
+    """Thiếu giờ sinh: Mặt Trăng gắn `canh_bao_gio_sinh=True`; ASC/MC trả 422; API /transit-lich nhanh & đúng định dạng."""
+    t0 = time.perf_counter()
+    r_ok = _C.post(
+        "/v1/chiem-tinh/transit-lich",
+        json={
+            "ngay_sinh": "1994-09-10",
+            "ngay_xem": "2026-09-10",
+            "khoa": "mat_troi:trung_hop:mat_trang",
+        },
+    )
+    elapsed_ms = (time.perf_counter() - t0) * 1000
+    assert r_ok.status_code == 200
+    data = r_ok.json()
+    assert data["canh_bao_gio_sinh"] is True
+    assert data["mui_gio_tinh"] == "UTC"
+    assert elapsed_ms < 500
+
+    # Thiếu giờ sinh mà hỏi ASC → 422
+    r_asc = _C.post(
+        "/v1/chiem-tinh/transit-lich",
+        json={"ngay_sinh": "1994-09-10", "ngay_xem": "2026-09-10", "khoa": "tho_tinh:vuong_goc:asc"},
+    )
+    assert r_asc.status_code == 422
+
+    # Hỏi khóa nhà → 422
+    r_nha = _C.post(
+        "/v1/chiem-tinh/transit-lich",
+        json={"ngay_sinh": "1994-09-10", "ngay_xem": "2026-09-10", "khoa": "tho_tinh:nha:10"},
+    )
+    assert r_nha.status_code == 422

@@ -9,7 +9,8 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import ngon_ngu
+from app import config, ngon_ngu
+from app.calc import chiem_tinh_natal as ctn, chiem_tinh_transit as ctt
 from app.calc.chiem_tinh_natal import LoiNoiSinh
 from app.config import ENGINE_VERSION
 from app.luangiai import chiem_tinh as ct
@@ -159,3 +160,52 @@ def api_transit_doc_sau_get(khoa: str = Query(..., min_length=6, max_length=64))
 def api_transit_doc_sau_post(inp: TransitDocSauIn) -> dict:
     """Trả bài đọc sâu 2 tầng qua POST (khớp helper `goiEngine` của Web proxy)."""
     return _tra_transit_doc_sau(inp.khoa)
+
+
+class TransitLichIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ngay_sinh: dt.date
+    gio_sinh: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    noi_sinh: str | None = Field(default=None, max_length=60)
+    vung_vn: Literal["north", "south"] = "north"
+    vi_do: float | None = Field(default=None, ge=-89.9, le=89.9)
+    kinh_do: float | None = Field(default=None, ge=-180.0, le=180.0)
+    utc_lech: float | None = Field(default=None, ge=-12.0, le=14.0)
+    he_nha: Literal["whole_sign", "placidus"] = "whole_sign"
+    ngay_xem: dt.date | None = None
+    khoa: str = Field(..., min_length=6, max_length=64)
+
+
+@router.post("/transit-lich")
+def api_transit_lich(inp: TransitLichIn) -> dict:
+    """Tính dòng thời gian chi tiết (từ ngày → các lần đạt đỉnh / 3-pass nghịch hành → đến ngày) cho 1 góc Transit.
+    Gọi lazy khi người dùng mở chi tiết góc transit để không làm chậm `/ban-do`."""
+    if not (1926 <= inp.ngay_sinh.year <= 2049):
+        raise _loi_nn("Năm sinh cần nằm trong phạm vi 1926–2049.", "Birth year must be within 1926–2049.")
+    if inp.ngay_xem and not (1926 <= inp.ngay_xem.year <= 2049):
+        raise _loi_nn("Năm xem cần nằm trong phạm vi 1926–2049.", "Target year must be within 1926–2049.")
+    parts = inp.khoa.split(":")
+    if len(parts) != 3 or parts[1] == "nha":
+        raise _loi_nn(
+            "Chỉ hỗ trợ tính dòng thời gian cho góc chiếu (dạng hanh_tinh:loai_goc:diem_natal).",
+            "Timeline lookup is only available for aspect keys (planet:aspect:natal_point).",
+        )
+    ma_tr, loai_goc, ma_na = parts
+    try:
+        natal = ctn.lap_ban_do_natal(
+            ngay_sinh=inp.ngay_sinh,
+            gio_sinh=inp.gio_sinh,
+            noi_sinh=inp.noi_sinh,
+            vung_vn=inp.vung_vn,
+            vi_do=inp.vi_do,
+            kinh_do=inp.kinh_do,
+            utc_lech=inp.utc_lech,
+            he_nha=inp.he_nha,
+        )
+        hn = inp.ngay_xem or config.hom_nay_vn()
+        lich = ctt.tinh_dong_thoi_gian_transit(natal, ma_tr, loai_goc, ma_na, hn)
+    except LoiNoiSinh as e:
+        raise _loi_noi_sinh(e) from e
+    except ValueError as e:
+        raise HTTPException(422, detail=str(e)) from e
+    return {"engine_version": ENGINE_VERSION, **lich}

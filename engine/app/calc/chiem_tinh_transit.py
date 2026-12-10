@@ -11,6 +11,7 @@ Tầng CALC tất định:
 from __future__ import annotations
 
 import datetime as dt
+from functools import lru_cache
 
 from app.calc import chiem_tinh_lich as ctl, chiem_tinh_natal as ctn, tietkhi
 
@@ -299,4 +300,255 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
         "transit_qua_nha": transit_qua_nha,
         "thien_the_transit": bau_troi_nay,
         "moc_chu_ky_doi": tinh_moc_chu_ky_doi(natal, ngay_xem),
+    }
+
+
+_GOC_CHUAN_THEO_LOAI: dict[str, float] = {
+    loai: float(goc) for loai, goc, _, _ in ctn.GOC_CHIEU_CHINH
+}
+_CUA_SO_LICH_NGAY: dict[str, int] = {
+    "diem_vuong": 540,
+    "hai_vuong": 540,
+    "thien_vuong": 360,
+    "tho_tinh": 360,
+    "moc_tinh": 240,
+    "hoa_tinh": 90,
+    "mat_troi": 30,
+    "kim_tinh": 30,
+    "thuy_tinh": 30,
+    "mat_trang": 3,
+}
+_NOI_CHUOI_TOI_DA_NGAY: dict[str, int] = {
+    "diem_vuong": 240,
+    "hai_vuong": 240,
+    "thien_vuong": 210,
+    "tho_tinh": 180,
+    "moc_tinh": 150,
+    "hoa_tinh": 90,
+    "mat_troi": 10,
+    "kim_tinh": 45,
+    "thuy_tinh": 35,
+    "mat_trang": 1,
+}
+_LICH_TU_ORD = _LICH_TU.date().toordinal()
+_LICH_DEN_ORD = _LICH_DEN.date().toordinal()
+
+
+@lru_cache(maxsize=65536)
+def _kinh_do_ngay(ma_ht: str, day_ord: int) -> float:
+    """Kinh độ hoàng đạo (12:00 UTC) theo ngày nguyên — cache theo (hành tinh, ngày) dùng chung mọi người dùng."""
+    d = dt.date.fromordinal(day_ord)
+    lon, _ = ctl.vi_tri_hanh_tinh(ma_ht, dt.datetime(d.year, d.month, d.day, 12, 0))
+    return lon
+
+
+def _wrap180(diff: float) -> float:
+    return ((diff + 180.0) % 360.0) - 180.0
+
+
+def _la_nghich_hanh_ngay(ma_ht: str, day_ord: int) -> bool:
+    d_prev = max(_LICH_TU_ORD, day_ord - 1)
+    d_next = min(_LICH_DEN_ORD, day_ord + 1)
+    if d_prev == d_next:
+        return False
+    return _wrap180(_kinh_do_ngay(ma_ht, d_next) - _kinh_do_ngay(ma_ht, d_prev)) < 0.0
+
+
+def _tim_ngay_bien_orb(ma_ht: str, lon_dich: float, orb: float, ord_trong: int, ord_ngoai: int) -> int:
+    """Thu hẹp nhị phân theo ngày nguyên để tìm ngày cuối cùng còn nằm trong `orb` (|Δ| <= orb)."""
+    lo, hi = ord_trong, ord_ngoai
+    while abs(hi - lo) > 1:
+        mid = (lo + hi) // 2
+        if abs(_wrap180(_kinh_do_ngay(ma_ht, mid) - lon_dich)) <= orb:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def tinh_dong_thoi_gian_transit(
+    natal: dict,
+    ma_transit: str,
+    loai_goc: str,
+    ma_natal: str,
+    ngay_xem: dt.date,
+) -> dict:
+    """Tính dòng thời gian chi tiết của 1 góc Transit quanh `ngay_xem` (độ chính xác theo ngày UTC).
+
+    - Xử lý đầy đủ 1 lần, 3 lần hoặc 5 lần đạt đỉnh (do pha nghịch hành).
+    - Nếu hành tinh chỉ áp sát trong orb rồi quay đầu (station không đổi dấu): trả `loai_dinh="ap_sat_khong_cham"`,
+      KHÔNG bịa ngày chính xác.
+    - Nếu chuỗi orb chạm biên cửa sổ quét (ví dụ Diêm Vương / Hải Vương kéo dài nhiều năm): đặt `mo_dau`/`mo_cuoi=True`,
+      KHÔNG bịa ngày bắt đầu/kết thúc.
+    - Trung thực khi thiếu giờ sinh: gắn `canh_bao_gio_sinh=True` cho `mat_trang`, `asc`, `mc`.
+    """
+    if ma_transit not in _ORB_TRANSIT:
+        raise ValueError(f"Hành tinh transit không hợp lệ: {ma_transit}")
+    if loai_goc not in _GOC_CHUAN_THEO_LOAI:
+        raise ValueError(f"Loại góc chiếu không hợp lệ: {loai_goc}")
+
+    tt_goc = natal.get("thien_the") or {}
+    truc = natal.get("truc") or {}
+    if ma_natal in ("asc", "mc"):
+        if ma_natal not in truc:
+            raise ValueError("Cần giờ sinh và nơi sinh để tính dòng thời gian cho ASC/MC.")
+        lon_na = float(truc[ma_natal]["kinh_do"])
+    elif ma_natal in tt_goc:
+        lon_na = float(tt_goc[ma_natal]["kinh_do"])
+    else:
+        raise ValueError(f"Điểm natal không hợp lệ: {ma_natal}")
+
+    goc_chuan = _GOC_CHUAN_THEO_LOAI[loai_goc]
+    orb = _ORB_TRANSIT[ma_transit]
+    cua_so = _CUA_SO_LICH_NGAY[ma_transit]
+    step = 4 if ma_transit in HANH_TINH_NGOAI else 1
+    ord_xem = max(_LICH_TU_ORD, min(_LICH_DEN_ORD, ngay_xem.toordinal()))
+
+    # Chọn nhánh góc mục tiêu gần vị trí transit tại ngày xem nhất (với 60°/90°/120° có 2 nhánh ±goc)
+    lon_now = _kinh_do_ngay(ma_transit, ord_xem)
+    if goc_chuan in (0.0, 180.0):
+        lon_dich = (lon_na + goc_chuan) % 360.0
+    else:
+        cand_a = (lon_na + goc_chuan) % 360.0
+        cand_b = (lon_na - goc_chuan) % 360.0
+        lon_dich = cand_a if abs(_wrap180(lon_now - cand_a)) <= abs(_wrap180(lon_now - cand_b)) else cand_b
+
+    # Lưới cố định neo theo ordinal % step == 0 để tối ưu tỷ lệ hit cache giữa nhiều người dùng
+    tu_ord = max(_LICH_TU_ORD, ord_xem - cua_so)
+    den_ord = min(_LICH_DEN_ORD, ord_xem + cua_so)
+    grid_start = tu_ord - (tu_ord % step)
+    if grid_start < _LICH_TU_ORD:
+        grid_start += step
+    grid_days = list(range(grid_start, den_ord + 1, step))
+    if not grid_days or grid_days[0] > tu_ord:
+        grid_days.insert(0, tu_ord)
+    if grid_days[-1] < den_ord:
+        grid_days.append(den_ord)
+
+    diffs = [_wrap180(_kinh_do_ngay(ma_transit, d) - lon_dich) for d in grid_days]
+
+    # Gom các đoạn liên tục nằm trong orb; nối các đoạn trong cùng chuỗi nghịch hành nếu khoảng cách nhỏ hơn ngưỡng
+    raw_spans: list[tuple[int, int]] = []
+    in_span = False
+    s_idx = 0
+    for idx, dv in enumerate(diffs):
+        if abs(dv) <= orb:
+            if not in_span:
+                in_span = True
+                s_idx = idx
+        elif in_span:
+            raw_spans.append((s_idx, idx - 1))
+            in_span = False
+    if in_span:
+        raw_spans.append((s_idx, len(grid_days) - 1))
+
+    gap_max = _NOI_CHUOI_TOI_DA_NGAY[ma_transit]
+    merged_spans: list[tuple[int, int]] = []
+    for a, b in raw_spans:
+        if merged_spans and (grid_days[a] - grid_days[merged_spans[-1][1]]) <= gap_max:
+            merged_spans[-1] = (merged_spans[-1][0], b)
+        else:
+            merged_spans.append((a, b))
+
+    # Chọn chuỗi chứa `ord_xem` (hoặc gần `ord_xem` nhất nếu ngày xem vừa ở sát rìa orb)
+    chosen: tuple[int, int] | None = None
+    if merged_spans:
+        for a, b in merged_spans:
+            if grid_days[a] <= ord_xem <= grid_days[b]:
+                chosen = (a, b)
+                break
+        if chosen is None:
+            chosen = min(
+                merged_spans,
+                key=lambda ab: min(abs(grid_days[ab[0]] - ord_xem), abs(grid_days[ab[1]] - ord_xem)),
+            )
+
+    if chosen is None:
+        return {
+            "khoa": f"{ma_transit}:{loai_goc}:{ma_natal}",
+            "ngay_xem": ngay_xem.isoformat(),
+            "mui_gio_tinh": "UTC",
+            "orb_ap_dung": orb,
+            "dang_trong_orb": False,
+            "tu_ngay": None,
+            "den_ngay": None,
+            "mo_dau": False,
+            "mo_cuoi": False,
+            "loai_dinh": "khong_co_trong_cua_so",
+            "cac_lan_dinh": [],
+            "so_lan_di_qua": 0,
+            "canh_bao_gio_sinh": bool(ma_natal in ("mat_trang", "asc", "mc") and not natal.get("co_gio_sinh")),
+        }
+
+    idx_a, idx_b = chosen
+    mo_dau = idx_a == 0 and abs(diffs[0]) <= orb
+    mo_cuoi = idx_b == len(grid_days) - 1 and abs(diffs[-1]) <= orb
+
+    if mo_dau:
+        tu_ngay_ord = grid_days[0]
+    else:
+        tu_ngay_ord = _tim_ngay_bien_orb(ma_transit, lon_dich, orb, grid_days[idx_a], grid_days[idx_a - 1])
+
+    if mo_cuoi:
+        den_ngay_ord = grid_days[-1]
+    else:
+        den_ngay_ord = _tim_ngay_bien_orb(ma_transit, lon_dich, orb, grid_days[idx_b], grid_days[idx_b + 1])
+
+    # Tìm tất cả các lần đổi dấu (exact passes) trong đoạn đã chọn
+    cac_lan_dinh: list[dict] = []
+    seen_ords: set[int] = set()
+    for i in range(idx_a, idx_b):
+        d0, d1 = diffs[i], diffs[i + 1]
+        if abs(d0) >= 25.0 or abs(d1) >= 25.0:
+            continue
+        if d0 == 0.0 or (d0 * d1 < 0.0) or (d1 == 0.0 and i + 1 == idx_b):
+            lo_d, hi_d = grid_days[i], grid_days[i + 1]
+            best_ord = min(
+                range(lo_d, hi_d + 1),
+                key=lambda x: abs(_wrap180(_kinh_do_ngay(ma_transit, x) - lon_dich)),
+            )
+            if best_ord not in seen_ords:
+                seen_ords.add(best_ord)
+                err = abs(_wrap180(_kinh_do_ngay(ma_transit, best_ord) - lon_dich))
+                cac_lan_dinh.append({
+                    "ngay": dt.date.fromordinal(best_ord).isoformat(),
+                    "sai_so": round(err, 2),
+                    "nghich_hanh": _la_nghich_hanh_ngay(ma_transit, best_ord),
+                    "loai": "chinh_xac",
+                })
+
+    if cac_lan_dinh:
+        loai_dinh = "nhieu_lan_nghich_hanh" if len(cac_lan_dinh) >= 2 else "mot_lan_chinh_xac"
+    else:
+        # Station áp sát không đổi dấu: tìm ngày có |Δ| nhỏ nhất trong đoạn
+        best_grid = min(range(idx_a, idx_b + 1), key=lambda i: abs(diffs[i]))
+        lo_d = max(tu_ngay_ord, grid_days[best_grid] - step)
+        hi_d = min(den_ngay_ord, grid_days[best_grid] + step)
+        best_ord = min(
+            range(lo_d, hi_d + 1),
+            key=lambda x: abs(_wrap180(_kinh_do_ngay(ma_transit, x) - lon_dich)),
+        )
+        err = abs(_wrap180(_kinh_do_ngay(ma_transit, best_ord) - lon_dich))
+        loai_dinh = "ap_sat_khong_cham"
+        cac_lan_dinh.append({
+            "ngay": dt.date.fromordinal(best_ord).isoformat(),
+            "sai_so": round(err, 2),
+            "nghich_hanh": _la_nghich_hanh_ngay(ma_transit, best_ord),
+            "loai": "ap_sat_khong_cham",
+        })
+
+    return {
+        "khoa": f"{ma_transit}:{loai_goc}:{ma_natal}",
+        "ngay_xem": ngay_xem.isoformat(),
+        "mui_gio_tinh": "UTC",
+        "orb_ap_dung": orb,
+        "dang_trong_orb": abs(_wrap180(lon_now - lon_dich)) <= orb,
+        "tu_ngay": dt.date.fromordinal(tu_ngay_ord).isoformat(),
+        "den_ngay": dt.date.fromordinal(den_ngay_ord).isoformat(),
+        "mo_dau": mo_dau,
+        "mo_cuoi": mo_cuoi,
+        "loai_dinh": loai_dinh,
+        "cac_lan_dinh": cac_lan_dinh,
+        "so_lan_di_qua": len(cac_lan_dinh) if loai_dinh != "ap_sat_khong_cham" else 0,
+        "canh_bao_gio_sinh": bool(ma_natal in ("mat_trang", "asc", "mc") and not natal.get("co_gio_sinh")),
     }
