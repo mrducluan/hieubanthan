@@ -105,6 +105,6 @@ def test_luat_tom_y_khong_chua_nguyen_van_han():
 
 def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y():
     ai = {d["tep"] for d in do_tin.bang() if not d["phan"] and d["muc"] == "nhap_ai_cho_duyet"}
-    # Thêm / bớt tệp = quyết định có chủ đích (12 tệp Chặng 3–4 chủ dự án duyệt 2026-12-09; CT-DB 2026-12-09 chờ duyệt).
-    assert ai == {"chiem_tinh_du_bao_kb.json"}, ai
+    # Thêm / bớt tệp = quyết định có chủ đích (12 tệp Chặng 3–4 chủ dự án duyệt 2026-12-09; CT-DB duyệt 2026-12-10).
+    assert ai == set(), ai
     assert not ai & set(_tep_luat_tom_y())
