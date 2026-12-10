@@ -19,6 +19,8 @@ from app.calc import ky_mon as km
 from app.calc import ky_mon_cach as kc
 from app.kb import chuyen_nghia as cn
 from app.kb import ky_mon_kb as kb
+from app.kb import ten as tn
+from app.kb.loi import L
 
 LUAT = "ky_mon_1"
 THU_TU_HUONG = (1, 8, 3, 4, 9, 2, 7, 6)          # Bắc → Đông Bắc → … theo chiều kim đồng hồ
@@ -27,6 +29,23 @@ GIO_CHAM = ("ngu_bat_ngo", "phuc_ngam", "phan_ngam")
 GIO_NHAC = ("cua_phuc_ngam", "cua_phan_ngam")
 HIEM = ("thien_don", "dia_don", "nhan_don")
 _XEP = {"thuan": 0, "binh": 1, "cham": 2}
+
+
+def _h(p: str) -> str:
+    """Tên HIỂN THỊ của một hướng (mã vẫn là tên Việt — web dùng làm khoá)."""
+    return tn.ten("huong", p)
+
+
+def _g(chi: str) -> str:
+    return tn.ten("chi", chi)
+
+
+def _ds_h(ds) -> str:
+    return ", ".join(_h(p) for p in ds)
+
+
+def _ds_can(ds) -> str:
+    return ", ".join(tn.ten("can", c) for c in ds)
 
 
 def khung_gio(chi: int) -> str:
@@ -85,10 +104,14 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         if tran and muc == "thuan":
             muc = "binh"
         noi_bat = muc == "thuan" and bool(cat)
-        can_cu = [f"Cửa {cua['ten']} ({cua['han']}, hành {cua['hanh']}) · sao {sao['ten']} ({sao['han']}) · thần {than['ten']} ({than['han']})",
-                  f"Can trên {o['thien_ban']}" + (f" (kèm {o['thien_ban_ky']})" if o.get("thien_ban_ky") else "") + f", can dưới {o['dia_ban']}"]
+        can_cu = [L("ky_mon.can_cu_cua", "Cửa {cua} ({cua_han}, hành {hanh}) · sao {sao} ({sao_han}) · thần {than} ({than_han})",
+                    cua=cua["ten"], cua_han=cua["han"], hanh=tn.ten("hanh", cua["hanh"]), sao=sao["ten"], sao_han=sao["han"],
+                    than=than["ten"], than_han=than["han"]),
+                  L("ky_mon.can_cu_can", "Can trên {tren}{kem}, can dưới {duoi}", tren=tn.ten("can", o["thien_ban"]),
+                    kem=L("ky_mon.can_cu_kem", " (kèm {can})", can=tn.ten("can", o["thien_ban_ky"])) if o.get("thien_ban_ky") else "",
+                    duoi=tn.ten("can", o["dia_ban"]))]
         if than.get("ten_khac"):
-            can_cu.append(f"Có sách gọi thần này là {than['ten_khac']} khi âm độn.")
+            can_cu.append(L("ky_mon.can_cu_ten_khac", "Có sách gọi thần này là {ten} khi âm độn.", ten=than["ten_khac"]))
         muc_huong = {
             "cung": k, "que": o["que"], "phuong": o["phuong"], "muc": muc, "muc_nhan": muc_kb[muc], "noi_bat": noi_bat,
             "cua": {"ma": ma_cua, "ten": cua["ten"], "tom": cua["tom"], "loai": cua["loai"], "loi": cua["loi"], "nen": cua["nen"],
@@ -99,7 +122,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
             "ky": [x for x in (o["thien_ban"], o.get("thien_ban_ky")) if x in kc.KY],
             "cach": [_cach_ra(c) for c in cat + hung],
             "hop_viec": [] if muc == "cham" else [ma for ma, v in kb.phan("viec").items() if ma_cua in v["cua"]],
-            "tom": kb.mau("huong_thuan").format(phuong=o["phuong"], cua=cua["ten"], tom=cua["tom"].lower()),
+            "tom": kb.mau("huong_thuan").format(phuong=_h(o["phuong"]), cua=cua["ten"], tom=cua["tom"].lower()),
             "can_cu": can_cu,
         }
         from app.ngon_ngu import la_viet  # noqa: PLC0415
@@ -117,13 +140,13 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
 
     thuan = sorted((h for h in huong if h["muc"] == "thuan"), key=lambda h: not h["noi_bat"])
     hiem = [{"ma": c["ma"], "ten": kb.phan("cach")[c["ma"]]["ten"], "phuong": km.QUE[c["cung"]][1],
-             "loi": kb.mau("hiem").format(cach=kb.phan("cach")[c["ma"]]["ten"], phuong=km.QUE[c["cung"]][1])}
+             "loi": kb.mau("hiem").format(cach=kb.phan("cach")[c["ma"]]["ten"], phuong=_h(km.QUE[c["cung"]][1]))}
             for c in cach if c["ma"] in HIEM]
     if thuan:
-        tom = kb.mau("tom_thuan").format(gio=ten_gio, ds=", ".join(h["phuong"] for h in thuan))
+        tom = kb.mau("tom_thuan").format(gio=_g(ten_gio), ds=_ds_h(h["phuong"] for h in thuan))
     else:
-        tom = kb.mau("tom_khong").format(gio=ten_gio)
-    luu_y = [kb.mau("gio_cham").format(gio=ten_gio, cach=kb.phan("cach")[c["ma"]]["ten"], loi=kb.phan("cach")[c["ma"]]["loi"])
+        tom = kb.mau("tom_khong").format(gio=_g(ten_gio))
+    luu_y = [kb.mau("gio_cham").format(gio=_g(ten_gio), cach=kb.phan("cach")[c["ma"]]["ten"], loi=kb.phan("cach")[c["ma"]]["loi"])
              for c in cach_gio if c["ma"] in GIO_CHAM + GIO_NHAC and not _trung_ban(c["ma"], cach_gio)]
     kq = {
         "luat": LUAT,
@@ -139,8 +162,8 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         for h in huong:
             h["hop_menh"] = h["phuong"] in hop
         chung = [h["phuong"] for h in huong if h["hop_menh"] and h["muc"] == "thuan"]
-        kq["hop_menh"] = {"chung": chung, "loi": kb.mau("hop_co").format(gio=ten_gio, ds=", ".join(chung)) if chung
-                          else kb.mau("hop_khong").format(gio=ten_gio)}
+        kq["hop_menh"] = {"chung": chung, "loi": kb.mau("hop_co").format(gio=_g(ten_gio), ds=_ds_h(chung)) if chung
+                          else kb.mau("hop_khong").format(gio=_g(ten_gio))}
     if viec:
         kq["viec"] = _doc_viec(kq, viec)
     return kq
@@ -185,13 +208,15 @@ def _doc_viec(doc: dict, viec: str) -> dict:
     ra = {"ma": viec, "ten": v["ten"], "mo_ta": v["mo_ta"], "ranh_gioi": v.get("ranh_gioi"),
           **({"sach": kb.sach_cau(v.get("sach"))} if v.get("sach") else {}), **_chuyen_nghia(v)}
     if h is None:
-        return {**ra, "co": False, "loi": kb.mau("viec_khong").format(gio=g["chi"], khung=g["khung"])}
-    kem = kb.mau("kem_ky").format(ky=", ".join(h["ky"])) if h["ky"] and h["noi_bat"] else ""
+        return {**ra, "co": False, "loi": kb.mau("viec_khong").format(gio=_g(g["chi"]), khung=g["khung"])}
+    kem = kb.mau("kem_ky").format(ky=_ds_can(h["ky"])) if h["ky"] and h["noi_bat"] else ""
     if h["muc"] == "thuan":
-        loi = kb.mau("viec_co").format(dong_tu=v["dong_tu"], gio=g["chi"], khung=g["khung"], phuong=h["phuong"], cua=h["cua"]["ten"], kem=kem)
+        loi = kb.mau("viec_co").format(dong_tu=v["dong_tu"], gio=_g(g["chi"]), khung=g["khung"], phuong=_h(h["phuong"]),
+                                       cua=h["cua"]["ten"], kem=kem)
     else:
-        vuong = next((c["ten"] for c in h["cach"] if c["loai"] == "hung"), None) or next((c["ten"] for c in doc["cach_gio"]), "giờ chậm")
-        loi = kb.mau("viec_binh").format(gio=g["chi"], khung=g["khung"], cua=h["cua"]["ten"], phuong=h["phuong"], vuong=vuong)
+        vuong = next((c["ten"] for c in h["cach"] if c["loai"] == "hung"), None) \
+            or next((c["ten"] for c in doc["cach_gio"]), L("ky_mon.gio_cham_ten", "giờ chậm"))
+        loi = kb.mau("viec_binh").format(gio=_g(g["chi"]), khung=g["khung"], cua=h["cua"]["ten"], phuong=_h(h["phuong"]), vuong=vuong)
     return {**ra, "co": h["muc"] == "thuan", "phuong": h["phuong"], "cung": h["cung"], "muc": h["muc"], "loi": loi}
 
 
@@ -235,8 +260,8 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
                       "gio_tot": [{"chi": m["chi"], "khung": m["khung"], "luc": m["luc"], **m["viec"],
                                    "ban_dem": not "05" <= m["luc"][:2] < "23",
                                    "loi": kb.mau("viec_gio").format(
-                                       gio=m["chi"], khung=m["khung"], phuong=m["viec"]["phuong"], cua=m["viec"]["cua"],
-                                       kem=kb.mau("kem_ky").format(ky=", ".join(m["viec"]["ky"])) if m["viec"]["noi_bat"] and m["viec"]["ky"] else "")}
+                                       gio=_g(m["chi"]), khung=m["khung"], phuong=_h(m["viec"]["phuong"]), cua=m["viec"]["cua"],
+                                       kem=kb.mau("kem_ky").format(ky=_ds_can(m["viec"]["ky"])) if m["viec"]["noi_bat"] and m["viec"]["ky"] else "")}
                                   for m in tot[:4]]}
         if not tot:
             kq["viec"]["loi"] = kb.mau("viec_ngay_khong")
@@ -279,5 +304,5 @@ def gio_thuan_ngan(kq: dict, toi_da: int = 2) -> dict | None:
     if not chon:
         return None
     chon.sort(key=lambda g: g["luc"])
-    ds = "; ".join(kb.mau("push_muc").format(gio=g["chi"], khung=_khung_gon(g["khung"]), phuong=g["phuong"]) for g in chon)
+    ds = "; ".join(kb.mau("push_muc").format(gio=_g(g["chi"]), khung=_khung_gon(g["khung"]), phuong=_h(g["phuong"])) for g in chon)
     return {"gio": chon, "loi": kb.mau("push_gio").format(ds=ds)}

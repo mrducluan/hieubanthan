@@ -17,6 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.calc import ky_mon as km
 from app.config import ENGINE_VERSION
 from app.kb import ky_mon_kb as kb
+from app.kb.loi import L
+from app.loi_http import chi_tiet_loi
 from app.luangiai import ky_mon as doc
 
 router = APIRouter(prefix="/v1/ky-mon", tags=["ky-mon"])
@@ -51,7 +53,7 @@ def _bay_gio(utc: float) -> _dt.datetime:
 
 def _tuy_chon(d: _Chung) -> dict:
     return {"utc": d.utc, "phep": d.phep, "gio_ty": d.gio_ty,
-            "phep_ghi_chu": None if d.phep == "sach_bo" else "Phép trí nhuận dựng theo sách xưa, chưa có bộ đối chiếu ngoài."}
+            "phep_ghi_chu": None if d.phep == "sach_bo" else L("ky_mon.phep_tri_nhuan", "Phép trí nhuận dựng theo sách xưa, chưa có bộ đối chiếu ngoài.")}
 
 
 def _meta() -> dict:
@@ -64,7 +66,7 @@ def ban(d: BanIn) -> dict:
     try:
         b = km.lap_ban(t, utc=d.utc, phep=d.phep, gio_ty=d.gio_ty)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e)) from e
+        raise HTTPException(status_code=422, detail=chi_tiet_loi(e, "ky_mon_khong_lap", "Không lập được bàn cho thời điểm này.")) from e
     return {"thoi_diem": t.isoformat(timespec="minutes"), "ban": b, "doc": doc.doc_gio(b, d.viec, d.huong_hop),
             "tuy_chon": _tuy_chon(d), "meta": _meta()}
 
@@ -75,7 +77,7 @@ def ngay(d: NgayIn) -> dict:
     try:
         kq = doc.doc_ngay(n, utc=d.utc, phep=d.phep, gio_ty=d.gio_ty, viec=d.viec, huong_hop=d.huong_hop)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e)) from e
+        raise HTTPException(status_code=422, detail=chi_tiet_loi(e, "ky_mon_khong_lap", "Không lập được bàn cho thời điểm này.")) from e
     return {**kq, "tuy_chon": _tuy_chon(d), "meta": _meta()}
 
 

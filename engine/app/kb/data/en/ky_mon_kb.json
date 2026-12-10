@@ -1,0 +1,738 @@
+{
+ "_nguon": "Qi Men Dun Jia: the Qi Men section of the Gujin Tushu Jicheng (1725), including the Jingyou Dunjia Fuying Jing (compiled) and the annotated Yanbo Diaosou Ge. Plain-language text was written by the editorial team; quotes are the original wording.",
+ "_trang_thai": "nhap_may",
+ "muc": {
+  "thuan": "Favorable",
+  "binh": "Neutral",
+  "cham": "Go slow"
+ },
+ "muc_gio": {
+  "thuan": "Has a favorable direction",
+  "binh": "Neutral",
+  "cham": "Keep a steady pace this hour"
+ },
+ "bac_sao": {
+  "thuong_cat": "top favorable star",
+  "thu_cat": "moderately favorable star",
+  "thu_hung": "star to use with care",
+  "dai_hung": "star to use with extra care"
+ },
+ "cua": {
+  "khai": {
+   "ten": "Open",
+   "tom": "Opens the way",
+   "loi": "The gate of beginnings: meeting people whose word carries weight, taking on work, long trips, grand openings. Anything that needs someone else to say yes fits this side.",
+   "nen": "Reach out for a meeting, send your proposal, start work you have already prepared.",
+   "tranh": "Do not use it for things that need to stay private.",
+   "sach": {
+    "am": null,
+    "y": "The Open Gate suits long journeys and moving forward; whichever way you head, the road is clear."
+   }
+  },
+  "huu": {
+   "ten": "Rest",
+   "tom": "Rest and harmony",
+   "loi": "The gate of rest and goodwill: get-togethers, making peace, meeting seniors in a relaxed mood, study and practice.",
+   "nen": "Meet for coffee, have a talk that warms things up, review your notes, reorganize your plans.",
+   "tranh": "Not the time for work that needs speed or tough competition.",
+   "sach": {
+    "am": null,
+    "y": "The Rest Gate suits gathering things together, putting the team in order, and practicing your craft."
+   }
+  },
+  "sinh": {
+   "ten": "Life",
+   "tom": "Growth and gain",
+   "loi": "The gate of growth: trade, signing deals, talking money, meeting people who can help you, breaking ground.",
+   "nen": "Close a sale, negotiate a price, open for business, meet someone who can back your work.",
+   "tranh": "Do not skip reading the paperwork closely just because things feel smooth.",
+   "sach": {
+    "am": null,
+    "y": "The Life Gate suits meeting people of standing and starting any kind of building or venture."
+   }
+  },
+  "thuong": {
+   "ten": "Harm",
+   "tom": "Prone to friction",
+   "loi": "The gate of drive and friction: good for hard exercise, collecting what you are owed, chasing unfinished work; not for things that need a gentle touch.",
+   "nen": "Work out, remind people of money they still owe you, clear your backlog.",
+   "tranh": "Avoid delicate negotiations, rushed driving, and harsh words.",
+   "sach": {
+    "am": null,
+    "y": "The Harm Gate suits fishing, hunting, pursuit and armed campaigns; those who travel this way may meet thieves.",
+    "ham_y": "Take care of your belongings and your words when heading this way.",
+    "viec": "When you go out, keep your wallet and phone in an inside pocket; move any talk that needs a soft touch to another hour."
+   }
+  },
+  "do": {
+   "ten": "Block",
+   "tom": "Closed off, kept private",
+   "loi": "The closed gate: good for quiet, private work like research, writing, repairs, or stepping away from a clash.",
+   "nen": "Turn off notifications, do deep work, keep your plan to yourself a little longer.",
+   "tranh": "Things that need many people to know, publicity, or wide input will struggle.",
+   "sach": {
+    "am": null,
+    "y": "The Block Gate suits cutting off a road, lying in wait, hiding, and putting down rebels.",
+    "ham_y": "Note that this side favors holding and blocking more than starting something new.",
+    "viec": "Pick one task that needs focus and finish it this hour; hold off on announcing it."
+   }
+  },
+  "canh": {
+   "ten": "Scenery",
+   "tom": "Paperwork and presenting",
+   "loi": "The gate of light and the written word: submitting applications, sending letters, presenting, exams, publishing. It shines on the surface, so double-check the content.",
+   "nen": "Send your application or plan, pitch an idea, go to a presentation-style interview.",
+   "tranh": "Big money matters and long-term commitments are better not settled at this gate.",
+   "sach": {
+    "am": null,
+    "y": "The Scenery Gate suits submitting petitions, presenting matters, and sending people out on errands."
+   }
+  },
+  "tu": {
+   "ten": "Death",
+   "tom": "Closing old matters",
+   "loi": "The stillest of the eight gates: good for wrapping up, clearing out, paying respects to those who have passed, dealing with old land. Not for starting anything new.",
+   "nen": "Clean out a closet, get rid of what you no longer use, close a matter that has dragged on, visit a grave.",
+   "tranh": "Avoid grand openings, new contracts, first dates, and setting off on a long trip.",
+   "sach": {
+    "am": null,
+    "y": "The Death Gate suits carrying out punishments, dealing with wrongdoers, paying condolences, and funerals.",
+    "ham_y": "Note that this side favors closing things more than beginning them.",
+    "viec": "Pick one old matter to close (return something, cancel an unused plan, clean out your inbox) and finish it this hour."
+   }
+  },
+  "kinh": {
+   "ten": "Fear",
+   "tom": "Startles and arguments",
+   "loi": "The gate of noise and back-and-forth: good for reviewing, questioning, saying hard things directly; it can stir worry and misunderstanding.",
+   "nen": "Check for errors, review contracts, practice making counterarguments.",
+   "tranh": "Avoid sharing sensitive news, and avoid deciding while you are upset.",
+   "sach": {
+    "am": null,
+    "y": "The Fear Gate suits surprise arrests, lawsuits, attacks, and striking fear into an opponent.",
+    "ham_y": "Take care with your words and your paperwork when working toward this side.",
+    "viec": "Write down anything important and read it once more before sending; for a dispute, ask a lawyer."
+   }
+  }
+ },
+ "sao": {
+  "bong": {
+   "ten": "Tianpeng",
+   "tom": "Bold and deep (the Canopy star)",
+   "loi": "The star of daring and deep scheming. Good for work that takes nerve, but easy to overdo.",
+   "sach": {
+    "am": null,
+    "y": "Used in spring and summer, this star brings the army a great victory; used in autumn and winter, it brings trouble.",
+    "ham_y": "Keep a sense of proportion with big moves under this star.",
+    "viec": "For anything risky, set your stopping point before you begin."
+   }
+  },
+  "nhue": {
+   "ten": "Tianrui",
+   "tom": "Learning and friendship (the Grain star)",
+   "loi": "A slow, heavy star. The book counts it as one to use with care for big moves, but it suits learning and making friends.",
+   "sach": {
+    "am": null,
+    "y": "The Tianrui star suits receiving teaching and making friends."
+   }
+  },
+  "xung": {
+   "ten": "Tianchong",
+   "tom": "Breaking forward (the Thrust star)",
+   "loi": "The star of fast, decisive action. Good for things that need an early move.",
+   "sach": {
+    "am": null,
+    "y": "The Tianchong star is a bright one; when your work meets it, things flourish."
+   }
+  },
+  "phu": {
+   "ten": "Tianfu",
+   "tom": "Teachers and ceremony (the Helper star)",
+   "loi": "The star of learning and good manners. Good for study, teaching, asking for advice, and occasions that call for formality.",
+   "sach": {
+    "am": null,
+    "y": "An hour with the Tianfu star suits setting up a ceremony and formal occasions."
+   }
+  },
+  "cam": {
+   "ten": "Tianqin",
+   "tom": "Central and steady (the Bird star)",
+   "loi": "The star at the center, traveling with Tianrui. Steady and respected, good for matters that need trust.",
+   "sach": {
+    "am": null,
+    "y": "The star of people whose service is recognized and rewarded."
+   }
+  },
+  "tam": {
+   "ten": "Tianxin",
+   "tom": "Planning and healing (the Heart star)",
+   "loi": "The star of clear-headed planning and care. Good for making plans, managing, and asking an expert for advice.",
+   "sach": {
+    "am": null,
+    "y": "A top general leading troops under this star wins every battle, but it does not suit spring and summer, when trouble may come.",
+    "ham_y": "Double-check your plan when using this star in spring or summer.",
+    "viec": "Before you commit, have someone outside the matter read your plan."
+   }
+  },
+  "tru": {
+   "ten": "Tianzhu",
+   "tom": "Holding your ground (the Pillar star)",
+   "loi": "The star of sharp words and a defensive stance. Better for holding on to what you have than for expanding.",
+   "sach": {
+    "am": null,
+    "y": "The Tianzhu star suits lying low and holding firm."
+   }
+  },
+  "nham": {
+   "ten": "Tianren",
+   "tom": "Carrying weight, celebrating (the Duty star)",
+   "loi": "A steady, enduring star. Good for long-term work, happy occasions, and taking on responsibility.",
+   "sach": {
+    "am": null,
+    "y": "An hour with the Tianren star suits celebrations."
+   }
+  },
+  "anh": {
+   "ten": "Tianying",
+   "tom": "Bright and hot (the Hero star)",
+   "loi": "A brilliant, hot-tempered star. Good for showing up and performing; check the substance underneath.",
+   "sach": {
+    "am": null,
+    "y": "The Tianying star: work done coming and going tends to look stronger on the outside than it is inside."
+   }
+  }
+ },
+ "sao_chung": {
+  "am": null,
+  "y": "An hour with Tianfu, Tianqin or Tianxin is the best; Tianren or Tianchong is moderately good."
+ },
+ "than": {
+  "phu": {
+   "ten": "Chief (Zhi Fu)",
+   "tom": "Support to lean on",
+   "loi": "The leading deity of the hour. This side offers protection and someone who will vouch for you.",
+   "sach": {
+    "am": null,
+    "y": "The six Jia and six Instruments take turns as the Chief; it is Heaven's noble deity."
+   }
+  },
+  "xa": {
+   "ten": "Serpent (Teng She)",
+   "tom": "Tangles and small worries",
+   "loi": "This side tends to bring unconfirmed news, roundabout matters, and restless sleep. Whatever you hear, check it."
+  },
+  "am": {
+   "ten": "Moon (Tai Yin)",
+   "tom": "Quiet, with hidden help",
+   "loi": "This side suits work done quietly, with someone backing you without showing their face.",
+   "sach": {
+    "am": null,
+    "y": "Moon, Harmony and Earth are the three helping deities; with all three present, the work gains its full benefit."
+   }
+  },
+  "hop": {
+   "ten": "Harmony (Liu He)",
+   "tom": "Harmony and connection",
+   "loi": "This side suits meetings, matchmaking, partnerships, and anything that needs a go-between.",
+   "sach": {
+    "am": null,
+    "y": "Moon, Harmony and Earth are the three helping deities; with all three present, the work gains its full benefit."
+   }
+  },
+  "tran": {
+   "ten": "Hook (Gou Chen)",
+   "ten_khac": "White Tiger (Bai Hu)",
+   "tom": "Hard, prone to clashes",
+   "loi": "This side tends to bring stiffness and disputes. Travel slowly and speak gently."
+  },
+  "tuoc": {
+   "ten": "Phoenix (Zhu Que)",
+   "ten_khac": "Black Tortoise (Xuan Wu)",
+   "tom": "Words and paperwork",
+   "loi": "This side brings talk and documents to the fore; gossip and unclear points come easily. Write down anything important."
+  },
+  "dia": {
+   "ten": "Earth (Jiu Di)",
+   "tom": "Steady and slow",
+   "loi": "This side suits holding on, saving up, and waiting for the right time.",
+   "sach": {
+    "am": null,
+    "y": "Under Earth, it is good to hide away and store things."
+   }
+  },
+  "thien": {
+   "ten": "Heaven (Jiu Tian)",
+   "tom": "Reaching out, going public",
+   "loi": "This side suits public work, expansion, long trips, and saying loudly what you want.",
+   "sach": {
+    "am": null,
+    "y": "Above Heaven, it is good to show your strength."
+   }
+  }
+ },
+ "can": {
+  "Ất": {
+   "ten": "Sun Wonder",
+   "loi": "One of the three \"wonders\", the noble stems of the chart. Soft and flexible, good for work that needs tact."
+  },
+  "Bính": {
+   "ten": "Moon Wonder",
+   "loi": "One of the three \"wonders\". Bright and strong, good for work that needs decisiveness and visibility."
+  },
+  "Đinh": {
+   "ten": "Star Wonder",
+   "loi": "One of the three \"wonders\". Subtle, good for paperwork, messages, and work that needs a fine eye."
+  },
+  "Mậu": {
+   "loi": "The first Instrument, where Jia Zi hides. It stands for capital and funds."
+  },
+  "Kỷ": {
+   "loi": "Where Jia Xu hides. It stands for private plans."
+  },
+  "Canh": {
+   "loi": "Where Jia Shen hides. It stands for obstacles and rivals."
+  },
+  "Tân": {
+   "loi": "Where Jia Wu hides. It stands for mistakes that need fixing."
+  },
+  "Nhâm": {
+   "loi": "Where Jia Chen hides. It stands for movement and the road."
+  },
+  "Quý": {
+   "loi": "Where Jia Yin hides. It stands for closing up and casting a net."
+  }
+ },
+ "cach": {
+  "ky_mon_hoi_hop": {
+   "ten": "Wonder meets a good gate",
+   "dieu_kien": "One of the three gates Open, Rest or Life comes with a \"wonder\" (Yi, Bing or Ding).",
+   "loi": "This direction has both a good gate and a \"wonder\": the old masters saw this as meeting both conditions for action.",
+   "nen": "Point the most important task of the hour toward this side.",
+   "sach": {
+    "am": null,
+    "y": "Having the gate without the wonder is still usable; having the wonder without the gate is not good in the end."
+   }
+  },
+  "thien_don": {
+   "ten": "Heaven Escape",
+   "dieu_kien": "Life Gate, with Bing above and Ding below.",
+   "loi": "A rare pattern (fewer than 1 in 100 hours): the book says it is shaded by moonlight. Good for work that needs a word from those above you, and for starting to build.",
+   "nen": "If you have a big task fully prepared, this is a moment worth using.",
+   "sach": {
+    "am": null,
+    "y": "The Life Gate with Bing placed over Ding is called Heaven Escape: an hour sheltered by the essence of the moon."
+   }
+  },
+  "dia_don": {
+   "ten": "Earth Escape",
+   "dieu_kien": "Open Gate, with Yi above and Ji below.",
+   "loi": "A rare pattern: the book says it is shaded by sunlight. Good for work that needs firm footing: property, storing things, laying foundations.",
+   "nen": "Long-range work that needs a foundation is best done this hour, toward this side.",
+   "sach": {
+    "am": null,
+    "y": "The Open Gate with Yi placed over Ji is called Earth Escape: an hour sheltered by the essence of the sun."
+   }
+  },
+  "nhan_don": {
+   "ten": "Human Escape",
+   "dieu_kien": "Rest Gate, with Ding above, together with the Moon deity.",
+   "loi": "A rare pattern: the book says it is shaded by the stars. Good for work that needs people: finding partners, making peace, growing closer.",
+   "nen": "If you want to invite someone to work with you or mend a relationship, this is a good time.",
+   "sach": {
+    "am": null,
+    "y": "The Rest Gate with Ding where the Moon deity sits is called Human Escape: an hour sheltered by the essence of the stars."
+   }
+  },
+  "thanh_long_phan_thu": {
+   "ten": "Green Dragon Turns Its Head",
+   "dieu_kien": "The Chief (carrying Jia) is placed where Bing sits.",
+   "loi": "A good pattern for beginnings: a guide turns back to help you along.",
+   "nen": "Work that needs support from people who came before you should point toward this side.",
+   "sach": {
+    "am": null,
+    "y": "Jia placed over Bing is called the Green Dragon Turning Its Head; any work started in that hour goes well."
+   }
+  },
+  "phi_dieu_diet_huyet": {
+   "ten": "Bird Returns to the Nest",
+   "dieu_kien": "Bing is placed where the hidden Jia of the current cycle sits.",
+   "loi": "A smooth pattern: things find their own way to the right place, getting done with little effort.",
+   "nen": "Good for setting out, and for taking an opportunity that comes to you.",
+   "sach": {
+    "am": null,
+    "y": "Bing placed over Jia is called the Bird Falling into Its Nest; that hour favors getting things done, and travel goes very well."
+   }
+  },
+  "ngoc_nu_thu_mon": {
+   "ten": "Jade Maiden Guards the Gate",
+   "dieu_kien": "The hour's duty gate is placed where Ding sits.",
+   "loi": "A pattern for happy occasions and matters of the heart: parties, get-togethers, dates.",
+   "nen": "Meet family or someone you care about toward this side.",
+   "sach": {
+    "am": null,
+    "y": "When the three wonders move over the six Instruments, it favors banquets, gatherings, and happy events."
+   }
+  },
+  "thanh_long_dao_tau": {
+   "ten": "Green Dragon Flees",
+   "dieu_kien": "Yi placed over Xin.",
+   "loi": "The soft meets the hard: easy to fall short, easy to lose what you already hold.",
+   "nen": "Hold off on starting anything new toward this side; protect what you have.",
+   "sach": {
+    "am": null,
+    "y": "Yi above meeting Xin below is called the Green Dragon Fleeing; nothing should be started in that hour, and every kind of work goes badly.",
+    "ham_y": "Take care to keep what you already have when working toward this side.",
+    "viec": "Move new work to another hour; use this hour to review what you are holding (deposits, promises, documents)."
+   }
+  },
+  "bach_ho_xuong_cuong": {
+   "ten": "White Tiger Runs Wild",
+   "dieu_kien": "Xin placed over Yi.",
+   "loi": "The hard pushes the soft: tempers flare easily, and clashes come easily on the road and in speech.",
+   "nen": "Move slowly, speak slowly; shift important matters to another direction.",
+   "sach": {
+    "am": null,
+    "y": "Xin above meeting Yi below is called the White Tiger Running Wild; no move should be made in that hour, and every kind of work goes badly.",
+    "ham_y": "Take care with safety on the road and stay calm in conversations toward this side.",
+    "viec": "If you drive, go slower than usual; if a conversation is tense, set a time to talk later."
+   }
+  },
+  "chu_tuoc_dau_giang": {
+   "ten": "Phoenix Falls into the River",
+   "dieu_kien": "Ding placed over Gui.",
+   "loi": "Words and paperwork tend to sink: messages get misread, files come up short.",
+   "nen": "Read important documents twice; do not send them in a hurry.",
+   "sach": {
+    "am": null,
+    "y": "Ding above meeting Gui below is called the Phoenix Entering the River; in that hour, avoid doing anything.",
+    "ham_y": "Take care with documents and messages when working toward this side.",
+    "viec": "Before you send an application or important message, ask someone to read it over."
+   }
+  },
+  "dang_xa_yeu_kieu": {
+   "ten": "Serpent Writhes",
+   "dieu_kien": "Gui placed over Ding.",
+   "loi": "A tangled pattern: small things grow into big worries, and unconfirmed news keeps you busy.",
+   "nen": "Check the source of whatever you hear; leave decisions for later.",
+   "sach": {
+    "am": null,
+    "y": "Gui above meeting Ding below is called the Serpent Writhing; whatever is done in that hour does not go well.",
+    "ham_y": "Be careful not to decide based on unchecked news when working toward this side.",
+    "viec": "Write down what is worrying you, cross out what has no evidence, and deal only with what remains."
+   }
+  },
+  "huynh_nhap_bach": {
+   "ten": "Mars Enters Venus",
+   "dieu_kien": "Bing placed over Geng.",
+   "loi": "Both sides tense up and then both pull back: there is rivalry, but the obstacle will withdraw on its own.",
+   "nen": "Hold your position; no need to give chase.",
+   "sach": {
+    "am": null,
+    "y": "Bing is Mars and Geng is Venus; when Mars enters Venus (Bing over Geng), both sides in a fight will pull back.",
+    "ham_y": "Be careful not to pour your energy into a rivalry toward this side.",
+    "viec": "If something is at a standstill, step back and wait for the other side to show their hand first."
+   }
+  },
+  "bach_nhap_huynh": {
+   "ten": "Venus Enters Mars",
+   "dieu_kien": "Geng placed over Bing.",
+   "loi": "Obstacles come looking for you: someone or something cuts into your plans.",
+   "nen": "Prepare ahead: lock the door, back up your files, reconfirm your appointments.",
+   "sach": {
+    "am": null,
+    "y": "Geng is Venus and Bing is Mars; when Venus enters Mars (Geng over Bing), facing an opponent you should guard against raiders coming.",
+    "ham_y": "Take care to guard against surprises cutting in when working toward this side.",
+    "viec": "Reconfirm your appointments, back up the file you are working on, and lock the door before you leave."
+   }
+  },
+  "ky_nhap_mo": {
+   "ten": "Wonders Enter the Vault",
+   "dieu_kien": "Yi arrives at the Kun palace, or Bing or Ding arrives at the Qian palace.",
+   "loi": "The \"wonder\" is present but like a lamp kept in a box: the good cannot shine out yet.",
+   "nen": "Preparing is fine; for a launch, wait.",
+   "sach": {
+    "am": null,
+    "y": "Whenever the three wonders enter the tomb (the vault), even with a good star and a good gate, no work should be done.",
+    "ham_y": "Note that this side holds something good, but it is not yet time to use it.",
+    "viec": "Use this hour to prepare; move any launch or announcement to another hour."
+   }
+  },
+  "mon_bach": {
+   "ten": "Gate Under Pressure",
+   "dieu_kien": "The gate's element overcomes the element of the palace it lands in.",
+   "loi": "The gate sits in the wrong place: a good gate loses some of its good, a weak gate adds more snags.",
+   "nen": "If another direction has the same good gate, prefer that one.",
+   "sach": {
+    "am": null,
+    "y": "When a good gate is pressed by its palace, good work does not come through; when a harsh gate is pressed, trouble grows heavier.",
+    "ham_y": "Note that the gate on this side cannot work at full strength.",
+    "viec": "Lower your expectations for work toward this side and keep a backup plan."
+   }
+  },
+  "luc_nghi_kich_hinh": {
+   "ten": "Six Instruments Punished",
+   "dieu_kien": "The Chief of the cycle lands right in the palace that \"punishes\" it.",
+   "loi": "The one in charge makes things hard for themselves: work going well can slip through haste or stubbornness.",
+   "nen": "Whoever is in charge should hear one more opinion before deciding.",
+   "sach": {
+    "am": null,
+    "y": "The Six Instruments Punished means, for example, the Chief of the Jia Zi cycle landing in the Mao palace in that hour (Zi punishes Mao).",
+    "ham_y": "Watch out for your own haste this hour.",
+    "viec": "For a big decision, sleep on it before you answer."
+   }
+  },
+  "phuc_ngam": {
+   "ten": "Still Board",
+   "dieu_kien": "The nine stars return to their original places and do not move.",
+   "loi": "The whole board stands still: work tends to stall and people tend to linger. Good for bringing things in, not for setting out.",
+   "nen": "Collect money, gather your things, close the books; leave new work for a later hour.",
+   "sach": {
+    "am": null,
+    "y": "Zi arriving right on Zi is Fu Yin (the still board); that hour is not for military action, only for gathering money and goods.",
+    "ham_y": "Note that this hour favors bringing things in over opening things up.",
+    "viec": "Close out one payment you need to collect or clear one backlog item; hold off on anything new."
+   }
+  },
+  "phan_ngam": {
+   "ten": "Reversed Board",
+   "dieu_kien": "The nine stars move to the exact opposite palace.",
+   "loi": "The whole board turns around: plans change easily, appointments get moved, trips turn back.",
+   "nen": "Wait on matters that need stability; good for letting go and giving.",
+   "sach": {
+    "am": null,
+    "y": "Zi arriving over Wu is Fan Yin (the reversed board); that hour does not favor raising troops or moving crowds, only caring for people and opening the granaries.",
+    "ham_y": "Note that work started this hour tends to reverse direction.",
+    "viec": "Reconfirm important appointments once; good for giving, donating, or clearing things out."
+   }
+  },
+  "cua_phuc_ngam": {
+   "ten": "Still Gates",
+   "dieu_kien": "The eight gates return to their original places.",
+   "loi": "The eight gates stay put: people and work are slow to move.",
+   "nen": "Be patient; finish your own part.",
+   "sach": {
+    "am": null,
+    "y": "In the Jia hours, the duty gate and duty star both stand still."
+   }
+  },
+  "cua_phan_ngam": {
+   "ten": "Reversed Gates",
+   "dieu_kien": "The eight gates move to the exact opposite palace.",
+   "loi": "The eight gates turn around: plans may need to be redone.",
+   "nen": "Leave buffer time; do not sign long-term commitments yet.",
+   "sach": {
+    "am": null,
+    "y": "A gate or star moving to the directly opposite place is called reversed."
+   }
+  },
+  "ngu_bat_ngo": {
+   "ten": "Hour Against the Day",
+   "dieu_kien": "The hour's stem overcomes the day's stem, and both are yin or both are yang.",
+   "loi": "The hour runs \"against\" the day: the book advises cutting back on big work even with a good direction.",
+   "nen": "Do everyday work this hour; choose another hour of the day for important matters.",
+   "sach": {
+    "am": null,
+    "y": "A \"five not-meeting\" hour is one whose stem overcomes the day's stem of the same nature, dimming the day's light; even with a wonder and a good gate, do not set out.",
+    "ham_y": "Note that this hour does not suit important matters.",
+    "viec": "Move important work to another hour of the day."
+   }
+  },
+  "van_don": {
+   "ten": "Cloud Escape",
+   "dieu_kien": "A good gate (Open, Rest or Life) meets Yi on the heaven plate over Xin on the earth plate.",
+   "loi": "A calm pattern with someone backing you: good for work that needs gentleness, asking for advice, or quiet help from others.",
+   "nen": "Talk in private, ask an experienced person to help untangle things, do work that needs a fine touch.",
+   "sach": {
+    "am": null,
+    "y": "Cloud Escape forms when one of the three good gates meets the Yi wonder over a Xin base."
+   }
+  },
+  "phong_don": {
+   "ten": "Wind Escape",
+   "dieu_kien": "A good gate (Open, Rest or Life) meets Yi on the heaven plate in the Xun palace (Southeast).",
+   "loi": "Momentum for spreading the word: good for communication, sending messages, introducing a product, or speaking up first.",
+   "nen": "Post an introduction, send a proposal, reach out to many people.",
+   "sach": {
+    "am": null,
+    "y": "Wind Escape forms when the three good gates meet the Yi wonder in the Xun palace (Southeast)."
+   }
+  },
+  "thien_at_phuc_cung": {
+   "ten": "Tianyi Hidden Palace",
+   "dieu_kien": "Geng on the heaven plate lands on the Chief's home palace.",
+   "loi": "Both sides get stuck: rushing now tends to stall midway, and neither host nor guest finds room to move.",
+   "nen": "Keep things as they are and review your resources before the next step.",
+   "sach": {
+    "am": null,
+    "y": "Geng placed over the Chief is called the Tianyi Hidden Palace pattern; fighting in that hour favors neither host nor guest.",
+    "ham_y": "Take one step back rather than forcing progress or trying to win right away.",
+    "viec": "Check what items are still missing and move big decisions to a clearer hour."
+   }
+  },
+  "thien_at_phi_cung": {
+   "ten": "Tianyi Flying Palace",
+   "dieu_kien": "The Chief lands in the palace with Geng on the earth plate.",
+   "loi": "Plans tend to change suddenly: things you thought were settled may still shift at the last minute.",
+   "nen": "Have a backup plan ready and reconfirm appointments before you set off.",
+   "sach": {
+    "am": null,
+    "y": "The Chief placed over Geng (the Flying Palace pattern) means that hour favors neither host nor guest.",
+    "ham_y": "Plan for a backup and do not rush into commitments when information is incomplete.",
+    "viec": "Message your partner to reconfirm the time, place, and terms before you start."
+   }
+  },
+  "phuc_can_cach": {
+   "ten": "Hidden Stem Pattern",
+   "dieu_kien": "Geng on the heaven plate lands on the palace with the day stem on the earth plate.",
+   "loi": "Snags from the inside: what you plan to do may hit problems with the person in charge or the materials you prepared.",
+   "nen": "Check your internal side carefully before taking it out to clients or partners.",
+   "sach": {
+    "am": null,
+    "y": "Geng landing on the day stem is the Hidden Stem pattern.",
+    "ham_y": "Review your own part of the work before you meet the other side.",
+    "viec": "Read through your documents and figures once and check that your collaborators are ready."
+   }
+  },
+  "phi_can_cach": {
+   "ten": "Flying Stem Pattern",
+   "dieu_kien": "The day stem on the heaven plate lands on the palace with Geng on the earth plate.",
+   "loi": "Prone to head-on clashes: if both sides dig in, both wear themselves out and nothing gets done.",
+   "nen": "Keep your tone soft, separate feelings from the issue, or choose to talk indirectly in writing.",
+   "sach": {
+    "am": null,
+    "y": "The day stem placed over Geng (the Flying Stem pattern) means fighting in that hour hurts both host and guest.",
+    "ham_y": "Avoid arguing to win; focus on finding the smallest common ground to move forward.",
+    "viec": "Write two or three short points you need to agree on and send them before the meeting to ease the tension."
+   }
+  },
+  "dai_cach": {
+   "ten": "Great Block",
+   "dieu_kien": "Geng on the heaven plate lands over Gui on the earth plate.",
+   "loi": "A major roadblock: important starts, long trips, or looking for lost items toward this side tend to meet lasting obstacles.",
+   "nen": "Postpone important beginnings to another hour; if you must go, leave early and check your luggage carefully.",
+   "sach": {
+    "am": null,
+    "y": "Geng above meeting Gui below is the Great Block, meaning Geng on the heaven plate lands over Gui on the earth plate; nothing should be started in that hour.",
+    "ham_y": "Avoid starting construction or signing big deals toward this side; keep a close eye on your things on the road.",
+    "viec": "Check your documents and luggage before you leave the house, and move signing to a better hour."
+   }
+  },
+  "hinh_cach": {
+   "ten": "Punishment Block",
+   "dieu_kien": "Geng on the heaven plate lands over Ji on the earth plate.",
+   "loi": "Prone to trouble midway: travel, shipping goods, or paperwork tends to get stuck halfway.",
+   "nen": "Check vehicles and paperwork well in advance; do not rush on the road.",
+   "sach": {
+    "am": null,
+    "y": "Geng above meeting Ji below (Geng on the heaven plate over Ji on the earth plate) is the Punishment Block; military action in that hour means broken carts, injured horses, and a halt halfway; the book reminds you to be careful on the road.",
+    "ham_y": "Take care with vehicle safety and check that your papers are complete before setting off.",
+    "viec": "Check tires, fuel or the state of your vehicle, and allow an extra 15 to 20 minutes for the trip."
+   }
+  },
+  "tieu_cach": {
+   "ten": "Small Block",
+   "dieu_kien": "Geng on the heaven plate lands over Ren on the earth plate.",
+   "loi": "Small delays: schedules or replies from others tend to come later than expected.",
+   "nen": "Send a gentle reminder and have side tasks ready while you wait.",
+   "sach": {
+    "am": null,
+    "y": "Geng over Ji is the Punishment Block, over Gui is the Great Block, over Ren is the Upper Block, also called the Small Block.",
+    "ham_y": "Leave some buffer time so a late schedule does not catch you off guard.",
+    "viec": "Reconfirm appointments an hour ahead and bring a small task you can handle if you have to wait."
+   }
+  }
+ },
+ "viec": {
+  "gap_go": {
+   "ten": "Meetings and negotiation",
+   "mo_ta": "Meeting your boss or partners, interviews, asking seniors for advice.",
+   "dong_tu": "set up a meeting"
+  },
+  "ky_ket": {
+   "ten": "Trade, deals, opening for business",
+   "mo_ta": "Closing sales, negotiating prices, grand openings, signing contracts.",
+   "dong_tu": "talk money",
+   "ranh_gioi": "This is not investment or legal advice; have a lawyer read any large contract.",
+   "sach": {
+    "am": null,
+    "y": "If you seek wealth and profit, head toward the direction of the Life Gate."
+   }
+  },
+  "di_xa": {
+   "ten": "Long trips, setting out",
+   "mo_ta": "Hitting the road, moving, starting a journey.",
+   "dong_tu": "set out",
+   "ranh_gioi": "A good direction does not replace careful driving and checking the weather."
+  },
+  "giay_to": {
+   "ten": "Paperwork, exams, presenting",
+   "mo_ta": "Submitting applications, sending letters, presenting, taking exams.",
+   "dong_tu": "submit paperwork or present"
+  },
+  "hoa_giai": {
+   "ten": "Get-togethers, making peace, resting",
+   "mo_ta": "Seeing family, making up, dates, recharging.",
+   "dong_tu": "meet up"
+  },
+  "thu_no": {
+   "ten": "Collecting, getting things back",
+   "mo_ta": "Reminding people of money they owe, getting your things back, clearing old matters.",
+   "dong_tu": "remind someone of money owed",
+   "ranh_gioi": "For large amounts or disputes, ask a lawyer."
+  },
+  "tinh_tam": {
+   "ten": "Deep work, keeping private",
+   "mo_ta": "Writing, research, repairs, avoiding a clash.",
+   "dong_tu": "sit down to work",
+   "sach": {
+    "am": null,
+    "y": "The Block Gate: when things are quiet, it suits stepping away and keeping out of sight."
+   }
+  },
+  "mo_thi_truong": {
+   "ten": "New markets, new customers",
+   "mo_ta": "Pitching in a new place, opening a branch, submitting a bid.",
+   "dong_tu": "pitch in a new place",
+   "ranh_gioi": "Expanding takes enough capital and capable people; this is not investment advice."
+  },
+  "ra_mat": {
+   "ten": "Launches, promotion, proposals",
+   "mo_ta": "Launching a product, running ads, sending a proposal to a big client.",
+   "dong_tu": "launch or introduce a product",
+   "ranh_gioi": "Advertising must say only what the product can really do."
+  },
+  "canh_tranh": {
+   "ten": "Competing, winning customers",
+   "mo_ta": "Making a price offer, comparing yourself with competitors, winning back lost customers.",
+   "dong_tu": "make an offer and win customers",
+   "ranh_gioi": "Compete on product, value and service; this is not legal advice. If there is a dispute, ask a lawyer."
+  },
+  "chinh_doi_ngu": {
+   "ten": "Team building and training",
+   "mo_ta": "All-hands meetings, training, rewriting processes, reassigning work.",
+   "dong_tu": "meet with your team and reorganize work"
+  }
+ },
+ "mau": {
+  "cach_dung": "Directions are counted from where you are standing (home, work). \"Toward\" means heading that way, meeting somewhere in that direction, or sitting facing that way while you work.",
+  "ranh_gioi": "This is a suggested rhythm from the old Qi Men books, one way to choose hours and directions, not a forecast of what will happen. The decision is still yours.",
+  "huong_thuan": "{phuong}: {cua} Gate — {tom}.",
+  "gio_cham": "The {gio} hour has the \"{cach}\" pattern: {loi}",
+  "viec_co": "To {dong_tu} during the {gio} hour ({khung}), head {phuong}: {cua} Gate{kem}.",
+  "viec_binh": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but that side is caught in \"{vuong}\", so use it only for small things.",
+  "viec_khong": "The {gio} hour ({khung}) has no favorable direction for this yet.",
+  "viec_gio_khac": "Today, the {gio} hour ({khung}) is better: head {phuong}, {cua} Gate{kem}.",
+  "kem_ky": " plus the \"wonder\" {ky}",
+  "tom_thuan": "{gio} hour: favorable directions: {ds}.",
+  "tom_khong": "The {gio} hour has no standout direction; good for everyday work.",
+  "hiem": "This hour has the rare \"{cach}\" pattern to the {phuong}.",
+  "viec_gio": "{gio} hour ({khung}): head {phuong}, {cua} Gate{kem}.",
+  "push_gio": "Good hours today (Qi Men): {ds}.",
+  "push_muc": "{gio} {khung} toward {phuong}",
+  "viec_ngay_khong": "Today has no truly favorable hour for this on the Qi Men chart. If you can move it, check the next day.",
+  "hop_co": "In the {gio} hour, these directions suit your personal element and are favorable right now: {ds}. Give them priority.",
+  "hop_khong": "The {gio} hour has no direction that both suits you personally and is favorable. If you need to pick a direction, check another time slot today.",
+  "hop_ngay_co": "The time slots below have a direction that both suits you personally and is favorable on that hour's chart.",
+  "hop_ngay_khong": "Today no time slot has a direction that both suits you personally and is favorable; everyday tasks can go ahead as usual."
+ }
+}

@@ -1,0 +1,423 @@
+{
+  "_nguon": "Meaning bridge: ideas from old books (marching out, holding the fort, hunting, presenting petitions) and their closest everyday meaning today, by life area. Book quotes are original text from the source library; the modern meanings are written by the editors (draft, awaiting expert review).",
+  "_trang_thai": "nhap_may",
+  "_cach_dung": "One old idea can be read in several life areas; the caller picks the area from the question or from the task the user chose. The modern wording only says what is worth doing. It promises no result and never suggests harming anyone.",
+  "linh_vuc": {
+    "kinh_doanh": "Business",
+    "ca_nhan": "Personal life",
+    "gia_dinh": "Family",
+    "tien_bac": "Money",
+    "cong_danh": "Career advancement",
+    "suc_khoe": "Health",
+    "con_cai": "Children",
+    "nghe_nghiep": "Profession",
+    "hoc_hanh": "Study",
+    "ke_hoach": "Direction and planning"
+  },
+  "ranh_gioi": {
+    "chung": "This is how people of old chose their timing. Read it for reference; the decision is still yours.",
+    "kinh_doanh": "Compete through your product, value and service. This is not investment or legal advice.",
+    "tien_bac": "This is not investment advice. For large sums, ask a qualified professional.",
+    "suc_khoe": "This does not replace your doctor. If your body feels unusual, get checked.",
+    "cong_danh": "The outcome still depends on your skills and on the people who review you.",
+    "hoc_hanh": "Exam results still depend on how well you prepare."
+  },
+  "khai_niem": {
+    "chinh_thao": {
+      "ten_co": "Zheng tao — marching out on a far campaign",
+      "nghia": "People of old picked an hour and a direction to lead troops out toward new ground. Today it is the time to step out on purpose: find new customers, new places, new openings.",
+      "sach": {
+        "am": null,
+        "y": "The Open Gate suits long trips and anything that needs to move forward; every direction is open."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Enter a new market, pitch to new customers, open a branch, submit a bid.",
+        "cong_danh": "Apply for a higher role, or take on a hard project so others can see what you can do.",
+        "nghe_nghiep": "Move into a new field or job you have prepared well for.",
+        "hoc_hanh": "Sit an exam, apply for a program, send in a study-abroad application.",
+        "tien_bac": "Find one more source of income from something you are good at.",
+        "ke_hoach": "Take the first step of a plan that is ready: make the first call, send the first email."
+      },
+      "tu_hien_dai": [
+        "expand into a new market",
+        "new market",
+        "open a branch",
+        "new branch",
+        "pitch",
+        "new customers",
+        "new clients",
+        "tender",
+        "submit a bid",
+        "expand the business",
+        "export",
+        "start a business",
+        "startup",
+        "launch a startup"
+      ]
+    },
+    "tri_binh": {
+      "ten_co": "Zhi bing xi ye — reorganizing the troops, practicing the craft",
+      "nghia": "People of old used quiet hours to gather the troops, reorder the ranks and train. Today it is the time to sort things out inside: your team, your processes, your skills.",
+      "sach": {
+        "am": null,
+        "y": "The Rest Gate suits gathering tasks together, reorganizing the team and practicing the craft."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Hold a full team meeting, train staff, rewrite processes, give each task to the right person.",
+        "nghe_nghiep": "Learn one more skill of your trade, get the certificate you are missing.",
+        "hoc_hanh": "Review with a plan, rearrange your study schedule.",
+        "gia_dinh": "Hold a family get-together, share out the housework to fit each person.",
+        "ca_nhan": "Rest and recover, tidy up your workspace and your calendar.",
+        "suc_khoe": "Exercise regularly at a pace that suits you, and get enough sleep."
+      },
+      "tu_hien_dai": [
+        "train staff",
+        "employee training",
+        "reorganize",
+        "workflow",
+        "process",
+        "team meeting",
+        "restructure",
+        "restructuring",
+        "hire more people",
+        "study for an exam",
+        "exam prep",
+        "take a course"
+      ]
+    },
+    "kien_quy": {
+      "ten_co": "Jian gui ren, ying zao — meeting people in high places, starting to build",
+      "nghia": "People of old chose this hour to meet those with power and means, and to begin building houses and works. Today it is the time to meet people who can help you and to start something built to last.",
+      "sach": {
+        "am": null,
+        "y": "The Life Gate suits meeting people, starting to build, and seeking wealth."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Meet investors, major partners, key customers; break ground on a shop, workshop or office.",
+        "cong_danh": "Meet your manager to present a plan or propose taking on more responsibility.",
+        "tien_bac": "Talk about capital or loans, open a savings account.",
+        "gia_dinh": "Bring both families together, talk about housing.",
+        "nghe_nghiep": "Find a mentor or a guide in your trade.",
+        "ke_hoach": "Lay the base for something long term: set up a fund, break ground, register a business."
+      },
+      "tu_hien_dai": [
+        "meet investors",
+        "raise funds",
+        "fundraising",
+        "meet a partner",
+        "meet my boss",
+        "ask for a raise",
+        "ask for a promotion",
+        "get a loan",
+        "grand opening",
+        "break ground",
+        "open a shop",
+        "open a store"
+      ]
+    },
+    "ngu_liep": {
+      "ten_co": "Yu lie bu tao — hunting and giving chase",
+      "nghia": "People of old kept this hour for hunting, fishing and chasing those who ran off. Today it is about pushing for a short-term goal and collecting what is owed to you.",
+      "sach": {
+        "am": null,
+        "y": "The book says: the Harm Gate suits fishing, hunting, pursuit and putting down unrest; those who travel may meet thieves and robbers.",
+        "ham_y": "Keep a close eye on your money and papers when you go out, and be wary of unusual offers.",
+        "viec": "Double-check the recipient's name before you send a bank transfer."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Collect receivables, run a short sales push, close the orders still pending.",
+        "tien_bac": "Remind people of what they still owe you, check for spending that leaks away.",
+        "ca_nhan": "Clear your backlog, finish one thing you promised long ago.",
+        "suc_khoe": "Do higher-intensity training within your limits, and warm up well first."
+      },
+      "tu_hien_dai": [
+        "collect a debt",
+        "debt collection",
+        "collect receivables",
+        "collect payment",
+        "sales push",
+        "close deals",
+        "close the sale",
+        "hunt for customers",
+        "hunt for deals"
+      ]
+    },
+    "an_phuc": {
+      "ten_co": "Yao zhe yin fu — blocking the road, lying in wait",
+      "nghia": "People of old used this hour to hide their troops and block the other side's road. Today it is the time to keep things private, prepare quietly and hold your ground.",
+      "sach": {
+        "am": null,
+        "y": "The book says: the Closed Gate suits blocking roads, lying in ambush, hiding, and punishing rebels.",
+        "ham_y": "Keep unfinished plans to yourself; speaking too early can let someone else get there first.",
+        "viec": "Write down who already knows the plan and who does not need to know yet."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Prepare a new product quietly, protect trade secrets, hold on to your current customers and market share.",
+        "ca_nhan": "Do deep work, turn off notifications, keep unfinished work to yourself.",
+        "hoc_hanh": "Study alone somewhere quiet, away from distractions.",
+        "ke_hoach": "Make the plan solid before you announce it."
+      },
+      "tu_hien_dai": [
+        "keep it secret",
+        "keep a secret",
+        "prepare quietly",
+        "protect market share",
+        "keep customers",
+        "customer retention",
+        "trade secret",
+        "not announced yet"
+      ]
+    },
+    "thuong_thu": {
+      "ten_co": "Shang shu, tu zhen po wei — presenting petitions, breaking a siege",
+      "nghia": "People of old used this hour to send letters to those above, dispatch envoys and break through a siege. Today it is the time to speak up, present your case, put your product before the public and find a way out when you are stuck.",
+      "sach": {
+        "am": null,
+        "y": "The book says: the View Gate suits presenting petitions, sending envoys, charging into battle and breaking a siege.",
+        "ham_y": "People of old said speaking up takes preparation; get your numbers and answers ready before you go public.",
+        "viec": "Write the three points you want listeners to remember, and read them aloud once before sending."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Launch a product, run a promotion campaign, send a proposal to a big client, change how you sell when the market stalls.",
+        "cong_danh": "Present a proposal, hand in a report, ask your manager's view in writing.",
+        "nghe_nghiep": "Send job applications, post your portfolio.",
+        "hoc_hanh": "Hand in your work, defend your thesis, give a presentation.",
+        "ca_nhan": "Say clearly what you need instead of waiting for others to guess."
+      },
+      "tu_hien_dai": [
+        "product launch",
+        "launch",
+        "advertising",
+        "promotional campaign",
+        "marketing",
+        "media",
+        "public relations",
+        "submit an application",
+        "send a proposal",
+        "presentation",
+        "stuck",
+        "dead end",
+        "innovate"
+      ]
+    },
+    "dau_tung": {
+      "ten_co": "Yan bu dou song — surprise moves, disputes, open conflict",
+      "nghia": "People of old kept this hour for surprise raids and arguing before officials. Today it is the time of head-on friction: tough competition, disputes, handling something that stirs people up.",
+      "sach": {
+        "am": null,
+        "y": "The book says: the Shock Gate suits surprise arrests, lawsuits, attacks and striking fear into the enemy.",
+        "ham_y": "This is the gate of friction; stay calm and win on reason and value, and do not get pulled into quarrels.",
+        "viec": "Before you speak up, write down three things you do better than the other side."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Compete head-on through quality and value, respond when you are compared, handle a contract dispute with a lawyer at your side.",
+        "cong_danh": "Defend your view in a meeting with numbers.",
+        "ca_nhan": "State your limits clearly when someone oversteps, speak plainly without raising your voice."
+      },
+      "tu_hien_dai": [
+        "competition",
+        "competitor",
+        "competing with",
+        "outdo a competitor",
+        "win customers",
+        "dispute",
+        "lawsuit",
+        "take to court",
+        "pr crisis",
+        "being compared"
+      ]
+    },
+    "thu_thanh": {
+      "ten_co": "Tun bing zi gu — camping the troops, holding the fort",
+      "nghia": "People of old had hours for camping the troops, holding their ground and hiding their tracks. Today it is the time to play defense: keep existing customers, protect cash flow, hold off on expanding.",
+      "sach": {
+        "am": null,
+        "y": "An hour with the Pillar star suits camping the troops, holding your ground firmly and hiding your tracks."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Look after existing customers, keep quality steady, cut costs you do not need yet, save capital while the market is weak.",
+        "tien_bac": "Keep an emergency fund, put off large purchases that are not urgent.",
+        "gia_dinh": "Take care of things at home, spend more time with your loved ones.",
+        "ke_hoach": "Keep your current pace, do not add new tasks yet."
+      },
+      "tu_hien_dai": [
+        "keep existing customers",
+        "play defense",
+        "defensive",
+        "save money",
+        "weak market",
+        "market downturn",
+        "saving",
+        "cut costs",
+        "hold steady"
+      ]
+    },
+    "gianh_lai": {
+      "ten_co": "Chu bao chou — marching out to win back what was lost",
+      "nghia": "People of old had an hour for marching out to recover what was lost. Today it is the time to redo what failed, or win back customers or work you lost, by doing better, not by targeting anyone.",
+      "sach": {
+        "am": null,
+        "y": "An hour with the Charge star suits marching out to recover what was lost."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Reach out again to customers who left, and fix exactly what made them unhappy.",
+        "cong_danh": "Try again for the role or review you missed, after filling the gaps.",
+        "hoc_hanh": "Retake the subject you did not pass, with a different way of studying.",
+        "ca_nhan": "Pick back up a good habit you dropped."
+      },
+      "tu_hien_dai": [
+        "win back market share",
+        "win back customers",
+        "try again",
+        "retake an exam",
+        "retake the exam",
+        "former customers come back"
+      ]
+    },
+    "ket_thuc": {
+      "ten_co": "Xing xing, diao song — punishment and farewells",
+      "nghia": "People of old kept this hour for punishments and for seeing off the dead. Today it is the time to close things: end what has run its course, wind down, and say goodbye properly.",
+      "sach": {
+        "am": null,
+        "y": "The book says: the Death Gate suits carrying out punishment, dealing with wrongdoers, paying respects to the dead and holding funerals.",
+        "ham_y": "Note that this is an hour for closing things, not for starting something new.",
+        "viec": "Write down one thing you need to wrap up neatly this week."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Stop a project that keeps losing money, clear old stock, close a store that is not working.",
+        "tien_bac": "Pay off a small loan, close accounts you no longer use.",
+        "ca_nhan": "Close a relationship or habit that has worn you out, and do it with dignity."
+      },
+      "tu_hien_dai": [
+        "stop the project",
+        "close the store",
+        "close the shop",
+        "liquidate",
+        "clearance",
+        "cut losses",
+        "end the contract",
+        "quit my job",
+        "quit the job"
+      ]
+    },
+    "van_don": {
+      "ten_co": "Yun dun — hidden in the clouds, moving softly",
+      "nghia": "People of old chose the Cloud Escape pattern to move discreetly, with outside help and no show. Today it is the time to work gently, find a sponsor, or negotiate in private.",
+      "sach": {
+        "am": null,
+        "y": "Cloud Escape forms when one of the three good gates meets the Yi wonder above Xin on the earth plate."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Meet a partner privately to untangle a problem, find an adviser or supplier who quietly backs you.",
+        "cong_danh": "Ask a senior colleague for private feedback before presenting to a wider group.",
+        "ca_nhan": "Handle a sensitive matter gently and quietly."
+      },
+      "tu_hien_dai": [
+        "ask an adviser",
+        "find a mentor",
+        "meet privately",
+        "private negotiation",
+        "ask for private advice",
+        "quiet support"
+      ]
+    },
+    "phong_don": {
+      "ten_co": "Feng dun — going with the wind",
+      "nghia": "People of old chose the Wind Escape pattern to spread news fast and ride a favorable current. Today it is the time to push your message out, release content, or reach out to make connections.",
+      "sach": {
+        "am": null,
+        "y": "Wind Escape forms when the three good gates meet the Yi wonder in the Xun palace (Southeast)."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Kick off a media campaign, send a newsletter, widen your partner network.",
+        "nghe_nghiep": "Share the results of your work, widen your connections in the industry.",
+        "hoc_hanh": "Present and talk in groups to share ideas widely."
+      },
+      "tu_hien_dai": [
+        "spread the word",
+        "get the news out fast",
+        "send a message",
+        "reach out first",
+        "networking",
+        "build a network"
+      ]
+    },
+    "phi_cung": {
+      "ten_co": "Tian yi fei gong — shifting position to avoid a deadlock",
+      "nghia": "When people of old met the Flying Palace pattern, they did not meet it head-on; they changed course. Today it is the time to check your backup plan when schedules or partners may change their minds.",
+      "sach": {
+        "am": null,
+        "y": "The book says: when the Chief Envoy sits on Geng (the Flying Palace pattern), that hour favors neither host nor guest.",
+        "ham_y": "Have a backup plan ready and do not rush to commit while information is incomplete.",
+        "viec": "Message your partner to reconfirm the time, place and terms before you start."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Prepare a plan B for the negotiation, and do not pin everything on one contact.",
+        "ke_hoach": "Review the milestones that may shift and keep your schedule flexible.",
+        "ca_nhan": "Keep your schedule flexible and have an alternative ready if a meeting changes at the last minute."
+      },
+      "tu_hien_dai": [
+        "backup plan",
+        "plan b",
+        "change of plans",
+        "partner changed their mind",
+        "avoid confrontation"
+      ]
+    },
+    "dai_cach": {
+      "ten_co": "Da ge — pausing big moves to review",
+      "nghia": "When people of old met the Great Barrier, they put off starting big things to avoid wasted effort. Today it is a deliberate pause to check contracts, cash flow and the conditions for carrying things out.",
+      "sach": {
+        "am": null,
+        "y": "The book says: Geng above meeting Gui below is the Great Barrier, meaning Geng on the heaven plate falls on Gui on the earth plate; at that hour nothing should be started.",
+        "ham_y": "Do not break ground or sign anything big toward this direction; keep a close eye on your belongings when traveling.",
+        "viec": "Check your papers and luggage before leaving, and move the signing to a better hour."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Hold off on signing a big contract or opening, and use the time to review the terms.",
+        "tien_bac": "Do not rush money into a large investment; check your liquidity again.",
+        "ca_nhan": "Do not lock in a big decision or a long trip while conditions are not ready."
+      },
+      "tu_hien_dai": [
+        "pause",
+        "review the contract",
+        "contract review",
+        "hold off on signing",
+        "postpone the launch"
+      ]
+    },
+    "hinh_cach": {
+      "ten_co": "Xing ge — checking vehicles and paperwork",
+      "nghia": "When people of old met the Punishment Barrier, they warned of carts and horses breaking down on the road. Today it is a reminder to check your vehicle, your shipping, and that your paperwork is complete.",
+      "sach": {
+        "am": null,
+        "y": "The book says: Geng above meeting Ji below (Geng on the heaven plate falling on Ji on the earth plate) is the Punishment Barrier; moving troops at that hour means broken carts, hurt horses and a stop halfway; the book asks for care when traveling.",
+        "ham_y": "Pay attention to vehicle safety and check that your papers are complete before setting out.",
+        "viec": "Check the tires, fuel or condition of your vehicle, and allow an extra 15 to 20 minutes for the trip."
+      },
+      "ung_dung": {
+        "kinh_doanh": "Check delivery, packing and shipping documents carefully before goods go out.",
+        "ca_nhan": "Check your vehicle and ID papers, and allow extra time before a trip.",
+        "cong_danh": "Review your files, forms and schedule carefully before submitting or meeting a partner."
+      },
+      "tu_hien_dai": [
+        "shipping",
+        "delivery",
+        "check the car",
+        "vehicle check",
+        "paperwork",
+        "business trip"
+      ]
+    }
+  },
+  "nguyen_tac": {
+    "ten_co": "Cong sheng ji si — move from the Life Gate toward the Death Gate",
+    "nghia": "The book advises standing where you are strong and moving toward where the other side is weak. Today: compete where you are best, and do not go head-to-head where others are stronger.",
+    "sach": {
+      "am": null,
+      "y": "The book teaches: stand on the side of the Life Gate and strike toward the side of the Death Gate.",
+      "ham_y": "Choose the area where you are strong to move forward, and avoid clashing where others are stronger right now.",
+      "viec": "Write down the one thing customers praise you for most, and put your effort there."
+    }
+  }
+}

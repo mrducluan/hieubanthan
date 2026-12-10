@@ -39,7 +39,7 @@ export default async function Page(p: P) {
           : <TieuDeTrang nho={CHU_THOI_GIAN_TOI["dau.nhan_tren"]!.mac_dinh} lon="Thời gian tới của bạn"
           mo_ta="3 tháng tới, 12 tháng tới và cả năm — đọc từ ngày sinh của chính bạn theo thần số, Tử vi, Bát tự và tập quán theo tuổi. Lời đời thường, nói rõ tháng nào nên đẩy mạnh, tháng nào nên đi chậm." />}
         {/* CRO-2: điện thoại chưa có hồ sơ — một nút đưa xuống ô nhập (tự ẩn khi đã có hồ sơ). */}
-        {!en && <div className="-mt-5 mb-5"><NutXuongForm moDun="thoi_gian" nhan="Nhập ngày sinh · xem ngay" chon={'[data-testid="tgt-nhap"]'} /></div>}
+        <div className="-mt-5 mb-5"><NutXuongForm moDun="thoi_gian" nhan={en ? "Enter your birth date · see it now" : "Nhập ngày sinh · xem ngay"} chon={'[data-testid="tgt-nhap"]'} /></div>
         <ThoiGianToi cacNam={n.cac_nam} namBanDau={banDau} />
         {/* CV-4: người xem thời gian tới thường có một việc cụ thể trong năm → Cố vấn trả lời đúng việc ấy. */}
         {en ? (

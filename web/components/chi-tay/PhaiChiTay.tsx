@@ -4,16 +4,18 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { datPhaiChiTay, usePhaiChiTay, type PhaiChiTay as Phai } from "@/lib/chi-tay-phai";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { chuChiTay } from "@/lib/chu/chi-tay";
 
-const NUT: { ma: Phai; ten: string; mo_ta: string }[] = [
-  { ma: "dong", ten: "Sách tướng xưa (phương Đông)", mo_ta: "Tám cung, hình vân tay khắc gỗ" },
-  { ma: "tay", ten: "Chỉ tay phương Tây", mo_ta: "Dáng tay, các gò, đường chỉ" },
-];
+const MA: Phai[] = ["dong", "tay"];
 
 export function CongTacPhai() {
   const phai = usePhaiChiTay();
+  const { ngonNgu } = useNgonNgu();
+  const t = chuChiTay(ngonNgu === "en");
+  const NUT = MA.map((ma) => ({ ma, ...t.phai[ma] }));
   return (
-    <div className="mb-6" role="radiogroup" aria-label="Trường phái xem chỉ tay" data-testid="ct-phai">
+    <div className="mb-6" role="radiogroup" aria-label={t.phai_aria} data-testid="ct-phai">
       <div className="grid gap-2 sm:grid-cols-2">
         {NUT.map((n) => {
           const co = phai === n.ma;

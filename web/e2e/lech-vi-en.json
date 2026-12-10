@@ -13,12 +13,6 @@
     ]
   },
   "/than-so | /en/numerology": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' trên điện thoại thuộc khối MoiLapLaSo (CRO-1), bản Anh chưa dùng"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",
@@ -27,12 +21,6 @@
     ]
   },
   "/bat-tu | /en/bazi": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",
@@ -41,12 +29,6 @@
     ]
   },
   "/tu-vi | /en/zi-wei-dou-shu": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",
@@ -67,16 +49,6 @@
     ]
   },
   "/nhan-tuong | /en/face-reading": {
-    "chi_vi": [
-      {
-        "ma": "nt-den-chi-tay",
-        "ly_do": "Chỉ tay chưa có bản Anh"
-      },
-      {
-        "ma": "nt-loi-vao",
-        "ly_do": "Lối vào chỉ tay / đồ hình chưa có bản Anh"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nt-hoi-chua-co",
@@ -113,10 +85,6 @@
       {
         "ma": "khoi-sau-hon",
         "ly_do": "Khối 'đọc sâu hơn' (Gói xem, Hỏi chuyên gia) — cổng thanh toán quốc tế chưa mở"
-      },
-      {
-        "ma": "the-mang-ky_mon",
-        "ly_do": "Kỳ Môn chưa có bản Anh"
       }
     ]
   }

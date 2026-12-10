@@ -1,0 +1,11 @@
+{
+ "_nguon": "KM-EN — English text of the Qi Men hour reading (luangiai/ky_mon.py, ky_mon_api.py, ky_mon_kb.meta).",
+ "_trang_thai": "nhap_may",
+ "ky_mon.nguon": "old Qi Men Dun Jia books (Yan Bo Diao Sou Ge, Dun Jia Fu Ying Jing, Qi Men Dun Jia Tong Zong)",
+ "ky_mon.can_cu_cua": "{cua} Gate ({cua_han}, element {hanh}) · star {sao} ({sao_han}) · deity {than} ({than_han})",
+ "ky_mon.can_cu_can": "Heaven stem {tren}{kem}, Earth stem {duoi}",
+ "ky_mon.can_cu_kem": " (with {can})",
+ "ky_mon.can_cu_ten_khac": "Some books call this deity {ten} in Yin-cycle charts.",
+ "ky_mon.gio_cham_ten": "a slow hour",
+ "ky_mon.phep_tri_nhuan": "The intercalary (zhi run) method follows the old books; it has no outside cross-check yet."
+}

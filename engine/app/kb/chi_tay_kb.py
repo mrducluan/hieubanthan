@@ -9,11 +9,22 @@ và tám cung (`cung_tay`: vai cung + lựa chọn tự soi → câu «根基所
 """
 from __future__ import annotations
 
+from app import ngon_ngu
 from app.kb import nap
 from app.kb import sach_ghi
+from app.kb.loi import L
 
 TEP = "chi_tay_kb.json"
-NGUON_HIEN_THI = "Thần Tướng Toàn Biên, quyển 10, bản khắc đời Minh"   # BM-1: kiểu sách, không nơi lấy ảnh
+NGUON_HIEN_THI_VI = "Thần Tướng Toàn Biên, quyển 10, bản khắc đời Minh"   # BM-1: kiểu sách, không nơi lấy ảnh
+
+
+def nguon_hien_thi() -> str:
+    return L("chi_tay.nguon", NGUON_HIEN_THI_VI)
+
+
+def _co_am() -> bool:
+    """Phiên âm Hán Việt (`am`, `am_ten`) chỉ hiện ở bản Việt — bản Anh không in phiên âm (khuôn SX-C tiếng Anh)."""
+    return ngon_ngu.la_viet()
 TUOI_NHOM_C = __import__("app.config", fromlist=["x"]).TUOI_NGUOI_LON   # TUOI-16
 _KHOA_VAN = ("ma", "ten", "ten_han", "am_ten", "anh", "rong", "cao", "han", "y", "nhom", "chu_de")
 
@@ -48,8 +59,9 @@ def chu_de() -> list[dict]:
 
 def _mot(m: dict) -> dict:
     """Một vân cho thư viện: thêm câu hiển thị theo khuôn SX-C. Phiên âm chỉ ở nhóm A (âm câu nặng đọc lên vẫn nặng)."""
-    ra = {k: m[k] for k in _KHOA_VAN if not (k == "am_ten" and m["nhom"] == "C" and not m.get("sat"))}
-    if m["nhom"] == "A" or m.get("sat"):                # SX-C3: câu nói sát nguyên văn kèm âm Hán Việt
+    ra = {k: m[k] for k in _KHOA_VAN
+          if k in m and not (k == "am_ten" and (not _co_am() or (m["nhom"] == "C" and not m.get("sat"))))}
+    if _co_am() and (m["nhom"] == "A" or m.get("sat")):   # SX-C3: câu nói sát nguyên văn kèm âm Hán Việt
         ra["am"] = m["am"]
     for k in ("ham_y", "viec"):
         if m.get(k):
@@ -62,7 +74,7 @@ def thu_vien() -> dict:
     """Toàn bộ thư viện vân tay — trang kiến thức công khai (như đồ hình nhân tướng): nhóm C đã nói giảm, web gập lại dưới nhãn
     "Ghi chép xưa"; câu kết đủ cả câu "nghe bác sĩ" khi thư viện có mục sức khoẻ (SK-1)."""
     van = [_mot(m) for m in ds_van()]
-    return {"nguon_hien_thi": NGUON_HIEN_THI, "trang_thai": meta()["trang_thai"], "chu_de": chu_de(), "van": van,
+    return {"nguon_hien_thi": nguon_hien_thi(), "trang_thai": meta()["trang_thai"], "chu_de": chu_de(), "van": van,
             "cau_ket": sach_ghi.cau_ket(ds_van()), "do_hinh": do_hinh(), "duong_chi": duong_chi()}
 
 
@@ -70,9 +82,11 @@ def do_hinh() -> dict | None:
     d = _d().get("do_hinh")
     if not d:
         return None
-    diem = [{k: v for k, v in p.items() if k != "sach_ghi"} | (
+    bo = {"sach_ghi"} | (set() if _co_am() else {"am"})
+    diem = [{k: v for k, v in p.items() if k not in bo} | (
         {"sach_ghi": {k: v for k, v in p["sach_ghi"].items() if k != "han_kho"}} if p.get("sach_ghi") else {}) for p in d["diem"]]
-    return {**{k: v for k, v in d.items() if k != "diem"}, "diem": diem, "duong": "/chi-tay", "khac": []}
+    return {**{k: v for k, v in d.items() if k not in ("diem", "am") or (k == "am" and _co_am())}, "diem": diem,
+            "duong": "/chi-tay", "khac": []}
 
 
 def _loc_c(chon: list[dict], tuoi: int | None) -> tuple[list[dict], int]:
@@ -86,7 +100,7 @@ def _loc_c(chon: list[dict], tuoi: int | None) -> tuple[list[dict], int]:
 def _sach(m: dict) -> dict:
     """Một câu sách (theo số đo / theo cung) cho người dùng: không `han_kho`, phiên âm chỉ ở nhóm A (như `_mot`)."""
     ra = {k: m[k] for k in ("ma", "han", "nhom", "chu_de", "y")}
-    if m["nhom"] == "A" or m.get("sat"):                # SX-C3: câu nói sát nguyên văn kèm âm Hán Việt
+    if _co_am() and (m["nhom"] == "A" or m.get("sat")):   # SX-C3: câu nói sát nguyên văn kèm âm Hán Việt
         ra["am"] = m["am"]
     for k in ("ham_y", "viec"):
         if m.get(k):
@@ -121,7 +135,8 @@ def ket_qua_do_tay(kq: dict, tay: str, tuoi: int | None) -> dict:
              "y": cfg["nhan"][n["ma"]]["y"]} for n in kq["nhan"]]
     giu, bo_c = _loc_c([m for n in kq["nhan"] for m in sach_theo_nhan(n["ma"])], tuoi)
     ct = cung_tay()
-    cung = [{"ma": c["ma"], "han": ct[c["ma"]]["han"], "am": ct[c["ma"]]["am"], "ten": ct[c["ma"]]["ten"], "vt": c["vt"],
+    cung = [{"ma": c["ma"], "han": ct[c["ma"]]["han"], **({"am": ct[c["ma"]]["am"]} if _co_am() else {}),
+             "ten": ct[c["ma"]]["ten"], "vt": c["vt"],
              "y": ct[c["ma"]]["y"], "vai": {k: v for k, v in _sach(ct[c["ma"]]["vai"]).items() if k in ("han", "am", "loi")},
              "lua_chon": [{"ma": x["ma"], "ten": x["ten"]} for x in ct[c["ma"]]["lua_chon"]]}
             for c in kq["cung"]]

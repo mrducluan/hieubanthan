@@ -38,7 +38,7 @@ def doc(ma: str, lv: str | None = None) -> dict:
     sach = {x: s[x] for x in ("han", "am", "y", "nhom", "ham_y", "viec") if s.get(x)}
     if s.get("sat"):                         # SX-C3: lời trích nguyên văn → câu kết nêu rõ chỉ trích lại
         from app.kb import sach_ghi  # noqa: PLC0415
-        sach |= {"nguyen_van": True, "cau_ket": sach_ghi.CAU_KET_TRICH}
+        sach |= {"nguyen_van": True, "cau_ket": sach_ghi.ket_trich()}
     ra = {"ma": ma, "ten_co": k["ten_co"], "nghia": k["nghia"], "sach": sach,
           "ung_dung": dict(k.get("ung_dung") or {}), "ranh_gioi": ranh_gioi(lv)}
     if lv:

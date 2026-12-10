@@ -216,7 +216,7 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
             </ul>
           </div>
           <p role="note" className="text-xs leading-relaxed text-fg-faint" data-testid="gop-von-ranh-gioi">{kq.ranh_gioi_phap_ly}</p>
-          <CuoiBaiDoc moDun="gop_von_kd" khongCta={en} cauHoi={en ? "Did this role map and agreement checklist help your co-founder conversation?" : "Bảng phân vai và điều lệ gợi ý này có giúp nhóm dễ bàn trước khi góp vốn không?"} />
+          <CuoiBaiDoc moDun="gop_von_kd" cauHoi={en ? "Did this role map and agreement checklist help your co-founder conversation?" : "Bảng phân vai và điều lệ gợi ý này có giúp nhóm dễ bàn trước khi góp vốn không?"} />
         </div>
       )}
     </section>

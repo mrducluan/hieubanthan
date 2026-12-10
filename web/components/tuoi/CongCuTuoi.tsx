@@ -86,7 +86,7 @@ export function CongCuTuoi({ kieu, namMacDinh }: { kieu: Kieu; namMacDinh: numbe
       {kq && kieu === "xong_dat" && (kq as XongDat).nam.nam >= NAM_BANG_TU && (
         <NutChiaSeXongDat nam={(kq as XongDat).nam.nam} canChi={(kq as XongDat).nam.can_chi} />
       )}
-      {kq && <CuoiBaiDoc moDun={MO_DUN[kieu]} cauHoi={kieu === "sao_han" ? c("cc.hoi_sh") : c("cc.hoi_khac")} khongCta={en} />}
+      {kq && <CuoiBaiDoc moDun={MO_DUN[kieu]} cauHoi={kieu === "sao_han" ? c("cc.hoi_sh") : c("cc.hoi_khac")} />}
     </div>
   );
 }

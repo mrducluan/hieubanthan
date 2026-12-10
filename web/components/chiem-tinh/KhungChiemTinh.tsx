@@ -1058,7 +1058,7 @@ export function KhungChiemTinh() {
       )}
 
       {kq?.hanh_tinh && (
-        <CuoiBaiDoc moDun="chiem_tinh" khongCta={en}
+        <CuoiBaiDoc moDun="chiem_tinh"
           cauHoi={en ? "Did this birth chart reading help you?" : "Bản đồ sao này có giúp bạn hiểu mình hơn không?"} />
       )}
     </div>

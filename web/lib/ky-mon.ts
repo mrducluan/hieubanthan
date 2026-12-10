@@ -1,5 +1,7 @@
 // Kỳ Môn Độn Giáp — đọc engine `/v1/ky-mon/*` (bàn theo giờ + bài đọc hướng / việc). Web chỉ hiển thị: không lập bàn,
 // không chấm mức. Bàn là của THỜI ĐIỂM (không tên, không ngày sinh) nên không có gì riêng tư để lưu.
+import type { TenHien } from "@/lib/ten-hien";
+import { duongTheoLuot } from "@/lib/engine-ngon-ngu";
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
 
@@ -48,13 +50,15 @@ export interface BanKM {
   ban: { am_duong: "duong" | "am"; cuc: number; nguyen: string; tiet: { ten: string }; tiet_thuc: { ten: string }; phu_dau: string;
     can_chi: { ngay: string; gio: string }; tuan_thu: string; truc_phu: { sao: string; cung: number }; truc_su: { cua: string; cung: number } };
   doc: DocGioKM; tuy_chon: { utc: number; phep: PhepKM; gio_ty: GioTyKM; phep_ghi_chu: string | null };
+  /** Bản Anh: tên hiển thị của các mã chữ Việt (hướng, giờ, can, cửa, sao, thần) — lib/ten-hien.ts. */
+  ten_hien?: TenHien;
 }
 export interface GioNgayKM {
   luc: string; chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string; huong_thuan: string[]; noi_bat: string[];
   hiem: { ten: string; phuong: string }[]; luu_y: string[]; hop_menh?: string[]; viec?: { phuong: string; cua: string; noi_bat: boolean };
 }
 export interface NgayKM {
-  ngay: string; gio: GioNgayKM[]; cach_dung: string; hop_menh?: { gio: string[]; loi: string };
+  ngay: string; gio: GioNgayKM[]; cach_dung: string; ten_hien?: TenHien; hop_menh?: { gio: string[]; loi: string };
   viec?: { ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; loi?: string;
     gio_tot: { chi: string; khung: string; luc: string; phuong: string; cua: string; noi_bat: boolean; ban_dem: boolean; loi: string }[] };
 }
@@ -65,14 +69,16 @@ export interface DanhMucKM {
   /** SX-C3: câu kết trích dẫn MỘT lần cho cả trang (engine cũ không có → không hiện). */
   cau_ket?: string;
   chuyen_nghia?: ChuyenNghiaKM[]; linh_vuc?: Record<string, string>;
-  meta: { nguon: string };
+  meta: { nguon: string }; ten_hien?: TenHien;
 }
 
 const dau = (): Record<string, string> => ({ "content-type": "application/json", ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}) });
 
-async function goi<T>(duong: string, than?: unknown, nho?: number): Promise<T> {
+async function goi<T>(duongVao: string, than?: unknown, nho?: number): Promise<T> {
+  // KM-EN: ngôn ngữ của lượt tải trang đi trong URL (khoá đệm) + header; bản Việt giữ nguyên URL cũ.
+  const { duong, dau: dauNgonNgu } = await duongTheoLuot(duongVao);
   const r = await fetch(`${ENGINE_URL}${duong}`, {
-    method: than === undefined ? "GET" : "POST", headers: dau(), body: than === undefined ? undefined : JSON.stringify(than),
+    method: than === undefined ? "GET" : "POST", headers: { ...dau(), ...dauNgonNgu }, body: than === undefined ? undefined : JSON.stringify(than),
     ...(nho ? { next: { revalidate: nho } } : { cache: "no-store" as const }), signal: AbortSignal.timeout(15_000),
   });
   if (!r.ok) throw new Error(`engine Kỳ Môn ${r.status}`);   // trang trả 5xx, không dựng trang rỗng

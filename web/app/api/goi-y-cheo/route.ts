@@ -3,7 +3,7 @@
 // có ví/tài khoản ủng hộ không. Ngày giờ sinh chỉ đi qua lượt gọi để engine tính, không lưu.
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { dauNguoiGoi, goiEngineDaKiem } from "@/lib/proxy";
+import { dauNguoiGoi, goiEngineDaKiem, mienPhiBanAnh } from "@/lib/proxy";
 import { MANG_TRANG, TRANG_BAN_THAN, type MangTrang } from "@/lib/goi-y-cheo";
 import { dangThuSao, giaLuanGiaiSao } from "@/lib/luan-giai-sao";
 import { uuDaiCho } from "@/lib/uu-dai-may-chu";
@@ -39,6 +39,9 @@ export async function POST(req: Request): Promise<NextResponse> {
     giaLuanGiaiSao(moDun).catch(() => 10),
   ]);
   if (!kq.ok) return kq.res;
+  // CT-EN mục 2: bản Anh đọc báo cáo miễn phí (MO_DUN_MIEN_PHI_EN) và không có ủng hộ (tài khoản ngân hàng Việt Nam) →
+  // nút không bày giá Sao, không thẻ ủng hộ.
+  if (mienPhiBanAnh(req, "luan_giai", moDun)) return NextResponse.json({ ...(kq.body as object), thu_sao: false, gia_sao: gia, ung_ho: false });
   // UD-2: đợt ưu đãi có hạn → nút Sao nói giá ưu đãi + giá thường.
   const ud = thu ? await uuDaiCho(gia) : null;
   return NextResponse.json({ ...(kq.body as object), thu_sao: thu, gia_sao: ud?.gia ?? gia, ung_ho: coUngHo(),

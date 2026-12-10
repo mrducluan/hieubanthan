@@ -1,0 +1,92 @@
+{
+ "_trang_thai": "nhap_may",
+ "duong_chinh": {
+  "sinh_dao": {
+   "ten": "Line of Life",
+   "mat_tich_cuc": "When the Line of Life starts slightly apart from the Line of Head, Western books describe someone who thinks independently, decides quickly and is willing to step into new things.",
+   "mat_tieu_cuc_can_chu_y": "Take care when the line stays joined to the Line of Head for a long stretch at the start: you may be overly cautious, sensitive to how others judge you, and less sure of yourself at a turning point. Try making one small decision each week on your own, without asking anyone."
+  },
+  "tri_dao": {
+   "ten": "Line of Head",
+   "mat_tich_cuc": "A clear, even line shows clear thinking and good focus; a straight line leans toward practical logic, while a line curving gently down toward the Mount of Luna points to a creative, flexible mind.",
+   "mat_tieu_cuc_can_chu_y": "Take care: a line that is very thin, broken, or drops too steeply can go with habits of going around in circles, scattered focus, or letting feelings override practical decisions."
+  },
+  "tam_dao": {
+   "ten": "Line of Heart",
+   "mat_tich_cuc": "A deep, unbroken line heading toward the middle of the Mount of Jupiter shows sincere feeling, self-restraint, fine ideals and steadiness in close relationships.",
+   "mat_tieu_cuc_can_chu_y": "Take care: a line with many tangled branches, or one running very close to the base of the fingers, can mean very high expectations in love and getting hurt easily when the other person does not match your ideal."
+  },
+  "dinh_menh": {
+   "ten": "Line of Fate",
+   "mat_tich_cuc": "A clear line rising straight toward the Mount of Saturn shows a career with direction, a strong sense of responsibility, and a position that grows steadier with age.",
+   "mat_tieu_cuc_can_chu_y": "Take care: a line that changes direction often, or is thin and faint, is not a bad sign. It reminds you that you tend to switch goals; pick one focus and stay with it long enough for results to build."
+  },
+  "thai_duong": {
+   "ten": "Line of Sun (Apollo — recognition and good fortune)",
+   "mat_tich_cuc": "A clear vertical line rising to the mount under the ring finger: Western books read it as talent that others easily notice, work that earns a good name, and money that comes from your own gifts.",
+   "mat_tieu_cuc_can_chu_y": "Take care: if it is missing or faint, that does not mean a lack of talent, only that you rarely talk about your own work. Pick one good result this month and tell the person who needs to know."
+  },
+  "thuy_tinh": {
+   "ten": "Line of Mercury (health and communication)",
+   "mat_tich_cuc": "A clear slanting line rising to the mount under the little finger, standing apart from the Line of Life: Western books read it as a quick mind and a way with words, suited to trade and negotiation.",
+   "mat_tieu_cuc_can_chu_y": "Take care with your work–rest rhythm when this line is broken or touches the Line of Life; older books call it the health line. Eat regular meals, sleep enough, and get regular check-ups — the books are not a substitute for a doctor's advice."
+  },
+  "hoa_tinh": {
+   "ten": "Line of Mars",
+   "mat_tich_cuc": "A line running parallel inside the Line of Life: the books call it the sister line of the Line of Life and read it as extra stamina and drive when the work gets heavy.",
+   "mat_tieu_cuc_can_chu_y": "Take care: spare stamina makes it easy to overdo things. Space heavy tasks between rest days instead of stacking them back to back."
+  },
+  "dai_venus": {
+   "ten": "Girdle of Venus",
+   "mat_tich_cuc": "An arc above the Line of Heart: Cheiro found it often in sensitive, imaginative people who are quickly fired up by what they love.",
+   "mat_tieu_cuc_can_chu_y": "Take care with moods that swing up and down. When you feel upset, put off any big decision by one day."
+  },
+  "hon_nhan": {
+   "ten": "Lines of Affection",
+   "mat_tich_cuc": "Short horizontal lines on the edge of the hand below the little finger: Western books read them as the deep bonds in a life — family, partner, close friends.",
+   "mat_tieu_cuc_can_chu_y": "Take care: the number of lines is not the number of marriages, and Benham warned against reading these lines on their own. What matters is how you look after the relationships you have now."
+  },
+  "vong_co_tay": {
+   "ten": "Bracelets (Rascettes)",
+   "mat_tich_cuc": "Deep, clear horizontal lines at the wrist: Western books read them as one more sign of a sturdy constitution, especially when the Line of Life is also clear.",
+   "mat_tieu_cuc_can_chu_y": "Take care to look after your energy when the wrist lines are faint or broken: light regular exercise, enough sleep, and regular check-ups — the books are not a substitute for a doctor's advice."
+  }
+ },
+ "bay_go": {
+  "moc_tinh": {
+   "ten": "Mount of Jupiter",
+   "mat_tich_cuc": "Moderately full, it shows ambition, a knack for organizing, leadership and healthy self-respect.",
+   "mat_tieu_cuc_can_chu_y": "Take care when the mount is very prominent: you may want to control or impose on the people around you, or put too much weight on outward status."
+  },
+  "tho_tinh": {
+   "ten": "Mount of Saturn",
+   "mat_tich_cuc": "Well balanced, it shows calm, care, patience for deep study and a dependable sense of responsibility.",
+   "mat_tieu_cuc_can_chu_y": "Take care when the mount is very full or crossed by many lines: you may withdraw, turn gloomy, or load duties onto yourself without sharing them."
+  },
+  "thai_duong": {
+   "ten": "Mount of Apollo (Sun)",
+   "mat_tich_cuc": "Well developed and in proportion, it points to refined taste, creativity, easy charm with people and a clear personal stamp.",
+   "mat_tieu_cuc_can_chu_y": "Take care: if it is very exaggerated, you may chase appearances, be sensitive to praise and criticism, or spread yourself across many projects without depth."
+  },
+  "thuy_tinh": {
+   "ten": "Mount of Mercury",
+   "mat_tich_cuc": "Well developed, it shows sharp communication, a good head for business, quick thinking and skill at negotiating.",
+   "mat_tieu_cuc_can_chu_y": "Take care: without firm principles it can slide into cutting corners, talking more than doing, or chasing short-term gains that wear down trust."
+  },
+  "kim_tinh": {
+   "ten": "Mount of Venus",
+   "mat_tich_cuc": "Moderately full, it shows a warm-hearted person who likes closeness, wants to make others happy and loves beauty.",
+   "mat_tieu_cuc_can_chu_y": "Take care: when very prominent it can lean toward acting on feeling, indulging yourself, or letting emotions blur boundaries at work."
+  },
+  "hoa_tinh": {
+   "ten": "Mount of Mars",
+   "mat_tich_cuc": "Firm, it reflects courage, a will to stand up for what is right, the ability to handle pressure and persistence in pursuing goals to the end.",
+   "mat_tieu_cuc_can_chu_y": "Take care: when very tense it can mean a quick temper, a need to win, or turning work disagreements into personal clashes."
+  },
+  "thai_am": {
+   "ten": "Mount of Luna (Moon)",
+   "mat_tich_cuc": "Rounded and even, it shows a rich imagination and fine intuition, suited to creative work, design and fields that need empathy.",
+   "mat_tieu_cuc_can_chu_y": "Take care: when very large it can mean daydreaming far from reality, changeable moods, or worrying ahead about scenarios that have not happened."
+  }
+ }
+}

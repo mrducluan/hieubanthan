@@ -1,0 +1,1081 @@
+{
+ "_trang_thai": "nhap_may",
+ "khong_dua_vao": [
+  {
+   "ly_do": "predicts the character of the reader's wife"
+  },
+  {
+   "ly_do": "predicts the character of the reader's wife and parents"
+  },
+  {
+   "ly_do": "predicts the character of the reader's wife and household helpers"
+  },
+  {
+   "ly_do": "predicts the temperament of the reader's wife"
+  },
+  {
+   "ly_do": "predicts the character of the reader's wife"
+  },
+  {
+   "ly_do": "accuses the reader of desiring someone already in a relationship; not useful"
+  }
+ ],
+ "chu_de": [
+  {
+   "ten": "Study and work"
+  },
+  {
+   "ten": "Money"
+  },
+  {
+   "ten": "Temperament"
+  },
+  {
+   "ten": "General fortune"
+  },
+  {
+   "ten": "Family"
+  },
+  {
+   "ten": "Love and relationships"
+  },
+  {
+   "ten": "Children"
+  },
+  {
+   "ten": "Friends"
+  },
+  {
+   "ten": "Paperwork and legal disputes"
+  },
+  {
+   "ten": "Health"
+  },
+  {
+   "ten": "Stamina"
+  }
+ ],
+ "van": [
+  {
+   "ten": "Four-seasons pattern",
+   "y": "The book says: spring suits a blue-green hue, summer red, autumn white, and among the four seasons black suits winter; red in autumn, yellow in winter, white in spring, or black in summer is unfavorable. If the color of your hand changes oddly for a long time, see a doctor.",
+   "ham_y": "Take care when your palm stays an unusual color for a long time. That is a question for a doctor, not for fortune-telling.",
+   "viec": "If your palm stays yellow, bluish, or pale for several weeks, get a general checkup."
+  },
+  {
+   "ten": "Ranking-scholar pattern",
+   "y": "A line rising from the Qian mount (the base of the palm on the little-finger side), shaped like a jade lute pinched at the waist. The book praises a kind, gentle person, good with words, trusted by those above."
+  },
+  {
+   "ten": "Hanging-seal pattern",
+   "y": "A pattern in the palm shaped like a seal hung on a ribbon. The book reads it as a sign of a respected career: a good name comes even without chasing wealth."
+  },
+  {
+   "ten": "Military-tally pattern",
+   "y": "A pattern shaped like a military tally in the middle of the palm. The book reads it as someone who succeeds early, has a long working life, and is trusted with large responsibilities, even guarding posts far away."
+  },
+  {
+   "ten": "Golden-flower seal pattern",
+   "y": "A flower-shaped pattern alongside a seal mark. The book reads it as someone who stands on firm ground, has enough food and clothing without worry, and is respected by others."
+  },
+  {
+   "ten": "Wild-geese formation pattern",
+   "y": "Lines lined up like a flight of wild geese. The book reads it as someone whose name rises once the right moment comes, moving in and out of important workplaces."
+  },
+  {
+   "ten": "Twin-fish pattern",
+   "y": "Two fish-shaped marks in the Study Hall area. The book praises a gifted writer who brings honor to the family; if the marks run long and upward with a rosy tint, even better."
+  },
+  {
+   "ten": "Six-petal pattern",
+   "y": "A pattern like a six-petaled flower. The book reads it as someone who later gains favor from those above, works close to people with great responsibility, and enjoys a bright home in old age."
+  },
+  {
+   "ten": "Hanging-fish pattern",
+   "y": "A mark like a hanging fish, together with a full Study Hall area. The book reads it as someone who succeeds early and passes exams with high marks on the first try."
+  },
+  {
+   "ten": "Four-straight-lines pattern",
+   "y": "Four straight lines. The book reads it as someone who gains recognition when they seek it and has no worries by middle age; a rosy hand is even better."
+  },
+  {
+   "ten": "Single-rising-line pattern",
+   "y": "One line rising upward. The book reads it as a clever person suited to public service; with marks shaped like court boots or a court tablet, promotion comes in middle age."
+  },
+  {
+   "ten": "Heavenly-seal pattern",
+   "y": "A seal-shaped mark on the Qian mount. The book reads it as someone with a gift for writing who rises steadily at work; for a person in business, a house full of goods."
+  },
+  {
+   "ten": "Halo pattern",
+   "y": "A round mark like a halo around the moon in the middle of the palm. The book says: shaped like a ring, it means a person of standing; shaped like a coin, plenty of grain and money."
+  },
+  {
+   "ten": "Three-suns pattern",
+   "y": "Three bright marks in the middle of the palm. The book praises someone whose writing stands out early among scholars, with a name that travels far."
+  },
+  {
+   "ten": "Golden-turtle pattern",
+   "y": "The book says: when the Dui mount on the west side rises high and full, with a pattern like a golden turtle and a strong shape, the person lives very long and has a home well stocked with wealth, at ease.",
+   "ham_y": "Read it today this way: stamina is kept through a steady, balanced way of living.",
+   "viec": "Keep regular sleep, move every day, and get a checkup once a year."
+  },
+  {
+   "ten": "High-talisman pattern",
+   "y": "A pattern on the ring finger. The book reads it as someone of rare courage and strength; with a rosy hand, they get a lot done and have smooth money luck all their life."
+  },
+  {
+   "ten": "Jade-pillar pattern",
+   "y": "A straight line running up from the palm like a jade pillar. The book reads it as someone brave, wise, and quick; with a bright Study Hall area, they reach a high position in middle age."
+  },
+  {
+   "ten": "Three-branch pattern",
+   "y": "On the ring finger, one line splits into three branches. The book reads it as a sign of someone who reaches a high position."
+  },
+  {
+   "ten": "Brush-stroke pattern",
+   "y": "Lines like layered brush strokes. The book praises someone of outstanding writing and virtue who succeeds when the time is right and has deep good fortune."
+  },
+  {
+   "ten": "Self-making pattern",
+   "y": "A self-making line together with a seal-shaped mark. The book reads it as someone with a dignified bearing and strong presence who later rises to prominence."
+  },
+  {
+   "ten": "Jade-well pattern",
+   "y": "A pattern shaped like the character 井 (like a hash sign), in one, two, or three layers. The book reads it as someone with good fortune and a clean life who works close to those above."
+  },
+  {
+   "ten": "Three-peaks pattern",
+   "y": "The three mounts below the index, middle, and little fingers (Xun, Li, Kun) are full, round, glossy, and rosy. The book reads it as a household with wealth and land."
+  },
+  {
+   "ten": "Fine-fortune pattern",
+   "y": "A triangle-shaped pattern, especially one with an added cross stroke. The book reads it as someone with plenty of food and clothing who is welcomed wherever they go."
+  },
+  {
+   "ten": "Study Hall pattern",
+   "y": "A small Study Hall pattern is favorable: a clean life with good fortune. When it opens wide, the person follows a skilled craft and does everything well."
+  },
+  {
+   "ten": "Study Hall pattern on the thumb",
+   "y": "Here the Study Hall is read at the base of the thumb: the thumb joint has a pattern like the eye of the Buddha. The book reads it as someone good with words who earns a name in exams and is known far and wide."
+  },
+  {
+   "ten": "Wheel pattern",
+   "y": "A full, round pattern like a wheel. The book reads it as someone who does scholarly work in a high place and is held in high regard."
+  },
+  {
+   "ten": "Good-fortune pattern",
+   "y": "The book says: when the good-fortune pattern grows toward the center of the palm, the person meets no great trouble all their life, cares for the poor, likes to give, builds hidden merit, and in old age has both long years and wealth.",
+   "ham_y": "Keep the habit of helping others within your means. The book treats that as the root of good fortune.",
+   "viec": "This week, do one small thing for someone who needs it. It doesn't have to cost much."
+  },
+  {
+   "ten": "Unusual-path pattern",
+   "y": "The pattern of someone who takes an unusual path. The book reads it as someone respected by people of standing; on a spiritual path they become known, in ordinary life they gain wealth."
+  },
+  {
+   "ten": "Small-honor pattern",
+   "y": "A small but clear mark in the palm. The book reads it as someone with some standing; even without office they save money; a rosy, soft hand is even better."
+  },
+  {
+   "ten": "Heavenly-joy pattern",
+   "y": "A self-making line together with a heavenly-joy pattern. The book reads it as someone with many joys all their life, whose affairs turn out well."
+  },
+  {
+   "ten": "River-character pattern",
+   "y": "The book says: when all five fingers carry a pattern shaped like the character 川 (river), the person gains years and lives long; a man may match the long-lived Peng Zu, a woman the immortal Queen Mother of the West.",
+   "ham_y": "Read it today this way: stamina is kept through a steady, balanced way of living.",
+   "viec": "Keep regular sleep, eat in moderation, and get regular health checkups."
+  },
+  {
+   "ten": "Cassia-branch pattern",
+   "y": "The cassia-branch pattern: in old times, passing the exams was likened to breaking off a branch of cassia. The book reads it as someone of great talent who passes exams with high marks."
+  },
+  {
+   "ten": "Three-powers pattern",
+   "y": "The book says: when the three main lines are clear, fortune stays steady all life, and both life and wealth have strength; a single line cutting across them is enough to lose that advantage.",
+   "ham_y": "The book notes that when another line cuts across these three, things run less smoothly. Pay attention to keeping a steady rhythm, and don't let one big event throw everything off.",
+   "viec": "When a big decision is coming, write down the gains and losses, then wait a day before deciding."
+  },
+  {
+   "ten": "Thousand-gold pattern",
+   "y": "A thousand-gold line running straight up. The book reads it, in a young person, as a comfortable life ahead and praise from others."
+  },
+  {
+   "ten": "Pattern in the Li palace",
+   "y": "The book says: tangled, crossing lines on the Li mount mean much hardship and running about; a full Kan mount means a good old age; if all eight mounts are too full, it is the sign of a lonely, humble life; the three mounts need to be thick for honor and office.",
+   "ham_y": "Take care when things get tangled: reset your priorities before taking on more.",
+   "viec": "Each morning, pick three main tasks for the day. Take on new work only after those three are done."
+  },
+  {
+   "ten": "Pattern in the Zhen palace",
+   "y": "The book says: a full Zhen mount with a healthy tint means having sons; fine lines mean few children; and if a harsh mark sits there too, it suggests adopting a child to raise.",
+   "ham_y": "Having children is a matter for both partners and for health. Look after it together.",
+   "viec": "If you hope for a child, see a doctor together early; once there is good news, keep every prenatal appointment."
+  },
+  {
+   "ten": "Milky Way pattern",
+   "y": "The book says: when the Milky Way pattern breaks into pieces across the heaven line, it clashes with the wife and points to a second marriage. The book advises paying more attention to the wife's health and caring for it. When the Zhen and Kan mounts have tangled, broken lines, it is not suited to keeping the family trade; better to build your own.",
+   "ham_y": "Set aside regular time for your partner, and talk openly when something comes up.",
+   "viec": "Once a week, spend an evening just the two of you, phones away."
+  },
+  {
+   "ten": "Canopy pattern",
+   "y": "The book says: the canopy pattern, like the green-dragon pattern and the hidden-merit pattern, is a good pattern earned through quiet good deeds; even if the hand has unfavorable lines, this one eases them so they do not turn bad.",
+   "ham_y": "The book's point: good done quietly becomes something to lean on in hard times. Keep that habit.",
+   "viec": "Keep one small good deed going regularly, such as helping out at a familiar place once a month."
+  },
+  {
+   "ten": "Hidden-fish pattern",
+   "y": "A pattern like a hidden fish on the Kan mount (the base of the palm). The book reads it as someone supported by their partner, with land and gardens; with a 井 pattern on the Qian mount as well, the children do well."
+  },
+  {
+   "ten": "Hidden-merit pattern",
+   "y": "The hidden-merit line grows from the thumb side. The book reads it as someone who thinks kindly, is clever and calm, rarely meets danger, and is gentle and devout."
+  },
+  {
+   "ten": "Wisdom pattern",
+   "y": "A long, straight line like a spear. The book reads it as someone with a good name that travels far, who thinks things through, is gentle, and rarely meets sudden trouble."
+  },
+  {
+   "ten": "Mountain-light pattern",
+   "y": "The book says: when the mountain-light pattern appears, the person loves quiet leisure and keeps out of arguments over right and wrong; this sign suits a monastic life best, and people of leisure often live alone without a wife.",
+   "ham_y": "Keep a few close relationships even if you love quiet.",
+   "viec": "Each week, reach out first to meet or call one close friend."
+  },
+  {
+   "ten": "Mountain-dweller pattern",
+   "y": "The book says: a slanted line standing in the body area is called the mountain-dweller pattern; the person loves both quiet and fun, and in old age the heart is still restless, most regretting a love debt not yet settled.",
+   "ham_y": "Take care to bring unfinished matters of the heart to a clear close.",
+   "viec": "Write down one old matter that still weighs on you, and decide how to close it."
+  },
+  {
+   "ten": "Hermit-mountain pattern",
+   "y": "A line in the middle of the palm. The book reads it as someone gentle and caring who loves quiet places and later turns toward a spiritual path."
+  },
+  {
+   "ten": "Free-spirit pattern",
+   "y": "Two straight lines running from one finger down into the palm. The book reads it as someone who loves leisure, has many small talents, dislikes noise, and does not like to be bothered."
+  },
+  {
+   "ten": "Tangled-grass pattern",
+   "y": "The book says: when the desire lines are tangled like grass, the person is drawn to romance all their life, infatuated without end, still young at heart at ninety. The book advises moderation in matters of the heart.",
+   "ham_y": "Keep clear boundaries in your relationships.",
+   "viec": "If you are in a relationship, agree openly on what the limits are for both of you."
+  },
+  {
+   "ten": "Tangled-flower pattern",
+   "y": "The book says: when a tangled flower pattern grows by the body area, the person likes luxury, is easily drawn to passing romances, and chases beauty while neglecting family.",
+   "ham_y": "Spend most of your free time with your family.",
+   "viec": "Set one fixed evening each week to eat together as a family."
+  },
+  {
+   "ten": "Willow-leaf pattern",
+   "y": "The book says: when a pattern like a willow leaf crosses the river line, the person spends many years in pleasure spots, chasing fleeting romance, and by middle age develops a lingering illness that is hard to treat. Get regular health checkups.",
+   "ham_y": "Keep a balanced way of living; go easy on late nights and parties.",
+   "viec": "Get a general checkup every year, especially from middle age on."
+  },
+  {
+   "ten": "Flower-and-wine pattern",
+   "y": "The book says: when the flower-and-wine pattern grows toward the center of the palm, the person spends life drunk in pleasure spots, free-living, spending without saving, all for the sake of young lovers.",
+   "ham_y": "Pay attention to drinking and keep some savings.",
+   "viec": "Set up an automatic transfer of part of your pay to a savings account on payday."
+  },
+  {
+   "ten": "Peach-blossom pattern",
+   "y": "The book says: when the peach-blossom mark appears, the person likes luxury, loves wine and romance, and their temperament causes missed chances all life; by middle age it is hard to settle into a family.",
+   "ham_y": "Be clear about who you are committed to, and keep your word to them.",
+   "viec": "Keep drinking moderate at parties."
+  },
+  {
+   "ten": "Flower-and-willow pattern",
+   "y": "The book says: with the flower-and-willow pattern, the person does not worry, lives a carefree life, loves fine things and pleasure, and gets up only when the sun is high.",
+   "ham_y": "Pay attention to keeping regular hours, especially in the morning.",
+   "viec": "This week, set a fixed bedtime and get up at the same time every day."
+  },
+  {
+   "ten": "Mandarin-duck pattern",
+   "y": "The book says: with the mandarin-duck pattern, the person has strong desires, loves romance and wine without pause, loves fun when young, and still feels young love in old age. The book advises moderation in matters of the heart.",
+   "ham_y": "Stay faithful and keep good times within limits.",
+   "viec": "Be honest with your partner about any relationships that unsettle the two of you."
+  },
+  {
+   "ten": "Flower-hairpin pattern",
+   "y": "The book says: with the flower-hairpin pattern, the person tends toward secret meetings and romances known only to themselves, is cherished wherever they go, and loves fun more than the beauty Xi Shi. The book advises moderation in matters of the heart.",
+   "ham_y": "Be clear and open in matters of the heart.",
+   "viec": "When a relationship makes you hide things, that is the moment to stop and think."
+  },
+  {
+   "ten": "Midlife peach-blossom pattern",
+   "y": "The book says: with the peach-blossom pattern, feelings go astray and pleasure spots feel like home; when middle age reaches this stage, the heart still longs for a flower in dreams.",
+   "ham_y": "Take care to look after your family in middle age.",
+   "viec": "Set one shared family goal for this year and work on it together."
+  },
+  {
+   "ten": "Canopy pattern in the spouse palace",
+   "y": "The book says: when a canopy pattern faces toward the spouse palace, the person gains wealth through the wife and later follows a second wife; all this comes from the Five Phases and the shape of the hand, and later a son is born.",
+   "ham_y": "Nurture your bond and keep household money matters clear.",
+   "viec": "Set up a shared fund together and keep a record of large expenses."
+  },
+  {
+   "ten": "Single-layer pattern",
+   "y": "The book says: when the spouse palace has only one layer of lines, there is little support from spouse, children, or siblings; with two lines and four strokes, the descendants do well later on.",
+   "ham_y": "Take the first step in nurturing family relationships.",
+   "viec": "Call your siblings and close relatives once a month to check in."
+  },
+  {
+   "ten": "Leading-heart pattern",
+   "y": "The book says: when the heaven line branches and turns toward the middle finger, it is called the leading-heart pattern, a happy sign; if a line also cuts between two fingers, it clashes with the father in childhood, leaving no one to lean on. The book advises paying more attention to the father's health and caring for it.",
+   "ham_y": "Make time for your father and ask after his health.",
+   "viec": "If your father is well, take him for a checkup this year."
+  },
+  {
+   "ten": "Pattern about the mother",
+   "y": "The book says: a breaking line in the Great Yin area is linked to the birth mother; if the child is adopted into another family it is milder, but living with the birth mother it cannot be avoided. The book advises paying more attention to the mother's health and caring for it.",
+   "ham_y": "Stay close to your mother and look after her more.",
+   "viec": "Take your mother for regular checkups and call her often."
+  },
+  {
+   "ten": "Following-along pattern",
+   "y": "The book says: this pattern is called following along; losing the father's support early without feeling sorrow, then following the mother when she remarries and taking another man as foster father. The book advises paying more attention to the father's health and caring for it.",
+   "ham_y": "Value and stay in touch with the people who raised you.",
+   "viec": "Send a thank-you or pay a visit to someone who once cared for you."
+  },
+  {
+   "ten": "Grasping-heart pattern",
+   "y": "The book says: when the heaven line scatters, the person is greedy, likes small gains, plans shallowly, is hard to read face to face, and tends to cheat in other people's affairs.",
+   "ham_y": "Pay attention to keeping your word, especially in money matters with others.",
+   "viec": "For every money agreement, write it down clearly and do exactly what you promised."
+  },
+  {
+   "ten": "Moon-corner pattern",
+   "y": "The book says: a yin line in the moon corner growing from the Dui mount means often receiving money from women all life; even good things need restraint, so you don't get caught in lawsuits over romance.",
+   "ham_y": "The book advises keeping relationships within limits to stay clear of legal disputes.",
+   "viec": "In money matters with someone of the opposite sex, put everything in writing."
+  },
+  {
+   "ten": "Crisscross pattern",
+   "y": "The book says: crisscross lines in the hand are called the ruin mark, scattering family wealth, harming relatives, always lacking wherever one goes; one must also guard against danger. The book advises care when traveling and when doing dangerous work.",
+   "ham_y": "Take care to hold on to money, keep peace with relatives, and be careful in dangerous places.",
+   "viec": "Build an emergency fund and avoid unnecessary risks."
+  },
+  {
+   "ten": "Tangled-crossing pattern",
+   "y": "The book says: when the harsh lines scatter and cross each other, there are many ups and downs and setbacks; only after getting through the troubles of early and middle life without harm does real satisfaction come.",
+   "ham_y": "Keep a backup plan ready for big undertakings.",
+   "viec": "For every big plan, write down a plan B in advance."
+  },
+  {
+   "ten": "Pattern encroaching on spouse and children",
+   "y": "The book says: when the three-harm pattern encroaches on the spouse-and-children palace, harm later comes to wife and children, leaving only tears. The book advises paying more attention to the health of wife and children and caring for it; if the clash is seen, it eases later and one need not sleep alone in middle age.",
+   "ham_y": "Nurture your family and look after your loved ones' health.",
+   "viec": "Spend one evening a week with the whole family, and take loved ones for regular checkups."
+  },
+  {
+   "ten": "Vermilion-bird pattern",
+   "y": "The book says: when the vermilion-bird pattern grows toward the center of the palm, the person is often caught up in legal disputes all life; with a righteousness pattern alongside it is milder, and worst of all is when both ends of the line open like a mouth.",
+   "ham_y": "Pay attention to what you say and to your paperwork; for disputes, consult a lawyer.",
+   "viec": "Read everything carefully before you sign, keep copies, and avoid arguing online."
+  },
+  {
+   "ten": "Wine-and-feast pattern",
+   "y": "Lines running across from the Kun mount to the Xun mount, like three swallows flying at a slant. The book reads it as someone often invited to meals who makes friends with people of standing."
+  }
+ ],
+ "do_hinh": {
+  "ten": "Eight palaces of the palm",
+  "sach": "Liu Zhuang Shen Xiang",
+  "ban_khac": "woodblock edition, Qing dynasty",
+  "nguon_hien_thi": "Liu Zhuang Shen Xiang, woodblock edition, Qing dynasty",
+  "mo_ta": "The figure divides the palm into eight palaces by the eight trigrams (Qian, Kan, Gen, Zhen, Xun, Li, Kun, Dui), each tied to an area of life: father, family legacy, siblings, home, career, mother, marriage. The hand is drawn palm up, with the thumb on the left side of the figure.",
+  "nhom": [
+   {
+    "ten": "Eight palaces"
+   },
+   {
+    "ten": "Other positions"
+   },
+   {
+    "ten": "Fingers"
+   }
+  ],
+  "cau_khung": "These are records from old times, to read for reference, not a personal prediction for you.",
+  "diem": [
+   {
+    "ten": "Mount below the middle finger (Li palace)",
+    "y": "Li palace. Shen Xiang Quan Bian links this area to career and standing: work and reputation. The woodblock adds the characters 功名 (career and fame).",
+    "sach_ghi": {
+     "y": "A high Li mount: the book reads it as someone in public work who gains more reward and higher rank.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Mount below the little finger (Kun palace)",
+    "y": "Kun palace. Shen Xiang Quan Bian links this area to fortune and wellbeing, and to parents. The woodblock marks it 母 (mother).",
+    "sach_ghi": {
+     "y": "Kun corresponds to fortune and wellbeing, and to parents.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Edge of the hand on the little-finger side (Dui palace)",
+    "y": "Dui palace. Shen Xiang Quan Bian links this area to household helpers, subordinates, and children. The woodblock marks 妻妾 (wives) above it; the two sources arrange it differently.",
+    "sach_ghi": {
+     "y": "A thick, smooth, raised Dui mount: the book reads it as a calm, gentle temperament.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Below the Dui palace (spouse and children)",
+    "y": "The woodblock marks 妻子 (spouse and children) in the lower part of the Dui palace."
+   },
+   {
+    "ten": "Lower corner of the hand's edge (Qian palace)",
+    "y": "Qian palace. Shen Xiang Quan Bian and the woodblock both link this area to the father (父).",
+    "sach_ghi": {
+     "y": "A thick, full Qian area: the book reads it as children and grandchildren who do well.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Beside the Qian palace (eldest child)",
+    "y": "The woodblock marks 長子 (eldest son), placed right next to the Qian palace."
+   },
+   {
+    "ten": "Center of the palm's base (Kan palace)",
+    "y": "Kan palace. Shen Xiang Quan Bian calls this area the root and foundation of a person. The woodblock marks 祖業 (family legacy) below it.",
+    "sach_ghi": {
+     "y": "A thick, full Kan mount with a line running straight up: the book reads it as someone respected by those above.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Base of the thumb (root and foundation)",
+    "y": "The base of the thumb, where the Gen palace lies. The woodblock marks 根基 (root and foundation) here; Shen Xiang Quan Bian links Gen to home and land, and places the root and foundation in the Kan palace.",
+    "sach_ghi": {
+     "y": "Gen corresponds to home, land, and ancestral graves.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Base of the thumb (siblings)",
+    "y": "The woodblock marks 兄弟 (siblings), placed next to the root and foundation."
+   },
+   {
+    "ten": "Near the base of the palm (Confucius eye)",
+    "y": "The woodblock marks 孔子眼 (Confucius eye), the name of an eye-shaped pattern; palm-reading books read it as a sign of a bright, studious mind."
+   },
+   {
+    "ten": "Middle of the hand's edge on the thumb side (Zhen palace)",
+    "y": "Zhen palace. Shen Xiang Quan Bian links this area to marriage and to making one's way in life.",
+    "sach_ghi": {
+     "y": "A high, rosy Zhen mount: the book reads it as everything going smoothly.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Below the Zhen palace (money)",
+    "y": "The woodblock marks 財帛 (money and goods), placed below the Zhen palace."
+   },
+   {
+    "ten": "Base of the index finger, near the thumb (Xun palace)",
+    "y": "Xun palace. Shen Xiang Quan Bian links this area to money and to luck in travel.",
+    "sach_ghi": {
+     "y": "A high Xun mount: the book reads it as someone of good character with opportunities to travel and do business.",
+     "sach": "Shen Xiang Quan Bian · Root and Foundation"
+    }
+   },
+   {
+    "ten": "Below the ring finger (helpers)",
+    "y": "The woodblock marks 奴僕 (servants): helpers, coworkers, and people who report to you."
+   },
+   {
+    "ten": "Center of the palm (Bright Hall)",
+    "y": "The Bright Hall (center of the palm) is the hollow in the middle of the palm; Shen Xiang Quan Bian reads near-term matters here.",
+    "sach_ghi": {
+     "y": "Full on all four sides with a slight hollow in the middle: the book reads it as someone with wealth.",
+     "sach": "Shen Xiang Quan Bian · On the Hand"
+    }
+   },
+   {
+    "ten": "Topmost line (heaven line)",
+    "y": "The heaven line is the topmost line of the palm, running across just below the bases of the fingers.",
+    "sach_ghi": {
+     "y": "The upper line corresponds to heaven; the book reads this line as speaking of those above you and of your father.",
+     "sach": "Shen Xiang Quan Bian · On Palm Lines"
+    }
+   },
+   {
+    "ten": "Index finger (host)",
+    "y": "The woodblock marks 主 (host) on the index finger and 賓 (guest) on the ring finger. Shen Xiang Quan Bian also treats the ring finger as a guest but takes the middle finger as the host; the two sources differ on the host finger.",
+    "sach_ghi": {
+     "y": "The book says the middle finger is the host and the other fingers are guests; host and guests in good proportion is a fine sign.",
+     "sach": "Shen Xiang Quan Bian · Reading Fingers and Palm"
+    }
+   },
+   {
+    "ten": "Ring finger (guest)",
+    "y": "The woodblock marks the character 賓 (guest): the guest finger in relation to the host finger."
+   }
+  ]
+ },
+ "do_tay": {
+  "_ghi_chu": "CT-2: the hand is measured from 21 landmarks (MediaPipe Hand order) that the USER's device finds on their own photo; the photo never leaves the device. Unit = palm length (wrist 0 to middle-finger base 9). Fingers are measured along the jointed path from finger base to fingertip (thumb from wrist joint 1). Thresholds are ASSUMPTIONS based on common anthropometry (adult metacarpals and phalanges) converted to landmark geometry: landmarks sit at joint centers, not at skin creases, so ratios differ from crease-based anthropometric measures; a synthetic hand sample (middle finger / palm about 0.99, width / length about 0.70, index / ring about 0.92) falls mid-range in the 'medium' band. Not yet calibrated on real photos.",
+  "loi": {
+   "khong_du_diem": "We couldn't see the whole hand clearly. Please retake the photo: spread your whole hand, include the wrist, and use good light.",
+   "mu_ban_tay": "This photo looks like the back of a hand, or not your {tay} hand. Please photograph the palm of your {tay} hand facing the camera.",
+   "tay_nam": "Your fingers are bent. Straighten them, spread them a little, and take the photo again.",
+   "nghieng_qua": "Your hand is tilted relative to the camera. Hold your palm parallel to the screen and take the photo again."
+  },
+  "ten_tay": {
+   "trai": "left",
+   "phai": "right"
+  },
+  "nhan": {
+   "ngon_dai": {
+    "ten": "Long fingers for the palm",
+    "y": "The middle finger is clearly long compared with the palm, relative to the usual proportion."
+   },
+   "ngon_vua": {
+    "ten": "Medium-length fingers for the palm",
+    "y": "The middle finger and the palm are in the usual proportion."
+   },
+   "ngon_ngan": {
+    "ten": "Short fingers for the palm",
+    "y": "The middle finger is short compared with the palm, relative to the usual proportion."
+   },
+   "long_dai": {
+    "ten": "Long, slender palm",
+    "y": "The palm is narrow for its length."
+   },
+   "long_vua": {
+    "ten": "Balanced palm",
+    "y": "The palm's width and length are in the usual proportion."
+   },
+   "long_rong": {
+    "ten": "Broad, square palm",
+    "y": "The palm is wide for its length."
+   },
+   "tro_dai": {
+    "ten": "Index finger long compared with the ring finger",
+    "y": "The index finger is longer than usual compared with the ring finger."
+   },
+   "tro_ap_ut_vua": {
+    "ten": "Index and ring fingers about even",
+    "y": "The index finger and ring finger are in the usual proportion."
+   },
+   "ap_ut_dai": {
+    "ten": "Ring finger long compared with the index finger",
+    "y": "The ring finger is longer than usual compared with the index finger."
+   }
+  }
+ },
+ "sach_do_tay": {
+  "_ghi_chu": "CT-2: measured labels map to sentences from Shen Xiang Quan Bian vol. 10 («論手», «相指掌», «相手»). SX-C template. The 'medium' labels on the finger axis and the palm axis do not trigger any sentence. Not included: 指短突者愚賤 (pure criticism), 少年難養 (predicts childhood health, already past), 短厚者性鄙好取 (needs thickness, which the device does not measure).",
+  "ngon_dai": [
+   {
+    "y": "Slender, long fingers: the book reads this as someone bright and quick to understand."
+   },
+   {
+    "y": "The book likens the palm to a tiger and the fingers to a dragon; fingers long compared with the palm (the dragon outreaching the tiger) is a favorable arrangement."
+   }
+  ],
+  "ngon_ngan": [
+   {
+    "y": "The book says: a long palm with short fingers quietly makes others dislike you without your noticing.",
+    "ham_y": "Pay attention to how you speak and how you ask others for help.",
+    "viec": "Before asking someone for help, explain clearly why you need it, and thank them when it's done."
+   }
+  ],
+  "long_dai": [
+   {
+    "y": "A long, thick palm: the book reads it as a sign of distinction. The device can measure length; check the thickness yourself."
+   }
+  ],
+  "long_rong": [
+   {
+    "y": "A square, soft palm: the book reads it as someone with good fortune. The device can measure squareness; feel the softness yourself."
+   }
+  ],
+  "tro_dai": [
+   {
+    "y": "A long second finger (the index finger): the book reads it as someone who stays close to people of standing all their life and easily finds support."
+   }
+  ],
+  "tro_ap_ut_vua": [
+   {
+    "y": "The book says the middle finger is the host and the other four are guests; host and guests in good proportion is a fine sign."
+   }
+  ],
+  "ap_ut_dai": [
+   {
+    "y": "The book says: a long fourth finger marks someone petty, not very generous, with little patience for hassle.",
+    "ham_y": "Pay attention to keeping a patient pace with work that takes a long time.",
+    "viec": "Break long tasks into small stages and set a weekly checkpoint instead of cramming and then dropping them."
+   }
+  ]
+ },
+ "cung_tay": {
+  "_ghi_chu": "CT-2: the eight palaces plus the Bright Hall are projected onto the user's photo using landmark weights (`trong_so`, summing to 1). Each palace's role (`vai`) and the option-based sentences come from the section «根基所屬» in vol. 10, a poem specifically about the palm that covers both directions. Sentences from the Jade Palm Record (玉掌記) are not used: in this edition each palace sentence carries a small note placing the palace on the FACE (乾〔右頤下〕, 坎〔唇下〕…). The Bright Hall adds a sentence from «論手».",
+  "ly": {
+   "ten": "Mount below the middle finger (Li palace)",
+   "y": "The area the book reads for career and standing: work and reputation.",
+   "vai": {
+    "y": "Li corresponds to career and standing (work and reputation); it sits in the Wu direction and belongs to Fire."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "A high Li mount: the book reads it as someone in public work who gains more reward and higher rank."
+     }
+    ],
+    "trung": [
+     {
+      "y": "The book says: when the Li mount is broken or hollow, honor and success do not last.",
+      "ham_y": "Pay attention to making your work results last rather than chasing short-lived fame.",
+      "viec": "Each quarter, write down what you accomplished and one skill to learn next."
+     }
+    ],
+    "van_cat": [
+     {
+      "y": "The book says: when the Li mount is broken or hollow, honor and success do not last.",
+      "ham_y": "Pay attention to making your work results last rather than chasing short-lived fame.",
+      "viec": "Each quarter, write down what you accomplished and one skill to learn next."
+     }
+    ]
+   }
+  },
+  "khon": {
+   "ten": "Mount below the ring and little fingers (Kun palace)",
+   "y": "The area the book reads for fortune and wellbeing, and for parents.",
+   "vai": {
+    "y": "Kun corresponds to fortune and wellbeing and to parents; it sits in the Wei-Shen direction and belongs to Earth."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "van_cat": [
+     {
+      "y": "The old book mentions: tangled lines on the Kun mount point to harm coming to sons, worry for the mother, and separation. Its implication, per old records: pay more attention to the health of your mother and children and care for it.",
+      "ham_y": "What the old writers wanted to say: look after your mother's health and your children's.",
+      "viec": "Take your mother for regular checkups, and spend time talking with your children every day."
+     }
+    ]
+   }
+  },
+  "doai": {
+   "ten": "Edge of the hand on the little-finger side (Dui palace)",
+   "y": "The area the book reads for household helpers, subordinates, and children.",
+   "vai": {
+    "y": "Dui corresponds to household helpers, subordinates, and children; it sits in the You direction and belongs to Metal."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "A thick, smooth, raised Dui mount: the book reads it as a calm, gentle temperament."
+     }
+    ],
+    "trung": [
+     {
+      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. Its implication, per old records: pay more attention to the health of your children and the people who work with you, and care for children closely while they are small.",
+      "ham_y": "What the old writers wanted to say: look after the health and safety of your children and the people who work with you.",
+      "viec": "Take your children for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
+     }
+    ],
+    "van_cat": [
+     {
+      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. Its implication, per old records: pay more attention to the health of your children and the people who work with you, and care for children closely while they are small.",
+      "ham_y": "What the old writers wanted to say: look after the health and safety of your children and the people who work with you.",
+      "viec": "Take your children for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
+     }
+    ]
+   }
+  },
+  "can": {
+   "ten": "Lower corner of the hand's edge on the little-finger side (Qian palace)",
+   "y": "The area the book reads for the father and for descendants.",
+   "vai": {
+    "y": "Qian is the gate of heaven and corresponds to the father; it sits in the Xu-Hai direction and belongs to Metal."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "To learn about children and grandchildren, look at the Qian area; when it is thick and full, the book reads it as descendants who do well."
+     }
+    ]
+   }
+  },
+  "kham": {
+   "ten": "Center of the palm's base (Kan palace)",
+   "y": "The area the book reads for the root and foundation of a person.",
+   "vai": {
+    "y": "Kan is the gate of the sea and corresponds to a person's root and foundation; it sits in the Zi-Chou direction and belongs to Water."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "A thick, full Kan mount with a line running straight up: the book reads it as a sign of distinction, someone respected by those above."
+     }
+    ],
+    "trung": [
+     {
+      "y": "The old book mentions: a hollow Kan mount with scattered crossing lines points to rough times and mishaps on the water. Its implication, per old records: take care when traveling and when doing dangerous work, especially near water.",
+      "ham_y": "Pay attention to safety on and near water, and keep your finances steady in case of upheaval.",
+      "viec": "Wear a life jacket on boats and when swimming; set aside an emergency fund that covers three months of living costs."
+     }
+    ],
+    "van_cat": [
+     {
+      "y": "The old book mentions: a hollow Kan mount with scattered crossing lines points to rough times and mishaps on the water. Its implication, per old records: take care when traveling and when doing dangerous work, especially near water.",
+      "ham_y": "Pay attention to safety on and near water, and keep your finances steady in case of upheaval.",
+      "viec": "Wear a life jacket on boats and when swimming; set aside an emergency fund that covers three months of living costs."
+     }
+    ]
+   }
+  },
+  "can_co": {
+   "ten": "Base of the thumb (Gen palace)",
+   "y": "The area the book reads for home, land, and ancestral graves.",
+   "vai": {
+    "y": "Gen corresponds to home, land, and ancestral graves; it sits in the Chou-Yin direction and belongs to Earth."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "van_cat": [
+     {
+      "y": "The book says: a checkerboard pattern on the Gen mount means sorrow in many directions even when nothing is actually wrong.",
+      "ham_y": "Pay attention to the times you worry more than you need to.",
+      "viec": "When worry comes, write down three things you can do today, then do the first one."
+     },
+     {
+      "y": "The book says: lines like flying needles on the Gen mount mean few siblings; even with many, they end up living apart in different places.",
+      "ham_y": "What the old writers wanted to say: ties between siblings need to be kept in touch.",
+      "viec": "Schedule a call or a visit with your siblings once a month."
+     }
+    ]
+   }
+  },
+  "chan": {
+   "ten": "Middle of the hand's edge on the thumb side (Zhen palace)",
+   "y": "The area the book reads for marriage and making one's way in life.",
+   "vai": {
+    "y": "Zhen corresponds to marriage and making one's way in life; it sits in the Mao direction and belongs to Wood."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Crossed by lines or marked"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "A high, rosy Zhen mount: the book reads it as everything going smoothly."
+     }
+    ],
+    "trung": [
+     {
+      "y": "The old book mentions: a low, hollow Zhen mount clashes with the wife. Its implication, per old records: pay more attention to the wife's health and care for it.",
+      "ham_y": "What the old writers wanted to say: look after your partner's health and feelings.",
+      "viec": "Each week, set aside an evening just for the two of you and ask about each other's week."
+     }
+    ]
+   }
+  },
+  "ton": {
+   "ten": "Base of the index finger, near the thumb (Xun palace)",
+   "y": "The area the book reads for money and luck in travel.",
+   "vai": {
+    "y": "Xun corresponds to money and luck in travel; it sits in the Chen-Si direction and belongs to Wood."
+   },
+   "lua_chon": [
+    {
+     "ten": "Mount raised and full"
+    },
+    {
+     "ten": "Hollow, flat"
+    },
+    {
+     "ten": "Tangled or broken lines"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "day": [
+     {
+      "y": "A high Xun mount: the book reads it as someone of good character with opportunities to travel and do business."
+     }
+    ],
+    "trung": [
+     {
+      "y": "The book says: a low, hollow Xun mount with broken lines means that even with wealth and status, life is turned upside down, unsteady, and hard to keep calm in.",
+      "ham_y": "Pay attention to keeping steady when money goes up and down.",
+      "viec": "Before any large expense, sleep on it before deciding."
+     }
+    ],
+    "van_cat": [
+     {
+      "y": "The book says: a low, hollow Xun mount with broken lines means that even with wealth and status, life is turned upside down, unsteady, and hard to keep calm in.",
+      "ham_y": "Pay attention to keeping steady when money goes up and down.",
+      "viec": "Before any large expense, sleep on it before deciding."
+     }
+    ]
+   }
+  },
+  "minh_duong": {
+   "ten": "Center of the palm (Bright Hall)",
+   "y": "The hollow in the middle of the palm; the book reads near-term matters and money here.",
+   "vai": {
+    "y": "The center of the palm is the Bright Hall, the palace of the central Yellow; the book reads near-term matters here."
+   },
+   "lua_chon": [
+    {
+     "ten": "Full on all four sides, slightly hollow in the middle"
+    },
+    {
+     "ten": "Thin on all four sides, flat in the middle"
+    },
+    {
+     "ten": "A square-cornered mark like a seal"
+    },
+    {
+     "ten": "Ordinary"
+    }
+   ],
+   "sach": {
+    "trung": [
+     {
+      "y": "Full on all four sides with a slight hollow in the middle: the book reads it as someone with wealth."
+     }
+    ],
+    "phang": [
+     {
+      "y": "The book says: thin flesh on all four sides of the palm with a flat center means poverty.",
+      "ham_y": "Pay attention to holding on to money: spend according to a plan.",
+      "viec": "Each month, move part of your income into a savings account as soon as you get paid."
+     }
+    ],
+    "an": [
+     {
+      "y": "A square-cornered mark like a seal in the Bright Hall: the book reads it as a sign of distinction."
+     }
+    ]
+   }
+  }
+ },
+ "duong_chi": {
+  "_ghi_chu": "The three major lines plus the pattern shapes, which the user looks at and chooses themselves; taken from «論掌紋» and «許負相手篇» (Shen Xiang Quan Bian vol. 10). The device does NOT trace lines on the photo (docs/CHI-TAY-ANH.md section 1).",
+  "gioi_thieu": "The book calls the three major lines in the palm heaven (the top line, below the finger bases), human (the middle line), and earth (the line curving around the thumb mount). It ties the top line to those above you and your father, the middle line to wealth and intelligence, and the bottom line to your mother and stamina. Look at your hand and pick what matches best.",
+  "cau": {
+   "ba_duong": {
+    "ten": "What do the three major lines look like?",
+    "lua_chon": [
+     {
+      "ten": "Clear, unbroken, not crossed"
+     },
+     {
+      "ten": "Broken in places or crossed by other lines"
+     }
+    ],
+    "sach": {
+     "lien": [
+      {
+       "y": "Three major lines that are clean, bright, and not broken by any other line: the book reads it as a sign of good fortune."
+      }
+     ],
+     "dut": [
+      {
+       "y": "The book says: however fine the lines, if they have long been broken, it is a sign of shortfall, and work does not get finished.",
+       "ham_y": "Pay attention to seeing things through: split big tasks into small steps and follow each one to the end.",
+       "viec": "Pick one unfinished task, write down the three remaining steps, and do the first one this week."
+      }
+     ]
+    }
+   },
+   "do_sau": {
+    "ten": "Are the lines deep or shallow?",
+    "lua_chon": [
+     {
+      "ten": "Fine and deep, clearly drawn"
+     },
+     {
+      "ten": "Coarse and shallow, faint"
+     }
+    ],
+    "sach": {
+     "sau": [
+      {
+       "y": "Fine, deep lines: the book reads them as favorable."
+      }
+     ],
+     "nong": [
+      {
+       "y": "The book says: coarse, shallow lines are a humble sign, and such a person is easily taken lightly.",
+       "ham_y": "Pay attention to building steady work habits. Your lines don't change, but your habits can.",
+       "viec": "Keep one small daily habit (read 10 pages, walk 20 minutes) for 30 days."
+      }
+     ]
+    }
+   },
+   "duong_doc": {
+    "ten": "Is there a vertical line running up to a finger?",
+    "lua_chon": [
+     {
+      "ten": "A straight line running up to one finger"
+     },
+     {
+      "ten": "Small lines spreading into the gaps between fingers"
+     },
+     {
+      "ten": "None that I can see"
+     }
+    ],
+    "sach": {
+     "thang_len": [
+      {
+       "y": "A vertical line running straight up to a finger: the book reads it as someone whose plans all succeed."
+      }
+     ],
+     "tan_ke_ngon": [
+      {
+       "y": "The book says: tangled lines spreading into the gaps between fingers mean everything gets scattered.",
+       "ham_y": "Pay attention to putting your energy into fewer things, and finish one before starting another.",
+       "viec": "List everything you're juggling and pick the two most important for this month."
+      }
+     ]
+    }
+   },
+   "van_nho": {
+    "ten": "What do the small lines across your palm look like?",
+    "lua_chon": [
+     {
+      "ten": "Fine and tangled like silk threads"
+     },
+     {
+      "ten": "Speckled like scattered bran"
+     },
+     {
+      "ten": "Crisscrossed like chop marks"
+     },
+     {
+      "ten": "Few small lines"
+     }
+    ],
+    "sach": {
+     "to": [
+      {
+       "y": "Fine lines tangled like silk: the book reads it as someone clever and pleasant-looking."
+      }
+     ],
+     "cam": [
+      {
+       "y": "Speckled lines like scattered bran: the book reads it as someone cheerful all their life."
+      }
+     ],
+     "bam": [
+      {
+       "y": "The Xu Fu section on hand reading praises crisscrossed lines like chop marks as a sign of good fortune and few mishaps."
+      },
+      {
+       "y": "The book says: tangled lines like chop marks mean a life of poverty and hardship.",
+       "ham_y": "Pay attention to keeping your finances steady: the two sections of the book contradict each other, and what you can control is how you spend.",
+       "viec": "Track your spending for 30 days and cut one unnecessary expense."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

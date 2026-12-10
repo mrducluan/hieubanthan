@@ -124,7 +124,7 @@ export function PhongThuy() {
                   ? ` · ${nhom(mq.nhom)}` + t("mq.truoc_moc", { nam: String(mq.nam_tinh), moc: TEN_MOC(mocNam) })
                   : t("mq.sau", { nhom: nhom(mq.nhom), nam: String(mq.nam_tinh), moc: TEN_MOC(mocNam) })}</p>
               <LaBan quai={mq.quai} nhom={mq.nhom} bang={mq.bang_huong} huongCat={mq.huong_cat} />
-              {!en && <KyMonHuongHop huongCat={mq.huong_cat} />}
+              <KyMonHuongHop huongCat={mq.huong_cat} />
               <ChanQr nhan={t("mq.qr")} />
               {mq.co_canh_bao.map((c) => <p key={c.loai} className="mt-3 text-xs text-moon">{c.chi_tiet}</p>)}
             </div>
@@ -166,7 +166,7 @@ export function PhongThuy() {
       <div className="mx-auto mt-8 max-w-3xl scroll-mt-24" id="huyen-khong"><HuyenKhong /></div>
       <div id="nha-het" aria-hidden />
       {/* EN-ALL: bản Anh chưa có lối đi chéo mảng → bỏ khối CTA, giữ mốc đọc xong + góp ý (như Bát tự, Tử vi). */}
-      {mq && <div className="mx-auto max-w-3xl"><CuoiBaiDoc moDun="phongthuy" cauHoi={t("cuoi.cau_hoi")} maYDinh="nha_cua" khongCta={en} /></div>}
+      {mq && <div className="mx-auto max-w-3xl"><CuoiBaiDoc moDun="phongthuy" cauHoi={t("cuoi.cau_hoi")} maYDinh="nha_cua" /></div>}
 
       <section aria-label={t("aria.hoi")} id="hoi-phong-thuy" className="mt-10 scroll-mt-24">
         <h2 className="mb-4 text-2xl sm:text-3xl">{c("hoi.tieu_de") || t("hoi.tieu_de")}</h2>

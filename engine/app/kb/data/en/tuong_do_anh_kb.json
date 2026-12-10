@@ -57,5 +57,109 @@
    "bo_tro_pha": "The two readings complement each other: the Classical Five Shapes show a blended form, while Lillian Bridges' measurement-based grouping highlights {ten}.",
    "bo_tro": "The two readings complement each other: the Classical Five Shapes lean toward {ten_dong}, while Lillian Bridges' measurement-based grouping highlights {ten} — each adds nuance."
   }
+ },
+ "chi_tay": {
+  "go_cung": {
+   "moc_tinh": [
+    "",
+    "Below the index finger"
+   ],
+   "tho_tinh": [
+    "",
+    "Below the middle finger"
+   ],
+   "thai_duong": [
+    "",
+    "Below the ring finger"
+   ],
+   "thuy_tinh": [
+    "",
+    "Below the little finger"
+   ],
+   "kim_tinh": [
+    "",
+    "Ball of the thumb"
+   ],
+   "hoa_tinh": [
+    "",
+    "Both edges and the center of the palm"
+   ],
+   "thai_am": [
+    "",
+    "Lower corner on the little-finger side"
+   ]
+  },
+  "hinh_hoc": {
+   "goc_ngon_cai": {
+    "mo_rong": {
+     "ten": "Wide thumb angle (~{so}°)",
+     "y": "Following Cheiro/Benham, a thumb that opens wide suggests an open, independent nature, ready to take the lead and generous in giving.",
+     "luu_y": "Take care to keep a plan so your energy does not scatter when enthusiasm runs high (note: the measured angle also depends on how far you spread your hand in the photo)."
+    },
+    "khep_than_trong": {
+     "ten": "Narrow thumb angle (~{so}°)",
+     "y": "A thumb held close to the palm suggests discretion and caution, respect for principles, and careful thought before committing.",
+     "luu_y": "Take care to let yourself try a new option a step sooner now and then (note: if you held your thumb in when taking the photo, retake it with your hand relaxed)."
+    },
+    "can_bang": {
+     "ten": "Balanced thumb angle (~{so}°)",
+     "y": "A thumb opening in the middle range: you keep a sense of measure between acting on your own and practical caution.",
+     "luu_y": "The measured angle partly depends on how you spread your hand in the photo — read it together with finger length and palm shape."
+    }
+   },
+   "dot_ngon_giua": {
+    "can_bang": {
+     "ten": "Three phalanges of the middle finger in balance",
+     "y": "In Benham's three worlds, three equal phalanges show a balanced rhythm between intuition (top phalanx), logical organization (middle phalanx) and everyday practicality (base phalanx)."
+    },
+    "dot_goc_troi": {
+     "ten": "Base phalanx of the middle finger stands out ({so}%)",
+     "y": "A dominant base phalanx leans toward steady follow-through, a liking for concrete results, and value placed on material stability and practical life."
+    },
+    "dot_giua_troi": {
+     "ten": "Middle phalanx of the middle finger stands out ({so}%)",
+     "y": "A dominant middle phalanx leans toward systematic thinking, organizing, setting up processes and methodical practical analysis."
+    },
+    "dot_dau_troi": {
+     "ten": "Top phalanx of the middle finger stands out ({so}%)",
+     "y": "A dominant top phalanx leans toward intuition, ideas, imagination and sensitivity to scholarly or artistic values."
+    },
+    "luu_y": "The ratio of the three phalanges is measured from joints 9–10–11–12 on a flat photo; if the finger curves slightly toward the camera, the top phalanx may look shorter than it is."
+   },
+   "do_khum_long_3d": {
+    "minh_duong_trung": {
+     "ten": "Palm slightly hollow in 3D ({so})",
+     "y": "The 3D depth shows the center of the palm (the Ming Tang) is slightly hollow — Eastern books liken this to a place where energy gathers, helping you keep reserves and build up over time if the palm is soft and warm.",
+     "luu_y": "Note: 3D hollowness changes with whether your hand was tense or relaxed in the photo."
+    },
+    "minh_duong_phang": {
+     "ten": "Palm open and flat in 3D ({so})",
+     "y": "An open, flat palm suggests a straightforward style, someone who shows energy outwardly and likes to handle things head-on.",
+     "luu_y": "Take care to also touch your real palm to feel the springiness of the skin and flesh at its center."
+    }
+   }
+  },
+  "truong_phai": [
+   "",
+   "",
+   "",
+   "Rosa Baughan / Four Elements system (Earth · Air · Fire · Water — editorial grouping)"
+  ],
+  "tong_hop": {
+   "dong": "Eastern hand reading (Shen Xiang Quan Bian) notes these standout features: {ds}.",
+   "tay_nhom": "Western palmistry places your proportions closest to the {ten} group.",
+   "tay_to_hop": "Cheiro/Benham proportion combination: {ten}.",
+   "can_doi": "Your hand proportions fall within the balanced range in both the Eastern system (Shen Xiang Quan Bian) and the Western one (Cheiro · Benham).",
+   "ghi_chu": "The proportions of your palm and fingers and the positions of the 8 palaces are measured directly from 21 landmarks in your photo. The Four Elements grouping (Earth/Air/Fire/Water) uses thresholds set by our editors, for reference only; ",
+   "ghi_chu_cv": "the three-line signals (Heart, Head and Life lines) the computer detects in the photo are only estimates — tap \"Doesn't match\" if a drawn line is off from your real hand, and check the three lines yourself in the Self-check section.",
+   "ghi_chu_khong_cv": "the lines, the fullness of the mounts and skin color need you to look at your real hand as well."
+  },
+  "so_sanh": {
+   "chuyen_dich": "Your left hand (Innate, Prior Heaven) leans toward {ten_t}, while your right hand (Acquired, Later Heaven) leans toward {ten_p}. This shift suggests you have actively trained or adjusted how you act to fit your present surroundings.",
+   "can_xung": "Your two hands have very matched proportions and both belong to the {ten} group. Your natural temperament (Innate, Prior Heaven) and the way you act now (Acquired, Later Heaven) are fairly consistent.",
+   "lech_nhe": "Both hands belong to the {ten} group, with slight differences in palm and finger proportions — a natural adjustment between the base you were born with and your daily habits.",
+   "nhom_mac_dinh": "balanced",
+   "luu_y": "Differences between the two hands measured in photos also depend on camera angle and how far the fingers are spread; photograph both hands in the same pose and the same light. If it looks wrong, retake the photos or check by yourself."
+  }
  }
 }

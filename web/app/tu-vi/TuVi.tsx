@@ -214,7 +214,7 @@ export function TuVi() {
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
-  const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}>{!en && <NutXuongForm moDun="tuvi" />}</DauMang>;
+  const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
@@ -299,7 +299,7 @@ export function TuVi() {
                 <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="scroll-mt-24 pt-2">
                   <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
                   {/* Mốc "đọc xong" + góp ý ở ngay cuối bài luận (Gate 1), không phải cuối trang. */}
-                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
+                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} />
                 </section>
               )}
 

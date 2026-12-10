@@ -17,22 +17,26 @@ import { datCung, datTay, useChonChiTay, type Tay } from "@/lib/chi-tay-chon";
 import { usePhaiChiTay } from "@/lib/chi-tay-phai";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { cn } from "@/lib/utils";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { kemNgonNgu } from "@/lib/sao-client";
+import { chuChupTay, type ChuChupTay } from "@/lib/chu/chup-tay";
 import { TheDangBanTayFuzzy, type FuzzyTayBridge } from "@/components/nhan-tuong/TheFuzzyTuong";
 
 interface LuaChonCung { ma: string; ten: string }
 
 /** Màu + nét vẽ từng đường máy dò (CT-CV3). Ba đường chính nét gạch; đường phụ nét chấm, mảnh hơn. Không dùng màu đỏ. */
-const DUONG_VE: Record<MaDuong, { ten: string; mau: string; net: string; day: number }> = {
-  tam_dao: { ten: "Tâm Đạo", mau: "#f59e0b", net: "1.8 1.2", day: 0.8 },
-  tri_dao: { ten: "Trí Đạo", mau: "#38bdf8", net: "1.8 1.2", day: 0.8 },
-  sinh_dao: { ten: "Sinh Đạo", mau: "#34d399", net: "1.8 1.2", day: 0.8 },
-  dinh_menh: { ten: "Sự Nghiệp", mau: "#a78bfa", net: "1.8 1.2", day: 0.8 },
-  thai_duong: { ten: "Thái Dương", mau: "#fde047", net: "0.9 0.9", day: 0.65 },
-  thuy_tinh: { ten: "Thuỷ Tinh", mau: "#2dd4bf", net: "0.9 0.9", day: 0.65 },
-  hoa_tinh: { ten: "Hoả Tinh", mau: "#86efac", net: "0.9 0.9", day: 0.65 },
-  dai_venus: { ten: "Vòng Kim Tinh", mau: "#f9a8d4", net: "0.9 0.9", day: 0.65 },
-  hon_nhan: { ten: "Vạch tình cảm", mau: "#f0abfc", net: "0.9 0.9", day: 0.65 },
-  vong_co_tay: { ten: "Vòng cổ tay", mau: "#e5e7eb", net: "0.9 0.9", day: 0.65 },
+// Tên đường theo ngôn ngữ: `chuChupTay(en).duong`.
+const DUONG_VE: Record<MaDuong, { mau: string; net: string; day: number }> = {
+  tam_dao: { mau: "#f59e0b", net: "1.8 1.2", day: 0.8 },
+  tri_dao: { mau: "#38bdf8", net: "1.8 1.2", day: 0.8 },
+  sinh_dao: { mau: "#34d399", net: "1.8 1.2", day: 0.8 },
+  dinh_menh: { mau: "#a78bfa", net: "1.8 1.2", day: 0.8 },
+  thai_duong: { mau: "#fde047", net: "0.9 0.9", day: 0.65 },
+  thuy_tinh: { mau: "#2dd4bf", net: "0.9 0.9", day: 0.65 },
+  hoa_tinh: { mau: "#86efac", net: "0.9 0.9", day: 0.65 },
+  dai_venus: { mau: "#f9a8d4", net: "0.9 0.9", day: 0.65 },
+  hon_nhan: { mau: "#f0abfc", net: "0.9 0.9", day: 0.65 },
+  vong_co_tay: { mau: "#e5e7eb", net: "0.9 0.9", day: 0.65 },
 };
 
 export interface CungTay { ma: string; han: string; ten: string; ten_ngan?: string; vt: [number, number]; y: string; lua_chon: LuaChonCung[] }
@@ -125,28 +129,11 @@ const RONG_MOT_TAY: TrangThaiMotTay = {
   url: null, tyLe: null, diem: null, diem3d: null, tayMp: null, duongChi: null, duongPhanHoi: null, tim: null, kq: null, loi: null,
 };
 
-const TEN_DANG: Record<string, string> = { vuong: "Tay vuông", be: "Tay bè", triet: "Tay nhiều khớp", thon: "Tay thon dài" };
-const MO_TA_TAY: Record<Tay, { tieuDe: string; phuDe: string; tenNgan: string }> = {
-  trai: { tieuDe: "Tay Trái", phuDe: "Tiên Thiên · Bản tính gốc", tenNgan: "tay trái" },
-  phai: { tieuDe: "Tay Phải", phuDe: "Hậu Thiên · Hiện tại & hành động", tenNgan: "tay phải" },
-};
-
 const NOI: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
   [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]];
 
-const LOI_TIM: Record<string, string> = {
-  khong_thay: "Máy chưa thấy rõ bàn tay trong ảnh. Chụp lại: xoè tay, lòng bàn tay hướng vào máy, đủ sáng, nền trơn.",
-  nhieu_tay: "Ảnh có hơn một bàn tay. Chụp lại chỉ một tay bạn muốn xem.",
-  ngoai_khung: "Bàn tay chưa nằm trọn trong ảnh. Lùi máy ra một chút để thấy cả đầu các ngón và cổ tay.",
-  loi: "Máy này chưa chạy được bộ tự tìm điểm mốc bàn tay (trình duyệt cũ hoặc thiếu bộ nhớ).",
-};
-const LOI_ANH: Record<string, string> = {
-  khong_du_diem: "Chưa đủ điểm mốc để đo. Chụp lại cho thấy cả năm ngón và cổ tay.",
-  mu_ban_tay: "Ảnh có vẻ là mu bàn tay. Lật tay lại cho lòng bàn tay hướng vào máy rồi chụp lại.",
-  tay_nam: "Các ngón đang khép hoặc nắm lại. Xoè rộng các ngón rồi chụp lại.",
-  nghieng_qua: "Bàn tay nghiêng quá. Giữ lòng bàn tay song song với máy rồi chụp lại.",
-};
-const loiAnh = (k: KqDoTay) => k.loi_nhac || k.loi_chu || (k.loi && LOI_ANH[k.loi]) || k.loi || LOI_ANH.khong_du_diem!;
+const loiAnh = (k: KqDoTay, t: ChuChupTay) =>
+  k.loi_nhac || k.loi_chu || (k.loi && t.loi_anh[k.loi as keyof ChuChupTay["loi_anh"]]) || k.loi || t.loi_anh.khong_du_diem;
 const tenNgan = (c: CungTay) => c.ten_ngan ?? /\(([^)]+)\)\s*$/.exec(c.ten)?.[1] ?? c.ten;
 
 const CHO_MOC_THU = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_E2E === "1";
@@ -163,12 +150,12 @@ function mocThu(tyLe: number, tay: Tay): KetQuaTimTay | null {
   return { trang_thai: (["khong_thay", "nhieu_tay", "ngoai_khung", "loi"] as const).find((t) => t === h.trang_thai) ?? "loi" };
 }
 
-function HuongDan() {
+function HuongDan({ t }: { t: ChuChupTay }) {
   return (
     <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-huong-dan">
-      <p className="text-sm font-semibold text-fg">Chụp thế nào cho máy đo được?</p>
+      <p className="text-sm font-semibold text-fg">{t.hd_tieu_de}</p>
       <div className="mt-3 flex items-start gap-4">
-        <svg viewBox="0 0 120 140" className="w-24 shrink-0" role="img" aria-label="Hình minh hoạ: bàn tay xoè, lòng bàn tay hướng vào máy, cổ tay nằm trong khung">
+        <svg viewBox="0 0 120 140" className="w-24 shrink-0" role="img" aria-label={t.hd_hinh_aria}>
           <rect x="6" y="4" width="108" height="132" rx="12" className="fill-none stroke-gold/50" strokeWidth="1.5" strokeDasharray="5 4" />
           <g className="fill-surface stroke-gold" strokeWidth="1.6">
             <rect x="20" y="62" width="11" height="34" rx="5.5" transform="rotate(-40 31 92)" />
@@ -183,10 +170,10 @@ function HuongDan() {
           <circle cx="104" cy="16" r="6" className="fill-gold/70" />
         </svg>
         <ul className="space-y-1.5 text-xs leading-snug text-fg-muted">
-          <li className="flex gap-1.5"><Hand className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />Xoè tay, các ngón tách nhau.</li>
-          <li className="flex gap-1.5"><Check className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />Lòng bàn tay hướng thẳng vào máy.</li>
-          <li className="flex gap-1.5"><Sun className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />Đủ sáng, nền trơn, không loá đèn.</li>
-          <li className="flex gap-1.5"><Camera className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />Chụp được cả hai tay: Trái (Tiên Thiên) & Phải (Hậu Thiên).</li>
+          <li className="flex gap-1.5"><Hand className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />{t.hd_xoe}</li>
+          <li className="flex gap-1.5"><Check className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />{t.hd_long}</li>
+          <li className="flex gap-1.5"><Sun className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />{t.hd_sang}</li>
+          <li className="flex gap-1.5"><Camera className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />{t.hd_hai_tay}</li>
         </ul>
       </div>
     </div>
@@ -198,6 +185,10 @@ function diemPolyline(pts: [number, number][], tyLe: number): string {
 }
 
 export function ChupBanTay() {
+  const { ngonNgu } = useNgonNgu();
+  const en = ngonNgu === "en";
+  const chu = chuChupTay(en);
+  const d = useDuong();
   const hs = useHoSo();
   const chon = useChonChiTay();
   const tayActive: Tay = chon.tay ?? (hs?.gioi_tinh === "nu" ? "phai" : "trai");
@@ -273,7 +264,7 @@ export function ChupBanTay() {
 
     try {
       // Bước 1: Luôn đo từng bàn tay qua `/api/chi-tay/do-tay` để giữ trọn hợp đồng kiểm tra hợp lệ & vị trí cung
-      const rDo = await fetch("/api/chi-tay/do-tay", {
+      const rDo = await fetch("/api/chi-tay/do-tay", kemNgonNgu("/api/chi-tay/do-tay", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -283,10 +274,10 @@ export function ChupBanTay() {
           ...payloadMot(stTarget),
           ...(hs ? { ngay_sinh: ngaySinhIso(hs) } : {}),
         }),
-      });
+      }));
       const dDo = (await rDo.json().catch(() => ({}))) as KqDoTay & { error?: string };
       if (l !== luotApi.current) return;
-      if (!rDo.ok) throw new Error(dDo.error ?? "Máy chủ đang bận, bạn thử lại sau ít phút.");
+      if (!rDo.ok) throw new Error(dDo.error ?? chu.may_chu_ban);
 
       capNhatTay(targetTay, { kq: dDo, loi: null });
 
@@ -308,7 +299,7 @@ export function ChupBanTay() {
       }
 
       try {
-        const rHop = await fetch("/api/chi-tay/luan-giai-hai-tay", {
+        const rHop = await fetch("/api/chi-tay/luan-giai-hai-tay", kemNgonNgu("/api/chi-tay/luan-giai-hai-tay", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
@@ -317,7 +308,7 @@ export function ChupBanTay() {
             ...(coPhai && phaiHopLe ? { phai: payloadMot(phaiState) } : {}),
             ...(hs ? { ngay_sinh: ngaySinhIso(hs) } : {}),
           }),
-        });
+        }));
         if (l !== luotApi.current) return;
         if (rHop.ok) {
           const dHop = (await rHop.json()) as LuanGiaiHaiTayApi;
@@ -328,12 +319,12 @@ export function ChupBanTay() {
       }
     } catch (e) {
       if (l !== luotApi.current) return;
-      setLoiChung(e instanceof Error ? e.message : "Máy chủ đang bận, bạn thử lại sau ít phút.");
+      setLoiChung(e instanceof Error ? e.message : chu.may_chu_ban);
       ghi("chart_interacted", { mo_dun: "chitay", kind: "chup_tay_loi", ket_qua: "may_chu" });
     } finally {
       if (l === luotApi.current) setDangDo(false);
     }
-  }, [capNhatTay, hs, phai]);
+  }, [capNhatTay, hs, phai, chu]);
 
   const doiBenTay = useCallback((tu: Tay) => {
     const sang: Tay = tu === "trai" ? "phai" : "trai";
@@ -396,7 +387,7 @@ export function ChupBanTay() {
     if (!DONG_Y_CHI_TAY.da()) DONG_Y_CHI_TAY.ghi();
     const u = await urlAnhSach(f);
     if (!u) {
-      capNhatTay(t, { loi: "Không mở được ảnh này. Thử ảnh khác (JPG, PNG, HEIC đã đổi sang JPG)." });
+      capNhatTay(t, { loi: chu.khong_mo_anh });
       return;
     }
     luotTim.current[t]++;
@@ -499,7 +490,7 @@ export function ChupBanTay() {
     const roSinh = Boolean(st.duongChi && st.duongChi.sinh_dao.do_ro >= 0.18 && st.duongChi.polylines.sinh_dao.length > 1);
     const phuRo = DUONG_PHU.filter((m) => Boolean(st.duongChi?.[m] && st.duongChi[m]!.do_ro >= NGUONG_HIEN && (st.duongChi.polylines[m]?.length ?? 0) > 1));
     const coPolyline = roTam || roTri || roSinh;
-    const thieuDuong = [!roTam && "Tâm Đạo", !roTri && "Trí Đạo", !roSinh && "Sinh Đạo"].filter((x): x is string => Boolean(x));
+    const thieuDuong = [!roTam && chu.duong.tam_dao, !roTri && chu.duong.tri_dao, !roSinh && chu.duong.sinh_dao].filter((x): x is string => Boolean(x));
     const duongSai = st.duongPhanHoi === "chua_khop";
 
     return (
@@ -514,16 +505,16 @@ export function ChupBanTay() {
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-serif text-base font-medium text-fg">{MO_TA_TAY[t].tieuDe}</p>
-            <p className="text-xs text-fg-muted">{MO_TA_TAY[t].phuDe}</p>
+            <p className="font-serif text-base font-medium text-fg">{chu.tay[t].tieuDe}</p>
+            <p className="text-xs text-fg-muted">{chu.tay[t].phuDe}</p>
           </div>
           {st.kq?.hop_le ? (
             <span className="inline-flex items-center gap-1 rounded-full border border-jade/50 bg-jade/10 px-2 py-0.5 text-[11px] text-jade">
-              <Check className="size-3" aria-hidden /> Đã đo
+              <Check className="size-3" aria-hidden /> {chu.da_do}
             </span>
           ) : (
             <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-fg-faint">
-              {st.url ? "Đang xử lý" : "Chưa có ảnh"}
+              {st.url ? chu.dang_xu_ly : chu.chua_co_anh}
             </span>
           )}
         </div>
@@ -531,7 +522,7 @@ export function ChupBanTay() {
         {!st.url ? (
           <div className="mt-3 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-line/80 bg-surface/40 px-3 py-6 text-center">
             <Hand className={cn("size-8 text-gold/70", t === "trai" && "-scale-x-100")} aria-hidden />
-            <p className="mt-2 text-xs text-fg-muted">Chụp hoặc tải ảnh lòng {MO_TA_TAY[t].tenNgan}</p>
+            <p className="mt-2 text-xs text-fg-muted">{chu.chup_hoac_tai(chu.tay[t].tenNgan)}</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <Button
                 size="sm"
@@ -539,7 +530,7 @@ export function ChupBanTay() {
                 disabled={!duocChon}
                 data-testid={isActive ? "ct-chup" : `ct-chup-${t}`}
               >
-                <Camera aria-hidden /> Chụp ảnh
+                <Camera aria-hidden /> {chu.chup_anh}
               </Button>
               <Button
                 size="sm"
@@ -548,7 +539,7 @@ export function ChupBanTay() {
                 disabled={!duocChon}
                 data-testid={isActive ? "ct-tai" : `ct-tai-${t}`}
               >
-                <ImagePlus aria-hidden /> Tải ảnh
+                <ImagePlus aria-hidden /> {chu.tai_anh}
               </Button>
             </div>
             {st.loi && <p className="mt-2 text-xs text-amber-500" role="alert">{st.loi}</p>}
@@ -559,7 +550,7 @@ export function ChupBanTay() {
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh blob trên máy người dùng */}
               <img
                 src={st.url}
-                alt={`Ảnh lòng ${MO_TA_TAY[t].tenNgan} bạn chọn (chỉ hiện trên máy)`}
+                alt={chu.alt_anh(chu.tay[t].tenNgan)}
                 draggable={false}
                 className="block h-auto w-full select-none rounded-xl border border-line"
                 onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight && !haiTayRef.current[t].diem) void timTay(t, i); }}
@@ -611,7 +602,7 @@ export function ChupBanTay() {
                     data-testid={isActive ? "ct-cung" : `ct-cung-${t}`}
                     data-ma={c.ma}
                     aria-pressed={mo === c.ma && isActive}
-                    aria-label={`${c.ten}${da ? " — đã chọn" : ""}`}
+                    aria-label={chu.aria_cung(c.ten, da)}
                     onClick={(e) => {
                       e.stopPropagation();
                       datTay(t);
@@ -640,7 +631,7 @@ export function ChupBanTay() {
                 <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-xl bg-bg/40" data-testid={isActive ? "ct-dang-tim" : `ct-dang-tim-${t}`}>
                   <span className="inline-flex items-center gap-2 rounded-full bg-bg/90 px-3 py-1.5 text-xs text-fg shadow">
                     <Loader2 className="size-3.5 animate-spin text-gold motion-reduce:animate-none" aria-hidden />
-                    {st.tim === "dang" ? "Đang tìm điểm mốc…" : "Đang đo…"}
+                    {st.tim === "dang" ? chu.dang_tim : chu.dang_do}
                   </span>
                 </div>
               )}
@@ -648,21 +639,21 @@ export function ChupBanTay() {
 
             {((st.tim && st.tim !== "dang") || (st.kq && !st.kq.hop_le) || st.loi) && (
               <div className="mt-2 rounded-xl border border-gold/40 bg-gold/[0.06] p-2.5 text-xs" role="alert" data-testid={isActive ? "ct-loi" : `ct-loi-${t}`}>
-                <p>{st.tim && st.tim !== "dang" ? LOI_TIM[st.tim] : st.kq && !st.kq.hop_le ? loiAnh(st.kq) : st.loi}</p>
+                <p>{st.tim && st.tim !== "dang" ? chu.loi_tim[st.tim] : st.kq && !st.kq.hop_le ? loiAnh(st.kq, chu) : st.loi}</p>
                 {st.tim === "loi" && (
                   <p className="mt-1.5">
                     <a href="#tu-soi" className="font-medium text-gold underline underline-offset-2">
-                      Tự soi theo hình vẽ trong sách ở dưới ↓
+                      {chu.tu_soi_sach}
                     </a>
                   </p>
                 )}
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" variant="outline" className="min-h-[36px]" onClick={() => { boMotTay(t); chupRef.current?.click(); }} data-testid={isActive ? "ct-chup-lai" : `ct-chup-lai-${t}`}>
-                    <RotateCcw aria-hidden /> Chụp lại
+                    <RotateCcw aria-hidden /> {chu.chup_lai}
                   </Button>
                   {st.kq?.loi === "mu_ban_tay" && st.diem && (
                     <Button size="sm" variant="ghost" className="min-h-[36px] text-gold" onClick={(e) => { e.stopPropagation(); doiBenTay(t); }} data-testid={`ct-doi-ben-${t}`}>
-                      <ArrowLeftRight aria-hidden /> Đổi sang ô {t === "trai" ? "Tay Phải" : "Tay Trái"}
+                      <ArrowLeftRight aria-hidden /> {chu.doi_sang_o(t === "trai")}
                     </Button>
                   )}
                 </div>
@@ -673,27 +664,27 @@ export function ChupBanTay() {
               <div className="mt-2 rounded-xl border border-line/70 bg-bg/60 px-3 py-2 text-xs text-fg-muted" data-testid={`ct-duong-phan-hoi-${t}`} data-muc={st.duongPhanHoi ?? ""}>
                 {duongSai ? (
                   <p role="status">
-                    Đã ẩn đường máy vẽ. Bạn tự soi ba đường ở phần{" "}
-                    <a href="#tu-soi" className="font-medium text-gold underline underline-offset-2" onClick={(e) => e.stopPropagation()}>Tự soi bên dưới</a>.
+                    {chu.da_an_duong}{" "}
+                    <a href="#tu-soi" className="font-medium text-gold underline underline-offset-2" onClick={(e) => e.stopPropagation()}>{chu.tu_soi_ben_duoi}</a>.
                   </p>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span>Đường máy vẽ có khớp tay bạn không?</span>
+                    <span>{chu.khop_hoi}</span>
                     <button type="button" aria-pressed={st.duongPhanHoi === "khop"} data-testid={`ct-duong-khop-${t}`}
                       onClick={(e) => { e.stopPropagation(); phanHoiDuong(t, "khop"); }}
                       className={cn("min-h-[36px] rounded-full border px-3", st.duongPhanHoi === "khop" ? "border-jade/60 bg-jade/10 text-jade" : "border-line text-fg hover:border-gold/50")}>
-                      Khớp
+                      {chu.khop}
                     </button>
                     <button type="button" data-testid={`ct-duong-chua-khop-${t}`}
                       onClick={(e) => { e.stopPropagation(); phanHoiDuong(t, "chua_khop"); }}
                       className="min-h-[36px] rounded-full border border-line px-3 text-fg hover:border-gold/50">
-                      Chưa khớp
+                      {chu.chua_khop}
                     </button>
                     <span className="basis-full text-[11px] text-fg-faint">
-                      Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.
-                      {thieuDuong.length > 0 && ` Máy chỉ vẽ đường đủ rõ — ${thieuDuong.join(", ")} mờ trên ảnh, bạn tự soi trên tay thật.`}
-                      {phuRo.length > 0 && ` Máy còn thấy: ${phuRo.map((m) => DUONG_VE[m].ten).join(", ")}.`}
-                      {st.duongChi.mot_duong_ngang && " Máy chỉ thấy một đường ngang chạy suốt lòng bàn tay (đường Tâm và đường Trí như nhập một) — tự soi lại và chọn ở mục “Chỉ một đường ngang” bên dưới."}
+                      {chu.uoc_luong}
+                      {thieuDuong.length > 0 && chu.thieu_duong(thieuDuong.join(", "))}
+                      {phuRo.length > 0 && chu.con_thay(phuRo.map((m) => chu.duong[m]).join(", "))}
+                      {st.duongChi.mot_duong_ngang && chu.mot_duong_ngang}
                     </span>
                   </div>
                 )}
@@ -703,20 +694,20 @@ export function ChupBanTay() {
             {!coPolyline && st.duongChi && (
               <p className="mt-2 rounded-xl border border-line/70 bg-bg/60 px-3 py-2 text-xs text-fg-muted" role="status" data-testid={`ct-duong-mo-${t}`}>
                 {st.duongChi.chan_doan?.ly_do === "tay_nho"
-                  ? "Bàn tay hơi nhỏ trong ảnh nên máy chưa dò được đường chỉ — chụp gần hơn để lòng bàn tay chiếm gần hết khung."
-                  : "Máy chưa thấy rõ ba đường chỉ trên ảnh này (ảnh mờ, thiếu sáng hoặc nếp chỉ nhạt). Thử chụp lại nơi đủ sáng, tay duỗi phẳng — hoặc tự soi ở phần bên dưới."}
+                  ? chu.tay_nho
+                  : chu.chua_ro_duong}
               </p>
             )}
 
             <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
               <Button size="sm" variant="ghost" className="min-h-[36px]" onClick={(e) => { e.stopPropagation(); datTay(t); chupRef.current?.click(); }}>
-                <Camera aria-hidden /> Chụp lại
+                <Camera aria-hidden /> {chu.chup_lai}
               </Button>
               <Button size="sm" variant="ghost" className="min-h-[36px]" onClick={(e) => { e.stopPropagation(); datTay(t); taiRef.current?.click(); }}>
-                <ImagePlus aria-hidden /> Đổi ảnh
+                <ImagePlus aria-hidden /> {chu.doi_anh}
               </Button>
               <Button size="sm" variant="ghost" className="min-h-[36px]" onClick={(e) => { e.stopPropagation(); boMotTay(t); }} data-testid={isActive ? "ct-bo-anh" : `ct-bo-anh-${t}`}>
-                <X aria-hidden /> Bỏ ảnh
+                <X aria-hidden /> {chu.bo_anh}
               </Button>
             </div>
           </div>
@@ -748,18 +739,17 @@ export function ChupBanTay() {
         onChange={(e) => { void chonAnh("phai", e.target.files?.[0]); e.target.value = ""; }} />
 
       <div className="relative">
-        <p className="eyebrow text-gold">Từ ảnh tay của bạn · ảnh không rời máy · Đông – Tây hợp nhất</p>
+        <p className="eyebrow text-gold">{chu.eyebrow}</p>
         <h2 id="chup-tay" className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">
-          Chụp lòng bàn tay — <span className="text-gradient-gold">đo cả hai tay & luận Đông – Tây</span>
+          {chu.h2_dau}<span className="text-gradient-gold">{chu.h2_nhan}</span>
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-fg-muted sm:text-base">
-          Máy bạn tự tìm 21 điểm mốc 2D/3D và gợi ý đường chỉ ngay trong trình duyệt. Bạn có thể chụp 1 tay hoặc cả 2 tay
-          (Tay Trái Tiên Thiên &amp; Tay Phải Hậu Thiên) để so sánh và xem hợp nhất Thần Tướng Toàn Biên với Chỉ tay phương Tây.
+          {chu.dan}
         </p>
 
         {/* Thanh chọn nhanh tay đang tập trung */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Chọn tay đang xem">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={chu.chon_tay_aria}>
             {(["trai", "phai"] as const).map((t) => (
               <button
                 key={t}
@@ -772,7 +762,7 @@ export function ChupBanTay() {
                   tayActive === t ? "border-gold/70 bg-gold/15 text-fg" : "border-line text-fg-muted hover:border-gold/50",
                 )}
               >
-                {t === "trai" ? "Tay trái (Tiên Thiên)" : "Tay phải (Hậu Thiên)"}
+                {chu.nut_tay[t]}
               </button>
             ))}
           </div>
@@ -785,7 +775,7 @@ export function ChupBanTay() {
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line px-3 text-xs text-fg-muted hover:border-gold/50 hover:text-fg"
             >
               {hienDuongChi ? <Eye className="size-3.5 text-gold" aria-hidden /> : <EyeOff className="size-3.5" aria-hidden />}
-              {hienDuongChi ? "Đang hiện gợi ý đường chỉ" : "Hiện gợi ý đường chỉ"}
+              {hienDuongChi ? chu.dang_hien_duong : chu.hien_duong}
             </button>
           )}
         </div>
@@ -795,12 +785,11 @@ export function ChupBanTay() {
           <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
             <div className="rounded-2xl border border-line/70 bg-bg/70 p-4" data-testid="ct-thoa-thuan">
               <p className="flex items-center gap-2 text-sm font-semibold text-fg">
-                <ShieldCheck className="size-4 text-gold" aria-hidden /> Thoả thuận đo bàn tay trên ảnh
+                <ShieldCheck className="size-4 text-gold" aria-hidden /> {chu.tt_tieu_de}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-                Ảnh chỉ xử lý trên máy bạn, không rời máy. Thứ được gửi lên máy chủ tính toán một lượt để đo: 21 điểm mốc 2D và 3D của mỗi bàn tay (tối đa hai bàn tay), tỉ lệ khung ảnh và tín hiệu ước lượng các đường chỉ do máy bạn dò (ba đường chính và đường phụ máy thấy rõ; mỗi đường độ rõ, độ dài, độ cong) — chỉ con số, không có ảnh; không lưu, không chuyển cho bên thứ ba, không dùng để
-                nhận ra bạn. Rút thoả thuận ở đây hoặc ở <Link href="/tai-khoan#du-lieu-cua-toi" className="text-gold underline underline-offset-2">Dữ liệu của tôi</Link> ·{" "}
-                <Link href="/chinh-sach-rieng-tu#anh-mat" className="text-gold underline underline-offset-2">Chính sách riêng tư</Link>.
+                {chu.tt_doan}<Link href={d("/tai-khoan#du-lieu-cua-toi")} className="text-gold underline underline-offset-2">{chu.tt_du_lieu}</Link> ·{" "}
+                <Link href={d("/chinh-sach-rieng-tu#anh-mat")} className="text-gold underline underline-offset-2">{chu.tt_chinh_sach}</Link>.
               </p>
               <label className="mt-2 flex min-h-[40px] cursor-pointer items-start gap-2 text-sm text-fg">
                 <input
@@ -810,16 +799,16 @@ export function ChupBanTay() {
                   onChange={(e) => setTick(e.target.checked)}
                   data-testid="ct-dong-y"
                 />
-                <span>Tôi đồng ý: ảnh chỉ xử lý trên máy tôi; điểm mốc bàn tay và tín hiệu ước lượng các đường chỉ (chỉ con số) được gửi lên để đo, không lưu.</span>
+                <span>{chu.tt_dong_y}</span>
               </label>
-              {!duocChon && <p className="mt-1 text-xs text-fg-faint">Tích ô đồng ý ở trên để chụp hoặc tải ảnh.</p>}
+              {!duocChon && <p className="mt-1 text-xs text-fg-faint">{chu.tt_tich}</p>}
             </div>
-            <HuongDan />
+            <HuongDan t={chu} />
           </div>
         ) : (
           <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-fg-muted" data-testid="ct-da-dong-y">
-            <Check className="size-3.5 text-jade" aria-hidden /> Đã đồng ý đo bàn tay ngày {ngayDongYAnhMat(dongY)} (bản {DONG_Y_CHI_TAY.phienBan}).
-            <button type="button" className="min-h-[32px] underline underline-offset-2 hover:text-fg" onClick={rutDongY} data-testid="ct-rut">Rút thoả thuận</button>
+            <Check className="size-3.5 text-jade" aria-hidden /> {chu.da_dong_y(ngayDongYAnhMat(dongY, ngonNgu), DONG_Y_CHI_TAY.phienBan)}
+            <button type="button" className="min-h-[32px] underline underline-offset-2 hover:text-fg" onClick={rutDongY} data-testid="ct-rut">{chu.rut}</button>
           </p>
         )}
 
@@ -832,19 +821,19 @@ export function ChupBanTay() {
         {/* Chú giải đường chỉ gợi ý CV: ba đường chính + đường phụ đang vẽ (CT-CV3) */}
         {coBatKyAnh && hienDuongChi && ((haiTay.trai.duongChi && haiTay.trai.duongPhanHoi !== "chua_khop") || (haiTay.phai.duongChi && haiTay.phai.duongPhanHoi !== "chua_khop")) && (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-fg-muted">
-            <span className="font-medium text-fg">Gợi ý đường chỉ (tham khảo):</span>
-            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-amber-400" /> Tâm Đạo</span>
-            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-sky-400" /> Trí Đạo</span>
-            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-emerald-400" /> Sinh Đạo</span>
+            <span className="font-medium text-fg">{chu.cg_tieu_de}</span>
+            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-amber-400" /> {chu.duong.tam_dao}</span>
+            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-sky-400" /> {chu.duong.tri_dao}</span>
+            <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-emerald-400" /> {chu.duong.sinh_dao}</span>
             {DUONG_PHU.filter((m) => (["trai", "phai"] as const).some((t) => {
               const d = haiTay[t].duongChi;
               return d && haiTay[t].duongPhanHoi !== "chua_khop" && (d[m]?.do_ro ?? 0) >= NGUONG_HIEN && (d.polylines[m]?.length ?? 0) > 1;
             })).map((m) => (
               <span key={m} className="inline-flex items-center gap-1" data-testid={`ct-chu-giai-${m}`}>
-                <span className="inline-block h-0.5 w-4" style={{ backgroundColor: DUONG_VE[m].mau }} /> {DUONG_VE[m].ten}
+                <span className="inline-block h-0.5 w-4" style={{ backgroundColor: DUONG_VE[m].mau }} /> {chu.duong[m]}
               </span>
             ))}
-            <span className="basis-full text-fg-faint">Đường phụ (nét chấm) chỉ hiện khi máy thấy rõ — nhiều bàn tay không có, không phải điều xấu.</span>
+            <span className="basis-full text-fg-faint">{chu.cg_phu}</span>
           </div>
         )}
 
@@ -856,7 +845,7 @@ export function ChupBanTay() {
 
         {/* Chip chọn cung của tay đang xem */}
         {cung.length > 0 && (
-          <ul className="mt-4 flex flex-wrap justify-center gap-1.5" aria-label="Các cung trên ảnh">
+          <ul className="mt-4 flex flex-wrap justify-center gap-1.5" aria-label={chu.cac_cung_aria}>
             {cung.map((c) => (
               <li key={c.ma}>
                 <button
@@ -885,13 +874,13 @@ export function ChupBanTay() {
               <div>
                 <p className="font-serif text-2xl text-fg" lang="zh-Hant">{dang.han} <span className="font-sans text-base font-medium">{dang.ten}</span></p>
               </div>
-              <button type="button" onClick={() => setMo(null)} className="min-h-[36px] px-2 text-xs text-fg-muted hover:text-fg">Đóng</button>
+              <button type="button" onClick={() => setMo(null)} className="min-h-[36px] px-2 text-xs text-fg-muted hover:text-fg">{chu.dong}</button>
             </div>
             <p className="mt-2 text-sm leading-relaxed">{dang.y}</p>
             {dang.lua_chon.length > 0 && (
               <>
-                <p className="mt-3 text-xs text-fg-faint">Nhìn vùng này trên ảnh (hoặc trên tay thật). Bạn thấy:</p>
-                <div className="mt-2 grid gap-1.5 sm:grid-cols-3" role="group" aria-label={`Bạn thấy gì ở ${dang.ten}`}>
+                <p className="mt-3 text-xs text-fg-faint">{chu.nhin_vung}</p>
+                <div className="mt-2 grid gap-1.5 sm:grid-cols-3" role="group" aria-label={chu.thay_gi_aria(dang.ten)}>
                   {dang.lua_chon.map((lc) => {
                     const co = chon.cung[dang.ma] === lc.ma;
                     return (
@@ -926,7 +915,7 @@ export function ChupBanTay() {
             {tongHop && (
               <div className="rounded-2xl border border-gold/40 bg-surface/65 p-4" data-testid="ct-tong-hop-dong-tay">
                 <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold">
-                  <Sparkles className="size-3.5" aria-hidden /> Tổng hợp Chỉ Tay Đông – Tây
+                  <Sparkles className="size-3.5" aria-hidden /> {chu.tong_hop}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-fg">{tongHop.tom_tat}</p>
                 {tongHop.ghi_chu && <p className="mt-2 text-[11px] leading-relaxed text-fg-faint">{tongHop.ghi_chu}</p>}
@@ -936,25 +925,25 @@ export function ChupBanTay() {
             {soSanh && (
               <div className="rounded-2xl border border-jade/35 bg-jade/[0.06] p-4" data-testid="ct-so-sanh-hai-tay">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-fg">So sánh Tay Trái (Tiên Thiên) &amp; Tay Phải (Hậu Thiên)</p>
+                  <p className="text-sm font-semibold text-fg">{chu.so_sanh}</p>
                   <span className="rounded-full border border-jade/40 bg-jade/10 px-2.5 py-0.5 text-xs tabular-nums text-jade">
-                    Tương đồng ~{Math.round(soSanh.muc_tuong_dong * 100)}%
+                    {chu.tuong_dong(Math.round(soSanh.muc_tuong_dong * 100))}
                   </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{soSanh.nhan_xet}</p>
                 <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
-                    <span className="text-fg-faint">Tay Trái (Tiên Thiên)</span>
-                    <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_trai || "Cân đối"}</p>
+                    <span className="text-fg-faint">{chu.nut_tay.trai}</span>
+                    <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_trai || chu.can_doi}</p>
                   </div>
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
-                    <span className="text-fg-faint">Tay Phải (Hậu Thiên)</span>
-                    <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_phai || "Cân đối"}</p>
+                    <span className="text-fg-faint">{chu.nut_tay.phai}</span>
+                    <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_phai || chu.can_doi}</p>
                   </div>
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
-                    <span className="text-fg-faint">Chênh lệch tỉ lệ (Phải − Trái)</span>
+                    <span className="text-fg-faint">{chu.chenh_tieu_de}</span>
                     <p className="mt-0.5 tabular-nums text-fg">
-                      Lòng {soSanh.chenh_rong_long >= 0 ? "+" : ""}{soSanh.chenh_rong_long} · Ngón {soSanh.chenh_ngon_giua >= 0 ? "+" : ""}{soSanh.chenh_ngon_giua}
+                      {chu.chenh(`${soSanh.chenh_rong_long >= 0 ? "+" : ""}${soSanh.chenh_rong_long}`, `${soSanh.chenh_ngon_giua >= 0 ? "+" : ""}${soSanh.chenh_ngon_giua}`)}
                     </p>
                   </div>
                 </div>
@@ -966,7 +955,7 @@ export function ChupBanTay() {
               <div className="space-y-3">
                 {kqDong?.hop_le && (kqDong.nhan?.length ?? 0) > 0 && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-nhan">
-                    <p className="text-sm font-semibold text-fg">Phương Đông · Máy đo được trên ảnh</p>
+                    <p className="text-sm font-semibold text-fg">{chu.dong_do_duoc}</p>
                     <ul className="mt-2 space-y-1 text-sm">
                       {kqDong.nhan!.map((n) => (
                         <li key={n.ma} className={cn("flex gap-1.5", n.vua ? "text-fg-muted" : "text-fg")}>
@@ -980,12 +969,12 @@ export function ChupBanTay() {
 
                 {kqDong?.hop_le && (kqDong.sach_ghi?.length ?? 0) > 0 && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-sach-ghi">
-                    <p className="text-sm font-semibold text-fg">Thần Tướng Toàn Biên nói gì về dáng tay này</p>
+                    <p className="text-sm font-semibold text-fg">{chu.sach_toan_bien}</p>
                     <ul className="mt-2 space-y-3">
                       {kqDong.sach_ghi!.map((s) => (
                         <li key={s.ma} className="text-sm leading-relaxed">
                           <p>{s.loi}</p>
-                          {s.viec && <p className="mt-1 text-xs text-fg-muted"><span className="text-fg">Việc nên làm:</span> {s.viec}</p>}
+                          {s.viec && <p className="mt-1 text-xs text-fg-muted"><span className="text-fg">{chu.viec_nen_lam}</span> {s.viec}</p>}
                         </li>
                       ))}
                     </ul>
@@ -994,8 +983,8 @@ export function ChupBanTay() {
 
                 {kqDong?.hop_le && (kqDong.bo_nhom_c ?? 0) > 0 && (
                   <p className="text-xs text-fg-muted">
-                    {hs ? `${kqDong.bo_nhom_c} câu sách theo dáng tay này chỉ dành cho người từ 16 tuổi, nên không hiện ở đây.`
-                      : `${kqDong.bo_nhom_c} câu sách theo dáng tay này chỉ hiện khi biết bạn đã đủ 16 tuổi — lưu hồ sơ (ngày sinh) để xem đủ.`}
+                    {hs ? chu.nhom_c_hs(kqDong.bo_nhom_c ?? 0)
+                      : chu.nhom_c_khach(kqDong.bo_nhom_c ?? 0)}
                   </p>
                 )}
               </div>
@@ -1009,7 +998,7 @@ export function ChupBanTay() {
                     {kqTay.to_hop && <p className="font-semibold text-fg">{kqTay.to_hop.ten}</p>}
                     {(kqTay.goi_y_dang?.length ?? 0) > 0 && (
                       <p className="mt-1 text-fg-muted">
-                        Dáng lòng bàn tay này gần với {kqTay.goi_y_dang!.map((g) => TEN_DANG[g] ?? g).join(" hoặc ")} trong sách Cheiro.
+                        {chu.gan_voi(kqTay.goi_y_dang!.map((g) => chu.dang[g] ?? g).join(chu.hoac))}
                       </p>
                     )}
                   </div>
@@ -1017,15 +1006,15 @@ export function ChupBanTay() {
 
                 {kqTay?.hop_le && (kqTay.muc?.length ?? 0) > 0 && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-muc-tay">
-                    <p className="text-sm font-semibold text-fg">Chỉ tay phương Tây (Cheiro · Benham)</p>
+                    <p className="text-sm font-semibold text-fg">{chu.tay_tieu_de}</p>
                     <ul className="mt-2 space-y-3">
                       {kqTay.muc!.map((m) => (
                         <li key={m.ma} className="text-sm leading-relaxed">
                           <p>{m.loi}</p>
-                          {m.viec && <p className="mt-1 text-xs text-fg-muted"><span className="text-fg">Việc nên làm:</span> {m.viec}</p>}
+                          {m.viec && <p className="mt-1 text-xs text-fg-muted"><span className="text-fg">{chu.viec_nen_lam}</span> {m.viec}</p>}
                           {m.trich && (
                             <details className="mt-1 text-xs text-fg-muted">
-                              <summary className="cursor-pointer">Nguyên văn</summary>
+                              <summary className="cursor-pointer">{chu.nguyen_van}</summary>
                               <p lang="en" className="mt-1 italic">“{m.trich}”</p>
                               {m.nguon_hien_thi && <p className="mt-0.5">— {m.nguon_hien_thi}</p>}
                             </details>
@@ -1038,7 +1027,7 @@ export function ChupBanTay() {
 
                 {kqTay?.hop_le && (kqTay.duong_kinh_dien?.length ?? 0) > 0 && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-duong-kinh-dien">
-                    <p className="text-sm font-semibold text-fg">Bốn đường chỉ kinh điển (Cheiro · Dale)</p>
+                    <p className="text-sm font-semibold text-fg">{chu.duong_kinh_dien}</p>
                     <ul className="mt-2 space-y-2.5 text-xs leading-relaxed">
                       {kqTay.duong_kinh_dien!.map((dk) => (
                         <li key={dk.ma} className="rounded-xl border border-line/50 p-2.5">
@@ -1052,12 +1041,12 @@ export function ChupBanTay() {
                                   : "border-line bg-surface/60 text-fg-faint",
                               )}>
                                 {dk.tin_hieu_cv.do_ro >= 0.18
-                                  ? `Độ rõ ảnh ~${Math.round(dk.tin_hieu_cv.do_ro * 100)}% (tham khảo)`
-                                  : "Mờ trên ảnh · tự soi tay thật"}
+                                  ? chu.do_ro(Math.round(dk.tin_hieu_cv.do_ro * 100))
+                                  : chu.mo_tren_anh}
                               </span>
                             ) : (
                               <span className="rounded-full border border-line bg-surface/60 px-2 py-0.5 text-[10px] text-fg-faint">
-                                Tự soi trên tay thật
+                                {chu.tu_soi_that}
                               </span>
                             )}
                           </div>
@@ -1065,7 +1054,7 @@ export function ChupBanTay() {
                           <p className="mt-1 text-fg-faint">{dk.mat_tieu_cuc_can_chu_y}</p>
                           {dk.trich && (
                             <details className="mt-1 text-[11px] text-fg-faint">
-                              <summary className="cursor-pointer text-gold hover:underline">Nguyên văn sách cổ</summary>
+                              <summary className="cursor-pointer text-gold hover:underline">{chu.nguyen_van_sach}</summary>
                               <p lang="en" className="mt-1 italic">“{dk.trich}”</p>
                               {dk.nguon && <p className="mt-0.5">— {dk.nguon}</p>}
                             </details>
@@ -1081,7 +1070,7 @@ export function ChupBanTay() {
             {/* Chỉ số hình học mở rộng & 3D (Góc mở ngón cái · 3 đốt ngón giữa · Độ khum 3D Minh Đường) */}
             {kqTay?.hop_le && (kqTay.chi_so_mo_rong?.length ?? 0) > 0 && (
               <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-chi-so-mo-rong">
-                <p className="text-sm font-semibold text-fg">Chỉ số hình học mở rộng &amp; 3D (Cheiro · Benham · Minh Đường)</p>
+                <p className="text-sm font-semibold text-fg">{chu.chi_so_tieu_de}</p>
                 <div className="mt-3 grid gap-3 md:grid-cols-3">
                   {kqTay.chi_so_mo_rong!.map((cs) => {
                     const dot = typeof cs.gia_tri === "object" && cs.gia_tri !== null ? cs.gia_tri : null;
@@ -1091,14 +1080,14 @@ export function ChupBanTay() {
                         {dot && (
                           <div className="mt-2">
                             <div className="flex h-2 overflow-hidden rounded-full bg-bg">
-                              <span style={{ width: `${Math.round(dot.dot_dau * 100)}%` }} className="bg-sky-400" title="Đốt đầu (trực giác)" />
-                              <span style={{ width: `${Math.round(dot.dot_giua * 100)}%` }} className="bg-gold" title="Đốt giữa (lý trí)" />
-                              <span style={{ width: `${Math.round(dot.dot_goc * 100)}%` }} className="bg-jade" title="Đốt gốc (thực tiễn)" />
+                              <span style={{ width: `${Math.round(dot.dot_dau * 100)}%` }} className="bg-sky-400" title={chu.dot_dau_title} />
+                              <span style={{ width: `${Math.round(dot.dot_giua * 100)}%` }} className="bg-gold" title={chu.dot_giua_title} />
+                              <span style={{ width: `${Math.round(dot.dot_goc * 100)}%` }} className="bg-jade" title={chu.dot_goc_title} />
                             </div>
                             <p className="mt-1 flex justify-between text-[10px] tabular-nums text-fg-faint">
-                              <span>Đầu {Math.round(dot.dot_dau * 100)}%</span>
-                              <span>Giữa {Math.round(dot.dot_giua * 100)}%</span>
-                              <span>Gốc {Math.round(dot.dot_goc * 100)}%</span>
+                              <span>{chu.dot_dau(Math.round(dot.dot_dau * 100))}</span>
+                              <span>{chu.dot_giua(Math.round(dot.dot_giua * 100))}</span>
+                              <span>{chu.dot_goc(Math.round(dot.dot_goc * 100))}</span>
                             </p>
                           </div>
                         )}
@@ -1117,13 +1106,13 @@ export function ChupBanTay() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-fg">
                   <span className="inline-flex items-center gap-1.5">
                     <Compass className="size-4 text-gold" aria-hidden />
-                    Đối chiếu 7 Gò Tây Phương (Cheiro · Dale) ↔ Bát Quái Đông Phương
+                    {chu.go_tieu_de}
                   </span>
-                  <span className="text-xs font-normal text-gold group-open:hidden">Mở xem 7 gò ↓</span>
-                  <span className="hidden text-xs font-normal text-fg-faint group-open:inline">Thu gọn ↑</span>
+                  <span className="text-xs font-normal text-gold group-open:hidden">{chu.go_mo}</span>
+                  <span className="hidden text-xs font-normal text-fg-faint group-open:inline">{chu.thu_gon}</span>
                 </summary>
                 <p className="mt-2 text-xs text-fg-muted">
-                  Bảng đối chiếu vùng giải phẫu giữa 7 Gò Tây phương và Bát Quái Đông phương do ban biên tập lập để tiện tra cứu (sách cổ hai phái không ghi chéo nhau). Chạm nút “Soi” để mở đúng cung tương ứng trên ảnh tay của bạn.
+                  {chu.go_dan}
                 </p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {kqTay.bay_go_kinh_dien!.map((g) => {
@@ -1141,9 +1130,9 @@ export function ChupBanTay() {
                                 type="button"
                                 onClick={() => setMo(g.cung_dong!)}
                                 className="shrink-0 rounded-full border border-gold/50 bg-gold/10 px-2 py-0.5 text-[11px] text-gold hover:bg-gold/20"
-                                title={`Mở ${g.ten_cung_dong ?? ""} trên ảnh`}
+                                title={chu.mo_tren_anh_title(g.ten_cung_dong ?? "")}
                               >
-                                <span lang="zh-Hant" className="font-serif">{g.han_dong}</span> · Soi
+                                <span lang="zh-Hant" className="font-serif">{g.han_dong}</span> · {chu.soi}
                               </button>
                             ) : (
                               <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] text-fg-muted">
@@ -1152,12 +1141,12 @@ export function ChupBanTay() {
                             )
                           )}
                         </div>
-                        {g.ten_cung_dong && <p className="mt-1 text-[11px] text-jade">Đông phương: {g.ten_cung_dong}</p>}
+                        {g.ten_cung_dong && <p className="mt-1 text-[11px] text-jade">{chu.dong_phuong(g.ten_cung_dong)}</p>}
                         <p className="mt-1.5 text-fg-muted">{g.mat_tich_cuc}</p>
                         <p className="mt-1 text-fg-faint">{g.mat_tieu_cuc_can_chu_y}</p>
                         {g.trich && (
                           <details className="mt-auto pt-1.5 text-[11px] text-fg-faint">
-                            <summary className="cursor-pointer text-gold hover:underline">Nguyên văn</summary>
+                            <summary className="cursor-pointer text-gold hover:underline">{chu.nguyen_van}</summary>
                             <p lang="en" className="mt-1 italic">“{g.trich}”</p>
                             {g.nguon && <p className="mt-0.5">— {g.nguon}</p>}
                           </details>
@@ -1175,7 +1164,7 @@ export function ChupBanTay() {
                 className="flex min-h-[44px] items-center justify-center rounded-full bg-gold px-5 text-sm font-medium text-bg"
                 data-testid="ct-den-doc"
               >
-                Đã chọn {soDaChon} cung · xem sách xưa nói gì ↓
+                {chu.da_chon_cung(soDaChon)}
               </a>
             )}
           </div>

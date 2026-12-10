@@ -15,7 +15,9 @@ import { ghi } from "@/lib/do-luong";
 import { EASE } from "@/lib/chuyen-dong";
 import { cuonToiLuanGiai, useCuaLuanGiai } from "@/lib/cta-sao";
 import { giaVnd } from "@/lib/loi-sao";
-import { chiSoNgay, GoiYCheo, LUAN_GIAI_CUA_TRANG, TIEU_DE_KHOI, yeuCauGoiY, type MangTrang, type TheGoiY } from "@/lib/goi-y-cheo";
+import { chiSoNgay, GoiYCheo, LUAN_GIAI_CUA_TRANG, TIEU_DE_KHOI, TIEU_DE_KHOI_EN, yeuCauGoiY, type MangTrang, type TheGoiY } from "@/lib/goi-y-cheo";
+import { banAnh, duongTheo } from "@/lib/duong-en";
+import { kemNgonNgu } from "@/lib/sao-client";
 import { useHoSo } from "@/lib/hoso";
 import { useQuyUocDD } from "@/lib/quy-uoc-dd";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
@@ -76,7 +78,7 @@ function TheGoi({ t, i, tu, bienThe, giam }: { t: TheGoiY; i: number; tu: MangTr
 
 /** Nút Sao: trang có Luận giải toàn bộ → mở đúng báo cáo đang xem (luồng SAO-2: đăng nhập / đồng ý / nạp nhanh). Trang
  *  khác → dẫn sang Luận giải toàn bộ Tử vi (12 chương). Công tắc thu Sao tắt → ghi "đang miễn phí". */
-function NutSao({ tu, thu, gia, giaGoc, giamPt }: { tu: MangTrang; thu: boolean; gia: number; giaGoc?: number; giamPt?: number }) {
+function NutSao({ tu, thu, gia, giaGoc, giamPt, en }: { tu: MangTrang; thu: boolean; gia: number; giaGoc?: number; giamPt?: number; en: boolean }) {
   // UD-2: đang có đợt ưu đãi → nói rõ giá thường (thật) đã giảm.
   const ud = giaGoc && giamPt ? ` (ưu đãi −${giamPt}%, giá thường ${giaGoc} Sao)` : "";
   const cua = useCuaLuanGiai();
@@ -84,10 +86,14 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt }: { tu: MangTrang; thu: boolean;
   const coLuanGiai = c !== null;
   if (c && c.daTai && c.soKhoa === 0) return null;          // đã đọc trọn — không mời nữa
   const khoa = c?.daTai ? c.soKhoa : 0;
-  const tieuDe = coLuanGiai
+  // CT-EN mục 2: bản Anh đọc báo cáo miễn phí (route đặt thu_sao = false) → không bày giá.
+  const tieuDe = en
+    ? coLuanGiai ? (khoa > 0 ? `Open the ${khoa} remaining chapter${khoa > 1 ? "s" : ""}` : "Read the full reading") : "Full Zi Wei Dou Shu reading · 12 chapters"
+    : coLuanGiai
     ? khoa > 0 ? `Mở ${khoa} chương còn lại` : thu ? "Đọc thử chương đầu · luận giải toàn bộ" : "Đọc luận giải toàn bộ"
     : "Luận giải toàn bộ Tử vi · 12 chương";
-  const phu = coLuanGiai
+  const phu = en ? "free in the English edition"
+    : coLuanGiai
     ? khoa > 0 ? `${gia} Sao (≈ ${giaVnd(gia)}) mở trọn${ud} · mở một lần đọc lại mãi` : thu ? `trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}, chương đầu miễn phí` : "đang miễn phí giai đoạn ra mắt"
     : thu ? `chương đầu miễn phí · trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}` : "đang miễn phí giai đoạn ra mắt";
   const bam = () => {
@@ -105,7 +111,9 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt }: { tu: MangTrang; thu: boolean;
         <span className="block font-serif text-lg leading-snug text-fg">{tieuDe}</span>
         <span className="block text-xs text-gold/90">{phu}</span>
         <span className="mt-1.5 block text-xs leading-relaxed text-fg-muted">
-          {coLuanGiai ? "Mỗi chương bám đúng dữ liệu đã tính từ ngày giờ sinh của bạn, kèm câu hỏi để tự soi."
+          {en ? (coLuanGiai ? "Every chapter follows the data worked out from your birth date and time, with questions to reflect on."
+            : "Work, money, love, home… every chapter follows your own chart.")
+            : coLuanGiai ? "Mỗi chương bám đúng dữ liệu đã tính từ ngày giờ sinh của bạn, kèm câu hỏi để tự soi."
             : "Công việc, tiền bạc, tình cảm, nhà cửa… mỗi chương bám đúng lá số của bạn."}
         </span>
       </span>
@@ -115,7 +123,7 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt }: { tu: MangTrang; thu: boolean;
   const lop = "flex min-h-11 w-full items-center gap-3 rounded-2xl border border-gold/40 bg-gold/[0.06] p-4 transition hover:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
   return coLuanGiai
     ? <button type="button" onClick={bam} className={lop} data-testid="cta-sao" data-khoa={khoa}>{noiDung}</button>
-    : <Link href="/tu-vi" onClick={bam} className={lop} data-testid="cta-sao" data-khoa={0}>{noiDung}</Link>;
+    : <Link href={duongTheo(en ? "en" : "vi", "/tu-vi")} onClick={bam} className={lop} data-testid="cta-sao" data-khoa={0}>{noiDung}</Link>;
 }
 
 export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
@@ -128,12 +136,12 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
   const [moThe, setMoThe] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
-  const khoa = en || hs === undefined ? null : JSON.stringify(yeuCauGoiY(mang, hs, quyUoc));
+  const khoa = hs === undefined ? null : JSON.stringify(yeuCauGoiY(mang, hs, quyUoc));
   useEffect(() => {
     if (khoa === null) return;
     let huy = false;
     setTieu(TIEU_DE_KHOI[chiSoNgay(TIEU_DE_KHOI.length)] ?? TIEU_DE_KHOI[0]);
-    fetch("/api/goi-y-cheo", { method: "POST", headers: { "content-type": "application/json" }, body: khoa })
+    fetch("/api/goi-y-cheo", kemNgonNgu("/api/goi-y-cheo", { method: "POST", headers: { "content-type": "application/json" }, body: khoa }))
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { const p = j ? GoiYCheo.safeParse(j) : null; if (!huy && p?.success) setD(p.data); })
       .catch(() => { /* khối phụ — lỗi thì không hiện, không làm vỡ trang */ });
@@ -156,14 +164,19 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
     return () => io.disconnect();
   }, [d, mang, tieu.ma]);
 
-  if (en || !d) return null;
-  const the = d.the.slice(0, SO_THE);
+  if (!d) return null;
+  // CT-EN mục 2: bản Anh chỉ giữ thẻ dẫn tới trang ĐÃ có bản Anh (đường dẫn engine trả là bản Việt → đổi sang /en/…).
+  const the = (en ? d.the.flatMap((t) => { const u = banAnh(t.duong); return u ? [{ ...t, duong: u }] : []; }) : d.the).slice(0, SO_THE);
+  const tieuEn = TIEU_DE_KHOI_EN[tieu.ma] ?? TIEU_DE_KHOI_EN.t0!;
+  if (!the.length) return null;
   return (
     <section ref={ref} aria-labelledby={`doc-tiep-${mang}`} className="mt-12 space-y-5" data-nosnippet="" data-testid="cuoi-phan-xem" data-tu={mang}>
       <header>
-        <p className="eyebrow text-gold">{d.ca_nhan ? "Viết riêng từ ngày sinh của bạn" : "Mỗi môn nhìn bạn một góc"}</p>
-        <h2 id={`doc-tiep-${mang}`} className="mt-1 font-serif text-2xl sm:text-3xl" data-bien-the={tieu.ma}>{tieu.lon}</h2>
-        <p className="mt-1 text-sm text-fg-muted">{d.ca_nhan ? tieu.nho : "Nhập ngày sinh một lần — mọi mảng tự viết riêng cho bạn."}</p>
+        <p className="eyebrow text-gold">{en ? (d.ca_nhan ? "Written from your own birth date" : "Each method sees you from its own angle")
+          : d.ca_nhan ? "Viết riêng từ ngày sinh của bạn" : "Mỗi môn nhìn bạn một góc"}</p>
+        <h2 id={`doc-tiep-${mang}`} className="mt-1 font-serif text-2xl sm:text-3xl" data-bien-the={tieu.ma}>{en ? tieuEn.lon : tieu.lon}</h2>
+        <p className="mt-1 text-sm text-fg-muted">{en ? (d.ca_nhan ? tieuEn.nho : "Enter your birth date once — every method then writes for you.")
+          : d.ca_nhan ? tieu.nho : "Nhập ngày sinh một lần — mọi mảng tự viết riêng cho bạn."}</p>
       </header>
 
       <ul className="grid gap-4 md:grid-cols-3">
@@ -171,17 +184,18 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
       </ul>
 
       <div className={cn("grid gap-4", hs ? "md:grid-cols-2" : "")}>
-        <NutSao tu={mang} thu={Boolean(d.thu_sao)} gia={d.gia_sao ?? 10} giaGoc={d.gia_sao_goc} giamPt={d.uu_dai_pt} />
+        <NutSao tu={mang} thu={Boolean(d.thu_sao)} gia={d.gia_sao ?? 10} giaGoc={d.gia_sao_goc} giamPt={d.uu_dai_pt} en={en} />
         {hs && (
           <div className="flex flex-col items-start gap-3 rounded-2xl border border-line/70 p-4" data-testid="cta-chia-se">
             <p className="text-sm text-fg-muted">
-              <b className="text-fg">5 mảnh ghép làm nên bạn</b> trong một tấm thẻ — gửi bạn bè đoán thử đường đời của bạn.
+              {en ? <><b className="text-fg">Your 5-lens map</b> on one card — send it to friends and let them guess your Life Path.</>
+                : <><b className="text-fg">5 mảnh ghép làm nên bạn</b> trong một tấm thẻ — gửi bạn bè đoán thử đường đời của bạn.</>}
             </p>
-            {moThe ? <p className="text-xs text-gold">Thẻ đang ghép ngay bên dưới ↓</p> : <NutTheBanDo onMo={() => setMoThe(true)} />}
+            {moThe ? <p className="text-xs text-gold">{en ? "Your card is being built just below ↓" : "Thẻ đang ghép ngay bên dưới ↓"}</p> : <NutTheBanDo onMo={() => setMoThe(true)} />}
             {mang !== "hop_doi" && (
-              <Link href="/hop-doi" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
+              <Link href={duongTheo(en ? "en" : "vi", "/hop-doi")} className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
                 onClick={() => ghi("cross_cta_clicked", { tu: mang, den: "hop_doi_moi", ca_nhan: 1, bien_the: tieu.ma })}>
-                <UserPlus className="size-4" aria-hidden /> Mời một người xem hai bạn hợp ở đâu
+                <UserPlus className="size-4" aria-hidden /> {en ? "Invite someone to see where you two match" : "Mời một người xem hai bạn hợp ở đâu"}
               </Link>
             )}
           </div>
@@ -190,7 +204,7 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
 
       {hs && moThe && <KhungTheBanDo hoSo={hs} tu={mang} />}
 
-      {d.ung_ho && <UngHoThe tu={mang} />}
+      {d.ung_ho && !en && <UngHoThe tu={mang} />}
     </section>
   );
 }
