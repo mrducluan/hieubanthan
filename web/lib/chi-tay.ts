@@ -1,6 +1,7 @@
 // Chỉ tay — đọc engine `/v1/chi-tay` (tầng KB: 67 hình vân Thần Tướng Toàn Biên quyển 10 + đồ hình tám cung bàn tay).
 // Web chỉ hiển thị; ảnh tự phục vụ ở /anh/chi-tay/van/<anh> và /anh/do-hinh/<tep>. Không ảnh tay người dùng.
 import type { DoHinh } from "@/lib/do-hinh";
+import { duongTheoLuot } from "@/lib/engine-ngon-ngu";
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
@@ -10,7 +11,7 @@ export const anhVan = (tep: string) => `/anh/chi-tay/van/${tep}`;
 export const KHOA_CHI_TAY = "hbt.chi_tay.v1";
 
 export interface VanTay {
-  ma: string; ten: string; ten_han: string; am_ten: string; anh: string; rong: number; cao: number;
+  ma: string; ten: string; ten_han: string; am_ten?: string; anh: string; rong: number; cao: number;
   han: string; am?: string; y: string; nhom: "A" | "B" | "C"; chu_de: string; ham_y?: string; viec?: string; loi: string;
 }
 export interface CauDuongChi { ma: string; ten: string; lua_chon: { ma: string; ten: string }[] }
@@ -22,8 +23,9 @@ export interface ThuVienChiTay {
 
 export async function layThuVienChiTay(): Promise<ThuVienChiTay> {
   try {
-    const r = await fetch(`${ENGINE_URL}/v1/chi-tay`, {
-      headers: ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {},
+    const { duong, dau } = await duongTheoLuot("/v1/chi-tay");   // CT-EN: ngôn ngữ của lượt tải trang (bản Việt giữ URL cũ)
+    const r = await fetch(`${ENGINE_URL}${duong}`, {
+      headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...dau },
       next: { revalidate: 60 * 60 * 6 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) return (await r.json()) as ThuVienChiTay;
@@ -43,7 +45,7 @@ export function tachCau(han: string): string[] {
 export interface MucTay {
   ma: string; ten: string; y: string; loi: string; mo_ta?: string; vi_tri?: string; ham_y?: string; viec?: string;
   nhom?: "A" | "B"; trich?: string; nguon_hien_thi?: string; khong_doc?: boolean; loai?: string;
-  /** RS-3 — hai mặt của đường / gò theo sách kinh điển (Cheiro 1916 · Dale 1895); chỉ bản Việt, một lần mỗi đường / gò. */
+  /** RS-3 — hai mặt của đường / gò theo sách kinh điển (Cheiro 1916 · Dale 1895); một lần mỗi đường / gò (CT-EN: cả bản Anh). */
   kinh_dien?: KinhDienTay;
 }
 export interface KinhDienTay {
@@ -62,8 +64,9 @@ export interface ThuVienChiTayTay {
 /** Thư viện phái Tây. Lỗi → null (trang vẫn dựng phái sách tướng xưa, không có công tắc đổi phái). */
 export async function layThuVienChiTayTay(): Promise<ThuVienChiTayTay | null> {
   try {
-    const r = await fetch(`${ENGINE_URL}/v1/chi-tay?phai=tay`, {
-      headers: ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {},
+    const { duong, dau } = await duongTheoLuot("/v1/chi-tay?phai=tay");
+    const r = await fetch(`${ENGINE_URL}${duong}`, {
+      headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...dau },
       next: { revalidate: 60 * 60 * 6 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) {

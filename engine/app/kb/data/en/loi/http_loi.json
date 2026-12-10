@@ -173,6 +173,7 @@
  "pyd.cần ít nhất một vân, một lựa chọn cung hoặc một lựa chọn đường chỉ": "Please choose at least one palm mark, palace, or palm line.",
  "pyd.cần người dùng đồng ý": "Please give your consent first.",
  "pyd.cần ít nhất một bàn tay (trai hoặc phai)": "Please add at least one hand (left or right).",
+ "pyd.Bàn tay cần đúng 21 điểm mốc": "Each hand needs exactly 21 landmark points.",
  "pyd.Toạ độ không hợp lệ": "The location isn't valid.",
  "pyd.số độ phải trong [0, 360)": "The degree needs to be from 0 up to (but not including) 360.",
  "pyd.Mỗi ảnh tối đa khoảng 1,2 MB — hãy thu nhỏ ảnh trước khi gửi.": "Each photo can be about 1.2 MB at most. Please shrink the photo before sending it.",

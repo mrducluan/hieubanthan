@@ -158,12 +158,11 @@ _KINH_DIEN_DUONG = {"sinh": "sinh_dao", "tri": "tri_dao", "tam": "tam_dao", "van
 
 
 def _kinh_dien(ra: dict, ma: str | None, nhom: str, da_co: set[str]) -> dict:
-    """Gắn trường RIÊNG `kinh_dien` (hai mặt + câu sách) vào mục ĐẦU TIÊN của đường / gò đó. Chỉ bản Việt.
-    Không đổi trường cũ, không đổi thứ tự / nhóm."""
-    from app import ngon_ngu
+    """Gắn trường RIÊNG `kinh_dien` (hai mặt + câu sách) vào mục ĐẦU TIÊN của đường / gò đó (bản Anh dùng bản phủ
+    `en/chitay_phuong_tay_kinh_dien.json`, câu trích vốn là tiếng Anh). Không đổi trường cũ, không đổi thứ tự / nhóm."""
     from app.kb import tuong_hoc_dot4_kb
 
-    if not ma or ma in da_co or not ngon_ngu.la_viet():
+    if not ma or ma in da_co:
         return ra
     m = (tuong_hoc_dot4_kb.chitay_phuong_tay().get(nhom) or {}).get(ma)
     if not m:

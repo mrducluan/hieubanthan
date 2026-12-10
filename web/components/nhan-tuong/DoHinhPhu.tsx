@@ -8,16 +8,18 @@ import Link from "@/components/khung/Lien";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { anhDoHinh, type DiemDoHinh, type DoHinh } from "@/lib/do-hinh";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { chuChiTay } from "@/lib/chu/chi-tay";
 
 const MAU_MUC: Record<string, string> = {
   A: "bg-jade/90 ring-jade/40",
   B: "bg-gold/90 ring-gold/40",
   C: "bg-amber-700/90 ring-amber-700/40",
 };
-const NHAN_MUC: Record<string, string> = { A: "Sách ghi", B: "Nên chú ý", C: "Ghi chép xưa" };
 
 export function DoHinhPhu({ dh }: { dh: DoHinh }) {
   const [hien, setHien] = useState(true);
+  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
   const [loc, setLoc] = useState<string | null>(null);
   const [chon, setChon] = useState<string | null>(null);
   const [phong, setPhong] = useState(false);
@@ -62,19 +64,19 @@ export function DoHinhPhu({ dh }: { dh: DoHinh }) {
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line px-3 text-sm hover:border-gold/50"
             data-testid="do-hinh-ban-goc">
             {hien ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
-            {hien ? "Xem bản khắc gốc" : "Hiện chú giải"}
+            {hien ? t.ban_khac : t.hien_chu_giai}
           </button>
           <button type="button" onClick={() => setPhong((v) => !v)} aria-pressed={phong}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line px-3 text-sm hover:border-gold/50 sm:hidden"
             data-testid="do-hinh-phong">
             {phong ? <ZoomOut className="size-4" aria-hidden /> : <ZoomIn className="size-4" aria-hidden />}
-            {phong ? "Thu nhỏ" : "Phóng to"}
+            {phong ? t.thu_nho : t.phong_to}
           </button>
           {hien && dh.nhom.length > 1 && (
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo nhóm">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.loc_nhom}>
               <button type="button" onClick={() => locNhom(null)} aria-pressed={loc === null}
                 className={cn("min-h-[36px] rounded-full border px-3 text-xs", loc === null ? "border-gold/60 bg-gold/10 text-fg" : "border-line text-fg-muted")}>
-                Tất cả
+                {t.tat_ca}
               </button>
               {dh.nhom.map((n) => (
                 <button key={n.ma} type="button" onClick={() => locNhom(n.ma)} aria-pressed={loc === n.ma}
@@ -91,7 +93,7 @@ export function DoHinhPhu({ dh }: { dh: DoHinh }) {
           onClick={hien ? (e) => { const p = ganNhat(e.clientX, e.clientY, 40); if (p) mo(p); } : undefined}
           onMouseMove={hien ? (e) => { const p = ganNhat(e.clientX, e.clientY, 18); if (p) mo(p, false); } : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ảnh gốc tự phục vụ, giữ đúng tỉ lệ để toạ độ khớp */}
-          <img src={anhDoHinh(dh.tep)} width={dh.rong} height={dh.cao} alt={`${dh.ten} — bản khắc gỗ ${dh.ten_han} trong ${dh.nguon_hien_thi}`}
+          <img src={anhDoHinh(dh.tep)} width={dh.rong} height={dh.cao} alt={t.anh_dh(dh.ten, dh.ten_han, dh.nguon_hien_thi)}
             className="block h-auto w-full select-none" loading="lazy" draggable={false} />
           {hien && diem.map((p) => (
             <button key={p.id} type="button" data-testid="do-hinh-diem" data-id={p.id}
@@ -106,12 +108,12 @@ export function DoHinhPhu({ dh }: { dh: DoHinh }) {
           ))}
         </div>
         </div>
-        <p className="mt-2 text-center text-xs text-fg-faint">Ảnh gốc: {dh.nguon_hien_thi}. Chấm chỉ là lớp chú giải phủ lên, bản khắc giữ nguyên.</p>
+        <p className="mt-2 text-center text-xs text-fg-faint">{t.anh_goc(dh.nguon_hien_thi)}</p>
       </div>
       <aside className="lg:sticky lg:top-28" aria-live="polite">
         {dang ? <TheDiem p={dang} onDong={() => setChon(null)} /> : (
           <div className="rounded-xl border border-line/70 p-4 text-sm text-fg-muted">
-            Rê chuột, chạm vào gần một chấm trên hình, hoặc dùng phím Tab, để đọc chữ khắc ở đó nghĩa là gì. Trên điện thoại, bấm Phóng to để chạm cho trúng.
+            {t.huong_dan_dh}
           </div>
         )}
         {dh.cau_khung && <p className="mt-3 text-xs leading-relaxed text-fg-faint">{dh.cau_khung}</p>}
@@ -121,17 +123,18 @@ export function DoHinhPhu({ dh }: { dh: DoHinh }) {
 }
 
 function TheDiem({ p, onDong }: { p: DiemDoHinh; onDong: () => void }) {
+  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
   return (
     <div className="rounded-xl border border-gold/40 bg-gold/[0.05] p-4" data-testid="do-hinh-the">
       <div className="flex items-start justify-between gap-3">
         <p className="font-serif text-2xl text-fg" lang="zh-Hant">{p.han}</p>
-        <button type="button" onClick={onDong} className="min-h-[36px] text-xs text-fg-muted hover:text-fg">Đóng</button>
+        <button type="button" onClick={onDong} className="min-h-[36px] text-xs text-fg-muted hover:text-fg">{t.dong}</button>
       </div>
       {p.am && <p className="text-sm italic text-fg-muted">{p.am}</p>}
       <p className="mt-2 font-medium text-fg">{p.ten}</p>
-      {p.muc && <p className="mt-1 text-xs text-fg-faint">{NHAN_MUC[p.muc]}</p>}
+      {p.muc && <p className="mt-1 text-xs text-fg-faint">{t.nhom[p.muc]}</p>}
       <p className="mt-2 text-[0.95rem] leading-relaxed">{p.y}</p>
-      {p.tuoi?.length ? <p className="mt-2 text-xs text-fg-muted">Tuổi (tuổi mụ): {p.tuoi.join(", ")}</p> : null}
+      {p.tuoi?.length ? <p className="mt-2 text-xs text-fg-muted">{t.tuoi_mu} {p.tuoi.join(", ")}</p> : null}
       {p.sach_ghi && (
         <p className="mt-3 border-l-2 border-gold/40 pl-3 text-sm">
           <span lang="zh-Hant" className="font-serif">{p.sach_ghi.han}</span>
@@ -139,7 +142,7 @@ function TheDiem({ p, onDong }: { p: DiemDoHinh; onDong: () => void }) {
           <span className="mt-0.5 block text-xs text-fg-faint">{p.sach_ghi.sach}</span>
         </p>
       )}
-      {p.duong && <Link href={p.duong} className="mt-3 inline-block text-sm text-gold underline decoration-gold/40 underline-offset-2">Đọc kỹ về vùng này</Link>}
+      {p.duong && <Link href={p.duong} className="mt-3 inline-block text-sm text-gold underline decoration-gold/40 underline-offset-2">{t.doc_ky_vung}</Link>}
     </div>
   );
 }

@@ -107,7 +107,8 @@ test.describe("/en/face-reading", () => {
     await expect(page.getByTestId("khao-sat-guong")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("anh-chan-dung")).toBeVisible();
     await expect(page.getByTestId("anh-ai-khoi")).toHaveCount(0);
-    await expect(page.getByTestId("nt-den-chi-tay")).toHaveCount(0);
+    // CT-EN: chỉ tay có bản Anh → lối vào trỏ /en/palmistry (không còn ẩn).
+    await expect(page.getByTestId("nt-den-chi-tay").getByRole("link")).toHaveAttribute("href", "/en/palmistry");
     await expect(page.getByTestId("nt-hoi-chua-co")).toBeVisible();
     await expect(page.getByRole("textbox", { name: /question/i })).toHaveCount(0);
     expect(await chuViet(page)).toEqual([]);

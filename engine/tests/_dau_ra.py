@@ -485,6 +485,39 @@ def luot_goi(client=None) -> list[Luot]:
         p(f"ky_mon.ngay.{viec or 'chung'}", "/v1/ky-mon/ngay", {"ngay": XEM, **({"viec": viec} if viec else {})})
     g("ky_mon.danh_muc", "/v1/ky-mon/danh-muc")
 
+    # ---- Chỉ tay (CT-EN): thư viện hai phái, đọc vân / cung / đường tự chọn, đo tay (ba phái), hai tay.
+    from tests import test_chi_tay_do as _ct
+    from tests import test_chi_tay_upgrade as _ctu
+    from app.kb import chi_tay_kb as _ctkb, chi_tay_tay_kb as _ctkt
+    g("chi_tay.thu_vien.dong", "/v1/chi-tay")
+    g("chi_tay.thu_vien.tay", "/v1/chi-tay?phai=tay")
+    _van = [x["ma"] for x in _ctkb.ds_van()]
+    _cung = {k: v["lua_chon"][0]["ma"] for k, v in _ctkb.cung_tay().items()}
+    _cau = (_ctkb._d().get("duong_chi") or {}).get("cau") or {}
+    _du = {k: v["lua_chon"][-1]["ma"] for k, v in _cau.items()}
+    for i in range(0, len(_van), 25):
+        p(f"chi_tay.doc.van{i}", "/v1/chi-tay/doc", {"van": _van[i:i + 25], "ngay_sinh": "1980-01-01"})
+    p("chi_tay.doc.cung_duong", "/v1/chi-tay/doc", {"cung": _cung, "duong": _du, "ngay_sinh": "1980-01-01"})
+    p("chi_tay.doc.tre", "/v1/chi-tay/doc", {"van": _van[:25], "cung": _cung, "ngay_sinh": "2015-01-01"})
+    _kt = _ctkt._d()
+    _go = {gm["ma"]: "day" for gm in _kt["go"]["muc"]}
+    _dt = {cc["ma"]: cc["lua_chon"][0]["ma"][len(cc["ma"]) + 1:] for dd in _kt["duong"] for cc in dd["cau"]}
+    _dtk = list(_dt)
+    for i in range(0, len(_dtk), 8):
+        p(f"chi_tay.doc.tay{i}", "/v1/chi-tay/doc", {"phai": "tay", **({"dang_tay": _kt["dang_tay"]["lua_chon"][0]["ma"], "go": _go} if not i else {}),
+                                                   "duong": {k: _dt[k] for k in _dtk[i:i + 8]}})
+    _tays = {"vua": _ct._anh(_ct._tay(), "phai"), "ngan": _ct._anh(_ct._tay(ngon=0.82, ngang=1.22), "phai"),
+             "dai": _ct._anh(_ct._tay(ngon=1.2, ngang=0.85), "trai")}
+    for ten, diem in _tays.items():
+        for ph in ("dong", "tay", "hop_nhat"):
+            p(f"chi_tay.do_tay.{ten}.{ph}", "/v1/chi-tay/do-tay",
+              {"dong_y": True, "phai": ph, "tay": "phai", "ty_le": 0.75, "diem": diem, "ngay_sinh": "1980-01-01",
+               **({"diem_3d": _ctu._diem_3d_mau(0.01), "duong_chi_goi_y": _ctu._DUONG_CHI_MAU} if ph == "hop_nhat" else {})})
+    p("chi_tay.hai_tay", "/v1/chi-tay/luan-giai-hai-tay",
+      {"dong_y": True, "trai": {"ty_le": 0.75, "diem": _tays["dai"], "diem_3d": _ctu._diem_3d_mau(0.01), "duong_chi_goi_y": _ctu._DUONG_CHI_MAU},
+       "phai": {"ty_le": 0.75, "diem": _tays["ngan"], "diem_3d": _ctu._diem_3d_mau(0.016), "duong_chi_goi_y": _ctu._DUONG_CHI_MAU},
+       "van": _van[:5], "cung": _cung, "duong": _du, "ngay_sinh": "1980-01-01"})
+
     # ---- Danh mục + trang kiến thức (cần client để đọc mục lục)
     if client is not None:
         ml = client.get("/v1/kb/trang").json().get("trang", [])
@@ -670,6 +703,8 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
 # Trường CHỈ có ở bản Anh (đường dẫn tiếng Anh của chính trang) — không phải dữ kiện, bản Việt không mang để golden giữ nguyên.
 KHOA_CHI_EN = {"slug_en", "duong_en", "ten_hien", "ho_tro"}   # ho_tro = đoạn hỗ trợ mềm (an_toan.ho_tro_mem_en), chỉ bản Anh
 # Trường SUY TỪ CHỮ (không phải dữ kiện): thuật ngữ nhận diện trong lời văn — chữ khác ngôn ngữ thì danh sách khác.
+# CT-EN: phiên âm Hán Việt (chuỗi) của vân / cung / đồ hình chỉ tay — chữ Việt nên CHỈ bản Việt có (bản Anh không in phiên âm).
+KHOA_PHIEN_AM = {"am", "am_ten"}
 KHOA_THEO_CHU = {"thuat_ngu", "thuat_ngu_bai", "phut_doc",   # thuat_ngu_bai = từ điển thuật ngữ của bài (RS-5 PR 3) — theo chữ   # phut_doc = số phút đọc, đếm theo chữ của ngôn ngữ
                  "sach_ghi",                  # SX-C: khối "sách xưa ghi" — lời Việt chưa dịch nên CHỈ bản Việt có (bản Anh: None)
                  "bo_sung_cung", "sach_vo_chong",   # UI-HHT: lớp tri thức thêm của trang cung phi + lệ vợ chồng (hai-cung) — KB chưa có bản Anh nên CHỈ bản Việt có
@@ -688,7 +723,7 @@ def khung(x: Any, duong: str = "$", ra: list[str] | None = None) -> list[str]:
     ra = [] if ra is None else ra
     if isinstance(x, dict):
         for k in sorted(x):
-            if k in KHOA_CHI_EN or k in KHOA_THEO_CHU:
+            if k in KHOA_CHI_EN or k in KHOA_THEO_CHU or (k in KHOA_PHIEN_AM and isinstance(x[k], str)):
                 continue
             khung(x[k], f"{duong}.{k}", ra)
     elif isinstance(x, list):

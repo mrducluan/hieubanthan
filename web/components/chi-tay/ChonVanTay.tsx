@@ -12,6 +12,9 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { anhVan, type DuongChi, type VanTay } from "@/lib/chi-tay";
 import { boHet, datDuong, datVan, useChonChiTay } from "@/lib/chi-tay-chon";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { kemNgonNgu } from "@/lib/sao-client";
+import { chuChiTay } from "@/lib/chu/chi-tay";
 
 /** Mỗi mục là một vân hoặc một cung (CT-2) — mục cung có thể không có tên Hán / ảnh. */
 type MucKq = Pick<VanTay, "ma" | "loi"> & { ten?: string; ten_han?: string; viec?: string; cung?: string; cau?: string };
@@ -20,6 +23,8 @@ type KetQua = { muc: MucKq[]; muc_cung?: MucKq[]; muc_duong?: MucKq[]; bo_nhom_c
 
 export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay[]; chuDe: { ma: string; ten: string }[]; tenCung?: Record<string, string>; duongChi?: DuongChi }) {
   const hs = useHoSo();
+  const { ngonNgu } = useNgonNgu();
+  const t = chuChiTay(ngonNgu === "en");
   const [loc, setLoc] = useState<string | null>(null);
   const luu = useChonChiTay();
   const [kq, setKq] = useState<KetQua | null>(null);
@@ -57,17 +62,17 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
     setDang(true); setLoi(null);
     const khoaGui = khoaChon;
     try {
-      const r = await fetch("/api/chi-tay/doc", {
+      const r = await fetch("/api/chi-tay/doc", kemNgonNgu("/api/chi-tay/doc", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...(chon.length ? { van: chon } : {}), ...(soCung ? { cung } : {}), ...(soDuong ? { duong } : {}), ...(hs ? { ngay_sinh: ngaySinhIso(hs) } : {}) }),
-      });
+      }));
       if (!r.ok) throw new Error();
       const j = (await r.json()) as KetQua;
       if (khoaGui !== khoaHienTai.current) return;
       setKq(j);
       cuonToi.current = true;
       ghi("chart_interacted", { mo_dun: "chitay", kind: "doc_van", so_van: chon.length, so_cung: soCung, so_duong: soDuong });
-    } catch { setLoi("Máy chủ đang bận, bạn thử lại sau ít phút."); }
+    } catch { setLoi(t.ban_ron); }
     finally { setDang(false); }
   };
 
@@ -75,7 +80,7 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
     <div data-testid="chon-van-tay">
       {duongChi && duongChi.cau.length > 0 && (
         <div className="mb-8 rounded-2xl border border-line/70 p-4" data-testid="duong-chi">
-          <h3 className="text-lg">Ba đường chỉ lớn của bạn</h3>
+          <h3 className="text-lg">{t.ba_duong}</h3>
           <p className="mt-1 text-sm text-fg-muted">{duongChi.gioi_thieu}</p>
           <div className="mt-3 space-y-3">
             {duongChi.cau.map((c) => (
@@ -96,11 +101,11 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
               </fieldset>
             ))}
           </div>
-          <p className="mt-3 text-xs text-fg-faint">Máy không tự dò đường chỉ trên ảnh — bạn tự nhìn tay mình rồi chọn.</p>
+          <p className="mt-3 text-xs text-fg-faint">{t.may_khong_do}</p>
         </div>
       )}
-      <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo chủ đề">
-        {[{ ma: null as string | null, ten: "Tất cả" }, ...chuDe].map((c) => (
+      <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t.loc_aria}>
+        {[{ ma: null as string | null, ten: t.tat_ca }, ...chuDe].map((c) => (
           <button key={c.ma ?? "tat-ca"} type="button" onClick={() => setLoc(c.ma)} aria-pressed={loc === c.ma}
             className={cn("min-h-[36px] rounded-full border px-3 text-xs", loc === c.ma ? "border-gold/60 bg-gold/10 text-fg" : "border-line text-fg-muted")}>
             {c.ten}
@@ -117,12 +122,12 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
                   co ? "border-gold ring-2 ring-gold/50" : "border-line/70 hover:border-gold/50")}>
                 {/* Chỉ phần lòng bàn tay (nửa dưới hình khắc) — dải chữ tên ở đầu hình đã in ở dưới thẻ. */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bản khắc tự phục vụ */}
-                <img src={anhVan(v.anh)} width={v.rong} height={v.cao} alt={`Hình ${v.ten_han} (${v.ten}) trong sách`} loading="lazy"
+                <img src={anhVan(v.anh)} width={v.rong} height={v.cao} alt={t.anh_van(v.ten_han, v.ten)} loading="lazy"
                   className="aspect-[3/4] w-full object-cover object-bottom" draggable={false} />
                 <span className="block bg-bg/90 px-1.5 py-1 text-[0.72rem] leading-tight text-fg">{v.ten}</span>
                 {co && <span className="absolute right-1 top-1 rounded-full bg-gold p-0.5 text-bg"><Check className="size-3.5" aria-hidden /></span>}
               </button>
-              <button type="button" onClick={() => setPhong(v)} aria-label={`Phóng to hình ${v.ten}`} data-testid="phong-van" data-ma={v.ma}
+              <button type="button" onClick={() => setPhong(v)} aria-label={t.phong_to_van(v.ten)} data-testid="phong-van" data-ma={v.ma}
                 className="absolute left-0 top-0 grid size-10 place-items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
                 <span className="grid size-7 place-items-center rounded-full bg-bg/80 text-fg shadow"><Maximize2 className="size-3.5" aria-hidden /></span>
               </button>
@@ -132,65 +137,64 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
       </ul>
       <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 md:bottom-3 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur">
         <p className="text-sm text-fg-muted" data-testid="chon-tom-tat">{chon.length || soCung || soDuong
-          ? `Đã chọn ${[chon.length ? `${chon.length} hình vân` : "", soCung ? `${soCung} cung trên ảnh tay` : "", soDuong ? `${soDuong} điều về đường chỉ` : ""].filter(Boolean).join(", ")}.`
-          : "Chạm vào hình vân giống tay bạn (chọn được nhiều)."}</p>
+          ? t.da_chon(chon.length, soCung, soDuong)
+          : t.cham_van}</p>
         {(chon.length > 0 || soCung > 0 || soDuong > 0) && (
           <button type="button" onClick={() => { boHet(); setKq(null); }}
             className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-line px-3 text-sm">
-            <X className="size-4" aria-hidden /> Bỏ chọn
+            <X className="size-4" aria-hidden /> {t.bo_chon}
           </button>
         )}
         <button type="button" onClick={doc} disabled={(!chon.length && !soCung && !soDuong) || dang} data-testid="doc-van-tay"
           className="ml-auto min-h-[44px] rounded-full bg-gold px-5 text-sm font-medium text-bg disabled:opacity-50">
-          {dang ? "Đang đọc…" : "Xem sách xưa nói gì"}
+          {dang ? t.dang_doc : t.doc_van}
         </button>
-        {kq && <a href="#ket-qua-chi-tay" className="w-full text-xs text-gold underline underline-offset-2" data-testid="co-ket-qua">Đã có kết quả — xem bên dưới ↓</a>}
+        {kq && <a href="#ket-qua-chi-tay" className="w-full text-xs text-gold underline underline-offset-2" data-testid="co-ket-qua">{t.co_ket_qua}</a>}
       </div>
       {loi && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-amber-600" role="alert">
           <span>{loi}</span>
           <button type="button" onClick={doc} disabled={dang} className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-line px-3 text-fg" data-testid="doc-thu-lai">
-            <RotateCcw className="size-4" aria-hidden /> Thử lại
+            <RotateCcw className="size-4" aria-hidden /> {t.thu_lai}
           </button>
         </div>
       )}
       {kq && (
         <>
           <section id="ket-qua-chi-tay" className="mt-6 scroll-mt-24 space-y-4" aria-live="polite" data-testid="ket-qua-van-tay">
-            <h3 ref={tieuDeKq} tabIndex={-1} className="text-xl outline-none">{soCung || soDuong ? "Sách xưa nói gì về bàn tay bạn" : "Sách xưa nói gì về những vân bạn chọn"}</h3>
+            <h3 ref={tieuDeKq} tabIndex={-1} className="text-xl outline-none">{soCung || soDuong ? t.kq_tay : t.kq_van}</h3>
             {[...(kq.muc_duong ?? []), ...(kq.muc_cung ?? []), ...kq.muc].map((m, i) => (
               <article key={`${i}-${m.ma}`} className="rounded-2xl border border-line/70 p-4" data-testid={m.cau ? "kq-duong" : m.cung ? "kq-cung" : "kq-van"}>
-                <p className="font-medium text-fg">{m.ten ?? (m.cau ? tenCau[m.cau] ?? "Đường chỉ" : m.cung ? tenCung[m.cung] ?? `Cung ${m.cung}` : m.ma)}{" "}
+                <p className="font-medium text-fg">{m.ten ?? (m.cau ? tenCau[m.cau] ?? t.duong_chi : m.cung ? tenCung[m.cung] ?? t.cung(m.cung) : m.ma)}{" "}
                   {m.ten_han && <span lang="zh-Hant" className="font-serif text-fg-muted">{m.ten_han}</span>}</p>
                 <p className="mt-2 leading-relaxed">{m.loi}</p>
-                {m.viec && <p className="mt-2 text-sm text-fg-muted"><span className="text-fg">Việc nên làm:</span> {m.viec}</p>}
+                {m.viec && <p className="mt-2 text-sm text-fg-muted"><span className="text-fg">{t.viec_nen_lam}</span> {m.viec}</p>}
               </article>
             ))}
             {!kq.muc.length && !kq.muc_cung?.length && !kq.muc_duong?.length && kq.bo_nhom_c === 0 && (
-              <p className="text-sm text-fg-muted">Sách không có câu riêng cho những lựa chọn này (vd “bình thường”). Thử chọn thêm hình vân giống tay bạn.</p>
+              <p className="text-sm text-fg-muted">{t.khong_cau}</p>
             )}
             {kq.bo_nhom_c > 0 && (
               <p className="text-sm text-fg-muted">
-                {hs ? `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ dành cho người từ 16 tuổi, nên không hiện ở đây.`
-                  : `${kq.bo_nhom_c} mục bạn chọn có lời sách chỉ hiện khi biết bạn đã đủ 16 tuổi — lưu hồ sơ (ngày sinh) để xem đủ.`}
+                {hs ? t.bo_c_co_hs(kq.bo_nhom_c) : t.bo_c_chua_hs(kq.bo_nhom_c)}
               </p>
             )}
             {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
           </section>
-          <CuoiBaiDoc moDun="chitay" cauHoi="Lời đọc bàn tay này có giúp bạn hiểu mình hơn không?" />
+          <CuoiBaiDoc moDun="chitay" cauHoi={t.hoi_cuoi} />
         </>
       )}
       <Sheet open={phong !== null} onOpenChange={(o) => { if (!o) setPhong(null); }}>
         {phong && (
-          <SheetContent title={phong.ten} description={`${phong.ten_han} · hình khắc trong sách`} data-testid="phong-van-hop">
+          <SheetContent title={phong.ten} description={`${phong.ten_han} · ${t.hinh_trong_sach}`} data-testid="phong-van-hop">
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bản khắc tự phục vụ */}
-            <img src={anhVan(phong.anh)} width={phong.rong} height={phong.cao} alt={`Hình ${phong.ten_han} (${phong.ten}) trong sách`}
+            <img src={anhVan(phong.anh)} width={phong.rong} height={phong.cao} alt={t.anh_van(phong.ten_han, phong.ten)}
               className="mx-auto max-h-[55dvh] w-auto rounded-xl bg-[#e9dcc0] object-contain" />
-            <p className="mt-4 leading-relaxed">{phong.nhom === "C" ? "Hàm ý theo ghi chép xưa: " : ""}{phong.y}{phong.ham_y ? ` ${phong.ham_y}` : ""}</p>
+            <p className="mt-4 leading-relaxed">{phong.nhom === "C" ? t.ham_y_c : ""}{phong.y}{phong.ham_y ? ` ${phong.ham_y}` : ""}</p>
             <button type="button" onClick={() => bat(phong.ma)} aria-pressed={chon.includes(phong.ma)} data-testid="phong-van-chon"
               className={cn("mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium",
                 chon.includes(phong.ma) ? "border-gold bg-gold text-bg" : "border-gold/60 text-fg")}>
-              {chon.includes(phong.ma) && <Check className="size-4" aria-hidden />} Giống tay tôi
+              {chon.includes(phong.ma) && <Check className="size-4" aria-hidden />} {t.giong_tay}
             </button>
           </SheetContent>
         )}

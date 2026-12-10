@@ -7,7 +7,7 @@ Khoá:
   - kho nguồn đủ khuôn kho nguồn tiếng Anh (`can_doi_chieu`, `chuong[].doan`), không còn vỏ giấy phép Gutenberg;
   - lời Việt không tên bệnh, không tuổi / tuổi thọ, không "sẽ"; câu trích không nói sống chết / bệnh; chữ "sức khoẻ" chỉ khi
     kèm "không thay lời bác sĩ" (CT-CV3: đường Thuỷ Tinh, vòng cổ tay);
-  - đầu ra phái Tây `/v1/chi-tay/doc`: đường / gò đang có mang `kinh_dien` (một lần mỗi đường / gò), bản Anh không có.
+  - đầu ra phái Tây `/v1/chi-tay/doc`: đường / gò đang có mang `kinh_dien` (một lần mỗi đường / gò), bản Anh cũng có (CT-EN, bản phủ en/).
 """
 from __future__ import annotations
 
@@ -99,5 +99,9 @@ def test_doc_phai_tay_co_kinh_dien():
     for k in kd:
         assert k["mat_tich_cuc"] and k["mat_tieu_cuc_can_chu_y"] and k["trich"] and k["nguon"]
     r_en = c.post("/v1/chi-tay/doc?ngon_ngu=en", json={"phai": "tay", "go": {"jupiter": "day"}})
-    if r_en.status_code == 200:
-        assert not any(m.get("kinh_dien") for m in r_en.json()["muc"])
+    assert r_en.status_code == 200   # CT-EN: bản Anh cũng có khối kinh điển (bản phủ en/), cùng mục, cùng câu trích
+    kd_en = [m["kinh_dien"] for m in r_en.json()["muc"] if m.get("kinh_dien")]
+    kd_vi = [m["kinh_dien"] for m in c.post("/v1/chi-tay/doc", json={"phai": "tay", "go": {"jupiter": "day"}}).json()["muc"]
+             if m.get("kinh_dien")]
+    assert kd_en and [k["ma"] for k in kd_en] == [k["ma"] for k in kd_vi]
+    assert [k["trich"] for k in kd_en] == [k["trich"] for k in kd_vi]   # câu trích vốn tiếng Anh, không đổi

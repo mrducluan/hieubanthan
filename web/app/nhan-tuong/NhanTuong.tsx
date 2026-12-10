@@ -111,16 +111,14 @@ export function NhanTuong() {
     <>
       <DauMang Icon={ScanFace} hinh="nhan-tuong" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />
       {/* RS-2: lối vào hai trang cùng mảng ngay đầu trang (trước chỉ có một dòng ở cuối trang). */}
-      {!en && (
-        <nav aria-label="Cùng mảng Nhân tướng" className="mx-auto -mt-4 mb-8 flex max-w-5xl flex-wrap gap-2 text-sm" data-testid="nt-loi-vao">
-          <Link href="/chi-tay" className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
-            <Hand className="size-4" aria-hidden /> Xem chỉ tay theo sách xưa
+      <nav aria-label={en ? "Also in face & hand reading" : "Cùng mảng Nhân tướng"} className="mx-auto -mt-4 mb-8 flex max-w-5xl flex-wrap gap-2 text-sm" data-testid="nt-loi-vao">
+          <Link href={en ? "/en/palmistry" : "/chi-tay"} className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
+            <Hand className="size-4" aria-hidden /> {en ? "Palm reading: old Chinese books & Western palmistry" : "Xem chỉ tay theo sách xưa"}
           </Link>
-          <Link href="/nhan-tuong/do-hinh" className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
+          {!en && <Link href="/nhan-tuong/do-hinh" className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
             <BookOpen className="size-4" aria-hidden /> Đồ hình tướng mặt trên bản khắc gỗ
-          </Link>
+          </Link>}
         </nav>
-      )}
     </>
   );
   // ANH-1: tải ảnh chân dung đứng ngay dưới đầu trang (chỉ khi chưa có bài đọc); gợi ý điền vào khảo sát trên máy.
@@ -201,7 +199,7 @@ export function NhanTuong() {
           <BaoCaoNhanTuong bc={bc} boVi={ks.bo_vi} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten_ban")}
             onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu} />
           <div className="mt-6">
-            <CuoiBaiDoc moDun="nhantuong" cauHoi={t("cuoi.hoi")} khongCta={en} />
+            <CuoiBaiDoc moDun="nhantuong" cauHoi={t("cuoi.hoi")} />
           </div>
         </section>
       )}
@@ -222,7 +220,10 @@ export function NhanTuong() {
         </>}
       </section>
 
-      {!en && <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">
+      {en ? <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">
+        Read your hands too: <Link href="/en/palmistry" className="text-gold underline underline-offset-2">Palm reading online</Link> — photograph
+        your palm (the photo never leaves your device) to see the eight palaces on your own hand, or pick the patterns that match yours.
+      </p> : <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">
         Xem thêm bàn tay: <Link href="/chi-tay" className="text-gold underline underline-offset-2">Xem chỉ tay theo sách xưa</Link> — chụp
         lòng bàn tay (ảnh không rời máy) để thấy tám cung trên tay mình, hoặc chọn hình vân giống tay mình.
       </p>}
