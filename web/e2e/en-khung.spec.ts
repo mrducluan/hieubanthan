@@ -165,6 +165,29 @@ test.describe("trên trình duyệt", () => {
     expect(await (await request.get("/sitemap-en.xml")).text()).toContain("/en/about");
   });
 
+  test("EN-SUPPORT: /en/support có nút PayPal (liên kết ra paypal.com, tab mới), ví crypto bằng chữ Anh, hreflang hai chiều, nút ở chân trang bản Anh; chân trang bản Việt không đổi", async ({ page, request }) => {
+    await page.goto("/en/support");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const nut = page.getByTestId("ung-ho-paypal-nut");
+    const href = (await nut.getAttribute("href"))!;
+    const x = new URL(href);
+    expect(x.origin + x.pathname).toBe("https://www.paypal.com/donate/");
+    expect(x.searchParams.get("business")).toBe("donate-e2e@example.com");
+    expect(await nut.getAttribute("target")).toBe("_blank");
+    expect(await nut.getAttribute("rel")).toContain("noopener");
+    await expect(page.getByTestId("ung-ho-vi")).toContainText("TE2eTestWalletAddress000000000000");
+    await expect(page.getByTestId("ung-ho-vi").getByRole("button", { name: /Copy .* wallet address/ })).toHaveCount(1);
+    expect(await page.locator("main").innerText()).not.toMatch(VIET);
+    const html = await (await request.get("/en/support")).text();
+    expect(html).toMatch(/hreflang="vi" href="[^"]*\/ung-ho"/i);
+    expect(await (await request.get("/ung-ho")).text()).toMatch(/hreflang="en" href="[^"]*\/en\/support"/i);
+    expect(await (await request.get("/sitemap-en.xml")).text()).toContain("/en/support");
+    await page.goto("/en");
+    await expect(page.getByTestId("chan-trang").locator('a[href="/en/support"]')).toHaveCount(1);
+    await page.goto("/");
+    await expect(page.getByTestId("chan-trang").locator('a[href="/ung-ho"]')).toHaveCount(1);
+  });
+
   test("LANG-1: chấm \"có bản Anh\" chỉ ở trang có trang Anh tương đương; bấm cờ nhớ lựa chọn và thẻ \"Continue in English\" chỉ hiện cho người đã chọn EN", async ({ page }) => {
     // Lúc trang tải dần, thanh đầu trang dự phòng (Suspense) và thanh thật có thể cùng nằm trong DOM — chờ còn một thanh.
     const mot = () => expect(page.locator("[data-thanh-dau]")).toHaveCount(1);
