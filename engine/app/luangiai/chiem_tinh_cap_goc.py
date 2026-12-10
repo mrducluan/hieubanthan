@@ -17,11 +17,18 @@ def _kb() -> dict:
 
 
 def loi_cap(d1: str, d2: str, loai: str) -> dict | None:
-    """{"y", "viec"} của cặp (d1, d2) ở nhóm góc của `loai`; None khi cặp không có lời riêng (điểm phụ, hai sao chậm)."""
+    """{"y", "viec", "diem_sang", "nen_de_y"} của cặp (d1, d2) ở nhóm góc của `loai`; None khi cặp không có lời riêng
+    (điểm phụ, hai sao chậm). Mỗi cặp luôn có đủ hai vế: góc trùng / thuận lấy `y` làm điểm sáng, góc căng lấy `y`
+    làm điều nên để ý; vế còn lại viết riêng trong KB (quy tắc chủ dự án: lời không chung chung, rõ tốt và cần lưu ý)."""
     if d1 not in _THU_TU or d2 not in _THU_TU:
         return None
     a, b = sorted((d1, d2), key=_THU_TU.__getitem__)
     kb = _kb()
     nhom = kb["nhom_goc"].get(loai)
     o = kb["cap"].get(f"{a}|{b}")
-    return o.get(nhom) if o and nhom else None
+    e = o.get(nhom) if o and nhom else None
+    if not e:
+        return None
+    if nhom == "cang":
+        return {**e, "nen_de_y": e["y"]}
+    return {**e, "diem_sang": e["y"]}

@@ -1,4 +1,5 @@
 "use client";
+import { HaiVe } from "./KhungTransit";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 
 /** CT-NB — "Điều nổi bật nhất của bản đồ sao": chỉ VẼ khối `noi_bat` engine trả (chủ tinh bản đồ, cụm sao, nguyên tố,
@@ -9,6 +10,9 @@ export interface MucNoiBat {
   tieu_de: string;
   loi: string;
   viec: string;
+  /** Vế còn lại của lời (quy tắc: luôn rõ điểm tốt và điều nên để ý). */
+  diem_sang?: string | null;
+  nen_de_y?: string | null;
   can_cu: string;
   hanh_tinh: string[];
   /** Đợt 4: mã kiểm chứng (engine cũ không có → không hiện nút). */
@@ -40,6 +44,7 @@ export function NoiBatBanDo({ nb, en, onChon }: { nb?: NoiBat | null; en: boolea
                 {m.tieu_de}
               </p>
               <p className="mt-1.5 leading-relaxed text-fg-muted">{m.loi}</p>
+              <HaiVe sang={m.diem_sang} y={m.nen_de_y} en={en} />
               <p className="mt-2 text-sm font-medium text-jade">
                 <span className="sr-only">{en ? "Try this: " : "Việc nên làm: "}</span>
                 {m.viec}

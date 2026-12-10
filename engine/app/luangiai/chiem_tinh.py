@@ -198,6 +198,66 @@ def _qua_nha(natal: dict, transit: dict) -> list[dict]:
     return ra
 
 
+def _ngay_hien(iso: str) -> str:
+    d = dt.date.fromisoformat(iso[:10])
+    if ngon_ngu.la_viet():
+        return f"{d.day:02d}/{d.month:02d}/{d.year}"
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def _giai_doan(khung: dict | None, hn: dt.date) -> dict | None:
+    """Giai đoạn của đợt transit theo ngày chạm đúng ĐÃ TÍNH (khung): sắp chạm · đang chạm (±7 ngày) · giữa các lần
+    chạm (đi lùi) · đang tách · áp sát không chạm. Chỉ đọc ngày, không đổi xếp hạng / mức."""
+    if not khung:
+        return None
+    mau = _kb_tr()["doc_them"]["giai_doan"]
+    lan = [dt.date.fromisoformat(x[:10]) for x in khung["lan_dinh"]]
+    if not lan:
+        return {"ma": "ap_sat", "loi": mau["ap_sat"]}
+    gan = min(lan, key=lambda d: abs((d - hn).days))
+    if abs((gan - hn).days) <= 7:
+        return {"ma": "dang_cham", "loi": mau["dang_cham"].format(ngay_cham=_ngay_hien(gan.isoformat()))}
+    qua = [d for d in lan if d < hn]
+    toi = [d for d in lan if d > hn]
+    if not qua:
+        return {"ma": "sap_cham", "loi": mau["sap_cham"].format(
+            so_ngay=(toi[0] - hn).days, ngay_cham=_ngay_hien(toi[0].isoformat()))}
+    if toi and len(lan) == 2:
+        return {"ma": "giua", "loi": mau["giua_2"].format(
+            ngay_qua=_ngay_hien(qua[-1].isoformat()), ngay_toi=_ngay_hien(toi[0].isoformat()))}
+    if toi:
+        return {"ma": "giua", "loi": mau["giua"].format(
+            so_lan=len(lan), da_qua=len(qua), ngay_qua=_ngay_hien(qua[-1].isoformat()),
+            ngay_toi=_ngay_hien(toi[0].isoformat()))}
+    if khung.get("mo_cuoi"):
+        return None  # chưa biết ngày ra khỏi tầm: không nói "đang tách tới …"
+    return {"ma": "tach_ra", "loi": mau["tach_ra"].format(
+        ngay_qua=_ngay_hien(qua[-1].isoformat()), den_ngay=_ngay_hien(khung["den_ngay"]))}
+
+
+def _noi_dien_ra(natal: dict, transit: dict, t: dict, ten_natal: str) -> dict | None:
+    """Mảng diễn ra: nhà gốc hành tinh transit đang đi qua × nhà của điểm gốc bị chạm (cần giờ sinh)."""
+    if not natal.get("nha"):
+        return None
+    dinh = [n["kinh_do"] for n in natal["nha"]]
+    if t["natal"] in ("asc", "mc"):
+        so_goc = 1 if t["natal"] == "asc" else 10
+    elif t["natal"] in natal["thien_the"]:
+        so_goc = ctl.nha_cua_kinh_do(natal["thien_the"][t["natal"]]["kinh_do"], dinh)
+    else:
+        return None
+    tr = transit["thien_the_transit"].get(t["transit"])
+    if not tr:
+        return None
+    so_tr = ctl.nha_cua_kinh_do(tr["kinh_do"], dinh)
+    nha = _kb_nha()["nha"]
+    mau = _kb_tr()["doc_them"]["noi_dien_ra"]
+    loi = (mau["cung"] if so_tr == so_goc else mau["khac"]).format(
+        nha_transit=nha[str(so_tr)]["linh_vuc"], so_transit=so_tr,
+        nha_goc=nha[str(so_goc)]["linh_vuc"], so_goc=so_goc, ten_natal=ten_natal)
+    return {"nha_transit": so_tr, "nha_goc": so_goc, "loi": loi}
+
+
 def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict, theo_cap: bool = False) -> list[dict]:
     """`theo_cap` (chỉ bản đồ gốc một người): cặp hành tinh có lời riêng thì `cach_doc` là lời của đúng cặp + `viec`,
     lời chung của loại góc giữ ở `cach_doc_chung`."""
@@ -215,6 +275,8 @@ def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict, theo_cap: bool 
         }
         if theo_cap:
             muc["viec"] = rieng["viec"] if rieng else None
+            muc["diem_sang"] = rieng["diem_sang"] if rieng else lg.get("diem_sang")
+            muc["nen_de_y"] = rieng["nen_de_y"] if rieng else lg.get("nen_de_y")
             muc["cach_doc_chung"] = lg["cach_doc"]
         out.append(muc)
     return out
@@ -410,6 +472,7 @@ def doc_ban_do_chiem_tinh(
         "transit_noi_bat": [
             {
                 **t,
+                "noi_dien_ra": _noi_dien_ra(natal, transit, t, _ten_diem(t["natal"], kb_ht)),
                 "ten_transit": _ten_diem(t["transit"], kb_ht),
                 "ten_natal": _ten_diem(t["natal"], kb_ht),
                 "ten_loai": kb_gc["loai_goc"][t["loai"]]["ten"],
@@ -426,6 +489,10 @@ def doc_ban_do_chiem_tinh(
         "qua_nha": _qua_nha(natal, transit),
         "moc_chu_ky_doi": moc_doi,
     }
+
+    for t in van_han["transit_noi_bat"]:
+        # Đọc thêm (ban biên tập): giai đoạn của đợt theo ngày chạm đúng đã tính; None khi không xác định được.
+        t["giai_doan"] = _giai_doan(t["khung"], hn)
 
     cau_noi = (
         _cau_noi_dong_tay(ngay_sinh, gio_sinh, gioi_tinh, natal, transit, kb_ht, noi_sinh=noi_sinh, vung_vn=vung_vn)

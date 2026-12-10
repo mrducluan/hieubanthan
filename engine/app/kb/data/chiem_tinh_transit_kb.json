@@ -1,6 +1,7 @@
 {
  "_nguon": "CT-NB đợt 3: 10 hành tinh transit — 10 tổng quan + 120 qua 12 nhà + 594 góc chiếu tới điểm gốc. Ý rút từ Planets in Transit (Robert Hand, 1976 — chủ dự án báo đã được tác giả / chủ sách đồng ý, văn bản giấy phép đang gửi), viết lại hoàn toàn bằng lời ban biên tập (chế độ 1: không một câu nguyên văn); lời sức khoẻ chỉ ở mức nhịp sinh hoạt (SK-1). Nguyên văn chỉ qua chế độ 2 (kb/ban_quyen.py) sau khi đối chiếu giấy phép.",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_trang_thai": "bien_tap",
+ "_duyet": "Chủ dự án đọc duyệt 2026-12-10",
  "source_id": "robert_hand_1976_bien_tap",
  "school_id": "chiem_tinh_tay",
  "tong_quan": {
@@ -5075,6 +5076,21 @@
    "diem_sang": "Nếu cả hai bên đều tôn trọng quyền lợi của nhau và không ai cố lấn át ai, nguồn năng lượng mạnh mẽ này có thể chuyển hóa thành sự hợp tác vô cùng sôi nổi. Các môn thể thao đồng đội là cách giải tỏa rất sáng tạo.",
    "nen_de_y": "Sự đối đầu gay gắt dễ xảy ra với đối tác, bạn đời hoặc những người bất đồng quan điểm công khai. Khi cảm thấy bức bối, hãy đặc biệt cẩn trọng trong vận động và khi sử dụng vật sắc nhọn để tránh va chạm ngoài ý muốn.",
    "viec_ung_dung": "Hãy giữ thái độ linh hoạt, biết lắng nghe và nhượng bộ đúng lúc với người thân hoặc đối tác để tránh cuộc đấu cái tôi vô ích. Chọn các hoạt động thể chất nhóm lành mạnh thay vì những bộ môn quá mạo hiểm."
+  }
+ },
+ "doc_them": {
+  "_ghi_chu": "Câu đọc thêm cho mỗi transit nổi bật: đang ở giai đoạn nào của đợt (dựa trên ngày chạm đúng đã tính) và chuyện diễn ra ở mảng nào (nhà hành tinh transit đang đi qua × nhà của điểm gốc). Ban biên tập viết, không lấy từ sách.",
+  "giai_doan": {
+   "sap_cham": "Góc này đang tới gần, còn khoảng {so_ngay} ngày nữa thì chạm đúng (ngày {ngay_cham}). Đây là lúc nhận ra chuyện gì đang dần lên và chuẩn bị trước, thay vì đợi nó tới mới xoay xở.",
+   "dang_cham": "Góc này đang chạm đúng (ngày {ngay_cham}). Chuyện nó nói tới thường rõ nhất quanh mấy tuần này, nên đây là lúc nhìn thẳng vào nó và quyết cách làm.",
+   "giua": "Đợt này chạm đúng {so_lan} lần vì hành tinh đi lùi rồi đi tiếp. Bạn đã qua lần {da_qua} (ngày {ngay_qua}), lần tới vào ngày {ngay_toi}. Lần đầu thường mở ra vấn đề, lần giữa để xem lại, lần cuối để chốt cách làm.",
+   "tach_ra": "Góc này đã chạm đúng lần cuối vào ngày {ngay_qua} và đang tách dần, còn trong tầm ảnh hưởng tới khoảng {den_ngay}. Đây là lúc gom lại điều đã học được và biến nó thành nếp quen hằng ngày.",
+   "ap_sat": "Hành tinh tiến sát rồi quay đầu, không chạm đúng góc trong đợt này. Chuyện nó nói tới có mặt nhưng nhẹ, nên để ý là đủ, không cần thay đổi lớn.",
+   "giua_2": "Đợt này chạm đúng hai lần vì hành tinh đi lùi rồi đi tiếp. Bạn đã qua lần đầu (ngày {ngay_qua}), lần sau vào ngày {ngay_toi}. Lần đầu thường mở ra vấn đề, lần sau để chốt cách làm."
+  },
+  "noi_dien_ra": {
+   "khac": "Chuyện này đi qua mảng {nha_transit} (nhà {so_transit}) và chạm vào mảng {nha_goc} (nhà {so_goc}, nơi {ten_natal} nằm trong bản đồ gốc). Việc ở mảng thứ nhất thường kéo theo thay đổi ở mảng thứ hai.",
+   "cung": "Chuyện này dồn vào một mảng: {nha_transit} (nhà {so_transit}), cũng là nơi {ten_natal} nằm trong bản đồ gốc."
   }
  }
 }

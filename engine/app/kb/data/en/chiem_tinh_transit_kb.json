@@ -1,6 +1,7 @@
 {
  "_nguon": "CT-NB round 3: 10 transiting planets — 10 overviews + 120 house transits + 594 aspects to natal points. Ideas drawn from Planets in Transit (Robert Hand, 1976 — the owner reports the author / rights holder has consented, written licence in transit), fully rewritten by the editorial team (mode 1: no verbatim sentence); health wording kept at daily-rhythm level. Verbatim text only via mode 2 (kb/ban_quyen.py) once the licence is checked.",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_trang_thai": "bien_tap",
+ "_duyet": "Chủ dự án đọc duyệt 2026-12-10",
  "source_id": "robert_hand_1976_bien_tap",
  "school_id": "chiem_tinh_tay",
  "tong_quan": {
@@ -5075,6 +5076,21 @@
    "diem_sang": "When both sides feel their interests are respected and neither tries to dominate, this intense energy can fuel dynamic teamwork. Cooperative physical activities, such as team sports, offer a constructive outlet.",
    "nen_de_y": "Direct confrontations with partners, spouses, or rivals are more likely now. If you feel frustrated, take extra care during physical activity and around sharp tools to avoid avoidable mishaps.",
    "viec_ung_dung": "Adopt a conciliatory, fair-minded approach with close partners instead of turning differences into an ego battle. Release tension through safe team sports or active collaboration rather than risky pursuits."
+  }
+ },
+ "doc_them": {
+  "_ghi_chu": "Extra reading for each highlighted transit: which phase of the transit you are in (from the computed exact dates) and where it plays out (house the transiting planet crosses × house of the natal point). Written by the editors, not taken from the book.",
+  "giai_doan": {
+   "sap_cham": "This aspect is building, about {so_ngay} days before it turns exact ({ngay_cham}). Now is the time to notice what is slowly coming up and prepare, rather than waiting until it arrives.",
+   "dang_cham": "This aspect is exact now ({ngay_cham}). What it points to usually shows most clearly over these few weeks, so this is the moment to look at it directly and decide how to handle it.",
+   "giua": "This transit turns exact {so_lan} times because the planet goes retrograde and then moves on. You have passed contact {da_qua} ({ngay_qua}); the next one is on {ngay_toi}. The first contact tends to raise the issue, the middle one to review it, the last one to settle how you will handle it.",
+   "tach_ra": "This aspect was exact for the last time on {ngay_qua} and is separating, still within range until about {den_ngay}. Now is the time to gather what you learned and turn it into a daily habit.",
+   "ap_sat": "The planet came close and turned back without making the exact aspect this time. What it points to is present but light, so keeping an eye on it is enough; no big change is needed.",
+   "giua_2": "This transit turns exact twice because the planet goes retrograde and then moves on. You have passed the first contact ({ngay_qua}); the second is on {ngay_toi}. The first contact tends to raise the issue, the second to settle how you will handle it."
+  },
+  "noi_dien_ra": {
+   "khac": "This plays out through the area of {nha_transit} (house {so_transit}) and touches the area of {nha_goc} (house {so_goc}, where your natal {ten_natal} sits). What happens in the first area tends to bring changes in the second.",
+   "cung": "This is concentrated in one area: {nha_transit} (house {so_transit}), which is also where your natal {ten_natal} sits."
   }
  }
 }

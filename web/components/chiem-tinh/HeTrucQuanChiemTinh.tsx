@@ -4,6 +4,7 @@
 //   2. Bản đồ 4 Nguyên Tố × 3 Phẩm Chất & Bảng Phẩm Giá Cổ Điển Ptolemy (Essential Dignities)
 //   3. Đường Thời Gian Chu Kỳ Đời (Jupiter / Saturn / Uranus / Chiron Return Timeline)
 // Bất biến bảng màu: 0% sắc đỏ — chỉ dùng Gold (#E5C76B), Jade (#34D399), Moon (#7DD3FC), Amber (#FBBF24), Slate (#94A3B8).
+import { HaiVe } from "./KhungTransit";
 import { useEffect, useMemo, useState } from "react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,9 @@ export interface GocChieuDayDu extends GocChieuBieuDo {
   cach_doc: string;
   /** CT-NB đợt 2: việc nên làm của đúng cặp hành tinh (bản đồ gốc). */
   viec?: string | null;
+  /** Hai vế của đúng cặp hành tinh (bản đồ gốc): điểm sáng + điều nên để ý. */
+  diem_sang?: string | null;
+  nen_de_y?: string | null;
 }
 
 export interface OHanhTinhMaTran {
@@ -428,7 +432,11 @@ export function HeTrucQuanChiemTinh({
                   )}
                 </div>
               </div>
-              <p className="mt-1.5 leading-relaxed text-fg-muted">{gocDangXem.cach_doc}</p>
+              {gocDangXem.diem_sang || gocDangXem.nen_de_y ? (
+                <HaiVe sang={gocDangXem.diem_sang} y={gocDangXem.nen_de_y} en={en} />
+              ) : (
+                <p className="mt-1.5 leading-relaxed text-fg-muted">{gocDangXem.cach_doc}</p>
+              )}
               {gocDangXem.viec && <p className="mt-1 font-medium text-jade" data-testid="goc-viec">{gocDangXem.viec}</p>}
             </div>
           )}

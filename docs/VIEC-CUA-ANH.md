@@ -14,9 +14,10 @@
 - [ ] Mở `/chiem-tinh`, lập bản đồ có giờ sinh: dưới "Ba điểm nổi bật" có khối **"Điều nổi bật nhất của bản đồ sao"** (3–6 mục); bấm một hành tinh → chi tiết có phần "Ở nhà N".
 - [x] Đọc duyệt hai tệp lời đợt 1 (anh duyệt 2026-12-10).
 - [x] (anh duyệt 2026-12-10) Đọc duyệt lời đợt 2: `engine/app/kb/data/chiem_tinh_cap_goc_kb.json` (35 cặp hành tinh × trùng / thuận / căng, + bản `en/`). Thử: bấm một dây góc chiếu trên vòng bản đồ sao, lời là của đúng hai hành tinh kèm việc nên làm.
-- [ ] Đọc duyệt kho transit `engine/app/kb/data/chiem_tinh_transit_kb.json` (724 mục bản viết lại, + `en/`). Thử: `/chiem-tinh` → Vòng đôi → ba transit đầu có tiêu đề, lời và khung thời gian; mục "Hành tinh chậm đang đi qua nhà nào".
+- [x] (anh duyệt 2026-12-10) Đọc duyệt kho transit `engine/app/kb/data/chiem_tinh_transit_kb.json` (724 mục bản viết lại, + `en/`). Em thêm câu "giai đoạn của đợt" (sắp chạm / đang chạm / giữa các lần chạm / đang tách) và "mảng diễn ra" (nhà hành tinh transit đi qua × nhà điểm gốc). Thử: `/chiem-tinh` → Vòng đôi → ba transit đầu có tiêu đề, lời và khung thời gian; mục "Hành tinh chậm đang đi qua nhà nào".
 - [ ] Gửi em bản giấy phép *Planets in Transit* khi có (đăng trực tuyến, thương mại, bản gốc hay bản dịch, cấp cho đơn vị nào, thời hạn) — chỉ cần cho phần nguyên văn; bản viết lại đã dùng được.
 - [ ] Sau khi PR 498 merge: đóng #488, #493, #495.
+- [ ] Xem thử quy tắc "hai vế" (anh dặn 2026-12-10): mọi lời chiêm tinh có nhãn **Điểm sáng** và **Nên để ý** — dây góc chiếu, mục nổi bật, ba transit đầu, hành tinh chậm qua nhà. Em đã viết thêm vế còn thiếu cho 35 cặp góc, 5 loại góc chung, Mộc / Thổ qua 12 nhà, 8 mốc chu kỳ đời, hợp đôi, điểm nổi bật (vi + en).
 
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
 

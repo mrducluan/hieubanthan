@@ -30,8 +30,8 @@
     }
   },
   "jupiter_return": {
-    "dang_trong": "Jupiter is returning to its natal sign (about once every 12 years): a favorable time to expand your learning, your outlook, and a few well-chosen, goodwill connections.",
-    "binh_thuong": "Jupiter is broadening your experience in a new area, away from its natal position; go deeper in your learning before you scale up."
+    "dang_trong": "Jupiter is returning to its natal sign (about every 12 years). The upside: a good time to widen study, vision and goodwill connections. Watch for: promising and accepting more than you can carry — be selective with invitations.",
+    "binh_thuong": "Jupiter is widening your experience in a new area away from its natal place. The upside: room to learn something new. Watch for: scaling up before you are steady leaves you short of breath — learn deeply first."
   },
   "solar_return": {
     "giai_thich": "The moment the Sun returns to the exact zodiac degree it held at your birth marks the central theme of your new year of life."
@@ -39,35 +39,35 @@
   "moc_chu_ky_doi": {
     "jupiter_1": {
       "ten": "First Jupiter Return",
-      "y_nghia": "Your early awareness widens and your first love of learning takes shape."
+      "y_nghia": "The upside: curiosity and an early belief in learning take shape. Watch for: learning by whim — adults can help the child keep one small, steady study habit."
     },
     "jupiter_2": {
       "ten": "Second Jupiter Return",
-      "y_nghia": "Stepping into a wider world, trying out career directions, and forming a worldview of your own."
+      "y_nghia": "The upside: stepping into a wider world, trying career paths and your own outlook. Watch for: trying too many things at once — pick two or three directions and go deep enough."
     },
     "saturn_1": {
       "ten": "First Saturn Return",
-      "y_nghia": "The threshold of real adulthood: choosing long-term commitments and taking responsibility for your own path."
+      "y_nghia": "The upside: a real threshold of adulthood — choosing long-term commitments and owning your path. Watch for: pressure to settle everything now or regret over past choices — change step by step, not all at once."
     },
     "jupiter_3": {
       "ten": "Third Jupiter Return",
-      "y_nghia": "Your expertise matures; you collaborate more deeply and share what you've built up more widely."
+      "y_nghia": "The upside: mature expertise, deeper partnerships, sharing what you have built up. Watch for: too many invitations — protect time for your main work and family."
     },
     "uranus_doi_xung": {
       "ten": "Midlife Uranus Opposition",
-      "y_nghia": "A season that rekindles the independence you once set aside, so you can refresh the way you live — with a clear head."
+      "y_nghia": "The upside: rekindling a wish for independence you once set aside, to refresh how you live. Watch for: the urge to drop everything and start over — test changes on a small scale first."
     },
     "jupiter_4": {
       "ten": "Fourth Jupiter Return",
-      "y_nghia": "A broad, seasoned outlook comes into its own, well suited to leading, mentoring, and lifelong learning."
+      "y_nghia": "The upside: a broad, mature view that suits leading, mentoring and lifelong learning. Watch for: taking on others' responsibilities — hand tasks back and save your energy."
     },
     "chiron_hoi_quy": {
       "ten": "Chiron Return",
-      "y_nghia": "Gently making peace with old hurts and turning experience into understanding that helps others."
+      "y_nghia": "The upside: making peace with old hurts and turning experience into understanding that supports others. Watch for: old pain may resurface — talk to someone you trust rather than carrying it alone."
     },
     "saturn_2": {
       "ten": "Second Saturn Return",
-      "y_nghia": "Letting go of burdens you no longer need, keeping your stamina, and leaving behind a solid body of experience."
+      "y_nghia": "The upside: shedding burdens you no longer need and passing on solid experience. Watch for: feeling slowed down or overlooked — keep steady movement and one useful task each day."
     }
   }
 }

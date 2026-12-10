@@ -29,6 +29,29 @@ export function KhungTransit({ k, en }: { k?: KhungThoiGian | null; en: boolean 
   );
 }
 
+/** Hai vế của mọi lời luận chiêm tinh: điểm sáng (ngọc) + điều nên để ý (hổ phách, không đỏ) — quy tắc chủ dự án:
+ *  lời không chung chung, luôn nêu rõ điểm tốt và điểm cần lưu ý. Chỉ vẽ chữ engine trả. */
+export function HaiVe({ sang, y, en, nho = false }: { sang?: string | null; y?: string | null; en: boolean; nho?: boolean }) {
+  if (!sang && !y) return null;
+  const co = nho ? "text-xs" : "";
+  return (
+    <div className={`mt-1 space-y-0.5 leading-relaxed ${co}`} data-testid="ct-hai-ve">
+      {sang && (
+        <p className="text-fg">
+          <b className="font-semibold text-jade">{en ? "Upside: " : "Điểm sáng: "}</b>
+          {sang.replace(/^(Điểm tốt|The upside)\s*:\s*/i, "")}
+        </p>
+      )}
+      {y && (
+        <p className="text-fg-muted">
+          <b className="font-semibold text-[rgb(var(--chuy-chu))]">{en ? "Watch for: " : "Nên để ý: "}</b>
+          {y.replace(/^(Nên để ý|Watch for)\s*:\s*/i, "")}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Lời một mục kho transit (bản viết lại, CT-NB đợt 3). */
 export interface DocTransit { tieu_de: string; tom_tat: string; diem_sang: string; nen_de_y: string; viec_ung_dung: string }
 
@@ -46,7 +69,7 @@ export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha:
           </summary>
           <p className="mt-1 font-medium text-fg">{x.doc!.tieu_de}</p>
           <p className="mt-0.5 text-fg-muted">{x.doc!.tom_tat}</p>
-          <p className="mt-0.5 text-fg-muted">{x.doc!.nen_de_y}</p>
+          <HaiVe sang={x.doc!.diem_sang} y={x.doc!.nen_de_y} en={en} />
           <p className="mt-0.5 text-jade">{x.doc!.viec_ung_dung}</p>
         </details>
       ))}
