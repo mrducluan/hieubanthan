@@ -41,5 +41,328 @@
     "tay": "Sun in {mat_troi} · Moon in {mat_trang}",
     "tay_asc": " · {asc} Rising.",
     "tay_khong_asc": " (birth hour unknown, so no Ascendant is assigned)."
+  },
+  "cau_noi_v2": {
+    "_trang_thai": "nhap_ai_cho_duyet",
+    "tieu_de": "East and West look at five areas of your life",
+    "giai_thich": "The Eastern side is the level that the Zi Wei and BaZi readings already gave each area. The Western side counts signs in your birth chart: planets in that area's houses, the strength of the house ruler, and slow planets touching your natal points. The two sides are not converted into each other or added into one score; where they agree the picture is firmer, where they differ each shows a different side.",
+    "thieu_gio": "No birth time yet: the Eastern side can't be compared, and the Western side can only read your core character (Sun, Moon) and this year.",
+    "thieu_noi_sinh": "The Eastern side can't be compared yet: it needs a birthplace from the list of provinces, cities or foreign cities.",
+    "tom": {
+      "cung": "In {mang}, East and West point the same way.",
+      "lech": "In {mang}, the two sides see it differently — read the comparison closely.",
+      "khong": "No area has enough data on both sides yet."
+    },
+    "he": {
+      "tuvi": "Zi Wei",
+      "battu": "BaZi",
+      "tay": "Birth chart"
+    },
+    "chieu": {
+      "mo": "Opening sign",
+      "siet": "Tightening sign"
+    },
+    "it_dau_hieu": "The birth chart shows no clear sign in this area — the Western side stays at balanced.",
+    "pham_gia": {
+      "vuong_dia": "in its own sign (strong)",
+      "vuong_ton": "in its exaltation (strong)",
+      "vuong_dia_kiem_vuong_ton": "in its own sign and exalted (very strong)",
+      "tu_dia": "in its detriment (harder to use)",
+      "suy_dia": "in its fall (harder to use)"
+    },
+    "goc": {
+      "trung_hop": "conjunct",
+      "tam_hop": "trine",
+      "luc_hop": "sextile",
+      "vuong_goc": "square",
+      "doi_xung": "opposite"
+    },
+    "diem": {
+      "mat_troi": "natal Sun",
+      "mat_trang": "natal Moon",
+      "asc": "the Ascendant",
+      "mc": "the Midheaven"
+    },
+    "xen_ghep": "The birth chart sees {muc}, like {cung}; {khac}.",
+    "xen_khac": "{he} rates it {muc}",
+    "mau_dau_hieu": {
+      "cat_trong_nha": "{ht} sits in house {nha}",
+      "hung_trong_nha": "{ht} sits in house {nha}",
+      "chu_manh": "The ruler of house {nha} is {ht}, {pg}",
+      "chu_kem": "The ruler of house {nha} is {ht}, {pg}",
+      "chu_o_goc": "The ruler of house {nha} is {ht}, placed in angular house {nha_chu}",
+      "chu_o_kho": "The ruler of house {nha} is {ht}, placed in house {nha_chu} (a difficult house)",
+      "sang_manh": "{ht} in {cung}, {pg}",
+      "sang_kem": "{ht} in {cung}, {pg}",
+      "chu_ban_do_manh": "Chart ruler {ht} in {cung}, {pg}",
+      "chu_ban_do_kem": "Chart ruler {ht} in {cung}, {pg}",
+      "chu_ban_do_goc": "Chart ruler {ht} placed in angular house {nha_chu}",
+      "nam_han_manh": "The profected year falls on house {nha}; the year's ruler {ht} is {pg}",
+      "nam_han_kem": "The profected year falls on house {nha}; the year's ruler {ht} is {pg}",
+      "moc_cham": "{ht} {goc} {diem} (first exact {ngay})",
+      "cham_cang": "{ht} {goc} {diem} (first exact {ngay})"
+    },
+    "truc": {
+      "ban_nga": {
+        "ten": "Core character",
+        "cau_hoi": "How steady am I when I carry things alone?",
+        "dong": {
+          "tuvi": "Life Palace level",
+          "battu": "Energy chapter"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Both sides see a solid inner base",
+            "diem_sang": "You can stand on your own when no one backs you, and people trust you with work.",
+            "nen_de_y": "A solid base easily turns into carrying everything and rarely asking for help, until you're worn out.",
+            "viec": "This week hand one task you always do yourself to someone else, and let them do it their way."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Both sides see moderate inner strength that shifts with circumstances",
+            "diem_sang": "You know when to push and when to lean on others; you're not rigid.",
+            "nen_de_y": "When things get unsettled, you lose your rhythm faster than in calm times.",
+            "viec": "Keep one fixed daily habit (bedtime, a walk) as an anchor when everything else changes."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Both sides see that you need more outside support",
+            "diem_sang": "You're attuned to people and do better in a team than alone.",
+            "nen_de_y": "Carrying things alone for long drains you and feeds self-doubt.",
+            "viec": "Pick one person you trust to talk to before each big decision, and book a time with them this month."
+          },
+          "tay_cao": {
+            "tieu_de": "The birth chart sees you stronger than the Eastern charts rate",
+            "diem_sang": "In temperament you have clear will and expression.",
+            "nen_de_y": "The Eastern charts suggest your stamina or background isn't as thick as your will — you may promise more than you can carry.",
+            "viec": "Before taking on new work, write down the real hours you have each week and commit by that number, not by mood."
+          },
+          "tay_thap": {
+            "tieu_de": "The Eastern charts see a better base than your birth chart shows",
+            "diem_sang": "Your circumstances and stamina support you quite well.",
+            "nen_de_y": "Inside, you may doubt yourself or hold back, so you don't use the base you have.",
+            "viec": "Each week voice one opinion in a group, however small, to get used to using what you've got."
+          },
+          "xen": {
+            "tieu_de": "Each system shows a different side of your character",
+            "diem_sang": "Some parts of you are very steady, some are still in practice.",
+            "nen_de_y": "It's easy to judge yourself by your best or worst day — both skew the picture.",
+            "viec": "Write down three things you finished on your own this month without reminders — that's the steady part."
+          },
+          "mot_phia": {
+            "tieu_de": "Only one side can be read so far",
+            "diem_sang": "The side we have still hints at how you stand on your own.",
+            "nen_de_y": "One side isn't enough to say for sure.",
+            "viec": "Add your birth time and birthplace so both sides can be compared."
+          }
+        }
+      },
+      "cong_viec": {
+        "ten": "Work & position",
+        "cau_hoi": "Should I push my career or change roles?",
+        "dong": {
+          "tuvi": "Career chapter",
+          "battu": "Career chapter"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Both sides see work as an area where you get recognized",
+            "diem_sang": "You do well in roles with clear responsibility and your name on them.",
+            "nen_de_y": "Ease can lead you to take on too many roles at once and let quality slip.",
+            "viec": "Pick one career goal for the next 6 months and tell your manager or main client in one concrete sentence."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Both sides see steady work where results match effort",
+            "diem_sang": "No major obstacle; solid work keeps your place.",
+            "nen_de_y": "No big push either — waiting for luck usually takes long.",
+            "viec": "Learn one skill that adds value to your current job, with a set finish date."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Both sides see work as an area that needs more initiative",
+            "diem_sang": "Hard work teaches you fast and clarifies what you want.",
+            "nen_de_y": "Friction with managers or processes is likely; changing jobs while upset often leads to the wrong choice.",
+            "viec": "Before deciding to change jobs, make three columns — gains, losses, unknowns — and ask someone in the field."
+          },
+          "tay_cao": {
+            "tieu_de": "The birth chart sees stronger career drive than the Eastern charts rate",
+            "diem_sang": "You have clear ambition and the will to rise.",
+            "nen_de_y": "By the Eastern charts, circumstances or timing don't fully back that ambition yet — impatience is likely.",
+            "viec": "Keep the ambition but break it into 3-month steps, each with a measurable result."
+          },
+          "tay_thap": {
+            "tieu_de": "The Eastern charts see better career chances than your confidence suggests",
+            "diem_sang": "Your environment and helpful people at work support you well.",
+            "nen_de_y": "You may be underrating yourself and passing on good offers.",
+            "viec": "Next time someone offers a new role, ask for details before saying no."
+          },
+          "xen": {
+            "tieu_de": "Each system shows a different side of your work",
+            "diem_sang": "There's an easy side (people, chances) and a side that needs effort (stamina, process).",
+            "nen_de_y": "You may decide based on whichever side is loudest that week.",
+            "viec": "Separate what relies on people from what relies on your own effort, and invest in the weaker part."
+          },
+          "mot_phia": {
+            "tieu_de": "Only one side can be read so far",
+            "diem_sang": "The side we have still points a direction for work.",
+            "nen_de_y": "Without a birth time there's no 10th house or Career chapter to compare.",
+            "viec": "Add your birth time so both sides can be compared."
+          }
+        }
+      },
+      "tien_bac": {
+        "ten": "Money & assets",
+        "cau_hoi": "Am I good at earning and keeping money?",
+        "dong": {
+          "tuvi": "Wealth chapter",
+          "battu": "Wealth chapter"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Both sides see money as an area with a favorable base",
+            "diem_sang": "You can earn and you notice financial openings.",
+            "nen_de_y": "Ease can make you careless and spend big before money arrives.",
+            "viec": "Set a rule: any expense over one month's income waits 7 days before you decide. This is not investment advice."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Both sides see enough money, growing through discipline",
+            "diem_sang": "No major leak in how you keep money.",
+            "nen_de_y": "Money rarely grows on its own without a clear plan.",
+            "viec": "Automatically move a fixed share into a separate account on payday. This is not investment advice."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Both sides see money as something to hold more tightly",
+            "diem_sang": "Once you have rules, you follow them and see clear results.",
+            "nen_de_y": "Shared money, lending and emotional spending can drain you.",
+            "viec": "Don't lend or co-invest without clear paperwork; pay down the highest-interest debt first. This is not investment advice."
+          },
+          "tay_cao": {
+            "tieu_de": "The birth chart sees you earning more easily than the Eastern charts rate",
+            "diem_sang": "You have the mindset and drive to make money.",
+            "nen_de_y": "The Eastern charts flag keeping money — you can earn it but it leaks.",
+            "viec": "Track spending for 30 days to see where money goes, then cut the largest unnecessary item. This is not investment advice."
+          },
+          "tay_thap": {
+            "tieu_de": "The Eastern charts see better fortune than how you're using money",
+            "diem_sang": "Your financial base and outside opportunities are fairly sound.",
+            "nen_de_y": "You may be too cautious or anxious and miss ways of earning that suit you.",
+            "viec": "Look into one manageable side income this month, and ask someone who's done it before starting. This is not investment advice."
+          },
+          "xen": {
+            "tieu_de": "Each system shows a different side of money",
+            "diem_sang": "There's an easy side (earning, chances) and a side that needs effort (keeping, spending) — each system stresses one.",
+            "nen_de_y": "It's easy to look at one side and make a big decision.",
+            "viec": "Keep two records — income and spending — and fix the weaker one first. This is not investment advice."
+          },
+          "mot_phia": {
+            "tieu_de": "Only one side can be read so far",
+            "diem_sang": "The side we have still gives a hint about money.",
+            "nen_de_y": "Without a birth time there's no 2nd or 8th house and no Wealth chapter to compare.",
+            "viec": "Add your birth time so both sides can be compared."
+          }
+        }
+      },
+      "tinh_cam": {
+        "ten": "Love & partnership",
+        "cau_hoi": "How are love and marriage for me?",
+        "dong": {
+          "tuvi": "Love chapter",
+          "battu": "Love chapter"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Both sides see love as an area full of goodwill",
+            "diem_sang": "You meet compatible people easily and keep warmth for a long time.",
+            "nen_de_y": "Ease can make you take the relationship for granted and tend it less.",
+            "viec": "This week spend one phone-free evening with the person closest to you and ask them something you've never asked."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Both sides see a stable relationship that grows through talking",
+            "diem_sang": "No major obstacle; when you understand each other you can go far.",
+            "nen_de_y": "Over time it can fade because both of you are busy.",
+            "viec": "Set one small shared habit each week (a meal, a walk) and keep it."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Both sides see love asking you to speak up more clearly",
+            "diem_sang": "You have depth; once committed you're very genuine.",
+            "nen_de_y": "Misunderstandings come from silence or holding things in; expectations drift apart.",
+            "viec": "When something bothers you, say it within a day as 'I feel… because…', instead of letting it pile up."
+          },
+          "tay_cao": {
+            "tieu_de": "The birth chart sees you more open to love than the Eastern charts rate",
+            "diem_sang": "You have appeal and a clear wish to connect.",
+            "nen_de_y": "The Eastern charts flag circumstances, timing or the person beside you — strong feelings aren't always a good fit.",
+            "viec": "Before a big commitment, let the relationship go through at least one real disagreement to see how you both handle it."
+          },
+          "tay_thap": {
+            "tieu_de": "The Eastern charts see better romantic chances than you believe",
+            "diem_sang": "There's a good person or opportunity near you.",
+            "nen_de_y": "You may be guarded and hesitant to open up, so you let it pass.",
+            "viec": "Say yes to one meetup or message a friend you care about this month."
+          },
+          "xen": {
+            "tieu_de": "Each system shows a different side of love",
+            "diem_sang": "There's a warm side (feelings) and a side that needs effort (circumstances, how you talk).",
+            "nen_de_y": "One clash can easily hide all the good parts.",
+            "viec": "Write three things you value in the other person and three you'd change; share both, the valued ones first."
+          },
+          "mot_phia": {
+            "tieu_de": "Only one side can be read so far",
+            "diem_sang": "The side we have still gives a hint about love.",
+            "nen_de_y": "Without a birth time there's no 7th or 5th house and no Love chapter to compare.",
+            "viec": "Add your birth time so both sides can be compared."
+          }
+        }
+      },
+      "nam_nay": {
+        "ten": "This year",
+        "cau_hoi": "Should I push forward or hold steady this year?",
+        "dong": {
+          "tuvi": "This Year chapter",
+          "battu": "This Year chapter"
+        },
+        "loi": {
+          "cung_thuan": {
+            "tieu_de": "Both sides see this year opening up for you",
+            "diem_sang": "Good for starting new things, widening your circle, taking a bigger role.",
+            "nen_de_y": "An open year makes it easy to take on too much at once.",
+            "viec": "Choose at most two big goals for this year and write a start month for each."
+          },
+          "cung_can_bang": {
+            "tieu_de": "Both sides see a steady year",
+            "diem_sang": "Good for strengthening what you already have.",
+            "nen_de_y": "Few surprise boosts; to move fast you have to build momentum yourself.",
+            "viec": "Finish one unfinished project from last year before opening a new one."
+          },
+          "cung_can_chu_dong": {
+            "tieu_de": "Both sides see this year as one to move slowly and surely",
+            "diem_sang": "A good year to fix foundations, learn and prepare for next year.",
+            "nen_de_y": "Rushed big decisions (job change, loans, co-investing) often need redoing.",
+            "viec": "Let big decisions sit for a week before finalizing, and ask an outsider's view."
+          },
+          "tay_cao": {
+            "tieu_de": "The birth chart sees a more open year than the Eastern charts rate",
+            "diem_sang": "You'll have drive, ideas and new offers.",
+            "nen_de_y": "By the Eastern charts the year's rhythm isn't as favorable — doable, but costlier than planned.",
+            "viec": "Take the chances but budget one and a half times the time and money you planned."
+          },
+          "tay_thap": {
+            "tieu_de": "The Eastern charts see a better year than you feel",
+            "diem_sang": "This year's circumstances support you quite a bit.",
+            "nen_de_y": "Inside you may be tired or under pressure, so the year feels heavier than it is.",
+            "viec": "Protect your energy first (enough sleep, fewer side tasks), then use chances when they come."
+          },
+          "xen": {
+            "tieu_de": "Each system shows a different side of this year",
+            "diem_sang": "There's a favorable side and a side to hold steady, depending on the task.",
+            "nen_de_y": "It's easy to stick one label on the whole year.",
+            "viec": "Use the 12-month table in the Birth chart & timing tab to time each task instead of deciding for the whole year."
+          },
+          "mot_phia": {
+            "tieu_de": "Only one side can be read so far",
+            "diem_sang": "The side we have still gives a hint about this year.",
+            "nen_de_y": "One side isn't enough to say for sure.",
+            "viec": "Add your birth time so both sides can be compared."
+          }
+        }
+      }
+    }
   }
 }

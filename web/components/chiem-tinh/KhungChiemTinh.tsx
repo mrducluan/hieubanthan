@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { BanDoSaoSvg, ChuGiaiBanDo, MAU_GOC, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
+import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { HaiVe, KhungTransit, QuaNha, type DocTransit, type KhungThoiGian } from "./KhungTransit";
@@ -987,19 +988,7 @@ export function KhungChiemTinh() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {kq.cau_noi_dong_tay.bon_chieu.map((c) => (
-                  <div key={c.ma} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-xs">
-                    <p className="text-sm font-semibold text-fg">{c.ten}</p>
-                    <p className="mt-2 leading-relaxed text-fg-muted">
-                      <b className="text-gold">{en ? "Eastern lens:" : "Phương Đông:"}</b> {c.phuong_dong}
-                    </p>
-                    <p className="mt-1.5 leading-relaxed text-fg-muted">
-                      <b className="text-jade">{en ? "Western lens:" : "Phương Tây:"}</b> {c.phuong_tay}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <CauNoiDongTay than={thanBaoCao} en={en} />
 
               <div className="flex flex-wrap gap-4 pt-2 text-xs">
                 <Link href={en ? "/en/zi-wei-dou-shu" : "/tu-vi"} className="inline-flex items-center gap-1 text-gold hover:underline">
