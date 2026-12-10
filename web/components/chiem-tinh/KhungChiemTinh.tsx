@@ -81,6 +81,19 @@ interface KetQuaBanDo {
     tom_tat_phuong_dong: string;
     tom_tat_phuong_tay: string;
     bon_chieu: { ma: string; ten: string; phuong_dong: string; phuong_tay: string }[];
+    nhip_thoi_van_hien_tai?: {
+      nam_xem: number;
+      ngay_xem: string;
+      tieu_de: string;
+      phuong_dong: { luu_nien: string; dai_van: string | null; tom_tat: string };
+      phuong_tay: {
+        chu_ky_lon: string[];
+        transit_nen_noi_bat: string[];
+        nha_trong_tam: string | null;
+        tom_tat: string;
+      };
+      goi_y_doc_song_song: string;
+    };
   } | null;
 }
 
@@ -732,6 +745,14 @@ export function KhungChiemTinh() {
                   transitNhipNgan={kq.van_han.transit_nhip_ngan}
                   transitQuaNha={kq.van_han.transit_qua_nha}
                   transitFallback={kq.van_han.transit_noi_bat}
+                  dauVaoLich={{
+                    ngay_sinh: vaoBanDo?.nguoi.ngay_sinh ?? kq.dau_vao?.ngay_sinh ?? ngaySinh,
+                    gio_sinh: vaoBanDo?.nguoi.gio_sinh ?? kq.dau_vao?.gio_sinh ?? null,
+                    noi_sinh: vaoBanDo?.nguoi.noi_sinh ?? null,
+                    vung_vn: vaoBanDo?.nguoi.vung_vn,
+                    he_nha: kq.he_nha?.ma === "placidus" ? "placidus" : "whole_sign",
+                    ngay_xem: kq.van_han.ngay_xem,
+                  }}
                   en={en}
                 />
               </div>
@@ -786,6 +807,41 @@ export function KhungChiemTinh() {
                   <p className="mt-1 text-fg">{kq.cau_noi_dong_tay.tom_tat_phuong_tay}</p>
                 </div>
               </div>
+
+              {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai && (
+                <div
+                  className="space-y-3 rounded-xl border border-gold/35 bg-bg/60 p-4 text-xs"
+                  data-testid="ct-cau-noi-thoi-van"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-fg">
+                      {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.tieu_de}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-fg-faint">
+                      {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.goi_y_doc_song_song}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-gold/30 bg-gold/5 p-3">
+                      <p className="font-semibold text-gold">{en ? "Eastern Timing (BaZi)" : "Vận thời Phương Đông (Bát tự)"}</p>
+                      <p className="mt-1 leading-relaxed text-fg-muted">
+                        {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.phuong_dong.tom_tat}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-jade/30 bg-jade/5 p-3">
+                      <p className="font-semibold text-jade">{en ? "Western Cycles (Transits)" : "Nhịp chu kỳ Phương Tây (Transit)"}</p>
+                      {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.phuong_tay.chu_ky_lon.length > 0 && (
+                        <p className="mt-1 font-medium text-gold">
+                          {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.phuong_tay.chu_ky_lon.join(" · ")}
+                        </p>
+                      )}
+                      <p className="mt-1 leading-relaxed text-fg-muted">
+                        {kq.cau_noi_dong_tay.nhip_thoi_van_hien_tai.phuong_tay.tom_tat}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {kq.cau_noi_dong_tay.bon_chieu.map((c) => (
