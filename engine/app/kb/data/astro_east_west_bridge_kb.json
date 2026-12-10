@@ -47,6 +47,17 @@
     "noi": ", ",
     "tay": "Mặt Trời {mat_troi} · Mặt Trăng {mat_trang}",
     "tay_asc": " · Cung Mọc {asc}.",
-    "tay_khong_asc": " (chưa rõ giờ sinh nên không gán Cung Mọc)."
+    "tay_khong_asc": " (chưa rõ giờ sinh nên không gán Cung Mọc).",
+    "tv_tieu_de": "Đối chiếu nhịp thời vận năm {nam}",
+    "tv_goi_y": "Đặt hai dòng thời gian cạnh nhau để thấy bối cảnh năm (Đông) cùng nhịp chuyển động tâm lý – hành động (Tây), không quy đổi hay gộp điểm.",
+    "tv_dong_ln": "Lưu niên {can} {chi} ({nam}) · Thập thần: {thap_than}.",
+    "tv_dong_dv": " Đại vận {can} {chi} ({tu_nam}–{den_nam}).",
+    "tv_dong_khong_dv": " (Đang trước mốc khởi Đại vận hoặc khuyết giờ sinh).",
+    "tv_tay_goc": "Góc nền nổi bật: {ds}.",
+    "tv_tay_khong_goc": "Ngày xem hiện không có góc chiếu ngoại tinh sát đỉnh.",
+    "tv_tay_nha": " {ds}.",
+    "tv_tay_nha_muc": "{ht} đi qua Nhà {nha}",
+    "tv_tay_chu_ky_jr": "Mộc tinh hồi quy (~12 năm)",
+    "tv_lech": "lệch {orb}°"
   }
 }

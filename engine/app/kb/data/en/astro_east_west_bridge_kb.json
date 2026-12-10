@@ -39,6 +39,17 @@
     "noi": ", ",
     "tay": "Sun in {mat_troi} · Moon in {mat_trang}",
     "tay_asc": " · {asc} Rising.",
-    "tay_khong_asc": " (Ascendant omitted without birth hour)."
+    "tay_khong_asc": " (Ascendant omitted without birth hour).",
+    "tv_tieu_de": "East–West Timing Comparison ({nam})",
+    "tv_goi_y": "Read both timelines side by side to pair the annual seasonal climate (East) with active outer-planet cycles (West), without merging them into one score.",
+    "tv_dong_ln": "Annual Pillar {can} {chi} ({nam}) · Ten God: {thap_than}.",
+    "tv_dong_dv": " Current 10-year Luck Pillar: {can} {chi} ({tu_nam}–{den_nam}).",
+    "tv_dong_khong_dv": " (Before first Luck Pillar or birth hour omitted).",
+    "tv_tay_goc": "Active major transits: {ds}.",
+    "tv_tay_khong_goc": "No tight outer-planet aspect is exact on the selected date.",
+    "tv_tay_nha": " {ds}.",
+    "tv_tay_nha_muc": "{ht} transiting House {nha}",
+    "tv_tay_chu_ky_jr": "Jupiter Return (~12y cycle)",
+    "tv_lech": "orb {orb}°"
   }
 }

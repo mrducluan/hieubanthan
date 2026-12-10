@@ -109,3 +109,40 @@ def test_transit_lich_thieu_gio_sinh_va_api():
         json={"ngay_sinh": "1994-09-10", "ngay_xem": "2026-09-10", "khoa": "tho_tinh:nha:10"},
     )
     assert r_nha.status_code == 422
+
+
+def test_cau_noi_van_han_dong_tay_song_ngu_cd1():
+    """Ý tưởng 2: Cầu nối Vận Hạn Đông–Tây đặt song song Lưu Niên/Đại Vận vs Transit nền, sạch dấu Việt ở EN, không chấm điểm."""
+    import re
+
+    dau_viet = re.compile(
+        r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]"
+    )
+    payload = {
+        "ngay_sinh": "1994-09-10",
+        "gio_sinh": "09:30",
+        "gioi_tinh": "nu",
+        "noi_sinh": "ha-noi",
+        "ngay_xem": "2026-12-10",
+    }
+    vi = _C.post("/v1/chiem-tinh/ban-do", json=payload).json()
+    tv_vi = vi["cau_noi_dong_tay"]["nhip_thoi_van_hien_tai"]
+    assert tv_vi["nam_xem"] == 2026
+    assert "Bính Ngọ" in tv_vi["phuong_dong"]["luu_nien"]
+    assert tv_vi["phuong_dong"]["dai_van"] and "Kỷ Tỵ" in tv_vi["phuong_dong"]["dai_van"]
+    assert tv_vi["phuong_tay"]["nha_trong_tam"]
+    assert "diem" not in tv_vi and "score" not in tv_vi
+
+    en = _C.post("/v1/chiem-tinh/ban-do", json=payload, headers={"x-ngon-ngu": "en"}).json()
+    tv_en = en["cau_noi_dong_tay"]["nhip_thoi_van_hien_tai"]
+    assert tv_en["nam_xem"] == 2026
+    assert "Bing Wu" in tv_en["phuong_dong"]["luu_nien"]
+    for text in (
+        tv_en["tieu_de"],
+        tv_en["goi_y_doc_song_song"],
+        tv_en["phuong_dong"]["luu_nien"],
+        tv_en["phuong_dong"]["dai_van"] or "",
+        tv_en["phuong_dong"]["tom_tat"],
+        tv_en["phuong_tay"]["tom_tat"],
+    ):
+        assert not dau_viet.search(text), f"Rò rỉ dấu Việt ở EN: {text}"

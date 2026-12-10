@@ -169,6 +169,10 @@ def _cau_noi_dong_tay(
     kb_ht: dict,
     noi_sinh: str | None = None,
     vung_vn: str = "north",
+    ngay_xem: dt.date | None = None,
+    ds_transit_nen: list[dict] | None = None,
+    ds_transit_nha: list[dict] | None = None,
+    kb_vh: dict | None = None,
 ) -> dict:
     """CD-1: đặt hai hệ cạnh nhau, không quy đổi Ngũ hành ↔ 4 nguyên tố, không chấm điểm."""
     kb_br = _kb_bridge()
@@ -206,6 +210,53 @@ def _cau_noi_dong_tay(
     tom_tay = loi["tay"].format(mat_troi=sun_c, mat_trang=moon_c) + (
         loi["tay_asc"].format(asc=asc_c) if asc_c else loi["tay_khong_asc"])
 
+    # Cầu nối Vận Hạn Đông–Tây (CD-1: đặt song song Lưu Niên/Đại Vận Bát Tự vs Transit nền năm xem, không chấm điểm)
+    hn = ngay_xem or dt.date.fromisoformat(transit["ngay_xem"])
+    ln = bt_calc.luu_nien(ls_bt, hn.year)
+    dv_ht = bt_calc.dai_van_theo_ngay(ls_bt, hn)
+    ln_can = _tn.ten("can", ln["can"])
+    ln_chi = _tn.ten("chi", ln["chi"])
+    ln_tt = _tn.ten("thap_than", ln["thap_than"])
+    ln_chuoi = f"{ln_can} {ln_chi} ({hn.year}) · {ln_tt}"
+    tv_dong_tom = loi["tv_dong_ln"].format(can=ln_can, chi=ln_chi, nam=hn.year, thap_than=ln_tt)
+    dv_chuoi = None
+    if dv_ht:
+        dv_can = _tn.ten("can", dv_ht["can"])
+        dv_chi = _tn.ten("chi", dv_ht["chi"])
+        dv_chuoi = f"{dv_can} {dv_chi} ({dv_ht['tu_nam']}–{dv_ht['den_nam']})"
+        tv_dong_tom += loi["tv_dong_dv"].format(
+            can=dv_can, chi=dv_chi, tu_nam=dv_ht["tu_nam"], den_nam=dv_ht["den_nam"]
+        )
+    else:
+        tv_dong_tom += loi["tv_dong_khong_dv"]
+
+    chu_ky_lon: list[str] = []
+    sr_gd = transit.get("saturn_return", {}).get("giai_doan")
+    if sr_gd and sr_gd != "ngoai_chu_ky" and kb_vh and sr_gd in kb_vh.get("saturn_return", {}):
+        chu_ky_lon.append(kb_vh["saturn_return"][sr_gd]["ten"])
+    if transit.get("jupiter_return", {}).get("dang_trong_chu_ky"):
+        chu_ky_lon.append(loi["tv_tay_chu_ky_jr"])
+
+    top_nen_chuoi: list[str] = []
+    for t in (ds_transit_nen or [])[:2]:
+        orb_s = f"{t['sai_so']:.1f}".replace(".", ",") if ngon_ngu.la_viet() else f"{t['sai_so']:.1f}"
+        top_nen_chuoi.append(
+            f"{t['ten_transit']} {t['ten_loai']} {t['ten_natal']} ({loi['tv_lech'].format(orb=orb_s)})"
+        )
+    tv_tay_tom = (
+        loi["tv_tay_goc"].format(ds="; ".join(top_nen_chuoi))
+        if top_nen_chuoi
+        else loi["tv_tay_khong_goc"]
+    )
+    nha_trong_tam_ds = [
+        loi["tv_tay_nha_muc"].format(ht=x["ten_hanh_tinh"], nha=x["nha"])
+        for x in (ds_transit_nha or [])
+        if x["hanh_tinh"] in ("tho_tinh", "moc_tinh")
+    ]
+    nha_trong_tam = " · ".join(nha_trong_tam_ds) if nha_trong_tam_ds else None
+    if nha_trong_tam:
+        tv_tay_tom += loi["tv_tay_nha"].format(ds=nha_trong_tam)
+
     return {
         "nguyen_tac": kb_br["nguyen_tac_cau_noi"],
         "tom_tat_phuong_dong": tom_dong,
@@ -218,6 +269,23 @@ def _cau_noi_dong_tay(
         "bon_chieu": [
             {"ma": k, **v} for k, v in kb_br["bon_chieu_doi_chieu"].items()
         ],
+        "nhip_thoi_van_hien_tai": {
+            "nam_xem": hn.year,
+            "ngay_xem": hn.isoformat(),
+            "tieu_de": loi["tv_tieu_de"].format(nam=hn.year),
+            "phuong_dong": {
+                "luu_nien": ln_chuoi,
+                "dai_van": dv_chuoi,
+                "tom_tat": tv_dong_tom,
+            },
+            "phuong_tay": {
+                "chu_ky_lon": chu_ky_lon,
+                "transit_nen_noi_bat": top_nen_chuoi,
+                "nha_trong_tam": nha_trong_tam,
+                "tom_tat": tv_tay_tom,
+            },
+            "goi_y_doc_song_song": loi["tv_goi_y"],
+        },
     }
 
 
@@ -481,7 +549,20 @@ def doc_ban_do_chiem_tinh(
     }
 
     cau_noi = (
-        _cau_noi_dong_tay(ngay_sinh, gio_sinh, gioi_tinh, natal, transit, kb_ht, noi_sinh=noi_sinh, vung_vn=vung_vn)
+        _cau_noi_dong_tay(
+            ngay_sinh,
+            gio_sinh,
+            gioi_tinh,
+            natal,
+            transit,
+            kb_ht,
+            noi_sinh=noi_sinh,
+            vung_vn=vung_vn,
+            ngay_xem=hn,
+            ds_transit_nen=ds_transit_nen,
+            ds_transit_nha=ds_transit_nha,
+            kb_vh=kb_vh,
+        )
         if kem_cau_noi_dong_tay
         else None
     )
