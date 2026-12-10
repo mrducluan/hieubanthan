@@ -1522,6 +1522,7 @@ Code đã làm (2026-10-12, hình thức cá nhân): `/nap-sao`, payOS, webhook,
 
 - [x] TT-0. Chạy migration **`0012_thanh_toan.sql`** *(đánh dấu 27/10/2026: anh báo xong việc, thẻ "Migration Supabase" ở /quan-tri báo Đủ — nếu chưa đúng thì bỏ dấu)* (sau khi bật tài khoản — mục F).
 - [x] TT-b. ~~Đăng ký payOS~~ *(bỏ 12/11/2026: anh chọn Pay2S — làm theo mục 4aq)*.
+- [ ] TT-g. **Ủng hộ bản Anh (PayPal)**: Vercel (dự án web) đặt `UNG_HO_PAYPAL` = email tài khoản PayPal nhận tiền (hoặc `paypal.me/tên`) rồi Redeploy — trang `/en/support` + nút ở chân trang bản Anh chỉ hiện khi có biến này. Email chỉ nằm ở env, không vào repo công khai. Nên dùng tài khoản PayPal Business khi khoản nhận tăng.
 - [ ] TT-f. **Ủng hộ crypto**: Vercel đặt `UNG_HO_VI` = `USDT (TRC20)|<địa chỉ>;Bitcoin|<địa chỉ>` (tuỳ chọn
   `UNG_HO_NGAN_HANG` = `Ngân hàng|Số TK|Chủ TK`) → Redeploy → nút ủng hộ hiện ở chân trang, `/ung-ho`, cuối bài.
 - [ ] TT-a. Hộ kinh doanh + MST (anh bổ sung sau) → em làm hoá đơn điện tử (TT-6), mở thẻ Visa (TT-3).

@@ -19,3 +19,17 @@ export function nganHangUngHo(env = process.env.UNG_HO_NGAN_HANG): NganHangUngHo
 }
 
 export const coUngHo = () => dsViUngHo().length > 0 || nganHangUngHo() !== null;
+
+// Bản Anh (/en/support): PayPal. Env MÁY CHỦ UNG_HO_PAYPAL = email tài khoản PayPal HOẶC "paypal.me/tên". Chỉ là LIÊN KẾT ra paypal.com
+// (mở tab mới) — không nhúng script, không cần mở CSP. Email không nằm trong mã nguồn công khai, chỉ ở env.
+const EMAIL = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+const PAYPAL_ME = /^(?:https?:\/\/)?(?:www\.)?paypal\.me\/([A-Za-z0-9]{3,30})$/i;
+export function paypalUngHo(env = process.env.UNG_HO_PAYPAL): string | null {
+  const v = (env ?? "").trim();
+  const me = v.match(PAYPAL_ME);
+  if (me) return `https://www.paypal.me/${me[1]}`;
+  if (!EMAIL.test(v)) return null;
+  const q = new URLSearchParams({ business: v, currency_code: "USD", item_name: "Support Hieuban" });
+  return `https://www.paypal.com/donate/?${q.toString()}`;
+}
+export const coPaypal = () => paypalUngHo() !== null;

@@ -87,5 +87,29 @@
         "ly_do": "Khối 'đọc sâu hơn' (Gói xem, Hỏi chuyên gia) — cổng thanh toán quốc tế chưa mở"
       }
     ]
-  }
+  },
+  "/nam | /en/year": {},
+  "/lich-am | /en/lunar-calendar": {
+    "chi_en": [
+      {
+        "ma": "duong-dan",
+        "ly_do": "Thanh đường dẫn hiển thị chỉ ở bản Anh; bản Việt chỉ có BreadcrumbList JSON-LD (đổi bản Việt = đổi HTML bản Việt, để PR riêng)"
+      }
+    ]
+  },
+  "/xem-ngay-tot | /en/auspicious-dates": {
+    "chi_en": [
+      {
+        "ma": "duong-dan",
+        "ly_do": "Thanh đường dẫn hiển thị chỉ ở bản Anh; bản Việt chỉ có BreadcrumbList JSON-LD (đổi bản Việt = đổi HTML bản Việt, để PR riêng)"
+      },
+      {
+        "ma": "tra-loi-nhanh-dau",
+        "ly_do": "Bản Anh đặt câu trả lời nhanh đầu trang bằng khối riêng (TraLoiNhanh en); bản Việt dùng tra-loi-nhanh trong thân trang"
+      }
+    ]
+  },
+  "/co-van-kinh-doanh | /en/business-advisor": {},
+  "/ky-mon | /en/qi-men": {},
+  "/chi-tay | /en/palmistry": {}
 }

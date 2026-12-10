@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
 import { LogoMxh, mauMxh } from "./LogoMxh";
 import { LOGO_MXH } from "@/lib/logo-mxh";
 import { BadgeCheck, BookOpen, Compass, HeartHandshake, Lock, Mail, MapPin, Phone, Scale, Server, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { coUngHo } from "@/lib/ung-ho";
+import { coPaypal, coUngHo } from "@/lib/ung-ho";
 import { vanHanh } from "@/lib/van-hanh";
 import { chanTrangCms, type BieuTuongCamKet, type ChuChanTrangCms } from "@/lib/cms";
 import {
@@ -118,6 +118,12 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
             <Link href="/ung-ho" data-testid="chan-trang-ung-ho"
               className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-3 py-1.5 text-[12px] font-medium text-gold hover:bg-gold/10">
               <HeartHandshake className="size-3.5" aria-hidden /> {chu?.nhanUngHo ?? NHAN_UNG_HO_CHAN_TRANG}
+            </Link>
+          )}
+          {en && coPaypal() && (
+            <Link href="/en/support" data-testid="chan-trang-ung-ho"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-3 py-1.5 text-[12px] font-medium text-gold hover:bg-gold/10">
+              <HeartHandshake className="size-3.5" aria-hidden /> Support Hieuban
             </Link>
           )}
           {en ? <p>{k.ban_quyen(nam)} <NutTuyChonCookie /></p> : <p>© {nam} Hiểu Bản Thân (hieuban.com). Bảo lưu mọi quyền. <NutTuyChonCookie /></p>}

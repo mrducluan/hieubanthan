@@ -459,6 +459,18 @@ Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn
 - **Web chưa mở bản Anh** (`duong-en.json` `mo: false`, 15 mục): `/chiem-tinh/cung-hoang-dao` (engine xong, KB chờ duyệt), `/phong-thuy/huong-hop-tuoi`, `/nhan-tuong/do-hinh`, `/gia-dinh`, `/quan-ly-nhan-su`, `/ban-than` (+ bài đã lưu), `/dang-nhap`, `/tai-khoan`, thẻ `/the`, quà `/qua`, `/blog` (+ chuyên mục), `/su-kien`, `/tac-gia`. Không có mục `duong-en` (cố ý theo mục 6.1 / 5): Nạp Sao, Hội viên, Gói xem, Hỏi chuyên gia, Ủng hộ, Lì xì, Hợp tác chuyên gia, chia sẻ.
 - **Nợ KB lớn nhất** (sổ `kb_en_vang.json`): Tam Yếu 733 · Tarot 400 (lá ngược Greer chưa nạp, bản quyền) · Huyền Không 234 · Chỉ tay 188 · `phongthuy_kb` 182 · `tuvi_y_bo_sung` 149 · Nhân tướng 105 · `tuvi_co_thu` 90 · `tuvi_kb` 36. 22 tệp KB chưa có `en/` (mọi lớp "sách ghi" SX-C của Tử vi / Bát tự / Nhân tướng / Phong thuỷ, Trung Châu, Lương 672 tượng, Tử Vân – Thiên Lý, Thái Tuế…): đều là lớp sách xưa viết theo khuôn tiếng Việt — bản Anh cần quyết định có đưa không (lệch SX-C: câu Hán giữ, lời nói giảm theo tiếng Anh, nhóm C cổng 16 tuổi).
 
+## 3o. Đồng bộ trang năm / lịch / Cẩm nang bản Anh (EN-PARITY #491, CN-EN #492, 2026-12-10, mục 1, 3, 4, 5 bản rà UI)
+
+- **Ảnh tóm tắt** (`AnhTomTat`, `TomTatNam`) hiện cả bản Anh: `/og/tom-tat?lang=en`, tên nạp âm / hành / chi qua `ten_hien`
+  (`tenAnh` ở `lib/tom-tat-anh.ts`); sửa đường engine của ảnh "ngày" (`/v1/lich/ngay-tot/…`, trước sai nên ảnh EN không dựng được).
+- **Khối mời nhập hồ sơ** `MoiXemRieng` song ngữ (`mx.*` ở `lib/chu/nam-tuoi.ts`); bản Anh bỏ lối chưa có trang Anh (Nhà Tôi, Lá số hai người).
+- **`/en/auspicious-dates`** (+ trang ngày, tháng) dùng `LichAmNam` thay lưới tháng cũ; `LichThang` chỉ còn làm dự phòng khi engine lỗi.
+- **Cẩm nang 5 trụ** `/en/business-advisor` (`lib/chu/cam-nang.ts`): là tab đầu và mở sẵn ở cả hai ngôn ngữ; client gửi `x-ngon-ngu`;
+  nút "Nhắc tôi" ẩn ở bản Anh (Hôm nay tiếng Anh chưa nhận mốc nhắc); thẻ cầu nối cuối trang vẫn chỉ bản Việt vì `/quan-ly-nhan-su` → `/en/team-map` chưa mở.
+- **Sổ lệch VI ↔ EN** (`e2e/lech-vi-en.json`) thêm 6 cặp: `/nam`, `/lich-am`, `/xem-ngay-tot`, `/co-van-kinh-doanh`, `/ky-mon`, `/chi-tay`.
+  Đo lần đầu ra 2 lệch thật: `/lich-am` thiếu ảnh tóm tắt ở bản Anh (đã sửa — thêm `AnhTomTat`) và thanh đường dẫn hiển thị chỉ có ở bản Anh
+  (`/lich-am`, `/xem-ngay-tot`; ghi sổ — đưa vào bản Việt = đổi HTML bản Việt, để PR riêng).
+
 **EN-VI-4 — Phong thuỷ đợt 1: câu sách xưa của 61/81 cặp sao Huyền Không (2026-12-10).** Bản phủ `en/phongthuy_huyen_khong.json` thêm `to_hop_81.<cặp>.sach` (y / ham_y / viec; `am` = null — bản Anh không in phiên âm Hán Việt, câu Hán giữ từ bản gốc). Nợ `phongthuy_huyen_khong` 234 → 26, sổ tổng 2.163 → 1.955. Còn lại của Phong thuỷ: Tam Yếu 733, `phongthuy_kb` 182, `tham_thi_trach_van` 8, cộng `phongthuy_cung_menh` / `phongthuy_sach_ghi` chưa có bản Anh.
 
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
@@ -565,7 +577,7 @@ sang hệ một-component ở GĐ 1 (cùng URL).
 | `/chinh-sach-rieng-tu`, `/dieu-khoan` | `/en/privacy`, `/en/terms` | đã có (cũ, TÓM TẮT) → bản đầy đủ, ràng buộc | 10 |
 | `/mien-tru-trach-nhiem` | `/en/disclaimer` | chưa | 10 |
 | `/nap-sao`, `/nap-sao/gia`, `/nap-sao/ket-qua`, `/hoi-vien`, `/hoi-chuyen-gia`, `/tai-khoan/cau-hoi` | — | **không** (mục 6.1: chưa có cổng thanh toán quốc tế; bản Anh hiện "Available in the Vietnamese edition" + link) | — |
-| `/ung-ho` | — | **không** (ví / ngân hàng Việt Nam) | — |
+| `/ung-ho` | `/en/support` | có (PayPal + ví crypto; **không** ngân hàng Việt Nam) — EN-SUPPORT 2026-12-10, env `UNG_HO_PAYPAL` | — |
 | `/quan-tri/**` (11 trang) | — | **không** (nội bộ, giữ tiếng Việt) | — |
 | `/khung/ve-tinh` (khung bản đồ) | dùng chung, chữ theo ngôn ngữ | chưa | 5 |
 
@@ -646,3 +658,4 @@ khi xong GĐ 1; slug từng trang do engine sinh (`slug_en`).
 - **2026-12-09 — KM-EN**: Kỳ Môn Độn Giáp bản Anh `/en/qi-men` (engine + KB + web), khuôn câu sách tiếng Anh dùng chung (mục 3l).
 - **2026-12-10 — CT-EN**: Chỉ tay bản Anh `/en/palmistry` (engine + KB + web), golden bản Việt nhóm `chi_tay` (mục 3m).
 - **2026-12-10 — CTA-EN**: khối "Đọc tiếp về bạn" có bản Anh (mục 3n).
+- **2026-12-10 — EN-PARITY + CN-EN + sổ lệch**: ảnh tóm tắt, khối mời hồ sơ, lịch năm âm, Cẩm nang 5 trụ bản Anh; sổ lệch VI ↔ EN thêm 6 cặp (mục 3o).

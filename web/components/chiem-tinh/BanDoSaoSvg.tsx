@@ -115,6 +115,8 @@ export function BanDoSaoSvg({
   vongNgoai,
   nhanVongNgoai,
   gocChieuCheo,
+  hienNha = true,
+  hienGoc = true,
   ngonNgu: ngonNguProp,
 }: {
   hanhTinh: HanhTinhBieuDo[];
@@ -128,6 +130,9 @@ export function BanDoSaoSvg({
   vongNgoai?: HanhTinhBieuDo[] | null;
   nhanVongNgoai?: string;
   gocChieuCheo?: GocChieuCheoBieuDo[];
+  /** Lớp hiển thị: tắt thì ẩn 12 đỉnh nhà / dây góc chiếu (hành tinh và vành cung vẫn giữ). */
+  hienNha?: boolean;
+  hienGoc?: boolean;
   ngonNgu?: "vi" | "en";
 }) {
   const { ngonNgu: nnCtx } = useNgonNgu();
@@ -319,7 +324,7 @@ export function BanDoSaoSvg({
         })}
 
         {/* 12 đỉnh nhà (khi có giờ sinh) */}
-        {nha?.map((n) => {
+        {hienNha && nha?.map((n) => {
           const g = doiGocSvg(n.kinh_do, gocGoc);
           const p1 = toaDo(cx, cy, rNhaTrong, g);
           const p2 = toaDo(cx, cy, rCungTrong, g);
@@ -366,7 +371,7 @@ export function BanDoSaoSvg({
         })()}
 
         {/* Dây góc chiếu nội tại, kéo dần */}
-        {gocChieu.map((gc, idx) => {
+        {hienGoc && gocChieu.map((gc, idx) => {
           const a = traDiemTam.get(gc.diem_1);
           const b = traDiemTam.get(gc.diem_2);
           if (!a || !b) return null;
