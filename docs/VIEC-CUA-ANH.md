@@ -82,7 +82,7 @@ Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn n
 
 ### 0x. Web Push theo ngôn ngữ (EN-1C, 08/12/2026)
 
-- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0044_push_ngon_ngu.sql` (SAU 0043; chạy lại được). Thêm MỘT cột
+- [x] Supabase → SQL Editor → chạy `supabase/migrations/0044_push_ngon_ngu.sql` (anh báo đã chạy 10/12/2026) (SAU 0043; chạy lại được). Thêm MỘT cột
   `push_dang_ky.ngon_ngu` và đổi hàm `dang_ky_push` nhận thêm ngôn ngữ — **giữ nguyên bản vá chống chiếm đăng ký của 0023**.
   Chưa chạy thì mọi thứ vẫn chạy như cũ (thông báo tiếng Việt cho mọi người).
 - [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0044 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0044 đã chạy.
@@ -1565,7 +1565,8 @@ Ví Sao, link mời có thưởng chỉ chạy khi đã bật tài khoản.
   `select dat_khoa_nhat_ky('<chuỗi đó>');` → trả `da_dat` (DB chỉ giữ mã băm).
 - [ ] Render (engine) → Environment: thêm **`NHAT_KY_KHOA`** = đúng chuỗi đó → Save (engine tự khởi động lại). Chỉ cần
   khi bật `NHAT_KY_HOI=1`. Kiểm: hỏi một câu trên site → Table Editor `thanso_hoi_nhat_ky` có dòng mới.
-- [ ] **Sao lưu DB hằng tuần** (workflow `sao-luu-db`, Chủ nhật 03:17): GitHub → repo → Settings → Secrets and variables →
+- [ ] **Sao lưu DB hằng tuần** (workflow `sao-luu-db`, Chủ nhật 03:17): **⚠ 10/12/2026: CHƯA CÓ bản sao lưu nào** —
+  5 lần chạy hằng tuần (07/11 → 06/12) đều báo xanh nhưng bỏ qua vì hai secret dưới chưa đặt. GitHub → repo → Settings → Secrets and variables →
   Actions → New repository secret:
   - `SUPABASE_DB_URL` = Supabase → Connect → **Session pooler** (cổng 5432, dạng
     `postgresql://postgres.<ref>:<mật khẩu DB>@aws-0-<vùng>.pooler.supabase.com:5432/postgres`) — không dùng "Direct
