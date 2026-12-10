@@ -17,3 +17,15 @@ export function xuLyLoiCms(duong: string, nem: boolean, status?: number): null {
   if (nem && status !== 404) throw new LoiCms(duong, status);
   return null;
 }
+
+/** Bản chụp bài đã xuất bản (lib/blog-du-phong.json). */
+export type BanChupBlog = { tao_luc: string | null; bai: { slug: string; slug_cu?: string[] | { slug?: string }[] | null; _status?: string }[] };
+
+/** Tra một bài trong bản chụp: đúng slug → bài; slug cũ → chuyển hướng 308 sang slug hiện hành; không có → null. */
+export function chonBaiDuPhong(ban: BanChupBlog, slug: string):
+    { bai: BanChupBlog["bai"][number] } | { chuyen: string } | null {
+  const thang = ban.bai.find((b) => b.slug === slug && b._status !== "draft");
+  if (thang) return { bai: thang };
+  const cu = ban.bai.find((b) => b.slug !== slug && (b.slug_cu ?? []).some((x) => (typeof x === "string" ? x : x?.slug) === slug));
+  return cu ? { chuyen: cu.slug } : null;
+}

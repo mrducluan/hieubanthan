@@ -3,7 +3,7 @@
 //   CMS_API_KEY         khoá API của tài khoản "Máy đọc" — CHỈ dùng khi xem trước bản nháp (draft mode).
 //   CMS_PREVIEW_SECRET  ký link xem trước (CMS tạo, web kiểm)       CMS_WEBHOOK_SECRET  CMS báo web xoá cache
 // Cache: thẻ "cms", 5 phút; CMS báo đổi → /api/cms/lam-moi xoá ngay. CMS chậm/lỗi → coi như không có bài (không vỡ trang).
-import { LoiCms, xuLyLoiCms } from "@/lib/cms-loi";
+import { chonBaiDuPhong, LoiCms, xuLyLoiCms, type BanChupBlog } from "@/lib/cms-loi";
 import { xepLienQuan } from "@/lib/lien-quan";
 import type { BieuTuong, MucMenu } from "@/lib/menu-dau-trang";
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -138,20 +138,43 @@ export async function tinhNangCms(): Promise<TinhNangCms> {
 /** Bài đã xuất bản, mới nhất trước (tối đa 500). Công tắc blog_bat tắt → []. */
 export async function dsBaiCms(): Promise<BaiCmsTomTat[]> {
   if (!coCms()) return [];
-  const [tn, r] = await Promise.all([
-    tinhNangCms(),
-    goiCms<{ docs: BaiCmsTomTat[] }>(`/api/bai-viet?${tv({
-      where: { _status: { equals: "published" } }, sort: "-publishedAt", limit: 500, depth: 1, select: CHON_TOM_TAT,
-    })}`),
-  ]);
-  if (!tn.blog_bat || !r?.docs) return [];
-  return r.docs.filter((b) => b.slug && b.tieu_de);
+  try {
+    const [tn, r] = await Promise.all([
+      tinhNangCms(),
+      goiCms<{ docs: BaiCmsTomTat[] }>(`/api/bai-viet?${tv({
+        where: { _status: { equals: "published" } }, sort: "-publishedAt", limit: 500, depth: 1, select: CHON_TOM_TAT,
+      })}`, { nem: true }),
+    ]);
+    if (!tn.blog_bat || !r?.docs) return [];
+    return r.docs.filter((b) => b.slug && b.tieu_de);
+  } catch (e) {
+    if (!(e instanceof LoiCms)) throw e;
+    return (await banChup()).bai as unknown as BaiCmsTomTat[];   // CMS sập: danh sách / sitemap / RSS vẫn đủ bài
+  }
+}
+
+/** Bản chụp bài đã xuất bản lúc build (scripts/chup-bai-blog.mjs). Nạp lười: chỉ khi CMS sập mới đọc tệp. */
+async function banChup(): Promise<BanChupBlog> {
+  try { return ((await import("@/lib/blog-du-phong.json")).default as unknown) as BanChupBlog; }
+  catch { return { tao_luc: null, bai: [] }; }
 }
 
 /** Một bài theo slug (bản xuất bản; `nhap` = bản nháp mới nhất, cần CMS_API_KEY). Không có → tra slug cũ để chuyển hướng. */
 export async function baiCms(slug: string, nhap = false): Promise<{ bai: BaiCms } | { chuyen: string } | null> {
   if (!coCms() || !slug || slug.length > 200 || /[/?#\s]/.test(slug)) return null;
   if (!nhap && !(await tinhNangCms()).blog_bat) return null;
+  try {
+    return await baiCmsTrucTiep(slug, nhap);
+  } catch (e) {
+    // CMS sập (không phải "không có bài"): bài đã xuất bản vẫn đọc được từ bản chụp lúc build. Bản nháp thì không.
+    if (!(e instanceof LoiCms) || nhap) throw e;
+    const d = chonBaiDuPhong(await banChup(), slug);
+    if (d) return "bai" in d ? { bai: d.bai as unknown as BaiCms } : d;
+    throw e;
+  }
+}
+
+async function baiCmsTrucTiep(slug: string, nhap: boolean): Promise<{ bai: BaiCms } | { chuyen: string } | null> {
   // Slug hiện hành luôn không dấu; slug CÓ dấu (bài NotFair nhập vào CMS trước BLOG-7, vd "…-đoc-…") chỉ còn để tra slug_cu.
   const chuan = /^[a-z0-9-]{1,120}$/.test(slug);
   if (chuan) {

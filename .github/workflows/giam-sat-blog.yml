@@ -1,0 +1,28 @@
+# BLOG-15 — giám sát blog: sự cố 10/12/2026 CMS sập (500) mà không ai biết cho tới khi người dùng gặp 404.
+# Mỗi 30 phút kiểm (1) CMS trả được danh sách bài, (2) trang bài đầu tiên của /blog mở được. Đỏ → GitHub gửi mail chủ repo.
+name: Giám sát blog
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: CMS trả được bài
+        run: |
+          set -u
+          ma=$(curl -s -o /tmp/cms.json -w '%{http_code}' --max-time 20 'https://cms.hieuban.com/api/bai-viet?limit=1&depth=0')
+          echo "cms /api/bai-viet → $ma"
+          [ "$ma" = "200" ] || { echo "::error::CMS đang lỗi ($ma): $(head -c 300 /tmp/cms.json)"; exit 1; }
+      - name: Trang bài blog mở được
+        run: |
+          set -u
+          slug=$(curl -s --max-time 20 https://hieuban.com/blog | grep -o 'href="/blog/[a-z0-9-]*"' | grep -v -E '/blog/(chuyen-muc|mang|trang|rss)' | head -1 | sed 's/href="\/blog\///; s/"//')
+          [ -n "$slug" ] || { echo "::error::/blog không có bài nào"; exit 1; }
+          ma=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://hieuban.com/blog/$slug")
+          echo "/blog/$slug → $ma"
+          [ "$ma" = "200" ] || { echo "::error::Bài /blog/$slug trả $ma"; exit 1; }

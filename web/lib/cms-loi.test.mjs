@@ -17,3 +17,16 @@ test("thông điệp lỗi không lộ query", () => {
   const e = new LoiCms("/api/bai-viet?where[slug]=bi-mat", 500);
   assert.equal(e.message, "CMS lỗi 500: /api/bai-viet");
 });
+
+import { chonBaiDuPhong } from "./cms-loi.ts";
+const ban = { tao_luc: "x", bai: [
+  { slug: "bai-moi", slug_cu: ["bai-cu", { slug: "bai-co-dau-đ" }], _status: "published" },
+  { slug: "nhap-dang-viet", _status: "draft" },
+] };
+test("bản chụp dự phòng: đúng slug → bài; slug cũ → chuyển hướng; nháp / lạ → null", () => {
+  assert.equal(chonBaiDuPhong(ban, "bai-moi").bai.slug, "bai-moi");
+  assert.deepEqual(chonBaiDuPhong(ban, "bai-cu"), { chuyen: "bai-moi" });
+  assert.deepEqual(chonBaiDuPhong(ban, "bai-co-dau-đ"), { chuyen: "bai-moi" });
+  assert.equal(chonBaiDuPhong(ban, "nhap-dang-viet"), null);
+  assert.equal(chonBaiDuPhong(ban, "khong-co"), null);
+});

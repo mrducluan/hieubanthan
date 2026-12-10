@@ -4,7 +4,7 @@
   "scripts": {
     "predev": "node scripts/chep-mediapipe.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/chep-mediapipe.mjs",
+    "prebuild": "node scripts/chep-mediapipe.mjs && node scripts/chup-bai-blog.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
