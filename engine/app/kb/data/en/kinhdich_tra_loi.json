@@ -274,5 +274,66 @@
   "chung": {
    "loi": "This is only a secondary feature of the hexagram; the main thing is still the line that stands for your matter."
   }
+ },
+ "sach_xua_viec": {
+  "sach": "Zeng Shan Bu Yi (The Revised Book of Divination)",
+  "nhom": {
+   "cau_tai": {
+    "ten_chuong": "Seeking Wealth",
+    "y": "For money and business, the book takes the wealth line (Wife-Wealth) as the key line, with the line that produces wealth (Offspring) beside it. When both are strong, change well and connect with your own line, things go smoothly.",
+    "am": null
+   },
+   "vay_muon": {
+    "ten_chuong": "Borrowing",
+    "y": "For borrowing, the book looks at three places: your line, the other person's line and the money line. If the money line is empty, do not count on much; if the line that produces money is moving, it is worth asking.",
+    "am": null
+   },
+   "hop_tac": {
+    "ten_chuong": "Opening a Shop",
+    "y": "For working together, your line (Self) is you and the other line (Response) is your partner; the two connecting is good. Money is the capital and the Offspring line is the base — both strong is best.",
+    "am": null
+   },
+   "cong_danh": {
+    "ten_chuong": "Holding Office",
+    "y": "For work and position, the book looks at the position line (Officer): when it is strong and the money line comes with it, the road at work is bright.",
+    "am": null
+   },
+   "thi_cu": {
+    "ten_chuong": "Examinations",
+    "y": "For exams, the book looks at the paper and results line (Parent) and the title line (Officer): both strong is a sign of a high pass.",
+    "am": null
+   },
+   "phu_the": {
+    "ten_chuong": "Husband and Wife",
+    "y": "For a couple, the wealth and joy lines (Wife-Wealth, Offspring) feeding your line show shared wishes; the other person's line (Response) connecting with yours is a sign of harmony.",
+    "am": null
+   },
+   "xuat_hanh": {
+    "ten_chuong": "Setting Out",
+    "y": "For travel, the book takes your line (Self) as the traveler. A strong line is favorable; moving and changing well, especially into Offspring, is better still.",
+    "am": null
+   },
+   "tranh_chap": {
+    "ten_chuong": "Avoiding Disputes",
+    "y": "When worried about a dispute, the book says that if the Offspring line is moving or sits on your line, the matter is unlikely to grow large.",
+    "am": null
+   },
+   "nha_cua": {
+    "ten_chuong": "Building a House",
+    "y": "For building or buying a home, the book looks at the house line (Parent) and your line: both strong, moving and changing well, means a settled home and smooth work.",
+    "am": null,
+    "ghi_chu": null
+   },
+   "dong_cu": {
+    "ten_chuong": "Living Together",
+    "y": "For family and living together, the book reads the line of the relative you live with, or the other person's line (Response) for someone outside the family. When your line (Self) and theirs connect and feed each other, both sides are at ease.",
+    "am": null
+   },
+   "van_thu": {
+    "ten_chuong": "Submitting Documents",
+    "y": "For papers, applications and proposals, the book takes the documents line (Parent) as the key. When it is strong, sits on your line or connects with it, what you submit is more likely to be accepted.",
+    "am": null
+   }
+  }
  }
 }

@@ -175,7 +175,7 @@ def kinhdich(viec: str | None) -> list[dict]:
     if not tim:
         return []
     ma, m = tim
-    sach = L("kd.sach_xua.sach", "Tăng San Bốc Dịch")
-    ve = L("kd.sach_xua.ve", "Chương {chuong} — cách xem việc bạn hỏi",
-           chuong=L(f"kd.sach_xua.chuong.{ma}", m["ten_chuong"]))
-    return [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": L(f"kd.sach_xua.y.{ma}", m["y"]), **_am(m)}]
+    # Tên sách / tên chương / lời giải nghĩa đọc thẳng từ KB (`en/kinhdich_tra_loi.json` ghi đè khi bản Anh) — một nguồn.
+    sach = kbt._lay("sach_xua_viec", "sach") or "Tăng San Bốc Dịch"
+    ve = L("kd.sach_xua.ve", "Chương {chuong} — cách xem việc bạn hỏi", chuong=m["ten_chuong"])
+    return [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": m["y"], **_am(m)}]
