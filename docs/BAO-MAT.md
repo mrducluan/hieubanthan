@@ -175,3 +175,25 @@ bị loại; SSRF/chiếm đăng ký push bị chặn; chương khoá cắt phí
 
 Không sửa mã nguồn (không có lỗ hổng cần vá). Việc theo sau: chống gian lận trước khi bật hoa hồng; chạy migration
 0016–0025 để các chốt mới có hiệu lực; giữ các mục "Còn mở" ở trên.
+
+## SEC-DEP2 — 11 cảnh báo thư viện (2026-12-10)
+
+Cả 11 cảnh báo đều ở thư viện CON (site không gọi thẳng gói nào); engine Python sạch (pip-audit `constraints.txt`).
+
+| Lockfile | Gói | Kéo vào bởi | Bản cũ → mới | Lỗ hổng |
+|---|---|---|---|---|
+| web | dompurify | posthog-js | 3.4.17 → 3.5.1 | GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j (SAFE_FOR_TEMPLATES) |
+| web | glob | @sentry/bundler-plugins (lúc build) | 14.0.3 → 14.0.9 | GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g |
+| web | minimatch | glob | 11.0.4 → 11.0.12 | GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 |
+| cms | dompurify | monaco-editor (ghim cứng 3.4.15) | 3.4.17 → 3.5.1 | như trên |
+| cms | ws | payload, happy-dom | 8.22.0 → 8.23.2 | GHSA-37g9-w4hg-h9qr (DoS pong) |
+| engine/ziwei | i18next | iztro 2.6.0 (`^23`) | 23.16.8 → 26.7.2 | GHSA-6jcc-5g8w-32mx (deepExtend) |
+
+**Vì sao cảnh báo dồn lại**: overrides cũ ghim CỨNG một bản (`dompurify: 3.4.17`, `glob: 14.0.3`) và hai gói cha ghim
+cứng / ghim dòng cũ (monaco-editor, iztro) — Dependabot không sửa được `overrides` nên không tự mở PR. **Luật từ nay**:
+override trong `package.json` dùng khoảng `^x.y.z` (bản vá sau đi vào khi làm mới lockfile), chỉ ghim cứng khi có lý
+do ghi rõ cạnh dòng ấy.
+
+**iztro + i18next 26**: iztro chỉ dùng `init` (tài nguyên nội dòng), `changeLanguage`, `t` — API không đổi qua 23 → 26.
+Kiểm: `tuvi_an_sao.tu_kiem()` (cả hai đường gọi Node) + 3.368 test Tử vi gồm golden đầu ra bản Việt (không đổi byte).
+iztro vẫn ghim 2.6.0.
