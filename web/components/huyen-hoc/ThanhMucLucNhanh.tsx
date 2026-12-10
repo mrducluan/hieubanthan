@@ -19,7 +19,7 @@ export function ThanhMucLucNhanh({
   muc,
   ariaLabel,
 }: {
-  moDun: "tuvi" | "battu";
+  moDun: "tuvi" | "battu" | "chiem_tinh";
   muc: MucNhanh[];
   ariaLabel: string;
 }) {

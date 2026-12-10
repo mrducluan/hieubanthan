@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+
+// UI-CT đợt A: bản đồ sao trên điện thoại — mục lục dính, dải hành tinh + thẻ lời đọc sát vòng, lớp bật tắt.
+test.use({ viewport: { width: 390, height: 844 } });
+
+async function lapBanDo(page: import("@playwright/test").Page) {
+  await page.goto("/chiem-tinh");
+  await page.waitForLoadState("networkidle");
+  await page.getByTestId("ct-ngay-sinh").fill("1990-08-15");
+  await page.getByTestId("ct-gio-sinh").fill("14:30");
+  await page.getByTestId("ct-chon-noi").selectOption({ index: 5 });
+  await page.getByTestId("ct-nut-lap").click();
+  await expect(page.getByTestId("ct-day-hanh-tinh")).toBeVisible({ timeout: 30_000 });
+}
+
+test("/chiem-tinh 390px: mục lục nhảy được, dải hành tinh nằm trên thẻ lời đọc, không cuộn ngang", async ({ page }) => {
+  await lapBanDo(page);
+  const nav = page.getByRole("navigation", { name: /Nhảy tới một phần/ });
+  await expect(nav.getByRole("link")).toHaveCount(5);
+  await nav.getByRole("link", { name: "Góc chiếu" }).click();
+  await expect.poll(() => page.evaluate(() => document.getElementById("ct-goc-chieu")!.getBoundingClientRect().top), { timeout: 5000 })
+    .toBeLessThan(260);
+
+  await page.getByTestId("ct-ket-qua-ban-do").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.getElementById("ct-ban-do")!.scrollIntoView());
+  const day = await page.getByTestId("ct-day-hanh-tinh").boundingBox();
+  const the = await page.getByTestId("ct-chi-tiet-hanh-tinh").boundingBox();
+  expect(day!.y).toBeLessThan(the!.y);
+  // Chọn hành tinh thứ ba trong dải → thẻ đổi theo, chip được đánh dấu.
+  const chip = page.getByTestId("ct-day-hanh-tinh").getByRole("button").nth(2);
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("ct-chi-tiet-hanh-tinh")).toContainText(/Thuỷ tinh/);
+
+  const rong = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(rong).toBeLessThanOrEqual(390);
+});
+
+test("/chiem-tinh: bật tắt lớp Nhà / Góc chiếu trên vòng", async ({ page }) => {
+  await lapBanDo(page);
+  const dayGoc = () => page.locator('[data-testid="ban-do-sao-svg"] svg line[stroke-linecap="round"]').count();
+  expect(await dayGoc()).toBeGreaterThan(0);
+  const nut = page.getByTestId("ct-lop-goc");
+  await expect(nut).toHaveAttribute("aria-pressed", "true");
+  await nut.click();
+  await expect(nut).toHaveAttribute("aria-pressed", "false");
+  expect(await dayGoc()).toBe(0);
+  await nut.click();
+  expect(await dayGoc()).toBeGreaterThan(0);
+});

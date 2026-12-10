@@ -168,6 +168,7 @@ export function HeTrucQuanChiemTinh({
       {maTranNguyenTo && maTranNguyenTo.length > 0 && (
         <section
           className="space-y-4 rounded-2xl border border-line/80 bg-surface/40 p-5"
+          id="ct-khi-chat"
           data-testid="ban-do-nguyen-to-pham-gia"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -316,6 +317,7 @@ export function HeTrucQuanChiemTinh({
       {tatCaGocChieu.length > 0 && (
         <section
           className="space-y-4 rounded-2xl border border-line/80 bg-surface/40 p-5"
+          id="ct-goc-chieu"
           data-testid="ma-tran-goc-chieu"
         >
           <div>
