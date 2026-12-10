@@ -132,6 +132,7 @@ async function TrangEn() {
       <TieuDeMuc cap={1} nho={c("la.nhan")} lon={h1} mo_ta={c("la.dan")} />
       {tl && <div className="mb-6"><TraLoiNhanh chu={tl} en /></div>}
       {lich && <LichAmNam d={lich} homNay={homNayVN()} className="mb-6" />}
+      <AnhTomTat kieu="lich_am" nam={namAm + 1} />
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {ds.map((n) => (
           <li key={n}><Link href={duongLichAm(n, true)} className="block rounded-xl border border-line/70 p-4 text-center hover:border-gold/50">
