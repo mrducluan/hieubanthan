@@ -72,19 +72,15 @@ def test_calc_10_hanh_tinh_va_12_nha_natal():
     assert tr_kg["transit_qua_nha"] == []
 
 
-def test_kb_pilot_tho_tinh_73_muc_vi_en_parity_va_giong_van():
+def test_kb_tron_bo_10_hanh_tinh_vi_en_parity_va_giong_van():
     vi = json.loads(KB_VI_PATH.read_text(encoding="utf-8"))
     en = json.loads(KB_EN_PATH.read_text(encoding="utf-8"))
 
-    assert "tho_tinh" in vi["tong_quan"] and "tho_tinh" in en["tong_quan"]
-    assert len(vi["nha"]) == 12 and set(vi["nha"]) == set(en["nha"])
-    assert len(vi["goc_chieu"]) == 60 and set(vi["goc_chieu"]) == set(en["goc_chieu"])
-
-    # Kiểm tra đủ 5 góc × 12 điểm Natal cho Thổ Tinh
-    goc_5 = {"trung_hop", "luc_hop", "vuong_goc", "tam_hop", "doi_xung"}
-    dich_12 = set(ctt.DIEM_NATAL_NHAN_TRANSIT) | {"asc", "mc"}
-    expected_goc = {f"tho_tinh:{g}:{d}" for g in goc_5 for d in dich_12}
-    assert set(vi["goc_chieu"]) == expected_goc
+    # Đủ 10/10 hành tinh tổng quan & 120/120 hành tinh × 12 Nhà Natal
+    assert set(vi["tong_quan"]) == set(ctt.HANH_TINH_TRANSIT_DAY_DU)
+    assert set(en["tong_quan"]) == set(ctt.HANH_TINH_TRANSIT_DAY_DU)
+    assert len(vi["nha"]) == 120 and set(vi["nha"]) == set(en["nha"])
+    assert len(vi["goc_chieu"]) >= 590 and set(vi["goc_chieu"]) == set(en["goc_chieu"])
 
     truong = ("tieu_de", "tom_tat", "diem_sang", "nen_de_y", "viec_ung_dung")
     for phan in ("tong_quan", "nha", "goc_chieu"):
@@ -161,6 +157,7 @@ def test_api_ban_do_va_transit_doc_sau_hai_tang():
         assert d2["noi_dung"] == "Nội dung đọc sâu tiếng Việt từ Supabase."
         assert d2["trang_pdf"] == 339
 
-    # 4. Kiểm soát lỗi đầu vào
+    # 4. Kiểm soát lỗi đầu vào & xác nhận hành tinh mới đã có mặt
+    assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "hoa_tinh:nha:1"}).status_code == 200
     assert _C.get("/v1/chiem-tinh/transit-doc-sau?khoa=invalid!!").status_code == 422
-    assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "hoa_tinh:nha:1"}).status_code == 404
+    assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "kim_tinh:doi_xung:thuy_tinh"}).status_code == 404

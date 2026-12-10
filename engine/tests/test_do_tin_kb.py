@@ -114,6 +114,7 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
         "chiem_tinh_nha_kb.json",
         "chiem_tinh_goc_chieu_kb.json",
         "chiem_tinh_van_han_kb.json",
+        "chiem_tinh_transit_kb.json",
         "chiem_tinh_hop_doi_kb.json",
         "astro_east_west_bridge_kb.json",
         "trach_nhat_hiep_ky_kb.json",
