@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
 import { NhacToi } from "@/components/khung/NhacToi";
-import type { GocChieuBieuDo } from "./BanDoSaoSvg";
+import { MAU_GOC, type GocChieuBieuDo } from "./BanDoSaoSvg";
 
 export interface GocChieuDayDu extends GocChieuBieuDo {
   ten_diem_1: string;
@@ -230,6 +230,7 @@ export function HeTrucQuanChiemTinh({
   const [gocDangXem, setGocDangXem] = useState<GocChieuDayDu | null>(() => satNhat(tatCaGocChieu));
   const mocMacDinh = (ds?: MocChuKyDoi[]) =>
     ds?.find((m) => m.trang_thai === "dang_dien_ra") ?? ds?.find((m) => m.trang_thai === "sap_toi") ?? ds?.[0] ?? null;
+  const [phamGiaMo, setPhamGiaMo] = useState<string | null>(null);
   const [mocDangXem, setMocDangXem] = useState<MocChuKyDoi | null>(() => mocMacDinh(mocChuKyDoi));
   // Bản đồ mới (hoặc đổi ngày vận hạn) → bỏ góc / mốc đang xem của bản đồ trước.
   useEffect(() => {
@@ -325,57 +326,46 @@ export function HeTrucQuanChiemTinh({
             </div>
           )}
 
-          {/* Bảng 4 hàng × 3 cột */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-b border-line/60 text-[11px] uppercase tracking-wider text-fg-faint">
-                  <th className="py-2 pr-3">{en ? "Element" : "Nguyên tố"}</th>
-                  {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
-                    <th key={pc} className="px-2.5 py-2">{en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi}</th>
+          {/* Lưới chấm 4 nguyên tố × 3 nhịp: mỗi chấm một hành tinh (chạm để chọn), vừa màn hình 360px */}
+          <div className="space-y-1.5" data-testid="luoi-nguyen-to">
+            <div className="grid grid-cols-[4.25rem_repeat(3,minmax(0,1fr))] gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-fg-faint">
+              <span />
+              {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
+                <span key={pc} className="px-1">{en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi}</span>
+              ))}
+            </div>
+            {maTranNguyenTo.map((hang, idx) => {
+              const nt = hang[0]?.nguyen_to ?? "lua";
+              const meta = NHAN_NGUYEN_TO[nt]!;
+              const tong = hang.reduce((a, o) => a + o.hanh_tinh.length, 0);
+              return (
+                <div key={idx} className="grid grid-cols-[4.25rem_repeat(3,minmax(0,1fr))] items-stretch gap-1.5">
+                  <div className="flex flex-col justify-center">
+                    <span className={cn("text-xs font-semibold", meta.mau.split(" ")[0])}>{(en ? meta.en : meta.vi).split(" (")[0]}</span>
+                    <span className="text-[11px] text-fg-muted">{tong}/10</span>
+                  </div>
+                  {hang.map((o) => (
+                    <div key={o.cung_ma} className="flex min-h-[3.25rem] flex-col gap-1 rounded-xl border border-line/60 bg-bg/45 p-1.5">
+                      <span className="truncate text-[10.5px] text-fg-muted"><span className="text-gold" aria-hidden>{o.cung_ky_hieu}</span> {o.cung_ten}</span>
+                      <span className="flex flex-wrap gap-1">
+                        {o.hanh_tinh.map((p) => (
+                          <button
+                            key={p.ma}
+                            type="button"
+                            onClick={() => onChonHanhTinh?.(p.ma)}
+                            title={p.ten}
+                            aria-label={`${p.ten} · ${o.cung_ten}`}
+                            className={cn("grid size-8 place-items-center rounded-full border text-base font-medium hover:brightness-110", meta.mau)}
+                          >
+                            {p.ky_hieu}
+                          </button>
+                        ))}
+                      </span>
+                    </div>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {maTranNguyenTo.map((hang, idx) => {
-                  const nt = hang[0]?.nguyen_to ?? "lua";
-                  const meta = NHAN_NGUYEN_TO[nt]!;
-                  return (
-                    <tr key={idx} className="border-b border-line/40 last:border-0">
-                      <th scope="row" className="py-2.5 pr-3 font-medium text-fg">
-                        {en ? meta.en : meta.vi}
-                      </th>
-                      {hang.map((o) => (
-                        <td key={o.cung_ma} className="px-2.5 py-2.5 align-top">
-                          <div className="rounded-xl border border-line/60 bg-bg/45 p-2">
-                            <p className="text-[11px] text-fg-muted">
-                              <span className="text-gold">{o.cung_ky_hieu}</span> {o.cung_ten}
-                            </p>
-                            {o.hanh_tinh.length > 0 ? (
-                              <div className="mt-1.5 flex flex-wrap gap-1">
-                                {o.hanh_tinh.map((p) => (
-                                  <button
-                                    key={p.ma}
-                                    type="button"
-                                    onClick={() => onChonHanhTinh?.(p.ma)}
-                                    className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[11px] font-medium text-gold hover:bg-gold/20"
-                                  >
-                                    <span>{p.ky_hieu}</span>
-                                    <span>{p.ten}</span>
-                                  </button>
-                                ))}
-                              </div>
-                            ) : (
-                              <p className="mt-1 text-[11px] text-fg-faint">—</p>
-                            )}
-                          </div>
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                </div>
+              );
+            })}
           </div>
 
           {/* Bảng Phẩm giá hành tinh cổ điển Ptolemy */}
@@ -384,33 +374,39 @@ export function HeTrucQuanChiemTinh({
               <p className="text-xs font-semibold text-fg">
                 {en ? "Classical Essential Dignities (7 Traditional Bodies)" : "Hành tinh nào đang ở cung mạnh, cung yếu"}
               </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <ul className="divide-y divide-line/50 rounded-xl border border-line/60" data-testid="thang-pham-gia">
                 {dsPhamGia.map((p) => {
                   const pg = p.pham_gia!;
                   const thuan = pg.ma.startsWith("vuong");
+                  const bac = pg.ma.includes("kiem_suy") ? 0 : pg.ma.includes("kiem_vuong") ? 4 : thuan ? 3 : 1;
+                  const mo = phamGiaMo === p.ma;
                   return (
-                    <button
-                      key={p.ma}
-                      type="button"
-                      onClick={() => onChonHanhTinh?.(p.ma)}
-                      className={cn(
-                        "rounded-xl border p-3 text-left text-xs motion-safe:transition-colors",
-                        thuan ? "border-jade/40 bg-jade/5 hover:border-jade/70" : "border-gold/35 bg-gold/5 hover:border-gold/65",
-                      )}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="font-semibold text-fg">
-                          {p.ky_hieu} {p.ten} · {p.cung_ky_hieu} {p.cung_ten} ({en ? p.do_cung : String(p.do_cung).replace(".", ",")}°)
+                    <li key={p.ma}>
+                      <button
+                        type="button"
+                        aria-expanded={mo}
+                        onClick={() => { setPhamGiaMo(mo ? null : p.ma); onChonHanhTinh?.(p.ma); }}
+                        className="grid min-h-12 w-full grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-2 gap-y-1 px-3 py-2 text-left text-xs sm:grid-cols-[1.75rem_minmax(0,1fr)_auto]"
+                      >
+                        <span className="text-lg text-gold" aria-hidden>{p.ky_hieu}</span>
+                        <span className="min-w-0">
+                          <span className="font-medium text-fg">{p.ten}</span>
+                          <span className="text-fg-muted"> · {p.cung_ky_hieu} {p.cung_ten} ({en ? p.do_cung : String(p.do_cung).replace(".", ",")}°)</span>
                         </span>
-                        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>
-                          {pg.ten}
+                        <span className="col-start-2 flex items-center gap-2 sm:col-start-auto">
+                          <span aria-hidden className="hidden gap-0.5 sm:flex">
+                            {[0, 1, 2, 3].map((k) => (
+                              <span key={k} className={cn("h-2 w-4 rounded-full", k < bac ? (thuan ? "bg-jade" : "bg-gold") : "bg-line/70")} />
+                            ))}
+                          </span>
+                          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>{pg.ten}</span>
                         </span>
-                      </div>
-                      <p className="mt-1 leading-relaxed text-fg-muted">{pg.giai_thich}</p>
-                    </button>
+                      </button>
+                      {mo && <p className="px-3 pb-3 pl-[2.75rem] text-xs leading-relaxed text-fg-muted">{pg.giai_thich}</p>}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
               {nguonPhamGia && (
                 <details className="text-[11px] text-fg-faint">
                   <summary className="cursor-pointer">{en ? "Why we say this" : "Vì sao nói vậy"}</summary>
@@ -475,7 +471,7 @@ export function HeTrucQuanChiemTinh({
                             key={cot.ma}
                             scope="row"
                             title={dong.ten}
-                            className="size-9 rounded-lg border border-gold/35 bg-gold/10 font-semibold text-gold"
+                            className="size-10 rounded-lg border border-gold/35 bg-gold/10 font-semibold text-gold"
                           >
                             {dong.ky}
                           </th>
@@ -484,7 +480,7 @@ export function HeTrucQuanChiemTinh({
                       const g = bangTraGoc.get(`${dong.ma}:${cot.ma}`);
                       if (!g) {
                         return (
-                          <td key={cot.ma} className="size-9 border border-line/40 bg-bg/30 text-[10px] text-fg-faint">
+                          <td key={cot.ma} className="size-10 border border-line/40 bg-bg/30 text-[10px] text-fg-faint">
                             ·
                           </td>
                         );
@@ -495,18 +491,22 @@ export function HeTrucQuanChiemTinh({
                         ((gocDangXem.diem_1 === dong.ma && gocDangXem.diem_2 === cot.ma) ||
                           (gocDangXem.diem_1 === cot.ma && gocDangXem.diem_2 === dong.ma));
                       return (
-                        <td key={cot.ma} className="size-9 border border-line/50 p-0.5">
+                        <td key={cot.ma} className="size-10 border border-line/50 p-0.5">
                           <button
                             type="button"
                             onClick={() => chonO(g)}
                             title={`${g.ten_diem_1} ${g.ten_loai} ${g.ten_diem_2} (${g.sai_so}°)`}
+                            aria-label={`${g.ten_diem_1} ${g.ten_loai} ${g.ten_diem_2}, ${en ? "orb" : "lệch"} ${g.sai_so}°`}
                             className={cn(
-                              "grid size-full place-items-center rounded border text-sm font-semibold motion-safe:transition-transform hover:scale-105",
+                              "flex size-full flex-col items-center justify-center rounded border text-sm font-semibold leading-none motion-safe:transition-transform hover:scale-105",
                               kh.lop,
                               dangChonO ? "ring-2 ring-gold" : "",
                             )}
+                            // Ô càng sát đúng góc càng đậm (màu theo tính chất góc: êm / căng / trùng tụ).
+                            style={{ background: `color-mix(in srgb, ${MAU_GOC[g.tinh_chat]} ${Math.round(Math.max(10, 48 - g.sai_so * 7))}%, transparent)` }}
                           >
-                            {kh.ky}
+                            <span>{kh.ky}</span>
+                            <span className="mt-0.5 text-[8.5px] font-normal tabular-nums opacity-90">{String(g.sai_so).replace(".", ",")}</span>
                           </button>
                         </td>
                       );

@@ -66,3 +66,26 @@ test("/chiem-tinh: cung đời có mọi mốc hồi quy, lịch 12 tháng có h
   await expect(page.getByTestId("ct-lich-chi-tiet")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("/chiem-tinh: lưới chấm nguyên tố vừa 390px, thang phẩm giá mở được lời, ô lưới góc chiếu có số lệch", async ({ page }) => {
+  await lapBanDo(page);
+  const luoi = page.getByTestId("luoi-nguyen-to");
+  await expect(luoi).toBeVisible();
+  const hop = await luoi.boundingBox();
+  expect(hop!.x + hop!.width).toBeLessThanOrEqual(390);
+  // Mười hành tinh chính nằm trong lưới chấm, bấm một chấm thì thẻ lời đọc đổi theo.
+  expect(await luoi.getByRole("button").count()).toBeGreaterThanOrEqual(9);
+  await luoi.getByRole("button", { name: /^Thuỷ tinh/ }).click();
+  await expect(page.getByTestId("ct-chi-tiet-hanh-tinh")).toContainText("Thuỷ tinh");
+  // Thang phẩm giá: bấm một dòng thì lời giải thích hiện ngay dưới dòng ấy.
+  const dong = page.getByTestId("thang-pham-gia").getByRole("button").first();
+  await expect(dong).toHaveAttribute("aria-expanded", "false");
+  await dong.click();
+  await expect(dong).toHaveAttribute("aria-expanded", "true");
+  // Lưới góc chiếu (gập sẵn): mở ra thì mỗi ô có số độ lệch, chạm ô nào thì lời đọc ô ấy hiện.
+  await page.getByTestId("luoi-goc-chieu").locator("summary").click();
+  const o = page.getByTestId("luoi-goc-chieu").locator("td button").first();
+  await expect(o).toContainText(/\d/);
+  await o.click();
+  await expect(page.getByTestId("chi-tiet-o-goc-chieu")).toBeVisible();
+});
