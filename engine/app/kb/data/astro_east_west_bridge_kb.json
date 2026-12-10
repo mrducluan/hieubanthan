@@ -51,8 +51,7 @@
     "tay_khong_asc": " (chưa rõ giờ sinh nên không gán Cung Mọc)."
   },
   "cau_noi_v2": {
-    "_trang_thai": "nhap_ai_cho_duyet",
-    "_ghi_chu": "CN-2 (2026-12-10): lời đối chiếu theo mảng — ban biên tập viết, chờ chủ dự án đọc duyệt.",
+    "_trang_thai": "bien_tap",
     "tieu_de": "Đông và Tây cùng nhìn năm mảng đời của bạn",
     "giai_thich": "Phía Đông là mức mà Luận giải Tử vi và Bát tự đã chấm cho từng mảng. Phía Tây đếm các dấu hiệu trên bản đồ sao của bạn: hành tinh nằm trong nhà của mảng, sức của chủ tinh nhà ấy, và các lần hành tinh chậm chạm vào điểm gốc. Hai bên không quy đổi sang nhau và không cộng thành một điểm; chỗ cùng thấy thì chắc hơn, chỗ thấy khác nhau thì mỗi bên soi một mặt.",
     "thieu_gio": "Chưa có giờ sinh: phía Đông chưa đối chiếu được, và phía Tây chỉ đọc được cốt cách (Mặt Trời, Mặt Trăng) với năm nay.",
@@ -372,6 +371,9 @@
       }
     },
     "xen_ghep": "Bản đồ sao cùng thấy {muc} như {cung}; {khac}.",
-    "xen_khac": "{he} chấm {muc}"
+    "xen_khac": "{he} chấm {muc}",
+    "ban_do_mot": "Trên bản đồ sao của bạn, dấu hiệu rõ nhất ở mảng này: {dh}.",
+    "ban_do_hai": "Trên bản đồ sao của bạn, mảng này có hai lực kéo nhau: {mo} (mở) và {siet} (siết).",
+    "_duyet": "Chủ dự án đọc duyệt bản VI và EN 2026-12-10"
   }
 }

@@ -43,7 +43,7 @@
     "tay_khong_asc": " (birth hour unknown, so no Ascendant is assigned)."
   },
   "cau_noi_v2": {
-    "_trang_thai": "nhap_ai_cho_duyet",
+    "_trang_thai": "bien_tap",
     "tieu_de": "East and West look at five areas of your life",
     "giai_thich": "The Eastern side is the level that the Zi Wei and BaZi readings already gave each area. The Western side counts signs in your birth chart: planets in that area's houses, the strength of the house ruler, and slow planets touching your natal points. The two sides are not converted into each other or added into one score; where they agree the picture is firmer, where they differ each shows a different side.",
     "thieu_gio": "No birth time yet: the Eastern side can't be compared, and the Western side can only read your core character (Sun, Moon) and this year.",
@@ -363,6 +363,9 @@
           }
         }
       }
-    }
+    },
+    "ban_do_mot": "In your birth chart, the clearest sign for this area: {dh}.",
+    "ban_do_hai": "In your birth chart, two forces pull against each other here: {mo} (opening) and {siet} (tightening).",
+    "_duyet": "Chủ dự án đọc duyệt bản VI và EN 2026-12-10"
   }
 }

@@ -17,7 +17,7 @@ interface Truc {
   ma: string; ten: string; cau_hoi: string;
   dong: MucHe[] | null;
   tay: { ten: string; muc: Muc; ten_muc: string; dau_hieu: { chieu: "mo" | "siet"; loi: string }[]; it_dau_hieu: string | null } | null;
-  quan_he: string; ghep: string | null;
+  quan_he: string; ghep: string | null; theo_ban_do?: string | null;
   tieu_de: string; diem_sang: string; nen_de_y: string; viec: string;
 }
 export interface KetQuaCauNoi {
@@ -102,6 +102,7 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
               </div>
               <p className="mt-3 text-sm font-medium text-fg">{t.tieu_de}</p>
               {t.ghep && <p className="mt-0.5 text-xs text-fg-muted">{t.ghep}</p>}
+              {t.theo_ban_do && <p className="mt-1 text-xs text-fg">{t.theo_ban_do}</p>}
               <HaiVe sang={t.diem_sang} y={t.nen_de_y} en={en} nho />
               <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-fg">{en ? "What to do: " : "Việc nên làm: "}</b>{t.viec}</p>
               {t.tay && (t.tay.dau_hieu.length > 0 || t.tay.it_dau_hieu) && (

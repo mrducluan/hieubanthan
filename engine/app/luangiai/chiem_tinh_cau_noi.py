@@ -210,6 +210,18 @@ def _ngay(iso: str) -> str:
     return f"{d.day}/{d.month}/{d.year}" if ngon_ngu.la_viet() else d.strftime("%b %d, %Y").replace(" 0", " ")
 
 
+def _theo_ban_do(dh: list[dict] | None, mt: str | None, k: dict, kb_ht: dict) -> str | None:
+    """Một câu nêu đúng dấu hiệu của chính bản đồ: dấu hiệu theo chiều đang nghiêng; cân bằng mà có cả hai chiều thì nêu cả hai."""
+    if not dh:
+        return None
+    mo = [x for x in dh if x["chieu"] == "mo"]
+    siet = [x for x in dh if x["chieu"] == "siet"]
+    if mo and siet and mt == "can_bang":
+        return k["ban_do_hai"].format(mo=_loi_dau_hieu(mo[0], k, kb_ht), siet=_loi_dau_hieu(siet[0], k, kb_ht))
+    chinh = (siet if mt == "can_chu_dong" else mo) or dh
+    return k["ban_do_mot"].format(dh=_loi_dau_hieu(chinh[0], k, kb_ht))
+
+
 def lap(*, ngay_sinh: dt.date, gio_sinh: str | None, gioi_tinh: str, noi_sinh: str | None, vung_vn: str,
         natal: dict, ngay_xem: dt.date, kb_br: dict, kb_ht: dict) -> dict | None:
     """→ {tieu_de, giai_thich, thieu, truc: [...]} hoặc None (chưa đủ 16 tuổi — bản đồ sao đã chuyển hướng)."""
@@ -253,6 +265,7 @@ def lap(*, ngay_sinh: dt.date, gio_sinh: str | None, gioi_tinh: str, noi_sinh: s
             },
             "quan_he": qh,
             "ghep": ghep,
+            "theo_ban_do": _theo_ban_do(dh, mt, k, kb_ht),
             "tieu_de": loi["tieu_de"],
             "diem_sang": loi["diem_sang"],
             "nen_de_y": loi["nen_de_y"],

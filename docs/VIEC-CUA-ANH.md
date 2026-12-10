@@ -11,7 +11,7 @@
 
 ## CN-2 — cầu nối Đông – Tây theo 5 mảng đời (2026-12-10)
 
-- [ ] Đọc duyệt lời mục `cau_noi_v2` trong `engine/app/kb/data/astro_east_west_bridge_kb.json` (5 mảng × 7 kiểu đối chiếu, mỗi kiểu có điểm sáng · nên để ý · việc nên làm) và bản Anh `kb/data/en/`. Duyệt xong báo em để đổi trạng thái sang `bien_tap`.
+- [x] Đọc duyệt lời mục `cau_noi_v2` (VI + EN) — anh duyệt 2026-12-10.
 - [ ] Deploy engine trước web (web gọi route mới `/v1/chiem-tinh/cau-noi`). Mở `/chiem-tinh` → thẻ Cầu nối Đông – Tây, xem đủ 5 mảng.
 
 ## CT-NB — chiêm tinh đợt 1 (2026-12-10)
