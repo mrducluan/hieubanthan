@@ -1,0 +1,505 @@
+{
+ "_nguon": "CT-NB round 2: individual wording for 35 planet pairs (pairs of two slow planets left out — a generation-wide trait) in three aspect groups: conjunction (0°), flowing (60°, 120°), tense (90°, 180°); written by the editorial team in the Western astrology tradition, no book quotations.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "nhom_goc": {
+  "trung_hop": "trung",
+  "luc_hop": "thuan",
+  "tam_hop": "thuan",
+  "vuong_goc": "cang",
+  "doi_xung": "cang"
+ },
+ "cap": {
+  "mat_troi|mat_trang": {
+   "trung": {
+    "y": "What you want and what you need are almost the same thing; you live in one piece but find it hard to see yourself from outside.",
+    "viec": "Once a month, ask someone close: is there something about me lately that bothers you that I have not noticed?"
+   },
+   "thuan": {
+    "y": "Your will and your feelings point the same way; you usually feel settled when you do what you chose.",
+    "viec": "Use this calm to keep one long-term habit, such as daily reading or exercise."
+   },
+   "cang": {
+    "y": "What you want to do and what makes you feel safe often pull in two directions; you can hesitate between outside work and home.",
+    "viec": "When torn, write the gains and losses of each option, then sleep on it before deciding."
+   }
+  },
+  "mat_troi|thuy_tinh": {
+   "trung": {
+    "y": "You think and talk very much like who you are; your words persuade, but opposing views are hard to hear.",
+    "viec": "Before you push back on someone, restate their point in your own words."
+   },
+   "thuan": {
+    "y": "Your thinking and your goals move together; you say what you want quite clearly.",
+    "viec": "Write your goal for the year in three short sentences and pin it where you will see it."
+   },
+   "cang": {
+    "y": "Your mind and your will often tug at each other; under pressure you think one thing and do another.",
+    "viec": "For big decisions, note your reasons and reread them three days later."
+   }
+  },
+  "mat_troi|kim_tinh": {
+   "trung": {
+    "y": "You are charming, love beautiful things and want to be liked; people find you easy to be around.",
+    "viec": "Practise one refusal a week without over-apologising."
+   },
+   "thuan": {
+    "y": "You win people over easily and know how to make your work look appealing.",
+    "viec": "Use this ease to open one new working relationship each quarter."
+   },
+   "cang": {
+    "y": "What you want for yourself and what you do to be liked often diverge; you may please people and regret it.",
+    "viec": "Before saying yes, ask yourself: if nobody knew, would I still want to do this?"
+   }
+  },
+  "mat_troi|hoa_tinh": {
+   "trung": {
+    "y": "You have plenty of drive, decide fast and enjoy competition; once you want something you go all the way.",
+    "viec": "Pick a regular sport so this strength has somewhere to go."
+   },
+   "thuan": {
+    "y": "You turn intention into action smoothly; people see you as energetic.",
+    "viec": "Set goals with clear deadlines; you do best with a finish line."
+   },
+   "cang": {
+    "y": "You are keen but quick to anger; your wishes and your methods clash, especially when blocked.",
+    "viec": "When annoyed, pause for ten minutes before replying or deciding."
+   }
+  },
+  "mat_troi|moc_tinh": {
+   "trung": {
+    "y": "You are optimistic and generous and believe in good outcomes; people see you as having vision.",
+    "viec": "For every big plan, add one line: what could go wrong."
+   },
+   "thuan": {
+    "y": "You often meet helpful people and know when to expand.",
+    "viec": "Each year, learn one new skill tied to your field."
+   },
+   "cang": {
+    "y": "You can take on too much, promise a lot and set goals beyond your strength.",
+    "viec": "Before taking on more work, cross off one old task."
+   }
+  },
+  "mat_troi|tho_tinh": {
+   "trung": {
+    "y": "You are serious and responsible from an early age, building slowly but surely.",
+    "viec": "Take one full day off each month and leave work behind."
+   },
+   "thuan": {
+    "y": "You are persistent and disciplined and are often trusted with reliable work.",
+    "viec": "Split long goals into quarterly milestones so you can see progress."
+   },
+   "cang": {
+    "y": "You put pressure on yourself and feel not good enough even after doing a lot.",
+    "viec": "At the end of each week, list three things you finished and read them aloud to yourself."
+   }
+  },
+  "mat_troi|thien_vuong": {
+   "trung": {
+    "y": "You are independent and unconventional and dislike being boxed in; you often invent new ways of working.",
+    "viec": "Keep one steady routine as an anchor amid the changes."
+   },
+   "thuan": {
+    "y": "You innovate fairly smoothly and welcome new things without losing your rhythm.",
+    "viec": "Each quarter, try one new way of working and measure whether it is better."
+   },
+   "cang": {
+    "y": "At times you want to drop everything and start over, and you can change course abruptly.",
+    "viec": "Before quitting something big, run the new option alongside the old for at least a month."
+   }
+  },
+  "mat_troi|hai_vuong": {
+   "trung": {
+    "y": "You are imaginative and sensitive, with an artistic streak or a deep compassion.",
+    "viec": "Write your goals with concrete numbers so the dream has something to hold on to."
+   },
+   "thuan": {
+    "y": "Your intuition helps your work; you suit creative or helping professions.",
+    "viec": "Set aside fixed time each week for your own creative work."
+   },
+   "cang": {
+    "y": "You can be vague about your goals, trust people too easily or tell yourself all is fine.",
+    "viec": "For important decisions, ask a practical person you trust for their view."
+   }
+  },
+  "mat_troi|diem_vuong": {
+   "trung": {
+    "y": "You have a strong will and magnetic presence and remake yourself several times in life.",
+    "viec": "Ask your collaborators for input before deciding, to ease any sense of pressure."
+   },
+   "thuan": {
+    "y": "You have stamina and the ability to start again from scratch when needed.",
+    "viec": "Put this strength into one worthwhile long-term goal and stay with it long enough."
+   },
+   "cang": {
+    "y": "You can end up in tussles over who decides and find it hard to let go once set on something.",
+    "viec": "In a dispute, ask yourself whether winning this one is worth it."
+   }
+  },
+  "mat_trang|thuy_tinh": {
+   "trung": {
+    "y": "You think through feelings and remember things by how they felt; you read people quickly.",
+    "viec": "In important discussions, take notes to separate feelings from facts."
+   },
+   "thuan": {
+    "y": "You can put your feelings into words, and people find you easy to confide in.",
+    "viec": "Write a few lines of journal each evening to sort out your feelings."
+   },
+   "cang": {
+    "y": "Your head and your heart often argue; you go over the same matter again and again.",
+    "viec": "When your thoughts loop, walk for fifteen minutes before thinking further."
+   }
+  },
+  "mat_trang|kim_tinh": {
+   "trung": {
+    "y": "You are gentle, need warmth, know how to care for people and make a home pleasant.",
+    "viec": "Keep a monthly amount to spend on yourself, alongside what you spend on others."
+   },
+   "thuan": {
+    "y": "You are easy to love, and family and romantic life tend to run smoothly.",
+    "viec": "Each week, spend one session doing something pleasant with someone close."
+   },
+   "cang": {
+    "y": "What you need and what you like in love often differ; you may give in to keep the peace.",
+    "viec": "Say one thing you need in the relationship early, instead of letting it pile up."
+   }
+  },
+  "mat_trang|hoa_tinh": {
+   "trung": {
+    "y": "Your feelings are strong and fast; you defend the people close to you fiercely.",
+    "viec": "When emotions run high, move your body briefly before talking."
+   },
+   "thuan": {
+    "y": "You act on your feelings at the right moment and have energy to look after your family.",
+    "viec": "Turn a worry into one concrete action the same day."
+   },
+   "cang": {
+    "y": "You get irritated when you feel unsafe and can snap at those close to you.",
+    "viec": "Agree in advance with family on a pause phrase for when both sides are heated."
+   }
+  },
+  "mat_trang|moc_tinh": {
+   "trung": {
+    "y": "You are big-hearted and optimistic and often help others; people find you warm.",
+    "viec": "Set limits on how much you help so you keep energy for yourself."
+   },
+   "thuan": {
+    "y": "You often find support in hard times, and family is a good anchor.",
+    "viec": "Keep a list of the people who helped you and thank them at year's end."
+   },
+   "cang": {
+    "y": "You can indulge your feelings too much: food, shopping, promises.",
+    "viec": "When sad, have one chosen activity ready instead of shopping or eating more."
+   }
+  },
+  "mat_trang|tho_tinh": {
+   "trung": {
+    "y": "You grew up early, hold your feelings in and endure a lot.",
+    "viec": "Each week, share one honest feeling with someone you trust."
+   },
+   "thuan": {
+    "y": "You are steady and reliable and stay calm when others are rattled.",
+    "viec": "Use this steadiness to support others, but remember to ask for help when you need it."
+   },
+   "cang": {
+    "y": "You can feel lonely or blame yourself and find it hard to allow yourself rest.",
+    "viec": "Schedule rest like a meeting and keep it."
+   }
+  },
+  "mat_trang|thien_vuong": {
+   "trung": {
+    "y": "Your feelings change quickly; you need freedom even in matters of the heart.",
+    "viec": "Keep a few fixed daily habits as a base for your mood."
+   },
+   "thuan": {
+    "y": "You adapt quickly to change and are not afraid of new places or people.",
+    "viec": "When moving or changing jobs, bring one old habit along to keep your rhythm."
+   },
+   "cang": {
+    "y": "You get restless and want to change place or people when you feel confined.",
+    "viec": "Before a big change, wait two weeks and see if the feeling remains."
+   }
+  },
+  "mat_trang|hai_vuong": {
+   "trung": {
+    "y": "You are highly sensitive, empathetic and intuitive about others.",
+    "viec": "Keep separate time so you do not carry other people's feelings home."
+   },
+   "thuan": {
+    "y": "Intuition and compassion help you in caring and creative work.",
+    "viec": "Note your hunches and check after a month which ones were right."
+   },
+   "cang": {
+    "y": "You can feel foggy and find it hard to tell your feelings from other people's.",
+    "viec": "When you feel heavy, ask: is this feeling mine or someone else's?"
+   }
+  },
+  "mat_trang|diem_vuong": {
+   "trung": {
+    "y": "Your feelings run very deep; you attach strongly and do not forget easily.",
+    "viec": "When you hold on to the past too long, write it down and choose one thing to let go."
+   },
+   "thuan": {
+    "y": "You recover well after hard times and understand people's psychology.",
+    "viec": "Use this understanding to listen, not to steer."
+   },
+   "cang": {
+    "y": "You may want to hold on tightly to people close to you and fear losing them.",
+    "viec": "Give loved ones their own space, and voice your worry instead of controlling."
+   }
+  },
+  "thuy_tinh|kim_tinh": {
+   "trung": {
+    "y": "You speak gracefully and have a feel for words, suited to writing, sales and diplomacy.",
+    "viec": "Use this grace to say difficult things, not only pleasant ones."
+   },
+   "thuan": {
+    "y": "Your words are gentle and persuasive, and you are good at making peace.",
+    "viec": "Each month, write a specific thank-you to someone who helped you."
+   },
+   "cang": {
+    "y": "You can say what others want to hear rather than what you think.",
+    "viec": "When giving feedback, state one thing to fix along with one thing that is good."
+   }
+  },
+  "thuy_tinh|hoa_tinh": {
+   "trung": {
+    "y": "You think fast, speak bluntly and argue sharply.",
+    "viec": "Reread important messages once before sending."
+   },
+   "thuan": {
+    "y": "You decide quickly and can say what you plan to do.",
+    "viec": "Use this to pitch new projects, with data attached."
+   },
+   "cang": {
+    "y": "You can be argumentative and speak harshly when contradicted.",
+    "viec": "In a debate, ask one question to understand before answering."
+   }
+  },
+  "thuy_tinh|moc_tinh": {
+   "trung": {
+    "y": "You are widely read and speak with reach, suited to teaching and writing.",
+    "viec": "Choose one topic to go deep on rather than only going wide."
+   },
+   "thuan": {
+    "y": "You see the big picture and explain it simply.",
+    "viec": "Each quarter, share one thing you learned with your team."
+   },
+   "cang": {
+    "y": "You can overstate, skip details and promise quickly.",
+    "viec": "Check figures and deadlines before telling anyone something for certain."
+   }
+  },
+  "thuy_tinh|tho_tinh": {
+   "trung": {
+    "y": "You think carefully, speak little but solidly, and suit work that demands precision.",
+    "viec": "Share your view sooner, even before you are fully sure."
+   },
+   "thuan": {
+    "y": "You learn systematically, plan well and remember for a long time.",
+    "viec": "Plan to learn one skill over six months, broken down by week."
+   },
+   "cang": {
+    "y": "You can doubt your abilities and shy away from speaking in front of groups.",
+    "viec": "Practise short presentations to a small group once a month."
+   }
+  },
+  "thuy_tinh|thien_vuong": {
+   "trung": {
+    "y": "You have unusual ideas and think very fast, suited to technology and new things.",
+    "viec": "Keep ideas in one place and pick one to try each week."
+   },
+   "thuan": {
+    "y": "You pick up new things fast and solve problems in your own way.",
+    "viec": "Try one new tool each quarter to work faster."
+   },
+   "cang": {
+    "y": "You can jump between ideas, speak in haste and struggle to follow one line through.",
+    "viec": "Finish one task before opening the next."
+   }
+  },
+  "thuy_tinh|hai_vuong": {
+   "trung": {
+    "y": "You have a rich imagination, suited to writing, storytelling and art.",
+    "viec": "Ask someone to proofread important documents."
+   },
+   "thuan": {
+    "y": "You can express things that are hard to put into words and have intuition in conversation.",
+    "viec": "Write regularly, even a few lines a day."
+   },
+   "cang": {
+    "y": "You can be misunderstood or unclear and tend to forget details.",
+    "viec": "After each meeting, confirm in writing what was agreed."
+   }
+  },
+  "thuy_tinh|diem_vuong": {
+   "trung": {
+    "y": "You research deeply, see through problems, and your words carry weight.",
+    "viec": "Use words to help people understand, not to push them into line."
+   },
+   "thuan": {
+    "y": "You are good at getting to the root, suited to research, investigation and analysis.",
+    "viec": "Pick one hard problem at work and dig to the bottom of it this month."
+   },
+   "cang": {
+    "y": "You can get stuck on obsessive thoughts and speak harshly when cornered.",
+    "viec": "When an idea keeps repeating in your head, write it down and set a time to revisit it."
+   }
+  },
+  "kim_tinh|hoa_tinh": {
+   "trung": {
+    "y": "You are magnetic, love passionately and take the initiative in romance.",
+    "viec": "Let the other person keep their own pace; do not rush them."
+   },
+   "thuan": {
+    "y": "You combine affection with action, taking the lead while staying gentle.",
+    "viec": "Plan a concrete date each month instead of waiting."
+   },
+   "cang": {
+    "y": "Your wishes and your way of showing them in love often trip over each other; you can flare up and then sulk.",
+    "viec": "When upset with your partner, say what you need rather than what they did wrong."
+   }
+  },
+  "kim_tinh|moc_tinh": {
+   "trung": {
+    "y": "You are generous and cheerful, easily liked, and enjoy a comfortable life.",
+    "viec": "Set a monthly spending limit for pleasures."
+   },
+   "thuan": {
+    "y": "You are often helped through your connections and have a gift for getting on with people.",
+    "viec": "Keep in touch with old acquaintances, one message a month."
+   },
+   "cang": {
+    "y": "You can overspend or expect too much from others.",
+    "viec": "For a large purchase for pleasure, wait three days before buying."
+   }
+  },
+  "kim_tinh|tho_tinh": {
+   "trung": {
+    "y": "You are serious in love, choosing few but lasting bonds, and value commitment.",
+    "viec": "Express affection in words, not only through responsibility."
+   },
+   "thuan": {
+    "y": "Your relationships grow sturdier with time; you keep money and promises well.",
+    "viec": "Once a year, review shared plans with your partner."
+   },
+   "cang": {
+    "y": "You can feel unworthy of love and hesitate to open up.",
+    "viec": "Accept a compliment with a simple thank-you, without explaining it away."
+   }
+  },
+  "kim_tinh|thien_vuong": {
+   "trung": {
+    "y": "You like freedom in love, are drawn to unusual people and have your own taste.",
+    "viec": "Tell the other person clearly how much personal space you need."
+   },
+   "thuan": {
+    "y": "You refresh relationships skilfully and keep romance lively.",
+    "viec": "Try one new activity with your partner each quarter."
+   },
+   "cang": {
+    "y": "Your love life can see sudden changes, and you dislike feeling tied.",
+    "viec": "When you want to pull away, share your honest feelings before deciding."
+   }
+  },
+  "kim_tinh|hai_vuong": {
+   "trung": {
+    "y": "You are romantic and dreamy, with a gift for the arts.",
+    "viec": "Before committing deeply, watch what the other person actually does over a few months."
+   },
+   "thuan": {
+    "y": "You have refined artistic taste and love unconditionally.",
+    "viec": "Make time for an art form you enjoy."
+   },
+   "cang": {
+    "y": "You can idealise the person you love and then feel let down.",
+    "viec": "Write three practical things you need to know about the other person before committing."
+   }
+  },
+  "kim_tinh|diem_vuong": {
+   "trung": {
+    "y": "You love deeply, bond strongly and have an attraction that is hard to explain.",
+    "viec": "Let the person you love have a private space that needs no reporting."
+   },
+   "thuan": {
+    "y": "Relationships change you for the better; you are good at renewing love.",
+    "viec": "Each year, talk with your partner about what you both want to change."
+   },
+   "cang": {
+    "y": "You can get jealous and want to hold tight to people or money in a relationship.",
+    "viec": "Agree on shared money in writing to ease suspicion."
+   }
+  },
+  "hoa_tinh|moc_tinh": {
+   "trung": {
+    "y": "You have plenty of energy and dare to go big, suited to starting ventures.",
+    "viec": "Choose one big goal each year and put your energy into it."
+   },
+   "thuan": {
+    "y": "You work with zeal and often find the right moment to act.",
+    "viec": "Plan big tasks for the times of year when you have the most energy."
+   },
+   "cang": {
+    "y": "You can overwork and take more risks than needed.",
+    "viec": "Set a risk limit before starting anything adventurous."
+   }
+  },
+  "hoa_tinh|tho_tinh": {
+   "trung": {
+    "y": "You have stamina, tackle hard work with discipline and handle pressure.",
+    "viec": "Break long workdays with short pauses, with a timer."
+   },
+   "thuan": {
+    "y": "You know where to put your effort and work slowly but surely.",
+    "viec": "Use this stamina on a long project with clear milestones."
+   },
+   "cang": {
+    "y": "You often feel blocked and bottle up frustration until you are worn out.",
+    "viec": "When stuck, change your method rather than pushing harder."
+   }
+  },
+  "hoa_tinh|thien_vuong": {
+   "trung": {
+    "y": "You act fast and independently and like doing things your own way.",
+    "viec": "Work fast, but check once before finalising."
+   },
+   "thuan": {
+    "y": "You dare to try new things and react quickly when circumstances shift.",
+    "viec": "Take on a project that needs fast change; you suit that role."
+   },
+   "cang": {
+    "y": "You can be impatient and act on impulse, and stumble when going too fast.",
+    "viec": "For tasks that need care, slow down and follow a checklist."
+   }
+  },
+  "hoa_tinh|hai_vuong": {
+   "trung": {
+    "y": "You act out of ideals, suited to helping work or the arts.",
+    "viec": "Set measurable goals so your energy does not scatter."
+   },
+   "thuan": {
+    "y": "You put energy into what you believe in and inspire others.",
+    "viec": "Choose a volunteer or creative cause and follow it regularly."
+   },
+   "cang": {
+    "y": "You can lose energy working without a clear target, or avoid conflict and then stew.",
+    "viec": "Write clear weekly goals and say so directly when you disagree."
+   }
+  },
+  "hoa_tinh|diem_vuong": {
+   "trung": {
+    "y": "You have a very strong will, see things through and do not give up easily.",
+    "viec": "Ask others for input before applying full pressure."
+   },
+   "thuan": {
+    "y": "You have remarkable endurance when pursuing a big goal.",
+    "viec": "Use this strength for the hardest task of the year."
+   },
+   "cang": {
+    "y": "You can get drawn into power struggles and find it hard to back down when challenged.",
+    "viec": "In a clash, look for a point where both sides gain instead of one winning."
+   }
+  }
+ }
+}

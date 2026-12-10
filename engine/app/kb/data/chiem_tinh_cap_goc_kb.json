@@ -1,0 +1,505 @@
+{
+ "_nguon": "CT-NB đợt 2: lời riêng 35 cặp hành tinh (bỏ cặp hai hành tinh chậm — nét cả lứa sinh) theo ba nhóm góc chiếu: trùng (0°), thuận (60°, 120°), căng (90°, 180°); ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích sách.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "nhom_goc": {
+  "trung_hop": "trung",
+  "luc_hop": "thuan",
+  "tam_hop": "thuan",
+  "vuong_goc": "cang",
+  "doi_xung": "cang"
+ },
+ "cap": {
+  "mat_troi|mat_trang": {
+   "trung": {
+    "y": "Điều bạn muốn và điều bạn cần gần như là một; bạn sống khá liền mạch nhưng khó tự nhìn mình từ bên ngoài.",
+    "viec": "Mỗi tháng hỏi một người thân: dạo này mình có điểm nào khó chịu mà không tự thấy không."
+   },
+   "thuan": {
+    "y": "Ý chí và cảm xúc của bạn đi cùng hướng; bạn thường thấy yên trong lòng khi làm việc mình chọn.",
+    "viec": "Dùng sự yên này để giữ một thói quen lâu dài, như đọc hay vận động mỗi ngày."
+   },
+   "cang": {
+    "y": "Điều bạn muốn làm và điều làm bạn thấy an toàn hay kéo hai hướng; bạn dễ phân vân giữa việc ngoài và việc nhà.",
+    "viec": "Khi phân vân, viết ra cái được và cái mất của mỗi lựa chọn, rồi ngủ một đêm mới quyết."
+   }
+  },
+  "mat_troi|thuy_tinh": {
+   "trung": {
+    "y": "Bạn nghĩ và nói rất giống con người mình; lời bạn có sức thuyết phục nhưng khó nghe ý trái chiều.",
+    "viec": "Trước khi phản bác ai, nhắc lại ý của họ bằng lời của mình."
+   },
+   "thuan": {
+    "y": "Suy nghĩ và mục tiêu của bạn đi cùng nhau; bạn diễn đạt điều mình muốn khá rõ.",
+    "viec": "Viết mục tiêu năm thành ba câu ngắn và dán ở chỗ hay nhìn."
+   },
+   "cang": {
+    "y": "Đầu óc và ý muốn của bạn hay giằng nhau; bạn nghĩ một đằng, làm một nẻo khi bị vội.",
+    "viec": "Với việc lớn, ghi lại lý do chọn rồi đọc lại sau ba ngày."
+   }
+  },
+  "mat_troi|kim_tinh": {
+   "trung": {
+    "y": "Bạn có duyên, thích cái đẹp và muốn được quý mến; người khác dễ thấy bạn dễ chịu.",
+    "viec": "Tập nói một lời từ chối mỗi tuần mà không xin lỗi quá nhiều."
+   },
+   "thuan": {
+    "y": "Bạn dễ được lòng người và biết làm cho việc mình làm trông dễ chịu.",
+    "viec": "Dùng sự khéo này để mở một mối quan hệ công việc mới mỗi quý."
+   },
+   "cang": {
+    "y": "Điều bạn muốn cho mình và điều bạn muốn để được thích hay lệch nhau; bạn dễ chiều người rồi tiếc.",
+    "viec": "Trước khi nhận lời ai, hỏi mình: nếu không ai biết, mình có muốn làm không."
+   }
+  },
+  "mat_troi|hoa_tinh": {
+   "trung": {
+    "y": "Bạn có nhiều sức làm, quyết nhanh, thích cạnh tranh; khi đã muốn thì làm tới.",
+    "viec": "Chọn một môn vận động đều đặn để sức mạnh này có chỗ đi."
+   },
+   "thuan": {
+    "y": "Bạn biến ý muốn thành hành động trơn tru; người khác thấy bạn có năng lượng.",
+    "viec": "Đặt mục tiêu có hạn chót rõ, bạn làm tốt nhất khi có đích."
+   },
+   "cang": {
+    "y": "Bạn hăng nhưng dễ nóng; ý muốn và cách làm hay va nhau, nhất là khi bị cản.",
+    "viec": "Khi bực, dừng lại mười phút trước khi trả lời hoặc ra quyết định."
+   }
+  },
+  "mat_troi|moc_tinh": {
+   "trung": {
+    "y": "Bạn lạc quan, rộng lượng, tin vào điều tốt; người khác thấy bạn có tầm nhìn.",
+    "viec": "Với mỗi kế hoạch lớn, ghi thêm một dòng: điều gì có thể sai."
+   },
+   "thuan": {
+    "y": "Bạn hay gặp người giúp và biết mở rộng việc đúng lúc.",
+    "viec": "Mỗi năm học thêm một kỹ năng gắn với nghề của bạn."
+   },
+   "cang": {
+    "y": "Bạn dễ ôm đồm, hứa nhiều, đặt mục tiêu quá sức.",
+    "viec": "Trước khi nhận thêm việc, gạch bớt một việc cũ."
+   }
+  },
+  "mat_troi|tho_tinh": {
+   "trung": {
+    "y": "Bạn nghiêm túc, có trách nhiệm từ sớm, xây việc chậm mà chắc.",
+    "viec": "Cho mình một ngày nghỉ hẳn mỗi tháng, không mang việc theo."
+   },
+   "thuan": {
+    "y": "Bạn kiên trì, biết kỷ luật và thường được giao việc cần tin cậy.",
+    "viec": "Chia mục tiêu dài thành mốc từng quý để thấy mình tiến."
+   },
+   "cang": {
+    "y": "Bạn hay tự đặt áp lực, thấy mình chưa đủ tốt dù đã làm nhiều.",
+    "viec": "Cuối tuần ghi ba việc đã làm xong, đọc to cho mình nghe."
+   }
+  },
+  "mat_troi|thien_vuong": {
+   "trung": {
+    "y": "Bạn độc lập, khác người, không thích bị gò; bạn hay nghĩ ra cách làm mới.",
+    "viec": "Giữ một việc đều đặn làm điểm tựa giữa những thay đổi."
+   },
+   "thuan": {
+    "y": "Bạn đổi mới khá nhẹ nhàng, dễ đón cái mới mà không mất nhịp.",
+    "viec": "Mỗi quý thử một cách làm mới trong công việc, đo xem có tốt hơn không."
+   },
+   "cang": {
+    "y": "Bạn có lúc muốn bỏ hết để làm lại, dễ thay đổi đột ngột.",
+    "viec": "Trước khi bỏ một việc lớn, thử phương án mới song song ít nhất một tháng."
+   }
+  },
+  "mat_troi|hai_vuong": {
+   "trung": {
+    "y": "Bạn giàu tưởng tượng, nhạy cảm, có nét nghệ sĩ hoặc lòng thương người.",
+    "viec": "Viết mục tiêu bằng số cụ thể để giấc mơ có chỗ bám."
+   },
+   "thuan": {
+    "y": "Trực giác của bạn giúp việc; bạn hợp nghề sáng tạo hoặc giúp người.",
+    "viec": "Dành giờ cố định mỗi tuần cho việc sáng tạo của riêng bạn."
+   },
+   "cang": {
+    "y": "Bạn dễ mơ hồ về mục tiêu, dễ tin người hoặc tự lừa mình là ổn.",
+    "viec": "Với quyết định quan trọng, hỏi thêm ý một người thực tế bạn tin."
+   }
+  },
+  "mat_troi|diem_vuong": {
+   "trung": {
+    "y": "Bạn có ý chí mạnh, sức hút lớn, đổi mình nhiều lần trong đời.",
+    "viec": "Hỏi ý người cùng làm trước khi chốt, để bớt cảm giác áp đặt."
+   },
+   "thuan": {
+    "y": "Bạn có sức bền và khả năng làm lại từ đầu khi cần.",
+    "viec": "Dùng sức này cho một mục tiêu dài hạn đáng giá, theo đuổi đủ lâu."
+   },
+   "cang": {
+    "y": "Bạn dễ giằng co quyền quyết với người khác, khó buông khi đã muốn.",
+    "viec": "Khi tranh chấp, hỏi mình: thắng trận này có đáng không."
+   }
+  },
+  "mat_trang|thuy_tinh": {
+   "trung": {
+    "y": "Bạn nghĩ bằng cảm xúc, nhớ chuyện qua cảm giác; bạn hiểu người nhanh.",
+    "viec": "Khi bàn việc quan trọng, ghi chép để tách cảm giác khỏi sự kiện."
+   },
+   "thuan": {
+    "y": "Bạn nói ra được cảm xúc của mình, người khác thấy bạn dễ tâm sự.",
+    "viec": "Viết nhật ký vài dòng mỗi tối để sắp lại cảm xúc."
+   },
+   "cang": {
+    "y": "Lý trí và cảm xúc của bạn hay cãi nhau; bạn nghĩ đi nghĩ lại một chuyện.",
+    "viec": "Khi đầu óc chạy vòng, đi bộ mười lăm phút rồi mới nghĩ tiếp."
+   }
+  },
+  "mat_trang|kim_tinh": {
+   "trung": {
+    "y": "Bạn dịu dàng, cần sự êm ấm, biết chăm người và làm đẹp chỗ ở.",
+    "viec": "Giữ một khoản riêng để chi cho chính mình mỗi tháng, bên cạnh phần chi cho người khác."
+   },
+   "thuan": {
+    "y": "Bạn dễ được thương, quan hệ gia đình và tình cảm khá êm.",
+    "viec": "Mỗi tuần dành một buổi làm điều dễ chịu với người thân."
+   },
+   "cang": {
+    "y": "Điều bạn cần và điều bạn thích trong tình cảm hay lệch; bạn dễ chiều để giữ yên.",
+    "viec": "Nói ra một điều bạn cần trong quan hệ, sớm thay vì để dồn."
+   }
+  },
+  "mat_trang|hoa_tinh": {
+   "trung": {
+    "y": "Cảm xúc của bạn mạnh và nhanh; bạn bảo vệ người thân rất quyết liệt.",
+    "viec": "Khi cảm xúc lên cao, vận động ngắn trước khi nói chuyện."
+   },
+   "thuan": {
+    "y": "Bạn dám hành động theo cảm xúc đúng lúc, có sức chăm lo người nhà.",
+    "viec": "Biến nỗi lo thành một việc làm cụ thể ngay trong ngày."
+   },
+   "cang": {
+    "y": "Bạn dễ bực khi thấy không an toàn, phản ứng gắt với người gần.",
+    "viec": "Thoả thuận trước với người thân một câu tạm dừng khi hai bên đang nóng."
+   }
+  },
+  "mat_trang|moc_tinh": {
+   "trung": {
+    "y": "Bạn rộng lòng, lạc quan, hay giúp người; người khác thấy bạn ấm áp.",
+    "viec": "Đặt giới hạn cho việc giúp người để còn sức cho mình."
+   },
+   "thuan": {
+    "y": "Bạn thường thấy được đỡ đần lúc khó, gia đình là chỗ dựa tốt.",
+    "viec": "Ghi lại những người đã giúp bạn và cảm ơn họ dịp cuối năm."
+   },
+   "cang": {
+    "y": "Bạn dễ chiều cảm xúc quá tay: ăn uống, mua sắm, hứa hẹn.",
+    "viec": "Khi buồn, chọn trước một việc thay cho mua sắm hay ăn thêm."
+   }
+  },
+  "mat_trang|tho_tinh": {
+   "trung": {
+    "y": "Bạn trưởng thành sớm, kiềm chế cảm xúc, giỏi chịu đựng.",
+    "viec": "Mỗi tuần nói thật một cảm xúc với người bạn tin."
+   },
+   "thuan": {
+    "y": "Bạn ổn định, đáng tin, giữ được bình tĩnh lúc người khác rối.",
+    "viec": "Dùng sự vững này để làm chỗ dựa, nhưng nhớ nhờ người khi cần."
+   },
+   "cang": {
+    "y": "Bạn dễ thấy cô đơn hoặc tự trách, khó cho phép mình được nghỉ.",
+    "viec": "Lên lịch nghỉ như lịch họp và giữ đúng."
+   }
+  },
+  "mat_trang|thien_vuong": {
+   "trung": {
+    "y": "Cảm xúc của bạn thay đổi nhanh; bạn cần tự do cả trong chuyện tình cảm.",
+    "viec": "Giữ vài thói quen cố định mỗi ngày làm nền cho tâm trạng."
+   },
+   "thuan": {
+    "y": "Bạn thích nghi nhanh với thay đổi, không ngại chỗ mới, người mới.",
+    "viec": "Khi chuyển chỗ hay đổi việc, mang theo một thói quen cũ giữ nhịp."
+   },
+   "cang": {
+    "y": "Bạn dễ bồn chồn, muốn đổi chỗ, đổi người khi thấy bị gò.",
+    "viec": "Trước khi đổi lớn, chờ hai tuần xem cảm giác còn không."
+   }
+  },
+  "mat_trang|hai_vuong": {
+   "trung": {
+    "y": "Bạn rất nhạy, dễ đồng cảm, có trực giác tốt về người khác.",
+    "viec": "Tách giờ riêng để không mang cảm xúc của người khác về nhà."
+   },
+   "thuan": {
+    "y": "Trực giác và lòng thương người giúp bạn trong công việc chăm sóc, sáng tạo.",
+    "viec": "Ghi lại những linh cảm và xem sau một tháng cái nào đúng."
+   },
+   "cang": {
+    "y": "Bạn dễ thấy mơ hồ, khó phân biệt cảm xúc của mình với của người khác.",
+    "viec": "Khi thấy nặng lòng, hỏi: cảm giác này của mình hay của ai."
+   }
+  },
+  "mat_trang|diem_vuong": {
+   "trung": {
+    "y": "Cảm xúc của bạn rất sâu, gắn bó mạnh, khó quên.",
+    "viec": "Khi giữ chuyện cũ quá lâu, viết nó ra và chọn một việc buông."
+   },
+   "thuan": {
+    "y": "Bạn có sức hồi phục tốt sau chuyện khó, hiểu tâm lý người khác.",
+    "viec": "Dùng hiểu biết này để lắng nghe, không để điều khiển."
+   },
+   "cang": {
+    "y": "Bạn dễ muốn giữ chặt người thân, sợ mất mát.",
+    "viec": "Cho người thân khoảng riêng, nói ra nỗi lo thay vì kiểm soát."
+   }
+  },
+  "thuy_tinh|kim_tinh": {
+   "trung": {
+    "y": "Bạn nói chuyện khéo, có gu chữ nghĩa, hợp nghề viết, bán hàng, ngoại giao.",
+    "viec": "Dùng sự khéo để nói điều khó, đừng chỉ nói điều dễ nghe."
+   },
+   "thuan": {
+    "y": "Lời bạn nhẹ nhàng, dễ thuyết phục, giỏi làm hoà.",
+    "viec": "Mỗi tháng viết một lời cảm ơn cụ thể cho người đã giúp bạn."
+   },
+   "cang": {
+    "y": "Bạn dễ nói điều người khác muốn nghe hơn điều mình nghĩ.",
+    "viec": "Khi góp ý, nói thẳng một điều cần sửa kèm một điều tốt."
+   }
+  },
+  "thuy_tinh|hoa_tinh": {
+   "trung": {
+    "y": "Bạn nghĩ nhanh, nói thẳng, phản biện sắc.",
+    "viec": "Đọc lại tin nhắn quan trọng một lần trước khi gửi."
+   },
+   "thuan": {
+    "y": "Bạn quyết nhanh và nói được điều mình muốn làm.",
+    "viec": "Dùng sức này để trình bày dự án mới, chuẩn bị số liệu kèm theo."
+   },
+   "cang": {
+    "y": "Bạn dễ tranh cãi, nói gắt khi bị phản bác.",
+    "viec": "Trong tranh luận, hỏi một câu để hiểu trước khi đáp lại."
+   }
+  },
+  "thuy_tinh|moc_tinh": {
+   "trung": {
+    "y": "Bạn học rộng, nói có sức truyền, hợp dạy học, viết lách.",
+    "viec": "Chọn một chủ đề và đi sâu, đừng chỉ biết rộng."
+   },
+   "thuan": {
+    "y": "Bạn nhìn ra bức tranh lớn và giải thích dễ hiểu.",
+    "viec": "Mỗi quý chia sẻ một điều bạn học được với nhóm của mình."
+   },
+   "cang": {
+    "y": "Bạn dễ nói quá lên, bỏ qua chi tiết, hứa nhanh.",
+    "viec": "Kiểm số liệu và hạn chót trước khi nói chắc với ai."
+   }
+  },
+  "thuy_tinh|tho_tinh": {
+   "trung": {
+    "y": "Bạn suy nghĩ kỹ, nói ít mà chắc, hợp việc cần chính xác.",
+    "viec": "Nói ý của mình sớm hơn, kể cả khi chưa chắc hoàn toàn."
+   },
+   "thuan": {
+    "y": "Bạn học có hệ thống, giỏi lập kế hoạch, ghi nhớ lâu.",
+    "viec": "Lập kế hoạch học một kỹ năng trong sáu tháng, chia theo tuần."
+   },
+   "cang": {
+    "y": "Bạn dễ nghi ngờ khả năng của mình, ngại nói trước đông người.",
+    "viec": "Tập trình bày ngắn trước một nhóm nhỏ, mỗi tháng một lần."
+   }
+  },
+  "thuy_tinh|thien_vuong": {
+   "trung": {
+    "y": "Bạn có ý tưởng lạ, nghĩ rất nhanh, hợp công nghệ và cái mới.",
+    "viec": "Ghi ý tưởng vào một chỗ, mỗi tuần chọn một ý làm thử."
+   },
+   "thuan": {
+    "y": "Bạn tiếp thu cái mới nhanh, giải quyết vấn đề theo cách khác người.",
+    "viec": "Thử một công cụ mới mỗi quý để làm việc nhanh hơn."
+   },
+   "cang": {
+    "y": "Bạn dễ nhảy ý, nói vội, khó theo một hướng tới cùng.",
+    "viec": "Hoàn thành một việc trước khi mở việc tiếp theo."
+   }
+  },
+  "thuy_tinh|hai_vuong": {
+   "trung": {
+    "y": "Bạn có trí tưởng tượng phong phú, hợp viết, kể chuyện, nghệ thuật.",
+    "viec": "Với giấy tờ quan trọng, nhờ người đọc lại giúp."
+   },
+   "thuan": {
+    "y": "Bạn diễn đạt được những điều khó nói, có trực giác trong giao tiếp.",
+    "viec": "Viết đều đặn, kể cả vài dòng mỗi ngày."
+   },
+   "cang": {
+    "y": "Bạn dễ hiểu lầm hoặc nói không rõ, dễ quên chi tiết.",
+    "viec": "Sau mỗi cuộc họp, nhắn lại bằng chữ những điều đã chốt."
+   }
+  },
+  "thuy_tinh|diem_vuong": {
+   "trung": {
+    "y": "Bạn nghiên cứu sâu, nhìn thấu vấn đề, lời nói có sức nặng.",
+    "viec": "Dùng lời để giúp người hiểu, không để ép người theo."
+   },
+   "thuan": {
+    "y": "Bạn giỏi tìm hiểu tới tận gốc, hợp nghiên cứu, điều tra, phân tích.",
+    "viec": "Chọn một vấn đề khó trong công việc và đào tới cùng trong tháng."
+   },
+   "cang": {
+    "y": "Bạn dễ nghĩ ngợi ám ảnh, nói gắt khi bị dồn.",
+    "viec": "Khi một ý cứ lặp lại trong đầu, viết ra và đặt giờ xem lại."
+   }
+  },
+  "kim_tinh|hoa_tinh": {
+   "trung": {
+    "y": "Bạn có sức hút, yêu nồng nhiệt, chủ động trong tình cảm.",
+    "viec": "Để người kia có nhịp riêng, đừng thúc quá nhanh."
+   },
+   "thuan": {
+    "y": "Bạn biết kết hợp tình cảm với hành động, chủ động mà vẫn dịu.",
+    "viec": "Lên một kế hoạch hẹn hò cụ thể mỗi tháng thay vì chờ."
+   },
+   "cang": {
+    "y": "Mong muốn và cách thể hiện trong tình cảm của bạn hay vấp nhau; dễ nóng rồi dỗi.",
+    "viec": "Khi giận người thương, nói điều mình cần thay vì điều họ sai."
+   }
+  },
+  "kim_tinh|moc_tinh": {
+   "trung": {
+    "y": "Bạn rộng rãi, vui vẻ, dễ được quý; thích sống thoải mái.",
+    "viec": "Đặt hạn mức chi tiêu cho thú vui mỗi tháng."
+   },
+   "thuan": {
+    "y": "Bạn hay được giúp qua quan hệ, có duyên trong giao tiếp.",
+    "viec": "Giữ liên lạc với người quen cũ, một tin nhắn mỗi tháng."
+   },
+   "cang": {
+    "y": "Bạn dễ chi quá tay hoặc kỳ vọng quá nhiều ở người khác.",
+    "viec": "Với khoản chi lớn cho thú vui, chờ ba ngày rồi mới mua."
+   }
+  },
+  "kim_tinh|tho_tinh": {
+   "trung": {
+    "y": "Bạn nghiêm túc trong tình cảm, chọn ít mà bền, coi trọng cam kết.",
+    "viec": "Thể hiện tình cảm bằng lời, đừng chỉ bằng trách nhiệm."
+   },
+   "thuan": {
+    "y": "Quan hệ của bạn càng lâu càng bền; bạn giữ tiền và giữ lời tốt.",
+    "viec": "Mỗi năm cùng người thân xem lại kế hoạch chung một lần."
+   },
+   "cang": {
+    "y": "Bạn dễ thấy mình không đáng được thương, ngại mở lòng.",
+    "viec": "Nhận lời khen bằng một câu cảm ơn, không giải thích thêm."
+   }
+  },
+  "kim_tinh|thien_vuong": {
+   "trung": {
+    "y": "Bạn thích tình cảm tự do, hợp người khác lạ, gu thẩm mỹ riêng.",
+    "viec": "Nói rõ với người kia bạn cần bao nhiêu khoảng riêng."
+   },
+   "thuan": {
+    "y": "Bạn làm mới quan hệ khéo, giữ được sự tươi trong tình cảm.",
+    "viec": "Thử một hoạt động mới với người thương mỗi quý."
+   },
+   "cang": {
+    "y": "Tình cảm của bạn dễ có thay đổi bất ngờ, khó chịu ràng buộc.",
+    "viec": "Khi muốn rút lui, nói thật cảm giác của mình trước khi quyết."
+   }
+  },
+  "kim_tinh|hai_vuong": {
+   "trung": {
+    "y": "Bạn lãng mạn, giàu mộng tưởng, có năng khiếu nghệ thuật.",
+    "viec": "Trước khi gắn bó sâu, nhìn người kia qua việc họ làm trong vài tháng."
+   },
+   "thuan": {
+    "y": "Bạn có gu nghệ thuật tinh tế, thương người không điều kiện.",
+    "viec": "Dành thời gian cho một môn nghệ thuật bạn thích."
+   },
+   "cang": {
+    "y": "Bạn dễ lý tưởng hoá người mình thương rồi thất vọng.",
+    "viec": "Ghi ba điều thực tế cần biết về người kia trước khi cam kết."
+   }
+  },
+  "kim_tinh|diem_vuong": {
+   "trung": {
+    "y": "Bạn yêu sâu, gắn bó mạnh, có sức hút khó giải thích.",
+    "viec": "Để người thương có khoảng riêng không cần báo cáo."
+   },
+   "thuan": {
+    "y": "Quan hệ giúp bạn thay đổi tốt lên; bạn giỏi làm mới tình cảm.",
+    "viec": "Mỗi năm cùng người thương nói về điều hai người muốn đổi."
+   },
+   "cang": {
+    "y": "Bạn dễ ghen, muốn giữ chặt người hoặc tiền bạc trong quan hệ.",
+    "viec": "Thống nhất rõ chuyện tiền chung bằng chữ để bớt nghi ngờ."
+   }
+  },
+  "hoa_tinh|moc_tinh": {
+   "trung": {
+    "y": "Bạn có nhiều sức, dám làm lớn, hợp vai trò khởi sự.",
+    "viec": "Chọn một mục tiêu lớn mỗi năm và dồn sức vào đó."
+   },
+   "thuan": {
+    "y": "Bạn làm việc hăng và thường gặp đúng lúc để làm.",
+    "viec": "Lên kế hoạch cho việc lớn vào những lúc bạn có nhiều sức nhất trong năm."
+   },
+   "cang": {
+    "y": "Bạn dễ làm quá sức, liều hơn cần thiết.",
+    "viec": "Đặt giới hạn rủi ro trước khi bắt đầu một việc mạo hiểm."
+   }
+  },
+  "hoa_tinh|tho_tinh": {
+   "trung": {
+    "y": "Bạn có sức bền, làm việc khó có kỷ luật, chịu được áp lực.",
+    "viec": "Xen nghỉ ngắn trong ngày làm việc dài, đặt chuông nhắc."
+   },
+   "thuan": {
+    "y": "Bạn biết dồn sức đúng chỗ, làm chậm mà chắc.",
+    "viec": "Dùng sức bền này cho một dự án dài, chia mốc rõ ràng."
+   },
+   "cang": {
+    "y": "Bạn hay thấy bị cản, dồn nén bực bội rồi mệt.",
+    "viec": "Khi thấy bế tắc, đổi cách làm thay vì đẩy mạnh hơn."
+   }
+  },
+  "hoa_tinh|thien_vuong": {
+   "trung": {
+    "y": "Bạn hành động nhanh, độc lập, thích tự làm theo cách riêng.",
+    "viec": "Làm việc nhanh nhưng kiểm lại một lần trước khi chốt."
+   },
+   "thuan": {
+    "y": "Bạn dám thử cái mới và phản ứng nhanh khi tình hình đổi.",
+    "viec": "Nhận một dự án cần thay đổi nhanh, bạn hợp vai đó."
+   },
+   "cang": {
+    "y": "Bạn dễ nóng vội, làm theo cơn hứng, va vấp khi làm quá nhanh.",
+    "viec": "Với việc cần cẩn thận, làm chậm lại và làm theo danh sách kiểm."
+   }
+  },
+  "hoa_tinh|hai_vuong": {
+   "trung": {
+    "y": "Bạn hành động vì lý tưởng, hợp việc giúp người hoặc nghệ thuật.",
+    "viec": "Đặt mục tiêu đo được để sức bạn không bị tản."
+   },
+   "thuan": {
+    "y": "Bạn có sức làm cho việc mình tin, giỏi truyền cảm hứng.",
+    "viec": "Chọn một việc thiện nguyện hoặc sáng tạo và theo nó đều đặn."
+   },
+   "cang": {
+    "y": "Bạn dễ mất sức vì làm không rõ đích, hoặc né va chạm rồi ấm ức.",
+    "viec": "Viết rõ mục tiêu tuần và nói thẳng khi không đồng ý."
+   }
+  },
+  "hoa_tinh|diem_vuong": {
+   "trung": {
+    "y": "Bạn có ý chí rất mạnh, theo đuổi tới cùng, không dễ bỏ cuộc.",
+    "viec": "Hỏi ý người khác trước khi dùng hết sức ép."
+   },
+   "thuan": {
+    "y": "Bạn có sức bền phi thường khi theo đuổi mục tiêu lớn.",
+    "viec": "Dùng sức này cho việc khó nhất trong năm."
+   },
+   "cang": {
+    "y": "Bạn dễ giằng co quyền lực, khó lùi khi bị thách.",
+    "viec": "Khi va chạm, tìm điểm hai bên cùng được thay vì một bên thắng."
+   }
+  }
+ }
+}

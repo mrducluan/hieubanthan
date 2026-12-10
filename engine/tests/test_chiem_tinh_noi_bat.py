@@ -210,3 +210,51 @@ def test_bai_doc_co_noi_bat_va_loi_theo_nha(ngon_ngu):
     d2 = c.post("/v1/chiem-tinh/ban-do", json=b, headers={"x-ngon-ngu": ngon_ngu}).json()
     assert all(m["loai"] != "chu_tinh" for m in d2["noi_bat"]["muc"])
     assert all(p["theo_nha"] is None for p in d2["hanh_tinh"])
+
+
+# --- Đợt 2: lời riêng từng cặp hành tinh theo nhóm góc ---------------------------------------------------------------
+from app.luangiai import chiem_tinh_cap_goc as cg
+
+
+def test_cap_goc_du_35_cap_x_3_nhom_va_bo_cap_hai_sao_cham():
+    for tien in ("", "en"):
+        d = _json.loads((_KB / tien / "chiem_tinh_cap_goc_kb.json").read_text("utf-8"))
+        mong = {f"{a}|{b}" for a, b in _comb(nb.HANH_TINH_10, 2)
+                if not (a in nb.HANH_TINH_CHAM and b in nb.HANH_TINH_CHAM)}
+        assert set(d["cap"]) == mong and len(mong) == 35
+        for o in d["cap"].values():
+            assert set(o) == {"trung", "thuan", "cang"}
+            assert len({o[g]["y"] for g in o}) == 3 and len({o[g]["viec"] for g in o}) == 3
+
+
+def test_loi_cap_khong_phu_thuoc_thu_tu_va_bo_diem_phu():
+    a = cg.loi_cap("mat_trang", "mat_troi", "tam_hop")
+    assert a == cg.loi_cap("mat_troi", "mat_trang", "luc_hop") and a["y"]
+    assert cg.loi_cap("mat_troi", "mat_trang", "vuong_goc") != a
+    assert cg.loi_cap("moc_tinh", "tho_tinh", "trung_hop") is None      # hai sao chậm
+    assert cg.loi_cap("mat_troi", "asc", "trung_hop") is None
+    assert cg.loi_cap("mat_troi", "chiron", "trung_hop") is None
+
+
+def test_cap_goc_khong_cum_cam_va_ban_anh_sach():
+    ds = cum_cam_chung()
+    vi = _json.loads((_KB / "chiem_tinh_cap_goc_kb.json").read_text("utf-8"))
+    assert not [(c, s) for s in _chuoi(vi) for c in tim_cum_cam(s, ds)]
+    mau = [_re.compile(x, _re.I) for x in _json.loads((_KB / "thuat_ngu_en.json").read_text("utf-8"))["cum_cam_en"]]
+    for s in _chuoi(_json.loads((_KB / "en" / "chiem_tinh_cap_goc_kb.json").read_text("utf-8"))):
+        assert not _VIET.search(s) and not any(m.search(s) for m in mau), s
+
+
+def test_ban_do_goc_dung_loi_cap_con_ban_do_chung_giu_loi_chung():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    c = TestClient(app)
+    b = {"ngay_sinh": "1990-05-15", "gio_sinh": "08:30", "noi_sinh": "ha-noi", "kem_cau_noi_dong_tay": False}
+    d = c.post("/v1/chiem-tinh/ban-do", json=b).json()
+    g = next(x for x in d["tat_ca_goc_chieu"] if {x["diem_1"], x["diem_2"]} == {"mat_troi", "tho_tinh"})
+    assert g["cach_doc"] == cg.loi_cap("mat_troi", "tho_tinh", g["loai"])["y"] and g["viec"]
+    assert g["cach_doc_chung"] != g["cach_doc"]
+    asc = next(x for x in d["tat_ca_goc_chieu"] if "asc" in (x["diem_1"], x["diem_2"]))
+    assert asc["viec"] is None and asc["cach_doc"] == asc["cach_doc_chung"]

@@ -13,6 +13,7 @@
 - [ ] Deploy engine (Render) TRƯỚC, rồi web (Vercel). Không migration, không env mới.
 - [ ] Mở `/chiem-tinh`, lập bản đồ có giờ sinh: dưới "Ba điểm nổi bật" có khối **"Điều nổi bật nhất của bản đồ sao"** (3–6 mục); bấm một hành tinh → chi tiết có phần "Ở nhà N".
 - [x] Đọc duyệt hai tệp lời đợt 1 (anh duyệt 2026-12-10).
+- [ ] Đọc duyệt lời đợt 2: `engine/app/kb/data/chiem_tinh_cap_goc_kb.json` (35 cặp hành tinh × trùng / thuận / căng, + bản `en/`). Thử: bấm một dây góc chiếu trên vòng bản đồ sao, lời là của đúng hai hành tinh kèm việc nên làm.
 - [ ] Gửi em giấy phép sách *Planets in Transit* (Robert Hand) để đối chiếu trước khi bật nguyên văn (đợt 3). Sau khi PR đợt 3 merge, đóng #488, #493, #495.
 
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)

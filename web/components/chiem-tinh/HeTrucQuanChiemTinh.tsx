@@ -18,6 +18,8 @@ export interface GocChieuDayDu extends GocChieuBieuDo {
   sai_so: number;
   dang_hoi_vao?: boolean;
   cach_doc: string;
+  /** CT-NB đợt 2: việc nên làm của đúng cặp hành tinh (bản đồ gốc). */
+  viec?: string | null;
 }
 
 export interface OHanhTinhMaTran {
@@ -427,6 +429,7 @@ export function HeTrucQuanChiemTinh({
                 </div>
               </div>
               <p className="mt-1.5 leading-relaxed text-fg-muted">{gocDangXem.cach_doc}</p>
+              {gocDangXem.viec && <p className="mt-1 font-medium text-jade" data-testid="goc-viec">{gocDangXem.viec}</p>}
             </div>
           )}
         </section>

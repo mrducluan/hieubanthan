@@ -23,7 +23,7 @@ from app.calc import (
     tuvi_an_sao as az,
 )
 from app.kb import nap, ten as _tn
-from app.luangiai import chiem_tinh_noi_bat
+from app.luangiai import chiem_tinh_cap_goc, chiem_tinh_noi_bat
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
 
@@ -164,18 +164,25 @@ def _cau_noi_dong_tay(
     }
 
 
-def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict) -> list[dict]:
+def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict, theo_cap: bool = False) -> list[dict]:
+    """`theo_cap` (chỉ bản đồ gốc một người): cặp hành tinh có lời riêng thì `cach_doc` là lời của đúng cặp + `viec`,
+    lời chung của loại góc giữ ở `cach_doc_chung`."""
     out: list[dict] = []
     for g in ds_raw:
         lg = kb_gc["loai_goc"][g["loai"]]
-        out.append({
+        rieng = chiem_tinh_cap_goc.loi_cap(g["diem_1"], g["diem_2"], g["loai"]) if theo_cap else None
+        muc = {
             **g,
             "ten_diem_1": _ten_diem(g["diem_1"], kb_ht),
             "ten_diem_2": _ten_diem(g["diem_2"], kb_ht),
             "ten_loai": lg["ten"],
             "tinh_chat": lg["tinh_chat"],
-            "cach_doc": lg["cach_doc"],
-        })
+            "cach_doc": rieng["y"] if rieng else lg["cach_doc"],
+        }
+        if theo_cap:
+            muc["viec"] = rieng["viec"] if rieng else None
+            muc["cach_doc_chung"] = lg["cach_doc"]
+        out.append(muc)
     return out
 
 
@@ -290,7 +297,7 @@ def doc_ban_do_chiem_tinh(
                 c0=c0, d0=bd_mt["kinh_do_00h"], d1=bd_mt["kinh_do_24h"])
 
     # Góc chiếu chính (top 14 nổi bật + toàn bộ góc chiếu cho Ma trận 13×13)
-    tat_ca_goc = _dinh_dang_goc(natal["goc_chieu"], kb_ht, kb_gc)
+    tat_ca_goc = _dinh_dang_goc(natal["goc_chieu"], kb_ht, kb_gc, theo_cap=True)
     ds_goc = tat_ca_goc[:14]
 
     # Ma trận Nguyên tố × Phẩm chất đã dịch tên cung & hành tinh

@@ -10,6 +10,7 @@ from __future__ import annotations
 from app import ngon_ngu
 from app.calc import chiem_tinh_noi_bat as cnb
 from app.kb import nap
+from app.luangiai import chiem_tinh_cap_goc
 
 TOI_DA = 6
 
@@ -103,11 +104,13 @@ def doc(natal: dict, kb_ht: dict, kb_nha: dict, kb_gc: dict) -> dict:
         da_goc |= {g["diem_1"], g["diem_2"]}
         a, b = _ten_ht(g["diem_1"], kb_ht), _ten_ht(g["diem_2"], kb_ht)
         lg = kb_gc["loai_goc"][g["loai"]]
+        rieng = chiem_tinh_cap_goc.loi_cap(g["diem_1"], g["diem_2"], g["loai"])   # đợt 2: lời của đúng cặp
         f = {"a": a, "b": b, "loai": lg["ten"], "orb": _so(g["sai_so"])}
         ds.append(_muc("goc_sat", k["tieu_de"].format(a=a, b=b),
                        k["loi"].format(**f, vai_a=_vai(g["diem_1"], kb_ht, kb), vai_b=_vai(g["diem_2"], kb_ht, kb),
-                                       cach_doc=lg["cach_doc"]),
-                       k["viec"][lg["tinh_chat"]], k["can_cu"].format(**f), [g["diem_1"], g["diem_2"]]))
+                                       cach_doc=rieng["y"] if rieng else lg["cach_doc"]),
+                       rieng["viec"] if rieng else k["viec"][lg["tinh_chat"]], k["can_cu"].format(**f),
+                       [g["diem_1"], g["diem_2"]]))
 
     k = kb["hanh_tinh_manh"]
     da_co = {m for x in ds for m in x["hanh_tinh"]}
