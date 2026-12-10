@@ -12,7 +12,7 @@
 ## CT-NB — chiêm tinh đợt 1 (2026-12-10)
 - [ ] Deploy engine (Render) TRƯỚC, rồi web (Vercel). Không migration, không env mới.
 - [ ] Mở `/chiem-tinh`, lập bản đồ có giờ sinh: dưới "Ba điểm nổi bật" có khối **"Điều nổi bật nhất của bản đồ sao"** (3–6 mục); bấm một hành tinh → chi tiết có phần "Ở nhà N".
-- [ ] Đọc duyệt hai tệp nháp: `engine/app/kb/data/chiem_tinh_hanh_tinh_nha_kb.json` (120 ô) và `chiem_tinh_noi_bat_kb.json` (+ bản `en/`). Đạt thì báo em chuyển sang `bien_tap`.
+- [x] Đọc duyệt hai tệp lời đợt 1 (anh duyệt 2026-12-10).
 - [ ] Gửi em giấy phép sách *Planets in Transit* (Robert Hand) để đối chiếu trước khi bật nguyên văn (đợt 3). Sau khi PR đợt 3 merge, đóng #488, #493, #495.
 
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
