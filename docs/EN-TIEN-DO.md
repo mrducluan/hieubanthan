@@ -406,7 +406,13 @@ Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn
 
 **Cửa mới `engine/tests/test_kb_en_phu.py`** (sổ `fixtures/golden/kb_en_vang.json`, cùng khuôn "sổ chỉ giảm" của web): với mỗi tệp KB có bản phủ `en/`, đếm chuỗi Việt của bản gốc mà bản phủ HOÀN TOÀN không có khoá (khoá `null` = cố ý tắt; danh sách nhận diện `bien_the`, `cum_cam`… không tính) + danh sách tệp KB chưa có bản `en/`. VI thêm chuỗi mà EN không thêm → đỏ; EN bù → đỏ tới khi ghi lại (`GHI_SO_KB_EN=1`).
 
-**Nợ còn lại (sổ ghi 4.226 khoá vắng / 35 tệp; 27 tệp chưa có bản `en/`)** — phần lớn là lớp "sách xưa / nhóm C" đã ghi là chỉ bản Việt (Tam Yếu 1.133, Cốt Tuỷ Phú 378, tarot `nghia` 539, Huyền Không 235, ý bổ sung Tử vi 513, điều hậu 177…) và Kỳ Môn, Chỉ tay, Nhân tướng sách ghi, Gia đình. Việc làm tiếp (theo thứ tự đề xuất): (1) Tử vi `tuvi_phi_hoa_kb` 130 + `tuvi_luan_hoi_kb` 86 (hộp người đọc thấy ở bản Anh); (2) `kinhdich_doi_song` 84 + `kinhdich_tra_loi` 64; (3) `phongthuy_kb` 208 + `phongthuy_doi_song` 52; (4) Kỳ Môn + Chỉ tay (mở bản Anh cần quyết định riêng).
+**EN-VI-2 — Tử vi `phi_hoa` + `luan_hoi` (2026-12-10).** Phân tích trước khi dịch cho thấy đếm khoá thô đã thổi phồng nợ:
+- Giá trị chỉ gồm TÊN RIÊNG của `ten_en.json` (cung, sao, hành, chi: `cung_tv: "Phu Thê"`, `hanh: "Thuỷ"`…) là **mã định danh** dùng để tra cứu trong code — phải giữ chữ Việt, dịch đi là hỏng tra cứu; hiển thị đã đi qua `kb.ten`. Cửa `test_kb_en_phu.py` nay không tính chúng: nợ dịch thật **3.755 → 2.057 chuỗi** (22 tệp).
+- `tuvi_luan_hoi_kb`: 86 khoá "vắng" đều là mã định danh → **cần dịch 0**. `tuvi_phi_hoa_kb`: cần dịch 26 chuỗi (5 nhóm `vai_tro_sao` cặp sao + 6 nhãn nguồn / trường phái) → đã bù. `vai_tro_sao()` hiện không có nơi nào gọi nên không lọt ra đầu ra; bù cho đủ bộ.
+- Quét đủ **1.556 lượt hỏi đáp Tử vi** bằng tiếng Anh (bộ `test_dau_ra_en` chỉ lấy mẫu 1/15 lượt hỏi đáp): **0 chữ Việt lọt**. Nhãn nguồn viết "Nguyen Phat Loc" không dấu vì cửa `kiem_pr_kb` chặn dấu tiếng Việt trong bản phủ `en/`.
+- Môi trường chạy test engine cần `cd engine/ziwei && npm ci` (iztro); thiếu thì `test_dau_ra_vi_bat_bien` lệch 1.344/10.743 lượt Tử vi.
+
+**Nợ còn lại (sổ ghi nợ thật sau khi bỏ mã định danh; 27 tệp chưa có bản `en/`)** — phần lớn là lớp "sách xưa / nhóm C" đã ghi là chỉ bản Việt (Tam Yếu 1.133, Cốt Tuỷ Phú 378, tarot `nghia` 539, Huyền Không 235, ý bổ sung Tử vi 513, điều hậu 177…) và Kỳ Môn, Chỉ tay, Nhân tướng sách ghi, Gia đình. Việc làm tiếp (theo thứ tự đề xuất): (1) Tử vi `tuvi_phi_hoa_kb` 130 + `tuvi_luan_hoi_kb` 86 (hộp người đọc thấy ở bản Anh); (2) `kinhdich_doi_song` 84 + `kinhdich_tra_loi` 64; (3) `phongthuy_kb` 208 + `phongthuy_doi_song` 52; (4) Kỳ Môn + Chỉ tay (mở bản Anh cần quyết định riêng).
 
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
 

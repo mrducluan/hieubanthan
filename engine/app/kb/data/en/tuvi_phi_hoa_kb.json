@@ -1,6 +1,6 @@
 {
   "_trang_thai": "bien_tap",
-  "_ghi_chu_en": "EN-ALL GĐ 4 (agent C) — bản phủ tiếng Anh, ban biên tập viết lại (không dịch sát), chờ người bản xứ duyệt. Biến {Chu_tu}/{chu_tu}/{A_tu}/{O_tu}/{chu_de}/{cung}/{sao}/{mang}/{nam}/{thang} do RULES điền bằng chữ tiếng Anh. Chưa phủ: vai_tro_sao, phoi_hop_phai, y_dinh_hoi (từ khoá hỏi đáp tiếng Việt — đợt hỏi đáp).",
+  "_ghi_chu_en": "EN-ALL GĐ 4 (agent C) — bản phủ tiếng Anh, ban biên tập viết lại (không dịch sát), chờ người bản xứ duyệt. Biến {Chu_tu}/{chu_tu}/{A_tu}/{O_tu}/{chu_de}/{cung}/{sao}/{mang}/{nam}/{thang} do RULES điền bằng chữ tiếng Anh. vai_tro_sao đã phủ đủ 19 mục (EN-VI-2, 2026-12-10); phoi_hop_phai, y_dinh_hoi là từ khoá nhận diện câu hỏi tiếng Việt — cố ý chỉ bản Việt.",
   "khai_niem": {
     "phi_hoa": {
       "ten": "Flying transformations (Four Transformations flight paths)",
@@ -1191,6 +1191,36 @@
       "the_manh": "Bold enough to pioneer uncharted territory and spark major turning points.",
       "can_luu_y": "Can overspend on new ventures or dismantle stable setups out of restlessness.",
       "goi_y": "Ring-fence a safety reserve before launching anything new and avoid acting on sudden impulse."
+    },
+    "Tuần Không - Triệt Lộ": {
+      "vai_tro": "A cushioning layer: it slows down or softens whatever the palace it sits in would otherwise do.",
+      "the_manh": "In a palace full of friction it takes the edge off and buys you time to work things out.",
+      "can_luu_y": "In a smooth palace, starts tend to be slow and often need a second try before they fully land.",
+      "goi_y": "Start small first, and treat a second attempt as part of the plan rather than a setback."
+    },
+    "Địa Không - Địa Kiếp": {
+      "vai_tro": "The wild card: unexpected turns and a habit of thinking against the crowd.",
+      "the_manh": "Original, willing to think differently, and capable of a sudden leap forward.",
+      "can_luu_y": "Plans can be shaken up without warning; what rises fast can fall just as fast.",
+      "goi_y": "When you hit a goal, lock in what you have; don't overborrow to chase the next opportunity."
+    },
+    "Kình Dương - Đà La": {
+      "vai_tro": "Qing Yang is head-on competitive drive; Tuo Luo is the slow, lingering pull.",
+      "the_manh": "Persistent and goal-bound to the end, well suited to technical work that demands precision.",
+      "can_luu_y": "Qing Yang can clash in words; Tuo Luo can drag things out and leave debts or tasks hanging.",
+      "goi_y": "With Qing Yang, lower your voice in discussions. With Tuo Luo, clear one task at a time and don't rush."
+    },
+    "Văn Xương - Văn Khúc": {
+      "vai_tro": "The stars of the written word: study, documents and creative content.",
+      "the_manh": "Learns well, writes well, negotiates deftly on paper, and suits building intellectual assets.",
+      "can_luu_y": "Alongside Hua Ji, details in paperwork are easy to miss, and exams can bring tension.",
+      "goi_y": "Ask a second person to read any important document; review steadily instead of cramming before the exam."
+    },
+    "Lộc Tồn - Thiên Mã": {
+      "vai_tro": "Gain that moves with movement (the classical pairing of Lu Cun and Tian Ma).",
+      "the_manh": "Suits travel, long-distance trade, remote work and opening up in a new place.",
+      "can_luu_y": "With Lu Cun hemmed in by Qing Yang and Tuo Luo, there is gain but also someone competing for it. With Tian Ma meeting Jie Lu, plenty of travel but returns that don't quite match.",
+      "goi_y": "Share gains fairly with the people working alongside you; work out travel costs before you go."
     }
   },
   "phoi_hop_phai": [
@@ -1297,5 +1327,15 @@
       "viec_nen_lam": "Welcome the upside in {ngan_b}, while setting clear time and budget caps on {ngan_c} so your gains stay intact.",
       "can_cu": "Hua Lu Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Lu ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung}"
     }
+  },
+  "source": {
+    "phi_tinh_trung_chau": "Flying-star four transformations — Zhong Zhou school",
+    "tu_vi_dau_so_toan_thu": "Complete Book of Zi Wei Dou Shu (traditionally attributed to Chen Tuan)",
+    "khung_nam_phai": "Vietnamese Southern-school framework (Nguyen Phat Loc)",
+    "hbt_tong_hop": "Hieuban editorial synthesis"
+  },
+  "school": {
+    "phi_tinh": "Flying-star four transformations (Zhong Zhou / Qin Tian)",
+    "nam_phai": "Vietnamese Southern school (triad, Tai Sui, Xun Kong and Jie Lu)"
   }
 }

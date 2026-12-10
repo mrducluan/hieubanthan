@@ -6,7 +6,7 @@ với mỗi tệp KB có bản phủ, đếm chuỗi TIẾNG VIỆT của bản 
 cố ý tắt, không tính). Con số ghi ở `fixtures/golden/kb_en_vang.json`:
   * VI thêm chuỗi mà bản Anh không thêm  → đỏ ("thêm bản Anh vào kb/data/en/…");
   * bản Anh bù thêm khoá                  → đỏ ("sổ chỉ giảm — chạy lại để ghi sổ mới", tránh để sổ cũ che hồi quy sau này).
-Không tính: danh sách nhận diện câu hỏi GÕ BẰNG TIẾNG VIỆT (`bien_the`, `cum_cam`, `cum_giong_ai`, …) — cố ý chỉ có bản Việt,
+Không tính: mã định danh (giá trị chỉ gồm tên riêng của `ten_en.json`: cung / sao / hành…) và danh sách nhận diện câu hỏi GÕ BẰNG TIẾNG VIỆT (`bien_the`, `cum_cam`, `cum_giong_ai`, …) — cố ý chỉ có bản Việt,
 bản Anh có danh sách riêng ở `thuat_ngu_en.json` / `cum_cam_en`.
 
 Ghi lại sổ sau khi bù bản Anh:  GHI_SO_KB_EN=1 python -m pytest tests/test_kb_en_phu.py
@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
@@ -24,6 +25,35 @@ CO_DAU = re.compile(r"[ăâđêôơưáàảãạấầẩẫậắằẳẵặ�
 # Khoá chứa danh sách nhận diện / so khớp văn bản người dùng gõ bằng tiếng Việt — không có nghĩa dịch.
 KHOA_NHAN_DIEN = {"bien_the", "cum_cam", "cum_giong_ai", "cam_an_toan", "tang_2", "cum_chung_chung", "tu_khoa"}
 _VANG = object()
+
+
+def _gon(t: str) -> str:
+    """Bỏ dấu + chữ thường (Thuỷ = Thủy) để so tên riêng."""
+    d = unicodedata.normalize("NFD", t.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in d if unicodedata.category(c) != "Mn").lower().strip()
+
+
+def _ten_rieng() -> set[str]:
+    """Tên riêng (cung, sao, hành, chi, tỉnh…) của `ten_en.json`: giá trị chỉ gồm những tên này là MÃ ĐỊNH DANH để tra cứu
+    trong code (vd `cung_tv: "Phu Thê"`) — phải giữ chữ Việt, dịch đi là hỏng tra cứu; hiển thị đã đi qua `kb.ten`."""
+    kq: set[str] = set()
+
+    def duyet(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                kq.add(_gon(k))
+                duyet(v)
+    duyet(json.loads((DATA / "ten_en.json").read_text("utf-8")))
+    return kq
+
+
+_TEN = _ten_rieng()
+_TACH = re.compile(r"\s*(?:[-–,/·&]|\bvà\b)\s*")
+
+
+def _la_ma_dinh_danh(v: str) -> bool:
+    phan = [p for p in _TACH.split(v) if p]
+    return bool(phan) and all(_gon(p) in _TEN for p in phan)
 
 
 def _lay(goc, duong):
@@ -46,7 +76,7 @@ def _la(o, duong=()):
     elif isinstance(o, list):
         for i, v in enumerate(o):
             yield from _la(v, duong + (i,))
-    elif isinstance(o, str) and len(o) > 3 and CO_DAU.search(o):
+    elif isinstance(o, str) and len(o) > 3 and CO_DAU.search(o) and not _la_ma_dinh_danh(o):
         yield duong
 
 
