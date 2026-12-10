@@ -1,6 +1,6 @@
 // LANG-4 — cẩm nang AEO của trang trụ, BẢN TIẾNG ANH. Cùng khuôn với lib/cam-nang-pillar.ts (định nghĩa 1 câu, bảng so sánh,
 // lưới trang con, ngày cập nhật), khoá theo ĐƯỜNG DẪN VIỆT. Viết từ nghĩa, không dịch sát, và chỉ nói điều BẢN ANH đang có:
-// bản Anh không có phái Phillips (Numerology: Pythagorean · Chaldean), Tarot bản Anh không hiện bốn lớp trường phái (chỉ dẫn
+// Numerology bản Anh cùng hai phái với bản Việt (Pythagorean · Phillips; Chaldean chỉ để so sánh), Tarot bản Anh không hiện bốn lớp trường phái (chỉ dẫn
 // nguồn Waite · Book T · Mathers), Feng Shui bản Anh chưa mở trang 8 cung phi, Face reading chưa mở đồ hình cổ → không link.
 // Link ghi sẵn URL Anh (slug Anh khác slug Việt); e2e/en-song-ngu.spec.ts tải từng link (phải 200) và quét chữ Việt.
 import type { CamNangPillar } from "@/lib/cam-nang-pillar";
@@ -22,12 +22,12 @@ export const CAM_NANG_PILLAR_EN: Record<string, CamNangPillar> = {
       { ten: "Karmic Debt numbers (13, 14, 16, 19)", yNghia: "Four numbers that appear before reduction and point to old habits that ask for discipline and self-correction.", href: "/en/numerology/karmic-debt" },
     ],
     bang: {
-      tieuDe: "Pythagorean and Chaldean numerology compared",
-      cot: ["Point", "Pythagorean", "Chaldean"],
+      tieuDe: "Numerology schools and methods compared",
+      cot: ["Point", "Pythagorean", "Phillips (4 Pyramids)", "Chaldean (for comparison)"],
       hang: [
-        ["Letter values", "1–9 in alphabet order (A=1 … I=9, then repeating)", "1–8 by sound; no letter carries 9"],
-        ["Life Path", "1–9 plus the master numbers 11, 22 and 33", "Gives weight to compound numbers 10–52 before reducing"],
-        ["Strength", "The most widely used method, transparent and easy to check by hand", "Reads the symbolism of compound numbers and of the name you go by"],
+        ["Letter values", "1–9 in alphabet order (A=1 … I=9, then repeating)", "Uses the Pythagorean table for names", "1–8 by sound; no letter carries 9"],
+        ["Life Path", "1–9 plus the master numbers 11, 22 and 33", "Ruling Number 2–11 and 22/4 (digits added together)", "Gives weight to compound numbers 10–52 before reducing"],
+        ["Strength", "The most widely used method, transparent and easy to check by hand", "A clear view of the 4 Pyramids and the birth chart", "Reads the symbolism of compound numbers and of the name you go by"],
       ],
     },
     trangCon: {

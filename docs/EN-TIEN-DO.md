@@ -394,6 +394,20 @@ PR #475 (515 tệp) bị đóng sau soát độc lập; dựng lại thành 4 PR
   cho ngày tháng); tiêu đề hộp bản Anh cho phép tới 140 ký tự (cần xem ở 390px khi làm PR web); ~440 câu bản Anh cũ được viết
   lại giọng "you" (đã lấy mẫu đối chiếu bản Việt, chưa có người bản xứ đọc hết).
 
+## 3l. EN ↔ VI liên thông — Thần số cùng hai phái + cửa sổ KB (2026-12-10)
+
+Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn Pythagorean · Chaldean · Both schools → "EN ⇔ VI phải update như nhau".
+
+**Đã đo trước khi sửa** (số thật, không đoán):
+- Engine: `/v1/thanso/{phillips,luan-giai,chaldea,tong-hop}` bản Anh trả **0 chuỗi tiếng Việt**; `tests/test_dau_ra_en.py` 4/4 đạt trên ~10.000 lượt gọi. KB thần số bản Anh đủ (`thanso_phillips_kb` 0 khoá vắng; `thanso_noi_dau` chỉ vắng `bien_the` = từ khoá nhận diện câu gõ TIẾNG VIỆT, cố ý). Phân loại câu hỏi dùng chung bản Việt (`hoi_en` chỉ đổi lời). → **Chỗ lệch là web**: `CAC_PHAI_EN` ≠ `CAC_PHAI_VI`.
+- Cửa sổ lệch cũ (`e2e/lech-vi-en.json`) chỉ so danh sách KHỐI, không thấy lệch BÊN TRONG một khối (danh sách phái) nên không bắt được.
+
+**Đã làm**: khung "Cách xem" `/en/numerology` = bản Việt (Pythagorean + Phillips; Chaldean + "Both schools" ra khỏi khung, giữ ở mã — phái đã nhớ trên máy → về Pythagorean, cùng luật TS-PHAI-3). Sửa chữ Việt khoá cứng lọt vào bản Anh ở chế độ Phillips ("Số Chủ Đạo" → "Ruling Number", e2e bắt được). Đồng bộ chữ: mô tả khung phái, SEO / giới thiệu / FAQ (+ câu hỏi "Pythagorean khác Phillips") ở `so-trang-en.ts`, `chu/trang-tinh.ts` (cả hai ngôn ngữ), bảng cẩm nang AEO có cột Phillips, trang About. Trang Số kép Chaldean + nguồn Cheiro vẫn ở cả hai bản (chờ quyết riêng).
+
+**Cửa mới `engine/tests/test_kb_en_phu.py`** (sổ `fixtures/golden/kb_en_vang.json`, cùng khuôn "sổ chỉ giảm" của web): với mỗi tệp KB có bản phủ `en/`, đếm chuỗi Việt của bản gốc mà bản phủ HOÀN TOÀN không có khoá (khoá `null` = cố ý tắt; danh sách nhận diện `bien_the`, `cum_cam`… không tính) + danh sách tệp KB chưa có bản `en/`. VI thêm chuỗi mà EN không thêm → đỏ; EN bù → đỏ tới khi ghi lại (`GHI_SO_KB_EN=1`).
+
+**Nợ còn lại (sổ ghi 4.226 khoá vắng / 35 tệp; 27 tệp chưa có bản `en/`)** — phần lớn là lớp "sách xưa / nhóm C" đã ghi là chỉ bản Việt (Tam Yếu 1.133, Cốt Tuỷ Phú 378, tarot `nghia` 539, Huyền Không 235, ý bổ sung Tử vi 513, điều hậu 177…) và Kỳ Môn, Chỉ tay, Nhân tướng sách ghi, Gia đình. Việc làm tiếp (theo thứ tự đề xuất): (1) Tử vi `tuvi_phi_hoa_kb` 130 + `tuvi_luan_hoi_kb` 86 (hộp người đọc thấy ở bản Anh); (2) `kinhdich_doi_song` 84 + `kinhdich_tra_loi` 64; (3) `phongthuy_kb` 208 + `phongthuy_doi_song` 52; (4) Kỳ Môn + Chỉ tay (mở bản Anh cần quyết định riêng).
+
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
 
 - Đối tác / nhân viên có trung thực không: trả lời phía người hỏi ở mọi mảng (cả bản Anh); vẫn chặn chọn / xếp hạng / sa thải theo lá số.

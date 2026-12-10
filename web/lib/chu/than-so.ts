@@ -61,7 +61,7 @@ export const CHU_THAN_SO_UI = {
   "phai.rut_gon": m(P, "rút gọn con số", "reducing each part"),
   "phai.cong_het": m(P, "cộng hết chữ số", "adding every digit"),
   "phai.cach_con_lai": m(P, " · cách còn lại ra số {so}", " · the other method gives {so}"),
-  "phai.mo_ta": m(P, "Có hai cách đọc ngày sinh. Pitago phổ biến nhất ở Việt Nam: 4 con số cốt lõi từ tên và ngày sinh. Phillips đọc Số Chủ Đạo và 4 Đỉnh Kim Tự Tháp — bốn mốc tuổi chuyển giai đoạn, mỗi mốc cách nhau 9 năm.", "Compare four numerology views. Pythagorean is the most widely used. Phillips reads your Ruling Number and 4 Pyramids across 9-year cycles. Chaldean reads names by sound, and “Both schools” shows where Pythagorean and Chaldean meet."),
+  "phai.mo_ta": m(P, "Có hai cách đọc ngày sinh. Pitago phổ biến nhất ở Việt Nam: 4 con số cốt lõi từ tên và ngày sinh. Phillips đọc Số Chủ Đạo và 4 Đỉnh Kim Tự Tháp — bốn mốc tuổi chuyển giai đoạn, mỗi mốc cách nhau 9 năm.", "There are two ways to read a birth date. Pythagorean is the most widely used: 4 core numbers from your name and birth date. Phillips reads your Ruling Number and 4 Pyramids — four age milestones where a new stage begins, each nine years apart."),
   "phai.truong_phai": m(P, "Trường phái", "School"),
   "phai.chon_truong_phai": m(P, "Chọn trường phái thần số", "Choose a numerology school"),
   "phai.ten_goi_khac": m(P, "Đang dùng tên gọi “{ten}”.", "Using the name “{ten}”."),

@@ -116,17 +116,20 @@ test.describe("/en/numerology trên trình duyệt", () => {
     expect(await ngang(page)).toBeLessThanOrEqual(0);
   });
 
-  test("Chaldea + tổng hợp hai phái tiếng Anh", async ({ page }) => {
+  test("khung Cách xem bản Anh = bản Việt (Pythagorean + Phillips); Phillips đọc được bằng tiếng Anh", async ({ page }) => {
     test.setTimeout(120_000);
     await datHoSo(page);
+    // Phái Chaldean / Both schools đã nhớ trước đây → về Pythagorean (cùng luật với bản Việt, e2e/than-so.spec.ts TS-PHAI-3)
+    await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "chaldea"));
     await page.goto("/en/numerology");
     await expect(page.getByTestId("ten-chinh")).toBeVisible({ timeout: 30_000 });
     await page.getByTestId("truong-phai-than-so-mo").click();
-    await page.getByRole("tab", { name: "Chaldean", exact: true }).click();
-    await expect(page.getByTestId("bai-chaldea")).toBeVisible({ timeout: 20_000 });
-    expect(await chuViet(page)).toEqual([]);
-    await page.getByRole("tab", { name: "Both schools", exact: true }).click();
-    await expect(page.getByTestId("bai-tong-hop")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole("tab", { name: "Pythagorean", exact: true })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /Phillips/ })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Chaldean", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Both schools", exact: true })).toHaveCount(0);
+    await page.getByRole("tab", { name: /Phillips/ }).click();
+    await expect(page.getByTestId("phillips-chi-tiet-dinh")).toBeVisible({ timeout: 30_000 });
     expect(await chuViet(page)).toEqual([]);
     await page.getByRole("tab", { name: "Pythagorean", exact: true }).click();
   });

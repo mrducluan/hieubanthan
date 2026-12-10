@@ -14,7 +14,7 @@ const NGUON: [string, string][] = [
   ["Zi Wei Dou Shu", "Zi Wei Dou Shu Quan Shu, Dou Shu Gu Sui Fu; the Vietnamese Southern School"],
   ["BaZi", "Yuan Hai Zi Ping, Zi Ping Zhen Quan, Di Tian Sui, San Ming Tong Hui"],
   ["Feng Shui", "Yang Zhai San Yao (Eight Mansions), Shen Shi Xuan Kong Xue, Zang Shu"],
-  ["Numerology", "Modern Pythagorean numerology; Chaldean numerology after Cheiro"],
+  ["Numerology", "Modern Pythagorean numerology; David A. Phillips (Ruling Number, 4 Pyramids); Chaldean compound numbers after Cheiro"],
   ["Tarot", "A. E. Waite, The Pictorial Key (1910); Book T; S. L. MacGregor Mathers (1888)"],
 ];
 

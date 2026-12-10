@@ -150,7 +150,7 @@ export function PhillipsDoc({ hoSo, du }: { hoSo: HoSo; du: ReturnType<typeof us
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="nhan-sao inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                <Sparkles className="size-3.5" aria-hidden /> Số Chủ Đạo {scd.nhan}
+                <Sparkles className="size-3.5" aria-hidden /> {en ? "Ruling Number" : "Số Chủ Đạo"} {scd.nhan}
               </span>
               <span className="eyebrow">{kq.ten_phai}</span>
             </div>
