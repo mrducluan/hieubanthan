@@ -699,26 +699,31 @@ export function KhungChiemTinh() {
             </div>
 
             {/* Điện thoại: dải hành tinh → thẻ lời đọc ngay dưới vòng → Cung Mọc / Thiên Đỉnh. Máy tính giữ thứ tự cũ. */}
-            <div className="flex flex-col gap-4 lg:col-span-5">
-              {kq.truc && (
-                <div className="order-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:order-1">
-                  <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-xs">
-                    <p className="font-semibold text-gold">
-                      {en ? "Ascendant" : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:flex-col-reverse">
+              <div ref={dayChipRef} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0" data-testid="ct-day-hanh-tinh">
+                {kq.hanh_tinh.map((p) => (
+                  <button
+                    key={p.ma}
+                    type="button"
+                    aria-pressed={htChon === p.ma}
+                    onClick={() => {
+                      setHtChon(p.ma);
+                      setCapGocChon(null);
+                    }}
+                    className={cn(
+                      "min-h-14 w-28 shrink-0 rounded-xl border p-2.5 text-left text-xs transition-colors sm:w-auto sm:shrink",
+                      htChon === p.ma ? "border-gold bg-gold/15 text-fg" : "border-line/70 bg-bg/45 text-fg-muted hover:text-fg",
+                    )}
+                  >
+                    <p className="font-semibold text-fg">{p.ky_hieu} {p.ten}</p>
+                    <p className="mt-0.5 text-[11px] text-gold">
+                      {p.cung_ten} {dc(p.do_cung)}° {p.nghich_hanh ? (en ? "(R)" : "(nghịch hành)") : ""}
                     </p>
-                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.asc.dien_giai}</p>
-                  </div>
-                  <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-xs">
-                    <p className="font-semibold text-jade">
-                      {en ? "Midheaven (MC)" : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
-                    </p>
-                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.mc.dien_giai}</p>
-                  </div>
-                </div>
-              )}
-
+                  </button>
+                ))}
+              </div>
               {chiTietChon && (
-                <div className="order-2 scroll-mt-28 rounded-2xl border border-gold/45 bg-surface/50 p-4 text-sm lg:order-2" data-testid="ct-chi-tiet-hanh-tinh">
+                <div className="scroll-mt-28 rounded-2xl border border-gold/45 bg-surface/50 p-4 text-sm" data-testid="ct-chi-tiet-hanh-tinh">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-gold">
                       {chiTietChon.ky_hieu} {chiTietChon.ten} {en ? "in" : "tại"} {chiTietChon.cung_ky_hieu} {chiTietChon.cung_ten} ({dc(chiTietChon.do_cung)}°)
@@ -740,28 +745,23 @@ export function KhungChiemTinh() {
                 </div>
               )}
 
-              <div ref={dayChipRef} className="order-1 -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:order-3" data-testid="ct-day-hanh-tinh">
-                {kq.hanh_tinh.map((p) => (
-                  <button
-                    key={p.ma}
-                    type="button"
-                    aria-pressed={htChon === p.ma}
-                    onClick={() => {
-                      setHtChon(p.ma);
-                      setCapGocChon(null);
-                    }}
-                    className={cn(
-                      "min-h-14 w-[7.25rem] shrink-0 snap-start rounded-xl border p-2.5 text-left text-xs transition-colors sm:w-auto sm:shrink",
-                      htChon === p.ma ? "border-gold bg-gold/15 text-fg" : "border-line/70 bg-bg/45 text-fg-muted hover:text-fg",
-                    )}
-                  >
-                    <p className="font-semibold text-fg">{p.ky_hieu} {p.ten}</p>
-                    <p className="mt-0.5 text-[11px] text-gold">
-                      {p.cung_ten} {dc(p.do_cung)}° {p.nghich_hanh ? (en ? "(R)" : "(nghịch hành)") : ""}
+              {kq.truc && (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-xs">
+                    <p className="font-semibold text-gold">
+                      {en ? "Ascendant" : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
                     </p>
-                  </button>
-                ))}
-              </div>
+                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.asc.dien_giai}</p>
+                  </div>
+                  <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-xs">
+                    <p className="font-semibold text-jade">
+                      {en ? "Midheaven (MC)" : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
+                    </p>
+                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.mc.dien_giai}</p>
+                  </div>
+                </div>
+              )}
+
             </div>
           </div>
 

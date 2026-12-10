@@ -93,6 +93,7 @@ const NHAN_PHAM_CHAT: Record<string, { vi: string; en: string }> = {
 
 const satNhat = (ds: GocChieuDayDu[]) => ds.reduce<GocChieuDayDu | null>((m, g) => (!m || g.sai_so < m.sai_so ? g : m), null);
 
+const COT_NGUYEN_TO = { gridTemplateColumns: "4.25rem repeat(3, minmax(0, 1fr))" } as const;
 const TUOI_TOI_DA = 90;
 const TT_MOC = {
   dang_dien_ra: { nhan: ["Đang diễn ra", "Active now"], mau: "rgb(var(--gold))" },
@@ -123,13 +124,13 @@ function CungDoi({
   return (
     <div data-testid="cung-doi">
       {/* Máy tính / máy tính bảng: một đường 0–90 tuổi */}
-      <div className="relative mx-3 hidden h-[188px] sm:block" role="group" aria-label={en ? "Life arc, age 0 to 90" : "Cung đời từ 0 đến 90 tuổi"}>
-        <div className="absolute inset-x-0 top-[132px] h-1.5 rounded-full bg-line/70" />
+      <div className="relative mx-3 hidden sm:block" style={{ height: 188 }} role="group" aria-label={en ? "Life arc, age 0 to 90" : "Cung đời từ 0 đến 90 tuổi"}>
+        <div className="absolute inset-x-0 h-1.5 rounded-full bg-line/70" style={{ top: 132 }} />
         {tuoiHienTai != null && (
-          <div className="absolute left-0 top-[132px] h-1.5 rounded-full bg-gold/55" style={{ width: pct(tuoiHienTai) }} />
+          <div className="absolute left-0 h-1.5 rounded-full bg-gold/55" style={{ top: 132, width: pct(tuoiHienTai) }} />
         )}
         {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((t) => (
-          <span key={t} className="absolute top-[146px] -translate-x-1/2 text-[11px] text-fg-faint" style={{ left: pct(t) }}>{t}</span>
+          <span key={t} className="absolute -translate-x-1/2 text-[11px] text-fg-faint" style={{ top: 146, left: pct(t) }}>{t}</span>
         ))}
         {ds.map((m, i) => {
           const h = hang[i]!; const sel = dangXem?.ma === m.ma; const c = tt(m).mau;
@@ -145,14 +146,14 @@ function CungDoi({
               >
                 {m.ky_hieu}
               </button>
-              <span aria-hidden className="pointer-events-none absolute left-1/2 top-10 w-px -translate-x-1/2 border-l border-dotted" style={{ height: 132 - (6 + h * 40) - 40 + 2, borderColor: c }} />
+              <span aria-hidden className="pointer-events-none absolute left-1/2 w-px -translate-x-1/2 border-l border-dotted" style={{ top: 40, height: 132 - (6 + h * 40) - 40 + 2, borderColor: c }} />
             </div>
           );
         })}
         {tuoiHienTai != null && (
-          <div className="absolute top-[126px] -translate-x-1/2" style={{ left: pct(tuoiHienTai) }}>
+          <div className="absolute -translate-x-1/2" style={{ top: 126, left: pct(tuoiHienTai) }}>
             <span className="block size-4 rounded-full border-2 border-bg bg-gold" />
-            <span className="absolute left-1/2 top-[44px] -translate-x-1/2 whitespace-nowrap text-[11.5px] font-bold text-gold">
+            <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11.5px] font-bold text-gold" style={{ top: 44 }}>
               {en ? `You are here · ${tuoiHienTai}` : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
             </span>
           </div>
@@ -166,12 +167,12 @@ function CungDoi({
           return (
             <li key={m.ma} className="relative pb-2.5 pl-6 last:pb-0">
               {chen && (
-                <p className="-ml-[1.65rem] mb-2 flex items-center gap-2 text-[11.5px] font-bold text-gold">
+                <p className="mb-2 flex items-center gap-2 text-[11.5px] font-bold text-gold" style={{ marginLeft: "-1.65rem" }}>
                   <span className="size-3.5 rounded-full border-2 border-bg bg-gold" aria-hidden />
                   {en ? `You are here · ${tuoiHienTai}` : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
                 </p>
               )}
-              <span aria-hidden className="absolute -left-[7px] top-4 size-3 rounded-full border-2 bg-bg" style={{ borderColor: c, background: m.trang_thai === "dang_dien_ra" ? c : undefined }} />
+              <span aria-hidden className="absolute top-4 size-3 rounded-full border-2 bg-bg" style={{ left: -7, borderColor: c, background: m.trang_thai === "dang_dien_ra" ? c : undefined }} />
               <button
                 type="button"
                 aria-pressed={sel}
@@ -328,7 +329,7 @@ export function HeTrucQuanChiemTinh({
 
           {/* Lưới chấm 4 nguyên tố × 3 nhịp: mỗi chấm một hành tinh (chạm để chọn), vừa màn hình 360px */}
           <div className="space-y-1.5" data-testid="luoi-nguyen-to">
-            <div className="grid grid-cols-[4.25rem_repeat(3,minmax(0,1fr))] gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-fg-faint">
+            <div className="grid gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-fg-faint" style={COT_NGUYEN_TO}>
               <span />
               {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
                 <span key={pc} className="px-1">{en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi}</span>
@@ -339,13 +340,13 @@ export function HeTrucQuanChiemTinh({
               const meta = NHAN_NGUYEN_TO[nt]!;
               const tong = hang.reduce((a, o) => a + o.hanh_tinh.length, 0);
               return (
-                <div key={idx} className="grid grid-cols-[4.25rem_repeat(3,minmax(0,1fr))] items-stretch gap-1.5">
+                <div key={idx} className="grid items-stretch gap-1.5" style={COT_NGUYEN_TO}>
                   <div className="flex flex-col justify-center">
                     <span className={cn("text-xs font-semibold", meta.mau.split(" ")[0])}>{(en ? meta.en : meta.vi).split(" (")[0]}</span>
                     <span className="text-[11px] text-fg-muted">{tong}/10</span>
                   </div>
                   {hang.map((o) => (
-                    <div key={o.cung_ma} className="flex min-h-[3.25rem] flex-col gap-1 rounded-xl border border-line/60 bg-bg/45 p-1.5">
+                    <div key={o.cung_ma} className="flex flex-col gap-1 rounded-xl border border-line/60 bg-bg/45 p-1.5" style={{ minHeight: "3.25rem" }}>
                       <span className="truncate text-[10.5px] text-fg-muted"><span className="text-gold" aria-hidden>{o.cung_ky_hieu}</span> {o.cung_ten}</span>
                       <span className="flex flex-wrap gap-1">
                         {o.hanh_tinh.map((p) => (
@@ -402,7 +403,7 @@ export function HeTrucQuanChiemTinh({
                           <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", thuan ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>{pg.ten}</span>
                         </span>
                       </button>
-                      {mo && <p className="px-3 pb-3 pl-[2.75rem] text-xs leading-relaxed text-fg-muted">{pg.giai_thich}</p>}
+                      {mo && <p className="px-3 pb-3 text-xs leading-relaxed text-fg-muted" style={{ paddingLeft: "2.75rem" }}>{pg.giai_thich}</p>}
                     </li>
                   );
                 })}
@@ -506,7 +507,7 @@ export function HeTrucQuanChiemTinh({
                             style={{ background: `color-mix(in srgb, ${MAU_GOC[g.tinh_chat]} ${Math.round(Math.max(10, 48 - g.sai_so * 7))}%, transparent)` }}
                           >
                             <span>{kh.ky}</span>
-                            <span className="mt-0.5 text-[8.5px] font-normal tabular-nums opacity-90">{String(g.sai_so).replace(".", ",")}</span>
+                            <span className="mt-0.5 font-normal tabular-nums opacity-90" style={{ fontSize: 8.5 }}>{String(g.sai_so).replace(".", ",")}</span>
                           </button>
                         </td>
                       );

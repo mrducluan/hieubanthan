@@ -127,7 +127,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             ))}
             {kq.chu_de.map((c, r) => (
               <tr key={c.ma}>
-                <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-fg max-sm:max-w-24 max-sm:break-words sm:whitespace-nowrap">{c.ten}</th>
+                <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-fg sm:whitespace-nowrap">{c.ten}</th>
                 {thang.map((x, i) => {
                   const n = x.nhip[c.ma] ?? "binh";
                   const dangChon = chon?.cd === c.ma && chon.i === i;
@@ -152,7 +152,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             ))}
             {/* Mốc chạm đúng chung trục tháng: thấy vì sao tháng ấy đổi nhịp. Bấm → chi tiết ở dưới. */}
             <tr data-testid="ct-lich-moc-cham">
-              <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-gold max-sm:max-w-24 max-sm:break-words sm:whitespace-nowrap">{en ? "Exact hits" : "Mốc chạm đúng"}</th>
+              <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-gold sm:whitespace-nowrap">{en ? "Exact hits" : "Mốc chạm đúng"}</th>
               {thang.map((x, i) => {
                 const ch = kq.nam_toi.cham.filter((c) => c.thang.includes(x.thang));
                 return (
