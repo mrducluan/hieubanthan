@@ -577,7 +577,7 @@ sang hệ một-component ở GĐ 1 (cùng URL).
 | `/chinh-sach-rieng-tu`, `/dieu-khoan` | `/en/privacy`, `/en/terms` | đã có (cũ, TÓM TẮT) → bản đầy đủ, ràng buộc | 10 |
 | `/mien-tru-trach-nhiem` | `/en/disclaimer` | chưa | 10 |
 | `/nap-sao`, `/nap-sao/gia`, `/nap-sao/ket-qua`, `/hoi-vien`, `/hoi-chuyen-gia`, `/tai-khoan/cau-hoi` | — | **không** (mục 6.1: chưa có cổng thanh toán quốc tế; bản Anh hiện "Available in the Vietnamese edition" + link) | — |
-| `/ung-ho` | — | **không** (ví / ngân hàng Việt Nam) | — |
+| `/ung-ho` | `/en/support` | có (PayPal + ví crypto; **không** ngân hàng Việt Nam) — EN-SUPPORT 2026-12-10, env `UNG_HO_PAYPAL` | — |
 | `/quan-tri/**` (11 trang) | — | **không** (nội bộ, giữ tiếng Việt) | — |
 | `/khung/ve-tinh` (khung bản đồ) | dùng chung, chữ theo ngôn ngữ | chưa | 5 |
 
