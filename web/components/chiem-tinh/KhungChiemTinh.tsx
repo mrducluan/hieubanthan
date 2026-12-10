@@ -454,7 +454,9 @@ export function KhungChiemTinh() {
     ? (kq?.tat_ca_goc_chieu ?? kq?.goc_chieu ?? [])
       .filter((g) => g.diem_1 === chiTietChon.ma || g.diem_2 === chiTietChon.ma)
       .sort((a, b) => a.sai_so - b.sai_so)
-      .slice(0, 4)
+      // Cặp đang chọn ở lưới / danh sách (có dính hành tinh này) luôn được giữ trong 4 dòng.
+      .filter((g, i, ds) => i < 4 || (capGocChon != null && capGocChon.includes(g.diem_1) && capGocChon.includes(g.diem_2) && !ds.slice(0, 4).includes(g)))
+      .slice(0, 5)
     : [];
   const gocCheoTransit: GocChieuCheoBieuDo[] =
     kq?.van_han?.transit_noi_bat?.map((t) => ({
@@ -817,6 +819,15 @@ export function KhungChiemTinh() {
                                 <span className="flex-1 text-fg">{khac} <span className="text-fg-muted">· {g.ten_loai.split(" (")[0]}</span></span>
                                 <span className="tabular-nums text-fg-faint">{en ? `${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`}</span>
                               </button>
+                              {/* Lời riêng của đúng cặp hành tinh (engine CT-NB), không có thì lời chung của loại góc. */}
+                              {dang && (
+                                <div className="px-2.5 pb-1.5" data-testid="ct-noi-voi-loi" aria-live="polite">
+                                  {g.diem_sang || g.nen_de_y
+                                    ? <HaiVe sang={g.diem_sang} y={g.nen_de_y} en={en} nho />
+                                    : <p className="mt-1 text-xs leading-relaxed text-fg-muted">{g.cach_doc}</p>}
+                                  {g.viec && <p className="mt-1 text-xs font-medium text-jade">{g.viec}</p>}
+                                </div>
+                              )}
                             </li>
                           );
                         })}
