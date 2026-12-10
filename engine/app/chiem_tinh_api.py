@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import ngon_ngu
@@ -122,3 +123,39 @@ def api_hop_doi_chiem_tinh(inp: HopDoiSaoIn) -> dict:
     except ValueError as e:
         raise HTTPException(422, detail=str(e)) from e
     return {"engine_version": ENGINE_VERSION, **kq}
+
+
+_KHOA_TRANSIT_RE = re.compile(
+    r"^[a-z_]{3,16}:(tong_quan|nha:([1-9]|1[0-2])|(trung_hop|luc_hop|vuong_goc|tam_hop|doi_xung):[a-z_]{2,16})$"
+)
+
+
+class TransitDocSauIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    khoa: str = Field(..., min_length=6, max_length=64)
+
+
+def _tra_transit_doc_sau(khoa: str) -> dict:
+    if not _KHOA_TRANSIT_RE.match(khoa):
+        raise _loi_nn("Mã khóa transit không hợp lệ.", "Invalid transit lookup key.")
+    kq = ct.doc_transit_chi_tiet(khoa)
+    if kq is None:
+        raise HTTPException(
+            404,
+            detail="Mục đọc sâu này chưa được nạp trong bản hiện tại."
+            if ngon_ngu.la_viet()
+            else "Deep reading for this transit is not yet available.",
+        )
+    return {"engine_version": ENGINE_VERSION, **kq}
+
+
+@router.get("/transit-doc-sau")
+def api_transit_doc_sau_get(khoa: str = Query(..., min_length=6, max_length=64)) -> dict:
+    """Trả bài đọc sâu 2 tầng (Supabase private DB -> fallback Tầng 1 JSON) cho 1 khóa Transit."""
+    return _tra_transit_doc_sau(khoa)
+
+
+@router.post("/transit-doc-sau")
+def api_transit_doc_sau_post(inp: TransitDocSauIn) -> dict:
+    """Trả bài đọc sâu 2 tầng qua POST (khớp helper `goiEngine` của Web proxy)."""
+    return _tra_transit_doc_sau(inp.khoa)

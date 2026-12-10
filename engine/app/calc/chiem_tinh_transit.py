@@ -15,9 +15,41 @@ import datetime as dt
 from app.calc import chiem_tinh_lich as ctl, chiem_tinh_natal as ctn, tietkhi
 
 HANH_TINH_NGOAI = ("moc_tinh", "tho_tinh", "thien_vuong", "hai_vuong", "diem_vuong")
+HANH_TINH_TRONG = ("mat_troi", "mat_trang", "thuy_tinh", "kim_tinh", "hoa_tinh")
+HANH_TINH_TRANSIT_DAY_DU = HANH_TINH_NGOAI + HANH_TINH_TRONG
 DIEM_NATAL_NHAN_TRANSIT = (
-    "mat_troi", "mat_trang", "thuy_tinh", "kim_tinh", "hoa_tinh", "moc_tinh", "tho_tinh",
+    "mat_troi", "mat_trang", "thuy_tinh", "kim_tinh", "hoa_tinh",
+    "moc_tinh", "tho_tinh", "thien_vuong", "hai_vuong", "diem_vuong",
 )
+
+# Orb tối đa theo tầng hành tinh (tham chiếu nguyên tắc định thời Planets in Transit — Robert Hand):
+# hành tinh chậm giữ orb rộng hơn (≤ 3,5°), hành tinh nhanh orb chặt để không gây nhiễu ngày thường.
+_ORB_TRANSIT: dict[str, float] = {
+    "tho_tinh": 3.5,
+    "moc_tinh": 3.5,
+    "thien_vuong": 3.0,
+    "hai_vuong": 3.0,
+    "diem_vuong": 3.0,
+    "hoa_tinh": 2.5,
+    "mat_troi": 2.5,
+    "kim_tinh": 2.0,
+    "thuy_tinh": 2.0,
+    "mat_trang": 1.5,
+}
+_TRONG_SO_HANH_TINH: dict[str, float] = {
+    "diem_vuong": 5.2,
+    "hai_vuong": 5.0,
+    "thien_vuong": 5.0,
+    "tho_tinh": 5.0,
+    "moc_tinh": 4.2,
+    "hoa_tinh": 2.8,
+    "mat_troi": 2.4,
+    "kim_tinh": 1.8,
+    "thuy_tinh": 1.8,
+    "mat_trang": 1.2,
+}
+_DIEM_TRONG_TAM = {"mat_troi", "mat_trang", "asc", "mc"}
+_GOC_MANH = {"trung_hop", "vuong_goc", "doi_xung"}
 
 # Cột mốc chu kỳ lớn trong đời: (mã, thiên thể, góc so với vị trí gốc, cửa sổ tuổi tìm [min, max]).
 # Cửa sổ rộng hơn chu kỳ trung bình để chứa cả ba lần đi qua khi hành tinh nghịch hành (Mộc tinh 11,86 năm,
@@ -140,34 +172,75 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
     bau_troi_nay = ctl.tat_ca_thien_the(t_xem)
     tt_goc = natal["thien_the"]
 
-    # Góc chiếu Transit (sai số chặt ≤ 3,5° cho chu kỳ vận hạn thực chất)
-    ds_transit: list[dict] = []
-    diem_goc = list(DIEM_NATAL_NHAN_TRANSIT)
+    # Góc chiếu Transit đầy đủ 10 hành tinh × 12 điểm Natal (10 hành tinh + ASC/MC), phân nhóm nền vs nhịp ngắn
+    ds_transit_nen: list[dict] = []
+    ds_transit_ngan: list[dict] = []
+    diem_goc = [m for m in DIEM_NATAL_NHAN_TRANSIT if m in tt_goc]
     truc = natal.get("truc") or {}
     for k_truc in ("asc", "mc"):
         if k_truc in truc:
             diem_goc.append(k_truc)
 
-    for m_tr in HANH_TINH_NGOAI:
+    for m_tr in HANH_TINH_TRANSIT_DAY_DU:
+        if m_tr not in bau_troi_nay:
+            continue
         lon_tr = bau_troi_nay[m_tr]["kinh_do"]
         v_tr = bau_troi_nay[m_tr]["toc_do_ngay"]
+        nghich_tr = bool(bau_troi_nay[m_tr].get("nghich_hanh"))
+        orb_max = _ORB_TRANSIT[m_tr]
+        nhom = "nen" if m_tr in HANH_TINH_NGOAI else "nhip_ngan"
         for m_na in diem_goc:
             lon_na = truc[m_na]["kinh_do"] if m_na in ("asc", "mc") else tt_goc[m_na]["kinh_do"]
             sep = _goc_ngan(lon_tr, lon_na)
             for loai, goc_chuan, _, _ in ctn.GOC_CHIEU_CHINH:
                 sai_so = abs(sep - goc_chuan)
-                if sai_so <= 3.5:
+                if sai_so <= orb_max:
                     sep_next = _goc_ngan(lon_tr + v_tr * 1.0, lon_na)
-                    ds_transit.append({
+                    hoi_vao = abs(sep_next - goc_chuan) < sai_so
+                    uu_tien = (
+                        _TRONG_SO_HANH_TINH[m_tr]
+                        + (1.0 - sai_so / orb_max) * 3.0
+                        + (0.8 if hoi_vao else 0.0)
+                        + (0.5 if loai in _GOC_MANH else 0.2)
+                        + (0.6 if m_na in _DIEM_TRONG_TAM else 0.0)
+                    )
+                    muc = {
                         "transit": m_tr,
                         "natal": m_na,
                         "loai": loai,
+                        "nhom": nhom,
                         "goc_chuan": int(goc_chuan),
                         "sai_so": round(sai_so, 2),
-                        "dang_hoi_vao": abs(sep_next - goc_chuan) < sai_so,
-                    })
+                        "dang_hoi_vao": hoi_vao,
+                        "nghich_hanh_transit": nghich_tr,
+                        "do_uu_tien": round(uu_tien, 2),
+                    }
+                    if nhom == "nen":
+                        ds_transit_nen.append(muc)
+                    else:
+                        ds_transit_ngan.append(muc)
                     break
-    ds_transit.sort(key=lambda x: x["sai_so"])
+    ds_transit_nen.sort(key=lambda x: (-x["do_uu_tien"], x["sai_so"]))
+    ds_transit_ngan.sort(key=lambda x: (-x["do_uu_tien"], x["sai_so"]))
+    ds_transit = ds_transit_nen + ds_transit_ngan
+
+    # Hành tinh Transit đang đi qua 12 Nhà Natal (chỉ tính khi có giờ sinh và đủ 12 cung nhà)
+    transit_qua_nha: list[dict] = []
+    if natal.get("co_gio_sinh") and natal.get("nha"):
+        cusps = [n["kinh_do"] for n in natal["nha"]]
+        for m_tr in HANH_TINH_TRANSIT_DAY_DU:
+            if m_tr not in bau_troi_nay:
+                continue
+            pt = bau_troi_nay[m_tr]
+            nha_so = ctl.nha_cua_kinh_do(pt["kinh_do"], cusps)
+            transit_qua_nha.append({
+                "hanh_tinh": m_tr,
+                "nhom": "nen" if m_tr in HANH_TINH_NGOAI else "nhip_ngan",
+                "nha": nha_so,
+                "cung": pt["cung"],
+                "do_cung": pt["do_cung"],
+                "nghich_hanh": bool(pt.get("nghich_hanh")),
+            })
 
     # Saturn Return & Jupiter Return
     ns = dt.date.fromisoformat(natal["dau_vao_da_chuan"]["ngay_sinh"])
@@ -220,7 +293,10 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
             "da_qua": da_qua_sr,
             "tiep_theo": sr_tiep,
         },
-        "goc_chieu_transit": ds_transit[:12],
+        "goc_chieu_transit": ds_transit[:18],
+        "goc_chieu_transit_nen": ds_transit_nen[:10],
+        "goc_chieu_transit_nhip_ngan": ds_transit_ngan[:8],
+        "transit_qua_nha": transit_qua_nha,
         "thien_the_transit": bau_troi_nay,
         "moc_chu_ky_doi": tinh_moc_chu_ky_doi(natal, ngay_xem),
     }

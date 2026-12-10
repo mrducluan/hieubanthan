@@ -282,6 +282,7 @@ SO: dict[str, dict] = {
     "chiem_tinh_nha_kb.json": {"mang": "chiemtinh", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Chặng 4.2: nháp AI 12 nhà & trục Asc/MC (Whole Sign & Placidus), ý chính từng nhà và Thiên Đỉnh × 12 cung viết riêng, chờ chủ dự án đọc duyệt"},
     "chiem_tinh_goc_chieu_kb.json": {"mang": "chiemtinh", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Chặng 4.2: nháp AI 5 góc chiếu Ptolemaic chính, chờ chủ dự án đọc duyệt"},
     "chiem_tinh_van_han_kb.json": {"mang": "chiemtinh", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Chặng 4.2: nháp AI chu kỳ Saturn/Jupiter/Solar Return & Transit, chờ chủ dự án đọc duyệt"},
+    "chiem_tinh_transit_kb.json": {"mang": "chiemtinh", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Pilot Thổ Tinh (Planets in Transit — Robert Hand, 1976): 73 mục song ngữ VI–EN (1 tổng quan + 12 Nhà + 60 Góc chiếu) tầng 1 biên tập JSON, chờ chủ dự án đọc duyệt; bài đọc sâu tầng 2 lưu bảng riêng tư Supabase chiem_tinh_transit_doc_sau"},
     "chiem_tinh_hop_doi_kb.json": {"mang": "chiemtinh", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Chặng 4.2: nháp AI đối chiếu tương tác 2 bản đồ sao Synastry không chấm điểm, chờ chủ dự án đọc duyệt"},
     "astro_east_west_bridge_kb.json": {"mang": "chung", "muc": "nhap_ai_cho_duyet", "ghi_chu": "Chặng 4.2: nháp AI Cầu nối Chiêm tinh Phương Tây × Bát tự & Tử vi Phương Đông, chờ chủ dự án đọc duyệt"},
     "truong_phai.json": {"mang": "lich", "muc": "bien_tap", "ghi_chu": "TP-1: sổ các chỗ người dùng chọn trường phái — mô tả ban biên tập, câu Hán (trich) khớp kho nguồn (tests/test_truong_phai.py)"},

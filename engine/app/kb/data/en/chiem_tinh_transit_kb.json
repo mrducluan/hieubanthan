@@ -1,0 +1,523 @@
+{
+  "_nguon": "Saturn Pilot (Planets in Transit — Robert Hand, 1976): 73 Tier-1 structured entries (VI–EN); Tier-2 full deep readings stored in private Supabase table `chiem_tinh_transit_doc_sau`.",
+  "_trang_thai": "bien_tap",
+  "source_id": "robert_hand_1976_bien_tap",
+  "school_id": "chiem_tinh_tay",
+  "tong_quan": {
+    "tho_tinh": {
+      "tieu_de": "Significance of Transiting Saturn",
+      "tom_tat": "Transiting Saturn reveals how you structure your reality and highlights the area of life currently under practical examination. Rather than acting as an external force beyond your control, this cycle reflects your own deepest choices and priorities back to you.",
+      "diem_sang": "When you stay honest about what you truly need, Saturn helps solidify your foundations and turn long-term intentions into durable results.",
+      "nen_de_y": "Feelings of heaviness, fatigue, or sadness when letting go are normal human responses to adjustment, not signs that your life is off track.",
+      "viec_ung_dung": "Direct deliberate attention to the house Saturn occupies, reinforcing what genuinely fits your current stage and releasing commitments that no longer serve you."
+    }
+  },
+  "nha": {
+    "tho_tinh:1": {
+      "tieu_de": "Saturn in the First House: Inner Restructuring",
+      "tom_tat": "This transit begins a new cycle of internal growth after years spent focused primarily on outer social interactions. Your main task now is to turn inward and define yourself on your own terms.",
+      "diem_sang": "The more deeply you understand your real needs and rebuild your inner foundation now, the stronger your outward effectiveness will become in the years ahead.",
+      "nen_de_y": "Heavy outer commitments that crowd out self-reflection can leave you feeling tired, withdrawn, or stalled in your usual routines.",
+      "viec_ung_dung": "Handle essential short-term duties steadily, hold off on launching multi-year ventures, and invest time in introspection, journaling, or counseling."
+    },
+    "tho_tinh:2": {
+      "tieu_de": "Saturn in the Second House: Clarifying True Values",
+      "tom_tat": "Following the self-definition of the First House, Saturn in the Second asks you to clarify what you genuinely value—materially, psychologically, and ethically. Your relationship with money now mirrors how aligned you are with your inner priorities.",
+      "diem_sang": "This period supports practical financial organization and helps you separate authentic personal needs from inherited expectations.",
+      "nen_de_y": "Heightened financial insecurity can tempt you into overworking or obsessing over money, pulling focus away from deeper value restructuring.",
+      "viec_ung_dung": "Set up a simple, economical budget so finances run smoothly in the background, and audit whether your spending reflects what truly matters to you."
+    },
+    "tho_tinh:3": {
+      "tieu_de": "Saturn in the Third House: Restructuring Everyday Mind",
+      "tom_tat": "Saturn in the Third House completes your inward preparation by examining your everyday mental habits, attitudes, and communication style. Patterns you usually take for granted now come into clear view so you can reshape your daily environment.",
+      "diem_sang": "Gaining clarity over how you think, speak, and listen gives you steadier command of daily life and prepares you to re-engage the outer world.",
+      "nen_de_y": "As your communication shifts, relatives or neighbors used to your old style may react awkwardly, and harsh self-judgment can lead to withdrawal.",
+      "viec_ung_dung": "Observe your mental habits objectively without labeling them good or bad, and revise unrealistic 'shoulds' to match your actual capabilities."
+    },
+    "tho_tinh:4": {
+      "tieu_de": "Saturn in the Fourth House: Securing Your Foundation",
+      "tom_tat": "This pivotal transit centers on your private life, domestic environment, and deepest psychological roots. Long-standing household or inner issues now ask for direct attention so you can build a solid base for future growth.",
+      "diem_sang": "Strengthening your inner and domestic foundation now prepares you to emerge steadily toward outward ambitions over the next fourteen years.",
+      "nen_de_y": "Home responsibilities, unresolved past themes, or caretaking duties can feel heavy; if you lean on a parental figure, guard against long-term dependency.",
+      "viec_ung_dung": "Address overdue home or family matters practically, start new outward ambitions modestly, and consider therapy or inner work to clear old emotional roots."
+    },
+    "tho_tinh:5": {
+      "tieu_de": "Saturn in the Fifth House: Disciplined Self-Expression",
+      "tom_tat": "This transit teaches you how to express your newly restructured self through creativity, romance, and personal passions. Rather than light amusement, everything in this area now carries a serious, constructive purpose.",
+      "diem_sang": "You gain a more disciplined, durable approach to creative work and deeper self-awareness through honest emotional encounters.",
+      "nen_de_y": "Romance or responsibilities involving children may feel more demanding, and speculative or gambling risks are poorly supported right now.",
+      "viec_ung_dung": "Channel your energy into steady creative craft, avoid speculative risks, and stay open to meaningful relationships rather than withdrawing out of caution."
+    },
+    "tho_tinh:6": {
+      "tieu_de": "Saturn in the Sixth House: Refining Work and Health",
+      "tom_tat": "This is a vital preparation phase for your daily work, efficiency, and physical well-being before your efforts become more visible. Your practical effectiveness is being tested so you can put everything in proper order.",
+      "diem_sang": "Steady discipline now sharpens your craft and sets the stage for clearer recognition once Saturn enters the Seventh House.",
+      "nen_de_y": "Heavy duties and delayed short-term recognition can feel discouraging, and overextending yourself to compensate may strain your health.",
+      "viec_ung_dung": "Conserve your energy by streamlining daily routines, focus on consistent execution, and treat your body with disciplined care through rest and healthy habits."
+    },
+    "tho_tinh:7": {
+      "tieu_de": "Saturn in the Seventh House: Testing Partnerships",
+      "tom_tat": "Saturn now rises above the horizon, shifting your focus from inner preparation back to the social world and one-to-one partnerships. Close relationships and collaborations test your maturity and reflect how well you have defined yourself.",
+      "diem_sang": "Solid self-knowledge built over the past fourteen years now begins to earn recognition and deeper, more trustworthy commitments.",
+      "nen_de_y": "Close ties face higher expectations and honest scrutiny; even strong marriages must address flaws, while unsustainable partnerships may end.",
+      "viec_ung_dung": "Clarify mutual expectations and agreements with partners or colleagues, and honor your commitments consistently."
+    },
+    "tho_tinh:8": {
+      "tieu_de": "Saturn in the Eighth House: Shared Resources and Renewal",
+      "tom_tat": "This transit focuses on shared finances, joint possessions, and the deeper meaning of the transformations you have been undergoing. You learn to work constructively with others' values without losing your own individuality.",
+      "diem_sang": "You build stronger financial self-reliance, clarify healthy boundaries in cooperation, and synthesize the lessons of recent years.",
+      "nen_de_y": "External financial backing—such as loans or a partner's income—may tighten temporarily, and thoughts about mortality or life's deeper purpose may surface.",
+      "viec_ung_dung": "Strengthen your independent financial footing, review shared agreements carefully, and reflect on the long-term pattern of your growth."
+    },
+    "tho_tinh:9": {
+      "tieu_de": "Saturn in the Ninth House: Maturing Your Worldview",
+      "tom_tat": "You are approaching a peak in your Saturn cycle as your beliefs, life philosophy, and practical understanding stabilize. Learning now takes on a grounded, pragmatic focus aimed at real-world effectiveness.",
+      "diem_sang": "The clear, tested perspective you consolidate here becomes a major asset as you step into the Tenth House harvest ahead.",
+      "nen_de_y": "Assuming you already have all the answers can narrow your outlook into rigidity and occasionally invite legal or procedural friction.",
+      "viec_ung_dung": "Treat your philosophy as a flexible guideline rather than a rigid rulebook, and focus your studies or long-distance travel on practical growth."
+    },
+    "tho_tinh:10": {
+      "tieu_de": "Saturn in the Tenth House: Career Harvest and Leadership",
+      "tom_tat": "This transit marks the harvest phase of your Saturn cycle, bringing visible results from years of steady preparation. Your professional responsibilities expand, offering a prime opportunity to lead and make your individual mark.",
+      "diem_sang": "With thorough preparation and integrity, this can be one of the most rewarding and accomplished periods of your life.",
+      "nen_de_y": "Past shortcuts or ethical lapses can surface as public setbacks, and over-focusing on status can cause you to neglect your private life.",
+      "viec_ung_dung": "Step into leadership with careful preparation, avoid shortcuts, and protect dedicated time for your personal and domestic foundation."
+    },
+    "tho_tinh:11": {
+      "tieu_de": "Saturn in the Eleventh House: Group Integration and Ideals",
+      "tom_tat": "Following the individual achievement of the Tenth House, your main task now is integrating your talents into group goals and shared responsibilities. This transit also tests how effectively you have worked toward your long-term hopes and ideals.",
+      "diem_sang": "Cooperating steadily with teams and communities extends your period of success and helps bring well-prepared ideals to fruition.",
+      "nen_de_y": "If you prefer working solo, group demands may feel restrictive, and goals that lacked sufficient groundwork may fall short of expectations.",
+      "viec_ung_dung": "Engage constructively in team efforts, accept shared responsibilities with grace, and review your long-range ideals honestly."
+    },
+    "tho_tinh:12": {
+      "tieu_de": "Saturn in the Twelfth House: Closing the Old Cycle",
+      "tom_tat": "This transit clears the decks by asking you to finish lingering business from recent years before a new life cycle begins. Energy naturally turns quieter as outdated methods fade away to make room for renewal.",
+      "diem_sang": "You gain a valuable quiet space to recognize old barriers, release what no longer works, and prepare cleanly for a fresh start.",
+      "nen_de_y": "Low momentum for new ventures and a temptation to brood over perceived shortcomings or guilt can arise, though self-blame is unproductive.",
+      "viec_ung_dung": "Wrap up unfinished commitments, postpone launching major new projects, and review the past with calm, non-judgmental clarity."
+    }
+  },
+  "goc_chieu": {
+    "tho_tinh:trung_hop:mat_troi": {
+      "tieu_de": "Saturn Conjunct Sun: Concentrated Responsibility",
+      "tom_tat": "This major transit brings both fulfillment and heavy responsibility as efforts begun roughly fourteen years ago reach a decisive climax. Saturn narrows your focus so your vital energy goes strictly into what matters most.",
+      "diem_sang": "Patient perseverance and disciplined concentration now can bring long-standing projects to a rewarding, durable conclusion.",
+      "nen_de_y": "Taking on unrelated new commitments can overstrain your health—especially the heart and circulation—and a temporary sense of restriction or solitude may arise.",
+      "viec_ung_dung": "Focus wholly on completing current priorities, defer unrelated new ventures, and protect your physical stamina."
+    },
+    "tho_tinh:luc_hop:mat_troi": {
+      "tieu_de": "Saturn Sextile Sun: Building Durable Momentum",
+      "tom_tat": "This supportive transit offers practical opportunities to strengthen key areas of your life through steady, deliberate effort. It is not passive luck, but a highly productive window when you take active responsibility.",
+      "diem_sang": "Heightened patience, discipline, and steady vitality help you tackle demanding projects and earn well-deserved recognition from authority figures.",
+      "nen_de_y": "Taking things for granted or wasting your good energy now can leave you less prepared for more demanding phases down the road.",
+      "viec_ung_dung": "Step into challenging work that rewards persistence, honor your commitments carefully, and build up your physical strength."
+    },
+    "tho_tinh:vuong_goc:mat_troi": {
+      "tieu_de": "Saturn Square Sun: Mid-Cycle Reality Check",
+      "tom_tat": "This transit brings a decisive reality check to the projects and directions you initiated roughly seven years ago. Lower vitality and external resistance test which efforts are genuinely viable and worth carrying forward.",
+      "diem_sang": "Facing this test with patience lets you trim away unworkable commitments early and redirect your energy toward what truly succeeds.",
+      "nen_de_y": "Fighting authority figures blindly or clinging to failing plans can drain your stamina and place unnecessary strain on cardiovascular health.",
+      "viec_ung_dung": "Work patiently to win over decision-makers, cut losses honestly where something is no longer working, and adjust your lifestyle to protect your health."
+    },
+    "tho_tinh:tam_hop:mat_troi": {
+      "tieu_de": "Saturn Trine Sun: Smooth, Productive Consolidation",
+      "tom_tat": "Your inner energies and outer circumstances work together smoothly now, allowing you to make substantial progress without excessive strain. It is an ideal window to strengthen your skills and build security for the future.",
+      "diem_sang": "Your steady diligence naturally earns respect from employers and peers, creating goodwill that will support you during future challenges.",
+      "nen_de_y": "Because life flows more easily, it can be tempting to coast or squander energy instead of using this window to fortify your position.",
+      "viec_ung_dung": "Take advantage of training or skill-building opportunities, complete key goals steadily, and invest in your physical stamina."
+    },
+    "tho_tinh:doi_xung:mat_troi": {
+      "tieu_de": "Saturn Opposition Sun: Honoring Endings and Pacing Yourself",
+      "tom_tat": "Your vital energy reaches a low point in its twenty-nine-year cycle as a long chapter of outward building comes to a close. Rather than forcing outcomes, this is a time to conserve strength and flow with natural endings.",
+      "diem_sang": "Accepting this as a normal seasonal turn lets you release restrictive ties cleanly and preserve energy for the new beginnings just ahead.",
+      "nen_de_y": "Resistance from authority figures, deep fatigue, or the ending of limiting relationships can feel discouraging; overstraining your body now risks health setbacks.",
+      "viec_ung_dung": "Prioritize rest and physical care, hold off on launching major new initiatives, and let outdated chapters close patiently."
+    },
+    "tho_tinh:trung_hop:mat_trang": {
+      "tieu_de": "Saturn Conjunct Moon: Compassionate Emotional Inquiry",
+      "tom_tat": "This transit invites deep emotional introspection and honest self-examination. The central challenge is preventing Saturn's strict inner critic from overwhelming your human need for warmth and compassion.",
+      "diem_sang": "Approaching self-reflection without harsh judgment helps you discover who you truly are beneath perfectionistic expectations.",
+      "nen_de_y": "Excessive self-criticism, guilt, or emotional dryness can create distance in close relationships—especially with women—and distort small worries into big ones.",
+      "viec_ung_dung": "Practice self-compassion, hold off on making final emotional or relationship decisions, and keep perspective when moods feel heavy."
+    },
+    "tho_tinh:luc_hop:mat_trang": {
+      "tieu_de": "Saturn Sextile Moon: Grounded Emotional Clarity",
+      "tom_tat": "This transit offers calm self-control and objectivity, making it easier to handle complex emotional issues you might normally avoid. You can build constructively on the best lessons of your past to steady your present life.",
+      "diem_sang": "Greater awareness of unconscious habits supports constructive family conversations and confident, clear-eyed personal adjustments.",
+      "nen_de_y": "Because this influence is gentle rather than forceful, remaining passive will simply let old emotional patterns continue unchanged.",
+      "viec_ung_dung": "Address a lingering personal or family matter calmly and objectively, and draw on supportive traditions rather than making abrupt breaks."
+    },
+    "tho_tinh:vuong_goc:mat_trang": {
+      "tieu_de": "Saturn Square Moon: Rebalancing Work and Emotional Needs",
+      "tom_tat": "This transit highlights tension between outer duties and your private need for emotional support and belonging. Feelings of isolation or pull between work and home signal that your life priorities need readjustment.",
+      "diem_sang": "Recognizing that duty and emotional care complement each other empowers you to reset healthier boundaries and restore inner balance.",
+      "nen_de_y": "Over-investing in work at the expense of personal life can strain close ties—especially with women or parents—and stir up old guilt.",
+      "viec_ung_dung": "Re-evaluate your daily priorities to protect genuine time for loved ones and rest, or set clear boundaries where one sphere is crowding out the other."
+    },
+    "tho_tinh:tam_hop:mat_trang": {
+      "tieu_de": "Saturn Trine Moon: Emotional Equilibrium and Foresight",
+      "tom_tat": "This transit brings a calm equilibrium where outer demands and inner emotional needs work in harmony. Sober clarity and emotional maturity help you organize your home and plan realistically for the future.",
+      "diem_sang": "Work and domestic life reinforce each other smoothly, and counsel from older, experienced people—especially women—can offer valuable insight.",
+      "nen_de_y": "With steady, quiet conditions, the only risk is underusing a prime window for practical planning and long-term security.",
+      "viec_ung_dung": "Handle practical home or family business—such as real estate, repairs, budgeting, or long-range planning—while your judgment is grounded."
+    },
+    "tho_tinh:doi_xung:mat_trang": {
+      "tieu_de": "Saturn Opposition Moon: Healing Emotional Distance",
+      "tom_tat": "This emotionally demanding transit can bring a sense of alienation when you realize you have been neglecting your personal and emotional needs. It invites you to reconnect with your feelings and bring your lifestyle back into balance.",
+      "diem_sang": "Recognizing this imbalance honestly gives you the chance to reshape your daily life so your central purpose and emotional well-being support each other.",
+      "nen_de_y": "Repressing feelings or over-focusing on outer goals can build walls between you and loved ones, straining domestic or close relationships.",
+      "viec_ung_dung": "Slow down to acknowledge your emotional needs, open honest dialogue with close ones, and adjust your schedule so personal life receives equal care."
+    },
+    "tho_tinh:trung_hop:thuy_tinh": {
+      "tieu_de": "Saturn Conjunct Mercury: Deep, Disciplined Thinking",
+      "tom_tat": "Your mind becomes serious, focused, and thorough as you begin a new cycle of ideas and clear out outdated mental habits. Communication carries more weight, favoring careful planning over casual breadth.",
+      "diem_sang": "Strong mental discipline makes this an excellent period to work a single important idea through completely and lay plans with long-term impact.",
+      "nen_de_y": "Narrowed focus can tip into pessimism, overly critical perfectionism that alienates others, or occasional nervous fatigue.",
+      "viec_ung_dung": "Dedicate your focus to one demanding intellectual or planning project, and consciously stay open to fresh alternatives before dismissing them."
+    },
+    "tho_tinh:luc_hop:thuy_tinh": {
+      "tieu_de": "Saturn Sextile Mercury: Structured, Practical Thinking",
+      "tom_tat": "Your thinking settles into stable, disciplined patterns that support thorough concentration, serious study, and detailed long-range planning. You have a clear sense of your intellectual goals and the focus to work steadily toward them.",
+      "diem_sang": "Strong organizational skills and sharp critical faculties make this an ideal window for restructuring, careful business planning, and demanding mental work.",
+      "nen_de_y": "There is a fine line between stable thinking and a rigid rut; overusing your critical eye can turn into nit-picking and close off helpful new viewpoints.",
+      "viec_ung_dung": "Use this focus for detailed planning, organization, and serious study, skip speculative bets, and deliberately welcome diverse perspectives."
+    },
+    "tho_tinh:vuong_goc:thuy_tinh": {
+      "tieu_de": "Testing Ideas Through Honest Dialogue",
+      "tom_tat": "Saturn square Mercury puts your viewpoints, reasoning, and communication habits under a practical stress test. Sharp disagreements with others are not meant to defeat you, but to reveal whether your mental framework is still broad enough for your lived experience.",
+      "diem_sang": "This is a valuable window to examine beliefs that have grown rigid over recent years and rebuild a sharper, more adaptable way of thinking.",
+      "nen_de_y": "Pushback can tempt you into pessimism, withdrawal, or making choices without seeing the whole picture; also mind vocal strain or respiratory fatigue when communication feels tense.",
+      "viec_ung_dung": "Delay non-urgent major decisions and write down the real points of disagreement so you can clarify them constructively instead of shutting down."
+    },
+    "tho_tinh:tam_hop:thuy_tinh": {
+      "tieu_de": "Clear Thinking and Disciplined Execution",
+      "tom_tat": "Saturn trine Mercury brings stability, clarity, and structure to your thinking and communication. It is an ideal window for turning long-standing plans into tangible reality through methodical effort and mental discipline.",
+      "diem_sang": "You can see how intricate details fit into the larger whole, making this a strong period for serious study, organization, and launching structured projects.",
+      "nen_de_y": "Because your outlook feels settled and accurate, there is a subtle risk of mental rigidity or slipping from sharp discernment into nit-picking.",
+      "viec_ung_dung": "Commit to a disciplined study schedule, organize your key systems, or take concrete first steps on a well-planned business or project."
+    },
+    "tho_tinh:doi_xung:thuy_tinh": {
+      "tieu_de": "Sharpening Plans Under External Pushback",
+      "tom_tat": "Saturn opposite Mercury brings your ideas and plans to a decisive reality check against outside resistance. Pushback from others can strain communication, yet it also compels you to clarify your thinking and take concrete steps to back it up.",
+      "diem_sang": "Meeting resistance with calm detachment helps you spot weak points, refine your arguments, and achieve a solid real-world realization of your plans.",
+      "nen_de_y": "Rigidity tends to trigger equally unbending opposition, while dwelling on self-doubt or pessimism drains the energy needed to solve concrete problems.",
+      "viec_ung_dung": "Separate constructive critique from personal ego, tighten the practical details of your proposal, and stay open to reasonable compromises."
+    },
+    "tho_tinh:trung_hop:kim_tinh": {
+      "tieu_de": "Refining Relationships and Financial Structure",
+      "tom_tat": "Saturn conjunct Venus brings a serious period of examination to your close relationships, personal values, and finances. Solid bonds grow more grounded, while connections that have outlived their purpose gently clear away so you can relate more authentically.",
+      "diem_sang": "Stepping back into quiet self-reflection clarifies who you are within relationships and helps you organize your financial life on a realistic, durable footing.",
+      "nen_de_y": "Emotional distance or a leaner lifestyle can feel stark at first; avoid taking on new financial obligations when existing commitments need steady care.",
+      "viec_ung_dung": "Audit your budget conservatively, trim unnecessary indulgences, and have honest conversations about what truly matters in your closest ties."
+    },
+    "tho_tinh:luc_hop:kim_tinh": {
+      "tieu_de": "Practical Partnerships and Exacting Craft",
+      "tom_tat": "Saturn sextile Venus brings grounded stability and practical reciprocity to your relationships and creative work. You are ready to meet others halfway through clear agreements while bringing patience and precision to detailed projects.",
+      "diem_sang": "Business and professional alliances thrive on mutual reliability, and creative or craft work benefits from disciplined technique and useful results.",
+      "nen_de_y": "A serious, pragmatic tone can temporarily mute lighthearted romance, so remember to leave room for warmth alongside practicality.",
+      "viec_ung_dung": "Clarify mutual expectations with partners or collaborators, and dedicate focused time to a creative project that requires exacting skill."
+    },
+    "tho_tinh:vuong_goc:kim_tinh": {
+      "tieu_de": "Balancing Connection With Individuality",
+      "tom_tat": "Saturn square Venus highlights a real tension between your need for closeness and your need for personal freedom and authenticity. Illusions in love or stale habits in creative work surface now so you can realign with what is genuinely true for you.",
+      "diem_sang": "This honest clearing-out reveals which bonds have real resilience and invites you to bring your creative expression back into alignment with your true self.",
+      "nen_de_y": "Loneliness or emotional cooling can tempt you to pull away indirectly or blame outside circumstances rather than naming your own need for space.",
+      "viec_ung_dung": "Reflect honestly on where you feel constrained in love or creative work, and communicate your real needs clearly before making abrupt breaks."
+    },
+    "tho_tinh:tam_hop:kim_tinh": {
+      "tieu_de": "Mature Stability in Love and Collaboration",
+      "tom_tat": "Saturn trine Venus brings rare harmony between your personal needs and the commitments of your relationships. With clear, grounded vision, you can nurture lasting bonds and mutually rewarding agreements in both love and work.",
+      "diem_sang": "Relationships that endured earlier tests now settle into real depth and stability, helping you understand yourself more clearly through honest connection.",
+      "nen_de_y": "If you crave dramatic romance, this steady, practical atmosphere may feel quiet—appreciate the lasting trust being built beneath the surface.",
+      "viec_ung_dung": "Invest in your most trustworthy ties, negotiate fair long-term agreements, or apply disciplined focus to an exacting creative craft."
+    },
+    "tho_tinh:doi_xung:kim_tinh": {
+      "tieu_de": "Redefining Boundaries in Love and Resources",
+      "tom_tat": "Saturn opposite Venus marks a turning point for evaluating long-standing relationships and clarifying the boundary between individuality and togetherness. It also invites a grounded review of your finances and creative direction.",
+      "diem_sang": "Honest reexamination of mutual rights and responsibilities clears unspoken resentment, while simplifying your material habits reveals greater self-sufficiency.",
+      "nen_de_y": "Emotional distance—even beside loved ones—or demanding commitments can feel heavy; avoid walking away from a recurring lesson before understanding your part in it.",
+      "viec_ung_dung": "Clarify personal boundaries and shared duties openly with your partner, and experiment with living more simply to reset your relationship with money."
+    },
+    "tho_tinh:trung_hop:hoa_tinh": {
+      "tieu_de": "Saturn Conjunct Mars: Channeling Drive into Discipline",
+      "tom_tat": "This transit meets your urge to act with tangible limits, which can feel frustrating if you spread yourself too thin. When you narrow your focus and apply steady discipline, it supports remarkable, sustained hard work.",
+      "diem_sang": "You can harness intense focus for demanding, well-defined tasks, turning raw impulse into durable results.",
+      "nen_de_y": "Watch for simmering irritability, ego clashes, or cold resentment, and take sensible care of your physical safety, joints, and bones.",
+      "viec_ung_dung": "Commit to one or two tightly scoped projects instead of grandiose plans, and express frustration openly and constructively rather than letting it fester."
+    },
+    "tho_tinh:luc_hop:hoa_tinh": {
+      "tieu_de": "Saturn Sextile Mars: Steady Craftsmanship and Endurance",
+      "tom_tat": "Controlled, methodical effort pays off well now, allowing you to build projects slowly and thoroughly so they last. A practical attitude toward modest goals helps you accomplish more than flashy, unfocused ambition.",
+      "diem_sang": "Your physical and mental stamina are well disciplined, making it easier to collaborate smoothly and earn lasting respect for your reliability.",
+      "nen_de_y": "Avoid undervaluing quiet, incremental progress simply because it lacks glamour or immediate spectacle.",
+      "viec_ung_dung": "Tackle tasks requiring precision, careful measurement, or sustained follow-through, and lean into structured teamwork where shared standards matter."
+    },
+    "tho_tinh:vuong_goc:hoa_tinh": {
+      "tieu_de": "Saturn Square Mars: Navigating Friction with Restraint",
+      "tom_tat": "This transit can bring sharp ego conflicts and resistance from people whose goals clash with yours. Treat any setbacks as a temporary test of your ambitions rather than a permanent defeat.",
+      "diem_sang": "Pressure clarifies which aims truly deserve your commitment and strengthens your ability to stay composed under opposition.",
+      "nen_de_y": "Avoid letting suppressed frustration spill onto innocent bystanders, skip unnecessary physical risks, and stay attentive to blood pressure, cardiovascular, and joint health.",
+      "viec_ung_dung": "De-escalate power struggles instead of forcing a win, schedule a routine health checkup if overdue, and pace demanding physical work carefully."
+    },
+    "tho_tinh:tam_hop:hoa_tinh": {
+      "tieu_de": "Saturn Trine Mars: Methodical Effort with Broad Vision",
+      "tom_tat": "You can now combine a broad strategic perspective with focused effort on detailed, demanding tasks. Controlled, patient execution earns genuine respect and produces lasting results.",
+      "diem_sang": "Your ability to organize small details into a larger plan makes you remarkably steady, thorough, and effective under pressure.",
+      "nen_de_y": "Progress is quiet rather than glamorous, so avoid measuring this period by instant applause or dramatic breakthroughs.",
+      "viec_ung_dung": "Map out exact plans for complex projects and dedicate focused blocks of time to precision work that you have been waiting to execute properly."
+    },
+    "tho_tinh:doi_xung:hoa_tinh": {
+      "tieu_de": "Saturn Opposition Mars: Finding a Balanced Outlet for Tension",
+      "tom_tat": "Circumstances or authority figures may seem to hem in your actions now, stirring up deep frustration. Rather than lashing out or bottling everything inside, look for a steady, constructive outlet for your energy.",
+      "diem_sang": "This period reveals how past choices shaped your current limits and teaches you to direct intense energy with maturity and self-control.",
+      "nen_de_y": "Avoid impulsive rebellion, silent resentment, or rushed handling of sharp or metal tools, and consider a thorough physical checkup for blood pressure or joint issues.",
+      "viec_ung_dung": "Channel pent-up drive into structured hard work or safe physical exercise, and pause to review long-standing obligations that need renegotiating later."
+    },
+    "tho_tinh:trung_hop:moc_tinh": {
+      "tieu_de": "Saturn Conjunct Jupiter: Disciplined, Sustainable Growth",
+      "tom_tat": "Saturn's demand for structure meets Jupiter's urge to expand, creating either patient, steady growth or noticeable restlessness. The outcome depends on how honestly you balance ambition with practical limits.",
+      "diem_sang": "Discipline curbs waste and overextension, helping you turn broad aspirations into a solid, workable structure.",
+      "nen_de_y": "Watch out for swinging between overcautious pessimism and impatient rebellion against necessary responsibilities.",
+      "viec_ung_dung": "Audit your commitments to decide which areas deserve deeper, focused effort and which restrictive elements should be reshaped or let go."
+    },
+    "tho_tinh:luc_hop:moc_tinh": {
+      "tieu_de": "Saturn Sextile Jupiter: Building a Durable Foundation",
+      "tom_tat": "This transit offers quiet but valuable opportunities for steady, enduring growth if you actively work for them. You can balance big-picture planning with patient attention to detail.",
+      "diem_sang": "Strong organizational judgment supports career progress, goodwill with superiors, and a clearer sense of how healthy limits give your life form.",
+      "nen_de_y": "Because this influence is subtle, it is easy to let it slip by unused and miss the chance to strengthen your footing for future tests.",
+      "viec_ung_dung": "Take initiative on long-range professional, financial, or educational goals that require sustained follow-through."
+    },
+    "tho_tinh:vuong_goc:moc_tinh": {
+      "tieu_de": "Saturn Square Jupiter: Testing What Truly Works",
+      "tom_tat": "Opportunities and room to maneuver may feel tightened now, putting your finances, career, and long-term plans through a practical reality check. Elements that no longer hold up are best trimmed or reshaped deliberately.",
+      "diem_sang": "This stress test helps you clear away unsustainable commitments now so they do not weigh you down in future cycles.",
+      "nen_de_y": "Guard against restless, impulsive exits from jobs, homes, or relationships driven purely by frustration.",
+      "viec_ung_dung": "Calmly review your finances and ongoing projects, release what clearly is not working, and postpone major irreversible leaps until your perspective settles."
+    },
+    "tho_tinh:tam_hop:moc_tinh": {
+      "tieu_de": "Saturn Trine Jupiter: Order, Foresight, and Consolidation",
+      "tom_tat": "This transit brings balance and steady progress, where gains come from sound organization rather than luck. Clear judgment and practical cooperation help you make choices that strengthen your future.",
+      "diem_sang": "Superiors, allies, and older mentors are unusually supportive now because you show grounded realism and genuine give-and-take.",
+      "nen_de_y": "Avoid leaving loose ends or simmering tensions unresolved just because life feels smooth at the moment.",
+      "viec_ung_dung": "Consolidate your finances through savings, thoughtful investments, or long-term planning, and proactively mend any strained relationships."
+    },
+    "tho_tinh:doi_xung:moc_tinh": {
+      "tieu_de": "Saturn Opposition Jupiter: Recalibrating After Expansion",
+      "tom_tat": "Growth slows down now so you can consolidate and readjust after a period of rapid expansion. Though limits can test your patience, this encounter with reality helps put your plans on firmer ground.",
+      "diem_sang": "Constructive pushback highlights weak spots in your planning and steers you back toward a path aligned with what truly matters.",
+      "nen_de_y": "Avoid launching new ventures while resources are stretched, and keep overly rosy expectations grounded in concrete facts.",
+      "viec_ung_dung": "Stabilize existing commitments, strengthen the evidence behind your work proposals, and calmly evaluate whether any relationship feels overly confining."
+    },
+    "tho_tinh:trung_hop:tho_tinh": {
+      "tieu_de": "Saturn Return: A Major Threshold of Maturity",
+      "tom_tat": "Occurring roughly every twenty-nine years, the Saturn return closes a major life chapter and asks whether you are living by your own truth or others' expectations. Pruning what no longer fits clears the way for a more authentic next phase.",
+      "diem_sang": "This landmark cycle deepens self-knowledge and maturity, solidifying paths that genuinely belong to you while opening fresh chapters of purposeful action.",
+      "nen_de_y": "Avoid clinging out of habit to unrewarding roles, jobs, or relationships, as postponing needed changes only makes later transitions harder.",
+      "viec_ung_dung": "Take an honest inventory of your core commitments, voluntarily release what has run its course, and invest your energy in the life you truly want to build."
+    },
+    "tho_tinh:luc_hop:tho_tinh": {
+      "tieu_de": "Saturn Sextile Saturn: Practical Balance and Smooth Collaboration",
+      "tom_tat": "Life settles into a workable equilibrium now, helping you move methodically toward concrete goals. It is also a strong period for complementary teamwork without unnecessary competition.",
+      "diem_sang": "Recent professional growth has integrated into your identity, allowing you to collaborate effectively with both peers and superiors.",
+      "nen_de_y": "If you feel dissatisfied despite outward stability, check whether unconscious defensive habits are quietly steering your choices.",
+      "viec_ung_dung": "Use this steady window to execute practical, step-by-step plans and reinforce the structures that will support you in future cycles."
+    },
+    "tho_tinh:vuong_goc:tho_tinh": {
+      "tieu_de": "Saturn Square Saturn: A Constructive Reality Check",
+      "tom_tat": "Long-term choices—especially those started roughly seven years ago—face a serious evaluation now, which can stir temporary self-doubt. Calmly examining what works and making practical adjustments turns uncertainty into strength.",
+      "diem_sang": "Projects and commitments that pass this test emerge far stronger, paving the way for a more stable and productive phase ahead.",
+      "nen_de_y": "Avoid getting stuck in guilt or visible insecurity, which can invite unnecessary doubt from competitors or superiors.",
+      "viec_ung_dung": "Audit your career direction and key relationships objectively, then take concrete steps to refine or release whatever no longer fits."
+    },
+    "tho_tinh:tam_hop:tho_tinh": {
+      "tieu_de": "Saturn Trine Saturn: Grounded Clarity and Preparation",
+      "tom_tat": "Experience-born self-understanding brings calm control over your work and relationships now. Primarily a phase of preparation, it lets you consolidate past gains and build a reliable base for future goals.",
+      "diem_sang": "Your inner stability earns trust from superiors and fosters steadier, more harmonious personal relationships.",
+      "nen_de_y": "Avoid growing complacent or rigid just because your current outlook works well; keep your mind open to future changes.",
+      "viec_ung_dung": "Consolidate what you have learned, keep refining your skills, and sketch a practical contingency plan while life is running smoothly."
+    },
+    "tho_tinh:doi_xung:tho_tinh": {
+      "tieu_de": "Saturn Opposition Saturn: The Culmination of a Fourteen-Year Cycle",
+      "tom_tat": "This transit marks the high-water mark of the cycle you began roughly fourteen years ago, bringing clear results for what you have built. Well-tended paths reach peak fruitfulness, while misaligned ones signal that it is time to redirect.",
+      "diem_sang": "You gain unmistakable clarity on your real-world impact, either stepping into earned leadership or freeing yourself to pursue a better-fitting path.",
+      "nen_de_y": "If work or relationships hit heavy resistance now, avoid spiraling into self-doubt; treat it as practical evidence that a change of direction is due.",
+      "viec_ung_dung": "Evaluate your career and core commitments honestly—embrace expanded responsibility where you thrive, or invest energy in exploring a new direction where you feel blocked."
+    },
+    "tho_tinh:trung_hop:thien_vuong": {
+      "tieu_de": "Saturn Conjunct Uranus: Structured, Fundamental Change",
+      "tom_tat": "A powerful inner urge for freedom and renewal collides with external duties and routines, building pressure for deep change. You can either break cleanly with stifling patterns or channel this tension into highly structured, ambitious reform.",
+      "diem_sang": "Balancing innovation with discipline enables you to tackle demanding long-range projects, serious study, and meaningful personal reinvention.",
+      "nen_de_y": "Watch for either abrupt, costly walkouts driven by pent-up pressure or prolonged, unacknowledged stress that wears down your mental and physical well-being.",
+      "viec_ung_dung": "Identify the core area of life that genuinely needs fundamental change, weigh the realistic costs of each option, and commit to a deliberate plan of action."
+    },
+    "tho_tinh:luc_hop:thien_vuong": {
+      "tieu_de": "Saturn Sextile Uranus: Grounded Innovation",
+      "tom_tat": "This transit brings a rare balance between tradition and experimentation, allowing you to give concrete form to new experiences. You approach change with patience, giving fresh ideas time to prove their value.",
+      "diem_sang": "Your capacity for mastering demanding new material, teaching practical skills, and collaborating with insightful peers is notably strong right now.",
+      "nen_de_y": "Avoid brushing aside constructive challenges to your status quo just because life feels stable; small adjustments now prevent heavier friction later.",
+      "viec_ung_dung": "Commit to learning a complex new skill or invite a colleague with a different perspective to help refine one of your routine workflows."
+    },
+    "tho_tinh:vuong_goc:thien_vuong": {
+      "tieu_de": "Saturn Square Uranus: Creative Change Under Pressure",
+      "tom_tat": "Tension builds as your need for freedom and fresh experience pushes against structures that have grown too rigid. The core task is to introduce creative change without tearing everything down impulsively.",
+      "diem_sang": "This transit offers a clear invitation to clear out stale routines and reshape commitments so your daily life feels more alive and authentic.",
+      "nen_de_y": "Enduring an overly restrictive situation can strain your nerves, while reacting out of sudden frustration risks abrupt breaks in work or relationships.",
+      "viec_ung_dung": "Identify one rigid routine, role, or agreement that feels stifling and negotiate a concrete, phased adjustment rather than bottling up resentment."
+    },
+    "tho_tinh:tam_hop:thien_vuong": {
+      "tieu_de": "Saturn Trine Uranus: Disciplined Originality",
+      "tom_tat": "This is a period of lively stability where reliable structure supports fresh, stimulating experiences. You can introduce meaningful changes in an orderly, patient way without creating unnecessary disruption.",
+      "diem_sang": "You can present original ideas with calm logic, earning respect from peers and leaders while sustaining focus on long-term learning or reform.",
+      "nen_de_y": "Avoid slipping into a comfortable rut or repeating the same surface-level changes without genuine growth, as stagnation makes later phases harder.",
+      "viec_ung_dung": "Launch a structured long-term skill-building project or pitch a well-reasoned improvement to your team or supervisor."
+    },
+    "tho_tinh:doi_xung:thien_vuong": {
+      "tieu_de": "Saturn Opposition Uranus: Redefining Order and Freedom",
+      "tom_tat": "This transit highlights the tension between expressing your individuality and living within established structures. Without conscious adjustments, rigid routines can feel stifling and trigger sudden friction.",
+      "diem_sang": "With grounded self-trust, you can reshape your work and relationships into a more authentic, invigorating reflection of who you are.",
+      "nen_de_y": "Chronic frustration with controlling people or dull routines can strain your nerves and heart, or tempt you to walk away impulsively.",
+      "viec_ung_dung": "Have a calm, candid conversation to renegotiate boundaries in a stifling role or relationship, and introduce deliberate changes step by step."
+    },
+    "tho_tinh:trung_hop:hai_vuong": {
+      "tieu_de": "Saturn Conjunct Neptune: Grounding Through the Mist",
+      "tom_tat": "This transit blurs the line between concrete reality and inner impressions, which can temporarily stir self-doubt or a gloomy outlook. At the same time, it invites deeper spiritual clarity and detachment from surface concerns.",
+      "diem_sang": "When anchored in self-awareness, you can cultivate quiet resilience, genuine compassion, and the willingness to put meaningful values ahead of ego.",
+      "nen_de_y": "Low moods may make situations look bleaker than the facts warrant; also avoid ignoring subtle physical symptoms and keep up with routine health checks.",
+      "viec_ung_dung": "Fact-check pessimistic assumptions against real evidence before making big plans, and schedule a medical checkup if anything in your body feels off."
+    },
+    "tho_tinh:luc_hop:hai_vuong": {
+      "tieu_de": "Saturn Sextile Neptune: Bringing Ideals Into Focus",
+      "tom_tat": "This transit helps you balance material responsibilities with spiritual values, clarifying how your ideals fit into everyday life. It is a time of sober reflection and meaningful breakthroughs in self-understanding.",
+      "diem_sang": "You can practice realistic self-discipline and contribute steadily to shared causes or communities without needing constant external praise.",
+      "nen_de_y": "Watch out for taking your own devotion or efforts too seriously, as subtle pride disguised as idealism can undermine your clarity later.",
+      "viec_ung_dung": "Join or support a group aligned with your values, and outline concrete daily steps that bring a cherished ideal into practical reality."
+    },
+    "tho_tinh:vuong_goc:hai_vuong": {
+      "tieu_de": "Saturn Square Neptune: Simplifying Through Uncertainty",
+      "tom_tat": "This transit can bring temporary confusion, sagging confidence, and doubts about your goals. Simplifying daily routines and postponing major permanent decisions will help you navigate it steadily.",
+      "diem_sang": "Beneath the surface discomfort, your view of reality is quietly reshaping into a clearer, more constructive perspective for the years ahead.",
+      "nen_de_y": "Pessimistic self-talk can become a self-fulfilling drag on performance; also prioritize physical care and routine checkups, especially over forty.",
+      "viec_ung_dung": "Trim nonessential commitments to prevent overwhelm, hold off on irreversible life choices, and schedule a thorough health checkup."
+    },
+    "tho_tinh:tam_hop:hai_vuong": {
+      "tieu_de": "Saturn Trine Neptune: Practical Wisdom and Serenity",
+      "tom_tat": "You arrive at a clearer, deeper understanding of yourself and the world, harvesting the lessons of earlier doubts. Ideals and everyday reality work together in calm, creative harmony.",
+      "diem_sang": "With ego quieted, you can act altruistically and translate inner practices like meditation, yoga, or study into grounded daily habits.",
+      "nen_de_y": "The mood is naturally quiet and contemplative; stay gently engaged with everyday life so healthy detachment does not turn into distance.",
+      "viec_ung_dung": "Establish a consistent reflective or mindfulness practice and channel your recent insights into a tangible, service-oriented project."
+    },
+    "tho_tinh:doi_xung:hai_vuong": {
+      "tieu_de": "Saturn Opposition Neptune: Staying Grounded as Beliefs Shift",
+      "tom_tat": "Inner conflict and harsh self-criticism can surface as unrealistic ideals collide with everyday limits. Simplifying your obligations and focusing on concrete, practical tasks will help restore equilibrium.",
+      "diem_sang": "As outdated assumptions gently dissolve, space opens for a more authentic, grounded worldview that you will put to strong use in the coming years.",
+      "nen_de_y": "Avoid judging yourself against impossible standards, and hold off on diving into abstract or esoteric pursuits for the first time while clarity is low.",
+      "viec_ung_dung": "Step back from unnecessary demands, take quiet restorative breaks, and anchor each day in simple, tangible tasks until your balance returns."
+    },
+    "tho_tinh:trung_hop:diem_vuong": {
+      "tieu_de": "Saturn Conjunct Pluto: Focused Resources and Deep Rebuilding",
+      "tom_tat": "Tighter resources or external limits ask you to concentrate your energy on what matters most. Outworn structures naturally close so a stronger, more evolved foundation can take shape.",
+      "diem_sang": "By channeling deep inner drive into disciplined new structures, you lay groundwork that can yield lasting growth over the next decade and beyond.",
+      "nen_de_y": "Avoid spreading yourself too thin or bottling up frustration; repressed pressure is far harder to manage than deliberate, structured reform.",
+      "viec_ung_dung": "Audit your finances and commitments, trim nonessential projects, and direct your focused effort toward rebuilding one core pillar of your life."
+    },
+    "tho_tinh:luc_hop:diem_vuong": {
+      "tieu_de": "Saturn Sextile Pluto: Quiet Strength and Sharp Focus",
+      "tom_tat": "Inner resilience and disciplined concentration allow you to handle demanding tests with poise. By narrowing your focus to the right targets, you can achieve standout, lasting results.",
+      "diem_sang": "You know your true limits and can push productively without burning out, earning genuine respect and potential advancement in your work.",
+      "nen_de_y": "Even with high stamina, remember to pace yourself so intense dedication stays sustainable over the long haul.",
+      "viec_ung_dung": "Pick one high-impact professional or personal goal and commit your focused, distraction-free effort to seeing it through."
+    },
+    "tho_tinh:vuong_goc:diem_vuong": {
+      "tieu_de": "Saturn Square Pluto: Pruning Deadwood for Resilience",
+      "tom_tat": "External obstacles, tighter finances, or workplace resistance can make progress feel uphill. Responding with calm detachment and voluntary simplification works far better than forceful struggle.",
+      "diem_sang": "Clearing out exhausted structures and learning to operate leanly will leave you noticeably tougher, clearer, and more self-reliant.",
+      "nen_de_y": "Fighting head-on against immovable resistance can escalate conflict needlessly; keep your temper steady and prioritize personal safety.",
+      "viec_ung_dung": "Reorganize your budget to live comfortably with less, and voluntarily retire one outdated commitment or project that drains your energy."
+    },
+    "tho_tinh:tam_hop:diem_vuong": {
+      "tieu_de": "Saturn Trine Pluto: Deep Insight Into Effective Action",
+      "tom_tat": "You can look deeply into yourself, tap into steady creative power, and apply it productively in daily life. Controlled, sustained effort helps you advance without stirring unnecessary opposition.",
+      "diem_sang": "Colleagues respect your seriousness and gladly collaborate, while psychological or regenerative practices like therapy, yoga, or meditation yield deep benefits.",
+      "nen_de_y": "Because the shift works subtly on a psychological level rather than through dramatic events, take active initiative so this valuable window does not slip by.",
+      "viec_ung_dung": "Invest in a grounded self-awareness practice such as therapy or meditation, and step up to lead a meaningful project where steady execution counts."
+    },
+    "tho_tinh:doi_xung:diem_vuong": {
+      "tieu_de": "Saturn Opposition Pluto: Peak Effort and Strategic Balance",
+      "tom_tat": "Long-term efforts begun years ago reach a visible turning point, revealing both where you have built real influence and where limits exist. Protecting your health, conciliating rivals, and cutting losses wisely are essential.",
+      "diem_sang": "Your sustained focus can culminate in genuine personal and professional authority, showing the tangible payoff of years of discipline.",
+      "nen_de_y": "Heavy responsibilities can strain your physical vitality through overwork, and stubbornly fighting losing battles drains energy from your real strengths.",
+      "viec_ung_dung": "Guard your stamina carefully, seek win-win ground with critics or competitors, and let go of any venture that clearly no longer works."
+    },
+    "tho_tinh:trung_hop:mc": {
+      "tieu_de": "Saturn Conjunct Midheaven: Stepping Into Peak Responsibility",
+      "tom_tat": "Years of steady preparation reach a major milestone, bringing visible recognition and expanded leadership. The rewards are highest where your foundations are solid and your integrity is intact.",
+      "diem_sang": "Carefully built skills and commitments enter a highly productive phase, opening doors to lasting achievement and trusted authority.",
+      "nen_de_y": "Shying away from new duties or relying on shortcuts can undermine hard-earned credibility and stall momentum over the coming years.",
+      "viec_ung_dung": "Audit your professional standards, accept the leadership role emerging before you, and stay persistent as you adjust to the heavier pace."
+    },
+    "tho_tinh:luc_hop:mc": {
+      "tieu_de": "Saturn Sextile Midheaven: Building Solid Standing",
+      "tom_tat": "This is a constructive period for strengthening your reputation and advancing professionally, often with support from mentors or superiors. Clear, self-chosen goals will help you make the most of it.",
+      "diem_sang": "You work with steady focus and independence, turning consistent effort into tangible accomplishments that others readily recognize.",
+      "nen_de_y": "Watch out for setting goals purely to satisfy early conditioning or others' expectations rather than what genuinely fits you.",
+      "viec_ung_dung": "Clarify one realistic career milestone that truly matters to you and pursue it with a consistent, self-directed work routine."
+    },
+    "tho_tinh:vuong_goc:mc": {
+      "tieu_de": "Saturn Square Midheaven: Rebalancing Ambition and Connection",
+      "tom_tat": "Important choices arise around your career direction and the balance between personal ambition and close relationships. Friction now gives you a timely chance to verify whether your path truly fits.",
+      "diem_sang": "Testing your goals against real-world feedback helps you either commit with renewed conviction or pivot before becoming overinvested in the wrong track.",
+      "nen_de_y": "Overfocusing on solo goals can spark feelings of isolation from loved ones, while tangled personal dynamics may pull against valid ambitions.",
+      "viec_ung_dung": "Review how your time is split between work and supportive relationships, and make honest course corrections if your heart is no longer in your current path."
+    },
+    "tho_tinh:tam_hop:mc": {
+      "tieu_de": "Saturn Trine Midheaven: Self-Reliance and Honest Foundations",
+      "tom_tat": "Self-assurance and clarity guide you now as you rely primarily on your own discipline to build lasting work habits. It is also an ideal time to make thoughtful updates to outdated attitudes.",
+      "diem_sang": "Strong self-reliance and deeper self-knowledge help you establish dependable routines that set up future success.",
+      "nen_de_y": "Resist becoming overly conservative or living by borrowed beliefs you feel you ought to hold rather than ones you genuinely own.",
+      "viec_ung_dung": "Solidify a disciplined daily workflow you own fully, and intentionally test one fresh approach while questioning any inherited assumptions that feel uneasy."
+    },
+    "tho_tinh:doi_xung:mc": {
+      "tieu_de": "Saturn Opposition Midheaven: Laying Roots for a New Ascent",
+      "tom_tat": "A quiet, demanding low point is drawing to a close, marking the subtle start of a long upward cycle. Strengthening your home and personal life now builds the foundation for everything that follows.",
+      "diem_sang": "You are beginning a gradual climb toward future milestones, with fresh opportunities to form relationships that fit your evolving lifestyle.",
+      "nen_de_y": "Do not neglect domestic and personal responsibilities in a rush to get ahead professionally, and stay patient even if early progress feels subtle.",
+      "viec_ung_dung": "Invest time in stabilizing your home environment and family ties, treating personal security as the true launchpad for your next chapter."
+    },
+    "tho_tinh:trung_hop:asc": {
+      "tieu_de": "Saturn Conjunct Ascendant: Simplifying to Finish Strong",
+      "tom_tat": "Rising responsibilities prompt you to trim away nonessentials and finish long-standing tasks. Your life grows both more serious and simpler as you prepare for a quiet new phase of growth.",
+      "diem_sang": "This is a highly productive stretch for closing old loops, leaning on solid relationships, and gaining wisdom from older, experienced mentors.",
+      "nen_de_y": "Avoid launching brand-new major ventures before resources are ready, and guard against building emotional walls that isolate you from people who care.",
+      "viec_ung_dung": "List unfinished obligations and complete them systematically, simplify your commitments, and make intentional time for the people who truly belong in your life."
+    },
+    "tho_tinh:luc_hop:asc": {
+      "tieu_de": "Saturn Sextile Ascendant: Conscious Discipline and Clear Ties",
+      "tom_tat": "Your communication channels and multi-year goals stabilize, setting patterns that will shape your relationships ahead. Distinguishing mindful discipline from mindless habit is your key advantage now.",
+      "diem_sang": "Serious focus, thoughtful organization, and candid conversations with respected mentors help you refine both your self-understanding and your plans.",
+      "nen_de_y": "Avoid giving undue weight to everyone's opinions at the expense of your own judgment; be selective about whose feedback you internalize.",
+      "viec_ung_dung": "Seek perspective from one trusted older mentor, and review your daily routines to ensure they reflect deliberate discipline rather than automatic habit."
+    },
+    "tho_tinh:vuong_goc:asc": {
+      "tieu_de": "Saturn Square Ascendant: Clarifying Key Relationships",
+      "tom_tat": "Demands in work and personal life test your relationships, clarifying which bonds truly support your path. Facing these priorities consciously helps you avoid unnecessary isolation.",
+      "diem_sang": "When you know where you are headed, letting go of misaligned connections gradually replaces regret with a fresh sense of freedom and focus.",
+      "nen_de_y": "Notice if you are unconsciously putting up walls out of busyness or self-doubt, which can leave you feeling cut off even from loved ones.",
+      "viec_ung_dung": "Reach out honestly to repair distance with people you value, and set clear, respectful boundaries where a relationship genuinely pulls against your growth."
+    },
+    "tho_tinh:tam_hop:asc": {
+      "tieu_de": "Saturn Trine Ascendant: Steady Presence and Quiet Maturity",
+      "tom_tat": "You reach a reliable equilibrium where your actions feel consistent, mature, and well-ordered. This is a strong period for gaining professional experience, practicing self-sufficiency, and learning from seasoned mentors.",
+      "diem_sang": "Fairness, dependability, and disciplined ambition build lasting credibility, and an influential teacher or mentor may enter your life now.",
+      "nen_de_y": "Preference for predictability can make you slightly rigid with new problems or overly cautious about welcoming helpful new people.",
+      "viec_ung_dung": "Stay consistent with your professional goals, remain open to learning from unexpected mentors, and consciously try one fresh approach where old habits feel stiff."
+    },
+    "tho_tinh:doi_xung:asc": {
+      "tieu_de": "Saturn Opposition Ascendant: Partnership Tests and Rising Momentum",
+      "tom_tat": "Close one-to-one partnerships demand serious attention at the same time your quiet, years-long efforts begin to pay off publicly. Staying honest, fair, and grounded prepares you for the upward climb ahead.",
+      "diem_sang": "Work you have steadily built behind the scenes starts bearing visible fruit and recognition, launching a promising new ascent toward your goals.",
+      "nen_de_y": "Address simmering strains in marriage, partnerships, or competitive rivalries promptly, and never take ethical shortcuts that could undermine future success.",
+      "viec_ung_dung": "Have a constructive conversation to resolve tension in a key partnership, seek to understand any opponent's real motive, and uphold your core principles as you advance."
+    }
+  }
+}

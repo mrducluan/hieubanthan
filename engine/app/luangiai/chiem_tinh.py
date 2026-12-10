@@ -22,7 +22,7 @@ from app.calc import (
     chiem_tinh_transit as ctt,
     tuvi_an_sao as az,
 )
-from app.kb import nap, ten as _tn
+from app.kb import chiem_tinh_transit_db as _tdb, nap, ten as _tn
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
 
@@ -41,6 +41,68 @@ def _kb_gc() -> dict:
 
 def _kb_vh() -> dict:
     return nap.doc("chiem_tinh_van_han_kb.json")
+
+
+def _kb_transit() -> dict:
+    return nap.doc("chiem_tinh_transit_kb.json")
+
+
+def doc_transit_chi_tiet(khoa: str) -> dict | None:
+    """Tra bài đọc sâu 2 tầng cho 1 khóa Transit (`<ht>:tong_quan`, `<ht>:nha:<1..12>`, `<ht>:<goc>:<natal>`).
+
+    Ưu tiên Tầng 2 (Supabase private table `chiem_tinh_transit_doc_sau`); khi chưa nối DB hoặc chưa seed thì
+    fallback mượt về Tầng 1 JSON (`chiem_tinh_transit_kb.json` + EN overlay).
+    """
+    kb_tr = _kb_transit()
+    phan = khoa.split(":")
+    muc_t1: dict | None = None
+    if len(phan) == 2 and phan[1] == "tong_quan":
+        muc_t1 = kb_tr.get("tong_quan", {}).get(phan[0])
+    elif len(phan) == 3 and phan[1] == "nha":
+        muc_t1 = kb_tr.get("nha", {}).get(f"{phan[0]}:{phan[2]}")
+    elif len(phan) == 3:
+        muc_t1 = kb_tr.get("goc_chieu", {}).get(khoa)
+
+    hang_db = _tdb.doc_tu_db(khoa)
+    if hang_db is None and muc_t1 is None:
+        return None
+
+    vi = ngon_ngu.la_viet()
+    if hang_db is not None:
+        tieu_de = hang_db["tieu_de_vi"] if vi else hang_db["tieu_de_en"]
+        noi_dung = hang_db["noi_dung_vi"] if vi else hang_db["noi_dung_en"]
+        kq: dict = {
+            "khoa": khoa,
+            "tang": "db_doc_sau",
+            "tieu_de": tieu_de,
+            "noi_dung": noi_dung,
+            "nguon": hang_db.get("nguon") or kb_tr.get("source_id"),
+            "trang_pdf": hang_db.get("trang_pdf"),
+        }
+        if muc_t1:
+            kq.update({
+                "tom_tat": muc_t1.get("tom_tat"),
+                "diem_sang": muc_t1.get("diem_sang"),
+                "nen_de_y": muc_t1.get("nen_de_y"),
+                "viec_ung_dung": muc_t1.get("viec_ung_dung"),
+            })
+        return kq
+
+    assert muc_t1 is not None
+    return {
+        "khoa": khoa,
+        "tang": "kb_tom_tat",
+        "tieu_de": muc_t1.get("tieu_de", khoa),
+        "noi_dung": "\n\n".join(
+            p for p in (muc_t1.get("tom_tat"), muc_t1.get("diem_sang"), muc_t1.get("nen_de_y")) if p
+        ),
+        "tom_tat": muc_t1.get("tom_tat"),
+        "diem_sang": muc_t1.get("diem_sang"),
+        "nen_de_y": muc_t1.get("nen_de_y"),
+        "viec_ung_dung": muc_t1.get("viec_ung_dung"),
+        "nguon": kb_tr.get("source_id"),
+        "trang_pdf": None,
+    }
 
 
 def _kb_hd() -> dict:
@@ -335,6 +397,61 @@ def doc_ban_do_chiem_tinh(
         for m in transit.get("moc_chu_ky_doi", [])
     ]
 
+    kb_tr = _kb_transit()
+    kb_tr_goc = kb_tr.get("goc_chieu", {})
+    kb_tr_nha = kb_tr.get("nha", {})
+
+    def _dinh_dang_transit(t: dict) -> dict:
+        khoa = f"{t['transit']}:{t['loai']}:{t['natal']}"
+        kb_muc = kb_tr_goc.get(khoa)
+        lg = kb_gc["loai_goc"][t["loai"]]
+        out = {
+            **t,
+            "ten_transit": _ten_diem(t["transit"], kb_ht),
+            "ten_natal": _ten_diem(t["natal"], kb_ht),
+            "ten_loai": lg["ten"],
+            "tinh_chat": lg["tinh_chat"],
+            "cach_doc": kb_muc["tom_tat"] if kb_muc else lg["cach_doc"],
+            "khoa_doc_sau": khoa,
+            "co_kb_rieng": bool(kb_muc),
+        }
+        if kb_muc:
+            out["tieu_de"] = kb_muc["tieu_de"]
+            out["diem_sang"] = kb_muc["diem_sang"]
+            out["nen_de_y"] = kb_muc["nen_de_y"]
+            out["viec_ung_dung"] = kb_muc["viec_ung_dung"]
+        return out
+
+    ds_transit_nen = [_dinh_dang_transit(t) for t in transit.get("goc_chieu_transit_nen", [])]
+    ds_transit_ngan = [_dinh_dang_transit(t) for t in transit.get("goc_chieu_transit_nhip_ngan", [])]
+    ds_transit_ui = [_dinh_dang_transit(t) for t in transit["goc_chieu_transit"][:12]]
+
+    ds_transit_nha = []
+    for tn in transit.get("transit_qua_nha", []):
+        ma_ht = tn["hanh_tinh"]
+        nha_so = tn["nha"]
+        khoa_nha = f"{ma_ht}:nha:{nha_so}"
+        kb_m = kb_tr_nha.get(f"{ma_ht}:{nha_so}")
+        ht_meta = kb_ht["hanh_tinh"][ma_ht]
+        c_meta = kb_ht["cung_hoang_dao"][tn["cung"]]
+        item = {
+            **tn,
+            "ten_hanh_tinh": ht_meta["ten"],
+            "ky_hieu": ht_meta["ky_hieu"],
+            "cung_ten": c_meta["ten"],
+            "cung_ky_hieu": c_meta["ky_hieu"],
+            "ten_nha": kb_nha["nha"][str(nha_so)]["ten"],
+            "khoa_doc_sau": khoa_nha,
+            "co_kb_rieng": bool(kb_m),
+        }
+        if kb_m:
+            item["tieu_de"] = kb_m["tieu_de"]
+            item["tom_tat"] = kb_m["tom_tat"]
+            item["diem_sang"] = kb_m["diem_sang"]
+            item["nen_de_y"] = kb_m["nen_de_y"]
+            item["viec_ung_dung"] = kb_m["viec_ung_dung"]
+        ds_transit_nha.append(item)
+
     sr_gd = transit["saturn_return"]["giai_doan"]
     sr_kb = kb_vh["saturn_return"][sr_gd]
     jr_dang = transit["jupiter_return"]["dang_trong_chu_ky"]
@@ -355,17 +472,10 @@ def doc_ban_do_chiem_tinh(
             **transit["solar_return"],
             "giai_thich": kb_vh["solar_return"]["giai_thich"],
         },
-        "transit_noi_bat": [
-            {
-                **t,
-                "ten_transit": _ten_diem(t["transit"], kb_ht),
-                "ten_natal": _ten_diem(t["natal"], kb_ht),
-                "ten_loai": kb_gc["loai_goc"][t["loai"]]["ten"],
-                "tinh_chat": kb_gc["loai_goc"][t["loai"]]["tinh_chat"],
-                "cach_doc": kb_gc["loai_goc"][t["loai"]]["cach_doc"],
-            }
-            for t in transit["goc_chieu_transit"][:12]
-        ],
+        "transit_noi_bat": ds_transit_ui,
+        "transit_nen": ds_transit_nen,
+        "transit_nhip_ngan": ds_transit_ngan,
+        "transit_qua_nha": ds_transit_nha,
         "hanh_tinh_transit": ds_ht_transit,
         "moc_chu_ky_doi": moc_doi,
     }

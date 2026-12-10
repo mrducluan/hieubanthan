@@ -22,6 +22,7 @@ import {
   type MocChuKyDoi,
   type OHanhTinhMaTran,
 } from "./HeTrucQuanChiemTinh";
+import { KhoiTransitChiTiet, type MucTransitGoc, type MucTransitNha } from "./KhoiTransitChiTiet";
 
 interface HanhTinhChiTiet extends HanhTinhBieuDo {
   cung_ma: string;
@@ -68,16 +69,10 @@ interface KetQuaBanDo {
       tiep_theo?: { nam: number; thoi_diem_utc: string; nha_mat_troi_solar_return?: number | null } | null;
       giai_thich: string;
     };
-    transit_noi_bat: {
-      transit: string;
-      natal: string;
-      ten_transit: string;
-      ten_natal: string;
-      ten_loai: string;
-      sai_so: number;
-      tinh_chat?: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
-      cach_doc: string;
-    }[];
+    transit_noi_bat: MucTransitGoc[];
+    transit_nen?: MucTransitGoc[];
+    transit_nhip_ngan?: MucTransitGoc[];
+    transit_qua_nha?: MucTransitNha[];
     hanh_tinh_transit?: HanhTinhBieuDo[];
     moc_chu_ky_doi?: MocChuKyDoi[];
   };
@@ -729,18 +724,16 @@ export function KhungChiemTinh() {
               </div>
               <div className="space-y-2 text-xs">
                 <p className="font-semibold uppercase tracking-wider text-jade">
-                  {en ? "Active Outer-Planet Transits" : "Bầu trời ngày xem đang chạm vào đâu"}
+                  {en ? "Active Transits & House Passages" : "Bầu trời ngày xem đang chạm vào đâu"}
                 </p>
                 <p className="text-fg-muted">{kq.van_han.jupiter_return.dien_giai}</p>
-                <ul className="space-y-2 pt-1">
-                  {kq.van_han.transit_noi_bat.slice(0, 4).map((t, idx) => (
-                    <li key={idx} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
-                      <span className="font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</span>{" "}
-                      <span className="text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
-                      <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
-                    </li>
-                  ))}
-                </ul>
+                <KhoiTransitChiTiet
+                  transitNen={kq.van_han.transit_nen}
+                  transitNhipNgan={kq.van_han.transit_nhip_ngan}
+                  transitQuaNha={kq.van_han.transit_qua_nha}
+                  transitFallback={kq.van_han.transit_noi_bat}
+                  en={en}
+                />
               </div>
             </div>
           )}
