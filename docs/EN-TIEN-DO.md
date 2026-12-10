@@ -471,6 +471,8 @@ Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn
   Đo lần đầu ra 2 lệch thật: `/lich-am` thiếu ảnh tóm tắt ở bản Anh (đã sửa — thêm `AnhTomTat`) và thanh đường dẫn hiển thị chỉ có ở bản Anh
   (`/lich-am`, `/xem-ngay-tot`; ghi sổ — đưa vào bản Việt = đổi HTML bản Việt, để PR riêng).
 
+**EN-VI-4 — Phong thuỷ đợt 1: câu sách xưa của 61/81 cặp sao Huyền Không (2026-12-10).** Bản phủ `en/phongthuy_huyen_khong.json` thêm `to_hop_81.<cặp>.sach` (y / ham_y / viec; `am` = null — bản Anh không in phiên âm Hán Việt, câu Hán giữ từ bản gốc). Nợ `phongthuy_huyen_khong` 234 → 26, sổ tổng 2.163 → 1.955. Còn lại của Phong thuỷ: Tam Yếu 733, `phongthuy_kb` 182, `tham_thi_trach_van` 8, cộng `phongthuy_cung_menh` / `phongthuy_sach_ghi` chưa có bản Anh.
+
 ## 3h. Chính sách chặn có ích + "nên chú ý" (CY-2, 2026-11-14, vi + en)
 
 - Đối tác / nhân viên có trung thực không: trả lời phía người hỏi ở mọi mảng (cả bản Anh); vẫn chặn chọn / xếp hạng / sa thải theo lá số.
