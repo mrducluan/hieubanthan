@@ -1,5 +1,5 @@
 "use client";
-// CT-DB — "Báo cáo chiêm tinh" dưới bản đồ sao: lịch nhịp 12 tháng × 5 mảng đời sống, chuỗi chủ tinh từng mảng, dòng
+// CT-DB — "Báo cáo chiêm tinh" dưới bản đồ sao: lịch nhịp 12 tháng × các mảng đời sống, chuỗi chủ tinh từng mảng, dòng
 // thời gian các mốc hành tinh chậm chạm điểm gốc, vòng năm hạn (profection), Điểm Phúc, phân bố 12 nhà + cân bằng góc chiếu.
 // Chỉ VẼ số và lời engine trả (`/api/chiem-tinh/du-bao`) — web không tính nhịp, nhà, hay mốc nào. Màu không đỏ:
 // "Mở rộng" ngọc, "Sắp xếp lại" hổ phách (cần lưu ý, VH-1). Chuyển động tắt khi máy bật giảm chuyển động.
@@ -12,10 +12,14 @@ import { cn } from "@/lib/utils";
 import { kyChu } from "./KyHieuCung";
 import { MAU_GOC } from "./BanDoSaoSvg";
 
-type Nhip = "mo_rong" | "sap_xep" | "hai_mat" | "binh";
+type Nhip = "mo_rong" | "sap_xep" | "hai_mat" | "tieu_diem" | "binh";
 type TinhChat = "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
 interface ViTriCham { cung_ten: string; do_cung: number; nha: number | null; nghich_hanh: boolean; y?: string | null }
-interface Thang { thang: string; moc_tinh: ViTriCham; tho_tinh: ViTriCham; nhip: Record<string, Nhip>; ly_do: Record<string, string[]> }
+/** CT-NT: một tín hiệu riêng của tháng — engine soạn đủ Điểm tốt · Cần lưu ý · Việc nên làm, web chỉ vẽ. */
+interface TinHieu { ma: string; loai: "mo" | "siet" | "tieu_diem"; nhan: string; mo_dau: string; tot: string | null; luu_y: string | null; viec: string | null }
+/** CT-NT: Mộc tinh / Thổ tinh nằm lâu trong một nhà của mảng — nền của cả giai đoạn, không phải nhịp tháng. */
+interface Nen { hanh_tinh: string; ky_hieu: string; nha: number; loai: "mo" | "siet"; tu_thang: string; den_thang: string; ca_giai_doan: boolean; tieu_de: string; khoang: string; y: string }
+interface Thang { thang: string; moc_tinh: ViTriCham; tho_tinh: ViTriCham; nhip: Record<string, Nhip>; ly_do: Record<string, string[]>; tin_hieu?: Record<string, TinHieu[]> }
 interface Cham {
   transit: string; natal: string; loai: string; ngay: string[]; thang: string[]; tinh_chat: TinhChat;
   ten_transit: string; ky_transit: string; ten_natal: string; ky_natal: string; ten_loai: string; chu_de: string[]; y_diem: string; loi: string;
@@ -25,13 +29,14 @@ interface ChuDe {
   goc: { nha: number; ten_nha: string; cung_ten: string; chu_tinh_ten: string; chu_tinh_ky: string; chu_tinh_cung_ten: string; chu_tinh_nha: number | null; loi: string }[];
   trong_nha: { nha: number; hanh_tinh: { ma: string; ten: string; ky_hieu: string }[]; loi: string }[];
   sao: { ma: string; ten: string; ky_hieu: string; cung_ten: string; nha: number | null; loi: string }[];
-  thang_mo_rong: string[]; thang_sap_xep: string[]; viec: string[]; ranh_gioi: string; can_gio: string | null;
+  thang_mo_rong: string[]; thang_sap_xep: string[]; viec: string[]; ranh_gioi: string; can_gio: string | null; nen?: Nen[];
 }
 export interface KetQuaDuBao {
   chuyen_huong_tuoi?: { thong_bao: string };
   ngay_xem: string;
   co_gio_sinh: boolean;
-  nhip: Record<Nhip, { ten: string; y: string }>;
+  nhip: Partial<Record<Nhip, { ten: string; y: string }>>;
+  nhan?: { nhan_tot: string; nhan_luu_y: string; nhan_viec: string; nen_giai_thich: string };
   tong_quan: {
     ban_cau: null | { tren: number; duoi: number; dong: number; tay: number; theo_nha: { so: number; ten_nha: string; hanh_tinh: { ma: string; ky_hieu: string; ten: string }[] }[]; loi: string[] };
     goc_chieu: { thuan_nhip: number; co_xat_truong_thanh: number; hoi_tu: number; loi: string };
@@ -46,9 +51,13 @@ const MAU_NHIP: Record<Nhip, string> = {
   mo_rong: "rgb(var(--jade) / 0.75)",
   sap_xep: "rgb(var(--chuy) / 0.75)",
   hai_mat: "linear-gradient(135deg, rgb(var(--jade) / 0.75) 0 50%, rgb(var(--chuy) / 0.75) 50% 100%)",
+  tieu_diem: "rgb(var(--gold) / 0.5)",
   binh: "rgb(var(--surface-2))",
 };
-const ICON_CHU_DE: Record<string, string> = { tien_bac: "₫", cong_viec: "♑︎", tinh_cam: "♀︎", gia_dinh: "☽︎", hoc_xa: "☿︎" };
+const CHU_NHIP: Record<Nhip, string> = {
+  mo_rong: "text-jade", sap_xep: "text-[rgb(var(--chuy-chu))]", hai_mat: "text-[rgb(var(--chuy-chu))]", tieu_diem: "text-gold", binh: "text-fg-muted",
+};
+const ICON_CHU_DE: Record<string, string> = { tien_bac: "₫", cong_viec: "♑︎", tinh_cam: "♀︎", gia_dinh: "☽︎", hoc_xa: "☿︎", suc_khoe: "☉︎" };
 
 function nhanThang(t: string, en: boolean): string {
   const [y, m] = t.split("-");
@@ -85,7 +94,7 @@ function TieuDe({ nho, lon, icon }: { nho: string; lon: string; icon?: React.Rea
   );
 }
 
-/** 1 — Lịch nhịp 12 tháng × 5 mảng (bản đồ nhiệt), bấm ô để xem vì sao. */
+/** 1 — Lịch nhịp 12 tháng × các mảng (bản đồ nhiệt; CT-NT: nền cả giai đoạn tách khỏi nhịp tháng), bấm ô để xem vì sao. */
 function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolean }) {
   const thang = kq.nam_toi.thang;
   const [chon, setChon] = useState<{ cd: string; i: number } | null>(() => {
@@ -96,9 +105,19 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
   const t = chon ? thang[chon.i] : null;
   const cd = chon ? kq.chu_de.find((c) => c.ma === chon.cd) : null;
   const chamThang = t && cd ? kq.nam_toi.cham.filter((c) => c.thang.includes(t.thang) && c.chu_de.includes(cd.ma)) : [];
+  const tinHieu = t && cd ? t.tin_hieu?.[cd.ma] : undefined;
+  const nenO = (c: ChuDe, th: string) => (c.nen ?? []).filter((n) => n.tu_thang <= th && th <= n.den_thang);
+  // Một dải nền có thể thuộc hai mảng (vd nhà 6: công việc + sức khoẻ) → gộp một dòng, kể tên các mảng.
+  const nenGop = new Map<string, { n: Nen; mang: string[] }>();
+  for (const c of kq.chu_de) for (const n of c.nen ?? []) {
+    const k = `${n.hanh_tinh}.${n.nha}.${n.tu_thang}`;
+    const o = nenGop.get(k) ?? { n, mang: [] };
+    o.mang.push(c.ten);
+    nenGop.set(k, o);
+  }
   return (
     <Khoi tinh={tinh} id="ct-lich-nhip">
-      <TieuDe icon={<CalendarRange className="size-3.5" aria-hidden />} nho={en ? "Next 12 months" : "12 tháng tới"} lon={en ? "Monthly rhythm across five life areas" : "Nhịp từng tháng ở năm mảng đời sống"} />
+      <TieuDe icon={<CalendarRange className="size-3.5" aria-hidden />} nho={en ? "Next 12 months" : "12 tháng tới"} lon={en ? "Monthly rhythm across your life areas" : "Nhịp từng tháng ở các mảng đời sống"} />
       <div className="-mx-1 overflow-x-auto px-1 pb-1" data-testid="ct-lich-nhip">
         <table className="w-full min-w-[640px] border-separate border-spacing-1 text-xs">
           <thead>
@@ -135,16 +154,21 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
                     <td key={x.thang} className="p-0">
                       <motion.button
                         type="button"
-                        aria-label={`${c.ten} · ${nhanThang(x.thang, en)}: ${kq.nhip[n].ten}`}
+                        aria-label={`${c.ten} · ${nhanThang(x.thang, en)}: ${kq.nhip[n]?.ten ?? ""}`}
                         aria-pressed={dangChon}
                         onClick={() => { setChon({ cd: c.ma, i }); ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "du_bao_o", muc: `${c.ma}.${n}` }); }}
-                        className={cn("block h-8 w-full rounded-md border transition-shadow", dangChon ? "border-fg shadow-[0_0_0_2px_rgb(var(--gold)/0.6)]" : "border-line/60 hover:border-fg-muted")}
+                        className={cn("relative block h-8 w-full overflow-hidden rounded-md border transition-shadow", dangChon ? "border-fg shadow-[0_0_0_2px_rgb(var(--gold)/0.6)]" : "border-line/60 hover:border-fg-muted")}
                         style={{ background: MAU_NHIP[n] }}
                         initial={tinh ? false : { opacity: 0, scale: 0.6 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.3, delay: tinh ? 0 : r * 0.06 + i * 0.025 }}
-                      />
+                      >
+                        {nenO(c, x.thang).map((nn) => (
+                          <span key={nn.hanh_tinh} aria-hidden data-testid="ct-o-nen" className="absolute inset-x-0 bottom-0 block h-[3px]"
+                            style={{ background: nn.loai === "mo" ? "rgb(var(--jade))" : "rgb(var(--chuy))", opacity: 0.9 }} />
+                        ))}
+                      </motion.button>
                     </td>
                   );
                 })}
@@ -181,32 +205,74 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
         </table>
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-fg-muted">
-        {(Object.keys(MAU_NHIP) as Nhip[]).map((n) => (
+        {(Object.keys(MAU_NHIP) as Nhip[]).filter((n) => kq.nhip[n]).map((n) => (
           <span key={n} className="inline-flex items-center gap-1.5">
             <span aria-hidden className="inline-block size-3 rounded-sm border border-line/60" style={{ background: MAU_NHIP[n] }} />
-            {kq.nhip[n].ten}
+            {kq.nhip[n]!.ten}
           </span>
         ))}
+        {nenGop.size > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="inline-block h-[3px] w-3 rounded-sm bg-[rgb(var(--chuy))]" />
+            {en ? "Line under a cell = long backdrop" : "Vạch dưới ô = nền cả giai đoạn"}
+          </span>
+        )}
         <span>{en ? "Numbers = natal house the planet passes" : "Số = nhà gốc hành tinh đang đi qua"}</span>
       </div>
+      {nenGop.size > 0 && (
+        <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-nen">
+          <p className="font-semibold text-fg">{en ? "Backdrop of the period" : "Nền của cả giai đoạn"}</p>
+          {kq.nhan?.nen_giai_thich && <p className="mt-1 text-xs text-fg-muted">{kq.nhan.nen_giai_thich}</p>}
+          <ul className="mt-2 space-y-2">
+            {[...nenGop.values()].map(({ n, mang }) => (
+              <li key={`${n.hanh_tinh}${n.nha}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
+                <span className={cn("mr-1 text-base", n.loai === "mo" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kyChu(n.ky_hieu)}</span>
+                <b className="text-fg">{n.tieu_de}</b> · {n.khoang} · {mang.join(", ")}
+                <span className="mt-0.5 block">{n.y}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {t && cd && (
         <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-lich-chi-tiet" aria-live="polite">
           <p className="font-semibold text-fg">
-            {cd.ten} · {nhanThang(t.thang, en)} — <span className={t.nhip[cd.ma] === "mo_rong" ? "text-jade" : t.nhip[cd.ma] === "binh" ? "text-fg-muted" : "text-[rgb(var(--chuy-chu))]"}>{kq.nhip[t.nhip[cd.ma] ?? "binh"].ten}</span>
+            {cd.ten} · {nhanThang(t.thang, en)} — <span className={CHU_NHIP[t.nhip[cd.ma] ?? "binh"]}>{kq.nhip[t.nhip[cd.ma] ?? "binh"]?.ten}</span>
           </p>
-          <p className="mt-1 text-xs text-fg-muted">{kq.nhip[t.nhip[cd.ma] ?? "binh"].y}</p>
-          {(t.ly_do[cd.ma]?.length ?? 0) > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {t.ly_do[cd.ma]!.map((l) => <li key={l} className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fg-muted">{l}</li>)}
+          <p className="mt-1 text-xs text-fg-muted">{kq.nhip[t.nhip[cd.ma] ?? "binh"]?.y}</p>
+          {tinHieu ? (
+            <ul className="mt-3 space-y-3" data-testid="ct-tin-hieu">
+              {tinHieu.map((x) => (
+                <li key={x.mo_dau} className="border-l-2 pl-3" style={{ borderColor: x.loai === "mo" ? "rgb(var(--jade))" : x.loai === "siet" ? "rgb(var(--chuy))" : "rgb(var(--gold))" }}>
+                  <p className="text-[13px] font-medium leading-snug text-fg">{x.mo_dau}</p>
+                  {x.tot && <p className="mt-1 text-xs leading-relaxed text-fg-muted"><b className="text-jade">{kq.nhan?.nhan_tot ?? (en ? "Upside" : "Điểm tốt")}:</b> {x.tot}</p>}
+                  {x.luu_y && <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-[rgb(var(--chuy-chu))]">{kq.nhan?.nhan_luu_y ?? (en ? "Watch for" : "Cần lưu ý")}:</b> {x.luu_y}</p>}
+                  {x.viec && <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-fg">{kq.nhan?.nhan_viec ?? (en ? "What to do" : "Việc nên làm")}:</b> {x.viec}</p>}
+                </li>
+              ))}
             </ul>
+          ) : (
+            <>
+              {(t.ly_do[cd.ma]?.length ?? 0) > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {t.ly_do[cd.ma]!.map((l) => <li key={l} className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fg-muted">{l}</li>)}
+                </ul>
+              )}
+              {chamThang.map((c) => (
+                <p key={`${c.transit}${c.natal}${c.loai}`} className="mt-2 text-xs leading-relaxed text-fg-muted">
+                  <b className="text-fg">{c.ten_transit} → {c.ten_natal}</b> ({c.ten_loai}, {c.ngay.filter((n) => n.startsWith(t.thang)).map((n) => ngayDep(n, en)).join(", ")}): {c.loi}
+                </p>
+              ))}
+              {cd.nha.includes(t.moc_tinh.nha ?? -1) && t.moc_tinh.y && <p className="mt-2 text-xs leading-relaxed text-jade">{t.moc_tinh.y}</p>}
+              {cd.nha.includes(t.tho_tinh.nha ?? -1) && t.tho_tinh.y && <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">{t.tho_tinh.y}</p>}
+            </>
           )}
-          {chamThang.map((c) => (
-            <p key={`${c.transit}${c.natal}${c.loai}`} className="mt-2 text-xs leading-relaxed text-fg-muted">
-              <b className="text-fg">{c.ten_transit} → {c.ten_natal}</b> ({c.ten_loai}, {c.ngay.filter((n) => n.startsWith(t.thang)).map((n) => ngayDep(n, en)).join(", ")}): {c.loi}
+          {tinHieu && nenO(cd, t.thang).map((n) => (
+            <p key={n.hanh_tinh} className="mt-3 text-xs leading-relaxed text-fg-muted" data-testid="ct-o-nen-loi">
+              <b className="text-fg">{en ? "Backdrop" : "Nền"} · {n.tieu_de}</b> ({n.khoang}): {n.y}
             </p>
           ))}
-          {cd.nha.includes(t.moc_tinh.nha ?? -1) && t.moc_tinh.y && <p className="mt-2 text-xs leading-relaxed text-jade">{t.moc_tinh.y}</p>}
-          {cd.nha.includes(t.tho_tinh.nha ?? -1) && t.tho_tinh.y && <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">{t.tho_tinh.y}</p>}
+          {tinHieu && <p className="mt-3 text-[11px] text-fg-faint">{cd.ranh_gioi}</p>}
         </div>
       )}
     </Khoi>
@@ -220,7 +286,7 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
   if (!cd) return null;
   return (
     <Khoi tinh={tinh} id="ct-mang-doi-song">
-      <TieuDe icon={<Coins className="size-3.5" aria-hidden />} nho={en ? "Life areas" : "Mảng đời sống"} lon={en ? "Money, work, love, family, study" : "Tiền bạc, công việc, tình cảm, gia đình, học hành"} />
+      <TieuDe icon={<Coins className="size-3.5" aria-hidden />} nho={en ? "Life areas" : "Mảng đời sống"} lon={en ? "Money, work, love, family, study, health" : "Tiền bạc, công việc, tình cảm, gia đình, học hành, sức khoẻ"} />
       <div role="tablist" aria-label={en ? "Life areas" : "Mảng đời sống"} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {kq.chu_de.map((c) => (
           <button
@@ -281,11 +347,11 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
         </ul>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-xs">
-            <p className="font-semibold text-jade-chu">{kq.nhip.mo_rong.ten}</p>
+            <p className="font-semibold text-jade-chu">{kq.nhip.mo_rong?.ten}</p>
             <p className="mt-1 text-fg-muted">{cd.thang_mo_rong.length ? cd.thang_mo_rong.map((t) => nhanThang(t, en)).join(" · ") : (en ? "No month stands out" : "Không tháng nào nổi bật")}</p>
           </div>
           <div className="rounded-xl border border-[rgb(var(--chuy)/0.45)] bg-[rgb(var(--chuy)/0.06)] p-3 text-xs">
-            <p className="font-semibold text-[rgb(var(--chuy-chu))]">{kq.nhip.sap_xep.ten}</p>
+            <p className="font-semibold text-[rgb(var(--chuy-chu))]">{kq.nhip.sap_xep?.ten}</p>
             <p className="mt-1 text-fg-muted">{cd.thang_sap_xep.length ? cd.thang_sap_xep.map((t) => nhanThang(t, en)).join(" · ") : (en ? "No month stands out" : "Không tháng nào nổi bật")}</p>
           </div>
         </div>
@@ -293,6 +359,11 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
           <p className="text-xs font-semibold uppercase tracking-wider text-jade">{en ? "What to do" : "Việc nên làm"}</p>
           <ul className="mt-1.5 space-y-1 text-sm text-fg-muted">{cd.viec.map((v) => <li key={v}>• {v}</li>)}</ul>
         </div>
+        {(cd.nen ?? []).map((n) => (
+          <p key={`${n.hanh_tinh}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
+            <b className="text-fg">{en ? "Backdrop" : "Nền"} · {n.tieu_de}</b> ({n.khoang}): {n.y}
+          </p>
+        ))}
         <p className="text-[11px] text-fg-faint">{cd.ranh_gioi}</p>
       </motion.div>
     </Khoi>
