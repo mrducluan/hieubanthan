@@ -23,6 +23,7 @@ from app.calc import (
     tuvi_an_sao as az,
 )
 from app.kb import nap, ten as _tn
+from app.luangiai import chiem_tinh_noi_bat
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
 
@@ -37,6 +38,10 @@ def _kb_nha() -> dict:
 
 def _kb_gc() -> dict:
     return nap.doc("chiem_tinh_goc_chieu_kb.json")
+
+
+def _kb_ht_nha() -> dict:
+    return nap.doc("chiem_tinh_hanh_tinh_nha_kb.json")
 
 
 def _kb_vh() -> dict:
@@ -218,6 +223,7 @@ def doc_ban_do_chiem_tinh(
     transit = ctt.tinh_transit(natal, hn)
 
     # Diễn giải 13 điểm thiên văn kèm Phẩm giá Ptolemy (chỉ 7 hành tinh cổ điển)
+    kb_htn = _kb_ht_nha()["hanh_tinh"]      # CT-NB: lời riêng hành tinh × nhà (10 hành tinh chính)
     ds_hanh_tinh = []
     for ma in ctl.HANH_TINH_THU_TU:
         p = natal["thien_the"][ma]
@@ -248,6 +254,7 @@ def doc_ban_do_chiem_tinh(
             "nen_de_y": loi_cung["nen_de_y"],
             "viec_ung_dung": loi_cung["viec_ung_dung"],
             "y_nha": loi_nha,
+            "theo_nha": kb_htn[ma]["theo_nha"][str(nha_so)] if nha_so and ma in kb_htn else None,
         })
 
     # Trục góc Asc / MC & Cảnh báo Mặt Trăng đổi cung khi khuyết giờ sinh
@@ -411,6 +418,7 @@ def doc_ban_do_chiem_tinh(
         "hanh_tinh": ds_hanh_tinh,
         "goc_chieu": ds_goc,
         "tat_ca_goc_chieu": tat_ca_goc,
+        "noi_bat": chiem_tinh_noi_bat.doc(natal, kb_ht, kb_nha, kb_gc),
         "phan_bo_nguyen_to": natal["phan_bo_nguyen_to"],
         "phan_bo_pham_chat": natal["phan_bo_pham_chat"],
         "ma_tran_nguyen_to_pham_chat": ma_tran_nt_pc_ui,

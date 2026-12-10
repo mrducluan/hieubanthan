@@ -1,0 +1,176 @@
+{
+ "_nguon": "CT-NB round 1: wording for the \"What stands out in your birth chart\" block (chart ruler, stelliums, dominant or missing elements and modes, tight aspects, strong planets) in the Western astrology tradition; written by the editorial team, no book quotations.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "tieu_de_khoi": "What stands out in your birth chart",
+ "dan_khoi": "A few features that set your chart apart, from the clearest down. These describe character and habits, not predictions of events.",
+ "vai_truc": {
+  "asc": "how you enter new places and how people see you at first",
+  "mc": "career direction and your public role"
+ },
+ "chu_tinh": {
+  "tieu_de": "{ht} leads the whole chart",
+  "loi": "{ht} rules your {cung_moc} Ascendant, so its tone colours every other part of the chart. {y} {ht} sits in {cung}, house {nha}: your life often turns around {linh_vuc}.",
+  "loi_khong_nha": "{ht} rules your {cung_moc} Ascendant, so its tone colours every other part of the chart. {y} {ht} sits in {cung}.",
+  "can_cu": "The traditional ruler of {cung_moc} is {ht} (Ptolemy's table of domiciles); {ht} is in {cung}{pg}.",
+  "theo_ht": {
+   "mat_troi": {
+    "y": "You live by the sense that you are doing something meaningful and being yourself.",
+    "viec": "Each quarter, ask yourself whether the work you are doing is still work you chose."
+   },
+   "mat_trang": {
+    "y": "You follow your feelings and your need for safety more than people realise.",
+    "viec": "Before a big decision, sleep on it so the feelings can settle."
+   },
+   "thuy_tinh": {
+    "y": "You understand life through words, questions and exchange; your mind is your main tool.",
+    "viec": "Write a few lines of your thoughts each day; writing shows you more than thinking alone."
+   },
+   "kim_tinh": {
+    "y": "You lean towards harmony, beauty and easy relationships with others.",
+    "viec": "When choosing between keeping the peace and telling the truth, try the truth in a gentle voice."
+   },
+   "hoa_tinh": {
+    "y": "You live through action, need a goal to pour energy into and do not shy away from friction.",
+    "viec": "Always keep one clear physical or work goal so your drive has somewhere to go."
+   },
+   "moc_tinh": {
+    "y": "You tend to expand, keep learning, trust in good outcomes and be generous with others.",
+    "viec": "Each time you want to open something new, check whether the old thing is finished."
+   },
+   "tho_tinh": {
+    "y": "You play the long game, take responsibility seriously and grow steadier over time.",
+    "viec": "Set small milestones so you can see your progress, not only the distant goal."
+   }
+  }
+ },
+ "cum_sao": {
+  "tieu_de": "Many planets gathered in {cung}",
+  "loi": "{so} planets ({ds}) sit together in {cung}{o_nha}. This part of your life gets a lot of your energy. {y}",
+  "o_nha": ", house {nha}, the area of {linh_vuc}",
+  "can_cu": "Stellium: {so} of the 10 main planets in {cung}.",
+  "theo_nguyen_to": {
+   "lua": {
+    "y": "Here you are eager, want to act now and think big.",
+    "viec": "Pick one task in this area and see it through before opening another."
+   },
+   "dat": {
+    "y": "Here you are practical and patient and want results you can hold.",
+    "viec": "Set one measurable target for this area and review it monthly."
+   },
+   "khi": {
+    "y": "Here you think and talk a lot and need people to bounce ideas off.",
+    "viec": "Turn one idea in this area into a concrete action this week."
+   },
+   "nuoc": {
+    "y": "Here you are sensitive, invest a lot of feeling and remember for a long time.",
+    "viec": "Have one trusted person to talk to about this area when it weighs on you."
+   }
+  },
+  "o_nha_ngan": ", house {nha}"
+ },
+ "nguyen_to": {
+  "tieu_de_troi": "Strongly tilted towards {ten}",
+  "tieu_de_thieu": "No {ten} at all",
+  "tieu_de_ca_hai": "Plenty of {troi}, no {thieu}",
+  "can_cu": "The 10 main planets by element: Fire {lua}, Earth {dat}, Air {khi}, Water {nuoc}.",
+  "ten": {
+   "lua": "Fire",
+   "dat": "Earth",
+   "khi": "Air",
+   "nuoc": "Water"
+  },
+  "troi": {
+   "lua": {
+    "y": "Half the chart or more is in Fire signs: you run on enthusiasm, dare to start and need lively work.",
+    "viec": "Save energy for the finish: for each new task, write the completion date at the start."
+   },
+   "dat": {
+    "y": "Half the chart or more is in Earth signs: you are practical and steady and trust what you can see and make.",
+    "viec": "Now and then, try something without a clear plan to loosen up."
+   },
+   "khi": {
+    "y": "Half the chart or more is in Air signs: you live through ideas, conversation and relationships.",
+    "viec": "Each week, pick one idea and turn it into real work."
+   },
+   "nuoc": {
+    "y": "Half the chart or more is in Water signs: you live by feel, read people well and bond deeply.",
+    "viec": "Keep a fixed daily routine so feelings do not pull the whole day off course."
+   }
+  },
+  "thieu": {
+   "lua": {
+    "y": "No planets in Fire signs: getting yourself started can take a while.",
+    "viec": "Do the hardest task first thing in the day, before you have time to hesitate."
+   },
+   "dat": {
+    "y": "No planets in Earth signs: money, paperwork and steady routines may be what you tend to forget.",
+    "viec": "Set reminders for recurring tasks: bills, documents, sleep."
+   },
+   "khi": {
+    "y": "No planets in Air signs: you may find it hard to say what you think or to step back and see things objectively.",
+    "viec": "When confused, write both sides of the issue on paper before deciding."
+   },
+   "nuoc": {
+    "y": "No planets in Water signs: you may find it hard to name your own feelings and other people's.",
+    "viec": "Each evening ask yourself one question: how did I feel today, and why."
+   }
+  }
+ },
+ "pham_chat": {
+  "tieu_de_troi": "Mostly {ten}",
+  "tieu_de_thieu": "Little that is {ten}",
+  "can_cu": "The 10 main planets by mode: Cardinal {thong_linh}, Fixed {kien_dinh}, Mutable {linh_hoat}.",
+  "ten": {
+   "thong_linh": "cardinal",
+   "kien_dinh": "fixed",
+   "linh_hoat": "mutable"
+  },
+  "troi": {
+   "thong_linh": {
+    "y": "You are good at starting things, getting them moving and deciding fast.",
+    "viec": "Have a person or a reminder that helps you follow tasks to the end."
+   },
+   "kien_dinh": {
+    "y": "You are good at holding a rhythm, sticking with something for the long haul and not giving up easily.",
+    "viec": "Each year, review whether an old habit still fits."
+   },
+   "linh_hoat": {
+    "y": "You adapt well and change your approach when circumstances change.",
+    "viec": "Choose one thing to keep fixed even when everything else changes."
+   }
+  },
+  "thieu": {
+   "thong_linh": {
+    "y": "You may wait for others to get things moving before you join in.",
+    "viec": "Each month, propose one new task yourself before being asked."
+   },
+   "kien_dinh": {
+    "y": "You may find it hard to stay with one thing long enough to see results.",
+    "viec": "Commit to a task for at least three months before judging it."
+   },
+   "linh_hoat": {
+    "y": "You may find it hard to pivot when plans change.",
+    "viec": "For big projects, prepare a plan B in advance."
+   }
+  }
+ },
+ "goc_sat": {
+  "tieu_de": "{a} and {b} almost exactly in aspect",
+  "loi": "{a} ({vai_a}) and {b} ({vai_b}) form a {loai} only {orb}° from exact, tighter than most other aspects, so this trait shows clearly. {cach_doc}",
+  "can_cu": "{a} {loai} {b}, {orb}° from exact (tight aspect under 2°).",
+  "viec": {
+   "hoi_tu": "Notice that these two needs always travel together in you, and use them for the same task.",
+   "thuan_nhip": "Put this ease to work on a goal with a clear target rather than letting it drift.",
+   "co_xat_truong_thanh": "When these two needs pull against each other, give each its own slot in the week."
+  }
+ },
+ "hanh_tinh_manh": {
+  "tieu_de": "{ht} is a strength you can use easily",
+  "loi": "{ht} in {cung}: {pg}{o_nha}. The part of you tied to {vai} is where you work most naturally.",
+  "o_nha": ", and in house {nha}, an angular house, so it shows clearly to others",
+  "can_cu": "{ht} in {cung}: {pg} in Ptolemy's table{nha}.",
+  "viec": "When a task is hard, start from this strength before moving to the weaker parts."
+ }
+}

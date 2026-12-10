@@ -1,0 +1,648 @@
+{
+ "_nguon": "CT-NB round 1: 10 planets × 12 houses, each cell written individually (strength, watch-out, practical step) in the modern Western astrology tradition; written by the editorial team, no book quotations.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "hanh_tinh": {
+  "mat_troi": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You feel most like yourself when you step forward, put your name on things and start your own projects; people notice you quickly.",
+     "nen_de_y": "You can take everything personally and find it hard to step back when you are not the one leading.",
+     "viec_ung_dung": "Once a week, take on a task in a supporting role and let someone else have the credit."
+    },
+    "2": {
+     "diem_sang": "You feel confident when you have money you earned yourself and things you own through your own effort.",
+     "nen_de_y": "You can measure yourself by your bank balance and feel low for a long time when income stalls.",
+     "viec_ung_dung": "Write down three things you do well that have nothing to do with money, and reread them in a lean month."
+    },
+    "3": {
+     "diem_sang": "You shine when you talk, write, explain and move around; siblings, neighbours and classmates are where you get known.",
+     "nen_de_y": "You can juggle too many small tasks and talk about more than you finish.",
+     "viec_ung_dung": "Each evening, pick one thing you said you would do that day and finish it before taking on more."
+    },
+    "4": {
+     "diem_sang": "Your roots and your home are where you draw strength; you often grow steadier the older you get.",
+     "nen_de_y": "Family matters can use up all your energy and keep you away from crowds.",
+     "viec_ung_dung": "Keep one session a week for your own work outside the home, and leave household matters behind."
+    },
+    "5": {
+     "diem_sang": "You feel most alive when you create, play, fall in love and make things with your own touch; people find you warm.",
+     "nen_de_y": "You can need praise and feel hurt when nobody notices what you made.",
+     "viec_ung_dung": "Make one small project just for fun, do not post it anywhere, and judge it yourself."
+    },
+    "6": {
+     "diem_sang": "You feel useful when you work steadily, know your craft and solve concrete problems; colleagues trust you.",
+     "nen_de_y": "You can treat rest as laziness and pick up other people's tasks.",
+     "viec_ung_dung": "Set a finishing time for work and keep it on three days each week."
+    },
+    "7": {
+     "diem_sang": "You see yourself most clearly through one other person: a partner, a co-founder, a client; you negotiate well.",
+     "nen_de_y": "You can wait for someone else to confirm you are right before you believe it.",
+     "viec_ung_dung": "Before asking anyone's opinion, write down your own decision first, then compare."
+    },
+    "8": {
+     "diem_sang": "You go deep, handle hard situations, shared money and private matters well; people come to you when the stakes are high.",
+     "nen_de_y": "You can keep too much to yourself and hide the places where you are unsure.",
+     "viec_ung_dung": "Once a month, tell one trusted person honestly about something that worries you."
+    },
+    "9": {
+     "diem_sang": "You come alive through deep study, long trips, teaching others or following a clear set of beliefs.",
+     "nen_de_y": "You can prefer talking about big ideas to doing the small task in front of you, and assume you are right.",
+     "viec_ung_dung": "Each time you learn a new idea, try one small action based on it within the week."
+    },
+    "10": {
+     "diem_sang": "Your career and public role are where you want to be known; you aim for a high position in your field.",
+     "nen_de_y": "You can let work define your whole self and feel empty on days off.",
+     "viec_ung_dung": "Keep one habit outside work that you do only because you enjoy it."
+    },
+    "11": {
+     "diem_sang": "You are at your best among friends, groups and communities with a shared goal; you are a natural gatherer.",
+     "nen_de_y": "You can blend into the group so much that you never say what you want.",
+     "viec_ung_dung": "Write one personal goal for this year and say it out loud to a group you trust."
+    },
+    "12": {
+     "diem_sang": "You have a rich inner life and do well behind the scenes, in quiet work or in caring for others.",
+     "nen_de_y": "You can withdraw and avoid taking credit in front of others.",
+     "viec_ung_dung": "Once a month, let your name stand on something you did well."
+    }
+   }
+  },
+  "mat_trang": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Your feelings show on your face; people find you approachable, perceptive and quick to sense the mood of a room.",
+     "nen_de_y": "Swings in mood can shape how your whole working day goes.",
+     "viec_ung_dung": "Before an important task, sit still for five minutes and name the feeling you have."
+    },
+    "2": {
+     "diem_sang": "You feel safe with some savings and familiar belongings; you know how to hold on to what you have.",
+     "nen_de_y": "You can shop when sad, or worry about money even when you have enough.",
+     "viec_ung_dung": "Put a small, fixed amount into an emergency fund each month to quiet needless worry."
+    },
+    "3": {
+     "diem_sang": "You need to talk to feel lighter; writing, texting and calling are how you settle yourself.",
+     "nen_de_y": "Your thoughts can circle, and you may retell the same story many times.",
+     "viec_ung_dung": "Write the worry on paper, list the steps you can take, then fold it away."
+    },
+    "4": {
+     "diem_sang": "Home and family are your biggest emotional anchor; you are good at making a place feel warm.",
+     "nen_de_y": "You can get pulled into the moods of the people you live with.",
+     "viec_ung_dung": "Keep one corner of the house that is yours, and tidy it when you feel scattered."
+    },
+    "5": {
+     "diem_sang": "You brighten up when you play, create or look after someone you love; your affection is warm and real.",
+     "nen_de_y": "You can need constant attention in love and feel hurt when ignored.",
+     "viec_ung_dung": "Each week do one hands-on fun thing (drawing, cooking, music) with no audience."
+    },
+    "6": {
+     "diem_sang": "You feel settled when your days have a routine; you are good at small tasks and at caring for coworkers.",
+     "nen_de_y": "Stress can show up in your habits: irregular meals and sleep when things get tense.",
+     "viec_ung_dung": "Keep set times for meals and sleep, especially in busy weeks."
+    },
+    "7": {
+     "diem_sang": "You need someone close to feel secure; you read others quickly and know how to tend a relationship.",
+     "nen_de_y": "You can adjust to the other person so much that you forget your own needs.",
+     "viec_ung_dung": "Each week, tell the person close to you one thing you need, in one short sentence."
+    },
+    "8": {
+     "diem_sang": "Your feelings run deep and last; you can stay with hard things that others avoid.",
+     "nen_de_y": "You can hold on to old hurts and find it hard to trust again after being let down.",
+     "viec_ung_dung": "When an old story replays in your head, write it down and note one thing you can do today."
+    },
+    "9": {
+     "diem_sang": "You feel lighter when you travel, learn something new or explore other beliefs and ways of living.",
+     "nen_de_y": "You can want to leave when you stay in one place too long.",
+     "viec_ung_dung": "Plan a short trip or a small course each quarter so the change of scene is on purpose."
+    },
+    "10": {
+     "diem_sang": "People outside remember you easily; you suit work that involves caring, serving or dealing with the public.",
+     "nen_de_y": "Praise or criticism at work can colour your mood for the whole day.",
+     "viec_ung_dung": "At the end of each week, list three things you are pleased with before reading anyone's feedback."
+    },
+    "11": {
+     "diem_sang": "You feel safe with a familiar circle of friends; you are often the one who keeps the group together.",
+     "nen_de_y": "You can follow the group's mood and find it hard to say no to friends.",
+     "viec_ung_dung": "Once a month, decline one invitation that does not fit your energy, with a short reason."
+    },
+    "12": {
+     "diem_sang": "You need time alone to recharge; you pick up on what others have not said yet.",
+     "nen_de_y": "You can hide your feelings and carry them alone.",
+     "viec_ung_dung": "Book one quiet session each week and tell the people close to you in advance."
+    }
+   }
+  },
+  "thuy_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You speak fast, ask a lot and think out loud; people remember you by how you talk.",
+     "nen_de_y": "You can speak before hearing the whole point.",
+     "viec_ung_dung": "In meetings, note down other people's points before giving your own."
+    },
+    "2": {
+     "diem_sang": "You earn well with your mind: writing, sales, consulting, numbers.",
+     "nen_de_y": "You can think of many ways to make money without following one through.",
+     "viec_ung_dung": "Pick one income stream based on words or ideas and stick with it for six months before judging."
+    },
+    "3": {
+     "diem_sang": "This is a natural place for Mercury: you learn fast, write clearly and connect people with information.",
+     "nen_de_y": "You can skim, knowing a lot about many things but little in depth.",
+     "viec_ung_dung": "Each month, read one topic carefully and rewrite it in your own words."
+    },
+    "4": {
+     "diem_sang": "You think best at home; family matters and old memories are what you talk about and remember.",
+     "nen_de_y": "You can carry thoughts about home into working hours.",
+     "viec_ung_dung": "Keep family notes or memories in a separate notebook so your head feels lighter."
+    },
+    "5": {
+     "diem_sang": "You are witty and charming in conversation, suited to writing, storytelling, teaching children or creative work with words.",
+     "nen_de_y": "You can joke too much when others need you to be serious.",
+     "viec_ung_dung": "Write or tell one short story each week, just for practice."
+    },
+    "6": {
+     "diem_sang": "You are good at organising, building procedures and handling details; colleagues ask you to double-check.",
+     "nen_de_y": "You can fret over small mistakes.",
+     "viec_ung_dung": "Make a task list each morning, cross off what is done at night, and move the rest to tomorrow."
+    },
+    "7": {
+     "diem_sang": "You negotiate well and need someone to exchange ideas with; your relationships live on conversation.",
+     "nen_de_y": "You can argue to win rather than to understand.",
+     "viec_ung_dung": "When you disagree, restate the other person's point in your own words before answering."
+    },
+    "8": {
+     "diem_sang": "You dig to the root, read documents and contracts closely and handle shared finances carefully.",
+     "nen_de_y": "You can grow suspicious and read hidden meaning into every sentence.",
+     "viec_ung_dung": "When you feel doubtful, ask one specific question instead of guessing."
+    },
+    "9": {
+     "diem_sang": "You enjoy deep study, foreign languages, long-form writing and teaching others.",
+     "nen_de_y": "You can talk big theory and skip the task at hand.",
+     "viec_ung_dung": "For each big idea you hold, find one concrete example to test it."
+    },
+    "10": {
+     "diem_sang": "Work that involves speaking, writing, negotiating or explaining suits you; people remember how you present.",
+     "nen_de_y": "You can say yes to too many tasks at work.",
+     "viec_ung_dung": "Before taking on new work, check that week's calendar and state the date you will deliver."
+    },
+    "11": {
+     "diem_sang": "You have many friends to swap ideas with; in a group you are often the one passing information along.",
+     "nen_de_y": "You can drift towards the majority view.",
+     "viec_ung_dung": "Before sharing an idea with the group, write it down on your own first."
+    },
+    "12": {
+     "diem_sang": "You think well in quiet; private writing and solo research suit you.",
+     "nen_de_y": "You can keep ideas in your head and hesitate to share them until it is too late.",
+     "viec_ung_dung": "Keep a notebook of ideas and bring one of them up with someone each week."
+    }
+   }
+  },
+  "kim_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "People find you likeable, graceful and well dressed; you start relationships easily.",
+     "nen_de_y": "You can please people in order to be liked.",
+     "viec_ung_dung": "Each week, gently say no to one request that does not suit you."
+    },
+    "2": {
+     "diem_sang": "You have a good eye and can earn from beauty, comfort and skilled service.",
+     "nen_de_y": "You can spend more on comfort than you planned.",
+     "viec_ung_dung": "Set aside a monthly budget for beautiful things, and stop when it runs out."
+    },
+    "3": {
+     "diem_sang": "You speak gently and tactfully and smooth things over; ties with siblings and neighbours are usually easy.",
+     "nen_de_y": "You can avoid hard conversations to keep the mood pleasant.",
+     "viec_ung_dung": "When you need to give feedback, say what is good first and what to fix second, one sentence each."
+    },
+    "4": {
+     "diem_sang": "You know how to make a home beautiful and warm; family is where you feel most at ease.",
+     "nen_de_y": "You can stay inside your familiar circle and avoid going out.",
+     "viec_ung_dung": "Each month, invite one new person to your home or to a place you love."
+    },
+    "5": {
+     "diem_sang": "You love with a light heart, enjoy dating, art and games; the people you love find you warm.",
+     "nen_de_y": "You can prefer the thrill of something new over tending a long relationship.",
+     "viec_ung_dung": "Keep one fixed date each week with the person you love, even when busy."
+    },
+    "6": {
+     "diem_sang": "You work with finesse and keep the workplace pleasant; suited to beauty, care and service jobs.",
+     "nen_de_y": "You can accommodate colleagues so much that you take on work that is not yours.",
+     "viec_ung_dung": "When asked for help, ask for the deadline and say clearly which part you can do."
+    },
+    "7": {
+     "diem_sang": "You do well in pairs and have charm in partnership; you know how to keep the peace.",
+     "nen_de_y": "You can choose people for their looks or for short-term calm.",
+     "viec_ung_dung": "In a relationship, state one thing you will not accept, early rather than late."
+    },
+    "8": {
+     "diem_sang": "Your bonds run deep, and you often benefit from shared money, partnerships or other people's support.",
+     "nen_de_y": "You can get jealous or want to hold on tightly to the person you love.",
+     "viec_ung_dung": "Agree on shared money in writing or by message, even with family."
+    },
+    "9": {
+     "diem_sang": "You are drawn to people from other cultures, to travel, to art and to life philosophies.",
+     "nen_de_y": "You can idealise faraway people or places.",
+     "viec_ung_dung": "When you fall for a new person or place, write three practical things to find out before deciding."
+    },
+    "10": {
+     "diem_sang": "You are well liked at work, suited to public relations, the arts, beauty or diplomacy.",
+     "nen_de_y": "You can shy away from friction at work even when a matter needs plain speaking.",
+     "viec_ung_dung": "Once a month, raise one dissenting view in a meeting, with your reasons."
+    },
+    "11": {
+     "diem_sang": "You have many good friends and are often helped through your network; you make the group fun.",
+     "nen_de_y": "You can spend money and time at your friends' pace.",
+     "viec_ung_dung": "Set a monthly cap for social outings and keep to it."
+    },
+    "12": {
+     "diem_sang": "You love quietly, care well for people in difficulty and enjoy quiet forms of art.",
+     "nen_de_y": "You can keep your feelings hidden and accept losses without saying a word.",
+     "viec_ung_dung": "Once a month, say out loud what you would like to receive in return in a relationship."
+    }
+   }
+  },
+  "hoa_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You have a strong drive, dare to go first and come across as decisive from the first meeting.",
+     "nen_de_y": "You can be quick-tempered and react before thinking.",
+     "viec_ung_dung": "When you feel irritated, count to ten or walk for a few minutes before replying."
+    },
+    "2": {
+     "diem_sang": "You are willing to work hard for money and have the stamina to chase financial goals.",
+     "nen_de_y": "You can spend boldly and decide on money in a hurry.",
+     "viec_ung_dung": "For any large purchase, wait two days before paying."
+    },
+    "3": {
+     "diem_sang": "You speak directly, push back quickly, learn by doing and move around a lot.",
+     "nen_de_y": "You can speak sharply and bicker with people close by.",
+     "viec_ung_dung": "Draft messages written in anger and reread them an hour later before sending."
+    },
+    "4": {
+     "diem_sang": "You put energy into your home, repairs and building a place to live; you protect your family fiercely.",
+     "nen_de_y": "You can clash with people at home over small things.",
+     "viec_ung_dung": "Split household chores with a clear list of who does what to cut down on arguments."
+    },
+    "5": {
+     "diem_sang": "You play hard, love sport and challenges, and love passionately.",
+     "nen_de_y": "You can take risks in games or in romance.",
+     "viec_ung_dung": "Choose a physical activity with clear rules to pour your energy into."
+    },
+    "6": {
+     "diem_sang": "You work with drive and speed and can handle high intensity.",
+     "nen_de_y": "You can overwork until you burn out, and clash with colleagues over methods.",
+     "viec_ung_dung": "Break big tasks into rounds with breaks in between, and set a timer."
+    },
+    "7": {
+     "diem_sang": "You work well with strong people; your relationships have fire and momentum.",
+     "nen_de_y": "You can compete with your partner or co-founder over who wins.",
+     "viec_ung_dung": "Agree in advance who decides which part of shared work."
+    },
+    "8": {
+     "diem_sang": "You have great endurance in hard situations and dare to handle what others avoid.",
+     "nen_de_y": "You can grab control over shared money or close relationships.",
+     "viec_ung_dung": "Every large shared expense needs both people's agreement before it is spent."
+    },
+    "9": {
+     "diem_sang": "You are fired up by your beliefs, love long trips and learn new things through experience.",
+     "nen_de_y": "You can argue fiercely over views.",
+     "viec_ung_dung": "In a debate, ask the other person one question to understand them before you go on."
+    },
+    "10": {
+     "diem_sang": "You have career ambition, take on big responsibility and suit leading roles.",
+     "nen_de_y": "You can clash with bosses or people in authority.",
+     "viec_ung_dung": "When you disagree with your manager, propose an alternative in writing."
+    },
+    "11": {
+     "diem_sang": "You energise groups and push everyone to act on a shared goal.",
+     "nen_de_y": "You can impose your own pace on the whole group.",
+     "viec_ung_dung": "In a group, ask at least two people for their view before locking in a plan."
+    },
+    "12": {
+     "diem_sang": "You can work quietly and persistently behind the scenes.",
+     "nen_de_y": "You can bottle up frustration and then let it out all at once.",
+     "viec_ung_dung": "Exercise regularly to release tension, at least three sessions a week."
+    }
+   }
+  },
+  "moc_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You come across as optimistic, generous and trustworthy; people see you as big-hearted.",
+     "nen_de_y": "You can promise more than you can deliver, or overdo food and spending.",
+     "viec_ung_dung": "Before promising, write down the actual time you plan to give the task."
+    },
+    "2": {
+     "diem_sang": "You have a good capacity to earn and are open-handed with others.",
+     "nen_de_y": "You can trust that money will always come and overspend your plan.",
+     "viec_ung_dung": "Save a fixed share every time you are paid, even in a good month."
+    },
+    "3": {
+     "diem_sang": "You are widely read and persuasive, suited to teaching, writing and media.",
+     "nen_de_y": "You can exaggerate and promise to help many people at once.",
+     "viec_ung_dung": "Check the facts before sharing something you believe is true."
+    },
+    "4": {
+     "diem_sang": "Home and family often support you; you like a big, lively household.",
+     "nen_de_y": "You can take on too much for the whole extended family.",
+     "viec_ung_dung": "Set a clear limit on the family tasks you take on each month."
+    },
+    "5": {
+     "diem_sang": "You are cheerful, generous in love, creative and like to play big.",
+     "nen_de_y": "You can overdo the fun and take risks because it feels good.",
+     "viec_ung_dung": "Set a budget for costly pleasures and stick to it."
+    },
+    "6": {
+     "diem_sang": "You bring good spirit to work, help colleagues a lot and suit caring professions.",
+     "nen_de_y": "You can take on too much because you think you can handle it.",
+     "viec_ung_dung": "Each week, review your task list and drop one item that is not needed."
+    },
+    "7": {
+     "diem_sang": "Partnerships and marriage often bring you opportunities; you tend to meet generous people.",
+     "nen_de_y": "You can wait for others to open doors for you.",
+     "viec_ung_dung": "In shared work, own your part clearly along with its deadline."
+    },
+    "8": {
+     "diem_sang": "You can handle shared money and long-term investment well, and help others through difficult times.",
+     "nen_de_y": "You can borrow or lend too easily out of optimism.",
+     "viec_ung_dung": "Before borrowing or lending, write down the amount, the repayment date and who is responsible."
+    },
+    "9": {
+     "diem_sang": "This is a natural place for Jupiter: you love learning, travelling far, keep an open faith and teach well.",
+     "nen_de_y": "You can assume your way of thinking is right for everyone.",
+     "viec_ung_dung": "Each year, take a course or read a book from a viewpoint very different from yours."
+    },
+    "10": {
+     "diem_sang": "You build a good reputation in your field and are readily trusted with big roles.",
+     "nen_de_y": "You can accept a title or project beyond your capacity so as not to miss out.",
+     "viec_ung_dung": "Before taking a new role, ask someone who held it about the real workload."
+    },
+    "11": {
+     "diem_sang": "You have many friends and your circle often opens doors for you; your long-term goals are broad.",
+     "nen_de_y": "You can set too many goals at once.",
+     "viec_ung_dung": "Pick two goals for this year and put the rest on a waiting list."
+    },
+    "12": {
+     "diem_sang": "You have a quiet kindness and often get help in hard moments; you suit charity and caring work.",
+     "nen_de_y": "You can give too much, helping others while forgetting yourself.",
+     "viec_ung_dung": "Each time you take on a big favour for someone, keep one session for your own work."
+    }
+   }
+  },
+  "tho_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You are serious and reliable and grow steadier with age; people see you as mature.",
+     "nen_de_y": "You can be hard on yourself and reluctant to show feelings.",
+     "viec_ung_dung": "Each week, do one thing just for fun, with no result required."
+    },
+    "2": {
+     "diem_sang": "You know how to keep money and build assets slowly and surely.",
+     "nen_de_y": "You can fear running short even when you have enough, and save to the point of hardship.",
+     "viec_ung_dung": "Set a small monthly amount you may spend on yourself without needing a reason."
+    },
+    "3": {
+     "diem_sang": "You think carefully, speak little but solidly, and learn slowly but remember long.",
+     "nen_de_y": "You can hold back from speaking until you are fully sure and miss your chance.",
+     "viec_ung_dung": "Say at least one point in every meeting, even if it is not fully formed."
+    },
+    "4": {
+     "diem_sang": "You feel strong responsibility for your family and are good at building a lasting home.",
+     "nen_de_y": "You may have carried family burdens from an early age and find it hard to relax at home.",
+     "viec_ung_dung": "Give the household a regular fun habit, such as a shared weekend meal."
+    },
+    "5": {
+     "diem_sang": "You create with discipline and stick with an art or a sport for the long haul.",
+     "nen_de_y": "You can be too serious while playing and find it hard to let go in love.",
+     "viec_ung_dung": "Pick a pastime with no score and do it only because you like it."
+    },
+    "6": {
+     "diem_sang": "You work steadily and diligently and do well in tasks needing patience and precision.",
+     "nen_de_y": "You can work overtime and neglect rest.",
+     "viec_ung_dung": "Set a fixed bedtime and keep it like an appointment with a client."
+    },
+    "7": {
+     "diem_sang": "You value commitment and choose people for the long term; your relationships grow sturdier with time.",
+     "nen_de_y": "You can be slow to open up and set many conditions for the other person.",
+     "viec_ung_dung": "At the end of each week, tell your partner or co-founder about one thing they did that you appreciated."
+    },
+    "8": {
+     "diem_sang": "You handle shared money, paperwork and difficult matters seriously and responsibly.",
+     "nen_de_y": "You can fear losing control and find it hard to lean on others.",
+     "viec_ung_dung": "Each year, ask a trusted person to review your shared financial plan with you."
+    },
+    "9": {
+     "diem_sang": "You study systematically and suit fields that require qualifications, teaching or law.",
+     "nen_de_y": "You can be rigid about a view and slow to change your beliefs.",
+     "viec_ung_dung": "Each year, read one source that argues against a view you hold."
+    },
+    "10": {
+     "diem_sang": "You have serious career ambition and build a lasting career over time; people hand you difficult work.",
+     "nen_de_y": "You can put too much pressure on yourself to succeed.",
+     "viec_ung_dung": "Break career goals into yearly milestones and celebrate each one you pass."
+    },
+    "11": {
+     "diem_sang": "You choose friends carefully, few but lasting; you suit the role of a responsible organiser.",
+     "nen_de_y": "You can feel out of place in large groups.",
+     "viec_ung_dung": "Stay in regular touch with two long-time friends, once a month each."
+    },
+    "12": {
+     "diem_sang": "You can handle time alone, work persistently behind the scenes and grow through self-discipline.",
+     "nen_de_y": "You can blame yourself and keep worries inside.",
+     "viec_ung_dung": "When you blame yourself, write down one thing you did right this week."
+    }
+   }
+  },
+  "thien_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You have a distinctive, unusual style and dislike being boxed in; people remember your independence.",
+     "nen_de_y": "Sudden changes on your part can make you hard to follow.",
+     "viec_ung_dung": "Tell the people you work with in advance when you plan to change your approach."
+    },
+    "2": {
+     "diem_sang": "You earn in new ways, suited to tech, freelancing and irregular income.",
+     "nen_de_y": "Your income can swing up and down.",
+     "viec_ung_dung": "Keep three months of expenses in reserve before trying a new source of income."
+    },
+    "3": {
+     "diem_sang": "You think fast, have unusual ideas and enjoy learning technology and new things.",
+     "nen_de_y": "You can jump between ideas and abandon conversations or courses halfway.",
+     "viec_ung_dung": "Keep new ideas in one place and pick one to try each week."
+    },
+    "4": {
+     "diem_sang": "Your home sees many changes, moves or shifts in routine; you need a home with room to be free.",
+     "nen_de_y": "An unsettled home can leave you feeling insecure.",
+     "viec_ung_dung": "Keep a few fixed habits at home even when you move, such as a set dinner time."
+    },
+    "5": {
+     "diem_sang": "You create in original ways, love freely and enjoy unusual experiences.",
+     "nen_de_y": "You can get bored quickly with romance or hobbies.",
+     "viec_ung_dung": "Change how you date or play with your partner rather than changing partners."
+    },
+    "6": {
+     "diem_sang": "You suit flexible work, improving processes and working with technology.",
+     "nen_de_y": "Rigid routines can irritate you.",
+     "viec_ung_dung": "Propose one small improvement backed by data instead of dropping the old process."
+    },
+    "7": {
+     "diem_sang": "You need relationships that give each person freedom; you often meet unconventional people.",
+     "nen_de_y": "Close partnerships can go through sudden changes.",
+     "viec_ung_dung": "Agree early with the other person on how much personal space each of you needs."
+    },
+    "8": {
+     "diem_sang": "Shared money and private matters can change quickly for you; you dare to reinvent yourself.",
+     "nen_de_y": "You can make shared financial decisions in a rush.",
+     "viec_ung_dung": "For any large shared sum, have a written plan before changing course."
+    },
+    "9": {
+     "diem_sang": "You have an open mind, enjoy learning unusual subjects and travelling to places few people go.",
+     "nen_de_y": "You can change beliefs constantly and struggle to go deep.",
+     "viec_ung_dung": "Choose one direction of study and follow it for at least a year."
+    },
+    "10": {
+     "diem_sang": "You suit innovative careers, self-employment or tech; your career may take unusual turns.",
+     "nen_de_y": "You can chafe against bosses and rules.",
+     "viec_ung_dung": "If you want to change careers, try the new work outside office hours before quitting the old one."
+    },
+    "11": {
+     "diem_sang": "You have a diverse circle and like communities with new ideas; your long-term goals stand out.",
+     "nen_de_y": "You can keep switching groups and goals.",
+     "viec_ung_dung": "Hold on to one long-term goal and change only the method, not the destination."
+    },
+    "12": {
+     "diem_sang": "You have flashes of intuition; good ideas arrive when things are quiet.",
+     "nen_de_y": "You can feel restless in a way that is hard to name and find it hard to unwind.",
+     "viec_ung_dung": "Keep a fixed wind-down habit each evening, such as a walk or a short piece of writing."
+    }
+   }
+  },
+  "hai_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You are gentle, empathetic and artistic; others find you hard to pin down.",
+     "nen_de_y": "You can let others define you and find it hard to say what you want.",
+     "viec_ung_dung": "Each morning, write one sentence about what you want from the day."
+    },
+    "2": {
+     "diem_sang": "You can earn from art, care work or helping people.",
+     "nen_de_y": "Money can get blurry, and you may not know where it goes.",
+     "viec_ung_dung": "Track spending each week and review it once at the end of the month."
+    },
+    "3": {
+     "diem_sang": "You have a rich imagination, suited to writing, poetry and storytelling.",
+     "nen_de_y": "You can be misunderstood or express yourself vaguely.",
+     "viec_ung_dung": "For important matters, confirm what was agreed in writing."
+    },
+    "4": {
+     "diem_sang": "You want home to be a peaceful, beautiful place; your family has a lot left unsaid.",
+     "nen_de_y": "You can idealise your family or have blurry boundaries with relatives.",
+     "viec_ung_dung": "State clearly one household task you will take on and one you will not."
+    },
+    "5": {
+     "diem_sang": "You create with deep feeling, love romantically and are drawn to the arts.",
+     "nen_de_y": "You can idealise the person you love.",
+     "viec_ung_dung": "Before committing deeply, watch what the other person actually does over three months."
+    },
+    "6": {
+     "diem_sang": "You work with devotion and suit care work, the arts or emotional support.",
+     "nen_de_y": "Schedules can blur and tasks can slide.",
+     "viec_ung_dung": "Set a clear deadline for each task and ask someone to remind you."
+    },
+    "7": {
+     "diem_sang": "You love wholeheartedly and empathise easily with your partner and co-workers.",
+     "nen_de_y": "You can see the other person as better than they are, or give up too much.",
+     "viec_ung_dung": "In a relationship, keep the habit of stating one of your own needs each week."
+    },
+    "8": {
+     "diem_sang": "You are sensitive to hidden things and have good intuition about people.",
+     "nen_de_y": "Shared money can become vague.",
+     "viec_ung_dung": "Put every shared-money agreement in writing, even with family."
+    },
+    "9": {
+     "diem_sang": "You enjoy exploring spirituality, philosophy and art, and travel in search of meaning.",
+     "nen_de_y": "You can follow a person or a doctrine without checking it.",
+     "viec_ung_dung": "Before following a teaching, find two other sources to compare."
+    },
+    "10": {
+     "diem_sang": "You suit the arts, care work or inspiring others; people see a dreamy quality in you.",
+     "nen_de_y": "You can be unsure which career you really want.",
+     "viec_ung_dung": "Try two or three fields you like, three months each, and then compare."
+    },
+    "11": {
+     "diem_sang": "You hold beautiful ideals about community and often help your friends.",
+     "nen_de_y": "You can be let down when friends are not who you imagined.",
+     "viec_ung_dung": "Help friends within clear limits and say up front how far you can go."
+    },
+    "12": {
+     "diem_sang": "This is a natural place for Neptune: you have a deep inner life and strong intuition.",
+     "nen_de_y": "You can want to hide in your own world when tired.",
+     "viec_ung_dung": "Keep one activity at a fixed time each day to anchor your days."
+    }
+   }
+  },
+  "diem_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "You have strong presence and willpower and remake yourself several times in life.",
+     "nen_de_y": "You can put pressure on others and want to be in control.",
+     "viec_ung_dung": "Ask your collaborators for their view before deciding, even when you are sure."
+    },
+    "2": {
+     "diem_sang": "You can build significant assets through persistence and stamina.",
+     "nen_de_y": "You can tie your self-worth to what you own and fear losing it.",
+     "viec_ung_dung": "Review your list of assets each year and let go of what you no longer need."
+    },
+    "3": {
+     "diem_sang": "Your words carry weight; you research deeply and are hard to fool.",
+     "nen_de_y": "You can speak harshly and use words to win.",
+     "viec_ung_dung": "Before saying something important, ask yourself who it helps."
+    },
+    "4": {
+     "diem_sang": "Your family goes through big changes that leave a deep mark on you.",
+     "nen_de_y": "You can carry heavy family matters inside.",
+     "viec_ung_dung": "Find one trusted person outside the family to talk to when home life feels heavy."
+    },
+    "5": {
+     "diem_sang": "You create intensely, love wholeheartedly and pursue your passions all the way.",
+     "nen_de_y": "You can love possessively and want the other person to belong to you.",
+     "viec_ung_dung": "Let the person you love have a private space that needs no reporting."
+    },
+    "6": {
+     "diem_sang": "You work with great stamina and are good at solving problems at the root.",
+     "nen_de_y": "You can overwork and take on all the hard parts.",
+     "viec_ung_dung": "Hand over part of a hard task and accept the other person's way of doing it."
+    },
+    "7": {
+     "diem_sang": "Close partnerships run deep for you and change you a lot; you meet people with strong personalities.",
+     "nen_de_y": "You can end up in tug-of-wars over who decides.",
+     "viec_ung_dung": "Agree in advance on how the two of you make shared decisions."
+    },
+    "8": {
+     "diem_sang": "This is a natural place for Pluto: you handle crises, shared money and big matters well.",
+     "nen_de_y": "You can keep too many secrets and share important matters with no one.",
+     "viec_ung_dung": "Choose one trusted person who knows about the important matters with you."
+    },
+    "9": {
+     "diem_sang": "You dig to the root of beliefs and change your thinking through major experiences.",
+     "nen_de_y": "You can push a view to its extreme and resist any middle ground.",
+     "viec_ung_dung": "Once a month, listen to someone with a different view all the way through without interrupting."
+    },
+    "10": {
+     "diem_sang": "You carry strong influence in your field, suited to roles that reform or handle crises.",
+     "nen_de_y": "You can run into power struggles at work.",
+     "viec_ung_dung": "Use a clear process to decide big matters instead of relying on pressure."
+    },
+    "11": {
+     "diem_sang": "You have strong influence in groups, and your circle of friends changes a lot across life stages.",
+     "nen_de_y": "You can want to control where the group is going.",
+     "viec_ung_dung": "In a group, let someone else lead one task while you only support."
+    },
+    "12": {
+     "diem_sang": "You have great powers of recovery and can get through hard periods on your own.",
+     "nen_de_y": "You can hide heavy things for too long.",
+     "viec_ung_dung": "When a heavy feeling lasts, find a qualified professional to talk to."
+    }
+   }
+  }
+ }
+}

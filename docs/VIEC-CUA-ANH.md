@@ -9,6 +9,12 @@
 ---
 
 
+## CT-NB — chiêm tinh đợt 1 (2026-12-10)
+- [ ] Deploy engine (Render) TRƯỚC, rồi web (Vercel). Không migration, không env mới.
+- [ ] Mở `/chiem-tinh`, lập bản đồ có giờ sinh: dưới "Ba điểm nổi bật" có khối **"Điều nổi bật nhất của bản đồ sao"** (3–6 mục); bấm một hành tinh → chi tiết có phần "Ở nhà N".
+- [ ] Đọc duyệt hai tệp nháp: `engine/app/kb/data/chiem_tinh_hanh_tinh_nha_kb.json` (120 ô) và `chiem_tinh_noi_bat_kb.json` (+ bản `en/`). Đạt thì báo em chuyển sang `bien_tap`.
+- [ ] Gửi em giấy phép sách *Planets in Transit* (Robert Hand) để đối chiếu trước khi bật nguyên văn (đợt 3). Sau khi PR đợt 3 merge, đóng #488, #493, #495.
+
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
 
 - [ ] **Trước khi merge / deploy CMS: chạy sao lưu DB** (workflow `sao-luu-db`, hoặc Supabase → Backups). Migration `20261209_005918_en_localization` chạy tự động lúc Vercel build CMS: nó DỜI chữ menu, chân trang, trang chủ, lối đi tiếp, chữ dùng chung, Trang website, Mẫu cụm sang bảng `*_locales` (locale `vi`) rồi mới xoá cột cũ. Em đã thử up / down / up trên DB có dữ liệu mẫu và DB trống, chưa thử được trên bản sao DB thật.

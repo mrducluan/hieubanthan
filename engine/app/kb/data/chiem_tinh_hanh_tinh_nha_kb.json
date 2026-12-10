@@ -1,0 +1,648 @@
+{
+ "_nguon": "CT-NB đợt 1: 10 hành tinh × 12 nhà, mỗi ô viết riêng (điểm sáng, nên để ý, việc ứng dụng) theo truyền thống chiêm tinh phương Tây hiện đại; ban biên tập tự viết, không trích sách.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "bien_tap_chiem_tinh_2026",
+ "school_id": "chiem_tinh_tay",
+ "hanh_tinh": {
+  "mat_troi": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn thấy mình sống đúng nhất khi được đứng ra, nói tên mình và bắt đầu việc của chính mình; người khác nhận ra bạn khá nhanh.",
+     "nen_de_y": "Dễ lấy mọi chuyện làm chuyện của mình, khó lùi lại khi không phải người dẫn.",
+     "viec_ung_dung": "Mỗi tuần nhận một việc chỉ làm phần hỗ trợ, để người khác đứng tên."
+    },
+    "2": {
+     "diem_sang": "Bạn thấy tự tin khi có đồng tiền tự làm ra và thứ mình sở hữu bằng sức mình; giá trị bản thân gắn với việc làm ra được gì.",
+     "nen_de_y": "Dễ đo mình bằng số dư tài khoản, buồn lâu khi thu nhập chững lại.",
+     "viec_ung_dung": "Ghi riêng ba việc bạn làm tốt mà không liên quan tới tiền, đọc lại khi tháng đó thu ít."
+    },
+    "3": {
+     "diem_sang": "Bạn sáng nhất khi được nói, viết, giải thích và đi lại nhiều; anh chị em, hàng xóm, bạn học là nơi bạn hay được biết tới.",
+     "nen_de_y": "Dễ ôm quá nhiều đầu việc nhỏ, nói nhiều hơn làm xong.",
+     "viec_ung_dung": "Mỗi tối chọn một việc trong ngày đã nói ra và làm xong nó trước khi nhận thêm."
+    },
+    "4": {
+     "diem_sang": "Gốc rễ và nhà là chỗ bạn lấy sức; bạn thường trưởng thành dần, càng về sau càng vững.",
+     "nen_de_y": "Dễ để chuyện nhà chiếm hết sức, ngại bước ra chỗ đông người.",
+     "viec_ung_dung": "Giữ một buổi mỗi tuần làm việc của riêng bạn ở ngoài nhà, không mang việc nhà theo."
+    },
+    "5": {
+     "diem_sang": "Bạn sống rõ nhất khi được sáng tạo, vui chơi, yêu và làm việc mang nét riêng của mình; người khác thấy bạn ấm và có duyên.",
+     "nen_de_y": "Dễ cần được khen, buồn khi việc mình làm không ai để ý.",
+     "viec_ung_dung": "Làm một dự án nhỏ chỉ để vui, không đăng lên đâu, xong thì tự chấm."
+    },
+    "6": {
+     "diem_sang": "Bạn thấy mình có ích khi làm việc đều tay, giỏi nghề và giúp được việc cụ thể; người ta tin bạn ở chỗ làm.",
+     "nen_de_y": "Dễ coi nghỉ ngơi là lười, ôm phần việc của người khác.",
+     "viec_ung_dung": "Đặt giờ kết thúc việc mỗi ngày và giữ nó ba ngày liền mỗi tuần."
+    },
+    "7": {
+     "diem_sang": "Bạn rõ mình nhất khi làm cùng một người: bạn đời, cộng sự, khách hàng; bạn giỏi thương lượng và tìm điểm chung.",
+     "nen_de_y": "Dễ chờ người khác xác nhận rồi mới tin mình đúng.",
+     "viec_ung_dung": "Trước khi hỏi ý ai, tự viết ra quyết định của mình trước, rồi mới so."
+    },
+    "8": {
+     "diem_sang": "Bạn sâu sắc, giỏi xử lý chuyện khó, tiền chung, chuyện riêng tư của người khác; người ta tìm bạn lúc có việc lớn.",
+     "nen_de_y": "Dễ giữ kín quá mức, khó để người khác thấy chỗ mình chưa chắc.",
+     "viec_ung_dung": "Mỗi tháng kể thật với một người tin cậy một điều bạn đang lo."
+    },
+    "9": {
+     "diem_sang": "Bạn thấy mình sống khi được học sâu, đi xa, dạy lại người khác hoặc theo một niềm tin rõ ràng.",
+     "nen_de_y": "Dễ thích bàn chuyện lớn hơn làm việc nhỏ trước mắt; hay cho rằng mình đúng.",
+     "viec_ung_dung": "Mỗi khi học một ý mới, làm thử ngay một việc nhỏ dựa trên nó trong tuần."
+    },
+    "10": {
+     "diem_sang": "Nghề nghiệp và vai trò ngoài xã hội là nơi bạn muốn được biết tới; bạn có chí làm tới vị trí cao trong nghề.",
+     "nen_de_y": "Dễ để công việc định nghĩa cả con người mình, thấy trống khi được nghỉ.",
+     "viec_ung_dung": "Giữ một thói quen ngoài nghề mà bạn làm chỉ vì thích, không vì thành tích."
+    },
+    "11": {
+     "diem_sang": "Bạn sống rõ nhất giữa bạn bè, nhóm, cộng đồng có chung mục tiêu; bạn hợp vai người tập hợp.",
+     "nen_de_y": "Dễ hoà vào nhóm tới mức không nói rõ mình muốn gì.",
+     "viec_ung_dung": "Viết một mục tiêu riêng cho năm nay và nói nó ra trong nhóm bạn tin."
+    },
+    "12": {
+     "diem_sang": "Bạn có đời sống bên trong phong phú, làm tốt việc phía sau, việc cần yên tĩnh hoặc chăm người khác.",
+     "nen_de_y": "Dễ thu mình, ngại nhận công trước người khác.",
+     "viec_ung_dung": "Mỗi tháng để tên mình đứng ở một việc bạn đã làm tốt."
+    }
+   }
+  },
+  "mat_trang": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Cảm xúc hiện ngay trên mặt; người khác thấy bạn dễ gần, hiểu người và phản ứng nhanh với không khí xung quanh.",
+     "nen_de_y": "Tâm trạng lên xuống dễ ảnh hưởng tới cách bạn làm việc trong ngày.",
+     "viec_ung_dung": "Trước việc quan trọng, ngồi yên năm phút và gọi tên cảm giác đang có."
+    },
+    "2": {
+     "diem_sang": "Bạn thấy yên khi có khoản để dành và đồ dùng quen thuộc; bạn biết giữ của.",
+     "nen_de_y": "Dễ mua sắm khi buồn, hoặc lo tiền quá mức dù đang đủ.",
+     "viec_ung_dung": "Lập một quỹ dự phòng nhỏ đều đặn mỗi tháng để bớt lo vô cớ."
+    },
+    "3": {
+     "diem_sang": "Bạn cần được nói chuyện để thấy nhẹ lòng; viết, nhắn tin, gọi điện là cách bạn tự cân lại.",
+     "nen_de_y": "Dễ suy nghĩ chạy vòng, kể lại một chuyện nhiều lần.",
+     "viec_ung_dung": "Viết ra điều đang lo trên giấy, gạch đầu dòng việc làm được, rồi gấp lại."
+    },
+    "4": {
+     "diem_sang": "Nhà và gia đình là chỗ dựa cảm xúc lớn nhất; bạn giỏi làm cho nơi ở thành chỗ ấm.",
+     "nen_de_y": "Dễ bị kéo theo cảm xúc của người trong nhà, khó tách mình ra.",
+     "viec_ung_dung": "Có một góc riêng trong nhà là của bạn, dọn nó khi thấy rối."
+    },
+    "5": {
+     "diem_sang": "Bạn vui lên khi được chơi, sáng tạo, chăm người mình thương; tình cảm của bạn ấm và thật.",
+     "nen_de_y": "Dễ cần được để ý liên tục trong tình cảm, buồn khi bị lơ.",
+     "viec_ung_dung": "Mỗi tuần làm một việc vui với tay mình (vẽ, nấu, đàn) không cần ai xem."
+    },
+    "6": {
+     "diem_sang": "Bạn thấy yên khi ngày có nếp đều; chăm việc nhỏ, chăm người làm cùng rất giỏi.",
+     "nen_de_y": "Dễ lo lắng dồn vào thân thể: ăn uống, ngủ nghỉ thất thường khi căng.",
+     "viec_ung_dung": "Giữ cố định giờ ăn và giờ ngủ, nhất là trong tuần nhiều việc."
+    },
+    "7": {
+     "diem_sang": "Bạn cần một người thân cận để thấy an toàn; bạn hiểu ý người khác nhanh và biết chăm quan hệ.",
+     "nen_de_y": "Dễ điều chỉnh mình theo người kia tới mức quên nhu cầu của mình.",
+     "viec_ung_dung": "Mỗi tuần nói thẳng với người thân cận một điều bạn cần, bằng một câu ngắn."
+    },
+    "8": {
+     "diem_sang": "Cảm xúc của bạn sâu và bền; bạn ở lại được với chuyện khó mà người khác né.",
+     "nen_de_y": "Dễ ôm chuyện cũ lâu, khó tin người sau một lần bị phụ.",
+     "viec_ung_dung": "Khi một chuyện cũ quay lại trong đầu, viết nó ra và ghi việc bạn có thể làm hôm nay."
+    },
+    "9": {
+     "diem_sang": "Bạn thấy nhẹ lòng khi được đi xa, học cái mới, tìm hiểu niềm tin và cách sống khác.",
+     "nen_de_y": "Dễ muốn bỏ đi khi ở một chỗ quá lâu.",
+     "viec_ung_dung": "Lên một chuyến đi ngắn hoặc một khoá học nhỏ mỗi quý để đổi gió có kế hoạch."
+    },
+    "10": {
+     "diem_sang": "Người ngoài dễ nhớ tới bạn; bạn hợp nghề chăm sóc, phục vụ, làm việc với đông người.",
+     "nen_de_y": "Dễ để lời khen chê ở chỗ làm ảnh hưởng tâm trạng cả ngày.",
+     "viec_ung_dung": "Sau mỗi tuần làm, tự ghi ba việc bạn hài lòng trước khi đọc nhận xét của người khác."
+    },
+    "11": {
+     "diem_sang": "Bạn thấy an toàn khi có nhóm bạn thân quen; bạn hay là người giữ mối quan hệ trong nhóm.",
+     "nen_de_y": "Dễ theo cảm xúc của nhóm, khó nói không với bạn bè.",
+     "viec_ung_dung": "Mỗi tháng từ chối một lời rủ không hợp sức mình, nói lý do ngắn gọn."
+    },
+    "12": {
+     "diem_sang": "Bạn cần thời gian một mình để nạp lại sức; bạn nhạy với điều người khác chưa nói ra.",
+     "nen_de_y": "Dễ giấu cảm xúc, tự chịu một mình.",
+     "viec_ung_dung": "Đặt lịch một buổi yên tĩnh mỗi tuần và báo trước cho người thân để họ hiểu."
+    }
+   }
+  },
+  "thuy_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn nói nhanh, hỏi nhiều, nghĩ ra ngoài miệng; người khác nhớ bạn qua cách bạn trò chuyện.",
+     "nen_de_y": "Dễ nói trước khi nghe hết.",
+     "viec_ung_dung": "Trong cuộc họp, ghi lại ý người khác rồi mới nói ý mình."
+    },
+    "2": {
+     "diem_sang": "Bạn kiếm tiền tốt bằng đầu óc: viết, bán hàng, tư vấn, tính toán.",
+     "nen_de_y": "Dễ nghĩ nhiều cách kiếm tiền mà không theo cách nào tới cùng.",
+     "viec_ung_dung": "Chọn một nguồn thu bằng chữ nghĩa hoặc lời nói, theo nó đủ sáu tháng rồi mới đánh giá."
+    },
+    "3": {
+     "diem_sang": "Đây là chỗ hợp nhất của Thuỷ tinh: bạn học nhanh, viết rõ, giỏi kết nối người với thông tin.",
+     "nen_de_y": "Dễ đọc lướt, biết nhiều mà sâu ít.",
+     "viec_ung_dung": "Mỗi tháng chọn một chủ đề đọc kỹ và viết lại bằng lời mình."
+    },
+    "4": {
+     "diem_sang": "Bạn suy nghĩ tốt nhất ở nhà; chuyện gia đình, chuyện cũ là nơi bạn hay nói và hay nhớ.",
+     "nen_de_y": "Dễ mang suy nghĩ về việc nhà vào giờ làm.",
+     "viec_ung_dung": "Ghi chép chuyện gia đình hay ký ức vào một sổ riêng, để đầu óc nhẹ hơn."
+    },
+    "5": {
+     "diem_sang": "Bạn nói chuyện vui, có duyên, hợp viết, kể chuyện, dạy trẻ, làm việc sáng tạo bằng chữ.",
+     "nen_de_y": "Dễ đùa quá đà trong lúc người khác cần nghiêm.",
+     "viec_ung_dung": "Viết hoặc kể một câu chuyện ngắn mỗi tuần, chỉ để luyện tay."
+    },
+    "6": {
+     "diem_sang": "Bạn giỏi sắp xếp, lên quy trình, xử lý chi tiết; đồng nghiệp hay nhờ bạn kiểm lại.",
+     "nen_de_y": "Dễ lo vặt, nghĩ mãi về lỗi nhỏ.",
+     "viec_ung_dung": "Lập danh sách việc mỗi sáng, tối gạch phần đã xong, phần chưa xong chuyển sang mai."
+    },
+    "7": {
+     "diem_sang": "Bạn thương lượng tốt, cần người để trao đổi ý; quan hệ của bạn sống nhờ trò chuyện.",
+     "nen_de_y": "Dễ tranh luận để thắng thay vì để hiểu.",
+     "viec_ung_dung": "Khi bất đồng, nhắc lại ý người kia bằng lời mình trước khi đáp."
+    },
+    "8": {
+     "diem_sang": "Bạn giỏi tìm hiểu tới tận gốc, đọc kỹ giấy tờ, hợp đồng, chuyện tài chính chung.",
+     "nen_de_y": "Dễ nghi ngờ, đọc ẩn ý trong mọi câu.",
+     "viec_ung_dung": "Khi thấy nghi, hỏi thẳng một câu cụ thể thay vì đoán."
+    },
+    "9": {
+     "diem_sang": "Bạn thích học sâu, học ngoại ngữ, viết lách dài hơi, dạy lại người khác.",
+     "nen_de_y": "Dễ nói chuyện lý thuyết lớn mà bỏ qua việc trước mắt.",
+     "viec_ung_dung": "Mỗi ý lớn bạn đang tin, tìm một ví dụ cụ thể để thử nó."
+    },
+    "10": {
+     "diem_sang": "Nghề hợp bạn có nói, viết, đàm phán hoặc truyền đạt; người ta nhớ bạn qua cách bạn trình bày.",
+     "nen_de_y": "Dễ nhận lời quá nhiều trong công việc.",
+     "viec_ung_dung": "Trước khi nhận việc mới, kiểm lịch tuần đó và nói rõ ngày bạn làm xong."
+    },
+    "11": {
+     "diem_sang": "Bạn có nhiều bạn để trao đổi ý; trong nhóm bạn hay là người nối thông tin.",
+     "nen_de_y": "Dễ chạy theo ý kiến số đông.",
+     "viec_ung_dung": "Trước khi chia sẻ ý tưởng với nhóm, viết nó ra một mình trước."
+    },
+    "12": {
+     "diem_sang": "Bạn nghĩ tốt khi yên tĩnh; viết riêng, nghiên cứu một mình hợp với bạn.",
+     "nen_de_y": "Dễ giữ ý trong đầu, ngại nói ra cho tới quá muộn.",
+     "viec_ung_dung": "Ghi ý tưởng vào sổ, mỗi tuần chọn một ý đem ra nói với người khác."
+    }
+   }
+  },
+  "kim_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Người khác thấy bạn dễ mến, có duyên và biết ăn mặc; bạn mở đầu quan hệ khá dễ dàng.",
+     "nen_de_y": "Dễ chiều lòng người để được thích.",
+     "viec_ung_dung": "Mỗi tuần nói không với một lời nhờ không hợp, bằng giọng nhẹ nhàng."
+    },
+    "2": {
+     "diem_sang": "Bạn có mắt thẩm mỹ và biết làm ra tiền từ cái đẹp, sự dễ chịu, dịch vụ khéo léo.",
+     "nen_de_y": "Dễ tiêu cho tiện nghi nhiều hơn mức mình định.",
+     "viec_ung_dung": "Đặt trước một khoản cho đồ đẹp mỗi tháng, hết khoản là dừng."
+    },
+    "3": {
+     "diem_sang": "Bạn nói chuyện dịu, khéo, giỏi làm hoà; quan hệ với anh chị em, hàng xóm thường êm.",
+     "nen_de_y": "Dễ né chuyện khó nói để giữ không khí vui.",
+     "viec_ung_dung": "Khi cần góp ý ai, nói điều tốt trước, điều cần sửa sau, mỗi thứ một câu."
+    },
+    "4": {
+     "diem_sang": "Bạn biết làm nhà đẹp và ấm; gia đình là nơi bạn thấy dễ chịu nhất.",
+     "nen_de_y": "Dễ ngại ra ngoài, giữ quan hệ trong vòng thân quen.",
+     "viec_ung_dung": "Mỗi tháng mời một người mới tới nhà hoặc tới một chỗ bạn thích."
+    },
+    "5": {
+     "diem_sang": "Bạn yêu vui vẻ, thích hẹn hò, thích nghệ thuật và trò chơi; người thương thấy bạn ấm áp.",
+     "nen_de_y": "Dễ thích cảm giác mới hơn là chăm một quan hệ dài.",
+     "viec_ung_dung": "Giữ một buổi hẹn cố định mỗi tuần với người mình thương, kể cả khi bận."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc khéo, giữ không khí dễ chịu ở chỗ làm; hợp nghề làm đẹp, chăm sóc, dịch vụ.",
+     "nen_de_y": "Dễ chiều đồng nghiệp tới mức nhận thêm việc không phải của mình.",
+     "viec_ung_dung": "Khi được nhờ, hỏi lại thời hạn và nói rõ phần nào bạn làm được."
+    },
+    "7": {
+     "diem_sang": "Bạn hợp làm việc đôi và có duyên trong quan hệ đôi lứa; bạn biết cách giữ hoà khí.",
+     "nen_de_y": "Dễ chọn người theo vẻ ngoài hoặc theo sự êm ả trước mắt.",
+     "viec_ung_dung": "Trong quan hệ, nói rõ một điều bạn không chấp nhận, sớm thay vì muộn."
+    },
+    "8": {
+     "diem_sang": "Quan hệ của bạn sâu và gắn bó; bạn cũng hay có lợi từ tiền chung, hợp tác, hỗ trợ của người khác.",
+     "nen_de_y": "Dễ ghen hoặc muốn giữ chặt người mình thương.",
+     "viec_ung_dung": "Thống nhất rõ ràng chuyện tiền chung bằng giấy hoặc tin nhắn, kể cả với người thân."
+    },
+    "9": {
+     "diem_sang": "Bạn thích người khác văn hoá, thích đi xa, học nghệ thuật, triết lý sống.",
+     "nen_de_y": "Dễ lý tưởng hoá người ở xa hoặc chỗ ở xa.",
+     "viec_ung_dung": "Khi thích một người hay một nơi mới, ghi ba điều thực tế cần biết trước khi quyết."
+    },
+    "10": {
+     "diem_sang": "Bạn được quý ở chỗ làm, hợp nghề đối ngoại, nghệ thuật, làm đẹp, ngoại giao.",
+     "nen_de_y": "Dễ ngại va chạm trong công việc dù việc đó cần nói thẳng.",
+     "viec_ung_dung": "Mỗi tháng nêu một ý trái chiều trong cuộc họp, kèm lý do."
+    },
+    "11": {
+     "diem_sang": "Bạn có nhiều bạn tốt, dễ được giúp qua quan hệ; bạn hay là người làm nhóm vui.",
+     "nen_de_y": "Dễ tiêu tiền và thời gian theo nhịp của nhóm bạn.",
+     "viec_ung_dung": "Đặt hạn mức chi cho các buổi gặp bạn mỗi tháng và giữ đúng."
+    },
+    "12": {
+     "diem_sang": "Bạn thương người lặng lẽ, giỏi chăm người khó khăn, thích nghệ thuật yên tĩnh.",
+     "nen_de_y": "Dễ giữ tình cảm kín, chịu thiệt mà không nói.",
+     "viec_ung_dung": "Nói ra một lần mỗi tháng điều bạn muốn nhận lại trong quan hệ."
+    }
+   }
+  },
+  "hoa_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn có sức bật mạnh, dám làm trước, thể hiện quyết đoán ngay từ lần gặp đầu.",
+     "nen_de_y": "Dễ nóng, phản ứng trước khi nghĩ.",
+     "viec_ung_dung": "Khi thấy bực, đếm tới mười hoặc đi bộ vài phút rồi mới trả lời."
+    },
+    "2": {
+     "diem_sang": "Bạn chịu làm để kiếm tiền, có sức theo đuổi mục tiêu tài chính.",
+     "nen_de_y": "Dễ chi mạnh tay, quyết chuyện tiền vội.",
+     "viec_ung_dung": "Với khoản chi lớn, chờ hai ngày rồi mới trả tiền."
+    },
+    "3": {
+     "diem_sang": "Bạn nói thẳng, phản biện nhanh, học bằng cách làm; đi lại nhiều.",
+     "nen_de_y": "Dễ nói gắt, cãi vặt với người gần.",
+     "viec_ung_dung": "Viết nháp tin nhắn khi đang bực, đọc lại sau một giờ mới gửi."
+    },
+    "4": {
+     "diem_sang": "Bạn dồn sức cho nhà cửa, sửa sang, xây dựng chỗ ở; bảo vệ gia đình mạnh mẽ.",
+     "nen_de_y": "Dễ va chạm với người trong nhà về chuyện nhỏ.",
+     "viec_ung_dung": "Chia rõ việc nhà bằng danh sách, ai làm gì, để bớt tranh cãi."
+    },
+    "5": {
+     "diem_sang": "Bạn chơi hết mình, mê thể thao, thích thử thách, yêu nồng nhiệt.",
+     "nen_de_y": "Dễ liều trong trò chơi hoặc chuyện tình cảm.",
+     "viec_ung_dung": "Chọn một môn vận động có luật rõ ràng để dồn sức vào."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc hăng, nhanh, chịu được cường độ cao.",
+     "nen_de_y": "Dễ làm quá sức rồi kiệt; dễ va với đồng nghiệp về cách làm.",
+     "viec_ung_dung": "Chia việc lớn thành từng đợt có nghỉ xen giữa, đặt chuông nhắc."
+    },
+    "7": {
+     "diem_sang": "Bạn hợp làm việc với người mạnh mẽ; quan hệ của bạn có lửa, có động lực.",
+     "nen_de_y": "Dễ tranh hơn thua với bạn đời hoặc cộng sự.",
+     "viec_ung_dung": "Thống nhất trước ai quyết phần nào trong việc chung."
+    },
+    "8": {
+     "diem_sang": "Bạn có sức chịu đựng lớn trong chuyện khó, dám xử lý việc người khác ngại.",
+     "nen_de_y": "Dễ giành quyền kiểm soát trong tiền chung hoặc quan hệ gần.",
+     "viec_ung_dung": "Mọi khoản tiền chung lớn đều có hai người cùng đồng ý trước khi chi."
+    },
+    "9": {
+     "diem_sang": "Bạn hăng hái với niềm tin, thích đi xa, học cái mới bằng trải nghiệm.",
+     "nen_de_y": "Dễ tranh luận gay gắt về quan điểm.",
+     "viec_ung_dung": "Khi tranh luận, hỏi người kia một câu để hiểu họ trước khi nói tiếp."
+    },
+    "10": {
+     "diem_sang": "Bạn có tham vọng nghề nghiệp, dám nhận trách nhiệm lớn, hợp vai dẫn đầu.",
+     "nen_de_y": "Dễ va chạm với cấp trên hoặc người có quyền.",
+     "viec_ung_dung": "Khi không đồng ý với cấp trên, đề xuất một cách thay thế bằng văn bản."
+    },
+    "11": {
+     "diem_sang": "Bạn hăng hái trong nhóm, thúc mọi người hành động vì mục tiêu chung.",
+     "nen_de_y": "Dễ áp đặt nhịp của mình lên cả nhóm.",
+     "viec_ung_dung": "Trong nhóm, hỏi ý ít nhất hai người trước khi chốt kế hoạch."
+    },
+    "12": {
+     "diem_sang": "Bạn có sức làm việc lặng lẽ, bền bỉ ở hậu trường.",
+     "nen_de_y": "Dễ dồn nén bực bội rồi bùng ra một lúc.",
+     "viec_ung_dung": "Vận động đều đặn để xả căng thẳng, ít nhất ba buổi một tuần."
+    }
+   }
+  },
+  "moc_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn có vẻ lạc quan, rộng rãi, dễ được tin; người khác thấy bạn hào phóng.",
+     "nen_de_y": "Dễ hứa nhiều hơn làm được, hoặc ăn uống, tiêu xài quá tay.",
+     "viec_ung_dung": "Trước khi hứa, viết ra thời gian cụ thể bạn định dành cho việc đó."
+    },
+    "2": {
+     "diem_sang": "Bạn có khả năng làm ra tiền khá và biết rộng tay với người khác.",
+     "nen_de_y": "Dễ tin tiền sẽ luôn tới nên chi quá kế hoạch.",
+     "viec_ung_dung": "Giữ tỉ lệ để dành cố định mỗi lần nhận tiền, dù tháng đó thu nhiều."
+    },
+    "3": {
+     "diem_sang": "Bạn học rộng, nói chuyện có sức thuyết phục, hợp dạy học, viết, truyền thông.",
+     "nen_de_y": "Dễ nói quá lên, hứa giúp nhiều người cùng lúc.",
+     "viec_ung_dung": "Kiểm lại số liệu trước khi chia sẻ một điều bạn tin là đúng."
+    },
+    "4": {
+     "diem_sang": "Nhà và gia đình hay là chỗ bạn được đỡ; bạn thích nhà rộng, đông người.",
+     "nen_de_y": "Dễ ôm việc nhà, lo cho cả họ hàng quá sức.",
+     "viec_ung_dung": "Đặt giới hạn rõ việc gia đình bạn nhận mỗi tháng."
+    },
+    "5": {
+     "diem_sang": "Bạn vui tính, hào phóng trong tình cảm, thích sáng tạo, chơi lớn.",
+     "nen_de_y": "Dễ chơi quá đà, mạo hiểm vì thấy vui.",
+     "viec_ung_dung": "Đặt hạn mức cho các thú vui tốn kém và giữ đúng."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc với tinh thần tốt, giúp đồng nghiệp nhiều, hợp nghề chăm sóc.",
+     "nen_de_y": "Dễ nhận quá nhiều việc vì nghĩ mình kham được.",
+     "viec_ung_dung": "Mỗi tuần xem lại danh sách việc và bỏ bớt một việc không cần."
+    },
+    "7": {
+     "diem_sang": "Quan hệ đối tác, hôn nhân hay mang lại cơ hội cho bạn; bạn gặp được người rộng rãi.",
+     "nen_de_y": "Dễ trông chờ người khác mở đường cho mình.",
+     "viec_ung_dung": "Trong việc chung, nhận rõ phần mình làm và hạn chót của phần đó."
+    },
+    "8": {
+     "diem_sang": "Bạn có khả năng làm tốt việc tiền chung, đầu tư lâu dài, hỗ trợ người khác qua chuyện khó.",
+     "nen_de_y": "Dễ vay mượn dễ dãi vì lạc quan.",
+     "viec_ung_dung": "Trước khi vay hay cho vay, ghi rõ số tiền, hạn trả và người chịu trách nhiệm."
+    },
+    "9": {
+     "diem_sang": "Đây là chỗ hợp của Mộc tinh: bạn ham học, thích đi xa, có niềm tin rộng mở và giỏi dạy lại.",
+     "nen_de_y": "Dễ cho rằng cách nghĩ của mình là đúng cho mọi người.",
+     "viec_ung_dung": "Mỗi năm học một môn hoặc đọc một cuốn sách từ góc nhìn khác hẳn bạn."
+    },
+    "10": {
+     "diem_sang": "Bạn có tiếng tốt trong nghề, dễ được giao vai trò lớn và được tin tưởng.",
+     "nen_de_y": "Dễ nhận chức hoặc dự án vượt sức để không bỏ lỡ.",
+     "viec_ung_dung": "Trước khi nhận vai trò mới, hỏi người từng làm vai đó về khối lượng việc thật."
+    },
+    "11": {
+     "diem_sang": "Bạn có nhiều bạn, nhóm của bạn hay giúp bạn mở đường; mục tiêu dài hạn rộng.",
+     "nen_de_y": "Dễ đặt quá nhiều mục tiêu một lúc.",
+     "viec_ung_dung": "Chọn hai mục tiêu cho năm nay, các mục tiêu khác ghi vào danh sách chờ."
+    },
+    "12": {
+     "diem_sang": "Bạn có lòng tốt lặng lẽ, hay được giúp vào lúc khó; hợp việc từ thiện, chăm người khác.",
+     "nen_de_y": "Dễ hy sinh quá mức, giúp người mà quên mình.",
+     "viec_ung_dung": "Mỗi lần nhận giúp ai một việc lớn, giữ lại một buổi cho việc riêng của bạn."
+    }
+   }
+  },
+  "tho_tinh": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn nghiêm túc, đáng tin, càng lớn tuổi càng vững; người khác thấy bạn chín chắn.",
+     "nen_de_y": "Dễ khắt khe với chính mình, ngại thể hiện cảm xúc.",
+     "viec_ung_dung": "Mỗi tuần làm một việc chỉ để vui, không cần ra kết quả."
+    },
+    "2": {
+     "diem_sang": "Bạn biết giữ tiền, xây tài sản chậm mà chắc.",
+     "nen_de_y": "Dễ lo thiếu tiền dù đang đủ, tiết kiệm tới mức tự làm khổ.",
+     "viec_ung_dung": "Đặt một khoản nhỏ mỗi tháng được tiêu cho mình mà không cần lý do."
+    },
+    "3": {
+     "diem_sang": "Bạn suy nghĩ cẩn thận, nói ít mà chắc, học chậm nhưng nhớ lâu.",
+     "nen_de_y": "Dễ ngại nói khi chưa thật chắc, bỏ lỡ cơ hội nêu ý.",
+     "viec_ung_dung": "Mỗi cuộc họp nói ít nhất một ý, kể cả khi ý chưa tròn."
+    },
+    "4": {
+     "diem_sang": "Bạn có ý thức trách nhiệm lớn với gia đình, giỏi xây nền nhà cửa lâu dài.",
+     "nen_de_y": "Dễ mang gánh nặng gia đình từ nhỏ, khó thấy nhà là chỗ thư giãn.",
+     "viec_ung_dung": "Làm cho nhà có một thói quen vui đều đặn, như bữa ăn chung cuối tuần."
+    },
+    "5": {
+     "diem_sang": "Bạn sáng tạo có kỷ luật, làm nghệ thuật hay chơi một môn kiên trì lâu dài.",
+     "nen_de_y": "Dễ nghiêm quá trong lúc vui chơi, khó thả lỏng trong tình cảm.",
+     "viec_ung_dung": "Chọn một thú vui không có điểm số, chơi chỉ vì thích."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc đều, chịu khó, giỏi việc cần kiên trì và chính xác.",
+     "nen_de_y": "Dễ làm quá giờ, coi nhẹ nghỉ ngơi.",
+     "viec_ung_dung": "Đặt giờ ngủ cố định và giữ như giữ hẹn với khách."
+    },
+    "7": {
+     "diem_sang": "Bạn coi trọng cam kết, chọn người lâu dài; quan hệ của bạn càng lâu càng bền.",
+     "nen_de_y": "Dễ chậm mở lòng, đặt nhiều điều kiện với người kia.",
+     "viec_ung_dung": "Cuối tuần kể cho bạn đời hoặc cộng sự nghe một việc họ đã làm khiến bạn quý."
+    },
+    "8": {
+     "diem_sang": "Bạn xử lý tiền chung, giấy tờ, việc khó một cách nghiêm túc và có trách nhiệm.",
+     "nen_de_y": "Dễ sợ mất kiểm soát, khó dựa vào người khác.",
+     "viec_ung_dung": "Nhờ một người tin cậy cùng xem lại kế hoạch tài chính chung mỗi năm."
+    },
+    "9": {
+     "diem_sang": "Bạn học có hệ thống, hợp nghề đòi hỏi bằng cấp, giảng dạy hay pháp lý.",
+     "nen_de_y": "Dễ cứng nhắc với một quan điểm, ngại thay đổi niềm tin.",
+     "viec_ung_dung": "Mỗi năm đọc một tài liệu đi ngược quan điểm bạn đang giữ."
+    },
+    "10": {
+     "diem_sang": "Bạn có chí lớn trong nghề, xây sự nghiệp bền theo thời gian; người ta giao bạn việc khó.",
+     "nen_de_y": "Dễ đặt áp lực thành công lên mình quá nặng.",
+     "viec_ung_dung": "Chia mục tiêu nghề thành mốc mỗi năm, ăn mừng khi qua từng mốc."
+    },
+    "11": {
+     "diem_sang": "Bạn chọn bạn kỹ, nhóm bạn ít mà bền; bạn hợp vai người tổ chức có trách nhiệm.",
+     "nen_de_y": "Dễ thấy mình lạc lõng trong nhóm đông.",
+     "viec_ung_dung": "Giữ liên lạc đều với hai người bạn lâu năm, mỗi tháng một lần."
+    },
+    "12": {
+     "diem_sang": "Bạn chịu được thời gian một mình, làm việc bền bỉ phía sau, trưởng thành qua tự rèn.",
+     "nen_de_y": "Dễ tự trách, giữ nỗi lo trong lòng.",
+     "viec_ung_dung": "Khi tự trách, viết ra một việc bạn đã làm đúng trong tuần."
+    }
+   }
+  },
+  "thien_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn có phong cách riêng, khác lạ, không thích bị gò; người ta nhớ bạn vì sự độc lập.",
+     "nen_de_y": "Dễ thay đổi đột ngột làm người khác khó theo.",
+     "viec_ung_dung": "Báo trước cho người cùng làm khi bạn định đổi cách làm."
+    },
+    "2": {
+     "diem_sang": "Bạn kiếm tiền theo cách mới, hợp nghề công nghệ, làm tự do, thu nhập không cố định.",
+     "nen_de_y": "Dễ thu nhập lên xuống thất thường.",
+     "viec_ung_dung": "Giữ quỹ dự phòng đủ ba tháng chi tiêu trước khi thử nguồn thu mới."
+    },
+    "3": {
+     "diem_sang": "Bạn nghĩ nhanh, có ý tưởng lạ, thích học công nghệ và cái mới.",
+     "nen_de_y": "Dễ nhảy ý, bỏ dở cuộc trò chuyện hay việc học.",
+     "viec_ung_dung": "Ghi ý tưởng mới vào một chỗ, mỗi tuần chọn một ý làm thử."
+    },
+    "4": {
+     "diem_sang": "Nhà bạn có nhiều thay đổi, chuyển chỗ hay đổi nếp; bạn cần nhà có không gian tự do.",
+     "nen_de_y": "Dễ thấy bất an vì chỗ ở không ổn định.",
+     "viec_ung_dung": "Giữ vài thói quen cố định ở nhà dù chỗ ở đổi, như giờ ăn tối."
+    },
+    "5": {
+     "diem_sang": "Bạn sáng tạo độc đáo, yêu theo cách tự do, thích trải nghiệm khác thường.",
+     "nen_de_y": "Dễ chán nhanh trong tình cảm hay thú vui.",
+     "viec_ung_dung": "Thử thay đổi cách hẹn hò hay chơi cùng người thương thay vì đổi người."
+    },
+    "6": {
+     "diem_sang": "Bạn hợp làm việc linh hoạt, cải tiến quy trình, làm việc với công nghệ.",
+     "nen_de_y": "Dễ khó chịu với nếp làm cứng nhắc.",
+     "viec_ung_dung": "Đề xuất một cải tiến nhỏ có số liệu kèm theo thay vì bỏ ngang quy trình cũ."
+    },
+    "7": {
+     "diem_sang": "Bạn cần quan hệ cho nhau tự do; hay gặp người khác thường.",
+     "nen_de_y": "Dễ có những thay đổi bất ngờ trong quan hệ đôi.",
+     "viec_ung_dung": "Thống nhất với người kia không gian riêng mỗi người cần, nói ra từ sớm."
+    },
+    "8": {
+     "diem_sang": "Bạn có thể có những thay đổi nhanh về tiền chung, chuyện riêng tư; bạn dám làm mới mình.",
+     "nen_de_y": "Dễ quyết chuyện tiền chung vội vàng.",
+     "viec_ung_dung": "Với khoản tiền chung lớn, có bản kế hoạch viết rõ trước khi đổi hướng."
+    },
+    "9": {
+     "diem_sang": "Bạn có tư tưởng mở, thích học cái mới lạ, đi những nơi ít người tới.",
+     "nen_de_y": "Dễ đổi niềm tin liên tục, khó đi sâu.",
+     "viec_ung_dung": "Chọn một hướng học, theo nó ít nhất một năm."
+    },
+    "10": {
+     "diem_sang": "Bạn hợp nghề đổi mới, tự làm chủ hoặc nghề công nghệ; sự nghiệp có bước rẽ lạ.",
+     "nen_de_y": "Dễ khó chịu với cấp trên và quy định.",
+     "viec_ung_dung": "Nếu muốn đổi nghề, làm thử bên ngoài giờ trước khi bỏ việc cũ."
+    },
+    "11": {
+     "diem_sang": "Bạn có nhóm bạn đa dạng, thích cộng đồng có ý tưởng mới; mục tiêu dài hạn khác người.",
+     "nen_de_y": "Dễ đổi nhóm, đổi mục tiêu liên tục.",
+     "viec_ung_dung": "Giữ một mục tiêu dài hạn và chỉ đổi cách làm, không đổi đích."
+    },
+    "12": {
+     "diem_sang": "Bạn có trực giác bất ngờ, ý tưởng hay tới lúc yên tĩnh.",
+     "nen_de_y": "Dễ bồn chồn khó tả, khó thư giãn.",
+     "viec_ung_dung": "Có một thói quen thả lỏng cố định mỗi tối, như đi bộ hay viết ngắn."
+    }
+   }
+  },
+  "hai_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn mềm mại, dễ đồng cảm, có nét nghệ sĩ; người khác thấy bạn khó nắm bắt.",
+     "nen_de_y": "Dễ để người khác định hình mình, khó nói rõ mình muốn gì.",
+     "viec_ung_dung": "Mỗi sáng viết một câu về điều bạn muốn trong ngày."
+    },
+    "2": {
+     "diem_sang": "Bạn có thể làm ra tiền từ nghệ thuật, chăm sóc hay việc giúp người.",
+     "nen_de_y": "Dễ mơ hồ chuyện tiền, không rõ tiền đi đâu.",
+     "viec_ung_dung": "Ghi chi tiêu mỗi tuần, cuối tháng xem lại một lần."
+    },
+    "3": {
+     "diem_sang": "Bạn có trí tưởng tượng phong phú, hợp viết, làm thơ, kể chuyện.",
+     "nen_de_y": "Dễ hiểu lầm hoặc nói không rõ ý.",
+     "viec_ung_dung": "Với việc quan trọng, nhắn lại bằng chữ điều đã thống nhất."
+    },
+    "4": {
+     "diem_sang": "Bạn mong nhà là nơi yên bình, đẹp như mơ; gia đình có nhiều điều chưa nói ra.",
+     "nen_de_y": "Dễ lý tưởng hoá gia đình hoặc không rõ ranh giới với người nhà.",
+     "viec_ung_dung": "Nói rõ một việc nhà bạn làm và một việc bạn không nhận."
+    },
+    "5": {
+     "diem_sang": "Bạn sáng tạo giàu cảm xúc, yêu lãng mạn, mê nghệ thuật.",
+     "nen_de_y": "Dễ lý tưởng hoá người mình thương.",
+     "viec_ung_dung": "Trước khi gắn bó sâu, nhìn người kia qua việc họ làm trong ba tháng."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc tận tâm, hợp nghề chăm sóc, nghệ thuật, chữa lành tinh thần.",
+     "nen_de_y": "Dễ mơ hồ về giờ giấc, việc dễ trôi.",
+     "viec_ung_dung": "Đặt hạn chót rõ cho từng việc và nhờ người nhắc."
+    },
+    "7": {
+     "diem_sang": "Bạn thương người hết lòng, dễ đồng cảm với bạn đời và cộng sự.",
+     "nen_de_y": "Dễ thấy người kia đẹp hơn thực tế, hoặc hy sinh quá mức.",
+     "viec_ung_dung": "Trong quan hệ, giữ thói quen nói ra một nhu cầu của mình mỗi tuần."
+    },
+    "8": {
+     "diem_sang": "Bạn nhạy cảm với những điều sâu kín, có trực giác tốt về con người.",
+     "nen_de_y": "Dễ mơ hồ trong chuyện tiền chung.",
+     "viec_ung_dung": "Mọi thoả thuận tiền chung đều ghi lại bằng chữ, kể cả với người thân."
+    },
+    "9": {
+     "diem_sang": "Bạn thích tìm hiểu tâm linh, triết lý, nghệ thuật, đi xa để tìm ý nghĩa.",
+     "nen_de_y": "Dễ tin theo một người hay một thuyết mà không kiểm chứng.",
+     "viec_ung_dung": "Trước khi theo một lời dạy, tìm hai nguồn khác để so."
+    },
+    "10": {
+     "diem_sang": "Bạn hợp nghề nghệ thuật, chăm sóc, truyền cảm hứng; người khác thấy ở bạn nét mơ mộng.",
+     "nen_de_y": "Dễ không rõ mình muốn làm nghề gì.",
+     "viec_ung_dung": "Thử việc trong hai ba nghề bạn thích, mỗi việc ba tháng, rồi so."
+    },
+    "11": {
+     "diem_sang": "Bạn có lý tưởng đẹp về cộng đồng, hay giúp bạn bè.",
+     "nen_de_y": "Dễ thất vọng vì bạn bè không như mình nghĩ.",
+     "viec_ung_dung": "Giúp bạn bè trong phạm vi rõ ràng, nói trước bạn giúp được tới đâu."
+    },
+    "12": {
+     "diem_sang": "Đây là chỗ hợp của Hải Vương: bạn có đời sống bên trong sâu, giàu trực giác.",
+     "nen_de_y": "Dễ muốn trốn vào thế giới riêng khi mệt.",
+     "viec_ung_dung": "Giữ một hoạt động có giờ giấc cố định để neo ngày lại."
+    }
+   }
+  },
+  "diem_vuong": {
+   "theo_nha": {
+    "1": {
+     "diem_sang": "Bạn có sức hút mạnh, ý chí lớn, đổi mới bản thân nhiều lần trong đời.",
+     "nen_de_y": "Dễ tạo cảm giác áp lực cho người khác, muốn kiểm soát.",
+     "viec_ung_dung": "Hỏi ý người cùng làm trước khi chốt, kể cả khi bạn đã chắc."
+    },
+    "2": {
+     "diem_sang": "Bạn có thể xây tài sản lớn bằng sự kiên trì và sức bền.",
+     "nen_de_y": "Dễ gắn giá trị bản thân với tài sản, sợ mất.",
+     "viec_ung_dung": "Xem lại danh sách tài sản mỗi năm, bỏ bớt thứ không còn cần."
+    },
+    "3": {
+     "diem_sang": "Bạn nói có sức nặng, nghiên cứu sâu, khó bị lừa.",
+     "nen_de_y": "Dễ nói gắt, dùng lời để thắng.",
+     "viec_ung_dung": "Trước khi nói điều quan trọng, tự hỏi điều đó giúp được ai."
+    },
+    "4": {
+     "diem_sang": "Gia đình là nơi có nhiều thay đổi lớn và để lại dấu ấn sâu với bạn.",
+     "nen_de_y": "Dễ giữ chuyện nhà nặng nề trong lòng.",
+     "viec_ung_dung": "Tìm một người ngoài gia đình tin cậy để kể khi chuyện nhà nặng."
+    },
+    "5": {
+     "diem_sang": "Bạn sáng tạo mãnh liệt, yêu hết lòng, theo đuổi đam mê tới cùng.",
+     "nen_de_y": "Dễ yêu chiếm hữu, muốn người kia thuộc về mình.",
+     "viec_ung_dung": "Để người mình thương có một khoảng riêng không cần báo cáo."
+    },
+    "6": {
+     "diem_sang": "Bạn làm việc rất bền, giỏi xử lý vấn đề tới tận gốc.",
+     "nen_de_y": "Dễ làm việc quá sức, ôm hết phần khó.",
+     "viec_ung_dung": "Giao lại một phần việc khó và chấp nhận cách người khác làm."
+    },
+    "7": {
+     "diem_sang": "Quan hệ đôi với bạn sâu sắc và làm bạn thay đổi nhiều; bạn gặp người có cá tính mạnh.",
+     "nen_de_y": "Dễ giằng co quyền quyết trong quan hệ.",
+     "viec_ung_dung": "Thống nhất trước cách hai người ra quyết định chung."
+    },
+    "8": {
+     "diem_sang": "Đây là chỗ hợp của Diêm Vương: bạn giỏi xử lý khủng hoảng, tiền chung, chuyện lớn.",
+     "nen_de_y": "Dễ giữ bí mật quá nhiều, khó tin người.",
+     "viec_ung_dung": "Chọn một người tin cậy để cùng biết những việc quan trọng."
+    },
+    "9": {
+     "diem_sang": "Bạn tìm hiểu niềm tin tới tận gốc, đổi cách nghĩ qua trải nghiệm lớn.",
+     "nen_de_y": "Dễ đi tới tận cùng một quan điểm, khó chấp nhận cách nghĩ ở giữa.",
+     "viec_ung_dung": "Nghe hết một người khác quan điểm mà không ngắt lời, mỗi tháng một lần."
+    },
+    "10": {
+     "diem_sang": "Bạn có sức ảnh hưởng mạnh trong nghề, hợp vị trí đổi mới, xử lý khủng hoảng.",
+     "nen_de_y": "Dễ va chạm quyền lực ở chỗ làm.",
+     "viec_ung_dung": "Dùng quy trình rõ ràng để quyết việc lớn thay vì dựa vào sức ép."
+    },
+    "11": {
+     "diem_sang": "Bạn có ảnh hưởng mạnh trong nhóm, nhóm bạn bè thay đổi nhiều qua từng giai đoạn đời.",
+     "nen_de_y": "Dễ muốn kiểm soát hướng đi của nhóm.",
+     "viec_ung_dung": "Trong nhóm, để người khác dẫn một việc và bạn chỉ hỗ trợ."
+    },
+    "12": {
+     "diem_sang": "Bạn có sức tự hồi phục lớn, đi qua được những giai đoạn khó một mình.",
+     "nen_de_y": "Dễ giấu những điều nặng nề quá lâu.",
+     "viec_ung_dung": "Khi thấy nặng lòng kéo dài, tìm người có chuyên môn để trò chuyện."
+    }
+   }
+  }
+ }
+}

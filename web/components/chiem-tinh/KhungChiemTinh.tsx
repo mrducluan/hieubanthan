@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { BanDoSaoSvg, ChuGiaiBanDo, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
+import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -33,6 +34,8 @@ interface HanhTinhChiTiet extends HanhTinhBieuDo {
   nen_de_y: string;
   viec_ung_dung: string;
   y_nha?: string | null;
+  /** CT-NB: lời riêng của hành tinh ở đúng nhà này (engine cũ không có → dùng `y_nha`). */
+  theo_nha?: { diem_sang: string; nen_de_y: string; viec_ung_dung: string } | null;
 }
 
 interface KetQuaBanDo {
@@ -51,6 +54,7 @@ interface KetQuaBanDo {
   /** Thiếu giờ và Mặt Trăng đổi cung trong ngày (engine cũ không có → coi như có ghi chú là chưa chắc). */
   mat_trang_doi_cung?: boolean;
   hanh_tinh?: HanhTinhChiTiet[];
+  noi_bat?: NoiBat | null;
   goc_chieu?: GocChieuDayDu[];
   tat_ca_goc_chieu?: GocChieuDayDu[];
   phan_bo_nguyen_to?: { lua: number; dat: number; khi: number; nuoc: number };
@@ -566,6 +570,17 @@ export function KhungChiemTinh() {
 
           <BaDiemNoiBat kq={kq} en={en} />
 
+          <NoiBatBanDo
+            nb={kq.noi_bat}
+            en={en}
+            onChon={(ma) => {
+              setHtChon(ma);
+              setCapGocChon(null);
+              ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "noi_bat_xem", muc: ma });
+              document.querySelector('[data-testid="ct-chi-tiet-hanh-tinh"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+          />
+
           {/* Chuyển Vòng đơn Natal ↔ Vòng đôi Bi-Wheel Transit + Chọn ngày xem */}
           <div
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line/70 bg-surface/35 px-4 py-3"
@@ -679,7 +694,16 @@ export function KhungChiemTinh() {
                   <p className="mt-1.5 text-xs leading-relaxed text-fg">{chiTietChon.diem_sang}</p>
                   <p className="mt-1 text-xs leading-relaxed text-fg-muted">{chiTietChon.nen_de_y}</p>
                   <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.viec_ung_dung}</p>
-                  {chiTietChon.y_nha && (
+                  {chiTietChon.theo_nha ? (
+                    <div className="mt-2 border-t border-line/50 pt-2" data-testid="ct-theo-nha">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                        {en ? `In house ${chiTietChon.nha}` : `Ở nhà ${chiTietChon.nha}`}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-fg">{chiTietChon.theo_nha.diem_sang}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-fg-muted">{chiTietChon.theo_nha.nen_de_y}</p>
+                      <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.theo_nha.viec_ung_dung}</p>
+                    </div>
+                  ) : chiTietChon.y_nha && (
                     <p className="mt-1.5 border-t border-line/50 pt-1.5 text-[11px] text-fg-muted">{chiTietChon.y_nha}</p>
                   )}
                 </div>
