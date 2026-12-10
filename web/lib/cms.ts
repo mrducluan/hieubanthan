@@ -3,10 +3,12 @@
 //   CMS_API_KEY         khoá API của tài khoản "Máy đọc" — CHỈ dùng khi xem trước bản nháp (draft mode).
 //   CMS_PREVIEW_SECRET  ký link xem trước (CMS tạo, web kiểm)       CMS_WEBHOOK_SECRET  CMS báo web xoá cache
 // Cache: thẻ "cms", 5 phút; CMS báo đổi → /api/cms/lam-moi xoá ngay. CMS chậm/lỗi → coi như không có bài (không vỡ trang).
+import { LoiCms, xuLyLoiCms } from "@/lib/cms-loi";
 import { xepLienQuan } from "@/lib/lien-quan";
 import type { BieuTuong, MucMenu } from "@/lib/menu-dau-trang";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
+export { LoiCms };
 export const TAG_CMS = "cms";
 
 export type AnhCms = {
@@ -52,9 +54,13 @@ export const TINH_NANG_MAC_DINH: TinhNangCms = {
 export const cmsUrl = () => (process.env.CMS_URL || "").replace(/\/+$/, "");
 export const coCms = () => Boolean(cmsUrl());
 
-type Goi = { nhap?: boolean; hanMs?: number; /** Thẻ cache thêm ngoài "cms" (vd "trang:/tu-vi" — ND). */ the?: string[] };
+type Goi = {
+  nhap?: boolean; hanMs?: number; /** Thẻ cache thêm ngoài "cms" (vd "trang:/tu-vi" — ND). */ the?: string[];
+  /** CMS lỗi / quá hạn / 5xx → ném LoiCms thay vì trả null (chỉ 404 mới là "không có"). Dùng khi null sẽ thành trang 404. */
+  nem?: boolean;
+};
 
-export async function goiCms<T>(duong: string, { nhap = false, hanMs = 4_000, the = [] }: Goi = {}): Promise<T | null> {
+export async function goiCms<T>(duong: string, { nhap = false, hanMs = 4_000, the = [], nem = false }: Goi = {}): Promise<T | null> {
   const goc = cmsUrl();
   if (!goc) return null;
   const headers: Record<string, string> = { accept: "application/json" };
@@ -65,10 +71,11 @@ export async function goiCms<T>(duong: string, { nhap = false, hanMs = 4_000, th
       signal: AbortSignal.timeout(hanMs),
       ...(nhap ? { cache: "no-store" as const } : { next: { revalidate: 300, tags: [TAG_CMS, ...the] } }),
     });
-    if (!r.ok) return null;
+    if (!r.ok) return xuLyLoiCms(duong, nem, r.status);
     return (await r.json()) as T;
-  } catch {
-    return null;
+  } catch (e) {
+    if (e instanceof LoiCms) throw e;
+    return xuLyLoiCms(duong, nem);
   }
 }
 
@@ -150,14 +157,14 @@ export async function baiCms(slug: string, nhap = false): Promise<{ bai: BaiCms 
   if (chuan) {
     const r = await goiCms<{ docs: BaiCms[] }>(`/api/bai-viet?${tv({
       where: { slug: { equals: slug } }, limit: 1, depth: 2, ...(nhap ? { draft: "true" } : {}),
-    })}`, { nhap });
+    })}`, { nhap, nem: true });
     const bai = r?.docs?.[0];
     if (bai && (nhap || bai._status !== "draft")) return { bai };
   }
   if (nhap) return null;
   const cu = await goiCms<{ docs: { slug: string }[] }>(`/api/bai-viet?${tv({
     where: { slug_cu: { in: slug } }, limit: 1, depth: 0, select: { slug: true },
-  })}`);
+  })}`, { nem: true });
   const moi = cu?.docs?.[0]?.slug;
   return moi && moi !== slug ? { chuyen: moi } : null;
 }

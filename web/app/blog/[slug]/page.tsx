@@ -18,7 +18,7 @@ import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog } from "@/lib/the-lap";
 import { MANG_HINH } from "@/app/og/hinh";
 import { boLap } from "@/lib/the-lap-cms";
-import { anhCms, baiCms, baiLienQuan, coCms, keMuaCms, tinhNangCms } from "@/lib/cms";
+import { anhCms, baiCms, LoiCms, baiLienQuan, coCms, keMuaCms, tinhNangCms } from "@/lib/cms";
 import { keMuaHienTai, ngayVN } from "@/lib/ke-mua";
 import { namTuoiSeo } from "@/lib/nam";
 import { ganIdMucLuc } from "@/lib/muc-luc";
@@ -48,10 +48,16 @@ function anhNotFair(p: BaiNf): string {
   return `/og?tieu_de=${encodeURIComponent(p.title.slice(0, 110))}${(MANG_HINH as readonly string[]).includes(h) ? `&mang=${h}` : ""}`;
 }
 
+/** Tra bài CMS; CMS không trả lời được thì GIỮ lỗi (LoiCms) để quyết sau khi thử NotFair — null = thật sự không có bài. */
+async function traCms(slug: string, nhap: boolean) {
+  try { return { c: await baiCms(slug, nhap), loi: null as LoiCms | null }; }
+  catch (e) { if (e instanceof LoiCms) return { c: null, loi: e }; throw e; }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = slugTuUrl((await params).slug);
   const nhap = await duocXemNhap(`bai:${slug}`);   // SEC-2: nháp chỉ mở cho đúng bài được ký
-  const c = await baiCms(slug, nhap);
+  const { c, loi } = await traCms(slug, nhap);
   if (c && "bai" in c) {
     const b = c.bai;
     const duong = duongBlog(b.slug);
@@ -75,6 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   const p = await baiBlog(slug);
+  if (!p && loi) throw loi;   // CMS sập + không phải bài NotFair → lỗi tạm thời, không khai "không tìm thấy"
   if (!p) return { title: "Không tìm thấy", robots: { index: false } };
   const duong = duongBlog(slugChuan(p.slug));
   const moTa = moTaNotFair(p);
@@ -98,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const slug = slugTuUrl((await params).slug);
   const nhap = await duocXemNhap(`bai:${slug}`);   // SEC-2: nháp chỉ mở cho đúng bài được ký
-  const c = await baiCms(slug, nhap);
+  const { c, loi } = await traCms(slug, nhap);
   if (c && "chuyen" in c) permanentRedirect(duongBlog(c.chuyen));
   if (c && "bai" in c) {
     const [tn, lienQuan, kmCms, namXem] = await Promise.all([tinhNangCms(), baiLienQuan(c.bai), keMuaCms(), namTuoiSeo()]);
@@ -106,6 +113,7 @@ export default async function Page({ params }: Props) {
       namXem={namXem} keMua={keMuaHienTai(kmCms, ngayVN())} />;
   }
   const p = await baiBlog(slug);
+  if (!p && loi) throw loi;   // CMS sập (không phải "không có bài") → 5xx tạm thời để Google giữ URL, KHÔNG phải 404
   if (!p) notFound();
   // BLOG-7: đường dẫn lệch chuẩn (slug gốc NotFair còn "đ", chữ hoa…) → 308 về đường dẫn không dấu, một bước.
   const chuan = slugChuan(p.slug);
