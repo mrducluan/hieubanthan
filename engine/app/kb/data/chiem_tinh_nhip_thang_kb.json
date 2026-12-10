@@ -1,6 +1,6 @@
 {
- "_nguon": "CT-NT — nhịp từng tháng của Báo cáo chiêm tinh: Mặt Trời, Thuỷ tinh, Kim tinh, Hoả tinh đi qua nhà gốc; trăng mới, trăng tròn rơi vào nhà gốc; hành tinh đi lùi; năm hạn chia tháng (monthly profection, Vettius Valens — Anthology IV); Mộc tinh, Thổ tinh đổi nhà. Ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích nguyên văn sách nào. Bản nháp do máy soạn, chờ chủ dự án đọc duyệt.",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_nguon": "CT-NT — nhịp từng tháng của Báo cáo chiêm tinh: Mặt Trời, Thuỷ tinh, Kim tinh, Hoả tinh đi qua nhà gốc; trăng mới, trăng tròn rơi vào nhà gốc; hành tinh đi lùi; năm hạn chia tháng (monthly profection, Vettius Valens — Anthology IV); Mộc tinh, Thổ tinh đổi nhà. Ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích nguyên văn sách nào. Chủ dự án đọc duyệt 2026-12-10.",
+ "_trang_thai": "bien_tap",
  "source_id": "bien_tap_chiem_tinh_2026",
  "school_id": "chiem_tinh_tay",
  "nhip": {
@@ -251,7 +251,7 @@
    "suc_khoe": {
     "tot": "Hợp để quay lại một thói quen tốt đã bỏ.",
     "luu_y": "Giờ giấc dễ xáo trộn, đầu óc căng.",
-    "viec": "Quay lại một thói quen tốt đã bỏ; nếu có lịch khám thì xác nhận lại giờ."
+    "viec": "Chọn lại một thói quen cũ (đi bộ, ngủ trước 11 giờ) và giữ trong hai tuần; nếu có lịch khám thì xác nhận lại giờ."
    }
   },
   "nghich_kim_tinh": {
@@ -267,8 +267,8 @@
    },
    "tinh_cam": {
     "tot": "Hợp để hiểu lại mình cần gì trong tình cảm.",
-    "luu_y": "Tình cảm chùng xuống, người cũ có thể liên lạc; chưa nên quyết chuyện lớn của hai người.",
-    "viec": "Tự hỏi mình cần gì trong mối quan hệ; chưa vội quyết chuyện lớn của hai người."
+    "luu_y": "Tình cảm chùng xuống, dễ so người ấy với người cũ; người cũ có thể liên lạc lại.",
+    "viec": "Viết ra ba điều bạn cần trong mối quan hệ; chuyện lớn của hai người (cưới hỏi, dọn về chung, chia tay) để sau quãng này mới quyết."
    },
    "gia_dinh": {
     "tot": "Hợp để nói lời cảm ơn, làm lành chuyện cũ trong nhà.",
@@ -282,20 +282,20 @@
    },
    "suc_khoe": {
     "tot": "Hợp để nghỉ ngơi, chăm mình theo cách đơn giản.",
-    "luu_y": "Dễ chiều mình quá hoặc chê mình quá; chưa nên thay đổi lớn về ngoại hình.",
-    "viec": "Giữ bữa ăn, giấc ngủ đều; chưa vội làm thay đổi lớn về ngoại hình."
+    "luu_y": "Dễ chiều mình quá hoặc chê mình quá, sinh ý muốn đổi hẳn vẻ ngoài.",
+    "viec": "Giữ bữa ăn, giấc ngủ đều; thay đổi lớn về ngoại hình để sau quãng này hãy làm."
    }
   },
   "nghich_hoa_tinh": {
    "tien_bac": {
-    "tot": "Hợp để sửa cách kiếm tiền đang tốn sức mà ít kết quả.",
-    "luu_y": "Kiếm tiền thấy chậm, dễ bực; chưa nên mở khoản mới.",
-    "viec": "Rà lại cách đang kiếm tiền, sửa chỗ tốn sức mà ít kết quả; chưa mở khoản mới."
+    "tot": "Thấy rõ cách kiếm tiền nào đang tốn sức mà ít kết quả, hợp để sửa.",
+    "luu_y": "Kiếm tiền thấy chậm, dễ bực rồi liều một khoản mới để gỡ.",
+    "viec": "Liệt kê các nguồn thu, ghi cạnh mỗi nguồn số giờ bạn bỏ ra; khoản đầu tư hay việc làm ăn mới để sau quãng này hãy mở."
    },
    "cong_viec": {
     "tot": "Hợp để hoàn thiện việc đang có, sửa lỗi cũ.",
     "luu_y": "Tiến độ chậm, có việc phải làm lại, dễ nén giận.",
-    "viec": "Hoàn thiện việc đang có thay vì khởi động dự án mới."
+    "viec": "Chọn một việc đang dở, sửa cho xong hẳn rồi mới nhận việc mới; cơn giận thì nói ra sớm bằng lời bình tĩnh."
    },
    "tinh_cam": {
     "tot": "Hợp để hiểu điều gì làm mình bực trong quan hệ.",
@@ -305,7 +305,7 @@
    "gia_dinh": {
     "tot": "Hợp để xử lý một việc tồn đọng trong nhà.",
     "luu_y": "Mâu thuẫn cũ dễ nổi lại; việc sửa nhà hay chậm.",
-    "viec": "Xử lý một việc tồn đọng trong nhà thay vì bắt đầu việc sửa chữa lớn."
+    "viec": "Chọn một việc tồn đọng nhỏ (thứ đang hỏng, giấy tờ còn thiếu) và làm xong trong tháng; việc sửa chữa lớn để sau."
    },
    "hoc_xa": {
     "tot": "Hợp để học chậm mà chắc, chia nhỏ mục tiêu.",

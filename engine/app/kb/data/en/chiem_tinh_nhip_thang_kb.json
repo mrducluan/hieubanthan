@@ -251,7 +251,7 @@
    "suc_khoe": {
     "tot": "A good time to return to a good habit you dropped.",
     "luu_y": "Timing slips easily and the mind feels tense.",
-    "viec": "Return to one good habit you dropped; if you have an appointment, reconfirm the time."
+    "viec": "Pick up one old habit again (a daily walk, bed before 11) and keep it for two weeks; if you have an appointment, reconfirm the time."
    }
   },
   "nghich_kim_tinh": {
@@ -267,8 +267,8 @@
    },
    "tinh_cam": {
     "tot": "A good time to understand again what you need in love.",
-    "luu_y": "Love dips and an ex may get in touch; hold off on big joint decisions.",
-    "viec": "Ask yourself what you need from the relationship; hold off on big joint decisions."
+    "luu_y": "Love dips and you may compare your partner with an ex; an ex may get in touch.",
+    "viec": "Write down three things you need from the relationship; leave the big joint decisions (engagement, moving in, parting) until this stretch has passed."
    },
    "gia_dinh": {
     "tot": "A good time to say thank you and make up over old matters at home.",
@@ -282,20 +282,20 @@
    },
    "suc_khoe": {
     "tot": "A good time to rest and care for yourself simply.",
-    "luu_y": "You may over-indulge or be too hard on yourself; hold off on major changes to your looks.",
-    "viec": "Keep meals and sleep regular; hold off on major changes to your appearance."
+    "luu_y": "You may over-indulge or be too hard on yourself, and feel an urge to change your looks completely.",
+    "viec": "Keep meals and sleep regular; leave any major change to your appearance until this stretch has passed."
    }
   },
   "nghich_hoa_tinh": {
    "tien_bac": {
-    "tot": "A good time to fix ways of earning that cost effort for little return.",
-    "luu_y": "Earning feels slow and frustrating; hold off on new ventures.",
-    "viec": "Review how you earn and fix what costs effort for little return; hold off on new ventures."
+    "tot": "You see clearly which ways of earning cost effort for little return — a good time to fix them.",
+    "luu_y": "Earning feels slow, and frustration may push you into a risky new venture to make up for it.",
+    "viec": "List your income sources and note the hours each one takes; leave new investments or ventures until this stretch has passed."
    },
    "cong_viec": {
     "tot": "A good time to polish what you have and fix old errors.",
     "luu_y": "Progress slows, some work must be redone and anger gets bottled up.",
-    "viec": "Polish what you already have rather than launching a new project."
+    "viec": "Pick one unfinished task and finish it properly before taking on anything new; voice anger early and calmly."
    },
    "tinh_cam": {
     "tot": "A good time to understand what irritates you in the relationship.",
@@ -305,7 +305,7 @@
    "gia_dinh": {
     "tot": "A good time to settle one lingering household matter.",
     "luu_y": "Old conflicts flare up again; home repairs run late.",
-    "viec": "Settle one lingering household matter rather than starting a big repair."
+    "viec": "Pick one small lingering task (something broken, a missing paper) and finish it this month; leave big repairs for later."
    },
    "hoc_xa": {
     "tot": "A good time to learn slowly but surely, in small steps.",
