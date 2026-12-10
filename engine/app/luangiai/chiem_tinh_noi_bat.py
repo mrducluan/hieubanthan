@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 from app import ngon_ngu
-from app.calc import chiem_tinh_noi_bat as cnb
+from app.calc import chiem_tinh_noi_bat as cnb  # noqa: F401  (chiem_tinh dùng lại)
 from app.kb import nap
 from app.luangiai import chiem_tinh_cap_goc
 

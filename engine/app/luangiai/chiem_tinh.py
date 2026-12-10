@@ -164,6 +164,22 @@ def _cau_noi_dong_tay(
     }
 
 
+_DIEM_RIENG = ("mat_troi", "mat_trang", "asc", "mc")
+_GOC_MANH = ("trung_hop", "vuong_goc", "doi_xung")
+_HT_NANG = ("tho_tinh", "diem_vuong", "thien_vuong", "hai_vuong")
+
+
+def _xep_transit(ds: list[dict], natal: dict) -> list[dict]:
+    """CT-NB đợt 3 (ý "Top 3" của PR #495): xếp transit theo độ RIÊNG với người xem, không chấm điểm — chạm Mặt Trời,
+    Mặt Trăng, Cung Mọc, Thiên Đỉnh hoặc chủ tinh bản đồ trước; góc trùng / vuông / đối trước góc thuận; hành tinh chậm
+    hơn trước Mộc tinh; rồi theo sai số. Ba mục đầu gắn `top`."""
+    ct = chiem_tinh_noi_bat.cnb.chu_tinh_ban_do(natal)
+    rieng = set(_DIEM_RIENG) | ({ct["ma"]} if ct else set())
+    xep = sorted(ds, key=lambda t: (t["natal"] not in rieng, t["loai"] not in _GOC_MANH,
+                                    t["transit"] not in _HT_NANG, t["sai_so"]))
+    return [{**t, "top": i < 3} for i, t in enumerate(xep)]
+
+
 def _dinh_dang_goc(ds_raw: list[dict], kb_ht: dict, kb_gc: dict, theo_cap: bool = False) -> list[dict]:
     """`theo_cap` (chỉ bản đồ gốc một người): cặp hành tinh có lời riêng thì `cach_doc` là lời của đúng cặp + `viec`,
     lời chung của loại góc giữ ở `cach_doc_chung`."""
@@ -377,8 +393,10 @@ def doc_ban_do_chiem_tinh(
                 "ten_loai": kb_gc["loai_goc"][t["loai"]]["ten"],
                 "tinh_chat": kb_gc["loai_goc"][t["loai"]]["tinh_chat"],
                 "cach_doc": kb_gc["loai_goc"][t["loai"]]["cach_doc"],
+                # CT-NB đợt 3: vào / ra sai số + các lần chạm đúng (giờ VN); None khi không xác định được.
+                "khung": ctt.khung_thoi_gian_transit(natal, t["transit"], t["loai"], t["natal"], hn),
             }
-            for t in transit["goc_chieu_transit"][:12]
+            for t in _xep_transit(transit["goc_chieu_transit"][:12], natal)
         ],
         "hanh_tinh_transit": ds_ht_transit,
         "moc_chu_ky_doi": moc_doi,

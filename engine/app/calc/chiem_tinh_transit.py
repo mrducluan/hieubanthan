@@ -228,3 +228,78 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
 
 # Tên công khai cho tầng CALC khác (dự báo 12 tháng) — một hàm tìm lần đi qua, không chép thuật toán.
 lan_di_qua = _lan_di_qua
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# CT-NB đợt 3 — khung thời gian của MỘT góc transit đang có: vào sai số, các lần chạm đúng (nghịch hành 2–3 lần),
+# ra sai số. Ý từ PR #495, viết lại: dùng chung `_lan_di_qua` (một phép tìm lần đi qua), ngày theo giờ Việt Nam.
+# ---------------------------------------------------------------------------------------------------------------------
+ORB_TRANSIT = 3.5                      # cùng ngưỡng `tinh_transit`
+# Nửa cửa sổ tìm (ngày) và khoảng hở tối đa giữa hai đoạn trong sai số còn coi là MỘT đợt (vòng nghịch hành).
+_NUA_CUA_SO = {"moc_tinh": 300, "tho_tinh": 450, "thien_vuong": 700, "hai_vuong": 1000, "diem_vuong": 1100}
+_HO_TOI_DA = {"moc_tinh": 120, "tho_tinh": 160, "thien_vuong": 200, "hai_vuong": 200, "diem_vuong": 200}
+_LECH_VN = dt.timedelta(hours=7)
+
+
+def _ngay_vn(t: dt.datetime) -> dt.date:
+    return (t + _LECH_VN).date()
+
+
+def khung_thoi_gian_transit(natal: dict, ma_tr: str, loai: str, ma_na: str, ngay_xem: dt.date) -> dict | None:
+    """Khung thời gian quanh `ngay_xem` của góc (`ma_tr` transit, `loai`, `ma_na` điểm gốc).
+
+    Trả None khi hành tinh không thuộc HANH_TINH_NGOAI / điểm gốc không có / ngày xem ngoài sai số.
+    `tu_ngay` / `den_ngay`: ngày vào / ra khỏi sai số ±3,5° (độ chính xác theo ngày); `mo_dau` / `mo_cuoi` khi chạm biên
+    cửa sổ tìm hoặc phạm vi lịch (không đoán ngày ngoài đó). `lan_dinh`: mọi lần chạm đúng góc trong đợt (ngày giờ VN);
+    rỗng = hành tinh áp sát rồi quay đầu, không chạm đúng (`loai_dinh = "ap_sat_khong_cham"`)."""
+    if ma_tr not in _NUA_CUA_SO:
+        return None
+    truc = natal.get("truc") or {}
+    if ma_na in ("asc", "mc"):
+        if ma_na not in truc:
+            return None
+        lon_na = truc[ma_na]["kinh_do"]
+    elif ma_na in natal["thien_the"]:
+        lon_na = natal["thien_the"][ma_na]["kinh_do"]
+    else:
+        return None
+    goc = next(g for m, g, _, _ in ctn.GOC_CHIEU_CHINH if m == loai)
+    t_xem = dt.datetime(ngay_xem.year, ngay_xem.month, ngay_xem.day, 12, 0)
+    lon_now, _ = ctl.vi_tri_hanh_tinh(ma_tr, t_xem)
+    dich = [(lon_na + goc) % 360.0, (lon_na - goc) % 360.0]
+    lon_dich = min(dich, key=lambda d: abs(((lon_now - d + 180.0) % 360.0) - 180.0))
+
+    def lech(t: dt.datetime) -> float:
+        return abs(_lech_co_dau(ma_tr, t, lon_dich))
+
+    if lech(t_xem) > ORB_TRANSIT:
+        return None
+    nua, ho = _NUA_CUA_SO[ma_tr], _HO_TOI_DA[ma_tr]
+    tu_cs, den_cs = max(t_xem - dt.timedelta(days=nua), _LICH_TU), min(t_xem + dt.timedelta(days=nua), _LICH_DEN)
+
+    def bien(huong: int) -> tuple[dt.datetime, bool]:
+        """Đi từ ngày xem ra một phía; khoảng ra ngoài sai số ngắn hơn `ho` ngày (vòng nghịch hành) vẫn tính cùng đợt."""
+        t, cuoi_trong, ngoai = t_xem, t_xem, 0
+        while True:
+            t2 = t + dt.timedelta(days=huong)
+            if t2 < tu_cs or t2 > den_cs:
+                return cuoi_trong, ngoai == 0       # tới biên mà vẫn trong sai số: không biết ngày thật
+            t = t2
+            if lech(t) <= ORB_TRANSIT:
+                cuoi_trong, ngoai = t, 0
+            else:
+                ngoai += 1
+                if ngoai > ho:
+                    return cuoi_trong, False
+
+    tu, mo_dau = bien(-1)
+    den, mo_cuoi = bien(1)
+    lan = _lan_di_qua(ma_tr, lon_dich, tu, den)
+    return {
+        "tu_ngay": _ngay_vn(tu).isoformat(),
+        "den_ngay": _ngay_vn(den).isoformat(),
+        "mo_dau": mo_dau,
+        "mo_cuoi": mo_cuoi,
+        "lan_dinh": [_ngay_vn(x).isoformat() for x in lan],
+        "loai_dinh": "ap_sat_khong_cham" if not lan else ("mot_lan" if len(lan) == 1 else "nhieu_lan"),
+    }

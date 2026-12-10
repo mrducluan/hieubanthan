@@ -18,6 +18,7 @@ import { BanDoSaoSvg, ChuGiaiBanDo, type GocChieuBieuDo, type GocChieuCheoBieuDo
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
+import { KhungTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -82,6 +83,9 @@ interface KetQuaBanDo {
       sai_so: number;
       tinh_chat?: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
       cach_doc: string;
+      /** CT-NB đợt 3: xếp theo độ riêng (engine), ba mục đầu `top`; khung vào / chạm / ra sai số. */
+      top?: boolean;
+      khung?: KhungThoiGian | null;
     }[];
     hanh_tinh_transit?: HanhTinhBieuDo[];
     moc_chu_ky_doi?: MocChuKyDoi[];
@@ -768,11 +772,12 @@ export function KhungChiemTinh() {
                 </p>
                 <p className="text-fg-muted">{kq.van_han.jupiter_return.dien_giai}</p>
                 <ul className="space-y-2 pt-1">
-                  {kq.van_han.transit_noi_bat.slice(0, 4).map((t, idx) => (
+                  {kq.van_han.transit_noi_bat.slice(0, 3).map((t, idx) => (
                     <li key={idx} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
                       <span className="font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</span>{" "}
                       <span className="text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
                       <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                      <KhungTransit k={t.khung} en={en} />
                     </li>
                   ))}
                 </ul>

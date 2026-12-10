@@ -1,6 +1,7 @@
 {
  "_nguon": "CT-NB đợt 2: lời riêng 35 cặp hành tinh (bỏ cặp hai hành tinh chậm — nét cả lứa sinh) theo ba nhóm góc chiếu: trùng (0°), thuận (60°, 120°), căng (90°, 180°); ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích sách.",
- "_trang_thai": "nhap_ai_cho_duyet",
+ "_trang_thai": "bien_tap",
+ "_duyet": "Chủ dự án đọc duyệt 2026-12-10",
  "source_id": "bien_tap_chiem_tinh_2026",
  "school_id": "chiem_tinh_tay",
  "nhom_goc": {
@@ -438,7 +439,7 @@
    },
    "thuan": {
     "y": "Bạn làm việc hăng và thường gặp đúng lúc để làm.",
-    "viec": "Lên kế hoạch cho việc lớn vào những lúc bạn có nhiều sức nhất trong năm."
+    "viec": "Ghi lại tháng nào trong năm bạn thấy sung sức nhất, dồn việc lớn vào đúng những tháng đó."
    },
    "cang": {
     "y": "Bạn dễ làm quá sức, liều hơn cần thiết.",
