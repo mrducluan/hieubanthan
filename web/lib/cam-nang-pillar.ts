@@ -2,6 +2,8 @@
 // Mỗi mục cung cấp: (1) danh sách định nghĩa <ul><li><strong>Tên</strong>: định nghĩa 1 câu</li></ul> dễ trích xuất,
 // (2) bảng so sánh <table> khi trang có nhiều trường phái/hệ thống, (3) lưới liên kết trực tiếp tới trang con cốt lõi
 // (giảm click-depth cho Googlebot & AI), và (4) ngày cập nhật chuẩn ISO cho <time> + WebPage.dateModified.
+// LANG-4: bản tiếng Anh ở lib/cam-nang-pillar-en.ts (cùng khuôn, khoá theo đường dẫn Việt).
+import { CAM_NANG_PILLAR_EN } from "@/lib/cam-nang-pillar-en";
 
 export interface MucCamNang {
   ten: string;
@@ -243,6 +245,11 @@ export const CAM_NANG_PILLAR: Record<string, CamNangPillar> = {
     },
   },
 };
+
+/** Cẩm nang của trang trụ theo ngôn ngữ. Bản Anh khoá theo đường dẫn VIỆT (truyền đường dẫn Việt vào). */
+export function camNangPillarTheo(duongVi: string, en: boolean): CamNangPillar | null {
+  return (en ? CAM_NANG_PILLAR_EN : CAM_NANG_PILLAR)[duongVi] ?? null;
+}
 
 export function camNangPillar(duong: string): CamNangPillar | null {
   return CAM_NANG_PILLAR[duong] ?? null;

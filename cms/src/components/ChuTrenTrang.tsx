@@ -2,16 +2,19 @@
 // ND-7 — tab "Chữ trên trang": mỗi đoạn chữ cố định của URL (nhãn, tiêu đề mục, chip, bảng so sánh…) là một dòng: chữ
 // gốc trong code (chỉ đọc, từ sổ trang của web — mac_dinh.chu) + ô gõ chữ thay. Lưu vào ô json `chu` = { khoá: chữ }.
 // Để trống = web dùng chữ gốc. `*đoạn*` = đoạn nhấn; `{bien}` = giá trị web điền (giữ nguyên dấu ngoặc nhọn).
-import { useField, useFormFields } from "@payloadcms/ui";
+import { useField, useFormFields, useLocale } from "@payloadcms/ui";
 import { useMemo, useState } from "react";
 
-type MucChu = { nhan?: string; mac_dinh?: string; toi_da?: number; nhom?: string; lua_chon?: { gia_tri: string; nhan: string }[] };
+type MucChu = { nhan?: string; mac_dinh?: string; mac_dinh_en?: string; toi_da?: number; nhom?: string; lua_chon?: { gia_tri: string; nhan: string }[] };
 
 const khung: React.CSSProperties = { border: "1px solid var(--theme-elevation-150)", borderRadius: 8, padding: 12, marginBottom: 12 };
 
 export function ChuTrenTrang({ path }: { path: string }) {
   const { value, setValue } = useField<Record<string, string> | null>({ path });
   const macDinh = useFormFields(([f]) => f.mac_dinh?.value) as { chu?: Record<string, MucChu> } | null | undefined;
+  // LANG-2: ô `chu` là localized — chọn English ở nút ngôn ngữ thì "Gốc" là chữ tiếng Anh trong code (cột `en` của bảng chữ).
+  const en = useLocale()?.code === "en";
+  const goc = (m: MucChu) => (en ? m.mac_dinh_en ?? "" : m.mac_dinh ?? "");
   const bang = macDinh?.chu ?? {};
   const [loc, setLoc] = useState("");
   const giaTri = value && typeof value === "object" ? value : {};
@@ -20,7 +23,7 @@ export function ChuTrenTrang({ path }: { path: string }) {
     const m = new Map<string, [string, MucChu][]>();
     for (const [k, v] of Object.entries(bang)) {
       const q = loc.trim().toLowerCase();
-      if (q && ![k, v.nhan, v.mac_dinh, giaTri[k]].some((x) => String(x ?? "").toLowerCase().includes(q))) continue;
+      if (q && ![k, v.nhan, goc(v), giaTri[k]].some((x) => String(x ?? "").toLowerCase().includes(q))) continue;
       const n = v.nhom || "Khác";
       m.set(n, [...(m.get(n) ?? []), [k, v]]);
     }
@@ -63,13 +66,13 @@ export function ChuTrenTrang({ path }: { path: string }) {
                 </div>
               );
             }
-            const v = giaTri[k] ?? "", toiDa = m.toi_da ?? 300, dai = (m.mac_dinh ?? "").length > 70 || toiDa > 120;
+            const v = giaTri[k] ?? "", toiDa = m.toi_da ?? 300, dai = goc(m).length > 70 || toiDa > 120;
             const Nhap = dai ? "textarea" : "input";
             return (
               <div key={k} style={{ marginTop: 12 }} data-khoa={k}>
                 <label htmlFor={`chu-${k}`} style={{ display: "block", fontSize: 13, fontWeight: 600 }}>{m.nhan || k}</label>
-                <p style={{ margin: "2px 0 4px", fontSize: 12, opacity: 0.7 }}>Gốc: {m.mac_dinh}</p>
-                <Nhap id={`chu-${k}`} value={v} maxLength={toiDa} placeholder={m.mac_dinh} rows={dai ? 3 : undefined}
+                <p style={{ margin: "2px 0 4px", fontSize: 12, opacity: 0.7 }}>Gốc{en ? " (English)" : ""}: {goc(m) || "— chưa có chữ tiếng Anh trong code, web dùng chữ Việt chỉ khi trang chưa mở bản Anh"}</p>
+                <Nhap id={`chu-${k}`} value={v} maxLength={toiDa} placeholder={goc(m)} rows={dai ? 3 : undefined}
                   onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => dat(k, e.target.value)}
                   style={{ width: "100%", padding: "6px 10px", fontFamily: "inherit" }} />
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, opacity: 0.65 }}>

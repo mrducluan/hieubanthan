@@ -183,6 +183,18 @@ export async function layNoiDungTrang(duong: string, bien: Record<string, string
   return gopNoiDung(duong, macDinh, r?.docs?.[0] ?? null, m?.docs?.[0] ?? null, { ...(cum?.bien ?? {}), ...bien });
 }
 
+/** LANG-2: chữ trên trang bản TIẾNG ANH của một URL, đã xuất bản ở CMS (ô `chu`, locale en, không rơi về tiếng Việt). Chỉ đọc
+ *  ô `chu` — SEO / khối / hình của trang Anh vẫn do code quyết. CMS chưa nối / lỗi / chưa có chữ → {} (taoChu dùng cột `en` của
+ *  bảng chữ). Trả bản thô: `taoChu(bang, chu, "en")` tự lọc theo bảng (khoá lạ, thẻ HTML, độ dài). */
+export async function layChuTrangEn(duong: string): Promise<Record<string, string>> {
+  if (!duongHopLe(duong)) return {};
+  const r = await goiCms<{ docs?: { chu?: unknown }[] }>(`/api/noi-dung-trang?${tv({ ...theoCheDo(false, { duong: { equals: duong } }),
+    limit: 1, depth: 0, locale: "en", "fallback-locale": "none", select: { chu: true } })}`, { hanMs: HAN, the: [theTrang(duong)] });
+  const chu = r?.docs?.[0]?.chu;
+  if (!chu || typeof chu !== "object" || Array.isArray(chu)) return {};
+  return Object.fromEntries(Object.entries(chu as Record<string, unknown>).filter((e): e is [string, string] => typeof e[1] === "string"));
+}
+
 /** ND-7: H1 + lời dẫn đã xuất bản của nhiều URL trong MỘT lần gọi (thẻ chủ đề ở /kien-thuc và khối "Kiến thức …" của
  *  trang công cụ: sửa tên/mô tả trang chủ đề ở CMS thì thẻ trỏ tới nó đổi theo). Lỗi / CMS chưa nối → {}. */
 export async function layDauNhieuTrang(duongs: string[]): Promise<Record<string, { ten: string | null; moTa: string | null }>> {

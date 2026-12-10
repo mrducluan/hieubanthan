@@ -29,7 +29,7 @@ const BAI_DAY = () => ({
   ...(tt.ky === "tham_dinh" ? { nguoi_tham_dinh: NGUOI, ngay_tham_dinh: "2026-10-20T00:00:00Z" } : {}),
   ...(tt.ky === "tac_gia" ? { tac_gia: NGUOI } : {}),
 });
-const MAC_DINH = () => ({ loiDi: null, trang: {}, soBaiTheoMang: 3, ky: "ban_bien_tap", mang: null, oTra: null, keMua: { che_do: "tat" } });
+const MAC_DINH = () => ({ loiDi: null, trang: {}, trangEn: {}, chuChung: null, chuChungEn: null, soBaiTheoMang: 3, ky: "ban_bien_tap", mang: null, oTra: null, keMua: { che_do: "tat" } });
 let tt = MAC_DINH();
 
 const json = (res, o, code = 200) => { res.statusCode = code; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); };
@@ -59,9 +59,12 @@ http.createServer((req, res) => {
     const ds = [...(tt.baiThem ?? []), ...BAI];
     return json(res, { docs: mang ? ds.filter((b) => b.mang === mang) : ds });
   }
+  // LANG-2: locale=en&fallback-locale=none → chỉ trả chữ tiếng Anh (tt.trangEn / tt.chuChungEn), không bao giờ rơi về tiếng Việt như CMS thật.
+  const laEn = u.searchParams.get("locale") === "en";
+  if (u.pathname === "/api/globals/chu-chung") return json(res, laEn ? { chu: tt.chuChungEn ?? null } : { chu: tt.chuChung ?? null });
   if (u.pathname === "/api/noi-dung-trang") {
     const d = u.searchParams.get("where[duong][equals]");
-    const t = d && tt.trang[d];
+    const t = d && (laEn ? tt.trangEn?.[d] : tt.trang[d]);
     return json(res, { docs: t ? [{ duong: d, _status: "published", ...t }] : [] });
   }
   if (u.pathname.startsWith("/api/")) return json(res, { docs: [] });

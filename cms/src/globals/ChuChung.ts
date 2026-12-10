@@ -11,7 +11,7 @@ import { kiemTrang } from "../lib/noi-dung-trang";
 const locVaKiem: GlobalBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (req.context?.dongBo) return data;
   data.mac_dinh = (originalDoc as { mac_dinh?: unknown } | undefined)?.mac_dinh ?? null;
-  data.chu = locChuCms(bangCua(data.mac_dinh), data.chu);
+  data.chu = locChuCms(bangCua(data.mac_dinh), data.chu, req?.locale);
   const kq = kiemTrang({ chu: data.chu }, { locale: req?.locale });
   if (kq.chan.length) throw new APIError("Chưa lưu được — sửa các lỗi sau: " + kq.chan.map((m) => m.thong_diep).join(" · "), 400, null, true);
   return data;

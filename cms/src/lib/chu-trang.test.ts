@@ -54,3 +54,14 @@ test("mục chọn (cỡ chữ): chỉ nhận giá trị trong danh sách, trùn
   assert.equal(locChuCms(bang, { "co.h1": "to-dung-dung" }), null);
   assert.equal(locChuCms(bang, { "co.h1": "<b>lon</b>" }), null);
 });
+
+// LANG-2: ô `chu` localized — bản Anh so với chữ gốc TIẾNG ANH; chữ trùng gốc của ngôn ngữ đó bị bỏ, chữ Việt gõ nhầm vào ô Anh vẫn giữ (người duyệt đọc).
+test("locChuCms theo locale: bản Anh so với mac_dinh_en", () => {
+  const bang = { "dau.chip_1": { nhan: "Chip 1", mac_dinh: "Không cần tài khoản", mac_dinh_en: "No account needed", toi_da: 40 } };
+  assert.equal(locChuCms(bang, { "dau.chip_1": "No account needed" }, "en"), null);
+  assert.deepEqual(locChuCms(bang, { "dau.chip_1": "Free, no sign-up" }, "en"), { "dau.chip_1": "Free, no sign-up" });
+  assert.equal(locChuCms(bang, { "dau.chip_1": "Không cần tài khoản" }, "vi"), null);
+  // bản Việt không bị chữ Anh làm trùng; bản Anh không có chữ Anh gốc → mọi chữ gõ đều giữ
+  assert.deepEqual(locChuCms(bang, { "dau.chip_1": "No account needed" }, "vi"), { "dau.chip_1": "No account needed" });
+  assert.deepEqual(locChuCms({ k: { mac_dinh: "x" } }, { k: "y" }, "en"), { k: "y" });
+});

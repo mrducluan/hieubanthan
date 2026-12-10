@@ -2,7 +2,7 @@
 // gửi). Chỉ giữ khoá có trong bảng, chữ thuần (bỏ thẻ HTML), cắt theo giới hạn, bỏ ô trống / trùng chữ gốc. Web lọc lại
 // lần nữa khi đọc (web/lib/chu-trang.ts locChu) — hai lớp, cùng luật.
 
-export type MucChuCms = { nhan?: string; mac_dinh?: string; toi_da?: number; nhom?: string; lua_chon?: { gia_tri: string; nhan: string }[] };
+export type MucChuCms = { nhan?: string; mac_dinh?: string; /** LANG-2: chữ gốc tiếng Anh (cột `en` của bảng chữ web). */ mac_dinh_en?: string; toi_da?: number; nhom?: string; lua_chon?: { gia_tri: string; nhan: string }[] };
 export type BangChuCms = Record<string, MucChuCms>;
 
 const KHOA = /^[a-z0-9_]+(\.[a-z0-9_]+)*$/;
@@ -13,8 +13,12 @@ export const bangCua = (macDinh: unknown): BangChuCms => {
   return chu && typeof chu === "object" && !Array.isArray(chu) ? (chu as BangChuCms) : {};
 };
 
-/** Ô `chu` sau khi lọc; không còn gì → null (cột jsonb để trống). */
-export function locChuCms(bang: BangChuCms, chu: unknown): Record<string, string> | null {
+/** Chữ gốc của một mục theo ngôn ngữ đang sửa (locale "en" → chữ tiếng Anh trong code, không có thì rỗng). */
+export const chuGoc = (m: MucChuCms, locale?: string | null): string => (locale === "en" ? m.mac_dinh_en ?? "" : m.mac_dinh ?? "");
+
+/** Ô `chu` sau khi lọc; không còn gì → null (cột jsonb để trống). `locale`: ô `chu` là localized — chữ trùng chữ gốc CỦA NGÔN NGỮ ĐÓ bị bỏ
+ *  (bản Anh so với chữ Anh, không so với chữ Việt). */
+export function locChuCms(bang: BangChuCms, chu: unknown, locale?: string | null): Record<string, string> | null {
   if (!chu || typeof chu !== "object" || Array.isArray(chu)) return null;
   const ra: Record<string, string> = {};
   for (const [k, v] of Object.entries(chu as Record<string, unknown>)) {
@@ -25,7 +29,7 @@ export function locChuCms(bang: BangChuCms, chu: unknown): Record<string, string
       continue;
     }
     const s = v.replace(/<[^>]*>/g, "").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim().slice(0, m.toi_da ?? TOI_DA_CHU).trim();
-    if (s && s !== m.mac_dinh) ra[k] = s;
+    if (s && s !== chuGoc(m, locale)) ra[k] = s;
   }
   return Object.keys(ra).length ? ra : null;
 }

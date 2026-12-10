@@ -321,11 +321,12 @@ export const dangHien = (l: LichCms, now = Date.now()) =>
 const HAN_KHUNG = 1_500;
 
 /** ND-7 đợt 2: chữ dùng chung (global "chu-chung") — đã lọc theo bảng CHU_CHUNG; CMS trống / lỗi → {} (chữ gốc). */
-export async function chuChungCms(): Promise<Record<string, string>> {
-  const g = await goiCms<{ chu?: unknown }>("/api/globals/chu-chung?depth=0", { hanMs: HAN_KHUNG });
-  const { locChu } = await import("@/lib/chu-trang");
+export async function chuChungCms(ngonNgu: "vi" | "en" = "vi"): Promise<Record<string, string>> {
+  // LANG-2: bản Anh đọc locale en, KHÔNG rơi về tiếng Việt (fallback-locale=none) — ô chưa dịch → chữ `en` trong code.
+  const g = await goiCms<{ chu?: unknown }>(`/api/globals/chu-chung?depth=0${ngonNgu === "en" ? "&locale=en&fallback-locale=none" : ""}`, { hanMs: HAN_KHUNG });
+  const { locChu, locChuEn } = await import("@/lib/chu-trang");
   const { CHU_CHUNG } = await import("@/lib/chu/chung");
-  return locChu(CHU_CHUNG, g?.chu);
+  return (ngonNgu === "en" ? locChuEn : locChu)(CHU_CHUNG, g?.chu);
 }
 
 /** BLOG-14: global "Kệ theo mùa" (ke-mua). CMS chưa nối / lỗi → null (web dùng lịch mùa có sẵn trong lib/ke-mua.ts). */

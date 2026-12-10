@@ -25,7 +25,8 @@ const VI_CUA_EN: Record<string, string> = { ...Object.fromEntries(Object.entries
   // EN-ALL: trang công cụ mở bản Anh qua rewrite (một cây component) — lấy từ bảng lib/duong-en.json (cờ `mo`, không `rieng`).
   ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => [c.en, c.vi])) };
 // Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang công cụ rewrite.
-const TINH = [...CAP_DUONG.filter((c) => c.mo && c.rieng).map((c) => c.en),
+// LANG-3: trang chủ /en là rewrite của trang chủ bản Việt (không còn cờ `rieng`) nhưng VẪN phải có trong sitemap-en.
+const TINH = [...CAP_DUONG.filter((c) => c.mo && (c.rieng || c.vi === "/")).map((c) => c.en),
   ...CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => c.en)];
 
 // EN-ALL GĐ 3d: cụm kiến thức mở bản Anh (rewrite của trang cụm Việt) — trang cụm + mọi trang con có index, slug Anh từ

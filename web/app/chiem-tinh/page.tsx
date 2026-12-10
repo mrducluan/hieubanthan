@@ -10,15 +10,15 @@ import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import { KhungChiemTinh } from "@/components/chiem-tinh/KhungChiemTinh";
 import { CumKienThucTru } from "@/components/kien-thuc/CumKienThucTru";
-import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, siteUrl, urlDayDu, ldCongCu } from "@/lib/seo";
+import { anhBai, goiLd, ldAnh, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, urlDayDu, ldCongCu } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, kemHreflang, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
-import { ldDuongDanEn, metaCongCuEn } from "@/lib/en/seo";
+import { metaCongCuEn } from "@/lib/en/seo";
+import { TrangCongCu } from "@/components/cms/TrangCongCu";
 import { trangCongCuEn } from "@/lib/so-trang-en";
 
 const DUONG = "/chiem-tinh";
-const DUONG_EN = "/en/astrology";
 const MAC = {
   tieuDe: "Chiêm tinh online: lập bản đồ sao cá nhân miễn phí",
   h1: "Chiêm tinh: bản đồ sao ngày sinh của bạn nói gì?",
@@ -48,71 +48,23 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ChiemTinhPage() {
   const { ngonNgu } = await ngonNguMayChu();
   if (ngonNgu === "en") {
+    // LANG-5: bản Anh đi qua khung trang công cụ dùng chung (TrangCongCu → TrangCongCuEn): breadcrumb + BreadcrumbList,
+    // giới thiệu + FAQ + WebPage/Service JSON-LD (GioiThieuCongCu), "Also in English". Trả lời nhanh dùng CÙNG khối với bản
+    // Việt (có nút chia sẻ trang). Chữ từ lib/so-trang-en.ts — một nguồn với metadata.
     const t = trangCongCuEn(DUONG)!;
-    const h1En = "Western birth chart & East-West bridge";
     return (
-      <div className="mx-auto max-w-5xl">
-        <JsonLd data={goiLd(
-          {
-            "@type": "WebPage",
-            "@id": `${urlDayDu(DUONG_EN)}#trang`,
-            url: urlDayDu(DUONG_EN),
-            name: h1En,
-            description: t.mo_ta_seo,
-            inLanguage: "en",
-            isPartOf: { "@id": `${siteUrl()}/#website` },
-            mainEntity: { "@id": `${urlDayDu(DUONG_EN)}#ung-dung` },
-          },
-          ldCongCu({ duong: DUONG_EN, ten: h1En, moTa: t.mo_ta_seo, en: true }),
-          ldDuongDanEn([{ ten: t.ten, duong: DUONG_EN }]),
-          ldHoiDap(t.gioi_thieu.hoi_dap),
-        )} />
-        <nav aria-label="Breadcrumb" className="mb-2 text-xs text-fg-faint">
-          <Link href="/en" className="hover:text-gold">Hieuban</Link> <span aria-hidden>›</span>{" "}
-          <span className="text-fg-muted">{t.ten}</span>
-        </nav>
-        <TieuDeMuc
-          cap={1}
-          nho="Metaphysics · Natal, Transit & Composite Chart"
-          lon={h1En}
-          mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today\u2019s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
-        />
-        <div className="mb-8">
-          <section className="glass rounded-2xl p-5 text-sm leading-relaxed text-fg-muted" aria-label="Quick answer">
-            <h2 className="font-serif text-base font-medium text-fg">{t.tra_loi_nhanh.hoi}</h2>
-            <p className="mt-1.5">{t.tra_loi_nhanh.dap}</p>
-          </section>
+      <TrangCongCu duong={DUONG}>
+        <div className="mx-auto max-w-5xl">
+          <TieuDeMuc
+            cap={1}
+            nho="Metaphysics · Natal, Transit & Composite Chart"
+            lon="Western birth chart & East-West bridge"
+            mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today\u2019s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
+          />
+          <div className="mb-8"><TraLoiNhanh en chu={`${t.tra_loi_nhanh.hoi} ${t.tra_loi_nhanh.dap}`} /></div>
+          <KhungChiemTinh />
         </div>
-        <KhungChiemTinh />
-        <section className="mt-12 space-y-3 text-sm leading-relaxed text-fg-muted" aria-labelledby="about-astrology">
-          <h2 id="about-astrology" className="font-serif text-2xl text-fg">{t.gioi_thieu.tieu_de}</h2>
-          {t.gioi_thieu.doan.map((d, i) => <p key={i}>{d}</p>)}
-        </section>
-        <section className="mt-10" aria-labelledby="faq-astrology">
-          <h2 id="faq-astrology" className="font-serif text-2xl text-fg">{t.gioi_thieu.hoi_dap_tieu_de}</h2>
-          <div className="mt-4 divide-y divide-line/50 rounded-2xl border border-line/60">
-            {t.gioi_thieu.hoi_dap.map((h, i) => (
-              <details key={i} className="group px-5" open={i === 0}>
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-fg">
-                  <h3 className="text-base">{h.hoi}</h3>
-                </summary>
-                <p className="pb-4 text-sm leading-relaxed text-fg-muted">{h.dap}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        {t.gioi_thieu.doc_them && (
-          <p className="mt-10 text-sm text-fg-muted">
-            {t.gioi_thieu.doc_them.tieu_de}{" "}
-            {t.gioi_thieu.doc_them.lien_ket.map((l, idx) => (
-              <span key={l.href}>
-                {idx > 0 ? " · " : ""}
-                <Link href={l.href} className="text-gold underline">{l.ten}</Link>
-              </span>
-            ))}
-          </p>
-        )}
-      </div>
+      </TrangCongCu>
     );
   }
 

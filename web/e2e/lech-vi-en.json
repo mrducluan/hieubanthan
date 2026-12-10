@@ -1,0 +1,123 @@
+{
+  "_ghi_chu": "LANG-3 — SỔ LỆCH VI ↔ EN. Với mỗi cặp trang, e2e/en-song-ngu.spec.ts so danh sách khối (data-testid trong <main>) giữa bản Việt và bản Anh. Lệch đã biết ghi ở đây kèm lý do; lệch MỚI (một bên có khối mà bên kia không, chưa ghi sổ) làm CI đỏ, và mục trong sổ mà không còn lệch cũng làm CI đỏ (sửa xong thì xoá khỏi sổ) — sổ chỉ được giảm. `ma` kết thúc bằng * là tiền tố. `chi_vi` = chỉ có ở bản Việt; `chi_en` = chỉ có ở bản Anh.",
+  "/ | /en": {
+    "chi_en": [
+      {
+        "ma": "en-cach-lam",
+        "ly_do": "Khối AEO 'How a reading is built' + FAQ chỉ bản Anh (khớp FAQPage JSON-LD), cố ý"
+      },
+      {
+        "ma": "nhan-o-ngay",
+        "ly_do": "Nhãn ngày của hoàng lịch bản Anh dựng thêm data-testid"
+      }
+    ]
+  },
+  "/than-so | /en/numerology": {
+    "chi_vi": [
+      {
+        "ma": "nut-xuong-form",
+        "ly_do": "Nút 'xuống ô nhập' trên điện thoại thuộc khối MoiLapLaSo (CRO-1), bản Anh chưa dùng"
+      }
+    ],
+    "chi_en": [
+      {
+        "ma": "nhan-o-ngay",
+        "ly_do": "Nhãn ngày bản Anh"
+      }
+    ]
+  },
+  "/bat-tu | /en/bazi": {
+    "chi_vi": [
+      {
+        "ma": "nut-xuong-form",
+        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
+      }
+    ],
+    "chi_en": [
+      {
+        "ma": "nhan-o-ngay",
+        "ly_do": "Nhãn ngày bản Anh"
+      }
+    ]
+  },
+  "/tu-vi | /en/zi-wei-dou-shu": {
+    "chi_vi": [
+      {
+        "ma": "nut-xuong-form",
+        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
+      }
+    ],
+    "chi_en": [
+      {
+        "ma": "nhan-o-ngay",
+        "ly_do": "Nhãn ngày bản Anh"
+      }
+    ]
+  },
+  "/phong-thuy | /en/feng-shui": {
+    "chi_vi": [
+      {
+        "ma": "doc-anh-*",
+        "ly_do": "Máy đọc ảnh nhà (gửi ảnh cho AI) TẮT ở bản Anh theo quyết định EN-ALL"
+      },
+      {
+        "ma": "quan-sat-*",
+        "ly_do": "'Nhìn quanh nhà' (câu sách Dương Trạch Thập Thư) chỉ bản Việt — lớp sách chưa có bản Anh"
+      }
+    ]
+  },
+  "/nhan-tuong | /en/face-reading": {
+    "chi_vi": [
+      {
+        "ma": "nt-den-chi-tay",
+        "ly_do": "Chỉ tay chưa có bản Anh"
+      },
+      {
+        "ma": "nt-loi-vao",
+        "ly_do": "Lối vào chỉ tay / đồ hình chưa có bản Anh"
+      }
+    ],
+    "chi_en": [
+      {
+        "ma": "nt-hoi-chua-co",
+        "ly_do": "Dòng 'chưa có bản Anh' của khối hỏi đáp Nhân tướng, cố ý"
+      }
+    ]
+  },
+  "/chiem-tinh | /en/astrology": {
+    "chi_vi": [
+      {
+        "ma": "cum-kien-thuc-tru",
+        "ly_do": "Thiếu khối kiến thức cụm 12 cung hoàng đạo (chưa mở bản Anh)"
+      }
+    ]
+  },
+  "/hom-nay | /en/today": {
+    "chi_en": [
+      {
+        "ma": "duong-dan",
+        "ly_do": "Bản Anh có breadcrumb, bản Việt chưa"
+      },
+      {
+        "ma": "nhan-o-ngay",
+        "ly_do": "Nhãn ngày bản Anh"
+      },
+      {
+        "ma": "tra-loi-nhanh-dau",
+        "ly_do": "Bản Anh có Trả lời nhanh đầu trang, bản Việt chưa"
+      }
+    ]
+  },
+  "/huyen-hoc | /en/chinese-metaphysics": {
+    "chi_vi": [
+      {
+        "ma": "khoi-sau-hon",
+        "ly_do": "Khối 'đọc sâu hơn' (Gói xem, Hỏi chuyên gia) — cổng thanh toán quốc tế chưa mở"
+      },
+      {
+        "ma": "the-mang-ky_mon",
+        "ly_do": "Kỳ Môn chưa có bản Anh"
+      }
+    ]
+  }
+}
