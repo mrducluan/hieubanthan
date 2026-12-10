@@ -13,12 +13,6 @@
     ]
   },
   "/than-so | /en/numerology": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' trên điện thoại thuộc khối MoiLapLaSo (CRO-1), bản Anh chưa dùng"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",
@@ -27,12 +21,6 @@
     ]
   },
   "/bat-tu | /en/bazi": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",
@@ -41,12 +29,6 @@
     ]
   },
   "/tu-vi | /en/zi-wei-dou-shu": {
-    "chi_vi": [
-      {
-        "ma": "nut-xuong-form",
-        "ly_do": "Nút 'xuống ô nhập' chưa có ở bản Anh"
-      }
-    ],
     "chi_en": [
       {
         "ma": "nhan-o-ngay",

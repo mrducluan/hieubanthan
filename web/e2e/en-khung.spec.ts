@@ -263,3 +263,23 @@ test("NAM-1 bản Anh: HTML trang /en không lộ \"{nam}\", tab dưới hiện 
   await expect(page.locator("body")).not.toContainText("{nam}");
   await expect(page.getByRole("navigation").last()).toContainText(/Year 20\d\d/);
 });
+
+test("LANG-6: tab dưới điện thoại bản Anh đủ 5 tab như bản Việt (bù Tarot vì Tài khoản chưa mở), tab đang ở sáng đúng; nút nhập ngày sinh có ở bản Anh", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const u of ["/en", "/"]) {
+    await page.goto(u);
+    await expect(page.locator("[data-thanh-duoi] li")).toHaveCount(5);
+  }
+  await page.goto("/en/tarot");
+  await expect(page.locator("[data-thanh-duoi] a[aria-current=page]")).toHaveAttribute("href", "/en/tarot");
+  // Menu đầu trang máy tính không thêm mục Tarot ngang hàng (Tarot vẫn nằm trong Metaphysics).
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/en");
+  await expect(page.locator("[data-thanh-dau] nav a[href='/en/tarot']").filter({ hasText: /^Tarot$/ })).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const u of ["/en/numerology", "/en/bazi", "/en/zi-wei-dou-shu", "/en/year-ahead", "/en/portrait"]) {
+    await page.goto(u);
+    await expect(page.getByTestId("nut-xuong-form"), u).toBeVisible();
+    await expect(page.getByTestId("nut-xuong-form"), u).not.toContainText(/[ăâđêôơư]/i);
+  }
+});

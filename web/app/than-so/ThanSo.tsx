@@ -200,7 +200,7 @@ export function ThanSo() {
   // UI-TS: đầu trang theo khung chung các mảng Huyền học (DauMang) + khối "Mời lập lá số" như /tu-vi, /bat-tu. Lúc chờ hồ sơ
   // vẫn có <h1> trong HTML phía máy chủ (SEO) — cùng H1 với lúc chưa có hồ sơ nên trang không nhảy chữ.
   const dau = <DauMang Icon={Hash} hinh="than-so" ten={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")}>
-    {!en && <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} />}</DauMang>;
+    <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} /></DauMang>;
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={t("tai")} /></div>;
   if (hoSo === null) {
     return (

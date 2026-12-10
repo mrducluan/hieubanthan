@@ -35,7 +35,7 @@ export default async function Page(p: P) {
           : <TieuDeTrang nho={CHU_CHAN_DUNG["dau.nhan_tren"]!.mac_dinh} lon="Chân dung tổng hợp của bạn"
           mo_ta="Lá số Tử vi, lá số Bát tự và điều bạn tự thấy trên gương mặt — đặt cạnh nhau theo từng mảng đời. Mảng nào ba cách cùng thấy, mảng nào nhìn khác nhau và vì sao. Không cộng điểm, không xếp hạng." />}
         {/* CRO-2: điện thoại chưa có lá số — khối nhập nằm dưới màn đầu, một nút đưa xuống ô đầu tiên (tự ẩn khi đã có). */}
-        {!en && <div className="-mt-5 mb-5"><NutXuongForm moDun="chan_dung" /></div>}
+        <div className="-mt-5 mb-5"><NutXuongForm moDun="chan_dung" /></div>
         <ChanDung />
       </div>
     </TrangCongCu>

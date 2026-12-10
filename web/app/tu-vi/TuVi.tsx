@@ -214,7 +214,7 @@ export function TuVi() {
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
-  const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}>{!en && <NutXuongForm moDun="tuvi" />}</DauMang>;
+  const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));

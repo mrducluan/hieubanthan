@@ -84,6 +84,29 @@ export function menuEn(mau: readonly MucMenu[], nam: number | null = null): MucM
   return ra.filter((m, i) => ra.findIndex((x) => x.href === m.href) === i);
 }
 
+/** Tab dưới điện thoại bản Anh: bản Việt có 5 tab (tab thứ 5 = Tài khoản — chưa mở bản Anh) → bản Anh chỉ còn 4, thanh thưa
+ *  như có ô trống. Bù bằng các trang mạnh nhất ở thị trường nói tiếng Anh đã mở bản Anh (Tarot, rồi Numerology) cho đủ 5 tab.
+ *  Chỉ thêm vào TAB DƯỚI (menu đầu trang máy tính giữ nguyên — các trang ấy đã nằm trong "Metaphysics"). */
+const TAB_BU_EN: readonly { vi: string; ten: string; bieu_tuong: MucMenu["bieu_tuong"] }[] = [
+  { vi: "/tarot", ten: "Tarot", bieu_tuong: "sao" },
+  { vi: "/than-so", ten: "Numbers", bieu_tuong: "sach" },
+];
+export function tabDuoiEn(menu: readonly MucMenu[]): MucMenu[] {
+  const ra = [...menu];
+  const soTab = () => ra.filter((m) => m.di_dong).length;
+  for (const t of TAB_BU_EN) {
+    if (soTab() >= 5) break;
+    const href = banAnh(t.vi);
+    if (!href || ra.some((m) => m.href === href)) continue;
+    // Chèn TRƯỚC tab "Metaphysics": trang ấy cũng là menu con của Metaphysics — `mucDangO` hoà độ dài thì lấy mục đứng trước,
+    // nên đứng trước mới sáng đúng tab Tarot khi đang ở /en/tarot.
+    const iNam = ra.findIndex((m) => m.di_dong && m.bieu_tuong === "la_ban");
+    const muc: MucMenu = { href, ten: t.ten, bieu_tuong: t.bieu_tuong, di_dong: true, con: [] };
+    if (iNam >= 0) ra.splice(iNam, 0, muc); else ra.push(muc);
+  }
+  return ra;
+}
+
 /** Chân trang bản Anh (LANG-1): CÙNG bốn cột theo cụm từ khoá như bản Việt (FOOTER-2: lib/menu-chan-trang.ts) — Metaphysics
  *  (trang trụ) · Calendar & age · Knowledge · About & legal. Mỗi dòng là ĐƯỜNG DẪN VIỆT + chữ Anh theo cách người ta tìm
  *  bằng tiếng Anh; chỉ hiện dòng có bản Anh đã mở, cột trống bị bỏ. Liệt kê sẵn cả trang chưa mở (Kỳ Môn, About, Contact,
