@@ -19,14 +19,14 @@ export function KhungCoVanKinhDoanh() {
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
   const c = chuSuVu(ngonNgu);
-  const [tab, setTab] = useState<TabKinhDoanh>(en ? "quyet_dinh" : "cam_nang");
+  const [tab, setTab] = useState<TabKinhDoanh>("cam_nang");
   const [dsChuyenSang, setDsChuyenSang] = useState<DoiTacBanCo[] | null>(null);
   const [mbChuyenSang, setMbChuyenSang] = useState<MatBangBanCo[] | null>(null);
 
   return (
     <div className="space-y-6" data-testid="khung-co-van-kinh-doanh">
       <div className="flex flex-wrap gap-2 border-b border-line/70 pb-3" role="tablist" aria-label={en ? "Business Advisor workspace" : "Không gian Cố vấn Kinh doanh"}>
-        {!en && (
+        {(
           <button
             type="button"
             role="tab"
@@ -38,7 +38,7 @@ export function KhungCoVanKinhDoanh() {
               tab === "cam_nang" ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg",
             )}
           >
-            <Compass className="size-4" aria-hidden /> Mở rộng, Mặt bằng &amp; Bài trí (5 Trụ)
+            <Compass className="size-4" aria-hidden /> {en ? "Expansion, premises & layout (5 pillars)" : "Mở rộng, Mặt bằng & Bài trí (5 Trụ)"}
           </button>
         )}
         <button
@@ -95,7 +95,7 @@ export function KhungCoVanKinhDoanh() {
         </button>
       </div>
 
-      {!en && tab === "cam_nang" && <CamNangKinhDoanh matBangTuBanCo={mbChuyenSang} />}
+      {tab === "cam_nang" && <CamNangKinhDoanh matBangTuBanCo={mbChuyenSang} />}
       {tab === "quyet_dinh" && <CongCoVanTamTai macDinhCheDo="kinh_doanh" />}
       {tab === "su_vu" && <SuVuTucThoi />}
       {tab === "gop_von" && <GopVon key={dsChuyenSang ? "so" : "moi"} tuSoNhap={dsChuyenSang} />}
@@ -105,7 +105,7 @@ export function KhungCoVanKinhDoanh() {
             setDsChuyenSang(ds);
             setTab("gop_von");
           }}
-          onChuyenSangCamNang={en ? undefined : (mb) => {
+          onChuyenSangCamNang={(mb) => {
             setMbChuyenSang(mb);
             setTab("cam_nang");
           }}
