@@ -69,8 +69,9 @@
     { "vi": "/lien-he", "en": "/en/contact", "mo": true, "rieng": true, "la": true },
     { "vi": "/chinh-sach-rieng-tu", "en": "/en/privacy", "mo": true, "rieng": true, "la": true },
     { "vi": "/dieu-khoan", "en": "/en/terms", "mo": true, "rieng": true, "la": true },
-    { "vi": "/mien-tru-trach-nhiem", "en": "/en/disclaimer", "mo": true, "rieng": true, "la": true }
+    { "vi": "/mien-tru-trach-nhiem", "en": "/en/disclaimer", "mo": true, "rieng": true, "la": true },
+    { "vi": "/ung-ho", "en": "/en/support", "mo": true, "rieng": true, "la": true }
   ],
-  "khong": ["/quan-tri", "/nap-sao", "/hoi-vien", "/hoi-chuyen-gia", "/tai-khoan/cau-hoi", "/ung-ho", "/chia-se", "/khung", "/goi-xem", "/hop-tac-chuyen-gia", "/li-xi-tet-2027", "/li-xi"],
+  "khong": ["/quan-tri", "/nap-sao", "/hoi-vien", "/hoi-chuyen-gia", "/tai-khoan/cau-hoi", "/chia-se", "/khung", "/goi-xem", "/hop-tac-chuyen-gia", "/li-xi-tet-2027", "/li-xi"],
   "doi": []
 }

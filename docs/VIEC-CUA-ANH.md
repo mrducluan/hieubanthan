@@ -19,6 +19,13 @@
 - [ ] Sau khi PR 498 merge: đóng #488, #493, #495.
 - [ ] Xem thử quy tắc "hai vế" (anh dặn 2026-12-10): mọi lời chiêm tinh có nhãn **Điểm sáng** và **Nên để ý** — dây góc chiếu, mục nổi bật, ba transit đầu, hành tinh chậm qua nhà. Em đã viết thêm vế còn thiếu cho 35 cặp góc, 5 loại góc chung, Mộc / Thổ qua 12 nhà, 8 mốc chu kỳ đời, hợp đôi, điểm nổi bật (vi + en).
 
+## CT-NT — lịch 12 tháng chiêm tinh có nhịp tháng thật (2026-12-10)
+
+- [ ] **Deploy engine (Render) TRƯỚC, rồi mới tới web (Vercel).** Web mới gặp engine cũ vẫn chạy (hiện bảng chi tiết kiểu cũ); engine mới gặp web cũ cũng chạy (web cũ bỏ qua trường mới, ô "Trọng tâm" hiện màu nền mặc định).
+- [x] **Đọc duyệt kho lời mới** `engine/app/kb/data/chiem_tinh_nhip_thang_kb.json` (72 ô = 12 tín hiệu × 6 mảng) — anh duyệt 2026-12-10, đã chuyển `bien_tap`; khi duyệt em sửa 6 ô còn lặp ý giữa "Cần lưu ý" và "Việc nên làm" (Kim / Hoả / Thuỷ tinh đi lùi). Bản Anh vẫn là nháp máy, chờ người bản xứ.
+- [ ] Mở `/chiem-tinh` bằng hồ sơ của anh: mảng Tiền bạc không còn 12 ô "Sắp xếp lại" cùng một câu; "Thổ tinh ở nhà 8" nằm ở khối **"Nền của cả giai đoạn"** và là vạch mảnh dưới các ô; bấm từng ô thấy lời riêng của tháng.
+- [ ] PR này đụng `BaoCaoSao.tsx` (PR #497 cũng sửa), `do_tin.py` + `test_do_tin_kb.py` + `CLAUDE.md` + tệp này (PR #498 cũng sửa) — merge PR nào sau thì gộp tay mấy dòng đó.
+
 ## EN-CMS — CMS hai ngôn ngữ vi / en (thay phần CMS của PR #475, 2026-12-09)
 
 - [ ] **Trước khi merge / deploy CMS: chạy sao lưu DB** (workflow `sao-luu-db`, hoặc Supabase → Backups). Migration `20261209_005918_en_localization` chạy tự động lúc Vercel build CMS: nó DỜI chữ menu, chân trang, trang chủ, lối đi tiếp, chữ dùng chung, Trang website, Mẫu cụm sang bảng `*_locales` (locale `vi`) rồi mới xoá cột cũ. Em đã thử up / down / up trên DB có dữ liệu mẫu và DB trống, chưa thử được trên bản sao DB thật.
@@ -1525,6 +1532,7 @@ Code đã làm (2026-10-12, hình thức cá nhân): `/nap-sao`, payOS, webhook,
 
 - [x] TT-0. Chạy migration **`0012_thanh_toan.sql`** *(đánh dấu 27/10/2026: anh báo xong việc, thẻ "Migration Supabase" ở /quan-tri báo Đủ — nếu chưa đúng thì bỏ dấu)* (sau khi bật tài khoản — mục F).
 - [x] TT-b. ~~Đăng ký payOS~~ *(bỏ 12/11/2026: anh chọn Pay2S — làm theo mục 4aq)*.
+- [ ] TT-g. **Ủng hộ bản Anh (PayPal)**: Vercel (dự án web) đặt `UNG_HO_PAYPAL` = email tài khoản PayPal nhận tiền (hoặc `paypal.me/tên`) rồi Redeploy — trang `/en/support` + nút ở chân trang bản Anh chỉ hiện khi có biến này. Email chỉ nằm ở env, không vào repo công khai. Nên dùng tài khoản PayPal Business khi khoản nhận tăng.
 - [ ] TT-f. **Ủng hộ crypto**: Vercel đặt `UNG_HO_VI` = `USDT (TRC20)|<địa chỉ>;Bitcoin|<địa chỉ>` (tuỳ chọn
   `UNG_HO_NGAN_HANG` = `Ngân hàng|Số TK|Chủ TK`) → Redeploy → nút ủng hộ hiện ở chân trang, `/ung-ho`, cuối bài.
 - [ ] TT-a. Hộ kinh doanh + MST (anh bổ sung sau) → em làm hoá đơn điện tử (TT-6), mở thẻ Visa (TT-3).

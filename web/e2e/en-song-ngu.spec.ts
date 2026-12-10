@@ -13,6 +13,9 @@ const ORIGIN = `http://localhost:${Number(process.env.E2E_WEB_PORT) || 3000}`;
 
 type Muc = { ma: string; ly_do: string };
 type So = Record<string, { chi_vi?: Muc[]; chi_en?: Muc[] }>;
+// Khối chỉ hiện khi máy chủ báo có ví / tài khoản ủng hộ (env) và chỉ ở bản Việt theo thiết kế — có hay không tuỳ môi trường
+// và thời điểm nạp xong, nên không đưa vào so sánh (CI có UNG_HO_VI, đọc xong sau lượt đọc ổn định → lúc hiện lúc không).
+const BO_QUA_THEO_MOI_TRUONG = new Set(["ung-ho-nho"]);
 const khop = (ma: string, mau: string) => (mau.endsWith("*") ? ma.startsWith(mau.slice(0, -1)) : ma === mau);
 
 /** Danh sách khối của trang, đợi tới khi hai lần đọc liên tiếp giống nhau (khối nằm trong Suspense / hydrate chậm). */
@@ -20,7 +23,7 @@ async function khoiCuaTrang(page: Page, url: string): Promise<string[]> {
   await page.goto(url, { waitUntil: "domcontentloaded" });
   // Khối nạp động (dynamic import) ở chế độ dev có thể biên dịch lâu hơn 1 giây → đợi mạng yên trước khi đọc.
   await page.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => {});
-  const doc = () => page.evaluate(() => [...new Set([...document.querySelectorAll("main [data-testid]")].map((e) => (e as HTMLElement).dataset.testid!))].sort());
+  const doc = async () => (await page.evaluate(() => [...new Set([...document.querySelectorAll("main [data-testid]")].map((e) => (e as HTMLElement).dataset.testid!))].sort())).filter((m) => !BO_QUA_THEO_MOI_TRUONG.has(m));
   let truoc = await doc();
   for (let i = 0; i < 20; i++) {
     await page.waitForTimeout(500);
