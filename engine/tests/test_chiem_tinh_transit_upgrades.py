@@ -147,6 +147,12 @@ def test_cau_noi_van_han_dong_tay_song_ngu_cd1():
     ):
         assert not dau_viet.search(text), f"Rò rỉ dấu Việt ở EN: {text}"
 
+    # Ranh giới Lập Xuân (~4/2/2026): ngày 15/01/2026 vẫn là Lưu Niên Ất Tỵ (2025), 10/02/2026 là Bính Ngọ (2026)
+    truoc_lx = _C.post("/v1/chiem-tinh/ban-do", json={**payload, "ngay_xem": "2026-01-15"}).json()
+    assert "Ất Tỵ (2025)" in truoc_lx["cau_noi_dong_tay"]["nhip_thoi_van_hien_tai"]["phuong_dong"]["luu_nien"]
+    sau_lx = _C.post("/v1/chiem-tinh/ban-do", json={**payload, "ngay_xem": "2026-02-10"}).json()
+    assert "Bính Ngọ (2026)" in sau_lx["cau_noi_dong_tay"]["nhip_thoi_van_hien_tai"]["phuong_dong"]["luu_nien"]
+
 
 def test_chong_cao_transit_doc_sau_429():
     """Ý tưởng 3: Vượt ngưỡng phút hoặc ngưỡng giờ trên `/v1/chiem-tinh/transit-doc-sau` trả 429 + Retry-After, song ngữ."""

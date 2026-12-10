@@ -745,14 +745,18 @@ export function KhungChiemTinh() {
                   transitNhipNgan={kq.van_han.transit_nhip_ngan}
                   transitQuaNha={kq.van_han.transit_qua_nha}
                   transitFallback={kq.van_han.transit_noi_bat}
-                  dauVaoLich={{
-                    ngay_sinh: vaoBanDo?.nguoi.ngay_sinh ?? kq.dau_vao?.ngay_sinh ?? ngaySinh,
-                    gio_sinh: vaoBanDo?.nguoi.gio_sinh ?? kq.dau_vao?.gio_sinh ?? null,
-                    noi_sinh: vaoBanDo?.nguoi.noi_sinh ?? null,
-                    vung_vn: vaoBanDo?.nguoi.vung_vn,
-                    he_nha: kq.he_nha?.ma === "placidus" ? "placidus" : "whole_sign",
-                    ngay_xem: kq.van_han.ngay_xem,
-                  }}
+                  dauVaoLich={
+                    (vaoBanDo?.nguoi.ngay_sinh ?? kq.dau_vao?.ngay_sinh)
+                      ? {
+                          ngay_sinh: (vaoBanDo?.nguoi.ngay_sinh ?? kq.dau_vao?.ngay_sinh)!,
+                          gio_sinh: vaoBanDo?.nguoi.gio_sinh ?? kq.dau_vao?.gio_sinh ?? null,
+                          noi_sinh: vaoBanDo?.nguoi.noi_sinh ?? null,
+                          vung_vn: vaoBanDo?.nguoi.vung_vn,
+                          he_nha: kq.he_nha?.ma === "placidus" ? "placidus" : "whole_sign",
+                          ngay_xem: kq.van_han.ngay_xem,
+                        }
+                      : undefined
+                  }
                   en={en}
                 />
               </div>

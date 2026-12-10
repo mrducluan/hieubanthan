@@ -211,14 +211,22 @@ def _cau_noi_dong_tay(
         loi["tay_asc"].format(asc=asc_c) if asc_c else loi["tay_khong_asc"])
 
     # Cầu nối Vận Hạn Đông–Tây (CD-1: đặt song song Lưu Niên/Đại Vận Bát Tự vs Transit nền năm xem, không chấm điểm)
+    # Năm Bát Tự đổi mốc tại Lập Xuân (kinh độ Mặt Trời = 315°, khoảng 4/2): tháng 1 & đầu tháng 2 trước Lập Xuân thuộc năm trước.
     hn = ngay_xem or dt.date.fromisoformat(transit["ngay_xem"])
-    ln = bt_calc.luu_nien(ls_bt, hn.year)
+    nam_bt_xem = hn.year
+    if hn.month <= 2:
+        from app.calc import tietkhi as _tk  # noqa: PLC0415
+
+        kd_mt = _tk.kinh_do_mat_troi(dt.datetime(hn.year, hn.month, hn.day, 12, 0))
+        if 270.0 <= kd_mt < 315.0:
+            nam_bt_xem = hn.year - 1
+    ln = bt_calc.luu_nien(ls_bt, nam_bt_xem)
     dv_ht = bt_calc.dai_van_theo_ngay(ls_bt, hn)
     ln_can = _tn.ten("can", ln["can"])
     ln_chi = _tn.ten("chi", ln["chi"])
     ln_tt = _tn.ten("thap_than", ln["thap_than"])
-    ln_chuoi = f"{ln_can} {ln_chi} ({hn.year}) · {ln_tt}"
-    tv_dong_tom = loi["tv_dong_ln"].format(can=ln_can, chi=ln_chi, nam=hn.year, thap_than=ln_tt)
+    ln_chuoi = f"{ln_can} {ln_chi} ({nam_bt_xem}) · {ln_tt}"
+    tv_dong_tom = loi["tv_dong_ln"].format(can=ln_can, chi=ln_chi, nam=nam_bt_xem, thap_than=ln_tt)
     dv_chuoi = None
     if dv_ht:
         dv_can = _tn.ten("can", dv_ht["can"])
