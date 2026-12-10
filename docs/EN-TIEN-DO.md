@@ -394,7 +394,46 @@ PR #475 (515 tệp) bị đóng sau soát độc lập; dựng lại thành 4 PR
   cho ngày tháng); tiêu đề hộp bản Anh cho phép tới 140 ký tự (cần xem ở 390px khi làm PR web); ~440 câu bản Anh cũ được viết
   lại giọng "you" (đã lấy mẫu đối chiếu bản Việt, chưa có người bản xứ đọc hết).
 
-## 3l. EN ↔ VI liên thông — Thần số cùng hai phái + cửa sổ KB (2026-12-10)
+## 3l. Kỳ Môn Độn Giáp bản Anh — `/en/qi-men` (KM-EN, 2026-12-09, mục 1b)
+
+- **Engine**: bản phủ `en/ky_mon_kb.json` (8 cửa, 9 sao, 8 thần, 9 can, 30 cách, 11 việc, 20 mẫu câu) + `en/chuyen_nghia_kb.json`
+  (15 khái niệm sách xưa → đời nay, 10 lĩnh vực, cụm từ tiếng Anh để nhận diện câu) — `_trang_thai: nhap_may`, chờ người bản xứ.
+  Tên trên bàn CALC (cửa, sao, thần, tiết, can chi 60 cặp) giữ chữ Việt làm mã, bản Anh qua `ten_en.json → ky_mon` + `KHOA_MA`
+  (ô bàn là dict theo số cung → khoá `"<số>.<trường>"`). Mọi câu ghép tên hướng / giờ / can trong `luangiai/ky_mon.py` dùng tên
+  hiển thị; dòng căn cứ qua `L()` (`en/loi/ky_mon.json`). `meta.trang_thai` lấy từ bản GỐC (khung vi ↔ en giống nhau).
+- **Khuôn câu sách tiếng Anh dùng chung** (`sach_ghi.loi` / `cau_ket` / `ket_trich`, `en/loi/sach_ghi.json`): bản Anh không in phiên
+  âm Hán Việt, nghĩa lấy từ bản phủ — mảng sau (chỉ tay) dùng lại.
+- **Thước đo**: `ky_mon`, `ky_mon.ban`, `ky_mon.ngay` ra khỏi `CHUA_XONG` (đo: 0 lỗi chữ Việt, khung dữ kiện khớp bản Việt);
+  golden bản Việt không đổi.
+- **Web**: `/ky-mon` mở bản Anh (`lib/duong-en.json` cờ `mo`), cùng cây component — chữ ở `lib/chu/ky-mon.ts`, tên mã qua
+  `tenTheo(ten_hien)`, ngày qua `Intl`; gọi API từ trình duyệt mang ngôn ngữ (`kemNgonNgu`). Khối Kỳ Môn dùng lại nay song ngữ và
+  bật ở `/en/today` (giờ thuận hôm nay) và `/en/feng-shui` (giờ thuận của hướng hợp mệnh). E2E `e2e/en-qi-men.spec.ts`.
+- **Chưa**: khối Cửu Độn (lời diễn giải sách hiện đại — chỉ bản Việt), Kỳ Môn ở trang ngày của Xem ngày tốt bản Anh, chỉ tay.
+
+## 3m. Chỉ tay bản Anh — `/en/palmistry` (CT-EN, 2026-12-10, nửa sau mục 1b)
+
+- **Engine**: bản phủ `en/chi_tay_kb.json` (67 hình vân Thần Tướng Toàn Biên quyển 10, tám cung, đồ hình Liễu Trang, ba đường
+  chỉ, nhãn số đo), `en/chi_tay_tay_kb.json` (Cheiro 1894 · Benham 1900), `en/chitay_phuong_tay_kinh_dien.json` (Cheiro 1916 ·
+  Dale 1895 — khối "kinh điển" nay mở cả bản Anh, câu trích vốn tiếng Anh giữ nguyên), mục `chi_tay` của
+  `en/tuong_do_anh_kb.json` (ghép Đông – Tây, so hai tay). Đều `nhap_may`, chờ người bản xứ duyệt.
+- Bản Anh **không in phiên âm Hán Việt** (`am`, `am_ten` bỏ ở `chi_tay_kb._mot/_sach/do_hinh`), câu sách qua khuôn SX-C tiếng
+  Anh của KM-EN (`sach_ghi`); nguồn hiển thị qua `L("chi_tay.nguon")`.
+- **Thước đo**: golden bản Việt thêm nhóm `chi_tay` (20 lượt: thư viện hai phái, đọc vân / cung / đường, đo tay ba phái, hai
+  tay) — chụp từ mã TRƯỚC khi sửa, so với mã sau: lệch 0. `test_dau_ra_en` quét 20 lượt này: 0 chữ Việt.
+- **Web**: cùng cây component (`lib/chu/chi-tay.ts`, `lib/chu/chup-tay.ts`), lời gọi API mang ngôn ngữ (`kemNgonNgu`),
+  `/chi-tay` ↔ `/en/palmistry` mở (`mo: true`), lối vào từ `/en/face-reading`; e2e `e2e/en-palmistry.spec.ts`.
+- Chưa: trang đồ hình `/nhan-tuong/do-hinh` bản Anh (`mo: false`), Chính sách riêng tư bản Anh chưa có mục đo bàn tay riêng
+  (`#anh-mat` dùng chung).
+
+## 3n. Khối "Đọc tiếp về bạn" bản Anh (CTA-EN, 2026-12-10, mục 2 bản rà UI)
+
+- Trước: `CuoiPhanXem` tắt hẳn ở bản Anh và 16 trang công cụ truyền `khongCta={en}` → bản Anh không có lối đi tiếp cuối bài.
+- Nay: khối hiện ở bản Anh; thẻ chỉ dẫn tới trang ĐÃ mở bản Anh (`banAnh`, đường dẫn engine là bản Việt), thiếu thẻ thì
+  khối tự ẩn; nút đọc trọn ghi "free in the English edition" (route `/api/goi-y-cheo` đặt `thu_sao: false`, `ung_ho: false`
+  khi `mienPhiBanAnh`); không thẻ ủng hộ (tài khoản ngân hàng Việt). Khối KC-5 cũ (`CtaCuoiBai`) vẫn chỉ bản Việt.
+- e2e: `cta-cuoi-phan-xem.spec.ts` thêm `/en/bazi`, `/en/zi-wei-dou-shu`, `/en/numerology`.
+
+## 3n. EN ↔ VI liên thông — Thần số cùng hai phái + cửa sổ KB (2026-12-10)
 
 Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn Pythagorean · Chaldean · Both schools → "EN ⇔ VI phải update như nhau".
 
@@ -407,7 +446,7 @@ Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn
 **Cửa mới `engine/tests/test_kb_en_phu.py`** (sổ `fixtures/golden/kb_en_vang.json`, cùng khuôn "sổ chỉ giảm" của web): với mỗi tệp KB có bản phủ `en/`, đếm chuỗi Việt của bản gốc mà bản phủ HOÀN TOÀN không có khoá (khoá `null` = cố ý tắt; danh sách nhận diện `bien_the`, `cum_cam`… không tính) + danh sách tệp KB chưa có bản `en/`. VI thêm chuỗi mà EN không thêm → đỏ; EN bù → đỏ tới khi ghi lại (`GHI_SO_KB_EN=1`).
 
 **EN-VI-2 — Tử vi `phi_hoa` + `luan_hoi` (2026-12-10).** Phân tích trước khi dịch cho thấy đếm khoá thô đã thổi phồng nợ:
-- Giá trị chỉ gồm TÊN RIÊNG của `ten_en.json` (cung, sao, hành, chi: `cung_tv: "Phu Thê"`, `hanh: "Thuỷ"`…) là **mã định danh** dùng để tra cứu trong code — phải giữ chữ Việt, dịch đi là hỏng tra cứu; hiển thị đã đi qua `kb.ten`. Cửa `test_kb_en_phu.py` nay không tính chúng: nợ dịch thật **3.755 → 2.057 chuỗi** (22 tệp).
+- Giá trị chỉ gồm TÊN RIÊNG của `ten_en.json` (cung, sao, hành, chi: `cung_tv: "Phu Thê"`, `hanh: "Thuỷ"`…) là **mã định danh** dùng để tra cứu trong code — phải giữ chữ Việt, dịch đi là hỏng tra cứu; hiển thị đã đi qua `kb.ten`. Cửa `test_kb_en_phu.py` nay không tính chúng: nợ dịch thật **3.755 → 2.057 chuỗi** (22 tệp); sau khi gộp `main` (thêm bản Anh Kỳ Môn / Chỉ tay nhưng còn vắng một phần) sổ ghi **2.201** / 22 tệp, 22 tệp KB chưa có bản `en/`.
 - `tuvi_luan_hoi_kb`: 86 khoá "vắng" đều là mã định danh → **cần dịch 0**. `tuvi_phi_hoa_kb`: cần dịch 26 chuỗi (5 nhóm `vai_tro_sao` cặp sao + 6 nhãn nguồn / trường phái) → đã bù. `vai_tro_sao()` hiện không có nơi nào gọi nên không lọt ra đầu ra; bù cho đủ bộ.
 - Quét đủ **1.556 lượt hỏi đáp Tử vi** bằng tiếng Anh (bộ `test_dau_ra_en` chỉ lấy mẫu 1/15 lượt hỏi đáp): **0 chữ Việt lọt**. Nhãn nguồn viết "Nguyen Phat Loc" không dấu vì cửa `kiem_pr_kb` chặn dấu tiếng Việt trong bản phủ `en/`.
 - Môi trường chạy test engine cần `cd engine/ziwei && npm ci` (iztro); thiếu thì `test_dau_ra_vi_bat_bien` lệch 1.344/10.743 lượt Tử vi.
@@ -596,3 +635,6 @@ khi xong GĐ 1; slug từng trang do engine sinh (`slug_en`).
 - **2026-11-13 → 14 — GĐ 6 Kinh Dịch** (mục 3g); sửa 10 cảnh báo CodeQL (regex chậm / chèn regex) + test `test_hoi_redos.py` cho mọi route hỏi đáp.
 - **2026-11-16 — GĐ 8 (engine)**: ba nhóm lịch / năm & tuổi / Nhân tướng + Chân dung + Thời gian tới; 27 nhóm route + bộ vị + mục lục `kb` sạch, bản Việt lệch 0 (mục 3j).
 - **2026-11-16 — GĐ 8 (web)**: ba nhóm web lịch + Hôm nay / năm & tuổi / Nhân tướng + Chân dung + Thời gian tới (mục 3j).
+- **2026-12-09 — KM-EN**: Kỳ Môn Độn Giáp bản Anh `/en/qi-men` (engine + KB + web), khuôn câu sách tiếng Anh dùng chung (mục 3l).
+- **2026-12-10 — CT-EN**: Chỉ tay bản Anh `/en/palmistry` (engine + KB + web), golden bản Việt nhóm `chi_tay` (mục 3m).
+- **2026-12-10 — CTA-EN**: khối "Đọc tiếp về bạn" có bản Anh (mục 3n).

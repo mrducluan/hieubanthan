@@ -371,7 +371,7 @@ export function SuVuTucThoi() {
               )}
             </div>
           )}
-          <CuoiBaiDoc moDun="su_vu_kd" khongCta={en} cauHoi={en ? "Did these two lenses help you prepare for your upcoming meeting or action?" : "Hai góc nhìn bàn giờ và quẻ này có giúp bạn chuẩn bị cho buổi làm việc sắp tới không?"} />
+          <CuoiBaiDoc moDun="su_vu_kd" cauHoi={en ? "Did these two lenses help you prepare for your upcoming meeting or action?" : "Hai góc nhìn bàn giờ và quẻ này có giúp bạn chuẩn bị cho buổi làm việc sắp tới không?"} />
         </div>
       )}
     </section>

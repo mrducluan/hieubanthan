@@ -50,6 +50,10 @@ NHOM: dict[str, tuple[tuple[str, str], ...]] = {
     "hoa_hao": (("kinhdich", "hoa_hao"),), "the_bac": (("kinhdich", "the_bac"),), "don_vi_kd": (("kinhdich", "don_vi"),),
     # EN-ALL GĐ 8 — Xem ngày tốt: loại của thần trực nhật (hoàng đạo / hắc đạo).
     "hoang_dao": (("lich", "hoang_dao"),),
+    # KM-EN — Kỳ Môn: tên trên bàn CALC (`ky_mon.lap_ban`) giữ chữ Việt làm mã; tên hiển thị trùng tên trong bản phủ KB.
+    "cua_km": (("ky_mon", "cua"),), "sao_km": (("ky_mon", "sao"),), "than_km": (("ky_mon", "than"),),
+    "tiet_km": (("ky_mon", "tiet"),), "giap_tu": (("ky_mon", "giap"),),
+    "phuong_km": (("phongthuy", "huong"), ("ky_mon", "phuong")), "quai_km": (("phongthuy", "quai"), ("ky_mon", "quai")),
 }
 
 
@@ -226,7 +230,19 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "cua": "quai", "chu": "quai", "bep": "quai",
     "du_nien_cua": "du_nien", "du_nien_chu": "du_nien",
     "con_giap": "chi",
-    "nghe.noi_bat": "hanh",       # la bàn nghề (luan_hoi): MÃ hành nổi bật — web so với hanh[].hanh
+    "nghe.noi_bat": "hanh",
+    # KM-EN — Kỳ Môn (bàn giờ `ban`, bài đọc `doc`, 13 khung giờ của ngày). Ô của bàn là dict theo SỐ cung ("1"…"9") nên
+    # khoá dạng "<số>.<trường>".
+    **{f"{i}.{k}": n for i in range(1, 10) for k, n in (("que", "quai_km"), ("phuong", "phuong_km"), ("dia_ban", "can"),
+                                                        ("thien_ban", "can"), ("thien_ban_ky", "can"), ("sao", "sao_km"),
+                                                        ("cua", "cua_km"), ("than", "than_km"), ("than_ten_khac", "than_km"))},
+    "tiet.ten": "tiet_km", "tiet_thuc.ten": "tiet_km", "phu_dau": "giap_tu", "tuan_thu": "giap_tu", "tuan_nghi": "can",
+    "tuan_khong": "chi", "truc_phu.sao": "sao_km", "truc_su.cua": "cua_km",
+    "can_chi.ngay": "giap_tu", "can_chi.gio": "giap_tu", "gio.can_chi": "giap_tu", "gio.chi": "chi",
+    "huong.que": "quai_km", "huong.ky": "can", "cach.ky": "can", "huong_thuan": "huong", "hiem.phuong": "huong",
+    "hop_menh.chung": "huong", "hop_menh.gio": "chi", "gio.huong_thuan": "huong", "gio.noi_bat": "huong",
+    "gio.hop_menh": "huong", "viec.ky": "can", "viec.phuong": "huong", "gio_tot.chi": "chi", "gio_tot.phuong": "huong",
+    "gio_tot.ky": "can",       # la bàn nghề (luan_hoi): MÃ hành nổi bật — web so với hanh[].hanh
 }
 
 

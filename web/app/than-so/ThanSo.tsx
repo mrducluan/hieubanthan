@@ -201,7 +201,7 @@ export function ThanSo() {
   // UI-TS: đầu trang theo khung chung các mảng Huyền học (DauMang) + khối "Mời lập lá số" như /tu-vi, /bat-tu. Lúc chờ hồ sơ
   // vẫn có <h1> trong HTML phía máy chủ (SEO) — cùng H1 với lúc chưa có hồ sơ nên trang không nhảy chữ.
   const dau = <DauMang Icon={Hash} hinh="than-so" ten={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")}>
-    {!en && <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} />}</DauMang>;
+    <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} /></DauMang>;
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={t("tai")} /></div>;
   if (hoSo === null) {
     return (
@@ -354,7 +354,7 @@ export function ThanSo() {
         {cs.trich_nguon && (tab === "dai-doi" || tab === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
       </section>
 
-      <CuoiBaiDoc moDun="thanso_sau" khongGopY khongCta={en} />
+      <CuoiBaiDoc moDun="thanso_sau" khongGopY />
       </>)}
 
       {/* CHANG-3: khối phụ, gập sẵn, SAU bài đọc chính — các trường phái khác chỉ để so (Pitago / Phillips vẫn là bài đọc chính). */}

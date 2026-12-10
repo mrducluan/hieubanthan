@@ -68,9 +68,10 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
           (2) CTA-1 "Đọc tiếp về bạn" — luận giải nhỏ cá nhân sang mảng khác + Sao + Bản đồ 5 mảng + mời + ủng hộ.
           Mảng chưa có trong CTA-1 → khối KC-5 cũ (CtaCuoiBai). Không hiện hai lưới gợi ý chồng nhau. */}
       {!khongCta && !en && (goiMo || maYDinh) && MANG_TU_MO_DUN[moDun] && <GoiMoCheo goiMo={goiMo} moDun={moDun} ma={goiMo ? undefined : maYDinh} />}
-      {!khongCta && !en && (MANG_TU_MO_DUN[moDun]
+      {/* CT-EN mục 2: "Đọc tiếp về bạn" có bản Anh (thẻ chỉ dẫn tới trang đã mở bản Anh); KC-5 cũ vẫn chỉ bản Việt. */}
+      {!khongCta && (MANG_TU_MO_DUN[moDun]
         ? <CuoiPhanXem mang={MANG_TU_MO_DUN[moDun]} />
-        : <CtaCuoiBai moDun={moDun} maYDinh={maYDinh} goiMo={goiMo} />)}
+        : !en && <CtaCuoiBai moDun={moDun} maYDinh={maYDinh} goiMo={goiMo} />)}
     </section>
   );
 }

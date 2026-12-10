@@ -60,7 +60,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
       <div id="bai-doc-thoi-gian" className="scroll-mt-24" />
       <LuanGiaiToanBo key={JSON.stringify(thanLg)} duongDan="/api/thoi-gian-toi" laSo={thanLg} than={thanLg} ten={t("tg.ten")}
         moDun="thoi_gian" tuMo />
-      <CuoiBaiDoc moDun="thoi_gian" khongCta={en} />
+      <CuoiBaiDoc moDun="thoi_gian" />
     </div>
   );
 }

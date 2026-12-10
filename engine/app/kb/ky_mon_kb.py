@@ -6,6 +6,7 @@ Chỉ TRA `ky_mon_kb.json` (git là nguồn). Câu trích là nguyên văn kho n
 from __future__ import annotations
 
 from app.kb import nap, sach_ghi
+from app.kb.loi import L
 
 TEP = "ky_mon_kb.json"
 NGUON_HIEN_THI = "sách Kỳ Môn Độn Giáp xưa (Yên Ba Điếu Tẩu Ca, Độn Giáp Phù Ứng Kinh, Kỳ Môn Độn Giáp Thống Tông)"   # BM-1: kiểu sách, không nơi lấy
@@ -19,8 +20,11 @@ def _d() -> dict:
 
 def meta() -> dict:
     d = _d()
-    return {"trang_thai": d.get("_trang_thai", "nhap"), "source_id": d.get("source_id"), "school_id": d.get("school_id"),
-            "can_doi_chieu": bool(d.get("can_doi_chieu", True)), "nguon": NGUON_HIEN_THI}
+    # Trạng thái biên tập của BẢN GỐC (bản phủ ngôn ngữ có `_trang_thai` riêng — `nap.trang_thai_phu`): khung dữ kiện
+    # vi ↔ en phải giống nhau.
+    goc = nap._doc_tho(nap.duong(TEP, "vi"))
+    return {"trang_thai": goc.get("_trang_thai", "nhap"), "source_id": d.get("source_id"), "school_id": d.get("school_id"),
+            "can_doi_chieu": bool(d.get("can_doi_chieu", True)), "nguon": L("ky_mon.nguon", NGUON_HIEN_THI)}
 
 
 def phan(ten: str) -> dict:
@@ -48,7 +52,7 @@ def sach_cau(m: dict | None) -> dict | None:
         return None
     ra = {x: m[x] for x in ("han", "am", "y", "nhom", "ham_y", "viec") if m.get(x)}
     if m.get("sat"):
-        ra |= {"nguyen_van": True, "cau_ket": sach_ghi.CAU_KET_TRICH}
+        ra |= {"nguyen_van": True, "cau_ket": sach_ghi.ket_trich()}
     return ra
 
 

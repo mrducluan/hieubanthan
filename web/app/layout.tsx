@@ -14,7 +14,7 @@ import { CapNhatApp } from "@/components/khung/CapNhatApp";
 import { ThongBaoTrongApp } from "@/components/khung/ThongBaoTrongApp";
 import { GhiVaoTrang } from "@/components/khung/GhiVaoTrang";
 import { ChanTrang, ChanTrangEn } from "@/components/khung/ChanTrang";
-import { menuEn } from "@/lib/khung-en";
+import { menuEn, tabDuoiEn } from "@/lib/khung-en";
 import { MENU_DAU_TRANG } from "@/lib/menu-dau-trang";
 import { namThoiGianToi } from "@/lib/nam";
 import { banVietTrangEn } from "@/lib/kien-thuc";
@@ -131,7 +131,7 @@ async function ThanhTrenEn({ banViet }: { banViet: { cho: string; ve: string } }
   return <ThanhTren muc={await menuEnCoNam()} banViet={banViet} />;
 }
 async function TabDuoiEn() {
-  return <TabDuoi muc={await menuEnCoNam()} />;
+  return <TabDuoi muc={tabDuoiEn(await menuEnCoNam())} />;
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -169,7 +169,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   <ChanTrangEn banViet={banVietEn} />
                 </div>
               </div>
-              <Suspense fallback={<TabDuoi muc={menuCho} />}><TabDuoiEn /></Suspense>
+              <Suspense fallback={<TabDuoi muc={tabDuoiEn(menuCho)} />}><TabDuoiEn /></Suspense>
               <HoiDongYCookie />
             </ChuChung>
           </NgonNguProvider>

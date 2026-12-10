@@ -1,0 +1,640 @@
+{
+ "_trang_thai": "nhap_may",
+ "ten_phai": "Western palmistry",
+ "gioi_thieu": "Western palmistry reads the hand in three layers: the shape of the hand, the mounts (the raised pads below the fingers and along the edge of the hand) and the lines. Here we use two books printed around 1900. You look at your own hand and pick what matches best; the page quotes the book and explains it in plain words.",
+ "luu_y_do_dai": {
+  "ten": "A long or short Line of Life is not a measure of your lifespan",
+  "y": "The length of the Line of Life is not a measure of lifespan. Benham himself wrote that people have expected this line to do more than it can. This page does not read its length, only the shape of its curve and where it starts."
+ },
+ "khong_dua_vao": [
+  {
+   "ten": "The parts of the books that name specific ailments and timing from the Line of Mercury (the health line, Hepatica)",
+   "ly_do": "this page keeps only a reminder to look after your energy and get regular check-ups; it does not guess in place of a doctor"
+  },
+  {
+   "ten": "Length, breaks and islands on the Line of Life",
+   "ly_do": "the books use them to guess lifespan and physical condition"
+  },
+  {
+   "ten": "Age markers along the lines",
+   "ly_do": "they guess the year something will happen"
+  },
+  {
+   "ten": "Cheiro's chapters on crime and insanity",
+   "ly_do": "they judge other people's character and condition"
+  },
+  {
+   "ten": "A top wrist line that arches up into the palm",
+   "ly_do": "older books used it to guess about childbirth; it is no help for self-reflection"
+  },
+  {
+   "ten": "Counting wrist lines as years of life",
+   "ly_do": "Benham himself wrote that he tested this and did not find it true, so it is not used"
+  },
+  {
+   "ten": "Ring of Saturn, Via Lasciva",
+   "ly_do": "the books only give negative readings or talk about desire, with nothing practical to do"
+  },
+  {
+   "ten": "Children lines, travel lines",
+   "ly_do": "they guess the number of children or trips — Benham also wrote that travel lines are a misreading"
+  }
+ ],
+ "cau_ket": "This is how two palmistry books printed around 1900 read the hand, offered for reference and self-reflection, not as a prediction made for you.",
+ "dang_tay": {
+  "cau": "Which hand shape does yours look most like?",
+  "gioi_thieu": "Cheiro divides hands into seven shapes. Look at the whole hand: is the palm square or long, and are the fingertips square, pointed or spread?",
+  "lua_chon": [
+   {
+    "ten": "Thick hand, short fingers",
+    "y": "Cheiro calls this the elementary hand: a thick, coarse palm with short fingers. He saw it in people who lean toward physical work, are practical and pay little attention to faraway matters.",
+    "mo_ta": "The palm is thick and large compared to the fingers; the fingers are short and coarse; the thumb is short and thick."
+   },
+   {
+    "ten": "Square hand",
+    "y": "The square hand, which Cheiro also called the useful hand: someone orderly, punctual, who works by routine and likes stability.",
+    "mo_ta": "The palm is square at the wrist and at the base of the fingers; the fingertips are square too, with short nails."
+   },
+   {
+    "ten": "Spatulate hand (fingertips flared)",
+    "y": "The spatulate hand: Cheiro read it as someone who loves action, has plenty of energy and likes to do things their own way; often found in explorers and inventors.",
+    "mo_ta": "The fingertips flare out like a flat spoon; the palm is clearly wider at the wrist or at the base of the fingers."
+   },
+   {
+    "ten": "Knotty hand (philosophic)",
+    "y": "The shape Cheiro calls the philosophic hand: a deep thinker, careful over little matters, even in the choice of words; more eager for knowledge than for money.",
+    "mo_ta": "A long, lean, angular hand; fingers with prominent joints and long nails."
+   },
+   {
+    "ten": "Tapering hand (artistic, conic)",
+    "y": "The conic hand: Cheiro saw its main trait as living by inspiration and intuition, moved by beauty, quick to warm up to others.",
+    "mo_ta": "Medium size, the palm narrowing slightly toward the fingers; fingers full at the base and tapering toward the tips."
+   },
+   {
+    "ten": "Long, slender hand (psychic, idealistic)",
+    "y": "The psychic hand: Cheiro read it as someone who lives by ideals and imagination, sensitive to beauty; he also said this shape is very rare.",
+    "mo_ta": "A long, narrow, delicate hand; very long fingers that taper, with long almond-shaped nails."
+   },
+   {
+    "ten": "Mixed hand",
+    "y": "The mixed hand: full of ideas, versatile, adapts easily to people and tasks; Cheiro noted it can also change goals midway.",
+    "mo_ta": "It does not fit any one shape: each finger has a different tip (square, pointed, spatulate)."
+   }
+  ]
+ },
+ "go": {
+  "cau": "Are the mounts on your hand raised, flat or hollow?",
+  "gioi_thieu": "Cup your hand slightly and look at it from the side in good light. If a mount stands clearly higher than the others, choose «Clearly raised».",
+  "lua_chon": [
+   {
+    "ten": "Clearly raised"
+   },
+   {
+    "ten": "Flat"
+   },
+   {
+    "ten": "Hollow"
+   }
+  ],
+  "muc": [
+   {
+    "ten": "Mount of Jupiter",
+    "vi_tri": "The pad just below the base of the index finger.",
+    "day": {
+     "ten": "Mount of Jupiter: clearly raised",
+     "y": "A clearly raised mount below the index finger: Cheiro read it as ambition and self-respect, enthusiasm in whatever you do, and a wish to lead."
+    },
+    "trung": {
+     "ten": "Mount of Jupiter: hollow",
+     "y": "A hollow mount below the index finger: following Benham, this mount's traits (ambition, wish to lead) show less strongly in you.",
+     "ham_y": "Take care to set a clear goal of your own instead of only following other people's goals.",
+     "viec": "Write down one thing you want to take charge of this month and tell one person."
+    },
+    "phang": {
+     "ten": "Mount of Jupiter: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Saturn",
+    "vi_tri": "The pad below the base of the middle finger.",
+    "day": {
+     "ten": "Mount of Saturn: clearly raised",
+     "y": "A clearly raised mount below the middle finger: someone who likes quiet, is cautious and serious about work, and enjoys deep subjects and classical music."
+    },
+    "trung": {
+     "ten": "Mount of Saturn: hollow",
+     "y": "A hollow mount below the middle finger: following Benham, caution and comfort with time alone show less strongly in you.",
+     "ham_y": "Take care to pause and weigh things before big decisions.",
+     "viec": "Before a big purchase or a big promise, give yourself one night before you answer."
+    },
+    "phang": {
+     "ten": "Mount of Saturn: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Apollo",
+    "vi_tri": "The pad below the base of the ring finger.",
+    "day": {
+     "ten": "Mount of Apollo: clearly raised",
+     "y": "A clearly raised mount below the ring finger: someone who loves beauty, whether or not they work in the arts; drawn to painting, poetry, writing and work that needs imagination."
+    },
+    "trung": {
+     "ten": "Mount of Apollo: hollow",
+     "y": "A hollow mount below the ring finger: following Benham, the love of beauty and of self-expression shows less strongly in you.",
+     "ham_y": "Take care to make room for beauty in your daily routine.",
+     "viec": "Each week, spend one hour on something just for its beauty: listen to music, look at art, arrange a vase of flowers."
+    },
+    "phang": {
+     "ten": "Mount of Apollo: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Mercury",
+    "vi_tri": "The pad below the base of the little finger.",
+    "day": {
+     "ten": "Mount of Mercury: clearly raised",
+     "y": "A clearly raised mount below the little finger: someone who likes change and travel, is quick-witted, and thinks and speaks fast."
+    },
+    "trung": {
+     "ten": "Mount of Mercury: hollow",
+     "y": "A hollow mount below the little finger: following Benham, quick wit and fast replies show less strongly in you.",
+     "ham_y": "Take care to practice saying what you think in few words.",
+     "viec": "Before your next meeting, write three short sentences about what you want to say."
+    },
+    "phang": {
+     "ten": "Mount of Mercury: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Mars",
+    "vi_tri": "There are two spots: one below the index-finger mount, inside the Line of Life; the other on the edge of the hand, between the little-finger mount and the Mount of Luna. Here we look at the second one, on the edge of the hand.",
+    "day": {
+     "ten": "Mount of Mars: clearly raised",
+     "y": "A clearly raised mount on the edge of the hand: Cheiro read it as endurance, self-control and staying power when things go against you."
+    },
+    "trung": {
+     "ten": "Mount of Mars: hollow",
+     "y": "A hollow mount on the edge of the hand: following Benham, staying power and the ability to take pressure show less strongly in you.",
+     "ham_y": "Take care to practice holding steady in hard tasks instead of quitting right away.",
+     "viec": "Pick a task you feel like abandoning, work on it for exactly ten more minutes, then decide."
+    },
+    "phang": {
+     "ten": "Mount of Mars: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Luna (Moon)",
+    "vi_tri": "The pad on the little-finger edge of the hand, near the wrist, opposite the thumb mount.",
+    "day": {
+     "ten": "Mount of Luna: clearly raised",
+     "y": "A clearly raised Mount of Luna: someone with a rich imagination, refined, fond of beautiful scenery, romantic and a lover of poetry and literature."
+    },
+    "trung": {
+     "ten": "Mount of Luna: hollow",
+     "y": "A hollow Mount of Luna: following Benham, dreaminess and imagination show less strongly in you; you lean toward the concrete.",
+     "ham_y": "Take care to let yourself picture things beyond what is right in front of you now and then.",
+     "viec": "Tonight, write five lines about a place you would like to go, without worrying about whether you can."
+    },
+    "phang": {
+     "ten": "Mount of Luna: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   },
+   {
+    "ten": "Mount of Venus",
+    "vi_tri": "The full pad at the base of the thumb, encircled by the Line of Life.",
+    "day": {
+     "ten": "Mount of Venus: clearly raised",
+     "y": "A clearly raised thumb mount: someone warm-hearted, sympathetic and helpful, who wants to make others happy and loves beauty, color and melody."
+    },
+    "trung": {
+     "ten": "Mount of Venus: hollow",
+     "y": "A hollow thumb mount: following Benham, warmth and ease in showing affection show less strongly in you.",
+     "ham_y": "Take care to say out loud that you care, because the people close to you cannot easily guess.",
+     "viec": "Today, send someone close to you a thank-you for one specific thing."
+    },
+    "phang": {
+     "ten": "Mount of Venus: flat",
+     "y": "A flat mount is the common case. The books read nothing more from it."
+    }
+   }
+  ]
+ },
+ "duong": [
+  {
+   "ten": "Line of Life",
+   "vi_tri": "Starts at the edge of the hand below the index finger and curves around the thumb mount down to the wrist.",
+   "cau": [
+    {
+     "ten": "Does your Line of Life curve wide around the thumb mount or run close to it?",
+     "lua_chon": [
+      {
+       "ten": "Curves wide into the middle of the palm",
+       "y": "A Line of Life that curves wide, leaving a large thumb mount: Benham read it as someone ardent, warm, generous, sympathetic and attractive to others."
+      },
+      {
+       "ten": "Runs close to the base of the thumb",
+       "y": "A Line of Life running close to the thumb narrows the thumb mount: Benham read it as warmth held back, someone reserved in affection.",
+       "ham_y": "Take care to show you care in words and actions, so the people close to you do not have to guess.",
+       "viec": "This week, invite someone close to you for a meal, or call to check in."
+      },
+      {
+       "ten": "Moderate, neither clearly wide nor close",
+       "y": "A moderate curve is the common case. The books read nothing more."
+      }
+     ]
+    },
+    {
+     "ten": "Where it starts: how do the Line of Life and Line of Head meet?",
+     "lua_chon": [
+      {
+       "ten": "Joined together for a stretch",
+       "y": "Line of Life and Line of Head joined at the start: Cheiro read it as someone guided by reason, careful, and sensitive to anything that touches them."
+      },
+      {
+       "ten": "Fully separate, with a gap",
+       "y": "The two lines separate right from the start: Benham read this first of all as independence and self-confidence. The wider the gap, the bolder; he noted that it is then wise to ask others' views before big matters."
+      },
+      {
+       "ten": "Line of Life starts high, from the mount below the index finger",
+       "y": "A Line of Life starting from the mount below the index finger instead of the edge of the hand: Cheiro read it as ambition from a very early age."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Head",
+   "vi_tri": "The line lying across the middle of the palm, starting near the Line of Life and running toward the edge of the hand.",
+   "cau": [
+    {
+     "ten": "Does your Line of Head run straight or slope down?",
+     "lua_chon": [
+      {
+       "ten": "Straight, clear, even",
+       "y": "A straight, clear, even Line of Head: Cheiro read it as a practical mind with solid common sense, preferring the concrete to the imaginary."
+      },
+      {
+       "ten": "Slopes down slightly",
+       "y": "The whole line sloping down slightly: a leaning toward work that needs imagination — music, drawing, writing or invention, depending on the hand shape."
+      },
+      {
+       "ten": "Slopes steeply toward the Mount of Luna",
+       "y": "A Line of Head sloping steeply down: Cheiro read it as a romantic who lives by ideals and imagination and likes a free way of life."
+      }
+     ]
+    },
+    {
+     "ten": "What does your Line of Head look like?",
+     "lua_chon": [
+      {
+       "ten": "Made of many small links, like a chain",
+       "y": "A Line of Head made of small links like a chain: Cheiro read it as a mind that changes easily and hesitates when it has to decide.",
+       "ham_y": "Take care to settle one thing at a time and write your decisions down.",
+       "viec": "For something you are torn about, write the two options on paper and set a deadline of three days to choose."
+      },
+      {
+       "ten": "One unbroken line",
+       "y": "A clear, unbroken line is the shape the books see as favorable; there is no reading beyond the one about the line's direction."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Heart",
+   "vi_tri": "The upper horizontal line, running below the base of the fingers from the little-finger edge toward the index finger.",
+   "cau": [
+    {
+     "ten": "Where does the index-finger end of your Line of Heart stop?",
+     "lua_chon": [
+      {
+       "ten": "Below the index finger",
+       "y": "A Line of Heart reaching the middle of the mount below the index finger: Cheiro read it as a way of loving that sets the beloved very high, with pride in and respect for that person."
+      },
+      {
+       "ten": "Between the index and middle fingers",
+       "y": "A Line of Heart reaching the gap between the index and middle fingers: calm yet deep affection, not showy but lasting."
+      },
+      {
+       "ten": "Below the middle finger",
+       "y": "A Line of Heart stopping below the middle finger: Cheiro read it as passionate feeling that tends to think of its own side first.",
+       "ham_y": "Take care to ask what the other person needs before saying what you want.",
+       "viec": "In your next conversation with someone close, ask one question about what they want and listen to the end."
+      }
+     ]
+    },
+    {
+     "ten": "What does your Line of Heart look like?",
+     "lua_chon": [
+      {
+       "ten": "Made of many small links, like a chain",
+       "y": "A Line of Heart like a chain: Cheiro read it as changeable affection, warm one moment and cool the next.",
+       "ham_y": "Take care to keep up small, regular gestures with the people you love.",
+       "viec": "Pick one small habit with someone close (an evening message) and keep it for two full weeks."
+      },
+      {
+       "ten": "One clear, unbroken line",
+       "y": "Cheiro wrote that the Line of Heart should be deep, clear and unbroken; there is no reading beyond the one about where the line stops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Fate",
+   "vi_tri": "The vertical line in the middle of the palm, running from the wrist up toward the mount below the middle finger. Many people do not have it, or have only a faint one.",
+   "cau": [
+    {
+     "ten": "Where does the vertical line in the middle of your palm start?",
+     "lua_chon": [
+      {
+       "ten": "From the wrist, straight up to the middle finger",
+       "y": "A vertical line going straight from the wrist up to the mount below the middle finger: Cheiro saw it as a very favorable sign for one's working life. He also said to read it together with the hand shape, never on its own."
+      },
+      {
+       "ten": "From the Line of Life",
+       "y": "A vertical line branching off the Line of Life: Cheiro read it as success that comes from your own efforts."
+      },
+      {
+       "ten": "From the Mount of Luna (edge of the hand)",
+       "y": "A vertical line rising from the Mount of Luna: Cheiro read it as work that depends to some degree on other people's liking, often seen in those who work with the public.",
+       "ham_y": "Take care to have an income or a skill that does not depend on anyone's favor.",
+       "viec": "Write down one skill you could sell on your own and spend an hour practicing it this week."
+      },
+      {
+       "ten": "I don't see this line",
+       "y": "No vertical line: Cheiro wrote that such people are often successful too; their life simply runs evenly, with few turns."
+      }
+     ]
+    },
+    {
+     "ten": "What does that vertical line look like?",
+     "lua_chon": [
+      {
+       "ten": "Broken, uneven",
+       "y": "A broken, uneven vertical line: Cheiro read it as a working life that changes often and is hard to predict.",
+       "ham_y": "Take care to keep a savings cushion and hold on to one main skill.",
+       "viec": "Work out how much you need to live on for three months, and start setting it aside this month."
+      },
+      {
+       "ten": "Unbroken, clear",
+       "y": "An unbroken, clear line: there is no reading beyond the one about where the line starts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Sun (Apollo)",
+   "vi_tri": "A vertical line rising to the mount below the ring finger, parallel to the Line of Fate. Many people do not have it.",
+   "cau": [
+    {
+     "ten": "Do you have a vertical line rising to your ring finger?",
+     "lua_chon": [
+      {
+       "ten": "Yes, clear",
+       "y": "A clear vertical line up to the ring finger: Cheiro read it as work that easily becomes known, adding strength to the Line of Fate."
+      },
+      {
+       "ten": "Yes, starting from the middle of the palm",
+       "y": "This line starting in the middle of the palm: Cheiro wrote of sunshine after rain — success that comes after a hard stretch."
+      },
+      {
+       "ten": "I don't see it",
+       "y": "No such line: Cheiro wrote that a talented, hard-working person may still find it hard to become widely known.",
+       "ham_y": "Take care to let others see your work, rather than only working quietly.",
+       "viec": "Pick one thing you did well this month and report the result to your manager or client in three lines."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Lines of Affection (Line of Marriage)",
+   "vi_tri": "Short horizontal lines on the edge of the hand, between the base of the little finger and the Line of Heart.",
+   "cau": [
+    {
+     "ten": "What do the horizontal lines below your little finger look like?",
+     "lua_chon": [
+      {
+       "ten": "One long, straight, clear line",
+       "y": "One long, straight, unbroken line: this is the shape Cheiro saw as favorable for a lasting bond."
+      },
+      {
+       "ten": "Several short lines",
+       "y": "Short lines: Cheiro read them as deep affections or times you considered a commitment — not the number of marriages."
+      },
+      {
+       "ten": "Nothing clear",
+       "y": "If no clear line is visible, the books read nothing. It says nothing about whether you have a partner."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Girdle of Venus",
+   "vi_tri": "An arc (unbroken or broken) above the Line of Heart, from the gap between the index and middle fingers to the gap between the ring and little fingers. Few people have it.",
+   "cau": [
+    {
+     "ten": "Do you have an arc above your Line of Heart?",
+     "lua_chon": [
+      {
+       "ten": "Yes",
+       "y": "This arc present: Benham read it as very sensitive nerves, easily strained and easily carried away by emotion.",
+       "ham_y": "Take care to keep a steady rest routine and cut back on stimulation in the evening.",
+       "viec": "Tonight, turn off screens thirty minutes before bed."
+      },
+      {
+       "ten": "No",
+       "y": "Most hands do not have this girdle. The books read nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Mercury (called the Health line in older books)",
+   "vi_tri": "A slanting line from near the wrist, close to the little-finger edge of the hand, running up to the mount below the little finger. At least half of all hands do not have it.",
+   "cau": [
+    {
+     "ten": "Do you have a slanting line running up to the mount below your little finger?",
+     "lua_chon": [
+      {
+       "ten": "Yes, clear, not touching the Line of Life",
+       "y": "A clear slanting line up to the little finger, standing apart from the Line of Life: Benham read it as a sign that helps in trade and communication — a quick mind, able to talk with many people, with a sense for business."
+      },
+      {
+       "ten": "Yes, touching or crossing the Line of Life",
+       "y": "This slanting line touches the Line of Life: Benham wrote that the Line of Mercury should not touch the Line of Life; older books read it as a pace of life that is wearing down your energy.",
+       "ham_y": "Take care with your work–rest rhythm: eat regular meals, get enough sleep, ease off the rush. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
+       "viec": "This week, pick one day to rest fully with no work, and book a general check-up if it has been more than a year."
+      },
+      {
+       "ten": "I don't see it",
+       "y": "Not having this line is common: Benham wrote that its absence is not a disadvantage."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Bracelets (Rascettes)",
+   "vi_tri": "The horizontal lines at the wrist crease, just below the palm. Some people have three, some have one. The books only give weight to the top one.",
+   "cau": [
+    {
+     "ten": "What does the top line at your wrist look like?",
+     "lua_chon": [
+      {
+       "ten": "Deep, clear, unbroken",
+       "y": "A deep, clear top wrist line: Benham read it as one more sign of a sturdy constitution, especially when the Line of Life is also clear. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice."
+      },
+      {
+       "ten": "Faint, broken, or chained",
+       "y": "A faint or chained wrist line: Benham wrote that the constitution is not as robust.",
+       "ham_y": "Take care to look after your energy: light regular exercise, enough sleep, and don't let tiredness drag on. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
+       "viec": "Walk briskly for twenty minutes every day for a week, and note which days you feel better."
+      },
+      {
+       "ten": "Short branches rising from the wrist line into the palm",
+       "y": "Short branches rising from the wrist: Benham read them as an upward drive, wanting to do better than yesterday."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Mars",
+   "vi_tri": "A line running parallel and close on the inner side of the Line of Life (toward the thumb mount), like a sister line. Few people have it.",
+   "cau": [
+    {
+     "ten": "Is there a line running close and parallel inside your Line of Life?",
+     "lua_chon": [
+      {
+       "ten": "Yes",
+       "y": "A line running parallel inside the Line of Life: Benham called it the sister line and read it as extra stamina and drive when the work gets heavy."
+      },
+      {
+       "ten": "No",
+       "y": "Most hands do not have this line. The books read nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Line of Intuition",
+   "vi_tri": "An arc on the little-finger edge of the hand, from the lower mount (Mount of Luna) curving in toward the middle and up to the mount below the little finger. Easy to confuse with the Line of Mercury, but more curved.",
+   "cau": [
+    {
+     "ten": "On the little-finger edge of your hand, is there an arc curved like a half moon?",
+     "lua_chon": [
+      {
+       "ten": "Yes",
+       "y": "This arc present: Benham read it as sharp intuition, reading people fairly well without being able to explain why."
+      },
+      {
+       "ten": "No",
+       "y": "Most hands do not have this line. The books read nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "Ring of Solomon",
+   "vi_tri": "A small arc around the mount below the index finger, starting between the index and middle fingers. Very few people have it.",
+   "cau": [
+    {
+     "ten": "Is there a small arc around the base of your index finger?",
+     "lua_chon": [
+      {
+       "ten": "Yes",
+       "y": "This ring present: Benham read it as a love of exploring hidden things, human psychology and the occult sciences."
+      },
+      {
+       "ten": "No",
+       "y": "Most hands do not have this ring. The books read nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ten": "A single horizontal line (Simian line)",
+   "vi_tri": "The Line of Heart and Line of Head merge into one, so only one horizontal line runs across the whole palm.",
+   "cau": [
+    {
+     "ten": "Does your palm have just one horizontal line running all the way across?",
+     "lua_chon": [
+      {
+       "ten": "Yes, just one line",
+       "y": "A single horizontal line running across: Benham read it like a Line of Head — someone who puts all their thought into what they pursue, follows through once decided, and seldom lets feelings get in the way.",
+       "ham_y": "Take care to tell the people close to you how you feel, not only reason things out.",
+       "viec": "This week, tell someone close one thing you value about them that you have never said."
+      },
+      {
+       "ten": "No, I have separate Heart and Head lines",
+       "y": "Most hands have two separate lines. The books read nothing more."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "do_tay": {
+  "_ghi_chu": "Measurements from 21 landmarks (CALC chi_tay_do) → three things both books discuss that the landmarks can measure: fingers long / short relative to the palm (Benham, chapter Long Fingers / Short Fingers — he measured by folding the fingers onto the palm; here converted to the ratio of middle finger to palm length), palm square or long (Cheiro: square hand / long narrow hand — only a HINT about hand shape for users to check themselves, not a reading), index finger versus ring finger (Benham: Jupiter / Apollo). Thresholds are assumptions, sharing ranges with the classical-book layer, not yet calibrated on real photos. The «moderate» range suggests no sentence. The four-element system is not used (it is not in these two books).",
+  "nhan": {
+   "ngon_dai": {
+    "ten": "Fingers long relative to the palm",
+    "y": "Long fingers relative to the palm: Benham read them as someone who goes into detail, examining each part before taking in the whole; suited to work that needs precision."
+   },
+   "ngon_vua": {
+    "ten": "Fingers and palm in balance",
+    "y": "Fingers and palm in balance: the common case, with no separate reading."
+   },
+   "ngon_ngan": {
+    "ten": "Fingers short relative to the palm",
+    "y": "Short fingers relative to the palm: Benham read them as someone who thinks fast and acts fast, preferring the big picture to the details. For work that needs care, ask someone else to double-check."
+   },
+   "long_rong": {
+    "ten": "Square palm (nearly as wide as it is long)",
+    "y": "A square palm is the main feature of the «Square hand» in Cheiro's book. Look at your fingertips too, then choose your hand shape below."
+   },
+   "long_vua": {
+    "ten": "Balanced palm",
+    "y": "A palm that is neither clearly square nor clearly long: no separate reading."
+   },
+   "long_dai": {
+    "ten": "Long, narrow palm",
+    "y": "A long, narrow palm appears in the longer hand shapes in Cheiro's book. Look at your knuckles and fingertips too, then choose your hand shape below."
+   },
+   "tro_dai": {
+    "ten": "Index finger longer than ring finger",
+    "y": "Your index finger is longer than your ring finger. Cheiro wrote that a clearly long index finger marks someone with strong self-respect who likes to lead and decide for others; in moderation, that is leadership.",
+    "ham_y": "Take care to ask the people you work with for their views before deciding for them.",
+    "viec": "In your next shared task, ask each person for one idea before you settle it."
+   },
+   "tro_ap_ut_vua": {
+    "ten": "Index and ring fingers about equal",
+    "y": "The two fingers about equal: the common case, with no separate reading."
+   },
+   "ap_ut_dai": {
+    "ten": "Ring finger longer than index finger",
+    "y": "Ring finger longer than index finger: Benham read it as an aesthetic sense or business sense that outweighs the wish to lead."
+   }
+  },
+  "to_hop": {
+   "long_rong.ngon_dai": "Square palm, long fingers",
+   "long_rong.ngon_ngan": "Square palm, short fingers",
+   "long_dai.ngon_dai": "Long palm, long fingers",
+   "long_dai.ngon_ngan": "Long palm, short fingers"
+  }
+ }
+}

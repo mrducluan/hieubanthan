@@ -5,6 +5,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { kemNgonNgu } from "@/lib/sao-client";
+import { chuChiTay } from "@/lib/chu/chi-tay";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import type { KinhDienTay, MucTay, ThuVienChiTayTay } from "@/lib/chi-tay";
@@ -26,13 +29,14 @@ function docMay(): Chon {
 
 /** Một mục kết quả / thư viện: lời Việt, việc nên làm, nguyên văn gập. */
 export function MucTayView({ m, nho = false }: { m: MucTay; nho?: boolean }) {
+  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
   return (
     <div className={nho ? "text-sm" : ""}>
       <p className="leading-relaxed">{m.loi}</p>
-      {m.viec && <p className="mt-1 text-sm text-fg-muted"><span className="text-fg">Việc nên làm:</span> {m.viec}</p>}
+      {m.viec && <p className="mt-1 text-sm text-fg-muted"><span className="text-fg">{t.viec_nen_lam}</span> {m.viec}</p>}
       {m.trich && (
         <details className="mt-1.5 text-xs text-fg-muted">
-          <summary className="cursor-pointer">Nguyên văn</summary>
+          <summary className="cursor-pointer">{t.nguyen_van}</summary>
           <p lang="en" className="mt-1 italic">“{m.trich}”</p>
           {m.nguon_hien_thi && <p className="mt-0.5">— {m.nguon_hien_thi}</p>}
         </details>
@@ -43,14 +47,15 @@ export function MucTayView({ m, nho = false }: { m: MucTay; nho?: boolean }) {
 
 /** RS-3 — dưới mục đường / gò: hai mặt theo sách kinh điển (lời Việt trước), câu tiếng Anh gập. */
 function KinhDienView({ k }: { k: KinhDienTay }) {
+  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
   return (
     <div className="mt-3 rounded-xl border border-line/60 bg-surface/40 p-3 text-sm" data-testid="ct-tay-kinh-dien">
-      <p className="text-xs uppercase tracking-wide text-fg-faint">Sách kinh điển nói thêm về {k.ten}</p>
-      <p className="mt-1.5 leading-relaxed"><span className="text-fg">Mặt mạnh:</span> {k.mat_tich_cuc}</p>
+      <p className="text-xs uppercase tracking-wide text-fg-faint">{t.kinh_dien_them(k.ten)}</p>
+      <p className="mt-1.5 leading-relaxed"><span className="text-fg">{t.mat_manh}</span> {k.mat_tich_cuc}</p>
       <p className="mt-1 leading-relaxed text-fg-muted">{k.mat_tieu_cuc_can_chu_y}</p>
       {k.trich && (
         <details className="mt-1.5 text-xs text-fg-muted">
-          <summary className="cursor-pointer">Nguyên văn</summary>
+          <summary className="cursor-pointer">{t.nguyen_van}</summary>
           <p lang="en" className="mt-1 italic">“{k.trich}”</p>
           {k.nguon && <p className="mt-0.5">— {k.nguon}</p>}
         </details>
@@ -64,6 +69,7 @@ const nut = (co: boolean) => cn("min-h-[40px] rounded-full border px-3 text-sm",
 
 export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
   const [chon, setChon] = useState<Chon>(RONG);
+  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
   const [kq, setKq] = useState<{ muc: MucTay[]; cau_ket: string } | null>(null);
   useBatDauDoc("chitay", Boolean(kq));
   const [dang, setDang] = useState(false);
@@ -89,12 +95,12 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
         ...(Object.keys(chon.go).length ? { go: chon.go } : {}),
         ...(Object.keys(chon.duong).length ? { duong: chon.duong } : {}),
       };
-      const r = await fetch("/api/chi-tay/doc", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const r = await fetch("/api/chi-tay/doc", kemNgonNgu("/api/chi-tay/doc", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
       if (!r.ok) throw new Error();
       setKq((await r.json()) as { muc: MucTay[]; cau_ket: string });
       ghi("chart_interacted", { mo_dun: "chitay", kind: "doc_tay", so_go: Object.keys(chon.go).length, so_duong: Object.keys(chon.duong).length, co_dang: chon.dang ? 1 : 0 });
       requestAnimationFrame(() => tieuDe.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
-    } catch { setLoi("Máy chủ đang bận, bạn thử lại sau ít phút."); }
+    } catch { setLoi(t.ban_ron); }
     finally { setDang(false); }
   };
 
@@ -145,7 +151,7 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
         </fieldset>
 
         <fieldset>
-          <legend className="text-lg text-fg">3. Các đường chỉ trên tay bạn</legend>
+          <legend className="text-lg text-fg">{t.cac_duong}</legend>
           {tv.luu_y_do_dai && (
             <div className="mt-2 rounded-2xl border border-jade/40 bg-jade/[0.05] p-3 text-sm" data-testid="ct-tay-luu-y">
               <p className="font-medium text-fg">{tv.luu_y_do_dai.ten}</p>
@@ -182,28 +188,28 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
       </div>
 
       <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur md:bottom-3">
-        <p className="text-sm text-fg-muted" data-testid="ct-tay-tom-tat">{so ? `Đã chọn ${so} điều về bàn tay.` : "Chọn dáng tay, gò hoặc đường chỉ giống tay bạn."}</p>
+        <p className="text-sm text-fg-muted" data-testid="ct-tay-tom-tat">{so ? t.da_chon_tay(so) : t.chon_tay}</p>
         {so > 0 && (
           <button type="button" onClick={() => doi(RONG)} className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-line px-3 text-sm">
-            <X className="size-4" aria-hidden /> Bỏ chọn
+            <X className="size-4" aria-hidden /> {t.bo_chon}
           </button>
         )}
         <button type="button" onClick={doc} disabled={!so || dang} data-testid="ct-tay-doc"
           className="ml-auto min-h-[44px] rounded-full bg-gold px-5 text-sm font-medium text-bg disabled:opacity-50">
-          {dang ? "Đang đọc…" : "Xem sách nói gì"}
+          {dang ? t.dang_doc : t.doc_tay}
         </button>
       </div>
       {loi && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-amber-600" role="alert">
           <span>{loi}</span>
           <button type="button" onClick={doc} className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-line px-3 text-fg">
-            <RotateCcw className="size-4" aria-hidden /> Thử lại
+            <RotateCcw className="size-4" aria-hidden /> {t.thu_lai}
           </button>
         </div>
       )}
       {kq && (
         <section className="mt-6 space-y-4 scroll-mt-24" aria-live="polite" data-testid="ct-tay-ket-qua">
-          <h3 ref={tieuDe} className="text-xl">Sách chỉ tay phương Tây nói gì về bàn tay bạn</h3>
+          <h3 ref={tieuDe} className="text-xl">{t.kq_phuong_tay}</h3>
           {kq.muc.map((m) => (
             <article key={m.ma} className="rounded-2xl border border-line/70 p-4" data-testid="ct-tay-muc">
               <p className="font-medium text-fg">{m.ten}</p>
@@ -212,7 +218,7 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
             </article>
           ))}
           {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
-          <CuoiBaiDoc moDun="chitay" cauHoi="Lời đọc bàn tay này có giúp bạn hiểu mình hơn không?" />
+          <CuoiBaiDoc moDun="chitay" cauHoi={t.hoi_cuoi} />
         </section>
       )}
     </div>

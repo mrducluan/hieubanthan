@@ -680,7 +680,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             </Link>
           )}
           {kq.ket && <p className="text-xs leading-relaxed text-fg-faint">{kq.ket}</p>}
-          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null} khongCta={en}
+          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null}
             cauHoi={en ? "Did these three perspectives help you think through your decision?" : "Ba cách nhìn này có giúp bạn quyết định không?"} />
         </div>
       )}

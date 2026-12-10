@@ -1,0 +1,13 @@
+{
+ "_nguon": "KM-EN — English frame of the SX-C quotation template (sach_ghi.loi / cau_ket), used where a module shows old-book quotes in English.",
+ "_trang_thai": "nhap_may",
+ "sach.a": "An old book records \"{han}\" — {y}",
+ "sach.b": "An old book records \"{han}\" — {y} {ham_y}",
+ "sach.sat": "An old book records, word for word, \"{han}\" — meaning: {y} {ham_y}",
+ "sach.c": "An old book mentions \"{han}\". What the old record implies: {y} {ham_y}",
+ "sach.tom_y": "An old book notes, in summary: {y} {ham_y}",
+ "sach.ket": "This is what people wrote long ago, shared for reference and care, not a reading made for you personally.",
+ "sach.ket_trich": "The lines above are quoted word for word from old books. Hieuban only quotes them for your reference: they record what people wrote long ago, not a reading made for you personally, and Hieuban takes no legal responsibility for what those books say.",
+ "sach.ket_trich_phan": "Lines with Chinese characters above are quoted word for word from old books; lines without them are summaries. Hieuban only quotes them for your reference: they record what people wrote long ago, not a reading made for you personally, and Hieuban takes no legal responsibility for what those books say.",
+ "sach.ket_suc_khoe": "For anything about your health, listen to your doctor, not to fortune-telling books."
+}

@@ -2,23 +2,27 @@
 // La bàn Kỳ Môn 8 hướng bát giác (Bắc · Khảm 1 ở đỉnh 0°, thuận chiều kim đồng hồ).
 // Bất biến bảng màu: Tuyệt đối KHÔNG dùng sắc đỏ; dùng Jade (#34D399), Slate (#94A3B8), Amber (rgb(245 170 80) / #FBBF24), Gold (#E5C76B), Moon (#7DD3FC).
 import type { BanKM, HuongKM, MucKM } from "@/lib/ky-mon";
+import { chuKm } from "@/lib/chu/ky-mon";
+import type { DocTen } from "@/lib/ten-hien";
 
 interface CauHinhCungLaBan {
   cung: number;
   goc: number;
-  nhanCung: string;
+  /** Mã hướng + mã quái (chữ Việt làm khoá) — nhãn hiển thị đi qua `ten` theo ngôn ngữ. */
+  huong: string;
+  quai: string;
   nhanDo: string;
 }
 
 const TAM_HUONG_LA_BAN: readonly CauHinhCungLaBan[] = [
-  { cung: 1, goc: 0, nhanCung: "Bắc · Khảm 1", nhanDo: "0°" },
-  { cung: 8, goc: 45, nhanCung: "Đông Bắc · Cấn 8", nhanDo: "45°" },
-  { cung: 3, goc: 90, nhanCung: "Đông · Chấn 3", nhanDo: "90°" },
-  { cung: 4, goc: 135, nhanCung: "Đông Nam · Tốn 4", nhanDo: "135°" },
-  { cung: 9, goc: 180, nhanCung: "Nam · Ly 9", nhanDo: "180°" },
-  { cung: 2, goc: 225, nhanCung: "Tây Nam · Khôn 2", nhanDo: "225°" },
-  { cung: 7, goc: 270, nhanCung: "Tây · Đoài 7", nhanDo: "270°" },
-  { cung: 6, goc: 315, nhanCung: "Tây Bắc · Càn 6", nhanDo: "315°" },
+  { cung: 1, goc: 0, huong: "Bắc", quai: "Khảm", nhanDo: "0°" },
+  { cung: 8, goc: 45, huong: "Đông Bắc", quai: "Cấn", nhanDo: "45°" },
+  { cung: 3, goc: 90, huong: "Đông", quai: "Chấn", nhanDo: "90°" },
+  { cung: 4, goc: 135, huong: "Đông Nam", quai: "Tốn", nhanDo: "135°" },
+  { cung: 9, goc: 180, huong: "Nam", quai: "Ly", nhanDo: "180°" },
+  { cung: 2, goc: 225, huong: "Tây Nam", quai: "Khôn", nhanDo: "225°" },
+  { cung: 7, goc: 270, huong: "Tây", quai: "Đoài", nhanDo: "270°" },
+  { cung: 6, goc: 315, huong: "Tây Bắc", quai: "Càn", nhanDo: "315°" },
 ] as const;
 
 const SAC_LA_BAN: Record<
@@ -77,6 +81,8 @@ export function LaBanKyMonSvg({
   viecCung,
   chuyenSau,
   onChonCung,
+  en = false,
+  ten = (_n: string, m: string | null | undefined) => m ?? "",
 }: {
   ban: BanKM["ban"];
   huongMap: Map<number, HuongKM>;
@@ -84,7 +90,11 @@ export function LaBanKyMonSvg({
   viecCung?: number;
   chuyenSau: boolean;
   onChonCung: (cung: number, muc: MucKM) => void;
+  en?: boolean;
+  ten?: DocTen;
 }) {
+  const t = chuKm(en);
+  const nhan = (c: CauHinhCungLaBan) => `${ten("huong", c.huong)} · ${ten("quai", c.quai)} ${c.cung}`;
   const cx = 230;
   const cy = 230;
   const rTrong = 66;
@@ -98,7 +108,7 @@ export function LaBanKyMonSvg({
         className="mx-auto h-auto w-full max-w-[440px] select-none"
         data-testid="la-ban-ky-mon-svg"
         role="group"
-        aria-label="La bàn Kỳ Môn 8 hướng bát giác, Bắc ở đỉnh 0 độ"
+        aria-label={t.la_ban_aria}
       >
         <defs>
           <radialGradient id="km-compass-glow" cx="50%" cy="50%" r="50%">
@@ -167,7 +177,7 @@ export function LaBanKyMonSvg({
           const pChuyenSau = laNgang ? { x: pGiua.x, y: pGiua.y + 24 } : diemTheoGoc(cx, cy, 84, cfg.goc);
 
           const saoRutGon = h.sao.ten.replace("Thiên ", "");
-          const kyHienThi = h.ky && h.ky.length > 0 ? ` · ${h.ky.join("/")}` : "";
+          const kyHienThi = h.ky && h.ky.length > 0 ? ` · ${h.ky.map((k) => ten("can", k)).join("/")}` : "";
 
           return (
             <g
@@ -178,7 +188,7 @@ export function LaBanKyMonSvg({
               data-muc={h.muc}
               data-viec-cung={laViec ? "true" : undefined}
               aria-pressed={chon}
-              aria-label={`${cfg.nhanCung} (${cfg.nhanDo}): ${h.cua.ten} - ${h.muc_nhan}`}
+              aria-label={`${nhan(cfg)} (${cfg.nhanDo}): ${h.cua.ten} - ${h.muc_nhan}`}
               onClick={() => onChonCung(cfg.cung, h.muc)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -215,7 +225,7 @@ export function LaBanKyMonSvg({
                 fontSize="9"
                 fontWeight="600"
               >
-                {cfg.nhanCung}
+                {nhan(cfg)}
               </text>
 
               {/* Tên Bát Môn (Cửa) */}
@@ -298,7 +308,7 @@ export function LaBanKyMonSvg({
             fontSize="12"
             fontWeight="700"
           >
-            {ban.am_duong === "duong" ? "Dương" : "Âm"} độn · {ban.cuc} cục
+            {t.dun(ban.am_duong === "duong")} · {t.cuc(ban.cuc)}
           </text>
           <text
             x={cx}
@@ -307,7 +317,7 @@ export function LaBanKyMonSvg({
             fill="rgb(var(--gold))"
             fontSize="9"
           >
-            {ban.tiet.ten}
+            {ten("tiet_km", ban.tiet.ten)}
           </text>
         </g>
       </svg>

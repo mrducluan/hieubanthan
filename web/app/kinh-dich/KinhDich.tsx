@@ -384,7 +384,7 @@ export function KinhDich() {
         />
         {!en && <HoiSau30Ngay homNay={ngayVN()} moDun="kinhdich" />}
         <LichSuQue lamMoi={lamMoiLS} onXemLai={xemLaiQue} dang={dang} />
-        {coQue && <CuoiBaiDoc moDun="kinhdich" cauHoi={c("cuoi.cau_hoi")} maYDinh={maYDinh} khongCta={en} />}
+        {coQue && <CuoiBaiDoc moDun="kinhdich" cauHoi={c("cuoi.cau_hoi")} maYDinh={maYDinh} />}
       </div>
     </div>
   );

@@ -49,8 +49,8 @@ CHUA_XONG: dict[str, int] = {
     # lich.thang, lich.thang_post, lich.viec_thang, nam, nam.cuoi_hoi, nam.sinh_con, nam.tuoi, tuoi.* (7 route),
     # sinh_nuoc_ngoai, nhan_tuong, nhan_tuong.hoi, nhan_tuong.luan_giai, kb.trang.bo_vi, chan_dung, thoi_gian_toi.
     # GĐ 9 xong — Web Push theo ngôn ngữ: push (tuan), push.sang_nay, push.thang_hai_la_so.
-    # Kỳ Môn (KM-2) chỉ có bản Việt, chưa vào kế hoạch EN-ALL — lượt gọi thêm vào golden ở Đợt 3A (2026-11-30).
-    "ky_mon": 11, "ky_mon.ban": 11, "ky_mon.ngay": 11,
+    # KM-EN xong (2026-12-09): ky_mon, ky_mon.ban, ky_mon.ngay (bản phủ en/ky_mon_kb.json + en/chuyen_nghia_kb.json,
+    # tên trên bàn qua ten_en.ky_mon, khuôn câu sách tiếng Anh ở sach_ghi).
     # GĐ 10 — tác giả / EEAT tiếng Anh
 }
 # Route mà khung dữ kiện vi ↔ en CỐ Ý khác (đầu vào là CHỮ theo ngôn ngữ, hoặc quyết định đã ghi):

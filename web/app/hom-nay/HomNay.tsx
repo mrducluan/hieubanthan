@@ -471,7 +471,7 @@ export function HomNay() {
             {/* Các mục xếp HAI CỘT độc lập (columns — mở một mục dài không để khoảng trống ở cột bên cạnh). */}
             <div className="gap-3 space-y-3 lg:columns-2 [&>*]:break-inside-avoid">
             {!en && <HaiNguoiHomNay hoSo={hoSo} ngay={the.ngay_xem} />}
-            {!en && <KyMonHomNay ngay={the.ngay_xem} />}
+            <KyMonHomNay ngay={the.ngay_xem} />
             {!en && <TroLucNamNay hoSo={hoSo} nam={Number(the.ngay_xem.slice(0, 4))} />}
             {the.nhip_bat_tu && (en ? (
               <MucGap ma="bat_tu" testId="nhip-bat-tu" tieuDe={h("bt.tieu_de", { thap_than: ten("thap_than", the.nhip_bat_tu.thap_than) })} tomTat={the.nhip_bat_tu.y_nghia}
@@ -611,7 +611,7 @@ export function HomNay() {
             </div>
           </section>
 
-          <CuoiBaiDoc moDun="hom_nay" cauHoi={h("cuoi.hoi")} khongCta={en} />
+          <CuoiBaiDoc moDun="hom_nay" cauHoi={h("cuoi.hoi")} />
           <p className="text-xs text-fg-faint">{the.luu_y}</p>
         </div>
       )}

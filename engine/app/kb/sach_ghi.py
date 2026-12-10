@@ -105,6 +105,18 @@ CAU_KET_TRICH_PHAN = ("Những câu có chữ Hán ở trên là lời trích ng
 CAU_KET_SUC_KHOE = "Chuyện sức khoẻ thì nghe bác sĩ, không nghe sách tướng số."
 
 
+def _cau_ket_en(cac: list[dict]) -> str:
+    ra = []
+    if any(m["nhom"] in ("B", "C") and m.get("sat") for m in cac):
+        ra.append(_L("sach.ket_trich_phan", CAU_KET_TRICH_PHAN) if any(m.get("tom_y") or not m.get("han") for m in cac)
+                  else _L("sach.ket_trich", CAU_KET_TRICH))
+    elif any(m["nhom"] == "C" for m in cac):
+        ra.append(_L("sach.ket", CAU_KET))
+    if any(m["chu_de"] in _CAN_KHAM for m in cac):
+        ra.append(_L("sach.ket_suc_khoe", CAU_KET_SUC_KHOE))
+    return " ".join(ra)
+
+
 def chuan(t: str) -> str:
     """Bỏ dấu câu + khoảng trắng — kho nguồn không giữ dấu câu (dấu câu Wikisource là CC BY-SA). Chữ dị thể / kiêng huý
     đổi về chữ chuẩn ở CẢ HAI vế (DT-1, `chu_di_the`) — KB viết chữ chuẩn vẫn khớp kho nguồn giữ chữ bản khắc."""
@@ -254,8 +266,41 @@ def kiem_tep(duong: Path) -> tuple[int, list[str]]:
     return n, loi
 
 
+def _en() -> bool:
+    from app import ngon_ngu  # noqa: PLC0415
+    return not ngon_ngu.la_viet()
+
+
+def _L(ma: str, vi: str, /, **slot) -> str:
+    from app.kb.loi import L  # noqa: PLC0415 — tránh vòng import (loi → nap → …)
+    return L(ma, vi, **slot)
+
+
+def ket_trich() -> str:
+    """CAU_KET_TRICH theo ngôn ngữ lượt gọi (mục sách trả kèm câu kết — kho chuyển nghĩa, Kỳ Môn)."""
+    return _L("sach.ket_trich", CAU_KET_TRICH) if _en() else CAU_KET_TRICH
+
+
+def _loi_en(m: dict) -> str:
+    """KM-EN: bản Anh của khuôn SX-C. Không phiên âm Hán Việt (chữ Việt); nghĩa `y` / `ham_y` từ bản phủ KB tiếng Anh."""
+    y = m.get("y", "")
+    ham_y = m.get("ham_y", "")
+    han = m.get("han", "")
+    if m.get("tom_y"):
+        return _L("sach.tom_y", "", y=y, ham_y=ham_y).strip()
+    if m["nhom"] == "A":
+        return _L("sach.a", "", han=han, y=y)
+    if m.get("sat"):
+        return _L("sach.sat", "", han=han, y=y, ham_y=ham_y).strip()
+    if m["nhom"] == "B":
+        return _L("sach.b", "", han=han, y=y, ham_y=ham_y).strip()
+    return _L("sach.c", "", han=han, y=y, ham_y=ham_y).strip()
+
+
 def loi(m: dict, co_am: bool = True) -> str:
     """Câu hiển thị của một mục theo nhóm. Câu kết (`CAU_KET…`) do nơi gọi thêm MỘT lần cho cả khối."""
+    if _en():
+        return _loi_en(m)
     if m.get("tom_y"):
         ten = TEN_SACH_TOM_Y.get(m["nguon"], "sách xưa")
         if m["nhom"] == "A":
@@ -275,6 +320,8 @@ def loi(m: dict, co_am: bool = True) -> str:
 
 def cau_ket(cac: list[dict]) -> str:
     """Câu kết của một khối: có mục nhóm C → câu "ghi chép của người xưa"; có chủ đề sức khoẻ → thêm câu bác sĩ."""
+    if _en():
+        return _cau_ket_en(cac)
     ra = []
     if any(m["nhom"] in ("B", "C") and m.get("sat") for m in cac):
         # Mục nhóm A có chữ Hán cũng là lời trích đúng chữ sách → "các câu trên là nguyên văn" vẫn đúng; chỉ khi khối có

@@ -69,6 +69,12 @@ export const TIEU_DE_KHOI = [
   { ma: "t1", lon: "Bạn còn những mảnh nào?", nho: "Cùng ngày sinh ấy, mỗi môn nhìn bạn ở một góc khác." },
   { ma: "t2", lon: "Điều ngày sinh còn kể về bạn", nho: "Đọc thử một câu — thấy đúng thì bấm xem trọn." },
 ] as const;
+/** CT-EN mục 2 — cùng ba biến thể (cùng mã đo `bien_the`) cho bản Anh. */
+export const TIEU_DE_KHOI_EN: Record<string, { lon: string; nho: string }> = {
+  t0: { lon: "Keep reading about you", nho: "Three more pieces of you — each one written from your own birth date." },
+  t1: { lon: "What other pieces of you are there?", nho: "Same birth date, and each method sees you from a different angle." },
+  t2: { lon: "What else your birth date says about you", nho: "Read one line — if it rings true, open the full reading." },
+};
 
 /** Chỉ số xoay theo ngày (giờ Việt Nam) — ổn định trong ngày, đổi qua ngày. Không phải phép tính huyền học. */
 export function chiSoNgay(n: number, lech = 0): number {

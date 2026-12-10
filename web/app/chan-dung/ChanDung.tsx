@@ -48,7 +48,7 @@ export function ChanDung() {
       <LuanGiaiToanBo key={JSON.stringify(than)} duongDan="/api/chan-dung" laSo={than} than={than} ten={t("cd.ten")}
         moDun="chan_dung" tuMo
         dau={(bc) => { const b = bc as BcChanDung; return b.ma_tran ? <MaTranBaCach mt={b.ma_tran} thieu={b.thieu ?? []} className="mb-6" /> : null; }} />
-      <CuoiBaiDoc moDun="chan_dung" cauHoi={t("cd.cuoi_hoi")} khongCta={en} />
+      <CuoiBaiDoc moDun="chan_dung" cauHoi={t("cd.cuoi_hoi")} />
     </div>
   );
 }

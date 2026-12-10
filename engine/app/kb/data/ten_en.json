@@ -2879,5 +2879,385 @@
         "en": "Black Path (inauspicious)"
       }
     }
+  },
+  "ky_mon": {
+    "cua": {
+      "Khai": {
+        "en": "Open Gate",
+        "han": "開門"
+      },
+      "Hưu": {
+        "en": "Rest Gate",
+        "han": "休門"
+      },
+      "Sinh": {
+        "en": "Life Gate",
+        "han": "生門"
+      },
+      "Thương": {
+        "en": "Harm Gate",
+        "han": "傷門"
+      },
+      "Đỗ": {
+        "en": "Block Gate",
+        "han": "杜門"
+      },
+      "Cảnh": {
+        "en": "Scenery Gate",
+        "han": "景門"
+      },
+      "Tử": {
+        "en": "Death Gate",
+        "han": "死門"
+      },
+      "Kinh": {
+        "en": "Fear Gate",
+        "han": "驚門"
+      }
+    },
+    "sao": {
+      "Thiên Bồng": {
+        "en": "Tianpeng",
+        "han": "天蓬"
+      },
+      "Thiên Nhuế": {
+        "en": "Tianrui",
+        "han": "天芮"
+      },
+      "Thiên Xung": {
+        "en": "Tianchong",
+        "han": "天衝"
+      },
+      "Thiên Phụ": {
+        "en": "Tianfu",
+        "han": "天輔"
+      },
+      "Thiên Cầm": {
+        "en": "Tianqin",
+        "han": "天禽"
+      },
+      "Thiên Tâm": {
+        "en": "Tianxin",
+        "han": "天心"
+      },
+      "Thiên Trụ": {
+        "en": "Tianzhu",
+        "han": "天柱"
+      },
+      "Thiên Nhậm": {
+        "en": "Tianren",
+        "han": "天任"
+      },
+      "Thiên Anh": {
+        "en": "Tianying",
+        "han": "天英"
+      }
+    },
+    "than": {
+      "Trực Phù": {
+        "en": "Chief (Zhi Fu)",
+        "han": "直符"
+      },
+      "Đằng Xà": {
+        "en": "Serpent (Teng She)",
+        "han": "螣蛇"
+      },
+      "Thái Âm": {
+        "en": "Moon (Tai Yin)",
+        "han": "太陰"
+      },
+      "Lục Hợp": {
+        "en": "Harmony (Liu He)",
+        "han": "六合"
+      },
+      "Câu Trần": {
+        "en": "Hook (Gou Chen)",
+        "han": "勾陳"
+      },
+      "Chu Tước": {
+        "en": "Phoenix (Zhu Que)",
+        "han": "朱雀"
+      },
+      "Cửu Địa": {
+        "en": "Earth (Jiu Di)",
+        "han": "九地"
+      },
+      "Cửu Thiên": {
+        "en": "Heaven (Jiu Tian)",
+        "han": "九天"
+      },
+      "Bạch Hổ": {
+        "en": "White Tiger (Bai Hu)"
+      },
+      "Huyền Vũ": {
+        "en": "Black Tortoise (Xuan Wu)"
+      }
+    },
+    "tiet": {
+      "Đông chí": {
+        "en": "Winter Solstice"
+      },
+      "Tiểu hàn": {
+        "en": "Minor Cold"
+      },
+      "Đại hàn": {
+        "en": "Major Cold"
+      },
+      "Lập xuân": {
+        "en": "Start of Spring"
+      },
+      "Vũ thuỷ": {
+        "en": "Rain Water"
+      },
+      "Kinh trập": {
+        "en": "Awakening of Insects"
+      },
+      "Xuân phân": {
+        "en": "Spring Equinox"
+      },
+      "Thanh minh": {
+        "en": "Clear and Bright"
+      },
+      "Cốc vũ": {
+        "en": "Grain Rain"
+      },
+      "Lập hạ": {
+        "en": "Start of Summer"
+      },
+      "Tiểu mãn": {
+        "en": "Grain Buds"
+      },
+      "Mang chủng": {
+        "en": "Grain in Ear"
+      },
+      "Hạ chí": {
+        "en": "Summer Solstice"
+      },
+      "Tiểu thử": {
+        "en": "Minor Heat"
+      },
+      "Đại thử": {
+        "en": "Major Heat"
+      },
+      "Lập thu": {
+        "en": "Start of Autumn"
+      },
+      "Xử thử": {
+        "en": "End of Heat"
+      },
+      "Bạch lộ": {
+        "en": "White Dew"
+      },
+      "Thu phân": {
+        "en": "Autumn Equinox"
+      },
+      "Hàn lộ": {
+        "en": "Cold Dew"
+      },
+      "Sương giáng": {
+        "en": "Frost's Descent"
+      },
+      "Lập đông": {
+        "en": "Start of Winter"
+      },
+      "Tiểu tuyết": {
+        "en": "Minor Snow"
+      },
+      "Đại tuyết": {
+        "en": "Major Snow"
+      }
+    },
+    "giap": {
+      "Giáp Tý": {
+        "en": "Jia Zi"
+      },
+      "Ất Sửu": {
+        "en": "Yi Chou"
+      },
+      "Bính Dần": {
+        "en": "Bing Yin"
+      },
+      "Đinh Mão": {
+        "en": "Ding Mao"
+      },
+      "Mậu Thìn": {
+        "en": "Wu Chen"
+      },
+      "Kỷ Tỵ": {
+        "en": "Ji Si"
+      },
+      "Canh Ngọ": {
+        "en": "Geng Wu"
+      },
+      "Tân Mùi": {
+        "en": "Xin Wei"
+      },
+      "Nhâm Thân": {
+        "en": "Ren Shen"
+      },
+      "Quý Dậu": {
+        "en": "Gui You (Rooster)"
+      },
+      "Giáp Tuất": {
+        "en": "Jia Xu"
+      },
+      "Ất Hợi": {
+        "en": "Yi Hai"
+      },
+      "Bính Tý": {
+        "en": "Bing Zi"
+      },
+      "Đinh Sửu": {
+        "en": "Ding Chou"
+      },
+      "Mậu Dần": {
+        "en": "Wu Yin"
+      },
+      "Kỷ Mão": {
+        "en": "Ji Mao"
+      },
+      "Canh Thìn": {
+        "en": "Geng Chen"
+      },
+      "Tân Tỵ": {
+        "en": "Xin Si"
+      },
+      "Nhâm Ngọ": {
+        "en": "Ren Wu"
+      },
+      "Quý Mùi": {
+        "en": "Gui Wei"
+      },
+      "Giáp Thân": {
+        "en": "Jia Shen"
+      },
+      "Ất Dậu": {
+        "en": "Yi You (Rooster)"
+      },
+      "Bính Tuất": {
+        "en": "Bing Xu"
+      },
+      "Đinh Hợi": {
+        "en": "Ding Hai"
+      },
+      "Mậu Tý": {
+        "en": "Wu Zi"
+      },
+      "Kỷ Sửu": {
+        "en": "Ji Chou"
+      },
+      "Canh Dần": {
+        "en": "Geng Yin"
+      },
+      "Tân Mão": {
+        "en": "Xin Mao"
+      },
+      "Nhâm Thìn": {
+        "en": "Ren Chen"
+      },
+      "Quý Tỵ": {
+        "en": "Gui Si"
+      },
+      "Giáp Ngọ": {
+        "en": "Jia Wu"
+      },
+      "Ất Mùi": {
+        "en": "Yi Wei"
+      },
+      "Bính Thân": {
+        "en": "Bing Shen"
+      },
+      "Đinh Dậu": {
+        "en": "Ding You (Rooster)"
+      },
+      "Mậu Tuất": {
+        "en": "Wu Xu"
+      },
+      "Kỷ Hợi": {
+        "en": "Ji Hai"
+      },
+      "Canh Tý": {
+        "en": "Geng Zi"
+      },
+      "Tân Sửu": {
+        "en": "Xin Chou"
+      },
+      "Nhâm Dần": {
+        "en": "Ren Yin"
+      },
+      "Quý Mão": {
+        "en": "Gui Mao"
+      },
+      "Giáp Thìn": {
+        "en": "Jia Chen"
+      },
+      "Ất Tỵ": {
+        "en": "Yi Si"
+      },
+      "Bính Ngọ": {
+        "en": "Bing Wu"
+      },
+      "Đinh Mùi": {
+        "en": "Ding Wei"
+      },
+      "Mậu Thân": {
+        "en": "Wu Shen"
+      },
+      "Kỷ Dậu": {
+        "en": "Ji You (Rooster)"
+      },
+      "Canh Tuất": {
+        "en": "Geng Xu"
+      },
+      "Tân Hợi": {
+        "en": "Xin Hai"
+      },
+      "Nhâm Tý": {
+        "en": "Ren Zi"
+      },
+      "Quý Sửu": {
+        "en": "Gui Chou"
+      },
+      "Giáp Dần": {
+        "en": "Jia Yin"
+      },
+      "Ất Mão": {
+        "en": "Yi Mao"
+      },
+      "Bính Thìn": {
+        "en": "Bing Chen"
+      },
+      "Đinh Tỵ": {
+        "en": "Ding Si"
+      },
+      "Mậu Ngọ": {
+        "en": "Wu Wu"
+      },
+      "Kỷ Mùi": {
+        "en": "Ji Wei"
+      },
+      "Canh Thân": {
+        "en": "Geng Shen"
+      },
+      "Tân Dậu": {
+        "en": "Xin You (Rooster)"
+      },
+      "Nhâm Tuất": {
+        "en": "Ren Xu"
+      },
+      "Quý Hợi": {
+        "en": "Gui Hai"
+      }
+    },
+    "phuong": {
+      "Giữa": {
+        "en": "Center"
+      }
+    },
+    "quai": {
+      "Trung": {
+        "en": "Center"
+      }
+    }
   }
 }
