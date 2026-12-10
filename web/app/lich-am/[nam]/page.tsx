@@ -169,6 +169,7 @@ function TrangNamEn({ n, d, l, lich }: { n: number; d: NonNullable<Awaited<Retur
       <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, ...dd]} className="mb-2" />
       <TieuDeMuc cap={1} nho={c("lan.nhan", { can_chi: d.can_chi })} lon={tieuDe} />
       <TraLoiNhanh chu={d.tra_loi_nhanh} en />
+      <AnhTomTat kieu="lich_am" nam={n} />
       {lich && <LichAmNam d={lich} homNay={homNayVN()} className="mt-6" />}
       <section className="mt-8" aria-labelledby="bang-thang">
         <h2 id="bang-thang" className="text-2xl">{c("lan.bang", { nam })}</h2>
@@ -214,6 +215,7 @@ function TrangNamEn({ n, d, l, lich }: { n: number; d: NonNullable<Awaited<Retur
           <div key={h.hoi} className="rounded-xl border border-line/70 p-4"><dt className="font-medium text-fg">{h.hoi}</dt><dd className="mt-1.5 text-sm leading-relaxed text-fg-muted">{h.dap}</dd></div>
         ))}</dl>
       </section>
+      <MoiXemRieng trang="lich_am" nam={n} className="mt-10" />
       <p className="mt-8 text-sm text-fg-muted">{c("lan.cuoi_chu")} <Link href="/en/lunar-converter" className="text-gold underline">{c("lan.cuoi_link")}</Link></p>
       <p className="mt-3 flex flex-wrap gap-3 text-sm">
         {n > 1901 && <Link href={duongLichAm(n - 1, true)} className="text-gold underline">{c("la.o", { nam: String(n - 1) })}</Link>}

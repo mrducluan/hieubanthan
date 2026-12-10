@@ -16,6 +16,10 @@ import { duongNgay, duongThang, ngayTotCongKhai, thangCongKhai, type NgayTot, ty
 import { duongTheo } from "@/lib/duong-en";
 import { huongEn, mdyUs } from "@/lib/chu/the-chia-se";
 import { maNgonNguLuot } from "@/lib/engine-ngon-ngu";
+import { tenTheo, type TenHien } from "@/lib/ten-hien";
+
+/** Bản Anh: tên riêng engine trả là MÃ (chữ Việt) + `ten_hien` → đổi sang tên Anh để chữ trong ảnh / alt không lẫn tiếng Việt. */
+const tenAnh = (d: unknown) => tenTheo((d as { ten_hien?: TenHien }).ten_hien, true);
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
@@ -77,8 +81,9 @@ export function thamSoTuUrl(sp: URLSearchParams): ThamSoTomTat | null {
 }
 
 /** Đường dẫn ảnh (cùng tham số) — trang và JSON-LD dùng. */
-export function urlAnhTomTat(t: ThamSoTomTat): string {
+export function urlAnhTomTat(t: ThamSoTomTat, lang: "vi" | "en" = "vi"): string {
   const q = new URLSearchParams({ kieu: t.kieu });
+  if (lang === "en") q.set("lang", "en");
   if (t.nam) q.set("nam", String(t.nam));
   if (t.ns) q.set("ns", String(t.ns));
   if (t.thang) q.set("thang", String(t.thang));
@@ -99,7 +104,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         if (!d) return null;
         if (en) {
           return xong(`Year ${n}`, `Year ${n} (${d.can_chi}): Zodiac & Element`, [
-            `${d.con_giap} year · ${d.nap_am.ten} (${d.nap_am.hanh})`,
+            `${d.con_giap} year · ${tenAnh(d)("nap_am", d.nap_am.ten)} (${tenAnh(d)("hanh", d.nap_am.hanh)})`,
             `Lunar New Year's Day: ${mdyUs(d.tet)}`,
             d.thang_nhuan ? `Lunar calendar has leap month ${d.thang_nhuan} (13 months)` : "No leap month (12 lunar months)",
             d.tam_tai?.tuoi?.length ? `Tam Tai signs: ${d.tam_tai.tuoi.join(", ")}` : "",
@@ -192,7 +197,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         if (en) {
           return xong("First-Footer", `First-Footer Custom for Lunar New Year ${n}`, [
             `Lunar New Year's Day: ${mdyUs(m.ngay)} (${m.can_chi})`,
-            `Auspicious hours: ${m.gio_hoang_dao.slice(0, 4).map((g) => `${g.chi} ${g.khung}`).join(", ")}`,
+            `Auspicious hours: ${m.gio_hoang_dao.slice(0, 4).map((g) => `${tenAnh(d)("chi", g.chi)} ${g.khung}`).join(", ")}`,
             `Joy direction: ${huongEn(m.huong.hy_than)} · Wealth direction: ${huongEn(m.huong.tai_than)}`,
             d.nen_tranh.length ? `Avoid: ${d.nen_tranh.join("; ")}` : "",
             "Check compatible birth years (1960–2005)",
@@ -200,7 +205,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         }
         return xong("Xông đất", `Xông đất Tết ${n} ${d.nam.can_chi}`, [
           `Mùng 1 Tết: ${ngayVn(m.ngay)}, ngày ${m.can_chi}`,
-          `Giờ hoàng đạo: ${m.gio_hoang_dao.slice(0, 4).map((g) => `${g.chi} ${g.khung}`).join(", ")}`,
+          `Giờ hoàng đạo: ${m.gio_hoang_dao.slice(0, 4).map((g) => `${tenAnh(d)("chi", g.chi)} ${g.khung}`).join(", ")}`,
           `Hỷ thần ${m.huong.hy_than} · Tài thần ${m.huong.tai_than}`,
           d.nen_tranh.length ? `Nên tránh: ${d.nen_tranh.join("; ")}` : "",
           "Tra tuổi hợp theo năm sinh gia chủ (1960–2005)",
@@ -231,7 +236,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         if (!d) return null;
         if (en) {
           return xong("Annual Afflictions", `${n} Annual Afflictions (${d.can_chi})`,
-            d.huong_tranh.map((h) => `${h.ten}: ${huongEn(h.phuong)}${h.chi?.length ? ` (${h.chi.join(", ")})` : ""}`), dEn(duongHanNam(n)));
+            d.huong_tranh.map((h) => `${h.ten}: ${huongEn(h.phuong)}${h.chi?.length ? ` (${h.chi.map((c) => tenAnh(d)("chi", c)).join(", ")})` : ""}`), dEn(duongHanNam(n)));
         }
         return xong("Hướng xấu năm", `Hướng xấu năm ${n} ${d.can_chi}`,
           d.huong_tranh.map((h) => `${h.ten}: hướng ${h.phuong}${h.chi?.length ? ` (${h.chi.join(", ")})` : ""}`), duongHanNam(n));
@@ -243,7 +248,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         const hop = d.ds.filter((x) => x.nhom === "hop").map((x) => `${x.can_chi} ${x.nam_sinh}`);
         if (en) {
           return xong("Birth Year", `Having a Child in ${n} (${d.con.can_chi})`, [
-            `Child element: ${d.con.nap_am} (${d.con.hanh})`,
+            `Child element: ${tenAnh(d)("nap_am", d.con.nap_am)} (${tenAnh(d)("hanh", d.con.hanh)})`,
             `Lunar year window: ${mdyUs(d.con.tu)} to ${mdyUs(d.con.den)}`,
             `Harmonious parent signs: ${d.chi_hop.join(", ")}`,
             `Clashing sign: ${d.chi_xung}`,
@@ -285,9 +290,9 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
         if (!d) return null;
         if (en) {
           return xong("Year by Age", `Year ${n} for Birth Year ${ns} (${d.nguoi.can_chi})`, [
-            `Element ${d.nguoi.nap_am} (${d.nguoi.hanh}), lunar age ${d.tuoi_mu}`,
+            `Element ${tenAnh(d)("nap_am", d.nguoi.nap_am)} (${tenAnh(d)("hanh", d.nguoi.hanh)}), lunar age ${d.tuoi_mu}`,
             ...d.diem_nhan.slice(0, 3).map((x) => x.tieu_de),
-            d.sao.nam || d.sao.nu ? `Yearly stars: male ${d.sao.nam?.ten ?? "—"}, female ${d.sao.nu?.ten ?? "—"}` : "",
+            d.sao.nam || d.sao.nu ? `Yearly stars: male ${d.sao.nam ? tenAnh(d)("sao_han", d.sao.nam.ten) : "—"}, female ${d.sao.nu ? tenAnh(d)("sao_han", d.sao.nu.ten) : "—"}` : "",
           ], dEn(duongNamTuoi(n, ns)));
         }
         return xong("Tử vi theo tuổi", `Tuổi ${d.nguoi.can_chi} ${ns} năm ${n}`, [
@@ -316,7 +321,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
       }
       case "ngay": {
         if (!t.ngay) return null;
-        const d = en ? await layEn<NgayTot>(`/v1/lich/ngay/${t.ngay}`) : await ngayTotCongKhai(t.ngay);
+        const d = en ? await layEn<NgayTot>(`/v1/lich/ngay-tot/${t.ngay}`) : await ngayTotCongKhai(t.ngay);
         if (!d) return null;
         if (en) {
           return xong("Auspicious Dates", `${mdyUs(d.ngay)} — Day Overview`, [
@@ -324,7 +329,7 @@ export async function tomTatAnh(t: ThamSoTomTat, lang?: "vi" | "en"): Promise<To
             `${d.hoang_dao ? "Yellow Path" : "Black Path"} (${d.than.ten}) · Day Officer ${d.truc.ten}`,
             d.nghi.length ? `Favorable: ${gon(d.nghi.map((x) => x.ten), 3)}` : "",
             d.ky.length ? `Avoid: ${gon(d.ky.map((x) => x.ten), 3)}` : "",
-            `Auspicious hours: ${d.gio_hoang_dao.slice(0, 4).map((g) => g.chi).join(", ")}`,
+            `Auspicious hours: ${d.gio_hoang_dao.slice(0, 4).map((g) => tenAnh(d)("chi", g.chi)).join(", ")}`,
             `Clashes with: ${d.xung_tuoi.ten}`,
           ], dEn(duongNgay(d.ngay)));
         }

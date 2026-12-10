@@ -170,7 +170,7 @@ export function XemNgayTot({ banDau, thang, lichAm }: { banDau: NgayTot; thang: 
       <DongDiemKhac ds={d.diem_khac} />
       <ChonNgay dsViec={banDau.danh_sach_viec} tu={banDau.ngay >= homNay ? banDau.ngay : homNay} tuoi={tuoi} />
       <ChonNgayNhieu tu={banDau.ngay >= homNay ? banDau.ngay : homNay} dsViec={banDau.danh_sach_viec} />
-      {lichAm && !en ? <LichAmNam d={lichAm} homNay={homNay} chon={banDau.ngay} dangXem={banDau.ngay} lienKet />
+      {lichAm ? <LichAmNam d={lichAm} homNay={homNay} chon={banDau.ngay} dangXem={banDau.ngay} lienKet />
         : thang && <LichThang t={thang} chon={banDau.ngay} />}
       <CuoiBaiDoc moDun="xem_ngay" cauHoi={c("cuoi.hoi")} />
     </div>

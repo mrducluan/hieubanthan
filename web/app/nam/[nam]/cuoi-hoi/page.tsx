@@ -100,7 +100,7 @@ export default async function Page(p: P) {
         ))}</dl>
       </section>
       {/* SEO-O: ảnh tóm tắt có chữ thật (Google Hình ảnh) — alt cùng nguồn với chữ trong ảnh. */}
-      {!en && <AnhTomTat kieu="cuoi_hoi" nam={n} />}
+      <AnhTomTat kieu="cuoi_hoi" nam={n} />
       <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" className="mt-8" />
       <p className="mt-8 text-sm text-fg-muted">{t("ch.cuoi_1") + " "}<Link href={L(duongLamNhaNam(n))!} className="text-gold underline">{tp("ch.cuoi_link_1", nb)}</Link>{". " + t("ch.cuoi_2") + " "}<Link href={L(duongNam(n))!} className="text-gold underline">{tp("ch.cuoi_link_2", nb)}</Link>.</p>
       <MoiXemRieng trang="cuoi_hoi" nam={n} className="mt-10" />

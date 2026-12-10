@@ -2,7 +2,7 @@
 // /en/vietnamese-customs/{yearly-star,house-building-age,first-footer} (+ năm, theo tuổi), /en/feng-shui/annual-afflictions
 // (+ năm), /en/born-abroad (+ nước). Một cây component (rewrite của trang Việt): trang Anh không lộ chữ Việt (chữ hiển thị +
 // aria/title/placeholder/alt + JSON-LD), SEO + hreflang hai chiều, link nội bộ chỉ /en, sitemap-en, 404 tiếng Anh, luật index
-// giống bản Việt, không cuộn ngang ở 390px. Ảnh tóm tắt (/og/tom-tat, chữ Việt) và thẻ chia sẻ xông đất không có ở bản Anh.
+// giống bản Việt, không cuộn ngang ở 390px. Ảnh tóm tắt (/og/tom-tat?lang=en) có ở bản Anh; thẻ chia sẻ xông đất không có.
 import { test, expect, type Page } from "@playwright/test";
 import { CHU_NAM_TUOI_UI, CHU_NAM_TUOI_EN } from "../lib/chu/nam-tuoi";
 import * as TC from "../lib/chu/trang-con";
@@ -108,8 +108,12 @@ test.describe("năm & tuổi bản Anh trên trình duyệt", () => {
       expect(ld).not.toMatch(VIET);
       const hrefs = await page.$$eval("main a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
       expect(hrefs.filter((h) => h.startsWith("/") && !h.startsWith("/en"))).toEqual([]);
-      // ảnh tóm tắt chỉ có chữ Việt → không ở bản Anh
-      await expect(page.getByTestId("anh-tom-tat")).toHaveCount(0);
+      // ảnh tóm tắt có bản Anh (/og/tom-tat?lang=en): nếu trang có ảnh thì ảnh + alt + chú thích đều tiếng Anh
+      for (const f of await page.getByTestId("anh-tom-tat").all()) {
+        expect(await f.locator("img").getAttribute("src")).toContain("lang=en");
+        expect(await f.locator("img").getAttribute("alt")).not.toMatch(VIET);
+        expect(await f.innerText()).not.toMatch(VIET);
+      }
       await page.goto(vi);
       await expect(page.locator("html")).toHaveAttribute("lang", "vi");
       expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toMatch(new RegExp(`${en}$`));
@@ -143,7 +147,7 @@ test.describe("năm & tuổi bản Anh trên trình duyệt", () => {
       expect(hrefs.filter((h) => h.startsWith("/") && !h.startsWith("/en")), duong).toEqual([]);
     }
     // bản Anh không có thẻ chia sẻ xông đất
-    await expect(page.getByRole("button", { name: /share/i })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /share(?! this page)/i })).toHaveCount(0);
   });
 
   test("sitemap-en có trang năm, theo tuổi, sinh ở nước ngoài, kèm hreflang về trang Việt tương đương", async ({ request }) => {
@@ -174,5 +178,48 @@ test.describe("năm & tuổi bản Anh trên trình duyệt", () => {
         .toEqual({ ngang: 0, tho_ra: [] });
       expect(await chuViet(page), u).toEqual([]);
     }
+  });
+});
+
+// EN-PARITY (mục 1 + 3 của rà soát VI ↔ EN): ảnh tóm tắt có đủ ở các trang năm & tuổi bản Anh (ảnh tải được, PNG), và khối mời nhập
+// ngày giờ sinh cuối trang có bản Anh — mọi lối đi chỉ trỏ trang Anh đã mở, không chữ Việt.
+test.describe("EN parity — ảnh tóm tắt + khối mời nhập hồ sơ", () => {
+  const CO_ANH = ["/en/year", "/en/year/2027", "/en/year/2027/cuoi-hoi", "/en/year/2027/sinh-con", "/en/year/2027/tuoi-1990", "/en/lunar-calendar/2027",
+    "/en/vietnamese-customs/yearly-star", "/en/vietnamese-customs/first-footer", "/en/vietnamese-customs/house-building-age", "/en/vietnamese-customs/yearly-star/2027",
+    "/en/feng-shui/annual-afflictions", "/en/lunar-converter", "/en/auspicious-dates"];
+  for (const u of CO_ANH) {
+    test(`${u}: có ảnh tóm tắt tiếng Anh tải được`, async ({ page, request }) => {
+      const r = await page.goto(u);
+      if (r!.status() === 404) test.skip(true, "URL chưa mở ở bản dựng này");
+      const img = page.getByTestId("anh-tom-tat").first().locator("img");
+      await expect(img).toHaveCount(1);
+      const src = (await img.getAttribute("src"))!;
+      expect(src).toContain("lang=en");
+      expect(await img.getAttribute("alt")).not.toMatch(VIET);
+      const a = await request.get(src.startsWith("http") ? src : new URL(src, page.url()).toString());
+      expect(a.status()).toBe(200);
+      expect(a.headers()["content-type"]).toContain("image/png");
+    });
+  }
+  for (const u of ["/en/year/2027", "/en/lunar-calendar/2027"]) {
+    test(`${u}: khối mời nhập hồ sơ bằng tiếng Anh, lối đi chỉ trong /en`, async ({ page }) => {
+      await page.goto(u);
+      const k = page.getByTestId("moi-xem-rieng");
+      await expect(k).toBeVisible();
+      await expect(k.locator("a[href]").first()).toBeVisible();   // hồ sơ trên máy đọc xong mới có thẻ lối đi
+      expect(await k.innerText()).not.toMatch(VIET);
+      const hrefs = await k.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+      expect(hrefs.length).toBeGreaterThan(0);
+      expect(hrefs.filter((h) => !h.startsWith("/en"))).toEqual([]);
+    });
+  }
+  test("/en/auspicious-dates: lịch năm âm (LichAmNam), ô ngày dẫn tới trang ngày bản Anh", async ({ page }) => {
+    await page.goto("/en/auspicious-dates");
+    const l = page.getByTestId("lich-am-nam");
+    await expect(l).toBeVisible();
+    expect(await l.innerText()).not.toMatch(VIET);
+    const hrefs = await l.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+    expect(hrefs.length).toBeGreaterThan(20);
+    expect(hrefs.filter((h) => !h.startsWith("/en/auspicious-dates/"))).toEqual([]);
   });
 });

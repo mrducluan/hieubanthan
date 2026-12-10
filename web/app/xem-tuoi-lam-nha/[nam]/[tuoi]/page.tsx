@@ -68,7 +68,7 @@ export default async function Page(p: P) {
       <div className="mb-6"><TraLoiNhanh chu={d.tra_loi_nhanh} en={en} /></div>
       <KetQuaLamNha d={d} trangTuoi ngonNgu={ngonNgu} />
       {/* SEO-O: ảnh tóm tắt có chữ thật (Google Hình ảnh) — alt cùng nguồn với chữ trong ảnh. */}
-      {!en && <AnhTomTat kieu="lam_nha_tuoi" nam={x.n} ns={x.ns} />}
+      <AnhTomTat kieu="lam_nha_tuoi" nam={x.n} ns={x.ns} />
       <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" className="mt-8" />
       <p className="mt-6 text-sm text-fg-muted">{c("cuoi.chu", bien)} <Link href={L("/xem-tuoi-lam-nha")!} className="text-gold underline">{c("cuoi.link", bien)}</Link> ·{" "}
         <Link href={L(duongLamNha(x.n + 1, x.ns))!} className="text-gold underline">{c("cuoi.nam_sau", bien)}</Link></p>

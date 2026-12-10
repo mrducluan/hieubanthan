@@ -58,7 +58,7 @@ export default async function Page() {
         })}
       </ul>
       {/* Ảnh tóm tắt (/og/tom-tat) chỉ có chữ Việt → bản Anh không hiện khối này. */}
-      {!en && <TomTatNam kieu="nam" nam={namAm + 1} tieuDe={c("muc.tom_tat", { nam: namAm + 1 })} nhanLink={c("muc.tom_tat_link", { nam: namAm + 1 })} />}
+      <TomTatNam kieu="nam" nam={namAm + 1} tieuDe={c("muc.tom_tat", { nam: namAm + 1 })} nhanLink={c("muc.tom_tat_link", { nam: namAm + 1 })} />
       <section className="mt-8" aria-labelledby="moi-nam">
         <h2 id="moi-nam" className="text-2xl">{c("muc.co_gi")}</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-fg-muted">

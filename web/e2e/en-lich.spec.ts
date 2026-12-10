@@ -107,7 +107,7 @@ test.describe("/en/auspicious-dates trên trình duyệt", () => {
     await kiemTrang(page, "/en/auspicious-dates", /\/xem-ngay-tot$/);
     await expect(page.locator("h1")).toContainText("Auspicious dates");
     await expect(page.getByTestId("the-ngay")).toBeVisible();
-    await expect(page.getByTestId("lich-thang")).toBeVisible();
+    await expect(page.getByTestId("lich-am-nam")).toBeVisible();
     await expect(page.getByTestId("ngay-tot-theo-viec")).toContainText("Good days by task");
     await expect(page.locator(`main a[href^="/en/auspicious-dates/"]`).first()).toBeAttached();
     expect(await ldTrang(page)).toMatch(/"inLanguage":"en"/);
