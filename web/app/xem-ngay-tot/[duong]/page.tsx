@@ -327,7 +327,8 @@ async function TrangEn({ duoi }: { duoi: string }) {
   const tn = (y: number, m: number) => dinhNgay({ nam: y, thang: m, ngay: 1 }, ma, "thang_nam");
   const goc = { ten: c("con.goc"), duong: GOC_EN };
   if (x.loai === "ngay") {
-    const [d, t] = await Promise.all([ngayTotCongKhai(x.iso), thangCongKhai(Number(x.iso.slice(0, 4)), Number(x.iso.slice(5, 7)))]) as [NgayTot | null, ThangLich | null];
+    const [d, t, lichAm] = await Promise.all([ngayTotCongKhai(x.iso), thangCongKhai(Number(x.iso.slice(0, 4)), Number(x.iso.slice(5, 7))),
+      lichNgayChoNgay(x.iso)]) as [NgayTot | null, ThangLich | null, Awaited<ReturnType<typeof lichNgayChoNgay>>];
     if (!d) throw new Error("engine lịch không phản hồi");
     const y = Number(x.iso.slice(0, 4)), m = Number(x.iso.slice(5, 7)), ngay = dinhNgay(x.iso, ma, "dai");
     const tieuDe = c("con.ngay_h1", { ngay });
@@ -338,7 +339,7 @@ async function TrangEn({ duoi }: { duoi: string }) {
           <DuongDanEn cap={cap} nhan={c("con.duong_dan")} />
           <TieuDeMuc cap={1} nho={c("con.ngay_nhan")} lon={tieuDe} />
           <div className="mb-5"><TraLoiNhanh chu={d.tra_loi_nhanh} en /></div>
-          <XemNgayTot banDau={d} thang={t} />
+          <XemNgayTot banDau={d} thang={t} lichAm={lichAm} />
         </div>
         <LdEn duong={duongNgay(x.iso, true)} ten={tieuDe} cap={[...cap, { ten: ngay, duong: duongNgay(x.iso, true) }]}
           moTa={c("con.ngay_ld", { thu: d.thu, am: d.am.chu, can_chi: d.can_chi.ngay, dao: d.hoang_dao ? c("the.hoang_dao_ngan") : c("the.hac_dao_ngan"), than: d.than.ten, truc: d.truc.ten })} />
@@ -347,7 +348,9 @@ async function TrangEn({ duoi }: { duoi: string }) {
     );
   }
   if (x.loai === "thang") {
-    const t = await thangCongKhai(x.nam, x.thang);
+    const homNay = homNayVN(), mm = String(x.thang).padStart(2, "0");
+    const moSan = homNay.startsWith(`${x.nam}-${mm}-`) ? homNay : `${x.nam}-${mm}-15`;
+    const [t, lichAm] = await Promise.all([thangCongKhai(x.nam, x.thang), lichNgayChoNgay(moSan)]);
     if (!t) throw new Error("engine lịch không phản hồi");
     const dep = t.ngay.filter((n) => n.dep), thangNam = tn(x.nam, x.thang), tieuDe = c("con.thang_h1", { thang_nam: thangNam });
     const duong = duongThang(x.nam, x.thang, true);
@@ -357,7 +360,7 @@ async function TrangEn({ duoi }: { duoi: string }) {
           <DuongDanEn cap={[goc]} nhan={c("con.duong_dan")} />
           <TieuDeMuc cap={1} nho={c("con.thang_nhan")} lon={tieuDe} mo_ta={c("con.thang_mo_ta")} />
           <TraLoiNhanh chu={t.tra_loi_nhanh} en />
-          <LichThang t={t} />
+          {lichAm ? <LichAmNam d={lichAm} homNay={homNay} chon={moSan} lienKet /> : <LichThang t={t} />}
           <section aria-labelledby="ngay-dep" className="glass rounded-2xl p-5" data-testid="ngay-dep-thang">
             <h2 id="ngay-dep" className="text-xl">{c("con.dep_tieu_de")}</h2>
             <p className="mt-1 text-sm text-fg-muted">{c("con.dep_mo_ta")}</p>

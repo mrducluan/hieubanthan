@@ -10,6 +10,7 @@ import { namCongKhai } from "@/lib/nam";
 import { ngayTotCongKhai } from "@/lib/hoang-lich";
 import { hanNamCongKhai, lamNhaNamCongKhai, saoHanNamCongKhai, xongDatNamCongKhai } from "@/lib/tuoi-dan-gian";
 import { tomTatAnh, type ThamSoTomTat } from "@/lib/tom-tat-anh";
+import { maNgonNguLuot } from "@/lib/engine-ngon-ngu";
 
 async function traLoi(t: ThamSoTomTat): Promise<string | null> {
   const n = t.nam ?? 0;
@@ -27,12 +28,12 @@ async function traLoi(t: ThamSoTomTat): Promise<string | null> {
 
 /** `gonDong`: bỏ danh sách ý chính khi chính trang đã hiện đủ các ý đó (vd /xem-ngay-tot đã có thẻ hôm nay) — tránh lặp. */
 export async function TomTatNam({ tieuDe, nhanLink, gonDong = false, ...t }: ThamSoTomTat & { tieuDe: string; nhanLink: string; gonDong?: boolean }) {
-  const [tt, tl] = await Promise.all([tomTatAnh(t), traLoi(t)]);
+  const [tt, tl, nn] = await Promise.all([tomTatAnh(t), traLoi(t), maNgonNguLuot()]);
   if (!tt) return null;
   return (
     <section aria-labelledby={`tom-tat-${t.kieu}`} className="mt-10" data-testid="tom-tat-nam">
       <h2 id={`tom-tat-${t.kieu}`} className="text-2xl">{tieuDe}</h2>
-      {tl && <div className="mt-3"><TraLoiNhanh chu={tl} /></div>}
+      {tl && <div className="mt-3"><TraLoiNhanh chu={tl} en={nn.startsWith("en")} /></div>}
       {!gonDong && (
         <ul className="mt-4 space-y-1.5 text-fg-muted">
           {tt.dong.map((d) => <li key={d} className="flex gap-2"><span aria-hidden className="text-gold">•</span><span>{d}</span></li>)}

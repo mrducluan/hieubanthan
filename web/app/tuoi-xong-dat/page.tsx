@@ -31,7 +31,7 @@ export default async function Page() {
         <TieuDeTrang nho={en ? c("dau.nhan_tren", { tet: String(tet) }) : thayBienChu(CHU_XONG_DAT["dau.nhan_tren"]!.mac_dinh, { tet: String(tet) })} bien={{ tet: String(tet) }} lon={t("xd.h1")}
           mo_ta={t("xd.loi_dan")} />
         <CongCuTuoi kieu="xong_dat" namMacDinh={tet} />
-        {!en && <TomTatNam kieu="xong_dat" nam={tet} tieuDe={`Xông đất Tết ${tet}: mùng 1, giờ đẹp, tuổi nên tránh`} nhanLink={`Bảng tuổi xông đất Tết ${tet} cho mọi tuổi gia chủ`} />}
+        <TomTatNam kieu="xong_dat" nam={tet} tieuDe={t("tt.xong_dat.tieu_de", { nam: tet })} nhanLink={t("tt.xong_dat.link", { nam: tet })} />
         <section aria-labelledby="theo-nam-sinh" className="mt-8">
           <h2 id="theo-nam-sinh" className="text-xl">{c("theo_nam.tieu_de", { tet: String(tet) })}</h2>
           {/* SEO-L1: bảng cả năm (mọi tuổi gia chủ một trang) */}

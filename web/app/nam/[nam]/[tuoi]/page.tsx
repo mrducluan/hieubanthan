@@ -220,7 +220,7 @@ export default async function Page(p: P) {
         ))}</dl>
       </section>
       {/* SEO-O: ảnh tóm tắt có chữ thật (Google Hình ảnh) — alt cùng nguồn với chữ trong ảnh. */}
-      {!en && <AnhTomTat kieu="tuoi" nam={x.n} ns={x.ns} />}
+      <AnhTomTat kieu="tuoi" nam={x.n} ns={x.ns} />
       <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" className="mt-8" />
       <CungTuoi namSinh={x.ns} canChi={d.nguoi.can_chi} namSeo={namSeo} namTet={namAm + 1} boQua={duongNamTuoi(x.n, x.ns)} ngonNgu={ngonNgu} menhEn={menhEn} />
       <MoiXemRieng trang="tuoi" nam={x.n} className="mt-10" />
