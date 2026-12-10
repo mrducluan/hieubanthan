@@ -103,14 +103,14 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
         <table className="w-full min-w-[640px] border-separate border-spacing-1 text-xs">
           <thead>
             <tr>
-              <th className="w-36 text-left font-medium text-fg-muted" scope="col">{en ? "Area" : "Mảng"}</th>
+              <th className="sticky left-0 z-10 w-24 bg-surface text-left font-medium text-fg-muted sm:w-36" scope="col">{en ? "Area" : "Mảng"}</th>
               {thang.map((x) => <th key={x.thang} scope="col" className="font-medium text-fg-muted">{nhanThang(x.thang, en)}</th>)}
             </tr>
           </thead>
           <tbody>
             {(["moc_tinh", "tho_tinh"] as const).map((ht) => (
               <tr key={ht}>
-                <th scope="row" className="text-left font-medium text-fg">
+                <th scope="row" className="sticky left-0 z-10 bg-surface text-left font-medium text-fg">
                   <span className={cn("text-base", ht === "moc_tinh" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kyChu(ht === "moc_tinh" ? "♃" : "♄")}</span>{" "}
                   {ht === "moc_tinh" ? (en ? "Jupiter" : "Mộc tinh") : (en ? "Saturn" : "Thổ tinh")}
                 </th>
@@ -127,7 +127,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             ))}
             {kq.chu_de.map((c, r) => (
               <tr key={c.ma}>
-                <th scope="row" className="whitespace-nowrap text-left font-medium text-fg">{c.ten}</th>
+                <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-fg sm:whitespace-nowrap">{c.ten}</th>
                 {thang.map((x, i) => {
                   const n = x.nhip[c.ma] ?? "binh";
                   const dangChon = chon?.cd === c.ma && chon.i === i;
@@ -150,6 +150,33 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
                 })}
               </tr>
             ))}
+            {/* Mốc chạm đúng chung trục tháng: thấy vì sao tháng ấy đổi nhịp. Bấm → chi tiết ở dưới. */}
+            <tr data-testid="ct-lich-moc-cham">
+              <th scope="row" className="sticky left-0 z-10 bg-surface pr-1 text-left font-medium text-gold sm:whitespace-nowrap">{en ? "Exact hits" : "Mốc chạm đúng"}</th>
+              {thang.map((x, i) => {
+                const ch = kq.nam_toi.cham.filter((c) => c.thang.includes(x.thang));
+                return (
+                  <td key={x.thang} className="p-0 text-center">
+                    <div className="flex min-h-9 flex-wrap items-center justify-center gap-0.5">
+                      {ch.slice(0, 2).map((c) => (
+                        <button
+                          key={`${c.transit}${c.natal}${c.loai}`}
+                          type="button"
+                          title={`${c.ten_transit} · ${c.ten_loai} · ${c.ten_natal}`}
+                          aria-label={`${c.ten_transit} ${c.ten_loai} ${c.ten_natal}, ${nhanThang(x.thang, en)}`}
+                          onClick={() => { setChon({ cd: c.chu_de[0] ?? chon?.cd ?? "tien_bac", i }); ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "du_bao_moc", muc: c.tinh_chat }); }}
+                          className="grid size-7 place-items-center rounded-full border bg-surface text-sm"
+                          style={{ borderColor: MAU_GOC[c.tinh_chat] }}
+                        >
+                          {kyChu(c.ky_transit)}
+                        </button>
+                      ))}
+                      {ch.length > 2 && <span className="text-[10px] text-fg-muted">+{ch.length - 2}</span>}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
           </tbody>
         </table>
       </div>
@@ -286,7 +313,26 @@ function DongMoc({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolean
   return (
     <Khoi tinh={tinh} id="ct-dong-moc">
       <TieuDe icon={<Sparkles className="size-3.5" aria-hidden />} nho={en ? "Exact hits" : "Các mốc chạm đúng"} lon={en ? "When slow planets touch your chart" : "Khi hành tinh chậm chạm vào bản đồ của bạn"} />
-      <div className="overflow-x-auto">
+      {/* Điện thoại: danh sách theo ngày (chạm được, không cuộn ngang) */}
+      <ul className="space-y-1.5 sm:hidden" data-testid="ct-moc-danh-sach">
+        {ds.map((cc, i) => (
+          <li key={`${cc.transit}${cc.natal}${cc.loai}`}>
+            <button
+              type="button"
+              aria-pressed={i === chon}
+              onClick={() => setChon(i)}
+              className={cn("flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-xs", i === chon ? "border-gold bg-gold/15" : "border-line/70 bg-bg/45")}
+            >
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 bg-surface text-base" style={{ borderColor: MAU_GOC[cc.tinh_chat] }} aria-hidden>{kyChu(cc.ky_transit)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-fg">{cc.ten_transit} · {cc.ten_loai.split(" (")[0]} · {cc.ten_natal}</span>
+                <span className="block text-[11px] text-fg-muted">{cc.ngay.map((n) => ngayDep(n, en)).join(" · ")}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto sm:block">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[560px]" role="group" aria-label={en ? "Timeline of exact transits" : "Dòng thời gian các mốc chạm"}>
           <line x1={L} y1={H - 28} x2={W - R} y2={H - 28} stroke="var(--chart-axis)" strokeWidth={1} />
           {kq.nam_toi.thang.map((t, i) => {
