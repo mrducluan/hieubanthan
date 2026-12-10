@@ -26,6 +26,9 @@ export function tepKbCuaMa(loai: string, mau: string, mang: string): string | nu
   if (loai !== "doi_song") return KB_THEO_LOAI[loai] ?? null;
   if (!mau.startsWith("ds.")) return null;
   if (mau.startsWith("ds.tro_luc.")) return "tuvi_tro_luc_kb.json";   // TL-2: trợ lực cung Tử vi
+  if (mau.startsWith("ds.chiem_tinh.nha.")) return "chiem_tinh_hanh_tinh_nha_kb.json";          // CT-NB đợt 4
+  if (mau.startsWith("ds.chiem_tinh.noi_bat.goc_sat.")) return "chiem_tinh_cap_goc_kb.json";
+  if (mau.startsWith("ds.chiem_tinh.")) return "chiem_tinh_noi_bat_kb.json";
   return KB_THEO_MANG[mang] ?? null;
 }
 

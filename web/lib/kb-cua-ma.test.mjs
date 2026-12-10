@@ -21,3 +21,9 @@ test("báo cáo tuần chỉ có mã + số, có đường sửa KB", () => {
 test("TL-2: mã trợ lực cung trỏ về tệp KB trợ lực", () => {
   assert.equal(tepKbCuaMa("doi_song", "ds.tro_luc.menh.ta_huu.truc_tiep", "tuvi"), "tuvi_tro_luc_kb.json");
 });
+
+test("CT-NB: mã chiêm tinh trỏ đúng tệp KB", () => {
+  assert.equal(tepKbCuaMa("doi_song", "ds.chiem_tinh.nha.kim_tinh.7", "chiem_tinh"), "chiem_tinh_hanh_tinh_nha_kb.json");
+  assert.equal(tepKbCuaMa("doi_song", "ds.chiem_tinh.noi_bat.goc_sat.mat_troi.tho_tinh.tam_hop", "chiem_tinh"), "chiem_tinh_cap_goc_kb.json");
+  assert.equal(tepKbCuaMa("doi_song", "ds.chiem_tinh.noi_bat.chu_tinh.mat_trang", "chiem_tinh"), "chiem_tinh_noi_bat_kb.json");
+});

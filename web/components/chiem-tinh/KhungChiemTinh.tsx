@@ -18,6 +18,7 @@ import { BanDoSaoSvg, ChuGiaiBanDo, type GocChieuBieuDo, type GocChieuCheoBieuDo
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
+import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { KhungTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
@@ -36,7 +37,7 @@ interface HanhTinhChiTiet extends HanhTinhBieuDo {
   viec_ung_dung: string;
   y_nha?: string | null;
   /** CT-NB: lời riêng của hành tinh ở đúng nhà này (engine cũ không có → dùng `y_nha`). */
-  theo_nha?: { diem_sang: string; nen_de_y: string; viec_ung_dung: string } | null;
+  theo_nha?: { diem_sang: string; nen_de_y: string; viec_ung_dung: string; ma_mau?: string; phai?: string } | null;
 }
 
 interface KetQuaBanDo {
@@ -706,6 +707,11 @@ export function KhungChiemTinh() {
                       <p className="mt-1 text-xs leading-relaxed text-fg">{chiTietChon.theo_nha.diem_sang}</p>
                       <p className="mt-1 text-xs leading-relaxed text-fg-muted">{chiTietChon.theo_nha.nen_de_y}</p>
                       <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.theo_nha.viec_ung_dung}</p>
+                      {chiTietChon.theo_nha.ma_mau && chiTietChon.theo_nha.phai && (
+                        <div className="mt-2">
+                          <KiemChung loai="doi_song" mau={chiTietChon.theo_nha.ma_mau} phai={chiTietChon.theo_nha.phai} gon />
+                        </div>
+                      )}
                     </div>
                   ) : chiTietChon.y_nha && (
                     <p className="mt-1.5 border-t border-line/50 pt-1.5 text-[11px] text-fg-muted">{chiTietChon.y_nha}</p>

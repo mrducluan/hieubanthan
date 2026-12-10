@@ -277,7 +277,11 @@ def doc_ban_do_chiem_tinh(
             "nen_de_y": loi_cung["nen_de_y"],
             "viec_ung_dung": loi_cung["viec_ung_dung"],
             "y_nha": loi_nha,
-            "theo_nha": kb_htn[ma]["theo_nha"][str(nha_so)] if nha_so and ma in kb_htn else None,
+            "theo_nha": (
+                {**kb_htn[ma]["theo_nha"][str(nha_so)], "ma_mau": f"ds.chiem_tinh.nha.{ma}.{nha_so}",
+                 "phai": chiem_tinh_noi_bat.PHAI}
+                if nha_so and ma in kb_htn else None
+            ),
         })
 
     # Trục góc Asc / MC & Cảnh báo Mặt Trăng đổi cung khi khuyết giờ sinh

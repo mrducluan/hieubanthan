@@ -258,3 +258,23 @@ def test_ban_do_goc_dung_loi_cap_con_ban_do_chung_giu_loi_chung():
     assert g["cach_doc_chung"] != g["cach_doc"]
     asc = next(x for x in d["tat_ca_goc_chieu"] if "asc" in (x["diem_1"], x["diem_2"]))
     assert asc["viec"] is None and asc["cach_doc"] == asc["cach_doc_chung"]
+
+
+# --- Đợt 4: mã kiểm chứng "Đúng với mình" -----------------------------------------------------------------------------
+def test_ma_mau_qua_regex_0017_va_khong_mang_ngay_sinh():
+    import re
+
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    mau = re.compile(r"^ds\.[a-z0-9_]+(\.[a-z0-9_+-]+)+$")
+    c = TestClient(app)
+    d = c.post("/v1/chiem-tinh/ban-do", json={"ngay_sinh": "1990-05-15", "gio_sinh": "08:30", "noi_sinh": "ha-noi",
+                                              "kem_cau_noi_dong_tay": False}).json()
+    ma = [m["ma_mau"] for m in d["noi_bat"]["muc"]] + [p["theo_nha"]["ma_mau"] for p in d["hanh_tinh"] if p["theo_nha"]]
+    assert ma and len(set(ma)) == len(ma)
+    for x in ma:
+        assert mau.match(x) and len(x) <= 60 and "1990" not in x, x
+    assert all(m["phai"] == "chiem_tinh_tay" for m in d["noi_bat"]["muc"])
+    assert d["noi_bat"]["muc"][0]["ma_mau"] == "ds.chiem_tinh.noi_bat.chu_tinh.mat_trang"

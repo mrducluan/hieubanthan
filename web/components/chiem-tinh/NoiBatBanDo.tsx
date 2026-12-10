@@ -1,4 +1,6 @@
 "use client";
+import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+
 /** CT-NB — "Điều nổi bật nhất của bản đồ sao": chỉ VẼ khối `noi_bat` engine trả (chủ tinh bản đồ, cụm sao, nguyên tố,
  *  góc chiếu sát, hành tinh mạnh, phẩm chất). Không tính gì; thuật ngữ nằm trong mục gập "Vì sao nói vậy". */
 
@@ -9,6 +11,9 @@ export interface MucNoiBat {
   viec: string;
   can_cu: string;
   hanh_tinh: string[];
+  /** Đợt 4: mã kiểm chứng (engine cũ không có → không hiện nút). */
+  ma_mau?: string;
+  phai?: string;
 }
 
 export interface NoiBat {
@@ -50,6 +55,7 @@ export function NoiBatBanDo({ nb, en, onChon }: { nb?: NoiBat | null; en: boolea
                   </button>
                 )}
               </div>
+              {m.ma_mau && m.phai && <div className="mt-2"><KiemChung loai="doi_song" mau={m.ma_mau} phai={m.phai} gon /></div>}
             </li>
           );
         })}
