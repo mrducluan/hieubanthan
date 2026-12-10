@@ -6,10 +6,10 @@ import datetime as dt
 import re
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import config, ngon_ngu
+from app import config, gioi_han, ngon_ngu
 from app.calc import chiem_tinh_natal as ctn, chiem_tinh_transit as ctt
 from app.calc.chiem_tinh_natal import LoiNoiSinh
 from app.config import ENGINE_VERSION
@@ -136,7 +136,15 @@ class TransitDocSauIn(BaseModel):
     khoa: str = Field(..., min_length=6, max_length=64)
 
 
-def _tra_transit_doc_sau(khoa: str) -> dict:
+def _tra_transit_doc_sau(khoa: str, request: Request) -> dict:
+    if not gioi_han.xin_transit_doc_sau(request.headers.get("x-nguoi-goi")):
+        raise HTTPException(
+            429,
+            detail="Bạn đang mở quá nhiều mục đọc sâu liên tiếp. Vui lòng đợi khoảng 1 phút rồi thử lại."
+            if ngon_ngu.la_viet()
+            else "You are opening too many deep readings in a row. Please wait about a minute and try again.",
+            headers={"Retry-After": "60"},
+        )
     if not _KHOA_TRANSIT_RE.match(khoa):
         raise _loi_nn("Mã khóa transit không hợp lệ.", "Invalid transit lookup key.")
     kq = ct.doc_transit_chi_tiet(khoa)
@@ -151,15 +159,15 @@ def _tra_transit_doc_sau(khoa: str) -> dict:
 
 
 @router.get("/transit-doc-sau")
-def api_transit_doc_sau_get(khoa: str = Query(..., min_length=6, max_length=64)) -> dict:
+def api_transit_doc_sau_get(request: Request, khoa: str = Query(..., min_length=6, max_length=64)) -> dict:
     """Trả bài đọc sâu 2 tầng (Supabase private DB -> fallback Tầng 1 JSON) cho 1 khóa Transit."""
-    return _tra_transit_doc_sau(khoa)
+    return _tra_transit_doc_sau(khoa, request)
 
 
 @router.post("/transit-doc-sau")
-def api_transit_doc_sau_post(inp: TransitDocSauIn) -> dict:
+def api_transit_doc_sau_post(request: Request, inp: TransitDocSauIn) -> dict:
     """Trả bài đọc sâu 2 tầng qua POST (khớp helper `goiEngine` của Web proxy)."""
-    return _tra_transit_doc_sau(inp.khoa)
+    return _tra_transit_doc_sau(inp.khoa, request)
 
 
 class TransitLichIn(BaseModel):

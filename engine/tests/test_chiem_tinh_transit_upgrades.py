@@ -146,3 +146,42 @@ def test_cau_noi_van_han_dong_tay_song_ngu_cd1():
         tv_en["phuong_tay"]["tom_tat"],
     ):
         assert not dau_viet.search(text), f"Rò rỉ dấu Việt ở EN: {text}"
+
+
+def test_chong_cao_transit_doc_sau_429():
+    """Ý tưởng 3: Vượt ngưỡng phút hoặc ngưỡng giờ trên `/v1/chiem-tinh/transit-doc-sau` trả 429 + Retry-After, song ngữ."""
+    from app import gioi_han
+
+    gioi_han.dat_lai_transit_doc_sau()
+    with patch.object(gioi_han, "_transit_doc_sau_phut", gioi_han.HanMuc(2, cua_so_giay=60.0)), \
+         patch.object(gioi_han, "_transit_doc_sau_gio", gioi_han.HanMuc(5, cua_so_giay=3600.0)):
+        hdr = {"x-nguoi-goi": "crawl-bot-test-ip"}
+        assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "tho_tinh:nha:1"}, headers=hdr).status_code == 200
+        assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "tho_tinh:nha:2"}, headers=hdr).status_code == 200
+        r_429_vi = _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "tho_tinh:nha:3"}, headers=hdr)
+        assert r_429_vi.status_code == 429
+        assert r_429_vi.headers.get("retry-after") == "60"
+        assert "1 phút" in r_429_vi.json()["detail"]
+
+        r_429_en = _C.post(
+            "/v1/chiem-tinh/transit-doc-sau",
+            json={"khoa": "tho_tinh:nha:4"},
+            headers={**hdr, "x-ngon-ngu": "en"},
+        )
+        assert r_429_en.status_code == 429
+        assert "too many deep readings" in r_429_en.json()["detail"].lower()
+
+        # Người gọi khác không bị ảnh hưởng
+        assert _C.post(
+            "/v1/chiem-tinh/transit-doc-sau",
+            json={"khoa": "tho_tinh:nha:1"},
+            headers={"x-nguoi-goi": "normal-user-ip"},
+        ).status_code == 200
+
+    # Kiểm tra chế độ production (thiếu x-nguoi-goi vẫn bị gom vào bucket __an_danh__)
+    with patch.object(gioi_han, "_transit_doc_sau_phut", gioi_han.HanMuc(1, cua_so_giay=60.0)), \
+         patch.object(gioi_han, "_transit_doc_sau_gio", gioi_han.HanMuc(5, cua_so_giay=3600.0)), \
+         patch.dict("os.environ", {"TRANSIT_DOC_SAU_BAT_BUOC": "1"}):
+        assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "tho_tinh:nha:1"}).status_code == 200
+        assert _C.post("/v1/chiem-tinh/transit-doc-sau", json={"khoa": "tho_tinh:nha:2"}).status_code == 429
+    gioi_han.dat_lai_transit_doc_sau()
