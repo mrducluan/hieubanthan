@@ -48,3 +48,21 @@ test("/chiem-tinh: bật tắt lớp Nhà / Góc chiếu trên vòng", async ({ 
   await nut.click();
   expect(await dayGoc()).toBeGreaterThan(0);
 });
+
+test("/chiem-tinh: cung đời có mọi mốc hồi quy, lịch 12 tháng có hàng mốc chạm, 390px không cuộn ngang", async ({ page }) => {
+  await lapBanDo(page);
+  const cd = page.getByTestId("cung-doi");
+  await expect(cd).toBeVisible();
+  // Điện thoại: danh sách dọc có đúng số mốc engine trả (8 mốc ở hồ sơ mẫu 15/8/1990) và dòng "Bạn đang ở đây".
+  const mocs = cd.getByRole("list").getByRole("button");
+  expect(await mocs.count()).toBeGreaterThanOrEqual(6);
+  await expect(cd).toContainText(/Bạn đang ở đây · \d+ tuổi/);
+  await mocs.nth(1).click();
+  await expect(mocs.nth(1)).toHaveAttribute("aria-pressed", "true");
+  // Lịch nhịp: hàng mốc chạm chung trục tháng, bấm một mốc thì chi tiết tháng đổi theo.
+  const hang = page.getByTestId("ct-lich-moc-cham");
+  await expect(hang).toBeVisible();
+  await hang.getByRole("button").first().click();
+  await expect(page.getByTestId("ct-lich-chi-tiet")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

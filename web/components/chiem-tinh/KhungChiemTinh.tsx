@@ -822,6 +822,7 @@ export function KhungChiemTinh() {
             maTranNguyenTo={kq.ma_tran_nguyen_to_pham_chat}
             nguonPhamGia={kq.nguon_pham_gia}
             mocChuKyDoi={kq.van_han?.moc_chu_ky_doi}
+            tuoiHienTai={kq.van_han?.tuoi_nam != null ? Math.floor(kq.van_han.tuoi_nam) : null}
             onChonHanhTinh={(m) => {
               setHtChon(m);
               setCapGocChon(null);
