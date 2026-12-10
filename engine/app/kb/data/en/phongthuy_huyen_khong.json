@@ -243,7 +243,13 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "workroom, second living room",
-   "luu_y": "Speak clearly and keep the paperwork clear."
+   "luu_y": "Speak clearly and keep the paperwork clear.",
+   "sach": {
+    "y": "The book says: when the 3 Jade star reaches the Geng direction and meets 1 White, the household often gains people and descendants.",
+    "am": null,
+    "ham_y": "Keep the shared living space airy and bright, convenient for looking after the people in the home.",
+    "viec": "Tidy the rooms, let in natural light and look after each member's health regularly."
+   }
   },
   "1-4": {
    "ten": "1 and 4 together",
@@ -256,7 +262,11 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "study, workroom, reading desk",
-   "luu_y": "Dirty water or clutter in this palace weakens the good side; keep it clean and bright."
+   "luu_y": "Dirty water or clutter in this palace weakens the good side; keep it clean and bright.",
+   "sach": {
+    "y": "The pairing of 1 White and 4 Green is generally favorable for study, exams and a name earned through writing.",
+    "am": null
+   }
   },
   "1-5": {
    "ten": "1 and 5",
@@ -272,7 +282,13 @@
    "luu_y": "Keep it quiet and clean; no front door, stove or bed.",
    "an_toan": [
     "Watch for leaks, seepage and slippery floors on this side: check the pipes, waterproof, and put non-slip mats where it often gets wet."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: where the 1 White direction (Zi–Gui) receives the flying annual 5 Yellow, the lower body tied to the kidneys is prone to boils and inflammation; see a doctor early.",
+    "am": null,
+    "ham_y": "Keep personal hygiene, guard against damp in the bathing area and watch kidney and urinary health.",
+    "viec": "Keep the bathroom dry and airy, drink enough clean water and have a health check every year."
+   }
   },
   "1-6": {
    "ten": "6 and 1",
@@ -288,7 +304,11 @@
    "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colors.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
-   ]
+   ],
+   "sach": {
+    "y": "In the 1–6 pattern the Water and Metal feed each other, and Earth, though it checks Water, also generates Metal to nourish it; the old book praises this as wealth in land and fields.",
+    "am": null
+   }
   },
   "1-7": {
    "ten": "1 and 7",
@@ -304,7 +324,13 @@
    "luu_y": "Keep your word and your money; fewer noisy gatherings.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when Metal (7 Red) and Water (1 White) are both amorous, people easily fall for pleasure, drink and feasting.",
+    "am": null,
+    "ham_y": "Keep a sense of proportion in social occasions and impulse spending.",
+    "viec": "Keep this area tidy and bright, and set a clear schedule and budget for hosting."
+   }
   },
   "1-8": {
    "ten": "1 and 8",
@@ -330,7 +356,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "living room, workroom, front door",
-   "luu_y": "Water and Fire face off — keep the stove and water apart."
+   "luu_y": "Water and Fire face off — keep the stove and water apart.",
+   "sach": {
+    "y": "The book says: when the Li direction and Ren meet the Zi and Gui direction (9 Purple with 1 White), many sons are born.",
+    "am": null,
+    "ham_y": "Treat the old preference for sons as a reference only; what matters is a warm home and the family's health.",
+    "viec": "Keep rooms airy with balanced light and keep up regular health check-ups for the whole family."
+   }
   },
   "2-1": {
    "ten": "1 and 2",
@@ -378,7 +410,13 @@
    "luu_y": "Avoid using it as the living or dining room; fewer sharp objects.",
    "an_toan": [
     "Make money matters and contracts clear from the start, in writing; when an argument starts, pause and talk later."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when the Ox-Dipper sha (2 Black meeting 3 Green) rises, trouble with officials and lawsuits follows; the book advises care with paperwork and legal matters.",
+    "am": null,
+    "ham_y": "Keep the peace at home and put things in writing when working together.",
+    "viec": "Keep this corner bright and airy; avoid heated talk when everyone is tired."
+   }
   },
   "2-4": {
    "ten": "2 and 4",
@@ -391,7 +429,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "spare bedroom, workroom",
-   "luu_y": "Give each person a clearly separate space."
+   "luu_y": "Give each person a clearly separate space.",
+   "sach": {
+    "y": "The book says: when Xun Wind (4 Green) travels over Kun Earth (2 Black) and the land and water are too stiff and straight to bear, the daughter-in-law overrides the mother-in-law in the home.",
+    "am": null,
+    "ham_y": "Listen and give way between generations in the family, and avoid walkways that point straight and sharp at people.",
+    "viec": "Keep the walkway clear and add a soft warm light so the home's harmony stays smooth."
+   }
   },
   "2-5": {
    "ten": "2 and 5 combined",
@@ -407,7 +451,13 @@
    "luu_y": "No front door, stove or bed; no ground-breaking in this palace; keep it clean and quiet.",
    "an_toan": [
     "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 2 (2 Black) and star 5 (5 Yellow) overlap, the head of the house is harmed and serious illness follows; the book advises regular check-ups and an orderly life.",
+    "am": null,
+    "ham_y": "Look after your health; avoid placing the main bedroom or kitchen at this side for long.",
+    "viec": "Keep this area dry and calm, and schedule regular health checks for the household."
+   }
   },
   "2-6": {
    "ten": "2 and 6",
@@ -420,7 +470,13 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "room for older family members, prayer room",
-   "luu_y": "Add life: plants and natural light."
+   "luu_y": "Add life: plants and natural light.",
+   "sach": {
+    "y": "The book says: when Qian (6 White) and Kun (2 Black) meet, the heart grows tight-fisted, calculating hard and still feeling it is not enough.",
+    "am": null,
+    "ham_y": "Balance holding on to money with caring for the family's inner life.",
+    "viec": "Tidy cabinets and let go of old items stored for ages and never used."
+   }
   },
   "2-7": {
    "ten": "2 and 7 together",
@@ -436,7 +492,13 @@
    "luu_y": "No stove here; check electrical wiring and anything with a flame regularly.",
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: the Lin hexagram image (Kun 2 Black meeting Dui 7 Red) governs stomach ache and diarrhea, because Lake-Metal drains the belly qi of Kun; see a doctor if it persists.",
+    "am": null,
+    "ham_y": "Eat regularly, keep the kitchen clean and look after digestion.",
+    "viec": "Eat cooked food and boiled water, limit cold foods and have regular check-ups when the stomach is uneasy."
+   }
   },
   "2-8": {
    "ten": "2 and 8",
@@ -449,7 +511,11 @@
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storeroom for valuables, finance workroom",
-   "luu_y": "Keep the space bright, clean, and well-ventilated."
+   "luu_y": "Keep the space bright, clean, and well-ventilated.",
+   "sach": {
+    "y": "Star 2 Black flying to the Qian palace and meeting 8 White: the old book praises this as a pattern of strongly advancing wealth.",
+    "am": null
+   }
   },
   "2-9": {
    "ten": "2 and 9",
@@ -466,7 +532,11 @@
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
     "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Fire 9 Purple generates Earth 2 Black; the old book records a chance to advance or open one's own way when the period is good.",
+    "am": null
+   }
   },
   "3-1": {
    "ten": "1 and 3",
@@ -479,7 +549,13 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "workroom, second living room",
-   "luu_y": "Speak clearly and keep the paperwork clear."
+   "luu_y": "Speak clearly and keep the paperwork clear.",
+   "sach": {
+    "y": "The book says: when the 3 Jade star reaches the Geng direction and meets 1 White, the household often gains people and members.",
+    "am": null,
+    "ham_y": "Keep a cozy, airy family space that suits several generations living together.",
+    "viec": "Clear the walkway, keep rooms bright and keep an orderly routine for the whole family."
+   }
   },
   "3-2": {
    "ten": "Fighting Bulls",
@@ -495,7 +571,13 @@
    "luu_y": "Avoid using it as the living or dining room; fewer sharp objects.",
    "an_toan": [
     "Make money matters and contracts clear from the start, in writing; when an argument starts, pause and talk later."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when the Ox-Dipper sha (2 Black meeting 3 Green) rises, trouble with officials and lawsuits follows; the book advises care with paperwork and legal matters.",
+    "am": null,
+    "ham_y": "Keep the peace at home and put things in writing when working together.",
+    "viec": "Keep this corner bright and airy; avoid heated talk when everyone is tired."
+   }
   },
   "3-3": {
    "ten": "3 Jade doubled",
@@ -527,7 +609,13 @@
    "luu_y": "Keep private matters private.",
    "an_toan": [
     "Steps and floors on this side should be sturdy and well lit; keep cables and toys off the walkway."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: 3 Green meeting 4 Green is the 'wind-madness' pattern, where the mind easily scatters; in other palaces, never let it meet 5 Yellow.",
+    "am": null,
+    "ham_y": "Keep a clear daily schedule and avoid taking on too many things at once, which strains the mind.",
+    "viec": "Keep the space tidy, cut clutter and set a fixed rest time every day."
+   }
   },
   "3-5": {
    "ten": "3 and 5",
@@ -552,7 +640,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "Fewer sharp metal objects; move slowly in this area."
+   "luu_y": "Fewer sharp metal objects; move slowly in this area.",
+   "sach": {
+    "y": "The book says: ringing in the head answers to the pair 6 White and 3 Green; see a doctor if it persists.",
+    "am": null,
+    "ham_y": "Rest regularly, sleep enough and avoid sharp objects pointing at where you sit.",
+    "viec": "Take short breaks between work blocks and see a doctor if you often have aches or ringing in the head."
+   }
   },
   "3-7": {
    "ten": "3 and 7",
@@ -568,7 +662,13 @@
    "luu_y": "Lock up carefully; don't keep money or important papers here; no bed.",
    "an_toan": [
     "Keep knives and sharp things in a lidded drawer; lock windows and side doors firmly; store money and papers somewhere with a lock."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 3 (3 Green) and star 7 (7 Red) overlap, burglary and trouble with officials follow; the book advises care with paperwork and legal matters.",
+    "am": null,
+    "ham_y": "Mind door security and read the terms carefully before signing at this side.",
+    "viec": "Check locks, keep important papers somewhere safe and keep your word in business talks."
+   }
   },
   "3-8": {
    "ten": "3 and 8",
@@ -581,7 +681,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "playroom, spare room",
-   "luu_y": "Fewer sharp objects, more warmth."
+   "luu_y": "Fewer sharp objects, more warmth.",
+   "sach": {
+    "y": "The book says: when star 8 (8 White) meets star 3 (3 Green), things turn worse.",
+    "am": null,
+    "ham_y": "Keep a calm daily rhythm and avoid letting this area get cluttered and oppressive.",
+    "viec": "Clear surplus items, use warm light and encourage gentle communication at home."
+   }
   },
   "3-9": {
    "ten": "3 and 9",
@@ -597,7 +703,11 @@
    "luu_y": "Stay calm, keep the heat down.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Wood (3 Green) meeting Fire (9 Purple): the old book praises this Wood-Fire pattern as bright minds in the house and a clear road in learning.",
+    "am": null
+   }
   },
   "4-1": {
    "ten": "1 and 4 together",
@@ -610,7 +720,11 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "study, workroom, reading desk",
-   "luu_y": "Dirty water or clutter in this palace weakens the good side; keep it clean and bright."
+   "luu_y": "Dirty water or clutter in this palace weakens the good side; keep it clean and bright.",
+   "sach": {
+    "y": "The pairing of 1 White and 4 Green is generally favorable for study, exams and a name earned through writing.",
+    "am": null
+   }
   },
   "4-2": {
    "ten": "2 and 4",
@@ -623,7 +737,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "spare bedroom, workroom",
-   "luu_y": "Give each person a clearly separate space."
+   "luu_y": "Give each person a clearly separate space.",
+   "sach": {
+    "y": "The book says: when Xun Wind (4 Green) travels over Kun Earth (2 Black) and the form is too stiff and straight to bear, the daughter-in-law easily overrides the mother-in-law.",
+    "am": null,
+    "ham_y": "Share household tasks clearly and keep a respectful, gentle attitude between older and younger people.",
+    "viec": "Keep the room airy, add a mild warm tone and avoid sharp-edged furniture pointing at where you sit."
+   }
   },
   "4-3": {
    "ten": "3 and 4",
@@ -639,7 +759,13 @@
    "luu_y": "Keep private matters private.",
    "an_toan": [
     "Steps and floors on this side should be sturdy and well lit; keep cables and toys off the walkway."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: 3 Green meeting 4 Green is the 'wind-madness' pattern, where the mind easily scatters; in other palaces, never let it meet 5 Yellow.",
+    "am": null,
+    "ham_y": "Keep a clear daily schedule and avoid taking on too many things at once, which strains the mind.",
+    "viec": "Keep the space tidy, cut clutter and set a fixed rest time every day."
+   }
   },
   "4-4": {
    "ten": "4 Green doubled",
@@ -667,7 +793,13 @@
     "suc_khoe": "The old books link mountain star 4 with the hips, thighs and airways: look after them preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
-   "luu_y": "No ground-breaking; no altar or bed here."
+   "luu_y": "No ground-breaking; no altar or bed here.",
+   "sach": {
+    "y": "The book says: 5 Yellow meeting 4 Green easily brings swelling, inflammation and boils in the chest area; see a doctor early for a check.",
+    "am": null,
+    "ham_y": "Open the windows to sun and wind and keep up regular health screening.",
+    "viec": "Clear damp, moldy items from this corner and have a general health check regularly."
+   }
   },
   "4-6": {
    "ten": "4 Green",
@@ -680,7 +812,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "spare room",
-   "luu_y": "Add warm colors and soft greenery."
+   "luu_y": "Add warm colors and soft greenery.",
+   "sach": {
+    "y": "The book says: the Xiao Xu hexagram image (Xun 4 Green meeting Qian 6 White) governs being sent on errands, busy and worn out.",
+    "am": null,
+    "ham_y": "Set priorities and avoid taking all the small chores of home and office on yourself.",
+    "viec": "List three main tasks a day and hand off secondary steps."
+   }
   },
   "4-7": {
    "ten": "4 and 7",
@@ -693,7 +831,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No couple's bed here."
+   "luu_y": "No couple's bed here.",
+   "sach": {
+    "y": "The book says: Chen (Xun, 4 Green) meeting You (Dui, 7 Red) means discord among people in the home, especially in the bedroom.",
+    "am": null,
+    "ham_y": "Speak gently and avoid raking up old matters when both sides are tired.",
+    "viec": "Put away sharp objects and keep the shared living space calm and airy."
+   }
   },
   "4-8": {
    "ten": "4 and 8",
@@ -706,7 +850,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "living room, spare bedroom",
-   "luu_y": "Put the study corner in another palace."
+   "luu_y": "Put the study corner in another palace.",
+   "sach": {
+    "y": "The book says: when star 8 (8 White) meets star 4 (4 Green), young children in the home are harmed; the book advises caring for children closely while they are small and giving them regular check-ups.",
+    "am": null,
+    "ham_y": "Keep children's play and rest areas tidy, safe and well lit.",
+    "viec": "Check safety of furniture and table corners here and give the children regular check-ups."
+   }
   },
   "4-9": {
    "ten": "4 and 9",
@@ -722,7 +872,11 @@
    "luu_y": "Avoid it getting too hot and stuffy.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Wood (4 Green) meeting Fire (9 Purple): the old book praises this Wood-Fire pattern as bright minds in the house, good for learning and reputation.",
+    "am": null
+   }
   },
   "5-1": {
    "ten": "1 and 5",
@@ -738,7 +892,13 @@
    "luu_y": "Keep it quiet and clean; no front door, stove or bed.",
    "an_toan": [
     "Watch for leaks, seepage and slippery floors on this side: check the pipes, waterproof, and put non-slip mats where it often gets wet."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: the Zi and Gui direction (1 White) meeting the flying annual 5 Yellow brings boils and inflammation in the lower kidney region; see a doctor for a check.",
+    "am": null,
+    "ham_y": "Drink enough clean water, stay warm and look after the kidneys and urinary tract.",
+    "viec": "Keep the drain area dry and clean and have a preventive health check regularly."
+   }
   },
   "5-2": {
    "ten": "2 and 5 combined",
@@ -754,7 +914,13 @@
    "luu_y": "No front door, stove or bed; no ground-breaking in this palace; keep it clean and quiet.",
    "an_toan": [
     "Keep it dry and airy and prevent mold; cover food and store it well; don't break ground or knock through on this side in years when stars 5 or 2 arrive."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 2 (2 Black) and star 5 (5 Yellow) overlap, the head of the house is harmed and serious illness follows; the book advises regular check-ups and an orderly life.",
+    "am": null,
+    "ham_y": "Look after your health; avoid placing the main bedroom or kitchen at this side for long.",
+    "viec": "Keep this area dry and calm, and schedule regular health checks for the household."
+   }
   },
   "5-3": {
    "ten": "3 and 5",
@@ -778,7 +944,13 @@
     "suc_khoe": "The old books link mountain star 5 with the whole household's stamina: look after it preventively, rest enough and have regular checkups — this is not a substitute for a doctor and not a forecast of illness.",
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
-   "luu_y": "No ground-breaking; no altar or bed here."
+   "luu_y": "No ground-breaking; no altar or bed here.",
+   "sach": {
+    "y": "The book says: 5 Yellow meeting 4 Green governs boils and inflammation in the chest area; have regular check-ups.",
+    "am": null,
+    "ham_y": "Rest regularly and do not keep a bed for long in a dark, stuffy corner.",
+    "viec": "Keep the room dry and clean, with good airflow, and keep up a yearly health check."
+   }
   },
   "5-5": {
    "ten": "5 Yellow doubled",
@@ -850,7 +1022,13 @@
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
     "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: 9 Purple meeting 5 Yellow is the 'poison' pattern; in the palace next to Dui (the mouth), do not taste it — a warning to be careful with food and drink; if there are signs of poisoning, see a doctor at once.",
+    "am": null,
+    "ham_y": "Keep food hygiene and avoid placing a kitchen or damp, hot eating area at this side.",
+    "viec": "Keep this area clean and cool, eat regularly and have a check-up when digestion is off."
+   }
   },
   "6-1": {
    "ten": "6 and 1",
@@ -866,7 +1044,11 @@
    "luu_y": "When 6 is out of season it turns rigid and lonely — add warmth and light colors.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
-   ]
+   ],
+   "sach": {
+    "y": "In the 6–1 pattern Metal and Water feed each other, and with Earth, which checks Water yet generates Metal, the old book praises prosperous land and growing property.",
+    "am": null
+   }
   },
   "6-2": {
    "ten": "2 and 6",
@@ -879,7 +1061,13 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "room for older family members, prayer room",
-   "luu_y": "Add life: plants and natural light."
+   "luu_y": "Add life: plants and natural light.",
+   "sach": {
+    "y": "The book says: when Qian (6 White) and Kun (2 Black) meet, people easily turn miserly, tight with money yet still not feeling content.",
+    "am": null,
+    "ham_y": "Make spending plans shared and transparent to ease heavy worries about money.",
+    "viec": "Keep this corner bright and airy, and avoid packing it with heavy furniture."
+   }
   },
   "6-3": {
    "ten": "3 and 6",
@@ -892,7 +1080,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "Fewer sharp metal objects; move slowly in this area."
+   "luu_y": "Fewer sharp metal objects; move slowly in this area.",
+   "sach": {
+    "y": "The book says: ringing in the head answers to 6 White joined with 3 Green; see a doctor for a check.",
+    "am": null,
+    "ham_y": "Ease the evening workload and look after sleep and blood pressure.",
+    "viec": "Keep the bedroom quiet and have regular checks on blood pressure and nerves."
+   }
   },
   "6-4": {
    "ten": "4 Green",
@@ -905,7 +1099,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "spare room",
-   "luu_y": "Add warm colors and soft greenery."
+   "luu_y": "Add warm colors and soft greenery.",
+   "sach": {
+    "y": "The book says: the Xiao Xu hexagram image (Qian 6 White meeting Xun 4 Green) governs busy, tiring errand-running.",
+    "am": null,
+    "ham_y": "Keep a sensible rest rhythm so you are not swept into an endless busy loop.",
+    "viec": "Keep the desk lean and use a fixed reminder for rest breaks."
+   }
   },
   "6-5": {
    "ten": "5 and 6",
@@ -950,7 +1150,13 @@
    "luu_y": "Fewer metal and sharp objects; no bed.",
    "an_toan": [
     "Keep knives and sharp things in a lidded drawer; lock windows and side doors firmly; store money and papers somewhere with a lock."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when the Crossed Swords sha (6 White meeting 7 Red) arrives, robbery and grabbing over property are frequent.",
+    "am": null,
+    "ham_y": "Put away sharp objects, keep the door locks firm and avoid heated arguments in this corner.",
+    "viec": "Cut down on sharp metal decoration, lock side doors well and keep the space tidy and easy on the eye."
+   }
   },
   "6-8": {
    "ten": "6 and 8",
@@ -963,7 +1169,11 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, workroom, cash safe",
-   "luu_y": "Keep the space bright, clean, and well-ventilated."
+   "luu_y": "Keep the space bright, clean, and well-ventilated.",
+   "sach": {
+    "y": "Earth 8 White generates Metal 6 White; the old book praises this as a pair that favors standing, position and steadiness.",
+    "am": null
+   }
   },
   "6-9": {
    "ten": "6 and 9",
@@ -979,7 +1189,13 @@
    "luu_y": "No stove; not the main earner's bedroom.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 6 (6 White) and star 9 (9 Purple) come together, the eldest son's line suffers blood-related complaints; have regular check-ups.",
+    "am": null,
+    "ham_y": "Reduce pressure, avoid letting this area get too stuffy and hot, and watch heart health and blood pressure.",
+    "viec": "Keep the room cool and airy, rest regularly and have a check-up when you often have headaches or feel tired."
+   }
   },
   "7-1": {
    "ten": "1 and 7",
@@ -995,7 +1211,13 @@
    "luu_y": "Keep your word and your money; fewer noisy gatherings.",
    "an_toan": [
     "Keep this spot sheltered from draughts: avoid sitting or lying right in a draught or under an air conditioner blowing straight down."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when Metal (7 Red) and Water (1 White) are both amorous, people easily indulge in pleasure, drink and excess.",
+    "am": null,
+    "ham_y": "Keep boundaries in relationships outside the home and a moderate lifestyle.",
+    "viec": "Prefer moderate warm light, keep the corner tidy and limit late parties."
+   }
   },
   "7-2": {
    "ten": "2 and 7 together",
@@ -1011,7 +1233,13 @@
    "luu_y": "No stove here; check electrical wiring and anything with a flame regularly.",
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: the Lin hexagram image (Dui 7 Red meeting Kun 2 Black) governs digestive upset and diarrhea, because Lake-Metal drains the belly qi of Kun; see a doctor when something is off.",
+    "am": null,
+    "ham_y": "Keep regular mealtimes and have preventive digestive check-ups.",
+    "viec": "Keep the kitchen and dining area dry and clean and have a health check every year."
+   }
   },
   "7-3": {
    "ten": "3 and 7",
@@ -1027,7 +1255,13 @@
    "luu_y": "Lock up carefully; don't keep money or important papers here; no bed.",
    "an_toan": [
     "Keep knives and sharp things in a lidded drawer; lock windows and side doors firmly; store money and papers somewhere with a lock."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 3 (3 Green) and star 7 (7 Red) overlap, burglary and trouble with officials follow; the book advises care with paperwork and legal matters.",
+    "am": null,
+    "ham_y": "Mind door security and read the terms carefully before signing at this side.",
+    "viec": "Check locks, keep important papers somewhere safe and keep your word in business talks."
+   }
   },
   "7-4": {
    "ten": "4 and 7",
@@ -1040,7 +1274,13 @@
     "tam_ly": "The people here steer the money and may spend on impulse; keep a separate budget for fun."
    },
    "hop_cho": "rarely used room",
-   "luu_y": "No couple's bed here."
+   "luu_y": "No couple's bed here.",
+   "sach": {
+    "y": "The book says: You (Dui, 7 Red) meeting Chen (Xun, 4 Green) easily brings discord in the bedroom and in the home's feelings.",
+    "am": null,
+    "ham_y": "Talk frankly yet gently and avoid tense arguments.",
+    "viec": "Use calm neutral tones and keep the rooms tidy."
+   }
   },
   "7-5": {
    "ten": "5 and 7",
@@ -1069,7 +1309,13 @@
    "luu_y": "Fewer metal and sharp objects; no bed.",
    "an_toan": [
     "Keep knives and sharp things in a lidded drawer; lock windows and side doors firmly; store money and papers somewhere with a lock."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when the Crossed Swords sha (6 White meeting 7 Red) arrives, robbery and grabbing over property are frequent.",
+    "am": null,
+    "ham_y": "Put away sharp objects, keep the door locks firm and avoid heated arguments in this corner.",
+    "viec": "Cut down on sharp metal decoration, lock side doors well and keep the space tidy and easy on the eye."
+   }
   },
   "7-7": {
    "ten": "7 Red doubled",
@@ -1098,7 +1344,11 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, spare bedroom",
-   "luu_y": "Avoid clutter."
+   "luu_y": "Avoid clutter.",
+   "sach": {
+    "y": "Star Wei (Dui, 7 Red) joining the Dou-Niu palace (Gen, 8 White): the old book praises this as the Gen–Dui mutual-generation pattern, with wealth stored until the granary is full.",
+    "am": null
+   }
   },
   "7-9": {
    "ten": "7 and 9",
@@ -1114,7 +1364,13 @@
    "luu_y": "No stove; check the electrical wiring regularly.",
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 7 (7 Red) and star 9 (9 Purple) pass through each other, fire is common; the book advises care with fire and electricity.",
+    "am": null,
+    "ham_y": "Mind electrical safety, cooking and ventilation in this area.",
+    "viec": "Check wiring and sockets, do not cluster heat-producing devices in one corner and keep exits clear."
+   }
   },
   "8-1": {
    "ten": "1 and 8",
@@ -1140,7 +1396,11 @@
     "tam_ly": "Two stars of the same element tend to overdo things — the good gets too good and the heavy gets heavier; knowing when to stop is enough."
    },
    "hop_cho": "storeroom for valuables, finance workroom",
-   "luu_y": "Keep the space bright, clean, and well-ventilated."
+   "luu_y": "Keep the space bright, clean, and well-ventilated.",
+   "sach": {
+    "y": "Star 2 Black flying to the Qian palace and meeting 8 White: the old book records a pattern of wealth sources widening and flowing in abundantly.",
+    "am": null
+   }
   },
   "8-3": {
    "ten": "3 and 8",
@@ -1153,7 +1413,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "playroom, spare room",
-   "luu_y": "Fewer sharp objects, more warmth."
+   "luu_y": "Fewer sharp objects, more warmth.",
+   "sach": {
+    "y": "The book says: when star 8 (8 White) meets star 3 (3 Green), things turn worse.",
+    "am": null,
+    "ham_y": "Keep a calm daily rhythm and avoid letting this area get cluttered and oppressive.",
+    "viec": "Clear surplus items, use warm light and encourage gentle communication at home."
+   }
   },
   "8-4": {
    "ten": "4 and 8",
@@ -1166,7 +1432,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "living room, spare bedroom",
-   "luu_y": "Put the study corner in another palace."
+   "luu_y": "Put the study corner in another palace.",
+   "sach": {
+    "y": "The book says: when star 8 (8 White) meets star 4 (4 Green), young children in the home are harmed; the book advises caring for children closely while they are small and giving them regular check-ups.",
+    "am": null,
+    "ham_y": "Keep children's play and rest areas tidy, safe and well lit.",
+    "viec": "Check safety of furniture and table corners here and give the children regular check-ups."
+   }
   },
   "8-5": {
    "ten": "5 and 8",
@@ -1192,7 +1464,11 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, workroom, cash safe",
-   "luu_y": "Keep the space bright, clean, and well-ventilated."
+   "luu_y": "Keep the space bright, clean, and well-ventilated.",
+   "sach": {
+    "y": "Earth 8 White generates Metal 6 White; the old book praises this as a pair that favors standing, position and steadiness.",
+    "am": null
+   }
   },
   "8-7": {
    "ten": "7 and 8",
@@ -1205,7 +1481,11 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, spare bedroom",
-   "luu_y": "Avoid clutter."
+   "luu_y": "Avoid clutter.",
+   "sach": {
+    "y": "Star Wei (Dui, 7 Red) entering the Dou-Niu palace (Gen, 8 White): the old book praises this as a pattern of a thousand chests of jade and silk, with wealth in plenty.",
+    "am": null
+   }
   },
   "8-8": {
    "ten": "8 White doubled",
@@ -1231,7 +1511,11 @@
     "tam_ly": "Work and money support the people here; the overall mood is relaxed, as long as nobody gets complacent."
    },
    "hop_cho": "living room, main bedroom, front door",
-   "luu_y": "Keep it bright, warm and clean."
+   "luu_y": "Keep it bright, warm and clean.",
+   "sach": {
+    "y": "Fire 9 Purple generates Earth 8 White; the old book praises this as a pair bringing good news and lively qi to the household.",
+    "am": null
+   }
   },
   "9-1": {
    "ten": "1 and 9 make ten",
@@ -1244,7 +1528,13 @@
     "tam_ly": "Pressure from money and work falls on the people here; they get tense and short-tempered easily — share the load and speak up early."
    },
    "hop_cho": "living room, workroom, front door",
-   "luu_y": "Water and Fire face off — keep the stove and water apart."
+   "luu_y": "Water and Fire face off — keep the stove and water apart.",
+   "sach": {
+    "y": "The book says: when the Li direction and Ren meet the Zi and Gui direction (9 Purple with 1 White), many sons are born.",
+    "am": null,
+    "ham_y": "Mind that the old book reflects older attitudes about sons; today what matters is a harmonious home and healthy children.",
+    "viec": "Keep the living space clean and airy, balance the light and look after each member's health."
+   }
   },
   "9-2": {
    "ten": "2 and 9",
@@ -1261,7 +1551,11 @@
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
     "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Fire 9 Purple generates Earth 2 Black; the old book records a chance to advance or open one's own way when the period is good.",
+    "am": null
+   }
   },
   "9-3": {
    "ten": "3 and 9",
@@ -1277,7 +1571,11 @@
    "luu_y": "Stay calm, keep the heat down.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Wood (3 Green) meeting Fire (9 Purple): the old book praises this as a pattern producing bright scholars and a clear road in letters.",
+    "am": null
+   }
   },
   "9-4": {
    "ten": "4 and 9",
@@ -1293,7 +1591,11 @@
    "luu_y": "Avoid it getting too hot and stuffy.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "Wood (4 Green) meeting Fire (9 Purple): the old book praises this as a pattern producing clever, bright students.",
+    "am": null
+   }
   },
   "9-5": {
    "ten": "5 and 9",
@@ -1310,7 +1612,13 @@
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home.",
     "If the kitchen is on this side, keep it clean, store food well, and run the range hood while cooking."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: 9 Purple meeting 5 Yellow is the 'poison' pattern; in the palace next to Dui (the mouth), do not taste it — a warning to be careful with food and drink; if there are signs of poisoning, see a doctor at once.",
+    "am": null,
+    "ham_y": "Keep food hygiene and avoid placing a kitchen or damp, hot eating area at this side.",
+    "viec": "Keep this area clean and cool, eat regularly and have a check-up when digestion is off."
+   }
   },
   "9-6": {
    "ten": "6 and 9",
@@ -1326,7 +1634,13 @@
    "luu_y": "No stove; not the main earner's bedroom.",
    "an_toan": [
     "If this is the kitchen or a spot with many appliances: check the gas stove and wiring regularly; turn off the stove and the gas when you finish cooking."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 6 (6 White) and star 9 (9 Purple) come together, the eldest son's line suffers blood-related complaints; have regular check-ups.",
+    "am": null,
+    "ham_y": "Reduce pressure, avoid letting this area get too stuffy and hot, and watch heart health and blood pressure.",
+    "viec": "Keep the room cool and airy, rest regularly and have a check-up when you often have headaches or feel tired."
+   }
   },
   "9-7": {
    "ten": "7 and 9",
@@ -1342,7 +1656,13 @@
    "luu_y": "No stove; check the electrical wiring regularly.",
    "an_toan": [
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when star 7 (7 Red) and star 9 (9 Purple) pass through each other, fire is common; the book advises care with fire and electricity.",
+    "am": null,
+    "ham_y": "Mind electrical safety, cooking and ventilation in this area.",
+    "viec": "Check wiring and sockets, do not cluster heat-producing devices in one corner and keep exits clear."
+   }
   },
   "9-8": {
    "ten": "8 and 9",
@@ -1355,7 +1675,11 @@
     "tam_ly": "People here tend to throw themselves into work and money and forget to rest; set fixed times to stop."
    },
    "hop_cho": "living room, main bedroom, front door",
-   "luu_y": "Keep it bright, warm and clean."
+   "luu_y": "Keep it bright, warm and clean.",
+   "sach": {
+    "y": "Fire 9 Purple generates Earth 8 White; the old book praises this as a pair bringing good news and lively qi to the household.",
+    "am": null
+   }
   },
   "9-9": {
    "ten": "9 Purple doubled",
@@ -1372,7 +1696,13 @@
    "an_toan": [
     "This side gets hot and stuffy easily: ventilate, shade from the sun, don't crowd heat-producing appliances; don't overload the wiring.",
     "Take extra care with fire and electrical wiring on this side: check old wiring, sockets and the gas stove regularly; don't cluster heat-producing appliances; keep a small fire extinguisher at home."
-   ]
+   ],
+   "sach": {
+    "y": "The book says: when the period has already waned and two 9 Purple Fire stars meet, the fire danger is not light; the book advises care with fire and electricity.",
+    "am": null,
+    "ham_y": "Keep the light just right, check electrical and fire safety and ventilate this area well.",
+    "viec": "Check sockets and heat-producing devices on this side and keep the space cool."
+   }
   }
  },
  "_nguon": "Flying Stars (Xuan Kong) — Shen's Xuan Kong Studies (Shen Zhureng, late Qing; public-domain classic), with the theory of the nine stars following the Green Bag Mysterious Sayings. Editorial draft, awaiting checking. Traditional beliefs are labeled as such; no objects to 'cure' anything are recommended."
