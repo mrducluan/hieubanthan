@@ -33,7 +33,7 @@ export default async function Page() {
         <TieuDeTrang nho={en ? c("dau.nhan_tren") : CHU_SAO_HAN["dau.nhan_tren"]!.mac_dinh} lon={t("sh.h1")}
           mo_ta={t("sh.loi_dan")} />
         <CongCuTuoi kieu="sao_han" namMacDinh={nam} />
-        {!en && <TomTatNam kieu="sao_han" nam={namSeo} tieuDe={`Sao hạn năm ${namSeo}: tuổi nào gặp La Hầu, Kế Đô, Thái Bạch?`} nhanLink={`Bảng sao hạn năm ${namSeo} cho mọi tuổi, nam và nữ`} />}
+        <TomTatNam kieu="sao_han" nam={namSeo} tieuDe={t("tt.sao_han.tieu_de", { nam: namSeo })} nhanLink={t("tt.sao_han.link", { nam: namSeo })} />
         <section aria-labelledby="theo-nam" className="mt-8">
           <h2 id="theo-nam" className="text-xl">{c("theo_nam.tieu_de")}</h2>
           <ul className="mt-2 space-y-1 text-sm">

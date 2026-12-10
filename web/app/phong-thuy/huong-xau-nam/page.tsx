@@ -32,7 +32,7 @@ export default async function Page() {
         <TieuDeTrang nho={en ? taoChu(CHU_HAN_NAM, null, "en")("dau.nhan_tren") : CHU_HAN_NAM["dau.nhan_tren"]!.mac_dinh} lon={t("hx.h1")}
           mo_ta={t("hx.loi_dan")} />
         <BangHanNam h={h} ngonNgu={ngonNgu} />
-        {!en && <AnhTomTat kieu="huong_xau" nam={nam} className="mt-2" />}
+        <AnhTomTat kieu="huong_xau" nam={nam} className="mt-2" />
         <p className="flex flex-wrap gap-3 text-sm">
           {[nam - 1, nam + 1, nam + 2].map((n) => <Link key={n} href={lienNN(en, duongHanNam(n))!} className="text-gold underline">{tp("c.nam_n", { nam: n })}</Link>)}
         </p>

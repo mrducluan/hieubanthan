@@ -63,7 +63,7 @@ export default async function Page(p: P) {
       <BangHanNam h={h} ngonNgu={ngonNgu} />
       <HoiDapHien ds={h.hoi_dap} tieuDe={t("c.hoi_dap")} />
       {/* SEO-O: ảnh tóm tắt có chữ thật (Google Hình ảnh) — alt cùng nguồn với chữ trong ảnh. */}
-      {!en && <AnhTomTat kieu="huong_xau" nam={n} />}
+      <AnhTomTat kieu="huong_xau" nam={n} />
       <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" />
       <p className="flex flex-wrap gap-3 text-sm">
         {n > 1901 && <Link href={L(duongHanNam(n - 1))!} className="text-gold underline">{tp("c.nam_n", { nam: n - 1 })}</Link>}

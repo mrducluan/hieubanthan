@@ -13,6 +13,7 @@ import { duongLichAm } from "@/lib/lich-am";
 import { ND_DOI_LICH } from "./noi-dung";
 import { CHU_DOI_LICH } from "@/lib/chu/cong-cu";
 import { taoChu } from "@/lib/chu-trang";
+import { chuNamTuoi } from "@/lib/chu/nam-tuoi";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { metaCongCuEn } from "@/lib/en/seo";
 import { chuLichMayChu, voiHreflang } from "@/lib/en/lich";
@@ -35,6 +36,7 @@ export default async function Page() {
         <div className="mx-auto max-w-3xl">
           <TieuDeTrang nho={ce("dau.nhan_tren")} lon={l.c("dl.lon")} mo_ta={l.c("dl.mo_ta")} />
           <DoiLich homNay={homNay} />
+          <TomTatNam kieu="lich_am" nam={nam} tieuDe={chuNamTuoi("en").c("tt.lich_am.tieu_de", { nam })} nhanLink={chuNamTuoi("en").c("tt.lich_am.link", { nam })} />
           <section aria-labelledby="lich-nam" className="mt-8">
             <h2 id="lich-nam" className="text-xl">{ce("nam.tieu_de")}</h2>
             <ul className="mt-2 flex flex-wrap gap-1.5">

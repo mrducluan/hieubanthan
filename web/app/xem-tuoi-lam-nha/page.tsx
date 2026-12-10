@@ -33,7 +33,7 @@ export default async function Page() {
           mo_ta={t("ln.loi_dan")} />
         <CongCuTuoi kieu="lam_nha" namMacDinh={nam} />
         {/* SEO-O: câu trả lời của năm sắp tới ngay trang gốc (trước chỉ có ô nhập). */}
-        {!en && <TomTatNam kieu="lam_nha" nam={namSeo} tieuDe={`Năm ${namSeo}: tuổi nào làm nhà được?`} nhanLink={`Bảng đủ 46 tuổi làm nhà năm ${namSeo}`} />}
+        <TomTatNam kieu="lam_nha" nam={namSeo} tieuDe={t("tt.lam_nha.tieu_de", { nam: namSeo })} nhanLink={t("tt.lam_nha.link", { nam: namSeo })} />
         <section aria-labelledby="theo-nam-sinh" className="mt-8">
           <h2 id="theo-nam-sinh" className="text-xl">{c("theo_nam.tieu_de")}</h2>
           {[nam, nam + 1].map((n) => (
