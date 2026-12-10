@@ -353,7 +353,7 @@ export function ThanSo() {
         {cs.trich_nguon && (tab === "dai-doi" || tab === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
       </section>
 
-      <CuoiBaiDoc moDun="thanso_sau" khongGopY khongCta={en} />
+      <CuoiBaiDoc moDun="thanso_sau" khongGopY />
       </>)}
 
       {/* CHANG-3: khối phụ, gập sẵn, SAU bài đọc chính — các trường phái khác chỉ để so (Pitago / Phillips vẫn là bài đọc chính). */}

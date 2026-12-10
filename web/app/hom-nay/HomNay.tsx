@@ -611,7 +611,7 @@ export function HomNay() {
             </div>
           </section>
 
-          <CuoiBaiDoc moDun="hom_nay" cauHoi={h("cuoi.hoi")} khongCta={en} />
+          <CuoiBaiDoc moDun="hom_nay" cauHoi={h("cuoi.hoi")} />
           <p className="text-xs text-fg-faint">{the.luu_y}</p>
         </div>
       )}

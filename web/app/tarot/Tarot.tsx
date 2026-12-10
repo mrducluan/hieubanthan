@@ -367,7 +367,7 @@ export function Tarot() {
                 nhanViec={bc.hieu_cau.nhan_viec} />
             )}
           </div>
-          <div className="mt-6"><CuoiBaiDoc moDun="tarot" cauHoi={t("cuoi.hoi")} khongCta={en} /></div>
+          <div className="mt-6"><CuoiBaiDoc moDun="tarot" cauHoi={t("cuoi.hoi")} /></div>
         </section>
       )}
 

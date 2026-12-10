@@ -299,7 +299,7 @@ export function TuVi() {
                 <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="scroll-mt-24 pt-2">
                   <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
                   {/* Mốc "đọc xong" + góp ý ở ngay cuối bài luận (Gate 1), không phải cuối trang. */}
-                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongCta={en} />
+                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} />
                 </section>
               )}
 

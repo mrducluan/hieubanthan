@@ -216,7 +216,7 @@ export function BatTu() {
             <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
           </CachChinhBatTu.Provider>
           {/* Mốc "đọc xong" + góp ý ở ngay cuối bài luận (Gate 1), không phải cuối trang. */}
-          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongCta={en} />
+          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} />
         </section>
       )}
 

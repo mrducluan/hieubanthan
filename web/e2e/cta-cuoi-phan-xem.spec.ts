@@ -198,3 +198,22 @@ test("360px: khối CTA và trang đoán số không tràn ngang", async ({ page
   await expect(page.getByTestId("doan-so")).toBeVisible();
   expect(await tran()).toBeLessThanOrEqual(0);
 });
+
+// CT-EN mục 2 — bản Anh: khối Đọc tiếp tiếng Anh, thẻ chỉ dẫn tới trang đã có bản Anh (/en/…), không bày giá Sao, không ủng hộ.
+const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
+for (const [duong, tu] of [["/en/bazi", "bat_tu"], ["/en/zi-wei-dou-shu", "tu_vi"], ["/en/numerology", "than_so"]] as const) {
+  test(`${duong}: khối Đọc tiếp bản Anh, link /en, không giá Sao, không chữ Việt`, async ({ page }) => {
+    await napHoSo(page);
+    await page.goto(duong);
+    const k = await khoiCta(page);
+    await expect(k).toHaveAttribute("data-tu", tu);
+    const the = k.getByTestId("the-goi-y");
+    expect(await the.count()).toBeGreaterThan(0);
+    for (const h of await the.evaluateAll((ds) => ds.map((d) => d.getAttribute("href") ?? ""))) expect(h).toMatch(/^\/en(\/|$|\?|#)/);
+    const chu = await k.innerText();
+    expect(chu.split("\n").filter((l) => VIET.test(l))).toEqual([]);
+    expect(chu).not.toContain("Sao");
+    // Nút đọc trọn chỉ hiện khi báo cáo còn chương chưa mở; có thì ghi miễn phí, không giá.
+    if (await k.getByTestId("cta-sao").count()) await expect(k.getByTestId("cta-sao")).toContainText(/free in the English edition|Read the full reading|Open the/);
+  });
+}
