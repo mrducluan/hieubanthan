@@ -15,7 +15,7 @@ import { ghi } from "@/lib/do-luong";
 import { ngaySinhIso, NUOC_NGOAI, useHoSo } from "@/lib/hoso";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { cn } from "@/lib/utils";
-import { BanDoSaoSvg, ChuGiaiBanDo, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
+import { BanDoSaoSvg, ChuGiaiBanDo, MAU_GOC, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
 import {
@@ -139,6 +139,8 @@ interface KetQuaSynastry {
 
 type NguoiThe = { ngay_sinh: string; gio_sinh: string | null; noi_sinh: string; vung_vn?: "north" | "south" };
 
+const KY_GOC: Record<string, string> = { trung_hop: "☌", luc_hop: "⚹", tam_hop: "△", vuong_goc: "□", doi_xung: "☍" };
+
 const LOP_NHAN = "mb-2 block whitespace-nowrap text-xs font-medium text-fg-muted";
 const LOP_O = "h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg";
 const LOP_GOI_Y = "mt-1 text-[11px] leading-snug text-fg-faint";
@@ -246,6 +248,15 @@ export function KhungChiemTinh() {
   // Lớp hiển thị trên vòng: người xem tự tắt Nhà / Góc chiếu cho vòng thoáng (chỉ là bật tắt vẽ, không đổi dữ liệu).
   const [hienNha, setHienNha] = useState(true);
   const [hienGoc, setHienGoc] = useState(true);
+  // Chọn một cặp góc chiếu ở xa vòng (lưới, danh sách sát nhất) → nút nổi đưa về vòng để thấy cặp đang sáng.
+  const [vongTrongMan, setVongTrongMan] = useState(true);
+  useEffect(() => {
+    const el = document.getElementById("ct-ban-do");
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setVongTrongMan(Boolean(e?.isIntersecting)), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [kq, tab]);
   // Chọn hành tinh trên vòng → dải chip ngang cuộn tới chip đó (chỉ cuộn dải, không cuộn trang).
   const dayChipRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -423,6 +434,13 @@ export function KhungChiemTinh() {
   }
 
   const chiTietChon = kq?.hanh_tinh?.find((p) => p.ma === htChon) ?? kq?.hanh_tinh?.[0] ?? null;
+  // Góc chiếu của hành tinh đang xem, sát nhất trước (dữ liệu engine, web chỉ lọc + xếp).
+  const noiVoi = chiTietChon
+    ? (kq?.tat_ca_goc_chieu ?? kq?.goc_chieu ?? [])
+      .filter((g) => g.diem_1 === chiTietChon.ma || g.diem_2 === chiTietChon.ma)
+      .sort((a, b) => a.sai_so - b.sai_so)
+      .slice(0, 4)
+    : [];
   const gocCheoTransit: GocChieuCheoBieuDo[] =
     kq?.van_han?.transit_noi_bat?.map((t) => ({
       diem_ngoai: t.transit,
@@ -742,6 +760,31 @@ export function KhungChiemTinh() {
                   {chiTietChon.y_nha && (
                     <p className="mt-1.5 border-t border-line/50 pt-1.5 text-[11px] text-fg-muted">{chiTietChon.y_nha}</p>
                   )}
+                  {noiVoi.length > 0 && (
+                    <div className="mt-2 border-t border-line/50 pt-2" data-testid="ct-dang-noi-voi">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-fg-muted">{en ? "Linked with" : "Đang nối với"}</p>
+                      <ul className="mt-1 space-y-1">
+                        {noiVoi.map((g) => {
+                          const khac = g.diem_1 === chiTietChon.ma ? g.ten_diem_2 : g.ten_diem_1;
+                          const dang = capGocChon != null && capGocChon.includes(g.diem_1) && capGocChon.includes(g.diem_2);
+                          return (
+                            <li key={`${g.diem_1}-${g.diem_2}-${g.loai}`}>
+                              <button
+                                type="button"
+                                aria-pressed={dang}
+                                onClick={() => { setCapGocChon(dang ? null : [g.diem_1, g.diem_2]); ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "noi_voi", muc: g.tinh_chat }); }}
+                                className={cn("flex min-h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-left text-xs", dang ? "border-gold bg-gold/10" : "border-transparent hover:border-line")}
+                              >
+                                <span aria-hidden style={{ color: MAU_GOC[g.tinh_chat] }}>{KY_GOC[g.loai] ?? "•"}</span>
+                                <span className="flex-1 text-fg">{khac} <span className="text-fg-muted">· {g.ten_loai.split(" (")[0]}</span></span>
+                                <span className="tabular-nums text-fg-faint">{en ? `${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`}</span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -831,6 +874,23 @@ export function KhungChiemTinh() {
           />
 
           {/* CT-DB: báo cáo chiêm tinh — chủ đề đời sống, 12 tháng tới, năm hạn, Điểm Phúc */}
+          {capGocChon && !vongTrongMan && (
+            <button
+              type="button"
+              data-testid="ct-xem-tren-vong"
+              onClick={() => {
+                const el = document.getElementById("ct-ban-do");
+                const giam = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+                el?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "start" });
+                ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "xem_tren_vong" });
+              }}
+              className="fixed bottom-24 right-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold bg-surface px-4 text-xs font-semibold text-gold shadow-lg lg:bottom-6 print:hidden"
+            >
+              <Orbit className="size-4" aria-hidden />
+              {en ? "See it on the wheel" : "Xem cặp này trên vòng"}
+            </button>
+          )}
+
           <div id="ct-doi-song" className="scroll-mt-28"><BaoCaoSao than={thanBaoCao} en={en} /></div>
         </div>
       )}

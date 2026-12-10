@@ -89,3 +89,20 @@ test("/chiem-tinh: lưới chấm nguyên tố vừa 390px, thang phẩm giá m�
   await o.click();
   await expect(page.getByTestId("chi-tiet-o-goc-chieu")).toBeVisible();
 });
+
+test("/chiem-tinh: thẻ hành tinh có 'Đang nối với'; chọn cặp ở lưới xa vòng thì có nút đưa về vòng", async ({ page }) => {
+  await lapBanDo(page);
+  const noi = page.getByTestId("ct-dang-noi-voi");
+  await expect(noi).toBeVisible();
+  const cap = noi.getByRole("button").first();
+  await cap.click();
+  await expect(cap).toHaveAttribute("aria-pressed", "true");
+  // Chọn một dòng góc chiếu sát nhất (xa vòng) → nút nổi hiện, bấm thì vòng vào màn hình và nút ẩn.
+  await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().scrollIntoViewIfNeeded();
+  await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().click();
+  const nut = page.getByTestId("ct-xem-tren-vong");
+  await expect(nut).toBeVisible();
+  await nut.click();
+  await expect(nut).toBeHidden();
+  await expect(page.getByTestId("ban-do-sao-svg")).toBeInViewport();
+});
