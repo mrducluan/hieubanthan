@@ -29,6 +29,19 @@ const BAI_DAY = () => ({
   ...(tt.ky === "tham_dinh" ? { nguoi_tham_dinh: NGUOI, ngay_tham_dinh: "2026-10-20T00:00:00Z" } : {}),
   ...(tt.ky === "tac_gia" ? { tac_gia: NGUOI } : {}),
 });
+// BLOG-EN — một bài TIẾNG ANH (ngon_ngu = en, ban_goc = bài Việt id 99): web hỏi bài Anh luôn nêu ngon_ngu = en.
+const DOAN_EN = "The Four Pillars are eight characters drawn from the year, month, day and hour of birth; the Day Master is the stem of the birth day and the starting point of every reading. ";
+const BAI_EN = () => ({
+  id: 199, tieu_de: "What is BaZi? A plain-English guide to the Four Pillars", slug: "what-is-bazi", mang: "bat_tu", ngon_ngu: "en",
+  ban_goc: { id: 99, slug: "bat-tu-la-gi", ngon_ngu: "vi", _status: "published" }, _status: "published",
+  mo_ta_ngan: "BaZi reads eight characters from your birth date and hour. This guide walks through them step by step.",
+  tra_loi_nhanh: "BaZi (Four Pillars) is a Chinese system that turns the year, month, day and hour of birth into eight characters; beginners start with the Day Master, then look at which elements are strong or missing.",
+  anh_bia: anh("d"), publishedAt: "2026-12-10T01:00:00Z", updatedAt: "2026-12-10T01:00:00Z",
+  noi_dung_html: `<h2>What is the Day Master?</h2><p>${DOAN_EN.repeat(7)}</p><h2>Strong and weak elements</h2><p>${DOAN_EN.repeat(7)}</p><h2>Luck pillars</h2><p>${DOAN_EN.repeat(7)}</p>`,
+  hoi_dap: [{ cau_hoi: "Is BaZi the same as Zi Wei Dou Shu?", tra_loi: "No. The two systems use different calculations." }],
+  nguon: [{ ten: "Zi Ping Zhen Quan (classical text)" }],
+  ky_ten: "ban_bien_tap",
+});
 const MAC_DINH = () => ({ loiDi: null, trang: {}, trangEn: {}, chuChung: null, chuChungEn: null, soBaiTheoMang: 3, ky: "ban_bien_tap", mang: null, oTra: null, keMua: { che_do: "tat" } });
 let tt = MAC_DINH();
 
@@ -54,7 +67,16 @@ http.createServer((req, res) => {
   if (u.pathname === "/api/globals/loi-di-tiep") return tt.loiDi ? json(res, tt.loiDi) : json(res, {}, 404);
   if (u.pathname === "/api/bai-viet") {
     const mang = u.searchParams.get("where[mang][equals]");
-    const slug = u.searchParams.get("where[slug][equals]");
+    const ts = [...u.searchParams];
+    const slug = ts.find(([k]) => k.endsWith("[slug][equals]"))?.[1];
+    const en = ts.some(([k, v]) => k.endsWith("[ngon_ngu][equals]") && v === "en");
+    const timBanAnh = ts.some(([k]) => k.endsWith("[ban_goc][equals]"));
+    if (en) {
+      if (slug) return json(res, { docs: slug === "what-is-bazi" ? [BAI_EN()] : [] });
+      if (ts.some(([k]) => k.startsWith("where") && k.includes("[slug_cu]"))) return json(res, { docs: [] });
+      return json(res, { docs: tt.coBaiEn === false ? [] : [BAI_EN()] });
+    }
+    if (timBanAnh) return json(res, { docs: [] });
     if (slug) return json(res, { docs: slug === "bat-tu-la-gi" ? [BAI_DAY()] : [] });
     const ds = [...(tt.baiThem ?? []), ...BAI];
     return json(res, { docs: mang ? ds.filter((b) => b.mang === mang) : ds });

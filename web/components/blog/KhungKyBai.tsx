@@ -33,7 +33,9 @@ function TenNguoi({ n }: { n: NguoiCms }) {
     : <span className="font-medium text-fg">{n.ten}</span>;
 }
 
-export function KhungKyBai({ ky, ngayThamDinh }: { ky: KyBai; ngayThamDinh?: string | null }) {
+/** `coNguon`: bài có mục "Nguồn tham khảo" — chỉ khi đó chữ ký mới nói "ghi rõ nguồn" (audit BLOG-EN 3.3: lời hứa trên
+ *  trang phải khớp nội dung; trước đây mọi bài đều ghi, kể cả bài không có danh mục nguồn). */
+export function KhungKyBai({ ky, ngayThamDinh, coNguon = false }: { ky: KyBai; ngayThamDinh?: string | null; coNguon?: boolean }) {
   const chuBien = CHUYEN_GIA[CHU_BIEN]!;
   const noiBo = ky?.n.slug ? CHUYEN_GIA[ky.n.slug] : undefined;
   const ten = ky ? (noiBo?.ten ?? ky.n.ten) : chuBien.ten;
@@ -78,7 +80,7 @@ export function KhungKyBai({ ky, ngayThamDinh }: { ky: KyBai; ngayThamDinh?: str
             {ky?.vai === "tac_gia" ? <><ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-jade" aria-hidden /><span className="text-jade">Chuyên gia tự biên soạn</span></>
               : ky?.vai === "tham_dinh" ? <><ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-jade" aria-hidden />
                 <span className="text-jade">Đã thẩm định{ngay ? <> · <time dateTime={ngay}>{ngayVN(ngay)}</time></> : null}</span></>
-                : <><BookOpen className="mt-0.5 size-3.5 shrink-0 text-fg-faint" aria-hidden /><span className="text-fg-faint">Biên soạn từ sách và tài liệu tham khảo, ghi rõ nguồn</span></>}
+                : <><BookOpen className="mt-0.5 size-3.5 shrink-0 text-fg-faint" aria-hidden /><span className="text-fg-faint">{coNguon ? "Biên soạn từ sách và tài liệu tham khảo, nguồn ghi ở mục Nguồn tham khảo phía trên" : "Biên soạn từ sách và tài liệu tham khảo, chưa có chuyên gia đứng tên thẩm định"}</span></>}
           </p>
 
           <p className="text-xs">

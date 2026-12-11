@@ -126,3 +126,28 @@ một ký tự.
 - Không tự dịch bài Việt sang Anh trong PR này (cần quy trình người bản xứ duyệt — QTE-1b).
 - Không localization Payload cho Bài viết (đã chốt hướng B: mỗi ngôn ngữ một bài).
 - Không đổi schema DB / migration (CMS đã có đủ trường).
+
+## 7. Lượt 2 (2026-12-11): sửa nốt hai lỗi bản Việt, chụp giao diện, đo tốc độ
+
+**Đã sửa**
+- Chữ ký cuối bài Việt (`components/blog/KhungKyBai.tsx`): chỉ nói "nguồn ghi ở mục Nguồn tham khảo" khi bài CÓ mục Nguồn;
+  bài không có nguồn ghi "chưa có chuyên gia đứng tên thẩm định" (không hứa điều trang không có). Bản Anh đã theo luật này.
+- Gỡ trùng từ khoá blog ↔ trang kiến thức (`lib/trang-tru-bai.ts`, có test): bài "thần số học số N" (một số, có trang riêng)
+  trỏ về `/than-so/y-nghia-so/so-N`; bài "Thần số học / Tử vi / Bát tự / Phong thuỷ / Kinh Dịch / Tarot là gì" trỏ về trang trụ
+  của môn — một dòng ngay sau "Trả lời nhanh", chữ link đúng từ khoá trang đích (SEO-1). Tiêu đề có hai số (bài so cặp) → không trỏ.
+  JSON-LD bài Việt thêm `about` = thực thể của môn (Wikipedia / Wikidata, như bản Anh).
+- CMS giả của e2e trả được bài tiếng Anh; `e2e-cms/blog-en.spec.ts` khoá bài Anh, danh sách Anh, link trang trụ.
+
+**Đo tốc độ** (Lighthouse 12, bản build chạy trên máy kiểm thử, không CDN; điện thoại = mô phỏng 4G chậm + CPU chậm 4 lần;
+3 lượt mỗi trang):
+
+| Trang | Máy tính | Điện thoại | LCP điện thoại | TBT điện thoại | CLS |
+|---|---|---|---|---|---|
+| `/blog/bat-tu-la-gi` | 98 | 67 · 70 · 74 | 5,1–5,7 s | 200–460 ms | 0,004 |
+| `/en/blog/what-is-bazi` | 99 | 74 · 77 · 78 | 5,0–5,2 s | 190–300 ms | 0 |
+| so sánh: `/blog` · `/gioi-thieu` | — | 79 · 83 | 5,1 · 4,2 s | 160 · 170 ms | — |
+
+SEO 100, Accessibility 100 ở cả bốn lượt. Kết luận: máy tính đã nhanh; điện thoại CHƯA đạt ngưỡng "tốt" của Google
+(LCP ≤ 2,5 s) — chung cả site (trang Giới thiệu cũng 4,2 s), bài viết nặng hơn ~100–300 ms việc chạy JS (mục lục dính,
+ô tra, khối mời). Phần tử LCP là ảnh bìa (đã `fetchpriority=high`, tìm thấy ngay trong HTML — không phải lỗi tải ảnh);
+thời gian dồn vào luồng chính bận vẽ + chạy JS. Số thật của người dùng (Search Console → Chỉ số quan trọng) mới là thước đo cuối.
