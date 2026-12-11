@@ -7,21 +7,22 @@ import { duongBlog } from "@/lib/blog-gop";
 import Link from "@/components/khung/Lien";
 import { CalendarDays, Clock, Eye } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBen, CtaBlog } from "@/components/blog/CtaBlog";
+import { CtaBen } from "@/components/blog/CtaBen";
+import { CtaBlogChanBai } from "@/components/blog/CtaBlogKhung";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 import { KhungKyBai, nguoiKy } from "@/components/blog/KhungKyBai";
 import { MANG_THUC_THE, trangTruCuaBai } from "@/lib/trang-tru-bai";
 import { lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
 import { altAnhBia } from "@/lib/alt-anh-blog";
-import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
+import { MocDocXong } from "@/components/khung/MocDocXong";
 import { TheLap } from "@/components/khung/TheLap";
 import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog, type TuyChonLap } from "@/lib/the-lap";
 import { CHUYEN_GIA, ldNguoi, ngayVN } from "@/lib/chuyen-gia";
-import { anhCms, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
+import { anhCms, srcSetCms, SIZES_ANH_BAI, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
 import { locHtmlCms } from "@/lib/cms-html";
 import { suaHoiDap } from "@/lib/faq-sua";
-import { OTraBlog } from "@/components/blog/OTraBlog";
+import { OTraBlogTre } from "@/components/blog/OTraBlogTre";
 import { DaiMua } from "@/components/blog/KeMua";
 import { chenMocOTra, loaiOTra } from "@/lib/o-tra-blog";
 import { baiThuocMua, ngayVN as homNayVN, type KeMua } from "@/lib/ke-mua";
@@ -137,12 +138,6 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       </div>
       <NutChiaSeTrang tieuDe={bai.tieu_de} traLoi={bai.mo_ta_ngan} className="mt-4" />
 
-      {anh && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={anh.src} alt={altAnhBia({ alt: anh.alt, tieuDe: bai.tieu_de, mon: THONG_TIN_MANG[mang].ten })} width={anh.w} height={anh.h} fetchPriority="high"
-          className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
-      )}
-
       {bai.tra_loi_nhanh && (
         <section aria-label="Trả lời nhanh" className="mt-6 rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
           <p className="eyebrow">Trả lời nhanh</p>
@@ -157,10 +152,17 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
         </p>
       )}
 
+      {anh && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={anh.src} alt={altAnhBia({ alt: anh.alt, tieuDe: bai.tieu_de, mon: THONG_TIN_MANG[mang].ten })} width={anh.w} height={anh.h} srcSet={srcSetCms(bai.anh_bia)} sizes={SIZES_ANH_BAI} fetchPriority="high"
+          className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
+      )}
+
+
       {tn.muc_luc && <MucLucGon mucLuc={mucLuc} tieuDe={bai.tieu_de} phut={phutDoc(bai.noi_dung_html)} />}
 
       <div id={THAN_BAI_ID} className={`mt-8 ${nf.articleContent} ${st.noiDung}`} dangerouslySetInnerHTML={{ __html: html }} />
-      {coMoc && loaiO && namXem && <OTraBlog loai={loaiO} namXem={namXem} />}
+      {coMoc && loaiO && namXem && <OTraBlogTre loai={loaiO} namXem={namXem} />}
       {!nhap && <MocDocXong moDun="blog" them={{ mang }} />}
 
       {hd.length > 0 && (
@@ -193,7 +195,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
 
       {muaBai && <DaiMua k={muaBai} homNay={homNayVN()} />}
 
-      {tn.keu_goi_cong_cu && <CtaBlog mang={mang} className="mt-12" />}
+      {tn.keu_goi_cong_cu && <CtaBlogChanBai mang={mang} className="mt-12" />}
 
       {tn.bai_lien_quan && (
         <section aria-labelledby="bai-cung-chu-de" className="mt-12">

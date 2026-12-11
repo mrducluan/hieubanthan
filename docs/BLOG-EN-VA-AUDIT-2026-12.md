@@ -151,3 +151,22 @@ SEO 100, Accessibility 100 ở cả bốn lượt. Kết luận: máy tính đã
 (LCP ≤ 2,5 s) — chung cả site (trang Giới thiệu cũng 4,2 s), bài viết nặng hơn ~100–300 ms việc chạy JS (mục lục dính,
 ô tra, khối mời). Phần tử LCP là ảnh bìa (đã `fetchpriority=high`, tìm thấy ngay trong HTML — không phải lỗi tải ảnh);
 thời gian dồn vào luồng chính bận vẽ + chạy JS. Số thật của người dùng (Search Console → Chỉ số quan trọng) mới là thước đo cuối.
+
+## 8. Lượt 3 (2026-12-11): ý 1–3 — trả lời trước, bớt JS, ảnh đúng cỡ
+
+- **Ý 1** "Trả lời nhanh" (+ dòng trang trụ) đứng TRƯỚC ảnh bìa ở bài Việt và bài Anh: màn hình đầu điện thoại có câu
+  trả lời. Thêm so với đề xuất ban đầu: giữ ảnh bìa `fetchpriority=high` (ảnh vẫn ở màn đầu máy tính).
+- **Ý 2** phần phụ không tải JS lúc mở trang: khối mời chân bài (máy chủ vẽ sẵn bản tĩnh đủ chữ + link — Google vẫn thấy,
+  bản tương tác tải khi cuộn gần ~900px, `components/blog/TaiKhiGan.tsx`), ô tra giữa bài (tải khi cuộn gần mốc), hộp gửi
+  của nút chia sẻ (tải khi bấm), thẻ bên lề + mốc đọc xong tách tệp riêng (trước kéo theo cả khối cuối bài và thư viện
+  chuyển động). Đo: JS tải lúc mở bài Việt 393 → 312 KB, bài Anh 376 → 285 KB.
+- **Ý 3** ảnh bìa có `srcset` 480 / 960 / 1600 (các cỡ CMS đã sinh sẵn) + `sizes` theo cột chữ.
+
+| Lighthouse điện thoại (3 lượt) | Trước | Sau |
+|---|---|---|
+| `/blog/bat-tu-la-gi` | 67 · 70 · 74 (TBT 200–460 ms) | 79 · 80 (TBT 100–120 ms) |
+| `/en/blog/what-is-bazi` | 74 · 77 · 78 (TBT 190–300 ms) | 81 · 82 · 83 (TBT 90–140 ms) |
+| Máy tính | 98 · 99 | 99 · 99 |
+
+LCP điện thoại vẫn ~4,7–5,2 s trong phòng thử (mạng 4G chậm mô phỏng) — phần còn lại là việc chung của cả site (CSS, phông,
+khung trang), không riêng bài viết.

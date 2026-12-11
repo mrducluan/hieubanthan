@@ -241,6 +241,19 @@ export const anhCms = (a: AnhCms | null | undefined, co: "og" | "vua" | "nho" = 
     // UI-BLOG: ảnh ban biên tập VẼ (BLOG-6/7) đã in sẵn tiêu đề + QR → thẻ danh sách dùng hình mảng thay vì lặp tiêu đề hai lần.
     coChu: Boolean(a.nguon_anh?.startsWith("Ban biên tập Hiểu Bản Thân vẽ minh hoạ")) } : null;
 
+/** BLOG-EN ý 3: srcset ảnh CMS theo các cỡ Payload đã sinh (nho 480 · vua 960 · lon 1600) — điện thoại tải ảnh ~480–960px
+ *  thay vì 960–1600px. Thiếu cỡ nào thì bỏ cỡ đó; không cỡ nào → undefined (dùng `src` như cũ). */
+export function srcSetCms(a: AnhCms | null | undefined): string | undefined {
+  if (!a || typeof a !== "object") return undefined;
+  const ds = (["nho", "vua", "lon"] as const)
+    .map((k) => a.sizes?.[k])
+    .filter((x) => Boolean(x?.url && x?.width))
+    .map((x) => `${x!.url} ${x!.width}w`);
+  return ds.length >= 2 ? ds.join(", ") : undefined;
+}
+/** Cột chữ bài đọc ≤ ~720px từ lg; nhỏ hơn thì gần trọn màn hình. */
+export const SIZES_ANH_BAI = "(min-width: 1024px) 720px, calc(100vw - 2rem)";
+
 /** Thời gian đọc ước tính (200 chữ/phút) từ HTML. */
 export function phutDoc(html: string | null | undefined): number {
   const chu = (html ?? "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;

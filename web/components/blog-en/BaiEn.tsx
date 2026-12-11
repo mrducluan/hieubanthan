@@ -6,11 +6,11 @@ import Lien from "@/components/khung/Lien";
 import { ArrowRight, BookOpen, CalendarDays, Clock, Eye, ShieldCheck } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
-import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
+import { MocDocXong } from "@/components/khung/MocDocXong";
 import { nguoiKy } from "@/components/blog/KhungKyBai";
 import { CHU_DE_EN, duongBaiEn, duongChuDeEn, ngayEn, phutDocEn } from "@/lib/blog-en-chu-de";
 import { mangBaiEn, type BaiEn as Bai, type BaiEnTomTat } from "@/lib/blog-en";
-import { anhCms, cacChuyenMuc, KIEU_LD, type NguoiCms, type TinhNangCms } from "@/lib/cms";
+import { anhCms, srcSetCms, SIZES_ANH_BAI, cacChuyenMuc, KIEU_LD, type NguoiCms, type TinhNangCms } from "@/lib/cms";
 import { locHtmlCms } from "@/lib/cms-html";
 import { CHUYEN_GIA, idChuyenGia } from "@/lib/chuyen-gia";
 import { banAnh } from "@/lib/duong-en";
@@ -117,16 +117,15 @@ export function BaiEn({ bai, tn, lienQuan, nhap, slugVi }: {
         {duongVi && <Lien href={duongVi} hrefLang="vi" className="underline underline-offset-2 hover:text-fg" data-testid="doc-ban-viet">Read in Vietnamese</Lien>}
       </div>
 
-      {anh && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={anh.src} alt={anh.alt || bai.tieu_de} width={anh.w} height={anh.h} fetchPriority="high" className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
-      )}
-
       {bai.tra_loi_nhanh && (
         <section aria-label="Quick answer" className="mt-6 rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
           <p className="eyebrow">Quick answer</p>
           <p className="mt-2 leading-relaxed text-fg">{bai.tra_loi_nhanh}</p>
         </section>
+      )}
+      {anh && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={anh.src} alt={anh.alt || bai.tieu_de} width={anh.w} height={anh.h} srcSet={srcSetCms(bai.anh_bia)} sizes={SIZES_ANH_BAI} fetchPriority="high" className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
       )}
 
       {tn.muc_luc && <MucLucGon mucLuc={mucLuc} tieuDe={bai.tieu_de} phut={phut} en />}
