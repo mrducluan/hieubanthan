@@ -3,8 +3,8 @@
 // của MỌI trang, kể cả trang không có một chữ Hán nào (trang chủ, /than-so, /blog).
 // Tệp này CHỈ là tên phông (không gọi next/font) nên import ở đâu cũng không kéo CSS phông theo. CSS phông do
 // `<NapPhongHan />` (components/khung/NapPhongHan.tsx) nạp, và chỉ khi component có chữ Hán THẬT SỰ được vẽ.
-// Tên khớp tên next/font sinh cho Noto_Serif_TC (kiểm bởi web/lib/phong-han.test.mjs trên bản build).
-// Chữ Hán trang trí (watermark mờ) dùng tên này mà không gọi NapPhongHan: trang không nạp phông thì hiện phông hệ thống.
+// Tên khớp tên next/font sinh cho Noto_Serif_TC (scripts/kiem-ngan-sach.mjs `kiemTenPhongHan` kiểm trên bản build, test ở lib/kiem-ngan-sach.test.mjs).
+// Chữ Hán trang trí (watermark mờ, hình minh hoạ trang kiến thức) dùng tên này mà không gọi NapPhongHan: trang không nạp phông thì hiện phông hệ thống.
 
 /** font-family cho chữ Hán: `style={{ fontFamily: PHONG_HAN }}`. */
 export const PHONG_HAN = `"Noto Serif TC", "Noto Serif TC Fallback", serif`;

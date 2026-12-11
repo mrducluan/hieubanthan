@@ -11,7 +11,6 @@ import { taoChu, type DocChu } from "@/lib/chu-trang";
 import { CHU_KIEN_THUC } from "@/lib/chu/kien-thuc";
 import { boChuGiai, type DocTen } from "@/lib/ten-hien";
 import { PHONG_HAN } from "@/lib/phong-han";
-import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 // EN-ALL GĐ 3d: chữ cố định của hình đọc bảng lib/chu/kien-thuc.ts theo ngôn ngữ (`en`); mã engine (can, hành, nạp âm)
 // hiện qua `ten` (lib/ten-hien.ts — bản Việt trả nguyên mã). Bản Việt: đúng chữ cũ từng ký tự.
@@ -380,8 +379,6 @@ function HinhCungHoangDao({ so, ten, ky_hieu, nguyen_to, c }: { so: number; ten:
   );
 }
 
-const CO_CHU_HAN = new Set<string>(["sao", "sao_cung", "hoa_cung", "menh"]);
-
 /** `en` + `ten`: trang Anh (EN-ALL) — chữ hình theo bảng chiều `en`, mã engine qua `ten_hien`. Mặc định bản Việt. */
 export function MinhHoa({ mh, duong, gon = false, en = false, ten = MA }: { mh?: MinhHoaDuLieu | null; duong?: string; gon?: boolean; en?: boolean; ten?: DocTen }) {
   if (!mh) return null;
@@ -406,14 +403,13 @@ export function MinhHoa({ mh, duong, gon = false, en = false, ten = MA }: { mh?:
     }
   })();
   if (!hinh) return null;
-  // Chỉ bốn kiểu hình có chữ Hán mới nạp phông chữ Hán (CSS ~37 KB nén, xem lib/phong-han.ts).
-  const nap = CO_CHU_HAN.has(mh.kieu) ? <NapPhongHan /> : null;
-  if (gon) return <>{nap}{hinh}</>;
+  // Hình minh hoạ chỉ có 1–3 chữ Hán trang trí → KHÔNG nạp phông chữ Hán (CSS ~37 KB nén, xem lib/phong-han.ts):
+  // ~600 trang kiến thức nhẹ hơn; chữ hiện bằng phông Hán của máy, như watermark. Trang đã nạp phông thì dùng phông ấy.
+  if (gon) return hinh;
   const sang = mh.kieu === "dau_hieu";
   return (
     <figure className={sang ? "relative mt-6 overflow-hidden rounded-2xl border border-gold/50 bg-[#f6f0e2] p-4 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)]"
       : "glass relative mt-6 overflow-hidden rounded-2xl p-4"} data-testid="minh-hoa">
-      {nap}
       {hinh}
       {duong?.startsWith("/") && <ChanHinh duong={duong} sang={sang} c={c} />}
     </figure>
