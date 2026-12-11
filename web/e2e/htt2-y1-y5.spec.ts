@@ -35,7 +35,8 @@ test("Ý5: bấm Đúng ở hộp giao thoa → ghi hàng Q7 với loai_hoi giao
 test("Ý5: 31 ngày sau, Hôm nay hỏi lại bằng lời riêng của điểm giao thoa, phiếu đi qua /api/kiem-chung/sau chỉ mã", async ({ page }) => {
   await napHoSo(page);
   const ngay = new Date(Date.now() + 7 * 3_600_000 - 31 * 86_400_000).toISOString().slice(0, 10);
-  await page.addInitScript((g) => localStorage.setItem("hbt.kc_sau.v1", g), JSON.stringify([
+  // Chỉ nạp khi máy chưa có hàng chờ: lần tải lại cuối phải thấy đúng câu trả lời vừa ghi (da_hoi: true), không bị nạp đè.
+  await page.addInitScript((g) => { if (!localStorage.getItem("hbt.kc_sau.v1")) localStorage.setItem("hbt.kc_sau.v1", g); }, JSON.stringify([
     { loai: "doi_song", mau: "ds.giao_thoa.cong_viec.mon.thuan.2", phai: "giao_thoa_1", nhan: "Tử vi và Bát tự cùng nói trúng về công việc", mo_dun: "giao_thoa", ngay, da_hoi: false, loai_hoi: "giao_thoa" },
   ]));
   const goi: unknown[] = [];
