@@ -133,8 +133,12 @@ def test_green_khong_false_positive_tren_origin_main_4_mon_vi_en():
         for bc in mau_en:
             assert not kp.kiem_lo_ma_noi_bo(bc), kp.kiem_lo_ma_noi_bo(bc)
 
-    for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
-        assert not kp.kiem_web_khong_regex_van_ban(p)
+    for thu_muc in (ROOT / "web" / "components", ROOT / "web" / "lib"):
+        if not thu_muc.exists():
+            continue
+        for p in sorted(thu_muc.rglob("*")):
+            if p.suffix in (".ts", ".tsx") and ".test." not in p.name:
+                assert not kp.kiem_web_khong_regex_van_ban(p), p
 
 
 def _ghi(tmp_path, ten: str, muc: list[dict]):
@@ -296,9 +300,109 @@ def test_cua_3_app_kb_khong_co_lru_cache_hay_read_text_trai_phep():
 
 
 def test_cua_4_toan_bo_ban_phu_en_khong_lot_dau_viet_hay_khoa_la():
-    """Khoá Cửa 4 ngay trong CI trên toàn bộ `engine/app/kb/data/en/*.json` thật (trước chỉ chạy trên tmp_path)."""
+    """Khoá Cửa 4 ngay trong CI trên toàn bộ `engine/app/kb/data/en/**/*.json` thật (kể cả `en/loi/*.json` và `en/loi_khuon.json`)."""
     loi = kp.kiem_phu_en_kb(Path(kp.ENGINE) / "app" / "kb" / "data")
     assert not loi, loi[:10]
+
+
+def test_cua_4_quet_de_quy_en_loi_va_placeholder(tmp_path):
+    """Test đột biến Cửa 4: tiêm JSON hỏng, dấu tiếng Việt, placeholder vỡ và kiểm lọc `chi_tep` cho thư mục con `en/loi/`
+    (không có gốc VI) — đỏ khi có vi phạm, xanh khi gỡ."""
+    import json
+    en_loi = tmp_path / "en" / "loi"
+    en_loi.mkdir(parents=True)
+    p_khuon = tmp_path / "en" / "loi_khuon.json"
+    p_con = en_loi / "thu.json"
+    p_hong = en_loi / "hong.json"
+
+    p_khuon.write_text(json.dumps({"a.ok": "Hello {name}", "a.vo": "Broken {name"}, ensure_ascii=False), encoding="utf-8")
+    p_con.write_text(json.dumps({"b.viet": "Still có dấu Việt", "b.ok": "Clean {tuoi}"}, ensure_ascii=False), encoding="utf-8")
+    p_hong.write_text("{not valid json", encoding="utf-8")
+
+    loi = kp.kiem_phu_en_kb(tmp_path)
+    assert any("loi_khuon.json" in x and "placeholder" in x for x in loi), loi
+    assert any("loi/thu.json" in x and "dấu tiếng Việt" in x for x in loi), loi
+    assert any("loi/hong.json" in x and "JSON" in x for x in loi), loi
+
+    # Kiểm nhánh `--diff` lọc đúng theo đường dẫn con `chi_tep={"loi/thu.json"}`
+    loi_loc = kp.kiem_phu_en_kb(tmp_path, chi_tep={"loi/thu.json"})
+    assert len(loi_loc) == 1 and "loi/thu.json" in loi_loc[0]
+
+    # Gỡ vi phạm → xanh
+    p_khuon.write_text(json.dumps({"a.ok": "Hello {name}", "a.vo": "Fixed {name}"}, ensure_ascii=False), encoding="utf-8")
+    p_con.write_text(json.dumps({"b.viet": "Clean English", "b.ok": "Clean {tuoi}"}, ensure_ascii=False), encoding="utf-8")
+    p_hong.unlink()
+    assert kp.kiem_phu_en_kb(tmp_path) == []
+
+
+def test_cua_6_bat_regex_prose_trong_tep_ts(tmp_path):
+    """Test đột biến Cửa 6: bắt regex tách prose `^Theo`/`^Per` ngay cả trong tệp `.ts` (như `web/lib/`)."""
+    f = tmp_path / "tach.ts"
+    f.write_text("export const x = (s: string) => s.replace(/^Theo\\s+/, '');\n", encoding="utf-8")
+    assert kp.kiem_web_khong_regex_van_ban(f)
+    f.write_text("export const x = (s: string) => s.trim();\n", encoding="utf-8")
+    assert kp.kiem_web_khong_regex_van_ban(f) == []
+
+
+def test_cua_7_kinh_dich_luc_than(tmp_path):
+    """Test đột biến Cửa 7 (Kinh Dịch Lục Thân): bắt câu ghép lệch hào chính (như ca PR #421), chấp nhận chữ tắt cổ điển `福`
+    cho Tử Tôn, tôn trọng `tom_y: True`, và xác nhận kho thật thực sự có >= 10 lượt khớp Lục Thân (không phải cổng rỗng)."""
+    import json
+    import re
+
+    p = _ghi(tmp_path, "kinhdich_thu.json", [
+        {"ma": "lech_tai", "han": "世應相合彼此俱祥", "y": "Xem hào tiền (Thê Tài) làm chính."},
+        {"ma": "lech_phu", "han": "子孫持世百事無憂", "y": "Xem giấy tờ lấy hào Phụ Mẫu làm chính."},
+        {"ma": "dung_phuc", "han": "財爲本福爲基最喜同興", "y": "Tài (Thê Tài) là gốc, Phúc (Tử Tôn) là nền."},
+        {"ma": "giu_tom_y", "tom_y": True, "han": "世應相合", "y": "Tóm ý riêng có nhắc Quan Quỷ."},
+    ])
+    loi = kp.kiem_han_do_loi_viet(p)
+    assert len(loi) == 2
+    assert any("nguyen_tac[0]" in x and "thê tài" in x for x in loi), loi
+    assert any("nguyen_tac[1]" in x and "phụ mẫu" in x for x in loi), loi
+    assert not any("nguyen_tac[2]" in x or "nguyen_tac[3]" in x for x in loi), loi
+
+    # Chứng minh cổng thực sự bắn trên kho thật (`kinhdich_tra_loi.json`), không phải xanh rỗng
+    kd = json.loads((Path(kp.ENGINE) / "app" / "kb" / "data" / "kinhdich_tra_loi.json").read_text("utf-8"))
+    so_luot = sum(
+        1
+        for muc in (kd.get("sach_xua_viec", {}).get("nhom") or {}).values()
+        if isinstance(muc, dict) and muc.get("han") and muc.get("y") and not muc.get("tom_y")
+        for tn, _ in kp._LUC_THAN_HAN
+        if re.search(tn, muc["y"].lower())
+    )
+    assert so_luot >= 10, f"Quá ít lượt đối chiếu Lục Thân trong kinhdich_tra_loi.json: {so_luot}"
+
+
+# Baseline nợ cũ `except ...: pass` trong `engine/app/` (khóa theo từng tệp, không theo tổng — xóa tệp A thêm tệp B vẫn bị chặn)
+_BASELINE_EXCEPT_PASS_THEO_TEP: dict[str, int] = {
+    "calc/tuvi_an_sao.py": 2,
+    "hoidap/en_gloss_kd.py": 1,
+    "kb/nap.py": 1,
+    "luangiai/hoi.py": 1,
+    "luangiai/ung_dung_co_dien.py": 2,
+    "main.py": 1,
+    "nhat_ky.py": 1,
+    "tuvi_api.py": 2,
+}
+
+
+def test_cua_3_khoa_baseline_except_pass_theo_tung_tep():
+    """Khoá Cửa 3 ngay trong CI bằng AST theo từng tệp: cấm mọi `except ...: pass` mới trong `engine/app/`."""
+    import ast
+    app_dir = Path(kp.ENGINE) / "app"
+    vuot: list[str] = []
+    for p in sorted(app_dir.rglob("*.py")):
+        rel = p.relative_to(app_dir).as_posix()
+        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        dong = [
+            n.lineno for n in ast.walk(tree)
+            if isinstance(n, ast.ExceptHandler) and len(n.body) == 1 and isinstance(n.body[0], ast.Pass)
+        ]
+        tran = _BASELINE_EXCEPT_PASS_THEO_TEP.get(rel, 0)
+        if len(dong) > tran:
+            vuot.append(f"{rel}: có {len(dong)} except:pass (trần={tran}) tại dòng {dong}")
+    assert not vuot, f"Phát hiện `except: pass` mới trong engine/app/: {vuot}"
 
 
 def test_cua_5_tan_suat_1000_la_tren_battu_bo_chu_that():
