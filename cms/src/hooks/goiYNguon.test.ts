@@ -8,7 +8,7 @@ const than = (html: string) => ({ root: { children: htmlSangKhoi(html) as never[
 test("lấy link uy tín có sẵn trong bài khi mục Nguồn trống", () => {
   const ng = nguonGoiY({ noi_dung: than('<p>Theo <a href="https://ctext.org/book-of-changes">Kinh Dịch bản ctext</a> và <a href="https://vi.wikipedia.org/wiki/Kinh_D%E1%BB%8Bch">Wikipedia</a>.</p>') });
   assert.equal(ng.length, 2);
-  assert.ok(ng[0]!.url.startsWith("https://ctext.org"));
+  assert.equal(new URL(ng[0]!.url).hostname, "ctext.org");
 });
 
 test("không bịa: link quảng cáo / nội bộ không thành nguồn; bài đã có nguồn thì để nguyên", () => {
