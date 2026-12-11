@@ -12,6 +12,7 @@ import { kiemDinhBai } from "../kiem-dinh/kiem-dinh";
 import { chuanHoaMotBai, type KetQuaBai } from "./chuan-hoa-notfair";
 import { coKhoaNotFair, dsNotFair, nhapBaiNotFair } from "./notfair";
 import { kiemTrung } from "./trung-lap";
+import { trungYDinh, type BaiSo } from "./so-tu-khoa";
 
 export type KetQuaTuDong = {
   co_nguon: boolean;
@@ -34,6 +35,13 @@ export async function tuXuatBanNeuDat(payload: Payload, req: PayloadRequest | un
   if (chuanHoa.kho_loi) return { xuat_ban: false, ly_do: `kho ảnh lỗi: ${chuanHoa.kho_loi}`.slice(0, 200) };
   const bai = await payload.findByID({ collection: "bai-viet", id, draft: true, depth: 0, overrideAccess: true, req }) as never as
     Record<string, unknown> & { ghi_chu_duyet?: string | null };
+  // Trùng Ý ĐỊNH tìm kiếm với trang công cụ / bài trụ / bài đã xuất bản (BV-1, SEO-1): chữ khác nhưng cùng tranh một từ khoá
+  // → giữ nháp, Chủ biên gộp hoặc đổi góc bài.
+  const daXuatBan = (await payload.find({ collection: "bai-viet", overrideAccess: true, depth: 0, pagination: false, req,
+    where: { and: [{ _status: { equals: "published" } }, { ngon_ngu: { equals: String(bai.ngon_ngu ?? "vi") } }] },
+    select: { slug: true, tieu_de: true, tu_khoa_chinh: true } as never })).docs as unknown as BaiSo[];
+  const yDinh = String(bai.ngon_ngu ?? "vi") === "vi" ? trungYDinh(bai as never as BaiSo, daXuatBan) : null;
+  if (yDinh) return { xuat_ban: false, ly_do: `trùng ý định tìm kiếm: ${yDinh.ly_do} — nên gộp vào ${yDinh.chu} hoặc đổi góc bài`.slice(0, 200) };
   const kd = kiemDinhBai(bai as never);
   if (kd.loi_chan.length) return { xuat_ban: false, ly_do: `lỗi chặn: ${kd.loi_chan.map((m) => m.thong_diep).join(" · ")}`.slice(0, 200) };
   if (kd.diem < nguong) return { xuat_ban: false, ly_do: `điểm ${kd.diem} < ${nguong}` };
