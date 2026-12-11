@@ -877,7 +877,7 @@ export function KhungChiemTinh() {
 
           {/* VẬN HẠN TRANSIT & SATURN / SOLAR RETURN */}
           {kq.van_han && (
-            <section id="ct-van-han" className="scroll-mt-28 space-y-5 rounded-2xl border border-line/80 bg-surface/35 p-5 sm:p-6" data-testid="ct-van-han">
+            <section id="ct-van-han" className="scroll-mt-28 space-y-4 md:space-y-5 md:rounded-2xl md:border md:border-line/80 md:bg-surface/35 md:p-6" data-testid="ct-van-han">
               {/* UI-CT2: Thổ tinh + Mộc tinh hồi quy đi thành một hàng hai thẻ, các transit trải hết bề ngang bên dưới
                   (trước: hai cột lệch chiều cao, cột trái trống cả màn hình trên máy tính). */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
