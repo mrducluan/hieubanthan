@@ -46,6 +46,15 @@ export function doBanBuild() {
   };
 }
 
+/** Tên phông chữ Hán viết tay ở lib/phong-han.ts phải khớp tên next/font sinh trong CSS của bản build (tốc độ 2026-12-11):
+ *  lệch là chữ Hán âm thầm rơi về phông hệ thống. Trả lỗi hoặc null (hàm thuần, có test). */
+export function kiemTenPhongHan(phongHanTs, cssTatCa) {
+  const ten = /"([^"]+)"/.exec(/PHONG_HAN\s*=\s*`([^`]+)`/.exec(phongHanTs)?.[1] ?? "")?.[1];
+  if (!ten) return "Không đọc được tên phông trong lib/phong-han.ts";
+  return new RegExp(`font-family:\\s*["']?${ten}["']?\\s*[;,}]`).test(cssTatCa)
+    ? null : `Tên phông chữ Hán "${ten}" (lib/phong-han.ts) không có trong CSS bản build — next/font đổi tên?`;
+}
+
 /** So số đo với ngân sách — trả danh sách lỗi (hàm thuần, có test). */
 export function soNganSach(do_, ns) {
   const loi = [];
@@ -66,6 +75,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (process.argv.includes("--do")) process.exit(0);
   const ns = JSON.parse(fs.readFileSync(NGAN_SACH, "utf8"));
   const loi = soNganSach(d, ns);
+  const cssTatCa = fs.readdirSync(path.join(NEXT, "static", "chunks")).filter((f) => f.endsWith(".css"))
+    .map((f) => fs.readFileSync(path.join(NEXT, "static", "chunks", f), "utf8")).join("\n");
+  const loiTen = kiemTenPhongHan(fs.readFileSync(path.join(WEB, "lib", "phong-han.ts"), "utf8"), cssTatCa);
+  if (loiTen) loi.push(loiTen);
   if (loi.length) {
     console.error("Cửa ngân sách ĐỎ (sửa ngân sách trong web/ngan-sach.json chỉ khi có lý do, ghi vào mô tả PR):");
     for (const l of loi) console.error("  " + l);

@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { ChonTrenVeTinh, coBanDoVeTinh, type LaBanHuyenKhongMap } from "@/components/huyen-hoc/ChonTrenVeTinh";
 import { tenTheo, type TenHien } from "@/lib/ten-hien";
+import { PHONG_HAN } from "@/lib/phong-han";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 const SON_24: [string, string][] = [
   ["Nhâm", "Bắc"], ["Tý", "Bắc"], ["Quý", "Bắc"], ["Sửu", "Đông Bắc"], ["Cấn", "Đông Bắc"], ["Dần", "Đông Bắc"],
@@ -150,7 +152,7 @@ export function HuyenKhong() {
       <div className="flex items-start gap-3">
         <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold"><Compass className="size-5" aria-hidden /></span>
         <div>
-          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")} <span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>玄空飛星</span></h2>
+          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")} <NapPhongHan /><span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>玄空飛星</span></h2>
           <p className="text-sm text-fg-muted">{t("hk.mo_ta")}</p>
           {nhaLuu?.loai_nha === "can_ho" && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="hk-can-ho">{t("hk.can_ho")}</p>

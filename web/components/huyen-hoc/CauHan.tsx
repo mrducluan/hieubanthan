@@ -4,12 +4,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { tachHan } from "@/lib/chu-han";
+import { PHONG_HAN } from "@/lib/phong-han";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
-const PHONG_HAN = { fontFamily: "var(--font-han), serif" } as const;
+const KIEU_HAN = { fontFamily: PHONG_HAN } as const;
 
 /** Chữ Hán thuần (tên sách, tên sao, câu nguyên văn): gắn ngôn ngữ + phông chữ Hán. */
 export function ChuHan({ children, className }: { children: ReactNode; className?: string }) {
-  return <span lang="zh-Hant" className={className} style={PHONG_HAN}>{children}</span>;
+  return <><NapPhongHan /><span lang="zh-Hant" className={className} style={KIEU_HAN}>{children}</span></>;
 }
 
 /** Câu lẫn Việt – Hán ("Sách xưa ghi nguyên văn «…» — nghĩa là…"): chỉ đoạn chữ Hán mang `lang="zh-Hant"`. */
