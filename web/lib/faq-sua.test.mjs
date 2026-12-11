@@ -42,3 +42,16 @@ test("danh sách: sửa, bỏ câu không cứu được, bỏ trùng sau khi s�
   ]);
   assert.deepEqual(ds.map((h) => h.cau_hoi), ["Vì sao nên hiểu số 7?"]);
 });
+
+// Soát PR #505: tiền tố động từ không ranh giới từ từng bỏ câu đúng ("Lập xuân", "Thử thách số 3"…). Bảng đóng băng —
+// cms/src/lib/chuan-hoa-bai.test.ts giữ CÙNG bảng cho cauHoiTuMuc (hai bản phải trả cùng kết quả).
+const THUAT_NGU_GIU = ["Lập xuân", "Thử thách số 3", "Tính cách số 7", "Xem ngày tốt", "Chọn ngày", "Đọc lá số", "Tìm hiểu bản thân"];
+test("thuật ngữ mở bằng động từ vẫn là câu hỏi 'là gì?'", () => {
+  for (const t of THUAT_NGU_GIU) {
+    assert.equal(suaCauHoiFaq(`${t} là gì?`), `${t} là gì?`, t);
+    assert.equal(cauHoiTuTen(t), `${t} là gì?`, t);
+  }
+  // Lời mời nói với người đọc vẫn bỏ.
+  assert.equal(cauHoiTuTen("Xem lá số của bạn"), null);
+  assert.equal(cauHoiTuTen("Tính con số của mình"), null);
+});

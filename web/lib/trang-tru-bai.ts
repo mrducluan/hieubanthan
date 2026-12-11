@@ -29,7 +29,10 @@ export function trangTruCuaBai(b: { tieuDe: string; slug?: string | null; mang: 
   const s = ` ${(b.slug ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
 
   // 1) Thần số: "số 7" / "con số 7" trong tiêu đề (hoặc slug), đúng MỘT con số có trang riêng.
-  if (b.mang === "than_so" || / than so /.test(t)) {
+  // Bài về chỉ số KHÁC (năm / tháng / ngày cá nhân, thử thách, đỉnh cao, nợ nghiệp…) nhắc "số N" nhưng không nói về số chủ
+  // đạo N → không trỏ trang "Ý nghĩa số N" (soát PR #505: "Năm cá nhân số 7 nên làm gì" từng trỏ sai sang /so-7).
+  const chiSoKhac = / (nam|thang|ngay) ca nhan | thu thach | dinh cao | no nghiep | bai hoc nghiep /.test(t);
+  if (!chiSoKhac && (b.mang === "than_so" || / than so /.test(t))) {
     const so = new Set([...t.matchAll(/ (?:con )?so (\d{1,2}) /g), ...s.matchAll(/ so (\d{1,2}) /g)].map((m) => m[1]!));
     // Tiêu đề nhắc nhiều số (bài so cặp, "số 5 và số 7") → không trỏ (sẽ sai trang).
     const soTieuDe = new Set([...t.matchAll(/ (\d{1,2}) /g)].map((m) => m[1]!).filter((x) => SO_CO_TRANG.has(x)));
@@ -44,10 +47,11 @@ export function trangTruCuaBai(b: { tieuDe: string; slug?: string | null; mang: 
     }
   }
 
-  // 2) "X là gì?" → trang trụ của môn (chỉ khi tiêu đề MỞ bằng câu "… là gì").
+  // 2) "X là gì?" → trang trụ của môn, CHỈ khi phần trước "là gì" đúng bằng tên môn ("Bát tự là gì?"). "Cung Mệnh trong
+  // Tử vi là gì?" nói về trang con (/tu-vi/cung/…), không phải trang trụ → không trỏ.
   if (/ la gi /.test(t)) {
-    const truoc = t.split(" la gi ")[0]!;
-    for (const [tu, tr] of LA_GI) if (` ${truoc} `.includes(` ${tu} `)) return tr;
+    const truoc = t.split(" la gi ")[0]!.trim();
+    for (const [tu, tr] of LA_GI) if (truoc === tu) return tr;
   }
   return null;
 }

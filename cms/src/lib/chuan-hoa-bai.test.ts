@@ -159,3 +159,11 @@ test("BLOG-EN 4.3: câu hỏi từ tên mục không ghép máy móc 'là gì?'"
     + `<h2>Vì sao nên tìm hiểu bát tự</h2><p>Bát tự cho thấy cách năng lượng ngũ hành phân bố trong ngày giờ sinh, từ đó gợi ý điểm mạnh và chỗ nên cân bằng lại trong đời sống hằng ngày.</p>`);
   assert.deepEqual(hoiDapTuMuc(khoi as never).map((h) => h.cau_hoi), ["Vì sao nên tìm hiểu bát tự?"]);
 });
+
+test("soát PR #505: thuật ngữ mở bằng động từ vẫn thành câu 'là gì?' (cùng bảng web/lib/faq-sua.test.mjs)", () => {
+  for (const t of ["Lập xuân", "Thử thách số 3", "Tính cách số 7", "Xem ngày tốt", "Chọn ngày", "Đọc lá số", "Tìm hiểu bản thân"]) {
+    assert.equal(cauHoiTuMuc(t), `${t} là gì?`, t);
+  }
+  assert.equal(cauHoiTuMuc("Xem lá số của bạn"), null);
+  assert.equal(cauHoiTuMuc("Bắt đầu từ lá số của chính bạn"), null);
+});

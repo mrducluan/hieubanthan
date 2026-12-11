@@ -6,8 +6,13 @@
 const TU_HOI_DAU = /^(vì sao|tại sao|làm sao|làm thế nào|khi nào|bao giờ|ở đâu|có nên|có phải|có cần|nên hay không|ai )/i;
 const CO_TU_HOI = /(^|\s)(điều gì|cái gì|gì|nào|bao nhiêu|ra sao|thế nào|như thế nào|hay không)(\s|$|[,.:;])/i;
 const CACH = /^(cách|các bước|những bước|hướng dẫn|quy trình)\s/i;
-/** Tên mục là một lời mời / mệnh lệnh / trạng ngữ — thêm "là gì?" ra câu vô nghĩa, không cứu được → bỏ câu. */
-const KHONG_HOI = /^(bắt đầu|đọc|xem|tính|lập|chọn|dùng|tránh|tìm|kiểm tra|ghi nhớ|lưu ý|áp dụng|so sánh|nhận biết|xác định|thử|hãy|đừng|từ |khi |nếu |để |với |trong |sau |trước |tóm lại|kết luận|lời kết)/i;
+/** Tên mục là trạng ngữ / lời mời — thêm "là gì?" ra câu vô nghĩa → bỏ câu. Có RANH GIỚI TỪ, và động từ chỉ tính là lời mời
+ *  khi câu nói với người đọc ("…của bạn", "…của mình"): "Lập xuân", "Thử thách số 3", "Tính cách số 7", "Xem ngày tốt",
+ *  "Chọn ngày", "Đọc lá số" là thuật ngữ / tên việc, giữ "là gì?" (soát PR #505). */
+const KHONG_HOI = /^(bắt đầu|hãy|đừng|từ|khi|nếu|để|với|trong|sau|trước|tóm lại|kết luận|lời kết)(\s|$)/i;
+const DONG_TU_MOI = /^(đọc|xem|tính|lập|chọn|dùng|tránh|tìm|kiểm tra|ghi nhớ|lưu ý|áp dụng|so sánh|nhận biết|xác định|thử)\s/i;
+const GOI_NGUOI_DOC = /(^|\s)(bạn|của mình)(\s|$|[,.:;])/i;
+const loiMoi = (t: string) => KHONG_HOI.test(t) || (DONG_TU_MOI.test(t) && GOI_NGUOI_DOC.test(t));
 
 /** Câu hỏi đã sửa, hoặc `null` = câu không cứu được (bỏ khỏi FAQ). Câu không kết thúc bằng " là gì?" → giữ nguyên. */
 export function suaCauHoiFaq(q: string): string | null {
@@ -23,7 +28,7 @@ export function cauHoiTuTen(ten: string, macDinh = `${ten} là gì?`): string | 
   if (!t) return null;
   if (TU_HOI_DAU.test(t) || CO_TU_HOI.test(t)) return `${t}?`;
   if (CACH.test(t)) return `${t} như thế nào?`;
-  if (KHONG_HOI.test(t)) return null;
+  if (loiMoi(t)) return null;
   // Tên mục đã là một câu khẳng định "X là Y" → thêm "là gì?" thành "X là Y là gì?" — bỏ.
   if (/\slà\s/i.test(t)) return null;
   return macDinh.replace(/\s+/g, " ").trim();
