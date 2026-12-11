@@ -1,5 +1,6 @@
 // Gộp nguồn blog (CMS + NotFair) — tách riêng khỏi lib/blog.ts để test được mà không nạp thư viện NotFair (ESM).
 import type { SeoPostSummary } from "notfair-nextjs-blog";
+import { canonicalKhac } from "@/lib/canonical-khac";
 import { anhCms, cacChuyenMuc, type BaiCmsTomTat, type ChuyenMucCms, type LoaiBai } from "@/lib/cms";
 
 export type BaiBlog = {
@@ -14,7 +15,8 @@ export type BaiBlog = {
 export const tuCms = (b: BaiCmsTomTat): BaiBlog => ({
   slug: b.slug, tieuDe: b.tieu_de, moTa: b.mo_ta_ngan || b.meta?.description || null,
   ngay: b.publishedAt ?? null, capNhat: b.updatedAt ?? null, anh: anhCms(b.anh_bia, "vua"), phut: null, nguon: "cms",
-  noindex: Boolean(b.noindex), slugCu: b.slug_cu ?? [], loai: b.loai_bai ?? "bai_viet", mang: b.mang ?? null, chuyenMuc: cacChuyenMuc(b),
+  // Canonical về trang khác (ý 6 BLOG-EN: bài trùng từ khoá trang kiến thức) → coi như noindex cho sitemap / RSS / llms.
+  noindex: Boolean(b.noindex) || canonicalKhac(b), slugCu: b.slug_cu ?? [], loai: b.loai_bai ?? "bai_viet", mang: b.mang ?? null, chuyenMuc: cacChuyenMuc(b),
 });
 
 /** `chiBanCms` (BLOG-9d): bỏ hẳn bài NotFair chưa có bản CMS đã xuất bản — bản thô (ảnh NotFair có chữ sai dấu, chưa

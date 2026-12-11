@@ -13,6 +13,7 @@ import { NGUYEN_TAC } from "@/lib/markdown";
 import { DINH_NGHIA_THUONG_HIEU, MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
 import { vanHanh } from "@/lib/van-hanh";
 import { dsBaiCms, tinhNangCms } from "@/lib/cms";
+import { canonicalKhac } from "@/lib/canonical-khac";
 import { homNayVN } from "@/lib/hoang-lich";
 import { namTuoiSeo } from "@/lib/nam";
 import { namAmHienTai } from "@/lib/tuoi-dan-gian";
@@ -113,7 +114,7 @@ export async function taoLlmsTxt(): Promise<string> {
   dong.push("");
   // Bài của ban biên tập (CMS) — chỉ bài cho phép lập chỉ mục và bật "đưa vào llms.txt"; công tắc tổng ở CMS.
   const [tn, bai] = await Promise.all([tinhNangCms(), dsBaiCms()]);
-  const baiLlms = tn.llms_txt ? bai.filter((b) => !b.noindex && b.dua_vao_llms !== false).slice(0, 15) : [];
+  const baiLlms = tn.llms_txt ? bai.filter((b) => !b.noindex && !canonicalKhac(b) && b.dua_vao_llms !== false).slice(0, 15) : [];
   const baiEnLlms = tn.llms_txt ? (await dsBaiEn({ emLoi: true })).filter((b) => !b.noindex && b.dua_vao_llms !== false).slice(0, 10) : [];
   if (baiLlms.length) {
     dong.push("## Bài viết", "");

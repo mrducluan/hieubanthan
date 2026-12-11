@@ -170,3 +170,21 @@ thời gian dồn vào luồng chính bận vẽ + chạy JS. Số thật của 
 
 LCP điện thoại vẫn ~4,7–5,2 s trong phòng thử (mạng 4G chậm mô phỏng) — phần còn lại là việc chung của cả site (CSS, phông,
 khung trang), không riêng bài viết.
+
+## 9. Lượt 4 (2026-12-11): ý 4–6
+
+- **Ý 4 — 8 bài tiếng Anh đầu** (`cms/src/bai-khoi-tao/en-dot-1/`, migration `20261211_180000_blog_en_dot_1`): What is BaZi ·
+  10 Day Masters · Zi Wei Dou Shu 12 palaces · I Ching three coin method · Kua number · Chinese zodiac 2027 (Fire Goat) ·
+  Xong Dat first footer · Kim Lau / Hoang Oc / Tam Tai. Số liệu lấy từ engine (Tết 6/2/2027, Lập xuân 4/2/2027, Đinh Mùi —
+  nạp âm Thiên Hà Thủy, hạn năm 2027, mệnh quái 1985/1990/2000, Kim lâu theo tuổi mụ, Tam tai nhóm Hợi–Mão–Mùi, ví dụ xông
+  đất chủ nhà 1990). Mỗi bài qua bộ kiểm định CMS tiếng Anh: 96 điểm, 600–660 chữ, 0 lỗi (chỉ còn cảnh báo ảnh bìa + chữ ký
+  chuyên gia). Tạo thành **nháp "Gửi duyệt", không tự xuất bản** — chờ người đọc tiếng Anh bản xứ duyệt (QTE-1b); bài có bài
+  Việt cùng chủ đề thì tự nối `ban_goc` (hreflang). Đã chạy migration trên Postgres 16 sạch.
+- **Ý 5 — mục Nguồn cho mọi bài**: hook `cms/src/hooks/goiYNguon.ts` — lúc Gửi duyệt / Xuất bản, mục Nguồn trống thì điền từ
+  link tới trang uy tín CÓ SẴN trong thân bài (cùng luật BLOG-10, không bịa nguồn, bỏ link đối tác); migration
+  `20261211_180100_blog_en_nguon_bai_cu` điền cho bài đã xuất bản (bỏ qua bài có nháp mới hơn).
+- **Ý 6 — bài "số 5 / 7 / 9"**: chọn **canonical về trang kiến thức** thay vì viết lại thân bài: thân bài ba bài này trùng ý
+  định với `/than-so/y-nghia-so/so-N` (định nghĩa, tính cách, nghề, tình yêu), đổi tiêu đề mà giữ thân thì tiêu đề nói một
+  đằng, bài nói một nẻo; viết lại hẳn là bài mới (đã có trong kế hoạch KW-6T). Migration `20261211_180200_blog_en_canonical_so`
+  (chỉ khi ô canonical trống, down gỡ đúng giá trị đã đặt); web bỏ bài có canonical sang trang khác khỏi sitemap, RSS, llms.txt
+  (`web/lib/canonical-khac.ts`). Bài vẫn đọc được và trỏ về trang chính ngay đầu bài (lượt 2).
