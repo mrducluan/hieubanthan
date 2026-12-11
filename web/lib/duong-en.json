@@ -62,7 +62,7 @@
     { "vi": "/the", "en": "/en/card", "mo": false },
     { "vi": "/qua", "en": "/en/gift", "mo": false },
     { "vi": "/blog/chuyen-muc", "en": "/en/blog/category", "mo": false },
-    { "vi": "/blog", "en": "/en/blog", "mo": false },
+    { "vi": "/blog", "en": "/en/blog", "mo": true, "rieng": true, "la": true },
     { "vi": "/su-kien", "en": "/en/events", "mo": false },
     { "vi": "/tac-gia", "en": "/en/authors", "mo": false },
     { "vi": "/gioi-thieu", "en": "/en/about", "mo": true, "rieng": true, "la": true },

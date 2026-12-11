@@ -19,6 +19,7 @@ import { theLapBlog, type TuyChonLap } from "@/lib/the-lap";
 import { CHUYEN_GIA, ldNguoi, ngayVN } from "@/lib/chuyen-gia";
 import { anhCms, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
 import { locHtmlCms } from "@/lib/cms-html";
+import { suaHoiDap } from "@/lib/faq-sua";
 import { OTraBlog } from "@/components/blog/OTraBlog";
 import { DaiMua } from "@/components/blog/KeMua";
 import { chenMocOTra, loaiOTra } from "@/lib/o-tra-blog";
@@ -54,7 +55,8 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
   const anh = anhCms(bai.anh_bia, "vua");
   const anhOg = anhCms(bai.meta?.image ?? bai.anh_bia, "og");
   const ky = nguoiKy(bai);
-  const hd = (bai.hoi_dap ?? []).filter((h) => h.cau_hoi && h.tra_loi);
+  // BLOG-EN 4.3: câu máy ghép lỗi "… là gì?" sửa / bỏ lúc hiển thị — thân trang và schema FAQPage dùng cùng danh sách.
+  const hd = suaHoiDap((bai.hoi_dap ?? []).filter((h) => h.cau_hoi && h.tra_loi));
   const nguon = (bai.nguon ?? []).filter((n) => n.ten);
   // CTA chân bài + thẻ bên lề đổi theo mảng: ban biên tập chọn `mang` thì theo đó; "chung" → đoán theo tiêu đề/thẻ.
   const mang = mangCuaBai({ mang: bai.mang, tieuDe: bai.tieu_de, slug: bai.slug, the: bai.the, moTa: bai.mo_ta_ngan });

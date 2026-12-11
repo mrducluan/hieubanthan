@@ -7,6 +7,7 @@
 // AUD-P0 (kiểm toán GEO 2026-11): bản cũ 98 KB / 313 link, bot trả lời gần như không đọc hết → thư viện còn MỘT dòng
 // mỗi cụm (mục lục + số trang + mẫu URL + một ví dụ; mục tiêu ≤ 15 KB); thêm mục "Mùa Tết" (năm theo menu, không ghi cứng); ví dụ ngày/tháng lấy
 // theo hôm nay (ví dụ cũ đã ra khỏi cửa sổ index); bài viết ≤ 15.
+import { dsBaiEn } from "@/lib/blog-en";
 import { CHU_DE, duongTrang, mucLuc, type MucLuc } from "@/lib/kien-thuc";
 import { NGUYEN_TAC } from "@/lib/markdown";
 import { DINH_NGHIA_THUONG_HIEU, MO_TA_SITE, TEN_SITE, urlDayDu } from "@/lib/seo";
@@ -113,6 +114,7 @@ export async function taoLlmsTxt(): Promise<string> {
   // Bài của ban biên tập (CMS) — chỉ bài cho phép lập chỉ mục và bật "đưa vào llms.txt"; công tắc tổng ở CMS.
   const [tn, bai] = await Promise.all([tinhNangCms(), dsBaiCms()]);
   const baiLlms = tn.llms_txt ? bai.filter((b) => !b.noindex && b.dua_vao_llms !== false).slice(0, 15) : [];
+  const baiEnLlms = tn.llms_txt ? (await dsBaiEn({ emLoi: true })).filter((b) => !b.noindex && b.dua_vao_llms !== false).slice(0, 10) : [];
   if (baiLlms.length) {
     dong.push("## Bài viết", "");
     for (const b of baiLlms) {
@@ -128,6 +130,12 @@ export async function taoLlmsTxt(): Promise<string> {
     "",
     "## English (/en)", "",
     `- [English edition](${urlDayDu("/en")}): numerology and tarot in plain English, not predictions — [Numerology](${urlDayDu("/en/numerology")}) · [Life Path 1–33](${urlDayDu("/en/numerology/life-path")}) · [Tarot](${urlDayDu("/en/tarot")}) · [78 cards](${urlDayDu("/en/tarot/cards")}).`,
+    // BLOG-EN: bài tiếng Anh (CMS ngon_ngu = en) — cùng luật lọc của mục "Bài viết" (index + đưa vào llms.txt), ≤ 10 bài.
+    ...(baiEnLlms.length ? [`- [Hieuban Blog (English)](${urlDayDu("/en/blog")}): plain-English articles on BaZi, Zi Wei Dou Shu, I Ching, feng shui and numerology.`,
+      ...baiEnLlms.map((b) => {
+        const moTa = (b.tra_loi_nhanh || b.mo_ta_ngan || b.meta?.description || "").replace(/\s+/g, " ").trim();
+        return `  - [${b.tieu_de}](${urlDayDu(`/en/blog/${b.slug}`)})${moTa ? `: ${catMo(moTa)}` : ""}`;
+      })] : []),
     "",
     "## Optional", "",
     `- [Chính sách quyền riêng tư](${urlDayDu("/chinh-sach-rieng-tu")})`,

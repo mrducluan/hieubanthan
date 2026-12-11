@@ -24,6 +24,8 @@ import { namTuoiSeo } from "@/lib/nam";
 import { ganIdMucLuc } from "@/lib/muc-luc";
 import { sanitizeNotFairArticleHtml } from "@/lib/notfair-article";
 import { duocXemNhap } from "@/lib/noi-dung-trang";
+import { banAnhCuaBaiVi } from "@/lib/blog-en";
+import { duongBaiEn } from "@/lib/blog-en-chu-de";
 import { catMoTa, goiLd, ldDuongDan, siteUrl, TEN_SITE, tieuDeSeo, urlDayDu } from "@/lib/seo";
 import styles from "../notfair-article.module.css";
 
@@ -64,11 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const tieuDe = b.meta?.title || b.tieu_de;
     const moTa = catMoTa(b.meta?.description || b.mo_ta_ngan || b.tra_loi_nhanh || b.tieu_de);
     const og = anhCms(b.meta?.image ?? b.anh_bia, "og");
+    // BLOG-EN: bài có bản tiếng Anh (CMS `ban_goc`) → hreflang hai chiều (bản Việt là x-default).
+    const slugEn = nhap || b.noindex || b.canonical ? null : await banAnhCuaBaiVi(b).catch(() => null);
     return {
       title: tieuDeSeo(tieuDe),
       description: moTa,
       // Bản .md chỉ khai khi route /md trả được (tắt ban_markdown hoặc noindex → route 404, không khai link chết).
       alternates: { canonical: b.canonical || duong,
+        ...(slugEn ? { languages: { vi: duong, en: duongBaiEn(slugEn), "x-default": duong } } : {}),
         ...((await tinhNangCms()).ban_markdown && !b.noindex ? { types: { "text/markdown": `${duong}.md` } } : {}) },
       ...(nhap || b.noindex ? { robots: { index: false, follow: !nhap } } : {}),
       openGraph: {

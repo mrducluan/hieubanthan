@@ -246,6 +246,23 @@ export function soChuTungMuc(khoi: Nut[]): { ten: string; so_chu: number }[] {
   return kq.filter((m) => m.so_chu >= 20);
 }
 
+// BLOG-EN 4.3 — câu hỏi từ tên mục: KHÔNG ghép máy móc "{tên mục} là gì?" (ra "Vì sao nên hiểu số 7 là gì?", "Con số 7 đại
+// diện cho điều gì là gì?" — câu vô nghĩa vào schema FAQPage). Luật GIỐNG HỆT web/lib/faq-sua.ts `cauHoiTuTen`.
+const TU_HOI_DAU = /^(vì sao|tại sao|làm sao|làm thế nào|khi nào|bao giờ|ở đâu|có nên|có phải|có cần|nên hay không|ai )/i;
+const CO_TU_HOI = /(^|\s)(điều gì|cái gì|gì|nào|bao nhiêu|ra sao|thế nào|như thế nào|hay không)(\s|$|[,.:;])/i;
+const CACH_LAM = /^(cách|các bước|những bước|hướng dẫn|quy trình)\s/i;
+const KHONG_HOI = /^(bắt đầu|đọc|xem|tính|lập|chọn|dùng|tránh|tìm|kiểm tra|ghi nhớ|lưu ý|áp dụng|so sánh|nhận biết|xác định|thử|hãy|đừng|từ |khi |nếu |để |với |trong |sau |trước |tóm lại|kết luận|lời kết)/i;
+
+/** Câu hỏi dựng từ tên mục, hoặc null khi tên mục không thành câu hỏi tự nhiên (lời mời, trạng ngữ, câu khẳng định "X là Y"). */
+export function cauHoiTuMuc(ten: string): string | null {
+  const t = ten.replace(/\s+/g, " ").trim().replace(/[\s:,.;?-]+$/, "");
+  if (!t) return null;
+  if (TU_HOI_DAU.test(t) || CO_TU_HOI.test(t)) return `${t}?`;
+  if (CACH_LAM.test(t)) return `${t} như thế nào?`;
+  if (KHONG_HOI.test(t) || /\slà\s/i.test(t)) return null;
+  return `${t} là gì?`;
+}
+
 export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_hoi: string; tra_loi: string }[] {
   const kq: { cau_hoi: string; tra_loi: string }[] = [];
   for (let i = 0; i < khoi.length; i++) {
@@ -259,8 +276,8 @@ export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_h
       if (t && (khoi[j]!.type === "paragraph" || khoi[j]!.type === "list" || khoi[j]!.type === "quote")) doan.push(t);
     }
     const traLoi = catTheoCau(doan.join(" "), 160, 900);
-    const cauHoi = `${ten} là gì?`;
-    if (traLoi.length >= 80 && !daCo.has(boDau(cauHoi))) kq.push({ cau_hoi: cauHoi, tra_loi: traLoi });
+    const cauHoi = cauHoiTuMuc(ten);
+    if (cauHoi && traLoi.length >= 80 && !daCo.has(boDau(cauHoi))) kq.push({ cau_hoi: cauHoi, tra_loi: traLoi });
   }
   return kq;
 }

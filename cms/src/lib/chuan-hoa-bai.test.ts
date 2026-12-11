@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { kiemDinhBai } from "../kiem-dinh/kiem-dinh.ts";
-import { catTheoCau, chuanHoaBai, doanMang, hoiDapTuMuc, kieuDauMoi, slugChuan, tieuDeSeo } from "./chuan-hoa-bai.ts";
+import { catTheoCau, cauHoiTuMuc, chuanHoaBai, doanMang, hoiDapTuMuc, kieuDauMoi, slugChuan, tieuDeSeo } from "./chuan-hoa-bai.ts";
 import { htmlSangKhoi } from "./html-lexical.ts";
 
 const lex = (html: string) => ({ root: { type: "root", direction: "ltr", format: "", indent: 0, version: 1, children: htmlSangKhoi(html) } });
@@ -146,4 +146,16 @@ test("RY-3: bài không có mục dạng câu hỏi → rút hỏi đáp từ t�
   assert.equal(kq[0]!.cau_hoi, "Dấu hiệu nên dừng lại là gì?");
   assert.ok(kq[0]!.tra_loi.includes("Người tư vấn doạ tai hoạ"));
   assert.ok(!kq.some((h) => /Kết luận/.test(h.cau_hoi)));
+});
+
+test("BLOG-EN 4.3: câu hỏi từ tên mục không ghép máy móc 'là gì?'", () => {
+  assert.equal(cauHoiTuMuc("Vì sao nên hiểu số 7 trong thần số học"), "Vì sao nên hiểu số 7 trong thần số học?");
+  assert.equal(cauHoiTuMuc("Con số 7 đại diện cho điều gì"), "Con số 7 đại diện cho điều gì?");
+  assert.equal(cauHoiTuMuc("Cách tính và tra cứu thần số học số 7"), "Cách tính và tra cứu thần số học số 7 như thế nào?");
+  assert.equal(cauHoiTuMuc("Thập thần, dụng thần và đại vận"), "Thập thần, dụng thần và đại vận là gì?");
+  assert.equal(cauHoiTuMuc("Bắt đầu từ lá số của chính bạn"), null);
+  assert.equal(cauHoiTuMuc("Nhật chủ là trung tâm của lá số"), null);
+  const khoi = htmlSangKhoi(`<h2>Bắt đầu từ lá số của chính bạn</h2><p>Nhập ngày giờ sinh vào công cụ, xem tứ trụ, rồi đọc từng trụ theo thứ tự năm, tháng, ngày, giờ để thấy bức tranh chung trước khi đi vào chi tiết.</p>`
+    + `<h2>Vì sao nên tìm hiểu bát tự</h2><p>Bát tự cho thấy cách năng lượng ngũ hành phân bố trong ngày giờ sinh, từ đó gợi ý điểm mạnh và chỗ nên cân bằng lại trong đời sống hằng ngày.</p>`);
+  assert.deepEqual(hoiDapTuMuc(khoi as never).map((h) => h.cau_hoi), ["Vì sao nên tìm hiểu bát tự?"]);
 });
