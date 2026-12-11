@@ -15,6 +15,7 @@ const EN_CORE_ROUTES = [
   "/en/lunar-calendar",
   "/en/i-ching/hexagrams",
   "/en/glossary",
+  "/en/blog",
 ];
 
 async function kiemBatBien(page: Page, { kiemViet = true } = {}) {

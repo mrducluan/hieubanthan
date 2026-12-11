@@ -7,23 +7,26 @@ import { duongBlog } from "@/lib/blog-gop";
 import Link from "@/components/khung/Lien";
 import { CalendarDays, Clock, Eye } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBen, CtaBlog } from "@/components/blog/CtaBlog";
+import { CtaBen } from "@/components/blog/CtaBen";
+import { CtaBlogChanBai } from "@/components/blog/CtaBlogKhung";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 import { KhungKyBai, nguoiKy } from "@/components/blog/KhungKyBai";
+import { MANG_THUC_THE, trangTruCuaBai } from "@/lib/trang-tru-bai";
 import { lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
 import { altAnhBia } from "@/lib/alt-anh-blog";
-import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
+import { MocDocXong } from "@/components/khung/MocDocXong";
 import { TheLap } from "@/components/khung/TheLap";
 import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog, type TuyChonLap } from "@/lib/the-lap";
 import { CHUYEN_GIA, ldNguoi, ngayVN } from "@/lib/chuyen-gia";
-import { anhCms, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
+import { anhCms, srcSetCms, SIZES_ANH_BAI, cacChuyenMuc, KIEU_LD, NHAN_LOAI, phutDoc, type BaiCms as Bai, type BaiCmsTomTat, type NguoiCms, type TinhNangCms } from "@/lib/cms";
 import { locHtmlCms } from "@/lib/cms-html";
-import { OTraBlog } from "@/components/blog/OTraBlog";
+import { suaHoiDap } from "@/lib/faq-sua";
+import { OTraBlogTre } from "@/components/blog/OTraBlogTre";
 import { DaiMua } from "@/components/blog/KeMua";
 import { chenMocOTra, loaiOTra } from "@/lib/o-tra-blog";
 import { baiThuocMua, ngayVN as homNayVN, type KeMua } from "@/lib/ke-mua";
-import { goiLd, ldDuongDan, ldHoiDap, siteUrl, urlDayDu } from "@/lib/seo";
+import { goiLd, ldDuongDan, ldHoiDap, ldThucThe, siteUrl, urlDayDu } from "@/lib/seo";
 import nf from "@/app/blog/notfair-article.module.css";
 import st from "@/app/blog/cms-bai.module.css";
 
@@ -54,12 +57,16 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
   const anh = anhCms(bai.anh_bia, "vua");
   const anhOg = anhCms(bai.meta?.image ?? bai.anh_bia, "og");
   const ky = nguoiKy(bai);
-  const hd = (bai.hoi_dap ?? []).filter((h) => h.cau_hoi && h.tra_loi);
+  // BLOG-EN 4.3: câu máy ghép lỗi "… là gì?" sửa / bỏ lúc hiển thị — thân trang và schema FAQPage dùng cùng danh sách.
+  const hd = suaHoiDap((bai.hoi_dap ?? []).filter((h) => h.cau_hoi && h.tra_loi));
   const nguon = (bai.nguon ?? []).filter((n) => n.ten);
   // CTA chân bài + thẻ bên lề đổi theo mảng: ban biên tập chọn `mang` thì theo đó; "chung" → đoán theo tiêu đề/thẻ.
   const mang = mangCuaBai({ mang: bai.mang, tieuDe: bai.tieu_de, slug: bai.slug, the: bai.the, moTa: bai.mo_ta_ngan });
   // BLOG-14: ô tra giữa bài (theo mảng / ô CMS) — mốc rỗng chèn ở máy chủ, ô vẽ sau khi hydrate.
   const loaiO = namXem ? loaiOTra(bai.o_tra, mang) : null;
+  // Audit BLOG-EN 3.1 (SEO-1): bài trùng từ khoá với trang kiến thức / trang trụ → trỏ về trang sở hữu từ khoá ngay đầu bài.
+  const tru = trangTruCuaBai({ tieuDe: bai.tieu_de, slug: bai.slug, mang });
+  const thucThe = MANG_THUC_THE[mang] ? ldThucThe(MANG_THUC_THE[mang]) : undefined;
   const coMoc = loaiO ? chenMocOTra(htmlGoc) : null;
   const html = coMoc ?? htmlGoc;
   const muaBai = keMua && keMua.daiTrongBai && baiThuocMua({ slug: bai.slug, tieuDe: bai.tieu_de, moTa: bai.mo_ta_ngan, the: bai.the }, keMua) ? keMua : null;
@@ -90,6 +97,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
           publisher: { "@id": `${siteUrl()}/#to-chuc` },
           isPartOf: { "@id": `${siteUrl()}/#website` },
           articleSection: TEN_MANG[bai.mang ?? "chung"],
+          ...(thucThe ? { about: thucThe } : {}),
           ...(bai.tu_khoa_chinh || bai.the?.length
             ? { keywords: [bai.tu_khoa_chinh, ...(bai.tu_khoa_phu ?? []), ...(bai.the ?? [])].filter(Boolean).join(", ") } : {}),
           ...(nguon.length ? { citation: nguon.map((n) => (n.url ? { "@type": "CreativeWork", name: n.ten, url: n.url } : n.ten)) } : {}),
@@ -130,12 +138,6 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       </div>
       <NutChiaSeTrang tieuDe={bai.tieu_de} traLoi={bai.mo_ta_ngan} className="mt-4" />
 
-      {anh && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={anh.src} alt={altAnhBia({ alt: anh.alt, tieuDe: bai.tieu_de, mon: THONG_TIN_MANG[mang].ten })} width={anh.w} height={anh.h} fetchPriority="high"
-          className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
-      )}
-
       {bai.tra_loi_nhanh && (
         <section aria-label="Trả lời nhanh" className="mt-6 rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
           <p className="eyebrow">Trả lời nhanh</p>
@@ -143,10 +145,24 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
         </section>
       )}
 
+      {tru && (
+        <p className="mt-4 rounded-2xl border border-line/70 bg-surface/40 p-4 text-sm leading-relaxed text-fg-muted" data-testid="trang-tru">
+          {tru.loi}{" "}
+          <Link href={tru.duong} className="font-medium text-gold underline underline-offset-2 hover:text-fg">{tru.chu} →</Link>
+        </p>
+      )}
+
+      {anh && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={anh.src} alt={altAnhBia({ alt: anh.alt, tieuDe: bai.tieu_de, mon: THONG_TIN_MANG[mang].ten })} width={anh.w} height={anh.h} srcSet={srcSetCms(bai.anh_bia)} sizes={SIZES_ANH_BAI} fetchPriority="high"
+          className="anh-sang mt-6 aspect-video w-full rounded-2xl object-cover" />
+      )}
+
+
       {tn.muc_luc && <MucLucGon mucLuc={mucLuc} tieuDe={bai.tieu_de} phut={phutDoc(bai.noi_dung_html)} />}
 
       <div id={THAN_BAI_ID} className={`mt-8 ${nf.articleContent} ${st.noiDung}`} dangerouslySetInnerHTML={{ __html: html }} />
-      {coMoc && loaiO && namXem && <OTraBlog loai={loaiO} namXem={namXem} />}
+      {coMoc && loaiO && namXem && <OTraBlogTre loai={loaiO} namXem={namXem} />}
       {!nhap && <MocDocXong moDun="blog" them={{ mang }} />}
 
       {hd.length > 0 && (
@@ -175,11 +191,11 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       )}
 
       {/* BLOG-8: chữ ký biên soạn ở CUỐI bài, thu gọn 2–3 dòng, bấm xổ ra (chủ dự án 2026-10-26). */}
-      <KhungKyBai ky={ky} ngayThamDinh={bai.ngay_tham_dinh} />
+      <KhungKyBai ky={ky} ngayThamDinh={bai.ngay_tham_dinh} coNguon={nguon.length > 0} />
 
       {muaBai && <DaiMua k={muaBai} homNay={homNayVN()} />}
 
-      {tn.keu_goi_cong_cu && <CtaBlog mang={mang} className="mt-12" />}
+      {tn.keu_goi_cong_cu && <CtaBlogChanBai mang={mang} className="mt-12" />}
 
       {tn.bai_lien_quan && (
         <section aria-labelledby="bai-cung-chu-de" className="mt-12">

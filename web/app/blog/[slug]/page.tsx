@@ -8,11 +8,12 @@ import { CalendarDays, Clock } from "lucide-react";
 import { NotFairPostHero } from "notfair-nextjs-blog/react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BaiCms } from "@/components/blog/BaiCms";
-import { CtaBen, CtaBlog } from "@/components/blog/CtaBlog";
+import { CtaBen } from "@/components/blog/CtaBen";
+import { CtaBlogChanBai } from "@/components/blog/CtaBlogKhung";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 import { baiBlog, dsBaiTongHop, duongBlog, slugChuan, slugTuUrl } from "@/lib/blog";
 import { baiCungMang, lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
-import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
+import { MocDocXong } from "@/components/khung/MocDocXong";
 import { TheLap } from "@/components/khung/TheLap";
 import { DoKhoiCuoi } from "@/components/khung/DoKhoiCuoi";
 import { theLapBlog } from "@/lib/the-lap";
@@ -24,6 +25,8 @@ import { namTuoiSeo } from "@/lib/nam";
 import { ganIdMucLuc } from "@/lib/muc-luc";
 import { sanitizeNotFairArticleHtml } from "@/lib/notfair-article";
 import { duocXemNhap } from "@/lib/noi-dung-trang";
+import { banAnhCuaBaiVi } from "@/lib/blog-en";
+import { duongBaiEn } from "@/lib/blog-en-chu-de";
 import { catMoTa, goiLd, ldDuongDan, siteUrl, TEN_SITE, tieuDeSeo, urlDayDu } from "@/lib/seo";
 import styles from "../notfair-article.module.css";
 
@@ -64,11 +67,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const tieuDe = b.meta?.title || b.tieu_de;
     const moTa = catMoTa(b.meta?.description || b.mo_ta_ngan || b.tra_loi_nhanh || b.tieu_de);
     const og = anhCms(b.meta?.image ?? b.anh_bia, "og");
+    // BLOG-EN: bài có bản tiếng Anh (CMS `ban_goc`) → hreflang hai chiều (bản Việt là x-default).
+    const slugEn = nhap || b.noindex || b.canonical ? null : await banAnhCuaBaiVi(b).catch(() => null);
     return {
       title: tieuDeSeo(tieuDe),
       description: moTa,
       // Bản .md chỉ khai khi route /md trả được (tắt ban_markdown hoặc noindex → route 404, không khai link chết).
       alternates: { canonical: b.canonical || duong,
+        ...(slugEn ? { languages: { vi: duong, en: duongBaiEn(slugEn), "x-default": duong } } : {}),
         ...((await tinhNangCms()).ban_markdown && !b.noindex ? { types: { "text/markdown": `${duong}.md` } } : {}) },
       ...(nhap || b.noindex ? { robots: { index: false, follow: !nhap } } : {}),
       openGraph: {
@@ -172,7 +178,7 @@ export default async function Page({ params }: Props) {
       {/* GATE-DO: reading_completed{mo_dun: blog} khi cuộn hết thân bài (đã cuộn + ≥ 10 giây) — đo tỉ lệ đọc hết → bấm CTA. */}
       <MocDocXong moDun="blog" them={{ mang }} />
 
-      <CtaBlog mang={mang} className="mt-12" />
+      <CtaBlogChanBai mang={mang} className="mt-12" />
 
       {/* CTA-2: ít bài khác (blog mới) → bù cụm kiến thức cùng mảng / lối chung, không để ô trống. */}
       <section aria-labelledby="bai-cung-chu-de" className="mt-12" data-testid="doc-tiep">

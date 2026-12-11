@@ -1,5 +1,5 @@
 "use client";
-import { HaiVe } from "./KhungTransit";
+import { HaiVe, ViecLam } from "./KhungTransit";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 
 /** CT-NB — "Điều nổi bật nhất của bản đồ sao": chỉ VẼ khối `noi_bat` engine trả (chủ tinh bản đồ, cụm sao, nguyên tố,
@@ -45,17 +45,14 @@ export function NoiBatBanDo({ nb, en, onChon }: { nb?: NoiBat | null; en: boolea
               </p>
               <p className="mt-1.5 leading-relaxed text-fg-muted">{m.loi}</p>
               <HaiVe sang={m.diem_sang} y={m.nen_de_y} en={en} />
-              <p className="mt-2 text-sm font-medium text-jade">
-                <span className="sr-only">{en ? "Try this: " : "Việc nên làm: "}</span>
-                {m.viec}
-              </p>
+              <ViecLam chu={m.viec} en={en} />
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <details className="text-xs text-fg-muted">
+                <details className="text-sm text-fg-muted">
                   <summary className="cursor-pointer select-none py-1 hover:text-fg">{en ? "Why we say this" : "Vì sao nói vậy"}</summary>
                   <p className="mt-1 leading-relaxed">{m.can_cu}</p>
                 </details>
                 {ht && onChon && (
-                  <button type="button" onClick={() => onChon(ht)} className="vung-cham py-1 text-xs text-gold hover:underline">
+                  <button type="button" onClick={() => onChon(ht)} className="vung-cham py-1 text-sm text-gold hover:underline">
                     {en ? "See on the chart" : "Xem trên bản đồ"}
                   </button>
                 )}

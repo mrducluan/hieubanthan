@@ -2,11 +2,15 @@
 // HCS-1 — nút chia sẻ cho TRANG công khai (kiến thức, blog, ngày tốt, lịch âm, năm, tuổi…).
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { HopGui, NutRuBan } from "@/components/chia-se/HopChiaSe";
+import dynamic from "next/dynamic";
+import { NutRuBan } from "@/components/chia-se/NutRuBan";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { CTA_CHIA_SE_EN, loiNhanTrangEn } from "@/lib/chu/the-chia-se";
 import { CTA_CHIA_SE, loiNhanTrang } from "@/lib/loi-nhan-chia-se";
 import { ghi, maNgauNhien } from "@/lib/do-luong";
+
+// Ý 2 (BLOG-EN): hộp gửi (QR, ảnh, kênh — phần nặng nhất của nút) chỉ tải khi người đọc bấm lần đầu.
+const HopGui = dynamic(() => import("@/components/chia-se/HopChiaSe").then((m) => m.HopGui), { ssr: false });
 
 function anhCuaTrang(en: boolean): string | null {
   const m = document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content;
@@ -40,11 +44,11 @@ export function NutChiaSeTrang({ tieuDe, traLoi, className = "" }: { tieuDe?: st
   return (
     <div className={className} data-nosnippet>
       <NutRuBan nhan={en ? CTA_CHIA_SE_EN.trang.nhan : CTA_CHIA_SE.trang.nhan} nho onClick={chiaSe} testId="chia-se-trang" />
-      <HopGui mo={mo} onMoChange={setMo} tieuDeHop={en ? "Share this page" : "Gửi trang này"}
+      {gui && <HopGui mo={mo} onMoChange={setMo} tieuDeHop={en ? "Share this page" : "Gửi trang này"}
         gui={gui && {
           kind: "trang", url: gui.url, tu: gui.tu, tieuDe: gui.tieuDe, anh: gui.anh, tenTep: en ? "hieuban.png" : "hieu-ban-than.png",
           loiNhan: en ? loiNhanTrangEn(gui.tieuDe, traLoi) : loiNhanTrang(duong, gui.tieuDe, traLoi),
-        }} />
+        }} />}
     </div>
   );
 }

@@ -43,7 +43,7 @@ export function BauTroiThangNay({ hoSo }: { hoSo: HoSo }) {
           </li>
         ))}
       </ul>
-      <p className="text-xs text-fg-faint">Hành tinh chạy chậm nên một góc chiếu kéo dài nhiều tuần — nhịp gợi ý để tự soi, không phải dự báo.{" "}
+      <p className="text-sm text-fg-faint">Hành tinh chạy chậm nên một góc chiếu kéo dài nhiều tuần — nhịp gợi ý để tự soi, không phải dự báo.{" "}
         <Link href="/chiem-tinh" className="text-gold hover:underline">Xem bản đồ sao của bạn →</Link></p>
     </MucGap>
   );

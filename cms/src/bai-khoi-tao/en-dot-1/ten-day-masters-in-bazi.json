@@ -1,0 +1,49 @@
+{
+ "slug": "ten-day-masters-in-bazi",
+ "tieu_de": "The 10 Day Masters in BaZi: What Your Birth Day Stem Says",
+ "mang": "bat_tu",
+ "tu_khoa_chinh": "day master",
+ "tu_khoa_phu": [
+  "bazi day master",
+  "heavenly stems",
+  "ten stems"
+ ],
+ "the": [
+  "BaZi",
+  "Day Master"
+ ],
+ "mo_ta_ngan": "Your Day Master is the stem of the day you were born. Here are the ten Day Masters, their images in the classics and what each one tends to need.",
+ "tra_loi_nhanh": "The Day Master is the Heavenly Stem of your birth day in a BaZi chart. There are ten: Jia and Yi (Wood), Bing and Ding (Fire), Wu and Ji (Earth), Geng and Xin (Metal), Ren and Gui (Water). Each is the Yang or Yin form of an element, and the whole chart is read by how the other seven characters relate to it.",
+ "meta": {
+  "title": "The 10 Day Masters in BaZi, Explained Simply",
+  "description": "What is your Day Master in BaZi? Meet the ten birth-day stems, from Jia Wood to Gui Water, with their classical images and what each one needs."
+ },
+ "html": "<p>The Day Master is the Heavenly Stem of the day you were born, and in BaZi it stands for you. The other seven characters in your chart describe the people, resources and pressures around you, measured by how they relate to this one stem.</p>\n<h2>What are the ten Day Masters?</h2>\n<p>Classical texts give each stem a nature image. These images are not labels of good or bad character; they are a shorthand for how each kind of energy behaves.</p>\n<table><thead><tr><th>Stem</th><th>Element</th><th>Classical image</th><th>Tends to</th></tr></thead><tbody>\n<tr><td>Jia</td><td>Yang Wood</td><td>a tall tree</td><td>grow straight, take the lead, dislike being bent</td></tr>\n<tr><td>Yi</td><td>Yin Wood</td><td>grass, vines</td><td>adapt, connect, find a way around obstacles</td></tr>\n<tr><td>Bing</td><td>Yang Fire</td><td>the sun</td><td>warm a room, be generous and visible</td></tr>\n<tr><td>Ding</td><td>Yin Fire</td><td>a candle or lamp</td><td>focus, refine, light up one thing closely</td></tr>\n<tr><td>Wu</td><td>Yang Earth</td><td>a mountain</td><td>hold steady, protect, change slowly</td></tr>\n<tr><td>Ji</td><td>Yin Earth</td><td>a field</td><td>nourish, organise, make things grow</td></tr>\n<tr><td>Geng</td><td>Yang Metal</td><td>raw ore, a blade</td><td>decide fast, value fairness, cut through</td></tr>\n<tr><td>Xin</td><td>Yin Metal</td><td>jewellery</td><td>care about quality, detail and how things look</td></tr>\n<tr><td>Ren</td><td>Yang Water</td><td>a river or the sea</td><td>move, explore, think in big currents</td></tr>\n<tr><td>Gui</td><td>Yin Water</td><td>rain, dew</td><td>sense, absorb, work quietly and thoroughly</td></tr>\n</tbody></table>\n<h2>How do you find your Day Master?</h2>\n<p>You need the exact birth date. The day stem follows an unbroken sixty-day cycle that has run for centuries, so it does not depend on the month or the year. That also means the hour does not change it, except for people born between 11 pm and midnight, where schools differ on whether the new day has begun. Our <a href=\"/en/bazi\">BaZi calculator</a> shows this edge case and lets you choose.</p>\n<h2>Why does a Day Master need other elements?</h2>\n<p>The same stem behaves very differently depending on the season and on what surrounds it. A Bing Fire born in summer is already strong and is often helped by Earth or Water to channel its heat; a Bing Fire born in winter usually needs Wood to keep burning. A Geng Metal surrounded by Earth may feel heavy; one surrounded by Water may feel drained.</p>\n<ul><li><strong>Strong Day Master</strong>: the chart holds a lot of the same or supporting element. It tends to do well when it has an outlet - work to do, people to look after, a skill to express.</li><li><strong>Weak Day Master</strong>: the chart holds a lot of what drains or presses on it. It tends to do well with support - learning, mentors, allies, rest.</li></ul>\n<p>This is why two people born on a Jia day, or any other stem, can have charts that feel nothing alike.</p>\n<h2>What a single stem cannot tell you</h2>\n<p>It is tempting to treat the birth-day stem like a sun sign and stop there. That misses most of the chart. The stem only says what kind of energy sits at the centre; it says nothing yet about how much support that energy has, which season it was born into, or which ten-year period it is passing through now.</p>\n<p>A practical way to use it: read the stem profile as a description of how you tend to start things and how you react under pressure. Then check the element balance before drawing any conclusion about work or money. If a description feels wrong, that is useful information too - often the season or the hour pillar explains the difference. Nothing here fixes what you will do; it gives you words for patterns you can test against your own experience.</p>\n<h2>Day Master and relationships at work</h2>\n<p>BaZi names the other characters by their relation to your birth-day stem: what you produce (Output), what you manage (Wealth), what manages you (Officer), what supports you (Resource) and what stands beside you (Peers). Read the full list on the <a href=\"/en/bazi/ten-gods\">Ten Gods page</a>, or start with the profile of your own stem on the <a href=\"/en/bazi/day-masters\">Day Masters page</a>.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Can my Day Master change?",
+   "tra_loi": "No. It is fixed by your birth day. What changes over time are the ten-year luck pillars and yearly pillars, which bring different elements into contact with it."
+  },
+  {
+   "cau_hoi": "Is a Yang Day Master better than a Yin one?",
+   "tra_loi": "No. Yang stems tend to act outward and directly, Yin stems tend to work through adaptation and detail. Neither is better; they suit different situations."
+  },
+  {
+   "cau_hoi": "Is my Day Master the same as my zodiac element?",
+   "tra_loi": "Usually not. Your zodiac animal comes from the year branch, and the element people quote for a birth year is often the year stem or the year's NaYin sound. Your Day Master comes from the day pillar."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Di Tian Sui, with commentary by Ren Tieqiao"
+  },
+  {
+   "ten": "Yuan Hai Zi Ping (Song dynasty)"
+  },
+  {
+   "ten": "Qiong Tong Bao Jian (Yu Chunting, Qing dynasty)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}
