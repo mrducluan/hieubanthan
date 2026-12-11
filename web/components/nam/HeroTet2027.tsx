@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { Flower2, Gift, Sparkles } from "lucide-react";
 import { CanhHoaRoi, CanhHoaXuan, ConDauTrien, TextureGamCo } from "@/components/li-xi/HoaTietTet";
+import { PHONG_HAN } from "@/lib/phong-han";
 
 const MAU_LINH_VAT = [
   { ma: "ep_kim", ten: "Ép Kim 24K", nhan: "LINH VẬT ĐINH MÙI · ÉP KIM 24K", anh: "/anh/li-xi/hero/linh-vat-ep-kim.webp" },
@@ -74,7 +75,7 @@ export function HeroTet2027({
       <span
         aria-hidden
         className="pointer-events-none absolute right-5 top-2 select-none text-7xl leading-none tracking-widest text-gold/[0.07] sm:text-8xl"
-        lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}
+        lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}
       >
         丁未
       </span>

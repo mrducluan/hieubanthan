@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { useTen } from "@/components/khung/TenHien";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
+import { PHONG_HAN } from "@/lib/phong-han";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 // EN-ALL GĐ 3d: chữ ở lib/chu/bat-tu.ts (useChuBatTu); mã can/chi/hành/thập thần/thần sát hiện qua `ten_hien` (useTen).
 const MA_TRU = ["nam", "thang", "ngay", "gio"] as const;
@@ -146,6 +148,7 @@ export function VongDiaChi({ ls, them }: { ls: LaSoBatTu; them?: { chi: string; 
   const qhCan = m.quan_he.filter((q) => q.loai.startsWith("can "));
   return (
     <figure className="space-y-3">
+      <NapPhongHan />
       <svg viewBox="0 0 360 360" className="mx-auto block w-full max-w-[22rem]" role="img"
         aria-label={c("vong.aria", { ds: qh.map((q) => q.mo_ta).join("; ") || c("vong.khong_co") })}>
         <circle cx={C} cy={C} r={R} fill="none" stroke="var(--ls-vien)" />
@@ -180,7 +183,7 @@ export function VongDiaChi({ ls, them }: { ls: LaSoBatTu; them?: { chi: string; 
           );
         })}
         <text x={C} y={C - 4} textAnchor="middle" fontSize={11} letterSpacing="0.2em" fill="var(--ls-mo)">{c("vong.giua")}</text>
-        <text x={C} y={C + 14} textAnchor="middle" fontSize={12} fill="var(--ls-han)" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>地支</text>
+        <text x={C} y={C + 14} textAnchor="middle" fontSize={12} fill="var(--ls-han)" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>地支</text>
       </svg>
       <figcaption>
         <DanhSachQuanHe ds={[...qh, ...qhCan]} chon={chon} setChon={(k) => setChon(k !== null && k < qh.length ? k : null)} />
@@ -385,7 +388,7 @@ export function DungThan({ ls }: { ls: LaSoBatTu }) {
       {the(c("dt.dieu_hau"), ls.dung_than.dieu_hau)}
       {ct && (
         <div className="rounded-2xl border border-[var(--ls-vien)] bg-[var(--ls-o)] p-4 sm:col-span-2" data-testid="dieu-hau-ctbg">
-          <p className="eyebrow">{c("dt.ctbg")} <span lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>窮通寶鑑</span></p>
+          <p className="eyebrow">{c("dt.ctbg")} <NapPhongHan /><span lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>窮通寶鑑</span></p>
           <ol className="mt-2 flex flex-wrap gap-2">
             {ct.chi_tiet.map((x, i) => (
               <li key={x.can} className="flex items-center gap-2 rounded-full border px-3 py-1" style={{ borderColor: mau(x.hanh) }}>
@@ -402,7 +405,7 @@ export function DungThan({ ls }: { ls: LaSoBatTu }) {
       )}
       {cc && (
         <div className="rounded-2xl border border-[var(--ls-vien)] bg-[var(--ls-o)] p-4 sm:col-span-2" data-testid="cach-cuc-tbct">
-          <p className="eyebrow">{c("dt.tbct")} <span lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>子平真詮</span></p>
+          <p className="eyebrow">{c("dt.tbct")} <NapPhongHan /><span lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>子平真詮</span></p>
           <p className="mt-2 font-serif text-xl">{ten("cach_cuc_bt", cc.ten)}</p>
           <p className="text-sm text-[var(--ls-mo)]">
             {c("dt.chi_thang", { chi: ten("chi", cc.chi_thang) })}<b style={{ color: mau(ls.mo_rong?.bang_hanh.can[cc.can_lap_cach]) }}>{ten("can", cc.can_lap_cach)}</b> ({ten("thap_than", cc.thap_than)},{" "}

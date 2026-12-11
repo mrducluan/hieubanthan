@@ -51,9 +51,9 @@ async function nhungPhong(): Promise<string> {
     try { rules = ss.cssRules; } catch { continue; }      // stylesheet khác nguồn
     for (const r of Array.from(rules)) if (r instanceof CSSFontFaceRule) quy.push(r);
   }
-  const han = getComputedStyle(document.documentElement).getPropertyValue("--font-han").split(",")[0]?.trim().replace(/['"]/g, "");
+  // Phông chữ Hán (Noto Serif TC) chỉ nạp ở trang có chữ Hán; ~100 lát phông nên không nhúng vào ảnh.
   const ds = await Promise.all(quy.map(async (r) => {
-    if (han && r.style.getPropertyValue("font-family").replace(/['"]/g, "").trim() === han) return "";
+    if (/noto[\s_]*serif[\s_]*tc/i.test(r.style.getPropertyValue("font-family"))) return "";
     let css = r.cssText;
     for (const m of Array.from(css.matchAll(/url\(["']?([^"')]+)["']?\)/g))) {
       try {

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { cookies, headers } from "next/headers";
 import { GoiYTiengAnh } from "@/components/khung/GoiYTiengAnh";
 import { GoiYNgonNguDaChon } from "@/components/khung/GoiYNgonNguDaChon";
-import { Newsreader, Be_Vietnam_Pro, Noto_Serif_TC } from "next/font/google";
+import { Newsreader, Be_Vietnam_Pro } from "next/font/google";
 import { HopThoaiSao } from "@/components/sao/HopThoaiSao";
 import { ThuongVe } from "@/components/sao/ThuongVe";
 import { BaoDaMoThongBao } from "@/components/li-xi/BaoDaMoThongBao";
@@ -64,10 +64,8 @@ const body = Be_Vietnam_Pro({
   display: "swap",
 });
 
-// Chữ Hán trên lá số & câu trích cổ thư (紫微斗數, 八字…) — phông BIẾN THIÊN (không khai `weight`): một bộ khai báo @font-face
-// phủ mọi độ đậm 200–900, nên font-normal và font-semibold đều đúng mà CSS mọi trang không phình (khai ["400","600"] làm
-// CSS bố cục +35 KB nén — web/ngan-sach.json chặn). Không preload: lát phông chỉ tải khi trang có chữ Hán.
-const han = Noto_Serif_TC({ subsets: ["latin"], variable: "--font-han", display: "swap", preload: false });
+// Chữ Hán (Noto Serif TC) KHÔNG còn ở bố cục gốc (tốc độ điện thoại 2026-12-11): ~100 khai báo @font-face (~37 KB CSS nén)
+// từng chặn hiển thị mọi trang. Nay chỉ nạp qua components/khung/NapPhongHan.tsx ở chỗ thật sự vẽ chữ Hán (lib/phong-han.ts).
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -150,7 +148,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
     const [banVietEn, chuChungEn] = await Promise.all([banVietTrangEn(hienThi), chuChungCms("en")]);
     return (
-      <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+      <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
         <DauXacMinh nonce={nonce} />
         <body>
           <GtmNoScript />
@@ -194,7 +192,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const hrefEn = banTiengAnh(duongDangMo);
   const goiYEn = Boolean(hrefEn) && uuTien.startsWith("en") && !coTiengViet && !(await cookies()).get("hbt-goi-y-en");
   return (
-    <html lang="vi" suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable} ${han.variable}`}>
+    <html lang="vi" suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
       <DauXacMinh nonce={nonce} />
       <body>
         <GtmNoScript />

@@ -6,6 +6,8 @@ import { ChevronDown, MessageCircleQuestion } from "lucide-react";
 import type { LaSoOutputT } from "@/app/api/tuvi/schema";
 import { cn } from "@/lib/utils";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
+import { PHONG_HAN } from "@/lib/phong-han";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 type CC = NonNullable<LaSoOutputT["cach_cuc"]>[number];
 const MAU: Record<CC["nhom"], string> = {
@@ -58,7 +60,7 @@ export function CachCuc({ ds, luuY, onHoi }: { ds: CC[]; luuY?: string; onHoi: (
               <button type="button" aria-expanded={dangMo} onClick={() => setMo(dangMo ? null : c.ma)} className="flex w-full items-start justify-between gap-3 text-left">
                 <span>
                   <span className={cn("text-xs font-semibold uppercase tracking-[0.15em]", NHAN[c.nhom])}>{c.nhom === "cát" ? t("cc.cat") : c.nhom === "hung" ? t("cc.hung") : t("cc.trung")}</span>
-                  <span className="mt-0.5 block font-serif text-xl">{c.ten} <span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{c.ten_han}</span></span>
+                  <span className="mt-0.5 block font-serif text-xl">{c.ten} <NapPhongHan /><span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{c.ten_han}</span></span>
                 </span>
                 <ChevronDown className={cn("mt-1 size-4 shrink-0 text-fg-faint transition-transform", dangMo && "rotate-180")} aria-hidden />
               </button>

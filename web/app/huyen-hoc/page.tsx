@@ -33,6 +33,7 @@ import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { banAnh, duongTheo } from "@/lib/duong-en";
 import { CUM_EN } from "@/lib/so-trang-en";
 import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
+import { PHONG_HAN } from "@/lib/phong-han";
 
 const DUONG = "/huyen-hoc";
 // Chữ SEO / H1 / lời dẫn mặc định một nguồn ở sổ trang (lib/so-trang.ts) — đọc lúc chạy, không lúc nạp module.
@@ -171,7 +172,7 @@ export default async function HuyenHoc() {
             <article key={khoa} data-testid={`the-mang-${khoa}`}
               className={`glass group relative flex flex-col overflow-hidden rounded-2xl p-5 transition-colors hover:border-gold/50 sm:p-6 ${lop}`}>
               <span aria-hidden className="pointer-events-none absolute right-4 top-16 select-none text-[5.5rem] leading-none text-gold/[0.05] sm:text-[6.5rem]"
-                lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</span>
+                lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{han}</span>
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-20 w-28 shrink-0 place-items-center rounded-2xl border border-gold/25 bg-gradient-to-br from-gold/15 via-surface/40 to-transparent">
                   <AnhCmsHoac anh={nd?.hinh[`the.${khoa}`]} co="nho" className="h-14 w-auto object-contain">

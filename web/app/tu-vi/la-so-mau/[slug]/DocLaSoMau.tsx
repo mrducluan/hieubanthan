@@ -12,6 +12,7 @@ import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { useDuong } from "@/components/khung/NgonNgu";
 import type { TenHien } from "@/lib/ten-hien";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 export function DocLaSoMau({ duLieu }: { duLieu: LaSoMau }) {
   const ls = duLieu.la_so as LaSoOutputT;
@@ -23,6 +24,7 @@ export function DocLaSoMau({ duLieu }: { duLieu: LaSoMau }) {
   return (
     // EN-ALL GĐ 4: mã trong lá số (sao, cung, can, chi…) hiện qua `ten_hien` của phản hồi (bản Việt: nguyên mã).
     <TenHienProvider ten={[(duLieu as { ten_hien?: TenHien }).ten_hien]}>
+      <NapPhongHan />
       <KhungLaSo chon={chon} testId="la-so-mau" className="mt-8">
         <LaSoTuVi ls={ls} giaoDien="dem" qrDuong={d("/tu-vi")} ten={duLieu.ten} gioSinh={duLieu.gio} chon={chon} onChon={setChon} />
       </KhungLaSo>
