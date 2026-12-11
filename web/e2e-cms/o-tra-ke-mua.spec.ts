@@ -14,10 +14,16 @@ async function dat(page: Page, o: Record<string, unknown>) {
 
 test.beforeEach(async ({ page }) => { await dat(page, { datLai: true }); });
 
+/** BLOG-EN ý 2: ô tra chỉ tải JS khi người đọc cuộn gần mốc giữa bài → test cuộn tới mốc như người đọc thật. */
+async function toiO(page: Page) {
+  await page.locator("#than-bai [data-o-tra]").scrollIntoViewIfNeeded();
+  return page.getByTestId("o-tra");
+}
+
 test("Thần số: ô tra nằm giữa thân bài, gõ ngày sinh ra số chủ đạo + link trang số", async ({ page }) => {
   await dat(page, { mang: "than_so" });
   await page.goto(BAI);
-  const o = page.getByTestId("o-tra");
+  const o = await toiO(page);
   await expect(o).toHaveAttribute("data-loai", "so_chu_dao");
   // Nằm giữa hai mục của thân bài, không ở đầu / cuối.
   const y = (await o.boundingBox())!.y;
@@ -36,8 +42,7 @@ test("Có hồ sơ trên máy → tự tra, không phải gõ", async ({ page })
   await page.addInitScript(() => localStorage.setItem("hbt.hoso.v1", JSON.stringify(
     { v: 1, ho_ten: "Nguyễn An", ngay: 12, thang: 5, nam: 1990, tao_luc: "2026-11-01T00:00:00Z" })));
   await page.goto(BAI);
-  const o = page.getByTestId("o-tra");
-  await o.scrollIntoViewIfNeeded();
+  const o = await toiO(page);
   await expect(o).toContainText("Kim Ngưu");
   await expect(o).toContainText("Theo hồ sơ của");
   await expect(o.getByRole("link", { name: "Đọc về cung Kim Ngưu" })).toHaveAttribute("href", "/chiem-tinh/cung-hoang-dao/kim-nguu");
@@ -46,7 +51,7 @@ test("Có hồ sơ trên máy → tự tra, không phải gõ", async ({ page })
 test("Ngày sinh sai → báo lỗi, không gọi engine", async ({ page }) => {
   await dat(page, { mang: "than_so" });
   await page.goto(BAI);
-  const o = page.getByTestId("o-tra");
+  const o = await toiO(page);
   await o.getByLabel("Ngày", { exact: true }).fill("31");
   await o.getByLabel("Tháng").fill("2");
   await o.getByLabel("Năm sinh").fill("1990");
@@ -58,13 +63,13 @@ test("Ô CMS: Tắt thì không có ô; Bát tự (không có ô mặc định) 
   await dat(page, { mang: "than_so", oTra: "tat" });
   await page.goto(BAI);
   await expect(page.locator("#than-bai h2").first()).toBeVisible();
-  await expect(page.getByTestId("o-tra")).toHaveCount(0);
+  await expect(page.locator("#than-bai [data-o-tra]")).toHaveCount(0);
   await dat(page, { mang: null, oTra: null });
   await page.goto(BAI);
-  await expect(page.getByTestId("o-tra")).toHaveCount(0);
+  await expect(page.locator("#than-bai [data-o-tra]")).toHaveCount(0);
   await dat(page, { oTra: "nam_theo_tuoi" });
   await page.goto(BAI);
-  await expect(page.getByTestId("o-tra")).toHaveAttribute("data-loai", "nam_theo_tuoi");
+  await expect(await toiO(page)).toHaveAttribute("data-loai", "nam_theo_tuoi");
 });
 
 test("Kệ theo mùa: tự đặt → kệ đầu /blog gom bài khớp từ khoá + lối đi; dải cuối bài cùng mùa; Tắt thì không có", async ({ page }) => {

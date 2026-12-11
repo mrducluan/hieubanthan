@@ -56,7 +56,7 @@ test("Bấm khung → xổ vai trò, tóm tắt, quy trình; bấm lại / Enter
   await expect(noi).toBeVisible();
   await expect(noi).toContainText("Người sáng lập · Chủ biên nội dung");
   await expect(noi).toContainText("Hơn 15 năm nghiên cứu");
-  await expect(noi).toContainText("Biên soạn từ sách và tài liệu tham khảo, ghi rõ nguồn");
+  await expect(noi).toContainText("nguồn ghi ở mục Nguồn tham khảo phía trên");
   await expect(noi.getByRole("link", { name: "Đức Luân" })).toHaveAttribute("href", "/tac-gia/duc-luan");
   await expect(noi.getByRole("link", { name: "Đức Luân" })).toHaveAttribute("rel", "author");
   await expect(noi.getByRole("link", { name: "Quy trình biên soạn" })).toHaveAttribute("href", "/gioi-thieu#quy-trinh");

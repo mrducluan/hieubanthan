@@ -14,6 +14,8 @@ const ds: BaiKhoiTao[] = docThuMuc(THU_MUC);
 const dsKw6t: BaiKhoiTao[] = docThuMuc(new URL("kw6t/", THU_MUC));
 // KW-6T tuần 3 (thư mục kw6t-tuan-3/): cùng khuôn, ảnh WebP vẽ bằng notfair/ve-anh.mjs.
 const dsT3: BaiKhoiTao[] = docThuMuc(new URL("kw6t-tuan-3/", THU_MUC));
+// BLOG-EN ý 4: 8 bài tiếng Anh (en-dot-1/), kiểm bằng bộ kiểm định tiếng Anh (ngon_ngu = "en").
+const dsEn: BaiKhoiTao[] = docThuMuc(new URL("en-dot-1/", THU_MUC));
 
 // Chỉ hai mục này được phép còn cảnh báo: cần người thật (ảnh bìa, chuyên gia ký).
 const DUOC_CANH_BAO = new Set(["anh_bia", "chuyen_gia"]);
@@ -22,7 +24,7 @@ test("có bài khởi tạo cho đủ ba mảng chưa có bài", () => {
   for (const m of ["kinh_dich", "bat_tu", "phong_thuy"]) assert.ok(ds.some((b) => b.mang === m), `thiếu bài mảng ${m}`);
 });
 
-for (const b of [...ds, ...dsKw6t, ...dsT3]) {
+for (const b of [...ds, ...dsKw6t, ...dsT3, ...dsEn]) {
   test(`kiểm định CMS: ${b.slug}`, () => {
     const kq = kiemDinhBai({ ...b, noi_dung: noiDungLexical(b.html), ky_ten: "ban_bien_tap" });
     const loi = kq.muc.filter((m) => m.muc_do === "loi" || m.chan);
@@ -42,6 +44,16 @@ for (const b of [...ds, ...dsKw6t, ...dsT3]) {
     for (const m of b.html.matchAll(/href="([^"]+)"/g)) assert.match(m[1]!, /^\/[a-z0-9\-/#?=&.]*$/, m[1]);
   });
 }
+
+test("BLOG-EN: 8 bài tiếng Anh, ngon_ngu = en, link công cụ bản Anh, không chữ tiếng Việt có dấu", () => {
+  assert.equal(dsEn.length, 8);
+  for (const b of dsEn) {
+    assert.equal(b.ngon_ngu, "en", b.slug);
+    assert.ok(/href="\/en\//.test(b.html), `${b.slug}: thiếu link /en/…`);
+    for (const m of b.html.matchAll(/href="([^"]+)"/g)) assert.match(m[1]!, /^\/en\//, `${b.slug}: link ${m[1]} không phải bản Anh`);
+    assert.ok(!/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(JSON.stringify(b)), `${b.slug}: còn chữ có dấu`);
+  }
+});
 
 test("KW-6T: đủ 8 bài tuần 1–2, slug không trùng lô cũ, mỗi bài 4 ảnh có tệp + alt", () => {
   assert.equal(dsKw6t.length, 8);

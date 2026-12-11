@@ -1,0 +1,54 @@
+{
+ "slug": "what-is-bazi-four-pillars",
+ "ban_goc_slug": "bat-tu-la-gi-cach-doc-tu-tru",
+ "tieu_de": "What Is BaZi? A Plain-English Guide to the Four Pillars",
+ "mang": "bat_tu",
+ "tu_khoa_chinh": "bazi",
+ "tu_khoa_phu": [
+  "four pillars of destiny",
+  "day master",
+  "eight characters"
+ ],
+ "the": [
+  "BaZi",
+  "Four Pillars"
+ ],
+ "mo_ta_ngan": "BaZi turns your birth year, month, day and hour into eight characters. This guide explains the pillars, the Day Master and the Five Elements in plain English.",
+ "tra_loi_nhanh": "BaZi (Four Pillars of Destiny) is a Chinese system that converts the year, month, day and hour of birth into four pairs of characters, eight in total. Each character carries one of the Five Elements. A reading starts from the Day Master, the stem of the birth day, and looks at which elements are plentiful, which are thin, and how the ten-year luck pillars shift that balance over a lifetime.",
+ "meta": {
+  "title": "What Is BaZi? The Four Pillars in Plain English",
+  "description": "BaZi turns your birth date and hour into eight characters. Learn the four pillars, the Day Master and the Five Elements, with a free chart."
+ },
+ "html": "<p>BaZi is the Chinese name for the Four Pillars of Destiny: a way of reading a person through the calendar moment they were born. The word means \"eight characters\". Your year, month, day and hour of birth each become one pillar, and each pillar holds two characters, a Heavenly Stem on top and an Earthly Branch below.</p>\n<h2>What are the four pillars in BaZi?</h2>\n<p>The four pillars are read as layers of a life, from the outside in:</p>\n<ul><li><strong>Year pillar</strong> - family background and the wider generation you were born into.</li><li><strong>Month pillar</strong> - the season of birth, which sets how strong each element is; classical texts treat it as the most important pillar for judging balance.</li><li><strong>Day pillar</strong> - you. Its stem is the Day Master; its branch is often read as the place of a partner.</li><li><strong>Hour pillar</strong> - later life, plans and the next generation.</li></ul>\n<p>The month and year pillars change at the solar terms, not on January 1 or on the lunar new year. In 2027, for example, the new BaZi year begins at the Start of Spring on February 4, two days before the Lunar New Year on February 6. Someone born on February 5, 2027 already has the 2027 year pillar.</p>\n<h2>Why does the Day Master matter so much?</h2>\n<p>The Day Master is the stem of your birth day, one of ten: Jia, Yi, Bing, Ding, Wu, Ji, Geng, Xin, Ren and Gui. Each is a Yang or Yin form of an element. Every other character in the chart is described by how it relates to the Day Master: does it support it, drain it, or press on it? These relationships are called the Ten Gods, and they give BaZi its vocabulary for work, money, relationships and learning.</p>\n<p>You can read short profiles of each stem on our <a href=\"/en/bazi/day-masters\">Day Masters page</a> and the meaning of each relationship on the <a href=\"/en/bazi/ten-gods\">Ten Gods page</a>.</p>\n<h2>How do the Five Elements work in a chart?</h2>\n<p>Wood, Fire, Earth, Metal and Water feed and restrain one another in a fixed cycle. Wood feeds Fire, Fire makes Earth, Earth holds Metal, Metal carries Water, Water feeds Wood. In the other direction, Wood breaks Earth, Earth dams Water, Water puts out Fire, Fire melts Metal and Metal cuts Wood.</p>\n<table><thead><tr><th>Element</th><th>Feeds</th><th>Restrains</th></tr></thead><tbody><tr><td>Wood</td><td>Fire</td><td>Earth</td></tr><tr><td>Fire</td><td>Earth</td><td>Metal</td></tr><tr><td>Earth</td><td>Metal</td><td>Water</td></tr><tr><td>Metal</td><td>Water</td><td>Wood</td></tr><tr><td>Water</td><td>Wood</td><td>Fire</td></tr></tbody></table>\n<p>A BaZi reading counts how much of each element the chart holds, weighted by season. A chart is rarely \"good\" or \"bad\"; it is lopsided in a particular way, and the reading is about using that shape well.</p>\n<h2>What is the useful element, and why are there two answers?</h2>\n<p>The useful element is the one that brings a lopsided chart closer to balance. Two classical schools reach it differently. One weighs strength: a strong Day Master is helped by elements that drain it, a weak one by elements that support it. The other starts from the month of birth and the pattern that month creates. On Hieuban we show both answers side by side and say where they agree, instead of choosing one for you.</p>\n<h2>How to read your own BaZi chart</h2>\n<ol><li>Enter your birth date and, if you know it, the hour. Without the hour you still get six of the eight characters.</li><li>Find your Day Master and read its profile.</li><li>Look at the element bar: which element dominates, which is missing.</li><li>Check the current ten-year luck pillar and this year's pillar, and which elements they bring.</li></ol>\n<p>You can do all four steps for free with the <a href=\"/en/bazi\">BaZi chart calculator</a>. It is a cultural tool for reflection, not a prediction of fixed events.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Do I need my birth hour for BaZi?",
+   "tra_loi": "It helps but is not required. Without the hour you get three pillars, six characters, which is enough to find your Day Master and the main element balance. The hour pillar adds detail about later life and plans."
+  },
+  {
+   "cau_hoi": "Is BaZi the same as the Chinese zodiac?",
+   "tra_loi": "No. The zodiac animal is only the branch of your year pillar, one character out of eight. BaZi reads all eight and gives the day pillar the most weight."
+  },
+  {
+   "cau_hoi": "Why does my BaZi year start in early February?",
+   "tra_loi": "BaZi follows the solar terms. The year changes at the Start of Spring, around February 4, so people born in January or early February belong to the previous BaZi year."
+  },
+  {
+   "cau_hoi": "Is BaZi the same as Zi Wei Dou Shu?",
+   "tra_loi": "No. Both use the birth moment, but Zi Wei Dou Shu places stars in twelve palaces of life, while BaZi reads the balance of the Five Elements across eight characters."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Zi Ping Zhen Quan (Shen Xiaozhan, Qing dynasty)"
+  },
+  {
+   "ten": "Di Tian Sui, with commentary by Ren Tieqiao"
+  },
+  {
+   "ten": "San Ming Tong Hui (Wan Minying, Ming dynasty)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}

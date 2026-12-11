@@ -18,7 +18,7 @@
 | 7 | Thần số + Tarot đầy đủ | **xong** (2026-11-16) | 19 nhóm route + 8 loại trang sạch, hỏi đáp đầy đủ, `/en/numerology` + `/en/tarot` một-component, 7 cụm mở — mục 3i; Hợp đôi web chưa mở |
 | 8 | Nhịp ngày, lịch, năm, tập quán, Nhân tướng, Chân dung, Thời gian tới | **xong** (2026-11-16) | 27 nhóm route + `kb.trang.bo_vi` + mục lục `kb` sạch; web mở 14 trang gốc + cụm con (lịch, Hôm nay, năm & tuổi, Nhân tướng, Chân dung, Thời gian tới) — mục 3j |
 | 9 | Tài khoản & kinh tế, Web Push theo ngôn ngữ, thẻ chia sẻ | engine push xong (đợt 1a); web + migration chưa | lời thông báo theo ngôn ngữ ở engine; cột `ngon_ngu` của đăng ký push + trang tài khoản / thẻ `/en` ở PR sau |
-| 10 | CMS + Blog + pháp lý + hub | chưa | |
+| 10 | CMS + Blog + pháp lý + hub | đang làm — blog xong khung (BLOG-EN, 2026-12-11), chờ bài tiếng Anh | `docs/BLOG-EN-VA-AUDIT-2026-12.md` |
 | 11 | QC tổng | chưa | |
 
 Số nhóm route = số khoá còn trong `CHUA_XONG` của `engine/tests/test_dau_ra_en.py` (hiện **60**, 2026-11-14). Làm xong route nào, test
@@ -456,7 +456,7 @@ Chủ dự án: bản Việt chỉ còn Pitago + Phillips nhưng bản Anh vẫn
 **EN-VI-3 — Kinh Dịch + bản rà "còn gì chưa làm" (2026-12-10).**
 - Kinh Dịch bản Anh **đã đủ ở mặt người dùng**: gieo quẻ (xu / số / phương / theo giờ), bài đọc, Lục Hào + Mai Hoa, hỏi đáp (`hoi.kinhdich` 0 chữ Việt), 64 trang quẻ, "Sách xưa nói gì về việc bạn hỏi" (11 việc). Nợ ở sổ chỉ là chữ nằm trong KB nhưng KHÔNG hiện ra bản Anh: `kinhdich_tra_loi.sach_xua_viec` (35, trước nằm ở `loi_khuon.json` — nay chuyển về bản phủ `en/kinhdich_tra_loi.json`, `sach_xua.kinhdich` đọc thẳng từ KB, một nguồn) và `kinhdich_luc_hao_thuc_chien.sach_goc` (3 tên sách, không nơi nào hiển thị). Sổ 2.201 → 2.163.
 - **Còn chỉ có bản Việt** (cố ý, ghi ở 3g): lớp Ngô Tất Tố (Tiểu tượng truyện, Trình Di, Chu Hy; KB 1,2 MB), loại tượng tám quái (Thuyết Quái), Tự Quái, Tiêu Thị Dịch Lâm (4.096 bài). Bản Anh thay bằng James Legge 1882 — chỉ **29/64 quẻ** có chữ OCR đủ sạch; 35 quẻ còn lại trang quẻ bản Anh ngắn hơn bản Việt một mục. Muốn bù: dịch thẳng từ nguyên văn chữ Hán (Trình Di / Chu Hy / Tiểu tượng đã có trong kho nguồn `chu_dich_truyen_nghia.json`, phạm vi công cộng), KHÔNG dịch lại bản Ngô Tất Tố.
-- **Web chưa mở bản Anh** (`duong-en.json` `mo: false`, 15 mục): `/chiem-tinh/cung-hoang-dao` (engine xong, KB chờ duyệt), `/phong-thuy/huong-hop-tuoi`, `/nhan-tuong/do-hinh`, `/gia-dinh`, `/quan-ly-nhan-su`, `/ban-than` (+ bài đã lưu), `/dang-nhap`, `/tai-khoan`, thẻ `/the`, quà `/qua`, `/blog` (+ chuyên mục), `/su-kien`, `/tac-gia`. Không có mục `duong-en` (cố ý theo mục 6.1 / 5): Nạp Sao, Hội viên, Gói xem, Hỏi chuyên gia, Ủng hộ, Lì xì, Hợp tác chuyên gia, chia sẻ.
+- **Web chưa mở bản Anh** (`duong-en.json` `mo: false`, 15 mục): `/chiem-tinh/cung-hoang-dao` (engine xong, KB chờ duyệt), `/phong-thuy/huong-hop-tuoi`, `/nhan-tuong/do-hinh`, `/gia-dinh`, `/quan-ly-nhan-su`, `/ban-than` (+ bài đã lưu), `/dang-nhap`, `/tai-khoan`, thẻ `/the`, quà `/qua`, `/su-kien`, `/tac-gia`. Không có mục `duong-en` (cố ý theo mục 6.1 / 5): Nạp Sao, Hội viên, Gói xem, Hỏi chuyên gia, Ủng hộ, Lì xì, Hợp tác chuyên gia, chia sẻ.
 - **Nợ KB lớn nhất** (sổ `kb_en_vang.json`): Tam Yếu 733 · Tarot 400 (lá ngược Greer chưa nạp, bản quyền) · Huyền Không 234 · Chỉ tay 188 · `phongthuy_kb` 182 · `tuvi_y_bo_sung` 149 · Nhân tướng 105 · `tuvi_co_thu` 90 · `tuvi_kb` 36. 22 tệp KB chưa có `en/` (mọi lớp "sách ghi" SX-C của Tử vi / Bát tự / Nhân tướng / Phong thuỷ, Trung Châu, Lương 672 tượng, Tử Vân – Thiên Lý, Thái Tuế…): đều là lớp sách xưa viết theo khuôn tiếng Việt — bản Anh cần quyết định có đưa không (lệch SX-C: câu Hán giữ, lời nói giảm theo tiếng Anh, nhóm C cổng 16 tuổi).
 
 ## 3o. Đồng bộ trang năm / lịch / Cẩm nang bản Anh (EN-PARITY #491, CN-EN #492, 2026-12-10, mục 1, 3, 4, 5 bản rà UI)
@@ -570,7 +570,7 @@ sang hệ một-component ở GĐ 1 (cùng URL).
 | `/sinh-o-nuoc-ngoai[/nuoc]` | `/en/born-abroad[/{country}]` | chưa | 8 |
 | `/dang-nhap`, `/tai-khoan` | `/en/sign-in`, `/en/account` (noindex) | chưa | 9 |
 | `/chia-se`, `/the/*` (9 loại thẻ), `/qua/[ma]` | `/en/card/…`, `/en/gift/{code}` (noindex) | chưa | 9 |
-| `/blog`, `/blog/[slug]`, chuyên mục, mảng, phân trang | `/en/blog[/…]` (chỉ bài `ngon_ngu = en`) | chưa | 10 |
+| `/blog`, `/blog/[slug]`, chuyên mục, mảng, phân trang | `/en/blog[/…]` (chỉ bài `ngon_ngu = en`; chủ đề `/en/blog/topic/{slug}`, chuyên mục `/en/blog/category/{slug}`, `/page/{n}`, RSS) | xong (BLOG-EN 2026-12-11) — trang riêng dưới `app/en/blog`, chưa bài nào thì noindex | 10 |
 | `/su-kien/[slug]` | `/en/events/{slug}` (khi CMS có bản Anh) | chưa | 10 |
 | `/tac-gia[/slug]` | `/en/authors[/…]` | chưa | 10 |
 | `/gioi-thieu`, `/lien-he` | `/en/about`, `/en/contact` | chưa | 10 |

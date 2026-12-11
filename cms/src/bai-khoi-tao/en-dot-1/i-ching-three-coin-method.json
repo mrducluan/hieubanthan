@@ -1,0 +1,54 @@
+{
+ "slug": "i-ching-three-coin-method",
+ "ban_goc_slug": "cach-gieo-que-kinh-dich-bang-3-dong-xu",
+ "mang": "kinh_dich",
+ "tieu_de": "How to Cast an I Ching Reading with Three Coins",
+ "tu_khoa_chinh": "i ching three coin method",
+ "tu_khoa_phu": [
+  "how to cast i ching",
+  "changing lines",
+  "hexagram"
+ ],
+ "the": [
+  "I Ching",
+  "Hexagrams"
+ ],
+ "mo_ta_ngan": "The three coin method is the most common way to cast an I Ching hexagram. Step by step: how to toss, how to score each line and how to read changing lines.",
+ "tra_loi_nhanh": "The I Ching three coin method is a way to build a hexagram by tossing three coins six times. Heads count as 3 and tails as 2, so each toss scores 6, 7, 8 or 9. Seven is a solid line, eight a broken line; nine and six are changing lines that turn into their opposite and point to a second hexagram. Lines are built from the bottom up.",
+ "meta": {
+  "title": "I Ching Three Coin Method: A Step-by-Step Guide",
+  "description": "The I Ching three coin method, step by step: how to toss, score heads and tails, build six lines and read changing lines."
+ },
+ "html": "<p>The I Ching three coin method is the simplest traditional way to consult the Book of Changes. It replaces the older yarrow-stalk ritual with something anyone can do at a table: three ordinary coins, six tosses, one hexagram.</p>\n<h2>What do you need before you toss?</h2>\n<ul><li>Three coins of the same kind. Decide which side counts as heads.</li><li>A single, clear question. \"Should I accept this job offer in the next month?\" works better than \"What will happen in my career?\"</li><li>Paper to record each toss as you go.</li></ul>\n<p>Ask once. Casting again because you dislike the answer turns the reading into a lottery and tells you nothing new.</p>\n<h2>How does the I Ching three coin method score each line?</h2>\n<p>Heads count as 3 and tails as 2. Add the three coins together:</p>\n<table><thead><tr><th>Coins</th><th>Total</th><th>Line</th><th>Changing?</th></tr></thead><tbody>\n<tr><td>3 heads</td><td>9</td><td>solid (Yang)</td><td>yes, becomes broken</td></tr>\n<tr><td>2 heads, 1 tail</td><td>8</td><td>broken (Yin)</td><td>no</td></tr>\n<tr><td>1 head, 2 tails</td><td>7</td><td>solid (Yang)</td><td>no</td></tr>\n<tr><td>3 tails</td><td>6</td><td>broken (Yin)</td><td>yes, becomes solid</td></tr>\n</tbody></table>\n<p>The odds are not even: a changing line appears on about one toss in four, so most readings have one or two changing lines and some have none.</p>\n<h2>Building the hexagram from the bottom up</h2>\n<ol><li>Toss the three coins and write the first line at the bottom of the page.</li><li>Repeat five more times, each new line going above the last.</li><li>Mark the lines that scored 6 or 9.</li><li>Look up the six-line figure among the 64 hexagrams. This is your primary hexagram.</li><li>If there are changing lines, flip each one (solid to broken, broken to solid) to get the second, resulting hexagram.</li></ol>\n<p>You can look up any figure in our <a href=\"/en/i-ching/hexagrams\">64 hexagrams list</a>.</p>\n<h2>How do you read changing lines?</h2>\n<p>The primary hexagram describes the situation as it stands. Each changing line has its own short text, and those texts carry the most specific advice in the reading. The resulting hexagram describes where the situation is heading if nothing else changes.</p>\n<p>Traditions differ on what to do with several changing lines. A common rule: with one changing line, read that line; with two, read both and give more weight to the upper one; with three or more, lean on the judgment of the two hexagrams. The <a href=\"/en/i-ching\">I Ching reading tool</a> marks the changing lines for you and shows each line text.</p>\n<h2>A worked example</h2>\n<p>Say your six tosses, from the first to the last, give 7, 8, 9, 7, 8 and 8. Reading from the bottom up you have a solid line, a broken line, a solid changing line, a solid line, and two broken lines. The third line scored 9, so it is the only changing line: in the primary hexagram it is solid, and in the resulting hexagram it becomes broken.</p>\n<p>In practice you would read the judgment of the primary hexagram first, then the text attached to its third line, which speaks most directly to your question, and finally the judgment of the resulting hexagram as the direction things are moving in. The reading tool does this lookup for you, but working one example by hand makes the structure much easier to follow later.</p>\n<h2>Common mistakes to avoid</h2>\n<p>Building the figure from the top down is the most frequent error; the first toss is always the bottom line. Another is treating a 6 or a 9 as an alarm. A changing line only says that this part of the situation is in motion, which is often exactly where your choices count most. Finally, keep a short log of the question, the date and the hexagram, so you can look back later and see what the text was pointing at.</p>\n<h2>Making the reading useful</h2>\n<p>Write the answer down in one sentence before you act. The text works best as a mirror for your own reasoning: what are you overlooking, what is the next small step? It is not a substitute for checking facts, contracts or professional advice.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Does it matter which coins I use?",
+   "tra_loi": "No. Any three identical coins work. What matters is deciding in advance which side counts as heads and keeping it the same for all six tosses."
+  },
+  {
+   "cau_hoi": "Can I ask about someone else?",
+   "tra_loi": "Traditionally you ask about your own situation, for example how to act in a relationship, rather than about another person's private choices."
+  },
+  {
+   "cau_hoi": "What if I get no changing lines?",
+   "tra_loi": "Then the situation is read as stable. Focus on the primary hexagram's judgment and image; there is no resulting hexagram."
+  },
+  {
+   "cau_hoi": "Is the coin method less valid than yarrow stalks?",
+   "tra_loi": "It is a later and simpler method with slightly different odds for changing lines. It has been in wide use for about a thousand years."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Zhou Yi (Book of Changes), with the Ten Wings"
+  },
+  {
+   "ten": "James Legge, The Yi King (1882)"
+  },
+  {
+   "ten": "Zhu Xi, Zhou Yi Benyi (Song dynasty)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}

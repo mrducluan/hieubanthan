@@ -13,6 +13,7 @@ import { APIError, type CollectionBeforeChangeHook, type CollectionBeforeValidat
 import { chiChuBien, daDangNhap, laNguoiViet, daXuatBanHoacNoiBo, docPhienBan, laChuBien, laCongTacVien, suaBai, taoBai, truongBienTap, truongChuBien, truongNoiBo } from "../access";
 import { KHOI } from "../blocks";
 import { lamMoiKhiDoiBai, lamMoiKhiXoaBai } from "../hooks/lamMoiWeb";
+import { goiYNguon } from "../hooks/goiYNguon";
 import { chuanHoaDuLieu, kiemDinhBai, slugViet, TIEU_DE_TAM, type BaiKiem } from "../kiem-dinh/kiem-dinh";
 import { bocTruongHtml, boChuyenHtml } from "../lib/html";
 import { kiemTrung } from "../lib/trung-lap";
@@ -342,7 +343,7 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
   ],
   hooks: {
     beforeValidate: [chuanHoaTiengViet, tieuDeTam, slugTuTieuDe],
-    beforeChange: [quyTrinhDuyet, ngayXuatBan, giuSlugCu, kiemTrungSlugNgonNgu("bai-viet"), kiemDinhTruocKhiLuu,
+    beforeChange: [quyTrinhDuyet, ngayXuatBan, giuSlugCu, kiemTrungSlugNgonNgu("bai-viet"), goiYNguon, kiemDinhTruocKhiLuu,
       // CMS-4: vectơ từ khoá cho "bài liên quan theo nghĩa" (web xếp hạng bằng cosine + idf). Luôn tính lại khi lưu.
       ({ data, originalDoc }) => ({ ...data, vecto: vectoBai({ ...(originalDoc ?? {}), ...data }) })],
     afterChange: [lamMoiKhiDoiBai],

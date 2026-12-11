@@ -3,7 +3,7 @@
 //  · `BangGui` — phần gửi: ảnh xem trước · chọn lời nhắn soạn sẵn · kênh gửi · ô link + Chép.
 //  · `HopGui` — `BangGui` trong hộp trượt (Sheet).
 //  · `NutRuBan` — nút mời chia sẻ chung.
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Download, ImageUp, Loader2, MessageCircle, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -258,23 +258,5 @@ export function HopGui({ mo, onMoChange, tieuDeHop, moTa, dang, loi, gui, childr
   );
 }
 
-export function NutRuBan({ nhan, phu, onClick, dang, testId, nho = false, className = "" }: {
-  nhan: string; phu?: string; onClick: () => void; dang?: boolean; testId?: string; nho?: boolean; className?: string;
-}) {
-  const idPhu = useId();
-  const coPhu = Boolean(phu && !nho);
-  return (
-    <button type="button" onClick={onClick} disabled={dang} data-testid={testId} aria-label={nhan} aria-describedby={coPhu ? idPhu : undefined}
-      className={`nut-sang glass group inline-flex max-w-full items-center gap-3 rounded-2xl border-gold/55 text-left
-        text-fg transition-colors hover:border-gold disabled:opacity-70
-        ${nho ? "min-h-10 px-3 py-1.5" : "min-h-12 px-4 py-2.5"} ${className}`}>
-      <span className={`btn-primary-v2 flex shrink-0 items-center justify-center rounded-full ${nho ? "size-7" : "size-9"}`} aria-hidden>
-        {dang ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
-      </span>
-      <span className="min-w-0">
-        <span className={`block font-semibold ${nho ? "text-sm" : "text-[0.95rem]"}`}>{nhan}</span>
-        {coPhu && <span id={idPhu} className="block text-xs font-normal text-fg-muted">{phu}</span>}
-      </span>
-    </button>
-  );
-}
+// NutRuBan tách ra tệp riêng (ý 2 BLOG-EN: trang chỉ cần nút thì không tải cả hộp gửi) — giữ lối import cũ.
+export { NutRuBan } from "@/components/chia-se/NutRuBan";

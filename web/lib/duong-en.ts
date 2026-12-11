@@ -121,6 +121,9 @@ export function banVietCuaTrang(duongEn: string): string {
   const [p, sau] = tachDuong(duongEn);
   const m = p.match(/^\/en\/numerology\/life-path\/(\d{1,2})$/);
   if (m) return `/than-so/y-nghia-so/so-${m[1]}`;
+  // BLOG-EN: bài / chủ đề / chuyên mục tiếng Anh có slug RIÊNG (không dịch được sang slug Việt) → về /blog; bài có bản Việt
+  // tự khai hreflang nên nút đổi ngôn ngữ đi đúng bài trước khi tới đây.
+  if (p === "/en/blog" || p.startsWith("/en/blog/")) return "/blog";
   return banViet(p + sau) ?? "/";
 }
 
