@@ -309,3 +309,23 @@ test("BLOG-12: bài dưới 450 chữ là lỗi chặn xuất bản (trừ tin t
   const tin = { ...mong, loai_bai: "tin_tuc" };
   assert.ok(!kiemDinhBai(tin).loi_chan.some((x) => x.ma === "do_dai"));
 });
+
+test("từ khoá dạng câu hỏi 'X là gì': tiêu đề cần cả câu, mô tả / mở bài / tiêu đề phụ / định nghĩa chỉ cần 'X' (BV-1)", () => {
+  const bai: BaiKiem = {
+    tieu_de: "Bát tự là gì? Cách đọc tứ trụ", tu_khoa_chinh: "bát tự là gì",
+    meta: { title: "Bát tự là gì? Cách đọc tứ trụ", description: "Bát tự là cách đọc nhịp đời từ tám chữ can chi của năm, tháng, ngày và giờ sinh — kèm ví dụ." },
+    noi_dung: goc(doan(chu("Bát tự là cách đọc tính cách từ tám chữ can chi. " + tu(60))), tieuDe("h2", "Bát tự đến từ đâu?"), doan(chu(tu(300)))),
+  } as BaiKiem;
+  const m = ma(bai);
+  for (const k of ["tu_khoa_tieu_de", "tu_khoa_mo_ta", "tu_khoa_doan_dau", "tu_khoa_h2", "dinh_nghia"]) assert.equal(m.get(k), "dat", k);
+  const khong = ma({ ...bai, tieu_de: "Cách đọc tứ trụ", meta: { ...bai.meta, title: "Cách đọc tứ trụ" } } as BaiKiem);
+  assert.equal(khong.get("tu_khoa_tieu_de"), "canh_bao");
+});
+
+test("giọng văn mẫu tiếng Việt: từ 3 cụm sáo rỗng khác nhau mới cảnh báo, không chặn (BV-1)", () => {
+  const voi = (van: string) => ({ ...baiTot(), noi_dung: goc(doan(chu(van + " " + tu(500)))) }) as BaiKiem;
+  assert.equal(ma(voi("Hãy nhớ rằng lá số không phải là bản án.")).get("giong_ai"), "dat");
+  const kq = kiemDinhBai(voi("Hãy nhớ rằng con số là tấm gương phản chiếu, mở ra cánh cửa hiểu mình."));
+  assert.equal(kq.muc.find((m) => m.ma === "giong_ai")?.muc_do, "canh_bao");
+  assert.equal(kq.loi_chan.length, 0);
+});

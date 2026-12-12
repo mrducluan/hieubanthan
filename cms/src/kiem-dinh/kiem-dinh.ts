@@ -356,6 +356,16 @@ const LOI_CANH_BAO = new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${[
   "bắt", "ép", "buộc", "không", "đừng", "chẳng", "tránh", "khỏi", "hứa", "hứa hẹn", "cam kết", "quảng cáo", "khoe", "tự xưng", "tự nhận",
   "lừa", "thổi phồng", "rao", "chiêu trò", "dấu hiệu", "cảnh báo", "cảnh giác", "đừng tin", "nói rằng", "tuyên bố", "mời chào",
 ].map((c) => thoatRe(chuanCum(c))).join("|")})(?![\\p{L}\\p{N}])`, "u");
+// BV-1 (audit blog VI 2026-12): cụm sáo rỗng hay gặp ở bài máy viết (NotFair / RankYak) — một cụm thì bình thường, từ 3 cụm
+// khác nhau trở lên mới cảnh báo (bài đọc như văn mẫu). Chỉ cảnh báo, không chặn; danh sách cụm NHIỀU chữ để không bắt oan.
+export const GIONG_AI_VI = ["hãy nhớ rằng", "điều quan trọng là", "tiềm năng vô hạn", "vũ trụ gửi", "bước ngoặt định mệnh",
+  "chìa khoá vàng", "phiên bản tốt nhất", "mở ra cánh cửa", "vững vàng tiến bước", "hãy tin rằng", "bạn xứng đáng",
+  "đừng quên rằng", "thấu hiểu sâu sắc", "nuôi dưỡng tâm hồn", "kết nối sâu sắc", "ánh sáng bên trong", "con đường phía trước",
+  "tấm gương phản chiếu", "sức mạnh nội tại", "điều kỳ diệu", "vượt qua mọi thử thách", "bản giao hưởng", "tần số rung động",
+  "năng lượng vũ trụ", "hành trình khám phá", "đánh thức tiềm năng", "lăng kính", "tấm bản đồ", "không phải bản án",
+  "không phải là bản án", "chìa khoá giúp", "hành trình thấu hiểu", "hãy cùng khám phá", "trong bài viết này"];
+export const NGUONG_GIONG_AI_VI = 3;
+
 const timCum = (van: string, ds: string[]) => {
   const v = chuanCum(van);
   return ds.filter((c) => {
@@ -379,7 +389,7 @@ const TRONG_SO: Record<string, number> = {
   tu_khoa_doan_dau: 2, tu_khoa_h2: 1, mat_do_tu_khoa: 1, do_dai: 3, tieu_de_phu: 2, h1_than_bai: 1,
   thu_tu_tieu_de: 1, lien_ket_noi_bo: 2, cta_cong_cu: 1, anh_bia: 2, alt_anh: 2, doan_dai: 1,
   tra_loi_nhanh: 3, hoi_dap: 3, tieu_de_cau_hoi: 1, nguon: 2, cau_truc: 1, dinh_nghia: 1,
-  ky_ten: 1, chuyen_gia: 1, tieng_viet: 1, kieu_dau: 1,
+  ky_ten: 1, chuyen_gia: 1, tieng_viet: 1, kieu_dau: 1, giong_ai: 1,
 };
 const HE_SO: Record<MucDo, number> = { dat: 1, canh_bao: 0.3, loi: 0 };
 
@@ -397,6 +407,7 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   const slug = chuoi(bai.slug);
   const tk = chuoi(bai.tu_khoa_chinh);
   const tkK = boDau(tk);
+  const tkLoi = en ? tkK : tkK.replace(/\s+la gi\s*\??$/, "");
   const d = docLexical(bai.noi_dung);
   const hoiDap = mang<{ cau_hoi?: unknown; tra_loi?: unknown }>(bai.hoi_dap).filter((h) => chuoi(h?.cau_hoi) && chuoi(h?.tra_loi));
   const nguon = mang<{ ten?: unknown }>(bai.nguon).filter((n) => chuoi(n?.ten));
@@ -426,9 +437,13 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   if (!tk) them("tu_khoa", "seo", "canh_bao", "Chưa đặt từ khoá chính — đặt để kiểm tiêu đề, mô tả, đoạn mở đầu.");
   else {
     them("tu_khoa", "seo", "dat", `Từ khoá chính: "${tk}".`);
-    const co = (s: string) => boDau(s).includes(tkK);
-    them("tu_khoa_tieu_de", "seo", co(tieuDe) || co(metaTitle) ? "dat" : "canh_bao",
-      co(tieuDe) || co(metaTitle) ? "Từ khoá có trong tiêu đề." : "Từ khoá chưa có trong tiêu đề.");
+    const coDu = (s: string) => boDau(s).includes(tkK);
+    // Từ khoá dạng câu hỏi "X là gì" (BV-1): tiêu đề phải mang cả câu hỏi; mô tả, đoạn mở đầu, tiêu đề phụ, mật độ chỉ cần
+    // phần lõi "X" — câu trả lời viết "X là …", không ai lặp lại "X là gì" trong thân bài. Mật độ vẫn đo cả cụm (bài nói về X
+    // tự nhiên lặp X rất nhiều — đo lõi sẽ báo "lặp quá dày" oan).
+    const co = (s: string) => boDau(s).includes(tkLoi);
+    them("tu_khoa_tieu_de", "seo", coDu(tieuDe) || coDu(metaTitle) ? "dat" : "canh_bao",
+      coDu(tieuDe) || coDu(metaTitle) ? "Từ khoá có trong tiêu đề." : "Từ khoá chưa có trong tiêu đề.");
     them("tu_khoa_mo_ta", "seo", moTa && co(moTa) ? "dat" : "canh_bao",
       moTa && co(moTa) ? "Từ khoá có trong mô tả SEO." : "Từ khoá chưa có trong mô tả SEO.");
     const dau120 = d.van.split(/\s+/).slice(0, 120).join(" ");
@@ -512,7 +527,7 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
       d.danhSach + d.bang > 0 ? "Có danh sách/bảng (dễ trích)." : "Thêm một danh sách hoặc bảng tóm tắt ý chính.");
   }
   if (tk && d.doanDau) {
-    const ok = boDau(d.doanDau).includes(tkK) && (en ? /\b(?:is|are|refers to|means)\b/i : / là /i).test(d.doanDau);
+    const ok = boDau(d.doanDau).includes(tkLoi) && (en ? /\b(?:is|are|refers to|means)\b/i : / là /i).test(d.doanDau);
     them("dinh_nghia", "geo", ok ? "dat" : "canh_bao",
       ok ? "Đoạn mở đầu định nghĩa rõ chủ đề." : en ? `Mở bài bằng câu định nghĩa: "${tk} is …".` : `Mở bài bằng câu định nghĩa: "${tk} là …".`);
   }
@@ -560,6 +575,10 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
     const nhay = timCum(toanVan, NHAY_CAM);
     if (nhay.length) them("nhay_cam", "noi_dung", "canh_bao",
       `Có cụm nhạy cảm ${nhay.map((c) => `"${c}"`).join(", ")} — đọc lại: chỉ giải thích, không khuyên làm, không doạ.`);
+    const ai = timCum(toanVan, GIONG_AI_VI);
+    if (d.soTu > 0) them("giong_ai", "noi_dung", ai.length >= NGUONG_GIONG_AI_VI ? "canh_bao" : "dat",
+      ai.length >= NGUONG_GIONG_AI_VI ? `Giọng văn mẫu (${ai.length} cụm): ${ai.map((c) => `"${c}"`).join(", ")} — viết lại bằng ý cụ thể, ví dụ thật.`
+        : "Không thấy giọng văn mẫu.");
     const phan = timCum(toanVan, GIONG_PHAN);
     them("giong_phan", "noi_dung", phan.length ? "canh_bao" : "dat",
       phan.length ? `Giọng phán quyết: ${phan.map((c) => `"${c}"`).join(", ")} — viết giọng tham khảo ("thường được mô tả là").`

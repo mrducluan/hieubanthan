@@ -203,7 +203,7 @@ try {
   const taoCu = async (duoi: string, them: Record<string, unknown> = {}, html = HTML_CU) => {
     const b = await payload.create({
       collection: "bai-viet", overrideAccess: true, draft: true, context: { giuSlugGoc: true, boQuaKiemDinh: true, boQuaLamMoi: true },
-      data: { tieu_de: `Bát tự là gì: cách lập tứ trụ và đọc nhật chủ cho người mới ${duoi}`, slug: `${dau}-bat-tu-${duoi}`,
+      data: { tieu_de: `Nhật chủ trong tứ trụ: cách lập lá số và tự soi cho người mới ${duoi}`, slug: `${dau}-bat-tu-${duoi}`,
         generateSlug: false, mang: "bat_tu", the: ["bát tự", "tứ trụ"], nguon_goc: "notfair", anh_bia: biaNf.id,
         publishedAt: "2026-11-08T00:00:00.000Z", ...them,
         noi_dung: { root: { type: "root", direction: "ltr", format: "", indent: 0, version: 1,
@@ -221,6 +221,12 @@ try {
     context: { boQuaKiemDinh: true, boQuaLamMoi: true } });
   const td = await tuDongNotFair(payload, undefined, { hanMs: 600_000, toiDa: 50, thuLai: true });
   assert.equal(td.co_nguon, false, "chưa có nguồn NotFair: không nhập mới nhưng vẫn xử lý nháp đã có");
+  // BV-1: nháp mới tranh ý định của bài trụ / trang công cụ (dù chữ khác) → giữ nháp, ghi nên gộp vào đâu.
+  const yd = await taoCu("w", { tieu_de: "Thần số học là gì? Cẩm nang cho người mới" },
+    `<p>Thần số học là cách đọc một người qua các con số rút từ ngày sinh và họ tên, mỗi số gắn với một nhóm nét tính cách để tự soi.</p>${DAI("yd")}`);
+  const xbYd = await tuXuatBanNeuDat(payload, undefined, yd, {}, 50);
+  assert.equal(xbYd.xuat_ban, false);
+  assert.match(xbYd.ly_do ?? "", /trùng ý định tìm kiếm.*\/blog\/than-so-hoc-la-gi/);
   const r1 = td.moi.find((m) => String(m.id) === String(cu1));
   assert.ok(r1?.xuat_ban, JSON.stringify(r1));
   assert.ok(!td.moi.some((m) => [String(canSua), String(boXb)].includes(String(m.id))), "Cần sửa / từng Bỏ xuất bản: không đụng");
