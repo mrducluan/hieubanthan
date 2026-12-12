@@ -60,6 +60,7 @@ export const CHU_LICH_UI = {
   "the.nhap_ai": m(N, " Phần giải nghĩa đời thường đang chờ chuyên gia thẩm định.", " The plain-language notes are awaiting expert review."),
   "gio.dang": m(G, "Bây giờ đang là giờ {chi} hoàng đạo ({khung}).", "Right now is an auspicious hour: {chi} ({khung})."),
   "gio.da_qua": m(G, "Hôm nay đã qua các giờ hoàng đạo — xem giờ của ngày mai.", "Today's auspicious hours have passed — see tomorrow's."),
+  "gio.theo_may": m(G, "Giờ theo đồng hồ nơi bạn ở ({mg}); các khung giờ trên vòng cũng đọc theo đồng hồ này.", "Times follow the clock where you are ({mg}); the slots on the wheel read on this clock too."),
   "gio.ke": m(G, "Giờ hoàng đạo kế tiếp:", "Next auspicious hour:"),
   "gio.con": m(G, " — còn {con}.", " — in {con}."),
   "gio.gio_phut": m(G, "{h} giờ {m} phút", "{h} h {m} min"),

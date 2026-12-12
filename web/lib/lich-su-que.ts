@@ -23,6 +23,10 @@ export interface QueDaLuu {
   /** EN-ALL GĐ 6: tên quẻ HIỂN THỊ lúc gieo ở bản Anh (`ten_hien.que_ten`); `ten_que` vẫn là mã (bản Việt hiện mã). */
   ten_que_en?: string | null;
   ten_bien_en?: string | null;
+  /** KM-TZ: giờ treo tường engine đã dùng để đọc quẻ (Lục Hào / Mai Hoa) + độ lệch UTC lúc ấy — "Xem lại" gửi lại đúng
+   *  giờ này. Bản ghi cũ không có → đọc lại theo giờ Việt Nam như trước. */
+  gio_doc?: string | null;
+  utc_doc?: number | null;
 }
 
 function doc(): QueDaLuu[] {

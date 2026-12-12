@@ -2,6 +2,7 @@
 // KC-4 GĐ1 — Web Push phía TRÌNH DUYỆT: đăng ký service worker (public/sw.js) + subscription CHỈ khi người dùng bấm
 // "Bật nhắc", ghi thiết bị vào tài khoản qua dang_ky_push() (migration 0019, RLS chủ sở hữu). Không tự hỏi quyền khi
 // mở trang. iPhone/iPad: chỉ chạy khi site đã "Thêm vào màn hình chính" (Safari 16.4+).
+import { utcMay } from "@/lib/mui-gio-may";
 import { supabase } from "@/lib/supabase/trinh-duyet";
 import { luuNhacTaiKhoan } from "@/lib/tai-khoan-nhac";
 import { dsNhacTrenMay } from "@/lib/nhac-viec";
@@ -69,16 +70,24 @@ function cungKhoa(sub: PushSubscription, khoa: Uint8Array): boolean {
 type NgonNguThietBi = "vi" | "en";
 const ngonNguTrang = (): NgonNguThietBi => (LA_MA_EN.test(maNgonNguTrang()) ? "en" : "vi");
 
-/** `nn` = ngôn ngữ ghi kèm thiết bị (0044); null = không gửi (bản 3 tham số — DB ghi "vi"). DB chưa chạy 0044 chỉ có hàm 3
- *  tham số → PostgREST không tìm thấy bản 4 tham số (PGRST202) → gọi lại như cũ, bật nhắc không hỏng vì thiếu migration. */
-async function ghiThietBi(sub: PushSubscription, nn: NgonNguThietBi | null): Promise<void> {
+/** `nn` = ngôn ngữ ghi kèm thiết bị (0044); null = không gửi (bản 3 tham số — DB ghi "vi"). KM-TZ (0045): kèm độ lệch múi giờ
+ *  của máy (`utcMay`, chỉ một con số) để cron đọc giờ thuận Kỳ Môn theo đồng hồ nơi người dùng ở. DB chưa chạy 0045 / 0044
+ *  → PostgREST không tìm thấy bản nhiều tham số (PGRST202) → gọi lại bản ít tham số hơn, bật nhắc không hỏng vì thiếu migration. */
+async function ghiThietBi(sub: PushSubscription, nn: NgonNguThietBi | null, utc: number | null = utcMay()): Promise<void> {
   const j = sub.toJSON();
   const sb = await supabase();
   if (!sb || !j.endpoint || !j.keys?.p256dh || !j.keys.auth) throw new Error("Tài khoản chưa được bật trên hệ thống.");
   const ba = { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth };
-  let { error } = nn ? await sb.rpc("dang_ky_push", { ...ba, p_ngon_ngu: nn }) : await sb.rpc("dang_ky_push", ba);
-  if (error && nn && (error.code === "PGRST202" || /could not find the function/i.test(error.message ?? ""))) {
-    ({ error } = await sb.rpc("dang_ky_push", ba));
+  const thieuHam = (e: { code?: string; message?: string } | null) => !!e && (e.code === "PGRST202" || /could not find the function/i.test(e.message ?? ""));
+  const luot = [
+    ...(utc !== null ? [{ ...ba, p_ngon_ngu: nn ?? "vi", p_utc: utc }] : []),
+    ...(nn ? [{ ...ba, p_ngon_ngu: nn }] : []),
+    ba,
+  ];
+  let error: { code?: string; message?: string } | null = null;
+  for (const than of luot) {
+    ({ error } = await sb.rpc("dang_ky_push", than));
+    if (!thieuHam(error)) break;
   }
   if (error) throw new Error("Chưa lưu được thiết bị (máy chủ có thể chưa bật nhắc qua thông báo).");
 }
@@ -124,8 +133,20 @@ export async function dongBoThietBi(userId: string, doiMoi = false): Promise<boo
   if (khoa && !cungKhoa(sub, tuB64u(khoa))) { await tatPush(); return false; }
   const sb = await supabase();
   if (!sb) return false;
-  const { data } = await sb.from("push_dang_ky").select("id").eq("endpoint", sub.endpoint).maybeSingle();   // RLS: chỉ hàng của mình
-  if (data) { datCo(userId); return true; }   // EN-1C: đang đăng ký → KHÔNG ghi lại, không đổi ngôn ngữ theo trang đang mở
+  // KM-TZ (0045): đọc kèm múi giờ + ngôn ngữ đã ghi; chưa chạy 0045 (không có cột) → đọc như cũ.
+  let hang = await sb.from("push_dang_ky").select("id,utc,ngon_ngu").eq("endpoint", sub.endpoint).maybeSingle();   // RLS: chỉ hàng của mình
+  const co0045 = !hang.error;
+  if (hang.error) hang = await sb.from("push_dang_ky").select("id").eq("endpoint", sub.endpoint).maybeSingle();
+  const data = hang.data as { id: string; utc?: number | string | null; ngon_ngu?: string | null } | null;
+  if (data) {
+    // EN-1C: đang đăng ký → KHÔNG đổi ngôn ngữ theo trang đang mở. KM-TZ: người dùng đi sang múi giờ khác (độ lệch của máy
+    // khác số đã ghi) → ghi lại đúng thiết bị này với múi giờ mới, giữ ngôn ngữ đã ghi.
+    const u = utcMay();
+    if (co0045 && u !== null && (data.utc === null || data.utc === undefined || Number(data.utc) !== u)) {
+      await ghiThietBi(sub, data.ngon_ngu === "en" ? "en" : "vi", u).catch(() => null);
+    }
+    datCo(userId); return true;
+  }
   if (!doiMoi && !pushDangBatTrenMay(userId)) return false;
   // EN-1C: ghi lại vì trình duyệt tự đổi subscription (không phải người dùng bấm) → giữ ngôn ngữ đã chọn = của thiết bị
   // đăng ký gần nhất trong tài khoản (RLS: chỉ hàng của mình). Không còn hàng nào → theo trang đang mở; chưa chạy 0044

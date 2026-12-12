@@ -7,5 +7,6 @@
  "ky_mon.can_cu_kem": " (with {can})",
  "ky_mon.can_cu_ten_khac": "Some books call this deity {ten} in Yin-cycle charts.",
  "ky_mon.gio_cham_ten": "a slow hour",
- "ky_mon.phep_tri_nhuan": "The intercalary (zhi run) method follows the old books; it has no outside cross-check yet."
+ "ky_mon.phep_tri_nhuan": "The intercalary (zhi run) method follows the old books; it has no outside cross-check yet.",
+ "ky_mon.can_kinh_do": "Reading by true solar time needs the longitude of where you are."
 }

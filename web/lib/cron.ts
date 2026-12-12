@@ -8,6 +8,7 @@ import { goiEngineDaKiem } from "@/lib/proxy";
 import { ghepThongBao, guiPushChiTiet, laThuHai, homNayVn, khoaVapid, type DangKyPush, type GioThuanKyMon, type GoiSangNay, type KetQuaGui, type NguoiNhan, type NgonNguPush, type NhaTiet, type ThangHaiLaSo, type TuanCuaToiPush } from "@/lib/web-push";
 import { duongTheo } from "@/lib/duong-en";
 import { laSoTuHangHoSo, type HangLaSo } from "@/lib/push-thang";
+import { UTC_VN } from "@/lib/mui-gio-may";
 
 export function dungKhoaCron(req: Request): boolean {
   const bi = process.env.CRON_SECRET;
@@ -17,7 +18,7 @@ export function dungKhoaCron(req: Request): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-type Hang = NguoiNhan & { user_id: string; thiet_bi: (DangKyPush & { id: string })[]; ngon_ngu?: NgonNguPush };
+type Hang = NguoiNhan & { user_id: string; thiet_bi: (DangKyPush & { id: string })[]; ngon_ngu?: NgonNguPush; utc?: number };
 
 // ---- EN-1C (0044): thông báo theo ngôn ngữ. Mỗi người một ngôn ngữ = `ngon_ngu` của thiết bị đăng ký MỚI NHẤT của họ.
 const NGON_NGU_PUSH: NgonNguPush[] = ["vi", "en"];
@@ -26,20 +27,25 @@ const nnCua = (h: Hang): NgonNguPush => (h.ngon_ngu === "en" ? "en" : "vi");
 const dauNn = (nn: NgonNguPush): Record<string, string> => (nn === "en" ? { "x-ngon-ngu": "en" } : {});
 const duongEn = (d: string) => duongTheo("en", d);   // chỉ ra "/en/…" khi trang đã mở bản Anh (lib/duong-en.json)
 
-/** Gắn `ngon_ngu` cho từng người trong hàng đợi (service role, theo lô ≤ 200 người — ≤ 5 thiết bị / người nên ≤ 1.000 dòng
- *  một lô). Chưa chạy 0044 (không có cột) / lỗi đọc → mọi người "vi", không lỗi. Trả số người nhóm "en". */
+/** Gắn `ngon_ngu` (0044) và `utc` (KM-TZ, 0045) cho từng người trong hàng đợi = của thiết bị đăng ký MỚI NHẤT (service role,
+ *  theo lô ≤ 200 người — ≤ 5 thiết bị / người nên ≤ 1.000 dòng một lô). Chưa chạy 0045 → đọc lại không có cột utc (mọi người
+ *  giờ Việt Nam); chưa chạy 0044 / lỗi đọc → mọi người "vi", không lỗi. Trả số người nhóm "en". */
 async function ganNgonNgu(dv: SupabaseClient, hang: Hang[]): Promise<number> {
-  const nn = new Map<string, NgonNguPush>();
+  const nn = new Map<string, { nn: NgonNguPush; utc: number }>();
+  let cot = "user_id,ngon_ngu,utc,tao_luc";
   for (let i = 0; i < hang.length; i += 200) {
-    const { data, error } = await dv.from("push_dang_ky").select("user_id,ngon_ngu,tao_luc")
-      .in("user_id", hang.slice(i, i + 200).map((h) => h.user_id)).order("tao_luc", { ascending: false });
-    if (error) return 0;                                        // 0044 chưa chạy → không ai được gắn → cả lượt "vi"
-    for (const r of (data ?? []) as { user_id: string; ngon_ngu: string | null }[]) {
-      if (!nn.has(r.user_id)) nn.set(r.user_id, r.ngon_ngu === "en" ? "en" : "vi");   // dòng đầu của mỗi người = thiết bị mới nhất
+    const ids = hang.slice(i, i + 200).map((h) => h.user_id);
+    let r = await dv.from("push_dang_ky").select(cot).in("user_id", ids).order("tao_luc", { ascending: false });
+    if (r.error && cot.includes(",utc")) { cot = "user_id,ngon_ngu,tao_luc"; r = await dv.from("push_dang_ky").select(cot).in("user_id", ids).order("tao_luc", { ascending: false }); }
+    if (r.error) return 0;                                      // 0044 chưa chạy → không ai được gắn → cả lượt "vi"
+    for (const x of (r.data ?? []) as unknown as { user_id: string; ngon_ngu: string | null; utc?: number | string | null }[]) {
+      if (nn.has(x.user_id)) continue;                          // dòng đầu của mỗi người = thiết bị mới nhất
+      const u = x.utc === null || x.utc === undefined ? UTC_VN : Number(x.utc);
+      nn.set(x.user_id, { nn: x.ngon_ngu === "en" ? "en" : "vi", utc: Number.isFinite(u) && u >= -12 && u <= 14 ? u : UTC_VN });
     }
   }
   let en = 0;
-  for (const h of hang) { h.ngon_ngu = nn.get(h.user_id) ?? "vi"; if (h.ngon_ngu === "en") en += 1; }
+  for (const h of hang) { const g = nn.get(h.user_id); h.ngon_ngu = g?.nn ?? "vi"; h.utc = g?.utc ?? UTC_VN; if (h.ngon_ngu === "en") en += 1; }
   return en;
 }
 
@@ -88,10 +94,12 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
   // PUSH-3 Ý4: có người nhận mốc TỰ ĐÁNH DẤU hôm nay → MỘT lời gọi engine lấy giờ thuận Kỳ Môn của ngày (chỉ gửi ngày,
   // bàn Kỳ Môn là của thời điểm — cùng cho mọi người). Engine lỗi / cũ → thông báo như trước.
   // EN-1C: Kỳ Môn chưa có bản Anh (engine trả dòng tiếng Việt cả khi `x-ngon-ngu: en`) → chỉ nhóm "vi" hỏi và nối dòng này.
-  let kyMon: GioThuanKyMon | null = null;
-  if (nhom.vi.some((h) => h.nhac?.length)) {
-    const r = await goiEngineDaKiem({ ngay_xem: ngay }, "/v1/push/ky-mon");
-    if (r.ok) kyMon = ((r.body as { gio_thuan?: GioThuanKyMon | null }).gio_thuan) ?? null;
+  // KM-TZ (0045): giờ thuận đọc theo ĐỒNG HỒ của từng thiết bị → một lời gọi engine cho MỖI độ lệch múi giờ có người nhận
+  // (thường chỉ vài giá trị); giờ Việt Nam gọi y như trước (không kèm utc).
+  const kyMon = new Map<number, GioThuanKyMon | null>();
+  for (const u of new Set(nhom.vi.filter((h) => h.nhac?.length).map((h) => h.utc ?? UTC_VN))) {
+    const r = await goiEngineDaKiem(u === UTC_VN ? { ngay_xem: ngay } : { ngay_xem: ngay, utc: u }, "/v1/push/ky-mon");
+    kyMon.set(u, r.ok ? ((r.body as { gio_thuan?: GioThuanKyMon | null }).gio_thuan) ?? null : null);
   }
   const dem: Record<KetQuaGui | "loi_ghi" | "khong_co_gi", number> = { ok: 0, het_han: 0, loi: 0, loi_ghi: 0, khong_co_gi: 0 };
   // PUSH-2: mã lỗi theo nhóm máy chủ push ("apple:403": 12) — 403 hàng loạt = khoá VAPID / subject sai, nhìn log là biết.
@@ -101,7 +109,7 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
   for (let i = 0; i < hang.length; i += 10) {
     await Promise.all(hang.slice(i, i + 10).flatMap((h) => {
       const nn = nnCua(h);
-      const goi = ghepThongBao(h, sn[nn], ngay, nn === "vi" ? kyMon : null, nn, duongEn);
+      const goi = ghepThongBao(h, sn[nn], ngay, nn === "vi" ? kyMon.get(h.utc ?? UTC_VN) ?? null : null, nn, duongEn);
       if (!goi) { dem.khong_co_gi += 1; return []; }
       return (h.thiet_bi ?? []).map(async (tb) => {
         const r = await guiPushChiTiet(tb, goi, k);
@@ -114,7 +122,7 @@ export async function guiNhacNgay(dv: SupabaseClient): Promise<Record<string, un
     }));
   }
   if (Object.keys(ma_loi).length) console.log("[cron hang-ngay] push ma_loi", JSON.stringify(ma_loi));
-  return { ngay, nguoi: hang.length, en: soEn, sang_nay: Boolean(sn.vi || sn.en), nha_tiet: soNha, ky_mon: Boolean(kyMon), thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem, ma_loi };
+  return { ngay, nguoi: hang.length, en: soEn, sang_nay: Boolean(sn.vi || sn.en), nha_tiet: soNha, ky_mon: [...kyMon.values()].some(Boolean), thang_hai_la_so: soThang, tuan_cua_toi: soTuan, ...dem, ma_loi };
 }
 
 const COT_LA_SO_0033 = "user_id,ngay_sinh,gio_sinh,gioi_tinh,vung,noi_sinh,gio_mua_he,do_tin_gio,utc_noi_sinh";

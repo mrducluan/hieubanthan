@@ -43,3 +43,15 @@ def test_route_push_ky_mon():
     b = r.json()
     assert b["ngay_xem"] == "2026-12-03" and (b["gio_thuan"] is None or b["gio_thuan"]["loi"])
     assert c.post("/v1/push/ky-mon", json={"ngay_xem": "2026-12-03", "ten": "x"}).status_code == 422
+
+
+def test_route_push_ky_mon_theo_mui_gio():
+    """KM-TZ: `utc` của thiết bị → giờ thuận đọc theo đồng hồ múi ấy (giống /v1/ky-mon/ngay cùng utc); thiếu → giờ VN như cũ."""
+    from app.luangiai import ky_mon as km
+    import datetime as dt
+    c = TestClient(app)
+    mac = c.post("/v1/push/ky-mon", json={"ngay_xem": "2026-12-03"}).json()["gio_thuan"]
+    assert mac == km.gio_thuan_ngan(km.doc_ngay(dt.date(2026, 12, 3)))
+    u5 = c.post("/v1/push/ky-mon", json={"ngay_xem": "2026-12-03", "utc": 5}).json()["gio_thuan"]
+    assert u5 == km.gio_thuan_ngan(km.doc_ngay(dt.date(2026, 12, 3), utc=5))
+    assert c.post("/v1/push/ky-mon", json={"ngay_xem": "2026-12-03", "utc": 5.1}).status_code == 422

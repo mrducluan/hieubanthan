@@ -51,7 +51,8 @@ reset role;
 do $$ begin
     if (select ngon_ngu from push_dang_ky where endpoint = 'https://fcm.googleapis.com/fcm/send/en1c') <> 'vi'
     then raise exception '0044: authenticated tự UPDATE được ngon_ngu (phải chỉ qua dang_ky_push)'; end if;
-    if has_function_privilege('anon', 'public.dang_ky_push(text, text, text, text)', 'execute')
+    -- Xét mọi bản dang_ky_push (0045 thêm tham số múi giờ, bỏ bản 4 tham số).
+    if exists (select 1 from pg_proc p where p.proname = 'dang_ky_push' and has_function_privilege('anon', p.oid, 'execute'))
     then raise exception '0044: anon gọi được dang_ky_push'; end if;
     if exists (select 1 from pg_proc where proname = 'dang_ky_push' and pronargs = 3)
     then raise exception '0044: còn bản dang_ky_push 3 tham số (lời gọi sẽ mơ hồ)'; end if;

@@ -26,6 +26,8 @@ type Chu = {
   tn_tieu_de: (nhan: string) => string; tn_mo_ta: (mg: string) => string;
   // KM-TZ — múi giờ của máy người xem
   bang: (gio: string) => string; bang_ghi: (luc: string, mg: string) => string; cot: string[];
+  gio_lap: string; gio_lap_dong_ho: string; gio_lap_mat_troi: string; mt_dang: string; mt_loi: string; mt_ghi: string;
+  mt_dong: (gio: string, phut: number, khung: string) => string; mt_khung_dh: (khung: string) => string;
   mg_may: (nhan: string) => string; mg_vn: string; mg_nut_vn: string; mg_nut_may: (nhan: string) => string; mg_vn_ten: string; tn_viec_aria: string; tn_dang: string; tn_loi: string; thu_lai: string; tn_la_ban: string;
   viec: Record<ViecKM, string>;
 };
@@ -70,6 +72,11 @@ const VI: Chu = {
   bang: (gio) => `Tám hướng của giờ ${gio} hôm nay`,
   bang_ghi: (luc, mg) => `Theo giờ lúc mở trang (${luc}, ${mg}). Chọn giờ khác ở la bàn phía trên để xem bàn của giờ ấy.`,
   cot: ["Hướng", "Cửa", "Mức", "Sao", "Thần"],
+  gio_lap: "Giờ dùng để lập bàn", gio_lap_dong_ho: "Giờ đồng hồ (phổ biến ngày nay)", gio_lap_mat_troi: "Giờ mặt trời thực nơi bạn đứng (cách sách xưa)",
+  mt_dang: "Đang lấy vị trí để tính giờ mặt trời…", mt_loi: "Chưa lấy được vị trí, trang vẫn lập theo giờ đồng hồ.",
+  mt_ghi: "Giờ mặt trời cần kinh độ nơi bạn đứng: máy xin vị trí, làm tròn tới 0,1° ngay trên máy, không lưu, không gửi đi đâu ngoài phép tính này.",
+  mt_dong: (g, p, k) => `Theo giờ mặt trời nơi bạn: bây giờ là ${g} (${p >= 0 ? "sớm" : "muộn"} hơn đồng hồ ${Math.abs(Math.round(p))} phút). Khung giờ trên trang là giờ mặt trời; khung đang xem theo đồng hồ là ${k}.`,
+  mt_khung_dh: (k) => `đồng hồ ${k}`,
   mg_may: (n) => `Bàn đang lập theo giờ nơi bạn ở (${n}), máy tự nhận.`, mg_vn: "Bàn đang lập theo giờ Việt Nam (UTC+7).",
   mg_nut_vn: "Xem theo giờ Việt Nam", mg_nut_may: (n) => `Xem theo giờ của tôi (${n})`, mg_vn_ten: "giờ Việt Nam",
   tn_viec_aria: "Việc định làm", tn_dang: "Đang tính giờ cho việc này…", tn_loi: "Chưa tính được giờ cho việc này.", thu_lai: "Thử lại",
@@ -121,6 +128,11 @@ const EN: Chu = {
   bang: (gio) => `The eight directions for the ${gio} hour today`,
   bang_ghi: (luc, mg) => `Based on the time the page opened (${luc}, ${mg}). Pick another hour on the compass above to see its chart.`,
   cot: ["Direction", "Gate", "Level", "Star", "Deity"],
+  gio_lap: "Time used to set the chart", gio_lap_dong_ho: "Clock time (common today)", gio_lap_mat_troi: "True solar time where you are (as in the old books)",
+  mt_dang: "Getting your location to work out solar time…", mt_loi: "Couldn't get your location; the chart stays on clock time.",
+  mt_ghi: "Solar time needs your longitude: your device asks for your location, rounds it to 0.1° on the device, and it is not stored or sent anywhere beyond this calculation.",
+  mt_dong: (g, p, k) => `By solar time where you are it is now ${g} (${Math.abs(Math.round(p))} min ${p >= 0 ? "ahead of" : "behind"} your clock). Slots on this page are in solar time; the slot you are viewing is ${k} on your clock.`,
+  mt_khung_dh: (k) => `clock ${k}`,
   mg_may: (n) => `The chart is set to your local time (${n}), detected from your device.`, mg_vn: "The chart is set to Vietnam time (UTC+7).",
   mg_nut_vn: "Use Vietnam time", mg_nut_may: (n) => `Use my time (${n})`, mg_vn_ten: "Vietnam time",
   tn_viec_aria: "What you plan to do", tn_dang: "Working out the hours for this…", tn_loi: "Couldn't work out the hours for this.", thu_lai: "Try again",

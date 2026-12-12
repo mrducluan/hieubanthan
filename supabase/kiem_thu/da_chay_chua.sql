@@ -66,6 +66,9 @@ select * from (values
   ('0043 số dư Sao xét hạn theo ngày giờ Việt Nam', exists (select 1 from pg_proc where proname = 'sao_ngay_vn')),
   ('0044 ngôn ngữ Web Push (push_dang_ky.ngon_ngu)', exists (select 1 from information_schema.columns
                                            where table_schema = 'public' and table_name = 'push_dang_ky'
-                                             and column_name = 'ngon_ngu'))
+                                             and column_name = 'ngon_ngu')),
+  ('0045 múi giờ Web Push (push_dang_ky.utc)', exists (select 1 from information_schema.columns
+                                           where table_schema = 'public' and table_name = 'push_dang_ky'
+                                             and column_name = 'utc'))
 ) as t(migration, da_chay)
 order by 1;

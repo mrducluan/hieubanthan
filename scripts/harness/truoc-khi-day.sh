@@ -12,13 +12,14 @@ BASE="${BASE:-origin/main}"
 git fetch -q origin main 2>/dev/null || true
 DOI="$(git diff --name-only "$BASE"...HEAD; git diff --name-only; git ls-files --others --exclude-standard)"
 co() { grep -qE "$1" <<<"$DOI"; }
-PY="engine/.venv/bin/python"; [ -x "$PY" ] || PY="python3"
+PY="engine/.venv/bin/python"; [ -x "$PY" ] || PY="$(command -v python3)"
+PYE="$PY"; [ "${PY:0:1}" = / ] || PYE="../$PY"   # đường python khi đã cd engine (python3 hệ thống là đường tuyệt đối)
 DO=0; SAI=()
 chay() { local ten="$1"; shift; echo "▶ $ten"; if "$@"; then echo "  ✓ $ten"; else echo "  ✗ $ten"; SAI+=("$ten"); fi; DO=$((DO+1)); }
 
 if co '^engine/'; then
-  chay "engine: kiem_pr_kb --diff" bash -c "cd engine && PYTHONPATH=. ../$PY scripts/kiem_pr_kb.py --diff $BASE"
-  chay "engine: test harness" bash -c "cd engine && ../$PY -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_harness_dong_ho.py tests/test_kiem_pr_kb.py"
+  chay "engine: kiem_pr_kb --diff" bash -c "cd engine && PYTHONPATH=. $PYE scripts/kiem_pr_kb.py --diff $BASE"
+  chay "engine: test harness" bash -c "cd engine && $PYE -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_harness_dong_ho.py tests/test_kiem_pr_kb.py"
 fi
 if co '^(supabase/|web/lib/migration-qt\.ts|docs/VIEC-CUA-ANH\.md)'; then
   chay "supabase: sổ đăng ký migration" python3 supabase/kiem_thu/kiem_dang_ky.py

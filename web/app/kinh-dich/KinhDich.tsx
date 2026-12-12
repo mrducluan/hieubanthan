@@ -23,6 +23,7 @@ import { ghiNhanDung } from "@/lib/kiem-chung-sau";
 import { NutChiaSeQue } from "@/components/kinh-dich/NutChiaSeQue";
 import { type GiaTriHao, giaTriTuQue, laGiaTriHao } from "@/lib/dong-xu";
 import { luuQue, nhanLuc, type QueDaLuu } from "@/lib/lich-su-que";
+import { gioKhongMui, muiGioMay, nhanGioDoc, utcMay, UTC_VN } from "@/lib/mui-gio-may";
 import { ChanQr } from "@/components/khung/ChanQr";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { kemNgonNgu } from "@/lib/sao-client";
@@ -175,6 +176,11 @@ export function KinhDich() {
     const ma = laXemLai ? (laXemLai.chu_de?.ma ?? null) : (chuDeChon.current ?? tuNhanMa); chuDeChon.current = null; setTuNhan(null);
     const giu: { d: Res | null } = { d: null };   // phản hồi thô (hoiMang chỉ trả bản chuẩn hoá)
     const lucGieo = new Date();
+    // KM-TZ: Lục Hào / Mai Hoa đọc theo giờ treo tường NƠI GIEO (ngày can chi, giờ chi). Máy ở múi giờ khác Việt Nam → gửi giờ
+    // của máy (trước luôn đọc theo giờ VN: gieo 22h ở Almaty thành 0h hôm sau, giờ Tý). Máy ở Việt Nam: không gửi, như cũ.
+    // "Xem lại": gửi đúng giờ engine đã dùng lúc gieo; bản ghi cũ không có → giờ VN như trước.
+    const utcGieo = laXemLai ? (laXemLai.utc_doc ?? UTC_VN) : (utcMay() ?? UTC_VN);
+    const thoiDiemGui = laXemLai ? (laXemLai.gio_doc ?? gioVietNam(laXemLai.luc)) : (utcGieo !== UTC_VN ? gioKhongMui(lucGieo) : null);
     setDang(true);
     let kq;
     try {
@@ -183,7 +189,7 @@ export function KinhDich() {
         { cau_hoi: cau, che_do: laXemLai ? laXemLai.che_do : cheDo, cach_ra_que: cachGui, ...(cachGui === "gieo_tay" ? { gia_tri_hao: vals } : {}),
           ...(cachGui === "mai_hoa" && lichMH === "trung" ? { lich: lichMH } : {}),
           ...(cachGui === "mai_hoa_so" ? { so_mai_hoa: so } : {}), ...(cachGui === "mai_hoa_phuong" ? { phuong_mai_hoa: phuongMH } : {}),
-          ...(ma ? { chu_de: ma } : {}), ...(laXemLai && gioVietNam(laXemLai.luc) ? { thoi_diem: gioVietNam(laXemLai.luc) } : {}),
+          ...(ma ? { chu_de: ma } : {}), ...(thoiDiemGui ? { thoi_diem: thoiDiemGui } : {}),
           dien_dat: true },
         (d) => { giu.d = d; if (d.doc_que?.y_dinh_chung) setMaYDinh(d.doc_que.y_dinh_chung); return null; },
         ["khong_gieo_lai"],
@@ -221,7 +227,8 @@ export function KinhDich() {
       if (giaTri) {
         const tq = en ? tenTheo(d.ten_hien ?? null, true) : null;
         luuQue({ cau, gia_tri_hao: giaTri, cach: cachGui, che_do: cheDo, chu_de: d.chu_de ?? null, ten_que: que.quai_ban.ten, ten_bien: que.quai_bien?.ten ?? null,
-          ...(tq ? { ten_que_en: tq("que_ten", que.quai_ban.ten), ten_bien_en: que.quai_bien ? tq("que_ten", que.quai_bien.ten) : null } : {}) });
+          ...(tq ? { ten_que_en: tq("que_ten", que.quai_ban.ten), ten_bien_en: que.quai_bien ? tq("que_ten", que.quai_bien.ten) : null } : {}),
+          ...(d.thoi_diem_gieo?.thoi_diem ? { gio_doc: d.thoi_diem_gieo.thoi_diem.slice(0, 19), utc_doc: utcGieo } : {}) });
         setLamMoiLS((n) => n + 1);
         // KD-2d (P9): nhớ MÃ hộp lời đọc trên máy → ≥ 30 ngày sau Hôm nay / trang này hỏi "việc đó ra sao?" (phiếu chỉ mã, không câu hỏi).
         const hopTheoDoi = dq?.hop.find((h) => h.ma_mau && (h.loai === "loi_khuyen" || h.loai === "luu_y")) ?? dq?.hop.find((h) => h.ma_mau);
@@ -236,9 +243,10 @@ export function KinhDich() {
     const tn = tenTheo(d.ten_hien ?? null, en);
     const thoiDiemMH = thoiDiem(mh?.thoi_diem);
     const tdg = d.thoi_diem_gieo ?? null;
+    const mgGieo = nhanGioDoc(utcGieo, en, utcGieo === UTC_VN ? null : muiGioMay());
     const idDq = `dq-${Date.now()}`;
     const hao = kq.trucQuan?.some((k) => k.kieu === "hao") ? kq.trucQuan.filter((k) => k.kieu === "hao") : undefined;
-    const lucVN = tdg ? c("mh.luc_vn", { t: thoiDiem(tdg.thoi_diem) ?? "", can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay) }) : "";
+    const lucVN = tdg ? c("mh.luc_vn", { mg: mgGieo, t: thoiDiem(tdg.thoi_diem) ?? "", can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay) }) : "";
     const phu = (
       <TenHienProvider ten={[d.ten_hien]}>
       <KetQuaQue giaTri={giaTri} nghiThuc={nghiThuc} cach={cachGui} van={van} thuatNgu={kq.thuatNgu} canCu={kq.canCu}
@@ -276,7 +284,7 @@ export function KinhDich() {
           {mh?.cach === "phuong_vi" && <p className="mt-1 text-xs text-fg-faint" data-testid="mai-hoa-phuong">{c("mh.theo_phuong", { huong: tn("huong", mh.huong), chi_gio: tn("chi", mh.chi_gio), luc: lucVN })}</p>}
           {!mh?.ngay_am && !laXemLai && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="gio-gieo">
-              {tdg ? c("gio.gieo", { t: thoiDiem(tdg.thoi_diem) ?? "", chi_gio: tn("chi", tdg.chi_gio), can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay),
+              {tdg ? c("gio.gieo", { mg: mgGieo, t: thoiDiem(tdg.thoi_diem) ?? "", chi_gio: tn("chi", tdg.chi_gio), can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay),
                 chi_thang: tn("chi", tdg.chi_thang), tk: tdg.tuan_khong.map((x) => tn("chi", x)).join("/") })
                 : c("gio.may", { t: nhanLuc(lucGieo.toISOString(), en ? "en" : "vi") })}
             </p>

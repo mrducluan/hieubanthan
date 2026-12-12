@@ -89,7 +89,7 @@ export async function NgayTotTrangChu({ className = "" }: { className?: string }
         <div className="order-1 flex justify-center md:order-2">
           <div className="relative">
             <div className="pointer-events-none absolute inset-[12%] rounded-full bg-jade/15 blur-3xl" aria-hidden />
-            <VongGio gio={d.gio} laHomNay hoangDao={d.hoang_dao} tieuDe={d.than.ten} phuDe={en ? "LUCKY HOURS" : "GIỜ TỐT"} tamGioHienTai
+            <VongGio gio={d.gio} laHomNay ngay={d.ngay} hoangDao={d.hoang_dao} tieuDe={d.than.ten} phuDe={en ? "LUCKY HOURS" : "GIỜ TỐT"} tamGioHienTai
               className="relative w-[17rem] sm:w-[20rem] lg:w-[23rem]" />
           </div>
         </div>
