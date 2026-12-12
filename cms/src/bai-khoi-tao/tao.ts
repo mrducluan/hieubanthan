@@ -200,7 +200,18 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
   return da;
 }
 
-const tieuDeH2 = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]!.replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim());
+/** Chữ thuần của một đoạn HTML (chỉ để làm nhãn ảnh): bỏ mọi thứ nằm giữa < và >, không để lại dấu < > nào. */
+function chuThuan(html: string): string {
+  let ra = "";
+  let trongThe = false;
+  for (const c of html) {
+    if (c === "<") trongThe = true;
+    else if (c === ">") trongThe = false;
+    else if (!trongThe) ra += c;
+  }
+  return ra.trim();
+}
+const tieuDeH2 = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => chuThuan(m[1]!));
 const LA_HOI_DAP = /^(câu hỏi thường gặp|questions about|frequently asked|quick answers)/i;
 
 /** BLOG-HOP đợt 2 (chủ dự án 2026-12-12: "image SEO chuẩn như bản VI, đồng bộ tiêu chí") — ba ảnh trong thân bài theo khuôn
