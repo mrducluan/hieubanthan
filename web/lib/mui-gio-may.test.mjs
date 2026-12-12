@@ -40,3 +40,9 @@ test("kho bàn đang hiện báo cho người nghe", () => {
   assert.equal(lan, 1);
   assert.equal(docBanHien(), null);
 });
+
+test("làm tròn kinh độ 0,1° (không giữ vị trí chính xác)", async () => {
+  const { lamTronKinhDo } = await import("./mui-gio-may.ts");
+  assert.equal(lamTronKinhDo(76.94567), 76.9);
+  assert.equal(lamTronKinhDo(-122.419), -122.4);
+});

@@ -116,7 +116,7 @@ test("đường dẫn bản en: chỉ sang /en/… khi trang đã mở trong duo
 test("nơi gọi: cron + gửi thử dùng duongTheo(\"en\", …) thật; Kỳ Môn chỉ hỏi cho nhóm vi; trình duyệt lùi về bản 3 tham số", () => {
   const cron = doc("./cron.ts"), thu = doc("../app/api/push/thu/route.ts"), td = doc("./web-push-trinh-duyet.ts");
   assert.match(cron, /duongTheo\("en", d\)/);
-  assert.match(cron, /nhom\.vi\.some\(\(h\) => h\.nhac\?\.length\)/);
+  assert.match(cron, /nhom\.vi\.filter\(\(h\) => h\.nhac\?\.length\)/);   // KM-TZ: nhóm vi, mỗi múi giờ một lời gọi
   assert.match(thu, /duongTheo\("en", "\/hom-nay"\)/);
   assert.match(td, /p_ngon_ngu: nn/);
   assert.match(td, /PGRST202/);

@@ -4,6 +4,7 @@
 //   - Ma trận Lưới Góc Chiếu, Bản đồ 4 Nguyên tố × 3 Phẩm chất & Phẩm giá cổ điển Ptolemy, Đường thời gian Chu kỳ Đời
 //   - Cầu nối Đông – Tây (đặt cạnh Bát tự & Tử vi, không gộp điểm CD-1)
 //   - Tương tác 2 Bản đồ sao: Vòng đôi Góc chiếu chéo (Synastry) ↔ Bản đồ Điểm giữa (Composite Midpoint), bắt buộc đồng ý.
+import { muiGioMay } from "@/lib/mui-gio-may";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Compass, Globe2, Hourglass, Layers3, Orbit, PieChart, Sparkles, Users } from "lucide-react";
 import Link from "@/components/khung/Lien";
@@ -201,32 +202,40 @@ function BaDiemNoiBat({ kq, en }: { kq: KetQuaBanDo; en: boolean }) {
 export const doVi = (n: number): string => String(n).replace(".", ",");
 
 /** Mốc Mặt Trời quay về đúng độ lúc sinh (Solar Return) — engine trả giờ UTC (và `tiep_theo` của năm tới khi mốc năm xem
- *  đã qua); hiển thị theo GIỜ VIỆT NAM (bản Việt) hoặc giờ UTC (bản Anh), ưu tiên mốc năm tới khi mốc năm nay đã qua. */
+ *  đã qua); ưu tiên mốc năm tới khi mốc năm nay đã qua. KM-TZ: hiển thị theo GIỜ MÁY người xem (`tz` IANA) — bản Việt kèm
+ *  giờ Việt Nam trong ngoặc khi máy ở múi giờ khác; không có `tz` → giờ Việt Nam (bản Việt) / UTC (bản Anh) như trước. */
 export function loiSolarReturn(
   sr: { thoi_diem_utc: string; da_qua?: boolean; tiep_theo?: { thoi_diem_utc: string } | null },
   ngayXem: string,
   en: boolean,
+  tz: string | null = null,
 ): string {
   const t = new Date(sr.thoi_diem_utc);
   if (Number.isNaN(t.getTime())) return "";
-  const fmtEn = (d: Date) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", dateStyle: "long", timeStyle: "short" }).format(d);
-  const fmtVi = (d: Date) => {
-    const gio = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
-    const ngay = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "numeric", month: "numeric", year: "numeric" }).format(d);
+  const vnMay = !tz || tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon";
+  const fmtEn = (d: Date) => {
+    const o = (z: string) => new Intl.DateTimeFormat("en-GB", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
+    return tz ? `${o(tz)} (your local time; ${o("UTC")} UTC)` : `${o("UTC")} UTC`;
+  };
+  const fmtViTz = (d: Date, z: string) => {
+    const gio = new Intl.DateTimeFormat("vi-VN", { timeZone: z, hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+    const ngay = new Intl.DateTimeFormat("vi-VN", { timeZone: z, day: "numeric", month: "numeric", year: "numeric" }).format(d);
     return `${gio} ngày ${ngay}`;
   };
+  const fmtVi = (d: Date) => (vnMay ? `${fmtViTz(d, "Asia/Ho_Chi_Minh")} (giờ Việt Nam)`
+    : `${fmtViTz(d, tz!)} (giờ nơi bạn ở; ${fmtViTz(d, "Asia/Ho_Chi_Minh")} giờ Việt Nam)`);
   const tTiep = sr.tiep_theo?.thoi_diem_utc ? new Date(sr.tiep_theo.thoi_diem_utc) : null;
   if (tTiep && !Number.isNaN(tTiep.getTime())) {
     if (en) {
-      return `Next Solar Return (the Sun back at its birth degree): ${fmtEn(tTiep)} UTC — starts your next solar year (current solar year started ${fmtEn(t)} UTC).`;
+      return `Next Solar Return (the Sun back at its birth degree): ${fmtEn(tTiep)} — starts your next solar year (current solar year started ${fmtEn(t)}).`;
     }
-    return `Mặt Trời quay về đúng độ lúc bạn sinh lần tới: ${fmtVi(tTiep)} (giờ Việt Nam) — mở đầu vòng tuổi mới (vòng hiện tại đã bắt đầu từ ${fmtVi(t)}).`;
+    return `Mặt Trời quay về đúng độ lúc bạn sinh lần tới: ${fmtVi(tTiep)} — mở đầu vòng tuổi mới (vòng hiện tại đã bắt đầu từ ${fmtVi(t)}).`;
   }
   const qua = sr.da_qua ?? t.getTime() < new Date(`${ngayXem}T12:00:00Z`).getTime();
   if (en) {
-    return `Solar Return (the Sun back at its birth degree): ${fmtEn(t)} UTC — ${qua ? "your current solar year started then" : "your new solar year starts then"}.`;
+    return `Solar Return (the Sun back at its birth degree): ${fmtEn(t)} — ${qua ? "your current solar year started then" : "your new solar year starts then"}.`;
   }
-  return `Mặt Trời quay về đúng độ lúc bạn sinh: ${fmtVi(t)} (giờ Việt Nam) — ${qua ? "vòng tuổi mới của bạn đã bắt đầu từ lúc ấy" : "vòng tuổi mới bắt đầu từ lúc ấy"}.`;
+  return `Mặt Trời quay về đúng độ lúc bạn sinh: ${fmtVi(t)} — ${qua ? "vòng tuổi mới của bạn đã bắt đầu từ lúc ấy" : "vòng tuổi mới bắt đầu từ lúc ấy"}.`;
 }
 
 export function KhungChiemTinh() {
@@ -898,7 +907,7 @@ export function KhungChiemTinh() {
                     </div>
                   )}
                   <p className="pt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-solar-return">
-                    {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en)}
+                    {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en, muiGioMay())}
                   </p>
                 </div>
                 <div className="space-y-2 rounded-xl border border-jade/35 bg-jade/[0.05] p-4 text-sm">

@@ -102,12 +102,14 @@ def api_push_tuan(inp: TuanPushInput) -> dict:
 
 # ---------------------------------------------------------------- PUSH-3 Ý4: giờ thuận Kỳ Môn cho ngày có mốc đã đánh dấu
 class KyMonPushInput(BaseModel):
-    """Chỉ NGÀY (giờ Việt Nam) — bàn Kỳ Môn là của thời điểm, không cần dữ liệu người dùng."""
+    """Chỉ NGÀY + độ lệch múi giờ của thiết bị (KM-TZ, mặc định giờ Việt Nam) — bàn Kỳ Môn là của thời điểm, không cần dữ
+    liệu người dùng. Khung giờ trả về đọc theo đồng hồ của múi giờ ấy."""
     model_config = ConfigDict(extra="forbid")
     ngay_xem: dt.date
+    utc: float = Field(default=7, ge=-12, le=14, multiple_of=0.25)
 
 
 @router.post("/ky-mon")
 def api_push_ky_mon(inp: KyMonPushInput) -> dict:
     return {"engine_version": ENGINE_VERSION, "ngay_xem": inp.ngay_xem.isoformat(),
-            "gio_thuan": ky_mon.gio_thuan_ngan(ky_mon.doc_ngay(inp.ngay_xem))}
+            "gio_thuan": ky_mon.gio_thuan_ngan(ky_mon.doc_ngay(inp.ngay_xem, utc=inp.utc))}

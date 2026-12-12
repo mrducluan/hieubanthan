@@ -44,6 +44,23 @@ export function noiTuMuiGio(iana: string | null | undefined): string | null {
   return cuoi.replace(/_/g, " ") || null;
 }
 
+/** Giờ đồng hồ của MÁY, không múi: "YYYY-MM-DDTHH:MM:SS" — engine đọc `thoi_diem` là giờ treo tường của nơi gieo / xem. */
+export function gioKhongMui(d: Date = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+/** Nhãn múi giờ cho người đọc: Việt Nam → "giờ Việt Nam"; khác → "giờ nơi bạn ở, UTC+5 · Almaty" (bản Anh tương tự). */
+export function nhanGioDoc(utc: number, en: boolean, iana?: string | null): string {
+  if (utc === UTC_VN) return en ? "Vietnam time" : "giờ Việt Nam";
+  return en ? `your local time, ${nhanMuiGio(utc, iana)}` : `giờ nơi bạn ở, ${nhanMuiGio(utc, iana)}`;
+}
+
+/** Ngày hôm nay theo đồng hồ máy (YYYY-MM-DD). */
+export function homNayMay(d: Date = new Date()): string {
+  return gioKhongMui(d).slice(0, 10);
+}
+
 export function muiGioMay(): string | null {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; }
 }
@@ -59,6 +76,27 @@ export function docCheDo(): CheDoGio {
 }
 export function ghiCheDo(c: CheDoGio) {
   try { if (c === "vn") localStorage.setItem(KHOA_CHE_DO, "vn"); else localStorage.removeItem(KHOA_CHE_DO); } catch { /* chế độ riêng tư */ }
+}
+
+// ---- KM-TZ mục 5: giờ mặt trời (chỉ nhớ LỰA CHỌN chế độ trên máy, không nhớ toạ độ). ----
+const KHOA_GIO_LAP = "hbt.km.gio_lap";
+export function docGioLap(): "dong_ho" | "mat_troi" {
+  try { return localStorage.getItem(KHOA_GIO_LAP) === "mat_troi" ? "mat_troi" : "dong_ho"; } catch { return "dong_ho"; }
+}
+export function ghiGioLap(g: "dong_ho" | "mat_troi") {
+  try { if (g === "mat_troi") localStorage.setItem(KHOA_GIO_LAP, "mat_troi"); else localStorage.removeItem(KHOA_GIO_LAP); } catch { /* chế độ riêng tư */ }
+}
+/** Làm tròn kinh độ tới 0,1° (≈ 11 km, 0,4 phút giờ mặt trời) — đủ cho phép tính, không giữ vị trí chính xác. */
+export const lamTronKinhDo = (kd: number): number => Math.round(kd * 10) / 10;
+/** Kinh độ máy (độ chính xác thấp, cache 1 giờ, chờ ≤ 10 giây), đã làm tròn; từ chối / lỗi → null. Không lưu. */
+export function kinhDoMay(): Promise<number | null> {
+  return new Promise((ok) => {
+    try {
+      if (typeof navigator === "undefined" || !navigator.geolocation) { ok(null); return; }
+      navigator.geolocation.getCurrentPosition((p) => ok(lamTronKinhDo(p.coords.longitude)), () => ok(null),
+        { enableHighAccuracy: false, maximumAge: 3_600_000, timeout: 10_000 });
+    } catch { ok(null); }
+  });
 }
 
 // ---- Kho nhỏ: bàn "bây giờ" đang hiện trên trang Kỳ Môn (BanKyMon ghi; Trả lời nhanh + bảng tám hướng đọc). ----

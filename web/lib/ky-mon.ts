@@ -14,6 +14,7 @@ export const VIEC_KM = ["gap_go", "ky_ket", "di_xa", "giay_to", "hoa_giai", "thu
 export type ViecKM = (typeof VIEC_KM)[number];
 export type PhepKM = "sach_bo" | "tri_nhuan";
 export type GioTyKM = "da_ty" | "sang_ngay";
+export type GioLapKM = "dong_ho" | "mat_troi";
 
 export interface CachKM { ma: string; ten: string; loai: "cat" | "hung"; dieu_kien: string; loi: string; nen: string; ky?: string; sach: string | null; han?: string }
 export interface CuuDonKM {
@@ -41,7 +42,7 @@ export interface ViecDocKM {
   chuyen_nghia?: ChuyenNghiaKM[]; nguyen_tac?: { ten_co: string; nghia: string; sach: { han: string; am: string; y: string } };
 }
 export interface DocGioKM {
-  gio: { chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string };
+  gio: { chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string; khung_dong_ho?: string };
   tom_tat: string; luu_y_gio: string[]; cach_gio: CachKM[]; huong: HuongKM[]; huong_thuan: string[]; cau_ket?: string;
   hiem: { ma: string; ten: string; phuong: string; loi: string }[]; cach_dung: string; ranh_gioi: string; viec?: ViecDocKM;
 }
@@ -49,13 +50,17 @@ export interface BanKM {
   thoi_diem: string;
   ban: { am_duong: "duong" | "am"; cuc: number; nguyen: string; tiet: { ten: string }; tiet_thuc: { ten: string }; phu_dau: string;
     can_chi: { ngay: string; gio: string }; tuan_thu: string; truc_phu: { sao: string; cung: number }; truc_su: { cua: string; cung: number } };
-  doc: DocGioKM; tuy_chon: { utc: number; phep: PhepKM; gio_ty: GioTyKM; phep_ghi_chu: string | null };
+  doc: DocGioKM; tuy_chon: { utc: number; phep: PhepKM; gio_ty: GioTyKM; phep_ghi_chu: string | null; gio?: GioLapKM };
+  /** KM-TZ mục 5: chỉ có khi lập theo giờ mặt trời — phút giờ mặt trời sớm (+) / muộn (−) so với đồng hồ, giờ mặt trời của bàn. */
+  gio_mat_troi?: { kinh_do: number; lech_phut: number; thoi_diem_mat_troi: string };
   /** Bản Anh: tên hiển thị của các mã chữ Việt (hướng, giờ, can, cửa, sao, thần) — lib/ten-hien.ts. */
   ten_hien?: TenHien;
 }
 export interface GioNgayKM {
   luc: string; chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string; huong_thuan: string[]; noi_bat: string[];
   hiem: { ten: string; phuong: string }[]; luu_y: string[]; hop_menh?: string[]; viec?: { phuong: string; cua: string; noi_bat: boolean };
+  /** KM-TZ mục 5: khung theo đồng hồ khi bàn lập theo giờ mặt trời. */
+  khung_dong_ho?: string;
 }
 export interface NgayKM {
   ngay: string; gio: GioNgayKM[]; cach_dung: string; ten_hien?: TenHien; hop_menh?: { gio: string[]; loi: string };

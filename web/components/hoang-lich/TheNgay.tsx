@@ -1,6 +1,6 @@
 "use client";
 // HL-1 — thẻ hoàng lịch một ngày. Engine tính, web chỉ hiển thị. Lời lẽ theo kiểu "sách lịch cổ ghi…", không doạ.
-// Giờ hoàng đạo "sắp tới" tính theo đồng hồ giờ Việt Nam của máy người xem (chỉ khi thẻ là hôm nay).
+// Giờ hoàng đạo "sắp tới" tính theo ĐỒNG HỒ MÁY người xem (KM-TZ; chỉ khi thẻ là hôm nay theo đồng hồ ấy).
 import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { CalendarHeart, Clock, Compass, MoonStar, Sparkles, Sunrise, ThumbsDown, ThumbsUp, UserRound } from "lucide-react";
@@ -9,42 +9,48 @@ import { duongNgay, duongViecThang, homNayVN } from "@/lib/hoang-lich";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { VongGio, canhGioHienTai } from "./VongGio";
 import { useChuLich } from "./chu-lich";
+import { homNayMay, muiGioMay, nhanMuiGio, utcMay, UTC_VN } from "@/lib/mui-gio-may";
 import { tenTheo, type TenHien } from "@/lib/ten-hien";
 
-/** Giờ hiện tại (phút trong ngày, giờ VN) + canh giờ của NGÀY ĐANG XEM (dùng chung với vòng giờ; 23:xx = 12, đã qua). */
-function canhGioVN(d: Date): { i: number; phut: number } {
-  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-    .formatToParts(d);
-  const h = Number(p.find((x) => x.type === "hour")?.value ?? 0), m = Number(p.find((x) => x.type === "minute")?.value ?? 0);
-  return { i: canhGioHienTai(d) ?? 12, phut: h * 60 + m };
+/** Giờ hiện tại (phút trong ngày, đồng hồ máy) + canh giờ của NGÀY ĐANG XEM (dùng chung với vòng giờ; 23:xx = 12, đã qua). */
+function canhGioMay(d: Date): { i: number; phut: number } {
+  return { i: canhGioHienTai(d) ?? 12, phut: d.getHours() * 60 + d.getMinutes() };
 }
 
-function GioSapToi({ gio, ten }: { gio: GioNgay[]; ten: (ma: string) => string }) {
+function GioSapToi({ gio, ten, ngay }: { gio: GioNgay[]; ten: (ma: string) => string; ngay: string }) {
   const { c, en } = useChuLich();
   const [bay, setBay] = useState<{ i: number; phut: number } | null>(null);
+  const [mg, setMg] = useState<string | null>(null);
   useEffect(() => {
-    const capNhat = () => setBay(canhGioVN(new Date()));
+    if (ngay !== homNayMay()) return;               // không phải hôm nay theo đồng hồ máy → không có "sắp tới"
+    const u = utcMay();
+    if (u !== null && u !== UTC_VN) setMg(nhanMuiGio(u, muiGioMay()));
+    const capNhat = () => setBay(canhGioMay(new Date()));
     capNhat();
     const t = setInterval(capNhat, 60_000);
     return () => clearInterval(t);
-  }, []);
+  }, [ngay]);
   if (!bay) return null;
+  const ghiMay = mg ? <p className="mt-1 text-xs text-fg-faint" data-testid="gio-theo-may">{c("gio.theo_may", { mg })}</p> : null;
   const hien = gio[bay.i];
   if (hien?.hoang_dao) {
-    return <p className="text-sm font-semibold text-[rgb(var(--tot-chu))]" data-testid="gio-dang">{en ? c("gio.dang", { chi: ten(hien.chi), khung: hien.khung }) : <>Bây giờ đang là giờ {hien.chi} hoàng đạo ({hien.khung}).</>}</p>;
+    return <div className="mt-2"><p className="text-sm font-semibold text-[rgb(var(--tot-chu))]" data-testid="gio-dang">{en ? c("gio.dang", { chi: ten(hien.chi), khung: hien.khung }) : <>Bây giờ đang là giờ {hien.chi} hoàng đạo ({hien.khung}).</>}</p>{ghiMay}</div>;
   }
   // Giờ hoàng đạo kế tiếp trong hôm nay (không vòng sang ngày mai: Tý đầu ngày đã qua).
   const ke = gio.findIndex((g, i) => i > bay.i && g.hoang_dao);
-  if (ke < 0) return <p className="text-sm text-fg-muted" data-testid="gio-dang">{c("gio.da_qua")}</p>;
+  if (ke < 0) return <div className="mt-2"><p className="text-sm text-fg-muted" data-testid="gio-dang">{c("gio.da_qua")}</p>{ghiMay}</div>;
   const batDau = ke * 120 - 60;                       // Sửu = 01:00, Dần = 03:00…
   const con = batDau - bay.phut;
   const chu = en ? (con >= 60 ? c("gio.gio_phut", { h: String(Math.floor(con / 60)), m: String(con % 60) }) : c("gio.phut", { m: String(con) }))
     : con >= 60 ? `${Math.floor(con / 60)} giờ ${con % 60} phút` : `${con} phút`;
-  if (en) return <p className="text-sm" data-testid="gio-dang">{c("gio.ke")} <b className="text-[rgb(var(--tot-chu))]">{ten(gio[ke]!.chi)}</b> ({gio[ke]!.khung}){c("gio.con", { con: chu })}</p>;
+  if (en) return <div className="mt-2"><p className="text-sm" data-testid="gio-dang">{c("gio.ke")} <b className="text-[rgb(var(--tot-chu))]">{ten(gio[ke]!.chi)}</b> ({gio[ke]!.khung}){c("gio.con", { con: chu })}</p>{ghiMay}</div>;
   return (
-    <p className="text-sm" data-testid="gio-dang">
-      Giờ hoàng đạo kế tiếp: <b className="text-[rgb(var(--tot-chu))]">{gio[ke]!.chi}</b> ({gio[ke]!.khung}) — còn {chu}.
-    </p>
+    <div className="mt-2">
+      <p className="text-sm" data-testid="gio-dang">
+        Giờ hoàng đạo kế tiếp: <b className="text-[rgb(var(--tot-chu))]">{gio[ke]!.chi}</b> ({gio[ke]!.khung}) — còn {chu}.
+      </p>
+      {ghiMay}
+    </div>
   );
 }
 
@@ -78,7 +84,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
     <div className="space-y-4" data-testid="the-ngay">
       <div className="bau-troi p-5 sm:p-7">
         <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,15rem)_1fr]">
-          <VongGio gio={d.gio} laHomNay={laHomNay} hoangDao={d.hoang_dao} tieuDe={d.than.ten} phuDe={d.hoang_dao ? c("the.hoang_dao_hoa") : c("the.hac_dao_hoa")} tenChi={tenChi}
+          <VongGio gio={d.gio} laHomNay={laHomNay} ngay={d.ngay} hoangDao={d.hoang_dao} tieuDe={d.than.ten} phuDe={d.hoang_dao ? c("the.hoang_dao_hoa") : c("the.hac_dao_hoa")} tenChi={tenChi}
             className="mx-auto w-full max-w-[15rem]" />
           <div>
             {en ? <>
@@ -154,7 +160,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
 
       <section aria-labelledby="gio-hd" className="glass rounded-2xl p-5">
         <h2 id="gio-hd" className="inline-flex items-center gap-2 text-lg"><Clock className="size-5 text-[rgb(var(--tot-chu))]" aria-hidden />{en ? c("the.gio_hd", { ngay: nd }) : <>Giờ hoàng đạo ngày {nd}</>}</h2>
-        {laHomNay && <div className="mt-2"><GioSapToi gio={d.gio} ten={tenChi} /></div>}
+        <GioSapToi gio={d.gio} ten={tenChi} ngay={d.ngay} />
         <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3" data-testid="gio-hoang-dao">
           {d.gio_hoang_dao.map((g) => (
             <li key={g.chi} className="the-tot rounded-xl border px-3 py-2 text-sm">

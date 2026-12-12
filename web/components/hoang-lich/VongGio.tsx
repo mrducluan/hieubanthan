@@ -8,6 +8,7 @@ import { useEffect, useId, useState } from "react";
 import type { GioNgay } from "@/lib/hoang-lich";
 import { boChuGiai, tenTheo } from "@/lib/ten-hien";
 import { useChuLich } from "./chu-lich";
+import { homNayMay } from "@/lib/mui-gio-may";
 
 const R_NGOAI = 96, R_TRONG = 62, TAM = 110;
 
@@ -24,15 +25,19 @@ function cung(i: number): string {
   return `M${x1} ${y1} A${R_NGOAI} ${R_NGOAI} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${R_TRONG} ${R_TRONG} 0 0 0 ${x4} ${y4}Z`;
 }
 
-/** Canh giờ hiện tại CỦA NGÀY ĐANG XEM theo giờ Việt Nam: 00:00–00:59 = Tý (0), Sửu (1)… Hợi (11).
+/** Canh giờ hiện tại CỦA NGÀY ĐANG XEM theo ĐỒNG HỒ MÁY người xem (KM-TZ — canh giờ là giờ treo tường của nơi đứng; máy ở
+ *  Việt Nam thì đúng như trước): 00:00–00:59 = Tý (0), Sửu (1)… Hợi (11).
  *  23:00–23:59 đã là giờ Tý của NGÀY MAI → null (không đánh dấu trên vòng của hôm nay). */
 export function canhGioHienTai(d: Date = new Date()): number | null {
-  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", hourCycle: "h23" }).format(d));
+  const h = d.getHours();
   return h === 23 ? null : Math.floor((h + 1) / 2);
 }
 
-export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, hoangDao, className = "", tenChi }: {
-  gio: GioNgay[]; laHomNay: boolean; tieuDe: string; phuDe?: string; tamGioHienTai?: boolean; hoangDao?: boolean; className?: string;
+export function VongGio({ gio, laHomNay, ngay, tieuDe, phuDe, tamGioHienTai = false, hoangDao, className = "", tenChi }: {
+  gio: GioNgay[]; laHomNay: boolean;
+  /** KM-TZ: ngày của vòng (YYYY-MM-DD) — có thì kim chỉ hiện khi đây là HÔM NAY theo đồng hồ máy (người ở nước ngoài lúc giao
+   *  ngày khác Việt Nam), không thì theo `laHomNay` như cũ. */
+  ngay?: string; tieuDe: string; phuDe?: string; tamGioHienTai?: boolean; hoangDao?: boolean; className?: string;
   /** EN-ALL GĐ 8: tên hiển thị của mã chi (bản Anh từ `ten_hien`); không truyền → hiện nguyên mã (bản Việt). */
   tenChi?: (ma: string) => string;
 }) {
@@ -42,12 +47,12 @@ export function VongGio({ gio, laHomNay, tieuDe, phuDe, tamGioHienTai = false, h
   const id = useId().replace(/:/g, "");
   const [bay, setBay] = useState<number | null>(null);
   useEffect(() => {
-    if (!laHomNay) return;
+    if (ngay ? ngay !== homNayMay() : !laHomNay) return;
     const capNhat = () => setBay(canhGioHienTai());
     capNhat();
     const t = setInterval(capNhat, 60_000);
     return () => clearInterval(t);
-  }, [laHomNay]);
+  }, [laHomNay, ngay]);
 
   return (
     <svg viewBox="0 0 220 220" role="img" className={`select-none ${className}`} data-testid="vong-gio"

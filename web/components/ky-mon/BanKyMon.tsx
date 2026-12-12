@@ -8,13 +8,13 @@ import { LaBanKyMonSvg } from "@/components/ky-mon/LaBanKyMonSvg";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { cn } from "@/lib/utils";
-import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
+import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioLapKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { chuKm } from "@/lib/chu/ky-mon";
 import { gopTenHien, tenTheo, type DocTen } from "@/lib/ten-hien";
 import { dinhNgay } from "@/lib/dinh-dang";
-import { datBanHien, docCheDo, ghiCheDo, muiGioMay, nhanMuiGio, utcMay, UTC_VN, type CheDoGio } from "@/lib/mui-gio-may";
+import { datBanHien, docCheDo, docGioLap, ghiCheDo, ghiGioLap, kinhDoMay, muiGioMay, nhanMuiGio, utcMay, UTC_VN, type CheDoGio } from "@/lib/mui-gio-may";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
@@ -22,7 +22,7 @@ const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   cham: { o: "the-chuy", cham: "bg-[rgb(var(--chuy))] ring-2 ring-[rgb(var(--chuy)/0.3)]", chu: "font-semibold text-[rgb(var(--chuy-chu))]" },
 };
 
-type TuyChon = { phep: PhepKM; gio_ty: GioTyKM; utc: number };
+type TuyChon = { phep: PhepKM; gio_ty: GioTyKM; utc: number; gio?: GioLapKM; kinh_do?: number };
 
 async function goi<T>(duong: string, than: unknown): Promise<T | null> {
   try {
@@ -65,7 +65,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     // Xem một ngày khác theo giờ máy: múi giờ có giờ mùa hè đổi độ lệch theo ngày → lấy độ lệch của chính ngày ấy.
     if (o.thoiDiem && cheDo === "may") { const u = utcMay(ngayCua(o.thoiDiem)); if (u !== null && u !== t.utc) { t = { ...t, utc: u }; setTc(t); } }
     const v = o.viec === undefined ? chonViec : o.viec;
-    const chung = { utc: t.utc, phep: t.phep, gio_ty: t.gio_ty, ...(v ? { viec: v } : {}) };
+    const chung = { utc: t.utc, phep: t.phep, gio_ty: t.gio_ty, ...(v ? { viec: v } : {}),
+      ...(t.gio === "mat_troi" && t.kinh_do !== undefined ? { gio: "mat_troi" as const, kinh_do: t.kinh_do } : {}) };
     const toi = ++luot.current;
     setDangTai(true); setLoi(false);
     const [b, n] = await Promise.all([
@@ -76,7 +77,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     setDangTai(false);
     if (!b || !n) { setLoi(true); return; }
     setBan(b); setNgay(n); setChonCung(null);
-    if (o.hien) datBanHien({ ban: b, utc: t.utc, iana: t.utc === UTC_VN ? null : muiGioMay() });
+    // Trả lời nhanh + bảng tám hướng theo giờ ĐỒNG HỒ (bàn theo giờ mặt trời chỉ vẽ ở la bàn, có dòng ghi rõ).
+    if (o.hien && !b.gio_mat_troi) datBanHien({ ban: b, utc: t.utc, iana: t.utc === UTC_VN ? null : muiGioMay() });
   }, [tc, chonViec, cheDo]);
 
   // KM-TZ — máy người xem ở múi giờ khác Việt Nam → lập lại bàn "bây giờ" theo giờ nơi họ đang ở, và báo cho Trả lời nhanh +
@@ -88,16 +90,39 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     if (c === "may" && u !== null && u !== banDau.tuy_chon.utc) {
       const moi = { phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: u };
       setTc(moi);
-      void tai({ tc: moi, hien: true });
+      void tai({ tc: moi, hien: true }).then(() => { if (docGioLap() === "mat_troi") void batMatTroi(moi); });
+    } else if (docGioLap() === "mat_troi") {
+      void batMatTroi({ phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: c === "vn" ? UTC_VN : (u ?? UTC_VN) });
     }
     return () => datBanHien(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy một lần lúc gắn vào trang
   }, []);
 
+  // KM-TZ mục 5 — giờ mặt trời: xin vị trí (làm tròn 0,1° trên máy, không lưu toạ độ; chỉ nhớ LỰA CHỌN chế độ trên máy).
+  const [mtTrangThai, setMtTrangThai] = useState<"" | "dang" | "loi">("");
+  const batMatTroi = async (goc: TuyChon) => {
+    setMtTrangThai("dang");
+    const kd = await kinhDoMay();
+    if (kd === null) { setMtTrangThai("loi"); ghiGioLap("dong_ho"); return; }
+    setMtTrangThai("");
+    const moi = { ...goc, gio: "mat_troi" as const, kinh_do: kd };
+    setTc(moi);
+    void tai({ tc: moi });
+  };
+  const doiGioLap = (g: GioLapKM) => {
+    ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_gio_lap", muc: g });
+    ghiGioLap(g);
+    if (g === "mat_troi") { void batMatTroi(tc); return; }
+    setMtTrangThai("");
+    const moi = { ...tc, gio: undefined, kinh_do: undefined };
+    setTc(moi);
+    void tai({ tc: moi });
+  };
+
   const doiCheDo = (c: CheDoGio) => {
     if (utcMayNay === null) return;
     ghiCheDo(c); setCheDo(c);
-    const moi = { ...tc, utc: c === "vn" ? UTC_VN : utcMayNay };
+    const moi = { ...tc, utc: c === "vn" ? UTC_VN : utcMayNay };   // giữ chế độ giờ mặt trời (kinh độ không đổi)
     setTc(moi);
     ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_mui_gio", muc: c });
     void tai({ tc: moi, hien: true });
@@ -108,12 +133,14 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const ten = tenTheo(gopTenHien(ban.ten_hien, ngay.ten_hien), en);
   const huong = new Map(d.huong.map((h) => [h.cung, h]));
   const dangXem: HuongKM | null = (chonCung ? huong.get(chonCung) : null) ?? (d.viec?.cung ? huong.get(d.viec.cung) ?? null : null);
-  const khungDangXem = khungCua(ban.thoi_diem);
+  // Bàn theo giờ mặt trời: khung / ngày của bàn là theo giờ mặt trời (đúng như khung engine trả); `thoi_diem` là giờ đồng hồ.
+  const tdBan = ban.gio_mat_troi?.thoi_diem_mat_troi ?? ban.thoi_diem;
+  const khungDangXem = khungCua(tdBan);
 
   const doiViec = (v: ViecKM | null) => {
     setChonViec(v);
     ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_viec", muc: v ?? "tat_ca" });
-    void tai({ viec: v, thoiDiem: ban.thoi_diem });
+    void tai({ viec: v, thoiDiem: tdBan });
   };
 
   return (
@@ -172,9 +199,14 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             </label>
           </div>
           <p className="mb-2 text-sm text-fg-muted" data-testid="km-gio">
-            {t.gio} <span className="text-fg">{ten("chi", d.gio.chi)}</span> ({d.gio.khung}) {t.ngay} {docNgay(ngayCua(ban.thoi_diem))} ·{" "}
+            {t.gio} <span className="text-fg">{ten("chi", d.gio.chi)}</span> ({d.gio.khung}) {t.ngay} {docNgay(ngayCua(tdBan))} ·{" "}
             <span className={MAU[d.gio.muc].chu}>{d.gio.muc_nhan}</span>
           </p>
+          {ban.gio_mat_troi && (
+            <p className="mb-2 rounded-lg border border-gold/30 bg-gold/5 px-2.5 py-1.5 text-xs text-fg-muted" data-testid="km-mat-troi">
+              {t.mt_dong(ban.gio_mat_troi.thoi_diem_mat_troi.slice(11, 16), ban.gio_mat_troi.lech_phut, d.gio.khung_dong_ho ?? d.gio.khung)}
+            </p>
+          )}
           {cheDoHinh === "luoi" ? (
             <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t.luoi_aria}>
               {LUOI_BAC_TREN.map((k) => {
@@ -296,13 +328,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
         <p className="mt-1 text-sm text-fg-muted">{t.bam_khung}</p>
         <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" data-testid="km-13-gio">
           {ngay.gio.map((g) => {
-            const dang = ngay.ngay === ngayCua(ban.thoi_diem) && g.luc.slice(0, 2) === khungDangXem;
+            const dang = ngay.ngay === ngayCua(tdBan) && g.luc.slice(0, 2) === khungDangXem;
             return (
               <li key={g.luc}>
                 <button type="button" aria-current={dang ? "time" : undefined} data-muc={g.muc}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: g.muc }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}
                   className={cn("w-full rounded-xl border p-2.5 text-left text-sm transition", MAU[g.muc].o, dang && "ring-2 ring-gold")}>
-                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi)}</span><span className="text-xs text-fg-faint">{g.khung}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi)}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
                   <span className={cn("mt-1 block text-xs leading-snug", MAU[g.muc].chu)}>
                     {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(", ") : g.luu_y[0] ?? g.muc_nhan}
                   </span>
@@ -323,16 +355,23 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="block"><span className="text-fg-muted">{t.phep}</span>
             <select className="mt-1 w-full rounded-lg border border-line bg-surface p-2" value={tc.phep}
-              onChange={(e) => { const moi = { ...tc, phep: e.target.value as PhepKM }; setTc(moi); ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_phai", muc: moi.phep }); void tai({ tc: moi, thoiDiem: ban.thoi_diem }); }}>
+              onChange={(e) => { const moi = { ...tc, phep: e.target.value as PhepKM }; setTc(moi); ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_phai", muc: moi.phep }); void tai({ tc: moi, thoiDiem: tdBan }); }}>
               <option value="sach_bo">{t.phep_sach_bo}</option>
               <option value="tri_nhuan">{t.phep_tri_nhuan}</option>
             </select></label>
           <label className="block"><span className="text-fg-muted">{t.gio_23}</span>
             <select className="mt-1 w-full rounded-lg border border-line bg-surface p-2" value={tc.gio_ty}
-              onChange={(e) => { const moi = { ...tc, gio_ty: e.target.value as GioTyKM }; setTc(moi); void tai({ tc: moi, thoiDiem: ban.thoi_diem }); }}>
+              onChange={(e) => { const moi = { ...tc, gio_ty: e.target.value as GioTyKM }; setTc(moi); void tai({ tc: moi, thoiDiem: tdBan }); }}>
               <option value="da_ty">{t.gio_ty_da}</option>
               <option value="sang_ngay">{t.gio_ty_sang}</option>
             </select></label>
+          <label className="block sm:col-span-2"><span className="text-fg-muted">{t.gio_lap}</span>
+            <select className="mt-1 w-full rounded-lg border border-line bg-surface p-2" value={tc.gio === "mat_troi" ? "mat_troi" : "dong_ho"}
+              data-testid="km-gio-lap" onChange={(e) => doiGioLap(e.target.value as GioLapKM)}>
+              <option value="dong_ho">{t.gio_lap_dong_ho}</option>
+              <option value="mat_troi">{t.gio_lap_mat_troi}</option>
+            </select>
+            <span className="mt-1 block text-xs text-fg-faint">{mtTrangThai === "dang" ? t.mt_dang : mtTrangThai === "loi" ? t.mt_loi : t.mt_ghi}</span></label>
         </div>
         {ban.tuy_chon.phep_ghi_chu && <p className="mt-2 text-xs text-fg-faint">{ban.tuy_chon.phep_ghi_chu}</p>}
       </details>

@@ -2,6 +2,7 @@
 // KD-2c (P8) — "Quẻ ngày của bạn" trên Hôm nay: Mai Hoa theo HAI SỐ người dùng tự nghĩ tới (tâm động thì số động) + giờ lúc
 // khởi. Engine tính (`/v1/kinhdich/que-rieng`) + nghĩa nôm na KB; web chỉ hiển thị và NHỚ TRÊN MÁY theo ngày (`hbt.que_rieng.v1`)
 // — một ngày một quẻ, không "khởi lại cho đẹp" (lời quẻ Mông). Không câu hỏi, không hồ sơ, không gửi gì ngoài hai số.
+import { gioKhongMui } from "@/lib/mui-gio-may";
 import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { Hexagon, Sparkles } from "lucide-react";
@@ -19,8 +20,6 @@ export interface QueRiengKq {
 }
 interface DaLuu { ngay: string; kq: QueRiengKq }
 
-/** Giờ Việt Nam không múi "YYYY-MM-DDTHH:MM:SS" — engine đọc `thoi_diem` là giờ VN. */
-export const gioVietNam = (d = new Date()) => new Date(d.getTime() + 7 * 3600_000).toISOString().slice(0, 19);
 
 function docDaLuu(ngay: string): QueRiengKq | null {
   try {
@@ -44,7 +43,7 @@ export function QueRieng({ homNay }: { homNay: string }) {
     if (!(Number.isInteger(a) && a >= 1 && a <= 9999 && Number.isInteger(b) && b >= 1 && b <= 9999)) { setLoi("Gõ hai số nguyên từ 1 đến 9999."); return; }
     setDang(true); setLoi(null);
     try {
-      const r = await fetch("/api/kinhdich/que-rieng", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ so: [a, b], thoi_diem: gioVietNam() }) });
+      const r = await fetch("/api/kinhdich/que-rieng", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ so: [a, b], thoi_diem: gioKhongMui() }) });
       const d = (await r.json().catch(() => null)) as (QueRiengKq & { error?: string }) | null;
       if (!r.ok || !d || typeof d.ten !== "string") { setLoi(d?.error ?? "Chưa khởi được quẻ, bạn thử lại."); return; }
       luu(homNay, d); setKq(d);
