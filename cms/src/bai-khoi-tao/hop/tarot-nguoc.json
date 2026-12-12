@@ -1,0 +1,195 @@
+{
+  "chu_de": "tarot-nguoc",
+  "phuong_phap": "Kho tarot_kb của engine (nghiêng: tien = có, dieu_kien = có điều kiện, cho = chưa nên vội; sắc thái: sang / trung / nang); xác suất = 1 − 0,5^n vì mỗi lá ngược 50 % (calc.tarot.xao).",
+  "tong_la": 78,
+  "an_chinh": 22,
+  "an_phu": 56,
+  "la_so": 40,
+  "hoang_gia": 16,
+  "ti_le_nguoc_moi_la_pt": 50,
+  "nghieng_xuoi": {
+    "cho": 20,
+    "dieu_kien": 11,
+    "tien": 47
+  },
+  "nghieng_nguoc": {
+    "cho": 30,
+    "dieu_kien": 44,
+    "tien": 4
+  },
+  "sac_thai_xuoi": {
+    "nang": 15,
+    "sang": 39,
+    "trung": 24
+  },
+  "sac_thai_nguoc": {
+    "nang": 24,
+    "sang": 9,
+    "trung": 45
+  },
+  "nang_ma_nguoc_nhe_hon": [
+    {
+      "id": "dai_13",
+      "ten": "Tử Thần",
+      "en": "Death"
+    },
+    {
+      "id": "dai_15",
+      "ten": "Ác Quỷ",
+      "en": "The Devil"
+    },
+    {
+      "id": "dai_16",
+      "ten": "Tháp",
+      "en": "The Tower"
+    },
+    {
+      "id": "dai_18",
+      "ten": "Mặt Trăng",
+      "en": "The Moon"
+    },
+    {
+      "id": "gay_5",
+      "ten": "5 Gậy",
+      "en": "Five of Wands"
+    },
+    {
+      "id": "gay_10",
+      "ten": "10 Gậy",
+      "en": "Ten of Wands"
+    },
+    {
+      "id": "coc_5",
+      "ten": "5 Cốc",
+      "en": "Five of Cups"
+    },
+    {
+      "id": "coc_8",
+      "ten": "8 Cốc",
+      "en": "Eight of Cups"
+    },
+    {
+      "id": "kiem_3",
+      "ten": "3 Kiếm",
+      "en": "Three of Swords"
+    },
+    {
+      "id": "kiem_5",
+      "ten": "5 Kiếm",
+      "en": "Five of Swords"
+    },
+    {
+      "id": "kiem_7",
+      "ten": "7 Kiếm",
+      "en": "Seven of Swords"
+    },
+    {
+      "id": "kiem_8",
+      "ten": "8 Kiếm",
+      "en": "Eight of Swords"
+    },
+    {
+      "id": "kiem_9",
+      "ten": "9 Kiếm",
+      "en": "Nine of Swords"
+    },
+    {
+      "id": "kiem_10",
+      "ten": "10 Kiếm",
+      "en": "Ten of Swords"
+    },
+    {
+      "id": "tien_5",
+      "ten": "5 Tiền",
+      "en": "Five of Pentacles"
+    }
+  ],
+  "nguoc_van_nghieng_co": [
+    {
+      "id": "gay_4",
+      "ten": "4 Gậy",
+      "en": "Four of Wands"
+    },
+    {
+      "id": "coc_4",
+      "ten": "4 Cốc",
+      "en": "Four of Cups"
+    },
+    {
+      "id": "coc_7",
+      "ten": "7 Cốc",
+      "en": "Seven of Cups"
+    },
+    {
+      "id": "kiem_8",
+      "ten": "8 Kiếm",
+      "en": "Eight of Swords"
+    }
+  ],
+  "trai_bai": [
+    {
+      "ma": "mot_la",
+      "so_la": 1,
+      "it_nhat_mot_nguoc_pt": 50.0,
+      "ky_vong_so_nguoc": 0.5
+    },
+    {
+      "ma": "ba_la_thoi_gian",
+      "so_la": 3,
+      "it_nhat_mot_nguoc_pt": 87.5,
+      "ky_vong_so_nguoc": 1.5
+    },
+    {
+      "ma": "ba_la_loi_khuyen",
+      "so_la": 3,
+      "it_nhat_mot_nguoc_pt": 87.5,
+      "ky_vong_so_nguoc": 1.5
+    },
+    {
+      "ma": "nam_la",
+      "so_la": 5,
+      "it_nhat_mot_nguoc_pt": 96.88,
+      "ky_vong_so_nguoc": 2.5
+    },
+    {
+      "ma": "celtic",
+      "so_la": 10,
+      "it_nhat_mot_nguoc_pt": 99.9,
+      "ky_vong_so_nguoc": 5.0
+    },
+    {
+      "ma": "hai_lua_chon",
+      "so_la": 5,
+      "it_nhat_mot_nguoc_pt": 96.88,
+      "ky_vong_so_nguoc": 2.5
+    },
+    {
+      "ma": "khi_nao",
+      "so_la": 3,
+      "it_nhat_mot_nguoc_pt": 87.5,
+      "ky_vong_so_nguoc": 1.5
+    }
+  ],
+  "trich_waite_1910": [
+    {
+      "id": "dai_15",
+      "en": "The Devil",
+      "xuoi": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
+      "nguoc": "Evil fatality, weakness, pettiness, blindness."
+    },
+    {
+      "id": "kiem_10",
+      "en": "Ten of Swords",
+      "xuoi": "Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
+      "nguoc": "Advantage, profit, success, favor, but none of these are permanent; also power and authority."
+    },
+    {
+      "id": "dai_18",
+      "en": "The Moon",
+      "xuoi": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
+      "nguoc": "Instability, inconstancy, silence, lesser degrees of deception and error."
+    }
+  ],
+  "sach_waite": "A. E. Waite, The Pictorial Key to the Tarot",
+  "nam_sach_waite": 1910
+}

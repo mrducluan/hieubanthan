@@ -162,7 +162,7 @@ export function chanTrang(duong?: string | null): ReactElement {
     h("div", { style: { display: "flex", background: "#ffffff", borderRadius: 10, border: `1px solid ${MAU_SANG.khung}` } },
       h("svg", { width: n * 3, height: n * 3, viewBox: `0 0 ${n} ${n}`, shapeRendering: "crispEdges" },   // cạnh ô 3px nguyên
         h("path", { d: duongQr(qr, 4), fill: MAU_SANG.muc }))),
-    h("div", { style: { display: "flex", fontSize: 18, color: MAU_SANG.mo, marginTop: 6 } }, "Quét để đọc bài")));
+    h("div", { style: { display: "flex", fontSize: 18, color: MAU_SANG.mo, marginTop: 6 } }, duong.startsWith("/en/") ? "Scan to read" : "Quét để đọc bài")));
 }
 
 export async function veAnh(goc: ReactElement): Promise<Buffer> {
@@ -229,12 +229,13 @@ export function veAnhLoTrinh({ tieuDe, muc, mang, duong }: { tieuDe: string; muc
 }
 
 /** Ảnh "Câu hỏi thường gặp": tối đa 3 câu hỏi của bài trong thẻ có dấu "?" (câu trả lời nằm ở bài). PNG 1600×900. */
-export function veAnhCauHoi({ tieuDe, hoi, mang, duong }: { tieuDe: string; hoi: string[]; mang: MangAnh; duong?: string | null }): Promise<Buffer> {
+export function veAnhCauHoi({ tieuDe, hoi, mang, duong, en = false, tenMang }: { tieuDe: string; hoi: string[]; mang: MangAnh; duong?: string | null;
+  /** BLOG-HOP đợt 2: nhãn tiếng Anh cho bài /en/blog. */ en?: boolean; tenMang?: string }): Promise<Buffer> {
   const ds = hoi.slice(0, 3).map((s) => catChu(s, 72));   // ít chữ: câu trả lời nằm ở bài, ảnh chỉ nêu câu hỏi
   return veAnh(khung([
     h("div", { key: "chinh", style: { display: "flex", flexDirection: "column", flex: 1 } },
       h("div", { style: { display: "flex", fontSize: 26, letterSpacing: 6, color: MAU_SANG.vang, textTransform: "uppercase" } },
-        `Câu hỏi thường gặp · ${TEN_MANG[mang]}`),
+        en ? `Frequently asked · ${tenMang ?? TEN_MANG_EN[mang]}` : `Câu hỏi thường gặp · ${tenMang ?? TEN_MANG[mang]}`),
       h("div", { style: { display: "flex", fontFamily: "Serif", fontSize: 46, lineHeight: 1.15, marginTop: 14 } }, catChu(tieuDe, 90)),
       h("div", { style: { display: "flex", flexDirection: "column", marginTop: 34, width: 1400 } },
         ...ds.map((s, i) => h("div", { key: `q${i}`, style: { display: "flex", alignItems: "center", marginBottom: 22, padding: "20px 28px",

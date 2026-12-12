@@ -1,0 +1,93 @@
+{
+  "slug": "sinh-ngay-giap-ranh-cung-hoang-dao-thuoc-cung-nao",
+  "hop": "cung-giap-ranh",
+  "mang": "chiem_tinh",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Sinh ngày giáp ranh cung hoàng đạo thì thuộc cung nào?",
+  "tu_khoa_chinh": "sinh ngày giáp ranh cung hoàng đạo",
+  "tu_khoa_phu": [
+    "ngày giao cung hoàng đạo",
+    "cung hoàng đạo theo giờ sinh",
+    "sinh ngày 23/8 cung gì",
+    "sinh ngày 21/3 cung gì",
+    "cung hoàng đạo chính xác"
+  ],
+  "the": [
+    "Cung hoàng đạo",
+    "Chiêm tinh",
+    "Giờ sinh"
+  ],
+  "mo_ta_ngan": "Ngày đổi cung hoàng đạo không cố định: Xử Nữ có năm bắt đầu 22/8, có năm 23/8, có năm 24/8. Bài đếm 60 năm 1976–2035 theo giờ Việt Nam và chỉ cách biết chắc mình thuộc cung nào khi sinh đúng ngày giao cung.",
+  "tra_loi_nhanh": "Người sinh ngày giáp ranh cung hoàng đạo cần biết giờ sinh. Mặt Trời vào cung mới ở một khoảnh khắc cụ thể trong ngày, và khoảnh khắc đó xê dịch theo năm: trong 60 năm 1976–2035, Bạch Dương bắt đầu 20/3 ở 34 năm và 21/3 ở 26 năm (giờ Việt Nam). Sinh trước giờ giao cung thì thuộc cung cũ, sau giờ đó thuộc cung mới.",
+  "meta": {
+    "title": "Sinh ngày giáp ranh cung hoàng đạo: thuộc cung nào?",
+    "description": "Sinh ngày giáp ranh cung hoàng đạo thì thuộc cung nào? Ngày giao cung đổi theo năm và múi giờ. Bảng 60 năm 1976–2035 và cách tra bằng giờ sinh."
+  },
+  "html": "<p><strong>Sinh ngày giáp ranh cung hoàng đạo</strong> là trường hợp ngày sinh trùng ngày Mặt Trời chuyển từ cung này sang cung kia. Bảng ngày cố định trên mạng (Bạch Dương 21/3–19/4…) chỉ là trung bình. Ngày giao cung thật xê dịch một ngày, có cung hai ngày, tuỳ năm sinh và múi giờ nơi sinh. Muốn biết chắc, bạn cần năm sinh và giờ sinh.</p>\n<h2>Vì sao ngày giao cung hoàng đạo không cố định?</h2>\n<p>Cung hoàng đạo trong chiêm tinh phương Tây là cung của Mặt Trời: vòng hoàng đạo chia 12 phần, mỗi phần 30 độ, bắt đầu từ điểm xuân phân. Mặt Trời vào cung mới ở đúng một khoảnh khắc, không phải lúc nửa đêm. Năm Mặt Trời dài hơn số ngày chẵn của năm lịch khoảng một phần tư ngày, nên khoảnh khắc đó trôi dần qua các năm, rồi năm nhuận kéo nó lùi lại. Kết quả là ngày giao cung đổi qua lại giữa hai ngày liền nhau.</p>\n<p>Hiểu Bản Thân tính mốc này bằng cùng một hàm với tiết khí (xuân phân, hạ chí…) mà trang Bát tự và lịch dùng, sai số khoảng một phút. Bảng dưới đếm ngày Mặt Trời vào từng cung trong 60 năm 1976–2035, theo giờ Việt Nam.</p>\n<h2>Bảng ngày giao 12 cung hoàng đạo theo giờ Việt Nam</h2>\n<table><thead><tr><th>Cung</th><th>Ngày bắt đầu (số năm trong 60 năm)</th></tr></thead><tbody>\n<tr><td>Bạch Dương</td><td>20/3 (34 năm) · 21/3 (26 năm)</td></tr>\n<tr><td>Kim Ngưu</td><td>19/4 (7 năm) · 20/4 (53 năm)</td></tr>\n<tr><td>Song Tử</td><td>20/5 (8 năm) · 21/5 (52 năm)</td></tr>\n<tr><td>Cự Giải</td><td>21/6 (49 năm) · 22/6 (11 năm)</td></tr>\n<tr><td>Sư Tử</td><td>22/7 (21 năm) · 23/7 (39 năm)</td></tr>\n<tr><td>Xử Nữ</td><td>22/8 (5 năm) · 23/8 (53 năm) · 24/8 (2 năm)</td></tr>\n<tr><td>Thiên Bình</td><td>22/9 (9 năm) · 23/9 (51 năm)</td></tr>\n<tr><td>Bọ Cạp</td><td>23/10 (46 năm) · 24/10 (14 năm)</td></tr>\n<tr><td>Nhân Mã</td><td>22/11 (53 năm) · 23/11 (7 năm)</td></tr>\n<tr><td>Ma Kết</td><td>21/12 (19 năm) · 22/12 (41 năm)</td></tr>\n<tr><td>Bảo Bình</td><td>20/1 (52 năm) · 21/1 (8 năm)</td></tr>\n<tr><td>Song Ngư</td><td>18/2 (16 năm) · 19/2 (44 năm)</td></tr>\n</tbody></table>\n<p>Xử Nữ là cung duy nhất trong 60 năm này có ba ngày bắt đầu khác nhau. Nếu bạn sinh ngày 23/8, phần lớn các năm bạn là Xử Nữ, nhưng có năm Mặt Trời vào Xử Nữ ngày 24/8 và bạn vẫn là Sư Tử.</p>\n<h2>Múi giờ nơi sinh cũng làm đổi ngày</h2>\n<p>Cùng một khoảnh khắc, đồng hồ ở Việt Nam và ở Mỹ chỉ hai ngày khác nhau. Năm 2027, Mặt Trời vào Bạch Dương lúc 03:24 sáng 21/3 giờ Việt Nam, tức 13:24 chiều 20/3 giờ Los Angeles. Trong 12 lần giao cung của năm 2027 có 7 lần ngày ở Việt Nam khác ngày ở Los Angeles. Vì vậy người sinh ở nước ngoài phải tra theo múi giờ nơi sinh, không lấy bảng giờ Việt Nam.</p>\n<table><thead><tr><th>Cung (năm 2027)</th><th>Giờ Việt Nam</th><th>Giờ New York</th><th>Giờ Los Angeles</th></tr></thead><tbody>\n<tr><td>Bạch Dương</td><td>21/3 03:24</td><td>20/3 16:24</td><td>20/3 13:24</td></tr>\n<tr><td>Sư Tử</td><td>23/7 08:04</td><td>22/7 21:04</td><td>22/7 18:04</td></tr>\n<tr><td>Thiên Bình</td><td>23/9 13:01</td><td>23/9 02:01</td><td>22/9 23:01</td></tr>\n<tr><td>Ma Kết</td><td>22/12 09:42</td><td>21/12 21:42</td><td>21/12 18:42</td></tr>\n</tbody></table>\n<h2>Cách biết chắc bạn thuộc cung hoàng đạo nào</h2>\n<ol>\n<li>Lấy ngày, giờ và nơi sinh trên giấy khai sinh (giờ đồng hồ lúc ấy).</li>\n<li>Xem ngày sinh có nằm trong bảng ngày giao cung ở trên không. Không trùng thì cung của bạn là cung chứa ngày đó, không cần giờ.</li>\n<li>Nếu trùng, so giờ sinh với giờ Mặt Trời vào cung năm đó. Sinh trước giờ ấy thuộc cung cũ, sinh sau thuộc cung mới.</li>\n<li>Sinh cách giờ giao cung chỉ vài phút thì nên ghi nhận cả hai cung và đọc thêm Mặt Trăng, cung Mọc.</li>\n</ol>\n<p>Công cụ <a href=\"/chiem-tinh/cung-hoang-dao\">tra cung hoàng đạo theo ngày sinh</a> làm các bước này: nhập ngày, nếu là ngày giáp ranh thì nhập thêm giờ, máy báo cung và giờ giao cung của năm bạn sinh.</p>\n<h2>Có phải người sinh giáp ranh mang tính cách của hai cung?</h2>\n<p>Nhiều trang viết về \"người sinh giáp ranh\" như một kiểu tính cách pha trộn. Theo cách tính, Mặt Trời chỉ ở một cung tại một thời điểm, nên cung Mặt Trời của bạn là một cung. Điều có thật là: bạn cần đọc kỹ hơn phần còn lại của bản đồ sao. Cung Mặt Trời chỉ là một điểm; Mặt Trăng, cung Mọc và các hành tinh khác cho bức tranh đầy đủ hơn. Lập <a href=\"/chiem-tinh\">bản đồ sao theo giờ sinh</a> sẽ thấy hết các điểm đó.</p>\n<h2>Câu hỏi thường gặp khi sinh ngày giáp ranh cung hoàng đạo</h2>\n<p>Các câu hỏi về ngày sinh giáp ranh cụ thể nằm ở phần hỏi đáp cuối bài.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Sinh ngày 23/8 là cung gì?",
+      "tra_loi": "Phần lớn các năm là Xử Nữ, vì Mặt Trời vào Xử Nữ ngày 23/8 ở 53 trong 60 năm 1976–2035 (giờ Việt Nam). Có 2 năm Mặt Trời vào cung ngày 24/8, khi đó người sinh 23/8 vẫn là Sư Tử."
+    },
+    {
+      "cau_hoi": "Sinh ngày 21/3 là cung gì?",
+      "tra_loi": "Phụ thuộc năm và giờ sinh. Bạch Dương bắt đầu 20/3 ở 34 năm và 21/3 ở 26 năm. Năm Bạch Dương bắt đầu 21/3, người sinh trước giờ giao cung là Song Ngư."
+    },
+    {
+      "cau_hoi": "Không biết giờ sinh thì sao?",
+      "tra_loi": "Nếu ngày sinh không phải ngày giao cung thì không cần giờ. Nếu đúng ngày giao cung, hãy đọc cả hai cung và chọn mô tả bạn thấy đúng hơn, hoặc hỏi lại gia đình giờ sinh."
+    },
+    {
+      "cau_hoi": "Sinh ở nước ngoài có tra bảng giờ Việt Nam được không?",
+      "tra_loi": "Không nên. Giờ giao cung theo múi giờ nơi sinh có thể sang ngày khác: năm 2027 có 7 trong 12 lần giao cung rơi vào ngày khác nhau giữa Việt Nam và Los Angeles."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia – Astrological sign",
+      "url": "https://en.wikipedia.org/wiki/Astrological_sign"
+    },
+    {
+      "ten": "Wikipedia – Equinox (điểm xuân phân)",
+      "url": "https://en.wikipedia.org/wiki/Equinox"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "Bảng ngày giao 12 cung",
+    "tieu_de": "Ngày bắt đầu Bạch Dương và Xử Nữ",
+    "phu": "Số năm trong 60 năm 1976–2035, giờ Việt Nam",
+    "cot": [
+      {
+        "nhan": "Bạch Dương 20/3",
+        "gia_tri": 34,
+        "nhan_so": "34 năm"
+      },
+      {
+        "nhan": "Bạch Dương 21/3",
+        "gia_tri": 26,
+        "nhan_so": "26 năm"
+      },
+      {
+        "nhan": "Xử Nữ 22/8",
+        "gia_tri": 5,
+        "nhan_so": "5 năm"
+      },
+      {
+        "nhan": "Xử Nữ 23/8",
+        "gia_tri": 53,
+        "nhan_so": "53 năm"
+      },
+      {
+        "nhan": "Xử Nữ 24/8",
+        "gia_tri": 2,
+        "nhan_so": "2 năm"
+      }
+    ],
+    "nhan_manh": [
+      2,
+      4
+    ],
+    "alt": "Biểu đồ ngày bắt đầu cung Bạch Dương và Xử Nữ trong 60 năm 1976–2035: Xử Nữ có năm bắt đầu 22/8, 23/8 hoặc 24/8",
+    "chu_thich": "Số liệu: thời điểm Mặt Trời vào cung, tính bằng cùng hàm tiết khí của Hiểu Bản Thân, đổi sang giờ Việt Nam."
+  }
+}

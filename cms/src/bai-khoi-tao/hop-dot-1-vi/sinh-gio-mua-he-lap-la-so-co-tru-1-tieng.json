@@ -52,5 +52,47 @@
       "ten": "Hồ Ngọc Đức – Thuật toán âm lịch Việt Nam",
       "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "Giờ mặt trời thực khác giờ chuẩn",
+    "tieu_de": "Giờ mặt trời thực lệch giờ chuẩn bao nhiêu phút",
+    "phu": "Theo kinh độ thành phố, chưa tính phương trình thời gian",
+    "cot": [
+      {
+        "nhan": "Los Angeles, CA",
+        "gia_tri": 7,
+        "nhan_so": "+7 phút"
+      },
+      {
+        "nhan": "Houston, TX",
+        "gia_tri": -21,
+        "nhan_so": "−21 phút"
+      },
+      {
+        "nhan": "New York, NY",
+        "gia_tri": 4,
+        "nhan_so": "+4 phút"
+      },
+      {
+        "nhan": "Toronto",
+        "gia_tri": -18,
+        "nhan_so": "−18 phút"
+      },
+      {
+        "nhan": "Sydney",
+        "gia_tri": 5,
+        "nhan_so": "+5 phút"
+      },
+      {
+        "nhan": "London",
+        "gia_tri": -1,
+        "nhan_so": "−1 phút"
+      }
+    ],
+    "nhan_manh": [
+      1
+    ],
+    "alt": "Biểu đồ độ lệch giờ mặt trời so với giờ chuẩn ở sáu thành phố: Houston lệch 21 phút, Toronto 18 phút, London chỉ 1 phút",
+    "chu_thich": "Số liệu: 4 phút cho mỗi độ kinh so với kinh tuyến của múi giờ, tính bằng bảng múi giờ của Hiểu Bản Thân."
+  }
 }

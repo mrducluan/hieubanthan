@@ -1,0 +1,62 @@
+{
+  "slug": "which-hand-to-read-in-palmistry",
+  "ban_goc_slug": "xem-chi-tay-tay-nao-tay-trai-hay-tay-phai",
+  "ngon_ngu": "en",
+  "hop": "tay-trai-phai",
+  "mang": "nhan_tuong",
+  "nhan_bia": "Palmistry",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Which Hand to Read in Palmistry: Left or Right?",
+  "tu_khoa_chinh": "which hand to read in palmistry",
+  "tu_khoa_phu": [
+    "left hand vs right hand palm reading",
+    "palmistry left handed",
+    "dominant hand palm reading",
+    "which palm to read for a woman",
+    "compare both hands palmistry"
+  ],
+  "the": [
+    "Palmistry",
+    "Hands",
+    "Classical texts"
+  ],
+  "mo_ta_ngan": "Should you read the left palm or the right? The classic palmistry books say both: the left shows what you were born with, the right shows what you made of it. Here are the original quotes from Cheiro and Benham, and the real source of \"men left, women right\".",
+  "tra_loi_nhanh": "Read both hands. In classic Western palmistry the non-dominant hand shows your natural tendencies and the dominant hand shows what you have developed and how you live now; for left-handed people the roles swap. The saying \"men left, women right\" comes from Chinese face reading, where it marks which side of the face to read for each age, not which palm to read.",
+  "meta": {
+    "title": "Which Hand to Read in Palmistry: Left or Right?",
+    "description": "Which hand to read in palmistry? Classic books say read both: the left shows what you were born with, the right what you made of it. Left-handed? Swap them."
+  },
+  "html": "<p><strong>Which hand to read in palmistry</strong> is the first question when you hold out your palms. Many people have heard a rule such as \"read the left hand, it is closer to the heart\", or the Asian saying \"men left, women right\". The Western palmistry books printed in the late nineteenth century give a different answer: read both hands, because each one tells you something different. Below are the original words from those books and a simple way to compare your own two hands.</p>\n<h2>What do the left and right hands mean in palmistry?</h2>\n<p>Cheiro, the best-known palm reader of his time, quotes an old saying in Cheiro's Language of the Hand (first published in 1894): \"The left is the hand we are born with; the right is the hand we make.\"</p>\n<p>William G. Benham, in The Laws of Scientific Hand Reading from 1900, says much the same: \"The left hand is the infallible index to the natural being, the right hand records unmistakably what has been done with the talents.\" In other words, the left hand shows the natural person and the right hand shows what that person has done with their gifts.</p>\n<table><thead><tr><th>Hand</th><th>What the classic books read there</th><th>On Hieuban</th></tr></thead><tbody>\n<tr><td>Left (for right-handed people)</td><td>Natural character, inborn tendencies</td><td>Innate hand</td></tr>\n<tr><td>Right (for right-handed people)</td><td>What you have trained, how you live now</td><td>Developed hand</td></tr>\n</tbody></table>\n<h2>Which hand to read in palmistry if you are left-handed?</h2>\n<p>The opposite one. Benham writes: \"The left hand is the passive hand, the right the active. There are instances in which the subject is left-handed. In this case reverse the order and consider the right as passive, the left as active.\" So for a left-handed person the left hand is the active hand. Cheiro also observed that \"left-handed people have the lines more clearly marked on the left hand, and vice versa.\" The clearer lines usually sit on the hand you use more.</p>\n<h2>Why not just read the left hand \"nearest the heart\"?</h2>\n<p>An old belief held that the left hand is enough because it is closer to the heart. Cheiro rejects it outright: \"The old idea of reading the left hand simply because it is nearest to the heart belongs to the many superstitions which degraded the science in the middle ages.\" And when a mark appears on the left hand but not the right, his 1916 book Palmistry for All says: \"When something is marked on the left hand and not on the right, the tendency will be in the nature, but unless it is also marked on the right hand it will never bear fruit or come to any result.\" Put simply, the tendency is there, but it has not come to life unless the dominant hand shows it too.</p>\n<h2>Where does \"men left, women right\" come from?</h2>\n<p>The phrase comes from Chinese face reading. The Shen Xiang Quan Bian, a face-reading manual reprinted in the imperial compendium of 1725, opens its verse on yearly positions with «欲識流年運氣行男左女右各分形»: to know where each year's luck travels, men read the left side and women the right. The line is about the age points on the face (the left ear, the left eye and so on), not about choosing a palm. Using it to pick a hand borrows a rule from a different art. If you are curious about that age map, see <a href=\"/en/face-reading\">face reading</a>.</p>\n<h2>How to compare both hands</h2>\n<ol>\n<li>Decide which hand is dominant. That is the hand you \"make\"; the other is the hand you were \"born with\".</li>\n<li>Hold both palms side by side in good light and compare the three main lines: life, head and heart.</li>\n<li>If the hands look alike, you are living close to your natural tendencies. If they differ a lot, you have changed a great deal from where you started.</li>\n<li>Note the clearest difference and ask yourself what you trained or lived through to build it.</li>\n</ol>\n<p>The <a href=\"/en/palmistry\">palm reading tool</a> reads each hand on its own, compares the two and can trace up to 10 lines when the photo is clear; your photo stays on your device.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Which hand do you read for a woman?",
+      "tra_loi": "Classic Western palmistry does not split by gender: everyone reads both hands, with the non-dominant hand as inborn and the dominant hand as developed."
+    },
+    {
+      "cau_hoi": "Can you read just one hand?",
+      "tra_loi": "You can, but you lose half the picture. Cheiro and Benham both compare the two hands to see how much a person has changed."
+    },
+    {
+      "cau_hoi": "What if my two palms look very different?",
+      "tra_loi": "That is fine. The books read it as a sign that you have changed a lot through effort and circumstances."
+    },
+    {
+      "cau_hoi": "Is \"men left, women right\" a palmistry rule?",
+      "tra_loi": "In the Chinese face-reading manual it refers to age points on the face. It is not the rule for choosing a palm."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Cheiro, Palmistry for All (1916), Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/20480"
+    },
+    {
+      "ten": "William G. Benham, The Laws of Scientific Hand Reading (1900), Internet Archive",
+      "url": "https://archive.org/details/lawsscientifich00benhgoog"
+    },
+    {
+      "ten": "Cheiro, Cheiro's Language of the Hand, Internet Archive",
+      "url": "https://archive.org/details/cheiroslanguageo00hamo"
+    }
+  ]
+}

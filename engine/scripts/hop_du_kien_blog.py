@@ -123,7 +123,154 @@ def hop_tu_vi_lech() -> dict:
             "tháng âm + giờ sinh, cục từ can năm + cung Mệnh (quy tắc an sao chung).", "ngay": t, "vi_du": vi_du}
 
 
-HOP = {"tet-lech": hop_tet_lech, "meo-tho": hop_meo_tho, "gio-mua-he": hop_gio_mua_he, "tu-vi-lech": hop_tu_vi_lech}
+# ---------------------------------------------------------------- đợt 2: các trụ phương Tây (chủ dự án 2026-12-12)
+NGUON = GOC / "engine" / "fixtures" / "nguon"
+
+
+def _cung_ten() -> dict:
+    vi = json.loads((GOC / "engine/app/kb/data/chiem_tinh_hanh_tinh_cung_kb.json").read_text(encoding="utf-8"))
+    en = json.loads((GOC / "engine/app/kb/data/chiem_tinh_cung_hoang_dao_kb.json").read_text(encoding="utf-8"))
+    return {ma: (vi["cung_hoang_dao"][ma]["ten"], en["cung"][ma]["ten_en"]) for ma in en["cung"]}
+
+
+def hop_cung_giap_ranh() -> dict:
+    """Ngày Mặt Trời vào từng cung hoàng đạo xê dịch theo năm và theo múi giờ — một bộ tính với tiết khí
+    (`calc.cung_hoang_dao`). Thống kê 1976–2035 theo giờ Việt Nam + bảng mốc năm 2027 theo ba múi giờ."""
+    import zoneinfo
+    from app.calc import cung_hoang_dao as chd
+    ten = _cung_ten()
+    ds = []
+    for ma in chd.CUNG:
+        dem = chd.thong_ke_bat_dau(ma, 1976, 2035)
+        ds.append({"ma": ma, "ten": ten[ma][0], "ten_en": ten[ma][1],
+                   "ngay_vao": [{"thang": m, "ngay": d, "so_nam": n} for (m, d), n in sorted(dem.items())]})
+    ny, la = zoneinfo.ZoneInfo("America/New_York"), zoneinfo.ZoneInfo("America/Los_Angeles")
+    moc = []
+    for ma in chd.CUNG:
+        u = chd.vao_cung_utc(2027, ma)
+        uz = u.replace(tzinfo=dt.timezone.utc)
+        moc.append({"ma": ma, "utc": u.strftime("%Y-%m-%d %H:%M"),
+                    "viet_nam": chd.gio_dia_phuong(u).strftime("%Y-%m-%d %H:%M"),
+                    "new_york": uz.astimezone(ny).strftime("%Y-%m-%d %H:%M"),
+                    "los_angeles": uz.astimezone(la).strftime("%Y-%m-%d %H:%M")})
+    khac = sum(r["viet_nam"][:10] != r["los_angeles"][:10] for r in moc)
+    return {"chu_de": "cung-giap-ranh", "phuong_phap": "Mặt Trời vào cung khi kinh độ hoàng đạo biểu kiến đạt 30°·k "
+            "(cùng hàm tiết khí của engine, sai số ≤ ~1 phút); giờ Việt Nam UTC+7 (từ 1976), New York / Los Angeles theo tzdata.",
+            "mau": "1976–2035", "so_nam": 60, "so_cung": 12, "cung": ds, "nam_moc": 2027, "moc": moc,
+            "so_cung_khac_ngay_viet_nam_los_angeles": khac}
+
+
+def hop_duong_doi_pho_bien() -> dict:
+    """Số đường đời nào hay gặp: đếm trên MỌI ngày 01/01/1940–31/12/2010 (mẫu ngày, không phải dân số) theo hai cách cộng."""
+    from app.calc import thanso, thanso_ty_le as tl
+    bang = {}
+    for q in ("tong_het", "tung_phan"):
+        tong, dem, _ = tl._dem(q)
+        bang[q] = [{"so": k, "so_ngay": v, "pt": round(v * 100 / tong, 2)} for k, v in sorted(dem.items())]
+    return {"chu_de": "duong-doi-pho-bien", "phuong_phap": "Đường đời giữ số chủ 11, 22, 33; tong_het = cộng mọi chữ số "
+            "ngày sinh rồi rút gọn, tung_phan = rút gọn ngày, tháng, năm trước rồi cộng (engine thần số).",
+            "mau": f"{tl.TU.year}–{tl.DEN.year}", "tong_ngay": tl._dem("tong_het")[0], "bang": bang,
+            "vi_du": {"ngay": "1988-10-24", "tong_het": thanso.duong_doi(24, 10, 1988, "tong_het"),
+                      "tung_phan": thanso.duong_doi(24, 10, 1988, "tung_phan")}}
+
+
+def hop_tarot_nguoc() -> dict:
+    """Lá ngược trong kho Tarot của engine: nghiêng trả lời và sắc thái khi xuôi / ngược, xác suất gặp lá ngược theo
+    kích thước trải bài (engine xáo 50 % ngược mỗi lá), lời Waite 1910 (phạm vi công cộng) cho vài lá."""
+    from collections import Counter
+    kb = json.loads((GOC / "engine/app/kb/data/tarot_kb.json").read_text(encoding="utf-8"))
+    la = kb["la"]
+    loai = Counter(x["loai"] for x in la.values())
+    def dem(k):
+        return dict(sorted(Counter(x[k] for x in la.values()).items()))
+    xuoi = dict(sorted(Counter(x["nghieng"]["x"] for x in la.values()).items()))
+    nguoc = dict(sorted(Counter(x["nghieng"]["n"] for x in la.values()).items()))
+    nhe_hon = [{"id": i, "ten": x["ten"], "en": x["en"]} for i, x in la.items()
+               if x["sac_thai"] == "nang" and x["sac_thai_nguoc"] != "nang"]
+    tien_khi_nguoc = [{"id": i, "ten": x["ten"], "en": x["en"]} for i, x in la.items() if x["nghieng"]["n"] == "tien"]
+    trich = []
+    for i in ("dai_15", "kiem_10", "dai_18"):
+        w = next(t for t in la[i]["trich"] if t["sach"] == "waite_1910")
+        trich.append({"id": i, "en": la[i]["en"], "xuoi": w["nguyen_van"], "nguoc": w["nguyen_van_nguoc"]})
+    trai = []
+    for ma, tb in kb["trai_bai"].items():
+        n = len(tb["vi_tri"])
+        trai.append({"ma": ma, "so_la": n, "it_nhat_mot_nguoc_pt": round((1 - 0.5 ** n) * 100, 2),
+                     "ky_vong_so_nguoc": n / 2})
+    return {"chu_de": "tarot-nguoc", "phuong_phap": "Kho tarot_kb của engine (nghiêng: tien = có, dieu_kien = có điều kiện, "
+            "cho = chưa nên vội; sắc thái: sang / trung / nang); xác suất = 1 − 0,5^n vì mỗi lá ngược 50 % "
+            "(calc.tarot.xao).", "tong_la": len(la), "an_chinh": loai["an_chinh"],
+            "an_phu": loai["so"] + loai["hoang_gia"], "la_so": loai["so"], "hoang_gia": loai["hoang_gia"],
+            "ti_le_nguoc_moi_la_pt": 50, "nghieng_xuoi": xuoi, "nghieng_nguoc": nguoc,
+            "sac_thai_xuoi": dem("sac_thai"), "sac_thai_nguoc": dem("sac_thai_nguoc"),
+            "nang_ma_nguoc_nhe_hon": nhe_hon, "nguoc_van_nghieng_co": tien_khi_nguoc,
+            "trai_bai": trai, "trich_waite_1910": trich,
+            "sach_waite": "A. E. Waite, The Pictorial Key to the Tarot", "nam_sach_waite": 1910}
+
+
+def _bai_ca_luu_nien() -> str:
+    k = json.loads((NGUON / "than_tuong_toan_bien.json").read_text(encoding="utf-8"))
+    s = json.dumps(k, ensure_ascii=False)
+    cau = "欲識流年運氣行男左女右各分形"
+    assert cau in s, "câu mở bài ca lưu niên không còn trong kho nguồn"
+    return cau
+
+
+def hop_luu_nien() -> dict:
+    """Bản đồ lưu niên 100 tuổi trên mặt (Thần Tướng Toàn Biên) — kho nhan_tuong_kb của engine, tên tiếng Anh lấy từ
+    bản phủ `en/`. Tuổi là tuổi mụ; nữ đổi bên trái / phải ("nam tả nữ hữu", `calc.nhan_tuong.luu_nien`)."""
+    vi = json.loads((GOC / "engine/app/kb/data/nhan_tuong_kb.json").read_text(encoding="utf-8"))
+    en = json.loads((GOC / "engine/app/kb/data/en/nhan_tuong_kb.json").read_text(encoding="utf-8"))
+    ds = []
+    for x, y in zip(vi["luu_nien"], en["luu_nien"]):
+        ds.append({"tuoi": x["tuoi"], "ten": x["ten"], "ten_en": y["ten"], "bo_vi": x["bo_vi"], "ben": x["ben"]})
+    vung = [("tai", 1, 14), ("tran", 15, 30), ("long_may", 31, 34), ("mat", 35, 40), ("mui_go_ma", 41, 50),
+            ("nhan_trung_mieng", 51, 60), ("cam_ham", 61, 75), ("vong_12_chi", 76, 100)]
+    return {"chu_de": "luu-nien", "phuong_phap": "Tuổi tính theo tuổi mụ (sinh ra đã 1 tuổi); 100 vị trí lặp lại sau "
+            "100; nam xét bên trái trước, nữ đổi bên (calc.nhan_tuong.luu_nien).",
+            "so_vi_tri": len(ds), "vung": [{"ma": m, "tu": a, "den": b, "so_tuoi": b - a + 1} for m, a, b in vung],
+            "luu_nien": ds, "cau_sach": _bai_ca_luu_nien(), "sach": "Thần Tướng Toàn Biên (Cổ Kim Đồ Thư Tập Thành, 1725)",
+            "nam_sach": 1725}
+
+
+_TRICH_TAY = (
+    ("chi_tay_cheiro_language_of_the_hand", "Cheiro, Cheiro's Language of the Hand", 1894,
+     "The left is the hand we are born with; the right is the hand we make."),
+    ("chi_tay_cheiro_language_of_the_hand", "Cheiro, Cheiro's Language of the Hand", 1894,
+     "The old idea of reading the left hand simply because it is nearest to the heart belongs to the many superstitions "
+     "which degraded the science in the middle ages."),
+    ("chi_tay_cheiro_language_of_the_hand", "Cheiro, Cheiro's Language of the Hand", 1894,
+     "left-handed people have the lines more clearly marked on the left hand, and vice versa."),
+    ("chi_tay_benham_laws_1900", "William G. Benham, The Laws of Scientific Hand Reading", 1900,
+     "The left hand is the infallible index to the natural being, the right hand records unmistakably what has been "
+     "done with the talents."),
+    ("chi_tay_benham_laws_1900", "William G. Benham, The Laws of Scientific Hand Reading", 1900,
+     "The left hand is the passive hand, the right the active. There are instances in which the subject is left-handed. "
+     "In this case reverse the order and consider the right as passive, the left as active."),
+    ("chi_tay_cheiro_palmistry_for_all", "Cheiro, Palmistry for All", 1916,
+     "When something is marked on the left hand and not on the right, the tendency will be in the nature, but unless it "
+     "is also marked on the right hand it will never bear fruit or come to any result."),
+)
+
+
+def hop_tay_trai_phai() -> dict:
+    """Xem chỉ tay tay nào: câu nguyên văn sách chỉ tay phương Tây phạm vi công cộng (kho nguồn của engine), số đường
+    máy đo của trang /chi-tay, quy ước hai tay của engine; "nam tả nữ hữu" trong sách tướng là quy ước lưu niên trên MẶT."""
+    from app.calc import chi_tay_do
+    trich = []
+    for tep, sach, nam, cau in _TRICH_TAY:
+        s = json.dumps(json.loads((NGUON / f"{tep}.json").read_text(encoding="utf-8")), ensure_ascii=False)
+        assert cau in s, f"câu trích không còn trong {tep}"
+        trich.append({"source_id": tep, "sach": sach, "nam": nam, "nguyen_van": cau})
+    return {"chu_de": "tay-trai-phai", "phuong_phap": "Câu trích là chuỗi con nguyên văn kho nguồn (bản quét OCR / "
+            "Gutenberg); engine so hai tay bằng calc.chi_tay_do.chenh_hai_tay, tay trái = Tiên Thiên, tay phải = Hậu Thiên.",
+            "trich": trich, "so_duong_may_do": len(chi_tay_do.DUONG_CV), "duong_may_do": list(chi_tay_do.DUONG_CV),
+            "cau_sach_luu_nien": _bai_ca_luu_nien(), "nam_sach_tuong": 1725}
+
+
+HOP = {"tet-lech": hop_tet_lech, "meo-tho": hop_meo_tho, "gio-mua-he": hop_gio_mua_he, "tu-vi-lech": hop_tu_vi_lech,
+       "cung-giap-ranh": hop_cung_giap_ranh, "duong-doi-pho-bien": hop_duong_doi_pho_bien,
+       "tarot-nguoc": hop_tarot_nguoc, "luu-nien": hop_luu_nien, "tay-trai-phai": hop_tay_trai_phai}
 
 
 def dung(ten: str) -> str:

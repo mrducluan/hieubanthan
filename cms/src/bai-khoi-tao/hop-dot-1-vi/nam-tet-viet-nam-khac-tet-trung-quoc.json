@@ -48,5 +48,47 @@
       "ten": "Hồ Ngọc Đức – Thuật toán âm lịch Việt Nam",
       "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "Năm nào Tết Việt Nam khác",
+    "tieu_de": "Số ngày Tết Việt Nam lệch Tết Trung Quốc",
+    "phu": "Các năm Tết hai nước khác ngày, 1968–2100",
+    "cot": [
+      {
+        "nhan": "Năm 1968",
+        "gia_tri": 1,
+        "nhan_so": "1 ngày"
+      },
+      {
+        "nhan": "Năm 1969",
+        "gia_tri": 1,
+        "nhan_so": "1 ngày"
+      },
+      {
+        "nhan": "Năm 1985",
+        "gia_tri": 30,
+        "nhan_so": "30 ngày"
+      },
+      {
+        "nhan": "Năm 2007",
+        "gia_tri": 1,
+        "nhan_so": "1 ngày"
+      },
+      {
+        "nhan": "Năm 2030",
+        "gia_tri": 1,
+        "nhan_so": "1 ngày"
+      },
+      {
+        "nhan": "Năm 2053",
+        "gia_tri": 1,
+        "nhan_so": "1 ngày"
+      }
+    ],
+    "nhan_manh": [
+      2
+    ],
+    "alt": "Biểu đồ các năm Tết Việt Nam khác ngày Tết Trung Quốc 1968–2100: năm 1985 lệch 30 ngày, các năm còn lại lệch 1 ngày",
+    "chu_thich": "Số liệu: lịch âm Hồ Ngọc Đức, Việt Nam theo múi giờ UTC+7, Trung Quốc theo UTC+8."
+  }
 }

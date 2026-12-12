@@ -50,5 +50,47 @@
       "ten": "Ho Ngoc Duc - Vietnamese lunar calendar algorithm",
       "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "which years differ",
+    "tieu_de": "Days between Vietnamese and Chinese New Year",
+    "phu": "Years when Tet and Chinese New Year fall on different dates, 1968 to 2100",
+    "cot": [
+      {
+        "nhan": "1968",
+        "gia_tri": 1,
+        "nhan_so": "1 day"
+      },
+      {
+        "nhan": "1969",
+        "gia_tri": 1,
+        "nhan_so": "1 day"
+      },
+      {
+        "nhan": "1985",
+        "gia_tri": 30,
+        "nhan_so": "30 days"
+      },
+      {
+        "nhan": "2007",
+        "gia_tri": 1,
+        "nhan_so": "1 day"
+      },
+      {
+        "nhan": "2030",
+        "gia_tri": 1,
+        "nhan_so": "1 day"
+      },
+      {
+        "nhan": "2053",
+        "gia_tri": 1,
+        "nhan_so": "1 day"
+      }
+    ],
+    "nhan_manh": [
+      2
+    ],
+    "alt": "Bar chart of years when Vietnamese and Chinese New Year differ, 1968 to 2100: 1985 is 30 days apart, the other years 1 day",
+    "chu_thich": "Data: Ho Ngoc Duc's lunar calendar algorithm, Vietnam at UTC+7 and China at UTC+8."
+  }
 }

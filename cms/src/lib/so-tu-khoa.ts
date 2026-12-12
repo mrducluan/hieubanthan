@@ -39,6 +39,17 @@ export const SO_TU_KHOA: Record<string, string> = {
   "phong thuy la gi": "/blog/phong-thuy-la-gi",
   "ngu hanh la gi": "/blog/ngu-hanh-la-gi-hieu-kim-moc-thuy-hoa-tho-va-cac-moi-quan-he",
   "vong tron ngu hanh": "/blog/vong-tron-ngu-hanh-cach-doc-tuong-sinh-va-tuong-khac",
+  // BLOG-HOP đợt 1: bài số liệu từ hộp dữ kiện engine
+  "tet viet nam khac tet trung quoc": "/blog/nam-tet-viet-nam-khac-tet-trung-quoc",
+  "tuoi mao la con meo hay con tho": "/blog/tuoi-mao-la-con-meo-hay-con-tho",
+  "la so tu vi theo lich trung quoc": "/blog/phan-mem-trung-quoc-lap-la-so-tu-vi-khac",
+  "sinh vao gio mua he": "/blog/sinh-gio-mua-he-lap-la-so-co-tru-1-tieng",
+  // BLOG-HOP đợt 2 (trụ phương Tây): bài số liệu từ hộp dữ kiện engine
+  "sinh ngay giap ranh cung hoang dao": "/blog/sinh-ngay-giap-ranh-cung-hoang-dao-thuoc-cung-nao",
+  "so duong doi nao pho bien nhat": "/blog/so-duong-doi-nao-pho-bien-nhat", "so duong doi hiem nhat": "/blog/so-duong-doi-nao-pho-bien-nhat",
+  "la tarot nguoc": "/blog/la-tarot-nguoc-co-phai-dieu-xau", "tarot nguoc nghia la gi": "/blog/la-tarot-nguoc-co-phai-dieu-xau",
+  "xem tuong mat theo tuoi": "/blog/xem-tuong-mat-theo-tuoi-ban-do-luu-nien", "luu nien tren khuon mat": "/blog/xem-tuong-mat-theo-tuoi-ban-do-luu-nien",
+  "xem chi tay tay nao": "/blog/xem-chi-tay-tay-nao-tay-trai-hay-tay-phai",
 };
 
 /** BLOG-HOP (2026-12-12) — cột tiếng Anh của sổ: ý định → trang `/en/...` đứng tên. Blog Anh chỉ nhận câu XUNG QUANH
@@ -65,6 +76,11 @@ export const SO_TU_KHOA_EN: Record<string, string> = {
   "vietnamese new year vs chinese new year": "/en/blog/vietnamese-vs-chinese-new-year-different-dates",
   "vietnamese zodiac": "/en/blog/vietnamese-zodiac-cat-instead-of-rabbit",
   "daylight saving time and bazi": "/en/blog/daylight-saving-time-bazi-hour-pillar",
+  "different zi wei dou shu chart": "/en/blog/zi-wei-dou-shu-vietnamese-vs-chinese-lunar-calendar",
+  "born on the cusp": "/en/blog/born-on-the-cusp-which-zodiac-sign",
+  "most common life path number": "/en/blog/most-common-life-path-number", "rarest life path number": "/en/blog/most-common-life-path-number",
+  "reversed tarot cards": "/en/blog/are-reversed-tarot-cards-bad", "face reading by age": "/en/blog/face-reading-by-age-100-year-map",
+  "which hand to read in palmistry": "/en/blog/which-hand-to-read-in-palmistry",
 };
 
 // Từ đệm không đổi ý định ("cách", "là gì" giữ lại — chúng ĐỔI ý định).

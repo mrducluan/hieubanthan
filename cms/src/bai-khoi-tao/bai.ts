@@ -5,7 +5,10 @@
 import { htmlSangKhoi, thayAnh } from "../lib/html-lexical.ts";
 
 export type BaiKhoiTao = {
-  slug: string; tieu_de: string; mang: "kinh_dich" | "bat_tu" | "phong_thuy" | "than_so" | "tu_vi" | "xem_ngay" | "chung";
+  slug: string; tieu_de: string; mang: "kinh_dich" | "bat_tu" | "phong_thuy" | "than_so" | "tu_vi" | "xem_ngay" | "chung"
+    | "nhan_tuong" | "tarot" | "chiem_tinh";
+  /** Nhãn mảng in trên ảnh bìa, khi tên mảng chung không đúng bài (vd. bài chỉ tay thuộc mảng "nhan_tuong"). */
+  nhan_bia?: string;
   /** BLOG-EN ý 4: "en" = bài tiếng Anh (/en/blog). Thiếu = "vi". */
   ngon_ngu?: "vi" | "en";
   /** Slug bài tương ứng ngôn ngữ kia (hreflang). Chỉ nối khi bài đó đã có trong CMS. */
@@ -23,6 +26,10 @@ export type BaiKhoiTao = {
    *  ("bia" = ảnh bìa). `hinh` = mô tả nội dung hình để dựng ảnh (chữ, số liệu đúng với bài). Migration chưa tải ảnh — Chủ
    *  biên tải từ phiếu nhập rồi chèn; kiểm định báo "anh_bia" tới khi có. */
   anh?: { ten_tep: string; alt: string; vi_tri: string; hinh: string }[];
+  /** BLOG-HOP đợt 2: biểu đồ cột vẽ từ số liệu hộp dữ kiện (test khoá mọi số ⊂ hộp). Chèn ngay sau H2 có chữ `vi_tri`.
+   *  `nhan_manh` = chỉ số cột tô đậm. alt + chú thích viết theo ngôn ngữ của bài (chữ SEO thay cho chữ trong ảnh). */
+  bieu_do?: { vi_tri: string; tieu_de: string; phu: string; cot: { nhan: string; gia_tri: number; nhan_so?: string }[];
+    nhan_manh?: number[]; alt: string; chu_thich: string };
 };
 
 /** Thân bài HTML → state Lexical đủ gốc (bài khởi tạo không có ảnh trong thân → chỗ ảnh nếu có bị bỏ). */

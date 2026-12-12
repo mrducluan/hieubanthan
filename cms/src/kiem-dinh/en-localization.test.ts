@@ -230,3 +230,12 @@ test("Payload config, globals, collections, and migrations match localization ar
   }
   assert.doesNotMatch(migFile, /bai_viet_locales|chuyen_muc_locales|tac_gia_locales|trang_dich_locales/);
 });
+
+test("BLOG-HOP đợt 2: 'Cancer' viết hoa là cung Cự Giải trong bài chiêm tinh, không phải tên bệnh", () => {
+  const sign = kiemRanhGioi("Aries, Gemini and Cancer are cardinal and mutable signs; Leo follows Cancer.", { ngonNgu: "en" });
+  assert.ok(!sign.some((m) => m.ma === "ten_benh"), JSON.stringify(sign));
+  const benh = kiemRanhGioi("Aries and Leo people worry about cancer risk.", { ngonNgu: "en" });
+  assert.ok(benh.some((m) => m.ma === "ten_benh"));
+  const mot = kiemRanhGioi("Cancer runs in some families, Aries or not.", { ngonNgu: "en" });
+  assert.ok(mot.some((m) => m.ma === "ten_benh"));
+});

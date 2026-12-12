@@ -1,0 +1,95 @@
+{
+  "slug": "born-on-the-cusp-which-zodiac-sign",
+  "ban_goc_slug": "sinh-ngay-giap-ranh-cung-hoang-dao-thuoc-cung-nao",
+  "ngon_ngu": "en",
+  "hop": "cung-giap-ranh",
+  "mang": "chiem_tinh",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Born on the Cusp? How to Tell Which Zodiac Sign You Are",
+  "tu_khoa_chinh": "born on the cusp",
+  "tu_khoa_phu": [
+    "cusp birthday zodiac sign",
+    "zodiac sign change dates",
+    "august 23 zodiac sign",
+    "march 20 zodiac sign",
+    "sun sign by birth time"
+  ],
+  "the": [
+    "Zodiac signs",
+    "Astrology",
+    "Birth time"
+  ],
+  "mo_ta_ngan": "Sign change dates are not fixed: Virgo started on August 22 in some years, August 23 in most and August 24 in two. We counted 60 years, 1976 to 2035, and show how to settle a cusp birthday with your birth time and time zone.",
+  "tra_loi_nhanh": "If you were born on the cusp, your birth time decides your sign. The Sun enters a new sign at one exact moment, and that moment drifts from year to year: over the 60 years from 1976 to 2035, Aries began on March 20 in 34 years and March 21 in 26 years (Vietnam time). Born before that moment, you belong to the earlier sign; after it, the new one.",
+  "meta": {
+    "title": "Born on the Cusp? Find Your Real Zodiac Sign",
+    "description": "Born on the cusp? Zodiac sign change dates move by year and time zone. See 60 years of start dates (1976 to 2035) and settle your sign with your birth time."
+  },
+  "html": "<p><strong>Born on the cusp</strong> means your birthday falls on the day the Sun moves from one zodiac sign into the next. The fixed date ranges you see online (Aries March 21 to April 19, and so on) are averages. The real change date shifts by a day, sometimes two, depending on the year and the time zone you were born in. To be sure of your sign you need your birth year and your birth time.</p>\n<h2>Why don't zodiac sign change dates stay fixed?</h2>\n<p>In Western astrology your zodiac sign is your Sun sign. The zodiac is split into 12 parts of 30 degrees each, counted from the March equinox. The Sun enters each part at one precise moment, not at midnight. The solar year runs about a quarter of a day longer than a common calendar year, so that moment creeps later each year until a leap year pulls it back. The result is a change date that flips between two neighboring days.</p>\n<p>Hieuban computes these moments with the same solar function it uses for the equinoxes and solstices behind its BaZi and calendar tools, accurate to about a minute. The table below counts the day the Sun entered each sign over the 60 years from 1976 to 2035, in Vietnam time (UTC+7).</p>\n<h2>Zodiac sign start dates over 60 years</h2>\n<table><thead><tr><th>Sign</th><th>Start date (years out of 60)</th></tr></thead><tbody>\n<tr><td>Aries</td><td>Mar 20 (34) · Mar 21 (26)</td></tr>\n<tr><td>Taurus</td><td>Apr 19 (7) · Apr 20 (53)</td></tr>\n<tr><td>Gemini</td><td>May 20 (8) · May 21 (52)</td></tr>\n<tr><td>Cancer</td><td>Jun 21 (49) · Jun 22 (11)</td></tr>\n<tr><td>Leo</td><td>Jul 22 (21) · Jul 23 (39)</td></tr>\n<tr><td>Virgo</td><td>Aug 22 (5) · Aug 23 (53) · Aug 24 (2)</td></tr>\n<tr><td>Libra</td><td>Sep 22 (9) · Sep 23 (51)</td></tr>\n<tr><td>Scorpio</td><td>Oct 23 (46) · Oct 24 (14)</td></tr>\n<tr><td>Sagittarius</td><td>Nov 22 (53) · Nov 23 (7)</td></tr>\n<tr><td>Capricorn</td><td>Dec 21 (19) · Dec 22 (41)</td></tr>\n<tr><td>Aquarius</td><td>Jan 20 (52) · Jan 21 (8)</td></tr>\n<tr><td>Pisces</td><td>Feb 18 (16) · Feb 19 (44)</td></tr>\n</tbody></table>\n<p>Virgo is the only sign with three different start dates in this window. Born on August 23? In most years you are a Virgo, but in a year when the Sun reached Virgo on August 24 you are still a Leo.</p>\n<h2>Your time zone can move the date too</h2>\n<p>The same moment reads as two different dates on clocks in Asia and in America. In 2027 the Sun enters Aries at 3:24 a.m. on March 21 in Vietnam, which is 1:24 p.m. on March 20 in Los Angeles. Of the 12 sign changes in 2027, 7 fall on a different date in Vietnam than in Los Angeles. If you were born in the United States, Canada or Australia, check the change time in your own time zone.</p>\n<table><thead><tr><th>Sign (2027)</th><th>Vietnam</th><th>New York</th><th>Los Angeles</th></tr></thead><tbody>\n<tr><td>Aries</td><td>Mar 21, 03:24</td><td>Mar 20, 16:24</td><td>Mar 20, 13:24</td></tr>\n<tr><td>Leo</td><td>Jul 23, 08:04</td><td>Jul 22, 21:04</td><td>Jul 22, 18:04</td></tr>\n<tr><td>Libra</td><td>Sep 23, 13:01</td><td>Sep 23, 02:01</td><td>Sep 22, 23:01</td></tr>\n<tr><td>Capricorn</td><td>Dec 22, 09:42</td><td>Dec 21, 21:42</td><td>Dec 21, 18:42</td></tr>\n</tbody></table>\n<h2>How to find your real sign if you were born on the cusp</h2>\n<ol>\n<li>Take the date, time and place from your birth certificate (clock time where you were born).</li>\n<li>Check whether your birthday is one of the change dates in the table. If not, your sign is simply the one that contains your birthday.</li>\n<li>If it is, compare your birth time with the moment the Sun changed signs that year, in your birth time zone. Before it, you are the earlier sign; after it, the new one.</li>\n<li>Born within a few minutes of the change? Note both signs and look at your Moon and rising sign as well.</li>\n</ol>\n<p>A <a href=\"/en/astrology\">birth chart with your exact birth time</a> settles this for you: it places the Sun to the minute and shows the rest of your chart at the same time.</p>\n<h2>Do cusp babies have two personalities?</h2>\n<p>Many sites describe a blended \"cusp personality\". By the calculation, the Sun sits in one sign at any moment, so your Sun sign is one sign. What is true is that a cusp birthday is a good reason to read the rest of your chart. The Sun sign is a single point; the Moon, the rising sign and the planets fill in the picture, and a full <a href=\"/en/astrology\">natal chart</a> shows all of them.</p>\n<h2>Questions about cusp birthdays</h2>\n<p>The quick answers below cover the dates people ask about most often.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "What sign is August 23?",
+      "tra_loi": "Usually Virgo: the Sun entered Virgo on August 23 in 53 of the 60 years from 1976 to 2035 (Vietnam time). In 2 years it entered on August 24, and someone born on August 23 that year is a Leo."
+    },
+    {
+      "cau_hoi": "What sign is March 21?",
+      "tra_loi": "It depends on the year and the time. Aries began on March 20 in 34 years and March 21 in 26 years. In a March 21 year, a person born before the change time is a Pisces."
+    },
+    {
+      "cau_hoi": "What if I don't know my birth time?",
+      "tra_loi": "If your birthday is not a change date, you don't need it. If it is, read both signs and see which description fits better, or ask your family for the time."
+    },
+    {
+      "cau_hoi": "Does the time zone really matter?",
+      "tra_loi": "Yes. In 2027, 7 of the 12 sign changes fall on a different calendar date in Vietnam than in Los Angeles, so always use the time zone of your birthplace."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia - Astrological sign",
+      "url": "https://en.wikipedia.org/wiki/Astrological_sign"
+    },
+    {
+      "ten": "Wikipedia - Equinox",
+      "url": "https://en.wikipedia.org/wiki/Equinox"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "Zodiac sign start dates",
+    "tieu_de": "When Aries and Virgo begin",
+    "phu": "Years out of 60, 1976 to 2035, Vietnam time (UTC+7)",
+    "cot": [
+      {
+        "nhan": "Aries, Mar 20",
+        "gia_tri": 34,
+        "nhan_so": "34 years"
+      },
+      {
+        "nhan": "Aries, Mar 21",
+        "gia_tri": 26,
+        "nhan_so": "26 years"
+      },
+      {
+        "nhan": "Virgo, Aug 22",
+        "gia_tri": 5,
+        "nhan_so": "5 years"
+      },
+      {
+        "nhan": "Virgo, Aug 23",
+        "gia_tri": 53,
+        "nhan_so": "53 years"
+      },
+      {
+        "nhan": "Virgo, Aug 24",
+        "gia_tri": 2,
+        "nhan_so": "2 years"
+      }
+    ],
+    "nhan_manh": [
+      2,
+      4
+    ],
+    "alt": "Bar chart of Aries and Virgo start dates over 60 years, 1976 to 2035: Virgo began on August 22, 23 or 24 depending on the year",
+    "chu_thich": "Data: the moment the Sun enters each sign, computed with Hieuban's solar-term function, shown in Vietnam time."
+  }
+}

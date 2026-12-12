@@ -19,6 +19,8 @@ const dsEn: BaiKhoiTao[] = docThuMuc(new URL("en-dot-1/", THU_MUC));
 // BLOG-HOP đợt 1: 4 bài số liệu, mỗi bài hai bản (hop-dot-1-vi/, hop-dot-1-en/) viết từ cùng một hộp dữ kiện.
 const dsHopVi: BaiKhoiTao[] = docThuMuc(new URL("hop-dot-1-vi/", THU_MUC));
 const dsHopEn: BaiKhoiTao[] = docThuMuc(new URL("hop-dot-1-en/", THU_MUC));
+// BLOG-HOP đợt 2: trụ phương Tây (chiêm tinh, thần số, tarot, xem tướng, chỉ tay).
+const dsHop2: BaiKhoiTao[] = [...docThuMuc(new URL("hop-dot-2-vi/", THU_MUC)), ...docThuMuc(new URL("hop-dot-2-en/", THU_MUC))];
 
 // Chỉ hai mục này được phép còn cảnh báo: cần người thật (ảnh bìa, chuyên gia ký).
 const DUOC_CANH_BAO = new Set(["anh_bia", "chuyen_gia"]);
@@ -27,7 +29,7 @@ test("có bài khởi tạo cho đủ ba mảng chưa có bài", () => {
   for (const m of ["kinh_dich", "bat_tu", "phong_thuy"]) assert.ok(ds.some((b) => b.mang === m), `thiếu bài mảng ${m}`);
 });
 
-for (const b of [...ds, ...dsKw6t, ...dsT3, ...dsEn, ...dsHopVi, ...dsHopEn]) {
+for (const b of [...ds, ...dsKw6t, ...dsT3, ...dsEn, ...dsHopVi, ...dsHopEn, ...dsHop2]) {
   test(`kiểm định CMS: ${b.slug}`, () => {
     const kq = kiemDinhBai({ ...b, noi_dung: noiDungLexical(b.html), ky_ten: "ban_bien_tap" });
     const loi = kq.muc.filter((m) => m.muc_do === "loi" || m.chan);

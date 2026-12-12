@@ -1,0 +1,109 @@
+{
+  "slug": "face-reading-by-age-100-year-map",
+  "ban_goc_slug": "xem-tuong-mat-theo-tuoi-ban-do-luu-nien",
+  "ngon_ngu": "en",
+  "hop": "luu-nien",
+  "mang": "nhan_tuong",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Face Reading by Age: The 100-Year Map of Your Face",
+  "tu_khoa_chinh": "face reading by age",
+  "tu_khoa_phu": [
+    "chinese face reading age map",
+    "face map ages",
+    "yearly face position",
+    "face reading age 41",
+    "men left women right face reading"
+  ],
+  "the": [
+    "Face reading",
+    "Age map",
+    "Classical texts"
+  ],
+  "mo_ta_ngan": "Classical Chinese face reading assigns every age from 1 to 100 to one point on the face: childhood on the ears, youth on the forehead, midlife on the eyes and nose, later years on the chin. Here is the full map from Hieuban's face-reading library and how to find your point.",
+  "tra_loi_nhanh": "Face reading by age reads the one point on your face that matches your age this year. The classical map has 100 points: ears for ages 1 to 14, forehead 15 to 30, eyebrows 31 to 34, eyes 35 to 40, nose and cheekbones 41 to 50, mouth area 51 to 60, chin and jaw 61 to 75, then a ring of 12 points. Ages are East Asian ages; women read the mirror side.",
+  "meta": {
+    "title": "Face Reading by Age: The 100-Year Map of Your Face",
+    "description": "Face reading by age: every age from 1 to 100 maps to one point on the face, from the ears and forehead to the nose and chin. Full table and the left-right rule."
+  },
+  "html": "<p><strong>Face reading by age</strong> is how classical Chinese physiognomy reads the face one year of life at a time. Each age from 1 to 100 is assigned to a single point, called the yearly position. In the year you turn a given age, a face reader looks at that exact spot. The map below comes from Hieuban's face-reading library, built on the Shen Xiang Quan Bian, a face-reading manual reprinted in the imperial compendium of 1725.</p>\n<h2>The map runs from the ears to the forehead and down to the chin</h2>\n<p>The order follows a life: childhood on the ears, youth on the forehead, the working years on the eyes and nose, midlife around the mouth, and old age on the chin. After the 100th point the count starts again.</p>\n<table><thead><tr><th>Ages</th><th>Area of the face</th><th>Points</th></tr></thead><tbody>\n<tr><td>1 to 14</td><td>Both ears</td><td>14</td></tr>\n<tr><td>15 to 30</td><td>Forehead, from the hairline down to the space between the brows</td><td>16</td></tr>\n<tr><td>31 to 34</td><td>Eyebrows</td><td>4</td></tr>\n<tr><td>35 to 40</td><td>Eyes</td><td>6</td></tr>\n<tr><td>41 to 50</td><td>Nose and cheekbones</td><td>10</td></tr>\n<tr><td>51 to 60</td><td>Philtrum, smile lines and mouth</td><td>10</td></tr>\n<tr><td>61 to 75</td><td>Chin and jaw</td><td>15</td></tr>\n<tr><td>76 to 100</td><td>A ring of 12 points named after the earthly branches</td><td>25</td></tr>\n</tbody></table>\n<h2>Ages people ask about most</h2>\n<ul>\n<li>Age 15: Huo Xing, the top center of the forehead at the hairline. Age 16: Tian Zhong.</li>\n<li>Age 28: Yin Tang, the point between the inner ends of the eyebrows.</li>\n<li>Ages 35 and 36: Tai Yang and Tai Yin, the two eyes.</li>\n<li>Age 41: Shan Gen, the bridge of the nose between the eyes. Ages 44 and 45: Nian Shang and Shou Shang along the nose.</li>\n<li>Age 48: Zhun Tou, the tip of the nose. Ages 49 and 50: Lan Tai and Ting Wei, the two nostril wings.</li>\n<li>Age 51: Ren Zhong, the philtrum. Age 60: Shui Xing, the mouth. Age 61: Cheng Jiang, just below the lower lip.</li>\n<li>Age 71: Di Ge, the center of the chin. From age 76 the points circle the face through the 12 branches, starting with the Rat position at the chin.</li>\n</ul>\n<h2>The ages on the map are East Asian ages</h2>\n<p>Classical texts count East Asian age: you are 1 at birth and add a year at each Lunar New Year. Someone who is 40 by Western reckoning is usually at point 41 or 42. Use your Western age and you will look one or two points off. Hieuban's face reading tool converts to East Asian age from your lunar birth year for you.</p>\n<h2>Men left, women right: why the sides switch</h2>\n<p>The yearly-position verse in the Shen Xiang Quan Bian opens with the line «欲識流年運氣行男左女右各分形»: to know where the luck of each year travels, men read the left side and women the right, each by their own form. For points that come in pairs, such as the ears, eyes and cheekbones, a man reads the left one first and a woman switches to the right. Points on the center line, such as Yin Tang, Shan Gen and Ren Zhong, are the same for everyone.</p>\n<h2>How to do face reading by age yourself</h2>\n<ol>\n<li>Work out your East Asian age this year (current lunar year minus your lunar birth year, plus 1).</li>\n<li>Find the point for that age in the table; for a paired point, women look at the right side.</li>\n<li>Look at the spot in good light: is it clear and full, or is there a new mark, mole or line?</li>\n<li>Read the meaning of the face area that contains the point, keeping in mind that this is a traditional reading, not a firm prediction.</li>\n</ol>\n<p>The <a href=\"/en/face-reading\">face reading tool</a> walks you through a mirror check step by step and shows this year's point. Each area is explained on the <a href=\"/en/face-reading/face-areas\">face areas</a> pages.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Which point on the face is age 41?",
+      "tra_loi": "East Asian age 41 is Shan Gen, the bridge of the nose between the eyes. Ages 42 and 43 are Jing She and Guang Dian on either side of it."
+    },
+    {
+      "cau_hoi": "How many points are on the age map?",
+      "tra_loi": "100 points for ages 1 to 100. After 100 the count starts again from the beginning."
+    },
+    {
+      "cau_hoi": "Can I use my Western age?",
+      "tra_loi": "Better not. The texts use East Asian age, usually one or two years higher than your Western age, so your Western age points to the wrong spot."
+    },
+    {
+      "cau_hoi": "Does men left, women right apply to palm reading too?",
+      "tra_loi": "In the face-reading manual the rule is about yearly positions on the face. Which hand to read in palmistry is a separate convention."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Shen Xiang Quan Bian, in the Gujin Tushu Jicheng (Chinese Wikisource)",
+      "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90"
+    },
+    {
+      "ten": "Wikipedia - Physiognomy",
+      "url": "https://en.wikipedia.org/wiki/Physiognomy"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "The map runs from the ears",
+    "tieu_de": "Face reading by age: ages on each area of the face",
+    "phu": "100 yearly positions, East Asian age · Shen Xiang Quan Bian",
+    "cot": [
+      {
+        "nhan": "Ears (1–14)",
+        "gia_tri": 14,
+        "nhan_so": "14 ages"
+      },
+      {
+        "nhan": "Forehead (15–30)",
+        "gia_tri": 16,
+        "nhan_so": "16 ages"
+      },
+      {
+        "nhan": "Eyebrows (31–34)",
+        "gia_tri": 4,
+        "nhan_so": "4 ages"
+      },
+      {
+        "nhan": "Eyes (35–40)",
+        "gia_tri": 6,
+        "nhan_so": "6 ages"
+      },
+      {
+        "nhan": "Nose, cheeks (41–50)",
+        "gia_tri": 10,
+        "nhan_so": "10 ages"
+      },
+      {
+        "nhan": "Mouth area (51–60)",
+        "gia_tri": 10,
+        "nhan_so": "10 ages"
+      },
+      {
+        "nhan": "Chin, jaw (61–75)",
+        "gia_tri": 15,
+        "nhan_so": "15 ages"
+      },
+      {
+        "nhan": "Ring of 12 (76–100)",
+        "gia_tri": 25,
+        "nhan_so": "25 ages"
+      }
+    ],
+    "nhan_manh": [
+      1
+    ],
+    "alt": "Bar chart of the 100-year face map: ears cover 14 ages, the forehead 16, then the eyes, nose, mouth, chin and a ring of 12 points",
+    "chu_thich": "Data: Hieuban's face-reading library, following the yearly-position verse in the Shen Xiang Quan Bian; ages are East Asian ages."
+  }
+}
