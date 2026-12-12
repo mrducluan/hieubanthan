@@ -12,12 +12,12 @@ import { conToi, type NgayKM, type ViecKM } from "@/lib/ky-mon";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { chuKm } from "@/lib/chu/ky-mon";
 import { tenTheo } from "@/lib/ten-hien";
+import { nhanMuiGio, muiGioMay, utcMay, UTC_VN } from "@/lib/mui-gio-may";
 
 // RS-5 PR 3: đủ 11 việc như la bàn /ky-mon (trước thiếu 4 việc — chọn ngày thì không xem được giờ cho các việc này). Tên việc
 // theo ngôn ngữ ở lib/chu/ky-mon.ts (thứ tự giữ như cũ).
 const THU_TU_VIEC: ViecKM[] = ["gap_go", "ky_ket", "di_xa", "giay_to", "hoa_giai", "mo_thi_truong", "ra_mat", "canh_tranh",
   "chinh_doi_ngu", "thu_no", "tinh_tam"];
-const utcMay = () => Math.round((-new Date().getTimezoneOffset() / 60) * 4) / 4;
 
 async function layNgay(than: object, signal?: AbortSignal): Promise<NgayKM | null> {
   try {
@@ -36,23 +36,28 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
   const { ngonNgu } = useNgonNgu();
   const t = chuKm(ngonNgu === "en");
   const duong = useDuong();
+  // KM-TZ: giờ theo múi giờ máy người xem vào ngày đã chọn (trước cố định giờ Việt Nam). Máy chủ không biết → lượt đầu
+  // của trình duyệt mới gọi engine, nên không lệch hydrate.
+  const [utc, setUtc] = useState<number | null>(null);
+  useEffect(() => { setUtc(utcMay(ngay) ?? UTC_VN); }, [ngay]);
   useEffect(() => {
+    if (utc === null) return;
     const ctrl = new AbortController();
     setDangTai(true);
     setHong(false);
-    void layNgay({ ngay, viec, utc: 7 }, ctrl.signal).then((j) => {
+    void layNgay({ ngay, viec, utc }, ctrl.signal).then((j) => {
       if (ctrl.signal.aborted) return;
       setDangTai(false);
       if (j) setN(j); else setHong(true);
     });
     return () => ctrl.abort();
-  }, [ngay, viec, lan]);
+  }, [ngay, viec, lan, utc]);
   if (hong && !n) return null;                    // engine chưa trả lời lần nào → không hiện khối (như trước)
   const dungViec = n?.viec?.ma === viec;
   return (
     <section aria-labelledby="km-theo-ngay" aria-busy={dangTai} className="mt-8 rounded-2xl border border-line/70 p-5" data-testid="ky-mon-theo-ngay">
       <h2 id="km-theo-ngay" className="text-xl">{t.tn_tieu_de(nhan)}</h2>
-      <p className="mt-1 text-sm text-fg-muted">{t.tn_mo_ta}</p>
+      <p className="mt-1 text-sm text-fg-muted" data-testid="km-theo-ngay-mo-ta">{t.tn_mo_ta(utc === null || utc === UTC_VN ? t.mg_vn_ten : nhanMuiGio(utc, muiGioMay()))}</p>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t.tn_viec_aria}>
         {THU_TU_VIEC.map((ma) => (
           <button key={ma} type="button" aria-pressed={viec === ma}
@@ -97,7 +102,7 @@ export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo, khongLink = fals
     let song = true;
     const d = new Date();
     setGio(d.getHours() * 60 + d.getMinutes());
-    void layNgay({ utc: utcMay(), huong_hop: khoa ? khoa.split("|") : [] }).then((j) => { if (song) setN(j); });
+    void layNgay({ utc: utcMay() ?? UTC_VN, huong_hop: khoa ? khoa.split("|") : [] }).then((j) => { if (song) setN(j); });
     return () => { song = false; };
   }, [khoa]);
   if (!n?.hop_menh) return null;                 // engine cũ / lỗi → không hiện

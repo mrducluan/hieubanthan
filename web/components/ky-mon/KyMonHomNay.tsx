@@ -9,6 +9,7 @@ import { conToi, type NgayKM } from "@/lib/ky-mon";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { chuKm } from "@/lib/chu/ky-mon";
 import { tenTheo } from "@/lib/ten-hien";
+import { utcMay } from "@/lib/mui-gio-may";
 
 /** Các khung còn lại trong ngày (kể cả khung đang đi) có hướng thuận, giờ thức trước. */
 export function khungConLai(n: NgayKM, phutMay: number): NgayKM["gio"] {
@@ -25,7 +26,7 @@ export function KyMonHomNay({ ngay }: { ngay: string }) {
   useEffect(() => {
     const d = new Date();
     setGio(d.getHours() * 60 + d.getMinutes());
-    const utc = Math.round((-d.getTimezoneOffset() / 60) * 4) / 4;
+    const utc = utcMay(ngay) ?? 7;
     let song = true;
     fetch("/api/ky-mon/ngay", kemNgonNgu("/api/ky-mon/ngay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ngay, utc }) }))
       .then((r) => (r.ok ? r.json() : null)).then((j: NgayKM | null) => { if (song && j?.gio) setN(j); }).catch(() => {});
