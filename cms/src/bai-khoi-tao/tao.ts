@@ -200,7 +200,7 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
   return da;
 }
 
-const tieuDeH2 = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").trim());
+const tieuDeH2 = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]!.replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim());
 const LA_HOI_DAP = /^(câu hỏi thường gặp|questions about|frequently asked|quick answers)/i;
 
 /** BLOG-HOP đợt 2 (chủ dự án 2026-12-12: "image SEO chuẩn như bản VI, đồng bộ tiêu chí") — ba ảnh trong thân bài theo khuôn
