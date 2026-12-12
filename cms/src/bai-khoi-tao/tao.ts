@@ -57,6 +57,18 @@ export const LO_HOI_DAP: LoBai = {
   xuatBan: false,
 };
 
+/** BLOG-EN ý 4 (chủ dự án giao 2026-12-11): 8 bài tiếng Anh đầu cho /en/blog — 4 mảng đã mở bản Anh + góc phong tục Việt.
+ *  Số liệu lấy từ engine (Tết 6/2/2027, Lập xuân 4/2/2027, năm Đinh Mùi, mệnh quái ví dụ, Kim lâu, Tam tai, xông đất). NHÁP
+ *  "Gửi duyệt", KHÔNG tự xuất bản (QTE-1b: người đọc tiếng Anh bản xứ duyệt trước); `ban_goc` nối bài Việt cùng chủ đề nếu có. */
+export const LO_EN_DOT_1: LoBai = {
+  thuMuc: path.join(THU_MUC, "en-dot-1"),
+  nguonAnh: "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (blog tiếng Anh đợt 1)",
+  ghiChu: "BLOG-EN đợt 1: bài tiếng Anh do ban biên tập soạn, số liệu chạy bằng engine Hiểu Bản Thân ngày 11/12/2026. Trước khi "
+    + "xuất bản: nhờ người đọc tiếng Anh bản xứ duyệt giọng văn, gắn ảnh bìa (bấm \"Chuẩn hoá\" để vẽ), kiểm lại link /en/….",
+  nhan: "BLOG-EN",
+  xuatBan: false,
+};
+
 export function docBaiKhoiTao(lo: LoBai = LO_BLOG6): BaiKhoiTao[] {
   if (!existsSync(lo.thuMuc)) return [];
   return readdirSync(lo.thuMuc).filter((f) => f.endsWith(".json")).sort()
@@ -118,13 +130,17 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
       anh.push({ ...a, id: daTai.get(a.ten_tep) ?? null });
     }
     const bia = anh.find((a) => a.vi_tri === "bia")?.id ?? undefined;
+    // BLOG-EN: bài tiếng Anh nối bài Việt cùng chủ đề (hreflang) khi bài đó đã có — không có thì để trống, Chủ biên nối sau.
+    const goc = b.ban_goc_slug ? (await payload.find({ collection: "bai-viet", where: { slug: { equals: b.ban_goc_slug } },
+      limit: 1, depth: 0, req })).docs[0]?.id : undefined;
     const khoi = htmlSangKhoi(b.html).filter((k): k is NutLexical => k.type !== "__anh");
     const moi = await payload.create({
       collection: "bai-viet", req, draft: true, context: { boQuaLamMoi: true },
       data: {
         // Thiếu ảnh (đoạn "[Ảnh chưa nhập") thì kiểm định chặn "Gửi duyệt" → để "Đang viết" tới khi chèn ảnh.
         _status: "draft", trang_thai_duyet: anh.every((a) => a.id != null) ? "cho_duyet" : "dang_viet", ghi_chu_duyet: lo.ghiChu,
-        tieu_de: b.tieu_de, slug: b.slug, mang: b.mang, loai_bai: b.loai_bai,
+        tieu_de: b.tieu_de, slug: b.slug, mang: b.mang, loai_bai: b.loai_bai, ngon_ngu: b.ngon_ngu ?? "vi",
+        ...(goc ? { ban_goc: goc } : {}),
         mo_ta_ngan: b.mo_ta_ngan, tra_loi_nhanh: b.tra_loi_nhanh,
         noi_dung: chenAnh(khoi, anh),
         hoi_dap: b.hoi_dap, nguon: b.nguon.map((n) => ({ ten: n.ten, ...(n.url ? { url: n.url } : {}) })),

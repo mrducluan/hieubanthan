@@ -1,0 +1,50 @@
+{
+ "slug": "zi-wei-dou-shu-12-palaces-beginners",
+ "mang": "tu_vi",
+ "tieu_de": "Zi Wei Dou Shu for Beginners: The 12 Palaces Explained",
+ "tu_khoa_chinh": "zi wei dou shu",
+ "tu_khoa_phu": [
+  "purple star astrology",
+  "12 palaces",
+  "life palace"
+ ],
+ "the": [
+  "Zi Wei Dou Shu",
+  "Palaces"
+ ],
+ "mo_ta_ngan": "Zi Wei Dou Shu maps your life onto twelve palaces and fourteen main stars. Here is how the palaces are laid out and how to read your first chart.",
+ "tra_loi_nhanh": "Zi Wei Dou Shu (Purple Star Astrology) is a Chinese chart system that places fourteen main stars and many minor stars into twelve palaces, each palace standing for one area of life such as career, wealth, partner or health. The chart is built from the lunar birth date, the birth hour and gender, and it is read by looking at a palace together with the three palaces that face and support it.",
+ "meta": {
+  "title": "Zi Wei Dou Shu for Beginners: The 12 Palaces",
+  "description": "What is Zi Wei Dou Shu? Learn the twelve palaces, the fourteen main stars and how to read a palace with its three partners, then cast your own chart."
+ },
+ "html": "<p>Zi Wei Dou Shu is a Chinese astrology system named after its leading star, Zi Wei, often called the Emperor star or the Purple Star. Instead of the Five Elements balance that BaZi uses, it builds a map: twelve boxes, called palaces, arranged in a ring, and a set of stars placed into them according to your birth moment.</p>\n<h2>What are the 12 palaces in Zi Wei Dou Shu?</h2>\n<p>Each palace covers one area of life. The first one, the Life Palace, is placed by your lunar birth month and birth hour; the other eleven follow in a fixed order around the ring.</p>\n<table><thead><tr><th>Palace</th><th>What it describes</th></tr></thead><tbody>\n<tr><td>Life</td><td>temperament, how you meet the world</td></tr>\n<tr><td>Siblings</td><td>brothers, sisters, close peers</td></tr>\n<tr><td>Spouse</td><td>partner and long relationships</td></tr>\n<tr><td>Children</td><td>children, students, creative output</td></tr>\n<tr><td>Wealth</td><td>how money comes in and goes out</td></tr>\n<tr><td>Health</td><td>energy and the body areas to look after</td></tr>\n<tr><td>Travel</td><td>life away from home, how others see you</td></tr>\n<tr><td>Friends</td><td>colleagues, staff, social circle</td></tr>\n<tr><td>Career</td><td>work style and direction</td></tr>\n<tr><td>Property</td><td>home, real estate, family assets</td></tr>\n<tr><td>Fortune</td><td>inner peace, habits, what you enjoy</td></tr>\n<tr><td>Parents</td><td>parents, bosses, official papers</td></tr>\n</tbody></table>\n<p>Read a short page for each on our <a href=\"/en/zi-wei-dou-shu/palaces\">palaces page</a>.</p>\n<h2>How do the main stars fit in?</h2>\n<p>Fourteen main stars are distributed across the palaces, from Zi Wei and Tian Fu to Qi Sha and Po Jun. Some palaces hold two main stars, some hold none; an empty palace borrows the stars of the palace opposite it. Each star also has a brightness that depends on the branch it sits in: the same star reads stronger in some positions than others. You can browse all fourteen on the <a href=\"/en/zi-wei-dou-shu/stars\">main stars page</a>.</p>\n<p>On top of the stars sit the Four Transformations, set by the stem of your birth year: Lu (Prosperity), Quan (Power), Ke (Fame) and Ji (Obstacle). They mark which stars are emphasised and where friction is likely.</p>\n<h2>Why read a palace with three others?</h2>\n<p>Practitioners rarely read a palace alone. The standard method looks at four palaces together: the palace itself, the one directly opposite, and the two that form a triangle with it. For the Career Palace that means also reading Wealth, Life and Travel. A weak Career Palace supported by strong partners reads very differently from one with no support.</p>\n<h2>How do the ten-year periods work?</h2>\n<p>Besides the fixed map, Zi Wei Dou Shu moves through the palaces over time. Each ten-year period, sometimes called a decade luck period, activates one palace, starting from the Life Palace at an age set by the chart's element pattern and moving clockwise or counter-clockwise depending on gender and the year's polarity. Within each decade, the yearly chart adds its own Four Transformations. This is why the same palace can feel quiet in one decade and busy in the next: the natal stars stay where they are, but the spotlight moves.</p>\n<h2>What do you need to cast a chart?</h2>\n<ul><li><strong>Birth date</strong>, which is converted to the lunar calendar. Hieuban uses the Vietnamese lunar calendar by default (time zone UTC+7) and lets you switch to the Chinese one; a few dates fall in different months between the two.</li><li><strong>Birth hour</strong>, as one of twelve two-hour periods. The hour moves the Life Palace, so without it the chart is only a sketch.</li><li><strong>Gender</strong>, which sets the direction of the ten-year periods.</li></ul>\n<h2>How to start reading your own chart</h2>\n<ol><li>Find your Life Palace and its main stars.</li><li>Read the three supporting palaces for the area you care about most.</li><li>Note where the Ji (Obstacle) transformation sits: it shows what needs patience, not what will go wrong.</li><li>Look at your current ten-year period, marked on the ring.</li></ol>\n<p>Cast a free chart on the <a href=\"/en/zi-wei-dou-shu\">Zi Wei Dou Shu calculator</a>. Treat it as a structured way to think about your life, not as a forecast.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Can I use Zi Wei Dou Shu without my birth hour?",
+   "tra_loi": "Only partly. The hour places the Life Palace, so every palace shifts with it. Without the hour you can read the stars' general qualities, but not which palace they fall in."
+  },
+  {
+   "cau_hoi": "What is the difference between Zi Wei Dou Shu and BaZi?",
+   "tra_loi": "Both start from the birth moment. BaZi reads the Five Elements across eight characters; Zi Wei Dou Shu places named stars into twelve life areas. Many readers use one to cross-check the other."
+  },
+  {
+   "cau_hoi": "Why do some palaces have no main star?",
+   "tra_loi": "The fourteen main stars do not fill all twelve palaces evenly. An empty palace is read through the stars of the opposite palace, plus its own minor stars."
+  },
+  {
+   "cau_hoi": "Is the Ji transformation bad?",
+   "tra_loi": "It marks friction or attachment around one star. Readers treat it as a place that needs care and patience rather than a sign of failure."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Zi Wei Dou Shu Quan Shu (Ming dynasty compilation)"
+  },
+  {
+   "ten": "Gu Sui Fu (classical Zi Wei verse)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}

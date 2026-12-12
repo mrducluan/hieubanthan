@@ -48,7 +48,10 @@ import * as migration_20261129_150000_blog_12_go_bai_mong from './20261129_15000
 import * as migration_20261129_180000_blog_13_mang_moi from './20261129_180000_blog_13_mang_moi';
 import * as migration_20261129_180100_blog_13_gan_mang from './20261129_180100_blog_13_gan_mang';
 import * as migration_20261209_005918_en_localization from './20261209_005918_en_localization';
-import * as migration_20261211_090000_bv_1_gop_cum from './20261211_090000_bv_1_gop_cum';
+import * as migration_20261211_180000_blog_en_dot_1 from './20261211_180000_blog_en_dot_1';
+import * as migration_20261211_180100_blog_en_nguon_bai_cu from './20261211_180100_blog_en_nguon_bai_cu';
+import * as migration_20261211_180200_blog_en_canonical_so from './20261211_180200_blog_en_canonical_so';
+import * as migration_20261211_190000_bv_1_gop_cum from './20261211_190000_bv_1_gop_cum';
 
 export const migrations = [
   {
@@ -302,8 +305,23 @@ export const migrations = [
     name: '20261209_005918_en_localization',
   },
   {
-    up: migration_20261211_090000_bv_1_gop_cum.up,
-    down: migration_20261211_090000_bv_1_gop_cum.down,
-    name: '20261211_090000_bv_1_gop_cum',
+    up: migration_20261211_180000_blog_en_dot_1.up,
+    down: migration_20261211_180000_blog_en_dot_1.down,
+    name: '20261211_180000_blog_en_dot_1',
+  },
+  {
+    up: migration_20261211_180100_blog_en_nguon_bai_cu.up,
+    down: migration_20261211_180100_blog_en_nguon_bai_cu.down,
+    name: '20261211_180100_blog_en_nguon_bai_cu',
+  },
+  {
+    up: migration_20261211_180200_blog_en_canonical_so.up,
+    down: migration_20261211_180200_blog_en_canonical_so.down,
+    name: '20261211_180200_blog_en_canonical_so',
+  },
+  {
+    up: migration_20261211_190000_bv_1_gop_cum.up,
+    down: migration_20261211_190000_bv_1_gop_cum.down,
+    name: '20261211_190000_bv_1_gop_cum',
   },
 ];

@@ -18,6 +18,8 @@ import { GoiMoCheo, type GoiMo } from "@/components/khung/GoiMoCheo";
 import { NhacToi } from "@/components/khung/NhacToi";
 import { useChuKD } from "@/components/kinh-dich/chu-kinh-dich";
 import { VanTron } from "@/components/huyen-hoc/CauHan";
+import { PHONG_HAN } from "@/lib/phong-han";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 export interface GocNhin { muc: Muc; nhan: string; tom_tat?: string; can_cu: string[] }
 export interface ThucChienLucHaoMuc {
@@ -302,7 +304,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               {dq.loi_kinh.map((l, i) => (
                 <div key={i}>
                   <p className="font-semibold text-fg">{l.chu ? c("dq.loi_chu") : ""}{l.tieu_de}</p>
-                  <p className="text-fg-muted" lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>「{l.han}」</p>
+                  <NapPhongHan /><p className="text-fg-muted" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>「{l.han}」</p>
                   <p className="text-fg-muted">{l.dich}{l.y ? ` — ${l.y}` : ""}</p>
                   {l.legge?.dich && (
                     <p className="text-fg-faint" data-testid="loi-legge">{c("dq.legge", { x: l.legge.nguoi_dich })}{l.legge.dich}</p>
@@ -311,7 +313,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
                   {l.nom_na && <p className="text-fg-faint">{c("dq.nom_na")}{l.nom_na}</p>}
                   {l.tieu_tuong && (
                     <p className="text-fg-faint" data-testid="tieu-tuong">
-                      {c("dq.tieu_tuong")}<span lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>「{l.tieu_tuong.han}」</span> — {l.tieu_tuong.dich}
+                      {c("dq.tieu_tuong")}<NapPhongHan /><span lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>「{l.tieu_tuong.han}」</span> — {l.tieu_tuong.dich}
                     </p>
                   )}
                   {l.trinh && <p className="text-fg-faint" data-testid="loi-trinh-di">{c("dq.trinh")}{l.trinh}</p>}

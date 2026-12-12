@@ -63,6 +63,7 @@ import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { useDuong } from "@/components/khung/NgonNgu";
 import { gopTenHien, tenTheo } from "@/lib/ten-hien";
+import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
 const CO_CO_LOI = new Set(["ty_conflict", "nam_phai"]);
 
@@ -388,6 +389,7 @@ export function TuVi() {
                 )}
 
                 <KhungLaSo chon={chiChon}>
+                  <NapPhongHan />
                   <LaSoTuVi ref={svgRef} ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")} ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten} gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)}
                     chon={chiChon} phaiDoSang={phaiDoSang} onChon={(c) => {
                       setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung" });

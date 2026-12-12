@@ -8,8 +8,9 @@ import { cn } from "@/lib/utils";
 
 export const THAN_BAI_ID = "than-bai";
 
-export function KhungBaiDoc({ mucLuc, tieuDe, ben, nguon, phut, children }: {
-  mucLuc: MucLuc[]; tieuDe: string; /** thẻ đặt dưới mục lục ở cột phải */ ben?: ReactNode; nguon: "cms" | "notfair"; phut?: number | null; children: ReactNode;
+export function KhungBaiDoc({ mucLuc, tieuDe, ben, nguon, phut, en = false, children }: {
+  mucLuc: MucLuc[]; tieuDe: string; /** thẻ đặt dưới mục lục ở cột phải */ ben?: ReactNode; nguon: "cms" | "notfair"; phut?: number | null;
+  /** BLOG-EN: chữ tiếng Anh */ en?: boolean; children: ReactNode;
 }) {
   const co = dangHienMucLuc(mucLuc);
   return (
@@ -17,9 +18,9 @@ export function KhungBaiDoc({ mucLuc, tieuDe, ben, nguon, phut, children }: {
       data-nguon-bai={nguon} data-khung-bai={co ? "hai-cot" : "mot-cot"}>
       <div className="mx-auto min-w-0 w-full max-w-3xl lg:mx-0">{children}</div>
       {co && (
-        <aside className="hidden lg:block" aria-label="Bên lề bài viết">
+        <aside className="hidden lg:block" aria-label={en ? "Article sidebar" : "Bên lề bài viết"}>
           <div className="sticky top-24 space-y-5">
-            <MucLucBai muc={mucLuc} thanId={THAN_BAI_ID} tieuDe={tieuDe} bien="canh" phut={phut} />
+            <MucLucBai muc={mucLuc} thanId={THAN_BAI_ID} tieuDe={tieuDe} bien="canh" phut={phut} en={en} />
             {ben}
           </div>
         </aside>
@@ -30,7 +31,7 @@ export function KhungBaiDoc({ mucLuc, tieuDe, ben, nguon, phut, children }: {
 
 /** Thanh mục lục DÍNH cho điện thoại / máy tính bảng — đặt ngay trên thân bài, TRỰC TIẾP trong cột bài (cột dài bằng
  *  bài → thanh dính suốt lúc đọc, dưới thanh đầu trang); ẩn ở màn hình lớn (đã có cột phải). */
-export function MucLucGon({ mucLuc, tieuDe, phut }: { mucLuc: MucLuc[]; tieuDe: string; phut?: number | null }) {
+export function MucLucGon({ mucLuc, tieuDe, phut, en = false }: { mucLuc: MucLuc[]; tieuDe: string; phut?: number | null; en?: boolean }) {
   if (!dangHienMucLuc(mucLuc)) return null;
-  return <MucLucBai muc={mucLuc} thanId={THAN_BAI_ID} tieuDe={tieuDe} bien="gon" phut={phut} />;
+  return <MucLucBai muc={mucLuc} thanId={THAN_BAI_ID} tieuDe={tieuDe} bien="gon" phut={phut} en={en} />;
 }

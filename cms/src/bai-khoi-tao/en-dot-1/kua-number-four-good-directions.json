@@ -1,0 +1,47 @@
+{
+ "slug": "kua-number-four-good-directions",
+ "ban_goc_slug": "cach-xem-huong-nha-hop-tuoi",
+ "mang": "phong_thuy",
+ "tieu_de": "Kua Number: Find Your Four Good Directions in Feng Shui",
+ "tu_khoa_chinh": "kua number",
+ "tu_khoa_phu": [
+  "east group west group",
+  "eight mansions",
+  "best feng shui directions"
+ ],
+ "the": [
+  "Feng Shui",
+  "Kua number"
+ ],
+ "mo_ta_ngan": "Your Kua number sorts you into the East or West group and gives four supportive directions. Learn how it is found, why the year starts in February and how to use it at home.",
+ "tra_loi_nhanh": "A Kua number is a figure from 1 to 9 worked out from your birth year and gender in the Eight Mansions school of feng shui. It places you in the East group (1, 3, 4, 9) or the West group (2, 6, 7, 8), and each group has four supportive directions for your desk, bed and door. The year changes at the Start of Spring, around February 4.",
+ "meta": {
+  "title": "Kua Number: Your Four Good Feng Shui Directions",
+  "description": "What is a Kua number? See how it is calculated from birth year and gender, which group you belong to, and how to use your four good directions."
+ },
+ "html": "<p>A Kua number is the starting point of Eight Mansions feng shui, the school that matches a person to the eight compass directions. It comes from your birth year and gender, and it decides which four directions are considered supportive for you and which four call for more care.</p>\n<h2>How is a Kua number calculated?</h2>\n<p>The calculation reduces the birth year to a single digit and applies a different rule for men and women, following the Lo Shu square. Two details catch people out:</p>\n<ul><li><strong>The year starts at the Start of Spring</strong>, around February 4, not on January 1 and not on the Lunar New Year. Someone born on January 20, 1990 uses 1989.</li><li><strong>There is no Kua 5</strong> in practice. A result of 5 becomes 2 for men and 8 for women.</li></ul>\n<p>Some examples from our calculator:</p>\n<table><thead><tr><th>Birth year</th><th>Male</th><th>Female</th></tr></thead><tbody>\n<tr><td>1985</td><td>6 (Qian, West)</td><td>9 (Li, East)</td></tr>\n<tr><td>1990</td><td>1 (Kan, East)</td><td>8 (Gen, West)</td></tr>\n<tr><td>2000</td><td>9 (Li, East)</td><td>6 (Qian, West)</td></tr>\n</tbody></table>\n<h2>East group and West group</h2>\n<p>Kua numbers 1, 3, 4 and 9 belong to the East group, whose supportive directions are North, South, East and Southeast. Kua numbers 2, 6, 7 and 8 belong to the West group: West, Northwest, Southwest and Northeast. Within a group, each number orders the same four directions differently.</p>\n<h2>What are the four good directions?</h2>\n<p>Each good direction has a traditional name and a theme:</p>\n<ul><li><strong>Sheng Qi</strong> - growth and new opportunities; often used for the desk or the front door.</li><li><strong>Tian Yi</strong> - health and recovery; often used for the bed head.</li><li><strong>Yan Nian</strong> - relationships and harmony.</li><li><strong>Fu Wei</strong> - stability and personal focus.</li></ul>\n<p>For example, a Kua 1 (Kan) person has Sheng Qi in the Southeast, Tian Yi in the East, Yan Nian in the South and Fu Wei in the North.</p>\n<h2>What about the four less supportive directions?</h2>\n<p>The other four directions are traditionally named Huo Hai, Wu Gui, Liu Sha and Jue Ming. In everyday use they are simply the directions you avoid for the things you can choose: the way you face at your desk, the wall behind your bed, the burner side of the stove. They are not a reason to fear a room or a house. Many people live well in homes whose front door faces one of these directions; they adjust where they sit and sleep instead.</p>\n<p>It also helps to keep the Kua number in proportion. Eight Mansions is one school among several. Flying Star feng shui, for example, looks at when a building was constructed and how energy moves through it year by year, and it can reach different conclusions about the same room. Light, air, a clear entrance and a bed that is not in the path of a door matter in every school, whatever your number.</p>\n<h2>How do you use your Kua number at home?</h2>\n<ol><li>Find your number with the <a href=\"/en/feng-shui\">feng shui calculator</a> (it handles the February boundary).</li><li>Measure the facing direction of your home with a phone compass or a map.</li><li>Before moving walls, change what is easy: the direction you face at your desk and the wall behind your bed.</li><li>If partners belong to different groups, give each person a good direction at their own desk or side of the bed, rather than arguing over the front door.</li></ol>\n<p>Rooms and layout matter as much as direction. Our <a href=\"/en/feng-shui/home-signs\">home signs guide</a> covers practical issues like doors in a straight line or a bed under a beam. None of this requires buying special objects; moving furniture is enough. Start with one change, live with it for a few weeks, and notice whether the room feels easier to use.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Why is my Kua number different on another website?",
+   "tra_loi": "Most differences come from the year boundary. Some sites use January 1 or the Lunar New Year; Eight Mansions uses the Start of Spring around February 4."
+  },
+  {
+   "cau_hoi": "What if my home faces one of my less supportive directions?",
+   "tra_loi": "That is common and is not a reason to move. Use your good directions where you sit and sleep, which you can change easily."
+  },
+  {
+   "cau_hoi": "Do couples need the same Kua group?",
+   "tra_loi": "No. Many couples are in different groups. Each person can use their own good directions for their desk and side of the bed."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Ba Zhai Ming Jing (Bright Mirror of the Eight Mansions)"
+  },
+  {
+   "ten": "Yang Zhai San Yao (Three Essentials of the Dwelling)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}

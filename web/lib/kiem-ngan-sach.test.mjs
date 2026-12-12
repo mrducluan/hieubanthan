@@ -18,3 +18,12 @@ test("thêm một độ đậm phông Hán (như PR #449: 108 → 216 khai báo)
   assert.deepEqual(soNganSach({ css_bo_cuc_gz: 67000, js_bo_cuc_gz: 259000, font_face: { "Noto Serif TC": 108 } }, ns), []);
   assert.equal(soNganSach({ css_bo_cuc_gz: 1, js_bo_cuc_gz: 1, font_face: { Lạ: 1 } }, ns).length, 1);
 });
+
+test("kiemTenPhongHan: tên phông chữ Hán viết tay phải có trong CSS bản build", async () => {
+  const { kiemTenPhongHan } = await import("../scripts/kiem-ngan-sach.mjs");
+  const ts = 'export const PHONG_HAN = `"Noto Serif TC", "Noto Serif TC Fallback", serif`;';
+  assert.equal(kiemTenPhongHan(ts, "@font-face{font-family:Noto Serif TC;src:url(a)}"), null);
+  assert.equal(kiemTenPhongHan(ts, "@font-face{font-family:'Noto Serif TC';}"), null);
+  assert.match(kiemTenPhongHan(ts, "@font-face{font-family:__Noto_x;}"), /không có trong CSS/);
+  assert.match(kiemTenPhongHan("const X = 1;", ""), /Không đọc được/);
+});

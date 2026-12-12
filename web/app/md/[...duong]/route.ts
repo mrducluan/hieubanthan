@@ -12,6 +12,7 @@ import { taoPricingMd } from "@/lib/pricing-md";
 import { urlDayDu } from "@/lib/seo";
 import { baiCms, tinhNangCms } from "@/lib/cms";
 import { htmlSangMd, locHtmlCms } from "@/lib/cms-html";
+import { suaHoiDap } from "@/lib/faq-sua";
 import { layDauNhieuTrang, layNoiDungTrang, mdKhoi } from "@/lib/noi-dung-trang";
 import { DUONG_SINH_NN, dmy, duongSinhNN, mucLucSinhNN, nuocSinhNN } from "@/lib/sinh-nuoc-ngoai";
 
@@ -48,7 +49,7 @@ export async function GET(_req: Request, { params: thamSo }: { params: Promise<{
     const md = [`# ${b.tieu_de}`, "", b.mo_ta_ngan ?? "", "",
       ...(b.tra_loi_nhanh ? ["## Trả lời nhanh", "", b.tra_loi_nhanh, ""] : []),
       htmlSangMd(locHtmlCms(b.noi_dung_html).html), "",
-      ...((b.hoi_dap ?? []).length ? ["## Câu hỏi thường gặp", "", ...(b.hoi_dap ?? []).flatMap((h) => [`### ${h.cau_hoi}`, "", h.tra_loi, ""])] : []),
+      ...(suaHoiDap(b.hoi_dap ?? []).length ? ["## Câu hỏi thường gặp", "", ...suaHoiDap(b.hoi_dap ?? []).flatMap((h) => [`### ${h.cau_hoi}`, "", h.tra_loi, ""])] : []),
       ...((b.nguon ?? []).length ? ["## Nguồn tham khảo", "", ...(b.nguon ?? []).map((n) => `- ${n.url ? `[${n.ten}](${n.url})` : n.ten}`), ""] : []),
     ].join("\n").replace(/\n{3,}/g, "\n\n");
     return traMd(md, `/blog/${b.slug}`);

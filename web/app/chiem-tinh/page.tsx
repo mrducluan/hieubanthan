@@ -54,7 +54,7 @@ export default async function ChiemTinhPage() {
     const t = trangCongCuEn(DUONG)!;
     return (
       <TrangCongCu duong={DUONG}>
-        <div className="mx-auto max-w-5xl">
+        <div>
           <TieuDeMuc
             cap={1}
             nho="Metaphysics · Natal, Transit & Composite Chart"
@@ -72,7 +72,7 @@ export default async function ChiemTinhPage() {
   const h1 = nd.dau.h1 ?? MAC.h1;
   const dd = duongDanCongCu(DUONG, "Chiêm tinh");
   return (
-    <div className="mx-auto max-w-5xl">
+    <div>
       <JsonLd data={goiLd(
         { ...ldTrangWeb({ duong: DUONG, ten: h1, tomTat: MAC.moTa, about: ["Chiêm tinh", "Bản đồ sao", "Cung hoàng đạo"] }),
           mainEntity: { "@id": `${urlDayDu(DUONG)}#ung-dung` } },

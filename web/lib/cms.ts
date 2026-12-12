@@ -21,6 +21,8 @@ export type BaiCmsTomTat = {
   id: number; tieu_de: string; slug: string; mo_ta_ngan?: string | null; anh_bia?: AnhCms | null; slug_cu?: string[] | null;
   publishedAt?: string | null; updatedAt: string; mang?: string | null; the?: string[] | null;
   noindex?: boolean | null; dua_vao_llms?: boolean | null; tra_loi_nhanh?: string | null;
+  /** URL chuẩn khác do biên tập đặt (bài trùng ý định với trang kiến thức → canonical về trang đó). */
+  canonical?: string | null;
   meta?: { title?: string | null; description?: string | null; image?: AnhCms | null } | null;
   loai_bai?: LoaiBai | null;
   chuyen_muc?: ChuyenMucCms[] | null;
@@ -36,7 +38,7 @@ export type BaiCms = BaiCmsTomTat & {
   noi_dung_html?: string | null;
   hoi_dap?: { cau_hoi: string; tra_loi: string }[] | null;
   nguon?: { ten: string; url?: string | null }[] | null;
-  tu_khoa_chinh?: string | null; tu_khoa_phu?: string[] | null; canonical?: string | null;
+  tu_khoa_chinh?: string | null; tu_khoa_phu?: string[] | null;
   ky_ten?: "ban_bien_tap" | "tac_gia" | "tham_dinh" | null;
   tac_gia?: NguoiCms | null; nguoi_tham_dinh?: NguoiCms | null; ngay_tham_dinh?: string | null;
   bai_lien_quan?: BaiCmsTomTat[] | null; slug_cu?: string[] | null;
@@ -96,7 +98,7 @@ const tv = (o: Record<string, unknown>) => chuoiTruyVan(o).join("&");
 const CHON_TOM_TAT = {
   tieu_de: true, slug: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true, updatedAt: true, mang: true,
   the: true, noindex: true, dua_vao_llms: true, tra_loi_nhanh: true, meta: true, loai_bai: true, chuyen_muc: true, vecto: true,
-  slug_cu: true,
+  slug_cu: true, canonical: true,
 };
 
 /** Chuyên mục chỉ hợp lệ khi đã populate (object có ten + slug). */
@@ -240,6 +242,19 @@ export const anhCms = (a: AnhCms | null | undefined, co: "og" | "vua" | "nho" = 
     h: a.sizes?.[co]?.height || a.height || 675, alt: a.alt || "",
     // UI-BLOG: ảnh ban biên tập VẼ (BLOG-6/7) đã in sẵn tiêu đề + QR → thẻ danh sách dùng hình mảng thay vì lặp tiêu đề hai lần.
     coChu: Boolean(a.nguon_anh?.startsWith("Ban biên tập Hiểu Bản Thân vẽ minh hoạ")) } : null;
+
+/** BLOG-EN ý 3: srcset ảnh CMS theo các cỡ Payload đã sinh (nho 480 · vua 960 · lon 1600) — điện thoại tải ảnh ~480–960px
+ *  thay vì 960–1600px. Thiếu cỡ nào thì bỏ cỡ đó; không cỡ nào → undefined (dùng `src` như cũ). */
+export function srcSetCms(a: AnhCms | null | undefined): string | undefined {
+  if (!a || typeof a !== "object") return undefined;
+  const ds = (["nho", "vua", "lon"] as const)
+    .map((k) => a.sizes?.[k])
+    .filter((x) => Boolean(x?.url && x?.width))
+    .map((x) => `${x!.url} ${x!.width}w`);
+  return ds.length >= 2 ? ds.join(", ") : undefined;
+}
+/** Cột chữ bài đọc ≤ ~720px từ lg; nhỏ hơn thì gần trọn màn hình. */
+export const SIZES_ANH_BAI = "(min-width: 1024px) 720px, calc(100vw - 2rem)";
 
 /** Thời gian đọc ước tính (200 chữ/phút) từ HTML. */
 export function phutDoc(html: string | null | undefined): number {

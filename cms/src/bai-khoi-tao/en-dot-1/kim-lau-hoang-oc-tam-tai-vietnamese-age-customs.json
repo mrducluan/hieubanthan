@@ -1,0 +1,48 @@
+{
+ "slug": "kim-lau-hoang-oc-tam-tai-vietnamese-age-customs",
+ "mang": "xem_ngay",
+ "tieu_de": "Kim Lau, Hoang Oc and Tam Tai: Vietnamese Age Customs",
+ "tu_khoa_chinh": "vietnamese age customs",
+ "tu_khoa_phu": [
+  "kim lau",
+  "hoang oc",
+  "tam tai",
+  "lunar age"
+ ],
+ "the": [
+  "Vietnamese customs",
+  "Weddings",
+  "House building"
+ ],
+ "mo_ta_ngan": "Before a wedding or building a house, many Vietnamese families check three age customs: Kim Lau, Hoang Oc and Tam Tai. What each one means and how ages are counted.",
+ "tra_loi_nhanh": "Vietnamese age customs are folk rules families check before big steps. Kim Lau flags certain ages for weddings and house building, Hoang Oc is a six-step count used only for building, and Tam Tai is a three-year cycle tied to your zodiac sign. All three use the lunar age, which is one year more than most people expect, counted from the Lunar New Year.",
+ "meta": {
+  "title": "Kim Lau, Hoang Oc, Tam Tai: Vietnamese Age Customs",
+  "description": "What are Kim Lau, Hoang Oc and Tam Tai? A plain guide to the Vietnamese age customs families check before weddings and building a house."
+ },
+ "html": "<p>Vietnamese age customs are a set of folk rules about timing big life steps, mainly marriage and building a home. They are not part of BaZi or Zi Wei Dou Shu; they are household traditions, and families treat them with very different degrees of seriousness. Knowing how they work helps you have the conversation with relatives calmly.</p>\n<h2>How is lunar age counted?</h2>\n<p>All three customs use lunar age (tuoi mu): you are one year old at birth and gain a year at each Lunar New Year. So lunar age is your birth lunar year subtracted from the current lunar year, plus one. Someone born in 1998 is lunar age 30 in 2027. People born in January or early February belong to the previous lunar year, which shifts everything by one.</p>\n<h2>What is Kim Lau?</h2>\n<p>Kim Lau looks at the lunar age divided by nine. If the remainder is 1, 3, 6 or 8, the age is a Kim Lau age, each with a traditional name: Than (self), The (spouse), Tu (children) and Luc Suc (livestock, meaning household assets). Between 18 and 40 that gives these ages:</p>\n<table><thead><tr><th>Lunar age</th><th>Kim Lau type</th></tr></thead><tbody>\n<tr><td>19, 28, 37</td><td>Than</td></tr>\n<tr><td>21, 30, 39</td><td>The</td></tr>\n<tr><td>24, 33</td><td>Tu</td></tr>\n<tr><td>26, 35</td><td>Luc Suc</td></tr>\n</tbody></table>\n<p>For weddings the custom is usually checked against the bride's lunar age; for building, the age of the person whose name is on the project.</p>\n<h2>What is Hoang Oc?</h2>\n<p>Hoang Oc applies only to building or renovating a house. The age is counted around six steps - Nhat Cat, Nhi Nghi, Tam Dia Sat, Tu Tan Tai, Ngu Tho Tu and Luc Hoang Oc - and three of them (the third, fifth and sixth) are the ones the custom avoids for starting construction. The counting method has local variants, which is one reason two relatives can give you different answers.</p>\n<h2>What is Tam Tai?</h2>\n<p>Tam Tai is a three-year stretch that comes round every twelve years, set by your zodiac group. In 2027, the year of the Goat, the Pig, Cat (Rabbit) and Goat signs are in the third and final year of their Tam Tai. The custom advises a steadier pace with large commitments during those years.</p>\n<h2>How do Vietnamese age customs fit together?</h2>\n<p>The three customs answer different questions, which is why a family may check one and ignore the others. Kim Lau is about the person: is this an age when a wedding or a new house is traditionally avoided? Hoang Oc is only about building and starts from the same lunar age. Tam Tai is about the year: is your zodiac group in its three-year cycle right now? A house project, for example, is often checked against all three, while a wedding usually looks only at Kim Lau for the bride.</p>\n<p>A worked example: a woman born in 1999 is lunar age 29 in 2027. Twenty-nine divided by nine leaves 2, so it is not a Kim Lau age, and a wedding that year would pass this check. The same woman in 2028 would be 30, a remainder of 3, which falls on The. That is why couples sometimes hold the ceremony a few weeks earlier, before the Lunar New Year changes the count.</p>\n<h2>What do families actually do?</h2>\n<ul><li><strong>Borrow an age</strong>: for building, a relative of a suitable age is named as the nominal owner for the groundbreaking.</li><li><strong>Shift the date</strong>: hold the ceremony after the Lunar New Year, when the lunar age changes.</li><li><strong>Weigh it against real life</strong>: many couples decide that the right partner and the right finances matter more than a folk count.</li></ul>\n<p>Check your age for a given year with the <a href=\"/en/vietnamese-customs/house-building-age\">house building age calculator</a>, and pick dates with the <a href=\"/en/auspicious-dates\">auspicious dates calendar</a>.</p>",
+ "hoi_dap": [
+  {
+   "cau_hoi": "Does Kim Lau apply to the groom?",
+   "tra_loi": "In most Vietnamese families the wedding check is made on the bride's lunar age. For house building it is the owner's lunar age."
+  },
+  {
+   "cau_hoi": "Which years are Tam Tai for the Goat?",
+   "tra_loi": "The Pig, Cat (Rabbit) and Goat group has its Tam Tai in Snake, Horse and Goat years: 2025, 2026 and 2027 in the current cycle."
+  },
+  {
+   "cau_hoi": "Why do people give me different answers for Hoang Oc?",
+   "tra_loi": "There are several regional ways to count the six steps. Our calculator states which method it uses so the result can be compared."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Vietnamese folk custom (oral tradition)"
+  },
+  {
+   "ten": "Vietnamese lunar calendar (Ho Ngoc Duc algorithm, UTC+7)"
+  }
+ ],
+ "ngon_ngu": "en",
+ "loai_bai": "huong_dan"
+}

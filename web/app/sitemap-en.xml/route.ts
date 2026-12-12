@@ -14,6 +14,10 @@ import { GOC_EN, NGAY_SAU, THANG_SAU, THANG_TRUOC, VIEC_SEO, VIEC_THANG_SAU, con
 import { duongLichAm } from "@/lib/lich-am";
 import { banAnh } from "@/lib/duong-en";
 import { duongNamTuoiSitemap } from "@/lib/sitemap-nam-tuoi";
+import { dsBaiEn, dsChuyenMucEn, mangBaiEn } from "@/lib/blog-en";
+import { duongBaiEn, duongChuDeEn, duongTrangEn } from "@/lib/blog-en-chu-de";
+import { cacChuyenMuc } from "@/lib/cms";
+import { soTrang } from "@/lib/phan-trang";
 
 export const revalidate = 21600;
 
@@ -26,7 +30,8 @@ const VI_CUA_EN: Record<string, string> = { ...Object.fromEntries(Object.entries
   ...Object.fromEntries(CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => [c.en, c.vi])) };
 // Trang viết riêng dưới app/en (cờ `rieng`: trang vào /en, pháp lý) + trang công cụ rewrite.
 // LANG-3: trang chủ /en là rewrite của trang chủ bản Việt (không còn cờ `rieng`) nhưng VẪN phải có trong sitemap-en.
-const TINH = [...CAP_DUONG.filter((c) => c.mo && (c.rieng || c.vi === "/")).map((c) => c.en),
+// BLOG-EN: /en/blog không nằm đây — chỉ vào sitemap khi có bài index được (khối blog bên dưới), không khai trang noindex.
+const TINH = [...CAP_DUONG.filter((c) => c.mo && (c.rieng || c.vi === "/") && c.en !== "/en/blog").map((c) => c.en),
   ...CAP_DUONG.filter((c) => c.mo && !c.rieng && LA_CONG_CU_EN(c.vi)).map((c) => c.en)];
 
 // EN-ALL GĐ 3d: cụm kiến thức mở bản Anh (rewrite của trang cụm Việt) — trang cụm + mọi trang con có index, slug Anh từ
@@ -79,6 +84,26 @@ export async function GET() {
   for (const vi of await duongNamTuoiSitemap().catch(() => [] as string[])) {
     const en = banAnh(vi);
     if (en && !muc.some((m) => m.en === en)) muc.push({ en, vi });
+  }
+  // BLOG-EN: bài tiếng Anh (CMS, ngon_ngu = en, không noindex) + trang blog / chủ đề / chuyên mục có bài + phân trang.
+  // hreflang vi khi bài Anh trỏ `ban_goc` về bài Việt đã xuất bản (chiều ngược lại do chính trang bài khai). CMS lỗi → bỏ khối.
+  const baiEn = (await dsBaiEn({ emLoi: true })).filter((b) => !b.noindex);
+  if (baiEn.length && CAP_DUONG.some((c) => c.en === "/en/blog" && c.mo)) {
+    const capNhat = (ds: typeof baiEn) => ds.reduce<string | undefined>((a, b) => (b.updatedAt && (!a || b.updatedAt > a) ? b.updatedAt : a), undefined);
+    const trang = (goc: string, ds: typeof baiEn, vi?: string) => {
+      for (let n = 1; n <= soTrang(ds.length); n++) muc.push({ en: duongTrangEn(goc, n), ...(n === 1 && vi ? { vi } : {}), lastmod: capNhat(ds) });
+    };
+    trang("/en/blog", baiEn, "/blog");
+    for (const m of [...new Set(baiEn.map(mangBaiEn))]) trang(duongChuDeEn(m), baiEn.filter((b) => mangBaiEn(b) === m));
+    for (const cm of await dsChuyenMucEn().catch(() => [])) {
+      const ds = baiEn.filter((b) => cacChuyenMuc(b).some((c) => c.slug === cm.slug));
+      if (ds.length) trang(`/en/blog/category/${cm.slug}`, ds);
+    }
+    for (const b of baiEn) {
+      const g = b.ban_goc;
+      const vi = g && typeof g === "object" && g.slug && g.ngon_ngu !== "en" && g._status !== "draft" ? `/blog/${g.slug}` : undefined;
+      muc.push({ en: duongBaiEn(b.slug), ...(vi ? { vi } : {}), ...(b.updatedAt ? { lastmod: b.updatedAt } : {}) });
+    }
   }
   const dong = muc.map((m) => {
     const alt = [`<xhtml:link rel="alternate" hreflang="en" href="${xmlThoat(urlDayDu(m.en))}"/>`];

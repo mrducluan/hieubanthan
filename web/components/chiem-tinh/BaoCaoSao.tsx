@@ -136,7 +136,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
                 {thang.map((x) => {
                   const v = x[ht];
                   return (
-                    <td key={x.thang} className="text-center text-[11px] text-fg-muted" title={`${v.cung_ten}${v.nha ? ` · ${en ? "house" : "nhà"} ${v.nha}` : ""}`}>
+                    <td key={x.thang} className="text-center text-xs text-fg-muted" title={`${v.cung_ten}${v.nha ? ` · ${en ? "house" : "nhà"} ${v.nha}` : ""}`}>
                       {v.nha ? <b className="text-fg">{v.nha}</b> : <span>{v.cung_ten.slice(0, 3)}</span>}
                       {v.nghich_hanh && <sup className="text-moon">R</sup>}
                     </td>
@@ -195,7 +195,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
                           {kyChu(c.ky_transit)}
                         </button>
                       ))}
-                      {ch.length > 2 && <span className="text-[10px] text-fg-muted">+{ch.length - 2}</span>}
+                      {ch.length > 2 && <span className="text-xs text-fg-muted">+{ch.length - 2}</span>}
                     </div>
                   </td>
                 );
@@ -204,7 +204,7 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
           </tbody>
         </table>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-fg-muted">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-fg-muted">
         {(Object.keys(MAU_NHIP) as Nhip[]).filter((n) => kq.nhip[n]).map((n) => (
           <span key={n} className="inline-flex items-center gap-1.5">
             <span aria-hidden className="inline-block size-3 rounded-sm border border-line/60" style={{ background: MAU_NHIP[n] }} />
@@ -224,15 +224,15 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
           <p className="font-semibold text-fg">
             {cd.ten} · {nhanThang(t.thang, en)} — <span className={CHU_NHIP[t.nhip[cd.ma] ?? "binh"]}>{kq.nhip[t.nhip[cd.ma] ?? "binh"]?.ten}</span>
           </p>
-          <p className="mt-1 text-xs text-fg-muted">{kq.nhip[t.nhip[cd.ma] ?? "binh"]?.y}</p>
+          <p className="mt-1 text-sm text-fg-muted">{kq.nhip[t.nhip[cd.ma] ?? "binh"]?.y}</p>
           {tinHieu ? (
             <ul className="mt-3 space-y-3" data-testid="ct-tin-hieu">
               {tinHieu.map((x) => (
                 <li key={x.mo_dau} className="border-l-2 pl-3" style={{ borderColor: x.loai === "mo" ? "rgb(var(--jade))" : x.loai === "siet" ? "rgb(var(--chuy))" : "rgb(var(--gold))" }}>
-                  <p className="text-[13px] font-medium leading-snug text-fg">{x.mo_dau}</p>
-                  {x.tot && <p className="mt-1 text-xs leading-relaxed text-fg-muted"><b className="text-jade">{kq.nhan?.nhan_tot ?? (en ? "Upside" : "Điểm tốt")}:</b> {x.tot}</p>}
-                  {x.luu_y && <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-[rgb(var(--chuy-chu))]">{kq.nhan?.nhan_luu_y ?? (en ? "Watch for" : "Cần lưu ý")}:</b> {x.luu_y}</p>}
-                  {x.viec && <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-fg">{kq.nhan?.nhan_viec ?? (en ? "What to do" : "Việc nên làm")}:</b> {x.viec}</p>}
+                  <p className="font-medium leading-snug text-fg">{x.mo_dau}</p>
+                  {x.tot && <p className="mt-1.5 leading-relaxed text-fg"><b className="text-[rgb(var(--tot-chu))]">{kq.nhan?.nhan_tot ?? (en ? "Upside" : "Điểm tốt")}:</b> {x.tot}</p>}
+                  {x.luu_y && <p className="the-chuy mt-1.5 rounded-lg border px-3 py-2 leading-relaxed text-fg"><b className="text-[rgb(var(--chuy-chu))]">{kq.nhan?.nhan_luu_y ?? (en ? "Watch for" : "Cần lưu ý")}:</b> {x.luu_y}</p>}
+                  {x.viec && <p className="the-tot mt-1.5 rounded-lg border px-3 py-2 leading-relaxed text-fg"><b className="text-[rgb(var(--tot-chu))]">{kq.nhan?.nhan_viec ?? (en ? "What to do" : "Việc nên làm")}:</b> {x.viec}</p>}
                 </li>
               ))}
             </ul>
@@ -240,33 +240,33 @@ function LichNhip({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             <>
               {(t.ly_do[cd.ma]?.length ?? 0) > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {t.ly_do[cd.ma]!.map((l) => <li key={l} className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fg-muted">{l}</li>)}
+                  {t.ly_do[cd.ma]!.map((l) => <li key={l} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-fg-muted">{l}</li>)}
                 </ul>
               )}
               {chamThang.map((c) => (
-                <p key={`${c.transit}${c.natal}${c.loai}`} className="mt-2 text-xs leading-relaxed text-fg-muted">
+                <p key={`${c.transit}${c.natal}${c.loai}`} className="mt-2 text-sm leading-relaxed text-fg-muted">
                   <b className="text-fg">{c.ten_transit} → {c.ten_natal}</b> ({c.ten_loai}, {c.ngay.filter((n) => n.startsWith(t.thang)).map((n) => ngayDep(n, en)).join(", ")}): {c.loi}
                 </p>
               ))}
-              {cd.nha.includes(t.moc_tinh.nha ?? -1) && t.moc_tinh.y && <p className="mt-2 text-xs leading-relaxed text-jade">{t.moc_tinh.y}</p>}
-              {cd.nha.includes(t.tho_tinh.nha ?? -1) && t.tho_tinh.y && <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--chuy-chu))]">{t.tho_tinh.y}</p>}
+              {cd.nha.includes(t.moc_tinh.nha ?? -1) && t.moc_tinh.y && <p className="mt-2 text-sm leading-relaxed text-jade">{t.moc_tinh.y}</p>}
+              {cd.nha.includes(t.tho_tinh.nha ?? -1) && t.tho_tinh.y && <p className="mt-2 text-sm leading-relaxed text-[rgb(var(--chuy-chu))]">{t.tho_tinh.y}</p>}
             </>
           )}
           {tinHieu && nenO(cd, t.thang).map((n) => (
-            <p key={n.hanh_tinh} className="mt-3 text-xs leading-relaxed text-fg-muted" data-testid="ct-o-nen-loi">
+            <p key={n.hanh_tinh} className="mt-3 text-sm leading-relaxed text-fg-muted" data-testid="ct-o-nen-loi">
               <b className="text-fg">{en ? "Backdrop" : "Nền"} · {n.tieu_de}</b> ({n.khoang}): {n.y}
             </p>
           ))}
-          {tinHieu && <p className="mt-3 text-[11px] text-fg-faint">{cd.ranh_gioi}</p>}
+          {tinHieu && <p className="mt-3 text-xs text-fg-faint">{cd.ranh_gioi}</p>}
         </div>
       )}
       {nenGop.size > 0 && (
         <div className="mt-4 rounded-xl border border-line/70 bg-bg/45 p-4 text-sm" data-testid="ct-nen">
           <p className="font-semibold text-fg">{en ? "Backdrop of the period" : "Nền của cả giai đoạn"}</p>
-          {kq.nhan?.nen_giai_thich && <p className="mt-1 text-xs text-fg-muted">{kq.nhan.nen_giai_thich}</p>}
+          {kq.nhan?.nen_giai_thich && <p className="mt-1 text-sm text-fg-muted">{kq.nhan.nen_giai_thich}</p>}
           <ul className="mt-2 space-y-2">
             {[...nenGop.values()].map(({ n, mang }) => (
-              <li key={`${n.hanh_tinh}${n.nha}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
+              <li key={`${n.hanh_tinh}${n.nha}${n.tu_thang}`} className="text-sm leading-relaxed text-fg-muted">
                 <span className={cn("mr-1 text-base", n.loai === "mo" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kyChu(n.ky_hieu)}</span>
                 <b className="text-fg">{n.tieu_de}</b> · {n.khoang} · {mang.join(", ")}
                 <span className="mt-0.5 block">{n.y}</span>
@@ -305,12 +305,12 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
       </div>
       <motion.div key={cd.ma} initial={tinh ? false : { opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }} className="mt-4 space-y-4">
         <p className="text-sm leading-relaxed text-fg-muted">{cd.mo_ta}</p>
-        {cd.can_gio && <p className="rounded-xl border border-line bg-bg/45 p-3 text-xs text-fg-muted">{cd.can_gio}</p>}
+        {cd.can_gio && <p className="rounded-xl border border-line bg-bg/45 p-3 text-sm text-fg-muted">{cd.can_gio}</p>}
         {cd.goc.length > 0 && (
           <div className="grid gap-3 md:grid-cols-2">
             {cd.goc.map((g, i) => (
               <div key={g.nha} className="rounded-xl border border-line/70 bg-bg/45 p-4" data-testid="ct-chuoi-chu-tinh">
-                <div className="flex items-center justify-between gap-2 text-center text-xs">
+                <div className="flex items-center justify-between gap-2 text-center text-sm">
                   <div className="min-w-0 flex-1 rounded-lg border border-gold/40 bg-gold/10 px-2 py-2">
                     <p className="font-semibold text-fg">{en ? "House" : "Nhà"} {g.nha}</p>
                     <p className="truncate text-fg-muted">{g.cung_ten}</p>
@@ -326,9 +326,9 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
                     <p className="truncate text-fg-muted">{g.chu_tinh_cung_ten}</p>
                   </div>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-fg-muted">{g.loi}</p>
+                <p className="mt-3 text-sm leading-relaxed text-fg-muted">{g.loi}</p>
                 {cd.trong_nha.find((x) => x.nha === g.nha) && (
-                  <p className="mt-2 text-xs text-fg">
+                  <p className="mt-2 text-sm text-fg">
                     {cd.trong_nha.find((x) => x.nha === g.nha)!.hanh_tinh.map((h) => <span key={h.ma} className="mr-1 text-base" title={h.ten}>{kyChu(h.ky_hieu)}</span>)}
                     <span className="text-fg-muted">{cd.trong_nha.find((x) => x.nha === g.nha)!.loi}</span>
                   </p>
@@ -346,25 +346,25 @@ function MangDoiSong({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boo
           ))}
         </ul>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-xs">
+          <div className="rounded-xl border border-jade/40 bg-jade/5 p-3 text-sm">
             <p className="font-semibold text-jade-chu">{kq.nhip.mo_rong?.ten}</p>
             <p className="mt-1 text-fg-muted">{cd.thang_mo_rong.length ? cd.thang_mo_rong.map((t) => nhanThang(t, en)).join(" · ") : (en ? "No month stands out" : "Không tháng nào nổi bật")}</p>
           </div>
-          <div className="rounded-xl border border-[rgb(var(--chuy)/0.45)] bg-[rgb(var(--chuy)/0.06)] p-3 text-xs">
+          <div className="rounded-xl border border-[rgb(var(--chuy)/0.45)] bg-[rgb(var(--chuy)/0.06)] p-3 text-sm">
             <p className="font-semibold text-[rgb(var(--chuy-chu))]">{kq.nhip.sap_xep?.ten}</p>
             <p className="mt-1 text-fg-muted">{cd.thang_sap_xep.length ? cd.thang_sap_xep.map((t) => nhanThang(t, en)).join(" · ") : (en ? "No month stands out" : "Không tháng nào nổi bật")}</p>
           </div>
         </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-jade">{en ? "What to do" : "Việc nên làm"}</p>
-          <ul className="mt-1.5 space-y-1 text-sm text-fg-muted">{cd.viec.map((v) => <li key={v}>• {v}</li>)}</ul>
+        <div className="the-tot rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed text-fg">
+          <b className="font-semibold text-[rgb(var(--tot-chu))]">{en ? "What to do" : "Việc nên làm"}:</b>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">{cd.viec.map((v) => <li key={v}>{v}</li>)}</ul>
         </div>
         {(cd.nen ?? []).map((n) => (
-          <p key={`${n.hanh_tinh}${n.tu_thang}`} className="text-xs leading-relaxed text-fg-muted">
+          <p key={`${n.hanh_tinh}${n.tu_thang}`} className="text-sm leading-relaxed text-fg-muted">
             <b className="text-fg">{en ? "Backdrop" : "Nền"} · {n.tieu_de}</b> ({n.khoang}): {n.y}
           </p>
         ))}
-        <p className="text-[11px] text-fg-faint">{cd.ranh_gioi}</p>
+        <p className="text-xs text-fg-faint">{cd.ranh_gioi}</p>
       </motion.div>
     </Khoi>
   );
@@ -392,12 +392,12 @@ function DongMoc({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolean
               type="button"
               aria-pressed={i === chon}
               onClick={() => setChon(i)}
-              className={cn("flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-xs", i === chon ? "border-gold bg-gold/15" : "border-line/70 bg-bg/45")}
+              className={cn("flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm", i === chon ? "border-gold bg-gold/15" : "border-line/70 bg-bg/45")}
             >
               <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 bg-surface text-base" style={{ borderColor: MAU_GOC[cc.tinh_chat] }} aria-hidden>{kyChu(cc.ky_transit)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-fg">{cc.ten_transit} · {cc.ten_loai.split(" (")[0]} · {cc.ten_natal}</span>
-                <span className="block text-[11px] text-fg-muted">{cc.ngay.map((n) => ngayDep(n, en)).join(" · ")}</span>
+                <span className="block text-xs text-fg-muted">{cc.ngay.map((n) => ngayDep(n, en)).join(" · ")}</span>
               </span>
             </button>
           </li>
@@ -442,11 +442,11 @@ function DongMoc({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolean
         <p className="font-semibold text-fg">
           {kyChu(c.ky_transit)} {c.ten_transit} · {c.ten_loai} · {kyChu(c.ky_natal)} {c.ten_natal}
         </p>
-        <p className="mt-0.5 text-xs text-fg-muted">
+        <p className="mt-0.5 text-sm text-fg-muted">
           {c.ngay.map((n) => ngayDep(n, en)).join(" · ")}{c.ngay.length > 1 ? (en ? " (retrograde: several passes)" : " (nghịch hành: đi qua nhiều lần)") : ""}
         </p>
         <p className="mt-2 leading-relaxed text-fg-muted">{c.loi}</p>
-        {c.y_diem && <p className="mt-1 text-xs text-fg-faint">{en ? "This point stands for" : "Điểm này nói về"}: {c.y_diem}</p>}
+        {c.y_diem && <p className="mt-1 text-sm text-fg-faint">{en ? "This point stands for" : "Điểm này nói về"}: {c.y_diem}</p>}
       </div>
     </Khoi>
   );
@@ -462,9 +462,9 @@ function VongNamHan({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: bool
   return (
     <Khoi tinh={tinh} id="ct-nam-han">
       <TieuDe icon={<Compass className="size-3.5" aria-hidden />} nho={en ? "Profected year" : "Năm hạn"} lon={en ? "Which house your year activates" : "Năm nay trọng tâm rơi vào nhà nào"} />
-      <p className="mb-3 text-xs leading-relaxed text-fg-muted">{nh.gioi_thieu}</p>
+      <p className="mb-3 text-sm leading-relaxed text-fg-muted">{nh.gioi_thieu}</p>
       {nh.can_gio || !nh.nha ? (
-        <p className="rounded-xl border border-line bg-bg/45 p-3 text-xs text-fg-muted">{nh.can_gio}</p>
+        <p className="rounded-xl border border-line bg-bg/45 p-3 text-sm text-fg-muted">{nh.can_gio}</p>
       ) : (
         <div className="grid items-center gap-4 sm:grid-cols-[220px_1fr]">
           <svg viewBox={`0 0 ${S} ${S}`} className="mx-auto h-auto w-full max-w-[220px]" role="img" aria-label={nh.loi}>
@@ -499,7 +499,7 @@ function VongNamHan({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: bool
             <p className="font-semibold text-fg">{nh.ten_nha}</p>
             <p className="leading-relaxed text-fg-muted">{nh.loi}</p>
             <p className="leading-relaxed text-fg">{nh.chu_nam}</p>
-            <p className="text-xs text-fg-faint">{nh.tiep}</p>
+            <p className="text-sm text-fg-faint">{nh.tiep}</p>
           </div>
         </div>
       )}
@@ -519,9 +519,9 @@ function TongQuan({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
     <div className="grid gap-4 lg:grid-cols-2">
       <Khoi tinh={tinh} id="ct-diem-phuc">
         <TieuDe icon={<Coins className="size-3.5" aria-hidden />} nho={en ? "Lot of Fortune" : "Điểm Phúc"} lon={en ? "Where material fortune tends to flow" : "Nơi của cải dễ chảy về"} />
-        <p className="text-xs leading-relaxed text-fg-muted">{dp.gioi_thieu}</p>
+        <p className="text-sm leading-relaxed text-fg-muted">{dp.gioi_thieu}</p>
         {dp.can_gio || !dp.cung_ten ? (
-          <p className="mt-3 rounded-xl border border-line bg-bg/45 p-3 text-xs text-fg-muted">{dp.can_gio}</p>
+          <p className="mt-3 rounded-xl border border-line bg-bg/45 p-3 text-sm text-fg-muted">{dp.can_gio}</p>
         ) : (
           <div className="mt-3 space-y-2 text-sm">
             <div className="flex items-center gap-3">
@@ -529,8 +529,8 @@ function TongQuan({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
               <p className="font-semibold text-fg">{dp.cung_ten} {en ? dp.do_cung : String(dp.do_cung).replace(".", ",")}°{dp.nha ? ` · ${en ? "house" : "nhà"} ${dp.nha}` : ""}</p>
             </div>
             <p className="leading-relaxed text-fg-muted">{dp.loi}</p>
-            <p className="text-xs text-fg-faint">{dp.cach_tinh}</p>
-            <p className="text-[11px] text-fg-faint">{dp.ranh_gioi}</p>
+            <p className="text-sm text-fg-faint">{dp.cach_tinh}</p>
+            <p className="text-xs text-fg-faint">{dp.ranh_gioi}</p>
           </div>
         )}
       </Khoi>
@@ -562,30 +562,30 @@ function TongQuan({ kq, en, tinh }: { kq: KetQuaDuBao; en: boolean; tinh: boolea
             <div className="space-y-3 text-sm">
               {[{ k: en ? "Above horizon (outward)" : "Trên chân trời (hướng ra ngoài)", v: bc.tren }, { k: en ? "East (self-driven)" : "Đông (tự chủ động)", v: bc.dong }, { k: en ? "West (through others)" : "Tây (qua người khác)", v: bc.tay }].map((x) => (
                 <div key={x.k}>
-                  <p className="flex justify-between text-xs text-fg-muted"><span>{x.k}</span><b className="text-fg">{x.v}/10</b></p>
+                  <p className="flex justify-between text-sm text-fg-muted"><span>{x.k}</span><b className="text-fg">{x.v}/10</b></p>
                   <div className="mt-1 h-2 rounded-full bg-surface-2">
                     <motion.div className="h-2 rounded-full bg-gold" initial={tinh ? false : { width: 0 }} whileInView={{ width: `${x.v * 10}%` }} viewport={{ once: true }} transition={{ duration: 0.7 }} style={tinh ? { width: `${x.v * 10}%` } : undefined} />
                   </div>
                 </div>
               ))}
-              {bc.loi.map((l) => <p key={l} className="text-xs leading-relaxed text-fg-muted">{l}</p>)}
+              {bc.loi.map((l) => <p key={l} className="text-sm leading-relaxed text-fg-muted">{l}</p>)}
             </div>
           </div>
         ) : (
-          <p className="text-xs text-fg-muted">{en ? "Add your birth time to see planets by house." : "Thêm giờ sinh để xem hành tinh theo nhà."}</p>
+          <p className="text-sm text-fg-muted">{en ? "Add your birth time to see planets by house." : "Thêm giờ sinh để xem hành tinh theo nhà."}</p>
         )}
         <div className="mt-4 border-t border-line/60 pt-4">
-          <p className="text-xs font-semibold text-fg">{en ? "Aspect balance" : "Cân bằng góc chiếu"}</p>
+          <p className="text-sm font-semibold text-fg">{en ? "Aspect balance" : "Cân bằng góc chiếu"}</p>
           <div className="mt-2 flex h-3 overflow-hidden rounded-full" role="img" aria-label={gc.loi}>
             {(["thuan_nhip", "co_xat_truong_thanh", "hoi_tu"] as const).map((k) => (
               <motion.div key={k} style={{ background: MAU_GOC[k], ...(tinh ? { width: `${(gc[k] / tongGoc) * 100}%` } : {}) }}
                 initial={tinh ? false : { width: 0 }} whileInView={{ width: `${(gc[k] / tongGoc) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
             ))}
           </div>
-          <p className="mt-1.5 flex flex-wrap gap-x-3 text-[11px] text-fg-muted">
+          <p className="mt-1.5 flex flex-wrap gap-x-3 text-xs text-fg-muted">
             <span>{en ? "easy" : "êm"} {gc.thuan_nhip}</span><span>{en ? "tense" : "căng"} {gc.co_xat_truong_thanh}</span><span>{en ? "conjunct" : "trùng tụ"} {gc.hoi_tu}</span>
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-fg-muted">{gc.loi}</p>
+          <p className="mt-1 text-sm leading-relaxed text-fg-muted">{gc.loi}</p>
         </div>
       </Khoi>
     </div>
@@ -620,7 +620,7 @@ export function BaoCaoSao({ than, en }: { than: Record<string, unknown> | null; 
   }, [khoa, en]);
 
   if (!than) return null;
-  if (loi) return <p role="alert" className="text-xs text-[rgb(var(--chuy-chu))]">{loi}</p>;
+  if (loi) return <p role="alert" className="text-sm text-[rgb(var(--chuy-chu))]">{loi}</p>;
   if (!kq) return <div className="h-40 animate-pulse rounded-2xl border border-line/60 bg-surface/30" aria-busy="true" aria-label={en ? "Building report" : "Đang dựng báo cáo"} />;
   if (kq.chuyen_huong_tuoi) return null;
   return (

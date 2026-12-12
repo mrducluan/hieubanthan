@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { ghi } from "@/lib/do-luong";
-import { HaiVe } from "./KhungTransit";
+import { HaiVe, ViecLam } from "./KhungTransit";
 
 type Muc = "thuan" | "can_bang" | "can_chu_dong";
 interface MucHe { he: string; ten: string; nguon?: string; muc: Muc | null; ten_muc: string | null }
@@ -77,7 +77,7 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
       <div>
         <h3 className="text-lg font-semibold text-fg">{kq.tieu_de}</h3>
         <p className="mt-1 text-sm leading-relaxed text-fg-muted">{kq.giai_thich}</p>
-        {kq.loi_thieu && <p className="mt-2 rounded-lg border border-[rgb(var(--chuy))]/40 bg-[rgb(var(--chuy))]/5 p-2.5 text-xs text-fg">{kq.loi_thieu}</p>}
+        {kq.loi_thieu && <p className="mt-2 rounded-lg border border-[rgb(var(--chuy))]/40 bg-[rgb(var(--chuy))]/5 p-2.5 text-sm text-fg">{kq.loi_thieu}</p>}
       </div>
       <ul className="space-y-3">
         {kq.truc.map((t) => {
@@ -88,10 +88,10 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold text-fg">{t.ten}</p>
-                  <p className="text-xs text-fg-muted">{t.cau_hoi}</p>
+                  <p className="text-sm text-fg-muted">{t.cau_hoi}</p>
                 </div>
                 {t.quan_he !== "mot_phia" && (
-                  <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-medium", cung ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", cung ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>
                     {cung ? (en ? "Both sides agree" : "Hai phía cùng thấy") : (en ? "Different angles" : "Mỗi phía một mặt")}
                   </span>
                 )}
@@ -101,22 +101,22 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
                 {t.tay && <Chip ten={t.tay.ten} muc={t.tay.muc} ten_muc={t.tay.ten_muc} />}
               </div>
               <p className="mt-3 text-sm font-medium text-fg">{t.tieu_de}</p>
-              {t.ghep && <p className="mt-0.5 text-xs text-fg-muted">{t.ghep}</p>}
-              {t.theo_ban_do && <p className="mt-1 text-xs text-fg">{t.theo_ban_do}</p>}
+              {t.ghep && <p className="mt-0.5 text-sm text-fg-muted">{t.ghep}</p>}
+              {t.theo_ban_do && <p className="mt-1 text-sm text-fg">{t.theo_ban_do}</p>}
               <HaiVe sang={t.diem_sang} y={t.nen_de_y} en={en} nho />
-              <p className="mt-0.5 text-xs leading-relaxed text-fg-muted"><b className="text-fg">{en ? "What to do: " : "Việc nên làm: "}</b>{t.viec}</p>
+              <ViecLam chu={t.viec} en={en} nho />
               {t.tay && (t.tay.dau_hieu.length > 0 || t.tay.it_dau_hieu) && (
                 <div className="mt-2">
                   <button
                     type="button"
                     aria-expanded={dangMo}
                     onClick={() => { setMo(dangMo ? null : t.ma); if (!dangMo) ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "cau_noi_vi_sao", muc: t.ma }); }}
-                    className="inline-flex min-h-9 items-center text-xs text-gold hover:underline"
+                    className="inline-flex min-h-9 items-center text-sm text-gold hover:underline"
                   >
                     {dangMo ? (en ? "Hide the chart signs" : "Ẩn dấu hiệu trên bản đồ sao") : (en ? "Why the birth chart says this" : "Vì sao bản đồ sao nói vậy")}
                   </button>
                   {dangMo && (
-                    <ul className="mt-1 space-y-1 text-xs text-fg-muted">
+                    <ul className="mt-1 space-y-1 text-sm text-fg-muted">
                       {t.tay.dau_hieu.map((x) => (
                         <li key={x.loi} className="flex gap-2">
                           <span className={cn("shrink-0 font-semibold", x.chieu === "mo" ? "text-jade" : "text-[rgb(var(--chuy-chu))]")}>{kq.nhan_chieu[x.chieu]}:</span>

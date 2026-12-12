@@ -107,6 +107,8 @@ test("CTA chân bài đổi theo mảng: bài phong thuỷ mời xem nhà, bài 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(BAI_PT);
   const cta = page.getByTestId("cta-blog");
+  // BLOG-EN ý 2: bản tĩnh có sẵn trong HTML; bản tương tác (khối gợi mở, đo lường) tải khi người đọc cuộn gần tới.
+  await cta.scrollIntoViewIfNeeded();
   await expect(cta).toHaveAttribute("data-mang", "phong_thuy");
   await expect(cta).toContainText("phong thuỷ");
   await expect(page.getByTestId("cta-blog-nut")).toHaveAttribute("href", "/phong-thuy");
@@ -141,6 +143,7 @@ test("có hồ sơ trên máy: CTA mang luận giải nhỏ cá nhân hoá của
   await napHoSo(page);
   await page.goto(BAI_PT);
   const cta = page.getByTestId("cta-blog");
+  await cta.scrollIntoViewIfNeeded();
   await expect(cta).toHaveAttribute("data-ca-nhan", "1");
   const rieng = await page.getByTestId("cta-blog-rieng").innerText();
   expect(rieng.length).toBeGreaterThan(20);

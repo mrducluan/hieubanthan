@@ -21,7 +21,7 @@ import { BaoCaoSao } from "./BaoCaoSao";
 import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
-import { HaiVe, KhungTransit, QuaNha, type DocTransit, type KhungThoiGian } from "./KhungTransit";
+import { HaiVe, KhungTransit, QuaNha, ViecLam, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -466,13 +466,31 @@ export function KhungChiemTinh() {
       tinh_chat: t.tinh_chat ?? "hoi_tu",
     })) ?? [];
 
+  // Cung Mọc / Thiên Đỉnh — hai thẻ dựng một lần, đặt hai chỗ theo cỡ màn hình (lớp `lop` quyết chỗ nào hiện).
+  const khoiTruc = (lop: string) => kq?.truc && (
+    <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2", lop)}>
+      <div className="rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">
+        <p className="font-semibold text-gold">
+          {en ? "Ascendant" : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
+        </p>
+        <p className="mt-1.5 leading-relaxed text-fg">{kq.truc.asc.dien_giai}</p>
+      </div>
+      <div className="rounded-xl border border-jade/40 bg-jade/5 p-4 text-sm">
+        <p className="font-semibold text-jade">
+          {en ? "Midheaven (MC)" : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
+        </p>
+        <p className="mt-1.5 leading-relaxed text-fg">{kq.truc.mc.dien_giai}</p>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-6" data-testid="khung-chiem-tinh">
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
       <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="font-serif text-lg text-fg">{en ? "Your birth details" : "Thông tin lúc sinh"}</h2>
-          <p className="text-xs text-fg-muted">
+          <p className="text-sm text-fg-muted">
             {en ? "The more exact the birth time, the more exact the Rising sign and 12 houses." : "Giờ sinh càng đúng, Cung Mọc và 12 nhà càng chính xác."}
           </p>
         </div>
@@ -545,7 +563,7 @@ export function KhungChiemTinh() {
             </button>
           </div>
         </div>
-        {loi && <p role="alert" className="mt-3 text-xs text-[rgb(var(--chuy-chu))]">{loi}</p>}
+        {loi && <p role="alert" className="mt-3 text-sm text-[rgb(var(--chuy-chu))]">{loi}</p>}
       </form>
 
       {/* THANH CHUYỂN 3 CHẾ ĐỘ */}
@@ -608,7 +626,7 @@ export function KhungChiemTinh() {
       {tab === "ban_do" && kq?.hanh_tinh && (
         <div className="space-y-6" data-testid="ct-ket-qua-ban-do">
           {kq.ghi_chu_mat_trang && (
-            <div className="rounded-xl border border-gold/35 bg-gold/5 p-3.5 text-xs text-fg-muted" data-testid="ct-ghi-chu-mat-trang">
+            <div className="rounded-xl border border-gold/35 bg-gold/5 p-3.5 text-sm text-fg-muted" data-testid="ct-ghi-chu-mat-trang">
               {kq.ghi_chu_mat_trang}
             </div>
           )}
@@ -669,7 +687,7 @@ export function KhungChiemTinh() {
               </button>
             </div>
             {cheDoVong === "biwheel" && (
-              <div className="flex w-full flex-col gap-1.5 text-xs sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+              <div className="flex w-full flex-col gap-1.5 text-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
                 <label htmlFor="ct-ngay-xem" className="whitespace-nowrap text-fg-muted">
                   {en ? "Transit date:" : "Ngày xem vận hạn:"}
                 </label>
@@ -682,15 +700,15 @@ export function KhungChiemTinh() {
                   value={ngayXem}
                   onChange={(e) => doiNgayVanHan(e.target.value)}
                   aria-describedby={loiTransit ? "ct-loi-transit" : undefined}
-                  className="h-9 w-full rounded-lg border border-line bg-bg/70 px-2.5 text-xs text-fg sm:h-8 sm:w-auto"
+                  className="h-9 w-full rounded-lg border border-line bg-bg/70 px-2.5 text-sm text-fg sm:h-8 sm:w-auto"
                 />
-                {loiTransit && <p id="ct-loi-transit" role="alert" className="text-xs text-gold sm:basis-full">{loiTransit}</p>}
+                {loiTransit && <p id="ct-loi-transit" role="alert" className="text-sm text-gold sm:basis-full">{loiTransit}</p>}
               </div>
             )}
           </div>
 
           <div id="ct-ban-do" className="grid scroll-mt-28 grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 lg:row-start-2">
               <BanDoSaoSvg
                 hanhTinh={kq.hanh_tinh}
                 gocChieu={kq.goc_chieu ?? []}
@@ -735,63 +753,66 @@ export function KhungChiemTinh() {
               </div>
               {/* Điện thoại: chú giải gập lại để thẻ lời đọc lên sát vòng. */}
               <details className="mt-2 rounded-xl border border-line/60 bg-surface/30 px-3 py-2 lg:hidden">
-                <summary className="min-h-8 cursor-pointer text-xs font-medium text-fg-muted">{en ? "Legend & method" : "Chú giải màu và cách tính"}</summary>
+                <summary className="min-h-8 cursor-pointer text-sm font-medium text-fg-muted">{en ? "Legend & method" : "Chú giải màu và cách tính"}</summary>
                 <ChuGiaiBanDo en={en} />
-                {kq.phuong_phap_lich && <p className="mt-2.5 text-center text-[11px] text-fg-faint">{kq.phuong_phap_lich}</p>}
+                {kq.phuong_phap_lich && <p className="mt-2.5 text-center text-xs text-fg-faint">{kq.phuong_phap_lich}</p>}
               </details>
               <div className="hidden lg:block">
                 <ChuGiaiBanDo en={en} />
-                {kq.phuong_phap_lich && <p className="mt-2.5 text-center text-[11px] text-fg-faint">{kq.phuong_phap_lich}</p>}
+                {kq.phuong_phap_lich && <p className="mt-2.5 text-center text-xs text-fg-faint">{kq.phuong_phap_lich}</p>}
               </div>
+              {/* UI-CT2: máy tính đặt Cung Mọc / Thiên Đỉnh dưới vòng — cột trái không còn khoảng trống lớn. */}
+              {khoiTruc("mt-6 hidden lg:grid")}
             </div>
 
-            {/* Điện thoại: dải hành tinh → thẻ lời đọc ngay dưới vòng → Cung Mọc / Thiên Đỉnh. Máy tính giữ thứ tự cũ. */}
-            <div className="flex flex-col gap-4 lg:col-span-5 lg:flex-col-reverse">
-              <div ref={dayChipRef} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0" data-testid="ct-day-hanh-tinh">
-                {kq.hanh_tinh.map((p) => (
-                  <button
-                    key={p.ma}
-                    type="button"
-                    aria-pressed={htChon === p.ma}
-                    onClick={() => {
-                      setHtChon(p.ma);
-                      setCapGocChon(null);
-                    }}
-                    className={cn(
-                      "min-h-14 w-28 shrink-0 rounded-xl border p-2.5 text-left text-xs transition-colors sm:w-auto sm:shrink",
-                      htChon === p.ma ? "border-gold bg-gold/15 text-fg" : "border-line/70 bg-bg/45 text-fg-muted hover:text-fg",
-                    )}
-                  >
-                    <p className="font-semibold text-fg">{p.ky_hieu} {p.ten}</p>
-                    <p className="mt-0.5 text-[11px] text-gold">
-                      {p.cung_ten} {dc(p.do_cung)}° {p.nghich_hanh ? (en ? "(R)" : "(nghịch hành)") : ""}
-                    </p>
-                  </button>
-                ))}
-              </div>
+            {/* Dải hành tinh → thẻ lời đọc ngay cạnh vòng (mọi cỡ màn hình); Cung Mọc / Thiên Đỉnh: điện thoại ở đây, máy tính dưới vòng. */}
+            <div ref={dayChipRef} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-5 lg:col-span-12 lg:row-start-1 lg:grid-cols-7" data-testid="ct-day-hanh-tinh">
+              {kq.hanh_tinh.map((p) => (
+                <button
+                  key={p.ma}
+                  type="button"
+                  aria-pressed={htChon === p.ma}
+                  onClick={() => {
+                    setHtChon(p.ma);
+                    setCapGocChon(null);
+                  }}
+                  className={cn(
+                    "min-h-14 w-32 shrink-0 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors sm:w-auto sm:shrink",
+                    htChon === p.ma ? "border-gold bg-gold/15 text-fg" : "border-line/70 bg-bg/45 text-fg-muted hover:text-fg",
+                  )}
+                >
+                  <p className="font-semibold leading-snug text-fg">{p.ky_hieu} {p.ten}</p>
+                  <p className="mt-0.5 text-xs text-gold">
+                    {p.cung_ten} {dc(p.do_cung)}° {p.nghich_hanh ? (en ? "(R)" : "(nghịch hành)") : ""}
+                  </p>
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-2">
               {chiTietChon && (
-                <div className="scroll-mt-28 rounded-2xl border border-gold/45 bg-surface/50 p-4 text-sm" data-testid="ct-chi-tiet-hanh-tinh">
+                <div className="scroll-mt-28 rounded-2xl border border-gold/45 bg-surface/60 p-4 text-sm sm:p-5" data-testid="ct-chi-tiet-hanh-tinh">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold text-gold">
+                    <p className="text-base font-semibold text-gold">
                       {chiTietChon.ky_hieu} {chiTietChon.ten} {en ? "in" : "tại"} {chiTietChon.cung_ky_hieu} {chiTietChon.cung_ten} ({dc(chiTietChon.do_cung)}°)
                       {chiTietChon.nghich_hanh ? (en ? " · Retrograde (R)" : " · Nghịch hành (R)") : ""}
                       {chiTietChon.nha ? (en ? ` · House ${chiTietChon.nha}` : ` · Nhà ${chiTietChon.nha}`) : ""}
                     </p>
                     {chiTietChon.pham_gia && (
-                      <span className="rounded-full border border-jade/45 bg-jade/10 px-2.5 py-0.5 text-[11px] font-medium text-jade">
+                      <span className="rounded-full border border-jade/45 bg-jade/10 px-2.5 py-0.5 text-xs font-medium text-jade">
                         {chiTietChon.pham_gia.ten}
                       </span>
                     )}
                   </div>
-                  <HaiVe sang={chiTietChon.diem_sang} y={chiTietChon.nen_de_y} en={en} nho />
-                  <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.viec_ung_dung}</p>
+                  <HaiVe sang={chiTietChon.diem_sang} y={chiTietChon.nen_de_y} en={en} />
+                  <ViecLam chu={chiTietChon.viec_ung_dung} en={en} />
                   {chiTietChon.theo_nha ? (
-                    <div className="mt-2 border-t border-line/50 pt-2" data-testid="ct-theo-nha">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <div className="mt-4 border-t border-line/50 pt-3" data-testid="ct-theo-nha">
+                      <p className="eyebrow">
                         {en ? `In house ${chiTietChon.nha}` : `Ở nhà ${chiTietChon.nha}`}
                       </p>
-                      <HaiVe sang={chiTietChon.theo_nha.diem_sang} y={chiTietChon.theo_nha.nen_de_y} en={en} nho />
-                      <p className="mt-1 text-xs font-medium text-jade">{chiTietChon.theo_nha.viec_ung_dung}</p>
+                      <HaiVe sang={chiTietChon.theo_nha.diem_sang} y={chiTietChon.theo_nha.nen_de_y} en={en} />
+                      <ViecLam chu={chiTietChon.theo_nha.viec_ung_dung} en={en} />
                       {chiTietChon.theo_nha.ma_mau && chiTietChon.theo_nha.phai && (
                         <div className="mt-2">
                           <KiemChung loai="doi_song" mau={chiTietChon.theo_nha.ma_mau} phai={chiTietChon.theo_nha.phai} gon />
@@ -799,11 +820,11 @@ export function KhungChiemTinh() {
                       )}
                     </div>
                   ) : chiTietChon.y_nha && (
-                    <p className="mt-1.5 border-t border-line/50 pt-1.5 text-[11px] text-fg-muted">{chiTietChon.y_nha}</p>
+                    <p className="mt-3 border-t border-line/50 pt-2.5 text-sm leading-relaxed text-fg-muted">{chiTietChon.y_nha}</p>
                   )}
                   {noiVoi.length > 0 && (
-                    <div className="mt-2 border-t border-line/50 pt-2" data-testid="ct-dang-noi-voi">
-                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-fg-muted">{en ? "Linked with" : "Đang nối với"}</p>
+                    <div className="mt-4 border-t border-line/50 pt-3" data-testid="ct-dang-noi-voi">
+                      <p className="eyebrow">{en ? "Linked with" : "Đang nối với"}</p>
                       <ul className="mt-1 space-y-1">
                         {noiVoi.map((g) => {
                           const khac = g.diem_1 === chiTietChon.ma ? g.ten_diem_2 : g.ten_diem_1;
@@ -814,19 +835,19 @@ export function KhungChiemTinh() {
                                 type="button"
                                 aria-pressed={dang}
                                 onClick={() => { setCapGocChon(dang ? null : [g.diem_1, g.diem_2]); ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "noi_voi", muc: g.tinh_chat }); }}
-                                className={cn("flex min-h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-left text-xs", dang ? "border-gold bg-gold/10" : "border-transparent hover:border-line")}
+                                className={cn("flex min-h-10 w-full items-center gap-2 rounded-lg border px-2.5 text-left text-sm", dang ? "border-gold bg-gold/10" : "border-transparent hover:border-line")}
                               >
                                 <span aria-hidden style={{ color: MAU_GOC[g.tinh_chat] }}>{KY_GOC[g.loai] ?? "•"}</span>
                                 <span className="flex-1 text-fg">{khac} <span className="text-fg-muted">· {g.ten_loai.split(" (")[0]}</span></span>
-                                <span className="tabular-nums text-fg-faint">{en ? `${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`}</span>
+                                <span className="text-xs tabular-nums text-fg-faint">{en ? `${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`}</span>
                               </button>
                               {/* Lời riêng của đúng cặp hành tinh (engine CT-NB), không có thì lời chung của loại góc. */}
                               {dang && (
                                 <div className="px-2.5 pb-1.5" data-testid="ct-noi-voi-loi" aria-live="polite">
                                   {g.diem_sang || g.nen_de_y
                                     ? <HaiVe sang={g.diem_sang} y={g.nen_de_y} en={en} nho />
-                                    : <p className="mt-1 text-xs leading-relaxed text-fg-muted">{g.cach_doc}</p>}
-                                  {g.viec && <p className="mt-1 text-xs font-medium text-jade">{g.viec}</p>}
+                                    : <p className="mt-1 text-sm leading-relaxed text-fg-muted">{g.cach_doc}</p>}
+                                  <ViecLam chu={g.viec} en={en} nho />
                                 </div>
                               )}
                             </li>
@@ -838,22 +859,7 @@ export function KhungChiemTinh() {
                 </div>
               )}
 
-              {kq.truc && (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-xs">
-                    <p className="font-semibold text-gold">
-                      {en ? "Ascendant" : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
-                    </p>
-                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.asc.dien_giai}</p>
-                  </div>
-                  <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-xs">
-                    <p className="font-semibold text-jade">
-                      {en ? "Midheaven (MC)" : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
-                    </p>
-                    <p className="mt-1 leading-relaxed text-fg-muted">{kq.truc.mc.dien_giai}</p>
-                  </div>
-                </div>
-              )}
+              {khoiTruc("lg:hidden")}
 
             </div>
           </div>
@@ -871,51 +877,73 @@ export function KhungChiemTinh() {
 
           {/* VẬN HẠN TRANSIT & SATURN / SOLAR RETURN */}
           {kq.van_han && (
-            <div id="ct-van-han" className="grid scroll-mt-28 grid-cols-1 gap-4 rounded-2xl border border-line/80 bg-surface/35 p-5 md:grid-cols-2" data-testid="ct-van-han">
-              <div className="space-y-2 text-xs">
-                <p className="font-semibold uppercase tracking-wider text-gold">
-                  {en ? "Saturn Cycle & Solar Return" : "Chu kỳ Thổ tinh & Vòng tuổi Mặt Trời"}
-                </p>
-                <p className="text-sm font-semibold text-fg">{kq.van_han.saturn_return.ten}</p>
-                <p className="leading-relaxed text-fg-muted">{kq.van_han.saturn_return.y_nghia}</p>
-                <ul className="space-y-1 text-fg-muted">
-                  {kq.van_han.saturn_return.viec_nen_lam.map((v, idx) => (
-                    <li key={idx}>• {v}</li>
-                  ))}
-                </ul>
-                <p className="pt-2 text-[11px] text-fg-faint" data-testid="ct-solar-return">
-                  {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en)}
-                </p>
+            <section id="ct-van-han" className="scroll-mt-28 space-y-4 md:space-y-5 md:rounded-2xl md:border md:border-line/80 md:bg-surface/35 md:p-6" data-testid="ct-van-han">
+              {/* UI-CT2: Thổ tinh + Mộc tinh hồi quy đi thành một hàng hai thẻ, các transit trải hết bề ngang bên dưới
+                  (trước: hai cột lệch chiều cao, cột trái trống cả màn hình trên máy tính). */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="space-y-2 rounded-xl border border-gold/35 bg-gold/[0.05] p-4 text-sm">
+                  <p className="eyebrow !text-gold">
+                    {en ? "Saturn Cycle & Solar Return" : "Chu kỳ Thổ tinh & Vòng tuổi Mặt Trời"}
+                  </p>
+                  <p className="text-base font-semibold text-fg">{kq.van_han.saturn_return.ten}</p>
+                  <p className="leading-relaxed text-fg">{kq.van_han.saturn_return.y_nghia}</p>
+                  {kq.van_han.saturn_return.viec_nen_lam.length > 0 && (
+                    <div className="the-tot rounded-lg border px-3.5 py-2.5 leading-relaxed text-fg">
+                      <b className="font-semibold text-[rgb(var(--tot-chu))]">{en ? "Action steps:" : "Việc nên làm:"}</b>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                        {kq.van_han.saturn_return.viec_nen_lam.map((v, idx) => (
+                          <li key={idx}>{v}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <p className="pt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-solar-return">
+                    {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en)}
+                  </p>
+                </div>
+                <div className="space-y-2 rounded-xl border border-jade/35 bg-jade/[0.05] p-4 text-sm">
+                  <p className="eyebrow !text-jade">
+                    {en ? "Active Outer-Planet Transits" : "Bầu trời ngày xem đang chạm vào đâu"}
+                  </p>
+                  <p className="leading-relaxed text-fg">{kq.van_han.jupiter_return.dien_giai}</p>
+                  <QuaNha ds={kq.van_han.qua_nha} en={en} />
+                </div>
               </div>
-              <div className="space-y-2 text-xs">
-                <p className="font-semibold uppercase tracking-wider text-jade">
-                  {en ? "Active Outer-Planet Transits" : "Bầu trời ngày xem đang chạm vào đâu"}
-                </p>
-                <p className="text-fg-muted">{kq.van_han.jupiter_return.dien_giai}</p>
-                <ul className="space-y-2 pt-1">
+              {kq.van_han.transit_noi_bat.length > 0 && (
+                <ul className="space-y-4">
                   {kq.van_han.transit_noi_bat.slice(0, 3).map((t, idx) => (
-                    <li key={idx} className="rounded-lg border border-line/60 bg-bg/45 p-2.5">
-                      <span className="font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</span>{" "}
-                      <span className="text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
+                    <li key={idx} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-sm sm:p-5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <p className="text-base font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</p>
+                        <span className="text-xs text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
+                      </div>
                       {t.doc ? (
-                        <>
-                          <p className="mt-0.5 font-medium text-fg">{t.doc.tieu_de}</p>
-                          <p className="mt-0.5 text-fg-muted">{t.doc.tom_tat}</p>
-                          <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
-                          <p className="mt-0.5 text-jade">{t.doc.viec_ung_dung}</p>
-                        </>
+                        <div className="mt-1 lg:grid lg:grid-cols-2 lg:gap-6">
+                          <div>
+                            <p className="font-medium text-fg">{t.doc.tieu_de}</p>
+                            <p className="mt-1 leading-relaxed text-fg-muted">{t.doc.tom_tat}</p>
+                            <KhungTransit k={t.khung} en={en} />
+                            {t.giai_doan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
+                            {t.noi_dien_ra && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
+                          </div>
+                          <div>
+                            <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
+                            <ViecLam chu={t.doc.viec_ung_dung} en={en} />
+                          </div>
+                        </div>
                       ) : (
-                        <p className="mt-0.5 text-fg-muted">{t.cach_doc}</p>
+                        <>
+                          <p className="mt-1 leading-relaxed text-fg-muted">{t.cach_doc}</p>
+                          <KhungTransit k={t.khung} en={en} />
+                          {t.giai_doan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
+                          {t.noi_dien_ra && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
+                        </>
                       )}
-                      <KhungTransit k={t.khung} en={en} />
-                      {t.giai_doan && <p className="mt-1 text-[11px] text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
-                      {t.noi_dien_ra && <p className="mt-0.5 text-[11px] text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
                     </li>
                   ))}
                 </ul>
-                <QuaNha ds={kq.van_han.qua_nha} en={en} />
-              </div>
-            </div>
+              )}
+            </section>
           )}
 
           {/* HỆ 3 BIỂU ĐỒ PHÂN TÍCH TƯƠNG TÁC: NGUYÊN TỐ × PHẨM GIÁ · MA TRẬN GÓC CHIẾU · TIMELINE CHU KỲ ĐỜI */}
@@ -978,11 +1006,11 @@ export function KhungChiemTinh() {
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-xs">
+                <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-sm">
                   <p className="font-semibold text-gold">{en ? "Your Eastern Coordinates" : "Toạ độ Phương Đông của bạn"}</p>
                   <p className="mt-1 text-fg">{kq.cau_noi_dong_tay.tom_tat_phuong_dong}</p>
                 </div>
-                <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-xs">
+                <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-sm">
                   <p className="font-semibold text-jade">{en ? "Your Western Coordinates" : "Toạ độ Phương Tây của bạn"}</p>
                   <p className="mt-1 text-fg">{kq.cau_noi_dong_tay.tom_tat_phuong_tay}</p>
                 </div>
@@ -990,7 +1018,7 @@ export function KhungChiemTinh() {
 
               <CauNoiDongTay than={thanBaoCao} en={en} />
 
-              <div className="flex flex-wrap gap-4 pt-2 text-xs">
+              <div className="flex flex-wrap gap-4 pt-2 text-sm">
                 <Link href={en ? "/en/zi-wei-dou-shu" : "/tu-vi"} className="inline-flex items-center gap-1 text-gold hover:underline">
                   {en ? "Open Zi Wei Dou Shu chart" : "Mở Lá số Tử vi 12 cung"} <ArrowUpRight className="size-3.5" aria-hidden />
                 </Link>
@@ -1016,7 +1044,7 @@ export function KhungChiemTinh() {
               <h2 className="text-lg font-semibold text-fg">
                 {en ? "Two-Chart Synastry & Composite Midpoint Chart" : "Hai người: soi chéo và bản đồ chung"}
               </h2>
-              <p className="mt-1 text-xs text-fg-muted">
+              <p className="mt-1 text-sm text-fg-muted">
                 {en
                   ? "No compatibility percentages — explore both cross-chart aspects (Synastry) and your shared midpoint wheel (Composite) for consenting adults aged 16+."
                   : "Không chấm điểm phần trăm hợp – khắc; xem các hành tinh của hai người soi vào nhau, và một bản đồ chung lấy điểm giữa của hai người (từ đủ 16 tuổi)."}
@@ -1024,7 +1052,7 @@ export function KhungChiemTinh() {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="syn-ns-b" className="block text-xs text-fg-muted">
+                <label htmlFor="syn-ns-b" className="block text-sm text-fg-muted">
                   {en ? "Counterpart's birth date" : "Ngày sinh người liên quan"}
                 </label>
                 <input
@@ -1038,7 +1066,7 @@ export function KhungChiemTinh() {
                 />
               </div>
               <div>
-                <label htmlFor="syn-gio-b" className="block text-xs text-fg-muted">
+                <label htmlFor="syn-gio-b" className="block text-sm text-fg-muted">
                   {en ? "Birth time (optional)" : "Giờ sinh (tuỳ chọn)"}
                 </label>
                 <input
@@ -1061,7 +1089,7 @@ export function KhungChiemTinh() {
                   type="submit"
                   disabled={dangTaiSyn || !nsDoiTac}
                   data-testid="syn-nut-soi"
-                  className="btn-primary-v2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold transition-all disabled:opacity-50"
+                  className="btn-primary-v2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all disabled:opacity-50"
                 >
                   {dangTaiSyn
                     ? (en ? "Comparing charts…" : "Đang đối chiếu…")
@@ -1069,7 +1097,7 @@ export function KhungChiemTinh() {
                 </button>
               </div>
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-fg-muted">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-fg-muted">
               <input
                 type="checkbox"
                 data-testid="syn-dong-y"
@@ -1081,12 +1109,12 @@ export function KhungChiemTinh() {
                 ? "I confirm the other person has voluntarily consented to sharing their birth date for this comparison (never stored on our servers)."
                 : "Tôi xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh để cùng xem đối chiếu (không lưu máy chủ)."}
             </label>
-            {loiSyn && <p role="alert" className="text-xs text-gold">{loiSyn}</p>}
+            {loiSyn && <p role="alert" className="text-sm text-gold">{loiSyn}</p>}
           </form>
 
           {kqSyn && (
             <div className="space-y-5 pt-2" data-testid="syn-ket-qua">
-              <p className="text-xs text-fg-faint">{kqSyn.ranh_gioi.khong_cham_diem}</p>
+              <p className="text-sm text-fg-faint">{kqSyn.ranh_gioi.khong_cham_diem}</p>
 
               {/* Công tắc chuyển Vòng đôi Synastry ↔ Bản đồ điểm giữa Composite */}
               <div className="flex flex-wrap gap-2" data-testid="che-do-hop-doi">
@@ -1133,7 +1161,7 @@ export function KhungChiemTinh() {
                   )}
                   <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                     {kqSyn.cac_chieu_tuong_tac.map((c) => (
-                      <div key={c.ma} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-xs">
+                      <div key={c.ma} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-sm">
                         <p className="font-semibold text-gold">{c.ten}</p>
                         <p className="mt-1 leading-relaxed text-fg-muted">{c.goi_y_ung_xu}</p>
                         {c.goc_chieu.length > 0 && (
@@ -1150,17 +1178,17 @@ export function KhungChiemTinh() {
               ) : (
                 kqSyn.ban_do_composite && (
                   <div className="space-y-4" data-testid="khung-ban-do-composite">
-                    <div className="rounded-xl border border-jade/40 bg-jade/5 p-4 text-xs">
+                    <div className="rounded-xl border border-jade/40 bg-jade/5 p-4 text-sm">
                       <p className="font-semibold text-jade">
                         {en ? "Shared Partnership Atmosphere (Composite)" : "Không gian chung của hai người"}
                       </p>
                       <p className="mt-1 leading-relaxed text-fg-muted">{kqSyn.ban_do_composite.gioi_thieu}</p>
                       <p className="mt-1.5 font-medium text-fg">{kqSyn.ban_do_composite.sac_thai_mat_troi_chung}</p>
                       {kqSyn.ban_do_composite.luu_y_khuyet_gio && (
-                        <p className="mt-1.5 text-[11px] text-gold">{kqSyn.ban_do_composite.luu_y_khuyet_gio}</p>
+                        <p className="mt-1.5 text-xs text-gold">{kqSyn.ban_do_composite.luu_y_khuyet_gio}</p>
                       )}
                       {kqSyn.ban_do_composite.quy_uoc && (
-                        <p className="mt-1.5 text-[11px] text-fg-muted" data-testid="composite-quy-uoc">{kqSyn.ban_do_composite.quy_uoc}</p>
+                        <p className="mt-1.5 text-xs text-fg-muted" data-testid="composite-quy-uoc">{kqSyn.ban_do_composite.quy_uoc}</p>
                       )}
                     </div>
 
@@ -1177,9 +1205,9 @@ export function KhungChiemTinh() {
                       <div className="space-y-3 lg:col-span-7">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {kqSyn.ban_do_composite.hanh_tinh.map((p) => (
-                            <div key={p.ma} className="rounded-xl border border-line/70 bg-bg/50 p-2.5 text-xs">
+                            <div key={p.ma} className="rounded-xl border border-line/70 bg-bg/50 p-2.5 text-sm">
                               <p className="font-semibold text-fg">{p.ky_hieu} {p.ten}</p>
-                              <p className="mt-0.5 text-[11px] text-gold">
+                              <p className="mt-0.5 text-xs text-gold">
                                 {p.cung_chac === false
                                   ? p.cung_ten
                                   : p.khoang_kinh_do
@@ -1187,12 +1215,12 @@ export function KhungChiemTinh() {
                                     : <>{p.cung_ky_hieu} {p.cung_ten} {dc(p.do_cung)}°</>}
                                 {p.nha ? (en ? ` · H${p.nha}` : ` · Nhà ${p.nha}`) : ""}
                               </p>
-                              {p.ghi_chu && <p className="mt-1 text-[10.5px] leading-snug text-gold" data-testid="composite-ghi-chu">{p.ghi_chu}</p>}
+                              {p.ghi_chu && <p className="mt-1 text-xs leading-snug text-gold" data-testid="composite-ghi-chu">{p.ghi_chu}</p>}
                             </div>
                           ))}
                         </div>
                         {kqSyn.ban_do_composite.goc_chieu.length > 0 && (
-                          <div className="rounded-xl border border-line/70 bg-bg/50 p-3.5 text-xs">
+                          <div className="rounded-xl border border-line/70 bg-bg/50 p-3.5 text-sm">
                             <p className="font-semibold text-gold">
                               {en ? "Internal Composite Aspects" : "Góc chiếu nội tại của mối quan hệ"}
                             </p>

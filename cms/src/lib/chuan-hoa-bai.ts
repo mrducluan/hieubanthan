@@ -246,6 +246,29 @@ export function soChuTungMuc(khoi: Nut[]): { ten: string; so_chu: number }[] {
   return kq.filter((m) => m.so_chu >= 20);
 }
 
+// BLOG-EN 4.3 — câu hỏi từ tên mục: KHÔNG ghép máy móc "{tên mục} là gì?" (ra "Vì sao nên hiểu số 7 là gì?", "Con số 7 đại
+// diện cho điều gì là gì?" — câu vô nghĩa vào schema FAQPage). Luật GIỐNG HỆT web/lib/faq-sua.ts `cauHoiTuTen`.
+const TU_HOI_DAU = /^(vì sao|tại sao|làm sao|làm thế nào|khi nào|bao giờ|ở đâu|có nên|có phải|có cần|nên hay không|ai )/i;
+const CO_TU_HOI = /(^|\s)(điều gì|cái gì|gì|nào|bao nhiêu|ra sao|thế nào|như thế nào|hay không)(\s|$|[,.:;])/i;
+const CACH_LAM = /^(cách|các bước|những bước|hướng dẫn|quy trình)\s/i;
+/** Tên mục là trạng ngữ / lời mời — thêm "là gì?" ra câu vô nghĩa → bỏ câu. Có RANH GIỚI TỪ, và động từ chỉ tính là lời mời
+ *  khi câu nói với người đọc ("…của bạn", "…của mình"): "Lập xuân", "Thử thách số 3", "Tính cách số 7", "Xem ngày tốt",
+ *  "Chọn ngày", "Đọc lá số" là thuật ngữ / tên việc, giữ "là gì?" (soát PR #505). */
+const KHONG_HOI = /^(bắt đầu|hãy|đừng|từ|khi|nếu|để|với|trong|sau|trước|tóm lại|kết luận|lời kết)(\s|$)/i;
+const DONG_TU_MOI = /^(đọc|xem|tính|lập|chọn|dùng|tránh|tìm|kiểm tra|ghi nhớ|lưu ý|áp dụng|so sánh|nhận biết|xác định|thử)\s/i;
+const GOI_NGUOI_DOC = /(^|\s)(bạn|của mình)(\s|$|[,.:;])/i;
+const loiMoi = (t: string) => KHONG_HOI.test(t) || (DONG_TU_MOI.test(t) && GOI_NGUOI_DOC.test(t));
+
+/** Câu hỏi dựng từ tên mục, hoặc null khi tên mục không thành câu hỏi tự nhiên (lời mời, trạng ngữ, câu khẳng định "X là Y"). */
+export function cauHoiTuMuc(ten: string): string | null {
+  const t = ten.replace(/\s+/g, " ").trim().replace(/[\s:,.;?-]+$/, "");
+  if (!t) return null;
+  if (TU_HOI_DAU.test(t) || CO_TU_HOI.test(t)) return `${t}?`;
+  if (CACH_LAM.test(t)) return `${t} như thế nào?`;
+  if (loiMoi(t) || /\slà\s/i.test(t)) return null;
+  return `${t} là gì?`;
+}
+
 export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_hoi: string; tra_loi: string }[] {
   const kq: { cau_hoi: string; tra_loi: string }[] = [];
   for (let i = 0; i < khoi.length; i++) {
@@ -259,8 +282,8 @@ export function hoiDapTuMuc(khoi: Nut[], daCo: Set<string> = new Set()): { cau_h
       if (t && (khoi[j]!.type === "paragraph" || khoi[j]!.type === "list" || khoi[j]!.type === "quote")) doan.push(t);
     }
     const traLoi = catTheoCau(doan.join(" "), 160, 900);
-    const cauHoi = `${ten} là gì?`;
-    if (traLoi.length >= 80 && !daCo.has(boDau(cauHoi))) kq.push({ cau_hoi: cauHoi, tra_loi: traLoi });
+    const cauHoi = cauHoiTuMuc(ten);
+    if (cauHoi && traLoi.length >= 80 && !daCo.has(boDau(cauHoi))) kq.push({ cau_hoi: cauHoi, tra_loi: traLoi });
   }
   return kq;
 }

@@ -10,6 +10,7 @@ import { GOC_QR, TEN_MIEN } from "@/lib/the-chia-se";
 import { taoChu, type DocChu } from "@/lib/chu-trang";
 import { CHU_KIEN_THUC } from "@/lib/chu/kien-thuc";
 import { boChuGiai, type DocTen } from "@/lib/ten-hien";
+import { PHONG_HAN } from "@/lib/phong-han";
 
 // EN-ALL GĐ 3d: chữ cố định của hình đọc bảng lib/chu/kien-thuc.ts theo ngôn ngữ (`en`); mã engine (can, hành, nạp âm)
 // hiện qua `ten` (lib/ten-hien.ts — bản Việt trả nguyên mã). Bản Việt: đúng chữ cũ từng ký tự.
@@ -152,7 +153,7 @@ function HinhSaoTuVi({ ten, ten_han, ngu_hanh, c, tn }: { ten: string; ten_han: 
     <Khung nhan={c("mh.sao", { ten, han: ten_han, hanh: tn("hanh", ngu_hanh) })}>
       <path d={d} className={`${mau.nen} ${mau.vien}`} strokeWidth={1.2} />
       <circle cx={cx} cy={cy} r={30} className="fill-bg stroke-gold/50" strokeWidth={1} />
-      <text x={cx} y={cy + 9} textAnchor="middle" className="fill-fg" fontSize={24} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{ten_han}</text>
+      <text x={cx} y={cy + 9} textAnchor="middle" className="fill-fg" fontSize={24} lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{ten_han}</text>
       <text x={cx} y={222} textAnchor="middle" className="fill-fg-muted" fontSize={12}>{c("mh.sao_duoi", { ten, hanh: tn("hanh", ngu_hanh) })}</text>
     </Khung>
   );
@@ -195,7 +196,7 @@ function HinhSaoCung({ ten, ten_han, ngu_hanh, chi_so, vong, c }: { ten: string;
     <HinhCung c={c} chi_so={chi_so} vong={vong} nhan={c("mh.sao_cung", { ten, han: ten_han, cung: vong[chi_so] ?? "" })} giua={
       <>
         <circle cx={cx} cy={cy} r={34} strokeWidth={1.2} className={`${mau.nen} ${mau.vien}`} />
-        <text x={cx} y={cy + 2} textAnchor="middle" className="fill-fg" fontSize={19} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{ten_han}</text>
+        <text x={cx} y={cy + 2} textAnchor="middle" className="fill-fg" fontSize={19} lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{ten_han}</text>
         <text x={cx} y={cy + 18} textAnchor="middle" className="fill-fg-muted" fontSize={8.5}>{ten}</text>
       </>
     } />
@@ -213,7 +214,7 @@ function HinhHoaCung({ hoa, chi_so, vong, c, tn }: { hoa: string; chi_so: number
     <HinhCung c={c} chi_so={chi_so} vong={vong} nhan={c("mh.hoa_cung", { hoa: tenHoa, han: `化${HOA_HAN[hoa] ?? ""}`, cung: vong[chi_so] ?? "" })} giua={
       <>
         <circle cx={cx} cy={cy} r={34} strokeWidth={1.2} className={HOA_MAU[hoa] ?? "fill-gold/20 stroke-gold"} />
-        <text x={cx} y={cy + 4} textAnchor="middle" className="fill-fg" fontSize={22} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{`化${HOA_HAN[hoa] ?? ""}`}</text>
+        <text x={cx} y={cy + 4} textAnchor="middle" className="fill-fg" fontSize={22} lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{`化${HOA_HAN[hoa] ?? ""}`}</text>
         <text x={cx} y={cy + 20} textAnchor="middle" className="fill-fg-muted" fontSize={8.5}>{c("mh.hoa_nho", { hoa: tenHoa })}</text>
       </>
     } />
@@ -281,7 +282,7 @@ function HinhMenh({ hanh, nap_am, han, can_chi, c, ten }: { hanh: string; nap_am
   return (
     <Khung nhan={c("mh.menh", { can_chi, nap_am: ten("nap_am", nap_am), han, hanh: ten("hanh", hanh) })}>
       <VongNguHanh ten={ten} sang={i < 0 ? 0 : i} nhan_giua={<>
-        <text x={160} y={118} textAnchor="middle" className="fill-gold-chu" fontSize={18} lang="zh-Hant" style={{ fontFamily: "var(--font-han), serif" }}>{han}</text>
+        <text x={160} y={118} textAnchor="middle" className="fill-gold-chu" fontSize={18} lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>{han}</text>
         <text x={160} y={134} textAnchor="middle" className="fill-fg-faint" fontSize={8.5}>{can_chi}</text>
       </>} />
     </Khung>
@@ -402,6 +403,8 @@ export function MinhHoa({ mh, duong, gon = false, en = false, ten = MA }: { mh?:
     }
   })();
   if (!hinh) return null;
+  // Hình minh hoạ chỉ có 1–3 chữ Hán trang trí → KHÔNG nạp phông chữ Hán (CSS ~37 KB nén, xem lib/phong-han.ts):
+  // ~600 trang kiến thức nhẹ hơn; chữ hiện bằng phông Hán của máy, như watermark. Trang đã nạp phông thì dùng phông ấy.
   if (gon) return hinh;
   const sang = mh.kieu === "dau_hieu";
   return (
