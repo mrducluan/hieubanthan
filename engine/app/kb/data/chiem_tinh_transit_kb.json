@@ -5091,6 +5091,14 @@
   "noi_dien_ra": {
    "khac": "Chuyện này đi qua mảng {nha_transit} (nhà {so_transit}) và chạm vào mảng {nha_goc} (nhà {so_goc}, nơi {ten_natal} nằm trong bản đồ gốc). Việc ở mảng thứ nhất thường kéo theo thay đổi ở mảng thứ hai.",
    "cung": "Chuyện này dồn vào một mảng: {nha_transit} (nhà {so_transit}), cũng là nơi {ten_natal} nằm trong bản đồ gốc."
+  },
+  "giai_doan_ngan": {
+   "sap_cham": "Sắp chạm đúng: còn {so_ngay} ngày ({ngay_cham})",
+   "dang_cham": "Đang chạm đúng (ngày {ngay_cham})",
+   "giua": "Đã qua lần chạm {da_qua}/{so_lan} · lần tới {ngay_toi}",
+   "giua_2": "Đã qua lần chạm 1/2 · lần tới {ngay_toi}",
+   "tach_ra": "Đang tách ra · còn tầm tới {den_ngay}",
+   "ap_sat": "Áp sát nhưng không chạm đúng"
   }
  }
 }

@@ -101,12 +101,16 @@ test("/chiem-tinh: thẻ hành tinh có 'Đang nối với'; chọn cặp ở l�
   const loi = noi.getByTestId("ct-noi-voi-loi");
   await expect(loi).toBeVisible();
   expect((await loi.innerText()).length).toBeGreaterThan(20);
-  // Chọn một dòng góc chiếu sát nhất (xa vòng) → nút nổi hiện, bấm thì vòng vào màn hình và nút ẩn.
+  // Chọn một dòng góc chiếu sát nhất (xa vòng) → vòng sao nhỏ nổi lên TRONG màn hình (có đủ hai đầu của cặp),
+  // bấm "Xem trên vòng lớn" thì vòng lớn vào màn hình và vòng nhỏ ẩn.
   await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().scrollIntoViewIfNeeded();
   await page.getByTestId("goc-chieu-sat-nhat").getByRole("button").first().click();
+  const vong = page.getByTestId("ct-vong-sao-nho");
+  await expect(vong).toBeInViewport();
+  await expect(vong.locator("svg line[stroke-linecap='round']")).toHaveCount(2); // kim quét + dây nối cặp
   const nut = page.getByTestId("ct-xem-tren-vong");
   await expect(nut).toBeVisible();
   await nut.click();
-  await expect(nut).toBeHidden();
+  await expect(vong).toBeHidden();
   await expect(page.getByTestId("ban-do-sao-svg")).toBeInViewport();
 });

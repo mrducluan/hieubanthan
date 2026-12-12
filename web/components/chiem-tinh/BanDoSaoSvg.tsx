@@ -32,7 +32,7 @@ export interface GocChieuCheoBieuDo {
   tinh_chat: "thuan_nhip" | "co_xat_truong_thanh" | "hoi_tu";
 }
 
-const CUNG_12: { ma: string; tenVi: string; tenEn: string }[] = [
+export const CUNG_12: { ma: string; tenVi: string; tenEn: string }[] = [
   { ma: "bach_duong", tenVi: "Bạch Dương", tenEn: "Aries" },
   { ma: "kim_nguu", tenVi: "Kim Ngưu", tenEn: "Taurus" },
   { ma: "song_tu", tenVi: "Song Tử", tenEn: "Gemini" },
@@ -54,12 +54,12 @@ export const MAU_GOC: Record<GocChieuBieuDo["tinh_chat"], string> = {
 };
 
 // Quy ước chiêm tinh chuẩn: Điểm Mọc đặt ở hướng 9 giờ (180° SVG), hoàng đạo chạy ngược chiều kim đồng hồ.
-function doiGocSvg(kinhDo: number, gocAsc: number): number {
+export function doiGocSvg(kinhDo: number, gocAsc: number): number {
   const lech = ((kinhDo - gocAsc) % 360 + 360) % 360;
   return (180 - lech + 360) % 360;
 }
 
-function toaDo(cx: number, cy: number, r: number, gocDeg: number): { x: number; y: number } {
+export function toaDo(cx: number, cy: number, r: number, gocDeg: number): { x: number; y: number } {
   const rad = (gocDeg * Math.PI) / 180;
   return { x: Number((cx + r * Math.cos(rad)).toFixed(2)), y: Number((cy + r * Math.sin(rad)).toFixed(2)) };
 }
@@ -67,7 +67,7 @@ function toaDo(cx: number, cy: number, r: number, gocDeg: number): { x: number; 
 const chuanGoc = (deg: number) => ((deg % 360) + 360) % 360;
 
 /** Hình quạt vành khăn (từ góc a1 tới a2 SVG, ngược chiều kim đồng hồ trên màn hình = góc giảm). */
-function quatVanh(cx: number, cy: number, rTrong: number, rNgoai: number, a1: number, a2: number): string {
+export function quatVanh(cx: number, cy: number, rTrong: number, rNgoai: number, a1: number, a2: number): string {
   const p1 = toaDo(cx, cy, rNgoai, a1), p2 = toaDo(cx, cy, rNgoai, a2);
   const p3 = toaDo(cx, cy, rTrong, a2), p4 = toaDo(cx, cy, rTrong, a1);
   return `M${p1.x} ${p1.y}A${rNgoai} ${rNgoai} 0 0 0 ${p2.x} ${p2.y}L${p3.x} ${p3.y}A${rTrong} ${rTrong} 0 0 1 ${p4.x} ${p4.y}Z`;

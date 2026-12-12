@@ -67,7 +67,7 @@ export function ViecLam({ chu, en, nho = false }: { chu?: string | null; en: boo
 export interface DocTransit { tieu_de: string; tom_tat: string; diem_sang: string; nen_de_y: string; viec_ung_dung: string }
 
 /** Nhà gốc mà 5 hành tinh chậm đang đi qua (cần giờ sinh) — gập từng mục, chỉ vẽ lời engine trả. */
-export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha: number; doc?: DocTransit | null }[]; en: boolean }) {
+export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha: number; nha_ngan?: string | null; doc?: DocTransit | null }[]; en: boolean }) {
   const co = (ds ?? []).filter((x) => x.doc);
   if (!co.length) return null;
   return (
@@ -77,6 +77,8 @@ export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha:
         <details key={x.hanh_tinh} className="rounded-xl border border-line/60 bg-bg/45 px-3.5 py-2.5 text-sm">
           <summary className="min-h-8 cursor-pointer select-none py-1 font-semibold text-fg">
             {x.ten} · {en ? `house ${x.nha}` : `nhà ${x.nha}`}
+            {/* UI-CT4 ý 4: tên mảng ngắn của nhà (engine) — đọc lướt là hiểu, không phải mở từng dòng. */}
+            {x.nha_ngan && <span className="font-normal text-fg-muted"> — {x.nha_ngan}</span>}
           </summary>
           <p className="mt-1 font-medium text-fg">{x.doc!.tieu_de}</p>
           <p className="mt-1 leading-relaxed text-fg-muted">{x.doc!.tom_tat}</p>
@@ -84,6 +86,42 @@ export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha:
           <ViecLam chu={x.doc!.viec_ung_dung} en={en} />
         </details>
       ))}
+    </div>
+  );
+}
+
+/** UI-CT4 ý 2 — phần thời điểm của một thẻ transit: MỘT dòng tóm tắt hiện sẵn (engine `giai_doan.ngan`, vd "Đã qua lần
+ *  chạm 2/3 · lần tới 02/02/2027"), ngày chạm đúng + lời giai đoạn + nơi diễn ra gập vào "Thời điểm cụ thể". Engine cũ
+ *  chưa có `ngan` → hiện như trước, không gập. Chỉ vẽ chữ engine trả. */
+export function ThoiDiemTransit({ khung, giaiDoan, noiDienRa, en }: {
+  khung?: KhungThoiGian | null;
+  giaiDoan?: { ma: string; loi: string; ngan?: string } | null;
+  noiDienRa?: { loi: string } | null;
+  en: boolean;
+}) {
+  const chiTiet = (
+    <>
+      <KhungTransit k={khung} en={en} />
+      {giaiDoan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{giaiDoan.loi}</p>}
+      {noiDienRa && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{noiDienRa.loi}</p>}
+    </>
+  );
+  if (!giaiDoan?.ngan) return chiTiet;
+  return (
+    <div className="mt-2 space-y-1.5" data-testid="ct-thoi-diem">
+      <p className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold" data-testid="ct-giai-doan-ngan">
+        <span aria-hidden className="size-1.5 rounded-full bg-[rgb(var(--gold))]" />
+        {giaiDoan.ngan}
+      </p>
+      {(khung || noiDienRa) && (
+        <details className="group rounded-lg border border-line/60 bg-bg/40 px-3">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-jade [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="transition-transform group-open:rotate-90">▸</span>
+            {en ? "Exact dates & life areas" : "Thời điểm cụ thể & mảng đời liên quan"}
+          </summary>
+          <div className="pb-2.5">{chiTiet}</div>
+        </details>
+      )}
     </div>
   );
 }

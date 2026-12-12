@@ -190,11 +190,13 @@ def _qua_nha(natal: dict, transit: dict) -> list[dict]:
         return []
     dinh = [n["kinh_do"] for n in natal["nha"]]
     kb = _kb_tr()
+    # Tên mảng ngắn của nhà (một nguồn với lịch 12 tháng) để dòng gập đọc lướt là hiểu — UI-CT4.
+    nha_ngan = nap.doc("chiem_tinh_nhip_thang_kb.json")["nha_ngan"]
     ra = []
     for ma in ctt.HANH_TINH_NGOAI:
         so = ctl.nha_cua_kinh_do(transit["thien_the_transit"][ma]["kinh_do"], dinh)
         ra.append({"hanh_tinh": ma, "ten": _kb_ht()["hanh_tinh"][ma]["ten"], "nha": so,
-                   "doc": kb["nha"].get(f"{ma}:{so}")})
+                   "nha_ngan": nha_ngan.get(str(so)), "doc": kb["nha"].get(f"{ma}:{so}")})
     return ra
 
 
@@ -210,29 +212,38 @@ def _giai_doan(khung: dict | None, hn: dt.date) -> dict | None:
     chạm (đi lùi) · đang tách · áp sát không chạm. Chỉ đọc ngày, không đổi xếp hạng / mức."""
     if not khung:
         return None
-    mau = _kb_tr()["doc_them"]["giai_doan"]
+    dt_kb = _kb_tr()["doc_them"]
+    mau, ngan = dt_kb["giai_doan"], dt_kb.get("giai_doan_ngan", {})
+
+    def ra(ma: str, khoa: str, **kw) -> dict:
+        # `ngan`: một dòng tóm tắt hiện sẵn trên thẻ (UI-CT4 ý 2); `loi` đầy đủ nằm trong mục gập "Thời điểm cụ thể".
+        d = {"ma": ma, "loi": mau[khoa].format(**kw)}
+        if khoa in ngan:
+            d["ngan"] = ngan[khoa].format(**kw)
+        return d
+
     lan = [dt.date.fromisoformat(x[:10]) for x in khung["lan_dinh"]]
     if not lan:
-        return {"ma": "ap_sat", "loi": mau["ap_sat"]}
+        return ra("ap_sat", "ap_sat")
     gan = min(lan, key=lambda d: abs((d - hn).days))
     if abs((gan - hn).days) <= 7:
-        return {"ma": "dang_cham", "loi": mau["dang_cham"].format(ngay_cham=_ngay_hien(gan.isoformat()))}
+        return ra("dang_cham", "dang_cham", ngay_cham=_ngay_hien(gan.isoformat()))
     qua = [d for d in lan if d < hn]
     toi = [d for d in lan if d > hn]
     if not qua:
-        return {"ma": "sap_cham", "loi": mau["sap_cham"].format(
-            so_ngay=(toi[0] - hn).days, ngay_cham=_ngay_hien(toi[0].isoformat()))}
+        return ra("sap_cham", "sap_cham",
+                  so_ngay=(toi[0] - hn).days, ngay_cham=_ngay_hien(toi[0].isoformat()))
     if toi and len(lan) == 2:
-        return {"ma": "giua", "loi": mau["giua_2"].format(
-            ngay_qua=_ngay_hien(qua[-1].isoformat()), ngay_toi=_ngay_hien(toi[0].isoformat()))}
+        return ra("giua", "giua_2",
+                  ngay_qua=_ngay_hien(qua[-1].isoformat()), ngay_toi=_ngay_hien(toi[0].isoformat()))
     if toi:
-        return {"ma": "giua", "loi": mau["giua"].format(
-            so_lan=len(lan), da_qua=len(qua), ngay_qua=_ngay_hien(qua[-1].isoformat()),
-            ngay_toi=_ngay_hien(toi[0].isoformat()))}
+        return ra("giua", "giua",
+                  so_lan=len(lan), da_qua=len(qua), ngay_qua=_ngay_hien(qua[-1].isoformat()),
+                  ngay_toi=_ngay_hien(toi[0].isoformat()))
     if khung.get("mo_cuoi"):
         return None  # chưa biết ngày ra khỏi tầm: không nói "đang tách tới …"
-    return {"ma": "tach_ra", "loi": mau["tach_ra"].format(
-        ngay_qua=_ngay_hien(qua[-1].isoformat()), den_ngay=_ngay_hien(khung["den_ngay"]))}
+    return ra("tach_ra", "tach_ra",
+              ngay_qua=_ngay_hien(qua[-1].isoformat()), den_ngay=_ngay_hien(khung["den_ngay"]))
 
 
 def _noi_dien_ra(natal: dict, transit: dict, t: dict, ten_natal: str) -> dict | None:
