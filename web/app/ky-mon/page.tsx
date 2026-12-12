@@ -7,7 +7,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { DuongDan } from "@/components/khung/DuongDan";
 import { KhoiCms } from "@/components/cms/KhoiCms";
-import { HoiDapHien, TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
+import { HoiDapHien } from "@/components/seo/TraLoiNhanh";
+import { BangHuongKM, TraLoiNhanhKM } from "@/components/ky-mon/TheoGioMay";
+import { cauTraLoiKM, nhanGioKM } from "@/lib/ky-mon-tra-loi";
 import { BanKyMon } from "@/components/ky-mon/BanKyMon";
 import { KyMonCuaBan } from "@/components/ky-mon/KyMonCuaBan";
 import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang } from "@/lib/seo";
@@ -19,7 +21,6 @@ import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
 import { kemHreflang } from "@/lib/noi-dung-trang";
 import { tenTheo, gopTenHien } from "@/lib/ten-hien";
-import { dinhNgay } from "@/lib/dinh-dang";
 import { siteUrl, urlDayDu } from "@/lib/seo";
 
 const MAC = {
@@ -63,9 +64,6 @@ const CHU_TRANG = {
   vi: {
     khi_nao: "Khi nào có: ", nen: "Nên: ", tranh: "Tránh: ", nho: "Huyền học · chọn giờ và hướng",
     loi_dan: "Mỗi hai tiếng, tám hướng quanh bạn đổi vai một lần. Xem giờ này hướng nào thuận, hợp việc gì, và hôm nay giờ nào hợp việc bạn định làm.",
-    bang: (gio: string) => `Tám hướng của giờ ${gio} hôm nay`,
-    bang_ghi: (luc: string) => `Theo giờ lúc mở trang (${luc}). Chọn giờ khác ở la bàn phía trên để xem bàn của giờ ấy.`,
-    cot: ["Hướng", "Cửa", "Mức", "Sao", "Thần"],
     tam_cua: "Tám cửa trong Kỳ Môn Độn Giáp nghĩa là gì?",
     tam_cua_ghi: (nguon: string) => `Theo ${nguon}. Câu chữ Hán là nguyên văn; lời tiếng Việt do ban biên tập viết lại cho đời sống ngày nay.`,
     cua: (ten: string) => `Cửa ${ten}`,
@@ -81,9 +79,6 @@ const CHU_TRANG = {
   en: {
     khi_nao: "When it appears: ", nen: "Do: ", tranh: "Avoid: ", nho: "Metaphysics · choosing an hour and a direction",
     loi_dan: "Every two hours, the eight directions around you switch roles. See which direction suits this hour, what it is good for, and which hours today suit what you plan to do.",
-    bang: (gio: string) => `The eight directions for the ${gio} hour today`,
-    bang_ghi: (luc: string) => `Based on the time the page opened (${luc}). Pick another hour on the compass above to see its chart.`,
-    cot: ["Direction", "Gate", "Level", "Star", "Deity"],
     tam_cua: "What do the eight gates of Qi Men Dun Jia mean?",
     tam_cua_ghi: (nguon: string) => `From ${nguon}. Lines in Chinese characters are quoted word for word; the English is our editors' plain reading for everyday life today.`,
     cua: (ten: string) => `${ten} Gate`,
@@ -120,19 +115,12 @@ export default async function Page() {
   const nd = ndVi ?? { dau: { h1: null, loiDan: null }, khoi: { tren: [], duoi: [], cuoi: [] } };
   const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? MAC.tieuDe;
   const dd = duongDanCongCu(DUONG_KY_MON, "Kỳ Môn Độn Giáp");
-  const d = ban.doc;
   const ten = tenTheo(gopTenHien(ban.ten_hien, dm.ten_hien), en);
   const hoiDap = en ? HOI_DAP_EN : HOI_DAP;
   // Cửa mà câu sách nói tới: câu mở đầu bằng tên cửa chữ Hán ("開門宜…").
   const cuaCua = (han: string) => dm.cua.find((x) => x.han && han.startsWith(x.han));
-  const [y, m, ng] = ban.thoi_diem.slice(0, 10).split("-");
-  const tl = en
-    ? `At ${ban.thoi_diem.slice(11)} on ${dinhNgay(ban.thoi_diem, "en", "dai")} (Vietnam time) it is the ${ten("chi", d.gio.chi)} hour, ${d.gio.khung}. ${d.tom_tat} ${d.luu_y_gio[0] ?? ""}
-    Qi Men Dun Jia is an old method for choosing time and direction: each two-hour slot has a chart of eight directions, one gate per direction.
-    The Open, Rest and Life gates count as favorable. The chart changes every two hours.`.replace(/\s+/g, " ").trim()
-    : `Lúc ${ban.thoi_diem.slice(11)} ngày ${Number(ng)}/${Number(m)}/${y} (giờ Việt Nam) là giờ ${d.gio.chi}, ${d.gio.khung}. ${d.tom_tat} ${d.luu_y_gio[0] ?? ""}
-    Kỳ Môn Độn Giáp là phép chọn giờ và hướng của người xưa: mỗi canh giờ có một bàn tám hướng, mỗi hướng một cửa.
-    Ba cửa Khai, Hưu, Sinh được coi là thuận. Bàn đổi sau mỗi hai tiếng.`.replace(/\s+/g, " ").trim();
+  // KM-TZ: HTML máy chủ theo giờ Việt Nam; trình duyệt ở múi giờ khác vẽ lại theo giờ nơi người xem (TheoGioMay).
+  const tl = cauTraLoiKM(ban, en, ten, nhanGioKM(en, ban.tuy_chon.utc, ""));
   return (
     <div className="mx-auto max-w-5xl">
       {en ? (
@@ -156,26 +144,13 @@ export default async function Page() {
       ) : <DuongDan ds={dd} className="mb-2" />}
       <TieuDeMuc cap={1} nho={c.nho} lon={h1} mo_ta={nd.dau.loiDan ?? c.loi_dan} />
       <KhoiCms ds={nd.khoi.tren} duong={DUONG_KY_MON} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanh chu={tl} en={en} /></div>
+      <div className="mb-8"><TraLoiNhanhKM banDau={ban} chuDau={tl} tenHienDm={dm.ten_hien} en={en} /></div>
 
       <div className="mb-6"><KyMonCuaBan /></div>
       <BanKyMon banDau={ban} ngayDau={ngay} viec={dm.viec} />
 
       <section aria-labelledby="km-bang" className="mt-10">
-        <h2 id="km-bang" className="text-2xl">{c.bang(ten("chi", d.gio.chi))}</h2>
-        {/* Bảng dựng ở máy chủ theo giờ lúc mở trang; la bàn phía trên đổi theo giờ người đọc chọn → nói rõ để hai chỗ
-            không tưởng như nói khác nhau (RS-5). */}
-        <p className="mt-1 text-xs text-fg-faint">{c.bang_ghi(ban.thoi_diem.slice(11, 16))}</p>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[34rem] text-left text-sm" data-testid="km-bang-huong">
-            <thead className="text-fg-muted"><tr>{c.cot.map((x, i) => <th key={x} className={i < 4 ? "py-2 pr-3 font-normal" : "py-2 font-normal"}>{x}</th>)}</tr></thead>
-            <tbody>{d.huong.map((h) => (
-              <tr key={h.cung} className="border-t border-line/60"><th scope="row" className="py-2 pr-3 font-normal text-fg">{ten("huong", h.phuong)}</th>
-                <td className="py-2 pr-3">{h.cua.ten} <span className="text-fg-faint">({h.cua.tom.toLowerCase()})</span></td>
-                <td className="py-2 pr-3">{h.muc_nhan}</td><td className="py-2 pr-3">{h.sao.ten}</td><td className="py-2">{h.than.ten}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
+        <BangHuongKM banDau={ban} tenHienDm={dm.ten_hien} en={en} />
         <p className="mt-3 text-sm text-fg-muted">{dm.cach_dung}</p>
         <p className="mt-1 text-sm text-fg-faint">{dm.ranh_gioi}</p>
       </section>

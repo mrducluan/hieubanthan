@@ -23,7 +23,10 @@ type Chu = {
   hn_tieu_de: string; hn_phu: string; hn_tom: (chi: string, khung: string, ds: string) => string; hn_tom_khong: string;
   hn_dong: (chi: string, khung: string, ds: string) => string; hn_noi_bat: (ds: string) => string; hn_thuong: string;
   hn_nhip: string; hn_chon: string; hn_gio: (chi: string) => string; hn_huong: (ds: string) => string;
-  tn_tieu_de: (nhan: string) => string; tn_mo_ta: string; tn_viec_aria: string; tn_dang: string; tn_loi: string; thu_lai: string; tn_la_ban: string;
+  tn_tieu_de: (nhan: string) => string; tn_mo_ta: (mg: string) => string;
+  // KM-TZ — múi giờ của máy người xem
+  bang: (gio: string) => string; bang_ghi: (luc: string, mg: string) => string; cot: string[];
+  mg_may: (nhan: string) => string; mg_vn: string; mg_nut_vn: string; mg_nut_may: (nhan: string) => string; mg_vn_ten: string; tn_viec_aria: string; tn_dang: string; tn_loi: string; thu_lai: string; tn_la_ban: string;
   viec: Record<ViecKM, string>;
 };
 
@@ -43,7 +46,7 @@ const VI: Chu = {
   gio_23: "Giờ 23:00–23:59", gio_ty_da: "Vẫn tính ngày hôm đó (như Bát tự ở đây)", gio_ty_sang: "Tính sang ngày hôm sau",
   cuoi_cau: "Bàn giờ này có giúp bạn chọn giờ, chọn hướng không?",
   dun: (d) => (d ? "Dương" : "Âm") + " độn", cuc: (n) => `${n} cục`,
-  cach_tinh_p: (o) => `${o.dun} (${o.tiet}), ngày ${o.ngay}, giờ ${o.gio}, tuần ${o.tuan}. Trực phù ${o.phu}, trực sử cửa ${o.su}. Giờ tính theo múi UTC${o.utc} của máy bạn.`,
+  cach_tinh_p: (o) => `${o.dun} (${o.tiet}), ngày ${o.ngay}, giờ ${o.gio}, tuần ${o.tuan}. Trực phù ${o.phu}, trực sử cửa ${o.su}. Giờ tính theo múi UTC${o.utc}.`,
   huong_cua: (p, c) => `Hướng ${p}: cửa ${c}`, hop_viec: "Hợp việc:", nen: "Nên: ", tranh: "Tránh: ",
   diem_sang: "Điểm sáng", nen_de_y: "Nên để ý",
   di_cung: (s, st, t, tt) => `Đi cùng: sao ${s} (${st}) và thần ${t} (${tt}).`, vi_sao: "Vì sao nói vậy",
@@ -63,7 +66,12 @@ const VI: Chu = {
   hn_nhip: "Đây là nhịp gợi ý theo sách xưa, không phải dự báo.", hn_chon: "Chọn theo việc bạn định làm",
   hn_gio: (chi) => `Giờ ${chi}`, hn_huong: (ds) => `hướng ${ds}`,
   tn_tieu_de: (n) => `Giờ và hướng theo việc ngày ${n}`,
-  tn_mo_ta: "Ngày đã chọn rồi thì chọn tiếp giờ và hướng, theo bàn Kỳ Môn của từng canh giờ (giờ Việt Nam).",
+  tn_mo_ta: (mg) => `Ngày đã chọn rồi thì chọn tiếp giờ và hướng, theo bàn Kỳ Môn của từng canh giờ (${mg}).`,
+  bang: (gio) => `Tám hướng của giờ ${gio} hôm nay`,
+  bang_ghi: (luc, mg) => `Theo giờ lúc mở trang (${luc}, ${mg}). Chọn giờ khác ở la bàn phía trên để xem bàn của giờ ấy.`,
+  cot: ["Hướng", "Cửa", "Mức", "Sao", "Thần"],
+  mg_may: (n) => `Bàn đang lập theo giờ nơi bạn ở (${n}), máy tự nhận.`, mg_vn: "Bàn đang lập theo giờ Việt Nam (UTC+7).",
+  mg_nut_vn: "Xem theo giờ Việt Nam", mg_nut_may: (n) => `Xem theo giờ của tôi (${n})`, mg_vn_ten: "giờ Việt Nam",
   tn_viec_aria: "Việc định làm", tn_dang: "Đang tính giờ cho việc này…", tn_loi: "Chưa tính được giờ cho việc này.", thu_lai: "Thử lại",
   tn_la_ban: "Xem la bàn tám hướng",
   viec: {
@@ -89,7 +97,7 @@ const EN: Chu = {
   gio_23: "Hour 23:00–23:59", gio_ty_da: "Still counts as the same day (as for BaZi here)", gio_ty_sang: "Counts as the next day",
   cuoi_cau: "Did this hour chart help you pick a time and a direction?",
   dun: (d) => (d ? "Yang" : "Yin") + " Dun", cuc: (n) => `Ju ${n}`,
-  cach_tinh_p: (o) => `${o.dun} (${o.tiet}), day ${o.ngay}, hour ${o.gio}, cycle of ${o.tuan}. Lead star (Zhi Fu) ${o.phu}, lead gate (Zhi Shi) ${o.su}. Time is set to your device's UTC${o.utc}.`,
+  cach_tinh_p: (o) => `${o.dun} (${o.tiet}), day ${o.ngay}, hour ${o.gio}, cycle of ${o.tuan}. Lead star (Zhi Fu) ${o.phu}, lead gate (Zhi Shi) ${o.su}. Time is set to UTC${o.utc}.`,
   huong_cua: (p, c) => `${p}: ${c} Gate`, hop_viec: "Suits:", nen: "Do: ", tranh: "Avoid: ",
   diem_sang: "Bright spot", nen_de_y: "Worth watching",
   di_cung: (s, st, t, tt) => `With it: star ${s} (${st}) and deity ${t} (${tt}).`, vi_sao: "Why we say this",
@@ -109,7 +117,12 @@ const EN: Chu = {
   hn_nhip: "A suggested rhythm from old books, not a forecast.", hn_chon: "Choose by what you plan to do",
   hn_gio: (chi) => `${chi} hour`, hn_huong: (ds) => ds,
   tn_tieu_de: (n) => `Hours and directions by task on ${n}`,
-  tn_mo_ta: "With the day chosen, pick the hour and direction too, from the Qi Men chart of each two-hour slot (Vietnam time).",
+  tn_mo_ta: (mg) => `With the day chosen, pick the hour and direction too, from the Qi Men chart of each two-hour slot (${mg}).`,
+  bang: (gio) => `The eight directions for the ${gio} hour today`,
+  bang_ghi: (luc, mg) => `Based on the time the page opened (${luc}, ${mg}). Pick another hour on the compass above to see its chart.`,
+  cot: ["Direction", "Gate", "Level", "Star", "Deity"],
+  mg_may: (n) => `The chart is set to your local time (${n}), detected from your device.`, mg_vn: "The chart is set to Vietnam time (UTC+7).",
+  mg_nut_vn: "Use Vietnam time", mg_nut_may: (n) => `Use my time (${n})`, mg_vn_ten: "Vietnam time",
   tn_viec_aria: "What you plan to do", tn_dang: "Working out the hours for this…", tn_loi: "Couldn't work out the hours for this.", thu_lai: "Try again",
   tn_la_ban: "See the eight-direction compass",
   viec: {

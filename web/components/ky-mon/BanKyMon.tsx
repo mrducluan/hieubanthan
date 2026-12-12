@@ -14,6 +14,7 @@ import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { chuKm } from "@/lib/chu/ky-mon";
 import { gopTenHien, tenTheo, type DocTen } from "@/lib/ten-hien";
 import { dinhNgay } from "@/lib/dinh-dang";
+import { datBanHien, docCheDo, ghiCheDo, muiGioMay, nhanMuiGio, utcMay, UTC_VN, type CheDoGio } from "@/lib/mui-gio-may";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
@@ -54,8 +55,15 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const t = chuKm(en);
   const docNgay = docNgayTheo(en);
 
-  const tai = useCallback(async (o: { thoiDiem?: string; viec?: ViecKM | null; tc?: TuyChon }) => {
-    const t = o.tc ?? tc;
+  // KM-TZ: "may" = theo múi giờ máy người xem (mặc định), "vn" = theo giờ Việt Nam. Chưa gắn vào trang → null (bàn máy chủ).
+  const [cheDo, setCheDo] = useState<CheDoGio | null>(null);
+  const [iana, setIana] = useState<string | null>(null);
+  const [utcMayNay, setUtcMayNay] = useState<number | null>(null);
+
+  const tai = useCallback(async (o: { thoiDiem?: string; viec?: ViecKM | null; tc?: TuyChon; hien?: boolean }) => {
+    let t = o.tc ?? tc;
+    // Xem một ngày khác theo giờ máy: múi giờ có giờ mùa hè đổi độ lệch theo ngày → lấy độ lệch của chính ngày ấy.
+    if (o.thoiDiem && cheDo === "may") { const u = utcMay(ngayCua(o.thoiDiem)); if (u !== null && u !== t.utc) { t = { ...t, utc: u }; setTc(t); } }
     const v = o.viec === undefined ? chonViec : o.viec;
     const chung = { utc: t.utc, phep: t.phep, gio_ty: t.gio_ty, ...(v ? { viec: v } : {}) };
     const toi = ++luot.current;
@@ -68,18 +76,33 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     setDangTai(false);
     if (!b || !n) { setLoi(true); return; }
     setBan(b); setNgay(n); setChonCung(null);
-  }, [tc, chonViec]);
+    if (o.hien) datBanHien({ ban: b, utc: t.utc, iana: t.utc === UTC_VN ? null : muiGioMay() });
+  }, [tc, chonViec, cheDo]);
 
-  // Máy người xem ở múi giờ khác Việt Nam → lập lại bàn theo giờ nơi họ đang ở (bàn Kỳ Môn theo giờ địa phương).
+  // KM-TZ — máy người xem ở múi giờ khác Việt Nam → lập lại bàn "bây giờ" theo giờ nơi họ đang ở, và báo cho Trả lời nhanh +
+  // bảng tám hướng (kho lib/mui-gio-may.ts). Người xem chọn "giờ Việt Nam" thì nhớ trên máy, lần sau giữ nguyên.
   useEffect(() => {
-    const utc = Math.round((-new Date().getTimezoneOffset() / 60) * 4) / 4;
-    if (utc !== banDau.tuy_chon.utc && utc >= -12 && utc <= 14) {
-      const moi = { phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc };
+    const u = utcMay();
+    const c = docCheDo();
+    setUtcMayNay(u); setIana(muiGioMay()); setCheDo(c);
+    if (c === "may" && u !== null && u !== banDau.tuy_chon.utc) {
+      const moi = { phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: u };
       setTc(moi);
-      void tai({ tc: moi });
+      void tai({ tc: moi, hien: true });
     }
+    return () => datBanHien(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy một lần lúc gắn vào trang
   }, []);
+
+  const doiCheDo = (c: CheDoGio) => {
+    if (utcMayNay === null) return;
+    ghiCheDo(c); setCheDo(c);
+    const moi = { ...tc, utc: c === "vn" ? UTC_VN : utcMayNay };
+    setTc(moi);
+    ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_mui_gio", muc: c });
+    void tai({ tc: moi, hien: true });
+  };
+  const khacVN = utcMayNay !== null && utcMayNay !== UTC_VN;
 
   const d = ban.doc;
   const ten = tenTheo(gopTenHien(ban.ten_hien, ngay.ten_hien), en);
@@ -95,6 +118,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
 
   return (
     <div data-testid="ban-ky-mon" aria-busy={dangTai}>
+      {khacVN && cheDo && (
+        <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-line/70 bg-surface px-3 py-2 text-sm text-fg-muted" data-testid="km-mui-gio">
+          <span>{cheDo === "vn" ? t.mg_vn : t.mg_may(nhanMuiGio(utcMayNay!, iana))}</span>
+          <button type="button" onClick={() => doiCheDo(cheDo === "vn" ? "may" : "vn")} className="vung-cham text-gold underline decoration-dotted"
+            data-testid="km-doi-mui-gio">{cheDo === "vn" ? t.mg_nut_may(nhanMuiGio(utcMayNay!, iana)) : t.mg_nut_vn}</button>
+        </p>
+      )}
       <fieldset className="mb-5" data-testid="km-chon-viec">
         <legend className="mb-2 text-sm text-fg-muted">{t.viec_hoi}</legend>
         <div className="flex flex-wrap gap-2">
