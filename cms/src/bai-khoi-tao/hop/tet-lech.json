@@ -1,0 +1,92 @@
+{
+  "chu_de": "tet-lech",
+  "phuong_phap": "Lịch âm Hồ Ngọc Đức; Việt Nam kinh tuyến UTC+7, Trung Quốc UTC+8; miền Nam 1960–13/06/1975 dùng UTC+8. Khoảng năm 1968–2100 cho Tết, 1976–2025 cho ngày.",
+  "mien_nam_utc8": {
+    "tu": "1960-01-01",
+    "den": "1975-06-13"
+  },
+  "nam_lech": [
+    {
+      "nam": 1968,
+      "nam_truoc": 1967,
+      "tet_viet_nam": "1968-01-29",
+      "tet_trung_quoc": "1968-01-30",
+      "tet_mien_nam": "1968-01-30",
+      "lech_ngay": 1,
+      "nhuan_nam_truoc_viet_nam": null,
+      "nhuan_nam_truoc_trung_quoc": null,
+      "nhuan_nam_nay_viet_nam": 7,
+      "nhuan_nam_nay_trung_quoc": 7
+    },
+    {
+      "nam": 1969,
+      "nam_truoc": 1968,
+      "tet_viet_nam": "1969-02-16",
+      "tet_trung_quoc": "1969-02-17",
+      "tet_mien_nam": "1969-02-17",
+      "lech_ngay": 1,
+      "nhuan_nam_truoc_viet_nam": 7,
+      "nhuan_nam_truoc_trung_quoc": 7,
+      "nhuan_nam_nay_viet_nam": null,
+      "nhuan_nam_nay_trung_quoc": null
+    },
+    {
+      "nam": 1985,
+      "nam_truoc": 1984,
+      "tet_viet_nam": "1985-01-21",
+      "tet_trung_quoc": "1985-02-20",
+      "tet_mien_nam": null,
+      "lech_ngay": 30,
+      "nhuan_nam_truoc_viet_nam": null,
+      "nhuan_nam_truoc_trung_quoc": 10,
+      "nhuan_nam_nay_viet_nam": 2,
+      "nhuan_nam_nay_trung_quoc": null
+    },
+    {
+      "nam": 2007,
+      "nam_truoc": 2006,
+      "tet_viet_nam": "2007-02-17",
+      "tet_trung_quoc": "2007-02-18",
+      "tet_mien_nam": null,
+      "lech_ngay": 1,
+      "nhuan_nam_truoc_viet_nam": 7,
+      "nhuan_nam_truoc_trung_quoc": 7,
+      "nhuan_nam_nay_viet_nam": null,
+      "nhuan_nam_nay_trung_quoc": null
+    },
+    {
+      "nam": 2030,
+      "nam_truoc": 2029,
+      "tet_viet_nam": "2030-02-02",
+      "tet_trung_quoc": "2030-02-03",
+      "tet_mien_nam": null,
+      "lech_ngay": 1,
+      "nhuan_nam_truoc_viet_nam": null,
+      "nhuan_nam_truoc_trung_quoc": null,
+      "nhuan_nam_nay_viet_nam": null,
+      "nhuan_nam_nay_trung_quoc": null
+    },
+    {
+      "nam": 2053,
+      "nam_truoc": 2052,
+      "tet_viet_nam": "2053-02-18",
+      "tet_trung_quoc": "2053-02-19",
+      "tet_mien_nam": null,
+      "lech_ngay": 1,
+      "nhuan_nam_truoc_viet_nam": 8,
+      "nhuan_nam_truoc_trung_quoc": 8,
+      "nhuan_nam_nay_viet_nam": null,
+      "nhuan_nam_nay_trung_quoc": null
+    }
+  ],
+  "so_nam_lech": 6,
+  "ngay": {
+    "tu": "1976-01-01",
+    "den": "2025-12-31",
+    "tong": 18263,
+    "khac_ngay_am": 717,
+    "khac_thang_hoac_nam_am": 163,
+    "khac_nam_am": 31,
+    "ti_le_khac_pt": 3.9
+  }
+}

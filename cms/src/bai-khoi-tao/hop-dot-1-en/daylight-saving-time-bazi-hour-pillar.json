@@ -1,0 +1,58 @@
+{
+  "slug": "daylight-saving-time-bazi-hour-pillar",
+  "ban_goc_slug": "sinh-gio-mua-he-lap-la-so-co-tru-1-tieng",
+  "ngon_ngu": "en",
+  "hop": "gio-mua-he",
+  "mang": "bat_tu",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Daylight Saving Time and BaZi: Should You Subtract an Hour?",
+  "tu_khoa_chinh": "daylight saving time and bazi",
+  "tu_khoa_phu": [
+    "bazi birth time daylight saving",
+    "should i subtract an hour bazi",
+    "true solar time bazi",
+    "zi wei dou shu daylight saving",
+    "bazi born abroad"
+  ],
+  "the": [
+    "BaZi",
+    "Birth time",
+    "Born abroad",
+    "Zi Wei Dou Shu"
+  ],
+  "mo_ta_ngan": "Yes, you should subtract the hour. Daylight saving time runs clocks 60 minutes ahead and a BaZi double hour lasts 120 minutes, so half of summer birth times land in the wrong hour pillar if you forget. With a worked example and city offsets.",
+  "tra_loi_nhanh": "Yes. Daylight saving time moves clocks 60 minutes ahead, so the time on a summer birth certificate has to be pulled back 60 minutes to standard time before casting a BaZi or Zi Wei Dou Shu chart. Each double hour lasts 120 minutes, so forgetting the correction pushes 50% of summer birth times into the next hour pillar. Pick your birth city and Hieuban applies it for you.",
+  "meta": {
+    "title": "Daylight Saving Time and BaZi: Subtract an Hour?",
+    "description": "Daylight saving time and BaZi: subtract 60 minutes before casting a chart. A worked example, why half of summer birth times shift, and solar time by city."
+  },
+  "html": "<p><strong>If you were born in summer in the US, Canada, Australia or Europe, should you subtract an hour from your birth time?</strong> Yes. Many countries move their clocks 60 minutes ahead in summer. The time on a birth certificate is the clock time of that moment, not the standard time of the zone. The rule for daylight saving time and BaZi is simple: the chart needs standard time, so the hour comes off first. The same goes for Zi Wei Dou Shu.</p>\n<h2>Daylight saving time and BaZi: how wrong is a chart without the correction?</h2>\n<p>A double hour in BaZi and Zi Wei Dou Shu lasts 120 minutes. Daylight saving shifts the clock by 60 minutes, half a double hour. So if you forget to subtract it, 50% of summer birth times move into the next double hour, while the other half stay in the same one.</p>\n<p>Take a baby born on July 15, 1990 in a place on daylight saving time. The Hieuban engine casts the hour pillar both ways:</p>\n<table><thead><tr><th>Clock time</th><th>Standard time (minus 60 min)</th><th>Hour pillar without correction</th><th>Correct hour pillar</th></tr></thead><tbody>\n<tr><td>09:30</td><td>08:30</td><td>Gui Si (Yin Water Snake)</td><td>Ren Chen (Yang Water Dragon)</td></tr>\n<tr><td>10:30</td><td>09:30</td><td>Gui Si (Yin Water Snake)</td><td>Gui Si (Yin Water Snake)</td></tr>\n<tr><td>11:30</td><td>10:30</td><td>Jia Wu (Yang Wood Horse)</td><td>Gui Si (Yin Water Snake)</td></tr>\n<tr><td>12:30</td><td>11:30</td><td>Jia Wu (Yang Wood Horse)</td><td>Jia Wu (Yang Wood Horse)</td></tr>\n</tbody></table>\n<p>Two of the four example times change pillar. In Zi Wei Dou Shu the birth hour also places the Life palace, so a wrong hour means a different chart. Births near midnight are the most sensitive: 00:30 on daylight time is 23:30 standard time on the previous day, which can change the day pillar too.</p>\n<h2>How do I know whether daylight saving applied when I was born?</h2>\n<p>Countries, and sometimes states, start and end daylight saving on different dates, and the rules have changed over the years. The reliable way is to let software look it up: when you choose your birth country and city in your profile, Hieuban checks the international time zone database for that exact moment and removes the hour if needed. Our <a href=\"/en/born-abroad\">born abroad guide</a> lists the daylight saving history for each country.</p>\n<p>Note that Australia, New Zealand and other southern countries use daylight saving roughly from October to April, the opposite of the northern half of the world.</p>\n<h2>How far is true solar time from clock time?</h2>\n<p>Even after removing daylight saving, one more layer remains. Standard time follows one meridian for the whole zone, but the Sun reaches its highest point earlier or later in each city, 4 minutes for every degree of longitude. Compared with standard clock time, average solar time in a few cities with large Vietnamese communities is:</p>\n<ul><li>Los Angeles: about 7 minutes ahead.</li>\n<li>Houston: about 21 minutes behind.</li>\n<li>New York: about 4 minutes ahead.</li>\n<li>Toronto: about 18 minutes behind.</li>\n<li>Sydney: about 5 minutes ahead.</li>\n<li>London: about 1 minute behind.</li></ul>\n<p>These figures leave out the equation of time, an extra seasonal swing. Schools differ on whether to use true solar time at all. Our <a href=\"/en/bazi\">BaZi calculator</a> uses clock time with daylight saving removed by default, offers a true solar time switch in the school settings, and warns you when solar time would fall in a different double hour.</p>\n<h2>Three steps to an accurate hour pillar</h2>\n<ol><li>Take the birth time from the birth certificate or hospital record.</li>\n<li>Choose your exact birth country and city so daylight saving is removed automatically.</li>\n<li>If the birth time sits within about 20 minutes of a double-hour boundary, look at the chart for both hours and compare them with years you remember well.</li></ol>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Do US birth certificates show daylight saving time?",
+      "tra_loi": "They usually record the clock time at birth, which is daylight time if the birth happened in summer. Subtract 60 minutes before casting a chart."
+    },
+    {
+      "cau_hoi": "How much does forgetting daylight saving change a BaZi chart?",
+      "tra_loi": "Each double hour lasts 120 minutes and the clock is off by 60, so about 50% of summer birth times move into a different hour pillar."
+    },
+    {
+      "cau_hoi": "Do I subtract an hour for a January birth in Australia?",
+      "tra_loi": "Usually yes, because the southern half of the world uses daylight saving roughly from October to April. Choosing the exact city lets the calculator check that year's dates."
+    },
+    {
+      "cau_hoi": "Should I use true solar time for BaZi?",
+      "tra_loi": "Schools disagree. Hieuban uses clock time with daylight saving removed by default and offers a true solar time switch so you can compare."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "IANA Time Zone Database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "ten": "Ho Ngoc Duc - Vietnamese lunar calendar algorithm",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
+    }
+  ]
+}

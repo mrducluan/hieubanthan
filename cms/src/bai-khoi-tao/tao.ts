@@ -9,6 +9,7 @@ import type { Payload, PayloadRequest } from "payload";
 import { DANH_DAU_ANH, htmlSangKhoi, type NutLexical } from "../lib/html-lexical";
 import type { BaiKhoiTao } from "./bai";
 import { kiemDinhBai } from "../kiem-dinh/kiem-dinh";
+import { TEN_MANG_EN, veAnhBia, type MangAnh } from "../lib/anh-minh-hoa";
 
 const THU_MUC = path.dirname(fileURLToPath(import.meta.url));
 export const NGUON_ANH = "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (bài khởi tạo BLOG-6)";
@@ -17,7 +18,9 @@ export const GHI_CHU = "BLOG-6: bài khởi tạo do hệ thống soạn theo kh
 
 /** Một lô bài khởi tạo: thư mục chứa *.json + anh/, nhãn nguồn ảnh (để down xoá đúng ảnh của lô) và ghi chú cho Chủ biên.
  *  Mặc định = lô BLOG-6 (thư mục này). KW-6T tuần 1–2 dùng thư mục con `kw6t/` (xem `LO_KW6T`). */
-export type LoBai = { thuMuc: string; nguonAnh: string; ghiChu: string; nhan: string; xuatBan?: boolean };
+export type LoBai = { thuMuc: string; nguonAnh: string; ghiChu: string; nhan: string; xuatBan?: boolean;
+  /** BLOG-HOP: bài không có ảnh bìa trong repo → vẽ ảnh bìa nền sáng (nhãn mảng theo ngôn ngữ, link + QR về đúng bài) lúc tạo. */
+  veBia?: boolean };
 export const LO_BLOG6: LoBai = { thuMuc: THU_MUC, nguonAnh: NGUON_ANH, ghiChu: GHI_CHU, nhan: "BLOG-6" };
 export const LO_KW6T: LoBai = {
   thuMuc: path.join(THU_MUC, "kw6t"),
@@ -68,6 +71,19 @@ export const LO_EN_DOT_1: LoBai = {
   nhan: "BLOG-EN",
   xuatBan: false,
 };
+
+/** BLOG-HOP đợt 1 (chủ dự án duyệt 2026-12-12): 4 bài số liệu, mỗi bài hai bản — Việt trước (để bản Anh nối `ban_goc`), Anh sau.
+ *  Số liệu từ hộp dữ kiện `hop/*.json` do engine dựng (test khoá số trong bài ⊂ hộp). Tự xuất bản khi qua kiểm định. */
+export const LO_HOP_VI: LoBai = {
+  thuMuc: path.join(THU_MUC, "hop-dot-1-vi"),
+  nguonAnh: "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-HOP đợt 1)",
+  ghiChu: "BLOG-HOP đợt 1: bài số liệu viết từ hộp dữ kiện engine (cms/src/bai-khoi-tao/hop/, script engine/scripts/hop_du_kien_blog.py). "
+    + "Chủ dự án duyệt đăng 12/12/2026. Chủ biên đọc lại, thêm Góc nhìn rồi bấm Xuất bản lại; số liệu đổi thì chạy lại script, không sửa tay.",
+  nhan: "BLOG-HOP",
+  xuatBan: true,
+  veBia: true,
+};
+export const LO_HOP_EN: LoBai = { ...LO_HOP_VI, thuMuc: path.join(THU_MUC, "hop-dot-1-en"), nhan: "BLOG-HOP (en)" };
 
 export function docBaiKhoiTao(lo: LoBai = LO_BLOG6): BaiKhoiTao[] {
   if (!existsSync(lo.thuMuc)) return [];
@@ -129,7 +145,8 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
       if (!daTai.has(a.ten_tep)) daTai.set(a.ten_tep, await taoAnh(payload, req, a, kho, lo));
       anh.push({ ...a, id: daTai.get(a.ten_tep) ?? null });
     }
-    const bia = anh.find((a) => a.vi_tri === "bia")?.id ?? undefined;
+    let bia = anh.find((a) => a.vi_tri === "bia")?.id ?? undefined;
+    if (bia == null && lo.veBia) bia = (await veBia(payload, b, lo, kho)) ?? undefined;
     // BLOG-EN: bài tiếng Anh nối bài Việt cùng chủ đề (hreflang) khi bài đó đã có — không có thì để trống, Chủ biên nối sau.
     const goc = b.ban_goc_slug ? (await payload.find({ collection: "bai-viet", where: { slug: { equals: b.ban_goc_slug } },
       limit: 1, depth: 0, req })).docs[0]?.id : undefined;
@@ -155,6 +172,64 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
       payload.logger.info(`${lo.nhan}: ${b.slug} — ${ly_do ?? "đã xuất bản"}`);
     }
     da.push(b.slug);
+  }
+  return da;
+}
+
+/** Vẽ ảnh bìa nền sáng cho bài khởi tạo chưa có ảnh bìa (BLOG-HOP; dùng lại khuôn ảnh bìa BLOG-7). Nhãn mảng + alt theo
+ *  ngôn ngữ của bài; dải chân có link + QR về đúng `/blog/<slug>` hoặc `/en/blog/<slug>`. Lỗi kho → null (bài vẫn tạo). */
+export async function veBia(payload: Payload, b: Pick<BaiKhoiTao, "slug" | "tieu_de" | "mang" | "ngon_ngu">, lo: LoBai,
+  kho: { loi: boolean }): Promise<number | string | null> {
+  if (kho.loi) return null;
+  const en = b.ngon_ngu === "en";
+  const mang = b.mang as MangAnh;
+  try {
+    const png = await veAnhBia({ tieuDe: b.tieu_de, mang, duong: `${en ? "/en/blog" : "/blog"}/${b.slug}`, ...(en ? { nhan: TEN_MANG_EN[mang] } : {}) });
+    const alt = en ? `${b.tieu_de} — cover image for a Hieuban article on ${TEN_MANG_EN[mang]}`
+      : `${b.tieu_de} — ảnh bìa bài viết của Hiểu Bản Thân`;
+    // Không truyền `req`: ảnh tạo trong giao dịch riêng (lỗi kho không huỷ cả lượt migration).
+    const m = await payload.create({ collection: "media", overrideAccess: true,
+      file: { data: png, mimetype: "image/png", name: `bia-${b.slug.slice(0, 60)}.png`, size: png.length },
+      data: { alt: alt.slice(0, 160), nguon_anh: lo.nguonAnh } });
+    return m.id;
+  } catch (e) {
+    kho.loi = true;
+    payload.logger.warn(`${lo.nhan}: chưa vẽ được ảnh bìa ${b.slug} — ${(e as Error)?.message ?? e}`);
+    return null;
+  }
+}
+
+/** Đợt 0 (chủ dự án duyệt 2026-12-12): XUẤT BẢN các bài của lô đang là nháp chưa từng xuất bản. Bài thiếu ảnh bìa được vẽ
+ *  ảnh bìa trước. Tiêu đề / tiêu đề SEO chỉ đổi khi bản nháp còn đúng chữ cũ (`doiTieuDe`: slug → [cũ, mới, meta cũ, meta mới])
+ *  — Chủ biên đã sửa tay thì giữ. Bài Chủ biên đã đánh dấu "Cần sửa" không đụng. Trả danh sách slug đã xuất bản. */
+export async function xuatBanLo(payload: Payload, req: PayloadRequest | undefined, lo: LoBai,
+  doiTieuDe: Record<string, [string, string, string, string]> = {}): Promise<string[]> {
+  const da: string[] = [];
+  const kho = { loi: false };
+  for (const b of docBaiKhoiTao(lo)) {
+    const r = await payload.find({ collection: "bai-viet", where: { slug: { equals: b.slug } }, draft: true, limit: 1, depth: 0,
+      overrideAccess: true, req });
+    const d = r.docs[0] as unknown as { id: number | string; _status?: string; publishedAt?: string | null; trang_thai_duyet?: string;
+      tieu_de?: string; anh_bia?: unknown; meta?: { title?: string; image?: unknown } } | undefined;
+    if (!d) { payload.logger.info(`${lo.nhan}: chưa có bài ${b.slug} — bỏ qua`); continue; }
+    if (d._status === "published" || d.publishedAt || d.trang_thai_duyet === "can_sua") continue;
+    const sua: Record<string, unknown> = {};
+    const doi = doiTieuDe[b.slug];
+    if (doi && d.tieu_de === doi[0]) sua.tieu_de = doi[1];
+    const meta = { ...(d.meta ?? {}) };
+    if (doi && meta.title === doi[2]) meta.title = doi[3];
+    let bia = d.anh_bia ?? null;
+    if (bia == null) bia = await veBia(payload, { ...b, tieu_de: String(sua.tieu_de ?? d.tieu_de ?? b.tieu_de) }, lo, kho);
+    if (bia != null) { sua.anh_bia = bia; if (meta.image == null) meta.image = bia; }
+    sua.meta = meta;
+    sua.ghi_chu_duyet = [`${lo.nhan}: chủ dự án duyệt xuất bản ${new Date().toISOString().slice(0, 10)} (đợt 0 chiến lược blog VI ⇔ EN). `
+      + "Chưa qua người đọc tiếng Anh bản xứ: nhờ người duyệt đọc lại, sửa xong bấm Xuất bản.",
+      String((d as { ghi_chu_duyet?: string }).ghi_chu_duyet ?? "")].filter(Boolean).join("\n").slice(0, 2000);
+    await payload.update({ collection: "bai-viet", id: d.id, draft: true, overrideAccess: true, req,
+      context: { giuSlugGoc: true, boQuaLamMoi: true }, data: sua as never });
+    const ly_do = await xuatBanNeuSach(payload, req, d.id, true);
+    payload.logger.info(`${lo.nhan}: ${b.slug} — ${ly_do ?? "đã xuất bản"}`);
+    if (!ly_do) da.push(b.slug);
   }
   return da;
 }
