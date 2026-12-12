@@ -1,0 +1,306 @@
+{
+  "chu_de": "cung-giap-ranh",
+  "phuong_phap": "Mặt Trời vào cung khi kinh độ hoàng đạo biểu kiến đạt 30°·k (cùng hàm tiết khí của engine, sai số ≤ ~1 phút); giờ Việt Nam UTC+7 (từ 1976), New York / Los Angeles theo tzdata.",
+  "mau": "1976–2035",
+  "so_nam": 60,
+  "so_cung": 12,
+  "cung": [
+    {
+      "ma": "bach_duong",
+      "ten": "Bạch Dương",
+      "ten_en": "Aries",
+      "ngay_vao": [
+        {
+          "thang": 3,
+          "ngay": 20,
+          "so_nam": 34
+        },
+        {
+          "thang": 3,
+          "ngay": 21,
+          "so_nam": 26
+        }
+      ]
+    },
+    {
+      "ma": "kim_nguu",
+      "ten": "Kim Ngưu",
+      "ten_en": "Taurus",
+      "ngay_vao": [
+        {
+          "thang": 4,
+          "ngay": 19,
+          "so_nam": 7
+        },
+        {
+          "thang": 4,
+          "ngay": 20,
+          "so_nam": 53
+        }
+      ]
+    },
+    {
+      "ma": "song_tu",
+      "ten": "Song Tử",
+      "ten_en": "Gemini",
+      "ngay_vao": [
+        {
+          "thang": 5,
+          "ngay": 20,
+          "so_nam": 8
+        },
+        {
+          "thang": 5,
+          "ngay": 21,
+          "so_nam": 52
+        }
+      ]
+    },
+    {
+      "ma": "cu_giai",
+      "ten": "Cự Giải",
+      "ten_en": "Cancer",
+      "ngay_vao": [
+        {
+          "thang": 6,
+          "ngay": 21,
+          "so_nam": 49
+        },
+        {
+          "thang": 6,
+          "ngay": 22,
+          "so_nam": 11
+        }
+      ]
+    },
+    {
+      "ma": "su_tu",
+      "ten": "Sư Tử",
+      "ten_en": "Leo",
+      "ngay_vao": [
+        {
+          "thang": 7,
+          "ngay": 22,
+          "so_nam": 21
+        },
+        {
+          "thang": 7,
+          "ngay": 23,
+          "so_nam": 39
+        }
+      ]
+    },
+    {
+      "ma": "xu_nu",
+      "ten": "Xử Nữ",
+      "ten_en": "Virgo",
+      "ngay_vao": [
+        {
+          "thang": 8,
+          "ngay": 22,
+          "so_nam": 5
+        },
+        {
+          "thang": 8,
+          "ngay": 23,
+          "so_nam": 53
+        },
+        {
+          "thang": 8,
+          "ngay": 24,
+          "so_nam": 2
+        }
+      ]
+    },
+    {
+      "ma": "thien_binh",
+      "ten": "Thiên Bình",
+      "ten_en": "Libra",
+      "ngay_vao": [
+        {
+          "thang": 9,
+          "ngay": 22,
+          "so_nam": 9
+        },
+        {
+          "thang": 9,
+          "ngay": 23,
+          "so_nam": 51
+        }
+      ]
+    },
+    {
+      "ma": "bo_cap",
+      "ten": "Bọ Cạp",
+      "ten_en": "Scorpio",
+      "ngay_vao": [
+        {
+          "thang": 10,
+          "ngay": 23,
+          "so_nam": 46
+        },
+        {
+          "thang": 10,
+          "ngay": 24,
+          "so_nam": 14
+        }
+      ]
+    },
+    {
+      "ma": "nhan_ma",
+      "ten": "Nhân Mã",
+      "ten_en": "Sagittarius",
+      "ngay_vao": [
+        {
+          "thang": 11,
+          "ngay": 22,
+          "so_nam": 53
+        },
+        {
+          "thang": 11,
+          "ngay": 23,
+          "so_nam": 7
+        }
+      ]
+    },
+    {
+      "ma": "ma_ket",
+      "ten": "Ma Kết",
+      "ten_en": "Capricorn",
+      "ngay_vao": [
+        {
+          "thang": 12,
+          "ngay": 21,
+          "so_nam": 19
+        },
+        {
+          "thang": 12,
+          "ngay": 22,
+          "so_nam": 41
+        }
+      ]
+    },
+    {
+      "ma": "bao_binh",
+      "ten": "Bảo Bình",
+      "ten_en": "Aquarius",
+      "ngay_vao": [
+        {
+          "thang": 1,
+          "ngay": 20,
+          "so_nam": 52
+        },
+        {
+          "thang": 1,
+          "ngay": 21,
+          "so_nam": 8
+        }
+      ]
+    },
+    {
+      "ma": "song_ngu",
+      "ten": "Song Ngư",
+      "ten_en": "Pisces",
+      "ngay_vao": [
+        {
+          "thang": 2,
+          "ngay": 18,
+          "so_nam": 16
+        },
+        {
+          "thang": 2,
+          "ngay": 19,
+          "so_nam": 44
+        }
+      ]
+    }
+  ],
+  "nam_moc": 2027,
+  "moc": [
+    {
+      "ma": "bach_duong",
+      "utc": "2027-03-20 20:24",
+      "viet_nam": "2027-03-21 03:24",
+      "new_york": "2027-03-20 16:24",
+      "los_angeles": "2027-03-20 13:24"
+    },
+    {
+      "ma": "kim_nguu",
+      "utc": "2027-04-20 07:17",
+      "viet_nam": "2027-04-20 14:17",
+      "new_york": "2027-04-20 03:17",
+      "los_angeles": "2027-04-20 00:17"
+    },
+    {
+      "ma": "song_tu",
+      "utc": "2027-05-21 06:18",
+      "viet_nam": "2027-05-21 13:18",
+      "new_york": "2027-05-21 02:18",
+      "los_angeles": "2027-05-20 23:18"
+    },
+    {
+      "ma": "cu_giai",
+      "utc": "2027-06-21 14:10",
+      "viet_nam": "2027-06-21 21:10",
+      "new_york": "2027-06-21 10:10",
+      "los_angeles": "2027-06-21 07:10"
+    },
+    {
+      "ma": "su_tu",
+      "utc": "2027-07-23 01:04",
+      "viet_nam": "2027-07-23 08:04",
+      "new_york": "2027-07-22 21:04",
+      "los_angeles": "2027-07-22 18:04"
+    },
+    {
+      "ma": "xu_nu",
+      "utc": "2027-08-23 08:14",
+      "viet_nam": "2027-08-23 15:14",
+      "new_york": "2027-08-23 04:14",
+      "los_angeles": "2027-08-23 01:14"
+    },
+    {
+      "ma": "thien_binh",
+      "utc": "2027-09-23 06:01",
+      "viet_nam": "2027-09-23 13:01",
+      "new_york": "2027-09-23 02:01",
+      "los_angeles": "2027-09-22 23:01"
+    },
+    {
+      "ma": "bo_cap",
+      "utc": "2027-10-23 15:32",
+      "viet_nam": "2027-10-23 22:32",
+      "new_york": "2027-10-23 11:32",
+      "los_angeles": "2027-10-23 08:32"
+    },
+    {
+      "ma": "nhan_ma",
+      "utc": "2027-11-22 13:16",
+      "viet_nam": "2027-11-22 20:16",
+      "new_york": "2027-11-22 08:16",
+      "los_angeles": "2027-11-22 05:16"
+    },
+    {
+      "ma": "ma_ket",
+      "utc": "2027-12-22 02:42",
+      "viet_nam": "2027-12-22 09:42",
+      "new_york": "2027-12-21 21:42",
+      "los_angeles": "2027-12-21 18:42"
+    },
+    {
+      "ma": "bao_binh",
+      "utc": "2027-01-20 07:29",
+      "viet_nam": "2027-01-20 14:29",
+      "new_york": "2027-01-20 02:29",
+      "los_angeles": "2027-01-19 23:29"
+    },
+    {
+      "ma": "song_ngu",
+      "utc": "2027-02-18 21:33",
+      "viet_nam": "2027-02-19 04:33",
+      "new_york": "2027-02-18 16:33",
+      "los_angeles": "2027-02-18 13:33"
+    }
+  ],
+  "so_cung_khac_ngay_viet_nam_los_angeles": 7
+}

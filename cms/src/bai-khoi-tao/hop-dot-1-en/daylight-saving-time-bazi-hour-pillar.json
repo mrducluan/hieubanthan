@@ -54,5 +54,47 @@
       "ten": "Ho Ngoc Duc - Vietnamese lunar calendar algorithm",
       "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "How far is true solar time",
+    "tieu_de": "How far solar time is from clock time",
+    "phu": "By city longitude, before the equation of time",
+    "cot": [
+      {
+        "nhan": "Los Angeles, CA",
+        "gia_tri": 7,
+        "nhan_so": "+7 min"
+      },
+      {
+        "nhan": "Houston, TX",
+        "gia_tri": -21,
+        "nhan_so": "−21 min"
+      },
+      {
+        "nhan": "New York, NY",
+        "gia_tri": 4,
+        "nhan_so": "+4 min"
+      },
+      {
+        "nhan": "Toronto",
+        "gia_tri": -18,
+        "nhan_so": "−18 min"
+      },
+      {
+        "nhan": "Sydney",
+        "gia_tri": 5,
+        "nhan_so": "+5 min"
+      },
+      {
+        "nhan": "London",
+        "gia_tri": -1,
+        "nhan_so": "−1 min"
+      }
+    ],
+    "nhan_manh": [
+      1
+    ],
+    "alt": "Bar chart of solar time minus clock time in six cities: Houston is 21 minutes off, Toronto 18 minutes, London only 1 minute",
+    "chu_thich": "Data: 4 minutes per degree of longitude from the time zone meridian, using Hieuban's time zone table."
+  }
 }

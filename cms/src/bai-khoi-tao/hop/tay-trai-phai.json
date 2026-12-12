@@ -1,0 +1,57 @@
+{
+  "chu_de": "tay-trai-phai",
+  "phuong_phap": "Câu trích là chuỗi con nguyên văn kho nguồn (bản quét OCR / Gutenberg); engine so hai tay bằng calc.chi_tay_do.chenh_hai_tay, tay trái = Tiên Thiên, tay phải = Hậu Thiên.",
+  "trich": [
+    {
+      "source_id": "chi_tay_cheiro_language_of_the_hand",
+      "sach": "Cheiro, Cheiro's Language of the Hand",
+      "nam": 1894,
+      "nguyen_van": "The left is the hand we are born with; the right is the hand we make."
+    },
+    {
+      "source_id": "chi_tay_cheiro_language_of_the_hand",
+      "sach": "Cheiro, Cheiro's Language of the Hand",
+      "nam": 1894,
+      "nguyen_van": "The old idea of reading the left hand simply because it is nearest to the heart belongs to the many superstitions which degraded the science in the middle ages."
+    },
+    {
+      "source_id": "chi_tay_cheiro_language_of_the_hand",
+      "sach": "Cheiro, Cheiro's Language of the Hand",
+      "nam": 1894,
+      "nguyen_van": "left-handed people have the lines more clearly marked on the left hand, and vice versa."
+    },
+    {
+      "source_id": "chi_tay_benham_laws_1900",
+      "sach": "William G. Benham, The Laws of Scientific Hand Reading",
+      "nam": 1900,
+      "nguyen_van": "The left hand is the infallible index to the natural being, the right hand records unmistakably what has been done with the talents."
+    },
+    {
+      "source_id": "chi_tay_benham_laws_1900",
+      "sach": "William G. Benham, The Laws of Scientific Hand Reading",
+      "nam": 1900,
+      "nguyen_van": "The left hand is the passive hand, the right the active. There are instances in which the subject is left-handed. In this case reverse the order and consider the right as passive, the left as active."
+    },
+    {
+      "source_id": "chi_tay_cheiro_palmistry_for_all",
+      "sach": "Cheiro, Palmistry for All",
+      "nam": 1916,
+      "nguyen_van": "When something is marked on the left hand and not on the right, the tendency will be in the nature, but unless it is also marked on the right hand it will never bear fruit or come to any result."
+    }
+  ],
+  "so_duong_may_do": 10,
+  "duong_may_do": [
+    "tam_dao",
+    "tri_dao",
+    "sinh_dao",
+    "dinh_menh",
+    "thai_duong",
+    "thuy_tinh",
+    "hoa_tinh",
+    "dai_venus",
+    "hon_nhan",
+    "vong_co_tay"
+  ],
+  "cau_sach_luu_nien": "欲識流年運氣行男左女右各分形",
+  "nam_sach_tuong": 1725
+}

@@ -53,5 +53,32 @@
       "ten": "Complete Book of Zi Wei Dou Shu (Ming edition, public domain)",
       "url": "https://zh.wikisource.org/wiki/紫微斗數全書"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "How often does a different",
+    "tieu_de": "Birth dates whose lunar date differs",
+    "phu": "18,263 dates, 1976 to 2025 · Vietnamese vs Chinese calendar",
+    "cot": [
+      {
+        "nhan": "Different lunar day",
+        "gia_tri": 717,
+        "nhan_so": "717 dates"
+      },
+      {
+        "nhan": "Different month or year",
+        "gia_tri": 163,
+        "nhan_so": "163 dates"
+      },
+      {
+        "nhan": "Different lunar year",
+        "gia_tri": 31,
+        "nhan_so": "31 dates"
+      }
+    ],
+    "nhan_manh": [
+      1
+    ],
+    "alt": "Bar chart of birth dates from 1976 to 2025 whose lunar date differs between the Vietnamese and Chinese calendars: 717 days, 163 by month",
+    "chu_thich": "Data: Ho Ngoc Duc's lunar calendar algorithm, Vietnam at UTC+7 and China at UTC+8, every date from 1976 to 2025."
+  }
 }

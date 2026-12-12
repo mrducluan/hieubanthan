@@ -1,0 +1,137 @@
+{
+  "chu_de": "duong-doi-pho-bien",
+  "phuong_phap": "Đường đời giữ số chủ 11, 22, 33; tong_het = cộng mọi chữ số ngày sinh rồi rút gọn, tung_phan = rút gọn ngày, tháng, năm trước rồi cộng (engine thần số).",
+  "mau": "1940–2010",
+  "tong_ngay": 25933,
+  "bang": {
+    "tong_het": [
+      {
+        "so": 1,
+        "so_ngay": 2882,
+        "pt": 11.11
+      },
+      {
+        "so": 2,
+        "so_ngay": 416,
+        "pt": 1.6
+      },
+      {
+        "so": 3,
+        "so_ngay": 2883,
+        "pt": 11.12
+      },
+      {
+        "so": 4,
+        "so_ngay": 2294,
+        "pt": 8.85
+      },
+      {
+        "so": 5,
+        "so_ngay": 2883,
+        "pt": 11.12
+      },
+      {
+        "so": 6,
+        "so_ngay": 1389,
+        "pt": 5.36
+      },
+      {
+        "so": 7,
+        "so_ngay": 2880,
+        "pt": 11.11
+      },
+      {
+        "so": 8,
+        "so_ngay": 2881,
+        "pt": 11.11
+      },
+      {
+        "so": 9,
+        "so_ngay": 2880,
+        "pt": 11.11
+      },
+      {
+        "so": 11,
+        "so_ngay": 2465,
+        "pt": 9.51
+      },
+      {
+        "so": 22,
+        "so_ngay": 588,
+        "pt": 2.27
+      },
+      {
+        "so": 33,
+        "so_ngay": 1492,
+        "pt": 5.75
+      }
+    ],
+    "tung_phan": [
+      {
+        "so": 1,
+        "so_ngay": 2882,
+        "pt": 11.11
+      },
+      {
+        "so": 2,
+        "so_ngay": 1183,
+        "pt": 4.56
+      },
+      {
+        "so": 3,
+        "so_ngay": 2883,
+        "pt": 11.12
+      },
+      {
+        "so": 4,
+        "so_ngay": 2098,
+        "pt": 8.09
+      },
+      {
+        "so": 5,
+        "so_ngay": 2883,
+        "pt": 11.12
+      },
+      {
+        "so": 6,
+        "so_ngay": 2653,
+        "pt": 10.23
+      },
+      {
+        "so": 7,
+        "so_ngay": 2880,
+        "pt": 11.11
+      },
+      {
+        "so": 8,
+        "so_ngay": 2881,
+        "pt": 11.11
+      },
+      {
+        "so": 9,
+        "so_ngay": 2880,
+        "pt": 11.11
+      },
+      {
+        "so": 11,
+        "so_ngay": 1698,
+        "pt": 6.55
+      },
+      {
+        "so": 22,
+        "so_ngay": 784,
+        "pt": 3.02
+      },
+      {
+        "so": 33,
+        "so_ngay": 228,
+        "pt": 0.88
+      }
+    ]
+  },
+  "vi_du": {
+    "ngay": "1988-10-24",
+    "tong_het": 33,
+    "tung_phan": 6
+  }
+}

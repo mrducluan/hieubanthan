@@ -26,3 +26,17 @@ def test_so_lieu_chinh():
     g = h.hop_gio_mua_he()
     doi = sum(v["tru_gio_dung"] != v["tru_gio_neu_khong_tru"] for v in g["vi_du"])
     assert doi == 2                                           # 2/4 giờ ví dụ đổi trụ giờ = 50 %
+
+
+def test_so_lieu_dot_2_phuong_tay():
+    d = h.hop_duong_doi_pho_bien()
+    th = {r["so"]: r for r in d["bang"]["tong_het"]}
+    assert d["tong_ngay"] == 25933 and th[2]["pt"] == 1.6           # số 2 hiếm nhất khi cộng hết chữ số
+    assert {r["so"]: r for r in d["bang"]["tung_phan"]}[33]["pt"] == 0.88
+    c = {x["ma"]: x for x in h.hop_cung_giap_ranh()["cung"]}
+    assert [(n["thang"], n["ngay"]) for n in c["xu_nu"]["ngay_vao"]] == [(8, 22), (8, 23), (8, 24)]
+    t = h.hop_tarot_nguoc()
+    assert t["tong_la"] == 78 and t["nghieng_nguoc"]["tien"] == 4 and len(t["nang_ma_nguoc_nhe_hon"]) == t["sac_thai_xuoi"]["nang"]
+    ln = h.hop_luu_nien()
+    assert ln["so_vi_tri"] == 100 and sum(v["so_tuoi"] for v in ln["vung"]) == 100
+    assert len(h.hop_tay_trai_phai()["trich"]) == 6                   # mọi câu trích là chuỗi con kho nguồn (script assert)

@@ -9,7 +9,9 @@ import type { Payload, PayloadRequest } from "payload";
 import { DANH_DAU_ANH, htmlSangKhoi, type NutLexical } from "../lib/html-lexical";
 import type { BaiKhoiTao } from "./bai";
 import { kiemDinhBai } from "../kiem-dinh/kiem-dinh";
-import { TEN_MANG_EN, veAnhBia, type MangAnh } from "../lib/anh-minh-hoa";
+import { trungYDinh, type BaiSo } from "../lib/so-tu-khoa";
+import { TEN_MANG_EN, veAnhBia, veAnhCauHoi, type MangAnh } from "../lib/anh-minh-hoa";
+import { altAnh, chuThichAnh, veAnhDuLieu, veAnhSoDo } from "../lib/anh-bieu-do";
 
 const THU_MUC = path.dirname(fileURLToPath(import.meta.url));
 export const NGUON_ANH = "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (bài khởi tạo BLOG-6)";
@@ -20,7 +22,10 @@ export const GHI_CHU = "BLOG-6: bài khởi tạo do hệ thống soạn theo kh
  *  Mặc định = lô BLOG-6 (thư mục này). KW-6T tuần 1–2 dùng thư mục con `kw6t/` (xem `LO_KW6T`). */
 export type LoBai = { thuMuc: string; nguonAnh: string; ghiChu: string; nhan: string; xuatBan?: boolean;
   /** BLOG-HOP: bài không có ảnh bìa trong repo → vẽ ảnh bìa nền sáng (nhãn mảng theo ngôn ngữ, link + QR về đúng bài) lúc tạo. */
-  veBia?: boolean };
+  veBia?: boolean;
+  /** BLOG-HOP đợt 2: trước khi tự xuất bản, so ý định tìm kiếm với bài đã đăng cùng ngôn ngữ + sổ từ khoá (BV-1 `trungYDinh`) —
+   *  trùng thì giữ nháp "Gửi duyệt" kèm lý do (bài RankYak / NotFair đăng sau lúc viết lô này không có trong repo). */
+  kiemYDinh?: boolean };
 export const LO_BLOG6: LoBai = { thuMuc: THU_MUC, nguonAnh: NGUON_ANH, ghiChu: GHI_CHU, nhan: "BLOG-6" };
 export const LO_KW6T: LoBai = {
   thuMuc: path.join(THU_MUC, "kw6t"),
@@ -82,8 +87,20 @@ export const LO_HOP_VI: LoBai = {
   nhan: "BLOG-HOP",
   xuatBan: true,
   veBia: true,
+  kiemYDinh: true,
 };
 export const LO_HOP_EN: LoBai = { ...LO_HOP_VI, thuMuc: path.join(THU_MUC, "hop-dot-1-en"), nhan: "BLOG-HOP (en)" };
+
+/** BLOG-HOP đợt 2 (chủ dự án duyệt 2026-12-12: "ưu tiên các trụ huyền học phương Tây trước") — chiêm tinh, thần số học,
+ *  tarot, xem tướng, chỉ tay; mỗi chủ đề một hộp dữ kiện, hai bản Việt / Anh. Cùng luật lô đợt 1. */
+export const LO_HOP2_VI: LoBai = {
+  ...LO_HOP_VI,
+  thuMuc: path.join(THU_MUC, "hop-dot-2-vi"),
+  nguonAnh: "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-HOP đợt 2)",
+  ghiChu: LO_HOP_VI.ghiChu.replace("đợt 1", "đợt 2 (trụ phương Tây)"),
+  nhan: "BLOG-HOP đợt 2",
+};
+export const LO_HOP2_EN: LoBai = { ...LO_HOP2_VI, thuMuc: path.join(THU_MUC, "hop-dot-2-en"), nhan: "BLOG-HOP đợt 2 (en)" };
 
 export function docBaiKhoiTao(lo: LoBai = LO_BLOG6): BaiKhoiTao[] {
   if (!existsSync(lo.thuMuc)) return [];
@@ -147,6 +164,8 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
     }
     let bia = anh.find((a) => a.vi_tri === "bia")?.id ?? undefined;
     if (bia == null && lo.veBia) bia = (await veBia(payload, b, lo, kho)) ?? undefined;
+    // BLOG-HOP đợt 2: ảnh trong bài như bài VI chuẩn hoá (biểu đồ số liệu + sơ đồ các phần + ảnh hỏi đáp), cả hai ngôn ngữ.
+    if (lo.veBia && !b.anh?.length) anh.push(...await veAnhTrongBai(payload, b, lo, kho));
     // BLOG-EN: bài tiếng Anh nối bài Việt cùng chủ đề (hreflang) khi bài đó đã có — không có thì để trống, Chủ biên nối sau.
     const goc = b.ban_goc_slug ? (await payload.find({ collection: "bai-viet", where: { slug: { equals: b.ban_goc_slug } },
       limit: 1, depth: 0, req })).docs[0]?.id : undefined;
@@ -167,7 +186,12 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
         ky_ten: "ban_bien_tap",
       } as never,
     });
-    if (lo.xuatBan) {
+    const trung = lo.xuatBan && lo.kiemYDinh ? await yDinhTrung(payload, req, b) : null;
+    if (trung) {
+      await payload.update({ collection: "bai-viet", id: moi.id, draft: true, overrideAccess: true, req, context: { boQuaLamMoi: true },
+        data: { ghi_chu_duyet: `${lo.nhan}: chưa tự xuất bản — ${trung.ly_do}. Nên gộp vào ${trung.chu} hoặc đổi góc bài.\n${lo.ghiChu}`.slice(0, 2000) } as never });
+      payload.logger.info(`${lo.nhan}: ${b.slug} — giữ nháp, trùng ý định ${trung.chu}`);
+    } else if (lo.xuatBan) {
       const ly_do = await xuatBanNeuSach(payload, req, moi.id, anh.every((a) => a.id != null));
       payload.logger.info(`${lo.nhan}: ${b.slug} — ${ly_do ?? "đã xuất bản"}`);
     }
@@ -176,21 +200,62 @@ export async function taoBaiKhoiTao(payload: Payload, req?: PayloadRequest, lo: 
   return da;
 }
 
+const tieuDeH2 = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").trim());
+const LA_HOI_DAP = /^(câu hỏi thường gặp|questions about|frequently asked|quick answers)/i;
+
+/** BLOG-HOP đợt 2 (chủ dự án 2026-12-12: "image SEO chuẩn như bản VI, đồng bộ tiêu chí") — ba ảnh trong thân bài theo khuôn
+ *  BLOG-11: biểu đồ số liệu engine (khi bài có `bieu_do`), sơ đồ các phần (≥ 3 H2), ảnh câu hỏi thường gặp (≥ 2 câu). Nhãn,
+ *  alt, chú thích theo ngôn ngữ của bài; dải chân có link + QR về đúng bài. Lỗi kho → bỏ ảnh, chữ bài vẫn tạo. */
+export async function veAnhTrongBai(payload: Payload, b: BaiKhoiTao, lo: LoBai, kho: { loi: boolean }) {
+  const en = b.ngon_ngu === "en";
+  const mang = b.mang as MangAnh;
+  const duong = `${en ? "/en/blog" : "/blog"}/${b.slug}`;
+  const h2 = tieuDeH2(b.html);
+  const muc = h2.filter((t) => !LA_HOI_DAP.test(t));
+  const hoi = b.hoi_dap.map((x) => x.cau_hoi);
+  const viec: { ten: string; vi_tri: string; alt: string; chu_thich: string; ve: () => Promise<Buffer> }[] = [];
+  if (b.bieu_do) {
+    const d = b.bieu_do;
+    viec.push({ ten: "so-lieu", vi_tri: d.vi_tri, alt: d.alt, chu_thich: d.chu_thich,
+      ve: () => veAnhDuLieu({ tieuDe: d.tieu_de, phu: d.phu, cot: d.cot, nhanManh: d.nhan_manh, mang, duong, en, tenMang: b.nhan_bia }) });
+  }
+  if (muc.length >= 3) viec.push({ ten: "so-do", vi_tri: muc[0]!, alt: altAnh("so_do", { tieuDe: b.tieu_de, muc, mang, en }),
+    chu_thich: chuThichAnh("so_do", { muc, en }), ve: () => veAnhSoDo({ tieuDe: b.tieu_de, muc, mang, duong, en, tenMang: b.nhan_bia }) });
+  if (hoi.length >= 2 && h2.length) viec.push({ ten: "hoi-dap", vi_tri: h2[h2.length - 1]!,
+    alt: altAnh("hoi_dap", { tieuDe: b.tieu_de, hoi, mang, en }), chu_thich: chuThichAnh("hoi_dap", { en }),
+    ve: () => veAnhCauHoi({ tieuDe: b.tieu_de, hoi, mang, duong, en, tenMang: b.nhan_bia }) });
+  const ra: { ten_tep: string; alt: string; vi_tri: string; hinh: string; id: number | string | null }[] = [];
+  for (const v of viec) {
+    if (kho.loi) break;
+    try {
+      const png = await v.ve();
+      const m = await payload.create({ collection: "media", overrideAccess: true,
+        file: { data: png, mimetype: "image/png", name: `${v.ten}-${b.slug.slice(0, 56)}.png`, size: png.length },
+        data: { alt: v.alt.slice(0, 160), chu_thich: v.chu_thich.slice(0, 200), nguon_anh: lo.nguonAnh } });
+      ra.push({ ten_tep: `${v.ten}-${b.slug}.png`, alt: v.alt, vi_tri: v.vi_tri, hinh: v.ten, id: m.id });
+    } catch (e) {
+      kho.loi = true;
+      payload.logger.warn(`${lo.nhan}: chưa vẽ được ảnh ${v.ten} cho ${b.slug} — ${(e as Error)?.message ?? e}`);
+    }
+  }
+  return ra;
+}
+
 /** Vẽ ảnh bìa nền sáng cho bài khởi tạo chưa có ảnh bìa (BLOG-HOP; dùng lại khuôn ảnh bìa BLOG-7). Nhãn mảng + alt theo
  *  ngôn ngữ của bài; dải chân có link + QR về đúng `/blog/<slug>` hoặc `/en/blog/<slug>`. Lỗi kho → null (bài vẫn tạo). */
-export async function veBia(payload: Payload, b: Pick<BaiKhoiTao, "slug" | "tieu_de" | "mang" | "ngon_ngu">, lo: LoBai,
+export async function veBia(payload: Payload, b: Pick<BaiKhoiTao, "slug" | "tieu_de" | "mang" | "ngon_ngu" | "nhan_bia">, lo: LoBai,
   kho: { loi: boolean }): Promise<number | string | null> {
   if (kho.loi) return null;
   const en = b.ngon_ngu === "en";
   const mang = b.mang as MangAnh;
   try {
-    const png = await veAnhBia({ tieuDe: b.tieu_de, mang, duong: `${en ? "/en/blog" : "/blog"}/${b.slug}`, ...(en ? { nhan: TEN_MANG_EN[mang] } : {}) });
-    const alt = en ? `${b.tieu_de} — cover image for a Hieuban article on ${TEN_MANG_EN[mang]}`
+    const png = await veAnhBia({ tieuDe: b.tieu_de, mang, duong: `${en ? "/en/blog" : "/blog"}/${b.slug}`, ...(b.nhan_bia ? { nhan: b.nhan_bia } : en ? { nhan: TEN_MANG_EN[mang] } : {}) });
+    const alt = en ? `${b.tieu_de} — cover image for a Hieuban article on ${b.nhan_bia ?? TEN_MANG_EN[mang]}`
       : `${b.tieu_de} — ảnh bìa bài viết của Hiểu Bản Thân`;
     // Không truyền `req`: ảnh tạo trong giao dịch riêng (lỗi kho không huỷ cả lượt migration).
     const m = await payload.create({ collection: "media", overrideAccess: true,
       file: { data: png, mimetype: "image/png", name: `bia-${b.slug.slice(0, 60)}.png`, size: png.length },
-      data: { alt: alt.slice(0, 160), nguon_anh: lo.nguonAnh } });
+      data: { alt: alt.slice(0, 160), chu_thich: chuThichAnh("bia", { en }), nguon_anh: lo.nguonAnh } });
     return m.id;
   } catch (e) {
     kho.loi = true;
@@ -235,6 +300,14 @@ export async function xuatBanLo(payload: Payload, req: PayloadRequest | undefine
 }
 
 /** Xuất bản bài vừa tạo khi đủ ảnh và kiểm định không có lỗi chặn. Trả lý do KHÔNG xuất bản (null = đã xuất bản). */
+async function yDinhTrung(payload: Payload, req: PayloadRequest | undefined, b: BaiKhoiTao) {
+  const ngon = b.ngon_ngu ?? "vi";
+  const ds = (await payload.find({ collection: "bai-viet", overrideAccess: true, depth: 0, pagination: false, req,
+    where: { and: [{ _status: { equals: "published" } }, { ngon_ngu: { equals: ngon } }] },
+    select: { slug: true, tieu_de: true, tu_khoa_chinh: true } as never })).docs as unknown as BaiSo[];
+  return trungYDinh({ slug: b.slug, tieu_de: b.tieu_de, tu_khoa_chinh: b.tu_khoa_chinh, ngon_ngu: ngon }, ds);
+}
+
 async function xuatBanNeuSach(payload: Payload, req: PayloadRequest | undefined, id: number | string, duAnh: boolean) {
   if (!duAnh) return "chưa xuất bản: kho ảnh lỗi, còn đoạn [Ảnh chưa nhập";
   const bai = await payload.findByID({ collection: "bai-viet", id, draft: true, depth: 0, overrideAccess: true, req });
@@ -243,6 +316,41 @@ async function xuatBanNeuSach(payload: Payload, req: PayloadRequest | undefined,
   await payload.update({ collection: "bai-viet", id, overrideAccess: true, req, context: { giuSlugGoc: true },
     data: { _status: "published" } as never });
   return null;
+}
+
+/** BLOG-HOP đợt 2 (chủ dự án 2026-12-12: ảnh bài EN chuẩn như bản VI, đồng bộ tiêu chí) — bổ sung ảnh trong thân bài cho bài
+ *  của lô ĐÃ đăng mà chưa có ảnh nào trong thân (biểu đồ số liệu khi có `bieu_do`, sơ đồ các phần, ảnh hỏi đáp). Bài tiếng Anh
+ *  vẽ lại ảnh bìa của lô (dải chân cũ ghi chữ Việt "Quét để đọc bài"). Chỉ đụng bài mà bản mới nhất là bản đã xuất bản (Chủ
+ *  biên đang sửa nháp thì bỏ qua). Trả slug đã bổ sung. Lỗi kho ảnh → dừng lô, không đổi bài. */
+export async function boSungAnhLo(payload: Payload, req: PayloadRequest | undefined, lo: LoBai): Promise<string[]> {
+  const da: string[] = [];
+  const kho = { loi: false };
+  for (const b of docBaiKhoiTao(lo)) {
+    if (kho.loi) break;
+    const r = await payload.find({ collection: "bai-viet", where: { slug: { equals: b.slug } }, draft: true, limit: 1, depth: 0,
+      overrideAccess: true, req });
+    const d = r.docs[0] as unknown as { id: number | string; _status?: string; anh_bia?: number | string | null; ghi_chu_duyet?: string;
+      meta?: Record<string, unknown>; noi_dung?: { root?: { children?: NutLexical[] } } } | undefined;
+    if (!d || d._status !== "published") continue;
+    const khoi = d.noi_dung?.root?.children ?? [];
+    if (JSON.stringify(khoi).includes('"type":"upload"')) continue;
+    const anh = await veAnhTrongBai(payload, b, lo, kho);
+    if (!anh.length || kho.loi) continue;
+    const sua: Record<string, unknown> = { noi_dung: chenAnh(khoi, anh) };
+    if (b.ngon_ngu === "en" && d.anh_bia != null) {
+      const cu = await payload.findByID({ collection: "media", id: d.anh_bia, depth: 0, overrideAccess: true }).catch(() => null) as { nguon_anh?: string } | null;
+      if (cu?.nguon_anh === lo.nguonAnh) {
+        const bia = await veBia(payload, b, lo, kho);
+        if (bia != null) { sua.anh_bia = bia; sua.meta = { ...(d.meta ?? {}), image: bia }; }
+      }
+    }
+    sua.ghi_chu_duyet = [`${lo.nhan}: bổ sung ${anh.length} ảnh trong bài (biểu đồ / sơ đồ / hỏi đáp) ${new Date().toISOString().slice(0, 10)} — BLOG-HOP đợt 2.`,
+      d.ghi_chu_duyet ?? ""].filter(Boolean).join("\n").slice(0, 2000);
+    await payload.update({ collection: "bai-viet", id: d.id, overrideAccess: true, req, context: { giuSlugGoc: true },
+      data: { ...sua, _status: "published" } as never });
+    da.push(b.slug);
+  }
+  return da;
 }
 
 /** Down: xoá bài khởi tạo CHƯA từng xuất bản (Chủ biên đã đăng thì giữ) + ảnh do BLOG-6 tải lên không còn bài nào dùng. */

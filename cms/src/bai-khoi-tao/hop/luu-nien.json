@@ -1,0 +1,760 @@
+{
+  "chu_de": "luu-nien",
+  "phuong_phap": "Tuổi tính theo tuổi mụ (sinh ra đã 1 tuổi); 100 vị trí lặp lại sau 100; nam xét bên trái trước, nữ đổi bên (calc.nhan_tuong.luu_nien).",
+  "so_vi_tri": 100,
+  "vung": [
+    {
+      "ma": "tai",
+      "tu": 1,
+      "den": 14,
+      "so_tuoi": 14
+    },
+    {
+      "ma": "tran",
+      "tu": 15,
+      "den": 30,
+      "so_tuoi": 16
+    },
+    {
+      "ma": "long_may",
+      "tu": 31,
+      "den": 34,
+      "so_tuoi": 4
+    },
+    {
+      "ma": "mat",
+      "tu": 35,
+      "den": 40,
+      "so_tuoi": 6
+    },
+    {
+      "ma": "mui_go_ma",
+      "tu": 41,
+      "den": 50,
+      "so_tuoi": 10
+    },
+    {
+      "ma": "nhan_trung_mieng",
+      "tu": 51,
+      "den": 60,
+      "so_tuoi": 10
+    },
+    {
+      "ma": "cam_ham",
+      "tu": 61,
+      "den": 75,
+      "so_tuoi": 15
+    },
+    {
+      "ma": "vong_12_chi",
+      "tu": 76,
+      "den": 100,
+      "so_tuoi": 25
+    }
+  ],
+  "luu_nien": [
+    {
+      "tuoi": 1,
+      "ten": "Thiên Luân",
+      "ten_en": "Tian Lun",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 2,
+      "ten": "Thiên Luân",
+      "ten_en": "Tian Lun",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 3,
+      "ten": "Thiên Thành",
+      "ten_en": "Tian Cheng",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 4,
+      "ten": "Thiên Thành",
+      "ten_en": "Tian Cheng",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 5,
+      "ten": "Thiên Khuếch",
+      "ten_en": "Tian Kuo",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 6,
+      "ten": "Thiên Khuếch",
+      "ten_en": "Tian Kuo",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 7,
+      "ten": "Thiên Khuếch",
+      "ten_en": "Tian Kuo",
+      "bo_vi": "tai",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 8,
+      "ten": "Thiên Luân",
+      "ten_en": "Tian Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 9,
+      "ten": "Thiên Luân",
+      "ten_en": "Tian Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 10,
+      "ten": "Nhân Luân",
+      "ten_en": "Ren Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 11,
+      "ten": "Nhân Luân",
+      "ten_en": "Ren Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 12,
+      "ten": "Địa Luân",
+      "ten_en": "Di Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 13,
+      "ten": "Địa Luân",
+      "ten_en": "Di Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 14,
+      "ten": "Địa Luân",
+      "ten_en": "Di Lun",
+      "bo_vi": "tai",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 15,
+      "ten": "Hoả Tinh",
+      "ten_en": "Huo Xing",
+      "bo_vi": "thien_trung",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 16,
+      "ten": "Thiên Trung",
+      "ten_en": "Tian Zhong",
+      "bo_vi": "thien_trung",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 17,
+      "ten": "Nhật Giác",
+      "ten_en": "Sun Corner (Ri Jiao)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 18,
+      "ten": "Nguyệt Giác",
+      "ten_en": "Moon Corner (Yue Jiao)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 19,
+      "ten": "Thiên Đình",
+      "ten_en": "Tian Ting",
+      "bo_vi": "thien_dinh",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 20,
+      "ten": "Phụ Giác",
+      "ten_en": "Fu Jiao",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 21,
+      "ten": "Phụ Giác",
+      "ten_en": "Fu Jiao",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 22,
+      "ten": "Tư Không",
+      "ten_en": "Si Kong",
+      "bo_vi": "tu_khong",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 23,
+      "ten": "Biên Thành",
+      "ten_en": "Bian Cheng",
+      "bo_vi": "thien_thuong",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 24,
+      "ten": "Biên Thành",
+      "ten_en": "Bian Cheng",
+      "bo_vi": "thien_thuong",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 25,
+      "ten": "Trung Chính",
+      "ten_en": "Zhong Zheng",
+      "bo_vi": "trung_chinh",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 26,
+      "ten": "Khâu Lăng",
+      "ten_en": "Qiu Ling",
+      "bo_vi": "thien_thuong",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 27,
+      "ten": "Trủng Mộ",
+      "ten_en": "Zhong Mu",
+      "bo_vi": "thien_thuong",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 28,
+      "ten": "Ấn Đường",
+      "ten_en": "Yin Tang",
+      "bo_vi": "an_duong",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 29,
+      "ten": "Sơn Lâm",
+      "ten_en": "Shan Lin",
+      "bo_vi": "thien_thuong",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 30,
+      "ten": "Sơn Lâm",
+      "ten_en": "Shan Lin",
+      "bo_vi": "thien_thuong",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 31,
+      "ten": "Lăng Vân",
+      "ten_en": "Ling Yun",
+      "bo_vi": "long_may",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 32,
+      "ten": "Tử Khí",
+      "ten_en": "Zi Qi",
+      "bo_vi": "long_may",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 33,
+      "ten": "Phồn Hà",
+      "ten_en": "Fan Xia",
+      "bo_vi": "long_may",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 34,
+      "ten": "Thái Hà",
+      "ten_en": "Cai Xia",
+      "bo_vi": "long_may",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 35,
+      "ten": "Thái Dương",
+      "ten_en": "Tai Yang",
+      "bo_vi": "mat",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 36,
+      "ten": "Thái Âm",
+      "ten_en": "Tai Yin",
+      "bo_vi": "mat",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 37,
+      "ten": "Trung Dương",
+      "ten_en": "Zhong Yang",
+      "bo_vi": "mat",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 38,
+      "ten": "Trung Âm",
+      "ten_en": "Zhong Yin",
+      "bo_vi": "mat",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 39,
+      "ten": "Thiếu Dương",
+      "ten_en": "Shao Yang",
+      "bo_vi": "ngu_vi",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 40,
+      "ten": "Thiếu Âm",
+      "ten_en": "Shao Yin",
+      "bo_vi": "ngu_vi",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 41,
+      "ten": "Sơn Căn",
+      "ten_en": "Shan Gen",
+      "bo_vi": "son_can",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 42,
+      "ten": "Tinh Xá",
+      "ten_en": "Jing She",
+      "bo_vi": "son_can",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 43,
+      "ten": "Quang Điện",
+      "ten_en": "Guang Dian",
+      "bo_vi": "son_can",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 44,
+      "ten": "Niên Thượng",
+      "ten_en": "Nian Shang",
+      "bo_vi": "song_mui",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 45,
+      "ten": "Thọ Thượng",
+      "ten_en": "Shou Shang",
+      "bo_vi": "song_mui",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 46,
+      "ten": "Quyền",
+      "ten_en": "Quan (cheekbone)",
+      "bo_vi": "luong_quyen",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 47,
+      "ten": "Quyền",
+      "ten_en": "Quan (cheekbone)",
+      "bo_vi": "luong_quyen",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 48,
+      "ten": "Chuẩn Đầu",
+      "ten_en": "Zhun Tou",
+      "bo_vi": "chuan_dau",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 49,
+      "ten": "Lan Đài",
+      "ten_en": "Lan Tai",
+      "bo_vi": "canh_mui",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 50,
+      "ten": "Đình Uý",
+      "ten_en": "Ting Wei",
+      "bo_vi": "canh_mui",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 51,
+      "ten": "Nhân Trung",
+      "ten_en": "Ren Zhong",
+      "bo_vi": "nhan_trung",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 52,
+      "ten": "Tiên Khố",
+      "ten_en": "Xian Ku",
+      "bo_vi": "phap_lenh",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 53,
+      "ten": "Tiên Khố",
+      "ten_en": "Xian Ku",
+      "bo_vi": "phap_lenh",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 54,
+      "ten": "Thực Thương",
+      "ten_en": "Shi Cang",
+      "bo_vi": "phap_lenh",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 55,
+      "ten": "Lộc Thương",
+      "ten_en": "Lu Cang",
+      "bo_vi": "phap_lenh",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 56,
+      "ten": "Pháp Lệnh",
+      "ten_en": "Fa Ling",
+      "bo_vi": "phap_lenh",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 57,
+      "ten": "Pháp Lệnh",
+      "ten_en": "Fa Ling",
+      "bo_vi": "phap_lenh",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 58,
+      "ten": "Hổ Nhĩ",
+      "ten_en": "Hu Er",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 59,
+      "ten": "Hổ Nhĩ",
+      "ten_en": "Hu Er",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 60,
+      "ten": "Thuỷ Tinh",
+      "ten_en": "Shui Xing",
+      "bo_vi": "mieng",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 61,
+      "ten": "Thừa Tương",
+      "ten_en": "Cheng Jiang",
+      "bo_vi": "thua_tuong",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 62,
+      "ten": "Địa Khố",
+      "ten_en": "Di Ku",
+      "bo_vi": "dia_cac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 63,
+      "ten": "Địa Khố",
+      "ten_en": "Di Ku",
+      "bo_vi": "dia_cac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 64,
+      "ten": "Pha Trì",
+      "ten_en": "Bei Chi",
+      "bo_vi": "dia_cac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 65,
+      "ten": "Nga Áp",
+      "ten_en": "E Ya",
+      "bo_vi": "dia_cac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 66,
+      "ten": "Kim Lũ",
+      "ten_en": "Jin Lu",
+      "bo_vi": "phap_lenh",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 67,
+      "ten": "Kim Lũ",
+      "ten_en": "Jin Lu",
+      "bo_vi": "phap_lenh",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 68,
+      "ten": "Quy Lai",
+      "ten_en": "Gui Lai",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 69,
+      "ten": "Quy Lai",
+      "ten_en": "Gui Lai",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 70,
+      "ten": "Tụng Đường",
+      "ten_en": "Song Tang",
+      "bo_vi": "dia_cac",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 71,
+      "ten": "Địa Các",
+      "ten_en": "Di Ge",
+      "bo_vi": "dia_cac",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 72,
+      "ten": "Nô Bộc",
+      "ten_en": "Nu Pu",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 73,
+      "ten": "Nô Bộc",
+      "ten_en": "Nu Pu",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 74,
+      "ten": "Tai Cốt",
+      "ten_en": "Sai Gu",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 75,
+      "ten": "Tai Cốt",
+      "ten_en": "Sai Gu",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 76,
+      "ten": "Vị Tý",
+      "ten_en": "Rat position (Zi)",
+      "bo_vi": "dia_cac",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 77,
+      "ten": "Vị Tý",
+      "ten_en": "Rat position (Zi)",
+      "bo_vi": "dia_cac",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 78,
+      "ten": "Vị Sửu",
+      "ten_en": "Ox position (Chou)",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 79,
+      "ten": "Vị Sửu",
+      "ten_en": "Ox position (Chou)",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 80,
+      "ten": "Vị Dần",
+      "ten_en": "Tiger position (Yin)",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 81,
+      "ten": "Vị Dần",
+      "ten_en": "Tiger position (Yin)",
+      "bo_vi": "ham",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 82,
+      "ten": "Vị Mão",
+      "ten_en": "Rabbit position (Mao)",
+      "bo_vi": "luong_quyen",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 83,
+      "ten": "Vị Mão",
+      "ten_en": "Rabbit position (Mao)",
+      "bo_vi": "luong_quyen",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 84,
+      "ten": "Vị Thìn",
+      "ten_en": "Dragon position (Chen)",
+      "bo_vi": "thien_thuong",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 85,
+      "ten": "Vị Thìn",
+      "ten_en": "Dragon position (Chen)",
+      "bo_vi": "thien_thuong",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 86,
+      "ten": "Vị Tỵ",
+      "ten_en": "Snake position (Si)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 87,
+      "ten": "Vị Tỵ",
+      "ten_en": "Snake position (Si)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "trai"
+    },
+    {
+      "tuoi": 88,
+      "ten": "Vị Ngọ",
+      "ten_en": "Horse position (Wu)",
+      "bo_vi": "thien_dinh",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 89,
+      "ten": "Vị Ngọ",
+      "ten_en": "Horse position (Wu)",
+      "bo_vi": "thien_dinh",
+      "ben": "giua"
+    },
+    {
+      "tuoi": 90,
+      "ten": "Vị Mùi",
+      "ten_en": "Goat position (Wei)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 91,
+      "ten": "Vị Mùi",
+      "ten_en": "Goat position (Wei)",
+      "bo_vi": "nhat_nguyet_giac",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 92,
+      "ten": "Vị Thân",
+      "ten_en": "Monkey position (Shen)",
+      "bo_vi": "thien_thuong",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 93,
+      "ten": "Vị Thân",
+      "ten_en": "Monkey position (Shen)",
+      "bo_vi": "thien_thuong",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 94,
+      "ten": "Vị Dậu",
+      "ten_en": "Rooster position (You)",
+      "bo_vi": "luong_quyen",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 95,
+      "ten": "Vị Dậu",
+      "ten_en": "Rooster position (You)",
+      "bo_vi": "luong_quyen",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 96,
+      "ten": "Vị Tuất",
+      "ten_en": "Dog position (Xu)",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 97,
+      "ten": "Vị Tuất",
+      "ten_en": "Dog position (Xu)",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 98,
+      "ten": "Vị Hợi",
+      "ten_en": "Pig position (Hai)",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 99,
+      "ten": "Vị Hợi",
+      "ten_en": "Pig position (Hai)",
+      "bo_vi": "ham",
+      "ben": "phai"
+    },
+    {
+      "tuoi": 100,
+      "ten": "Vị Tý (trở lại)",
+      "ten_en": "Rat position (Zi), round again",
+      "bo_vi": "dia_cac",
+      "ben": "giua"
+    }
+  ],
+  "cau_sach": "欲識流年運氣行男左女右各分形",
+  "sach": "Thần Tướng Toàn Biên (Cổ Kim Đồ Thư Tập Thành, 1725)",
+  "nam_sach": 1725
+}

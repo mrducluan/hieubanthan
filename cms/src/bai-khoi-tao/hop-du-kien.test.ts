@@ -5,11 +5,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import type { BaiKhoiTao } from "./bai.ts";
+import { SO_TU_KHOA, SO_TU_KHOA_EN, trungYDinh } from "../lib/so-tu-khoa.ts";
 
 const THU_MUC = new URL(".", import.meta.url);
 const doc = (thu: string): BaiKhoiTao[] => readdirSync(new URL(thu, THU_MUC)).filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(new URL(`${thu}${f}`, THU_MUC), "utf8")) as BaiKhoiTao);
-const VI = doc("hop-dot-1-vi/"), EN = doc("hop-dot-1-en/");
+const LO = readdirSync(THU_MUC).filter((d) => /^hop-dot-\d+-(vi|en)$/.test(d)).sort();
+const VI = LO.filter((d) => d.endsWith("-vi")).flatMap((d) => doc(`${d}/`));
+const EN = LO.filter((d) => d.endsWith("-en")).flatMap((d) => doc(`${d}/`));
 
 /** Mọi con số trong hộp, kèm các cách viết hàng nghìn / thập phân của hai ngôn ngữ. */
 export function soTrongHop(hop: unknown): Set<string> {
@@ -36,7 +39,10 @@ export function soTrongHop(hop: unknown): Set<string> {
 /** Con số trong chữ bài (bỏ thẻ HTML, bỏ đường dẫn). */
 export function soTrongBai(b: BaiKhoiTao): string[] {
   const chu = [b.tieu_de, b.mo_ta_ngan, b.tra_loi_nhanh, b.meta.title, b.meta.description, b.html,
-    ...b.hoi_dap.flatMap((h) => [h.cau_hoi, h.tra_loi])].join(" ")
+    ...b.hoi_dap.flatMap((h) => [h.cau_hoi, h.tra_loi]),
+    // BLOG-HOP đợt 2: chữ + số của biểu đồ trong bài cũng phải có trong hộp.
+    ...(b.bieu_do ? [b.bieu_do.tieu_de, b.bieu_do.phu, b.bieu_do.alt, b.bieu_do.chu_thich,
+      ...b.bieu_do.cot.flatMap((c) => [c.nhan, c.nhan_so ?? "", String(c.gia_tri)])] : [])].join(" ")
     .replace(/href="[^"]*"/g, " ").replace(/<[^>]+>/g, " ").replace(/UTC[+−-]\d+/g, " ");
   return chu.match(/\d+(?:[.,]\d+)*/g) ?? [];
 }
@@ -52,7 +58,7 @@ for (const b of [...VI, ...EN]) {
 }
 
 test("BLOG-HOP: mỗi hộp có đủ hai bản, bản Anh nối hreflang về đúng bản Việt cùng hộp", () => {
-  assert.equal(VI.length, 4); assert.equal(EN.length, 4);
+  assert.ok(VI.length >= 9, `chỉ có ${VI.length} bài Việt`); assert.equal(VI.length, EN.length);
   for (const e of EN) {
     assert.equal(e.ngon_ngu, "en");
     const v = VI.find((x) => x.slug === e.ban_goc_slug);
@@ -62,4 +68,13 @@ test("BLOG-HOP: mỗi hộp có đủ hai bản, bản Anh nối hreflang về �
     for (const m of e.html.matchAll(/href="([^"]+)"/g)) assert.match(m[1]!, /^\/en\//, `${e.slug}: link ${m[1]}`);
   }
   for (const v of VI) for (const m of v.html.matchAll(/href="([^"]+)"/g)) assert.doesNotMatch(m[1]!, /^\/en\//, v.slug);
+});
+
+test("BLOG-HOP: bài hộp dữ kiện không tranh ý định với trang khác trong sổ từ khoá, và đã đứng tên trong sổ", () => {
+  for (const b of [...VI, ...EN]) {
+    const so = b.ngon_ngu === "en" ? SO_TU_KHOA_EN : SO_TU_KHOA;
+    assert.equal(trungYDinh({ slug: b.slug, tieu_de: b.tieu_de, tu_khoa_chinh: b.tu_khoa_chinh, ngon_ngu: b.ngon_ngu ?? "vi" }, []), null, b.slug);
+    const duong = `${b.ngon_ngu === "en" ? "/en/blog" : "/blog"}/${b.slug}`;
+    assert.ok(Object.values(so).includes(duong), `${b.slug}: chưa có dòng trong sổ từ khoá`);
+  }
 });

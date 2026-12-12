@@ -51,5 +51,32 @@
       "ten": "Tử Vi Đẩu Số Toàn Thư (bản Minh, phạm vi công cộng)",
       "url": "https://zh.wikisource.org/wiki/紫微斗數全書"
     }
-  ]
+  ],
+  "bieu_do": {
+    "vi_tri": "lệch ở bao nhiêu ngày sinh",
+    "tieu_de": "Ngày sinh có ngày âm khác giữa hai lịch",
+    "phu": "18.263 ngày 1976–2025 · lịch Việt Nam so với lịch Trung Quốc",
+    "cot": [
+      {
+        "nhan": "Khác ngày âm",
+        "gia_tri": 717,
+        "nhan_so": "717 ngày"
+      },
+      {
+        "nhan": "Khác tháng hoặc năm âm",
+        "gia_tri": 163,
+        "nhan_so": "163 ngày"
+      },
+      {
+        "nhan": "Khác năm âm",
+        "gia_tri": 31,
+        "nhan_so": "31 ngày"
+      }
+    ],
+    "nhan_manh": [
+      1
+    ],
+    "alt": "Biểu đồ số ngày sinh 1976–2025 có ngày âm khác giữa lịch Việt Nam và lịch Trung Quốc: 717 ngày khác ngày âm, 163 ngày khác tháng",
+    "chu_thich": "Số liệu: lịch âm Hồ Ngọc Đức, Việt Nam UTC+7, Trung Quốc UTC+8, đếm trên mọi ngày 1976–2025."
+  }
 }

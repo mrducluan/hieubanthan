@@ -223,8 +223,8 @@ const TEN_NOI_BO = [/\b(iztro|lasotuvi|lunar[- ]?typescript|lunar-lite|horosa|mi
 const TEN_NOI_BO_EN = [...TEN_NOI_BO, /\bPayload\b/, /\bpayload\s*cms\b/i];
 const LIEN_HE_CHU = /\b\d[\d .]{8,}\d\b|[\w.+-]+@[\w-]+\.[\w.]+|\bzalo\b|\bhotline\b/i;
 // KW-6T (2026-11-11): thêm công cụ lịch & tuổi, năm, Tarot, Nhân tướng — bài mùa Tết dẫn sang /tuoi-xong-dat, /xem-sao-han…
-const CONG_CU = /^(https?:\/\/(www\.)?hieuban\.com)?\/(than-so|tu-vi|bat-tu|kinh-dich|phong-thuy|hop-doi|hom-nay|tarot|nhan-tuong|xem-ngay-tot|xem-tuoi-lam-nha|tuoi-xong-dat|xem-sao-han|nam|thoi-gian-toi|chan-dung|doi-lich-am-duong)(\/|$|\?|#)/;
-const CONG_CU_EN = /^(https?:\/\/(www\.)?hieuban\.com)?\/en\/(numerology|zi-wei-dou-shu|bazi|i-ching|feng-shui|compatibility|today|tarot|face-reading|auspicious-dates|lunar-calendar|lunar-converter|year|year-ahead|portrait|chinese-metaphysics|vietnamese-customs)(\/|$|\?|#)/;
+const CONG_CU = /^(https?:\/\/(www\.)?hieuban\.com)?\/(than-so|tu-vi|bat-tu|kinh-dich|phong-thuy|hop-doi|hom-nay|tarot|nhan-tuong|xem-ngay-tot|xem-tuoi-lam-nha|tuoi-xong-dat|xem-sao-han|nam|thoi-gian-toi|chan-dung|doi-lich-am-duong|chiem-tinh|chi-tay|ky-mon|co-van)(\/|$|\?|#)/;
+const CONG_CU_EN = /^(https?:\/\/(www\.)?hieuban\.com)?\/en\/(numerology|zi-wei-dou-shu|bazi|i-ching|feng-shui|compatibility|today|tarot|face-reading|auspicious-dates|lunar-calendar|lunar-converter|year|year-ahead|portrait|chinese-metaphysics|vietnamese-customs|astrology|palmistry|qi-men)(\/|$|\?|#)/;
 const CAU_HOI = /\?\s*$|là gì|thế nào|như nào|tại sao|vì sao|bao nhiêu|có nên|ở đâu|khi nào|ra sao|có phải/i;
 const CAU_HOI_EN = /\?\s*$|\b(what is|what are|how to|how does|how do|why does|why do|when to|which|can you|should you)\b/i;
 
@@ -329,8 +329,13 @@ function timLuatEn(van: string, ds: LuatEn[]): string[] {
   return ra;
 }
 
+// "Cancer" viết hoa trong bài chiêm tinh là tên cung Cự Giải, không phải tên bệnh: bài nhắc ≥ 2 cung hoàng đạo khác thì bỏ
+// chữ "Cancer" viết hoa đúng kiểu trước khi dò (chữ thường "cancer" vẫn bị chặn).
+const CUNG_HD_EN = /\b(?:Aries|Taurus|Gemini|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces)\b/g;
+const boCungCancer = (s: string) => new Set(s.match(CUNG_HD_EN) ?? []).size >= 2 ? s.replace(/\bCancer\b/g, "Cự Giải") : s;
+
 const timBenhEn = (van: string) => {
-  const s = van.normalize("NFC");
+  const s = boCungCancer(van.normalize("NFC"));
   const benh = [...new Set([...s.matchAll(TEN_BENH_EN)].map((m) => m[0].toLowerCase()))];
   const coTramCam = /\bdepression\b/i.test(s);
   const doanTramCam = coTramCam && DU_DOAN_TRAM_CAM_EN.test(s);
