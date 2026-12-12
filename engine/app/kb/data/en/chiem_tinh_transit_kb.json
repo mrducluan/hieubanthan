@@ -5091,6 +5091,14 @@
   "noi_dien_ra": {
    "khac": "This plays out through the area of {nha_transit} (house {so_transit}) and touches the area of {nha_goc} (house {so_goc}, where your natal {ten_natal} sits). What happens in the first area tends to bring changes in the second.",
    "cung": "This is concentrated in one area: {nha_transit} (house {so_transit}), which is also where your natal {ten_natal} sits."
+  },
+  "giai_doan_ngan": {
+   "sap_cham": "Building: exact in {so_ngay} days ({ngay_cham})",
+   "dang_cham": "Exact now ({ngay_cham})",
+   "giua": "Contact {da_qua} of {so_lan} passed · next {ngay_toi}",
+   "giua_2": "Contact 1 of 2 passed · next {ngay_toi}",
+   "tach_ra": "Separating · in range until {den_ngay}",
+   "ap_sat": "Comes close but never exact"
   }
  }
 }

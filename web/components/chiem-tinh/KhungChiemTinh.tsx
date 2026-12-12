@@ -21,8 +21,9 @@ import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
 import { BaoCaoSao } from "./BaoCaoSao";
 import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
+import { VongSaoNho } from "./VongSaoNho";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
-import { HaiVe, KhungTransit, QuaNha, ViecLam, type DocTransit, type KhungThoiGian } from "./KhungTransit";
+import { HaiVe, QuaNha, ThoiDiemTransit, ViecLam, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
   type GocChieuDayDu,
@@ -91,12 +92,12 @@ interface KetQuaBanDo {
       top?: boolean;
       khung?: KhungThoiGian | null;
       /** Giai đoạn của đợt (sắp chạm / đang chạm / giữa các lần / đang tách) — lời engine dựng từ ngày chạm đúng. */
-      giai_doan?: { ma: string; loi: string } | null;
+      giai_doan?: { ma: string; loi: string; ngan?: string } | null;
       /** Mảng diễn ra: nhà hành tinh transit đi qua × nhà điểm gốc (cần giờ sinh). */
       noi_dien_ra?: { nha_transit: number; nha_goc: number; loi: string } | null;
       doc?: DocTransit | null;
     }[];
-    qua_nha?: { hanh_tinh: string; ten: string; nha: number; doc?: DocTransit | null }[];
+    qua_nha?: { hanh_tinh: string; ten: string; nha: number; nha_ngan?: string | null; doc?: DocTransit | null }[];
     hanh_tinh_transit?: HanhTinhBieuDo[];
     moc_chu_ky_doi?: MocChuKyDoi[];
   };
@@ -275,6 +276,8 @@ export function KhungChiemTinh() {
   const [hienGoc, setHienGoc] = useState(true);
   // Chọn một cặp góc chiếu ở xa vòng (lưới, danh sách sát nhất) → nút nổi đưa về vòng để thấy cặp đang sáng.
   const [vongTrongMan, setVongTrongMan] = useState(true);
+  // UI-CT4 ý 3: vòng nhỏ chỉ hiện sau khi người đọc tự chọn hành tinh / cặp góc ở phần xa vòng lớn; đóng thì ẩn tới lần chọn sau.
+  const [nhoKich, setNhoKich] = useState(false);
   useEffect(() => {
     const el = document.getElementById("ct-ban-do");
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -791,11 +794,28 @@ export function KhungChiemTinh() {
                   )}
                 >
                   <p className="font-semibold leading-snug text-fg">{p.ky_hieu} {p.ten}</p>
-                  <p className="mt-0.5 text-xs text-gold">
-                    {p.cung_ten} {dc(p.do_cung)}° {p.nghich_hanh ? (en ? "(R)" : "(nghịch hành)") : ""}
+                  {/* UI-CT4 ý 1: nhãn R nhỏ thay chữ "(nghịch hành)" — ô không phình 3 dòng, dải cao đều. Chú giải "R = nghịch hành"
+                      ở ngay dưới dải và dưới vòng; trình đọc màn hình đọc đủ chữ. */}
+                  <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-gold">
+                    <span>{p.cung_ten} {dc(p.do_cung)}°</span>
+                    {p.nghich_hanh && (
+                      <abbr
+                        title={en ? "Retrograde: the planet appears to move backwards" : "Nghịch hành: hành tinh trông như đi lùi"}
+                        className="relative rounded-md border border-moon/40 bg-moon/10 px-1 text-xs font-bold leading-4 text-moon no-underline"
+                        data-testid="ct-nhan-r"
+                      >
+                        <span aria-hidden>R</span>
+                        <span className="sr-only">{en ? "retrograde" : "nghịch hành"}</span>
+                      </abbr>
+                    )}
                   </p>
                 </button>
               ))}
+              {kq.hanh_tinh.some((p) => p.nghich_hanh) && (
+                <p className="hidden text-xs text-fg-muted sm:col-span-full sm:block" data-testid="ct-chu-giai-r">
+                  <b className="text-moon">R</b> = {en ? "retrograde (the planet appears to move backwards)" : "nghịch hành (hành tinh trông như đi lùi)"}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col gap-4 lg:col-span-5 lg:row-start-2">
@@ -931,9 +951,7 @@ export function KhungChiemTinh() {
                           <div>
                             <p className="font-medium text-fg">{t.doc.tieu_de}</p>
                             <p className="mt-1 leading-relaxed text-fg-muted">{t.doc.tom_tat}</p>
-                            <KhungTransit k={t.khung} en={en} />
-                            {t.giai_doan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
-                            {t.noi_dien_ra && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
+                            <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
                           </div>
                           <div>
                             <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
@@ -943,9 +961,7 @@ export function KhungChiemTinh() {
                       ) : (
                         <>
                           <p className="mt-1 leading-relaxed text-fg-muted">{t.cach_doc}</p>
-                          <KhungTransit k={t.khung} en={en} />
-                          {t.giai_doan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{t.giai_doan.loi}</p>}
-                          {t.noi_dien_ra && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{t.noi_dien_ra.loi}</p>}
+                          <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
                         </>
                       )}
                     </li>
@@ -969,27 +985,40 @@ export function KhungChiemTinh() {
             onChonHanhTinh={(m) => {
               setHtChon(m);
               setCapGocChon(null);
+              setNhoKich(true);
             }}
-            onChonCapGoc={(cap) => setCapGocChon(cap)}
+            onChonCapGoc={(cap) => {
+              setCapGocChon(cap);
+              setNhoKich(cap != null);
+            }}
           />
 
           {/* CT-DB: báo cáo chiêm tinh — chủ đề đời sống, 12 tháng tới, năm hạn, Điểm Phúc */}
-          {capGocChon && !vongTrongMan && (
-            <button
-              type="button"
-              data-testid="ct-xem-tren-vong"
-              onClick={() => {
-                const el = document.getElementById("ct-ban-do");
-                const giam = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-                el?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "start" });
-                ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "xem_tren_vong" });
-              }}
-              className="fixed bottom-24 right-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold bg-surface px-4 text-xs font-semibold text-gold shadow-lg lg:bottom-6 print:hidden"
-            >
-              <Orbit className="size-4" aria-hidden />
-              {en ? "See it on the wheel" : "Xem cặp này trên vòng"}
-            </button>
-          )}
+          {(() => {
+            const g = capGocChon
+              ? (kq.tat_ca_goc_chieu ?? kq.goc_chieu ?? []).find((x) => capGocChon.includes(x.diem_1) && capGocChon.includes(x.diem_2))
+              : null;
+            return (
+              <VongSaoNho
+                hienRa={nhoKich && !vongTrongMan}
+                hanhTinh={kq.hanh_tinh ?? []}
+                ascKinhDo={kq.truc?.asc.kinh_do ?? null}
+                mcKinhDo={kq.truc?.mc.kinh_do ?? null}
+                chon={htChon}
+                cap={capGocChon}
+                tinhChatCap={g?.tinh_chat ?? null}
+                nhanCap={g ? `${g.ten_loai} · ${en ? "orb" : "lệch"} ${String(g.sai_so).replace(".", en ? "." : ",")}°` : null}
+                en={en}
+                onXemVongLon={() => {
+                  const el = document.getElementById("ct-ban-do");
+                  const giam = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+                  el?.scrollIntoView({ behavior: giam ? "auto" : "smooth", block: "start" });
+                  ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "xem_tren_vong" });
+                }}
+                onDong={() => setNhoKich(false)}
+              />
+            );
+          })()}
 
           <div id="ct-doi-song" className="scroll-mt-28"><BaoCaoSao than={thanBaoCao} en={en} /></div>
         </div>

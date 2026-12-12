@@ -119,3 +119,33 @@ def test_bai_doc_gan_loi_transit_va_qua_nha():
     assert all(q["doc"] for q in vh["qua_nha"])
     b.pop("gio_sinh")
     assert c.post("/v1/chiem-tinh/ban-do", json=b).json()["van_han"]["qua_nha"] == []
+
+
+def test_qua_nha_co_ten_mang_cua_nha_ca_hai_ngon_ngu():
+    """UI-CT4 ý 4: mỗi dòng "hành tinh chậm đi qua nhà nào" mang tên mảng ngắn của nhà (KB nha_ngan, một nguồn với lịch
+    12 tháng) để đọc lướt là hiểu, không phải mở từng dòng."""
+    import re
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    c = TestClient(app)
+    b = {"ngay_sinh": "1990-05-15", "gio_sinh": "08:30", "noi_sinh": "ha-noi", "kem_cau_noi_dong_tay": False,
+         "ngay_xem": "2026-12-10"}
+    vi = c.post("/v1/chiem-tinh/ban-do", json=b).json()["van_han"]["qua_nha"]
+    kb_vi = _json.loads((_KB / "chiem_tinh_nhip_thang_kb.json").read_text("utf-8"))["nha_ngan"]
+    assert vi and all(q["nha_ngan"] == kb_vi[str(q["nha"])] for q in vi)
+    en = c.post("/v1/chiem-tinh/ban-do", json=b, headers={"x-ngon-ngu": "en"}).json()["van_han"]["qua_nha"]
+    assert all(q["nha_ngan"] and not re.search(r"[À-ỹđĐ]", q["nha_ngan"]) for q in en)
+
+
+def test_giai_doan_co_dong_ngan_khop_kho():
+    """UI-CT4 ý 2: mỗi giai đoạn có một dòng tóm tắt (`ngan`) dựng từ cùng số ngày với lời đầy đủ."""
+    from app.luangiai import chiem_tinh as ct
+
+    khung = {"lan_dinh": ["2026-04-04", "2026-10-21", "2027-02-02"], "den_ngay": "2028-03-12", "mo_cuoi": False}
+    g = ct._giai_doan(khung, dt.date(2026, 12, 10))
+    assert g["ma"] == "giua" and g["ngan"] == "Đã qua lần chạm 2/3 · lần tới 02/02/2027"
+    assert ct._giai_doan({"lan_dinh": [], "den_ngay": "2028-01-01"}, dt.date(2026, 12, 10))["ngan"]
+    for k, v in _kb()["doc_them"]["giai_doan"].items():
+        assert k in _kb()["doc_them"]["giai_doan_ngan"], k
