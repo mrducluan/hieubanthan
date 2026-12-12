@@ -1,0 +1,57 @@
+{
+  "slug": "zi-wei-dou-shu-vietnamese-vs-chinese-lunar-calendar",
+  "ban_goc_slug": "phan-mem-trung-quoc-lap-la-so-tu-vi-khac",
+  "ngon_ngu": "en",
+  "hop": "tu-vi-lech",
+  "mang": "tu_vi",
+  "loai_bai": "bai_viet",
+  "tieu_de": "Why Do Apps Give a Different Zi Wei Dou Shu Chart?",
+  "tu_khoa_chinh": "different zi wei dou shu chart",
+  "tu_khoa_phu": [
+    "zi wei dou shu different chart",
+    "purple star astrology lunar date",
+    "zi wei chart wrong",
+    "vietnamese vs chinese lunar calendar"
+  ],
+  "the": [
+    "Zi Wei Dou Shu",
+    "Lunar calendar",
+    "Purple Star Astrology",
+    "Vietnamese customs"
+  ],
+  "mo_ta_ngan": "A Zi Wei Dou Shu chart is built from the lunar year, month, day and hour of birth. Most apps use China's UTC+8 lunar calendar; Vietnam's runs on UTC+7. Between 1976 and 2025, 717 days come out with a different lunar date.",
+  "tra_loi_nhanh": "Because many Zi Wei Dou Shu apps compute the lunar calendar on Beijing time (UTC+8), while the Vietnamese lunar calendar runs on UTC+7. Of the 18,263 days from 1976 to 2025, 717 (3.9%) get a different lunar date and 163 a different lunar month or year. A different day moves day-based stars, a different month moves the Life palace, and a different year changes the birth-year stem.",
+  "meta": {
+    "title": "Why Do Apps Give a Different Zi Wei Dou Shu Chart?",
+    "description": "A different Zi Wei Dou Shu chart often comes from the lunar calendar: 717 days in 1976 to 2025 get another lunar date on China's UTC+8 calendar."
+  },
+  "html": "<p><strong>Why do two apps give a different Zi Wei Dou Shu chart for the same birth time?</strong> The most common reason is not the star rules but the first step: turning the solar date into a lunar date. Many apps written for Chinese users compute the lunar calendar on Beijing time (UTC+8). The Vietnamese lunar calendar runs on Hanoi time (UTC+7). Most days come out the same, but not all of them.</p>\n<h2>How often does a different Zi Wei Dou Shu chart happen?</h2>\n<p>We had the Hieuban engine compare every day from January 1, 1976 to December 31, 2025, 18,263 days in total:</p>\n<table><thead><tr><th>Kind of gap</th><th>Days</th><th>What moves in the chart</th></tr></thead><tbody>\n<tr><td>Different lunar day</td><td>717 (3.9%)</td><td>Stars placed by the day, such as the Zi Wei star, can change palace</td></tr>\n<tr><td>Different lunar month or year</td><td>163</td><td>The Life and Body palaces shift with the month</td></tr>\n<tr><td>Different lunar year</td><td>31</td><td>The birth-year stem and its Four Transformations change</td></tr>\n</tbody></table>\n<p>The gaps cluster at the start of a lunar month, when the new moon falls near midnight: on UTC+7 it is still the previous day, on UTC+8 the new day has begun. So people born around the first day of a lunar month, especially near Tet, are the ones who should check. Someone born in the middle of a lunar month is almost never affected.</p>\n<h2>Three real birth dates</h2>\n<ul><li><strong>September 25, 1995</strong>: day 2 of the leap eighth month on the Vietnamese calendar, day 1 of the leap eighth month on the Chinese one. Same month, different day, so day-based stars can sit elsewhere.</li>\n<li><strong>May 30, 1984</strong>: day 1 of the fifth month in Vietnam, day 30 of the fourth month in China. A different month moves the Life palace one step and the whole chart reads differently.</li>\n<li><strong>February 17, 2007</strong>: Tet, the first day of 2007, on the Vietnamese calendar, but still the 30th day of the twelfth month of 2006 on the Chinese one. A baby born that day is a Pig by the Vietnamese calendar and a Dog by the Chinese one.</li></ul>\n<h2>Why does one month change the whole chart?</h2>\n<p>Under the shared Zi Wei Dou Shu rules, the Life palace is found by counting from the Tiger palace by the birth month, then back by the birth hour. One month off moves the Life palace by one palace, takes the other eleven palaces with it, and can change the element bureau that sets the age each ten-year period begins. A different day changes less: day-based stars move while the frame stays. A different year changes the year stem and its four transformed stars.</p>\n<h2>Which calendar should a Vietnamese chart use?</h2>\n<p>People born in Vietnam usually know their lunar birthday from the Vietnamese calendar, the one printed on wall calendars and used for anniversaries. That is why our <a href=\"/en/zi-wei-dou-shu\">Zi Wei Dou Shu calculator</a> uses the Vietnamese lunar calendar by default. The school settings include a switch to the Chinese calendar so you can compare both charts, and the page tells you when your birth date is one of the days where the two calendars disagree.</p>\n<p>You can also check first with the <a href=\"/en/lunar-converter\">lunar date converter</a>: if the lunar date you remember differs from the converted one, an old chart may have been cast on the Chinese calendar.</p>\n<p>If your two charts do differ, read both with one question in mind: which one describes the years you have already lived? Pick a few years you remember well, a move, a new job, a wedding, and see which chart fits them better before relying on either.</p>\n<p>All figures here use Ho Ngoc Duc's lunar calendar algorithm, Vietnam on UTC+7 and China on UTC+8, for 1976 to 2025.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Is my old Zi Wei Dou Shu chart wrong?",
+      "tra_loi": "Not necessarily. Most days match. Convert your birth date with the lunar converter; if the lunar date matches your old chart, the calendar is not the issue."
+    },
+    {
+      "cau_hoi": "What share of birth dates are affected?",
+      "tra_loi": "Between 1976 and 2025, 717 of 18,263 days, about 3.9%, get a different lunar date on the Vietnamese and Chinese calendars."
+    },
+    {
+      "cau_hoi": "Is BaZi affected the same way?",
+      "tra_loi": "Much less. BaZi divides years and months by the solar terms, the Sun's position, not by lunar dates, so the choice of lunar calendar does not change the four pillars."
+    },
+    {
+      "cau_hoi": "What sign is someone born on February 17, 2007?",
+      "tra_loi": "On the Vietnamese lunar calendar it is Tet, the first day of 2007, so a Pig. On the Chinese calendar the day still belongs to 2006, so a Dog."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Ho Ngoc Duc - Vietnamese lunar calendar algorithm",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
+    },
+    {
+      "ten": "Complete Book of Zi Wei Dou Shu (Ming edition, public domain)",
+      "url": "https://zh.wikisource.org/wiki/紫微斗數全書"
+    }
+  ]
+}

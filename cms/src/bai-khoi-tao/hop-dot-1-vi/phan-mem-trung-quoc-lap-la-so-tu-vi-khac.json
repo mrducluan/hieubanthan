@@ -1,0 +1,55 @@
+{
+  "slug": "phan-mem-trung-quoc-lap-la-so-tu-vi-khac",
+  "hop": "tu-vi-lech",
+  "mang": "tu_vi",
+  "loai_bai": "bai_viet",
+  "tieu_de": "Lá số Tử vi theo lịch Trung Quốc: vì sao có thể khác lá số người Việt?",
+  "tu_khoa_chinh": "lá số tử vi theo lịch trung quốc",
+  "tu_khoa_phu": [
+    "phần mềm tử vi trung quốc",
+    "âm lịch việt nam tử vi",
+    "lá số tử vi sai",
+    "tử vi lịch việt hay lịch trung quốc"
+  ],
+  "the": [
+    "Tử vi",
+    "Lịch âm",
+    "Lá số",
+    "Âm lịch Việt Nam"
+  ],
+  "mo_ta_ngan": "Lá số Tử vi dựng trên năm, tháng, ngày âm và giờ sinh. Lịch Trung Quốc tính theo giờ UTC+8, lịch Việt theo UTC+7, nên trong 1976–2025 có 717 ngày ra ngày âm khác nhau. Bài chỉ ra lệch ở đâu thì lá số đổi ở đâu.",
+  "tra_loi_nhanh": "Vì nhiều phần mềm Tử vi tính âm lịch theo giờ Trung Quốc (UTC+8), còn âm lịch Việt Nam tính theo UTC+7. Trong 18.263 ngày từ 1976 tới 2025, có 717 ngày (3,9%) ra ngày âm khác nhau, 163 ngày khác cả tháng hoặc năm âm. Ngày âm lệch thì sao an theo ngày dời chỗ; tháng lệch thì cung Mệnh dời cung; năm lệch thì đổi cả can chi năm sinh.",
+  "meta": {
+    "title": "Lá số Tử vi theo lịch Trung Quốc khác ở đâu?",
+    "description": "Lá số Tử vi theo lịch Trung Quốc có thể khác: 717 ngày trong 1976–2025 ra ngày âm khác lịch Việt. Lệch ngày, tháng hay năm thì lá số đổi ở đâu."
+  },
+  "html": "<p><strong>Vì sao cùng ngày giờ sinh mà hai phần mềm Tử vi ra hai lá số khác nhau?</strong> Thường là vì một bên lập lá số Tử vi theo lịch Trung Quốc. Lý do hay gặp nhất không nằm ở cách an sao, mà ở bước đổi ngày dương sang ngày âm. Nhiều phần mềm viết cho người Trung Quốc tính âm lịch theo giờ Bắc Kinh (UTC+8). Âm lịch Việt Nam tính theo giờ Hà Nội (UTC+7). Phần lớn ngày hai lịch trùng nhau, nhưng không phải tất cả.</p>\n<h2>Lá số Tử vi theo lịch Trung Quốc lệch ở bao nhiêu ngày sinh?</h2>\n<p>Ban biên tập cho engine của Hiểu Bản Thân so từng ngày từ 1/1/1976 tới 31/12/2025, tổng 18.263 ngày:</p>\n<table><thead><tr><th>Loại lệch</th><th>Số ngày</th><th>Lá số đổi ở đâu</th></tr></thead><tbody>\n<tr><td>Khác ngày âm</td><td>717 (3,9%)</td><td>Sao an theo ngày, như sao Tử Vi, có thể dời cung</td></tr>\n<tr><td>Khác tháng hoặc năm âm</td><td>163</td><td>Cung Mệnh và cung Thân dời theo tháng</td></tr>\n<tr><td>Khác năm âm</td><td>31</td><td>Đổi can chi năm sinh, đổi tứ hoá năm sinh</td></tr>\n</tbody></table>\n<p>Lệch thường rơi vào ngày đầu tháng âm, khi trăng mới đến sát nửa đêm: giờ UTC+7 vẫn là ngày hôm trước, giờ UTC+8 đã sang ngày mới. Vì vậy người sinh vào khoảng mùng 1 âm lịch, nhất là quanh Tết, là nhóm nên kiểm tra kỹ nhất. Người sinh giữa tháng âm gần như không bao giờ bị ảnh hưởng.</p>\n<h2>Ba ví dụ ngày sinh cụ thể</h2>\n<ul><li><strong>25/9/1995</strong>: lịch Việt là mùng 2 tháng 8 nhuận, lịch Trung Quốc là mùng 1 tháng 8 nhuận. Cùng tháng, khác ngày, nên những sao an theo ngày có thể khác chỗ.</li>\n<li><strong>30/5/1984</strong>: lịch Việt là mùng 1 tháng 5, lịch Trung Quốc là ngày 30 tháng 4. Khác tháng, nên cung Mệnh dời sang cung bên cạnh và cả lá số đọc lại từ đầu.</li>\n<li><strong>17/2/2007</strong>: lịch Việt là mùng 1 Tết năm 2007, lịch Trung Quốc vẫn là ngày 30 tháng Chạp năm 2006. Khác năm, nên người sinh hôm đó là tuổi Hợi theo lịch Việt nhưng tuổi Tuất theo lịch Trung Quốc.</li></ul>\n<h2>Vì sao tháng âm lệch thì cả lá số đổi?</h2>\n<p>Theo quy tắc an sao chung của Tử vi, cung Mệnh được tìm bằng cách đếm từ cung Dần theo tháng sinh, rồi đếm ngược theo giờ sinh. Tháng âm lệch một tháng thì cung Mệnh dời một cung, kéo theo mười một cung còn lại, và có thể đổi cả cục, tức tuổi bắt đầu từng giai đoạn mười năm. Ngày âm lệch thì ít hơn: các sao an theo ngày dời chỗ, khung lá số giữ nguyên. Năm âm lệch thì đổi can năm, đổi bộ bốn sao hoá năm sinh.</p>\n<h2>Người Việt nên lập lá số theo lịch nào?</h2>\n<p>Người sinh ở Việt Nam thường xem ngày âm theo lịch Việt Nam (lịch in trên tờ lịch treo tường, ngày giỗ, ngày rằm). Vì vậy <a href=\"/tu-vi\">trang lập lá số Tử vi</a> của Hiểu Bản Thân mặc định dùng âm lịch Việt Nam. Trong phần Trường phái có công tắc chuyển sang lịch Trung Quốc để bạn tự so hai lá số, và trang sẽ nhắc nếu ngày sinh của bạn thuộc nhóm ngày hai lịch khác nhau.</p>\n<p>Bạn cũng có thể kiểm tra trước bằng <a href=\"/doi-lich-am-duong\">công cụ đổi lịch âm dương</a>: nếu ngày âm bạn nhớ khác ngày công cụ đổi ra, rất có thể lá số cũ đã được lập theo lịch Trung Quốc.</p>\n<p>Số liệu trong bài tính bằng thuật toán âm lịch Hồ Ngọc Đức, Việt Nam theo giờ UTC+7, Trung Quốc theo UTC+8, khoảng 1976–2025.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Lá số Tử vi cũ của tôi có sai không?",
+      "tra_loi": "Chưa chắc. Phần lớn ngày hai lịch trùng nhau. Hãy đổi ngày sinh bằng công cụ đổi lịch âm dương: nếu ngày âm khớp với lá số cũ thì lịch không phải vấn đề."
+    },
+    {
+      "cau_hoi": "Bao nhiêu phần trăm ngày sinh bị lệch?",
+      "tra_loi": "Trong 1976–2025 có 717 trên 18.263 ngày, khoảng 3,9%, ra ngày âm khác nhau giữa lịch Việt và lịch Trung Quốc."
+    },
+    {
+      "cau_hoi": "Bát tự có bị ảnh hưởng như Tử vi không?",
+      "tra_loi": "Ít hơn nhiều. Bát tự chia năm và tháng theo tiết khí (vị trí Mặt Trời), không theo ngày âm, nên chọn lịch Việt hay lịch Trung Quốc không đổi bốn trụ."
+    },
+    {
+      "cau_hoi": "Sinh 17/2/2007 là tuổi gì?",
+      "tra_loi": "Theo âm lịch Việt Nam đó là mùng 1 Tết năm 2007, tuổi Hợi. Theo lịch Trung Quốc ngày đó vẫn thuộc năm 2006, tuổi Tuất."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Hồ Ngọc Đức – Thuật toán âm lịch Việt Nam",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
+    },
+    {
+      "ten": "Tử Vi Đẩu Số Toàn Thư (bản Minh, phạm vi công cộng)",
+      "url": "https://zh.wikisource.org/wiki/紫微斗數全書"
+    }
+  ]
+}

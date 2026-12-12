@@ -40,7 +40,8 @@ export async function tuXuatBanNeuDat(payload: Payload, req: PayloadRequest | un
   const daXuatBan = (await payload.find({ collection: "bai-viet", overrideAccess: true, depth: 0, pagination: false, req,
     where: { and: [{ _status: { equals: "published" } }, { ngon_ngu: { equals: String(bai.ngon_ngu ?? "vi") } }] },
     select: { slug: true, tieu_de: true, tu_khoa_chinh: true } as never })).docs as unknown as BaiSo[];
-  const yDinh = String(bai.ngon_ngu ?? "vi") === "vi" ? trungYDinh(bai as never as BaiSo, daXuatBan) : null;
+  // BLOG-HOP: bài tiếng Anh dùng cột tiếng Anh của sổ (`SO_TU_KHOA_EN`) — trungYDinh tự chọn theo `ngon_ngu`.
+  const yDinh = trungYDinh(bai as never as BaiSo, daXuatBan);
   if (yDinh) return { xuat_ban: false, ly_do: `trùng ý định tìm kiếm: ${yDinh.ly_do} — nên gộp vào ${yDinh.chu} hoặc đổi góc bài`.slice(0, 200) };
   const kd = kiemDinhBai(bai as never);
   if (kd.loi_chan.length) return { xuat_ban: false, ly_do: `lỗi chặn: ${kd.loi_chan.map((m) => m.thong_diep).join(" · ")}`.slice(0, 200) };

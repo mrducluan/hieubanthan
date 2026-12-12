@@ -1,0 +1,56 @@
+{
+  "slug": "sinh-gio-mua-he-lap-la-so-co-tru-1-tieng",
+  "hop": "gio-mua-he",
+  "mang": "bat_tu",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Sinh vào giờ mùa hè ở nước ngoài: lập lá số có phải trừ 1 tiếng?",
+  "tu_khoa_chinh": "sinh vào giờ mùa hè",
+  "tu_khoa_phu": [
+    "sinh ở mỹ giờ mùa hè",
+    "daylight saving lá số",
+    "trừ 1 tiếng giờ sinh",
+    "giờ sinh bát tự nước ngoài",
+    "giờ mặt trời thực"
+  ],
+  "the": [
+    "Bát tự",
+    "Giờ sinh",
+    "Sinh ở nước ngoài",
+    "Tử vi"
+  ],
+  "mo_ta_ngan": "Có. Giờ mùa hè làm đồng hồ chạy sớm 60 phút, mỗi canh giờ dài 120 phút, nên nửa số giờ sinh trong mùa hè sẽ rơi sang canh khác nếu không trừ. Bài có ví dụ trụ giờ và bảng lệch giờ mặt trời của vài thành phố.",
+  "tra_loi_nhanh": "Có. Giờ mùa hè (daylight saving time) vặn đồng hồ sớm 60 phút, nên giờ ghi trên giấy khai sinh phải trừ 60 phút để về giờ chuẩn trước khi lập lá số Bát tự hoặc Tử vi. Mỗi canh giờ dài 120 phút, nên nếu quên trừ thì 50% giờ sinh trong mùa hè rơi sang canh giờ khác. Chọn đúng thành phố nơi sinh, Hiểu Bản Thân tự trừ giúp bạn.",
+  "meta": {
+    "title": "Sinh vào giờ mùa hè: lập lá số có phải trừ 1 tiếng?",
+    "description": "Sinh vào giờ mùa hè ở nước ngoài thì trừ 60 phút trước khi lập lá số. Ví dụ trụ giờ, vì sao 50% giờ sinh đổi canh, lệch giờ mặt trời theo thành phố."
+  },
+  "html": "<p><strong>Sinh ở Mỹ, Canada, Úc hay châu Âu vào mùa hè thì giờ sinh có cần trừ 1 tiếng?</strong> Có. Nhiều nước vặn đồng hồ sớm lên 60 phút trong mùa hè (daylight saving time). Giờ trên giấy khai sinh là giờ đồng hồ lúc đó, không phải giờ chuẩn của múi. Người sinh vào giờ mùa hè có giờ trên giấy sớm hơn giờ chuẩn 60 phút, mà lá số Bát tự và Tử vi cần giờ chuẩn, nên phải trừ trước.</p>\n<h2>Sinh vào giờ mùa hè mà không trừ thì lá số sai đến đâu?</h2>\n<p>Một canh giờ trong Bát tự và Tử vi dài 120 phút. Đồng hồ lệch 60 phút, tức nửa canh. Nên nếu quên trừ, 50% giờ sinh trong mùa hè sẽ rơi sang canh giờ kế tiếp, nửa còn lại vẫn trong cùng canh.</p>\n<p>Ví dụ một bé sinh ngày 15/7/1990 tại một nơi đang dùng giờ mùa hè. Engine của Hiểu Bản Thân lập trụ giờ hai cách:</p>\n<table><thead><tr><th>Giờ trên giấy</th><th>Giờ chuẩn (trừ 60 phút)</th><th>Trụ giờ nếu không trừ</th><th>Trụ giờ đúng</th></tr></thead><tbody>\n<tr><td>09:30</td><td>08:30</td><td>Quý Tỵ</td><td>Nhâm Thìn</td></tr>\n<tr><td>10:30</td><td>09:30</td><td>Quý Tỵ</td><td>Quý Tỵ</td></tr>\n<tr><td>11:30</td><td>10:30</td><td>Giáp Ngọ</td><td>Quý Tỵ</td></tr>\n<tr><td>12:30</td><td>11:30</td><td>Giáp Ngọ</td><td>Giáp Ngọ</td></tr>\n</tbody></table>\n<p>Hai trong bốn giờ ví dụ đổi trụ giờ. Trong Tử vi, giờ sinh quyết định cung Mệnh, nên đổi canh giờ là đổi cả lá số. Sinh sát nửa đêm còn nặng hơn: 00:30 giờ mùa hè là 23:30 giờ chuẩn của ngày hôm trước, có thể đổi cả trụ ngày.</p>\n<h2>Làm sao biết lúc mình sinh có đang giờ mùa hè không?</h2>\n<p>Mỗi nước, có khi mỗi bang, bắt đầu và kết thúc giờ mùa hè vào ngày khác nhau, và quy định đổi theo từng năm. Cách chắc nhất là để máy tra: khi bạn chọn nước và thành phố nơi sinh trong hồ sơ, Hiểu Bản Thân dùng cơ sở dữ liệu múi giờ quốc tế để biết lúc đó có giờ mùa hè hay không và tự trừ. Trang <a href=\"/sinh-o-nuoc-ngoai\">sinh ở nước ngoài</a> có bảng mốc giờ mùa hè theo từng nước.</p>\n<p>Một lưu ý: Úc, New Zealand và các nước Nam bán cầu dùng giờ mùa hè vào khoảng tháng 10 tới tháng 4, ngược với Bắc bán cầu.</p>\n<h2>Giờ mặt trời thực khác giờ chuẩn bao nhiêu?</h2>\n<p>Trừ giờ mùa hè xong vẫn còn một lớp nữa: giờ chuẩn của múi tính theo một kinh tuyến chung, còn Mặt Trời ở mỗi thành phố lên đỉnh sớm muộn khác nhau, 4 phút cho mỗi độ kinh. So với đồng hồ (giờ chuẩn), giờ mặt trời trung bình ở vài thành phố có nhiều người Việt:</p>\n<ul><li>Los Angeles: nhanh hơn khoảng 7 phút.</li>\n<li>Houston: chậm hơn khoảng 21 phút.</li>\n<li>New York: nhanh hơn khoảng 4 phút.</li>\n<li>Toronto: chậm hơn khoảng 18 phút.</li>\n<li>Sydney: nhanh hơn khoảng 5 phút.</li>\n<li>London: chậm hơn khoảng 1 phút.</li></ul>\n<p>Số trên chưa tính phương trình thời gian, phần dao động thêm theo mùa. Các phái khác nhau ở chỗ có dùng giờ mặt trời thực hay không. <a href=\"/bat-tu\">Trang lập lá số Bát tự</a> mặc định dùng giờ đồng hồ (đã trừ giờ mùa hè), có công tắc giờ mặt trời thực trong phần Trường phái, và sẽ nhắc nếu giờ mặt trời rơi sang canh khác.</p>\n<h2>Ba bước để lá số không lệch</h2>\n<ol><li>Lấy giờ sinh trên giấy khai sinh hoặc giấy chứng sinh.</li>\n<li>Chọn đúng nước và thành phố nơi sinh để máy tự trừ giờ mùa hè.</li>\n<li>Nếu giờ sinh nằm sát ranh giới canh giờ (trong khoảng 20 phút), hãy xem lá số ở cả hai canh rồi đối chiếu với những năm đã qua.</li></ol>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Giấy khai sinh ở Mỹ ghi giờ mùa hè hay giờ chuẩn?",
+      "tra_loi": "Thường ghi giờ đồng hồ lúc sinh, tức đã là giờ mùa hè nếu sinh trong mùa hè. Vì vậy cần trừ 60 phút trước khi lập lá số."
+    },
+    {
+      "cau_hoi": "Quên trừ giờ mùa hè thì lá số sai bao nhiêu?",
+      "tra_loi": "Mỗi canh giờ dài 120 phút, đồng hồ lệch 60 phút, nên khoảng 50% giờ sinh trong mùa hè sẽ rơi sang canh giờ khác."
+    },
+    {
+      "cau_hoi": "Sinh ở Úc vào tháng 1 có phải trừ không?",
+      "tra_loi": "Thường là có, vì Nam bán cầu dùng giờ mùa hè khoảng tháng 10 tới tháng 4. Chọn đúng thành phố, máy sẽ tra mốc chính xác của năm sinh."
+    },
+    {
+      "cau_hoi": "Có nên dùng giờ mặt trời thực không?",
+      "tra_loi": "Đây là chỗ các phái khác nhau. Hiểu Bản Thân mặc định dùng giờ đồng hồ đã trừ giờ mùa hè, có công tắc giờ mặt trời thực để bạn tự so."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "IANA Time Zone Database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "ten": "Hồ Ngọc Đức – Thuật toán âm lịch Việt Nam",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
+    }
+  ]
+}

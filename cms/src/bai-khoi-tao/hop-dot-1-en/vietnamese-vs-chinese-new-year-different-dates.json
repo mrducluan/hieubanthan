@@ -1,0 +1,54 @@
+{
+  "slug": "vietnamese-vs-chinese-new-year-different-dates",
+  "ban_goc_slug": "nam-tet-viet-nam-khac-tet-trung-quoc",
+  "ngon_ngu": "en",
+  "hop": "tet-lech",
+  "mang": "xem_ngay",
+  "loai_bai": "bai_viet",
+  "tieu_de": "Vietnamese New Year vs Chinese New Year: When Tet Falls Another Day",
+  "tu_khoa_chinh": "vietnamese new year vs chinese new year",
+  "tu_khoa_phu": [
+    "is tet the same as chinese new year",
+    "tet 2030 date",
+    "vietnamese lunar calendar",
+    "tet 1985",
+    "why is tet different from chinese new year"
+  ],
+  "the": [
+    "Lunar calendar",
+    "Tet",
+    "Vietnamese customs",
+    "Lunar New Year"
+  ],
+  "mo_ta_ngan": "Tet and Chinese New Year usually fall on the same day, but not always. Between 1968 and 2100 they differ in 6 years, and in 1985 they were 30 days apart. Here is the full list and the reason behind it.",
+  "tra_loi_nhanh": "Vietnamese New Year (Tet) and Chinese New Year usually land on the same day, but not always. Vietnam computes its lunar calendar on UTC+7 time and China on UTC+8. Between 1968 and 2100 the two dates differ in 6 years: 1968, 1969, 1985, 2007, 2030 and 2053. In 1985 they were 30 days apart; every other time the gap is one day.",
+  "meta": {
+    "title": "Vietnamese New Year vs Chinese New Year: Different Dates",
+    "description": "Vietnamese New Year vs Chinese New Year: 6 years between 1968 and 2100 have different dates, and in 1985 they were 30 days apart. Full list and why."
+  },
+  "html": "<p><strong>Vietnamese New Year vs Chinese New Year: is Tet always on the same day?</strong> The short answer is usually, but not always. Vietnam and China use the same lunar calendar rules, but each country runs the calculation on its own clock: Vietnam on UTC+7, China on UTC+8. When a new moon arrives close to midnight, that one-hour gap is enough to put the first day of the month on two different dates.</p>\n<p>We ran both calendars through the Hieuban calendar engine for every year from 1968 to 2100. Here is what came out.</p>\n<h2>Vietnamese New Year vs Chinese New Year: which years differ?</h2>\n<p>There are 6 such years between 1968 and 2100. The table gives the solar date of the first day of the lunar year on each calendar:</p>\n<table><thead><tr><th>Year</th><th>Tet (Vietnam)</th><th>Chinese New Year</th><th>Gap</th></tr></thead><tbody>\n<tr><td>1968</td><td>January 29, 1968</td><td>January 30, 1968</td><td>1 day</td></tr>\n<tr><td>1969</td><td>February 16, 1969</td><td>February 17, 1969</td><td>1 day</td></tr>\n<tr><td>1985</td><td>January 21, 1985</td><td>February 20, 1985</td><td>30 days</td></tr>\n<tr><td>2007</td><td>February 17, 2007</td><td>February 18, 2007</td><td>1 day</td></tr>\n<tr><td>2030</td><td>February 2, 2030</td><td>February 3, 2030</td><td>1 day</td></tr>\n<tr><td>2053</td><td>February 18, 2053</td><td>February 19, 2053</td><td>1 day</td></tr>\n</tbody></table>\n<p>The next one is close: in 2030, Vietnam celebrates Tet on February 2 while China marks the new year on February 3.</p>\n<h2>Why were they a whole month apart in 1985?</h2>\n<p>In 1985 the two calendars disagreed about the leap month, not just a single day. On the Chinese calendar, 1984 had a leap tenth month, which pushed the first month of 1985 back to February 20. On the Vietnamese calendar, 1984 had no leap month; the leap month came in the second month of 1985 instead, so Tet arrived early, on January 21.</p>\n<p>A leap month is an extra month that keeps the lunar year from drifting away from the solar year; roughly every third year has 13 months. A lunar month becomes a leap month when it contains no major solar term, one of 12 fixed positions of the Sun. If a solar term lands near midnight, UTC+7 and UTC+8 place it on different days, and the whole run of months can shift.</p>\n<h2>The 1968 Tet that North and South celebrated a day apart</h2>\n<p>North Vietnam moved its lunar calendar to UTC+7 before Tet 1968. South Vietnam kept a calendar based on UTC+8 from January 1, 1960 until June 13, 1975. So in 1968 the North welcomed Tet on January 29 and the South on January 30, and 1969 split the same way (February 16 and February 17). If you were born in Vietnam in those years, your birth province matters for the lunar date.</p>\n<h2>How often do ordinary lunar dates differ?</h2>\n<p>We compared every day from January 1, 1976 to December 31, 2025, 18,263 days in total:</p>\n<ul><li>717 days had a different lunar date in the two calendars, about 3.9%.</li>\n<li>163 days fell in a different lunar month or year.</li>\n<li>31 days fell in a different lunar year, so a baby born that day has a different zodiac animal depending on the calendar.</li></ul>\n<p>For festivals a one-day gap rarely matters. For a lunar birthday, a zodiac sign or a Zi Wei Dou Shu chart it can change the result. Our <a href=\"/en/zi-wei-dou-shu\">Zi Wei Dou Shu calculator</a> uses the Vietnamese calendar by default and lets you switch to the Chinese one to compare.</p>\n<h2>How can I check my own lunar birthday?</h2>\n<p>Use the <a href=\"/en/lunar-converter\">lunar date converter</a> to turn your birth date into a Vietnamese lunar date, or open the <a href=\"/en/lunar-calendar\">lunar calendar by year</a> to see Tet, leap months, new moons and full moons. If you were born in January or February, check carefully: a day before or after Tet means a different animal year. If your birth year is one of the 6 in the table, compare both dates to see which year you belong to on each calendar.</p>\n<p>All figures here use Ho Ngoc Duc's lunar calendar algorithm, with Vietnam on UTC+7 and China on UTC+8.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "When is Tet in 2030?",
+      "tra_loi": "On the Vietnamese lunar calendar, Tet 2030 falls on February 2, 2030, one day before Chinese New Year on February 3, 2030."
+    },
+    {
+      "cau_hoi": "Why is the Vietnamese lunar calendar different from the Chinese one?",
+      "tra_loi": "Both follow the same rules but run on different clocks: Vietnam on UTC+7, China on UTC+8. New moons or solar terms that land near midnight end up on different dates."
+    },
+    {
+      "cau_hoi": "Is Tet the same as Chinese New Year?",
+      "tra_loi": "It is the same festival in the same lunar tradition, and the dates match in most years. Between 1968 and 2100 they differ in 6 years."
+    },
+    {
+      "cau_hoi": "Can the gap change my zodiac sign?",
+      "tra_loi": "Yes, for people born between the two dates. In 1985, anyone born from January 21 to February 19 was already in the new year by the Vietnamese calendar but not by the Chinese one."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Ho Ngoc Duc - Vietnamese lunar calendar algorithm",
+      "url": "https://www.informatik.uni-leipzig.de/~duc/amlich/"
+    }
+  ]
+}

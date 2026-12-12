@@ -1,0 +1,60 @@
+{
+  "chu_de": "tu-vi-lech",
+  "phuong_phap": "Lịch âm Hồ Ngọc Đức, Việt Nam UTC+7, Trung Quốc UTC+8; cung Mệnh an từ tháng âm + giờ sinh, cục từ can năm + cung Mệnh (quy tắc an sao chung).",
+  "ngay": {
+    "tu": "1976-01-01",
+    "den": "2025-12-31",
+    "tong": 18263,
+    "khac_ngay_am": 717,
+    "khac_thang_hoac_nam_am": 163,
+    "khac_nam_am": 31,
+    "ti_le_khac_pt": 3.9
+  },
+  "vi_du": [
+    {
+      "duong": "1995-09-25",
+      "am_viet_nam": {
+        "ngay": 2,
+        "thang": 8,
+        "nam": 1995,
+        "nhuan": true
+      },
+      "am_trung_quoc": {
+        "ngay": 1,
+        "thang": 8,
+        "nam": 1995,
+        "nhuan": true
+      }
+    },
+    {
+      "duong": "1984-05-30",
+      "am_viet_nam": {
+        "ngay": 1,
+        "thang": 5,
+        "nam": 1984,
+        "nhuan": false
+      },
+      "am_trung_quoc": {
+        "ngay": 30,
+        "thang": 4,
+        "nam": 1984,
+        "nhuan": false
+      }
+    },
+    {
+      "duong": "2007-02-17",
+      "am_viet_nam": {
+        "ngay": 1,
+        "thang": 1,
+        "nam": 2007,
+        "nhuan": false
+      },
+      "am_trung_quoc": {
+        "ngay": 30,
+        "thang": 12,
+        "nam": 2006,
+        "nhuan": false
+      }
+    }
+  ]
+}

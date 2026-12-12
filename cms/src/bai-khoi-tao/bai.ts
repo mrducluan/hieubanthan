@@ -10,6 +10,8 @@ export type BaiKhoiTao = {
   ngon_ngu?: "vi" | "en";
   /** Slug bài tương ứng ngôn ngữ kia (hreflang). Chỉ nối khi bài đó đã có trong CMS. */
   ban_goc_slug?: string;
+  /** BLOG-HOP: tên hộp dữ kiện (`hop/<tên>.json`, engine dựng) mà bài viết từ đó — test bắt mọi con số trong bài có trong hộp. */
+  hop?: string;
   loai_bai: "bai_viet" | "huong_dan";
   tu_khoa_chinh: string; tu_khoa_phu: string[]; the: string[];
   mo_ta_ngan: string; tra_loi_nhanh: string;

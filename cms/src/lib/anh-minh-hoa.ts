@@ -23,6 +23,13 @@ export const TEN_MANG: Record<MangAnh, string> = {
   chung: "Hiểu Bản Thân",
 };
 
+/** BLOG-HOP: nhãn mảng trên ảnh bìa bài tiếng Anh (/en/blog). */
+export const TEN_MANG_EN: Record<MangAnh, string> = {
+  than_so: "Numerology", tu_vi: "Zi Wei Dou Shu", bat_tu: "BaZi", kinh_dich: "I Ching", phong_thuy: "Feng Shui",
+  nhan_tuong: "Face Reading", tarot: "Tarot", ky_mon: "Qi Men Dun Jia", chiem_tinh: "Astrology", hop_doi: "Compatibility",
+  xem_ngay: "Calendar & Customs", chung: "Hieuban",
+};
+
 type Phong = { name: string; data: ArrayBuffer; weight: 500 | 600; style: "normal" };
 let phongNho: Promise<Phong[]> | null = null;
 
@@ -166,12 +173,13 @@ export async function veAnh(goc: ReactElement): Promise<Buffer> {
 }
 
 /** Ảnh bìa: nhãn mảng + tiêu đề lớn + sapo ngắn bên trái, hoạ tiết mảng bên phải. PNG 1600×900. */
-export function veAnhBia({ tieuDe, phu, mang, duong }: { tieuDe: string; phu?: string | null; mang: MangAnh; duong?: string | null }): Promise<Buffer> {
+export function veAnhBia({ tieuDe, phu, mang, duong, nhan }: { tieuDe: string; phu?: string | null; mang: MangAnh; duong?: string | null;
+  /** Nhãn mảng thay `TEN_MANG` (bài tiếng Anh dùng `TEN_MANG_EN`). */ nhan?: string }): Promise<Buffer> {
   const td = catChu(tieuDe, 110);
   const coChu = td.length > 70 ? 66 : td.length > 44 ? 80 : 96;
   return veAnh(khung([
     h("div", { key: "trai", style: { display: "flex", flexDirection: "column", width: 900, justifyContent: "center", paddingBottom: 40 } },
-      h("div", { style: { display: "flex", fontSize: 28, letterSpacing: 6, color: MAU_SANG.vang, textTransform: "uppercase" } }, TEN_MANG[mang]),
+      h("div", { style: { display: "flex", fontSize: 28, letterSpacing: 6, color: MAU_SANG.vang, textTransform: "uppercase" } }, nhan ?? TEN_MANG[mang]),
       h("div", { style: { display: "flex", width: 120, height: 4, background: MAU_SANG.vang, marginTop: 18, borderRadius: 2 } }),
       h("div", { style: { display: "flex", fontFamily: "Serif", fontSize: coChu, lineHeight: 1.12, marginTop: 30, color: MAU_SANG.muc } }, td),
       ...(phu ? [h("div", { key: "phu", style: { display: "flex", fontSize: 34, lineHeight: 1.4, marginTop: 30, color: MAU_SANG.mo } }, catChu(phu, 120))] : []),

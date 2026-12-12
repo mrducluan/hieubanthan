@@ -1,7 +1,7 @@
 // BV-1 — sổ từ khoá + bộ nhận bài trùng ý định (cửa tự xuất bản NotFair / RankYak).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dauTieuDe, SO_TU_KHOA, trungYDinh, tuNoiDung } from "./so-tu-khoa.ts";
+import { dauTieuDe, SO_TU_KHOA, SO_TU_KHOA_EN, trungYDinh, tuNoiDung } from "./so-tu-khoa.ts";
 
 test("đầu tiêu đề: phần trước dấu ':' / '?' / gạch, bỏ dấu", () => {
   assert.equal(dauTieuDe("Tử vi là gì? Cấu trúc lá số"), "tu vi la gi");
@@ -47,4 +47,21 @@ test("đầu tiêu đề gần trùng → trùng; con số khác nhau là chủ 
   assert.equal(trungYDinh({ slug: "b", tieu_de: "Cây phong thuỷ hợp mệnh: chọn sao cho đúng" }, ds)?.chu, "/blog/a");
   const ds2 = [{ slug: "a", tieu_de: "Thần số học số 7" }];
   assert.equal(trungYDinh({ slug: "b", tieu_de: "Thần số học số 9" }, ds2), null);
+});
+
+test("BLOG-HOP: cột tiếng Anh — mỗi ý định một chủ, bài Anh tranh công cụ bản Anh bị giữ, bài Việt không đụng sổ Anh", () => {
+  const chu = new Map<string, string>();
+  for (const [y, c] of Object.entries(SO_TU_KHOA_EN)) {
+    const k = tuNoiDung(y, true).join(" ");
+    assert.ok(k && c.startsWith("/en/"), y);
+    if (chu.has(k)) assert.equal(chu.get(k), c, `"${y}" hai chủ`);
+    chu.set(k, c);
+  }
+  assert.equal(trungYDinh({ slug: "x", ngon_ngu: "en", tieu_de: "Kua Number Calculator: Find Yours Free" }, [])?.chu, "/en/feng-shui");
+  assert.equal(trungYDinh({ slug: "x", ngon_ngu: "en", tieu_de: "The Complete Guide to Your BaZi Chart" }, [])?.chu, "/en/bazi");
+  // Câu "what is" / "how to" là ý định riêng của blog — không trùng công cụ.
+  assert.equal(trungYDinh({ slug: "x", ngon_ngu: "en", tieu_de: "How to Calculate Your Kua Number by Hand" }, []), null);
+  assert.equal(trungYDinh({ slug: "what-is-bazi-four-pillars", ngon_ngu: "en", tieu_de: "What Is BaZi? A Plain-English Guide" }, []), null);
+  assert.equal(trungYDinh({ slug: "y", ngon_ngu: "en", tieu_de: "What Is BaZi? Four Pillars for Beginners" }, [])?.chu, "/en/blog/what-is-bazi-four-pillars");
+  assert.equal(trungYDinh({ slug: "x", tieu_de: "Kua number" }, []), null);
 });

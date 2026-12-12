@@ -1,0 +1,78 @@
+{
+  "chu_de": "gio-mua-he",
+  "phuong_phap": "Trụ giờ theo bảng 12 canh của engine Bát tự; giờ mùa hè trừ 60 phút (ABROAD_LOCAL_TIME); lệch giờ mặt trời = 4 phút mỗi độ kinh so với kinh tuyến múi, chưa tính phương trình thời gian.",
+  "phut_moi_canh": 120,
+  "phut_mua_he": 60,
+  "ti_le_doi_canh_pt": 50,
+  "ngay_vi_du": "1990-07-15",
+  "vi_du": [
+    {
+      "dong_ho": "09:30",
+      "gio_chuan": "08:30",
+      "tru_gio_neu_khong_tru": "Quý Tỵ",
+      "tru_gio_dung": "Nhâm Thìn"
+    },
+    {
+      "dong_ho": "10:30",
+      "gio_chuan": "09:30",
+      "tru_gio_neu_khong_tru": "Quý Tỵ",
+      "tru_gio_dung": "Quý Tỵ"
+    },
+    {
+      "dong_ho": "11:30",
+      "gio_chuan": "10:30",
+      "tru_gio_neu_khong_tru": "Giáp Ngọ",
+      "tru_gio_dung": "Quý Tỵ"
+    },
+    {
+      "dong_ho": "12:30",
+      "gio_chuan": "11:30",
+      "tru_gio_neu_khong_tru": "Giáp Ngọ",
+      "tru_gio_dung": "Giáp Ngọ"
+    }
+  ],
+  "thanh_pho": [
+    {
+      "ma": "us-los_angeles",
+      "ten_en": "Los Angeles, CA",
+      "kinh_do": -118.24,
+      "utc_chuan": -8.0,
+      "lech_mat_troi_phut": 7
+    },
+    {
+      "ma": "us-houston",
+      "ten_en": "Houston, TX",
+      "kinh_do": -95.37,
+      "utc_chuan": -6.0,
+      "lech_mat_troi_phut": -21
+    },
+    {
+      "ma": "us-new_york",
+      "ten_en": "New York, NY",
+      "kinh_do": -74.01,
+      "utc_chuan": -5.0,
+      "lech_mat_troi_phut": 4
+    },
+    {
+      "ma": "ca-toronto",
+      "ten_en": "Toronto",
+      "kinh_do": -79.38,
+      "utc_chuan": -5.0,
+      "lech_mat_troi_phut": -18
+    },
+    {
+      "ma": "au-sydney",
+      "ten_en": "Sydney",
+      "kinh_do": 151.21,
+      "utc_chuan": 10.0,
+      "lech_mat_troi_phut": 5
+    },
+    {
+      "ma": "gb-london",
+      "ten_en": "London",
+      "kinh_do": -0.13,
+      "utc_chuan": 0.0,
+      "lech_mat_troi_phut": -1
+    }
+  ]
+}
