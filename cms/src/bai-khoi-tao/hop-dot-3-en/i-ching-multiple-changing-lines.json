@@ -1,0 +1,107 @@
+{
+  "slug": "i-ching-multiple-changing-lines",
+  "ban_goc_slug": "gieo-que-nhieu-hao-dong-doc-the-nao",
+  "ngon_ngu": "en",
+  "hop": "hao-dong",
+  "mang": "kinh_dich",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Multiple Changing Lines in the I Ching: How to Read Them",
+  "tu_khoa_chinh": "multiple changing lines",
+  "tu_khoa_phu": [
+    "i ching changing lines",
+    "three changing lines i ching",
+    "six changing lines",
+    "how to read changing lines",
+    "zhu xi changing lines rule"
+  ],
+  "the": [
+    "I Ching",
+    "Casting",
+    "Data"
+  ],
+  "mo_ta_ngan": "A cast with several changing lines leaves many people unsure which text to read. This article gives Zhu Xi's rule for zero to six changing lines, with exact odds: only 16.9% of casts have three or more.",
+  "tra_loi_nhanh": "With multiple changing lines, the common method follows Zhu Xi: with two changing lines, the upper one leads; with three, read the judgments of both the primary and the resulting hexagram; with four or five, read the unchanging lines of the resulting hexagram; with six, read the resulting hexagram's judgment. With three coins, only 16.9% of casts have three or more.",
+  "meta": {
+    "title": "Multiple Changing Lines in the I Ching: How to Read Them",
+    "description": "How to read multiple changing lines in the I Ching: Zhu Xi's rule for 0 to 6 changing lines and exact odds across 4,096 casts, with a worked example."
+  },
+  "html": "<p><strong>Multiple changing lines</strong> happen when an I Ching cast produces two or more moving lines. A changing line is an \"old\" line: old yang (9) or old yin (6), which flips into its opposite to form a second, resulting hexagram. One changing line is easy to read: you read that line's text. When three, four or even six lines change, newcomers often cannot tell which text should lead. This article gives the reading rule and the odds, so you know how unusual your cast is.</p>\n<h2>How do changing lines come up?</h2>\n<p>Toss three coins for each line, counting one side as 3 (yang) and the other as 2 (yin), and add them to get 6, 7, 8 or 9:</p>\n<ul>\n<li>6 (old yin, changing): probability 1/8.</li>\n<li>7 (young yang, stable): 3/8.</li>\n<li>8 (young yin, stable): 3/8.</li>\n<li>9 (old yang, changing): 1/8.</li>\n</ul>\n<p>So each line has a 1/4 chance of changing. The older yarrow stalk method gives different odds (old yin 1/16, old yang 3/16), yet the total chance of a changing line is still exactly 1/4. The only difference is that yarrow stalks produce old yang more often than old yin.</p>\n<h2>How likely are multiple changing lines?</h2>\n<p>Treat each line as four equally likely outcomes, one of which is changing and three stable. Six lines give 4 to the power of 6, or 4,096 combinations. Counting combinations by the number of changing lines:</p>\n<table><thead><tr><th>Changing lines</th><th>Combinations</th><th>Share</th></tr></thead><tbody>\n<tr><td>0</td><td>729</td><td>17.8%</td></tr>\n<tr><td>1</td><td>1,458</td><td>35.6%</td></tr>\n<tr><td>2</td><td>1,215</td><td>29.66%</td></tr>\n<tr><td>3</td><td>540</td><td>13.18%</td></tr>\n<tr><td>4</td><td>135</td><td>3.3%</td></tr>\n<tr><td>5</td><td>18</td><td>0.44%</td></tr>\n<tr><td>6</td><td>1</td><td>0.02%</td></tr>\n</tbody></table>\n<p>One changing line is the most common case. Three or more come up in only 694 of 4,096 combinations, or 16.9%. Six changing lines is extremely rare, about once in 4,096 casts.</p>\n<h2>How to read multiple changing lines</h2>\n<p>The most widely used method is Zhu Xi's rule from his Introduction to the Study of the Changes (Yixue Qimeng). Hieuban uses this rule when it picks the leading text:</p>\n<ol>\n<li><strong>No changing lines</strong>: read the judgment of the primary hexagram; there is no resulting hexagram.</li>\n<li><strong>One changing line</strong>: read that line's text in the primary hexagram.</li>\n<li><strong>Two changing lines</strong>: read both line texts, with the upper line leading.</li>\n<li><strong>Three changing lines</strong>: read the judgments of both hexagrams; the primary shows the present situation, the resulting hexagram shows where it is heading.</li>\n<li><strong>Four changing lines</strong>: read the two unchanging lines in the resulting hexagram, with the lower one leading.</li>\n<li><strong>Five changing lines</strong>: read the single unchanging line in the resulting hexagram.</li>\n<li><strong>Six changing lines</strong>: read the resulting hexagram's judgment; for Qian use the text \"use of nines\", for Kun the text \"use of sixes\".</li>\n</ol>\n<h2>Example: a cast with three changing lines</h2>\n<p>Say your six tosses, from the bottom up, give 7, 9, 8, 6, 7, 9. Lines 2, 4 and 6 are changing. The primary hexagram is number 61, Zhong Fu (Inner Truth), and the resulting hexagram is number 17, Sui (Following). Under the three-line rule, you read the judgment of Inner Truth (the present: keep your word and act from sincerity) and then the judgment of Following (the direction: follow the right person at the right time). The three changing line texts can still be read for color, but they do not lead.</p>\n<h2>A few notes on multiple changing lines</h2>\n<ul>\n<li>Many changing lines are often read as a situation in strong motion, with several parts shifting at once. That is an interpretation, not a warning sign.</li>\n<li>Do not recast just because you dislike the result. The first cast for a question is the one to read.</li>\n<li>Some Six Lines (Na Jia) schools, such as the school of the Zeng Shan Bu Yi, do not follow Zhu Xi's rule; they weigh the key line for the question and how changing lines act on it. That is a different method, suited to concrete questions.</li>\n</ul>\n<p>You can <a href=\"/en/i-ching\">cast an I Ching reading online</a> and let the system mark the changing lines and the leading text, or look up the <a href=\"/en/i-ching/hexagrams\">64 hexagrams</a> in the library.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "What is a changing line?",
+      "tra_loi": "A line cast as 6 (old yin) or 9 (old yang). It flips into its opposite and forms the resulting hexagram."
+    },
+    {
+      "cau_hoi": "Which text do I read with three changing lines?",
+      "tra_loi": "Under Zhu Xi's rule, read the judgments of both the primary hexagram (the present) and the resulting hexagram (where it is heading)."
+    },
+    {
+      "cau_hoi": "What does it mean to get six changing lines?",
+      "tra_loi": "It is very rare, about once in 4,096 casts. Read the resulting hexagram's judgment; Qian uses the use of nines and Kun the use of sixes."
+    },
+    {
+      "cau_hoi": "Do coins and yarrow stalks give different results?",
+      "tra_loi": "Both give a 1/4 chance of a changing line. Yarrow stalks give old yang (3/16) more often than old yin (1/16); coins give both equally."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia - I Ching divination",
+      "url": "https://en.wikipedia.org/wiki/I_Ching_divination"
+    },
+    {
+      "ten": "Wikipedia - I Ching",
+      "url": "https://en.wikipedia.org/wiki/I_Ching"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "How likely are multiple changing lines",
+    "tieu_de": "Six lines: how many change?",
+    "phu": "4,096 combinations · each line changes with probability 1/4",
+    "cot": [
+      {
+        "nhan": "0 lines",
+        "gia_tri": 729,
+        "nhan_so": "729"
+      },
+      {
+        "nhan": "1 line",
+        "gia_tri": 1458,
+        "nhan_so": "1,458"
+      },
+      {
+        "nhan": "2 lines",
+        "gia_tri": 1215,
+        "nhan_so": "1,215"
+      },
+      {
+        "nhan": "3 lines",
+        "gia_tri": 540,
+        "nhan_so": "540"
+      },
+      {
+        "nhan": "4 lines",
+        "gia_tri": 135,
+        "nhan_so": "135"
+      },
+      {
+        "nhan": "5 lines",
+        "gia_tri": 18,
+        "nhan_so": "18"
+      },
+      {
+        "nhan": "6 lines",
+        "gia_tri": 1,
+        "nhan_so": "1"
+      }
+    ],
+    "nhan_manh": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "alt": "Bar chart of I Ching casts by number of changing lines across 4,096 combinations: three or more make up only 16.9%",
+    "chu_thich": "Data: all 4,096 combinations of six lines, with each line changing at probability 1/4 (the same for coins and yarrow stalks)."
+  }
+}

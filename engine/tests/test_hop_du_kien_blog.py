@@ -40,3 +40,17 @@ def test_so_lieu_dot_2_phuong_tay():
     ln = h.hop_luu_nien()
     assert ln["so_vi_tri"] == 100 and sum(v["so_tuoi"] for v in ln["vung"]) == 100
     assert len(h.hop_tay_trai_phai()["trich"]) == 6                   # mọi câu trích là chuỗi con kho nguồn (script assert)
+
+
+def test_so_lieu_dot_3_phuong_dong():
+    v = h.hop_vo_chinh_dieu()
+    assert v["tong"] == 311196 and v["vo_chinh_dieu"] + v["mot_chinh_tinh"] + v["hai_chinh_tinh"] == v["tong"]
+    assert v["so_cach_muon"] == 12 and all(" + " in m["sao"] for m in v["muon"])   # sao mượn luôn là cặp chính tinh
+    t = h.hop_huong_tay()
+    assert [c["quai"] for c in t["cung"] if c["cat"]] == ["Khôn", "Càn", "Đoài", "Cấn"]   # đúng bốn cung Tây tứ mệnh
+    assert t["trach"]["nhom"] == "Đông tứ trạch" and t["nam_sinh"]["tot_nam"] == 25 and t["nam_sinh"]["tot_nu"] == 26
+    q = h.hop_hao_dong()
+    assert sum(x["so_cach"] for x in q["so_hao_dong"]) == q["tong_cach"] == 4096 and q["tu_3_hao"] == 694
+    assert q["vi_du"]["ban"]["so"] == 61 and q["vi_du"]["bien"]["so"] == 17 and q["vi_du"]["hao_dong"] == [2, 4, 6]
+    k = h.hop_ky_mon()
+    assert k["so_khung"] == 365 * 13 and k["khung_thuan"] + k["khung_giu_nhip"] == k["so_khung"]

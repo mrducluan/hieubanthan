@@ -1,0 +1,84 @@
+{
+  "slug": "strong-or-weak-day-master-bazi",
+  "ban_goc_slug": "than-vuong-than-nhuoc-bat-tu",
+  "ngon_ngu": "en",
+  "hop": "than-vuong",
+  "mang": "bat_tu",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Strong or Weak Day Master in BaZi: How to Tell",
+  "tu_khoa_chinh": "strong or weak day master",
+  "tu_khoa_phu": [
+    "strong day master",
+    "weak day master",
+    "how to tell day master strength",
+    "month command bazi",
+    "bazi day master strength"
+  ],
+  "the": [
+    "BaZi",
+    "Day Master",
+    "Data"
+  ],
+  "mo_ta_ngan": "Is your Day Master strong or weak? It is the first question in any BaZi reading. Hieuban scored 311,196 birth moments with a published point system: almost half come out weak, and the birth month counts double.",
+  "tra_loi_nhanh": "A strong or weak day master describes how much support your Day Master, the heavenly stem of your birth day, gets from the rest of the chart. With Hieuban's published scoring, 311,196 birth moments from 1940 to 2010 split into 28.6% strong, 24.5% balanced and 46.9% weak. A weak Day Master is not a bad chart; it only shows which elements to add.",
+  "meta": {
+    "title": "Strong or Weak Day Master in BaZi: How to Tell",
+    "description": "A strong or weak day master reflects the support your BaZi Day Master gets. Of 311,196 birth moments, 28.6% are strong and 46.9% weak. Score it yourself."
+  },
+  "html": "<p>Whether you have a <strong>strong or weak day master</strong> is the first judgment in a BaZi (Four Pillars) reading. Your Day Master is the heavenly stem of your birth day. A strong Day Master has plenty of characters of its own element, or of the element that produces it, backing it up. A weak Day Master gets little support while other elements dominate. Almost every BaZi school starts here, because the answer decides which elements a chart should add and which should draw energy away from it.</p>\n<h2>How is a strong or weak day master scored?</h2>\n<p>Schools score it in different ways. Hieuban publishes the system it uses so you can check it yourself:</p>\n<ol>\n<li>Each heavenly stem (top character) of the four pillars gives 1 point to its element.</li>\n<li>Each earthly branch (bottom character) splits its points among the stems hidden inside it: one hidden stem gets 1 point, two get 0.7 and 0.3, three get 0.6, 0.3 and 0.1.</li>\n<li>The branch of the birth month, called the month command, counts double, because the month shows the season and the strongest energy.</li>\n<li>Add the points of the Day Master's element and of the element that produces it, then divide by the total points.</li>\n<li>0.55 or more is strong, 0.45 or less is weak, anything in between is balanced.</li>\n</ol>\n<p>For example, if your Day Master is Wood, add the Wood points and the Water points (Water feeds Wood) and divide by the chart's total. A result of 0.6 means Wood is well supported: a strong Day Master.</p>\n<h2>How many charts are strong, balanced or weak?</h2>\n<p>Hieuban applied exactly this scoring to every day from 1940 to 2010, with all 12 two-hour periods of each day: 311,196 birth moments in total (a sample of moments in time, not a census of people):</p>\n<table><thead><tr><th>Result</th><th>Birth moments</th><th>Share</th><th>Share born in season</th></tr></thead><tbody>\n<tr><td>Strong</td><td>88,980</td><td>28.6%</td><td>73%</td></tr>\n<tr><td>Balanced</td><td>76,264</td><td>24.5%</td><td>45.3%</td></tr>\n<tr><td>Weak</td><td>145,952</td><td>46.9%</td><td>17.1%</td></tr>\n</tbody></table>\n<p>Weak results are the most common because two elements (the Day Master's own and the one that feeds it) compete against the other three. Nearly half of all charts coming out weak is a property of the math, not a sign that a chart is \"poor\".</p>\n<h2>How much does the birth month matter?</h2>\n<p>Being born in season means the month branch carries your Day Master's element or the element that produces it. Since the month branch counts double, being born in season pushes the score firmly toward strong. The numbers show it clearly: 73% of strong charts are born in season, against only 17.1% of weak ones. For a quick guess, look at your birth month first: if you were born in your element's season, your chart probably leans strong.</p>\n<h2>Where do most charts fall?</h2>\n<p>Most charts sit close to the middle. Scores from 0.4 to 0.5 cover 26.3% of charts, and scores from 0.5 to 0.6 cover 22.2%. Very strong charts (0.8 and up) and very weak ones (below 0.2) are rare. A chart sitting right next to 0.45 or 0.55 can easily change label under another school's scoring, so do not treat \"strong\" or \"weak\" as absolute.</p>\n<h2>What do you do with the result?</h2>\n<ul>\n<li><strong>Weak Day Master</strong>: usually needs more of its own element and the element that feeds it, for example, a work setting and pace that suit that element.</li>\n<li><strong>Strong Day Master</strong>: usually needs elements that drain its energy: the element it produces, the element it controls and the element that controls it.</li>\n<li><strong>Balanced</strong>: keep the balance and look at the birth season to see whether the chart needs warmth or cooling.</li>\n</ul>\n<p>Note that the element a chart needs (the useful god) can be chosen in at least two ways. One method balances strength as above; the other looks at the birth season (hot or cold) and at the month structure. The two can point to different elements. Hieuban always shows both and does not pick one for you.</p>\n<p>You can <a href=\"/en/bazi\">calculate your BaZi chart</a> to see your Day Master's strength score and both ways of choosing the useful element, or read about each of the <a href=\"/en/bazi/day-masters\">ten Day Masters</a>.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Is a weak Day Master a bad chart?",
+      "tra_loi": "No. With Hieuban's scoring, 46.9% of birth moments come out weak. It only shows which elements the chart should add."
+    },
+    {
+      "cau_hoi": "What does born in season mean?",
+      "tra_loi": "The month branch carries the Day Master's element or the element that produces it. Because the month counts double, it pushes the chart toward strong."
+    },
+    {
+      "cau_hoi": "Why does another site say my Day Master is strong?",
+      "tra_loi": "Schools score strength differently. A chart close to 0.45 or 0.55 can easily flip label under another system."
+    },
+    {
+      "cau_hoi": "Can I tell Day Master strength without a birth time?",
+      "tra_loi": "You can score the year, month and day pillars, but the result is less certain without the two characters of the hour pillar."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia - Four Pillars of Destiny",
+      "url": "https://en.wikipedia.org/wiki/Four_Pillars_of_Destiny"
+    },
+    {
+      "ten": "Wikipedia - Wuxing (Chinese philosophy)",
+      "url": "https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "How many charts are strong, balanced or weak",
+    "tieu_de": "Strong, balanced and weak Day Masters",
+    "phu": "311,196 birth moments 1940-2010 · Hieuban's published scoring",
+    "cot": [
+      {
+        "nhan": "Strong",
+        "gia_tri": 28.6,
+        "nhan_so": "28.6%"
+      },
+      {
+        "nhan": "Balanced",
+        "gia_tri": 24.5,
+        "nhan_so": "24.5%"
+      },
+      {
+        "nhan": "Weak",
+        "gia_tri": 46.9,
+        "nhan_so": "46.9%"
+      }
+    ],
+    "nhan_manh": [
+      2
+    ],
+    "alt": "Bar chart of BaZi Day Master strength across 311,196 birth moments: 46.9% weak, 28.6% strong, 24.5% balanced",
+    "chu_thich": "Data: Hieuban scored Day Master strength for 311,196 birth moments from 1940 to 2010 with the point system shown in this article."
+  }
+}

@@ -6,7 +6,7 @@ import { htmlSangKhoi, thayAnh } from "../lib/html-lexical.ts";
 
 export type BaiKhoiTao = {
   slug: string; tieu_de: string; mang: "kinh_dich" | "bat_tu" | "phong_thuy" | "than_so" | "tu_vi" | "xem_ngay" | "chung"
-    | "nhan_tuong" | "tarot" | "chiem_tinh";
+    | "nhan_tuong" | "tarot" | "chiem_tinh" | "ky_mon";
   /** Nhãn mảng in trên ảnh bìa, khi tên mảng chung không đúng bài (vd. bài chỉ tay thuộc mảng "nhan_tuong"). */
   nhan_bia?: string;
   /** BLOG-EN ý 4: "en" = bài tiếng Anh (/en/blog). Thiếu = "vi". */

@@ -20,6 +20,7 @@ tiếng Anh, trích dẫn AI) → công cụ. Đo: hiển thị / nhấp Search 
 | 1 | 4 hộp (Tết lệch · Mèo/Thỏ · lá số Tử vi theo lịch Trung Quốc · giờ mùa hè) × 2 ngôn ngữ = 8 bài, ảnh bìa vẽ, tự xuất bản khi qua kiểm định | `20261212_090100_blog_hop_dot_1` |
 | 2 | Trụ phương Tây trước (chủ dự án 2026-12-12): 5 hộp (ngày giáp ranh cung hoàng đạo · số đường đời phổ biến · lá Tarot ngược · bản đồ lưu niên 100 tuổi trên mặt · xem chỉ tay tay nào) × 2 ngôn ngữ = 10 bài | `20261212_100000_blog_hop_dot_2` |
 | 2 | Ảnh trong bài chuẩn như bài VI chuẩn hoá cho bài đã đăng đợt 0 + đợt 1 (bài tiếng Anh vẽ lại ảnh bìa) | `20261212_100100_blog_hop_anh_bo_sung` |
+| 3 | Các mảng phương Đông (chủ dự án 2026-12-14): 5 hộp (mệnh Vô Chính Diệu · thân vượng / nhược · Kỳ Môn một năm · nhà hướng Tây · nhiều hào động) × 2 ngôn ngữ = 10 bài; bản Anh qua một agent đọc bản xứ soát và duyệt | `20261214_090000_blog_hop_dot_3` |
 
 ## Ảnh: cùng tiêu chí VI ⇔ EN (đợt 2)
 - Mỗi bài hộp dữ kiện: ảnh bìa + **biểu đồ số liệu engine** (trường `bieu_do` trong JSON bài, vẽ bằng `veAnhDuLieu`; số trong
@@ -36,6 +37,16 @@ tiếng Anh, trích dẫn AI) → công cụ. Đo: hiển thị / nhấp Search 
 
 Bài lên web vẫn ở trạng thái "Gửi duyệt", chữ ký Ban biên tập (EEAT-1). Bản Anh **chưa qua người đọc tiếng Anh bản xứ** — chủ dự án
 duyệt đăng trước, người duyệt đọc lại sau (QTE-1b).
+
+## Bản Anh: agent đọc bản xứ (đợt 3)
+Chủ dự án quyết (2026-12-14): bản Anh do một AI agent đóng vai người đọc tiếng Anh bản xứ đọc; chỗ nào không hiểu hoặc không tự
+nhiên thì agent đề xuất sửa và duyệt luôn. Đợt 3: 28 chỗ sửa trên 5 bài, cả 5 bài được duyệt. Ràng buộc giao cho agent: không đổi
+số, link, cấu trúc HTML, từ khoá chính, độ dài meta; không chữ hứa chắc chắn. Kiểm định CMS và test số ⊂ hộp chạy lại sau khi sửa.
+
+## Đối chiếu trùng (đợt 3)
+Sổ từ khoá chưa có trang nào đứng tên: mệnh vô chính diệu, thân vượng / thân nhược, Kỳ Môn Độn Giáp là gì (bổ ngữ "là gì" — trang
+công cụ /ky-mon giữ từ khoá công cụ), nhà hướng Tây, nhiều hào động. Bài cách gieo 3 đồng xu (đã có) nói cách gieo, bài đợt 3 nói
+cách đọc khi nhiều hào động — trỏ chéo bằng link công cụ.
 
 ## Số liệu đáng nhớ (engine, lịch Hồ Ngọc Đức, Việt Nam UTC+7 · Trung Quốc UTC+8)
 - 1968–2100: 6 năm Tết Việt Nam khác Tết Trung Quốc (1968, 1969, 1985, 2007, 2030, 2053); 1985 lệch 30 ngày (tháng nhuận khác chỗ).

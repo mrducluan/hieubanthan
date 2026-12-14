@@ -1,0 +1,113 @@
+{
+  "chu_de": "hao-dong",
+  "so_que": 64,
+  "tong_cach": 4096,
+  "xac_suat_dong": "1/4",
+  "dong_xu": {
+    "6": "1/8",
+    "7": "3/8",
+    "8": "3/8",
+    "9": "1/8"
+  },
+  "co_thi": {
+    "6": "1/16",
+    "7": "5/16",
+    "8": "7/16",
+    "9": "3/16"
+  },
+  "so_hao_dong": [
+    {
+      "hao_dong": 0,
+      "so_cach": 729,
+      "ti_le_pt": 17.8
+    },
+    {
+      "hao_dong": 1,
+      "so_cach": 1458,
+      "ti_le_pt": 35.6
+    },
+    {
+      "hao_dong": 2,
+      "so_cach": 1215,
+      "ti_le_pt": 29.66
+    },
+    {
+      "hao_dong": 3,
+      "so_cach": 540,
+      "ti_le_pt": 13.18
+    },
+    {
+      "hao_dong": 4,
+      "so_cach": 135,
+      "ti_le_pt": 3.3
+    },
+    {
+      "hao_dong": 5,
+      "so_cach": 18,
+      "ti_le_pt": 0.44
+    },
+    {
+      "hao_dong": 6,
+      "so_cach": 1,
+      "ti_le_pt": 0.02
+    }
+  ],
+  "tu_3_hao": 694,
+  "ti_le_tu_3_pt": 16.9,
+  "quy_tac": [
+    {
+      "hao_dong": 0,
+      "quy_tac": "0 hào động — đọc QUÁI TỪ quẻ bản. Không có quẻ biến."
+    },
+    {
+      "hao_dong": 1,
+      "quy_tac": "1 hào động — đọc HÀO TỪ hào 1 của quẻ bản."
+    },
+    {
+      "hao_dong": 2,
+      "quy_tac": "2 hào động — đọc hào từ hào 1 và 2 của quẻ bản, LẤY HÀO TRÊN (2) làm chủ."
+    },
+    {
+      "hao_dong": 3,
+      "quy_tac": "3 hào động — đọc QUÁI TỪ cả quẻ bản và quẻ biến; quẻ bản là 'trinh' (tình thế hiện tại), quẻ biến là 'hối' (hệ quả)."
+    },
+    {
+      "hao_dong": 4,
+      "quy_tac": "4 hào động — đọc hào từ 2 hào TĨNH (5, 6) của QUẺ BIẾN, lấy hào dưới (5) làm chủ."
+    },
+    {
+      "hao_dong": 5,
+      "quy_tac": "5 hào động — đọc hào từ hào tĩnh (6) của QUẺ BIẾN."
+    },
+    {
+      "hao_dong": 6,
+      "quy_tac": "6 hào động — đọc QUÁI TỪ quẻ biến."
+    }
+  ],
+  "vi_du": {
+    "gia_tri": [
+      7,
+      9,
+      8,
+      6,
+      7,
+      9
+    ],
+    "hao_dong": [
+      2,
+      4,
+      6
+    ],
+    "ban": {
+      "so": 61,
+      "ten": "Trung Phu",
+      "ten_en": "Zhong Fu (Inner Truth)"
+    },
+    "bien": {
+      "so": 17,
+      "ten": "Tùy",
+      "ten_en": "Sui (Following)"
+    },
+    "quy_tac": "3 hào động — đọc QUÁI TỪ cả quẻ bản và quẻ biến; quẻ bản là 'trinh' (tình thế hiện tại), quẻ biến là 'hối' (hệ quả)."
+  }
+}

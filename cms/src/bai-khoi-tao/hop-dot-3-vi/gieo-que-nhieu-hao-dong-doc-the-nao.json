@@ -1,0 +1,105 @@
+{
+  "slug": "gieo-que-nhieu-hao-dong-doc-the-nao",
+  "hop": "hao-dong",
+  "mang": "kinh_dich",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Gieo quẻ nhiều hào động đọc thế nào? Quy tắc và xác suất",
+  "tu_khoa_chinh": "nhiều hào động",
+  "tu_khoa_phu": [
+    "hào động là gì",
+    "quẻ có 3 hào động",
+    "6 hào động",
+    "đọc quẻ biến",
+    "quy tắc chu hy hào động"
+  ],
+  "the": [
+    "Kinh Dịch",
+    "Gieo quẻ",
+    "Số liệu"
+  ],
+  "mo_ta_ngan": "Gieo ra quẻ có nhiều hào động, nhiều người không biết đọc lời nào. Bài này nêu quy tắc Chu Hy cho từ 0 tới 6 hào động, kèm xác suất chính xác: chỉ 16,9% lần gieo có từ 3 hào động trở lên.",
+  "tra_loi_nhanh": "Khi quẻ có nhiều hào động, cách đọc phổ biến theo Chu Hy là: 2 hào động lấy hào trên làm chủ; 3 hào động đọc lời cả quẻ bản và quẻ biến; 4 hoặc 5 hào động đọc hào tĩnh của quẻ biến; 6 hào động đọc lời quẻ biến. Gieo ba đồng xu, chỉ 16,9% lần gieo có từ 3 hào động trở lên.",
+  "meta": {
+    "title": "Gieo quẻ nhiều hào động đọc thế nào? Quy tắc và xác suất",
+    "description": "Quẻ có nhiều hào động đọc thế nào: quy tắc Chu Hy cho 0 tới 6 hào động và xác suất chính xác trên 4.096 cách gieo. Ví dụ quẻ Trung Phu biến Tùy."
+  },
+  "html": "<p><strong>Nhiều hào động</strong> là khi lần gieo quẻ Kinh Dịch ra từ hai hào động trở lên. Hào động là hào \"già\": lão dương (số 9) hoặc lão âm (số 6), sẽ đổi sang hào ngược lại để tạo thành quẻ biến. Một hào động thì dễ đọc: đọc lời của chính hào đó. Nhưng khi có ba, bốn hay cả sáu hào động, người mới thường bối rối không biết lời nào là lời chính. Bài này nêu quy tắc đọc và xác suất để bạn biết tình huống mình gặp có hiếm không.</p>\n<h2>Hào động sinh ra thế nào khi gieo?</h2>\n<p>Gieo ba đồng xu cho mỗi hào, mặt dương tính 3, mặt âm tính 2, cộng lại ra 6, 7, 8 hoặc 9:</p>\n<ul>\n<li>6 (lão âm, hào động): xác suất 1/8.</li>\n<li>7 (thiếu dương, hào tĩnh): 3/8.</li>\n<li>8 (thiếu âm, hào tĩnh): 3/8.</li>\n<li>9 (lão dương, hào động): 1/8.</li>\n</ul>\n<p>Vậy mỗi hào có xác suất 1/4 là hào động. Cách cổ hơn là chia cỏ thi cho xác suất khác (lão âm 1/16, lão dương 3/16), nhưng tổng xác suất hào động vẫn đúng 1/4. Khác biệt chỉ ở chỗ cỏ thi ra lão dương nhiều hơn lão âm.</p>\n<h2>Xác suất ra nhiều hào động</h2>\n<p>Coi mỗi hào có 4 khả năng ngang nhau, trong đó 1 khả năng là hào động và 3 khả năng là hào tĩnh. Sáu hào cho 4 mũ 6, tức 4.096 tổ hợp. Đếm số tổ hợp theo số hào động:</p>\n<table><thead><tr><th>Số hào động</th><th>Số cách</th><th>Tỉ lệ</th></tr></thead><tbody>\n<tr><td>0</td><td>729</td><td>17,8%</td></tr>\n<tr><td>1</td><td>1.458</td><td>35,6%</td></tr>\n<tr><td>2</td><td>1.215</td><td>29,66%</td></tr>\n<tr><td>3</td><td>540</td><td>13,18%</td></tr>\n<tr><td>4</td><td>135</td><td>3,3%</td></tr>\n<tr><td>5</td><td>18</td><td>0,44%</td></tr>\n<tr><td>6</td><td>1</td><td>0,02%</td></tr>\n</tbody></table>\n<p>Một hào động là trường hợp hay gặp nhất. Từ 3 hào động trở lên chỉ có 694 trên 4.096 cách, tức 16,9%. Ra 6 hào động là cực hiếm, khoảng 1 lần trong 4.096 lần gieo.</p>\n<h2>Quy tắc đọc quẻ có nhiều hào động</h2>\n<p>Cách đọc phổ biến nhất là quy tắc của Chu Hy trong sách Dịch học khải mông. Hiểu Bản Thân dùng đúng quy tắc này khi chọn lời làm chủ:</p>\n<ol>\n<li><strong>0 hào động</strong>: đọc lời quẻ (quái từ) của quẻ bản; không có quẻ biến.</li>\n<li><strong>1 hào động</strong>: đọc lời của hào động đó trong quẻ bản.</li>\n<li><strong>2 hào động</strong>: đọc lời cả hai hào, lấy hào nằm trên làm chủ.</li>\n<li><strong>3 hào động</strong>: đọc lời quẻ của cả quẻ bản và quẻ biến; quẻ bản là tình thế hiện tại, quẻ biến là chiều hướng sắp tới.</li>\n<li><strong>4 hào động</strong>: đọc hai hào tĩnh còn lại trong quẻ biến, lấy hào dưới làm chủ.</li>\n<li><strong>5 hào động</strong>: đọc hào tĩnh duy nhất trong quẻ biến.</li>\n<li><strong>6 hào động</strong>: đọc lời quẻ biến; riêng quẻ Càn dùng lời \"Dụng Cửu\", quẻ Khôn dùng \"Dụng Lục\".</li>\n</ol>\n<h2>Ví dụ quẻ có 3 hào động</h2>\n<p>Giả sử sáu lần gieo từ dưới lên ra 7, 9, 8, 6, 7, 9. Hào 2, hào 4 và hào 6 là hào động. Quẻ bản là quẻ số 61 Trung Phu, quẻ biến là quẻ số 17 Tùy. Theo quy tắc 3 hào động, bạn đọc lời quẻ của Trung Phu (tình thế bây giờ: giữ chữ tín, thành thật từ bên trong) rồi đọc lời quẻ của Tùy (chiều hướng: biết đi theo đúng người, đúng lúc). Lời ba hào động vẫn có thể đọc để tham khảo, nhưng không làm lời chính.</p>\n<h2>Vài lưu ý khi gặp nhiều hào động</h2>\n<ul>\n<li>Nhiều hào động thường được hiểu là việc đang biến chuyển mạnh, nhiều phần cùng thay đổi. Đó là cách đọc, không phải điềm xấu.</li>\n<li>Đừng gieo lại chỉ vì không thích kết quả. Quẻ đầu tiên cho một câu hỏi là quẻ để đọc.</li>\n<li>Một số phái Lục hào (Tăng San Bốc Dịch) không theo quy tắc Chu Hy mà xét dụng thần và hào động tác động lên nhau. Đó là cách đọc khác, phù hợp câu hỏi cụ thể về việc.</li>\n</ul>\n<p>Bạn có thể <a href=\"/kinh-dich\">gieo quẻ Kinh Dịch online</a> để hệ thống tự chỉ ra hào động và lời làm chủ, hoặc tra nghĩa <a href=\"/kinh-dich/que\">64 quẻ</a> trong thư viện kiến thức.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Hào động là gì?",
+      "tra_loi": "Là hào gieo ra số 6 (lão âm) hoặc 9 (lão dương). Hào động đổi sang hào ngược lại và tạo thành quẻ biến."
+    },
+    {
+      "cau_hoi": "Quẻ có 3 hào động đọc lời nào?",
+      "tra_loi": "Theo Chu Hy, đọc lời quẻ của cả quẻ bản (tình thế hiện tại) và quẻ biến (chiều hướng sắp tới)."
+    },
+    {
+      "cau_hoi": "Ra 6 hào động có sao không?",
+      "tra_loi": "Rất hiếm, khoảng 1 lần trong 4.096 lần gieo. Đọc lời quẻ biến; quẻ Càn dùng Dụng Cửu, quẻ Khôn dùng Dụng Lục."
+    },
+    {
+      "cau_hoi": "Gieo đồng xu và chia cỏ thi có khác không?",
+      "tra_loi": "Xác suất một hào động đều là 1/4. Cỏ thi ra lão dương (3/16) nhiều hơn lão âm (1/16), đồng xu thì hai bên bằng nhau."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia – Kinh Dịch",
+      "url": "https://vi.wikipedia.org/wiki/Kinh_D%E1%BB%8Bch"
+    },
+    {
+      "ten": "Wikipedia – I Ching divination",
+      "url": "https://en.wikipedia.org/wiki/I_Ching_divination"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "Xác suất ra nhiều hào động",
+    "tieu_de": "Gieo 6 hào: có bao nhiêu hào động?",
+    "phu": "4.096 tổ hợp · mỗi hào động với xác suất 1/4",
+    "cot": [
+      {
+        "nhan": "0 hào",
+        "gia_tri": 729,
+        "nhan_so": "729"
+      },
+      {
+        "nhan": "1 hào",
+        "gia_tri": 1458,
+        "nhan_so": "1.458"
+      },
+      {
+        "nhan": "2 hào",
+        "gia_tri": 1215,
+        "nhan_so": "1.215"
+      },
+      {
+        "nhan": "3 hào",
+        "gia_tri": 540,
+        "nhan_so": "540"
+      },
+      {
+        "nhan": "4 hào",
+        "gia_tri": 135,
+        "nhan_so": "135"
+      },
+      {
+        "nhan": "5 hào",
+        "gia_tri": 18,
+        "nhan_so": "18"
+      },
+      {
+        "nhan": "6 hào",
+        "gia_tri": 1,
+        "nhan_so": "1"
+      }
+    ],
+    "nhan_manh": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "alt": "Biểu đồ cột số cách gieo theo số hào động trên 4.096 tổ hợp: từ 3 hào động trở lên chỉ chiếm 16,9%",
+    "chu_thich": "Số liệu: số tổ hợp trên 4.096 cách gieo 6 hào, mỗi hào động với xác suất 1/4 ở cả cách gieo đồng xu và chia cỏ thi."
+  }
+}

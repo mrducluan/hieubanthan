@@ -101,6 +101,18 @@ export const LO_HOP2_VI: LoBai = {
   nhan: "BLOG-HOP đợt 2",
 };
 export const LO_HOP2_EN: LoBai = { ...LO_HOP2_VI, thuMuc: path.join(THU_MUC, "hop-dot-2-en"), nhan: "BLOG-HOP đợt 2 (en)" };
+export const LO_HOP3_VI: LoBai = {
+  ...LO_HOP_VI,
+  thuMuc: path.join(THU_MUC, "hop-dot-3-vi"),
+  nguonAnh: "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-HOP đợt 3)",
+  ghiChu: LO_HOP_VI.ghiChu.replace("đợt 1", "đợt 3 (các mảng phương Đông)"),
+  nhan: "BLOG-HOP đợt 3",
+};
+/** Bản Anh đợt 3: một agent đọc bản xứ tiếng Anh đã soát và duyệt chữ (chủ dự án giao 2026-12-14). */
+export const LO_HOP3_EN: LoBai = {
+  ...LO_HOP3_VI, thuMuc: path.join(THU_MUC, "hop-dot-3-en"), nhan: "BLOG-HOP đợt 3 (en)",
+  ghiChu: `${LO_HOP3_VI.ghiChu} Chữ tiếng Anh đã qua một lượt soát của agent đọc bản xứ (28 chỗ sửa, duyệt cả 5 bài).`,
+};
 
 export function docBaiKhoiTao(lo: LoBai = LO_BLOG6): BaiKhoiTao[] {
   if (!existsSync(lo.thuMuc)) return [];

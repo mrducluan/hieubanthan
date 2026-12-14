@@ -268,9 +268,151 @@ def hop_tay_trai_phai() -> dict:
             "cau_sach_luu_nien": _bai_ca_luu_nien(), "nam_sach_tuong": 1725}
 
 
+# ---------------------------------------------------------------- đợt 3: các mảng phương Đông (chủ dự án duyệt 2026-12-14)
+def hop_vo_chinh_dieu() -> dict:
+    """Cung Mệnh không có chính tinh (vô chính diệu): đếm trên bảng dựng sẵn của `tuvi_sao_menh` — mọi ngày 1940–2010 × 12
+    canh giờ (mẫu thời điểm, không phải dân số), cùng bộ đếm với khối "Cùng sao Mệnh" trên /tu-vi."""
+    from app.calc import tuvi_sao_menh as tsm
+    b = tsm.bang()
+    tong = b["tong"]
+    muon, mot, hai = {}, 0, 0
+    for k, v in b["dem"].items():
+        if k.startswith("vô chính diệu"):
+            muon[k.split("mượn ", 1)[1].rstrip(")")] = v
+        elif " + " in k:
+            hai += v
+        else:
+            mot += v
+    vcd = sum(muon.values())
+    return {"chu_de": "vo-chinh-dieu", "phuong_phap": b["_mo_ta"], "mau": b["mau"], "tong": tong,
+            "vo_chinh_dieu": vcd, "ti_le_vcd_pt": round(100 * vcd / tong, 1),
+            "mot_chinh_tinh": mot, "hai_chinh_tinh": hai,
+            "ti_le_mot_pt": round(100 * mot / tong, 1), "ti_le_hai_pt": round(100 * hai / tong, 1),
+            "so_cach_muon": len(muon),
+            "muon": [{"sao": k, "so": v, "ti_le_pt": round(100 * v / tong, 2)} for k, v in sorted(muon.items(), key=lambda x: -x[1])]}
+
+
+def hop_than_vuong() -> dict:
+    """Thân vượng / trung hoà / nhược theo THANG_DIEM công bố của engine Bát tự, đếm trên mọi ngày 1940–2010 × 12 canh
+    giờ (giờ đại diện 00:30, 02:30 … 22:30), nam — giới tính không đổi tứ trụ."""
+    dem = {"vượng": 0, "trung hoà": 0, "nhược": 0}
+    dac = {"vượng": 0, "trung hoà": 0, "nhược": 0}
+    bin_ = [0] * 10
+    d, het = dt.date(1940, 1, 1), dt.date(2010, 12, 31)
+    while d <= het:
+        for h in range(12):
+            t = battu.la_so(dt.datetime(d.year, d.month, d.day, 2 * h, 30), "nam")["than"]
+            dem[t["ket_luan"]] += 1
+            dac[t["ket_luan"]] += t["dac_lenh"]
+            bin_[min(int(t["ti_le"] * 10), 9)] += 1
+        d += dt.timedelta(days=1)
+    tong = sum(dem.values())
+    ten_en = {"vượng": "strong", "trung hoà": "balanced", "nhược": "weak"}
+    return {"chu_de": "than-vuong", "mau": "1940–2010", "tong": tong,
+            "phuong_phap": battu.THANG_DIEM["mo_ta"],
+            "nguong": {"vuong_tu": battu.THANG_DIEM["vuong_tu"], "nhuoc_duoi": battu.THANG_DIEM["nhuoc_duoi"],
+                       "he_so_nguyet_lenh": battu.THANG_DIEM["he_so_nguyet_lenh"]},
+            "ket_luan": [{"ten": k, "ten_en": ten_en[k], "so": v, "ti_le_pt": round(100 * v / tong, 1),
+                          "dac_lenh": dac[k], "dac_lenh_pt": round(100 * dac[k] / v, 1)} for k, v in dem.items()],
+            "phan_bo_ti_le": [{"tu": i / 10, "den": (i + 1) / 10, "so": n, "ti_le_pt": round(100 * n / tong, 1)}
+                              for i, n in enumerate(bin_)]}
+
+
+def hop_ky_mon() -> dict:
+    """Kỳ Môn một năm (2027, giờ Việt Nam, phép định cục mặc định): bao nhiêu khung giờ có hướng thuận, bao nhiêu khung
+    nên giữ nhịp và vì sao; một ngày ví dụ cho việc đi xa."""
+    from app.calc import ky_mon as km
+    from app.luangiai import ky_mon
+    khung = thuan = 0
+    so_huong = 0
+    luu = {}
+    d = dt.date(2027, 1, 1)
+    while d.year == 2027:
+        for g in ky_mon.doc_ngay(d)["gio"]:
+            khung += 1
+            if g["muc"] == "thuan":
+                thuan += 1
+                so_huong += len(g["huong_thuan"])
+            for x in g["luu_y"]:
+                luu[x] = luu.get(x, 0) + 1
+        d += dt.timedelta(days=1)
+    vd = ky_mon.doc_ngay(dt.date(2027, 1, 15), viec="di_xa")
+    gio_vd = [{"khung": g["khung"], "chi": g["chi"], "muc": g["muc"], "huong_thuan": g["huong_thuan"]} for g in vd["gio"]]
+    return {"chu_de": "ky-mon", "nam": 2027, "phep": "sach_bo", "utc": 7, "so_cuc": 18, "so_ban_mot_cuc": 60,
+            "so_ban": 18 * 60, "phut_mot_khung": 120, "so_khung": khung, "khung_thuan": thuan,
+            "ti_le_thuan_pt": round(100 * thuan / khung, 1), "huong_thuan_tb": round(so_huong / thuan, 1),
+            "khung_giu_nhip": khung - thuan, "ti_le_giu_nhip_pt": round(100 * (khung - thuan) / khung, 1),
+            "ly_do_giu_nhip": [{"ten": k, "so": v} for k, v in sorted(luu.items(), key=lambda x: -x[1])],
+            "vi_du": {"ngay": "2027-01-15", "viec": vd["viec"]["ten"], "gio": gio_vd,
+                      "gio_tot": [{"khung": g["khung"], "phuong": g["phuong"], "cua": g["cua"]} for g in vd["viec"]["gio_tot"]]},
+            "tam_mon": len(km.CUA), "cuu_tinh": 9, "bat_than": 8}
+
+
+def hop_huong_tay() -> dict:
+    """Nhà hướng Tây theo Bát trạch: du niên của hướng Tây với từng cung phi, trạch của nhà quay về Tây (toạ Đông), và số
+    năm sinh 1960–2005 (nam, nữ) có hướng Tây thuộc bốn hướng tốt (năm theo Lập xuân; chỉ có năm thì lấy nguyên năm)."""
+    from app.calc import phongthuy as pt
+    cung = []
+    for q in ("Khảm", "Khôn", "Chấn", "Tốn", "Càn", "Đoài", "Cấn", "Ly"):
+        dn = pt.du_nien(q, "Tây")
+        cung.append({"quai": q, "nhom": pt.nhom(q), "du_nien": dn["du_nien"], "cat": dn["cat"]})
+    tot = {"nam": 0, "nu": 0}
+    nam_tot = {"nam": [], "nu": []}
+    for y in range(1960, 2006):
+        for g in ("nam", "nu"):
+            q = pt.menh_quai(y, g)["quai"]
+            if pt.du_nien(q, "Tây")["cat"]:
+                tot[g] += 1
+                nam_tot[g].append(y)
+    so_nam = 2005 - 1960 + 1
+    tr = pt.trach("Tây")
+    return {"chu_de": "huong-tay", "phuong_phap": "Bát trạch: du niên theo cung phi (mệnh quái); nhà xếp nhóm theo lưng nhà "
+            "(toạ). Năm sinh 1960–2005, chưa tính người sinh trước Lập xuân.", "cung": cung,
+            "trach": {"huong": tr["huong"], "toa": tr["toa"], "quai": tr["quai"], "nhom": tr["nhom"]},
+            "nam_sinh": {"tu": 1960, "den": 2005, "so_nam": so_nam, "tot_nam": tot["nam"], "tot_nu": tot["nu"],
+                         "ti_le_nam_pt": round(100 * tot["nam"] / so_nam, 1), "ti_le_nu_pt": round(100 * tot["nu"] / so_nam, 1),
+                         "nam_tot_nam": nam_tot["nam"], "nam_tot_nu": nam_tot["nu"]}}
+
+
+def _ten_que_en(n: int) -> str:
+    import re
+    d = json.loads((GOC / "engine/app/kb/data/en/bo_sung_que.json").read_text(encoding="utf-8"))["trang"]
+    k = next(k for k in d if k.startswith(f"que-{n}-"))
+    return re.match(r"Drawing (.+?) when", d[k]["muc"][0]["tieu_de"]).group(1)
+
+
+def hop_hao_dong() -> dict:
+    """Số hào động khi gieo: mỗi hào động với xác suất 1/4 ở cả cách gieo 3 đồng xu và cách chia cỏ thi (phân phối kinh điển
+    của engine) → số cách trên 4^6 = 4096. Quy tắc đọc theo Chu Hy (Dịch học khải mông) do engine áp dụng, và một ví dụ."""
+    from math import comb
+    from app.calc import kinhdich
+    from app.calc import kinhdich_vendor as kv
+    tong = 4 ** 6
+    so = [{"hao_dong": k, "so_cach": comb(6, k) * 3 ** (6 - k)} for k in range(7)]
+    for x in so:
+        x["ti_le_pt"] = round(100 * x["so_cach"] / tong, 2)
+    tu_3 = sum(x["so_cach"] for x in so if x["hao_dong"] >= 3)
+    quy_tac = [{"hao_dong": k, "quy_tac": kv.quy_tac_doc(k, (1, 0, 1, 0, 1, 0), None, list(range(1, k + 1)))} for k in range(6)]
+    quy_tac.append({"hao_dong": 6, "quy_tac": kv.quy_tac_doc(6, (1, 0, 1, 0, 1, 0), None, list(range(1, 7)))})
+    vd = kinhdich.khoi_que([7, 9, 8, 6, 7, 9])
+    return {"chu_de": "hao-dong", "so_que": 64, "tong_cach": tong, "xac_suat_dong": "1/4",
+            "dong_xu": {"6": "1/8", "7": "3/8", "8": "3/8", "9": "1/8"},
+            "co_thi": {"6": "1/16", "7": "5/16", "8": "7/16", "9": "3/16"},
+            "so_hao_dong": so, "tu_3_hao": tu_3, "ti_le_tu_3_pt": round(100 * tu_3 / tong, 1),
+            "quy_tac": quy_tac,
+            "vi_du": {"gia_tri": [7, 9, 8, 6, 7, 9], "hao_dong": vd["hao_dong"],
+                      "ban": {"so": vd["quai_ban"]["so_king_wen"], "ten": vd["quai_ban"]["ten"],
+                              "ten_en": _ten_que_en(vd["quai_ban"]["so_king_wen"])},
+                      "bien": {"so": vd["quai_bien"]["so_king_wen"], "ten": vd["quai_bien"]["ten"],
+                               "ten_en": _ten_que_en(vd["quai_bien"]["so_king_wen"])},
+                      "quy_tac": vd["quy_tac_doc"]}}
+
+
 HOP = {"tet-lech": hop_tet_lech, "meo-tho": hop_meo_tho, "gio-mua-he": hop_gio_mua_he, "tu-vi-lech": hop_tu_vi_lech,
        "cung-giap-ranh": hop_cung_giap_ranh, "duong-doi-pho-bien": hop_duong_doi_pho_bien,
-       "tarot-nguoc": hop_tarot_nguoc, "luu-nien": hop_luu_nien, "tay-trai-phai": hop_tay_trai_phai}
+       "tarot-nguoc": hop_tarot_nguoc, "luu-nien": hop_luu_nien, "tay-trai-phai": hop_tay_trai_phai,
+       "vo-chinh-dieu": hop_vo_chinh_dieu, "than-vuong": hop_than_vuong, "ky-mon": hop_ky_mon,
+       "huong-tay": hop_huong_tay, "hao-dong": hop_hao_dong}
 
 
 def dung(ten: str) -> str:
