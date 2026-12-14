@@ -1,0 +1,163 @@
+{
+  "chu_de": "ky-mon",
+  "nam": 2027,
+  "phep": "sach_bo",
+  "utc": 7,
+  "so_cuc": 18,
+  "so_ban_mot_cuc": 60,
+  "so_ban": 1080,
+  "phut_mot_khung": 120,
+  "so_khung": 4745,
+  "khung_thuan": 2631,
+  "ti_le_thuan_pt": 55.4,
+  "huong_thuan_tb": 2.0,
+  "khung_giu_nhip": 2114,
+  "ti_le_giu_nhip_pt": 44.6,
+  "ly_do_giu_nhip": [
+    {
+      "ten": "Bàn đứng yên",
+      "so": 1127
+    },
+    {
+      "ten": "Bàn lật ngược",
+      "so": 519
+    },
+    {
+      "ten": "Giờ ngược ngày",
+      "so": 474
+    }
+  ],
+  "vi_du": {
+    "ngay": "2027-01-15",
+    "viec": "Đi xa, xuất phát",
+    "gio": [
+      {
+        "khung": "00:00–01:00",
+        "chi": "Tý",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "01:00–03:00",
+        "chi": "Sửu",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Nam",
+          "Tây Nam"
+        ]
+      },
+      {
+        "khung": "03:00–05:00",
+        "chi": "Dần",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Tây Bắc",
+          "Tây Nam",
+          "Tây"
+        ]
+      },
+      {
+        "khung": "05:00–07:00",
+        "chi": "Mão",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "07:00–09:00",
+        "chi": "Thìn",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "09:00–11:00",
+        "chi": "Tỵ",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Đông Bắc",
+          "Bắc"
+        ]
+      },
+      {
+        "khung": "11:00–13:00",
+        "chi": "Ngọ",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "13:00–15:00",
+        "chi": "Mùi",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "15:00–17:00",
+        "chi": "Thân",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Đông Nam",
+          "Nam"
+        ]
+      },
+      {
+        "khung": "17:00–19:00",
+        "chi": "Dậu",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Đông Bắc",
+          "Bắc",
+          "Tây Bắc"
+        ]
+      },
+      {
+        "khung": "19:00–21:00",
+        "chi": "Tuất",
+        "muc": "cham",
+        "huong_thuan": []
+      },
+      {
+        "khung": "21:00–23:00",
+        "chi": "Hợi",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Đông",
+          "Bắc",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "khung": "23:00–24:00",
+        "chi": "Tý",
+        "muc": "thuan",
+        "huong_thuan": [
+          "Đông Nam",
+          "Nam"
+        ]
+      }
+    ],
+    "gio_tot": [
+      {
+        "khung": "09:00–11:00",
+        "phuong": "Đông Bắc",
+        "cua": "Hưu"
+      },
+      {
+        "khung": "15:00–17:00",
+        "phuong": "Đông Nam",
+        "cua": "Hưu"
+      },
+      {
+        "khung": "17:00–19:00",
+        "phuong": "Đông Bắc",
+        "cua": "Sinh"
+      },
+      {
+        "khung": "21:00–23:00",
+        "phuong": "Đông",
+        "cua": "Sinh"
+      }
+    ]
+  },
+  "tam_mon": 8,
+  "cuu_tinh": 9,
+  "bat_than": 8
+}

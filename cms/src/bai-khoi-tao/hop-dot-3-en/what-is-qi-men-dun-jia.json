@@ -1,0 +1,89 @@
+{
+  "slug": "what-is-qi-men-dun-jia",
+  "ban_goc_slug": "ky-mon-don-giap-la-gi",
+  "ngon_ngu": "en",
+  "hop": "ky-mon",
+  "mang": "ky_mon",
+  "loai_bai": "huong_dan",
+  "tieu_de": "What Is Qi Men Dun Jia? Choosing Hours and Directions",
+  "tu_khoa_chinh": "what is qi men dun jia",
+  "tu_khoa_phu": [
+    "qi men dun jia",
+    "qi men eight gates",
+    "qi men best hour",
+    "open gate rest gate life gate",
+    "qi men direction"
+  ],
+  "the": [
+    "Qi Men",
+    "Timing",
+    "Data"
+  ],
+  "mo_ta_ngan": "Qi Men Dun Jia builds a chart for each two-hour period to show which hours and directions favor a task. Hieuban built every chart for 2027: 55.4% of time windows have a favorable direction, the rest call for a steady pace.",
+  "tra_loi_nhanh": "Qi Men Dun Jia is a classical Chinese timing method. For every two-hour window it lays out a nine-palace chart with eight gates, nine stars and eight spirits, then shows which directions carry a favorable gate for the task you plan. Across all of 2027 in Vietnam time, 2,631 of 4,745 time windows (55.4%) have at least one favorable direction.",
+  "meta": {
+    "title": "What Is Qi Men Dun Jia? Choosing Hours and Directions",
+    "description": "What is Qi Men Dun Jia? A chart of 8 gates, 9 stars and 8 spirits for each time window. Across 2027, 55.4% of time windows have a favorable direction."
+  },
+  "html": "<p><strong>What is Qi Men Dun Jia?</strong> Qi Men Dun Jia is a classical Chinese timing method. It was once used to choose the hour and direction for moving an army; today people use it to pick a time to set off on a trip, meet someone, open a shop or do important work. Unlike Zi Wei Dou Shu or BaZi, which read one person's birth data, Qi Men reads the <strong>moment</strong>: the chart changes every two hours, and anyone who looks at the same time sees the same chart.</p>\n<h2>What is in a Qi Men chart?</h2>\n<p>A Qi Men chart places several layers on the nine palaces of the Lo Shu square (eight directions plus the center):</p>\n<ul>\n<li><strong>Eight gates</strong>: the Open, Rest and Life gates are the favorable ones; the Block and Scenery gates are neutral; the Harm, Fear and Death gates call for slowing down.</li>\n<li><strong>Nine stars</strong>: Tian Peng, Tian Rui, Tian Chong, Tian Fu, Tian Qin, Tian Xin, Tian Zhu, Tian Ren and Tian Ying, which describe the energy in each palace.</li>\n<li><strong>Eight spirits</strong>: Zhi Fu, Teng She, Tai Yin, Liu He and the others, which add nuance.</li>\n<li><strong>Three wonders and six instruments</strong>: nine heavenly stems placed on the earth plate and the heaven plate; the way they meet forms favorable and unfavorable patterns.</li>\n</ul>\n<p>There are nine yin charts and nine yang charts, 18 in all. Each has 60 hourly layouts, for 1,080 layouts in total. The solar terms decide which layout applies to which hour.</p>\n<h2>What is Qi Men Dun Jia like over a full year?</h2>\n<p>Hieuban built the chart for every time window of 2027 in Vietnam time (the Rat hour is split in two: midnight to 1 a.m. and 11 p.m. to midnight), 4,745 windows in total. A window counts as favorable when at least one direction carries the Open, Rest or Life gate and the whole chart is not in a pattern that calls for a steady pace:</p>\n<table><thead><tr><th>Type of time window</th><th>Windows</th><th>Share</th></tr></thead><tbody>\n<tr><td>Has a favorable direction</td><td>2,631</td><td>55.4%</td></tr>\n<tr><td>Keep a steady pace</td><td>2,114</td><td>44.6%</td></tr>\n</tbody></table>\n<p>A favorable window usually offers about 2 good directions. The steady-pace windows fall into three patterns the texts treat as unfavorable for the whole chart. Counted by how often each appears in the year: the frozen chart (Fu Yin) 1,127 times, the reversed chart (Fan Yin) 519 times, and the hour clashing with the day 474 times. One window can show more than one pattern.</p>\n<h2>Example: choosing a time to travel on January 15, 2027</h2>\n<p>For the task \"travel, set off\", the system picks windows whose direction carries a favorable gate for going out. On January 15, 2027 it suggests four windows during the day and evening:</p>\n<table><thead><tr><th>Time window</th><th>Direction to set off</th><th>Gate</th></tr></thead><tbody>\n<tr><td>9:00 - 11:00</td><td>Northeast</td><td>Rest</td></tr>\n<tr><td>15:00 - 17:00</td><td>Southeast</td><td>Rest</td></tr>\n<tr><td>17:00 - 19:00</td><td>Northeast</td><td>Life</td></tr>\n<tr><td>21:00 - 23:00</td><td>East</td><td>Life</td></tr>\n</tbody></table>\n<p>On the same day, the windows from 5 to 9 a.m., 11 a.m. to 3 p.m. and 7 to 9 p.m. are all steady-pace windows. If you must leave then, go, but double-check your bags and route and do not rush.</p>\n<h2>Using Qi Men well</h2>\n<ol>\n<li>Choose the task first, then the hour. The gate that suits a meeting differs from the gate that suits focused work alone.</li>\n<li>Directions are measured from where you stand. \"Set off toward the Northeast\" means the first direction you head, not where your destination lies.</li>\n<li>Treat Qi Men as a way to choose your timing, not as a promise of results. Preparation, paperwork and road safety still matter more.</li>\n<li>Time zones matter: outside Vietnam, the chart must be built for the local time where you are.</li>\n</ol>\n<p>You can <a href=\"/en/qi-men\">see today's Qi Men chart by the hour</a> and choose the task you plan to find matching hours and directions, or combine it with <a href=\"/en/auspicious-dates\">auspicious dates</a> when you need both the day and the hour.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "How is Qi Men Dun Jia different from Zi Wei Dou Shu?",
+      "tra_loi": "Zi Wei Dou Shu reads one person's birth date and hour. Qi Men reads the moment: in the same time window, everyone sees the same chart."
+    },
+    {
+      "cau_hoi": "Which are the three good gates in Qi Men?",
+      "tra_loi": "The Open, Rest and Life gates. Block and Scenery are neutral; Harm, Fear and Death call for slowing down."
+    },
+    {
+      "cau_hoi": "How many hours a day have a favorable direction?",
+      "tra_loi": "It depends on the day. Across 2027, about 55.4% of time windows have at least one favorable direction."
+    },
+    {
+      "cau_hoi": "Can I use Qi Men outside Vietnam?",
+      "tra_loi": "Yes, but the chart must be built for the local time where you are, not Vietnam time."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Wikipedia - Qimen Dunjia",
+      "url": "https://en.wikipedia.org/wiki/Qimen_Dunjia"
+    },
+    {
+      "ten": "Wikipedia - Lo Shu Square",
+      "url": "https://en.wikipedia.org/wiki/Lo_Shu_Square"
+    }
+  ],
+  "bieu_do": {
+    "vi_tri": "What is Qi Men Dun Jia like over a full year",
+    "tieu_de": "2027: favorable windows and steady-pace patterns",
+    "phu": "4,745 time windows in Vietnam time · times each pattern appears",
+    "cot": [
+      {
+        "nhan": "Favorable direction",
+        "gia_tri": 2631,
+        "nhan_so": "2,631"
+      },
+      {
+        "nhan": "Frozen chart",
+        "gia_tri": 1127,
+        "nhan_so": "1,127"
+      },
+      {
+        "nhan": "Reversed chart",
+        "gia_tri": 519,
+        "nhan_so": "519"
+      },
+      {
+        "nhan": "Hour clashes with day",
+        "gia_tri": 474,
+        "nhan_so": "474"
+      }
+    ],
+    "nhan_manh": [
+      0
+    ],
+    "alt": "Bar chart of Qi Men time windows in 2027: 2,631 windows have a favorable direction; steady-pace patterns appear 1,127, 519 and 474 times",
+    "chu_thich": "Data: Hieuban built Qi Men charts for 4,745 time windows of 2027 in Vietnam time; one window can show more than one pattern."
+  }
+}

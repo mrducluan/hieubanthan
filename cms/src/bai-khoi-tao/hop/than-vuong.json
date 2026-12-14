@@ -1,0 +1,99 @@
+{
+  "chu_de": "than-vuong",
+  "mau": "1940–2010",
+  "tong": 311196,
+  "phuong_phap": "Mỗi thiên can 1 điểm; mỗi địa chi chia theo tàng can (1 / 0,7+0,3 / 0,6+0,3+0,1); chi tháng (nguyệt lệnh) nhân 2. Tỉ lệ = (điểm hành nhật chủ + hành sinh nhật chủ) / tổng; ≥ 0,55 vượng, ≤ 0,45 nhược, giữa là trung hoà.",
+  "nguong": {
+    "vuong_tu": 0.55,
+    "nhuoc_duoi": 0.45,
+    "he_so_nguyet_lenh": 2.0
+  },
+  "ket_luan": [
+    {
+      "ten": "vượng",
+      "ten_en": "strong",
+      "so": 88980,
+      "ti_le_pt": 28.6,
+      "dac_lenh": 64997,
+      "dac_lenh_pt": 73.0
+    },
+    {
+      "ten": "trung hoà",
+      "ten_en": "balanced",
+      "so": 76264,
+      "ti_le_pt": 24.5,
+      "dac_lenh": 34578,
+      "dac_lenh_pt": 45.3
+    },
+    {
+      "ten": "nhược",
+      "ten_en": "weak",
+      "so": 145952,
+      "ti_le_pt": 46.9,
+      "dac_lenh": 24919,
+      "dac_lenh_pt": 17.1
+    }
+  ],
+  "phan_bo_ti_le": [
+    {
+      "tu": 0.0,
+      "den": 0.1,
+      "so": 0,
+      "ti_le_pt": 0.0
+    },
+    {
+      "tu": 0.1,
+      "den": 0.2,
+      "so": 7183,
+      "ti_le_pt": 2.3
+    },
+    {
+      "tu": 0.2,
+      "den": 0.3,
+      "so": 30393,
+      "ti_le_pt": 9.8
+    },
+    {
+      "tu": 0.3,
+      "den": 0.4,
+      "so": 62240,
+      "ti_le_pt": 20.0
+    },
+    {
+      "tu": 0.4,
+      "den": 0.5,
+      "so": 81959,
+      "ti_le_pt": 26.3
+    },
+    {
+      "tu": 0.5,
+      "den": 0.6,
+      "so": 69118,
+      "ti_le_pt": 22.2
+    },
+    {
+      "tu": 0.6,
+      "den": 0.7,
+      "so": 40622,
+      "ti_le_pt": 13.1
+    },
+    {
+      "tu": 0.7,
+      "den": 0.8,
+      "so": 15871,
+      "ti_le_pt": 5.1
+    },
+    {
+      "tu": 0.8,
+      "den": 0.9,
+      "so": 3474,
+      "ti_le_pt": 1.1
+    },
+    {
+      "tu": 0.9,
+      "den": 1.0,
+      "so": 336,
+      "ti_le_pt": 0.1
+    }
+  ]
+}

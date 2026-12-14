@@ -1,0 +1,75 @@
+{
+  "chu_de": "vo-chinh-dieu",
+  "phuong_phap": "Số thời điểm sinh (ngày × canh giờ) theo tổ hợp chính tinh cung Mệnh — mẫu cố định, không phải thống kê dân số. Sinh bằng scripts/sinh_tuvi_sao_menh.py; đừng sửa tay.",
+  "mau": "1940–2010",
+  "tong": 311196,
+  "vo_chinh_dieu": 51178,
+  "ti_le_vcd_pt": 16.4,
+  "mot_chinh_tinh": 156945,
+  "hai_chinh_tinh": 103073,
+  "ti_le_mot_pt": 50.4,
+  "ti_le_hai_pt": 33.1,
+  "so_cach_muon": 12,
+  "muon": [
+    {
+      "sao": "Thái Dương + Thái Âm",
+      "so": 4485,
+      "ti_le_pt": 1.44
+    },
+    {
+      "sao": "Thiên Cơ + Cự Môn",
+      "so": 4468,
+      "ti_le_pt": 1.44
+    },
+    {
+      "sao": "Thiên Cơ + Thái Âm",
+      "so": 4400,
+      "ti_le_pt": 1.41
+    },
+    {
+      "sao": "Tử Vi + Tham Lang",
+      "so": 4400,
+      "ti_le_pt": 1.41
+    },
+    {
+      "sao": "Liêm Trinh + Tham Lang",
+      "so": 4309,
+      "ti_le_pt": 1.38
+    },
+    {
+      "sao": "Thiên Đồng + Thiên Lương",
+      "so": 4300,
+      "ti_le_pt": 1.38
+    },
+    {
+      "sao": "Thiên Đồng + Thái Âm",
+      "so": 4229,
+      "ti_le_pt": 1.36
+    },
+    {
+      "sao": "Vũ Khúc + Tham Lang",
+      "so": 4229,
+      "ti_le_pt": 1.36
+    },
+    {
+      "sao": "Thiên Cơ + Thiên Lương",
+      "so": 4227,
+      "ti_le_pt": 1.36
+    },
+    {
+      "sao": "Thái Dương + Cự Môn",
+      "so": 4218,
+      "ti_le_pt": 1.36
+    },
+    {
+      "sao": "Thiên Đồng + Cự Môn",
+      "so": 3970,
+      "ti_le_pt": 1.28
+    },
+    {
+      "sao": "Thái Dương + Thiên Lương",
+      "so": 3943,
+      "ti_le_pt": 1.27
+    }
+  ]
+}
