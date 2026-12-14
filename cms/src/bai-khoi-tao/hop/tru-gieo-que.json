@@ -1,0 +1,78 @@
+{
+  "chu_de": "tru-gieo-que",
+  "gia_tri": [
+    9,
+    7,
+    7,
+    8,
+    7,
+    8
+  ],
+  "hao_dong": [
+    1
+  ],
+  "ban": {
+    "so": 5,
+    "ten": "Nhu"
+  },
+  "bien": {
+    "so": 48,
+    "ten": "Tỉnh"
+  },
+  "quy_tac": "1 hào động — đọc HÀO TỪ hào 1 của quẻ bản.",
+  "loi_hao": {
+    "han": "初九需于郊利用恆无咎",
+    "am": "Sơ Cửu: Nhu vu giao, lợi dụng hằng, vô cữu.",
+    "dich": "Hào Chín Đầu: Đợi ở đồng, lợi về dùng lẽ hằng. Không có lỗi."
+  },
+  "loi_que_bien": {
+    "han": "井改邑不改井无喪无得往来井井 汔至亦未繘井羸其瓶凶",
+    "am": "Tỉnh, cải ấp bất cải tỉnh, vô đắc vô táng, vãng lai tỉnh tỉnh. Hất chí, diệc vị quất tỉnh, luy kỳ bình hung.",
+    "dich": "Quẻ Tỉnh, đổi làng chẳng đổi giếng, không mất không được, đi lại giếng giếng. Hầu đến, cũng chưa dong trạc đến giếng, hỏng thửa lọ, hung."
+  },
+  "dich_gia": "Ngô Tất Tố",
+  "xac_suat": {
+    "6": "1/8",
+    "7": "3/8",
+    "8": "3/8",
+    "9": "1/8"
+  },
+  "so_hao_dong": [
+    {
+      "hao_dong": 0,
+      "so_cach": 729,
+      "ti_le_pt": 17.8
+    },
+    {
+      "hao_dong": 1,
+      "so_cach": 1458,
+      "ti_le_pt": 35.6
+    },
+    {
+      "hao_dong": 2,
+      "so_cach": 1215,
+      "ti_le_pt": 29.66
+    },
+    {
+      "hao_dong": 3,
+      "so_cach": 540,
+      "ti_le_pt": 13.18
+    },
+    {
+      "hao_dong": 4,
+      "so_cach": 135,
+      "ti_le_pt": 3.3
+    },
+    {
+      "hao_dong": 5,
+      "so_cach": 18,
+      "ti_le_pt": 0.44
+    },
+    {
+      "hao_dong": 6,
+      "so_cach": 1,
+      "ti_le_pt": 0.02
+    }
+  ],
+  "tong_cach": 4096
+}

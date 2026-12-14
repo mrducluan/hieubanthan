@@ -1,0 +1,791 @@
+{
+  "chu_de": "tru-tu-vi",
+  "nguoi": {
+    "birth_date": "1992-09-14",
+    "birth_time": "08:00",
+    "gender": "nu",
+    "noi_sinh": "ha-noi",
+    "ghi_chu": "người đặt ra để minh hoạ"
+  },
+  "ngay_xem": "2026-12-14",
+  "am_lich": {
+    "ngay": 18,
+    "thang": 8,
+    "nam": 1992,
+    "nhuan": 0
+  },
+  "tu_tru": "Nhâm Thân - Kỷ Dậu - Quý Tỵ - Bính Thìn",
+  "cuc": "Hỏa Lục Cục",
+  "menh_chu": "Vũ Khúc",
+  "than_chu": "Thiên Lương",
+  "menh_nap_am": "Kiếm Phong Kim",
+  "am_duong": "Dương Nữ",
+  "tuan_triet": {
+    "tuan": [
+      "Tuất",
+      "Hợi"
+    ],
+    "triet": [
+      "Dần",
+      "Mão"
+    ]
+  },
+  "cung": [
+    {
+      "cung": "Tử Nữ",
+      "chi": "Dần",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Tham Lang",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Thiên Mã",
+          "do_sang": "Đắc",
+          "hoa": null
+        },
+        {
+          "ten": "Linh Tinh",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 36,
+        "den_tuoi": 45,
+        "tu_nam": 2027,
+        "den_nam": 2036
+      }
+    },
+    {
+      "cung": "Phu Thê",
+      "chi": "Mão",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Thiên Cơ",
+          "do_sang": "Miếu",
+          "hoa": null
+        },
+        {
+          "ten": "Cự Môn",
+          "do_sang": "Miếu",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Hữu Bật",
+          "do_sang": null,
+          "hoa": null
+        },
+        {
+          "ten": "Thiên Khôi",
+          "do_sang": null,
+          "hoa": null
+        },
+        {
+          "ten": "Địa Kiếp",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 26,
+        "den_tuoi": 35,
+        "tu_nam": 2017,
+        "den_nam": 2026
+      }
+    },
+    {
+      "cung": "Huynh Đệ",
+      "chi": "Thìn",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Tử Vi",
+          "do_sang": "Vượng",
+          "hoa": "Quyền"
+        },
+        {
+          "ten": "Thiên Tướng",
+          "do_sang": "Vượng",
+          "hoa": null
+        }
+      ],
+      "phu": [],
+      "dai_han": {
+        "tu_tuoi": 16,
+        "den_tuoi": 25,
+        "tu_nam": 2007,
+        "den_nam": 2016
+      }
+    },
+    {
+      "cung": "Mệnh",
+      "chi": "Tỵ",
+      "menh": true,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Thiên Lương",
+          "do_sang": "Hãm",
+          "hoa": "Lộc"
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Thiên Việt",
+          "do_sang": null,
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 6,
+        "den_tuoi": 15,
+        "tu_nam": 1997,
+        "den_nam": 2006
+      }
+    },
+    {
+      "cung": "Phụ Mẫu",
+      "chi": "Ngọ",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Thất Sát",
+          "do_sang": "Miếu",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Văn Xương",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 116,
+        "den_tuoi": 125,
+        "tu_nam": 2107,
+        "den_nam": 2116
+      }
+    },
+    {
+      "cung": "Phúc Đức",
+      "chi": "Mùi",
+      "menh": false,
+      "than": false,
+      "chinh": [],
+      "phu": [
+        {
+          "ten": "Địa Không",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 106,
+        "den_tuoi": 115,
+        "tu_nam": 2097,
+        "den_nam": 2106
+      }
+    },
+    {
+      "cung": "Điền Trạch",
+      "chi": "Thân",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Liêm Trinh",
+          "do_sang": "Vượng",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Văn Khúc",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 96,
+        "den_tuoi": 105,
+        "tu_nam": 2087,
+        "den_nam": 2096
+      }
+    },
+    {
+      "cung": "Quan Lộc",
+      "chi": "Dậu",
+      "menh": false,
+      "than": false,
+      "chinh": [],
+      "phu": [],
+      "dai_han": {
+        "tu_tuoi": 86,
+        "den_tuoi": 95,
+        "tu_nam": 2077,
+        "den_nam": 2086
+      }
+    },
+    {
+      "cung": "Nô Bộc",
+      "chi": "Tuất",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Phá Quân",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Đà La",
+          "do_sang": "Đắc",
+          "hoa": null
+        },
+        {
+          "ten": "Hỏa Tinh",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 76,
+        "den_tuoi": 85,
+        "tu_nam": 2067,
+        "den_nam": 2076
+      }
+    },
+    {
+      "cung": "Thiên Di",
+      "chi": "Hợi",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Thiên Đồng",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Tả Phù",
+          "do_sang": null,
+          "hoa": "Khoa"
+        },
+        {
+          "ten": "Lộc Tồn",
+          "do_sang": null,
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 66,
+        "den_tuoi": 75,
+        "tu_nam": 2057,
+        "den_nam": 2066
+      }
+    },
+    {
+      "cung": "Tật Ách",
+      "chi": "Tý",
+      "menh": false,
+      "than": false,
+      "chinh": [
+        {
+          "ten": "Vũ Khúc",
+          "do_sang": "Vượng",
+          "hoa": "Kỵ"
+        },
+        {
+          "ten": "Thiên Phủ",
+          "do_sang": "Miếu",
+          "hoa": null
+        }
+      ],
+      "phu": [
+        {
+          "ten": "Kình Dương",
+          "do_sang": "Hãm",
+          "hoa": null
+        }
+      ],
+      "dai_han": {
+        "tu_tuoi": 56,
+        "den_tuoi": 65,
+        "tu_nam": 2047,
+        "den_nam": 2056
+      }
+    },
+    {
+      "cung": "Tài Bạch",
+      "chi": "Sửu",
+      "menh": false,
+      "than": true,
+      "chinh": [
+        {
+          "ten": "Thái Dương",
+          "do_sang": "Đắc",
+          "hoa": null
+        },
+        {
+          "ten": "Thái Âm",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "phu": [],
+      "dai_han": {
+        "tu_tuoi": 46,
+        "den_tuoi": 55,
+        "tu_nam": 2037,
+        "den_nam": 2046
+      }
+    }
+  ],
+  "cach_cuc": [
+    {
+      "ten": "Song Lộc",
+      "nhom": "cát"
+    },
+    {
+      "ten": "Ba sao Cơ Nguyệt Đồng Lương",
+      "nhom": "trung"
+    }
+  ],
+  "sach_xua": [
+    {
+      "ve": "Cung Thiên Di của bạn có sao Tả Phù",
+      "sach": "Tử Vi Đẩu Số Toàn Thư",
+      "han": "左辅动中贵人扶持发福，加羊陀火铃下人不足多招是非。",
+      "y": "Càng đi, càng làm thì càng có người giúp. Đi cùng sao khó thì dễ bị người dưới làm phiền, sinh lời ra tiếng vào — nên nói rõ việc ngay từ đầu."
+    },
+    {
+      "ve": "Cung Điền Trạch của bạn có sao Văn Khúc",
+      "sach": "Tử Vi Đẩu Số Toàn Thư",
+      "han": "文曲旺地有分，守祖业，加吉星自置，同羊陀火铃空劫凑有进有退。",
+      "y": "Sao sáng thì giữ được nhà cửa có sẵn; có sao tốt thì tự mua thêm. Đi cùng sao khó thì lúc thêm lúc bớt."
+    },
+    {
+      "ve": "Cung Nô Bộc của bạn có sao Đà La",
+      "sach": "Tử Vi Đẩu Số Toàn Thư",
+      "han": "陀罗奴仆欠力怨主，入庙加吉星有分。",
+      "y": "Người giúp thường thiếu sức và hay phàn nàn; sao sáng có sao tốt thì vẫn có người hợp."
+    }
+  ],
+  "mot_ngay_12_gio": [
+    {
+      "gio": "00:30",
+      "ten": "Giờ tý sớm",
+      "khoang": "00:00~01:00",
+      "cuc": "Thổ Ngũ Cục",
+      "menh_chi": "Dậu",
+      "menh_chinh": [
+        {
+          "ten": "Thiên Phủ",
+          "do_sang": "Bình",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Dậu"
+    },
+    {
+      "gio": "02:30",
+      "ten": "Giờ sửu",
+      "khoang": "01:00~03:00",
+      "cuc": "Thổ Ngũ Cục",
+      "menh_chi": "Thân",
+      "menh_chinh": [],
+      "than_chi": "Tuất"
+    },
+    {
+      "gio": "04:30",
+      "ten": "Giờ dần",
+      "khoang": "03:00~05:00",
+      "cuc": "Thủy Nhị Cục",
+      "menh_chi": "Mùi",
+      "menh_chinh": [
+        {
+          "ten": "Thái Dương",
+          "do_sang": "Đắc",
+          "hoa": null
+        },
+        {
+          "ten": "Thái Âm",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Hợi"
+    },
+    {
+      "gio": "06:30",
+      "ten": "Giờ mão",
+      "khoang": "05:00~07:00",
+      "cuc": "Thủy Nhị Cục",
+      "menh_chi": "Ngọ",
+      "menh_chinh": [
+        {
+          "ten": "Vũ Khúc",
+          "do_sang": "Vượng",
+          "hoa": "Kỵ"
+        },
+        {
+          "ten": "Thiên Phủ",
+          "do_sang": "Miếu",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Tý"
+    },
+    {
+      "gio": "08:30",
+      "ten": "Giờ thìn",
+      "khoang": "07:00~09:00",
+      "cuc": "Hỏa Lục Cục",
+      "menh_chi": "Tỵ",
+      "menh_chinh": [
+        {
+          "ten": "Thiên Lương",
+          "do_sang": "Hãm",
+          "hoa": "Lộc"
+        }
+      ],
+      "than_chi": "Sửu"
+    },
+    {
+      "gio": "10:30",
+      "ten": "Giờ tỵ",
+      "khoang": "09:00~11:00",
+      "cuc": "Hỏa Lục Cục",
+      "menh_chi": "Thìn",
+      "menh_chinh": [
+        {
+          "ten": "Tử Vi",
+          "do_sang": "Vượng",
+          "hoa": "Quyền"
+        },
+        {
+          "ten": "Thiên Tướng",
+          "do_sang": "Vượng",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Dần"
+    },
+    {
+      "gio": "12:30",
+      "ten": "Giờ ngọ",
+      "khoang": "11:00~13:00",
+      "cuc": "Kim Tứ Cục",
+      "menh_chi": "Mão",
+      "menh_chinh": [
+        {
+          "ten": "Thiên Đồng",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Mão"
+    },
+    {
+      "gio": "14:30",
+      "ten": "Giờ mùi",
+      "khoang": "13:00~15:00",
+      "cuc": "Kim Tứ Cục",
+      "menh_chi": "Dần",
+      "menh_chinh": [
+        {
+          "ten": "Thất Sát",
+          "do_sang": "Miếu",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Thìn"
+    },
+    {
+      "gio": "16:30",
+      "ten": "Giờ thân",
+      "khoang": "15:00~17:00",
+      "cuc": "Mộc Tam Cục",
+      "menh_chi": "Sửu",
+      "menh_chinh": [
+        {
+          "ten": "Thiên Tướng",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Tỵ"
+    },
+    {
+      "gio": "18:30",
+      "ten": "Giờ dậu",
+      "khoang": "17:00~19:00",
+      "cuc": "Mộc Tam Cục",
+      "menh_chi": "Tý",
+      "menh_chinh": [
+        {
+          "ten": "Cự Môn",
+          "do_sang": "Vượng",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Ngọ"
+    },
+    {
+      "gio": "20:30",
+      "ten": "Giờ tuất",
+      "khoang": "19:00~21:00",
+      "cuc": "Kim Tứ Cục",
+      "menh_chi": "Hợi",
+      "menh_chinh": [
+        {
+          "ten": "Cự Môn",
+          "do_sang": "Đắc",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Mùi"
+    },
+    {
+      "gio": "22:30",
+      "ten": "Giờ hợi",
+      "khoang": "21:00~23:00",
+      "cuc": "Kim Tứ Cục",
+      "menh_chi": "Tuất",
+      "menh_chinh": [
+        {
+          "ten": "Tham Lang",
+          "do_sang": "Vượng",
+          "hoa": null
+        }
+      ],
+      "than_chi": "Thân"
+    }
+  ],
+  "so_cung_menh_khac": 12,
+  "giai_doan": [
+    {
+      "tu_tuoi": 6,
+      "den_tuoi": 15,
+      "tu_nam": 1997,
+      "den_nam": 2006,
+      "cung": "Mệnh",
+      "muc": "thuan",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 16,
+      "den_tuoi": 25,
+      "tu_nam": 2007,
+      "den_nam": 2016,
+      "cung": "Huynh Đệ",
+      "muc": "thuan",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 26,
+      "den_tuoi": 35,
+      "tu_nam": 2017,
+      "den_nam": 2026,
+      "cung": "Phu Thê",
+      "muc": "thuan",
+      "dang_di": true
+    },
+    {
+      "tu_tuoi": 36,
+      "den_tuoi": 45,
+      "tu_nam": 2027,
+      "den_nam": 2036,
+      "cung": "Tử Nữ",
+      "muc": "can_bang",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 46,
+      "den_tuoi": 55,
+      "tu_nam": 2037,
+      "den_nam": 2046,
+      "cung": "Tài Bạch",
+      "muc": "can_bang",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 56,
+      "den_tuoi": 65,
+      "tu_nam": 2047,
+      "den_nam": 2056,
+      "cung": "Tật Ách",
+      "muc": "thuan",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 66,
+      "den_tuoi": 75,
+      "tu_nam": 2057,
+      "den_nam": 2066,
+      "cung": "Thiên Di",
+      "muc": "thuan",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 76,
+      "den_tuoi": 85,
+      "tu_nam": 2067,
+      "den_nam": 2076,
+      "cung": "Nô Bộc",
+      "muc": "can_bang",
+      "dang_di": false
+    },
+    {
+      "tu_tuoi": 86,
+      "den_tuoi": 95,
+      "tu_nam": 2077,
+      "den_nam": 2086,
+      "cung": "Quan Lộc",
+      "muc": "thuan",
+      "dang_di": false
+    }
+  ],
+  "muoi_nam": [
+    {
+      "nam": 2026,
+      "tuoi_mu": 35,
+      "muc": "Cân bằng",
+      "sao_han": {
+        "sao": "Thái Bạch",
+        "han": "Thiên La"
+      },
+      "mang": null,
+      "can_cu": "Năm 2026 Bính Ngọ (âm lịch), tuổi mụ 35: Hoá Kỵ năm (Liêm Trinh) nhập cung Điền Trạch −2; Hoá Lộc năm gặp Lộc gốc / Lộc Tồn ở cung Thiên Di (song Lộc) +1; Đại hạn cung Phu Thê (Thuận lợi) +1 → Cân bằng"
+    },
+    {
+      "nam": 2027,
+      "tuoi_mu": 36,
+      "muc": "Cân bằng",
+      "sao_han": {
+        "sao": "Thuỷ Diệu",
+        "han": "Toán Tận"
+      },
+      "mang": null,
+      "can_cu": "Năm 2027 Đinh Mùi (âm lịch), tuổi mụ 36: Hoá Kỵ năm (Cự Môn) nhập cung Phu Thê −2; Hoá Lộc năm (Thái Âm) nhập cung Tài Bạch +2; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cân bằng"
+    },
+    {
+      "nam": 2028,
+      "tuoi_mu": 37,
+      "muc": "Cần lưu ý",
+      "sao_han": {
+        "sao": "Kế Đô",
+        "han": "Thiên Tinh"
+      },
+      "mang": "tình cảm, vợ chồng",
+      "can_cu": "Năm 2028 Mậu Thân (âm lịch), tuổi mụ 37: Hoá Kỵ năm (Thiên Cơ) nhập cung Phu Thê −2; Hoá Lộc năm rơi đúng cung đang đi (Tử Nữ) +1; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cần lưu ý"
+    },
+    {
+      "nam": 2029,
+      "tuoi_mu": 38,
+      "muc": "Cần lưu ý",
+      "sao_han": {
+        "sao": "Vân Hán",
+        "han": "Ngũ Mộ"
+      },
+      "mang": "nhà cửa, chỗ ở",
+      "can_cu": "Năm 2029 Kỷ Dậu (âm lịch), tuổi mụ 38: Hoá Kỵ năm (Văn Khúc) nhập cung Điền Trạch −2; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cần lưu ý"
+    },
+    {
+      "nam": 2030,
+      "tuoi_mu": 39,
+      "muc": "Cân bằng",
+      "sao_han": {
+        "sao": "Mộc Đức",
+        "han": "Tam Kheo"
+      },
+      "mang": null,
+      "can_cu": "Năm 2030 Canh Tuất (âm lịch), tuổi mụ 39: Hoá Kỵ năm (Thiên Đồng) ở cung Thiên Di, chiếu sang Mệnh −1; Hoá Lộc năm (Thái Dương) nhập cung Tài Bạch +2; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cân bằng"
+    },
+    {
+      "nam": 2031,
+      "tuoi_mu": 40,
+      "muc": "Thuận lợi",
+      "sao_han": {
+        "sao": "Thái Âm",
+        "han": "Tam Kheo"
+      },
+      "mang": "tình cảm",
+      "can_cu": "Năm 2031 Tân Hợi (âm lịch), tuổi mụ 40: Hoá Kỵ năm (Văn Xương) ở cung Phụ Mẫu (ngoài năm cung chính) 0; Hoá Lộc năm (Cự Môn) nhập cung Phu Thê +2; Đại hạn cung Tử Nữ (Cân bằng) 0 → Thuận lợi"
+    },
+    {
+      "nam": 2032,
+      "tuoi_mu": 41,
+      "muc": "Thuận lợi",
+      "sao_han": {
+        "sao": "Thổ Tú",
+        "han": "Huỳnh Tuyền"
+      },
+      "mang": "việc của chính bạn",
+      "can_cu": "Năm 2032 Nhâm Tý (âm lịch), tuổi mụ 41: Hoá Kỵ năm (Vũ Khúc) ở cung Tật Ách (ngoài năm cung chính) 0; Hoá Lộc năm (Thiên Lương) nhập cung Mệnh +2; Hoá Lộc năm gặp Lộc gốc / Lộc Tồn ở cung Mệnh (song Lộc) +1; Hoá Kỵ năm rơi đúng cung đang đi (Tật Ách) −1; Đại hạn cung Tử Nữ (Cân bằng) 0 → Thuận lợi"
+    },
+    {
+      "nam": 2033,
+      "tuoi_mu": 42,
+      "muc": "Cần lưu ý",
+      "sao_han": {
+        "sao": "La Hầu",
+        "han": "Diêm Vương"
+      },
+      "mang": "nhà cửa",
+      "can_cu": "Năm 2033 Quý Sửu (âm lịch), tuổi mụ 42: Hoá Kỵ năm (Tham Lang) ở cung Tử Nữ, chiếu sang Điền Trạch −1; Hoá Kỵ năm rơi đúng cung đang đi (Tử Nữ) −1; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cần lưu ý"
+    },
+    {
+      "nam": 2034,
+      "tuoi_mu": 43,
+      "muc": "Cân bằng",
+      "sao_han": {
+        "sao": "Thái Dương",
+        "han": "Địa Võng"
+      },
+      "mang": null,
+      "can_cu": "Năm 2034 Giáp Dần (âm lịch), tuổi mụ 43: Hoá Kỵ năm (Thái Dương) nhập cung Tài Bạch −2; Hoá Lộc năm (Liêm Trinh) nhập cung Điền Trạch +2; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cân bằng"
+    },
+    {
+      "nam": 2035,
+      "tuoi_mu": 44,
+      "muc": "Cân bằng",
+      "sao_han": {
+        "sao": "Thái Bạch",
+        "han": "Thiên La"
+      },
+      "mang": null,
+      "can_cu": "Năm 2035 Ất Mão (âm lịch), tuổi mụ 44: Hoá Kỵ năm (Thái Âm) nhập cung Tài Bạch −2; Hoá Lộc năm (Thiên Cơ) nhập cung Phu Thê +2; Hoá Lộc năm rơi đúng cung đang đi (Phu Thê) +1; Đại hạn cung Tử Nữ (Cân bằng) 0 → Cân bằng"
+    }
+  ],
+  "muc_chuong": {
+    "cuoc_doi": "Thuận lợi",
+    "su_nghiep": "Thuận lợi",
+    "tien_bac": "Thuận lợi",
+    "tinh_cam": "Thuận lợi",
+    "gia_dinh": "Cân bằng",
+    "suc_khoe": "Thuận lợi",
+    "quan_he": "Thuận lợi",
+    "nha_cua": "Thuận lợi",
+    "duong_bay": "Cân bằng",
+    "nam_nay": "Thuận lợi"
+  }
+}

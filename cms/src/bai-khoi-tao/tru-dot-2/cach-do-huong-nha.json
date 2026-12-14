@@ -1,0 +1,87 @@
+{
+  "slug": "cach-do-huong-nha",
+  "hop": "tru-phong-thuy",
+  "mang": "phong_thuy",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Cách đo hướng nhà bằng la bàn và điện thoại trong 4 bước",
+  "tu_khoa_chinh": "cách đo hướng nhà",
+  "tu_khoa_phu": [
+    "đo hướng nhà bằng điện thoại",
+    "la bàn đo hướng nhà",
+    "hướng nhà theo độ",
+    "luopan"
+  ],
+  "the": [
+    "Phong thuỷ",
+    "Hướng nhà",
+    "La bàn",
+    "Độ lệch từ"
+  ],
+  "mo_ta_ngan": "Cách đo hướng nhà: đứng cách cửa chính 1 đến 1,5 m, lưng quay vào nhà, giữ la bàn nằm ngang, đo ba lần ở ba điểm, lấy trung bình rồi tra bảng 8 hướng. Bài có bảng độ lệch từ theo từng thành phố và cách xử lý số đo sát ranh giới.",
+  "tra_loi_nhanh": "Cách đo hướng nhà chính xác là đứng cách cửa chính hoặc mặt tiền 1 đến 1,5 m, lưng quay vào nhà, mặt nhìn ra ngoài, giữ la bàn hoặc điện thoại nằm ngang và đọc số độ. Đo ba lần ở ba điểm gần nhau, lấy trung bình, rồi tra bảng: mỗi hướng rộng 45 độ, mỗi sơn rộng 15 độ. Số đo cách ranh giới dưới 5 độ thì đo lại bằng dụng cụ tốt hơn.",
+  "meta": {
+    "title": "Cách đo hướng nhà bằng la bàn và điện thoại trong 4 bước",
+    "description": "Cách đo hướng nhà bằng la bàn hoặc điện thoại: 4 bước, bảng 8 hướng theo độ, độ lệch từ ở Hà Nội và TP HCM, cách lấy trung bình và xử lý số đo sát ranh giới."
+  },
+  "html": "<p><strong>Cách đo hướng nhà</strong> đúng là đứng cách cửa chính hoặc mặt tiền 1 đến 1,5 m, lưng quay vào nhà, mặt nhìn ra ngoài, giữ la bàn nằm ngang ở tầm hông rồi đọc số độ tại vạch chỉ hướng. Đo ba lần ở ba điểm gần nhau, lấy trung bình, rồi tra bảng 8 hướng. Dùng la bàn thật hay la bàn trong điện thoại thì quy trình như nhau, chỉ khác cách cầm và mức sai số.</p>\n<p>Nghe đơn giản, nhưng đây là chỗ người ta hay sai nhất khi xem phong thuỷ. Cổng sắt, cột thép trong tường, chiếc xe máy dựng gần cửa, ngay cả chiếc điện thoại trong túi áo đều có thể kéo kim lệch hơn 15 độ. Số đo mà nằm gần ranh giới thì vài độ là đủ xếp nhà sang hướng bên cạnh, và mọi phép xem phía sau đi theo con số sai đó.</p>\n<h2>Hướng nhà là gì và vì sao phải đo cho chuẩn</h2>\n<h3>Hướng nhà là hướng nào</h3>\n<p>Hướng nhà là hướng mặt tiền hoặc cửa chính nhìn ra, tính từ trong nhìn ra ngoài. Đứng giữa cửa chính, lưng quay vào trong, mặt nhìn ra đường: hướng bạn đang nhìn là hướng nhà, phía sau lưng là hướng toạ. Nhà hướng Nam thì toạ Bắc, nhà hướng Đông thì toạ Tây. Đứng trong cửa hay đứng ngoài sân với lưng quay vào nhà đều cho cùng số đo; chỉ cần nhớ một quy tắc: mặt luôn nhìn ra ngoài.</p>\n<h3>Vì sao sai vài độ cũng đáng kể</h3>\n<p>Bát trạch chia vòng 360 độ thành 8 hướng, mỗi hướng rộng 45 độ. Huyền Không chia mịn hơn thành 24 sơn, mỗi sơn 15 độ, mỗi hướng gồm 3 sơn. Hướng Nam chẳng hạn gồm Bính (157,5 đến 172,5 độ), Ngọ (172,5 đến 187,5 độ) và Đinh (187,5 đến 202,5 độ).</p>\n<p>Với 8 hướng, biên khá rộng, nhưng sai 10 độ vẫn đủ vượt ranh giới khi số đo sát mép. Với 24 sơn, sai 10 độ gần như chắc chắn nhảy sang sơn khác. Nên nếu chỉ cần biết 8 hướng, la bàn điện thoại thường đủ; nếu xem Huyền Không, dùng la bàn thật hoặc la kinh.</p>\n<h3>Chọn la bàn hay điện thoại</h3>\n<table>\n<thead><tr><th>Dụng cụ</th><th>Hợp khi</th><th>Điểm yếu</th></tr></thead>\n<tbody>\n<tr><td>La bàn cầm tay gắn thước có mũi tên</td><td>Đo 8 hướng, đo nhiều lần cho chắc</td><td>Phải mua, kim lắc nếu cầm nghiêng</td></tr>\n<tr><td>La kinh phong thuỷ</td><td>Xem 24 sơn, theo Huyền Không</td><td>Nhiều vòng chữ, khó đọc nếu chưa quen</td></tr>\n<tr><td>La bàn trên điện thoại</td><td>Có sẵn, đọc số độ trực tiếp</td><td>Dễ nhiễu, cần đo nhiều lần</td></tr>\n<tr><td>Ảnh vệ tinh</td><td>Kiểm tra chéo, không bị nhiễu từ</td><td>Chỉ dùng được khi thấy rõ mái nhà và mặt đường</td></tr>\n</tbody>\n</table>\n<p>Có cả la bàn thật lẫn điện thoại thì đo lần đầu bằng cả hai: hai số khớp nhau là dấu hiệu tốt nhất rằng chỗ đứng sạch nhiễu.</p>\n<h2>Bước 1. Dọn nhiễu từ và chọn mặt cần đo</h2>\n<h3>Dọn nhiễu từ quanh người và quanh điểm đo</h3>\n<p>{{anh:1}}</p>\n<p>Kim la bàn phản ứng với mọi vật chứa sắt hoặc có dòng điện. Bước này quyết định độ đúng nhiều hơn mọi thao tác về sau. Trên người, cất điện thoại (khi dùng la bàn thật), đồng hồ, nhẫn, dây chuyền, thắt lưng khoá kim loại, chìa khoá. Quanh chỗ đứng, tránh cổng sắt, cửa cuốn, xe máy, ô tô, tủ điện, ống nước kim loại; nhà bê tông cốt thép có thép trong tường và cột, nên đứng cách tường ít nhất 1 m. Cách thử nhanh: đứng yên đọc số, rồi bước sang một bước. Kim nhảy rõ là chỗ đó đang nhiễu.</p>\n<h3>Xác định mặt nhà cần đo</h3>\n<ul>\n<li><strong>Nhà phố mặt tiền:</strong> đo mặt nhìn ra đường, tại giữa cửa chính.</li>\n<li><strong>Nhà trong hẻm:</strong> đo mặt nhìn ra hẻm, nơi cửa chính mở ra.</li>\n<li><strong>Nhà có nhiều cửa:</strong> chọn cửa cả nhà dùng thường xuyên nhất.</li>\n<li><strong>Mặt tiền và cửa chính không cùng hướng:</strong> đo cả hai, ghi lại, mỗi phép tính chỉ dùng một con số.</li>\n<li><strong>Chung cư:</strong> có hai cách đang được dùng, theo cửa ra vào căn hộ hoặc theo ban công, mặt kính lớn. Đo cả hai và dùng đúng cách mà công cụ hay người xem của bạn áp dụng.</li>\n</ul>\n<h2>Bước 2. Đo bằng la bàn cầm tay</h2>\n<h3>Đọc la bàn chỉ hướng nhà</h3>\n<p>Đầu kim màu, thường là đỏ, luôn chỉ Bắc. Vòng chia độ đánh số theo chiều kim đồng hồ: 0 là Bắc, 90 là Đông, 180 là Nam, 270 là Tây. Số đọc ở vạch cùng đường với mũi tên trên thước chính là hướng bạn đang nhìn. La bàn thường là đủ cho 8 hướng; <a href=\"/blog/la-ban-phong-thuy\">la kinh phong thuỷ</a> chỉ cần khi xem đến 24 sơn.</p>\n<h3>Cách đo hướng nhà bằng la bàn: bốn thao tác</h3>\n<p>{{anh:2}}</p>\n<ol>\n<li>Đứng cách cửa chính 1 đến 1,5 m, lưng quay vào nhà, mặt nhìn ra ngoài.</li>\n<li>Đặt la bàn giữa lòng bàn tay, ngang hông, nằm ngang tuyệt đối, mũi tên chỉ thẳng ra trước.</li>\n<li>Chờ kim đứng yên, xoay vòng chia độ cho vạch N nằm đúng dưới đầu kim màu.</li>\n<li>Đọc số tại vạch cùng đường với mũi tên, ghi lại ngay.</li>\n</ol>\n<h3>Đo ba lần ở ba điểm</h3>\n<p>Một lần đo chưa đủ tin. Đo ba lần, mỗi lần dịch sang trái hoặc phải chừng một sải tay nhưng giữ nguyên khoảng cách tới nhà. Ví dụ ba lần ra 193, 195 và 197 độ: chênh nhau 4 độ, chỗ đứng sạch nhiễu. Ba số chênh nhau quá 15 độ là đang bị nhiễu ở đâu đó; đổi chỗ và đo lại từ đầu.</p>\n<h2>Bước 3. Đo bằng la bàn trên điện thoại</h2>\n<h3>Mở và hiệu chỉnh la bàn điện thoại</h3>\n<p>Hầu hết điện thoại đã có cảm biến từ trường. Mở ứng dụng La bàn (Compass), làm theo yêu cầu hiệu chỉnh nếu có (thường là vẽ hình số 8 trong không khí vài lần), bật định vị. Tháo ốp lưng có nam châm, giá đỡ, ví gắn từ trước khi đo.</p>\n<h3>Cách đặt máy và đọc số</h3>\n<p>Đứng ở điểm đã chọn, lưng quay vào nhà, cầm máy nằm phẳng song song mặt đất trước ngực, cạnh trên điện thoại chỉ thẳng ra ngoài. Chờ hai ba giây cho số ổn định rồi ghi số độ, đừng chỉ ghi chữ hướng, vì cần con số để lấy trung bình và kiểm tra ranh giới. Lặp lại ba lần ở ba điểm.</p>\n<p>Trên trang <a href=\"/phong-thuy\">Phong thuỷ</a> của Hiểu Bản Thân, phần đo hướng dùng chính cảm biến điện thoại: bạn giữ yên máy vài giây, công cụ lấy nhiều mẫu, báo máy có đang rung không, và mời đo lần hai ở một chỗ khác. Hai lần lệch nhau quá 5 độ thì công cụ không cho chốt, vì đó là dấu hiệu nhiễu từ.</p>\n<h3>Kiểm tra chéo bằng Google Maps</h3>\n<p>{{anh:3}}</p>\n<p>Ảnh vệ tinh không bị nhiễu từ, nên là cách kiểm tra chéo tốt. Mở bản đồ ở chế độ vệ tinh, xoay cho hướng Bắc lên trên, phóng to vào nhà và nhìn mặt tiền. Trên máy tính, công cụ của Hiểu Bản Thân có cách “chọn trên ảnh vệ tinh”: bấm một điểm trên mái nhà và một điểm trên mặt đường trước cửa, máy tính ra số độ. Điện thoại báo Đông mà ảnh vệ tinh cho thấy mặt tiền quay xuống Nam thì bạn đã đo nhầm mặt hoặc chỗ đứng đang nhiễu.</p>\n<h2>Bước 4. Đổi số đo thành hướng và kiểm tra</h2>\n<h3>Tra bảng 8 hướng</h3>\n<table>\n<thead><tr><th>Hướng</th><th>Ký hiệu</th><th>Độ chính giữa</th><th>Khoảng độ</th></tr></thead>\n<tbody>\n<tr><td>Bắc</td><td>N</td><td>0</td><td>337,5 đến 22,5</td></tr>\n<tr><td>Đông Bắc</td><td>NE</td><td>45</td><td>22,5 đến 67,5</td></tr>\n<tr><td>Đông</td><td>E</td><td>90</td><td>67,5 đến 112,5</td></tr>\n<tr><td>Đông Nam</td><td>SE</td><td>135</td><td>112,5 đến 157,5</td></tr>\n<tr><td>Nam</td><td>S</td><td>180</td><td>157,5 đến 202,5</td></tr>\n<tr><td>Tây Nam</td><td>SW</td><td>225</td><td>202,5 đến 247,5</td></tr>\n<tr><td>Tây</td><td>W</td><td>270</td><td>247,5 đến 292,5</td></tr>\n<tr><td>Tây Bắc</td><td>NW</td><td>315</td><td>292,5 đến 337,5</td></tr>\n</tbody>\n</table>\n<p>Hướng Bắc là khoảng “vòng qua số 0”, nên là chỗ dễ tra nhầm nhất. Với ba số đo ở trên, trung bình là 195 độ: hướng Nam, sơn Đinh; toạ Bắc, sơn Quý. Trong Bát trạch, nhà toạ Bắc là nhà Khảm, thuộc nhóm Đông tứ trạch.</p>\n<h3>Tính trung bình đúng cách</h3>\n<p>Thường thì cộng ba số rồi chia ba. Nhưng có một bẫy khi nhà hướng Bắc: ba số đo 355, 3 và 358 độ cộng thẳng rồi chia ba ra khoảng 239 độ, tức Tây Nam, sai hoàn toàn. Cách đúng là cộng thêm 360 vào số nhỏ: 355 + 363 + 358, chia ba được khoảng 358,7 độ, tức hướng Bắc. Mỗi khi các số nằm hai bên vạch 0, làm theo cách này. Công cụ đo trên trang Phong thuỷ tự xử lý chuyện này.</p>\n<h3>Khi số đo nằm sát ranh giới</h3>\n<p>Số trung bình cách ranh giới dưới 5 độ thì chưa chắc thuộc hướng nào. Đo 202,5 độ chẳng hạn là đúng mốc giữa Nam và Tây Nam; công cụ sẽ báo “sát ranh giới” thay vì chọn bừa một bên. Gặp trường hợp đó, đo lại bằng la bàn thật ở nhiều điểm hơn, đo bằng ảnh vệ tinh, hoặc nhờ người dùng la kinh đo tại chỗ.</p>\n<p>Còn một chuyện nhỏ người ta hay hỏi: la bàn chỉ Bắc từ, còn bản đồ dùng Bắc thật. Theo mô hình từ trường thế giới WMM2025, độ lệch giữa hai Bắc ở Việt Nam hiện nay khá nhỏ:</p>\n<table>\n<thead><tr><th>Nơi</th><th>Độ lệch từ (âm là lệch về phía Tây)</th></tr></thead>\n<tbody>\n<tr><td>Hà Nội</td><td>−1,7°</td></tr>\n<tr><td>Huế</td><td>−1,4°</td></tr>\n<tr><td>Đà Nẵng</td><td>−1,4°</td></tr>\n<tr><td>TP HCM</td><td>−0,6°</td></tr>\n<tr><td>Cần Thơ</td><td>−0,5°</td></tr>\n</tbody>\n</table>\n<p>Con số này nhỏ hơn sai số của một lần đo bằng tay, nên hầu như không đổi hướng nhà. La kinh truyền thống vốn đọc theo Bắc từ, và công cụ của Hiểu Bản Thân cũng mặc định như vậy. Chỉ khi số đo nằm sát ranh giới một sơn thì nên bấm “Tính độ lệch từ tại chỗ bạn đứng” để xem kết quả theo cả hai Bắc.</p>\n<h3>Dùng kết quả vào việc gì</h3>\n<p>Có hướng nhà, bạn mới bắt đầu được các phép xem như Bát trạch (hướng nhà so với cung phi của người ở) hay Huyền Không. Đọc tiếp ở bài <a href=\"/blog/cach-xem-huong-nha-hop-tuoi\">cách xem hướng nhà hợp tuổi</a>. Phong thuỷ là một truyền thống để tham khảo; đừng để nó quyết định thay những việc lớn về tiền bạc hay sức khoẻ.</p>\n<h2>Có hướng nhà rồi, bạn làm gì tiếp</h2>\n<p>Đo hướng nhà đúng chỉ cần bốn việc: dọn nhiễu và chọn đúng mặt, đo ba lần, lấy trung bình đúng cách, tra bảng và xem khoảng cách tới ranh giới. Số đo sát biên thì đo lại bằng dụng cụ tốt hơn. Khi đã chắc con số, mở <a href=\"/phong-thuy\">trang Phong thuỷ</a>, lưu hướng nhà vào thẻ “Nhà của tôi”, rồi đọc nhà bạn theo từng phòng bằng lời thường. Muốn biết hướng nào hợp mình trước khi mua nhà, xem <a href=\"/phong-thuy/huong-hop-tuoi\">hướng hợp tuổi</a>.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Hướng nhà là hướng nào?",
+      "tra_loi": "Là hướng mặt tiền hoặc cửa chính nhìn ra, tính từ trong nhà nhìn ra ngoài. Đứng giữa cửa chính, lưng quay vào trong: hướng bạn đang nhìn là hướng nhà, phía sau lưng là hướng toạ."
+    },
+    {
+      "cau_hoi": "Đo hướng nhà bằng điện thoại có chính xác không?",
+      "tra_loi": "Đủ để biết 8 hướng nếu đo đúng cách: tháo ốp từ tính, cầm máy nằm phẳng, đứng xa vật sắt và đo ba lần ở ba điểm. Số đo sát ranh giới hoặc cần 24 sơn thì nên kiểm lại bằng la bàn thật hoặc ảnh vệ tinh."
+    },
+    {
+      "cau_hoi": "Vì sao sai vài độ cũng đáng kể?",
+      "tra_loi": "Bát trạch chia vòng tròn thành 8 hướng, mỗi hướng 45 độ; Huyền Không chia 24 sơn, mỗi sơn 15 độ. Số đo sát mép thì sai vài độ đã đủ nhảy sang hướng hoặc sơn bên cạnh."
+    },
+    {
+      "cau_hoi": "Có cần bù độ lệch từ khi đo hướng nhà không?",
+      "tra_loi": "Ở Việt Nam thường không cần. Độ lệch giữa Bắc từ và Bắc thật hiện khoảng −1,7° ở Hà Nội và −0,6° ở TP HCM, nhỏ hơn sai số của một lần đo bằng tay. Chỉ khi số đo sát ranh giới một sơn mới nên xem theo cả hai Bắc."
+    },
+    {
+      "cau_hoi": "Nhà hướng Bắc lấy trung bình ba số đo thế nào?",
+      "tra_loi": "Khi các số nằm hai bên vạch 0, cộng thêm 360 vào số nhỏ trước khi tính. Ví dụ 355, 3 và 358 độ thành 355, 363, 358, trung bình khoảng 358,7 độ, tức hướng Bắc."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "NOAA / BGS – World Magnetic Model WMM2025",
+      "url": "https://www.ncei.noaa.gov/products/world-magnetic-model"
+    },
+    {
+      "ten": "Hiểu Bản Thân – phép tính hướng, sơn và độ lệch từ bằng engine Phong thuỷ, ngày 14/12/2026"
+    }
+  ],
+  "so_ngoai_hop": [
+    "1,5",
+    "157,5",
+    "172,5",
+    "187,5",
+    "202,5",
+    "337,5",
+    "22,5",
+    "67,5",
+    "112,5",
+    "247,5",
+    "292,5",
+    "360",
+    "90",
+    "180",
+    "270",
+    "45",
+    "135",
+    "225",
+    "315",
+    "193",
+    "197",
+    "355",
+    "358",
+    "363",
+    "239",
+    "358,7",
+    "2025"
+  ]
+}

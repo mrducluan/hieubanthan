@@ -408,11 +408,146 @@ def hop_hao_dong() -> dict:
                       "quy_tac": vd["quy_tac_doc"]}}
 
 
+# ---------------------------------------------------------------- BV-2: 13 bài trụ blog tiếng Việt (chủ dự án duyệt 2026-12-14)
+# Một người minh hoạ dùng chung cho các bài Tử vi + Bát tự (nữ, 14/9/1992, 8:00, Hà Nội — người đặt ra để minh hoạ, cùng
+# ví dụ các bài NF-BT đã đăng), ngày xem cố định để hộp tất định. Gọi đúng route công khai của engine (một bộ tính với /tu-vi).
+VI_DU_TV = {"birth_date": "1992-09-14", "birth_time": "08:00", "gender": "nu", "noi_sinh": "ha-noi"}
+NGAY_XEM_TRU = "2026-12-14"
+
+
+def _api():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    return TestClient(app)
+
+
+def _sao(s: dict) -> dict:
+    return {"ten": s["ten"], "do_sang": s.get("do_sang_nam_phai"), "hoa": s.get("tu_hoa")}
+
+
+def hop_tru_tu_vi() -> dict:
+    """Lá số Tử vi minh hoạ: 12 cung (chính tinh, phụ tinh có tứ hoá, đại hạn), cùng ngày ở 12 canh giờ, cách cục, dòng
+    giai đoạn 10 năm và dòng 10 năm tới của chương Vận hạn (luận giải đời sống)."""
+    c = _api()
+    a = c.post("/v1/tuvi/an-sao", json=VI_DU_TV).json()
+    cung = [{"cung": g["ten"], "chi": g["chi"], "menh": g["la_menh"], "than": g["la_than"],
+             "chinh": [_sao(s) for s in g["chinh_tinh"]], "phu": [_sao(s) for s in g["phu_tinh"]],
+             "dai_han": g.get("dai_han")} for g in a["cung"]]
+    gio = []
+    for h in range(12):
+        t = "00:30" if h == 0 else f"{2 * h:02d}:30"
+        q = c.post("/v1/tuvi/an-sao", json={**VI_DU_TV, "birth_time": t}).json()
+        m = next(g for g in q["cung"] if g["la_menh"])
+        gio.append({"gio": t, "ten": q["gio"], "khoang": q["khoang_gio"], "cuc": q["ngu_hanh_cuc"], "menh_chi": m["chi"],
+                    "menh_chinh": [_sao(s) for s in m["chinh_tinh"]], "than_chi": q["chi_cung_than"]})
+    lg = c.post("/v1/tuvi/luan-giai", json={"la_so": VI_DU_TV, "ngay_xem": NGAY_XEM_TRU}).json()
+    vh = next(x for x in lg["chuong"] if x["ma"] == "van_han")
+    return {"chu_de": "tru-tu-vi", "nguoi": {**VI_DU_TV, "ghi_chu": "người đặt ra để minh hoạ"}, "ngay_xem": NGAY_XEM_TRU,
+            "am_lich": a["am_lich"], "tu_tru": a["tu_tru"], "cuc": a["ngu_hanh_cuc"], "menh_chu": a["menh_chu"],
+            "than_chu": a["than_chu"], "menh_nap_am": a["menh_nap_am"]["ten"], "am_duong": a["am_duong"]["nhan"],
+            "tuan_triet": a["tuan_triet"], "cung": cung, "cach_cuc": [{"ten": k["ten"], "nhom": k["nhom"]} for k in a["cach_cuc"]],
+            "sach_xua": [{"ve": s["ve"], "sach": s["sach"], "han": s["han"], "y": s["y"]} for s in a.get("sach_xua") or []],
+            "mot_ngay_12_gio": gio, "so_cung_menh_khac": len({g["menh_chi"] for g in gio}),
+            "giai_doan": [{"tu_tuoi": d["tu_tuoi"], "den_tuoi": d["den_tuoi"], "tu_nam": d["nam_tu"], "den_nam": d["nam_den"],
+                           "cung": d["cung"], "muc": d["muc"], "dang_di": d["hien_tai"]} for d in lg["thoi_gian_bieu"]],
+            "muoi_nam": [{"nam": d["nam"], "tuoi_mu": d["tuoi"], "muc": d["nhan_muc"], "sao_han": d["sao_han"],
+                          "mang": d["mang"], "can_cu": d["can_cu"][0]} for d in vh["dong_nam"]],
+            "muc_chuong": {x["ma"]: x.get("nhan_muc") for x in lg["chuong"] if x.get("nhan_muc")}}
+
+
+def hop_tru_bat_tu() -> dict:
+    """Tứ trụ của cùng người minh hoạ: nhật chủ, điểm ngũ hành, thân vượng / nhược, dụng thần hai cách, đại vận."""
+    from app.calc import battu as bt
+    c = _api()
+    b = c.post("/v1/battu/la-so", json=VI_DU_TV).json()
+    tong = sum(b["ngu_hanh"]["diem"].values())
+    dt_ = b["dung_than"]
+    return {"chu_de": "tru-bat-tu", "nguoi": {**VI_DU_TV, "ghi_chu": "người đặt ra để minh hoạ"},
+            "tru": [f"{t['can']} {t['chi']}" for t in b["tru"]], "nhat_chu": b["nhat_chu"],
+            "ngu_hanh": [{"hanh": h, "diem": d, "pt": round(100 * d / tong)} for h, d in
+                         sorted(b["ngu_hanh"]["diem"].items(), key=lambda x: -x[1])], "tong_diem": round(tong, 1),
+            "than": {"ti_le": b["than"]["ti_le"], "ket_luan": b["than"]["ket_luan"], "dac_lenh": b["than"]["dac_lenh"]},
+            "nguong": {"vuong_tu": bt.THANG_DIEM["vuong_tu"], "nhuoc_duoi": bt.THANG_DIEM["nhuoc_duoi"],
+                       "he_so_nguyet_lenh": bt.THANG_DIEM["he_so_nguyet_lenh"]},
+            "cach_1_can_suc": dt_["phu_uc"]["hanh"], "dieu_hau": dt_["dieu_hau"]["giai_thich"],
+            "cach_cuc": dt_["cach_cuc"]["ten"], "thap_than_can": b["thap_than_can"],
+            "dai_van": [{"tru": f"{v['can']} {v['chi']}", "tu_nam": v["tu_nam"], "den_nam": v["den_nam"],
+                         "tu_tuoi": v["tu_tuoi_thuc"]} for v in b["dai_van"]["ds"]],
+            "khoi_van": b["dai_van"]["ngay_khoi"],
+            "sach_xua": [{"ve": s["ve"], "sach": s["sach"], "han": s["han"], "y": s["y"]} for s in b.get("sach_xua") or []][:3]}
+
+
+def hop_tru_than_so() -> dict:
+    """Ví dụ Nguyễn Minh Anh, 24/10/1988 (người đặt ra để minh hoạ, cùng ví dụ bài NF-BT): các con số theo hai cách cộng
+    Đường đời, cách tính từng chữ cái, cộng với bảng phân bố Đường đời của hộp duong-doi-pho-bien."""
+    c = _api()
+    ra = {}
+    for q in ("tong_het", "tung_phan"):
+        r = c.post("/v1/thanso/luan-giai", json={"ho_ten": ["Nguyễn Minh Anh"], "ngay": 24, "thang": 10, "nam": 1988,
+                                                 "quy_uoc_duong_doi": q}).json()
+        ra[q] = {v["vi_tri"]: {"so": v["gia_tri"], "cach": (v.get("cach_tinh") or {}).get("dien_giai")} for v in r["cac_vi_tri"]}
+        mr = r["mo_rong"]
+    cs = r["chi_so_ten"]
+    from app.calc import thanso
+    chu = {ch: thanso.gia_tri(ch) for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}
+    d = hop_duong_doi_pho_bien()
+    lech = tong = 0
+    ngay = dt.date(1940, 1, 1)
+    while ngay <= dt.date(2010, 12, 31):
+        tong += 1
+        lech += thanso.duong_doi(ngay.day, ngay.month, ngay.year, "tong_het") != thanso.duong_doi(
+            ngay.day, ngay.month, ngay.year, "tung_phan")
+        ngay += dt.timedelta(days=1)
+    return {"chu_de": "tru-than-so", "hai_cach_lech": {"so_ngay": lech, "tong": tong, "pt": round(100 * lech / tong, 1)}, "nguoi": {"ten": "Nguyễn Minh Anh", "ngay_sinh": "1988-10-24", "ghi_chu": "người đặt ra để minh hoạ"},
+            "hai_cach": ra, "so_ngay_sinh": mr["so_ngay_sinh"]["so"], "so_thai_do": mr["so_thai_do"]["so"],
+            "so_truong_thanh": mr["so_truong_thanh"]["so"], "so_thieu": mr["bieu_do"]["so_thieu"],
+            "dam_me_an": cs["dam_me_an"]["so"], "bang_cuong_do": cs["bang_cuong_do"],
+            "bang_chu": chu, "duong_doi_pho_bien": {"tong_ngay": d["tong_ngay"], "bang": d["bang"],
+                                                     **{k: v for k, v in d.items() if k not in ("bang", "chu_de", "phuong_phap", "mau", "tong_ngay")}}}
+
+
+def hop_tru_phong_thuy() -> dict:
+    """Độ lệch từ (WMM2025) ở 5 thành phố, ngày cố định; 8 cung phi và bảng du niên; ví dụ năm 1992 nam / nữ; bảng đổi độ."""
+    import datetime as dt_mod
+    from app.calc import phongthuy as pt, tu_truong as tt
+    nam = tt.nam_thap_phan(dt_mod.date.fromisoformat(NGAY_XEM_TRU))
+    tp = {"Hà Nội": (21.03, 105.85), "Huế": (16.46, 107.59), "Đà Nẵng": (16.05, 108.20), "TP HCM": (10.78, 106.70),
+          "Cần Thơ": (10.03, 105.78)}
+    lech = [{"noi": k, "lech_tu": round(tt.tu_truong(a, b, nam)["lech_tu"], 1), "tu_khuynh": round(tt.tu_truong(a, b, nam)["tu_khuynh"])}
+            for k, (a, b) in tp.items()]
+    cung = [{"quai": q, "nhom": pt.nhom(q), "huong": pt.bang_huong(q)} for q in ("Khảm", "Ly", "Chấn", "Tốn", "Càn", "Khôn", "Cấn", "Đoài")]
+    vd = {g: {"quai": pt.menh_quai(1992, g)["quai"]} for g in ("nam", "nu")}
+    ranh = [pt.do_huong(x) for x in (195, 202.5)]
+    return {"chu_de": "tru-phong-thuy", "ngay": NGAY_XEM_TRU, "mo_hinh": "WMM2025", "lech_tu": lech, "cung_phi": cung,
+            "vi_du_1992": vd, "do_huong": [{k: r[k] for k in ("do_huong", "huong", "son_huong", "toa", "son_toa", "canh_bao")}
+                                           for r in ranh]}
+
+
+def hop_tru_gieo_que() -> dict:
+    """Lượt gieo minh hoạ của bài (sáu giá trị 9, 7, 7, 8, 7, 8 — cùng ví dụ ảnh BLOG-6) đọc bằng engine: quẻ chủ, hào
+    động, quẻ biến, quy tắc đọc; lời hào chủ + lời quẻ biến lấy nguyên văn và bản dịch Ngô Tất Tố trong kho tri thức."""
+    from app.calc import kinhdich
+    vals = [9, 7, 7, 8, 7, 8]
+    vd = kinhdich.khoi_que(vals)
+    kb = json.loads((GOC / "engine/app/kb/data/kinhdich_truyen_nghia.json").read_text(encoding="utf-8"))["que"]
+    hd = vd["hao_dong"][0]
+    hao = kb[str(vd["quai_ban"]["so_king_wen"])]["hao"][str(hd)]["tu"]
+    bien = kb[str(vd["quai_bien"]["so_king_wen"])]["quai_tu"]
+    hd_ = hop_hao_dong()
+    return {"chu_de": "tru-gieo-que", "gia_tri": vals, "hao_dong": vd["hao_dong"],
+            "ban": {"so": vd["quai_ban"]["so_king_wen"], "ten": vd["quai_ban"]["ten"]},
+            "bien": {"so": vd["quai_bien"]["so_king_wen"], "ten": vd["quai_bien"]["ten"]}, "quy_tac": vd["quy_tac_doc"],
+            "loi_hao": {"han": hao["han"], "am": hao["am"], "dich": hao["dich"]},
+            "loi_que_bien": {"han": bien["han"], "am": bien["am"], "dich": bien["dich"]},
+            "dich_gia": "Ngô Tất Tố", "xac_suat": hd_["dong_xu"], "so_hao_dong": hd_["so_hao_dong"], "tong_cach": hd_["tong_cach"]}
+
 HOP = {"tet-lech": hop_tet_lech, "meo-tho": hop_meo_tho, "gio-mua-he": hop_gio_mua_he, "tu-vi-lech": hop_tu_vi_lech,
        "cung-giap-ranh": hop_cung_giap_ranh, "duong-doi-pho-bien": hop_duong_doi_pho_bien,
        "tarot-nguoc": hop_tarot_nguoc, "luu-nien": hop_luu_nien, "tay-trai-phai": hop_tay_trai_phai,
        "vo-chinh-dieu": hop_vo_chinh_dieu, "than-vuong": hop_than_vuong, "ky-mon": hop_ky_mon,
-       "huong-tay": hop_huong_tay, "hao-dong": hop_hao_dong}
+       "huong-tay": hop_huong_tay, "hao-dong": hop_hao_dong,
+       "tru-tu-vi": hop_tru_tu_vi, "tru-bat-tu": hop_tru_bat_tu, "tru-than-so": hop_tru_than_so,
+       "tru-phong-thuy": hop_tru_phong_thuy, "tru-gieo-que": hop_tru_gieo_que}
 
 
 def dung(ten: str) -> str:

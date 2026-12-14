@@ -1,0 +1,72 @@
+{
+  "slug": "cach-xem-tu-vi-lap-la-so-va-doc-12-cung-tung-buoc",
+  "hop": "tru-tu-vi",
+  "mang": "tu_vi",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Cách xem Tử vi: lập lá số và đọc 12 cung từng bước",
+  "tu_khoa_chinh": "cách xem tử vi",
+  "tu_khoa_phu": [
+    "cách đọc lá số tử vi",
+    "12 cung tử vi",
+    "chính tinh",
+    "tam phương tứ chính",
+    "cung quan lộc",
+    "vô chính diệu"
+  ],
+  "the": [
+    "Tử vi",
+    "Lá số",
+    "12 cung",
+    "Hướng dẫn",
+    "Người mới"
+  ],
+  "mo_ta_ngan": "Cách xem tử vi đi theo năm bước: chuẩn bị đúng ngày giờ sinh, kiểm ô giữa, chọn một câu hỏi, đọc cung chính cùng ba cung hội về, rồi đặt vào đại hạn. Bài làm mẫu trên một lá số thật với câu hỏi về công việc.",
+  "tra_loi_nhanh": "Cách xem tử vi cho người mới: nhập đúng ngày, tháng, năm, giờ sinh và nơi sinh; kiểm ô giữa lá số; chọn một câu hỏi cụ thể; tìm cung ứng với câu hỏi (công việc là Quan Lộc, tiền là Tài Bạch, vợ chồng là Phu Thê); đọc sao trong cung cùng ba cung hội về nó; cuối cùng xem đại hạn mười năm đang đi để biết lúc nào việc ấy rõ lên.",
+  "meta": {
+    "title": "Cách xem Tử vi: lập lá số và đọc 12 cung từng bước",
+    "description": "Cách xem tử vi từng bước: chuẩn bị ngày giờ sinh, kiểm ô giữa, đọc cung chính và tam phương tứ chính, rồi đặt vào đại hạn — có ví dụ thật."
+  },
+  "html": "<p><strong>Cách xem tử vi</strong> không bắt đầu bằng việc tra nghĩa từng ngôi sao. Người mới thường mở lá số, thấy hơn trăm sao rồi đọc lan man từ ô này sang ô kia. Bài này đi theo thứ tự chúng tôi vẫn dùng khi đọc một lá số: dữ liệu đúng, ô giữa đúng, một câu hỏi, một cung chính, ba cung hội về, rồi mới tới thời gian. Ví dụ xuyên suốt là lá số của một người nữ sinh 14/9/1992, 8 giờ sáng, ở Hà Nội (nhân vật đặt ra để minh hoạ).</p>\n<p>{{anh:1}}</p>\n<h2>Chuẩn bị dữ liệu để lập lá số</h2>\n<p>Lá số đúng hay sai quyết định ở năm phút đầu. Bạn cần bốn thứ: ngày sinh, giờ sinh, giới tính, nơi sinh. Nơi sinh không phải để cho đẹp: người sinh ở miền Nam trong khoảng 1960 tới giữa năm 1975 dùng lịch âm lệch một giờ so với miền Bắc, và người sinh ở nước ngoài cần biết múi giờ, giờ mùa hè.</p>\n<h3>Phân biệt ngày âm, ngày dương và giờ sinh</h3>\n<p>Giấy khai sinh ghi dương lịch; ông bà thường nhớ âm lịch. Nhập nhầm loại lịch là lỗi hay gặp nhất. Ngày 14/9/1992 dương lịch là ngày 18 tháng 8 âm lịch năm Nhâm Thân; nếu ai đó lấy \"14 tháng 9\" nhập vào ô âm lịch, lá số ra một người hoàn toàn khác.</p>\n<p>Giờ sinh tính theo 12 canh giờ, mỗi canh hai tiếng: 7 tới 9 giờ sáng là giờ Thìn. Giờ Tý bắt đầu từ 23 giờ đêm hôm trước. Nếu chỉ nhớ \"khoảng gần sáng\", hãy ghi rõ đó là ước lượng; trên Hiểu Bản Thân có lựa chọn \"Không biết giờ\" để máy nói rõ phần nào chưa tin được.</p>\n<h3>Rà soát thông tin trước khi bấm tạo lá số</h3>\n<ul>\n<li><strong>Loại lịch:</strong> đúng ô dương lịch hay âm lịch, tháng nhuận có đánh dấu chưa.</li>\n<li><strong>Giờ sinh:</strong> chắc chắn, ước lượng trong một khoảng, hay không biết.</li>\n<li><strong>Nơi sinh:</strong> tỉnh thành ở Việt Nam, hoặc thành phố nếu sinh ở nước ngoài.</li>\n<li><strong>Lịch âm theo nước nào:</strong> lịch Việt Nam và lịch Trung Quốc lệch nhau một giờ kinh tuyến, có năm lệch hẳn ngày đầu tháng. Phần mềm Trung Quốc dùng lịch của họ, nên lá số có thể khác.</li>\n</ul>\n<h2>Mở lá số và tìm đúng phần cần đọc</h2>\n<p>Khi lá số hiện ra, việc đầu tiên là nhìn ô giữa. Lá số ví dụ ghi: âm lịch ngày 18 tháng 8 năm Nhâm Thân, giờ Thìn, Dương Nữ, mệnh Kiếm Phong Kim, Hoả Lục Cục. Ba chữ cần soát kỹ là ngày âm, giờ và cục, vì cục quyết định tuổi khởi đại hạn. Ô giữa khớp với điều bạn nhập thì mới đọc tiếp.</p>\n<p>Việc thứ hai là chọn <strong>một</strong> câu hỏi. \"Đời tôi thế nào?\" quá rộng để kiểm. \"Tôi hợp kiểu công việc nào?\" đủ hẹp để đọc và đủ gần đời thật để đối chiếu. Mỗi câu hỏi ứng với một cung chính:</p>\n<table><thead><tr><th>Câu hỏi</th><th>Cung chính</th><th>Ba cung đọc kèm</th></tr></thead><tbody>\n<tr><td>Tính cách, cách mình phản ứng</td><td>Mệnh</td><td>Tài Bạch, Quan Lộc, Thiên Di</td></tr>\n<tr><td>Công việc, vị trí trong nghề</td><td>Quan Lộc</td><td>Mệnh, Tài Bạch, Phu Thê</td></tr>\n<tr><td>Kiếm tiền, giữ tiền</td><td>Tài Bạch</td><td>Mệnh, Quan Lộc, Phúc Đức</td></tr>\n<tr><td>Vợ chồng, người yêu</td><td>Phu Thê</td><td>Quan Lộc, Thiên Di, Phúc Đức</td></tr>\n<tr><td>Nhà cửa, tài sản cố định</td><td>Điền Trạch</td><td>Tử Nữ, Tật Ách, Huynh Đệ</td></tr>\n</tbody></table>\n<p>{{anh:2}}</p>\n<h2>Hiểu cung, sao và chu kỳ trong ngữ cảnh</h2>\n<p>Cung là mảng đời đang xét. Sao là tính chất của mảng ấy. Chu kỳ (đại hạn, lưu niên) là lúc mảng ấy được bật lên. Đọc lẫn ba lớp này là nguồn gốc của phần lớn lời luận sai.</p>\n<h3>Đọc 12 cung như bản đồ chủ đề, không phải 12 kết luận tách rời</h3>\n<p>Mỗi cung luôn đọc cùng ba cung khác: hai cung tam hợp (cách nó bốn ô mỗi phía) và cung xung chiếu (đối diện). Bốn cung ấy gọi là tam phương tứ chính. Lý do rất đời thường: chuyện công việc của một người không tách khỏi tính cách (Mệnh), cách kiếm tiền (Tài Bạch) và người bạn đời (Phu Thê, cung đối diện Quan Lộc).</p>\n<h3>Đọc sao và vận hạn sau khi đã định vị chủ đề</h3>\n<p>Trong một cung, chính tinh nói giọng chính; độ sáng (miếu, vượng, đắc, bình, hãm) nói giọng ấy mạnh hay yếu; phụ tinh và tứ hoá thêm màu. Lá số ví dụ có Mệnh ở Tỵ với Thiên Lương hãm nhưng hoá Lộc: người hay che chở, nói có lý, nhưng khi căng thẳng dễ thành giọng lên lớp. Engine của Hiểu Bản Thân viết đúng ý ấy: \"khi gặp áp lực, bạn hay lên lớp\", kèm việc nên làm là chỉ đưa lời khuyên khi được hỏi.</p>\n<p>Chỉ sau khi hiểu cung gốc mới nên nhìn đại hạn. Đại hạn là mười năm cung nào \"nắm quyền\"; lưu niên là năm nào cung nào được kích hoạt. Đọc năm trước khi đọc gốc giống như xem dự báo thời tiết mà không biết mình đang ở vùng khí hậu nào.</p>\n<h2>Ví dụ minh hoạ: đọc một câu hỏi về công việc</h2>\n<p>Câu hỏi: \"Tôi hợp kiểu công việc nào, và nên để ý điều gì?\" Ta đi bốn bước trên lá số ví dụ.</p>\n<ol>\n<li><strong>Tìm cung chính.</strong> Quan Lộc nằm ở Dậu và không có chính tinh (vô chính diệu).</li>\n<li><strong>Mượn sao cung đối diện.</strong> Cung trống thì mượn chính tinh cung xung chiếu: cung Mão có Thiên Cơ và Cự Môn, cả hai miếu. Thiên Cơ là sao của suy tính, Cự Môn là sao của lời nói và lý lẽ.</li>\n<li><strong>Đọc hai cung tam hợp.</strong> Mệnh (Tỵ) có Thiên Lương hoá Lộc, Tài Bạch (Sửu) có Thái Dương, Thái Âm đắc. Ba cung cùng nói một hướng: việc cần phân tích, giải thích, đứng ra phân xử.</li>\n<li><strong>Gom thành nhận định có điều kiện.</strong> Hợp nghề sống bằng lời và lý: tư vấn, giáo dục, phân tích, truyền thông. Điểm dễ vấp: chán khi việc lặp lại, hay tranh luận với cấp trên ở chỗ đông người.</li>\n</ol>\n<h3>Cách xem tử vi trên một lá số thật</h3>\n<p>{{anh:3}}</p>\n<p>Engine chấm mảng công việc của lá số này ở mức \"Thuận lợi\", và đưa ra hai việc nên làm rất cụ thể. Một, với mỗi dự án, đặt một mốc hoàn thành rõ và làm tới mốc đó rồi mới tính chuyện thay đổi. Hai, ý kiến trái chiều với sếp thì nói riêng sau cuộc họp. Đó là kiểu lời luận dùng được: có căn cứ (sao nào, cung nào), có điều kiện, có việc làm.</p>\n<p>Để kiểm, người trong ví dụ chỉ cần nhìn lại ba công việc gần nhất: mình bỏ dở ở đâu, va chạm với ai, việc nào làm thấy sống nhất. Nét nào đúng thì giữ, nét nào không đúng thì gạch đi. Đó là cách một lá số trở nên hữu ích.</p>\n<h3>Muốn xem tiền bạc hay tình cảm thì đọc cung nào?</h3>\n<p>Làm y như trên, chỉ đổi cung chính. Tiền bạc đọc Tài Bạch; với lá số ví dụ, Thái Dương, Thái Âm đắc ở Tài Bạch cho thấy tiền đến từ việc lộ diện, được nhiều người tin, và tích luỹ được lâu dài. Tình cảm đọc Phu Thê; ở đây Thiên Cơ, Cự Môn miếu gợi một người bạn đời giỏi tính toán, hai người gỡ chuyện bằng cách ngồi nói với nhau.</p>\n<p>{{anh:4}}</p>\n<h2>Dùng kết quả để suy ngẫm, không quyết định thay bạn</h2>\n<p>Lá số là tấm bản đồ khuynh hướng. Nó không biết bạn có bằng cấp gì, đang ở thị trường lao động nào, gia đình cần gì. Một nhận định như \"hợp nghề tư vấn\" là gợi ý để thử, không phải lý do để nghỉ việc ngày mai.</p>\n<ul>\n<li><strong>Hai trang cho kết quả khác nhau?</strong> So từng thứ: loại lịch, giờ sinh, lịch Việt hay Trung, trường phái an sao. Đừng chọn bản nghe dễ chịu hơn.</li>\n<li><strong>Lời luận nghe đáng sợ?</strong> Hỏi lại căn cứ. Lời luận không nêu được cung và sao thì không đáng giữ.</li>\n<li><strong>Việc lớn về sức khoẻ, pháp lý, tiền bạc:</strong> hỏi người có chuyên môn; lá số chỉ là một góc nhìn thêm.</li>\n</ul>\n<p>Bạn có thể <a href=\"/tu-vi\">lập lá số Tử vi miễn phí</a> rồi bấm vào một cung để xem sao, độ sáng, cung đối diện và hai cung tam hợp của nó. Nghĩa từng sao ở từng cung có ở mục <a href=\"/tu-vi/sao-o-cung\">sao ở cung</a>. Muốn xem một lá số được đọc trọn từ đầu đến cuối, đọc tiếp bài <a href=\"/blog/luan-giai-la-so-tu-vi-mau\">luận giải lá số Tử vi mẫu</a>.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Xem tử vi cần chuẩn bị những thông tin gì?",
+      "tra_loi": "Cần ngày, tháng, năm sinh (ghi rõ dương hay âm lịch), giờ sinh, giới tính và nơi sinh. Nơi sinh giúp chọn đúng lịch âm: miền Nam 1960–1975 và người sinh ở nước ngoài cần cách đổi giờ riêng."
+    },
+    {
+      "cau_hoi": "Muốn xem công việc, tiền bạc hay tình cảm thì đọc cung nào?",
+      "tra_loi": "Công việc đọc cung Quan Lộc, tiền bạc đọc Tài Bạch, vợ chồng đọc Phu Thê. Mỗi cung luôn đọc kèm ba cung hội về nó, gọi là tam phương tứ chính, rồi mới xét đại hạn đang đi."
+    },
+    {
+      "cau_hoi": "Vì sao hai trang xem tử vi cho kết quả khác nhau?",
+      "tra_loi": "Thường do khác loại lịch nhập, khác giờ sinh, dùng lịch âm Trung Quốc thay vì Việt Nam, hoặc khác trường phái an sao. So từng yếu tố trước khi kết luận trang nào đúng."
+    },
+    {
+      "cau_hoi": "Cung vô chính diệu thì đọc thế nào?",
+      "tra_loi": "Cung không có chính tinh thì mượn chính tinh của cung đối diện để đọc, như lá số ví dụ mượn Thiên Cơ, Cự Môn của cung Mão để đọc cung Quan Lộc ở Dậu. Cung trống không có nghĩa là mảng đời ấy xấu."
+    },
+    {
+      "cau_hoi": "Nên đọc lá số theo thứ tự nào?",
+      "tra_loi": "Kiểm ô giữa, chọn một câu hỏi, tìm cung chính, đọc ba cung hội về, gom thành nhận định có điều kiện, rồi mới đặt vào đại hạn và lưu niên. Đọc vận trước khi hiểu gốc dễ dẫn tới lời luận lệch."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "Tử Vi Đẩu Số Toàn Thư (tương truyền Trần Đoàn; bản khắc đời Minh)"
+    },
+    {
+      "ten": "Đài Thiên văn Hồng Kông – bảng đổi lịch Gregory ↔ âm lịch",
+      "url": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
+    },
+    {
+      "ten": "Đài Thiên văn Hồng Kông – về lịch Trung Quốc",
+      "url": "https://www.hko.gov.hk/en/gts/time/lunarcal.htm"
+    },
+    {
+      "ten": "Hiểu Bản Thân – lá số ví dụ và luận giải đời sống lập bằng engine Tử vi, ngày 14/12/2026"
+    }
+  ],
+  "so_ngoai_hop": [
+    "1960",
+    "1975"
+  ]
+}

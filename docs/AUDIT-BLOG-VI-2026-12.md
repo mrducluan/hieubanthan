@@ -118,5 +118,9 @@ Mọi thay đổi đi bằng **migration dữ liệu Payload** (như `nf_bt_bien
 (kiểm định ≥ 90, phần riêng, 308 cho slug gộp), anh merge mới lên production.
 
 - Đợt 1 — điền trường + gộp 17 bài + sổ từ khoá chặn trùng + bộ bắt giọng AI tiếng Việt.
-- Đợt 2 — viết lại 13 bài trụ bằng engine + KB (sau đó các bài NotFair còn lại theo mức ưu tiên).
+- Đợt 2 — viết lại 13 bài trụ bằng engine + KB (sau đó các bài NotFair còn lại theo mức ưu tiên). **Đã làm (BV-2, 2026-12-14)**:
+  migration `20261214_100000_bv_2_viet_lai_tru`, nội dung ở `cms/src/bai-khoi-tao/tru-dot-2/`, số liệu ở hộp dữ kiện
+  `cms/src/bai-khoi-tao/hop/tru-*.json` (dựng bằng `engine/scripts/hop_du_kien_blog.py`, test engine bắt hộp lệch phép tính).
+  Giữ tiêu đề mục và ảnh cũ (đặt bằng `{{anh:N}}`), thêm biểu đồ số liệu ở 5 bài; tự xuất bản khi đạt luật BLOG-10, chạy lại
+  không đổi, `down` khôi phục. Thử trên Postgres với bản sao 76 bài thật: `cms/tests/bv2-du-lieu-that.ts` (13/13 xuất bản).
 - Đợt 3 — bộ ảnh mới cho bài NotFair.

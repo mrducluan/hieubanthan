@@ -1,0 +1,126 @@
+{
+  "slug": "bang-chu-cai-than-so-hoc",
+  "hop": "tru-than-so",
+  "mang": "than_so",
+  "loai_bai": "huong_dan",
+  "tieu_de": "Bảng chữ cái thần số học: bảng quy đổi A–Z và cách dùng",
+  "tu_khoa_chinh": "bảng chữ cái thần số học",
+  "tu_khoa_phu": [
+    "bảng quy đổi chữ cái",
+    "pythagoras",
+    "số linh hồn",
+    "số sứ mệnh",
+    "nhập tên tiếng việt"
+  ],
+  "the": [
+    "Thần số học",
+    "Bảng chữ cái",
+    "Pythagoras",
+    "Chaldea"
+  ],
+  "mo_ta_ngan": "Bảng chữ cái thần số học quy đổi 26 chữ cái Latinh thành số từ 1 đến 9 theo hệ Pythagoras. Bài có bảng đầy đủ, cách xử lý chữ có dấu và chữ Y, ví dụ trọn vẹn khớp với engine, biểu đồ số lặp và bảng Chaldea để so.",
+  "tra_loi_nhanh": "Bảng chữ cái thần số học là bảng quy đổi 26 chữ cái Latinh thành các số từ 1 đến 9 theo hệ Pythagoras: A, J, S là 1; B, K, T là 2; C, L, U là 3; cứ thế đến I, R là 9. Tên tiếng Việt bỏ dấu trước khi tra, chữ Đ tính như D. Cộng nguyên âm ra số linh hồn, cộng phụ âm ra nhân cách, cộng cả tên ra sứ mệnh.",
+  "meta": {
+    "title": "Bảng chữ cái thần số học: bảng quy đổi A–Z và cách dùng",
+    "description": "Bảng chữ cái thần số học quy đổi A–Z ra số 1–9: bảng đầy đủ, chữ có dấu, chữ Y, cách tính linh hồn, nhân cách, sứ mệnh và biểu đồ số lặp qua ví dụ."
+  },
+  "html": "<p><strong>Bảng chữ cái thần số học</strong> là bảng quy đổi 26 chữ cái Latinh thành các số từ 1 đến 9 theo hệ Pythagoras. A, J, S ứng với 1; B, K, T ứng với 2; C, L, U ứng với 3; bảng cứ thế chạy đến I, R ứng với 9 rồi quay lại. Dùng bảng này để đổi họ tên khai sinh, viết không dấu, thành số, cộng lại và rút gọn.</p>\n<p>Người mới thường vấp ở ba chỗ: chữ có dấu trong tiếng Việt, chữ Y lúc là nguyên âm lúc là phụ âm, và cùng một cái tên mà <a href=\"/blog/tai-sao-than-so-hoc-ra-2-ket-qua-khac-nhau\">hai trang cho ra hai kết quả</a>. Bài gỡ từng chỗ, kèm một ví dụ trọn vẹn mà mọi con số đều khớp với công cụ của Hiểu Bản Thân.</p>\n<h2>Vì sao bảng chữ cái thần số học quan trọng khi đọc tên</h2>\n<p>Bảng là cầu nối duy nhất giữa họ tên và các con số. Không có nó, tên chỉ là chữ và không tính được linh hồn, nhân cách hay sứ mệnh.</p>\n<h3>Tên cho bạn những chỉ số mà ngày sinh không có</h3>\n<table>\n<thead><tr><th>Chỉ số</th><th>Lấy từ</th><th>Nói về</th></tr></thead>\n<tbody>\n<tr><td>Đường đời (số chủ đạo)</td><td>Ngày sinh</td><td>Con đường và bài học lớn của đời bạn</td></tr>\n<tr><td>Linh hồn</td><td>Các nguyên âm trong tên</td><td>Điều bạn thật sự muốn</td></tr>\n<tr><td>Nhân cách</td><td>Các phụ âm trong tên</td><td>Ấn tượng đầu tiên bạn để lại</td></tr>\n<tr><td>Sứ mệnh</td><td>Toàn bộ chữ cái trong tên</td><td>Cách bạn thể hiện và phát huy năng lực</td></tr>\n</tbody>\n</table>\n<p>Chỉ số sứ mệnh còn gặp dưới tên “vận mệnh”, “biểu đạt”, tiếng Anh là Expression hoặc Destiny. Cùng một chỉ số, đừng nhầm với Đường đời.</p>\n<h3>Tên khai sinh hay tên thường gọi</h3>\n<p>{{anh:1}}</p>\n<p>Bắt đầu bằng tên khai sinh đầy đủ, gồm họ, tên đệm và tên chính, đúng như trên giấy tờ. Đó là lớp nền không đổi theo hoàn cảnh. Đừng dùng tên viết tắt, vì mất phần lớn chữ cái cần cộng. Tên dùng hằng ngày như nghệ danh, biệt danh là lớp thứ hai, cho thấy hình ảnh bạn chủ động chọn. Tính cả hai rồi so: giống nhau thì khỏi băn khoăn, khác nhau thì có thêm một câu hỏi để nghĩ.</p>\n<h3>Nên xem kết quả từ tên như thế nào</h3>\n<p>Xem các con số như gợi ý để tự đối chiếu. <a href=\"/blog/than-so-hoc-co-dung-khong\">Chưa có nghiên cứu khoa học nào</a> cho thấy con số từ tên dự đoán được tính cách. Giá trị của bảng là cho bạn một khung để hỏi: nét nào trong mô tả này đúng với tôi, nét nào không? Nếu một mô tả khiến bạn lo lắng hay muốn đổi cả cuộc sống, hãy dừng lại; con số không có quyền đó.</p>\n<h2>Bảng quy đổi chữ cái sang số theo hệ Pythagoras</h2>\n<h3>Bảng A–Z ra 1–9</h3>\n<table>\n<thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>\n<tbody>\n<tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>\n<tr><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr>\n<tr><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td></td></tr>\n</tbody>\n</table>\n<p>Đọc theo cột: số 1 gồm A, J, S; số 8 gồm H, Q, Z. Số 9 chỉ có I và R, vì 26 chữ cái không chia đều cho 9.</p>\n<h3>Mẹo nhớ bảng trong một phút</h3>\n<p>Không cần học thuộc. Nhớ chín chữ đầu A đến I là 1 đến 9, phần còn lại lặp theo vòng. Quên thì lấy vị trí của chữ trong bảng chữ cái rồi cộng các chữ số: J là chữ thứ 10, nên 1 + 0 = 1; O là chữ thứ 15, nên 1 + 5 = 6; Z là chữ thứ 26, nên 2 + 6 = 8.</p>\n<h3>Xử lý chữ có dấu trong tên tiếng Việt</h3>\n<p>Bảng chỉ dùng chữ Latinh không dấu. Dấu thanh (sắc, huyền, hỏi, ngã, nặng) bỏ hẳn; chữ có mũ hay móc tính như chữ gốc:</p>\n<table>\n<thead><tr><th>Chữ trong tên</th><th>Tính như</th><th>Số</th></tr></thead>\n<tbody>\n<tr><td>Ă, Â</td><td>A</td><td>1</td></tr>\n<tr><td>Đ</td><td>D</td><td>4</td></tr>\n<tr><td>Ê</td><td>E</td><td>5</td></tr>\n<tr><td>Ô, Ơ</td><td>O</td><td>6</td></tr>\n<tr><td>Ư</td><td>U</td><td>3</td></tr>\n</tbody>\n</table>\n<p>Lỗi hay gặp nhất là bỏ sót chữ Đ. Tên “Đặng” thành DANG: 4 + 1 + 5 + 7 = 17, rút gọn còn 8.</p>\n<h3>Nguyên âm và phụ âm</h3>\n<p>Nguyên âm gồm A, E, I, O, U, kể cả các dạng có dấu. Phụ âm là các chữ còn lại. Chữ Y theo quy tắc riêng: Y là nguyên âm chỉ khi không có nguyên âm nào đứng sát trước hoặc sau nó trong cùng tiếng, như trong LY, VY; đứng sát nguyên âm như trong NGUYEN, HUY, YEN thì Y là phụ âm. Đây là quy tắc Hiểu Bản Thân dùng; một vài nguồn khác xử lý tên như Huy theo cách ngược lại, nên kết quả có thể lệch.</p>\n<h2>Cách tính chỉ số từ tên khai sinh, từng bước</h2>\n<h3>Năm bước tính</h3>\n<ol>\n<li>Viết họ tên khai sinh đầy đủ, in hoa, không dấu.</li>\n<li>Ghi số dưới mỗi chữ theo bảng ở trên.</li>\n<li>Đánh dấu nguyên âm và phụ âm, xét riêng chữ Y.</li>\n<li>Cộng ba nhóm: nguyên âm cho linh hồn, phụ âm cho nhân cách, cả tên cho sứ mệnh.</li>\n<li>Rút gọn đến khi còn một chữ số; gặp 11, 22, 33 thì giữ nguyên.</li>\n</ol>\n<p>{{anh:2}}</p>\n<p>Phép kiểm nhanh: tổng nguyên âm cộng tổng phụ âm phải bằng tổng cả tên. Phần tính số chủ đạo từ ngày sinh có ở bài <a href=\"/blog/cach-tinh-than-so-hoc\">cách tính thần số học</a>.</p>\n<h3>Ví dụ hoàn chỉnh với tên Trần Minh Anh</h3>\n<p>Tên không dấu là TRAN MINH ANH (tên đặt ra để minh hoạ):</p>\n<table>\n<thead><tr><th>Tiếng</th><th>Chữ và số</th><th>Nguyên âm</th><th>Phụ âm</th><th>Tổng</th></tr></thead>\n<tbody>\n<tr><td>Trần</td><td>T2 R9 A1 N5</td><td>1</td><td>16</td><td>17</td></tr>\n<tr><td>Minh</td><td>M4 I9 N5 H8</td><td>9</td><td>17</td><td>26</td></tr>\n<tr><td>Anh</td><td>A1 N5 H8</td><td>1</td><td>13</td><td>14</td></tr>\n<tr><td>Cả tên</td><td></td><td>11</td><td>46</td><td>57</td></tr>\n</tbody>\n</table>\n<p>Linh hồn là 11, giữ nguyên vì là số Master. Nhân cách là 46, thành 10 rồi 1. Sứ mệnh là 57, thành 12 rồi 3. Kiểm chéo: 11 + 46 = 57, khớp. Nhập tên này vào công cụ cũng ra đúng 11, 1, 3.</p>\n<h3>Chữ Y và các số 11, 22 khi cộng</h3>\n<p>Với tên Huy (H8, U3, Y7): theo quy tắc ở trên, Y đứng sát U nên là phụ âm, linh hồn là 3, nhân cách là 8 + 7 = 15 rồi 6. Nguồn nào coi Y là nguyên âm sẽ ra linh hồn 1, nhân cách 8. Hai kết quả khác hẳn nhau, nên khi so với nơi khác, hỏi trước họ tính Y thế nào.</p>\n<p>Về số Master: 11, 22, 33 được giữ ở kết quả cuối và thường ghi 11/2, 22/4, 33/6 để nhớ số gốc. Tổng ra 29 thì cộng 2 + 9 = 11 rồi dừng, không rút tiếp xuống 2.</p>\n<h2>Ý nghĩa các con số tìm được từ tên</h2>\n<p>Mỗi con số mang một nhóm xu hướng, và nghĩa của nó đổi theo chỉ số nó nằm trong.</p>\n<h3>Bảng ý nghĩa từ 1 đến 9, 11 và 22</h3>\n<table>\n<thead><tr><th>Số</th><th>Linh hồn (điều bạn muốn)</th><th>Nhân cách (ấn tượng bên ngoài)</th><th>Sứ mệnh (cách phát huy)</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>Độc lập, tự quyết</td><td>Tự tin, chủ động</td><td>Dẫn dắt, khởi xướng</td></tr>\n<tr><td>2</td><td>Hoà hợp, được kết nối</td><td>Dịu dàng, dễ gần</td><td>Hợp tác, hoà giải</td></tr>\n<tr><td>3</td><td>Biểu đạt, sáng tạo</td><td>Cởi mở, hoạt bát</td><td>Giao tiếp, truyền cảm hứng</td></tr>\n<tr><td>4</td><td>Ổn định, trật tự</td><td>Nghiêm túc, đáng tin</td><td>Xây nền, làm đến nơi</td></tr>\n<tr><td>5</td><td>Tự do, trải nghiệm</td><td>Năng động, khó đoán</td><td>Thích nghi, đổi mới</td></tr>\n<tr><td>6</td><td>Yêu thương, gia đình</td><td>Ấm áp, có trách nhiệm</td><td>Chăm sóc, vun đắp</td></tr>\n<tr><td>7</td><td>Tìm hiểu, thời gian riêng</td><td>Điềm tĩnh, kín đáo</td><td>Nghiên cứu, chiều sâu</td></tr>\n<tr><td>8</td><td>Thành tựu, tự chủ tài chính</td><td>Mạnh mẽ, quyết đoán</td><td>Quản lý, dựng hệ thống</td></tr>\n<tr><td>9</td><td>Cống hiến, nhân ái</td><td>Rộng lượng</td><td>Phục vụ, tầm nhìn rộng</td></tr>\n<tr><td>11</td><td>Ý nghĩa tinh thần</td><td>Tinh tế, nhạy cảm</td><td>Soi sáng, truyền cảm hứng</td></tr>\n<tr><td>22</td><td>Muốn làm việc lớn, thực tế</td><td>Đĩnh đạc</td><td>Biến ý tưởng lớn thành việc thật</td></tr>\n</tbody>\n</table>\n<p>Bảng là từ khoá để gợi suy nghĩ; bài đầy đủ từng số, cả mặt sáng lẫn mặt tối, có ở mục <a href=\"/than-so/y-nghia-so\">ý nghĩa các con số</a>.</p>\n<h3>Đọc kết quả của Trần Minh Anh</h3>\n<p>Linh hồn 11/2, nhân cách 1, sứ mệnh 3. Bên trong, người này nhạy và hướng về điều có ý nghĩa tinh thần; bên ngoài, họ để lại ấn tượng chủ động, tự tin; khi làm việc, họ phát huy qua giao tiếp và sáng tạo. Chỗ đáng nhìn là khoảng cách giữa trong và ngoài: người khác thấy một người tự tin, còn chính họ có thể thấy mình mong manh hơn vẻ ngoài. Đó là câu để tự hỏi, không phải kết luận.</p>\n<h2>Biểu đồ tên: đếm số lặp và số thiếu trong tên</h2>\n<p>Biểu đồ tên đếm mỗi số từ 1 đến 9 xuất hiện bao nhiêu lần trong tên. Nó nhìn vào tần suất chứ không vào tổng, nên cho một góc khác với ba chỉ số cộng dồn.</p>\n<h3>Cách lập biểu đồ</h3>\n<p>Lấy dãy số của mọi chữ cái trong tên rồi đếm. Trần Minh Anh có mười một chữ cái, dãy số là 2, 9, 1, 5, 4, 9, 5, 8, 1, 5, 8.</p>\n<p>{{anh:3}}</p>\n<table>\n<thead><tr><th>Số</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>\n<tbody>\n<tr><td>Lần xuất hiện</td><td>2</td><td>1</td><td>0</td><td>1</td><td>3</td><td>0</td><td>0</td><td>2</td><td>2</td></tr>\n</tbody>\n</table>\n<p>Số 5 lặp ba lần vì cả ba chữ N đều là 5; số 3, 6, 7 vắng mặt. Trong công cụ, số lặp nhiều nhất được gọi là số đam mê ẩn.</p>\n<h3>Cách đọc số lặp và số thiếu</h3>\n<p>Số lặp nhiều được đọc là xu hướng đó nổi bật; số vắng mặt là xu hướng ít tự nhiên xuất hiện. Tên không có số 3 thì sự biểu đạt không phải điểm tự nhiên, có thể cần chủ động luyện hơn. Thiếu một số không phải khuyết điểm, chỉ là chỗ có thể tập.</p>\n<h3>Dùng bảng khi chọn tên con hay nghệ danh</h3>\n<p>Nhiều cha mẹ và người làm thương hiệu dùng bảng để thử tên. Cách hợp lý là coi nó là một yếu tố tham khảo, không để nó quyết định thay ý nghĩa, âm thanh và tình cảm của gia đình. Tên là thứ người ta gọi mỗi ngày cả đời, nên hãy <a href=\"/blog/ten-theo-ngu-hanh-6-buoc-chon-ten-co-y-nghia-va-de-dung\">chọn tên</a> trước, kiểm bảng sau.</p>\n<h2>Vì sao cùng một tên, mỗi nơi tính ra một kết quả</h2>\n<h3>Hai trường phái, hai bảng</h3>\n<p>Ngoài Pythagoras còn có trường phái Chaldea, dùng số 1 đến 8 và không gán số 9 cho chữ nào. Bảng Chaldea mà Hiểu Bản Thân dùng:</p>\n<table>\n<thead><tr><th>Số</th><th>Chữ cái theo Chaldea</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>A, I, J, Q, Y</td></tr>\n<tr><td>2</td><td>B, K, R</td></tr>\n<tr><td>3</td><td>C, G, L, S</td></tr>\n<tr><td>4</td><td>D, M, T</td></tr>\n<tr><td>5</td><td>E, H, N, X</td></tr>\n<tr><td>6</td><td>U, V, W</td></tr>\n<tr><td>7</td><td>O, Z</td></tr>\n<tr><td>8</td><td>F, P</td></tr>\n</tbody>\n</table>\n<p>Thử với tên Minh: Pythagoras cho 4 + 9 + 5 + 8 = 26, rút gọn 8; Chaldea cho 4 + 1 + 5 + 5 = 15, rút gọn 6. Không bên nào sai, mỗi bên một “ngôn ngữ”.</p>\n<h3>Những chỗ lệch nhỏ hơn</h3>\n<p>Ba điểm lệch nữa hay gặp: cách xử lý chữ Y; tên dùng để tính (khai sinh, thường gọi, có bỏ tên đệm không); và cách rút gọn, khi một phép cộng giữa chừng ra 11 hoặc 22 mà trang đó giữ hay bỏ. Cũng nên cẩn thận với lỗi cộng tay ở các bài hướng dẫn: cộng nhầm một chữ số hay bỏ sót chữ Đ rất dễ xảy ra.</p>\n<h3>Cách đối chiếu khi hai nguồn lệch</h3>\n<ol>\n<li>Xác định mỗi nguồn dùng bảng nào và tính chữ Y ra sao.</li>\n<li>Tính lại bằng bảng Pythagoras với tên khai sinh, ghi rõ giả định của mình.</li>\n<li>Vẫn lệch thì chọn một cách và giữ nhất quán, đừng nhảy qua lại tìm kết quả “hợp ý”.</li>\n</ol>\n<h2>Bắt đầu từ chính cái tên của bạn</h2>\n<p>Bảng chữ cái thần số học rất ngắn: chín số, hai mươi sáu chữ, một vòng lặp. Phần khó nằm ở quy ước quanh nó: bỏ dấu đúng, tách nguyên âm với phụ âm, giữ số Master, xử lý chữ Y nhất quán. Làm đúng những điều đó là tự tính được linh hồn, nhân cách, sứ mệnh mà không cần ai tính hộ. Muốn kiểm bài làm, nhập tên vào <a href=\"/than-so\">công cụ thần số học</a>: mỗi chỉ số có phần “Cách tính” ghi từng chữ và từng phép cộng.</p>\n<p><strong>Đọc tiếp:</strong> <a href=\"/blog/than-so-hoc-la-gi\">thần số học là gì</a> · <a href=\"/blog/ten-than-so-hoc\">tên trong thần số học</a>.</p>",
+  "hoi_dap": [
+    {
+      "cau_hoi": "Bảng chữ cái thần số học gồm những gì?",
+      "tra_loi": "Là bảng quy đổi 26 chữ cái Latinh thành số từ 1 đến 9 theo hệ Pythagoras: A, J, S là 1; B, K, T là 2; C, L, U là 3; D, M, V là 4; E, N, W là 5; F, O, X là 6; G, P, Y là 7; H, Q, Z là 8; I, R là 9."
+    },
+    {
+      "cau_hoi": "Tên có dấu tiếng Việt tính thế nào?",
+      "tra_loi": "Bỏ dấu thanh, chữ có mũ hay móc tính như chữ gốc: Ă, Â thành A; Ê thành E; Ô, Ơ thành O; Ư thành U; Đ thành D. Ví dụ “Đặng” thành DANG, tổng 17, rút gọn 8."
+    },
+    {
+      "cau_hoi": "Chữ Y là nguyên âm hay phụ âm?",
+      "tra_loi": "Theo quy tắc Hiểu Bản Thân dùng, Y là nguyên âm chỉ khi không có nguyên âm nào đứng sát trước hoặc sau nó trong cùng tiếng, như LY, VY. Đứng sát nguyên âm như NGUYEN, HUY, YEN thì Y là phụ âm."
+    },
+    {
+      "cau_hoi": "Nên tính theo tên khai sinh hay tên thường gọi?",
+      "tra_loi": "Bắt đầu bằng tên khai sinh đầy đủ, vì đó là lớp nền không đổi. Tên thường gọi tính thêm để so: nếu khác, nó cho thấy hình ảnh bạn chủ động chọn trình bày."
+    },
+    {
+      "cau_hoi": "Vì sao cùng một tên mà mỗi trang ra một số?",
+      "tra_loi": "Thường do bảng khác nhau (Pythagoras hay Chaldea), cách xử lý chữ Y, tên dùng để tính và cách giữ số Master. Ví dụ tên Minh ra 8 theo Pythagoras nhưng 6 theo Chaldea."
+    }
+  ],
+  "nguon": [
+    {
+      "ten": "L. Dow Balliett – The Philosophy of Numbers (1908)"
+    },
+    {
+      "ten": "Cheiro – Cheiro's Book of Numbers (1926)"
+    },
+    {
+      "ten": "Britannica – Numerology",
+      "url": "https://www.britannica.com/topic/numerology"
+    },
+    {
+      "ten": "Hiểu Bản Thân – ví dụ Trần Minh Anh tính bằng engine Thần số (quy tắc chữ Y cố định), ngày 14/12/2026"
+    }
+  ],
+  "so_ngoai_hop": [
+    "46",
+    "57"
+  ],
+  "bieu_do": {
+    "vi_tri": "Cách lập biểu đồ",
+    "tieu_de": "Biểu đồ tên Trần Minh Anh: số nào lặp, số nào thiếu",
+    "phu": "Số lần mỗi số từ 1 đến 9 xuất hiện trong 11 chữ cái",
+    "cot": [
+      {
+        "nhan": "1",
+        "gia_tri": 2,
+        "nhan_so": "2 lần"
+      },
+      {
+        "nhan": "2",
+        "gia_tri": 1,
+        "nhan_so": "1 lần"
+      },
+      {
+        "nhan": "3",
+        "gia_tri": 0,
+        "nhan_so": "0 lần"
+      },
+      {
+        "nhan": "4",
+        "gia_tri": 1,
+        "nhan_so": "1 lần"
+      },
+      {
+        "nhan": "5",
+        "gia_tri": 3,
+        "nhan_so": "3 lần"
+      },
+      {
+        "nhan": "6",
+        "gia_tri": 0,
+        "nhan_so": "0 lần"
+      },
+      {
+        "nhan": "7",
+        "gia_tri": 0,
+        "nhan_so": "0 lần"
+      },
+      {
+        "nhan": "8",
+        "gia_tri": 2,
+        "nhan_so": "2 lần"
+      },
+      {
+        "nhan": "9",
+        "gia_tri": 2,
+        "nhan_so": "2 lần"
+      }
+    ],
+    "nhan_manh": [
+      4
+    ],
+    "alt": "Biểu đồ cột số lần mỗi số từ 1 đến 9 xuất hiện trong tên Trần Minh Anh: số 5 lặp ba lần, số 3, 6, 7 vắng mặt",
+    "chu_thich": "Số liệu: quy đổi tên TRAN MINH ANH theo bảng Pythagoras, khớp với kết quả công cụ thần số học của Hiểu Bản Thân."
+  }
+}
