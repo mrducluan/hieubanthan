@@ -57,6 +57,7 @@ import * as migration_20261212_090100_blog_hop_dot_1 from './20261212_090100_blo
 import * as migration_20261212_100000_blog_hop_dot_2 from './20261212_100000_blog_hop_dot_2';
 import * as migration_20261212_100100_blog_hop_anh_bo_sung from './20261212_100100_blog_hop_anh_bo_sung';
 import * as migration_20261214_090000_blog_hop_dot_3 from './20261214_090000_blog_hop_dot_3';
+import * as migration_20261214_100000_bv_2_viet_lai_tru from './20261214_100000_bv_2_viet_lai_tru';
 
 export const migrations = [
   {
@@ -353,5 +354,10 @@ export const migrations = [
     up: migration_20261214_090000_blog_hop_dot_3.up,
     down: migration_20261214_090000_blog_hop_dot_3.down,
     name: '20261214_090000_blog_hop_dot_3',
+  },
+  {
+    up: migration_20261214_100000_bv_2_viet_lai_tru.up,
+    down: migration_20261214_100000_bv_2_viet_lai_tru.down,
+    name: '20261214_100000_bv_2_viet_lai_tru',
   },
 ];

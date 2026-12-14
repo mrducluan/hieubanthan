@@ -1,0 +1,172 @@
+{
+  "chu_de": "tru-phong-thuy",
+  "ngay": "2026-12-14",
+  "mo_hinh": "WMM2025",
+  "lech_tu": [
+    {
+      "noi": "Hà Nội",
+      "lech_tu": -1.7,
+      "tu_khuynh": 32
+    },
+    {
+      "noi": "Huế",
+      "lech_tu": -1.4,
+      "tu_khuynh": 23
+    },
+    {
+      "noi": "Đà Nẵng",
+      "lech_tu": -1.4,
+      "tu_khuynh": 22
+    },
+    {
+      "noi": "TP HCM",
+      "lech_tu": -0.6,
+      "tu_khuynh": 10
+    },
+    {
+      "noi": "Cần Thơ",
+      "lech_tu": -0.5,
+      "tu_khuynh": 8
+    }
+  ],
+  "cung_phi": [
+    {
+      "quai": "Khảm",
+      "nhom": "Đông tứ mệnh",
+      "huong": {
+        "Bắc": "Phục Vị",
+        "Đông Bắc": "Ngũ Quỷ",
+        "Đông": "Thiên Y",
+        "Đông Nam": "Sinh Khí",
+        "Nam": "Diên Niên",
+        "Tây Nam": "Tuyệt Mệnh",
+        "Tây": "Hoạ Hại",
+        "Tây Bắc": "Lục Sát"
+      }
+    },
+    {
+      "quai": "Ly",
+      "nhom": "Đông tứ mệnh",
+      "huong": {
+        "Bắc": "Diên Niên",
+        "Đông Bắc": "Hoạ Hại",
+        "Đông": "Sinh Khí",
+        "Đông Nam": "Thiên Y",
+        "Nam": "Phục Vị",
+        "Tây Nam": "Lục Sát",
+        "Tây": "Ngũ Quỷ",
+        "Tây Bắc": "Tuyệt Mệnh"
+      }
+    },
+    {
+      "quai": "Chấn",
+      "nhom": "Đông tứ mệnh",
+      "huong": {
+        "Bắc": "Thiên Y",
+        "Đông Bắc": "Lục Sát",
+        "Đông": "Phục Vị",
+        "Đông Nam": "Diên Niên",
+        "Nam": "Sinh Khí",
+        "Tây Nam": "Hoạ Hại",
+        "Tây": "Tuyệt Mệnh",
+        "Tây Bắc": "Ngũ Quỷ"
+      }
+    },
+    {
+      "quai": "Tốn",
+      "nhom": "Đông tứ mệnh",
+      "huong": {
+        "Bắc": "Sinh Khí",
+        "Đông Bắc": "Tuyệt Mệnh",
+        "Đông": "Diên Niên",
+        "Đông Nam": "Phục Vị",
+        "Nam": "Thiên Y",
+        "Tây Nam": "Ngũ Quỷ",
+        "Tây": "Lục Sát",
+        "Tây Bắc": "Hoạ Hại"
+      }
+    },
+    {
+      "quai": "Càn",
+      "nhom": "Tây tứ mệnh",
+      "huong": {
+        "Bắc": "Lục Sát",
+        "Đông Bắc": "Thiên Y",
+        "Đông": "Ngũ Quỷ",
+        "Đông Nam": "Hoạ Hại",
+        "Nam": "Tuyệt Mệnh",
+        "Tây Nam": "Diên Niên",
+        "Tây": "Sinh Khí",
+        "Tây Bắc": "Phục Vị"
+      }
+    },
+    {
+      "quai": "Khôn",
+      "nhom": "Tây tứ mệnh",
+      "huong": {
+        "Bắc": "Tuyệt Mệnh",
+        "Đông Bắc": "Sinh Khí",
+        "Đông": "Hoạ Hại",
+        "Đông Nam": "Ngũ Quỷ",
+        "Nam": "Lục Sát",
+        "Tây Nam": "Phục Vị",
+        "Tây": "Thiên Y",
+        "Tây Bắc": "Diên Niên"
+      }
+    },
+    {
+      "quai": "Cấn",
+      "nhom": "Tây tứ mệnh",
+      "huong": {
+        "Bắc": "Ngũ Quỷ",
+        "Đông Bắc": "Phục Vị",
+        "Đông": "Lục Sát",
+        "Đông Nam": "Tuyệt Mệnh",
+        "Nam": "Hoạ Hại",
+        "Tây Nam": "Sinh Khí",
+        "Tây": "Diên Niên",
+        "Tây Bắc": "Thiên Y"
+      }
+    },
+    {
+      "quai": "Đoài",
+      "nhom": "Tây tứ mệnh",
+      "huong": {
+        "Bắc": "Hoạ Hại",
+        "Đông Bắc": "Diên Niên",
+        "Đông": "Tuyệt Mệnh",
+        "Đông Nam": "Lục Sát",
+        "Nam": "Ngũ Quỷ",
+        "Tây Nam": "Thiên Y",
+        "Tây": "Phục Vị",
+        "Tây Bắc": "Sinh Khí"
+      }
+    }
+  ],
+  "vi_du_1992": {
+    "nam": {
+      "quai": "Cấn"
+    },
+    "nu": {
+      "quai": "Đoài"
+    }
+  },
+  "do_huong": [
+    {
+      "do_huong": 195,
+      "huong": "Nam",
+      "son_huong": "Đinh",
+      "toa": "Bắc",
+      "son_toa": "Quý",
+      "canh_bao": null
+    },
+    {
+      "do_huong": 202.5,
+      "huong": "Tây Nam",
+      "son_huong": "Mùi",
+      "toa": "Đông Bắc",
+      "son_toa": "Sửu",
+      "canh_bao": "ranh_gioi_8_huong"
+    }
+  ]
+}
