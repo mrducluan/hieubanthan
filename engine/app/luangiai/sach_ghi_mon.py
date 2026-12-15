@@ -111,6 +111,10 @@ _NHOM_HAN: list[tuple[str, str]] = [
     (r"化禄|禄存|禄", "loc"), (r"化权|权", "quyen"), (r"化科|科", "khoa"), (r"化忌|忌", "ky"),
 ]
 _PHU_DINH = _re.compile(r"[无不]\s*[见遇加会]?$")
+# DUYET-3: chữ 禄 / 权 / 吉 / 科 KHÔNG phải tên sao khi đứng trong từ thường — 衣禄 食禄 福禄 (cơm áo, lộc ăn), 官禄 (đường
+# quan), 权贵 大权 (quyền quý, quyền lớn), 则吉 皆吉 可吉 吉美 吉兆 (thì tốt, đều tốt…), 科第 (đỗ đạt). Bỏ trước khi dò sao,
+# kẻo câu chỉ hiện khi cung tình cờ có Hoá Lộc / Hoá Quyền / cát tinh.
+_KHONG_PHAI_SAO = _re.compile(r"(?<=[衣食福天财官])禄|禄(?=官)|权(?=贵)|(?<=[大之])权|(?<=[则可娶中皆铃化])吉|吉(?=[美兆])|科(?=[第甲名])")
 # Câu sách khoanh cung theo địa chi: "在子午宫", "巳亥陷宫", "辰戌旺宫"… (chữ 子 đứng một mình là "con" — không tính).
 _CHI_HAN = "子丑寅卯辰巳午未申酉戌亥"
 _CHI_VIET = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
@@ -148,6 +152,7 @@ def _dieu_kien_dat(han: str, sao: str, ten_sao: set[str], hoa: set[str], chi: st
         s = s.replace(h, "　")
     co = {"sat": bool(ten_sao & _SAT), "cat": bool(ten_sao & _CAT), "loc": "Lộc" in hoa or "Lộc Tồn" in ten_sao,
           "quyen": "Quyền" in hoa, "khoa": "Khoa" in hoa, "ky": "Kỵ" in hoa}
+    s = _KHONG_PHAI_SAO.sub("　", s)
     for mau, nhom in _NHOM_HAN:
         for m in _re.finditer(mau, s):
             phu = bool(_PHU_DINH.search(s[max(0, m.start() - 3):m.start()]))

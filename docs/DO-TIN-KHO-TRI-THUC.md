@@ -276,7 +276,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
 |---|---|---|---|---|---|---|
 | Bát tự |  |  |  |  | 14 |  |
-| Tử vi | 2 | 1 | 1 |  | 18 |  |
+| Tử vi | 2 | 1 | 4 |  | 15 |  |
 | Kinh Dịch |  | 1 |  |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
@@ -286,7 +286,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | 2 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 28 | 3 | 1 | 0 | 103 | 10 |
+| **Tổng** | 28 | 3 | 4 | 0 | 100 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -309,16 +309,16 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `bo_sung_sao.json` | Chưa duyệt |  |  |
 | Tử vi | `su_kien_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_ban_do_kb.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_cach_cuc.json` · **gốc** | Chưa duyệt |  |  |
+| Tử vi | `tuvi_cach_cuc.json` · **gốc** | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 1%) | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng mọi câu đổi (79 / ~6.100 chuỗi của ba tệp gốc, không có mẫu ngẫu nhiên câu không đổi) và duyệt 2026-12-15; báo cáo `docs/soat/2026-12-tuvi-goc.md`; gốc chưa soát: `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
 | Tử vi | `tuvi_co_thu.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_cung_sao_menh_kb.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_doi_song_kb.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | DUYET-2: chủ dự án đọc trang mẫu (mọi câu đổi nghĩa + 3 % câu ngẫu nhiên theo độ phơi) và duyệt 2026-12-15; kho gốc đối chiếu chưa soát; báo cáo `docs/soat/2026-12-tuvi_doi_song_kb.md`; gốc chưa soát: `tuvi_kb.json`, `tuvi_cach_cuc.json`, `tuvi_sach_ghi.json`, `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
+| Tử vi | `tuvi_doi_song_kb.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | DUYET-2: chủ dự án đọc trang mẫu (mọi câu đổi nghĩa + 3 % câu ngẫu nhiên theo độ phơi) và duyệt 2026-12-15; kho gốc đối chiếu chưa soát; báo cáo `docs/soat/2026-12-tuvi_doi_song_kb.md`; gốc chưa soát: `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
 | Tử vi | `tuvi_hai_nguoi_kb.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Tử vi | `tuvi_kb.json` · **gốc** | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 1%) | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng mọi câu đổi (79 / ~6.100 chuỗi của ba tệp gốc, không có mẫu ngẫu nhiên câu không đổi) và duyệt 2026-12-15; báo cáo `docs/soat/2026-12-tuvi-goc.md`; gốc chưa soát: `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
 | Tử vi | `tuvi_luan_hoi_kb.json` | Chủ dự án duyệt một phần | 2026-11-17 | LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt |
 | Tử vi | `tuvi_phi_hoa_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sach_ghi.json` · **gốc** | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 1%) | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng mọi câu đổi (79 / ~6.100 chuỗi của ba tệp gốc, không có mẫu ngẫu nhiên câu không đổi) và duyệt 2026-12-15; báo cáo `docs/soat/2026-12-tuvi-goc.md`; gốc chưa soát: `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
 | Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tro_luc_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | TL-2 |
@@ -446,9 +446,9 @@ trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của n
 | Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |
 | Liên mảng · kỹ thuật | `chu_y_kb.json` | Chưa duyệt |
 | Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |
-| Tử vi | `tuvi_kb.json` | Chưa duyệt |
-| Tử vi | `tuvi_cach_cuc.json` | Chưa duyệt |
-| Tử vi | `tuvi_sach_ghi.json` | Chưa duyệt |
+| Tử vi | `tuvi_kb.json` | Máy soát nội dung, chủ dự án duyệt mẫu |
+| Tử vi | `tuvi_cach_cuc.json` | Máy soát nội dung, chủ dự án duyệt mẫu |
+| Tử vi | `tuvi_sach_ghi.json` | Máy soát nội dung, chủ dự án duyệt mẫu |
 | Bát tự | `battu_kb.json` | Chưa duyệt |
 | Bát tự | `battu_sach_ghi.json` | Chưa duyệt |
 | Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |

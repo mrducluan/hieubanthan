@@ -73,7 +73,7 @@ def test_cua_4_loi_khong_nguoc_cau_sach():
     assert set(sn["da_ghi"]) == set(NO["sach_nguoc"]["da_ghi"]), f"đã gỡ doi_chieu — {NHAC}"
 
 
-@pytest.mark.parametrize("bo", list(dp.CHAY))
+@pytest.mark.parametrize("bo", list(dp.BO_LUAN))
 def test_cua_5_bai_cho_tre_khong_them_chuyen_nguoi_lon(bo):
     """TUOI-16: bài cho trẻ chưa đủ 16 tuổi. Nợ cũ lớn (phần lớn ô KB chưa có lời cho trẻ) — ghi tên từng cụm, chỉ giảm."""
     nay = cua_kb.tre()[bo]

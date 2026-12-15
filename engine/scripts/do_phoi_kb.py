@@ -38,13 +38,21 @@ BO_KHOA = {"cum_giong_ai", "cam_an_toan", "tang_2", "cum_chung_chung", "source",
            "can_doi_chieu", "nguon", "han", "am", "ma", "id", "slug", "tu_khoa", "ten_khac"}
 
 # Bộ chạy → tệp KB mà bộ chạy ấy là nơi hiện CHÍNH. Tệp không có bộ chạy thì chưa đo (ghi rõ, không báo "0 lần").
+GOC_TUVI = ("tuvi_kb.json", "tuvi_cach_cuc.json")
 BO_CHAY = {
     "tuvi": ["tuvi_doi_song_kb.json", "tuvi_luan_hoi_kb.json", "tuvi_y_bo_sung.json", "tuvi_sach_ghi.json",
              "chu_y_kb.json", "suc_khoe_kb.json", "tuvi_phi_hoa_kb.json", "tuvi_sao_luu_kb.json",
-             "sao_han_kb.json", "tuvi_trung_chau_cung.json", "tuvi_trung_chau_tinh_he.json", "tuvi_phi_hoa_luong.json"],
+             "sao_han_kb.json", "tuvi_trung_chau_cung.json", "tuvi_trung_chau_tinh_he.json", "tuvi_phi_hoa_luong.json",
+             *GOC_TUVI],
     "battu": ["battu_doi_song_kb.json", "battu_luan_hoi_kb.json"],
+    # Kho gốc Tử vi còn hiện ở hai nơi khác bài luận: lá số (nghĩa sao, cách cục, câu sách) và trang kiến thức.
+    "tuvi_la_so": list(GOC_TUVI),
+    "tuvi_trang": list(GOC_TUVI),
 }
-TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự"}
+TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự", "tuvi_la_so": "Lá số Tử vi (an sao)",
+          "tuvi_trang": "Trang kiến thức Tử vi (mỗi trang là một bài)"}
+# Loại trang kiến thức dựng từ kho gốc Tử vi.
+LOAI_TRANG_TUVI = ("sao", "cung", "sao_cung", "hoa_cung", "co_thu")
 
 
 def am_tiet(s: str) -> list[str]:
@@ -118,7 +126,28 @@ def chay_battu(d: dt.date, ti: int, gt: str) -> dict:
                    tom_tat_kieu="hop", tom_nho=True, gon_tre=True)
 
 
-CHAY = {"tuvi": chay_tuvi, "battu": chay_battu}
+def chay_la_so(d: dt.date, ti: int, gt: str) -> dict:
+    from app import tuvi_api as api
+    gio, phut = (0, 30) if ti == 0 else (23, 30) if ti == 12 else (2 * ti, 0)
+    return api.api_an_sao(api.TuanTrietInput(birth_date=d, birth_time=f"{gio:02d}:{phut:02d}", gender=gt,
+                                             vung="north"))
+
+
+CHAY = {"tuvi": chay_tuvi, "battu": chay_battu, "tuvi_la_so": chay_la_so}
+# Bộ chạy là BÀI LUẬN (có hộp, bộ lọc Tầng 2, bài cho trẻ) — cửa 1 và 5 của `cua_kb.py` chỉ xét các bộ này.
+BO_LUAN = ("tuvi", "battu")
+
+
+def nguon(bo: str, la: list[tuple[dt.date, int, str]]):
+    """→ (nhãn để báo lỗi, hàm dựng đầu ra, có phải bài cho trẻ) cho từng "bài" của bộ chạy."""
+    if bo == "tuvi_trang":
+        from app.kb import trang
+        for t in trang.danh_sach():
+            if t["loai"] in LOAI_TRANG_TUVI:
+                yield f"{t['loai']}/{t['slug']}", (lambda t=t: trang.lay(t["loai"], t["slug"])), False
+        return
+    for d, ti, gt in la:
+        yield f"{d} ti={ti} {gt}", (lambda d=d, ti=ti, gt=gt: CHAY[bo](d, ti, gt)), tuoi(d) < 16
 
 
 def do(bo: str, la: list[tuple[dt.date, int, str]]) -> dict:
@@ -152,16 +181,16 @@ def do(bo: str, la: list[tuple[dt.date, int, str]]) -> dict:
         return n
 
     kh.chan_tang_2 = boc
-    so_tre = loi = 0
+    so_tre = loi = so_bai = 0
     try:
-        for i, (d, ti, gt) in enumerate(la):
+        for i, (nhan, dung, tre) in enumerate(nguon(bo, la)):
+            so_bai += 1
             try:
-                bc = CHAY[bo](d, ti, gt)
+                bc = dung()
             except Exception as e:  # noqa: BLE001 — một lá lỗi không làm hỏng cả lượt đo; đếm và báo
                 loi += 1
-                print(f"  ! {bo} {d} ti={ti} {gt}: {type(e).__name__}: {e}", file=sys.stderr)
+                print(f"  ! {bo} {nhan}: {type(e).__name__}: {e}", file=sys.stderr)
                 continue
-            tre = tuoi(d) < 16
             so_tre += tre
             cb = cum_bao_cao(bc)
             for tep, ds in kb.items():
@@ -171,11 +200,11 @@ def do(bo: str, la: list[tuple[dt.date, int, str]]) -> dict:
                         if tre:
                             dem_tre[tep][duong] += 1
             if (i + 1) % 100 == 0:
-                print(f"  {bo}: {i + 1}/{len(la)}", file=sys.stderr)
+                print(f"  {bo}: {i + 1}", file=sys.stderr)
     finally:
         kh.chan_tang_2 = goc
     return {
-        "bo": bo, "so_la": len(la) - loi, "so_tre": so_tre, "loi": loi,
+        "bo": bo, "so_la": so_bai - loi, "so_tre": so_tre, "loi": loi,
         "tep": {tep: {"cau": {d: [dem[tep][d], dem_tre[tep][d]] for d, _s, _c, n in ds if n >= NGAN},
                       "ngan": sum(1 for *_x, n in ds if n < NGAN)} for tep, ds in kb.items()},
         "tang_2_bo": {k: dict(v.most_common()) for k, v in bi_bo.items()},
@@ -217,6 +246,8 @@ def ghi(kq: list[dict]) -> None:
                             "bo": r["bo"], "so_la": r["so_la"], "so_tre": r["so_tre"], "cau": t["cau"]},
                            ensure_ascii=False, indent=0, sort_keys=True) + "\n", "utf-8")
         dong.append("")
+        if r["bo"] not in BO_LUAN:
+            continue
         for nhom, ten in (("lon", "bài người lớn"), ("tre", "bài cho trẻ chưa đủ 16 tuổi")):
             bo = r["tang_2_bo"][nhom]
             dong += [f"### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — {ten}: {sum(bo.values())} lượt, {len(bo)} loại hộp", ""]
@@ -228,7 +259,7 @@ def ghi(kq: list[dict]) -> None:
                     dong.append(f"| … còn {len(bo) - 25} loại | | |")
                 dong.append("")
     (RA / "tang_2_bo.json").write_text(
-        json.dumps({r["bo"]: {"so_la": r["so_la"], "so_tre": r["so_tre"], **r["tang_2_bo"]} for r in kq},
+        json.dumps({r["bo"]: {"so_la": r["so_la"], "so_tre": r["so_tre"], **r["tang_2_bo"]} for r in kq if r["bo"] in BO_LUAN},
                    ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
     BAO_CAO.write_text("\n".join(dong) + "\n", "utf-8")
 

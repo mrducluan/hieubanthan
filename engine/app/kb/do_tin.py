@@ -364,6 +364,12 @@ DUYET: dict[str, dict] = {
                               "doi_chieu_voi": ["tuvi_sach_ghi.json"],
                               "ghi_chu": "DUYET-2: chủ dự án đọc trang mẫu (mọi câu đổi nghĩa + 3 % câu ngẫu nhiên theo độ phơi) và "
                                          "duyệt 2026-12-15; kho gốc đối chiếu chưa soát"},
+    **{f: {"kieu": "may_soat_noi_dung", "ngay": "2026-12-15", "ty_le_mau": 0.013,
+           "bao_cao": "docs/soat/2026-12-tuvi-goc.md",
+           "doi_chieu_voi": ["tu_vi_dau_so_toan_thu.json"],
+           "ghi_chu": "DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng mọi câu đổi "
+                      "(79 / ~6.100 chuỗi của ba tệp gốc, không có mẫu ngẫu nhiên câu không đổi) và duyệt 2026-12-15"}
+       for f in ("tuvi_kb.json", "tuvi_cach_cuc.json", "tuvi_sach_ghi.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
     "kinhdich_tra_loi.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-15",

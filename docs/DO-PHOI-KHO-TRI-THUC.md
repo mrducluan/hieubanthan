@@ -15,13 +15,15 @@ xem là KB thừa hay engine thiếu nhánh.
 | `tuvi_doi_song_kb.json` | 1664 | 643 | 584 | 94 | 343 | 491 câu | 55 |
 | `tuvi_luan_hoi_kb.json` | 501 | 388 | 26 | 4 | 83 | 208 câu | 327 |
 | `tuvi_y_bo_sung.json` | 825 | 200 | 89 | 18 | 518 | 135 câu | 1153 |
-| `tuvi_sach_ghi.json` | 1144 | 136 | 478 | 83 | 447 | 292 câu | 1574 |
+| `tuvi_sach_ghi.json` | 1146 | 143 | 508 | 87 | 408 | 312 câu | 1576 |
 | `chu_y_kb.json` | 245 | 24 | 9 | 2 | 210 | 12 câu | 260 |
 | `suc_khoe_kb.json` | 51 | 23 | 4 | 0 | 24 | 10 câu | 116 |
 | `tuvi_phi_hoa_kb.json` | 677 | 161 | 78 | 9 | 429 | 104 câu | 231 |
 | `tuvi_sao_luu_kb.json` | 21 | 21 | 0 | 0 | 0 | 16 câu | 8 |
 | `sao_han_kb.json` | 53 | 1 | 1 | 1 | 50 | 1 câu | 2 |
 | `tuvi_trung_chau_cung.json` | 1322 | 660 | 285 | 126 | 251 | 410 câu | 5215 |
+| `tuvi_kb.json` | 618 | 11 | 0 | 1 | 606 | 7 câu | 290 |
+| `tuvi_cach_cuc.json` | 372 | 1 | 2 | 1 | 368 | 1 câu | 277 |
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
 
@@ -37,4 +39,18 @@ xem là KB thừa hay engine thiếu nhánh.
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài cho trẻ chưa đủ 16 tuổi: 0 lượt, 0 loại hộp
+
+## Lá số Tử vi (an sao) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
+|---|---|---|---|---|---|---|---|
+| `tuvi_kb.json` | 618 | 340 | 0 | 0 | 278 | 102 câu | 290 |
+| `tuvi_cach_cuc.json` | 372 | 115 | 232 | 14 | 11 | 126 câu | 277 |
+
+## Trang kiến thức Tử vi (mỗi trang là một bài) — 243 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
+|---|---|---|---|---|---|---|---|
+| `tuvi_kb.json` | 618 | 28 | 223 | 113 | 254 | 196 câu | 290 |
+| `tuvi_cach_cuc.json` | 372 | 1 | 25 | 65 | 281 | 40 câu | 277 |
 
