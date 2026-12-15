@@ -21,6 +21,8 @@ export interface ViTriLuanGiai {
   cach_tinh?: CachTinh;
   /** Thẻ kiểm chứng (thay "Tự soi"): nét thường gặp của số để người dùng tự tích; null khi số = 0 / KB thiếu. */
   kiem_chung?: KiemChung | null;
+  /** ĐO-7: ≤ 2 câu nguyên văn Balliett (1908) về đúng con số + lời Việt — hiện ở "Vì sao nói vậy". */
+  sach_co_dien?: { sach: string; nguyen_van: string; nghia: string }[];
 }
 export interface KiemChung {
   cau_hoi: string;

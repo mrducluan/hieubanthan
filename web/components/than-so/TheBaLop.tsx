@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Calculator, ChevronDown } from "lucide-react";
 import { KhoiLop } from "./LopNoiDung";
 import { KiemChung } from "./KiemChung";
+import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { useChuThanSo } from "./chu-than-so";
 import { useDuong } from "@/components/khung/NgonNgu";
 
@@ -35,6 +36,10 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
           {vt.kiem_chung?.huong_lon && <p>{vt.kiem_chung.huong_lon}</p>}
           <p className={vt.kiem_chung?.huong_lon ? "mt-2" : undefined}><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("the.mat_toi")}</span> {vt.nghia.mat_toi}.</p>
           <p className="mt-2 text-xs text-fg-faint">{c("the.nguon", { nguon: vt.nghia.trich_nguon })}</p>
+          {/* ĐO-7: câu sách gốc của thần số Pitago hiện đại về đúng con số này (nguyên văn tiếng Anh + lời Việt). */}
+          {vt.sach_co_dien?.length ? (
+            <ViSao nho canCu={vt.sach_co_dien.map((t) => `${t.nghia} — ${t.sach}: “${t.nguyen_van}”`)} />
+          ) : null}
           <Link href={en ? d("/than-so/y-nghia-so", `/${vt.gia_tri}`) : `/than-so/y-nghia-so/so-${vt.gia_tri}`} className="mt-2 inline-block text-xs text-gold hover:underline">{c("the.doc_them", { so: String(vt.gia_tri) })}</Link>
         </KhoiLop>
       )}
