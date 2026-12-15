@@ -24,6 +24,7 @@
 | Nhân tướng | 6 | 2 |  | 1 | 2 |  |  |
 | Tarot | 1 |  | 1 |  | 1 |  |  |
 | Kỳ Môn |  | 1 |  |  | 1 |  |  |
+| Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số |  |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
 | Liên mảng · kỹ thuật |  | 1 |  |  | 18 |  | 7 |
@@ -189,6 +190,18 @@
 | Kỳ Môn | `ky_mon_kb.json` | cach | Có nguyên văn đối chiếu | điều kiện từng cách thử bằng ví dụ «假令» của sách (tests/test_ky_mon_cach.py); lời đời thường là tóm ý |
 | Kỳ Môn | `ky_mon_kb.json` | than | Tóm ý cổ thư, chưa khớp từng câu | Đợt 3A (5/8 thần có câu sách): 4 thần câu Cổ Kim Đồ Thư + Trực Phù câu Cảnh Hựu Độn Giáp Phù Ứng Kinh (kho ky_mon_phu_ung_tong_tong, chưa so bản in); Đằng Xà, Câu Trần, Chu Tước chưa có câu định nghĩa riêng nên giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py) |
 | Kỳ Môn | `ky_mon_kb.json` | viec | Tóm ý cổ thư, chưa khớp từng câu | Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py) |
+| Chiêm tinh | `chiem_tinh_cap_goc_kb.json` |  | Ban biên tập soạn | CT-NB đợt 2: lời riêng 35 cặp hành tinh × 3 nhóm góc chiếu (trùng / thuận / căng), bỏ cặp hai hành tinh chậm; ban biên tập tự viết, không trích sách; chủ dự án đọc duyệt 2026-12-10 |
+| Chiêm tinh | `chiem_tinh_cung_hoang_dao_kb.json` |  | Ban biên tập soạn | CHT-1: ban biên tập viết 12 cung hoàng đạo (điểm mạnh, điểm dễ vấp, tình yêu, công việc, việc nên làm) cho cụm /chiem-tinh/cung-hoang-dao, chủ dự án đọc duyệt 2026-12-09 |
+| Chiêm tinh | `chiem_tinh_du_bao_kb.json` |  | Ban biên tập soạn | CT-DB: nháp AI báo cáo chiêm tinh — 5 chủ đề đời sống theo nhà, Mộc tinh / Thổ tinh qua 12 nhà, lời chạm điểm gốc của 5 hành tinh chậm, năm hạn (annual profection — Valens, Anthology IV) và Điểm Phúc (Lot of Fortune — Ptolemy, Tetrabiblos III.10); ban biên tập tự viết, không trích nguyên văn, chủ dự án đọc duyệt 2026-12-10 |
+| Chiêm tinh | `chiem_tinh_goc_chieu_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI 5 góc chiếu Ptolemaic chính, chủ dự án đọc duyệt 2026-12-09 |
+| Chiêm tinh | `chiem_tinh_hanh_tinh_cung_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI 13 thiên thể × 12 cung Hoàng đạo, mọi ô viết riêng từng cung — Thuỷ / Kim / Hoả tinh đủ chi tiết, Mộc / Thổ tinh nét chung của người sinh cùng quãng, Thiên Vương / Hải Vương / Diêm Vương một dòng về thế hệ (nghĩa riêng ở nhà và góc chiếu), Chiron và hai Nút ngắn; theo truyền thống chiêm tinh phương Tây hiện đại, ban biên tập tự viết — chủ dự án đọc duyệt 2026-12-09 |
+| Chiêm tinh | `chiem_tinh_hanh_tinh_nha_kb.json` |  | Ban biên tập soạn | CT-NB đợt 1: 10 hành tinh × 12 nhà viết riêng từng ô (điểm sáng, nên để ý, việc ứng dụng), ban biên tập tự viết theo truyền thống chiêm tinh phương Tây, không trích sách; chủ dự án đọc duyệt 2026-12-10 |
+| Chiêm tinh | `chiem_tinh_hop_doi_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI đối chiếu tương tác 2 bản đồ sao Synastry không chấm điểm, chủ dự án đọc duyệt 2026-12-09 |
+| Chiêm tinh | `chiem_tinh_nha_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI 12 nhà & trục Asc/MC (Whole Sign & Placidus), ý chính từng nhà và Thiên Đỉnh × 12 cung viết riêng, chủ dự án đọc duyệt 2026-12-09 |
+| Chiêm tinh | `chiem_tinh_nhip_thang_kb.json` |  | Ban biên tập soạn | CT-NT: nhịp từng tháng của Báo cáo chiêm tinh — 12 tín hiệu (Mặt Trời / Thuỷ / Kim / Hoả tinh qua nhà gốc, đi lùi, trăng mới, trăng tròn, năm hạn chia tháng — Valens, Anthology IV, Mộc / Thổ tinh đổi nhà) × 6 mảng đời sống, mỗi ô có điểm tốt, cần lưu ý, việc nên làm; thêm mảng Sức khoẻ & nếp sống (SK-1); ban biên tập tự viết, không trích nguyên văn — chủ dự án đọc duyệt 2026-12-10 (bản phủ en/ cũng được duyệt 2026-12-10) |
+| Chiêm tinh | `chiem_tinh_noi_bat_kb.json` |  | Ban biên tập soạn | CT-NB đợt 1: lời khối "Điều nổi bật nhất của bản đồ sao" (chủ tinh bản đồ theo bảng nhà Ptolemy, cụm sao, nguyên tố / phẩm chất trội – thiếu, góc chiếu sát, hành tinh mạnh); ban biên tập tự viết, chủ dự án đọc duyệt 2026-12-10 |
+| Chiêm tinh | `chiem_tinh_transit_kb.json` |  | Ban biên tập soạn | CT-NB đợt 3: 724 mục transit (10 tổng quan, 120 hành tinh qua nhà, 594 góc chiếu) — ý rút từ Planets in Transit (Robert Hand, 1976; chủ dự án báo tác giả đã đồng ý, văn bản đang gửi), ban biên tập viết lại hoàn toàn (chế độ 1, không nguyên văn), lời sức khoẻ ở mức nhịp sinh hoạt; thêm câu giai đoạn của đợt + mảng diễn ra (ban biên tập viết); chủ dự án đọc duyệt 2026-12-10 |
+| Chiêm tinh | `chiem_tinh_van_han_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI chu kỳ Saturn/Jupiter/Solar Return & Transit, chủ dự án đọc duyệt 2026-12-09 |
 | Thần số | `bo_sung_cap_so.json` |  | Ban biên tập soạn |  |
 | Thần số | `bo_sung_nam_ca_nhan.json` |  | Ban biên tập soạn |  |
 | Thần số | `bo_sung_nghe.json` |  | Ban biên tập soạn |  |
@@ -252,6 +265,174 @@
 | Liên mảng · kỹ thuật | `tuan_hai_nguoi_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `ung_dung_co_dien_kb.json` |  | Ban biên tập soạn | Chặng 1: ứng dụng Ngũ hành, điều hoà Vận 9 & đối chiếu 2 phái. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap |
 | Liên mảng · kỹ thuật | `y_dinh_chung.json` |  | Ban biên tập soạn |  |
+
+## Chủ dự án đã đọc duyệt chưa (sổ duyệt)
+
+Sổ duyệt tách khỏi mức ở trên: mức nói lời truy được về đâu, sổ duyệt nói lời AI viết đã có người đọc chưa. Không
+mức nào là "đã thẩm định" của chuyên gia.
+
+| Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát, chủ dự án duyệt theo mẫu | Chưa duyệt | Không xét |
+|---|---|---|---|---|---|
+| Bát tự |  |  |  | 14 |  |
+| Tử vi | 2 | 1 |  | 19 |  |
+| Kinh Dịch |  |  |  | 6 | 3 |
+| Phong thuỷ |  | 1 |  | 10 |  |
+| Nhân tướng | 1 |  |  | 10 |  |
+| Tarot | 1 |  |  | 2 |  |
+| Kỳ Môn |  |  |  | 2 |  |
+| Chiêm tinh | 12 |  |  |  |  |
+| Thần số | 2 |  |  | 24 |  |
+| Lịch · tuổi · tập quán | 1 |  |  | 8 |  |
+| Liên mảng · kỹ thuật | 7 |  |  | 12 | 7 |
+| **Tổng** | 26 | 2 | 0 | 107 | 10 |
+
+| Mảng | Tệp | Duyệt | Ngày | Ghi chú |
+|---|---|---|---|---|
+| Bát tự | `battu_ban_do_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_dieu_hau.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_doi_song_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_luan_hoi_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_ngay_gio.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_sach_ghi.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_thien_ly_menh_cao.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_trich_thien_tuy_bo_chu.json` | Chưa duyệt |  |  |
+| Bát tự | `bo_sung_nhat_chu.json` | Chưa duyệt |  |  |
+| Bát tự | `bo_sung_thap_than.json` | Chưa duyệt |  |  |
+| Bát tự | `doanh_chu_gop_von_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `doanh_chu_lich_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `doanh_chu_quan_ly_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `bo_sung_cung.json` | Chưa duyệt |  |  |
+| Tử vi | `bo_sung_hoa_cung.json` | Chưa duyệt |  |  |
+| Tử vi | `bo_sung_sao.json` | Chưa duyệt |  |  |
+| Tử vi | `su_kien_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_ban_do_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_cach_cuc.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_co_thu.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_cung_sao_menh_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_doi_song_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_hai_nguoi_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_luan_hoi_kb.json` | Chủ dự án duyệt một phần | 2026-11-17 | LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt |
+| Tử vi | `tuvi_phi_hoa_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_phi_hoa_luong_672.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sach_ghi.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_tan_bien_nam_phai.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_tro_luc_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | TL-2 |
+| Tử vi | `tuvi_trung_chau_60_tinh_he.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_trung_chau_cung.json` | Chủ dự án đọc duyệt | 2026-11-30 | CD-C2: 660 mục Trung Châu theo cung |
+| Tử vi | `tuvi_tu_van_thai_tue.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_y_bo_sung.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `bo_sung_que.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_dich_lam.json` | Không xét |  | nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt |
+| Kinh Dịch | `kinhdich_doi_song.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_hao.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
+| Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
+| Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
+| Phong thuỷ | `phongthuy_cung_menh.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_do_thi.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_doi_song.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_kb.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_sach_ghi.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_tam_yeu.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chưa duyệt |  |  |
+| Nhân tướng | `chi_tay_kb.json` | Chưa duyệt |  |  |
+| Nhân tướng | `chi_tay_tay_kb.json` | Chưa duyệt |  |  |
+| Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_do_hinh.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_kb.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_lieu_trang.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chưa duyệt |  |  |
+| Nhân tướng | `tuong_do_anh_kb.json` | Chưa duyệt |  |  |
+| Nhân tướng | `tuong_menh_doi_chieu_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Tarot | `tarot_an_phu_nguoc_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Tarot | `tarot_greer_nguoc.json` | Chưa duyệt |  |  |
+| Tarot | `tarot_kb.json` | Chưa duyệt |  |  |
+| Kỳ Môn | `ky_mon_bi_kip_cuu_don.json` | Chưa duyệt |  |  |
+| Kỳ Môn | `ky_mon_kb.json` | Chưa duyệt |  |  |
+| Chiêm tinh | `chiem_tinh_cap_goc_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_cung_hoang_dao_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Chiêm tinh | `chiem_tinh_du_bao_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_goc_chieu_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Chiêm tinh | `chiem_tinh_hanh_tinh_cung_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Chiêm tinh | `chiem_tinh_hanh_tinh_nha_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_hop_doi_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Chiêm tinh | `chiem_tinh_nha_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Chiêm tinh | `chiem_tinh_nhip_thang_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_noi_bat_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_transit_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
+| Chiêm tinh | `chiem_tinh_van_han_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Thần số | `bo_sung_cap_so.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_nam_ca_nhan.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_nghe.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_no_nghiep.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_so.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_so_kep.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_tinh_yeu.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_ban_do.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_bieu_do.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_cap_so.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_chaldean.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_chan_dung.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_chi_so_phu.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_chi_so_ten.json` | Chủ dự án đọc duyệt | 2026-12-05 | TS-TEN |
+| Thần số | `thanso_da_phai_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Thần số | `thanso_depth.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_do_thi.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_doi_chieu.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_giai_thich.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_hom_nay.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_linh_vuc.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_meanings.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_noi_dau.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_phillips_kb.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_quan_he.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_xu_ly.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `gia_dinh_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `hoang_lich_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `ke_hoach_thang_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `nam_tong_quan_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `sao_han_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Lịch · tuổi · tập quán | `truong_phai.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
+| Liên mảng · kỹ thuật | `chan_dung_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `co_van_tam_tai_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
+| Liên mảng · kỹ thuật | `doanh_chu_cam_nang_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
+| Liên mảng · kỹ thuật | `dong_thuan_thong_ke.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `giao_thoa_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `go_nut_doi_song_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
+| Liên mảng · kỹ thuật | `goc_nhin.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `hoan_canh_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | EN-2 mục 5 + HC-2 / 2b / 2c |
+| Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `ten_en.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `tham_dinh.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `thuat_ngu_en.json` | Không xét |  |  |
+| Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `tuan_hai_nguoi_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `ung_dung_co_dien_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
+| Liên mảng · kỹ thuật | `y_dinh_chung.json` | Chưa duyệt |  |  |
 
 ## Cách nâng mức một phần
 

@@ -9,6 +9,14 @@
 ---
 
 
+## DUYET-1 — sổ duyệt kho tri thức (2026-12-15)
+
+- [ ] Xác nhận giúp em: `sinh_nuoc_ngoai_kb.json` và `truong_phai.json` ghi `bien_tap` trong tệp nhưng em không tìm thấy ngày anh duyệt — anh đã đọc hai tệp này chưa? (đang để "Chưa duyệt" ở `docs/DO-TIN-KHO-TRI-THUC.md`).
+- [ ] Không cần deploy gì (chỉ sổ nội bộ + báo cáo).
+
+---
+
+
 ## CN-2 — cầu nối Đông – Tây theo 5 mảng đời (2026-12-10)
 
 - [x] Đọc duyệt lời mục `cau_noi_v2` (VI + EN) — anh duyệt 2026-12-10.

@@ -308,6 +308,67 @@ SO: dict[str, dict] = {
 }
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# SỔ DUYỆT (DUYET-1, 2026-12-15) — "chủ dự án đã đọc lời này chưa?". Tách khỏi MỨC ở trên: mức nói lời truy được về đâu,
+# sổ duyệt nói AI viết xong đã có NGƯỜI đọc chưa. Nhãn `trang_thai` trong từng tệp KB KHÔNG dùng cho việc này (nó đi ra API,
+# quyết định index + dòng tác giả của trang kiến thức — đổi là đổi trang công khai), nên sổ duyệt là MỘT nguồn.
+#
+# - `chu_du_an`          — chủ dự án đọc trọn tệp và duyệt (bắt buộc có ngày).
+# - `chu_du_an_mot_phan` — chủ dự án mới duyệt một phần (ghi rõ phần nào); phần còn lại là nháp.
+# - `may_soat_mau`       — hai agent soát theo bằng chứng (kho nguồn · engine · luật dự án), chủ dự án đọc chỗ đổi nghĩa,
+#                          chỗ hai agent lệch nhau và một mẫu ngẫu nhiên (bắt buộc có ngày + tỉ lệ mẫu). KHÔNG phải đọc trọn.
+# - `chua`               — nháp AI / nháp ban biên tập chưa ai duyệt (mặc định của tệp không ghi trong sổ).
+# - `khong_xet`          — tệp kỹ thuật, hoặc chỉ có nguyên văn / bản dịch cổ (không có lời AI viết).
+#
+# Không mức nào ở đây là "đã thẩm định" (EEAT-1: thẩm định là việc của chuyên gia, sổ `tham_dinh.json`).
+KIEU_DUYET = ("chu_du_an", "chu_du_an_mot_phan", "may_soat_mau", "chua", "khong_xet")
+TEN_DUYET = {
+    "chu_du_an": "Chủ dự án đọc duyệt",
+    "chu_du_an_mot_phan": "Chủ dự án duyệt một phần",
+    "may_soat_mau": "Máy soát, chủ dự án duyệt theo mẫu",
+    "chua": "Chưa duyệt",
+    "khong_xet": "Không xét",
+}
+
+
+def _cd(ngay: str, ghi_chu: str = "") -> dict:
+    return {"kieu": "chu_du_an", "ngay": ngay, "ghi_chu": ghi_chu}
+
+
+DUYET: dict[str, dict] = {
+    **{f: _cd("2026-11-26", "Chặng 1–2") for f in (
+        "co_van_tam_tai_kb.json", "doanh_chu_cam_nang_kb.json", "go_nut_doi_song_kb.json", "ung_dung_co_dien_kb.json")},
+    "tuvi_trung_chau_cung.json": _cd("2026-11-30", "CD-C2: 660 mục Trung Châu theo cung"),
+    "hoan_canh_kb.json": _cd("2026-12-03", "EN-2 mục 5 + HC-2 / 2b / 2c"),
+    "tuvi_tro_luc_kb.json": _cd("2026-12-03", "TL-2"),
+    "thanso_chi_so_ten.json": _cd("2026-12-05", "TS-TEN"),
+    **{f: _cd("2026-12-09", "Chặng 3–4") for f in (
+        "su_vu_chien_thuat_kb.json", "tuong_menh_doi_chieu_kb.json", "thanso_da_phai_kb.json", "tarot_an_phu_nguoc_kb.json",
+        "trach_nhat_hiep_ky_kb.json", "chiem_tinh_cung_hoang_dao_kb.json", "chiem_tinh_hanh_tinh_cung_kb.json",
+        "chiem_tinh_nha_kb.json", "chiem_tinh_goc_chieu_kb.json", "chiem_tinh_van_han_kb.json", "chiem_tinh_hop_doi_kb.json")},
+    "astro_east_west_bridge_kb.json": _cd("2026-12-10", "Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10"),
+    **{f: _cd("2026-12-10", "CT-DB · CT-NB · CT-NT") for f in (
+        "chiem_tinh_du_bao_kb.json", "chiem_tinh_nhip_thang_kb.json", "chiem_tinh_hanh_tinh_nha_kb.json",
+        "chiem_tinh_noi_bat_kb.json", "chiem_tinh_cap_goc_kb.json", "chiem_tinh_transit_kb.json")},
+    "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
+                                   "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
+    "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
+                              "ghi_chu": "LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt"},
+    **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
+        ("kinhdich_legge.json", "nguyên văn Legge 1882"),
+        ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),
+        ("kinhdich_truyen_nghia.json", "bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI"))},
+}
+
+
+def duyet(tep: str) -> dict:
+    """Trạng thái duyệt của một tệp: {kieu, ngay?, ty_le_mau?, ghi_chu}. Tệp kỹ thuật = không xét; không ghi = chưa duyệt."""
+    if tep in DUYET:
+        return {"ngay": None, "ghi_chu": "", **DUYET[tep]}
+    kieu = "khong_xet" if (SO.get(tep) or {}).get("muc") == "he_thong" else "chua"
+    return {"kieu": kieu, "ngay": None, "ghi_chu": ""}
+
+
 def muc(tep: str, phan: str | None = None) -> str | None:
     """Mức của một tệp (hoặc một phần gốc trong tệp — phần không ghi riêng thì theo mức của tệp)."""
     t = SO.get(tep)

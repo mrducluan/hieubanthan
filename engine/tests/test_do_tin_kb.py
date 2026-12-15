@@ -109,3 +109,29 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
     # CT-NB đợt 1 + 2 + kho transit đợt 3 duyệt 2026-12-10).
     assert ai == set(), ai
     assert not ai & set(_tep_luat_tom_y())
+
+
+# ---- DUYET-1: sổ duyệt (chủ dự án đã đọc lời AI viết chưa)
+
+def test_so_duyet_hop_le():
+    for tep, x in do_tin.DUYET.items():
+        assert tep in do_tin.SO, f"{tep}: sổ duyệt ghi tệp không có trong sổ độ tin"
+        assert x["kieu"] in do_tin.KIEU_DUYET, tep
+        if x["kieu"] in ("chu_du_an", "chu_du_an_mot_phan", "may_soat_mau"):
+            assert re.fullmatch(r"20\d\d-\d\d-\d\d", x.get("ngay") or ""), f"{tep}: duyệt phải có ngày"
+        if x["kieu"] == "chu_du_an_mot_phan":
+            assert x.get("ghi_chu"), f"{tep}: duyệt một phần phải ghi phần nào"
+        if x["kieu"] == "may_soat_mau":
+            assert 0 < x.get("ty_le_mau", 0) <= 1, f"{tep}: duyệt theo mẫu phải ghi tỉ lệ mẫu chủ dự án đã đọc"
+            assert x.get("bao_cao"), f"{tep}: duyệt theo mẫu phải trỏ tới báo cáo soát"
+            assert (DATA.parents[3] / x["bao_cao"]).is_file(), f"{tep}: không thấy báo cáo soát {x['bao_cao']}"
+
+
+def test_tep_ky_thuat_khong_xet_tep_khac_mac_dinh_chua_duyet():
+    assert do_tin.duyet("ngay_cap_nhat.json")["kieu"] == "khong_xet"
+    assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", "may_soat_mau", "chu_du_an")
+    assert do_tin.duyet("hoan_canh_kb.json") == {"kieu": "chu_du_an", "ngay": "2026-12-03", "ghi_chu": "EN-2 mục 5 + HC-2 / 2b / 2c"}
+    # tệp he_thong không được ghi là đã duyệt lời (không có lời để duyệt)
+    for tep, x in do_tin.DUYET.items():
+        if do_tin.SO[tep]["muc"] == "he_thong":
+            assert x["kieu"] == "khong_xet", tep

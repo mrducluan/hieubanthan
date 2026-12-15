@@ -12,7 +12,7 @@ from app.kb import do_tin
 
 DOC = Path(__file__).resolve().parent.parent.parent / "docs" / "DO-TIN-KHO-TRI-THUC.md"
 MANG = {"battu": "Bát tự", "tuvi": "Tử vi", "kinhdich": "Kinh Dịch", "phongthuy": "Phong thuỷ", "nhantuong": "Nhân tướng",
-        "tarot": "Tarot", "kymon": "Kỳ Môn", "thanso": "Thần số", "lich": "Lịch · tuổi · tập quán", "chung": "Liên mảng · kỹ thuật"}
+        "tarot": "Tarot", "kymon": "Kỳ Môn", "chiemtinh": "Chiêm tinh", "thanso": "Thần số", "lich": "Lịch · tuổi · tập quán", "chung": "Liên mảng · kỹ thuật"}
 
 
 def dung() -> str:
@@ -37,6 +37,21 @@ def dung() -> str:
         for d in b:
             if d["mang"] == ma:
                 ra.append(f"| {ten} | `{d['tep']}` | {d['phan'] or ''} | {do_tin.TEN_MUC[d['muc']]} | {d['ghi_chu']} |")
+    dd = collections.Counter((d["mang"], do_tin.duyet(d["tep"])["kieu"]) for d in tep)
+    ra += ["", "## Chủ dự án đã đọc duyệt chưa (sổ duyệt)", "",
+           "Sổ duyệt tách khỏi mức ở trên: mức nói lời truy được về đâu, sổ duyệt nói lời AI viết đã có người đọc chưa. Không",
+           "mức nào là \"đã thẩm định\" của chuyên gia.", "",
+           "| Mảng | " + " | ".join(do_tin.TEN_DUYET[k] for k in do_tin.KIEU_DUYET) + " |", "|---|" + "---|" * len(do_tin.KIEU_DUYET)]
+    for ma, ten in MANG.items():
+        ra.append(f"| {ten} | " + " | ".join(str(dd[(ma, k)] or "") for k in do_tin.KIEU_DUYET) + " |")
+    ra.append("| **Tổng** | " + " | ".join(str(sum(dd[(ma, k)] for ma in MANG)) for k in do_tin.KIEU_DUYET) + " |")
+    ra += ["", "| Mảng | Tệp | Duyệt | Ngày | Ghi chú |", "|---|---|---|---|---|"]
+    for ma, ten in MANG.items():
+        for d in tep:
+            if d["mang"] == ma:
+                x = do_tin.duyet(d["tep"])
+                mau = f" (mẫu {x['ty_le_mau']:.0%})" if x.get("ty_le_mau") else ""
+                ra.append(f"| {ten} | `{d['tep']}` | {do_tin.TEN_DUYET[x['kieu']]}{mau} | {x['ngay'] or ''} | {x['ghi_chu']} |")
     ra += ["", "## Cách nâng mức một phần", "",
            "1. Nạp nguyên văn cổ thư công cộng vào `engine/fixtures/nguon/` (bộ nạp trong `engine/scripts/nap_*.py`).",
            "2. Thêm trường trích vào KB và viết test \"câu trích là chuỗi con nguyên văn\".",
