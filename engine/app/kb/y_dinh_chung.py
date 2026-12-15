@@ -8,6 +8,14 @@ from app.kb import nap
 
 _F = Path(__file__).parent / "data" / "y_dinh_chung.json"
 MO_DUN = ("kinhdich", "tuvi", "thanso", "battu", "phongthuy", "hom_nay")
+# ĐO-4 — tám bộ phân loại ý định giữ nguyên, chỉ ÁNH XẠ vào sổ chung: khoá trong `rieng` → bộ phân loại nguồn.
+BO_PHAN_LOAI = {
+    "kinhdich": "20 chủ đề hỏi quẻ (kinhdich_doi_song_kb)", "tuvi": "ý định hỏi đáp Tử vi (hoidap/tuvi.Y_DINH_KW)",
+    "thanso": "trụ nỗi đau thần số (thanso_noi_dau.json)", "hom_nay": "ý định Hôm nay (hom_nay.TU_KHOA_Y_DINH)",
+    "hoi_dap": "mảng của 'điều được hỏi' (hoidap/mo_dau.DIEU_HOI)", "tarot": "loại việc Tarot (tarot_cau_hoi.VIEC)",
+    "co_van": "việc của Cố vấn (co_van_hieu._VIEC)", "ke_hoach": "việc của Kế hoạch tháng (ke_hoach_thang_kb.viec)",
+    "kymon": "việc của Kỳ Môn (ky_mon_kb.viec)",
+}
 
 
 @nap.nho
@@ -49,3 +57,19 @@ def goi_mo(ma_chung: str, tru_mo_dun: str | None = None, toi_da: int = 3) -> dic
 
 def danh_sach() -> list[dict]:
     return [{"ma": ma, "ten": y["ten"], "mo_ta": y.get("mo_ta", "")} for ma, y in tat_ca().items()]
+
+
+def so(ma_chung: str) -> dict | None:
+    """ĐO-4 — một dòng của sổ ý định: tên + mọi mã riêng của từng bộ phân loại + điểm vào (link) từng mảng."""
+    y = tat_ca().get(ma_chung)
+    if not y:
+        return None
+    r = y.get("rieng") or {}
+    return {"ma": ma_chung, "ten": y["ten"], "mo_ta": y.get("mo_ta", ""),
+            "ma_rieng": {k: list(r.get(k) or []) for k in BO_PHAN_LOAI},
+            "tuvi_cung": r.get("tuvi_cung"), "thanso_linh_vuc": r.get("thanso_linh_vuc"),
+            "diem_vao": [{**x, "ten_mo_dun": ten_mo_dun(x["mo_dun"])} for x in y.get("lien_ket", [])]}
+
+
+def so_day_du() -> list[dict]:
+    return [so(ma) for ma in tat_ca()]

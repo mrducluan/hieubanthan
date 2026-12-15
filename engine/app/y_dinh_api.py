@@ -25,3 +25,9 @@ def api_goi_mo(ma: str = Query(min_length=2, max_length=40, pattern=r"^[a-z_]+$"
     if not ma_chung:
         raise HTTPException(404, detail="Không có ý định này" if ngon_ngu.la_viet() else "Intent not found.")
     return {"engine_version": ENGINE_VERSION, **(kb.goi_mo(ma_chung, mo_dun, toi_da) or {})}
+
+
+@router.get("/so")
+def api_so() -> dict:
+    """ĐO-4 — sổ ý định chung đầy đủ: mỗi ý định + mã riêng của từng bộ phân loại + điểm vào từng mảng (cho agent)."""
+    return {"engine_version": ENGINE_VERSION, "bo_phan_loai": kb.BO_PHAN_LOAI, "y_dinh": kb.so_day_du()}
