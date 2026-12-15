@@ -166,16 +166,33 @@ def phongthuy(quai: str | None, thanh_vien: list[dict] | None = None, ca_nhan: b
 
 
 # --------------------------------------------------------------------------------------- WS-5: Kinh Dịch (Lục Hào)
-def kinhdich(viec: str | None) -> list[dict]:
-    """WS-5 (2026-11-14) — "Sách xưa nói gì về việc bạn hỏi": câu nguyên văn Tăng San Bốc Dịch của chương ứng với việc
-    (mã `viec` của lớp trả lời theo việc). Chỉ câu nêu cách xem; việc không có chương phù hợp (sức khoẻ, con cái…) → [].
+def kinhdich(viec: str | None, pt: dict | None = None, que: dict | None = None) -> list[dict]:
+    """WS-5 (2026-11-14) — "Sách xưa nói gì về việc bạn hỏi": câu nguyên văn của chương ứng với việc (mã `viec` của lớp trả
+    lời theo việc). Chỉ câu nêu cách xem; việc không có chương phù hợp (sức khoẻ, con cái…) → [].
+    ĐO-7 / việc 6: thêm tối đa hai câu gắn theo CẤU TRÚC quẻ của chính người hỏi (`pt` = Lục Hào đã tính, `que` = quẻ) —
+    câu chỉ hiện khi quẻ đúng điều kiện ghi trong KB; hai sách cùng nói thì ghi cả hai nguồn, nói khác thì hiện cả hai.
     Bản Anh cùng số câu, lời qua mẫu `kd.sach_xua.*`."""
     from app.kb import kinhdich_tra_loi_kb as kbt  # noqa: PLC0415
+    from app.luangiai import kinhdich_sach_cau_truc as sct  # noqa: PLC0415
     tim = kbt.sach_xua_viec(viec) if viec else None
     if not tim:
         return []
     ma, m = tim
     # Tên sách / tên chương / lời giải nghĩa đọc thẳng từ KB (`en/kinhdich_tra_loi.json` ghi đè khi bản Anh) — một nguồn.
-    sach = kbt._lay("sach_xua_viec", "sach") or "Tăng San Bốc Dịch"
+    sach = m.get("sach") or kbt._lay("sach_xua_viec", "sach") or "Tăng San Bốc Dịch"
     ve = L("kd.sach_xua.ve", "Chương {chuong} — cách xem việc bạn hỏi", chuong=m["ten_chuong"])
-    return [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": m["y"], **_am(m)}]
+    ra = [{"loai": "viec", "ve": ve, "sach": sach, "han": m["han"], "y": m["y"], **_am(m)}]
+    ten_sach = kbt._lay("sach_cau_truc", "sach") or {}
+    for ma_ct, c in sct.chon(viec, pt, que, kbt._lay("sach_cau_truc", "muc") or {}):
+        if any(n["han"] in m["han"] for n in c["nguon"]):
+            continue                                     # câu đã nằm trong câu chung của chương → không nhắc lại
+        qh = c.get("quan_he")
+        ve_ct = (L("kd.sach_xua.ve_lech", "Hai sách nói khác nhau về quẻ của bạn") if qh == "lech" else
+                 L("kd.sach_xua.ve_khop", "Hai sách cùng ghi điều này về quẻ của bạn") if qh == "khop" else
+                 L("kd.sach_xua.ve_que", "Điều sách ghi về chính quẻ của bạn"))
+        han = "　／　".join(n["han"] for n in c["nguon"])
+        am = " / ".join(n["am"] for n in c["nguon"] if n.get("am"))
+        ra.append({"loai": "cau_truc", "ma": ma_ct, "ve": ve_ct, "quan_he": qh,
+                   "sach": " · ".join(ten_sach.get(n["sach"], n["sach"]) for n in c["nguon"]),
+                   "han": han, "y": c["y"], **_am({"am": am})})
+    return ra

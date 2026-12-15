@@ -14,12 +14,18 @@ from app.luangiai import sach_xua
 
 NGUON = Path(__file__).parent.parent / "fixtures" / "nguon" / "tang_san_boc_dich.json"
 VAN = chuan("".join(t["van"] for t in json.loads(NGUON.read_text("utf-8"))["thien"]))
+# ĐO-7: nhóm có `nguon: hks` lấy câu từ Hoàng Kim Sách (chương = tên thiên)
+HKS = {t["ten"]: chuan(t["van"]) for t in json.loads((NGUON.parent / "hoang_kim_sach.json").read_text("utf-8"))["thien"]}
 NHOM = kbt._lay("sach_xua_viec", "nhom")
 
 
 @pytest.mark.parametrize("ma", sorted(NHOM))
 def test_cau_la_nguyen_van_trong_dung_chuong(ma):
     m = NHOM[ma]
+    if m.get("nguon") == "hks":
+        assert chuan(m["han"]) in HKS[m["chuong"]], (ma, m["han"])
+        assert m["y"].strip() and m["viec"]
+        return
     i = VAN.find(chuan(m["chuong"]))
     assert i >= 0, m["chuong"]
     j = VAN.find(chuan(m["han"]), i)
