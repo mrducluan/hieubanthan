@@ -76,7 +76,7 @@ CHU_DE_Y: dict[str, str] = {
 KD_NHOM_Y: dict[str, str] = {
     "cau_tai": "kinh_doanh_tien", "vay_muon": "kinh_doanh_tien", "hop_tac": "quan_he", "cong_danh": "cong_viec",
     "thi_cu": "hoc_hanh", "phu_the": "tinh_cam", "xuat_hanh": "di_xa", "tranh_chap": "quan_he", "nha_cua": "nha_cua",
-    "dong_cu": "gia_dinh", "van_thu": "cong_viec",
+    "dong_cu": "gia_dinh", "van_thu": "cong_viec", "that_thoat": "kinh_doanh_tien",
 }
 NGUONG_KIEM_THU = 10   # dưới mức này coi là "mỏng" — chưa đủ để đo tỉ lệ trả lời thẳng
 

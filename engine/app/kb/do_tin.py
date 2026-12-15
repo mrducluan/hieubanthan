@@ -366,6 +366,8 @@ DUYET: dict[str, dict] = {
                                          "duyệt 2026-12-15; kho gốc đối chiếu chưa soát"},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
+    "kinhdich_tra_loi.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-15",
+                              "ghi_chu": "ĐO-7: chỉ lời Việt 52 câu sach_cau_truc; phần còn lại chưa duyệt"},
     "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
                               "ghi_chu": "LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (

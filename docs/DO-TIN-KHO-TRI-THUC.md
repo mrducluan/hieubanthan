@@ -277,7 +277,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 |---|---|---|---|---|---|---|
 | Bát tự |  |  |  |  | 14 |  |
 | Tử vi | 2 | 1 | 1 |  | 18 |  |
-| Kinh Dịch |  |  |  |  | 6 | 3 |
+| Kinh Dịch |  | 1 |  |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
 | Tarot | 1 |  |  |  | 2 |  |
@@ -286,7 +286,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | 2 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 28 | 2 | 1 | 0 | 104 | 10 |
+| **Tổng** | 28 | 3 | 1 | 0 | 103 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Chủ dự án duyệt một phần | 2026-12-15 | ĐO-7: chỉ lời Việt 52 câu sach_cau_truc; phần còn lại chưa duyệt |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
 | Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |

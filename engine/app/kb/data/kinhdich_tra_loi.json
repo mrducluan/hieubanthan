@@ -828,7 +828,7 @@
   }
  },
  "sach_cau_truc": {
-  "_ghi": "ĐO-7 / việc 6 (2026-12-15): câu sách gắn theo CẤU TRÚC quẻ — một câu chỉ hiện khi quẻ của chính người hỏi đúng điều kiện (`dieu_kien`, mọi điều kiện phải cùng đúng). Ứng viên do `scripts/ung_vien_sach_kinhdich.py` lọc từ đúng chương; câu và lời Việt do biên tập chọn và viết (nháp chờ chủ dự án duyệt). Mã hào: tai = Thê Tài, huynh = Huynh Đệ, quan = Quan Quỷ, phu = Phụ Mẫu, tu = Tử Tôn, the = Thế, ung = Ứng. `hao_chinh` phải là hào chính / phụ của việc hoặc hào nguyên, kỵ, cừu của chúng (test) — câu sách xem đúng hào mà lời đọc của engine xem. `quan_he`: khop = hai sách cùng nói, lech = hai sách nói khác (hiện cả hai, không chọn thay). Nguồn: hks = Hoàng Kim Sách (Lưu Cơ, Minh), tsbd = Tăng San Bốc Dịch (Dã Hạc lão nhân, Thanh; lời Giác Tử là lời người hiệu đính trong chính sách). Câu `han` là chuỗi con kho nguồn, nằm đúng chương (test).",
+  "_ghi": "ĐO-7 / việc 6 (2026-12-15): câu sách gắn theo CẤU TRÚC quẻ — một câu chỉ hiện khi quẻ của chính người hỏi đúng điều kiện (`dieu_kien`, mọi điều kiện phải cùng đúng). Ứng viên do `scripts/ung_vien_sach_kinhdich.py` lọc từ đúng chương; câu và lời Việt do biên tập chọn và viết (chủ dự án đọc duyệt lời Việt cả 52 câu ngày 2026-12-15). Mã hào: tai = Thê Tài, huynh = Huynh Đệ, quan = Quan Quỷ, phu = Phụ Mẫu, tu = Tử Tôn, the = Thế, ung = Ứng. `hao_chinh` phải là hào chính / phụ của việc hoặc hào nguyên, kỵ, cừu của chúng (test) — câu sách xem đúng hào mà lời đọc của engine xem. `quan_he`: khop = hai sách cùng nói, lech = hai sách nói khác (hiện cả hai, không chọn thay). Nguồn: hks = Hoàng Kim Sách (Lưu Cơ, Minh), tsbd = Tăng San Bốc Dịch (Dã Hạc lão nhân, Thanh; lời Giác Tử là lời người hiệu đính trong chính sách). Câu `han` là chuỗi con kho nguồn, nằm đúng chương (test).",
   "sach": {
    "hks": "Hoàng Kim Sách",
    "tsbd": "Tăng San Bốc Dịch"
@@ -897,7 +897,7 @@
       "am": "Phàm ngộ Tài hào sinh Thế, hợp Thế, khắc Thế, trì Thế, giai vị chi tài lai tựu ngã."
      }
     ],
-    "y": "Hào tiền trong quẻ đang hướng về hào của bạn (sinh, hợp, khắc, hoặc nằm ngay ở hào Thế). Hai sách cùng ghi: tiền tự tìm đến mình thì rốt cuộc dễ được. Lời chú cũ mà Tăng San Bốc Dịch dẫn lại kể bốn cách tiền tìm đến ấy; Dã Hạc dặn đừng câu nệ."
+    "y": "Hào tiền trong quẻ đang hướng về hào của bạn (sinh, hợp, khắc, hoặc nằm ngay ở hào Thế). Hai sách cùng ghi: tiền tự tìm đến mình thì rốt cuộc dễ được. Tăng San Bốc Dịch chép lại bốn cách tiền tìm đến ấy từ lời chú cũ, rồi dặn đừng câu nệ từng cách."
    },
    "tai_phuc_hoa_tai": {
     "viec": [
