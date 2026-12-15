@@ -350,6 +350,7 @@ DUYET: dict[str, dict] = {
     **{f: _cd("2026-12-10", "CT-DB · CT-NB · CT-NT") for f in (
         "chiem_tinh_du_bao_kb.json", "chiem_tinh_nhip_thang_kb.json", "chiem_tinh_hanh_tinh_nha_kb.json",
         "chiem_tinh_noi_bat_kb.json", "chiem_tinh_cap_goc_kb.json", "chiem_tinh_transit_kb.json")},
+    **{f: _cd("2026-12-15", "chủ dự án xác nhận đã đọc (DUYET-1)") for f in ("sinh_nuoc_ngoai_kb.json", "truong_phai.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
     "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",

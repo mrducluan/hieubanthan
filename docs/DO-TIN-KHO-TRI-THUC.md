@@ -282,9 +282,9 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kỳ Môn |  |  |  | 2 |  |
 | Chiêm tinh | 12 |  |  |  |  |
 | Thần số | 2 |  |  | 24 |  |
-| Lịch · tuổi · tập quán | 1 |  |  | 8 |  |
-| Liên mảng · kỹ thuật | 7 |  |  | 12 | 7 |
-| **Tổng** | 26 | 2 | 0 | 107 | 10 |
+| Lịch · tuổi · tập quán | 2 |  |  | 7 |  |
+| Liên mảng · kỹ thuật | 8 |  |  | 11 | 7 |
+| **Tổng** | 28 | 2 | 0 | 105 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -405,7 +405,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `sao_han_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Lịch · tuổi · tập quán | `truong_phai.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `truong_phai.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` | Chưa duyệt |  |  |
@@ -422,7 +422,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |
-| Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |  |  |

@@ -11,7 +11,7 @@
 
 ## DUYET-1 — sổ duyệt kho tri thức (2026-12-15)
 
-- [ ] Xác nhận giúp em: `sinh_nuoc_ngoai_kb.json` và `truong_phai.json` ghi `bien_tap` trong tệp nhưng em không tìm thấy ngày anh duyệt — anh đã đọc hai tệp này chưa? (đang để "Chưa duyệt" ở `docs/DO-TIN-KHO-TRI-THUC.md`).
+- [x] `sinh_nuoc_ngoai_kb.json` và `truong_phai.json`: anh xác nhận đã đọc, ghi duyệt 2026-12-15.
 - [ ] Không cần deploy gì (chỉ sổ nội bộ + báo cáo).
 
 ---
