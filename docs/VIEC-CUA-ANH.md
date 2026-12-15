@@ -9,6 +9,14 @@
 ---
 
 
+## DUYET-1 — sổ duyệt kho tri thức (2026-12-15)
+
+- [x] `sinh_nuoc_ngoai_kb.json` và `truong_phai.json`: anh xác nhận đã đọc, ghi duyệt 2026-12-15.
+- [ ] Không cần deploy gì (chỉ sổ nội bộ + báo cáo).
+
+---
+
+
 ## CN-2 — cầu nối Đông – Tây theo 5 mảng đời (2026-12-10)
 
 - [x] Đọc duyệt lời mục `cau_noi_v2` (VI + EN) — anh duyệt 2026-12-10.
