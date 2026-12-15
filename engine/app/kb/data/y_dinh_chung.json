@@ -61,6 +61,31 @@
         ],
         "battu": [
           "su_nghiep"
+        ],
+        "tarot": [
+          "doi_viec",
+          "nghi_viec",
+          "nhan_viec",
+          "phong_van",
+          "thang_chuc",
+          "khoi_nghiep",
+          "du_an"
+        ],
+        "co_van": [
+          "ra_lam_rieng",
+          "chuyen_viec"
+        ],
+        "ke_hoach": [
+          "doi_viec",
+          "ky_ket"
+        ],
+        "kymon": [
+          "ky_ket",
+          "giay_to",
+          "chinh_doi_ngu"
+        ],
+        "hoi_dap": [
+          "cong_viec"
         ]
       }
     },
@@ -122,6 +147,32 @@
         ],
         "battu": [
           "su_nghiep"
+        ],
+        "tarot": [
+          "dau_tu",
+          "vay_no",
+          "mua_ban",
+          "tiet_kiem"
+        ],
+        "co_van": [
+          "gop_von",
+          "mo_rong",
+          "mo_quan",
+          "mo_cua_hang",
+          "dau_tu"
+        ],
+        "ke_hoach": [
+          "khoi_su",
+          "mua_xe"
+        ],
+        "kymon": [
+          "thu_no",
+          "mo_thi_truong",
+          "ra_mat",
+          "canh_tranh"
+        ],
+        "hoi_dap": [
+          "tien_bac"
         ]
       }
     },
@@ -181,6 +232,23 @@
         ],
         "battu": [
           "tong_quan"
+        ],
+        "tarot": [
+          "to_tinh",
+          "quay_lai",
+          "chia_tay",
+          "ket_hon",
+          "hen_ho"
+        ],
+        "co_van": [
+          "tinh_cam"
+        ],
+        "ke_hoach": [
+          "cuoi_hoi"
+        ],
+        "kymon": [],
+        "hoi_dap": [
+          "tinh_cam"
         ]
       }
     },
@@ -196,7 +264,7 @@
         {
           "mo_dun": "tuvi",
           "duong": "/tu-vi",
-          "nhan": "Xem cung Tử Tức, Phụ Mẫu"
+          "nhan": "Xem cung Tử Nữ, Phụ Mẫu"
         },
         {
           "mo_dun": "thanso",
@@ -222,7 +290,7 @@
         "tuvi": [
           "hoc_hanh_con"
         ],
-        "tuvi_cung": "Tử Tức",
+        "tuvi_cung": "Tử Nữ",
         "thanso": [
           "tinh_cam_gia_dinh"
         ],
@@ -235,6 +303,18 @@
         ],
         "battu": [
           "tong_quan"
+        ],
+        "tarot": [
+          "gia_dinh"
+        ],
+        "co_van": [
+          "gia_dao"
+        ],
+        "ke_hoach": [],
+        "kymon": [],
+        "hoi_dap": [
+          "gia_dinh",
+          "con_cai"
         ]
       }
     },
@@ -288,6 +368,17 @@
         ],
         "battu": [
           "ngu_hanh"
+        ],
+        "tarot": [
+          "hoc_thi"
+        ],
+        "co_van": [],
+        "ke_hoach": [
+          "hoc_thi"
+        ],
+        "kymon": [],
+        "hoi_dap": [
+          "hoc_hanh"
         ]
       }
     },
@@ -347,6 +438,20 @@
         ],
         "battu": [
           "van"
+        ],
+        "tarot": [
+          "chuyen_nha"
+        ],
+        "co_van": [
+          "mua_nha"
+        ],
+        "ke_hoach": [
+          "mua_nha",
+          "xay_nha"
+        ],
+        "kymon": [],
+        "hoi_dap": [
+          "nha_cua"
         ]
       }
     },
@@ -394,6 +499,17 @@
         ],
         "battu": [
           "ngu_hanh"
+        ],
+        "tarot": [
+          "suc_khoe"
+        ],
+        "co_van": [
+          "suc_ben"
+        ],
+        "ke_hoach": [],
+        "kymon": [],
+        "hoi_dap": [
+          "suc_khoe"
         ]
       }
     },
@@ -440,6 +556,19 @@
         ],
         "battu": [
           "van"
+        ],
+        "tarot": [
+          "di_xa"
+        ],
+        "co_van": [],
+        "ke_hoach": [
+          "di_xa"
+        ],
+        "kymon": [
+          "di_xa"
+        ],
+        "hoi_dap": [
+          "di_xa"
         ]
       }
     },
@@ -488,6 +617,19 @@
         ],
         "battu": [
           "su_nghiep"
+        ],
+        "tarot": [
+          "hop_tac"
+        ],
+        "co_van": [],
+        "ke_hoach": [],
+        "kymon": [
+          "gap_go",
+          "hoa_giai"
+        ],
+        "hoi_dap": [
+          "quan_he",
+          "phap_ly"
         ]
       }
     },
@@ -539,7 +681,12 @@
         "phongthuy": [],
         "battu": [
           "van"
-        ]
+        ],
+        "tarot": [],
+        "co_van": [],
+        "ke_hoach": [],
+        "kymon": [],
+        "hoi_dap": []
       }
     },
     "ban_than": {
@@ -593,6 +740,15 @@
         "phongthuy": [],
         "battu": [
           "tong_quan"
+        ],
+        "tarot": [],
+        "co_van": [],
+        "ke_hoach": [],
+        "kymon": [
+          "tinh_tam"
+        ],
+        "hoi_dap": [
+          "ban_than"
         ]
       }
     }
@@ -605,6 +761,11 @@
     "phongthuy": "Phong thuỷ",
     "hom_nay": "Hôm nay",
     "xem_ngay": "Xem ngày tốt",
-    "tuoi": "Tuổi làm nhà"
+    "tuoi": "Tuổi làm nhà",
+    "tarot": "Tarot",
+    "kymon": "Kỳ Môn",
+    "co_van": "Hỏi một quyết định",
+    "ke_hoach": "Việc bạn định làm",
+    "hoi_dap": "Hỏi đáp"
   }
 }
