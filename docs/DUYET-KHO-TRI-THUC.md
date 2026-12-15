@@ -31,7 +31,7 @@ người quyết được. Chạy thử trên `tuvi_doi_song_kb.json`: `docs/soa
 Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và báo cáo soát là tệp trong `docs/soat/`. Không cái nào là "đã thẩm định"
 (EEAT-1).
 
-## Thứ tự đề xuất cho phần còn lại
+## Thứ tự cho phần còn lại (chủ dự án đồng ý 2026-12-15)
 
 | Đợt | Việc | Vì sao trước |
 |---|---|---|

@@ -133,6 +133,10 @@ NHAN_CO = {"nam_tuoi": "năm tuổi", "xung_tuoi": "năm xung tuổi", "va_tuoi"
            "xung_ngay": "dễ xáo trộn chỗ ở", "hinh_ngay": "dễ va chạm với người gần"}
 
 
+# DUYET-2 phương án a: dòng "Cần lưu ý ở từng mảng" không vào bài của trẻ < 16 tuổi khi chương của mảng đã bỏ
+MANG_BO_TRE = frozenset({"tien_bac", "cong_viec"})
+
+
 def vai_doc(tuoi: int | None) -> dict:
     """TUOI-16: ai đọc bài luận — `vai_doc` ("ban_than" | "cha_me") + `loi_vai_doc` (một câu đầu bài) khi người được xem
     chưa đủ 16 tuổi tròn: bài viết cho cha mẹ / người lớn đọc hộ về đứa trẻ (lời "Năm nay", "Vận hạn" đã dùng ô `nho`)."""

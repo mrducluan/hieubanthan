@@ -357,6 +357,11 @@ DUYET: dict[str, dict] = {
         "chiem_tinh_du_bao_kb.json", "chiem_tinh_nhip_thang_kb.json", "chiem_tinh_hanh_tinh_nha_kb.json",
         "chiem_tinh_noi_bat_kb.json", "chiem_tinh_cap_goc_kb.json", "chiem_tinh_transit_kb.json")},
     **{f: _cd("2026-12-15", "chủ dự án xác nhận đã đọc (DUYET-1)") for f in ("sinh_nuoc_ngoai_kb.json", "truong_phai.json")},
+    "tuvi_doi_song_kb.json": {"kieu": "may_soat_noi_dung", "ngay": "2026-12-15", "ty_le_mau": 0.03,
+                              "bao_cao": "docs/soat/2026-12-tuvi_doi_song_kb.md",
+                              "doi_chieu_voi": ["tuvi_sach_ghi.json"],
+                              "ghi_chu": "DUYET-2: chủ dự án đọc trang mẫu (mọi câu đổi nghĩa + 3 % câu ngẫu nhiên theo độ phơi) và "
+                                         "duyệt 2026-12-15; kho gốc đối chiếu chưa soát"},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
     "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
