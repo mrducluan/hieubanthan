@@ -57,7 +57,7 @@
   "ket": {
    "nhan": "việc đã tới cuối",
    "nghieng": "chua_voi",
-   "y": "lời hào ở chỗ cùng cực: việc đã tới hồi kết, cố kéo thêm là hỏng",
+   "y": "lời hào ở chỗ cùng cực: việc đã tới hồi kết, cố kéo thêm dễ hao công",
    "vap": "không chịu khép lại việc đã hết đà",
    "nen": "khép lại gọn, rút kinh nghiệm, dành sức cho việc mới"
   }
@@ -72,7 +72,7 @@
   "2.1": "than_trong",
   "2.2": "tien",
   "2.3": "giu",
-  "2.4": "tien",
+  "2.4": "giu",
   "2.5": "tien",
   "2.6": "lui",
   "3.1": "hop_tac",
@@ -131,7 +131,7 @@
   "11.6": "lui",
   "12.1": "tien_giu",
   "12.2": "giu",
-  "12.3": "cho",
+  "12.3": "than_trong",
   "12.4": "tien",
   "12.5": "tien_giu",
   "12.6": "tien",
@@ -140,7 +140,7 @@
   "13.3": "cho",
   "13.4": "tien",
   "13.5": "hop_tac",
-  "13.6": "than_trong",
+  "13.6": "giu",
   "14.1": "tien",
   "14.2": "tien",
   "14.3": "tien_giu",
@@ -157,7 +157,7 @@
   "16.2": "giu",
   "16.3": "than_trong",
   "16.4": "hop_tac",
-  "16.5": "giu",
+  "16.5": "than_trong",
   "16.6": "than_trong",
   "17.1": "tien_giu",
   "17.2": "than_trong",
@@ -344,7 +344,7 @@
   "47.3": "lui",
   "47.4": "cho",
   "47.5": "cho",
-  "47.6": "tien",
+  "47.6": "tien_giu",
   "48.1": "lui",
   "48.2": "lui",
   "48.3": "cho",
@@ -353,7 +353,7 @@
   "48.6": "tien",
   "49.1": "giu",
   "49.2": "tien",
-  "49.3": "cho",
+  "49.3": "than_trong",
   "49.4": "tien",
   "49.5": "tien",
   "49.6": "giu",
@@ -426,13 +426,13 @@
   "61.1": "giu",
   "61.2": "hop_tac",
   "61.3": "than_trong",
-  "61.4": "tien",
+  "61.4": "giu",
   "61.5": "hop_tac",
   "61.6": "lui",
   "62.1": "lui",
   "62.2": "tien_giu",
   "62.3": "lui",
-  "62.4": "cho",
+  "62.4": "than_trong",
   "62.5": "cho",
   "62.6": "lui",
   "63.1": "cho",
@@ -498,7 +498,7 @@
    "ten": "khi nào",
    "cau_dau": {
     "co": "Việc đang có đà, thời điểm gần: {ly_do}.",
-    "dieu_kien": "Sẽ tới, nhưng cần thêm một nhịp: {ly_do}.",
+    "dieu_kien": "Có thể tới, nhưng cần thêm một nhịp: {ly_do}.",
     "chua_voi": "Chưa phải lúc này: {ly_do}.",
     "chua": "Trước mắt chưa thấy mốc: {ly_do}."
    }
@@ -506,10 +506,10 @@
   "cach_lam": {
    "ten": "nên làm thế nào",
    "cau_dau": {
-    "co": "Cách đúng lúc này là {nen}: {ly_do}.",
-    "dieu_kien": "Cách đúng lúc này là {nen}: {ly_do}.",
-    "chua_voi": "Cách đúng lúc này là {nen}: {ly_do}.",
-    "chua": "Cách đúng lúc này là {nen}: {ly_do}."
+    "co": "Cách hợp lúc này là {nen}: {ly_do}.",
+    "dieu_kien": "Cách hợp lúc này là {nen}: {ly_do}.",
+    "chua_voi": "Cách hợp lúc này là {nen}: {ly_do}.",
+    "chua": "Cách hợp lúc này là {nen}: {ly_do}."
    }
   },
   "tong_quat": {
@@ -572,7 +572,7 @@
    "chinh": "Thê Tài",
    "ky": "Huynh Đệ",
    "ten": "hào đại diện cho khoản tiền",
-   "ten_ky": "hào người nợ / người làm hao tiền"
+   "ten_ky": "hào hao tiền, người tranh phần"
   },
   "mua_nha": {
    "chinh": "Phụ Mẫu",
@@ -650,20 +650,20 @@
   },
   "khac": {
    "chinh": "Ứng",
-   "ten": "hào đại diện cho việc được hỏi"
+   "ten": "hào phía bên kia, đối tượng của việc"
   }
  },
  "the_ung": {
-  "ung_sinh_the": "{nguoi} đang hướng về phía bạn, có ý đỡ bạn",
-  "the_sinh_ung": "bạn đang là người bỏ ra nhiều hơn; {nguoi} nhận nhiều hơn cho",
+  "ung_sinh_the": "thế đang nghiêng về phía {nguoi} đỡ bạn",
+  "the_sinh_ung": "bạn đang là bên bỏ ra nhiều hơn; phía {nguoi} đang ở thế nhận",
   "ung_khac_the": "{nguoi} đang gây sức ép lên bạn, chưa thuận",
   "the_khac_ung": "bạn đang nắm thế chủ động, nhưng dễ ép {nguoi} quá tay",
   "ty_hoa": "hai bên ngang nhau — thuận hay không tuỳ hai người có nói rõ với nhau hay chưa"
  },
  "trang_thai_nguoi_kia": {
-  "tuan_khong": "{nguoi} chưa thật sự có mặt trong việc này — lòng còn để ngỏ",
-  "nguyet_pha": "{nguoi} tháng này đang bị kéo đi chỗ khác, chưa dồn tâm cho chuyện này",
-  "dong": "{nguoi} đang có thay đổi trong lòng",
+  "tuan_khong": "{nguoi} chưa thật sự dấn vào việc này — phía ấy còn để ngỏ",
+  "nguyet_pha": "phía {nguoi} tháng này đang bị việc khác kéo đi, chưa dồn sức cho chuyện này",
+  "dong": "phía {nguoi} đang có thay đổi",
   "vuong": "{nguoi} đang ở thế vững",
   "suy": "{nguoi} đang yếu thế hoặc chưa đủ sức lo chuyện này",
   "phuc": "{nguoi} chưa lộ ra trong quẻ — chuyện còn ở phía sau, chưa tới lúc thấy rõ"
@@ -679,7 +679,7 @@
   "nguyen_than_dong": "nguồn tiếp sức đang động: có chỗ dựa, nên dựa vào đó",
   "tuan_khong": "{ten} đang rơi vào khoảng trống — việc chưa tới lúc, qua khoảng này mới rõ",
   "nguyet_pha": "{ten} bị tháng này xung — tháng này khó, qua tháng tính lại",
-  "nhap_mo": "{ten} đang bị giam — việc kẹt, cần một cú mở",
+  "nhap_mo": "{ten} đang bị kẹt (nhập mộ) — việc chưa chạy, cần một cú mở",
   "hoa_xau": "hào động biến ra thế bất lợi ({loai}) — làm thì phải tính đường lui",
   "que_bien_xau": "việc đang chuyển sang thế của quẻ {bien} — phần sau mới là chỗ khó",
   "the_sinh_dung": "bạn đang bỏ ra nhiều hơn nhận",
@@ -751,7 +751,7 @@
     "chuong": "借貸章第七十七",
     "ten_chuong": "Vay mượn",
     "han": "世逢兄﹐何須開口﹐應空破﹐難遂我心﹐財若空破﹐休指望。子興財發可相求", "am": "Thế phùng Huynh, hà tu khai khẩu; Ứng không phá, nan toại ngã tâm; Tài nhược không phá, hưu chỉ vọng. Tử hưng Tài phát khả tương cầu.",
-    "y": "Hỏi chuyện vay mượn, sách xem ba chỗ: hào của bạn, hào người kia và hào tiền. Hào tiền trống rỗng thì đừng trông nhiều; hào nguồn tiền đang động thì có thể mở lời.",
+    "y": "Hỏi chuyện vay mượn, sách xem ba chỗ: hào của bạn, hào người kia và hào tiền. Hào của bạn gặp Huynh Đệ thì khỏi mở lời; hào người kia hay hào tiền trống, bị phá thì đừng trông nhiều; hào nguồn tiền vượng và hào tiền cùng phát thì mới nên cầu.",
     "viec": [
      "tien_no"
     ]
@@ -779,7 +779,7 @@
     "chuong": "童試章第四十九",
     "ten_chuong": "Đồng thí",
     "han": "父旺官興﹐堪期首選", "am": "Phụ vượng Quan hưng, kham kỳ thủ tuyển.",
-    "y": "Hỏi chuyện thi cử, sách xem hào bài thi, giấy báo (Phụ Mẫu) và hào danh vị (Quan Quỷ): cả hai cùng mạnh là dấu đỗ cao.",
+    "y": "Hỏi chuyện thi cử, sách xem hào bài thi, giấy báo (Phụ Mẫu) và hào danh vị (Quan Quỷ): cả hai cùng mạnh là dấu tốt, có thể mong thứ hạng cao.",
     "viec": [
      "thi_cu"
     ]
@@ -824,7 +824,7 @@
    },
    "dong_cu": {"chuong": "同居章第一百十四", "ten_chuong": "Đồng cư", "han": "與六親同居用六親與外人同居看應爻世爲己應爲人世應相合相生日月動爻生合世應者彼此俱祥", "am": "Dữ lục thân đồng cư dụng lục thân, dữ ngoại nhân đồng cư khán Ứng hào. Thế vi kỷ, Ứng vi nhân; Thế Ứng tương hợp tương sinh, nhật nguyệt động hào sinh hợp Thế Ứng giả, bỉ thử câu tường.", "y": "Chuyện trong nhà, sống chung: ở với người thân thì xem hào của người thân ấy, ở với người ngoài thì xem hào người kia (Ứng). Hào của bạn (Thế) và hào người kia hợp nhau, nuôi nhau thì hai bên đều yên.", "viec": ["gia_dinh"]},
    "van_thu": {"chuong": "聖上書叩閹獻策入條陳劾奏章第六十二", "ten_chuong": "Dâng thư, trình bày", "han": "旺父持世宜日月歲五以維持父母爲文書章奏持世合世奏必見準", "am": "Vượng Phụ trì Thế nghi nhật nguyệt tuế ngũ dĩ duy trì; Phụ Mẫu vi văn thư chương tấu, trì Thế hợp Thế tấu tất kiến chuẩn.", "y": "Giấy tờ, hồ sơ, đề xuất: sách lấy hào giấy tờ (Phụ Mẫu) làm chính. Hào này mạnh, nằm ở hào của bạn hoặc hợp với hào của bạn thì việc trình bày dễ được nhận.", "viec": ["giay_to"]},
-   "that_thoat": {"sach": "Hoàng Kim Sách", "nguon": "hks", "chuong": "27失脫〔附盜賊捕盜捉賊〕", "ten_chuong": "Mất mát", "han": "要識其中之得失須詳卦上之妻財", "am": "Yếu thức kỳ trung chi đắc thất, tu tường quái thượng chi Thê Tài.", "y": "Hỏi chuyện mất đồ, sách xem hào Thê Tài (món đồ): hào này còn mạnh, còn hiện trong quẻ thì đồ chưa đi xa; hào trống hay biến mất thì khó tìm lại.", "viec": ["mat_do"]}
+   "that_thoat": {"sach": "Hoàng Kim Sách", "nguon": "hks", "chuong": "27失脫〔附盜賊捕盜捉賊〕", "ten_chuong": "Mất mát", "han": "要識其中之得失須詳卦上之妻財", "am": "Yếu thức kỳ trung chi đắc thất, tu tường quái thượng chi Thê Tài.", "y": "Hỏi chuyện mất đồ, sách dặn: muốn biết được hay mất, phải xét kỹ hào Thê Tài (món đồ) trong quẻ.", "viec": ["mat_do"]}
   }
  },
  "sach_cau_truc": {

@@ -279,7 +279,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 |---|---|---|---|---|---|---|
 | Bát tự |  |  |  |  | 14 |  |
 | Tử vi | 6 | 1 |  |  | 15 |  |
-| Kinh Dịch |  | 1 |  |  | 5 | 3 |
+| Kinh Dịch |  |  | 1 |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
 | Tarot | 1 |  |  |  | 2 |  |
@@ -288,7 +288,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 33 | 3 | 0 | 0 | 100 | 10 |
+| **Tổng** | 33 | 2 | 1 | 0 | 100 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -335,7 +335,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Chủ dự án duyệt một phần | 2026-12-15 | ĐO-7: lời Việt 52 câu sach_cau_truc (chủ dự án đọc) + bản Anh 52 câu và that_thoat (agent đọc như người bản xứ soát); toàn bộ bản Anh en/ chủ dự án duyệt 2026-12-15; phần Việt còn lại chưa duyệt |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `kinhdich_kb.json`, `kinhdich_hao.json`, `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
 | Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
