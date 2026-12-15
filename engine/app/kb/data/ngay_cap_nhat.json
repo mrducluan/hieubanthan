@@ -1047,9 +1047,9 @@
    "sua": "2026-11-16"
   },
   "hoa_cung/hoa-khoa-cung-huynh-de": {
-   "bam": "2aec409d96d345cb",
+   "bam": "9770bbcecaf8479a",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "hoa_cung/hoa-khoa-cung-menh": {
    "bam": "4daa7c107b2aef4c",
@@ -1082,9 +1082,9 @@
    "sua": "2026-11-16"
   },
   "hoa_cung/hoa-khoa-cung-tai-bach": {
-   "bam": "4cee8ca12f4a1c66",
+   "bam": "bc4faddfa27bf3f0",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "hoa_cung/hoa-khoa-cung-tat-ach": {
    "bam": "7c7fe645da546244",
@@ -1207,9 +1207,9 @@
    "sua": "2026-11-16"
   },
   "hoa_cung/hoa-loc-cung-tat-ach": {
-   "bam": "fe87182521329792",
+   "bam": "a5092c9539519f37",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "hoa_cung/hoa-loc-cung-thien-di": {
    "bam": "8e2d06f8c0cf4371",
@@ -1242,9 +1242,9 @@
    "sua": "2026-11-16"
   },
   "hoa_cung/hoa-quyen-cung-phu-mau": {
-   "bam": "545435cd80e4eb0e",
+   "bam": "fa2c8a9fb19d1530",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "hoa_cung/hoa-quyen-cung-phu-the": {
    "bam": "89387bc5e86cfb14",
@@ -1252,9 +1252,9 @@
    "sua": "2026-11-16"
   },
   "hoa_cung/hoa-quyen-cung-phuc-duc": {
-   "bam": "01d656ba77b9a09c",
+   "bam": "62bc32d4f6c29f38",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "hoa_cung/hoa-quyen-cung-quan-loc": {
    "bam": "b430b610ef92b5ed",
@@ -2627,19 +2627,19 @@
    "sua": "2026-11-16"
   },
   "sao_cung/cu-mon-cung-dien-trach": {
-   "bam": "89d642c7a048772d",
+   "bam": "1cae3bbaa435db2b",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-huynh-de": {
-   "bam": "4942357cfe8558af",
+   "bam": "90015ac8cf22eb49",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-menh": {
-   "bam": "e8c63a68f0a47a13",
+   "bam": "e6365a68262ca9d8",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-no-boc": {
    "bam": "86e58d26de43a0af",
@@ -2647,19 +2647,19 @@
    "sua": "2026-11-16"
   },
   "sao_cung/cu-mon-cung-phu-mau": {
-   "bam": "c7d70a011e199604",
+   "bam": "631f5dd440ba05d0",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-phu-the": {
-   "bam": "8ab08f6a363d0246",
+   "bam": "605533e5561a5e81",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-phuc-duc": {
-   "bam": "931a5b7cdb079099",
+   "bam": "f6c79a67c9db1c7d",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-quan-loc": {
    "bam": "96318a1d3341dc2e",
@@ -2667,14 +2667,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/cu-mon-cung-tai-bach": {
-   "bam": "49b9ee9700eff774",
+   "bam": "3823da16db528f8c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-tat-ach": {
-   "bam": "f7c032d246d5b0a1",
+   "bam": "01bbb34c8a577ecd",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/cu-mon-cung-thien-di": {
    "bam": "df79f9abcc774239",
@@ -2702,9 +2702,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/liem-trinh-cung-no-boc": {
-   "bam": "fe87192e36e1dad5",
+   "bam": "895d5ffdcf367ffd",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/liem-trinh-cung-phu-mau": {
    "bam": "2802b50bb82d0f92",
@@ -2712,9 +2712,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/liem-trinh-cung-phu-the": {
-   "bam": "0ef4b08026237005",
+   "bam": "8784ef573765f7b5",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/liem-trinh-cung-phuc-duc": {
    "bam": "7b58c480c47fa785",
@@ -2732,9 +2732,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/liem-trinh-cung-tat-ach": {
-   "bam": "0d04b3e02c9a4417",
+   "bam": "537ede8c399aa2b1",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/liem-trinh-cung-thien-di": {
    "bam": "7f91f329d309ec3b",
@@ -2747,9 +2747,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-dien-trach": {
-   "bam": "f045c2223d8acbee",
+   "bam": "4db878ee858311fc",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/pha-quan-cung-huynh-de": {
    "bam": "28706805964eda78",
@@ -2767,9 +2767,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-phu-mau": {
-   "bam": "a2ee4ab2a68457b0",
+   "bam": "db6f39a24c155969",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/pha-quan-cung-phu-the": {
    "bam": "534f7b5365537c79",
@@ -2777,9 +2777,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-phuc-duc": {
-   "bam": "fd37a9169f3576f5",
+   "bam": "7aee61197916f78c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/pha-quan-cung-quan-loc": {
    "bam": "a54d643c97aa6cf1",
@@ -2792,9 +2792,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-tat-ach": {
-   "bam": "4a893a6a208e2222",
+   "bam": "f69ad481624fc8a4",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/pha-quan-cung-thien-di": {
    "bam": "66e01289359c0bc9",
@@ -2802,9 +2802,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-tu-nu": {
-   "bam": "e45837e6c089e9bc",
+   "bam": "9fc174280502209a",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-dien-trach": {
    "bam": "eb6948a6e8e7b8d6",
@@ -2812,9 +2812,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-am-cung-huynh-de": {
-   "bam": "67f152b1970e36dd",
+   "bam": "0fae3c25a0dbed61",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-menh": {
    "bam": "64a00119c2fa6803",
@@ -2822,14 +2822,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-am-cung-no-boc": {
-   "bam": "17a195f6088568f2",
+   "bam": "11d74532f34d9fd2",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-phu-mau": {
-   "bam": "5c6746a393153a82",
+   "bam": "c663175892653f97",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-phu-the": {
    "bam": "ad0eea9d60016823",
@@ -2837,9 +2837,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-am-cung-phuc-duc": {
-   "bam": "a507489b8e1cc78e",
+   "bam": "ecd5e074ea502720",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-quan-loc": {
    "bam": "bec95dd2d40fbab8",
@@ -2847,19 +2847,19 @@
    "sua": "2026-11-24"
   },
   "sao_cung/thai-am-cung-tai-bach": {
-   "bam": "6c83451600021bc5",
+   "bam": "4e773a808c58339e",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-tat-ach": {
-   "bam": "b5c921917edfd253",
+   "bam": "6ce9f6a77b41daa8",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-thien-di": {
-   "bam": "e48b806dd34b7270",
+   "bam": "02ee751a972e7a93",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-tu-nu": {
    "bam": "97ba2e6ce05e6f64",
@@ -2867,9 +2867,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-duong-cung-dien-trach": {
-   "bam": "6066234b67c5429e",
+   "bam": "d5d21bf66694dfdc",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-duong-cung-huynh-de": {
    "bam": "025e9aa58b2e41f1",
@@ -2887,9 +2887,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-duong-cung-phu-mau": {
-   "bam": "400e96d0416cd7f7",
+   "bam": "8690f0d01ecd88e3",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-duong-cung-phu-the": {
    "bam": "4a386d02fe11a742",
@@ -2897,9 +2897,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-duong-cung-phuc-duc": {
-   "bam": "d6b237b87cf8a636",
+   "bam": "4d4530a7dc423ece",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-duong-cung-quan-loc": {
    "bam": "1c0240046eb7e44d",
@@ -2907,14 +2907,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-duong-cung-tai-bach": {
-   "bam": "94d2ef4f852a9805",
+   "bam": "602953b45a39e1c9",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-duong-cung-tat-ach": {
-   "bam": "487f94c12b7f9546",
+   "bam": "e36c75ce6924f579",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thai-duong-cung-thien-di": {
    "bam": "0b600baff991631f",
@@ -2947,9 +2947,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tham-lang-cung-phu-mau": {
-   "bam": "f074b411af9b3fad",
+   "bam": "1c4c4d0ccb1e5610",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tham-lang-cung-phu-the": {
    "bam": "c2f81c4445de30cf",
@@ -2957,9 +2957,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tham-lang-cung-phuc-duc": {
-   "bam": "b13e71c5b06b0c9a",
+   "bam": "10565cf2e49f4748",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tham-lang-cung-quan-loc": {
    "bam": "06fafd2b7588229f",
@@ -2972,9 +2972,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tham-lang-cung-tat-ach": {
-   "bam": "625b62960ae90ca8",
+   "bam": "294d03fc646b59ff",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tham-lang-cung-thien-di": {
    "bam": "099543fe40fdeaa2",
@@ -2987,19 +2987,19 @@
    "sua": "2026-11-16"
   },
   "sao_cung/that-sat-cung-dien-trach": {
-   "bam": "98928f653aa4045f",
+   "bam": "802d040c3e1fd2c1",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/that-sat-cung-huynh-de": {
-   "bam": "25e3cc241af6455a",
+   "bam": "70be245afd0265a9",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/that-sat-cung-menh": {
-   "bam": "a106efee9f9d11b9",
+   "bam": "a604e04d6a1b5140",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/that-sat-cung-no-boc": {
    "bam": "cf62bc9185d0b1ac",
@@ -3032,9 +3032,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/that-sat-cung-tat-ach": {
-   "bam": "24c4a6f677e35968",
+   "bam": "0792801e379ce9e7",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/that-sat-cung-thien-di": {
    "bam": "c80c278b8c8e4dcf",
@@ -3052,14 +3052,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-co-cung-huynh-de": {
-   "bam": "38700aac81ecc369",
+   "bam": "4c0e74c81f4f4c31",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-menh": {
-   "bam": "17e1c6a30c7b879a",
+   "bam": "72b6c7303d45d21a",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-no-boc": {
    "bam": "11007a32f55ff89e",
@@ -3067,9 +3067,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-co-cung-phu-mau": {
-   "bam": "1a272b34d8edeef5",
+   "bam": "f5cf38faa1c7b64e",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-phu-the": {
    "bam": "f903d540094086b0",
@@ -3077,9 +3077,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-co-cung-phuc-duc": {
-   "bam": "ff58f5a6deae4b85",
+   "bam": "a0d3693c58034478",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-quan-loc": {
    "bam": "3087a71b833e9e45",
@@ -3087,14 +3087,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-co-cung-tai-bach": {
-   "bam": "a49e57807a1dd7b2",
+   "bam": "0d92f772fcd3e325",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-tat-ach": {
-   "bam": "80b207d80d08b39f",
+   "bam": "d43ca6c18f1dde88",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-co-cung-thien-di": {
    "bam": "12d41c75d99a8272",
@@ -3122,14 +3122,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-dong-cung-no-boc": {
-   "bam": "852711490c042040",
+   "bam": "562480706b1fb50c",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-dong-cung-phu-mau": {
-   "bam": "d2fdc185eb3de2b6",
+   "bam": "21e04c1275f7a126",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-dong-cung-phu-the": {
    "bam": "4fb97c704557fd7b",
@@ -3137,9 +3137,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-dong-cung-phuc-duc": {
-   "bam": "5f45a87c1b535d4b",
+   "bam": "6d563a69cc6583a9",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-dong-cung-quan-loc": {
    "bam": "18f77676cc5d6c65",
@@ -3152,9 +3152,9 @@
    "sua": "2026-11-24"
   },
   "sao_cung/thien-dong-cung-tat-ach": {
-   "bam": "34de1e4827f819b9",
+   "bam": "5180db0a56d63988",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-dong-cung-thien-di": {
    "bam": "3b500b5f4a739f2e",
@@ -3172,9 +3172,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-luong-cung-huynh-de": {
-   "bam": "69163774fe2943b3",
+   "bam": "ae05066414db4d47",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-menh": {
    "bam": "e803139f95446938",
@@ -3187,9 +3187,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-luong-cung-phu-mau": {
-   "bam": "fd7d2e0b76642f5f",
+   "bam": "94cb988b5a40f5c0",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-phu-the": {
    "bam": "3c04521485841459",
@@ -3197,9 +3197,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-luong-cung-phuc-duc": {
-   "bam": "cae7cef6cb55ebef",
+   "bam": "07c408593f4c111c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-quan-loc": {
    "bam": "2131915edbfc4b60",
@@ -3207,14 +3207,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-luong-cung-tai-bach": {
-   "bam": "663175c48703f938",
+   "bam": "d14e5c265d1f4576",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-tat-ach": {
-   "bam": "782cf745d6d33daf",
+   "bam": "02e2d2e0f18ff7d9",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-thien-di": {
    "bam": "0e52d6864c60c84b",
@@ -3317,9 +3317,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thien-tuong-cung-phuc-duc": {
-   "bam": "770c0258056dc456",
+   "bam": "f9f179aa86e2d32d",
    "dang": "2026-10-08",
-   "sua": "2026-11-24"
+   "sua": "2026-12-15"
   },
   "sao_cung/thien-tuong-cung-quan-loc": {
    "bam": "d69d799dcbba9084",
@@ -3352,9 +3352,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tu-vi-cung-huynh-de": {
-   "bam": "c8caa0830a2df55d",
+   "bam": "af5713b9a7599837",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tu-vi-cung-menh": {
    "bam": "62b55836f95c0775",
@@ -3367,9 +3367,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tu-vi-cung-phu-mau": {
-   "bam": "9e4575dfb3b3336f",
+   "bam": "7c14a36bbdb7daf6",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tu-vi-cung-phu-the": {
    "bam": "3764f100f4648543",
@@ -3377,9 +3377,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tu-vi-cung-phuc-duc": {
-   "bam": "25b9fdc2ce61401b",
+   "bam": "fa0f94a8d3c26d49",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tu-vi-cung-quan-loc": {
    "bam": "3a2cc248f75947a5",
@@ -3387,9 +3387,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/tu-vi-cung-tai-bach": {
-   "bam": "6a6eeb2e5816997e",
+   "bam": "6da1ed301bfcbf99",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/tu-vi-cung-tat-ach": {
    "bam": "41340d35e28c3016",
@@ -3407,14 +3407,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/vu-khuc-cung-dien-trach": {
-   "bam": "c1fe31f57c1ace51",
+   "bam": "538f8b1a2e460dce",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-huynh-de": {
-   "bam": "e102c8a9bbb86350",
+   "bam": "b69d7786507fcd20",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-menh": {
    "bam": "b24626264c034536",
@@ -3422,14 +3422,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/vu-khuc-cung-no-boc": {
-   "bam": "8e512cfd0467fe18",
+   "bam": "684e476e10fb9cdf",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-phu-mau": {
-   "bam": "37bed4455ed97906",
+   "bam": "94089ee863a07756",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-phu-the": {
    "bam": "e0c387c3bdc8ff4e",
@@ -3437,9 +3437,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/vu-khuc-cung-phuc-duc": {
-   "bam": "c7962de1485c5b43",
+   "bam": "4c4c10aebbce9281",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-quan-loc": {
    "bam": "45d45380bea62dce",
@@ -3447,14 +3447,14 @@
    "sua": "2026-11-16"
   },
   "sao_cung/vu-khuc-cung-tai-bach": {
-   "bam": "05223941e1fc8d4a",
+   "bam": "87bd6282c1b7c1b6",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-tat-ach": {
-   "bam": "b320c7925d7ddf65",
+   "bam": "d6ba8c993fed16a1",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-15"
   },
   "sao_cung/vu-khuc-cung-thien-di": {
    "bam": "7116da2bc210dca5",

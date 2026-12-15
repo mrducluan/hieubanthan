@@ -117,11 +117,15 @@ def test_so_duyet_hop_le():
     for tep, x in do_tin.DUYET.items():
         assert tep in do_tin.SO, f"{tep}: sổ duyệt ghi tệp không có trong sổ độ tin"
         assert x["kieu"] in do_tin.KIEU_DUYET, tep
-        if x["kieu"] in ("chu_du_an", "chu_du_an_mot_phan", "may_soat_mau"):
+        if x["kieu"] in ("chu_du_an", "chu_du_an_mot_phan", *do_tin.KIEU_MAY):
             assert re.fullmatch(r"20\d\d-\d\d-\d\d", x.get("ngay") or ""), f"{tep}: duyệt phải có ngày"
         if x["kieu"] == "chu_du_an_mot_phan":
             assert x.get("ghi_chu"), f"{tep}: duyệt một phần phải ghi phần nào"
-        if x["kieu"] == "may_soat_mau":
+        if x["kieu"] == "may_soat_noi_dung":      # soát nội dung phải nêu đã đối chiếu với tệp nào (có thật)
+            assert x.get("doi_chieu_voi"), f"{tep}: soát nội dung phải ghi nguồn đối chiếu"
+            for g in x["doi_chieu_voi"]:
+                assert (DATA / g).is_file() or (DATA.parents[2] / "fixtures" / "nguon" / g).is_file(), f"{tep}: không thấy {g}"
+        if x["kieu"] in do_tin.KIEU_MAY:
             assert 0 < x.get("ty_le_mau", 0) <= 1, f"{tep}: duyệt theo mẫu phải ghi tỉ lệ mẫu chủ dự án đã đọc"
             assert x.get("bao_cao"), f"{tep}: duyệt theo mẫu phải trỏ tới báo cáo soát"
             assert (DATA.parents[3] / x["bao_cao"]).is_file(), f"{tep}: không thấy báo cáo soát {x['bao_cao']}"
@@ -129,9 +133,20 @@ def test_so_duyet_hop_le():
 
 def test_tep_ky_thuat_khong_xet_tep_khac_mac_dinh_chua_duyet():
     assert do_tin.duyet("ngay_cap_nhat.json")["kieu"] == "khong_xet"
-    assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", "may_soat_mau", "chu_du_an")
+    assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", *do_tin.KIEU_MAY, "chu_du_an")
     assert do_tin.duyet("hoan_canh_kb.json") == {"kieu": "chu_du_an", "ngay": "2026-12-03", "ghi_chu": "EN-2 mục 5 + HC-2 / 2b / 2c"}
     # tệp he_thong không được ghi là đã duyệt lời (không có lời để duyệt)
     for tep, x in do_tin.DUYET.items():
         if do_tin.SO[tep]["muc"] == "he_thong":
             assert x["kieu"] == "khong_xet", tep
+
+
+def test_kho_goc_co_trong_so_va_bao_cao_ghi_goc_chua_soat():
+    """DUYET-2: tệp gốc của mỗi mảng phải có thật; tệp dẫn xuất biết gốc nào của nó chưa soát."""
+    for mang, ds in do_tin.GOC.items():
+        for g in ds:
+            assert g in do_tin.SO and (DATA / g).is_file(), g
+            assert mang == "chung" or do_tin.SO[g]["mang"] in (mang, "chung"), g
+    assert "tuvi_kb.json" not in do_tin.goc_chua_soat("tuvi_kb.json")          # không tự kể mình
+    for g in do_tin.goc_chua_soat("tuvi_doi_song_kb.json"):
+        assert do_tin.duyet(g)["kieu"] == "chua"

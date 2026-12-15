@@ -1,0 +1,2716 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"bo": "tuvi",
+"cau": {
+"chuoi_chuyen_ky/ky_chuyen_ky/can_cu": [
+1000,
+150
+],
+"chuoi_chuyen_ky/ky_chuyen_ky/nghia": [
+0,
+0
+],
+"chuoi_chuyen_ky/ky_chuyen_ky/tieu_de": [
+0,
+0
+],
+"chuoi_chuyen_ky/ky_chuyen_ky/viec_nen_lam": [
+0,
+0
+],
+"chuoi_chuyen_ky/loc_chuyen_ky/can_cu": [
+1000,
+150
+],
+"chuoi_chuyen_ky/loc_chuyen_ky/nghia": [
+0,
+0
+],
+"chuoi_chuyen_ky/loc_chuyen_ky/tieu_de": [
+0,
+0
+],
+"chuoi_chuyen_ky/loc_chuyen_ky/viec_nen_lam": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Huynh Đệ": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Mệnh": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Nô Bộc": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Phu Thê": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Phúc Đức": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Phụ Mẫu": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Quan Lộc": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Thiên Di": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Tài Bạch": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Tật Ách": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Tử Nữ": [
+0,
+0
+],
+"dinh_gio/cau_hoi/Điền Trạch": [
+0,
+0
+],
+"dinh_gio/loi_dan": [
+0,
+0
+],
+"dinh_gio/luu_y/0": [
+0,
+0
+],
+"dinh_gio/luu_y/1": [
+0,
+0
+],
+"dinh_gio/luu_y/2": [
+0,
+0
+],
+"dinh_gio/luu_y/3": [
+0,
+0
+],
+"hoa/Khoa/y": [
+0,
+0
+],
+"hoa/Kỵ/y": [
+0,
+0
+],
+"hoa/Lộc/y": [
+0,
+0
+],
+"hoa/Quyền/y": [
+0,
+0
+],
+"hop_tham/hoa/Khoa": [
+0,
+0
+],
+"hop_tham/hoa/Kỵ": [
+0,
+0
+],
+"hop_tham/hoa/Lộc": [
+0,
+0
+],
+"hop_tham/hoa/Quyền": [
+0,
+0
+],
+"hop_tham/luu_y/0": [
+0,
+0
+],
+"hop_tham/luu_y/1": [
+0,
+0
+],
+"hop_tham/luu_y/2": [
+0,
+0
+],
+"hop_tham/luu_y/3": [
+0,
+0
+],
+"khai_niem/dinh_gio/giai_thich": [
+0,
+0
+],
+"khai_niem/hop_tham/giai_thich": [
+0,
+0
+],
+"khai_niem/lai_nhan/giai_thich": [
+0,
+0
+],
+"khai_niem/nhip_3_thang/giai_thich": [
+0,
+0
+],
+"khai_niem/phi_hoa/giai_thich": [
+0,
+0
+],
+"khai_niem/phi_hoa/ten": [
+0,
+0
+],
+"khai_niem/tu_hoa/giai_thich": [
+0,
+0
+],
+"khai_niem/xung_chieu/giai_thich": [
+0,
+0
+],
+"ky_chieu/Huynh Đệ": [
+0,
+0
+],
+"ky_chieu/Mệnh": [
+182,
+28
+],
+"ky_chieu/Nô Bộc": [
+0,
+0
+],
+"ky_chieu/Phu Thê": [
+0,
+0
+],
+"ky_chieu/Phúc Đức": [
+0,
+0
+],
+"ky_chieu/Phụ Mẫu": [
+0,
+0
+],
+"ky_chieu/Quan Lộc": [
+474,
+0
+],
+"ky_chieu/Thiên Di": [
+0,
+0
+],
+"ky_chieu/Tài Bạch": [
+561,
+73
+],
+"ky_chieu/Tật Ách": [
+0,
+0
+],
+"ky_chieu/Tử Nữ": [
+0,
+0
+],
+"ky_chieu/Điền Trạch": [
+0,
+0
+],
+"mau_duong_bay/0/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/0/nghia": [
+98,
+18
+],
+"mau_duong_bay/0/tieu_de": [
+98,
+18
+],
+"mau_duong_bay/0/viec_nen_lam": [
+98,
+18
+],
+"mau_duong_bay/1/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/1/nghia": [
+90,
+11
+],
+"mau_duong_bay/1/tieu_de": [
+90,
+11
+],
+"mau_duong_bay/1/viec_nen_lam": [
+90,
+11
+],
+"mau_duong_bay/10/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/10/nghia": [
+91,
+8
+],
+"mau_duong_bay/10/tieu_de": [
+126,
+23
+],
+"mau_duong_bay/10/viec_nen_lam": [
+91,
+8
+],
+"mau_duong_bay/11/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/11/nghia": [
+76,
+12
+],
+"mau_duong_bay/11/viec_nen_lam": [
+76,
+12
+],
+"mau_duong_bay/12/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/12/nghia": [
+64,
+9
+],
+"mau_duong_bay/12/tieu_de": [
+64,
+9
+],
+"mau_duong_bay/12/viec_nen_lam": [
+64,
+9
+],
+"mau_duong_bay/13/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/13/nghia": [
+65,
+0
+],
+"mau_duong_bay/13/tieu_de": [
+65,
+0
+],
+"mau_duong_bay/13/viec_nen_lam": [
+65,
+0
+],
+"mau_duong_bay/14/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/14/nghia": [
+64,
+0
+],
+"mau_duong_bay/14/viec_nen_lam": [
+64,
+0
+],
+"mau_duong_bay/15/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/15/nghia": [
+71,
+7
+],
+"mau_duong_bay/15/viec_nen_lam": [
+71,
+7
+],
+"mau_duong_bay/16/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/16/nghia": [
+74,
+16
+],
+"mau_duong_bay/16/viec_nen_lam": [
+74,
+16
+],
+"mau_duong_bay/17/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/17/nghia": [
+75,
+10
+],
+"mau_duong_bay/17/viec_nen_lam": [
+75,
+10
+],
+"mau_duong_bay/18/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/18/nghia": [
+97,
+14
+],
+"mau_duong_bay/18/viec_nen_lam": [
+97,
+14
+],
+"mau_duong_bay/19/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/19/nghia": [
+64,
+7
+],
+"mau_duong_bay/19/viec_nen_lam": [
+64,
+7
+],
+"mau_duong_bay/2/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/2/nghia": [
+77,
+17
+],
+"mau_duong_bay/2/viec_nen_lam": [
+77,
+17
+],
+"mau_duong_bay/3/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/3/nghia": [
+85,
+8
+],
+"mau_duong_bay/3/tieu_de": [
+85,
+8
+],
+"mau_duong_bay/3/viec_nen_lam": [
+85,
+8
+],
+"mau_duong_bay/4/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/nghia": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Huynh Đệ/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Huynh Đệ/nghia": [
+60,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Huynh Đệ/tieu_de": [
+60,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Huynh Đệ/viec_nen_lam": [
+60,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Mệnh/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Mệnh/nghia": [
+42,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Mệnh/tieu_de": [
+42,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Mệnh/viec_nen_lam": [
+42,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Nô Bộc/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Nô Bộc/nghia": [
+38,
+7
+],
+"mau_duong_bay/4/theo_cung_phat/Nô Bộc/tieu_de": [
+38,
+7
+],
+"mau_duong_bay/4/theo_cung_phat/Nô Bộc/viec_nen_lam": [
+38,
+7
+],
+"mau_duong_bay/4/theo_cung_phat/Phu Thê/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Phu Thê/nghia": [
+49,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Phu Thê/tieu_de": [
+49,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Phu Thê/viec_nen_lam": [
+49,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Phúc Đức/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Phúc Đức/nghia": [
+37,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Phúc Đức/tieu_de": [
+37,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Phúc Đức/viec_nen_lam": [
+37,
+8
+],
+"mau_duong_bay/4/theo_cung_phat/Quan Lộc/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Quan Lộc/nghia": [
+41,
+2
+],
+"mau_duong_bay/4/theo_cung_phat/Quan Lộc/tieu_de": [
+41,
+2
+],
+"mau_duong_bay/4/theo_cung_phat/Quan Lộc/viec_nen_lam": [
+41,
+2
+],
+"mau_duong_bay/4/theo_cung_phat/Thiên Di/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Thiên Di/nghia": [
+40,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Thiên Di/tieu_de": [
+40,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Thiên Di/viec_nen_lam": [
+40,
+5
+],
+"mau_duong_bay/4/theo_cung_phat/Tài Bạch/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Tài Bạch/nghia": [
+42,
+3
+],
+"mau_duong_bay/4/theo_cung_phat/Tài Bạch/tieu_de": [
+109,
+15
+],
+"mau_duong_bay/4/theo_cung_phat/Tài Bạch/viec_nen_lam": [
+42,
+3
+],
+"mau_duong_bay/4/theo_cung_phat/Tật Ách/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Tật Ách/nghia": [
+60,
+6
+],
+"mau_duong_bay/4/theo_cung_phat/Tật Ách/tieu_de": [
+60,
+6
+],
+"mau_duong_bay/4/theo_cung_phat/Tật Ách/viec_nen_lam": [
+60,
+6
+],
+"mau_duong_bay/4/theo_cung_phat/Tử Nữ/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Tử Nữ/nghia": [
+32,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Tử Nữ/tieu_de": [
+32,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Tử Nữ/viec_nen_lam": [
+32,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Điền Trạch/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/4/theo_cung_phat/Điền Trạch/nghia": [
+67,
+12
+],
+"mau_duong_bay/4/theo_cung_phat/Điền Trạch/tieu_de": [
+146,
+18
+],
+"mau_duong_bay/4/theo_cung_phat/Điền Trạch/viec_nen_lam": [
+67,
+12
+],
+"mau_duong_bay/4/tieu_de": [
+0,
+0
+],
+"mau_duong_bay/4/viec_nen_lam": [
+0,
+0
+],
+"mau_duong_bay/5/can_cu": [
+566,
+77
+],
+"mau_duong_bay/5/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/nghia": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Huynh Đệ/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Huynh Đệ/nghia": [
+61,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Huynh Đệ/tieu_de": [
+67,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Huynh Đệ/viec_nen_lam": [
+61,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Mệnh/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Mệnh/nghia": [
+54,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Mệnh/tieu_de": [
+54,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Mệnh/viec_nen_lam": [
+54,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Nô Bộc/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Nô Bộc/nghia": [
+49,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Nô Bộc/tieu_de": [
+49,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Nô Bộc/viec_nen_lam": [
+49,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Phu Thê/cau_tu_soi": [
+39,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phu Thê/nghia": [
+41,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phu Thê/tieu_de": [
+41,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phu Thê/viec_nen_lam": [
+41,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phúc Đức/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phúc Đức/nghia": [
+51,
+10
+],
+"mau_duong_bay/5/theo_cung_phat/Phúc Đức/tieu_de": [
+51,
+10
+],
+"mau_duong_bay/5/theo_cung_phat/Phúc Đức/viec_nen_lam": [
+51,
+10
+],
+"mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/nghia": [
+46,
+8
+],
+"mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/tieu_de": [
+46,
+8
+],
+"mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/viec_nen_lam": [
+46,
+8
+],
+"mau_duong_bay/5/theo_cung_phat/Quan Lộc/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Quan Lộc/nghia": [
+43,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Quan Lộc/tieu_de": [
+43,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Quan Lộc/viec_nen_lam": [
+43,
+7
+],
+"mau_duong_bay/5/theo_cung_phat/Tài Bạch/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Tài Bạch/nghia": [
+56,
+6
+],
+"mau_duong_bay/5/theo_cung_phat/Tài Bạch/tieu_de": [
+56,
+6
+],
+"mau_duong_bay/5/theo_cung_phat/Tài Bạch/viec_nen_lam": [
+56,
+6
+],
+"mau_duong_bay/5/theo_cung_phat/Tật Ách/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Tật Ách/nghia": [
+53,
+4
+],
+"mau_duong_bay/5/theo_cung_phat/Tật Ách/viec_nen_lam": [
+53,
+4
+],
+"mau_duong_bay/5/theo_cung_phat/Tử Nữ/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Tử Nữ/nghia": [
+49,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Tử Nữ/tieu_de": [
+49,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Tử Nữ/viec_nen_lam": [
+49,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Điền Trạch/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/5/theo_cung_phat/Điền Trạch/nghia": [
+50,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Điền Trạch/tieu_de": [
+50,
+9
+],
+"mau_duong_bay/5/theo_cung_phat/Điền Trạch/viec_nen_lam": [
+50,
+9
+],
+"mau_duong_bay/5/tieu_de": [
+0,
+0
+],
+"mau_duong_bay/5/viec_nen_lam": [
+195,
+30
+],
+"mau_duong_bay/6/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/6/nghia": [
+89,
+10
+],
+"mau_duong_bay/6/viec_nen_lam": [
+89,
+10
+],
+"mau_duong_bay/7/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/7/nghia": [
+65,
+13
+],
+"mau_duong_bay/7/tieu_de": [
+65,
+13
+],
+"mau_duong_bay/7/viec_nen_lam": [
+65,
+13
+],
+"mau_duong_bay/8/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/8/nghia": [
+79,
+9
+],
+"mau_duong_bay/8/viec_nen_lam": [
+79,
+9
+],
+"mau_duong_bay/9/cau_tu_soi": [
+0,
+0
+],
+"mau_duong_bay/9/nghia": [
+94,
+19
+],
+"mau_duong_bay/9/viec_nen_lam": [
+94,
+19
+],
+"nhip_3_thang/bo_sung/ca_ba_can_than": [
+257,
+33
+],
+"nhip_3_thang/bo_sung/chon_thang": [
+337,
+49
+],
+"nhip_3_thang/bo_sung/chong_ky": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/cung_lap": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/khoa_giai": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/khong_diem_sang": [
+21,
+21
+],
+"nhip_3_thang/bo_sung/khong_thuan": [
+385,
+47
+],
+"nhip_3_thang/bo_sung/ky_vao_thang": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/lap_lai_ky": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/lap_lai_loc": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/loc_ky_cung": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/loc_vao_thang": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/song_loc": [
+0,
+0
+],
+"nhip_3_thang/bo_sung/tieu_de_tiep": [
+22,
+5
+],
+"nhip_3_thang/bo_sung/trung_dai_han": [
+255,
+34
+],
+"nhip_3_thang/bo_sung/trung_luu_nien": [
+432,
+72
+],
+"nhip_3_thang/bo_sung/trung_tieu_han": [
+220,
+28
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/binh/ket_luan": [
+87,
+11
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/binh/nen_lam": [
+87,
+11
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/ket_luan": [
+55,
+8
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/nen_lam": [
+192,
+29
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/ket_luan": [
+2,
+0
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/nen_lam": [
+44,
+10
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/tu_soi/0": [
+323,
+50
+],
+"nhip_3_thang/cung_thang/Huynh Đệ/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Mệnh/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/binh/ket_luan": [
+72,
+14
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/binh/nen_lam": [
+72,
+14
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/can_than/ket_luan": [
+412,
+64
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/can_than/nen_lam": [
+89,
+13
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/thuan/ket_luan": [
+67,
+12
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/thuan/nen_lam": [
+16,
+3
+],
+"nhip_3_thang/cung_thang/Mệnh/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Mệnh/tu_soi/0": [
+177,
+30
+],
+"nhip_3_thang/cung_thang/Mệnh/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Nô Bộc/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/binh/ket_luan": [
+90,
+10
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/binh/nen_lam": [
+90,
+10
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/ket_luan": [
+67,
+8
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/nen_lam": [
+210,
+31
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/ket_luan": [
+5,
+1
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/nen_lam": [
+51,
+8
+],
+"nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Nô Bộc/tu_soi/0": [
+351,
+49
+],
+"nhip_3_thang/cung_thang/Nô Bộc/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/binh/ket_luan": [
+67,
+13
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/binh/nen_lam": [
+54,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/can_than/ket_luan": [
+8,
+1
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/can_than/nen_lam": [
+58,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/thuan/ket_luan": [
+3,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/muc/thuan/nen_lam": [
+14,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/tu_soi/0": [
+126,
+0
+],
+"nhip_3_thang/cung_thang/Phu Thê/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/binh/ket_luan": [
+65,
+11
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/binh/nen_lam": [
+65,
+11
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/can_than/ket_luan": [
+10,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/can_than/nen_lam": [
+79,
+9
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/can_than/viec": [
+2,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/thuan/ket_luan": [
+4,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/muc/thuan/nen_lam": [
+7,
+0
+],
+"nhip_3_thang/cung_thang/Phúc Đức/tu_soi/0": [
+151,
+20
+],
+"nhip_3_thang/cung_thang/Phúc Đức/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/binh/ket_luan": [
+79,
+13
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/binh/nen_lam": [
+79,
+13
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/can_than/ket_luan": [
+72,
+10
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/can_than/nen_lam": [
+196,
+33
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/ket_luan": [
+3,
+1
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/nen_lam": [
+53,
+4
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/tu_soi/0": [
+328,
+50
+],
+"nhip_3_thang/cung_thang/Phụ Mẫu/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Quan Lộc/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Quan Lộc/muc/binh/ket_luan": [
+66,
+8
+],
+"nhip_3_thang/cung_thang/Quan Lộc/muc/binh/nen_lam": [
+66,
+8
+],
+"nhip_3_thang/cung_thang/Quan Lộc/muc/can_than/ket_luan": [
+408,
+52
+],
+"nhip_3_thang/cung_thang/Quan Lộc/muc/can_than/nen_lam": [
+91,
+12
+],
+"nhip_3_thang/cung_thang/Quan Lộc/muc/thuan/nen_lam": [
+14,
+1
+],
+"nhip_3_thang/cung_thang/Quan Lộc/tu_soi/0": [
+171,
+21
+],
+"nhip_3_thang/cung_thang/Quan Lộc/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/binh/ket_luan": [
+79,
+12
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/binh/nen_lam": [
+79,
+12
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/can_than/ket_luan": [
+10,
+3
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/can_than/nen_lam": [
+89,
+12
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/can_than/viec": [
+2,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/thuan/ket_luan": [
+2,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/thuan/nen_lam": [
+12,
+4
+],
+"nhip_3_thang/cung_thang/Thiên Di/muc/thuan/viec": [
+2,
+0
+],
+"nhip_3_thang/cung_thang/Thiên Di/tu_soi/0": [
+180,
+28
+],
+"nhip_3_thang/cung_thang/Thiên Di/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tài Bạch/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/binh/ket_luan": [
+75,
+14
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/binh/nen_lam": [
+75,
+14
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/can_than/ket_luan": [
+412,
+62
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/can_than/nen_lam": [
+86,
+13
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/thuan/ket_luan": [
+678,
+6
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/thuan/nen_lam": [
+14,
+4
+],
+"nhip_3_thang/cung_thang/Tài Bạch/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tài Bạch/tu_soi/0": [
+175,
+31
+],
+"nhip_3_thang/cung_thang/Tài Bạch/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/binh/ket_luan": [
+107,
+16
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/binh/nen_lam": [
+81,
+16
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/can_than/ket_luan": [
+65,
+10
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/can_than/nen_lam": [
+201,
+35
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/thuan/ket_luan": [
+8,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/thuan/nen_lam": [
+73,
+8
+],
+"nhip_3_thang/cung_thang/Tật Ách/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tật Ách/tu_soi/0": [
+355,
+59
+],
+"nhip_3_thang/cung_thang/Tật Ách/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/binh/ket_luan": [
+94,
+9
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/binh/nen_lam": [
+85,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/can_than/ket_luan": [
+70,
+16
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/can_than/nen_lam": [
+156,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/can_than/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/thuan/ket_luan": [
+16,
+3
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/thuan/nen_lam": [
+29,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/nhan": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/tu_soi/0": [
+270,
+0
+],
+"nhip_3_thang/cung_thang/Tử Nữ/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Điền Trạch/chu_de": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/binh/ket_luan": [
+77,
+11
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/binh/nen_lam": [
+77,
+11
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/binh/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/ket_luan": [
+68,
+11
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/nen_lam": [
+193,
+24
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/viec": [
+56,
+0
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/ket_luan": [
+133,
+22
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/nen_lam": [
+52,
+6
+],
+"nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/viec": [
+0,
+0
+],
+"nhip_3_thang/cung_thang/Điền Trạch/tu_soi/0": [
+322,
+41
+],
+"nhip_3_thang/cung_thang/Điền Trạch/tu_soi/1": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Huynh Đệ": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Mệnh": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Nô Bộc": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Phu Thê": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Phúc Đức": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Phụ Mẫu": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Quan Lộc": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Thiên Di": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Tài Bạch": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Tật Ách": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Tử Nữ": [
+0,
+0
+],
+"nhip_3_thang/khoa_dich/Điền Trạch": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Huynh Đệ/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Huynh Đệ/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Huynh Đệ/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Mệnh/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Mệnh/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Mệnh/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Nô Bộc/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Nô Bộc/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phu Thê/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phu Thê/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phu Thê/tieu_de": [
+359,
+27
+],
+"nhip_3_thang/ky_dich/Phúc Đức/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phúc Đức/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phúc Đức/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phụ Mẫu/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phụ Mẫu/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Phụ Mẫu/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Quan Lộc/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Quan Lộc/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Thiên Di/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Thiên Di/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Thiên Di/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tài Bạch/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tài Bạch/noi_dung": [
+67,
+9
+],
+"nhip_3_thang/ky_dich/Tài Bạch/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tật Ách/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tật Ách/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tật Ách/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tử Nữ/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tử Nữ/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Tử Nữ/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Điền Trạch/huong_xu_ly": [
+0,
+0
+],
+"nhip_3_thang/ky_dich/Điền Trạch/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ky_xung/Mệnh": [
+0,
+0
+],
+"nhip_3_thang/ky_xung/Quan Lộc": [
+0,
+0
+],
+"nhip_3_thang/ky_xung/Tài Bạch": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Huynh Đệ/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Huynh Đệ/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Mệnh/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Mệnh/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Nô Bộc/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Nô Bộc/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Phu Thê/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Phúc Đức/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Phụ Mẫu/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Phụ Mẫu/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Quan Lộc/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Thiên Di/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Tài Bạch/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Tài Bạch/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Tật Ách/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Tử Nữ/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Tử Nữ/tieu_de": [
+0,
+0
+],
+"nhip_3_thang/loc_dich/Điền Trạch/noi_dung": [
+0,
+0
+],
+"nhip_3_thang/ly_do/chong_ky": [
+274,
+44
+],
+"nhip_3_thang/ly_do/khoa_giai": [
+29,
+4
+],
+"nhip_3_thang/ly_do/ky_nhap_cung_chinh": [
+535,
+82
+],
+"nhip_3_thang/ly_do/ky_xung_cung_chinh": [
+532,
+76
+],
+"nhip_3_thang/ly_do/loc_nhap_cung_chinh": [
+739,
+107
+],
+"nhip_3_thang/ly_do/song_loc": [
+136,
+22
+],
+"nhip_3_thang/muc/binh/mo_ta": [
+0,
+0
+],
+"nhip_3_thang/muc/can_than/mo_ta": [
+0,
+0
+],
+"nhip_3_thang/muc/thuan/mo_ta": [
+0,
+0
+],
+"nhip_3_thang/noi_tiep/ket_luan": [
+0,
+0
+],
+"nhip_3_thang/noi_tiep/nen_lam": [
+0,
+0
+],
+"nhip_3_thang/noi_tiep/tu_soi": [
+0,
+0
+],
+"nhip_3_thang/noi_tiep/viec": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Huynh Đệ": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Mệnh": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Nô Bộc": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Phu Thê": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Phúc Đức": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Phụ Mẫu": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Quan Lộc": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Thiên Di": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Tài Bạch": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Tật Ách": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Tử Nữ": [
+0,
+0
+],
+"nhip_3_thang/quyen_dich/Điền Trạch": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Huynh Đệ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Huynh Đệ/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Mệnh/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Mệnh/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Nô Bộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Nô Bộc/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phu Thê/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phu Thê/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phúc Đức/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phúc Đức/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phụ Mẫu/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Phụ Mẫu/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Quan Lộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Quan Lộc/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Thiên Di/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Thiên Di/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tài Bạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tài Bạch/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tật Ách/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tật Ách/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tử Nữ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Tử Nữ/y": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Điền Trạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Khoa/Điền Trạch/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Huynh Đệ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Huynh Đệ/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Mệnh/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Mệnh/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Nô Bộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Nô Bộc/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Phu Thê/viec_nen_lam": [
+500,
+0
+],
+"phi_vao_cung/Kỵ/Phu Thê/y": [
+500,
+0
+],
+"phi_vao_cung/Kỵ/Phúc Đức/viec_nen_lam": [
+590,
+78
+],
+"phi_vao_cung/Kỵ/Phúc Đức/y": [
+590,
+78
+],
+"phi_vao_cung/Kỵ/Phụ Mẫu/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Phụ Mẫu/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Quan Lộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Quan Lộc/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Thiên Di/can_cu": [
+566,
+77
+],
+"phi_vao_cung/Kỵ/Thiên Di/viec_nen_lam": [
+195,
+30
+],
+"phi_vao_cung/Kỵ/Thiên Di/y": [
+195,
+30
+],
+"phi_vao_cung/Kỵ/Tài Bạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Tài Bạch/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Tật Ách/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Tật Ách/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Tử Nữ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Tử Nữ/y": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Điền Trạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Kỵ/Điền Trạch/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Huynh Đệ/can_cu": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Huynh Đệ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Huynh Đệ/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Mệnh/viec_nen_lam": [
+312,
+52
+],
+"phi_vao_cung/Lộc/Mệnh/y": [
+312,
+52
+],
+"phi_vao_cung/Lộc/Nô Bộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Nô Bộc/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phu Thê/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phu Thê/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phúc Đức/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phúc Đức/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phụ Mẫu/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Phụ Mẫu/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Quan Lộc/viec_nen_lam": [
+328,
+65
+],
+"phi_vao_cung/Lộc/Quan Lộc/y": [
+328,
+65
+],
+"phi_vao_cung/Lộc/Thiên Di/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Thiên Di/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Tài Bạch/viec_nen_lam": [
+288,
+62
+],
+"phi_vao_cung/Lộc/Tài Bạch/y": [
+288,
+62
+],
+"phi_vao_cung/Lộc/Tật Ách/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Tật Ách/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Tử Nữ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Tử Nữ/y": [
+0,
+0
+],
+"phi_vao_cung/Lộc/Điền Trạch/viec_nen_lam": [
+314,
+58
+],
+"phi_vao_cung/Lộc/Điền Trạch/y": [
+314,
+58
+],
+"phi_vao_cung/Quyền/Huynh Đệ/viec_nen_lam": [
+2,
+2
+],
+"phi_vao_cung/Quyền/Huynh Đệ/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Mệnh/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Mệnh/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Nô Bộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Nô Bộc/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phu Thê/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phu Thê/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phúc Đức/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phúc Đức/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phụ Mẫu/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Phụ Mẫu/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Quan Lộc/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Quan Lộc/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Thiên Di/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Thiên Di/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tài Bạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tài Bạch/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tật Ách/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tật Ách/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tử Nữ/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Tử Nữ/y": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Điền Trạch/viec_nen_lam": [
+0,
+0
+],
+"phi_vao_cung/Quyền/Điền Trạch/y": [
+0,
+0
+],
+"phoi_hop_phai/0/noi_dung": [
+0,
+0
+],
+"phoi_hop_phai/1/noi_dung": [
+0,
+0
+],
+"phoi_hop_phai/2/noi_dung": [
+0,
+0
+],
+"phoi_hop_phai/2/ten": [
+0,
+0
+],
+"phoi_hop_phai/3/noi_dung": [
+0,
+0
+],
+"phoi_hop_phai/3/ten": [
+0,
+0
+],
+"school/nam_phai": [
+0,
+0
+],
+"school/phi_tinh": [
+0,
+0
+],
+"tu_hoa_cung/Khoa/cau_tu_soi": [
+0,
+0
+],
+"tu_hoa_cung/Khoa/tieu_de": [
+35,
+15
+],
+"tu_hoa_cung/Khoa/viec_nen_lam": [
+35,
+15
+],
+"tu_hoa_cung/Khoa/y": [
+35,
+15
+],
+"tu_hoa_cung/Kỵ/cau_tu_soi": [
+0,
+0
+],
+"tu_hoa_cung/Kỵ/tieu_de": [
+30,
+8
+],
+"tu_hoa_cung/Kỵ/viec_nen_lam": [
+30,
+8
+],
+"tu_hoa_cung/Kỵ/y": [
+30,
+8
+],
+"tu_hoa_cung/Lộc/cau_tu_soi": [
+0,
+0
+],
+"tu_hoa_cung/Lộc/tieu_de": [
+126,
+23
+],
+"tu_hoa_cung/Lộc/viec_nen_lam": [
+35,
+15
+],
+"tu_hoa_cung/Lộc/y": [
+35,
+15
+],
+"tu_hoa_cung/Quyền/cau_tu_soi": [
+0,
+0
+],
+"tu_hoa_cung/Quyền/tieu_de": [
+28,
+6
+],
+"tu_hoa_cung/Quyền/viec_nen_lam": [
+28,
+6
+],
+"tu_hoa_cung/Quyền/y": [
+28,
+6
+],
+"tuan_triet_ghi_chu/y": [
+802,
+114
+],
+"vai_tro_sao/Cự Môn/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Cự Môn/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Cự Môn/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Cự Môn/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Kình Dương - Đà La/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Kình Dương - Đà La/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Kình Dương - Đà La/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Kình Dương - Đà La/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Liêm Trinh/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Liêm Trinh/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Liêm Trinh/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Liêm Trinh/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Lộc Tồn - Thiên Mã/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Lộc Tồn - Thiên Mã/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Lộc Tồn - Thiên Mã/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Lộc Tồn - Thiên Mã/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Phá Quân/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Phá Quân/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Phá Quân/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Phá Quân/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Tham Lang/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Tham Lang/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Tham Lang/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Tham Lang/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thiên Cơ/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Cơ/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Cơ/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thiên Cơ/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thiên Lương/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Lương/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Lương/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thiên Lương/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thiên Phủ/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Phủ/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Phủ/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thiên Phủ/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thiên Tướng/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Tướng/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Tướng/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thiên Tướng/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thiên Đồng/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Đồng/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thiên Đồng/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thiên Đồng/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thái Dương/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thái Dương/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thái Dương/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thái Dương/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thái Âm/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thái Âm/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thái Âm/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thái Âm/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Thất Sát/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Thất Sát/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Thất Sát/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Thất Sát/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Tuần Không - Triệt Lộ/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Tuần Không - Triệt Lộ/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Tuần Không - Triệt Lộ/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Tuần Không - Triệt Lộ/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Tử Vi/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Tử Vi/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Tử Vi/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Tử Vi/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Văn Xương - Văn Khúc/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Văn Xương - Văn Khúc/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Văn Xương - Văn Khúc/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Văn Xương - Văn Khúc/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Vũ Khúc/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Vũ Khúc/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Vũ Khúc/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Vũ Khúc/vai_tro": [
+0,
+0
+],
+"vai_tro_sao/Địa Không - Địa Kiếp/can_luu_y": [
+0,
+0
+],
+"vai_tro_sao/Địa Không - Địa Kiếp/goi_y": [
+0,
+0
+],
+"vai_tro_sao/Địa Không - Địa Kiếp/the_manh": [
+0,
+0
+],
+"vai_tro_sao/Địa Không - Địa Kiếp/vai_tro": [
+0,
+0
+],
+"y_dinh_hoi/0/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/0/ten": [
+0,
+0
+],
+"y_dinh_hoi/1/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/1/phi_tinh_xem/3": [
+0,
+0
+],
+"y_dinh_hoi/1/ten": [
+0,
+0
+],
+"y_dinh_hoi/2/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/2/phi_tinh_xem/0": [
+0,
+0
+],
+"y_dinh_hoi/2/phi_tinh_xem/2": [
+0,
+0
+],
+"y_dinh_hoi/2/ten": [
+0,
+0
+],
+"y_dinh_hoi/3/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/3/phi_tinh_xem/0": [
+0,
+0
+],
+"y_dinh_hoi/3/phi_tinh_xem/1": [
+0,
+0
+],
+"y_dinh_hoi/3/ten": [
+0,
+0
+],
+"y_dinh_hoi/4/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/4/ten": [
+0,
+0
+],
+"y_dinh_hoi/5/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/5/phi_tinh_xem/0": [
+0,
+0
+],
+"y_dinh_hoi/5/ten": [
+0,
+0
+],
+"y_dinh_hoi/6/cach_ghep": [
+0,
+0
+],
+"y_dinh_hoi/7/cach_ghep": [
+0,
+0
+]
+},
+"so_la": 1000,
+"so_tre": 150
+}

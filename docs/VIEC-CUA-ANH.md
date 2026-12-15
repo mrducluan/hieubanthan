@@ -9,6 +9,15 @@
 ---
 
 
+## DUYET-2 — duyệt kho tri thức theo độ phơi (2026-12-15)
+
+- [ ] Đọc trang mẫu "bài thật có tô màu" của `tuvi_doi_song_kb` (em gửi trong phiên): nền cam = câu máy đo là đổi nghĩa,
+      nền vàng = mẫu ngẫu nhiên 3 %. Đạt thì báo em ghi sổ duyệt `may_soat_noi_dung`.
+- [ ] Chọn hướng cho bài của trẻ chưa đủ 16 tuổi: (a) chỉ giữ chương hợp tuổi, hay (b) viết ô cho trẻ cho các câu hiện
+      nhiều nhất (`docs/soat/2026-12-tuvi_doi_song_kb.md` mục "Việc còn mở").
+- [ ] Duyệt thứ tự các đợt tiếp theo ở `docs/DUYET-KHO-TRI-THUC.md`.
+- [ ] Không cần deploy theo thứ tự; không migration.
+
 ## DUYET-1 — sổ duyệt kho tri thức (2026-12-15)
 
 - [x] `sinh_nuoc_ngoai_kb.json` và `truong_phai.json`: anh xác nhận đã đọc, ghi duyệt 2026-12-15.
