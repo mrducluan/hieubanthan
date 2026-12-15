@@ -376,8 +376,14 @@ DUYET: dict[str, dict] = {
        for f in ("tuvi_kb.json", "tuvi_cach_cuc.json", "tuvi_sach_ghi.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
-    "kinhdich_tra_loi.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-15",
-                              "ghi_chu": "ĐO-7: lời Việt 52 câu sach_cau_truc (chủ dự án đọc) + bản Anh 52 câu và that_thoat (agent đọc như người bản xứ soát); toàn bộ bản Anh en/ chủ dự án duyệt 2026-12-15; phần Việt còn lại chưa duyệt"},
+    "kinhdich_tra_loi.json": {"kieu": "may_soat_noi_dung", "ngay": "2026-12-15", "ty_le_mau": 0.03,
+                              "bao_cao": "docs/soat/2026-12-kinhdich_tra_loi.md",
+                              "doi_chieu_voi": ["chu_dich_truyen_nghia.json", "tang_san_boc_dich.json",
+                                                "hoang_kim_sach.json"],
+                              "ghi_chu": "ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, "
+                                         "Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / "
+                                         "kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 "
+                                         "(«làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15"},
     "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
                               "ghi_chu": "LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
