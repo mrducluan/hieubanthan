@@ -1,0 +1,182 @@
+{
+ "_nguon": "ĐO-7 / việc 6 (2026-12-15): câu nguyên văn tiếng Anh của sách thần số in trước 1929 (phạm vi công cộng), lời Việt chủ dự án giao soát và duyệt 2026-12-15. Balliett (The Philosophy of Numbers, 1908 — gốc của thần số Pitago hiện đại) hiện ở «Vì sao nói vậy» của bốn số cốt lõi; `ap` = duong_doi (câu sách nói về con số NGÀY SINH — «birth number / birth path»), su_menh (câu nói về con số của HỌ TÊN — «name digit»), chung (câu nói về con số nói chung, hợp cả bốn vị trí). Sepharial (The Kabala of Numbers, 1911) là hệ khác (gán hành tinh khác Cheiro) nên CHỈ vào khối «Các trường phái khác», không trộn vào bài chính. Văn bản là chữ máy nhận dạng từ ảnh quét: mỗi câu đã soát tay, không lấy câu có chữ nhận dạng hỏng (vd «nth» thay «11th»), không lấy câu về bệnh tật, đá quý / vật nên mua, tiền kiếp.",
+ "_trang_thai": "bien_tap",
+ "source_id": "thanso_sach_co_dien_v1",
+ "school_id": "pythagoras_hien_dai",
+ "balliett": {
+  "sach": "Mrs. L. Dow Balliett, The Philosophy of Numbers (1908)",
+  "kho": "thanso_balliett_philosophy_1908.json",
+  "theo_so": {
+   "1": [
+    {
+     "ap": "chung",
+     "nguyen_van": "It means Unity, the binding together of all things and the understanding of life as whole.",
+     "nghia": "Balliett gắn số 1 với sự hợp nhất: gom mọi thứ về một mối, nhìn đời như một tổng thể."
+    },
+    {
+     "ap": "su_menh",
+     "nguyen_van": "you stand as a foundation for others to build upon.",
+     "nghia": "Khi họ tên ra số 1, sách nói bạn là cái nền để người khác dựa vào mà dựng tiếp."
+    }
+   ],
+   "2": [
+    {
+     "ap": "chung",
+     "nguyen_van": "This number has no middle ground; it is either vibrating to 1, spirit or its opposite, matter.",
+     "nghia": "Balliett nói số 2 không có chỗ lưng chừng: hoặc nghiêng hẳn về tinh thần, hoặc nghiêng hẳn về chuyện vật chất."
+    }
+   ],
+   "3": [
+    {
+     "ap": "chung",
+     "nguyen_van": "This number is the vehicle of expression.",
+     "nghia": "Balliett gọi số 3 là con số của sự biểu đạt — nói ra, viết ra, làm cho người khác thấy."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "When vibrating in its true key, it is a beautiful, happy number.",
+     "nghia": "Khi sống đúng với mình, sách tả số 3 là con số vui và đẹp."
+    }
+   ],
+   "4": [
+    {
+     "ap": "chung",
+     "nguyen_van": "No. 4 means physical and mental strength.",
+     "nghia": "Balliett gắn số 4 với sức bền cả thân lẫn trí."
+    },
+    {
+     "ap": "duong_doi",
+     "nguyen_van": "comes to work and gains intellectual knowledge.",
+     "nghia": "Người có ngày sinh ra số 4, theo sách, đến đời này để làm việc và tích luỹ hiểu biết."
+    }
+   ],
+   "5": [
+    {
+     "ap": "chung",
+     "nguyen_van": "Your mind wanders in many directions, gathering from every source that which entertains and instructs.",
+     "nghia": "Balliett tả số 5 là đầu óc đi nhiều hướng, nhặt từ mọi nguồn những gì vừa vui vừa dạy được mình."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "To concentrate, to go often into the silence, is the safe-guard of your vibration.",
+     "nghia": "Sách dặn số 5 giữ mình bằng cách tập trung và thường xuyên có lúc lặng yên một mình."
+    }
+   ],
+   "6": [
+    {
+     "ap": "chung",
+     "nguyen_van": "You should fit everything in its place and do so joyously.",
+     "nghia": "Balliett dặn số 6 xếp mọi thứ vào đúng chỗ và làm việc ấy bằng niềm vui."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "If you are living in the 6th vibration, any work you may do, in any vocation of life, will be a failure unless it is done with cheerfulness.",
+     "nghia": "Sách nói với số 6, việc gì làm mà thiếu vui vẻ thì khó thành."
+    }
+   ],
+   "7": [
+    {
+     "ap": "chung",
+     "nguyen_van": "You are a finisher of all kinds and in this will succeed.",
+     "nghia": "Balliett gọi số 7 là người làm cho xong, làm cho tới — và thành công ở chính chỗ ấy."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "You can do the best work for yourself and others in an individual way",
+     "nghia": "Sách nói số 7 làm tốt nhất khi được làm theo cách riêng của mình."
+    }
+   ],
+   "8": [
+    {
+     "ap": "chung",
+     "nguyen_van": "is the beginning of a broader and stronger vibration.",
+     "nghia": "Balliett nói số 8 mở đầu một nhịp rộng hơn, mạnh hơn."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "Look for no return. Work for the race and not for the individual.",
+     "nghia": "Sách dặn số 8 làm mà đừng chờ đáp lại, làm cho nhiều người chứ không chỉ cho riêng ai."
+    }
+   ],
+   "9": [
+    {
+     "ap": "chung",
+     "nguyen_van": "To deal with humanity is the work of all 9s.",
+     "nghia": "Balliett nói việc của số 9 là làm việc với con người, với số đông."
+    },
+    {
+     "ap": "duong_doi",
+     "nguyen_van": "Study moderation, as in excess lies the pitfall of all high vibrating individuals.",
+     "nghia": "Với người ngày sinh ra số 9, sách dặn học sự chừng mực, vì quá đà là cái bẫy của người có năng lượng mạnh."
+    }
+   ],
+   "11": [
+    {
+     "ap": "duong_doi",
+     "nguyen_van": "you desire to know the laws of the spiritual world as well as you do those of the material world.",
+     "nghia": "Với người ngày sinh hướng tới số 11, sách nói bạn muốn hiểu quy luật của đời sống tinh thần rõ như hiểu đời sống vật chất."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "An 11 is more spiritual than a 22.",
+     "nghia": "Balliett đặt số 11 nghiêng về tinh thần hơn số 22."
+    }
+   ],
+   "22": [
+    {
+     "ap": "chung",
+     "nguyen_van": "You understand the physical needs of humanity",
+     "nghia": "Balliett nói số 22 hiểu những nhu cầu vật chất thật của con người."
+    },
+    {
+     "ap": "chung",
+     "nguyen_van": "When a 22 falls it is usually from love of material gain and not from love of frolic.",
+     "nghia": "Sách nhắc: số 22 vấp thường do ham lợi vật chất, không phải do ham chơi."
+    }
+   ]
+  }
+ },
+ "sepharial": {
+  "sach": "Sepharial, The Kabala of Numbers (1911)",
+  "kho": "thanso_sepharial_kabala.json",
+  "school_id": "kabala_sepharial",
+  "theo_so": {
+   "1": {
+    "nguyen_van": "1 symbolises manifestation, assertion, the positive and active principle.",
+    "nghia": "Sepharial (hệ Kabala, khác Pitago) đọc số 1 là sự hiện ra, khẳng định, phần chủ động."
+   },
+   "2": {
+    "nguyen_van": "The number of antithesis; also of witness and confirmation.",
+    "nghia": "Sepharial đọc số 2 là hai mặt đối nhau, cũng là sự chứng nhận, xác nhận."
+   },
+   "3": {
+    "nguyen_van": "The trilogy; the trinity of life, substance, and intelligence",
+    "nghia": "Sepharial đọc số 3 là bộ ba: sự sống, vật chất và trí tuệ."
+   },
+   "4": {
+    "nguyen_van": "The number of reality and concretion.",
+    "nghia": "Sepharial đọc số 4 là cái có thật, cụ thể, sờ được."
+   },
+   "5": {
+    "nguyen_van": "Expansion is represented by this number.",
+    "nghia": "Sepharial đọc số 5 là sự mở rộng."
+   },
+   "6": {
+    "nguyen_van": "The number of co-operation.",
+    "nghia": "Sepharial đọc số 6 là sự hợp tác."
+   },
+   "7": {
+    "nguyen_van": "The number of completion.",
+    "nghia": "Sepharial đọc số 7 là sự trọn vẹn, hoàn tất."
+   },
+   "8": {
+    "nguyen_van": "It denotes the law of cyclic evolution, the breaking back of the natural to the spiritual.",
+    "nghia": "Sepharial đọc số 8 là luật vận hành theo vòng: từ đời thường quay ngược về đời sống tinh thần."
+   },
+   "9": {
+    "nguyen_van": "The number of regeneration. A new birth.",
+    "nghia": "Sepharial đọc số 9 là sự tái sinh, một khởi đầu mới."
+   }
+  }
+ }
+}

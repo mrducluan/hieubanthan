@@ -1,5 +1,5 @@
 {
- "_nguon": "EN-ALL GĐ 6 — bản phủ tiếng Anh của lớp 'trả lời theo việc' (xu hướng hào, nghiêng, khuôn câu theo kiểu câu, vai, dụng thần theo việc, Thế–Ứng, điều cần gỡ, thế quẻ). Ban biên tập viết từ nghĩa bản Việt; câu sách Hán ('trich') giữ nguyên văn. Chờ người bản xứ duyệt.",
+ "_nguon": "EN-ALL GĐ 6 — bản phủ tiếng Anh của lớp 'trả lời theo việc' (xu hướng hào, nghiêng, khuôn câu theo kiểu câu, vai, dụng thần theo việc, Thế–Ứng, điều cần gỡ, thế quẻ). Ban biên tập viết từ nghĩa bản Việt; câu sách Hán ('trich') giữ nguyên văn. Phần sach_cau_truc (52 câu) + that_thoat: agent đọc như người bản xứ soát 2026-12-15 (sửa 25/54); chủ dự án duyệt toàn bộ bản Anh 2026-12-15.",
  "_trang_thai": "bien_tap",
  "xu_huong": {
   "tien": {
@@ -334,7 +334,7 @@
     "y": "For papers, applications and proposals, the book takes the documents line (Parent) as the key. When it is strong, sits on your line or connects with it, what you submit is more likely to be accepted.",
     "am": null
    },
-   "that_thoat": {"sach": "Huang Jin Ce (The Golden Strategy)", "ten_chuong": "Loss and Theft", "am": null, "y": "For a lost item the book reads the Wife-Wealth line (the item): if this line is strong and present, the item has not gone far; if it is empty or missing, it is hard to recover."}
+   "that_thoat": {"sach": "Huang Jin Ce (The Golden Strategy)", "ten_chuong": "Loss", "am": null, "y": "When asking about a lost item, the book looks at the Wife-Wealth line (the item): if this line is still strong and still shows in the hexagram, the item has not gone far; if it is empty or has dropped out, it is hard to recover."}
   }
  },
  "sach_cau_truc": {
@@ -363,7 +363,7 @@
       "am": null
      }
     ],
-    "y": "The wealth line in your hexagram turns toward your own line (it produces, combines with or controls your Self line, or sits on it). Both books say: when money comes to you, it is easy to get in the end. The old note quoted in the Zeng Shan Bu Yi lists these four ways; Ye He adds not to apply them rigidly."
+    "y": "The wealth line in your hexagram turns toward your own line (it produces, combines with or controls your Self line, or sits on it). Both books say: when money comes looking for you, it is easy to get in the end. The Zeng Shan Bu Yi copies these four ways from an old commentary, then advises not to hold too strictly to any one of them."
    },
    "tai_phuc_hoa_tai": {
     "nguon": [
@@ -385,7 +385,7 @@
       "am": null
      }
     ],
-    "y": "In your hexagram the Siblings line (people who share the money) and the Officer-Ghost line are both moving. Both books say: money tends to be split away and there are quarrels too. When you discuss money with others, be clear, keep a record and avoid arguing in the heat of the moment."
+    "y": "In your hexagram the Sibling line (people who share the money) and the Officer line are both moving. Both books say: money tends to get split and drained, and there are arguments on top of it. Take care: when you discuss money with others, be clear, keep a record and avoid arguing in the heat of the moment."
    },
    "tai_huynh_nhieu": {
     "nguon": [
@@ -396,7 +396,7 @@
       "am": null
      }
     ],
-    "y": "Two or more Siblings lines are moving in your hexagram. The two books disagree: the Huang Jin Ce says too many Siblings lines no longer harm money; the Zeng Shan Bu Yi (Jue Zi) rejects this and says money is still lost on the days those lines enter the tomb or are controlled. The system does not pick a side."
+    "y": "Two or more Sibling lines are moving in your hexagram. The two books disagree: the Huang Jin Ce says too many Sibling lines no longer harm money; the Zeng Shan Bu Yi (in Jue Zi's note) rejects this and says money is still lost on the days those lines enter the tomb or are controlled. The system does not pick a side."
    },
    "tai_khong_phuc_yeu": {
     "nguon": [
@@ -404,7 +404,7 @@
       "am": null
      }
     ],
-    "y": "The wealth line is empty (void or broken by the month) and the source line is weak. The book says: with empty money and a dried-up source, any way of trading goes against your wish. Take care not to add capital yet; collect what is still owed first."
+    "y": "The wealth line is empty (void or broken by the month) and the line that produces it is weak. The book says: with money empty and its source dried up, whatever you try is unlikely to go as you wish. Take care not to add capital yet; collect what is still owed first."
    },
    "tai_the_huynh": {
     "nguon": [
@@ -412,7 +412,7 @@
       "am": null
      }
     ],
-    "y": "Your own line (Self) carries Siblings, the line that shares and drains money. The Zeng Shan Bu Yi says: when your line carries Siblings, seeking money is hard (it adds that this is not always a worry, for example when the day or month carries wealth). Take care to check what must be shared or spent before counting the profit."
+    "y": "Your own line (Self) carries the Sibling line, which shares and drains money. The Zeng Shan Bu Yi says: when your line carries the Sibling line, seeking money is hard (it adds that this is not always a worry, for example when the day or month carries wealth). Take care to check what must be shared or spent before counting the profit."
    },
    "tai_phu_hoa_tai": {
     "nguon": [
@@ -420,7 +420,7 @@
       "am": null
      }
     ],
-    "y": "The Parents line (paperwork, effort) is moving and changes into the wealth line. The book says: you gain only through hard work. There is profit, but it comes from effort and not quickly."
+    "y": "The Parent line (paperwork, effort) is moving and changes into the wealth line. The book says: you gain only through hard work. There is profit, but it comes from effort and not quickly."
    },
    "tai_hoa_quy": {
     "nguon": [
@@ -428,7 +428,7 @@
       "am": null
      }
     ],
-    "y": "The wealth line is moving but changes into Officer-Ghost. The book says: guard against loss and worry. Take care to keep contracts and receipts clear, and do not put your money into one large item yet."
+    "y": "The wealth line is moving but changes into Officer. The book says: guard against loss and worry. Take care to keep contracts and receipts clear, and do not put your money into one large item yet."
    },
    "ht_ung_sinh_the": {
     "nguon": [
@@ -452,7 +452,7 @@
       "am": null
      }
     ],
-    "y": "Your line controls your partner's line. The book says: the other side follows your wishes. You hold the deciding hand; use it clearly and fairly."
+    "y": "Your line controls your partner's line. The book says: the other side goes along with what you want. You have the final say; use it clearly and fairly."
    },
    "ht_the_ung_khong": {
     "nguon": [
@@ -474,7 +474,7 @@
       "am": null
      }
     ],
-    "y": "The Siblings line (people who share) is moving. The two books disagree: the Huang Jin Ce says a partnership need not mind Siblings; the Zeng Shan Bu Yi says Siblings moving, or sitting on either side's line, is not good. The system does not pick a side; agree on the shares before putting money in."
+    "y": "The Sibling line (people who share) is moving. The two books disagree: the Huang Jin Ce says a partnership need not mind the Sibling line; the Zeng Shan Bu Yi says the Sibling line moving, or sitting on either side's line, is not good. The system does not pick a side; agree on the shares before putting money in."
    },
    "cd_tu_dong": {
     "nguon": [
@@ -493,7 +493,7 @@
       "am": null
      }
     ],
-    "y": "The Siblings line is moving. Both books say: beware of a cut in pay or income from work. Take care to review bonuses and allowances, and do not commit to large spending based on future income."
+    "y": "The Sibling line is moving. Both books say: beware of a cut in pay or income from work. Take care to review bonuses and allowances, and do not commit to large spending based on future income."
    },
    "cd_phu_khong": {
     "nguon": [
@@ -501,7 +501,7 @@
       "am": null
      }
     ],
-    "y": "The Parents line, the line of decisions and appointment letters, is empty. The book says: do not expect the decision soon. Take care to ask for the timeline and have your file ready while you wait."
+    "y": "The Parent line, the line of decisions and appointment letters, is empty. The book says: do not expect the decision soon. Take care to ask for the timeline and have your file ready while you wait."
    },
    "cd_quan_vang": {
     "nguon": [
@@ -509,7 +509,7 @@
       "am": null
      }
     ],
-    "y": "No Officer-Ghost line (the position line) appears in the hexagram. The book says: it is not the time to think of promotion. Put your effort into the work you have so the results show first."
+    "y": "No Officer line (the position line) appears in the hexagram. The book says: it is not the time to think of promotion. Put your effort into the work you have so the results show first."
    },
    "cd_quan_tien": {
     "nguon": [
@@ -517,7 +517,7 @@
       "am": null
      }
     ],
-    "y": "Your line is strong and the position line (Officer-Ghost) moves and advances. The book counts this among the signs of promotion."
+    "y": "Your line is strong and the position line (Officer) moves and advances. The book counts this among the signs of promotion."
    },
    "cd_the_dong_khong": {
     "nguon": [
@@ -525,7 +525,7 @@
       "am": null
      }
     ],
-    "y": "Your line is moving and empty. The book says: you will not hold this post long. If you are thinking of moving on, prepare your next step before you leave."
+    "y": "Your line is moving and empty. The book says: this post does not last long. Take care: if you are thinking of moving on, line up your next step before you leave."
    },
    "tc_phu_vuong": {
     "nguon": [
@@ -533,7 +533,7 @@
       "am": null
      }
     ],
-    "y": "The Parents line, the line of the exam paper, is strong. The book says: the work you produce is solid. Keep studying at the current pace."
+    "y": "The Parent line, the line of the exam paper, is strong. The book says: the work you produce is solid. Keep studying at the current pace."
    },
    "tc_tai_dong": {
     "nguon": [
@@ -549,7 +549,7 @@
       "am": null
      }
     ],
-    "y": "The Offspring line, which controls the rank line, is moving. The book says: it is hard to expect your name on the list. Take care to limit long leisure and break your study plan into small steps."
+    "y": "The Offspring line, which controls the rank line, is moving. The book says: your name is unlikely to make the list. Take care to cut back on long stretches of leisure and break your study plan into small steps."
    },
    "tc_luc_hop": {
     "nguon": [
@@ -589,7 +589,7 @@
       "am": null
      }
     ],
-    "y": "Your line controls the other person's line. The book says: it would come about only by pressure. Take care to ask what that person really wants and do not push."
+    "y": "Your line controls the other person's line. The book says: if it comes about, it is because you pushed. Take care to ask what that person really wants, and do not pressure them."
    },
    "hn_the_ung_khong": {
     "nguon": [
@@ -684,7 +684,7 @@
       "am": null
      }
     ],
-    "y": "Your line carries Siblings and is moving. The book says: travel will cost a lot. Take care to set a trip budget and keep a reserve."
+    "y": "Your line carries the Sibling line and is moving. The book says: travel will cost a lot. Take care to set a trip budget and keep a reserve."
    },
    "tt_quan_phu_vuong": {
     "nguon": [
@@ -695,7 +695,7 @@
       "am": null
      }
     ],
-    "y": "The Officer-Ghost line (the authority) and the Parents line (petitions, files) are both strong. Both books say: your papers are accepted and the matter is heard fairly. Still ask a lawyer to be clear about your rights."
+    "y": "The Officer line (the authority) and the Parent line (petitions, files) are both strong. Both books say: your papers are accepted and the matter is heard fairly. Still ask a lawyer to be clear about your rights."
    },
    "tt_tai_dong": {
     "nguon": [
@@ -722,7 +722,7 @@
       "am": null
      }
     ],
-    "y": "Your line is empty. The book says: you yourself want to end the dispute. If that is true, settling is the lightest path."
+    "y": "Your line is empty. The book says: you yourself want to end the dispute. If that is true, settling is the easiest path."
    },
    "tt_ung_dong": {
     "nguon": [
@@ -738,7 +738,7 @@
       "am": null
      }
     ],
-    "y": "Your line carries Parents (the house) and that line is strong. The book says: this place is peaceful and good to live in for a long time."
+    "y": "Your line carries the Parent line (the house), and that line is strong. The book says: this place is peaceful and good to live in for a long time."
    },
    "nc_tai_dong": {
     "nguon": [
@@ -802,7 +802,7 @@
       "am": null
      }
     ],
-    "y": "The Siblings line, the line that takes wealth away, is moving. The book says: it is hard to recover. If the item is valuable, report it to the authorities and lock any related accounts."
+    "y": "The Sibling line, the line that takes wealth away, is moving. The book says: it is hard to recover. If the item is valuable, report it to the authorities and lock any related accounts."
    }
   }
  }

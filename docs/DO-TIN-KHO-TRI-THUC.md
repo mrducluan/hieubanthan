@@ -25,7 +25,7 @@
 | Tarot | 1 |  | 1 |  | 1 |  |  |
 | Kỳ Môn |  | 1 |  |  | 1 |  |  |
 | Chiêm tinh |  |  |  |  | 12 |  |  |
-| Thần số |  |  |  | 11 | 15 |  |  |
+| Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
 | Liên mảng · kỹ thuật |  | 1 |  |  | 18 |  | 7 |
 
@@ -70,6 +70,7 @@
 | `phongthuy_sach_ghi.json` | (cả tệp) | `duong_trach_thap_thu.json` | `test_moi_muc_qua_bo_kiem` | SX-C: 116 điều về thế nhà (論宅外形, 內形篇, 何知經…) khớp kho nguồn; vế 'vì sao hợp lẽ thường' là lời biên tập |
 | `tarot_kb.json` | (cả tệp) | `tarot_waite_1910.json` | `test_moi_trich_la_nguyen_van_cua_nguon` | câu trích khớp Waite / Mathers / Book T / Papus 1892 / Case 1920 / Ouspensky 1913; lời lớp Marseille, B.O.T.A., Thoth vẫn là tóm ý (Marseille đã soát với Mathers + Papus, B.O.T.A. ẩn chính với Case 1920) |
 | `thanso_chaldean.json` | kep | `thanso_cheiro_book_of_numbers_1926.json` | `test_moi_so_kep_co_cau_sach` | TK-2: 43/43 số kép có câu Cheiro (OCR, can_doi_chieu); bảng chữ 23/26 khớp; lời Việt là tóm ý trung tính |
+| `thanso_sach_co_dien.json` | (cả tệp) | `thanso_balliett_philosophy_1908.json` | `test_cau_la_nguyen_van_kho_nguon` | ĐO-7: câu nguyên văn Balliett 1908 (bài chính) + Sepharial 1911 (kho thanso_sepharial_kabala.json, chỉ khối đa phái) |
 | `tuvi_co_thu.json` | cau | `tu_vi_dau_so_toan_thu.json` | `test_nguyen_van_khop_kho_nguon_toan_thu_tung_chu` | 84 câu Cốt Tuỷ Phú khớp từng chữ (giản ↔ phồn); phiên âm, nghĩa là nháp; chưa so bản khắc 1600 |
 | `tuvi_kb.json` | phu_tinh_cung | `tu_vi_dau_so_toan_thu.json` | `test_phu_tinh_cung_khop_nguyen_van_toan_thu` |  |
 | `tuvi_sach_ghi.json` | (cả tệp) | `tu_vi_dau_so_toan_thu.json` | `test_moi_muc_qua_bo_kiem` | SX-C + Việc B: 520 câu Toàn Thư quyển 3 (sao × cung) khớp kho nguồn; lời Việt là tóm ý đã nói giảm (A / B / C) |
@@ -230,6 +231,7 @@
 | Thần số | `thanso_noi_dau.json` |  | Ban biên tập soạn |  |
 | Thần số | `thanso_phillips_kb.json` |  | Ban biên tập soạn |  |
 | Thần số | `thanso_quan_he.json` |  | Tập quán / truyền khẩu phổ thông |  |
+| Thần số | `thanso_sach_co_dien.json` |  | Có nguyên văn đối chiếu | ĐO-7: câu nguyên văn Balliett 1908 (bài chính) + Sepharial 1911 (kho thanso_sepharial_kabala.json, chỉ khối đa phái) |
 | Thần số | `thanso_xu_ly.json` |  | Ban biên tập soạn |  |
 | Lịch · tuổi · tập quán | `gia_dinh_kb.json` |  | Tập quán / truyền khẩu phổ thông | GD-1: lời cặp con giáp, điều tập quán từng người — nháp |
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` |  | Tóm ý cổ thư, chưa khớp từng câu | bảng nghi / kỵ theo sách lịch; tên Việt + nghĩa là nháp |
@@ -283,10 +285,10 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tarot | 1 |  |  |  | 2 |  |
 | Kỳ Môn |  |  |  |  | 2 |  |
 | Chiêm tinh | 12 |  |  |  |  |  |
-| Thần số | 2 |  |  |  | 24 |  |
+| Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 28 | 3 | 4 | 0 | 100 | 10 |
+| **Tổng** | 29 | 3 | 4 | 0 | 100 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -333,7 +335,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Chủ dự án duyệt một phần | 2026-12-15 | ĐO-7: chỉ lời Việt 52 câu sach_cau_truc; phần còn lại chưa duyệt |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Chủ dự án duyệt một phần | 2026-12-15 | ĐO-7: lời Việt 52 câu sach_cau_truc (chủ dự án đọc) + bản Anh 52 câu và that_thoat (agent đọc như người bản xứ soát); toàn bộ bản Anh en/ chủ dự án duyệt 2026-12-15; phần Việt còn lại chưa duyệt |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
 | Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
@@ -399,6 +401,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | `thanso_noi_dau.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_phillips_kb.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_quan_he.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_sach_co_dien.json` | Chủ dự án đọc duyệt | 2026-12-15 | ĐO-7: chủ dự án giao soát lời Việt và duyệt luôn (không để nháp AI); bản Anh do agent đọc như người bản xứ soát, chủ dự án duyệt 2026-12-15 |
 | Thần số | `thanso_xu_ly.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `gia_dinh_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` · **gốc** | Chưa duyệt |  |  |
