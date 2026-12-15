@@ -65,8 +65,10 @@ def test_tam_ky_va_song_loc_loc_ma():
 
 
 def test_hoa_tham_va_dao_hoa_pham_chu():
+    # DUYET-3b: Hoả Tham cần hai sao cùng sáng ở Mệnh «二星守命同居庙旺» — Tham Lang Hãm ở Mão → không thành.
     m = ma(la_gia("Mão", {"Mão": ["Tử Vi", "Tham Lang", "Hỏa Tinh"]}))
-    assert {"hoa_tham", "dao_hoa_pham_chu"} <= m
+    assert "dao_hoa_pham_chu" in m and "hoa_tham" not in m
+    assert "hoa_tham" in ma(la_gia("Thìn", {"Thìn": ["Tham Lang", "Hỏa Tinh"]}))  # Tham Vượng, Hoả Đắc
 
 
 def test_sat_hoi_ghi_kem():
@@ -80,8 +82,8 @@ def test_la_so_that_doi_chung_1997():
     # Lối Việt (mặc định, TV-PHAI): Mệnh Mão có Tử Tham + LINH Tinh (lasotuvi đồng ý) → Linh Tham.
     m = ma(tuvi_an_sao.an_sao_tho(dt.date(1997, 3, 19), 0, "nam"))
     assert {"dao_hoa_pham_chu", "linh_tham", "than_menh_dong_cung"} <= m and "hoa_tham" not in m
-    # Trung Châu (iztro nguyên bản): Hoả Tinh ở Mão → Hoả Tham.
-    assert "hoa_tham" in ma(tuvi_an_sao.an_sao_tho(dt.date(1997, 3, 19), 0, "nam", hoa_linh="trung"))
+    # Trung Châu (iztro nguyên bản): Hoả Tinh ở Mão nhưng Tham Lang Hãm → không thành Hoả Tham (DUYET-3b, theo Toàn Thư).
+    assert "hoa_tham" not in ma(tuvi_an_sao.an_sao_tho(dt.date(1997, 3, 19), 0, "nam", hoa_linh="trung"))
 
 
 def test_moi_cach_co_nghia_trong_kb():

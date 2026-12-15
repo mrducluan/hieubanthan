@@ -48,9 +48,16 @@ BO_CHAY = {
     # Kho gốc Tử vi còn hiện ở hai nơi khác bài luận: lá số (nghĩa sao, cách cục, câu sách) và trang kiến thức.
     "tuvi_la_so": list(GOC_TUVI),
     "tuvi_trang": list(GOC_TUVI),
+    # DUYET-3b: hỏi đáp — chạy lại đúng các lượt hỏi đáp của golden đầu ra (`tests/_dau_ra.py`: mọi câu có nhãn trong kho
+    # câu hỏi, hồ sơ xoay vòng), mỗi câu trả lời là một "bài".
+    "tuvi_hoi": [*GOC_TUVI, "tuvi_sach_ghi.json", "tuvi_luan_hoi_kb.json", "tuvi_doi_song_kb.json", "chu_y_kb.json",
+                 "suc_khoe_kb.json", "sao_han_kb.json"],
+    "battu_hoi": ["battu_kb.json", "battu_sach_ghi.json", "battu_doi_song_kb.json", "battu_luan_hoi_kb.json",
+                  "chu_y_kb.json", "suc_khoe_kb.json"],
 }
 TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự", "tuvi_la_so": "Lá số Tử vi (an sao)",
-          "tuvi_trang": "Trang kiến thức Tử vi (mỗi trang là một bài)"}
+          "tuvi_trang": "Trang kiến thức Tử vi (mỗi trang là một bài)",
+          "tuvi_hoi": "Hỏi đáp Tử vi (mỗi câu trả lời là một bài)", "battu_hoi": "Hỏi đáp Bát tự (mỗi câu trả lời là một bài)"}
 # Loại trang kiến thức dựng từ kho gốc Tử vi.
 LOAI_TRANG_TUVI = ("sao", "cung", "sao_cung", "hoa_cung", "co_thu")
 
@@ -145,6 +152,16 @@ def nguon(bo: str, la: list[tuple[dt.date, int, str]]):
         for t in trang.danh_sach():
             if t["loai"] in LOAI_TRANG_TUVI:
                 yield f"{t['loai']}/{t['slug']}", (lambda t=t: trang.lay(t["loai"], t["slug"])), False
+        return
+    if bo in ("tuvi_hoi", "battu_hoi"):
+        sys.path.insert(0, str(GOC))
+        from tests import _dau_ra as dr  # noqa: PLC0415
+        mon = bo.split("_")[0]
+        client = dr.may_khach()
+        with dr.dong_bang():
+            for luot in dr.luot_goi(client):
+                if luot[0].startswith(f"hoi.{mon}."):
+                    yield luot[0], (lambda luot=luot: json.loads(dr.goi(client, luot)[1])), False
         return
     for d, ti, gt in la:
         yield f"{d} ti={ti} {gt}", (lambda d=d, ti=ti, gt=gt: CHAY[bo](d, ti, gt)), tuoi(d) < 16

@@ -330,6 +330,10 @@
 0,
 0
 ],
+"cach/hoa_tham/sach_ghi/y": [
+0,
+0
+],
 "cach/hoa_tham/y": [
 0,
 0
@@ -355,7 +359,7 @@
 0
 ],
 "cach/hung_tu_can_nguyen/dieu_kien": [
-1,
+0,
 0
 ],
 "cach/hung_tu_can_nguyen/loi_khuyen": [
@@ -363,6 +367,10 @@
 0
 ],
 "cach/hung_tu_can_nguyen/mat_toi": [
+0,
+0
+],
+"cach/hung_tu_can_nguyen/sach_ghi/y": [
 0,
 0
 ],
@@ -1375,6 +1383,10 @@
 0
 ],
 "cach/tuong_tinh_dac_dia/mat_toi": [
+0,
+0
+],
+"cach/tuong_tinh_dac_dia/sach_ghi/y": [
 0,
 0
 ],

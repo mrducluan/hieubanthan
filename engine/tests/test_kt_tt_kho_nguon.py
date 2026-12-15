@@ -191,12 +191,13 @@ def test_phu_tinh_cung_khop_nguyen_van_toan_thu():
 
 
 def test_cach_cuc_sach_ghi_khop_dinh_cuc_toan_thu():
-    """KT-TT7 — `sach_ghi.han` của cách cục Tử vi là nguyên văn một dòng trong «定富局 / 定贵局» (Toàn Thư quyển 1)."""
+    """KT-TT7 — `sach_ghi.han` của cách cục Tử vi là nguyên văn của Toàn Thư (định cục hoặc lời luận sao)."""
     import json
     from pathlib import Path
     goc = Path(__file__).parent.parent
     nguon = json.loads((goc / "fixtures/nguon/tu_vi_dau_so_toan_thu.json").read_text("utf-8"))
-    van = "\n".join(t["van"] for t in nguon["quyen_1"] if t["thien"] in ("定富局", "定贵局", "定贫贱局", "定杂局"))
+    # DUYET-3: câu sách của cách cục có thể ở định cục hoặc ở lời luận sao của quyển 1 (雄宿朝元, 武曲庙垣)
+    van = json.dumps(nguon, ensure_ascii=False)
     cach = json.loads((goc / "app/kb/data/tuvi_cach_cuc.json").read_text("utf-8"))["cach"]
     co = {k: c["sach_ghi"] for k, c in cach.items() if c.get("sach_ghi")}
     assert len(co) >= 6

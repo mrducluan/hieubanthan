@@ -253,8 +253,11 @@ def nhan_dien(la: dict) -> list[dict]:
         dat("that_sat_trieu_dau")
     if "Thất Sát" in cmh and cm in ("Tý", "Ngọ"):
         dat("that_sat_nguong_dau")
-    if "Liêm Trinh" in cmh and cm in ("Dần", "Thân"):
-        dat("hung_tu_can_nguyen")
+    # DUYET-3 (chủ dự án duyệt 2026-12-15, ENGINE_VERSION 0.1.11): «廉贞申未宫无杀富贵声扬播远名 — 雄宿朝元格加杀平常» —
+    # Liêm Trinh ở Thân / Mùi, Mệnh không sát tinh (trước: Dần / Thân, không xét sát).
+    if "Liêm Trinh" in cmh and cm in ("Thân", "Mùi") and not set(LUC_SAT) & sm:
+        dat("hung_tu_can_nguyen", can=[_f("Liêm Trinh", m), {"kieu": "khong_o_menh", "ds": list(LUC_SAT)}],
+            sao=("Liêm Trinh",))
     if "Thái Dương" in cmh and cm == "Ngọ":
         dat("nhat_le_trung_thien")
     if "Thái Âm" in cmh and cm == "Hợi":
@@ -299,7 +302,9 @@ def nhan_dien(la: dict) -> list[dict]:
         dat("xuong_khuc_giap_menh", *giap)
     if {"Thiên Khôi", "Thiên Việt"} <= stp:
         dat("khoi_viet_hoi_menh", *tp)
-    if {"Tham Lang", "Hỏa Tinh"} <= sm:
+    # DUYET-3: «贪火相逢 谓二星守命同居庙旺是也» — hai sao cùng ở chỗ sáng (bảng Nam phái: Hỏa Tinh chỉ có Đắc / Hãm).
+    if {"Tham Lang", "Hỏa Tinh"} <= sm and tuvi_do_sang_vn.do_sang("Tham Lang", cm) in SANG \
+            and tuvi_do_sang_vn.do_sang_phu("Hỏa Tinh", cm) in SANG:
         dat("hoa_tham")
     if {"Tham Lang", "Linh Tinh"} <= sm:
         dat("linh_tham")
@@ -351,7 +356,9 @@ def nhan_dien(la: dict) -> list[dict]:
         dat("van_luong_chan_ky", *tp)
     if "Văn Xương" in sm and "Tả Phù" in stp:
         dat("phu_cung_van_tinh", *tp)
-    if "Vũ Khúc" in cmh and cm in ("Sửu", "Mùi", "Dần", "Thân") and (htp & {"Lộc", "Quyền", "Khoa"} or "Lộc Tồn" in stp):
+    # DUYET-3: «武曲庙垣威名赫奕 — 安命在辰戍宫为四墓若但在丑未次之» — Thìn / Tuất là chính, Sửu / Mùi là thứ (trước: Sửu / Mùi /
+    # Dần / Thân — Dần / Thân không phải chỗ miếu của Vũ Khúc).
+    if "Vũ Khúc" in cmh and cm in ("Thìn", "Tuất", "Sửu", "Mùi") and (htp & {"Lộc", "Quyền", "Khoa"} or "Lộc Tồn" in stp):
         ho = [f for h in ("Lộc", "Quyền", "Khoa") if h in htp and (f := _fhoa_tp(l, h))]
         dat("tuong_tinh_dac_dia", *tp, can=[_f("Vũ Khúc", m)] + (ho or [_ft(l, "Lộc Tồn", tp)]), sao=("Vũ Khúc",))
     hm = l.hoa(m)
@@ -383,10 +390,11 @@ def nhan_dien(la: dict) -> list[dict]:
         a, b = (trai, phai) if ("Lộc Tồn" in l.sao(trai) and "Lộc" in l.hoa(phai)) else (phai, trai)
         can = [_f("Lộc Tồn", a), _fh(l, "Lộc", b)]
         dat("song_loc_giap_menh", *giap, can=can, sao=tuple(f["sao"] for f in can))
-    if "Thiên Mã" in sm and (("Vũ Khúc" in l.chinh(trai) and "Lộc" in l.hoa(phai))
-                             or ("Vũ Khúc" in l.chinh(phai) and "Lộc" in l.hoa(trai))):
-        a, b = (trai, phai) if ("Vũ Khúc" in l.chinh(trai) and "Lộc" in l.hoa(phai)) else (phai, trai)
-        dat("tai_loc_giap_ma", *giap, can=[_f("Thiên Mã", m), _f("Vũ Khúc", a), _fh(l, "Lộc", b)],
+    # DUYET-3: «马守命武禄来夹» — sách nói "Lộc": nhận cả Hoá Lộc lẫn Lộc Tồn (trước: chỉ Hoá Lộc).
+    if "Thiên Mã" in sm and (("Vũ Khúc" in l.chinh(trai) and _co_loc(l, phai))
+                             or ("Vũ Khúc" in l.chinh(phai) and _co_loc(l, trai))):
+        a, b = (trai, phai) if ("Vũ Khúc" in l.chinh(trai) and _co_loc(l, phai)) else (phai, trai)
+        dat("tai_loc_giap_ma", *giap, can=[_f("Thiên Mã", m), _f("Vũ Khúc", a), _fl(l, [b])],
             sao=("Thiên Mã", "Vũ Khúc"))
     if _giap(l, "Thái Dương", "Thái Âm") or _giap(l, "Thiên Khôi", "Thiên Việt"):
         doi = ("Thái Dương", "Thái Âm") if _giap(l, "Thái Dương", "Thái Âm") else ("Thiên Khôi", "Thiên Việt")
@@ -409,7 +417,9 @@ def nhan_dien(la: dict) -> list[dict]:
         dat("liem_tuong_dong_cung")
     if {"Vũ Khúc", "Thất Sát"} <= cmh and cm in ("Mão", "Dậu"):                 # Vũ Sát Mão/Dậu
         dat("vu_sat_dong_cung")
-    if "Tử Vi" in cmh and "Thiên Phủ" not in cmh and not ({"Tả Phù", "Hữu Bật"} & stp):   # "cô quân"
+    # DUYET-3: Tả Hữu kẹp Mệnh là «Phụ Bật củng chủ» («夹之亦然») → không còn là "vua không bề tôi".
+    if "Tử Vi" in cmh and "Thiên Phủ" not in cmh and not ({"Tả Phù", "Hữu Bật"} & stp) \
+            and not _giap(l, "Tả Phù", "Hữu Bật"):   # "cô quân"
         dat("tu_vi_co_quan", can=[_f("Tử Vi", m), {"kieu": "khong_o_menh", "ds": ["Thiên Phủ"]},
                                   {"kieu": "khong_trong_tp", "ds": ["Tả Phù", "Hữu Bật"]}], sao=("Tử Vi",))
     # KT-N1 — «辅弼拱主 紫微守命二星来拱是也，夹之亦然»: Tử Vi thủ Mệnh, Tả Phù + Hữu Bật cùng về tam phương tứ chính

@@ -66,9 +66,10 @@
    "co_ca": "Chao Dou yang Dou jue lu rong chang — editorial translation: Facing the Dipper, looking up to the Dipper: rank and income flourish."
   },
   "hung_tu_can_nguyen": {
-   "ten": "Xiong Su Qian Yuan (the strong star at the origin of Heaven)",
-   "dieu_kien": "Lian Zhen sits in the Life Palace in Yin or Shen.",
-   "y": "Lian Zhen in a strong position: principled and disciplined, capable in administrative and legal work, willing to take responsibility.",
+   "sach_ghi": {"y": "Lian Zhen in the Shen or Wei palace with no harsh stars brings wealth, rank and a far-reaching name; the book adds that with harsh stars it is only ordinary."},
+   "ten": "Xiong Su Chao Yuan (the strong star paying court at the origin)",
+   "dieu_kien": "Lian Zhen sits in the Life Palace in Shen or Wei, with no Qing Yang, Tuo Luo, Huo Xing, Ling Xing, Di Kong or Di Jie in the Life Palace.",
+   "y": "Lian Zhen in a strong position and undisturbed by harsh stars: principled and disciplined, capable in administrative and legal work, willing to take responsibility, and likely to earn a good name.",
    "mat_toi": "Strict with yourself and others, easily tense.",
    "loi_khuyen": "Principles are your strength — pair them with tolerance to keep your relationships."
   },
@@ -213,8 +214,9 @@
    "co_ca": "Tian Kui Tian Yue gai shi wen zhang — editorial translation: Tian Kui and Tian Yue: writing that surpasses its age."
   },
   "hoa_tham": {
+   "sach_ghi": {"y": "Tan Lang and Huo Xing both sit in the Life Palace, and both are in a bright position."},
    "ten": "Huo Tan (Huo Xing with Tan Lang)",
-   "dieu_kien": "Tan Lang sits in the Life Palace together with Huo Xing.",
+   "dieu_kien": "Tan Lang sits in the Life Palace together with Huo Xing, and both are bright.",
    "y": "The old books see this as a 'fast rise' pattern: opportunities arrive unexpectedly, and a breakthrough is possible if you seize them.",
    "mat_toi": "Quick to rise, quick to fall; prone to a hot temper and to getting carried away.",
    "loi_khuyen": "When a good run comes, keep most of what you gain; avoid gambling further.",
@@ -387,8 +389,9 @@
    "co_ca": "Fu xing gong ming zui kan yan\nMin jie cai hua zhong mo xian\nQing shi shuai chen jian wu ma\nZhong xu ru xiang zhun wei quan\neditorial translation: A helper star supporting the Life Palace is most worth mention: quick and gifted, ahead of everyone; at the least a governor, at the most a minister with real authority."
   },
   "tuong_tinh_dac_dia": {
+   "sach_ghi": {"y": "Wu Qu in its temple position brings an imposing name; the book's note: the Life Palace in Chen or Xu is the main case, in Chou or Wei one step lower."},
    "ten": "Jiang Xing De Di (the General Star well placed)",
-   "dieu_kien": "Wu Qu (the general star) sits in the Life Palace in Chou, Wei, Yin or Shen, with Hua Lu, Hua Quan, Hua Ke or Lu Cun meeting in its three supporting palaces and opposite palace.",
+   "dieu_kien": "Wu Qu (the general star) sits in the Life Palace in Chen or Xu (best) or Chou or Wei (next best), with Hua Lu, Hua Quan, Hua Ke or Lu Cun meeting in its three supporting palaces and opposite palace.",
    "y": "A fine general on good ground: decisive and practical, good at managing money and people; you see things through.",
    "mat_toi": "Tough, putting results before feelings; can feel lonely at the top.",
    "loi_khuyen": "Keep your decisiveness, and add a little softness with the people close to you.",
@@ -462,7 +465,7 @@
   },
   "tai_loc_giap_ma": {
    "ten": "Cai Lu Jia Ma (wealth and Prosperity flanking the Horse)",
-   "dieu_kien": "Tian Ma sits in the Life Palace, with Wu Qu (the wealth star) on one side and Hua Lu on the other.",
+   "dieu_kien": "Tian Ma sits in the Life Palace, with Wu Qu (the wealth star) on one side and Lu (Hua Lu or Lu Cun) on the other.",
    "y": "The horse flanked by money: the more you travel, move and trade, the more prosperity comes.",
    "mat_toi": "Restless, and easily worn out by constant travel.",
    "loi_khuyen": "Choose a clear direction so every trip brings a return.",
@@ -526,7 +529,7 @@
   },
   "tu_vi_co_quan": {
    "ten": "Zi Wei Gu Jun (Zi Wei as a lone ruler)",
-   "dieu_kien": "Zi Wei sits in the Life Palace without Tian Fu in the same palace, and with no Zuo Fu or You Bi in its three supporting palaces and opposite palace (the old books call this 'a ruler without ministers').",
+   "dieu_kien": "Zi Wei sits in the Life Palace without Tian Fu in the same palace, and with no Zuo Fu or You Bi in its three supporting palaces and opposite palace, nor flanking the Life Palace (the old books call this 'a ruler without ministers').",
    "y": "A ruling star without helpers: self-respecting, with your own views, used to carrying things yourself; you do well when you can decide on your own.",
    "mat_toi": "Prone to taking on everything and finding it hard to ask for help; sometimes you feel alone in your role.",
    "loi_khuyen": "Find one or two partners you can trust and truly hand part of the work over to them."

@@ -131,14 +131,18 @@ test("luận giải có AI diễn đạt: hiện bản AI, chuyển được san
   await expect(bc).toContainText("Đoạn gốc tổng quan.");
 });
 
-test("trường phái: Hoả/Linh lối Việt ↔ Trung Châu đổi cách cục (1997: Linh Tham ↔ Hoả Tham)", async ({ page }) => {
+test("trường phái: Hoả/Linh lối Việt ↔ Trung Châu đổi cách cục (1997: Linh Tham → không còn)", async ({ page }) => {
   await napHoSo(page, { ...HO_SO_MAU, ngay: 19, thang: 3, nam: 1997, gio: "00:30" });
   await page.goto("/tu-vi");
   const cc = page.getByTestId("cach-cuc");
   await expect(cc).toContainText("Linh Tham");
   await page.getByTestId("tv-hien-thi-mo").click();   // TM-1: lớp hạn + trường phái trong "Hiển thị"               // TP-GON: khung trường phái thu gọn mặc định
   await page.getByRole("tab", { name: "Trung Châu" }).click();
-  await expect(cc).toContainText("Hoả Tham");
+  // Trung Châu: Hoả Tinh về Mão (Linh Tinh rời) → hết Linh Tham; Tham Lang Hãm ở Mão nên cũng không thành
+  // Hoả Tham (DUYET-3b: sách đòi hai sao cùng sáng «二星守命同居庙旺»).
+  await expect(cc).not.toContainText("Linh Tham");
+  await expect(cc).not.toContainText("Hoả Tham");
+  await expect(cc).toContainText("Đào hoa");
 });
 
 test("sinh nửa sau tháng nhuận: chọn cách tính tháng → cung Mệnh đổi", async ({ page }) => {

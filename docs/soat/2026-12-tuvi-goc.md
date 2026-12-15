@@ -37,12 +37,12 @@ Ba tệp gốc của mảng Tử vi: `tuvi_kb.json` (nghĩa sao, cung, tứ hoá
 
 ## Còn mở (cần chủ dự án quyết hoặc bản khắc)
 
-1. **Câu sách nói thẳng "không có con"** (Thiên Cơ / Tử Nữ «全无子» — hiện ở khoảng 145 / 1.000 bài; Vũ Khúc «绝祀»,
-   Liêm Trinh «全无»). SX-C3 cho nói "muộn / ít con"; "không có con" chưa nằm trong nhóm phải nói giảm. Em đề xuất xếp vào
-   nhóm nói giảm: "sách ghi đường con cái muộn và hiếm" + lời khuyên đi khám.
-2. **Năm cách cục điều kiện khác sách** — Hùng tú triều nguyên (sách: Thân / Mùi, không sát), Tướng tinh đắc địa (sách lấy
-   Thìn / Tuất làm chính), Hoả Tham (sách đòi miếu vượng), Tài lộc giáp mã (sách nói "Lộc", mã chỉ nhận Hoá Lộc), và một lá
-   số nhận cùng lúc "Tử Vi cô quân" + "Phụ Bật củng chủ" khi Tả Hữu kẹp Mệnh. Đổi phép nhận diện → tăng `ENGINE_VERSION`.
+1. ~~Câu sách nói thẳng "không có con"~~ — **đã quyết (chủ dự án 2026-12-15)**: xếp vào nhóm nói giảm của SX-C3,
+   lời thành "đường con cái muộn và hiếm"; bộ kiểm `sach_ghi.kiem_sat` chặn "không (có) con" trong mục `sat` (5 câu Tử vi,
+   2 câu Nhân tướng đã sửa).
+2. ~~Năm cách cục điều kiện khác sách~~ — **đã quyết (chủ dự án 2026-12-15, `ENGINE_VERSION` 0.1.11)**: sửa theo Toàn Thư.
+   Đo 1.000 lá: Hùng tú triều nguyên 17 → 14, Tướng tinh đắc địa 15 → 21, Hoả Tham 10 → 1, Tài Lộc giáp Mã 2 → 2 (nhận
+   thêm Lộc Tồn), Tử Vi cô quân 46 → 43 (không nhận khi Tả Hữu kẹp Mệnh — đã là "Phụ Bật củng chủ").
 3. **Kho nguồn nghi chép sai** (chờ bản khắc): 君 / 兼 (Thái Dương / Quan Lộc), 天家 (Thiên Phủ / Nô Bộc), 别聚,
    未 / 末 (Thái Dương / Tài Bạch), 太阳 ở Thiên Đồng / Quan Lộc, 照壁 / 照璧.
 4. **Câu không bao giờ hiện vì câu sách gộp nhiều vế** (8 câu nêu hai chính tinh không thể cùng cung, 2 câu ghép hai vế
