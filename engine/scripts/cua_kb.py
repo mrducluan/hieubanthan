@@ -64,11 +64,14 @@ def trung_loi_ca_kho() -> dict[str, int]:
 
 # ------------------------------------------------------------------ 3 · câu không hiện
 def khong_hien() -> dict[str, list[str]]:
-    ra = {}
+    """Câu không hiện ở BẤT KỲ bộ chạy nào đã đo tệp ấy (kho gốc Tử vi đo ở bài luận, lá số và trang kiến thức)."""
+    hien: dict[str, dict[str, int]] = {}
     for p in sorted(dp.RA.glob("*__*.json")):
         d = json.loads(p.read_text("utf-8"))
-        ra[p.name.split("__", 1)[1]] = sorted(k for k, (n, _tre) in d["cau"].items() if n == 0)
-    return ra
+        ds = hien.setdefault(p.name.split("__", 1)[1], {})
+        for k, (n, _tre) in d["cau"].items():
+            ds[k] = ds.get(k, 0) + n
+    return {tep: sorted(k for k, n in ds.items() if n == 0) for tep, ds in hien.items()}
 
 
 def sao_khong_bao_gio_ham() -> list[str]:
@@ -139,7 +142,8 @@ def tre(mau=None) -> dict[str, dict[str, int]]:
     """Chạy bài Tử vi + Bát tự cho trẻ mẫu → {bộ: {"<vị trí>|<cụm>": số bài}} ở LỚP ĐỜI THƯỜNG (tiêu đề, hộp, tóm tắt)."""
     from app.luangiai import doi_song_khuon as kh
     ra = {}
-    for bo, chay in dp.CHAY.items():
+    for bo in dp.BO_LUAN:
+        chay = dp.CHAY[bo]
         dem = collections.Counter()
         for d, ti, gt in (mau or TRE_MAU):
             bc = chay(d, ti, gt)
