@@ -31,3 +31,7 @@ def test_chu_thuong_khong_bi_doc_thanh_ten_sao():
     # tên sao thật vẫn là điều kiện
     assert not d("身命居子午宫为石中隐玉格更会科权禄终身福厚", "Cự Môn", {"Cự Môn"}, set(), "Tý")
     assert not d("禄存少年多灾加吉星灾少", "Lộc Tồn", {"Lộc Tồn"}, set())
+
+
+def test_co_ca_khong_nguon_nang_cung_bi_bo():
+    assert "co_ca" not in sach_xua.bo_co_ca_nang(KB["cu_phung_tu_sat"])      # "lưu phối viễn phương" — tù ngục

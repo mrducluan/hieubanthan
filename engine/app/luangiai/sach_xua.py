@@ -77,12 +77,17 @@ def cau_nhe(x: dict) -> bool:
     return x.get("chuong") != "canh_bao" and not _NANG.search(_TEN_SAO_HAN.sub("", x.get("nguyen_van", "")))
 
 
+# Cổ ca bốn câu không có nguồn trong kho (chỉ phiên âm): dò chữ phán nặng trên chính phiên âm.
+_NANG_VIET = re.compile(r"(?i)lưu phối|yểu|ải tử|đầu hà|hình thương|khất cái|bần tiện|(?<!\w)tù(?!\w)|thương tàn")
+
+
 def bo_co_ca_nang(cach: dict) -> dict:
     """DUYET-3: thẻ cách cục của LÁ SỐ RIÊNG không mang câu cổ ca phán nặng ("yểu chiết", "ải tử", "đầu hà"…) — cùng luật
     `cau_nhe` với khối "Sách xưa nói gì". Trang kiến thức vẫn trích đủ (có lời giải). Câu không trỏ được nguồn thì giữ."""
     ma = (cach.get("co_ca_nguon") or "").partition("cot_tuy_phu:")[2]
     cau = next((x for x in _cau_phu() if x["id"] == ma), None) if ma else None
-    if cau is None or cau_nhe(cau):
+    nang = (not cau_nhe(cau)) if cau else bool(_NANG_VIET.search(cach.get("co_ca") or ""))
+    if not nang:
         return cach
     return {k: v for k, v in cach.items() if k not in ("co_ca", "co_ca_nguon")}
 

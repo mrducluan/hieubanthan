@@ -24,14 +24,14 @@
   "Phu Thê": {
    "y_nghia": "Kỳ vọng và cách bạn hành xử trong quan hệ đôi lứa, hôn nhân.",
    "xem_duoc": "bạn tìm gì ở người bạn đời, bạn dễ va chạm ở điểm nào",
-   "khong_tra_loi": "không nói được người kia tốt hay xấu, không phán 'khắc' hay số lần kết hôn",
+   "khong_tra_loi": "không nói được người kia tốt hay xấu; lá số chỉ nêu thế của mảng tình cảm kèm điều kiện, không định ngày tháng, không phải việc đã định",
    "cau_tu_soi": "Điều bạn mong người kia làm cho mình, bạn đã nói rõ với họ chưa?",
    "linh_vuc": "tinh_yeu"
   },
   "Tử Nữ": {
    "y_nghia": "Quan hệ với con cái, thế hệ sau, học trò; cũng là sự sáng tạo của bạn.",
    "xem_duoc": "cách bạn làm cha mẹ, cách bạn nuôi dưỡng điều mình tạo ra",
-   "khong_tra_loi": "không cho biết số con, giới tính con hay sức khoẻ của con",
+   "khong_tra_loi": "không đoán giới tính hay sức khoẻ của con; câu sách xưa về số con chỉ là lời trích, không phải hệ thống đoán",
    "cau_tu_soi": "Bạn muốn truyền cho thế hệ sau điều gì — bằng lời hay bằng cách sống?",
    "linh_vuc": "gia_dinh"
   },
@@ -73,7 +73,7 @@
   "Điền Trạch": {
    "y_nghia": "Nhà cửa, nơi chốn, tài sản cố định và không khí gia đình nơi bạn sống.",
    "xem_duoc": "nhu cầu về một nơi an cư, cách bạn tích luỹ tài sản",
-   "khong_tra_loi": "không chọn giúp năm mua nhà hay căn nhà cụ thể",
+   "khong_tra_loi": "không chọn giúp căn nhà cụ thể và không quyết thay bạn mua hay không; chỉ gợi ý năm, tháng nên chú ý",
    "cau_tu_soi": "Với bạn, 'nhà' là một nơi chốn hay là những người ở trong đó?",
    "linh_vuc": "tai_chinh"
   },
@@ -109,7 +109,7 @@
    "ten_han": "天機",
    "ngu_hanh": "Mộc",
    "nhom": "Cơ Nguyệt Đồng Lương",
-   "tinh_chat": "Mưu tinh: nhanh trí, thích suy tính, hay thay đổi phương án.",
+   "tinh_chat": "Thiện tinh: nhanh trí, giỏi mưu tính, hay thay đổi phương án.",
    "diem_manh": "lập kế hoạch, phân tích, cố vấn",
    "mat_toi": "nghĩ nhiều làm ít, lo xa, dễ dao động",
    "bieu_hien": "thường có sẵn phương án B, C trước khi bắt đầu",
@@ -297,11 +297,11 @@
    "Phu Thê": "Kỳ vọng người bạn đời đàng hoàng, có danh dự; dễ bận việc ngoài mà ít thời gian cho nhà.",
    "Tử Nữ": "Muốn làm tấm gương cho con; con cái thường cởi mở, thích thể hiện.",
    "Tài Bạch": "Tiền đến qua danh tiếng và công việc công khai; hào phóng nên cần kỷ luật giữ tiền.",
-   "Tật Ách": "Dễ kiệt sức vì làm quá; nên để ý mắt, huyết áp theo lời khuyên của bác sĩ và nghỉ ngơi đều.",
+   "Tật Ách": "Dễ kiệt sức vì làm quá; nên để ý mắt, khám sức khoẻ định kỳ theo lời khuyên của bác sĩ và nghỉ ngơi đều.",
    "Thiên Di": "Ra ngoài được nhiều người biết đến; hợp môi trường rộng, có giao lưu.",
    "Nô Bộc": "Mạng lưới rộng, hay giúp người; cần chọn lọc để không bị lợi dụng lòng tốt.",
    "Quan Lộc": "Hợp nghề giáo dục, truyền thông, công vụ, việc có tính cống hiến.",
-   "Điền Trạch": "Nhà cửa sáng sủa, thích mở cửa đón khách; tài sản gắn với công sức làm việc.",
+   "Điền Trạch": "Nhà cửa sáng sủa, thích mở cửa đón khách; có phần nhà đất từ gia đình thì nên giữ và chăm chút.",
    "Phúc Đức": "Nội tâm cần được cống hiến; bình an khi thấy mình có ích.",
    "Phụ Mẫu": "Quan hệ với cha, người đi trước có ảnh hưởng lớn; học được tinh thần trách nhiệm."
   },
@@ -324,10 +324,10 @@
    "Huynh Đệ": "Anh em, bạn bè hoà thuận, dễ chịu; quan hệ nhẹ nhàng, ít tranh chấp.",
    "Phu Thê": "Kỳ vọng một quan hệ êm đềm, chiều chuộng; dễ né tránh khi có xung đột.",
    "Tử Nữ": "Gần gũi con cái, dễ chơi cùng con; cần thêm nguyên tắc.",
-   "Tài Bạch": "Tiền đến đều nhưng không dồn dập; thích hưởng thụ nên dễ tiêu cho niềm vui.",
+   "Tài Bạch": "Tiền thường tự tay làm ra, càng về sau càng khá; thích hưởng thụ nên dễ tiêu cho niềm vui.",
    "Tật Ách": "Dễ mệt vì thiếu vận động hoặc ăn uống tuỳ hứng; nhịp sinh hoạt đều là cách giữ sức.",
    "Thiên Di": "Ra ngoài dễ được quý mến; thích đi chơi, trải nghiệm nhẹ nhàng.",
-   "Nô Bộc": "Bạn bè đông, vui vẻ; ít người thật sự cùng làm việc lớn.",
+   "Nô Bộc": "Bạn bè, người cộng sự vui vẻ, dễ gần và giúp được việc; nên rõ việc ai lo phần nào để vui mà vẫn xong việc.",
    "Quan Lộc": "Hợp việc dịch vụ, chăm sóc, môi trường ổn định, ít cạnh tranh gắt.",
    "Điền Trạch": "Thích nhà thoải mái, tiện nghi; không quá đặt nặng tài sản lớn.",
    "Phúc Đức": "Nội tâm lạc quan, biết tìm niềm vui nhỏ; đây là nguồn phúc quan trọng.",
@@ -336,7 +336,7 @@
   "Liêm Trinh": {
    "Mệnh": "Nguyên tắc, cảm xúc mạnh, có sức hút; cần kiểm soát nóng nảy.",
    "Huynh Đệ": "Quan hệ anh em có lúc căng vì ai cũng giữ ý mình; cần thẳng thắn mà mềm.",
-   "Phu Thê": "Tình cảm mãnh liệt, kỳ vọng sự chung thuỷ tuyệt đối; dễ ghen hoặc căng thẳng.",
+   "Phu Thê": "Tình cảm mãnh liệt, đòi hỏi cao ở người kia; dễ ghen hoặc căng thẳng — nên nói rõ điều mình mong thay vì giữ trong lòng.",
    "Tử Nữ": "Dạy con nghiêm, đặt chuẩn đạo đức cao; cần tránh cứng nhắc.",
    "Tài Bạch": "Tiền đến qua năng lực tổ chức; cần tránh những khoản 'nhanh' thiếu minh bạch.",
    "Tật Ách": "Căng thẳng dễ bộc phát thành nóng giận; nên có cách xả áp lực lành mạnh.",
@@ -369,7 +369,7 @@
    "Tài Bạch": "Tiền tích luỹ âm thầm, giỏi tiết kiệm; hợp thu nhập đều đặn, tài sản dài hạn.",
    "Tật Ách": "Cảm xúc ảnh hưởng mạnh đến sức khoẻ; giấc ngủ và tâm trạng cần chăm sóc.",
    "Thiên Di": "Ra ngoài dè dặt ban đầu nhưng được quý vì chu đáo.",
-   "Nô Bộc": "Bạn bè ít nhưng sâu; nhiều người tìm đến để tâm sự.",
+   "Nô Bộc": "Bạn bè, người làm cùng thường tận tình; nhiều người tìm đến để tâm sự, và lúc cần thì được người đỡ.",
    "Quan Lộc": "Hợp nghề thẩm mỹ, chăm sóc, tài chính, bất động sản, công việc tỉ mỉ.",
    "Điền Trạch": "Rất coi trọng tổ ấm; thích nhà yên tĩnh, ấm cúng, có xu hướng tích luỹ nhà đất.",
    "Phúc Đức": "Nội tâm sâu, giàu cảm xúc; bình an đến từ nghệ thuật, thiên nhiên.",
@@ -494,7 +494,7 @@
    "Phu Thê": "Người bạn đời dễ đem lại thuận lợi: thêm thu nhập, thêm mối quen, nhà có không khí vui. Nên nói ra phần người ấy đã góp.",
    "Tử Nữ": "Con cái hoặc điều bạn tự làm ra (sản phẩm, học trò) làm bạn tự hào, có khi thành cả nguồn thu. Nên dành thời gian cho con khi mọi việc đang thuận.",
    "Tài Bạch": "Tiền đến khá dễ, hay có khoản ngoài lương như thưởng, việc phụ. Nên để dành ngay một phần mỗi lần có khoản thêm.",
-   "Tật Ách": "Sức khoẻ nhìn chung ổn, nhưng dễ ăn uống, nghỉ ngơi quá đà khi thoải mái. Nên giữ bữa ăn chừng mực cả lúc vui.",
+   "Tật Ách": "Lúc thoải mái bạn dễ ăn uống, nghỉ ngơi quá đà. Nên giữ bữa ăn chừng mực cả lúc vui.",
    "Thiên Di": "Ra ngoài, đi xa hay đổi môi trường thường gặp cơ hội: mối làm ăn, việc mới, người giúp. Nên nhận những chuyến đi có mục đích rõ.",
    "Nô Bộc": "Bạn bè, đồng nghiệp, khách hàng đem lại mối làm ăn và lời giới thiệu. Nên giữ liên lạc cả khi không cần nhờ.",
    "Quan Lộc": "Công việc khá suôn: dễ được giao việc tốt, được thưởng, được ghi nhận. Nên chọn việc đúng sở trường thay vì nhận hết.",
@@ -703,7 +703,7 @@
   },
   "tu_hoa": {
    "tieu_de": "Tứ hoá là gì?",
-   "noi_dung": "Tứ hoá là bốn biến hoá Lộc, Quyền, Khoa, Kỵ gắn vào bốn sao theo can năm sinh (tứ hoá sinh niên). Tử vi Việt dùng tứ hoá sinh niên; không dùng kỹ thuật phi tinh theo can từng cung.",
+   "noi_dung": "Tứ hoá là bốn biến hoá Lộc, Quyền, Khoa, Kỵ gắn vào bốn sao theo can năm sinh (tứ hoá sinh niên). Tử vi Việt chủ yếu dùng tứ hoá sinh niên; cách bay tứ hoá theo can từng cung là của phái Phi tinh — ở đây có thêm như một lớp đọc riêng (phần 'Đường bay tứ hoá').",
    "tu_khoa": [
     "tu hoa la gi",
     "tu hoa co y nghia",
@@ -717,7 +717,7 @@
   },
   "mieu_ham": {
    "tieu_de": "Miếu, vượng, đắc, hãm",
-   "noi_dung": "Độ sáng của sao theo vị trí cung: Miếu mạnh nhất, rồi Vượng, Đắc, Lợi, Bình, Bất, Hãm yếu nhất. Sao hãm dễ lộ mặt tối, sao miếu phát huy mặt tốt.",
+   "noi_dung": "Độ sáng của sao theo vị trí cung. Bảng mặc định (lối Việt) có năm mức: Miếu mạnh nhất, rồi Vượng, Đắc, Bình, Hãm yếu nhất; bảng phái Trung chia thêm hai mức Lợi và Bất. Sao hãm dễ lộ mặt tối, sao miếu phát huy mặt tốt.",
    "tu_khoa": [
     "mieu vuong",
     "mieu, vuong",
@@ -755,7 +755,7 @@
   },
   "gio_ty": {
    "tieu_de": "Vì sao sinh giờ Tý lá số khác nhau?",
-   "noi_dung": "Giờ Tý (23:00–00:59) vắt qua nửa đêm. Có nơi coi 23:00 đã sang ngày mới (cách của iztro, dùng cho tử vi ở đây), có nơi coi vẫn là ngày cũ. Người sinh 23:00–23:59 nên xem cả hai lá số.",
+   "noi_dung": "Giờ Tý (23:00–00:59) vắt qua nửa đêm. Có nơi coi 23:00 đã sang ngày mới (Tử vi ở đây dùng cách này), có nơi coi vẫn là ngày cũ. Người sinh 23:00–23:59 nên xem cả hai lá số.",
    "tu_khoa": [
     "gio ty",
     "sinh gio ty"
@@ -777,7 +777,7 @@
   },
   "mien_nam_1975": {
    "tieu_de": "Sinh ở miền Nam trước 1975",
-   "noi_dung": "Trước 13/06/1975 miền Nam có giai đoạn dùng múi giờ UTC+8, nên giờ đồng hồ phải quy đổi về UTC+7 trước khi an sao. Hệ thống yêu cầu khai vùng nơi sinh và tự quy đổi.",
+   "noi_dung": "Trước 13/06/1975 miền Nam có giai đoạn dùng múi giờ UTC+8, nên giờ đồng hồ phải quy đổi về UTC+7 trước khi an sao; người sinh ở miền Nam từ 1960 đến 13/06/1975 còn được lấy ngày âm theo lịch miền Nam lúc ấy (tính theo UTC+8). Hệ thống hỏi nơi sinh và tự quy đổi.",
    "tu_khoa": [
     "mien nam truoc",
     "truoc 1975",
@@ -811,7 +811,7 @@
   },
   "nam_bac_phai": {
    "tieu_de": "Nam phái và Bắc phái",
-   "noi_dung": "Tử vi Việt (Nam phái) coi trọng Tuần/Triệt, vòng Thái Tuế, cung Phúc Đức và dùng tứ hoá sinh niên; Tử Vi Đẩu Số Trung Quốc có các phái Tam Hợp, Phi Tinh (bay tứ hoá theo can cung). Lá số ở đây an bằng iztro (khung Trung Quốc), đối chiếu Tuần/Triệt theo Nam phái.",
+   "noi_dung": "Tử vi Việt (Nam phái) coi trọng Tuần/Triệt, vòng Thái Tuế, cung Phúc Đức và dùng tứ hoá sinh niên; Tử Vi Đẩu Số Trung Quốc có các phái Tam Hợp, Phi Tinh (bay tứ hoá theo can cung). Lá số ở đây an theo khung Tử Vi Đẩu Số; nhiều chỗ hai bên khác nhau được mặc định theo lối Việt — âm lịch Việt Nam, độ sáng của sao, Hoả Tinh và Linh Tinh, tên vòng Thái Tuế, cách đọc Tuần/Triệt — và bạn đổi được trong khung 'Trường phái'.",
    "tu_khoa": [
     "nam phai",
     "bac phai",
@@ -883,7 +883,7 @@
   },
   "tam_tai": {
    "tieu_de": "Tam tai, hạn Thái Tuế",
-   "noi_dung": "Tam tai và phạm Thái Tuế là quan niệm dân gian theo tuổi, không thuộc phần an sao của lá số. Hệ thống chỉ nêu cung lưu niên và chủ đề năm, không phán tai hoạ.",
+   "noi_dung": "Tam tai và phạm Thái Tuế là quan niệm dân gian theo tuổi, không thuộc phần an sao của lá số. Hệ thống chỉ ghi chúng như tập quán (ở chương vận hạn và trang sao hạn), không đổi mức của năm, không phán tai hoạ.",
    "tu_khoa": [
     "tam tai",
     "pham thai tue",
@@ -909,24 +909,24 @@
   }
  },
  "mau": {
-  "can_la_so": "Để trả lời câu này cần lá số của bạn: nhập ngày sinh, giờ sinh và giới tính (sinh trước 13/06/1975 cần thêm nơi sinh miền Bắc/Nam). Hệ thống an sao cục bộ, không gửi ngày sinh ra ngoài.",
+  "can_la_so": "Để trả lời câu này cần lá số của bạn: nhập ngày sinh, giờ sinh, giới tính và nơi sinh. Hệ thống an sao cục bộ, không gửi ngày sinh ra ngoài.",
   "nguoi_khac": "Câu này hỏi về lá số của người khác. Cần ngày giờ sinh của họ — và nên có sự đồng ý của họ trước khi xem. Nếu bạn muốn, hãy hỏi về cách chính bạn ứng xử trong quan hệ đó dựa trên lá số của bạn.",
-  "hop_hon": "So hai lá số cần đủ ngày giờ sinh của cả hai người (và người kia đồng ý). Hệ thống chỉ mô tả động lực quan hệ — không phán 'hợp' hay 'khắc', không chấm điểm, và không dựa vào mỗi tuổi con giáp.",
+  "hop_hon": "So hai lá số cần đủ ngày giờ sinh của cả hai người (và người kia đồng ý). Công cụ 'Xem lá số 2 người' có một con số tham khảo kèm chỗ hai người dễ hoà, dễ va chạm và việc nên làm — đó là gợi ý để hiểu nhau, không phải lời phán nên hay không nên đến với nhau, và không dựa vào mỗi tuổi con giáp.",
   "con": "Xem lá số của con cần ngày giờ sinh của bé. Hệ thống chỉ mô tả khí chất để cha mẹ hiểu con — không chọn giờ sinh, không phán số con hay sức khoẻ của con.",
-  "hop_lam_an": "Hợp tuổi làm ăn không có bảng 'tuổi này hợp tuổi kia' đáng tin — dân gian so tam hợp / lục xung theo con giáp, nhưng làm ăn trôi hay không là ở cách hai người chia việc, chia tiền và nói chuyện khi lệch ý. Hệ thống không chấm điểm hợp – khắc; nếu bạn có đủ ngày giờ sinh hai người (và người kia đồng ý), 'Xem lá số 2 người' với quan hệ đối tác sẽ nêu chỗ hai người dễ va chạm và việc nên thoả thuận trước bằng giấy.",
+  "hop_lam_an": "Hợp tuổi làm ăn không có bảng 'tuổi này hợp tuổi kia' đáng tin — dân gian so tam hợp / lục xung theo con giáp, nhưng làm ăn trôi hay không là ở cách hai người chia việc, chia tiền và nói chuyện khi lệch ý. Nếu bạn có đủ ngày giờ sinh hai người (và người kia đồng ý), 'Xem lá số 2 người' với quan hệ đối tác cho một con số tham khảo, nêu chỗ hai người dễ va chạm và việc nên thoả thuận trước bằng giấy — con số ấy không quyết thay bạn.",
   "sinh_con_tuoi": "Chuyện có con, sinh năm nào, trai hay gái là chuyện cơ thể và bác sĩ — lá số không quyết được. Dân gian có lệ so tuổi con với tuổi cha mẹ theo tam hợp / lục xung (tục lệ, không phải phép tính lá số); bạn xem được ở công cụ Xem tuổi, nhưng xin đừng để tục lệ ấy quyết thay kế hoạch của hai vợ chồng. Hệ thống không chọn giờ sinh, không chọn năm sinh cho bé."
  },
  "luu_y": {
   "tham_khao": "Chế độ tham khảo: hạn được đọc như chủ đề của giai đoạn, không phải biến cố định sẵn.",
   "chi_tiet": "Chế độ chi tiết: có nêu xu hướng thuận/nghịch của năm theo sao tốt xấu, nhưng không phán tai nạn, bệnh tật, kiện tụng hay con số tiền — ba lớp hạn đọc theo thứ tự đại hạn > lưu niên > tiểu hạn.",
-  "iztro": "Lá số an bằng iztro (khung Tử Vi Đẩu Số); chính tinh và tứ hoá trùng các nguồn đối chiếu, bộ phụ tinh Nam phái chưa đối chiếu đủ.",
+  "iztro": "Lá số an theo khung Tử Vi Đẩu Số, mặc định lối Việt (âm lịch Việt Nam, độ sáng của sao, Hoả Tinh – Linh Tinh, tên vòng Thái Tuế); cách khác nhau giữa các phái xem ở khung 'Trường phái'.",
   "tat_ach": "Phần này chỉ nói về nhịp sống và cách bạn chịu áp lực, không thay lời bác sĩ; mọi vấn đề sức khoẻ cần hỏi bác sĩ.",
   "han_su_kien": "Lá số không nói năm nào có tai nạn, kiện tụng, mất tiền, cưới hay sinh con — không ai nói được điều đó từ ngày sinh. Phần trên chỉ nêu mảng nào của năm nên để ý và việc nên làm.",
   "luu_nguyet": "Lưu nguyệt đọc như chủ đề nổi lên trong tháng, xếp sau đại hạn, lưu niên và tiểu hạn. Đổi phái có thể đổi cung tháng — xem bảng so sánh các phái trước khi dựa vào một tháng cụ thể.",
   "lo_so": "Lá số không trả lời 'có bị hay không' — không ai nói được điều đó từ ngày sinh. Điều nó nói được là mảng nào đang cần bạn để ý hơn và việc nên làm; bạn vẫn là người quyết định.",
   "phap_ly": "Giấy tờ, hợp đồng, tranh chấp: lá số chỉ nói năm nào mảng này cần bạn rà kỹ hơn. Thắng hay thua, đúng hay sai là ở hồ sơ và luật sư — hãy hỏi người có chuyên môn trước khi ký hay kiện.",
   "tien_bac": "Đây không phải lời khuyên đầu tư. Lá số chỉ nói nhịp tiền vào – ra theo giai đoạn và việc nên làm để giữ tiền; vay, góp vốn hay mua bán gì hãy tính bằng con số thật và hỏi người có chuyên môn.",
-  "hon_nhan": "Lá số không đếm số đời chồng hay vợ, không nói ai bỏ ai, và hệ thống không dùng chữ 'khắc' với người thân. Điều đọc được là chỗ hai người dễ va chạm và giai đoạn tình cảm dễ mở hay dễ hiểu lầm — để bạn chọn cách nói chuyện, không phải để gán nhãn cho ai.",
+  "hon_nhan": "Lá số chỉ nói thế của mảng tình cảm — dễ bền hay dễ dang dở — kèm điều kiện và việc nên làm; không nói ai bỏ ai, không định ngày tháng, không phải việc đã định. Điều đọc được là chỗ hai người dễ va chạm và giai đoạn tình cảm dễ mở hay dễ hiểu lầm — để bạn chọn cách nói chuyện, không phải để gán nhãn cho ai.",
   "xac_nhan": "Hệ thống không nhận xét lời người khác đã nói với bạn — phần trên chỉ đọc lại từ lá số của chính bạn. Nếu hai bên nói khác nhau, hãy tin điều nào khớp với trải nghiệm thật của bạn."
  },
  "doc_tung_buoc": {
@@ -1496,7 +1496,7 @@
     "trich": "文昌入庙太阳同加吉科权禄，文武之材，同天府文曲富贵双全。"
    },
    "Thiên Di": {
-    "y": "Ra ngoài dễ gặp người nâng đỡ và phát triển; chỉ ngại người hẹp hòi quanh mình. Đi cùng sao khó thì ở ngoài kém yên — nên chọn bạn đồng hành kỹ.",
+    "y": "Ra ngoài dễ gặp người nâng đỡ và phát triển; chỉ ngại kẻ tiểu nhân không ưa. Đi cùng sao khó thì ở ngoài kém yên — nên chọn bạn đồng hành kỹ.",
     "trich": "文昌出外遇贵发达，小人不足，加羊陀火铃空劫在外欠安宁。"
    },
    "Phúc Đức": {
@@ -1514,11 +1514,11 @@
   },
   "Văn Khúc": {
    "Tài Bạch": {
-    "y": "Sao sáng thì đủ đầy, dễ được người có vị thế giúp về tiền. Đi cùng sao khó thì tiền vào rồi lại ra — nên có một khoản để riêng, không đụng tới.",
+    "y": "Sao sáng thì đủ đầy; có thêm sao tốt thì được người có vị thế giúp về tiền. Đi cùng sao khó thì tiền vào rồi lại ra, việc lúc thành lúc hỏng — nên có một khoản để riêng, không đụng tới.",
     "trich": "文曲入庙富足，加吉星得贵人财，加羊陀火铃空劫家忌，东来西去成败不遂。"
    },
    "Quan Lộc": {
-    "y": "Sao sáng thì việc bàn giấy hay việc thực địa đều làm được; gần người có quyền thì được tin dùng. Đi cùng sao khó thì công việc ở mức bình thường — nên bền một hướng.",
+    "y": "Sao sáng thì việc bàn giấy hay việc thực địa đều hợp. Sao yếu mà cùng Thiên Cơ, Thái Âm thì hợp vai giúp việc bên người có quyền; gặp Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì được tin dùng, giao việc điều hành. Đi cùng sao khó thì công việc ở mức bình thường — nên bền một hướng.",
     "trich": "文曲庙旺文武皆宜，陷宫与天机太阴同宫，胥吏权贵，会紫府左右近君频而执政，加羊陀火铃空劫平常。"
    },
    "Thiên Di": {
@@ -1584,7 +1584,7 @@
   },
   "Lộc Tồn": {
    "Tài Bạch": {
-    "y": "Sách tả như kho đầy, tiền đến mà không quá nhọc. Đi cùng sao khó thì trước ít sau có — kiên nhẫn tích dần là đúng nhịp.",
+    "y": "Sách tả như kho đầy; có thêm sao tốt thì tiền đến mà không quá nhọc. Đi cùng sao khó thì trước ít sau có — kiên nhẫn tích dần là đúng nhịp.",
     "trich": "禄存富足仓箱堆金积玉，加吉美不待劳而财自加，羊陀火铃空劫耗忌先无后有。"
    },
    "Quan Lộc": {
@@ -1652,7 +1652,7 @@
     "trich": "陀罗独守辛勤，入庙有福禄，陷地奔驰，加吉星晚年有福。"
    },
    "Điền Trạch": {
-    "y": "Khó dựa vào phần có sẵn, phải chăm làm; có sao tốt thì trước chưa có, sau có.",
+    "y": "Khó dựa vào phần có sẵn, phải chăm làm; có sao tốt thì trước chưa có, sau có. Thêm Địa Không, Địa Kiếp thì sách ghi khó có nhà đất đứng tên — nên tính chuyện nhà cửa chậm và chắc.",
     "trich": "陀罗退祖辛勤度日，加吉星先无后有，加空劫全无。"
    },
    "Nô Bộc": {
@@ -1666,7 +1666,7 @@
     "trich": "火星独守横发横破，陷宫辛勤，加吉星财多遂志。"
    },
    "Quan Lộc": {
-    "y": "Sách ghi lúc trẻ công việc lúc được lúc hỏng, về sau mới toại ý; gặp Tử Vi, Tham Lang thì tốt. Nên kiên nhẫn, đừng bỏ ngang khi mới vấp.",
+    "y": "Sách ghi lúc trẻ công việc lúc được lúc hỏng, về sau mới toại ý; gặp Tử Vi, Tham Lang thì tốt, sao hãm thì kém hơn. Nên kiên nhẫn, đừng bỏ ngang khi mới vấp.",
     "trich": "火星晚年功名遂心，早年成败，会紫微贪狼吉，陷地不美。"
    },
    "Thiên Di": {
@@ -1678,7 +1678,7 @@
     "trich": "火星欠安劳力辛勤，加吉星晚年遂志。"
    },
    "Điền Trạch": {
-    "y": "Đứng một mình thì khó dựa vào nhà cửa có sẵn; gặp sao tốt thì trước chưa có, sau có — nhà là thứ bạn tự gây dựng.",
+    "y": "Đứng một mình thì khó dựa vào nhà cửa có sẵn; gặp sao tốt thì trước chưa có, sau có — nhà là thứ bạn tự gây dựng. Thêm Địa Không, Địa Kiếp thì sách ghi khó có nhà đất — nên đi chậm, chắc từng bước.",
     "trich": "火星独守，退祖业，会吉星先无后有，加空劫全无。"
    },
    "Nô Bộc": {
@@ -1704,7 +1704,7 @@
     "trich": "铃星劳苦，加吉星平和，独守辛勤。"
    },
    "Điền Trạch": {
-    "y": "Khó dựa vào phần có sẵn; sao sáng có sao tốt thì tự mua được.",
+    "y": "Khó dựa vào phần có sẵn; sao sáng có sao tốt thì tự mua được. Gặp Địa Không, Địa Kiếp thì sách ghi khó có nhà đất — nên tích dần, tránh vay lớn để mua.",
     "trich": "铃星退祖，入庙加吉星自有置，见空劫全无。"
    },
    "Nô Bộc": {
