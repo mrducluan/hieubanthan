@@ -1291,6 +1291,8 @@ def _hop_bay(n: dict, da_lk: set[str] | None = None) -> dict:
 
 # TUOI-16: cung nói về người bạn đời và con của chính người được xem — trẻ chưa đủ 16 tuổi không nhận lời về hai mảng này.
 _CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
+# DUYET-2 phương án a: chương nói chuyện người lớn (việc làm, tiền, đường bay tứ hoá) không vào bài của trẻ < 16 tuổi
+CHUONG_BO_TRE = frozenset({"su_nghiep", "tien_bac", "duong_bay"})
 _MA_NGUOI_LON = frozenset({"phu_the", "tu_nu", "dao_hoa_pham_chu"})     # đoạn mã kiểm chứng của hai cung ấy
 
 
@@ -1471,8 +1473,10 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, vh: dict | None = None, y_bo_sung: bool = True,
-        tom_y_phai: bool = True, tan_bien: bool = False, cach_doc: bool = True) -> dict:
-    """`sinh` như `hoidap.tuvi.tra_loi` (+ `luu_nguyet` tuỳ chọn). → báo cáo `doi_song_1` (chưa có moi_xem / phí —
+        tom_y_phai: bool = True, tan_bien: bool = False, cach_doc: bool = True, gon_tre: bool = False) -> dict:
+    """`gon_tre` (DUYET-2, chủ dự án chọn phương án a 2026-12-15): bài Luận giải toàn bộ cho người chưa đủ 16 tuổi chỉ giữ
+    chương hợp tuổi — bỏ `CHUONG_BO_TRE`; chỉ `toan_bo.tuvi` bật, chỗ mượn chương (hỏi đáp, Chân dung, Thời gian tới) giữ đủ.
+    `sinh` như `hoidap.tuvi.tra_loi` (+ `luu_nguyet` tuỳ chọn). → báo cáo `doi_song_1` (chưa có moi_xem / phí —
     `toan_bo.tuvi` gắn). `y_bo_sung` = nối KB ý Tử vi bổ sung (TV-YBS — `luangiai/tuvi_y_bo_sung.py`; tắt chỉ để test so
     với bản không có ý bổ sung)."""
     from app.hoidap.tuvi import tom_tat          # tránh vòng import
@@ -1519,6 +1523,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     ds: list[dict] = []
     for ma, _, _, cung in CHUONG:
         if nho and ma == "tinh_cam":
+            continue
+        if nho and gon_tre and ma in CHUONG_BO_TRE:
             continue
         if nho and ma == "gia_dinh":
             cung = [t for t in cung if t != "Tử Nữ"]
@@ -1579,7 +1585,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     cot_loi = _nl["cot_loi"]
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415
     luu_y_mang = lym.dung(ds, "tuvi", muc_cung={k: v["muc"] for k, v in cc.items()},
-                          bo_mang={"tinh_cam", "con_cai"} if nho else None)
+                          bo_mang=({"tinh_cam", "con_cai"} | (dsc.MANG_BO_TRE if gon_tre else set())) if nho else None)
     # SX-D (2026-11-24): câu Toàn Thư của đúng sao × cung × độ sáng gắn vào hộp luận (một bộ chọn với khối lá số) — chỉ
     # thêm trường `sach` của hộp; mức, nội dung, mã kiểm chứng không đổi.
     from app.luangiai import sach_hop  # noqa: PLC0415

@@ -108,14 +108,14 @@ def tuoi(d: dt.date) -> int:
 
 def chay_tuvi(d: dt.date, ti: int, gt: str) -> dict:
     from app.luangiai import tuvi_doi_song as tvd
-    return tvd.lap({"ngay": d, "ti": ti, "gioi_tinh": gt}, NGAY_XEM)
+    return tvd.lap({"ngay": d, "ti": ti, "gioi_tinh": gt}, NGAY_XEM, gon_tre=True)
 
 
 def chay_battu(d: dt.date, ti: int, gt: str) -> dict:
     from app.luangiai import battu_doi_song as btd
     gio, phut = (0, 30) if ti == 0 else (23, 30) if ti == 12 else (2 * ti, 0)
     return btd.lap({"lich": dt.datetime(d.year, d.month, d.day, gio, phut), "gioi_tinh": gt}, NGAY_XEM,
-                   tom_tat_kieu="hop", tom_nho=True)
+                   tom_tat_kieu="hop", tom_nho=True, gon_tre=True)
 
 
 CHAY = {"tuvi": chay_tuvi, "battu": chay_battu}

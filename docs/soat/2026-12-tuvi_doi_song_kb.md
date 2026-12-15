@@ -30,11 +30,13 @@ ghi duyệt. Chưa ghi duyệt ở PR này: chủ dự án đọc trang mẫu tr
 | 6 | Hai sao khác nhau gần trùng lời | Sửa bên sao mà nét ấy KHÔNG phải nét riêng (Phá Quân / Tử Nữ); cặp chỉ giống ý, khác chữ thì giữ | Giữ lời ở sao có căn cứ trong kho gốc |
 | 7 | Ba cặp sát tinh dùng chung câu | Tách: mỗi sao một vế theo nghĩa riêng (Kình = va chạm lúc nóng, Đà = dây dưa…) | Hai sao khác nhau không nhận một lời |
 
-## Việc còn mở (không sửa ở lượt này)
+## Việc còn mở
 
-- **Bài cho trẻ chưa đủ 16 tuổi vẫn là bài người lớn đổi vài ô.** Cửa 5 đếm trên 8 lá trẻ mẫu: "sếp", "đầu tư", "vay",
-  "đồng nghiệp" có ở cả 8 bài Tử vi; "lương" ở 5. Phần lớn ô KB chưa có lời cho trẻ. Cần chủ dự án chọn hướng: (a) bài
-  cho trẻ chỉ giữ chương hợp tuổi, hay (b) viết ô cho trẻ cho các câu có độ phơi cao nhất. Nợ ghi ở
+- **Bài cho trẻ chưa đủ 16 tuổi** — chủ dự án chọn phương án (a) 2026-12-15: bài Luận giải toàn bộ của trẻ bỏ chương việc
+  làm, tiền bạc (Tử vi thêm chương đường bay) và hai dòng "Cần lưu ý" tiền bạc, công việc; chỗ mượn chương (hỏi đáp, Chân
+  dung, Thời gian tới) giữ đủ. Đo trên 8 lá trẻ mẫu, bài Tử vi: "đầu tư", "lương", "sự nghiệp", "đổi việc", "kinh doanh"
+  từ 4–8 bài xuống 0; "vay" 8 → 3; "thu nhập" 7 → 1. **Còn lại**: "đồng nghiệp" (chương Bạn bè, 8 / 8 bài) và "sếp" (lời
+  cung Phụ Mẫu ở chương Gia đình, 8 / 8 bài) — hai chương này hợp tuổi nên giữ, lời vẫn là lời người lớn. Nợ ghi ở
   `engine/fixtures/golden/cua_kb_no.json`, chỉ được giảm.
 - **Kho gốc chưa soát**: `tuvi_kb.json`, `tuvi_cach_cuc.json`, lời Việt của `tuvi_sach_ghi.json`, `suc_khoe_kb.json`,
   `chu_y_kb.json`, `tu_dien.json`. Lượt này mới đối chiếu VỚI chúng, chưa soát CHÚNG.
@@ -124,3 +126,8 @@ Cột *Hiện* = số bài trong 1.000 bài mẫu có câu này. *Đổi* = đ�
 
 Ngoài tệp này: gỡ 5 ghi chú `doi_chieu` ở `tuvi_sach_ghi.json` (Thái Dương / Tật Ách, Vũ Khúc / Nô Bộc, Liêm Trinh /
 Phu Thê, Tham Lang / Phụ Mẫu, Cự Môn / Phu Thê) vì lời ô đã sửa cho hết ngược câu sách.
+
+## Ghi duyệt
+
+Chủ dự án đọc trang mẫu (mọi câu máy đo là đổi nghĩa + 3 % câu ngẫu nhiên theo độ phơi, đặt trong bài Luận giải thật) và duyệt
+2026-12-15. Sổ duyệt ghi `may_soat_noi_dung` — không phải "đã thẩm định" (EEAT-1 giữ nguyên); nhãn `trang_thai` của tệp không đổi.

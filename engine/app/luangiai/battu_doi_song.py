@@ -114,6 +114,7 @@ CHUONG = [
     ("van_han", "Mười năm tới & điều nên tránh (vận hạn)", "Mười năm tới năm nào nên đi chậm, và chậm ở chuyện gì?"),
     ("loi_khuyen", "Lời khuyên dành cho bạn", "Tôi nên làm gì từ đây?"),
 ]
+CHUONG_BO_TRE = frozenset({"su_nghiep", "tien_bac"})     # DUYET-2 phương án a: không vào bài của trẻ < 16 tuổi
 CHUONG_COT_LOI = ("tong_quan", "su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "hoc_tap", "quan_he")
 CHUONG_UU_TIEN = ("tong_quan", "su_nghiep", "tien_bac", "tinh_cam")
 TEN_MANG = {"tong_quan": "con người bạn", "ngu_hanh": "năng lượng", "su_nghiep": "công việc", "tien_bac": "tiền bạc",
@@ -1836,8 +1837,11 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 @kh.vi_quyet_dinh
 def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
-        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb", tom_nho: bool = False) -> dict:
-    """`sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
+        bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb", tom_nho: bool = False,
+        gon_tre: bool = False) -> dict:
+    """`gon_tre` (DUYET-2, phương án a 2026-12-15): bài Luận giải toàn bộ cho người chưa đủ 16 tuổi bỏ chương
+    `CHUONG_BO_TRE` (việc làm, tiền bạc) — chỉ `toan_bo.battu` bật; chỗ mượn chương giữ đủ.
+    `sinh` = {"lich": datetime giờ lịch UTC+7, "gioi_tinh": "nam"|"nu", "gio_ty"?}. → báo cáo `doi_song_1` (chưa có
     moi_xem / phí — `toan_bo.battu` gắn). `tom_tat_kieu` "hop" (NL-1, câu tóm tắt dựng từ hộp — chỉ bài Luận giải toàn bộ,
     `toan_bo.battu`) | "kb" (câu KB; mặc định cho chỗ mượn chương: hỏi đáp, Chân dung, Nhà Tôi — câu tóm tắt từ hộp lạc ý
     câu hỏi khi đứng một mình)."""
@@ -1867,6 +1871,8 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     ds: list[dict] = []
     for ma, _, _ in CHUONG:
         if ma == "tinh_cam" and _nho(tuoi):            # TUOI-16: ẩn chương tình cảm / phối ngẫu khi < 16 tuổi tròn
+            continue
+        if gon_tre and _nho(tuoi) and ma in CHUONG_BO_TRE:
             continue
         if ma == "tong_quan":
             c = _chuong_tong_quan(pt, cm, hoc, da_dung)
@@ -1925,7 +1931,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     tgb_ra = [{k: v for k, v in g.items() if k != "thap_than"} for g in tgb]
     from app.luangiai import luu_y_mang as lym  # noqa: PLC0415
     luu_y_mang = lym.dung(ds, "battu", muc_mang={k: v.get("muc") for k, v in cm.items() if isinstance(v, dict)},
-                          bo_mang={"tinh_cam", "con_cai"} if _nho(tuoi) else None)
+                          bo_mang=({"tinh_cam", "con_cai"} | (dsc.MANG_BO_TRE if gon_tre else set())) if _nho(tuoi) else None)
     if bo_chu:    # Trích Thiên Tủy Bổ Chú (Từ Lạc Ngô, 1937 — tóm ý có trang): nối dòng căn cứ nguyên cục & Tuế Vận động theo mức thật; không đổi mức / mã.
         from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415
         ds_dv = (pt["ls"].get("dai_van") or {}).get("ds") or []      # can chi gốc (mã Việt) — `tgb.cung` là chữ hiển thị theo ngôn ngữ

@@ -703,12 +703,12 @@
 12
 ],
 "hoa_linh_vuc/Khoa/Quan Lộc/loi_khuyen": [
-72,
-14
+58,
+0
 ],
 "hoa_linh_vuc/Khoa/Quan Lộc/y": [
-72,
-14
+58,
+0
 ],
 "hoa_linh_vuc/Khoa/Thiên Di/loi_khuyen": [
 41,
@@ -719,12 +719,12 @@
 8
 ],
 "hoa_linh_vuc/Khoa/Tài Bạch/loi_khuyen": [
-80,
-13
+67,
+0
 ],
 "hoa_linh_vuc/Khoa/Tài Bạch/y": [
-80,
-13
+67,
+0
 ],
 "hoa_linh_vuc/Khoa/Tật Ách/loi_khuyen": [
 0,
@@ -799,12 +799,12 @@
 14
 ],
 "hoa_linh_vuc/Kỵ/Quan Lộc/loi_khuyen": [
-86,
-16
+70,
+0
 ],
 "hoa_linh_vuc/Kỵ/Quan Lộc/y": [
-86,
-16
+70,
+0
 ],
 "hoa_linh_vuc/Kỵ/Thiên Di/loi_khuyen": [
 67,
@@ -815,12 +815,12 @@
 8
 ],
 "hoa_linh_vuc/Kỵ/Tài Bạch/loi_khuyen": [
-67,
-9
+58,
+0
 ],
 "hoa_linh_vuc/Kỵ/Tài Bạch/y": [
-67,
-9
+58,
+0
 ],
 "hoa_linh_vuc/Kỵ/Tật Ách/loi_khuyen": [
 0,
@@ -895,12 +895,12 @@
 13
 ],
 "hoa_linh_vuc/Lộc/Quan Lộc/loi_khuyen": [
-76,
-12
+64,
+0
 ],
 "hoa_linh_vuc/Lộc/Quan Lộc/y": [
-76,
-12
+64,
+0
 ],
 "hoa_linh_vuc/Lộc/Thiên Di/loi_khuyen": [
 90,
@@ -911,12 +911,12 @@
 13
 ],
 "hoa_linh_vuc/Lộc/Tài Bạch/loi_khuyen": [
-67,
-9
+58,
+0
 ],
 "hoa_linh_vuc/Lộc/Tài Bạch/y": [
-67,
-9
+58,
+0
 ],
 "hoa_linh_vuc/Lộc/Tật Ách/loi_khuyen": [
 0,
@@ -991,12 +991,12 @@
 14
 ],
 "hoa_linh_vuc/Quyền/Quan Lộc/loi_khuyen": [
-89,
-15
+74,
+0
 ],
 "hoa_linh_vuc/Quyền/Quan Lộc/y": [
-89,
-15
+74,
+0
 ],
 "hoa_linh_vuc/Quyền/Thiên Di/loi_khuyen": [
 60,
@@ -1007,12 +1007,12 @@
 11
 ],
 "hoa_linh_vuc/Quyền/Tài Bạch/loi_khuyen": [
-63,
-8
+55,
+0
 ],
 "hoa_linh_vuc/Quyền/Tài Bạch/y": [
-63,
-8
+55,
+0
 ],
 "hoa_linh_vuc/Quyền/Tật Ách/loi_khuyen": [
 0,
@@ -1207,12 +1207,12 @@
 49
 ],
 "luu_y_mang/tien_bac/can_bang/luu_y": [
-25,
-4
+21,
+0
 ],
 "luu_y_mang/tien_bac/can_bang/viec": [
-25,
-4
+21,
+0
 ],
 "luu_y_mang/tien_bac/can_chu_dong/luu_y": [
 0,
@@ -1223,12 +1223,12 @@
 0
 ],
 "luu_y_mang/tien_bac/thuan/luu_y": [
-21,
-3
+18,
+0
 ],
 "luu_y_mang/tien_bac/thuan/viec": [
-21,
-3
+18,
+0
 ],
 "luu_y_mang/tinh_cam/can_bang/luu_y": [
 1,
@@ -1255,56 +1255,56 @@
 27
 ],
 "nhom_sao_chi_tiet/Hỏa Tinh": [
-560,
-81
+530,
+51
 ],
 "nhom_sao_chi_tiet/Hữu Bật": [
-829,
-125
+800,
+96
 ],
 "nhom_sao_chi_tiet/Kình Dương": [
-573,
-80
+545,
+52
 ],
 "nhom_sao_chi_tiet/Linh Tinh": [
-537,
-82
+515,
+60
 ],
 "nhom_sao_chi_tiet/Lộc Tồn": [
-577,
-78
+551,
+52
 ],
 "nhom_sao_chi_tiet/Thiên Khôi": [
-860,
-126
+834,
+100
 ],
 "nhom_sao_chi_tiet/Thiên Việt": [
-860,
-126
+834,
+100
 ],
 "nhom_sao_chi_tiet/Tả Phù": [
-829,
-125
+800,
+96
 ],
 "nhom_sao_chi_tiet/Văn Khúc": [
-824,
-122
+797,
+95
 ],
 "nhom_sao_chi_tiet/Văn Xương": [
-824,
-122
+797,
+95
 ],
 "nhom_sao_chi_tiet/Đà La": [
-543,
-70
+516,
+43
 ],
 "nhom_sao_chi_tiet/Địa Không": [
-600,
-88
+581,
+69
 ],
 "nhom_sao_chi_tiet/Địa Kiếp": [
-601,
-87
+575,
+61
 ],
 "nhom_sao_linh_vuc/cat/Huynh Đệ/loi_khuyen": [
 96,
@@ -1355,12 +1355,12 @@
 51
 ],
 "nhom_sao_linh_vuc/cat/Quan Lộc/loi_khuyen": [
-465,
-59
+406,
+0
 ],
 "nhom_sao_linh_vuc/cat/Quan Lộc/y": [
-465,
-59
+406,
+0
 ],
 "nhom_sao_linh_vuc/cat/Thiên Di/loi_khuyen": [
 246,
@@ -1371,12 +1371,12 @@
 36
 ],
 "nhom_sao_linh_vuc/cat/Tài Bạch/loi_khuyen": [
-441,
-65
+376,
+0
 ],
 "nhom_sao_linh_vuc/cat/Tài Bạch/y": [
-441,
-65
+376,
+0
 ],
 "nhom_sao_linh_vuc/cat/Tật Ách/loi_khuyen": [
 0,
@@ -1395,12 +1395,12 @@
 0
 ],
 "nhom_sao_linh_vuc/cat/Điền Trạch/loi_khuyen": [
-482,
-65
+479,
+62
 ],
 "nhom_sao_linh_vuc/cat/Điền Trạch/y": [
-482,
-65
+479,
+62
 ],
 "nhom_sao_linh_vuc/dao_hoa/Huynh Đệ/loi_khuyen": [
 0,
@@ -1547,12 +1547,12 @@
 56
 ],
 "nhom_sao_linh_vuc/sat/Quan Lộc/loi_khuyen": [
-157,
-23
+134,
+0
 ],
 "nhom_sao_linh_vuc/sat/Quan Lộc/y": [
-386,
-65
+321,
+0
 ],
 "nhom_sao_linh_vuc/sat/Thiên Di/loi_khuyen": [
 0,
@@ -1563,12 +1563,12 @@
 30
 ],
 "nhom_sao_linh_vuc/sat/Tài Bạch/loi_khuyen": [
-129,
-23
+106,
+0
 ],
 "nhom_sao_linh_vuc/sat/Tài Bạch/y": [
-407,
-64
+343,
+0
 ],
 "nhom_sao_linh_vuc/sat/Tật Ách/loi_khuyen": [
 0,
@@ -1739,28 +1739,28 @@
 8
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/ham/de_vap": [
-53,
-5
+48,
+0
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/ham/loi_khuyen": [
-53,
-5
+48,
+0
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/ham/manh": [
-47,
-3
+44,
+0
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/sang/de_vap": [
-63,
-11
+52,
+0
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/sang/loi_khuyen": [
-63,
-11
+52,
+0
 ],
 "sao_linh_vuc/Cự Môn/Quan Lộc/sang/manh": [
-67,
-13
+54,
+0
 ],
 "sao_linh_vuc/Cự Môn/Thiên Di/ham/de_vap": [
 39,
@@ -1787,28 +1787,28 @@
 11
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/ham/de_vap": [
-49,
-4
+45,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/ham/loi_khuyen": [
-49,
-4
+45,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/ham/manh": [
-31,
-3
+28,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/sang/de_vap": [
-72,
-10
+62,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/sang/loi_khuyen": [
-72,
-10
+62,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tài Bạch/sang/manh": [
-85,
-10
+75,
+0
 ],
 "sao_linh_vuc/Cự Môn/Tật Ách/ham/de_vap": [
 0,
@@ -2027,28 +2027,28 @@
 7
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/ham/de_vap": [
-47,
-6
+41,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/ham/loi_khuyen": [
-47,
-6
+41,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/ham/manh": [
-47,
-6
+41,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/sang/de_vap": [
-55,
-7
+48,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/sang/loi_khuyen": [
-55,
-7
+48,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Quan Lộc/sang/manh": [
-55,
-7
+48,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Thiên Di/ham/de_vap": [
 41,
@@ -2075,28 +2075,28 @@
 10
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/ham/de_vap": [
-39,
-6
+33,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/ham/loi_khuyen": [
-39,
-6
+33,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/ham/manh": [
-38,
-5
+33,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/sang/de_vap": [
-45,
-9
+36,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/sang/loi_khuyen": [
-50,
-9
+41,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tài Bạch/sang/manh": [
-51,
-10
+41,
+0
 ],
 "sao_linh_vuc/Liêm Trinh/Tật Ách/ham/de_vap": [
 0,
@@ -2315,28 +2315,28 @@
 9
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/ham/de_vap": [
-52,
-8
+44,
+0
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/ham/loi_khuyen": [
-52,
-8
+44,
+0
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/ham/manh": [
-48,
-7
+41,
+0
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/sang/de_vap": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/sang/loi_khuyen": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Quan Lộc/sang/manh": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Thiên Di/ham/de_vap": [
 35,
@@ -2363,28 +2363,28 @@
 7
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/ham/de_vap": [
-36,
-6
+30,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/ham/loi_khuyen": [
-36,
-6
+30,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/ham/manh": [
-20,
-4
+16,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/sang/de_vap": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/sang/loi_khuyen": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tài Bạch/sang/manh": [
-44,
-7
+37,
+0
 ],
 "sao_linh_vuc/Phá Quân/Tật Ách/ham/de_vap": [
 0,
@@ -2443,8 +2443,8 @@
 5
 ],
 "sao_linh_vuc/Phá Quân/Điền Trạch/ham/manh": [
-39,
-5
+38,
+4
 ],
 "sao_linh_vuc/Phá Quân/Điền Trạch/sang/de_vap": [
 47,
@@ -2603,28 +2603,28 @@
 9
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/ham/de_vap": [
-70,
-12
+58,
+0
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/ham/loi_khuyen": [
-70,
-12
+58,
+0
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/ham/manh": [
-67,
-12
+55,
+0
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/sang/de_vap": [
-51,
-7
+44,
+0
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/sang/loi_khuyen": [
-51,
-7
+44,
+0
 ],
 "sao_linh_vuc/Tham Lang/Quan Lộc/sang/manh": [
-55,
-9
+46,
+0
 ],
 "sao_linh_vuc/Tham Lang/Thiên Di/ham/de_vap": [
 68,
@@ -2651,28 +2651,28 @@
 7
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/ham/de_vap": [
-77,
-13
+64,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/ham/loi_khuyen": [
-77,
-13
+64,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/ham/manh": [
-56,
-9
+47,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/sang/de_vap": [
-53,
-6
+47,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/sang/loi_khuyen": [
-54,
-6
+48,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tài Bạch/sang/manh": [
-60,
-9
+51,
+0
 ],
 "sao_linh_vuc/Tham Lang/Tật Ách/ham/de_vap": [
 0,
@@ -2731,8 +2731,8 @@
 7
 ],
 "sao_linh_vuc/Tham Lang/Điền Trạch/ham/manh": [
-72,
-7
+71,
+6
 ],
 "sao_linh_vuc/Tham Lang/Điền Trạch/sang/de_vap": [
 49,
@@ -2903,16 +2903,16 @@
 0
 ],
 "sao_linh_vuc/Thiên Cơ/Quan Lộc/sang/de_vap": [
-107,
-15
+92,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Quan Lộc/sang/loi_khuyen": [
-107,
-15
+92,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Quan Lộc/sang/manh": [
-107,
-15
+92,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Thiên Di/ham/de_vap": [
 22,
@@ -2939,28 +2939,28 @@
 14
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/ham/de_vap": [
-24,
-4
+20,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/ham/loi_khuyen": [
-24,
-4
+20,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/ham/manh": [
-24,
-4
+20,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/sang/de_vap": [
-110,
-16
+94,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/sang/loi_khuyen": [
-115,
-16
+99,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tài Bạch/sang/manh": [
-115,
-16
+99,
+0
 ],
 "sao_linh_vuc/Thiên Cơ/Tật Ách/ham/de_vap": [
 0,
@@ -3179,28 +3179,28 @@
 19
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/ham/de_vap": [
-32,
-3
+29,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/ham/loi_khuyen": [
-32,
-3
+29,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/ham/manh": [
-30,
-3
+27,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/sang/de_vap": [
-106,
-14
+92,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/sang/loi_khuyen": [
-106,
-14
+92,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Quan Lộc/sang/manh": [
-107,
-14
+93,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Thiên Di/ham/de_vap": [
 22,
@@ -3227,28 +3227,28 @@
 7
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/ham/de_vap": [
-23,
-4
+19,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/ham/loi_khuyen": [
-23,
-4
+19,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/ham/manh": [
-20,
-4
+16,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/sang/de_vap": [
-75,
-14
+61,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/sang/loi_khuyen": [
-75,
-14
+61,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tài Bạch/sang/manh": [
-85,
-14
+71,
+0
 ],
 "sao_linh_vuc/Thiên Lương/Tật Ách/ham/de_vap": [
 0,
@@ -3479,16 +3479,16 @@
 0
 ],
 "sao_linh_vuc/Thiên Phủ/Quan Lộc/sang/de_vap": [
-79,
-14
+65,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Quan Lộc/sang/loi_khuyen": [
-79,
-14
+65,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Quan Lộc/sang/manh": [
-80,
-14
+66,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Thiên Di/ham/de_vap": [
 0,
@@ -3527,16 +3527,16 @@
 0
 ],
 "sao_linh_vuc/Thiên Phủ/Tài Bạch/sang/de_vap": [
-78,
-12
+66,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Tài Bạch/sang/loi_khuyen": [
-79,
-12
+67,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Tài Bạch/sang/manh": [
-81,
-13
+68,
+0
 ],
 "sao_linh_vuc/Thiên Phủ/Tật Ách/ham/de_vap": [
 0,
@@ -3755,28 +3755,28 @@
 5
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/ham/de_vap": [
-14,
-4
+10,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/ham/loi_khuyen": [
-14,
-4
+10,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/ham/manh": [
-14,
-4
+10,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/sang/de_vap": [
-67,
-11
+56,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/sang/loi_khuyen": [
-67,
-11
+56,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Quan Lộc/sang/manh": [
-69,
-11
+58,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Thiên Di/ham/de_vap": [
 14,
@@ -3803,28 +3803,28 @@
 10
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/ham/de_vap": [
-11,
-2
+9,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/ham/loi_khuyen": [
-11,
-2
+9,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/ham/manh": [
-11,
-2
+9,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/sang/de_vap": [
-60,
-10
+50,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/sang/loi_khuyen": [
-60,
-10
+50,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tài Bạch/sang/manh": [
-69,
-12
+57,
+0
 ],
 "sao_linh_vuc/Thiên Tướng/Tật Ách/ham/de_vap": [
 0,
@@ -4043,28 +4043,28 @@
 8
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/ham/de_vap": [
-50,
-10
+40,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/ham/loi_khuyen": [
-50,
-10
+40,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/ham/manh": [
-49,
-9
+40,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/sang/de_vap": [
-69,
-6
+63,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/sang/loi_khuyen": [
-69,
-6
+63,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Quan Lộc/sang/manh": [
-69,
-6
+63,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Thiên Di/ham/de_vap": [
 51,
@@ -4091,28 +4091,28 @@
 7
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/ham/de_vap": [
-60,
-7
+53,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/ham/loi_khuyen": [
-61,
-7
+54,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/ham/manh": [
-60,
-7
+53,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/sang/de_vap": [
-53,
-7
+46,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/sang/loi_khuyen": [
-56,
-7
+49,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tài Bạch/sang/manh": [
-57,
-8
+49,
+0
 ],
 "sao_linh_vuc/Thiên Đồng/Tật Ách/ham/de_vap": [
 0,
@@ -4331,28 +4331,28 @@
 14
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/ham/de_vap": [
-47,
-5
+42,
+0
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/ham/loi_khuyen": [
-47,
-5
+42,
+0
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/ham/manh": [
-45,
-5
+40,
+0
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/sang/de_vap": [
-74,
-10
+64,
+0
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/sang/loi_khuyen": [
-74,
-10
+64,
+0
 ],
 "sao_linh_vuc/Thái Dương/Quan Lộc/sang/manh": [
-77,
-11
+66,
+0
 ],
 "sao_linh_vuc/Thái Dương/Thiên Di/ham/de_vap": [
 38,
@@ -4379,28 +4379,28 @@
 4
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/ham/de_vap": [
-38,
-3
+35,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/ham/loi_khuyen": [
-38,
-3
+35,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/ham/manh": [
-37,
-2
+35,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/sang/de_vap": [
-67,
-11
+56,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/sang/loi_khuyen": [
-72,
-11
+61,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tài Bạch/sang/manh": [
-76,
-15
+61,
+0
 ],
 "sao_linh_vuc/Thái Dương/Tật Ách/ham/de_vap": [
 0,
@@ -4619,28 +4619,28 @@
 14
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/ham/de_vap": [
-32,
-6
+26,
+0
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/ham/loi_khuyen": [
-32,
-6
+26,
+0
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/ham/manh": [
-27,
-5
+22,
+0
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/sang/de_vap": [
-59,
-7
+52,
+0
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/sang/loi_khuyen": [
-59,
-7
+52,
+0
 ],
 "sao_linh_vuc/Thái Âm/Quan Lộc/sang/manh": [
-72,
-10
+62,
+0
 ],
 "sao_linh_vuc/Thái Âm/Thiên Di/ham/de_vap": [
 54,
@@ -4667,28 +4667,28 @@
 5
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/ham/de_vap": [
-59,
-8
+51,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/ham/loi_khuyen": [
-59,
-8
+51,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/ham/manh": [
-42,
-5
+37,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/sang/de_vap": [
-53,
-5
+48,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/sang/loi_khuyen": [
-53,
-5
+48,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tài Bạch/sang/manh": [
-75,
-11
+64,
+0
 ],
 "sao_linh_vuc/Thái Âm/Tật Ách/ham/de_vap": [
 0,
@@ -4907,28 +4907,28 @@
 10
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/ham/de_vap": [
-26,
-6
+20,
+0
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/ham/loi_khuyen": [
-26,
-6
+20,
+0
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/ham/manh": [
-24,
-5
+19,
+0
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/sang/de_vap": [
-50,
-6
+44,
+0
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/sang/loi_khuyen": [
-50,
-6
+44,
+0
 ],
 "sao_linh_vuc/Thất Sát/Quan Lộc/sang/manh": [
-54,
-7
+47,
+0
 ],
 "sao_linh_vuc/Thất Sát/Thiên Di/ham/de_vap": [
 21,
@@ -4955,28 +4955,28 @@
 10
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/ham/de_vap": [
-26,
-5
+21,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/ham/loi_khuyen": [
-26,
-5
+21,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/ham/manh": [
-21,
-4
+17,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/sang/de_vap": [
-46,
-7
+39,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/sang/loi_khuyen": [
-46,
-7
+39,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/sang/manh": [
-56,
-10
+46,
+0
 ],
 "sao_linh_vuc/Thất Sát/Tật Ách/ham/de_vap": [
 0,
@@ -5207,16 +5207,16 @@
 0
 ],
 "sao_linh_vuc/Tử Vi/Quan Lộc/sang/de_vap": [
-83,
-14
+69,
+0
 ],
 "sao_linh_vuc/Tử Vi/Quan Lộc/sang/loi_khuyen": [
-83,
-14
+69,
+0
 ],
 "sao_linh_vuc/Tử Vi/Quan Lộc/sang/manh": [
-75,
-14
+61,
+0
 ],
 "sao_linh_vuc/Tử Vi/Thiên Di/ham/de_vap": [
 0,
@@ -5255,16 +5255,16 @@
 0
 ],
 "sao_linh_vuc/Tử Vi/Tài Bạch/sang/de_vap": [
-78,
-14
+64,
+0
 ],
 "sao_linh_vuc/Tử Vi/Tài Bạch/sang/loi_khuyen": [
-101,
-14
+87,
+0
 ],
 "sao_linh_vuc/Tử Vi/Tài Bạch/sang/manh": [
-102,
-15
+87,
+0
 ],
 "sao_linh_vuc/Tử Vi/Tật Ách/ham/de_vap": [
 0,
@@ -5483,28 +5483,28 @@
 12
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/ham/de_vap": [
-16,
-2
+14,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/ham/loi_khuyen": [
-16,
-2
+14,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/ham/manh": [
-16,
-2
+14,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/sang/de_vap": [
-88,
-16
+72,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/sang/loi_khuyen": [
-88,
-16
+72,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Quan Lộc/sang/manh": [
-88,
-16
+72,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Thiên Di/ham/de_vap": [
 14,
@@ -5531,28 +5531,28 @@
 9
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/ham/de_vap": [
-14,
-2
+12,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/ham/loi_khuyen": [
-14,
-2
+12,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/ham/manh": [
-14,
-2
+12,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/sang/de_vap": [
-82,
-13
+69,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/sang/loi_khuyen": [
-87,
-13
+74,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tài Bạch/sang/manh": [
-88,
-14
+74,
+0
 ],
 "sao_linh_vuc/Vũ Khúc/Tật Ách/ham/de_vap": [
 0,
@@ -5699,16 +5699,16 @@
 17
 ],
 "sat_loi_khuyen/Quan Lộc/hoa_linh": [
-97,
-18
+79,
+0
 ],
 "sat_loi_khuyen/Quan Lộc/khong_kiep": [
-157,
-23
+134,
+0
 ],
 "sat_loi_khuyen/Quan Lộc/kinh_da": [
-132,
-24
+108,
+0
 ],
 "sat_loi_khuyen/Thiên Di/hoa_linh": [
 38,
@@ -5723,16 +5723,16 @@
 12
 ],
 "sat_loi_khuyen/Tài Bạch/hoa_linh": [
-129,
-23
+106,
+0
 ],
 "sat_loi_khuyen/Tài Bạch/khong_kiep": [
-141,
-18
+123,
+0
 ],
 "sat_loi_khuyen/Tài Bạch/kinh_da": [
-131,
-23
+108,
+0
 ],
 "sat_loi_khuyen/Tử Nữ/hoa_linh": [
 10,
@@ -6131,20 +6131,20 @@
 27
 ],
 "tuan_triet/Quan Lộc/loi_khuyen": [
-116,
-13
+103,
+0
 ],
 "tuan_triet/Quan Lộc/loi_khuyen_triet": [
-160,
-36
+124,
+0
 ],
 "tuan_triet/Quan Lộc/triet": [
-160,
-36
+124,
+0
 ],
 "tuan_triet/Quan Lộc/tuan": [
-116,
-13
+103,
+0
 ],
 "tuan_triet/Thiên Di/loi_khuyen": [
 69,
@@ -6163,20 +6163,20 @@
 9
 ],
 "tuan_triet/Tài Bạch/loi_khuyen": [
-148,
-25
+123,
+0
 ],
 "tuan_triet/Tài Bạch/loi_khuyen_triet": [
-178,
-20
+158,
+0
 ],
 "tuan_triet/Tài Bạch/triet": [
-178,
-20
+158,
+0
 ],
 "tuan_triet/Tài Bạch/tuan": [
-148,
-25
+123,
+0
 ],
 "tuan_triet/Tật Ách/loi_khuyen": [
 0,
@@ -6391,8 +6391,8 @@
 0
 ],
 "van_han/ky_nhap/Phu Thê/nhan": [
-305,
-0
+309,
+4
 ],
 "van_han/ky_nhap/Phu Thê/tre/lam": [
 91,
@@ -6443,8 +6443,8 @@
 0
 ],
 "van_han/ky_nhap/Tài Bạch/tre/lam": [
-87,
-23
+86,
+22
 ],
 "van_han/ky_nhap/Tài Bạch/tre/tranh": [
 84,
@@ -6483,8 +6483,8 @@
 21
 ],
 "van_han/loc_nhap/Mệnh/nhan": [
-146,
-7
+144,
+5
 ],
 "van_han/loc_nhap/Mệnh/y": [
 280,

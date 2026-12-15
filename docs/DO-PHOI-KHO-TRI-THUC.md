@@ -12,16 +12,16 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
 |---|---|---|---|---|---|---|---|
-| `tuvi_doi_song_kb.json` | 1664 | 669 | 558 | 94 | 343 | 496 câu | 55 |
+| `tuvi_doi_song_kb.json` | 1664 | 643 | 584 | 94 | 343 | 491 câu | 55 |
 | `tuvi_luan_hoi_kb.json` | 501 | 388 | 26 | 4 | 83 | 208 câu | 327 |
 | `tuvi_y_bo_sung.json` | 825 | 200 | 89 | 18 | 518 | 135 câu | 1153 |
-| `tuvi_sach_ghi.json` | 1144 | 138 | 480 | 81 | 445 | 297 câu | 1574 |
+| `tuvi_sach_ghi.json` | 1144 | 136 | 478 | 83 | 447 | 292 câu | 1574 |
 | `chu_y_kb.json` | 245 | 24 | 9 | 2 | 210 | 12 câu | 260 |
 | `suc_khoe_kb.json` | 51 | 23 | 4 | 0 | 24 | 10 câu | 116 |
-| `tuvi_phi_hoa_kb.json` | 677 | 172 | 67 | 9 | 429 | 107 câu | 231 |
+| `tuvi_phi_hoa_kb.json` | 677 | 161 | 78 | 9 | 429 | 104 câu | 231 |
 | `tuvi_sao_luu_kb.json` | 21 | 21 | 0 | 0 | 0 | 16 câu | 8 |
 | `sao_han_kb.json` | 53 | 1 | 1 | 1 | 50 | 1 câu | 2 |
-| `tuvi_trung_chau_cung.json` | 1322 | 660 | 272 | 67 | 323 | 406 câu | 5215 |
+| `tuvi_trung_chau_cung.json` | 1322 | 660 | 285 | 126 | 251 | 410 câu | 5215 |
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
 
@@ -31,7 +31,7 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
 |---|---|---|---|---|---|---|---|
-| `battu_doi_song_kb.json` | 865 | 674 | 137 | 17 | 37 | 338 câu | 225 |
+| `battu_doi_song_kb.json` | 865 | 670 | 135 | 17 | 43 | 338 câu | 225 |
 | `battu_luan_hoi_kb.json` | 103 | 99 | 4 | 0 | 0 | 54 câu | 51 |
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
