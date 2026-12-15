@@ -10,7 +10,8 @@ người quyết được. Chạy thử trên `tuvi_doi_song_kb.json`: `docs/soa
 2. **Năm cửa máy** (`engine/scripts/cua_kb.py`, CI: `engine/tests/test_cua_kb.py`) chạy cả kho, không tốn token:
    hộp bị bộ lọc Tầng 2 bỏ oan · hai chỗ trùng nguyên một câu · câu không bao giờ hiện · lời khen điều câu sách chê ·
    bài cho trẻ còn chuyện người lớn. Nợ cũ ở `engine/fixtures/golden/cua_kb_no.json`, chỉ giảm.
-3. **Đo độ phơi** (`engine/scripts/do_phoi_kb.py`, 1.000 lá, vài phút cho mỗi bộ chạy): mỗi câu KB hiện ở bao nhiêu bài.
+3. **Đo độ phơi** (`engine/scripts/do_phoi_kb.py`, 1.000 lá, vài phút cho mỗi bộ chạy): mỗi câu KB hiện ở bao nhiêu bài —
+   bài luận, lá số (`tuvi_la_so`), trang kiến thức (`tuvi_trang`); hỏi đáp chưa có bộ đo.
    Bảng: `docs/DO-PHOI-KHO-TRI-THUC.md`. Câu không hiện → không soát. Tệp chưa có bộ chạy → viết bộ chạy trước.
 4. **Soát theo tầng.** Câu hiện ở ≥ 5 % bài: hai lượt đọc độc lập (một lượt bỏ sót khoảng 4 %). Câu ≥ 0,5 %: một lượt +
    phản biện câu đề xuất. Câu hiếm: một lượt. Mỗi lỗi phải kèm bằng chứng: câu sách trong kho nguồn, kho nghĩa gốc, hoặc
@@ -35,7 +36,7 @@ Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và bá
 
 | Đợt | Việc | Vì sao trước |
 |---|---|---|
-| 1 | Kho gốc Tử vi: `tuvi_kb`, `tuvi_cach_cuc`, lời Việt `tuvi_sach_ghi` | Đã có bộ chạy + câu sách; gỡ "gốc chưa soát" cho tệp vừa làm |
+| 1 | Kho gốc Tử vi: `tuvi_kb`, `tuvi_cach_cuc`, lời Việt `tuvi_sach_ghi` — **đã soát** (DUYET-3, `docs/soat/2026-12-tuvi-goc.md`), chờ chủ dự án đọc bảng câu đổi | Đã có bộ chạy + câu sách; gỡ "gốc chưa soát" cho tệp vừa làm |
 | 2 | `battu_doi_song_kb` + gốc Bát tự | 674 / 865 câu hiện ở ≥ 5 % bài — độ phơi cao nhất kho |
 | 3 | `tuvi_luan_hoi_kb`, `tuvi_y_bo_sung`, `tuvi_phi_hoa_kb` | Cùng bộ chạy, đã có số đo |
 | 4 | Viết bộ chạy cho Thần số, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot rồi lặp lại | Chưa đo thì chưa biết soát câu nào |

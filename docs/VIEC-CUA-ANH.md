@@ -9,6 +9,14 @@
 ---
 
 
+## DUYET-3 — soát kho gốc Tử vi (2026-12-15)
+
+- [ ] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-tuvi-goc.md` (79 câu: `tuvi_kb`, `tuvi_cach_cuc`, `tuvi_sach_ghi`) →
+      đạt thì em ghi sổ duyệt `may_soat_noi_dung` cho ba tệp.
+- [ ] Quyết mục "Còn mở" 1 (câu sách nói thẳng "không có con" — em đề xuất nói giảm) và 2 (năm cách cục điều kiện khác
+      sách — đổi phép nhận diện, tăng `ENGINE_VERSION`).
+- [ ] Không cần deploy theo thứ tự; không migration.
+
 ## DUYET-2 — duyệt kho tri thức theo độ phơi (2026-12-15)
 
 - [x] Đọc trang mẫu "bài thật có tô màu" của `tuvi_doi_song_kb`: anh đọc, đạt, duyệt 2026-12-15 → đã ghi sổ duyệt
