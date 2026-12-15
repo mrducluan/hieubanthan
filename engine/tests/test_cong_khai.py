@@ -18,8 +18,10 @@ from app.main import app
 client = TestClient(app)
 
 # Từ không được xuất hiện trong GIÁ TRỊ chuỗi trả ra (khoá JSON như `am_lich_iztro` không tính).
+# Tên tác giả sách Balliett (The Philosophy of Numbers, 1908) được nêu như nguồn sách (ĐO-7, BM-1 cho ghi
+# nguồn kiểu tên sách); chỉ chuỗi nội bộ «Balliett–Jordan» là không được lộ.
 CAM = re.compile(r"iztro|lasotuvi|lunar-typescript|VSOP|TuViMCP|anko|tianji|aov\.cc|ctext|OpenRouter|\(MIT|\bMIT\)"
-                 r"|Balliett|Jordan|Hồ Ngọc Đức|skill (?:`|thanso|huyenhoc|aov|do-y|source)|quyết định 20\d\d|chủ dự án|trang_thai để|Renderings|verbatim"
+                 r"|Balliett ?[–→-] ?Jordan|Jordan|Hồ Ngọc Đức|skill (?:`|thanso|huyenhoc|aov|do-y|source)|quyết định 20\d\d|chủ dự án|trang_thai để|Renderings|verbatim"
                  r"|(?-i:nháp AI|AI nháp|do AI|có AI|AI hỗ trợ|AI viết)", re.I)
 
 

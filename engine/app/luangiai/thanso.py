@@ -244,6 +244,18 @@ def _nghia_cua(gia_tri: int) -> dict | None:
     }
 
 
+def sach_co_dien(vi_tri: str, gia_tri: int) -> list[dict]:
+    """ĐO-7 / việc 6 — ≤ 2 câu nguyên văn Balliett (The Philosophy of Numbers, 1908) cho «Vì sao nói vậy» của một số cốt
+    lõi. Câu sách nói về con số NGÀY SINH chỉ gắn Đường đời; câu nói về con số HỌ TÊN chỉ gắn Sứ mệnh; câu chung gắn mọi vị
+    trí. Số 11 / 22 lấy đúng câu của số ấy; số khác (kể cả 33) lấy theo số gốc 1–9. Sepharial KHÔNG ở đây (hệ khác)."""
+    from app.kb import nap  # noqa: PLC0415
+    bl = (nap.doc("thanso_sach_co_dien.json") or {}).get("balliett") or {}
+    ts = bl.get("theo_so") or {}
+    ds = ts.get(str(gia_tri)) or ts.get(str(mr.so_goc(gia_tri))) or []
+    return [{"sach": bl.get("sach", ""), "nguyen_van": c["nguyen_van"], "nghia": c["nghia"]}
+            for c in ds if c.get("ap") in ("chung", vi_tri)][:2]
+
+
 def _luan_mot_vi_tri(vi_tri: str, gia_tri_chinh: int,
                      gia_tri_khac: list[int]) -> dict:
     """Luận một vị trí: kết quả CHÍNH theo quy tắc Y khoá, kèm ghi chú độ nhạy."""
@@ -345,7 +357,8 @@ def luan_giai(ho_ten: list[str], ngay: int, thang: int, nam: int, quy_uoc: str =
             {c[vt] for c in theo_bien_the if c[vt] != gia_tri_chinh}
         )
         cac_vi_tri.append({**_luan_mot_vi_tri(vt, gia_tri_chinh, gia_tri_khac),
-                           "cach_tinh": vet[vt], "kiem_chung": _kiem_chung(vt, gia_tri_chinh, chinh)})
+                           "cach_tinh": vet[vt], "kiem_chung": _kiem_chung(vt, gia_tri_chinh, chinh),
+                           "sach_co_dien": sach_co_dien(vt, gia_tri_chinh)})
 
     th, tp = thanso.duong_doi(ngay, thang, nam, "tong_het"), thanso.duong_doi(ngay, thang, nam, "tung_phan")
     return {

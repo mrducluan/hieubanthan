@@ -18,6 +18,8 @@ interface PhaiItem {
   chi_so_chinh: string;
   nhan_xet: string;
   trich_nguon?: { sach: string; nguyen_van_en: string } | null;
+  /** ĐO-7: câu thêm của hệ khác (Sepharial) — chỉ ở khối này. */
+  trich_them?: { sach: string; nguyen_van_en: string; nghia: string }[];
 }
 
 interface KetQuaDaPhai {
@@ -100,7 +102,12 @@ export function DoiChieuDaPhaiThanSo({
                     <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-gold">{p.chi_so_chinh}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">{p.nhan_xet}</p>
-                  {p.trich_nguon && <ViSao nho canCu={[`${p.trich_nguon.sach}: “${p.trich_nguon.nguyen_van_en}”`]} />}
+                  {(p.trich_nguon || p.trich_them?.length) ? (
+                    <ViSao nho canCu={[
+                      ...(p.trich_nguon ? [`${p.trich_nguon.sach}: “${p.trich_nguon.nguyen_van_en}”`] : []),
+                      ...(p.trich_them ?? []).map((t) => `${t.nghia} — ${t.sach}: “${t.nguyen_van_en}”`),
+                    ]} />
+                  ) : null}
                 </div>
               ))}
             </div>

@@ -38,6 +38,12 @@ def _westcott(so_goc: int) -> dict | None:
     return next((t for t in trang.get("trich_dan") or [] if "Westcott" in str(t.get("sach")) and t.get("nguyen_van")), None)
 
 
+def _sepharial(so_goc: int) -> list[dict]:
+    sp = (nap.doc("thanso_sach_co_dien.json") or {}).get("sepharial") or {}
+    c = (sp.get("theo_so") or {}).get(str(so_goc))
+    return [{"sach": sp.get("sach", ""), "nguyen_van_en": c["nguyen_van"], "nghia": c["nghia"]}] if c else []
+
+
 def doi_chieu_da_phai(
     *,
     ngay_sinh: dt.date,
@@ -93,6 +99,8 @@ def doi_chieu_da_phai(
         "can_ho_ten": False,
         "trich_nguon": {"sach": f"{wc['sach']} · {wc['chuong']}", "nguyen_van_en": wc["nguyen_van"]} if wc else None,
         "can_cu": [wc["nghia"]] if wc else [],
+        # ĐO-7: Sepharial (The Kabala of Numbers, 1911) — hệ khác nên chỉ ở khối này, không trộn vào bài chính
+        "trich_them": _sepharial(so_goc),
     }
 
     # 4. Phillips — chỉ cần ngày sinh
