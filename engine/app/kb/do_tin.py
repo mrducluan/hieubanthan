@@ -315,17 +315,23 @@ SO: dict[str, dict] = {
 #
 # - `chu_du_an`          — chủ dự án đọc trọn tệp và duyệt (bắt buộc có ngày).
 # - `chu_du_an_mot_phan` — chủ dự án mới duyệt một phần (ghi rõ phần nào); phần còn lại là nháp.
-# - `may_soat_mau`       — hai agent soát theo bằng chứng (kho nguồn · engine · luật dự án), chủ dự án đọc chỗ đổi nghĩa,
-#                          chỗ hai agent lệch nhau và một mẫu ngẫu nhiên (bắt buộc có ngày + tỉ lệ mẫu). KHÔNG phải đọc trọn.
+# - `may_soat_noi_dung`  — DUYET-2: máy soát NỘI DUNG có nguồn đối chiếu (câu sách trong kho nguồn, kho nghĩa gốc của mảng —
+#                          ghi ở `doi_chieu_voi`) + luật dự án, theo độ phơi (`docs/DO-PHOI-KHO-TRI-THUC.md`); chủ dự án đọc
+#                          mọi câu máy đo là đổi nghĩa và một mẫu trong bài thật (bắt buộc ngày + tỉ lệ mẫu + báo cáo soát).
+# - `may_soat_luat`      — DUYET-2: tệp KHÔNG có nguồn nào để đối chiếu nội dung (câu khung, lời ban biên tập tự viết): máy
+#                          chỉ soát được luật dự án, giọng văn, trùng lời, câu chết — KHÔNG nói được lời đúng hay sai về
+#                          học thuật. Cùng yêu cầu ngày + tỉ lệ mẫu + báo cáo. Hai kiểu này KHÔNG phải đọc trọn.
 # - `chua`               — nháp AI / nháp ban biên tập chưa ai duyệt (mặc định của tệp không ghi trong sổ).
 # - `khong_xet`          — tệp kỹ thuật, hoặc chỉ có nguyên văn / bản dịch cổ (không có lời AI viết).
 #
 # Không mức nào ở đây là "đã thẩm định" (EEAT-1: thẩm định là việc của chuyên gia, sổ `tham_dinh.json`).
-KIEU_DUYET = ("chu_du_an", "chu_du_an_mot_phan", "may_soat_mau", "chua", "khong_xet")
+KIEU_DUYET = ("chu_du_an", "chu_du_an_mot_phan", "may_soat_noi_dung", "may_soat_luat", "chua", "khong_xet")
+KIEU_MAY = ("may_soat_noi_dung", "may_soat_luat")
 TEN_DUYET = {
     "chu_du_an": "Chủ dự án đọc duyệt",
     "chu_du_an_mot_phan": "Chủ dự án duyệt một phần",
-    "may_soat_mau": "Máy soát, chủ dự án duyệt theo mẫu",
+    "may_soat_noi_dung": "Máy soát nội dung, chủ dự án duyệt mẫu",
+    "may_soat_luat": "Máy soát luật, chủ dự án duyệt mẫu",
     "chua": "Chưa duyệt",
     "khong_xet": "Không xét",
 }
@@ -360,6 +366,34 @@ DUYET: dict[str, dict] = {
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),
         ("kinhdich_truyen_nghia.json", "bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI"))},
 }
+
+
+# DUYET-2 — "soát kho gốc trước": tệp GỐC của mỗi mảng là nơi các tệp khác lấy nghĩa (nghĩa sao, cung, quẻ, thập thần…,
+# câu sách đã chọn). Gốc lệch thì mọi tệp dẫn xuất lệch theo — nên mỗi mảng soát gốc trước, rồi mới tới tệp lời đời thường.
+# Nhóm "chung" là tệp mọi mảng cùng dùng (sức khoẻ, năm nên chú ý, từ điển).
+GOC = {
+    "chung": ("suc_khoe_kb.json", "chu_y_kb.json", "tu_dien.json"),
+    "tuvi": ("tuvi_kb.json", "tuvi_cach_cuc.json", "tuvi_sach_ghi.json"),
+    "battu": ("battu_kb.json", "battu_sach_ghi.json"),
+    "kinhdich": ("kinhdich_kb.json", "kinhdich_hao.json"),
+    "phongthuy": ("phongthuy_kb.json", "phongthuy_sach_ghi.json"),
+    "nhantuong": ("nhan_tuong_kb.json", "nhan_tuong_sach_ghi.json"),
+    "tarot": ("tarot_kb.json",),
+    "thanso": ("thanso_meanings.json", "thanso_chan_dung.json"),
+    "kymon": ("ky_mon_kb.json",),
+    "lich": ("hoang_lich_kb.json", "tuoi_dan_gian_kb.json"),
+}
+
+
+def la_goc(tep: str) -> bool:
+    return any(tep in ds for ds in GOC.values())
+
+
+def goc_chua_soat(tep: str) -> list[str]:
+    """Tệp gốc (của mảng + nhóm chung) CHƯA có ai / máy soát — tệp dẫn xuất đã soát vẫn mang rủi ro này; báo cáo ghi rõ."""
+    mang = (SO.get(tep) or {}).get("mang")
+    ds = [*GOC.get(mang, ()), *(GOC["chung"] if mang != "chung" else ())]
+    return [g for g in ds if g != tep and duyet(g)["kieu"] == "chua"]
 
 
 def duyet(tep: str) -> dict:

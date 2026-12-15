@@ -51,7 +51,20 @@ def dung() -> str:
             if d["mang"] == ma:
                 x = do_tin.duyet(d["tep"])
                 mau = f" (mẫu {x['ty_le_mau']:.0%})" if x.get("ty_le_mau") else ""
-                ra.append(f"| {ten} | `{d['tep']}` | {do_tin.TEN_DUYET[x['kieu']]}{mau} | {x['ngay'] or ''} | {x['ghi_chu']} |")
+                gc = x["ghi_chu"]
+                if x["kieu"] in do_tin.KIEU_MAY:
+                    gc = "; ".join(p for p in (gc, f"báo cáo `{x['bao_cao']}`",
+                                               ("gốc chưa soát: " + ", ".join(f"`{g}`" for g in do_tin.goc_chua_soat(d["tep"])))
+                                               if do_tin.goc_chua_soat(d["tep"]) else "") if p)
+                goc = " · **gốc**" if do_tin.la_goc(d["tep"]) else ""
+                ra.append(f"| {ten} | `{d['tep']}`{goc} | {do_tin.TEN_DUYET[x['kieu']]}{mau} | {x['ngay'] or ''} | {gc} |")
+    ra += ["", "### Thứ tự soát: kho gốc trước (DUYET-2)", "",
+           "Tệp **gốc** là nơi các tệp khác của mảng lấy nghĩa. Gốc lệch thì tệp dẫn xuất lệch theo, nên mỗi mảng soát gốc",
+           "trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của nó ghi rõ \"gốc chưa soát\".", "",
+           "| Nhóm | Tệp gốc | Duyệt |", "|---|---|---|"]
+    for ma, ds in do_tin.GOC.items():
+        for g in ds:
+            ra.append(f"| {MANG.get(ma, ma)} | `{g}` | {do_tin.TEN_DUYET[do_tin.duyet(g)['kieu']]} |")
     ra += ["", "## Cách nâng mức một phần", "",
            "1. Nạp nguyên văn cổ thư công cộng vào `engine/fixtures/nguon/` (bộ nạp trong `engine/scripts/nap_*.py`).",
            "2. Thêm trường trích vào KB và viết test \"câu trích là chuỗi con nguyên văn\".",

@@ -1,0 +1,420 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"bo": "battu",
+"cau": {
+"cach_nghe/chinh_an/nganh/2": [
+82,
+0
+],
+"cach_nghe/chinh_an/viec": [
+82,
+0
+],
+"cach_nghe/chinh_quan/viec": [
+92,
+0
+],
+"cach_nghe/chinh_tai/nganh/1": [
+63,
+0
+],
+"cach_nghe/chinh_tai/nganh/2": [
+63,
+0
+],
+"cach_nghe/chinh_tai/viec": [
+63,
+0
+],
+"cach_nghe/that_sat/nganh/0": [
+89,
+0
+],
+"cach_nghe/that_sat/nganh/1": [
+89,
+0
+],
+"cach_nghe/that_sat/nganh/2": [
+89,
+0
+],
+"cach_nghe/that_sat/viec": [
+89,
+0
+],
+"cach_nghe/thien_an/nganh/0": [
+94,
+0
+],
+"cach_nghe/thien_an/nganh/1": [
+94,
+0
+],
+"cach_nghe/thien_an/nganh/2": [
+94,
+0
+],
+"cach_nghe/thien_an/viec": [
+94,
+0
+],
+"cach_nghe/thien_tai/nganh/2": [
+97,
+0
+],
+"cach_nghe/thien_tai/viec": [
+97,
+0
+],
+"cach_nghe/thuc_than/viec": [
+84,
+0
+],
+"cach_nghe/thuong_quan/nganh/0": [
+83,
+0
+],
+"cach_nghe/thuong_quan/nganh/2": [
+83,
+0
+],
+"cach_nghe/thuong_quan/viec": [
+83,
+0
+],
+"cach_nghe/ty_kiep/nganh/2": [
+166,
+0
+],
+"cach_nghe/ty_kiep/viec": [
+166,
+0
+],
+"chan_dung_mau/con_dam": [
+126,
+0
+],
+"chan_dung_mau/con_mong": [
+252,
+0
+],
+"chan_dung_mau/con_ro": [
+436,
+0
+],
+"chan_dung_mau/con_vang": [
+36,
+0
+],
+"chan_dung_mau/dam": [
+629,
+0
+],
+"chan_dung_mau/mong": [
+298,
+0
+],
+"chan_dung_mau/mong_nguoi_ngoai": [
+246,
+0
+],
+"chan_dung_mau/mong_sep": [
+226,
+0
+],
+"chan_dung_mau/ro": [
+796,
+0
+],
+"chan_dung_mau/vang": [
+107,
+0
+],
+"dong_mang/hy": [
+505,
+0
+],
+"dong_mang/thuan": [
+841,
+0
+],
+"nghe_mau/hanh_ca_hai": [
+635,
+0
+],
+"nghe_mau/hanh_mot": [
+215,
+0
+],
+"nghe_mau/than_yeu": [
+172,
+0
+],
+"nghe_mau/tl": [
+850,
+0
+],
+"tac_dong/Quan Sát/hop": [
+262,
+0
+],
+"tac_dong/Quan Sát/mo": [
+264,
+0
+],
+"tac_dong/Quan Sát/nang": [
+111,
+0
+],
+"tac_dong/Quan Sát/vua": [
+213,
+0
+],
+"tac_dong/Thực Thương/hop": [
+206,
+0
+],
+"tac_dong/Thực Thương/mo": [
+286,
+0
+],
+"tac_dong/Thực Thương/nang": [
+103,
+0
+],
+"tac_dong/Thực Thương/vua": [
+255,
+0
+],
+"tac_dong/Tài/hop": [
+187,
+0
+],
+"tac_dong/Tài/mo": [
+291,
+0
+],
+"tac_dong/Tài/nang": [
+119,
+0
+],
+"tac_dong/Tài/vua": [
+253,
+0
+],
+"tac_dong/Tỷ Kiếp/hop": [
+386,
+0
+],
+"tac_dong/Tỷ Kiếp/mo": [
+36,
+0
+],
+"tac_dong/Tỷ Kiếp/nang": [
+286,
+0
+],
+"tac_dong/Tỷ Kiếp/vua": [
+142,
+0
+],
+"tac_dong/con/hop": [
+229,
+0
+],
+"tac_dong/con/mo": [
+288,
+0
+],
+"tac_dong/con/nang": [
+96,
+0
+],
+"tac_dong/con/vua": [
+237,
+0
+],
+"tac_dong/con/xung": [
+194,
+0
+],
+"tac_dong/phoi_ngau/hop": [
+214,
+0
+],
+"tac_dong/phoi_ngau/hop_chi": [
+201,
+0
+],
+"tac_dong/phoi_ngau/mo": [
+282,
+0
+],
+"tac_dong/phoi_ngau/nang": [
+117,
+0
+],
+"tac_dong/phoi_ngau/vua": [
+237,
+0
+],
+"tac_dong/phoi_ngau/xung": [
+469,
+0
+],
+"tac_dong/Ấn/hop": [
+226,
+0
+],
+"tac_dong/Ấn/mo": [
+303,
+0
+],
+"tac_dong/Ấn/nang": [
+97,
+0
+],
+"tac_dong/Ấn/vua": [
+224,
+0
+],
+"thap_than_nguoi/Chính Quan/kieu": [
+51,
+0
+],
+"thap_than_nguoi/Chính Quan/song": [
+51,
+0
+],
+"thap_than_nguoi/Chính Tài/kieu": [
+49,
+0
+],
+"thap_than_nguoi/Chính Tài/song": [
+49,
+0
+],
+"thap_than_nguoi/Chính Ấn/kieu": [
+52,
+0
+],
+"thap_than_nguoi/Chính Ấn/song": [
+52,
+0
+],
+"thap_than_nguoi/Kiếp Tài/kieu": [
+53,
+0
+],
+"thap_than_nguoi/Kiếp Tài/song": [
+53,
+0
+],
+"thap_than_nguoi/Thiên Tài/kieu": [
+123,
+0
+],
+"thap_than_nguoi/Thiên Tài/song": [
+123,
+0
+],
+"thap_than_nguoi/Thiên Ấn/kieu": [
+99,
+0
+],
+"thap_than_nguoi/Thiên Ấn/song": [
+99,
+0
+],
+"thap_than_nguoi/Thương Quan/kieu": [
+50,
+0
+],
+"thap_than_nguoi/Thương Quan/song": [
+50,
+0
+],
+"thap_than_nguoi/Thất Sát/kieu": [
+137,
+0
+],
+"thap_than_nguoi/Thất Sát/song": [
+137,
+0
+],
+"thap_than_nguoi/Thực Thần/kieu": [
+117,
+0
+],
+"thap_than_nguoi/Thực Thần/song": [
+117,
+0
+],
+"thap_than_nguoi/Tỷ Kiên/kieu": [
+119,
+0
+],
+"thap_than_nguoi/Tỷ Kiên/song": [
+119,
+0
+],
+"tra_loi/hanh_phuc/thuan/gt": [
+354,
+0
+],
+"tra_loi/hanh_phuc/thuan/tl": [
+354,
+0
+],
+"tra_loi/kiem_bang_gi/chinh_tai/gt": [
+297,
+0
+],
+"tra_loi/kiem_bang_gi/chinh_tai/tl": [
+297,
+0
+],
+"tra_loi/kiem_bang_gi/quan_an/gt": [
+77,
+0
+],
+"tra_loi/kiem_bang_gi/quan_an/tl": [
+77,
+0
+],
+"tra_loi/kiem_bang_gi/thien_tai/gt": [
+200,
+0
+],
+"tra_loi/kiem_bang_gi/thien_tai/tl": [
+200,
+0
+],
+"tra_loi/kiem_bang_gi/thuc_thuong/gt": [
+276,
+0
+],
+"tra_loi/kiem_bang_gi/thuc_thuong/tl": [
+276,
+0
+],
+"tra_loi/quy_nhan/co/gt": [
+474,
+0
+],
+"tra_loi/quy_nhan/co/tl": [
+474,
+0
+],
+"tra_loi/quy_nhan/nhieu/gt": [
+199,
+0
+],
+"tra_loi/quy_nhan/nhieu/tl": [
+199,
+0
+]
+},
+"so_la": 1000,
+"so_tre": 150
+}

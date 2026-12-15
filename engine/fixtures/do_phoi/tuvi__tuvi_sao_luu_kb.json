@@ -1,0 +1,92 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"bo": "tuvi",
+"cau": {
+"can_cu": [
+1000,
+150
+],
+"chu_y": [
+817,
+122
+],
+"kep_loc": [
+1000,
+150
+],
+"sao/bach_ho/loi": [
+915,
+140
+],
+"sao/bach_ho/nen_lam": [
+915,
+140
+],
+"sao/da/loi": [
+902,
+132
+],
+"sao/da/nen_lam": [
+902,
+132
+],
+"sao/khoi_viet/loi": [
+1000,
+150
+],
+"sao/khoi_viet/nen_lam": [
+1000,
+150
+],
+"sao/kinh/loi": [
+912,
+132
+],
+"sao/kinh/nen_lam": [
+912,
+132
+],
+"sao/loc/loi": [
+1000,
+150
+],
+"sao/loc/nen_lam": [
+1000,
+150
+],
+"sao/tang_mon/loi": [
+914,
+139
+],
+"sao/tang_mon/nen_lam": [
+914,
+139
+],
+"sao/thai_tue/loi": [
+1000,
+150
+],
+"sao/thai_tue/nen_lam": [
+1000,
+150
+],
+"sao/xuong_khuc/loi": [
+1000,
+150
+],
+"sao/xuong_khuc/nen_lam": [
+1000,
+150
+],
+"tat_ach/loi": [
+357,
+57
+],
+"tat_ach/nen_lam": [
+357,
+57
+]
+},
+"so_la": 1000,
+"so_tre": 150
+}

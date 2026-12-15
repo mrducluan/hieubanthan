@@ -1,0 +1,42 @@
+# Duyệt kho tri thức theo độ phơi (DUYET-2)
+
+Chủ dự án không đọc hết được 105 tệp lời AI viết. Quy trình này để máy làm phần máy làm được, và người chỉ đọc phần chỉ
+người quyết được. Chạy thử trên `tuvi_doi_song_kb.json`: `docs/soat/2026-12-tuvi_doi_song_kb.md`.
+
+## Bảy bước cho một tệp
+
+1. **Kho gốc trước.** Mỗi mảng soát tệp gốc trước (`do_tin.GOC`: nghĩa sao, cung, quẻ, thập thần, câu sách đã chọn), rồi
+   mới tới tệp lời đời thường. Tệp dẫn xuất soát khi gốc chưa soát thì sổ duyệt ghi rõ "gốc chưa soát".
+2. **Năm cửa máy** (`engine/scripts/cua_kb.py`, CI: `engine/tests/test_cua_kb.py`) chạy cả kho, không tốn token:
+   hộp bị bộ lọc Tầng 2 bỏ oan · hai chỗ trùng nguyên một câu · câu không bao giờ hiện · lời khen điều câu sách chê ·
+   bài cho trẻ còn chuyện người lớn. Nợ cũ ở `engine/fixtures/golden/cua_kb_no.json`, chỉ giảm.
+3. **Đo độ phơi** (`engine/scripts/do_phoi_kb.py`, 1.000 lá, vài phút cho mỗi bộ chạy): mỗi câu KB hiện ở bao nhiêu bài.
+   Bảng: `docs/DO-PHOI-KHO-TRI-THUC.md`. Câu không hiện → không soát. Tệp chưa có bộ chạy → viết bộ chạy trước.
+4. **Soát theo tầng.** Câu hiện ở ≥ 5 % bài: hai lượt đọc độc lập (một lượt bỏ sót khoảng 4 %). Câu ≥ 0,5 %: một lượt +
+   phản biện câu đề xuất. Câu hiếm: một lượt. Mỗi lỗi phải kèm bằng chứng: câu sách trong kho nguồn, kho nghĩa gốc, hoặc
+   luật dự án. Không có bằng chứng thì không sửa.
+5. **Người quyết luật, không quyết câu.** Câu nghi mà không đủ bằng chứng gom thành câu hỏi chung (tệp chạy thử: 23 câu
+   → 7 câu hỏi). Chủ dự án trả lời một lần, áp cho cả mảng; ghi vào báo cáo soát.
+6. **Đổi nghĩa do máy đo** (`engine/scripts/soat_kb.py sua`): câu mới khác câu cũ từ 0,45, hoặc đổi một từ lật chiều →
+   "đổi nghĩa". Không dùng nhãn của agent (hai agent lệch nhau 16 / 61 câu ở lượt chạy thử).
+7. **Chủ dự án đọc mẫu trong bài thật** (`engine/scripts/soat_kb.py mau`): mọi câu đổi nghĩa + 3 % câu ngẫu nhiên theo độ
+   phơi, đặt trong vài bài Luận giải thật có tô màu. Đọc xong thì ghi sổ duyệt.
+
+## Hai loại con dấu
+
+- `may_soat_noi_dung` — tệp có nguồn để đối chiếu (ghi `doi_chieu_voi`). Tử vi, Bát tự, Kinh Dịch, Nhân tướng, Phong thuỷ.
+- `may_soat_luat` — tệp không có nguồn nào (câu khung, phần lớn Thần số): máy chỉ nói được lời có đúng luật dự án và
+  giọng văn không, **không nói được lời đúng hay sai về học thuật**.
+
+Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và báo cáo soát là tệp trong `docs/soat/`. Không cái nào là "đã thẩm định"
+(EEAT-1).
+
+## Thứ tự đề xuất cho phần còn lại
+
+| Đợt | Việc | Vì sao trước |
+|---|---|---|
+| 1 | Kho gốc Tử vi: `tuvi_kb`, `tuvi_cach_cuc`, lời Việt `tuvi_sach_ghi` | Đã có bộ chạy + câu sách; gỡ "gốc chưa soát" cho tệp vừa làm |
+| 2 | `battu_doi_song_kb` + gốc Bát tự | 674 / 865 câu hiện ở ≥ 5 % bài — độ phơi cao nhất kho |
+| 3 | `tuvi_luan_hoi_kb`, `tuvi_y_bo_sung`, `tuvi_phi_hoa_kb` | Cùng bộ chạy, đã có số đo |
+| 4 | Viết bộ chạy cho Thần số, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot rồi lặp lại | Chưa đo thì chưa biết soát câu nào |
+| Song song | Quyết hướng cho bài của trẻ chưa đủ 16 tuổi | Nợ lớn nhất cửa máy tìm ra, đụng mọi tệp đời sống |

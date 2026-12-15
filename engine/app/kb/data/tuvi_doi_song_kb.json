@@ -208,7 +208,7 @@
     "sang": {
      "manh": "Bạn học được nề nếp và cách cư xử đàng hoàng từ cha mẹ, từ những người đi trước có uy tín.",
      "de_vap": "Bạn dễ ngại nói thật với cha mẹ hay sếp vì giữ khuôn phép, để chuyện nhỏ thành khoảng cách.",
-     "loi_khuyen": "Trong bữa cơm với cha mẹ tuần này, hỏi họ một chuyện ngày xưa của họ và chỉ nghe, không góp ý."
+     "loi_khuyen": "Trong bữa cơm với cha mẹ tuần này, kể thật một chuyện nhỏ bạn đang giữ trong lòng, mở đầu bằng \"con muốn kể bố mẹ nghe một chuyện\"."
     },
     "ham": {
      "manh": "Bạn có ý thức giữ thể diện cho gia đình và tôn trọng người lớn, dù đôi lúc không đồng ý với họ.",
@@ -226,7 +226,7 @@
     },
     "ham": {
      "manh": "Bạn để ý được nhiều chi tiết người khác bỏ qua và luôn có sẵn phương án dự phòng.",
-     "de_vap": "Bạn dễ nóng vội, nghĩ ra cách mới là muốn làm ngay, rồi đổi ý giữa chừng khi gặp chuyện chưa vừa.",
+     "de_vap": "Bạn dễ nghĩ vòng vo, lo xa, tính mãi chưa chốt, rồi lại đổi ý giữa chừng khi gặp chuyện chưa vừa.",
      "loi_khuyen": "Khi thấy mình nghĩ quá lâu, đặt hạn chót 24 giờ để chọn, rồi làm bước đầu tiên ngay trong ngày."
     }
    },
@@ -354,7 +354,7 @@
     "sang": {
      "manh": "Bạn học được từ cha mẹ, sếp cách nhìn trước tính sau, và hay được họ tin để cùng bàn việc.",
      "de_vap": "Bạn dễ đoán ý người lớn rồi làm theo điều mình đoán, đến khi lệch thì cả hai đều phật ý.",
-     "loi_khuyen": "Khi cha mẹ hay sếp nhờ việc, hỏi lại một câu \"mình muốn kết quả thế nào ạ?\" trước khi làm."
+     "loi_khuyen": "Khi cha mẹ hay sếp nhờ việc, hỏi lại một câu \"bố mẹ muốn kết quả thế nào ạ?\" hoặc \"anh chị muốn kết quả thế nào ạ?\" trước khi làm."
     },
     "ham": {
      "manh": "Bạn quan tâm cha mẹ theo kiểu tính trước, lo trước những thứ họ có thể cần.",
@@ -420,14 +420,14 @@
     },
     "ham": {
      "manh": "Bạn làm việc chăm, đồng tiền kiếm ra bằng mồ hôi nên bạn hiểu giá trị của nó.",
-     "de_vap": "Bạn dễ chi cho người khác trước, đến lúc chính mình cần thì lại hụt.",
+     "de_vap": "Bạn dễ làm vất vả mà tiền về chưa xứng công, lại hay chi cho người khác trước nên lúc mình cần thì hụt.",
      "loi_khuyen": "Trước khi cho ai mượn tiền, tự hỏi nếu không nhận lại được thì mình có ổn không; không ổn thì từ chối."
     }
    },
    "Tật Ách": {
     "sang": {
-     "manh": "Bạn có sức bền, làm nhiều vẫn vui, và biết lấy lại sức nhanh nếu chịu nghỉ.",
-     "de_vap": "Bạn dễ làm quá sức vì không nỡ từ chối; sách xưa gắn mảng này với vùng đầu, đôi mắt và nhịp tim, nên chăm sóc phòng ngừa.",
+     "manh": "Bạn làm nhiều vẫn vui, và giữ được tinh thần cho cả những người xung quanh.",
+     "de_vap": "Bạn dễ làm quá sức vì không nỡ từ chối, thức khuya và nhìn màn hình nhiều mà quên cho mình nghỉ.",
      "loi_khuyen": "Khám định kỳ mỗi năm, nghỉ mắt 5 phút sau mỗi giờ nhìn màn hình, và ngủ đủ bảy tiếng mỗi đêm."
     },
     "ham": {
@@ -474,7 +474,7 @@
    },
    "Điền Trạch": {
     "sang": {
-     "manh": "Nhà bạn thường sáng sủa, cửa mở đón khách, và bạn thường được nhờ phần nhà đất hay chỗ dựa của cha ông để lại, việc của bạn là giữ gìn và vun thêm.",
+     "manh": "Nhà bạn thường sáng sủa, cửa mở đón khách. Bạn cũng dễ được nhờ phần nhà đất hay chỗ dựa cha ông để lại; việc của bạn là giữ gìn và vun thêm.",
      "de_vap": "Nhà đông khách, bạn dễ tốn nhiều cho tiếp đãi và ít có góc yên tĩnh của riêng mình.",
      "loi_khuyen": "Giữ một góc nhỏ trong nhà chỉ cho bạn, mỗi tối ngồi đó mười phút không ai làm phiền."
     },
@@ -567,7 +567,7 @@
     "ham": {
      "manh": "Bạn quyết đoán khi có cơ hội và dám bỏ công làm ra tiền.",
      "de_vap": "Tiền dễ đến rồi đi, tháng dư thì chi mạnh tay, tháng sau lại hụt mà không rõ tiêu vào đâu.",
-     "loi_khuyen": "Ghi mọi khoản chi trong một tháng vào điện thoại, cuối tháng cắt bớt mục tiêu nhiều nhất."
+     "loi_khuyen": "Ghi mọi khoản chi trong một tháng vào điện thoại, cuối tháng cắt bớt khoản đã tiêu nhiều nhất."
     }
    },
    "Tật Ách": {
@@ -597,7 +597,7 @@
    "Nô Bộc": {
     "sang": {
      "manh": "Bạn làm việc với đồng nghiệp rõ ràng, công bằng, ai làm tốt thì được ghi nhận đúng.",
-     "de_vap": "Bạn dễ chỉ nhìn hiệu quả, ít để ý cảm xúc của người làm cùng, nên khó giữ người lâu.",
+     "de_vap": "Bạn dễ chỉ nhìn hiệu quả, ít để ý cảm xúc của người làm cùng, nên người ta nghe lời bạn mà ít gần bạn.",
      "loi_khuyen": "Mỗi tuần cảm ơn riêng một đồng nghiệp bằng lời cụ thể về việc họ đã làm."
     },
     "ham": {
@@ -626,7 +626,7 @@
     },
     "ham": {
      "manh": "Bạn làm lụng vất vả để có tài sản và biết giữ gìn đồ đạc cẩn thận.",
-     "de_vap": "Bạn dễ quyết mua bán nhà đất nhanh theo cảm tính, rồi kẹt tiền trả góp.",
+     "de_vap": "Bạn dễ quyết mua bán nhà đất nhanh, quá tay so với sức mình, rồi kẹt tiền trả góp.",
      "loi_khuyen": "Trước khi xuống tiền nhà đất, để qua ít nhất ba ngày và hỏi ý một người am hiểu."
     }
    },
@@ -744,7 +744,7 @@
     "sang": {
      "manh": "Bạn có nhiều bạn vui vẻ, đồng nghiệp dễ chịu, ai cũng muốn làm việc cạnh bạn.",
      "de_vap": "Có người giúp được việc nên bạn dễ giao hết rồi ít tự kiểm lại, đến lúc có sai sót mới biết.",
-     "loi_khuyen": "Khi cần làm việc lớn, chọn người theo việc họ đã làm được, đừng chọn chỉ vì ngồi cùng thấy vui."
+     "loi_khuyen": "Việc đã giao cho người khác, hẹn sẵn một mốc giữa chừng để cùng họ xem lại, đừng đợi tới hạn mới kiểm."
     },
     "ham": {
      "manh": "Bạn dễ tha thứ cho bạn bè, không để bụng.",
@@ -828,7 +828,7 @@
    },
    "Phu Thê": {
     "sang": {
-     "manh": "Bạn yêu hết lòng, chung thuỷ, và mong người ấy cũng giữ trọn như vậy.",
+     "manh": "Bạn yêu hết lòng, đã thương ai thì dồn cả tâm sức cho người ấy.",
      "de_vap": "Yêu mạnh nên bạn dễ ghen, dễ đòi hỏi, một tin nhắn lạ cũng làm bạn bất an cả ngày.",
      "loi_khuyen": "Nói với người ấy điều gì làm bạn bất an, rồi cùng thống nhất vài điều cả hai đều thấy thoải mái."
     },
@@ -869,7 +869,7 @@
      "loi_khuyen": "Mỗi tuần dành ba buổi vận động ra mồ hôi, như chạy, bơi, đạp xe, để xả áp lực."
     },
     "ham": {
-     "manh": "Bạn biết cơ thể mình cần gì khi chịu lắng nghe nó.",
+     "manh": "Bạn bền bỉ, đang mệt vẫn ráng làm cho xong phần việc đã nhận.",
      "de_vap": "Khi bực, bạn dễ trút vào ăn uống, thức khuya hay làm việc quá giờ để quên.",
      "loi_khuyen": "Khi đang bực, thay việc ăn vặt hay lướt điện thoại bằng mười phút đi bộ ra ngoài."
     }
@@ -890,12 +890,12 @@
     "sang": {
      "manh": "Bạn có sức hút với đồng nghiệp, biết tổ chức người làm việc theo nguyên tắc.",
      "de_vap": "Quan hệ quanh bạn dễ phức tạp, lẫn chuyện tình cảm với chuyện công việc.",
-     "loi_khuyen": "Giữ rõ ranh giới: chuyện tiền và việc với bạn bè luôn có tin nhắn hoặc giấy tờ ghi lại."
+     "loi_khuyen": "Giữ rõ ranh giới: việc chung bàn trong giờ làm và có tin nhắn ghi lại, chuyện tình cảm riêng để ngoài chỗ làm."
     },
     "ham": {
      "manh": "Bạn trung thành với người mình tin, sẵn sàng giúp bạn bè lúc khó.",
      "de_vap": "Người làm dưới tay bạn dễ đến rồi đi, phải qua nhiều năm bạn mới có vài người theo bền.",
-     "loi_khuyen": "Khi bạn bè kể xấu về ai, nghe thôi, không kể lại và không đứng ra phân xử."
+     "loi_khuyen": "Hứa gì với người làm cùng thì ghi lại và làm đúng; tuần này rà một lời hứa còn treo và làm cho xong."
     }
    },
    "Quan Lộc": {
@@ -1161,7 +1161,7 @@
      "loi_khuyen": "Giữ giờ đi ngủ cố định, cất điện thoại ra ngoài phòng ngủ sau mười giờ tối, và ăn đủ bữa kể cả hôm bận."
     },
     "ham": {
-     "manh": "Bạn nhận ra sớm khi mình bắt đầu căng, chỉ cần chịu dừng lại một chút là hồi lại khá nhanh.",
+     "manh": "Bạn nhận ra sớm khi mình bắt đầu căng, và biết dừng lại một chút trước khi quá sức.",
      "de_vap": "Bạn hay cố chịu đựng, lúc mệt vẫn cố làm cho xong, rồi nằm mãi không ngủ được vì đầu cứ nghĩ.",
      "loi_khuyen": "Khi thấy mình nghĩ lan man lúc nằm, đứng dậy viết hết ra giấy rồi mới quay lại giường; đi khám định kỳ mỗi năm."
     }
@@ -1175,7 +1175,7 @@
     "ham": {
      "manh": "Bạn quan sát kỹ trước khi bước vào chỗ mới, nên ít khi nói hớ hay làm phật lòng ai.",
      "de_vap": "Ra ngoài bạn dễ vướng lời qua tiếng lại, một câu nói vô tình cũng có thể bị hiểu sai rồi bàn tán.",
-     "loi_khuyen": "Mỗi lần tới nơi mới, chủ động bắt chuyện với một người trước, kể cả chỉ là hỏi chỗ ăn trưa gần đó."
+     "loi_khuyen": "Ở chỗ đông người, gặp chuyện bàn tán thì chỉ nghe, không thêm lời; việc quan trọng thì xác nhận lại bằng tin nhắn."
     }
    },
    "Nô Bộc": {
@@ -1185,7 +1185,7 @@
      "loi_khuyen": "Khi một người bạn gọi tâm sự lúc bạn đã mệt, nói thật: mai mình gọi lại nghe cậu kể kỹ hơn nhé."
     },
     "ham": {
-     "manh": "Bạn có trực giác khá tốt về người, gặp vài lần là đoán được ai thật lòng, ai không.",
+     "manh": "Bạn chịu lắng nghe và chu đáo với bạn bè, ai tìm tới cũng được bạn dành thời gian.",
      "de_vap": "Bạn dễ cả tin với người nói ngọt, rồi tổn thương khi họ chỉ tìm tới lúc cần nhờ.",
      "loi_khuyen": "Trước khi nhận một lời nhờ lớn, tự hỏi: lần trước mình cần, người này đã ở đó chưa?"
     }
@@ -1379,7 +1379,7 @@
      "loi_khuyen": "Ghi lịch về thăm hoặc gọi cha mẹ vào điện thoại như một cuộc hẹn công việc, và giữ đúng."
     },
     "ham": {
-     "manh": "Bạn ít câu nệ với cha mẹ, nói chuyện thoải mái, nên họ thấy gần bạn.",
+     "manh": "Bạn ít câu nệ với cha mẹ, nói chuyện thoải mái, kể cả khi sống xa nhà.",
      "de_vap": "Cha mẹ hay sếp có thể thấy bạn ham chơi, chưa chín chắn, dù thật ra bạn vẫn lo việc đàng hoàng.",
      "loi_khuyen": "Chủ động kể với cha mẹ hoặc sếp một kế hoạch cụ thể bạn đang làm, kèm thời hạn, để họ yên tâm."
     }
@@ -1395,7 +1395,7 @@
     "ham": {
      "manh": "Bạn nhìn ra chỗ chưa hợp lý mà người khác bỏ qua, và không dễ bị lời ngọt dắt đi.",
      "de_vap": "Lời nói thẳng của bạn dễ bị hiểu lầm là chê, và bạn cũng hay nghi người khác có ý không tốt với mình.",
-     "loi_khuyen": "Khi thấy nghi ai, kiểm chứng bằng một câu hỏi thẳng với chính người đó trước khi kể với người thứ ba."
+     "loi_khuyen": "Khi thấy nghi ai, kiểm chứng bằng một câu hỏi thẳng với chính người đó trước khi kể với người khác."
     }
    },
    "Huynh Đệ": {
@@ -1407,12 +1407,12 @@
     "ham": {
      "manh": "Bạn nhìn ra những chuyện anh em ngại nói, và có thể là người gỡ nút nếu chọn lời khéo.",
      "de_vap": "Một câu nói lỡ lời giữa anh em dễ bị nhắc lại nhiều năm, thành chuyện cũ khó gỡ.",
-     "loi_khuyen": "Có chuyện gì với anh chị em, nói trực tiếp với người đó, không kể qua người thứ ba."
+     "loi_khuyen": "Có chuyện gì với anh chị em, nói trực tiếp với người đó, không kể qua người khác."
     }
    },
    "Phu Thê": {
     "sang": {
-     "manh": "Trong tình cảm, bạn thích nói rõ ràng, và hai người có thể gỡ gần như mọi chuyện bằng cách ngồi nói với nhau.",
+     "manh": "Trong tình cảm, bạn thích nói rõ ràng, có chuyện gì cũng muốn ngồi xuống nói cho ra lẽ với người ấy.",
      "de_vap": "Lúc cãi nhau, bạn dễ thắng lý mà thua tình, nói đúng nhưng làm người ấy tổn thương.",
      "loi_khuyen": "Khi cãi nhau, thay câu 'anh/em sai rồi' bằng 'mình thấy buồn khi…', rồi dừng lại nghe người ấy trả lời."
     },
@@ -1437,7 +1437,7 @@
    "Tài Bạch": {
     "sang": {
      "manh": "Bạn kiếm tiền tốt bằng chuyên môn và lời nói, như tư vấn, giảng dạy, bán hàng, đàm phán.",
-     "de_vap": "Trong làm ăn bạn dễ tin lời hứa miệng, rồi tranh cãi khi hai bên nhớ khác nhau.",
+     "de_vap": "Trong làm ăn bạn dễ chốt việc bằng lời nói, rồi tranh cãi khi hai bên nhớ khác nhau.",
      "loi_khuyen": "Mọi thoả thuận tiền bạc, dù với người quen, chốt lại bằng một tin nhắn ghi rõ số tiền, hạn và việc của mỗi bên."
     },
     "ham": {
@@ -1448,7 +1448,7 @@
    },
    "Tật Ách": {
     "sang": {
-     "manh": "Bạn chịu tìm hiểu kỹ về sức khoẻ của mình, hỏi đúng câu khi đi khám và làm theo có lý do.",
+     "manh": "Bạn chịu tìm hiểu kỹ về sức khoẻ của mình, hỏi đúng câu khi đi khám và hiểu vì sao mình cần làm theo.",
      "de_vap": "Đầu óc bạn hay chạy không ngừng, nghĩ đi nghĩ lại một chuyện khiến bạn mệt hơn cả làm việc.",
      "loi_khuyen": "Mỗi ngày dành mười phút đi bộ không tai nghe, để đầu óc được nghỉ khỏi việc phân tích."
     },
@@ -1501,7 +1501,7 @@
      "loi_khuyen": "Khi bàn chuyện nhà với gia đình, ghi các ý kiến ra một tờ giấy chung và hẹn một buổi riêng để chốt."
     },
     "ham": {
-     "manh": "Bạn cẩn trọng với giấy tờ nhà đất, nhờ vậy tránh được nhiều rắc rối người khác hay gặp.",
+     "manh": "Bạn hay hỏi cho ra lẽ, nên khi đã ngồi xem giấy tờ nhà đất thì ít bỏ sót chỗ chưa rõ.",
      "de_vap": "Nhà cửa dễ có chuyện giấy tờ chưa rõ hay bất đồng với hàng xóm, chủ nhà vì những điều chỉ nói miệng.",
      "loi_khuyen": "Với chủ nhà hay hàng xóm, chuyện gì đã thoả thuận thì nhắn lại bằng tin nhắn ngay hôm đó."
     }
@@ -1656,7 +1656,7 @@
     "sang": {
      "manh": "Bạn thấy yên lòng khi sống đúng với lẽ phải, và ít khi phải day dứt vì việc mình làm.",
      "de_vap": "Đời bạn khá thong thả, nên đôi khi bạn ngại bắt tay vào một việc mới dù biết là nên làm.",
-     "loi_khuyen": "Mỗi tháng có một ngày không nhận lời giúp ai, chỉ làm việc mình thích."
+     "loi_khuyen": "Chọn một việc mới bạn đã định làm từ lâu, và trong tuần này làm bước đầu tiên trong mười lăm phút."
     },
     "ham": {
      "manh": "Bạn có lòng tốt, dễ thấy vui khi giúp được người khác.",
@@ -1833,7 +1833,7 @@
     "ham": {
      "manh": "Bạn có ý chí mạnh, ngã ở đâu cũng đứng dậy được và không dễ bỏ cuộc.",
      "de_vap": "Lúc nóng, bạn dễ nói hoặc làm điều mình tiếc, nhất là khi bị dồn vào thế bí.",
-     "loi_khuyen": "Khi thấy mình nóng lên, ra khỏi phòng uống một cốc nước, đếm tới mười rồi mới trả lời."
+     "loi_khuyen": "Khi thấy mình nóng lên, nói 'cho tôi mười phút', đi một vòng cho hạ nhiệt rồi mới quay lại trả lời."
     }
    },
    "Huynh Đệ": {
@@ -1845,7 +1845,7 @@
     "ham": {
      "manh": "Bạn độc lập, ít phải dựa vào anh chị em, và tự lo được phần mình.",
      "de_vap": "Bạn và anh chị em dễ va chạm vì ai cũng cứng, một lần cãi to có thể làm xa nhau lâu.",
-     "loi_khuyen": "Sau một trận cãi với anh chị em, chủ động nhắn một câu hỏi thăm trong vòng ba ngày, không cần nhắc lại chuyện cũ."
+     "loi_khuyen": "Sau một trận cãi với anh chị em, trong tuần đó rủ họ một bữa cơm hay một cốc cà phê, không nhắc lại chuyện cũ."
     }
    },
    "Phu Thê": {
@@ -1886,12 +1886,12 @@
    },
    "Tật Ách": {
     "sang": {
-     "manh": "Bạn có thể lực tốt, chịu được những đợt làm việc cường độ cao mà vẫn đứng vững.",
+     "manh": "Bạn chịu áp lực tốt, trụ được qua những đợt làm việc cường độ cao mà nhiều người bỏ giữa chừng.",
      "de_vap": "Bạn hay làm tới kiệt mới nghỉ, coi nhẹ những chỗ đau nhỏ hay cơn mệt kéo dài.",
      "loi_khuyen": "Khi chơi thể thao hay làm việc nặng, khởi động kỹ và dừng lại ngay khi cơ thể báo đau, không cố thêm."
     },
     "ham": {
-     "manh": "Bạn hồi sức khá nhanh khi chịu nghỉ đúng cách.",
+     "manh": "Bạn dứt khoát: đã quyết nghỉ là nghỉ hẳn, không vừa nghỉ vừa lo việc.",
      "de_vap": "Bạn dễ vội trong sinh hoạt, đi nhanh, làm nhanh, ăn vội, nên hay va quệt và mệt.",
      "loi_khuyen": "Tập chậm lại ở những lúc dễ vội nhất: lúc lái xe, lúc lên xuống cầu thang, lúc cầm dao trong bếp."
     }
@@ -1940,7 +1940,7 @@
     },
     "ham": {
      "manh": "Bạn không quá gắn với chỗ ở, nên sẵn lòng chuyển đi khi công việc cần.",
-     "de_vap": "Chỗ ở dễ thay đổi nhiều, sống tạm bợ lâu vì bạn thấy chưa cần ổn định.",
+     "de_vap": "Bạn dễ quyết chuyện chỗ ở nhanh và liều, chuyển đi hay ký thuê khi chưa tính kỹ, rồi ở tạm lâu hơn dự định.",
      "loi_khuyen": "Dù ở thuê, đầu tư cho một chỗ ngủ thật tốt và giữ nhà gọn, để mỗi tối về có chỗ nghỉ thật."
     }
    },
@@ -2009,7 +2009,7 @@
    "Tử Nữ": {
     "sang": {
      "manh": "Bạn cho con tự do thử những điều khác biệt, và con thường lớn lên sáng tạo, dám nghĩ.",
-     "de_vap": "Bạn dễ đổi cách dạy con liên tục, nay cứng mai mềm, khiến con khó biết điều gì là cố định.",
+     "de_vap": "Bạn dễ bỏ hẳn cách dạy con đang dùng để làm lại từ đầu mỗi khi thấy chưa ổn, khiến con khó biết điều gì là cố định.",
      "loi_khuyen": "Cùng người bạn đời thống nhất ba nguyên tắc dạy con, và giữ yên ít nhất sáu tháng."
     },
     "ham": {
@@ -2033,7 +2033,7 @@
    "Tật Ách": {
     "sang": {
      "manh": "Bạn có sức bật, sau những đợt làm việc dồn dập vẫn hồi lại được nếu chịu nghỉ.",
-     "de_vap": "Bạn dễ sống cường độ cao, thức khuya, làm dồn, rồi đuối sức một lần.",
+     "de_vap": "Bạn dễ sống cường độ cao, thức khuya, làm dồn, rồi có lúc đuối hẳn phải nghỉ dài.",
      "loi_khuyen": "Giữ giờ ngủ cố định kể cả hôm đang hăng việc, và mỗi tuần có một ngày không làm gì nặng."
     },
     "ham": {
@@ -2086,7 +2086,7 @@
     },
     "ham": {
      "manh": "Bạn dễ sống ở nhiều nơi khác nhau mà không thấy khó chịu.",
-     "de_vap": "Chỗ ở dễ chưa ổn, đồ đạc hay hỏng, bừa, hoặc bạn chưa tìm được nơi muốn ở lâu.",
+     "de_vap": "Chỗ ở của bạn dễ thiếu ổn định, nhà hay để bừa, việc sửa để dồn, hoặc bạn chưa tìm được nơi muốn ở lâu.",
      "loi_khuyen": "Giữ một quỹ nhỏ cho sửa chữa nhà mỗi tháng, và sửa đồ hỏng ngay trong tuần thay vì để dồn."
     }
    },
@@ -2139,8 +2139,8 @@
     "loi_khuyen": "Mỗi lần nhận tiền, chuyển ngay một phần nhỏ sang tài khoản để dành trước khi tiêu."
    },
    "Tật Ách": {
-    "y": "Cơ thể bạn hồi lại khá nhanh sau những đợt mệt, miễn là bạn chịu nghỉ.",
-    "loi_khuyen": "Ngủ bù đúng lúc thay vì cố thêm một ngày, nhất là sau những tuần dồn việc."
+    "y": "Sức của bạn nhìn chung giữ được đều; chỗ dễ vấp là ăn uống, nghỉ ngơi quá đà lúc đang thoải mái.",
+    "loi_khuyen": "Giữ bữa ăn chừng mực cả lúc vui, và ngủ bù đúng lúc sau những tuần dồn việc."
    },
    "Thiên Di": {
     "y": "Ra ngoài bạn gặp may hơn ở nhà: đi công tác, đổi chỗ ở hay gặp người lạ thường mở thêm việc.",
@@ -2209,11 +2209,11 @@
     "loi_khuyen": "Bàn với người nhà trước khi sửa nhà hay mua sắm món đồ lớn."
    },
    "Phúc Đức": {
-    "y": "Bạn có ý chí giữ nếp nhà, nhưng đầu óc ít khi chịu nghỉ.",
-    "loi_khuyen": "Mỗi ngày dành một khoảng không điện thoại, không việc, chỉ để đầu óc nghỉ."
+    "y": "Bạn có ý chí mạnh, tự quyết chuyện tinh thần của mình và ít khi để người khác lay.",
+    "loi_khuyen": "Khi đang bế tắc, hỏi ý một người thân trước khi tự quyết một mình."
    },
    "Phụ Mẫu": {
-    "y": "Cha mẹ hoặc sếp có tiếng nói mạnh, đôi khi bạn thấy mình bị quản nhiều.",
+    "y": "Cha mẹ hoặc sếp là người nghiêm, có uy, hay đặt yêu cầu cao với bạn.",
     "loi_khuyen": "Nói rõ việc nào bạn muốn tự quyết, bằng giọng nhẹ và lý do cụ thể."
    }
   },
@@ -2223,7 +2223,7 @@
     "loi_khuyen": "Giữ một thói quen học đều, như đọc nửa tiếng mỗi tối."
    },
    "Huynh Đệ": {
-    "y": "Anh chị em ăn ở hoà nhã, hay được người ngoài khen, và biết góp ý đúng lúc.",
+    "y": "Anh chị em hay bạn thân thường cho bạn lời khuyên đúng lúc, giúp về tinh thần nhiều hơn về tiền.",
     "loi_khuyen": "Khi anh em góp ý, nghe hết rồi mới trả lời."
    },
    "Phu Thê": {
@@ -2235,7 +2235,7 @@
     "loi_khuyen": "Đọc sách cùng con hoặc hỏi con hôm nay học được gì thú vị."
    },
    "Tài Bạch": {
-    "y": "Tiền đến nhờ uy tín và chuyên môn hơn là nhờ liều; khi kẹt thường có người sẵn lòng cho mượn.",
+    "y": "Tiền đến nhờ uy tín, chuyên môn, bằng cấp hơn là nhờ liều hay may rủi.",
     "loi_khuyen": "Ghi chép thu chi rõ ràng, vì uy tín về tiền bạc là vốn quý của bạn."
    },
    "Tật Ách": {
@@ -2333,7 +2333,7 @@
     "loi_khuyen": "Bàn với người ấy trước những kế hoạch lớn, vì họ hay có góc nhìn bạn thiếu."
    },
    "Tử Nữ": {
-    "y": "Con cái sáng dạ, dễ được người khác quý và nâng đỡ.",
+    "y": "Con cái thường sáng dạ, dễ được người khác quý và nâng đỡ.",
     "loi_khuyen": "Cho con thử vài môn khác nhau để con tự tìm thứ mình thích."
    },
    "Tài Bạch": {
@@ -2498,7 +2498,7 @@
   },
   "Liêm Trinh": {
    "bo_phan": "máu, tim mạch, da và hệ thần kinh",
-   "thoi_quen": "Căng thẳng dồn nén, giữ chuyện trong lòng, làm việc theo cảm hứng.",
+   "thoi_quen": "Căng thẳng dồn nén, giữ chuyện trong lòng, nóng lên thì khó hạ.",
    "loi_khuyen": "Tìm cách xả căng thẳng như chơi thể thao hay trò chuyện; xét nghiệm máu và khám tim mạch định kỳ."
   },
   "Thiên Phủ": {
@@ -2509,10 +2509,10 @@
   "Thái Âm": {
    "bo_phan": "thận, giấc ngủ, mắt và nội tiết",
    "thoi_quen": "Thức khuya, nghĩ ngợi về đêm, dễ để cảm xúc ảnh hưởng tới chuyện ăn ngủ.",
-   "loi_khuyen": "Tắt màn hình sớm trước giờ ngủ, giữ ấm cơ thể, khám mắt và nội tiết định kỳ."
+   "loi_khuyen": "Tắt màn hình sớm trước giờ ngủ, giữ ấm cơ thể; kiểm tra thận, khám mắt và nội tiết định kỳ."
   },
   "Tham Lang": {
-   "bo_phan": "gan, thận và sinh lý",
+   "bo_phan": "gan và thận",
    "thoi_quen": "Vui chơi, ăn nhậu, thức khuya theo cuộc vui.",
    "loi_khuyen": "Hạn chế rượu bia, ngủ trước nửa đêm, và kiểm tra gan thận định kỳ."
   },
@@ -2528,7 +2528,7 @@
   },
   "Thiên Lương": {
    "bo_phan": "dạ dày, vùng ngực và tiêu hoá",
-   "thoi_quen": "Hay lo cho người khác, ôm nỗi lo vào người, bỏ bữa khi bận việc giúp ai đó.",
+   "thoi_quen": "Lo cho người khác nhiều, ôm nỗi lo vào người, bỏ bữa khi bận việc giúp ai đó.",
    "loi_khuyen": "Ăn đúng giờ, kể bớt nỗi lo với người thân, khám tiêu hoá và vùng ngực định kỳ."
   },
   "Thất Sát": {
@@ -2579,9 +2579,9 @@
    "chu_de": "tự định hình con người mình",
    "nen_lam": "Tập trung vào việc bạn thật sự muốn làm và rèn những thói quen nền.",
    "de_vap": "Dễ ôm hết mọi việc vì muốn tự chứng tỏ mình.",
-   "thuan": "Mười năm hợp để chọn hướng đi riêng và thử sức ở việc bạn thật sự muốn.",
-   "can_bang": "Mười năm định hình nếp sống — chọn hai ba thói quen nền và giữ cho đều.",
-   "can_chu_dong": "Mười năm dễ tự gồng — đặt ít mục tiêu hơn và nhờ người góp ý trước quyết định lớn.",
+   "thuan": "Hợp để chọn hướng đi riêng và thử sức ở việc bạn thật sự muốn.",
+   "can_bang": "Lúc định hình nếp sống — chọn hai ba thói quen nền và giữ cho đều.",
+   "can_chu_dong": "Dễ tự gồng — đặt ít mục tiêu hơn và nhờ người góp ý trước quyết định lớn.",
    "tuoi_nho": "Tuổi nhỏ là lúc tính cách thành hình; người lớn nên để ý con thích gì thật sự."
   },
   "Huynh Đệ": {
@@ -2600,7 +2600,7 @@
    "thuan": "Hợp vun đắp chuyện hai người — cùng làm một kế hoạch lớn, hoặc gặp người hợp nếu còn một mình.",
    "can_bang": "Dành thời gian riêng cho hai người, chia việc nhà rõ ràng.",
    "can_chu_dong": "Hai người dễ lệch nhịp — hẹn một buổi mỗi tuần để nói chuyện, việc lớn bàn trước rồi mới làm.",
-   "tuoi_nho": "Tuổi đi học, đây là lúc học cách làm bạn và cư xử với người khác giới.",
+   "tuoi_nho": "Tuổi đi học, đây là lúc học cách làm bạn và cư xử với bạn cùng tuổi.",
    "chu_de_nho": "bạn bè thân và cách cư xử với bạn cùng tuổi"
   },
   "Tử Nữ": {
@@ -2620,7 +2620,8 @@
    "thuan": "Hợp mở thêm nguồn thu và tích luỹ cho lâu dài.",
    "can_bang": "Giữ thu chi đều, mỗi tháng để dành một tỉ lệ cố định.",
    "can_chu_dong": "Tiền dễ hụt — giữ quỹ dự phòng sáu tháng, không vay để đầu tư.",
-   "tuoi_nho": "Tuổi đi học, tập giữ tiền tiêu vặt và biết món nào đáng mua."
+   "tuoi_nho": "Tuổi đi học, tập giữ tiền tiêu vặt và biết món nào đáng mua.",
+   "chu_de_nho": "tiền tiêu vặt và cách dùng tiền"
   },
   "Tật Ách": {
    "chu_de": "sức khoẻ và nhịp sống",
@@ -2656,7 +2657,8 @@
    "thuan": "Hợp nhận vai trò lớn hơn hoặc dồn sức vào việc mình giỏi nhất cho ra kết quả.",
    "can_bang": "Làm chắc phần việc chính, mỗi năm học thêm một kỹ năng.",
    "can_chu_dong": "Công việc nhiều sức ép — giữ chỗ làm ổn định, mỗi năm học một kỹ năng dự phòng.",
-   "tuoi_nho": "Tuổi đi học, dồn sức cho việc học và thử nhiều môn để biết mình thích gì."
+   "tuoi_nho": "Tuổi đi học, dồn sức cho việc học và thử nhiều môn để biết mình thích gì.",
+   "chu_de_nho": "việc học và các hoạt động ở trường"
   },
   "Điền Trạch": {
    "chu_de": "nhà cửa, an cư và tài sản",
@@ -2709,7 +2711,7 @@
     "nhan": "giữ chặt tiền",
     "mang": "tiền bạc",
     "tre": {
-     "y": "Tiền vào ra thất thường; khoản chi bất ngờ hay đến đúng lúc bạn vừa tiêu nhiều.",
+     "y": "Tiền dễ vào ra thất thường; khoản chi bất ngờ hay đến đúng lúc bạn vừa tiêu nhiều.",
      "tranh": "vay tiêu dùng, mua trả góp món chưa cần, góp vốn theo lời rủ của bạn bè",
      "lam": "để riêng một khoản đủ sống ba tháng và ghi lại mọi khoản chi trên một triệu"
     },
@@ -2873,7 +2875,7 @@
    "loc": {
     "nhan": "năm thuận cho con",
     "Mệnh": {
-     "nhan": "năm con lớn nhanh, vui khoẻ",
+     "nhan": "năm con vui, nhiều sức",
      "mang": "sức và tâm trạng của con",
      "y": "Con khoẻ, vui và dễ được mọi người quý.",
      "lam": "cho con thử một môn thể thao hay năng khiếu con thích"
@@ -2953,7 +2955,7 @@
   "cu_co_dong_lam": "Bạn nhạy bén, giỏi tính toán, hợp nghiên cứu hay buôn bán linh hoạt; nói ít lại một chút để bớt hiểu lầm.",
   "tham_vu_dong_hanh": "Thành quả của bạn thường đến muộn, sau những năm trẻ bươn chải; giỏi làm ăn, cứ tích luỹ đều là có ngày gặt.",
   "nhat_nguyet_dong_lam": "Bạn lúc sôi nổi lúc trầm lặng, đa tài và nhạy cảm; biết lúc nào cần nghỉ thì giữ được sức lâu.",
-  "minh_chau_xuat_hai": "Bạn thông minh, dễ thích nghi, hay được người xung quanh soi đường; chọn chỗ làm tốt là bạn lớn nhanh.",
+  "minh_chau_xuat_hai": "Bạn thông minh, dễ thích nghi và dễ có tiếng tốt, nhất là qua đường học hành; chọn chỗ học, chỗ làm tốt là bạn lớn nhanh.",
   "tam_ky_gia_hoi": "Bạn có cơ hội cả về tiền, vị trí lẫn tiếng tốt; nắm đúng lúc và giữ khiêm tốn thì được ghi nhận lâu.",
   "song_loc": "Tiền đến với bạn từ cả công sức đều đặn lẫn cơ hội bất ngờ; bạn hợp để dành và tích luỹ lâu dài.",
   "loc_ma_giao_tri": "Bạn càng đi lại, buôn bán, đổi chỗ làm thì càng có thêm nguồn thu; ngồi yên một chỗ lại kém hơn.",
@@ -2965,7 +2967,7 @@
   "hoa_tham": "Cơ hội của bạn hay đến bất ngờ và nhanh; chuẩn bị sẵn để nắm, và giữ lại phần đã có khi thời thuận qua đi.",
   "linh_tham": "Cơ hội của bạn đến âm thầm qua quan hệ và tính toán kín đáo; kiên nhẫn và giữ chữ tín là điểm tựa.",
   "dao_hoa_pham_chu": "Bạn có sức hút, giỏi giao tiếp, nhiều tài lẻ; đời sống tình cảm, xã giao phong phú nên cần giữ chừng mực.",
-  "kinh_da_giap_menh": "Bạn hay thấy áp lực từ hai phía và phải tự lực nhiều; đổi lại bạn rèn được sự cứng cỏi ít ai có.",
+  "kinh_da_giap_menh": "Bạn hay thấy áp lực từ hai phía và phải tự lực nhiều; chủ động giữ một khoảng riêng cho mình và có sẵn kế hoạch dự phòng cho việc lớn.",
   "hoa_linh_giap_menh": "Quanh bạn nhiều việc gấp và đổi thay; giữ bình tĩnh, làm từng việc một là cách bạn đứng vững.",
   "khong_kiep_giap_menh": "Kế hoạch, tiền nong dễ hụt bất ngờ, nhưng bạn có ý tưởng lạ; giữ khoản dự phòng và thử ý tưởng từ quy mô nhỏ.",
   "ma_dau_doi_kiem": "Bạn can trường, dám xông vào chỗ khó, hợp nghề cạnh tranh hay đòi kỷ luật cao; nhớ giữ an toàn cho mình khi xông pha.",
@@ -2977,7 +2979,7 @@
   "liem_trinh_van_vu": "Bạn vừa tinh tế lễ độ vừa quyết đoán, làm được việc thật; hợp vai vừa lo giấy tờ vừa xử lý tại chỗ.",
   "dan_tri_que_tri": "Bạn tài hoa, có chí, dễ gặp thời để thành danh; giữ được sức bền thì đi xa hơn nhiều người.",
   "nhat_chieu_loi_mon": "Bạn năng động, hướng ngoại, thường khởi sắc sớm trong đời; giữ đà bằng việc học đều.",
-  "nhat_nguyet_tinh_minh": "Bạn cân bằng giữa lý trí và tình cảm, học hành thuận; người nhà, nhất là cha mẹ, thường là chỗ dựa.",
+  "nhat_nguyet_tinh_minh": "Bạn cân bằng giữa lý trí và tình cảm, học hành thuận và dễ có tiếng tốt; rèn sâu một nghề thì tiếng ấy bền.",
   "nguyet_sinh_thuong_hai": "Bạn có phúc về nhà cửa và chỗ ở: nhà yên thì người yên, gia sản tích luỹ dần mà bền.",
   "nhat_nguyet_chieu_bich": "Bạn có phúc về nhà cửa, đất đai và tài sản tích luỹ; giữ hoà khí trong nhà thì của càng bền.",
   "co_luong_gia_hoi": "Bạn mưu lược, giỏi phân tích, hay lo xa cho người khác; hợp tư vấn, lập kế hoạch, giảng dạy.",
@@ -2991,10 +2993,10 @@
   "minh_loc_am_loc": "Ngoài nguồn thu chính, bạn hay có thêm sự giúp đỡ âm thầm; ghi nhớ và đáp lại những người đã giúp.",
   "khoa_minh_loc_am": "Tiếng tốt của bạn đi trước, lợi ích đến sau; giữ uy tín là cách bạn kiếm được nhiều nhất.",
   "khoa_quyen_loc_giap": "Người quanh bạn, như anh em, cha mẹ, thường thuận và hay giúp; nhận giúp đỡ mà vẫn tự đứng vững.",
-  "song_loc_giap_menh": "Bạn dễ được hưởng lợi từ gia đình, người thân hay môi trường, ít khi túng thiếu; dùng điều đó để làm việc lớn hơn.",
+  "song_loc_giap_menh": "Bạn dễ được hưởng lợi từ gia đình, người thân hay môi trường, ít khi túng thiếu kéo dài; dùng điều đó để làm việc lớn hơn.",
   "tai_loc_giap_ma": "Bạn càng đi lại, buôn bán thì tiền càng dễ đến; nghề cần di chuyển nhiều hợp với bạn.",
   "quy_tinh_giap_menh": "Bạn hay được người có vị thế để ý và nâng đỡ; giữ lời và làm tốt phần mình để giữ được sự tin cậy ấy.",
-  "quyen_sat_hoa_loc": "Bạn cứng cỏi, từng qua nhiều phen gian khó và biến áp lực thành uy tín; nhớ mềm mỏng với người thân.",
+  "quyen_sat_hoa_loc": "Bạn cứng cỏi, càng qua việc khó càng có uy; nhớ mềm mỏng với người thân.",
   "cu_phung_tu_sat": "Bạn dễ vướng lời qua tiếng lại, hiểu lầm; nói chậm lại và viết rõ những thoả thuận quan trọng là cách giữ yên.",
   "menh_ly_phung_khong": "Bạn có ý tưởng khác người, hay theo đuổi điều trừu tượng; tiền đến rồi dễ đi, nên đặt nguyên tắc để dành thật chặt.",
   "dong_luong_dan_than": "Bạn hiền hoà, hay giúp người và hợp việc chăm sóc, phục vụ; đặt mục tiêu rõ thì sự tử tế của bạn ra kết quả.",
@@ -3158,7 +3160,7 @@
    "loi_khuyen_triet": "Khi một kế hoạch bị ngắt, ghi lại điều học được rồi bắt đầu lại sớm, đừng đợi đủ điều kiện mới làm."
   },
   "Huynh Đệ": {
-   "tuan": "Anh chị em ít khi giúp được bạn ngay lúc cần; tình thân rõ dần khi mọi người đã lớn và có gia đình riêng.",
+   "tuan": "Sự giúp đỡ từ anh chị em thường đến chậm; tình thân rõ dần khi mọi người đã lớn và có gia đình riêng.",
    "triet": "Thời nhỏ bạn và anh chị em hay xa nhau hoặc mỗi người một hướng; về sau mới gần lại.",
    "loi_khuyen": "Đừng đợi anh chị em chủ động; mỗi tháng gọi một cuộc chỉ để hỏi chuyện, không nhờ vả.",
    "loi_khuyen_triet": "Giữ liên lạc với anh chị em bằng một lịch gặp cố định mỗi năm, kể cả khi ở xa."
@@ -3170,7 +3172,7 @@
    "loi_khuyen_triet": "Khi một mối quan hệ dừng, cho mình vài tháng nhìn lại điều mình thật sự cần trước khi bắt đầu mối mới."
   },
   "Tử Nữ": {
-   "tuan": "Chuyện con cái thường đến muộn hơn dự tính, hoặc con chậm lộ khả năng nhưng về sau tiến đều.",
+   "tuan": "Chuyện con cái thường cần bạn kiên nhẫn hơn dự tính; con có thể chậm lộ khả năng nhưng về sau tiến đều.",
    "triet": "Những năm đầu nuôi con dễ xáo trộn như gửi con xa, đổi trường nhiều lần; con lớn thì yên dần.",
    "loi_khuyen": "So con với chính nó của năm ngoái, đừng so với con nhà khác; giữ một buổi mỗi tuần chỉ để chơi với con.",
    "loi_khuyen_triet": "Khi phải đổi trường hay đổi người trông con, cho con thời gian làm quen và giữ nguyên nếp ở nhà."
@@ -3182,7 +3184,7 @@
    "loi_khuyen_triet": "Đừng dồn hết thu nhập vào một nguồn; có ít nhất một khoản thu phụ hoặc khoản dự phòng riêng."
   },
   "Tật Ách": {
-   "tuan": "Cơ thể bạn hồi sức chậm: mệt một đợt thì lâu lại sức hơn người khác.",
+   "tuan": "Chuyện sức khoẻ của bạn hợp nhịp chậm mà đều: sau một đợt mệt, bạn cần cho mình đủ thời gian nghỉ rồi mới làm tiếp.",
    "triet": "Thời trẻ nhịp sinh hoạt của bạn hay đứt quãng vì học, làm, thức khuya thất thường; về sau giữ nếp thì sức bền lên.",
    "loi_khuyen": "Sau mỗi đợt làm căng, cho mình một hai ngày nghỉ thật, và giữ lịch khám định kỳ mỗi năm.",
    "loi_khuyen_triet": "Giữ giờ ngủ cố định kể cả mùa thi, mùa bận; khám sức khoẻ mỗi năm một lần."
@@ -3247,7 +3249,7 @@
    "loi_khuyen": "Dành thời gian giữ nếp nhà như giỗ chạp, kể chuyện cũ cho con cháu, và một thú vui riêng."
   },
   "Mệnh": {
-   "y": "Thân và Mệnh cùng chỗ: con người bạn ít đổi theo tuổi, điểm mạnh và điểm vấp đi theo bạn suốt đời.",
+   "y": "Con người bạn ít đổi theo tuổi: điểm mạnh và điểm vấp đi theo bạn suốt đời.",
    "loi_khuyen": "Biết rõ một điểm vấp của mình và đặt sẵn một cách nhắc mình khi nó lặp lại."
   }
  },
@@ -3260,12 +3262,12 @@
   "Văn Khúc": "việc cần học, viết, giấy tờ ở mảng này thường suôn",
   "Thiên Khôi": "người giúp thường là người lớn tuổi hoặc cấp trên",
   "Thiên Việt": "người giúp thường là người lớn tuổi hoặc cấp trên",
-  "Kình Dương": "việc bất ngờ thường là va chạm hoặc chuyện kéo dài",
-  "Đà La": "việc bất ngờ thường là va chạm hoặc chuyện kéo dài",
-  "Hỏa Tinh": "chuyện thường bắt đầu từ lúc nóng vội hoặc lo ngầm",
-  "Linh Tinh": "chuyện thường bắt đầu từ lúc nóng vội hoặc lo ngầm",
-  "Địa Không": "dễ có khoản hụt hoặc kế hoạch đổ giữa chừng",
-  "Địa Kiếp": "dễ có khoản hụt hoặc kế hoạch đổ giữa chừng"
+  "Kình Dương": "việc bất ngờ thường là va chạm lúc nóng vội",
+  "Đà La": "việc bất ngờ thường là chuyện dây dưa, kéo dài",
+  "Hỏa Tinh": "chuyện thường bắt đầu từ lúc nóng vội",
+  "Linh Tinh": "chuyện thường bắt đầu từ nỗi lo ngầm",
+  "Địa Không": "dễ có khoản hụt khi mạo hiểm",
+  "Địa Kiếp": "dễ có khoản mất bất ngờ hoặc kế hoạch đổ giữa chừng"
  },
  "sat_loi_khuyen": {
   "_ghi_chu": "Việc nên làm khi lục sát ở cung, theo đúng cặp sao: kinh_da (Kình Dương, Đà La — va chạm, dây dưa), hoa_linh (Hoả Tinh, Linh Tinh — nóng vội, lo ngầm), khong_kiep (Địa Không, Địa Kiếp — hao hụt, kế hoạch đổ). Thiếu ô → lời chung của nhóm sát ở cung.",
@@ -3300,7 +3302,7 @@
    "khong_kiep": "Khi đi xa, chia tiền và giấy tờ ra hai chỗ, mang theo bản chụp giấy tờ quan trọng."
   },
   "Nô Bộc": {
-   "kinh_da": "Với người hay va chạm trong nhóm, nói chuyện trực tiếp một lần, có người thứ ba thì tốt hơn.",
+   "kinh_da": "Với người hay va chạm trong nhóm, nói chuyện trực tiếp một lần, có thêm một người làm chứng thì tốt hơn.",
    "hoa_linh": "Khi bực ai trong nhóm, viết tin nhắn ra nhưng để sáng hôm sau mới gửi.",
    "khong_kiep": "Chỉ cho bạn bè vay số tiền mà mất đi cũng không ảnh hưởng nhà mình."
   },
@@ -3342,7 +3344,7 @@
     "viec": "Để riêng một khoản không đụng tới trước khi tiêu phần còn lại."
    },
    "can_bang": {
-    "luu_y": "Tiền vào ra đều nhưng chưa dư; giữ được bao nhiêu tuỳ thói quen chi tiêu.",
+    "luu_y": "Tiền vào ra đều nhưng ít khi dư nhiều; chỗ dễ vấp là chưa rõ tiền hao vào đâu.",
     "viec": "Ghi lại mọi khoản chi trong một tháng để thấy chỗ hao."
    },
    "can_chu_dong": {
@@ -3370,7 +3372,7 @@
     "viec": "Mỗi tuần một buổi nói chuyện không cầm điện thoại."
    },
    "can_bang": {
-    "luu_y": "Tình cảm có ngọt có va; hiểu nhịp của nhau thì êm hơn nhiều.",
+    "luu_y": "Tình cảm ở mức vừa: không vướng lớn, nhưng điều mình cần phải nói ra thì người kia mới biết.",
     "viec": "Khi căng, mỗi người nói một điều mình cần, không nhắc chuyện cũ."
    },
    "can_chu_dong": {
@@ -3380,11 +3382,11 @@
   },
   "con_cai": {
    "thuan": {
-    "luu_y": "Với con bạn gần gũi và có nếp; chỗ dễ vấp là kỳ vọng cao hơn sức con.",
+    "luu_y": "Chuyện con cái, hay người nhỏ tuổi bạn dìu dắt, khá thuận; chỗ dễ vấp là kỳ vọng cao hơn sức con.",
     "viec": "Mỗi ngày hỏi con một câu về điều con thích, không phải về điểm."
    },
    "can_bang": {
-    "luu_y": "Với con, bạn lo chu đáo nhưng dễ nghiêm hơn mình nghĩ.",
+    "luu_y": "Với con, hay người nhỏ tuổi bạn dìu dắt, bạn lo chu đáo nhưng dễ nghiêm hơn mình nghĩ.",
     "viec": "Khen con về một việc cụ thể mỗi tuần."
    },
    "can_chu_dong": {

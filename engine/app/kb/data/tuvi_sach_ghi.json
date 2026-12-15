@@ -919,10 +919,6 @@
      "ham_y": "Nên chú ý giấc ngủ, huyết áp; nhức đầu lặp lại nhiều thì đi khám.",
      "viec": "Đo huyết áp ba buổi sáng trong tuần và ghi lại; cao hoặc thất thường thì đi khám.",
      "nguon": "tu_vi_dau_so_toan_thu",
-     "doi_chieu": {
-      "o": "sang",
-      "khac": "Sách xưa nói sao này gắn với vùng đầu — tức là hay nhức đầu khi trời trở; lời ở trên nói sách gắn với mắt và nhịp tim — tức là một phần cơ thể khác."
-     },
      "sat": true
     },
     {
@@ -1322,11 +1318,7 @@
      "y": "Khi sao sáng thì người giúp việc không ít, gọi một tiếng nhiều người thưa; cùng Thiên Phủ thì người làm càng đông.",
      "nhom": "A",
      "chu_de": "ban_be",
-     "nguon": "tu_vi_dau_so_toan_thu",
-     "doi_chieu": {
-      "o": "sang",
-      "khac": "Sách xưa nói người giúp việc không ít, gọi một tiếng nhiều người thưa — tức là dễ có người theo; lời ở trên nói bạn khó giữ người lâu — tức là người làm cùng hay rời đi."
-     }
+     "nguon": "tu_vi_dau_so_toan_thu"
     },
     {
      "khi": "ham",
@@ -1944,10 +1936,6 @@
      "ham_y": "Nên chú ý chậm lại ở bước quyết định, và đã chọn thì học cách sửa thay vì bỏ.",
      "viec": "Cùng người ấy thống nhất một \"luật cãi nhau\": không nhắc chuyện cũ, không bỏ đi giữa chừng.",
      "nguon": "tu_vi_dau_so_toan_thu",
-     "doi_chieu": {
-      "o": "sang",
-      "khac": "Sách xưa nói đường vợ chồng dễ phải bắt đầu lại hơn một lần — tức là khó trọn một lần; lời ở trên nói bạn chung thuỷ, mong giữ trọn — tức là một lòng bền lâu."
-     },
      "sat": true
     },
     {
@@ -3250,10 +3238,6 @@
      "ham_y": "Nên chú ý giữ sợi dây với cha mẹ ruột dù ở xa hay đã có gia đình riêng.",
      "viec": "Tuần này gửi cho cha mẹ một tấm ảnh hoặc lời nhắn kể mình đang làm gì.",
      "nguon": "tu_vi_dau_so_toan_thu",
-     "doi_chieu": {
-      "o": "ham",
-      "khac": "Sách xưa nói sớm rời nhà cha mẹ, có khi sống với cha mẹ nuôi hay bên nhà vợ — tức là ít ở gần cha mẹ; lời ở trên nói bạn nói chuyện thoải mái nên cha mẹ thấy gần — tức là gần gũi, thân thiết."
-     },
      "sat": true
     },
     {
@@ -3343,10 +3327,6 @@
      "ham_y": "Nên chú ý cách nói khi bất đồng: nói việc, không nói người.",
      "viec": "Tuần này khi sắp cãi nhau, xin dừng mười phút rồi mới nói tiếp.",
      "nguon": "tu_vi_dau_so_toan_thu",
-     "doi_chieu": {
-      "o": "sang",
-      "khac": "Sách xưa nói đường vợ chồng dễ thiếu hoà khí, cần vun nhiều — tức là hai người hay lệch nhau; lời ở trên nói hai người gỡ được gần như mọi chuyện bằng cách ngồi nói — tức là khá dễ hoà."
-     },
      "sat": true
     },
     {

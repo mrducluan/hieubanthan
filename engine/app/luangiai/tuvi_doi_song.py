@@ -702,9 +702,9 @@ def _chuong_suc_khoe(cc: dict, hoc: tuple, ls: dict | None = None, nam_am_xem: i
         hai = _hai_phan(bp_ta or bp_menh)
         cau = []
         if hai and bp_ta:
-            cau.append(L("tvds.sk.bo_phan_ta", f"Theo sách xưa, phần cơ thể bạn nên chăm sóc phòng ngừa là {hai}.", hai=hai))
+            cau.append(L("tvds.sk.bo_phan_ta", f"Theo cách người xưa xếp các sao, phần cơ thể bạn nên chăm sóc phòng ngừa là {hai}.", hai=hai))
         elif hai:
-            cau.append(L("tvds.sk.bo_phan_menh", f"Với tính cách của bạn, sách xưa nhắc chăm sóc phòng ngừa {hai}.", hai=hai))
+            cau.append(L("tvds.sk.bo_phan_menh", f"Với tính cách của bạn, cách người xưa xếp các sao nhắc chăm sóc phòng ngừa {hai}.", hai=hai))
         he0 = skn.kb.he_sao(s0["ten"], benh=True) if hai else None      # SK-2: tên bệnh hay gặp của hệ cơ quan
         if he0 and he0.get("benh") and skn.kb.mau("kham_benh_cau") and ngon_ngu.la_viet():   # EN-ALL: bản Anh chưa có lời SK-2
             cau.append(skn.kb.mau("kham_benh_cau").format(kham=he0["kham"], benh=he0["benh"]))
@@ -902,10 +902,11 @@ def _sinh_kw(sinh: dict) -> dict:
 
 
 def _kd_tuoi(cung: str, nho: bool) -> dict:
-    """Lời giai đoạn của cung; người chưa đủ 16 tuổi (TUOI-16) mà năm / giai đoạn rơi vào Phu Thê, Tử Nữ thì chủ đề +
-    việc nên làm lấy ô trẻ (`chu_de_nho`, `tuoi_nho`) — không nói vợ chồng, con cái với đứa trẻ."""
+    """Lời giai đoạn của cung; người chưa đủ 16 tuổi (TUOI-16) thì chủ đề + việc nên làm lấy ô trẻ (`chu_de_nho`,
+    `tuoi_nho`) ở MỌI cung có ô ấy — không nói vợ chồng, con cái, tăng thu nhập, vị trí trong nghề với đứa trẻ
+    (DUYET-2: trước chỉ Phu Thê, Tử Nữ)."""
     kd = kb.dai_han(cung) or {}
-    if nho and cung in _CUNG_NGUOI_LON:
+    if nho:
         kd = {**kd, "chu_de": kd.get("chu_de_nho") or kd.get("chu_de"), "nen_lam": kd.get("tuoi_nho") or kd.get("nen_lam")}
     return kd
 
@@ -1290,7 +1291,7 @@ def _hop_bay(n: dict, da_lk: set[str] | None = None) -> dict:
 
 # TUOI-16: cung nói về người bạn đời và con của chính người được xem — trẻ chưa đủ 16 tuổi không nhận lời về hai mảng này.
 _CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
-_MA_NGUOI_LON = frozenset({"phu_the", "tu_nu"})     # đoạn mã kiểm chứng của hai cung ấy
+_MA_NGUOI_LON = frozenset({"phu_the", "tu_nu", "dao_hoa_pham_chu"})     # đoạn mã kiểm chứng của hai cung ấy
 
 
 def _chuong_duong_bay(ls: dict, hoc: tuple, nho: bool = False) -> dict:

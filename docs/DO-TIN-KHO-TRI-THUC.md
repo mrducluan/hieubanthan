@@ -271,30 +271,30 @@
 Sổ duyệt tách khỏi mức ở trên: mức nói lời truy được về đâu, sổ duyệt nói lời AI viết đã có người đọc chưa. Không
 mức nào là "đã thẩm định" của chuyên gia.
 
-| Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát, chủ dự án duyệt theo mẫu | Chưa duyệt | Không xét |
-|---|---|---|---|---|---|
-| Bát tự |  |  |  | 14 |  |
-| Tử vi | 2 | 1 |  | 19 |  |
-| Kinh Dịch |  |  |  | 6 | 3 |
-| Phong thuỷ |  | 1 |  | 10 |  |
-| Nhân tướng | 1 |  |  | 10 |  |
-| Tarot | 1 |  |  | 2 |  |
-| Kỳ Môn |  |  |  | 2 |  |
-| Chiêm tinh | 12 |  |  |  |  |
-| Thần số | 2 |  |  | 24 |  |
-| Lịch · tuổi · tập quán | 2 |  |  | 7 |  |
-| Liên mảng · kỹ thuật | 8 |  |  | 11 | 7 |
-| **Tổng** | 28 | 2 | 0 | 105 | 10 |
+| Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
+|---|---|---|---|---|---|---|
+| Bát tự |  |  |  |  | 14 |  |
+| Tử vi | 2 | 1 |  |  | 19 |  |
+| Kinh Dịch |  |  |  |  | 6 | 3 |
+| Phong thuỷ |  | 1 |  |  | 10 |  |
+| Nhân tướng | 1 |  |  |  | 10 |  |
+| Tarot | 1 |  |  |  | 2 |  |
+| Kỳ Môn |  |  |  |  | 2 |  |
+| Chiêm tinh | 12 |  |  |  |  |  |
+| Thần số | 2 |  |  |  | 24 |  |
+| Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
+| Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
+| **Tổng** | 28 | 2 | 0 | 0 | 105 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
 | Bát tự | `battu_ban_do_kb.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_dieu_hau.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_doi_song_kb.json` | Chưa duyệt |  |  |
-| Bát tự | `battu_kb.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Bát tự | `battu_luan_hoi_kb.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_ngay_gio.json` | Chưa duyệt |  |  |
-| Bát tự | `battu_sach_ghi.json` | Chưa duyệt |  |  |
+| Bát tự | `battu_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
 | Bát tự | `battu_thien_ly_menh_cao.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_trich_thien_tuy_bo_chu.json` | Chưa duyệt |  |  |
 | Bát tự | `bo_sung_nhat_chu.json` | Chưa duyệt |  |  |
@@ -307,16 +307,16 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `bo_sung_sao.json` | Chưa duyệt |  |  |
 | Tử vi | `su_kien_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_ban_do_kb.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_cach_cuc.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_cach_cuc.json` · **gốc** | Chưa duyệt |  |  |
 | Tử vi | `tuvi_co_thu.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_cung_sao_menh_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_doi_song_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_hai_nguoi_kb.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Tử vi | `tuvi_luan_hoi_kb.json` | Chủ dự án duyệt một phần | 2026-11-17 | LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt |
 | Tử vi | `tuvi_phi_hoa_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chưa duyệt |  |  |
-| Tử vi | `tuvi_sach_ghi.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
 | Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tro_luc_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | TL-2 |
@@ -327,8 +327,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `bo_sung_que.json` | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_dich_lam.json` | Không xét |  | nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt |
 | Kinh Dịch | `kinhdich_doi_song.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_hao.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_hao.json` · **gốc** | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_tra_loi.json` | Chưa duyệt |  |  |
@@ -340,26 +340,26 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Phong thuỷ | `phongthuy_doi_song.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `phongthuy_huyen_khong.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_kb.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_sach_ghi.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
 | Phong thuỷ | `phongthuy_tam_yeu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chưa duyệt |  |  |
 | Nhân tướng | `chi_tay_kb.json` | Chưa duyệt |  |  |
 | Nhân tướng | `chi_tay_tay_kb.json` | Chưa duyệt |  |  |
 | Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chưa duyệt |  |  |
 | Nhân tướng | `nhan_tuong_do_hinh.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_kb.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chưa duyệt |  |  |
 | Nhân tướng | `nhan_tuong_lieu_trang.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chưa duyệt |  |  |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
 | Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chưa duyệt |  |  |
 | Nhân tướng | `tuong_do_anh_kb.json` | Chưa duyệt |  |  |
 | Nhân tướng | `tuong_menh_doi_chieu_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Tarot | `tarot_an_phu_nguoc_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Tarot | `tarot_greer_nguoc.json` | Chưa duyệt |  |  |
-| Tarot | `tarot_kb.json` | Chưa duyệt |  |  |
+| Tarot | `tarot_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kỳ Môn | `ky_mon_bi_kip_cuu_don.json` | Chưa duyệt |  |  |
-| Kỳ Môn | `ky_mon_kb.json` | Chưa duyệt |  |  |
+| Kỳ Môn | `ky_mon_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Chiêm tinh | `chiem_tinh_cap_goc_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
 | Chiêm tinh | `chiem_tinh_cung_hoang_dao_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Chiêm tinh | `chiem_tinh_du_bao_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
@@ -383,7 +383,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | `thanso_bieu_do.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_cap_so.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_chaldean.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_chan_dung.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_chan_dung.json` · **gốc** | Chưa duyệt |  |  |
 | Thần số | `thanso_chi_so_phu.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_chi_so_ten.json` | Chủ dự án đọc duyệt | 2026-12-05 | TS-TEN |
 | Thần số | `thanso_da_phai_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
@@ -393,23 +393,23 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | `thanso_giai_thich.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_hom_nay.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_linh_vuc.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_meanings.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_meanings.json` · **gốc** | Chưa duyệt |  |  |
 | Thần số | `thanso_noi_dau.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_phillips_kb.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_quan_he.json` | Chưa duyệt |  |  |
 | Thần số | `thanso_xu_ly.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `gia_dinh_kb.json` | Chưa duyệt |  |  |
-| Lịch · tuổi · tập quán | `hoang_lich_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `hoang_lich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `ke_hoach_thang_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `nam_tong_quan_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `sao_han_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Lịch · tuổi · tập quán | `truong_phai.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
-| Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` | Chưa duyệt |  |  |
-| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `co_van_tam_tai_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
 | Liên mảng · kỹ thuật | `doanh_chu_cam_nang_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
@@ -425,14 +425,42 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `ten_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `tham_dinh.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `thuat_ngu_en.json` | Không xét |  |  |
-| Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `tu_dien.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `tuan_hai_nguoi_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `ung_dung_co_dien_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
 | Liên mảng · kỹ thuật | `y_dinh_chung.json` | Chưa duyệt |  |  |
+
+### Thứ tự soát: kho gốc trước (DUYET-2)
+
+Tệp **gốc** là nơi các tệp khác của mảng lấy nghĩa. Gốc lệch thì tệp dẫn xuất lệch theo, nên mỗi mảng soát gốc
+trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của nó ghi rõ "gốc chưa soát".
+
+| Nhóm | Tệp gốc | Duyệt |
+|---|---|---|
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chưa duyệt |
+| Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |
+| Tử vi | `tuvi_kb.json` | Chưa duyệt |
+| Tử vi | `tuvi_cach_cuc.json` | Chưa duyệt |
+| Tử vi | `tuvi_sach_ghi.json` | Chưa duyệt |
+| Bát tự | `battu_kb.json` | Chưa duyệt |
+| Bát tự | `battu_sach_ghi.json` | Chưa duyệt |
+| Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |
+| Kinh Dịch | `kinhdich_hao.json` | Chưa duyệt |
+| Phong thuỷ | `phongthuy_kb.json` | Chưa duyệt |
+| Phong thuỷ | `phongthuy_sach_ghi.json` | Chưa duyệt |
+| Nhân tướng | `nhan_tuong_kb.json` | Chưa duyệt |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chưa duyệt |
+| Tarot | `tarot_kb.json` | Chưa duyệt |
+| Thần số | `thanso_meanings.json` | Chưa duyệt |
+| Thần số | `thanso_chan_dung.json` | Chưa duyệt |
+| Kỳ Môn | `ky_mon_kb.json` | Chưa duyệt |
+| Lịch · tuổi · tập quán | `hoang_lich_kb.json` | Chưa duyệt |
+| Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` | Chưa duyệt |
 
 ## Cách nâng mức một phần
 
