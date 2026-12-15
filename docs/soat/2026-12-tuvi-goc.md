@@ -2,7 +2,7 @@
 
 Ba tệp gốc của mảng Tử vi: `tuvi_kb.json` (nghĩa sao, cung, tứ hoá, giải thích), `tuvi_cach_cuc.json` (76 cách cục),
 `tuvi_sach_ghi.json` (520 câu Toàn Thư quyển 3 kèm lời Việt). Đợt 1 trong thứ tự `docs/DUYET-KHO-TRI-THUC.md`.
-Chưa ghi duyệt: chủ dự án đọc bảng "Các câu đã đổi" ở cuối rồi mới ghi sổ (`engine/app/kb/do_tin.py`).
+Đã ghi duyệt 2026-12-15: chủ dự án đọc bảng "Các câu đã đổi" ở cuối và duyệt; sổ `may_soat_noi_dung` ở `engine/app/kb/do_tin.py`.
 
 ## Cách soát
 
