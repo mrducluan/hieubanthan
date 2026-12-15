@@ -823,7 +823,1345 @@
     ]
    },
    "dong_cu": {"chuong": "同居章第一百十四", "ten_chuong": "Đồng cư", "han": "與六親同居用六親與外人同居看應爻世爲己應爲人世應相合相生日月動爻生合世應者彼此俱祥", "am": "Dữ lục thân đồng cư dụng lục thân, dữ ngoại nhân đồng cư khán Ứng hào. Thế vi kỷ, Ứng vi nhân; Thế Ứng tương hợp tương sinh, nhật nguyệt động hào sinh hợp Thế Ứng giả, bỉ thử câu tường.", "y": "Chuyện trong nhà, sống chung: ở với người thân thì xem hào của người thân ấy, ở với người ngoài thì xem hào người kia (Ứng). Hào của bạn (Thế) và hào người kia hợp nhau, nuôi nhau thì hai bên đều yên.", "viec": ["gia_dinh"]},
-   "van_thu": {"chuong": "聖上書叩閹獻策入條陳劾奏章第六十二", "ten_chuong": "Dâng thư, trình bày", "han": "旺父持世宜日月歲五以維持父母爲文書章奏持世合世奏必見準", "am": "Vượng Phụ trì Thế nghi nhật nguyệt tuế ngũ dĩ duy trì; Phụ Mẫu vi văn thư chương tấu, trì Thế hợp Thế tấu tất kiến chuẩn.", "y": "Giấy tờ, hồ sơ, đề xuất: sách lấy hào giấy tờ (Phụ Mẫu) làm chính. Hào này mạnh, nằm ở hào của bạn hoặc hợp với hào của bạn thì việc trình bày dễ được nhận.", "viec": ["giay_to"]}
+   "van_thu": {"chuong": "聖上書叩閹獻策入條陳劾奏章第六十二", "ten_chuong": "Dâng thư, trình bày", "han": "旺父持世宜日月歲五以維持父母爲文書章奏持世合世奏必見準", "am": "Vượng Phụ trì Thế nghi nhật nguyệt tuế ngũ dĩ duy trì; Phụ Mẫu vi văn thư chương tấu, trì Thế hợp Thế tấu tất kiến chuẩn.", "y": "Giấy tờ, hồ sơ, đề xuất: sách lấy hào giấy tờ (Phụ Mẫu) làm chính. Hào này mạnh, nằm ở hào của bạn hoặc hợp với hào của bạn thì việc trình bày dễ được nhận.", "viec": ["giay_to"]},
+   "that_thoat": {"sach": "Hoàng Kim Sách", "nguon": "hks", "chuong": "27失脫〔附盜賊捕盜捉賊〕", "ten_chuong": "Mất mát", "han": "要識其中之得失須詳卦上之妻財", "am": "Yếu thức kỳ trung chi đắc thất, tu tường quái thượng chi Thê Tài.", "y": "Hỏi chuyện mất đồ, sách xem hào Thê Tài (món đồ): hào này còn mạnh, còn hiện trong quẻ thì đồ chưa đi xa; hào trống hay biến mất thì khó tìm lại.", "viec": ["mat_do"]}
+  }
+ },
+ "sach_cau_truc": {
+  "_ghi": "ĐO-7 / việc 6 (2026-12-15): câu sách gắn theo CẤU TRÚC quẻ — một câu chỉ hiện khi quẻ của chính người hỏi đúng điều kiện (`dieu_kien`, mọi điều kiện phải cùng đúng). Ứng viên do `scripts/ung_vien_sach_kinhdich.py` lọc từ đúng chương; câu và lời Việt do biên tập chọn và viết (chủ dự án đọc duyệt lời Việt cả 52 câu ngày 2026-12-15). Mã hào: tai = Thê Tài, huynh = Huynh Đệ, quan = Quan Quỷ, phu = Phụ Mẫu, tu = Tử Tôn, the = Thế, ung = Ứng. `hao_chinh` phải là hào chính / phụ của việc hoặc hào nguyên, kỵ, cừu của chúng (test) — câu sách xem đúng hào mà lời đọc của engine xem. `quan_he`: khop = hai sách cùng nói, lech = hai sách nói khác (hiện cả hai, không chọn thay). Nguồn: hks = Hoàng Kim Sách (Lưu Cơ, Minh), tsbd = Tăng San Bốc Dịch (Dã Hạc lão nhân, Thanh; lời Giác Tử là lời người hiệu đính trong chính sách). Câu `han` là chuỗi con kho nguồn, nằm đúng chương (test).",
+  "sach": {
+   "hks": "Hoàng Kim Sách",
+   "tsbd": "Tăng San Bốc Dịch"
+  },
+  "muc": {
+   "tai_vuong_phuc_hung": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "tu"
+    ],
+    "dieu_kien": [
+     "vuong:tai",
+     "vuong:tu"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "財旺福興無問公私皆稱意",
+      "am": "Tài vượng Phúc hưng, vô vấn công tư giai xứng ý."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "財旺福興公私稱意",
+      "am": "Tài vượng Phúc hưng, công tư xứng ý."
+     }
+    ],
+    "y": "Trong quẻ của bạn, hào tiền (Thê Tài) và hào nguồn sinh ra tiền (Tử Tôn) cùng đang mạnh. Hai sách cùng ghi: tiền mạnh, nguồn tiền dồi dào thì việc chung hay việc riêng đều dễ được như ý."
+   },
+   "tai_den_the": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "the"
+    ],
+    "dieu_kien": [
+     "den_the:tai"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "財來就我終須易",
+      "am": "Tài lai tựu ngã, chung tu dị."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "凡遇財爻生世合世克世持世皆謂之財來就我",
+      "am": "Phàm ngộ Tài hào sinh Thế, hợp Thế, khắc Thế, trì Thế, giai vị chi tài lai tựu ngã."
+     }
+    ],
+    "y": "Hào tiền trong quẻ đang hướng về hào của bạn (sinh, hợp, khắc, hoặc nằm ngay ở hào Thế). Hai sách cùng ghi: tiền tự tìm đến mình thì rốt cuộc dễ được. Tăng San Bốc Dịch chép lại bốn cách tiền tìm đến ấy từ lời chú cũ, rồi dặn đừng câu nệ từng cách."
+   },
+   "tai_phuc_hoa_tai": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tu",
+     "tai"
+    ],
+    "dieu_kien": [
+     "hoa:tu>tai"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "福變財生滾滾利源不竭",
+      "am": "Phúc biến Tài sinh, cổn cổn lợi nguyên bất kiệt."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "福變財生利源滚滚",
+      "am": "Phúc biến Tài sinh, lợi nguyên cổn cổn."
+     }
+    ],
+    "y": "Hào Tử Tôn (nguồn sinh ra tiền) đang động và biến ra hào tiền. Hai sách cùng ghi: nguồn tiền sinh ra tiền thì lợi chảy về không dứt — như có khách, có sản phẩm làm ra tiền đều đặn."
+   },
+   "tai_huynh_hoa_quy": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "huynh",
+    "hao": [
+     "huynh",
+     "quan"
+    ],
+    "dieu_kien": [
+     "dong:huynh",
+     "dong:quan"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "兄連鬼剋紛紛口舌難逃",
+      "am": "Huynh liên Quỷ khắc, phân phân khẩu thiệt nan đào."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "兄傷鬼克口舌紛紛",
+      "am": "Huynh thương Quỷ khắc, khẩu thiệt phân phân."
+     }
+    ],
+    "y": "Trong quẻ, hào Huynh Đệ (người chia phần) và hào Quan Quỷ cùng đang động. Hai sách cùng ghi: tiền dễ bị chia hao, lại thêm lời qua tiếng lại. Nên chú ý: bàn chuyện tiền với người khác thì nói rõ, ghi lại, tránh tranh cãi lúc nóng."
+   },
+   "tai_huynh_nhieu": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "huynh",
+    "hao": [
+     "huynh",
+     "tai"
+    ],
+    "dieu_kien": [
+     "nhieu_dong:huynh"
+    ],
+    "nghieng": "trung",
+    "quan_he": "lech",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "兄如太過反不剋財",
+      "am": "Huynh như thái quá, phản bất khắc Tài."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "兄爻多者待兄爻入墓之日及克損爻之日必劫其財",
+      "am": "Huynh hào đa giả, đãi Huynh hào nhập mộ chi nhật cập khắc tổn hào chi nhật, tất kiếp kỳ tài."
+     }
+    ],
+    "y": "Trong quẻ có từ hai hào Huynh Đệ cùng động. Hai sách nói khác nhau: Hoàng Kim Sách cho rằng Huynh Đệ nhiều quá lại không hại được tiền; Tăng San Bốc Dịch (lời Giác Tử) bác lại, cho rằng đến ngày các hào ấy vào mộ hoặc bị khắc thì vẫn hao tiền. Hệ thống không chọn thay."
+   },
+   "tai_khong_phuc_yeu": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "tu"
+    ],
+    "dieu_kien": [
+     "khong:tai",
+     "yeu:tu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "財空福絕不拘營運總違心",
+      "am": "Tài không Phúc tuyệt, bất câu doanh vận tổng vi tâm."
+     }
+    ],
+    "y": "Hào tiền trong quẻ đang trống (tuần không hoặc nguyệt phá) mà hào nguồn tiền lại yếu. Sách ghi: tiền rỗng, nguồn tiền cạn thì làm cách nào cũng khó như ý. Nên chú ý: chưa vội bỏ thêm vốn, ưu tiên thu khoản đang treo trước."
+   },
+   "tai_the_huynh": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the",
+     "huynh"
+    ],
+    "dieu_kien": [
+     "the_la:huynh"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "求財章第六十八",
+      "han": "世遇兄臨必難求望",
+      "am": "Thế ngộ Huynh lâm, tất nan cầu vọng."
+     }
+    ],
+    "y": "Hào của bạn (Thế) đang mang Huynh Đệ — hào chia sẻ, làm hao tiền. Tăng San Bốc Dịch ghi: hào của mình mang Huynh Đệ thì việc cầu tiền khó toại (sách dặn thêm: có lúc không đáng ngại, như khi ngày tháng mang hào tiền). Nên chú ý: rà kỹ các khoản phải chia, phải chi trước khi tính lời."
+   },
+   "tai_phu_hoa_tai": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "phu",
+     "tai"
+    ],
+    "dieu_kien": [
+     "hoa:phu>tai"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "父化財必辛勤而有得",
+      "am": "Phụ hoá Tài, tất tân cần nhi hữu đắc."
+     }
+    ],
+    "y": "Hào Phụ Mẫu (giấy tờ, công sức) đang động và biến ra hào tiền. Sách ghi: phải chịu khó, vất vả thì mới có được. Việc có lời nhưng tiền đến từ công sức bỏ ra, không đến nhanh."
+   },
+   "tai_hoa_quy": {
+    "viec": [
+     "kinh_doanh",
+     "ban_nha",
+     "tien_no"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "quan"
+    ],
+    "dieu_kien": [
+     "hoa:tai>quan"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "財化鬼防耗折而驚憂",
+      "am": "Tài hoá Quỷ, phòng hao chiết nhi kinh ưu."
+     }
+    ],
+    "y": "Hào tiền đang động nhưng biến ra Quan Quỷ. Sách ghi: phòng hao hụt, lo âu. Nên chú ý: giữ hợp đồng, chứng từ rõ ràng, chưa dồn tiền vào một khoản lớn."
+   },
+   "ht_ung_sinh_the": {
+    "viec": [
+     "hop_tac"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "ung",
+     "the"
+    ],
+    "dieu_kien": [
+     "ung_sinh_the"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "開行開店及各色鋪面章第七十一",
+      "han": "應生世他益於我",
+      "am": "Ứng sinh Thế, tha ích ư ngã."
+     }
+    ],
+    "y": "Hào người kia (Ứng) đang sinh cho hào của bạn (Thế). Sách ghi: người ấy mang lợi về cho mình. Lần hợp tác này nghiêng về phía bạn được giúp."
+   },
+   "ht_ung_khac_the": {
+    "viec": [
+     "hop_tac"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "ung",
+     "the"
+    ],
+    "dieu_kien": [
+     "ung_khac_the"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "開行開店及各色鋪面章第七十一",
+      "han": "應爻克世我被他瞞",
+      "am": "Ứng hào khắc Thế, ngã bị tha man."
+     }
+    ],
+    "y": "Hào người kia (Ứng) đang khắc hào của bạn. Sách ghi: dễ bị bên kia giấu điều gì đó. Nên chú ý: ghi rõ phần góp, phần chia bằng văn bản, đối chiếu sổ sách định kỳ."
+   },
+   "ht_the_khac_ung": {
+    "viec": [
+     "hop_tac"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "the_khac_ung"
+    ],
+    "nghieng": "trung",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "開行開店及各色鋪面章第七十一",
+      "han": "世克應爻他從我願",
+      "am": "Thế khắc Ứng hào, tha tòng ngã nguyện."
+     }
+    ],
+    "y": "Hào của bạn đang khắc hào người kia. Sách ghi: bên kia làm theo ý mình. Bạn nắm phần quyết, nên dùng phần ấy rõ ràng và công bằng."
+   },
+   "ht_the_ung_khong": {
+    "viec": [
+     "hop_tac"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "the_ung_hop",
+     "the_ung_khong"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "世應二爻空合虛約難憑",
+      "am": "Thế Ứng nhị hào không hợp, hư ước nan bằng."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "開行開店及各色鋪面章第七十一",
+      "han": "世應空合彼此有虛詐之心也",
+      "am": "Thế Ứng không hợp, bỉ thử hữu hư trá chi tâm dã."
+     }
+    ],
+    "y": "Hào của bạn và hào người kia hợp nhau, nhưng một bên đang trống. Hai sách cùng ghi: hợp mà trống là hợp suông — lời hẹn khó dựa vào, mỗi bên còn giữ ý riêng. Nên chú ý: chưa ký cam kết lớn, chờ hai bên nói rõ điều kiện."
+   },
+   "ht_huynh_dong": {
+    "viec": [
+     "hop_tac"
+    ],
+    "hao_chinh": "huynh",
+    "hao": [
+     "huynh",
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "dong:huynh"
+    ],
+    "nghieng": "trung",
+    "quan_he": "lech",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "19求財",
+      "han": "合夥不嫌兄弟",
+      "am": "Hợp hoả bất hiềm Huynh Đệ."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "開行開店及各色鋪面章第七十一",
+      "han": "世應臨兄不吉兄爻發動不吉",
+      "am": "Thế Ứng lâm Huynh bất cát, Huynh hào phát động bất cát."
+     }
+    ],
+    "y": "Hào Huynh Đệ (người chia phần) đang động. Hai sách nói khác nhau: Hoàng Kim Sách cho rằng làm ăn chung thì không ngại Huynh Đệ; Tăng San Bốc Dịch lại ghi Huynh Đệ động, hoặc nằm ở hào của hai bên, là không tốt. Hệ thống không chọn thay; nên chia phần rõ trước khi góp vốn."
+   },
+   "cd_tu_dong": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "tu",
+    "hao": [
+     "tu",
+     "quan"
+    ],
+    "dieu_kien": [
+     "dong:tu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "18仕宦",
+      "han": "子若交重當慮剝官削職",
+      "am": "Tử nhược giao trùng, đương lự bác quan tước chức."
+     }
+    ],
+    "y": "Hào Tử Tôn — hào khắc hào chức vị — đang động. Sách ghi: phải lo chuyện bị giáng, mất chức. Nên chú ý: làm đúng quy trình, giữ giấy tờ đầy đủ, tránh va chạm với cấp trên trong thời gian này."
+   },
+   "cd_huynh_dong": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "huynh",
+    "hao": [
+     "huynh"
+    ],
+    "dieu_kien": [
+     "dong:huynh"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "18仕宦",
+      "han": "兄如發動須防減俸除糧",
+      "am": "Huynh như phát động, tu phòng giảm bổng trừ lương."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "在任吉凶章第五十七",
+      "han": "子搖兄動減俸休官",
+      "am": "Tử dao Huynh động, giảm bổng hưu quan."
+     }
+    ],
+    "y": "Hào Huynh Đệ đang động. Hai sách cùng ghi: phòng bị bớt lương, bớt khoản thu từ công việc. Nên chú ý: rà các khoản thưởng, phụ cấp, chưa vội cam kết chi lớn dựa vào thu nhập sắp tới."
+   },
+   "cd_phu_khong": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "phu",
+    "hao": [
+     "phu"
+    ],
+    "dieu_kien": [
+     "khong:phu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "18仕宦",
+      "han": "父母空亡休望差除宣敕",
+      "am": "Phụ Mẫu không vong, hưu vọng sai trừ tuyên sắc."
+     }
+    ],
+    "y": "Hào Phụ Mẫu — hào quyết định, giấy bổ nhiệm — đang trống. Sách ghi: đừng trông quyết định sớm tới. Nên chú ý: hỏi rõ mốc thời gian, chuẩn bị đủ hồ sơ trong lúc chờ."
+   },
+   "cd_quan_vang": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "quan",
+    "hao": [
+     "quan"
+    ],
+    "dieu_kien": [
+     "vang:quan"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "18仕宦",
+      "han": "官爻隱伏莫思爵位升遷",
+      "am": "Quan hào ẩn phục, mạc tư tước vị thăng thiên."
+     }
+    ],
+    "y": "Trong quẻ không thấy hào Quan Quỷ (hào chức vị). Sách ghi: chưa phải lúc tính chuyện lên chức. Nên dồn sức làm tốt việc đang có để kết quả lộ ra trước."
+   },
+   "cd_quan_tien": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "quan",
+    "hao": [
+     "quan",
+     "the"
+    ],
+    "dieu_kien": [
+     "vuong:the",
+     "hoa_tien:quan"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "在任吉凶章第五十七",
+      "han": "世爻旺相官化進神",
+      "am": "Thế hào vượng tướng, Quan hoá tiến thần."
+     }
+    ],
+    "y": "Hào của bạn đang mạnh và hào chức vị (Quan Quỷ) động, biến tiến lên (tiến thần). Sách xếp đây vào dấu hiệu được thêm chức, lên bậc."
+   },
+   "cd_the_dong_khong": {
+    "viec": [
+     "chuyen_viec",
+     "thang_tien"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the"
+    ],
+    "dieu_kien": [
+     "dong:the",
+     "khong:the"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "18仕宦",
+      "han": "世動逢空官居不久",
+      "am": "Thế động phùng không, quan cư bất cửu."
+     }
+    ],
+    "y": "Hào của bạn đang động mà lại trống. Sách ghi: ngồi ở vị trí này không lâu. Nên chú ý: nếu đang tính chuyển chỗ, chuẩn bị đường lui trước khi nghỉ."
+   },
+   "tc_phu_vuong": {
+    "viec": [
+     "thi_cu"
+    ],
+    "hao_chinh": "phu",
+    "hao": [
+     "phu"
+    ],
+    "dieu_kien": [
+     "vuong:phu"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "17求名",
+      "han": "父爻旺相文成擲地金聲",
+      "am": "Phụ hào vượng tướng, văn thành trịch địa kim thanh."
+     }
+    ],
+    "y": "Hào Phụ Mẫu — hào bài thi — đang mạnh. Sách ghi: bài làm ra chắc tay, có giá trị. Giữ nhịp ôn như hiện tại."
+   },
+   "tc_tai_dong": {
+    "viec": [
+     "thi_cu"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai"
+    ],
+    "dieu_kien": [
+     "dong:tai"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "17求名",
+      "han": "財若交重休望青錢之中選",
+      "am": "Tài nhược giao trùng, hưu vọng thanh tiền chi trúng tuyển."
+     }
+    ],
+    "y": "Hào Thê Tài — hào khắc hào bài thi — đang động. Sách ghi: khó trúng tuyển. Nên chú ý: bớt việc làm thêm, bớt lo chuyện tiền lúc này để dồn sức ôn bài."
+   },
+   "tc_tu_dong": {
+    "viec": [
+     "thi_cu"
+    ],
+    "hao_chinh": "tu",
+    "hao": [
+     "tu"
+    ],
+    "dieu_kien": [
+     "dong:tu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "17求名",
+      "han": "福如發動難期金榜之題名",
+      "am": "Phúc như phát động, nan kỳ kim bảng chi đề danh."
+     }
+    ],
+    "y": "Hào Tử Tôn — hào khắc hào danh vị — đang động. Sách ghi: khó mong có tên trên bảng. Nên chú ý: bớt vui chơi kéo dài, chia nhỏ lịch ôn để giữ sức tập trung."
+   },
+   "tc_luc_hop": {
+    "viec": [
+     "thi_cu"
+    ],
+    "hao_chinh": null,
+    "hao": [],
+    "dieu_kien": [
+     "luc_hop"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "17求名",
+      "han": "爻逢六合這回必占薦頭",
+      "am": "Hào phùng lục hợp, giá hồi tất chiếm tiến đầu."
+     }
+    ],
+    "y": "Quẻ của bạn là quẻ lục hợp. Sách ghi: lần này dễ được xếp ở hàng đầu."
+   },
+   "tc_luc_xung": {
+    "viec": [
+     "thi_cu"
+    ],
+    "hao_chinh": null,
+    "hao": [],
+    "dieu_kien": [
+     "luc_xung"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "17求名",
+      "han": "卦值六沖此去難題雁塔",
+      "am": "Quái trị lục xung, thử khứ nan đề nhạn tháp."
+     }
+    ],
+    "y": "Quẻ của bạn là quẻ lục xung. Sách ghi: lần này khó đỗ. Nên chú ý: rà lại phần còn yếu, chuẩn bị phương án cho kỳ sau."
+   },
+   "hn_ung_sinh_the": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "ung",
+     "the"
+    ],
+    "dieu_kien": [
+     "ung_sinh_the"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "應生世悅服成親",
+      "am": "Ứng sinh Thế, duyệt phục thành thân."
+     }
+    ],
+    "y": "Hào người kia (Ứng) đang sinh cho hào của bạn. Sách ghi: bên kia vui lòng, việc gắn bó dễ thành. Người ấy đang nghiêng về phía bạn."
+   },
+   "hn_the_ung_hop": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "the_ung_hop"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "世合應應合世終成種玉之緣",
+      "am": "Thế hợp Ứng, Ứng hợp Thế, chung thành chủng ngọc chi duyên."
+     }
+    ],
+    "y": "Hào của bạn và hào người kia hợp nhau. Sách ghi: rốt cuộc nên duyên."
+   },
+   "hn_the_khac_ung": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "the_khac_ung"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "世剋應用強劫娶",
+      "am": "Thế khắc Ứng, dụng cường kiếp thú."
+     }
+    ],
+    "y": "Hào của bạn đang khắc hào người kia. Sách ghi: thành được là do mình ép. Nên chú ý: hỏi rõ ý người ấy, đừng thúc ép."
+   },
+   "hn_the_ung_khong": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "khong:the",
+     "khong:ung"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "世應俱空難遂百年之連理",
+      "am": "Thế Ứng câu không, nan toại bách niên chi liên lý."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "婚姻章第八十二",
+      "han": "世應俱空皆無準實",
+      "am": "Thế Ứng câu không, giai vô chuẩn thực."
+     }
+    ],
+    "y": "Cả hào của bạn lẫn hào người kia đều đang trống. Hai sách cùng ghi: hai bên chưa có gì rõ ràng, khó tính chuyện lâu dài lúc này. Nên chú ý: đừng dựa vào lời hứa, để thời gian cho hai bên rõ lòng."
+   },
+   "hn_luc_hop": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": null,
+    "hao": [],
+    "dieu_kien": [
+     "luc_hop"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "六合則易而且吉",
+      "am": "Lục hợp tắc dị nhi thả cát."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "婚姻章第八十二",
+      "han": "爻逢六合占婚最宜",
+      "am": "Hào phùng lục hợp, chiêm hôn tối nghi."
+     }
+    ],
+    "y": "Quẻ của bạn là quẻ lục hợp. Hai sách cùng ghi: hỏi chuyện tình cảm, cưới hỏi mà gặp quẻ này là thuận và dễ thành nhất; Tăng San Bốc Dịch dặn thêm vẫn cần hào Thê Tài, Quan Quỷ đủ mạnh mới trọn tốt."
+   },
+   "hn_luc_xung": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": null,
+    "hao": [],
+    "dieu_kien": [
+     "luc_xung"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "7婚姻",
+      "han": "六沖則難而又凶",
+      "am": "Lục xung tắc nan nhi hựu hung."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "婚姻章第八十二",
+      "han": "忌六沖卦",
+      "am": "Kỵ lục xung quái."
+     }
+    ],
+    "y": "Quẻ của bạn là quẻ lục xung. Hai sách cùng ghi: chuyện tình cảm gặp quẻ này khó thành, dễ va nhau. Nên chú ý: chậm lại, nói rõ điều mỗi bên cần trước khi tính tiếp."
+   },
+   "hn_the_tien": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the"
+    ],
+    "dieu_kien": [
+     "hoa_tien:the"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "婚姻章第八十二",
+      "han": "世動化進神事在必成",
+      "am": "Thế động hoá tiến thần, sự tại tất thành."
+     }
+    ],
+    "y": "Hào của bạn đang động và biến tiến lên (tiến thần). Sách ghi: việc ắt thành."
+   },
+   "hn_the_thoai": {
+    "viec": [
+     "tinh_cam",
+     "hon_nhan",
+     "hon_nhan_tt"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the"
+    ],
+    "dieu_kien": [
+     "hoa_thoai:the"
+    ],
+    "nghieng": "luu_y",
+    "chu_ngam": true,
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "婚姻章第八十二",
+      "han": "若化退神終須難就",
+      "am": "Nhược hoá thoái thần, chung tu nan tựu."
+     }
+    ],
+    "y": "Hào của bạn đang động nhưng biến lùi (thoái thần). Sách ghi: rốt cuộc khó thành. Nên chú ý: tự hỏi lòng mình trước, đừng hứa khi chính mình còn ngại."
+   },
+   "dx_the_khac_ung": {
+    "viec": [
+     "di_xa"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "the_khac_ung"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "28出行",
+      "han": "世傷應位不拘遠近總宜行",
+      "am": "Thế thương Ứng vị, bất câu viễn cận tổng nghi hành."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "出行章第九十一",
+      "han": "世傷應位不拘遠近相宜",
+      "am": "Thế thương Ứng vị, bất câu viễn cận tương nghi."
+     }
+    ],
+    "y": "Hào của bạn đang khắc hào nơi đến (Ứng). Hai sách cùng ghi: gần hay xa đều nên đi — mình chủ động được ở nơi tới."
+   },
+   "dx_ung_khac_the": {
+    "viec": [
+     "di_xa"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "ung",
+     "the"
+    ],
+    "dieu_kien": [
+     "ung_khac_the"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "28出行",
+      "han": "應剋世爻無問公私皆不利",
+      "am": "Ứng khắc Thế hào, vô vấn công tư giai bất lợi."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "出行章第九十一",
+      "han": "應克世爻公私皆主不利",
+      "am": "Ứng khắc Thế hào, công tư giai chủ bất lợi."
+     }
+    ],
+    "y": "Hào nơi đến (Ứng) đang khắc hào của bạn. Hai sách cùng ghi: đi việc chung hay việc riêng đều chưa thuận. Nên chú ý: dời được thì dời; phải đi thì chuẩn bị kỹ giấy tờ, chỗ ở và cách liên lạc."
+   },
+   "dx_the_suy": {
+    "viec": [
+     "di_xa"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the"
+    ],
+    "dieu_kien": [
+     "suy:the"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "28出行",
+      "han": "世如衰弱那堪水宿風餐",
+      "am": "Thế như suy nhược, na kham thuỷ túc phong xan."
+     }
+    ],
+    "y": "Hào của bạn đang yếu. Sách ghi: khó chịu nổi cảnh dầm mưa dãi gió đường xa. Nên chú ý: chọn lịch trình nhẹ, nghỉ đủ giấc trong chuyến đi."
+   },
+   "dx_tu_dong": {
+    "viec": [
+     "di_xa"
+    ],
+    "hao_chinh": "tu",
+    "hao": [
+     "tu"
+    ],
+    "dieu_kien": [
+     "dong:tu"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "出行章第九十一",
+      "han": "福神發動患殃消",
+      "am": "Phúc thần phát động, hoạn ương tiêu."
+     }
+    ],
+    "y": "Hào Tử Tôn — hào che chở — đang động. Sách ghi: chuyện không may tự tan đi. Đường đi được che chắn tốt."
+   },
+   "dx_the_huynh_dong": {
+    "viec": [
+     "di_xa"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the",
+     "huynh"
+    ],
+    "dieu_kien": [
+     "the_la:huynh",
+     "dong:the"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "28出行",
+      "han": "兄興世上多費盤纏",
+      "am": "Huynh hưng Thế thượng, đa phí bàn triền."
+     }
+    ],
+    "y": "Hào của bạn mang Huynh Đệ và đang động. Sách ghi: tốn nhiều tiền đi đường. Nên chú ý: lập ngân sách chuyến đi, để riêng một khoản dự phòng."
+   },
+   "tt_quan_phu_vuong": {
+    "viec": [
+     "tranh_chap"
+    ],
+    "hao_chinh": "quan",
+    "hao": [
+     "quan",
+     "phu"
+    ],
+    "dieu_kien": [
+     "vuong:quan",
+     "vuong:phu",
+     "khong_khac_the:quan",
+     "khong_khac_the:phu"
+    ],
+    "nghieng": "thuan",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "24詞訟",
+      "han": "官父兩強詞狀表章皆准理",
+      "am": "Quan Phụ lưỡng cường, từ trạng biểu chương giai chuẩn lý."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "興詞舉訟章第九十七",
+      "han": "官父同興公庭有理",
+      "am": "Quan Phụ đồng hưng, công đình hữu lý."
+     }
+    ],
+    "y": "Hào Quan Quỷ (nơi xét) và hào Phụ Mẫu (đơn từ, hồ sơ) cùng mạnh. Hai sách cùng ghi: đơn từ được nhận, việc được xét có lý. Vẫn nên hỏi luật sư để biết rõ quyền của mình."
+   },
+   "tt_tai_dong": {
+    "viec": [
+     "tranh_chap"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai"
+    ],
+    "dieu_kien": [
+     "dong:tai"
+    ],
+    "nghieng": "luu_y",
+    "quan_he": "khop",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "24詞訟",
+      "han": "妻財一動申呈訴告總徒勞",
+      "am": "Thê Tài nhất động, thân trình tố cáo tổng đồ lao."
+     },
+     {
+      "sach": "tsbd",
+      "chuong": "興詞舉訟章第九十七",
+      "han": "財與子孫發動克破文書官鬼亦不成之",
+      "am": "Tài dữ Tử Tôn phát động, khắc phá văn thư quan quỷ, diệc bất thành chi."
+     }
+    ],
+    "y": "Hào Thê Tài — hào khắc hào đơn từ — đang động. Hai sách cùng ghi: gửi đơn, trình bày lúc này dễ uổng công (Tăng San Bốc Dịch nói rõ trường hợp Thê Tài cùng Tử Tôn động). Nên chú ý: hỏi luật sư và thử hoà giải trước khi nộp đơn."
+   },
+   "tt_the_vuong_ung_suy": {
+    "viec": [
+     "tranh_chap"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the",
+     "ung"
+    ],
+    "dieu_kien": [
+     "vuong:the",
+     "suy:ung"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "24詞訟",
+      "han": "應乃對頭要休囚死絕世為自己宜帝旺長生",
+      "am": "Ứng nãi đối đầu yếu hưu tù tử tuyệt; Thế vi tự kỷ nghi đế vượng trường sinh."
+     }
+    ],
+    "y": "Hào của bạn đang mạnh mà hào bên kia (Ứng) đang yếu. Sách ghi: bên mình nên mạnh, bên kia nên yếu — thế này nghiêng về phía bạn."
+   },
+   "tt_the_khong": {
+    "viec": [
+     "tranh_chap"
+    ],
+    "hao_chinh": "the",
+    "hao": [
+     "the"
+    ],
+    "dieu_kien": [
+     "khong:the"
+    ],
+    "nghieng": "trung",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "24詞訟",
+      "han": "世空則我欲息爭",
+      "am": "Thế không tắc ngã dục tức tranh."
+     }
+    ],
+    "y": "Hào của bạn đang trống. Sách ghi: chính mình đang muốn thôi tranh chấp. Nếu đúng vậy, hoà giải là đường nhẹ nhất."
+   },
+   "tt_ung_dong": {
+    "viec": [
+     "tranh_chap"
+    ],
+    "hao_chinh": "ung",
+    "hao": [
+     "ung"
+    ],
+    "dieu_kien": [
+     "dong:ung"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "24詞訟",
+      "han": "應動則他多機變",
+      "am": "Ứng động tắc tha đa cơ biến."
+     }
+    ],
+    "y": "Hào bên kia đang động. Sách ghi: bên kia nhiều mưu, hay đổi cách. Nên chú ý: giữ đủ chứng cứ, ghi lại mọi trao đổi."
+   },
+   "nc_phu_the": {
+    "viec": [
+     "mua_nha"
+    ],
+    "hao_chinh": "phu",
+    "hao": [
+     "phu",
+     "the"
+    ],
+    "dieu_kien": [
+     "the_la:phu",
+     "vuong:phu"
+    ],
+    "nghieng": "thuan",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "蓋造買宅賃宅第一百零六",
+      "han": "父旺持世此處淸安宜久住",
+      "am": "Phụ vượng trì Thế, thử xứ thanh an nghi cửu trú."
+     }
+    ],
+    "y": "Hào của bạn mang Phụ Mẫu (căn nhà) và hào này đang mạnh. Sách ghi: chỗ này yên ổn, ở lâu được."
+   },
+   "nc_tai_dong": {
+    "viec": [
+     "mua_nha"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "phu"
+    ],
+    "dieu_kien": [
+     "dong:tai"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "蓋造買宅賃宅第一百零六",
+      "han": "財爻發動他方仁里另宜求",
+      "am": "Tài hào phát động, tha phương nhân lý lánh nghi cầu."
+     }
+    ],
+    "y": "Hào Thê Tài — hào khắc hào căn nhà — đang động. Sách ghi: nên tìm nơi khác. Nên chú ý: xem thêm vài căn để so trước khi đặt cọc."
+   },
+   "nc_phu_thoai": {
+    "viec": [
+     "mua_nha"
+    ],
+    "hao_chinh": "phu",
+    "hao": [
+     "phu"
+    ],
+    "dieu_kien": [
+     "hoa_thoai:phu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "tsbd",
+      "chuong": "蓋造買宅賃宅第一百零六",
+      "han": "父動化退神成後凋零破敗",
+      "am": "Phụ động hoá thoái thần, thành hậu điêu linh phá bại."
+     }
+    ],
+    "y": "Hào căn nhà đang động và biến lùi (thoái thần). Sách ghi: mua được rồi về sau dễ xuống cấp, hao mòn. Nên chú ý: kiểm tra kỹ kết cấu và giấy tờ trước khi xuống tiền."
+   },
+   "nc_phu_khong": {
+    "viec": [
+     "mua_nha"
+    ],
+    "hao_chinh": "phu",
+    "hao": [
+     "phu"
+    ],
+    "dieu_kien": [
+     "khong:phu"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "20家宅",
+      "han": "父母空亡相賃之宅",
+      "am": "Phụ Mẫu không vong, tương nhẫm chi trạch."
+     }
+    ],
+    "y": "Hào căn nhà đang trống. Hoàng Kim Sách tả căn nhà có hào này trống là nhà đi thuê — chỗ ở chưa thật sự thuộc về mình; đem sang việc mua nhà là suy rộng từ câu ấy. Nên chú ý: rà kỹ giấy tờ sở hữu, chưa vội đặt cọc khi sổ chưa rõ."
+   },
+   "md_tai_khong": {
+    "viec": [
+     "mat_do"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai"
+    ],
+    "dieu_kien": [
+     "khong_tk:tai"
+    ],
+    "nghieng": "luu_y",
+    "chu_ngam": true,
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "27失脫〔附盜賊捕盜捉賊〕",
+      "han": "自空化空皆當置而不問",
+      "am": "Tự không hoá không, giai đương trí nhi bất vấn."
+     }
+    ],
+    "y": "Hào món đồ đang trống. Sách ghi: nên thôi không tìm nữa. Nên chú ý: nếu là giấy tờ, thẻ ngân hàng thì báo mất và khoá ngay, rồi để việc tìm sang một bên."
+   },
+   "md_tai_vuong": {
+    "viec": [
+     "mat_do"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai"
+    ],
+    "dieu_kien": [
+     "vuong:tai"
+    ],
+    "nghieng": "thuan",
+    "chu_ngam": true,
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "27失脫〔附盜賊捕盜捉賊〕",
+      "han": "日旺月旺總未散而可尋",
+      "am": "Nhật vượng nguyệt vượng, tổng vị tán nhi khả tầm."
+     }
+    ],
+    "y": "Hào món đồ đang mạnh theo ngày tháng. Sách ghi: đồ chưa thất lạc hẳn, còn tìm được. Nên tìm lại kỹ những chỗ quen để đồ."
+   },
+   "md_tai_the_tinh": {
+    "viec": [
+     "mat_do"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai",
+     "the"
+    ],
+    "dieu_kien": [
+     "the_la:tai",
+     "tinh:tai"
+    ],
+    "nghieng": "thuan",
+    "chu_ngam": true,
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "27失脫〔附盜賊捕盜捉賊〕",
+      "han": "靜臨世上物尚在而何妨",
+      "am": "Tĩnh lâm Thế thượng, vật thượng tại nhi hà phương."
+     }
+    ],
+    "y": "Hào món đồ nằm ngay ở hào của bạn và không động. Sách ghi: đồ vẫn còn quanh mình, chẳng sao cả."
+   },
+   "md_tai_mo": {
+    "viec": [
+     "mat_do"
+    ],
+    "hao_chinh": "tai",
+    "hao": [
+     "tai"
+    ],
+    "dieu_kien": [
+     "dong:tai",
+     "mo:tai"
+    ],
+    "nghieng": "trung",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "27失脫〔附盜賊捕盜捉賊〕",
+      "han": "動入墓中財深藏而不見",
+      "am": "Động nhập mộ trung, tài thâm tàng nhi bất kiến."
+     }
+    ],
+    "y": "Hào món đồ đang động và rơi vào mộ. Sách ghi: đồ bị cất kín nên chưa thấy. Nên lục lại những chỗ đóng kín: tủ, hộp, túi ít dùng."
+   },
+   "md_huynh_dong": {
+    "viec": [
+     "mat_do"
+    ],
+    "hao_chinh": "huynh",
+    "hao": [
+     "huynh"
+    ],
+    "dieu_kien": [
+     "dong:huynh"
+    ],
+    "nghieng": "luu_y",
+    "nguon": [
+     {
+      "sach": "hks",
+      "chuong": "27失脫〔附盜賊捕盜捉賊〕",
+      "han": "兄動劫財若卜起贓無處覓",
+      "am": "Huynh động kiếp tài, nhược bốc khởi tang vô xứ mịch."
+     }
+    ],
+    "y": "Hào Huynh Đệ — hào lấy mất tiền của — đang động. Sách ghi: khó tìm lại. Nên chú ý: đồ có giá trị thì báo cơ quan chức năng, khoá các tài khoản liên quan."
+   }
   }
  }
 }

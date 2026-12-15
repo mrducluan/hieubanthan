@@ -142,6 +142,8 @@ SO: dict[str, dict] = {
         "tinh_chat_que": _nv("tang_san_boc_dich.json", "tests/test_kt_tt5_tinh_chat_que.py::test_trich_la_nguyen_van_va_kb_du_loi"),
         "sach_xua_viec": _nv("tang_san_boc_dich.json", "tests/test_ws5_sach_xua_kinhdich.py::test_cau_la_nguyen_van_trong_dung_chuong",
                              "WS-5: câu Tăng San Bốc Dịch theo chương ứng với việc; lời Việt là tóm ý"),
+        "sach_cau_truc": _nv("hoang_kim_sach.json", "tests/test_do7_sach_kinhdich_cau_truc.py::test_cau_la_nguyen_van_trong_dung_chuong",
+                             "ĐO-7: câu Hoàng Kim Sách + Tăng San Bốc Dịch gắn theo cấu trúc quẻ (hai kho nguồn); lời Việt là nháp chờ duyệt"),
         "mau": {"muc": "bien_tap"}, "kieu_cau": {"muc": "bien_tap"}}},
     "kinhdich_doi_song.json": {"mang": "kinhdich", "muc": "bien_tap"},
     "bo_sung_que.json": {"mang": "kinhdich", "muc": "bien_tap"},
@@ -370,6 +372,8 @@ DUYET: dict[str, dict] = {
        for f in ("tuvi_kb.json", "tuvi_cach_cuc.json", "tuvi_sach_ghi.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
+    "kinhdich_tra_loi.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-15",
+                              "ghi_chu": "ĐO-7: chỉ lời Việt 52 câu sach_cau_truc; phần còn lại chưa duyệt"},
     "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
                               "ghi_chu": "LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (

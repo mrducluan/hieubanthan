@@ -52,6 +52,7 @@
 | `kinhdich_legge.json` | (cả tệp) | `kinhdich_legge_que.json` | `test_moi_doan_la_chuoi_con_cua_nguon` | TK-2 việc 4: bản dịch Anh James Legge 1882 (PD) — chỉ quẻ qua kiểm vạch âm dương + kiểm chữ hỏng; chỉ bản /en |
 | `kinhdich_tra_loi.json` | tinh_chat_que | `tang_san_boc_dich.json` | `test_trich_la_nguyen_van_va_kb_du_loi` |  |
 | `kinhdich_tra_loi.json` | sach_xua_viec | `tang_san_boc_dich.json` | `test_cau_la_nguyen_van_trong_dung_chuong` | WS-5: câu Tăng San Bốc Dịch theo chương ứng với việc; lời Việt là tóm ý |
+| `kinhdich_tra_loi.json` | sach_cau_truc | `hoang_kim_sach.json` | `test_cau_la_nguyen_van_trong_dung_chuong` | ĐO-7: câu Hoàng Kim Sách + Tăng San Bốc Dịch gắn theo cấu trúc quẻ (hai kho nguồn); lời Việt là nháp chờ duyệt |
 | `kinhdich_truyen_nghia.json` | (cả tệp) | `chu_dich_truyen_nghia.json` | `test_ngo_tat_to_ghep_dung_hao_va_du_do_phu` | bản dịch Ngô Tất Tố ghép theo chữ Hán |
 | `ky_mon_kb.json` | cua | `ky_mon_co_kim_do_thu.json` | `test_moi_muc_qua_bo_kiem` | mỗi cửa một câu «釋八門所主» |
 | `ky_mon_kb.json` | sao | `ky_mon_co_kim_do_thu.json` | `test_moi_muc_qua_bo_kiem` | mỗi sao một câu «釋九星所主» |
@@ -142,6 +143,7 @@
 | Kinh Dịch | `kinhdich_tra_loi.json` |  | Tóm ý cổ thư, chưa khớp từng câu |  |
 | Kinh Dịch | `kinhdich_tra_loi.json` | tinh_chat_que | Có nguyên văn đối chiếu |  |
 | Kinh Dịch | `kinhdich_tra_loi.json` | sach_xua_viec | Có nguyên văn đối chiếu | WS-5: câu Tăng San Bốc Dịch theo chương ứng với việc; lời Việt là tóm ý |
+| Kinh Dịch | `kinhdich_tra_loi.json` | sach_cau_truc | Có nguyên văn đối chiếu | ĐO-7: câu Hoàng Kim Sách + Tăng San Bốc Dịch gắn theo cấu trúc quẻ (hai kho nguồn); lời Việt là nháp chờ duyệt |
 | Kinh Dịch | `kinhdich_tra_loi.json` | mau | Ban biên tập soạn |  |
 | Kinh Dịch | `kinhdich_tra_loi.json` | kieu_cau | Ban biên tập soạn |  |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` |  | Có nguyên văn đối chiếu | bản dịch Ngô Tất Tố ghép theo chữ Hán |
@@ -275,7 +277,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 |---|---|---|---|---|---|---|
 | Bát tự |  |  |  |  | 14 |  |
 | Tử vi | 2 | 1 | 4 |  | 15 |  |
-| Kinh Dịch |  |  |  |  | 6 | 3 |
+| Kinh Dịch |  | 1 |  |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
 | Tarot | 1 |  |  |  | 2 |  |
@@ -284,7 +286,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | 2 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 28 | 2 | 4 | 0 | 101 | 10 |
+| **Tổng** | 28 | 3 | 4 | 0 | 100 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -331,7 +333,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Chủ dự án duyệt một phần | 2026-12-15 | ĐO-7: chỉ lời Việt 52 câu sach_cau_truc; phần còn lại chưa duyệt |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
 | Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |

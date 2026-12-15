@@ -493,7 +493,7 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
                                                 "khac_chieu", "tag", "nhan_tag", "nguon_tag", "ly_do", "cau_dau", "nen",
                                                 "dung_than", "nguoi_kia", "can_go")},
             # WS-5: câu Tăng San Bốc Dịch của chương ứng với việc được hỏi (chỉ chọn câu đã có trong KB, không đổi mức)
-            "sach_xua": __import__("app.luangiai.sach_xua", fromlist=["kinhdich"]).kinhdich(tl.get("viec")),
+            "sach_xua": __import__("app.luangiai.sach_xua", fromlist=["kinhdich"]).kinhdich(tl.get("viec"), luc_hao, que),
             # TK-2: bài từ «Tiêu Thị Dịch Lâm» của quẻ bản → quẻ biến (nguyên văn, lớp học thuật; bài có chữ nặng không trả)
             "dich_lam": _dich_lam(que),
             "y_dinh_chung": _y_dinh_chung(ma), "goi_mo": _goi_mo(ma),

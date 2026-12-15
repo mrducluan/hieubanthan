@@ -110,7 +110,7 @@ def moi_chuoi() -> list[str]:
             ra.append(x)
         elif isinstance(x, dict):
             for k, v in x.items():
-                if k not in ("hao_xu_huong", "_nguon"):
+                if k not in ("hao_xu_huong", "_nguon", "am"):   # `am` = phiên âm câu sách (lời của sách, không phải lời ta)
                     di(v)
         elif isinstance(x, list):
             for v in x:
