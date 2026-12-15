@@ -218,12 +218,17 @@ _KHAC = {"Mộc": "Kim", "Hỏa": "Thủy", "Thổ": "Mộc", "Kim": "Hỏa", "T
 _GIOI_KHI = {"sách nói về nam": "nam", "với lá số nam": "nam", "sách nói về nữ": "nu", "với lá số nữ": "nu"}
 
 
-def _khi_bt(khi: str, gioi: str | None) -> bool:
+_CAN_AM_KHI = "với nhật chủ là can âm"  # DUYET-4: câu Kiếp Tài «劫財» sách chỉ nói cho can âm (can dương gọi Bại Tài)
+
+
+def _khi_bt(khi: str, gioi: str | None, can_am: bool | None = None) -> bool:
     """Chỉ nhận điều kiện máy KIỂM ĐƯỢC: "nói chung…" và điều kiện CHỈ về giới tính. Điều kiện vượng / suy, "khi … nhiều",
     "gặp …" chưa có phép tính tương ứng → không chọn (thà thiếu câu còn hơn nói điều không đúng với lá số)."""
     k = (khi or "").strip()
     if not k or k.startswith("nói chung"):
         return True
+    if k.startswith(_CAN_AM_KHI):
+        return can_am is True
     return _GIOI_KHI.get(k) is not None and _GIOI_KHI[k] == gioi
 
 
@@ -258,13 +263,18 @@ def battu_nhom(ls: dict, mo_rong: dict, gioi: str | None = None) -> list[tuple[s
     """Phần chọn câu của `battu` — dùng chung cho khối lá số và hỏi đáp."""
     kb = _kb("battu_sach_ghi.json")
     hanh = ls["nhat_chu"]["ngu_hanh"]
+    from app.calc import battu as _bt  # noqa: PLC0415
+    try:
+        can_am = _bt.CAN.index(ls["tru"][2]["can"]) % 2 == 1
+    except (KeyError, IndexError, ValueError):
+        can_am = None
 
     def kem(m: dict, goc: str) -> str:
         k = (m.get("khi") or "").strip()
         return goc if not k or k.startswith("nói chung") or k in _GIOI_KHI else f"{goc} · {k}"
 
     def chon(ds: list[dict], toi_da: int) -> list[dict]:
-        return [m for m in ds if _khi_bt(m.get("khi", ""), gioi)][:toi_da]
+        return [m for m in ds if _khi_bt(m.get("khi", ""), gioi, can_am)][:toi_da]
 
     sao = [t["ten"] for t in mo_rong.get("than_sat") or []]
     sao += [t["ten"] for t in mo_rong.get("than_sat_tham_khao") or [] if t.get("co")]

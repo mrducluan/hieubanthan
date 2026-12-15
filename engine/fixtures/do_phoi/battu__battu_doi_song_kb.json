@@ -679,15 +679,27 @@
 36
 ],
 "nam_quan_he/xung/loi_khuyen": [
-77,
-12
+65,
+0
 ],
 "nam_quan_he/xung/tieu_de": [
 77,
 12
 ],
 "nam_quan_he/xung/y": [
+65,
+0
+],
+"nam_quan_he_nho/xung/loi_khuyen": [
+12,
+12
+],
+"nam_quan_he_nho/xung/tieu_de": [
 77,
+12
+],
+"nam_quan_he_nho/xung/y": [
+12,
 12
 ],
 "ngoai_cach/chuyen_vuong/tieu_de": [
@@ -2671,24 +2683,24 @@
 138
 ],
 "van_han/co/nam_tuoi/lam": [
-838,
-111
+740,
+13
 ],
 "van_han/co/nam_tuoi/tranh": [
-838,
-111
+740,
+13
 ],
 "van_han/co/nam_tuoi/y": [
 838,
 111
 ],
 "van_han/co/tam_tai/lam": [
-1000,
-150
+903,
+53
 ],
 "van_han/co/tam_tai/tranh": [
-1000,
-150
+903,
+53
 ],
 "van_han/co/tam_tai/y": [
 1000,
@@ -2699,28 +2711,28 @@
 131
 ],
 "van_han/co/xung_ngay/lam": [
-849,
-129
+758,
+38
 ],
 "van_han/co/xung_ngay/nhan": [
 849,
 129
 ],
 "van_han/co/xung_ngay/tranh": [
-849,
-129
+758,
+38
 ],
 "van_han/co/xung_ngay/y": [
 849,
 129
 ],
 "van_han/co/xung_tuoi/lam": [
-839,
-127
+783,
+71
 ],
 "van_han/co/xung_tuoi/tranh": [
-839,
-127
+783,
+71
 ],
 "van_han/co/xung_tuoi/y": [
 839,

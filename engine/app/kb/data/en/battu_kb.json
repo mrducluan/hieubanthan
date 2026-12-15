@@ -11,7 +11,7 @@
    "mua": {
     "xuan": "In spring Wood is in season: Jia Wood is strong and needs Metal to prune it and Fire to let it shine before it becomes useful.",
     "ha": "In summer strong Fire drains Wood: Jia Wood dries out easily and needs Water to stay moist.",
-    "thu": "In autumn strong Metal controls Wood: Jia Wood is held in check and needs Water (a Resource) to turn Metal into support for Wood.",
+    "thu": "In autumn strong Metal controls Wood: Jia is held in check and needs Ding Fire to control Metal, with Geng Metal to carve it into something useful.",
     "dong": "In winter the Water is cold: Jia Wood is nourished but chilled, and needs Fire for warmth."
    }
   },
@@ -24,7 +24,7 @@
    "mua": {
     "xuan": "In spring Yi Wood is in season and thriving; it needs Fire to bloom.",
     "ha": "In summer Yi Wood wilts easily and needs Water.",
-    "thu": "In autumn Yi Wood is weak against Metal and needs Water plus support from peers (Friend and Rob Wealth).",
+    "thu": "In autumn Yi is weak against Metal; the classic takes Gui Water to nourish it with Bing to warm it, and in early autumn adds Ji Earth.",
     "dong": "In winter Yi Wood is frozen and needs Bing Fire for warmth."
    }
   },
@@ -37,8 +37,8 @@
    "mua": {
     "xuan": "In spring Wood feeds Fire: Bing Fire is supported and shines clearly.",
     "ha": "In summer Bing Fire is at its peak and needs Water (Ren Water) to balance it.",
-    "thu": "In autumn Bing Fire slowly weakens and needs Wood to feed it.",
-    "dong": "In winter Bing Fire is at its weakest and needs Wood plus support from peers (Friend and Rob Wealth)."
+    "thu": "In autumn Bing slowly weakens; the classic still takes Ren Water as its mirror, and in the Xu month it needs Jia Wood first.",
+    "dong": "In winter Bing is out of season and brightens again after the winter solstice; in the Hai month it needs Jia Wood first, in the Zi and Chou months Ren Water leads."
    }
   },
   "Đinh": {
@@ -49,7 +49,7 @@
    "cau_tu_soi": "What is keeping your flame supplied with oil?",
    "mua": {
     "xuan": "In spring Ding Fire is fed by Wood and stays steady.",
-    "ha": "In summer Ding Fire is strong and needs Water to temper it.",
+    "ha": "Ding Fire is strong in early and mid summer: in early summer the classic takes Jia, with Geng alongside; in mid summer it needs Ren and Gui to temper it. In late summer Ding is already weak, and the classic takes Jia and Ren.",
     "thu": "In autumn Ding Fire is weak and needs Jia Wood as firewood.",
     "dong": "In winter Ding Fire flickers and needs Wood and shelter from the wind."
    }
@@ -76,7 +76,7 @@
    "mua": {
     "xuan": "In spring Ji Earth is controlled by Wood and needs Fire to feed it.",
     "ha": "In summer Ji Earth is dry and hot and needs Water.",
-    "thu": "In autumn Ji Earth is drained and needs Fire plus support from peers (Friend and Rob Wealth).",
+    "thu": "In autumn Ji Earth is drained into Metal and needs Bing Fire for warmth and Gui Water for moisture.",
     "dong": "In winter Ji Earth is damp and cold and needs Bing Fire."
    }
   },
@@ -87,7 +87,7 @@
    "mat_toi": "hard-edged, can hurt people with words",
    "cau_tu_soi": "Is your directness hurting the people you love?",
    "mua": {
-    "xuan": "In spring Geng Metal is weak and needs Earth to feed it.",
+    "xuan": "In spring Geng is still cold and Wood is strong: it needs Bing and Ding Fire to warm and refine it, and Jia Wood to loosen Earth — too much Earth buries Metal.",
     "ha": "In summer Geng Metal is forged by Fire: just enough turns it into a fine tool, too much damages it — it needs Earth and Water.",
     "thu": "In autumn Geng Metal is in season and very strong; it needs Ding Fire to forge it.",
     "dong": "In winter Geng Metal is cold and needs Fire."
@@ -115,7 +115,7 @@
    "mua": {
     "xuan": "In spring Ren Water is drained by Wood and needs Metal to feed it.",
     "ha": "In summer Ren Water is weak and needs Metal plus support from peers (Friend and Rob Wealth).",
-    "thu": "In autumn Metal feeds Water: Ren Water is strong and needs Wu Earth as a dyke.",
+    "thu": "In autumn Metal feeds Water and Ren is strong; in the Shen month it needs Wu Earth as a dyke, in the You and Xu months it takes Jia Wood.",
     "dong": "In winter Ren Water is at its strongest and needs Wu Earth to contain it and Fire for warmth."
    }
   },
@@ -129,7 +129,7 @@
     "xuan": "In spring Gui Water is drained and needs Metal to feed it.",
     "ha": "In summer Gui Water dries up and needs Metal plus support from peers (Friend and Rob Wealth).",
     "thu": "In autumn Gui Water is fed by Metal and runs clear.",
-    "dong": "In winter Gui Water is strong and needs Fire for warmth."
+    "dong": "In winter Gui is strong; in early winter the classic takes Geng and Xin, in mid and late winter it needs Bing Fire for warmth."
    }
   }
  },
@@ -226,7 +226,7 @@
   }
  },
  "tru": {
-  "năm": "Year Pillar: roots, ancestors, childhood (roughly ages 1–16) and the wider social setting.",
+  "năm": "Year Pillar: roots, ancestors, childhood (roughly ages 1–15) and the wider social setting.",
   "tháng": "Month Pillar (month commander): parents, siblings, the setting you grow up in, career — the heaviest pillar when judging strength.",
   "ngày": "Day Pillar: you yourself (the Day Stem is the Day Master); the Day Branch is the spouse palace — it describes how you bond in marriage.",
   "giờ": "Hour Pillar: children, those who come after you, later life and what you achieve later on."
@@ -236,7 +236,7 @@
    "tinh_chat": "growth, kindness, planning",
    "khi_thieu": "too little Wood: hard to get started, not very flexible",
    "khi_thua": "too much Wood: stubborn, takes on too much",
-   "ung_dung": "green; East; work in education, publishing, plants and growing, fashion",
+   "ung_dung": "green; work in education, publishing, plants and growing, fashion",
    "mau": "green",
    "nghe": "education, publishing, plants and growing, fashion"
   },
@@ -244,7 +244,7 @@
    "tinh_chat": "passion, courtesy, expression",
    "khi_thieu": "too little Fire: low motivation, hard to express yourself",
    "khi_thua": "too much Fire: impatient, burns out easily",
-   "ung_dung": "red, orange; South; work in media, energy, food and drink, performing arts",
+   "ung_dung": "red, orange; work in media, energy, food and drink, performing arts",
    "mau": "red, orange",
    "nghe": "media, energy, food and drink, performing arts"
   },
@@ -252,7 +252,7 @@
    "tinh_chat": "stability, trustworthiness, acceptance",
    "khi_thieu": "too little Earth: lacks a firm footing, wavers",
    "khi_thua": "too much Earth: sluggish, conservative",
-   "ung_dung": "yellow, brown; center/Northeast/Southwest; work in property, construction, agriculture, management",
+   "ung_dung": "yellow, brown; work in property, construction, agriculture, management",
    "mau": "yellow, brown",
    "nghe": "property, construction, agriculture, management"
   },
@@ -260,7 +260,7 @@
    "tinh_chat": "decisiveness, loyalty, discipline",
    "khi_thieu": "too little Metal: indecisive, hard to set boundaries",
    "khi_thua": "too much Metal: hard-edged, cold",
-   "ung_dung": "white, silver; West; work in finance, engineering, mechanics, legal affairs",
+   "ung_dung": "white, silver; work in finance, engineering, mechanics, legal affairs",
    "mau": "white, silver",
    "nghe": "finance, engineering, mechanics, legal affairs"
   },
@@ -268,7 +268,7 @@
    "tinh_chat": "wisdom, flexibility, communication",
    "khi_thieu": "too little Water: hard to adapt, not very gentle",
    "khi_thua": "too much Water: scattered, unsettled",
-   "ung_dung": "black, blue; North; work in trade, transport, travel, consulting, information technology",
+   "ung_dung": "black, blue; work in trade, transport, travel, consulting, information technology",
    "mau": "black, blue",
    "nghe": "trade, transport, travel, consulting, information technology"
   }
@@ -317,11 +317,11 @@
   },
   "dai_van": {
    "tieu_de": "Luck Pillar: forward or reverse",
-   "noi_dung": "A man born in a yang-stem year and a woman born in a yin-stem year move forward; otherwise they move in reverse. The start of luck (the age when your Luck Pillars begin) is counted from the gap between the birth time and the nearest solar term (3 days ≈ 1 year). Each Luck Pillar lasts 10 years and takes the stem-branch pair right after or right before the Month Pillar."
+   "noi_dung": "A man born in a yang-stem year and a woman born in a yin-stem year move forward; otherwise they move in reverse. The starting age counts from the birth time to the next solar term (forward) or back to the previous one (reverse), 3 days ≈ 1 year. Each luck pillar lasts 10 years and takes the stem-branch right after or right before the month pillar."
   },
   "cach_cuc": {
    "tieu_de": "What is a chart pattern?",
-   "noi_dung": "The main pattern of the chart. In Zi Ping Zhen Quan it comes from which of the Ten Gods the month commander is (giving priority to a stem hidden in the month branch that is revealed on a Heavenly Stem): Officer, Seven Killings, Wealth, Resource, Eating God, Hurting Officer, Establishing Prosperity (Jian Lu), Month Rob Wealth."
+   "noi_dung": "The main pattern of the chart. In Zi Ping Zhen Quan it comes from the Ten God of the month commander (giving priority to a hidden stem of the month branch that shows on the stems): Officer, Seven Killings, Wealth, Resource, Eating God, Hurting Officer, Established Prosperity, Goat Blade, Month Rob."
   },
   "xung_hop": {
    "tieu_de": "Earthly Branch clashes and combinations",
@@ -333,14 +333,14 @@
   }
  },
  "mau": {
-  "can_la_so": "To read a BaZi chart you need your date of birth, time of birth and sex (if born before 13/06/1975, also whether you were born in northern or southern Vietnam). Birth time matters: the Hour Pillar, and also the Month Pillar if you were born close to a solar term, depend on it.",
+  "can_la_so": "To read a BaZi chart you need your date of birth, time of birth, sex and place of birth (a province in Vietnam, or a country abroad with its time zone). The birth time matters: the hour pillar, and the month pillar if you were born close to a solar term, depend on it; without the time you can still read the six characters of the year, month and day.",
   "nguoi_khac": "This question asks about someone else's BaZi chart. That needs their date and time of birth and their consent. If you like, ask instead about how you yourself handle that relationship.",
   "hop": "Comparing two BaZi charts needs the full date and time of birth for both people (and the other person's consent). The system only describes how the Five Elements on each side support or clash with each other — it does not rule 'compatible/incompatible' and does not rely on the Day Stem alone.",
   "con": "Reading your child's BaZi chart needs the baby's date and time of birth. The system does not choose a birth time or a name based on the Five Elements — those choices should rest on the health of mother and baby and on what your family wants.",
   "sinh_con_tuoi": "Whether to have a child, in which year, boy or girl, is a matter for your body and your doctor — the Four Pillars cannot decide it. Folk custom compares a child's age sign with the parents' using the Three Harmonies / Six Clashes (a custom, not a BaZi calculation); you can see it in the Age Check tool, but do not let custom decide in place of the two of you. The system does not choose a birth time or a birth year for your baby."
  },
  "luu_y": {
-  "ung_dung": "Colors, directions and kinds of work linked to the Five Elements are a common folk application, not a fixed rule in the classical texts — use them as a reference and do not let them decide for you.",
+  "ung_dung": "Colors and kinds of work linked to the Five Elements are a common folk application, not a fixed rule in the classical texts — use them for reference and don't let them decide for you. For which way a house or desk should face, look at your Kua (Eight Mansions), not your element.",
   "suc_khoe": "The Five Elements only hint at your rhythm of living; for any health concern, see a doctor. This is not medical advice.",
   "van": "Each Luck Pillar and annual pillar is read as the theme of a period, not as events already set in stone.",
   "dung_than": "The two ways of finding the Useful God can differ; the system does not choose for you — compare them with what you have actually lived through.",
@@ -353,12 +353,12 @@
   "hau_van": "Whether old age is easy depends far more on health, savings and the people beside you than on luck. The section above only describes the rhythm of later periods so you can plan early.",
   "hoc_hanh": "Passing an exam depends on your study and how you revise; the Four Pillars only suggest a way of learning that suits you and which periods make focus easier — they do not predict exam results.",
   "quan_he": "Helpful people and difficult people are not built into anyone's date of birth; the Four Pillars only say which kinds of people you tend to get along with and which you tend to clash with — so you can choose how to keep your boundaries, not to label other people.",
-  "hon_nhan": "The Four Pillars do not count how many marriages you will have or say who will leave whom, and the system does not call any family member someone who 'harms' you. What can be read is where two people tend to rub against each other and which periods make love easier to open up or easier to misread — so you can choose how to talk, not to put a label on anyone.",
+  "hon_nhan": "The Four Pillars do not say for certain who leaves whom or how many marriages a person has; where this reading names a trend of the chart, it is a tendency with things to do, not something already decided. What can be read is where two people tend to clash and when the relationship tends to open up or be misunderstood — to help you choose how to talk, not to label anyone.",
   "xac_nhan": "The system does not comment on what other people have told you — the part above only reads your own Four Pillars. If the two say different things, trust whichever matches your real experience."
  },
  "cach_cuc_tbct": {
   "_nguon": "Zi Ping Zhen Quan (by Shen Xiaozhan, Qing dynasty) — the chapters On the Useful God, On Success and Failure, and the chapter on each structure. Ideas summarized, not quoted; AI draft awaiting comparison with the original.",
-  "nguyen_tac": "Set the structure by the month commander: if one of the hidden stems of the month branch is revealed on the year, month or hour stem, take the revealed stem (main qi first, then middle qi, then residual qi). If none is revealed, take the main qi. If the month branch is the Prosperity (Lu) or the Rob Wealth of the Day Master, do not build the structure on it; look at the other revealed stems to use. Whether a structure succeeds or fails also depends on its supporting elements and on punishments and clashes; the table below is only a starting point.",
+  "nguyen_tac": "Set the structure by the month commander: if a hidden stem of the month branch shows on the year, month or hour stem, take that stem (main qi first, then middle qi, then residual qi; skip any stem that is a Friend or Rob Wealth of the Day Master). If none shows, take the main qi. If the month branch is the Day Master's Prosperity or Rob, no structure is set by it; look at the other revealed stems instead. Whether the structure succeeds or fails depends on its helping god and on clashes and punishments; the table below is only a starting point.",
   "cach": {
    "chinh_quan": {
     "y": "The Direct Officer presses on the Day Master with goodwill (opposite yin and yang): someone who fits order and values honor.",
@@ -421,7 +421,7 @@
     "ky": "No Officer or Seven Killings to control it; revealed Wealth taken by the Blade."
    },
    "nguyet_kiep": {
-    "y": "The month branch carries Rob Wealth: self-reliant, competitive, prone to grabbing.",
+    "y": "The month branch carries a Friend or Rob Wealth (the same element as the Day Master): self-reliant, competitive, prone to grabbing.",
     "doi_thuong": "You are self-reliant and competitive; keep money matters clear with the people you work with.",
     "hy": "The Officer or Seven Killings controlling Rob Wealth, or Eating God and Hurting Officer draining it and then producing Wealth.",
     "ky": "Wealth revealed without an Officer to protect it, so it is easily taken."
@@ -610,10 +610,10 @@
    "cau_tu_soi": "Do the people close to you know when you need someone to check in on you?"
   }
  },
- "nap_am_luu_y": "Na Yin is a system that matches the 60 pairs of the sixty-year cycle to the five tones; each pair of years shares one name. It is a folk image for reflecting on yourself, not a way to judge good or bad or to choose a partner. Eight Mansions (house direction) uses your Kua number, not Na Yin.",
+ "nap_am_luu_y": "Na Yin is a system that matches the sixty pairs of the sixty-year cycle to the five tones; each pair of years shares one name. It is a folk image for self-reflection and only one layer of reference; on its own it does not decide good or bad, or who you match with. Eight Mansions (house direction) uses your Kua, not Na Yin.",
  "co_tho": {
   "Giáp": {
-   "y": "The classic pictures Jia as a great timber already shaped, with no branches or leaves left. It needs Metal to be hewn into a beam, turns to charcoal when Fire is too strong, and lasts longest when set deep in the earth. The point: Jia wood wants the right kind of shaping and firm ground under it."
+   "y": "The classic pictures Jia as a great timber already shaped, with no branches or leaves and no roots. It needs Metal to be hewn into a beam, too much Fire turns it to charcoal, and buried deep in earth it lasts. The point: Jia people need the right kind of shaping and solid ground."
   },
   "Ất": {
    "y": "The classic pictures Yi as a living plant with deep roots that likes a sunny spot. It is wary of too much Water washing it loose and of Metal cutting hard; the hot south and the heavy earth of the west both wear it down. The point: Yi is not timber for beams, so do not read it the way you read big wood."
@@ -657,10 +657,10 @@
    "y": "The classic describes a person with the Hurting Officer: many talents, a proud spirit, often feeling that no one measures up — so superiors grow wary and others take offense. The point: the talent is real; what needs care is how you speak and how you regard people."
   },
   "Thiên Tài": {
-   "y": "The classic describes a person with Indirect Wealth: generous, not one to cling to money. The point: this money comes through dealings and outside chances; what arrives fast can leave fast — generosity is a strength as long as something is kept back."
+   "y": "The classic describes a person with Indirect Wealth: generous, not one to cling to money. The point: this is money from the crowd, coming through contacts and outside chances; what the classic fears most is siblings and friends taking a share — generosity is a good trait, as long as you keep something back."
   },
   "Chính Tài": {
-   "y": "The classic says: wealth should come at the right time; it need not be plentiful. You must be strong in body and spirit to enjoy what you earn — when you are worn out, a great deal of wealth can only be looked at. The point: look after your own strength first, then think about earning more."
+   "y": "The classic says: wealth should come at the right time; it need not be plentiful. You must be strong enough in body and spirit to enjoy what comes to you; if you are weak, even plenty of wealth is something you can only look at. The point: look after your own strength first, then think about earning more."
   },
   "Thất Sát": {
    "y": "The classic says: when the self is strong, this pressure is the \"Indirect Officer\" — it becomes authority and big work; only when the self is weak and nothing restrains it is it called the \"Seven Killings\". It adds: restrain it, but not too hard. The point: do not rush to call pressure bad; keep your strength and choose the right hard thing."
@@ -669,7 +669,7 @@
    "y": "The classic says: too much Direct Officer is no blessing, because a chart is best in balance — too much is the same as too little. The point: rules and duty support you in the right measure; carrying too many roles turns them into a load."
   },
   "Thiên Ấn": {
-   "y": "The classic likens the Indirect Resource (when it crowds the Eating God) to an elder holding you back, leaving little freedom; the pitfall it names is advancing and retreating, starting without finishing. The point: this star thinks deeply and differently; choose fewer things and see them through."
+   "y": "The classic likens the Indirect Resource (when it crowds the Eating God) to an elder holding you back, leaving little freedom; the weak point it names is going forward and back, starting things without finishing them. The point: people with Indirect Resource tend to leave things half done; pick fewer tasks and see them through."
   },
   "Chính Ấn": {
    "y": "The classic says: the Resource is \"what gives birth to me\", also called the breath of life — support that is already there. It describes such a person as wise, at ease in body and mind, and kind. It adds that the Resource is wary of overly strong Wealth. The point: you have something to lean on; do not let money matters wear away your learning and calm."

@@ -18,7 +18,7 @@
    "mua": {
     "xuan": "Mùa xuân Mộc đương lệnh: Giáp mạnh, cần Kim tỉa và Hoả toả để thành dụng.",
     "ha": "Mùa hạ Hoả vượng tiết khí Mộc: Giáp dễ khô, cần Thuỷ nhuận.",
-    "thu": "Mùa thu Kim vượng khắc Mộc: Giáp bị chế, cần Thuỷ/Ấn hoá Kim sinh Mộc.",
+    "thu": "Mùa thu Kim vượng khắc Mộc: Giáp bị chế, cần Đinh Hoả chế Kim, có Canh Kim gọt đẽo mới thành khí.",
     "dong": "Mùa đông Thuỷ lạnh: Giáp được sinh nhưng rét, cần Hoả sưởi ấm."
    }
   },
@@ -32,7 +32,7 @@
    "mua": {
     "xuan": "Mùa xuân Ất đắc lệnh, tươi tốt; cần Hoả để khai hoa.",
     "ha": "Mùa hạ Ất dễ héo, cần Thuỷ tưới.",
-    "thu": "Mùa thu Ất yếu trước Kim, cần Thuỷ và Tỷ Kiếp trợ.",
+    "thu": "Mùa thu Ất yếu trước Kim; sách lấy Quý Thuỷ tưới, kèm Bính sưởi; đầu thu dùng thêm Kỷ Thổ.",
     "dong": "Mùa đông Ất lạnh cóng, cần Bính Hoả sưởi."
    }
   },
@@ -46,8 +46,8 @@
    "mua": {
     "xuan": "Mùa xuân Mộc sinh Hoả: Bính được trợ, sáng rõ.",
     "ha": "Mùa hạ Bính cực vượng, cần Thuỷ (Nhâm) điều hoà.",
-    "thu": "Mùa thu Bính yếu dần, cần Mộc sinh.",
-    "dong": "Mùa đông Bính yếu nhất, cần Mộc và Tỷ Kiếp."
+    "thu": "Mùa thu Bính yếu dần, sách vẫn lấy Nhâm Thuỷ soi bóng; tháng Tuất cần Giáp Mộc trước.",
+    "dong": "Mùa đông Bính thất lệnh, sau Đông chí sáng lại dần; tháng Hợi cần Giáp Mộc trước, tháng Tý, Sửu lấy Nhâm Thuỷ làm chính."
    }
   },
   "Đinh": {
@@ -59,7 +59,7 @@
    "cau_tu_soi": "Ngọn lửa của bạn đang được tiếp dầu bằng gì?",
    "mua": {
     "xuan": "Mùa xuân Đinh được Mộc nuôi, ổn định.",
-    "ha": "Mùa hạ Đinh vượng, cần Thuỷ tiết chế.",
+    "ha": "Mùa hạ Đinh mạnh ở đầu và giữa hạ: đầu hạ sách lấy Giáp, có Canh đi kèm; giữa hạ cần Nhâm, Quý tiết chế. Cuối hạ Đinh đã yếu, sách lấy Giáp và Nhâm.",
     "thu": "Mùa thu Đinh yếu, cần Giáp Mộc làm củi.",
     "dong": "Mùa đông Đinh leo lét, cần Mộc và che gió."
    }
@@ -88,7 +88,7 @@
    "mua": {
     "xuan": "Mùa xuân Kỷ bị Mộc khắc, cần Hoả sinh.",
     "ha": "Mùa hạ Kỷ khô nóng, cần Thuỷ.",
-    "thu": "Mùa thu Kỷ tiết khí, cần Hoả và Tỷ Kiếp.",
+    "thu": "Mùa thu Kỷ tiết khí cho Kim, cần Bính Hoả sưởi và Quý Thuỷ nhuận.",
     "dong": "Mùa đông Kỷ ẩm lạnh, cần Bính Hoả."
    }
   },
@@ -100,7 +100,7 @@
    "mat_toi": "cứng rắn, dễ gây tổn thương bằng lời",
    "cau_tu_soi": "Sự thẳng thắn của bạn có đang làm đau người mình thương?",
    "mua": {
-    "xuan": "Mùa xuân Canh yếu, cần Thổ sinh.",
+    "xuan": "Mùa xuân Canh còn lạnh, Mộc vượng: cần Bính, Đinh Hoả sưởi luyện, Giáp Mộc khơi Thổ — sợ Thổ dày vùi Kim.",
     "ha": "Mùa hạ Canh bị Hoả luyện: vừa đủ thì thành khí, quá thì tổn — cần Thổ và Thuỷ.",
     "thu": "Mùa thu Canh đương lệnh, rất mạnh, cần Đinh Hoả rèn.",
     "dong": "Mùa đông Canh lạnh, cần Hoả."
@@ -130,7 +130,7 @@
    "mua": {
     "xuan": "Mùa xuân Nhâm tiết khí cho Mộc, cần Kim sinh.",
     "ha": "Mùa hạ Nhâm yếu, cần Kim và Tỷ Kiếp.",
-    "thu": "Mùa thu Kim sinh Thuỷ: Nhâm mạnh, cần Mậu Thổ làm đê.",
+    "thu": "Mùa thu Kim sinh Thuỷ: Nhâm mạnh; tháng Thân cần Mậu Thổ làm đê, tháng Dậu, Tuất lấy Giáp Mộc.",
     "dong": "Mùa đông Nhâm vượng cực, cần Mậu Thổ ngăn và Hoả ấm."
    }
   },
@@ -145,7 +145,7 @@
     "xuan": "Mùa xuân Quý tiết khí, cần Kim sinh.",
     "ha": "Mùa hạ Quý khô cạn, cần Kim và Tỷ Kiếp.",
     "thu": "Mùa thu Quý được Kim sinh, trong trẻo.",
-    "dong": "Mùa đông Quý vượng, cần Hoả sưởi."
+    "dong": "Mùa đông Quý vượng; đầu đông sách lấy Canh, Tân, giữa và cuối đông cần Bính Hoả sưởi."
    }
   }
  },
@@ -252,7 +252,7 @@
   }
  },
  "tru": {
-  "năm": "Trụ năm: gốc gác, tổ tiên, thời thơ ấu (khoảng 1–16 tuổi) và môi trường xã hội rộng.",
+  "năm": "Trụ năm: gốc gác, tổ tiên, thời thơ ấu (khoảng 1–15 tuổi) và môi trường xã hội rộng.",
   "tháng": "Trụ tháng (nguyệt lệnh): cha mẹ, anh chị em, môi trường trưởng thành, sự nghiệp — trụ nặng nhất khi xét vượng suy.",
   "ngày": "Trụ ngày: chính bạn (can ngày = nhật chủ); chi ngày là cung phối ngẫu — nói về cách bạn gắn bó trong hôn nhân.",
   "giờ": "Trụ giờ: con cái, người đi sau, hậu vận và thành quả về sau."
@@ -262,7 +262,7 @@
    "tinh_chat": "sinh trưởng, nhân ái, kế hoạch",
    "khi_thieu": "thiếu Mộc: khó khởi đầu, thiếu mềm dẻo",
    "khi_thua": "thừa Mộc: cố chấp, ôm đồm",
-   "ung_dung": "xanh lá; hướng Đông; nhóm nghề giáo dục, xuất bản, cây trồng, thời trang",
+   "ung_dung": "xanh lá; nhóm nghề giáo dục, xuất bản, cây trồng, thời trang",
    "mau": "xanh lá",
    "nghe": "giáo dục, xuất bản, cây trồng, thời trang"
   },
@@ -270,7 +270,7 @@
    "tinh_chat": "nhiệt huyết, lễ nghĩa, biểu đạt",
    "khi_thieu": "thiếu Hoả: thiếu động lực, khó thể hiện",
    "khi_thua": "thừa Hoả: nóng vội, dễ kiệt sức",
-   "ung_dung": "đỏ, cam; hướng Nam; nhóm nghề truyền thông, năng lượng, ẩm thực, nghệ thuật trình diễn",
+   "ung_dung": "đỏ, cam; nhóm nghề truyền thông, năng lượng, ẩm thực, nghệ thuật trình diễn",
    "mau": "đỏ, cam",
    "nghe": "truyền thông, năng lượng, ẩm thực, nghệ thuật trình diễn"
   },
@@ -278,7 +278,7 @@
    "tinh_chat": "ổn định, tín nghĩa, bao dung",
    "khi_thieu": "thiếu Thổ: thiếu điểm tựa, hay dao động",
    "khi_thua": "thừa Thổ: trì trệ, bảo thủ",
-   "ung_dung": "vàng, nâu; trung tâm/Đông Bắc/Tây Nam; nhóm nghề bất động sản, xây dựng, nông nghiệp, quản trị",
+   "ung_dung": "vàng, nâu; nhóm nghề bất động sản, xây dựng, nông nghiệp, quản trị",
    "mau": "vàng, nâu",
    "nghe": "bất động sản, xây dựng, nông nghiệp, quản trị"
   },
@@ -286,7 +286,7 @@
    "tinh_chat": "quyết đoán, nghĩa khí, kỷ luật",
    "khi_thieu": "thiếu Kim: thiếu dứt khoát, khó đặt ranh giới",
    "khi_thua": "thừa Kim: cứng rắn, lạnh lùng",
-   "ung_dung": "trắng, bạc; hướng Tây; nhóm nghề tài chính, kỹ thuật, cơ khí, pháp chế",
+   "ung_dung": "trắng, bạc; nhóm nghề tài chính, kỹ thuật, cơ khí, pháp chế",
    "mau": "trắng, bạc",
    "nghe": "tài chính, kỹ thuật, cơ khí, pháp chế"
   },
@@ -294,7 +294,7 @@
    "tinh_chat": "trí tuệ, linh hoạt, giao tiếp",
    "khi_thieu": "thiếu Thuỷ: khó thích nghi, thiếu mềm mỏng",
    "khi_thua": "thừa Thuỷ: tản mạn, bất định",
-   "ung_dung": "đen, xanh dương; hướng Bắc; nhóm nghề thương mại, vận tải, du lịch, tư vấn, công nghệ thông tin",
+   "ung_dung": "đen, xanh dương; nhóm nghề thương mại, vận tải, du lịch, tư vấn, công nghệ thông tin",
    "mau": "đen, xanh dương",
    "nghe": "thương mại, vận tải, du lịch, tư vấn, công nghệ thông tin"
   }
@@ -395,7 +395,7 @@
   },
   "dai_van": {
    "tieu_de": "Đại vận thuận nghịch",
-   "noi_dung": "Nam sinh năm can dương và nữ sinh năm can âm đi thuận; ngược lại đi nghịch. Tuổi khởi vận tính từ khoảng cách giờ sinh tới tiết gần nhất (3 ngày ≈ 1 năm). Mỗi đại vận 10 năm, lấy can chi liền sau/liền trước trụ tháng.",
+   "noi_dung": "Nam sinh năm can dương và nữ sinh năm can âm đi thuận; ngược lại đi nghịch. Tuổi khởi vận tính từ giờ sinh tới tiết kế tiếp (đi thuận) hoặc lùi về tiết vừa qua (đi nghịch), 3 ngày ≈ 1 năm. Mỗi đại vận 10 năm, lấy can chi liền sau/liền trước trụ tháng.",
    "tu_khoa": [
     "thuan nghich",
     "khoi van",
@@ -407,7 +407,7 @@
   },
   "cach_cuc": {
    "tieu_de": "Cách cục là gì?",
-   "noi_dung": "Khuôn mẫu chính của lá số, theo Tử Bình Chân Thuyên lấy từ thập thần của nguyệt lệnh (ưu tiên can tàng trong chi tháng lộ ra thiên can): Quan, Sát, Tài, Ấn, Thực, Thương, Kiến Lộc, Nguyệt Kiếp.",
+   "noi_dung": "Khuôn mẫu chính của lá số, theo Tử Bình Chân Thuyên lấy từ thập thần của nguyệt lệnh (ưu tiên can tàng trong chi tháng lộ ra thiên can): Quan, Sát, Tài, Ấn, Thực, Thương, Kiến Lộc, Dương Nhận, Nguyệt Kiếp.",
    "tu_khoa": [
     "cach cuc la gi",
     "cach cuc la"
@@ -440,14 +440,14 @@
   }
  },
  "mau": {
-  "can_la_so": "Để xem bát tự cần ngày sinh, giờ sinh và giới tính (sinh trước 13/06/1975 cần thêm nơi sinh miền Bắc/Nam). Giờ sinh quan trọng: trụ giờ và cả trụ tháng (nếu sinh sát tiết khí) phụ thuộc vào nó.",
+  "can_la_so": "Để xem Bát tự cần ngày sinh, giờ sinh, giới tính và nơi sinh (tỉnh trong nước, hoặc nước ngoài kèm múi giờ). Giờ sinh quan trọng: trụ giờ và cả trụ tháng (nếu sinh sát tiết khí) phụ thuộc vào nó; không biết giờ thì vẫn xem được sáu chữ của năm, tháng, ngày.",
   "nguoi_khac": "Câu này hỏi về bát tự của người khác. Cần ngày giờ sinh của họ và sự đồng ý của họ. Nếu muốn, hãy hỏi về cách chính bạn ứng xử trong quan hệ đó.",
   "hop": "So hai bát tự cần đủ ngày giờ sinh của cả hai (và người kia đồng ý). Hệ thống chỉ mô tả ngũ hành hai bên bổ trợ hay va nhau thế nào — không phán 'hợp/khắc' và không dựa mỗi vào can ngày.",
   "con": "Xem bát tự của con cần ngày giờ sinh của bé. Hệ thống không chọn giờ sinh hay đặt tên theo ngũ hành — những việc đó nên dựa trên sức khoẻ của mẹ và bé, và mong muốn của gia đình.",
   "sinh_con_tuoi": "Chuyện có con, sinh năm nào, trai hay gái là chuyện cơ thể và bác sĩ — tứ trụ không quyết được. Dân gian so tuổi con với tuổi cha mẹ theo tam hợp / lục xung (tục lệ, không phải phép tính bát tự); xem được ở công cụ Xem tuổi, nhưng đừng để tục lệ quyết thay kế hoạch của hai vợ chồng. Hệ thống không chọn giờ sinh, không chọn năm sinh cho bé."
  },
  "luu_y": {
-  "ung_dung": "Màu sắc, hướng, nhóm nghề theo ngũ hành là cách ứng dụng dân gian phổ biến, không có trong cổ thư như một quy tắc bắt buộc — dùng để tham khảo, đừng để nó quyết định thay bạn.",
+  "ung_dung": "Màu sắc, nhóm nghề theo ngũ hành là cách ứng dụng dân gian phổ biến, không có trong cổ thư như một quy tắc bắt buộc — dùng để tham khảo, đừng để nó quyết định thay bạn. Hướng nhà, hướng bàn hợp người thì xem theo cung phi Bát trạch, không theo hành.",
   "suc_khoe": "Ngũ hành chỉ gợi ý nhịp sống; mọi vấn đề sức khoẻ cần hỏi bác sĩ.",
   "van": "Đại vận và lưu niên được đọc như chủ đề giai đoạn, không phải biến cố định sẵn.",
   "dung_than": "Hai cách lấy dụng thần có thể khác nhau; hệ thống không tự chọn — hãy đối chiếu với trải nghiệm thật của bạn.",
@@ -460,7 +460,7 @@
   "hau_van": "Tuổi già an nhàn hay không phụ thuộc nhiều vào sức khoẻ, tiền để dành và người bên cạnh hơn là vào vận. Phần trên chỉ nói các giai đoạn sau có nhịp gì để bạn sắp xếp sớm.",
   "hoc_hanh": "Thi đỗ hay không là ở bài vở và cách ôn; tứ trụ chỉ gợi ý cách học hợp với bạn và giai đoạn nào dễ tập trung — không đoán kết quả thi.",
   "quan_he": "Quý nhân hay người gây khó không có sẵn trong ngày sinh của ai; tứ trụ chỉ nói bạn dễ hợp kiểu người nào và dễ va với kiểu nào — để bạn chọn cách giữ ranh giới, không phải để xếp loại người khác.",
-  "hon_nhan": "Tứ trụ không đếm số đời chồng hay vợ, không nói ai bỏ ai, và hệ thống không dùng chữ 'khắc' với người thân. Điều đọc được là chỗ hai người dễ va chạm và giai đoạn tình cảm dễ mở hay dễ hiểu lầm — để bạn chọn cách nói chuyện, không phải để gán nhãn cho ai.",
+  "hon_nhan": "Tứ trụ không nói chắc ai bỏ ai hay một người có mấy đời vợ chồng; chỗ nào bài nêu thế của lá số thì đó là xu hướng kèm việc nên làm, không phải việc đã định. Điều đọc được là chỗ hai người dễ va chạm và giai đoạn tình cảm dễ mở hay dễ hiểu lầm — để bạn chọn cách nói chuyện, không phải để gán nhãn cho ai.",
   "xac_nhan": "Hệ thống không nhận xét lời người khác đã nói với bạn — phần trên chỉ đọc lại từ tứ trụ của chính bạn. Nếu hai bên nói khác nhau, hãy tin điều nào khớp với trải nghiệm thật của bạn."
  },
  "cach_cuc_tbct": {
@@ -469,7 +469,7 @@
   "school_id": "tu_binh",
   "trang_thai": "nhap_ai",
   "can_doi_chieu": true,
-  "nguyen_tac": "Định cách theo nguyệt lệnh: tàng can của chi tháng lộ ra can năm, tháng hoặc giờ thì lấy can lộ (bản khí trước, rồi trung khí, dư khí). Không can nào lộ thì lấy bản khí. Chi tháng là Lộc hay Kiếp của nhật chủ thì không lập cách theo nó mà xét các can lộ khác để dùng. Cách thành hay bại còn tuỳ tương thần và hình xung; bảng dưới chỉ là điểm xuất phát.",
+  "nguyen_tac": "Định cách theo nguyệt lệnh: tàng can của chi tháng lộ ra can năm, tháng hoặc giờ thì lấy can lộ (bản khí trước, rồi trung khí, dư khí; bỏ qua can là Tỷ Kiếp của nhật chủ). Không can nào lộ thì lấy bản khí. Chi tháng là Lộc hay Kiếp của nhật chủ thì không lập cách theo nó mà xét các can lộ khác để dùng. Cách thành hay bại còn tuỳ tương thần và hình xung; bảng dưới chỉ là điểm xuất phát.",
   "cach": {
    "chinh_quan": {
     "y": "Quan là khuôn phép đè lên thân một cách có tình (âm dương khác nhau): người hợp trật tự, trọng danh dự.",
@@ -515,7 +515,7 @@
     "trich": [
      {
       "han": "财为我克使用之物也以能生官所以为美为财帛为妻妾为才能为驿马皆财类也",
-      "y": "Nguồn lực mình chủ động xoay xở gồm cả tiền bạc, năng lực thực tế lẫn cơ hội từ việc đi lại, mở rộng bên ngoài; nên cho dòng tiền vận động đúng khuôn khổ thay vì giữ yên một chỗ."
+      "y": "Sách định nghĩa: Tài là thứ mình khắc được để dùng; đẹp ở chỗ sinh ra Quan. Tài gồm tiền của, vợ thiếp, tài năng, và cả dịch mã (đi lại) — đều thuộc loại Tài."
      }
     ]
    },
@@ -592,7 +592,7 @@
     ]
    },
    "nguyet_kiep": {
-    "y": "Chi tháng mang Kiếp Tài: tự lực, cạnh tranh, dễ tranh đoạt.",
+    "y": "Chi tháng mang Tỷ Kiên hoặc Kiếp Tài (cùng hành với nhật chủ): tự lực, cạnh tranh, dễ tranh đoạt.",
     "doi_thuong": "Bạn tự lực và ưa cạnh tranh; nên rạch ròi chuyện tiền bạc với người cùng làm.",
     "hy": "Quan Sát chế Kiếp, hoặc Thực Thương tiết khí rồi sinh Tài.",
     "ky": "Tài lộ mà không có Quan bảo vệ, dễ bị đoạt.",
@@ -847,12 +847,12 @@
    "cau_tu_soi": "Người thân có biết lúc nào bạn đang cần được hỏi han không?"
   }
  },
- "nap_am_luu_y": "Nạp âm là hệ 60 hoa giáp ghép ngũ âm; mỗi cặp hai năm chung một tên. Đây là hình tượng dân gian để tự soi, không dùng để kết luận tốt xấu hay chọn bạn đời. Bát trạch (hướng nhà) dùng cung phi, không dùng nạp âm.",
+ "nap_am_luu_y": "Nạp âm là hệ 60 hoa giáp ghép ngũ âm; mỗi cặp hai năm chung một tên. Đây là hình tượng dân gian để tự soi, chỉ là một lớp tham khảo; tự nó không quyết tốt xấu hay chuyện hợp với ai. Bát trạch (hướng nhà) dùng cung phi, không dùng nạp âm.",
  "co_tho_nguon": "Uyên Hải Tử Bình (淵海子平), thiên «Can chi thể tượng» (干支体象) — mười bài thơ tả hình tượng mười thiên can. `han` = nguyên văn (bản điện tử giản thể, chưa đối chiếu bản khắc); `y` = tóm ý tiếng Việt do ban biên tập viết (nháp), lời trung tính.",
  "co_tho": {
   "Giáp": {
    "han": "甲木天干作首排，原无枝叶与根荄；欲存天地千年久，直向沙泥万丈埋。断就栋樑金得用，化成灰炭火为灾；蠢然块物无机事，一任春秋自往来。",
-   "y": "Sách ví Giáp như khối gỗ lớn đã thành hình, không còn cành lá. Gỗ này cần Kim đẽo gọt mới thành rường cột, gặp Hỏa quá mạnh thì dễ thành than; vùi trong đất sâu thì bền lâu. Ý sách: người Giáp cần được rèn giũa đúng cách và cần nền đất vững."
+   "y": "Sách ví Giáp như khối gỗ lớn đã thành hình, không cành lá, cũng không rễ. Gỗ này cần Kim đẽo gọt mới thành rường cột, gặp Hỏa quá mạnh thì dễ thành than; vùi trong đất sâu thì bền lâu. Ý sách: người Giáp cần được rèn giũa đúng cách và cần nền đất vững."
   },
   "Ất": {
    "han": "乙木根荄种得深，只宜阳地不宜阴；漂浮最怕多逢水，刻断何当苦用金。南去火炎灾不浅，西行土重祸尤侵；栋樑不是连根木，辨别工夫好用心。",
@@ -922,13 +922,13 @@
    "han": [
     "偏财主人慷慨、不甚吝财"
    ],
-   "y": "Sách tả người có Thiên Tài: hào phóng, không quá tiếc tiền. Ý sách: tiền đến từ giao thiệp và cơ hội bên ngoài, đến nhanh thì đi cũng nhanh — rộng rãi là nét đẹp, miễn có một khoản giữ lại."
+   "y": "Sách tả người có Thiên Tài: hào phóng, không quá tiếc tiền. Ý sách: đây là tiền của đám đông, đến từ giao thiệp và cơ hội bên ngoài; điều sách ngại nhất là bị anh em, bạn bè chia phần — rộng rãi là nét đẹp, miễn có một khoản giữ lại."
   },
   "Chính Tài": {
    "han": [
     "故财要得时，不要财多。"
    ],
-   "y": "Sách viết: tiền cần đến đúng lúc, không cần nhiều; người phải đủ sức khoẻ và tinh thần thì mới hưởng được của mình làm ra, sức yếu thì của nhiều cũng chỉ đứng nhìn. Ý sách: lo cho sức mình trước, rồi mới tính chuyện kiếm thêm."
+   "y": "Sách viết: tiền cần đến đúng lúc, không cần nhiều; người phải đủ sức khoẻ và tinh thần thì mới hưởng được của cải đến tay, sức yếu thì của nhiều cũng chỉ đứng nhìn. Ý sách: lo cho sức mình trước, rồi mới tính chuyện kiếm thêm."
   },
   "Thất Sát": {
    "han": [
@@ -948,7 +948,7 @@
    "han": [
     "犹尊长之制我身，不得自由也"
    ],
-   "y": "Sách ví Thiên Ấn (khi lấn Thực Thần) như bề trên kìm mình, khó được tự do; nét dễ vấp sách nêu là làm việc lúc tiến lúc lùi, có đầu mà thiếu cuối. Ý sách: người có Thiên Ấn nghĩ sâu và khác người; nên chọn ít việc và làm tới cùng."
+   "y": "Sách ví Thiên Ấn (khi lấn Thực Thần) như bề trên kìm mình, khó được tự do; nét dễ vấp sách nêu là làm việc lúc tiến lúc lùi, có đầu mà thiếu cuối. Ý sách: người có Thiên Ấn dễ làm dở dang; nên chọn ít việc và làm tới cùng."
   },
   "Chính Ấn": {
    "han": [

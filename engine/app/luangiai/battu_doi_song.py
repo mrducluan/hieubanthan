@@ -132,6 +132,7 @@ _THAN_SAT_CHUONG = {
 _THAN_SAT_LUU_Y = {"Vong Thần", "Kiếp Sát", "Khôi Cương", "Dương Nhận", "Cô Thần", "Quả Tú"}
 _SK_MAC_DINH = "Nên giữ giờ ngủ, ăn uống đều, vận động nhẹ mỗi ngày và khám sức khoẻ định kỳ."
 _VAN_XUNG = "Giai đoạn này hay có thay đổi về chỗ ở hoặc chuyện đôi lứa."
+_VAN_XUNG_NHO = "Giai đoạn này hay có thay đổi về chỗ ở hoặc trường lớp."  # TUOI-16b: bài cho trẻ không nói đôi lứa
 
 
 # ------------------------------------------------------------------ tiện ích
@@ -739,7 +740,8 @@ def thoi_gian_bieu(pt: dict, ngay_xem: dt.date) -> list[dict]:
         else:
             mot = L("bt_ds.tgb.can_bang", f"Giai đoạn cân bằng: {_thuong_dau(k['nen_thuan'])}", y=_thuong_dau(k["nen_thuan"]))
         if bt_calc.quan_he_chi(d["chi"], chi_ngay) == "lục xung":
-            mot += f" {L('bt_ds.van_xung', _VAN_XUNG)}"
+            mot += (f" {L('bt_ds.van_xung_nho', _VAN_XUNG_NHO)}" if _nho(d["tu_tuoi_thuc"])
+                    else f" {L('bt_ds.van_xung', _VAN_XUNG)}")
         mot += _cau_hai_cach(m1, m2)
         ra.append({"tu_tuoi": d["tu_tuoi_thuc"], "den_tuoi": d["tu_tuoi_thuc"] + 9, "nam_tu": d["tu_nam"],
                    "nam_den": d["den_nam"], "cung": L("bt_ds.tgb.cung", f"{d['can']} {d['chi']}", cc=_cc(d["can"], d["chi"])),
@@ -993,8 +995,9 @@ def _goi_y_hanh(ds: list[str]) -> str:
         k = kb.hanh(h)
         if not k.get("mau"):
             continue
-        phan.append(L("bt_ds.goi_y_hanh", f"{h}: màu {k['mau']}; hướng {k['huong']}; thói quen {k['thoi_quen']}.",
-                      hanh=_hanh(h), mau=k["mau"], huong=k["huong"], thoi_quen=k["thoi_quen"]))
+        # 6b / DUYET-4: không gợi hướng theo hành (có thể rơi đúng hướng xấu Bát trạch) — hướng hợp người theo cung phi.
+        phan.append(L("bt_ds.goi_y_hanh", f"{h}: màu {k['mau']}; thói quen {k['thoi_quen']}.",
+                      hanh=_hanh(h), mau=k["mau"], thoi_quen=k["thoi_quen"]))
         if i == 0 and k.get("nghe"):
             phan.append(L("bt_ds.goi_y_nghe", f"Nghề gần với {h}: {k['nghe']}.", hanh=_hanh(h), nghe=k["nghe"]))
     return " ".join(phan)
@@ -1434,7 +1437,7 @@ def _chuong_nam_nay(pt: dict, tgb: list[dict], ngay_xem: dt.date, hoc: tuple, vt
     loai_qh = ("xung" if any(q["loai"] in _XUNG for q in qh) else "hinh" if any(q["loai"] in _HINH for q in qh)
                else "hop" if any(q["loai"] in _HOP for q in qh) else None)
     if loai_qh:
-        o = kb.nam_quan_he(loai_qh) or {}
+        o = (_nho(pt.get("tuoi")) and kb.nam_quan_he_nho(loai_qh)) or kb.nam_quan_he(loai_qh) or {}
         if o.get("y"):
             cand.append(_hop("diem_manh" if loai_qh == "hop" else "luu_y",
                              o.get("tieu_de") or _tieu_de(o["y"], L("bt_ds.nn.rieng_md", "Điều riêng của năm nay")),
@@ -1570,7 +1573,8 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
                         chi=_ten.ten("chi", ln["chi"]), ds=", ".join(dsc.nhan_co(x) for x in dg)))
         ra.append({"nam": nam, "tuoi": tuoi, "muc": muc, "nhan_muc": kb.nhan_muc(muc), "muc_cach_1": m1, "muc_cach_2": m2,
                    "hai_cach_khac": m1 != m2, "hien_tai": k == 0,
-                   "co": [dsc.co_ra(x, kb.van_han_loi("co", x)) for x in co],
+                   # TUOI-16b: năm người đọc chưa đủ 16 tuổi chỉ giữ lời tục lệ (`y`), không "nên tránh / nên làm" của người lớn
+                   "co": [dsc.co_ra(x, kb.van_han_loi("co", x), chi_y=gd == "nho") for x in co],
                    # MT-ĐS B3: tuổi mụ theo NĂM ÂM LỊCH VIỆT (như /xem-sao-han và Tử vi), không theo năm dương
                    "sao_han": _sao_han_hien(dsc.sao_han_nam(nam - (nam_sinh_am or nam_sinh) + 1, ls.get("_gioi_tinh"))),
                    "mang": mang, "y": y, "nen_tranh": nen_tranh, "nen_lam": nen_lam, "can_cu": cu,

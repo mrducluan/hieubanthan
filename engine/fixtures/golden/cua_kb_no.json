@@ -4,7 +4,7 @@
   "battu_doi_song_kb.json": 33,
   "battu_kb.json": 146,
   "battu_luan_hoi_kb.json": 0,
-  "battu_sach_ghi.json": 246,
+  "battu_sach_ghi.json": 247,
   "chu_y_kb.json": 119,
   "sao_han_kb.json": 17,
   "suc_khoe_kb.json": 16,
@@ -73,7 +73,6 @@
    "thu nhập": 3,
    "trả góp": 1,
    "vay": 2,
-   "vợ chồng": 2,
    "đầu tư": 3,
    "đồng nghiệp": 8
   },
