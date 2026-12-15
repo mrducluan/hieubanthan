@@ -86,6 +86,9 @@ _CAM_SAT = ("đoản mệnh", "đoản thọ", "tổn thọ", "giảm thọ", "t
             "tù tội", "ngồi tù", "hạ tiện", "đê tiện", "ăn mày", "ăn xin", "tàn tật", "tật nguyền", "lăng loàn",
             "phá sản", "giải hạn", "cúng sao", "trấn yểm", "chắc chắn", "bạn sẽ", "sẽ bị", "sẽ gặp", "sẽ mất", "sẽ mắc",
             "số bạn", "đoán bệnh")
+# DUYET-3 (chủ dự án duyệt 2026-12-15): sách nói thẳng "không có con" (全无子, 绝祀, 无后裔, 无子) cũng thuộc nhóm phải nói
+# giảm → "đường con cái muộn và hiếm" + lời khuyên đi khám ở `ham_y` / `viec`. Không bắt "không có con số …".
+_CAM_CON = re.compile(r"(?<![\wÀ-ỹ])không (?:có )?con(?![\wÀ-ỹ])(?! (?:số|cái, không))", re.I)
 
 # Sách chỉ có bản dịch hiện đại → chỉ tóm ý (mục `tom_y: true`); tên hiển thị một chỗ.
 TEN_SACH_TOM_Y = {"duong_trach_tam_yeu": "Dương Trạch Tam Yếu", "bat_trach_minh_kinh": "Bát Trạch Minh Kính"}
@@ -226,6 +229,8 @@ def kiem_sat(t: str) -> list[str]:
     if (x := _CAM_SAT_TU.search(t or "")):
         loi.append(f"`sat` có từ phải nói giảm: «{x.group()}»")
     loi += [f"`sat` có cụm phải nói giảm: «{c}»" for c in _CAM_SAT if c in (t or "").lower()]
+    if (x := _CAM_CON.search(t or "")):
+        loi.append(f"`sat` nói thẳng không có con, phải nói giảm: «{x.group()}»")
     loi += [f"`sat` gợi ý mua vật phẩm: «{c}»" for c in _goi_y_mua(t)]
     if re.search(r"[一-鿿]", t or ""):
         loi.append("`sat` còn chữ Hán")

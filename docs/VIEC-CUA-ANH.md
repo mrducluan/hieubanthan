@@ -13,8 +13,9 @@
 
 - [x] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-tuvi-goc.md` (79 câu: `tuvi_kb`, `tuvi_cach_cuc`, `tuvi_sach_ghi`) →
       đạt thì em ghi sổ duyệt `may_soat_noi_dung` cho ba tệp. (Anh duyệt 2026-12-15, đã ghi sổ.)
-- [ ] Quyết mục "Còn mở" 1 (câu sách nói thẳng "không có con" — em đề xuất nói giảm) và 2 (năm cách cục điều kiện khác
-      sách — đổi phép nhận diện, tăng `ENGINE_VERSION`).
+- [x] Quyết mục "Còn mở" 1 (nói giảm "không có con") và 2 (năm cách cục theo sách, `ENGINE_VERSION` 0.1.11): anh đồng ý
+      2026-12-15, em đã làm (PR DUYET-3b).
+- [x] Anh báo đã đọc trọn `tuvi_doi_song_kb` (~6.100 câu) và ba tệp gốc → sổ duyệt nâng lên `chu_du_an`.
 - [x] Không cần deploy theo thứ tự; không migration.
 
 ## DUYET-2 — duyệt kho tri thức theo độ phơi (2026-12-15)

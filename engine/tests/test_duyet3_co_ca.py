@@ -35,3 +35,24 @@ def test_chu_thuong_khong_bi_doc_thanh_ten_sao():
 
 def test_co_ca_khong_nguon_nang_cung_bi_bo():
     assert "co_ca" not in sach_xua.bo_co_ca_nang({"ma": "cu_phung_tu_sat", **KB["cu_phung_tu_sat"]})      # "lưu phối viễn phương" — tù ngục
+
+
+def test_sach_noi_thang_khong_co_con_phai_noi_giam():
+    """DUYET-3 (chủ dự án duyệt 2026-12-15): câu sách nói thẳng "không có con" thuộc nhóm phải nói giảm."""
+    from app.kb import sach_ghi
+    assert sach_ghi.kiem_sat("Sách ghi: gặp sát tinh thì hoàn toàn không có con.")
+    assert sach_ghi.kiem_sat("về già không con, nhưng sống càng lâu")
+    assert not sach_ghi.kiem_sat("Sách ghi: gặp sát tinh thì đường con cái muộn và hiếm.")
+    assert not sach_ghi.kiem_sat("Không có con số nào hứa giàu.")
+
+
+def test_nam_cach_cuc_theo_sach():
+    """DUYET-3 — năm cách đổi điều kiện theo Toàn Thư; lời KB nêu đúng điều kiện mới."""
+    import json
+    from pathlib import Path
+    c = json.loads((Path(__file__).parents[1] / "app/kb/data/tuvi_cach_cuc.json").read_text("utf-8"))["cach"]
+    assert "Thân hoặc Mùi" in c["hung_tu_can_nguyen"]["dieu_kien"] and c["hung_tu_can_nguyen"]["ten_han"] == "雄宿朝元"
+    assert "Thìn/Tuất" in c["tuong_tinh_dac_dia"]["dieu_kien"] and "Dần" not in c["tuong_tinh_dac_dia"]["dieu_kien"]
+    assert "sáng" in c["hoa_tham"]["dieu_kien"]
+    assert "Lộc Tồn" in c["tai_loc_giap_ma"]["dieu_kien"]
+    assert "kẹp" in c["tu_vi_co_quan"]["dieu_kien"]

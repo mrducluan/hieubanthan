@@ -60,7 +60,7 @@
 ],
 "cach_cuc_doi_thuong/hoa_ky_thu_menh": [
 59,
-5
+6
 ],
 "cach_cuc_doi_thuong/hoa_linh_giap_menh": [
 7,
@@ -75,8 +75,8 @@
 0
 ],
 "cach_cuc_doi_thuong/hung_tu_can_nguyen": [
-0,
-0
+3,
+1
 ],
 "cach_cuc_doi_thuong/khoa_minh_loc_am": [
 0,
@@ -103,7 +103,7 @@
 6
 ],
 "cach_cuc_doi_thuong/liem_sat_duong": [
-10,
+11,
 2
 ],
 "cach_cuc_doi_thuong/liem_trinh_van_vu": [
@@ -119,7 +119,7 @@
 0
 ],
 "cach_cuc_doi_thuong/linh_xuong_da_vu": [
-2,
+3,
 0
 ],
 "cach_cuc_doi_thuong/loc_hop_uyen_uong": [
@@ -235,8 +235,8 @@
 0
 ],
 "cach_cuc_doi_thuong/ta_huu_giap_menh": [
-9,
-2
+8,
+1
 ],
 "cach_cuc_doi_thuong/tai_loc_giap_ma": [
 0,
@@ -3727,7 +3727,7 @@
 0
 ],
 "sao_linh_vuc/Thiên Tướng/Phúc Đức/sang/manh": [
-59,
+58,
 10
 ],
 "sao_linh_vuc/Thiên Tướng/Phụ Mẫu/ham/de_vap": [
@@ -6003,19 +6003,19 @@
 0
 ],
 "than_cu/Phúc Đức/loi_khuyen": [
-143,
+142,
 20
 ],
 "than_cu/Phúc Đức/y": [
-143,
+142,
 20
 ],
 "than_cu/Quan Lộc/loi_khuyen": [
-147,
+146,
 21
 ],
 "than_cu/Quan Lộc/y": [
-147,
+146,
 21
 ],
 "than_cu/Thiên Di/loi_khuyen": [
@@ -6027,12 +6027,12 @@
 20
 ],
 "than_cu/Tài Bạch/loi_khuyen": [
-128,
-24
+127,
+23
 ],
 "than_cu/Tài Bạch/y": [
-128,
-24
+127,
+23
 ],
 "tuan_triet/Huynh Đệ/loi_khuyen": [
 34,
