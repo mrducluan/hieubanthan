@@ -529,3 +529,19 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None) -> dict:
             "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o),
             "noi_bat": _noi_bat(pt, ds_o, lon), "trich": [t for t in _k("trich") or [] if lon or "妻" not in t["han"]], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
             "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}
+
+
+def cau_cham_nam(ls: dict, nam: int, lon: bool, toi_da: int = 2) -> list[str]:
+    """Hướng C — một năm (lưu niên) chạm chữ nào trong lá số, nói bằng lời (cùng phép `_cham_nam` / `_cau_cham` của bản
+    đồ — một nguồn): "Xung chữ Ngọ ở trụ ngày: chuyện vợ chồng có dịch chuyển, thay đổi." Không mang mức."""
+    ln = mr_calc.luu_nien(ls, nam)
+    o_theo = {o["ma"]: o for o in _o_ds(ls)}
+    return _cau_cham(_cham_nam(ln["can"], ln["chi"], ls, ln["quan_he"], 4), o_theo, lon)[:toi_da]
+
+
+def cau_cham_van(ls: dict, k: int, lon: bool, toi_da: int = 2) -> list[str]:
+    """Như `cau_cham_nam` cho đại vận thứ `k` (đúng phép tính khối đại vận của bản đồ)."""
+    d = ls["dai_van"]["ds"][k]
+    q = mr_calc.quan_he([*ls["tru"], {"can": d["can"], "chi": d["chi"]}], [*mr_calc.TEN_TRU, "đại vận"])
+    o_theo = {o["ma"]: o for o in _o_ds(ls)}
+    return _cau_cham(_cham_nam(d["can"], d["chi"], ls, q, 4), o_theo, lon)[:toi_da]

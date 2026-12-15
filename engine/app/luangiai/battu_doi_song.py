@@ -1211,8 +1211,20 @@ def _cau_van(vt: dict, khoa: str, g: dict, **bien) -> str:
                          "nam_tu": g["nam_tu"], "nam_den": g["nam_den"], **bien})
 
 
-def _chuong_cuoc_doi(tgb: list[dict], nam_xem: int, hoc: tuple, vt: dict) -> dict:
+def _chuong_cuoc_doi(tgb: list[dict], nam_xem: int, hoc: tuple, vt: dict, pt: dict | None = None) -> dict:
     cand = []
+    lon_doc = pt is None or (99 if pt.get("tuoi") is None else pt["tuoi"]) >= config.TUOI_NGUOI_LON
+
+    def cham(g: dict) -> str:
+        """Hướng C: mười năm này chạm chữ nào trong lá số (bản đồ lá số đã tính — một nguồn). Không đổi mức."""
+        if pt is None:
+            return ""
+        from app.luangiai import battu_ban_do as bd   # noqa: PLC0415 — bd nhập module này
+        k = tgb.index(g)
+        if k >= len(pt["ls"]["dai_van"]["ds"]):
+            return ""
+        ds = bd.cau_cham_van(pt["ls"], k, lon_doc and g["den_tuoi"] >= config.TUOI_NGUOI_LON)
+        return (" " + " ".join(ds)) if ds else ""
 
     def cau(g: dict) -> str:
         return L("bt_ds.cd.cau", f"Từ {g['tu_tuoi']} đến {g['den_tuoi']} tuổi ({_thang_nam(g['tu_ngay'])}–{_thang_nam(g['den_ngay'])}): "
@@ -1240,19 +1252,20 @@ def _chuong_cuoc_doi(tgb: list[dict], nam_xem: int, hoc: tuple, vt: dict) -> dic
     for j, (k, vai, ten) in enumerate(cap):
         if 0 <= k < len(tgb):
             g = tgb[k]
-            cand.append(_hop("thoi_diem", ten, f"{cau(g)} {g['mot_cau']}", cu(g), ma(g, vai), 3.0 - 0.5 * j,
+            cand.append(_hop("thoi_diem", ten, f"{cau(g)} {g['mot_cau']}{cham(g)}", cu(g), ma(g, vai), 3.0 - 0.5 * j,
                              muc=g["muc"], tu_tuoi=g["tu_tuoi"], den_tuoi=g["den_tuoi"]))
     da_noi = {k for k, _, _ in cap}
     sap = [g for k, g in enumerate(tgb) if k not in da_noi and g["nam_den"] >= nam_xem and g["nam_tu"] <= nam_xem + 30]
     thuan = next((g for g in sap if g["muc"] == "thuan"), None)
     chu_dong = next((g for g in sap if g["muc"] == "can_chu_dong"), None)
     if thuan:
-        cand.append(_hop("diem_manh", L("bt_ds.cd.tan_dung", "Giai đoạn nên tận dụng"), f"{cau(thuan)} {thuan['mot_cau']}", cu(thuan),
+        cand.append(_hop("diem_manh", L("bt_ds.cd.tan_dung", "Giai đoạn nên tận dụng"), f"{cau(thuan)} {thuan['mot_cau']}{cham(thuan)}", cu(thuan),
                          ma(thuan, "manh"), 2.0, tu_tuoi=thuan["tu_tuoi"], den_tuoi=thuan["den_tuoi"]))
     if chu_dong:
         k = _van_kb(chu_dong["thap_than"], chu_dong["tu_tuoi"])
         cand.append(_hop("luu_y", L("bt_ds.cd.chuan_bi", "Giai đoạn nên chuẩn bị trước"),
-                         f"{cau(chu_dong)} {k['de_vap'] or L('bt_ds.cd.nhieu_suc', 'Việc thường cần nhiều sức hơn bạn tính.')}",
+                         f"{cau(chu_dong)} {k['de_vap'] or L('bt_ds.cd.nhieu_suc', 'Việc thường cần nhiều sức hơn bạn tính.')}"
+                         f"{cham(chu_dong)}",
                          cu(chu_dong),
                          ma(chu_dong, "vap"), 2.0, huong=k["nen_chu_dong"], tu_tuoi=chu_dong["tu_tuoi"],
                          den_tuoi=chu_dong["den_tuoi"]))
@@ -1523,6 +1536,11 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
         nhan = o.get("nhan") if muc != "can_bang" else None
         y = L("bt_ds.vh.y", f"Năm {nam}, {_thuong_dau(y)}", nam=nam, y=_thuong_dau(y)) \
             + _cau_hai_cach(m1, m2, L("bt_ds.hai_cach.cho_nam", f"năm {nam}", nam=nam))
+        from app.luangiai import battu_ban_do as bd   # noqa: PLC0415 — bd nhập module này
+        lon_n = tuoi_g >= config.TUOI_NGUOI_LON
+        # câu đã nói ở chương "Các giai đoạn cuộc đời" (vận chạm đúng chữ ấy, cùng kiểu) không lặp ở hộp năm
+        da_van = {c for i in range(len(ls["dai_van"]["ds"])) for c in bd.cau_cham_van(ls, i, lon_n, 99)}
+        cham_tru = [c for c in bd.cau_cham_nam(ls, nam, lon_n, 99) if c not in da_van][:2]
         cu = [L("bt_ds.vh.cu_nam", f"Năm {nam} {ln['can']} {ln['chi']} (tính từ Lập xuân, {ln['thap_than']}); cách 1: "
                 f"{kb.nhan_muc(m1).lower()}, cách 2: {kb.nhan_muc(m2).lower()} → {kb.nhan_muc(muc)}", nam=nam,
                 cc=_cc(ln["can"], ln["chi"]), tt=_tt(ln["thap_than"]), muc_1=kb.nhan_muc(m1).lower(),
@@ -1545,7 +1563,8 @@ def dong_muoi_nam(pt: dict, tgb: list[dict], nam0: int, nam_sinh: int, vt: dict 
                    # MT-ĐS B3: tuổi mụ theo NĂM ÂM LỊCH VIỆT (như /xem-sao-han và Tử vi), không theo năm dương
                    "sao_han": _sao_han_hien(dsc.sao_han_nam(nam - (nam_sinh_am or nam_sinh) + 1, ls.get("_gioi_tinh"))),
                    "mang": mang, "y": y, "nen_tranh": nen_tranh, "nen_lam": nen_lam, "can_cu": cu,
-                   "_tt": tt, "_gd": gd, "_k": k, "_diem": _SO_MUC[m1] + _SO_MUC[m2], "_nhan": nhan})
+                   "_tt": tt, "_gd": gd, "_k": k, "_diem": _SO_MUC[m1] + _SO_MUC[m2], "_nhan": nhan,
+                   "_cham": cham_tru})
     for g in ra:
         g["_hop"] = _hop_nam(g)
     return ra
@@ -1565,8 +1584,9 @@ def _hop_nam(g: dict) -> list[dict]:
     gd = "nho" if g["_gd"] == "nho" else g["_gd"]
     if g["muc"] == "can_chu_dong":
         o = _loi_bt(g["_tt"], "can", g["_gd"])
-        nd = g["y"] + (L("bt_ds.vh.nen_tranh", f" Nên tránh: {_thuong_dau(g['nen_tranh'])}.", y=_thuong_dau(g["nen_tranh"]))
-                       if g["nen_tranh"] else "")
+        nd = g["y"] + "".join(" " + c for c in g.get("_cham") or []) \
+            + (L("bt_ds.vh.nen_tranh", f" Nên tránh: {_thuong_dau(g['nen_tranh'])}.", y=_thuong_dau(g["nen_tranh"]))
+               if g["nen_tranh"] else "")
         ra.append(_hop("luu_y", L("bt_ds.vh.td_can", f"Năm {nam}: {o.get('nhan') or 'nên đi chậm'}", nam=nam,
                                   nhan=o.get("nhan") or L("bt_ds.vh.di_cham", "nên đi chậm")), nd, g["can_cu"][:2],
                        _mm("van_han", slug(TT_NHOM[g["_tt"]]) if gd == "nho" else tt, "can", gd), 3.0 - 0.01 * k,
@@ -1574,8 +1594,9 @@ def _hop_nam(g: dict) -> list[dict]:
                        if g["nen_lam"] else None, _vai="can", nam=nam, muc=g["muc"]))
     elif g["muc"] == "thuan":
         o = _loi_bt(g["_tt"], "thuan", g["_gd"])
-        nd = g["y"] + (L("bt_ds.vh.nen_lam_cau", f" Nên làm: {_thuong_dau(g['nen_lam'])}.", y=_thuong_dau(g["nen_lam"]))
-                       if g["nen_lam"] else "")
+        nd = g["y"] + "".join(" " + c for c in g.get("_cham") or []) \
+            + (L("bt_ds.vh.nen_lam_cau", f" Nên làm: {_thuong_dau(g['nen_lam'])}.", y=_thuong_dau(g["nen_lam"]))
+               if g["nen_lam"] else "")
         ra.append(_hop("diem_manh", L("bt_ds.vh.td_thuan", f"Năm {nam}: {o.get('nhan') or 'năm thuận'}", nam=nam,
                                       nhan=o.get("nhan") or L("bt_ds.vh.nam_thuan", "năm thuận")), nd, g["can_cu"][:2],
                        _mm("van_han", slug(TT_NHOM[g["_tt"]]) if gd == "nho" else tt, "thuan", "nho" if gd == "nho" else ""),
@@ -1837,7 +1858,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
         elif ma == "ngu_hanh":
             c = _chuong_ngu_hanh(pt, cm, hoc, da_dung)
         elif ma == "cuoc_doi":
-            c = _chuong_cuoc_doi(tgb, ngay_xem.year, hoc, vt)
+            c = _chuong_cuoc_doi(tgb, ngay_xem.year, hoc, vt, pt)
         elif ma == "su_nghiep":
             c = _chuong_su_nghiep(cm, pt, hoc, da_dung)
         elif ma == "tinh_cam":
