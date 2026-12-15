@@ -34,4 +34,4 @@ def test_chu_thuong_khong_bi_doc_thanh_ten_sao():
 
 
 def test_co_ca_khong_nguon_nang_cung_bi_bo():
-    assert "co_ca" not in sach_xua.bo_co_ca_nang(KB["cu_phung_tu_sat"])      # "lưu phối viễn phương" — tù ngục
+    assert "co_ca" not in sach_xua.bo_co_ca_nang({"ma": "cu_phung_tu_sat", **KB["cu_phung_tu_sat"]})      # "lưu phối viễn phương" — tù ngục

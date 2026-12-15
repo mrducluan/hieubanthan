@@ -126,7 +126,7 @@ def test_nguoi_khac_khong_luan_ma_hoi_dong_y():
 
 def test_hop_hon_khong_phan_khac():
     out = tv.tra_loi("Tuổi Tý và tuổi Ngọ có kỵ nhau không?", "tham_khao", SINH, XEM)
-    assert "không phán" in out["cau_tra_loi"]
+    assert "không phải lời phán" in out["cau_tra_loi"]
 
 
 def test_sao_cung_khong_can_la_so():
