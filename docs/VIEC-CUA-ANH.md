@@ -1913,3 +1913,8 @@ pixel chặn localhost, AddToCart). Việc của anh, theo thứ tự:
 - [ ] **GD-1 đợt 3** — chạy migration **0039** (`supabase/migrations/0039_gia_dinh.sql`) trong Supabase → SQL Editor để nút "Lưu nhà mình vào
   tài khoản" hoạt động (chưa chạy thì nút báo lỗi nhẹ, trang vẫn chạy). Bảng chỉ nhận vai + năm sinh + giới tính. Anh đã quyết (16/11/2026): năm sinh người trong gia đình được lưu và xem trên
   hieuban khi người dùng tự tích đồng ý. Kiểm: `/quan-tri` thẻ "Migration Supabase" có dòng 0039.
+
+## ĐO-6. Cửa cho agent (2026-12-15, `docs/CUA-AGENT.md`)
+
+- [ ] Cho em biết con bot bình luận chạy ở repo / dịch vụ nào, để em đổi nó sang gọi `/v1/agent/hoi` thay cho kho riêng.
+- [ ] Khi nối bot: đặt env `ENGINE_AGENT_KEY` (≥ 32 ký tự ngẫu nhiên) trên Render engine và đưa cùng khoá cho bot. Chưa đặt thì cửa đóng.
