@@ -333,6 +333,476 @@
     "ten_chuong": "Submitting Documents",
     "y": "For papers, applications and proposals, the book takes the documents line (Parent) as the key. When it is strong, sits on your line or connects with it, what you submit is more likely to be accepted.",
     "am": null
+   },
+   "that_thoat": {"sach": "Huang Jin Ce (The Golden Strategy)", "ten_chuong": "Loss and Theft", "am": null, "y": "For a lost item the book reads the Wife-Wealth line (the item): if this line is strong and present, the item has not gone far; if it is empty or missing, it is hard to recover."}
+  }
+ },
+ "sach_cau_truc": {
+  "sach": {
+   "hks": "Huang Jin Ce (The Golden Strategy)",
+   "tsbd": "Zeng Shan Bu Yi (The Revised Book of Divination)"
+  },
+  "muc": {
+   "tai_vuong_phuc_hung": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "In your hexagram the wealth line (Wife-Wealth) and the line that produces wealth (Offspring) are both strong. Both books say: when money is strong and its source is full, public or private matters tend to go as you wish."
+   },
+   "tai_den_the": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The wealth line in your hexagram turns toward your own line (it produces, combines with or controls your Self line, or sits on it). Both books say: when money comes to you, it is easy to get in the end. The old note quoted in the Zeng Shan Bu Yi lists these four ways; Ye He adds not to apply them rigidly."
+   },
+   "tai_phuc_hoa_tai": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The Offspring line (the source of money) is moving and changes into the wealth line. Both books say: when the source turns into money, profit keeps flowing, like steady customers or a product that keeps selling."
+   },
+   "tai_huynh_hoa_quy": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "In your hexagram the Siblings line (people who share the money) and the Officer-Ghost line are both moving. Both books say: money tends to be split away and there are quarrels too. When you discuss money with others, be clear, keep a record and avoid arguing in the heat of the moment."
+   },
+   "tai_huynh_nhieu": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Two or more Siblings lines are moving in your hexagram. The two books disagree: the Huang Jin Ce says too many Siblings lines no longer harm money; the Zeng Shan Bu Yi (Jue Zi) rejects this and says money is still lost on the days those lines enter the tomb or are controlled. The system does not pick a side."
+   },
+   "tai_khong_phuc_yeu": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The wealth line is empty (void or broken by the month) and the source line is weak. The book says: with empty money and a dried-up source, any way of trading goes against your wish. Take care not to add capital yet; collect what is still owed first."
+   },
+   "tai_the_huynh": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your own line (Self) carries Siblings, the line that shares and drains money. The Zeng Shan Bu Yi says: when your line carries Siblings, seeking money is hard (it adds that this is not always a worry, for example when the day or month carries wealth). Take care to check what must be shared or spent before counting the profit."
+   },
+   "tai_phu_hoa_tai": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Parents line (paperwork, effort) is moving and changes into the wealth line. The book says: you gain only through hard work. There is profit, but it comes from effort and not quickly."
+   },
+   "tai_hoa_quy": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The wealth line is moving but changes into Officer-Ghost. The book says: guard against loss and worry. Take care to keep contracts and receipts clear, and do not put your money into one large item yet."
+   },
+   "ht_ung_sinh_the": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your partner's line (Response) produces your line (Self). The book says: the other side brings benefit to you. This partnership leans toward you being helped."
+   },
+   "ht_ung_khac_the": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your partner's line controls your line. The book says: you may be kept in the dark. Take care to put contributions and shares in writing and check the books regularly."
+   },
+   "ht_the_khac_ung": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line controls your partner's line. The book says: the other side follows your wishes. You hold the deciding hand; use it clearly and fairly."
+   },
+   "ht_the_ung_khong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line and your partner's line combine, but one of them is empty. Both books say: an empty combination is a hollow one; promises are hard to rely on and each side keeps something back. Take care not to sign a large commitment until both sides state their terms clearly."
+   },
+   "ht_huynh_dong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The Siblings line (people who share) is moving. The two books disagree: the Huang Jin Ce says a partnership need not mind Siblings; the Zeng Shan Bu Yi says Siblings moving, or sitting on either side's line, is not good. The system does not pick a side; agree on the shares before putting money in."
+   },
+   "cd_tu_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Offspring line, which controls the position line, is moving. The book says: beware of being demoted or losing the post. Take care to follow procedures, keep your paperwork complete and avoid clashes with superiors for now."
+   },
+   "cd_huynh_dong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The Siblings line is moving. Both books say: beware of a cut in pay or income from work. Take care to review bonuses and allowances, and do not commit to large spending based on future income."
+   },
+   "cd_phu_khong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Parents line, the line of decisions and appointment letters, is empty. The book says: do not expect the decision soon. Take care to ask for the timeline and have your file ready while you wait."
+   },
+   "cd_quan_vang": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "No Officer-Ghost line (the position line) appears in the hexagram. The book says: it is not the time to think of promotion. Put your effort into the work you have so the results show first."
+   },
+   "cd_quan_tien": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line is strong and the position line (Officer-Ghost) moves and advances. The book counts this among the signs of promotion."
+   },
+   "cd_the_dong_khong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line is moving and empty. The book says: you will not hold this post long. If you are thinking of moving on, prepare your next step before you leave."
+   },
+   "tc_phu_vuong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Parents line, the line of the exam paper, is strong. The book says: the work you produce is solid. Keep studying at the current pace."
+   },
+   "tc_tai_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Wife-Wealth line, which controls the exam line, is moving. The book says: passing is hard. Take care to cut back on side work and money matters for now and put your effort into study."
+   },
+   "tc_tu_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Offspring line, which controls the rank line, is moving. The book says: it is hard to expect your name on the list. Take care to limit long leisure and break your study plan into small steps."
+   },
+   "tc_luc_hop": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your hexagram is a Six Harmonies hexagram. The book says: this time you are likely to be ranked near the top."
+   },
+   "tc_luc_xung": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your hexagram is a Six Clashes hexagram. The book says: passing this time is hard. Take care to review your weak parts and plan for the next round."
+   },
+   "hn_ung_sinh_the": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The other person's line (Response) produces your line. The book says: the other side is willing and the bond comes about easily. That person leans toward you."
+   },
+   "hn_the_ung_hop": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line and the other person's line combine. The book says: in the end the match comes together."
+   },
+   "hn_the_khac_ung": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line controls the other person's line. The book says: it would come about only by pressure. Take care to ask what that person really wants and do not push."
+   },
+   "hn_the_ung_khong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Both your line and the other person's line are empty. Both books say: nothing is settled on either side, so a lasting bond is hard to plan now. Take care not to rely on promises; give both of you time to be sure."
+   },
+   "hn_luc_hop": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Your hexagram is a Six Harmonies hexagram. Both books say: for love and marriage this is the most favorable and easiest to bring about; the Zeng Shan Bu Yi adds that the Wife-Wealth and Officer lines should also be strong for it to be fully good."
+   },
+   "hn_luc_xung": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Your hexagram is a Six Clashes hexagram. Both books say: love matters under this hexagram are hard and prone to friction. Take care to slow down and say clearly what each of you needs before going further."
+   },
+   "hn_the_tien": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line moves and advances. The book says: the matter will come about."
+   },
+   "hn_the_thoai": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line moves but retreats. The book says: in the end it is hard to bring about. Take care to check your own heart first and do not promise while you still hesitate."
+   },
+   "dx_the_khac_ung": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line controls the line of the destination (Response). Both books say: near or far, it is good to go; you will be in control where you arrive."
+   },
+   "dx_ung_khac_the": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The destination line controls your line. Both books say: the trip is not favorable, for work or private matters. If you can, postpone; if you must go, prepare your papers, lodging and contacts carefully."
+   },
+   "dx_the_suy": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line is weak. The book says: it is hard to bear the wind and rain of a long road. Take care to plan a light schedule and rest well during the trip."
+   },
+   "dx_tu_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Offspring line, the protecting line, is moving. The book says: troubles melt away. The journey is well protected."
+   },
+   "dx_the_huynh_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line carries Siblings and is moving. The book says: travel will cost a lot. Take care to set a trip budget and keep a reserve."
+   },
+   "tt_quan_phu_vuong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The Officer-Ghost line (the authority) and the Parents line (petitions, files) are both strong. Both books say: your papers are accepted and the matter is heard fairly. Still ask a lawyer to be clear about your rights."
+   },
+   "tt_tai_dong": {
+    "nguon": [
+     {
+      "am": null
+     },
+     {
+      "am": null
+     }
+    ],
+    "y": "The Wife-Wealth line, which controls the petition line, is moving. Both books say: filing or presenting your case now is likely wasted effort (the Zeng Shan Bu Yi names the case where Wife-Wealth and Offspring move together). Take care to ask a lawyer and try mediation before filing."
+   },
+   "tt_the_vuong_ung_suy": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line is strong and the other side's line (Response) is weak. The book says: your side should be strong and the other side weak; this leans your way."
+   },
+   "tt_the_khong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line is empty. The book says: you yourself want to end the dispute. If that is true, settling is the lightest path."
+   },
+   "tt_ung_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The other side's line is moving. The book says: the other side is full of tactics and changes course. Take care to keep evidence and record every exchange."
+   },
+   "nc_phu_the": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "Your line carries Parents (the house) and that line is strong. The book says: this place is peaceful and good to live in for a long time."
+   },
+   "nc_tai_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Wife-Wealth line, which controls the house line, is moving. The book says: better to look elsewhere. Take care to view a few more places before paying a deposit."
+   },
+   "nc_phu_thoai": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The house line moves and retreats. The book says: after buying, the place tends to wear down. Take care to inspect the structure and papers carefully before paying."
+   },
+   "nc_phu_khong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The house line is empty. The Huang Jin Ce describes a house with this line empty as a rented house, not truly yours; applying it to buying is an extension of that line. Take care to check the ownership papers and hold off on a deposit until the title is clear."
+   },
+   "md_tai_khong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The line of the lost item is empty. The book says: let it go and stop searching. If it is documents or bank cards, report and block them right away, then set the search aside."
+   },
+   "md_tai_vuong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The line of the lost item is strong by day and month. The book says: it is not gone for good and can be found. Search carefully where you usually keep things."
+   },
+   "md_tai_the_tinh": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The line of the item sits on your own line and does not move. The book says: the thing is still around you; no harm done."
+   },
+   "md_tai_mo": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The line of the item moves and enters its tomb. The book says: it is hidden deep, so you have not seen it. Look in closed places: cupboards, boxes, bags you rarely use."
+   },
+   "md_huynh_dong": {
+    "nguon": [
+     {
+      "am": null
+     }
+    ],
+    "y": "The Siblings line, the line that takes wealth away, is moving. The book says: it is hard to recover. If the item is valuable, report it to the authorities and lock any related accounts."
    }
   }
  }

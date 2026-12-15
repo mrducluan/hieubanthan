@@ -142,6 +142,8 @@ SO: dict[str, dict] = {
         "tinh_chat_que": _nv("tang_san_boc_dich.json", "tests/test_kt_tt5_tinh_chat_que.py::test_trich_la_nguyen_van_va_kb_du_loi"),
         "sach_xua_viec": _nv("tang_san_boc_dich.json", "tests/test_ws5_sach_xua_kinhdich.py::test_cau_la_nguyen_van_trong_dung_chuong",
                              "WS-5: câu Tăng San Bốc Dịch theo chương ứng với việc; lời Việt là tóm ý"),
+        "sach_cau_truc": _nv("hoang_kim_sach.json", "tests/test_do7_sach_kinhdich_cau_truc.py::test_cau_la_nguyen_van_trong_dung_chuong",
+                             "ĐO-7: câu Hoàng Kim Sách + Tăng San Bốc Dịch gắn theo cấu trúc quẻ (hai kho nguồn); lời Việt là nháp chờ duyệt"),
         "mau": {"muc": "bien_tap"}, "kieu_cau": {"muc": "bien_tap"}}},
     "kinhdich_doi_song.json": {"mang": "kinhdich", "muc": "bien_tap"},
     "bo_sung_que.json": {"mang": "kinhdich", "muc": "bien_tap"},
