@@ -405,7 +405,7 @@ def _cham_nam(i_can: str, i_chi: str, ls: dict, quan_he: list[dict], tru_moi: in
     return [{"o": ma, "loai": g} for ma, g in sorted(ra.items(), key=lambda x: MA_O.index(x[0]))]
 
 
-def _cau_cham(ch: list[dict], ds_o: dict, lon: bool) -> list[str]:
+def _cau_cham(ch: list[dict], ds_o: dict, lon: bool, hai: bool = False) -> list:
     """`lon` theo TUỔI CỦA NĂM / VẬN đang nói (vận tuổi nhỏ không nói "chuyện vợ chồng"). Cùng một chữ lặp ở nhiều trụ, cùng
     kiểu chạm → gộp một dòng ("ba chữ Ngọ ở trụ năm, trụ ngày và trụ giờ")."""
     nhom: dict[tuple[str, str, str], list[dict]] = {}
@@ -418,10 +418,12 @@ def _cau_cham(ch: list[dict], ds_o: dict, lon: bool) -> list[str]:
         ngan = danh_sach([_ngan(o["tru"], o["hang"], lon) for o in ds])
         ve = _m("nam_ve", loai).format(ngan=ngan)
         if len(ds) == 1:
-            ra.append(_k("thoi_gian", "cham").format(loai_y=hoa_dau(_m("nam_y", loai)), chu=chu, tru=_ten_tru(ds[0]["tru"]), ve=ve))
+            kt = (_k("thoi_gian", "cham").format(loai_y=hoa_dau(_m("nam_y", loai)), chu=chu, tru=_ten_tru(ds[0]["tru"]), ve=ve))
         else:
-            ra.append(_k("thoi_gian", "cham_nhom").format(loai_y=hoa_dau(_m("nam_y", loai)), so=_k("so_chu", str(len(ds))) or len(ds),
+            kt = (_k("thoi_gian", "cham_nhom").format(loai_y=hoa_dau(_m("nam_y", loai)), so=_k("so_chu", str(len(ds))) or len(ds),
                                                            chu=chu, tru=danh_sach([_ten_tru(o["tru"]) for o in ds]), ve=ve))
+        # `hai`: (câu đời thường — chỉ phần đời bị chạm, không tên chữ / tên trụ; câu đầy đủ cho "Vì sao nói vậy")
+        ra.append((hoa_dau(ve).rstrip(".") + ".", kt) if hai else kt)
     return ra
 
 
@@ -529,3 +531,19 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None) -> dict:
             "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o),
             "noi_bat": _noi_bat(pt, ds_o, lon), "trich": [t for t in _k("trich") or [] if lon or "妻" not in t["han"]], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
             "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}
+
+
+def cau_cham_nam(ls: dict, nam: int, lon: bool, toi_da: int = 2, hai: bool = False) -> list:
+    """Hướng C — một năm (lưu niên) chạm chữ nào trong lá số, nói bằng lời (cùng phép `_cham_nam` / `_cau_cham` của bản
+    đồ — một nguồn): "Xung chữ Ngọ ở trụ ngày: chuyện vợ chồng có dịch chuyển, thay đổi." Không mang mức."""
+    ln = mr_calc.luu_nien(ls, nam)
+    o_theo = {o["ma"]: o for o in _o_ds(ls)}
+    return _cau_cham(_cham_nam(ln["can"], ln["chi"], ls, ln["quan_he"], 4), o_theo, lon, hai)[:toi_da]
+
+
+def cau_cham_van(ls: dict, k: int, lon: bool, toi_da: int = 2, hai: bool = False) -> list:
+    """Như `cau_cham_nam` cho đại vận thứ `k` (đúng phép tính khối đại vận của bản đồ)."""
+    d = ls["dai_van"]["ds"][k]
+    q = mr_calc.quan_he([*ls["tru"], {"can": d["can"], "chi": d["chi"]}], [*mr_calc.TEN_TRU, "đại vận"])
+    o_theo = {o["ma"]: o for o in _o_ds(ls)}
+    return _cau_cham(_cham_nam(d["can"], d["chi"], ls, q, 4), o_theo, lon, hai)[:toi_da]
