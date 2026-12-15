@@ -46,7 +46,7 @@
   },
   "ket": {
    "nhan": "the matter has reached its end",
-   "y": "the line text stands at the extreme: the matter has come to its close, and dragging it on will spoil it",
+   "y": "the line text stands at the extreme: the matter has come to its close, and dragging it on mostly wastes effort",
    "vap": "refusing to close something that has run out of steam",
    "nen": "wrap it up neatly, learn from it, and save your energy for what comes next"
   }
@@ -91,7 +91,7 @@
    "ten": "when",
    "cau_dau": {
     "co": "The matter has momentum and the timing is close: {ly_do}.",
-    "dieu_kien": "It will come, but it needs one more beat: {ly_do}.",
+    "dieu_kien": "It may come, but it needs one more beat: {ly_do}.",
     "chua_voi": "Not right now: {ly_do}.",
     "chua": "No clear date in sight for now: {ly_do}."
    }
@@ -99,10 +99,10 @@
   "cach_lam": {
    "ten": "how should I go about it",
    "cau_dau": {
-    "co": "The right way now is to {nen}: {ly_do}.",
-    "dieu_kien": "The right way now is to {nen}: {ly_do}.",
-    "chua_voi": "The right way now is to {nen}: {ly_do}.",
-    "chua": "The right way now is to {nen}: {ly_do}."
+    "co": "A good way now is to {nen}: {ly_do}.",
+    "dieu_kien": "A good way now is to {nen}: {ly_do}.",
+    "chua_voi": "A good way now is to {nen}: {ly_do}.",
+    "chua": "A good way now is to {nen}: {ly_do}."
    }
   },
   "tong_quat": {
@@ -145,7 +145,7 @@
   },
   "tien_no": {
    "ten": "the line that stands for the money",
-   "ten_ky": "the line for the debtor, or whoever drains the money"
+   "ten_ky": "the line for money draining away, or someone competing for a share"
   },
   "mua_nha": {
    "ten": "the line that stands for the house and its title deed",
@@ -200,20 +200,20 @@
    "ten": "the line that stands for that friend"
   },
   "khac": {
-   "ten": "the line that stands for the matter you asked about"
+   "ten": "the line for the other side, the object of the matter"
   }
  },
  "the_ung": {
-  "ung_sinh_the": "{nguoi} is turning toward you and wants to support you",
-  "the_sinh_ung": "you are the one giving more; {nguoi} is receiving more than giving",
+  "ung_sinh_the": "the situation leans toward {nguoi}'s side supporting you",
+  "the_sinh_ung": "you are the side giving more; {nguoi}'s side is in the receiving position",
   "ung_khac_the": "{nguoi} is putting pressure on you; it is not smooth yet",
   "the_khac_ung": "you hold the initiative, but it is easy to push {nguoi} too hard",
   "ty_hoa": "the two sides are evenly matched — whether it goes well depends on whether you have spoken openly with each other"
  },
  "trang_thai_nguoi_kia": {
-  "tuan_khong": "{nguoi} is not really present in this yet — their heart is still undecided",
-  "nguyet_pha": "{nguoi} is being pulled elsewhere this month and has not put their mind to this yet",
-  "dong": "{nguoi} is going through a change of heart",
+  "tuan_khong": "{nguoi} is not really committed to this yet — that side is still open",
+  "nguyet_pha": "{nguoi}'s side is pulled toward other matters this month and has not put its effort into this yet",
+  "dong": "{nguoi}'s side is going through a change",
   "vuong": "{nguoi} is in a steady position",
   "suy": "{nguoi} is in a weak position, or does not yet have the strength to deal with this",
   "phuc": "{nguoi} has not shown up in the hexagram yet — the matter is still in the background, not yet time to see it clearly"
@@ -229,7 +229,7 @@
   "nguyen_than_dong": "the supporting force is moving: you have something to lean on — use it",
   "tuan_khong": "{ten} is falling into a gap — the time has not come yet; things will be clearer once this stretch has passed",
   "nguyet_pha": "{ten} is clashed by this month — this month is hard; look again next month",
-  "nhap_mo": "{ten} is locked in — the matter is stuck and needs something to open it",
+  "nhap_mo": "{ten} is stuck (in its tomb) — the matter is not moving and needs something to open it",
   "hoa_xau": "the changing line turns into an unfavorable pattern ({loai}) — if you act, plan your way out",
   "que_bien_xau": "the matter is moving into the pattern of {bien} — the hard part comes later",
   "the_sinh_dung": "you are giving more than you receive",
@@ -285,7 +285,7 @@
    },
    "vay_muon": {
     "ten_chuong": "Borrowing",
-    "y": "For borrowing, the book looks at three places: your line, the other person's line and the money line. If the money line is empty, do not count on much; if the line that produces money is moving, it is worth asking.",
+    "y": "For borrowing, the book looks at three places: your line, the other person's line and the money line. If your line meets a Sibling, there is no point asking; if the other person's line or the money line is empty or broken, do not count on much; only when the line that produces money is strong and the money line is active is it worth asking.",
     "am": null
    },
    "hop_tac": {
@@ -300,7 +300,7 @@
    },
    "thi_cu": {
     "ten_chuong": "Examinations",
-    "y": "For exams, the book looks at the paper and results line (Parent) and the title line (Officer): both strong is a sign of a high pass.",
+    "y": "For exams, the book looks at the paper and results line (Parent) and the title line (Officer): both strong is a good sign; you can hope for a high rank.",
     "am": null
    },
    "phu_the": {
@@ -334,7 +334,7 @@
     "y": "For papers, applications and proposals, the book takes the documents line (Parent) as the key. When it is strong, sits on your line or connects with it, what you submit is more likely to be accepted.",
     "am": null
    },
-   "that_thoat": {"sach": "Huang Jin Ce (The Golden Strategy)", "ten_chuong": "Loss", "am": null, "y": "When asking about a lost item, the book looks at the Wife-Wealth line (the item): if this line is still strong and still shows in the hexagram, the item has not gone far; if it is empty or has dropped out, it is hard to recover."}
+   "that_thoat": {"sach": "Huang Jin Ce (The Golden Strategy)", "ten_chuong": "Loss", "am": null, "y": "For a lost item the book says: to know whether it is found or lost, look closely at the Wife-Wealth line (the item) in the hexagram."}
   }
  },
  "sach_cau_truc": {
