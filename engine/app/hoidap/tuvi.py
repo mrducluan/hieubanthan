@@ -1450,6 +1450,8 @@ def _doan(m: dict, da_co_sao: set[str] = frozenset()) -> tuple[str, str | None]:
                              and x["cung"] in tvsl.CUNG_CHU_Y], str(m["nam"]))
         if cy:
             s += " " + cy
+        for x in m.get("ket_hop") or []:              # DUYET-7: thế sao lưu gặp sao gốc (Toàn Thư)
+            s += " " + x["loi"] + L("hoi.tv.sl.kh_nen", " Nên: {nen}", nen=x["nen_lam"][:1].lower() + x["nen_lam"][1:])
         if khac:
             s += L("hoi.tv.sl.khac", " Các sao lưu khác năm này: {ds}.", ds="; ".join(
                 L("hoi.tv.sl.khac_muc", "{ten} ở cung {cung}", ten=x["ten"], cung=_va().join(_tc(c) for c in x["cac_cung"]))
@@ -1700,7 +1702,8 @@ def _them_so_nam(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict) -
     tz = sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ)
     nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2]
     nam_am_sinh = lunar.solar_to_lunar(sinh["ngay"].day, sinh["ngay"].month, sinh["ngay"].year, tz)[2]
-    dong = tvd.dong_muoi_nam(ls, tvd.cham_cung(ls), nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"))
+    dong = tvd.dong_muoi_nam(ls, tvd.cham_cung(ls), nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"),
+                             tuoi_nay=hc.tuoi_tron(sinh["ngay"], ngay_xem))
     dh = mo_dau.dieu_hoi(pl["cau_chuan_hoa"], _raw(pl), goc=pl.get("cau_goc")) or {}
     chung.them_so_nam(goi, dong, nam_hoi, ("sao_han",), mang=dh.get("mang"))      # tập quán sao hạn giữ đứng đầu
 
@@ -1789,9 +1792,11 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             xem_sl = dt.date.fromisoformat(vh["ngay_xem"])
             tz_sl = az.TZ_TRUNG if sinh.get("lich") == "trung" else config.CALENDAR_MERIDIAN_TZ   # cùng lịch với báo cáo
             sl_nam = lunar.solar_to_lunar(xem_sl.day, xem_sl.month, xem_sl.year, tz_sl)[2]
+            nho_sl = hc.tuoi_tron(sinh["ngay"], xem_sl) < config.TUOI_NGUOI_LON
             them["sao_luu"] = {**tvsl.doc(ls, az.sao_luu_nam(
                 sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], xem_sl, tz_lich=sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ),
-                thang_nhuan=sinh.get("thang_nhuan", "thang_sau"), lich=sinh.get("lich", "viet")), sl_nam), "nam": sl_nam}
+                thang_nhuan=sinh.get("thang_nhuan", "thang_sau"), lich=sinh.get("lich", "viet")), sl_nam, nho=nho_sl),
+                "nam": sl_nam}
         if ch.get("nhip"):
             them["nhip"] = nhip3.lap(sinh, ngay_xem, sinh.get("luu_nguyet", ln.MAC_DINH), ls=ls)
         if (yd or pl["loai"] == "phi_hoa") and ls.get("can_nam"):

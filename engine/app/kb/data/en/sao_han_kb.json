@@ -11,8 +11,8 @@
       "dap": "By lunar age (year being read − lunar birth year + 1) and sex; nine stars rotate from age 10, so everyone of the same age and sex shares one star. This is a custom, not something calculated from your chart."
     },
     {
-      "hoi": "Do I need a star-appeasing ritual?",
-      "dap": "The Vietnam Buddhist Sangha stated in an official letter in 2019 that 'star offerings' are not a Buddhist rite; temples hold prayers for peace, not rituals to 'release bad luck'. The system does not guide rituals; if your family has a New Year custom, keep it as a time to come together and do not let anyone take your money by playing on fear."
+      "hoi": "Do I need a New Year ritual for my year star?",
+      "dap": "It isn't required. Year stars are a custom set by age, and no ritual changes your year. The system does not guide rituals; if your family has a New Year custom, keep it as a time to come together, and don't let anyone take your money by playing on fear."
     },
     {
       "hoi": "How are year stars different from a Zi Wei chart?",
@@ -44,7 +44,7 @@
       "tu_soi": "What are you carrying alone that you could share?"
     },
     "Thuỷ Diệu": {
-      "nghia": "Folk custom reads this as a year to be careful with your words and around water when traveling; feelings run high.",
+      "nghia": "Folk custom reads this as an emotional year with small joys in love and money; take care with your words and around water when traveling.",
       "viec": [
         "On boats or at the sea, wear a life jacket and do not go alone after dark.",
         "Say important things in person rather than by message.",
@@ -89,7 +89,7 @@
       "tu_soi": "Which of your worries lately is real, and which is only imagined?"
     },
     "Thái Âm": {
-      "nghia": "Folk custom reads this as a calm year, good for home, family and health; women in particular are reminded to look after their energy.",
+      "nghia": "Folk custom reads this as a calm year, good for home matters, caring for family and keeping your strength.",
       "viec": [
         "Get a routine health check early in the year.",
         "Fix one thing at home you have left alone for a long time.",
@@ -109,7 +109,7 @@
   },
   "han": {
     "Huỳnh Tuyền": {
-      "nghia": "Old custom calls this a heavy phase and reminds you to keep your strength and routines; in everyday terms, a year to go slowly and not take on big new loads.",
+      "nghia": "Old custom puts this among the phases people are warned about most, a reminder to keep your strength and routines; in everyday terms, a year to go slowly and not take on big new loads.",
       "viec": [
         "Get your routine health check; do not put it off.",
         "Do not take on extra work just because saying no feels awkward.",
@@ -145,7 +145,7 @@
       "tu_soi": "Which of your agreements is only a spoken promise right now?"
     },
     "Toán Tận": {
-      "nghia": "Old custom calls this a heavy phase for money and energy; in everyday terms, hold on to money, look after yourself and avoid big risks.",
+      "nghia": "Old custom links this phase to guarding money and energy; in everyday terms, hold on to money, look after yourself and avoid big risks.",
       "viec": [
         "Do not invest in anything you do not understand.",
         "Get your routine health check.",
@@ -154,7 +154,7 @@
       "tu_soi": "What are you rushing that could go more slowly?"
     },
     "Thiên La": {
-      "nghia": "Old custom links this phase to tiredness and getting tangled up; in everyday terms, a year of stress and misunderstandings with people close to you.",
+      "nghia": "Old custom links this phase to tiredness and snags; in everyday terms, a year to watch for stress and misunderstandings with people close to you.",
       "viec": [
         "Sleep enough and cut late-night work.",
         "When things are tense at home, say one thing you need instead of bringing up old issues.",

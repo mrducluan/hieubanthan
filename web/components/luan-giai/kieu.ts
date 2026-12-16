@@ -211,6 +211,8 @@ export interface LuanHoi { tra_loi: TraLoiThang[]; nguoi: NguoiQuanh[]; hoa_giai
 export interface SaoLuuNam {
   nam: number; can_chi: string; kep_loc: string; loi_chu_y: string;
   muc: { ma: string; ten: string; cac_cung: string[]; loi: string; nen_lam: string }[];
+  /** DUYET-7: thế sao lưu gặp sao gốc theo Toàn Thư (engine cũ không có). */
+  ket_hop?: { ma: string; loi: string; nen_lam: string; can_cu: string; sach: string; ma_mau: string }[];
 }
 export interface ChuongKhoa { ma: string; tieu_de: string; khoa: true; moi_xem: MoiXem }
 
@@ -301,7 +303,8 @@ export function maMauBaoCao(bc: Pick<BaoCaoDoiSong, "cot_loi" | "chuong">): stri
     : [...(c.hop ?? []), ...(c.loi_hoan_canh ? [c.loi_hoan_canh] : []), ...(c.goc_nhin_khac?.y ?? []),
       ...(c.cach_doc?.the ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.luan_hoi?.tra_loi ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
-      ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : [])]))];
+      ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : []),
+      ...(c.sao_luu?.ket_hop ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop)]))];
   return [...new Set(ds.filter((h) => !h.dang_xem_lai && h.ma_mau).map((h) => h.ma_mau!))].sort();
 }
 

@@ -30,7 +30,7 @@
    "tu_soi": "Điều gì bạn đang gánh một mình mà có thể chia bớt?"
   },
   "Thuỷ Diệu": {
-   "nghia": "Dân gian xem là năm lời ăn tiếng nói và chuyện đi lại gần sông nước nên cẩn thận; tình cảm dễ nhiều cảm xúc.",
+   "nghia": "Dân gian xem là năm nhiều cảm xúc, có dịp vui về tình cảm và tiền nhỏ; nên để ý lời ăn tiếng nói và chuyện đi lại gần sông nước.",
    "viec": [
     "Đi biển, đi thuyền thì mặc áo phao, không đi một mình lúc tối.",
     "Chuyện quan trọng nói trực tiếp thay vì nhắn.",
@@ -75,7 +75,7 @@
    "tu_soi": "Nỗi lo nào của bạn dạo này là chuyện thật, nỗi lo nào chỉ là tưởng tượng?"
   },
   "Thái Âm": {
-   "nghia": "Dân gian xem là năm êm, hợp chuyện nhà cửa, chăm sóc gia đình và sức khoẻ; nữ giới hay được nhắc giữ sức.",
+   "nghia": "Dân gian xem là năm êm, hợp chuyện nhà cửa, chăm sóc gia đình và giữ sức.",
    "viec": [
     "Đi khám sức khoẻ định kỳ đầu năm.",
     "Sửa một chỗ trong nhà đã lâu không đụng tới.",
@@ -95,7 +95,7 @@
  },
  "han": {
   "Huỳnh Tuyền": {
-   "nghia": "Tục xưa gọi là hạn nặng, nhắc giữ sức và giữ nếp sinh hoạt; hiểu đời thường: năm nên đi chậm, không ôm thêm việc lớn.",
+   "nghia": "Tục xưa xếp vào nhóm hạn được nhắc kỹ nhất, dặn giữ sức và giữ nếp sinh hoạt; hiểu đời thường: năm nên đi chậm, không ôm thêm việc lớn.",
    "viec": [
     "Khám sức khoẻ định kỳ, không hoãn.",
     "Không nhận thêm việc chỉ vì ngại từ chối.",
@@ -131,7 +131,7 @@
    "tu_soi": "Thoả thuận nào của bạn hiện chỉ có lời nói miệng?"
   },
   "Toán Tận": {
-   "nghia": "Tục xưa gọi là hạn nặng về tiền của và sức; hiểu đời thường: năm nên giữ chặt tiền và giữ sức, không mạo hiểm.",
+   "nghia": "Tục xưa nhắc giữ tiền của và giữ sức; hiểu đời thường: năm nên giữ chặt tiền, giữ sức khoẻ, không mạo hiểm.",
    "viec": [
     "Không góp vốn vào việc mình chưa hiểu.",
     "Khám sức khoẻ định kỳ.",
@@ -140,7 +140,7 @@
    "tu_soi": "Việc nào bạn đang muốn làm nhanh mà thật ra có thể làm chậm?"
   },
   "Thiên La": {
-   "nghia": "Tục xưa gắn với mệt mỏi, vướng víu; hiểu đời thường: năm dễ căng thẳng, dễ hiểu lầm với người gần.",
+   "nghia": "Tục xưa gắn với mệt mỏi, vướng víu; hiểu đời thường: năm nên để ý căng thẳng, dễ hiểu lầm với người gần.",
    "viec": [
     "Ngủ đủ, bớt việc đêm.",
     "Khi căng với người nhà, nói một điều mình cần thay vì nhắc chuyện cũ.",
@@ -173,8 +173,8 @@
    "dap": "Theo tuổi mụ (năm xem − năm sinh âm lịch + 1) và giới tính; chín sao xoay vòng từ tuổi 10, mọi người cùng tuổi cùng giới đều chung một sao. Đây là tập quán, không phải phép tính từ lá số."
   },
   {
-   "hoi": "Có cần cúng sao không?",
-   "dap": "Giáo hội Phật giáo Việt Nam (công văn năm 2019) nói rõ dâng sao không phải nghi lễ Phật giáo; chùa chỉ làm lễ cầu an, không gọi là giải hạn. Hệ thống không hướng dẫn nghi lễ; nếu gia đình có lệ đầu năm, hãy giữ như một dịp sum họp và không để ai thu tiền của mình vì sợ."
+   "hoi": "Có cần làm lễ đầu năm vì sao hạn không?",
+   "dap": "Không bắt buộc. Sao hạn là tập quán xếp theo tuổi, không nghi lễ nào đổi được năm của bạn. Hệ thống không hướng dẫn nghi lễ; nếu gia đình có lệ đầu năm, hãy giữ như một dịp sum họp, và không để ai thu tiền của mình vì sợ."
   },
   {
    "hoi": "Sao hạn và lá số Tử vi khác nhau thế nào?",

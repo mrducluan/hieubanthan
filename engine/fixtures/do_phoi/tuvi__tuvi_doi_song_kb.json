@@ -488,9 +488,9 @@
 21
 ],
 "dai_han/Phu Thê/can_bang": [
-193,
+223,
 31,
-2
+40
 ],
 "dai_han/Phu Thê/can_chu_dong": [
 97,
@@ -498,14 +498,14 @@
 0
 ],
 "dai_han/Phu Thê/chu_de": [
-711,
-99,
-487
+692,
+80,
+455
 ],
 "dai_han/Phu Thê/chu_de_nho": [
-14,
-14,
-14
+48,
+48,
+48
 ],
 "dai_han/Phu Thê/de_vap": [
 500,
@@ -610,12 +610,12 @@
 "dai_han/Quan Lộc/chu_de": [
 1000,
 150,
-619
+581
 ],
 "dai_han/Quan Lộc/chu_de_nho": [
-17,
-17,
-17
+50,
+50,
+50
 ],
 "dai_han/Quan Lộc/de_vap": [
 1000,
@@ -685,12 +685,12 @@
 "dai_han/Tài Bạch/chu_de": [
 1000,
 150,
-614
+586
 ],
 "dai_han/Tài Bạch/chu_de_nho": [
-23,
-23,
-23
+45,
+45,
+45
 ],
 "dai_han/Tài Bạch/de_vap": [
 1000,
@@ -753,14 +753,14 @@
 0
 ],
 "dai_han/Tử Nữ/chu_de": [
-752,
-103,
-582
+730,
+81,
+550
 ],
 "dai_han/Tử Nữ/chu_de_nho": [
-29,
-29,
-29
+55,
+55,
+55
 ],
 "dai_han/Tử Nữ/de_vap": [
 520,
@@ -1563,9 +1563,9 @@
 0
 ],
 "luu_y_mang/tinh_cam/thuan/viec": [
-95,
-27,
-91
+90,
+22,
+86
 ],
 "nhom_sao_chi_tiet/Hỏa Tinh": [
 530,
@@ -7833,24 +7833,24 @@
 840
 ],
 "van_han/ky_chieu/Mệnh/lam": [
-215,
-12,
-215
+214,
+11,
+214
 ],
 "van_han/ky_chieu/Mệnh/nhan": [
-152,
-4,
-152
+151,
+3,
+151
 ],
 "van_han/ky_chieu/Mệnh/tranh": [
-215,
-12,
-215
+214,
+11,
+214
 ],
 "van_han/ky_chieu/Mệnh/y": [
-215,
-12,
-215
+214,
+11,
+214
 ],
 "van_han/ky_chieu/Phu Thê/lam": [
 0,
@@ -7893,49 +7893,49 @@
 0
 ],
 "van_han/ky_chieu/Tài Bạch/lam": [
-208,
-12,
-208
+207,
+11,
+207
 ],
 "van_han/ky_chieu/Tài Bạch/mang": [
-208,
-12,
-208
+207,
+11,
+207
 ],
 "van_han/ky_chieu/Tài Bạch/nhan": [
-157,
-8,
-157
+154,
+5,
+154
 ],
 "van_han/ky_chieu/Tài Bạch/tranh": [
-208,
-12,
-208
+207,
+11,
+207
 ],
 "van_han/ky_chieu/Tài Bạch/y": [
-208,
-12,
-208
+207,
+11,
+207
 ],
 "van_han/ky_chieu/Điền Trạch/lam": [
-213,
-11,
-213
+212,
+10,
+212
 ],
 "van_han/ky_chieu/Điền Trạch/nhan": [
-159,
-4,
-159
+160,
+5,
+160
 ],
 "van_han/ky_chieu/Điền Trạch/tranh": [
-213,
-11,
-213
+212,
+10,
+212
 ],
 "van_han/ky_chieu/Điền Trạch/y": [
-213,
-11,
-213
+212,
+10,
+212
 ],
 "van_han/ky_nhap/Mệnh/lon/lam": [
 295,
@@ -7953,24 +7953,24 @@
 295
 ],
 "van_han/ky_nhap/Mệnh/mang": [
-372,
-26,
-372
+368,
+22,
+368
 ],
 "van_han/ky_nhap/Mệnh/tre/lam": [
-79,
-26,
-79
+75,
+22,
+75
 ],
 "van_han/ky_nhap/Mệnh/tre/tranh": [
-79,
-26,
-79
+75,
+22,
+75
 ],
 "van_han/ky_nhap/Mệnh/tre/y": [
-79,
-26,
-79
+75,
+22,
+75
 ],
 "van_han/ky_nhap/Phu Thê/lon/lam": [
 304,
@@ -7993,19 +7993,19 @@
 309
 ],
 "van_han/ky_nhap/Phu Thê/tre/lam": [
-91,
-27,
-91
+86,
+22,
+86
 ],
 "van_han/ky_nhap/Phu Thê/tre/tranh": [
-91,
-27,
-91
+86,
+22,
+86
 ],
 "van_han/ky_nhap/Phu Thê/tre/y": [
-91,
-27,
-91
+86,
+22,
+86
 ],
 "van_han/ky_nhap/Quan Lộc/lon/lam": [
 378,
@@ -8023,19 +8023,19 @@
 378
 ],
 "van_han/ky_nhap/Quan Lộc/tre/lam": [
-92,
-27,
-92
+87,
+22,
+87
 ],
 "van_han/ky_nhap/Quan Lộc/tre/tranh": [
-92,
-27,
-92
+87,
+22,
+87
 ],
 "van_han/ky_nhap/Quan Lộc/tre/y": [
-92,
-27,
-92
+87,
+22,
+87
 ],
 "van_han/ky_nhap/Tài Bạch/lon/lam": [
 314,
@@ -8053,19 +8053,19 @@
 314
 ],
 "van_han/ky_nhap/Tài Bạch/tre/lam": [
-86,
-22,
-86
+84,
+20,
+84
 ],
 "van_han/ky_nhap/Tài Bạch/tre/tranh": [
-84,
-22,
-84
+82,
+20,
+82
 ],
 "van_han/ky_nhap/Tài Bạch/tre/y": [
-84,
-22,
-84
+82,
+20,
+82
 ],
 "van_han/ky_nhap/Điền Trạch/lon/lam": [
 340,
@@ -8083,24 +8083,24 @@
 340
 ],
 "van_han/ky_nhap/Điền Trạch/tre/lam": [
-73,
-23,
-73
+66,
+16,
+66
 ],
 "van_han/ky_nhap/Điền Trạch/tre/tranh": [
-73,
-23,
-73
+66,
+16,
+66
 ],
 "van_han/ky_nhap/Điền Trạch/tre/y": [
-73,
-23,
-73
+66,
+16,
+66
 ],
 "van_han/loc_nhap/Mệnh/lam": [
-280,
-21,
-280
+278,
+19,
+278
 ],
 "van_han/loc_nhap/Mệnh/nhan": [
 144,
@@ -8108,79 +8108,79 @@
 137
 ],
 "van_han/loc_nhap/Mệnh/y": [
-280,
-21,
-280
+278,
+19,
+278
 ],
 "van_han/loc_nhap/Phu Thê/lam": [
-285,
-18,
-285
+282,
+15,
+282
 ],
 "van_han/loc_nhap/Phu Thê/y": [
-285,
-18,
-285
+282,
+15,
+282
 ],
 "van_han/loc_nhap/Quan Lộc/lam": [
-315,
-20,
-315
+312,
+17,
+312
 ],
 "van_han/loc_nhap/Quan Lộc/y": [
-315,
-20,
-315
+312,
+17,
+312
 ],
 "van_han/loc_nhap/Tài Bạch/lam": [
-322,
-20,
-322
+317,
+15,
+317
 ],
 "van_han/loc_nhap/Tài Bạch/y": [
-322,
-20,
-322
+317,
+15,
+317
 ],
 "van_han/loc_nhap/Điền Trạch/lam": [
-284,
-19,
-284
+281,
+16,
+281
 ],
 "van_han/loc_nhap/Điền Trạch/y": [
-284,
-19,
-284
+281,
+16,
+281
 ],
 "van_han/nho/ky/Mệnh/lam": [
-69,
-69,
-69
+73,
+73,
+73
 ],
 "van_han/nho/ky/Mệnh/mang": [
-445,
-99,
-445
+446,
+100,
+446
 ],
 "van_han/nho/ky/Mệnh/nhan": [
-64,
-64,
-64
+68,
+68,
+68
 ],
 "van_han/nho/ky/Mệnh/tranh": [
-69,
-69,
-69
+73,
+73,
+73
 ],
 "van_han/nho/ky/Mệnh/y": [
-69,
-69,
-69
+73,
+73,
+73
 ],
 "van_han/nho/ky/Phu Thê/lam": [
-43,
-43,
-43
+48,
+48,
+48
 ],
 "van_han/nho/ky/Phu Thê/nhan": [
 0,
@@ -8188,139 +8188,139 @@
 0
 ],
 "van_han/nho/ky/Phu Thê/tranh": [
-43,
-43,
-43
+48,
+48,
+48
 ],
 "van_han/nho/ky/Phu Thê/y": [
-43,
-43,
-43
+48,
+48,
+48
 ],
 "van_han/nho/ky/Quan Lộc/lam": [
-47,
-47,
-47
+52,
+52,
+52
 ],
 "van_han/nho/ky/Quan Lộc/nhan": [
-41,
-41,
-41
+46,
+46,
+46
 ],
 "van_han/nho/ky/Quan Lộc/tranh": [
-47,
-47,
-47
+52,
+52,
+52
 ],
 "van_han/nho/ky/Quan Lộc/y": [
+52,
+52,
+52
+],
+"van_han/nho/ky/Tài Bạch/lam": [
+68,
+68,
+68
+],
+"van_han/nho/ky/Tài Bạch/nhan": [
+76,
+76,
+76
+],
+"van_han/nho/ky/Tài Bạch/tranh": [
+68,
+68,
+68
+],
+"van_han/nho/ky/Tài Bạch/y": [
+68,
+68,
+68
+],
+"van_han/nho/ky/Điền Trạch/lam": [
+73,
+73,
+73
+],
+"van_han/nho/ky/Điền Trạch/mang": [
+73,
+73,
+73
+],
+"van_han/nho/ky/Điền Trạch/nhan": [
+68,
+68,
+68
+],
+"van_han/nho/ky/Điền Trạch/tranh": [
+73,
+73,
+73
+],
+"van_han/nho/ky/Điền Trạch/y": [
+73,
+73,
+73
+],
+"van_han/nho/loc/Mệnh/lam": [
 47,
 47,
 47
 ],
-"van_han/nho/ky/Tài Bạch/lam": [
-63,
-63,
-63
-],
-"van_han/nho/ky/Tài Bạch/nhan": [
-72,
-72,
-72
-],
-"van_han/nho/ky/Tài Bạch/tranh": [
-63,
-63,
-63
-],
-"van_han/nho/ky/Tài Bạch/y": [
-63,
-63,
-63
-],
-"van_han/nho/ky/Điền Trạch/lam": [
-64,
-64,
-64
-],
-"van_han/nho/ky/Điền Trạch/mang": [
-64,
-64,
-64
-],
-"van_han/nho/ky/Điền Trạch/nhan": [
-60,
-60,
-60
-],
-"van_han/nho/ky/Điền Trạch/tranh": [
-64,
-64,
-64
-],
-"van_han/nho/ky/Điền Trạch/y": [
-64,
-64,
-64
-],
-"van_han/nho/loc/Mệnh/lam": [
-45,
-45,
-45
-],
 "van_han/nho/loc/Mệnh/mang": [
-445,
-99,
-445
+446,
+100,
+446
 ],
 "van_han/nho/loc/Mệnh/y": [
-45,
-45,
-45
+47,
+47,
+47
 ],
 "van_han/nho/loc/Phu Thê/lam": [
-26,
-26,
-26
+28,
+28,
+28
 ],
 "van_han/nho/loc/Phu Thê/y": [
-26,
-26,
-26
+28,
+28,
+28
 ],
 "van_han/nho/loc/Quan Lộc/lam": [
-34,
-34,
-34
+39,
+39,
+39
 ],
 "van_han/nho/loc/Quan Lộc/y": [
-34,
-34,
-34
+39,
+39,
+39
 ],
 "van_han/nho/loc/Tài Bạch/lam": [
-26,
-26,
-26
+31,
+31,
+31
 ],
 "van_han/nho/loc/Tài Bạch/y": [
-26,
-26,
-26
+31,
+31,
+31
 ],
 "van_han/nho/loc/Điền Trạch/lam": [
-30,
-30,
-30
+33,
+33,
+33
 ],
 "van_han/nho/loc/Điền Trạch/nhan": [
-17,
-17,
-17
+18,
+18,
+18
 ],
 "van_han/nho/loc/Điền Trạch/y": [
-30,
-30,
-30
+33,
+33,
+33
 ]
 },
 "so_la": 1000,

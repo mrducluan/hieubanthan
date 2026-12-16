@@ -2037,7 +2037,10 @@ _NGUOI_THAN = re.compile(_NGUOI + r".{0,40}?(?<!\w)" + _SK + r"(?!\w)|suc khoe (
 _HOI_SK_NGUOI = re.compile(
     _NGUOI + r".{0,40}?(suc khoe .{0,30}(the nao|ra sao|co tot|co on|co sao|co yeu|tot khong|on khong|yeu khong|"
     r"co van de)|benh gi|(co |se )(bi |mac )?benh|(co )?khoe (khong|ko|the nao|ra sao)|(co |se )(bi )?om (nang |dau )?(khong|ko)"
-    r"|om dau the nao)"
+    r"|om dau the nao"
+    # DUYET-7: tiên lượng bệnh của người thân ("mẹ tôi ốm có khỏi không", "bao giờ khỏi") — không đoán, khuyên đi khám
+    r"|(om|benh|sot|dau)( \w+){0,4} (co |se |bao gio |khi nao |lau )?(khoi|lanh|do)( benh| han| duoc)? ?(khong|ko|chu|chua|han chua)?(?!\w)(?= *[?.!]?$| khong| ko| chu)"
+    r"|(om|benh|sot)( \w+){0,3} (bao gio|khi nao|bao lau( nua)?|may hom nua) (moi |thi |se )?(khoi|lanh|do)(?!\w))"
     r"|suc khoe (cua )?" + _NGUOI + r".{0,30}(the nao|ra sao|co tot|co on|co sao|co yeu|tot khong|on khong|yeu khong|co van de)")
 
 

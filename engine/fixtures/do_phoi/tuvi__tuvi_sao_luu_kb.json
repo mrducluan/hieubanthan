@@ -13,99 +13,639 @@
 817
 ],
 "kep_loc": [
-1000,
-150,
-1000
+963,
+113,
+963
+],
+"ket_hop/diep/can_cu": [
+64,
+8,
+64
+],
+"ket_hop/diep/loi": [
+64,
+8,
+64
+],
+"ket_hop/diep/nen_lam": [
+56,
+0,
+56
+],
+"ket_hop/diep/nen_lam_nho": [
+8,
+8,
+8
+],
+"ket_hop/loc_ma/can_cu": [
+35,
+2,
+35
+],
+"ket_hop/loc_ma/loi": [
+35,
+2,
+35
+],
+"ket_hop/loc_ma/nen_lam": [
+33,
+0,
+33
+],
+"ket_hop/loc_ma/nen_lam_nho": [
+2,
+2,
+2
+],
+"ket_hop/that_sat/can_cu": [
+96,
+0,
+96
+],
+"ket_hop/that_sat/loi": [
+96,
+0,
+96
+],
+"ket_hop/that_sat/nen_lam": [
+96,
+0,
+96
+],
+"ket_hop/that_sat_nhe": [
+87,
+0,
+87
 ],
 "sao/bach_ho/loi": [
-915,
-140,
-915
+367,
+0,
+367
+],
+"sao/bach_ho/loi_nho": [
+97,
+97,
+97
 ],
 "sao/bach_ho/nen_lam": [
-915,
-140,
-915
+367,
+0,
+367
+],
+"sao/bach_ho/nen_lam_nho": [
+97,
+97,
+97
+],
+"sao/bach_ho/theo_cung/Mệnh/loi": [
+58,
+0,
+58
+],
+"sao/bach_ho/theo_cung/Mệnh/nen_lam": [
+58,
+0,
+58
+],
+"sao/bach_ho/theo_cung/Phu Thê/loi": [
+63,
+0,
+63
+],
+"sao/bach_ho/theo_cung/Phu Thê/nen_lam": [
+63,
+0,
+63
+],
+"sao/bach_ho/theo_cung/Quan Lộc/loi": [
+63,
+0,
+63
+],
+"sao/bach_ho/theo_cung/Quan Lộc/nen_lam": [
+63,
+0,
+63
+],
+"sao/bach_ho/theo_cung/Thiên Di/loi": [
+73,
+0,
+73
+],
+"sao/bach_ho/theo_cung/Thiên Di/nen_lam": [
+73,
+0,
+73
+],
+"sao/bach_ho/theo_cung/Tài Bạch/loi": [
+81,
+0,
+81
+],
+"sao/bach_ho/theo_cung/Tài Bạch/nen_lam": [
+81,
+0,
+81
+],
+"sao/bach_ho/theo_cung/Tật Ách/loi": [
+75,
+0,
+75
+],
+"sao/bach_ho/theo_cung/Tật Ách/nen_lam": [
+75,
+0,
+75
+],
+"sao/bach_ho/theo_cung/Điền Trạch/loi": [
+70,
+0,
+70
+],
+"sao/bach_ho/theo_cung/Điền Trạch/nen_lam": [
+70,
+0,
+70
 ],
 "sao/da/loi": [
-902,
-132,
-902
+441,
+97,
+441
 ],
 "sao/da/nen_lam": [
-902,
-132,
-902
+344,
+0,
+344
+],
+"sao/da/nen_lam_nho": [
+97,
+97,
+97
+],
+"sao/da/theo_cung/Mệnh/loi": [
+63,
+0,
+63
+],
+"sao/da/theo_cung/Mệnh/nen_lam": [
+63,
+0,
+63
+],
+"sao/da/theo_cung/Phu Thê/loi": [
+81,
+0,
+81
+],
+"sao/da/theo_cung/Phu Thê/nen_lam": [
+81,
+0,
+81
+],
+"sao/da/theo_cung/Quan Lộc/loi": [
+71,
+0,
+71
+],
+"sao/da/theo_cung/Quan Lộc/nen_lam": [
+71,
+0,
+71
+],
+"sao/da/theo_cung/Thiên Di/loi": [
+63,
+0,
+63
+],
+"sao/da/theo_cung/Thiên Di/nen_lam": [
+63,
+0,
+63
+],
+"sao/da/theo_cung/Tài Bạch/loi": [
+73,
+0,
+73
+],
+"sao/da/theo_cung/Tài Bạch/nen_lam": [
+73,
+0,
+73
+],
+"sao/da/theo_cung/Tật Ách/loi": [
+80,
+0,
+80
+],
+"sao/da/theo_cung/Tật Ách/nen_lam": [
+80,
+0,
+80
+],
+"sao/da/theo_cung/Điền Trạch/loi": [
+75,
+0,
+75
+],
+"sao/da/theo_cung/Điền Trạch/nen_lam": [
+75,
+0,
+75
 ],
 "sao/khoi_viet/loi": [
-1000,
-150,
-1000
+989,
+139,
+989
 ],
 "sao/khoi_viet/nen_lam": [
-1000,
-150,
-1000
+850,
+0,
+850
+],
+"sao/khoi_viet/nen_lam_nho": [
+139,
+139,
+139
 ],
 "sao/kinh/loi": [
-912,
-132,
-912
+466,
+99,
+466
 ],
 "sao/kinh/nen_lam": [
-912,
-132,
-912
+367,
+0,
+367
+],
+"sao/kinh/nen_lam_nho": [
+99,
+99,
+99
+],
+"sao/kinh/theo_cung/Mệnh/loi": [
+81,
+0,
+81
+],
+"sao/kinh/theo_cung/Mệnh/nen_lam": [
+81,
+0,
+81
+],
+"sao/kinh/theo_cung/Phu Thê/loi": [
+73,
+0,
+73
+],
+"sao/kinh/theo_cung/Phu Thê/nen_lam": [
+73,
+0,
+73
+],
+"sao/kinh/theo_cung/Quan Lộc/loi": [
+58,
+0,
+58
+],
+"sao/kinh/theo_cung/Quan Lộc/nen_lam": [
+58,
+0,
+58
+],
+"sao/kinh/theo_cung/Thiên Di/loi": [
+71,
+0,
+71
+],
+"sao/kinh/theo_cung/Thiên Di/nen_lam": [
+71,
+0,
+71
+],
+"sao/kinh/theo_cung/Tài Bạch/loi": [
+63,
+0,
+63
+],
+"sao/kinh/theo_cung/Tài Bạch/nen_lam": [
+63,
+0,
+63
+],
+"sao/kinh/theo_cung/Tật Ách/loi": [
+70,
+0,
+70
+],
+"sao/kinh/theo_cung/Tật Ách/nen_lam": [
+74,
+0,
+74
+],
+"sao/kinh/theo_cung/Điền Trạch/loi": [
+67,
+0,
+67
+],
+"sao/kinh/theo_cung/Điền Trạch/nen_lam": [
+67,
+0,
+67
 ],
 "sao/loc/loi": [
-1000,
-150,
-1000
+468,
+113,
+468
 ],
 "sao/loc/nen_lam": [
-1000,
-150,
-1000
+355,
+0,
+355
+],
+"sao/loc/nen_lam_nho": [
+113,
+113,
+113
+],
+"sao/loc/theo_cung/Mệnh/loi": [
+74,
+0,
+74
+],
+"sao/loc/theo_cung/Mệnh/nen_lam": [
+74,
+0,
+74
+],
+"sao/loc/theo_cung/Phu Thê/loi": [
+75,
+0,
+75
+],
+"sao/loc/theo_cung/Phu Thê/nen_lam": [
+75,
+0,
+75
+],
+"sao/loc/theo_cung/Quan Lộc/loi": [
+75,
+0,
+75
+],
+"sao/loc/theo_cung/Quan Lộc/nen_lam": [
+75,
+0,
+75
+],
+"sao/loc/theo_cung/Thiên Di/loi": [
+70,
+0,
+70
+],
+"sao/loc/theo_cung/Thiên Di/nen_lam": [
+70,
+0,
+70
+],
+"sao/loc/theo_cung/Tài Bạch/loi": [
+80,
+0,
+80
+],
+"sao/loc/theo_cung/Tài Bạch/nen_lam": [
+80,
+0,
+80
+],
+"sao/loc/theo_cung/Tật Ách/loi": [
+63,
+0,
+63
+],
+"sao/loc/theo_cung/Tật Ách/nen_lam": [
+63,
+0,
+63
+],
+"sao/loc/theo_cung/Điền Trạch/loi": [
+58,
+0,
+58
+],
+"sao/loc/theo_cung/Điền Trạch/nen_lam": [
+58,
+0,
+58
 ],
 "sao/tang_mon/loi": [
-914,
-139,
-914
+476,
+103,
+476
 ],
 "sao/tang_mon/nen_lam": [
-914,
-139,
-914
+373,
+0,
+373
+],
+"sao/tang_mon/nen_lam_nho": [
+103,
+103,
+103
+],
+"sao/tang_mon/theo_cung/Mệnh/loi": [
+73,
+0,
+73
+],
+"sao/tang_mon/theo_cung/Mệnh/nen_lam": [
+73,
+0,
+73
+],
+"sao/tang_mon/theo_cung/Phu Thê/loi": [
+63,
+0,
+63
+],
+"sao/tang_mon/theo_cung/Phu Thê/nen_lam": [
+63,
+0,
+63
+],
+"sao/tang_mon/theo_cung/Quan Lộc/loi": [
+63,
+0,
+63
+],
+"sao/tang_mon/theo_cung/Quan Lộc/nen_lam": [
+63,
+0,
+63
+],
+"sao/tang_mon/theo_cung/Thiên Di/loi": [
+58,
+0,
+58
+],
+"sao/tang_mon/theo_cung/Thiên Di/nen_lam": [
+58,
+0,
+58
+],
+"sao/tang_mon/theo_cung/Tài Bạch/loi": [
+71,
+0,
+71
+],
+"sao/tang_mon/theo_cung/Tài Bạch/nen_lam": [
+71,
+0,
+71
+],
+"sao/tang_mon/theo_cung/Tật Ách/loi": [
+75,
+0,
+75
+],
+"sao/tang_mon/theo_cung/Tật Ách/nen_lam": [
+75,
+0,
+75
+],
+"sao/tang_mon/theo_cung/Điền Trạch/loi": [
+74,
+0,
+74
+],
+"sao/tang_mon/theo_cung/Điền Trạch/nen_lam": [
+74,
+0,
+74
 ],
 "sao/thai_tue/loi": [
-1000,
-150,
-1000
+484,
+117,
+484
 ],
 "sao/thai_tue/nen_lam": [
-1000,
-150,
-1000
+367,
+0,
+367
+],
+"sao/thai_tue/nen_lam_nho": [
+117,
+117,
+117
+],
+"sao/thai_tue/theo_cung/Mệnh/loi": [
+81,
+0,
+81
+],
+"sao/thai_tue/theo_cung/Mệnh/nen_lam": [
+81,
+0,
+81
+],
+"sao/thai_tue/theo_cung/Phu Thê/loi": [
+73,
+0,
+73
+],
+"sao/thai_tue/theo_cung/Phu Thê/nen_lam": [
+73,
+0,
+73
+],
+"sao/thai_tue/theo_cung/Quan Lộc/loi": [
+58,
+0,
+58
+],
+"sao/thai_tue/theo_cung/Quan Lộc/nen_lam": [
+58,
+0,
+58
+],
+"sao/thai_tue/theo_cung/Thiên Di/loi": [
+71,
+0,
+71
+],
+"sao/thai_tue/theo_cung/Thiên Di/nen_lam": [
+71,
+0,
+71
+],
+"sao/thai_tue/theo_cung/Tài Bạch/loi": [
+63,
+0,
+63
+],
+"sao/thai_tue/theo_cung/Tài Bạch/nen_lam": [
+63,
+0,
+63
+],
+"sao/thai_tue/theo_cung/Tật Ách/loi": [
+70,
+0,
+70
+],
+"sao/thai_tue/theo_cung/Tật Ách/nen_lam": [
+70,
+0,
+70
+],
+"sao/thai_tue/theo_cung/Điền Trạch/loi": [
+67,
+0,
+67
+],
+"sao/thai_tue/theo_cung/Điền Trạch/nen_lam": [
+67,
+0,
+67
 ],
 "sao/xuong_khuc/loi": [
-1000,
-150,
-1000
+850,
+0,
+850
+],
+"sao/xuong_khuc/loi_nho": [
+144,
+144,
+144
 ],
 "sao/xuong_khuc/nen_lam": [
-1000,
-150,
-1000
+850,
+0,
+850
+],
+"sao/xuong_khuc/nen_lam_nho": [
+144,
+144,
+144
 ],
 "tat_ach/loi": [
-357,
+0,
+0,
+0
+],
+"tat_ach/loi_nho": [
 57,
-357
+57,
+57
 ],
 "tat_ach/nen_lam": [
-360,
+444,
 60,
-360
+442
+],
+"tat_ach/nen_lam_nho": [
+399,
+57,
+398
 ]
 },
 "so_la": 1000,

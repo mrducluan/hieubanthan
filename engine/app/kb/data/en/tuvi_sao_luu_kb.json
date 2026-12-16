@@ -5,54 +5,301 @@
   "loc": {
    "ten": "Annual Lu Cun",
    "loi": "In {nam}, things around {vat} hold steady and even — the gain comes from persistence, from doing things solidly rather than doing them big.",
-   "nen_lam": "Keep a steady rhythm in this area: keep what's going well running, and don't rush to expand."
+   "nen_lam": "Keep a steady rhythm in this area: keep what's going well running, and don't rush to expand.",
+   "nen_lam_nho": "Keep your child's study and daily routines steady; whatever is going well, keep it going.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, your own steady work is your support: keep a regular pace and you hold what you have and add to it.",
+     "nen_lam": "Pick one thing that is going well and keep its rhythm all year; watch out for taking on many new things at once."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money comes in more evenly if you keep your current income; the gain comes from saving, not a sudden windfall.",
+     "nen_lam": "Set aside a fixed share each month; think hard before any big investment or loan — this is not investment advice."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work leans toward stability: familiar work done well gets noticed more than new work done in a rush.",
+     "nen_lam": "Finish what you hold before taking on more; if you plan to change jobs, wait for a clear written agreement."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage suit a calm, lasting rhythm: small things done for each other count more than big promises.",
+     "nen_lam": "Keep one shared habit each week; talk openly about shared money so one person doesn't carry it all."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home matters favor upkeep, small repairs and tidying up where you live.",
+     "nen_lam": "Fix what is broken bit by bit; for a big property deal, check the papers and don't decide within a few days."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, going out and traveling pays off when the purpose is clear; people far away may bring you work.",
+     "nen_lam": "Plan your spending before each trip; don't commit to outside appointments before the task is clear."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, your health rests on a steady routine: regular sleep and meals keep you stronger than usual.",
+     "nen_lam": "Keep the good habits and have one routine checkup this year — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "kinh": {
    "ten": "Annual Qing Yang",
    "loi": "In {nam}, around {vat} you may need to grab chances and move fast, with the odd head-on clash.",
-   "nen_lam": "State your conditions clearly from the start, and wait a day before replying when you're heated."
+   "nen_lam": "State your conditions clearly from the start, and wait a day before replying when you're heated.",
+   "nen_lam_nho": "When your child is upset, give them time to calm down before talking; help them say clearly what they want.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you tend to decide fast and speak plainly; boldness gets things done, but clashes with people around you come easier.",
+     "nen_lam": "Decide what needs deciding, but wait a day before replying when upset; take more care when traveling or doing physical work."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, quick moves can bring extra money, but competition over the gains comes easier too.",
+     "nen_lam": "Put profit-sharing in writing from the start; don't borrow more to chase rushed chances — this is not investment advice."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work brings competitive pressure: you gain by taking the hard part, you clash by grabbing others' share.",
+     "nen_lam": "Set out tasks and authority clearly at the start; raise disagreements with a manager in private."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage turn blunt and quick; frankness settles things early, but sharp words hurt.",
+     "nen_lam": "In an argument, each person names one thing they need; leave big issues overnight before talking again."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home matters need settling once and for all: repairs, shares, boundaries with neighbors.",
+     "nen_lam": "Put every property agreement in writing; hire builders under contract and check electrical and scaffold safety."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, going out brings more chances but also more urgent matters and rivals.",
+     "nen_lam": "Keep to safe speeds and don't overtake recklessly; step away from arguments in crowded places."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, your health needs a steady pace: pushing too hard can overload your body.",
+     "nen_lam": "Avoid heavy physical work when tired and warm up before exercise; have a checkup this year — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "da": {
    "ten": "Annual Tuo Luo",
    "loi": "In {nam}, things around {vat} may run slow, drag on, and get caught up in small fiddly matters.",
-   "nen_lam": "Add spare time to every task, take it step by step, and keep a note of what's still pending."
+   "nen_lam": "Add spare time to every task, take it step by step, and keep a note of what's still pending.",
+   "nen_lam_nho": "Break schoolwork into small parts and do one at a time; remind your child to note what is unfinished.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you often have to wait and your own tasks drag; the upside is that going slowly lets you look carefully before deciding.",
+     "nen_lam": "Break big tasks into steps with deadlines; don't let pending things linger until they become worries."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money arrives later than planned and receivables drag; a cash buffer keeps you at ease.",
+     "nen_lam": "Keep a few months of expenses in reserve; for loans or credit sales, use paper and a clear due date."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work may get stuck in procedures, approvals and small interruptions; patient people finish what others drop.",
+     "nen_lam": "Keep a list of pending items and follow up weekly; submit dated paperwork a few days early."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage may hold unspoken grudges and small issues that drag; raising them early makes them lighter.",
+     "nen_lam": "Bring up anything bothering you within the week; finish what you promised each other."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home matters may run slow: property papers and repairs take longer than planned; doing it right saves redoing it.",
+     "nen_lam": "Add spare time and money to home repairs; track property paperwork with dated receipts."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, trips may run late, with missed appointments and red tape; good preparation keeps the trip whole.",
+     "nen_lam": "Leave earlier than needed and carry all your papers; have a backup plan for long trips."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, pay attention to tiredness that drags on; don't make putting up with it a habit.",
+     "nen_lam": "If fatigue doesn't ease, see a doctor early rather than waiting — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "ma": {
    "ten": "Annual Tian Ma",
    "loi": "In {nam}, there is movement around {vat}: travel, relocating, or changing how things are done.",
-   "nen_lam": "If you plan to change something, prepare a way back first to be safe."
+   "nen_lam": "If you plan to change something, prepare a way back first to be safe.",
+   "nen_lam_nho": "If your child changes school, class or travels far, prepare ahead so they settle in gradually.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you want change: a new place, a new way of working, more travel; well-timed change opens chances.",
+     "nen_lam": "Change things in parts and keep one old anchor; heavy travel is tiring, so keep full days off."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money moves fast: some comes from far away or from work that needs travel, and it leaves fast too.",
+     "nen_lam": "Track income and spending monthly; set aside part of any money earned away from home."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work may bring a new role, business trips or a post elsewhere.",
+     "nen_lam": "Before taking new work, ask about time and travel costs; leave old workplaces on good terms."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage change pace: time apart for work, a move, or a trip together.",
+     "nen_lam": "When apart, set a regular call time; decide any move together, not alone."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home matters may bring a move or a rearranged space that suits you better.",
+     "nen_lam": "When moving, list your belongings and copy key papers; read a new lease fully before paying a deposit."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, there are many reasons to travel: work trips, holidays, study or work elsewhere.",
+     "nen_lam": "Plan trips early and get travel insurance for long ones; don't stack trips when already tired."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, a life on the move affects your health: more travel, uneven sleep.",
+     "nen_lam": "Keep your sleep and meal habits on the road and rest after long trips; have a checkup this year — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "khoi_viet": {
    "ten": "Annual Tian Kui and Tian Yue",
    "loi": "In {nam}, when it comes to {vat}, you're likely to meet people further along who are happy to show you the way.",
-   "nen_lam": "Take the initiative to ask experienced people, and don't be shy about asking for help."
+   "nen_lam": "Take the initiative to ask experienced people, and don't be shy about asking for help.",
+   "nen_lam_nho": "Encourage your child to ask teachers and older people when stuck."
   },
   "xuong_khuc": {
    "ten": "Annual Wen Chang and Wen Qu",
    "loi": "In {nam}, around {vat} anything that needs words goes well: studying, writing, paperwork, speaking clearly.",
-   "nen_lam": "Put anything that needs agreeing in writing; if you want to study, pick one course you can finish within the year."
+   "nen_lam": "Put anything that needs agreeing in writing; if you want to study, pick one course you can finish within the year.",
+   "nen_lam_nho": "A good year for your child to study more, read and write; pick one subject they love to follow all year.",
+   "loi_nho": "In {nam}, {vat} favors learning: reading, writing and speaking clearly."
   },
   "thai_tue": {
    "ten": "Annual Tai Sui",
-   "loi": "In {nam}, everything to do with {vat} keeps drawing attention and coming to the surface — what happens there is hard to ignore.",
-   "nen_lam": "Put this area on your list of the year's main tasks, and deal with things early instead of letting them pile up."
+   "loi": "In {nam}, {vat} becomes a focal point: easily noticed, hard to ignore, and easily talked about.",
+   "nen_lam": "Put this area on your list of the year's main tasks, and deal with things early instead of letting them pile up.",
+   "nen_lam_nho": "Pay attention to this area of your child's life early; don't let it pile up until year's end.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you are a focal point: what you do is easily seen, and easily talked about.",
+     "nen_lam": "Choose one main task to finish this year; say little about unfinished work and keep your word."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money is hard to ignore: every income and expense needs clear records, and clear records bring peace of mind.",
+     "nen_lam": "Review debts and receivables early in the year; pay fees and file on time."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work is the center: a chance at bigger tasks, and more office gossip too.",
+     "nen_lam": "Clarify scope when you take on work; keep exchanges in writing and don't talk about colleagues behind their backs."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage become a main topic: it is time to say what is still unclear between you.",
+     "nen_lam": "Make time to plan the year together; listen to outsiders, but decide as a couple."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home is a big project: buying, repairing, dividing or reorganizing where you live.",
+     "nen_lam": "Budget for home matters at the start of the year; complete property papers properly and lawfully."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, your dealings outside get noticed: outside relationships shape your results more than usual.",
+     "nen_lam": "Keep your reputation outside: be on time and keep promises; prepare travel papers early."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, put health at the top of your list and don't let work crowd it out.",
+     "nen_lam": "Book a routine checkup at the start of the year and keep set sleep hours — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "tang_mon": {
    "ten": "Annual Sang Men",
-   "loi": "In {nam}, things around {vat} may weigh on you and lower your mood.",
-   "nen_lam": "Make time to check in on your loved ones, keep your sleep routine, and don't carry it all alone."
+   "loi": "In {nam}, {vat} may bring things that weigh on you and lower your mood; it is also a time to give family more attention.",
+   "nen_lam": "Make time to check in on your loved ones, keep your sleep routine, and don't carry it all alone.",
+   "nen_lam_nho": "Spend time talking with your child and keep sleep routines; don't let them stay sad alone.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you may brood or feel low for no clear reason; it is also a good year to look back and sort out unfinished things.",
+     "nen_lam": "Keep your sleep and exercise steady; share what weighs on you with someone you trust rather than carrying it alone."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money may go to unplanned family matters, weddings or funerals.",
+     "nen_lam": "Keep a separate fund for family matters; talk big expenses over with family before deciding."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work may feel flat at times; a steady pace still keeps results.",
+     "nen_lam": "Break work into small weekly goals; don't decide to quit while feeling down."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage need more care for each other; your partner or their family may need you to check in.",
+     "nen_lam": "Check in on and look after the health of your partner and both families; keep one evening a week just for the two of you."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, the mood at home may feel heavy and chores may fall on one person.",
+     "nen_lam": "Share chores clearly; keep the home airy and bright and clear out old things."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, some trips may be for family reasons, visiting relatives far away.",
+     "nen_lam": "Make time to visit family; rest well before long journeys."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, health may follow your mood: worry can bring poor sleep and irregular meals.",
+     "nen_lam": "Keep set sleep hours and move gently each day; if tiredness lasts, see a doctor — a preventive reminder, not a substitute for a doctor."
+    }
+   }
   },
   "bach_ho": {
    "ten": "Annual Bai Hu",
    "loi": "In {nam}, around {vat} urgent matters may need handling right away, or disputes over paperwork may come up.",
-   "nen_lam": "Keep your files and contracts clear; take more care than usual when traveling or doing heavy work."
+   "nen_lam": "Keep your files and contracts clear; take more care than usual when traveling or doing heavy work.",
+   "nen_lam_nho": "Remind your child to take care on the road and in sports; keep their school papers in one place.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "In {nam}, you often handle urgent matters; quick reactions are a strength, but tempers and arguments come easier.",
+     "nen_lam": "Double-check even urgent work once; take more care than usual when traveling or doing heavy work."
+    },
+    "Tài Bạch": {
+     "loi": "In {nam}, money may bring sudden expenses or disputes over invoices and contracts; clear papers protect your share.",
+     "nen_lam": "Keep all receipts and records; consult someone with legal expertise early on any money dispute."
+    },
+    "Quan Lộc": {
+     "loi": "In {nam}, work may bring rush jobs, audits and document checks; following procedure turns it into a chance to prove yourself.",
+     "nen_lam": "Keep files and written exchanges clear; read everything at work before you sign."
+    },
+    "Phu Thê": {
+     "loi": "In {nam}, love and marriage may see harsh words in a rush; settling things at once is lighter than letting them pile up.",
+     "nen_lam": "Pause when heated and agree to talk later; read and sign shared papers (home, car, loans) together."
+    },
+    "Điền Trạch": {
+     "loi": "In {nam}, home matters may need urgent repairs and clearer property papers.",
+     "nen_lam": "Check wiring, plumbing and slippery spots at home; keep originals and copies of property papers."
+    },
+    "Thiên Di": {
+     "loi": "In {nam}, take more care than usual when out and traveling; sudden arguments may come up outside.",
+     "nen_lam": "Keep a safe speed, wear a helmet and don't drive tired; walk away from arguments in crowds."
+    },
+    "Tật Ách": {
+     "loi": "In {nam}, watch for knocks and small injuries during exercise or physical work.",
+     "nen_lam": "Wear protective gear for heavy work and warm up before training; have a checkup this year — a preventive reminder, not a substitute for a doctor."
+    }
+   },
+   "loi_nho": "In {nam}, {vat} may bring urgent things to handle and small bumps."
   }
  },
  "kep_loc": "The annual Qing Yang and Tuo Luo always sit on either side of the annual Lu Cun: the gain around {vat} in {nam} comes with things to compete for and delays around it — hold steady and you gain, rush and you lose.",
- "chu_y": "In {nam}, {ds} land right on a main area of your life — not a bad omen, just a place to slow down and take more care.",
+ "chu_y": "In {nam}, {ds} are your main areas with places to slow down — not a bad omen, just a reason to work more carefully.",
  "can_cu": "Annual stars are placed by the stem and branch of the year viewed: Lu Cun by the stem, Qing Yang = Lu + 1, Tuo Luo = Lu − 1, Tian Ma by the year branch's trine, Tian Kui / Tian Yue and Wen Chang / Wen Qu by the stem; Tai Sui on the year branch, Sang Men = Tai Sui + 2, Bai Hu = Tai Sui + 8. Annual stars are extra reading for the year and do not change its level.",
  "tat_ach": {
   "loi": "In {nam}, look after your health more carefully than usual: keep your sleep rhythm, and take more care when traveling and doing heavy work.",
-  "nen_lam": "Have a health checkup during the year — this is a preventive reminder, not a substitute for a doctor."
+  "nen_lam": "Have a health checkup during the year — this is a preventive reminder, not a substitute for a doctor.",
+  "loi_nho": "In {nam}, keep a closer eye on your child's health: steady sleep, a proper warm-up before sports.",
+  "nen_lam_nho": "Take your child for a routine checkup this year — a preventive reminder, not a substitute for a doctor."
+ },
+ "ten_nho": {
+  "Quan Lộc": "schooling",
+  "Nô Bộc": "friends and classmates"
+ },
+ "ket_hop": {
+  "diep": {
+   "loi": "In {nam}, the friction already in your chart and this year's own friction overlap around {vat} — a year when haste and clashes come more easily than usual.",
+   "nen_lam": "Worth watching: sleep on urgent decisions; state your conditions before agreeing; travel a little slower than usual.",
+   "nen_lam_nho": "Worth watching: when your child is upset, help them slow down; leave urgent choices until the next day; take more care when out and playing.",
+   "can_cu": "The Complete Book calls this «Qing Yang and Tuo Luo stacked» (羊陀迭并): the Life palace or the palace opposite already holds Qing Yang / Tuo Luo, and this year's moving Qing Yang / Tuo Luo land there again."
+  },
+  "loc_ma": {
+   "loi": "In {nam}, gain travels together with movement around {vat} — trips, moves and new ways of working pay off more than staying put.",
+   "nen_lam": "If a chance comes to travel, take new work or move, weigh it carefully and then act; set aside money for travel costs.",
+   "nen_lam_nho": "A good year for your child to explore and learn in new settings; prepare ahead so it doesn't feel strange.",
+   "can_cu": "The Complete Book calls this «Lu and Ma racing together» (禄马交驰): the moving Tian Ma shares a palace with Lu Cun."
+  },
+  "that_sat": {
+   "loi": "In {nam}, the hard edge already in your chart meets this year's own friction — a year to go slowly and avoid risks.",
+   "nen_lam": "Worth watching: don't take on risky work out of impatience; drive and do heavy work more carefully than usual; have a routine checkup this year (a preventive reminder, not a substitute for a doctor).",
+   "can_cu": "The Complete Book calls this «Qi Sha met again» (七杀重逢): Qi Sha sits in the Life palace's triad, and this year's moving Qing Yang / Tuo Luo enter or face the Life palace."
+  },
+  "that_sat_nhe": "The book also says it eases when Qi Sha is bright or Zi Wei, Tian Xiang or Lu Cun shine on it — your chart has this support (擎羊陀罗七杀逢紫微天相禄存三合拱照可解)."
  }
 }

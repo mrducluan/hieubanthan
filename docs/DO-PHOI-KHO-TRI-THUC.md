@@ -12,16 +12,16 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
 |---|---|---|---|---|---|---|---|---|
-| `tuvi_doi_song_kb.json` | 1664 | 643 | 584 | 95 | 342 | 491 câu | 55 | 1173 |
+| `tuvi_doi_song_kb.json` | 1664 | 648 | 579 | 95 | 342 | 494 câu | 55 | 1173 |
 | `tuvi_luan_hoi_kb.json` | 509 | 390 | 29 | 5 | 85 | 209 câu | 327 | 424 |
 | `tuvi_y_bo_sung.json` | 825 | 195 | 93 | 17 | 520 | 136 câu | 1146 | 230 |
-| `tuvi_sach_ghi.json` | 1146 | 143 | 508 | 87 | 408 | 311 câu | 1576 | 623 |
+| `tuvi_sach_ghi.json` | 1146 | 143 | 508 | 87 | 408 | 311 câu | 1576 | 624 |
 | `chu_y_kb.json` | 246 | 24 | 9 | 2 | 211 | 11 câu | 259 | 35 |
 | `suc_khoe_kb.json` | 50 | 23 | 5 | 0 | 22 | 10 câu | 115 | 28 |
 | `tuvi_phi_hoa_kb.json` | 715 | 142 | 104 | 18 | 451 | 94 câu | 234 | 264 |
-| `tuvi_sao_luu_kb.json` | 21 | 21 | 0 | 0 | 0 | 16 câu | 8 | 21 |
-| `sao_han_kb.json` | 53 | 1 | 1 | 1 | 50 | 1 câu | 2 | 2 |
-| `tuvi_trung_chau_cung.json` | 1322 | 660 | 274 | 112 | 276 | 408 câu | 5215 | 1046 |
+| `tuvi_sao_luu_kb.json` | 129 | 123 | 4 | 1 | 1 | 65 câu | 13 | 128 |
+| `sao_han_kb.json` | 54 | 1 | 1 | 1 | 51 | 1 câu | 1 | 2 |
+| `tuvi_trung_chau_cung.json` | 1322 | 660 | 274 | 112 | 276 | 409 câu | 5215 | 1046 |
 | `tuvi_trung_chau_60_tinh_he.json` | 184 | 36 | 82 | 2 | 64 | 43 câu | 438 | 36 |
 | `tuvi_phi_hoa_luong_672.json` | 1162 | 34 | 111 | 28 | 989 | 78 câu | 3991 | 149 |
 | `tuvi_tu_van_thai_tue.json` | 23 | 17 | 2 | 0 | 4 | 11 câu | 3 | 19 |
@@ -67,10 +67,10 @@ xem là KB thừa hay engine thiếu nhánh.
 | `tuvi_cach_cuc.json` | 375 | 3 | 130 | 61 | 181 | 102 câu | 277 | — |
 | `tuvi_sach_ghi.json` | 1146 | 0 | 43 | 592 | 511 | 303 câu | 1576 | — |
 | `tuvi_luan_hoi_kb.json` | 509 | 3 | 18 | 157 | 331 | 58 câu | 327 | — |
-| `tuvi_doi_song_kb.json` | 1664 | 7 | 274 | 710 | 673 | 391 câu | 55 | — |
-| `chu_y_kb.json` | 246 | 1 | 46 | 50 | 149 | 44 câu | 259 | — |
+| `tuvi_doi_song_kb.json` | 1664 | 7 | 274 | 711 | 672 | 391 câu | 55 | — |
+| `chu_y_kb.json` | 246 | 1 | 46 | 50 | 149 | 43 câu | 259 | — |
 | `suc_khoe_kb.json` | 50 | 0 | 10 | 21 | 19 | 12 câu | 115 | — |
-| `sao_han_kb.json` | 53 | 0 | 2 | 34 | 17 | 17 câu | 2 | — |
+| `sao_han_kb.json` | 54 | 0 | 2 | 34 | 18 | 17 câu | 1 | — |
 
 ## Hỏi đáp Bát tự (mỗi câu trả lời là một bài) — 811 bài (0 bài cho trẻ chưa đủ 16 tuổi)
 

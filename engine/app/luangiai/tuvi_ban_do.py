@@ -696,7 +696,7 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
 
     cc = tvds.cham_cung(ls)
     tgb = tvds.thoi_gian_bieu(ls, cc, tuoi_mu, nam_am_sinh)
-    dong = tvds.dong_muoi_nam(ls, cc, nam_am_xem, nam_am_sinh, sinh_c.get("gioi_tinh"))
+    dong = tvds.dong_muoi_nam(ls, cc, nam_am_xem, nam_am_sinh, sinh_c.get("gioi_tinh"), tuoi_nay=tuoi)
 
     duong_bay, duong_all = _duong_bay_view(ls, can_phi, nam_am_xem, lon)
     thoi_gian, nam_10 = _thoi_gian(ls, cc, tgb, dong, nam_am_sinh, nam_am_xem, tuoi_mu, lon)

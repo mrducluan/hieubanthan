@@ -12,62 +12,312 @@
    "ten": "Lộc Tồn lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} có phần được giữ vững, đều đặn — cái lợi đến từ sự bền bỉ, làm chắc tay hơn là làm lớn.",
-   "nen_lam": "Giữ nhịp đều ở mảng này: việc gì đang chạy tốt thì duy trì, đừng vội mở rộng."
+   "nen_lam": "Giữ nhịp đều ở mảng này: việc gì đang chạy tốt thì duy trì, đừng vội mở rộng.",
+   "nen_lam_nho": "Giữ nếp học, nếp sinh hoạt đều đặn cho con; việc gì đang làm tốt thì cứ duy trì.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn có chỗ dựa ở chính sức làm của mình: làm đều tay thì giữ được cái đã có và thêm dần.",
+     "nen_lam": "Chọn một việc đang làm tốt để giữ nhịp cả năm; nên để ý đừng ôm thêm nhiều việc mới cùng lúc."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền vào đều hơn nếu bạn giữ nguồn thu đang có; lợi đến từ tích góp, không từ một khoản lớn bất ngờ.",
+     "nen_lam": "Trích một phần cố định mỗi tháng để dành; khoản đầu tư hay cho vay lớn thì cân nhắc kỹ — đây không phải lời khuyên đầu tư."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc đi theo hướng ổn định: việc quen làm chắc tay dễ được ghi nhận hơn việc mới làm vội.",
+     "nen_lam": "Hoàn thiện việc đang giữ trước khi nhận việc mới; định chuyển việc thì chờ có thoả thuận rõ bằng văn bản."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng hợp nhịp êm và bền: việc nhỏ làm đều cho nhau có giá trị hơn lời hứa lớn.",
+     "nen_lam": "Giữ một thói quen chung mỗi tuần; chuyện tiền chung thì nói rõ, đừng để một người lo hết."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa thuận cho giữ gìn, tu sửa nhỏ, sắp lại chỗ ở cho gọn.",
+     "nen_lam": "Sửa dần chỗ hỏng trong nhà; mua bán nhà lớn thì xem kỹ giấy tờ, không quyết trong vài ngày."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa có lợi khi đi có mục đích rõ; người ở xa dễ mang lại việc cho bạn.",
+     "nen_lam": "Đi đâu cũng tính trước chi tiêu; nên để ý đừng nhận lời hẹn bên ngoài khi chưa rõ việc."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ có chỗ dựa ở nếp sinh hoạt đều: ngủ nghỉ, ăn uống đúng giờ giữ sức tốt hơn thường lệ.",
+     "nen_lam": "Giữ nếp đang tốt và đi khám định kỳ một lần trong năm — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "kinh": {
    "ten": "Kình Dương lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} dễ phải tranh thủ, đi nhanh, có lúc va chạm thẳng mặt.",
-   "nen_lam": "Nói rõ điều kiện từ đầu, để một ngày rồi mới trả lời khi đang nóng."
+   "nen_lam": "Nói rõ điều kiện từ đầu, để một ngày rồi mới trả lời khi đang nóng.",
+   "nen_lam_nho": "Khi con đang bực, cho con thời gian bình tĩnh rồi mới nói chuyện; dạy con nói rõ điều mình muốn.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn dễ quyết nhanh, nói thẳng; được việc nhờ dám làm, nhưng cũng dễ va chạm với người quanh mình.",
+     "nen_lam": "Việc cần quyết thì quyết, nhưng chờ một ngày trước khi trả lời lúc đang bực; đi lại, làm việc tay chân thì cẩn thận hơn."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc có dịp kiếm thêm nhờ nhanh tay, nhưng dễ có cạnh tranh, giành nhau về khoản lợi.",
+     "nen_lam": "Thoả thuận chia tiền ghi rõ từ đầu; không vay thêm để chạy theo cơ hội gấp — đây không phải lời khuyên đầu tư."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc có sức ép cạnh tranh: được việc nếu dám nhận phần khó, dễ va chạm nếu giành phần với người khác.",
+     "nen_lam": "Nói rõ phần việc và quyền hạn ngay từ đầu; bất đồng với cấp trên thì nói riêng, không nói trước đông người."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng dễ nói thẳng, nói nhanh; thẳng thắn giúp gỡ chuyện sớm, nhưng lời gắt dễ làm nhau buồn.",
+     "nen_lam": "Khi tranh luận, mỗi người nói một điều mình cần; chuyện lớn để qua một đêm rồi mới bàn tiếp."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa có việc phải giải quyết dứt điểm: sửa chữa, chia phần, ranh giới với hàng xóm.",
+     "nen_lam": "Mọi thoả thuận về nhà đất ghi ra giấy; sửa nhà thì thuê thợ có hợp đồng, kiểm tra an toàn điện, giàn giáo."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa nhiều cơ hội hơn nhưng cũng dễ gặp việc gấp và người cạnh tranh.",
+     "nen_lam": "Đi xe giữ tốc độ, không vượt ẩu; gặp tranh cãi nơi đông người thì rút lui trước."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ cần giữ nhịp: gắng sức nhiều thì cơ thể dễ quá tải.",
+     "nen_lam": "Tránh làm việc tay chân nặng khi mệt, khởi động trước khi vận động; khám định kỳ trong năm — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "da": {
    "ten": "Đà La lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} dễ chậm, kéo dài, vướng việc nhỏ lặt vặt.",
-   "nen_lam": "Cộng thêm thời gian dự phòng cho mỗi việc, làm từng bước, ghi lại việc đang treo."
+   "nen_lam": "Cộng thêm thời gian dự phòng cho mỗi việc, làm từng bước, ghi lại việc đang treo.",
+   "nen_lam_nho": "Chia bài vở thành phần nhỏ, làm từng phần; nhắc con ghi lại việc còn dở.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn hay phải chờ, việc tự làm dễ kéo dài; bù lại, đi chậm giúp bạn nhìn kỹ trước khi quyết.",
+     "nen_lam": "Chia việc lớn thành từng bước có hạn chót; nên để ý đừng để việc treo lâu thành nỗi lo."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc về chậm hơn dự tính, khoản phải thu dễ bị kéo dài; ai giữ quỹ dự phòng thì vẫn yên tâm.",
+     "nen_lam": "Giữ quỹ dự phòng vài tháng chi tiêu; cho vay hay bán chịu thì có giấy và hẹn rõ ngày trả."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc dễ vướng thủ tục, chờ duyệt, việc nhỏ chen vào; người kiên nhẫn làm xong được việc người khác bỏ dở.",
+     "nen_lam": "Lập danh sách việc đang chờ, mỗi tuần nhắc một lần; hồ sơ có hạn nộp thì làm sớm hơn vài ngày."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng dễ có điều để bụng không nói ra, chuyện nhỏ kéo dài; nói sớm thì gỡ nhẹ.",
+     "nen_lam": "Có điều chưa vui thì nói trong tuần, đừng để dồn; việc đã hứa với nhau thì làm cho xong."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa dễ chậm: giấy tờ nhà đất, sửa chữa kéo dài hơn dự tính; làm chắc thì đỡ phải làm lại.",
+     "nen_lam": "Cộng thêm thời gian và tiền dự phòng cho việc sửa nhà; theo dõi hồ sơ nhà đất bằng giấy hẹn có ngày."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa dễ trễ chuyến, lỡ hẹn, vướng thủ tục; chuẩn bị kỹ thì chuyến đi vẫn trọn.",
+     "nen_lam": "Đi sớm hơn giờ cần, mang đủ giấy tờ; chuyến xa thì có phương án dự phòng."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ cần để ý những mệt mỏi kéo dài, đừng để thành thói quen chịu đựng.",
+     "nen_lam": "Thấy mệt lâu không đỡ thì đi khám sớm thay vì chờ — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "ma": {
    "ten": "Thiên Mã lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} có chuyển động: đi lại, đổi chỗ, thay cách làm.",
-   "nen_lam": "Nếu định đổi, chuẩn bị trước một phương án quay lại cho chắc."
+   "nen_lam": "Nếu định đổi, chuẩn bị trước một phương án quay lại cho chắc.",
+   "nen_lam_nho": "Đổi trường, đổi lớp hay đi xa thì chuẩn bị trước để con quen dần.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn muốn thay đổi: đổi chỗ, đổi cách làm, đi nhiều hơn; đổi đúng lúc giúp mở thêm cơ hội.",
+     "nen_lam": "Đổi điều gì thì đổi từng phần, giữ một chỗ dựa cũ; đi nhiều dễ mệt, nên giữ ngày nghỉ hẳn."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc chuyển động nhanh: có tiền vào từ nơi xa, từ việc phải đi lại, nhưng cũng ra nhanh.",
+     "nen_lam": "Ghi chép thu chi theo tháng; tiền đến từ việc ở xa thì để riêng một phần, không tiêu hết ngay."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc có dịp đổi vị trí, đi công tác, nhận việc ở nơi khác.",
+     "nen_lam": "Trước khi nhận việc mới, hỏi rõ thời gian và chi phí đi lại; đổi việc thì giữ quan hệ tốt với chỗ cũ."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng đổi nhịp: xa nhau vì công việc, đổi chỗ ở, hoặc có dịp cùng đi đâu đó.",
+     "nen_lam": "Xa nhau thì hẹn giờ gọi cố định; chuyển chỗ ở thì cả hai cùng bàn, không để một người quyết."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa có dịp dọn nhà, đổi chỗ ở, sắp xếp lại không gian cho hợp hơn.",
+     "nen_lam": "Dọn nhà thì kiểm kê đồ đạc, chụp lại giấy tờ; thuê nhà mới thì đọc kỹ hợp đồng trước khi đặt cọc."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa nhiều dịp: công tác, du lịch, học hay làm ở nơi khác.",
+     "nen_lam": "Lên lịch đi sớm, mua bảo hiểm cho chuyến đi xa; giữ sức, không đi liền nhiều chuyến khi đã mệt."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ chịu ảnh hưởng của nhịp sống xê dịch: đi lại nhiều, ngủ không đều.",
+     "nen_lam": "Giữ nếp ngủ, ăn uống cả khi đi xa, nghỉ bù sau chuyến dài; khám định kỳ trong năm — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "khoi_viet": {
    "ten": "Thiên Khôi, Thiên Việt lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} dễ gặp người đi trước sẵn lòng chỉ đường.",
-   "nen_lam": "Chủ động hỏi người có kinh nghiệm, đừng ngại nhờ."
+   "nen_lam": "Chủ động hỏi người có kinh nghiệm, đừng ngại nhờ.",
+   "nen_lam_nho": "Khuyến khích con hỏi thầy cô, người đi trước khi gặp chỗ khó."
   },
   "xuong_khuc": {
    "ten": "Văn Xương, Văn Khúc lưu",
    "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} thuận cho những việc cần chữ nghĩa: học thêm, viết, giấy tờ, nói chuyện cho rõ ràng.",
-   "nen_lam": "Việc gì cần thoả thuận thì viết ra giấy; muốn học thêm thì chọn một khoá học trọn trong năm."
+   "nen_lam": "Việc gì cần thoả thuận thì viết ra giấy; muốn học thêm thì chọn một khoá học trọn trong năm.",
+   "nen_lam_nho": "Năm hợp cho con học thêm, đọc, viết; chọn một môn con thích để theo trọn năm.",
+   "loi_nho": "{Chu} năm {nam} thuận cho việc học: đọc, viết, nói cho rõ ràng."
   },
   "thai_tue": {
    "ten": "Thái Tuế lưu",
-   "source_id": "nam_phai_vn",
-   "loi": "{Chu} năm {nam} là chuyện hay được để ý, hay nổi lên — việc ở đây khó lờ đi.",
-   "nen_lam": "Đặt mảng này vào danh sách việc chính của năm, xử lý sớm thay vì để dồn."
+   "source_id": "tvds_toan_thu",
+   "loi": "{Chu} năm {nam} thành tâm điểm: dễ được chú ý, khó lờ đi, cũng dễ bị bàn tán.",
+   "nen_lam": "Đặt mảng này vào danh sách việc chính của năm, xử lý sớm thay vì để dồn.",
+   "nen_lam_nho": "Để ý mảng này của con sớm, đừng để dồn tới cuối năm.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn là tâm điểm: việc mình làm dễ được nhìn thấy, cũng dễ bị bàn tán.",
+     "nen_lam": "Chọn một việc chính để làm cho xong trong năm; nói ít về việc chưa xong, giữ lời đã hứa."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc là việc khó lờ đi: khoản thu chi nào cũng cần sổ sách rõ, rõ thì yên.",
+     "nen_lam": "Rà lại các khoản nợ, khoản phải thu từ đầu năm; đóng phí, khai báo đúng hạn."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc là trọng tâm: có dịp được giao việc lớn, cũng dễ vướng thị phi chốn làm việc.",
+     "nen_lam": "Nhận việc thì nói rõ phạm vi; trao đổi bằng văn bản, không bàn chuyện đồng nghiệp sau lưng."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng thành việc chính: điều chưa rõ giữa hai người là lúc nói ra.",
+     "nen_lam": "Dành thời gian bàn kế hoạch chung của năm; người ngoài góp lời thì nghe, nhưng hai người tự quyết."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa là việc lớn của năm: mua, sửa, chia, hay sắp xếp lại chỗ ở.",
+     "nen_lam": "Tính tiền cho việc nhà ngay từ đầu năm; giấy tờ nhà đất làm đủ, đúng luật."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa được để ý: quan hệ bên ngoài ảnh hưởng nhiều tới kết quả của bạn.",
+     "nen_lam": "Giữ uy tín với người bên ngoài: hẹn thì đúng giờ, hứa thì làm; đi xa thì chuẩn bị giấy tờ sớm."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ là việc nên đặt lên đầu danh sách, đừng để công việc lấn hết.",
+     "nen_lam": "Đặt lịch khám định kỳ ngay đầu năm, giữ giờ ngủ — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "tang_mon": {
    "ten": "Tang Môn lưu",
-   "source_id": "nam_phai_vn",
-   "loi": "{Chu} năm {nam} dễ có chuyện làm bận lòng, tâm trạng chùng xuống.",
-   "nen_lam": "Dành thời gian thăm hỏi người thân, giữ nếp ngủ nghỉ, đừng ôm một mình."
+   "source_id": "tvds_toan_thu",
+   "loi": "{Chu} năm {nam} dễ có điều làm bận lòng, tâm trạng chùng xuống; cũng là dịp quan tâm người thân nhiều hơn.",
+   "nen_lam": "Dành thời gian thăm hỏi người thân, giữ nếp ngủ nghỉ, đừng ôm một mình.",
+   "nen_lam_nho": "Dành thời gian trò chuyện với con, giữ nếp ngủ nghỉ; đừng để con buồn một mình.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn dễ nghĩ ngợi, buồn vô cớ; cũng là năm hợp để nhìn lại và sắp xếp việc còn dang dở.",
+     "nen_lam": "Giữ nếp ngủ, vận động đều; có chuyện nặng lòng thì kể với một người tin cậy, đừng ôm một mình."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc dễ có khoản chi cho việc gia đình, việc hiếu hỉ ngoài dự tính.",
+     "nen_lam": "Để riêng một khoản cho việc gia đình; khoản chi lớn thì bàn với người nhà trước khi quyết."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc có lúc chùng xuống, thiếu hứng; làm đều tay vẫn giữ được kết quả.",
+     "nen_lam": "Chia việc thành mục tiêu nhỏ trong tuần; nên để ý đừng quyết bỏ việc lúc đang buồn."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng cần quan tâm nhau hơn; người ấy hoặc gia đình bên ấy có thể cần bạn hỏi han.",
+     "nen_lam": "Hỏi han, chăm sóc sức khoẻ người ấy và gia đình hai bên; dành một buổi mỗi tuần chỉ cho hai người."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa không khí trong nhà dễ trầm, việc nhà dễ dồn lên một người.",
+     "nen_lam": "Chia việc nhà rõ ràng; giữ nhà thoáng, đủ sáng, dọn bớt đồ cũ."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa có lúc vì việc gia đình, thăm người thân ở xa.",
+     "nen_lam": "Sắp xếp thời gian về thăm người thân; đi đường xa thì nghỉ đủ trước chuyến đi."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ dễ theo tâm trạng: lo nghĩ nhiều thì ngủ kém, ăn uống thất thường.",
+     "nen_lam": "Giữ giờ ngủ, vận động nhẹ mỗi ngày; thấy mệt kéo dài thì đi khám — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   }
   },
   "bach_ho": {
    "ten": "Bạch Hổ lưu",
-   "source_id": "nam_phai_vn",
+   "source_id": "tvds_toan_thu",
    "loi": "{Chu} năm {nam} dễ có việc gấp, việc phải xử lý ngay, tranh cãi về giấy tờ.",
-   "nen_lam": "Giữ hồ sơ, hợp đồng rõ ràng; đi lại, làm việc nặng thì cẩn thận hơn thường lệ."
+   "nen_lam": "Giữ hồ sơ, hợp đồng rõ ràng; đi lại, làm việc nặng thì cẩn thận hơn thường lệ.",
+   "nen_lam_nho": "Nhắc con cẩn thận khi đi đường, chơi thể thao; giấy tờ học hành của con giữ gọn một chỗ.",
+   "theo_cung": {
+    "Mệnh": {
+     "loi": "Năm {nam} bạn hay phải xử lý việc gấp; nhanh nhạy là điểm mạnh, nhưng dễ nóng và vướng tranh cãi.",
+     "nen_lam": "Việc gấp vẫn kiểm lại một lần trước khi làm; đi lại, làm việc nặng thì cẩn thận hơn thường lệ."
+    },
+    "Tài Bạch": {
+     "loi": "Năm {nam} tiền bạc dễ có khoản chi gấp, có tranh chấp về hoá đơn, hợp đồng; giấy tờ rõ thì giữ được phần mình.",
+     "nen_lam": "Lưu hoá đơn, chứng từ đầy đủ; có tranh chấp tiền bạc thì hỏi người có chuyên môn pháp lý sớm."
+    },
+    "Quan Lộc": {
+     "loi": "Năm {nam} công việc dễ có việc gấp, kiểm tra, rà soát giấy tờ; làm đúng quy trình thì đây là dịp chứng tỏ mình.",
+     "nen_lam": "Giữ hồ sơ, thư trao đổi rõ ràng; ký gì ở chỗ làm cũng đọc hết trước khi ký."
+    },
+    "Phu Thê": {
+     "loi": "Năm {nam} chuyện tình cảm, vợ chồng dễ có lúc nặng lời trong lúc vội; gỡ ngay thì nhẹ hơn để dồn.",
+     "nen_lam": "Lúc nóng thì tạm dừng, hẹn nói lại khi bình tĩnh; giấy tờ chung (nhà, xe, khoản vay) thì cùng đọc, cùng ký."
+    },
+    "Điền Trạch": {
+     "loi": "Năm {nam} chuyện nhà cửa dễ có việc phải sửa gấp, giấy tờ nhà đất cần làm cho rõ.",
+     "nen_lam": "Kiểm tra điện, nước, chỗ dễ trơn ngã trong nhà; giấy tờ nhà đất giữ đủ bản gốc, bản sao."
+    },
+    "Thiên Di": {
+     "loi": "Năm {nam} ra ngoài, đi xa cần cẩn thận hơn thường lệ; ở bên ngoài dễ gặp tranh cãi bất ngờ.",
+     "nen_lam": "Đi xe giữ tốc độ, đội mũ bảo hiểm, không lái khi mệt; gặp cãi nhau nơi đông người thì tránh đi."
+    },
+    "Tật Ách": {
+     "loi": "Năm {nam} sức khoẻ cần để ý va chạm, vết thương nhỏ khi vận động, làm việc tay chân.",
+     "nen_lam": "Dùng đồ bảo hộ khi làm việc nặng, khởi động trước khi tập; khám định kỳ trong năm — lời nhắc phòng ngừa, không thay lời bác sĩ."
+    }
+   },
+   "loi_nho": "{Chu} năm {nam} dễ có việc gấp phải lo ngay, dễ có va chạm nhỏ."
   }
  },
  "kep_loc": "Kình Dương và Đà La lưu luôn đứng hai bên Lộc Tồn lưu: cái lợi ở {vat} năm {nam} đến kèm việc phải tranh thủ và việc chậm trễ quanh nó — giữ được thì lợi, vội thì dễ hao.",
- "chu_y": "Năm {nam}, {ds} rơi đúng mảng chính của bạn — không phải điềm xấu, chỉ là chỗ nên chậm lại, làm kỹ hơn.",
+ "chu_y": "Năm {nam}, {ds} là mảng chính của bạn có chỗ nên chậm lại — không phải điềm xấu, chỉ cần làm kỹ hơn.",
  "can_cu": "Sao lưu an theo can chi năm xem: Lộc Tồn theo can, Kình Dương = Lộc + 1, Đà La = Lộc − 1, Thiên Mã theo tam hợp chi năm, Khôi Việt và Xương Khúc theo can; Thái Tuế ở chi năm, Tang Môn = Thái Tuế + 2, Bạch Hổ = Thái Tuế + 8. Sao lưu chỉ đọc thêm cho năm, không đổi mức của năm.",
  "tat_ach": {
   "loi": "Năm {nam} nên chăm sức khoẻ kỹ hơn thường lệ: giữ nhịp ngủ nghỉ, đi lại và làm việc nặng cẩn thận hơn.",
-  "nen_lam": "Khám sức khoẻ định kỳ trong năm — đây là lời nhắc phòng ngừa, không thay lời bác sĩ."
+  "nen_lam": "Khám sức khoẻ định kỳ trong năm — đây là lời nhắc phòng ngừa, không thay lời bác sĩ.",
+  "nen_lam_nho": "Cho con khám sức khoẻ định kỳ trong năm — lời nhắc phòng ngừa, không thay lời bác sĩ.",
+  "loi_nho": "Năm {nam} nên để ý sức khoẻ của con kỹ hơn: giữ giờ ngủ, chơi thể thao thì khởi động kỹ."
+ },
+ "ten_nho": {
+  "Quan Lộc": "học hành",
+  "Nô Bộc": "bạn bè, bạn cùng lớp"
+ },
+ "ket_hop": {
+  "diep": {
+   "loi": "Năm {nam}, chỗ dễ va chạm vốn có trong lá số và chỗ va chạm của riêng năm này chồng lên nhau ở {vat} — năm dễ nóng vội, dễ đụng chuyện hơn những năm khác.",
+   "nen_lam": "Nên chú ý: việc gấp để qua một đêm rồi mới quyết; nói rõ điều kiện trước khi nhận lời; đi lại chậm hơn thường lệ.",
+   "nen_lam_nho": "Nên chú ý: khi con bực, cha mẹ giúp con chậm lại; việc gấp để hôm sau mới quyết; đi lại, vui chơi cẩn thận hơn.",
+   "sach": "守命宫有羊陀流年遇羊陀为迭并",
+   "can_cu": "Toàn Thư gọi là «Kình Đà điệp tịnh» (羊陀迭并): cung Mệnh hoặc cung đối diện đã có Kình Dương / Đà La, năm nay Kình / Đà lưu lại rơi vào đó."
+  },
+  "loc_ma": {
+   "loi": "Năm {nam}, {vat} có cái lợi đi cùng sự chuyển động — đi lại, đổi chỗ, đổi cách làm dễ ra kết quả hơn ngồi yên.",
+   "nen_lam": "Có cơ hội đi xa, nhận việc mới hay đổi chỗ thì cân nhắc kỹ rồi mạnh dạn; để riêng một khoản cho chi phí đi lại.",
+   "nen_lam_nho": "Năm hợp cho con đi trải nghiệm, học ở môi trường mới; cha mẹ chuẩn bị trước để con không bỡ ngỡ.",
+   "sach": "如与禄存同宫谓之禄马交驰",
+   "can_cu": "Toàn Thư gọi là «Lộc Mã giao trì» (禄马交驰): Thiên Mã lưu cùng cung với Lộc Tồn."
+  },
+  "that_sat": {
+   "loi": "Năm {nam}, nét cứng rắn sẵn có trong lá số của bạn gặp thêm va chạm của riêng năm — năm nên đi chậm, tránh liều.",
+   "nen_lam": "Nên chú ý: không nhận việc mạo hiểm chỉ vì nóng lòng; lái xe, làm việc nặng cẩn thận hơn thường lệ; khám sức khoẻ định kỳ trong năm (lời nhắc phòng ngừa, không thay lời bác sĩ).",
+   "sach": "如命中三合原有七杀守照而流年又遇流羊流陀冲照",
+   "can_cu": "Toàn Thư gọi là «Thất Sát trùng phùng» (七杀重逢): Thất Sát gốc ở tam phương của Mệnh, năm nay Kình / Đà lưu vào Mệnh hoặc chiếu thẳng Mệnh."
+  },
+  "that_sat_nhe": "Sách cũng ghi Thất Sát sáng, hay có Tử Vi, Thiên Tướng, Lộc Tồn cùng chiếu thì nhẹ đi — lá số của bạn có chỗ đỡ này (擎羊陀罗七杀逢紫微天相禄存三合拱照可解)."
  }
 }
