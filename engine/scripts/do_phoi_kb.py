@@ -42,9 +42,10 @@ GOC_TUVI = ("tuvi_kb.json", "tuvi_cach_cuc.json")
 BO_CHAY = {
     "tuvi": ["tuvi_doi_song_kb.json", "tuvi_luan_hoi_kb.json", "tuvi_y_bo_sung.json", "tuvi_sach_ghi.json",
              "chu_y_kb.json", "suc_khoe_kb.json", "tuvi_phi_hoa_kb.json", "tuvi_sao_luu_kb.json",
-             "sao_han_kb.json", "tuvi_trung_chau_cung.json", "tuvi_trung_chau_tinh_he.json", "tuvi_phi_hoa_luong.json",
-             *GOC_TUVI],
-    "battu": ["battu_doi_song_kb.json", "battu_luan_hoi_kb.json"],
+             "sao_han_kb.json", "tuvi_trung_chau_cung.json", "tuvi_trung_chau_60_tinh_he.json",
+             "tuvi_phi_hoa_luong_672.json", "tuvi_tu_van_thai_tue.json", *GOC_TUVI],
+    "battu": ["battu_doi_song_kb.json", "battu_luan_hoi_kb.json", "battu_trich_thien_tuy_bo_chu.json",
+              "battu_thien_ly_menh_cao.json"],
     # Kho gốc Tử vi còn hiện ở hai nơi khác bài luận: lá số (nghĩa sao, cách cục, câu sách) và trang kiến thức.
     "tuvi_la_so": list(GOC_TUVI),
     "tuvi_trang": list(GOC_TUVI),
@@ -178,6 +179,9 @@ def do(bo: str, la: list[tuple[dt.date, int, str]]) -> dict:
             kb[tep] = [(d, s, cum_kb(s), len(am_tiet(s))) for d, s in chuoi_kb(json.loads(p.read_text("utf-8")))]
     dem = {tep: collections.Counter() for tep in kb}
     dem_tre = {tep: collections.Counter() for tep in kb}
+    # Số bài câu hiện trong CHƯƠNG TRẢ SAO (từ chương 2 — chương 1 miễn phí, SAO-2): soát những câu người dùng trả tiền đọc
+    # trước. Chỉ bộ bài luận có `chuong`.
+    dem_sao = {tep: collections.Counter() for tep in kb}
 
     # Bộ lọc Tầng 2 lúc chạy (NL-1) âm thầm bỏ hộp: ghi lại hộp nào bị bỏ, ở bài người lớn hay bài cho trẻ.
     bi_bo = {"lon": collections.Counter(), "tre": collections.Counter()}
@@ -210,19 +214,22 @@ def do(bo: str, la: list[tuple[dt.date, int, str]]) -> dict:
                 continue
             so_tre += tre
             cb = cum_bao_cao(bc)
+            cs = cum_bao_cao((bc.get("chuong") or [])[1:]) if isinstance(bc, dict) else set()
             for tep, ds in kb.items():
                 for duong, _s, c, n in ds:
                     if n >= NGAN and c and len(c & cb) >= NGUONG * len(c):
                         dem[tep][duong] += 1
                         if tre:
                             dem_tre[tep][duong] += 1
+                        if cs and len(c & cs) >= NGUONG * len(c):
+                            dem_sao[tep][duong] += 1
             if (i + 1) % 100 == 0:
                 print(f"  {bo}: {i + 1}", file=sys.stderr)
     finally:
         kh.chan_tang_2 = goc
     return {
         "bo": bo, "so_la": so_bai - loi, "so_tre": so_tre, "loi": loi,
-        "tep": {tep: {"cau": {d: [dem[tep][d], dem_tre[tep][d]] for d, _s, _c, n in ds if n >= NGAN},
+        "tep": {tep: {"cau": {d: [dem[tep][d], dem_tre[tep][d], dem_sao[tep][d]] for d, _s, _c, n in ds if n >= NGAN},
                       "ngan": sum(1 for *_x, n in ds if n < NGAN)} for tep, ds in kb.items()},
         "tang_2_bo": {k: dict(v.most_common()) for k, v in bi_bo.items()},
         "tang_2_vi_du": vi_du,
@@ -246,20 +253,22 @@ def ghi(kq: list[dict]) -> None:
             "xem là KB thừa hay engine thiếu nhánh.", ""]
     for r in kq:
         dong += [f"## {TEN_BO[r['bo']]} — {r['so_la']} bài ({r['so_tre']} bài cho trẻ chưa đủ 16 tuổi)", "",
-                 "| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |",
-                 "|---|---|---|---|---|---|---|---|"]
+                 "| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) "
+                 "| Câu hiện trong chương trả Sao |",
+                 "|---|---|---|---|---|---|---|---|---|"]
         for tep, t in r["tep"].items():
-            c = collections.Counter(tang(n, r["so_la"]) for n, _ in t["cau"].values())
-            ds = sorted((n for n, _ in t["cau"].values()), reverse=True)
+            c = collections.Counter(tang(n, r["so_la"]) for n, *_ in t["cau"].values())
+            ds = sorted((n for n, *_ in t["cau"].values()), reverse=True)
             tong, luy, k80 = sum(ds), 0, 0
             for k80, n in enumerate(ds, 1):
                 luy += n
                 if luy >= 0.8 * tong:
                     break
             dong.append(f"| `{tep}` | {len(ds)} | {c['nhieu']} | {c['vua']} | {c['hiem']} | {c['khong']} | "
-                        f"{k80 if tong else 0} câu | {t['ngan']} |")
+                        f"{k80 if tong else 0} câu | {t['ngan']} | "
+                        f"{sum(1 for v in t['cau'].values() if len(v) > 2 and v[2]) if r['bo'] in BO_LUAN else '—'} |")
             (RA / f"{r['bo']}__{tep}").write_text(
-                json.dumps({"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+                json.dumps({"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
                             "bo": r["bo"], "so_la": r["so_la"], "so_tre": r["so_tre"], "cau": t["cau"]},
                            ensure_ascii=False, indent=0, sort_keys=True) + "\n", "utf-8")
         dong.append("")
@@ -293,7 +302,7 @@ def main() -> int:
         print(f"{r['bo']}: {r['so_la']} bài, {r['so_tre']} trẻ, {r['loi']} lỗi; Tầng 2 bỏ: "
               f"lớn {sum(r['tang_2_bo']['lon'].values())}, trẻ {sum(r['tang_2_bo']['tre'].values())}")
         for tep, t in r["tep"].items():
-            c = collections.Counter(tang(n, r["so_la"]) for n, _ in t["cau"].values())
+            c = collections.Counter(tang(n, r["so_la"]) for n, *_ in t["cau"].values())
             print(f"  {tep}: {len(t['cau'])} câu — nhiều {c['nhieu']}, vừa {c['vua']}, hiếm {c['hiem']}, không {c['khong']}")
     if not a.khong_ghi:
         ghi(kq)

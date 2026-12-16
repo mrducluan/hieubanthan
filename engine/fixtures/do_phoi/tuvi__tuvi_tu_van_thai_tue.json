@@ -1,0 +1,123 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi",
+"cau": {
+"nguyen_tac_tu_van/chuyen_hoa_nang_luong_thuc_te/mat_tich_cuc": [
+301,
+36,
+301
+],
+"nguyen_tac_tu_van/chuyen_hoa_nang_luong_thuc_te/mat_tieu_cuc_can_chu_y": [
+301,
+36,
+301
+],
+"nguyen_tac_tu_van/chuyen_hoa_nang_luong_thuc_te/nghia_doi_thuong": [
+301,
+36,
+301
+],
+"nguyen_tac_tu_van/chuyen_hoa_nang_luong_thuc_te/ten": [
+301,
+36,
+301
+],
+"nguyen_tac_tu_van/giap_cung_va_phan_chieu/mat_tich_cuc": [
+345,
+21,
+278
+],
+"nguyen_tac_tu_van/giap_cung_va_phan_chieu/mat_tieu_cuc_can_chu_y": [
+417,
+40,
+313
+],
+"nguyen_tac_tu_van/giap_cung_va_phan_chieu/nghia_doi_thuong": [
+607,
+61,
+500
+],
+"nguyen_tac_tu_van/giap_cung_va_phan_chieu/ten": [
+607,
+61,
+500
+],
+"nguyen_tac_tu_van/phu_the_va_phuc_duc/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nguyen_tac_tu_van/phu_the_va_phuc_duc/mat_tieu_cuc_can_chu_y": [
+62,
+0,
+62
+],
+"nguyen_tac_tu_van/phu_the_va_phuc_duc/nghia_doi_thuong": [
+62,
+0,
+62
+],
+"nguyen_tac_tu_van/phu_the_va_phuc_duc/ten": [
+62,
+0,
+62
+],
+"nguyen_tac_tu_van/song_loc_song_quyen_tai_bach/mat_tich_cuc": [
+149,
+0,
+149
+],
+"nguyen_tac_tu_van/song_loc_song_quyen_tai_bach/mat_tieu_cuc_can_chu_y": [
+48,
+0,
+48
+],
+"nguyen_tac_tu_van/song_loc_song_quyen_tai_bach/nghia_doi_thuong": [
+149,
+0,
+149
+],
+"nguyen_tac_tu_van/song_loc_song_quyen_tai_bach/ten": [
+149,
+0,
+149
+],
+"nguyen_tac_tu_van/tam_dai_tien_hau_thien/mat_tich_cuc": [
+203,
+21,
+203
+],
+"nguyen_tac_tu_van/tam_dai_tien_hau_thien/mat_tieu_cuc_can_chu_y": [
+46,
+6,
+46
+],
+"nguyen_tac_tu_van/tam_dai_tien_hau_thien/nghia_doi_thuong": [
+249,
+27,
+249
+],
+"nguyen_tac_tu_van/tam_dai_tien_hau_thien/ten": [
+249,
+27,
+249
+],
+"nguyen_tac_tu_van/thai_tue_nhap_quai/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nguyen_tac_tu_van/thai_tue_nhap_quai/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"nguyen_tac_tu_van/thai_tue_nhap_quai/nghia_doi_thuong": [
+0,
+0,
+0
+]
+},
+"so_la": 1000,
+"so_tre": 150
+}

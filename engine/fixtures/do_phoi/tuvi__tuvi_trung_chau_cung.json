@@ -1,5294 +1,6616 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi",
 "cau": {
 "sach_goc/ghi_chu": [
+0,
 0,
 0
 ],
 "sach_goc/ten": [
 0,
+0,
 0
 ],
 "tinh_he_cung/0/ten": [
 356,
-8
+8,
+344
 ],
 "tinh_he_cung/0/y_chinh": [
 5,
-0
+0,
+5
 ],
 "tinh_he_cung/1/ten": [
 222,
-20
+20,
+198
 ],
 "tinh_he_cung/1/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/10/ten": [
 191,
-15
+15,
+191
 ],
 "tinh_he_cung/10/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/100/ten": [
 242,
-11
+11,
+195
 ],
 "tinh_he_cung/100/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/101/ten": [
 212,
-28
+28,
+212
 ],
 "tinh_he_cung/101/y_chinh": [
 32,
-0
+0,
+32
 ],
 "tinh_he_cung/102/ten": [
 120,
-11
+11,
+120
 ],
 "tinh_he_cung/102/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/103/ten": [
 354,
-24
+24,
+333
 ],
 "tinh_he_cung/103/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/104/ten": [
 414,
-31
+31,
+375
 ],
 "tinh_he_cung/104/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/105/ten": [
 200,
-15
+15,
+193
 ],
 "tinh_he_cung/105/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/106/ten": [
 417,
-26
+26,
+377
 ],
 "tinh_he_cung/106/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/107/ten": [
 356,
-21
+21,
+318
 ],
 "tinh_he_cung/107/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/108/ten": [
 105,
-16
+16,
+105
 ],
 "tinh_he_cung/108/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/109/ten": [
 191,
-14
+14,
+191
 ],
 "tinh_he_cung/109/y_chinh": [
 22,
-0
+0,
+22
 ],
 "tinh_he_cung/11/ten": [
 228,
-10
+10,
+197
 ],
 "tinh_he_cung/11/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/110/ten": [
 243,
-26
+26,
+215
 ],
 "tinh_he_cung/110/y_chinh": [
 17,
-0
+0,
+17
 ],
 "tinh_he_cung/111/ten": [
 248,
-23
+23,
+248
 ],
 "tinh_he_cung/111/y_chinh": [
 31,
-0
+0,
+31
 ],
 "tinh_he_cung/112/ten": [
 119,
-12
+12,
+119
 ],
 "tinh_he_cung/112/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/113/ten": [
 156,
-14
+14,
+156
 ],
 "tinh_he_cung/113/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/114/ten": [
 381,
-21
+21,
+339
 ],
 "tinh_he_cung/114/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/115/ten": [
 132,
-14
+14,
+132
 ],
 "tinh_he_cung/115/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/116/ten": [
 211,
-19
+19,
+211
 ],
 "tinh_he_cung/116/y_chinh": [
 27,
-0
+0,
+27
 ],
 "tinh_he_cung/117/ten": [
 185,
-14
+14,
+185
 ],
 "tinh_he_cung/117/y_chinh": [
 25,
-0
+0,
+25
 ],
 "tinh_he_cung/118/ten": [
 231,
-13
+13,
+202
 ],
 "tinh_he_cung/118/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/119/ten": [
 112,
-19
+19,
+107
 ],
 "tinh_he_cung/119/y_chinh": [
 20,
-0
+0,
+20
 ],
 "tinh_he_cung/12/ten": [
 389,
-25
+25,
+369
 ],
 "tinh_he_cung/12/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/120/ten": [
 364,
-16
+16,
+352
 ],
 "tinh_he_cung/120/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/121/ten": [
 223,
-21
+21,
+199
 ],
 "tinh_he_cung/121/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/122/ten": [
 128,
-9
+9,
+128
 ],
 "tinh_he_cung/122/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/123/ten": [
 385,
-21
+21,
+336
 ],
 "tinh_he_cung/123/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/124/ten": [
 400,
-27
+27,
+374
 ],
 "tinh_he_cung/124/y_chinh": [
 5,
-0
+0,
+5
 ],
 "tinh_he_cung/125/ten": [
 245,
-27
+27,
+245
 ],
 "tinh_he_cung/125/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/126/ten": [
 139,
-9
+9,
+139
 ],
 "tinh_he_cung/126/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/127/ten": [
 177,
-14
+14,
+172
 ],
 "tinh_he_cung/127/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/128/ten": [
 445,
-25
+25,
+396
 ],
 "tinh_he_cung/128/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/129/ten": [
 372,
-27
+27,
+335
 ],
 "tinh_he_cung/129/y_chinh": [
 6,
-0
+0,
+6
 ],
 "tinh_he_cung/13/ten": [
 145,
-14
+14,
+145
 ],
 "tinh_he_cung/13/y_chinh": [
 24,
-0
+0,
+24
 ],
 "tinh_he_cung/130/ten": [
 191,
-15
+15,
+191
 ],
 "tinh_he_cung/130/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/131/ten": [
 232,
-14
+14,
+200
 ],
 "tinh_he_cung/131/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/132/ten": [
 391,
-27
+27,
+373
 ],
 "tinh_he_cung/132/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/133/ten": [
 145,
-14
+14,
+145
 ],
 "tinh_he_cung/133/y_chinh": [
 24,
-0
+0,
+24
 ],
 "tinh_he_cung/134/ten": [
 407,
-28
+28,
+365
 ],
 "tinh_he_cung/134/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/135/ten": [
 236,
-13
+13,
+199
 ],
 "tinh_he_cung/135/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/136/ten": [
 209,
-30
+30,
+209
 ],
 "tinh_he_cung/136/y_chinh": [
 27,
-0
+0,
+27
 ],
 "tinh_he_cung/137/ten": [
 159,
-15
+15,
+159
 ],
 "tinh_he_cung/137/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/138/ten": [
 410,
-31
+31,
+381
 ],
 "tinh_he_cung/138/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/139/ten": [
 367,
-20
+20,
+356
 ],
 "tinh_he_cung/139/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/14/ten": [
 404,
-25
+25,
+361
 ],
 "tinh_he_cung/14/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/140/ten": [
 149,
-10
+10,
+149
 ],
 "tinh_he_cung/140/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/141/ten": [
 234,
-10
+10,
+199
 ],
 "tinh_he_cung/141/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/142/ten": [
 423,
-27
+27,
+383
 ],
 "tinh_he_cung/142/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/143/ten": [
 359,
-16
+16,
+333
 ],
 "tinh_he_cung/143/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/144/ten": [
 98,
-10
+10,
+98
 ],
 "tinh_he_cung/144/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/145/ten": [
 219,
-22
+22,
+189
 ],
 "tinh_he_cung/145/y_chinh": [
 16,
-0
+0,
+16
 ],
 "tinh_he_cung/146/ten": [
 247,
-26
+26,
+216
 ],
 "tinh_he_cung/146/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/147/ten": [
 268,
-14
+14,
+244
 ],
 "tinh_he_cung/147/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/148/ten": [
 376,
-16
+16,
+367
 ],
 "tinh_he_cung/148/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/149/ten": [
 351,
-16
+16,
+327
 ],
 "tinh_he_cung/149/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/15/ten": [
 237,
-14
+14,
+200
 ],
 "tinh_he_cung/15/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/150/ten": [
 383,
-21
+21,
+357
 ],
 "tinh_he_cung/150/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/151/ten": [
 214,
-17
+17,
+190
 ],
 "tinh_he_cung/151/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/152/ten": [
 218,
-20
+20,
+218
 ],
 "tinh_he_cung/152/y_chinh": [
 24,
-0
+0,
+24
 ],
 "tinh_he_cung/153/ten": [
 414,
-28
+28,
+379
 ],
 "tinh_he_cung/153/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/154/ten": [
 379,
-15
+15,
+334
 ],
 "tinh_he_cung/154/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/155/ten": [
 370,
-21
+21,
+357
 ],
 "tinh_he_cung/155/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/156/ten": [
 161,
-9
+9,
+161
 ],
 "tinh_he_cung/156/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/157/ten": [
 380,
-21
+21,
+372
 ],
 "tinh_he_cung/157/y_chinh": [
 22,
-0
+0,
+22
 ],
 "tinh_he_cung/158/ten": [
 125,
-12
+12,
+125
 ],
 "tinh_he_cung/158/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/159/ten": [
 413,
-31
+31,
+374
 ],
 "tinh_he_cung/159/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/16/ten": [
 209,
-30
+30,
+209
 ],
 "tinh_he_cung/16/y_chinh": [
 27,
-0
+0,
+27
 ],
 "tinh_he_cung/160/ten": [
 244,
-13
+13,
+196
 ],
 "tinh_he_cung/160/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/161/ten": [
 190,
-28
+28,
+190
 ],
 "tinh_he_cung/161/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/162/ten": [
 108,
-11
+11,
+108
 ],
 "tinh_he_cung/162/y_chinh": [
 17,
-0
+0,
+17
 ],
 "tinh_he_cung/163/ten": [
 354,
-24
+24,
+331
 ],
 "tinh_he_cung/163/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/164/ten": [
 414,
-31
+31,
+376
 ],
 "tinh_he_cung/164/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/165/ten": [
 200,
-15
+15,
+193
 ],
 "tinh_he_cung/165/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/166/ten": [
 418,
-27
+27,
+378
 ],
 "tinh_he_cung/166/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/167/ten": [
 356,
-21
+21,
+317
 ],
 "tinh_he_cung/167/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/168/ten": [
 118,
-16
+16,
+118
 ],
 "tinh_he_cung/168/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/169/ten": [
 224,
-14
+14,
+224
 ],
 "tinh_he_cung/169/y_chinh": [
 27,
-0
+0,
+27
 ],
 "tinh_he_cung/17/ten": [
 159,
-15
+15,
+159
 ],
 "tinh_he_cung/17/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/170/ten": [
 246,
-29
+29,
+218
 ],
 "tinh_he_cung/170/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/171/ten": [
 253,
-23
+23,
+253
 ],
 "tinh_he_cung/171/y_chinh": [
 22,
-0
+0,
+22
 ],
 "tinh_he_cung/172/ten": [
 124,
-12
+12,
+124
 ],
 "tinh_he_cung/172/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/173/ten": [
 173,
-14
+14,
+173
 ],
 "tinh_he_cung/173/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/174/ten": [
 383,
-23
+23,
+339
 ],
 "tinh_he_cung/174/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/175/ten": [
 144,
-14
+14,
+144
 ],
 "tinh_he_cung/175/y_chinh": [
 20,
-0
+0,
+20
 ],
 "tinh_he_cung/176/ten": [
 213,
-19
+19,
+213
 ],
 "tinh_he_cung/176/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/177/ten": [
 195,
-14
+14,
+195
 ],
 "tinh_he_cung/177/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/178/ten": [
 233,
-15
+15,
+203
 ],
 "tinh_he_cung/178/y_chinh": [
 17,
-0
+0,
+17
 ],
 "tinh_he_cung/179/ten": [
 158,
-19
+19,
+153
 ],
 "tinh_he_cung/179/y_chinh": [
 25,
-0
+0,
+25
 ],
 "tinh_he_cung/18/ten": [
 405,
-26
+26,
+376
 ],
 "tinh_he_cung/18/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/180/ten": [
 406,
-58
+58,
+394
 ],
 "tinh_he_cung/180/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/181/ten": [
 241,
-39
+39,
+212
 ],
 "tinh_he_cung/181/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/182/ten": [
 83,
-18
+18,
+83
 ],
 "tinh_he_cung/182/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/183/ten": [
 427,
-63
+63,
+369
 ],
 "tinh_he_cung/183/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/184/ten": [
 445,
-72
+72,
+415
 ],
 "tinh_he_cung/184/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/185/ten": [
 164,
-39
+39,
+164
 ],
 "tinh_he_cung/185/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/186/ten": [
 107,
-24
+24,
+107
 ],
 "tinh_he_cung/186/y_chinh": [
 6,
-1
+1,
+6
 ],
 "tinh_he_cung/187/ten": [
 115,
-23
+23,
+115
 ],
 "tinh_he_cung/187/y_chinh": [
 13,
-3
+3,
+13
 ],
 "tinh_he_cung/188/ten": [
 485,
-65
+65,
+432
 ],
 "tinh_he_cung/188/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/189/ten": [
 408,
-63
+63,
+363
 ],
 "tinh_he_cung/189/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/19/ten": [
 362,
-15
+15,
+350
 ],
 "tinh_he_cung/19/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/190/ten": [
 156,
-27
+27,
+156
 ],
 "tinh_he_cung/190/y_chinh": [
 3,
-1
+1,
+3
 ],
 "tinh_he_cung/191/ten": [
 256,
-38
+38,
+222
 ],
 "tinh_he_cung/191/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/192/ten": [
 432,
-68
+68,
+409
 ],
 "tinh_he_cung/192/y_chinh": [
 10,
-4
+4,
+10
 ],
 "tinh_he_cung/193/ten": [
 135,
-17
+17,
+135
 ],
 "tinh_he_cung/193/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/194/ten": [
 440,
-61
+61,
+395
 ],
 "tinh_he_cung/194/y_chinh": [
 7,
-4
+4,
+7
 ],
 "tinh_he_cung/195/ten": [
 259,
-36
+36,
+221
 ],
 "tinh_he_cung/195/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/196/ten": [
 170,
-40
+40,
+170
 ],
 "tinh_he_cung/196/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/197/ten": [
 120,
-27
+27,
+120
 ],
 "tinh_he_cung/197/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/198/ten": [
 442,
-63
+63,
+409
 ],
 "tinh_he_cung/198/y_chinh": [
 5,
-2
+2,
+5
 ],
 "tinh_he_cung/199/ten": [
 415,
-68
+68,
+394
 ],
 "tinh_he_cung/199/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/2/ten": [
 128,
-9
+9,
+128
 ],
 "tinh_he_cung/2/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/20/ten": [
 149,
-10
+10,
+149
 ],
 "tinh_he_cung/20/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/200/ten": [
 103,
-23
+23,
+103
 ],
 "tinh_he_cung/200/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/201/ten": [
 266,
-42
+42,
+223
 ],
 "tinh_he_cung/201/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/202/ten": [
 461,
-65
+65,
+419
 ],
 "tinh_he_cung/202/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/203/ten": [
 403,
-60
+60,
+372
 ],
 "tinh_he_cung/203/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/204/ten": [
 118,
-26
+26,
+118
 ],
 "tinh_he_cung/204/y_chinh": [
 14,
-1
+1,
+14
 ],
 "tinh_he_cung/205/ten": [
 238,
-41
+41,
+209
 ],
 "tinh_he_cung/205/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/206/ten": [
 259,
-38
+38,
+225
 ],
 "tinh_he_cung/206/y_chinh": [
 13,
-1
+1,
+13
 ],
 "tinh_he_cung/207/ten": [
 290,
-36
+36,
+265
 ],
 "tinh_he_cung/207/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/208/ten": [
 421,
-61
+61,
+409
 ],
 "tinh_he_cung/208/y_chinh": [
 18,
-3
+3,
+18
 ],
 "tinh_he_cung/209/ten": [
 397,
-62
+62,
+366
 ],
 "tinh_he_cung/209/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/21/ten": [
 238,
-14
+14,
+201
 ],
 "tinh_he_cung/21/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/210/ten": [
 428,
-66
+66,
+400
 ],
 "tinh_he_cung/210/y_chinh": [
 16,
-1
+1,
+16
 ],
 "tinh_he_cung/211/ten": [
 237,
-40
+40,
+216
 ],
 "tinh_he_cung/211/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/212/ten": [
 193,
-28
+28,
+193
 ],
 "tinh_he_cung/212/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/213/ten": [
 449,
-63
+63,
+409
 ],
 "tinh_he_cung/213/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/214/ten": [
 436,
-72
+72,
+385
 ],
 "tinh_he_cung/214/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/215/ten": [
 411,
-62
+62,
+397
 ],
 "tinh_he_cung/215/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/216/ten": [
 129,
-26
+26,
+129
 ],
 "tinh_he_cung/216/y_chinh": [
 4,
-2
+2,
+4
 ],
 "tinh_he_cung/217/ten": [
 420,
-61
+61,
+410
 ],
 "tinh_he_cung/217/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/218/ten": [
 99,
-16
+16,
+99
 ],
 "tinh_he_cung/218/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/219/ten": [
 440,
-58
+58,
+402
 ],
 "tinh_he_cung/219/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/22/ten": [
 414,
-18
+18,
+374
 ],
 "tinh_he_cung/22/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/220/ten": [
 266,
-35
+35,
+218
 ],
 "tinh_he_cung/220/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/221/ten": [
 150,
-39
+39,
+150
 ],
 "tinh_he_cung/221/y_chinh": [
 13,
-3
+3,
+13
 ],
 "tinh_he_cung/222/ten": [
 102,
-21
+21,
+102
 ],
 "tinh_he_cung/222/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/223/ten": [
 396,
-66
+66,
+363
 ],
 "tinh_he_cung/223/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/224/ten": [
 448,
-65
+65,
+407
 ],
 "tinh_he_cung/224/y_chinh": [
 16,
-5
+5,
+16
 ],
 "tinh_he_cung/225/ten": [
 219,
-34
+34,
+209
 ],
 "tinh_he_cung/225/y_chinh": [
 20,
-3
+3,
+20
 ],
 "tinh_he_cung/226/ten": [
 452,
-61
+61,
+411
 ],
 "tinh_he_cung/226/y_chinh": [
 13,
-1
+1,
+13
 ],
 "tinh_he_cung/227/ten": [
 401,
-66
+66,
+351
 ],
 "tinh_he_cung/227/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/228/ten": [
 113,
-24
+24,
+113
 ],
 "tinh_he_cung/228/y_chinh": [
 14,
-3
+3,
+14
 ],
 "tinh_he_cung/229/ten": [
 179,
-30
+30,
+179
 ],
 "tinh_he_cung/229/y_chinh": [
 20,
-6
+6,
+20
 ],
 "tinh_he_cung/23/ten": [
 362,
-19
+19,
+336
 ],
 "tinh_he_cung/23/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/230/ten": [
 261,
-44
+44,
+231
 ],
 "tinh_he_cung/230/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/231/ten": [
 201,
-32
+32,
+201
 ],
 "tinh_he_cung/231/y_chinh": [
 27,
-5
+5,
+27
 ],
 "tinh_he_cung/232/ten": [
 83,
-12
+12,
+83
 ],
 "tinh_he_cung/232/y_chinh": [
 4,
-1
+1,
+4
 ],
 "tinh_he_cung/233/ten": [
 139,
-25
+25,
+139
 ],
 "tinh_he_cung/233/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/234/ten": [
 430,
-70
+70,
+384
 ],
 "tinh_he_cung/234/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/235/ten": [
 138,
-30
+30,
+138
 ],
 "tinh_he_cung/235/y_chinh": [
 25,
-6
+6,
+25
 ],
 "tinh_he_cung/236/ten": [
 171,
-29
+29,
+171
 ],
 "tinh_he_cung/236/y_chinh": [
 21,
-3
+3,
+21
 ],
 "tinh_he_cung/237/ten": [
 134,
-28
+28,
+134
 ],
 "tinh_he_cung/237/y_chinh": [
 17,
-2
+2,
+17
 ],
 "tinh_he_cung/238/ten": [
 254,
-36
+36,
+223
 ],
 "tinh_he_cung/238/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/239/ten": [
 101,
-33
+33,
+96
 ],
 "tinh_he_cung/239/y_chinh": [
 23,
-6
+6,
+23
 ],
 "tinh_he_cung/24/ten": [
 98,
-10
+10,
+98
 ],
 "tinh_he_cung/24/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/240/ten": [
 374,
-54
+54,
+362
 ],
 "tinh_he_cung/240/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/241/ten": [
 234,
-39
+39,
+205
 ],
 "tinh_he_cung/241/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/242/ten": [
 57,
-9
+9,
+57
 ],
 "tinh_he_cung/242/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/243/ten": [
 410,
-61
+61,
+352
 ],
 "tinh_he_cung/243/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/244/ten": [
 412,
-66
+66,
+382
 ],
 "tinh_he_cung/244/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/245/ten": [
 147,
-27
+27,
+147
 ],
 "tinh_he_cung/245/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/246/ten": [
 67,
-9
+9,
+67
 ],
 "tinh_he_cung/246/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/247/ten": [
 84,
-14
+14,
+79
 ],
 "tinh_he_cung/247/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/248/ten": [
 461,
-62
+62,
+408
 ],
 "tinh_he_cung/248/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/249/ten": [
 388,
-61
+61,
+343
 ],
 "tinh_he_cung/249/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/25/ten": [
 215,
-18
+18,
+188
 ],
 "tinh_he_cung/25/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/250/ten": [
 110,
-15
+15,
+110
 ],
 "tinh_he_cung/250/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/251/ten": [
 250,
-36
+36,
+216
 ],
 "tinh_he_cung/251/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/252/ten": [
 413,
-62
+62,
+390
 ],
 "tinh_he_cung/252/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/253/ten": [
 129,
-14
+14,
+129
 ],
 "tinh_he_cung/253/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/254/ten": [
 425,
-58
+58,
+380
 ],
 "tinh_he_cung/254/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/255/ten": [
 256,
-34
+34,
+218
 ],
 "tinh_he_cung/255/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/256/ten": [
 135,
-30
+30,
+135
 ],
 "tinh_he_cung/256/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/257/ten": [
 76,
-15
+15,
+76
 ],
 "tinh_he_cung/257/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/258/ten": [
 420,
-59
+59,
+387
 ],
 "tinh_he_cung/258/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/259/ten": [
 394,
-64
+64,
+373
 ],
 "tinh_he_cung/259/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/26/ten": [
 248,
-27
+27,
+217
 ],
 "tinh_he_cung/26/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/260/ten": [
 60,
-10
+10,
+60
 ],
 "tinh_he_cung/260/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/261/ten": [
 252,
-41
+41,
+209
 ],
 "tinh_he_cung/261/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/262/ten": [
 428,
-59
+59,
+386
 ],
 "tinh_he_cung/262/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/263/ten": [
 379,
-58
+58,
+348
 ],
 "tinh_he_cung/263/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/264/ten": [
 67,
-10
+10,
+67
 ],
 "tinh_he_cung/264/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/265/ten": [
 234,
-41
+41,
+205
 ],
 "tinh_he_cung/265/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/266/ten": [
 253,
-38
+38,
+219
 ],
 "tinh_he_cung/266/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/267/ten": [
 270,
-35
+35,
+245
 ],
 "tinh_he_cung/267/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/268/ten": [
 388,
-55
+55,
+376
 ],
 "tinh_he_cung/268/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/269/ten": [
 371,
-60
+60,
+340
 ],
 "tinh_he_cung/269/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/27/ten": [
 269,
-15
+15,
+246
 ],
 "tinh_he_cung/27/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/270/ten": [
 400,
-63
+63,
+372
 ],
 "tinh_he_cung/270/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/271/ten": [
 226,
-40
+40,
+205
 ],
 "tinh_he_cung/271/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/272/ten": [
 153,
-20
+20,
+153
 ],
 "tinh_he_cung/272/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/273/ten": [
 431,
-60
+60,
+391
 ],
 "tinh_he_cung/273/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/274/ten": [
 410,
-70
+70,
+359
 ],
 "tinh_he_cung/274/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/275/ten": [
 385,
-57
+57,
+371
 ],
 "tinh_he_cung/275/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/276/ten": [
 80,
-9
+9,
+80
 ],
 "tinh_he_cung/276/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/277/ten": [
 397,
-56
+56,
+387
 ],
 "tinh_he_cung/277/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/278/ten": [
 92,
-12
+12,
+92
 ],
 "tinh_he_cung/278/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/279/ten": [
 414,
-54
+54,
+376
 ],
 "tinh_he_cung/279/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/28/ten": [
 374,
-14
+14,
+365
 ],
 "tinh_he_cung/28/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/280/ten": [
 258,
-35
+35,
+210
 ],
 "tinh_he_cung/280/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/281/ten": [
 119,
-28
+28,
+119
 ],
 "tinh_he_cung/281/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/282/ten": [
 75,
-11
+11,
+75
 ],
 "tinh_he_cung/282/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/283/ten": [
 380,
-64
+64,
+347
 ],
 "tinh_he_cung/283/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/284/ten": [
 423,
-62
+62,
+382
 ],
 "tinh_he_cung/284/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/285/ten": [
 216,
-32
+32,
+206
 ],
 "tinh_he_cung/285/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/286/ten": [
 425,
-58
+58,
+384
 ],
 "tinh_he_cung/286/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/287/ten": [
 390,
-64
+64,
+340
 ],
 "tinh_he_cung/287/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/288/ten": [
 73,
-16
+16,
+73
 ],
 "tinh_he_cung/288/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/289/ten": [
 143,
-14
+14,
+143
 ],
 "tinh_he_cung/289/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/29/ten": [
 354,
-19
+19,
+330
 ],
 "tinh_he_cung/29/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/290/ten": [
 258,
-41
+41,
+228
 ],
 "tinh_he_cung/290/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/291/ten": [
 182,
-23
+23,
+182
 ],
 "tinh_he_cung/291/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/292/ten": [
 83,
-12
+12,
+83
 ],
 "tinh_he_cung/292/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/293/ten": [
 96,
-14
+14,
+96
 ],
 "tinh_he_cung/293/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/294/ten": [
 410,
-69
+69,
+364
 ],
 "tinh_he_cung/294/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/295/ten": [
 98,
-14
+14,
+98
 ],
 "tinh_he_cung/295/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/296/ten": [
 143,
-19
+19,
+143
 ],
 "tinh_he_cung/296/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/297/ten": [
 88,
-14
+14,
+88
 ],
 "tinh_he_cung/297/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/298/ten": [
 248,
-35
+35,
+217
 ],
 "tinh_he_cung/298/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/299/ten": [
 87,
-19
+19,
+82
 ],
 "tinh_he_cung/299/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/3/ten": [
 391,
-27
+27,
+337
 ],
 "tinh_he_cung/3/y_chinh": [
 6,
-0
+0,
+6
 ],
 "tinh_he_cung/30/ten": [
 383,
-21
+21,
+357
 ],
 "tinh_he_cung/30/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/300/ten": [
 400,
-58
+58,
+389
 ],
 "tinh_he_cung/300/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/301/ten": [
 237,
-39
+39,
+208
 ],
 "tinh_he_cung/301/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/302/ten": [
 68,
-20
+20,
+68
 ],
 "tinh_he_cung/302/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/303/ten": [
 420,
-63
+63,
+362
 ],
 "tinh_he_cung/303/y_chinh": [
 3,
-2
+2,
+3
 ],
 "tinh_he_cung/304/ten": [
 437,
-72
+72,
+407
 ],
 "tinh_he_cung/304/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/305/ten": [
 147,
-27
+27,
+147
 ],
 "tinh_he_cung/305/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/306/ten": [
 86,
-28
+28,
+86
 ],
 "tinh_he_cung/306/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/307/ten": [
 139,
-28
+28,
+134
 ],
 "tinh_he_cung/307/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/308/ten": [
 481,
-65
+65,
+429
 ],
 "tinh_he_cung/308/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/309/ten": [
 402,
-63
+63,
+357
 ],
 "tinh_he_cung/309/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/31/ten": [
 215,
-18
+18,
+191
 ],
 "tinh_he_cung/31/y_chinh": [
 16,
-0
+0,
+16
 ],
 "tinh_he_cung/310/ten": [
 120,
-24
+24,
+120
 ],
 "tinh_he_cung/310/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/311/ten": [
 249,
-38
+38,
+217
 ],
 "tinh_he_cung/311/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/312/ten": [
 430,
-68
+68,
+407
 ],
 "tinh_he_cung/312/y_chinh": [
 6,
-3
+3,
+6
 ],
 "tinh_he_cung/313/ten": [
 134,
-19
+19,
+134
 ],
 "tinh_he_cung/313/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/314/ten": [
 436,
-61
+61,
+392
 ],
 "tinh_he_cung/314/y_chinh": [
 3,
-2
+2,
+3
 ],
 "tinh_he_cung/315/ten": [
 253,
-36
+36,
+216
 ],
 "tinh_he_cung/315/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/316/ten": [
 144,
-39
+39,
+144
 ],
 "tinh_he_cung/316/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/317/ten": [
 126,
-24
+24,
+126
 ],
 "tinh_he_cung/317/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/318/ten": [
 438,
-63
+63,
+405
 ],
 "tinh_he_cung/318/y_chinh": [
 6,
-1
+1,
+6
 ],
 "tinh_he_cung/319/ten": [
 414,
-68
+68,
+393
 ],
 "tinh_he_cung/319/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/32/ten": [
 218,
-20
+20,
+218
 ],
 "tinh_he_cung/32/y_chinh": [
 24,
-0
+0,
+24
 ],
 "tinh_he_cung/320/ten": [
 90,
-39
+39,
+90
 ],
 "tinh_he_cung/320/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/321/ten": [
 260,
-42
+42,
+217
 ],
 "tinh_he_cung/321/y_chinh": [
 5,
-2
+2,
+5
 ],
 "tinh_he_cung/322/ten": [
 456,
-65
+65,
+415
 ],
 "tinh_he_cung/322/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/323/ten": [
 396,
-60
+60,
+365
 ],
 "tinh_he_cung/323/y_chinh": [
 8,
-3
+3,
+8
 ],
 "tinh_he_cung/324/ten": [
 84,
-19
+19,
+84
 ],
 "tinh_he_cung/324/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/325/ten": [
 236,
-41
+41,
+208
 ],
 "tinh_he_cung/325/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/326/ten": [
 254,
-38
+38,
+219
 ],
 "tinh_he_cung/326/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/327/ten": [
 284,
-36
+36,
+259
 ],
 "tinh_he_cung/327/y_chinh": [
 12,
-4
+4,
+12
 ],
 "tinh_he_cung/328/ten": [
 417,
-61
+61,
+405
 ],
 "tinh_he_cung/328/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/329/ten": [
 390,
-62
+62,
+359
 ],
 "tinh_he_cung/329/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/33/ten": [
 413,
-27
+27,
+377
 ],
 "tinh_he_cung/33/y_chinh": [
 22,
-0
+0,
+22
 ],
 "tinh_he_cung/330/ten": [
 424,
-66
+66,
+396
 ],
 "tinh_he_cung/330/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/331/ten": [
 234,
-40
+40,
+213
 ],
 "tinh_he_cung/331/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/332/ten": [
 186,
-30
+30,
+186
 ],
 "tinh_he_cung/332/y_chinh": [
 22,
-4
+4,
+22
 ],
 "tinh_he_cung/333/ten": [
 448,
-63
+63,
+408
 ],
 "tinh_he_cung/333/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/334/ten": [
 431,
-72
+72,
+379
 ],
 "tinh_he_cung/334/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/335/ten": [
 403,
-62
+62,
+390
 ],
 "tinh_he_cung/335/y_chinh": [
 7,
-2
+2,
+7
 ],
 "tinh_he_cung/336/ten": [
 93,
-21
+21,
+93
 ],
 "tinh_he_cung/336/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/337/ten": [
 417,
-61
+61,
+407
 ],
 "tinh_he_cung/337/y_chinh": [
 9,
-2
+2,
+9
 ],
 "tinh_he_cung/338/ten": [
 96,
-16
+16,
+96
 ],
 "tinh_he_cung/338/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/339/ten": [
 435,
-58
+58,
+397
 ],
 "tinh_he_cung/339/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/34/ten": [
 382,
-18
+18,
+337
 ],
 "tinh_he_cung/34/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/340/ten": [
 264,
-35
+35,
+216
 ],
 "tinh_he_cung/340/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/341/ten": [
 129,
-37
+37,
+129
 ],
 "tinh_he_cung/341/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/342/ten": [
 80,
-16
+16,
+80
 ],
 "tinh_he_cung/342/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/343/ten": [
 391,
-66
+66,
+359
 ],
 "tinh_he_cung/343/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/344/ten": [
 443,
-65
+65,
+402
 ],
 "tinh_he_cung/344/y_chinh": [
 15,
-1
+1,
+15
 ],
 "tinh_he_cung/345/ten": [
 218,
-34
+34,
+208
 ],
 "tinh_he_cung/345/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/346/ten": [
 447,
-61
+61,
+407
 ],
 "tinh_he_cung/346/y_chinh": [
 14,
-2
+2,
+14
 ],
 "tinh_he_cung/347/ten": [
 394,
-66
+66,
+344
 ],
 "tinh_he_cung/347/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/348/ten": [
 95,
-30
+30,
+95
 ],
 "tinh_he_cung/348/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/349/ten": [
 149,
-20
+20,
+149
 ],
 "tinh_he_cung/349/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/35/ten": [
 368,
-19
+19,
+352
 ],
 "tinh_he_cung/35/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/350/ten": [
 261,
-44
+44,
+231
 ],
 "tinh_he_cung/350/y_chinh": [
+5,
 5,
 5
 ],
 "tinh_he_cung/351/ten": [
 208,
-31
+31,
+208
 ],
 "tinh_he_cung/351/y_chinh": [
 29,
-6
+6,
+29
 ],
 "tinh_he_cung/352/ten": [
 86,
-15
+15,
+86
 ],
 "tinh_he_cung/352/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/353/ten": [
 149,
-26
+26,
+149
 ],
 "tinh_he_cung/353/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/354/ten": [
 425,
-70
+70,
+380
 ],
 "tinh_he_cung/354/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/355/ten": [
 124,
-26
+26,
+124
 ],
 "tinh_he_cung/355/y_chinh": [
 14,
-6
+6,
+14
 ],
 "tinh_he_cung/356/ten": [
 156,
-31
+31,
+156
 ],
 "tinh_he_cung/356/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/357/ten": [
 104,
-29
+29,
+104
 ],
 "tinh_he_cung/357/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/358/ten": [
 251,
-36
+36,
+223
 ],
 "tinh_he_cung/358/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/359/ten": [
 95,
-27
+27,
+90
 ],
 "tinh_he_cung/359/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/36/ten": [
 161,
-9
+9,
+161
 ],
 "tinh_he_cung/36/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/360/ten": [
 402,
-58
+58,
+390
 ],
 "tinh_he_cung/360/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/361/ten": [
 240,
-39
+39,
+212
 ],
 "tinh_he_cung/361/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/362/ten": [
 72,
-19
+19,
+72
 ],
 "tinh_he_cung/362/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/363/ten": [
 419,
-63
+63,
+361
 ],
 "tinh_he_cung/363/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/364/ten": [
 445,
-72
+72,
+414
 ],
 "tinh_he_cung/364/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/365/ten": [
 177,
-34
+34,
+177
 ],
 "tinh_he_cung/365/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/366/ten": [
 94,
-36
+36,
+94
 ],
 "tinh_he_cung/366/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/367/ten": [
 117,
-22
+22,
+112
 ],
 "tinh_he_cung/367/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/368/ten": [
 475,
-65
+65,
+425
 ],
 "tinh_he_cung/368/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/369/ten": [
 405,
-63
+63,
+360
 ],
 "tinh_he_cung/369/y_chinh": [
 6,
-4
+4,
+6
 ],
 "tinh_he_cung/37/ten": [
 377,
-18
+18,
+368
 ],
 "tinh_he_cung/37/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/370/ten": [
 134,
-26
+26,
+134
 ],
 "tinh_he_cung/370/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/371/ten": [
 248,
-38
+38,
+214
 ],
 "tinh_he_cung/371/y_chinh": [
 1,
-0
+0,
+1
 ],
 "tinh_he_cung/372/ten": [
 429,
-68
+68,
+406
 ],
 "tinh_he_cung/372/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/373/ten": [
 135,
-19
+19,
+135
 ],
 "tinh_he_cung/373/y_chinh": [
+5,
 5,
 5
 ],
 "tinh_he_cung/374/ten": [
 432,
-61
+61,
+390
 ],
 "tinh_he_cung/374/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/375/ten": [
 254,
-36
+36,
+216
 ],
 "tinh_he_cung/375/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/376/ten": [
 144,
-39
+39,
+144
 ],
 "tinh_he_cung/376/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/377/ten": [
 110,
-25
+25,
+110
 ],
 "tinh_he_cung/377/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/378/ten": [
 439,
-63
+63,
+406
 ],
 "tinh_he_cung/378/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/379/ten": [
 413,
-68
+68,
+392
 ],
 "tinh_he_cung/379/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/38/ten": [
 125,
-12
+12,
+125
 ],
 "tinh_he_cung/38/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/380/ten": [
 82,
-32
+32,
+82
 ],
 "tinh_he_cung/380/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/381/ten": [
 260,
-42
+42,
+217
 ],
 "tinh_he_cung/381/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/382/ten": [
 450,
-65
+65,
+410
 ],
 "tinh_he_cung/382/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/383/ten": [
 397,
-60
+60,
+366
 ],
 "tinh_he_cung/383/y_chinh": [
 8,
-2
+2,
+8
 ],
 "tinh_he_cung/384/ten": [
 77,
-20
+20,
+77
 ],
 "tinh_he_cung/384/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/385/ten": [
 232,
-41
+41,
+203
 ],
 "tinh_he_cung/385/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/386/ten": [
 258,
-38
+38,
+222
 ],
 "tinh_he_cung/386/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/387/ten": [
 284,
-36
+36,
+259
 ],
 "tinh_he_cung/387/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/388/ten": [
 413,
-61
+61,
+401
 ],
 "tinh_he_cung/388/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/389/ten": [
 389,
-62
+62,
+358
 ],
 "tinh_he_cung/389/y_chinh": [
+4,
 4,
 4
 ],
 "tinh_he_cung/39/ten": [
 406,
-24
+24,
+367
 ],
 "tinh_he_cung/39/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/390/ten": [
 427,
-66
+66,
+399
 ],
 "tinh_he_cung/390/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/391/ten": [
 231,
-40
+40,
+210
 ],
 "tinh_he_cung/391/y_chinh": [
 4,
-0
+0,
+4
 ],
 "tinh_he_cung/392/ten": [
 189,
-31
+31,
+189
 ],
 "tinh_he_cung/392/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/393/ten": [
 444,
-63
+63,
+401
 ],
 "tinh_he_cung/393/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/394/ten": [
 426,
-72
+72,
+375
 ],
 "tinh_he_cung/394/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/395/ten": [
 406,
-62
+62,
+392
 ],
 "tinh_he_cung/395/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/396/ten": [
 115,
-21
+21,
+115
 ],
 "tinh_he_cung/396/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/397/ten": [
 412,
-61
+61,
+402
 ],
 "tinh_he_cung/397/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/398/ten": [
 98,
-15
+15,
+98
 ],
 "tinh_he_cung/398/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/399/ten": [
 432,
-58
+58,
+397
 ],
 "tinh_he_cung/399/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/4/ten": [
 393,
-20
+20,
+367
 ],
 "tinh_he_cung/4/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/40/ten": [
 245,
-14
+14,
+198
 ],
 "tinh_he_cung/40/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/400/ten": [
 259,
-35
+35,
+211
 ],
 "tinh_he_cung/400/y_chinh": [
 2,
-1
+1,
+2
 ],
 "tinh_he_cung/401/ten": [
 140,
-38
+38,
+140
 ],
 "tinh_he_cung/401/y_chinh": [
+5,
 5,
 5
 ],
 "tinh_he_cung/402/ten": [
 86,
-22
+22,
+86
 ],
 "tinh_he_cung/402/y_chinh": [
 5,
-0
+0,
+5
 ],
 "tinh_he_cung/403/ten": [
 390,
-66
+66,
+357
 ],
 "tinh_he_cung/403/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/404/ten": [
 447,
-65
+65,
+403
 ],
 "tinh_he_cung/404/y_chinh": [
 4,
-3
+3,
+4
 ],
 "tinh_he_cung/405/ten": [
 216,
-34
+34,
+206
 ],
 "tinh_he_cung/405/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/406/ten": [
 442,
-61
+61,
+404
 ],
 "tinh_he_cung/406/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/407/ten": [
 395,
-66
+66,
+345
 ],
 "tinh_he_cung/407/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/408/ten": [
 79,
-22
+22,
+79
 ],
 "tinh_he_cung/408/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/409/ten": [
 162,
-24
+24,
+162
 ],
 "tinh_he_cung/409/y_chinh": [
+5,
 5,
 5
 ],
 "tinh_he_cung/41/ten": [
 190,
-28
+28,
+190
 ],
 "tinh_he_cung/41/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/410/ten": [
 260,
-44
+44,
+231
 ],
 "tinh_he_cung/410/y_chinh": [
 15,
-4
+4,
+15
 ],
 "tinh_he_cung/411/ten": [
 188,
-28
+28,
+188
 ],
 "tinh_he_cung/411/y_chinh": [
 27,
-3
+3,
+27
 ],
 "tinh_he_cung/412/ten": [
 89,
-18
+18,
+89
 ],
 "tinh_he_cung/412/y_chinh": [
 3,
-0
+0,
+3
 ],
 "tinh_he_cung/413/ten": [
 133,
-26
+26,
+133
 ],
 "tinh_he_cung/413/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/414/ten": [
 427,
-70
+70,
+381
 ],
 "tinh_he_cung/414/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/415/ten": [
 104,
-20
+20,
+104
 ],
 "tinh_he_cung/415/y_chinh": [
+2,
 2,
 2
 ],
 "tinh_he_cung/416/ten": [
 162,
-29
+29,
+162
 ],
 "tinh_he_cung/416/y_chinh": [
 19,
-5
+5,
+19
 ],
 "tinh_he_cung/417/ten": [
 103,
-29
+29,
+103
 ],
 "tinh_he_cung/417/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/418/ten": [
 254,
-36
+36,
+223
 ],
 "tinh_he_cung/418/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/419/ten": [
 99,
-26
+26,
+94
 ],
 "tinh_he_cung/419/y_chinh": [
+6,
 6,
 6
 ],
 "tinh_he_cung/42/ten": [
 108,
-11
+11,
+108
 ],
 "tinh_he_cung/42/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/420/ten": [
 370,
-47
+47,
+358
 ],
 "tinh_he_cung/420/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/421/ten": [
 230,
-32
+32,
+199
 ],
 "tinh_he_cung/421/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/422/ten": [
 57,
-9
+9,
+57
 ],
 "tinh_he_cung/422/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/423/ten": [
 381,
-40
+40,
+337
 ],
 "tinh_he_cung/423/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/424/ten": [
 394,
-53
+53,
+374
 ],
 "tinh_he_cung/424/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/425/ten": [
 147,
-27
+27,
+147
 ],
 "tinh_he_cung/425/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/426/ten": [
 67,
-9
+9,
+67
 ],
 "tinh_he_cung/426/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/427/ten": [
 84,
-14
+14,
+79
 ],
 "tinh_he_cung/427/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/428/ten": [
 441,
-50
+50,
+393
 ],
 "tinh_he_cung/428/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/429/ten": [
 367,
-48
+48,
+332
 ],
 "tinh_he_cung/429/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/43/ten": [
 356,
-26
+26,
+334
 ],
 "tinh_he_cung/43/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/430/ten": [
 110,
-15
+15,
+110
 ],
 "tinh_he_cung/430/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/431/ten": [
 237,
-28
+28,
+196
 ],
 "tinh_he_cung/431/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/432/ten": [
 383,
-49
+49,
+360
 ],
 "tinh_he_cung/432/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/433/ten": [
 129,
-14
+14,
+129
 ],
 "tinh_he_cung/433/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/434/ten": [
 410,
-54
+54,
+375
 ],
 "tinh_he_cung/434/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/435/ten": [
 240,
-29
+29,
+202
 ],
 "tinh_he_cung/435/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/436/ten": [
 135,
-30
+30,
+135
 ],
 "tinh_he_cung/436/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/437/ten": [
 76,
-15
+15,
+76
 ],
 "tinh_he_cung/437/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/438/ten": [
 404,
-49
+49,
+370
 ],
 "tinh_he_cung/438/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/439/ten": [
 373,
-53
+53,
+357
 ],
 "tinh_he_cung/439/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/44/ten": [
 409,
-26
+26,
+370
 ],
 "tinh_he_cung/44/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/440/ten": [
 60,
-10
+10,
+60
 ],
 "tinh_he_cung/440/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/441/ten": [
 238,
-32
+32,
+199
 ],
 "tinh_he_cung/441/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/442/ten": [
 427,
-56
+56,
+379
 ],
 "tinh_he_cung/442/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/443/ten": [
 347,
-38
+38,
+328
 ],
 "tinh_he_cung/443/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/444/ten": [
 67,
-10
+10,
+67
 ],
 "tinh_he_cung/444/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/445/ten": [
 221,
-30
+30,
+192
 ],
 "tinh_he_cung/445/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/446/ten": [
 232,
-27
+27,
+200
 ],
 "tinh_he_cung/446/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/447/ten": [
 252,
-26
+26,
+227
 ],
 "tinh_he_cung/447/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/448/ten": [
 371,
-43
+43,
+362
 ],
 "tinh_he_cung/448/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/449/ten": [
 343,
-41
+41,
+329
 ],
 "tinh_he_cung/449/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/45/ten": [
 195,
-10
+10,
+188
 ],
 "tinh_he_cung/45/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/450/ten": [
 384,
-49
+49,
+358
 ],
 "tinh_he_cung/450/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/451/ten": [
 219,
-29
+29,
+198
 ],
 "tinh_he_cung/451/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/452/ten": [
 153,
-20
+20,
+153
 ],
 "tinh_he_cung/452/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/453/ten": [
 414,
-49
+49,
+380
 ],
 "tinh_he_cung/453/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/454/ten": [
 379,
-50
+50,
+345
 ],
 "tinh_he_cung/454/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/455/ten": [
 370,
-51
+51,
+356
 ],
 "tinh_he_cung/455/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/456/ten": [
 80,
-9
+9,
+80
 ],
 "tinh_he_cung/456/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/457/ten": [
 382,
-43
+43,
+373
 ],
 "tinh_he_cung/457/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/458/ten": [
 92,
-12
+12,
+92
 ],
 "tinh_he_cung/458/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/459/ten": [
 407,
-52
+52,
+372
 ],
 "tinh_he_cung/459/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/46/ten": [
 415,
-24
+24,
+374
 ],
 "tinh_he_cung/46/y_chinh": [
 17,
-0
+0,
+17
 ],
 "tinh_he_cung/460/ten": [
 233,
-25
+25,
+200
 ],
 "tinh_he_cung/460/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/461/ten": [
 119,
-28
+28,
+119
 ],
 "tinh_he_cung/461/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/462/ten": [
 75,
-11
+11,
+75
 ],
 "tinh_he_cung/462/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/463/ten": [
 352,
-47
+47,
+329
 ],
 "tinh_he_cung/463/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/464/ten": [
 406,
-56
+56,
+371
 ],
 "tinh_he_cung/464/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/465/ten": [
 197,
-25
+25,
+189
 ],
 "tinh_he_cung/465/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/466/ten": [
 420,
-49
+49,
+384
 ],
 "tinh_he_cung/466/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/467/ten": [
 357,
-47
+47,
+317
 ],
 "tinh_he_cung/467/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/468/ten": [
 73,
-16
+16,
+73
 ],
 "tinh_he_cung/468/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/469/ten": [
 143,
-14
+14,
+143
 ],
 "tinh_he_cung/469/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/47/ten": [
 357,
-22
+22,
+318
 ],
 "tinh_he_cung/47/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/470/ten": [
 244,
-39
+39,
+204
 ],
 "tinh_he_cung/470/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/471/ten": [
 182,
-23
+23,
+182
 ],
 "tinh_he_cung/471/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/472/ten": [
 83,
-12
+12,
+83
 ],
 "tinh_he_cung/472/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/473/ten": [
 96,
-14
+14,
+96
 ],
 "tinh_he_cung/473/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/474/ten": [
 396,
-54
+54,
+360
 ],
 "tinh_he_cung/474/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/475/ten": [
 98,
-14
+14,
+98
 ],
 "tinh_he_cung/475/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/476/ten": [
 143,
-19
+19,
+143
 ],
 "tinh_he_cung/476/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/477/ten": [
 88,
-14
+14,
+88
 ],
 "tinh_he_cung/477/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/478/ten": [
 236,
-29
+29,
+205
 ],
 "tinh_he_cung/478/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/479/ten": [
 87,
-19
+19,
+82
 ],
 "tinh_he_cung/479/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/48/ten": [
 118,
-16
+16,
+118
 ],
 "tinh_he_cung/48/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/480/ten": [
 406,
-58
+58,
+394
 ],
 "tinh_he_cung/480/y_chinh": [
 12,
-1
+1,
+12
 ],
 "tinh_he_cung/481/ten": [
 238,
-39
+39,
+212
 ],
 "tinh_he_cung/481/y_chinh": [
 2,
-1
+1,
+2
 ],
 "tinh_he_cung/482/ten": [
 68,
-18
+18,
+68
 ],
 "tinh_he_cung/482/y_chinh": [
 10,
-2
+2,
+10
 ],
 "tinh_he_cung/483/ten": [
 423,
-63
+63,
+365
 ],
 "tinh_he_cung/483/y_chinh": [
 9,
-2
+2,
+9
 ],
 "tinh_he_cung/484/ten": [
 443,
-72
+72,
+415
 ],
 "tinh_he_cung/484/y_chinh": [
 14,
-2
+2,
+14
 ],
 "tinh_he_cung/485/ten": [
 182,
-39
+39,
+182
 ],
 "tinh_he_cung/485/y_chinh": [
 23,
-4
+4,
+23
 ],
 "tinh_he_cung/486/ten": [
 120,
-24
+24,
+120
 ],
 "tinh_he_cung/486/y_chinh": [
 14,
-2
+2,
+14
 ],
 "tinh_he_cung/487/ten": [
 135,
-18
+18,
+135
 ],
 "tinh_he_cung/487/y_chinh": [
 8,
-3
+3,
+8
 ],
 "tinh_he_cung/488/ten": [
 483,
-65
+65,
+428
 ],
 "tinh_he_cung/488/y_chinh": [
 11,
-1
+1,
+11
 ],
 "tinh_he_cung/489/ten": [
 406,
-63
+63,
+361
 ],
 "tinh_he_cung/489/y_chinh": [
 17,
-4
+4,
+17
 ],
 "tinh_he_cung/49/ten": [
 224,
-14
+14,
+224
 ],
 "tinh_he_cung/49/y_chinh": [
 27,
-0
+0,
+27
 ],
 "tinh_he_cung/490/ten": [
 166,
-27
+27,
+166
 ],
 "tinh_he_cung/490/y_chinh": [
 13,
-4
+4,
+13
 ],
 "tinh_he_cung/491/ten": [
 252,
-38
+38,
+218
 ],
 "tinh_he_cung/491/y_chinh": [
 11,
-1
+1,
+11
 ],
 "tinh_he_cung/492/ten": [
 427,
-68
+68,
+404
 ],
 "tinh_he_cung/492/y_chinh": [
 11,
-2
+2,
+11
 ],
 "tinh_he_cung/493/ten": [
 152,
-17
+17,
+152
 ],
 "tinh_he_cung/493/y_chinh": [
 28,
-3
+3,
+28
 ],
 "tinh_he_cung/494/ten": [
 437,
-61
+61,
+392
 ],
 "tinh_he_cung/494/y_chinh": [
 14,
-2
+2,
+14
 ],
 "tinh_he_cung/495/ten": [
 255,
-36
+36,
+217
 ],
 "tinh_he_cung/495/y_chinh": [
 10,
-1
+1,
+10
 ],
 "tinh_he_cung/496/ten": [
 168,
-40
+40,
+168
 ],
 "tinh_he_cung/496/y_chinh": [
 20,
-4
+4,
+20
 ],
 "tinh_he_cung/497/ten": [
 132,
-22
+22,
+132
 ],
 "tinh_he_cung/497/y_chinh": [
 6,
-0
+0,
+6
 ],
 "tinh_he_cung/498/ten": [
 435,
-63
+63,
+402
 ],
 "tinh_he_cung/498/y_chinh": [
 11,
-4
+4,
+11
 ],
 "tinh_he_cung/499/ten": [
 412,
-68
+68,
+391
 ],
 "tinh_he_cung/499/y_chinh": [
 12,
-4
+4,
+12
 ],
 "tinh_he_cung/5/ten": [
 245,
-27
+27,
+245
 ],
 "tinh_he_cung/5/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/50/ten": [
 243,
-26
+26,
+216
 ],
 "tinh_he_cung/50/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/500/ten": [
 123,
-23
+23,
+123
 ],
 "tinh_he_cung/500/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/501/ten": [
 260,
-42
+42,
+216
 ],
 "tinh_he_cung/501/y_chinh": [
 11,
-3
+3,
+11
 ],
 "tinh_he_cung/502/ten": [
 459,
-65
+65,
+417
 ],
 "tinh_he_cung/502/y_chinh": [
+3,
 3,
 3
 ],
 "tinh_he_cung/503/ten": [
 401,
-60
+60,
+370
 ],
 "tinh_he_cung/503/y_chinh": [
 16,
-2
+2,
+16
 ],
 "tinh_he_cung/504/ten": [
 101,
-26
+26,
+101
 ],
 "tinh_he_cung/504/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/505/ten": [
 238,
-41
+41,
+209
 ],
 "tinh_he_cung/505/y_chinh": [
 11,
-4
+4,
+11
 ],
 "tinh_he_cung/506/ten": [
 256,
-38
+38,
+223
 ],
 "tinh_he_cung/506/y_chinh": [
 21,
-3
+3,
+21
 ],
 "tinh_he_cung/507/ten": [
 286,
-36
+36,
+260
 ],
 "tinh_he_cung/507/y_chinh": [
 3,
-0
+0,
+3
 ],
 "tinh_he_cung/508/ten": [
 414,
-61
+61,
+402
 ],
 "tinh_he_cung/508/y_chinh": [
 18,
-2
+2,
+18
 ],
 "tinh_he_cung/509/ten": [
 395,
-62
+62,
+364
 ],
 "tinh_he_cung/509/y_chinh": [
 11,
-3
+3,
+11
 ],
 "tinh_he_cung/51/ten": [
 253,
-23
+23,
+253
 ],
 "tinh_he_cung/51/y_chinh": [
 22,
-0
+0,
+22
 ],
 "tinh_he_cung/510/ten": [
 426,
-66
+66,
+397
 ],
 "tinh_he_cung/510/y_chinh": [
 14,
-1
+1,
+14
 ],
 "tinh_he_cung/511/ten": [
 237,
-40
+40,
+216
 ],
 "tinh_he_cung/511/y_chinh": [
 5,
-2
+2,
+5
 ],
 "tinh_he_cung/512/ten": [
 186,
-23
+23,
+186
 ],
 "tinh_he_cung/512/y_chinh": [
 27,
-3
+3,
+27
 ],
 "tinh_he_cung/513/ten": [
 442,
-63
+63,
+402
 ],
 "tinh_he_cung/513/y_chinh": [
 9,
-2
+2,
+9
 ],
 "tinh_he_cung/514/ten": [
 435,
-72
+72,
+385
 ],
 "tinh_he_cung/514/y_chinh": [
 6,
-0
+0,
+6
 ],
 "tinh_he_cung/515/ten": [
 408,
-62
+62,
+394
 ],
 "tinh_he_cung/515/y_chinh": [
 14,
-3
+3,
+14
 ],
 "tinh_he_cung/516/ten": [
 143,
-26
+26,
+143
 ],
 "tinh_he_cung/516/y_chinh": [
 9,
-2
+2,
+9
 ],
 "tinh_he_cung/517/ten": [
 413,
-61
+61,
+403
 ],
 "tinh_he_cung/517/y_chinh": [
 16,
-3
+3,
+16
 ],
 "tinh_he_cung/518/ten": [
 134,
-16
+16,
+134
 ],
 "tinh_he_cung/518/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/519/ten": [
 437,
-58
+58,
+399
 ],
 "tinh_he_cung/519/y_chinh": [
 16,
-3
+3,
+16
 ],
 "tinh_he_cung/52/ten": [
 124,
-12
+12,
+124
 ],
 "tinh_he_cung/52/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/520/ten": [
 265,
-35
+35,
+218
 ],
 "tinh_he_cung/520/y_chinh": [
 11,
-2
+2,
+11
 ],
 "tinh_he_cung/521/ten": [
 162,
-39
+39,
+162
 ],
 "tinh_he_cung/521/y_chinh": [
 21,
-3
+3,
+21
 ],
 "tinh_he_cung/522/ten": [
 94,
-21
+21,
+94
 ],
 "tinh_he_cung/522/y_chinh": [
 2,
-1
+1,
+2
 ],
 "tinh_he_cung/523/ten": [
 394,
-66
+66,
+361
 ],
 "tinh_he_cung/523/y_chinh": [
 5,
-2
+2,
+5
 ],
 "tinh_he_cung/524/ten": [
 446,
-65
+65,
+407
 ],
 "tinh_he_cung/524/y_chinh": [
 13,
-3
+3,
+13
 ],
 "tinh_he_cung/525/ten": [
 217,
-34
+34,
+207
 ],
 "tinh_he_cung/525/y_chinh": [
 3,
-2
+2,
+3
 ],
 "tinh_he_cung/526/ten": [
 450,
-61
+61,
+406
 ],
 "tinh_he_cung/526/y_chinh": [
 15,
-4
+4,
+15
 ],
 "tinh_he_cung/527/ten": [
 399,
-66
+66,
+349
 ],
 "tinh_he_cung/527/y_chinh": [
+1,
 1,
 1
 ],
 "tinh_he_cung/528/ten": [
 102,
-24
+24,
+102
 ],
 "tinh_he_cung/528/y_chinh": [
+5,
 5,
 5
 ],
 "tinh_he_cung/529/ten": [
 207,
-30
+30,
+207
 ],
 "tinh_he_cung/529/y_chinh": [
 13,
-6
+6,
+13
 ],
 "tinh_he_cung/53/ten": [
 173,
-14
+14,
+173
 ],
 "tinh_he_cung/53/y_chinh": [
 17,
-0
+0,
+17
 ],
 "tinh_he_cung/530/ten": [
 258,
-44
+44,
+231
 ],
 "tinh_he_cung/530/y_chinh": [
 20,
-3
+3,
+20
 ],
 "tinh_he_cung/531/ten": [
 231,
-32
+32,
+231
 ],
 "tinh_he_cung/531/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/532/ten": [
 115,
-12
+12,
+115
 ],
 "tinh_he_cung/532/y_chinh": [
 15,
-2
+2,
+15
 ],
 "tinh_he_cung/533/ten": [
 152,
-20
+20,
+152
 ],
 "tinh_he_cung/533/y_chinh": [
 8,
-3
+3,
+8
 ],
 "tinh_he_cung/534/ten": [
 429,
-70
+70,
+383
 ],
 "tinh_he_cung/534/y_chinh": [
 3,
-1
+1,
+3
 ],
 "tinh_he_cung/535/ten": [
 127,
-30
+30,
+127
 ],
 "tinh_he_cung/535/y_chinh": [
 14,
-6
+6,
+14
 ],
 "tinh_he_cung/536/ten": [
 199,
-29
+29,
+199
 ],
 "tinh_he_cung/536/y_chinh": [
 14,
-3
+3,
+14
 ],
 "tinh_he_cung/537/ten": [
 166,
-28
+28,
+166
 ],
 "tinh_he_cung/537/y_chinh": [
 6,
-2
+2,
+6
 ],
 "tinh_he_cung/538/ten": [
 253,
-36
+36,
+222
 ],
 "tinh_he_cung/538/y_chinh": [
 4,
-2
+2,
+4
 ],
 "tinh_he_cung/539/ten": [
 110,
-33
+33,
+105
 ],
 "tinh_he_cung/539/y_chinh": [
 7,
-6
+6,
+7
 ],
 "tinh_he_cung/54/ten": [
 383,
-23
+23,
+341
 ],
 "tinh_he_cung/54/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/540/ten": [
 354,
-54
+54,
+342
 ],
 "tinh_he_cung/540/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/541/ten": [
 231,
-36
+36,
+207
 ],
 "tinh_he_cung/541/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/542/ten": [
 57,
-9
+9,
+57
 ],
 "tinh_he_cung/542/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/543/ten": [
 385,
-60
+60,
+345
 ],
 "tinh_he_cung/543/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/544/ten": [
 391,
-70
+70,
+361
 ],
 "tinh_he_cung/544/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/545/ten": [
 147,
-27
+27,
+147
 ],
 "tinh_he_cung/545/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/546/ten": [
 67,
-9
+9,
+67
 ],
 "tinh_he_cung/546/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/547/ten": [
 84,
-14
+14,
+79
 ],
 "tinh_he_cung/547/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/548/ten": [
 428,
-63
+63,
+378
 ],
 "tinh_he_cung/548/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/549/ten": [
 359,
-55
+55,
+328
 ],
 "tinh_he_cung/549/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/55/ten": [
 144,
-14
+14,
+144
 ],
 "tinh_he_cung/55/y_chinh": [
 20,
-0
+0,
+20
 ],
 "tinh_he_cung/550/ten": [
 110,
-15
+15,
+110
 ],
 "tinh_he_cung/550/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/551/ten": [
 250,
-38
+38,
+213
 ],
 "tinh_he_cung/551/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/552/ten": [
 397,
-66
+66,
+382
 ],
 "tinh_he_cung/552/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/553/ten": [
 126,
-14
+14,
+126
 ],
 "tinh_he_cung/553/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/554/ten": [
 382,
-59
+59,
+341
 ],
 "tinh_he_cung/554/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/555/ten": [
 249,
-35
+35,
+211
 ],
 "tinh_he_cung/555/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/556/ten": [
 135,
-30
+30,
+135
 ],
 "tinh_he_cung/556/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/557/ten": [
 76,
-15
+15,
+76
 ],
 "tinh_he_cung/557/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/558/ten": [
 406,
-63
+63,
+373
 ],
 "tinh_he_cung/558/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/559/ten": [
 355,
-60
+60,
+345
 ],
 "tinh_he_cung/559/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/56/ten": [
 213,
-19
+19,
+213
 ],
 "tinh_he_cung/56/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/560/ten": [
 60,
-10
+10,
+60
 ],
 "tinh_he_cung/560/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/561/ten": [
 231,
-35
+35,
+193
 ],
 "tinh_he_cung/561/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/562/ten": [
 415,
-63
+63,
+376
 ],
 "tinh_he_cung/562/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/563/ten": [
 364,
-55
+55,
+343
 ],
 "tinh_he_cung/563/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/564/ten": [
 67,
-10
+10,
+67
 ],
 "tinh_he_cung/564/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/565/ten": [
 217,
-37
+37,
+189
 ],
 "tinh_he_cung/565/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/566/ten": [
 242,
-38
+38,
+218
 ],
 "tinh_he_cung/566/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/567/ten": [
 255,
-31
+31,
+235
 ],
 "tinh_he_cung/567/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/568/ten": [
 370,
-59
+59,
+358
 ],
 "tinh_he_cung/568/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/569/ten": [
 358,
-57
+57,
+337
 ],
 "tinh_he_cung/569/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/57/ten": [
 195,
-14
+14,
+195
 ],
 "tinh_he_cung/57/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/570/ten": [
 378,
-62
+62,
+340
 ],
 "tinh_he_cung/570/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/571/ten": [
 208,
-39
+39,
+190
 ],
 "tinh_he_cung/571/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/572/ten": [
 153,
-20
+20,
+153
 ],
 "tinh_he_cung/572/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/573/ten": [
 414,
-63
+63,
+374
 ],
 "tinh_he_cung/573/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/574/ten": [
 396,
-64
+64,
+364
 ],
 "tinh_he_cung/574/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/575/ten": [
 350,
-58
+58,
+340
 ],
 "tinh_he_cung/575/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/576/ten": [
 80,
-9
+9,
+80
 ],
 "tinh_he_cung/576/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/577/ten": [
 384,
-61
+61,
+379
 ],
 "tinh_he_cung/577/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/578/ten": [
 92,
-12
+12,
+92
 ],
 "tinh_he_cung/578/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/579/ten": [
 373,
-56
+56,
+342
 ],
 "tinh_he_cung/579/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/58/ten": [
 233,
-15
+15,
+205
 ],
 "tinh_he_cung/58/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/580/ten": [
 247,
-34
+34,
+210
 ],
 "tinh_he_cung/580/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/581/ten": [
 119,
-28
+28,
+119
 ],
 "tinh_he_cung/581/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/582/ten": [
 75,
-11
+11,
+75
 ],
 "tinh_he_cung/582/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/583/ten": [
 353,
-61
+61,
+330
 ],
 "tinh_he_cung/583/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/584/ten": [
 410,
-63
+63,
+369
 ],
 "tinh_he_cung/584/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/585/ten": [
 207,
-32
+32,
+200
 ],
 "tinh_he_cung/585/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/586/ten": [
 405,
-59
+59,
+360
 ],
 "tinh_he_cung/586/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/587/ten": [
 360,
-59
+59,
+332
 ],
 "tinh_he_cung/587/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/588/ten": [
 73,
-16
+16,
+73
 ],
 "tinh_he_cung/588/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/589/ten": [
 143,
-14
+14,
+143
 ],
 "tinh_he_cung/589/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/59/ten": [
 158,
-19
+19,
+153
 ],
 "tinh_he_cung/59/y_chinh": [
 25,
-0
+0,
+25
 ],
 "tinh_he_cung/590/ten": [
 247,
-44
+44,
+224
 ],
 "tinh_he_cung/590/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/591/ten": [
 182,
-23
+23,
+182
 ],
 "tinh_he_cung/591/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/592/ten": [
 83,
-12
+12,
+83
 ],
 "tinh_he_cung/592/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/593/ten": [
 96,
-14
+14,
+96
 ],
 "tinh_he_cung/593/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/594/ten": [
 398,
-61
+61,
+370
 ],
 "tinh_he_cung/594/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/595/ten": [
 98,
-14
+14,
+98
 ],
 "tinh_he_cung/595/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/596/ten": [
 143,
-19
+19,
+143
 ],
 "tinh_he_cung/596/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/597/ten": [
 88,
-14
+14,
+88
 ],
 "tinh_he_cung/597/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/598/ten": [
 248,
-36
+36,
+223
 ],
 "tinh_he_cung/598/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/599/ten": [
 87,
-19
+19,
+82
 ],
 "tinh_he_cung/599/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/6/ten": [
 139,
-9
+9,
+139
 ],
 "tinh_he_cung/6/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/60/ten": [
 360,
-12
+12,
+348
 ],
 "tinh_he_cung/60/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/600/ten": [
 386,
-48
+48,
+297
 ],
 "tinh_he_cung/600/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/601/ten": [
 239,
-39
+39,
+192
 ],
 "tinh_he_cung/601/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/602/ten": [
 81,
-14
+14,
+57
 ],
 "tinh_he_cung/602/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/603/ten": [
 398,
-59
+59,
+292
 ],
 "tinh_he_cung/603/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/604/ten": [
 413,
-61
+61,
+311
 ],
 "tinh_he_cung/604/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/605/ten": [
 147,
-27
+27,
+147
 ],
 "tinh_he_cung/605/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/606/ten": [
 71,
-9
+9,
+67
 ],
 "tinh_he_cung/606/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/607/ten": [
 84,
-14
+14,
+79
 ],
 "tinh_he_cung/607/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/608/ten": [
 439,
-55
+55,
+359
 ],
 "tinh_he_cung/608/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/609/ten": [
 369,
-56
+56,
+305
 ],
 "tinh_he_cung/609/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/61/ten": [
 224,
-22
+22,
+200
 ],
 "tinh_he_cung/61/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/610/ten": [
 110,
-15
+15,
+110
 ],
 "tinh_he_cung/610/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/611/ten": [
 233,
-32
+32,
+176
 ],
 "tinh_he_cung/611/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/612/ten": [
 401,
-61
+61,
+346
 ],
 "tinh_he_cung/612/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/613/ten": [
 129,
-14
+14,
+129
 ],
 "tinh_he_cung/613/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/614/ten": [
 409,
-53
+53,
+302
 ],
 "tinh_he_cung/614/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/615/ten": [
 239,
-34
+34,
+174
 ],
 "tinh_he_cung/615/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/616/ten": [
 135,
-30
+30,
+135
 ],
 "tinh_he_cung/616/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/617/ten": [
 76,
-15
+15,
+76
 ],
 "tinh_he_cung/617/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/618/ten": [
 415,
-60
+60,
+344
 ],
 "tinh_he_cung/618/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/619/ten": [
 393,
-60
+60,
+319
 ],
 "tinh_he_cung/619/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/62/ten": [
 88,
-9
+9,
+88
 ],
 "tinh_he_cung/62/y_chinh": [
 5,
-0
+0,
+5
 ],
 "tinh_he_cung/620/ten": [
 60,
-10
+10,
+60
 ],
 "tinh_he_cung/620/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/621/ten": [
 244,
-40
+40,
+176
 ],
 "tinh_he_cung/621/y_chinh": [
 13,
-1
+1,
+0
 ],
 "tinh_he_cung/622/ten": [
 414,
-54
+54,
+346
 ],
 "tinh_he_cung/622/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/623/ten": [
 371,
-56
+56,
+297
 ],
 "tinh_he_cung/623/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/624/ten": [
 67,
-10
+10,
+67
 ],
 "tinh_he_cung/624/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/625/ten": [
 218,
-39
+39,
+170
 ],
 "tinh_he_cung/625/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/626/ten": [
 252,
-34
+34,
+200
 ],
 "tinh_he_cung/626/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/627/ten": [
 261,
-34
+34,
+210
 ],
 "tinh_he_cung/627/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/628/ten": [
 374,
-50
+50,
+339
 ],
 "tinh_he_cung/628/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/629/ten": [
 366,
-58
+58,
+292
 ],
 "tinh_he_cung/629/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/63/ten": [
 383,
-19
+19,
+334
 ],
 "tinh_he_cung/63/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/630/ten": [
 401,
-56
+56,
+324
 ],
 "tinh_he_cung/630/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/631/ten": [
 208,
-38
+38,
+196
 ],
 "tinh_he_cung/631/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/632/ten": [
 153,
-20
+20,
+153
 ],
 "tinh_he_cung/632/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/633/ten": [
 412,
-55
+55,
+344
 ],
 "tinh_he_cung/633/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/634/ten": [
 408,
-66
+66,
+309
 ],
 "tinh_he_cung/634/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/635/ten": [
 375,
-53
+53,
+291
 ],
 "tinh_he_cung/635/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/636/ten": [
 80,
-9
+9,
+80
 ],
 "tinh_he_cung/636/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/637/ten": [
 393,
-51
+51,
+350
 ],
 "tinh_he_cung/637/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/638/ten": [
 102,
-12
+12,
+92
 ],
 "tinh_he_cung/638/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/639/ten": [
 412,
-55
+55,
+307
 ],
 "tinh_he_cung/639/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/64/ten": [
 399,
-26
+26,
+372
 ],
 "tinh_he_cung/64/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/640/ten": [
 253,
-33
+33,
+161
 ],
 "tinh_he_cung/640/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/641/ten": [
 125,
-31
+31,
+119
 ],
 "tinh_he_cung/641/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/642/ten": [
 99,
-16
+16,
+75
 ],
 "tinh_he_cung/642/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/643/ten": [
 375,
-59
+59,
+296
 ],
 "tinh_he_cung/643/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/644/ten": [
 419,
-55
+55,
+322
 ],
 "tinh_he_cung/644/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/645/ten": [
 216,
-32
+32,
+182
 ],
 "tinh_he_cung/645/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/646/ten": [
 414,
-51
+51,
+345
 ],
 "tinh_he_cung/646/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/647/ten": [
 384,
-62
+62,
+291
 ],
 "tinh_he_cung/647/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/648/ten": [
 73,
-16
+16,
+73
 ],
 "tinh_he_cung/648/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/649/ten": [
 143,
-14
+14,
+143
 ],
 "tinh_he_cung/649/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/65/ten": [
 199,
-27
+27,
+199
 ],
 "tinh_he_cung/65/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/650/ten": [
 257,
-43
+43,
+209
 ],
 "tinh_he_cung/650/y_chinh": [
 7,
-3
+3,
+0
 ],
 "tinh_he_cung/651/ten": [
 182,
-23
+23,
+182
 ],
 "tinh_he_cung/651/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/652/ten": [
 83,
-12
+12,
+83
 ],
 "tinh_he_cung/652/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/653/ten": [
 96,
-14
+14,
+96
 ],
 "tinh_he_cung/653/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/654/ten": [
 402,
-66
+66,
+315
 ],
 "tinh_he_cung/654/y_chinh": [
 14,
-4
+4,
+0
 ],
 "tinh_he_cung/655/ten": [
 98,
-14
+14,
+98
 ],
 "tinh_he_cung/655/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/656/ten": [
 143,
-19
+19,
+143
 ],
 "tinh_he_cung/656/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/657/ten": [
 92,
-17
+17,
+88
 ],
 "tinh_he_cung/657/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/658/ten": [
 242,
-36
+36,
+181
 ],
 "tinh_he_cung/658/y_chinh": [
+0,
 0,
 0
 ],
 "tinh_he_cung/659/ten": [
 87,
-19
+19,
+82
 ],
 "tinh_he_cung/659/y_chinh": [
 24,
-5
+5,
+0
 ],
 "tinh_he_cung/66/ten": [
 190,
-9
+9,
+190
 ],
 "tinh_he_cung/66/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/67/ten": [
 164,
-14
+14,
+159
 ],
 "tinh_he_cung/67/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/68/ten": [
 446,
-26
+26,
+396
 ],
 "tinh_he_cung/68/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/69/ten": [
 368,
-23
+23,
+331
 ],
 "tinh_he_cung/69/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/7/ten": [
 177,
-14
+14,
+172
 ],
 "tinh_he_cung/7/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/70/ten": [
 168,
-15
+15,
+168
 ],
 "tinh_he_cung/70/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/71/ten": [
 229,
-11
+11,
+197
 ],
 "tinh_he_cung/71/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/72/ten": [
 390,
-26
+26,
+371
 ],
 "tinh_he_cung/72/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/73/ten": [
 154,
-14
+14,
+154
 ],
 "tinh_he_cung/73/y_chinh": [
 23,
-0
+0,
+23
 ],
 "tinh_he_cung/74/ten": [
 403,
-24
+24,
+361
 ],
 "tinh_he_cung/74/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/75/ten": [
 235,
-12
+12,
+198
 ],
 "tinh_he_cung/75/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/76/ten": [
 194,
-30
+30,
+194
 ],
 "tinh_he_cung/76/y_chinh": [
 20,
-0
+0,
+20
 ],
 "tinh_he_cung/77/ten": [
 162,
-15
+15,
+162
 ],
 "tinh_he_cung/77/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/78/ten": [
 409,
-30
+30,
+379
 ],
 "tinh_he_cung/78/y_chinh": [
 10,
-0
+0,
+10
 ],
 "tinh_he_cung/79/ten": [
 366,
-19
+19,
+352
 ],
 "tinh_he_cung/79/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/8/ten": [
 444,
-24
+24,
+394
 ],
 "tinh_he_cung/8/y_chinh": [
 8,
-0
+0,
+8
 ],
 "tinh_he_cung/80/ten": [
 145,
-10
+10,
+145
 ],
 "tinh_he_cung/80/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/81/ten": [
 236,
-12
+12,
+200
 ],
 "tinh_he_cung/81/y_chinh": [
 18,
-0
+0,
+18
 ],
 "tinh_he_cung/82/ten": [
 418,
-22
+22,
+378
 ],
 "tinh_he_cung/82/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/83/ten": [
 358,
-15
+15,
+332
 ],
 "tinh_he_cung/83/y_chinh": [
 16,
-0
+0,
+16
 ],
 "tinh_he_cung/84/ten": [
 116,
-10
+10,
+116
 ],
 "tinh_he_cung/84/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/85/ten": [
 213,
-16
+16,
+186
 ],
 "tinh_he_cung/85/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/86/ten": [
 247,
-26
+26,
+216
 ],
 "tinh_he_cung/86/y_chinh": [
 9,
-0
+0,
+9
 ],
 "tinh_he_cung/87/ten": [
 268,
-14
+14,
+244
 ],
 "tinh_he_cung/87/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/88/ten": [
 376,
-16
+16,
+366
 ],
 "tinh_he_cung/88/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/89/ten": [
 348,
-13
+13,
+325
 ],
 "tinh_he_cung/89/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/9/ten": [
 373,
-28
+28,
+336
 ],
 "tinh_he_cung/9/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/90/ten": [
 383,
-21
+21,
+357
 ],
 "tinh_he_cung/90/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/91/ten": [
 212,
-15
+15,
+189
 ],
 "tinh_he_cung/91/y_chinh": [
 15,
-0
+0,
+15
 ],
 "tinh_he_cung/92/ten": [
 225,
-20
+20,
+225
 ],
 "tinh_he_cung/92/y_chinh": [
 28,
-0
+0,
+28
 ],
 "tinh_he_cung/93/ten": [
 414,
-28
+28,
+378
 ],
 "tinh_he_cung/93/y_chinh": [
 11,
-0
+0,
+11
 ],
 "tinh_he_cung/94/ten": [
 378,
-14
+14,
+334
 ],
 "tinh_he_cung/94/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/95/ten": [
 369,
-20
+20,
+353
 ],
 "tinh_he_cung/95/y_chinh": [
 7,
-0
+0,
+7
 ],
 "tinh_he_cung/96/ten": [
 160,
-9
+9,
+160
 ],
 "tinh_he_cung/96/y_chinh": [
 13,
-0
+0,
+13
 ],
 "tinh_he_cung/97/ten": [
 378,
-19
+19,
+370
 ],
 "tinh_he_cung/97/y_chinh": [
 14,
-0
+0,
+14
 ],
 "tinh_he_cung/98/ten": [
 102,
-12
+12,
+102
 ],
 "tinh_he_cung/98/y_chinh": [
 12,
-0
+0,
+12
 ],
 "tinh_he_cung/99/ten": [
 408,
-26
+26,
+369
 ],
 "tinh_he_cung/99/y_chinh": [
 6,
-0
+0,
+6
 ]
 },
 "so_la": 1000,

@@ -1,985 +1,1230 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi_hoi",
 "cau": {
 "hoi/hoc_hanh/2": [
+0,
 0,
 0
 ],
 "hoi_lo/1": [
 0,
+0,
 0
 ],
 "hoi_lo/10": [
+0,
 0,
 0
 ],
 "hoi_lo/2": [
 0,
+0,
 0
 ],
 "hoi_lo/22": [
+0,
 0,
 0
 ],
 "hoi_lo/30": [
 0,
+0,
 0
 ],
 "mang/ban_be/battu/ly": [
+0,
 0,
 0
 ],
 "mang/ban_be/de_y": [
 8,
+0,
 0
 ],
 "mang/ban_be/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/ban_be/ranh_gioi": [
 10,
+0,
 0
 ],
 "mang/ban_be/sang_chung": [
+0,
 0,
 0
 ],
 "mang/ban_be/thanso/so/3": [
 0,
+0,
 0
 ],
 "mang/ban_be/thanso/so/5": [
+0,
 0,
 0
 ],
 "mang/ban_be/viec": [
 6,
+0,
 0
 ],
 "mang/ban_be/viec_nay": [
 4,
+0,
 0
 ],
 "mang/ban_be/viec_ngan": [
 1,
+0,
 0
 ],
 "mang/cham_cha_me/de_y": [
 3,
+0,
 0
 ],
 "mang/cham_cha_me/ranh_gioi": [
 3,
+0,
 0
 ],
 "mang/cham_cha_me/sang_chung": [
+0,
 0,
 0
 ],
 "mang/cham_cha_me/viec": [
 3,
+0,
 0
 ],
 "mang/cham_cha_me/viec_nay": [
+0,
 0,
 0
 ],
 "mang/cham_cha_me/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/cho_vay/de_y": [
 3,
+0,
 0
 ],
 "mang/cho_vay/ranh_gioi": [
 3,
+0,
 0
 ],
 "mang/cho_vay/sang_chung": [
+0,
 0,
 0
 ],
 "mang/cho_vay/ten": [
 3,
+0,
 0
 ],
 "mang/cho_vay/viec": [
 3,
+0,
 0
 ],
 "mang/cho_vay/viec_nay": [
+0,
 0,
 0
 ],
 "mang/cho_vay/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/con_cai/battu/ly": [
+0,
 0,
 0
 ],
 "mang/con_cai/de_y": [
 13,
+0,
 0
 ],
 "mang/con_cai/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/con_cai/ranh_gioi": [
 0,
+0,
 0
 ],
 "mang/con_cai/ranh_gioi_gon": [
+0,
 0,
 0
 ],
 "mang/con_cai/sang_chung": [
 0,
+0,
 0
 ],
 "mang/con_cai/thanso/so/6": [
+0,
 0,
 0
 ],
 "mang/con_cai/viec": [
 10,
+0,
 0
 ],
 "mang/con_cai/viec_nay": [
+0,
 0,
 0
 ],
 "mang/con_cai/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/cong_danh/battu/ly": [
+0,
 0,
 0
 ],
 "mang/cong_danh/de_y": [
 7,
+0,
 0
 ],
 "mang/cong_danh/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/cong_danh/ranh_gioi": [
 5,
+0,
 0
 ],
 "mang/cong_danh/sang_chung": [
 1,
+0,
 0
 ],
 "mang/cong_danh/thanso/so/1": [
+0,
 0,
 0
 ],
 "mang/cong_danh/viec": [
 9,
+0,
 0
 ],
 "mang/cong_danh/viec_nay": [
+0,
 0,
 0
 ],
 "mang/cong_danh/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/cong_viec/battu/ly": [
+0,
 0,
 0
 ],
 "mang/cong_viec/de_y": [
 46,
+0,
 0
 ],
 "mang/cong_viec/de_y_theo/kinh_doanh": [
 16,
+0,
 0
 ],
 "mang/cong_viec/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/cong_viec/ranh_gioi": [
 19,
+0,
 0
 ],
 "mang/cong_viec/sang_chung": [
 9,
+0,
 0
 ],
 "mang/cong_viec/thanso/so/7": [
+0,
 0,
 0
 ],
 "mang/cong_viec/thanso/so/9": [
 0,
+0,
 0
 ],
 "mang/cong_viec/viec": [
 17,
+0,
 0
 ],
 "mang/cong_viec/viec_nay": [
 2,
+0,
 0
 ],
 "mang/cong_viec/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/di_lai/battu/ly": [
 0,
+0,
 0
 ],
 "mang/di_lai/de_y": [
 15,
+0,
 0
 ],
 "mang/di_lai/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/di_lai/ranh_gioi": [
 7,
+0,
 0
 ],
 "mang/di_lai/ranh_gioi_gon": [
 9,
+0,
 0
 ],
 "mang/di_lai/sang_chung": [
+0,
 0,
 0
 ],
 "mang/di_lai/thanso/so/5": [
 0,
+0,
 0
 ],
 "mang/di_lai/viec": [
 16,
+0,
 0
 ],
 "mang/di_lai/viec_nay": [
+0,
 0,
 0
 ],
 "mang/di_lai/viec_ngan": [
 1,
+0,
 0
 ],
 "mang/di_vay/de_y": [
+0,
 0,
 0
 ],
 "mang/di_vay/ranh_gioi": [
 0,
+0,
 0
 ],
 "mang/di_vay/sang_chung": [
+0,
 0,
 0
 ],
 "mang/di_vay/ten": [
 0,
+0,
 0
 ],
 "mang/di_vay/viec": [
+0,
 0,
 0
 ],
 "mang/di_vay/viec_nay": [
 0,
+0,
 0
 ],
 "mang/di_vay/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/doi_no/de_y": [
 0,
+0,
 0
 ],
 "mang/doi_no/ranh_gioi": [
+0,
 0,
 0
 ],
 "mang/doi_no/sang_chung": [
 0,
+0,
 0
 ],
 "mang/doi_no/ten": [
+0,
 0,
 0
 ],
 "mang/doi_no/viec": [
 0,
+0,
 0
 ],
 "mang/doi_no/viec_nay": [
+0,
 0,
 0
 ],
 "mang/doi_no/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/gia_dao/battu/ly": [
+0,
 0,
 0
 ],
 "mang/gia_dao/de_y": [
 10,
+0,
 0
 ],
 "mang/gia_dao/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/gia_dao/ranh_gioi": [
 4,
+0,
 0
 ],
 "mang/gia_dao/sang_chung": [
 1,
+0,
 0
 ],
 "mang/gia_dao/thanso/so/6": [
+0,
 0,
 0
 ],
 "mang/gia_dao/viec": [
 7,
+0,
 0
 ],
 "mang/gia_dao/viec_nay": [
 1,
+0,
 0
 ],
 "mang/gia_dao/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/giay_to/battu/ly": [
 0,
+0,
 0
 ],
 "mang/giay_to/de_y": [
 13,
+0,
 0
 ],
 "mang/giay_to/phongthuy/sao/3": [
+0,
 0,
 0
 ],
 "mang/giay_to/ranh_gioi": [
 11,
+0,
 0
 ],
 "mang/giay_to/ranh_gioi_gon": [
 11,
+0,
 0
 ],
 "mang/giay_to/sang_chung": [
 1,
+0,
 0
 ],
 "mang/giay_to/thanso/so/8": [
+0,
 0,
 0
 ],
 "mang/giay_to/viec": [
 20,
+0,
 0
 ],
 "mang/giay_to/viec_nay": [
+0,
 0,
 0
 ],
 "mang/giay_to/viec_ngan": [
 20,
+0,
 0
 ],
 "mang/hoc_hanh/battu/ly": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/de_y": [
 8,
+0,
 0
 ],
 "mang/hoc_hanh/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/ranh_gioi": [
 8,
+0,
 0
 ],
 "mang/hoc_hanh/sang_chung": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/sang_chung_con": [
 0,
+0,
 0
 ],
 "mang/hoc_hanh/ten_con": [
 3,
+0,
 0
 ],
 "mang/hoc_hanh/thanso/so/5": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/viec": [
 1,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds/0": [
 5,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds/1": [
 5,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds/2": [
 5,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds/3": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/viec_ds_con/0": [
 3,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds_con/1": [
 3,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds_con/2": [
 3,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ds_con/3": [
+0,
 0,
 0
 ],
 "mang/hoc_hanh/viec_nay": [
 0,
+0,
 0
 ],
 "mang/hoc_hanh/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/hop_tac/battu/ly": [
 0,
+0,
 0
 ],
 "mang/hop_tac/de_y": [
 2,
+0,
 0
 ],
 "mang/hop_tac/de_y_theo/nhan_vien": [
+0,
 0,
 0
 ],
 "mang/hop_tac/phongthuy/sao/7": [
 0,
+0,
 0
 ],
 "mang/hop_tac/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/hop_tac/ranh_gioi": [
 0,
+0,
 0
 ],
 "mang/hop_tac/ranh_gioi_gon": [
+0,
 0,
 0
 ],
 "mang/hop_tac/ranh_gioi_theo/nhan_vien": [
 0,
+0,
 0
 ],
 "mang/hop_tac/sang_chung": [
+0,
 0,
 0
 ],
 "mang/hop_tac/thanso/so/8": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_ds/0": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ds/1": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_ds/2": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ds/3": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_ds/4": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ds/5": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_ds_theo/nhan_vien/0": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ds_theo/nhan_vien/1": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_ds_theo/nhan_vien/2": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ds_theo/nhan_vien/3": [
+0,
 0,
 0
 ],
 "mang/hop_tac/viec_nay": [
 0,
+0,
 0
 ],
 "mang/hop_tac/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/mua_xe/battu/ly": [
 0,
+0,
 0
 ],
 "mang/mua_xe/de_y": [
+0,
 0,
 0
 ],
 "mang/mua_xe/pt_bo_tri": [
 0,
+0,
 0
 ],
 "mang/mua_xe/ranh_gioi": [
 1,
+0,
 0
 ],
 "mang/mua_xe/ranh_gioi_gon": [
+0,
 0,
 0
 ],
 "mang/mua_xe/sang_chung": [
 0,
+0,
 0
 ],
 "mang/mua_xe/thanso/so/8": [
+0,
 0,
 0
 ],
 "mang/mua_xe/viec": [
 1,
+0,
 0
 ],
 "mang/mua_xe/viec_nay": [
+0,
 0,
 0
 ],
 "mang/mua_xe/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/nha_chong/de_y": [
 5,
+0,
 0
 ],
 "mang/nha_chong/ranh_gioi": [
 5,
+0,
 0
 ],
 "mang/nha_chong/sang_chung": [
+0,
 0,
 0
 ],
 "mang/nha_chong/ten": [
 0,
+0,
 0
 ],
 "mang/nha_chong/viec": [
 5,
+0,
 0
 ],
 "mang/nha_chong/viec_nay": [
+0,
 0,
 0
 ],
 "mang/nha_chong/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/nha_cua/battu/ly": [
+0,
 0,
 0
 ],
 "mang/nha_cua/de_y": [
 10,
+0,
 0
 ],
 "mang/nha_cua/phongthuy/sao/5": [
+0,
 0,
 0
 ],
 "mang/nha_cua/ranh_gioi": [
 14,
+0,
 0
 ],
 "mang/nha_cua/ranh_gioi_gon": [
+0,
 0,
 0
 ],
 "mang/nha_cua/sang_chung": [
 7,
+0,
 0
 ],
 "mang/nha_cua/thanso/so/4": [
+0,
 0,
 0
 ],
 "mang/nha_cua/viec": [
 11,
+0,
 0
 ],
 "mang/nha_cua/viec_nay": [
 5,
+0,
 0
 ],
 "mang/nha_cua/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/tien_bac/battu/ly": [
 0,
+0,
 0
 ],
 "mang/tien_bac/de_y": [
 37,
+0,
 0
 ],
 "mang/tien_bac/phongthuy/sao/7": [
+0,
 0,
 0
 ],
 "mang/tien_bac/pt_bo_tri": [
 0,
+0,
 0
 ],
 "mang/tien_bac/ranh_gioi": [
 24,
+0,
 0
 ],
 "mang/tien_bac/ranh_gioi_gon": [
 40,
+0,
 0
 ],
 "mang/tien_bac/sang_chung": [
 9,
+0,
 0
 ],
 "mang/tien_bac/thanso/so/4": [
+0,
 0,
 0
 ],
 "mang/tien_bac/thanso/so/8": [
 0,
+0,
 0
 ],
 "mang/tien_bac/viec": [
 22,
+0,
 0
 ],
 "mang/tien_bac/viec_nay": [
 4,
+0,
 0
 ],
 "mang/tien_bac/viec_ngan": [
+0,
 0,
 0
 ],
 "mang/tieu_nhan/battu/ly": [
 0,
+0,
 0
 ],
 "mang/tieu_nhan/de_y": [
 11,
+0,
 0
 ],
 "mang/tieu_nhan/phongthuy/sao/3": [
+0,
 0,
 0
 ],
 "mang/tieu_nhan/pt_bo_tri": [
 0,
+0,
 0
 ],
 "mang/tieu_nhan/ranh_gioi": [
 6,
+0,
 0
 ],
 "mang/tieu_nhan/sang_chung": [
+0,
 0,
 0
 ],
 "mang/tieu_nhan/ten": [
 6,
+0,
 0
 ],
 "mang/tieu_nhan/thanso/so/3": [
+0,
 0,
 0
 ],
 "mang/tieu_nhan/viec": [
 14,
+0,
 0
 ],
 "mang/tieu_nhan/viec_nay": [
+0,
 0,
 0
 ],
 "mang/tieu_nhan/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/tinh_cam/battu/ly": [
+0,
 0,
 0
 ],
 "mang/tinh_cam/de_y": [
 25,
+0,
 0
 ],
 "mang/tinh_cam/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/tinh_cam/ranh_gioi": [
 16,
+0,
 0
 ],
 "mang/tinh_cam/sang_chung": [
 3,
+0,
 0
 ],
 "mang/tinh_cam/thanso/so/2": [
+0,
 0,
 0
 ],
 "mang/tinh_cam/thanso/so/9": [
 0,
+0,
 0
 ],
 "mang/tinh_cam/viec": [
 17,
+0,
 0
 ],
 "mang/tinh_cam/viec_nay": [
+0,
 0,
 0
 ],
 "mang/tinh_cam/viec_ngan": [
 0,
+0,
 0
 ],
 "mang/xuat_ngoai/battu/ly": [
+0,
 0,
 0
 ],
 "mang/xuat_ngoai/de_y": [
 12,
+0,
 0
 ],
 "mang/xuat_ngoai/pt_bo_tri": [
+0,
 0,
 0
 ],
 "mang/xuat_ngoai/ranh_gioi": [
 5,
+0,
 0
 ],
 "mang/xuat_ngoai/ranh_gioi_gon": [
+0,
 0,
 0
 ],
 "mang/xuat_ngoai/sang_chung": [
 1,
+0,
 0
 ],
 "mang/xuat_ngoai/ten": [
 5,
+0,
 0
 ],
 "mang/xuat_ngoai/thanso/so/5": [
+0,
 0,
 0
 ],
 "mang/xuat_ngoai/viec": [
 13,
+0,
 0
 ],
 "mang/xuat_ngoai/viec_nay": [
+0,
 0,
 0
 ],
 "mang/xuat_ngoai/viec_ngan": [
 0,
+0,
 0
 ],
 "mau/dc_de_y": [
 12,
+0,
 0
 ],
 "mau/dc_sang": [
 12,
+0,
 0
 ],
 "mau/dc_viec": [
 12,
+0,
 0
 ],
 "mau/hh_dau": [
+0,
 0,
 0
 ],
 "mau/hoc_con_la_so": [
 3,
+0,
 0
 ],
 "mau/hoc_viec": [
 8,
+0,
 0
 ],
 "mau/khong_nam": [
 22,
+0,
 0
 ],
 "mau/khong_noi_chac": [
+0,
 0,
 0
 ],
 "mau/kinhdich_khung": [
 0,
+0,
 0
 ],
 "mau/may_rui": [
 7,
+0,
 0
 ],
 "mau/nam": [
+0,
 0,
 0
 ],
 "mau/nam_de_y": [
 14,
+0,
 0
 ],
 "mau/nam_khac": [
 8,
+0,
 0
 ],
 "mau/nam_khong": [
 25,
+0,
 0
 ],
 "mau/nam_nay": [
 21,
+0,
 0
 ],
 "mau/nam_tuoi": [
 2,
+0,
 0
 ],
 "mau/nam_viec": [
 20,
+0,
 0
 ],
 "mau/nla_dau": [
+0,
 0,
 0
 ],
 "mau/nla_nam_sinh": [
 0,
+0,
 0
 ],
 "mau/pt_noi": [
+0,
 0,
 0
 ],
 "mau/pt_sang": [
 0,
+0,
 0
 ],
 "mau/pt_sk_sang": [
+0,
 0,
 0
 ],
 "mau/pt_sk_viec": [
 0,
+0,
 0
 ],
 "mau/ranh_gioi_nhieu": [
 1,
+0,
 0
 ],
 "mau/tai_nan_nang": [
 1,
+0,
 0
 ],
 "mau/thanso_dau": [
+0,
 0,
 0
 ],
 "mau/tieu_de": [
 117,
+0,
 0
 ],
 "mau/tuyen_dung": [
+0,
 0,
 0
 ],
 "mau/van_han_chung": [
 4,
+0,
 0
 ],
 "mau/van_han_khong": [
 3,
+0,
 0
 ]
 },

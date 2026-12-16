@@ -69,7 +69,7 @@ def khong_hien() -> dict[str, list[str]]:
     for p in sorted(dp.RA.glob("*__*.json")):
         d = json.loads(p.read_text("utf-8"))
         ds = hien.setdefault(p.name.split("__", 1)[1], {})
-        for k, (n, _tre) in d["cau"].items():
+        for k, (n, *_x) in d["cau"].items():
             ds[k] = ds.get(k, 0) + n
     return {tep: sorted(k for k, n in ds.items() if n == 0) for tep, ds in hien.items()}
 

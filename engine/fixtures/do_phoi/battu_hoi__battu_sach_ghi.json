@@ -1,1300 +1,1624 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "battu_hoi",
 "cau": {
 "luc_than/anh_em/0/khi": [
+0,
 0,
 0
 ],
 "luc_than/anh_em/0/y": [
 0,
+0,
 0
 ],
 "luc_than/anh_em/1/y": [
+0,
 0,
 0
 ],
 "luc_than/anh_em/2/ham_y": [
 8,
+0,
 0
 ],
 "luc_than/anh_em/2/khi": [
+0,
 0,
 0
 ],
 "luc_than/anh_em/2/viec": [
 0,
+0,
 0
 ],
 "luc_than/anh_em/2/y": [
+0,
 0,
 0
 ],
 "luc_than/anh_em/3/ham_y": [
 0,
+0,
 0
 ],
 "luc_than/anh_em/3/khi": [
+0,
 0,
 0
 ],
 "luc_than/anh_em/3/viec": [
 0,
+0,
 0
 ],
 "luc_than/anh_em/3/y": [
+0,
 0,
 0
 ],
 "luc_than/cha/0/y": [
 0,
+0,
 0
 ],
 "luc_than/cha/1/khi": [
+0,
 0,
 0
 ],
 "luc_than/cha/1/y": [
 0,
+0,
 0
 ],
 "luc_than/cha/2/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/cha/2/khi": [
 0,
+0,
 0
 ],
 "luc_than/cha/2/viec": [
+0,
 0,
 0
 ],
 "luc_than/cha/2/y": [
 0,
+0,
 0
 ],
 "luc_than/cha/3/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/cha/3/khi": [
 0,
+0,
 0
 ],
 "luc_than/cha/3/viec": [
+0,
 0,
 0
 ],
 "luc_than/cha/3/y": [
 0,
+0,
 0
 ],
 "luc_than/con/0/y": [
+0,
 0,
 0
 ],
 "luc_than/con/1/y": [
 0,
+0,
 0
 ],
 "luc_than/con/2/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/con/2/khi": [
 0,
+0,
 0
 ],
 "luc_than/con/2/viec": [
+0,
 0,
 0
 ],
 "luc_than/con/2/y": [
 0,
+0,
 0
 ],
 "luc_than/con/3/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/con/3/khi": [
 0,
+0,
 0
 ],
 "luc_than/con/3/viec": [
+0,
 0,
 0
 ],
 "luc_than/con/3/y": [
 0,
+0,
 0
 ],
 "luc_than/me/0/y": [
+0,
 0,
 0
 ],
 "luc_than/me/1/khi": [
 0,
+0,
 0
 ],
 "luc_than/me/1/y": [
+0,
 0,
 0
 ],
 "luc_than/me/2/ham_y": [
 0,
+0,
 0
 ],
 "luc_than/me/2/khi": [
+0,
 0,
 0
 ],
 "luc_than/me/2/viec": [
 0,
+0,
 0
 ],
 "luc_than/me/2/y": [
+0,
 0,
 0
 ],
 "luc_than/me/3/ham_y": [
 0,
+0,
 0
 ],
 "luc_than/me/3/khi": [
+0,
 0,
 0
 ],
 "luc_than/me/3/viec": [
 0,
+0,
 0
 ],
 "luc_than/me/3/y": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/0/y": [
 0,
+0,
 0
 ],
 "luc_than/vo_chong/1/khi": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/1/y": [
 0,
+0,
 0
 ],
 "luc_than/vo_chong/2/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/2/khi": [
 0,
+0,
 0
 ],
 "luc_than/vo_chong/2/viec": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/2/y": [
 0,
+0,
 0
 ],
 "luc_than/vo_chong/3/ham_y": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/3/khi": [
 0,
+0,
 0
 ],
 "luc_than/vo_chong/3/viec": [
+0,
 0,
 0
 ],
 "luc_than/vo_chong/3/y": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/0/ham_y": [
 6,
+0,
 0
 ],
 "than_sat/Cô Thần/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Cô Thần/0/viec": [
 6,
+0,
 0
 ],
 "than_sat/Cô Thần/0/y": [
 6,
+0,
 0
 ],
 "than_sat/Cô Thần/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Cô Thần/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Cô Thần/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/2/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Cô Thần/2/viec": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/2/y": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/0/khi": [
 0,
+0,
 0
 ],
 "than_sat/Dương Nhận/0/y": [
 43,
+0,
 0
 ],
 "than_sat/Dương Nhận/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Dương Nhận/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Dương Nhận/2/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/2/khi": [
 0,
+0,
 0
 ],
 "than_sat/Dương Nhận/2/viec": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Dịch Mã/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Dịch Mã/0/y": [
 0,
+0,
 0
 ],
 "than_sat/Dịch Mã/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Dịch Mã/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Dịch Mã/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Dịch Mã/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Dịch Mã/2/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Dịch Mã/2/khi": [
 0,
+0,
 0
 ],
 "than_sat/Dịch Mã/2/viec": [
+0,
 0,
 0
 ],
 "than_sat/Dịch Mã/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Hoa Cái/0/y": [
 15,
+0,
 0
 ],
 "than_sat/Hoa Cái/1/ham_y": [
 23,
+0,
 0
 ],
 "than_sat/Hoa Cái/1/viec": [
 23,
+0,
 0
 ],
 "than_sat/Hoa Cái/1/y": [
 23,
+0,
 0
 ],
 "than_sat/Hoa Cái/2/ham_y": [
 6,
+0,
 0
 ],
 "than_sat/Hoa Cái/2/viec": [
+0,
 0,
 0
 ],
 "than_sat/Hoa Cái/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Học Đường/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Học Đường/0/y": [
 7,
+0,
 0
 ],
 "than_sat/Học Đường/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Học Đường/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Học Đường/2/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Học Đường/2/khi": [
 0,
+0,
 0
 ],
 "than_sat/Học Đường/2/viec": [
+0,
 0,
 0
 ],
 "than_sat/Học Đường/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Khôi Cương/0/y": [
 4,
+0,
 0
 ],
 "than_sat/Khôi Cương/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Khôi Cương/1/viec": [
 0,
+0,
 0
 ],
 "than_sat/Khôi Cương/1/y": [
+0,
 0,
 0
 ],
 "than_sat/Khôi Cương/2/ham_y": [
 0,
+0,
 0
 ],
 "than_sat/Khôi Cương/2/khi": [
+0,
 0,
 0
 ],
 "than_sat/Khôi Cương/2/viec": [
 0,
+0,
 0
 ],
 "than_sat/Khôi Cương/2/y": [
+0,
 0,
 0
 ],
 "than_sat/Không Vong/0/khi": [
 0,
+0,
 0
 ],
 "than_sat/Không Vong/0/y": [
+0,
 0,
 0
 ],
 "than_sat/Không Vong/1/ham_y": [
 0,
+0,
 0
 ],
 "than_sat/Không Vong/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Không Vong/1/viec": [
 0,
+0,
 0
 ],
 "than_sat/Không Vong/1/y": [
+0,
 0,
 0
 ],
 "than_sat/Không Vong/2/khi": [
 0,
+0,
 0
 ],
 "than_sat/Không Vong/2/y": [
+0,
 0,
 0
 ],
 "than_sat/Kim Dư/0/y": [
 7,
+0,
 0
 ],
 "than_sat/Kim Dư/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Kim Dư/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Kim Thần/0/y": [
+0,
 0,
 0
 ],
 "than_sat/Kim Thần/1/ham_y": [
 0,
+0,
 0
 ],
 "than_sat/Kim Thần/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Kim Thần/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Kiếp Sát/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Kiếp Sát/0/y": [
 0,
+0,
 0
 ],
 "than_sat/Kiếp Sát/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Kiếp Sát/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Kiếp Sát/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Kiếp Sát/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Kiếp Sát/2/ham_y": [
 10,
+0,
 0
 ],
 "than_sat/Kiếp Sát/2/viec": [
 10,
+0,
 0
 ],
 "than_sat/Kiếp Sát/2/y": [
 10,
+0,
 0
 ],
 "than_sat/Lộc Thần/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Lộc Thần/0/y": [
 26,
+0,
 0
 ],
 "than_sat/Lộc Thần/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Lộc Thần/1/viec": [
 0,
+0,
 0
 ],
 "than_sat/Lộc Thần/1/y": [
+0,
 0,
 0
 ],
 "than_sat/Nguyệt Đức/0/y": [
 17,
+0,
 0
 ],
 "than_sat/Nguyệt Đức/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Nguyệt Đức/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Quả Tú/0/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Quả Tú/0/khi": [
 0,
+0,
 0
 ],
 "than_sat/Quả Tú/0/viec": [
+0,
 0,
 0
 ],
 "than_sat/Quả Tú/0/y": [
 0,
+0,
 0
 ],
 "than_sat/Quả Tú/1/ham_y": [
 1,
+0,
 0
 ],
 "than_sat/Quả Tú/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Quả Tú/1/viec": [
 1,
+0,
 0
 ],
 "than_sat/Quả Tú/1/y": [
 1,
+0,
 0
 ],
 "than_sat/Quả Tú/2/ham_y": [
 5,
+0,
 0
 ],
 "than_sat/Quả Tú/2/viec": [
 5,
+0,
 0
 ],
 "than_sat/Quả Tú/2/y": [
 5,
+0,
 0
 ],
 "than_sat/Thiên La/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Thiên La/0/y": [
 0,
+0,
 0
 ],
 "than_sat/Thiên La/1/y": [
+0,
 0,
 0
 ],
 "than_sat/Thiên La/2/ham_y": [
 0,
+0,
 0
 ],
 "than_sat/Thiên La/2/khi": [
+0,
 0,
 0
 ],
 "than_sat/Thiên La/2/viec": [
 0,
+0,
 0
 ],
 "than_sat/Thiên La/2/y": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Đức/0/khi": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Đức/0/y": [
 23,
+0,
 0
 ],
 "than_sat/Thiên Đức/1/y": [
 14,
+0,
 0
 ],
 "than_sat/Thiên Đức/2/khi": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Đức/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/0/y": [
 131,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/2/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/2/khi": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/2/viec": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/2/y": [
 0,
+0,
 0
 ],
 "than_sat/Thái Cực Quý Nhân/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Thái Cực Quý Nhân/0/y": [
 108,
+0,
 0
 ],
 "than_sat/Tướng Tinh/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Tướng Tinh/0/y": [
 38,
+0,
 0
 ],
 "than_sat/Tướng Tinh/1/y": [
 12,
+0,
 0
 ],
 "than_sat/Vong Thần/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Vong Thần/0/y": [
 0,
+0,
 0
 ],
 "than_sat/Vong Thần/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Vong Thần/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Vong Thần/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Vong Thần/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Vong Thần/2/ham_y": [
 2,
+0,
 0
 ],
 "than_sat/Vong Thần/2/viec": [
 2,
+0,
 0
 ],
 "than_sat/Vong Thần/2/y": [
 2,
+0,
 0
 ],
 "than_sat/Đào Hoa/0/y": [
 26,
+0,
 0
 ],
 "than_sat/Đào Hoa/1/khi": [
+0,
 0,
 0
 ],
 "than_sat/Đào Hoa/1/y": [
 0,
+0,
 0
 ],
 "than_sat/Đào Hoa/2/ham_y": [
 12,
+0,
 0
 ],
 "than_sat/Đào Hoa/2/viec": [
 12,
+0,
 0
 ],
 "than_sat/Đào Hoa/2/y": [
 12,
+0,
 0
 ],
 "than_sat/Địa Võng/0/ham_y": [
 3,
+0,
 0
 ],
 "than_sat/Địa Võng/0/khi": [
+0,
 0,
 0
 ],
 "than_sat/Địa Võng/0/viec": [
 3,
+0,
 0
 ],
 "than_sat/Địa Võng/0/y": [
 3,
+0,
 0
 ],
 "than_sat/Địa Võng/1/ham_y": [
+0,
 0,
 0
 ],
 "than_sat/Địa Võng/1/khi": [
 0,
+0,
 0
 ],
 "than_sat/Địa Võng/1/viec": [
+0,
 0,
 0
 ],
 "than_sat/Địa Võng/1/y": [
 0,
+0,
 0
 ],
 "than_the/Hỏa/0/khi": [
+0,
 0,
 0
 ],
 "than_the/Hỏa/0/y": [
 3,
+0,
 0
 ],
 "than_the/Hỏa/1/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Hỏa/1/khi": [
 0,
+0,
 0
 ],
 "than_the/Hỏa/1/viec": [
+0,
 0,
 0
 ],
 "than_the/Hỏa/1/y": [
 0,
+0,
 0
 ],
 "than_the/Hỏa/2/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Hỏa/2/viec": [
 0,
+0,
 0
 ],
 "than_the/Hỏa/2/y": [
+0,
 0,
 0
 ],
 "than_the/Kim/0/khi": [
 0,
+0,
 0
 ],
 "than_the/Kim/0/y": [
 3,
+0,
 0
 ],
 "than_the/Kim/1/ham_y": [
 1,
+0,
 0
 ],
 "than_the/Kim/1/khi": [
 1,
+0,
 0
 ],
 "than_the/Kim/1/viec": [
 1,
+0,
 0
 ],
 "than_the/Kim/1/y": [
 1,
+0,
 0
 ],
 "than_the/Kim/2/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Kim/2/khi": [
 0,
+0,
 0
 ],
 "than_the/Kim/2/viec": [
+0,
 0,
 0
 ],
 "than_the/Kim/2/y": [
 0,
+0,
 0
 ],
 "than_the/Mộc/0/khi": [
+0,
 0,
 0
 ],
 "than_the/Mộc/0/y": [
 3,
+0,
 0
 ],
 "than_the/Mộc/1/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Mộc/1/khi": [
 0,
+0,
 0
 ],
 "than_the/Mộc/1/viec": [
+0,
 0,
 0
 ],
 "than_the/Mộc/1/y": [
 0,
+0,
 0
 ],
 "than_the/Mộc/2/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Mộc/2/viec": [
 0,
+0,
 0
 ],
 "than_the/Mộc/2/y": [
+0,
 0,
 0
 ],
 "than_the/Thổ/0/khi": [
 0,
+0,
 0
 ],
 "than_the/Thổ/0/y": [
 1,
+0,
 0
 ],
 "than_the/Thổ/1/ham_y": [
 1,
+0,
 0
 ],
 "than_the/Thổ/1/khi": [
 1,
+0,
 0
 ],
 "than_the/Thổ/1/viec": [
 1,
+0,
 0
 ],
 "than_the/Thổ/1/y": [
 1,
+0,
 0
 ],
 "than_the/Thổ/2/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Thổ/2/khi": [
 0,
+0,
 0
 ],
 "than_the/Thổ/2/viec": [
+0,
 0,
 0
 ],
 "than_the/Thổ/2/y": [
 0,
+0,
 0
 ],
 "than_the/Thủy/0/khi": [
+0,
 0,
 0
 ],
 "than_the/Thủy/0/y": [
 3,
+0,
 0
 ],
 "than_the/Thủy/1/ham_y": [
 1,
+0,
 0
 ],
 "than_the/Thủy/1/khi": [
 1,
+0,
 0
 ],
 "than_the/Thủy/1/viec": [
 1,
+0,
 0
 ],
 "than_the/Thủy/1/y": [
 1,
+0,
 0
 ],
 "than_the/Thủy/2/ham_y": [
+0,
 0,
 0
 ],
 "than_the/Thủy/2/viec": [
 0,
+0,
 0
 ],
 "than_the/Thủy/2/y": [
+0,
 0,
 0
 ],
 "thap_than/Kiếp Tài/0/ham_y": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/0/khi": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/0/viec": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/0/y": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/1/ham_y": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/1/viec": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/1/y": [
 8,
+0,
 0
 ],
 "thap_than/Kiếp Tài/2/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Kiếp Tài/2/khi": [
 0,
+0,
 0
 ],
 "thap_than/Kiếp Tài/2/viec": [
+0,
 0,
 0
 ],
 "thap_than/Kiếp Tài/2/y": [
 0,
+0,
 0
 ],
 "thap_than/Thiên Ấn/0/ham_y": [
 2,
+0,
 0
 ],
 "thap_than/Thiên Ấn/0/viec": [
 2,
+0,
 0
 ],
 "thap_than/Thiên Ấn/0/y": [
 2,
+0,
 0
 ],
 "thap_than/Thiên Ấn/1/ham_y": [
 1,
+0,
 0
 ],
 "thap_than/Thiên Ấn/1/viec": [
 1,
+0,
 0
 ],
 "thap_than/Thiên Ấn/1/y": [
 1,
+0,
 0
 ],
 "thap_than/Thiên Ấn/2/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Thiên Ấn/2/khi": [
 0,
+0,
 0
 ],
 "thap_than/Thiên Ấn/2/viec": [
+0,
 0,
 0
 ],
 "thap_than/Thiên Ấn/2/y": [
 0,
+0,
 0
 ],
 "thap_than/Thiên Ấn/3/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Thiên Ấn/3/khi": [
 0,
+0,
 0
 ],
 "thap_than/Thiên Ấn/3/viec": [
+0,
 0,
 0
 ],
 "thap_than/Thiên Ấn/3/y": [
 0,
+0,
 0
 ],
 "thap_than/Thương Quan/0/y": [
+0,
 0,
 0
 ],
 "thap_than/Thương Quan/1/ham_y": [
 9,
+0,
 0
 ],
 "thap_than/Thương Quan/1/viec": [
 9,
+0,
 0
 ],
 "thap_than/Thương Quan/1/y": [
 9,
+0,
 0
 ],
 "thap_than/Thương Quan/2/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Thương Quan/2/khi": [
 0,
+0,
 0
 ],
 "thap_than/Thương Quan/2/viec": [
+0,
 0,
 0
 ],
 "thap_than/Thương Quan/2/y": [
 0,
+0,
 0
 ],
 "thap_than/Thương Quan/3/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Thương Quan/3/viec": [
 0,
+0,
 0
 ],
 "thap_than/Thương Quan/3/y": [
+0,
 0,
 0
 ],
 "thap_than/Thất Sát/0/y": [
 0,
+0,
 0
 ],
 "thap_than/Thất Sát/1/ham_y": [
+0,
 0,
 0
 ],
 "thap_than/Thất Sát/1/viec": [
 0,
+0,
 0
 ],
 "thap_than/Thất Sát/1/y": [
+0,
 0,
 0
 ],
 "thap_than/Thất Sát/2/ham_y": [
 0,
+0,
 0
 ],
 "thap_than/Thất Sát/2/viec": [
+0,
 0,
 0
 ],
 "thap_than/Thất Sát/2/y": [
 0,
+0,
 0
 ],
 "tinh_net/Hỏa/0/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Hỏa/0/y": [
 3,
+0,
 0
 ],
 "tinh_net/Hỏa/1/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Hỏa/1/y": [
 0,
+0,
 0
 ],
 "tinh_net/Hỏa/2/ham_y": [
+0,
 0,
 0
 ],
 "tinh_net/Hỏa/2/khi": [
 0,
+0,
 0
 ],
 "tinh_net/Hỏa/2/viec": [
+0,
 0,
 0
 ],
 "tinh_net/Hỏa/2/y": [
 0,
+0,
 0
 ],
 "tinh_net/Kim/0/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Kim/0/y": [
 2,
+0,
 0
 ],
 "tinh_net/Kim/1/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Kim/1/y": [
 0,
+0,
 0
 ],
 "tinh_net/Kim/2/ham_y": [
+0,
 0,
 0
 ],
 "tinh_net/Kim/2/khi": [
 0,
+0,
 0
 ],
 "tinh_net/Kim/2/viec": [
+0,
 0,
 0
 ],
 "tinh_net/Kim/2/y": [
 0,
+0,
 0
 ],
 "tinh_net/Mộc/0/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Mộc/0/y": [
 10,
+0,
 0
 ],
 "tinh_net/Mộc/1/ham_y": [
+0,
 0,
 0
 ],
 "tinh_net/Mộc/1/khi": [
 0,
+0,
 0
 ],
 "tinh_net/Mộc/1/viec": [
+0,
 0,
 0
 ],
 "tinh_net/Mộc/1/y": [
 0,
+0,
 0
 ],
 "tinh_net/Thổ/0/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Thổ/0/y": [
 0,
+0,
 0
 ],
 "tinh_net/Thổ/1/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Thổ/1/y": [
 0,
+0,
 0
 ],
 "tinh_net/Thổ/2/ham_y": [
+0,
 0,
 0
 ],
 "tinh_net/Thổ/2/khi": [
 0,
+0,
 0
 ],
 "tinh_net/Thổ/2/viec": [
+0,
 0,
 0
 ],
 "tinh_net/Thổ/2/y": [
 0,
+0,
 0
 ],
 "tinh_net/Thủy/0/khi": [
+0,
 0,
 0
 ],
 "tinh_net/Thủy/0/y": [
 8,
+0,
 0
 ],
 "tinh_net/Thủy/1/ham_y": [
+0,
 0,
 0
 ],
 "tinh_net/Thủy/1/khi": [
 0,
+0,
 0
 ],
 "tinh_net/Thủy/1/viec": [
 0,
+0,
 0
 ],
 "tinh_net/Thủy/1/y": [
+0,
 0,
 0
 ]

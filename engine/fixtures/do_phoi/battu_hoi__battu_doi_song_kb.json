@@ -1,3477 +1,4345 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "battu_hoi",
 "cau": {
 "cach/chinh_an/de_vap": [
+0,
 0,
 0
 ],
 "cach/chinh_an/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/chinh_an/nghe": [
 2,
+0,
 0
 ],
 "cach/chinh_an/ten": [
 5,
+0,
 0
 ],
 "cach/chinh_an/y": [
 5,
+0,
 0
 ],
 "cach/chinh_quan/de_vap": [
+0,
 0,
 0
 ],
 "cach/chinh_quan/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/chinh_quan/nghe": [
+0,
 0,
 0
 ],
 "cach/chinh_quan/y": [
 1,
+0,
 0
 ],
 "cach/chinh_tai/de_vap": [
+0,
 0,
 0
 ],
 "cach/chinh_tai/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/chinh_tai/nghe": [
+0,
 0,
 0
 ],
 "cach/chinh_tai/y": [
 9,
+0,
 0
 ],
 "cach/duong_nhan/de_vap": [
+0,
 0,
 0
 ],
 "cach/duong_nhan/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/duong_nhan/nghe": [
 2,
+0,
 0
 ],
 "cach/duong_nhan/y": [
 7,
+0,
 0
 ],
 "cach/kien_loc/de_vap": [
+0,
 0,
 0
 ],
 "cach/kien_loc/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/kien_loc/nghe": [
+0,
 0,
 0
 ],
 "cach/kien_loc/y": [
 3,
+0,
 0
 ],
 "cach/nguyet_kiep/de_vap": [
+0,
 0,
 0
 ],
 "cach/nguyet_kiep/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/nguyet_kiep/nghe": [
 2,
+0,
 0
 ],
 "cach/nguyet_kiep/ten": [
 4,
+0,
 0
 ],
 "cach/nguyet_kiep/y": [
 4,
+0,
 0
 ],
 "cach/that_sat/de_vap": [
+0,
 0,
 0
 ],
 "cach/that_sat/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/that_sat/nghe": [
+0,
 0,
 0
 ],
 "cach/that_sat/y": [
 6,
+0,
 0
 ],
 "cach/thien_an/de_vap": [
+0,
 0,
 0
 ],
 "cach/thien_an/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/thien_an/nghe": [
 2,
+0,
 0
 ],
 "cach/thien_an/y": [
+0,
 0,
 0
 ],
 "cach/thien_tai/de_vap": [
 0,
+0,
 0
 ],
 "cach/thien_tai/loi_khuyen": [
+0,
 0,
 0
 ],
 "cach/thien_tai/nghe": [
 0,
+0,
 0
 ],
 "cach/thien_tai/y": [
 8,
+0,
 0
 ],
 "cach/thuc_than/de_vap": [
+0,
 0,
 0
 ],
 "cach/thuc_than/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/thuc_than/nghe": [
+0,
 0,
 0
 ],
 "cach/thuc_than/ten": [
 5,
+0,
 0
 ],
 "cach/thuc_than/y": [
 5,
+0,
 0
 ],
 "cach/thuong_quan/de_vap": [
+0,
 0,
 0
 ],
 "cach/thuong_quan/loi_khuyen": [
 0,
+0,
 0
 ],
 "cach/thuong_quan/nghe": [
+0,
 0,
 0
 ],
 "cach/thuong_quan/ten": [
 2,
+0,
 0
 ],
 "cach/thuong_quan/y": [
 2,
+0,
 0
 ],
 "cau_tu_soi/cuoc_doi": [
+0,
 0,
 0
 ],
 "cau_tu_soi/gia_dinh": [
 0,
+0,
 0
 ],
 "cau_tu_soi/hoc_tap": [
+0,
 0,
 0
 ],
 "cau_tu_soi/loi_khuyen": [
 0,
+0,
 0
 ],
 "cau_tu_soi/nam_nay": [
+0,
 0,
 0
 ],
 "cau_tu_soi/ngu_hanh": [
 0,
+0,
 0
 ],
 "cau_tu_soi/quan_he": [
+0,
 0,
 0
 ],
 "cau_tu_soi/su_nghiep": [
 0,
+0,
 0
 ],
 "cau_tu_soi/suc_khoe": [
+0,
 0,
 0
 ],
 "cau_tu_soi/tien_bac": [
 0,
+0,
 0
 ],
 "cau_tu_soi/tinh_cam": [
+0,
 0,
 0
 ],
 "doi_chieu/cach_1/mo_ta": [
 0,
+0,
 0
 ],
 "doi_chieu/cach_2/mo_ta": [
+0,
 0,
 0
 ],
 "doi_chieu/hoi_nam": [
 0,
+0,
 0
 ],
 "doi_chieu/hoi_van": [
+0,
 0,
 0
 ],
 "doi_chieu/ket_luan/cach_1": [
 0,
+0,
 0
 ],
 "doi_chieu/ket_luan/cach_2": [
+0,
 0,
 0
 ],
 "doi_chieu/ket_luan/chua_ro": [
 0,
+0,
 0
 ],
 "doi_chieu/ket_luan/nghieng_1": [
+0,
 0,
 0
 ],
 "doi_chieu/ket_luan/nghieng_2": [
 0,
+0,
 0
 ],
 "doi_chieu/ly_do/hai_cach_trung": [
+0,
 0,
 0
 ],
 "doi_chieu/ly_do/it_nam_qua": [
 0,
+0,
 0
 ],
 "hanh/Hỏa/loi_khuyen_sk": [
 10,
+0,
 0
 ],
 "hanh/Hỏa/nghe": [
 9,
+0,
 0
 ],
 "hanh/Hỏa/nhip_thieu": [
 1,
+0,
 0
 ],
 "hanh/Hỏa/nhip_thua": [
 9,
+0,
 0
 ],
 "hanh/Hỏa/ten": [
+0,
 0,
 0
 ],
 "hanh/Hỏa/thieu": [
 1,
+0,
 0
 ],
 "hanh/Hỏa/thieu_loi_khuyen": [
 1,
+0,
 0
 ],
 "hanh/Hỏa/thoi_quen": [
 18,
+0,
 0
 ],
 "hanh/Hỏa/thua": [
 7,
+0,
 0
 ],
 "hanh/Hỏa/thua_loi_khuyen": [
 7,
+0,
 0
 ],
 "hanh/Kim/loi_khuyen_sk": [
 4,
+0,
 0
 ],
 "hanh/Kim/nghe": [
 6,
+0,
 0
 ],
 "hanh/Kim/nhip_thieu": [
 2,
+0,
 0
 ],
 "hanh/Kim/nhip_thua": [
 2,
+0,
 0
 ],
 "hanh/Kim/ten": [
 1,
+0,
 0
 ],
 "hanh/Kim/thieu": [
+0,
 0,
 0
 ],
 "hanh/Kim/thieu_loi_khuyen": [
 0,
+0,
 0
 ],
 "hanh/Kim/thoi_quen": [
 11,
+0,
 0
 ],
 "hanh/Kim/thua": [
 4,
+0,
 0
 ],
 "hanh/Kim/thua_loi_khuyen": [
 4,
+0,
 0
 ],
 "hanh/Mộc/loi_khuyen_sk": [
 5,
+0,
 0
 ],
 "hanh/Mộc/nghe": [
 9,
+0,
 0
 ],
 "hanh/Mộc/nhip_thieu": [
 2,
+0,
 0
 ],
 "hanh/Mộc/nhip_thua": [
 3,
+0,
 0
 ],
 "hanh/Mộc/ten": [
 1,
+0,
 0
 ],
 "hanh/Mộc/thieu": [
+0,
 0,
 0
 ],
 "hanh/Mộc/thieu_loi_khuyen": [
 0,
+0,
 0
 ],
 "hanh/Mộc/thoi_quen": [
 14,
+0,
 0
 ],
 "hanh/Mộc/thua": [
 7,
+0,
 0
 ],
 "hanh/Mộc/thua_loi_khuyen": [
 7,
+0,
 0
 ],
 "hanh/Thổ/loi_khuyen_sk": [
 5,
+0,
 0
 ],
 "hanh/Thổ/nghe": [
 5,
+0,
 0
 ],
 "hanh/Thổ/nhip_thieu": [
+0,
 0,
 0
 ],
 "hanh/Thổ/nhip_thua": [
 5,
+0,
 0
 ],
 "hanh/Thổ/ten": [
 7,
+0,
 0
 ],
 "hanh/Thổ/thieu": [
+0,
 0,
 0
 ],
 "hanh/Thổ/thieu_loi_khuyen": [
 0,
+0,
 0
 ],
 "hanh/Thổ/thoi_quen": [
 14,
+0,
 0
 ],
 "hanh/Thổ/thua": [
 8,
+0,
 0
 ],
 "hanh/Thổ/thua_loi_khuyen": [
 8,
+0,
 0
 ],
 "hanh/Thổ/tieu_de_thua": [
 8,
+0,
 0
 ],
 "hanh/Thủy/loi_khuyen_sk": [
 1,
+0,
 0
 ],
 "hanh/Thủy/nghe": [
 5,
+0,
 0
 ],
 "hanh/Thủy/nhip_thieu": [
+0,
 0,
 0
 ],
 "hanh/Thủy/nhip_thua": [
 1,
+0,
 0
 ],
 "hanh/Thủy/ten": [
+0,
 0,
 0
 ],
 "hanh/Thủy/thieu": [
 1,
+0,
 0
 ],
 "hanh/Thủy/thieu_loi_khuyen": [
 1,
+0,
 0
 ],
 "hanh/Thủy/thoi_quen": [
 11,
+0,
 0
 ],
 "hanh/Thủy/thua": [
 10,
+0,
 0
 ],
 "hanh/Thủy/thua_loi_khuyen": [
 10,
+0,
 0
 ],
 "luu_y_mang/con_cai/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/con_cai/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/con_cai/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/con_cai/can_chu_dong/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/con_cai/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/con_cai/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/cong_viec/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/cong_viec/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/cong_viec/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/cong_viec/can_chu_dong/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/cong_viec/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/cong_viec/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/di_lai/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/di_lai/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/di_lai/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/di_lai/can_chu_dong/viec": [
 3,
+0,
 0
 ],
 "luu_y_mang/di_lai/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/di_lai/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/giay_to/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/giay_to/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/giay_to/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/giay_to/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/suc_khoe/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/suc_khoe/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/suc_khoe/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/suc_khoe/can_chu_dong/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/suc_khoe/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/suc_khoe/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/tien_bac/can_bang/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/tien_bac/can_bang/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/tien_bac/can_chu_dong/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/tien_bac/can_chu_dong/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/tien_bac/thuan/luu_y": [
+0,
 0,
 0
 ],
 "luu_y_mang/tien_bac/thuan/viec": [
 0,
+0,
 0
 ],
 "luu_y_mang/tinh_cam/can_bang/luu_y": [
 13,
+0,
 0
 ],
 "luu_y_mang/tinh_cam/can_bang/viec": [
+0,
 0,
 0
 ],
 "luu_y_mang/tinh_cam/can_chu_dong/luu_y": [
 0,
+0,
 0
 ],
 "luu_y_mang/tinh_cam/can_chu_dong/viec": [
+0,
 0,
 0
 ],
 "luu_y_mang/tinh_cam/thuan/luu_y": [
 0,
+0,
 0
 ],
 "luu_y_mang/tinh_cam/thuan/viec": [
+0,
 0,
 0
 ],
 "nam_quan_he/hinh/loi_khuyen": [
 0,
+0,
 0
 ],
 "nam_quan_he/hinh/tieu_de": [
+0,
 0,
 0
 ],
 "nam_quan_he/hinh/y": [
 0,
+0,
 0
 ],
 "nam_quan_he/hop/loi_khuyen": [
 11,
+0,
 0
 ],
 "nam_quan_he/hop/tieu_de": [
 11,
+0,
 0
 ],
 "nam_quan_he/hop/y": [
 11,
+0,
 0
 ],
 "nam_quan_he/xung/loi_khuyen": [
+0,
 0,
 0
 ],
 "nam_quan_he/xung/tieu_de": [
 0,
+0,
 0
 ],
 "nam_quan_he/xung/y": [
+0,
 0,
 0
 ],
 "nam_quan_he_nho/xung/loi_khuyen": [
 0,
+0,
 0
 ],
 "nam_quan_he_nho/xung/tieu_de": [
+0,
 0,
 0
 ],
 "nam_quan_he_nho/xung/y": [
 0,
+0,
 0
 ],
 "ngoai_cach/chuyen_vuong/tieu_de": [
+0,
 0,
 0
 ],
 "ngoai_cach/chuyen_vuong/y": [
 0,
+0,
 0
 ],
 "ngoai_cach/duoi": [
+0,
 0,
 0
 ],
 "ngoai_cach/hoa_khi/tieu_de": [
 0,
+0,
 0
 ],
 "ngoai_cach/hoa_khi/y": [
+0,
 0,
 0
 ],
 "ngoai_cach/tong_sat/tieu_de": [
 0,
+0,
 0
 ],
 "ngoai_cach/tong_sat/y": [
+0,
 0,
 0
 ],
 "ngoai_cach/tong_tai/tieu_de": [
 0,
+0,
 0
 ],
 "ngoai_cach/tong_tai/y": [
+0,
 0,
 0
 ],
 "nhat_chu/Bính/can_bang/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Bính/can_bang/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Bính/can_bang/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Bính/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nhat_chu/Bính/chan_dung": [
 7,
+0,
 0
 ],
 "nhat_chu/Bính/manh/de_vap": [
 2,
+0,
 0
 ],
 "nhat_chu/Bính/manh/loi_khuyen": [
 2,
+0,
 0
 ],
 "nhat_chu/Bính/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Bính/yeu/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Bính/yeu/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Bính/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Canh/can_bang/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Canh/can_bang/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Canh/can_bang/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Canh/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nhat_chu/Canh/chan_dung": [
 6,
+0,
 0
 ],
 "nhat_chu/Canh/manh/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Canh/manh/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Canh/manh/manh": [
 1,
+0,
 0
 ],
 "nhat_chu/Canh/yeu/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Canh/yeu/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Canh/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Giáp/can_bang/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Giáp/can_bang/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Giáp/can_bang/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Giáp/cau_tu_soi": [
 0,
+0,
 0
 ],
 "nhat_chu/Giáp/chan_dung": [
 6,
+0,
 0
 ],
 "nhat_chu/Giáp/manh/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Giáp/manh/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Giáp/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Giáp/yeu/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Giáp/yeu/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Giáp/yeu/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/can_bang/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Kỷ/can_bang/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/can_bang/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Kỷ/cau_tu_soi": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/chan_dung": [
+0,
 0,
 0
 ],
 "nhat_chu/Kỷ/manh/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/manh/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Kỷ/manh/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/yeu/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Kỷ/yeu/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Kỷ/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Mậu/can_bang/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Mậu/can_bang/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Mậu/can_bang/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Mậu/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nhat_chu/Mậu/chan_dung": [
 5,
+0,
 0
 ],
 "nhat_chu/Mậu/manh/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Mậu/manh/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Mậu/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Mậu/yeu/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Mậu/yeu/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Mậu/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Nhâm/can_bang/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Nhâm/can_bang/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Nhâm/can_bang/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Nhâm/cau_tu_soi": [
 0,
+0,
 0
 ],
 "nhat_chu/Nhâm/chan_dung": [
 4,
+0,
 0
 ],
 "nhat_chu/Nhâm/manh/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Nhâm/manh/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Nhâm/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Nhâm/yeu/de_vap": [
 3,
+0,
 0
 ],
 "nhat_chu/Nhâm/yeu/loi_khuyen": [
 3,
+0,
 0
 ],
 "nhat_chu/Nhâm/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Quý/can_bang/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Quý/can_bang/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Quý/can_bang/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Quý/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nhat_chu/Quý/chan_dung": [
 5,
+0,
 0
 ],
 "nhat_chu/Quý/manh/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Quý/manh/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Quý/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Quý/yeu/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Quý/yeu/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Quý/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Tân/can_bang/de_vap": [
 3,
+0,
 0
 ],
 "nhat_chu/Tân/can_bang/loi_khuyen": [
 3,
+0,
 0
 ],
 "nhat_chu/Tân/can_bang/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Tân/cau_tu_soi": [
 0,
+0,
 0
 ],
 "nhat_chu/Tân/chan_dung": [
 8,
+0,
 0
 ],
 "nhat_chu/Tân/manh/de_vap": [
+0,
 0,
 0
 ],
 "nhat_chu/Tân/manh/loi_khuyen": [
 0,
+0,
 0
 ],
 "nhat_chu/Tân/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Tân/yeu/de_vap": [
 5,
+0,
 0
 ],
 "nhat_chu/Tân/yeu/loi_khuyen": [
 5,
+0,
 0
 ],
 "nhat_chu/Tân/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Đinh/can_bang/de_vap": [
 3,
+0,
 0
 ],
 "nhat_chu/Đinh/can_bang/loi_khuyen": [
 3,
+0,
 0
 ],
 "nhat_chu/Đinh/can_bang/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Đinh/cau_tu_soi": [
 0,
+0,
 0
 ],
 "nhat_chu/Đinh/chan_dung": [
 8,
+0,
 0
 ],
 "nhat_chu/Đinh/manh/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Đinh/manh/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Đinh/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Đinh/yeu/de_vap": [
 4,
+0,
 0
 ],
 "nhat_chu/Đinh/yeu/loi_khuyen": [
 4,
+0,
 0
 ],
 "nhat_chu/Đinh/yeu/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Ất/can_bang/de_vap": [
 0,
+0,
 0
 ],
 "nhat_chu/Ất/can_bang/loi_khuyen": [
+0,
 0,
 0
 ],
 "nhat_chu/Ất/can_bang/manh": [
 0,
+0,
 0
 ],
 "nhat_chu/Ất/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nhat_chu/Ất/chan_dung": [
 2,
+0,
 0
 ],
 "nhat_chu/Ất/manh/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Ất/manh/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Ất/manh/manh": [
+0,
 0,
 0
 ],
 "nhat_chu/Ất/yeu/de_vap": [
 1,
+0,
 0
 ],
 "nhat_chu/Ất/yeu/loi_khuyen": [
 1,
+0,
 0
 ],
 "nhat_chu/Ất/yeu/manh": [
+0,
 0,
 0
 ],
 "nhom/Quan Sát": [
 0,
+0,
 0
 ],
 "nhom/Tài": [
+0,
 0,
 0
 ],
 "nhom/Tỷ Kiếp": [
 0,
+0,
 0
 ],
 "noi_bat/Chính Quan/de_vap": [
+0,
 0,
 0
 ],
 "noi_bat/Chính Quan/loi_khuyen": [
 0,
+0,
 0
 ],
 "noi_bat/Chính Quan/y": [
+0,
 0,
 0
 ],
 "noi_bat/Chính Tài/de_vap": [
 0,
+0,
 0
 ],
 "noi_bat/Chính Tài/loi_khuyen": [
+0,
 0,
 0
 ],
 "noi_bat/Chính Tài/y": [
 0,
+0,
 0
 ],
 "noi_bat/Chính Ấn/de_vap": [
+0,
 0,
 0
 ],
 "noi_bat/Chính Ấn/loi_khuyen": [
 0,
+0,
 0
 ],
 "noi_bat/Chính Ấn/y": [
+0,
 0,
 0
 ],
 "noi_bat/Kiếp Tài/de_vap": [
 0,
+0,
 0
 ],
 "noi_bat/Kiếp Tài/loi_khuyen": [
+0,
 0,
 0
 ],
 "noi_bat/Kiếp Tài/y": [
 0,
+0,
 0
 ],
 "noi_bat/Thiên Tài/de_vap": [
+0,
 0,
 0
 ],
 "noi_bat/Thiên Tài/loi_khuyen": [
 0,
+0,
 0
 ],
 "noi_bat/Thiên Tài/y": [
+0,
 0,
 0
 ],
 "noi_bat/Thiên Ấn/de_vap": [
 0,
+0,
 0
 ],
 "noi_bat/Thiên Ấn/loi_khuyen": [
+0,
 0,
 0
 ],
 "noi_bat/Thiên Ấn/y": [
 0,
+0,
 0
 ],
 "noi_bat/Thương Quan/de_vap": [
+0,
 0,
 0
 ],
 "noi_bat/Thương Quan/loi_khuyen": [
 0,
+0,
 0
 ],
 "noi_bat/Thương Quan/y": [
+0,
 0,
 0
 ],
 "noi_bat/Thất Sát/de_vap": [
 0,
+0,
 0
 ],
 "noi_bat/Thất Sát/loi_khuyen": [
+0,
 0,
 0
 ],
 "noi_bat/Thất Sát/y": [
 0,
+0,
 0
 ],
 "noi_bat/Thực Thần/de_vap": [
+0,
 0,
 0
 ],
 "noi_bat/Thực Thần/loi_khuyen": [
 0,
+0,
 0
 ],
 "noi_bat/Thực Thần/y": [
+0,
 0,
 0
 ],
 "noi_bat/Tỷ Kiên/de_vap": [
 0,
+0,
 0
 ],
 "noi_bat/Tỷ Kiên/loi_khuyen": [
+0,
 0,
 0
 ],
 "noi_bat/Tỷ Kiên/y": [
 0,
+0,
 0
 ],
 "phoi_ngau/Chính Quan/loi_khuyen": [
+0,
 0,
 0
 ],
 "phoi_ngau/Chính Quan/tieu_de": [
 0,
+0,
 0
 ],
 "phoi_ngau/Chính Quan/y": [
+0,
 0,
 0
 ],
 "phoi_ngau/Chính Tài/loi_khuyen": [
 1,
+0,
 0
 ],
 "phoi_ngau/Chính Tài/tieu_de": [
 1,
+0,
 0
 ],
 "phoi_ngau/Chính Tài/y": [
 1,
+0,
 0
 ],
 "phoi_ngau/Chính Ấn/loi_khuyen": [
+0,
 0,
 0
 ],
 "phoi_ngau/Chính Ấn/tieu_de": [
 0,
+0,
 0
 ],
 "phoi_ngau/Chính Ấn/y": [
+0,
 0,
 0
 ],
 "phoi_ngau/Kiếp Tài/loi_khuyen": [
 0,
+0,
 0
 ],
 "phoi_ngau/Kiếp Tài/y": [
+0,
 0,
 0
 ],
 "phoi_ngau/Thiên Tài/loi_khuyen": [
 2,
+0,
 0
 ],
 "phoi_ngau/Thiên Tài/tieu_de": [
 2,
+0,
 0
 ],
 "phoi_ngau/Thiên Tài/y": [
 2,
+0,
 0
 ],
 "phoi_ngau/Thiên Ấn/loi_khuyen": [
+0,
 0,
 0
 ],
 "phoi_ngau/Thiên Ấn/y": [
 0,
+0,
 0
 ],
 "phoi_ngau/Thương Quan/loi_khuyen": [
+0,
 0,
 0
 ],
 "phoi_ngau/Thương Quan/tieu_de": [
 0,
+0,
 0
 ],
 "phoi_ngau/Thương Quan/y": [
+0,
 0,
 0
 ],
 "phoi_ngau/Thất Sát/loi_khuyen": [
 0,
+0,
 0
 ],
 "phoi_ngau/Thất Sát/tieu_de": [
+0,
 0,
 0
 ],
 "phoi_ngau/Thất Sát/y": [
 0,
+0,
 0
 ],
 "phoi_ngau/Thực Thần/loi_khuyen": [
 2,
+0,
 0
 ],
 "phoi_ngau/Thực Thần/tieu_de": [
 2,
+0,
 0
 ],
 "phoi_ngau/Thực Thần/y": [
 2,
+0,
 0
 ],
 "phoi_ngau/Tỷ Kiên/loi_khuyen": [
 3,
+0,
 0
 ],
 "phoi_ngau/Tỷ Kiên/tieu_de": [
 3,
+0,
 0
 ],
 "phoi_ngau/Tỷ Kiên/y": [
 3,
+0,
 0
 ],
 "suc_khoe/can_doi": [
+0,
 0,
 0
 ],
 "suc_khoe/chung": [
 24,
+0,
 0
 ],
 "suc_khoe/than/can_bang/loi_khuyen": [
 2,
+0,
 0
 ],
 "suc_khoe/than/can_bang/y": [
 2,
+0,
 0
 ],
 "suc_khoe/than/manh/loi_khuyen": [
 3,
+0,
 0
 ],
 "suc_khoe/than/manh/y": [
 3,
+0,
 0
 ],
 "suc_khoe/than/yeu/loi_khuyen": [
 14,
+0,
 0
 ],
 "suc_khoe/than/yeu/y": [
 14,
+0,
 0
 ],
 "than/manh": [
+0,
 0,
 0
 ],
 "than/yeu": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/loi_khuyen": [
+0,
 0,
 0
 ],
 "than_sat/Cô Thần/tieu_de": [
 0,
+0,
 0
 ],
 "than_sat/Cô Thần/y": [
+0,
 0,
 0
 ],
 "than_sat/Dương Nhận/loi_khuyen": [
 2,
+0,
 0
 ],
 "than_sat/Dương Nhận/tieu_de": [
 2,
+0,
 0
 ],
 "than_sat/Dương Nhận/y": [
 2,
+0,
 0
 ],
 "than_sat/Dịch Mã/loi_khuyen": [
 1,
+0,
 0
 ],
 "than_sat/Dịch Mã/y": [
 1,
+0,
 0
 ],
 "than_sat/Hoa Cái/loi_khuyen": [
+0,
 0,
 0
 ],
 "than_sat/Hoa Cái/tieu_de": [
 0,
+0,
 0
 ],
 "than_sat/Hoa Cái/y": [
+0,
 0,
 0
 ],
 "than_sat/Hồng Diễm/loi_khuyen": [
 0,
+0,
 0
 ],
 "than_sat/Hồng Diễm/y": [
+0,
 0,
 0
 ],
 "than_sat/Khôi Cương/loi_khuyen": [
 1,
+0,
 0
 ],
 "than_sat/Khôi Cương/y": [
 1,
+0,
 0
 ],
 "than_sat/Kim Dư/loi_khuyen": [
 1,
+0,
 0
 ],
 "than_sat/Kim Dư/y": [
 1,
+0,
 0
 ],
 "than_sat/Kiếp Sát/loi_khuyen": [
 6,
+0,
 0
 ],
 "than_sat/Kiếp Sát/tieu_de": [
 6,
+0,
 0
 ],
 "than_sat/Kiếp Sát/y": [
 6,
+0,
 0
 ],
 "than_sat/Lộc Thần/loi_khuyen": [
 5,
+0,
 0
 ],
 "than_sat/Lộc Thần/y": [
 5,
+0,
 0
 ],
 "than_sat/Nguyệt Đức/loi_khuyen": [
+0,
 0,
 0
 ],
 "than_sat/Nguyệt Đức/tieu_de": [
 0,
+0,
 0
 ],
 "than_sat/Nguyệt Đức/y": [
+0,
 0,
 0
 ],
 "than_sat/Quả Tú/loi_khuyen": [
 0,
+0,
 0
 ],
 "than_sat/Quả Tú/y": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Đức/loi_khuyen": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Đức/tieu_de": [
+0,
 0,
 0
 ],
 "than_sat/Thiên Đức/y": [
 0,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/loi_khuyen": [
 5,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/tieu_de": [
 5,
+0,
 0
 ],
 "than_sat/Thiên Ất Quý Nhân/y": [
 5,
+0,
 0
 ],
 "than_sat/Thái Cực Quý Nhân/loi_khuyen": [
 1,
+0,
 0
 ],
 "than_sat/Thái Cực Quý Nhân/y": [
 1,
+0,
 0
 ],
 "than_sat/Tướng Tinh/loi_khuyen": [
 2,
+0,
 0
 ],
 "than_sat/Tướng Tinh/y": [
 2,
+0,
 0
 ],
 "than_sat/Vong Thần/loi_khuyen": [
 21,
+0,
 0
 ],
 "than_sat/Vong Thần/y": [
 21,
+0,
 0
 ],
 "than_sat/Văn Xương/loi_khuyen": [
+0,
 0,
 0
 ],
 "than_sat/Văn Xương/y": [
 0,
+0,
 0
 ],
 "than_sat/Đào Hoa/loi_khuyen": [
 3,
+0,
 0
 ],
 "than_sat/Đào Hoa/y": [
 3,
+0,
 0
 ],
 "thang/Chính Quan": [
+0,
 0,
 0
 ],
 "thang/Chính Tài": [
 0,
+0,
 0
 ],
 "thang/Chính Ấn": [
+0,
 0,
 0
 ],
 "thang/Kiếp Tài": [
 0,
+0,
 0
 ],
 "thang/Thiên Tài": [
+0,
 0,
 0
 ],
 "thang/Thiên Ấn": [
 0,
+0,
 0
 ],
 "thang/Thương Quan": [
+0,
 0,
 0
 ],
 "thang/Thất Sát": [
 0,
+0,
 0
 ],
 "thang/Thực Thần": [
+0,
 0,
 0
 ],
 "thang/Tỷ Kiên": [
 0,
+0,
 0
 ],
 "thang_nho/Chính Quan": [
+0,
 0,
 0
 ],
 "thang_nho/Chính Tài": [
 0,
+0,
 0
 ],
 "thang_nho/Chính Ấn": [
+0,
 0,
 0
 ],
 "thang_nho/Kiếp Tài": [
 0,
+0,
 0
 ],
 "thang_nho/Thiên Tài": [
+0,
 0,
 0
 ],
 "thang_nho/Thiên Ấn": [
 0,
+0,
 0
 ],
 "thang_nho/Thương Quan": [
+0,
 0,
 0
 ],
 "thang_nho/Thất Sát": [
 0,
+0,
 0
 ],
 "thang_nho/Thực Thần": [
+0,
 0,
 0
 ],
 "thang_nho/Tỷ Kiên": [
 0,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_nang/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_nang/tieu_de": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_nang/y": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_ro/loi_khuyen": [
 20,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_ro/tieu_de": [
 20,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_ro/y": [
 20,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_vang/loi_khuyen": [
 19,
+0,
 0
 ],
 "tinh_huong/gia_dinh/an_vang/y": [
 19,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_do/loi_khuyen": [
 12,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_do/tieu_de": [
 12,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_do/y": [
 12,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_it/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_it/tieu_de": [
 0,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_it/y": [
+0,
 0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_tranh/loi_khuyen": [
 4,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_tranh/tieu_de": [
 4,
+0,
 0
 ],
 "tinh_huong/gia_dinh/anh_em_tranh/y": [
 4,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_ro/loi_khuyen": [
 5,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_ro/tieu_de": [
 5,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_ro/y": [
 5,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang/tieu_de": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang/y": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang_lon/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang_lon/tieu_de": [
 0,
+0,
 0
 ],
 "tinh_huong/gia_dinh/con_vang_lon/y": [
+0,
 0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_hop/loi_khuyen": [
 0,
+0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_hop/tieu_de": [
+0,
 0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_hop/y": [
 0,
+0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_xung/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_xung/tieu_de": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/gio_ngay_xung/y": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/nam_thang_hop/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/nam_thang_hop/tieu_de": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/nam_thang_hop/y": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/nam_thang_xung/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/nam_thang_xung/y": [
 2,
+0,
 0
 ],
 "tinh_huong/gia_dinh/tai_pha_an/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/tai_pha_an/tieu_de": [
 1,
+0,
 0
 ],
 "tinh_huong/gia_dinh/tai_pha_an/y": [
 1,
+0,
 0
 ],
 "tinh_huong/hoc_tap/an_hoc/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/an_hoc/y": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/hoc_mong/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/hoc_mong/tieu_de": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/hoc_mong/y": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/kieu_doat_thuc/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/hoc_tap/kieu_doat_thuc/tieu_de": [
 0,
+0,
 0
 ],
 "tinh_huong/hoc_tap/kieu_doat_thuc/y": [
+0,
 0,
 0
 ],
 "tinh_huong/hoc_tap/nen_mong/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/hoc_tap/nen_mong/y": [
 1,
+0,
 0
 ],
 "tinh_huong/hoc_tap/thien_an_hoc/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/hoc_tap/thien_an_hoc/y": [
 0,
+0,
 0
 ],
 "tinh_huong/hoc_tap/thuc_than_hoc/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/thuc_than_hoc/y": [
 3,
+0,
 0
 ],
 "tinh_huong/hoc_tap/thuong_quan_hoc/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/hoc_tap/thuong_quan_hoc/y": [
 1,
+0,
 0
 ],
 "tinh_huong/quan_he/ap_luc_ngoai/loi_khuyen": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ap_luc_ngoai/tieu_de": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ap_luc_ngoai/y": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_do/loi_khuyen": [
 27,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_do/tieu_de": [
 27,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_do/y": [
 27,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_it/loi_khuyen": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_it/tieu_de": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_it/y": [
 4,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_tranh/loi_khuyen": [
 8,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_tranh/tieu_de": [
 8,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_tranh/y": [
 8,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_vua/loi_khuyen": [
 9,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_vua/tieu_de": [
 9,
+0,
 0
 ],
 "tinh_huong/quan_he/ban_vua/y": [
 9,
+0,
 0
 ],
 "tinh_huong/su_nghiep/chinh_quan_lo/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/chinh_quan_lo/y": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_an/loi_khuyen": [
 19,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_an/tieu_de": [
 19,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_an/y": [
 19,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_nang/loi_khuyen": [
 7,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_nang/tieu_de": [
 7,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_nang/y": [
 7,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_ro/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_ro/tieu_de": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/quan_ro/y": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/sat_lo/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/sat_lo/tieu_de": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/sat_lo/y": [
 3,
+0,
 0
 ],
 "tinh_huong/su_nghiep/tai_sinh_quan/loi_khuyen": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/tai_sinh_quan/tieu_de": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/tai_sinh_quan/y": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/thieu_khung/loi_khuyen": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/thieu_khung/tieu_de": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/thieu_khung/y": [
 10,
+0,
 0
 ],
 "tinh_huong/su_nghiep/thuong_kien_quan/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/su_nghiep/thuong_kien_quan/tieu_de": [
 1,
+0,
 0
 ],
 "tinh_huong/su_nghiep/thuong_kien_quan/y": [
+0,
 0,
 0
 ],
 "tinh_huong/su_nghiep/tu_lam/loi_khuyen": [
 29,
+0,
 0
 ],
 "tinh_huong/su_nghiep/tu_lam/tieu_de": [
 29,
+0,
 0
 ],
 "tinh_huong/su_nghiep/tu_lam/y": [
 29,
+0,
 0
 ],
 "tinh_huong/tien_bac/chinh_tai_lo/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/tien_bac/chinh_tai_lo/tieu_de": [
 0,
+0,
 0
 ],
 "tinh_huong/tien_bac/chinh_tai_lo/y": [
+0,
 0,
 0
 ],
 "tinh_huong/tien_bac/kiep_tai/loi_khuyen": [
 6,
+0,
 0
 ],
 "tinh_huong/tien_bac/kiep_tai/tieu_de": [
 6,
+0,
 0
 ],
 "tinh_huong/tien_bac/kiep_tai/y": [
 6,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_ganh_duoc/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_ganh_duoc/tieu_de": [
 2,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_ganh_duoc/y": [
 2,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_nang_than_yeu/loi_khuyen": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_nang_than_yeu/tieu_de": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_nang_than_yeu/y": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_vang/loi_khuyen": [
 16,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_vang/y": [
 16,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_vua/loi_khuyen": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/tai_vua/y": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/thien_tai_lo/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/tien_bac/thien_tai_lo/y": [
 0,
+0,
 0
 ],
 "tinh_huong/tien_bac/thuc_sinh_tai/loi_khuyen": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/thuc_sinh_tai/tieu_de": [
 7,
+0,
 0
 ],
 "tinh_huong/tien_bac/thuc_sinh_tai/y": [
 7,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_hinh/loi_khuyen": [
 3,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_hinh/tieu_de": [
 3,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_hinh/y": [
 3,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_hop/loi_khuyen": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_hop/y": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_xung/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_xung/tieu_de": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/chi_ngay_xung/y": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_nang/loi_khuyen": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_nang/tieu_de": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_nang/y": [
 2,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_ro/loi_khuyen": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_ro/tieu_de": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_ro/y": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_vang/loi_khuyen": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.sao_vang/y": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.tranh/loi_khuyen": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.tranh/tieu_de": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nam.tranh/y": [
 5,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.quan_sat_lan/loi_khuyen": [
 1,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.quan_sat_lan/tieu_de": [
 1,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.quan_sat_lan/y": [
 1,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_nang/loi_khuyen": [
+0,
 0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_nang/tieu_de": [
 0,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_nang/y": [
+0,
 0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_ro/loi_khuyen": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_ro/tieu_de": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_ro/y": [
 6,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_vang/loi_khuyen": [
 9,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_vang/tieu_de": [
 9,
+0,
 0
 ],
 "tinh_huong/tinh_cam/nu.sao_vang/y": [
 9,
+0,
 0
 ],
 "tom_tat/gia_dinh/can_bang": [
 11,
+0,
 0
 ],
 "tom_tat/gia_dinh/can_chu_dong": [
 20,
+0,
 0
 ],
 "tom_tat/gia_dinh/thuan": [
 9,
+0,
 0
 ],
 "tom_tat/hoc_tap/can_bang": [
 6,
+0,
 0
 ],
 "tom_tat/hoc_tap/can_chu_dong": [
 3,
+0,
 0
 ],
 "tom_tat/hoc_tap/thuan": [
 1,
+0,
 0
 ],
 "tom_tat/ngu_hanh/can_bang": [
 21,
+0,
 0
 ],
 "tom_tat/ngu_hanh/can_chu_dong": [
 16,
+0,
 0
 ],
 "tom_tat/ngu_hanh/thuan": [
 8,
+0,
 0
 ],
 "tom_tat/quan_he/can_bang": [
 22,
+0,
 0
 ],
 "tom_tat/quan_he/can_chu_dong": [
 9,
+0,
 0
 ],
 "tom_tat/quan_he/thuan": [
 17,
+0,
 0
 ],
 "tom_tat/su_nghiep/can_bang": [
 39,
+0,
 0
 ],
 "tom_tat/su_nghiep/can_chu_dong": [
 10,
+0,
 0
 ],
 "tom_tat/su_nghiep/thuan": [
 26,
+0,
 0
 ],
 "tom_tat/suc_khoe/can_bang": [
 8,
+0,
 0
 ],
 "tom_tat/suc_khoe/can_chu_dong": [
 5,
+0,
 0
 ],
 "tom_tat/suc_khoe/thuan": [
 11,
+0,
 0
 ],
 "tom_tat/tien_bac/can_bang": [
 16,
+0,
 0
 ],
 "tom_tat/tien_bac/can_chu_dong": [
 15,
+0,
 0
 ],
 "tom_tat/tien_bac/thuan": [
 1,
+0,
 0
 ],
 "tom_tat/tinh_cam/can_bang": [
 13,
+0,
 0
 ],
 "tom_tat/tinh_cam/can_chu_dong": [
 9,
+0,
 0
 ],
 "tom_tat/tinh_cam/thuan": [
 6,
+0,
 0
 ],
 "tom_tat/tong_quan/can_bang": [
+0,
 0,
 0
 ],
 "tom_tat/tong_quan/can_chu_dong": [
 0,
+0,
 0
 ],
 "tom_tat/tong_quan/thuan": [
+0,
 0,
 0
 ],
 "tom_tat_nho/gia_dinh/can_bang": [
 0,
+0,
 0
 ],
 "tom_tat_nho/gia_dinh/can_chu_dong": [
+0,
 0,
 0
 ],
 "tom_tat_nho/gia_dinh/thuan": [
 0,
+0,
 0
 ],
 "tom_tat_nho/hoc_tap/can_bang": [
+0,
 0,
 0
 ],
 "tom_tat_nho/hoc_tap/can_chu_dong": [
 0,
+0,
 0
 ],
 "tom_tat_nho/hoc_tap/thuan": [
+0,
 0,
 0
 ],
 "tom_tat_nho/ngu_hanh/can_bang": [
 0,
+0,
 0
 ],
 "tom_tat_nho/ngu_hanh/can_chu_dong": [
+0,
 0,
 0
 ],
 "tom_tat_nho/ngu_hanh/thuan": [
 0,
+0,
 0
 ],
 "tom_tat_nho/quan_he/can_bang": [
+0,
 0,
 0
 ],
 "tom_tat_nho/quan_he/can_chu_dong": [
 0,
+0,
 0
 ],
 "tom_tat_nho/quan_he/thuan": [
+0,
 0,
 0
 ],
 "tom_tat_nho/su_nghiep/can_bang": [
 0,
+0,
 0
 ],
 "tom_tat_nho/su_nghiep/can_chu_dong": [
+0,
 0,
 0
 ],
 "tom_tat_nho/su_nghiep/thuan": [
 0,
+0,
 0
 ],
 "tom_tat_nho/suc_khoe/can_bang": [
+0,
 0,
 0
 ],
 "tom_tat_nho/suc_khoe/can_chu_dong": [
 0,
+0,
 0
 ],
 "tom_tat_nho/suc_khoe/thuan": [
+0,
 0,
 0
 ],
 "tom_tat_nho/tien_bac/can_bang": [
 0,
+0,
 0
 ],
 "tom_tat_nho/tien_bac/can_chu_dong": [
+0,
 0,
 0
 ],
 "tom_tat_nho/tien_bac/thuan": [
 0,
+0,
 0
 ],
 "tom_tat_nho/tong_quan/can_bang": [
+0,
 0,
 0
 ],
 "tom_tat_nho/tong_quan/can_chu_dong": [
 0,
+0,
 0
 ],
 "tom_tat_nho/tong_quan/thuan": [
+0,
 0,
 0
 ],
 "van/Chính Quan/chu_de": [
 7,
+0,
 0
 ],
 "van/Chính Quan/de_vap": [
 1,
+0,
 0
 ],
 "van/Chính Quan/nen_chu_dong": [
 1,
+0,
 0
 ],
 "van/Chính Quan/nen_thuan": [
 1,
+0,
 0
 ],
 "van/Chính Tài/chu_de": [
 12,
+0,
 0
 ],
 "van/Chính Tài/de_vap": [
+0,
 0,
 0
 ],
 "van/Chính Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Chính Tài/nen_thuan": [
+0,
 0,
 0
 ],
 "van/Chính Ấn/chu_de": [
 11,
+0,
 0
 ],
 "van/Chính Ấn/de_vap": [
+0,
 0,
 0
 ],
 "van/Chính Ấn/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Chính Ấn/nen_thuan": [
 3,
+0,
 0
 ],
 "van/Kiếp Tài/chu_de": [
 15,
+0,
 0
 ],
 "van/Kiếp Tài/de_vap": [
+0,
 0,
 0
 ],
 "van/Kiếp Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Kiếp Tài/nen_thuan": [
 1,
+0,
 0
 ],
 "van/Thiên Tài/chu_de": [
 8,
+0,
 0
 ],
 "van/Thiên Tài/de_vap": [
+0,
 0,
 0
 ],
 "van/Thiên Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Thiên Tài/nen_thuan": [
 1,
+0,
 0
 ],
 "van/Thiên Ấn/chu_de": [
 13,
+0,
 0
 ],
 "van/Thiên Ấn/de_vap": [
 1,
+0,
 0
 ],
 "van/Thiên Ấn/nen_chu_dong": [
 1,
+0,
 0
 ],
 "van/Thiên Ấn/nen_thuan": [
 1,
+0,
 0
 ],
 "van/Thương Quan/chu_de": [
 9,
+0,
 0
 ],
 "van/Thương Quan/de_vap": [
+0,
 0,
 0
 ],
 "van/Thương Quan/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Thương Quan/nen_thuan": [
 1,
+0,
 0
 ],
 "van/Thất Sát/chu_de": [
 10,
+0,
 0
 ],
 "van/Thất Sát/de_vap": [
 1,
+0,
 0
 ],
 "van/Thất Sát/nen_chu_dong": [
 1,
+0,
 0
 ],
 "van/Thất Sát/nen_thuan": [
+0,
 0,
 0
 ],
 "van/Thực Thần/chu_de": [
 7,
+0,
 0
 ],
 "van/Thực Thần/de_vap": [
+0,
 0,
 0
 ],
 "van/Thực Thần/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Thực Thần/nen_thuan": [
+0,
 0,
 0
 ],
 "van/Tỷ Kiên/chu_de": [
 12,
+0,
 0
 ],
 "van/Tỷ Kiên/de_vap": [
+0,
 0,
 0
 ],
 "van/Tỷ Kiên/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van/Tỷ Kiên/nen_thuan": [
+0,
 0,
 0
 ],
 "van_han/co/hinh_ngay/nhan": [
 0,
+0,
 0
 ],
 "van_han/co/hinh_ngay/y": [
+0,
 0,
 0
 ],
 "van_han/co/nam_tuoi/lam": [
 0,
+0,
 0
 ],
 "van_han/co/nam_tuoi/tranh": [
+0,
 0,
 0
 ],
 "van_han/co/nam_tuoi/y": [
 0,
+0,
 0
 ],
 "van_han/co/tam_tai/lam": [
+0,
 0,
 0
 ],
 "van_han/co/tam_tai/tranh": [
 0,
+0,
 0
 ],
 "van_han/co/tam_tai/y": [
+0,
 0,
 0
 ],
 "van_han/co/va_tuoi/y": [
 0,
+0,
 0
 ],
 "van_han/co/xung_ngay/lam": [
+0,
 0,
 0
 ],
 "van_han/co/xung_ngay/nhan": [
 0,
+0,
 0
 ],
 "van_han/co/xung_ngay/tranh": [
+0,
 0,
 0
 ],
 "van_han/co/xung_ngay/y": [
 0,
+0,
 0
 ],
 "van_han/co/xung_tuoi/lam": [
+0,
 0,
 0
 ],
 "van_han/co/xung_tuoi/tranh": [
 0,
+0,
 0
 ],
 "van_han/co/xung_tuoi/y": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Quan Sát/lam": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Quan Sát/mang": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Quan Sát/nhan": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Quan Sát/tranh": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Quan Sát/y": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Thực Thương/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Thực Thương/mang": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Thực Thương/nhan": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Thực Thương/tranh": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Thực Thương/y": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Tài/lam": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Tài/mang": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Tài/nhan": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Tài/tranh": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Tài/y": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Tỷ Kiếp/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Tỷ Kiếp/nhan": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Tỷ Kiếp/tranh": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Tỷ Kiếp/y": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Ấn/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Ấn/mang": [
 0,
+0,
 0
 ],
 "van_han/nho/can/Ấn/tranh": [
+0,
 0,
 0
 ],
 "van_han/nho/can/Ấn/y": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Quan Sát/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Quan Sát/mang": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Quan Sát/y": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Thực Thương/lam": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Thực Thương/nhan": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Thực Thương/y": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Tài/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Tài/y": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Tỷ Kiếp/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Tỷ Kiếp/y": [
 0,
+0,
 0
 ],
 "van_han/nho/thuan/Ấn/lam": [
+0,
 0,
 0
 ],
 "van_han/nho/thuan/Ấn/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/lon/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/tre/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/tre/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Quan/can/tre/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Quan/mang": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Chính Quan/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Quan/thuan/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/lon/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/tre/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/tre/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Tài/can/tre/y": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Chính Tài/mang": [
 3,
+0,
 0
 ],
 "van_han/thap_than/Chính Tài/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Tài/thuan/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/lon/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/can/tre/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Ấn/mang": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Chính Ấn/thuan/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Chính Ấn/thuan/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/lon/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/lon/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/lon/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/can/tre/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/thuan/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Kiếp Tài/thuan/y": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/lon/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/can/tre/y": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/mang": [
 6,
+0,
 0
 ],
 "van_han/thap_than/Thiên Tài/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Tài/thuan/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/lon/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/can/tre/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/thuan/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thiên Ấn/thuan/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/lon/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/lon/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/lon/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thương Quan/can/tre/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thương Quan/mang": [
 3,
+0,
 0
 ],
 "van_han/thap_than/Thương Quan/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thương Quan/thuan/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thương Quan/thuan/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/lon/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/tre/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/tre/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thất Sát/can/tre/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thất Sát/mang": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thất Sát/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thất Sát/thuan/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/lon/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/nhan": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/tre/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/tre/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thực Thần/can/tre/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/mang": [
 2,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Thực Thần/thuan/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Thực Thần/thuan/y": [
 1,
+0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/lon/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/lon/tranh": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/lon/y": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/tre/lam": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/tre/tranh": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/can/tre/y": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/thuan/lam": [
+0,
 0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/thuan/nhan": [
 0,
+0,
 0
 ],
 "van_han/thap_than/Tỷ Kiên/thuan/y": [
+0,
 0,
 0
 ],
 "van_nho/Chính Quan/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Chính Quan/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Chính Quan/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Chính Quan/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Chính Tài/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Chính Tài/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Chính Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Chính Tài/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Chính Ấn/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Chính Ấn/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Chính Ấn/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Chính Ấn/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Kiếp Tài/chu_de": [
 2,
+0,
 0
 ],
 "van_nho/Kiếp Tài/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Kiếp Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Kiếp Tài/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Thiên Tài/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Thiên Tài/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Thiên Tài/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Thiên Tài/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Thiên Ấn/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Thiên Ấn/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Thiên Ấn/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Thiên Ấn/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Thương Quan/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Thương Quan/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Thương Quan/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Thương Quan/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Thất Sát/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Thất Sát/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Thất Sát/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Thất Sát/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Thực Thần/chu_de": [
 0,
+0,
 0
 ],
 "van_nho/Thực Thần/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Thực Thần/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Thực Thần/nen_thuan": [
+0,
 0,
 0
 ],
 "van_nho/Tỷ Kiên/chu_de": [
 12,
+0,
 0
 ],
 "van_nho/Tỷ Kiên/de_vap": [
+0,
 0,
 0
 ],
 "van_nho/Tỷ Kiên/nen_chu_dong": [
 0,
+0,
 0
 ],
 "van_nho/Tỷ Kiên/nen_thuan": [
+0,
 0,
 0
 ],
 "van_tham_chieu/chua_khoi/cuoc_doi_dau": [
 0,
+0,
 0
 ],
 "van_tham_chieu/chua_khoi/cuoc_doi_tom": [
+0,
 0,
 0
 ],
 "van_tham_chieu/chua_khoi/nam_nay_hop": [
 0,
+0,
 0
 ],
 "van_tham_chieu/chua_khoi/nam_nay_muc": [
+0,
 0,
 0
 ],
 "van_tham_chieu/chua_khoi/nam_nay_tieu_de": [
 0,
+0,
 0
 ],
 "van_tham_chieu/chua_khoi/nam_nay_tom": [
+0,
 0,
 0
 ],
 "van_tham_chieu/da_qua_van_cuoi/cuoc_doi_dau": [
 0,
+0,
 0
 ],
 "van_tham_chieu/da_qua_van_cuoi/cuoc_doi_tom": [
+0,
 0,
 0
 ],
 "van_tham_chieu/da_qua_van_cuoi/nam_nay_hop": [
 0,
+0,
 0
 ],
 "van_tham_chieu/da_qua_van_cuoi/nam_nay_tieu_de": [
 30,
+0,
 0
 ],
 "van_tham_chieu/da_qua_van_cuoi/nam_nay_tom": [
+0,
 0,
 0
 ],
 "van_tham_chieu/dang_di/cuoc_doi_tom": [
 10,
+0,
 0
 ],
 "van_tham_chieu/dang_di/nam_nay_hop": [
 47,
+0,
 0
 ],
 "van_tham_chieu/dang_di/nam_nay_muc": [
 47,
+0,
 0
 ],
 "van_tham_chieu/dang_di/nam_nay_tom": [
 47,
+0,
 0
 ]
 },

@@ -1,1593 +1,1990 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "battu_hoi",
 "cau": {
 "cach_cuc/Chính Quan cách": [
 11,
+0,
 0
 ],
 "cach_cuc/Chính Tài cách": [
 17,
+0,
 0
 ],
 "cach_cuc/Chính Ấn cách": [
 6,
+0,
 0
 ],
 "cach_cuc/Dương Nhận cách": [
 9,
+0,
 0
 ],
 "cach_cuc/Kiến Lộc cách": [
 4,
+0,
 0
 ],
 "cach_cuc/Nguyệt Kiếp cách": [
 15,
+0,
 0
 ],
 "cach_cuc/Thiên Tài cách": [
 17,
+0,
 0
 ],
 "cach_cuc/Thiên Ấn cách": [
 3,
+0,
 0
 ],
 "cach_cuc/Thương Quan cách": [
 11,
+0,
 0
 ],
 "cach_cuc/Thất Sát cách": [
 17,
+0,
 0
 ],
 "cach_cuc/Thực Thần cách": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_an/doi_thuong": [
 6,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_an/hy": [
 6,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_an/ky": [
 6,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_an/trich/0/y": [
 6,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_an/y": [
 6,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_quan/doi_thuong": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_quan/hy": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_quan/ky": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_quan/trich/0/y": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_quan/y": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_tai/doi_thuong": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_tai/hy": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_tai/ky": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_tai/trich/0/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/chinh_tai/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/duong_nhan/doi_thuong": [
 9,
+0,
 0
 ],
 "cach_cuc_tbct/cach/duong_nhan/hy": [
 9,
+0,
 0
 ],
 "cach_cuc_tbct/cach/duong_nhan/ky": [
 9,
+0,
 0
 ],
 "cach_cuc_tbct/cach/duong_nhan/trich/0/y": [
 9,
+0,
 0
 ],
 "cach_cuc_tbct/cach/duong_nhan/y": [
 9,
+0,
 0
 ],
 "cach_cuc_tbct/cach/kien_loc/doi_thuong": [
 4,
+0,
 0
 ],
 "cach_cuc_tbct/cach/kien_loc/hy": [
 4,
+0,
 0
 ],
 "cach_cuc_tbct/cach/kien_loc/ky": [
 4,
+0,
 0
 ],
 "cach_cuc_tbct/cach/kien_loc/trich/0/y": [
 4,
+0,
 0
 ],
 "cach_cuc_tbct/cach/kien_loc/y": [
 4,
+0,
 0
 ],
 "cach_cuc_tbct/cach/nguyet_kiep/doi_thuong": [
 15,
+0,
 0
 ],
 "cach_cuc_tbct/cach/nguyet_kiep/hy": [
 15,
+0,
 0
 ],
 "cach_cuc_tbct/cach/nguyet_kiep/ky": [
 15,
+0,
 0
 ],
 "cach_cuc_tbct/cach/nguyet_kiep/trich/0/y": [
 15,
+0,
 0
 ],
 "cach_cuc_tbct/cach/nguyet_kiep/y": [
 15,
+0,
 0
 ],
 "cach_cuc_tbct/cach/that_sat/doi_thuong": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/that_sat/hy": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/that_sat/ky": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/that_sat/trich/0/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/that_sat/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_an/doi_thuong": [
 3,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_an/hy": [
 3,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_an/ky": [
 3,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_an/trich/0/y": [
 3,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_an/y": [
 3,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_tai/doi_thuong": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_tai/hy": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_tai/ky": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_tai/trich/0/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thien_tai/y": [
 17,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuc_than/doi_thuong": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuc_than/hy": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuc_than/ky": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuc_than/trich/0/y": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuc_than/y": [
 8,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuong_quan/doi_thuong": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuong_quan/hy": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuong_quan/ky": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuong_quan/trich/0/y": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/cach/thuong_quan/y": [
 11,
+0,
 0
 ],
 "cach_cuc_tbct/nguyen_tac": [
 118,
+0,
 0
 ],
 "co_tho/Bính/y": [
+0,
 0,
 0
 ],
 "co_tho/Canh/y": [
 0,
+0,
 0
 ],
 "co_tho/Giáp/y": [
+0,
 0,
 0
 ],
 "co_tho/Kỷ/y": [
 0,
+0,
 0
 ],
 "co_tho/Mậu/y": [
+0,
 0,
 0
 ],
 "co_tho/Nhâm/y": [
 0,
+0,
 0
 ],
 "co_tho/Quý/y": [
+0,
 0,
 0
 ],
 "co_tho/Tân/y": [
 0,
+0,
 0
 ],
 "co_tho/Đinh/y": [
+0,
 0,
 0
 ],
 "co_tho/Ất/y": [
 0,
+0,
 0
 ],
 "co_tho_nguon": [
+0,
 0,
 0
 ],
 "co_van_phu_uc/can_bang/y": [
 0,
+0,
 0
 ],
 "co_van_phu_uc/manh/y": [
+0,
 0,
 0
 ],
 "co_van_phu_uc/yeu/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than/Chính Quan/y": [
+0,
 0,
 0
 ],
 "co_van_thap_than/Chính Tài/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than/Chính Ấn/y": [
+0,
 0,
 0
 ],
 "co_van_thap_than/Kiếp Tài/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than/Thiên Tài/y": [
+0,
 0,
 0
 ],
 "co_van_thap_than/Thiên Ấn/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than/Thương Quan/y": [
+0,
 0,
 0
 ],
 "co_van_thap_than/Thất Sát/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than/Thực Thần/y": [
+0,
 0,
 0
 ],
 "co_van_thap_than/Tỷ Kiên/y": [
 0,
+0,
 0
 ],
 "co_van_thap_than_nguon": [
+0,
 0,
 0
 ],
 "giai_thich/bat_tu_vs_tuvi/noi_dung": [
 5,
+0,
 0
 ],
 "giai_thich/bat_tu_vs_tuvi/tieu_de": [
 5,
+0,
 0
 ],
 "giai_thich/cach_cuc/noi_dung": [
 3,
+0,
 0
 ],
 "giai_thich/chinh_xac/noi_dung": [
 2,
+0,
 0
 ],
 "giai_thich/chinh_xac/tieu_de": [
 2,
+0,
 0
 ],
 "giai_thich/dai_van/noi_dung": [
 8,
+0,
 0
 ],
 "giai_thich/dung_than/noi_dung": [
 7,
+0,
 0
 ],
 "giai_thich/gio_ty/noi_dung": [
 6,
+0,
 0
 ],
 "giai_thich/tang_can/noi_dung": [
 5,
+0,
 0
 ],
 "giai_thich/than_vuong/noi_dung": [
 3,
+0,
 0
 ],
 "giai_thich/than_vuong/tieu_de": [
 3,
+0,
 0
 ],
 "giai_thich/thap_than/noi_dung": [
 3,
+0,
 0
 ],
 "giai_thich/tiet_khi/noi_dung": [
 8,
+0,
 0
 ],
 "giai_thich/tiet_khi/tieu_de": [
 8,
+0,
 0
 ],
 "giai_thich/xung_hop/noi_dung": [
 10,
+0,
 0
 ],
 "luu_y/an_toan": [
 3,
+0,
 0
 ],
 "luu_y/di_xa": [
 15,
+0,
 0
 ],
 "luu_y/dung_than": [
+0,
 0,
 0
 ],
 "luu_y/hau_van": [
 6,
+0,
 0
 ],
 "luu_y/hoc_hanh": [
 8,
+0,
 0
 ],
 "luu_y/hon_nhan": [
 2,
+0,
 0
 ],
 "luu_y/lo_so": [
 10,
+0,
 0
 ],
 "luu_y/phap_ly": [
 5,
+0,
 0
 ],
 "luu_y/quan_he": [
 14,
+0,
 0
 ],
 "luu_y/suc_khoe": [
 12,
+0,
 0
 ],
 "luu_y/thang_diem": [
 448,
+0,
 0
 ],
 "luu_y/tien_bac": [
 5,
+0,
 0
 ],
 "luu_y/ung_dung": [
 113,
+0,
 0
 ],
 "luu_y/van": [
 123,
+0,
 0
 ],
 "luu_y/xac_nhan": [
 7,
+0,
 0
 ],
 "mau/can_la_so": [
 67,
+0,
 0
 ],
 "mau/con": [
 12,
+0,
 0
 ],
 "mau/hop": [
 15,
+0,
 0
 ],
 "mau/nguoi_khac": [
 5,
+0,
 0
 ],
 "mau/sinh_con_tuoi": [
 2,
+0,
 0
 ],
 "nap_am/Bình Địa Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Bình Địa Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Bình Địa Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Bình Địa Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Bích Thượng Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Bích Thượng Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Bích Thượng Thổ/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Bích Thượng Thổ/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Bạch Lạp Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Bạch Lạp Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Bạch Lạp Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Bạch Lạp Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Dương Liễu Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Dương Liễu Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Dương Liễu Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Dương Liễu Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Giản Hạ Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Giản Hạ Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Giản Hạ Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Giản Hạ Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Hải Trung Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Hải Trung Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Hải Trung Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Hải Trung Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Kim Bạch Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Kim Bạch Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Kim Bạch Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Kim Bạch Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Kiếm Phong Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Kiếm Phong Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Kiếm Phong Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Kiếm Phong Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Lô Trung Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Lô Trung Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Lô Trung Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Lô Trung Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Lộ Bàng Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Lộ Bàng Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Lộ Bàng Thổ/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Lộ Bàng Thổ/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Phú Đăng Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Phú Đăng Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Phú Đăng Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Phú Đăng Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Sa Trung Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Sa Trung Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Sa Trung Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Sa Trung Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Sa Trung Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Sa Trung Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Sa Trung Thổ/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Sa Trung Thổ/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Sơn Hạ Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Sơn Hạ Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Sơn Hạ Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Sơn Hạ Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Sơn Đầu Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Sơn Đầu Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Sơn Đầu Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Sơn Đầu Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Tang Đố Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Tang Đố Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Tang Đố Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Tang Đố Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Thiên Hà Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Thiên Hà Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Thiên Hà Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Thiên Hà Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Thiên Thượng Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Thiên Thượng Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Thiên Thượng Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Thiên Thượng Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Thoa Xuyến Kim/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Thoa Xuyến Kim/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Thoa Xuyến Kim/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Thoa Xuyến Kim/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Thành Đầu Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Thành Đầu Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Thành Đầu Thổ/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Thành Đầu Thổ/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Thạch Lựu Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Thạch Lựu Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Thạch Lựu Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Thạch Lựu Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Trường Lưu Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Trường Lưu Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Trường Lưu Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Trường Lưu Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Tuyền Trung Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Tuyền Trung Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Tuyền Trung Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Tuyền Trung Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Tích Lịch Hỏa/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Tích Lịch Hỏa/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Tích Lịch Hỏa/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Tích Lịch Hỏa/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Tùng Bách Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Tùng Bách Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Tùng Bách Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Tùng Bách Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Đại Dịch Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Dịch Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Đại Dịch Thổ/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Dịch Thổ/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Đại Hải Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Hải Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Đại Hải Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Hải Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Đại Khê Thủy/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Khê Thủy/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Đại Khê Thủy/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Khê Thủy/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Đại Lâm Mộc/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Lâm Mộc/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Đại Lâm Mộc/mat_toi": [
+0,
 0,
 0
 ],
 "nap_am/Đại Lâm Mộc/tinh_chat": [
 0,
+0,
 0
 ],
 "nap_am/Ốc Thượng Thổ/cau_tu_soi": [
+0,
 0,
 0
 ],
 "nap_am/Ốc Thượng Thổ/hinh_tuong": [
 0,
+0,
 0
 ],
 "nap_am/Ốc Thượng Thổ/mat_toi": [
 1,
+0,
 0
 ],
 "nap_am/Ốc Thượng Thổ/tinh_chat": [
+0,
 0,
 0
 ],
 "nap_am_luu_y": [
 0,
+0,
 0
 ],
 "ngu_hanh/Hỏa/khi_thieu": [
 87,
+0,
 0
 ],
 "ngu_hanh/Hỏa/khi_thua": [
 95,
+0,
 0
 ],
 "ngu_hanh/Hỏa/nghe": [
 29,
+0,
 0
 ],
 "ngu_hanh/Hỏa/tinh_chat": [
 438,
+0,
 0
 ],
 "ngu_hanh/Hỏa/ung_dung": [
 29,
+0,
 0
 ],
 "ngu_hanh/Kim/khi_thieu": [
 67,
+0,
 0
 ],
 "ngu_hanh/Kim/khi_thua": [
 64,
+0,
 0
 ],
 "ngu_hanh/Kim/nghe": [
 24,
+0,
 0
 ],
 "ngu_hanh/Kim/tinh_chat": [
 438,
+0,
 0
 ],
 "ngu_hanh/Kim/ung_dung": [
 24,
+0,
 0
 ],
 "ngu_hanh/Mộc/khi_thieu": [
 103,
+0,
 0
 ],
 "ngu_hanh/Mộc/khi_thua": [
 86,
+0,
 0
 ],
 "ngu_hanh/Mộc/nghe": [
 39,
+0,
 0
 ],
 "ngu_hanh/Mộc/tinh_chat": [
 438,
+0,
 0
 ],
 "ngu_hanh/Mộc/ung_dung": [
 32,
+0,
 0
 ],
 "ngu_hanh/Thổ/khi_thieu": [
 35,
+0,
 0
 ],
 "ngu_hanh/Thổ/khi_thua": [
 126,
+0,
 0
 ],
 "ngu_hanh/Thổ/nghe": [
 40,
+0,
 0
 ],
 "ngu_hanh/Thổ/tinh_chat": [
 438,
+0,
 0
 ],
 "ngu_hanh/Thổ/ung_dung": [
 35,
+0,
 0
 ],
 "ngu_hanh/Thủy/khi_thieu": [
 80,
+0,
 0
 ],
 "ngu_hanh/Thủy/khi_thua": [
 97,
+0,
 0
 ],
 "ngu_hanh/Thủy/nghe": [
 31,
+0,
 0
 ],
 "ngu_hanh/Thủy/tinh_chat": [
 438,
+0,
 0
 ],
 "ngu_hanh/Thủy/ung_dung": [
 31,
+0,
 0
 ],
 "nhat_chu/Bính/cau_tu_soi": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/mat_toi": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/mua/dong": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/mua/ha": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/mua/thu": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/mua/xuan": [
 20,
+0,
 0
 ],
 "nhat_chu/Bính/tinh_chat": [
 20,
+0,
 0
 ],
 "nhat_chu/Canh/cau_tu_soi": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/diem_manh": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/mat_toi": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/mua/dong": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/mua/ha": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/mua/thu": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/mua/xuan": [
 17,
+0,
 0
 ],
 "nhat_chu/Canh/tinh_chat": [
 17,
+0,
 0
 ],
 "nhat_chu/Giáp/cau_tu_soi": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/diem_manh": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/mat_toi": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/mua/dong": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/mua/ha": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/mua/thu": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/mua/xuan": [
 19,
+0,
 0
 ],
 "nhat_chu/Giáp/tinh_chat": [
 19,
+0,
 0
 ],
 "nhat_chu/Kỷ/cau_tu_soi": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/diem_manh": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/mat_toi": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/mua/dong": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/mua/ha": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/mua/thu": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/mua/xuan": [
 9,
+0,
 0
 ],
 "nhat_chu/Kỷ/tinh_chat": [
 9,
+0,
 0
 ],
 "nhat_chu/Mậu/cau_tu_soi": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/diem_manh": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/mat_toi": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/mua/dong": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/mua/ha": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/mua/thu": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/mua/xuan": [
 18,
+0,
 0
 ],
 "nhat_chu/Mậu/tinh_chat": [
 18,
+0,
 0
 ],
 "nhat_chu/Nhâm/cau_tu_soi": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/diem_manh": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/mat_toi": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/mua/dong": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/mua/ha": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/mua/thu": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/mua/xuan": [
 19,
+0,
 0
 ],
 "nhat_chu/Nhâm/tinh_chat": [
 19,
+0,
 0
 ],
 "nhat_chu/Quý/cau_tu_soi": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/diem_manh": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/mat_toi": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/mua/dong": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/mua/ha": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/mua/thu": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/mua/xuan": [
 17,
+0,
 0
 ],
 "nhat_chu/Quý/tinh_chat": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/cau_tu_soi": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/diem_manh": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/mat_toi": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/mua/dong": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/mua/ha": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/mua/thu": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/mua/xuan": [
 17,
+0,
 0
 ],
 "nhat_chu/Tân/tinh_chat": [
 17,
+0,
 0
 ],
 "nhat_chu/Đinh/cau_tu_soi": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/diem_manh": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/mat_toi": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/mua/dong": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/mua/ha": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/mua/thu": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/mua/xuan": [
 24,
+0,
 0
 ],
 "nhat_chu/Đinh/tinh_chat": [
 24,
+0,
 0
 ],
 "nhat_chu/Ất/cau_tu_soi": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/diem_manh": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/mat_toi": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/mua/dong": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/mua/ha": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/mua/thu": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/mua/xuan": [
 17,
+0,
 0
 ],
 "nhat_chu/Ất/tinh_chat": [
 17,
+0,
 0
 ],
 "thap_than/Chính Quan/cau_tu_soi": [
 52,
+0,
 0
 ],
 "thap_than/Chính Quan/khi_nhieu": [
 52,
+0,
 0
 ],
 "thap_than/Chính Quan/tinh_cach": [
 52,
+0,
 0
 ],
 "thap_than/Chính Quan/y_nghia": [
 72,
+0,
 0
 ],
 "thap_than/Chính Tài/cau_tu_soi": [
 63,
+0,
 0
 ],
 "thap_than/Chính Tài/tinh_cach": [
 63,
+0,
 0
 ],
 "thap_than/Chính Tài/y_nghia": [
 94,
+0,
 0
 ],
 "thap_than/Chính Ấn/cau_tu_soi": [
 15,
+0,
 0
 ],
 "thap_than/Chính Ấn/khi_nhieu": [
 15,
+0,
 0
 ],
 "thap_than/Chính Ấn/tinh_cach": [
 15,
+0,
 0
 ],
 "thap_than/Chính Ấn/y_nghia": [
 39,
+0,
 0
 ],
 "thap_than/Kiếp Tài/cau_tu_soi": [
 25,
+0,
 0
 ],
 "thap_than/Kiếp Tài/khi_nhieu": [
 25,
+0,
 0
 ],
 "thap_than/Kiếp Tài/tinh_cach": [
 25,
+0,
 0
 ],
 "thap_than/Kiếp Tài/y_nghia": [
 54,
+0,
 0
 ],
 "thap_than/Thiên Tài/cau_tu_soi": [
 60,
+0,
 0
 ],
 "thap_than/Thiên Tài/khi_nhieu": [
 60,
+0,
 0
 ],
 "thap_than/Thiên Tài/tinh_cach": [
 60,
+0,
 0
 ],
 "thap_than/Thiên Tài/y_nghia": [
 78,
+0,
 0
 ],
 "thap_than/Thiên Ấn/cau_tu_soi": [
 9,
+0,
 0
 ],
 "thap_than/Thiên Ấn/khi_nhieu": [
 9,
+0,
 0
 ],
 "thap_than/Thiên Ấn/tinh_cach": [
 9,
+0,
 0
 ],
 "thap_than/Thiên Ấn/y_nghia": [
 41,
+0,
 0
 ],
 "thap_than/Thương Quan/cau_tu_soi": [
 47,
+0,
 0
 ],
 "thap_than/Thương Quan/khi_nhieu": [
 47,
+0,
 0
 ],
 "thap_than/Thương Quan/tinh_cach": [
 47,
+0,
 0
 ],
 "thap_than/Thương Quan/y_nghia": [
 65,
+0,
 0
 ],
 "thap_than/Thất Sát/cau_tu_soi": [
 42,
+0,
 0
 ],
 "thap_than/Thất Sát/khi_nhieu": [
 42,
+0,
 0
 ],
 "thap_than/Thất Sát/nam": [
 42,
+0,
 0
 ],
 "thap_than/Thất Sát/tinh_cach": [
 42,
+0,
 0
 ],
 "thap_than/Thất Sát/y_nghia": [
 64,
+0,
 0
 ],
 "thap_than/Thực Thần/cau_tu_soi": [
 50,
+0,
 0
 ],
 "thap_than/Thực Thần/khi_nhieu": [
 50,
+0,
 0
 ],
 "thap_than/Thực Thần/tinh_cach": [
 50,
+0,
 0
 ],
 "thap_than/Thực Thần/y_nghia": [
 66,
+0,
 0
 ],
 "thap_than/Tỷ Kiên/cau_tu_soi": [
 14,
+0,
 0
 ],
 "thap_than/Tỷ Kiên/khi_nhieu": [
 14,
+0,
 0
 ],
 "thap_than/Tỷ Kiên/khi_thieu": [
 14,
+0,
 0
 ],
 "thap_than/Tỷ Kiên/tinh_cach": [
 14,
+0,
 0
 ],
 "thap_than/Tỷ Kiên/y_nghia": [
 42,
+0,
 0
 ],
 "tru/giờ": [
 20,
+0,
 0
 ],
 "tru/ngày": [
 30,
+0,
 0
 ],
 "tru/năm": [
 9,
+0,
 0
 ],
 "tru/tháng": [
 12,
+0,
 0
 ]
 },

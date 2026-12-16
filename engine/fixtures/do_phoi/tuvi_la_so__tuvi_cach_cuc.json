@@ -1,1506 +1,1881 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi_la_so",
 "cau": {
 "cach/anh_tinh_nhap_mieu/co_ca": [
+0,
 0,
 0
 ],
 "cach/anh_tinh_nhap_mieu/dieu_kien": [
 43,
-6
+6,
+0
 ],
 "cach/anh_tinh_nhap_mieu/loi_khuyen": [
 11,
-2
+2,
+0
 ],
 "cach/anh_tinh_nhap_mieu/mat_toi": [
 11,
-2
+2,
+0
 ],
 "cach/anh_tinh_nhap_mieu/y": [
 11,
-2
+2,
+0
 ],
 "cach/co_luong_gia_hoi/co_ca": [
 88,
-11
+11,
+0
 ],
 "cach/co_luong_gia_hoi/dieu_kien": [
 88,
-11
+11,
+0
 ],
 "cach/co_luong_gia_hoi/loi_khuyen": [
 88,
-11
+11,
+0
 ],
 "cach/co_luong_gia_hoi/mat_toi": [
 88,
-11
+11,
+0
 ],
 "cach/co_luong_gia_hoi/y": [
 88,
-11
+11,
+0
 ],
 "cach/co_nguyet_dong_luong/co_ca": [
 120,
-16
+16,
+0
 ],
 "cach/co_nguyet_dong_luong/dieu_kien": [
 189,
-26
+26,
+0
 ],
 "cach/co_nguyet_dong_luong/loi_khuyen": [
 120,
-16
+16,
+0
 ],
 "cach/co_nguyet_dong_luong/mat_toi": [
 120,
-16
+16,
+0
 ],
 "cach/co_nguyet_dong_luong/y": [
 120,
-16
+16,
+0
 ],
 "cach/co_nguyet_dong_luong_ba/dieu_kien": [
 175,
-29
+29,
+0
 ],
 "cach/co_nguyet_dong_luong_ba/loi_khuyen": [
 175,
-29
+29,
+0
 ],
 "cach/co_nguyet_dong_luong_ba/mat_toi": [
 175,
-29
+29,
+0
 ],
 "cach/co_nguyet_dong_luong_ba/ten": [
 175,
-29
+29,
+0
 ],
 "cach/co_nguyet_dong_luong_ba/y": [
 175,
-29
+29,
+0
 ],
 "cach/cu_co_dong_lam/co_ca": [
 16,
-1
+1,
+0
 ],
 "cach/cu_co_dong_lam/dieu_kien": [
 16,
-1
+1,
+0
 ],
 "cach/cu_co_dong_lam/loi_khuyen": [
 16,
-1
+1,
+0
 ],
 "cach/cu_co_dong_lam/mat_toi": [
 16,
-1
+1,
+0
 ],
 "cach/cu_co_dong_lam/y": [
 16,
-1
+1,
+0
 ],
 "cach/cu_hoa_duong/co_ca": [
+0,
 0,
 0
 ],
 "cach/cu_hoa_duong/dieu_kien": [
 111,
-21
+21,
+0
 ],
 "cach/cu_hoa_duong/loi_khuyen": [
 36,
-5
+5,
+0
 ],
 "cach/cu_hoa_duong/mat_toi": [
 36,
-5
+5,
+0
 ],
 "cach/cu_hoa_duong/y": [
 36,
-5
+5,
+0
 ],
 "cach/cu_nhat_dong_cung/co_ca": [
 13,
-2
+2,
+0
 ],
 "cach/cu_nhat_dong_cung/dieu_kien": [
 13,
-2
+2,
+0
 ],
 "cach/cu_nhat_dong_cung/loi_khuyen": [
 13,
-2
+2,
+0
 ],
 "cach/cu_nhat_dong_cung/mat_toi": [
 13,
-2
+2,
+0
 ],
 "cach/cu_nhat_dong_cung/y": [
 13,
-2
+2,
+0
 ],
 "cach/cu_phung_tu_sat/co_ca": [
+0,
 0,
 0
 ],
 "cach/cu_phung_tu_sat/dieu_kien": [
 23,
-3
+3,
+0
 ],
 "cach/cu_phung_tu_sat/loi_khuyen": [
 23,
-3
+3,
+0
 ],
 "cach/cu_phung_tu_sat/mat_toi": [
 23,
-3
+3,
+0
 ],
 "cach/cu_phung_tu_sat/y": [
 23,
-3
+3,
+0
 ],
 "cach/cuc_huong_ly_minh/co_ca": [
 8,
+0,
 0
 ],
 "cach/cuc_huong_ly_minh/dieu_kien": [
 8,
+0,
 0
 ],
 "cach/cuc_huong_ly_minh/loi_khuyen": [
 8,
+0,
 0
 ],
 "cach/cuc_huong_ly_minh/mat_toi": [
 8,
+0,
 0
 ],
 "cach/cuc_huong_ly_minh/y": [
 8,
+0,
 0
 ],
 "cach/dan_tri_que_tri/co_ca": [
 42,
-6
+6,
+0
 ],
 "cach/dan_tri_que_tri/dieu_kien": [
 42,
-6
+6,
+0
 ],
 "cach/dan_tri_que_tri/loi_khuyen": [
 42,
-6
+6,
+0
 ],
 "cach/dan_tri_que_tri/mat_toi": [
 42,
-6
+6,
+0
 ],
 "cach/dan_tri_que_tri/y": [
 42,
-6
+6,
+0
 ],
 "cach/dao_hoa_pham_chu/co_ca": [
+0,
 0,
 0
 ],
 "cach/dao_hoa_pham_chu/dieu_kien": [
 14,
-2
+2,
+0
 ],
 "cach/dao_hoa_pham_chu/loi_khuyen": [
 14,
-2
+2,
+0
 ],
 "cach/dao_hoa_pham_chu/mat_toi": [
 14,
-2
+2,
+0
 ],
 "cach/dao_hoa_pham_chu/ten": [
 14,
-2
+2,
+0
 ],
 "cach/dao_hoa_pham_chu/y": [
 14,
-2
+2,
+0
 ],
 "cach/dong_luong_dan_than/co_ca": [
 15,
+0,
 0
 ],
 "cach/dong_luong_dan_than/dieu_kien": [
 15,
+0,
 0
 ],
 "cach/dong_luong_dan_than/loi_khuyen": [
 15,
+0,
 0
 ],
 "cach/dong_luong_dan_than/mat_toi": [
 15,
+0,
 0
 ],
 "cach/dong_luong_dan_than/y": [
 15,
+0,
 0
 ],
 "cach/duong_luong_xuong_loc/dieu_kien": [
 41,
-7
+7,
+0
 ],
 "cach/duong_luong_xuong_loc/loi_khuyen": [
 41,
-7
+7,
+0
 ],
 "cach/duong_luong_xuong_loc/mat_toi": [
 41,
-7
+7,
+0
 ],
 "cach/duong_luong_xuong_loc/y": [
 41,
-7
+7,
+0
 ],
 "cach/hoa_ky_thien_di/dieu_kien": [
 52,
-5
+5,
+0
 ],
 "cach/hoa_ky_thien_di/loi_khuyen": [
 52,
-5
+5,
+0
 ],
 "cach/hoa_ky_thien_di/mat_toi": [
 52,
-5
+5,
+0
 ],
 "cach/hoa_ky_thien_di/y": [
 52,
-5
+5,
+0
 ],
 "cach/hoa_ky_thu_menh/co_ca": [
 108,
-16
+16,
+0
 ],
 "cach/hoa_ky_thu_menh/dieu_kien": [
 108,
-16
+16,
+0
 ],
 "cach/hoa_ky_thu_menh/loi_khuyen": [
 108,
-16
+16,
+0
 ],
 "cach/hoa_ky_thu_menh/mat_toi": [
 108,
-16
+16,
+0
 ],
 "cach/hoa_ky_thu_menh/y": [
 108,
-16
+16,
+0
 ],
 "cach/hoa_linh_giap_menh/dieu_kien": [
 16,
-2
+2,
+0
 ],
 "cach/hoa_linh_giap_menh/loi_khuyen": [
 16,
-2
+2,
+0
 ],
 "cach/hoa_linh_giap_menh/mat_toi": [
 16,
-2
+2,
+0
 ],
 "cach/hoa_linh_giap_menh/y": [
 16,
-2
+2,
+0
 ],
 "cach/hoa_tham/co_ca": [
 32,
-11
+11,
+0
 ],
 "cach/hoa_tham/dieu_kien": [
 1,
-1
+1,
+0
 ],
 "cach/hoa_tham/loi_khuyen": [
 1,
-1
+1,
+0
 ],
 "cach/hoa_tham/mat_toi": [
 1,
-1
+1,
+0
 ],
 "cach/hoa_tham/sach_ghi/y": [
 1,
-1
+1,
+0
 ],
 "cach/hoa_tham/y": [
 1,
-1
+1,
+0
 ],
 "cach/hoa_tinh_phan_quy/co_ca": [
 1,
+0,
 0
 ],
 "cach/hoa_tinh_phan_quy/dieu_kien": [
 1,
+0,
 0
 ],
 "cach/hoa_tinh_phan_quy/loi_khuyen": [
 1,
+0,
 0
 ],
 "cach/hoa_tinh_phan_quy/mat_toi": [
 1,
+0,
 0
 ],
 "cach/hoa_tinh_phan_quy/y": [
 1,
+0,
 0
 ],
 "cach/hung_tu_can_nguyen/dieu_kien": [
 13,
-2
+2,
+0
 ],
 "cach/hung_tu_can_nguyen/loi_khuyen": [
 13,
-2
+2,
+0
 ],
 "cach/hung_tu_can_nguyen/mat_toi": [
 13,
-2
+2,
+0
 ],
 "cach/hung_tu_can_nguyen/sach_ghi/y": [
 13,
-2
+2,
+0
 ],
 "cach/hung_tu_can_nguyen/y": [
 13,
-2
+2,
+0
 ],
 "cach/khoa_minh_loc_am/co_ca": [
 9,
+0,
 0
 ],
 "cach/khoa_minh_loc_am/dieu_kien": [
 12,
-1
+1,
+0
 ],
 "cach/khoa_minh_loc_am/loi_khuyen": [
 9,
+0,
 0
 ],
 "cach/khoa_minh_loc_am/mat_toi": [
 9,
+0,
 0
 ],
 "cach/khoa_minh_loc_am/y": [
 9,
+0,
 0
 ],
 "cach/khoa_quyen_hoi_menh/co_ca": [
 41,
-7
+7,
+0
 ],
 "cach/khoa_quyen_hoi_menh/dieu_kien": [
 24,
-5
+5,
+0
 ],
 "cach/khoa_quyen_hoi_menh/loi_khuyen": [
 24,
-5
+5,
+0
 ],
 "cach/khoa_quyen_hoi_menh/mat_toi": [
 24,
-5
+5,
+0
 ],
 "cach/khoa_quyen_hoi_menh/y": [
 24,
-5
+5,
+0
 ],
 "cach/khoa_quyen_loc_giap/co_ca": [
 104,
-18
+18,
+0
 ],
 "cach/khoa_quyen_loc_giap/dieu_kien": [
 45,
-9
+9,
+0
 ],
 "cach/khoa_quyen_loc_giap/loi_khuyen": [
 45,
-9
+9,
+0
 ],
 "cach/khoa_quyen_loc_giap/mat_toi": [
 45,
-9
+9,
+0
 ],
 "cach/khoa_quyen_loc_giap/y": [
 45,
-9
+9,
+0
 ],
 "cach/khoi_viet_hoi_menh/co_ca": [
 254,
-41
+41,
+0
 ],
 "cach/khoi_viet_hoi_menh/dieu_kien": [
 177,
-25
+25,
+0
 ],
 "cach/khoi_viet_hoi_menh/loi_khuyen": [
 177,
-25
+25,
+0
 ],
 "cach/khoi_viet_hoi_menh/mat_toi": [
 177,
-25
+25,
+0
 ],
 "cach/khoi_viet_hoi_menh/y": [
 177,
-25
+25,
+0
 ],
 "cach/khong_kiep_giap_menh/co_ca": [
+0,
 0,
 0
 ],
 "cach/khong_kiep_giap_menh/dieu_kien": [
 26,
-4
+4,
+0
 ],
 "cach/khong_kiep_giap_menh/loi_khuyen": [
 26,
-4
+4,
+0
 ],
 "cach/khong_kiep_giap_menh/mat_toi": [
 26,
-4
+4,
+0
 ],
 "cach/khong_kiep_giap_menh/y": [
 26,
-4
+4,
+0
 ],
 "cach/kinh_da_giap_menh/co_ca": [
+0,
 0,
 0
 ],
 "cach/kinh_da_giap_menh/dieu_kien": [
 81,
-14
+14,
+0
 ],
 "cach/kinh_da_giap_menh/loi_khuyen": [
 81,
-14
+14,
+0
 ],
 "cach/kinh_da_giap_menh/mat_toi": [
 81,
-14
+14,
+0
 ],
 "cach/kinh_da_giap_menh/y": [
 81,
-14
+14,
+0
 ],
 "cach/liem_sat_duong/dieu_kien": [
 111,
-21
+21,
+0
 ],
 "cach/liem_sat_duong/loi_khuyen": [
 75,
-16
+16,
+0
 ],
 "cach/liem_sat_duong/mat_toi": [
 75,
-16
+16,
+0
 ],
 "cach/liem_sat_duong/y": [
 75,
-16
+16,
+0
 ],
 "cach/liem_trinh_van_vu/co_ca": [
 5,
-1
+1,
+0
 ],
 "cach/liem_trinh_van_vu/dieu_kien": [
 5,
-1
+1,
+0
 ],
 "cach/liem_trinh_van_vu/loi_khuyen": [
 5,
-1
+1,
+0
 ],
 "cach/liem_trinh_van_vu/mat_toi": [
 5,
-1
+1,
+0
 ],
 "cach/liem_trinh_van_vu/y": [
 5,
-1
+1,
+0
 ],
 "cach/liem_tuong_dong_cung/dieu_kien": [
 19,
-4
+4,
+0
 ],
 "cach/liem_tuong_dong_cung/loi_khuyen": [
 19,
-4
+4,
+0
 ],
 "cach/liem_tuong_dong_cung/mat_toi": [
 19,
-4
+4,
+0
 ],
 "cach/liem_tuong_dong_cung/y": [
 19,
-4
+4,
+0
 ],
 "cach/linh_tham/co_ca": [
 11,
-1
+1,
+0
 ],
 "cach/linh_tham/dieu_kien": [
 11,
-1
+1,
+0
 ],
 "cach/linh_tham/loi_khuyen": [
 11,
-1
+1,
+0
 ],
 "cach/linh_tham/mat_toi": [
 11,
-1
+1,
+0
 ],
 "cach/linh_tham/y": [
 11,
-1
+1,
+0
 ],
 "cach/linh_xuong_da_vu/co_ca": [
+0,
 0,
 0
 ],
 "cach/linh_xuong_da_vu/dieu_kien": [
 17,
-3
+3,
+0
 ],
 "cach/linh_xuong_da_vu/loi_khuyen": [
 17,
-3
+3,
+0
 ],
 "cach/linh_xuong_da_vu/mat_toi": [
 17,
-3
+3,
+0
 ],
 "cach/linh_xuong_da_vu/y": [
 17,
-3
+3,
+0
 ],
 "cach/loc_hop_uyen_uong/co_ca": [
 8,
+0,
 0
 ],
 "cach/loc_hop_uyen_uong/dieu_kien": [
 16,
-1
+1,
+0
 ],
 "cach/loc_hop_uyen_uong/loi_khuyen": [
 8,
+0,
 0
 ],
 "cach/loc_hop_uyen_uong/mat_toi": [
 8,
+0,
 0
 ],
 "cach/loc_hop_uyen_uong/y": [
 8,
+0,
 0
 ],
 "cach/loc_ma_boi_an/dieu_kien": [
 56,
-16
+16,
+0
 ],
 "cach/loc_ma_boi_an/loi_khuyen": [
 56,
-16
+16,
+0
 ],
 "cach/loc_ma_boi_an/mat_toi": [
 56,
-16
+16,
+0
 ],
 "cach/loc_ma_boi_an/sach_ghi/y": [
 56,
-16
+16,
+0
 ],
 "cach/loc_ma_boi_an/y": [
 56,
-16
+16,
+0
 ],
 "cach/loc_ma_giao_tri/co_ca": [
 254,
-41
+41,
+0
 ],
 "cach/loc_ma_giao_tri/dieu_kien": [
 80,
-16
+16,
+0
 ],
 "cach/loc_ma_giao_tri/loi_khuyen": [
 80,
-16
+16,
+0
 ],
 "cach/loc_ma_giao_tri/mat_toi": [
 80,
-16
+16,
+0
 ],
 "cach/loc_ma_giao_tri/y": [
 80,
-16
+16,
+0
 ],
 "cach/loc_ton_thu_menh/loi_khuyen": [
 81,
-14
+14,
+0
 ],
 "cach/loc_ton_thu_menh/mat_toi": [
 81,
-14
+14,
+0
 ],
 "cach/loc_ton_thu_menh/y": [
 81,
-14
+14,
+0
 ],
 "cach/loc_ton_thu_than/dieu_kien": [
 70,
-15
+15,
+0
 ],
 "cach/loc_ton_thu_than/loi_khuyen": [
 70,
-15
+15,
+0
 ],
 "cach/loc_ton_thu_than/mat_toi": [
 70,
-15
+15,
+0
 ],
 "cach/loc_ton_thu_than/y": [
 70,
-15
+15,
+0
 ],
 "cach/ma_dau_doi_kiem/co_ca": [
+0,
 0,
 0
 ],
 "cach/ma_dau_doi_kiem/dieu_kien": [
 25,
-4
+4,
+0
 ],
 "cach/ma_dau_doi_kiem/loi_khuyen": [
 17,
-3
+3,
+0
 ],
 "cach/ma_dau_doi_kiem/mat_toi": [
 17,
-3
+3,
+0
 ],
 "cach/ma_dau_doi_kiem/sach_ghi/y": [
 17,
-3
+3,
+0
 ],
 "cach/ma_dau_doi_kiem/y": [
 17,
-3
+3,
+0
 ],
 "cach/menh_ly_phung_khong/co_ca": [
 94,
-14
+14,
+0
 ],
 "cach/menh_ly_phung_khong/dieu_kien": [
 94,
-14
+14,
+0
 ],
 "cach/menh_ly_phung_khong/loi_khuyen": [
 94,
-14
+14,
+0
 ],
 "cach/menh_ly_phung_khong/mat_toi": [
 94,
-14
+14,
+0
 ],
 "cach/menh_ly_phung_khong/y": [
 94,
-14
+14,
+0
 ],
 "cach/menh_vo_chinh_dieu/co_ca": [
+0,
 0,
 0
 ],
 "cach/menh_vo_chinh_dieu/dieu_kien": [
 144,
-27
+27,
+0
 ],
 "cach/menh_vo_chinh_dieu/loi_khuyen": [
 144,
-27
+27,
+0
 ],
 "cach/menh_vo_chinh_dieu/mat_toi": [
 144,
-27
+27,
+0
 ],
 "cach/menh_vo_chinh_dieu/y": [
 144,
-27
+27,
+0
 ],
 "cach/minh_chau_xuat_hai/co_ca": [
 85,
-15
+15,
+0
 ],
 "cach/minh_chau_xuat_hai/dieu_kien": [
 5,
-1
+1,
+0
 ],
 "cach/minh_chau_xuat_hai/loi_khuyen": [
 5,
-1
+1,
+0
 ],
 "cach/minh_chau_xuat_hai/mat_toi": [
 5,
-1
+1,
+0
 ],
 "cach/minh_chau_xuat_hai/y": [
 5,
-1
+1,
+0
 ],
 "cach/minh_loc_am_loc/co_ca": [
 21,
-3
+3,
+0
 ],
 "cach/minh_loc_am_loc/dieu_kien": [
 9,
-2
+2,
+0
 ],
 "cach/minh_loc_am_loc/loi_khuyen": [
 9,
-2
+2,
+0
 ],
 "cach/minh_loc_am_loc/mat_toi": [
 9,
-2
+2,
+0
 ],
 "cach/minh_loc_am_loc/y": [
 9,
-2
+2,
+0
 ],
 "cach/nguyet_lang_thien_mon/co_ca": [
 15,
-2
+2,
+0
 ],
 "cach/nguyet_lang_thien_mon/dieu_kien": [
 8,
-2
+2,
+0
 ],
 "cach/nguyet_lang_thien_mon/loi_khuyen": [
 8,
-2
+2,
+0
 ],
 "cach/nguyet_lang_thien_mon/mat_toi": [
 8,
-2
+2,
+0
 ],
 "cach/nguyet_lang_thien_mon/y": [
 8,
-2
+2,
+0
 ],
 "cach/nguyet_sinh_thuong_hai/dieu_kien": [
 12,
-4
+4,
+0
 ],
 "cach/nguyet_sinh_thuong_hai/loi_khuyen": [
 12,
-4
+4,
+0
 ],
 "cach/nguyet_sinh_thuong_hai/mat_toi": [
 12,
-4
+4,
+0
 ],
 "cach/nguyet_sinh_thuong_hai/sach_ghi/y": [
 12,
-4
+4,
+0
 ],
 "cach/nguyet_sinh_thuong_hai/y": [
 12,
-4
+4,
+0
 ],
 "cach/nhat_chieu_loi_mon/co_ca": [
 7,
+0,
 0
 ],
 "cach/nhat_chieu_loi_mon/dieu_kien": [
 7,
+0,
 0
 ],
 "cach/nhat_chieu_loi_mon/loi_khuyen": [
 7,
+0,
 0
 ],
 "cach/nhat_chieu_loi_mon/mat_toi": [
 7,
+0,
 0
 ],
 "cach/nhat_chieu_loi_mon/y": [
 7,
+0,
 0
 ],
 "cach/nhat_le_trung_thien/dieu_kien": [
 25,
-4
+4,
+0
 ],
 "cach/nhat_le_trung_thien/loi_khuyen": [
 9,
-1
+1,
+0
 ],
 "cach/nhat_le_trung_thien/mat_toi": [
 9,
-1
+1,
+0
 ],
 "cach/nhat_le_trung_thien/y": [
 9,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_chieu_bich/dieu_kien": [
 15,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_chieu_bich/loi_khuyen": [
 15,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_chieu_bich/mat_toi": [
 15,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_chieu_bich/sach_ghi/y": [
 15,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_chieu_bich/y": [
 15,
-1
+1,
+0
 ],
 "cach/nhat_nguyet_dong_lam/co_ca": [
 29,
-3
+3,
+0
 ],
 "cach/nhat_nguyet_dong_lam/dieu_kien": [
 21,
-3
+3,
+0
 ],
 "cach/nhat_nguyet_dong_lam/loi_khuyen": [
 21,
-3
+3,
+0
 ],
 "cach/nhat_nguyet_dong_lam/mat_toi": [
 21,
-3
+3,
+0
 ],
 "cach/nhat_nguyet_dong_lam/y": [
 21,
-3
+3,
+0
 ],
 "cach/nhat_nguyet_tinh_minh/co_ca": [
 17,
-2
+2,
+0
 ],
 "cach/nhat_nguyet_tinh_minh/dieu_kien": [
 17,
-2
+2,
+0
 ],
 "cach/nhat_nguyet_tinh_minh/loi_khuyen": [
 17,
-2
+2,
+0
 ],
 "cach/nhat_nguyet_tinh_minh/mat_toi": [
 17,
-2
+2,
+0
 ],
 "cach/nhat_nguyet_tinh_minh/y": [
 17,
-2
+2,
+0
 ],
 "cach/phu_bat_cung_chu/dieu_kien": [
 14,
-3
+3,
+0
 ],
 "cach/phu_bat_cung_chu/loi_khuyen": [
 14,
-3
+3,
+0
 ],
 "cach/phu_bat_cung_chu/mat_toi": [
 14,
-3
+3,
+0
 ],
 "cach/phu_bat_cung_chu/sach_ghi/y": [
 14,
-3
+3,
+0
 ],
 "cach/phu_bat_cung_chu/y": [
 14,
-3
+3,
+0
 ],
 "cach/phu_cung_van_tinh/co_ca": [
 32,
-10
+10,
+0
 ],
 "cach/phu_cung_van_tinh/dieu_kien": [
 32,
-10
+10,
+0
 ],
 "cach/phu_cung_van_tinh/loi_khuyen": [
 32,
-10
+10,
+0
 ],
 "cach/phu_cung_van_tinh/mat_toi": [
 32,
-10
+10,
+0
 ],
 "cach/phu_cung_van_tinh/y": [
 32,
-10
+10,
+0
 ],
 "cach/phu_tuong_trieu_vien/co_ca": [
 85,
-15
+15,
+0
 ],
 "cach/phu_tuong_trieu_vien/dieu_kien": [
 80,
-14
+14,
+0
 ],
 "cach/phu_tuong_trieu_vien/loi_khuyen": [
 80,
-14
+14,
+0
 ],
 "cach/phu_tuong_trieu_vien/mat_toi": [
 80,
-14
+14,
+0
 ],
 "cach/phu_tuong_trieu_vien/y": [
 80,
-14
+14,
+0
 ],
 "cach/quan_than_khanh_hoi/dieu_kien": [
 1,
+0,
 0
 ],
 "cach/quan_than_khanh_hoi/loi_khuyen": [
 1,
+0,
 0
 ],
 "cach/quan_than_khanh_hoi/mat_toi": [
 1,
+0,
 0
 ],
 "cach/quan_than_khanh_hoi/sach_ghi/y": [
 1,
+0,
 0
 ],
 "cach/quan_than_khanh_hoi/y": [
 1,
+0,
 0
 ],
 "cach/quy_tinh_giap_menh/co_ca": [
 55,
-7
+7,
+0
 ],
 "cach/quy_tinh_giap_menh/dieu_kien": [
 55,
-7
+7,
+0
 ],
 "cach/quy_tinh_giap_menh/loi_khuyen": [
 55,
-7
+7,
+0
 ],
 "cach/quy_tinh_giap_menh/mat_toi": [
 55,
-7
+7,
+0
 ],
 "cach/quy_tinh_giap_menh/y": [
 55,
-7
+7,
+0
 ],
 "cach/quyen_loc_hoi_menh/co_ca": [
 81,
-11
+11,
+0
 ],
 "cach/quyen_loc_hoi_menh/dieu_kien": [
 81,
-11
+11,
+0
 ],
 "cach/quyen_loc_hoi_menh/loi_khuyen": [
 81,
-11
+11,
+0
 ],
 "cach/quyen_loc_hoi_menh/mat_toi": [
 81,
-11
+11,
+0
 ],
 "cach/quyen_loc_hoi_menh/y": [
 81,
-11
+11,
+0
 ],
 "cach/quyen_sat_hoa_loc/co_ca": [
 40,
-6
+6,
+0
 ],
 "cach/quyen_sat_hoa_loc/dieu_kien": [
 40,
-6
+6,
+0
 ],
 "cach/quyen_sat_hoa_loc/loi_khuyen": [
 40,
-6
+6,
+0
 ],
 "cach/quyen_sat_hoa_loc/mat_toi": [
 40,
-6
+6,
+0
 ],
 "cach/quyen_sat_hoa_loc/y": [
 40,
-6
+6,
+0
 ],
 "cach/sat_pha_tham/co_ca": [
 256,
-43
+43,
+0
 ],
 "cach/sat_pha_tham/dieu_kien": [
 256,
-43
+43,
+0
 ],
 "cach/sat_pha_tham/loi_khuyen": [
 256,
-43
+43,
+0
 ],
 "cach/sat_pha_tham/mat_toi": [
 256,
-43
+43,
+0
 ],
 "cach/sat_pha_tham/y": [
 256,
-43
+43,
+0
 ],
 "cach/song_loc/dieu_kien": [
 158,
-20
+20,
+0
 ],
 "cach/song_loc/loi_khuyen": [
 124,
-14
+14,
+0
 ],
 "cach/song_loc/mat_toi": [
 124,
-14
+14,
+0
 ],
 "cach/song_loc/y": [
 124,
-14
+14,
+0
 ],
 "cach/song_loc_giap_menh/co_ca": [
 104,
-18
+18,
+0
 ],
 "cach/song_loc_giap_menh/dieu_kien": [
 12,
-2
+2,
+0
 ],
 "cach/song_loc_giap_menh/loi_khuyen": [
 12,
-2
+2,
+0
 ],
 "cach/song_loc_giap_menh/mat_toi": [
 12,
-2
+2,
+0
 ],
 "cach/song_loc_giap_menh/y": [
 12,
-2
+2,
+0
 ],
 "cach/ta_huu_dong_cung/dieu_kien": [
 20,
-4
+4,
+0
 ],
 "cach/ta_huu_dong_cung/loi_khuyen": [
 17,
-3
+3,
+0
 ],
 "cach/ta_huu_dong_cung/mat_toi": [
 17,
-3
+3,
+0
 ],
 "cach/ta_huu_dong_cung/y": [
 17,
-3
+3,
+0
 ],
 "cach/ta_huu_giap_menh/dieu_kien": [
 33,
-5
+5,
+0
 ],
 "cach/ta_huu_giap_menh/loi_khuyen": [
 25,
-3
+3,
+0
 ],
 "cach/ta_huu_giap_menh/mat_toi": [
 25,
-3
+3,
+0
 ],
 "cach/ta_huu_giap_menh/y": [
 25,
-3
+3,
+0
 ],
 "cach/tai_loc_giap_ma/dieu_kien": [
 2,
-1
+1,
+0
 ],
 "cach/tai_loc_giap_ma/loi_khuyen": [
 2,
-1
+1,
+0
 ],
 "cach/tai_loc_giap_ma/mat_toi": [
 169,
-25
+25,
+0
 ],
 "cach/tai_loc_giap_ma/sach_ghi/y": [
 2,
-1
+1,
+0
 ],
 "cach/tai_loc_giap_ma/y": [
 2,
-1
+1,
+0
 ],
 "cach/tam_ky_gia_hoi/co_ca": [
 39,
-4
+4,
+0
 ],
 "cach/tam_ky_gia_hoi/dieu_kien": [
 40,
-5
+5,
+0
 ],
 "cach/tam_ky_gia_hoi/loi_khuyen": [
 39,
-4
+4,
+0
 ],
 "cach/tam_ky_gia_hoi/mat_toi": [
 39,
-4
+4,
+0
 ],
 "cach/tam_ky_gia_hoi/y": [
 39,
-4
+4,
+0
 ],
 "cach/thach_trung_an_ngoc/co_ca": [
 21,
-3
+3,
+0
 ],
 "cach/thach_trung_an_ngoc/dieu_kien": [
 43,
-6
+6,
+0
 ],
 "cach/thach_trung_an_ngoc/loi_khuyen": [
 12,
-1
+1,
+0
 ],
 "cach/thach_trung_an_ngoc/mat_toi": [
 12,
-1
+1,
+0
 ],
 "cach/thach_trung_an_ngoc/y": [
 12,
-1
+1,
+0
 ],
 "cach/tham_vu_dong_hanh/co_ca": [
 10,
+0,
 0
 ],
 "cach/tham_vu_dong_hanh/dieu_kien": [
 10,
+0,
 0
 ],
 "cach/tham_vu_dong_hanh/loi_khuyen": [
 10,
+0,
 0
 ],
 "cach/tham_vu_dong_hanh/mat_toi": [
 10,
+0,
 0
 ],
 "cach/tham_vu_dong_hanh/y": [
 10,
+0,
 0
 ],
 "cach/than_menh_dong_cung/loi_khuyen": [
 156,
-27
+27,
+0
 ],
 "cach/than_menh_dong_cung/mat_toi": [
 156,
-27
+27,
+0
 ],
 "cach/than_menh_dong_cung/y": [
 156,
-27
+27,
+0
 ],
 "cach/that_sat_nguong_dau/co_ca": [
 34,
-5
+5,
+0
 ],
 "cach/that_sat_nguong_dau/dieu_kien": [
 43,
-6
+6,
+0
 ],
 "cach/that_sat_nguong_dau/loi_khuyen": [
 20,
-3
+3,
+0
 ],
 "cach/that_sat_nguong_dau/mat_toi": [
 20,
-3
+3,
+0
 ],
 "cach/that_sat_nguong_dau/y": [
 20,
-3
+3,
+0
 ],
 "cach/that_sat_trieu_dau/co_ca": [
 56,
-8
+8,
+0
 ],
 "cach/that_sat_trieu_dau/dieu_kien": [
 6,
+0,
 0
 ],
 "cach/that_sat_trieu_dau/loi_khuyen": [
 6,
+0,
 0
 ],
 "cach/that_sat_trieu_dau/mat_toi": [
 6,
+0,
 0
 ],
 "cach/that_sat_trieu_dau/y": [
 6,
+0,
 0
 ],
 "cach/thien_ma_menh_di/dieu_kien": [
 169,
-25
+25,
+0
 ],
 "cach/thien_ma_menh_di/loi_khuyen": [
 169,
-25
+25,
+0
 ],
 "cach/thien_ma_menh_di/mat_toi": [
 169,
-25
+25,
+0
 ],
 "cach/thien_ma_menh_di/ten": [
 169,
-25
+25,
+0
 ],
 "cach/thien_ma_menh_di/y": [
 169,
-25
+25,
+0
 ],
 "cach/tho_tinh_nhap_mieu/co_ca": [
 7,
-2
+2,
+0
 ],
 "cach/tho_tinh_nhap_mieu/dieu_kien": [
 7,
-2
+2,
+0
 ],
 "cach/tho_tinh_nhap_mieu/loi_khuyen": [
 7,
-2
+2,
+0
 ],
 "cach/tho_tinh_nhap_mieu/mat_toi": [
 7,
-2
+2,
+0
 ],
 "cach/tho_tinh_nhap_mieu/y": [
 7,
-2
+2,
+0
 ],
 "cach/tu_phu_dong_cung/co_ca": [
 22,
-3
+3,
+0
 ],
 "cach/tu_phu_dong_cung/dieu_kien": [
 16,
-3
+3,
+0
 ],
 "cach/tu_phu_dong_cung/loi_khuyen": [
 16,
-3
+3,
+0
 ],
 "cach/tu_phu_dong_cung/mat_toi": [
 16,
-3
+3,
+0
 ],
 "cach/tu_phu_dong_cung/y": [
 16,
-3
+3,
+0
 ],
 "cach/tu_phu_vu_tuong/dieu_kien": [
 120,
-20
+20,
+0
 ],
 "cach/tu_phu_vu_tuong/loi_khuyen": [
 120,
-20
+20,
+0
 ],
 "cach/tu_phu_vu_tuong/mat_toi": [
 120,
-20
+20,
+0
 ],
 "cach/tu_phu_vu_tuong/y": [
 120,
-20
+20,
+0
 ],
 "cach/tu_vi_co_quan/dieu_kien": [
 43,
-5
+5,
+0
 ],
 "cach/tu_vi_co_quan/loi_khuyen": [
 43,
-5
+5,
+0
 ],
 "cach/tu_vi_co_quan/mat_toi": [
 43,
-5
+5,
+0
 ],
 "cach/tu_vi_co_quan/y": [
 43,
-5
+5,
+0
 ],
 "cach/tuong_tinh_dac_dia/co_ca": [
 21,
-3
+3,
+0
 ],
 "cach/tuong_tinh_dac_dia/dieu_kien": [
 21,
-3
+3,
+0
 ],
 "cach/tuong_tinh_dac_dia/loi_khuyen": [
 21,
-3
+3,
+0
 ],
 "cach/tuong_tinh_dac_dia/mat_toi": [
 21,
-3
+3,
+0
 ],
 "cach/tuong_tinh_dac_dia/sach_ghi/y": [
 21,
-3
+3,
+0
 ],
 "cach/tuong_tinh_dac_dia/y": [
 21,
-3
+3,
+0
 ],
 "cach/van_luong_chan_ky/co_ca": [
 59,
-13
+13,
+0
 ],
 "cach/van_luong_chan_ky/dieu_kien": [
 59,
-13
+13,
+0
 ],
 "cach/van_luong_chan_ky/loi_khuyen": [
 59,
-13
+13,
+0
 ],
 "cach/van_luong_chan_ky/mat_toi": [
 59,
-13
+13,
+0
 ],
 "cach/van_luong_chan_ky/y": [
 59,
-13
+13,
+0
 ],
 "cach/vu_sat_dong_cung/dieu_kien": [
 17,
-4
+4,
+0
 ],
 "cach/vu_sat_dong_cung/loi_khuyen": [
 17,
-4
+4,
+0
 ],
 "cach/vu_sat_dong_cung/mat_toi": [
 17,
-4
+4,
+0
 ],
 "cach/vu_sat_dong_cung/y": [
 17,
-4
+4,
+0
 ],
 "cach/xuong_khuc_dong_cung/co_ca": [
 34,
-5
+5,
+0
 ],
 "cach/xuong_khuc_dong_cung/dieu_kien": [
 14,
-2
+2,
+0
 ],
 "cach/xuong_khuc_dong_cung/loi_khuyen": [
 14,
-2
+2,
+0
 ],
 "cach/xuong_khuc_dong_cung/mat_toi": [
 14,
-2
+2,
+0
 ],
 "cach/xuong_khuc_dong_cung/y": [
 14,
-2
+2,
+0
 ],
 "cach/xuong_khuc_giap_menh/co_ca": [
 27,
-4
+4,
+0
 ],
 "cach/xuong_khuc_giap_menh/dieu_kien": [
 32,
-5
+5,
+0
 ],
 "cach/xuong_khuc_giap_menh/loi_khuyen": [
 25,
-4
+4,
+0
 ],
 "cach/xuong_khuc_giap_menh/mat_toi": [
 25,
-4
+4,
+0
 ],
 "cach/xuong_khuc_giap_menh/y": [
 25,
-4
+4,
+0
 ],
 "dieu_kien_mau/cat_hoi": [
 853,
-131
+131,
+0
 ],
 "dieu_kien_mau/khong_trong_tp": [
 218,
-34
+34,
+0
 ],
 "dieu_kien_mau/vi_tri_giap": [
+0,
 0,
 0
 ],
 "dieu_kien_mau/vi_tri_luc_hop": [
 18,
-2
+2,
+0
 ],
 "dieu_kien_mau/vi_tri_tam_hop": [
 831,
-131
+131,
+0
 ],
 "dieu_kien_mau/vi_tri_xung": [
+0,
 0,
 0
 ],
 "dieu_kien_mau/vo_chinh": [
 144,
-27
+27,
+0
 ],
 "luu_y_pha_cach": [
 1000,
-150
+150,
+0
 ]
 },
 "so_la": 1000,
