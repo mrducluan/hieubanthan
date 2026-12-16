@@ -310,6 +310,8 @@ def phat_hien_tue_van(
                        if dv_hoa else
                        L("ccs.bt.ln_xung", "Năm {can} {chi} chạm {ds}", can=_c(ln_can), chi=_z(ln_chi), ds=ds))
             mat = ("tich_cuc",) if muc_nam == "thuan" else ("tieu_cuc",) if muc_nam in ("can_chu_dong", "cham") else ()
+            if dv_hoa and mat == ("tieu_cuc",):
+                mat = ()      # DUYET-5: đại vận lục hợp với năm ấy — vế "thiếu điểm hoà giải" nói ngược câu sự kiện (BD-1b)
             ket.append(ccs.SuKienSach(ma="tue_van_luu_nien_chien_xung_goc", chuong="nam_nay", su_kien=su_kien,
                                       mat=mat, muc_tham_chieu=muc_nam))
     return ket

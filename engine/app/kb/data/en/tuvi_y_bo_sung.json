@@ -118,7 +118,7 @@
   {
    "loi_doi_thuong": "In the area with this trait, when trouble comes there is usually someone or something to step in in time — even so, it's worth preparing.",
    "loi_ro": "When it comes to {mang}, when trouble comes there is usually someone or something to step in in time — even so, it's worth preparing.",
-   "viec_nen_lam": "Keep good relations with people who have a say in your organization, because that's usually where your support comes from.",
+   "viec_nen_lam": "When something in this area gets hard, ask someone experienced or someone with a say early on instead of carrying it all alone.",
    "y_goc_tom_tat": "Zi Wei carries resolving power: malefics paired with Zi Wei lose sharp edges, and timely help tends to appear in a crunch."
   },
   {
@@ -184,7 +184,7 @@
   },
   {
    "loi_doi_thuong": "things go well thanks to good relationships; better to bring people in than to work alone.",
-   "viec_nen_lam": "Try working together on a small shared project before putting in big money.",
+   "viec_nen_lam": "Try doing a small project with someone else before committing to something big.",
    "y_goc_tom_tat": "Tian Tong governs harmony; years or periods with Tian Tong favor partnerships and launching projects through goodwill."
   },
   {
@@ -290,13 +290,13 @@
    "y_goc_tom_tat": "Qi Sha paired with Ling Xing carries fierce intensity—anger in the heat of the moment can cause lasting fallout."
   },
   {
-   "loi_doi_thuong": "There are periods when you put in twice the effort for half the result, especially when your mind is pulled away by matters of the heart.",
+   "loi_doi_thuong": "There are periods when you put in twice the effort for half the result, especially when you take on too many things at once.",
    "viec_nen_lam": "During such periods, take on fewer tasks and finish them one at a time.",
    "y_goc_tom_tat": "Qi Sha opposed by Hua Ji marks a year of double the effort for modest visible return."
   },
   {
    "loi_doi_thuong": "you're likely to have to carry most of the work yourself, with few to share it.",
-   "viec_nen_lam": "At the very start of the period, find a mentor or a discussion group outside your workplace.",
+   "viec_nen_lam": "At the very start of the period, find a mentor or a discussion group outside your school or workplace.",
    "y_goc_tom_tat": "A 10-year period led by Qi Sha means blazing trails solo and carrying a demanding workload."
   },
   {
@@ -332,7 +332,7 @@
    "y_goc_tom_tat": "A martial star meeting Tian Ma brings upward mobility—relocation or reassignment often leads to promotion."
   },
   {
-   "loi_doi_thuong": "Your partner may be older than you or have a very different lifestyle; the old books say so, but it isn't always the case.",
+   "loi_doi_thuong": "Your partner may be quite a bit older or younger than you, or have a very different lifestyle; the old books say so, but it isn't always the case.",
    "viec_nen_lam": "Learn about each other's romantic past properly before any big decision.",
    "loi_nguoi_ay": "Their chart sketches a partner who may be older or have a very different lifestyle; the old books say so, but it isn't always the case.",
    "y_goc_tom_tat": "Traditional notes mention Tan Lang in the Spouse Palace pairing with an older partner—one possible pattern, never a rule."
@@ -389,8 +389,8 @@
   },
   {
    "loi_doi_thuong": "business plans may run short of money or collapse halfway; not a time to put all your capital in.",
-   "loi_ro": "a year to keep a firm grip on cash flow: big plans may get stuck halfway, so it's not a time to put all your capital in.",
-   "viec_nen_lam": "Split your capital into several stages and keep part of it untouched.",
+   "loi_ro": "a year to keep a firm grip on cash flow: big plans may get stuck halfway, so it's not a time to put all your money in one place.",
+   "viec_nen_lam": "Split any large sum into several stages and keep part of it untouched.",
    "y_goc_tom_tat": "For business owners, years meeting Tian Kong and Di Jie tighten margins and increase the risk of loss."
   },
   {
@@ -401,8 +401,8 @@
   },
   {
    "loi_doi_thuong": "disagreements with partners or family can flare up badly; walking out to go it alone in the heat of the moment is a common reaction.",
-   "loi_ro": "disagreements with partners or family can flare up badly; walking out to go it alone in the heat of the moment is a common reaction.",
-   "viec_nen_lam": "Before deciding to split off, sit down for one session with a neutral third person.",
+   "loi_ro": "disagreements with people you work alongside or with family can flare up badly; splitting off or walking away halfway in the heat of the moment is a common reaction.",
+   "viec_nen_lam": "Before deciding to split off, sit down for one session with a neutral person listening in.",
    "y_goc_tom_tat": "Years meeting Huo Xing or Ling Xing spark hot tempers—partnerships split easily, and couples clash faster."
   },
   {
@@ -418,7 +418,7 @@
   {
    "loi_doi_thuong": "people above you are likely to notice and support you; opportunities often come through recommendations.",
    "loi_ro": "people above you are likely to notice and support you; opportunities often come through recommendations.",
-   "viec_nen_lam": "Report your work results to your direct manager every month.",
+   "viec_nen_lam": "Report on your work to the person directly in charge of you every month.",
    "y_goc_tom_tat": "Years meeting Tian Yue or Tian Kui bring notice and backing from senior figures even without natal Hua Quan."
   },
   {
@@ -529,7 +529,7 @@
    "y_goc_tom_tat": "Fallen Tian Xiang and Qing Yang in the Travel Palace favor building steadily on familiar turf rather than relocating hastily."
   },
   {
-   "loi_doi_thuong": "likely to bring movement: changing workplace, moving, long business trips.",
+   "loi_doi_thuong": "likely to bring movement: changing school or workplace, moving house, long trips away.",
    "viec_nen_lam": "Prepare papers and a fund for moving at the start of the year.",
    "y_goc_tom_tat": "An annual cycle entering the Travel Palace signals movement and change even without Tian Ma."
   },
@@ -575,7 +575,7 @@
    "y_goc_tom_tat": "Hua Quan and Hua Lu in the Life Palace with a strong Siblings Palace favor partnering with family rather than casual friends."
   },
   {
-   "loi_doi_thuong": "Your family has a business background; you're likely to get financial help or starting capital from your parents.",
+   "loi_doi_thuong": "Your family has a business background; you're likely to get financial help from your parents when you start something of your own.",
    "viec_nen_lam": "Accept help along with a clear plan, and report back on the results to your parents.",
    "y_goc_tom_tat": "Hua Lu in the Parents Palace points to commercially active parents who can offer financial backing."
   },
@@ -662,8 +662,8 @@
    "y_goc_tom_tat": "Zi Wei with Zuo Fu and You Bi in the Spouse Palace points to an accomplished, supportive spouse."
   },
   {
-   "loi_doi_thuong": "One school of thought holds that deciding to marry after coming through a turbulent period lasts better than marrying in the middle of the turbulence.",
-   "viec_nen_lam": "If you're in an unsettled period, don't rush big decisions; use the time to understand each other better.",
+   "loi_doi_thuong": "In this period, romance tends to run into obstacles; one school of thought holds that deciding to marry after this period has passed makes for a more lasting marriage.",
+   "viec_nen_lam": "Don't rush big decisions during this period; use the time to understand each other better.",
    "y_goc_tom_tat": "Marrying after passing through a Hua Ji period often brings greater stability than rushing before it clears."
   },
   {
@@ -712,8 +712,8 @@
    "y_goc_tom_tat": "Hua Quan in Life with wealth stars in the Friends Palace means peers bring capital while you run the show."
   },
   {
-   "loi_doi_thuong": "The old books remind homes with this trait to pay attention to fire and electrical safety.",
-   "loi_ro": "The old books remind you to pay attention to fire and electrical safety in your home.",
+   "loi_doi_thuong": "Some schools remind homes with this trait to pay attention to fire and electrical safety.",
+   "loi_ro": "Some schools remind you to pay attention to fire and electrical safety in your home.",
    "viec_nen_lam": "Check wiring and the gas stove regularly and keep a fire extinguisher within easy reach.",
    "y_goc_tom_tat": "Huo Xing in the Property Palace (or Tai Yang in Hai) is a classic reminder to stay diligent about electrical and fire safety at home."
   },
@@ -789,8 +789,8 @@
    "y_goc_tom_tat": "Hua Lu meeting Hua Ji brings paper profits with messy collections—tight invoicing and credit checks are essential."
   },
   {
-   "loi_doi_thuong": "this period suits stepping up to be your own boss or starting your own venture.",
-   "viec_nen_lam": "Prepare a plan and capital in the first year of the period so you can use the favorable timing.",
+   "loi_doi_thuong": "this period suits stepping up to run something of your own.",
+   "viec_nen_lam": "Prepare a plan and resources in the first year of the period so you can use the favorable timing.",
    "y_goc_tom_tat": "A Major Period pairing Hua Lu opposite Hua Quan (or vice versa) marks a prime window to step into ownership."
   },
   {
@@ -811,7 +811,7 @@
   },
   {
    "loi_doi_thuong": "in this period many things don't go the way you want; you can easily get fed up and want to quit halfway.",
-   "viec_nen_lam": "Set a review point after a year instead of quitting while you're annoyed.",
+   "viec_nen_lam": "Set a checkpoint to take stock after a year instead of dropping things halfway while you're annoyed.",
    "y_goc_tom_tat": "A Major Period carrying Hua Ji brings extra friction—early-career impatience can tempt hasty resignations."
   },
   {
@@ -835,7 +835,7 @@
    "y_goc_tom_tat": "Hong Luan in the Parents Palace points to marriage influenced by family introductions and often occurring earlier."
   },
   {
-   "loi_doi_thuong": "One school of thought reads that children may come first or prompt the decision to marry.",
+   "loi_doi_thuong": "Children are likely to be something the two of you discuss early, and they weigh heavily on the decision to marry.",
    "viec_nen_lam": "Talk with the person about children and family plans early on.",
    "y_goc_tom_tat": "Hong Luan in the Children Palace often links marriage closely with starting a family."
   },

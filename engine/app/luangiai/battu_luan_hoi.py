@@ -106,7 +106,8 @@ def _the(pt: dict, g: str) -> str:
     md = pt["muc_do"][g]
     if md in ("mong", "vang"):
         return "mo"
-    if md == "dam" and (pt["than"] == "yeu" or muc_nhom(pt, g) == "can_chu_dong"):
+    # DUYET-5: thân yếu thì Ấn, Tỷ Kiếp đậm là chỗ đỡ (phù ức), không phải "quá sức" — chỉ Tài, Quan Sát, Thực Thương.
+    if md == "dam" and ((pt["than"] == "yeu" and g not in ("Ấn", "Tỷ Kiếp")) or muc_nhom(pt, g) == "can_chu_dong"):
         return "nang"
     return "hop" if muc_nhom(pt, g) == "thuan" else "vua"
 
@@ -422,7 +423,8 @@ def la_ban_nghe(pt: dict) -> dict:
     ca_hai = [x for x in hanh if x["cap"] == "chinh"]
     mot = [x for x in hanh if x["cap"] == "phu"]
     if ca_hai:
-        cau = _chuoi("nghe_mau", "hanh_ca_hai").format(hanh=", ".join(_ten.ten("hanh", x["hanh"]) for x in ca_hai), nganh=ca_hai[0]["nganh"])
+        cau = _chuoi("nghe_mau", "hanh_ca_hai").format(hanh=", ".join(_ten.ten("hanh", x["hanh"]) for x in ca_hai), nganh=ca_hai[0]["nganh"] if len(ca_hai) == 1 else "; ".join(
+            f"{_ten.ten('hanh', x['hanh'])}: {x['nganh']}" for x in ca_hai if x["nganh"]))  # DUYET-5: mỗi hành một ngành
     elif mot:
         cau = _chuoi("nghe_mau", "hanh_mot").format(ds=", ".join(_ten.ten("hanh", x["hanh"]) for x in mot))
     else:
@@ -455,8 +457,10 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
         if cham:
             them.append(kb_tv.chuoi("nam_cham").format(ds=lh._noi(cham)))
         dh_ds = ", ".join(_ten.ten("than_sat", t) for t in ("Đào Hoa", "Hồng Diễm") if t in pt["than_sat"])
-        return [
-            _tl(chuong, "hanh_phuc", muc, cu, gt=f"{_o('hanh_phuc', muc).get('gt', '')} {_do_vuong(chuong, tin)}"),
+        noi_ben = (kb_tv.chuoi("tra_loi", "hanh_phuc", "thuan", "gt_noi_ben")
+                   if muc == "thuan" and b in ("muon_moi_ben", "hai_lan_do") else "")     # DUYET-5
+        return lh.kem_thang([
+            _tl(chuong, "hanh_phuc", muc, cu, gt=f"{_o('hanh_phuc', muc).get('gt', '')} {_do_vuong(chuong, tin)} {noi_ben}".strip()),
             {**_tl(chuong, "nguoi_ay", slug(tt), cu[:1], tl=p["chan_dung"], gt=" ".join(x for x in [p["song_chung"], *p["ho_voi_ban"][:1]] if x)), "sac": muc},
             _tl(chuong, "ben", b, cu, gt=f"{_o('ben', b).get('gt', '')} {thang}" if b in ("muon_moi_ben", "hai_lan_do") else None),
             _tl(chuong, "nguoi_thu_ba", nhan_nguoi_thu_ba(pt), cu + [
@@ -464,7 +468,7 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
                 f"{_ten.ten('nhom_thap_than', 'Tỷ Kiếp')}: {_mo_ta_nhom(pt, 'Tỷ Kiếp')}",
             ]),
             _tl(chuong, "som_muon", sm, cu, gt=" ".join([_o("som_muon", sm).get("gt", ""), *them])),
-        ]
+        ])
     if chuong == "gia_dinh":
         ra = []
         for ma, vai_ma in (("cha_me", "cha_me"), ("con_cai", "con"), ("anh_em", "anh_em")):
@@ -578,6 +582,6 @@ def ap(ds_chuong: list[dict], pt: dict, cm: dict, dong: list[dict], tgb: list[di
         elif ch == "quan_he" and any(x["ma"] == "thi_phi" and x["nhan"] == "co" for x in tl):
             nhan["thi_phi"] = "thi_phi"
         c["luan_hoi"] = {"tra_loi": [x for x in tl if x["tra_loi"]], "nguoi": [nq[m] for m in NGUOI_CHUONG.get(ch, ())],
-                         "hoa_giai": lh.hoa_giai(ch, tin, dm, nhan, dk), "dong_mang": dm, **({"nghe": nghe} if ch == "su_nghiep" else {})}
+                         "hoa_giai": lh.hoa_giai(ch, tin, dm, nhan, dk, c.get("muc")), "dong_mang": dm, **({"nghe": nghe} if ch == "su_nghiep" else {})}
     lh.dat_cau_mau(ds_chuong)
     return list(nq.values())

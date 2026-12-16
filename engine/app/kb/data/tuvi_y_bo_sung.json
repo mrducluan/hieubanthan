@@ -536,7 +536,7 @@
       },
       "y_goc_tom_tat": "Tử Vi có sức giải: sát tinh đi cùng Tử Vi bị giảm lực, gặp khó có người đỡ.",
       "loi_doi_thuong": "Ở mảng có nét này, khi gặp việc khó bạn thường có người hoặc cách đỡ kịp, dù vậy vẫn nên chuẩn bị.",
-      "viec_nen_lam": "Giữ quan hệ tốt với người có tiếng nói trong tổ chức, vì đó thường là chỗ đỡ của bạn.",
+      "viec_nen_lam": "Khi gặp việc khó ở mảng này, hỏi sớm người có kinh nghiệm hoặc có tiếng nói thay vì tự gánh một mình.",
       "co_trong_co_thu": true,
       "rieng_phai": false,
       "trung_voi": "tuvi_kb.chinh_tinh.Tử Vi",
@@ -855,7 +855,7 @@
       },
       "y_goc_tom_tat": "Thiên Đồng chủ nhân hoà; năm hoặc giai đoạn gặp Thiên Đồng hợp làm ăn chung, mở việc nhờ người.",
       "loi_doi_thuong": "Giai đoạn này việc thuận nhờ quan hệ tốt; hợp rủ người cùng làm hơn là làm một mình.",
-      "viec_nen_lam": "Thử hợp tác bằng một việc nhỏ chung trước khi góp vốn lớn.",
+      "viec_nen_lam": "Thử cùng làm một việc nhỏ với người khác trước khi cam kết việc lớn.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
       "trung_voi": "tuvi_kb.chinh_tinh.Thiên Đồng",
@@ -1384,7 +1384,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Thất Sát bị Hoá Kỵ xung: năm đó làm việc tốn công gấp mà thành quả ít.",
-      "loi_doi_thuong": "Có giai đoạn bạn bỏ công gấp đôi mà kết quả chỉ được một nửa, nhất là khi đầu óc bị chuyện tình cảm kéo đi.",
+      "loi_doi_thuong": "Có giai đoạn bạn bỏ công gấp đôi mà kết quả chỉ được một nửa, nhất là khi ôm nhiều việc cùng lúc.",
       "viec_nen_lam": "Trong giai đoạn đó, nhận ít việc hơn và làm cho xong từng việc một.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
@@ -1407,7 +1407,7 @@
       },
       "y_goc_tom_tat": "Đại hạn có Thất Sát chủ sự: một mình xông pha, vất vả.",
       "loi_doi_thuong": "Giai đoạn này bạn dễ phải tự gánh phần lớn việc, ít người cùng chia.",
-      "viec_nen_lam": "Ngay đầu giai đoạn, tìm một người cố vấn hoặc nhóm trao đổi ngoài nơi làm.",
+      "viec_nen_lam": "Ngay đầu giai đoạn, tìm một người cố vấn hoặc nhóm trao đổi ngoài nơi học, nơi làm.",
       "co_trong_co_thu": true,
       "rieng_phai": false,
       "trung_voi": "tuvi_doi_song_kb.dai_han",
@@ -1580,7 +1580,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Sách tướng ghi Tham Lang ở Phu Thê thì vợ lớn tuổi hơn chồng nhiều; chỉ là một tình huống, không tuyệt đối.",
-      "loi_doi_thuong": "Người bạn đời có thể hơn tuổi bạn hoặc rất khác nếp sống; sách xưa có nói vậy nhưng không phải lúc nào cũng thế.",
+      "loi_doi_thuong": "Người bạn đời có thể chênh tuổi bạn khá nhiều hoặc rất khác nếp sống; sách xưa có nói vậy nhưng không phải lúc nào cũng thế.",
       "viec_nen_lam": "Tìm hiểu kỹ quá khứ tình cảm của nhau trước khi quyết định lớn.",
       "co_trong_co_thu": true,
       "rieng_phai": false,
@@ -1846,7 +1846,7 @@
       },
       "y_goc_tom_tat": "Người làm ăn mà năm gặp Thiên Không, Địa Kiếp thì khó có lãi, dễ hao.",
       "loi_doi_thuong": "Năm có nét này, kế hoạch làm ăn dễ hụt tiền hoặc đổ giữa chừng; không hợp để dồn hết vốn.",
-      "viec_nen_lam": "Chia vốn thành nhiều đợt và giữ lại một phần không đụng tới.",
+      "viec_nen_lam": "Chia khoản tiền lớn thành nhiều đợt và giữ lại một phần không đụng tới.",
       "co_trong_co_thu": true,
       "rieng_phai": false,
       "trung_voi": "tuvi_doi_song_kb.nhom_sao_chi_tiet.Địa Kiếp",
@@ -1855,7 +1855,8 @@
       "trang_thai": "nhap",
       "can_duyet": true,
       "hien_thi": "hop",
-      "loi_ro": "Năm làm ăn nên giữ chắc dòng tiền: kế hoạch lớn dễ vướng giữa chừng, không hợp để dồn hết vốn."
+      "loi_ro": "Năm nên giữ chắc dòng tiền: kế hoạch lớn dễ vướng giữa chừng, không hợp để dồn hết tiền vào một chỗ.",
+      "chi_nguoi_lon": true
     },
     {
       "id": "yb.sao.kiep_gap_tai_tinh",
@@ -1896,7 +1897,7 @@
       },
       "y_goc_tom_tat": "Năm gặp Hỏa Linh: tính khí xung đột, hùn hạp dễ cãi nhau rồi tách; ở Phu Thê thì vợ chồng nóng nảy.",
       "loi_doi_thuong": "Năm có nét này, bất đồng với cộng sự hoặc người nhà dễ bùng to; bỏ ra làm riêng lúc đang nóng là phản ứng hay gặp.",
-      "viec_nen_lam": "Trước khi quyết định tách ra, ngồi lại một buổi có người thứ ba trung lập.",
+      "viec_nen_lam": "Trước khi quyết định tách ra, ngồi lại một buổi có một người trung lập cùng nghe.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
       "trung_voi": "tuvi_doi_song_kb.nhom_sao_chi_tiet.Hỏa Tinh",
@@ -1905,7 +1906,7 @@
       "trang_thai": "nhap",
       "can_duyet": true,
       "hien_thi": "hop",
-      "loi_ro": "Năm bất đồng với cộng sự hoặc người nhà dễ bùng to; bỏ ra làm riêng lúc đang nóng là phản ứng hay gặp."
+      "loi_ro": "Năm bất đồng với người cùng làm hoặc người nhà dễ bùng to; tách ra hay bỏ ngang lúc đang nóng là phản ứng hay gặp."
     },
     {
       "id": "yb.sao.kinh_da_nguoi_gan_qua_lo",
@@ -1918,8 +1919,7 @@
         "cung": [
           "Phụ Mẫu",
           "Phu Thê",
-          "Huynh Đệ",
-          "Mệnh"
+          "Huynh Đệ"
         ],
         "co_the_tinh": true
       },
@@ -1971,7 +1971,7 @@
       },
       "y_goc_tom_tat": "Năm gặp Thiên Việt (hoặc Khôi): được người trên để ý, được nâng lên dù lá gốc không có Quyền.",
       "loi_doi_thuong": "Năm có nét này, người trên dễ để ý và nâng đỡ bạn; cơ hội thường đến qua lời giới thiệu.",
-      "viec_nen_lam": "Chủ động báo kết quả công việc cho cấp trên trực tiếp mỗi tháng.",
+      "viec_nen_lam": "Chủ động báo kết quả việc mình làm cho người phụ trách trực tiếp mỗi tháng.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
       "trung_voi": "tuvi_doi_song_kb.nhom_sao_chi_tiet.Thiên Việt",
@@ -2354,8 +2354,13 @@
       "loai": "thoi_diem",
       "dieu_kien": {
         "sao": [
-          "Vũ Khúc",
-          "Phá Quân"
+          "Vũ Khúc"
+        ],
+        "chi": [
+          "Thìn",
+          "Tuất",
+          "Sửu",
+          "Mùi"
         ],
         "lop": "dai_han",
         "co_the_tinh": true
@@ -2496,7 +2501,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Năm đi vào Thiên Di là động, có di chuyển, không cần đợi Thiên Mã.",
-      "loi_doi_thuong": "Năm dễ có chuyện di chuyển: đổi chỗ làm, chuyển nhà, đi công tác dài.",
+      "loi_doi_thuong": "Năm dễ có chuyện di chuyển: đổi chỗ học hay chỗ làm, chuyển nhà, đi xa dài ngày.",
       "viec_nen_lam": "Chuẩn bị giấy tờ và một khoản quỹ cho việc di chuyển từ đầu năm.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": true,
@@ -2704,7 +2709,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Phụ Mẫu có Lộc: cha mẹ làm buôn bán, có tiền cho con.",
-      "loi_doi_thuong": "Gia đình bạn có nền làm ăn; bạn dễ được cha mẹ hỗ trợ về tiền hoặc vốn ban đầu.",
+      "loi_doi_thuong": "Gia đình bạn có nền làm ăn; bạn dễ được cha mẹ hỗ trợ về tiền khi bắt đầu một việc của mình.",
       "viec_nen_lam": "Nhận hỗ trợ kèm kế hoạch rõ ràng và báo lại kết quả cho cha mẹ.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
@@ -3090,8 +3095,8 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Hôn nhân phải 'qua Kỵ' mới tốt: cưới sau khi đã đi qua giai đoạn có Hoá Kỵ thì bền, cưới trước đó dễ trắc trở.",
-      "loi_doi_thuong": "Có trường phái cho rằng quyết định cưới sau khi đã đi qua một giai đoạn nhiều trắc trở thì bền hơn cưới ngay giữa lúc trắc trở.",
-      "viec_nen_lam": "Nếu đang ở giai đoạn nhiều bất ổn, chưa vội quyết định lớn; dùng thời gian đó để hiểu nhau thêm.",
+      "loi_doi_thuong": "Giai đoạn này chuyện đôi lứa dễ vướng trắc trở; có trường phái cho rằng quyết định cưới sau khi giai đoạn này qua đi thì bền hơn.",
+      "viec_nen_lam": "Chưa vội quyết định lớn trong giai đoạn này; dùng thời gian để hiểu nhau thêm.",
       "co_trong_co_thu": false,
       "rieng_phai": true,
       "trung_voi": null,
@@ -3174,8 +3179,7 @@
       "dieu_kien": {
         "cung": "Tử Nữ",
         "sao_mot_trong": [
-          "Thiên Mã",
-          "Thất Sát"
+          "Thiên Mã"
         ],
         "co_the_tinh": true
       },
@@ -3216,16 +3220,7 @@
       "loai": "nghe_nghiep",
       "dieu_kien": {
         "cung": "Nô Bộc",
-        "sao_mot_trong": [
-          "Kình Dương",
-          "Đà La",
-          "Hỏa Tinh",
-          "Linh Tinh",
-          "Địa Không",
-          "Địa Kiếp",
-          "Hoá Kỵ",
-          "Cự Môn"
-        ],
+        "gap": "nhieu_sat_hoac_ky",
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Nô Bộc toàn sao hao, sát, Kỵ hay Cự Môn: hùn hạp với bạn thành thù, đứng ra bảo lãnh cũng không nên.",
@@ -3329,7 +3324,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Hỏa Tinh ở Điền Trạch (hay Thái Dương ở Hợi rơi vào Điền Trạch): nhà dễ gặp lửa.",
-      "loi_doi_thuong": "Sách xưa nhắc nhà có nét này nên để ý an toàn lửa và điện.",
+      "loi_doi_thuong": "Có trường phái nhắc nhà có nét này nên để ý an toàn lửa và điện.",
       "viec_nen_lam": "Kiểm tra dây điện, bếp ga định kỳ và để bình chữa cháy ở nơi dễ lấy.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": true,
@@ -3339,7 +3334,7 @@
       "trang_thai": "nhap",
       "can_duyet": true,
       "hien_thi": "goc_nhin_khac",
-      "loi_ro": "Sách xưa nhắc nhà của bạn nên để ý an toàn lửa và điện."
+      "loi_ro": "Có trường phái nhắc nhà của bạn nên để ý an toàn lửa và điện."
     },
     {
       "id": "yb.cung.dien_trach_kinh_da",
@@ -3385,7 +3380,8 @@
       "school_id": "tam_hop_hien_dai",
       "trang_thai": "nhap",
       "can_duyet": true,
-      "hien_thi": "goc_nhin_khac"
+      "hien_thi": "goc_nhin_khac",
+      "chi_nguoi_lon": true
     },
     {
       "id": "yb.cung.dien_trach_tu_phu",
@@ -3409,7 +3405,8 @@
       "school_id": "tam_hop_hien_dai",
       "trang_thai": "nhap",
       "can_duyet": true,
-      "hien_thi": "hop"
+      "hien_thi": "hop",
+      "chi_nguoi_lon": true
     },
     {
       "id": "yb.cung.than_tai_bach_giu_nghe",
@@ -3680,8 +3677,8 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Đại hạn có Lộc mà đối diện có Quyền (hay ngược lại): giai đoạn đứng ra tự làm chủ.",
-      "loi_doi_thuong": "Giai đoạn này hợp để tự đứng ra làm chủ hoặc mở việc riêng.",
-      "viec_nen_lam": "Chuẩn bị kế hoạch và vốn ngay năm đầu giai đoạn để kịp dùng thời điểm thuận.",
+      "loi_doi_thuong": "Giai đoạn này hợp để tự đứng ra cầm trịch một việc của riêng mình.",
+      "viec_nen_lam": "Chuẩn bị kế hoạch và nguồn lực ngay năm đầu giai đoạn để kịp dùng thời điểm thuận.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
       "trung_voi": null,
@@ -3778,7 +3775,7 @@
       },
       "y_goc_tom_tat": "Đại hạn có Hoá Kỵ: mười năm nhiều việc không thuận; mới ra trường đi làm công dễ bực bội rồi bỏ.",
       "loi_doi_thuong": "Giai đoạn này nhiều việc không theo ý muốn; bạn dễ chán và muốn bỏ ngang.",
-      "viec_nen_lam": "Đặt mốc đánh giá sau một năm thay vì bỏ việc khi đang bực.",
+      "viec_nen_lam": "Đặt mốc xem lại sau một năm thay vì bỏ ngang khi đang bực.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": false,
       "trung_voi": "tuvi_doi_song_kb.dai_han",
@@ -3887,7 +3884,7 @@
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Hồng Loan ở Tử Nữ: cưới vì con, thường có con trước.",
-      "loi_doi_thuong": "Có trường phái đọc rằng chuyện con cái có thể đến trước hoặc thúc đẩy quyết định cưới.",
+      "loi_doi_thuong": "Chuyện con cái dễ là điều hai người bàn sớm và ảnh hưởng nhiều tới quyết định cưới.",
       "viec_nen_lam": "Nói chuyện với người ấy về con cái và kế hoạch gia đình từ sớm.",
       "co_trong_co_thu": "khong_ro",
       "rieng_phai": true,
@@ -4703,10 +4700,7 @@
           "Đà La",
           "Kình Dương"
         ],
-        "lop": [
-          "goc",
-          "dai_han"
-        ],
+        "lop": "dai_han",
         "co_the_tinh": true
       },
       "y_goc_tom_tat": "Tật Ách có Đà La (hay Kình Dương) và đại hạn đi tới đó: sách cũ đọc rất nặng về thân thể trong giai đoạn ấy.",

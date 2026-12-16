@@ -1,210 +1,261 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi",
 "cau": {
 "benh_he/Hỏa/0": [
+0,
 0,
 0
 ],
 "benh_he/Kim/0": [
 0,
+0,
 0
 ],
 "benh_he/Mộc/0": [
+0,
 0,
 0
 ],
 "benh_he/Thổ/5": [
 0,
+0,
 0
 ],
 "benh_he/Thủy/0": [
+0,
 0,
 0
 ],
 "he_co_quan/Hỏa/benh": [
 0,
+0,
 0
 ],
 "he_co_quan/Hỏa/he": [
+0,
 0,
 0
 ],
 "he_co_quan/Hỏa/kham": [
 0,
+0,
 0
 ],
 "he_co_quan/Kim/benh": [
 84,
-11
+11,
+84
 ],
 "he_co_quan/Mộc/benh": [
 133,
-22
+22,
+133
 ],
 "he_co_quan/Thổ/benh": [
 139,
-20
+20,
+139
 ],
 "he_co_quan/Thủy/benh": [
 128,
-21
+21,
+128
 ],
 "mau/cap_cuu": [
+0,
 0,
 0
 ],
 "mau/giai_doan": [
 343,
-20
+20,
+343
 ],
 "mau/he_chart": [
+0,
 0,
 0
 ],
 "mau/he_chart_benh": [
 0,
+0,
 0
 ],
 "mau/hoi_benh": [
+0,
 0,
 0
 ],
 "mau/hoi_benh_chung": [
 0,
+0,
 0
 ],
 "mau/hoi_tam_than": [
+0,
 0,
 0
 ],
 "mau/kham_benh": [
 1000,
-150
+150,
+1000
 ],
 "mau/kham_benh_cau": [
 1000,
-150
+150,
+1000
 ],
 "mau/khong_nam": [
+0,
 0,
 0
 ],
 "mau/mien_tru": [
 876,
-125
+125,
+875
 ],
 "mau/nam": [
-848,
-120
+838,
+120,
+838
 ],
 "mau/nam_benh": [
-857,
-121
+849,
+121,
+849
 ],
 "mau/nam_chung": [
+0,
 0,
 0
 ],
 "mau/nam_nay": [
-523,
-36
+525,
+36,
+525
 ],
 "mau/nam_nay_benh": [
-850,
-120
+840,
+120,
+840
 ],
 "mau/nam_nay_chung": [
+0,
 0,
 0
 ],
 "mau/nguoi_than": [
 0,
+0,
 0
 ],
 "nam_ca_nhan/4/ly_do": [
+0,
 0,
 0
 ],
 "nam_ca_nhan/7/ly_do": [
 0,
+0,
 0
 ],
 "nam_ca_nhan/8/ly_do": [
+0,
 0,
 0
 ],
 "quai_bo_phan/Càn/kham": [
 0,
+0,
 0
 ],
 "quai_bo_phan/Tốn/he": [
+0,
 0,
 0
 ],
 "quai_bo_phan/Tốn/kham": [
 0,
+0,
 0
 ],
 "sao_tuvi/Cự Môn/benh": [
 80,
-14
+14,
+80
 ],
 "sao_tuvi/Cự Môn/he": [
 80,
-14
+14,
+80
 ],
 "sao_tuvi/Liêm Trinh/benh": [
 113,
-12
+12,
+113
 ],
 "sao_tuvi/Liêm Trinh/kham": [
 113,
-12
+12,
+113
 ],
 "sao_tuvi/Thiên Cơ/benh": [
 133,
-22
+22,
+133
 ],
 "sao_tuvi/Thiên Lương/benh": [
 139,
-20
+20,
+139
 ],
 "sao_tuvi/Thiên Phủ/benh": [
 42,
-4
+4,
+42
 ],
 "sao_tuvi/Thiên Tướng/benh": [
 32,
-7
+7,
+32
 ],
 "sao_tuvi/Thiên Đồng/benh": [
 128,
-21
+21,
+128
 ],
 "sao_tuvi/Thái Dương/benh": [
 118,
-18
+18,
+118
 ],
 "sao_tuvi/Thái Âm/benh": [
 80,
-14
+14,
+80
 ],
 "sao_tuvi/Thất Sát/benh": [
 39,
-8
+8,
+39
 ],
 "sao_tuvi/Thất Sát/he": [
 39,
-8
+8,
+39
 ],
 "sao_tuvi/Tử Vi/benh": [
 139,
-20
+20,
+139
 ],
 "sao_tuvi/Vũ Khúc/benh": [
 84,
-11
+11,
+84
 ]
 },
 "so_la": 1000,

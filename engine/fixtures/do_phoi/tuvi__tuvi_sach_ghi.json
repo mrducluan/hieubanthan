@@ -1,4588 +1,5734 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi",
 "cau": {
 "muc/Cự Môn/Huynh Đệ/0/ham_y": [
 43,
-0
+0,
+43
 ],
 "muc/Cự Môn/Huynh Đệ/0/viec": [
 43,
-0
+0,
+43
 ],
 "muc/Cự Môn/Huynh Đệ/0/y": [
 43,
-0
+0,
+43
 ],
 "muc/Cự Môn/Huynh Đệ/1/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Cự Môn/Huynh Đệ/1/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Cự Môn/Huynh Đệ/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Cự Môn/Mệnh/0/ham_y": [
 74,
-6
+6,
+0
 ],
 "muc/Cự Môn/Mệnh/0/viec": [
 74,
-6
+6,
+0
 ],
 "muc/Cự Môn/Mệnh/0/y": [
 74,
-6
+6,
+0
 ],
 "muc/Cự Môn/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Mệnh/2/ham_y": [
 16,
-2
+2,
+0
 ],
 "muc/Cự Môn/Mệnh/2/viec": [
 16,
-2
+2,
+0
 ],
 "muc/Cự Môn/Mệnh/2/y": [
 16,
-2
+2,
+0
 ],
 "muc/Cự Môn/Nô Bộc/0/ham_y": [
 40,
-8
+8,
+40
 ],
 "muc/Cự Môn/Nô Bộc/0/viec": [
 40,
-8
+8,
+40
 ],
 "muc/Cự Môn/Nô Bộc/0/y": [
 40,
-8
+8,
+40
 ],
 "muc/Cự Môn/Nô Bộc/1/y": [
 14,
-4
+4,
+14
 ],
 "muc/Cự Môn/Phu Thê/0/ham_y": [
 77,
-0
+0,
+77
 ],
 "muc/Cự Môn/Phu Thê/0/viec": [
 77,
-0
+0,
+77
 ],
 "muc/Cự Môn/Phu Thê/0/y": [
 77,
-0
+0,
+77
 ],
 "muc/Cự Môn/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Cự Môn/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Phu Thê/2/y": [
 8,
-0
+0,
+8
 ],
 "muc/Cự Môn/Phúc Đức/0/ham_y": [
 75,
-11
+11,
+0
 ],
 "muc/Cự Môn/Phúc Đức/0/viec": [
 75,
-11
+11,
+0
 ],
 "muc/Cự Môn/Phúc Đức/0/y": [
 75,
-11
+11,
+0
 ],
 "muc/Cự Môn/Phúc Đức/1/y": [
 14,
-2
+2,
+14
 ],
 "muc/Cự Môn/Phụ Mẫu/0/ham_y": [
 22,
-0
+0,
+22
 ],
 "muc/Cự Môn/Phụ Mẫu/0/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Cự Môn/Phụ Mẫu/0/y": [
 22,
-0
+0,
+22
 ],
 "muc/Cự Môn/Phụ Mẫu/1/ham_y": [
 13,
-0
+0,
+13
 ],
 "muc/Cự Môn/Phụ Mẫu/1/viec": [
 13,
-0
+0,
+13
 ],
 "muc/Cự Môn/Phụ Mẫu/1/y": [
 54,
-0
+0,
+53
 ],
 "muc/Cự Môn/Quan Lộc/0/doi_chieu/khac": [
 23,
-0
+0,
+23
 ],
 "muc/Cự Môn/Quan Lộc/0/y": [
 23,
-0
+0,
+23
 ],
 "muc/Cự Môn/Quan Lộc/1/ham_y": [
 18,
-0
+0,
+18
 ],
 "muc/Cự Môn/Quan Lộc/1/viec": [
 18,
-0
+0,
+18
 ],
 "muc/Cự Môn/Quan Lộc/1/y": [
 18,
-0
+0,
+18
 ],
 "muc/Cự Môn/Quan Lộc/2/y": [
 2,
-0
+0,
+2
 ],
 "muc/Cự Môn/Quan Lộc/3/y": [
 11,
-0
+0,
+11
 ],
 "muc/Cự Môn/Thiên Di/0/ham_y": [
 65,
-10
+10,
+65
 ],
 "muc/Cự Môn/Thiên Di/0/viec": [
 65,
-10
+10,
+65
 ],
 "muc/Cự Môn/Thiên Di/0/y": [
 65,
-10
+10,
+65
 ],
 "muc/Cự Môn/Thiên Di/1/ham_y": [
 11,
-1
+1,
+11
 ],
 "muc/Cự Môn/Thiên Di/1/viec": [
 11,
-1
+1,
+11
 ],
 "muc/Cự Môn/Thiên Di/1/y": [
 11,
-1
+1,
+11
 ],
 "muc/Cự Môn/Tài Bạch/0/y": [
 75,
-0
+0,
+75
 ],
 "muc/Cự Môn/Tài Bạch/1/ham_y": [
 14,
-0
+0,
+14
 ],
 "muc/Cự Môn/Tài Bạch/1/viec": [
 14,
-0
+0,
+14
 ],
 "muc/Cự Môn/Tài Bạch/1/y": [
 14,
-0
+0,
+14
 ],
 "muc/Cự Môn/Tài Bạch/2/y": [
 7,
-0
+0,
+7
 ],
 "muc/Cự Môn/Tài Bạch/3/y": [
 13,
-0
+0,
+13
 ],
 "muc/Cự Môn/Tật Ách/0/ham_y": [
 57,
-0
+0,
+57
 ],
 "muc/Cự Môn/Tật Ách/0/viec": [
 57,
-0
+0,
+57
 ],
 "muc/Cự Môn/Tật Ách/0/y": [
 57,
-0
+0,
+57
 ],
 "muc/Cự Môn/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Cự Môn/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Cự Môn/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Cự Môn/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Cự Môn/Tử Nữ/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Cự Môn/Tử Nữ/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Cự Môn/Tử Nữ/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Cự Môn/Điền Trạch/0/y": [
 39,
-7
+7,
+39
 ],
 "muc/Cự Môn/Điền Trạch/1/ham_y": [
 31,
-4
+4,
+31
 ],
 "muc/Cự Môn/Điền Trạch/1/viec": [
 31,
-4
+4,
+31
 ],
 "muc/Cự Môn/Điền Trạch/1/y": [
 31,
-4
+4,
+31
 ],
 "muc/Cự Môn/Điền Trạch/2/y": [
 14,
-4
+4,
+14
 ],
 "muc/Hỏa Tinh/Huynh Đệ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Huynh Đệ/0/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Hỏa Tinh/Huynh Đệ/0/y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Huynh Đệ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Huynh Đệ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Huynh Đệ/1/y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/0/viec": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/0/y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/1/y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/0/viec": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/0/y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Phu Thê/1/y": [
 84,
-0
+0,
+84
 ],
 "muc/Hỏa Tinh/Phụ Mẫu/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Phụ Mẫu/0/viec": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Phụ Mẫu/0/y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Hỏa Tinh/Tử Nữ/1/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/0/y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Huynh Đệ/1/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Mệnh/0/y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Mệnh/2/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Mệnh/2/viec": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Mệnh/2/y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Phu Thê/0/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/0/viec": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/0/y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Tật Ách/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Tật Ách/0/viec": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Tật Ách/0/y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Hữu Bật/Tử Nữ/1/y": [
 5,
-0
+0,
+5
 ],
 "muc/Kình Dương/Huynh Đệ/0/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Kình Dương/Huynh Đệ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Huynh Đệ/0/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Mệnh/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Mệnh/0/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Mệnh/0/y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Mệnh/1/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phu Thê/0/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Kình Dương/Phu Thê/0/viec": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phu Thê/0/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/0/viec": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/0/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tật Ách/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tật Ách/0/viec": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tật Ách/0/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Kình Dương/Tử Nữ/1/y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/0/y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Huynh Đệ/1/y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Mệnh/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Mệnh/0/viec": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Mệnh/0/y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Mệnh/2/ham_y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Mệnh/2/viec": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Mệnh/2/y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Phu Thê/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Phu Thê/0/viec": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Phu Thê/0/y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Phụ Mẫu/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Phụ Mẫu/0/viec": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Phụ Mẫu/0/y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Tật Ách/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Tật Ách/0/viec": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Tật Ách/0/y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Linh Tinh/Tử Nữ/1/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Huynh Đệ/0/ham_y": [
 25,
-0
+0,
+25
 ],
 "muc/Liêm Trinh/Huynh Đệ/0/viec": [
 25,
-0
+0,
+25
 ],
 "muc/Liêm Trinh/Huynh Đệ/0/y": [
 194,
-0
+0,
+194
 ],
 "muc/Liêm Trinh/Huynh Đệ/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Liêm Trinh/Huynh Đệ/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Liêm Trinh/Huynh Đệ/1/y": [
 12,
-0
+0,
+12
 ],
 "muc/Liêm Trinh/Mệnh/0/ham_y": [
 89,
-16
+16,
+0
 ],
 "muc/Liêm Trinh/Mệnh/0/viec": [
 89,
-16
+16,
+0
 ],
 "muc/Liêm Trinh/Mệnh/0/y": [
 89,
-16
+16,
+0
 ],
 "muc/Liêm Trinh/Mệnh/1/y": [
 61,
-10
+10,
+0
 ],
 "muc/Liêm Trinh/Mệnh/2/ham_y": [
 22,
-2
+2,
+8
 ],
 "muc/Liêm Trinh/Mệnh/2/viec": [
 14,
-2
+2,
+0
 ],
 "muc/Liêm Trinh/Mệnh/2/y": [
 14,
-2
+2,
+0
 ],
 "muc/Liêm Trinh/Nô Bộc/0/y": [
 41,
-3
+3,
+41
 ],
 "muc/Liêm Trinh/Nô Bộc/1/ham_y": [
 28,
-6
+6,
+28
 ],
 "muc/Liêm Trinh/Nô Bộc/1/viec": [
 28,
-6
+6,
+28
 ],
 "muc/Liêm Trinh/Nô Bộc/1/y": [
 28,
-6
+6,
+28
 ],
 "muc/Liêm Trinh/Phu Thê/0/ham_y": [
 65,
-0
+0,
+65
 ],
 "muc/Liêm Trinh/Phu Thê/0/viec": [
 65,
-0
+0,
+65
 ],
 "muc/Liêm Trinh/Phu Thê/0/y": [
 65,
-0
+0,
+65
 ],
 "muc/Liêm Trinh/Phu Thê/1/ham_y": [
 39,
-0
+0,
+39
 ],
 "muc/Liêm Trinh/Phu Thê/1/viec": [
 39,
-0
+0,
+39
 ],
 "muc/Liêm Trinh/Phu Thê/1/y": [
 39,
-0
+0,
+39
 ],
 "muc/Liêm Trinh/Phúc Đức/0/y": [
 20,
-3
+3,
+0
 ],
 "muc/Liêm Trinh/Phúc Đức/1/ham_y": [
 3,
-1
+1,
+0
 ],
 "muc/Liêm Trinh/Phúc Đức/1/viec": [
 3,
-1
+1,
+0
 ],
 "muc/Liêm Trinh/Phúc Đức/1/y": [
 3,
-1
+1,
+0
 ],
 "muc/Liêm Trinh/Phụ Mẫu/0/ham_y": [
 68,
-0
+0,
+68
 ],
 "muc/Liêm Trinh/Phụ Mẫu/0/viec": [
 68,
-0
+0,
+68
 ],
 "muc/Liêm Trinh/Phụ Mẫu/0/y": [
 68,
-0
+0,
+68
 ],
 "muc/Liêm Trinh/Phụ Mẫu/1/ham_y": [
 6,
-0
+0,
+6
 ],
 "muc/Liêm Trinh/Phụ Mẫu/1/viec": [
 6,
-0
+0,
+6
 ],
 "muc/Liêm Trinh/Phụ Mẫu/1/y": [
 87,
-0
+0,
+84
 ],
 "muc/Liêm Trinh/Quan Lộc/0/ham_y": [
 36,
-0
+0,
+36
 ],
 "muc/Liêm Trinh/Quan Lộc/0/viec": [
 36,
-0
+0,
+36
 ],
 "muc/Liêm Trinh/Quan Lộc/0/y": [
 36,
-0
+0,
+36
 ],
 "muc/Liêm Trinh/Quan Lộc/1/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Quan Lộc/2/y": [
 11,
-0
+0,
+11
 ],
 "muc/Liêm Trinh/Quan Lộc/3/y": [
 12,
-0
+0,
+12
 ],
 "muc/Liêm Trinh/Thiên Di/0/y": [
 84,
-16
+16,
+84
 ],
 "muc/Liêm Trinh/Thiên Di/1/ham_y": [
 7,
-0
+0,
+7
 ],
 "muc/Liêm Trinh/Thiên Di/1/viec": [
 7,
-0
+0,
+7
 ],
 "muc/Liêm Trinh/Thiên Di/1/y": [
 7,
-0
+0,
+7
 ],
 "muc/Liêm Trinh/Thiên Di/2/y": [
 11,
-2
+2,
+11
 ],
 "muc/Liêm Trinh/Tài Bạch/0/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Tài Bạch/1/ham_y": [
 5,
-0
+0,
+5
 ],
 "muc/Liêm Trinh/Tài Bạch/1/viec": [
 5,
-0
+0,
+5
 ],
 "muc/Liêm Trinh/Tài Bạch/1/y": [
 5,
-0
+0,
+5
 ],
 "muc/Liêm Trinh/Tài Bạch/2/y": [
 9,
-0
+0,
+9
 ],
 "muc/Liêm Trinh/Tài Bạch/3/y": [
 13,
-0
+0,
+13
 ],
 "muc/Liêm Trinh/Tật Ách/0/ham_y": [
 88,
-0
+0,
+88
 ],
 "muc/Liêm Trinh/Tật Ách/0/viec": [
 88,
-0
+0,
+88
 ],
 "muc/Liêm Trinh/Tật Ách/0/y": [
 88,
-0
+0,
+88
 ],
 "muc/Liêm Trinh/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Liêm Trinh/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Liêm Trinh/Tử Nữ/1/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Điền Trạch/0/ham_y": [
 71,
-11
+11,
+71
 ],
 "muc/Liêm Trinh/Điền Trạch/0/viec": [
 71,
-11
+11,
+71
 ],
 "muc/Liêm Trinh/Điền Trạch/0/y": [
 71,
-11
+11,
+71
 ],
 "muc/Liêm Trinh/Điền Trạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Liêm Trinh/Điền Trạch/2/y": [
 6,
-0
+0,
+6
 ],
 "muc/Lộc Tồn/Huynh Đệ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Huynh Đệ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Huynh Đệ/0/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/0/y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/1/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/2/ham_y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/2/viec": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Mệnh/2/y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/0/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/0/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/1/viec": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phu Thê/1/y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/0/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/0/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/1/viec": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Phụ Mẫu/1/y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/0/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/0/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/1/viec": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tật Ách/1/y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Lộc Tồn/Tử Nữ/1/y": [
 0,
+0,
 0
 ],
 "muc/Phá Quân/Huynh Đệ/0/ham_y": [
 3,
-0
+0,
+3
 ],
 "muc/Phá Quân/Huynh Đệ/0/viec": [
 43,
-0
+0,
+43
 ],
 "muc/Phá Quân/Huynh Đệ/0/y": [
 3,
-0
+0,
+3
 ],
 "muc/Phá Quân/Huynh Đệ/1/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Phá Quân/Huynh Đệ/1/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Phá Quân/Huynh Đệ/1/y": [
 12,
-0
+0,
+12
 ],
 "muc/Phá Quân/Mệnh/0/ham_y": [
 82,
-15
+15,
+0
 ],
 "muc/Phá Quân/Mệnh/0/viec": [
 82,
-15
+15,
+0
 ],
 "muc/Phá Quân/Mệnh/0/y": [
 82,
-15
+15,
+0
 ],
 "muc/Phá Quân/Mệnh/1/y": [
 9,
-3
+3,
+0
 ],
 "muc/Phá Quân/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Phá Quân/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Phá Quân/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Phá Quân/Nô Bộc/0/y": [
 36,
-3
+3,
+36
 ],
 "muc/Phá Quân/Nô Bộc/1/ham_y": [
 38,
-5
+5,
+38
 ],
 "muc/Phá Quân/Nô Bộc/1/viec": [
 38,
-5
+5,
+38
 ],
 "muc/Phá Quân/Nô Bộc/1/y": [
 38,
-5
+5,
+38
 ],
 "muc/Phá Quân/Nô Bộc/2/y": [
 15,
-0
+0,
+15
 ],
 "muc/Phá Quân/Phu Thê/0/ham_y": [
 68,
-0
+0,
+68
 ],
 "muc/Phá Quân/Phu Thê/0/viec": [
 68,
-0
+0,
+68
 ],
 "muc/Phá Quân/Phu Thê/0/y": [
 68,
-0
+0,
+68
 ],
 "muc/Phá Quân/Phu Thê/1/y": [
 10,
-0
+0,
+10
 ],
 "muc/Phá Quân/Phúc Đức/0/ham_y": [
 68,
-9
+9,
+0
 ],
 "muc/Phá Quân/Phúc Đức/0/viec": [
 68,
-9
+9,
+0
 ],
 "muc/Phá Quân/Phúc Đức/0/y": [
 68,
-9
+9,
+0
 ],
 "muc/Phá Quân/Phúc Đức/1/doi_chieu/khac": [
 12,
-4
+4,
+0
 ],
 "muc/Phá Quân/Phúc Đức/1/y": [
 12,
-4
+4,
+0
 ],
 "muc/Phá Quân/Phụ Mẫu/0/ham_y": [
 56,
-0
+0,
+56
 ],
 "muc/Phá Quân/Phụ Mẫu/0/viec": [
 56,
-0
+0,
+56
 ],
 "muc/Phá Quân/Phụ Mẫu/0/y": [
 56,
-0
+0,
+56
 ],
 "muc/Phá Quân/Phụ Mẫu/1/ham_y": [
 1,
-0
+0,
+1
 ],
 "muc/Phá Quân/Phụ Mẫu/1/viec": [
 1,
-0
+0,
+1
 ],
 "muc/Phá Quân/Phụ Mẫu/1/y": [
 1,
-0
+0,
+1
 ],
 "muc/Phá Quân/Quan Lộc/0/y": [
 20,
-0
+0,
+20
 ],
 "muc/Phá Quân/Quan Lộc/1/ham_y": [
 17,
-0
+0,
+17
 ],
 "muc/Phá Quân/Quan Lộc/1/viec": [
 17,
-0
+0,
+17
 ],
 "muc/Phá Quân/Quan Lộc/1/y": [
 17,
-0
+0,
+17
 ],
 "muc/Phá Quân/Quan Lộc/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Phá Quân/Quan Lộc/3/y": [
 17,
-0
+0,
+17
 ],
 "muc/Phá Quân/Thiên Di/0/ham_y": [
 26,
-5
+5,
+26
 ],
 "muc/Phá Quân/Thiên Di/0/viec": [
 26,
-5
+5,
+26
 ],
 "muc/Phá Quân/Thiên Di/0/y": [
 26,
-5
+5,
+26
 ],
 "muc/Phá Quân/Thiên Di/1/ham_y": [
 14,
-3
+3,
+14
 ],
 "muc/Phá Quân/Thiên Di/1/viec": [
 14,
-3
+3,
+14
 ],
 "muc/Phá Quân/Thiên Di/1/y": [
 14,
-3
+3,
+14
 ],
 "muc/Phá Quân/Tài Bạch/0/doi_chieu/khac": [
 14,
-0
+0,
+14
 ],
 "muc/Phá Quân/Tài Bạch/0/y": [
 14,
-0
+0,
+14
 ],
 "muc/Phá Quân/Tài Bạch/1/ham_y": [
 10,
-0
+0,
+10
 ],
 "muc/Phá Quân/Tài Bạch/1/viec": [
 10,
-0
+0,
+10
 ],
 "muc/Phá Quân/Tài Bạch/1/y": [
 10,
-0
+0,
+10
 ],
 "muc/Phá Quân/Tài Bạch/2/y": [
 10,
-0
+0,
+10
 ],
 "muc/Phá Quân/Tật Ách/0/ham_y": [
 53,
-0
+0,
+53
 ],
 "muc/Phá Quân/Tật Ách/0/viec": [
 53,
-0
+0,
+53
 ],
 "muc/Phá Quân/Tật Ách/0/y": [
 53,
-0
+0,
+53
 ],
 "muc/Phá Quân/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Phá Quân/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Phá Quân/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Phá Quân/Tử Nữ/0/ham_y": [
 15,
-0
+0,
+15
 ],
 "muc/Phá Quân/Tử Nữ/0/viec": [
 15,
-0
+0,
+15
 ],
 "muc/Phá Quân/Tử Nữ/0/y": [
 15,
-0
+0,
+15
 ],
 "muc/Phá Quân/Tử Nữ/1/ham_y": [
 20,
-0
+0,
+20
 ],
 "muc/Phá Quân/Tử Nữ/1/viec": [
 20,
-0
+0,
+20
 ],
 "muc/Phá Quân/Tử Nữ/1/y": [
 20,
-0
+0,
+20
 ],
 "muc/Phá Quân/Điền Trạch/0/doi_chieu/khac": [
 18,
-2
+2,
+18
 ],
 "muc/Phá Quân/Điền Trạch/0/y": [
 18,
-2
+2,
+18
 ],
 "muc/Phá Quân/Điền Trạch/1/ham_y": [
 10,
-2
+2,
+10
 ],
 "muc/Phá Quân/Điền Trạch/1/viec": [
 10,
-2
+2,
+10
 ],
 "muc/Phá Quân/Điền Trạch/1/y": [
 10,
-2
+2,
+10
 ],
 "muc/Phá Quân/Điền Trạch/2/y": [
 14,
-0
+0,
+14
 ],
 "muc/Tham Lang/Huynh Đệ/0/ham_y": [
 38,
-0
+0,
+38
 ],
 "muc/Tham Lang/Huynh Đệ/0/viec": [
 38,
-0
+0,
+38
 ],
 "muc/Tham Lang/Huynh Đệ/0/y": [
 53,
-0
+0,
+53
 ],
 "muc/Tham Lang/Huynh Đệ/1/ham_y": [
 7,
-0
+0,
+7
 ],
 "muc/Tham Lang/Huynh Đệ/1/viec": [
 7,
-0
+0,
+7
 ],
 "muc/Tham Lang/Huynh Đệ/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Tham Lang/Mệnh/0/ham_y": [
 77,
-10
+10,
+0
 ],
 "muc/Tham Lang/Mệnh/0/viec": [
 77,
-10
+10,
+0
 ],
 "muc/Tham Lang/Mệnh/0/y": [
 77,
-10
+10,
+0
 ],
 "muc/Tham Lang/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Tham Lang/Mệnh/2/ham_y": [
 1,
+0,
 0
 ],
 "muc/Tham Lang/Mệnh/2/viec": [
 1,
+0,
 0
 ],
 "muc/Tham Lang/Mệnh/2/y": [
 1,
+0,
 0
 ],
 "muc/Tham Lang/Nô Bộc/0/ham_y": [
 27,
-5
+5,
+27
 ],
 "muc/Tham Lang/Nô Bộc/0/viec": [
 27,
-5
+5,
+27
 ],
 "muc/Tham Lang/Nô Bộc/0/y": [
 27,
-5
+5,
+27
 ],
 "muc/Tham Lang/Phu Thê/0/ham_y": [
 28,
-0
+0,
+28
 ],
 "muc/Tham Lang/Phu Thê/0/viec": [
 28,
-0
+0,
+28
 ],
 "muc/Tham Lang/Phu Thê/0/y": [
 28,
-0
+0,
+28
 ],
 "muc/Tham Lang/Phu Thê/1/ham_y": [
 3,
-0
+0,
+3
 ],
 "muc/Tham Lang/Phu Thê/1/viec": [
 3,
-0
+0,
+3
 ],
 "muc/Tham Lang/Phu Thê/1/y": [
 3,
-0
+0,
+3
 ],
 "muc/Tham Lang/Phu Thê/2/y": [
 11,
-0
+0,
+11
 ],
 "muc/Tham Lang/Phúc Đức/0/ham_y": [
 58,
-8
+8,
+0
 ],
 "muc/Tham Lang/Phúc Đức/0/viec": [
 58,
-8
+8,
+0
 ],
 "muc/Tham Lang/Phúc Đức/0/y": [
 81,
-16
+16,
+0
 ],
 "muc/Tham Lang/Phúc Đức/1/y": [
+0,
 0,
 0
 ],
 "muc/Tham Lang/Phụ Mẫu/0/ham_y": [
 39,
-0
+0,
+39
 ],
 "muc/Tham Lang/Phụ Mẫu/0/viec": [
 39,
-0
+0,
+39
 ],
 "muc/Tham Lang/Phụ Mẫu/0/y": [
 39,
-0
+0,
+39
 ],
 "muc/Tham Lang/Phụ Mẫu/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Tham Lang/Phụ Mẫu/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Tham Lang/Phụ Mẫu/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Tham Lang/Quan Lộc/0/doi_chieu/khac": [
 7,
-0
+0,
+7
 ],
 "muc/Tham Lang/Quan Lộc/0/y": [
 7,
-0
+0,
+7
 ],
 "muc/Tham Lang/Quan Lộc/1/ham_y": [
 15,
-0
+0,
+15
 ],
 "muc/Tham Lang/Quan Lộc/1/viec": [
 15,
-0
+0,
+15
 ],
 "muc/Tham Lang/Quan Lộc/1/y": [
 15,
-0
+0,
+15
 ],
 "muc/Tham Lang/Quan Lộc/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Tham Lang/Thiên Di/0/y": [
 41,
-5
+5,
+41
 ],
 "muc/Tham Lang/Thiên Di/1/ham_y": [
 5,
-2
+2,
+5
 ],
 "muc/Tham Lang/Thiên Di/1/viec": [
 5,
-2
+2,
+5
 ],
 "muc/Tham Lang/Thiên Di/1/y": [
 5,
-2
+2,
+5
 ],
 "muc/Tham Lang/Tài Bạch/0/y": [
 24,
-0
+0,
+24
 ],
 "muc/Tham Lang/Tài Bạch/1/ham_y": [
 40,
-0
+0,
+40
 ],
 "muc/Tham Lang/Tài Bạch/1/viec": [
 40,
-0
+0,
+40
 ],
 "muc/Tham Lang/Tài Bạch/1/y": [
 89,
-0
+0,
+88
 ],
 "muc/Tham Lang/Tài Bạch/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Tham Lang/Tử Nữ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tham Lang/Tử Nữ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Tham Lang/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Tham Lang/Tử Nữ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tham Lang/Tử Nữ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Tham Lang/Tử Nữ/1/y": [
 0,
+0,
 0
 ],
 "muc/Tham Lang/Điền Trạch/0/y": [
 19,
-2
+2,
+19
 ],
 "muc/Tham Lang/Điền Trạch/1/ham_y": [
 45,
-5
+5,
+45
 ],
 "muc/Tham Lang/Điền Trạch/1/viec": [
 45,
-5
+5,
+45
 ],
 "muc/Tham Lang/Điền Trạch/1/y": [
 45,
-5
+5,
+45
 ],
 "muc/Tham Lang/Điền Trạch/2/y": [
 24,
-2
+2,
+24
 ],
 "muc/Thiên Cơ/Huynh Đệ/0/ham_y": [
 40,
-0
+0,
+40
 ],
 "muc/Thiên Cơ/Huynh Đệ/0/viec": [
 43,
-0
+0,
+43
 ],
 "muc/Thiên Cơ/Huynh Đệ/0/y": [
 233,
-0
+0,
+233
 ],
 "muc/Thiên Cơ/Huynh Đệ/1/ham_y": [
 13,
-1
+1,
+13
 ],
 "muc/Thiên Cơ/Huynh Đệ/1/viec": [
 13,
-1
+1,
+13
 ],
 "muc/Thiên Cơ/Huynh Đệ/1/y": [
 13,
-1
+1,
+13
 ],
 "muc/Thiên Cơ/Mệnh/0/y": [
 85,
-11
+11,
+0
 ],
 "muc/Thiên Cơ/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Cơ/Mệnh/2/ham_y": [
 15,
-2
+2,
+0
 ],
 "muc/Thiên Cơ/Mệnh/2/viec": [
 15,
-2
+2,
+0
 ],
 "muc/Thiên Cơ/Mệnh/2/y": [
 15,
-2
+2,
+0
 ],
 "muc/Thiên Cơ/Nô Bộc/0/ham_y": [
 31,
-5
+5,
+31
 ],
 "muc/Thiên Cơ/Nô Bộc/0/viec": [
 31,
-5
+5,
+31
 ],
 "muc/Thiên Cơ/Nô Bộc/0/y": [
 31,
-5
+5,
+31
 ],
 "muc/Thiên Cơ/Nô Bộc/1/ham_y": [
 3,
-1
+1,
+3
 ],
 "muc/Thiên Cơ/Nô Bộc/1/viec": [
 3,
-1
+1,
+3
 ],
 "muc/Thiên Cơ/Nô Bộc/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Thiên Cơ/Phu Thê/0/y": [
 60,
-0
+0,
+60
 ],
 "muc/Thiên Cơ/Phu Thê/1/ham_y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Cơ/Phu Thê/1/viec": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Cơ/Phu Thê/1/y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Cơ/Phu Thê/2/y": [
 12,
-0
+0,
+12
 ],
 "muc/Thiên Cơ/Phu Thê/3/y": [
 6,
-0
+0,
+6
 ],
 "muc/Thiên Cơ/Phúc Đức/0/y": [
 80,
-7
+7,
+0
 ],
 "muc/Thiên Cơ/Phúc Đức/1/ham_y": [
 6,
+0,
 0
 ],
 "muc/Thiên Cơ/Phúc Đức/1/viec": [
 6,
+0,
 0
 ],
 "muc/Thiên Cơ/Phúc Đức/1/y": [
 20,
-0
+0,
+2
 ],
 "muc/Thiên Cơ/Phụ Mẫu/0/ham_y": [
 39,
-0
+0,
+39
 ],
 "muc/Thiên Cơ/Phụ Mẫu/0/viec": [
 39,
-0
+0,
+39
 ],
 "muc/Thiên Cơ/Phụ Mẫu/0/y": [
 59,
-0
+0,
+59
 ],
 "muc/Thiên Cơ/Phụ Mẫu/1/ham_y": [
 2,
-0
+0,
+2
 ],
 "muc/Thiên Cơ/Phụ Mẫu/1/viec": [
 2,
-0
+0,
+2
 ],
 "muc/Thiên Cơ/Phụ Mẫu/1/y": [
 2,
-0
+0,
+2
 ],
 "muc/Thiên Cơ/Quan Lộc/0/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Cơ/Quan Lộc/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Cơ/Quan Lộc/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Cơ/Quan Lộc/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Cơ/Quan Lộc/2/y": [
 16,
-0
+0,
+16
 ],
 "muc/Thiên Cơ/Thiên Di/0/y": [
 78,
-12
+12,
+78
 ],
 "muc/Thiên Cơ/Thiên Di/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Thiên Di/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Thiên Di/1/y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Thiên Di/2/y": [
 16,
-4
+4,
+16
 ],
 "muc/Thiên Cơ/Thiên Di/3/y": [
 6,
-1
+1,
+6
 ],
 "muc/Thiên Cơ/Tài Bạch/0/ham_y": [
 68,
-0
+0,
+68
 ],
 "muc/Thiên Cơ/Tài Bạch/0/viec": [
 68,
-0
+0,
+68
 ],
 "muc/Thiên Cơ/Tài Bạch/0/y": [
 68,
-0
+0,
+68
 ],
 "muc/Thiên Cơ/Tài Bạch/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Tài Bạch/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Tài Bạch/1/y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Cơ/Tài Bạch/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Thiên Cơ/Tài Bạch/3/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thiên Cơ/Tật Ách/0/ham_y": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Cơ/Tật Ách/0/viec": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Cơ/Tật Ách/0/y": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Cơ/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Cơ/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Cơ/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Cơ/Tử Nữ/0/ham_y": [
 37,
-0
+0,
+37
 ],
 "muc/Thiên Cơ/Tử Nữ/0/viec": [
 37,
-0
+0,
+37
 ],
 "muc/Thiên Cơ/Tử Nữ/0/y": [
 88,
-0
+0,
+88
 ],
 "muc/Thiên Cơ/Tử Nữ/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Cơ/Tử Nữ/1/viec": [
 5,
-0
+0,
+5
 ],
 "muc/Thiên Cơ/Tử Nữ/1/y": [
-210,
-13
+211,
+13,
+203
 ],
 "muc/Thiên Cơ/Điền Trạch/0/y": [
 78,
-14
+14,
+78
 ],
 "muc/Thiên Cơ/Điền Trạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Lương/Huynh Đệ/0/ham_y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Huynh Đệ/0/viec": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Huynh Đệ/0/y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Huynh Đệ/1/ham_y": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Lương/Huynh Đệ/1/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Lương/Huynh Đệ/1/y": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Lương/Mệnh/0/y": [
 84,
-10
+10,
+0
 ],
 "muc/Thiên Lương/Mệnh/1/y": [
 25,
-2
+2,
+0
 ],
 "muc/Thiên Lương/Mệnh/2/ham_y": [
 3,
+0,
 0
 ],
 "muc/Thiên Lương/Mệnh/2/viec": [
 3,
+0,
 0
 ],
 "muc/Thiên Lương/Mệnh/2/y": [
 3,
+0,
 0
 ],
 "muc/Thiên Lương/Nô Bộc/0/doi_chieu/khac": [
 12,
-2
+2,
+12
 ],
 "muc/Thiên Lương/Nô Bộc/0/y": [
 12,
-2
+2,
+12
 ],
 "muc/Thiên Lương/Nô Bộc/1/ham_y": [
 10,
-3
+3,
+10
 ],
 "muc/Thiên Lương/Nô Bộc/1/viec": [
 10,
-3
+3,
+10
 ],
 "muc/Thiên Lương/Nô Bộc/1/y": [
 10,
-3
+3,
+10
 ],
 "muc/Thiên Lương/Phu Thê/0/y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Phu Thê/1/y": [
 12,
-0
+0,
+12
 ],
 "muc/Thiên Lương/Phụ Mẫu/0/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Lương/Phụ Mẫu/0/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Lương/Phụ Mẫu/0/y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Lương/Phụ Mẫu/1/ham_y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Lương/Phụ Mẫu/1/viec": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Lương/Phụ Mẫu/1/y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Lương/Quan Lộc/0/y": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Lương/Quan Lộc/1/ham_y": [
 9,
-0
+0,
+9
 ],
 "muc/Thiên Lương/Quan Lộc/1/viec": [
 9,
-0
+0,
+9
 ],
 "muc/Thiên Lương/Quan Lộc/1/y": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Lương/Quan Lộc/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Thiên Lương/Quan Lộc/3/y": [
 13,
-0
+0,
+13
 ],
 "muc/Thiên Lương/Thiên Di/0/y": [
 78,
-11
+11,
+78
 ],
 "muc/Thiên Lương/Thiên Di/1/y": [
 6,
-1
+1,
+6
 ],
 "muc/Thiên Lương/Tài Bạch/0/y": [
 29,
-0
+0,
+29
 ],
 "muc/Thiên Lương/Tài Bạch/1/ham_y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Tài Bạch/1/viec": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Tài Bạch/1/y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Lương/Tài Bạch/2/y": [
 20,
-0
+0,
+20
 ],
 "muc/Thiên Lương/Tử Nữ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Lương/Tử Nữ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Lương/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Lương/Tử Nữ/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Lương/Tử Nữ/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Lương/Tử Nữ/1/y": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Lương/Điền Trạch/0/y": [
 46,
-6
+6,
+46
 ],
 "muc/Thiên Lương/Điền Trạch/1/y": [
 14,
-2
+2,
+14
 ],
 "muc/Thiên Lương/Điền Trạch/2/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Huynh Đệ/0/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Phủ/Huynh Đệ/0/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Phủ/Huynh Đệ/0/y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Phủ/Huynh Đệ/1/doi_chieu/khac": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Huynh Đệ/1/ham_y": [
 16,
-0
+0,
+16
 ],
 "muc/Thiên Phủ/Huynh Đệ/1/viec": [
 16,
-0
+0,
+16
 ],
 "muc/Thiên Phủ/Huynh Đệ/1/y": [
 235,
-13
+13,
+227
 ],
 "muc/Thiên Phủ/Mệnh/0/y": [
 83,
-15
+15,
+0
 ],
 "muc/Thiên Phủ/Mệnh/1/y": [
 1,
+0,
 0
 ],
 "muc/Thiên Phủ/Mệnh/2/ham_y": [
 26,
-5
+5,
+0
 ],
 "muc/Thiên Phủ/Mệnh/2/viec": [
 26,
-5
+5,
+0
 ],
 "muc/Thiên Phủ/Mệnh/2/y": [
 26,
-5
+5,
+0
 ],
 "muc/Thiên Phủ/Nô Bộc/0/y": [
 86,
-9
+9,
+86
 ],
 "muc/Thiên Phủ/Nô Bộc/1/ham_y": [
 31,
-4
+4,
+31
 ],
 "muc/Thiên Phủ/Nô Bộc/1/viec": [
 31,
-4
+4,
+31
 ],
 "muc/Thiên Phủ/Nô Bộc/1/y": [
 31,
-4
+4,
+31
 ],
 "muc/Thiên Phủ/Nô Bộc/2/y": [
 18,
-2
+2,
+18
 ],
 "muc/Thiên Phủ/Phu Thê/0/y": [
 67,
-0
+0,
+67
 ],
 "muc/Thiên Phủ/Phu Thê/1/ham_y": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Phủ/Phu Thê/1/viec": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Phủ/Phu Thê/1/y": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Phủ/Phúc Đức/0/y": [
 64,
-10
+10,
+0
 ],
 "muc/Thiên Phủ/Phúc Đức/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Phúc Đức/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Phủ/Phúc Đức/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Phụ Mẫu/0/y": [
 80,
-12
+12,
+80
 ],
 "muc/Thiên Phủ/Phụ Mẫu/1/ham_y": [
 23,
-0
+0,
+23
 ],
 "muc/Thiên Phủ/Phụ Mẫu/1/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Phủ/Phụ Mẫu/1/y": [
 85,
-0
+0,
+82
 ],
 "muc/Thiên Phủ/Quan Lộc/0/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Quan Lộc/1/doi_chieu/khac": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Phủ/Quan Lộc/1/ham_y": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Phủ/Quan Lộc/1/viec": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Phủ/Quan Lộc/1/y": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Phủ/Quan Lộc/2/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Thiên Di/0/y": [
 7,
-0
+0,
+7
 ],
 "muc/Thiên Phủ/Thiên Di/1/doi_chieu/khac": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Thiên Di/1/y": [
 0,
+0,
 0
 ],
 "muc/Thiên Phủ/Tài Bạch/0/ham_y": [
 28,
-0
+0,
+28
 ],
 "muc/Thiên Phủ/Tài Bạch/0/viec": [
 28,
-0
+0,
+28
 ],
 "muc/Thiên Phủ/Tài Bạch/0/y": [
 28,
-0
+0,
+28
 ],
 "muc/Thiên Phủ/Tài Bạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Tật Ách/0/ham_y": [
 38,
-0
+0,
+38
 ],
 "muc/Thiên Phủ/Tật Ách/0/viec": [
 38,
-0
+0,
+38
 ],
 "muc/Thiên Phủ/Tật Ách/0/y": [
 38,
-0
+0,
+38
 ],
 "muc/Thiên Phủ/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Phủ/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Thiên Phủ/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Thiên Phủ/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Thiên Phủ/Tử Nữ/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Phủ/Tử Nữ/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Phủ/Tử Nữ/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Thiên Phủ/Điền Trạch/0/y": [
 69,
-13
+13,
+69
 ],
 "muc/Thiên Phủ/Điền Trạch/1/ham_y": [
 27,
-5
+5,
+27
 ],
 "muc/Thiên Phủ/Điền Trạch/1/viec": [
 27,
-5
+5,
+27
 ],
 "muc/Thiên Phủ/Điền Trạch/1/y": [
 27,
-5
+5,
+27
 ],
 "muc/Thiên Phủ/Điền Trạch/2/y": [
 14,
-1
+1,
+14
 ],
 "muc/Thiên Tướng/Huynh Đệ/0/ham_y": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Tướng/Huynh Đệ/0/viec": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Tướng/Huynh Đệ/0/y": [
 25,
-0
+0,
+25
 ],
 "muc/Thiên Tướng/Huynh Đệ/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Tướng/Huynh Đệ/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Tướng/Huynh Đệ/1/y": [
 19,
-0
+0,
+19
 ],
 "muc/Thiên Tướng/Mệnh/0/y": [
 81,
-13
+13,
+0
 ],
 "muc/Thiên Tướng/Mệnh/1/y": [
 28,
-3
+3,
+0
 ],
 "muc/Thiên Tướng/Mệnh/2/ham_y": [
 5,
+0,
 0
 ],
 "muc/Thiên Tướng/Mệnh/2/viec": [
 5,
+0,
 0
 ],
 "muc/Thiên Tướng/Mệnh/2/y": [
 5,
+0,
 0
 ],
 "muc/Thiên Tướng/Nô Bộc/0/y": [
 16,
-5
+5,
+16
 ],
 "muc/Thiên Tướng/Nô Bộc/1/ham_y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Tướng/Nô Bộc/1/viec": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Tướng/Nô Bộc/1/y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Tướng/Phu Thê/0/y": [
 81,
-0
+0,
+81
 ],
 "muc/Thiên Tướng/Phu Thê/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Tướng/Phu Thê/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Tướng/Phu Thê/1/y": [
 19,
-0
+0,
+19
 ],
 "muc/Thiên Tướng/Phu Thê/2/y": [
 17,
-0
+0,
+17
 ],
 "muc/Thiên Tướng/Phúc Đức/0/y": [
 64,
-11
+11,
+0
 ],
 "muc/Thiên Tướng/Phúc Đức/1/ham_y": [
 8,
+0,
 0
 ],
 "muc/Thiên Tướng/Phúc Đức/1/viec": [
 8,
+0,
 0
 ],
 "muc/Thiên Tướng/Phúc Đức/1/y": [
 8,
+0,
 0
 ],
 "muc/Thiên Tướng/Phụ Mẫu/0/ham_y": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Tướng/Phụ Mẫu/0/viec": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Tướng/Phụ Mẫu/0/y": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Tướng/Phụ Mẫu/1/doi_chieu/khac": [
 5,
-0
+0,
+5
 ],
 "muc/Thiên Tướng/Phụ Mẫu/1/ham_y": [
 5,
-0
+0,
+5
 ],
 "muc/Thiên Tướng/Phụ Mẫu/1/viec": [
 5,
-0
+0,
+5
 ],
 "muc/Thiên Tướng/Phụ Mẫu/1/y": [
 43,
-0
+0,
+42
 ],
 "muc/Thiên Tướng/Quan Lộc/0/y": [
 34,
-0
+0,
+34
 ],
 "muc/Thiên Tướng/Quan Lộc/1/ham_y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Tướng/Quan Lộc/1/viec": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Tướng/Quan Lộc/1/y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Tướng/Quan Lộc/2/ham_y": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Tướng/Quan Lộc/2/viec": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Tướng/Quan Lộc/2/y": [
 10,
-0
+0,
+10
 ],
 "muc/Thiên Tướng/Quan Lộc/3/y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Tướng/Quan Lộc/4/y": [
 13,
-0
+0,
+13
 ],
 "muc/Thiên Tướng/Thiên Di/0/y": [
 75,
-12
+12,
+75
 ],
 "muc/Thiên Tướng/Thiên Di/1/ham_y": [
+1,
 1,
 1
 ],
 "muc/Thiên Tướng/Thiên Di/1/viec": [
 1,
+1,
 1
 ],
 "muc/Thiên Tướng/Thiên Di/1/y": [
+1,
 1,
 1
 ],
 "muc/Thiên Tướng/Thiên Di/2/y": [
 12,
-2
+2,
+12
 ],
 "muc/Thiên Tướng/Tài Bạch/0/y": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Tướng/Tài Bạch/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Tướng/Tài Bạch/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Tướng/Tài Bạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Tướng/Tài Bạch/2/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thiên Tướng/Tật Ách/0/ham_y": [
 37,
-0
+0,
+37
 ],
 "muc/Thiên Tướng/Tật Ách/0/viec": [
 37,
-0
+0,
+37
 ],
 "muc/Thiên Tướng/Tật Ách/0/y": [
 37,
-0
+0,
+37
 ],
 "muc/Thiên Tướng/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Tướng/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Tướng/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Tướng/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Thiên Tướng/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Thiên Tướng/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Thiên Tướng/Tử Nữ/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Tướng/Tử Nữ/1/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Thiên Tướng/Tử Nữ/1/y": [
 24,
-0
+0,
+24
 ],
 "muc/Thiên Tướng/Điền Trạch/0/y": [
 21,
-3
+3,
+21
 ],
 "muc/Thiên Tướng/Điền Trạch/1/ham_y": [
 6,
-2
+2,
+6
 ],
 "muc/Thiên Tướng/Điền Trạch/1/viec": [
 6,
-2
+2,
+6
 ],
 "muc/Thiên Tướng/Điền Trạch/1/y": [
 6,
-2
+2,
+6
 ],
 "muc/Thiên Đồng/Huynh Đệ/0/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Đồng/Huynh Đệ/0/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Đồng/Huynh Đệ/0/y": [
 8,
-0
+0,
+8
 ],
 "muc/Thiên Đồng/Huynh Đệ/1/ham_y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Đồng/Huynh Đệ/1/viec": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Đồng/Huynh Đệ/1/y": [
 1,
-0
+0,
+1
 ],
 "muc/Thiên Đồng/Mệnh/0/y": [
 83,
-9
+9,
+0
 ],
 "muc/Thiên Đồng/Mệnh/1/y": [
 17,
-4
+4,
+0
 ],
 "muc/Thiên Đồng/Mệnh/2/ham_y": [
 4,
+0,
 0
 ],
 "muc/Thiên Đồng/Mệnh/2/viec": [
 4,
+0,
 0
 ],
 "muc/Thiên Đồng/Mệnh/2/y": [
 4,
+0,
 0
 ],
 "muc/Thiên Đồng/Nô Bộc/0/y": [
 85,
-14
+14,
+85
 ],
 "muc/Thiên Đồng/Nô Bộc/1/ham_y": [
 17,
-4
+4,
+17
 ],
 "muc/Thiên Đồng/Nô Bộc/1/viec": [
 17,
-4
+4,
+17
 ],
 "muc/Thiên Đồng/Nô Bộc/1/y": [
 17,
-4
+4,
+17
 ],
 "muc/Thiên Đồng/Nô Bộc/2/y": [
 12,
-2
+2,
+12
 ],
 "muc/Thiên Đồng/Phu Thê/0/y": [
 88,
-0
+0,
+88
 ],
 "muc/Thiên Đồng/Phu Thê/1/ham_y": [
 18,
-0
+0,
+18
 ],
 "muc/Thiên Đồng/Phu Thê/1/viec": [
 18,
-0
+0,
+18
 ],
 "muc/Thiên Đồng/Phu Thê/1/y": [
 18,
-0
+0,
+18
 ],
 "muc/Thiên Đồng/Phu Thê/2/y": [
 11,
-0
+0,
+11
 ],
 "muc/Thiên Đồng/Phu Thê/3/y": [
 14,
-0
+0,
+14
 ],
 "muc/Thiên Đồng/Phúc Đức/0/y": [
 75,
-12
+12,
+0
 ],
 "muc/Thiên Đồng/Phúc Đức/1/doi_chieu/khac": [
 13,
-2
+2,
+0
 ],
 "muc/Thiên Đồng/Phúc Đức/1/ham_y": [
 13,
-2
+2,
+0
 ],
 "muc/Thiên Đồng/Phúc Đức/1/viec": [
 13,
-2
+2,
+0
 ],
 "muc/Thiên Đồng/Phúc Đức/1/y": [
 13,
-2
+2,
+0
 ],
 "muc/Thiên Đồng/Phụ Mẫu/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Phụ Mẫu/0/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Đồng/Phụ Mẫu/0/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Phụ Mẫu/1/ham_y": [
 17,
-0
+0,
+17
 ],
 "muc/Thiên Đồng/Phụ Mẫu/1/viec": [
 17,
-0
+0,
+17
 ],
 "muc/Thiên Đồng/Phụ Mẫu/1/y": [
 85,
-0
+0,
+82
 ],
 "muc/Thiên Đồng/Quan Lộc/0/doi_chieu/khac": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Quan Lộc/0/y": [
 0,
+0,
 0
 ],
 "muc/Thiên Đồng/Quan Lộc/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Thiên Di/0/y": [
 69,
-11
+11,
+69
 ],
 "muc/Thiên Đồng/Thiên Di/1/ham_y": [
 14,
-1
+1,
+14
 ],
 "muc/Thiên Đồng/Thiên Di/1/viec": [
 14,
-1
+1,
+14
 ],
 "muc/Thiên Đồng/Thiên Di/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Thiên Đồng/Thiên Di/2/y": [
 11,
-1
+1,
+11
 ],
 "muc/Thiên Đồng/Tài Bạch/0/y": [
 74,
-0
+0,
+74
 ],
 "muc/Thiên Đồng/Tài Bạch/1/ham_y": [
 11,
-0
+0,
+11
 ],
 "muc/Thiên Đồng/Tài Bạch/1/viec": [
 11,
-0
+0,
+11
 ],
 "muc/Thiên Đồng/Tài Bạch/1/y": [
 11,
-0
+0,
+11
 ],
 "muc/Thiên Đồng/Tài Bạch/2/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thiên Đồng/Tật Ách/0/ham_y": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Đồng/Tật Ách/0/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Thiên Đồng/Tật Ách/0/y": [
 34,
-0
+0,
+34
 ],
 "muc/Thiên Đồng/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thiên Đồng/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thiên Đồng/Tử Nữ/0/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Đồng/Tử Nữ/0/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Đồng/Tử Nữ/0/y": [
 4,
-0
+0,
+4
 ],
 "muc/Thiên Đồng/Tử Nữ/1/ham_y": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Đồng/Tử Nữ/1/viec": [
 15,
-0
+0,
+15
 ],
 "muc/Thiên Đồng/Tử Nữ/1/y": [
 31,
-0
+0,
+31
 ],
 "muc/Thiên Đồng/Điền Trạch/0/y": [
 89,
-16
+16,
+89
 ],
 "muc/Thiên Đồng/Điền Trạch/1/ham_y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Đồng/Điền Trạch/1/viec": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Đồng/Điền Trạch/1/y": [
 3,
-0
+0,
+3
 ],
 "muc/Thiên Đồng/Điền Trạch/2/y": [
 12,
-4
+4,
+12
 ],
 "muc/Thiên Đồng/Điền Trạch/3/y": [
 14,
-2
+2,
+14
 ],
 "muc/Thái Dương/Huynh Đệ/0/ham_y": [
 10,
-0
+0,
+10
 ],
 "muc/Thái Dương/Huynh Đệ/0/viec": [
 10,
-0
+0,
+10
 ],
 "muc/Thái Dương/Huynh Đệ/0/y": [
 15,
-0
+0,
+15
 ],
 "muc/Thái Dương/Huynh Đệ/1/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Huynh Đệ/1/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Huynh Đệ/1/y": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Mệnh/0/y": [
 97,
-9
+9,
+0
 ],
 "muc/Thái Dương/Mệnh/1/y": [
 1,
+0,
 0
 ],
 "muc/Thái Dương/Mệnh/2/ham_y": [
 1,
+0,
 0
 ],
 "muc/Thái Dương/Mệnh/2/viec": [
 1,
+0,
 0
 ],
 "muc/Thái Dương/Mệnh/2/y": [
 1,
+0,
 0
 ],
 "muc/Thái Dương/Nô Bộc/0/y": [
 40,
-11
+11,
+40
 ],
 "muc/Thái Dương/Nô Bộc/1/ham_y": [
 32,
-3
+3,
+32
 ],
 "muc/Thái Dương/Nô Bộc/1/viec": [
 32,
-3
+3,
+32
 ],
 "muc/Thái Dương/Nô Bộc/1/y": [
 32,
-3
+3,
+32
 ],
 "muc/Thái Dương/Phu Thê/0/ham_y": [
 28,
-0
+0,
+28
 ],
 "muc/Thái Dương/Phu Thê/0/viec": [
 28,
-0
+0,
+28
 ],
 "muc/Thái Dương/Phu Thê/0/y": [
 28,
-0
+0,
+28
 ],
 "muc/Thái Dương/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Thái Dương/Phúc Đức/0/y": [
 57,
-9
+9,
+0
 ],
 "muc/Thái Dương/Phúc Đức/1/ham_y": [
 2,
+0,
 0
 ],
 "muc/Thái Dương/Phúc Đức/1/viec": [
 2,
+0,
 0
 ],
 "muc/Thái Dương/Phúc Đức/1/y": [
 2,
+0,
 0
 ],
 "muc/Thái Dương/Phụ Mẫu/0/ham_y": [
 30,
-0
+0,
+30
 ],
 "muc/Thái Dương/Phụ Mẫu/0/viec": [
 30,
-0
+0,
+30
 ],
 "muc/Thái Dương/Phụ Mẫu/0/y": [
 41,
-0
+0,
+41
 ],
 "muc/Thái Dương/Phụ Mẫu/1/ham_y": [
 10,
-0
+0,
+10
 ],
 "muc/Thái Dương/Phụ Mẫu/1/viec": [
 6,
-0
+0,
+6
 ],
 "muc/Thái Dương/Phụ Mẫu/1/y": [
 6,
-0
+0,
+6
 ],
 "muc/Thái Dương/Quan Lộc/0/y": [
+0,
 0,
 0
 ],
 "muc/Thái Dương/Quan Lộc/1/y": [
 0,
+0,
 0
 ],
 "muc/Thái Dương/Thiên Di/0/y": [
 81,
-13
+13,
+81
 ],
 "muc/Thái Dương/Thiên Di/1/ham_y": [
 12,
-4
+4,
+12
 ],
 "muc/Thái Dương/Thiên Di/1/viec": [
 12,
-4
+4,
+12
 ],
 "muc/Thái Dương/Thiên Di/1/y": [
 12,
-4
+4,
+12
 ],
 "muc/Thái Dương/Thiên Di/2/y": [
 3,
-0
+0,
+3
 ],
 "muc/Thái Dương/Tài Bạch/0/y": [
 27,
-0
+0,
+27
 ],
 "muc/Thái Dương/Tài Bạch/1/ham_y": [
 22,
-0
+0,
+22
 ],
 "muc/Thái Dương/Tài Bạch/1/viec": [
 22,
-0
+0,
+22
 ],
 "muc/Thái Dương/Tài Bạch/1/y": [
 22,
-0
+0,
+22
 ],
 "muc/Thái Dương/Tài Bạch/2/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Tài Bạch/2/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Tài Bạch/2/y": [
 12,
-0
+0,
+12
 ],
 "muc/Thái Dương/Tật Ách/0/ham_y": [
 71,
-0
+0,
+71
 ],
 "muc/Thái Dương/Tật Ách/0/viec": [
 71,
-0
+0,
+71
 ],
 "muc/Thái Dương/Tật Ách/0/y": [
 71,
-0
+0,
+71
 ],
 "muc/Thái Dương/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thái Dương/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thái Dương/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thái Dương/Tử Nữ/0/ham_y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Dương/Tử Nữ/0/viec": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Dương/Tử Nữ/0/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Dương/Tử Nữ/1/ham_y": [
 16,
-0
+0,
+16
 ],
 "muc/Thái Dương/Tử Nữ/1/viec": [
 16,
-0
+0,
+16
 ],
 "muc/Thái Dương/Tử Nữ/1/y": [
 31,
-0
+0,
+31
 ],
 "muc/Thái Dương/Điền Trạch/0/y": [
 31,
-5
+5,
+31
 ],
 "muc/Thái Dương/Điền Trạch/1/ham_y": [
 11,
-4
+4,
+11
 ],
 "muc/Thái Dương/Điền Trạch/1/viec": [
 11,
-4
+4,
+11
 ],
 "muc/Thái Dương/Điền Trạch/1/y": [
 12,
-4
+4,
+12
 ],
 "muc/Thái Dương/Điền Trạch/2/y": [
 14,
-4
+4,
+14
 ],
 "muc/Thái Âm/Huynh Đệ/0/ham_y": [
 23,
-0
+0,
+23
 ],
 "muc/Thái Âm/Huynh Đệ/0/viec": [
 23,
-0
+0,
+23
 ],
 "muc/Thái Âm/Huynh Đệ/0/y": [
 38,
-0
+0,
+38
 ],
 "muc/Thái Âm/Huynh Đệ/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thái Âm/Huynh Đệ/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thái Âm/Huynh Đệ/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Thái Âm/Mệnh/0/y": [
 80,
-11
+11,
+0
 ],
 "muc/Thái Âm/Mệnh/1/y": [
 5,
+0,
 0
 ],
 "muc/Thái Âm/Mệnh/2/ham_y": [
 16,
+0,
 0
 ],
 "muc/Thái Âm/Mệnh/2/viec": [
 16,
+0,
 0
 ],
 "muc/Thái Âm/Mệnh/2/y": [
 16,
+0,
 0
 ],
 "muc/Thái Âm/Nô Bộc/0/y": [
 29,
-6
+6,
+29
 ],
 "muc/Thái Âm/Nô Bộc/1/ham_y": [
 8,
-2
+2,
+8
 ],
 "muc/Thái Âm/Nô Bộc/1/viec": [
 8,
-2
+2,
+8
 ],
 "muc/Thái Âm/Nô Bộc/1/y": [
 8,
-2
+2,
+8
 ],
 "muc/Thái Âm/Nô Bộc/2/y": [
 7,
-1
+1,
+7
 ],
 "muc/Thái Âm/Phu Thê/0/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Âm/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thái Âm/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thái Âm/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Thái Âm/Phu Thê/2/y": [
 15,
-0
+0,
+15
 ],
 "muc/Thái Âm/Phu Thê/3/y": [
 6,
-0
+0,
+6
 ],
 "muc/Thái Âm/Phúc Đức/0/y": [
 30,
-4
+4,
+0
 ],
 "muc/Thái Âm/Phúc Đức/1/ham_y": [
 7,
+0,
 0
 ],
 "muc/Thái Âm/Phúc Đức/1/viec": [
 7,
+0,
 0
 ],
 "muc/Thái Âm/Phúc Đức/1/y": [
 7,
+0,
 0
 ],
 "muc/Thái Âm/Phụ Mẫu/0/ham_y": [
 27,
-0
+0,
+27
 ],
 "muc/Thái Âm/Phụ Mẫu/0/viec": [
 27,
-0
+0,
+27
 ],
 "muc/Thái Âm/Phụ Mẫu/0/y": [
 73,
-0
+0,
+73
 ],
 "muc/Thái Âm/Phụ Mẫu/1/ham_y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Âm/Phụ Mẫu/1/viec": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Âm/Phụ Mẫu/1/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Âm/Quan Lộc/0/y": [
 23,
-0
+0,
+23
 ],
 "muc/Thái Âm/Quan Lộc/1/ham_y": [
 21,
-0
+0,
+21
 ],
 "muc/Thái Âm/Quan Lộc/1/viec": [
 21,
-0
+0,
+21
 ],
 "muc/Thái Âm/Quan Lộc/1/y": [
 21,
-0
+0,
+21
 ],
 "muc/Thái Âm/Quan Lộc/2/y": [
 9,
-0
+0,
+9
 ],
 "muc/Thái Âm/Quan Lộc/3/y": [
 7,
-0
+0,
+7
 ],
 "muc/Thái Âm/Thiên Di/0/y": [
 35,
-5
+5,
+35
 ],
 "muc/Thái Âm/Thiên Di/1/ham_y": [
 36,
-2
+2,
+36
 ],
 "muc/Thái Âm/Thiên Di/1/viec": [
 54,
-4
+4,
+54
 ],
 "muc/Thái Âm/Thiên Di/1/y": [
 36,
-2
+2,
+36
 ],
 "muc/Thái Âm/Thiên Di/2/y": [
 3,
-0
+0,
+3
 ],
 "muc/Thái Âm/Tài Bạch/0/y": [
 32,
-0
+0,
+32
 ],
 "muc/Thái Âm/Tài Bạch/1/ham_y": [
 34,
-0
+0,
+34
 ],
 "muc/Thái Âm/Tài Bạch/1/viec": [
 34,
-0
+0,
+34
 ],
 "muc/Thái Âm/Tài Bạch/1/y": [
 34,
-0
+0,
+34
 ],
 "muc/Thái Âm/Tài Bạch/2/y": [
 11,
-0
+0,
+11
 ],
 "muc/Thái Âm/Tài Bạch/3/y": [
 10,
-0
+0,
+10
 ],
 "muc/Thái Âm/Tài Bạch/4/y": [
 11,
-0
+0,
+11
 ],
 "muc/Thái Âm/Tật Ách/0/ham_y": [
 45,
-0
+0,
+45
 ],
 "muc/Thái Âm/Tật Ách/0/viec": [
 45,
-0
+0,
+45
 ],
 "muc/Thái Âm/Tật Ách/0/y": [
 45,
-0
+0,
+45
 ],
 "muc/Thái Âm/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thái Âm/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thái Âm/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thái Âm/Tử Nữ/0/ham_y": [
 2,
-0
+0,
+2
 ],
 "muc/Thái Âm/Tử Nữ/0/viec": [
 2,
-0
+0,
+2
 ],
 "muc/Thái Âm/Tử Nữ/0/y": [
 2,
-0
+0,
+2
 ],
 "muc/Thái Âm/Tử Nữ/1/ham_y": [
 32,
-0
+0,
+32
 ],
 "muc/Thái Âm/Tử Nữ/1/viec": [
 32,
-0
+0,
+32
 ],
 "muc/Thái Âm/Tử Nữ/1/y": [
 32,
-0
+0,
+32
 ],
 "muc/Thái Âm/Điền Trạch/0/y": [
 38,
-7
+7,
+38
 ],
 "muc/Thái Âm/Điền Trạch/1/ham_y": [
 4,
-1
+1,
+4
 ],
 "muc/Thái Âm/Điền Trạch/1/viec": [
 4,
-1
+1,
+4
 ],
 "muc/Thái Âm/Điền Trạch/1/y": [
 4,
-1
+1,
+4
 ],
 "muc/Thái Âm/Điền Trạch/2/y": [
 16,
-3
+3,
+16
 ],
 "muc/Thái Âm/Điền Trạch/3/y": [
 14,
-4
+4,
+14
 ],
 "muc/Thất Sát/Huynh Đệ/0/ham_y": [
 59,
-0
+0,
+59
 ],
 "muc/Thất Sát/Huynh Đệ/0/viec": [
 59,
-0
+0,
+59
 ],
 "muc/Thất Sát/Huynh Đệ/0/y": [
 59,
-0
+0,
+59
 ],
 "muc/Thất Sát/Huynh Đệ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Huynh Đệ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thất Sát/Huynh Đệ/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Mệnh/0/ham_y": [
 78,
-13
+13,
+0
 ],
 "muc/Thất Sát/Mệnh/0/viec": [
 78,
-13
+13,
+0
 ],
 "muc/Thất Sát/Mệnh/0/y": [
 78,
-13
+13,
+0
 ],
 "muc/Thất Sát/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Mệnh/2/ham_y": [
 8,
+0,
 0
 ],
 "muc/Thất Sát/Mệnh/2/viec": [
 8,
+0,
 0
 ],
 "muc/Thất Sát/Mệnh/2/y": [
 8,
+0,
 0
 ],
 "muc/Thất Sát/Nô Bộc/0/ham_y": [
 98,
-13
+13,
+98
 ],
 "muc/Thất Sát/Nô Bộc/0/viec": [
 98,
-13
+13,
+98
 ],
 "muc/Thất Sát/Nô Bộc/0/y": [
 98,
-13
+13,
+98
 ],
 "muc/Thất Sát/Phu Thê/0/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Thất Sát/Phu Thê/0/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Thất Sát/Phu Thê/0/y": [
 8,
-0
+0,
+8
 ],
 "muc/Thất Sát/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thất Sát/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Phúc Đức/0/y": [
 15,
-2
+2,
+0
 ],
 "muc/Thất Sát/Phúc Đức/1/ham_y": [
 12,
-1
+1,
+0
 ],
 "muc/Thất Sát/Phúc Đức/1/viec": [
 12,
-1
+1,
+0
 ],
 "muc/Thất Sát/Phúc Đức/1/y": [
 12,
-1
+1,
+0
 ],
 "muc/Thất Sát/Phụ Mẫu/0/ham_y": [
 67,
-0
+0,
+67
 ],
 "muc/Thất Sát/Phụ Mẫu/0/viec": [
 67,
-0
+0,
+67
 ],
 "muc/Thất Sát/Phụ Mẫu/0/y": [
 67,
-0
+0,
+67
 ],
 "muc/Thất Sát/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thất Sát/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Quan Lộc/0/y": [
 35,
-0
+0,
+35
 ],
 "muc/Thất Sát/Quan Lộc/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Thiên Di/0/y": [
 1,
-0
+0,
+1
 ],
 "muc/Thất Sát/Thiên Di/1/ham_y": [
 9,
-3
+3,
+9
 ],
 "muc/Thất Sát/Thiên Di/1/viec": [
 9,
-3
+3,
+9
 ],
 "muc/Thất Sát/Thiên Di/1/y": [
 9,
-3
+3,
+9
 ],
 "muc/Thất Sát/Thiên Di/2/y": [
 14,
-4
+4,
+14
 ],
 "muc/Thất Sát/Tật Ách/0/ham_y": [
 36,
-0
+0,
+36
 ],
 "muc/Thất Sát/Tật Ách/0/viec": [
 36,
-0
+0,
+36
 ],
 "muc/Thất Sát/Tật Ách/0/y": [
 36,
-0
+0,
+36
 ],
 "muc/Thất Sát/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Thất Sát/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Thất Sát/Tử Nữ/0/ham_y": [
 32,
-0
+0,
+32
 ],
 "muc/Thất Sát/Tử Nữ/0/viec": [
 32,
-0
+0,
+32
 ],
 "muc/Thất Sát/Tử Nữ/0/y": [
 32,
-0
+0,
+32
 ],
 "muc/Thất Sát/Tử Nữ/1/ham_y": [
 5,
-0
+0,
+5
 ],
 "muc/Thất Sát/Tử Nữ/1/viec": [
 5,
-0
+0,
+5
 ],
 "muc/Thất Sát/Tử Nữ/1/y": [
 5,
-0
+0,
+5
 ],
 "muc/Tả Phù/Huynh Đệ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Huynh Đệ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Huynh Đệ/0/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Huynh Đệ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Huynh Đệ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Huynh Đệ/1/y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Mệnh/0/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Mệnh/1/y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Mệnh/2/viec": [
 1,
+0,
 0
 ],
 "muc/Tả Phù/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Phu Thê/0/y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/0/viec": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/0/y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Tật Ách/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Tật Ách/0/viec": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Tật Ách/0/y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Tử Nữ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tả Phù/Tử Nữ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Tả Phù/Tử Nữ/1/y": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Huynh Đệ/0/doi_chieu/khac": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Huynh Đệ/0/y": [
 66,
-11
+11,
+66
 ],
 "muc/Tử Vi/Huynh Đệ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Huynh Đệ/1/viec": [
 23,
-0
+0,
+23
 ],
 "muc/Tử Vi/Huynh Đệ/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Mệnh/0/y": [
 88,
-12
+12,
+0
 ],
 "muc/Tử Vi/Mệnh/1/y": [
 63,
-9
+9,
+0
 ],
 "muc/Tử Vi/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Nô Bộc/0/doi_chieu/khac": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Nô Bộc/0/y": [
 83,
-9
+9,
+83
 ],
 "muc/Tử Vi/Nô Bộc/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Nô Bộc/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Nô Bộc/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Nô Bộc/2/y": [
 16,
-5
+5,
+16
 ],
 "muc/Tử Vi/Phu Thê/0/y": [
 71,
-0
+0,
+71
 ],
 "muc/Tử Vi/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Phu Thê/2/y": [
 14,
-0
+0,
+14
 ],
 "muc/Tử Vi/Phu Thê/3/y": [
 17,
-0
+0,
+17
 ],
 "muc/Tử Vi/Phúc Đức/0/y": [
 68,
-14
+14,
+0
 ],
 "muc/Tử Vi/Phúc Đức/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Phúc Đức/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Phúc Đức/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Phụ Mẫu/0/ham_y": [
 12,
-0
+0,
+12
 ],
 "muc/Tử Vi/Phụ Mẫu/0/viec": [
 12,
-0
+0,
+12
 ],
 "muc/Tử Vi/Phụ Mẫu/0/y": [
 12,
-0
+0,
+12
 ],
 "muc/Tử Vi/Phụ Mẫu/1/ham_y": [
 5,
-0
+0,
+5
 ],
 "muc/Tử Vi/Phụ Mẫu/1/viec": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Phụ Mẫu/1/y": [
 88,
-0
+0,
+85
 ],
 "muc/Tử Vi/Quan Lộc/0/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Quan Lộc/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Quan Lộc/1/viec": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Quan Lộc/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Tử Vi/Quan Lộc/2/y": [
 13,
-0
+0,
+13
 ],
 "muc/Tử Vi/Quan Lộc/3/y": [
 12,
-0
+0,
+12
 ],
 "muc/Tử Vi/Thiên Di/0/y": [
 22,
-4
+4,
+22
 ],
 "muc/Tử Vi/Thiên Di/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Thiên Di/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Thiên Di/1/y": [
 17,
-4
+4,
+17
 ],
 "muc/Tử Vi/Thiên Di/2/y": [
 7,
-0
+0,
+7
 ],
 "muc/Tử Vi/Thiên Di/3/y": [
 15,
-1
+1,
+15
 ],
 "muc/Tử Vi/Tài Bạch/0/doi_chieu/khac": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tài Bạch/0/y": [
 73,
-0
+0,
+73
 ],
 "muc/Tử Vi/Tài Bạch/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tài Bạch/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Tài Bạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tài Bạch/2/y": [
 15,
-0
+0,
+15
 ],
 "muc/Tử Vi/Tài Bạch/3/y": [
 15,
-0
+0,
+15
 ],
 "muc/Tử Vi/Tật Ách/0/ham_y": [
 18,
-0
+0,
+18
 ],
 "muc/Tử Vi/Tật Ách/0/viec": [
 18,
-0
+0,
+18
 ],
 "muc/Tử Vi/Tật Ách/0/y": [
 18,
-0
+0,
+18
 ],
 "muc/Tử Vi/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tử Nữ/0/y": [
 29,
-2
+2,
+29
 ],
 "muc/Tử Vi/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Tử Nữ/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Điền Trạch/0/y": [
 97,
-9
+9,
+97
 ],
 "muc/Tử Vi/Điền Trạch/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Điền Trạch/1/viec": [
 0,
+0,
 0
 ],
 "muc/Tử Vi/Điền Trạch/1/y": [
+0,
 0,
 0
 ],
 "muc/Tử Vi/Điền Trạch/2/y": [
 21,
-3
+3,
+21
 ],
 "muc/Văn Khúc/Huynh Đệ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Huynh Đệ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Huynh Đệ/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Mệnh/0/y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Mệnh/1/y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Mệnh/2/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Mệnh/2/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Mệnh/2/y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Phu Thê/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Phu Thê/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Phu Thê/1/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Phu Thê/1/y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/0/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/1/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Phụ Mẫu/1/y": [
 54,
-0
+0,
+53
 ],
 "muc/Văn Khúc/Tật Ách/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Tật Ách/0/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Tật Ách/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Khúc/Tử Nữ/1/y": [
 8,
-0
+0,
+8
 ],
 "muc/Văn Xương/Huynh Đệ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Huynh Đệ/0/viec": [
 43,
-0
+0,
+43
 ],
 "muc/Văn Xương/Huynh Đệ/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Huynh Đệ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Huynh Đệ/1/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Huynh Đệ/1/y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Mệnh/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Mệnh/1/y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Phu Thê/0/y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/0/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/0/y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Tật Ách/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Tật Ách/0/viec": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Tật Ách/0/y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/0/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/0/y": [
+0,
 0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Văn Xương/Tử Nữ/1/y": [
-23,
+7,
+0,
 0
 ],
 "muc/Vũ Khúc/Huynh Đệ/0/ham_y": [
 50,
-0
+0,
+50
 ],
 "muc/Vũ Khúc/Huynh Đệ/0/viec": [
 50,
-0
+0,
+50
 ],
 "muc/Vũ Khúc/Huynh Đệ/0/y": [
 50,
-0
+0,
+50
 ],
 "muc/Vũ Khúc/Huynh Đệ/1/ham_y": [
 8,
-0
+0,
+8
 ],
 "muc/Vũ Khúc/Huynh Đệ/1/viec": [
 8,
-0
+0,
+8
 ],
 "muc/Vũ Khúc/Huynh Đệ/1/y": [
 210,
-13
+13,
+202
 ],
 "muc/Vũ Khúc/Mệnh/0/y": [
 78,
-14
+14,
+0
 ],
 "muc/Vũ Khúc/Mệnh/1/y": [
 15,
-3
+3,
+0
 ],
 "muc/Vũ Khúc/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Nô Bộc/0/y": [
 15,
-2
+2,
+15
 ],
 "muc/Vũ Khúc/Nô Bộc/1/ham_y": [
 12,
-2
+2,
+12
 ],
 "muc/Vũ Khúc/Nô Bộc/1/viec": [
 12,
-2
+2,
+12
 ],
 "muc/Vũ Khúc/Nô Bộc/1/y": [
 12,
-2
+2,
+12
 ],
 "muc/Vũ Khúc/Nô Bộc/2/y": [
 10,
-2
+2,
+10
 ],
 "muc/Vũ Khúc/Phu Thê/0/ham_y": [
 27,
-0
+0,
+27
 ],
 "muc/Vũ Khúc/Phu Thê/0/viec": [
 27,
-0
+0,
+27
 ],
 "muc/Vũ Khúc/Phu Thê/0/y": [
 27,
-0
+0,
+27
 ],
 "muc/Vũ Khúc/Phu Thê/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Phu Thê/1/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Phu Thê/1/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Phúc Đức/0/ham_y": [
 30,
-8
+8,
+0
 ],
 "muc/Vũ Khúc/Phúc Đức/0/viec": [
 30,
-8
+8,
+0
 ],
 "muc/Vũ Khúc/Phúc Đức/0/y": [
 30,
-8
+8,
+0
 ],
 "muc/Vũ Khúc/Phúc Đức/1/ham_y": [
 16,
-3
+3,
+0
 ],
 "muc/Vũ Khúc/Phúc Đức/1/viec": [
 16,
-3
+3,
+0
 ],
 "muc/Vũ Khúc/Phúc Đức/1/y": [
 16,
-3
+3,
+0
 ],
 "muc/Vũ Khúc/Phụ Mẫu/0/ham_y": [
 74,
-0
+0,
+74
 ],
 "muc/Vũ Khúc/Phụ Mẫu/0/viec": [
 74,
-0
+0,
+74
 ],
 "muc/Vũ Khúc/Phụ Mẫu/0/y": [
 74,
-0
+0,
+74
 ],
 "muc/Vũ Khúc/Phụ Mẫu/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Phụ Mẫu/1/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Phụ Mẫu/1/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Quan Lộc/0/y": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Quan Lộc/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Quan Lộc/1/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Quan Lộc/1/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Quan Lộc/2/y": [
 14,
-0
+0,
+14
 ],
 "muc/Vũ Khúc/Quan Lộc/3/y": [
 12,
-0
+0,
+12
 ],
 "muc/Vũ Khúc/Thiên Di/0/y": [
 11,
-2
+2,
+11
 ],
 "muc/Vũ Khúc/Thiên Di/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Thiên Di/1/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Thiên Di/1/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Thiên Di/2/y": [
 77,
-11
+11,
+77
 ],
 "muc/Vũ Khúc/Tài Bạch/0/y": [
 64,
-0
+0,
+64
 ],
 "muc/Vũ Khúc/Tài Bạch/1/ham_y": [
 4,
-0
+0,
+4
 ],
 "muc/Vũ Khúc/Tài Bạch/1/viec": [
 4,
-0
+0,
+4
 ],
 "muc/Vũ Khúc/Tài Bạch/1/y": [
 4,
-0
+0,
+4
 ],
 "muc/Vũ Khúc/Tài Bạch/2/y": [
 12,
-0
+0,
+12
 ],
 "muc/Vũ Khúc/Tài Bạch/3/y": [
 20,
-0
+0,
+20
 ],
 "muc/Vũ Khúc/Tài Bạch/4/y": [
 17,
-0
+0,
+17
 ],
 "muc/Vũ Khúc/Tật Ách/0/ham_y": [
 60,
-0
+0,
+60
 ],
 "muc/Vũ Khúc/Tật Ách/0/viec": [
 60,
-0
+0,
+60
 ],
 "muc/Vũ Khúc/Tật Ách/0/y": [
 60,
-0
+0,
+60
 ],
 "muc/Vũ Khúc/Tật Ách/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Tật Ách/1/viec": [
 0,
+0,
 0
 ],
 "muc/Vũ Khúc/Tật Ách/1/y": [
+0,
 0,
 0
 ],
 "muc/Vũ Khúc/Tử Nữ/0/ham_y": [
 34,
-0
+0,
+34
 ],
 "muc/Vũ Khúc/Tử Nữ/0/viec": [
 34,
-0
+0,
+34
 ],
 "muc/Vũ Khúc/Tử Nữ/0/y": [
 34,
-0
+0,
+34
 ],
 "muc/Vũ Khúc/Tử Nữ/1/ham_y": [
 6,
-0
+0,
+6
 ],
 "muc/Vũ Khúc/Tử Nữ/1/viec": [
 6,
-0
+0,
+6
 ],
 "muc/Vũ Khúc/Tử Nữ/1/y": [
 13,
-0
+0,
+13
 ],
 "muc/Vũ Khúc/Điền Trạch/0/doi_chieu/khac": [
 21,
-3
+3,
+21
 ],
 "muc/Vũ Khúc/Điền Trạch/0/y": [
 21,
-3
+3,
+21
 ],
 "muc/Vũ Khúc/Điền Trạch/1/ham_y": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/1/viec": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/1/y": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/2/ham_y": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/2/viec": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/2/y": [
 12,
-1
+1,
+12
 ],
 "muc/Vũ Khúc/Điền Trạch/3/y": [
 16,
-4
+4,
+16
 ],
 "muc/Vũ Khúc/Điền Trạch/4/ham_y": [
 14,
-2
+2,
+14
 ],
 "muc/Vũ Khúc/Điền Trạch/4/viec": [
 14,
-2
+2,
+14
 ],
 "muc/Vũ Khúc/Điền Trạch/4/y": [
 14,
-2
+2,
+14
 ],
 "muc/Đà La/Mệnh/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Mệnh/0/viec": [
 0,
+0,
 0
 ],
 "muc/Đà La/Mệnh/0/y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Mệnh/1/y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Mệnh/2/ham_y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Mệnh/2/viec": [
 0,
+0,
 0
 ],
 "muc/Đà La/Mệnh/2/y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Phu Thê/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Phu Thê/0/viec": [
+0,
 0,
 0
 ],
 "muc/Đà La/Phu Thê/0/y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/0/viec": [
 0,
+0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/0/y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/1/ham_y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/1/viec": [
+0,
 0,
 0
 ],
 "muc/Đà La/Phụ Mẫu/1/y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Tật Ách/0/ham_y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Tật Ách/0/viec": [
 0,
+0,
 0
 ],
 "muc/Đà La/Tật Ách/0/y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Tử Nữ/0/ham_y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Tử Nữ/0/viec": [
+0,
 0,
 0
 ],
 "muc/Đà La/Tử Nữ/0/y": [
 0,
+0,
 0
 ],
 "muc/Đà La/Tử Nữ/1/ham_y": [
+0,
 0,
 0
 ],
 "muc/Đà La/Tử Nữ/1/viec": [
 0,
+0,
 0
 ],
 "muc/Đà La/Tử Nữ/1/y": [
+0,
 0,
 0
 ]

@@ -10,10 +10,10 @@
   "nguyen_tac_tu_van": {
     "thai_tue_nhap_quai": {
       "ten": "Thái Tuế Nhập Quái Pháp",
-      "mat_tich_cuc": "Đặt cung Thái Tuế của đối phương (vợ/chồng, đối tác, con cái) vào đúng địa chi trên lá số bản thân để thấy rõ điểm tương trợ thực tế giữa hai người.",
+      "mat_tich_cuc": "Tuổi người ấy rơi vào cung có Lộc của bạn: người ấy thường đem lại thuận lợi thực tế ở mảng của cung đó — hợp phân việc để hai bên cùng hưởng.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: không nên nhìn một lá số tách rời hoàn cảnh nhân sự xung quanh; nếu cung Thái Tuế của đối tác rơi vào cung nhiều Hoá Kỵ/sát tinh của mình thì cần chủ động phân công rõ ràng để giảm ma sát.",
       "sach_ghi": {
-        "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 43 (ziwei-ziyun-kb)",
+        "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 43",
         "tom_y": true
       },
       "nghia_doi_thuong": "Xem một người luôn gắn với những người sống và làm việc cạnh họ — biết rõ điểm hợp và điểm dễ va chạm với bạn đời hay đối tác sẽ giúp phối hợp êm hơn."
@@ -21,17 +21,17 @@
     "tam_dai_tien_hau_thien": {
       "ten": "Tam Đại Tiên Hậu Thiên (Tiên Thiên – Đại Hạn – Lưu Niên)",
       "mat_tich_cuc": "Khi một cung vị đồng thời được cả Tiên Thiên, Đại Hạn và Lưu Niên cùng kích hoạt cát hoá (Lộc/Quyền/Khoa), việc tốt ở mảng đó thường dễ thành hình rõ hơn — vẫn cần bạn chủ động làm thì mới thành.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: ngược lại, nếu cả ba tầng cùng hội tụ Hoá Kỵ hoặc sát tinh vào một trục thì đây là giai đoạn thử thách cao; nên giảm tốc độ mở rộng và ưu tiên giữ sức (ngủ đủ, sắp xếp khám sức khoẻ định kỳ) và giữ dòng tiền.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: nếu Hoá Kỵ của cả ba tầng (năm sinh, mười năm, năm ấy) cùng rơi vào một cung thì đó là giai đoạn thử thách ở mảng của cung ấy; nên giảm tốc độ mở rộng, ưu tiên giữ sức (ngủ đủ, sắp xếp khám sức khoẻ định kỳ) và giữ dòng tiền.",
       "sach_ghi": {
         "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 22 (ziwei-ziyun-kb)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Một việc lớn thường chỉ chín muồi khi cả nền tảng bẩm sinh, chu kỳ 10 năm và nhịp của năm nay cùng hội tụ vào một hướng."
+      "nghia_doi_thuong": "Một mảng đời thường chín muồi — theo chiều thuận hay chiều thử thách — khi nền tảng bẩm sinh, chu kỳ 10 năm và nhịp của năm ấy cùng dồn về một chỗ."
     },
     "giap_cung_va_phan_chieu": {
       "ten": "Luận Giáp Cung & Phản Chiếu (Sức mạnh ẩn sau hai cung kề)",
       "mat_tich_cuc": "Cung được hai cát tinh hoặc song Lộc giáp hai bên giống như có hậu phương vững chắc che chở, giúp vượt qua giai đoạn khó khăn nhẹ nhàng hơn bề ngoài nhìn thấy.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi một cung trọng yếu (như Điền Trạch hoặc Đại Hạn) bị hai Hoá Kỵ giáp chặt hai bên, áp lực thường đến âm thầm từ hoàn cảnh xung quanh khiến bạn khó xoay xở nếu chủ quan.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi cung này bị hai sát tinh kẹp hai bên (Kình Dương – Đà La, Hỏa Tinh – Linh Tinh, hoặc Địa Không – Địa Kiếp), áp lực thường đến âm thầm từ hoàn cảnh xung quanh, dễ khó xoay xở nếu chủ quan.",
       "sach_ghi": {
         "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 40 (ziwei-ziyun-kb)",
         "tom_y": true
@@ -40,13 +40,13 @@
     },
     "song_loc_song_quyen_tai_bach": {
       "ten": "Song Lộc · Song Quyền tại trục Mệnh – Tài – Quan",
-      "mat_tich_cuc": "Tiên Thiên đã có Quyền/Lộc, đến Đại Hạn lại gặp thêm Hoá Quyền/Hoá Lộc chiếu về cung Tài Bạch tạo thành thế tăng trưởng mạnh về thu nhập, năng lực quản lý và quy mô sự nghiệp.",
+      "mat_tich_cuc": "Lộc hoặc Quyền chồng nhiều lớp lên trục Mệnh – Tài – Quan (năm sinh với Lộc Tồn, hoặc năm sinh với mười năm đang đi) là thế dễ mở rộng thu nhập, năng lực quản lý và quy mô công việc — vẫn cần bạn chủ động làm.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi Song Quyền hội tụ quá mạnh, áp lực trách nhiệm và tham vọng cũng tăng theo; cần giữ kỷ luật quản trị rủi ro và tránh tự tin quá đà.",
       "sach_ghi": {
         "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 29 (ziwei-ziyun-kb)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Khi cả nền tảng lẫn chu kỳ 10 năm cùng mở rộng cơ hội kiếm tiền và quản lý, thu nhập tăng nhanh nhưng áp lực trách nhiệm cũng lớn tương ứng."
+      "nghia_doi_thuong": "Cơ hội kiếm tiền và quyền quản lý càng rộng thì áp lực trách nhiệm càng lớn tương ứng."
     },
     "phu_the_va_phuc_duc": {
       "ten": "Trục Phu Thê ↔ Phúc Đức trong luận hôn nhân",
@@ -66,7 +66,7 @@
         "nguon": "Tử Vân, Đẩu Số Luận Mệnh — tr. 99 (ziwei-ziyun-kb)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Biết trước giai đoạn nào nhiều năng lượng biến động để dồn sức vào dự án cụ thể sẽ giúp bạn tạo ra thành quả thực thay vì vướng chuyện vụn vặt."
+      "nghia_doi_thuong": "Mười năm này Lộc hoặc Quyền đổ vào chuyện việc làm hay nhà cửa: hợp dựng một việc dài hạn hoặc tích một tài sản cụ thể ở đúng mảng ấy."
     }
   }
 }

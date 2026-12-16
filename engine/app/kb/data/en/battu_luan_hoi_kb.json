@@ -64,7 +64,7 @@
       "song": "Acknowledge their talent first, then give feedback; don't get into a war of words."
     },
     "Tỷ Kiên": {
-      "kieu": "someone about your age and on your level, independent and with opinions of their own",
+      "kieu": "someone on an equal footing with you, independent and with opinions of their own",
       "song": "Treat them fairly, like a friend; for shared work, make clear who does what."
     },
     "Kiếp Tài": {
@@ -78,6 +78,7 @@
     "dam": "In your chart, the weight of {goi} is very large: they strongly sway your decisions.",
     "mong": "In your chart, the presence of {goi} is faint: the affection is there, but each side usually looks after itself.",
     "mong_sep": "In your chart, the presence of {goi} is faint: you rarely get close guidance from the people above you, so you mostly handle things yourself and speak up for yourself.",
+    "dam_nguoi_ngoai": "In your chart, the weight of {goi} is very large: you often take the lead, teach others, and people under you rely on your strength.",
     "mong_nguoi_ngoai": "In your chart, the presence of {goi} is faint: you seldom have people under you to help, so you often do the work yourself or train newcomers on your own.",
     "vang": "In your chart, there's almost no sign of {goi}: you learned early to manage on your own and rely little on this relationship.",
     "con_dam": "The children star is very strong in your chart: children take up a large share of your heart and energy.",
@@ -88,9 +89,9 @@
   "tac_dong": {
     "Ấn": {
       "hop": "Your parents, especially your mother, are real support: their advice and protection are just what you need.",
-      "nang": "Your parents worry about you so much that you can come to lean on them, or feel overprotected.",
-      "mo": "You can't rely much on your parents; you learn most of life's lessons on your own.",
-      "vua": "Your parents influence you in moderation: they give you good habits without tying you down."
+      "nang": "Your parents, especially your mother, worry about you so much that you can come to lean on them, or feel overprotected.",
+      "mo": "You can't rely much on your parents, especially your mother; you learn most of life's lessons on your own.",
+      "vua": "Your parents, especially your mother, influence you in moderation: they give you good habits without tying you down."
     },
     "Tỷ Kiếp": {
       "hop": "Siblings and friends give you strength: with them around, you're much steadier.",
@@ -229,11 +230,11 @@
       },
       "thuc_thuong": {
         "tl": "You do best earning from your own skills and your own products: the better you get at your craft, the more you make.",
-        "gt": "Money follows talent. Investing in your skills and your name is your surest way to grow."
+        "gt": "Money follows talent. Investing in your skills and your name is the most lasting way to raise your income."
       },
       "quan_an": {
         "tl": "You do best earning through your position and expertise: as you move up in rank, your income rises with it.",
-        "gt": "Your chart leans more toward name than gain. Don't leave your career path to chase quick money."
+        "gt": "The money side of your chart is thin, so money comes slowly, through your craft and your position. Don't leave your career path to chase quick money."
       }
     },
     "hanh_phuc": {
@@ -254,7 +255,7 @@
     }
   },
   "dong_mang": {
-    "hy": "a year when your spouse star arrives, with chances to meet someone or marry",
-    "thuan": "both ways of reading the chart agree this year supports this area"
+    "hy": "a year when your spouse star arrives: if you're single, a good chance to meet someone; if you're in a relationship, a good time to build on it",
+    "thuan": "at least one way of reading the chart sees this year supporting this area, and neither flags it as needing care"
   }
 }

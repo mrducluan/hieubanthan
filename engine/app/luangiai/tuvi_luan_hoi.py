@@ -373,9 +373,11 @@ def chan_dung(cc: dict, ma: str, gioi_tinh: str | None) -> tuple[str, str]:
             kieu = (kb.chuoi("chan_dung_mau", "sep_muon").format(kieu=r.get("kieu", "")) if la_sep
                     else kb.chuoi("chan_dung_mau", "kieu_muon"))
         else:
-            kieu = (kb.chuoi("chan_dung_mau", "sep_ro") if la_sep else kb.chuoi("chan_dung_mau", "kieu_" + ma)).format(
-                kieu=r.get("kieu", ""), ngan=o.get("ngan", ""))
-            if s["do_sang"] == "Hãm" and o.get("ham"):
+            ham_sep = la_sep and s["do_sang"] == "Hãm" and o.get("ham")      # DUYET-5: sếp Hãm dùng mẫu riêng
+            kieu = (kb.chuoi("chan_dung_mau", "sep_ham" if ham_sep else "sep_ro") if la_sep
+                    else kb.chuoi("chan_dung_mau", "kieu_" + ma)).format(kieu=r.get("kieu", ""), ngan=o.get("ngan", ""),
+                                                                         ham=o.get("ham", ""))
+            if not la_sep and s["do_sang"] == "Hãm" and o.get("ham"):
                 kieu += " " + kb.chuoi("chan_dung_mau", "kieu_ham").format(ham=o["ham"])
         cau = " ".join(x for x in (the, kieu, *net) if x)
     else:
@@ -395,7 +397,8 @@ def chan_dung(cc: dict, ma: str, gioi_tinh: str | None) -> tuple[str, str]:
     if not s:
         song = ""
     elif s["muon"] and not la_sep:
-        song = kb.chuoi("chan_dung_mau", "song_muon").format(goi=goi)
+        song = (f"{o['song']} {kb.chuoi('chan_dung_mau', 'song_muon_them')}" if o.get("song")   # DUYET-5: theo sao mượn
+                else kb.chuoi("chan_dung_mau", "song_muon").format(goi=goi))
     else:
         song = r.get("song", "")
     return cau, song
@@ -455,6 +458,19 @@ def nguoi(ls: dict, cc: dict, ma: str, gioi_tinh: str | None) -> dict:
 
 
 # ------------------------------------------------------------------ câu trả lời
+# LH-1: nhãn nặng luôn kèm câu "không phải việc đã định" (DUYET-5: trước chỉ hai nhãn độ bền có).
+NHAN_THANG = frozenset({"muon_moi_ben", "hai_lan_do", "lan_dan", "phia_ban", "phia_nguoi_ay", "ca_hai"})
+
+
+def kem_thang(ds: list[dict]) -> list[dict]:
+    thang = kb.chuoi("ghi_chu_thang")
+    for t in ds:
+        g = t.get("giai_thich", "")
+        if t.get("nhan") in NHAN_THANG and thang and thang not in g and "đã định" not in g and "already decided" not in g:
+            t["giai_thich"] = f"{t.get('giai_thich', '')} {thang}".strip()
+    return ds
+
+
 def _tl(chuong: str, ma: str, nhan: str, can_cu: list[str], tl: str | None = None, gt: str | None = None, **bien) -> dict:
     o = kb.tra_loi(ma, nhan)
     cau = next((c["cau"] for c in kb.cau(chuong) if c["ma"] == ma), "")
@@ -526,7 +542,9 @@ def _tra_loi_tinh_cam(ls: dict, cc: dict, dm: list[dict], nq: dict[str, dict]) -
         them.append(kb.chuoi("nam_cham").format(ds=_noi(cham)))
     ra.append(_tl(ch, "som_muon", sm, cu + [c for x in dm if x["hy"] for c in x["can_cu"]][:3],
                   gt=" ".join([kb.tra_loi("som_muon", sm).get("gt", ""), *them])))
-    return ra
+    if muc == "thuan" and b in ("muon_moi_ben", "hai_lan_do"):   # DUYET-5: cung thuận mà nhãn độ bền nặng — nói rõ để
+        ra[0]["giai_thich"] = f"{ra[0]['giai_thich']} {kb.chuoi('tra_loi', 'hanh_phuc', 'thuan', 'gt_noi_ben')}".strip()
+    return kem_thang(ra)
 
 
 def _tra_loi_gia_dinh(ls: dict, cc: dict, nq: dict[str, dict]) -> list[dict]:
@@ -638,7 +656,8 @@ def _tra_loi_quan_he(ls: dict, cc: dict, nq: dict[str, dict]) -> list[dict]:
 
 
 # ------------------------------------------------------------------ hoá giải
-def hoa_giai(chuong: str, tin: list[str], dm: list[dict], nhan: dict[str, str], dieu_kien: set[str]) -> dict:
+def hoa_giai(chuong: str, tin: list[str], dm: list[dict], nhan: dict[str, str], dieu_kien: set[str],
+             muc_chuong: str | None = None) -> dict:
     """Phát huy (dấu hiệu thuận → việc) · Cần sửa (dấu hiệu vướng → việc) · Cảnh báo (thế đặc biệt + năm) · Dân gian."""
     def viec(ds):
         ra = []
@@ -657,7 +676,8 @@ def hoa_giai(chuong: str, tin: list[str], dm: list[dict], nhan: dict[str, str], 
     dg = [{k: v for k, v in d.items() if k in ("loi", "duong")} for d in kb.dan_gian(chuong)
           if d.get("khi") == "luon" or d.get("khi") in dieu_kien]
     return {"phat_huy": phat or [kb.chuoi("mac_dinh", "phat_huy", chuong)],
-            "can_sua": sua or [kb.chuoi("mac_dinh", "can_sua", chuong)],
+            # DUYET-5: chương chấm "Cần lưu ý" (mức tính cả cung chiếu) không nhận câu "không có chỗ vướng lớn"
+            "can_sua": sua or [kb.chuoi("mac_dinh", "can_sua_chieu" if muc_chuong == "can_chu_dong" else "can_sua", chuong)],
             "canh_bao": canh, "dan_gian": dg, "ghi_chu_dan_gian": kb.chuoi("ghi_chu_dan_gian")}
 
 
@@ -709,7 +729,7 @@ def ap(ds_chuong: list[dict], ls: dict, cc: dict, dong: list[dict], tgb: list[di
             if any(x["ma"] == "thi_phi" and x["nhan"] == "co" for x in tl):
                 nhan["thi_phi"] = "thi_phi"
         lh = {"tra_loi": [x for x in tl if x["tra_loi"]], "nguoi": [nq[m] for m in NGUOI_CHUONG.get(ch, ())],
-              "hoa_giai": hoa_giai(ch, tin, dm, nhan, dk), "dong_mang": dm}
+              "hoa_giai": hoa_giai(ch, tin, dm, nhan, dk, c.get("muc")), "dong_mang": dm}
         if ch == "su_nghiep":
             lh["nghe"] = nghe
         c["luan_hoi"] = lh

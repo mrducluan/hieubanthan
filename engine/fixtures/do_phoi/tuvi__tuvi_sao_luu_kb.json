@@ -1,90 +1,111 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi",
 "cau": {
 "can_cu": [
 1000,
-150
+150,
+1000
 ],
 "chu_y": [
 817,
-122
+122,
+817
 ],
 "kep_loc": [
 1000,
-150
+150,
+1000
 ],
 "sao/bach_ho/loi": [
 915,
-140
+140,
+915
 ],
 "sao/bach_ho/nen_lam": [
 915,
-140
+140,
+915
 ],
 "sao/da/loi": [
 902,
-132
+132,
+902
 ],
 "sao/da/nen_lam": [
 902,
-132
+132,
+902
 ],
 "sao/khoi_viet/loi": [
 1000,
-150
+150,
+1000
 ],
 "sao/khoi_viet/nen_lam": [
 1000,
-150
+150,
+1000
 ],
 "sao/kinh/loi": [
 912,
-132
+132,
+912
 ],
 "sao/kinh/nen_lam": [
 912,
-132
+132,
+912
 ],
 "sao/loc/loi": [
 1000,
-150
+150,
+1000
 ],
 "sao/loc/nen_lam": [
 1000,
-150
+150,
+1000
 ],
 "sao/tang_mon/loi": [
 914,
-139
+139,
+914
 ],
 "sao/tang_mon/nen_lam": [
 914,
-139
+139,
+914
 ],
 "sao/thai_tue/loi": [
 1000,
-150
+150,
+1000
 ],
 "sao/thai_tue/nen_lam": [
 1000,
-150
+150,
+1000
 ],
 "sao/xuong_khuc/loi": [
 1000,
-150
+150,
+1000
 ],
 "sao/xuong_khuc/nen_lam": [
 1000,
-150
+150,
+1000
 ],
 "tat_ach/loi": [
 357,
-57
+57,
+357
 ],
 "tat_ach/nen_lam": [
 357,
-57
+57,
+357
 ]
 },
 "so_la": 1000,

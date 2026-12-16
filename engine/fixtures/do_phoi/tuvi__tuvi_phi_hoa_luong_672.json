@@ -1,0 +1,5818 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi",
+"cau": {
+"quy_tac_hai_chieu/Khoa/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Khoa/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Kỵ/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Kỵ/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Lộc/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Lộc/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Quyền/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac_hai_chieu/Quyền/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"sach_goc/ghi_chu": [
+0,
+0,
+0
+],
+"sach_goc/ten": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Huynh Đệ/y_chinh": [
+2,
+1,
+2
+],
+"tuong/Huynh Đệ|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Mệnh/y_chinh": [
+5,
+0,
+5
+],
+"tuong/Huynh Đệ|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Phúc Đức/y_chinh": [
+1,
+1,
+1
+],
+"tuong/Huynh Đệ|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Phụ Mẫu/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Huynh Đệ|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Quan Lộc/y_chinh": [
+3,
+0,
+3
+],
+"tuong/Huynh Đệ|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Tài Bạch/y_chinh": [
+5,
+0,
+5
+],
+"tuong/Huynh Đệ|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Tật Ách/y_chinh": [
+8,
+1,
+8
+],
+"tuong/Huynh Đệ|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Kỵ|Điền Trạch/y_chinh": [
+4,
+0,
+4
+],
+"tuong/Huynh Đệ|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Huynh Đệ/y_chinh": [
+16,
+4,
+16
+],
+"tuong/Huynh Đệ|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Mệnh/y_chinh": [
+13,
+1,
+13
+],
+"tuong/Huynh Đệ|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Phu Thê/y_chinh": [
+10,
+0,
+10
+],
+"tuong/Huynh Đệ|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Phúc Đức/y_chinh": [
+11,
+0,
+11
+],
+"tuong/Huynh Đệ|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Phụ Mẫu/y_chinh": [
+24,
+1,
+24
+],
+"tuong/Huynh Đệ|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Quan Lộc/y_chinh": [
+13,
+0,
+13
+],
+"tuong/Huynh Đệ|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Thiên Di/y_chinh": [
+14,
+3,
+14
+],
+"tuong/Huynh Đệ|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Tài Bạch/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Huynh Đệ|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Tật Ách/y_chinh": [
+13,
+0,
+13
+],
+"tuong/Huynh Đệ|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Lộc|Điền Trạch/y_chinh": [
+6,
+0,
+6
+],
+"tuong/Huynh Đệ|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Huynh Đệ|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Mệnh/y_chinh": [
+6,
+6,
+0
+],
+"tuong/Mệnh|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phúc Đức/y_chinh": [
+5,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Phụ Mẫu/y_chinh": [
+47,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Thiên Di/y_chinh": [
+4,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Tật Ách/y_chinh": [
+34,
+5,
+0
+],
+"tuong/Mệnh|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Kỵ|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Mệnh/y_chinh": [
+19,
+19,
+0
+],
+"tuong/Mệnh|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Phúc Đức/y_chinh": [
+68,
+8,
+0
+],
+"tuong/Mệnh|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Thiên Di/y_chinh": [
+83,
+15,
+0
+],
+"tuong/Mệnh|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Tật Ách/y_chinh": [
+83,
+11,
+0
+],
+"tuong/Mệnh|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Lộc|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Mệnh|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Huynh Đệ/y_chinh": [
+3,
+3,
+3
+],
+"tuong/Nô Bộc|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Phúc Đức/y_chinh": [
+2,
+2,
+2
+],
+"tuong/Nô Bộc|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Kỵ|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Huynh Đệ/y_chinh": [
+18,
+8,
+18
+],
+"tuong/Nô Bộc|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Mệnh/y_chinh": [
+10,
+8,
+10
+],
+"tuong/Nô Bộc|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Nô Bộc/y_chinh": [
+17,
+14,
+17
+],
+"tuong/Nô Bộc|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Phu Thê/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Nô Bộc|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Phúc Đức/y_chinh": [
+11,
+9,
+11
+],
+"tuong/Nô Bộc|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Phụ Mẫu/y_chinh": [
+10,
+8,
+10
+],
+"tuong/Nô Bộc|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Quan Lộc/y_chinh": [
+3,
+0,
+3
+],
+"tuong/Nô Bộc|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Thiên Di/y_chinh": [
+7,
+0,
+7
+],
+"tuong/Nô Bộc|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Tài Bạch/y_chinh": [
+3,
+0,
+3
+],
+"tuong/Nô Bộc|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Tật Ách/y_chinh": [
+4,
+0,
+4
+],
+"tuong/Nô Bộc|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Lộc|Điền Trạch/y_chinh": [
+2,
+0,
+2
+],
+"tuong/Nô Bộc|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Nô Bộc|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Huynh Đệ/y_chinh": [
+21,
+0,
+21
+],
+"tuong/Phu Thê|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Mệnh/y_chinh": [
+45,
+0,
+45
+],
+"tuong/Phu Thê|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Nô Bộc/y_chinh": [
+46,
+0,
+46
+],
+"tuong/Phu Thê|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Phúc Đức/y_chinh": [
+4,
+0,
+4
+],
+"tuong/Phu Thê|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Phụ Mẫu/y_chinh": [
+42,
+0,
+42
+],
+"tuong/Phu Thê|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Quan Lộc/y_chinh": [
+29,
+0,
+29
+],
+"tuong/Phu Thê|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Thiên Di/y_chinh": [
+1,
+0,
+1
+],
+"tuong/Phu Thê|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Tài Bạch/y_chinh": [
+34,
+0,
+34
+],
+"tuong/Phu Thê|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Tật Ách/y_chinh": [
+40,
+0,
+40
+],
+"tuong/Phu Thê|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Kỵ|Điền Trạch/y_chinh": [
+27,
+0,
+27
+],
+"tuong/Phu Thê|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Huynh Đệ/y_chinh": [
+47,
+0,
+47
+],
+"tuong/Phu Thê|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Mệnh/y_chinh": [
+38,
+0,
+38
+],
+"tuong/Phu Thê|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Nô Bộc/y_chinh": [
+70,
+0,
+70
+],
+"tuong/Phu Thê|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Phúc Đức/y_chinh": [
+54,
+0,
+54
+],
+"tuong/Phu Thê|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Phụ Mẫu/y_chinh": [
+53,
+0,
+53
+],
+"tuong/Phu Thê|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Quan Lộc/y_chinh": [
+28,
+0,
+28
+],
+"tuong/Phu Thê|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Thiên Di/y_chinh": [
+67,
+0,
+67
+],
+"tuong/Phu Thê|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Tài Bạch/y_chinh": [
+28,
+0,
+28
+],
+"tuong/Phu Thê|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Tật Ách/y_chinh": [
+72,
+0,
+72
+],
+"tuong/Phu Thê|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Lộc|Điền Trạch/y_chinh": [
+35,
+0,
+35
+],
+"tuong/Phu Thê|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phu Thê|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Huynh Đệ/y_chinh": [
+29,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Mệnh/y_chinh": [
+46,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Nô Bộc/y_chinh": [
+35,
+3,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Phụ Mẫu/y_chinh": [
+22,
+1,
+0
+],
+"tuong/Phúc Đức|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Thiên Di/y_chinh": [
+2,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tài Bạch/y_chinh": [
+26,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tật Ách/y_chinh": [
+29,
+4,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Kỵ|Điền Trạch/y_chinh": [
+28,
+3,
+0
+],
+"tuong/Phúc Đức|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Mệnh/y_chinh": [
+39,
+6,
+0
+],
+"tuong/Phúc Đức|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Nô Bộc/y_chinh": [
+56,
+8,
+0
+],
+"tuong/Phúc Đức|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Phúc Đức/y_chinh": [
+6,
+6,
+0
+],
+"tuong/Phúc Đức|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Phụ Mẫu/y_chinh": [
+56,
+5,
+0
+],
+"tuong/Phúc Đức|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Quan Lộc/y_chinh": [
+49,
+13,
+0
+],
+"tuong/Phúc Đức|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Thiên Di/y_chinh": [
+62,
+6,
+0
+],
+"tuong/Phúc Đức|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Tật Ách/y_chinh": [
+43,
+5,
+0
+],
+"tuong/Phúc Đức|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Lộc|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phúc Đức|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Huynh Đệ/y_chinh": [
+11,
+0,
+11
+],
+"tuong/Phụ Mẫu|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Mệnh/y_chinh": [
+12,
+0,
+12
+],
+"tuong/Phụ Mẫu|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Nô Bộc/y_chinh": [
+20,
+3,
+20
+],
+"tuong/Phụ Mẫu|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Phu Thê/y_chinh": [
+1,
+0,
+1
+],
+"tuong/Phụ Mẫu|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Quan Lộc/y_chinh": [
+11,
+0,
+11
+],
+"tuong/Phụ Mẫu|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Thiên Di/y_chinh": [
+2,
+2,
+2
+],
+"tuong/Phụ Mẫu|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Tài Bạch/y_chinh": [
+18,
+0,
+18
+],
+"tuong/Phụ Mẫu|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Tật Ách/y_chinh": [
+27,
+2,
+27
+],
+"tuong/Phụ Mẫu|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Kỵ|Điền Trạch/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Phụ Mẫu|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Huynh Đệ/y_chinh": [
+76,
+12,
+76
+],
+"tuong/Phụ Mẫu|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Mệnh/y_chinh": [
+70,
+15,
+70
+],
+"tuong/Phụ Mẫu|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Nô Bộc/y_chinh": [
+76,
+8,
+76
+],
+"tuong/Phụ Mẫu|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Phu Thê/y_chinh": [
+58,
+0,
+58
+],
+"tuong/Phụ Mẫu|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Phúc Đức/y_chinh": [
+75,
+10,
+75
+],
+"tuong/Phụ Mẫu|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Phụ Mẫu/y_chinh": [
+79,
+14,
+79
+],
+"tuong/Phụ Mẫu|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Thiên Di/y_chinh": [
+73,
+9,
+73
+],
+"tuong/Phụ Mẫu|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Tài Bạch/y_chinh": [
+60,
+12,
+60
+],
+"tuong/Phụ Mẫu|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Tật Ách/y_chinh": [
+83,
+11,
+83
+],
+"tuong/Phụ Mẫu|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Lộc|Điền Trạch/y_chinh": [
+27,
+0,
+27
+],
+"tuong/Phụ Mẫu|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Phụ Mẫu|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Huynh Đệ/y_chinh": [
+31,
+0,
+31
+],
+"tuong/Quan Lộc|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Nô Bộc/y_chinh": [
+37,
+0,
+37
+],
+"tuong/Quan Lộc|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Phu Thê/y_chinh": [
+2,
+0,
+2
+],
+"tuong/Quan Lộc|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Phúc Đức/y_chinh": [
+1,
+0,
+1
+],
+"tuong/Quan Lộc|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Phụ Mẫu/y_chinh": [
+42,
+0,
+42
+],
+"tuong/Quan Lộc|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Thiên Di/y_chinh": [
+2,
+0,
+2
+],
+"tuong/Quan Lộc|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Tài Bạch/y_chinh": [
+26,
+0,
+26
+],
+"tuong/Quan Lộc|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Tật Ách/y_chinh": [
+24,
+0,
+24
+],
+"tuong/Quan Lộc|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Kỵ|Điền Trạch/y_chinh": [
+16,
+0,
+16
+],
+"tuong/Quan Lộc|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Huynh Đệ/y_chinh": [
+59,
+0,
+59
+],
+"tuong/Quan Lộc|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Mệnh/y_chinh": [
+37,
+0,
+37
+],
+"tuong/Quan Lộc|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Nô Bộc/y_chinh": [
+68,
+0,
+68
+],
+"tuong/Quan Lộc|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Phu Thê/y_chinh": [
+68,
+0,
+68
+],
+"tuong/Quan Lộc|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Phúc Đức/y_chinh": [
+65,
+0,
+65
+],
+"tuong/Quan Lộc|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Phụ Mẫu/y_chinh": [
+59,
+0,
+59
+],
+"tuong/Quan Lộc|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Thiên Di/y_chinh": [
+62,
+0,
+62
+],
+"tuong/Quan Lộc|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Tài Bạch/y_chinh": [
+31,
+0,
+31
+],
+"tuong/Quan Lộc|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Tật Ách/y_chinh": [
+67,
+0,
+67
+],
+"tuong/Quan Lộc|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Lộc|Điền Trạch/y_chinh": [
+45,
+0,
+45
+],
+"tuong/Quan Lộc|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Quan Lộc|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Tật Ách/y_chinh": [
+3,
+0,
+3
+],
+"tuong/Thiên Di|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Kỵ|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Nô Bộc/y_chinh": [
+1,
+1,
+1
+],
+"tuong/Thiên Di|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Phu Thê/y_chinh": [
+2,
+0,
+2
+],
+"tuong/Thiên Di|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Phụ Mẫu/y_chinh": [
+3,
+1,
+3
+],
+"tuong/Thiên Di|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Quan Lộc/y_chinh": [
+6,
+6,
+6
+],
+"tuong/Thiên Di|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Tật Ách/y_chinh": [
+1,
+0,
+1
+],
+"tuong/Thiên Di|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Lộc|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Thiên Di|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Huynh Đệ/y_chinh": [
+21,
+0,
+21
+],
+"tuong/Tài Bạch|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Mệnh/y_chinh": [
+26,
+0,
+26
+],
+"tuong/Tài Bạch|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Nô Bộc/y_chinh": [
+27,
+0,
+27
+],
+"tuong/Tài Bạch|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Phu Thê/y_chinh": [
+2,
+0,
+2
+],
+"tuong/Tài Bạch|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Phúc Đức/y_chinh": [
+1,
+0,
+1
+],
+"tuong/Tài Bạch|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Quan Lộc/y_chinh": [
+24,
+0,
+24
+],
+"tuong/Tài Bạch|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Thiên Di/y_chinh": [
+4,
+0,
+4
+],
+"tuong/Tài Bạch|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Tật Ách/y_chinh": [
+20,
+0,
+20
+],
+"tuong/Tài Bạch|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Kỵ|Điền Trạch/y_chinh": [
+15,
+0,
+15
+],
+"tuong/Tài Bạch|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Huynh Đệ/y_chinh": [
+65,
+0,
+65
+],
+"tuong/Tài Bạch|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Mệnh/y_chinh": [
+55,
+0,
+55
+],
+"tuong/Tài Bạch|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Nô Bộc/y_chinh": [
+59,
+0,
+59
+],
+"tuong/Tài Bạch|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Phu Thê/y_chinh": [
+61,
+0,
+61
+],
+"tuong/Tài Bạch|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Phúc Đức/y_chinh": [
+62,
+0,
+62
+],
+"tuong/Tài Bạch|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Phụ Mẫu/y_chinh": [
+71,
+0,
+71
+],
+"tuong/Tài Bạch|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Quan Lộc/y_chinh": [
+39,
+0,
+39
+],
+"tuong/Tài Bạch|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Thiên Di/y_chinh": [
+45,
+0,
+45
+],
+"tuong/Tài Bạch|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Tật Ách/y_chinh": [
+71,
+0,
+71
+],
+"tuong/Tài Bạch|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Lộc|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tài Bạch|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Huynh Đệ/y_chinh": [
+24,
+6,
+24
+],
+"tuong/Tật Ách|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Mệnh/y_chinh": [
+14,
+0,
+14
+],
+"tuong/Tật Ách|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Nô Bộc/y_chinh": [
+15,
+0,
+15
+],
+"tuong/Tật Ách|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Phúc Đức/y_chinh": [
+6,
+5,
+6
+],
+"tuong/Tật Ách|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Phụ Mẫu/y_chinh": [
+16,
+6,
+16
+],
+"tuong/Tật Ách|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Quan Lộc/y_chinh": [
+7,
+2,
+7
+],
+"tuong/Tật Ách|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Thiên Di/y_chinh": [
+6,
+6,
+6
+],
+"tuong/Tật Ách|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Tài Bạch/y_chinh": [
+15,
+1,
+15
+],
+"tuong/Tật Ách|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Tật Ách/y_chinh": [
+11,
+0,
+11
+],
+"tuong/Tật Ách|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Kỵ|Điền Trạch/y_chinh": [
+19,
+5,
+19
+],
+"tuong/Tật Ách|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Huynh Đệ/y_chinh": [
+35,
+10,
+35
+],
+"tuong/Tật Ách|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Mệnh/y_chinh": [
+32,
+16,
+32
+],
+"tuong/Tật Ách|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Nô Bộc/y_chinh": [
+21,
+0,
+21
+],
+"tuong/Tật Ách|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Phu Thê/y_chinh": [
+36,
+11,
+36
+],
+"tuong/Tật Ách|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Phúc Đức/y_chinh": [
+30,
+9,
+30
+],
+"tuong/Tật Ách|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Quan Lộc/y_chinh": [
+36,
+13,
+36
+],
+"tuong/Tật Ách|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Thiên Di/y_chinh": [
+30,
+12,
+30
+],
+"tuong/Tật Ách|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Tật Ách/y_chinh": [
+29,
+5,
+29
+],
+"tuong/Tật Ách|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Lộc|Điền Trạch/y_chinh": [
+26,
+14,
+26
+],
+"tuong/Tật Ách|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tật Ách|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Kỵ|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Lộc|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Tử Tức|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Khoa|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Huynh Đệ/y_chinh": [
+17,
+4,
+17
+],
+"tuong/Điền Trạch|Kỵ|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Mệnh/y_chinh": [
+10,
+4,
+10
+],
+"tuong/Điền Trạch|Kỵ|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Nô Bộc/y_chinh": [
+17,
+3,
+17
+],
+"tuong/Điền Trạch|Kỵ|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Phúc Đức/y_chinh": [
+7,
+7,
+7
+],
+"tuong/Điền Trạch|Kỵ|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Phụ Mẫu/y_chinh": [
+17,
+0,
+17
+],
+"tuong/Điền Trạch|Kỵ|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Thiên Di/y_chinh": [
+6,
+6,
+6
+],
+"tuong/Điền Trạch|Kỵ|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Tài Bạch/y_chinh": [
+14,
+0,
+14
+],
+"tuong/Điền Trạch|Kỵ|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Tật Ách/y_chinh": [
+8,
+7,
+8
+],
+"tuong/Điền Trạch|Kỵ|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Kỵ|Điền Trạch/y_chinh": [
+2,
+2,
+2
+],
+"tuong/Điền Trạch|Lộc|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Huynh Đệ/y_chinh": [
+24,
+0,
+24
+],
+"tuong/Điền Trạch|Lộc|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Mệnh/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Điền Trạch|Lộc|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Phúc Đức/y_chinh": [
+24,
+8,
+24
+],
+"tuong/Điền Trạch|Lộc|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Phụ Mẫu/y_chinh": [
+9,
+9,
+9
+],
+"tuong/Điền Trạch|Lộc|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Quan Lộc/y_chinh": [
+7,
+7,
+7
+],
+"tuong/Điền Trạch|Lộc|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Thiên Di/y_chinh": [
+15,
+12,
+15
+],
+"tuong/Điền Trạch|Lộc|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Tài Bạch/y_chinh": [
+8,
+0,
+8
+],
+"tuong/Điền Trạch|Lộc|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Lộc|Điền Trạch/y_chinh": [
+12,
+12,
+12
+],
+"tuong/Điền Trạch|Quyền|Huynh Đệ/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Huynh Đệ/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Mệnh/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Mệnh/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Nô Bộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Nô Bộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phu Thê/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phu Thê/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phúc Đức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phúc Đức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phụ Mẫu/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Phụ Mẫu/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Quan Lộc/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Quan Lộc/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Thiên Di/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Thiên Di/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tài Bạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tài Bạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tật Ách/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tật Ách/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tử Tức/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Tử Tức/y_chinh": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Điền Trạch/dieu_kien": [
+0,
+0,
+0
+],
+"tuong/Điền Trạch|Quyền|Điền Trạch/y_chinh": [
+0,
+0,
+0
+],
+"tuong_khong_dua/0/ly_do": [
+0,
+0,
+0
+]
+},
+"so_la": 1000,
+"so_tre": 150
+}

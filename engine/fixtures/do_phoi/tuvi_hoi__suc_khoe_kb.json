@@ -1,209 +1,260 @@
 {
-"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16].",
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
 "bo": "tuvi_hoi",
 "cau": {
 "benh_he/Hỏa/0": [
+0,
 0,
 0
 ],
 "benh_he/Kim/0": [
 0,
+0,
 0
 ],
 "benh_he/Mộc/0": [
+0,
 0,
 0
 ],
 "benh_he/Thổ/5": [
 0,
+0,
 0
 ],
 "benh_he/Thủy/0": [
+0,
 0,
 0
 ],
 "he_co_quan/Hỏa/benh": [
 0,
+0,
 0
 ],
 "he_co_quan/Hỏa/he": [
+0,
 0,
 0
 ],
 "he_co_quan/Hỏa/kham": [
 0,
+0,
 0
 ],
 "he_co_quan/Kim/benh": [
 3,
+0,
 0
 ],
 "he_co_quan/Mộc/benh": [
 1,
+0,
 0
 ],
 "he_co_quan/Thổ/benh": [
 4,
+0,
 0
 ],
 "he_co_quan/Thủy/benh": [
 3,
+0,
 0
 ],
 "mau/cap_cuu": [
 9,
+0,
 0
 ],
 "mau/giai_doan": [
 12,
+0,
 0
 ],
 "mau/he_chart": [
+0,
 0,
 0
 ],
 "mau/he_chart_benh": [
 0,
+0,
 0
 ],
 "mau/hoi_benh": [
 17,
+0,
 0
 ],
 "mau/hoi_benh_chung": [
 17,
+0,
 0
 ],
 "mau/hoi_tam_than": [
+0,
 0,
 0
 ],
 "mau/kham_benh": [
 30,
+0,
 0
 ],
 "mau/kham_benh_cau": [
 30,
+0,
 0
 ],
 "mau/khong_nam": [
+0,
 0,
 0
 ],
 "mau/mien_tru": [
 37,
+0,
 0
 ],
 "mau/nam": [
 20,
+0,
 0
 ],
 "mau/nam_benh": [
 22,
+0,
 0
 ],
 "mau/nam_chung": [
+0,
 0,
 0
 ],
 "mau/nam_nay": [
 5,
+0,
 0
 ],
 "mau/nam_nay_benh": [
 20,
+0,
 0
 ],
 "mau/nam_nay_chung": [
+0,
 0,
 0
 ],
 "mau/nguoi_than": [
 7,
+0,
 0
 ],
 "nam_ca_nhan/4/ly_do": [
+0,
 0,
 0
 ],
 "nam_ca_nhan/7/ly_do": [
 0,
+0,
 0
 ],
 "nam_ca_nhan/8/ly_do": [
+0,
 0,
 0
 ],
 "quai_bo_phan/Càn/kham": [
 0,
+0,
 0
 ],
 "quai_bo_phan/Tốn/he": [
+0,
 0,
 0
 ],
 "quai_bo_phan/Tốn/kham": [
 0,
+0,
 0
 ],
 "sao_tuvi/Cự Môn/benh": [
 3,
+0,
 0
 ],
 "sao_tuvi/Cự Môn/he": [
 3,
+0,
 0
 ],
 "sao_tuvi/Liêm Trinh/benh": [
 1,
+0,
 0
 ],
 "sao_tuvi/Liêm Trinh/kham": [
 1,
+0,
 0
 ],
 "sao_tuvi/Thiên Cơ/benh": [
 1,
+0,
 0
 ],
 "sao_tuvi/Thiên Lương/benh": [
 4,
+0,
 0
 ],
 "sao_tuvi/Thiên Phủ/benh": [
 3,
+0,
 0
 ],
 "sao_tuvi/Thiên Tướng/benh": [
 1,
+0,
 0
 ],
 "sao_tuvi/Thiên Đồng/benh": [
 3,
+0,
 0
 ],
 "sao_tuvi/Thái Dương/benh": [
 4,
+0,
 0
 ],
 "sao_tuvi/Thái Âm/benh": [
 2,
+0,
 0
 ],
 "sao_tuvi/Thất Sát/benh": [
 6,
+0,
 0
 ],
 "sao_tuvi/Thất Sát/he": [
 6,
+0,
 0
 ],
 "sao_tuvi/Tử Vi/benh": [
 4,
+0,
 0
 ],
 "sao_tuvi/Vũ Khúc/benh": [
 3,
+0,
 0
 ]
 },
