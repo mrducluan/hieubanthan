@@ -438,9 +438,9 @@
 0
 ],
 "mang/gia_dao/ranh_gioi": [
-141,
+75,
 0,
-141
+75
 ],
 "mang/gia_dao/sang_chung": [
 0,
@@ -453,19 +453,19 @@
 0
 ],
 "mang/gia_dao/viec": [
-116,
+71,
 0,
-116
+71
 ],
 "mang/gia_dao/viec_nay": [
-25,
-0,
-25
-],
-"mang/gia_dao/viec_ngan": [
 4,
 0,
 4
+],
+"mang/gia_dao/viec_ngan": [
+18,
+0,
+18
 ],
 "mang/giay_to/battu/ly": [
 0,
@@ -1153,9 +1153,9 @@
 0
 ],
 "mau/nam_nay": [
-557,
+543,
 35,
-557
+543
 ],
 "mau/nam_tuoi": [
 0,
@@ -1213,9 +1213,9 @@
 0
 ],
 "mau/tieu_de": [
-968,
+967,
 120,
-968
+967
 ],
 "mau/tuyen_dung": [
 0,

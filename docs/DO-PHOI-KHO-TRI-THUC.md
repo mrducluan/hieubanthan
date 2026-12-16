@@ -16,8 +16,8 @@ xem là KB thừa hay engine thiếu nhánh.
 | `tuvi_luan_hoi_kb.json` | 509 | 390 | 29 | 5 | 85 | 209 câu | 327 | 424 |
 | `tuvi_y_bo_sung.json` | 825 | 195 | 93 | 17 | 520 | 136 câu | 1146 | 230 |
 | `tuvi_sach_ghi.json` | 1146 | 143 | 508 | 87 | 408 | 311 câu | 1576 | 623 |
-| `chu_y_kb.json` | 246 | 24 | 9 | 2 | 211 | 12 câu | 259 | 35 |
-| `suc_khoe_kb.json` | 49 | 23 | 5 | 0 | 21 | 10 câu | 116 | 28 |
+| `chu_y_kb.json` | 246 | 24 | 9 | 2 | 211 | 11 câu | 259 | 35 |
+| `suc_khoe_kb.json` | 50 | 23 | 5 | 0 | 22 | 10 câu | 115 | 28 |
 | `tuvi_phi_hoa_kb.json` | 715 | 142 | 104 | 18 | 451 | 94 câu | 234 | 264 |
 | `tuvi_sao_luu_kb.json` | 21 | 21 | 0 | 0 | 0 | 16 câu | 8 | 21 |
 | `sao_han_kb.json` | 53 | 1 | 1 | 1 | 50 | 1 câu | 2 | 2 |
@@ -68,8 +68,8 @@ xem là KB thừa hay engine thiếu nhánh.
 | `tuvi_sach_ghi.json` | 1146 | 0 | 43 | 592 | 511 | 303 câu | 1576 | — |
 | `tuvi_luan_hoi_kb.json` | 509 | 3 | 18 | 157 | 331 | 58 câu | 327 | — |
 | `tuvi_doi_song_kb.json` | 1664 | 7 | 274 | 710 | 673 | 391 câu | 55 | — |
-| `chu_y_kb.json` | 246 | 1 | 46 | 51 | 148 | 44 câu | 259 | — |
-| `suc_khoe_kb.json` | 49 | 0 | 10 | 21 | 18 | 12 câu | 116 | — |
+| `chu_y_kb.json` | 246 | 1 | 46 | 50 | 149 | 44 câu | 259 | — |
+| `suc_khoe_kb.json` | 50 | 0 | 10 | 21 | 19 | 12 câu | 115 | — |
 | `sao_han_kb.json` | 53 | 0 | 2 | 34 | 17 | 17 câu | 2 | — |
 
 ## Hỏi đáp Bát tự (mỗi câu trả lời là một bài) — 811 bài (0 bài cho trẻ chưa đủ 16 tuổi)
@@ -81,5 +81,5 @@ xem là KB thừa hay engine thiếu nhánh.
 | `battu_doi_song_kb.json` | 868 | 3 | 168 | 175 | 522 | 153 câu | 225 | — |
 | `battu_luan_hoi_kb.json` | 104 | 0 | 10 | 18 | 76 | 12 câu | 51 | — |
 | `chu_y_kb.json` | 246 | 1 | 47 | 57 | 141 | 47 câu | 259 | — |
-| `suc_khoe_kb.json` | 49 | 0 | 23 | 2 | 24 | 14 câu | 116 | — |
+| `suc_khoe_kb.json` | 50 | 0 | 24 | 2 | 24 | 15 câu | 115 | — |
 

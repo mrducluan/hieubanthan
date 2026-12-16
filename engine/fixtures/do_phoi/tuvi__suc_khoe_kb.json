@@ -32,11 +32,6 @@
 0,
 0
 ],
-"he_co_quan/Hỏa/he": [
-0,
-0,
-0
-],
 "he_co_quan/Hỏa/kham": [
 0,
 0,
@@ -51,6 +46,16 @@
 111,
 0,
 111
+],
+"he_co_quan/Mộc/he": [
+0,
+0,
+0
+],
+"he_co_quan/Mộc/kham": [
+0,
+0,
+0
 ],
 "he_co_quan/Thổ/benh": [
 119,
@@ -133,9 +138,9 @@
 0
 ],
 "mau/nam_nay": [
-524,
+511,
 35,
-524
+511
 ],
 "mau/nam_nay_benh": [
 720,
