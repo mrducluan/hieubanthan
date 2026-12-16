@@ -278,7 +278,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
 |---|---|---|---|---|---|---|
 | Bát tự | 6 |  |  |  | 8 |  |
-| Tử vi | 11 |  |  |  | 11 |  |
+| Tử vi | 12 |  |  |  | 10 |  |
 | Kinh Dịch |  |  | 1 |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
@@ -287,8 +287,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
-| Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 44 | 1 | 1 | 0 | 90 | 10 |
+| Liên mảng · kỹ thuật | 10 |  |  |  | 9 | 7 |
+| **Tổng** | 47 | 1 | 1 | 0 | 87 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -318,7 +318,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_hai_nguoi_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
 | Tử vi | `tuvi_luan_hoi_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
-| Tử vi | `tuvi_phi_hoa_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_phi_hoa_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
 | Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
@@ -335,7 +335,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
 | Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `kinhdich_kb.json`, `kinhdich_hao.json`, `suc_khoe_kb.json`, `chu_y_kb.json`, `tu_dien.json` |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `kinhdich_kb.json`, `kinhdich_hao.json`, `tu_dien.json` |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
 | Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
@@ -414,7 +414,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` | Chưa duyệt |  |  |
-| Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `co_van_tam_tai_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
 | Liên mảng · kỹ thuật | `doanh_chu_cam_nang_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
@@ -430,7 +430,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Liên mảng · kỹ thuật | `suc_khoe_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
 | Liên mảng · kỹ thuật | `ten_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `tham_dinh.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `thuat_ngu_en.json` | Không xét |  |  |
@@ -446,8 +446,8 @@ trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của n
 
 | Nhóm | Tệp gốc | Duyệt |
 |---|---|---|
-| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chưa duyệt |
-| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chưa duyệt |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chủ dự án đọc duyệt |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chủ dự án đọc duyệt |
 | Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |
 | Tử vi | `tuvi_kb.json` | Chủ dự án đọc duyệt |
 | Tử vi | `tuvi_cach_cuc.json` | Chủ dự án đọc duyệt |
