@@ -11,8 +11,8 @@
 
 ## DUYET-4 — soát kho Bát tự (2026-12-15)
 
-- [ ] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-battu.md` (59 chỗ: `battu_doi_song_kb`, `battu_kb`, `battu_sach_ghi`) →
-      đạt thì em ghi sổ duyệt cho ba tệp.
+- [x] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-battu.md` (59 chỗ: `battu_doi_song_kb`, `battu_kb`, `battu_sach_ghi`) →
+      đạt thì em ghi sổ duyệt cho ba tệp. (Anh duyệt 2026-12-16, đã ghi sổ `chu_du_an`.)
 - [ ] Quyết "Còn mở" Nguyệt Kiếp (giữ lời khớp phép tính, hay đổi nhận diện chỉ Kiếp Tài — tăng `ENGINE_VERSION`).
 - [x] Không cần deploy theo thứ tự; không migration.
 

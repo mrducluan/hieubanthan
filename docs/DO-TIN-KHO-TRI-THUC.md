@@ -277,7 +277,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 
 | Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
 |---|---|---|---|---|---|---|
-| Bát tự |  |  |  |  | 14 |  |
+| Bát tự | 3 |  |  |  | 11 |  |
 | Tử vi | 6 | 1 |  |  | 15 |  |
 | Kinh Dịch |  |  | 1 |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
@@ -288,17 +288,17 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
 | Liên mảng · kỹ thuật | 8 |  |  |  | 11 | 7 |
-| **Tổng** | 33 | 2 | 1 | 0 | 100 | 10 |
+| **Tổng** | 36 | 2 | 1 | 0 | 97 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
 | Bát tự | `battu_ban_do_kb.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_dieu_hau.json` | Chưa duyệt |  |  |
-| Bát tự | `battu_doi_song_kb.json` | Chưa duyệt |  |  |
-| Bát tự | `battu_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Bát tự | `battu_doi_song_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-4: sáu lượt soát vòng 1 + vòng 2 tách lỗi / chỗ nghi; chủ dự án đọc bảng 59 câu đổi và duyệt 2026-12-16 |
+| Bát tự | `battu_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-4: sáu lượt soát vòng 1 + vòng 2 tách lỗi / chỗ nghi; chủ dự án đọc bảng 59 câu đổi và duyệt 2026-12-16 |
 | Bát tự | `battu_luan_hoi_kb.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_ngay_gio.json` | Chưa duyệt |  |  |
-| Bát tự | `battu_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
+| Bát tự | `battu_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-4: sáu lượt soát vòng 1 + vòng 2 tách lỗi / chỗ nghi; chủ dự án đọc bảng 59 câu đổi và duyệt 2026-12-16 |
 | Bát tự | `battu_thien_ly_menh_cao.json` | Chưa duyệt |  |  |
 | Bát tự | `battu_trich_thien_tuy_bo_chu.json` | Chưa duyệt |  |  |
 | Bát tự | `bo_sung_nhat_chu.json` | Chưa duyệt |  |  |
@@ -452,8 +452,8 @@ trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của n
 | Tử vi | `tuvi_kb.json` | Chủ dự án đọc duyệt |
 | Tử vi | `tuvi_cach_cuc.json` | Chủ dự án đọc duyệt |
 | Tử vi | `tuvi_sach_ghi.json` | Chủ dự án đọc duyệt |
-| Bát tự | `battu_kb.json` | Chưa duyệt |
-| Bát tự | `battu_sach_ghi.json` | Chưa duyệt |
+| Bát tự | `battu_kb.json` | Chủ dự án đọc duyệt |
+| Bát tự | `battu_sach_ghi.json` | Chủ dự án đọc duyệt |
 | Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |
 | Kinh Dịch | `kinhdich_hao.json` | Chưa duyệt |
 | Phong thuỷ | `phongthuy_kb.json` | Chưa duyệt |
