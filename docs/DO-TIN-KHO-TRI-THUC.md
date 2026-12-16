@@ -278,7 +278,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
 |---|---|---|---|---|---|---|
 | Bát tự | 6 |  |  |  | 8 |  |
-| Tử vi | 12 |  |  |  | 10 |  |
+| Tử vi | 13 |  |  |  | 9 |  |
 | Kinh Dịch |  |  | 1 |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
@@ -286,9 +286,9 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kỳ Môn |  |  |  |  | 2 |  |
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
-| Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
+| Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
 | Liên mảng · kỹ thuật | 10 |  |  |  | 9 | 7 |
-| **Tổng** | 47 | 1 | 1 | 0 | 87 | 10 |
+| **Tổng** | 49 | 1 | 1 | 0 | 85 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_phi_hoa_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
-| Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sao_luu_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tro_luc_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | TL-2 |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
@@ -407,7 +407,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `ke_hoach_thang_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `nam_tong_quan_kb.json` | Chưa duyệt |  |  |
-| Lịch · tuổi · tập quán | `sao_han_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `sao_han_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết |
 | Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Lịch · tuổi · tập quán | `truong_phai.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |

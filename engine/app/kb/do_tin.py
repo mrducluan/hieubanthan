@@ -403,6 +403,9 @@ DUYET: dict[str, dict] = {
                                          "Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / "
                                          "kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 "
                                          "(«làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15"},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-sao-luu-sao-han.md",
+           "ghi_chu": "DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết"}
+       for f in ("tuvi_sao_luu_kb.json", "sao_han_kb.json")},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),

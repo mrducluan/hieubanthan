@@ -11,8 +11,8 @@
 
 ## DUYET-7 — soát `tuvi_sao_luu_kb` + `sao_han_kb` (2026-12-16)
 
-- [ ] Đọc bảng câu đổi + mục "Nâng cấp" ở `docs/soat/2026-12-sao-luu-sao-han.md` (49 ô lời sao lưu theo mảng mới, ba thế
-      sao lưu gặp sao gốc theo Toàn Thư, 8 câu sao hạn sửa). Anh duyệt thì em ghi sổ duyệt cho hai tệp.
+- [x] Đọc bảng câu đổi + mục "Nâng cấp" ở `docs/soat/2026-12-sao-luu-sao-han.md` (49 ô lời sao lưu theo mảng mới, ba thế
+      sao lưu gặp sao gốc theo Toàn Thư, 8 câu sao hạn sửa). Anh duyệt hết 2026-12-16 — đã ghi sổ `chu_du_an`.
 - [ ] Quyết đợt sau: "một cửa cho bài trẻ dưới 16 tuổi" (Bát tự sức khoẻ, Thời gian tới lớp tháng, Nhịp 3 tháng, hỏi đáp,
       Thần số) và có đổi cung chấm mảng "gia đạo" (Phụ Mẫu → Điền Trạch / Phúc Đức) không.
 - [x] Không cần deploy theo thứ tự; không migration.
