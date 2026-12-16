@@ -152,6 +152,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
     if (t === "cot_loi") return h.ma_mau && maCot.has(h.ma_mau) ? t : null;
     return coMo.has(t) ? t : null;
   };
+  const [moCot, setMoCot] = useState(false);
   const soChuong = (ma: string) => bc.chuong.findIndex((c) => c.ma === ma) + 1;
   const tenChuong = (ma: string) => bc.chuong.find((c) => c.ma === ma)?.tieu_de ?? "";
 
@@ -215,8 +216,9 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
           <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
             <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
             <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
-              {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={i === hopTronHang ? "md:col-span-2" : undefined} />)}
+              {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={cn(i === hopTronHang && "md:col-span-2", i >= SO_DAU_DT && !moCot && "max-sm:hidden print:!block")} />)}
             </div>
+            <NutXemThem con={cotLoi.length - SO_DAU_DT} mo={moCot} onMo={() => setMoCot(true)} testId="lg-cot-loi-them" />
           </section>
         )}
 
@@ -533,14 +535,15 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
   ds: LuuYMang[]; soChuong: (ma: string) => number; tenChuong: (ma: string) => string; onMo: (ma: string) => void;
 }) {
   const { c: chu, nhanMuc } = useChuBaoCao();
+  const [moHet, setMoHet] = useState(false);
   return (
     <section id="lg-luu-y-mang" aria-labelledby="lg-luu-y-mang-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-luu-y-mang">
       <h3 id="lg-luu-y-mang-td" className="font-serif text-2xl">{chu("luu_y_mang")}</h3>
       <p className="mt-1 text-sm text-fg-muted">{chu("luu_y_mang_dan")}</p>
       {moKhoa}
       <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
-        {ds.map((r) => (
-          <li key={r.ma} className={cn("rounded-xl border p-3",
+        {ds.map((r, i) => (
+          <li key={r.ma} className={cn("rounded-xl border p-3", i >= SO_DAU_DT && !moHet && "max-sm:hidden print:!block",
             r.muc === "thuan" ? "the-tot" : r.muc === "can_chu_dong" ? "the-chuy" : "border-line bg-surface/60")}
             data-testid="luu-y-mang" data-ma={r.ma} data-muc={r.muc} data-khoa={r.khoa ? "1" : undefined}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -561,7 +564,22 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
           </li>
         ))}
       </ul>
+      <NutXemThem con={ds.length - SO_DAU_DT} mo={moHet} onMo={() => setMoHet(true)} testId="lg-luu-y-mang-them" />
     </section>
+  );
+}
+
+/** Điện thoại: khối đầu bài chỉ hiện SO_DAU_DT thẻ đầu, phần còn lại sau một nút (bài đỡ dài, chương 1 lên sớm hơn).
+ *  Từ sm trở lên và khi in: luôn đủ. Thẻ vẫn nằm trong HTML (chỉ ẩn bằng CSS). */
+const SO_DAU_DT = 3;
+function NutXemThem({ con, mo, onMo, testId }: { con: number; mo: boolean; onMo: () => void; testId: string }) {
+  const { c: chu } = useChuBaoCao();
+  if (con <= 0 || mo) return null;
+  return (
+    <button type="button" onClick={onMo} data-testid={testId}
+      className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-line/70 text-sm font-medium text-fg-muted sm:hidden print:hidden">
+      {chu("xem_them_the", { so: String(con) })} <ChevronDown className="size-4" aria-hidden />
+    </button>
   );
 }
 

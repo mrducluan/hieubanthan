@@ -11,25 +11,26 @@ import { ALT_HINH_MANG, HinhDauMang } from "@/components/huyen-hoc/HinhDauMang";
 import type { KieuMang } from "@/components/minh-hoa/TrangTri";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import type { HoSo } from "@/lib/hoso";
+import { cn } from "@/lib/utils";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 
 // Khung chung cho các mảng Huyền học: tiêu đề + hỏi thêm dữ liệu đúng lúc (BirthSheet).
 // ND-2: H1, lời dẫn, khối "phía trên" có thể do CMS phủ (DauCms bọc ở page.tsx); trống → chữ truyền vào.
 // Bố cục: cột chữ rộng tối đa 42rem (dòng nhỏ, H1, lời dẫn, "Trả lời nhanh" thẳng một mép phải); từ lg thêm cột phải
 // là hình trang trí của mảng (`hinh`) — ẩn bằng CSS ở màn hẹp nên không thêm chiều cao trên điện thoại.
-export function DauMang({ Icon, ten, mo_ta, hinh, children }: { Icon: LucideIcon; ten: string; mo_ta: string; /** Hình trang trí cột phải (≥ lg). */ hinh?: KieuMang; children?: ReactNode }) {
+export function DauMang({ Icon, ten, mo_ta, hinh, gon = false, children }: { Icon: LucideIcon; ten: string; mo_ta: string; /** Đã có kết quả của người xem: điện thoại thu đầu trang (H1 nhỏ, ẩn lời dẫn + Trả lời nhanh) để kết quả lên ngay màn đầu. */ gon?: boolean; /** Hình trang trí cột phải (≥ lg). */ hinh?: KieuMang; children?: ReactNode }) {
   const d = useDauCms(), c = useChu(), { ngonNgu: nn } = useNgonNgu();
   return (
     <>
-    <header className="mb-8 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:items-center lg:gap-x-12">
+    <header data-gon={gon ? "1" : undefined} className={cn(gon ? "mb-4 sm:mb-8" : "mb-8", "lg:mb-10 lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:items-center lg:gap-x-12")}>
       <div className="max-w-2xl">
         <div className="flex items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold shadow-[0_0_24px_-8px_rgb(var(--gold)/0.6)]"><Icon className="size-5" aria-hidden /></span>
           <p className="eyebrow">{c("dau.nhan_tren") || (nn === "en" ? "Chinese metaphysics" : "Huyền học")}</p>
         </div>
-        <h1 className="mt-5 text-4xl leading-[1.12] sm:text-5xl sm:leading-[1.1]">{d.h1 ? <ChuNhan chu={d.h1} /> : ten}</h1>
-        <LoiDan macDinh={mo_ta} className="mt-4 leading-relaxed text-fg-muted" />
-        <TraLoiNhanhDau className="mt-5" />
+        <h1 className={cn(gon ? "mt-3 text-2xl leading-snug sm:mt-5 sm:text-5xl sm:leading-[1.1]" : "mt-5 text-4xl leading-[1.12] sm:text-5xl sm:leading-[1.1]")}>{d.h1 ? <ChuNhan chu={d.h1} /> : ten}</h1>
+        <LoiDan macDinh={mo_ta} className={cn("mt-4 leading-relaxed text-fg-muted", gon && "max-sm:hidden")} />
+        <TraLoiNhanhDau className={cn("mt-5", gon && "max-sm:hidden")} />
         {children}
       </div>
       {hinh && <div className="hidden lg:block lg:justify-self-end"><HinhDauMang kieu={hinh} alt={ALT_HINH_MANG[hinh][nn === "en" ? "en" : "vi"]} className="w-[17rem] xl:w-[22rem]" /></div>}
