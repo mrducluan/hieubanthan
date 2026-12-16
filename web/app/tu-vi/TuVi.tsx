@@ -215,7 +215,7 @@ export function TuVi() {
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
-  const dau = <DauMang Icon={Orbit} hinh="tu-vi" ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
+  const dau = <DauMang Icon={Orbit} hinh="tu-vi" gon={Boolean(ls)} ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
@@ -239,7 +239,8 @@ export function TuVi() {
         <div className="space-y-4">
           {(laSoBan || (dsNguoiThan?.length ?? 0) > 0) && <ChonNguoiXem dangXem={nt} onChon={chonNguoi} coBan={Boolean(laSoBan)} />}
           {!laSo && <MoiLapLaSo moDun="tuvi" hoSo={hoSo} />}
-          {laSo && <p className="text-sm text-fg-faint">
+          {/* Đã có lá số: điện thoại ẩn dòng mời xem lá số mẫu (lối này có ở thanh mảng) để Gương soi + lối tắt mảng vào màn đầu. */}
+          {laSo && <p className={cn("text-sm text-fg-faint", ls && "max-sm:hidden")}>
             {ct("la_so_mau.moi")} <Link href={d("/tu-vi/la-so-mau")} className="text-gold underline">{ct("la_so_mau.link")}</Link>{ct("la_so_mau.sau")}
           </p>}
           {laSo && !ls && !loi && <KhungTai dong={6} />}

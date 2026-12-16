@@ -153,6 +153,8 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
     return coMo.has(t) ? t : null;
   };
   const [moCot, setMoCot] = useState(false);
+  const [moMl, setMoMl] = useState(false);
+  const idMl = useId();
   const soChuong = (ma: string) => bc.chuong.findIndex((c) => c.ma === ma) + 1;
   const tenChuong = (ma: string) => bc.chuong.find((c) => c.ma === ma)?.tieu_de ?? "";
 
@@ -233,14 +235,21 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
 
         <nav aria-label={chu("muc_luc")} className="mt-6 print:hidden" data-testid="lg-muc-luc">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm text-fg-faint">{chu("muc_luc_dem", { so: String(bc.chuong.length) })}{doc.length > 1 ? chu("muc_luc_bam") : ""}</p>
+            <p className="text-sm text-fg-faint">{chu("muc_luc_dem", { so: String(bc.chuong.length) })}{doc.length > 1 ? <span className="max-sm:hidden">{chu("muc_luc_bam")}</span> : null}</p>
             {doc.length > 1 && mo.size < doc.length && (
               <button type="button" onClick={moTatCa} data-testid="lg-mo-het"
                 className="min-h-9 shrink-0 text-sm text-fg-muted underline-offset-4 hover:text-fg hover:underline">{chu("mo_het_chuong")}</button>
             )}
           </div>
           <ChuThichMuc ds={dsMuc} className="mt-1.5" />
-          <ol className={cn("mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2", luoiMucLuc(bc.chuong.length).ol)}>
+          {/* Điện thoại: danh sách chương gập sau một nút — ngay dưới đã có các thẻ chương gập và thanh "Chương x/n" dính,
+              hiện sẵn cả 13 dòng là lặp một màn hình. Từ sm: luôn hiện. */}
+          <button type="button" aria-expanded={moMl} aria-controls={idMl} onClick={() => setMoMl((v) => !v)} data-testid="lg-muc-luc-nut"
+            className="mt-2 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line/70 px-3 text-left text-sm text-fg-muted sm:hidden">
+            {chu(moMl ? "muc_luc_thu" : "muc_luc_xem", { so: String(bc.chuong.length) })}
+            <ChevronDown className={cn("size-4 shrink-0 transition-transform", moMl && "rotate-180")} aria-hidden />
+          </button>
+          <ol id={idMl} className={cn("mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2", !moMl && "max-sm:hidden", luoiMucLuc(bc.chuong.length).ol)}>
             {bc.chuong.map((c, i) => (
               <li key={c.ma} className={cn("min-w-0", i === bc.chuong.length - 1 && luoiMucLuc(bc.chuong.length).cuoi)}>
                 <a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`}

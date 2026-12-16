@@ -16,10 +16,10 @@ export function MangBanKhoan({ moDun, tieuDe }: { moDun: "tuvi" | "battu"; tieuD
     else window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: moDun, ma: chuong } }));
   };
   return (
-    <div className="border-t border-line/50 pt-3" data-testid="mang-ban-khoan">
+    <div className="min-w-0 max-w-full border-t border-line/50 pt-3" data-testid="mang-ban-khoan" data-che-noi>
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-faint">{tieuDe}</p>
       {/* Điện thoại: một hàng vuốt ngang (không đẩy bài xuống); từ sm: xuống dòng tự nhiên. */}
-      <ul className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
         {mang.map((m) => (
           <li key={m.ma} className="shrink-0">
             <button type="button" onClick={() => mo(m.ma, m.chuong)} data-ma={m.ma} data-muc={m.muc}

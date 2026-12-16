@@ -71,7 +71,7 @@ export function TrucBayGioBatTu({
     <section aria-label={cb("gs.aria")}
       className="glass space-y-4 rounded-2xl border border-gold/25 p-4 sm:p-6" data-testid="truc-bay-gio-battu">
       {/* Dải Tứ trụ gốc tóm tắt 4 cột (Năm · Tháng · Nhật chủ ★ · Giờ) */}
-      <div className="space-y-2" data-testid="battu-tu-tru-tom">
+      <div className="space-y-2" data-testid="battu-tu-tru-tom" data-che-noi>
         <div className="flex items-center justify-between gap-2">
           <p className="eyebrow text-gold">{cb("gs.tu_tru_tom")}</p>
           <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "tu_tru_tom_mo_chi_tiet" }); onMoChiTiet(); }}

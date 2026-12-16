@@ -657,6 +657,7 @@ export const CHU_TU_VI_UI = {
   "noi.chi_tiet": m(T, "Xem chi tiết cung {cung}", "Open the {cung} palace"),
   "noi.goi_y": m(T, "Chạm một cung để chọn.", "Tap a palace to select it."),
   "gs.muc_luc.aria": m(T, "Mục lục nhanh trang Tử vi", "Chart sections"),
+  "gs.ban_khoan": m(T, "Bạn băn khoăn mảng nào?", "What is on your mind?"),
   "gs.muc_luc.guong_soi": m(T, "Gương soi & Năm nay", "Mirror & Timing"),
   "gs.muc_luc.luan_giai": m(T, "Luận giải đời thường", "Life reading"),
   "gs.muc_luc.ban_do": m(T, "Bản đồ & Đường bay", "12-Palace Wheel"),
