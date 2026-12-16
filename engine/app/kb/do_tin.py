@@ -408,6 +408,9 @@ DUYET: dict[str, dict] = {
     **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-sao-luu-sao-han.md",
            "ghi_chu": "DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết"}
        for f in ("tuvi_sao_luu_kb.json", "sao_han_kb.json")},
+    "loi_tre_kb.json": {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-cua-tre.md",
+                        "ghi_chu": "CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc "
+                                   "(«tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),

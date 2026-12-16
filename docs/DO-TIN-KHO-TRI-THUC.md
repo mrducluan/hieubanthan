@@ -288,8 +288,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
-| Liên mảng · kỹ thuật | 10 |  |  |  | 10 | 7 |
-| **Tổng** | 49 | 1 | 1 | 0 | 86 | 10 |
+| Liên mảng · kỹ thuật | 11 |  |  |  | 9 | 7 |
+| **Tổng** | 50 | 1 | 1 | 0 | 85 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -425,7 +425,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `goc_nhin.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | EN-2 mục 5 + HC-2 / 2b / 2c |
-| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc («tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |

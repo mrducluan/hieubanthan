@@ -13,7 +13,7 @@
 
 - [x] Đọc bảng câu đổi + mục "Nâng cấp" ở `docs/soat/2026-12-sao-luu-sao-han.md` (49 ô lời sao lưu theo mảng mới, ba thế
       sao lưu gặp sao gốc theo Toàn Thư, 8 câu sao hạn sửa). Anh duyệt hết 2026-12-16 — đã ghi sổ `chu_du_an`.
-- [ ] Duyệt CUA-TRE + gia đạo (anh giao em làm hướng tốt rồi duyệt): đọc `docs/soat/2026-12-cua-tre.md` — một cửa cho bài
+- [x] Duyệt CUA-TRE + gia đạo (anh giao em quyết theo cách chuyên gia dùng, 2026-12-16): đọc `docs/soat/2026-12-cua-tre.md` — một cửa cho bài
       trẻ dưới 16 tuổi (KB `loi_tre_kb.json`: cụm nói lại + danh sách gập), mảng "gia đạo" đổi chấm cung Điền Trạch.
 - [x] Không cần deploy theo thứ tự; không migration.
 
