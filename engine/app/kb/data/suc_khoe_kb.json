@@ -26,8 +26,8 @@
    "benh": "viêm dạ dày, trào ngược dạ dày"
   },
   "Mộc": {
-   "he": "gan, mật và gân cơ",
-   "kham": "kiểm tra gan, mật",
+   "he": "gan, mật, gân cơ và mắt",
+   "kham": "kiểm tra gan, mật và khám mắt",
    "source_id": "hoang_de_noi_kinh",
    "school_id": "ngu_hanh_tang_phu",
    "benh": "gan nhiễm mỡ, men gan cao, sỏi mật"
@@ -40,8 +40,8 @@
    "benh": "sỏi thận, viêm đường tiết niệu"
   },
   "Hỏa": {
-   "he": "tim mạch, huyết áp và mắt",
-   "kham": "khám tim mạch, đo huyết áp và khám mắt",
+   "he": "tim mạch, huyết áp",
+   "kham": "khám tim mạch, đo huyết áp",
    "source_id": "hoang_de_noi_kinh",
    "school_id": "ngu_hanh_tang_phu",
    "benh": "cao huyết áp, rối loạn nhịp tim, mỡ máu cao"

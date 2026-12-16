@@ -27,12 +27,24 @@ Thêm: Nhịp 3 tháng — lời "Nên làm" theo mức tháng chỉ khi chính 
 tháng không đổi, mã kiểm chứng không đổi); "…, nối tiếp tháng trước" chỉ khi trùng đúng tháng liền trước, trùng tháng xa
 hơn thì nói "giống tháng …".
 
+## Ba chỗ chủ dự án giao em quyết (2026-12-16)
+
+- **Nhãn cung phát trong Đường bay — sửa.** Phi tinh đọc cung PHÁT theo cái nó cho ra, không theo mảng đời sống: Tật Ách
+  là thân thể, sức lực ("Tật Lộc nhập Tài" = kiếm tiền bằng sức mình), Tử Nữ còn là học trò, người dưới, việc làm chung,
+  Phúc Đức là sở thích, cách hưởng. Trước: "Chuyện sức khoẻ dễ thành nguồn thu". Nay: "Sức lực, thể trạng của bạn dễ thành
+  nguồn thu" (`tuvi_phi_hoa._NGUON`, chỉ cung phát; cung đích giữ tên mảng đời sống). Bản Anh vốn đã dùng nhãn khác, không đổi.
+- **Mảng gia đạo — sửa: chấm theo cung Phụ Mẫu thay Tử Nữ.** Câu hỏi đổ về mảng này là bố mẹ, anh em, gia đình (`hoidap/mo_dau.py`);
+  con cái đã có mảng riêng chấm Tử Nữ; bên Bát tự mảng này đọc trụ tháng (gốc gác). Chấm Tử Nữ còn làm bài của trẻ dưới 16
+  tuổi có "năm nên chú ý chuyện trong nhà" vì cung con cái của chính đứa trẻ. Đổi cung chấm làm đổi năm được gắn "nên chú ý"
+  của mảng này (có chủ đích).
+- **Mắt — sửa: chuyển từ Hoả sang Mộc.** Kho ghi nguồn hệ cơ quan theo hành là Hoàng Đế Nội Kinh, mà Nội Kinh xếp mắt vào
+  Can – Mộc («肝開竅於目»; Hoả khai khiếu ở lưỡi). Xếp mắt vào Hoả là cách của một số sách mệnh lý / Thuyết quái «離為目»,
+  không phải nguồn đang ghi. Nay Hoả = tim mạch, huyết áp; Mộc = gan, mật, gân cơ và mắt. Mắt theo sao Tử vi (Thái Dương,
+  Thái Âm) không đổi.
+
 ## Giữ, không sửa (có lý do)
 
 - Lời Đường bay Phu Thê / Tử Nữ giả định đã có vợ / con (đúng học thuyết, người lớn đọc; trẻ đã lọc).
-- Nhãn mảng Đường bay ("chuyện sức khoẻ" ở cung phát Tật Ách): đổi nhãn đổi lời toàn khối — để đợt sau.
-- Mảng `gia_dao` chấm theo cung Tử Nữ: đổi cung chấm là đổi kết quả năm nên chú ý — để đợt sau.
-- Mắt thuộc Hoả (mệnh lý Bát tự, Thuyết quái «離為目») hay Mộc (Nội Kinh «肝開竅於目»): giữ Hoả như hiện tại.
 - Câu mẫu "nên chú ý sức khoẻ bản thân hơn": đúng nguyên văn SK-1.
 - ~100 mục không chỗ dùng (`vai_tro_sao`, `phoi_hop_phai`, `hoa/*`, `phi_tinh_xem`…): không tới người dùng.
 

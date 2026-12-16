@@ -13,8 +13,8 @@
 
 - [x] Duyệt ba tệp (anh giao duyệt luôn khi giao việc; đã ghi sổ `chu_du_an`). Bảng câu đổi ở
       `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` — anh đọc lại khi rảnh, chỗ nào chưa ưng nhắn em sửa.
-- [ ] Quyết ba chỗ em để nguyên (báo cáo mục "Giữ"): nhãn mảng Đường bay ("chuyện sức khoẻ" ở cung phát Tật Ách),
-      mảng gia đạo chấm theo cung Tử Nữ, mắt thuộc Hoả hay Mộc.
+- [x] Ba chỗ anh giao em quyết (2026-12-16): nhãn cung phát Đường bay theo nghĩa phi tinh, gia đạo chấm cung Phụ Mẫu,
+      mắt chuyển sang Mộc theo Nội Kinh — lý do ở báo cáo mục "Ba chỗ chủ dự án giao em quyết".
 - [x] Không cần deploy theo thứ tự (chỉ engine đổi, web không đổi); không migration.
 
 ## DUYET-5 — soát kho tri thức trong chương trả Sao (2026-12-16)

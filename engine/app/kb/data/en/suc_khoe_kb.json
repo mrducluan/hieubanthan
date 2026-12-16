@@ -12,8 +12,8 @@
    "benh": "gastritis and acid reflux"
   },
   "Mộc": {
-   "he": "liver, gallbladder and tendons",
-   "kham": "liver and gallbladder checkup",
+   "he": "liver, gallbladder, tendons and eyes",
+   "kham": "liver and gallbladder checkup and an eye exam",
    "benh": "fatty liver, raised liver enzymes and gallstones"
   },
   "Thủy": {
@@ -22,8 +22,8 @@
    "benh": "kidney stones and urinary tract infections"
   },
   "Hỏa": {
-   "he": "heart, blood pressure and eyes",
-   "kham": "heart checkup, blood pressure reading and eye exam",
+   "he": "heart and blood pressure",
+   "kham": "heart checkup and blood pressure reading",
    "benh": "high blood pressure, an irregular heartbeat and high cholesterol"
   }
  },
