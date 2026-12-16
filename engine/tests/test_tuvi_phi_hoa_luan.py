@@ -148,8 +148,9 @@ def test_ky_xung_nghia_theo_cung_xung_khong_theo_cung_dich():
     d = {"tu_cung": "Tật Ách", "can": "Giáp", "hoa": "Kỵ", "sao": "Thái Dương", "den_cung": "Phu Thê",
          "xung_cung": "Quan Lộc", "tu_hoa": False, "den_tuan_triet": []}
     n = luan._noi_bat("ky_xung", {**d, "nghia": luan.nghia_duong(d)})
-    assert n["tieu_de"] == "Sức khoẻ kéo bận tâm sang công việc"
-    assert pkb.ky_chieu("Quan Lộc").replace("{chu_tu}", "chuyện sức khoẻ") in n["nghia"]   # nói cả mảng bị chiếu
+    # DUYET-6: cung PHÁT Tật Ách đọc là sức lực, thể trạng (nguồn của hoá), không phải "chuyện sức khoẻ"
+    assert n["tieu_de"] == "Sức lực kéo bận tâm sang công việc"
+    assert pkb.ky_chieu("Quan Lộc").replace("{chu_tu}", "sức lực, thể trạng của bạn") in n["nghia"]   # nói cả mảng bị chiếu
     assert "chiếu Quan Lộc" in n["can_cu"][0]
     assert n["ma_mau"] is None
 

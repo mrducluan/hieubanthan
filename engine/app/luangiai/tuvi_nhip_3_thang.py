@@ -34,6 +34,7 @@ from app.calc import lunar, tuvi_an_sao as az, tuvi_luu_nguyet as ln
 from app.kb import tuvi_phi_hoa_kb as kb
 from app.kb.loi import L
 from app.luangiai import tuvi_luu_nguyet as luan_ln
+from app.luangiai import hoan_canh as hc
 from app.luangiai.tuvi_phi_hoa import CUNG_CHINH, CUNG_LOC, MANG, la_viet, mang, mang_ngan, tc, tcan_chi, ts
 from app.luangiai.tuvi_phi_hoa import th as ten_hoa
 
@@ -96,6 +97,7 @@ _BO_SUNG_MAC_DINH = {
     "ca_ba_can_than": "Cả ba tháng đều nên đi chậm; {thang} đỡ vướng hơn cả, chỗ có thể nhích lên là chuyện {mang}.",
     "khong_diem_sang": "Chưa có tháng nào nổi bật thuận; {thang} ít vướng nhất, hợp làm nốt việc đang dở.",
     "tieu_de_tiep": "{ket_luan}, nối tiếp tháng trước",
+    "tieu_de_lap": "{ket_luan}, giống {thang}",
     "them": "Thêm nữa, {cau}.",
 }
 _NOI_TIEP_MAC_DINH = {
@@ -143,7 +145,12 @@ def _noi_tiep(ma: str) -> str:
     return _chuoi(kb.nhip_lay("noi_tiep", ma)) or L(f"tv2.n3.noi_tiep.{ma}", _NOI_TIEP_MAC_DINH[ma])
 
 
-def _cung_muc(cung: str, muc: str, khoa: str) -> str:
+def _cung_muc(cung: str, muc: str, khoa: str, nho: bool = False) -> str:
+    """`nho` (DUYET-6, TUOI-16): người đọc chưa đủ 16 tuổi → ô `nho` (lời việc học, tiền tiêu vặt, góc nhà) nếu có."""
+    if nho:
+        x = _chuoi(kb.nhip_lay("cung_thang", cung, "muc", muc, "nho", khoa))
+        if x:
+            return x
     return _chuoi(kb.nhip_lay("cung_thang", cung, "muc", muc, khoa)) or _m(khoa, muc, mang=mang(cung))
 
 
@@ -151,8 +158,9 @@ def _nhan_ngan(cung: str) -> str:
     return _chuoi(kb.nhip_lay("cung_thang", cung, "nhan_ngan")) or mang_ngan(cung).capitalize()
 
 
-def _chu_de(cung: str) -> str:
-    return _chuoi(kb.nhip_lay("cung_thang", cung, "chu_de")) or _m("chu_de", mang=mang(cung))
+def _chu_de(cung: str, nho: bool = False) -> str:
+    return ((nho and _chuoi(kb.nhip_lay("cung_thang", cung, "chu_de_nho")))
+            or _chuoi(kb.nhip_lay("cung_thang", cung, "chu_de")) or _m("chu_de", mang=mang(cung)))
 
 
 def _tu_soi(cung: str, lan: int) -> str:
@@ -162,10 +170,13 @@ def _tu_soi(cung: str, lan: int) -> str:
     return ds[lan % len(ds)]
 
 
-def _theo_cung(nhom: str, cung: str, mac: str) -> dict:
-    """loc_dich / ky_dich: {tieu_de, noi_dung, huong_xu_ly?} — trường thiếu lấy mặc định ghép từ MANG."""
+def _theo_cung(nhom: str, cung: str, mac: str, nho: bool = False) -> dict:
+    """loc_dich / ky_dich: {tieu_de, noi_dung, huong_xu_ly?} — trường thiếu lấy mặc định ghép từ MANG.
+    `nho` (DUYET-6): ô `nho` (lời cho người chưa đủ 16 tuổi) thay đúng trường nó có."""
     x = kb.nhip_lay(nhom, cung)
     x = x if isinstance(x, dict) else {}
+    if nho and isinstance(x.get("nho"), dict):
+        x = {**x, **x["nho"]}
     return {k: _chuoi(x.get(k)) or _m(mac, k, mang=mang(cung)) for k in _MAC[mac]}
 
 
@@ -227,17 +238,25 @@ def _hoa_chuoi(ds: list[dict]) -> str:
 
 
 def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict], ly_do: list[dict],
-                    ten_phai: str, truoc: list[dict]) -> dict:
+                    ten_phai: str, truoc: list[dict], nho: bool = False) -> dict:
     """Lời một tháng từ dữ kiện riêng của tháng. `t` = tháng của `lap_nam` (cung_goc, chi, chinh_tinh, trung,
     can_chi, thang_tinh…); `th` = tứ hoá tháng; `nam` = tứ hoá lưu niên của năm chứa tháng; `ly` = lý do thô của
-    `xep_muc`, `ly_do` = lý do đã thành câu; `truoc` = các tháng đứng trước trong khung (đã dựng)."""
+    `xep_muc`, `ly_do` = lý do đã thành câu; `truoc` = các tháng đứng trước trong khung (đã dựng).
+    `nho` (DUYET-6, TUOI-16): người đọc chưa đủ 16 tuổi → không hộp / tiêu đề / chủ đề nói về cung Phu Thê, Tử Nữ
+    (tháng rơi vào hai cung ấy đọc như tháng của chính mình — cung Mệnh); mức tháng không đổi."""
     cung = t["cung_goc"]
     hoa = {x["hoa"]: x for x in th}
     loc, quyen, khoa, ky = (hoa[h]["cung_goc"] if h in hoa else None for h in HOA)
+    cung_loi = "Mệnh" if nho and cung in CUNG_NGUOI_LON else cung      # cung lấy LỜI (tiêu đề, việc, chủ đề)
     ma = {x["ma"] for x in ly}
     ky_x = next((x["cung"] for x in ly if x["ma"] == "ky_xung_cung_chinh"), None)
     tieu_diem = loc if muc == "thuan" else (ky_x or ky) if muc == "can_than" else cung
     tieu_diem = tieu_diem or cung
+    if nho and tieu_diem in CUNG_NGUOI_LON:
+        tieu_diem = cung_loi
+    # DUYET-6: lời "Nên làm" theo mức tháng chỉ khi chính cung tháng là chỗ Lộc / Kỵ tháng vào hay chiếu — mức tháng
+    # do cung khác quyết thì cung tháng đọc ở nhịp đều (không gán tín hiệu cho mảng không nhận nó).
+    muc_cung = muc if cung in {loc, ky, ky_x} else "binh"
     sau = truoc[-1] if truoc else None
     noi_tiep = bool(sau) and (sau["cung_goc"], sau["can_chi"]) == (cung, tcan_chi(t["can_chi"]))
     cc_t = tcan_chi(t["can_chi"])
@@ -245,8 +264,8 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
     ly_cau = {x["ma"]: x["noi_dung"] for x in ly_do}
 
     hop: list[dict] = []
-    if loc:
-        v = _theo_cung("loc_dich", loc, "loc")
+    if loc and not (nho and loc in CUNG_NGUOI_LON):
+        v = _theo_cung("loc_dich", loc, "loc", nho)
         nd = [v["noi_dung"]]
         cu = [L("tv2.n3.cc.loc_thang", "Hoá Lộc tháng {cc}: {sao} ở cung {cung}.", cc=cc_t, sao=ts(hoa["Lộc"]["sao"]),
                 cung=tc(loc))]
@@ -260,7 +279,7 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
             cu.append(ly_cau["loc_nhap_cung_chinh"])
         gan = (cung, *CUNG_CHINH)
         for h, c, mac in (("Quyền", quyen, "quyen"), ("Khoa", khoa, "khoa")):
-            if c and c in gan:
+            if c and c in gan and not (nho and c in CUNG_NGUOI_LON):
                 nd.append(_bo_sung("them", cau=_cau(f"{mac}_dich", c, mac)))
                 cu.append(L("tv2.n3.cc.hoa_thang", "Hoá {hoa} tháng: {sao} ở cung {cung}.", hoa=ten_hoa(h),
                             sao=ts(hoa[h]["sao"]), cung=tc(c)))
@@ -269,14 +288,14 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
             nd.insert(0, _bo_sung("lap_lai_loc"))
         hop.append({"loai": "diem_manh", "nhan": _hop_nhan("diem_manh"), "tieu_de": v["tieu_de"],
                     "noi_dung": " ".join(nd), "can_cu": cu, "cung": loc})
-    if ky:
-        v = _theo_cung("ky_dich", ky, "ky")
+    if ky and not (nho and ky in CUNG_NGUOI_LON):
+        v = _theo_cung("ky_dich", ky, "ky", nho)
         nd = [v["noi_dung"]]
         cu = [L("tv2.n3.cc.ky_thang_chieu", "Hoá Kỵ tháng {cc}: {sao} ở cung {cung}, chiếu sang {xung}.", cc=cc_t,
                 sao=ts(hoa["Kỵ"]["sao"]), cung=tc(ky), xung=tc(ky_x)) if ky_x
               else L("tv2.n3.cc.ky_thang", "Hoá Kỵ tháng {cc}: {sao} ở cung {cung}.", cc=cc_t, sao=ts(hoa["Kỵ"]["sao"]),
                      cung=tc(ky))]
-        if ky_x:
+        if ky_x and not (nho and ky_x in CUNG_NGUOI_LON):
             nd.append(_cau("ky_xung", ky_x, "ky_xung"))
             cu.append(ly_cau["ky_xung_cung_chinh"])
         if "ky_nhap_cung_chinh" in ma:
@@ -307,7 +326,7 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
         cu_lk.append(L("tv2.n3.cc.noi_tiep", "Cùng cung tháng và cùng can chi với tháng liền trước → tứ hoá như nhau, "
                        "đọc như phần nối dài."))
     else:
-        viec, nen = _cung_muc(cung, muc, "viec"), _cung_muc(cung, muc, "nen_lam")
+        viec, nen = _cung_muc(cung_loi, muc_cung, "viec", nho), _cung_muc(cung_loi, muc_cung, "nen_lam", nho)
         if lan_cung:
             nen = f"{nen} {_bo_sung('cung_lap')}"
             cu_lk.append(L("tv2.n3.cc.cung_lap", "Cung tháng lặp lại cung của tháng trước trong khung ba tháng."))
@@ -319,14 +338,17 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
                 "can_cu": cu_lk, "cung": cung})
 
     da_co = {p["tieu_de_thang"] for p in truoc}
-    tieu_de = _noi_tiep("ket_luan") if noi_tiep else _cung_muc(tieu_diem, muc, "ket_luan")
+    tieu_de = _noi_tiep("ket_luan") if noi_tiep else _cung_muc(tieu_diem, muc, "ket_luan", nho)
     if tieu_de in da_co:
-        tieu_de = _cung_muc(cung, muc, "ket_luan")
-    if tieu_de in da_co:
+        tieu_de = _cung_muc(cung_loi, muc_cung, "ket_luan", nho)
+    if sau and tieu_de == sau["tieu_de_thang"]:   # DUYET-6: "nối tiếp" chỉ khi trùng đúng tháng liền trước
         tieu_de = _bo_sung("tieu_de_tiep", ket_luan=tieu_de)
-    tu_soi = _noi_tiep("tu_soi") if noi_tiep else _tu_soi(cung, lan_cung)
+    elif tieu_de in da_co:                         # trùng một tháng xa hơn trong khung → nói đúng tháng ấy
+        p0 = next(p for p in truoc if p["tieu_de_thang"] == tieu_de)
+        tieu_de = _bo_sung("tieu_de_lap", ket_luan=tieu_de, thang=p0["nhan_thang"][:1].lower() + p0["nhan_thang"][1:])
+    tu_soi = _noi_tiep("tu_soi") if noi_tiep else _tu_soi(cung_loi, lan_cung)
     if tu_soi in {p["cau_tu_soi"] for p in truoc}:
-        tu_soi = _tu_soi(cung, lan_cung + 1)
+        tu_soi = _tu_soi(cung_loi, lan_cung + 1)
 
     can_cu = [L("tv2.n3.cc.cung_thang", "Cung tháng (lưu nguyệt, phái {phai}): {cung} ({chi}).", phai=ten_phai,
                 cung=tc(cung), chi=_chi(t["chi"])),
@@ -348,7 +370,9 @@ def dien_giai_thang(t: dict, th: list[dict], nam: dict, muc: str, ly: list[dict]
     can_cu.append(L(f"tv2.n3.giai_muc.{muc}", _GIAI_MUC[muc]))
     can_cu += cu_lk[1:]
     return {"nhan_thang": nhan_thang(t)[:1].upper() + nhan_thang(t)[1:], "tieu_de_thang": tieu_de,
-            "chu_de_thang": _chu_de(cung), "tieu_diem": tieu_diem, "diem_sang": loc, "de_y": ky,
+            "chu_de_thang": _chu_de(cung_loi, nho), "tieu_diem": tieu_diem,
+            "diem_sang": None if nho and loc in CUNG_NGUOI_LON else loc,
+            "de_y": None if nho and ky in CUNG_NGUOI_LON else ky,
             "noi_tiep": noi_tiep, "hop": hop, "goi_y": nen, "cau_tu_soi": tu_soi, "can_cu": can_cu}
 
 
@@ -449,6 +473,9 @@ def lap(sinh: dict, ngay_xem: dt.date, phai: str = ln.MAC_DINH, ls: dict | None 
     chi = {c["ten"]: lunar.CHI.index(c["chi"]) for c in ls["cung"]}
     xung = {a: next(b for b in chi if chi[b] == (chi[a] + 6) % 12) for a in chi}
 
+    # DUYET-6 (TUOI-16): tuổi TRÒN theo sinh nhật ở ngày xem — mọi nơi gọi (API /nhip-3-thang, báo cáo, hỏi đáp,
+    # Thời gian tới) cùng một cổng.
+    nho = hc.tuoi_tron(sinh["ngay"], ngay_xem) < config.TUOI_NGUOI_LON
     nam = {nam_am: luan_ln.lap_nam(sinh, nam_am, phai, ls=ls)}
     ds = [(nam_am, t) for t in nam[nam_am]["thang"]]
     i = next(k for k, (_, t) in enumerate(ds) if t["tu"] <= ngay_xem <= t["den"])
@@ -465,7 +492,7 @@ def lap(sinh: dict, ngay_xem: dt.date, phai: str = ln.MAC_DINH, ls: dict | None 
         ly_do = [{"ma": x["ma"], "noi_dung": _van("ly_do", x["ma"], _LY_DO, sao=ts(sao_t.get(x["hoa"], "")),
                                                    cung=tc(x["cung"]), mang=mang(x["cung"]))}
                  for x in ly]
-        dg = dien_giai_thang(t, th, luu_nien[n], muc, ly, ly_do, ten_phai(phai), truoc)
+        dg = dien_giai_thang(t, th, luu_nien[n], muc, ly, ly_do, ten_phai(phai), truoc, nho)
         return {"thang": t["thang"], "nhuan": t["nhuan"], "phan": t["phan"], "thang_tinh": t["thang_tinh"],
                 "nam_am": n, "can_chi": tcan_chi(t["can_chi"]),
                 "tu": t["tu"].isoformat(), "den": t["den"].isoformat(), "cung_goc": t["cung_goc"],
@@ -479,7 +506,7 @@ def lap(sinh: dict, ngay_xem: dt.date, phai: str = ln.MAC_DINH, ls: dict | None 
         "ngay_xem": ngay_xem.isoformat(), "phai_luu_nguyet": phai,
         "ten_phai_luu_nguyet": ten_phai(phai),
         "luu_nien": luu_nien[nam_am],
-        "tom_tat_3_thang": tom_tat_ba_thang(thang),
+        "tom_tat_3_thang": tom_tat_ba_thang(thang, nho=nho),
         "thang": thang,
         "cung": [{"ten": c["ten"], "chi": c["chi"], "nhan_ngan": _nhan_ngan(c["ten"])} for c in ls["cung"]],
         "uu_tien": {"thu_tu": THU_TU_UU_TIEN, "ghi_chu": L("tv2.n3.uu_tien", luan_ln.UU_TIEN), "han_nam": nam[nam_am]["han_nam"]},

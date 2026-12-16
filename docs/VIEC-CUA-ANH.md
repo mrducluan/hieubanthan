@@ -3,11 +3,19 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-06 (việc mới nhất ở ngay dưới — UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-16 (việc mới nhất ở ngay dưới — DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## DUYET-6 — soát `tuvi_phi_hoa_kb`, `chu_y_kb`, `suc_khoe_kb` (2026-12-16)
+
+- [x] Duyệt ba tệp (anh giao duyệt luôn khi giao việc; đã ghi sổ `chu_du_an`). Bảng câu đổi ở
+      `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` — anh đọc lại khi rảnh, chỗ nào chưa ưng nhắn em sửa.
+- [x] Ba chỗ anh giao em quyết (2026-12-16): nhãn cung phát Đường bay theo nghĩa phi tinh, gia đạo chấm cung Phụ Mẫu,
+      mắt chuyển sang Mộc theo Nội Kinh — lý do ở báo cáo mục "Ba chỗ chủ dự án giao em quyết".
+- [x] Không cần deploy theo thứ tự (chỉ engine đổi, web không đổi); không migration.
 
 ## DUYET-5 — soát kho tri thức trong chương trả Sao (2026-12-16)
 

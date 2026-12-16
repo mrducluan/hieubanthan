@@ -385,7 +385,10 @@ def test_hop_tham_ts_co_phan_xu_ma_python_bo():
 
 # ------------------------------------------------------------------ 5. buildBirthTimeCalibrationTest
 @pytest.mark.parametrize("cid", IDS)
-def test_dinh_gio_cung_bi_xung_theo_nam_trung(cid):
+def test_dinh_gio_cung_bi_xung_theo_nam_trung(cid, monkeypatch):
+    # DUYET-6: Định giờ bỏ câu chuyện người lớn ở năm người ấy chưa đủ 16 tuổi (TUOI-16) — oracle không có cổng tuổi;
+    # ở đây chỉ so PHÉP TÍNH đường bay nên tắt cổng tuổi (cổng tuổi có test riêng ở test_duyet6_tre.py).
+    monkeypatch.setattr(dg, "_tre_o_nam", lambda *_a: False)
     c = BY_ID[cid]
     k = c["calibration"]
     nam = [y["solarYear"] for y in k["years"]]

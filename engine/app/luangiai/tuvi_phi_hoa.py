@@ -173,6 +173,16 @@ def _bien_mang_en(tu: str, den: str | None, xung: str | None) -> dict:
     return b
 
 
+# DUYET-6: tên cung khi nó là NGUỒN phát hoá (cung phát). Phi tinh đọc cung phát theo cái nó "cho ra": Tật Ách là
+# thân thể, sức lực (Tật Lộc nhập Tài = kiếm tiền bằng sức mình — không phải "sức khoẻ thành nguồn thu"); Tử Nữ còn là
+# học trò, người dưới, việc làm chung; Phúc Đức là sở thích, cách hưởng. Cung đích giữ tên mảng đời sống.
+_NGUON: dict[str, tuple[str, str]] = {
+    "Tật Ách": ("sức lực, thể trạng của bạn", "Sức lực"),
+    "Tử Nữ": ("chuyện con cái, học trò, việc làm chung", "Con cái, học trò"),
+    "Phúc Đức": ("sở thích, cách bạn tìm niềm vui", "Sở thích"),
+}
+
+
 def bien_mang(tu: str, den: str | None = None, xung: str | None = None) -> dict:
     """Biến lời thường của ba mảng một đường bay: {Chu_tu} chủ ngữ ("Chuyện tiền bạc" / "Bản thân bạn"), {chu_tu}
     bổ ngữ ("chuyện tiền bạc" / "việc của chính bạn"), {A_tu} tên ngắn ("Tiền bạc"), {O_tu} mở câu ("Ở chuyện tiền
@@ -183,14 +193,20 @@ def bien_mang(tu: str, den: str | None = None, xung: str | None = None) -> dict:
     def chu(c: str, phat: bool) -> str:
         if c == "Mệnh":
             return "việc của chính bạn" if phat else "chính bạn"
+        if phat and c in _NGUON:
+            return _NGUON[c][0]
         return f"chuyện {ten_mang(c)}"
 
     def ngan(c: str) -> str:            # tên ngắn cho tiêu đề: "ra ngoài, đi xa" → "ra ngoài"
         return ten_mang(c).split(",")[0].strip()
 
-    b = {"Chu_tu": "Bản thân bạn" if tu == "Mệnh" else f"Chuyện {ten_mang(tu)}", "chu_tu": chu(tu, True),
-         "A_tu": "Bản thân bạn" if tu == "Mệnh" else _hoa_dau(ngan(tu)),
-         "O_tu": "Với chính mình" if tu == "Mệnh" else f"Ở chuyện {ten_mang(tu)}"}
+    if tu in _NGUON:                    # DUYET-6: cung PHÁT là nguồn của hoá — tên theo nghĩa phi tinh (xem _NGUON)
+        cum, ngan_tu = _NGUON[tu]
+        b = {"Chu_tu": _hoa_dau(cum), "chu_tu": cum, "A_tu": ngan_tu, "O_tu": f"Về {cum}"}
+    else:
+        b = {"Chu_tu": "Bản thân bạn" if tu == "Mệnh" else f"Chuyện {ten_mang(tu)}", "chu_tu": chu(tu, True),
+             "A_tu": "Bản thân bạn" if tu == "Mệnh" else _hoa_dau(ngan(tu)),
+             "O_tu": "Với chính mình" if tu == "Mệnh" else f"Ở chuyện {ten_mang(tu)}"}
     for k, c in (("den", den), ("xung", xung)):
         if c:
             b[f"chu_{k}"] = chu(c, False)
@@ -414,9 +430,13 @@ def _luan_chuoi_chuyen_ky(cung: list[dict]) -> list[dict]:
     return ra
 
 
-def lap(ls: dict, can_nam: str, nam_xem: int | None = None) -> dict:
+CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
+
+
+def lap(ls: dict, can_nam: str, nam_xem: int | None = None, nho: bool = False) -> dict:
     """`ls` = hoidap.tuvi.tom_tat(lá số); `can_nam` = can năm sinh (âm lịch dùng để an lá); `nam_xem` = năm âm
-    lịch muốn xem tứ hoá lưu niên (tuỳ chọn)."""
+    lịch muốn xem tứ hoá lưu niên (tuỳ chọn). `nho` (DUYET-6, TUOI-16): người đọc chưa đủ 16 tuổi tròn → thẻ nổi bật
+    không có đường đi / đến cung Phu Thê, Tử Nữ và không có chuỗi Kỵ chuyển Kỵ (như chương Đường bay và Bản đồ 12 cung)."""
     cung = ls["cung"]
     chi_lai = ph.lai_nhan(can_nam)
     c_lai = next((c for c in cung if c["chi"] == chi_lai), None)
@@ -430,8 +450,8 @@ def lap(ls: dict, can_nam: str, nam_xem: int | None = None) -> dict:
         "duong_bay": duong,
         "tu_hoa": [d for d in duong if d["tu_hoa"]],
         "vao_menh": [d for d in duong if d["den_cung"] == "Mệnh"],
-        "noi_bat": chon_noi_bat(duong),
-        "chuoi_chuyen_ky": _luan_chuoi_chuyen_ky(cung),
+        "noi_bat": chon_noi_bat([d for d in duong if not (nho and {d["tu_cung"], d["den_cung"]} & CUNG_NGUOI_LON)]),
+        "chuoi_chuyen_ky": [] if nho else _luan_chuoi_chuyen_ky(cung),
         "luu_nien": None,
         "phai": phai(),
         "luu_y": luu_y(),

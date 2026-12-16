@@ -32,23 +32,28 @@
 0,
 0
 ],
-"he_co_quan/Hỏa/he": [
-13,
-0,
-0
-],
 "he_co_quan/Hỏa/kham": [
 14,
 0,
 0
 ],
 "he_co_quan/Kim/benh": [
-6,
+5,
 0,
 0
 ],
 "he_co_quan/Mộc/benh": [
 7,
+0,
+0
+],
+"he_co_quan/Mộc/he": [
+6,
+0,
+0
+],
+"he_co_quan/Mộc/kham": [
+8,
 0,
 0
 ],
@@ -58,7 +63,7 @@
 0
 ],
 "he_co_quan/Thủy/benh": [
-9,
+8,
 0,
 0
 ],
@@ -98,12 +103,12 @@
 0
 ],
 "mau/kham_benh": [
-22,
+21,
 0,
 0
 ],
 "mau/kham_benh_cau": [
-22,
+21,
 0,
 0
 ],
@@ -123,7 +128,7 @@
 0
 ],
 "mau/nam_benh": [
-22,
+21,
 0,
 0
 ],
@@ -138,12 +143,12 @@
 0
 ],
 "mau/nam_nay_benh": [
-22,
+21,
 0,
 0
 ],
 "mau/nam_nay_chung": [
-0,
+1,
 0,
 0
 ],
@@ -168,16 +173,6 @@
 0
 ],
 "quai_bo_phan/Càn/kham": [
-0,
-0,
-0
-],
-"quai_bo_phan/Tốn/he": [
-0,
-0,
-0
-],
-"quai_bo_phan/Tốn/kham": [
 0,
 0,
 0
@@ -223,7 +218,7 @@
 0
 ],
 "sao_tuvi/Thiên Đồng/benh": [
-9,
+8,
 0,
 0
 ],
@@ -253,7 +248,7 @@
 0
 ],
 "sao_tuvi/Vũ Khúc/benh": [
-6,
+5,
 0,
 0
 ]

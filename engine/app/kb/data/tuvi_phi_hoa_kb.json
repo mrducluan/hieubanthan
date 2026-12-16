@@ -39,7 +39,7 @@
   },
   "hop_tham": {
    "ten": "Hợp tham hai lá số",
-   "giai_thich": "Lấy can năm sinh của người kia cho bay bốn hoá vào lá số của bạn, để xem họ thường chạm vào mảng đời nào của bạn. Phần này chỉ mô tả mảng hai người dễ gặp nhau, không chấm điểm hợp hay khắc.",
+   "giai_thich": "Lấy can năm sinh của người kia cho bay bốn hoá vào lá số của bạn, để xem họ thường chạm vào mảng đời nào của bạn. Đường bay chỉ mô tả mảng hai người dễ gặp nhau; điểm hợp – khắc 0–100 là phần riêng, chỉ để tham khảo.",
    "source_id": "phi_tinh_trung_chau",
    "school_id": "phi_tinh"
   },
@@ -112,7 +112,7 @@
     "school_id": "phi_tinh"
    },
    "Tật Ách": {
-    "y": "{Chu_tu} làm bạn thấy khoẻ và thoải mái, nhưng vui quá dễ khiến giờ ăn ngủ lệch đi.",
+    "y": "{Chu_tu} làm bạn thấy dễ chịu, thoải mái hơn, nhưng vui quá dễ khiến giờ ăn ngủ lệch đi.",
     "viec_nen_lam": "Lúc {chu_tu} đang vui, vẫn giữ giờ ngủ cố định; đừng thức khuya vì hứng.",
     "source_id": "phi_tinh_trung_chau",
     "school_id": "phi_tinh"
@@ -175,7 +175,7 @@
    },
    "Tử Nữ": {
     "y": "{Chu_tu} làm bạn kỳ vọng nhiều vào con cái, học trò hay dự án nhỏ của mình.",
-    "viec_nen_lam": "Giao cho con một phần việc trong {chu_tu} và để con tự chọn cách làm.",
+    "viec_nen_lam": "Trong {chu_tu}, nếu có việc liên quan tới con cái hay học trò, nói rõ điều bạn mong rồi để họ tự chọn cách làm.",
     "source_id": "phi_tinh_trung_chau",
     "school_id": "phi_tinh"
    },
@@ -460,7 +460,7 @@
    "tu_cung": "Tài Bạch",
    "hoa": "Kỵ",
    "den_cung": "tu",
-   "tieu_de": "Tiền đến rồi tự đi",
+   "tieu_de": "Tiền dễ đi theo quyết định vội",
    "nghia": "Bạn kiếm được, nhưng tiền dễ đi theo những quyết định vội của chính mình hơn là vì người khác.",
    "viec_nen_lam": "Nên tách một khoản để dành riêng ngay khi có thu nhập, và chờ một ngày trước những khoản chi lớn.",
    "cau_tu_soi": "Khoản chi nào gần đây bạn quyết nhanh rồi thấy tiếc?",
@@ -572,7 +572,7 @@
    "theo_cung_phat": {
     "Mệnh": {
      "tieu_de": "Ra ngoài dễ tự lo, tự mệt",
-     "nghia": "Mỗi lần ra ngoài, vào chỗ mới, bạn tự đặt nhiều áp lực lên mình; về nhà thường thấy mệt hơn người khác.",
+     "nghia": "Mỗi lần ra ngoài, vào chỗ mới, bạn tự đặt nhiều áp lực lên mình; về nhà dễ thấy mệt hơn mình tưởng.",
      "viec_nen_lam": "Trước khi đến chỗ mới, viết ra ba điều mình cần làm ở đó; xong ba điều là đủ.",
      "cau_tu_soi": "Ở chỗ lạ, điều gì làm bạn mệt nhất?"
     },
@@ -602,7 +602,7 @@
     },
     "Tật Ách": {
      "tieu_de": "Đi xa dễ hao sức",
-     "nghia": "Đi xa, đổi chỗ ở, lệch giờ dễ làm bạn mệt hơn người khác; sức bạn hợp nhịp ổn định.",
+     "nghia": "Đi xa, đổi chỗ ở, lệch giờ dễ làm nhịp ăn ngủ của bạn xáo trộn; bạn hợp giữ nhịp sinh hoạt ổn định.",
      "viec_nen_lam": "Đi xa thì mang theo đồ dùng quen, ngủ đủ đêm đầu, và không xếp việc nặng ngày đầu tới.",
      "cau_tu_soi": "Sau chuyến đi xa, bạn cần mấy ngày mới lấy lại nhịp?"
     },
@@ -729,8 +729,8 @@
    "tu_cung": "Phu Thê",
    "hoa": "Kỵ",
    "den_cung": "tu",
-   "tieu_de": "Tự lo trong chuyện đôi lứa",
-   "nghia": "Bạn dễ tự suy diễn, tự giữ cảm xúc trong chuyện tình cảm; vướng thường đến từ điều chưa nói ra.",
+   "tieu_de": "Chuyện đôi lứa dễ tự sinh vướng",
+   "nghia": "Chuyện tình cảm của bạn dễ tự sinh trục trặc: người ấy hay giữ trong lòng, cảm xúc hai người lên xuống mà chưa nói ra.",
    "viec_nen_lam": "Nên nói thẳng cảm nhận của mình bằng câu bắt đầu từ tôi thấy, thay vì chờ người kia tự hiểu.",
    "cau_tu_soi": "Điều gì bạn mong người ấy hiểu mà chưa từng nói?",
    "source_id": "phi_tinh_trung_chau",
@@ -832,7 +832,7 @@
   "ly_do": {
    "chong_ky": "Hoá Kỵ của tháng (sao {sao}) rơi vào cung {cung}, cùng trục với Hoá Kỵ của năm (ở chính cung này hoặc ở cung đối diện): mảng này dễ cần nhiều công sức hơn trong tháng.",
    "song_loc": "Hoá Lộc của tháng (sao {sao}) và Hoá Lộc của năm cùng rơi vào cung {cung}: cửa thuận ở mảng này rộng hơn.",
-   "loc_nhap_cung_chinh": "Hoá Lộc của tháng bay vào cung {cung} qua sao {sao}: mảng bạn đang để ý có thêm cơ hội.",
+   "loc_nhap_cung_chinh": "Hoá Lộc của tháng bay vào cung {cung} qua sao {sao}: chuyện thuộc cung này có thêm cơ hội trong tháng.",
    "ky_xung_cung_chinh": "Hoá Kỵ của tháng ở sao {sao}, chiếu vào cung {cung} từ cung đối diện: việc của mảng này nên chuẩn bị kỹ hơn.",
    "ky_nhap_cung_chinh": "Hoá Kỵ của tháng (sao {sao}) rơi thẳng vào cung {cung}: mảng này là chỗ dễ vướng nhất trong tháng, nên làm chậm và rõ ràng.",
    "khoa_giai": "Hoá Khoa ở sao {sao}, cung {cung} giúp gỡ bớt vướng: dễ có người giải thích, hỗ trợ."
@@ -890,7 +890,10 @@
      "can_than": {
       "ket_luan": "Tháng nên rõ ràng với anh em, bạn thân",
       "viec": "Rõ ràng chuyện tiền nong với người thân",
-      "nen_lam": "Cho mượn hay góp vốn với anh em, bạn thân thì ghi lại số tiền và hạn trả. Nói thẳng từ đầu đỡ mất lòng về sau."
+      "nen_lam": "Cho mượn hay góp vốn với anh em, bạn thân thì ghi lại số tiền và hạn trả. Nói thẳng từ đầu đỡ mất lòng về sau.",
+      "nho": {
+       "nen_lam": "Cho anh chị em, bạn thân mượn đồ thì nói rõ khi nào trả. Có chuyện không vui thì nói thẳng, nói nhỏ nhẹ."
+      }
      }
     }
    },
@@ -911,7 +914,7 @@
      "binh": {
       "ket_luan": "Tháng đều nhịp, hợp vun chuyện hai người",
       "viec": "Giữ những quan tâm nhỏ mỗi ngày",
-      "nen_lam": "Hỏi han mỗi ngày, cùng làm việc nhà, nhớ những ngày đáng nhớ của hai người. Chưa cần quyết định gì lớn."
+      "nen_lam": "Quan tâm nhỏ mỗi ngày, nhớ những ngày đáng nhớ của hai người; đang một mình thì cứ giữ nhịp gặp gỡ. Chưa cần quyết định gì lớn."
      },
      "can_than": {
       "ket_luan": "Tháng nên nói chậm, nghe nhiều trong chuyện tình cảm",
@@ -958,17 +961,32 @@
      "thuan": {
       "ket_luan": "Tháng thuận cho chuyện tiền bạc",
       "viec": "Tìm thêm nguồn thu, đòi khoản còn treo",
-      "nen_lam": "Đề xuất tăng giá, nhận thêm việc, nhắc người còn nợ. Có tiền vào thì để riêng một phần ngay hôm đó."
+      "nen_lam": "Đề xuất tăng giá, nhận thêm việc, nhắc người còn nợ. Có tiền vào thì để riêng một phần ngay hôm đó.",
+      "nho": {
+       "ket_luan": "Tháng thuận để tập giữ tiền tiêu vặt",
+       "viec": "Tập để dành một khoản nhỏ",
+       "nen_lam": "Có tiền mừng hay tiền tiêu vặt thì để riêng một phần ngay. Hợp tập ghi lại mình đã tiêu vào việc gì."
+      }
      },
      "binh": {
       "ket_luan": "Tháng đều nhịp, hợp sắp lại chi tiêu",
       "viec": "Ghi chép, sắp lại chi tiêu",
-      "nen_lam": "Ghi lại các khoản chi trong tháng, cắt bớt một khoản không cần. Chưa cần bỏ tiền vào việc gì mới."
+      "nen_lam": "Ghi lại các khoản chi trong tháng, cắt bớt một khoản không cần. Chưa cần bỏ tiền vào việc gì mới.",
+      "nho": {
+       "ket_luan": "Tháng đều nhịp, hợp tập tiêu tiền có kế hoạch",
+       "viec": "Ghi lại các khoản đã tiêu",
+       "nen_lam": "Ghi lại khoản tiêu trong tuần, bớt một món ăn vặt hay đồ chơi chưa cần. Chưa cần mua món gì lớn."
+      }
      },
      "can_than": {
       "ket_luan": "Tháng nên giữ chặt chuyện tiền",
       "viec": "Chậm lại với các khoản chi lớn",
-      "nen_lam": "Mua sắm lớn, cho vay, bỏ vốn mới nên chờ thêm vài tuần. Đọc kỹ hợp đồng, giữ một khoản dự phòng."
+      "nen_lam": "Mua sắm lớn, cho vay, bỏ vốn mới nên chờ thêm vài tuần. Đọc kỹ hợp đồng, giữ một khoản dự phòng.",
+      "nho": {
+       "ket_luan": "Tháng nên giữ kỹ tiền và đồ dùng",
+       "viec": "Cẩn thận với tiền và đồ đắt",
+       "nen_lam": "Hỏi cha mẹ trước khi mua món đắt hay cho bạn mượn tiền. Cất kỹ điện thoại, ví và đồ dùng học tập."
+      }
      }
     }
    },
@@ -1010,17 +1028,26 @@
      "thuan": {
       "ket_luan": "Tháng hợp ra ngoài, mở rộng quan hệ",
       "viec": "Ra ngoài, mở rộng quan hệ",
-      "nen_lam": "Đi gặp đối tác, dự sự kiện, nhận việc ở nơi mới. Người lạ tháng này dễ mang tới tin tốt."
+      "nen_lam": "Đi gặp đối tác, dự sự kiện, nhận việc ở nơi mới. Người lạ tháng này dễ mang tới tin tốt.",
+      "nho": {
+       "nen_lam": "Hợp đi tham quan, dự hoạt động ngoài trường, làm quen bạn mới qua người mình tin."
+      }
      },
      "binh": {
       "ket_luan": "Tháng đều nhịp, đi lại vừa phải",
       "viec": "Đi lại vừa phải, giữ quan hệ sẵn có",
-      "nen_lam": "Đi đâu cũng lên lịch trước, giữ liên lạc với người quen bên ngoài. Chưa cần đổi chỗ làm, chỗ ở."
+      "nen_lam": "Đi đâu cũng lên lịch trước, giữ liên lạc với người quen bên ngoài. Chưa cần đổi chỗ làm, chỗ ở.",
+      "nho": {
+       "nen_lam": "Đi đâu cũng lên lịch trước, giữ liên lạc với gia đình. Chưa cần đổi chỗ học hay lớp học thêm."
+      }
      },
      "can_than": {
       "ket_luan": "Tháng đi xa, gặp người lạ cần chuẩn bị kỹ",
       "viec": "Chuẩn bị kỹ trước khi đi xa",
-      "nen_lam": "Kiểm tra giấy tờ, lịch trình, thời tiết trước khi đi. Lời mời làm ăn từ người mới quen nên tìm hiểu thêm."
+      "nen_lam": "Kiểm tra giấy tờ, lịch trình, thời tiết trước khi đi. Lời mời làm ăn từ người mới quen nên tìm hiểu thêm.",
+      "nho": {
+       "nen_lam": "Đi đâu thì báo cha mẹ, kiểm tra lịch trình và thời tiết trước. Lời rủ rê của người mới quen nên hỏi người lớn."
+      }
      }
     }
    },
@@ -1046,7 +1073,10 @@
      "can_than": {
       "ket_luan": "Tháng nên rõ ràng khi làm chung",
       "viec": "Chia rõ phần việc khi làm chung",
-      "nen_lam": "Ghi lại ai làm gì, hạn khi nào. Đứng ra bảo lãnh, cho mượn đồ hay tiền tháng này nên cân nhắc."
+      "nen_lam": "Ghi lại ai làm gì, hạn khi nào. Đứng ra bảo lãnh, cho mượn đồ hay tiền tháng này nên cân nhắc.",
+      "nho": {
+       "nen_lam": "Ghi lại ai mượn gì, hẹn khi nào trả. Cho bạn mượn đồ hay tiền tháng này nên hỏi cha mẹ trước."
+      }
      }
     }
    },
@@ -1062,17 +1092,32 @@
      "thuan": {
       "ket_luan": "Tháng thuận cho công việc",
       "viec": "Đề xuất, nhận việc mới",
-      "nen_lam": "Trình bày ý tưởng, xin thêm trách nhiệm, ứng tuyển chỗ mới. Công sức bỏ ra tháng này dễ được nhìn thấy."
+      "nen_lam": "Trình bày ý tưởng, xin thêm trách nhiệm, ứng tuyển chỗ mới. Công sức bỏ ra tháng này dễ được nhìn thấy.",
+      "nho": {
+       "ket_luan": "Tháng thuận cho việc học",
+       "viec": "Nhận thêm việc ở lớp, ở trường",
+       "nen_lam": "Xung phong làm bài thuyết trình, tham gia một hoạt động ở trường. Công sức tháng này dễ được thầy cô nhìn thấy."
+      }
      },
      "binh": {
       "ket_luan": "Tháng đều nhịp, hợp làm chắc việc đang có",
       "viec": "Làm chắc việc đang có",
-      "nen_lam": "Hoàn thành việc tồn, sắp lại cách làm, học thêm một kỹ năng nhỏ. Chưa cần nhảy việc."
+      "nen_lam": "Hoàn thành việc tồn, sắp lại cách làm, học thêm một kỹ năng nhỏ. Chưa cần nhảy việc.",
+      "nho": {
+       "ket_luan": "Tháng đều nhịp, hợp học chắc phần đang có",
+       "viec": "Ôn chắc bài đang học",
+       "nen_lam": "Làm xong bài tập còn tồn, sắp lại góc học và lịch học tuần. Chưa cần đổi lớp học thêm hay đổi cách học."
+      }
      },
      "can_than": {
       "ket_luan": "Tháng làm việc nên chậm mà chắc",
       "viec": "Làm chậm mà chắc",
-      "nen_lam": "Kiểm tra lại số liệu, giấy tờ trước khi gửi. Muốn đổi việc thì chuẩn bị kỹ, đừng quyết trong lúc bực."
+      "nen_lam": "Kiểm tra lại số liệu, giấy tờ trước khi gửi. Muốn đổi việc thì chuẩn bị kỹ, đừng quyết trong lúc bực.",
+      "nho": {
+       "ket_luan": "Tháng học hành nên chậm mà chắc",
+       "viec": "Học chậm mà chắc",
+       "nen_lam": "Đọc kỹ đề, soát lại bài trước khi nộp. Thấy đuối thì nói với thầy cô, cha mẹ sớm, đừng để dồn tới gần kỳ thi."
+      }
      }
     }
    },
@@ -1088,17 +1133,32 @@
      "thuan": {
       "ket_luan": "Tháng thuận cho việc nhà, chỗ ở",
       "viec": "Lo việc nhà, sửa sang chỗ ở",
-      "nen_lam": "Sửa chỗ hỏng, sắm đồ cần thiết, đi xem nhà nếu đang định mua hay thuê. Việc nhà tháng này dễ trôi chảy."
+      "nen_lam": "Sửa chỗ hỏng, sắm đồ cần thiết, đi xem nhà nếu đang định mua hay thuê. Việc nhà tháng này dễ trôi chảy.",
+      "nho": {
+       "ket_luan": "Tháng thuận để chăm góc riêng trong nhà",
+       "viec": "Dọn, sắp lại góc học, góc ngủ",
+       "nen_lam": "Sắp lại bàn học, tủ đồ của mình; phụ cha mẹ một việc nhà. Không khí trong nhà tháng này dễ vui."
+      }
      },
      "binh": {
       "ket_luan": "Tháng đều nhịp, hợp dọn dẹp, giữ nếp nhà",
       "viec": "Dọn dẹp, giữ nếp trong nhà",
-      "nen_lam": "Dọn một góc nhà, cùng người nhà ăn bữa tối. Việc mua bán nhà chưa cần vội."
+      "nen_lam": "Dọn một góc nhà, cùng người nhà ăn bữa tối. Việc mua bán nhà chưa cần vội.",
+      "nho": {
+       "ket_luan": "Tháng đều nhịp, hợp giữ nếp trong nhà",
+       "viec": "Giữ nếp sinh hoạt ở nhà",
+       "nen_lam": "Dọn một góc nhà, ăn bữa tối cùng cả nhà, giữ giờ ngủ đều. Tháng này không cần thay đổi gì lớn."
+      }
      },
      "can_than": {
       "ket_luan": "Tháng việc nhà đất nên xem kỹ",
       "viec": "Xem kỹ giấy tờ nhà đất",
-      "nen_lam": "Mua, bán, thuê nhà thì đọc kỹ hợp đồng, hỏi người rành việc. Trong nhà có bất đồng thì nói nhỏ nhẹ, từ từ."
+      "nen_lam": "Mua, bán, thuê nhà thì đọc kỹ hợp đồng, hỏi người rành việc. Trong nhà có bất đồng thì nói nhỏ nhẹ, từ từ.",
+      "nho": {
+       "ket_luan": "Tháng trong nhà nên nhường nhịn",
+       "viec": "Nói nhỏ nhẹ với người nhà",
+       "nen_lam": "Có bất đồng với anh chị em hay cha mẹ thì nói nhỏ nhẹ, từ từ. Giữ gìn đồ đạc trong nhà, cẩn thận điện nước."
+      }
      }
     }
    },
@@ -1140,7 +1200,11 @@
      "thuan": {
       "ket_luan": "Tháng người lớn, cấp trên dễ nâng đỡ",
       "viec": "Xin ý kiến người đi trước, lo giấy tờ",
-      "nen_lam": "Gặp cấp trên trình bày, nộp hồ sơ, thi cử, xin giấy phép. Người lớn tháng này dễ giúp bạn một tay."
+      "nen_lam": "Gặp cấp trên trình bày, nộp hồ sơ, thi cử, xin giấy phép. Người lớn tháng này dễ giúp bạn một tay.",
+      "nho": {
+       "ket_luan": "Tháng cha mẹ, thầy cô dễ nâng đỡ",
+       "nen_lam": "Hợp hỏi thầy cô chỗ chưa hiểu, nộp hồ sơ, đi thi. Cha mẹ tháng này dễ giúp bạn một tay."
+      }
      },
      "binh": {
       "ket_luan": "Tháng đều nhịp, hợp thăm hỏi cha mẹ, sắp giấy tờ",
@@ -1150,9 +1214,13 @@
      "can_than": {
       "ket_luan": "Tháng giấy tờ, lời nói với người trên cần cẩn thận",
       "viec": "Cẩn thận giấy tờ và lời nói với người trên",
-      "nen_lam": "Đọc kỹ trước khi ký, giữ bản sao. Bất đồng với cha mẹ hay cấp trên thì chọn lúc bình tĩnh mới nói."
+      "nen_lam": "Đọc kỹ trước khi ký, giữ bản sao. Bất đồng với cha mẹ hay cấp trên thì chọn lúc bình tĩnh mới nói.",
+      "nho": {
+       "nen_lam": "Bài kiểm tra, giấy tờ nộp trường thì soát kỹ. Bất đồng với cha mẹ hay thầy cô thì chọn lúc bình tĩnh mới nói."
+      }
      }
-    }
+    },
+    "chu_de_nho": "Tháng này chuyện cha mẹ, thầy cô và giấy tờ học hành được nhắc tới."
    }
   },
   "loc_dich": {
@@ -1180,7 +1248,7 @@
    },
    "Tật Ách": {
     "tieu_de": "Sức lực dễ hồi lại",
-    "noi_dung": "Cơ thể dễ lấy lại sức sau những ngày mệt, hợp bắt đầu thói quen tốt; tinh thần thoải mái hơn."
+    "noi_dung": "Tháng hợp nghỉ bù sau những ngày mệt và bắt đầu một thói quen tốt; tinh thần dễ thoải mái hơn."
    },
    "Thiên Di": {
     "tieu_de": "Ra ngoài dễ gặp may",
@@ -1204,7 +1272,11 @@
    },
    "Phụ Mẫu": {
     "tieu_de": "Người lớn, cấp trên nâng đỡ",
-    "noi_dung": "Cha mẹ, cấp trên, thầy cô dễ giúp đỡ; giấy tờ, thi cử dễ thông."
+    "noi_dung": "Cha mẹ, cấp trên, thầy cô dễ giúp đỡ; giấy tờ, thi cử dễ thông.",
+    "nho": {
+     "tieu_de": "Cha mẹ, thầy cô nâng đỡ",
+     "noi_dung": "Cha mẹ, thầy cô dễ giúp đỡ; giấy tờ, thi cử dễ thông."
+    }
    }
   },
   "ky_dich": {
@@ -1248,7 +1320,10 @@
    "Nô Bộc": {
     "tieu_de": "Làm chung dễ lệch ý",
     "noi_dung": "Bạn bè, đồng nghiệp dễ làm bạn phiền lòng hoặc không giữ lời.",
-    "huong_xu_ly": "Ghi rõ phần việc của từng người, hạn chế đứng ra bảo lãnh hay cho mượn."
+    "huong_xu_ly": "Ghi rõ phần việc của từng người, hạn chế đứng ra bảo lãnh hay cho mượn.",
+    "nho": {
+     "huong_xu_ly": "Làm nhóm thì ghi rõ phần việc của từng bạn; cho bạn mượn đồ hay tiền thì hỏi cha mẹ trước."
+    }
    },
    "Quan Lộc": {
     "tieu_de": "Công việc nhiều áp lực",
@@ -1268,7 +1343,10 @@
    "Phụ Mẫu": {
     "tieu_de": "Giấy tờ, người trên dễ vướng",
     "noi_dung": "Giấy tờ dễ thiếu sót; ý kiến với cha mẹ hay cấp trên dễ lệch nhau.",
-    "huong_xu_ly": "Đọc kỹ trước khi ký, giữ bản sao, chọn lúc bình tĩnh để trao đổi."
+    "huong_xu_ly": "Đọc kỹ trước khi ký, giữ bản sao, chọn lúc bình tĩnh để trao đổi.",
+    "nho": {
+     "noi_dung": "Giấy tờ dễ thiếu sót; ý kiến với cha mẹ hay thầy cô dễ lệch nhau."
+    }
    }
   },
   "ky_xung": {
@@ -1330,6 +1408,7 @@
    "ca_ba_can_than": "Cả ba tháng đều nên đi chậm; {thang} đỡ vướng hơn cả, chỗ có thể nhích lên là chuyện {mang}.",
    "khong_diem_sang": "Chưa có tháng nào nổi bật thuận; {thang} ít vướng nhất, hợp làm nốt việc đang dở.",
    "tieu_de_tiep": "{ket_luan}, nối tiếp tháng trước",
+   "tieu_de_lap": "{ket_luan}, giống {thang}",
    "them": "Thêm nữa, {cau}."
   },
   "noi_tiep": {
@@ -1362,7 +1441,7 @@
    "Điểm hai người chỉ là tham khảo theo luật dân gian và sách Tử vi, Bát trạch; đường bay cho thấy mảng đời nào hai người dễ chạm vào nhau.",
    "Hoá Kỵ ở đây là chỗ cần nói chuyện kỹ, không phải lý do để xa nhau.",
    "Quan hệ thật do cách hai người cư xử với nhau mỗi ngày; lá số chỉ là một góc để cùng trò chuyện.",
-   "Ngày sinh của người kia chỉ dùng để tính lúc xem, không được lưu."
+   "Máy chủ chỉ dùng ngày sinh của người kia để tính lúc xem, không lưu; chỉ khi bạn tự bấm lưu, thông tin mới nằm trên máy này."
   ],
   "source_id": "phi_tinh_trung_chau",
   "school_id": "phi_tinh"
@@ -1619,7 +1698,7 @@
     "Thiên Di tự hoá Kỵ",
     "tứ hoá lưu niên"
    ],
-   "cach_ghep": "Nam phái cho biết mong muốn thay đổi mạnh tới đâu (Mã, Phá, Cơ, Tuần Triệt, cung Thân cư); phi tinh cho biết năm nay mảng công việc đang thuận hay vướng. Trình bày cả hai, kèm việc nên chuẩn bị nếu đi và nếu ở; người hỏi tự quyết.",
+   "cach_ghep": "Nam phái cho biết mong muốn thay đổi mạnh tới đâu (Mã, Phá, Cơ, Tuần Triệt); phi tinh cho biết năm nay mảng công việc đang thuận hay vướng. Trình bày cả hai; người hỏi tự quyết.",
    "source_id": "hbt_tong_hop",
    "school_id": "phi_tinh"
   },
@@ -1670,7 +1749,7 @@
     "trục Phụ Mẫu – Tật Ách",
     "Văn Khúc hoặc Văn Xương hoá Kỵ"
    ],
-   "cach_ghep": "Chỉ nói về cách cha mẹ ở bên con và nhịp học tháng nào cần nhẹ tay; không đoán điểm, không chọn trường hay nghề thay con. Muốn xem kỹ hơn thì dùng lá số của chính con.",
+   "cach_ghep": "Chỉ nói về cách cha mẹ ở bên con và năm nay có điều gì chạm tới mảng con cái, học hành; không đoán điểm, không chọn trường hay nghề thay con. Muốn xem kỹ hơn thì dùng lá số của chính con.",
    "source_id": "hbt_tong_hop",
    "school_id": "phi_tinh"
   },
@@ -1691,7 +1770,7 @@
     "cung đại diện lựa chọn phi Lộc, Khoa về Mệnh, Tài, Điền",
     "cung đại diện lựa chọn phi Kỵ chiếu Mệnh, Tài"
    ],
-   "cach_ghep": "Mỗi lựa chọn được gắn với cung đại diện; trình bày đường bay của từng cung như một góc để cân nhắc, kèm câu hỏi tự soi. Không tuyên bố phương án nào đúng, không khuyên bỏ hẳn một phương án.",
+   "cach_ghep": "Câu trả lời nêu các đường bay chạm mảng bạn hỏi và các mảng tiền bạc, nhà cửa, bạn bè, đời sống tinh thần, như một góc để cân nhắc, kèm câu tự soi. Không tuyên bố phương án nào đúng, không khuyên bỏ hẳn một phương án.",
    "source_id": "hbt_tong_hop",
    "school_id": "phi_tinh"
   },
@@ -1715,7 +1794,7 @@
     "chồng Kỵ năm và tháng",
     "song Lộc năm và tháng"
    ],
-   "cach_ghep": "Dùng nhịp ba tháng: mỗi tháng một mức Thuận, Bình hoặc Cần thận trọng kèm lý do, việc nên làm và câu tự soi. Lưu tinh Nam phái mô tả bối cảnh; không chia trọng số, không chốt tháng xảy ra sự việc.",
+   "cach_ghep": "Dùng nhịp ba tháng: mỗi tháng một mức Thuận, Bình hoặc Cần thận trọng kèm lý do, việc nên làm và câu tự soi. Đây là chủ đề tháng, không chốt tháng nào xảy ra sự việc.",
    "source_id": "hbt_tong_hop",
    "school_id": "phi_tinh"
   },
@@ -1803,7 +1882,7 @@
   },
   "loc_chuyen_ky": {
    "tieu_de": "Thuận lợi từ {ngan_a} sang {ngan_b} cần giữ kỹ khâu {ngan_c}",
-   "nghia": "Nguồn mở ra từ {ma_a} đem cơ hội tới {ma_b}, nhưng dễ kéo theo sự bận lòng hoặc hao sức ở {ma_c}.",
+   "nghia": "Nguồn mở ra từ {ma_a} đem cơ hội tới {ma_b}, rồi kết quả dồn về {ma_c}: đó là chỗ bạn thu về và cũng là chỗ phải lo giữ.",
    "viec_nen_lam": "Đón nhận thuận lợi ở {ngan_b} nhưng đặt sẵn hạn mức thời gian và chi phí cho {ngan_c} để giữ trọn thành quả.",
    "can_cu": "Lộc chuyển Kỵ (phái Phi tinh Lương Nhược Du — ban biên tập tóm ý): Cung {tu_cung} ({can_dau}) hoá Lộc ({sao_dau}) sang {qua_cung} ({can_chuyen}), chuyển Kỵ ({sao_chuyen}) về {den_cung}",
    "source_id": "phi_tinh_trung_chau",
