@@ -380,6 +380,13 @@ DUYET: dict[str, dict] = {
            "ghi_chu": "DUYET-4: sáu lượt soát vòng 1 + vòng 2 tách lỗi / chỗ nghi; chủ dự án đọc bảng 59 câu đổi và "
                       "duyệt 2026-12-16"}
        for f in ("battu_doi_song_kb.json", "battu_kb.json", "battu_sach_ghi.json")},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16",
+           "bao_cao": "docs/soat/2026-12-tra-sao.md",
+           "ghi_chu": "DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; "
+                      "chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn)"}
+       for f in ("tuvi_luan_hoi_kb.json", "battu_luan_hoi_kb.json", "tuvi_y_bo_sung.json", "tuvi_phi_hoa_luong_672.json",
+                 "tuvi_trung_chau_60_tinh_he.json", "tuvi_tu_van_thai_tue.json", "battu_trich_thien_tuy_bo_chu.json",
+                 "battu_thien_ly_menh_cao.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
     "kinhdich_tra_loi.json": {"kieu": "may_soat_noi_dung", "ngay": "2026-12-15", "ty_le_mau": 0.03,
@@ -390,8 +397,6 @@ DUYET: dict[str, dict] = {
                                          "Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / "
                                          "kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 "
                                          "(«làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15"},
-    "tuvi_luan_hoi_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-11-17",
-                              "ghi_chu": "LH-3: chỉ danh sách «Dân gian thường làm»; câu trả lời, chân dung, hoá giải chưa duyệt"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),
