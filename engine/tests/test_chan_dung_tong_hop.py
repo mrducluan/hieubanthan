@@ -168,7 +168,9 @@ def test_nhieu_la_so_khong_loi(i, tl_day):
     gio = max(0, ca["ti"] * 2 - 1)
     bt = {"lich": dt.datetime.combine(tv["ngay"], dt.time(min(gio, 23), 30)), "gioi_tinh": ca["gioi_tinh"], "gio_ty": "da_ty"}
     bc = cd.lap(tv, bt, tl_day if i % 2 else {}, XEM)
-    assert len(bc["chuong"]) == len(cd.THU_TU_CHUONG) and kh.kiem_giong_van(bc) == []
+    # CUA-TRE: lá của người chưa đủ 16 tuổi không có chương "Công việc & tiền"
+    du = [m for m in cd.THU_TU_CHUONG if not (bc.get("vai_doc") == "cha_me" and m == "cong_viec_tien")]
+    assert [c["ma"] for c in bc["chuong"]] == du and kh.kiem_giong_van(bc) == []
 
 
 def test_ap_hoc_ha_hop(bc, tl_day):

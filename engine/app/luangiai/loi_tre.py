@@ -24,19 +24,27 @@ def _kb() -> dict:
     return nap.doc("loi_tre_kb.json")
 
 
-def _rx() -> re.Pattern:
-    return re.compile(_kb()["gap"], re.I)
+def _rx() -> re.Pattern | None:
+    g = _kb().get("gap")
+    return re.compile(g, re.I) if g else None
 
 
 def thay(s: str) -> str:
-    for a, b in _kb()["thay"]:
+    for a, b in _kb().get("thay") or []:
         if a in s:
             s = s.replace(a, b)
     return s
 
 
 def con_nguoi_lon(s: str | None) -> bool:
-    return bool(s) and bool(_rx().search(s))
+    rx = _rx()
+    return bool(s) and rx is not None and bool(rx.search(s))
+
+
+def _q(khoa: tuple, gia_tri):
+    """Quyết định theo bản Việt (EN-ALL "bản Việt quyết"): bản Anh lấy đúng các quyết định gập / bỏ của bản Việt."""
+    from app.luangiai import doi_song_khuon as kh  # noqa: PLC0415
+    return kh.quyet(("loi_tre",) + khoa, gia_tri)
 
 
 def _chuoi(o):
@@ -49,9 +57,9 @@ def _chuoi(o):
     return o
 
 
-def _hop(h: dict) -> dict:
+def _hop(h: dict, khoa: tuple) -> dict:
     h = _chuoi(h)
-    if any(con_nguoi_lon(h.get(k)) for k in _TRUONG_HOP if isinstance(h.get(k), str)):
+    if _q(khoa, any(con_nguoi_lon(h.get(k)) for k in _TRUONG_HOP if isinstance(h.get(k), str))):
         h["it_lien_quan"] = True
     return h
 
@@ -61,21 +69,33 @@ def _cau(s: str) -> str:
     if not con_nguoi_lon(s):
         return s
     cau = re.split(r"(?<=[.!?])\s+", s)
-    con = [c for c in cau if not con_nguoi_lon(c)]
-    return " ".join(con)
+    return " ".join(c for c in cau if not con_nguoi_lon(c))
 
 
 def _sap(ds: list[dict]) -> list[dict]:
     return [h for h in ds if not h.get("it_lien_quan")] + [h for h in ds if h.get("it_lien_quan")]
 
 
-def ap(bc: dict, tuoi_nay: int) -> dict:
-    """Lọc bài `doi_song_1` cho trẻ (`tuoi_nay` = tuổi tròn ở ngày xem). Người đủ 16 tuổi / bản Anh → trả nguyên."""
-    if tuoi_nay >= config.TUOI_NGUOI_LON or not ngon_ngu.la_viet():
+def gap_truoc(ds_chuong: list[dict], tuoi_nay: int, ns: str = "") -> None:
+    """Gập hộp chuyện người lớn TRƯỚC khi chọn "Điều quan trọng nhất" (cốt lõi chép hộp của chương) — để cốt lõi bài trẻ
+    không chép lại hộp đã gập. `ap` ở cuối bài làm nốt phần còn lại (cùng khoá quyết định)."""
+    if tuoi_nay >= config.TUOI_NGUOI_LON:
+        return
+    for c in ds_chuong:
+        if isinstance(c.get("hop"), list):
+            c["hop"] = [_hop(h, (ns, "truoc", c.get("ma"), i)) for i, h in enumerate(c["hop"])]
+
+
+def ap(bc: dict, tuoi_nay: int, ns: str = "") -> dict:
+    """Lọc bài `doi_song_1` cho trẻ (`tuoi_nay` = tuổi tròn ở ngày xem); người đủ 16 tuổi → trả nguyên. Bản Anh: nói lại
+    chỉ có ở bản Việt, còn quyết định gập / bỏ (đổi cấu trúc bài) theo đúng bản Việt (`_q`) — `ns` tách khoá giữa các
+    bài lồng nhau (Chân dung mượn Tử vi / Bát tự)."""
+    if tuoi_nay >= config.TUOI_NGUOI_LON:
         return bc
     for c in bc.get("chuong") or []:
         if c.get("khoa"):
             continue
+        cm = (ns, c.get("ma"))
         for k in ("tieu_de", "cau_hoi", "cau_tu_soi"):
             if isinstance(c.get(k), str):
                 c[k] = thay(c[k])
@@ -85,27 +105,44 @@ def ap(bc: dict, tuoi_nay: int) -> dict:
         if isinstance(c.get("tom_tat"), str):
             c["tom_tat"] = _cau(thay(c["tom_tat"]))
         if isinstance(c.get("doan"), list):
-            c["doan"] = [x for x in (_cau(thay(d)) if isinstance(d, str) else d for d in c["doan"]) if x]
+            moi = []
+            for i, d in enumerate(c["doan"]):
+                v = _cau(thay(d)) if isinstance(d, str) else d
+                if not _q(cm + ("doan", i), not v):
+                    moi.append(v or d)
+            c["doan"] = moi or [_kb()["doan_tre"]]      # không để chương rỗng đoạn
         if isinstance(c.get("hop"), list):
-            c["hop"] = _sap([_hop(h) for h in c["hop"]])
+            c["hop"] = _sap([_hop(h, cm + ("hop", i)) for i, h in enumerate(c["hop"])])
         for k in ("goc_nhin_khac", "cach_doc"):        # thẻ phụ ("Góc nhìn khác", "Các cách đọc khác"): bỏ thẻ người lớn
             o = c.get(k)
             ds_k = "y" if k == "goc_nhin_khac" else "the"
             if isinstance(o, dict) and isinstance(o.get(ds_k), list):
-                o[ds_k] = [x for x in (_hop(t) for t in o[ds_k]) if not x.get("it_lien_quan")
-                           and not con_nguoi_lon(x.get("loi") if isinstance(x.get("loi"), str) else None)]
+                giu = []
+                for i, t in enumerate(o[ds_k]):
+                    x = _hop(t, cm + (k, i))
+                    bo = _q(cm + (k, "bo", i), bool(x.get("it_lien_quan"))
+                            or con_nguoi_lon(x.get("loi") if isinstance(x.get("loi"), str) else None))
+                    if not bo:
+                        x.pop("it_lien_quan", None)
+                        giu.append(x)
+                o[ds_k] = giu
+                if not giu:                     # không để khối thẻ rỗng
+                    c.pop(k)
         for g in c.get("dong_nam") or []:
             if (g.get("tuoi") or 0) - 1 >= config.TUOI_NGUOI_LON:    # năm đã lớn: giữ lời
                 continue
             for k in ("y", "mang", "nen_tranh", "nen_lam"):
                 if isinstance(g.get(k), str):
                     v = thay(g[k])
-                    g[k] = (_kb()["y_tre"].format(nam=g["nam"]) if k == "y" else None) if con_nguoi_lon(v) else v
-            for co in g.get("co") or []:
+                    if _q(cm + ("nam", g.get("nam"), k), con_nguoi_lon(v)):
+                        g[k] = _kb()["y_tre"].format(nam=g["nam"]) if k == "y" else None
+                    else:
+                        g[k] = v
+            for j, co in enumerate(g.get("co") or []):
                 for k in ("y", "tranh", "lam"):
                     if isinstance(co.get(k), str):
                         v = thay(co[k])
-                        if con_nguoi_lon(v):
+                        if _q(cm + ("co", g.get("nam"), j, k), con_nguoi_lon(v)):
                             co.pop(k)
                         else:
                             co[k] = v
@@ -116,11 +153,12 @@ def ap(bc: dict, tuoi_nay: int) -> dict:
             if isinstance(g.get(k), str):
                 v = thay(g[k])
                 g[k] = _cau(v) if k != "chu_de" else v
+    # "Cần lưu ý ở từng mảng" và "Điều quan trọng nhất" giữ số dòng (hợp đồng của khung — TUOI-16b đã chọn dòng cho trẻ):
+    # chỉ nói lại; cụm còn sót được bắt ở cửa máy `tests/test_cua_tre.py` để thêm vào `thay`.
     if isinstance(bc.get("luu_y_mang"), list):
-        bc["luu_y_mang"] = [x for x in (_chuoi(m) for m in bc["luu_y_mang"])
-                            if not any(con_nguoi_lon(x.get(k)) for k in ("luu_y", "viec") if isinstance(x.get(k), str))]
+        bc["luu_y_mang"] = [_chuoi(m) for m in bc["luu_y_mang"]]
     if isinstance(bc.get("cot_loi"), list):
-        bc["cot_loi"] = [h for h in (_hop(h) for h in bc["cot_loi"]) if not h.get("it_lien_quan")]
+        bc["cot_loi"] = [_chuoi(h) for h in bc["cot_loi"]]
     return bc
 
 

@@ -1445,7 +1445,7 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
     """3–5 hộp quan trọng nhất cả bài: |trọng số| lớn nhất, ưu tiên Mệnh/Quan Lộc/Tài Bạch/Phu Thê; luôn có ít nhất
     một điểm mạnh và một lưu ý (kèm hướng xử lý). Bỏ hộp đang xem lại và hộp người này đã bấm "chưa đúng"."""
     nguon = [h for c in ds_chuong if c["ma"] in CHUONG_COT_LOI for h in c["hop"]
-             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai")
+             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai") and not h.get("it_lien_quan")
              and not h.get("_pha_cach")]
 
     def diem(h: dict) -> float:
@@ -1570,6 +1570,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         ds.append(c)
     if bs:                                        # pha 1: làm giàu hộp đang có (trước khi chọn "Điều quan trọng nhất")
         yb.lam_giau(ds, bs)
+    loi_tre.gap_truoc(ds, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv")   # CUA-TRE: trước khi chọn cốt lõi
     cot_loi = dsc.them_cot_loi_van_han(chon_cot_loi(ds), ds, nam_am_xem)
     if bs:                                        # pha 2: hộp mới (≤ 2 / chương) + khung "Góc nhìn khác"
         yb.them_vao(ds, bs, hoc)
@@ -1622,5 +1623,10 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
     d0 = sinh["ngay"]
     tuoi = hc.tuoi_tron(d0.date() if isinstance(d0, dt.datetime) else d0, ngay)
     with skn.kb.khong_benh(tuoi < config.TUOI_NGUOI_LON):
-        bc = _lap(sinh, ngay_xem, *a, **k)
-    return loi_tre.ap(bc, tuoi)      # CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn
+        return _lap_tre(sinh, ngay_xem, tuoi, *a, **k)
+
+
+@kh.vi_quyet_dinh
+def _lap_tre(sinh: dict, ngay_xem, tuoi: int, *a, **k) -> dict:
+    """CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn; bản Anh theo quyết định của bản Việt."""
+    return loi_tre.ap(_lap(sinh, ngay_xem, *a, **k), tuoi, "tv")

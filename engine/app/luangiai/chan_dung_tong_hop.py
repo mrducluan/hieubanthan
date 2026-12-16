@@ -223,6 +223,7 @@ def _hoan_canh(c: dict, bao: dict, k: dict) -> None:
             return
 
 
+@kh.vi_quyet_dinh       # CUA-TRE: bản Anh theo quyết định gập / bỏ của bản Việt (loi_tre)
 def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | None = None, *,
         trong_so: dict | None = None, ca_nhan: dict | None = None) -> dict:
     """`tv_sinh` như `tuvi_doi_song.lap`, `bt_sinh` như `battu_doi_song.lap`, `tra_loi` = khảo sát Nhân tướng (rỗng = chưa

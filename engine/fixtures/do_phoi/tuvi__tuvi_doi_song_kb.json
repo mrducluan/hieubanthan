@@ -1448,23 +1448,23 @@
 0
 ],
 "luu_y_mang/giay_to/can_bang/luu_y": [
-320,
-0,
+379,
+59,
 0
 ],
 "luu_y_mang/giay_to/can_bang/viec": [
-320,
-0,
+379,
+59,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/luu_y": [
-254,
-0,
+300,
+46,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/viec": [
-254,
-0,
+300,
+46,
 0
 ],
 "luu_y_mang/giay_to/thuan/luu_y": [
@@ -1473,8 +1473,8 @@
 0
 ],
 "luu_y_mang/giay_to/thuan/viec": [
-138,
-0,
+155,
+17,
 0
 ],
 "luu_y_mang/suc_khoe/can_bang/luu_y": [
@@ -6733,14 +6733,14 @@
 11
 ],
 "sao_linh_vuc/Vũ Khúc/Nô Bộc/ham/de_vap": [
-12,
-2,
-12
+10,
+0,
+10
 ],
 "sao_linh_vuc/Vũ Khúc/Nô Bộc/ham/loi_khuyen": [
-12,
-2,
-12
+10,
+0,
+10
 ],
 "sao_linh_vuc/Vũ Khúc/Nô Bộc/ham/manh": [
 1,
@@ -7243,9 +7243,9 @@
 46
 ],
 "suc_khoe/Tham Lang/loi_khuyen": [
-45,
-5,
-45
+40,
+0,
+40
 ],
 "suc_khoe/Tham Lang/thoi_quen": [
 45,
@@ -7418,9 +7418,9 @@
 0
 ],
 "suc_khoe/sat_sao/Hỏa Tinh/loi_khuyen": [
-50,
-4,
-50
+46,
+0,
+46
 ],
 "suc_khoe/sat_sao/Hỏa Tinh/thoi_quen": [
 50,
@@ -7598,9 +7598,9 @@
 147
 ],
 "tuan_triet/Nô Bộc/tuan": [
-123,
-4,
-123
+135,
+16,
+135
 ],
 "tuan_triet/Phu Thê/loi_khuyen": [
 266,

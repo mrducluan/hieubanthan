@@ -220,12 +220,12 @@ def luan_chan_dung(chinh: dict[str, int], ngay: int, thang: int, nam: int) -> di
     ten = kb2.ten_mat_chan_dung()
     mat = [{"ma": m, "ten": ten[m], **cd[m], "lop_them": [x for x in lop[m] if x]} for m in MAT_CHAN_DUNG]
     from app import config  # noqa: PLC0415
-    from app.luangiai import hoan_canh as hc, loi_tre  # noqa: PLC0415
+    from app.luangiai import hoan_canh as hc  # noqa: PLC0415
     if hc.tuoi_tron(datetime.date(nam, thang, ngay), config.hom_nay_vn()) < config.TUOI_NGUOI_LON:
-        # CUA-TRE: người chưa đủ 16 tuổi tròn — chân dung bỏ câu chuyện người lớn (hôn nhân, tiền lương…) theo một cửa
-        mat = [{k: v for k, v in x.items() if not (isinstance(v, str) and k not in ("ma", "ten") and loi_tre.con_nguoi_lon(v))}
-               | {"lop_them": [y for y in x["lop_them"] if not loi_tre.con_nguoi_lon(y.get("noi_dung"))]}
-               for x in mat if x["ma"] != "tinh_cam"]          # mặt "tình cảm" (cách yêu, hôn nhân) không cho bài trẻ
+        # CUA-TRE: người chưa đủ 16 tuổi tròn — bỏ mặt "tình cảm" (cách yêu, hôn nhân) và phần tiền bạc của mặt công việc.
+        # Chỉ bỏ theo CẤU TRÚC (khoá cố định) để bản Anh và bản Việt cùng một khung.
+        mat = [({k: v for k, v in x.items() if k != "tien_bac"} | {"lop_them": x["lop_them"][:1]}) if x["ma"] == "cong_viec" else x
+               for x in mat if x["ma"] != "tinh_cam"]
     return {
         "so_truc": so,
         "mat": mat,

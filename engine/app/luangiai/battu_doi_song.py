@@ -1794,7 +1794,7 @@ def chon_cot_loi(ds_chuong: list[dict]) -> list[dict]:
     """3–5 hộp quan trọng nhất: trọng số lớn nhất, ưu tiên con người / công việc / tiền / tình cảm; luôn có ít nhất một
     điểm mạnh và một lưu ý; ≤ 2 hộp một chương. Bỏ hộp đang xem lại và hộp người này đã bấm "chưa đúng"."""
     nguon = [h for c in ds_chuong if c["ma"] in CHUONG_COT_LOI for h in c["hop"]
-             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai")]
+             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai") and not h.get("it_lien_quan")]
 
     def diem(h: dict) -> float:
         return h["_w"] + (0.6 if h["_ch"] in CHUONG_UU_TIEN else 0)
@@ -1904,6 +1904,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         for h in c["hop"]:
             h["_ch"] = ma
         ds.append(c)
+    loi_tre.gap_truoc(ds, tuoi, "bt")   # CUA-TRE: trước khi chọn cốt lõi
     cot_loi = dsc.them_cot_loi_van_han(chon_cot_loi(ds), ds, nam0)
     # CY-1: "Năm nên chú ý {mảng} hơn" (lưu niên, hai cách cùng không thấy thuận) — sau cốt lõi, không đổi mức.
     cyn.ap(ds, "battu", lambda m: cyn.battu_nam(ls, dong, m), lambda ch, mg, ly: _mm(ch, "chu_y", mg, ly), _hop, hoc,
@@ -1962,5 +1963,10 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
     d0 = sinh["lich"]
     tuoi = hc.tuoi_tron(d0.date() if isinstance(d0, dt.datetime) else d0, ngay)
     with skn.kb.khong_benh(tuoi < config.TUOI_NGUOI_LON):
-        bc = _lap(sinh, ngay_xem, *a, **k)
-    return loi_tre.ap(bc, tuoi)      # CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn
+        return _lap_tre(sinh, ngay_xem, tuoi, *a, **k)
+
+
+@kh.vi_quyet_dinh
+def _lap_tre(sinh: dict, ngay_xem, tuoi: int, *a, **k) -> dict:
+    """CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn; bản Anh theo quyết định của bản Việt."""
+    return loi_tre.ap(_lap(sinh, ngay_xem, *a, **k), tuoi, "bt")

@@ -12,7 +12,7 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
 |---|---|---|---|---|---|---|---|---|
-| `tuvi_doi_song_kb.json` | 1664 | 648 | 579 | 95 | 342 | 495 câu | 55 | 1173 |
+| `tuvi_doi_song_kb.json` | 1664 | 647 | 580 | 95 | 342 | 495 câu | 55 | 1173 |
 | `tuvi_luan_hoi_kb.json` | 509 | 390 | 29 | 5 | 85 | 209 câu | 327 | 424 |
 | `tuvi_y_bo_sung.json` | 825 | 195 | 93 | 15 | 522 | 136 câu | 1146 | 228 |
 | `tuvi_sach_ghi.json` | 1146 | 143 | 508 | 87 | 408 | 311 câu | 1576 | 624 |
@@ -78,7 +78,7 @@ xem là KB thừa hay engine thiếu nhánh.
 |---|---|---|---|---|---|---|---|---|
 | `battu_kb.json` | 397 | 46 | 183 | 22 | 146 | 103 câu | 102 | — |
 | `battu_sach_ghi.json` | 324 | 3 | 39 | 35 | 247 | 27 câu | 272 | — |
-| `battu_doi_song_kb.json` | 868 | 3 | 168 | 175 | 522 | 153 câu | 225 | — |
+| `battu_doi_song_kb.json` | 868 | 3 | 168 | 176 | 521 | 153 câu | 225 | — |
 | `battu_luan_hoi_kb.json` | 104 | 0 | 10 | 18 | 76 | 12 câu | 51 | — |
 | `chu_y_kb.json` | 246 | 1 | 46 | 55 | 144 | 45 câu | 259 | — |
 | `suc_khoe_kb.json` | 50 | 0 | 24 | 2 | 24 | 15 câu | 115 | — |

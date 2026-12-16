@@ -171,15 +171,48 @@
   [
    "đàm phán mềm",
    "nói chuyện nhẹ nhàng"
+  ],
+  [
+   "Giấy tờ, hợp đồng",
+   "Giấy tờ ở trường"
+  ],
+  [
+   "ký theo quen biết",
+   "làm theo lời người quen"
+  ],
+  [
+   "Bạn dễ thức khuya và uống nhiều cà phê để giữ đà",
+   "Bạn dễ thức khuya để học bù"
+  ],
+  [
+   "bớt đồ cay nóng và rượu bia",
+   "bớt đồ cay nóng, đồ ngọt"
+  ],
+  [
+   "Hạn chế rượu bia, ngủ trước nửa đêm, và kiểm tra gan thận định kỳ",
+   "Ngủ trước nửa đêm và đi khám sức khoẻ định kỳ"
+  ],
+  [
+   "ăn cay, uống rượu theo cơn",
+   "ăn cay, ăn vặt theo cơn"
+  ],
+  [
+   "cho vay hay hùn vốn rồi mất lòng nhau",
+   "cho mượn rồi mất lòng nhau"
+  ],
+  [
+   "Không hùn vốn với bạn khi chưa có giấy ghi rõ phần góp, phần chia và cách rút ra",
+   "Cho bạn mượn đồ hay tiền thì nói rõ khi nào trả"
   ]
  ],
  "gap": "(?<![\\w])(sếp|đồng nghiệp|cấp trên|cấp dưới|chỗ làm|tiền lương|ngoài lương|tăng lương|lên chức|thăng chức|nghỉ việc|nhảy việc|thư mời nhận việc|đầu tư|vay|trả góp|hợp đồng|hùn vốn|góp vốn|góp tiền chung|làm ăn|kinh doanh|khách hàng|mở hàng|khởi công|cưới hỏi|kết hôn|hôn nhân|vợ chồng|người yêu|bạn đời|đôi lứa|con cái|cà phê|rượu|bia|huyết áp|gan thận|thu nhập|việc chính|giờ làm)(?![\\w])",
  "y_tre": "Năm {nam}: cha mẹ để ý nhịp học, nhịp chơi và sức khoẻ của con.",
  "hoi_chu_de": "(tình duyên|tình cảm|tình yêu|người yêu|người ấy|lấy chồng|lấy vợ|kết hôn|cưới|ly hôn|vợ|chồng|hôn nhân|con cái|sinh con|đầu tư|\\bvay\\b|lương|sếp|kinh doanh|làm ăn|công việc|sự nghiệp|làm giàu|tiền bạc|thăng tiến)",
- "hoi_tra_loi": "Người được xem chưa đủ {tuoi} tuổi, nên bài này viết cho cha mẹ đọc hộ và chưa đọc chuyện {chu_de} của người lớn — những mảng ấy để dành tới khi con đủ lớn. Cha mẹ có thể hỏi về việc học, sức khoẻ, tính cách, bạn bè hay cách đồng hành với con trong năm nay.",
+ "hoi_tra_loi": "Người được xem chưa đủ {tuoi} tuổi, nên bài này viết cho cha mẹ đọc hộ và chưa đọc chuyện {chu_de} của người lớn — những mảng ấy để dành tới khi con đủ lớn. Cha mẹ có thể hỏi về việc học, sức khoẻ, tính cách, bạn bè hay cách giúp con trong năm nay.",
  "hoi_tiep": [
   "Con học hợp với cách nào?",
   "Năm nay con nên để ý sức khoẻ gì?",
   "Tính cách của con thế nào?"
- ]
+ ],
+ "doan_tre": "Phần này chủ yếu nói chuyện của người lớn nên chưa đọc cho con; cha mẹ xem các mục bên dưới."
 }

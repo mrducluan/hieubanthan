@@ -435,6 +435,7 @@ def _hop_nam(c: dict, nguon: str) -> list[dict]:
 
 
 # ------------------------------------------------------------------ điểm vào
+@kh.vi_quyet_dinh       # CUA-TRE: bản Anh theo quyết định gập / bỏ của bản Việt (loi_tre)
 def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh: str | None = None,
         tv_sinh: dict | None = None, bt_sinh: dict | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, khai: dict | None = None) -> dict:

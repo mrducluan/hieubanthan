@@ -23,7 +23,7 @@ def _hien(o, ra: list[str]) -> None:
     if isinstance(o, str):
         ra.append(o)
     elif isinstance(o, dict):
-        if o.get("it_lien_quan") or o.get("khoa"):
+        if o.get("it_lien_quan") or o.get("khoa") or o.get("tu_chuong") == "van_han":   # cốt lõi năm: theo dòng năm
             return
         if (o.get("tu_tuoi") or 0) >= config.TUOI_NGUOI_LON:
             return
