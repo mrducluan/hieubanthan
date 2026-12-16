@@ -663,4 +663,7 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
           "nguon": Lo("tgt.nguon", "Thần số Pitago · Tử vi Nam phái · Bát tự Tử Bình · tập quán dân gian Việt Nam"),
           "trang_thai": "nhap_ai", "dien_dat": "mau",
           "ket": Lo("tgt.ket", "Đây là nhịp gợi ý để bạn tự sắp việc. Quyết định lớn vẫn dựa trên điều kiện thực tế của bạn.")}
-    return kh.ap_hoc(bc, trong_so, ca_nhan)
+    from app.luangiai import doi_song_chung as dsc, loi_tre  # noqa: PLC0415
+    tuoi = hc.tuoi_tron(ngay_sinh, hom_nay)
+    bc.update(dsc.vai_doc(tuoi))
+    return loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi)     # CUA-TRE: bài trẻ qua một cửa

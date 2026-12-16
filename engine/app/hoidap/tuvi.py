@@ -1718,7 +1718,9 @@ def tra_loi(cau_hoi: str, che_do: str = "tham_khao", sinh: dict | None = None,
         kq = _tra_loi_ngon_ngu(cau_hoi, che_do, sinh, ngay_xem, dung_llm, y_dinh_goi_y)
     finally:
         NGUOI_THAN.reset(tok)
-    return kq
+    from app.luangiai import loi_tre  # noqa: PLC0415
+    return loi_tre.hoi(kq, cau_hoi, (sinh or {}).get("ngay"), ngay_xem or config.hom_nay_vn(),
+                       (kq.get("phan_loai") or {}).get("cung"))
 
 
 def _tra_loi_ngon_ngu(cau_hoi: str, che_do: str = "tham_khao", sinh: dict | None = None,

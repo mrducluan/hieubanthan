@@ -388,8 +388,8 @@
 4
 ],
 "dai_han/Huynh Đệ/can_chu_dong": [
-83,
-12,
+73,
+2,
 0
 ],
 "dai_han/Huynh Đệ/chu_de": [
@@ -408,8 +408,8 @@
 177
 ],
 "dai_han/Huynh Đệ/thuan": [
-170,
-30,
+169,
+29,
 0
 ],
 "dai_han/Huynh Đệ/tuoi_nho": [
@@ -465,7 +465,7 @@
 "dai_han/Nô Bộc/chu_de": [
 1000,
 150,
-703
+653
 ],
 "dai_han/Nô Bộc/de_vap": [
 1000,
@@ -588,13 +588,13 @@
 172
 ],
 "dai_han/Phụ Mẫu/thuan": [
-193,
-38,
+190,
+35,
 0
 ],
 "dai_han/Phụ Mẫu/tuoi_nho": [
-137,
-44,
+131,
+38,
 38
 ],
 "dai_han/Quan Lộc/can_bang": [
@@ -1448,33 +1448,33 @@
 0
 ],
 "luu_y_mang/giay_to/can_bang/luu_y": [
-379,
-59,
+320,
+0,
 0
 ],
 "luu_y_mang/giay_to/can_bang/viec": [
-379,
-59,
+320,
+0,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/luu_y": [
-298,
-44,
+254,
+0,
 0
 ],
 "luu_y_mang/giay_to/can_chu_dong/viec": [
-298,
-44,
+254,
+0,
 0
 ],
 "luu_y_mang/giay_to/thuan/luu_y": [
-155,
-17,
+138,
+0,
 0
 ],
 "luu_y_mang/giay_to/thuan/viec": [
-155,
-17,
+138,
+0,
 0
 ],
 "luu_y_mang/suc_khoe/can_bang/luu_y": [
@@ -1573,9 +1573,9 @@
 466
 ],
 "nhom_sao_chi_tiet/Hữu Bật": [
-800,
-96,
-746
+709,
+5,
+673
 ],
 "nhom_sao_chi_tiet/Kình Dương": [
 545,
@@ -1603,9 +1603,9 @@
 798
 ],
 "nhom_sao_chi_tiet/Tả Phù": [
-800,
-96,
-746
+709,
+5,
+673
 ],
 "nhom_sao_chi_tiet/Văn Khúc": [
 797,
@@ -1683,9 +1683,9 @@
 3
 ],
 "nhom_sao_linh_vuc/cat/Phụ Mẫu/loi_khuyen": [
-251,
-51,
-251
+200,
+0,
+200
 ],
 "nhom_sao_linh_vuc/cat/Phụ Mẫu/y": [
 251,
@@ -7218,9 +7218,9 @@
 0
 ],
 "suc_khoe/Liêm Trinh/loi_khuyen": [
-113,
-12,
-113
+101,
+0,
+101
 ],
 "suc_khoe/Liêm Trinh/thoi_quen": [
 113,
@@ -7598,9 +7598,9 @@
 147
 ],
 "tuan_triet/Nô Bộc/tuan": [
-135,
-16,
-135
+123,
+4,
+123
 ],
 "tuan_triet/Phu Thê/loi_khuyen": [
 266,
@@ -7803,9 +7803,9 @@
 1000
 ],
 "van_han/co/tam_tai/tranh": [
-1000,
-150,
-1000
+912,
+62,
+912
 ],
 "van_han/co/tam_tai/y": [
 1000,

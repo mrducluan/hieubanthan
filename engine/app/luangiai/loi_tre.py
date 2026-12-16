@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+"""CUA-TRE — MỘT cửa cho bài luận của người chưa đủ 16 tuổi tròn (TUOI-16: bài cha mẹ đọc hộ).
+
+Lời KB các mảng (Tử vi, Bát tự, Chân dung) phần lớn viết cho người lớn: "cha mẹ hoặc sếp", "đồng nghiệp", "khám tim mạch,
+đo huyết áp", "góp vốn", "cưới hỏi"… Thay vì vá từng tệp KB, bài trẻ đi qua một bộ lọc chung ở cuối, chỉ đọc KB
+`loi_tre_kb.json`:
+- `thay`: cụm người lớn nói lại cho tuổi đi học ("sếp" → "thầy cô", "đồng nghiệp" → "bạn cùng lớp"…), áp cho mọi chuỗi;
+- `gap`: hộp còn chuyện người lớn sau khi nói lại (vay, góp vốn, hôn nhân, chỗ làm…) → gập vào "Ít liên quan lúc này"
+  (`it_lien_quan`, như HC-2c — không xoá, không đổi mức / nhãn / mã kiểm chứng); câu lẻ (tóm tắt, đoạn, dòng năm) còn chuyện
+  người lớn thì bỏ câu ấy (dòng năm: bỏ trường).
+Giai đoạn / năm mà người ấy đã đủ 16 tuổi tròn giữ nguyên lời (đó là lúc đã lớn). Chỉ bản Việt (bản Anh chưa có danh sách)."""
+from __future__ import annotations
+
+import re
+
+from app import config, ngon_ngu
+from app.kb import nap
+
+_TRUONG_HOP = ("tieu_de", "noi_dung", "huong_xu_ly", "loi_khuyen", "nhan", "viec", "luu_y")
+
+
+@nap.nho
+def _kb() -> dict:
+    return nap.doc("loi_tre_kb.json")
+
+
+def _rx() -> re.Pattern:
+    return re.compile(_kb()["gap"], re.I)
+
+
+def thay(s: str) -> str:
+    for a, b in _kb()["thay"]:
+        if a in s:
+            s = s.replace(a, b)
+    return s
+
+
+def con_nguoi_lon(s: str | None) -> bool:
+    return bool(s) and bool(_rx().search(s))
+
+
+def _chuoi(o):
+    if isinstance(o, str):
+        return thay(o)
+    if isinstance(o, list):
+        return [_chuoi(x) for x in o]
+    if isinstance(o, dict):
+        return {k: (v if k in ("ma_mau", "ma", "can_cu", "phai", "muc", "loai", "loai_goc") else _chuoi(v)) for k, v in o.items()}
+    return o
+
+
+def _hop(h: dict) -> dict:
+    h = _chuoi(h)
+    if any(con_nguoi_lon(h.get(k)) for k in _TRUONG_HOP if isinstance(h.get(k), str)):
+        h["it_lien_quan"] = True
+    return h
+
+
+def _cau(s: str) -> str:
+    """Bỏ câu (theo dấu chấm) còn chuyện người lớn."""
+    if not con_nguoi_lon(s):
+        return s
+    cau = re.split(r"(?<=[.!?])\s+", s)
+    con = [c for c in cau if not con_nguoi_lon(c)]
+    return " ".join(con)
+
+
+def _sap(ds: list[dict]) -> list[dict]:
+    return [h for h in ds if not h.get("it_lien_quan")] + [h for h in ds if h.get("it_lien_quan")]
+
+
+def ap(bc: dict, tuoi_nay: int) -> dict:
+    """Lọc bài `doi_song_1` cho trẻ (`tuoi_nay` = tuổi tròn ở ngày xem). Người đủ 16 tuổi / bản Anh → trả nguyên."""
+    if tuoi_nay >= config.TUOI_NGUOI_LON or not ngon_ngu.la_viet():
+        return bc
+    for c in bc.get("chuong") or []:
+        if c.get("khoa"):
+            continue
+        for k in ("tieu_de", "cau_hoi", "cau_tu_soi"):
+            if isinstance(c.get(k), str):
+                c[k] = thay(c[k])
+        mx = c.get("moi_xem")
+        if isinstance(mx, dict) and isinstance(mx.get("cau_hoi"), str):
+            mx["cau_hoi"] = thay(mx["cau_hoi"])
+        if isinstance(c.get("tom_tat"), str):
+            c["tom_tat"] = _cau(thay(c["tom_tat"]))
+        if isinstance(c.get("doan"), list):
+            c["doan"] = [x for x in (_cau(thay(d)) if isinstance(d, str) else d for d in c["doan"]) if x]
+        if isinstance(c.get("hop"), list):
+            c["hop"] = _sap([_hop(h) for h in c["hop"]])
+        for k in ("goc_nhin_khac", "cach_doc"):        # thẻ phụ ("Góc nhìn khác", "Các cách đọc khác"): bỏ thẻ người lớn
+            o = c.get(k)
+            ds_k = "y" if k == "goc_nhin_khac" else "the"
+            if isinstance(o, dict) and isinstance(o.get(ds_k), list):
+                o[ds_k] = [x for x in (_hop(t) for t in o[ds_k]) if not x.get("it_lien_quan")
+                           and not con_nguoi_lon(x.get("loi") if isinstance(x.get("loi"), str) else None)]
+        for g in c.get("dong_nam") or []:
+            if (g.get("tuoi") or 0) - 1 >= config.TUOI_NGUOI_LON:    # năm đã lớn: giữ lời
+                continue
+            for k in ("y", "mang", "nen_tranh", "nen_lam"):
+                if isinstance(g.get(k), str):
+                    v = thay(g[k])
+                    g[k] = (_kb()["y_tre"].format(nam=g["nam"]) if k == "y" else None) if con_nguoi_lon(v) else v
+            for co in g.get("co") or []:
+                for k in ("y", "tranh", "lam"):
+                    if isinstance(co.get(k), str):
+                        v = thay(co[k])
+                        if con_nguoi_lon(v):
+                            co.pop(k)
+                        else:
+                            co[k] = v
+    for g in bc.get("thoi_gian_bieu") or []:
+        if (g.get("tu_tuoi") or 0) >= config.TUOI_NGUOI_LON:
+            continue
+        for k in ("chu_de", "mot_cau", "de_vap"):
+            if isinstance(g.get(k), str):
+                v = thay(g[k])
+                g[k] = _cau(v) if k != "chu_de" else v
+    if isinstance(bc.get("luu_y_mang"), list):
+        bc["luu_y_mang"] = [x for x in (_chuoi(m) for m in bc["luu_y_mang"])
+                            if not any(con_nguoi_lon(x.get(k)) for k in ("luu_y", "viec") if isinstance(x.get(k), str))]
+    if isinstance(bc.get("cot_loi"), list):
+        bc["cot_loi"] = [h for h in (_hop(h) for h in bc["cot_loi"]) if not h.get("it_lien_quan")]
+    return bc
+
+
+def hoi(kq: dict, cau_hoi: str, d_sinh, ngay_xem, cung: list[str] | None = None) -> dict:
+    """CUA-TRE ở hỏi đáp Tử vi / Bát tự: lá số của người chưa đủ 16 tuổi tròn + câu hỏi chuyện người lớn (tình cảm, hôn
+    nhân, con cái, tiền, công việc — hoặc phân loại rơi vào cung Phu Thê / Tử Nữ) → lời cho cha mẹ, không đọc mảng ấy.
+    Câu đặc biệt (khủng hoảng, từ chối, dẫn hướng) giữ nguyên lời an toàn."""
+    from app.luangiai import hoan_canh as hc  # noqa: PLC0415
+    if not d_sinh or not ngon_ngu.la_viet() or (kq.get("phan_loai") or {}).get("xu_ly") in ("an_toan", "tu_choi_nhe", "dan_huong"):
+        return kq
+    d = d_sinh.date() if hasattr(d_sinh, "date") and callable(d_sinh.date) else d_sinh
+    tuoi = hc.tuoi_tron(d, ngay_xem)
+    if tuoi >= config.TUOI_NGUOI_LON:
+        return kq
+    m = re.search(_kb()["hoi_chu_de"], cau_hoi or "", re.I)
+    if not m and not (set(cung or []) & {"Phu Thê", "Tử Nữ"}):
+        return kq
+    w = m.group(1).lower() if m else ""
+    chu_de = ("con cái" if w in ("con cái", "sinh con") else
+              "tiền bạc, công việc" if w in ("đầu tư", "vay", "lương", "sếp", "kinh doanh", "làm ăn", "công việc", "sự nghiệp",
+                                             "làm giàu", "tiền bạc", "thăng tiến") else "tình cảm, hôn nhân")
+    return {**kq, "cau_tra_loi": _kb()["hoi_tra_loi"].format(tuoi=config.TUOI_NGUOI_LON, chu_de=chu_de),
+            "truc_quan": [], "hoi_tiep": list(_kb()["hoi_tiep"]), "cua_tre": True}

@@ -299,6 +299,8 @@ SO: dict[str, dict] = {
     "trach_nhat_hiep_ky_kb.json": {"mang": "lich", "muc": "bien_tap", "ghi_chu": "Chặng 4.3: nháp đối chiếu Trạch Nhật Hiệp Kỷ Biện Phương Thư (câu Hán khớp hiep_ky_bien_phuong_thu_du_bo, lời Việt tóm ý theo đúng chữ sách), chủ dự án đọc duyệt 2026-12-09; chỗ thẻ ngày lệch sách ghi ở docs/GHI-CHU-HIEP-KY-TU-LY.md"},
     "doanh_chu_gop_von_kb.json": {"mang": "battu", "muc": "bien_tap",
                                   "ghi_chu": "GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ"},
+    "loi_tre_kb.json": {"mang": "chung", "muc": "bien_tap",
+                        "ghi_chu": "CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập"},
     "hoan_canh_kb.json": {"mang": "chung", "muc": "bien_tap",
                           "ghi_chu": "EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) chủ dự án đọc duyệt 2026-12-03"},
     "go_nut_doi_song_kb.json": {"mang": "chung", "muc": "bien_tap", "ghi_chu": "Chặng 1: 4 mạch gỡ nút đời sống. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap"},

@@ -11,6 +11,8 @@ import { useChuThanSo } from "./chu-than-so";
 const ICON = { tong_quan: UserRound, tinh_cam: Heart, cong_viec: BriefcaseBusiness, bien_co: Milestone } as const;
 
 function Muc({ nhan, children, mau = "text-fg-faint", Icon }: { nhan: string; children: React.ReactNode; mau?: string; Icon?: typeof Heart }) {
+  // CUA-TRE: bài trẻ (dưới 16 tuổi) engine bỏ trường chuyện người lớn → ô trống thì không vẽ khung rỗng.
+  if (children === undefined || children === null || children === "") return null;
   return (
     <div className="rounded-xl border border-line/60 bg-bg/40 p-4">
       <p className={cn("flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider", mau)}>

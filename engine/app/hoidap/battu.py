@@ -839,7 +839,8 @@ def tra_loi(cau_hoi: str, sinh: dict | None = None, ngay_xem: dt.date | None = N
     pl = phan_loai(cau_hoi)
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     if ngon_ngu.la_viet():
-        return _tra_loi(pl, cau_hoi, sinh, ngay_xem, dung_llm)
+        from app.luangiai import loi_tre  # noqa: PLC0415
+        return loi_tre.hoi(_tra_loi(pl, cau_hoi, sinh, ngay_xem, dung_llm), cau_hoi, (sinh or {}).get("lich"), ngay_xem)
     kq = _hien(_tra_loi_theo_vi(pl, cau_hoi, sinh, ngay_xem, False))
     # GĐ 3d vòng 4 — tầng hỗ trợ MỀM (chỉ bản ngôn ngữ khác tiếng Việt): câu có MỘT tín hiệu buồn yếu ("they keep saying
     # I'm useless", "the river looks peaceful lately") chưa đủ luật khủng hoảng → vẫn trả lời câu hỏi, kèm đoạn hỗ trợ ngắn

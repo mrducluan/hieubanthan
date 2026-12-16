@@ -1,0 +1,185 @@
+{
+ "_nguon": "CUA-TRE (2026-12-16) — một cửa cho bài người chưa đủ 16 tuổi tròn (TUOI-16, bài cha mẹ đọc hộ). Lời KB các mảng viết cho người lớn; ở bài trẻ, cụm người lớn được nói lại cho tuổi đi học (`thay`), câu / hộp còn chuyện người lớn mà không nói lại được thì gập vào phần \"Ít liên quan lúc này\" (`gap`). Không đổi mức, nhãn, mã kiểm chứng. Lời ban biên tập.",
+ "_trang_thai": "bien_tap",
+ "source_id": "ban_bien_tap",
+ "school_id": "chung",
+ "thay": [
+  [
+   "khám mắt, tim mạch",
+   "khám mắt và khám sức khoẻ"
+  ],
+  [
+   "Cha mẹ, thầy cô hay sếp",
+   "Cha mẹ hay thầy cô"
+  ],
+  [
+   "Cha mẹ, sếp hay thầy cô",
+   "Cha mẹ hay thầy cô"
+  ],
+  [
+   "cha mẹ hoặc sếp",
+   "cha mẹ hoặc thầy cô"
+  ],
+  [
+   "cha mẹ hay sếp",
+   "cha mẹ hay thầy cô"
+  ],
+  [
+   "cha mẹ, sếp",
+   "cha mẹ, thầy cô"
+  ],
+  [
+   "cha mẹ hay cấp trên",
+   "cha mẹ hay thầy cô"
+  ],
+  [
+   "thầy cũ, sếp cũ",
+   "thầy cô cũ"
+  ],
+  [
+   "thầy, sếp, hoặc",
+   "thầy cô, hoặc"
+  ],
+  [
+   "sếp, khách hàng lớn, người lớn tuổi",
+   "thầy cô, người lớn tuổi"
+  ],
+  [
+   "người lớn tuổi hoặc cấp trên",
+   "người lớn tuổi hoặc thầy cô"
+  ],
+  [
+   "nhóm bạn và đồng nghiệp",
+   "nhóm bạn"
+  ],
+  [
+   "bạn bè, đồng nghiệp và đội nhóm",
+   "bạn bè, bạn cùng lớp và nhóm chơi"
+  ],
+  [
+   "Bạn bè, đồng nghiệp, môi trường bên ngoài",
+   "Bạn bè, bạn cùng lớp, môi trường bên ngoài"
+  ],
+  [
+   "Bạn bè, đồng nghiệp, người bên ngoài",
+   "Bạn bè, bạn cùng lớp, người bên ngoài"
+  ],
+  [
+   "bạn bè, đồng nghiệp ngang hàng",
+   "bạn bè, bạn cùng lớp"
+  ],
+  [
+   "Bạn bè, đồng nghiệp ngang hàng",
+   "Bạn bè, bạn cùng lớp"
+  ],
+  [
+   "bạn bè, đồng nghiệp",
+   "bạn bè, bạn cùng lớp"
+  ],
+  [
+   "Bạn bè, đồng nghiệp",
+   "Bạn bè, bạn cùng lớp"
+  ],
+  [
+   "Gia đình: cha mẹ, anh em, con cái",
+   "Gia đình: cha mẹ, anh chị em"
+  ],
+  [
+   "khám tim mạch, đo huyết áp định kỳ",
+   "khám sức khoẻ định kỳ"
+  ],
+  [
+   "đi khám tim mạch, đo huyết áp",
+   "đưa con đi khám sức khoẻ"
+  ],
+  [
+   "khám tim mạch, đo huyết áp",
+   "khám sức khoẻ"
+  ],
+  [
+   "đổi chỗ, đổi việc, đi xa",
+   "đổi chỗ, đổi trường lớp, đi xa"
+  ],
+  [
+   "đổi chỗ học hay chỗ làm",
+   "đổi chỗ học"
+  ],
+  [
+   "va chạm với cấp trên và luật lệ",
+   "va chạm với thầy cô và nội quy"
+  ],
+  [
+   "lời nói, giấy tờ, cấp trên",
+   "lời nói, giấy tờ, thầy cô"
+  ],
+  [
+   "tay nghề, sức khoẻ, con cái",
+   "tay nghề, sức khoẻ"
+  ],
+  [
+   "khám mắt, tim mạch định kỳ",
+   "khám mắt và khám sức khoẻ định kỳ"
+  ],
+  [
+   "xét nghiệm máu và khám tim mạch định kỳ",
+   "khám sức khoẻ định kỳ"
+  ],
+  [
+   "khám tim mạch",
+   "khám sức khoẻ"
+  ],
+  [
+   "Mỗi tuần cảm ơn riêng một đồng nghiệp",
+   "Mỗi tuần cảm ơn riêng một người bạn"
+  ],
+  [
+   "Chuyện đôi lứa và người thân: ba cách",
+   "Chuyện người thân: ba cách"
+  ],
+  [
+   "Tình cảm và gia đình",
+   "Gia đình"
+  ],
+  [
+   "bàn chuyện tiền, lương",
+   "tập quản lý tiền tiêu vặt"
+  ],
+  [
+   "nhận vai trò lớn hơn",
+   "nhận việc có trách nhiệm hơn ở lớp"
+  ],
+  [
+   "chốt hợp đồng",
+   "làm trọn việc đã nhận"
+  ],
+  [
+   "thay đổi công việc",
+   "thử cách học mới"
+  ],
+  [
+   "cam kết trong quan hệ",
+   "giữ lời hứa với bạn bè"
+  ],
+  [
+   "lo cho nhà cửa",
+   "phụ việc nhà"
+  ],
+  [
+   "sắp xếp tài chính",
+   "sắp xếp đồ dùng, tiền tiêu vặt"
+  ],
+  [
+   "đàm phán mềm",
+   "nói chuyện nhẹ nhàng"
+  ]
+ ],
+ "gap": "(?<![\\w])(sếp|đồng nghiệp|cấp trên|cấp dưới|chỗ làm|tiền lương|ngoài lương|tăng lương|lên chức|thăng chức|nghỉ việc|nhảy việc|thư mời nhận việc|đầu tư|vay|trả góp|hợp đồng|hùn vốn|góp vốn|góp tiền chung|làm ăn|kinh doanh|khách hàng|mở hàng|khởi công|cưới hỏi|kết hôn|hôn nhân|vợ chồng|người yêu|bạn đời|đôi lứa|con cái|cà phê|rượu|bia|huyết áp|gan thận|thu nhập|việc chính|giờ làm)(?![\\w])",
+ "y_tre": "Năm {nam}: cha mẹ để ý nhịp học, nhịp chơi và sức khoẻ của con.",
+ "hoi_chu_de": "(tình duyên|tình cảm|tình yêu|người yêu|người ấy|lấy chồng|lấy vợ|kết hôn|cưới|ly hôn|vợ|chồng|hôn nhân|con cái|sinh con|đầu tư|\\bvay\\b|lương|sếp|kinh doanh|làm ăn|công việc|sự nghiệp|làm giàu|tiền bạc|thăng tiến)",
+ "hoi_tra_loi": "Người được xem chưa đủ {tuoi} tuổi, nên bài này viết cho cha mẹ đọc hộ và chưa đọc chuyện {chu_de} của người lớn — những mảng ấy để dành tới khi con đủ lớn. Cha mẹ có thể hỏi về việc học, sức khoẻ, tính cách, bạn bè hay cách đồng hành với con trong năm nay.",
+ "hoi_tiep": [
+  "Con học hợp với cách nào?",
+  "Năm nay con nên để ý sức khoẻ gì?",
+  "Tính cách của con thế nào?"
+ ]
+}

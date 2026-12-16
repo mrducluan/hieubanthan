@@ -22,6 +22,7 @@ from app.luangiai import doi_song_khuon as kh
 from app.kb import nap
 from app.kb import ten as _tn
 from app.kb.loi import L
+from app.luangiai import doi_song_chung as dsc
 from app.luangiai import dong_thuan_thong_ke as dtk
 from app.luangiai import giao_thoa as gt
 from app.luangiai import hoan_canh as hc
@@ -43,6 +44,7 @@ CHUONG_MON: dict[str, dict[str, str]] = {
     "suc_khoe": {"tuvi": "suc_khoe", "battu": "suc_khoe", "nhantuong": "suc_khoe"},
     "nam_nay": {"tuvi": "nam_nay", "battu": "nam_nay", "nhantuong": "nam_nay"},
 }
+MANG_BO_TRE = ("cong_viec", "tien_bac", "tinh_cam")   # CUA-TRE: bài cho cha mẹ đọc hộ không đọc các mảng này
 MANG_CUA_CHUONG = {"cong_viec_tien": ["cong_viec", "tien_bac"], "tinh_cam_gia_dinh": ["tinh_cam", "gia_dinh"], "suc_khoe": ["suc_khoe"]}
 TOI_DA_LOI_KHUYEN = 5
 TOI_DA_COT_LOI = 3
@@ -236,10 +238,14 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
 
     ngay_xem = ngay_xem or config.hom_nay_vn()
     k = kb()
-    tv = tds.lap(tv_sinh, ngay_xem)
+    # CUA-TRE (TUOI-16): người được xem chưa đủ 16 tuổi tròn → bài cho cha mẹ đọc hộ; như Luận giải toàn bộ (`gon_tre`):
+    # không mảng công việc, tiền bạc, tình cảm; hai bài gốc mượn chương cũng ở chế độ gọn cho trẻ.
+    tuoi = hc.tuoi_tron(bt_sinh["lich"].date(), ngay_xem)
+    tre = tuoi < config.TUOI_NGUOI_LON
+    tv = tds.lap(tv_sinh, ngay_xem, gon_tre=tre)
     ls_bt = bds._la_so(bt_sinh)
     pt = bds.phan_tich(ls_bt)
-    bt = bds.lap(bt_sinh, ngay_xem, ls=ls_bt)
+    bt = bds.lap(bt_sinh, ngay_xem, ls=ls_bt, gon_tre=tre)
     tl = calc_nt.tra_loi_sach(tra_loi)
     n = None
     if tl:
@@ -251,6 +257,8 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     # ---- ma trận mảng × môn + hộp tổng hợp từng mảng
     dong, hop_mang = [], {}
     for mang in MANG_CO_MUC:
+        if tre and mang in MANG_BO_TRE:
+            continue
         muc = {m: _muc_mon(bao[m], m, mang) for m in MON}
         h = dong_thuan(mang, muc)
         hop_mang[mang] = h
@@ -288,7 +296,9 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         doan = [mo_dau]
         hop = []
         for mang in MANG_CUA_CHUONG[ma]:
-            d = next(x for x in dong if x["ma"] == mang)
+            d = next((x for x in dong if x["ma"] == mang), None)
+            if d is None:                                       # mảng đã bỏ cho trẻ
+                continue
             doan.append(_dong_muc(mang, d["muc"]))
             h = hop_mang[mang]
             if h and d["dong_thuan"] == "khac" and h["ma_mau"] not in da_dung:   # hộp đã ở chương 1 thì không lặp
@@ -296,11 +306,13 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
             uu = _LOAI.get(d["muc_chung"]) if d["muc_chung"] else None
             for m in MON:
                 hop += _muon(bao[m], CHUONG_MON[mang][m], m, uu, da_dung, 1)
-        muc_chung = [hop_mang[x]["muc"] for x in MANG_CUA_CHUONG[ma] if hop_mang[x] and hop_mang[x].get("muc")]
-        muc = muc_chung[0] if len(set(muc_chung)) == 1 and len(muc_chung) == len(MANG_CUA_CHUONG[ma]) else None
+        co_mang = [x for x in MANG_CUA_CHUONG[ma] if x in hop_mang]
+        muc_chung = [hop_mang[x]["muc"] for x in co_mang if hop_mang[x] and hop_mang[x].get("muc")]
+        muc = muc_chung[0] if len(set(muc_chung)) == 1 and len(muc_chung) == len(co_mang) else None
         return kh.chuong(ma, ck[ma]["tieu_de"], doan, hop=hop, muc=muc, cau_hoi=ck[ma]["cau_hoi"], cau_tu_soi=cts[ma], **them)
 
-    chuong.append(_chuong_mang("cong_viec_tien", str(k["mau"]["mang_mo"])))
+    if not tre:
+        chuong.append(_chuong_mang("cong_viec_tien", str(k["mau"]["mang_mo"])))
     chuong.append(_chuong_mang("tinh_cam_gia_dinh", str(k["mau"]["mang_mo"])))
     chuong.append(_chuong_mang("suc_khoe", str(k["mau"]["suc_khoe_mo"]), mien_tru=str(k["mau"]["suc_khoe_mien_tru"])))
 
@@ -353,7 +365,6 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     chuong.append(kh.chuong("loi_khuyen", ck["loi_khuyen"]["tieu_de"], [str(k["mau"]["loi_khuyen_mo"])], hop=hop8,
                             cau_hoi=ck["loi_khuyen"]["cau_hoi"], cau_tu_soi=cts["loi_khuyen"]))
 
-    tuoi = hc.tuoi_tron(bt_sinh["lich"].date(), ngay_xem)
     k_hc = hc.khai(bt_sinh, tuoi)
     if k_hc:
         for c in chuong:
@@ -365,7 +376,8 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
                for h in chuong[0]["hop"] if not h.get("it_lien_quan")][:TOI_DA_COT_LOI]
     bc = {"phien_ban": kh.PHIEN_BAN, "mo_dun": MO_DUN, "phai": PHAI_BA_MON, "ngay_xem": ngay_xem.isoformat(),
           "ma_tran": {"mon": list(MON), "ten_mon": {m: _ten(m) for m in MON}, "dong": dong},
-          "so_mang_cung": so_cung, "so_mang_khac": so_khac, "thieu": thieu, "cot_loi": cot_loi, "chuong": chuong,
+          **dsc.vai_doc(tuoi), "so_mang_cung": so_cung, "so_mang_khac": so_khac, "thieu": thieu, "cot_loi": cot_loi, "chuong": chuong,
           "ket": str(k["tong_quan"]["ket"]), "trang_thai": k["_meta"]["trang_thai"], "dien_dat": "mau",
           "nguon": L("cd.nguon", "Tử vi Nam phái · Bát tự Tử Bình · Nhân tướng (Ma Y, Thần Tướng Toàn Biên) — ghép, không thêm dữ kiện")}
-    return kh.ap_hoc(bc, trong_so, ca_nhan)
+    from app.luangiai import loi_tre  # noqa: PLC0415
+    return loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi)     # CUA-TRE: lời KB của chính Chân dung cũng qua một cửa

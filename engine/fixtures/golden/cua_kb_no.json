@@ -7,7 +7,7 @@
   "battu_sach_ghi.json": 247,
   "battu_thien_ly_menh_cao.json": 9,
   "battu_trich_thien_tuy_bo_chu.json": 68,
-  "chu_y_kb.json": 121,
+  "chu_y_kb.json": 124,
   "sao_han_kb.json": 18,
   "suc_khoe_kb.json": 13,
   "tuvi_cach_cuc.json": 2,
@@ -15,13 +15,13 @@
   "tuvi_kb.json": 24,
   "tuvi_luan_hoi_kb.json": 85,
   "tuvi_phi_hoa_kb.json": 451,
-  "tuvi_phi_hoa_luong_672.json": 989,
+  "tuvi_phi_hoa_luong_672.json": 990,
   "tuvi_sach_ghi.json": 320,
   "tuvi_sao_luu_kb.json": 1,
   "tuvi_trung_chau_60_tinh_he.json": 64,
-  "tuvi_trung_chau_cung.json": 276,
+  "tuvi_trung_chau_cung.json": 293,
   "tuvi_tu_van_thai_tue.json": 4,
-  "tuvi_y_bo_sung.json": 520
+  "tuvi_y_bo_sung.json": 522
  },
  "sach_nguoc": {
   "da_ghi": {
@@ -69,30 +69,27 @@
  },
  "tre": {
   "battu": {
-   "con cái": 8,
+   "con cái": 3,
    "dạy con": 5,
-   "khách hàng": 2,
    "làm ăn": 2,
    "người yêu": 1,
-   "sếp": 6,
    "thu nhập": 3,
    "trả góp": 1,
    "vay": 2,
-   "đầu tư": 3,
-   "đồng nghiệp": 8
+   "đầu tư": 3
   },
   "tuvi": {
-   "con cái": 8,
+   "con cái": 3,
    "cấp dưới": 6,
    "dạy con": 2,
    "làm ăn": 6,
    "nghỉ việc": 2,
-   "sếp": 8,
+   "sếp": 3,
    "thu nhập": 1,
    "trả góp": 1,
    "vay": 1,
    "vợ chồng": 1,
-   "đồng nghiệp": 8
+   "đồng nghiệp": 6
   }
  },
  "trung_loi": {

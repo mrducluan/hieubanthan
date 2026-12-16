@@ -31,7 +31,7 @@ from app.kb import ten as _tk
 from app.kb.loi import L
 from app.luangiai import tuvi_nhip_3_thang as nhip3
 from app.luangiai import tuvi_phi_hoa as phl
-from app.luangiai import tuvi_sao_luu as tvsl
+from app.luangiai import loi_tre, tuvi_sao_luu as tvsl
 from app.luangiai import doi_song_chung as dsc
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai import hoan_canh as hc
@@ -1617,8 +1617,10 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
     """Bọc `_lap`: DUYET-6 (TUOI-16) — người được xem chưa đủ 16 tuổi tròn ở ngày xem thì mọi câu sức khoẻ trong bài
-    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`)."""
+    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`); CUA-TRE: bài trẻ qua `loi_tre.ap`."""
     ngay = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     d0 = sinh["ngay"]
-    with skn.kb.khong_benh(hc.tuoi_tron(d0 if isinstance(d0, dt.date) else d0.date(), ngay) < config.TUOI_NGUOI_LON):
-        return _lap(sinh, ngay_xem, *a, **k)
+    tuoi = hc.tuoi_tron(d0.date() if isinstance(d0, dt.datetime) else d0, ngay)
+    with skn.kb.khong_benh(tuoi < config.TUOI_NGUOI_LON):
+        bc = _lap(sinh, ngay_xem, *a, **k)
+    return loi_tre.ap(bc, tuoi)      # CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn

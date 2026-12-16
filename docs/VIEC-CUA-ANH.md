@@ -13,8 +13,8 @@
 
 - [x] Đọc bảng câu đổi + mục "Nâng cấp" ở `docs/soat/2026-12-sao-luu-sao-han.md` (49 ô lời sao lưu theo mảng mới, ba thế
       sao lưu gặp sao gốc theo Toàn Thư, 8 câu sao hạn sửa). Anh duyệt hết 2026-12-16 — đã ghi sổ `chu_du_an`.
-- [ ] Quyết đợt sau: "một cửa cho bài trẻ dưới 16 tuổi" (Bát tự sức khoẻ, Thời gian tới lớp tháng, Nhịp 3 tháng, hỏi đáp,
-      Thần số) và có đổi cung chấm mảng "gia đạo" (Phụ Mẫu → Điền Trạch / Phúc Đức) không.
+- [ ] Duyệt CUA-TRE + gia đạo (anh giao em làm hướng tốt rồi duyệt): đọc `docs/soat/2026-12-cua-tre.md` — một cửa cho bài
+      trẻ dưới 16 tuổi (KB `loi_tre_kb.json`: cụm nói lại + danh sách gập), mảng "gia đạo" đổi chấm cung Điền Trạch.
 - [x] Không cần deploy theo thứ tự; không migration.
 
 ## DUYET-6 — soát `tuvi_phi_hoa_kb`, `chu_y_kb`, `suc_khoe_kb` (2026-12-16)

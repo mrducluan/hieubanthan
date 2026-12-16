@@ -27,7 +27,7 @@
 | Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 18 |  | 7 |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 19 |  | 7 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -255,6 +255,7 @@
 | Liên mảng · kỹ thuật | `goc_nhin.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` |  | Ban biên tập soạn | EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) chủ dự án đọc duyệt 2026-12-03 |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` |  | Ban biên tập soạn | CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |
@@ -287,8 +288,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
-| Liên mảng · kỹ thuật | 10 |  |  |  | 9 | 7 |
-| **Tổng** | 49 | 1 | 1 | 0 | 85 | 10 |
+| Liên mảng · kỹ thuật | 10 |  |  |  | 10 | 7 |
+| **Tổng** | 49 | 1 | 1 | 0 | 86 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -424,6 +425,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `goc_nhin.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | EN-2 mục 5 + HC-2 / 2b / 2c |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |

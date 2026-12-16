@@ -154,7 +154,12 @@ def _cung_muc(cung: str, muc: str, khoa: str, nho: bool = False) -> str:
     return _chuoi(kb.nhip_lay("cung_thang", cung, "muc", muc, khoa)) or _m(khoa, muc, mang=mang(cung))
 
 
-def _nhan_ngan(cung: str) -> str:
+def _nhan_ngan(cung: str, nho: bool = False) -> str:
+    """Nhãn ngắn của cung trên vòng 12 cung; bài trẻ (CUA-TRE) dùng `nhan_ngan_nho` khi có (Tình cảm → Bạn thân…)."""
+    if nho:
+        n = _chuoi(kb.nhip_lay("cung_thang", cung, "nhan_ngan_nho"))
+        if n:
+            return n
     return _chuoi(kb.nhip_lay("cung_thang", cung, "nhan_ngan")) or mang_ngan(cung).capitalize()
 
 
@@ -508,7 +513,7 @@ def lap(sinh: dict, ngay_xem: dt.date, phai: str = ln.MAC_DINH, ls: dict | None 
         "luu_nien": luu_nien[nam_am],
         "tom_tat_3_thang": tom_tat_ba_thang(thang, nho=nho),
         "thang": thang,
-        "cung": [{"ten": c["ten"], "chi": c["chi"], "nhan_ngan": _nhan_ngan(c["ten"])} for c in ls["cung"]],
+        "cung": [{"ten": c["ten"], "chi": c["chi"], "nhan_ngan": _nhan_ngan(c["ten"], nho)} for c in ls["cung"]],
         "uu_tien": {"thu_tu": THU_TU_UU_TIEN, "ghi_chu": L("tv2.n3.uu_tien", luan_ln.UU_TIEN), "han_nam": nam[nam_am]["han_nam"]},
         "luu_y": [L(f"tv2.n3.luu_y.{i}", s) for i, s in enumerate(LUU_Y)],
     }

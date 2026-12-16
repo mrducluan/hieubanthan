@@ -900,6 +900,7 @@
    "Phu Thê": {
     "nhan": "chuyện tình cảm",
     "nhan_ngan": "Tình cảm",
+    "nhan_ngan_nho": "Bạn thân",
     "chu_de": "Tháng này chuyện tình cảm, vợ chồng hay người yêu chiếm nhiều chỗ trong suy nghĩ của bạn.",
     "tu_soi": [
      "Điều gì bạn muốn người ấy hiểu mà bạn chưa nói ra?",
@@ -926,6 +927,7 @@
    "Tử Nữ": {
     "nhan": "con cái, việc mình làm ra",
     "nhan_ngan": "Con cái",
+    "nhan_ngan_nho": "Em nhỏ",
     "chu_de": "Tháng này bạn để tâm tới con cái, học trò hoặc một việc do chính tay mình làm ra.",
     "tu_soi": [
      "Việc gì bạn đang làm ra mà muốn người khác được thấy trong tháng này?",
@@ -952,6 +954,7 @@
    "Tài Bạch": {
     "nhan": "tiền bạc",
     "nhan_ngan": "Tiền bạc",
+    "nhan_ngan_nho": "Tiền tiêu vặt",
     "chu_de": "Tháng này chuyện tiền vào, tiền ra được bạn để ý nhiều hơn thường lệ.",
     "tu_soi": [
      "Khoản chi nào tháng này bạn có thể bỏ mà không tiếc?",
@@ -1083,6 +1086,7 @@
    "Quan Lộc": {
     "nhan": "công việc",
     "nhan_ngan": "Công việc",
+    "nhan_ngan_nho": "Học hành",
     "chu_de": "Tháng này công việc, vai trò và kết quả làm việc là chuyện bạn để tâm nhất.",
     "tu_soi": [
      "Việc nào trong công việc, nếu xong trong tháng này, giúp bạn nhẹ người nhất?",
