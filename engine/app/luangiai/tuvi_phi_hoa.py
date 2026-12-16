@@ -14,6 +14,8 @@ tên cung, sao, hoá, can chỉ ở `can_cu` ("Vì sao nói vậy").
 """
 from __future__ import annotations
 
+import re
+
 from app import ngon_ngu
 from app.calc import lunar
 from app.calc import tuvi_phi_hoa as ph
@@ -433,6 +435,10 @@ def _luan_chuoi_chuyen_ky(cung: list[dict]) -> list[dict]:
 CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
 
 
+_NGUOI_LON_RE = re.compile(r"vợ|chồng|hôn nhân|bạn đời|người yêu|ngoại tình|đôi lứa|cưới|đầu tư|\bvay\b|\bsếp\b|tiền lương|"
+                           r"con cái|sinh con", re.I)
+
+
 def lap(ls: dict, can_nam: str, nam_xem: int | None = None, nho: bool = False) -> dict:
     """`ls` = hoidap.tuvi.tom_tat(lá số); `can_nam` = can năm sinh (âm lịch dùng để an lá); `nam_xem` = năm âm
     lịch muốn xem tứ hoá lưu niên (tuỳ chọn). `nho` (DUYET-6, TUOI-16): người đọc chưa đủ 16 tuổi tròn → thẻ nổi bật
@@ -457,6 +463,12 @@ def lap(ls: dict, can_nam: str, nam_xem: int | None = None, nho: bool = False) -
         "luu_y": luu_y(),
         "trang_thai": kb.meta()["trang_thai"],
     }
+    if nho:          # DUYET-7: tượng phái Lương nói chuyện người lớn (bạn đời, hôn nhân, tiền vay…) không tới bài trẻ
+        for n in ra["noi_bat"]:
+            lp = n.get("luong_phai_672") or {}
+            if _NGUOI_LON_RE.search(" ".join(str(v) for v in (lp.get("sach_ghi") or {}).values() if v)):
+                n.pop("luong_phai_672", None)
+        ra["vao_menh"] = [d for d in ra["vao_menh"] if d["tu_cung"] not in CUNG_NGUOI_LON]
     if nam_xem is not None:
         can, chi = lunar.can_chi_nam(nam_xem)
         ra["luu_nien"] = {"nam": nam_xem, "can_chi": tcan_chi(f"{can} {chi}"),

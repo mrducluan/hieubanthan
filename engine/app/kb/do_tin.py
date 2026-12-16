@@ -299,6 +299,8 @@ SO: dict[str, dict] = {
     "trach_nhat_hiep_ky_kb.json": {"mang": "lich", "muc": "bien_tap", "ghi_chu": "Chặng 4.3: nháp đối chiếu Trạch Nhật Hiệp Kỷ Biện Phương Thư (câu Hán khớp hiep_ky_bien_phuong_thu_du_bo, lời Việt tóm ý theo đúng chữ sách), chủ dự án đọc duyệt 2026-12-09; chỗ thẻ ngày lệch sách ghi ở docs/GHI-CHU-HIEP-KY-TU-LY.md"},
     "doanh_chu_gop_von_kb.json": {"mang": "battu", "muc": "bien_tap",
                                   "ghi_chu": "GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ"},
+    "loi_tre_kb.json": {"mang": "chung", "muc": "bien_tap",
+                        "ghi_chu": "CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập"},
     "hoan_canh_kb.json": {"mang": "chung", "muc": "bien_tap",
                           "ghi_chu": "EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) chủ dự án đọc duyệt 2026-12-03"},
     "go_nut_doi_song_kb.json": {"mang": "chung", "muc": "bien_tap", "ghi_chu": "Chặng 1: 4 mạch gỡ nút đời sống. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap"},
@@ -403,6 +405,12 @@ DUYET: dict[str, dict] = {
                                          "Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / "
                                          "kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 "
                                          "(«làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15"},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-sao-luu-sao-han.md",
+           "ghi_chu": "DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết"}
+       for f in ("tuvi_sao_luu_kb.json", "sao_han_kb.json")},
+    "loi_tre_kb.json": {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-cua-tre.md",
+                        "ghi_chu": "CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc "
+                                   "(«tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học"},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),

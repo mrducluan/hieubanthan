@@ -218,9 +218,17 @@ def luan_chan_dung(chinh: dict[str, int], ngay: int, thang: int, nam: int) -> di
                      "noi_dung": L("thanso.lop.bai_hoc_nd", "{mo_ta}. {y_nghia} Cách vượt: {cach_vuot}", mo_ta=ntt['mo_ta'], y_nghia=ntt['y_nghia'], cach_vuot=ntt['cach_vuot'])} if ntt else None],
     }
     ten = kb2.ten_mat_chan_dung()
+    mat = [{"ma": m, "ten": ten[m], **cd[m], "lop_them": [x for x in lop[m] if x]} for m in MAT_CHAN_DUNG]
+    from app import config  # noqa: PLC0415
+    from app.luangiai import hoan_canh as hc  # noqa: PLC0415
+    if hc.tuoi_tron(datetime.date(nam, thang, ngay), config.hom_nay_vn()) < config.TUOI_NGUOI_LON:
+        # CUA-TRE: người chưa đủ 16 tuổi tròn — bỏ mặt "tình cảm" (cách yêu, hôn nhân) và phần tiền bạc của mặt công việc.
+        # Chỉ bỏ theo CẤU TRÚC (khoá cố định) để bản Anh và bản Việt cùng một khung.
+        mat = [({k: v for k, v in x.items() if k != "tien_bac"} | {"lop_them": x["lop_them"][:1]}) if x["ma"] == "cong_viec" else x
+               for x in mat if x["ma"] != "tinh_cam"]
     return {
         "so_truc": so,
-        "mat": [{"ma": m, "ten": ten[m], **cd[m], "lop_them": [x for x in lop[m] if x]} for m in MAT_CHAN_DUNG],
+        "mat": mat,
         "cach_doc": L("thanso.cach_doc_chan_dung", "Trục chân dung là số Đường đời; mỗi mặt có thêm một lớp từ con số khác của riêng bạn. "
                      "Đây là các xu hướng thường được mô tả — đọc để tự đối chiếu, chỗ nào không đúng với bạn thì bỏ qua."),
         "nguon": kb2._meta("chan_dung")["nguon"],

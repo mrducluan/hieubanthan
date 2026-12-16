@@ -31,7 +31,7 @@ from app.kb import ten as _tk
 from app.kb.loi import L
 from app.luangiai import tuvi_nhip_3_thang as nhip3
 from app.luangiai import tuvi_phi_hoa as phl
-from app.luangiai import tuvi_sao_luu as tvsl
+from app.luangiai import loi_tre, tuvi_sao_luu as tvsl
 from app.luangiai import doi_song_chung as dsc
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai import hoan_canh as hc
@@ -1048,7 +1048,8 @@ def _thuong_dau(s: str) -> str:
     return s[:1].lower() + s[1:] if s else s
 
 
-def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_tinh: str | None = None) -> list[dict]:
+def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_tinh: str | None = None,
+                  tuoi_nay: int | None = None) -> list[dict]:
     """Mười năm tới (năm âm lịch Việt), luật ở chú thích trên. Khoá `_…` là nội bộ (hộp ứng viên, mẫu).
     `gioi_tinh` (MT-ĐS B3) → mỗi năm kèm `sao_han` {sao, han} theo tục xếp theo tuổi — chỉ để hiện, KHÔNG đổi mức."""
     _, chi_sinh = lunar.can_chi_nam(nam_am_sinh)
@@ -1059,7 +1060,10 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
         nam = nam_am_xem + k
         can, chi = lunar.can_chi_nam(nam)
         tuoi = nam - nam_am_sinh + 1
-        gd = dsc.giai_doan_tuoi(tuoi)
+        # DUYET-7 (TUOI-16 theo tuổi TRÒN): `tuoi_nay` = tuổi tròn ở ngày xem → năm thứ k là tuoi_nay + k; không có thì
+        # lấy tuổi mụ − 1. Dưới 16 tuổi tròn → lời cho cha mẹ đọc hộ (trước so tuổi mụ: 14–15 tuổi tròn bị coi người lớn).
+        tron = tuoi_nay + k if tuoi_nay is not None else tuoi - 1
+        gd = "nho" if tron < config.TUOI_NGUOI_LON else dsc.giai_doan_tuoi(tuoi)
         hoa = {x["hoa"]: x for x in phi_calc.phi_tu_can(can, ls["cung"])}
         c_ln = next(c["ten"] for c in ls["cung"] if c["chi"] == chi)
         dh = next((c["ten"] for c in ls["cung"] if c["dai_han"][0] <= tuoi <= c["dai_han"][1]), None)
@@ -1111,7 +1115,9 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
         # Cần lưu ý = điểm âm VÀ Kỵ năm chạm một cung chính (nhập / chiếu) — luôn gọi được tên mảng chịu tác động.
         muc = "thuan" if diem >= NGUONG_NAM[0] else "can_chu_dong" if diem < 0 and tac else "can_bang"
         co = dsc.co_dan_gian(chi_sinh, chi)
-        chu_de = (kb.dai_han(c_ln) or {}).get("chu_de") or _ten(c_ln)
+        kd_ln = kb.dai_han(c_ln) or {}
+        # DUYET-7: năm người được xem còn nhỏ (TUOI-16) → chủ đề trẻ của cung (`chu_de_nho`: Phu Thê, Tử Nữ…).
+        chu_de = (kd_ln.get("chu_de_nho") if gd == "nho" else None) or kd_ln.get("chu_de") or _ten(c_ln)
         nen_tranh = nen_lam = mang = None
         if muc == "can_chu_dong" and tac:
             o = _loi_vh(tac[0], tac[1], gd)
@@ -1241,8 +1247,11 @@ def _chuong_van_han(dong: list[dict], vh: dict, ls: dict, hoc: tuple, sao_luu: d
                                                              can=_tk.ten("can", sao_luu["can"]),
                                                              chi=_tk.ten("chi", sao_luu["chi"])),
                            "muc": [{k: m[k] for k in ("ma", "ten", "cac_cung", "loi", "nen_lam")} for m in sao_luu["muc"]],
+                           "ket_hop": [{k: x[k] for k in ("ma", "loi", "nen_lam", "can_cu", "sach", "ma_mau")}
+                                       for x in sao_luu.get("ket_hop") or []],
                            "kep_loc": sao_luu["kep_loc"], "loi_chu_y": sao_luu["loi_chu_y"]}
         can_cu.append(sao_luu["can_cu"])
+        can_cu += [x["can_cu"] for x in sao_luu.get("ket_hop") or []]
         can_cu += [L("tvds.vh.cu.sao_luu", f"{m['ten']}: cung {', '.join(m['cac_cung'])}", ten=m["ten"],
                      ds=", ".join(_tc(c) for c in m["cac_cung"])) for m in sao_luu["muc"]]
     return _chuong("van_han", None, tom, hop, [tom, cham, dg], can_cu,
@@ -1436,7 +1445,7 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
     """3–5 hộp quan trọng nhất cả bài: |trọng số| lớn nhất, ưu tiên Mệnh/Quan Lộc/Tài Bạch/Phu Thê; luôn có ít nhất
     một điểm mạnh và một lưu ý (kèm hướng xử lý). Bỏ hộp đang xem lại và hộp người này đã bấm "chưa đúng"."""
     nguon = [h for c in ds_chuong if c["ma"] in CHUONG_COT_LOI for h in c["hop"]
-             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai")
+             if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai") and not h.get("it_lien_quan")
              and not h.get("_pha_cach")]
 
     def diem(h: dict) -> float:
@@ -1502,11 +1511,13 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     hoc = (trong_so, ca_nhan)
     da_dung: set[str] = set()
     tgb = thoi_gian_bieu(ls, cc, vh["tuoi_mu"], nam_am_sinh)
-    dong = dong_muoi_nam(ls, cc, nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"))
+    dong = dong_muoi_nam(ls, cc, nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"),
+                         tuoi_nay=hc.tuoi_tron(sinh["ngay"], ngay_xem))
     try:                                          # sao lưu năm đang xem: chương Vận hạn + nhắc sức khoẻ (SK-1)
         sl_tho = kh.nho_luot(("tv.sl", khoa_sinh, ngay_xem),
                              lambda: az.sao_luu_nam(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw))
-        sl = {**tvsl.doc(ls, sl_tho, nam_am_xem), "nam": nam_am_xem}
+        sl = {**tvsl.doc(ls, sl_tho, nam_am_xem, nho=hc.tuoi_tron(sinh["ngay"], ngay_xem) < config.TUOI_NGUOI_LON),
+              "nam": nam_am_xem}
     except Exception:  # noqa: BLE001 — sao lưu là phần đọc thêm; lỗi không làm hỏng báo cáo
         sl = None
     # TV-YBS: ý bổ sung khớp lá số (một lần cho cả bài) — không đổi mức nào.
@@ -1559,6 +1570,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         ds.append(c)
     if bs:                                        # pha 1: làm giàu hộp đang có (trước khi chọn "Điều quan trọng nhất")
         yb.lam_giau(ds, bs)
+    loi_tre.gap_truoc(ds, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv")   # CUA-TRE: trước khi chọn cốt lõi
     cot_loi = dsc.them_cot_loi_van_han(chon_cot_loi(ds), ds, nam_am_xem)
     if bs:                                        # pha 2: hộp mới (≤ 2 / chương) + khung "Góc nhìn khác"
         yb.them_vao(ds, bs, hoc)
@@ -1606,8 +1618,15 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
     """Bọc `_lap`: DUYET-6 (TUOI-16) — người được xem chưa đủ 16 tuổi tròn ở ngày xem thì mọi câu sức khoẻ trong bài
-    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`)."""
+    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`); CUA-TRE: bài trẻ qua `loi_tre.ap`."""
     ngay = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     d0 = sinh["ngay"]
-    with skn.kb.khong_benh(hc.tuoi_tron(d0 if isinstance(d0, dt.date) else d0.date(), ngay) < config.TUOI_NGUOI_LON):
-        return _lap(sinh, ngay_xem, *a, **k)
+    tuoi = hc.tuoi_tron(d0.date() if isinstance(d0, dt.datetime) else d0, ngay)
+    with skn.kb.khong_benh(tuoi < config.TUOI_NGUOI_LON):
+        return _lap_tre(sinh, ngay_xem, tuoi, *a, **k)
+
+
+@kh.vi_quyet_dinh
+def _lap_tre(sinh: dict, ngay_xem, tuoi: int, *a, **k) -> dict:
+    """CUA-TRE: bài cha mẹ đọc hộ — một cửa nói lại / gập lời người lớn; bản Anh theo quyết định của bản Việt."""
+    return loi_tre.ap(_lap(sinh, ngay_xem, *a, **k), tuoi, "tv")

@@ -27,7 +27,7 @@
 | Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 18 |  | 7 |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 19 |  | 7 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -255,6 +255,7 @@
 | Liên mảng · kỹ thuật | `goc_nhin.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` |  | Ban biên tập soạn | EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) chủ dự án đọc duyệt 2026-12-03 |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` |  | Ban biên tập soạn | CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |
@@ -278,7 +279,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
 |---|---|---|---|---|---|---|
 | Bát tự | 6 |  |  |  | 8 |  |
-| Tử vi | 12 |  |  |  | 10 |  |
+| Tử vi | 13 |  |  |  | 9 |  |
 | Kinh Dịch |  |  | 1 |  | 5 | 3 |
 | Phong thuỷ |  | 1 |  |  | 10 |  |
 | Nhân tướng | 1 |  |  |  | 10 |  |
@@ -286,9 +287,9 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Kỳ Môn |  |  |  |  | 2 |  |
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
-| Lịch · tuổi · tập quán | 2 |  |  |  | 7 |  |
-| Liên mảng · kỹ thuật | 10 |  |  |  | 9 | 7 |
-| **Tổng** | 47 | 1 | 1 | 0 | 87 | 10 |
+| Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
+| Liên mảng · kỹ thuật | 11 |  |  |  | 9 | 7 |
+| **Tổng** | 50 | 1 | 1 | 0 | 85 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -321,7 +322,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_phi_hoa_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
-| Tử vi | `tuvi_sao_luu_kb.json` | Chưa duyệt |  |  |
+| Tử vi | `tuvi_sao_luu_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết |
 | Tử vi | `tuvi_tan_bien_nam_phai.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_tro_luc_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | TL-2 |
 | Tử vi | `tuvi_trung_chau_60_tinh_he.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
@@ -407,7 +408,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `ke_hoach_thang_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `nam_tong_quan_kb.json` | Chưa duyệt |  |  |
-| Lịch · tuổi · tập quán | `sao_han_kb.json` | Chưa duyệt |  |  |
+| Lịch · tuổi · tập quán | `sao_han_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết |
 | Lịch · tuổi · tập quán | `thoi_gian_lop_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `trach_nhat_hiep_ky_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Lịch · tuổi · tập quán | `truong_phai.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
@@ -424,6 +425,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `goc_nhin.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | EN-2 mục 5 + HC-2 / 2b / 2c |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc («tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |

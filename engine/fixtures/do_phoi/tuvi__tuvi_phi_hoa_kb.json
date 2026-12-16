@@ -3,9 +3,9 @@
 "bo": "tuvi",
 "cau": {
 "chuoi_chuyen_ky/ky_chuyen_ky/can_cu": [
-1000,
-150,
-996
+999,
+149,
+995
 ],
 "chuoi_chuyen_ky/ky_chuyen_ky/nghia": [
 0,
@@ -23,9 +23,9 @@
 0
 ],
 "chuoi_chuyen_ky/loc_chuyen_ky/can_cu": [
-1000,
-150,
-996
+999,
+149,
+995
 ],
 "chuoi_chuyen_ky/loc_chuyen_ky/nghia": [
 0,
@@ -1078,9 +1078,9 @@
 75
 ],
 "nhip_3_thang/bo_sung/ca_ba_can_than": [
-264,
-40,
-264
+257,
+33,
+257
 ],
 "nhip_3_thang/bo_sung/chon_thang": [
 337,
@@ -1108,9 +1108,9 @@
 9
 ],
 "nhip_3_thang/bo_sung/khong_thuan": [
-390,
-52,
-390
+379,
+41,
+379
 ],
 "nhip_3_thang/bo_sung/ky_vao_thang": [
 0,
@@ -1318,9 +1318,9 @@
 0
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/ket_luan": [
-5,
-1,
-5
+4,
+0,
+4
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/nen_lam": [
 11,
@@ -1963,9 +1963,9 @@
 0
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/viec": [
-56,
+83,
 0,
-56
+83
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/ket_luan": [
 111,
@@ -2123,9 +2123,9 @@
 0
 ],
 "nhip_3_thang/ky_dich/Phu Thê/tieu_de": [
-359,
-27,
-359
+354,
+22,
+354
 ],
 "nhip_3_thang/ky_dich/Phúc Đức/huong_xu_ly": [
 0,

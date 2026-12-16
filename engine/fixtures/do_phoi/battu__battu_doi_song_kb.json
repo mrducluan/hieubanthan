@@ -368,9 +368,9 @@
 34
 ],
 "hanh/Hỏa/nhip_thua": [
-108,
-17,
-108
+91,
+0,
+91
 ],
 "hanh/Hỏa/ten": [
 24,
@@ -718,8 +718,8 @@
 0
 ],
 "luu_y_mang/giay_to/thuan/luu_y": [
-129,
-19,
+110,
+0,
 0
 ],
 "luu_y_mang/giay_to/thuan/viec": [
@@ -2433,9 +2433,9 @@
 119
 ],
 "tinh_huong/quan_he/ap_luc_ngoai/y": [
-119,
-8,
-119
+111,
+0,
+111
 ],
 "tinh_huong/quan_he/ban_do/loi_khuyen": [
 451,
@@ -2605,7 +2605,7 @@
 "tinh_huong/su_nghiep/thuong_kien_quan/tieu_de": [
 691,
 98,
-140
+132
 ],
 "tinh_huong/su_nghiep/thuong_kien_quan/y": [
 67,
@@ -3163,9 +3163,9 @@
 146
 ],
 "van/Chính Tài/chu_de": [
-738,
-104,
-414
+737,
+103,
+413
 ],
 "van/Chính Tài/de_vap": [
 657,
@@ -3225,7 +3225,7 @@
 "van/Thiên Tài/chu_de": [
 736,
 113,
-418
+417
 ],
 "van/Thiên Tài/de_vap": [
 648,
@@ -3270,7 +3270,7 @@
 "van/Thương Quan/de_vap": [
 654,
 92,
-101
+93
 ],
 "van/Thương Quan/nen_chu_dong": [
 190,
@@ -3373,9 +3373,9 @@
 903
 ],
 "van_han/co/tam_tai/tranh": [
-903,
-53,
-903
+886,
+36,
+886
 ],
 "van_han/co/tam_tai/y": [
 1000,
@@ -3638,9 +3638,9 @@
 441
 ],
 "van_han/thap_than/Chính Quan/thuan/y": [
-441,
-18,
-441
+438,
+15,
+438
 ],
 "van_han/thap_than/Chính Tài/can/lon/lam": [
 283,
@@ -3673,9 +3673,9 @@
 72
 ],
 "van_han/thap_than/Chính Tài/mang": [
-885,
-35,
-885
+873,
+23,
+873
 ],
 "van_han/thap_than/Chính Tài/thuan/lam": [
 350,
@@ -3813,9 +3813,9 @@
 65
 ],
 "van_han/thap_than/Thiên Tài/mang": [
-882,
-32,
-882
+879,
+29,
+879
 ],
 "van_han/thap_than/Thiên Tài/thuan/lam": [
 339,
@@ -3823,9 +3823,9 @@
 339
 ],
 "van_han/thap_than/Thiên Tài/thuan/y": [
-339,
-16,
-339
+337,
+14,
+337
 ],
 "van_han/thap_than/Thiên Ấn/can/lon/lam": [
 206,
@@ -3888,9 +3888,9 @@
 70
 ],
 "van_han/thap_than/Thương Quan/can/tre/tranh": [
-70,
-19,
-70
+68,
+17,
+68
 ],
 "van_han/thap_than/Thương Quan/can/tre/y": [
 70,
@@ -3898,9 +3898,9 @@
 70
 ],
 "van_han/thap_than/Thương Quan/mang": [
-888,
-38,
-888
+880,
+30,
+880
 ],
 "van_han/thap_than/Thương Quan/thuan/lam": [
 359,
@@ -4003,9 +4003,9 @@
 74
 ],
 "van_han/thap_than/Thực Thần/mang": [
-884,
-34,
-884
+879,
+29,
+879
 ],
 "van_han/thap_than/Thực Thần/thuan/lam": [
 341,

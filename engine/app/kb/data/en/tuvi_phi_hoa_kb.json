@@ -633,6 +633,7 @@
       "Phu Thê": {
         "nhan": "your love life",
         "nhan_ngan": "Love",
+        "nhan_ngan_nho": "Close friends",
         "chu_de": "This month your love life, marriage or partner takes up a lot of your thoughts.",
         "tu_soi": [
           "What do you want your partner to understand that you have not said?",
@@ -659,6 +660,7 @@
       "Tử Nữ": {
         "nhan": "children and what you create",
         "nhan_ngan": "Children",
+        "nhan_ngan_nho": "Younger kids",
         "chu_de": "This month you focus on your children, your students or something you made with your own hands.",
         "tu_soi": [
           "What are you making that you would like others to see this month?",
@@ -685,6 +687,7 @@
       "Tài Bạch": {
         "nhan": "money",
         "nhan_ngan": "Money",
+        "nhan_ngan_nho": "Pocket money",
         "chu_de": "This month you pay more attention than usual to money coming in and going out.",
         "tu_soi": [
           "Which expense this month could you drop without regret?",
@@ -816,6 +819,7 @@
       "Quan Lộc": {
         "nhan": "work",
         "nhan_ngan": "Work",
+        "nhan_ngan_nho": "Schooling",
         "chu_de": "This month work, your role and your results are what you care about most.",
         "tu_soi": [
           "Which work task, if finished this month, would take the most weight off you?",

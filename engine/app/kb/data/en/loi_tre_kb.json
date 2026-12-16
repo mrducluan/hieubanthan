@@ -1,0 +1,15 @@
+{
+ "_nguon": "CUA-TRE — bản phủ tiếng Anh của loi_tre_kb.json. Cụm nói lại và danh sách gập chỉ có ở bản Việt (bản Anh theo quyết định gập / bỏ của bản Việt).",
+ "_trang_thai": "bien_tap",
+ "thay": null,
+ "gap": null,
+ "y_tre": "{nam}: parents keep an eye on your child's study rhythm, play and health.",
+ "hoi_tra_loi": "The person in this chart is under {tuoi}, so this reading is written for parents and does not cover adult matters such as {chu_de} — those wait until your child is older. You can ask about schooling, health, character, friends, or how to support your child this year.",
+ "hoi_tiep": [
+  "What way of learning suits my child?",
+  "What health habits should my child keep this year?",
+  "What is my child's character like?"
+ ],
+ "doan_tre": "This part is mostly about adult matters, so it is not read for your child; see the sections below.",
+ "hoi_chu_de": null
+}

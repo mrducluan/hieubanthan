@@ -63,14 +63,14 @@
 0
 ],
 "muc/100/loi_doi_thuong": [
-1,
-1,
-1
+0,
+0,
+0
 ],
 "muc/100/viec_nen_lam": [
-1,
-1,
-1
+0,
+0,
+0
 ],
 "muc/100/y_goc_tom_tat": [
 0,
@@ -78,9 +78,9 @@
 0
 ],
 "muc/101/loi_doi_thuong": [
-381,
-57,
-381
+338,
+14,
+338
 ],
 "muc/101/trung_voi": [
 0,
@@ -1053,8 +1053,8 @@
 0
 ],
 "muc/146/loi_doi_thuong": [
-40,
-5,
+35,
+0,
 0
 ],
 "muc/146/trung_voi": [
@@ -1063,8 +1063,8 @@
 0
 ],
 "muc/146/viec_nen_lam": [
-40,
-5,
+35,
+0,
 0
 ],
 "muc/146/y_goc_tom_tat": [
@@ -1143,13 +1143,13 @@
 0
 ],
 "muc/150/loi_doi_thuong": [
-21,
-5,
+16,
+0,
 0
 ],
 "muc/150/viec_nen_lam": [
-21,
-5,
+16,
+0,
 0
 ],
 "muc/150/y_goc_tom_tat": [

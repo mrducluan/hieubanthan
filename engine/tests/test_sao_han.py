@@ -77,7 +77,7 @@ def test_bang_theo_nam():
     o = next(x for x in kq["ds"] if x["nam_sinh"] == 1990)
     assert o["tuoi_mu"] == 38 and o["nam"] == "Thổ Tú" and o["nu"] == "Vân Hán"
     assert len(kq["sao"]) == 9 and all(s["nghia"] and s["viec"] for s in kq["sao"])
-    assert any("Phật giáo" in h["dap"] for h in kq["hoi_dap"])     # "có cần cúng không" → GHPGVN 2019
+    assert any("Không bắt buộc" in h["dap"] for h in kq["hoi_dap"])     # DUYET-7: "có cần làm lễ" → không bắt buộc
     _sach(kq)
 
 
