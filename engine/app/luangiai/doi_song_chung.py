@@ -253,11 +253,12 @@ def sao_han_nam(tuoi_mu: int, gioi_tinh: str | None) -> dict | None:
     return {"sao": sao, "han": han} if sao else None
 
 
-def co_ra(ma: str, o: dict | None) -> dict:
+def co_ra(ma: str, o: dict | None, chi_y: bool = False) -> dict:
     """Một cờ của năm cho dòng 10 năm (web mở khi bấm năm): mã, nhãn, lời nhắc tập quán + nên tránh / nên làm (KB
     `van_han.co`). Lời cố định theo tục lệ nên KHÔNG thành hộp (hộp chỉ nói điều riêng của lá số)."""
     o = o or {}
-    return {"ma": ma, "nhan": o.get("nhan") or NHAN_CO[ma], **{k: o[k] for k in ("y", "tranh", "lam") if o.get(k)}}
+    khoa = ("y",) if chi_y else ("y", "tranh", "lam")
+    return {"ma": ma, "nhan": o.get("nhan") or NHAN_CO[ma], **{k: o[k] for k in khoa if o.get(k)}}
 
 
 def them_cot_loi_van_han(cot: list[dict], ds_chuong: list[dict], nam_xem: int) -> list[dict]:

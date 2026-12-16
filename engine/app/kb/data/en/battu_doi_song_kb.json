@@ -97,7 +97,7 @@
     "can": {
      "nhan": "do not chase fast money",
      "tre": {
-      "y": "Fast-money chances show up often, but most are bait or more than you can handle.",
+      "y": "Fast-money chances show up often, but quite a few are bait or more than you can handle.",
       "tranh": "borrowing to invest, joining schemes that promise high returns, leaving your main job for short-term deals",
       "lam": "try new opportunities only with spare money, and set your stop point in advance"
      },
@@ -317,8 +317,8 @@
    },
    "xung_ngay": {
     "nhan": "your home and closest people may be unsettled",
-    "y": "Your home or the person closest to you (spouse, partner) may go through changes.",
-    "tranh": "moving or deciding big things as a couple in a hurry",
+    "y": "Your home or the person closest to you may go through changes.",
+    "tranh": "moving house or settling big household matters in a hurry",
     "lam": "talk every change of home through with your family first, and keep the habit of having dinner together"
    },
    "hinh_ngay": {
@@ -1195,15 +1195,15 @@
  "suc_khoe": {
   "than": {
    "manh": {
-    "y": "Your stamina is fairly good, but you often push too hard because you trust your strength.",
+    "y": "You tend to lean on your own strength and push too hard, trusting you can still take it.",
     "loi_khuyen": "Rest on a schedule; do not wait until you are tired."
    },
    "yeu": {
-    "y": "You tire when you take on many things at once, and you recover more slowly than you think.",
+    "y": "You wear out when you take on many things at once; when you rest late, your strength takes longer to come back.",
     "loi_khuyen": "Sleep enough, break big tasks into small parts, and take short breaks between them."
    },
    "can_bang": {
-    "y": "Your energy does not swing much; you recover fairly quickly after a good night's sleep.",
+    "y": "Your energy stays fairly even when you keep regular sleep; short sleep is what drains you most.",
     "loi_khuyen": "Move gently every day and have a health checkup every year."
    }
   },
@@ -1224,7 +1224,7 @@
    "nen_chu_dong": "Set spending limits and avoid pooling money until things are clear."
   },
   "Thực Thần": {
-   "chu_de": "making things, enjoying life, children, craft",
+   "chu_de": "making things, enjoying life, craft",
    "nen_thuan": "Good for sharpening your skills, making things, caring for your children, and living at an easier pace.",
    "de_vap": "You may slide into fun and slow down.",
    "nen_chu_dong": "Set clear goals for each year."
@@ -1242,7 +1242,7 @@
    "nen_chu_dong": "Keep an emergency fund before starting anything new."
   },
   "Chính Tài": {
-   "chu_de": "steady income, saving, home and marriage",
+   "chu_de": "steady income, saving, home matters, household spending",
    "nen_thuan": "Good for saving, buying assets, and settling family life.",
    "de_vap": "Money may tie you down; you work hard but keep little.",
    "nen_chu_dong": "Set a monthly budget and stick to it."
@@ -1403,6 +1403,13 @@
    "loi_khuyen": "Lower your expectations and pick three main things for the whole year."
   }
  },
+ "nam_quan_he_nho": {
+  "xung": {
+   "tieu_de": "A year of changes close to your child",
+   "y": "A year of changes close to your child: where they live, school, or the daily routine.",
+   "loi_khuyen": "Tell your child about big changes ahead of time and keep familiar routines."
+  }
+ },
  "tom_tat": {
   "tong_quan": {
    "thuan": "You have plenty of inner support already; know where you are strong and you move fast.",
@@ -1482,7 +1489,7 @@
    "can_chu_dong": "Overpacked schedules drain focus fast; prioritize solid fundamentals and praise effort over grades alone."
   },
   "suc_khoe": {
-   "thuan": "Your child's baseline vitality is steady; outdoor activity and consistent bedtimes support smooth growth.",
+   "thuan": "Your child's eating and sleeping rhythm is easy to keep steady; outdoor activity and regular bedtimes help them grow evenly.",
    "can_bang": "Energy follows sleep and meal rhythms closely; trim evening screen time for deeper rest.",
    "can_chu_dong": "Your child tires more easily when routines shift; keep regular meals, warm sleep habits, and routine checkups."
   },
@@ -1610,7 +1617,7 @@
     "viec": "Plan your trips early, and do not drive when you are already tired."
    },
    "can_chu_dong": {
-    "luu_y": "This is a time to go slower: you tend to rush and do many things at once.",
+    "luu_y": "Travel more slowly: you tend to rush and do many things at once.",
     "viec": "Set off early, do not drive when tired, and check your safety gear before using it."
    }
   },

@@ -31,7 +31,7 @@
     "khi": "nói chung (lời ca xưa)",
     "han": "刼煞為灾不可當徒然奔走利名塲須防祖業消亡盡妻子如何得久長",
     "am": "Kiếp sát vi tai bất khả đương, đồ nhiên bôn tẩu lợi danh trường, tu phòng tổ nghiệp tiêu vong tận, thê tử như hà đắc cửu trường.",
-    "y": "Sách ghi: Kiếp Sát gây hoạ khó đỡ, chạy vạy uổng công nơi danh lợi; phải đề phòng cơ nghiệp tổ tiên tiêu tán hết, vợ con khó được êm ấm lâu dài — sách dặn nên quan tâm, chăm sóc sức khoẻ vợ con nhiều hơn.",
+    "y": "Sách ghi: Kiếp Sát gây hoạ khó đỡ, chạy vạy uổng công nơi danh lợi; phải đề phòng cơ nghiệp tổ tiên tiêu tán hết, vợ con khó được êm ấm lâu dài — với lá số nam, sách dặn nên quan tâm, chăm sóc sức khoẻ vợ con nhiều hơn.",
     "nhom": "C",
     "chu_de": "gia_dinh",
     "ham_y": "Nên chú ý giữ phần của cải nền và dành giờ cho người nhà, đừng dồn hết cho việc ngoài.",
@@ -63,14 +63,14 @@
     "sat": true
    },
    {
-    "khi": "nói chung (lời ca xưa)",
+    "khi": "sách nói về nam",
     "han": "亡神七煞禍非輕用盡機關一不成尅子刑妻無祖業仕人猶恐有虛名",
     "am": "Vong thần thất sát hoạ phi khinh, dụng tận cơ quan nhất bất thành, khắc tử hình thê vô tổ nghiệp, sĩ nhân do khủng hữu hư danh.",
-    "y": "Sách ghi: Vong Thần gặp Thất Sát thì hoạ không nhẹ, dùng hết mưu kế mà chẳng việc gì thành, không có cơ nghiệp tổ tiên, người làm quan e chỉ được danh hão; với vợ con, sách dặn nên quan tâm, chăm sóc sức khoẻ vợ con nhiều hơn.",
+    "y": "Sách ghi: Vong Thần (sách còn gọi «thất sát», khác sao Thất Sát trong mười thần) gây hoạ không nhẹ: dùng hết mưu kế mà chẳng việc gì thành, không có cơ nghiệp tổ tiên, làm quan e chỉ được danh hão; sách dặn nên quan tâm, chăm sóc sức khoẻ vợ con nhiều hơn.",
     "nhom": "C",
     "chu_de": "gia_dinh",
     "ham_y": "Nên chú ý bớt tính toán vòng vo với người thân, nói thẳng điều mình cần.",
-    "viec": "Tuần này nói rõ với người bạn đời hoặc con một việc mình đang lo, không qua người thứ ba.",
+    "viec": "Tuần này nói rõ với người bạn đời hoặc con một việc mình đang lo, không nhờ người khác nói hộ.",
     "nguon": "tam_menh_thong_hoi",
     "sat": true
    }
@@ -89,7 +89,7 @@
     "khi": "khi chỉ có sao này, không có gì kìm",
     "han": "如專羊刃主眼露性急㓙暴害物親近惡黨",
     "am": "Như chuyên dương nhận, chủ nhãn lộ tính cấp, hung bạo hại vật, thân cận ác đảng.",
-    "y": "Sách ghi: Dương Nhận chuyên vượng thì người mắt lồi, tính gấp, hung bạo, hay làm hại vật, gần gũi bọn xấu.",
+    "y": "Sách ghi: chỉ có Dương Nhận đơn độc (không có gì kìm) thì người mắt lồi, tính gấp, hung bạo, hay làm hại vật, gần gũi bọn xấu.",
     "nhom": "B",
     "chu_de": "tinh_net",
     "ham_y": "Nên chú ý lúc nóng giận và chọn người mình chơi cùng.",
@@ -139,7 +139,7 @@
     "khi": "nói chung",
     "han": "進者為陽不利父",
     "am": "Tiến giả vi dương, bất lợi phụ.",
-    "y": "Sách ghi: sao đứng phía trước (tiến) là dương, không lợi cho cha.",
+    "y": "Sách ghi (bàn về Cô Thần, Quả Tú ở thế 'cách giác'): sao đứng phía trước (tiến) là dương, không lợi cho cha.",
     "nhom": "C",
     "chu_de": "gia_dinh",
     "ham_y": "Nên chú ý chủ động vun với cha, dù ở xa.",
@@ -264,7 +264,7 @@
     "nguon": "tam_menh_thong_hoi"
    },
    {
-    "khi": "sách nói về nam",
+    "khi": "sách nói về nam, khi người tuổi Tuất gặp Hợi hoặc tuổi Hợi gặp Tuất",
     "han": "惟男命則迍滯齟齬妨祖尅妻",
     "am": "Duy nam mệnh tắc truân trệ trở ngữ, phương tổ khắc thê.",
     "y": "Sách ghi: riêng mệnh nam thì gian truân, trì trệ, hay vấp váp, lệch ý với người, không lợi cho ông bà, tổ nghiệp; với vợ, sách dặn nên quan tâm, chăm sóc sức khoẻ vợ nhiều hơn.",
@@ -290,7 +290,7 @@
     "sat": true
    },
    {
-    "khi": "sách nói về nữ",
+    "khi": "sách nói về nữ, khi người tuổi Thìn gặp Tỵ hoặc tuổi Tỵ gặp Thìn",
     "han": "惟女命破婚害子薄命抱疾",
     "am": "Duy nữ mệnh phá hôn hại tử, bạc mệnh bão tật.",
     "y": "Sách ghi: riêng mệnh nữ thì hôn nhân đổ vỡ, phận mỏng, hay mang bệnh — sách dặn nên đi khám định kỳ; với con, sách dặn nên chăm con kỹ lúc còn nhỏ.",
@@ -307,7 +307,7 @@
     "khi": "khi Không Vong gặp lúc vượng",
     "han": "凡帶此煞生旺則氣度寛大動招虛名長大肥滿多意外無心之福",
     "am": "Phàm đới thử sát, sinh vượng tắc khí độ khoan đại, động chiêu hư danh, trưởng đại phì mãn, đa ý ngoại vô tâm chi phúc.",
-    "y": "Gặp lúc vượng, sách tả người có Không Vong rộng lượng, làm gì cũng dễ được tiếng, lớn lên đầy đặn, hay gặp may ngoài dự tính.",
+    "y": "Gặp lúc vượng, sách tả người có Không Vong rộng lượng, hay mang tiếng tăm hơn thực (hư danh), dáng to đầy đặn, hay gặp may ngoài dự tính.",
     "nhom": "A",
     "chu_de": "tinh_net",
     "nguon": "tam_menh_thong_hoi"
@@ -328,7 +328,7 @@
     "khi": "theo hành rơi vào Không Vong",
     "han": "金空則響火空則明水空則清木空則折土空則崩",
     "am": "Kim không tắc hưởng, hoả không tắc minh, thuỷ không tắc thanh, mộc không tắc chiết, thổ không tắc băng.",
-    "y": "Sách ví: kim rỗng thì kêu vang, lửa rỗng thì sáng, nước rỗng thì trong; còn gỗ rỗng thì gãy, đất rỗng thì lở — Không Vong hợp với Kim, Hỏa, Thủy, kém với Mộc và Thổ.",
+    "y": "Sách ví: kim rỗng thì kêu vang, lửa rỗng thì sáng, nước rỗng thì trong; còn gỗ rỗng thì gãy, đất rỗng thì lở.",
     "nhom": "A",
     "chu_de": "tong_quan",
     "nguon": "tam_menh_thong_hoi"
@@ -627,7 +627,7 @@
  "thap_than": {
   "Thương Quan": [
    {
-    "khi": "nói chung",
+    "khi": "với lá số nữ",
     "han": "伤官主人聪明美貌秀气",
     "am": "Thương quan chủ nhân thông minh, mỹ mạo tú khí.",
     "y": "Sách tả người mang Thương Quan sáng dạ, ưa nhìn, có nét thanh tú.",
@@ -674,7 +674,7 @@
   ],
   "Thất Sát": [
    {
-    "khi": "nói chung",
+    "khi": "khi thân vượng có khí",
     "han": "有正官不如有偏官多有巨富大贵之人",
     "am": "Hữu chính quan bất như hữu thiên quan, đa hữu cự phú đại quý chi nhân.",
     "y": "Sách ghi: có Chính Quan chưa hẳn bằng có Thiên Quan (tên khác của Thất Sát) — nhiều người giàu lớn, sang lớn mang sao này.",
@@ -736,7 +736,7 @@
     "khi": "khi lá số dựa vào nguồn ăn, nguồn tiền mà gặp sao này",
     "han": "凡命中带此二者主福浅寿薄",
     "am": "Phàm mệnh trung đới thử nhị giả, chủ phúc thiển thọ bạc.",
-    "y": "Sách ghi: mệnh mang hai sao này thì phúc mỏng; sách dặn nên khám sức khoẻ thường xuyên, giữ nếp sống điều độ.",
+    "y": "Sách ghi: mệnh mang cả hai thứ ấy (Thực Thần và Thiên Ấn chặn nó) thì phúc mỏng; sách dặn nên khám sức khoẻ thường xuyên, giữ nếp sống điều độ.",
     "nhom": "C",
     "chu_de": "suc_ben",
     "ham_y": "Nên chú ý ăn ngủ đúng giờ và giữ sức.",
@@ -759,7 +759,7 @@
   ],
   "Kiếp Tài": [
    {
-    "khi": "nói chung",
+    "khi": "với nhật chủ là can âm (can âm gặp can dương cùng hành)",
     "han": "五阴见五阳为劫财主破耗防小人",
     "am": "Ngũ âm kiến ngũ dương vi kiếp tài, chủ phá hao, phòng tiểu nhân.",
     "y": "Sách ghi: can âm gặp can dương là Kiếp Tài, chủ phá hao, phải phòng kẻ tiểu nhân.",
@@ -821,7 +821,7 @@
     "han": "居衰败受制之处墓绝之地主父平常不得父力也",
     "am": "Cư suy bại thụ chế chi xứ, mộ tuyệt chi địa, chủ phụ bình thường, bất đắc phụ lực dã.",
     "y": "Sách ghi: sao chỉ cha ở chỗ suy bại, bị chế, đất mộ tuyệt thì cha ở mức bình thường, mình không nhờ được sức cha.",
-    "nhom": "C",
+    "nhom": "B",
     "chu_de": "gia_dinh",
     "ham_y": "Nên chú ý sớm tự lập và vẫn chủ động vun với cha.",
     "viec": "Tuần này tự lo một việc mình vẫn định nhờ cha, rồi kể cho cha nghe.",
@@ -987,13 +987,13 @@
     "khi": "với lá số nữ",
     "han": "女命取伤官是子食神是女",
     "am": "Nữ mệnh thủ thương quan thị tử, thực thần thị nữ.",
-    "y": "Với lá số nữ, sách lấy Thương Quan chỉ con trai, Thực Thần chỉ con gái.",
+    "y": "Với lá số nữ, sách lấy Thương Quan chỉ con trai, Thực Thần chỉ con gái. Ngay trong sách còn chỗ chép ngược lại; hệ thống không chọn thay.",
     "nhom": "A",
     "chu_de": "con_cai",
     "nguon": "uyen_hai_tu_binh"
    },
    {
-    "khi": "khi trụ giờ có Thương Quan hoặc Không Vong",
+    "khi": "khi trụ giờ có Thương Quan lại rơi Không Vong",
     "han": "时上伤官及空亡难为子息",
     "am": "Thời thượng thương quan cập không vong, nan vi tử tức.",
     "y": "Sách ghi: trụ giờ có Thương Quan và Không Vong thì khó bề con cái, muộn con hoặc ít con.",
@@ -1215,7 +1215,7 @@
     "y": "Sách ghi: mệnh Hoả gặp Thuỷ và đất vượng Hợi, Tý thì có bệnh ở ruột non, đường kinh Tâm (tim); nên đi khám định kỳ.",
     "nhom": "C",
     "chu_de": "suc_khoe",
-    "ham_y": "Nên chú ý nhịp nghỉ, thức khuya và những lúc hồi hộp, tức ngực.",
+    "ham_y": "Nên chú ý nhịp nghỉ, thức khuya; hồi hộp kéo dài hay tức ngực thì đi khám ngay.",
     "viec": "Tuần này đo huyết áp một lần; lâu chưa khám tim mạch thì đặt lịch khám.",
     "nguon": "uyen_hai_tu_binh",
     "sat": true

@@ -172,6 +172,11 @@ def nam_quan_he(loai: str) -> dict | None:
     return _chuoi_hoa(_muc(_lay("nam_quan_he", loai)), "tieu_de", "y", "loi_khuyen")
 
 
+def nam_quan_he_nho(loai: str) -> dict | None:
+    """TUOI-16b: lời cho trẻ chưa đủ 16 tuổi (không nói đôi lứa); thiếu ô thì về lời chung."""
+    return _chuoi_hoa(_muc(_lay("nam_quan_he_nho", loai)), "tieu_de", "y", "loi_khuyen")
+
+
 VAN_THAM_CHIEU_KHOA = ("cuoc_doi_tom", "cuoc_doi_dau", "cuoc_doi_sau", "nam_nay_tieu_de", "nam_nay_hop",
                        "nam_nay_muc", "nam_nay_tom")
 

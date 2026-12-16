@@ -104,7 +104,7 @@
     "can": {
      "nhan": "đừng ham khoản tiền nhanh",
      "tre": {
-      "y": "Cơ hội kiếm tiền nhanh đến nhiều, nhưng phần lớn là mồi nhử hoặc vượt sức bạn.",
+      "y": "Cơ hội kiếm tiền nhanh đến nhiều, nhưng không ít cái là mồi nhử hoặc vượt sức bạn.",
       "tranh": "vay để đầu tư, tham gia mô hình hứa lãi cao, bỏ việc chính để chạy theo kèo ngắn",
       "lam": "chỉ thử cơ hội mới bằng tiền nhàn rỗi và đặt sẵn mức dừng"
      },
@@ -324,8 +324,8 @@
    },
    "xung_ngay": {
     "nhan": "dễ xáo trộn chỗ ở, người gần",
-    "y": "Chỗ ở hoặc người gần nhất (vợ chồng, người yêu) dễ có thay đổi.",
-    "tranh": "chuyển nhà hay quyết chuyện lớn của hai người trong lúc vội",
+    "y": "Chỗ ở hoặc người gần gũi nhất với bạn dễ có thay đổi.",
+    "tranh": "chuyển nhà hay quyết chuyện lớn trong nhà lúc đang vội",
     "lam": "bàn trước với người thân mọi thay đổi về chỗ ở và giữ thói quen ăn tối cùng nhau"
    },
    "hinh_ngay": {
@@ -1397,15 +1397,15 @@
  "suc_khoe": {
   "than": {
    "manh": {
-    "y": "Sức bền của bạn khá tốt, nhưng bạn hay ép mình làm quá vì tin vào sức.",
+    "y": "Bạn quen dựa vào sức mình, hay ép mình làm quá vì tin là còn chịu được.",
     "loi_khuyen": "Nên nghỉ theo lịch, không chờ đến lúc mệt mới nghỉ."
    },
    "yeu": {
-    "y": "Bạn dễ đuối khi ôm nhiều việc cùng lúc; sức hồi lại chậm hơn bạn nghĩ.",
+    "y": "Bạn dễ đuối khi ôm nhiều việc cùng lúc; nghỉ muộn thì lâu lấy lại sức.",
     "loi_khuyen": "Nên ngủ đủ, chia việc lớn thành phần nhỏ và nghỉ ngắn giữa các phần."
    },
    "can_bang": {
-    "y": "Sức lực của bạn lên xuống không nhiều; bạn hồi sức khá nhanh sau một đêm ngủ tốt.",
+    "y": "Sức lực của bạn lên xuống không nhiều khi giữ nếp ngủ đều; thiếu ngủ là chỗ dễ hao sức nhất.",
     "loi_khuyen": "Nên vận động nhẹ mỗi ngày và khám sức khoẻ định kỳ mỗi năm."
    }
   },
@@ -1426,7 +1426,7 @@
    "nen_chu_dong": "Nên đặt hạn mức chi và tránh góp vốn khi chưa rõ."
   },
   "Thực Thần": {
-   "chu_de": "làm ra sản phẩm, tận hưởng, con cái, tay nghề",
+   "chu_de": "làm ra sản phẩm, tận hưởng, tay nghề",
    "nen_thuan": "Hợp để trau tay nghề, làm sản phẩm, lo cho con cái và sống thong thả hơn.",
    "de_vap": "Dễ ham vui và chậm lại.",
    "nen_chu_dong": "Nên đặt mục tiêu rõ cho từng năm."
@@ -1444,7 +1444,7 @@
    "nen_chu_dong": "Nên giữ khoản dự phòng trước khi mở việc mới."
   },
   "Chính Tài": {
-   "chu_de": "thu nhập đều, tích luỹ, chuyện nhà cửa vợ chồng",
+   "chu_de": "thu nhập đều, tích luỹ, chuyện nhà cửa, chi tiêu trong nhà",
    "nen_thuan": "Hợp để tích luỹ, mua tài sản, ổn định gia đình.",
    "de_vap": "Dễ bị tiền bạc ràng buộc, làm nhiều mà giữ ít.",
    "nen_chu_dong": "Nên lập ngân sách theo tháng và bám theo nó."
@@ -1606,6 +1606,13 @@
    "loi_khuyen": "Nên giảm kỳ vọng và chọn ba việc chính cho cả năm."
   }
  },
+ "nam_quan_he_nho": {
+  "xung": {
+   "tieu_de": "Năm có thay đổi ở chuyện gần con",
+   "y": "Năm có thay đổi ở chuyện gần con: chỗ ở, trường lớp hoặc nếp sinh hoạt hằng ngày.",
+   "loi_khuyen": "Cha mẹ nên báo trước cho con các thay đổi lớn và giữ nếp sinh hoạt quen."
+  }
+ },
  "tom_tat": {
   "tong_quan": {
    "thuan": "Bạn có nhiều điểm tựa sẵn trong người; biết mình mạnh ở đâu thì đi nhanh.",
@@ -1685,7 +1692,7 @@
    "can_chu_dong": "Con dễ mất tập trung nếu lịch học quá dày; cha mẹ ưu tiên rèn nền tảng vững, khen nỗ lực nhỏ thay vì chỉ nhìn điểm số."
   },
   "suc_khoe": {
-   "thuan": "Thể trạng nền của con khá vững; cha mẹ duy trì vận động ngoài trời và giờ ngủ đúng giấc là con phát triển đều.",
+   "thuan": "Nhịp ăn ngủ của con dễ giữ đều; cha mẹ duy trì vận động ngoài trời và giờ ngủ đúng giấc là con phát triển đều.",
    "can_bang": "Sức của con phụ thuộc rõ vào giấc ngủ và nếp ăn uống; cha mẹ hạn chế màn hình buổi tối để con ngủ sâu hơn.",
    "can_chu_dong": "Con dễ mệt khi thay đổi thời tiết hoặc sinh hoạt thất thường; cha mẹ giữ ấm, ăn ngủ đúng giờ và khám định kỳ cho con."
   },
@@ -1815,7 +1822,7 @@
     "viec": "Lên lịch đi lại sớm, không chạy xe khi đã mệt."
    },
    "can_chu_dong": {
-    "luu_y": "Giai đoạn này nên đi chậm hơn: hay vội, hay làm nhiều việc cùng lúc.",
+    "luu_y": "Đi lại nên chậm hơn: hay vội, hay làm nhiều việc cùng lúc.",
     "viec": "Đi sớm, không lái xe khi mệt, kiểm tra đồ bảo hộ trước khi dùng."
    }
   },

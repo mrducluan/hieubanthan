@@ -33,7 +33,7 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
 |---|---|---|---|---|---|---|---|
-| `battu_doi_song_kb.json` | 865 | 670 | 135 | 17 | 43 | 338 câu | 225 |
+| `battu_doi_song_kb.json` | 868 | 671 | 137 | 17 | 43 | 340 câu | 225 |
 | `battu_luan_hoi_kb.json` | 103 | 99 | 4 | 0 | 0 | 54 câu | 51 |
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
@@ -72,8 +72,8 @@ xem là KB thừa hay engine thiếu nhánh.
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) |
 |---|---|---|---|---|---|---|---|
 | `battu_kb.json` | 397 | 46 | 183 | 22 | 146 | 103 câu | 102 |
-| `battu_sach_ghi.json` | 321 | 3 | 35 | 37 | 246 | 25 câu | 275 |
-| `battu_doi_song_kb.json` | 865 | 3 | 168 | 175 | 519 | 153 câu | 225 |
+| `battu_sach_ghi.json` | 324 | 3 | 39 | 35 | 247 | 27 câu | 272 |
+| `battu_doi_song_kb.json` | 868 | 3 | 168 | 175 | 522 | 153 câu | 225 |
 | `battu_luan_hoi_kb.json` | 103 | 0 | 10 | 18 | 75 | 12 câu | 51 |
 | `chu_y_kb.json` | 245 | 1 | 47 | 59 | 138 | 47 câu | 260 |
 | `suc_khoe_kb.json` | 51 | 0 | 23 | 1 | 27 | 14 câu | 116 |
