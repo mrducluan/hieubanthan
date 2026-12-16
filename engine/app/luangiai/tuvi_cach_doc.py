@@ -245,7 +245,9 @@ def duong_da_co(ds: list[dict]) -> set[tuple[str, str, str]]:
 
 # Người chưa đủ 16 tuổi (bài viết cho cha mẹ đọc hộ — TUOI-16): bỏ chương tình cảm và thẻ nói chuyện của người lớn.
 _NGUOI_LON = re.compile(
-    r"cờ bạc|đầu cơ|bạn đời|vợ chồng|người khác giới|hôn nhân|kết hôn|ngoại tình|cưới|đa tình|mẹ chồng nàng dâu|tình dục|phòng the|ly hôn",
+    r"cờ bạc|đầu cơ|bạn đời|vợ chồng|người khác giới|hôn nhân|kết hôn|ngoại tình|cưới|đa tình|mẹ chồng nàng dâu|tình dục|phòng the|ly hôn"
+    # DUYET-5: chuyện tiền, việc của người lớn (TUOI-16) — trước để lọt "đầu tư", "vay", "thông gia" vào bài của trẻ.
+    r"|đầu tư|cấp trên|sếp|kinh doanh|làm ăn|hùn|bảo lãnh|thông gia|con dâu|con rể|\bvay\b",
     re.I,
 )
 

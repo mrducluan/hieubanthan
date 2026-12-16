@@ -21,8 +21,8 @@
     },
     "thuong_quan_phoi_an_tai": {
       "ten": "Thương Quan: Phối Ấn Sinh Tài vs Phá Cách",
-      "mat_tich_cuc": "Khi Nhật Chủ khỏe gặp Thương Quan sinh Tài, năng lực sáng tạo và phản biện sắc bén được chuyển hóa thành giá trị thực tế rõ ràng; nếu thân yếu lại có Ấn tinh chế ngự Thương Quan (Thương Quan phối Ấn) sẽ hóa sắc bén thành chiều sâu học thuật và uy tín.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý hai thế dễ vấp của Thương Quan: thân yếu Tài nặng mà thêm Thương Quan sinh Tài dễ kiệt sức vì chạy theo mục tiêu quá tầm; hoặc thân mạnh Sát nhẹ mà Thương Quan lấn át Sát quá đà dễ sinh bất hòa với kỷ luật và cấp trên.",
+      "mat_tich_cuc": "Thân mạnh gánh được Thương Quan: óc sáng tạo, phản biện sắc bén có đất dụng; gặp Tài để Thương Quan sinh Tài thì cái tài chuyển thành tiền bạc và thành quả rõ ràng.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thân yếu mà Thương Quan nặng dễ hao sức vì nói nhiều, làm nhiều, hay va chạm với khuôn phép và người trên; sách xưa lấy Ấn tinh chế Thương Quan (Thương Quan phối Ấn) làm lối ra — nên học sâu một nghề, giữ lời và chọn việc có khung rõ.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thương Quan), tr. 48",
         "trang": "tr. 48",
@@ -31,19 +31,19 @@
       "nghia_doi_thuong": "Óc sáng tạo và phản biện sắc bén sẽ trở thành lợi thế lớn khi đi cùng nền tảng kiến thức vững hoặc mục tiêu kinh tế rõ ràng, tránh tranh luận thắng thua suông."
     },
     "that_sat_che_kiep_cuu_tai": {
-      "ten": "Thất Sát: Chế Kiếp Cứu Tài vs Hao Tài",
-      "mat_tich_cuc": "Khi Chính Tài bị Kiếp Tài vượng tranh đoạt, có Thất Sát xuất hiện chế ngự Kiếp Tài sẽ bảo vệ được nguồn tài sản và tạo uy tín lãnh đạo quyết đoán.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý mặt tiêu cực của Thất Sát khi thân vượng Ấn nặng mà Tài nhẹ: Thất Sát lại sinh Ấn làm hao tổn Tài tinh, hoặc khi thân nhược không có Thực/Ấn hoá giải sẽ sinh áp lực lớn, tiểu nhân cản trở và dễ hao sức.",
+      "ten": "Thất Sát: Thân Gánh Được Sát vs Sát Nặng Thân Yếu",
+      "mat_tich_cuc": "Thân mạnh gánh được Thất Sát là thế Sát thành quyền: chịu áp lực tốt, dám quyết, hợp việc cần đứng ra cầm trịch và nhận phần khó; gặp cạnh tranh hay bị chia phần thì sự cứng rắn ấy giữ được thành quả.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thân yếu mà Thất Sát nặng, áp lực từ việc và người trên dễ dồn lên vượt sức; sách xưa cần Ấn hoá Sát hoặc Thực Thần chế Sát mới thành dụng — nên chọn việc có người đỡ, chia nhỏ trách nhiệm, không ôm việc khó một mình.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thất Sát), tr. 51",
         "trang": "tr. 51",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Khi gặp cạnh tranh tiền bạc hoặc bị chia phần, kỷ luật cứng rắn và quyết đoán đúng lúc sẽ giúp bạn bảo vệ được thành quả."
+      "nghia_doi_thuong": "Thất Sát là sức ép và tính quyết đoán: đủ sức gánh thì thành bản lĩnh dám làm việc khó; thiếu sức gánh thì áp lực tới trước khi thành quả tới, nên lượng sức mà nhận việc."
     },
     "chinh_quan_thuan_chinh": {
       "ten": "Chính Quan: Thuần Chính Đắc Dụng vs Cưỡng Ép",
-      "mat_tich_cuc": "Nhật Chủ khỏe gặp Chính Quan thanh thuần có Tài sinh hoặc Ấn hộ là tượng ngay thẳng, giữ chữ tín, dễ xây dựng vị thế bền vững trong tổ chức và được người xung quanh tin cậy.",
+      "mat_tich_cuc": "Nhật Chủ khỏe gặp Chính Quan là tượng ngay thẳng, giữ chữ tín, dễ xây dựng vị thế bền vững trong tổ chức và được người xung quanh tin cậy; Quan càng thanh thuần (không lẫn Thương Quan), có Tài sinh hoặc Ấn hộ thì càng vững.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý: khi thân yếu mà Quan tinh quá nặng lại thiếu Ấn hóa giải, trách nhiệm và khuôn phép dễ biến thành áp lực đè nặng; hoặc thân yếu đang cần Kiếp Tài trợ lực mà gặp Chính Quan chế mất Kiếp cũng dễ cảm thấy đơn độc khi gánh việc.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Chính Quan), tr. 54",
@@ -53,9 +53,9 @@
       "nghia_doi_thuong": "Kỷ luật và uy tín là đường đi dài hơi đáng tin cậy nhất, nhưng cần lượng sức mình để trách nhiệm không biến thành gánh nặng quá tải."
     },
     "thuc_than_tuoc_tho": {
-      "ten": "Thực Thần (Tước Tinh · Thọ Tinh) & Kỵ Kiêu Thần",
+      "ten": "Thực Thần (Tước Tinh) & Kỵ Kiêu Thần",
       "mat_tich_cuc": "Thực Thần vượng trên nền Nhật Chủ khỏe là tượng thanh nhàn, giàu tài năng sáng tạo, ăn nói có duyên và dễ tự tạo nguồn thu bền bỉ (Thực Thần sinh Tài).",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý ba tình huống phá cách của Thực Thần: thân mạnh Thực ít lại gặp Thiên Ấn (Kiêu Thần đoạt Thực) khiến kế hoạch dễ đứt gãy; thân yếu Thực sinh Tài lại lộ Thất Sát gây kiệt sức; hoặc gặp hình xung phá hại làm giảm phúc khí.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thân yếu mà Thực Thần nặng thì sức bị rút ra ngoài — làm nhiều, nói nhiều mà nhanh hụt hơi; nếu thêm Tài nặng hay Thất Sát lộ thì càng dễ quá tải. Nên làm vừa sức, có nhịp nghỉ và chọn việc có người hỗ trợ.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Thực Thần), tr. 57",
         "trang": "tr. 57",
@@ -66,7 +66,7 @@
     "chinh_thien_an_ho_than": {
       "ten": "Chính Ấn · Thiên Ấn (Sinh Thân & Tiết Quan Sát)",
       "mat_tich_cuc": "Khi Nhật Chủ nhược có Ấn tinh sinh thân và Quan tinh sinh Ấn là tượng học thức sâu, được quý nhân che chở, càng đi vào vận Ấn/Tỷ càng vững vàng.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý hai mặt trái: thân đã mạnh lại thêm Ấn quá dày dễ trở nên bảo thủ, ỷ lại, chậm hành động (cần Tài tinh tiết chế); ngược lại thân yếu Ấn mỏng mà gặp Tài mạnh phá Ấn (Tham Tài Hoại Ấn) thì dễ mất uy tín hoặc hao sức vì chạy theo lợi trước mắt.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thân đã mạnh lại thêm Ấn dày dễ thành bảo thủ, ỷ lại vào người đỡ, nghĩ nhiều mà chậm làm; sách xưa lấy Tài tinh tiết chế Ấn — nên tự nhận việc có chỉ tiêu, có hạn chót để biến kiến thức thành kết quả.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Lục Thần Thiên (Chính Ấn · Thiên Ấn), tr. 60",
         "trang": "tr. 60",
@@ -99,7 +99,7 @@
     "hoa_khi_cach_dieu_kien": {
       "ten": "Hoá Khí Cách: Điều Kiện Thành & Không Thành",
       "mat_tich_cuc": "Thiên Can tương hợp đứng liền kề và đắc Nguyệt Lệnh tương sinh không bị ngũ hành cản đường mới thành chân Hoá Khí Cách — tượng khí thế thuần nhất, dễ làm nên việc lớn.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: rất nhiều người thấy Can hợp liền vội luận Hoá Khí Cách nhưng thực chất bị cách vị (không liền kề) hoặc không đắc Nguyệt Lệnh — khi đó chỉ là hợp mà không hoá, luận sai cách cục sẽ kéo theo chọn sai toàn bộ hướng phát triển.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý: hoá khí chỉ bền khi hành hoá luôn vượng và không bị can khác tranh hợp hay khắc phá; những năm gặp vận khắc hành hoá thì thế này dễ lung lay, nên làm chậm lại và giữ phương án dự phòng.",
       "sach_ghi": {
         "nguon": "Thiên Lý Mệnh Cảo — Cách Cục Thiên (Hoá Khí Cách), tr. 87",
         "trang": "tr. 87",

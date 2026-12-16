@@ -43,6 +43,7 @@
     "muon": "With {goi}, the picture isn't clear-cut and shifts from one stage of life to the next; most often they come across as {kieu}.",
     "khong": "No single trait stands out: {goi} can change with circumstances, so deal with them stage by stage.",
     "sep_ro": "The bosses you tend to get at work are usually {kieu}.",
+    "song_muon_them": "This palace borrows the star across from it, so the trait isn't fixed: read it stage by stage before you adjust how you treat them.",
     "sep_ham": "The bosses you tend to get at work are usually {kieu}; when work gets tense, they can turn {ham}.",
     "sep_muon": "Your type of boss isn't fixed and changes from job to job; the most common type is {kieu}.",
     "sep_khong": "No one type of boss stands out: each workplace brings a different kind, so watch for the first few months before settling on how you work with them.",
@@ -50,7 +51,7 @@
     "kieu_con": "Your children tend to be {ngan}.",
     "kieu_anh_em": "Your siblings tend to be {ngan}.",
     "kieu_ban_be": "The friends and coworkers who stay with you for the long run are usually {kieu}.",
-    "kieu_nguoi_ngoai": "The outsiders you get along with best are usually {kieu}.",
+    "kieu_nguoi_ngoai": "The outsiders you meet most often are usually {kieu}.",
     "kieu_ham": "Under stress, they can turn {ham}.",
     "kieu_muon": "The kind of people in this part of your life isn't fixed; it changes from one stage to the next."
   },
@@ -78,7 +79,7 @@
     "Thái Dương": {
       "kieu": "warm, straightforward, and always pitching in for the group",
       "ngan": "warm and direct",
-      "ham": "short-tempered and more caught up in outside affairs than in home",
+      "ham": "short-tempered, takes on too much and then runs out of steam",
       "song": "Thank them out loud for what they do, and when you need their help, set a specific time.",
       "sep": {
         "kieu": "straight shooters who work in the open and value people willing to take things on",
@@ -108,7 +109,7 @@
     "Liêm Trinh": {
       "kieu": "sharp, principled, proud, and magnetic",
       "ngan": "sharp and proud",
-      "ham": "hot-tempered, jealous, and quick to escalate",
+      "ham": "hot-tempered, suspicious, and quick to escalate",
       "song": "Keep your promises and be clear about everything; never joke too far about their pride.",
       "sep": {
         "kieu": "sticklers for rules who keep tight control and remember mistakes for a long time",
@@ -581,6 +582,13 @@
       "gia_dinh": "Keep up shared meals and regular get-togethers; home stays peaceful because you can still sit down together.",
       "quan_he": "Look after a few long-standing relationships well rather than knowing lots of people."
     },
+    "can_sua_chieu": {
+      "tinh_cam": "The marriage palace has no troublesome star of its own; the strain comes from the palaces aiming at it, so take big steps like marrying or moving in together slowly and talk them through first.",
+      "su_nghiep": "The career palace has no troublesome star of its own; the strain comes from the palaces aiming at it, so have a fallback plan before changing jobs or taking a new role.",
+      "tien_bac": "The wealth palace has no troublesome star of its own; the strain comes from the palaces aiming at it, so leave a margin on big spending and don't put everything in at once.",
+      "gia_dinh": "The family palace has no troublesome star of its own; the strain comes from the palaces aiming at it, so talk shared family matters through with everyone before deciding.",
+      "quan_he": "The friends palace has no troublesome star of its own; the strain comes from the palaces aiming at it, so put shared dealings with others in writing from the start."
+    },
     "can_sua": {
       "tinh_cam": "Nothing major stands in the way; just don't take the calm for granted.",
       "su_nghiep": "Nothing major stands in the way; just don't sit too long in one position.",
@@ -590,11 +598,12 @@
     }
   },
   "canh_bao": {
+    "nen_tu_lam": "Long-term shared capital, co-signing a loan, or putting in money on a spoken promise is where you can lose both the money and the friend: put every joint deal in writing, and ask a lawyer about the legal side.",
     "nam": "In {nam}, go slow on {mang}; if you can, move big decisions in this area to another year.",
     "nam_thuan": "In {nam}, the timing favors {mang}; get what needs doing in this area done then.",
     "hai_lan_do": "Your marriage pattern is prone to falling apart the first time: avoid marrying young, marrying in a hurry, or marrying because of family pressure.",
     "muon_moi_ben": "With this chart, avoid marrying before the two of you have been through one hard time together.",
-    "phia_ban": "You attract the opposite sex: times when you and your spouse are apart or angry with each other are when you're most likely to slip.",
+    "phia_ban": "You attract the opposite sex: times when the two of you are apart or angry with each other are when you're most likely to slip.",
     "phia_nguoi_ay": "Your partner attracts the opposite sex: avoid long stretches apart, living separate lives in separate places.",
     "ca_hai": "You both attract outsiders: this marriage needs clear agreements on boundaries from the very start.",
     "giu_kem": "Your money tends to go out faster than it comes in: avoid borrowing in your name for others, co-signing loans, and anything promising high returns.",
@@ -799,11 +808,12 @@
     "hanh_phuc": {
       "thuan": {
         "tl": "Yes. Your Spouse Palace is on the favorable side: marriage is something you can lean on.",
-        "gt": "What keeps it lasting is that you two still do things together and can still talk to each other."
+        "gt": "What keeps it lasting is that you two still do things together and can still talk to each other.",
+        "gt_noi_ben": "A favorable marriage palace says a real source of support tends to take shape; the answer on lasting below says which bond is more likely to hold. The two look at different sides and don't contradict each other."
       },
       "can_bang": {
         "tl": "Moderately happy: some stretches are calm, others take real effort. Whether it works comes down to how you two live together.",
-        "gt": "Your chart doesn't hand you a smooth marriage, nor does it point to a breakup; what decides it is how you talk to each other day to day."
+        "gt": "Your chart doesn't hand you a smooth marriage; what decides it is how the two of you talk to each other day to day."
       },
       "can_chu_dong": {
         "tl": "To be blunt: this is a hard area of your chart. Your marriage takes more work than most to stay settled.",
@@ -820,8 +830,8 @@
         "gt": "There aren't many signs of a breakup; the thing to watch is long silences."
       },
       "muon_moi_ben": {
-        "tl": "To be blunt: marry early and it falls apart, marry late and it lasts. The old masters called this the 'settles only when late' pattern.",
-        "gt": "Your first relationship often doesn't go the distance; the one who comes later, once you've matured, is the one who stays."
+        "tl": "To be blunt: your chart has the 'settles only when late' pattern. Marry early or in a rush and it can easily fall apart; marry once you've matured and it tends to last.",
+        "gt": "A first relationship can easily fall short if you move ahead while you're still young and unready; the person who comes along once you've matured is usually the one who stays for the long haul."
       },
       "hai_lan_do": {
         "tl": "To be blunt, the way the old masters read it: your chart belongs to the 'two marriages' group. The first marriage is hard to carry all the way through, especially if you marry young or in a hurry.",
@@ -835,15 +845,15 @@
       },
       "phia_ban": {
         "tl": "Yes, and it leans toward your side: you have 'peach blossom' luck, draw attention from the opposite sex, and give in easily. An affair is where this chart is most likely to trip.",
-        "gt": "This helps you socially, but inside a marriage it's something you have to guard against yourself."
+        "gt": "This helps you socially, but inside a marriage it's something you have to guard against yourself. This is the pattern of your chart, not something already decided."
       },
       "phia_nguoi_ay": {
         "tl": "Yes, and it leans toward your partner's side: your spouse is attractive, gets a lot of attention, and someone can easily come between you.",
-        "gt": "It doesn't mean your partner will stray; it means you two shouldn't spend long periods apart, and you need to be clear about boundaries."
+        "gt": "It doesn't mean your partner will stray, and it isn't something already decided; it means you two shouldn't spend long periods apart, and you need to be clear about boundaries."
       },
       "ca_hai": {
         "tl": "Yes, on both sides: you and your partner both attract outsiders. This is the most likely source of trouble in your marriage.",
-        "gt": "Two people with 'peach blossom' luck click well while dating, but once you live together you need clear ground rules."
+        "gt": "Two people with 'peach blossom' luck click well while dating, but once you live together you need clear ground rules. This is the pattern of your chart, not something already decided."
       }
     },
     "som_muon": {
@@ -932,7 +942,7 @@
         "gt": "Whatever you do, keep a share of {viec} in your work; that's where you have the edge over others."
       },
       "can_bang": {
-        "tl": "Outside your field you can make a living, but you get bored easily and change jobs often. You need at least part of your work to match your strengths.",
+        "tl": "Outside your field you can make a living, but it's harder to rise far. You need at least part of your work to match your strengths.",
         "gt": "No need to quit your current job; ask for, or add yourself, a share of {viec} in what you do now."
       },
       "can_chu_dong": {
@@ -1009,7 +1019,7 @@
     "giu_tien": {
       "giu_tot": {
         "tl": "Yes, you can. You're set up to accumulate: the money you earn tends to stay and build into real assets.",
-        "gt": "Gradually move spare cash into long-term assets such as property or long-term funds."
+        "gt": "Gradually turn spare cash into things you hold for the long term, such as property or long-term savings. This is not investment advice."
       },
       "giu_vua": {
         "tl": "You can hold on to some of it: you won't go short, but it's hard to build up much extra without a plan.",
@@ -1017,7 +1027,7 @@
       },
       "giu_kem": {
         "tl": "To be blunt: you can earn, but you're poor at keeping it. Money slips away through doing favors, haste, or surprise expenses.",
-        "gt": "You need someone or something to hold the money for you: a locked term deposit, or assets held in joint names."
+        "gt": "You need someone or something to hold the money for you: a locked term deposit, or a trusted person who signs off on big expenses with you."
       }
     },
     "cong_danh": {
@@ -1054,7 +1064,7 @@
         "gt": "Put your big money and property moves into these periods."
       },
       "deu": {
-        "tl": "No period shoots way up: your money moves steadily and builds step by step.",
+        "tl": "From your current age on, there's no ten-year period left that stands out: if you want to be better off, it comes from building step by step, not from a lucky stretch.",
         "gt": "With a steady pace like this, disciplined saving matters more than waiting for the right moment."
       }
     },
@@ -1074,7 +1084,7 @@
     },
     "quy_nhan": {
       "nhieu": {
-        "tl": "Yes, plenty. Your chart has people helping you at many stages, {ai}.",
+        "tl": "Yes, and a lot of them. Plenty of people around you are willing to help, {ai}.",
         "gt": "Helpers come to people who ask; if you need something, say so."
       },
       "co": {
@@ -1096,13 +1106,13 @@
         "gt": "Verbal promises are where things break for you. For legal matters, ask a lawyer."
       },
       "nen_tu_lam": {
-        "tl": "To be blunt: you should work on your own rather than pool money with others. Doing business together is where you can easily lose both the money and the friendship.",
+        "tl": "To be blunt: you should work on your own rather than pool money with others. Money put into a shared pot is where you can easily lose both the money and the friendship.",
         "gt": "If you need people, hire them or work together job by job; don't share long-term capital."
       }
     },
     "thi_phi": {
       "it": {
-        "tl": "Rarely. You don't often get caught up in gossip; people usually speak well of you.",
+        "tl": "Rarely. You don't often get caught up in gossip or people talking behind your back.",
         "gt": "Keeping your habit of not talking about others is enough."
       },
       "co": {
@@ -1135,7 +1145,7 @@
   "net_them": {
     "ky": "Between you and {goi}, some things are hard to say directly, which can lead to misunderstandings.",
     "loc": "You tend to be favored by {goi} and get the better share.",
-    "sat": "This relationship tends to have clashes because both sides run hot.",
+    "sat": "This relationship tends to have clashes, and harsh words come easily when things get tense.",
     "cham": "At first you're often distant; the further along you go, the easier it gets to talk.",
     "quyen": "{Goi} will often want to make decisions for you.",
     "khoa": "{Goi} will often point the way and help you keep a good name.",

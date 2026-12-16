@@ -9,6 +9,15 @@
 ---
 
 
+## DUYET-5 — soát kho tri thức trong chương trả Sao (2026-12-16)
+
+- [ ] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-tra-sao.md` (151 dòng: Luận theo câu hỏi Tử vi + Bát tự, ý bổ sung,
+      phái Lương, Trung Châu, Tử Vân, Trích Thiên Tủy, Thiên Lý) → đạt thì em ghi sổ duyệt cho tám tệp.
+- [ ] Tra sách Trung Châu hai câu: Đồng Cự "Sửu nhẹ hơn Mùi" (tr. 56–58), Tham Lang "Dần phát sớm, Thân phát muộn"
+      (tr. 188–191) — đúng thì giữ, không thì em bỏ vế.
+- [ ] Quyết ba luật chấm nhãn "Luận theo câu hỏi" có thể nói khác mức cung (báo cáo mục "Còn chờ" 3) — đổi là đổi tỉ lệ nhãn.
+- [x] Không cần deploy theo thứ tự; không migration.
+
 ## DUYET-4 — soát kho Bát tự (2026-12-15)
 
 - [x] Đọc bảng "Các câu đã đổi" ở `docs/soat/2026-12-battu.md` (59 chỗ: `battu_doi_song_kb`, `battu_kb`, `battu_sach_ghi`) →

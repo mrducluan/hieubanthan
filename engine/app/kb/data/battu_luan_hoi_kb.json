@@ -76,7 +76,7 @@
       "song": "Ghi nhận tài của họ trước rồi mới góp ý; đừng tranh hơn thua bằng lời."
     },
     "Tỷ Kiên": {
-      "kieu": "người ngang tuổi, ngang sức với bạn, độc lập và có chính kiến",
+      "kieu": "người ngang sức, ngang tầm với bạn, độc lập và có chính kiến",
       "song": "Đối đãi sòng phẳng như bạn bè; việc chung chia rõ phần ai nấy làm."
     },
     "Kiếp Tài": {
@@ -90,6 +90,7 @@
     "dam": "Trong lá số, {goi} chiếm phần rất lớn: họ ảnh hưởng mạnh tới các quyết định của bạn.",
     "mong": "Trong lá số, {goi} có mặt mờ: tình cảm vẫn có nhưng mỗi người thường tự lo phần mình.",
     "mong_sep": "Trong lá số, {goi} có mặt mờ: bạn ít khi được cấp trên kèm sát, việc phần lớn tự mình lo liệu và tự lên tiếng.",
+    "dam_nguoi_ngoai": "Trong lá số, {goi} chiếm phần rất lớn: bạn hay ở vai dẫn dắt, dạy việc, nhiều người dưới trông vào sức bạn.",
     "mong_nguoi_ngoai": "Trong lá số, {goi} có mặt mờ: bạn ít khi có người dưới phụ giúp, nhiều việc phải tự tay làm hoặc tự dạy người mới.",
     "vang": "Trong lá số, {goi} gần như vắng mặt: bạn sớm quen tự xoay xở, ít dựa vào mối quan hệ này.",
     "con_dam": "Sao con cái trong lá số rất đậm: con chiếm phần lớn tâm sức của bạn.",
@@ -100,9 +101,9 @@
   "tac_dong": {
     "Ấn": {
       "hop": "Cha mẹ, nhất là mẹ, là nguồn đỡ thật cho bạn: lời khuyên và sự che chở của họ đúng thứ bạn cần.",
-      "nang": "Cha mẹ lo cho bạn nhiều tới mức bạn dễ ỷ lại hoặc thấy bị bao bọc quá.",
-      "mo": "Bạn ít được dựa vào cha mẹ; phần lớn việc đời bạn tự học lấy.",
-      "vua": "Cha mẹ ảnh hưởng tới bạn ở mức vừa phải: có nền nếp nhưng không trói buộc."
+      "nang": "Cha mẹ, nhất là mẹ, lo cho bạn nhiều tới mức bạn dễ ỷ lại hoặc thấy bị bao bọc quá.",
+      "mo": "Bạn ít được dựa vào cha mẹ, nhất là mẹ; phần lớn việc đời bạn tự học lấy.",
+      "vua": "Cha mẹ, nhất là mẹ, ảnh hưởng tới bạn ở mức vừa phải: có nền nếp nhưng không trói buộc."
     },
     "Tỷ Kiếp": {
       "hop": "Anh chị em, bạn bè tiếp sức cho bạn: có họ bạn vững hơn hẳn.",
@@ -250,11 +251,11 @@
       },
       "thuc_thuong": {
         "tl": "Bạn hợp kiếm tiền bằng tay nghề và sản phẩm của chính mình: càng giỏi nghề càng có tiền.",
-        "gt": "Tiền đi sau tài năng. Đầu tư vào kỹ năng và tên tuổi là cách sinh lời chắc nhất của bạn."
+        "gt": "Tiền đi sau tài năng. Đầu tư vào kỹ năng và tên tuổi là cách bền nhất để thu nhập của bạn lên."
       },
       "quan_an": {
         "tl": "Bạn hợp kiếm tiền qua vị trí và chuyên môn: lên chức, lên bậc thì thu nhập lên theo.",
-        "gt": "Lá số của bạn nghiêng về danh hơn lợi. Đừng bỏ đường nghề để chạy theo khoản nhanh."
+        "gt": "Phần tiền trong lá số mỏng, tiền đến chậm qua nghề và vị trí. Đừng bỏ đường nghề để chạy theo khoản nhanh."
       }
     },
     "hanh_phuc": {
@@ -275,7 +276,7 @@
     }
   },
   "dong_mang": {
-    "hy": "năm sao vợ chồng tới, có duyên gặp gỡ, cưới hỏi",
-    "thuan": "hai cách đọc cùng thấy năm này đỡ cho mảng này"
+    "hy": "năm sao vợ chồng tới: chưa có đôi dễ có duyên gặp, đã có đôi hợp vun đắp",
+    "thuan": "ít nhất một cách đọc thấy năm này đỡ cho mảng này, không cách nào thấy cần lưu ý"
   }
 }

@@ -59,6 +59,7 @@
     "muon": "Nét của {goi} không lộ hẳn, mỗi giai đoạn một khác; phần hay thấy nhất là {kieu}.",
     "khong": "Không có nét nào nổi hẳn: {goi} dễ đổi theo hoàn cảnh, nên nhìn từng giai đoạn mà đối đãi.",
     "sep_ro": "Bề trên bạn hay gặp trong công việc thường là {kieu}.",
+    "song_muon_them": "Cung này mượn sao đối diện nên nét ấy không cố định: nhìn theo từng giai đoạn rồi mới chỉnh cách đối đãi.",
     "sep_ham": "Bề trên bạn hay gặp trong công việc thường là {kieu}; lúc việc căng dễ {ham}.",
     "sep_muon": "Kiểu bề trên của bạn không cố định, mỗi nơi làm một khác; kiểu hay gặp nhất là {kieu}.",
     "sep_khong": "Không có kiểu bề trên nào nổi hẳn: mỗi nơi làm bạn gặp một kiểu sếp, nên quan sát vài tháng đầu rồi mới chọn cách làm việc.",
@@ -66,7 +67,7 @@
     "kieu_con": "Nết con nghiêng về kiểu {ngan}.",
     "kieu_anh_em": "Anh chị em nghiêng về kiểu {ngan}.",
     "kieu_ban_be": "Người chơi lâu, làm cùng lâu với bạn thường là {kieu}.",
-    "kieu_nguoi_ngoai": "Người ngoài hợp với bạn nhất thường là {kieu}.",
+    "kieu_nguoi_ngoai": "Người ngoài bạn hay gặp thường là {kieu}.",
     "kieu_ham": "Lúc căng thẳng họ dễ {ham}.",
     "kieu_muon": "Kiểu người trong mối này không cố định, mỗi giai đoạn một khác."
   },
@@ -94,7 +95,7 @@
     "Thái Dương": {
       "kieu": "người nhiệt tình, thẳng tính, hay lo việc chung",
       "ngan": "nhiệt tình, thẳng",
-      "ham": "nóng nảy, lo việc ngoài hơn việc nhà",
+      "ham": "nóng nảy, ôm đồm rồi đuối sức",
       "song": "Ghi nhận công sức của họ thành lời; việc cần họ làm thì hẹn giờ cụ thể.",
       "sep": {
         "kieu": "người thẳng, làm việc công khai, quý người dám nhận việc",
@@ -124,7 +125,7 @@
     "Liêm Trinh": {
       "kieu": "người sắc sảo, nguyên tắc, tự trọng cao và có sức hút",
       "ngan": "sắc sảo, tự trọng",
-      "ham": "nóng, hay ghen, dễ làm căng",
+      "ham": "nóng, hay nghi kỵ, dễ làm căng",
       "song": "Giữ đúng lời hứa và rõ ràng trong mọi chuyện; đừng đùa quá trớn về lòng tự trọng của họ.",
       "sep": {
         "kieu": "người kỹ nguyên tắc, kiểm soát chặt và nhớ lâu chuyện sai sót",
@@ -625,6 +626,13 @@
       "gia_dinh": "Giữ nếp ăn chung, gặp mặt đều; chuyện nhà êm là nhờ còn ngồi được với nhau.",
       "quan_he": "Giữ vài mối quan hệ lâu năm cho thật kỹ thay vì quen thật rộng."
     },
+    "can_sua_chieu": {
+      "tinh_cam": "Cung vợ chồng không có sao vướng riêng; chỗ khó đến từ các cung chiếu về: việc lớn như cưới, về chung nhà nên đi chậm và bàn kỹ trước.",
+      "su_nghiep": "Cung công việc không có sao vướng riêng; chỗ khó đến từ các cung chiếu về: đổi việc, nhận vị trí mới nên có kế hoạch dự phòng.",
+      "tien_bac": "Cung tiền bạc không có sao vướng riêng; chỗ khó đến từ các cung chiếu về: khoản chi lớn nên để dư một phần, đừng dồn hết một lần.",
+      "gia_dinh": "Cung gia đình không có sao vướng riêng; chỗ khó đến từ các cung chiếu về: việc chung của nhà nên bàn đủ người trước khi quyết.",
+      "quan_he": "Cung bạn bè không có sao vướng riêng; chỗ khó đến từ các cung chiếu về: việc chung với người ngoài nên rõ trên giấy từ đầu."
+    },
     "can_sua": {
       "tinh_cam": "Không có chỗ vướng lớn; điều cần giữ là đừng coi sự yên ổn là mặc nhiên.",
       "su_nghiep": "Không có chỗ vướng lớn; điều cần tránh là ngồi yên quá lâu ở một vị trí.",
@@ -634,11 +642,12 @@
     }
   },
   "canh_bao": {
+    "nen_tu_lam": "Chung vốn dài hạn, đứng ra bảo lãnh hay góp tiền theo lời hứa miệng là chỗ bạn dễ mất cả tiền lẫn bạn: việc chung nào cũng nên có giấy tờ, việc pháp lý hỏi luật sư.",
     "nam": "Năm {nam}: nên đi chậm ở chuyện {mang}; việc lớn của mảng này dời sang năm khác nếu được.",
     "nam_thuan": "Năm {nam}: nhịp thuận cho chuyện {mang}; việc cần làm thì nên làm trong năm này.",
     "hai_lan_do": "Thế hôn nhân của bạn dễ dang dở ở lần đầu: tránh cưới sớm, cưới vội hoặc cưới vì áp lực gia đình.",
     "muon_moi_ben": "Cưới trước khi hai người đi qua một lần khó khăn chung là điều nên tránh với lá số này.",
-    "phia_ban": "Bạn có duyên với người khác giới: những lúc vợ chồng xa nhau hoặc đang giận là lúc dễ sa chân nhất.",
+    "phia_ban": "Bạn có duyên với người khác giới: những lúc hai người xa nhau hoặc đang giận là lúc dễ sa chân nhất.",
     "phia_nguoi_ay": "Người ấy có duyên với người khác giới: xa nhau lâu, mỗi người một nơi là điều nên tránh.",
     "ca_hai": "Cả hai đều có duyên với người ngoài: hôn nhân này cần thoả thuận rõ về ranh giới ngay từ đầu.",
     "giu_kem": "Tiền của bạn dễ đi nhanh hơn về: tránh đứng tên vay hộ, bảo lãnh và các khoản lời hứa lãi cao.",
@@ -864,11 +873,12 @@
     "hanh_phuc": {
       "thuan": {
         "tl": "Có. Cung vợ chồng của bạn thuộc loại thuận: hôn nhân là chỗ bạn dựa được.",
-        "gt": "Điều giữ cho nó bền là hai người còn làm việc chung và còn nói chuyện được với nhau."
+        "gt": "Điều giữ cho nó bền là hai người còn làm việc chung và còn nói chuyện được với nhau.",
+        "gt_noi_ben": "Cung vợ chồng thuận nói chỗ dựa thường thành hình; câu về độ bền bên dưới nói mối nào dễ bền hơn — hai câu nhìn hai mặt, không ngược nhau."
       },
       "can_bang": {
         "tl": "Hạnh phúc ở mức vừa: có lúc êm, có lúc phải chịu khó vun. Được hay không là do cách hai người sống chung.",
-        "gt": "Lá số không cho sẵn một hôn nhân êm, cũng không báo đổ vỡ; phần quyết định nằm ở nếp nói chuyện hằng ngày."
+        "gt": "Lá số không cho sẵn một hôn nhân êm; phần quyết định nằm ở nếp nói chuyện hằng ngày của hai người."
       },
       "can_chu_dong": {
         "tl": "Nói thẳng: đây là mảng khó của lá số. Hôn nhân của bạn cần công vun nhiều hơn người khác mới yên.",
@@ -885,8 +895,8 @@
         "gt": "Dấu hiệu dang dở không nhiều; chỗ cần để ý là những lần im lặng kéo dài."
       },
       "muon_moi_ben": {
-        "tl": "Nói thẳng: cưới sớm thì dang dở, cưới muộn thì bền. Thầy xưa gọi là thế muộn mới yên.",
-        "gt": "Mối đầu của bạn hay không đi tới cùng; người đến sau, khi bạn đã chín hơn, mới là người ở lại."
+        "tl": "Nói thẳng: lá số thuộc thế muộn mới yên. Cưới sớm, cưới vội thì dễ dang dở; cưới khi đã chín thì bền hơn.",
+        "gt": "Mối đầu dễ không đi tới cùng nếu tiến tới khi còn non; người đến khi bạn đã chín hơn thường là người ở lại lâu."
       },
       "hai_lan_do": {
         "tl": "Nói thẳng như cách thầy xưa đọc: lá số thuộc nhóm hai lần đò. Cuộc hôn nhân đầu khó đi trọn, nhất là khi cưới sớm hoặc cưới vội.",
@@ -900,15 +910,15 @@
       },
       "phia_ban": {
         "tl": "Có, và nghiêng về phía bạn: bạn có số đào hoa, được người khác giới để ý và hay mềm lòng. Chuyện ngoài luồng là chỗ lá số này dễ vấp.",
-        "gt": "Điều này tốt cho việc giao tiếp, nhưng trong hôn nhân nó thành chỗ phải tự giữ."
+        "gt": "Điều này tốt cho việc giao tiếp, nhưng trong hôn nhân nó thành chỗ phải tự giữ. Đây là thế của lá số, không phải việc đã định."
       },
       "phia_nguoi_ay": {
         "tl": "Có, và nghiêng về phía người ấy: bạn đời của bạn là người có duyên, nhiều người để ý, và dễ có người chen vào giữa hai người.",
-        "gt": "Không có nghĩa người ấy thay lòng; có nghĩa hai người không nên xa nhau lâu và cần nói rõ ranh giới."
+        "gt": "Không có nghĩa người ấy thay lòng, cũng không phải việc đã định; có nghĩa hai người không nên xa nhau lâu và cần nói rõ ranh giới."
       },
       "ca_hai": {
         "tl": "Có, ở cả hai phía: cả bạn và người ấy đều có duyên với người ngoài. Đây là chỗ dễ sinh chuyện nhất trong hôn nhân của bạn.",
-        "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu, nhưng khi sống chung cần luật chơi rõ ràng."
+        "gt": "Hai người cùng đào hoa thì hợp nhau lúc yêu, nhưng khi sống chung cần luật chơi rõ ràng. Đây là thế của lá số, không phải việc đã định."
       }
     },
     "som_muon": {
@@ -997,7 +1007,7 @@
         "gt": "Dù làm gì, hãy giữ trong công việc phần {viec}; đó là chỗ bạn hơn người."
       },
       "can_bang": {
-        "tl": "Làm trái nghề thì sống được nhưng dễ chán và hay nhảy việc. Bạn cần ít nhất một phần công việc đúng sở trường.",
+        "tl": "Làm trái nghề thì sống được nhưng khó lên cao. Bạn cần ít nhất một phần công việc đúng sở trường.",
         "gt": "Không cần bỏ nghề đang làm; hãy xin hoặc tự thêm vào việc hiện tại phần {viec}."
       },
       "can_chu_dong": {
@@ -1074,7 +1084,7 @@
     "giu_tien": {
       "giu_tot": {
         "tl": "Giữ được. Bạn có số tích luỹ: tiền kiếm ra thường đọng lại thành của.",
-        "gt": "Nên chuyển dần tiền nhàn rỗi sang tài sản lâu dài như nhà đất, quỹ dài hạn."
+        "gt": "Tiền nhàn rỗi nên chuyển dần thành của để lâu như nhà đất, khoản tiết kiệm dài hạn. Đây không phải lời khuyên đầu tư."
       },
       "giu_vua": {
         "tl": "Giữ được một phần: không thiếu nhưng cũng khó dư nhiều nếu không có kế hoạch.",
@@ -1082,7 +1092,7 @@
       },
       "giu_kem": {
         "tl": "Nói thẳng: bạn kiếm được nhưng giữ kém. Tiền dễ đi vì nể, vì vội hoặc vì việc bất ngờ.",
-        "gt": "Bạn cần một người hoặc một cơ chế giữ tiền hộ: tài khoản khoá kỳ hạn, tài sản đứng tên chung."
+        "gt": "Bạn cần một người hoặc một cơ chế giữ tiền hộ: tài khoản khoá kỳ hạn, khoản chi lớn có người tin cậy cùng duyệt."
       }
     },
     "cong_danh": {
@@ -1119,7 +1129,7 @@
         "gt": "Việc lớn về tiền bạc, tài sản nên dồn vào các giai đoạn này."
       },
       "deu": {
-        "tl": "Không có giai đoạn nào vọt hẳn lên: tiền của bạn đi đều, tích từng bậc.",
+        "tl": "Từ tuổi hiện tại không còn giai đoạn mười năm nào nổi hẳn lên: muốn khá hơn thì nhờ tích từng bậc, không nhờ một đợt thời vận.",
         "gt": "Với nhịp đều như vậy, tích luỹ kỷ luật quan trọng hơn chờ thời."
       }
     },
@@ -1139,7 +1149,7 @@
     },
     "quy_nhan": {
       "nhieu": {
-        "tl": "Có, và nhiều. Lá số của bạn có người giúp ở nhiều chặng, {ai}.",
+        "tl": "Có, và nhiều. Quanh bạn có nhiều người sẵn lòng giúp, {ai}.",
         "gt": "Quý nhân đến với người chịu mở lời; cần gì hãy nói ra."
       },
       "co": {
@@ -1161,13 +1171,13 @@
         "gt": "Chỗ dễ vỡ của bạn là lời hứa miệng. Việc pháp lý hãy hỏi luật sư."
       },
       "nen_tu_lam": {
-        "tl": "Nói thẳng: bạn nên tự làm hơn là hùn hạp. Làm ăn chung là chỗ bạn dễ mất cả tiền lẫn bạn.",
+        "tl": "Nói thẳng: bạn nên tự làm hơn là hùn vốn. Tiền góp chung là chỗ bạn dễ mất cả tiền lẫn bạn.",
         "gt": "Nếu cần người, hãy thuê hoặc hợp tác theo từng việc, đừng chung vốn dài hạn."
       }
     },
     "thi_phi": {
       "it": {
-        "tl": "Ít. Ra ngoài bạn ít khi vướng thị phi; người ta thường nói tốt về bạn.",
+        "tl": "Ít. Ra ngoài bạn ít khi vướng thị phi hay lời ra tiếng vào.",
         "gt": "Giữ nếp ít bàn chuyện người khác là đủ."
       },
       "co": {
@@ -1200,7 +1210,7 @@
   "net_them": {
     "ky": "Giữa bạn và {goi} hay có điều khó nói thẳng, dễ hiểu lầm nhau.",
     "loc": "Bạn dễ được {goi} thương và cho phần hơn.",
-    "sat": "Mối này hay va chạm vì cả hai bên đều nóng.",
+    "sat": "Mối này hay có va chạm, dễ nặng lời với nhau lúc căng thẳng.",
     "cham": "Lúc đầu thường xa cách, ít gần; càng về sau càng dễ nói chuyện.",
     "quyen": "{Goi} hay muốn quyết thay bạn.",
     "khoa": "{Goi} hay chỉ đường, giúp bạn giữ tiếng tốt.",

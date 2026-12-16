@@ -282,6 +282,11 @@
 0,
 127
 ],
+"canh_bao/nen_tu_lam": [
+203,
+0,
+203
+],
 "canh_bao/phia_ban": [
 121,
 0,
@@ -453,9 +458,9 @@
 715
 ],
 "chan_dung_mau/kieu_ham": [
-585,
+525,
 0,
-585
+525
 ],
 "chan_dung_mau/kieu_muon": [
 450,
@@ -493,6 +498,11 @@
 698
 ],
 "chan_dung_mau/song_muon": [
+0,
+0,
+0
+],
+"chan_dung_mau/song_muon_them": [
 597,
 0,
 597
@@ -598,9 +608,9 @@
 850
 ],
 "ghi_chu_thang": [
-291,
+299,
 0,
-291
+299
 ],
 "hanh_nganh/Hoả": [
 850,
@@ -633,24 +643,49 @@
 7
 ],
 "mac_dinh/can_sua/quan_he": [
-58,
+56,
 0,
-58
+56
 ],
 "mac_dinh/can_sua/su_nghiep": [
-206,
+198,
 0,
-206
+198
 ],
 "mac_dinh/can_sua/tien_bac": [
-169,
+155,
 0,
-169
+155
 ],
 "mac_dinh/can_sua/tinh_cam": [
-135,
+129,
 0,
-135
+129
+],
+"mac_dinh/can_sua_chieu/gia_dinh": [
+0,
+0,
+0
+],
+"mac_dinh/can_sua_chieu/quan_he": [
+2,
+0,
+2
+],
+"mac_dinh/can_sua_chieu/su_nghiep": [
+8,
+0,
+8
+],
+"mac_dinh/can_sua_chieu/tien_bac": [
+14,
+0,
+14
+],
+"mac_dinh/can_sua_chieu/tinh_cam": [
+6,
+0,
+6
 ],
 "mac_dinh/phat_huy/gia_dinh": [
 1,
@@ -918,9 +953,9 @@
 82
 ],
 "sao_nguoi/Liêm Trinh/song": [
-418,
+465,
 0,
-418
+465
 ],
 "sao_nguoi/Phá Quân/ham": [
 48,
@@ -983,9 +1018,9 @@
 107
 ],
 "sao_nguoi/Thiên Cơ/song": [
-409,
+558,
 0,
-409
+558
 ],
 "sao_nguoi/Thiên Lương/kieu": [
 163,
@@ -1068,9 +1103,9 @@
 105
 ],
 "sao_nguoi/Thiên Đồng/song": [
-416,
+555,
 0,
-416
+555
 ],
 "sao_nguoi/Thái Dương/ham": [
 161,
@@ -1093,9 +1128,9 @@
 100
 ],
 "sao_nguoi/Thái Dương/song": [
-423,
+559,
 0,
-423
+559
 ],
 "sao_nguoi/Thái Âm/ham": [
 98,
@@ -1163,9 +1198,9 @@
 85
 ],
 "sao_nguoi/Tử Vi/song": [
-412,
+470,
 0,
-412
+470
 ],
 "sao_nguoi/Vũ Khúc/kieu": [
 303,
@@ -1183,9 +1218,9 @@
 86
 ],
 "sao_nguoi/Vũ Khúc/song": [
-443,
+480,
 0,
-443
+480
 ],
 "tac_dong/ban_voi_ho/Khoa": [
 415,
@@ -2212,6 +2247,11 @@
 0,
 362
 ],
+"tra_loi/hanh_phuc/thuan/gt_noi_ben": [
+64,
+0,
+64
+],
 "tra_loi/hanh_phuc/thuan/tl": [
 362,
 0,
@@ -2363,7 +2403,7 @@
 136
 ],
 "tra_loi/quy_nhan/nhieu/tl": [
-136,
+137,
 0,
 136
 ],

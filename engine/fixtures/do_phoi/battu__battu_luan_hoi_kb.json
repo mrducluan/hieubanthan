@@ -133,9 +133,14 @@
 36
 ],
 "chan_dung_mau/dam": [
-629,
+540,
 0,
-629
+540
+],
+"chan_dung_mau/dam_nguoi_ngoai": [
+145,
+0,
+145
 ],
 "chan_dung_mau/mong": [
 298,
@@ -253,9 +258,9 @@
 253
 ],
 "tac_dong/Tỷ Kiếp/hop": [
-386,
+420,
 0,
-386
+420
 ],
 "tac_dong/Tỷ Kiếp/mo": [
 36,
@@ -263,14 +268,14 @@
 36
 ],
 "tac_dong/Tỷ Kiếp/nang": [
-286,
+203,
 0,
-286
+203
 ],
 "tac_dong/Tỷ Kiếp/vua": [
-142,
+191,
 0,
-142
+191
 ],
 "tac_dong/con/hop": [
 229,
@@ -328,9 +333,9 @@
 469
 ],
 "tac_dong/Ấn/hop": [
-226,
+231,
 0,
-226
+231
 ],
 "tac_dong/Ấn/mo": [
 303,
@@ -338,9 +343,9 @@
 303
 ],
 "tac_dong/Ấn/nang": [
-97,
+92,
 0,
-97
+92
 ],
 "tac_dong/Ấn/vua": [
 224,
