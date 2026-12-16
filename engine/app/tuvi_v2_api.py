@@ -21,6 +21,7 @@ from app.calc import lunar, tuvi_an_sao
 from app import config, loi_http, ngon_ngu
 from app.config import ENGINE_VERSION, HourConfidence, Region
 from app.hoidap.tuvi import tom_tat
+from app.luangiai import hoan_canh as hc
 from app.luangiai import tuvi_dinh_gio, tuvi_hop_tham, tuvi_nhip_3_thang, tuvi_phi_hoa
 from app.tuvi_api import TuanTrietInput, _DauVao, _loi_an_sao, _MaMau, _Phieu
 
@@ -64,7 +65,8 @@ def api_phi_hoa(inp: PhiHoaInput) -> dict:
         la = _la(_sinh(dv, inp.la_so.gender))
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
-    kq = tuvi_phi_hoa.lap(tom_tat(la), _can_nam(la, dv.can), inp.nam_xem)
+    nho = hc.tuoi_tron(dv.duong_goc, _hom_nay()) < config.TUOI_NGUOI_LON      # DUYET-6 (TUOI-16)
+    kq = tuvi_phi_hoa.lap(tom_tat(la), _can_nam(la, dv.can), inp.nam_xem, nho=nho)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
 
 

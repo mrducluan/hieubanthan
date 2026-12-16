@@ -88,10 +88,10 @@
   },
   "tinh_cam": {
    "ten": "chuyện tình cảm",
-   "viec": "nói rõ điều mình mong với người kia, dành thời gian riêng cho hai người; tránh quyết định lớn lúc đang giận",
-   "viec_nay": "hẹn một buổi nói chuyện thẳng thắn về điều cả hai đang mong; chuyện lớn để qua cơn giận rồi mới bàn",
+   "viec": "có đôi thì nói rõ điều mình mong với người ấy, dành thời gian riêng cho hai người; chưa có đôi thì nghĩ rõ mình mong gì; tránh quyết định lớn lúc đang giận",
+   "viec_nay": "có đôi thì hẹn một buổi nói chuyện thẳng thắn về điều cả hai đang mong, chưa có đôi thì nghĩ rõ mình mong gì; chuyện lớn để qua cơn giận rồi mới bàn",
    "viec_ngan": "nói rõ điều mình mong, chuyện lớn để qua cơn giận",
-   "ranh_gioi": "Không ai nói trước được hai người có chia tay hay không; điều nên làm là chăm chút chuyện tình cảm hơn vào những lúc này.",
+   "ranh_gioi": "Không ai nói trước được chuyện tình cảm thành hay tan; điều nên làm là chăm chút chuyện tình cảm hơn vào những lúc này.",
    "ranh_gioi_gon": "",
    "tuvi": {
     "cung": "Phu Thê",
@@ -107,7 +107,7 @@
    "thanso": {
     "so": {
      "2": "năm cá nhân 2 — năm nhạy cảm, cần nhiều kiên nhẫn trong quan hệ",
-     "9": "năm cá nhân 9 — năm khép lại, dễ buông những gì đã cũ"
+     "9": "năm cá nhân 9 — năm khép lại một chặng, hợp nhìn lại điều hai người còn vướng"
     },
     "source_id": "thanso_pitago",
     "school_id": "pitago"
@@ -207,7 +207,7 @@
    },
    "de_y": "lái xe khi mệt, đi đêm trên đường lạ, và chuyến xa chưa kiểm tra xe",
    "pt_bo_tri": "chỗ để xe có đèn, lối ra vào không vướng; chìa khoá, giấy tờ xe để một chỗ cố định",
-   "sang_chung": "thói quen đi lại an toàn là thứ bạn tự giữ được mỗi ngày"
+   "sang_chung": "chuẩn bị đường đi, giờ giấc và xe cộ trước chuyến xa là phần bạn tự chủ động được"
   },
   "giay_to": {
    "ten": "giấy tờ",
@@ -322,7 +322,7 @@
     "school_id": "huyen_khong"
    },
    "pt_bo_tri": "chỗ bàn bạc, ký giấy tờ nên có tựa tường đặc và nhìn thấy cửa; giấy tờ góp vốn, hợp đồng cất chung một chỗ khô, có khoá",
-   "sang_chung": "bạn đang chủ động hỏi trước khi góp vốn — đó đã là cách tự giữ quyền lợi tốt",
+   "sang_chung": "bạn đang chủ động hỏi trước khi quyết chuyện tiền chung — đó đã là cách tự giữ quyền lợi tốt",
    "de_y_theo": {
     "nhan_vien": "quyền chi tiền và quyền ghi sổ nằm trong tay một người, khoản thu chi không có chứng từ, và sổ sách lâu ngày không ai đối soát"
    },
@@ -451,7 +451,7 @@
    },
    "battu": {
     "quan_he": "gio",
-    "ly": "năm {chi} xung hoặc hình trụ giờ (cung con cái)",
+    "ly": "năm {chi} xung, hình hoặc hại trụ giờ (cung con cái)",
     "source_id": "tu_binh",
     "school_id": "tu_binh"
    },
@@ -501,7 +501,7 @@
    "viec": "chuẩn bị hồ sơ sớm, giữ bản sao giấy tờ; tìm hiểu trường, nơi làm, chi phí qua kênh chính thức; để dành một quỹ dự phòng cho vài tháng đầu",
    "viec_nay": "rà lại hồ sơ, giấy tờ còn thiếu và kiểm tra thông tin qua kênh chính thức trước khi đặt cọc",
    "viec_ngan": "chuẩn bị hồ sơ sớm, kiểm tra qua kênh chính thức",
-   "de_y": "môi giới hứa chắc chắn đi được, khoản đặt cọc lớn khi giấy tờ chưa rõ, và những tháng đầu chưa quen chỗ mới",
+   "de_y": "môi giới hứa bao đậu, bảo đảm đi được, khoản đặt cọc lớn khi giấy tờ chưa rõ, và những tháng đầu chưa quen chỗ mới",
    "ranh_gioi": "Thủ tục visa, du học, lao động do cơ quan và trường quyết định; hồ sơ nên hỏi kênh chính thức — đây không phải lời khuyên pháp lý.",
    "ranh_gioi_gon": "thủ tục nên hỏi kênh chính thức",
    "tuvi": {
@@ -548,7 +548,7 @@
    },
    "thanso": {
     "so": {
-     "8": "năm cá nhân 8 — năm của khoản chi lớn, cần tính kỹ"
+     "8": "năm cá nhân 8 — năm chuyện tiền lớn, vào ra đều mạnh, cần tính kỹ"
     },
     "source_id": "thanso_pitago",
     "school_id": "pitago"
@@ -613,12 +613,12 @@
    }
   },
   "nha_chong": {
-   "ten": "chuyện với nhà chồng, mẹ chồng",
-   "viec": "chọn lúc bình tĩnh nói chuyện, nói điều mình cần thay vì trách; việc lớn trong nhà nên bàn cùng chồng trước rồi cùng nói với bố mẹ",
-   "de_y": "đôi co ngay lúc đang bực, kể chuyện nhà chồng với người ngoài, và để chồng đứng ngoài mọi va chạm",
+   "ten": "chuyện dâu rể với gia đình hai bên",
+   "viec": "chọn lúc bình tĩnh nói chuyện, nói điều mình cần thay vì trách; việc lớn trong nhà nên bàn riêng với người ở giữa hai bên (chồng, vợ hoặc con mình) trước rồi mới cùng nói",
+   "de_y": "đôi co ngay lúc đang bực, kể chuyện trong nhà với người ngoài, và để người ở giữa hai bên đứng ngoài mọi va chạm",
    "ranh_gioi": "Đây là lời nhắc giữ hoà khí, không phải lời phán ai đúng ai sai.",
    "sang_chung": "bạn đang tìm cách giữ hoà khí thay vì để chuyện căng thêm — đó là điểm tựa để làm lành",
-   "viec_nay": "chọn một lúc bình tĩnh trong tuần để nói chuyện, bàn cùng chồng trước",
+   "viec_nay": "chọn một lúc bình tĩnh trong tuần để nói chuyện, bàn với người ở giữa hai bên trước",
    "viec_ngan": "nói lúc bình tĩnh, bàn cùng chồng trước",
    "tuvi": {
     "cung": "Phụ Mẫu",
@@ -694,7 +694,7 @@
   "tai_nan_nang": "Điều này hệ thống không xem được và không bàn tới. Điều nên làm là giữ thói quen đi lại an toàn: kiểm tra xe, đội mũ bảo hiểm, không lái xe khi mệt hay đã uống rượu bia.",
   "tuyen_dung": "Khi tuyển hay giữ người, nên dựa vào kỹ năng, kết quả làm việc và một buổi trao đổi thẳng thắn — công bằng cho người ứng tuyển và chắc hơn cho bạn.",
   "van_han_chung": "Về vận hạn của bạn: {ds}",
-  "van_han_khong": "Mười năm tới không có năm nào nổi hẳn ở các mảng hay lo; giữ nếp đều là đủ.",
+  "van_han_khong": "Năm nay và năm sau chưa có mảng hay lo nào nổi hẳn; giữ nếp đều là đủ.",
   "thanso_dau": "Thần số không đoán được sự việc; điều con số nói được là năm nào nên chú ý hơn.",
   "nam_khong": "Năm {nam} không nằm trong những năm nổi riêng về {mang}; việc nên giữ: {viec}.",
   "nam_khac": "Những năm nên chú ý {mang} hơn trong mười năm tới: {nam}.",
@@ -716,7 +716,7 @@
   "pt_sk_viec": "Việc nên làm: đặt lịch khám sức khoẻ định kỳ cho cả nhà; mở cửa cho phòng ngủ thoáng mỗi sáng, dọn bớt đồ quanh giường.",
   "nam_de_y": "Nên để ý: dồn nhiều việc lớn vào cùng một lúc, và ký kết, cho vay khi chưa đọc kỹ.",
   "nam_viec": "Việc nên làm: chia việc lớn của năm theo từng quý, giữ một khoản dự phòng và sắp xếp khám sức khoẻ định kỳ đầu năm.",
-  "nam_tuoi": "Năm tuổi theo tập quán là năm nên sống chậm và cẩn trọng hơn một chút — không phải năm xấu.",
+  "nam_tuoi": "Năm tuổi theo tập quán là năm nên sống chậm và cẩn trọng hơn một chút — không có nghĩa là cả năm đều khó.",
   "dc_sang": "Điểm sáng: việc bạn dừng lại để hỏi, thay vì làm ngay điều gì, đã là một bước giữ mình.",
   "dc_viec": "Việc nên làm: ghi ra điều bạn thực sự thấy, tách khỏi điều bạn đoán; chọn lúc cả hai bình tĩnh để nói chuyện thẳng; nếu cần, tìm một người tin cậy hoặc chuyên gia tư vấn hôn nhân để cùng tính.",
   "dc_de_y": "Nên để ý: đừng kết luận từ một hai dấu hiệu, và đừng quyết chuyện lớn lúc đang giận."
@@ -790,7 +790,7 @@
   "hoc_hanh": [
    "thi cu",
    "thi dai hoc",
-   "thi (lai|do|dau|tot nghiep|chung chi|ielts|toeic|cong chuc|vao)",
+   "thi (tot nghiep|chung chi|ielts|toeic|cong chuc|vao (lop|truong|dai hoc|cap|\\d))|thi (do|dau|truot|rot)(?= (khong|ko|chua|duoc|dai hoc|cong chuc|vao))|thi lai (mon|ky|bai|lan)",
    "on thi",
    "ky thi",
    "hoc hanh",
@@ -879,7 +879,7 @@
  },
  "hoi_lo": [
   "co bi",
-  "co (mat|gap|thang|thua|do vo|pha san|vo no)",
+  "co (mat|gap|thang(?! (nao|may|\\d|toi|sau|nay|truoc|gieng|chap))|thua|do vo|pha san|vo no)",
   "(?<!\\w)bi (lua|kien|mat|sa thai|duoi|phat|tai nan|hai|lat|phan boi|thua)",
   "can than",
   "chu y",
@@ -907,7 +907,7 @@
   "lua (toi|minh|em)",
   "phan boi",
   "lam kho",
-  "co (do|dau|truot)",
+  "co (do|dau|truot)(?= (khong|ko|duoc|chu|hay|hong|k)(?!\\w))",
   "co duoc (thang|len|de bat)"
  ],
  "van_han": [

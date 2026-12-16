@@ -50,17 +50,17 @@
   },
   "tinh_cam": {
    "ten": "your love life",
-   "viec": "tell your partner clearly what you hope for and make time for just the two of you; avoid big decisions while angry",
-   "viec_nay": "set a time for an honest talk about what you both hope for; leave big matters until the anger has passed",
+   "viec": "if you have a partner, tell them clearly what you hope for and make time for just the two of you; if you are single, get clear on what you want; avoid big decisions while angry",
+   "viec_nay": "if you have a partner, set a time for an honest talk about what you both hope for; if you are single, get clear on what you want; leave big matters until the anger has passed",
    "viec_ngan": "say what you hope for; leave big matters until anger passes",
-   "ranh_gioi": "No one can say in advance whether two people will break up; what helps is giving your relationship more care at times like these.",
+   "ranh_gioi": "No one can say in advance whether a relationship will work out or end; what helps is giving your love life more care at times like these.",
    "battu": {
     "ly": "a {chi} year clashes with your day branch (the partner position)"
    },
    "thanso": {
     "so": {
      "2": "personal year 2, a sensitive year that calls for patience in relationships",
-     "9": "personal year 9, a year of closing, easier to let go of the old"
+     "9": "personal year 9, a year that closes a chapter, a good time to look back at what still snags between the two of you"
     }
    },
    "de_y": "big decisions made in anger, and small hurts left unsaid for too long",
@@ -125,7 +125,7 @@
    },
    "de_y": "driving when tired, night trips on unfamiliar roads, and long trips without checking the vehicle",
    "pt_bo_tri": "keep the parking spot lit and the way in and out clear; keep keys and vehicle papers in one fixed place",
-   "sang_chung": "safe travel habits are something you keep up yourself, every day"
+   "sang_chung": "preparing the route, timing and vehicle before a long trip is the part you can take charge of yourself"
   },
   "giay_to": {
    "ten": "paperwork",
@@ -199,7 +199,7 @@
      "7": "star 7 (Seven Red) reaches the main door side; old texts link it with losses through outsiders and gossip"
     }
    },
-   "sang_chung": "you are asking before putting money in, which is already a good way to protect your interests",
+   "sang_chung": "you are asking before deciding about shared money, which is already a good way to protect your interests",
    "de_y_theo": {
     "nhan_vien": "one person holding both the power to pay and the power to keep the books, payments without receipts, and accounts nobody has reconciled for a long time"
    },
@@ -296,7 +296,7 @@
    "ranh_gioi_gon": "ask a doctor about health or pregnancy",
    "pt_bo_tri": "keep your child's study and sleep corner bright, airy and low on screens; do not place their bed directly in line with the door",
    "battu": {
-    "ly": "a {chi} year clashes with or punishes the hour pillar (the children position)"
+    "ly": "a {chi} year clashes with, punishes or harms the hour pillar (the children position)"
    },
    "thanso": {
     "so": {
@@ -328,7 +328,7 @@
    "viec": "prepare your file early and keep copies; check schools, employers and costs through official channels; keep savings for the first few months",
    "viec_nay": "check which papers are still missing and verify information through official channels before paying any deposit",
    "viec_ngan": "prepare early and check through official channels",
-   "de_y": "agents who promise you will surely get through, large deposits before the papers are clear, and the first months in a new place",
+   "de_y": "agents who promise a guaranteed pass or a sure departure, large deposits before the papers are clear, and the first months in a new place",
    "ranh_gioi": "Visas, study places and work permits are decided by the authorities and schools; check with official channels — this is not legal advice.",
    "ranh_gioi_gon": "check procedures with official channels",
    "pt_bo_tri": "keep passports and application papers together in one dry, easy-to-reach place; keep a tidy corner for packing so nothing gets missed",
@@ -356,7 +356,7 @@
    },
    "thanso": {
     "so": {
-     "8": "personal year 8, a year of big expenses that need careful sums"
+     "8": "personal year 8, a year of big money moves, both in and out, that need careful sums"
     }
    },
    "sang_chung": "you have time to compare prices, test drive and count the full running costs before deciding"
@@ -398,12 +398,12 @@
    "viec_ngan": "regular checkups and regular visits"
   },
   "nha_chong": {
-   "ten": "your in-laws",
-   "viec": "choose a calm moment to talk and say what you need rather than blame; agree big family matters with your spouse first, then talk to the parents together",
-   "de_y": "arguing while upset, telling outsiders about in-law problems, and leaving your spouse out of every clash",
+   "ten": "in-laws and family on both sides",
+   "viec": "choose a calm moment to talk and say what you need rather than blame; talk big family matters over first with the person in the middle (your spouse, or your own child), then talk together",
+   "de_y": "arguing while upset, telling outsiders about family problems, and leaving the person in the middle out of every clash",
    "ranh_gioi": "This is a reminder to keep the peace, not a verdict on who is right.",
    "sang_chung": "you are looking for a way to keep the peace instead of letting things escalate, and that is the base for making up",
-   "viec_nay": "pick a calm moment this week to talk, and agree with your spouse first",
+   "viec_nay": "pick a calm moment this week to talk, and talk it over first with the person in the middle",
    "viec_ngan": "talk when calm, agree with your spouse first"
   }
  },
@@ -417,7 +417,7 @@
   "tai_nan_nang": "The system cannot see this and does not discuss it. What helps is keeping safe travel habits: check your vehicle, wear a helmet, and never drive when tired or after drinking alcohol.",
   "tuyen_dung": "When you hire or keep staff, go by skills, work results and an honest conversation; it is fair to the candidate and more reliable for you.",
   "van_han_chung": "About your yearly luck: {ds}",
-  "van_han_khong": "No year in the next ten stands out in the areas people often worry about; steady habits are enough.",
+  "van_han_khong": "This year and next, none of the areas people often worry about stands out; steady habits are enough.",
   "thanso_dau": "Numerology cannot predict events; what the numbers can show is which years call for more care.",
   "nam_khong": "{nam} is not a standout year for {mang}; keep doing this: {viec}.",
   "nam_khac": "Years to take more care with {mang} in the next ten: {nam}.",
@@ -439,7 +439,7 @@
   "pt_sk_viec": "What to do: book regular checkups for the whole household; air out the bedroom every morning and clear things away from around the bed.",
   "nam_de_y": "Worth watching: piling several big things into the same stretch, and signing or lending before reading everything.",
   "nam_viec": "What to do: split the year's big tasks by quarter, keep a cash buffer, and book a routine health check early in the year.",
-  "nam_tuoi": "By custom, your own zodiac year is a year to slow down and take a little more care, not a bad year.",
+  "nam_tuoi": "By custom, your own zodiac year is a year to slow down and take a little more care; it does not mean the whole year is hard.",
   "dc_sang": "Bright spot: pausing to ask, rather than acting straight away, is already a way of looking after yourself.",
   "dc_viec": "What to do: write down what you have actually seen, separate from what you suspect; choose a calm moment for both of you to talk plainly; if needed, find someone you trust or a couples counselor to think it through with.",
   "dc_de_y": "Worth watching: drawing conclusions from one or two signs, and making big decisions while angry."
@@ -550,7 +550,7 @@
   "hoc_hanh": [
    "thi cu",
    "thi dai hoc",
-   "thi (lai|do|dau|tot nghiep|chung chi|ielts|toeic|cong chuc|vao)",
+   "thi (tot nghiep|chung chi|ielts|toeic|cong chuc|vao (lop|truong|dai hoc|cap|\\d))|thi (do|dau|truot|rot)(?= (khong|ko|chua|duoc|dai hoc|cong chuc|vao))|thi lai (mon|ky|bai|lan)",
    "on thi",
    "ky thi",
    "hoc hanh",
@@ -686,7 +686,7 @@
  },
  "hoi_lo": [
   "co bi",
-  "co (mat|gap|thang|thua|do vo|pha san|vo no)",
+  "co (mat|gap|thang(?! (nao|may|\\d|toi|sau|nay|truoc|gieng|chap))|thua|do vo|pha san|vo no)",
   "(?<!\\w)bi (lua|kien|mat|sa thai|duoi|phat|tai nan|hai|lat|phan boi|thua)",
   "can than",
   "chu y",
@@ -714,7 +714,7 @@
   "lua (toi|minh|em)",
   "phan boi",
   "lam kho",
-  "co (do|dau|truot)",
+  "co (do|dau|truot)(?= (khong|ko|duoc|chu|hay|hong|k)(?!\\w))",
   "co duoc (thang|len|de bat)",
   "watch out",
   "watch for",

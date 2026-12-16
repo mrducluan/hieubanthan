@@ -86,13 +86,25 @@ def _ls(sinh: dict) -> dict:
                                  thang_nhuan=sinh.get("thang_nhuan", "thang_sau"), lich=sinh.get("lich", "viet")))
 
 
-def _nam(ls: dict, nam: int) -> dict:
+CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ", "Quan Lộc", "Tài Bạch"})
+
+
+def _tre_o_nam(ngay_sinh: dt.date, nam: int) -> bool:
+    """DUYET-6 (TUOI-16): năm âm `nam` người ấy chưa đủ 16 tuổi tròn (tính ở mùng 1 Tết năm ấy) → không hỏi chuyện
+    tình cảm đôi lứa, con cái, công việc, thu nhập của năm đó."""
+    d, m, y = lunar.lunar_to_solar(1, 1, nam, 0, config.CALENDAR_MERIDIAN_TZ)
+    tet = dt.date(y, m, d)
+    tuoi = tet.year - ngay_sinh.year - ((tet.month, tet.day) < (ngay_sinh.month, ngay_sinh.day))
+    return tuoi < config.TUOI_NGUOI_LON
+
+
+def _nam(ls: dict, nam: int, nho: bool = False) -> dict:
     can, chi = lunar.can_chi_nam(nam)
     bay = {x["hoa"]: x for x in ph.phi_tu_can(can, ls["cung"])}
     hoi, da = [], set()
     for hoa, cung, cach in (("Kỵ", bay["Kỵ"]["den_cung"], "nhap"), ("Kỵ", bay["Kỵ"]["xung_cung"], "chieu"),
                             ("Lộc", bay["Lộc"]["den_cung"], "nhap")):
-        if cung and cung not in da:
+        if cung and cung not in da and not (nho and cung in CUNG_NGUOI_LON):
             da.add(cung)
             hoi.append({"hoa": hoa, "cung": cung, "cach": cach, "noi_dung": _cau(hoa, cung, nam)})
     return {"nam": nam, "can_chi": f"{can} {chi}", "cau_hoi": hoi}
@@ -134,7 +146,7 @@ def lap(ung_vien: list[dict], nam_doi_chieu: list[int], ly_do_: list[str]) -> di
              "gio_dai_dien": u["gio_dai_dien"], "la_gio_nhap": u["la_gio_nhap"],
              "cung_menh": {"chi": menh["chi"], "chinh_tinh": [s["ten"] for s in menh["chinh_tinh"]]},
              "cuc": ls["cuc"], "than_cu": next((c["ten"] for c in ls["cung"] if c["la_than"]), None),
-             "nam": [_nam(ls, n) for n in nam_doi_chieu]}
+             "nam": [_nam(ls, n, _tre_o_nam(u["sinh"]["ngay"], n)) for n in nam_doi_chieu]}
         if u.get("ngay_duong"):
             x["ngay_duong"] = u["ngay_duong"]
         if "dau_vao" in u:

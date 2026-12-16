@@ -1839,7 +1839,7 @@ def dong_nam_cua(sinh: dict, ngay_xem: dt.date, ls: dict | None = None) -> list[
 
 
 @kh.vi_quyet_dinh
-def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
+def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, tom_y_phai: bool = True,
         bo_chu: bool = True, cach_doc: bool = True, tom_tat_kieu: str = "kb", tom_nho: bool = False,
         gon_tre: bool = False) -> dict:
@@ -1952,3 +1952,12 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
     return _sach({"phien_ban": PHIEN_BAN, "phai": "tu_binh", **dsc.vai_doc(tuoi), "cot_loi": cot_loi, "thoi_gian_bieu": tgb_ra, "chuong": ds,
                   "luu_y_mang": luu_y_mang, **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "ngay_xem": ngay_xem.isoformat(), **kb.meta()})
+
+
+def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
+    """Bọc `_lap`: DUYET-6 (TUOI-16) — người được xem chưa đủ 16 tuổi tròn ở ngày xem thì mọi câu sức khoẻ trong bài
+    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`)."""
+    ngay = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+    d0 = sinh["lich"]
+    with skn.kb.khong_benh(hc.tuoi_tron(d0 if isinstance(d0, dt.date) else d0.date(), ngay) < config.TUOI_NGUOI_LON):
+        return _lap(sinh, ngay_xem, *a, **k)

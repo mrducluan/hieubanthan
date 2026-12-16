@@ -4,12 +4,15 @@ nên chú ý sức khoẻ", lời đáp câu hỏi nêu tên bệnh, cụm cấm
 `source_id` + `school_id` ở gốc tệp và từng mục). Chỉ TRA, không sinh nghĩa."""
 from __future__ import annotations
 
+import contextlib
+import contextvars
+
 import re
 from pathlib import Path
 from app.kb import nap
 
 _F = Path(__file__).parent / "data" / "suc_khoe_kb.json"
-MIEN_TRU_MAC_DINH = ("Đây là lời nhắc phòng ngừa theo sách xưa, không phải lời đoán và không thay lời bác sĩ — có dấu "
+MIEN_TRU_MAC_DINH = ("Đây là lời nhắc phòng ngừa, không phải lời đoán và không thay lời bác sĩ — có dấu "
                      "hiệu bất thường hãy đi khám ngay.")
 # Hành viết hai kiểu (Hỏa/Hoả, Thủy/Thuỷ) ở các KB khác nhau → một khoá.
 _HANH = {"Hoả": "Hỏa", "Thuỷ": "Thủy"}
@@ -34,8 +37,24 @@ def hanh_chuan(h: str | None) -> str | None:
     return _HANH.get(h, h) if h else None
 
 
+# DUYET-6 (TUOI-16): bài cho cha mẹ đọc hộ (người được xem chưa đủ 16 tuổi tròn) không kèm tên bệnh SK-2 — tên bệnh
+# trong kho là bệnh hay gặp ở người lớn (huyết áp, mỡ máu, thoái hoá khớp…). Báo cáo Tử vi / Bát tự bật cờ này trong
+# suốt lượt dựng bài (`khong_benh`); vế "phần cơ thể + đi khám" giữ nguyên.
+_KHONG_BENH: contextvars.ContextVar[bool] = contextvars.ContextVar("suc_khoe_khong_benh", default=False)
+
+
+@contextlib.contextmanager
+def khong_benh(bat: bool):
+    tok = _KHONG_BENH.set(bool(bat) or _KHONG_BENH.get())
+    try:
+        yield
+    finally:
+        _KHONG_BENH.reset(tok)
+
+
 def _benh(m: dict, co: bool) -> dict:
     """SK-2: tên vài bệnh hay gặp của hệ cơ quan — CHỈ Tử vi và Bát tự xin (`benh=True`); mảng khác không mang."""
+    co = co and not _KHONG_BENH.get()
     return {"benh": m["benh"]} if co and isinstance(m.get("benh"), str) and m["benh"].strip() else {}
 
 

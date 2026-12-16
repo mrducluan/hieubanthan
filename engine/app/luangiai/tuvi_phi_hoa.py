@@ -414,9 +414,13 @@ def _luan_chuoi_chuyen_ky(cung: list[dict]) -> list[dict]:
     return ra
 
 
-def lap(ls: dict, can_nam: str, nam_xem: int | None = None) -> dict:
+CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ"})
+
+
+def lap(ls: dict, can_nam: str, nam_xem: int | None = None, nho: bool = False) -> dict:
     """`ls` = hoidap.tuvi.tom_tat(lá số); `can_nam` = can năm sinh (âm lịch dùng để an lá); `nam_xem` = năm âm
-    lịch muốn xem tứ hoá lưu niên (tuỳ chọn)."""
+    lịch muốn xem tứ hoá lưu niên (tuỳ chọn). `nho` (DUYET-6, TUOI-16): người đọc chưa đủ 16 tuổi tròn → thẻ nổi bật
+    không có đường đi / đến cung Phu Thê, Tử Nữ và không có chuỗi Kỵ chuyển Kỵ (như chương Đường bay và Bản đồ 12 cung)."""
     cung = ls["cung"]
     chi_lai = ph.lai_nhan(can_nam)
     c_lai = next((c for c in cung if c["chi"] == chi_lai), None)
@@ -430,8 +434,8 @@ def lap(ls: dict, can_nam: str, nam_xem: int | None = None) -> dict:
         "duong_bay": duong,
         "tu_hoa": [d for d in duong if d["tu_hoa"]],
         "vao_menh": [d for d in duong if d["den_cung"] == "Mệnh"],
-        "noi_bat": chon_noi_bat(duong),
-        "chuoi_chuyen_ky": _luan_chuoi_chuyen_ky(cung),
+        "noi_bat": chon_noi_bat([d for d in duong if not (nho and {d["tu_cung"], d["den_cung"]} & CUNG_NGUOI_LON)]),
+        "chuoi_chuyen_ky": [] if nho else _luan_chuoi_chuyen_ky(cung),
         "luu_nien": None,
         "phai": phai(),
         "luu_y": luu_y(),

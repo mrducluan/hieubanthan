@@ -20,7 +20,7 @@
     },
     "hop_tham": {
       "ten": "Reading two charts together",
-      "giai_thich": "The other person's birth-year stem sends the four transformations into your chart, to see which areas of your life they tend to touch. This part only describes where the two of you meet; it does not score a match."
+      "giai_thich": "The other person's birth-year stem sends the four transformations into your chart, to see which areas of your life they tend to touch. The flight paths only describe where the two of you meet; the 0–100 match score is a separate part, for reference only."
     },
     "dinh_gio": {
       "ten": "Checking your birth hour",
@@ -69,7 +69,7 @@
         "viec_nen_lam": "Track the income that comes from {chu_tu} separately in your budget, so you know what it is worth to you."
       },
       "Tật Ách": {
-        "y": "{Chu_tu} makes you feel well and relaxed, but too much fun can throw off your eating and sleeping times.",
+        "y": "{Chu_tu} helps you feel more at ease and relaxed, but too much fun can throw off your eating and sleeping times.",
         "viec_nen_lam": "While {chu_tu} is going well, keep a fixed bedtime; do not stay up late just because you are in the mood."
       },
       "Thiên Di": {
@@ -112,7 +112,7 @@
       },
       "Tử Nữ": {
         "y": "{Chu_tu} makes you expect a lot from your children, your students or your own small projects.",
-        "viec_nen_lam": "Give your child one part of {chu_tu} to handle and let them choose how to do it."
+        "viec_nen_lam": "In {chu_tu}, if something involves your children or students, say clearly what you hope for, then let them choose how to do it."
       },
       "Tài Bạch": {
         "y": "{Chu_tu} gives you the drive to earn money; you are good at finding a way when you need to.",
@@ -303,7 +303,7 @@
       "cau_tu_soi": "Have you said yes to something about money lately just because it was awkward to say no?"
     },
     {
-      "tieu_de": "Money comes in, then leaves on its own",
+      "tieu_de": "Money tends to follow hasty decisions out",
       "nghia": "You can earn, but money tends to leave through your own quick decisions rather than because of other people.",
       "viec_nen_lam": "Move some savings aside as soon as income arrives, and wait a day before large purchases.",
       "cau_tu_soi": "Which recent purchase did you decide quickly and then regret?"
@@ -397,7 +397,7 @@
       "theo_cung_phat": {
         "Mệnh": {
           "tieu_de": "Out in the world you worry and tire yourself",
-          "nghia": "Each time you go out or enter a new place, you put a lot of pressure on yourself; you often come home more tired than others.",
+          "nghia": "Each time you go out or enter a new place, you put a lot of pressure on yourself; you may come home more tired than you expected.",
           "viec_nen_lam": "Before going somewhere new, write down three things you need to do there; once those three are done, that is enough.",
           "cau_tu_soi": "In an unfamiliar place, what tires you the most?"
         },
@@ -427,7 +427,7 @@
         },
         "Tật Ách": {
           "tieu_de": "Travel easily drains your energy",
-          "nghia": "Long trips, moving or time-zone changes tire you more than others; your energy suits a steady rhythm.",
+          "nghia": "Long trips, moving or time-zone changes can upset your eating and sleeping times; a steady daily routine suits you.",
           "viec_nen_lam": "When you travel, bring familiar things, sleep well the first night, and do not schedule heavy tasks for the first day.",
           "cau_tu_soi": "After a long trip, how many days do you need to get your rhythm back?"
         },
@@ -506,8 +506,8 @@
       "cau_tu_soi": "Which task are you taking on only because it came easily?"
     },
     {
-      "tieu_de": "Worrying alone in a relationship",
-      "nghia": "You tend to read into things and keep your feelings to yourself in love; snags usually come from what has not been said.",
+      "tieu_de": "Love life tends to tangle on its own",
+      "nghia": "Your love life tends to hit snags on its own: one of you keeps things inside, and both of your feelings rise and fall without being said.",
       "viec_nen_lam": "Say how you feel, starting with \"I feel\", instead of waiting for the other person to understand on their own.",
       "cau_tu_soi": "What do you hope your partner understands that you have never said?"
     },
@@ -569,7 +569,7 @@
     "ly_do": {
       "chong_ky": "The month's Hua Ji (star {sao}) falls in the {cung}, on the same axis as the year's Hua Ji (in this very palace or the opposite one): this area may need more effort this month.",
       "song_loc": "The month's Hua Lu (star {sao}) and the year's Hua Lu both fall in the {cung}: the door to good things in this area opens wider.",
-      "loc_nhap_cung_chinh": "The month's Hua Lu flies into the {cung} through the star {sao}: the area you are watching gets more opportunities.",
+      "loc_nhap_cung_chinh": "The month's Hua Lu flies into the {cung} through the star {sao}: matters of this palace get more opportunities this month.",
       "ky_xung_cung_chinh": "The month's Hua Ji sits on the star {sao}, facing the {cung} from the opposite palace: things in this area need more careful preparation.",
       "ky_nhap_cung_chinh": "The month's Hua Ji (star {sao}) falls straight into the {cung}: this area is where things are most likely to snag this month, so go slowly and clearly.",
       "khoa_giai": "Hua Ke on the star {sao}, in the {cung}, helps loosen the snag: someone is likely to explain or help."
@@ -623,7 +623,10 @@
           "can_than": {
             "ket_luan": "A month to be clear with siblings and close friends",
             "viec": "Be clear about money with people close to you",
-            "nen_lam": "If you lend money to or invest with siblings or close friends, write down the amount and the repayment date. Saying it plainly at the start saves hurt feelings later."
+            "nen_lam": "If you lend money to or invest with siblings or close friends, write down the amount and the repayment date. Saying it plainly at the start saves hurt feelings later.",
+            "nho": {
+              "nen_lam": "When you lend things to siblings or close friends, say clearly when they should give them back. If something upsets you, say it plainly and gently."
+            }
           }
         }
       },
@@ -644,7 +647,7 @@
           "binh": {
             "ket_luan": "An even month, good for tending the relationship",
             "viec": "Keep up small daily kindnesses",
-            "nen_lam": "Check in every day, share the housework, remember the dates that matter to you both. No big decisions needed yet."
+            "nen_lam": "Small gestures of care every day, remember the dates that matter to you both; if you are single, keep meeting people at your usual pace. No big decisions needed yet."
           },
           "can_than": {
             "ket_luan": "A month to speak slowly and listen more in love",
@@ -691,17 +694,32 @@
           "thuan": {
             "ket_luan": "A good month for money",
             "viec": "Find extra income, collect what you are owed",
-            "nen_lam": "Propose a price rise, take on extra work, remind people who still owe you. When money comes in, set part of it aside that same day."
+            "nen_lam": "Propose a price rise, take on extra work, remind people who still owe you. When money comes in, set part of it aside that same day.",
+            "nho": {
+              "ket_luan": "A good month to practice keeping your pocket money",
+              "viec": "Practice saving a small amount",
+              "nen_lam": "When you get gift money or pocket money, set part of it aside right away. A good time to practice writing down what you spend on."
+            }
           },
           "binh": {
             "ket_luan": "An even month, good for sorting out your spending",
             "viec": "Track and reorganize spending",
-            "nen_lam": "Record your spending this month and cut one thing you do not need. No need to put money into anything new yet."
+            "nen_lam": "Record your spending this month and cut one thing you do not need. No need to put money into anything new yet.",
+            "nho": {
+              "ket_luan": "An even month, good for practicing planned spending",
+              "viec": "Write down what you have spent",
+              "nen_lam": "Write down what you spend each week, and skip one snack or toy you do not need yet. No need to buy anything big."
+            }
           },
           "can_than": {
             "ket_luan": "A month to keep a tight hold on money",
             "viec": "Slow down on big expenses",
-            "nen_lam": "Big purchases, lending or new investments should wait a few more weeks. Read contracts carefully and keep a reserve. This is not investment advice."
+            "nen_lam": "Big purchases, lending or new investments should wait a few more weeks. Read contracts carefully and keep a reserve. This is not investment advice.",
+            "nho": {
+              "ket_luan": "A month to look after your money and things carefully",
+              "viec": "Be careful with money and expensive things",
+              "nen_lam": "Ask your parents before buying something expensive or lending money to a friend. Keep your phone, wallet and school things in a safe place."
+            }
           }
         }
       },
@@ -743,17 +761,26 @@
           "thuan": {
             "ket_luan": "A month for going out and widening your circle",
             "viec": "Go out and widen your circle",
-            "nen_lam": "Meet partners, go to events, take on work somewhere new. Strangers are likely to bring good news this month."
+            "nen_lam": "Meet partners, go to events, take on work somewhere new. Strangers are likely to bring good news this month.",
+            "nho": {
+              "nen_lam": "A good time for field trips, activities outside school, and meeting new friends through people you trust."
+            }
           },
           "binh": {
             "ket_luan": "An even month, with a moderate amount of travel",
             "viec": "Travel in moderation, keep existing ties",
-            "nen_lam": "Plan ahead wherever you go, and stay in touch with people you know elsewhere. No need to change jobs or relocate yet."
+            "nen_lam": "Plan ahead wherever you go, and stay in touch with people you know elsewhere. No need to change jobs or relocate yet.",
+            "nho": {
+              "nen_lam": "Plan ahead wherever you go and stay in touch with your family. No need to change schools or tutoring classes yet."
+            }
           },
           "can_than": {
             "ket_luan": "A month when travel and new people need careful preparation",
             "viec": "Prepare well before traveling far",
-            "nen_lam": "Check your papers, schedule and the weather before you go. Business offers from people you have just met deserve a closer look."
+            "nen_lam": "Check your papers, schedule and the weather before you go. Business offers from people you have just met deserve a closer look.",
+            "nho": {
+              "nen_lam": "Tell your parents where you are going, and check the plan and the weather first. If someone you just met invites you somewhere, ask an adult."
+            }
           }
         }
       },
@@ -779,7 +806,10 @@
           "can_than": {
             "ket_luan": "A month to be clear when working together",
             "viec": "Divide shared work clearly",
-            "nen_lam": "Write down who does what and by when. Think twice before guaranteeing a loan or lending things or money this month."
+            "nen_lam": "Write down who does what and by when. Think twice before guaranteeing a loan or lending things or money this month.",
+            "nho": {
+              "nen_lam": "Write down who borrowed what and when they will give it back. This month, ask your parents before lending things or money to friends."
+            }
           }
         }
       },
@@ -795,17 +825,32 @@
           "thuan": {
             "ket_luan": "A good month for work",
             "viec": "Propose ideas, take on new work",
-            "nen_lam": "Present your ideas, ask for more responsibility, apply for a new position. The effort you put in this month is likely to be noticed."
+            "nen_lam": "Present your ideas, ask for more responsibility, apply for a new position. The effort you put in this month is likely to be noticed.",
+            "nho": {
+              "ket_luan": "A good month for schoolwork",
+              "viec": "Take on extra tasks in class and at school",
+              "nen_lam": "Volunteer for a presentation or join a school activity. Your effort this month is likely to be noticed by your teachers."
+            }
           },
           "binh": {
             "ket_luan": "An even month, good for consolidating the work you have",
             "viec": "Consolidate the work you have",
-            "nen_lam": "Finish outstanding tasks, rework your methods, learn one small new skill. No need to switch jobs yet."
+            "nen_lam": "Finish outstanding tasks, rework your methods, learn one small new skill. No need to switch jobs yet.",
+            "nho": {
+              "ket_luan": "An even month, good for firming up what you are learning",
+              "viec": "Review the lessons you are on",
+              "nen_lam": "Finish leftover homework, tidy your study corner and plan the week's study time. No need to change tutoring classes or study methods yet."
+            }
           },
           "can_than": {
             "ket_luan": "A month to work slowly and surely",
             "viec": "Work slowly and surely",
-            "nen_lam": "Double-check figures and documents before sending them. If you want to change jobs, prepare well; do not decide while you are annoyed."
+            "nen_lam": "Double-check figures and documents before sending them. If you want to change jobs, prepare well; do not decide while you are annoyed.",
+            "nho": {
+              "ket_luan": "A month to study slowly and steadily",
+              "viec": "Study slowly and steadily",
+              "nen_lam": "Read questions carefully and check your work before handing it in. If you feel you are falling behind, tell your teachers or parents early instead of waiting until right before exams."
+            }
           }
         }
       },
@@ -821,17 +866,32 @@
           "thuan": {
             "ket_luan": "A good month for home and housing",
             "viec": "Take care of the home, fix up your space",
-            "nen_lam": "Repair what is broken, buy what you need, view homes if you are planning to buy or rent. Home tasks go smoothly this month."
+            "nen_lam": "Repair what is broken, buy what you need, view homes if you are planning to buy or rent. Home tasks go smoothly this month.",
+            "nho": {
+              "ket_luan": "A good month to take care of your own corner at home",
+              "viec": "Tidy and rearrange your study and sleeping corner",
+              "nen_lam": "Rearrange your desk and closet, and help your parents with one household chore. Home is likely to feel cheerful this month."
+            }
           },
           "binh": {
             "ket_luan": "An even month, good for tidying up and keeping house routines",
             "viec": "Tidy up, keep the household routine",
-            "nen_lam": "Tidy one corner of the house and have dinner with your family. No hurry to buy or sell property."
+            "nen_lam": "Tidy one corner of the house and have dinner with your family. No hurry to buy or sell property.",
+            "nho": {
+              "ket_luan": "An even month, good for keeping home routines",
+              "viec": "Keep your daily routine at home",
+              "nen_lam": "Tidy one corner of the house, eat dinner with the family, and keep a regular bedtime. No big changes needed this month."
+            }
           },
           "can_than": {
             "ket_luan": "A month to look carefully at property matters",
             "viec": "Check property papers carefully",
-            "nen_lam": "If you are buying, selling or renting, read the contract carefully and ask someone who knows. If there is disagreement at home, speak gently and take it slowly."
+            "nen_lam": "If you are buying, selling or renting, read the contract carefully and ask someone who knows. If there is disagreement at home, speak gently and take it slowly.",
+            "nho": {
+              "ket_luan": "A month to give and take at home",
+              "viec": "Speak gently with your family",
+              "nen_lam": "If you disagree with siblings or parents, say it gently and take your time. Take care of things around the house, and be careful with electricity and water."
+            }
           }
         }
       },
@@ -873,7 +933,11 @@
           "thuan": {
             "ket_luan": "A month when elders and bosses readily support you",
             "viec": "Ask for advice from those ahead of you, handle paperwork",
-            "nen_lam": "Meet your boss to present your case, submit applications, sit exams, apply for permits. Elders are likely to lend a hand this month."
+            "nen_lam": "Meet your boss to present your case, submit applications, sit exams, apply for permits. Elders are likely to lend a hand this month.",
+            "nho": {
+              "ket_luan": "A month when parents and teachers readily support you",
+              "nen_lam": "A good time to ask teachers about what you do not understand, hand in applications and take exams. Your parents are likely to lend you a hand this month."
+            }
           },
           "binh": {
             "ket_luan": "An even month, good for visiting parents and sorting papers",
@@ -883,9 +947,13 @@
           "can_than": {
             "ket_luan": "A month to be careful with paperwork and with what you say to those above you",
             "viec": "Be careful with papers and with what you say to those above you",
-            "nen_lam": "Read carefully before you sign and keep copies. If you disagree with parents or bosses, wait for a calm moment to talk."
+            "nen_lam": "Read carefully before you sign and keep copies. If you disagree with parents or bosses, wait for a calm moment to talk.",
+            "nho": {
+              "nen_lam": "Check tests and school paperwork carefully. If you disagree with parents or teachers, wait for a calm moment to talk."
+            }
           }
-        }
+        },
+        "chu_de_nho": "This month, parents, teachers and school paperwork come up."
       }
     },
     "loc_dich": {
@@ -911,7 +979,7 @@
       },
       "Tật Ách": {
         "tieu_de": "Your energy comes back more easily",
-        "noi_dung": "Your body recovers more easily after tiring days, a good time to start healthy habits; your mood is lighter."
+        "noi_dung": "A good month to rest up after tiring days and start one good habit; your mood is likely to feel lighter."
       },
       "Thiên Di": {
         "tieu_de": "Going out brings luck",
@@ -935,7 +1003,11 @@
       },
       "Phụ Mẫu": {
         "tieu_de": "Elders and bosses support you",
-        "noi_dung": "Parents, bosses and teachers readily help; paperwork and exams go through easily."
+        "noi_dung": "Parents, bosses and teachers readily help; paperwork and exams go through easily.",
+        "nho": {
+          "tieu_de": "Parents and teachers support you",
+          "noi_dung": "Parents and teachers readily help; paperwork and exams go through easily."
+        }
       }
     },
     "ky_dich": {
@@ -977,7 +1049,10 @@
       "Nô Bộc": {
         "tieu_de": "Shared work may go off track",
         "noi_dung": "Friends or colleagues may annoy you or fail to keep their word.",
-        "huong_xu_ly": "Write down each person's share of the work, and avoid co-signing or lending."
+        "huong_xu_ly": "Write down each person's share of the work, and avoid co-signing or lending.",
+        "nho": {
+          "huong_xu_ly": "In group work, write down each person's part; ask your parents before lending things or money to a friend."
+        }
       },
       "Quan Lộc": {
         "tieu_de": "Work under a lot of pressure",
@@ -997,7 +1072,10 @@
       "Phụ Mẫu": {
         "tieu_de": "Paperwork and those above you may snag",
         "noi_dung": "Paperwork may have gaps; you and your parents or boss may see things differently.",
-        "huong_xu_ly": "Read carefully before signing, keep copies, and choose a calm moment to talk."
+        "huong_xu_ly": "Read carefully before signing, keep copies, and choose a calm moment to talk.",
+        "nho": {
+          "noi_dung": "School paperwork may have gaps; you and your parents or teachers may see things differently."
+        }
       }
     },
     "ky_xung": {
@@ -1051,6 +1129,7 @@
       "ca_ba_can_than": "All three months call for a slower pace; {thang} has the fewest snags, and {mang} is where things can move forward.",
       "khong_diem_sang": "No month stands out as favorable; {thang} has the fewest snags and suits finishing what is in progress.",
       "tieu_de_tiep": "{ket_luan}, carrying on from last month",
+      "tieu_de_lap": "{ket_luan}, same as {thang}",
       "them": "On top of that, {cau}."
     },
     "noi_tiep": {
@@ -1081,7 +1160,7 @@
       "The two-person score is only a reference, based on folk rules and the Zi Wei Dou Shu and Eight Mansions books; the flight paths show which areas of life the two of you tend to touch.",
       "Hua Ji here marks a place to talk things through carefully, not a reason to drift apart.",
       "A real relationship comes from how the two of you treat each other every day; the chart is just one angle to talk about together.",
-      "The other person's birth date is only used for the calculation and is not stored."
+      "The server only uses the other person's birth date for the calculation and does not store it; the details stay on this device only if you choose to save them."
     ]
   },
   "dinh_gio": {
@@ -1250,7 +1329,7 @@
         "Travel Palace Self-Hua Ji",
         "Annual Four Transformations"
       ],
-      "cach_ghep": "The Southern school gauges how strong your urge for change is (Tian Ma, Po Jun, Tian Ji, Xun/Jie Void, Body Palace); Flying Star reads whether career momentum this year flows smoothly or meets drag. Both appear side by side with preparation steps for staying or leaving—the choice stays yours."
+      "cach_ghep": "The Southern school gauges how strong your urge for change is (Tian Ma, Po Jun, Tian Ji, Xun/Jie Void); Flying Star reads whether career momentum this year flows smoothly or meets drag. Both appear side by side, and the choice stays yours."
     },
     {
       "ten": "Money ahead: earning and keeping",
@@ -1269,7 +1348,7 @@
         "Parents–Health axis",
         "Wen Qu or Wen Chang with Hua Ji"
       ],
-      "cach_ghep": "Focuses solely on how parents can support study rhythm and which months benefit from a lighter touch—never predicting exam scores or choosing schools and careers for a child. For deeper nuance, read the child's own chart."
+      "cach_ghep": "Focuses only on how parents can stand by their child and what this year touches in the areas of children and study. It never predicts exam scores or chooses schools and careers for a child. For more detail, read the child's own chart."
     },
     {
       "ten": "Weighing a tough choice",
@@ -1277,7 +1356,7 @@
         "Option palace flying Hua Lu or Hua Ke to Life, Wealth, or Property",
         "Option palace flying Hua Ji opposing Life or Wealth"
       ],
-      "cach_ghep": "Each option is mapped to its relevant palace, presenting the transformation path as one lens to weigh alongside reflection prompts—never declaring one path right or telling you to abandon another."
+      "cach_ghep": "The answer lists the flight paths that touch the area you asked about, along with money, home, friends and inner life, as one angle to weigh, with reflection prompts. It never declares one option right or tells you to drop another entirely."
     },
     {
       "ten": "What to watch over the next three months",
@@ -1286,7 +1365,7 @@
         "Annual and monthly Hua Ji stacking",
         "Annual and monthly Double Hua Lu"
       ],
-      "cach_ghep": "Uses a three-month cadence: each month gets a Favorable, Balanced, or Take Care outlook with clear reasoning, action steps, and a self-check prompt. Southern-school annual stars provide context without forcing event dates."
+      "cach_ghep": "Uses a three-month cadence: each month gets a Favorable, Balanced, or Take Care outlook with clear reasoning, action steps, and a self-check prompt. These are monthly themes; they do not pin down the month an event happens."
     },
     {
       "ten": "Choosing timing for a launch, signing, or major move",
@@ -1323,7 +1402,7 @@
     },
     "loc_chuyen_ky": {
       "tieu_de": "Momentum from {ngan_a} to {ngan_b} calls for steady guardrails on {ngan_c}",
-      "nghia": "An opening sparked by {ma_a} brings opportunity to {ma_b}, yet can quietly pull extra strain or worry onto {ma_c}.",
+      "nghia": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results then gather in {ma_c}: that is where you collect, and also what you need to look after.",
       "viec_nen_lam": "Welcome the upside in {ngan_b}, while setting clear time and budget caps on {ngan_c} so your gains stay intact.",
       "can_cu": "Hua Lu Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Lu ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung}"
     }

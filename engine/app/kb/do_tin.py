@@ -387,6 +387,12 @@ DUYET: dict[str, dict] = {
        for f in ("tuvi_luan_hoi_kb.json", "battu_luan_hoi_kb.json", "tuvi_y_bo_sung.json", "tuvi_phi_hoa_luong_672.json",
                  "tuvi_trung_chau_60_tinh_he.json", "tuvi_tu_van_thai_tue.json", "battu_trich_thien_tuy_bo_chu.json",
                  "battu_thien_ly_menh_cao.json")},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16",
+           "bao_cao": "docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md",
+           "ghi_chu": "DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, "
+                      "thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 "
+                      "(bảng câu đổi ở báo cáo)"}
+       for f in ("tuvi_phi_hoa_kb.json", "chu_y_kb.json", "suc_khoe_kb.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
     "kinhdich_tra_loi.json": {"kieu": "may_soat_noi_dung", "ngay": "2026-12-15", "ty_le_mau": 0.03,

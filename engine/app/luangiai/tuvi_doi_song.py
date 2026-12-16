@@ -983,8 +983,7 @@ def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date,
         nhip = nhip3.lap(sinh, ngay_xem, sinh.get("luu_nguyet") or ln.MAC_DINH, ls=ls)
     except (ValueError, StopIteration):
         nhip = None
-    if nhip and nho:                                     # TUOI-16b: câu tóm ba tháng không gọi tên mảng con cái
-        nhip["tom_tat_3_thang"] = nhip3.tom_tat_ba_thang(nhip["thang"], nho=True)
+    # TUOI-16b / DUYET-6: nhip3.lap tự xét tuổi tròn ở ngày xem (câu tóm, hộp, tiêu đề tháng).
     # NHIP-2: mỗi tháng đã có lời riêng (kết luận + việc nên làm theo cung tháng × mức) nên không còn gộp tháng.
     # Mã kiểm chứng theo CUNG tháng + mức + lý do đầu (trước đây theo số thứ tự tháng trong khung — vô nghĩa khi so).
     for i, t in enumerate((nhip or {}).get("thang", []), 1):
@@ -1471,7 +1470,7 @@ def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
 
 # ------------------------------------------------------------------ điểm vào
 @kh.vi_quyet_dinh
-def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
+def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, ls: dict | None = None, vh: dict | None = None, y_bo_sung: bool = True,
         tom_y_phai: bool = True, tan_bien: bool = False, cach_doc: bool = True, gon_tre: bool = False) -> dict:
     """`gon_tre` (DUYET-2, chủ dự án chọn phương án a 2026-12-15): bài Luận giải toàn bộ cho người chưa đủ 16 tuổi chỉ giữ
@@ -1565,7 +1564,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
         yb.them_vao(ds, bs, hoc)
     # CY-1: "Năm nên chú ý {mảng} hơn" ở các chương mảng đời (cùng thang SK-1, cung theo mảng) — sau cốt lõi, không đổi mức.
     cyn.ap(ds, "tuvi", lambda m: cyn.tuvi_nam(ls, nam_am_xem, nam_am_sinh, m, sl, dong={g["nam"]: g for g in dong}),
-           lambda ch, mg, ly: _ma("ds", ch, "chu_y", mg, ly), _hop, hoc, tuoi=vh["tuoi_mu"] - 1,
+           lambda ch, mg, ly: _ma("ds", ch, "chu_y", mg, ly), _hop, hoc, tuoi=hc.tuoi_tron(sinh["ngay"], ngay_xem),
            toi_da_hop=TOI_DA_HOP, toi_da_them=yb.TOI_DA_HOP_MOI)
     # EN-2 mục 5: hộp lời theo tuổi + tình trạng (người dùng tự chọn) ở 5 chương — sau khi chọn cốt lõi (không vào cốt lõi).
     # HC-2: tình trạng · con cái · công việc người dùng tự khai (không lưu, không ra đầu ra; bỏ giá trị không hợp tuổi)
@@ -1603,3 +1602,12 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = Non
                   **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "tuoi_mu": vh["tuoi_mu"], "ngay_xem": ngay_xem.isoformat(),
                   **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem)), **kb.meta()})
+
+
+def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:
+    """Bọc `_lap`: DUYET-6 (TUOI-16) — người được xem chưa đủ 16 tuổi tròn ở ngày xem thì mọi câu sức khoẻ trong bài
+    không kèm tên bệnh SK-2 (`suc_khoe_kb.khong_benh`)."""
+    ngay = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+    d0 = sinh["ngay"]
+    with skn.kb.khong_benh(hc.tuoi_tron(d0 if isinstance(d0, dt.date) else d0.date(), ngay) < config.TUOI_NGUOI_LON):
+        return _lap(sinh, ngay_xem, *a, **k)
