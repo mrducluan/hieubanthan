@@ -23,10 +23,12 @@ export function useBatDauDoc(moDun: string, sanSang: boolean): void {
 import { MocDocXong } from "./MocDocXong";
 export { MocDocXong };
 
-export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = false, khongGopY = false }: {
+export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = false, khongGopY = false, khongMoc = false }: {
   moDun: string; cauHoi?: string; chiaSe?: ReactNode;
   /** Trang đã có ô góp ý riêng phía trên (vd /than-so góp ý sau Chân dung) → không hiện ô thứ hai. */
   khongGopY?: boolean;
+  /** Mốc "đọc xong" đã đặt riêng ở chỗ khác (vd /bat-tu: ngay sau bài luận, còn góp ý + CTA ở cuối trang). */
+  khongMoc?: boolean;
   /** KC-3/KC-5: mã ý định (chung hoặc riêng của mảng) / gợi mở sẵn từ bài đọc → khối CTA cuối bài. */
   maYDinh?: string | null; goiMo?: GoiMo | null; khongCta?: boolean;
 }) {
@@ -34,7 +36,7 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
   const en = useNgonNgu().ngonNgu === "en";
   return (
     <section aria-label={c("cuoi.gop_y")} className="mt-10 space-y-6">
-      <MocDocXong moDun={moDun} />
+      {!khongMoc && <MocDocXong moDun={moDun} />}
       {!khongGopY && <GopY moDun={moDun} cauHoi={cauHoi} />}
       {chiaSe}
       {/* Hợp nhất CTA-1 + KC-5: (1) KC-3 gợi mở theo ĐÚNG nỗi băn khoăn người dùng vừa hỏi (chỉ khi bài đọc có ý định);

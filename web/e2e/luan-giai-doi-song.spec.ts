@@ -420,6 +420,9 @@ test("Trục 1 điện thoại: thanh 'Chương x/13' dính dưới thanh đầu
   await ml.scrollIntoViewIfNeeded();
   await expect(ml.getByTestId("lg-chu-thich-muc")).toBeVisible();
   await expect(ml.getByTestId("lg-chu-thich-muc")).toContainText("mức của chương");
+  // BT-UI3: điện thoại gập danh sách chương sau một nút (dưới đã có thẻ chương gập + thanh dính) → mở ra mới thấy 13 dòng.
+  await expect(ml.getByRole("link")).toHaveCount(0);
+  await ml.getByTestId("lg-muc-luc-nut").click();
   await expect(ml.getByRole("link").locator(".cham-muc").first()).toHaveAttribute("title", /Thuận lợi|Cân bằng|Cần lưu ý/);
   await expect(thanh).toBeHidden();
   await page.getByTestId(`lg-chuong-${BC.chuong[0]!.ma}`).getByTestId("tom-tat").scrollIntoViewIfNeeded();
@@ -439,7 +442,7 @@ test("Trục 1 điện thoại: thanh 'Chương x/13' dính dưới thanh đầu
   const rong = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(rong[0]).toBeLessThanOrEqual(rong[1]!);
   // Cuộn ngược lên mục lục đầu báo cáo → thanh dính ẩn lại.
-  await ml.scrollIntoViewIfNeeded();
+  await ml.evaluate((e) => e.scrollIntoView({ block: "start" }));
   await expect(thanh).toBeHidden();
 });
 

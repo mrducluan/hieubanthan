@@ -135,31 +135,37 @@ export function BanDoNguoi({ ds, moDun, soChuong, tenChuong, onMo }: {
   );
 }
 
+/** Một chiều quan hệ ("Bạn với họ" / "Họ với bạn"): nhãn nằm TRÊN, lời chiếm trọn bề ngang thẻ, vạch màu bên trái. */
+function ChieuQuanHe({ nhan, Icon, lop, ds, testId }: { nhan: string; Icon: LucideIcon; lop: string; ds: string[]; testId: string }) {
+  return (
+    <div className={cn("rounded-xl border-l-2 bg-surface/40 py-2 pl-3 pr-3", lop)} data-testid={testId}>
+      <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-fg-faint">
+        <Icon className="size-3.5" aria-hidden /> {nhan}
+      </p>
+      <p className="mt-1 text-[0.95rem] leading-relaxed text-fg-muted">{ds.join(" ")}</p>
+    </div>
+  );
+}
+
 function ChiTietNguoi({ n, thuatNgu }: { n: NguoiQuanh; thuatNgu?: ThuatNgu[] }) {
   const { c: chu } = useChuBaoCao();
   return (
     <>
-      {n.chan_dung && <p className="mt-2 leading-relaxed text-fg">{n.chan_dung}</p>}
+      {n.chan_dung && <p className="mt-3 text-[1.02rem] leading-relaxed text-fg">{n.chan_dung}</p>}
       {n.song_chung && (
-        <p className="mt-1.5 text-sm leading-relaxed text-fg-muted"><b className="font-semibold text-fg">{chu("lh.song_chung")}</b> {n.song_chung}</p>
+        <p className="mt-2 text-sm leading-relaxed text-fg-muted"><b className="font-semibold text-fg">{chu("lh.song_chung")}</b> {n.song_chung}</p>
       )}
-      {(n.ban_voi_ho?.length ?? 0) > 0 && (
-        <p className="mt-2 flex gap-2 text-sm leading-relaxed text-fg-muted" data-testid="nguoi-ban-voi-ho">
-          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wide text-fg-faint">
-            {chu("lh.ban_voi_ho")} <ArrowRight className="size-3.5" aria-hidden />
-          </span>
-          <span>{n.ban_voi_ho!.join(" ")}</span>
-        </p>
+      {((n.ban_voi_ho?.length ?? 0) > 0 || (n.ho_voi_ban?.length ?? 0) > 0) && (
+        <div className="mt-3 space-y-2">
+          {(n.ban_voi_ho?.length ?? 0) > 0 && (
+            <ChieuQuanHe nhan={chu("lh.ban_voi_ho")} Icon={ArrowRight} lop="border-jade/70" ds={n.ban_voi_ho!} testId="nguoi-ban-voi-ho" />
+          )}
+          {(n.ho_voi_ban?.length ?? 0) > 0 && (
+            <ChieuQuanHe nhan={chu("lh.ho_voi_ban")} Icon={ArrowLeft} lop="border-gold/70" ds={n.ho_voi_ban!} testId="nguoi-ho-voi-ban" />
+          )}
+        </div>
       )}
-      {(n.ho_voi_ban?.length ?? 0) > 0 && (
-        <p className="mt-2 flex gap-2 text-sm leading-relaxed text-fg-muted" data-testid="nguoi-ho-voi-ban">
-          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wide text-fg-faint">
-            {chu("lh.ho_voi_ban")} <ArrowLeft className="size-3.5" aria-hidden />
-          </span>
-          <span>{n.ho_voi_ban!.join(" ")}</span>
-        </p>
-      )}
-      <ViSao canCu={n.can_cu} thuatNgu={thuatNgu} nho />
+      <div className="mt-auto pt-2"><ViSao canCu={n.can_cu} thuatNgu={thuatNgu} nho /></div>
     </>
   );
 }
@@ -419,13 +425,13 @@ export function LuanHoiDau({ lh, moDun, chuong, thuatNgu }: { lh: LuanHoi; moDun
       {lh.nguoi.length > 0 && (
         <div className="mt-5" data-testid="lh-nguoi">
           <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{chu("lh.nguoi_td")}</h4>
-          <div className={cn("mt-3 grid grid-cols-1 gap-3", lh.nguoi.length > 1 && "md:grid-cols-2", lh.nguoi.length > 2 && "xl:grid-cols-3")}>
+          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-3 max-xl:[&>*:last-child:nth-child(odd)]:col-span-full">
             {lh.nguoi.map((n) => (
-              <div key={n.ma} className="min-w-0 rounded-2xl border border-line/70 p-4" data-testid="lh-the-nguoi" data-ma={n.ma}>
-                <p className="flex flex-wrap items-center gap-2">
-                  <span className="font-serif text-lg">{n.ten}</span>
-                  <span data-muc={n.muc} className="chip-muc rounded-full px-2 py-0 text-xs">{n.nhan_muc}</span>
-                </p>
+              <div key={n.ma} className="flex min-w-0 flex-col rounded-2xl border border-line/70 bg-surface/30 p-4 sm:p-5" data-testid="lh-the-nguoi" data-ma={n.ma}>
+                <div className="flex items-start justify-between gap-3 border-b border-line/50 pb-2.5">
+                  <span className="font-serif text-xl leading-tight">{n.ten}</span>
+                  <span data-muc={n.muc} className="chip-muc shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium">{n.nhan_muc}</span>
+                </div>
                 <ChiTietNguoi n={n} thuatNgu={thuatNgu} />
               </div>
             ))}

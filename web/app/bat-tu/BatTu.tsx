@@ -13,13 +13,14 @@ import {
   Download, Layers, MessageCircleQuestion, Moon, ScrollText, Sparkles, TableProperties,
 } from "lucide-react";
 import { KhungChat } from "@/components/hoi/KhungChat";
-import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
+import { CuoiBaiDoc, MocDocXong, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { BangTuTru, DaiVanLuuNien, DungThan, NguGiacNguHanh, VongDiaChi } from "@/components/huyen-hoc/BatTuTrucQuan";
 import { DauMang } from "@/components/huyen-hoc/KhungMang";
 import { NutXuongForm } from "@/components/huyen-hoc/NutXuongForm";
 import { MoiLapLaSo } from "@/components/huyen-hoc/MoiLapLaSo";
 import { ChipPhai, DongGhiChu, DongPhai, KhungPhai, type PhaiDangDung } from "@/components/huyen-hoc/KhungPhai";
 import { BanDoBatTu } from "@/components/huyen-hoc/BanDoBatTu";
+import { MangBanKhoan } from "@/components/huyen-hoc/MangBanKhoan";
 import { TrucBayGioBatTu } from "@/components/huyen-hoc/TrucBayGioBatTu";
 import { ThanhMucLucNhanh, type MucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
 import { LaSoNoi } from "@/components/huyen-hoc/LaSoNoi";
@@ -105,7 +106,7 @@ export function BatTu() {
   };
 
   useBatDauDoc("battu", Boolean(ls));
-  const dau = <DauMang Icon={Layers} hinh="bat-tu" ten={cb("dau.ten")} mo_ta={cb("dau.mo_ta")}><NutXuongForm moDun="battu" /></DauMang>;
+  const dau = <DauMang Icon={Layers} hinh="bat-tu" gon={Boolean(ls)} ten={cb("dau.ten")} mo_ta={cb("dau.mo_ta")}><NutXuongForm moDun="battu" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={cb("dang_tai")} /></div>;
@@ -178,6 +179,7 @@ export function BatTu() {
               </p>
               {ls.loi_thuong?.chan_dung && <p className="font-serif text-xl leading-snug sm:text-2xl">{ls.loi_thuong.chan_dung}</p>}
               {ls.loi_thuong?.cau_tu_soi && <p className="text-sm italic text-moon">“{ls.loi_thuong.cau_tu_soi}”</p>}
+              {!en && <MangBanKhoan moDun="battu" tieuDe={cb("gs.ban_khoan")} />}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
                 <Button asChild size="lg" className="h-auto max-w-full whitespace-normal py-3 text-center">
                   <a href="#luan-giai" data-testid="bat-tu-den-luan-giai"
@@ -215,8 +217,8 @@ export function BatTu() {
           <CachChinhBatTu.Provider value={{ cach: cachChinh }}>
             <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
           </CachChinhBatTu.Provider>
-          {/* Mốc "đọc xong" + góp ý ở ngay cuối bài luận (Gate 1), không phải cuối trang. */}
-          <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} />
+          {/* Mốc "đọc xong" (Gate 1) ở ngay sau bài luận; góp ý + "Đọc tiếp về bạn" để CUỐI TRANG (sau hỏi đáp). */}
+          <MocDocXong moDun="battu" />
         </section>
       )}
 
@@ -409,6 +411,8 @@ export function BatTu() {
         />
       </section>
 
+      {/* Cuối trang: góp ý 1 chạm + "Đọc tiếp về bạn" (không chen giữa bài luận và các bản đồ). */}
+      {laSo && ls && <CuoiBaiDoc moDun="battu" cauHoi={cb("luan_giai.cau_hoi")} khongMoc />}
     </div>
     </TenHienProvider>
   );

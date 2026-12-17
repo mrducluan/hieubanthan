@@ -194,6 +194,9 @@ for (const [duong, md, banDo] of [["/tu-vi", "tuvi", "ban-do-12-cung"], ["/bat-t
     await page.goto(duong);
     const nut = page.getByTestId(`la-so-noi-nut-${md}`);
     await expect(nut).toBeVisible({ timeout: 60_000 });
+    // BT-UI3b: ở màn đầu (lối tắt mảng / bốn trụ tóm tắt đang hiện) nút tròn lùi đi → cuộn xuống bài luận rồi mới bấm.
+    await page.locator("#luan-giai").evaluate((e) => e.scrollIntoView({ block: "start" }));
+    await expect(nut).not.toHaveClass(/opacity-0/);
     const hop = await nut.boundingBox();
     expect(hop!.width).toBeGreaterThanOrEqual(44);
     expect(hop!.x + hop!.width).toBeLessThanOrEqual(390);

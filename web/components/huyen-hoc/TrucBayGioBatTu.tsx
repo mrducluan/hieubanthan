@@ -6,7 +6,7 @@
 //  4) Biểu đồ SVG 12 Lưu nguyệt Thập thần của năm xem (`ln.luu_nguyet`) + Quan hệ Hợp–Xung với tứ trụ gốc (`ln.quan_he`)
 // Chỉ VẼ dữ liệu đã tải sẵn từ /api/battu/la-so và /api/battu/luu-nien — 0 request tăng thêm, 100% từ điển lib/chu/bat-tu.ts.
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Compass, Flame, TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Compass, Flame, TrendingUp } from "lucide-react";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
 import { MAU_HANH } from "@/components/huyen-hoc/HanhVector";
 import { MoiMoKhoaGuong } from "@/components/huyen-hoc/MoiMoKhoaGuong";
@@ -39,6 +39,7 @@ export function TrucBayGioBatTu({
   const ten = useTen();
   const cuaLg = useCuaLuanGiai();
   const [thangChon, setThangChon] = useState<number>(0);
+  const [moSau, setMoSau] = useState(false);
 
   const m = ls.mo_rong;
   const hanhCan = (can?: string) => (can ? m?.bang_hanh.can[can] : undefined);
@@ -70,7 +71,7 @@ export function TrucBayGioBatTu({
     <section aria-label={cb("gs.aria")}
       className="glass space-y-4 rounded-2xl border border-gold/25 p-4 sm:p-6" data-testid="truc-bay-gio-battu">
       {/* Dải Tứ trụ gốc tóm tắt 4 cột (Năm · Tháng · Nhật chủ ★ · Giờ) */}
-      <div className="space-y-2" data-testid="battu-tu-tru-tom">
+      <div className="space-y-2" data-testid="battu-tu-tru-tom" data-che-noi>
         <div className="flex items-center justify-between gap-2">
           <p className="eyebrow text-gold">{cb("gs.tu_tru_tom")}</p>
           <button type="button" onClick={() => { ghi("chart_interacted", { mo_dun: "battu", kind: "tu_tru_tom_mo_chi_tiet" }); onMoChiTiet(); }}
@@ -178,8 +179,14 @@ export function TrucBayGioBatTu({
         </button>
       </div>
 
+      {/* Điện thoại: hai khối chuyên môn (dụng thần hai cách, 12 tháng) gập sau một nút — người mới đọc lời thường trước. */}
+      <button type="button" aria-expanded={moSau} onClick={() => { setMoSau((v) => !v); ghi("chart_interacted", { mo_dun: "battu", kind: "truc_chuyen_sau", mo: moSau ? 0 : 1 }); }}
+        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line/70 px-3.5 text-left text-sm text-fg-muted sm:hidden" data-testid="battu-chuyen-sau-nut">
+        {cb(moSau ? "gs.chuyen_sau_dong" : "gs.chuyen_sau_mo")}
+        <ChevronDown className={cn("size-4 shrink-0 transition-transform", moSau && "rotate-180")} aria-hidden />
+      </button>
       {/* 2 Khối Chuyên Môn Bát Tự Song Song */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className={cn("grid gap-4 lg:grid-cols-2", !moSau && "max-sm:hidden")}>
         {/* Khối 1: Đối sánh Song Song 2 Pháp Dụng Thần */}
         <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 space-y-3 shadow-sm" data-testid="battu-dung-than-kep">
           <div className="space-y-3">

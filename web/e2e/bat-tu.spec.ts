@@ -149,3 +149,59 @@ test("CTA-LS: chưa có hồ sơ → form xem tứ trụ ngay trên trang, nhậ
   await expect(page.getByTestId("bat-tu-loi-thuong")).toBeVisible();
   await expect(page.getByTestId("moi-lap-la-so")).toHaveCount(0);
 });
+
+test("BT-UI3 điện thoại: đầu trang gọn khi đã có lá số, lối tắt mảng băn khoăn, góp ý + CTA ở cuối trang", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page);
+  await page.goto("/bat-tu");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+  // Lời chân dung của chính người xem nằm trong màn hình đầu (lời dẫn + "Trả lời nhanh" thu lại trên điện thoại).
+  const lt = await page.getByTestId("bat-tu-loi-thuong").boundingBox();
+  expect(lt!.y).toBeLessThan(500);
+  await expect(page.getByTestId("tra-loi-nhanh-dau")).toBeHidden();
+  // Lối tắt theo mảng: lấy từ chính bài luận, bấm là mở đúng chương.
+  const mang = page.getByTestId("mang-ban-khoan").getByRole("button");
+  await expect(mang.first()).toBeVisible();
+  await mang.first().click();
+  await expect(page.locator('section[id^="lg-"][data-mo="1"]').first()).toBeVisible();
+  // Phần chuyên sâu của "Trục bây giờ" gập sau một nút.
+  await expect(page.getByTestId("battu-dung-than-kep")).toBeHidden();
+  await page.getByTestId("battu-chuyen-sau-nut").click();
+  await expect(page.getByTestId("battu-dung-than-kep")).toBeVisible();
+  // Góp ý + "Đọc tiếp về bạn" nằm SAU hỏi đáp (cuối trang), không chen giữa bài luận và bản đồ lá số.
+  const y = async (sel: string) => (await page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top + scrollY));
+  expect(await y('[data-testid="gop-y"]')).toBeGreaterThan(await y("#hoi-bat-tu"));
+  expect(await y("#ban-do-bat-tu")).toBeLessThan(await y("#hoi-bat-tu"));
+  // Thẻ người liên quan: nhãn chiều quan hệ nằm TRÊN lời (lời rộng gần bằng thẻ).
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "battu", ma: "gia_dinh" } })));
+  const the = page.locator("#lg-gia_dinh").getByTestId("lh-the-nguoi").first();
+  await expect(the).toBeVisible();
+  const [bt, bc] = [await the.boundingBox(), await the.locator('[data-testid^="nguoi-"] p').last().boundingBox()];
+  expect(bc!.width).toBeGreaterThan(bt!.width * 0.7);
+});
+
+test("BT-UI3b điện thoại: nút nổi không che lối tắt ở màn đầu; mục lục chương gập; câu hỏi kiểm chứng gọn; Tử vi cũng có lối tắt mảng", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page);
+  await page.goto("/bat-tu");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("mang-ban-khoan")).toBeVisible();
+  await expect(page.getByTestId("la-so-noi-nut-battu")).toHaveClass(/opacity-0/);   // lối tắt đang trong màn hình → nút tròn lùi đi
+  const ml = page.getByTestId("lg-muc-luc");
+  await expect(ml.getByRole("link")).toHaveCount(0);
+  await ml.getByTestId("lg-muc-luc-nut").click();
+  await expect(ml.getByRole("link")).toHaveCount(13);
+  // Câu hỏi "Điều này có đúng với bạn?" chỉ còn cho trình đọc màn hình; hai nút vẫn đủ lớn.
+  const kc = page.getByTestId("lg-cot-loi").getByTestId("kiem-chung").first();
+  expect((await kc.locator("p").first().boundingBox())!.height).toBeLessThanOrEqual(2);
+  expect((await kc.getByRole("button").first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await page.goto("/tu-vi");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 90_000 });
+  const mang = page.getByTestId("mang-ban-khoan");
+  await expect(mang).toBeVisible();
+  // Hàng lối tắt cuộn ngang trong chính nó, không làm tiêu đề khối Gương soi tràn khỏi thẻ.
+  const [gs, td] = [await page.getByTestId("guong-soi-tuvi").boundingBox(), await page.getByTestId("guong-soi-tuvi").locator("h2").boundingBox()];
+  expect(td!.x + td!.width).toBeLessThanOrEqual(gs!.x + gs!.width);
+  const hm = (await mang.boundingBox())!;
+  expect(hm.y + hm.height).toBeLessThan(844 - 64);                          // trọn trong màn hình đầu, trên thanh tab dưới
+});

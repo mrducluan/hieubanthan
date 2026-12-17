@@ -123,8 +123,9 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
           </div>
         ) : (
         <div className="print:hidden">
-          <p className="text-fg-muted">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
-          <div className="mt-1.5 grid grid-cols-2 gap-2">
+          {/* Điện thoại: hai nút đã tự nói ("Đúng với mình / Chưa đúng") — câu hỏi lặp dưới mọi thẻ chỉ còn cho trình đọc màn hình. */}
+          <p className="text-fg-muted max-sm:sr-only">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
+          <div className="grid grid-cols-2 gap-2 sm:mt-1.5">
             {([["dung", nhan?.dung ?? c("kiem_chung.dung")], ["chua_dung", nhan?.chua_dung ?? c("kiem_chung.chua_dung")]] as const).map(([gt, chuNut]) => (
               <button key={gt} type="button" onClick={() => bam(gt)}
                 className="min-h-11 min-w-0 rounded-full border border-line px-2 text-[0.8125rem] leading-tight text-fg-muted transition-colors hover:border-gold/60 hover:text-fg active:bg-surface">

@@ -5,6 +5,7 @@
 //     "Năm nay & 3 tháng tới" (18 % tháng ngược nhau) nên mức tháng chỉ còn MỘT nguồn: chương ấy.
 //  2) Bản đồ Radar 6 Mảng Đời Sống — vẽ thuần SVG từ `bd.o` (/api/tuvi/ban-do: `muc`, `nhan_muc`, `chinh_tinh`, `la_gi`,
 //     `chuong` đều do engine tính), kèm thanh chi tiết trục đối xứng quang học và lời mời mở khoá cá nhân hoá theo mảng.
+import { MangBanKhoan } from "@/components/huyen-hoc/MangBanKhoan";
 import { useState } from "react";
 import { ArrowDown, CalendarRange, ChevronLeft, ChevronRight, Compass, LockKeyhole } from "lucide-react";
 import type { LaSoOutputT, LuuNguyetOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
@@ -104,7 +105,7 @@ export function GuongSoiTuVi({
     <section aria-label={ct("gs.aria")}
       className="glass space-y-4 rounded-2xl border border-gold/30 p-4 sm:p-6" data-testid="guong-soi-tuvi">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
+        <div className="min-w-0 max-w-full space-y-1">
           <p className="eyebrow text-gold">{ct("gs.nhan_dau")}</p>
           <h2 className="font-serif text-xl leading-snug text-fg sm:text-2xl">
             {ct("gs.tieu_de", {
@@ -116,6 +117,8 @@ export function GuongSoiTuVi({
           {cungMenh?.chinh_tinh[0]?.giai_nghia?.thuong_thay && (
             <p className="text-sm leading-relaxed text-fg-muted">{cungMenh.chinh_tinh[0].giai_nghia.thuong_thay}</p>
           )}
+          {/* Lối tắt theo mảng đứng TRƯỚC hàng nút: trên điện thoại nằm trọn màn đầu, không chui dưới thanh tab. */}
+          {!laNguoiThan && !en && <div className="pt-2"><MangBanKhoan moDun="tuvi" tieuDe={ct("gs.ban_khoan")} /></div>}
         </div>
         {!laNguoiThan && !en && (
           <div className="flex flex-wrap items-center gap-2">
