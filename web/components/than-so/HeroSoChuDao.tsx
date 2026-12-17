@@ -3,7 +3,7 @@
 // - Thẻ trái: danh tính hồ sơ + Số Chủ Đạo (số ENGINE trả cho phái đang xem) trên vòng trang trí trung tính.
 // - Thẻ phải: Dock điều khiển "Cách xem · Đổi 1 chạm" (chuyển phái trực tiếp 1 chạm) + ma trận 2×2 động (4 Đỉnh Kim Tự Tháp
 //   hoặc 4 Số Cốt Lõi) + ngăn thu gọn "Chi tiết & quy ước tính" (giữ đủ data-testid cho E2E).
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { ChevronDown, Hash, Layers } from "lucide-react";
 import { ChonPhai, DongPhai, NguonTheoMa } from "@/components/huyen-hoc/KhungPhai";
 import type { SoLonDl } from "@/components/than-so/SoLon";
@@ -90,12 +90,14 @@ export interface HeroSoChuDaoProps {
   kq: LuanGiaiResult;
   phKq: BaiPhillips | null;
   ddVt?: ViTriLuanGiai;
+  /** Khoảnh khắc hé lộ (lần nhập đầu): đặt NGAY TRONG thẻ trái, thay vì một khối riêng phía trên để thẻ trái trống. */
+  soLon?: ReactNode;
 }
 
 export function HeroSoChuDao({
   t, en, nhanTren, tenChinh, ngaySinhHien, tenLech, dl, hienSoLon,
   phai, dsPhai, doiPhai, quyUoc, doiQuyUoc, moPhai, doiMoPhai, goiYPhai,
-  kq, phKq, ddVt,
+  kq, phKq, ddVt, soLon,
 }: HeroSoChuDaoProps) {
   const vungId = "truong-phai-than-so-chon";
   const tongGoc = ddVt?.cach_tinh?.tong && ddVt.cach_tinh.tong !== ddVt.gia_tri ? `${ddVt.cach_tinh.tong} / ${ddVt.gia_tri}` : undefined;
@@ -131,6 +133,8 @@ export function HeroSoChuDao({
           </span>
         </div>
 
+        {/* Lần nhập đầu: số lớn + câu diễn giải hiện ngay trong thẻ (trước nằm riêng phía trên, thẻ này chỉ còn tên → khoảng trống). */}
+        {hienSoLon && soLon && <div className="mt-3 flex flex-1 items-center justify-center">{soLon}</div>}
         {/* Trung tâm: Biểu trưng Số Chủ Đạo do engine trả cho phái đang xem */}
         {!hienSoLon && dl && (
           <div className="mt-3 flex flex-1 flex-col items-center justify-center" data-testid="so-cua-ban">

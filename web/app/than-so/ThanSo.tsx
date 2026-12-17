@@ -253,15 +253,13 @@ export function ThanSo() {
     : t("phai.goi_y_pitago");
   return (
     <div className="space-y-14">
-      {/* Khoảnh khắc hé lộ chỉ ngay sau lần nhập đầu — lần sau vào thẳng bài đọc. Số theo đúng phái đang xem. */}
-      {hienSoLon && dl && <SoLon dl={dl} cap="h2"
-        dan={t(phai === "phillips" ? "so_lon.dan_phillips" : "so_lon.dan", { ten: tenGoi(hoSo) })} />}
       <HeroSoChuDao
         t={t} en={en} nhanTren={c("ket_qua.nhan_tren")} tenChinh={kq.ten_chinh}
         ngaySinhHien={ngaySinhHien} tenLech={kq.tom_tat_do_tin}
         dl={dl} hienSoLon={hienSoLon} phai={phai} dsPhai={cacPhai(en)} doiPhai={doiPhai}
         quyUoc={quyUoc} doiQuyUoc={doiQuyUoc} moPhai={moPhai} doiMoPhai={setMoPhai}
         goiYPhai={goiYPhai} kq={kq} phKq={ph.kq} ddVt={ddVt}
+        soLon={hienSoLon && dl ? <SoLon dl={dl} cap="h2" dan={t(phai === "phillips" ? "so_lon.dan_phillips" : "so_lon.dan", { ten: tenGoi(hoSo) })} /> : undefined}
       />
       {dauCms.khoiTren}
 
