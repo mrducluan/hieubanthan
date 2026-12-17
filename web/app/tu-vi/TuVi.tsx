@@ -19,7 +19,7 @@ import {
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
 import { HanhDongTrucQuan } from "@/components/hoi/TrucQuan";
-import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
+import { CuoiBaiDoc, MocDocXong, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { TruongPhai, type ThangNhuan } from "@/components/huyen-hoc/TruongPhai";
 import { CachCuc } from "@/components/huyen-hoc/CachCuc";
 import { SachXuaNoi } from "@/components/huyen-hoc/SachXuaNoi";
@@ -300,8 +300,8 @@ export function TuVi() {
               {laSo && !nt && (
                 <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="scroll-mt-24 pt-2">
                   <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
-                  {/* Mốc "đọc xong" + góp ý ở ngay cuối bài luận (Gate 1), không phải cuối trang. */}
-                  <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} />
+                  {/* TV-UI3: mốc "đọc xong" (Gate 1) ở ngay cuối bài luận; góp ý + "Đọc tiếp về bạn" xuống cuối trang, sau hỏi đáp. */}
+                  <MocDocXong moDun="tuvi" />
                 </section>
               )}
 
@@ -507,6 +507,9 @@ export function TuVi() {
             />
             </HanhDongTrucQuan.Provider>
           </section>
+
+          {/* TV-UI3: góp ý + "Đọc tiếp về bạn" ở CUỐI trang (trước nằm chen giữa bài luận và bản đồ 12 cung). */}
+          {laSo && ls && !nt && <CuoiBaiDoc moDun="tuvi" cauHoi={ct("luan_giai.cau_hoi")} khongMoc />}
 
         </div>
         </XemNguoiThanCtx.Provider>

@@ -658,6 +658,8 @@ export const CHU_TU_VI_UI = {
   "noi.goi_y": m(T, "Chạm một cung để chọn.", "Tap a palace to select it."),
   "gs.muc_luc.aria": m(T, "Mục lục nhanh trang Tử vi", "Chart sections"),
   "gs.ban_khoan": m(T, "Bạn băn khoăn mảng nào?", "What is on your mind?"),
+  "gs.bieu_do_mo": m(T, "Xem 12 tháng & biểu đồ 6 mảng", "Show the 12 months & the six-area chart"),
+  "gs.bieu_do_dong": m(T, "Thu gọn hai biểu đồ", "Hide the two charts"),
   "gs.muc_luc.guong_soi": m(T, "Gương soi & Năm nay", "Mirror & Timing"),
   "gs.muc_luc.luan_giai": m(T, "Luận giải đời thường", "Life reading"),
   "gs.muc_luc.ban_do": m(T, "Bản đồ & Đường bay", "12-Palace Wheel"),
