@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { XemCungDetail } from "@/components/luan-giai/XemCungLaSo";
 import {
   BookOpenText, CalendarClock, CalendarRange, ChevronDown, ChevronLeft, ChevronRight, Clock3, Compass,
-  Download, HeartHandshake, MessageCircleQuestion, Moon, Orbit, ScrollText, SlidersHorizontal, Sparkles, Waypoints,
+  Download, HeartHandshake, MessageCircleQuestion, Moon, Orbit, ScrollText, Wrench, SlidersHorizontal, Sparkles, Waypoints,
 } from "lucide-react";
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
@@ -220,12 +220,31 @@ export function TuVi() {
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
 
+  const coCachCuc = Boolean(ls?.cach_cuc?.length);
+  const coSachXua = Boolean(ls && !nt && (ls.sach_xua?.length || ls.sach_ghi));
   const mucLucNhanh: MucNhanh[] = ls ? [
     { id: "guong-soi-dau", nhan: ct("gs.muc_luc.guong_soi"), Icon: Sparkles, noiBat: true },
     ...(!nt ? [{ id: "luan-giai", nhan: ct("gs.muc_luc.luan_giai"), Icon: BookOpenText, noiBat: true }] : []),
     ...(!khongBietGio ? [{ id: "ban-do-12-cung", nhan: ct("gs.muc_luc.ban_do"), Icon: Compass }] : []),
     { id: "la-so-chuyen-sau", nhan: ct("gs.muc_luc.la_so"), Icon: Orbit },
-    { id: "cong-cu-chuyen-sau", nhan: ct("gs.muc_luc.cong_cu"), Icon: CalendarRange },
+    { id: "luu-nguyet-anchor", nhan: ct("gs.muc_luc.luu_nguyet"), Icon: CalendarRange },
+    // TB-2: nhóm công cụ mở bảng chọn — tới thẳng từng công cụ (khối công cụ tự mở theo #id).
+    ...(laSoGocChuan && laSo ? [{
+      id: "cong-cu-chuyen-sau", nhan: ct("gs.muc_luc.cong_cu"), Icon: Wrench, nhanTatCa: ct("gs.muc_luc.cong_cu_tat_ca"),
+      con: [
+        { id: "phi-hoa", nhan: ct("khoi.phi_hoa.tieu_de"), Icon: Waypoints },
+        { id: "nhip-3-thang", nhan: ct("khoi.nhip.tieu_de"), Icon: CalendarClock },
+        ...(!nt ? [
+          { id: "dinh-gio", nhan: ct("khoi.dinh_gio.tieu_de"), Icon: Clock3 },
+          { id: "hop-tham", nhan: ct("khoi.hop_tham.tieu_de"), Icon: HeartHandshake },
+        ] : []),
+      ],
+    }] : []),
+    ...(coCachCuc || coSachXua ? [{
+      id: coCachCuc ? "cach-cuc" : "sach-xua",
+      nhan: ct(coCachCuc && coSachXua ? "gs.muc_luc.cach_cuc_sach" : coCachCuc ? "gs.muc_luc.cach_cuc" : "gs.muc_luc.sach_xua"),
+      Icon: ScrollText,
+    }] : []),
     { id: "hoi-tu-vi", nhan: ct("gs.muc_luc.hoi"), Icon: MessageCircleQuestion },
   ] : [];
 
@@ -458,7 +477,7 @@ export function TuVi() {
                 )}
 
                 <ChuGiai />
-                {ls.cach_cuc && <CachCuc ds={ls.cach_cuc} luuY={ls.cach_cuc_luu_y} onHoi={hoi} />}
+                {ls.cach_cuc && <div id="cach-cuc" className="scroll-mt-24"><CachCuc ds={ls.cach_cuc} luuY={ls.cach_cuc_luu_y} onHoi={hoi} /></div>}
                 {ls.co_canh_bao.length > 0 && (
                   <p className="text-xs text-fg-faint">{ls.co_canh_bao.map((c) => (CO_CO_LOI.has(c.loai) ? ct(`co.${c.loai}`) : c.chi_tiet)).join(" ")}</p>
                 )}
@@ -467,7 +486,7 @@ export function TuVi() {
           )}
 
           {ls && !nt && (ls.sach_xua?.length || ls.sach_ghi) ? (
-            <section aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-8 space-y-4">
+            <section id="sach-xua" aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-8 scroll-mt-24 space-y-4">
               <SachXuaNoi ds={ls.sach_xua} moDun="tuvi" />
               <SachXuaGhi khoi={ls.sach_ghi} moDun="tuvi" tieuDe="Sách xưa ghi gì về từng cung của bạn" />
             </section>

@@ -52,7 +52,9 @@ test("Tử vi: Gương soi vẽ đúng mức engine, thứ tự trang, mốc đ�
   await expect(dai.getByTestId("thang-chon")).toContainText(/Tháng \d+ ÂL \(\d+\/\d+ – \d+\/\d+\) · rơi vào cung/);
   await expect(gs.getByTestId("bieu-do-radar-6-mang")).toBeVisible();
   await expect(gs.getByTestId("tu-vi-den-luan-giai")).toHaveAttribute("href", "#luan-giai");
-  await expect(page.getByTestId("muc-luc-nhanh-tuvi").getByRole("link")).toHaveCount(6);
+  // TB-2: 7 mục là link + 1 mục nhóm "Công cụ" (nút mở bảng chọn).
+  await expect(page.getByTestId("muc-luc-nhanh-tuvi").getByRole("link")).toHaveCount(7);
+  await expect(page.getByTestId("muc-luc-nhom-cong-cu-chuyen-sau")).toBeVisible();
   await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
 
   // 2. thứ tự trang
@@ -279,4 +281,55 @@ test("hộp mở khoá dính đáy (390px) gọn ~2 dòng; đóng hộp nạp kh
   await expect(page.getByTestId("hop-thoai-sao")).toHaveCount(0);
   await expect(page.getByTestId("lg-mo-khoa")).toBeEnabled();
   await expect(hop.getByRole("alert")).toHaveCount(0);
+});
+
+// TB-2 — thanh mục lục sáng ĐÚNG mục đang đọc ở mọi khối (kể cả khối trước đây không có mục: Lưu nguyệt, Cách cục, Sách xưa)
+// và mục "Công cụ" mở bảng chọn tới thẳng từng công cụ.
+const toiKhoi = async (page: Page, chon: string) => {
+  await page.locator(chon).first().evaluate((e) => window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top - 190));
+};
+for (const [duong, md, diem] of [
+  ["/tu-vi", "tuvi", [["#luan-giai", "Luận giải"], ["#ban-do-12-cung", "Bản đồ 12 cung"], ["#chi-tiet-cung", "Lá số"], ["#luu-nguyet-anchor", "Lưu nguyệt"],
+    ["#cong-cu-chuyen-sau", "Công cụ"], ["#cach-cuc", "Cách cục & Sách xưa"], ["#sach-xua", "Cách cục & Sách xưa"], ["#hoi-tu-vi", "Hỏi đáp"]]],
+  ["/bat-tu", "battu", [["#luan-giai", "Luận giải"], ["#ban-do-bat-tu", "Bánh xe đời"], ["#bang-tu-tru-chuyen-sau", "Bảng Tứ trụ"], ["#sach-xua", "Sách xưa"], ["#hoi-bat-tu", "Hỏi đáp"]]],
+] as const) {
+  test(`TB-2 ${duong}: thanh mục lục sáng đúng mục ở từng khối`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await napHoSo(page);
+    await page.goto(duong);
+    const nav = page.getByTestId(`muc-luc-nhanh-${md}`);
+    await expect(nav).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+    await page.locator("#sach-xua").waitFor({ timeout: 60_000 });
+    for (const [chon, nhan] of diem) {
+      await toiKhoi(page, chon);
+      await expect(nav.locator('[aria-current="location"]'), `đang ở ${chon}`).toContainText(nhan);
+      await expect(nav.locator('[aria-current="location"]')).toHaveCount(1);
+    }
+  });
+}
+
+test("TB-2 /tu-vi: mục Công cụ mở bảng chọn → chọn Xem lá số 2 người thì công cụ ấy tự mở; Esc đóng bảng", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page);
+  await page.goto("/tu-vi");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+  await page.locator("#cong-cu-chuyen-sau").waitFor({ timeout: 60_000 });
+  await toiKhoi(page, "#luu-nguyet-anchor");
+  const nhom = page.getByTestId("muc-luc-nhom-cong-cu-chuyen-sau");
+  await nhom.click();
+  const bang = page.getByTestId("muc-luc-bang");
+  await expect(bang.getByRole("menuitem")).toHaveCount(5);
+  const hop = (await bang.boundingBox())!;
+  expect(hop.x).toBeGreaterThanOrEqual(0);
+  expect(hop.x + hop.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press("Escape");
+  await expect(bang).toHaveCount(0);
+  await nhom.click();
+  await page.getByTestId("muc-luc-con-hop-tham").click();
+  await expect(bang).toHaveCount(0);
+  await expect(page.locator('#hop-tham button[aria-expanded="true"]')).toBeVisible();
+  await expect(page.locator("#hop-tham")).toBeInViewport();
+  await expect(nhom).toHaveAttribute("aria-current", "location");
 });

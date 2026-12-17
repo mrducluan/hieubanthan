@@ -258,7 +258,7 @@ export const CHU_BAT_TU_UI = {
   "bd.nam.chon": { nhom: BD, nhan: "Tên thanh chọn năm", mac_dinh: "Chọn năm", en: "Choose a year" },
   "bd.nam.truoc": { nhom: BD, nhan: "Nút năm trước", mac_dinh: "Năm trước", en: "Previous year" },
   "bd.nam.sau": { nhom: BD, nhan: "Nút năm sau", mac_dinh: "Năm sau", en: "Next year" },
-  "bd.nam.nay": { nhom: BD, nhan: "Nút về năm nay", mac_dinh: "Năm nay", en: "This year" },
+  "bd.nam.nay": { nhom: BD, nhan: "Nút về năm nay", mac_dinh: "Tổng quan", en: "Overview" },
   "bd.nam.hai_cach": { nhom: BD, nhan: "Dòng hai cách đã nói ({ca}, {ma}, {cb}, {mb})", mac_dinh: "{ca} đọc năm này là “{ma}”; {cb} đọc là “{mb}”.", en: "{ca} read this year as “{ma}”; {cb} read it as “{mb}”." },
   "bd.nam.ban_ke": { nhom: BD, nhan: "Câu bạn đã kể ({tl})", mac_dinh: "Bạn kể: “{tl}”.", en: "You said: “{tl}”." },
   "bd.nam.da_tra": { nhom: BD, nhan: "Đếm năm đã kể ({n}, {tong})", mac_dinh: "Bạn đã kể {n}/{tong} năm có chấm.", en: "You've described {n} of {tong} marked years." },
@@ -352,10 +352,11 @@ export const CHU_BAT_TU_UI = {
   "gs.ban_khoan": { nhom: T, nhan: "Gương soi: tiêu đề hàng mảng băn khoăn", mac_dinh: "Bạn băn khoăn mảng nào?", en: "What is on your mind?" },
   "gs.chuyen_sau_mo": { nhom: T, nhan: "Trục bây giờ: nút mở phần chuyên sâu (điện thoại)", mac_dinh: "Xem dụng thần hai cách & 12 tháng (chuyên sâu)", en: "Show the two Useful God methods & 12 months (advanced)" },
   "gs.chuyen_sau_dong": { nhom: T, nhan: "Trục bây giờ: nút thu phần chuyên sâu (điện thoại)", mac_dinh: "Thu gọn phần chuyên sâu", en: "Hide the advanced part" },
-  "gs.muc_luc.guong_soi": { nhom: T, nhan: "Mục lục: Gương soi", mac_dinh: "Gương soi & Dụng thần", en: "Mirror & Timing" },
-  "gs.muc_luc.luan_giai": { nhom: T, nhan: "Mục lục: Luận giải", mac_dinh: "Luận giải đời thường", en: "Life reading" },
+  "gs.muc_luc.guong_soi": { nhom: T, nhan: "Mục lục: Gương soi", mac_dinh: "Tổng quan", en: "Overview" },
+  "gs.muc_luc.luan_giai": { nhom: T, nhan: "Mục lục: Luận giải", mac_dinh: "Luận giải", en: "Life reading" },
   "gs.muc_luc.ban_do": { nhom: T, nhan: "Mục lục: Bánh xe", mac_dinh: "Bánh xe đời & 5 hành", en: "Life & 5-Element Wheel" },
-  "gs.muc_luc.bang": { nhom: T, nhan: "Mục lục: Bảng tứ trụ", mac_dinh: "Bảng Tứ trụ chi tiết", en: "4-Pillar Table" },
+  "gs.muc_luc.bang": { nhom: T, nhan: "Mục lục: Bảng tứ trụ", mac_dinh: "Bảng Tứ trụ", en: "4-Pillar Table" },
+  "gs.muc_luc.sach_xua": { nhom: T, nhan: "Mục lục: Sách xưa", mac_dinh: "Sách xưa", en: "Classics" },
   "gs.muc_luc.hoi": { nhom: T, nhan: "Mục lục: Hỏi đáp", mac_dinh: "Hỏi đáp", en: "Ask AI" },
 } satisfies BangChu;
 
