@@ -118,7 +118,9 @@ export function ThanhMucLucNhanh({
     const dong = (e: Event) => { if (!boc.current?.contains(e.target as Node)) setBang(null); };
     const phim = (e: KeyboardEvent) => { if (e.key === "Escape") setBang(null); };
     const k = khung.current;
-    const cuon = () => setBang(null);
+    // Người dùng vuốt dải mục đi xa thì đóng bảng (bảng đặt theo vị trí nút lúc mở); xê dịch vài điểm ảnh thì không.
+    const goc = k?.scrollLeft ?? 0;
+    const cuon = () => { if (k && Math.abs(k.scrollLeft - goc) > 24) setBang(null); };
     document.addEventListener("pointerdown", dong);
     document.addEventListener("keydown", phim);
     k?.addEventListener("scroll", cuon, { passive: true });
@@ -130,6 +132,9 @@ export function ThanhMucLucNhanh({
   }, [bang]);
   const moBang = (id: string, nut: HTMLElement) => {
     if (bang?.id === id) { setBang(null); return; }
+    // Dải mục có thể đang tự trượt (đưa mục đang đọc vào giữa) → dừng tại chỗ rồi mới đo vị trí nút.
+    const k = khung.current;
+    if (k) k.scrollTo({ left: k.scrollLeft, behavior: "auto" });
     const b = boc.current?.getBoundingClientRect();
     const r = nut.getBoundingClientRect();
     const rong = 256;
