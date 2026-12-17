@@ -371,3 +371,27 @@ test("Đầu trang 6 mảng ở 1440px: cột chữ thẳng một mép, hình tr
     expect(hb!.x, duong).toBeGreaterThanOrEqual(tl!.x + tl!.width + 24);
   }
 });
+
+test("TV-UI3 điện thoại: góp ý + CTA ở cuối trang sau hỏi đáp; hai biểu đồ Gương soi gập sau một nút; mốc đọc xong vẫn ngay sau bài luận", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page);
+  await page.goto("/tu-vi");
+  await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 60_000 });
+  // hai biểu đồ: có trong HTML, ẩn tới khi bấm nút
+  const bd = page.getByTestId("tuvi-bieu-do");
+  await expect(bd).toBeHidden();
+  const nut = page.getByTestId("tuvi-bieu-do-nut");
+  await expect(nut).toHaveAttribute("aria-expanded", "false");
+  await nut.click();
+  await expect(bd).toBeVisible();
+  await expect(page.getByTestId("bieu-do-radar-6-mang")).toBeVisible();
+  await nut.click();
+  await expect(bd).toBeHidden();
+  // thứ tự: bài luận → mốc đọc xong (trong #luan-giai) → bản đồ → lá số → hỏi đáp → góp ý
+  await expect(page.locator('#luan-giai [data-testid="doc-xong-tuvi"]')).toHaveCount(1);
+  await expect(page.locator('#luan-giai [data-testid="gop-y"]')).toHaveCount(0);
+  await expect(page.getByTestId("gop-y")).toHaveCount(1);
+  const y = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+  const [yLg, yBd, yHoi, yGop] = [await y("#luan-giai"), await y("#ban-do-12-cung"), await y("#hoi-tu-vi"), await y('[data-testid="gop-y"]')];
+  expect(yLg).toBeLessThan(yBd); expect(yBd).toBeLessThan(yHoi); expect(yHoi).toBeLessThan(yGop);
+});

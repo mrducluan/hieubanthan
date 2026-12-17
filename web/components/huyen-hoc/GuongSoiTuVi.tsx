@@ -7,7 +7,7 @@
 //     `chuong` đều do engine tính), kèm thanh chi tiết trục đối xứng quang học và lời mời mở khoá cá nhân hoá theo mảng.
 import { MangBanKhoan } from "@/components/huyen-hoc/MangBanKhoan";
 import { useState } from "react";
-import { ArrowDown, CalendarRange, ChevronLeft, ChevronRight, Compass, LockKeyhole } from "lucide-react";
+import { ArrowDown, CalendarRange, ChevronDown, ChevronLeft, ChevronRight, Compass, LockKeyhole } from "lucide-react";
 import type { LaSoOutputT, LuuNguyetOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { CungSaoMenh } from "@/components/huyen-hoc/CungSaoMenh";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
@@ -64,6 +64,7 @@ export function GuongSoiTuVi({
   const thangHienTaiIdx = lnm?.thang.findIndex((t) => t.tu <= homNay && homNay <= t.den) ?? -1;
   const [thangXemIdx, setThangXemIdx] = useState<number | null>(null);
   const [trucChon, setTrucChon] = useState<MaCung>("quan_loc");
+  const [moBieuDo, setMoBieuDo] = useState(false);
 
   const cungMenh = ls.cung.find((c) => c.la_menh) ?? ls.cung[0];
   const saoMenh = cungMenh?.chinh_tinh.length
@@ -226,8 +227,14 @@ export function GuongSoiTuVi({
       </div>
 
       {/* 2 Biểu đồ Trực quan song song (cân xứng chiều cao quang học, 100% từ dữ liệu Engine) */}
-      {(lnm?.thang.length || oTheoMa) ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+      {(lnm?.thang.length || oTheoMa) ? (<>
+        {/* TV-UI3 — điện thoại: hai biểu đồ gập sau một nút (lời về người + lối tắt mảng lên trước). Từ sm trở lên luôn hiện. */}
+        <button type="button" aria-expanded={moBieuDo} onClick={() => { setMoBieuDo((v) => !v); ghi("chart_interacted", { mo_dun: "tuvi", kind: "guong_bieu_do", mo: moBieuDo ? 0 : 1 }); }}
+          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line/70 px-3.5 text-left text-sm text-fg-muted sm:hidden" data-testid="tuvi-bieu-do-nut">
+          {ct(moBieuDo ? "gs.bieu_do_dong" : "gs.bieu_do_mo")}
+          <ChevronDown className={cn("size-4 shrink-0 transition-transform", moBieuDo && "rotate-180")} aria-hidden />
+        </button>
+        <div className={cn("grid gap-4 lg:grid-cols-2", !moBieuDo && "max-sm:hidden")} data-testid="tuvi-bieu-do">
           {/* Biểu đồ 1: dải 12 tháng âm — tháng nào rơi vào mảng nào (mô tả, không chấm thuận / khó) */}
           {lnm && lnm.thang.length > 0 && (
             <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line/75 bg-surface/80 p-4 shadow-sm" data-testid="bieu-do-nhip-12-thang">
@@ -415,7 +422,7 @@ export function GuongSoiTuVi({
             );
           })()}
         </div>
-      ) : null}
+      </>) : null}
 
       {/* Lời mời mở khoá — số chương, giá, câu hỏi lấy từ chính báo cáo (một nguồn với bài luận). */}
       {dangKhoa && (

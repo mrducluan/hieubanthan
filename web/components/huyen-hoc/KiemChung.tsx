@@ -111,7 +111,7 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
       ) : (
         gon ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 print:hidden">
-            <p className="w-full text-fg-muted sm:w-auto sm:flex-1">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
+            <p className="w-full text-fg-muted max-sm:sr-only sm:w-auto sm:flex-1">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
             <div className="flex gap-1.5">
               {([["dung", nhan?.dung ?? c("kiem_chung.dung")], ["chua_dung", nhan?.chua_dung ?? c("kiem_chung.chua_dung")]] as const).map(([gt, chuNut]) => (
                 <button key={gt} type="button" onClick={() => bam(gt)}
