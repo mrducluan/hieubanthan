@@ -127,6 +127,7 @@ export function BatTu() {
     { id: "luan-giai", nhan: cb("gs.muc_luc.luan_giai"), Icon: BookOpenText, noiBat: true },
     { id: "ban-do-bat-tu", nhan: cb("gs.muc_luc.ban_do"), Icon: Compass },
     { id: "bang-tu-tru-chuyen-sau", nhan: cb("gs.muc_luc.bang"), Icon: TableProperties },
+    ...(ls.sach_xua?.length || (!en && ls.sach_ghi) ? [{ id: "sach-xua", nhan: cb("gs.muc_luc.sach_xua"), Icon: ScrollText }] : []),
     { id: "hoi-bat-tu", nhan: cb("gs.muc_luc.hoi"), Icon: MessageCircleQuestion },
   ] : [];
 
@@ -394,7 +395,7 @@ export function BatTu() {
       )}
 
       {ls && (ls.sach_xua?.length || (!en && ls.sach_ghi)) ? (
-        <section aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-10 space-y-4">
+        <section id="sach-xua" aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-10 scroll-mt-24 space-y-4">
           <SachXuaNoi ds={ls.sach_xua} moDun="battu" />
           {!en && <SachXuaGhi khoi={ls.sach_ghi} moDun="battu" tieuDe="Sách xưa ghi gì về các sao và hành của bạn" />}
         </section>
