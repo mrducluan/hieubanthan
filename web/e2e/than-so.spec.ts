@@ -19,6 +19,8 @@ test("landing → nhập 2 trường → hé lộ số đường đời và hồ
 
   // QH-BT: nhập ở trang chủ → bài đọc /than-so (nghi thức + con số lớn ngay tại đó), không qua /ban-than.
   await expect(page.getByTestId("so-duong-doi")).toHaveText("6", { timeout: 60_000 });
+  // TS-LUAN: phái Pitago có luận giải ngắn ngay trong thẻ số lớn (không phải cuộn qua nhiều màn hình mới thấy lời đọc).
+  await expect(page.getByTestId("so-lon-luan")).toContainText("Mặt tối:");
   await expect(page).toHaveURL(/\/than-so$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
