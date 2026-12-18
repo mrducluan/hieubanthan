@@ -121,6 +121,7 @@ export const CHU_THAN_SO_UI = {
   "lop.soi_mo_ta": m(K, "Tích những nét đúng với bạn — biết con số nói trúng tới đâu", "Tick the traits that fit you — see how far the number rings true"),
   "so_lon.dan": m(K, "{ten}, con số đường đời của bạn là", "{ten}, your Life Path number is"),
   "so_lon.dan_phillips": m(K, "{ten}, Số Chủ Đạo của bạn là", "{ten}, your Ruling Number is"),
+  "so_lon.doc_tiep": m(K, "Xem bài đọc đầy đủ", "Read the full reading"),
   "so_lon.theo_pitago": m(K, "Theo phái Pitago · {cach}", "Pythagorean · {cach}"),
   "so_lon.theo_chung": m(K, "Đường đời · {cach} (các phái cùng một phép cộng ngày sinh)", "Life Path · {cach} (every school adds the birth date the same way)"),
   "so_lon.theo_phillips": m(K, "Theo phái Phillips · rút về một chữ số (trừ 10, 11, 22/4)", "Phillips · reduced to one digit (except 10, 11, 22/4)"),

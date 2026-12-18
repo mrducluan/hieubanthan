@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 export interface SoLonDl {
   so: string; /** Dạng đầy đủ khi khác `so` (vd Phillips 33/6). */ dayDu?: string;
   tieuDe?: string; nhan?: string; cau?: string; theo: string; khac?: string;
+  /** Luận giải ngắn của số (hướng lớn + mặt tối, từ bài đọc engine) — hiện ngay dưới số, khỏi cuộn qua nhiều màn hình mới thấy lời đọc. */ luan?: { huong?: string; matToi?: string; matToiNhan: string; docTiep: string };
 }
 
 // Khoảnh khắc "được hiểu": một con số lớn + từ khoá + một câu (docs/THIET-KE-UI.md §4.1).
@@ -37,6 +38,13 @@ export function SoLon({ dl, dan, cap = "h1" }: { dl: SoLonDl; dan: string; cap?:
       {dl.tieuDe && <TieuDe {...vao(0.5)} className="text-3xl sm:text-4xl">{dl.tieuDe}</TieuDe>}
       {dl.nhan && <motion.p {...vao(0.6)} className="mt-2 text-xs font-semibold uppercase tracking-widest text-gold">{dl.nhan}</motion.p>}
       {dl.cau && <motion.p {...vao(0.7)} className="mt-3 max-w-md text-fg-muted">{dl.cau}</motion.p>}
+      {dl.luan && (dl.luan.huong || dl.luan.matToi) && (
+        <motion.div {...vao(0.75)} className="mt-4 w-full max-w-md rounded-xl border border-gold/25 bg-gold/5 p-3 text-left text-sm leading-relaxed" data-testid="so-lon-luan">
+          {dl.luan.huong && <p>{dl.luan.huong}</p>}
+          {dl.luan.matToi && <p className={dl.luan.huong ? "mt-2" : undefined}><span className="font-semibold text-[rgb(var(--chuy-chu))]">{dl.luan.matToiNhan}</span> {dl.luan.matToi}</p>}
+          <a href="#bon-so" className="mt-2 inline-block text-xs font-medium text-gold hover:underline">{dl.luan.docTiep} ↓</a>
+        </motion.div>
+      )}
       <motion.p {...vao(0.8)} className="mt-4 text-xs text-fg-faint" data-testid="so-lon-theo">
         {dl.theo}{dl.khac && <> · <span className="text-moon">{dl.khac}</span></>}
       </motion.p>
