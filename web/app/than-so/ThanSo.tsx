@@ -56,9 +56,9 @@ const CAC_PHAI_VI: PhaiThanSo[] = ["pitago", "phillips"];
 // Một danh sách phái cho cả hai ngôn ngữ (chủ dự án 2026-12-10: EN ↔ VI liên thông). Chaldea + Tổng hợp giữ ở mã, ra khỏi khung chọn.
 const CAC_PHAI_EN: PhaiThanSo[] = CAC_PHAI_VI;
 const cacPhai = (en: boolean) => (en ? CAC_PHAI_EN : CAC_PHAI_VI);
-/** Phái đã nhớ trên máy; phái không còn trong khung chọn của ngôn ngữ này (vd Chaldea đã chọn trước đây) → Pitago. */
+/** Phái đã nhớ trên máy; phái không còn trong khung chọn của ngôn ngữ này (vd Chaldea đã chọn trước đây) → Phillips (mặc định, chủ dự án 2026-12-18). */
 function docPhai(en: boolean): PhaiThanSo {
-  try { const v = localStorage.getItem(KHOA_PHAI) as PhaiThanSo | null; return v && cacPhai(en).includes(v) ? v : "pitago"; } catch { return "pitago"; }
+  try { const v = localStorage.getItem(KHOA_PHAI) as PhaiThanSo | null; return v && cacPhai(en).includes(v) ? v : "phillips"; } catch { return "phillips"; }
 }
 // EN-ALL GĐ 7: /en/numerology là rewrite của trang này (một cây component) — chữ cố định ở lib/chu/than-so.ts (chiều `en`),
 // lời bài đọc do engine trả theo ngôn ngữ. Tên phái, mô tả khung hỏi, câu gợi ý (dạng TỰ SOI, không dự đoán) đọc từ bảng.
@@ -129,7 +129,7 @@ export function ThanSo() {
   const router = useRouter();
   const { kq, loi, thuLai } = useBaiDoc(hoSo);
   const [tab, setTab] = useState("dai-doi");
-  const [phai, setPhai] = useState<PhaiThanSo>("pitago");
+  const [phai, setPhai] = useState<PhaiThanSo>("phillips");
   // TP-GON: giữ trạng thái mở khung "Cách xem" ở đây — đổi cách tính đường đời thì bài đọc tải lại (khung tạm gỡ khỏi
   // trang), nếu để khung tự nhớ thì vừa bấm xong khung đã đóng lại.
   const [moPhai, setMoPhai] = useState(false);
@@ -179,6 +179,7 @@ export function ThanSo() {
     router.replace(dg("/than-so"), { scroll: false });
   }, [router, dg]);
   const cuoiBai = useRef<HTMLElement>(null);
+  const cuoiBaiKhac = useRef<HTMLDivElement>(null);   // phái không có Chân dung (Phillips, Chaldea, tổng hợp): mốc đọc xong ở cuối bài đọc của phái đó
   const dangNghiThuc = nghiThuc === "dang";
 
   const dauCms = useDauCms(), c = useChu();
@@ -186,7 +187,7 @@ export function ThanSo() {
   useBatDauDoc("thanso", Boolean(kq && !dangNghiThuc));
   useBatDauDoc("thanso_sau", Boolean(kq && !dangNghiThuc));
   useEffect(() => {
-    const el = cuoiBai.current;
+    const el = cuoiBai.current ?? cuoiBaiKhac.current;
     if (!el || !kq || dangNghiThuc) return;
     const io = new IntersectionObserver(([e]) => {
       if (e?.isIntersecting) {
@@ -353,8 +354,10 @@ export function ThanSo() {
         {cs.trich_nguon && (tab === "dai-doi" || tab === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
       </section>
 
-      <CuoiBaiDoc moDun="thanso_sau" khongGopY />
       </>)}
+      {phai !== "pitago" && <div ref={cuoiBaiKhac} aria-hidden="true" className="h-px" />}
+      {/* Mốc đọc xong + "Đọc tiếp về bạn" cho MỌI phái (trước chỉ nằm trong nhánh Pitago — Phillips là mặc định từ 2026-12-18). */}
+      <CuoiBaiDoc moDun="thanso_sau" khongGopY />
 
       {/* CHANG-3: khối phụ, gập sẵn, SAU bài đọc chính — các trường phái khác chỉ để so (Pitago / Phillips vẫn là bài đọc chính). */}
       <DoiChieuDaPhaiThanSo key={`${ngaySinhIso(hoSo)}|${hoSo.ho_ten ?? ""}|${quyUoc}`}

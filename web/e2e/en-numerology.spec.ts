@@ -25,6 +25,7 @@ async function datHoSo(page: Page) {
   await page.goto("/en/privacy");
   await page.evaluate(() => {
     localStorage.setItem("hbt.hoso.v1", JSON.stringify({ v: 1, ho_ten: "Mary Ann Lee", ngay: 24, thang: 10, nam: 1988, tao_luc: new Date().toISOString() }));
+    localStorage.setItem("hbt.thanso_phai", "pitago");   // mặc định từ 2026-12-18 là Phillips; các ca này kiểm bài đọc Pythagorean
   });
 }
 
@@ -83,7 +84,7 @@ test.describe("/en/numerology trên trình duyệt", () => {
   test("nhập form → nghi thức → bốn số, chân dung, bản đồ, chiều sâu tiếng Anh", async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto("/en/privacy");
-    await page.evaluate(() => { localStorage.removeItem("hbt.hoso.v1"); });
+    await page.evaluate(() => { localStorage.removeItem("hbt.hoso.v1"); localStorage.setItem("hbt.thanso_phai", "pitago"); });
     await page.goto("/en/numerology");
     await page.fill("#ho-ten", "Mary Ann Lee");
     await page.getByLabel("Day", { exact: true }).fill("24");

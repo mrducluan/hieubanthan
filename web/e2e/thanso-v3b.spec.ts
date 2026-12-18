@@ -39,6 +39,7 @@ test("thẻ hôm nay: số nổi bật khớp engine, link chia sẻ mang số n
 });
 
 test("bản đồ con số: Tổng quan hiện ngay sau 4 số cốt lõi; đủ 4 chương khi miễn phí; đổi cách tính → tải lại", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));  // mặc định từ 2026-12-18 là Phillips; ca này kiểm bài đọc Pitago
   await napHoSo(page, LUAN);
   const gui: Record<string, unknown>[] = [];
   page.on("request", (r) => { if (r.url().endsWith("/api/thanso/ban-do-con-so")) gui.push(r.postDataJSON() as Record<string, unknown>); });

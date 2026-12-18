@@ -70,6 +70,7 @@ test.describe("CHANG-3 — Việc sắp làm trong vài ngày", () => {
 
 test.describe("CHANG-3 — Thần số: các trường phái khác", () => {
   test("/than-so: khối gập, nằm SAU bài đọc chính; mở mới tải; khung Cách xem vẫn Pitago + Phillips", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));  // mặc định từ 2026-12-18 là Phillips; ca này kiểm bài đọc Pitago
     await napHoSo(page);
     await page.goto("/than-so");
     const khoi = page.getByTestId("doi-chieu-da-phai-thanso");
