@@ -173,6 +173,7 @@ test.describe("UI-V2 Dữ liệu Engine sống trên các bộ môn chính", () 
     await expect(page.getByTestId("bieu-do-nhip-12-thang")).toBeVisible({ timeout: 20_000 });
 
     // Thần số + Biểu đồ ngày sinh SVG (3×3 mũi tên)
+    await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
     await moTrangOnDinh(page, "/than-so");
     await expect(page.getByTestId("ten-chinh")).toContainText("Nguyễn Đức Luân");
     await page.getByRole("tab", { name: "Biểu đồ ngày sinh" }).click();
