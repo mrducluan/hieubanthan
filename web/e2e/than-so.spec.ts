@@ -7,6 +7,8 @@ import { hoi, napDongY, napHoSo } from "./_hoso";
 const LUAN = { v: 1, ho_ten: "Nguyễn Đức Luân", ngay: 24, thang: 10, nam: 1988, tao_luc: "2026-09-30T00:00:00Z" };
 
 test("landing → nhập 2 trường → hé lộ số đường đời và hồ sơ 4 số", async ({ page }) => {
+  // Mặc định từ 2026-12-18 là Phillips; test này kiểm bài đọc Pitago.
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Bạn là số mấy");
   await page.getByLabel("Họ và tên đầy đủ").fill("Nguyễn Đức Luân");
@@ -55,6 +57,7 @@ test("landing → nhập 2 trường → hé lộ số đường đời và hồ
 });
 
 test("chiều sâu: dải đời, biểu đồ ngày sinh, hỏi đáp", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
   await napHoSo(page, LUAN);
   await page.goto("/than-so");
   await expect(page.getByTestId("ten-chinh")).toHaveText("Nguyễn Đức Luân");
@@ -152,6 +155,7 @@ test("nhập ÂM lịch: ngày 30 của tháng thiếu bị chặn; năm có th�
 });
 
 test("TS-SAU: chân dung 4 mặt có lớp riêng; dòng đời + đối chiếu năm biến cố", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
   await napHoSo(page, LUAN);
   await page.goto("/than-so");
   const cd = page.getByTestId("chan-dung");
@@ -193,19 +197,20 @@ test("TV-LICH: ngày lịch Việt ≠ lịch Trung Quốc → hồ sơ nhắc l
   await expect(page.getByTestId("nhac-lich-trung")).toHaveCount(0);
 });
 
-test("TS-PHAI-3: bản Việt chỉ còn Pitago + Phillips; Chaldea / Tổng hợp đã nhớ trước đây → về Pitago", async ({ page }) => {
+test("TS-PHAI-3: bản Việt chỉ còn Pitago + Phillips; mặc định là Phillips; Chaldea / Tổng hợp đã nhớ trước đây → về Phillips", async ({ page }) => {
   await napHoSo(page, LUAN);
   await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "chaldea"));
   await page.goto("/than-so");
-  await expect(page.getByTestId("dang-xem")).toContainText("Đang xem theo Pitago");
-  await expect(page.getByTestId("the-duong_doi")).toBeVisible();
+  await expect(page.getByTestId("dang-xem")).toContainText("Đang xem theo Phillips");
   await page.getByTestId("truong-phai-than-so-mo").click();
   const khung = page.getByTestId("truong-phai-than-so");
   await expect(khung.getByRole("tab", { name: "Pitago" })).toBeVisible();
   await expect(khung.getByRole("tab", { name: "Phillips (4 Kim Tự Tháp)" })).toBeVisible();
   await expect(khung.getByRole("tab", { name: "Chaldea" })).toHaveCount(0);
   await expect(khung.getByRole("tab", { name: "Tổng hợp 2 phái" })).toHaveCount(0);
-  // Bình chọn Pitago ↔ Chaldea không còn dưới câu trả lời bản Việt.
+  // Đổi sang Pitago vẫn được; bình chọn Pitago ↔ Chaldea không còn dưới câu trả lời bản Việt.
+  await khung.getByRole("tab", { name: "Pitago" }).click();
+  await expect(page.getByTestId("the-duong_doi")).toBeVisible();
   const ans = await hoi(page, "Tôi hợp nghề gì?");
   await expect(ans).toBeVisible();
   await expect(page.getByTestId("phai-nao-dung")).toHaveCount(0);
@@ -263,6 +268,7 @@ test("chưa có hồ sơ: đầu trang theo khung Huyền học (H1 có từ kho
 });
 
 test("TS-TEN: tab Theo tên hiện đủ sáu chỉ số + bảng chữ số; Tư duy lý trí theo tên thường gọi khai trong hồ sơ", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
   await napHoSo(page, LUAN);
   await page.goto("/than-so#theo-ten");
   const k = page.getByTestId("chi-so-ten");
@@ -285,4 +291,19 @@ test("TS-TEN: tab Theo tên hiện đủ sáu chỉ số + bảng chữ số; T�
   await page.reload();   // cùng URL + hash: goto chỉ đổi hash, không tải lại trang
   await expect(page.getByTestId("chi-so-ten-tu_duy")).toContainText("Tính từ tên thường gọi bạn khai trong hồ sơ.");
   await expect(page.getByTestId("chi-so-ten-tu_duy")).toContainText("số 4");
+});
+
+test("TS-MACDINH: mặc định Phillips vẫn có khối Đọc tiếp + mốc đọc xong (không chỉ nhánh Pitago)", async ({ page }) => {
+  await napHoSo(page, LUAN);
+  await page.goto("/than-so");
+  await expect(page.getByTestId("dang-xem")).toContainText("Đang xem theo Phillips");
+  await expect(page.getByTestId("phillips-doc")).toBeVisible({ timeout: 60_000 });
+  const k = page.getByTestId("cuoi-phan-xem");
+  const daXong = async () => (await page.evaluate(() => (window as unknown as { __hbt_su_kien?: Record<string, unknown>[] }).__hbt_su_kien ?? []))
+    .filter((e) => e.su_kien === "reading_completed" && e.mo_dun === "thanso").length;
+  // Cuộn từng bước như người đọc (nhảy thẳng một lần thì mốc cuối trôi qua giữa hai khung hình).
+  for (let i = 0; i < 80 && (await daXong()) === 0; i++) { await page.mouse.wheel(0, 500); await page.waitForTimeout(60); }
+  expect(await daXong()).toBe(1);
+  await k.scrollIntoViewIfNeeded();
+  await expect(k).toBeVisible();
 });

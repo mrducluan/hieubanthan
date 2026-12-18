@@ -7,6 +7,7 @@ import { napHoSo, hoi } from "./_hoso";
 const LUAN = { v: 1, ho_ten: "Nguyễn Đức Luân", ngay: 24, thang: 10, nam: 1988, tao_luc: "2026-09-30T00:00:00Z" };
 
 test("hai cách tính con số Đường đời: mặc định rút gọn con số, báo lệch, đổi cách → số và luận giải đổi theo, nhớ lựa chọn", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));  // mặc định từ 2026-12-18 là Phillips; ca này kiểm bài đọc Pitago
   await napHoSo(page, LUAN);
   await page.goto("/than-so");
   await expect(page.getByTestId("the-duong_doi").getByTestId("gia-tri")).toHaveText("6");

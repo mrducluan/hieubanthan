@@ -13,6 +13,7 @@ const KHOA_CHO_PHEP = new Set(["su_kien", "feature_version", "mo_dun", "kind", "
 const dem = (ds: SK[], ten: string, mo_dun?: string) => ds.filter((e) => e.su_kien === ten && (!mo_dun || e.mo_dun === mo_dun)).length;
 
 test("funnel Phase 1: landing → bắt đầu → hồ sơ → đọc xong → góp ý → hỏi; không lộ dữ liệu cá nhân", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));   // mặc định từ 2026-12-18 là Phillips; funnel này đi qua Chân dung của bài Pitago
   await page.goto("/");
   await page.getByLabel("Họ và tên đầy đủ").fill("Nguyễn Đức Luân");
   await page.getByLabel("Ngày", { exact: true }).fill("24");
