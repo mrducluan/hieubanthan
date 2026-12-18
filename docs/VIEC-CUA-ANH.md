@@ -162,12 +162,12 @@ Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn n
 
 ### 0y. Web Push theo múi giờ thiết bị (KM-TZ, 12/12/2026)
 
-- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0045_push_mui_gio.sql` (SAU 0044; chạy lại được). Thêm MỘT cột
+- [x] Supabase → SQL Editor → chạy `supabase/migrations/0045_push_mui_gio.sql` (anh báo đã chạy 14/12/2026) (SAU 0044; chạy lại được). Thêm MỘT cột
   `push_dang_ky.utc` (độ lệch múi giờ của thiết bị, chỉ một con số như +5) và đổi hàm `dang_ky_push` nhận thêm số này —
   **giữ nguyên bản vá chống chiếm đăng ký của 0023**. Chưa chạy thì mọi thứ vẫn như cũ (giờ thuận Kỳ Môn trong thông báo
   theo giờ Việt Nam).
 - [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0045 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0045 đã chạy.
-- [ ] Thứ tự: engine lên trước (route `/v1/push/ky-mon` nhận `utc`) → chạy 0045 → web. Thiết bị đã bật nhắc tự ghi múi
+- [x] Thứ tự: engine lên trước (route `/v1/push/ky-mon` nhận `utc`) → chạy 0045 → web. Thiết bị đã bật nhắc tự ghi múi
   giờ ở lần mở trang kế tiếp (chỉ khi khác số đã ghi).
 - [ ] Quyết sau (chưa làm): thông báo vẫn gửi một lần lúc 8:03 giờ Việt Nam — ở châu Âu là 2–3 giờ sáng, ở Mỹ là tối hôm
   trước. Gửi đúng buổi sáng theo giờ địa phương cần lịch chạy mỗi giờ (Vercel Hobby chỉ cho mỗi ngày một lần → GitHub
