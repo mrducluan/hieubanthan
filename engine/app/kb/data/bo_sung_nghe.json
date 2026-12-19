@@ -79,7 +79,7 @@
    ],
    "trich_dan": [
     {
-     "sach": "Thần số học Pythagoras — hệ thống phổ biến",
+     "sach": "Thần số Pythagoras hiện đại (cách đọc phổ biến, không phải một cuốn sách)",
      "nghia": "Truyền thống Pythagoras gắn số 1 với ý chí và sự khởi đầu. Các sách phổ biến về nghề nghiệp mô tả người số 1 hợp vai mở đường, tự đứng ra chịu trách nhiệm."
     }
    ],
@@ -439,7 +439,7 @@
      [
       "Điều dưỡng, chăm sóc",
       "Tận tâm, để ý người khác cần gì.",
-      "Ca làm nặng; nghỉ đúng ca, việc chuyên môn theo quy định của ngành."
+      "Ca làm nặng; nghỉ đủ giữa các ca, làm đúng phạm vi nghề cho phép."
      ],
      [
       "Tư vấn, công tác xã hội",
@@ -668,7 +668,7 @@
      [
       "Giáo dục, đào tạo",
       "Truyền được niềm tin và cái nhìn rộng.",
-      "Thu nhập có thể thấp; tính đường dài trước khi nhận."
+      "Dễ nhận dạy thêm không công; nói rõ thù lao từ đầu."
      ],
      [
       "Phi lợi nhuận, công tác xã hội",
@@ -736,7 +736,7 @@
    ],
    "bang": {
     "tieu_de": "Nhóm nghề hợp với số 11: vì sao hợp và điều cần để ý",
-    "chu_thich": "Số 11 thường được xét như số 2 ở cường độ cao: vẫn hợp việc phối hợp, nhưng nghiêng về việc cần trực giác và ý nghĩa. Bảng là gợi ý tham khảo.",
+    "chu_thich": "Các nhóm nghề dưới đây cần trực giác và làm việc có ý nghĩa với người khác. Bảng là gợi ý tham khảo; kỹ năng và cơ hội thật vẫn quyết định.",
     "cot": [
      "Nhóm nghề",
      "Vì sao hợp",
@@ -791,7 +791,7 @@
     }
    ],
    "y_chinh": [
-    "Số 11 là bản cường độ cao của số 2 trong công việc",
+    "Số 11 là số 2 tăng cường trong công việc",
     "Hợp vai dẫn dắt ý tưởng, cần người lo vận hành",
     "Tuần này: viết bước tiếp theo nhỏ nhất của một ý tưởng",
     "Ghi việc đã xong mỗi tuần để thấy tiến bộ thật"
@@ -814,7 +814,7 @@
    ],
    "bang": {
     "tieu_de": "Nhóm nghề hợp với số 22: vì sao hợp và điều cần để ý",
-    "chu_thich": "Số 22 thường được xét như số 4 ở cường độ cao: vẫn hợp việc hệ thống, nhưng nghiêng về công trình lớn và dài hơi. Bảng là gợi ý tham khảo.",
+    "chu_thich": "Các nhóm nghề dưới đây hợp người thích dựng hệ thống lớn, theo dự án nhiều năm. Bảng là gợi ý tham khảo; kỹ năng và cơ hội thật vẫn quyết định.",
     "cot": [
      "Nhóm nghề",
      "Vì sao hợp",
@@ -892,7 +892,7 @@
    ],
    "bang": {
     "tieu_de": "Nhóm nghề hợp với số 33: vì sao hợp và điều cần để ý",
-    "chu_thich": "Số 33 thường được xét như số 6 ở cường độ cao: vẫn hợp nghề chăm người, nhưng ở quy mô cộng đồng. Bảng là gợi ý tham khảo theo khuynh hướng.",
+    "chu_thich": "Các nhóm nghề dưới đây xoay quanh việc chăm người và dạy người ở quy mô cộng đồng. Bảng là gợi ý tham khảo theo khuynh hướng.",
     "cot": [
      "Nhóm nghề",
      "Vì sao hợp",

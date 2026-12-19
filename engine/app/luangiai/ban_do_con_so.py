@@ -206,15 +206,14 @@ def _muoi_hai_thang(ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc:
     van = kb.ban_do()
     y = ngay_xem.year
     ncn = int(tinh.nam_ca_nhan(ngay, thang, y, "duong_lich"))
-    n = store.nghia_nam_ca_nhan(ncn) or {}
-    doan = [L("tsbd.mh.nam", "Năm cá nhân {so} ({nam}) — {chu_de}. {doc}", so=ncn, nam=y, chu_de=n.get("chu_de", ""),
-              doc=van["nam_doc_thang"][str(ncn)])]
+    # DUYET-8: câu `nam_doc_thang` đã mở bằng tên năm ("Năm thể hiện: …") — không ghép thêm `chu_de` của thanso_depth
+    # (trước in "Năm thể hiện. Năm thể hiện: …", có khi hai tên khác nhau "Năm làm việc. Năm xây nền: …").
+    doan = [L("tsbd.mh.nam", "Năm cá nhân {so} ({nam}) — {doc}", so=ncn, nam=y, doc=van["nam_doc_thang"][str(ncn)])]
     thang_ds = _thang_toi(ngay, thang, ngay_xem)
     if any(t["nam"] > y for t in thang_ds):
         ncn2 = int(tinh.nam_ca_nhan(ngay, thang, y + 1, "duong_lich"))
-        n2 = store.nghia_nam_ca_nhan(ncn2) or {}
-        doan.append(L("tsbd.mh.nam_sau", "Từ tháng 1/{nam}: năm cá nhân {so} — {chu_de}. {doc}", nam=y + 1, so=ncn2,
-                      chu_de=n2.get("chu_de", ""), doc=van["nam_doc_thang"][str(ncn2)]))
+        doan.append(L("tsbd.mh.nam_sau", "Từ tháng 1/{nam}: năm cá nhân {so} — {doc}", nam=y + 1, so=ncn2,
+                      doc=van["nam_doc_thang"][str(ncn2)]))
     tc = _then_chot(thang_ds)
     for k in NHOM_THEN_CHOT:
         for t in tc[k]:
@@ -450,9 +449,8 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
     van = kb.ban_do()
     y = ngay_xem.year
     ncn = int(tinh.nam_ca_nhan(ngay, thang, y, "duong_lich"))
-    n_ncn = store.nghia_nam_ca_nhan(ncn) or {}
     hop = [kh.hop("cot_loi", L("tsbd.k.ncn_td", "Năm cá nhân {so}", so=ncn),
-                  f"{n_ncn.get('chu_de', '')}. {van['nam_doc_thang'][str(ncn)]}".strip(". ") + ".",
+                  van["nam_doc_thang"][str(ncn)].rstrip(". ") + ".",
                   ma=kh.ma_mau("thanso", "muoi_hai_thang", "nam", str(ncn)))]
     for k in ("khoi_su", "tien_bac", "quan_he"):
         for t_ in tc.get(k, [])[:1]:

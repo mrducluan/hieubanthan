@@ -1,0 +1,399 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_trang",
+"cau": {
+"cau_noi/bieu_dat|bieu_dat/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|bieu_dat/doc": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|bieu_dat/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|chiem_nghiem/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|chiem_nghiem/doc": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|chiem_nghiem/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|ket_noi/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|ket_noi/doc": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|ket_noi/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|khoi_xuong/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|khoi_xuong/doc": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|khoi_xuong/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|nen_tang/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|nen_tang/doc": [
+0,
+0,
+0
+],
+"cau_noi/bieu_dat|nen_tang/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|chiem_nghiem/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|chiem_nghiem/doc": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|chiem_nghiem/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|ket_noi/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|ket_noi/doc": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|ket_noi/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|khoi_xuong/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|khoi_xuong/doc": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|khoi_xuong/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|nen_tang/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|nen_tang/doc": [
+0,
+0,
+0
+],
+"cau_noi/chiem_nghiem|nen_tang/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|ket_noi/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|ket_noi/doc": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|ket_noi/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|khoi_xuong/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|khoi_xuong/doc": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|khoi_xuong/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|nen_tang/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|nen_tang/doc": [
+0,
+0,
+0
+],
+"cau_noi/ket_noi|nen_tang/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|khoi_xuong/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|khoi_xuong/doc": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|khoi_xuong/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|nen_tang/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|nen_tang/doc": [
+0,
+0,
+0
+],
+"cau_noi/khoi_xuong|nen_tang/khi_hoa": [
+0,
+0,
+0
+],
+"cau_noi/nen_tang|nen_tang/cach_noi_ro": [
+0,
+0,
+0
+],
+"cau_noi/nen_tang|nen_tang/doc": [
+0,
+0,
+0
+],
+"cau_noi/nen_tang|nen_tang/khi_hoa": [
+0,
+0,
+0
+],
+"ghi_chu_thang_1": [
+0,
+0,
+0
+],
+"nam_doc_thang/1": [
+0,
+0,
+0
+],
+"nam_doc_thang/2": [
+0,
+0,
+0
+],
+"nam_doc_thang/3": [
+0,
+0,
+0
+],
+"nam_doc_thang/4": [
+0,
+0,
+0
+],
+"nam_doc_thang/5": [
+0,
+0,
+0
+],
+"nam_doc_thang/6": [
+0,
+0,
+0
+],
+"nam_doc_thang/7": [
+0,
+0,
+0
+],
+"nam_doc_thang/8": [
+0,
+0,
+0
+],
+"nam_doc_thang/9": [
+0,
+0,
+0
+],
+"nhom/bieu_dat/bi_hieu_lam": [
+0,
+0,
+0
+],
+"nhom/bieu_dat/bieu_hien": [
+0,
+0,
+0
+],
+"nhom/bieu_dat/can": [
+0,
+0,
+0
+],
+"nhom/bieu_dat/muon": [
+0,
+0,
+0
+],
+"nhom/chiem_nghiem/bi_hieu_lam": [
+0,
+0,
+0
+],
+"nhom/chiem_nghiem/bieu_hien": [
+0,
+0,
+0
+],
+"nhom/chiem_nghiem/can": [
+0,
+0,
+0
+],
+"nhom/chiem_nghiem/muon": [
+0,
+0,
+0
+],
+"nhom/ket_noi/bi_hieu_lam": [
+0,
+0,
+0
+],
+"nhom/ket_noi/bieu_hien": [
+0,
+0,
+0
+],
+"nhom/ket_noi/can": [
+0,
+0,
+0
+],
+"nhom/ket_noi/muon": [
+0,
+0,
+0
+],
+"nhom/khoi_xuong/bi_hieu_lam": [
+0,
+0,
+0
+],
+"nhom/khoi_xuong/bieu_hien": [
+0,
+0,
+0
+],
+"nhom/khoi_xuong/can": [
+0,
+0,
+0
+],
+"nhom/khoi_xuong/muon": [
+0,
+0,
+0
+],
+"nhom/nen_tang/bi_hieu_lam": [
+0,
+0,
+0
+],
+"nhom/nen_tang/bieu_hien": [
+0,
+0,
+0
+],
+"nhom/nen_tang/can": [
+0,
+0,
+0
+],
+"nhom/nen_tang/muon": [
+0,
+0,
+0
+],
+"thang_hop/3/hop_de/2": [
+0,
+0,
+0
+],
+"thang_hop/9/hop_de/0": [
+0,
+0,
+0
+],
+"thang_hop/9/hop_de/2": [
+0,
+0,
+0
+]
+},
+"ngan": 67,
+"so_la": 137,
+"so_tre": 0
+}

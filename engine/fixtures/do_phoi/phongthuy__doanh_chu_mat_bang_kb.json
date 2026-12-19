@@ -1,0 +1,224 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "phongthuy",
+"cau": {
+"can_cu/bat_trach": [
+0,
+0,
+0
+],
+"can_cu/cua": [
+0,
+0,
+0
+],
+"can_cu/phi_tinh": [
+0,
+0,
+0
+],
+"canh_bao/khong_vong": [
+0,
+0,
+0
+],
+"canh_bao/kiem_huong": [
+0,
+0,
+0
+],
+"cua/bu_thuan": [
+0,
+0,
+0
+],
+"cua/sao_thuong": [
+0,
+0,
+0
+],
+"cua/sao_tinh": [
+0,
+0,
+0
+],
+"cua/tot": [
+0,
+0,
+0
+],
+"cua/xau": [
+0,
+0,
+0
+],
+"cua/xau_bu": [
+0,
+0,
+0
+],
+"doi_nam/cua": [
+0,
+0,
+0
+],
+"doi_nam/giua_toi": [
+0,
+0,
+0
+],
+"doi_nam/loi": [
+0,
+0,
+0
+],
+"khong_ro_nam_xay": [
+0,
+0,
+0
+],
+"khu/giam_doc/nen_chu_y": [
+0,
+0,
+0
+],
+"khu/giam_doc/ten": [
+0,
+0,
+0
+],
+"khu/giam_doc/thuan_loi": [
+0,
+0,
+0
+],
+"khu/giam_doc/thuan_loi_bt": [
+0,
+0,
+0
+],
+"khu/khu_tinh/giua": [
+0,
+0,
+0
+],
+"khu/khu_tinh/nen_chu_y": [
+0,
+0,
+0
+],
+"khu/khu_tinh/ten": [
+0,
+0,
+0
+],
+"khu/khu_tinh/thuan_loi": [
+0,
+0,
+0
+],
+"khu/phong_hop/nen_chu_y": [
+0,
+0,
+0
+],
+"khu/phong_hop/ten": [
+0,
+0,
+0
+],
+"khu/phong_hop/thuan_loi": [
+0,
+0,
+0
+],
+"khu/phong_hop/thuan_loi_bt": [
+0,
+0,
+0
+],
+"khu/thu_ngan/nen_chu_y": [
+0,
+0,
+0
+],
+"khu/thu_ngan/ten": [
+0,
+0,
+0
+],
+"khu/thu_ngan/thuan_loi": [
+0,
+0,
+0
+],
+"khu/thu_ngan/thuan_loi_bt": [
+0,
+0,
+0
+],
+"khu_trung_tinh": [
+0,
+0,
+0
+],
+"ngay/cach_chon": [
+0,
+0,
+0
+],
+"ngay/gio_kem": [
+0,
+0,
+0
+],
+"ngay/khong_co": [
+0,
+0,
+0
+],
+"phan_nha/co": [
+0,
+0,
+0
+],
+"ranh_gioi": [
+0,
+0,
+0
+],
+"tong_quan": [
+0,
+0,
+0
+],
+"van_doi/mau": [
+0,
+0,
+0
+],
+"van_doi/vuong_cua": [
+0,
+0,
+0
+],
+"van_doi/vuong_giua": [
+0,
+0,
+0
+],
+"van_doi/vuong_khac": [
+0,
+0,
+0
+],
+"vi_tri_m/mau": [
+0,
+0,
+0
+]
+},
+"ngan": 18,
+"so_la": 1000,
+"so_tre": 150
+}

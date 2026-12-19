@@ -1,0 +1,219 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"khung/cau_noi_dong_phuong": [
+0,
+0,
+0
+],
+"khung/lien_ket/0/ten": [
+0,
+0,
+0
+],
+"khung/lien_ket/1/ten": [
+0,
+0,
+0
+],
+"khung/phu_de": [
+0,
+0,
+0
+],
+"khung/ten_phai/balliett_1908": [
+0,
+0,
+0
+],
+"khung/ten_phai/david_phillips": [
+0,
+0,
+0
+],
+"khung/tieu_de": [
+0,
+0,
+0
+],
+"mau/balliett": [
+0,
+0,
+0
+],
+"mau/can_cu_balliett": [
+0,
+0,
+0
+],
+"mau/can_cu_chaldea": [
+0,
+0,
+0
+],
+"mau/can_cu_phillips": [
+0,
+0,
+0
+],
+"mau/can_cu_pitago": [
+0,
+0,
+0
+],
+"mau/can_ho_ten": [
+0,
+0,
+0
+],
+"mau/chaldea_ngay": [
+0,
+0,
+0
+],
+"mau/chaldea_ten": [
+0,
+0,
+0
+],
+"mau/phillips": [
+0,
+0,
+0
+],
+"mau/pitago": [
+863,
+13,
+0
+],
+"mau/westcott": [
+0,
+0,
+0
+],
+"theo_so/1/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/11/nhan": [
+0,
+0,
+0
+],
+"theo_so/11/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/2/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/22/nhan": [
+0,
+0,
+0
+],
+"theo_so/22/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/3/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/33/nhan": [
+0,
+0,
+0
+],
+"theo_so/33/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/4/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/5/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/6/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/7/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/8/nhan": [
+0,
+0,
+0
+],
+"theo_so/8/ung_dung": [
+0,
+0,
+0
+],
+"theo_so/9/ung_dung": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/sach": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/3": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/4": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/5": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/6": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/7": [
+0,
+0,
+0
+],
+"trich_co_dien/balliett_1908/theo_so/9": [
+0,
+0,
+0
+],
+"trich_co_dien/cheiro/sach": [
+0,
+0,
+0
+]
+},
+"ngan": 14,
+"so_la": 1000,
+"so_tre": 150
+}

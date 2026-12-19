@@ -1,0 +1,514 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"bai_hoc_nghiep/1": [
+287,
+43,
+0
+],
+"bai_hoc_nghiep/2": [
+365,
+55,
+0
+],
+"bai_hoc_nghiep/3": [
+204,
+32,
+0
+],
+"bai_hoc_nghiep/4": [
+276,
+56,
+0
+],
+"bai_hoc_nghiep/5": [
+45,
+11,
+0
+],
+"bai_hoc_nghiep/6": [
+437,
+65,
+0
+],
+"bai_hoc_nghiep/7": [
+136,
+15,
+0
+],
+"bai_hoc_nghiep/8": [
+151,
+21,
+0
+],
+"bai_hoc_nghiep/9": [
+489,
+68,
+0
+],
+"ngay_ca_nhan/1": [
+796,
+122,
+0
+],
+"ngay_ca_nhan/2": [
+785,
+110,
+0
+],
+"ngay_ca_nhan/3": [
+787,
+115,
+0
+],
+"ngay_ca_nhan/4": [
+771,
+120,
+0
+],
+"ngay_ca_nhan/5": [
+745,
+113,
+0
+],
+"ngay_ca_nhan/6": [
+744,
+111,
+0
+],
+"ngay_ca_nhan/7": [
+229,
+30,
+0
+],
+"ngay_ca_nhan/8": [
+798,
+122,
+0
+],
+"ngay_ca_nhan/9": [
+640,
+98,
+0
+],
+"ngay_ca_nhan_tu_soi/1": [
+216,
+30,
+0
+],
+"ngay_ca_nhan_tu_soi/2": [
+202,
+28,
+0
+],
+"ngay_ca_nhan_tu_soi/3": [
+210,
+33,
+0
+],
+"ngay_ca_nhan_tu_soi/4": [
+204,
+28,
+0
+],
+"ngay_ca_nhan_tu_soi/5": [
+215,
+40,
+0
+],
+"ngay_ca_nhan_tu_soi/6": [
+213,
+35,
+0
+],
+"ngay_ca_nhan_tu_soi/7": [
+229,
+30,
+0
+],
+"ngay_ca_nhan_tu_soi/8": [
+255,
+37,
+0
+],
+"ngay_ca_nhan_tu_soi/9": [
+256,
+39,
+0
+],
+"ngay_sinh/1": [
+37,
+6,
+0
+],
+"ngay_sinh/10": [
+29,
+3,
+0
+],
+"ngay_sinh/11": [
+37,
+6,
+0
+],
+"ngay_sinh/12": [
+37,
+7,
+0
+],
+"ngay_sinh/13": [
+34,
+7,
+0
+],
+"ngay_sinh/14": [
+38,
+8,
+0
+],
+"ngay_sinh/15": [
+34,
+6,
+0
+],
+"ngay_sinh/16": [
+36,
+10,
+0
+],
+"ngay_sinh/17": [
+36,
+5,
+0
+],
+"ngay_sinh/18": [
+37,
+6,
+0
+],
+"ngay_sinh/19": [
+35,
+3,
+0
+],
+"ngay_sinh/2": [
+28,
+5,
+0
+],
+"ngay_sinh/20": [
+34,
+5,
+0
+],
+"ngay_sinh/21": [
+34,
+5,
+0
+],
+"ngay_sinh/22": [
+33,
+2,
+0
+],
+"ngay_sinh/23": [
+34,
+2,
+0
+],
+"ngay_sinh/24": [
+33,
+3,
+0
+],
+"ngay_sinh/25": [
+30,
+4,
+0
+],
+"ngay_sinh/26": [
+35,
+3,
+0
+],
+"ngay_sinh/27": [
+34,
+4,
+0
+],
+"ngay_sinh/28": [
+43,
+4,
+0
+],
+"ngay_sinh/29": [
+32,
+2,
+0
+],
+"ngay_sinh/3": [
+30,
+5,
+0
+],
+"ngay_sinh/30": [
+31,
+5,
+0
+],
+"ngay_sinh/31": [
+18,
+5,
+0
+],
+"ngay_sinh/4": [
+26,
+5,
+0
+],
+"ngay_sinh/5": [
+26,
+3,
+0
+],
+"ngay_sinh/6": [
+32,
+6,
+0
+],
+"ngay_sinh/7": [
+22,
+4,
+0
+],
+"ngay_sinh/8": [
+32,
+5,
+0
+],
+"ngay_sinh/9": [
+23,
+6,
+0
+],
+"no_nghiep/13/goi_y": [
+284,
+44,
+0
+],
+"no_nghiep/13/y_nghia": [
+284,
+44,
+0
+],
+"no_nghiep/14/goi_y": [
+207,
+31,
+0
+],
+"no_nghiep/14/y_nghia": [
+207,
+31,
+0
+],
+"no_nghiep/16/goi_y": [
+157,
+30,
+0
+],
+"no_nghiep/16/y_nghia": [
+157,
+30,
+0
+],
+"no_nghiep/19/goi_y": [
+123,
+24,
+0
+],
+"no_nghiep/19/y_nghia": [
+123,
+24,
+0
+],
+"thai_do/1": [
+109,
+25,
+0
+],
+"thai_do/11": [
+92,
+9,
+0
+],
+"thai_do/2": [
+12,
+1,
+0
+],
+"thai_do/22": [
+0,
+0,
+0
+],
+"thai_do/3": [
+125,
+20,
+0
+],
+"thai_do/4": [
+130,
+17,
+0
+],
+"thai_do/5": [
+126,
+22,
+0
+],
+"thai_do/6": [
+90,
+8,
+0
+],
+"thai_do/7": [
+112,
+20,
+0
+],
+"thai_do/8": [
+98,
+13,
+0
+],
+"thai_do/9": [
+106,
+15,
+0
+],
+"thang_ca_nhan/1/nen": [
+202,
+28,
+0
+],
+"thang_ca_nhan/2/nen": [
+210,
+33,
+0
+],
+"thang_ca_nhan/3/nen": [
+204,
+28,
+0
+],
+"thang_ca_nhan/3/tranh": [
+106,
+15,
+0
+],
+"thang_ca_nhan/4/nen": [
+215,
+40,
+0
+],
+"thang_ca_nhan/5/nen": [
+213,
+35,
+0
+],
+"thang_ca_nhan/6/nen": [
+229,
+30,
+0
+],
+"thang_ca_nhan/7/nen": [
+255,
+37,
+0
+],
+"thang_ca_nhan/7/tranh": [
+130,
+17,
+0
+],
+"thang_ca_nhan/8/nen": [
+256,
+39,
+0
+],
+"thang_ca_nhan/8/tranh": [
+126,
+22,
+0
+],
+"thang_ca_nhan/9/nen": [
+216,
+30,
+0
+],
+"truong_thanh/1": [
+110,
+16,
+0
+],
+"truong_thanh/11": [
+78,
+15,
+0
+],
+"truong_thanh/2": [
+24,
+2,
+0
+],
+"truong_thanh/22": [
+6,
+0,
+0
+],
+"truong_thanh/3": [
+131,
+21,
+0
+],
+"truong_thanh/33": [
+2,
+1,
+0
+],
+"truong_thanh/4": [
+107,
+14,
+0
+],
+"truong_thanh/5": [
+103,
+18,
+0
+],
+"truong_thanh/6": [
+121,
+23,
+0
+],
+"truong_thanh/7": [
+99,
+8,
+0
+],
+"truong_thanh/8": [
+125,
+15,
+0
+],
+"truong_thanh/9": [
+94,
+17,
+0
+]
+},
+"ngan": 19,
+"so_la": 1000,
+"so_tre": 150
+}

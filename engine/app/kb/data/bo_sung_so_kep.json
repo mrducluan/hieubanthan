@@ -64,7 +64,7 @@
    "hoi_dap": [
     {
      "hoi": "Số kép 10 có phải số may mắn không?",
-     "dap": "Cheiro không đọc số 10 theo kiểu may hay rủi. Ông dùng hình bánh xe để nói rằng lên và xuống đều là một phần của vòng quay, còn điểm mạnh của số này là bắt đầu lại nhanh."
+     "dap": "Có, theo nghĩa kế hoạch dễ thành: Cheiro gọi 10 là số thuận. Ông dùng hình bánh xe để nói lên và xuống đều là một phần của vòng quay, và điểm mạnh của số này là bắt đầu lại nhanh."
     },
     {
      "hoi": "Tên tổng 10 và ngày sinh tổng 10 có giống nhau không?",
@@ -74,7 +74,7 @@
    "trich_dan": [
     {
      "sach": "Cheiro's Book of Numbers (1926)",
-     "chuong": "Chương XXXI: tên các tổng thống Mỹ",
+     "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
      "nghia": "Cheiro mô tả số 10 bằng hình Bánh xe vận hội: gắn với danh dự, niềm tin và sự tự tin; tên người mang số này dễ được biết đến, theo hướng tốt hay không tuỳ cách họ hành xử.",
      "nguyen_van": "It is a number of honour, of faith and self-confidence, of rise and fall; one's name will be known for good or evil, according to one's desires.",
      "ngon_ngu": "en"
@@ -234,7 +234,7 @@
    "trich_dan": [
     {
      "sach": "Cheiro's Book of Numbers (1926)",
-     "chuong": "Chương XXXI: tên các tổng thống Mỹ",
+     "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
      "nghia": "Cheiro gắn số 12 với hình ảnh người tự hi sinh hay nạn nhân của kế hoạch người khác, kèm nỗi lo âu; cách đọc trung tính là nhắc người mang số này giữ phần cho mình khi giúp đời.",
      "nguyen_van": "The symbolism of this number is suffering and anxiety of mind. It is also indicated as \"the Sacrifice\" or \"the Victim\".",
      "ngon_ngu": "en"
@@ -331,7 +331,7 @@
    "muc": [
     {
      "tieu_de": "Số kép 14 nói gì theo Cheiro?",
-     "doan": "Số kép 14 là số của chuyển động và kết hợp: người với người, việc với việc, hàng hoá với tiền. Cheiro thấy nó thuận cho buôn bán, đổi chác và đi lại. Đi kèm là lời nhắc đừng dựa hết vào lời khuyên của người khác, nhất là khi chuyện liên quan đến tiền."
+     "doan": "Số kép 14 là số của chuyển động và kết hợp: người với người, việc với việc, hàng hoá với tiền. Cheiro thấy nó thuận cho tiền bạc, buôn bán và thay đổi trong làm ăn. Đi kèm là lời nhắc: rủi ro thường đến từ sự liều lĩnh của người khác, nên tự cân nhắc trước khi theo, nhất là khi chuyện liên quan đến tiền."
     },
     {
      "tieu_de": "Tên tổng 14 như “Linh” được đọc ra sao?",
@@ -384,7 +384,7 @@
    "hoi_dap": [
     {
      "hoi": "Số kép 14 có hợp làm kinh doanh không?",
-     "dap": "Cheiro mô tả 14 là số thuận cho giao dịch, tiền bạc và đi lại. Ông cũng nhắc người mang số này nên tự kiểm tra trước khi theo lời khuyên của người khác."
+     "dap": "Cheiro mô tả 14 là số thuận cho tiền bạc, buôn bán và thay đổi trong làm ăn. Ông cũng nhắc rủi ro thường đến từ sự liều lĩnh của người khác, nên người mang số này cần tự cân nhắc kỹ."
     },
     {
      "hoi": "Ngày sinh 23/07/2000 có liên quan gì đến số 14?",
@@ -395,7 +395,7 @@
     {
      "sach": "Cheiro's Book of Numbers (1926)",
      "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
-     "nghia": "Cheiro gắn số 14 với chuyển động, sự kết hợp giữa người và việc, thuận cho tiền bạc và giao dịch; ông nhắc người mang số này thận trọng khi làm theo lời khuyên của người khác.",
+     "nghia": "Cheiro gắn số 14 với chuyển động, sự kết hợp giữa người và việc, thuận cho tiền bạc và thay đổi trong làm ăn; ông lưu ý rủi ro thường đến từ sự liều lĩnh của người khác, nên cần hành động thận trọng.",
      "nguyen_van": "If this number comes out in calculations of future events the person should be warned to act with caution and prudence.",
      "ngon_ngu": "en"
     }
@@ -547,8 +547,8 @@
      "dap": "Không nên đọc như điềm báo. Hình toà tháp nói về cấu trúc cần được xây lại cho thật hơn; Cheiro dùng nó để khuyên lập kế hoạch kỹ từ trước."
     },
     {
-     "hoi": "Số kép 16 rút gọn về số mấy và nghĩa ra sao?",
-     "dap": "Về 7, số gắn với Sao Hải Vương trong hệ Cheiro, nhấn vào trí tưởng tượng và đời sống bên trong."
+     "hoi": "Số kép 16 và nợ nghiệp 16 có giống nhau không?",
+     "dap": "Không hẳn. Nợ nghiệp 16 là cách đọc của thần số Pythagoras, nhắc về cái tôi và sự khiêm tốn; số kép 16 là hình toà tháp của Cheiro. Hai cách đọc gặp nhau ở chỗ: xây lại trên nền thật hơn."
     }
    ],
    "trich_dan": [
@@ -571,7 +571,7 @@
    "muc": [
     {
      "tieu_de": "Số kép 17 mang ý nghĩa gì trong thần số Chaldea?",
-     "doan": "Số kép 17 được Cheiro gọi là Ngôi sao của các nhà thông thái, hình ngôi sao tám cánh. Ông gắn nó với sự bình an, tình thương và khả năng vượt lên sau khó khăn. Theo ông, tên người mang số này thường được nhớ lâu, kể cả sau khi họ thôi làm một việc."
+     "doan": "Số kép 17 được Cheiro gọi là Ngôi sao của các nhà thông thái, hình ngôi sao tám cánh. Ông gắn nó với sự bình an, tình thương và khả năng vượt lên sau khó khăn. Theo ông, tên người mang số này thường còn được nhắc đến rất lâu về sau."
     },
     {
      "tieu_de": "Tên tổng 17 như “Thảo” đọc thế nào?",
@@ -707,8 +707,8 @@
      "dap": "Cheiro mô tả số 18 gắn với tranh chấp và hiểu lầm, nhưng nên đọc như lời nhắc: nói ra sớm điều chưa vừa ý thì ít phải cãi nhau sau này."
     },
     {
-     "hoi": "Số 18 rút gọn về số mấy?",
-     "dap": "Về số 9, số Cheiro gắn với Sao Hoả — năng lượng hành động, quyết liệt và muốn đi tới cùng."
+     "hoi": "Sinh ngày 18 thì có mang số kép 18 không?",
+     "dap": "Có. Theo cách tính của trang, số ngày sinh 18 được đọc là số kép 18 rồi rút về 9; Đường đời thì phải cộng cả tháng và năm."
     }
    ],
    "trich_dan": [
@@ -1023,12 +1023,12 @@
    },
    "hoi_dap": [
     {
-     "hoi": "Vì sao Cheiro dùng hình người mù mắt cho số 22?",
+     "hoi": "Vì sao Cheiro dùng hình người bị che mắt cho số 22?",
      "dap": "Ông muốn nói về người có ý tốt nhưng đi theo phán đoán sai của người khác. Hình ảnh đó là lời nhắc tự nhìn đường, không phải lời chê người mang số này."
     },
     {
-     "hoi": "Số kép 22 rút về số mấy?",
-     "dap": "Về 4. Trong phái Chaldea, 22 không giữ làm số cái mà được đọc như số kép, rồi cộng 2 + 2 thành 4."
+     "hoi": "Sinh ngày 22 thì đọc theo số kép 22 hay số cái 22?",
+     "dap": "Tuỳ phái. Bên Pythagoras, ngày 22 cho số Ngày sinh là số cái 22; bên Chaldea, đó là số kép 22 theo hình Cheiro, rồi rút về 4."
     }
    ],
    "trich_dan": [
@@ -1211,7 +1211,7 @@
    "muc": [
     {
      "tieu_de": "Ý nghĩa số kép 25 trong phái Chaldea",
-     "doan": "Số kép 25 là sức mạnh có được nhờ trải nghiệm: quan sát kỹ, vấp rồi rút ra bài học. Cheiro đọc nó là số thuận, nhưng thành công thường đến sau những lần thử thách chứ không đến sớm. Rút về 7, số này mang thêm nét trầm tư."
+     "doan": "Số kép 25 là sức mạnh có được nhờ trải nghiệm: quan sát kỹ, vấp rồi rút ra bài học. Cheiro không coi đây là số may hẳn, vì thành công thường đến sau những thử thách thời trẻ; nhưng ông xem nó thuận khi nhìn về việc sắp tới. Rút về 7, số này mang thêm nét trầm tư."
     },
     {
      "tieu_de": "Tên tổng 25 như “Hải Long” nói lên điều gì?",
@@ -1274,8 +1274,8 @@
    "trich_dan": [
     {
      "sach": "Cheiro's Book of Numbers (1926)",
-     "chuong": "Chương XXXI: tên các tổng thống Mỹ",
-     "nghia": "Cheiro mô tả số 25 là sức mạnh có được qua trải nghiệm và quan sát; người mang số này thường thành công sau những thử thách, và đây được xem là con số thuận.",
+     "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
+     "nghia": "Cheiro mô tả số 25 là sức mạnh có được qua trải nghiệm và quan sát; ông nói nó không hẳn là số may, vì thành công đến qua va vấp thời trẻ, nhưng là số thuận cho những việc về sau.",
      "nguyen_van": "This is a number denoting strength gained through experience.",
      "ngon_ngu": "en"
     }
@@ -1771,7 +1771,7 @@
    "muc": [
     {
      "tieu_de": "Số kép 32 nghĩa là gì trong thần số Chaldea?",
-     "doan": "Số kép 32 là số của giao tiếp và sự kết hợp nhiều người quanh một ý tưởng. Cheiro xếp nó cùng họ với 5, 14 và 23, nói nó có sức hút gần như phép màu với đám đông. Điều kiện ông đặt ra: người mang số này phải giữ vững nhận định của mình."
+     "doan": "Số kép 32 là số của giao tiếp và sự kết hợp nhiều người quanh một ý tưởng. Cheiro nói nó có sức mạnh như phép màu giống số 5, 14 và 23, và hay gắn với sự kết hợp giữa người với người. Điều kiện ông đặt ra: người mang số này phải giữ vững nhận định của mình."
     },
     {
      "tieu_de": "Tên “Quốc Khoa” cộng ra 32 thì đọc thế nào?",
@@ -1824,7 +1824,7 @@
    "hoi_dap": [
     {
      "hoi": "Vì sao Cheiro xếp 32 cùng họ với 5, 14, 23?",
-     "dap": "Vì cả bốn số này cộng lại đều về 5 và cùng chủ đề giao tiếp, kết nối. Cheiro mô tả chúng có sức hút với người khác."
+     "dap": "Vì cả bốn số đều rút về 5. Cheiro ghi 32 có sức mạnh như phép màu giống 5, 14, 23, và hay gắn với sự kết hợp giữa người với người."
     },
     {
      "hoi": "Số 41 và 50 có liên quan gì đến 32?",
@@ -1995,7 +1995,7 @@
    "trich_dan": [
     {
      "sach": "Cheiro's Book of Numbers (1926)",
-     "chuong": "Chương XXXI: tên các tổng thống Mỹ",
+     "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
      "nghia": "Cheiro ghi số 34 mang cùng nghĩa với số 25: sức mạnh có được qua trải nghiệm, lợi ích đến từ sự quan sát, thành công sau thử thách.",
      "nguyen_van": "This is a number denoting strength gained through experience.",
      "ngon_ngu": "en",
@@ -2147,7 +2147,7 @@
    "hoi_dap": [
     {
      "hoi": "Số kép 36 có hợp đi xa, làm việc nước ngoài không?",
-     "dap": "Trang này đọc 36 theo hướng thuận cho việc học hỏi ngoài vùng quen thuộc. Đây là thiên hướng, không phải lời hứa về một chuyến đi cụ thể."
+     "dap": "Cheiro không nói riêng chuyện đi xa: ông chỉ ghi 36 cùng nghĩa với 27 — làm theo ý tưởng của chính mình. Trang này đọc rộng ra là thuận cho việc học hỏi ngoài vùng quen; đó không phải lời hứa về một chuyến đi."
     },
     {
      "hoi": "Số 36 có cùng nghĩa với số nào?",
@@ -2392,8 +2392,8 @@
      "dap": "Trang này đọc 39 theo hướng hợp với việc viết, nghiên cứu, sắp xếp suy nghĩ. Đó là thiên hướng; người mang số này vẫn cần luyện nghề như ai."
     },
     {
-     "hoi": "Số 39 rút gọn về số mấy?",
-     "dap": "Về 3: cộng 3 + 9 ra 12, rồi 1 + 2 ra 3. Số 3 gắn với Sao Mộc trong hệ Cheiro."
+     "hoi": "39 rút qua 12 thì có mang thêm nghĩa số kép 12 không?",
+     "dap": "Không. Trang này lấy số kép là con số đầu tiên rơi vào khoảng 10–52, nên tổng 39 được đọc là 39; 12 chỉ là bước trung gian trước khi về 3 (Sao Mộc)."
     }
    ],
    "trich_dan": [
@@ -2562,7 +2562,7 @@
     {
      "sach": "Cheiro's Book of Numbers (1926)",
      "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
-     "nghia": "Cheiro ghi số 41 mang cùng nghĩa với số 32: sức hút với người khác và sự thuận lợi khi giữ được phán đoán riêng.",
+     "nghia": "Cheiro ghi số 41 mang cùng nghĩa với số 32: sức mạnh như phép màu giống số 5, gắn với sự kết hợp giữa người với người, và thuận khi người mang số này giữ được phán đoán riêng.",
      "nguyen_van": "This number has a magical power.",
      "ngon_ngu": "en",
      "chu_thich": "Sách không tả riêng số 41, chỉ ghi số này cùng nghĩa với số 32; câu trên là lời sách viết cho số 32."
@@ -2664,7 +2664,7 @@
     },
     {
      "tieu_de": "Tên “Phương Lan” có tổng 43 thì đọc ra sao?",
-     "doan": "Theo nghĩa Cheiro gán cho số 43, người mang tên tổng 43 được nhắc về biến động và đổi mới lớn, đọc theo hướng thay đổi có kế hoạch, từng phần một. “Phương” cộng P8, H5, U6, O7, N5, G3 thành 34, “Lan” cộng L3, A1, N5 thành 9, tổng 43. Đây là nghĩa Cheiro gán cho số, không phải nhận xét người tên Phương Lan hay xáo trộn. Rút về 7 (Sao Hải Vương), số 43 thêm chủ đề suy tư về điều “nên là”."
+     "doan": "Theo nghĩa Cheiro gán cho số 43, người mang tên tổng 43 được nhắc về biến động và đổi mới lớn, đọc theo hướng thay đổi có kế hoạch, từng phần một. “Phương” cộng P8, H5, U6, O7, N5, G3 thành 34, “Lan” cộng L3, A1, N5 thành 9, tổng 43. Đây là nghĩa Cheiro gán cho số, không phải nhận xét người tên Phương Lan hay xáo trộn. Rút về 7 (Sao Hải Vương), số 43 thêm chủ đề nghĩ kỹ trước khi đổi."
     },
     {
      "tieu_de": "Số 43 khi tổ chức đổi mới và trong các mối quan hệ",
@@ -2793,7 +2793,7 @@
    "hoi_dap": [
     {
      "hoi": "Vì sao số 44 được gọi là “nền móng được thử”?",
-     "dap": "Vì Cheiro xếp 44 cùng nghĩa với 26 — cẩn trọng khi liên kết. Trang này đọc chủ đề đó qua việc kiểm tra phần cốt lõi trước khi xây thêm."
+     "dap": "Cheiro xếp 44 cùng nghĩa với 26 — cẩn trọng khi liên kết. Trang này đọc chủ đề đó thành lời nhắc kiểm tra phần cốt lõi trước khi xây thêm; tên “nền móng được thử” là cách gọi của trang, không có trong sách."
     },
     {
      "hoi": "Ngày sinh 28/06/1999 có số kép 44 không?",
@@ -3290,7 +3290,7 @@
     {
      "sach": "Cheiro's Book of Numbers (1926)",
      "chuong": "Chương XIII: số kép, giải nghĩa đầy đủ",
-     "nghia": "Cheiro ghi số 50 mang cùng nghĩa với số 32: sức hút với người khác, thuận khi người mang số này giữ được nhận định riêng.",
+     "nghia": "Cheiro ghi số 50 mang cùng nghĩa với số 32: sức mạnh như phép màu giống số 5, gắn với sự kết hợp giữa người với người, và thuận khi người mang số này giữ được phán đoán riêng.",
      "nguyen_van": "This number has a magical power.",
      "ngon_ngu": "en",
      "chu_thich": "Sách không tả riêng số 50, chỉ ghi số này cùng nghĩa với số 32; câu trên là lời sách viết cho số 32."

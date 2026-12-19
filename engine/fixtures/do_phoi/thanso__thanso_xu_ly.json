@@ -1,0 +1,79 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"luu_y/con_cai": [
+0,
+0,
+0
+],
+"luu_y/quyet_dinh": [
+0,
+0,
+0
+],
+"luu_y/suc_khoe": [
+0,
+0,
+0
+],
+"luu_y/tai_chinh": [
+0,
+0,
+0
+],
+"luu_y/tam_linh": [
+0,
+0,
+0
+],
+"luu_y/ten_goi": [
+0,
+0,
+0
+],
+"luu_y/thoi_diem": [
+0,
+0,
+0
+],
+"mau/an_toan": [
+0,
+0,
+0
+],
+"mau/can_nguoi_kia": [
+0,
+0,
+0
+],
+"mau/du_doan_cu_the": [
+0,
+0,
+0
+],
+"mau/khong_ro": [
+0,
+0,
+0
+],
+"mau/may_rui": [
+0,
+0,
+0
+],
+"mau/suc_khoe_the_chat": [
+0,
+0,
+0
+],
+"mau/tuyen_dung": [
+0,
+0,
+0
+]
+},
+"ngan": 0,
+"so_la": 1000,
+"so_tre": 150
+}

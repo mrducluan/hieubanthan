@@ -56,9 +56,41 @@ BO_CHAY = {
     "battu_hoi": ["battu_kb.json", "battu_sach_ghi.json", "battu_doi_song_kb.json", "battu_luan_hoi_kb.json",
                   "chu_y_kb.json", "suc_khoe_kb.json"],
 }
+# DUYET-8: năm mảng còn lại (Thần số, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot). Mỗi mảng đo MỌI tệp của mảng theo sổ
+# `kb.do_tin.SO` (trừ tệp kỹ thuật) ở ba nơi: bài xem của người dùng (bộ mẫu sinh tất định, 1.000 người / lượt gieo / bộ
+# câu trả lời), hỏi đáp (đúng các lượt hỏi đáp của golden đầu ra) và trang kiến thức của mảng.
+MANG_MOI = {"thanso": "Thần số", "kinhdich": "Kinh Dịch", "phongthuy": "Phong thuỷ", "nhantuong": "Nhân tướng",
+            "tarot": "Tarot"}
+TRANG_MANG = {"thanso": ("so", "so_kep", "cap_so", "nghe", "tinh_yeu", "nam_ca_nhan", "no_nghiep"), "kinhdich": ("que",),
+              "phongthuy": ("dau_hieu",), "nhantuong": ("bo_vi",), "tarot": ("la_bai",)}
+HOI_MANG = ("thanso", "kinhdich", "phongthuy")      # mảng có kho câu hỏi đáp trong golden đầu ra
+
+
+def tep_mang(mang: str) -> list[str]:
+    from app.kb import do_tin  # noqa: PLC0415
+    return sorted(t for t, v in do_tin.SO.items() if v.get("mang") == mang and v.get("muc") != "he_thong"
+                  and (DATA / t).exists())
+
+
+for _m, _ten in MANG_MOI.items():
+    BO_CHAY[_m] = tep_mang(_m)
+    BO_CHAY[f"{_m}_trang"] = tep_mang(_m)
+    if _m in HOI_MANG:
+        BO_CHAY[f"{_m}_hoi"] = tep_mang(_m)
+
 TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự", "tuvi_la_so": "Lá số Tử vi (an sao)",
           "tuvi_trang": "Trang kiến thức Tử vi (mỗi trang là một bài)",
           "tuvi_hoi": "Hỏi đáp Tử vi (mỗi câu trả lời là một bài)", "battu_hoi": "Hỏi đáp Bát tự (mỗi câu trả lời là một bài)"}
+for _m, _ten in MANG_MOI.items():
+    TEN_BO[_m] = {"thanso": "Thần số — bài xem của một người (luận giải, tổng hợp, bản đồ con số, Chaldea, Phillips, nỗi đau, "
+                            "hôm nay, tuần, chu kỳ)",
+                  "kinhdich": "Kinh Dịch — một lượt gieo quẻ (câu hỏi + sáu hào ngẫu nhiên có hạt giống)",
+                  "phongthuy": "Phong thuỷ — luận nhà + mệnh quái của một người (hướng, năm xây ngẫu nhiên có hạt giống)",
+                  "nhantuong": "Nhân tướng + chỉ tay — một bộ câu trả lời khảo sát (ngẫu nhiên có hạt giống)",
+                  "tarot": "Tarot — một lượt rút bài (trải bài, lá, xuôi / ngược ngẫu nhiên có hạt giống)"}[_m]
+    TEN_BO[f"{_m}_trang"] = f"Trang kiến thức {_ten} (mỗi trang là một bài)"
+    if _m in HOI_MANG:
+        TEN_BO[f"{_m}_hoi"] = f"Hỏi đáp {_ten} (mỗi câu trả lời là một bài)"
 # Loại trang kiến thức dựng từ kho gốc Tử vi.
 LOAI_TRANG_TUVI = ("sao", "cung", "sao_cung", "hoa_cung", "co_thu")
 
@@ -146,8 +178,135 @@ CHAY = {"tuvi": chay_tuvi, "battu": chay_battu, "tuvi_la_so": chay_la_so}
 BO_LUAN = ("tuvi", "battu")
 
 
+# ------------------------------------------------------------------ DUYET-8: bộ chạy năm mảng (qua API, như web gọi)
+HO = ("Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý")
+DEM = {"nam": ("Văn", "Đức", "Minh", "Quang", "Hữu", "Công", "Gia", "Thành"),
+       "nu": ("Thị", "Ngọc", "Thu", "Thanh", "Bảo", "Kim", "Mỹ", "Phương")}
+TEN = {"nam": ("An", "Bình", "Dũng", "Hải", "Hiếu", "Hùng", "Huy", "Khánh", "Long", "Nam", "Phong", "Phúc", "Quân", "Sơn",
+               "Trung", "Tuấn", "Khôi", "Đạt", "Khoa", "Tú", "Lâm", "Thịnh", "Vinh", "Kiên"),
+       "nu": ("Châu", "Giang", "Hà", "Hạnh", "Hoa", "Lan", "Linh", "Mai", "Ngân", "Nhung", "Quỳnh", "Tâm", "Thảo", "Trang",
+              "Vy", "Yến", "Nhi", "Thư", "My", "Anh", "Ngọc", "Uyên", "Diệp", "Xuân")}
+
+
+def ten_mau(i: int, gt: str) -> list[str]:
+    """Họ tên tất định cho người mẫu thứ i (thần số cần tên; phủ đủ chữ cái nguyên âm / phụ âm thường gặp)."""
+    ho, dem, ten = HO[i % len(HO)], DEM[gt][(i // 3) % len(DEM[gt])], TEN[gt][(i * 7) % len(TEN[gt])]
+    return [f"{ho} {dem} {ten}", ten] if i % 4 == 0 else [f"{ho} {dem} {ten}"]
+
+
+def _khach():
+    sys.path.insert(0, str(GOC))
+    from tests import _dau_ra as dr  # noqa: PLC0415
+    return dr, dr.may_khach()
+
+
+def _goi(client, duong: str, than: dict | None = None):
+    r = client.post(duong, json=than) if than is not None else client.get(duong)
+    if r.status_code != 200:
+        raise RuntimeError(f"{duong} → {r.status_code}: {r.text[:200]}")
+    return r.json()
+
+
+def _bai_thanso(client, i, d, gt):
+    x = NGAY_XEM.isoformat()
+    ts = {"ho_ten": ten_mau(i, gt), "ngay": d.day, "thang": d.month, "nam": d.year}
+    qu = ("tung_phan", "tong_het")[i % 2]
+    so = {"ngay": d.day, "thang": d.month, "nam": d.year}
+    return [_goi(client, "/v1/thanso/luan-giai", {**ts, "quy_uoc_duong_doi": qu}),
+            _goi(client, "/v1/thanso/tong-hop", {**ts, "ngay_xem": x}),
+            _goi(client, "/v1/thanso/ban-do-con-so", {**ts, "ngay_xem": x, "quy_uoc_duong_doi": qu}),
+            _goi(client, "/v1/thanso/chaldea", ts),
+            _goi(client, "/v1/thanso/phillips", ts),
+            _goi(client, "/v1/thanso/noi-dau", {**ts, "ngay_xem": x}),
+            _goi(client, "/v1/thanso/the-ngay", {**ts, "ngay_xem": x}),
+            _goi(client, "/v1/thanso/ba-goc-nhin", {**ts, "linh_vuc": ("tinh_yeu", "su_nghiep", None)[i % 3]}),
+            _goi(client, "/v1/thanso/hom-nay", {**so, "ngay_xem": x, "y_dinh": ["cong_viec", "tinh_cam"][: i % 3]}),
+            _goi(client, "/v1/thanso/tuan", {**so, "ngay_xem": x, "gioi_tinh": gt}),
+            _goi(client, "/v1/thanso/nhip", {**so, "ngay_xem": x}),
+            _goi(client, "/v1/thanso/chu-ky", {**so, "tu_nam": 2024, "den_nam": 2030})]
+
+
+def _bai_phongthuy(client, i, d, gt, rd):
+    sinh = {"birth_date": d.isoformat(), "gender": gt}
+    nha = {"huong_do": round(rd.uniform(0, 359.9), 1), "nam_xay": rd.randint(1960, 2026), "theo": rd.choice(("cua", "ban_cong"))}
+    return [_goi(client, "/v1/phongthuy/luan-giai", {"sinh": sinh, "nha": nha, "ngay_xem": NGAY_XEM.isoformat(),
+                                                    "goc_nhin": ("sach_xua", "doi_song")[i % 2]}),
+            _goi(client, "/v1/phongthuy/menh-quai", {**sinh, "moc_nam": ("lap_xuan", "tet_viet", "tet_trung")[i % 3]})]
+
+
+def _cau_kd() -> list[str]:
+    ra = []
+    for dong in (GOC / "fixtures" / "cau_hoi" / "kinhdich_hieu_cau_dev.jsonl").read_text("utf-8").splitlines():
+        if dong.strip():
+            d = json.loads(dong)
+            ra.append(d.get("cau_hoi") or d.get("cau"))
+    return [c for c in ra if c]
+
+
+def nguon_moi(bo: str, la: list[tuple[dt.date, int, str]]):
+    """DUYET-8: (nhãn, hàm dựng đầu ra, bài cho trẻ?) cho bộ chạy của năm mảng mới. Ngẫu nhiên đều có hạt giống."""
+    import random  # noqa: PLC0415
+    mang, _, kieu = bo.partition("_")
+    if kieu == "trang":
+        from app.kb import trang  # noqa: PLC0415
+        for t in trang.danh_sach():
+            if t["loai"] in TRANG_MANG[mang]:
+                yield f"{t['loai']}/{t['slug']}", (lambda t=t: trang.lay(t["loai"], t["slug"])), False
+        return
+    dr, client = _khach()
+    with dr.dong_bang():
+        if kieu == "hoi":
+            tien_to = (f"hoi.{mang}.",) + (("thanso.ngu_canh.",) if mang == "thanso" else ())
+            for luot in dr.luot_goi(client):
+                if luot[0].startswith(tien_to):
+                    yield luot[0], (lambda luot=luot: json.loads(dr.goi(client, luot)[1])), False
+            return
+        rd = random.Random(f"do_phoi:{bo}")
+        if mang == "thanso":
+            for i, (d, _ti, gt) in enumerate(la):
+                yield f"{d} {gt}", (lambda i=i, d=d, gt=gt: _bai_thanso(client, i, d, gt)), tuoi(d) < 16
+        elif mang == "phongthuy":
+            for i, (d, _ti, gt) in enumerate(la):
+                yield f"{d} {gt}", (lambda i=i, d=d, gt=gt, r=random.Random(f"pt:{i}"): _bai_phongthuy(client, i, d, gt, r)), \
+                    tuoi(d) < 16
+        elif mang == "kinhdich":
+            cau = _cau_kd()
+            for i in range(len(la)):
+                hao = [rd.choice((6, 7, 7, 8, 8, 9)) for _ in range(6)]
+                than = {"cau_hoi": cau[i % len(cau)], "che_do": ("tu_dong", "nghia_ly", "day_du")[i % 3],
+                        "cach_ra_que": "gieo_tay", "gia_tri_hao": hao, "thoi_diem": f"{NGAY_XEM.isoformat()}T09:30:00"}
+                yield f"que {i} {hao}", (lambda than=than: _goi(client, "/v1/kinhdich/hoi", than)), False
+        elif mang == "tarot":
+            from app.kb import tarot_kb  # noqa: PLC0415
+            ids, tb, cd = list(tarot_kb.la()), tarot_kb.trai_bai(), list(tarot_kb.chu_de())
+            for i, (d, _ti, gt) in enumerate(la):
+                ten_tb = rd.choice(sorted(tb))
+                bai = [{"id": x, **({"nguoc": True} if rd.random() < 0.3 else {})}
+                       for x in rd.sample(ids, len(tb[ten_tb]["vi_tri"]))]
+                than = {"trai_bai": ten_tb, "la": bai, "ngay_xem": NGAY_XEM.isoformat(), "nam_sinh": d.year, "gioi_tinh": gt,
+                        **({"chu_de": rd.choice(cd)} if i % 2 else {})}
+                yield f"{ten_tb} {i}", (lambda than=than: _goi(client, "/v1/tarot/doc-bai", than)), tuoi(d) < 16
+        elif mang == "nhantuong":
+            from app.kb import chi_tay_kb  # noqa: PLC0415
+            ks = _goi(client, "/v1/nhan-tuong/khao-sat")["cau_hoi"]
+            van = [x["ma"] for x in chi_tay_kb.ds_van()]
+            cung = {k: [c["ma"] for c in v["lua_chon"]] for k, v in chi_tay_kb.cung_tay().items()}
+            for i, (d, _ti, gt) in enumerate(la):
+                tl = {c["ma"]: rd.choice([x["ma"] for x in c["lua_chon"]]) for c in ks if rd.random() < 0.85}
+                ct = {"van": rd.sample(van, min(len(van), rd.randint(0, 6))),
+                      "cung": {k: rd.choice(v) for k, v in cung.items() if rd.random() < 0.7},
+                      "ngay_sinh": d.isoformat()}
+                yield f"{d} {gt}", (lambda tl=tl, ct=ct, d=d, gt=gt: [
+                    _goi(client, "/v1/nhan-tuong/luan-giai", {"tra_loi": tl, "nam_sinh": d.year, "gioi_tinh": gt,
+                                                             "ngay_xem": NGAY_XEM.isoformat()}),
+                    _goi(client, "/v1/chi-tay/doc", ct)]), tuoi(d) < 16
+
+
 def nguon(bo: str, la: list[tuple[dt.date, int, str]]):
     """→ (nhãn để báo lỗi, hàm dựng đầu ra, có phải bài cho trẻ) cho từng "bài" của bộ chạy."""
+    if bo.partition("_")[0] in MANG_MOI:
+        yield from nguon_moi(bo, la)
+        return
     if bo == "tuvi_trang":
         from app.kb import trang
         for t in trang.danh_sach():
@@ -243,7 +402,41 @@ def tang(n: int, so_la: int) -> str:
 
 
 def ghi(kq: list[dict]) -> None:
+    """Ghi kết quả các bộ vừa chạy, rồi dựng lại báo cáo từ MỌI bộ đã đo trong `fixtures/do_phoi/` (DUYET-8: chạy một bộ
+    không xoá bảng của bộ khác)."""
     RA.mkdir(parents=True, exist_ok=True)
+    for r in kq:
+        for tep, t in r["tep"].items():
+            (RA / f"{r['bo']}__{tep}").write_text(
+                json.dumps({"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+                            "bo": r["bo"], "so_la": r["so_la"], "so_tre": r["so_tre"], "cau": t["cau"], "ngan": t["ngan"]},
+                           ensure_ascii=False, indent=0, sort_keys=True) + "\n", "utf-8")
+    p2 = RA / "tang_2_bo.json"
+    t2 = json.loads(p2.read_text("utf-8")) if p2.exists() else {}
+    for r in kq:
+        if r["bo"] in BO_LUAN:
+            t2[r["bo"]] = {"so_la": r["so_la"], "so_tre": r["so_tre"], **r["tang_2_bo"],
+                           "vi_du": {k: v for k, v in r["tang_2_vi_du"].items()
+                                     if k in r["tang_2_bo"]["lon"] or k in r["tang_2_bo"]["tre"]}}
+    p2.write_text(json.dumps(t2, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
+    BAO_CAO.write_text("\n".join(bao_cao(t2)) + "\n", "utf-8")
+
+
+def _da_do() -> dict[str, dict]:
+    """{bộ: {"so_la", "so_tre", "tep": {tệp: {"cau", "ngan"}}}} đọc lại từ `fixtures/do_phoi/`."""
+    ra: dict[str, dict] = {}
+    for f in sorted(RA.glob("*__*.json")):
+        d = json.loads(f.read_text("utf-8"))
+        tep = f.name.split("__", 1)[1]
+        r = ra.setdefault(d["bo"], {"so_la": d["so_la"], "so_tre": d["so_tre"], "tep": {}})
+        ngan = d.get("ngan")
+        if ngan is None and (DATA / tep).exists():
+            ngan = sum(1 for _d, s in chuoi_kb(json.loads((DATA / tep).read_text("utf-8"))) if len(am_tiet(s)) < NGAN)
+        r["tep"][tep] = {"cau": d["cau"], "ngan": ngan or 0}
+    return ra
+
+
+def bao_cao(t2: dict) -> list[str]:
     dong = ["# Độ phơi của kho tri thức", "",
             "> Dựng bằng `engine/scripts/do_phoi_kb.py` — KHÔNG sửa tay. Mỗi câu KB được đếm số bài luận mẫu nó hiện ra.",
             f"> Ngày xem cố định {NGAY_XEM.isoformat()}, bộ lá `fixtures/golden/lasotuvi_1000.json`. Câu dưới {NGAN} âm tiết",
@@ -251,12 +444,16 @@ def ghi(kq: list[dict]) -> None:
             "Tầng: **nhiều** = hiện ở ≥ 5 % bài · **vừa** = ≥ 0,5 % · **hiếm** = có hiện · **không hiện** = 0 bài.",
             "Soát theo tầng: nhiều → hai lượt độc lập; vừa → một lượt; hiếm → một lượt, mẫu nhỏ; không hiện → không soát,",
             "xem là KB thừa hay engine thiếu nhánh.", ""]
-    for r in kq:
-        dong += [f"## {TEN_BO[r['bo']]} — {r['so_la']} bài ({r['so_tre']} bài cho trẻ chưa đủ 16 tuổi)", "",
+    da = _da_do()
+    for bo in [b for b in BO_CHAY if b in da] + sorted(set(da) - set(BO_CHAY)):
+        r = da[bo]
+        dong += [f"## {TEN_BO.get(bo, bo)} — {r['so_la']} bài ({r['so_tre']} bài cho trẻ chưa đủ 16 tuổi)", "",
                  "| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) "
                  "| Câu hiện trong chương trả Sao |",
                  "|---|---|---|---|---|---|---|---|---|"]
-        for tep, t in r["tep"].items():
+        thu_tu = [t for t in BO_CHAY.get(bo, []) if t in r["tep"]] + sorted(set(r["tep"]) - set(BO_CHAY.get(bo, [])))
+        for tep in thu_tu:
+            t = r["tep"][tep]
             c = collections.Counter(tang(n, r["so_la"]) for n, *_ in t["cau"].values())
             ds = sorted((n for n, *_ in t["cau"].values()), reverse=True)
             tong, luy, k80 = sum(ds), 0, 0
@@ -266,28 +463,22 @@ def ghi(kq: list[dict]) -> None:
                     break
             dong.append(f"| `{tep}` | {len(ds)} | {c['nhieu']} | {c['vua']} | {c['hiem']} | {c['khong']} | "
                         f"{k80 if tong else 0} câu | {t['ngan']} | "
-                        f"{sum(1 for v in t['cau'].values() if len(v) > 2 and v[2]) if r['bo'] in BO_LUAN else '—'} |")
-            (RA / f"{r['bo']}__{tep}").write_text(
-                json.dumps({"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
-                            "bo": r["bo"], "so_la": r["so_la"], "so_tre": r["so_tre"], "cau": t["cau"]},
-                           ensure_ascii=False, indent=0, sort_keys=True) + "\n", "utf-8")
+                        f"{sum(1 for v in t['cau'].values() if len(v) > 2 and v[2]) if bo in BO_LUAN else '—'} |")
         dong.append("")
-        if r["bo"] not in BO_LUAN:
+        if bo not in BO_LUAN or bo not in t2:
             continue
         for nhom, ten in (("lon", "bài người lớn"), ("tre", "bài cho trẻ chưa đủ 16 tuổi")):
-            bo = r["tang_2_bo"][nhom]
-            dong += [f"### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — {ten}: {sum(bo.values())} lượt, {len(bo)} loại hộp", ""]
-            if bo:
+            bb = t2[bo][nhom]
+            dong += [f"### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — {ten}: {sum(bb.values())} lượt, {len(bb)} loại hộp", ""]
+            if bb:
+                vd = t2[bo].get("vi_du") or {}
                 dong += ["| Mã hộp (năm → N) | Số bài | Ví dụ |", "|---|---|---|"]
-                dong += [f"| `{ma}` | {n} | {r['tang_2_vi_du'].get(ma, '').replace('|', '/')} |"
-                         for ma, n in list(bo.items())[:25]]
-                if len(bo) > 25:
-                    dong.append(f"| … còn {len(bo) - 25} loại | | |")
+                dong += [f"| `{ma}` | {n} | {vd.get(ma, '').replace('|', '/')} |"
+                         for ma, n in list(bb.items())[:25]]
+                if len(bb) > 25:
+                    dong.append(f"| … còn {len(bb) - 25} loại | | |")
                 dong.append("")
-    (RA / "tang_2_bo.json").write_text(
-        json.dumps({r["bo"]: {"so_la": r["so_la"], "so_tre": r["so_tre"], **r["tang_2_bo"]} for r in kq if r["bo"] in BO_LUAN},
-                   ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
-    BAO_CAO.write_text("\n".join(dong) + "\n", "utf-8")
+    return dong
 
 
 def main() -> int:

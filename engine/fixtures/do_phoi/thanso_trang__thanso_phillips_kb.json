@@ -1,0 +1,574 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_trang",
+"cau": {
+"dinh_cao/1/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/1/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/1/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/1/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/10/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/10/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/10/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/10/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/11/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/11/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/11/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/11/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/2/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/2/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/2/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/2/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/3/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/3/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/3/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/3/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/4/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/4/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/4/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/4/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/5/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/5/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/5/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/5/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/6/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/6/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/6/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/6/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/7/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/7/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/7/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/7/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/8/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/8/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/8/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/8/y_nghia": [
+0,
+0,
+0
+],
+"dinh_cao/9/can_chu_y": [
+0,
+0,
+0
+],
+"dinh_cao/9/chu_de": [
+0,
+0,
+0
+],
+"dinh_cao/9/goi_y": [
+0,
+0,
+0
+],
+"dinh_cao/9/y_nghia": [
+0,
+0,
+0
+],
+"gioi_thieu": [
+0,
+0,
+0
+],
+"luu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/10/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/10/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/10/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/10/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/10/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/10/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/11/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/11/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/11/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/11/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/11/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/11/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/2/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/2/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/2/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/2/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/2/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/2/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/22/4/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/3/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/3/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/3/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/3/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/3/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/3/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/4/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/4/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/4/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/4/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/4/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/4/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/5/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/5/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/5/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/5/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/5/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/5/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/6/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/6/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/6/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/6/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/6/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/6/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/7/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/7/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/7/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/7/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/7/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/7/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/8/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/8/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/8/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/8/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/8/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/8/tu_soi": [
+0,
+0,
+0
+],
+"so_chu_dao/9/can_chu_y": [
+0,
+0,
+0
+],
+"so_chu_dao/9/cot_loi": [
+0,
+0,
+0
+],
+"so_chu_dao/9/diem_manh": [
+0,
+0,
+0
+],
+"so_chu_dao/9/nghe_phu_hop": [
+0,
+0,
+0
+],
+"so_chu_dao/9/ten": [
+0,
+0,
+0
+],
+"so_chu_dao/9/tu_soi": [
+0,
+0,
+0
+],
+"ten_phai": [
+0,
+0,
+0
+]
+},
+"ngan": 25,
+"so_la": 137,
+"so_tre": 0
+}

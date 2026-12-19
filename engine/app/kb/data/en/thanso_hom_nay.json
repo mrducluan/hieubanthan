@@ -65,54 +65,54 @@
  "cau_hoi_noi_bat": {
   "1": [
    "Where today do you want to be the one who speaks first?",
-   "If you took just one first step toward what you have been hoping for, what would it be?",
+   "What new way of doing a familiar task do you want to try today?",
    "What do you want to decide for yourself today without waiting for anyone?",
    "Which of your ideas deserves to be said out loud today?"
   ],
   "2": [
-   "Who do you want to listen to a little more closely today?",
+   "Is there someone around you who could use a word of encouragement today?",
    "Which task would feel lighter if someone did it with you?",
    "Who could you thank for working well with you lately?",
    "In today's conversations, what would you like to ask instead of assert?"
   ],
   "3": [
-   "What story do you want to share with someone today?",
+   "What compliment do you want to say out loud to someone today?",
    "Which idea do you want to sketch out on paper today?",
    "Who would you like to send a cheerful hello to?",
    "What could make you and the person next to you laugh together today?"
   ],
   "4": [
-   "Which small task, if finished today, would make the whole week lighter?",
+   "Which task do you want to write down step by step so you no longer have to keep it in your head?",
    "Which corner of your home or your computer do you want to tidy today?",
    "Which habit do you want to keep up today?",
    "How will you plan today so you still have room to breathe?"
   ],
   "5": [
-   "Which habit would you like to do differently today?",
+   "Which invitation would you say yes to today that you would normally turn down?",
    "Is there a place near home you have never visited and would like to try?",
    "If today's plan changes, what do you want to hold on to?",
    "What new thing would you like to learn for just a few minutes?"
   ],
   "6": [
-   "Which relative would be glad to hear from you today?",
+   "Which household task could you take off a family member's hands today?",
    "How do you want to look after yourself today?",
    "Which promise do you want to keep today?",
    "What small thing could make your living space more comfortable?"
   ],
   "7": [
    "Which question do you want to give careful thought to today?",
-   "Where and when do you want a quiet moment today?",
+   "Where do you want to trust your own sense of things today?",
    "Which book or topic do you want to dig deeper into?",
    "What do you want to understand better before you decide?"
   ],
   "8": [
-   "Which decision do you already have enough information to make today?",
+   "Which task do you want to take charge of today and see through from start to finish?",
    "Which part of your money do you want to sort out clearly today?",
    "Which task do you want to hand to someone else so you can focus on the main thing?",
    "Which goal do you want to write down with a number and a deadline?"
   ],
   "9": [
-   "What do you want to close so there is room for something new?",
+   "Who would you like to help today without expecting anything back?",
    "Which object or task are you willing to let go of today?",
    "Who do you want to say thank you or sorry to?",
    "Which unfinished task do you want to finish today?"
@@ -128,7 +128,7 @@
    "cong_viec": {
     "nhan": "Step up for the main piece of work",
     "cach_lam": "Ask to take the part you want to lead and set out your approach in a few short sentences, instead of waiting to be assigned.",
-    "tu_soi": "Did you volunteer for a piece of work in today's meeting?"
+    "tu_soi": "Which piece of work will you volunteer for today?"
    },
    "gap_go": {
     "nhan": "Be the first to speak",

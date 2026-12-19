@@ -1,0 +1,84 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_hoi",
+"cau": {
+"nhom/linh_hon/ten": [
+93,
+0,
+0
+],
+"nhom/nhan_cach/ten": [
+93,
+0,
+0
+],
+"nhom/ten_day_du/ten": [
+93,
+0,
+0
+],
+"quan_he/bo_sung/cach_doc": [
+6,
+0,
+0
+],
+"quan_he/cong_huong/cach_doc": [
+30,
+0,
+0
+],
+"quan_he/cong_huong/goi_y": [
+30,
+0,
+0
+],
+"quan_he/khac_nhip/cach_doc": [
+88,
+0,
+0
+],
+"quan_he/khac_nhip/goi_y": [
+88,
+0,
+0
+],
+"quan_he/nhip_thoi_gian/cach_doc": [
+8,
+0,
+0
+],
+"quan_he/nhip_thoi_gian/goi_y": [
+8,
+0,
+0
+],
+"quy_tac_dien_dat/0/noi_dung": [
+101,
+0,
+0
+],
+"quy_tac_dien_dat/1/noi_dung": [
+101,
+0,
+0
+],
+"quy_tac_dien_dat/2/noi_dung": [
+101,
+0,
+0
+],
+"quy_tac_dien_dat/3/noi_dung": [
+101,
+0,
+0
+],
+"quy_tac_dien_dat/4/noi_dung": [
+101,
+0,
+0
+]
+},
+"ngan": 20,
+"so_la": 2626,
+"so_tre": 0
+}

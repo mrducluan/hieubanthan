@@ -77,7 +77,7 @@
     "nhip": "thuan",
     "nhan": "Chủ động nhận phần việc chính",
     "cach_lam": "Xin nhận phần việc bạn muốn dẫn dắt và nêu rõ hướng làm trong vài câu ngắn, thay vì chờ người khác giao.",
-    "tu_soi": "Bạn đã tự đề xuất nhận một phần việc nào trong buổi họp hôm nay chưa?"
+    "tu_soi": "Hôm nay bạn định tự xin nhận phần việc nào?"
    },
    "gap_go": {
     "nhip": "thuan",
@@ -693,54 +693,54 @@
  "cau_hoi_noi_bat": {
   "1": [
    "Việc nào hôm nay bạn muốn là người mở lời trước?",
-   "Nếu chỉ làm một bước đầu tiên cho điều đang ấp ủ, bước đó là gì?",
+   "Hôm nay bạn muốn thử cách làm mới nào cho một việc quen?",
    "Hôm nay bạn muốn tự quyết điều gì mà không cần chờ ai?",
    "Ý tưởng nào của bạn đáng được nói ra trong hôm nay?"
   ],
   "2": [
-   "Hôm nay bạn muốn lắng nghe ai kỹ hơn một chút?",
+   "Có ai quanh bạn đang cần một lời động viên trong hôm nay?",
    "Việc nào sẽ nhẹ hơn nếu có người cùng làm với bạn?",
    "Bạn có thể nói lời cảm ơn với ai vì sự phối hợp gần đây?",
    "Trong cuộc trò chuyện hôm nay, bạn muốn hỏi điều gì thay vì khẳng định?"
   ],
   "3": [
-   "Hôm nay bạn muốn chia sẻ câu chuyện nào với người khác?",
+   "Lời khen nào bạn muốn nói thành lời với ai đó hôm nay?",
    "Ý tưởng nào bạn muốn phác thử ra giấy trong hôm nay?",
    "Ai là người bạn muốn nhắn một lời hỏi thăm vui vẻ?",
    "Điều gì hôm nay có thể khiến bạn và người bên cạnh cùng cười?"
   ],
   "4": [
-   "Việc nhỏ nào nếu xong hôm nay giúp cả tuần nhẹ hơn?",
+   "Việc nào bạn muốn ghi ra giấy thành từng bước để khỏi phải nhớ trong đầu?",
    "Góc nào trong nhà hay trên máy tính bạn muốn dọn gọn hôm nay?",
    "Hôm nay bạn muốn giữ đều thói quen nào?",
    "Bạn sắp xếp lịch hôm nay thế nào để còn khoảng thở?"
   ],
   "5": [
-   "Hôm nay bạn muốn thử khác đi ở thói quen nào?",
+   "Hôm nay bạn muốn nhận lời rủ nào mà thường ngày bạn hay từ chối?",
    "Có nơi nào gần nhà mà bạn chưa từng ghé và muốn đến thử?",
    "Nếu kế hoạch hôm nay bị đổi, bạn muốn giữ lại điều gì?",
    "Điều mới nào bạn muốn học thử chỉ trong vài phút?"
   ],
   "6": [
-   "Người thân nào hôm nay vui nếu nhận lời hỏi han từ bạn?",
+   "Việc nhà nào hôm nay bạn có thể làm đỡ cho một người thân?",
    "Bạn muốn chăm sóc bản thân theo cách nào trong hôm nay?",
    "Lời hứa nào bạn muốn làm tròn trong hôm nay?",
    "Bạn có thể làm điều gì nhỏ để góc sống của mình dễ chịu hơn?"
   ],
   "7": [
    "Câu hỏi nào bạn muốn dành thời gian suy nghĩ kỹ hôm nay?",
-   "Hôm nay bạn muốn có khoảng lặng ở đâu và vào lúc nào?",
+   "Hôm nay bạn muốn tin vào cảm nhận của mình ở việc nào?",
    "Cuốn sách hay chủ đề nào bạn muốn đào sâu thêm?",
    "Điều gì bạn muốn hiểu rõ hơn trước khi quyết định?"
   ],
   "8": [
-   "Quyết định nào bạn đã đủ thông tin để chốt hôm nay?",
+   "Việc nào hôm nay bạn muốn tự đứng ra lo cho trọn, từ đầu tới cuối?",
    "Hôm nay bạn muốn sắp xếp lại khoản tiền nào cho rõ ràng?",
    "Việc nào bạn muốn giao cho người khác để tập trung vào phần chính?",
    "Mục tiêu nào bạn muốn viết ra kèm con số và thời hạn?"
   ],
   "9": [
-   "Điều gì bạn muốn khép lại để có chỗ cho cái mới?",
+   "Hôm nay bạn muốn giúp ai một việc mà không cần họ trả lại?",
    "Món đồ hay việc nào bạn sẵn lòng buông bớt hôm nay?",
    "Bạn muốn nói lời cảm ơn hay lời xin lỗi với ai?",
    "Việc nào đang dở mà bạn muốn làm cho xong trong hôm nay?"

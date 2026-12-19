@@ -49,7 +49,7 @@
       "gia_dinh": {"vai": "Người đứng mũi chịu sào, hay quyết thay cả nhà.", "can": "Được ghi nhận vai trò và được tin tưởng.", "tranh": "Thách thức uy quyền trực diện lúc căng thẳng.", "cach_noi": "Hỏi ý kiến họ trước, rồi nói nhu cầu của mình rõ ràng."}
     },
     "2": {
-      "nguoi_yeu": {"vai": "Dịu dàng, chu đáo, nhớ những chi tiết nhỏ.", "can": "Sự chắc chắn được yêu qua lời nói và sự có mặt đều đặn.", "tranh": "Im lặng lạnh lùng hay đùa cợt về cảm xúc của họ.", "cach_noi": "Nhẹ nhàng, hỏi han, chủ động hỏi 'em/anh đang nghĩ gì?'."},
+      "nguoi_yeu": {"vai": "Dịu dàng, chu đáo, nhớ những chi tiết nhỏ.", "can": "Cảm giác yên tâm mình được yêu, qua lời nói và sự có mặt đều đặn.", "tranh": "Im lặng lạnh lùng hay đùa cợt về cảm xúc của họ.", "cach_noi": "Nhẹ nhàng, hỏi han, chủ động hỏi 'em/anh đang nghĩ gì?'."},
       "ban_be": {"vai": "Người lắng nghe, người giữ bí mật, người hoà giải trong nhóm.", "can": "Sự quan tâm qua lại, không chỉ khi bạn cần.", "tranh": "Chỉ tìm đến khi có chuyện buồn.", "cach_noi": "Hỏi thăm chuyện của họ, không chỉ kể chuyện mình."},
       "dong_nghiep": {"vai": "Phối hợp tốt, hỗ trợ thầm lặng, tỉ mỉ.", "can": "Môi trường hoà nhã và được ghi nhận đóng góp.", "tranh": "Phê bình gay gắt hay giao việc không nói rõ.", "cach_noi": "Ghi nhận trước, góp ý sau, nói riêng."},
       "sep": {"vai": "Sếp mềm mỏng, quan tâm đến không khí nhóm, ngại xung đột.", "can": "Nhân viên hợp tác, báo tin xấu sớm nhưng khéo.", "tranh": "Đối đầu công khai; tạo phe nhóm.", "cach_noi": "Trao đổi riêng, đặt vấn đề như 'chúng ta cùng tìm cách'."},
@@ -71,7 +71,7 @@
     },
     "5": {
       "nguoi_yeu": {"vai": "Cuốn hút, thích phiêu lưu, mang lại cảm giác mới mẻ.", "can": "Tự do, tin tưởng và những trải nghiệm chung.", "tranh": "Kiểm soát, ghen tuông, giữ quá chặt.", "cach_noi": "Rủ cùng làm điều mới; bàn chuyện cam kết bằng lựa chọn, không ràng buộc."},
-      "ban_be": {"vai": "Người rủ đi chơi, đi xa, thử cái mới.", "can": "Bạn sẵn sàng 'đi luôn' và không trách khi họ biến mất một thời gian.", "tranh": "Bắt họ theo lịch cố định quá chặt.", "cach_noi": "Ngắn gọn, vui, linh hoạt."},
+      "ban_be": {"vai": "Người rủ đi chơi, đi xa, thử cái mới.", "can": "Người bạn sẵn sàng 'đi luôn' và không trách khi họ biến mất một thời gian.", "tranh": "Bắt họ theo lịch cố định quá chặt.", "cach_noi": "Ngắn gọn, vui, linh hoạt."},
       "dong_nghiep": {"vai": "Linh hoạt, giỏi xử lý tình huống, thích việc đa dạng.", "can": "Sự đa dạng và quyền tự chủ cách làm.", "tranh": "Giao việc đơn điệu, quản lý từng chút.", "cach_noi": "Nói mục tiêu, để họ tự chọn cách; chốt bằng văn bản để không trôi."},
       "sep": {"vai": "Sếp năng động, thay đổi nhanh, thích người thích nghi tốt.", "can": "Nhân viên linh hoạt, không ngại việc mới.", "tranh": "Than phiền về thay đổi; cứng nhắc theo kế hoạch cũ.", "cach_noi": "Đưa phương án nhanh; nhắc lại thống nhất bằng tin nhắn ngắn."},
       "gia_dinh": {"vai": "Người hay đi, hay đổi, mang chuyện mới về nhà.", "can": "Không bị trói buộc bởi kỳ vọng truyền thống.", "tranh": "Áp đặt, trách móc vì họ khác nếp nhà.", "cach_noi": "Tò mò về trải nghiệm của họ trước khi góp ý."}

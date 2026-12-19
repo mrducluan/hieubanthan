@@ -1,0 +1,234 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tarot",
+"cau": {
+"la/dai_0/huong_chuyen_hoa": [
+16,
+3,
+16
+],
+"la/dai_0/mat_tieu_cuc_can_chu_y": [
+16,
+3,
+16
+],
+"la/dai_1/huong_chuyen_hoa": [
+19,
+1,
+19
+],
+"la/dai_1/mat_tieu_cuc_can_chu_y": [
+19,
+1,
+19
+],
+"la/dai_10/huong_chuyen_hoa": [
+14,
+2,
+14
+],
+"la/dai_10/mat_tieu_cuc_can_chu_y": [
+14,
+2,
+14
+],
+"la/dai_11/huong_chuyen_hoa": [
+17,
+4,
+17
+],
+"la/dai_11/mat_tieu_cuc_can_chu_y": [
+17,
+4,
+17
+],
+"la/dai_12/huong_chuyen_hoa": [
+15,
+2,
+15
+],
+"la/dai_12/mat_tieu_cuc_can_chu_y": [
+15,
+2,
+15
+],
+"la/dai_13/huong_chuyen_hoa": [
+11,
+2,
+11
+],
+"la/dai_13/mat_tieu_cuc_can_chu_y": [
+11,
+2,
+11
+],
+"la/dai_14/huong_chuyen_hoa": [
+20,
+6,
+20
+],
+"la/dai_14/mat_tieu_cuc_can_chu_y": [
+20,
+6,
+20
+],
+"la/dai_15/huong_chuyen_hoa": [
+14,
+0,
+14
+],
+"la/dai_15/mat_tieu_cuc_can_chu_y": [
+14,
+0,
+14
+],
+"la/dai_16/huong_chuyen_hoa": [
+23,
+2,
+23
+],
+"la/dai_16/mat_tieu_cuc_can_chu_y": [
+23,
+2,
+23
+],
+"la/dai_17/huong_chuyen_hoa": [
+14,
+5,
+14
+],
+"la/dai_17/mat_tieu_cuc_can_chu_y": [
+14,
+5,
+14
+],
+"la/dai_18/huong_chuyen_hoa": [
+17,
+1,
+17
+],
+"la/dai_18/mat_tieu_cuc_can_chu_y": [
+17,
+1,
+17
+],
+"la/dai_19/huong_chuyen_hoa": [
+11,
+4,
+11
+],
+"la/dai_19/mat_tieu_cuc_can_chu_y": [
+11,
+4,
+11
+],
+"la/dai_2/huong_chuyen_hoa": [
+13,
+2,
+13
+],
+"la/dai_2/mat_tieu_cuc_can_chu_y": [
+13,
+2,
+13
+],
+"la/dai_20/huong_chuyen_hoa": [
+22,
+4,
+22
+],
+"la/dai_20/mat_tieu_cuc_can_chu_y": [
+22,
+4,
+22
+],
+"la/dai_21/huong_chuyen_hoa": [
+8,
+0,
+8
+],
+"la/dai_21/mat_tieu_cuc_can_chu_y": [
+8,
+0,
+8
+],
+"la/dai_3/huong_chuyen_hoa": [
+16,
+1,
+16
+],
+"la/dai_3/mat_tieu_cuc_can_chu_y": [
+16,
+1,
+16
+],
+"la/dai_4/huong_chuyen_hoa": [
+13,
+4,
+13
+],
+"la/dai_4/mat_tieu_cuc_can_chu_y": [
+13,
+4,
+13
+],
+"la/dai_5/huong_chuyen_hoa": [
+17,
+3,
+17
+],
+"la/dai_5/mat_tieu_cuc_can_chu_y": [
+17,
+3,
+17
+],
+"la/dai_6/huong_chuyen_hoa": [
+16,
+3,
+16
+],
+"la/dai_6/mat_tieu_cuc_can_chu_y": [
+16,
+3,
+16
+],
+"la/dai_7/huong_chuyen_hoa": [
+19,
+3,
+19
+],
+"la/dai_7/mat_tieu_cuc_can_chu_y": [
+19,
+3,
+19
+],
+"la/dai_8/huong_chuyen_hoa": [
+18,
+3,
+18
+],
+"la/dai_8/mat_tieu_cuc_can_chu_y": [
+18,
+3,
+18
+],
+"la/dai_9/huong_chuyen_hoa": [
+13,
+2,
+13
+],
+"la/dai_9/mat_tieu_cuc_can_chu_y": [
+13,
+2,
+13
+],
+"sach_goc/ten": [
+299,
+49,
+299
+]
+},
+"ngan": 24,
+"so_la": 1000,
+"so_tre": 150
+}

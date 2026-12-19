@@ -1,0 +1,284 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"muc/am_duong_lich/noi_dung": [
+0,
+0,
+0
+],
+"muc/ba_chi_so_ten/noi_dung": [
+0,
+0,
+0
+],
+"muc/ba_chi_so_ten/tieu_de": [
+0,
+0,
+0
+],
+"muc/bai_hoc_nghiep/noi_dung": [
+0,
+0,
+0
+],
+"muc/bai_hoc_nghiep/tieu_de": [
+0,
+0,
+0
+],
+"muc/barnum/noi_dung": [
+0,
+0,
+0
+],
+"muc/barnum/tieu_de": [
+0,
+0,
+0
+],
+"muc/bieu_do/noi_dung": [
+0,
+0,
+0
+],
+"muc/cach_tinh_duong_doi/noi_dung": [
+0,
+0,
+0
+],
+"muc/cach_tinh_duong_doi/tieu_de": [
+0,
+0,
+0
+],
+"muc/chi_so_phu/noi_dung": [
+0,
+0,
+0
+],
+"muc/chi_so_phu/tieu_de": [
+0,
+0,
+0
+],
+"muc/chi_so_quan_trong/noi_dung": [
+0,
+0,
+0
+],
+"muc/chi_so_quan_trong/tieu_de": [
+0,
+0,
+0
+],
+"muc/chi_so_ten_them/noi_dung": [
+0,
+0,
+0
+],
+"muc/chi_so_ten_them/tieu_de": [
+0,
+0,
+0
+],
+"muc/chu_dao_la_duong_doi/noi_dung": [
+0,
+0,
+0
+],
+"muc/chu_dao_la_duong_doi/tieu_de": [
+0,
+0,
+0
+],
+"muc/chu_y/noi_dung": [
+0,
+0,
+0
+],
+"muc/chu_y/tieu_de": [
+0,
+0,
+0
+],
+"muc/cung_ngay_khac_nguoi/noi_dung": [
+0,
+0,
+0
+],
+"muc/cung_ngay_khac_nguoi/tieu_de": [
+0,
+0,
+0
+],
+"muc/dau_tieng_viet/noi_dung": [
+0,
+0,
+0
+],
+"muc/dau_tieng_viet/tieu_de": [
+0,
+0,
+0
+],
+"muc/dinh_cao_thu_thach/noi_dung": [
+0,
+0,
+0
+],
+"muc/do_tin/noi_dung": [
+0,
+0,
+0
+],
+"muc/do_tin/tieu_de": [
+0,
+0,
+0
+],
+"muc/gio_ty/noi_dung": [
+0,
+0,
+0
+],
+"muc/gio_ty/tieu_de": [
+0,
+0,
+0
+],
+"muc/khac_trang/noi_dung": [
+0,
+0,
+0
+],
+"muc/khac_trang/tieu_de": [
+0,
+0,
+0
+],
+"muc/khac_tu_vi/noi_dung": [
+0,
+0,
+0
+],
+"muc/khac_tu_vi/tieu_de": [
+0,
+0,
+0
+],
+"muc/khong_doi/noi_dung": [
+0,
+0,
+0
+],
+"muc/khong_doi/tieu_de": [
+0,
+0,
+0
+],
+"muc/kiem_chung/noi_dung": [
+0,
+0,
+0
+],
+"muc/moi_sach_khac/noi_dung": [
+0,
+0,
+0
+],
+"muc/moi_sach_khac/tieu_de": [
+0,
+0,
+0
+],
+"muc/mui_ten/noi_dung": [
+0,
+0,
+0
+],
+"muc/nam_ca_nhan/noi_dung": [
+0,
+0,
+0
+],
+"muc/nam_ca_nhan/tieu_de": [
+0,
+0,
+0
+],
+"muc/nguon_goc/noi_dung": [
+0,
+0,
+0
+],
+"muc/nguon_goc/tieu_de": [
+0,
+0,
+0
+],
+"muc/no_nghiep/noi_dung": [
+0,
+0,
+0
+],
+"muc/so_0_29_2/noi_dung": [
+0,
+0,
+0
+],
+"muc/so_0_29_2/tieu_de": [
+0,
+0,
+0
+],
+"muc/so_cai/noi_dung": [
+0,
+0,
+0
+],
+"muc/so_cai/tieu_de": [
+0,
+0,
+0
+],
+"muc/so_xui/noi_dung": [
+0,
+0,
+0
+],
+"muc/so_xui/tieu_de": [
+0,
+0,
+0
+],
+"muc/thang_ngay_ca_nhan/noi_dung": [
+0,
+0,
+0
+],
+"muc/tuyen_dung/noi_dung": [
+0,
+0,
+0
+],
+"muc/tuyen_dung/tieu_de": [
+0,
+0,
+0
+],
+"muc/ty_le/noi_dung": [
+0,
+0,
+0
+],
+"muc/ty_le/tieu_de": [
+0,
+0,
+0
+]
+},
+"ngan": 7,
+"so_la": 1000,
+"so_tre": 150
+}

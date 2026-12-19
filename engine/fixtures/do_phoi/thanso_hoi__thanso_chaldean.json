@@ -1,0 +1,1099 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_hoi",
+"cau": {
+"gioi_thieu/cach_doc": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/0": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/1": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/2": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/3": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/4": [
+0,
+0,
+0
+],
+"gioi_thieu/khac_pitago/5": [
+0,
+0,
+0
+],
+"gioi_thieu/tom_tat": [
+0,
+0,
+0
+],
+"goc/1/cau_tu_soi": [
+132,
+0,
+0
+],
+"goc/1/goi_y": [
+132,
+0,
+0
+],
+"goc/1/mat_toi": [
+132,
+0,
+0
+],
+"goc/1/xu_huong": [
+132,
+0,
+0
+],
+"goc/2/cau_tu_soi": [
+112,
+0,
+0
+],
+"goc/2/goi_y": [
+112,
+0,
+0
+],
+"goc/2/mat_toi": [
+112,
+0,
+0
+],
+"goc/2/xu_huong": [
+112,
+0,
+0
+],
+"goc/3/cau_tu_soi": [
+128,
+0,
+0
+],
+"goc/3/goi_y": [
+128,
+0,
+0
+],
+"goc/3/mat_toi": [
+128,
+0,
+0
+],
+"goc/3/xu_huong": [
+128,
+0,
+0
+],
+"goc/4/cau_tu_soi": [
+101,
+0,
+0
+],
+"goc/4/goi_y": [
+101,
+0,
+0
+],
+"goc/4/mat_toi": [
+101,
+0,
+0
+],
+"goc/4/xu_huong": [
+101,
+0,
+0
+],
+"goc/5/cau_tu_soi": [
+79,
+0,
+0
+],
+"goc/5/goi_y": [
+79,
+0,
+0
+],
+"goc/5/mat_toi": [
+79,
+0,
+0
+],
+"goc/5/xu_huong": [
+79,
+0,
+0
+],
+"goc/6/cau_tu_soi": [
+134,
+0,
+0
+],
+"goc/6/goi_y": [
+134,
+0,
+0
+],
+"goc/6/mat_toi": [
+134,
+0,
+0
+],
+"goc/6/xu_huong": [
+134,
+0,
+0
+],
+"goc/7/cau_tu_soi": [
+108,
+0,
+0
+],
+"goc/7/goi_y": [
+108,
+0,
+0
+],
+"goc/7/mat_toi": [
+108,
+0,
+0
+],
+"goc/7/xu_huong": [
+108,
+0,
+0
+],
+"goc/8/cau_tu_soi": [
+68,
+0,
+0
+],
+"goc/8/goi_y": [
+68,
+0,
+0
+],
+"goc/8/mat_toi": [
+68,
+0,
+0
+],
+"goc/8/xu_huong": [
+68,
+0,
+0
+],
+"goc/9/cau_tu_soi": [
+93,
+0,
+0
+],
+"goc/9/goi_y": [
+93,
+0,
+0
+],
+"goc/9/mat_toi": [
+93,
+0,
+0
+],
+"goc/9/xu_huong": [
+93,
+0,
+0
+],
+"kep/10/cau_tu_soi": [
+60,
+0,
+0
+],
+"kep/10/mat_toi": [
+60,
+0,
+0
+],
+"kep/10/trich/en": [
+60,
+0,
+0
+],
+"kep/10/xu_huong": [
+60,
+0,
+0
+],
+"kep/11/cau_tu_soi": [
+53,
+0,
+0
+],
+"kep/11/mat_toi": [
+53,
+0,
+0
+],
+"kep/11/trich/en": [
+53,
+0,
+0
+],
+"kep/11/xu_huong": [
+53,
+0,
+0
+],
+"kep/12/cau_tu_soi": [
+37,
+0,
+0
+],
+"kep/12/mat_toi": [
+37,
+0,
+0
+],
+"kep/12/trich/en": [
+37,
+0,
+0
+],
+"kep/12/xu_huong": [
+37,
+0,
+0
+],
+"kep/13/cau_tu_soi": [
+19,
+0,
+0
+],
+"kep/13/mat_toi": [
+19,
+0,
+0
+],
+"kep/13/trich/en": [
+19,
+0,
+0
+],
+"kep/13/xu_huong": [
+19,
+0,
+0
+],
+"kep/14/cau_tu_soi": [
+22,
+0,
+0
+],
+"kep/14/mat_toi": [
+22,
+0,
+0
+],
+"kep/14/trich/en": [
+22,
+0,
+0
+],
+"kep/14/xu_huong": [
+22,
+0,
+0
+],
+"kep/15/cau_tu_soi": [
+67,
+0,
+0
+],
+"kep/15/mat_toi": [
+67,
+0,
+0
+],
+"kep/15/trich/en": [
+67,
+0,
+0
+],
+"kep/15/xu_huong": [
+67,
+0,
+0
+],
+"kep/16/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/16/mat_toi": [
+0,
+0,
+0
+],
+"kep/16/trich/en": [
+0,
+0,
+0
+],
+"kep/16/xu_huong": [
+0,
+0,
+0
+],
+"kep/17/cau_tu_soi": [
+26,
+0,
+0
+],
+"kep/17/mat_toi": [
+26,
+0,
+0
+],
+"kep/17/trich/en": [
+26,
+0,
+0
+],
+"kep/17/xu_huong": [
+26,
+0,
+0
+],
+"kep/18/cau_tu_soi": [
+28,
+0,
+0
+],
+"kep/18/mat_toi": [
+28,
+0,
+0
+],
+"kep/18/trich/en": [
+28,
+0,
+0
+],
+"kep/18/xu_huong": [
+28,
+0,
+0
+],
+"kep/19/cau_tu_soi": [
+19,
+0,
+0
+],
+"kep/19/mat_toi": [
+19,
+0,
+0
+],
+"kep/19/trich/en": [
+19,
+0,
+0
+],
+"kep/19/xu_huong": [
+19,
+0,
+0
+],
+"kep/20/cau_tu_soi": [
+42,
+0,
+0
+],
+"kep/20/mat_toi": [
+42,
+0,
+0
+],
+"kep/20/trich/en": [
+42,
+0,
+0
+],
+"kep/20/xu_huong": [
+42,
+0,
+0
+],
+"kep/21/cau_tu_soi": [
+27,
+0,
+0
+],
+"kep/21/mat_toi": [
+27,
+0,
+0
+],
+"kep/21/trich/en": [
+27,
+0,
+0
+],
+"kep/21/xu_huong": [
+27,
+0,
+0
+],
+"kep/22/cau_tu_soi": [
+44,
+0,
+0
+],
+"kep/22/mat_toi": [
+44,
+0,
+0
+],
+"kep/22/trich/en": [
+44,
+0,
+0
+],
+"kep/22/xu_huong": [
+44,
+0,
+0
+],
+"kep/23/cau_tu_soi": [
+16,
+0,
+0
+],
+"kep/23/mat_toi": [
+16,
+0,
+0
+],
+"kep/23/trich/en": [
+16,
+0,
+0
+],
+"kep/23/xu_huong": [
+16,
+0,
+0
+],
+"kep/24/cau_tu_soi": [
+21,
+0,
+0
+],
+"kep/24/mat_toi": [
+21,
+0,
+0
+],
+"kep/24/trich/en": [
+30,
+0,
+0
+],
+"kep/24/xu_huong": [
+21,
+0,
+0
+],
+"kep/25/cau_tu_soi": [
+60,
+0,
+0
+],
+"kep/25/mat_toi": [
+60,
+0,
+0
+],
+"kep/25/trich/en": [
+90,
+0,
+0
+],
+"kep/25/xu_huong": [
+60,
+0,
+0
+],
+"kep/26/cau_tu_soi": [
+34,
+0,
+0
+],
+"kep/26/mat_toi": [
+34,
+0,
+0
+],
+"kep/26/trich/en": [
+34,
+0,
+0
+],
+"kep/26/xu_huong": [
+34,
+0,
+0
+],
+"kep/27/cau_tu_soi": [
+16,
+0,
+0
+],
+"kep/27/mat_toi": [
+16,
+0,
+0
+],
+"kep/27/trich/en": [
+23,
+0,
+0
+],
+"kep/27/xu_huong": [
+16,
+0,
+0
+],
+"kep/28/cau_tu_soi": [
+49,
+0,
+0
+],
+"kep/28/mat_toi": [
+49,
+0,
+0
+],
+"kep/28/trich/en": [
+49,
+0,
+0
+],
+"kep/28/xu_huong": [
+49,
+0,
+0
+],
+"kep/29/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/29/mat_toi": [
+0,
+0,
+0
+],
+"kep/29/trich/en": [
+18,
+0,
+0
+],
+"kep/29/xu_huong": [
+0,
+0,
+0
+],
+"kep/30/cau_tu_soi": [
+51,
+0,
+0
+],
+"kep/30/mat_toi": [
+51,
+0,
+0
+],
+"kep/30/trich/en": [
+51,
+0,
+0
+],
+"kep/30/xu_huong": [
+51,
+0,
+0
+],
+"kep/31/cau_tu_soi": [
+43,
+0,
+0
+],
+"kep/31/mat_toi": [
+43,
+0,
+0
+],
+"kep/31/trich/en": [
+43,
+0,
+0
+],
+"kep/31/xu_huong": [
+43,
+0,
+0
+],
+"kep/32/cau_tu_soi": [
+20,
+0,
+0
+],
+"kep/32/mat_toi": [
+20,
+0,
+0
+],
+"kep/32/trich/en": [
+38,
+0,
+0
+],
+"kep/32/xu_huong": [
+20,
+0,
+0
+],
+"kep/33/bieu_tuong": [
+26,
+0,
+0
+],
+"kep/33/cau_tu_soi": [
+18,
+0,
+0
+],
+"kep/33/mat_toi": [
+18,
+0,
+0
+],
+"kep/33/trich/en": [
+30,
+0,
+0
+],
+"kep/33/xu_huong": [
+18,
+0,
+0
+],
+"kep/34/cau_tu_soi": [
+30,
+0,
+0
+],
+"kep/34/mat_toi": [
+30,
+0,
+0
+],
+"kep/34/trich/en": [
+90,
+0,
+0
+],
+"kep/34/xu_huong": [
+30,
+0,
+0
+],
+"kep/35/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/35/mat_toi": [
+0,
+0,
+0
+],
+"kep/35/trich/en": [
+34,
+0,
+0
+],
+"kep/35/xu_huong": [
+0,
+0,
+0
+],
+"kep/36/cau_tu_soi": [
+7,
+0,
+0
+],
+"kep/36/mat_toi": [
+7,
+0,
+0
+],
+"kep/36/trich/en": [
+23,
+0,
+0
+],
+"kep/36/xu_huong": [
+7,
+0,
+0
+],
+"kep/37/cau_tu_soi": [
+12,
+0,
+0
+],
+"kep/37/mat_toi": [
+12,
+0,
+0
+],
+"kep/37/trich/en": [
+12,
+0,
+0
+],
+"kep/37/xu_huong": [
+12,
+0,
+0
+],
+"kep/38/cau_tu_soi": [
+18,
+0,
+0
+],
+"kep/38/mat_toi": [
+18,
+0,
+0
+],
+"kep/38/trich/en": [
+18,
+0,
+0
+],
+"kep/38/xu_huong": [
+18,
+0,
+0
+],
+"kep/39/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/39/mat_toi": [
+0,
+0,
+0
+],
+"kep/39/trich/en": [
+51,
+0,
+0
+],
+"kep/39/xu_huong": [
+0,
+0,
+0
+],
+"kep/40/bieu_tuong": [
+0,
+0,
+0
+],
+"kep/40/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/40/mat_toi": [
+68,
+0,
+0
+],
+"kep/40/trich/en": [
+43,
+0,
+0
+],
+"kep/40/xu_huong": [
+0,
+0,
+0
+],
+"kep/41/cau_tu_soi": [
+19,
+0,
+0
+],
+"kep/41/mat_toi": [
+19,
+0,
+0
+],
+"kep/41/trich/en": [
+38,
+0,
+0
+],
+"kep/41/xu_huong": [
+19,
+0,
+0
+],
+"kep/42/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/42/mat_toi": [
+0,
+0,
+0
+],
+"kep/42/trich/en": [
+30,
+0,
+0
+],
+"kep/42/xu_huong": [
+0,
+0,
+0
+],
+"kep/43/cau_tu_soi": [
+9,
+0,
+0
+],
+"kep/43/mat_toi": [
+9,
+0,
+0
+],
+"kep/43/xu_huong": [
+9,
+0,
+0
+],
+"kep/44/bieu_tuong": [
+7,
+0,
+0
+],
+"kep/44/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/44/mat_toi": [
+0,
+0,
+0
+],
+"kep/44/trich/en": [
+34,
+0,
+0
+],
+"kep/44/xu_huong": [
+0,
+0,
+0
+],
+"kep/45/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/45/mat_toi": [
+0,
+0,
+0
+],
+"kep/45/trich/en": [
+23,
+0,
+0
+],
+"kep/45/xu_huong": [
+0,
+0,
+0
+],
+"kep/46/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/46/mat_toi": [
+0,
+0,
+0
+],
+"kep/46/trich/en": [
+12,
+0,
+0
+],
+"kep/46/xu_huong": [
+0,
+0,
+0
+],
+"kep/47/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/47/mat_toi": [
+0,
+0,
+0
+],
+"kep/47/trich/en": [
+18,
+0,
+0
+],
+"kep/47/xu_huong": [
+0,
+0,
+0
+],
+"kep/48/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/48/mat_toi": [
+0,
+0,
+0
+],
+"kep/48/trich/en": [
+51,
+0,
+0
+],
+"kep/48/xu_huong": [
+0,
+0,
+0
+],
+"kep/49/bieu_tuong": [
+2,
+0,
+0
+],
+"kep/49/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/49/mat_toi": [
+0,
+0,
+0
+],
+"kep/49/trich/en": [
+43,
+0,
+0
+],
+"kep/49/xu_huong": [
+0,
+0,
+0
+],
+"kep/50/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/50/mat_toi": [
+0,
+0,
+0
+],
+"kep/50/trich/en": [
+38,
+0,
+0
+],
+"kep/50/xu_huong": [
+0,
+0,
+0
+],
+"kep/51/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/51/mat_toi": [
+0,
+0,
+0
+],
+"kep/51/trich/en": [
+0,
+0,
+0
+],
+"kep/51/xu_huong": [
+0,
+0,
+0
+],
+"kep/52/cau_tu_soi": [
+0,
+0,
+0
+],
+"kep/52/mat_toi": [
+0,
+0,
+0
+],
+"kep/52/xu_huong": [
+0,
+0,
+0
+]
+},
+"ngan": 128,
+"so_la": 2626,
+"so_tre": 0
+}

@@ -1,0 +1,1544 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "nhantuong_trang",
+"cau": {
+"do_hinh/0/diem/0/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/0/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/1/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/11/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/12/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/12/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/13/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/14/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/14/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/15/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/15/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/16/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/16/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/17/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/17/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/18/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/19/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/2/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/20/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/20/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/21/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/21/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/22/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/23/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/24/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/25/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/26/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/27/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/28/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/29/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/3/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/30/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/31/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/32/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/33/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/4/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/4/y": [
+1,
+0,
+0
+],
+"do_hinh/0/diem/5/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/6/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/7/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/8/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/9/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/0/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/0/ten": [
+0,
+0,
+0
+],
+"do_hinh/0/tep": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/0/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/12/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/12/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/13/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/14/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/14/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/15/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/15/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/16/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/16/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/17/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/18/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/18/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/19/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/20/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/21/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/21/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/22/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/22/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/23/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/23/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/24/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/25/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/25/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/26/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/27/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/28/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/29/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/3/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/30/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/31/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/32/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/33/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/34/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/35/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/36/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/37/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/38/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/38/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/39/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/39/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/4/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/40/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/40/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/41/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/41/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/42/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/43/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/44/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/45/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/46/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/47/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/48/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/49/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/50/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/51/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/52/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/53/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/54/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/55/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/56/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/57/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/58/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/59/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/60/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/61/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/62/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/63/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/64/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/65/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/66/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/66/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/67/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/67/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/68/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/69/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/70/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/70/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/71/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/71/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/72/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/73/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/74/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/75/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/76/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/1/diem/9/ten": [
+1,
+0,
+0
+],
+"do_hinh/1/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/1/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/1/nhom/1/ten": [
+0,
+0,
+0
+],
+"do_hinh/1/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/0/y": [
+1,
+0,
+0
+],
+"do_hinh/2/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/12/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/13/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/14/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/15/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/16/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/17/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/18/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/19/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/20/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/21/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/22/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/22/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/23/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/24/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/25/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/25/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/26/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/27/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/27/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/28/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/28/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/29/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/29/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/3/ten": [
+1,
+0,
+0
+],
+"do_hinh/2/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/30/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/31/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/32/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/33/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/34/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/34/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/35/ten": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/35/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/36/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/4/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/2/diem/9/ten": [
+1,
+0,
+0
+],
+"do_hinh/2/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/2/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/2/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/cau_khung": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/0/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/11/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/12/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/13/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/14/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/15/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/15/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/16/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/17/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/18/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/19/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/20/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/21/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/21/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/22/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/23/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/24/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/25/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/26/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/27/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/28/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/29/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/3/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/30/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/31/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/32/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/33/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/34/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/35/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/36/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/4/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/5/ten": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/3/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/3/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/3/ten": [
+0,
+0,
+0
+],
+"do_hinh/4/cau_khung": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/0/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/10/ten": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/12/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/13/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/14/ten": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/14/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/15/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/16/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/17/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/18/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/19/ten": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/19/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/20/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/21/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/22/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/23/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/24/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/25/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/26/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/27/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/28/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/29/ten": [
+1,
+0,
+0
+],
+"do_hinh/4/diem/29/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/30/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/31/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/32/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/33/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/34/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/35/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/4/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/4/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/4/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/4/ten": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/0/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/1/ten": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/1/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/10/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/11/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/2/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/3/ten": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/3/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/4/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/5/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/6/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/7/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/8/y": [
+0,
+0,
+0
+],
+"do_hinh/5/diem/9/y": [
+0,
+0,
+0
+],
+"do_hinh/5/mo_ta": [
+0,
+0,
+0
+],
+"do_hinh/5/ten": [
+0,
+0,
+0
+],
+"do_hinh/5/tep": [
+0,
+0,
+0
+]
+},
+"ngan": 777,
+"so_la": 25,
+"so_tre": 0
+}
