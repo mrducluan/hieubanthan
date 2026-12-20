@@ -1,0 +1,494 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "phongthuy_trang",
+"cau": {
+"cung/Chấn/0/y": [
+0,
+0,
+0
+],
+"cung/Chấn/1/y": [
+0,
+0,
+0
+],
+"cung/Chấn/2/y": [
+0,
+0,
+0
+],
+"cung/Chấn/3/y": [
+0,
+0,
+0
+],
+"cung/Chấn/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Chấn/4/y": [
+0,
+0,
+0
+],
+"cung/Chấn/5/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Chấn/5/y": [
+0,
+0,
+0
+],
+"cung/Chấn/6/y": [
+0,
+0,
+0
+],
+"cung/Chấn/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Chấn/7/y": [
+0,
+0,
+0
+],
+"cung/Chấn/8/y": [
+0,
+0,
+0
+],
+"cung/Càn/0/y": [
+0,
+0,
+0
+],
+"cung/Càn/1/y": [
+0,
+0,
+0
+],
+"cung/Càn/2/y": [
+0,
+0,
+0
+],
+"cung/Càn/3/y": [
+0,
+0,
+0
+],
+"cung/Càn/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Càn/4/y": [
+0,
+0,
+0
+],
+"cung/Càn/5/y": [
+0,
+0,
+0
+],
+"cung/Càn/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Càn/6/y": [
+0,
+0,
+0
+],
+"cung/Càn/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Càn/7/y": [
+0,
+0,
+0
+],
+"cung/Càn/8/y": [
+0,
+0,
+0
+],
+"cung/Cấn/0/y": [
+0,
+0,
+0
+],
+"cung/Cấn/1/y": [
+0,
+0,
+0
+],
+"cung/Cấn/2/y": [
+0,
+0,
+0
+],
+"cung/Cấn/3/y": [
+0,
+0,
+0
+],
+"cung/Cấn/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Cấn/4/y": [
+0,
+0,
+0
+],
+"cung/Cấn/5/y": [
+0,
+0,
+0
+],
+"cung/Cấn/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Cấn/6/y": [
+0,
+0,
+0
+],
+"cung/Cấn/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Cấn/7/y": [
+0,
+0,
+0
+],
+"cung/Cấn/8/y": [
+0,
+0,
+0
+],
+"cung/Khôn/0/y": [
+0,
+0,
+0
+],
+"cung/Khôn/1/y": [
+0,
+0,
+0
+],
+"cung/Khôn/2/y": [
+0,
+0,
+0
+],
+"cung/Khôn/3/y": [
+0,
+0,
+0
+],
+"cung/Khôn/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khôn/4/y": [
+0,
+0,
+0
+],
+"cung/Khôn/5/y": [
+0,
+0,
+0
+],
+"cung/Khôn/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khôn/6/y": [
+0,
+0,
+0
+],
+"cung/Khôn/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khôn/7/y": [
+0,
+0,
+0
+],
+"cung/Khôn/8/y": [
+0,
+0,
+0
+],
+"cung/Khảm/0/y": [
+0,
+0,
+0
+],
+"cung/Khảm/1/y": [
+0,
+0,
+0
+],
+"cung/Khảm/2/y": [
+0,
+0,
+0
+],
+"cung/Khảm/3/y": [
+0,
+0,
+0
+],
+"cung/Khảm/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khảm/4/y": [
+0,
+0,
+0
+],
+"cung/Khảm/5/y": [
+0,
+0,
+0
+],
+"cung/Khảm/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khảm/6/y": [
+0,
+0,
+0
+],
+"cung/Khảm/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Khảm/7/y": [
+0,
+0,
+0
+],
+"cung/Khảm/8/y": [
+0,
+0,
+0
+],
+"cung/Ly/0/y": [
+0,
+0,
+0
+],
+"cung/Ly/1/y": [
+0,
+0,
+0
+],
+"cung/Ly/2/y": [
+0,
+0,
+0
+],
+"cung/Ly/3/y": [
+0,
+0,
+0
+],
+"cung/Ly/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Ly/4/y": [
+0,
+0,
+0
+],
+"cung/Ly/5/y": [
+0,
+0,
+0
+],
+"cung/Ly/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Ly/6/y": [
+0,
+0,
+0
+],
+"cung/Ly/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Ly/7/y": [
+0,
+0,
+0
+],
+"cung/Ly/8/y": [
+0,
+0,
+0
+],
+"cung/Tốn/0/y": [
+0,
+0,
+0
+],
+"cung/Tốn/1/y": [
+0,
+0,
+0
+],
+"cung/Tốn/2/y": [
+0,
+0,
+0
+],
+"cung/Tốn/3/y": [
+0,
+0,
+0
+],
+"cung/Tốn/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Tốn/4/y": [
+0,
+0,
+0
+],
+"cung/Tốn/5/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Tốn/5/y": [
+0,
+0,
+0
+],
+"cung/Tốn/6/y": [
+0,
+0,
+0
+],
+"cung/Tốn/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Tốn/7/y": [
+0,
+0,
+0
+],
+"cung/Tốn/8/y": [
+0,
+0,
+0
+],
+"cung/Đoài/0/y": [
+0,
+0,
+0
+],
+"cung/Đoài/1/y": [
+0,
+0,
+0
+],
+"cung/Đoài/2/y": [
+0,
+0,
+0
+],
+"cung/Đoài/3/y": [
+0,
+0,
+0
+],
+"cung/Đoài/4/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Đoài/4/y": [
+0,
+0,
+0
+],
+"cung/Đoài/5/y": [
+0,
+0,
+0
+],
+"cung/Đoài/6/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Đoài/6/y": [
+0,
+0,
+0
+],
+"cung/Đoài/7/ngay_nay": [
+0,
+0,
+0
+],
+"cung/Đoài/7/y": [
+0,
+0,
+0
+],
+"cung/Đoài/8/y": [
+0,
+0,
+0
+],
+"vo_chong_khac_nhom/y": [
+0,
+0,
+0
+]
+},
+"ngan": 422,
+"so_la": 23,
+"so_tre": 0
+}

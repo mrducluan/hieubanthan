@@ -83,3 +83,237 @@ xem là KB thừa hay engine thiếu nhánh.
 | `chu_y_kb.json` | 246 | 1 | 46 | 55 | 144 | 45 câu | 259 | — |
 | `suc_khoe_kb.json` | 50 | 0 | 24 | 2 | 24 | 15 câu | 115 | — |
 
+## Thần số — bài xem của một người (luận giải, tổng hợp, bản đồ con số, Chaldea, Phillips, nỗi đau, hôm nay, tuần, chu kỳ) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_cap_so.json` | 1738 | 1 | 1 | 0 | 1736 | 1 câu | 558 | — |
+| `bo_sung_nam_ca_nhan.json` | 248 | 0 | 0 | 0 | 248 | 0 câu | 360 | — |
+| `bo_sung_nghe.json` | 387 | 11 | 0 | 0 | 376 | 9 câu | 75 | — |
+| `bo_sung_no_nghiep.json` | 160 | 0 | 0 | 3 | 157 | 2 câu | 37 | — |
+| `bo_sung_so.json` | 451 | 1 | 0 | 8 | 442 | 1 câu | 110 | — |
+| `bo_sung_so_kep.json` | 1381 | 45 | 1 | 1 | 1334 | 30 câu | 356 | — |
+| `bo_sung_tinh_yeu.json` | 521 | 1 | 0 | 0 | 520 | 1 câu | 149 | — |
+| `thanso_ban_do.json` | 78 | 61 | 16 | 0 | 1 | 38 câu | 67 | — |
+| `thanso_bieu_do.json` | 83 | 27 | 9 | 0 | 47 | 19 câu | 10 | — |
+| `thanso_cap_so.json` | 135 | 0 | 0 | 0 | 135 | 0 câu | 0 | — |
+| `thanso_chaldean.json` | 218 | 189 | 29 | 0 | 0 | 101 câu | 128 | — |
+| `thanso_chan_dung.json` | 305 | 251 | 54 | 0 | 0 | 162 câu | 47 | — |
+| `thanso_chi_so_phu.json` | 101 | 64 | 35 | 1 | 1 | 43 câu | 19 | — |
+| `thanso_chi_so_ten.json` | 142 | 107 | 23 | 0 | 12 | 60 câu | 5 | — |
+| `thanso_da_phai_kb.json` | 42 | 1 | 0 | 0 | 41 | 1 câu | 14 | — |
+| `thanso_depth.json` | 104 | 97 | 0 | 0 | 7 | 71 câu | 12 | — |
+| `thanso_do_thi.json` | 15 | 10 | 0 | 0 | 5 | 5 câu | 20 | — |
+| `thanso_doi_chieu.json` | 16 | 15 | 1 | 0 | 0 | 10 câu | 0 | — |
+| `thanso_giai_thich.json` | 55 | 0 | 0 | 0 | 55 | 0 câu | 7 | — |
+| `thanso_hom_nay.json` | 298 | 75 | 204 | 11 | 8 | 53 câu | 176 | — |
+| `thanso_linh_vuc.json` | 528 | 53 | 14 | 0 | 461 | 41 câu | 11 | — |
+| `thanso_meanings.json` | 31 | 28 | 0 | 0 | 3 | 17 câu | 5 | — |
+| `thanso_noi_dau.json` | 60 | 56 | 0 | 0 | 4 | 45 câu | 202 | — |
+| `thanso_phillips_kb.json` | 113 | 101 | 12 | 0 | 0 | 59 câu | 25 | — |
+| `thanso_quan_he.json` | 193 | 0 | 0 | 0 | 193 | 0 câu | 7 | — |
+| `thanso_sach_co_dien.json` | 60 | 43 | 0 | 0 | 17 | 25 câu | 25 | — |
+| `thanso_xu_ly.json` | 14 | 0 | 0 | 0 | 14 | 0 câu | 0 | — |
+
+## Trang kiến thức Thần số (mỗi trang là một bài) — 137 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_cap_so.json` | 1738 | 123 | 1615 | 0 | 0 | 311 câu | 558 | — |
+| `bo_sung_nam_ca_nhan.json` | 248 | 9 | 239 | 0 | 0 | 26 câu | 360 | — |
+| `bo_sung_nghe.json` | 387 | 23 | 364 | 0 | 0 | 80 câu | 75 | — |
+| `bo_sung_no_nghiep.json` | 160 | 12 | 148 | 0 | 0 | 21 câu | 37 | — |
+| `bo_sung_so.json` | 451 | 42 | 409 | 0 | 0 | 45 câu | 110 | — |
+| `bo_sung_so_kep.json` | 1381 | 182 | 1199 | 0 | 0 | 185 câu | 356 | — |
+| `bo_sung_tinh_yeu.json` | 521 | 36 | 485 | 0 | 0 | 136 câu | 149 | — |
+| `thanso_ban_do.json` | 78 | 0 | 0 | 0 | 78 | 0 câu | 67 | — |
+| `thanso_bieu_do.json` | 83 | 0 | 0 | 0 | 83 | 0 câu | 10 | — |
+| `thanso_cap_so.json` | 135 | 0 | 135 | 0 | 0 | 104 câu | 0 | — |
+| `thanso_chaldean.json` | 218 | 4 | 183 | 0 | 31 | 100 câu | 128 | — |
+| `thanso_chan_dung.json` | 305 | 0 | 160 | 0 | 145 | 128 câu | 47 | — |
+| `thanso_chi_so_phu.json` | 101 | 0 | 8 | 0 | 93 | 7 câu | 19 | — |
+| `thanso_chi_so_ten.json` | 142 | 0 | 0 | 0 | 142 | 0 câu | 5 | — |
+| `thanso_da_phai_kb.json` | 42 | 1 | 3 | 0 | 38 | 1 câu | 14 | — |
+| `thanso_depth.json` | 104 | 0 | 101 | 0 | 3 | 76 câu | 12 | — |
+| `thanso_do_thi.json` | 15 | 0 | 0 | 0 | 15 | 0 câu | 20 | — |
+| `thanso_doi_chieu.json` | 16 | 0 | 0 | 0 | 16 | 0 câu | 0 | — |
+| `thanso_giai_thich.json` | 55 | 1 | 0 | 0 | 54 | 1 câu | 7 | — |
+| `thanso_hom_nay.json` | 298 | 0 | 2 | 0 | 296 | 2 câu | 176 | — |
+| `thanso_linh_vuc.json` | 528 | 4 | 106 | 0 | 418 | 79 câu | 11 | — |
+| `thanso_meanings.json` | 31 | 5 | 24 | 0 | 2 | 13 câu | 5 | — |
+| `thanso_noi_dau.json` | 60 | 0 | 0 | 0 | 60 | 0 câu | 202 | — |
+| `thanso_phillips_kb.json` | 113 | 0 | 0 | 0 | 113 | 0 câu | 25 | — |
+| `thanso_quan_he.json` | 193 | 36 | 1 | 0 | 156 | 29 câu | 7 | — |
+| `thanso_sach_co_dien.json` | 60 | 0 | 1 | 0 | 59 | 1 câu | 25 | — |
+| `thanso_xu_ly.json` | 14 | 0 | 0 | 0 | 14 | 0 câu | 0 | — |
+
+## Hỏi đáp Thần số (mỗi câu trả lời là một bài) — 2626 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_cap_so.json` | 1738 | 0 | 1 | 29 | 1708 | 18 câu | 558 | — |
+| `bo_sung_nam_ca_nhan.json` | 248 | 0 | 0 | 0 | 248 | 0 câu | 360 | — |
+| `bo_sung_nghe.json` | 387 | 0 | 10 | 0 | 377 | 8 câu | 75 | — |
+| `bo_sung_no_nghiep.json` | 160 | 0 | 4 | 0 | 156 | 4 câu | 37 | — |
+| `bo_sung_so.json` | 451 | 0 | 0 | 0 | 451 | 0 câu | 110 | — |
+| `bo_sung_so_kep.json` | 1381 | 1 | 54 | 7 | 1319 | 37 câu | 356 | — |
+| `bo_sung_tinh_yeu.json` | 521 | 0 | 1 | 22 | 498 | 15 câu | 149 | — |
+| `thanso_ban_do.json` | 78 | 0 | 0 | 0 | 78 | 0 câu | 67 | — |
+| `thanso_bieu_do.json` | 83 | 0 | 24 | 28 | 31 | 22 câu | 10 | — |
+| `thanso_cap_so.json` | 135 | 0 | 0 | 135 | 0 | 90 câu | 0 | — |
+| `thanso_chaldean.json` | 218 | 8 | 142 | 13 | 55 | 86 câu | 128 | — |
+| `thanso_chan_dung.json` | 305 | 0 | 198 | 71 | 36 | 141 câu | 47 | — |
+| `thanso_chi_so_phu.json` | 101 | 0 | 18 | 70 | 13 | 41 câu | 19 | — |
+| `thanso_chi_so_ten.json` | 142 | 0 | 0 | 0 | 142 | 0 câu | 5 | — |
+| `thanso_da_phai_kb.json` | 42 | 1 | 0 | 0 | 41 | 1 câu | 14 | — |
+| `thanso_depth.json` | 104 | 0 | 73 | 20 | 11 | 51 câu | 12 | — |
+| `thanso_do_thi.json` | 15 | 0 | 12 | 3 | 0 | 9 câu | 20 | — |
+| `thanso_doi_chieu.json` | 16 | 0 | 0 | 2 | 14 | 2 câu | 0 | — |
+| `thanso_giai_thich.json` | 55 | 0 | 4 | 47 | 4 | 16 câu | 7 | — |
+| `thanso_hom_nay.json` | 298 | 0 | 0 | 1 | 297 | 1 câu | 176 | — |
+| `thanso_linh_vuc.json` | 528 | 25 | 203 | 268 | 32 | 151 câu | 11 | — |
+| `thanso_meanings.json` | 31 | 1 | 17 | 0 | 13 | 13 câu | 5 | — |
+| `thanso_noi_dau.json` | 60 | 42 | 8 | 0 | 10 | 30 câu | 202 | — |
+| `thanso_phillips_kb.json` | 113 | 0 | 0 | 0 | 113 | 0 câu | 25 | — |
+| `thanso_quan_he.json` | 193 | 0 | 36 | 47 | 110 | 28 câu | 7 | — |
+| `thanso_sach_co_dien.json` | 60 | 0 | 0 | 0 | 60 | 0 câu | 25 | — |
+| `thanso_xu_ly.json` | 14 | 2 | 7 | 2 | 3 | 6 câu | 0 | — |
+
+## Kinh Dịch — một lượt gieo quẻ (câu hỏi + sáu hào ngẫu nhiên có hạt giống) — 1000 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_que.json` | 1072 | 51 | 8 | 0 | 1013 | 43 câu | 1488 | — |
+| `kinhdich_dich_lam.json` | 0 | 0 | 0 | 0 | 0 | 0 câu | 4160 | — |
+| `kinhdich_doi_song.json` | 346 | 166 | 150 | 0 | 30 | 177 câu | 90 | — |
+| `kinhdich_hao.json` | 1389 | 0 | 347 | 914 | 128 | 637 câu | 793 | — |
+| `kinhdich_kb.json` | 514 | 12 | 405 | 65 | 32 | 243 câu | 530 | — |
+| `kinhdich_legge.json` | 205 | 0 | 0 | 0 | 205 | 0 câu | 2 | — |
+| `kinhdich_luc_hao_thuc_chien.json` | 75 | 33 | 20 | 0 | 22 | 26 câu | 3 | — |
+| `kinhdich_tra_loi.json` | 162 | 69 | 63 | 12 | 18 | 57 câu | 895 | — |
+| `kinhdich_truyen_nghia.json` | 2838 | 0 | 188 | 688 | 1962 | 508 câu | 25 | — |
+
+## Trang kiến thức Kinh Dịch (mỗi trang là một bài) — 64 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_que.json` | 1072 | 228 | 844 | 0 | 0 | 172 câu | 1488 | — |
+| `kinhdich_dich_lam.json` | 0 | 0 | 0 | 0 | 0 | 0 câu | 4160 | — |
+| `kinhdich_doi_song.json` | 346 | 0 | 0 | 0 | 346 | 0 câu | 90 | — |
+| `kinhdich_hao.json` | 1389 | 0 | 1385 | 0 | 4 | 1107 câu | 793 | — |
+| `kinhdich_kb.json` | 514 | 0 | 469 | 0 | 45 | 376 câu | 530 | — |
+| `kinhdich_legge.json` | 205 | 0 | 0 | 0 | 205 | 0 câu | 2 | — |
+| `kinhdich_luc_hao_thuc_chien.json` | 75 | 0 | 0 | 0 | 75 | 0 câu | 3 | — |
+| `kinhdich_tra_loi.json` | 162 | 2 | 0 | 0 | 160 | 2 câu | 895 | — |
+| `kinhdich_truyen_nghia.json` | 2838 | 3 | 751 | 0 | 2084 | 600 câu | 25 | — |
+
+## Hỏi đáp Kinh Dịch (mỗi câu trả lời là một bài) — 1166 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_que.json` | 1072 | 3 | 4 | 0 | 1065 | 3 câu | 1488 | — |
+| `kinhdich_dich_lam.json` | 0 | 0 | 0 | 0 | 0 | 0 câu | 4160 | — |
+| `kinhdich_doi_song.json` | 346 | 27 | 234 | 59 | 26 | 90 câu | 90 | — |
+| `kinhdich_hao.json` | 1389 | 30 | 238 | 15 | 1106 | 132 câu | 793 | — |
+| `kinhdich_kb.json` | 514 | 49 | 293 | 157 | 15 | 105 câu | 530 | — |
+| `kinhdich_legge.json` | 205 | 0 | 0 | 0 | 205 | 0 câu | 2 | — |
+| `kinhdich_luc_hao_thuc_chien.json` | 75 | 22 | 22 | 8 | 23 | 24 câu | 3 | — |
+| `kinhdich_tra_loi.json` | 162 | 22 | 62 | 20 | 58 | 33 câu | 895 | — |
+| `kinhdich_truyen_nghia.json` | 2838 | 13 | 78 | 11 | 2736 | 40 câu | 25 | — |
+
+## Phong thuỷ — luận nhà + mệnh quái của một người (hướng, năm xây ngẫu nhiên có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_dau_hieu.json` | 612 | 0 | 0 | 0 | 612 | 0 câu | 237 | — |
+| `doanh_chu_mat_bang_kb.json` | 43 | 0 | 0 | 0 | 43 | 0 câu | 18 | — |
+| `phongthuy_cung_menh.json` | 97 | 96 | 0 | 0 | 1 | 55 câu | 422 | — |
+| `phongthuy_do_thi.json` | 5 | 0 | 0 | 0 | 5 | 0 câu | 115 | — |
+| `phongthuy_doi_song.json` | 34 | 23 | 0 | 0 | 11 | 16 câu | 16 | — |
+| `phongthuy_hoi_gi_kb.json` | 80 | 1 | 0 | 0 | 79 | 1 câu | 34 | — |
+| `phongthuy_huyen_khong.json` | 856 | 526 | 121 | 3 | 206 | 260 câu | 504 | — |
+| `phongthuy_kb.json` | 564 | 28 | 0 | 0 | 536 | 22 câu | 402 | — |
+| `phongthuy_sach_ghi.json` | 470 | 0 | 0 | 0 | 470 | 0 câu | 499 | — |
+| `phongthuy_tam_yeu.json` | 703 | 0 | 0 | 0 | 703 | 0 câu | 1292 | — |
+| `phongthuy_tham_thi_trach_van.json` | 28 | 11 | 3 | 0 | 14 | 8 câu | 21 | — |
+
+## Trang kiến thức Phong thuỷ (mỗi trang là một bài) — 23 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_dau_hieu.json` | 612 | 17 | 595 | 0 | 0 | 448 câu | 237 | — |
+| `doanh_chu_mat_bang_kb.json` | 43 | 0 | 0 | 0 | 43 | 0 câu | 18 | — |
+| `phongthuy_cung_menh.json` | 97 | 0 | 0 | 0 | 97 | 0 câu | 422 | — |
+| `phongthuy_do_thi.json` | 5 | 0 | 0 | 0 | 5 | 0 câu | 115 | — |
+| `phongthuy_doi_song.json` | 34 | 0 | 0 | 0 | 34 | 0 câu | 16 | — |
+| `phongthuy_hoi_gi_kb.json` | 80 | 0 | 0 | 0 | 80 | 0 câu | 34 | — |
+| `phongthuy_huyen_khong.json` | 856 | 0 | 0 | 0 | 856 | 0 câu | 504 | — |
+| `phongthuy_kb.json` | 564 | 13 | 148 | 0 | 403 | 121 câu | 402 | — |
+| `phongthuy_sach_ghi.json` | 470 | 0 | 0 | 0 | 470 | 0 câu | 499 | — |
+| `phongthuy_tam_yeu.json` | 703 | 0 | 1 | 0 | 702 | 1 câu | 1292 | — |
+| `phongthuy_tham_thi_trach_van.json` | 28 | 0 | 1 | 0 | 27 | 1 câu | 21 | — |
+
+## Hỏi đáp Phong thuỷ (mỗi câu trả lời là một bài) — 944 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_dau_hieu.json` | 612 | 0 | 1 | 1 | 610 | 2 câu | 237 | — |
+| `doanh_chu_mat_bang_kb.json` | 43 | 0 | 0 | 0 | 43 | 0 câu | 18 | — |
+| `phongthuy_cung_menh.json` | 97 | 16 | 0 | 0 | 81 | 13 câu | 422 | — |
+| `phongthuy_do_thi.json` | 5 | 0 | 0 | 0 | 5 | 0 câu | 115 | — |
+| `phongthuy_doi_song.json` | 34 | 3 | 0 | 0 | 31 | 3 câu | 16 | — |
+| `phongthuy_hoi_gi_kb.json` | 80 | 1 | 0 | 0 | 79 | 1 câu | 34 | — |
+| `phongthuy_huyen_khong.json` | 856 | 0 | 0 | 3 | 853 | 3 câu | 504 | — |
+| `phongthuy_kb.json` | 564 | 16 | 148 | 213 | 187 | 67 câu | 402 | — |
+| `phongthuy_sach_ghi.json` | 470 | 0 | 20 | 68 | 382 | 45 câu | 499 | — |
+| `phongthuy_tam_yeu.json` | 703 | 0 | 1 | 144 | 558 | 114 câu | 1292 | — |
+| `phongthuy_tham_thi_trach_van.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 21 | — |
+
+## Nhân tướng + chỉ tay — một bộ câu trả lời khảo sát (ngẫu nhiên có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `chi_tay_kb.json` | 326 | 77 | 108 | 0 | 141 | 93 câu | 604 | — |
+| `chi_tay_tay_kb.json` | 284 | 0 | 0 | 0 | 284 | 0 câu | 145 | — |
+| `chitay_phuong_tay_kinh_dien.json` | 67 | 0 | 0 | 0 | 67 | 0 câu | 5 | — |
+| `nhan_tuong_do_hinh.json` | 307 | 3 | 1 | 0 | 303 | 3 câu | 777 | — |
+| `nhan_tuong_kb.json` | 796 | 523 | 78 | 8 | 187 | 325 câu | 1803 | — |
+| `nhan_tuong_kieu_hinh.json` | 363 | 0 | 0 | 0 | 363 | 0 câu | 586 | — |
+| `nhan_tuong_lieu_trang.json` | 442 | 3 | 3 | 0 | 436 | 2 câu | 592 | — |
+| `nhan_tuong_sach_ghi.json` | 214 | 162 | 0 | 0 | 52 | 102 câu | 245 | — |
+| `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 138 | 17 | 0 | 95 | 99 câu | 330 | — |
+| `tuong_do_anh_kb.json` | 95 | 0 | 0 | 0 | 95 | 0 câu | 24 | — |
+| `tuong_menh_doi_chieu_kb.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 0 | — |
+
+## Trang kiến thức Nhân tướng (mỗi trang là một bài) — 25 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `chi_tay_kb.json` | 326 | 0 | 0 | 0 | 326 | 0 câu | 604 | — |
+| `chi_tay_tay_kb.json` | 284 | 0 | 0 | 0 | 284 | 0 câu | 145 | — |
+| `chitay_phuong_tay_kinh_dien.json` | 67 | 0 | 0 | 0 | 67 | 0 câu | 5 | — |
+| `nhan_tuong_do_hinh.json` | 307 | 0 | 6 | 0 | 301 | 5 câu | 777 | — |
+| `nhan_tuong_kb.json` | 796 | 16 | 532 | 0 | 248 | 420 câu | 1803 | — |
+| `nhan_tuong_kieu_hinh.json` | 363 | 0 | 0 | 0 | 363 | 0 câu | 586 | — |
+| `nhan_tuong_lieu_trang.json` | 442 | 0 | 0 | 0 | 442 | 0 câu | 592 | — |
+| `nhan_tuong_sach_ghi.json` | 214 | 0 | 0 | 0 | 214 | 0 câu | 245 | — |
+| `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 0 | 0 | 0 | 250 | 0 câu | 330 | — |
+| `tuong_do_anh_kb.json` | 95 | 0 | 0 | 0 | 95 | 0 câu | 24 | — |
+| `tuong_menh_doi_chieu_kb.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 0 | — |
+
+## Tarot — một lượt rút bài (trải bài, lá, xuôi / ngược ngẫu nhiên có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `tarot_an_phu_nguoc_kb.json` | 299 | 3 | 53 | 0 | 243 | 43 câu | 162 | — |
+| `tarot_greer_nguoc.json` | 45 | 1 | 44 | 0 | 0 | 29 câu | 24 | — |
+| `tarot_kb.json` | 3320 | 573 | 726 | 864 | 1157 | 570 câu | 2266 | — |
+
+## Trang kiến thức Tarot (mỗi trang là một bài) — 78 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `tarot_an_phu_nguoc_kb.json` | 299 | 0 | 113 | 0 | 186 | 91 câu | 162 | — |
+| `tarot_greer_nguoc.json` | 45 | 0 | 0 | 0 | 45 | 0 câu | 24 | — |
+| `tarot_kb.json` | 3320 | 33 | 1802 | 0 | 1485 | 1388 câu | 2266 | — |
+

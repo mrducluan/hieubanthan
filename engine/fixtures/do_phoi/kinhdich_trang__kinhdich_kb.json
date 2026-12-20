@@ -1,0 +1,2579 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "kinhdich_trang",
+"cau": {
+"bat_quai/Ly/loai_tuong/vat/8": [
+0,
+0,
+0
+],
+"dung_than/Huynh Đệ/ghi_chu": [
+0,
+0,
+0
+],
+"dung_than/Phụ Mẫu/ghi_chu": [
+0,
+0,
+0
+],
+"dung_than/Quan Quỷ/ghi_chu": [
+0,
+0,
+0
+],
+"dung_than/Thê Tài/ghi_chu": [
+0,
+0,
+0
+],
+"dung_than/Tử Tôn/ghi_chu": [
+0,
+0,
+0
+],
+"giai_thich/boi_hay_triet/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/boi_hay_triet/tieu_de": [
+0,
+0,
+0
+],
+"giai_thich/dong_xu_co_thi/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/dung_than/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/hao_dong/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/hoi_que/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/hoi_que/tieu_de": [
+0,
+0,
+0
+],
+"giai_thich/khong_gieo_lai/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/khong_gieo_lai/tieu_de": [
+0,
+0,
+0
+],
+"giai_thich/luc_hao_mai_hoa/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/que_bien/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/que_ho/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/sau_hao_dong/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/thap_duc/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/the_ung/noi_dung": [
+0,
+0,
+0
+],
+"giai_thich/tuan_khong/noi_dung": [
+0,
+0,
+0
+],
+"luu_y/du_doan": [
+0,
+0,
+0
+],
+"luu_y/hao_tu": [
+0,
+0,
+0
+],
+"luu_y/mai_hoa": [
+0,
+0,
+0
+],
+"luu_y/nghia_ly": [
+0,
+0,
+0
+],
+"luu_y/vuong_suy": [
+0,
+0,
+0
+],
+"mau/an_toan": [
+0,
+0,
+0
+],
+"mau/can_que": [
+0,
+0,
+0
+],
+"mau/chia_buon": [
+0,
+0,
+0
+],
+"mau/dan_huong": [
+0,
+0,
+0
+],
+"mau/gieo_lai": [
+0,
+0,
+0
+],
+"mau/loai_tuong": [
+0,
+0,
+0
+],
+"mau/loai_tuong_dan": [
+0,
+0,
+0
+],
+"mau/tu_choi": [
+0,
+0,
+0
+],
+"que/1/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/1/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/1/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/1/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/1/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/1/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/1/loi_khuyen": [
+1,
+0,
+0
+],
+"que/1/mat_toi": [
+1,
+0,
+0
+],
+"que/1/trich_dan": [
+1,
+0,
+0
+],
+"que/1/y_chinh": [
+1,
+0,
+0
+],
+"que/10/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/10/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/10/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/10/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/10/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/10/loi_khuyen": [
+1,
+0,
+0
+],
+"que/10/mat_toi": [
+1,
+0,
+0
+],
+"que/10/trich_dan": [
+1,
+0,
+0
+],
+"que/10/y_chinh": [
+1,
+0,
+0
+],
+"que/11/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/11/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/11/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/11/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/11/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/11/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/11/loi_khuyen": [
+1,
+0,
+0
+],
+"que/11/mat_toi": [
+1,
+0,
+0
+],
+"que/11/trich_dan": [
+1,
+0,
+0
+],
+"que/11/y_chinh": [
+1,
+0,
+0
+],
+"que/12/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/12/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/12/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/12/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/12/loi_khuyen": [
+1,
+0,
+0
+],
+"que/12/mat_toi": [
+1,
+0,
+0
+],
+"que/12/trich_dan": [
+1,
+0,
+0
+],
+"que/12/y_chinh": [
+1,
+0,
+0
+],
+"que/13/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/13/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/13/loi_khuyen": [
+1,
+0,
+0
+],
+"que/13/mat_toi": [
+1,
+0,
+0
+],
+"que/13/trich_dan": [
+1,
+0,
+0
+],
+"que/13/y_chinh": [
+1,
+0,
+0
+],
+"que/14/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/14/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/14/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/14/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/14/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/14/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/14/loi_khuyen": [
+1,
+0,
+0
+],
+"que/14/trich_dan": [
+1,
+0,
+0
+],
+"que/14/y_chinh": [
+1,
+0,
+0
+],
+"que/15/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/15/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/15/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/15/loi_khuyen": [
+1,
+0,
+0
+],
+"que/15/mat_toi": [
+1,
+0,
+0
+],
+"que/15/trich_dan": [
+1,
+0,
+0
+],
+"que/15/y_chinh": [
+1,
+0,
+0
+],
+"que/16/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/16/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/16/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/16/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/16/loi_khuyen": [
+1,
+0,
+0
+],
+"que/16/mat_toi": [
+1,
+0,
+0
+],
+"que/16/trich_dan": [
+1,
+0,
+0
+],
+"que/16/y_chinh": [
+1,
+0,
+0
+],
+"que/17/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/17/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/17/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/17/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/17/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/17/loi_khuyen": [
+1,
+0,
+0
+],
+"que/17/trich_dan": [
+1,
+0,
+0
+],
+"que/17/y_chinh": [
+1,
+0,
+0
+],
+"que/18/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/18/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/18/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/18/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/18/loi_khuyen": [
+1,
+0,
+0
+],
+"que/18/mat_toi": [
+1,
+0,
+0
+],
+"que/18/trich_dan": [
+1,
+0,
+0
+],
+"que/18/y_chinh": [
+1,
+0,
+0
+],
+"que/19/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/19/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/19/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/19/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/19/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/19/loi_khuyen": [
+1,
+0,
+0
+],
+"que/19/trich_dan": [
+1,
+0,
+0
+],
+"que/19/y_chinh": [
+1,
+0,
+0
+],
+"que/2/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/2/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/2/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/2/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/2/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/2/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/2/loi_khuyen": [
+1,
+0,
+0
+],
+"que/2/mat_toi": [
+1,
+0,
+0
+],
+"que/2/trich_dan": [
+1,
+0,
+0
+],
+"que/2/y_chinh": [
+1,
+0,
+0
+],
+"que/20/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/20/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/20/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/20/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/20/loi_khuyen": [
+1,
+0,
+0
+],
+"que/20/mat_toi": [
+1,
+0,
+0
+],
+"que/20/trich_dan": [
+1,
+0,
+0
+],
+"que/20/y_chinh": [
+1,
+0,
+0
+],
+"que/21/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/21/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/21/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/21/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/21/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/21/loi_khuyen": [
+1,
+0,
+0
+],
+"que/21/mat_toi": [
+1,
+0,
+0
+],
+"que/21/trich_dan": [
+1,
+0,
+0
+],
+"que/21/y_chinh": [
+1,
+0,
+0
+],
+"que/22/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/22/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/22/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/22/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/22/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/22/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/22/loi_khuyen": [
+1,
+0,
+0
+],
+"que/22/mat_toi": [
+1,
+0,
+0
+],
+"que/22/trich_dan": [
+1,
+0,
+0
+],
+"que/22/y_chinh": [
+1,
+0,
+0
+],
+"que/23/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/23/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/23/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/23/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/23/loi_khuyen": [
+1,
+0,
+0
+],
+"que/23/mat_toi": [
+1,
+0,
+0
+],
+"que/23/trich_dan": [
+1,
+0,
+0
+],
+"que/23/y_chinh": [
+1,
+0,
+0
+],
+"que/24/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/24/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/24/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/24/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/24/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/24/loi_khuyen": [
+1,
+0,
+0
+],
+"que/24/mat_toi": [
+1,
+0,
+0
+],
+"que/24/trich_dan": [
+1,
+0,
+0
+],
+"que/24/y_chinh": [
+1,
+0,
+0
+],
+"que/25/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/25/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/25/loi_khuyen": [
+1,
+0,
+0
+],
+"que/25/mat_toi": [
+1,
+0,
+0
+],
+"que/25/trich_dan": [
+1,
+0,
+0
+],
+"que/25/y_chinh": [
+1,
+0,
+0
+],
+"que/26/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/26/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/26/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/26/loi_khuyen": [
+1,
+0,
+0
+],
+"que/26/trich_dan": [
+1,
+0,
+0
+],
+"que/26/y_chinh": [
+1,
+0,
+0
+],
+"que/27/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/27/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/27/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/27/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/27/loi_khuyen": [
+1,
+0,
+0
+],
+"que/27/mat_toi": [
+1,
+0,
+0
+],
+"que/27/trich_dan": [
+1,
+0,
+0
+],
+"que/27/y_chinh": [
+1,
+0,
+0
+],
+"que/28/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/28/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/28/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/28/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/28/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/28/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/28/loi_khuyen": [
+1,
+0,
+0
+],
+"que/28/trich_dan": [
+1,
+0,
+0
+],
+"que/28/y_chinh": [
+1,
+0,
+0
+],
+"que/29/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/29/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/29/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/29/loi_khuyen": [
+1,
+0,
+0
+],
+"que/29/mat_toi": [
+1,
+0,
+0
+],
+"que/29/trich_dan": [
+1,
+0,
+0
+],
+"que/29/y_chinh": [
+1,
+0,
+0
+],
+"que/3/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/3/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/3/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/3/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/3/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/3/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/3/loi_khuyen": [
+1,
+0,
+0
+],
+"que/3/mat_toi": [
+1,
+0,
+0
+],
+"que/3/trich_dan": [
+1,
+0,
+0
+],
+"que/3/y_chinh": [
+1,
+0,
+0
+],
+"que/30/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/30/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/30/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/30/loi_khuyen": [
+1,
+0,
+0
+],
+"que/30/mat_toi": [
+1,
+0,
+0
+],
+"que/30/trich_dan": [
+1,
+0,
+0
+],
+"que/30/y_chinh": [
+1,
+0,
+0
+],
+"que/31/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/31/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/31/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/31/loi_khuyen": [
+1,
+0,
+0
+],
+"que/31/mat_toi": [
+1,
+0,
+0
+],
+"que/31/trich_dan": [
+1,
+0,
+0
+],
+"que/31/y_chinh": [
+1,
+0,
+0
+],
+"que/32/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/32/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/32/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/32/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/32/loi_khuyen": [
+1,
+0,
+0
+],
+"que/32/mat_toi": [
+1,
+0,
+0
+],
+"que/32/trich_dan": [
+1,
+0,
+0
+],
+"que/32/y_chinh": [
+1,
+0,
+0
+],
+"que/33/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/33/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/33/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/33/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/33/loi_khuyen": [
+1,
+0,
+0
+],
+"que/33/mat_toi": [
+1,
+0,
+0
+],
+"que/33/trich_dan": [
+1,
+0,
+0
+],
+"que/33/y_chinh": [
+1,
+0,
+0
+],
+"que/34/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/34/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/34/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/34/loi_khuyen": [
+1,
+0,
+0
+],
+"que/34/mat_toi": [
+1,
+0,
+0
+],
+"que/34/trich_dan": [
+1,
+0,
+0
+],
+"que/34/y_chinh": [
+1,
+0,
+0
+],
+"que/35/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/35/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/35/loi_khuyen": [
+1,
+0,
+0
+],
+"que/35/mat_toi": [
+1,
+0,
+0
+],
+"que/35/trich_dan": [
+1,
+0,
+0
+],
+"que/35/y_chinh": [
+1,
+0,
+0
+],
+"que/36/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/36/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/36/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/36/loi_khuyen": [
+1,
+0,
+0
+],
+"que/36/mat_toi": [
+1,
+0,
+0
+],
+"que/36/trich_dan": [
+1,
+0,
+0
+],
+"que/36/y_chinh": [
+1,
+0,
+0
+],
+"que/37/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/37/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/37/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/37/loi_khuyen": [
+1,
+0,
+0
+],
+"que/37/trich_dan": [
+1,
+0,
+0
+],
+"que/37/y_chinh": [
+1,
+0,
+0
+],
+"que/38/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/38/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/38/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/38/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/38/loi_khuyen": [
+1,
+0,
+0
+],
+"que/38/mat_toi": [
+1,
+0,
+0
+],
+"que/38/trich_dan": [
+1,
+0,
+0
+],
+"que/38/y_chinh": [
+1,
+0,
+0
+],
+"que/39/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/39/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/39/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/39/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/39/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/39/loi_khuyen": [
+1,
+0,
+0
+],
+"que/39/trich_dan": [
+1,
+0,
+0
+],
+"que/39/y_chinh": [
+1,
+0,
+0
+],
+"que/4/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/4/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/4/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/4/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/4/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/4/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/4/loi_khuyen": [
+1,
+0,
+0
+],
+"que/4/mat_toi": [
+1,
+0,
+0
+],
+"que/4/trich_dan": [
+1,
+0,
+0
+],
+"que/4/y_chinh": [
+1,
+0,
+0
+],
+"que/40/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/40/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/40/loi_khuyen": [
+1,
+0,
+0
+],
+"que/40/mat_toi": [
+1,
+0,
+0
+],
+"que/40/trich_dan": [
+1,
+0,
+0
+],
+"que/40/y_chinh": [
+1,
+0,
+0
+],
+"que/41/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/41/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/41/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/41/loi_khuyen": [
+1,
+0,
+0
+],
+"que/41/mat_toi": [
+1,
+0,
+0
+],
+"que/41/trich_dan": [
+1,
+0,
+0
+],
+"que/41/y_chinh": [
+1,
+0,
+0
+],
+"que/42/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/42/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/42/loi_khuyen": [
+1,
+0,
+0
+],
+"que/42/mat_toi": [
+1,
+0,
+0
+],
+"que/42/trich_dan": [
+1,
+0,
+0
+],
+"que/42/y_chinh": [
+1,
+0,
+0
+],
+"que/43/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/43/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/43/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/43/loi_khuyen": [
+1,
+0,
+0
+],
+"que/43/mat_toi": [
+1,
+0,
+0
+],
+"que/43/trich_dan": [
+1,
+0,
+0
+],
+"que/43/y_chinh": [
+1,
+0,
+0
+],
+"que/44/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/44/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/44/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/44/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/44/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/44/loi_khuyen": [
+1,
+0,
+0
+],
+"que/44/mat_toi": [
+1,
+0,
+0
+],
+"que/44/trich_dan": [
+1,
+0,
+0
+],
+"que/44/y_chinh": [
+1,
+0,
+0
+],
+"que/45/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/45/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/45/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/45/loi_khuyen": [
+1,
+0,
+0
+],
+"que/45/mat_toi": [
+1,
+0,
+0
+],
+"que/45/trich_dan": [
+1,
+0,
+0
+],
+"que/45/y_chinh": [
+1,
+0,
+0
+],
+"que/46/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/46/loi_khuyen": [
+1,
+0,
+0
+],
+"que/46/trich_dan": [
+1,
+0,
+0
+],
+"que/46/y_chinh": [
+1,
+0,
+0
+],
+"que/47/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/47/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/47/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/47/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/47/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/47/loi_khuyen": [
+1,
+0,
+0
+],
+"que/47/trich_dan": [
+1,
+0,
+0
+],
+"que/47/y_chinh": [
+1,
+0,
+0
+],
+"que/48/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/48/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/48/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/48/loi_khuyen": [
+1,
+0,
+0
+],
+"que/48/mat_toi": [
+1,
+0,
+0
+],
+"que/48/trich_dan": [
+1,
+0,
+0
+],
+"que/48/y_chinh": [
+1,
+0,
+0
+],
+"que/49/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/49/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/49/loi_khuyen": [
+1,
+0,
+0
+],
+"que/49/trich_dan": [
+1,
+0,
+0
+],
+"que/49/y_chinh": [
+1,
+0,
+0
+],
+"que/5/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/5/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/5/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/5/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/5/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/5/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/5/loi_khuyen": [
+1,
+0,
+0
+],
+"que/5/mat_toi": [
+1,
+0,
+0
+],
+"que/5/trich_dan": [
+1,
+0,
+0
+],
+"que/5/y_chinh": [
+1,
+0,
+0
+],
+"que/50/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/50/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/50/loi_khuyen": [
+1,
+0,
+0
+],
+"que/50/mat_toi": [
+1,
+0,
+0
+],
+"que/50/trich_dan": [
+1,
+0,
+0
+],
+"que/50/y_chinh": [
+1,
+0,
+0
+],
+"que/51/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/51/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/51/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/51/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/51/loi_khuyen": [
+1,
+0,
+0
+],
+"que/51/trich_dan": [
+1,
+0,
+0
+],
+"que/51/y_chinh": [
+1,
+0,
+0
+],
+"que/52/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/52/loi_khuyen": [
+1,
+0,
+0
+],
+"que/52/trich_dan": [
+1,
+0,
+0
+],
+"que/52/y_chinh": [
+1,
+0,
+0
+],
+"que/53/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/53/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/53/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/53/loi_khuyen": [
+1,
+0,
+0
+],
+"que/53/trich_dan": [
+1,
+0,
+0
+],
+"que/53/y_chinh": [
+1,
+0,
+0
+],
+"que/54/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/54/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/54/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/54/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/54/loi_khuyen": [
+1,
+0,
+0
+],
+"que/54/mat_toi": [
+1,
+0,
+0
+],
+"que/54/trich_dan": [
+1,
+0,
+0
+],
+"que/54/y_chinh": [
+1,
+0,
+0
+],
+"que/55/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/55/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/55/loi_khuyen": [
+1,
+0,
+0
+],
+"que/55/trich_dan": [
+1,
+0,
+0
+],
+"que/55/y_chinh": [
+1,
+0,
+0
+],
+"que/56/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/56/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/56/loi_khuyen": [
+1,
+0,
+0
+],
+"que/56/mat_toi": [
+1,
+0,
+0
+],
+"que/56/trich_dan": [
+1,
+0,
+0
+],
+"que/56/y_chinh": [
+1,
+0,
+0
+],
+"que/57/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/57/loi_khuyen": [
+1,
+0,
+0
+],
+"que/57/trich_dan": [
+1,
+0,
+0
+],
+"que/57/y_chinh": [
+1,
+0,
+0
+],
+"que/58/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/58/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/58/loi_khuyen": [
+1,
+0,
+0
+],
+"que/58/trich_dan": [
+1,
+0,
+0
+],
+"que/58/y_chinh": [
+1,
+0,
+0
+],
+"que/59/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/59/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/59/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/59/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/59/loi_khuyen": [
+1,
+0,
+0
+],
+"que/59/trich_dan": [
+1,
+0,
+0
+],
+"que/59/y_chinh": [
+1,
+0,
+0
+],
+"que/6/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/6/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/6/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/6/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/6/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/6/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/6/loi_khuyen": [
+1,
+0,
+0
+],
+"que/6/mat_toi": [
+1,
+0,
+0
+],
+"que/6/trich_dan": [
+1,
+0,
+0
+],
+"que/6/y_chinh": [
+1,
+0,
+0
+],
+"que/60/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/60/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/60/loi_khuyen": [
+1,
+0,
+0
+],
+"que/60/mat_toi": [
+1,
+0,
+0
+],
+"que/60/trich_dan": [
+1,
+0,
+0
+],
+"que/60/y_chinh": [
+1,
+0,
+0
+],
+"que/61/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/61/loi_khuyen": [
+1,
+0,
+0
+],
+"que/61/trich_dan": [
+1,
+0,
+0
+],
+"que/61/y_chinh": [
+1,
+0,
+0
+],
+"que/62/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/62/loi_khuyen": [
+1,
+0,
+0
+],
+"que/62/trich_dan": [
+1,
+0,
+0
+],
+"que/62/y_chinh": [
+1,
+0,
+0
+],
+"que/63/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/63/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/63/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/63/loi_khuyen": [
+1,
+0,
+0
+],
+"que/63/trich_dan": [
+1,
+0,
+0
+],
+"que/63/y_chinh": [
+1,
+0,
+0
+],
+"que/64/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/64/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/64/loi_khuyen": [
+1,
+0,
+0
+],
+"que/64/trich_dan": [
+1,
+0,
+0
+],
+"que/64/y_chinh": [
+1,
+0,
+0
+],
+"que/7/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/7/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/7/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/7/linh_vuc/hoc_hanh": [
+1,
+0,
+0
+],
+"que/7/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/7/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/7/loi_khuyen": [
+1,
+0,
+0
+],
+"que/7/mat_toi": [
+1,
+0,
+0
+],
+"que/7/trich_dan": [
+1,
+0,
+0
+],
+"que/7/y_chinh": [
+1,
+0,
+0
+],
+"que/8/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/8/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/8/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/8/linh_vuc/tien_bac": [
+1,
+0,
+0
+],
+"que/8/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/8/loi_khuyen": [
+1,
+0,
+0
+],
+"que/8/mat_toi": [
+1,
+0,
+0
+],
+"que/8/trich_dan": [
+1,
+0,
+0
+],
+"que/8/y_chinh": [
+1,
+0,
+0
+],
+"que/9/cau_tu_soi": [
+1,
+0,
+0
+],
+"que/9/linh_vuc/cong_viec": [
+1,
+0,
+0
+],
+"que/9/linh_vuc/gia_dinh": [
+1,
+0,
+0
+],
+"que/9/linh_vuc/tinh_cam": [
+1,
+0,
+0
+],
+"que/9/loi_khuyen": [
+1,
+0,
+0
+],
+"que/9/mat_toi": [
+1,
+0,
+0
+],
+"que/9/trich_dan": [
+1,
+0,
+0
+],
+"que/9/y_chinh": [
+1,
+0,
+0
+],
+"the_dung/dung_khac_the/luu_y": [
+0,
+0,
+0
+],
+"the_dung/dung_khac_the/y_nghia": [
+0,
+0,
+0
+],
+"the_dung/dung_sinh_the/luu_y": [
+0,
+0,
+0
+],
+"the_dung/dung_sinh_the/y_nghia": [
+0,
+0,
+0
+],
+"the_dung/the_khac_dung/luu_y": [
+0,
+0,
+0
+],
+"the_dung/the_khac_dung/y_nghia": [
+0,
+0,
+0
+],
+"the_dung/the_sinh_dung/luu_y": [
+0,
+0,
+0
+],
+"the_dung/the_sinh_dung/y_nghia": [
+0,
+0,
+0
+],
+"the_dung/ty_hoa/luu_y": [
+0,
+0,
+0
+],
+"the_dung/ty_hoa/y_nghia": [
+0,
+0,
+0
+]
+},
+"ngan": 530,
+"so_la": 64,
+"so_tre": 0
+}

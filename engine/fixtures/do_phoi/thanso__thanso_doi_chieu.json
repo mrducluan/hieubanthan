@@ -1,0 +1,89 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"so/13/cach_dung": [
+49,
+15,
+0
+],
+"so/13/chaldea": [
+125,
+27,
+0
+],
+"so/13/pitago": [
+261,
+43,
+0
+],
+"so/13/tu_soi": [
+317,
+53,
+0
+],
+"so/14/cach_dung": [
+57,
+16,
+0
+],
+"so/14/chaldea": [
+166,
+27,
+0
+],
+"so/14/pitago": [
+183,
+30,
+0
+],
+"so/14/tu_soi": [
+246,
+35,
+0
+],
+"so/16/cach_dung": [
+51,
+19,
+0
+],
+"so/16/chaldea": [
+102,
+26,
+0
+],
+"so/16/pitago": [
+136,
+30,
+0
+],
+"so/16/tu_soi": [
+141,
+31,
+0
+],
+"so/19/cach_dung": [
+61,
+17,
+0
+],
+"so/19/chaldea": [
+128,
+25,
+0
+],
+"so/19/pitago": [
+109,
+25,
+0
+],
+"so/19/tu_soi": [
+176,
+33,
+0
+]
+},
+"ngan": 0,
+"so_la": 1000,
+"so_tre": 150
+}

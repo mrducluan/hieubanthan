@@ -232,7 +232,7 @@
   },
   "ty_le": {
    "tieu_de": "Bao nhiêu người cùng số với tôi?",
-   "noi_dung": "Mỗi số chủ đạo phổ biến chiếm khoảng 9–11% dân số (hàng trăm triệu người); số 2 và 22 hiếm hơn vì quy ước giữ số cái. Chuỗi năm cá nhân trùng khít với mọi người cùng ngày và tháng sinh (khoảng 1/366 dân số).",
+   "noi_dung": "Phần lớn số chủ đạo chiếm khoảng 9–11% dân số (hàng trăm triệu người); 6 và 33 mỗi số khoảng 5–6%, còn 2 và 22 chỉ khoảng 1,5–2,5% vì quy ước giữ số cái. Chuỗi năm cá nhân trùng khít với mọi người cùng ngày và tháng sinh (khoảng 1/366 dân số).",
    "tu_khoa": [
     "bao nhieu nguoi cung"
    ]
@@ -290,7 +290,7 @@
   },
   "chi_so_quan_trong": {
    "tieu_de": "Chỉ số nào quan trọng hơn?",
-   "noi_dung": "Hầu hết sách đặt số chủ đạo (đường đời) lên đầu: nó nói về con đường và bài học chính. Số sứ mệnh (từ họ tên) nói về cách bạn thể hiện ra ngoài và việc bạn dễ làm tốt; số linh hồn nói điều bạn mong mỏi bên trong; số nhân cách là ấn tượng người khác thấy. Không chỉ số nào 'thắng' chỉ số nào — đọc chung, chỗ các số giống nhau là nét rõ nhất, chỗ khác nhau là chỗ bạn hay giằng co.",
+   "noi_dung": "Hầu hết sách đặt số chủ đạo (đường đời) lên đầu: nó nói về con đường và bài học chính. Số sứ mệnh (từ họ tên) nói về cách bạn thể hiện ra ngoài và việc bạn dễ làm tốt; số linh hồn nói điều bạn mong mỏi bên trong; số nhân cách là ấn tượng người khác thấy. Không có chỉ số nào 'thắng' chỉ số nào — đọc chung, chỗ các số giống nhau là nét rõ nhất, chỗ khác nhau là chỗ bạn hay giằng co.",
    "tu_khoa": [
     "chi so nao quan trong",
     "so nao quan trong hon",

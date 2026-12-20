@@ -1,0 +1,149 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "phongthuy",
+"cau": {
+"nguon_en": [
+0,
+0,
+0
+],
+"pham_vi": [
+0,
+0,
+0
+],
+"quy_tac/0/mat_tich_cuc": [
+173,
+23,
+0
+],
+"quy_tac/0/mat_tieu_cuc_can_chu_y": [
+73,
+10,
+0
+],
+"quy_tac/0/nghia_doi_thuong": [
+246,
+33,
+0
+],
+"quy_tac/0/ten": [
+246,
+33,
+0
+],
+"quy_tac/1/mat_tich_cuc": [
+425,
+60,
+0
+],
+"quy_tac/1/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac/1/nghia_doi_thuong": [
+425,
+60,
+0
+],
+"quy_tac/1/ten": [
+425,
+60,
+0
+],
+"quy_tac/2/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac/2/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac/2/nghia_doi_thuong": [
+0,
+0,
+0
+],
+"quy_tac/2/ten": [
+0,
+0,
+0
+],
+"quy_tac/3/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac/3/mat_tieu_cuc_can_chu_y": [
+329,
+57,
+0
+],
+"quy_tac/3/nghia_doi_thuong": [
+329,
+57,
+0
+],
+"quy_tac/3/ten": [
+329,
+57,
+0
+],
+"quy_tac/4/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac/4/mat_tieu_cuc_can_chu_y": [
+45,
+11,
+0
+],
+"quy_tac/4/nghia_doi_thuong": [
+0,
+0,
+0
+],
+"quy_tac/4/ten": [
+45,
+11,
+0
+],
+"quy_tac/5/mat_tich_cuc": [
+0,
+0,
+0
+],
+"quy_tac/5/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"quy_tac/5/nghia_doi_thuong": [
+0,
+0,
+0
+],
+"quy_tac/5/ten": [
+0,
+0,
+0
+],
+"ten_sach/tham_thi/day_du": [
+1000,
+150,
+0
+],
+"ten_sach/trach_van/day_du": [
+45,
+11,
+0
+]
+},
+"ngan": 21,
+"so_la": 1000,
+"so_tre": 150
+}

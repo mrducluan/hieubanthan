@@ -1,0 +1,309 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_hoi",
+"cau": {
+"balliett/sach": [
+0,
+0,
+0
+],
+"balliett/theo_so/1/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/1/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/1/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/1/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/11/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/11/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/11/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/11/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/2/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/2/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/22/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/22/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/22/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/22/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/3/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/3/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/3/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/3/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/4/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/4/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/4/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/4/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/5/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/5/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/5/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/5/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/6/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/6/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/6/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/6/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/7/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/7/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/7/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/7/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/8/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/8/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/8/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/8/1/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/9/0/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/9/0/nguyen_van": [
+0,
+0,
+0
+],
+"balliett/theo_so/9/1/nghia": [
+0,
+0,
+0
+],
+"balliett/theo_so/9/1/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/sach": [
+0,
+0,
+0
+],
+"sepharial/theo_so/1/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/1/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/2/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/2/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/3/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/3/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/4/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/4/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/5/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/5/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/6/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/7/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/8/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/8/nguyen_van": [
+0,
+0,
+0
+],
+"sepharial/theo_so/9/nghia": [
+0,
+0,
+0
+],
+"sepharial/theo_so/9/nguyen_van": [
+0,
+0,
+0
+]
+},
+"ngan": 25,
+"so_la": 2626,
+"so_tre": 0
+}

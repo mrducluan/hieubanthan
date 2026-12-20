@@ -1,0 +1,484 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "nhantuong_trang",
+"cau": {
+"chi_tay/go_cung/hoa_tinh/1": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_phang/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_phang/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_phang/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_trung/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_trung/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/do_khum_long_3d/minh_duong_trung/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/can_bang/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/can_bang/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_dau_troi/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_dau_troi/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_giua_troi/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_giua_troi/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_goc_troi/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/dot_goc_troi/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/dot_ngon_giua/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/can_bang/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/can_bang/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/can_bang/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/khep_than_trong/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/khep_than_trong/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/khep_than_trong/y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/mo_rong/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/mo_rong/ten": [
+0,
+0,
+0
+],
+"chi_tay/hinh_hoc/goc_ngon_cai/mo_rong/y": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/can_xung": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/chuyen_dich": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/lech_nhe": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/luu_y": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/can_doi": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/dong": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/ghi_chu": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/ghi_chu_cv": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/ghi_chu_khong_cv": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/tay_nhom": [
+0,
+0,
+0
+],
+"chi_tay/tong_hop/tay_to_hop": [
+0,
+0,
+0
+],
+"chi_tay/truong_phai/0": [
+0,
+0,
+0
+],
+"chi_tay/truong_phai/1": [
+0,
+0,
+0
+],
+"chi_tay/truong_phai/2": [
+0,
+0,
+0
+],
+"chi_tay/truong_phai/3": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/bo_tro": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/bo_tro_pha": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/dong_thuan": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/hoa/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/hoa/mat_tieu_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/kim/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/kim/mat_tieu_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/moc/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/moc/mat_tieu_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/tho/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/tho/mat_tieu_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/thuy/mat_tich_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/hanh_en/thuy/mat_tieu_cuc": [
+0,
+0,
+0
+],
+"nhan_tuong/bridges/tieu_de": [
+0,
+0,
+0
+],
+"nhan_tuong/canh_bao/sac_ngoai_dai": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/cam.nhon_lem": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/cam.tron_day": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/cam.vuong_rong": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/chuan_dau.nhon_mong": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/chuan_dau.to_tho": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/chuan_dau.tron_day": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/dien_trach.hep": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/dien_trach.rong_day": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/le_duong.day_tuoi": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/le_duong.tham_quang": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/long_may.dam_ngan": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/long_may.thanh_dai": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/long_may.thua_nhat": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/luong_quyen.cao_co_thit": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/luong_quyen.thap_phang": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/mat_hinh.dai_hep": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/mat_hinh.tron_to": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/mieng.moi_day": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/mieng.nho_mong": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/moi_sac.hong_nhuan": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/moi_sac.nhat_kho": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/nep_tran.khong": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/nep_tran.nhieu_dut": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/nep_tran.vai_nep_lien": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/net_mat.buon_met": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/net_mat.de_gan": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/net_mat.nghiem": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/sac_tong.do_ung": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/sac_tong.sang_nhuan": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/sac_tong.vang_xin": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/son_can.cao_lien": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/son_can.thap_gay": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/song_mui.go": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/song_mui.thang_cao": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/song_mui.thap": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/tam_bach.duoi": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/tam_bach.khong": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/tam_bach.tren": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/tran.cao_rong_day": [
+0,
+0,
+0
+],
+"nhan_tuong/loi/tran.lom_giua": [
+0,
+0,
+0
+]
+},
+"ngan": 24,
+"so_la": 25,
+"so_tre": 0
+}

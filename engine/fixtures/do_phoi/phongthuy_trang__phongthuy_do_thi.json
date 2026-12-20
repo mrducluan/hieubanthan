@@ -1,0 +1,34 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "phongthuy_trang",
+"cau": {
+"loai_canh/CAN_XEM": [
+0,
+0,
+0
+],
+"loai_canh/HOA_GIAI_BOI": [
+0,
+0,
+0
+],
+"loai_canh/KICH_HOAT": [
+0,
+0,
+0
+],
+"loai_canh/QUAN_TAM": [
+0,
+0,
+0
+],
+"loai_canh/SAO_LIEN_QUAN": [
+0,
+0,
+0
+]
+},
+"ngan": 115,
+"so_la": 23,
+"so_tre": 0
+}

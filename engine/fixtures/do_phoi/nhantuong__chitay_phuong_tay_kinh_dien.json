@@ -1,0 +1,344 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "nhantuong",
+"cau": {
+"bay_go/hoa_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/hoa_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/hoa_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/hoa_tinh/ten": [
+0,
+0,
+0
+],
+"bay_go/kim_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/kim_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/kim_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/kim_tinh/ten": [
+0,
+0,
+0
+],
+"bay_go/moc_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/moc_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/moc_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/moc_tinh/ten": [
+0,
+0,
+0
+],
+"bay_go/thai_am/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/thai_am/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/thai_am/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/thai_am/ten": [
+0,
+0,
+0
+],
+"bay_go/thai_duong/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/thai_duong/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/thai_duong/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/thai_duong/ten": [
+0,
+0,
+0
+],
+"bay_go/tho_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/tho_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/tho_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/tho_tinh/ten": [
+0,
+0,
+0
+],
+"bay_go/thuy_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"bay_go/thuy_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"bay_go/thuy_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"bay_go/thuy_tinh/ten": [
+0,
+0,
+0
+],
+"duong_chinh/dai_venus/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/dai_venus/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/dai_venus/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/dai_venus/ten": [
+0,
+0,
+0
+],
+"duong_chinh/dinh_menh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/dinh_menh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/dinh_menh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/dinh_menh/ten": [
+0,
+0,
+0
+],
+"duong_chinh/hoa_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/hoa_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/hoa_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/hoa_tinh/ten": [
+0,
+0,
+0
+],
+"duong_chinh/hon_nhan/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/hon_nhan/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/hon_nhan/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/hon_nhan/ten": [
+0,
+0,
+0
+],
+"duong_chinh/sinh_dao/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/sinh_dao/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/sinh_dao/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/sinh_dao/ten": [
+0,
+0,
+0
+],
+"duong_chinh/tam_dao/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/tam_dao/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/tam_dao/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/tam_dao/ten": [
+0,
+0,
+0
+],
+"duong_chinh/thai_duong/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/thai_duong/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/thai_duong/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/thai_duong/ten": [
+0,
+0,
+0
+],
+"duong_chinh/thuy_tinh/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/thuy_tinh/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/thuy_tinh/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/thuy_tinh/ten": [
+0,
+0,
+0
+],
+"duong_chinh/tri_dao/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/tri_dao/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/tri_dao/sach_ghi/trich": [
+0,
+0,
+0
+],
+"duong_chinh/tri_dao/ten": [
+0,
+0,
+0
+],
+"duong_chinh/vong_co_tay/mat_tich_cuc": [
+0,
+0,
+0
+],
+"duong_chinh/vong_co_tay/mat_tieu_cuc_can_chu_y": [
+0,
+0,
+0
+],
+"duong_chinh/vong_co_tay/sach_ghi/trich": [
+0,
+0,
+0
+]
+},
+"ngan": 5,
+"so_la": 1000,
+"so_tre": 150
+}

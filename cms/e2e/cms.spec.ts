@@ -725,6 +725,8 @@ test("ND-7 đợt 2: xem trước bản nháp trang chủ (dải báo + thoát),
     const bt = await ctx.newPage();
     await bt.addInitScript(() => localStorage.setItem("hbt.hoso.v1", JSON.stringify({ v: 1, ho_ten: "Nguyễn Văn An", ngay: 24, thang: 10,
       nam: 1988, tao_luc: "2026-10-01T00:00:00Z" })));
+    // mặc định từ 2026-12-18 (TS-MACDINH) là Phillips; ô góp ý cuối bài nằm ở bài đọc Pitago
+    await bt.addInitScript(() => localStorage.setItem("hbt.thanso_phai", "pitago"));
     await bt.goto(`${WEB}/than-so`);
     await expect(bt.getByTestId("gop-y").first().getByRole("button", { name: "Trúng lắm" })).toBeVisible({ timeout: 60_000 });
   } finally { await ctx.close(); }

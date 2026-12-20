@@ -1,0 +1,164 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"schools/0/ten": [
+0,
+0,
+0
+],
+"so_meanings/1/mat_toi": [
+298,
+48,
+0
+],
+"so_meanings/1/phan_chung": [
+298,
+48,
+0
+],
+"so_meanings/11/mat_toi": [
+263,
+34,
+0
+],
+"so_meanings/11/phan_chung": [
+263,
+34,
+0
+],
+"so_meanings/2/mat_toi": [
+198,
+29,
+0
+],
+"so_meanings/2/phan_chung": [
+198,
+29,
+0
+],
+"so_meanings/22/mat_toi": [
+63,
+14,
+0
+],
+"so_meanings/22/phan_chung": [
+63,
+14,
+0
+],
+"so_meanings/3/mat_toi": [
+388,
+55,
+0
+],
+"so_meanings/3/phan_chung": [
+388,
+55,
+0
+],
+"so_meanings/33/mat_toi": [
+71,
+4,
+0
+],
+"so_meanings/33/phan_chung": [
+71,
+4,
+0
+],
+"so_meanings/4/mat_toi": [
+371,
+57,
+0
+],
+"so_meanings/4/phan_chung": [
+371,
+57,
+0
+],
+"so_meanings/5/mat_toi": [
+594,
+84,
+0
+],
+"so_meanings/5/phan_chung": [
+432,
+57,
+0
+],
+"so_meanings/6/mat_toi": [
+563,
+76,
+0
+],
+"so_meanings/6/phan_chung": [
+297,
+45,
+0
+],
+"so_meanings/7/mat_toi": [
+393,
+64,
+0
+],
+"so_meanings/7/phan_chung": [
+393,
+64,
+0
+],
+"so_meanings/8/mat_toi": [
+406,
+65,
+0
+],
+"so_meanings/8/phan_chung": [
+622,
+98,
+0
+],
+"so_meanings/9/mat_toi": [
+631,
+100,
+0
+],
+"so_meanings/9/phan_chung": [
+380,
+60,
+0
+],
+"sources/0/luu_y": [
+0,
+0,
+0
+],
+"sources/0/mo_ta": [
+0,
+0,
+0
+],
+"vi_tri/duong_doi/khung": [
+1000,
+150,
+0
+],
+"vi_tri/linh_hon/khung": [
+1000,
+150,
+0
+],
+"vi_tri/nhan_cach/khung": [
+1000,
+150,
+0
+],
+"vi_tri/su_menh/khung": [
+1000,
+150,
+0
+]
+},
+"ngan": 5,
+"so_la": 1000,
+"so_tre": 150
+}

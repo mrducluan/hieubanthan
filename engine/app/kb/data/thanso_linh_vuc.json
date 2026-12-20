@@ -163,7 +163,7 @@
     "xu_huong": "Số 3 thường được mô tả là giàu ý tưởng, nói chuyện có duyên, cần được thể hiện.",
     "mat_toi": "Dễ tản mạn, bắt đầu nhiều hơn hoàn thành; dùng vui vẻ để né chuyện sâu.",
     "goi_y": "Chọn một dự án và theo tới cùng trước khi mở cái mới.",
-    "cau_tu_soi": "Bạn có dự án nào theo tới cùng dù đã hết hứng?"
+    "cau_tu_soi": "Trong các việc đang mở dở, việc nào bạn chọn làm xong trước?"
    },
    "tinh_yeu": {
     "xu_huong": "Trong tình yêu, số 3 thường lãng mạn, vui, thích được khen và được chú ý.",
@@ -231,7 +231,7 @@
     "xu_huong": "Số 4 thường được mô tả là chắc chắn, có nguyên tắc, thích làm theo kế hoạch.",
     "mat_toi": "Dễ cứng nhắc, lo lắng khi mọi thứ thay đổi đột ngột.",
     "goi_y": "Mỗi tháng thử một thay đổi nhỏ có chủ ý trong thói quen.",
-    "cau_tu_soi": "Lần gần nhất bạn phá bỏ một hệ thống mình đã dựng là khi nào?"
+    "cau_tu_soi": "Tháng này bạn đã thử đổi một thói quen nhỏ nào chưa?"
    },
    "tinh_yeu": {
     "xu_huong": "Trong tình yêu, số 4 thường chung thuỷ, thể hiện tình cảm bằng việc làm hơn lời nói.",
@@ -299,7 +299,7 @@
     "xu_huong": "Số 5 thường được mô tả là thích tự do, ưa trải nghiệm, thích nghi nhanh.",
     "mat_toi": "Dễ bốc đồng, bỏ đi khi vừa gặp khó; sợ bị ràng buộc.",
     "goi_y": "Trước khi rời một việc, ở lại thêm một chu kỳ (một tháng, một dự án) rồi mới quyết.",
-    "cau_tu_soi": "Bạn đã ở đâu đủ lâu để thấy hậu quả dài hạn của việc mình làm?"
+    "cau_tu_soi": "Lần gần nhất muốn bỏ một việc, bạn đã thử ở lại thêm một tháng chưa?"
    },
    "tinh_yeu": {
     "xu_huong": "Trong tình yêu, số 5 thường cuốn hút, thích phiêu lưu, cần không khí mới mẻ.",
@@ -412,7 +412,7 @@
     "cau_tu_soi": "Lần gần nhất bạn hoãn việc của mình vì người khác là khi nào?"
    },
    "suc_khoe": {
-    "xu_huong": "Số 6 thường khoẻ khi thấy người thân ổn, dễ bệnh khi lo cho người khác.",
+    "xu_huong": "Số 6 thường thấy khoẻ khoắn khi người thân ổn, dễ đuối sức khi phải lo cho người khác.",
     "mat_toi": "Dễ bỏ bê bản thân, căng thẳng vì trách nhiệm.",
     "goi_y": "Ghi vào lịch một việc chăm sóc bản thân như chăm người khác.",
     "cau_tu_soi": "Ai chăm sóc bạn khi bạn mệt?"
@@ -435,7 +435,7 @@
     "xu_huong": "Số 7 thường được mô tả là sâu sắc, thích phân tích, cần thời gian một mình.",
     "mat_toi": "Dễ xa cách, hoài nghi, phân tích thay vì hành động.",
     "goi_y": "Đặt hạn chót cho việc suy nghĩ; quá hạn thì chọn phương án tốt nhất đang có.",
-    "cau_tu_soi": "Lần gần nhất bạn quyết mà chưa đủ dữ liệu, và ổn với điều đó?"
+    "cau_tu_soi": "Có việc nào bạn đã nghĩ quá hạn mình đặt mà vẫn chưa chọn?"
    },
    "tinh_yeu": {
     "xu_huong": "Trong tình yêu, số 7 thường kén chọn, cần kết nối trí tuệ, cần khoảng lặng.",
@@ -549,7 +549,7 @@
    },
    "suc_khoe": {
     "xu_huong": "Số 8 thường có sức bền, chịu áp lực lớn.",
-    "mat_toi": "Dễ gồng, bỏ qua dấu hiệu cơ thể cho tới khi đổ bệnh.",
+    "mat_toi": "Dễ gồng, bỏ qua dấu hiệu mệt của cơ thể cho tới khi buộc phải nghỉ.",
     "goi_y": "Khám sức khoẻ định kỳ và nghỉ phép thật, đặt lịch trước.",
     "cau_tu_soi": "Lần cuối bạn nghỉ phép mà không mở email là khi nào?"
    },
@@ -642,7 +642,7 @@
     "cau_tu_soi": "Trực giác của bạn đúng bao nhiêu lần — bạn có ghi lại cả những lần sai không?"
    },
    "tinh_yeu": {
-    "xu_huong": "Trong tình yêu, số 11 thường tìm kết nối tâm hồn, rất nhạy với cảm xúc người kia.",
+    "xu_huong": "Trong tình yêu, số 11 thường tìm người hiểu mình từ bên trong, rất nhạy với cảm xúc người kia.",
     "mat_toi": "Dễ lý tưởng hoá rồi vỡ mộng; bất an khi không được thấu hiểu.",
     "goi_y": "Nói ra điều bạn cảm thấy thay vì chờ người ấy tự đoán.",
     "cau_tu_soi": "Bạn đòi người ấy hiểu bạn, hay đã giúp họ hiểu bạn?"
@@ -666,7 +666,7 @@
     "cau_tu_soi": "Nỗi sợ của trẻ đến từ tưởng tượng, hay từ không khí trong nhà?"
    },
    "su_nghiep": {
-    "xu_huong": "Số 11 thường hợp việc truyền cảm hứng: giảng dạy, tư vấn, nghệ thuật, chữa lành, truyền thông.",
+    "xu_huong": "Số 11 thường hợp việc truyền cảm hứng: giảng dạy, tư vấn, nghệ thuật, trị liệu, truyền thông.",
     "mat_toi": "Dễ nhiều tầm nhìn mà thiếu kế hoạch; kiệt sức vì làm việc cảm xúc.",
     "goi_y": "Đi cùng người giỏi triển khai; tự đặt giới hạn số buổi tư vấn/tuần.",
     "cau_tu_soi": "Tầm nhìn của bạn đã có bước tiếp theo cụ thể nào chưa?"
@@ -685,7 +685,7 @@
    },
    "suc_khoe": {
     "xu_huong": "Số 11 thường có hệ thần kinh nhạy, dễ căng thẳng.",
-    "mat_toi": "Dễ mất ngủ, lo âu, quá tải giác quan.",
+    "mat_toi": "Hay khó ngủ khi nghĩ nhiều, dễ mệt ở chỗ ồn ào, đông người.",
     "goi_y": "Hít thở chậm, giảm cà phê, có không gian yên tĩnh mỗi ngày.",
     "cau_tu_soi": "Tuần này bạn có bao nhiêu phút thật sự yên tĩnh?"
    },
@@ -711,7 +711,7 @@
    },
    "tinh_yeu": {
     "xu_huong": "Trong tình yêu, số 22 thường nghiêm túc, xây quan hệ như xây nền móng lâu dài.",
-    "mat_toi": "Dễ đặt công việc/sứ mệnh lên trên người yêu.",
+    "mat_toi": "Dễ đặt công việc và những mục tiêu lớn lên trên người yêu.",
     "goi_y": "Đặt lịch cố định cho hai người như một cam kết không dời.",
     "cau_tu_soi": "Người ấy có chỗ trong kế hoạch lớn của bạn không?"
    },
@@ -802,7 +802,7 @@
     "cau_tu_soi": "Trẻ đang an ủi người lớn nhiều hơn người lớn an ủi trẻ?"
    },
    "su_nghiep": {
-    "xu_huong": "Số 33 thường hợp việc chăm sóc và nâng đỡ quy mô lớn: giáo dục, y tế, công tác xã hội, nghệ thuật chữa lành.",
+    "xu_huong": "Số 33 thường hợp việc chăm sóc và nâng đỡ quy mô lớn: giáo dục, y tế, công tác xã hội, các nghề trị liệu.",
     "mat_toi": "Dễ làm không công, kiệt sức vì lòng tốt.",
     "goi_y": "Định giá công sức của mình; nhận thù lao không có nghĩa là bớt tốt.",
     "cau_tu_soi": "Bạn có ngại nói về tiền khi làm việc giúp người không?"

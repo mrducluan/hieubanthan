@@ -11,7 +11,7 @@
    "muc": [
     {
      "tieu_de": "Hai người cùng số 1 có hợp nhau không?",
-     "doan": "Hai người số 1 thường hiểu nhau rất nhanh, vì cùng thích tự quyết và ghét phải chờ. Chỗ khó nằm ở câu chốt cuối: ai cũng muốn là người nói câu đó. Nhiều cặp 1–1 kể rằng họ ít khi bất đồng về hướng đi, mà hay căng vì chuyện ai được quyết. Khi đã chia xong phần ai lo việc gì, cặp này làm việc nhanh hiếm thấy."
+     "doan": "Hai người số 1 thường hiểu nhau rất nhanh, vì cùng thích tự quyết và ghét phải chờ. Chỗ khó nằm ở câu chốt cuối: ai cũng muốn là người nói câu đó. Hai người ít khi bất đồng về hướng đi, mà hay căng vì chuyện ai được quyết. Khi đã chia xong phần ai lo việc gì, cặp này làm việc rất nhanh."
     },
     {
      "tieu_de": "Số 1 và số 1 khi yêu và khi về chung nhà",
@@ -174,7 +174,7 @@
      [
       "Gia đình",
       "Cha mẹ số 1 dẫn dắt, con số 2 hiểu chuyện, hay nhường.",
-      "Con có đang nhường để nhà yên mà không nói ra.",
+      "Con có đang nhường cho nhà yên mà giữ trong lòng không.",
       "Hỏi con 'nếu được chọn, con muốn thế nào?' rồi chờ con nói hết."
      ]
     ]
@@ -276,7 +276,7 @@
    "hoi_dap": [
     {
      "hoi": "Số 1 và số 3 có hợp làm ăn không?",
-     "dap": "Thần số học không chấm điểm cặp số. Cặp này thường mạnh ở giai đoạn khởi đầu, khi cần ý tưởng và sức chạy. Về lâu dài, cặp này cần thêm nhịp kiểm tra số liệu, vì cả hai đều thích đi tiếp hơn là dừng lại xem xét."
+     "dap": "Cặp này thường mạnh ở giai đoạn khởi đầu, khi cần ý tưởng và sức chạy. Về lâu dài, cặp này cần thêm nhịp kiểm tra số liệu, vì cả hai đều thích đi tiếp hơn là dừng lại xem xét."
     },
     {
      "hoi": "Vì sao số 3 hay thấy số 1 cứng?",
@@ -402,7 +402,7 @@
     },
     {
      "tieu_de": "Số 1 và số 5 làm việc chung",
-     "doan": "Hợp các việc cần phản ứng nhanh: bán hàng, sự kiện, khởi nghiệp giai đoạn đầu. Số 1 giữ hướng, số 5 xoay xở khi tình hình đổi. Vướng ở phần buồn tẻ: báo cáo, sổ sách, theo đuôi khách hàng cũ. Nên có người thứ ba hoặc lịch cố định cho phần này."
+     "doan": "Hợp các việc cần phản ứng nhanh: bán hàng, sự kiện, khởi nghiệp giai đoạn đầu. Số 1 giữ hướng, số 5 xoay xở khi tình hình đổi. Vướng ở phần buồn tẻ: báo cáo, sổ sách, theo đuôi khách hàng cũ. Nên giao phần này cho một người khác hoặc đặt lịch cố định."
     },
     {
      "tieu_de": "Một tuần thử nghiệm cho cặp 1–5",
@@ -533,13 +533,13 @@
      [
       "Bạn bè",
       "Số 1 rủ, số 6 lo đồ ăn và hỏi han mọi người.",
-      "Số 6 có phải lúc nào cũng là người chuẩn bị.",
+      "Số 6 có phải lúc nào cũng là người chuẩn bị không.",
       "Lần này số 1 lo phần hậu cần."
      ],
      [
       "Đồng nghiệp",
       "Mục tiêu rõ, đội gắn kết.",
-      "Số 6 có ôm việc của người khác.",
+      "Số 6 có ôm việc của người khác không.",
       "Rà danh sách việc của số 6, chuyển bớt hai việc."
      ],
      [
@@ -816,7 +816,7 @@
      [
       "Bạn bè",
       "Cùng làm việc tốt, số 1 tổ chức, số 9 kết nối.",
-      "Số 1 có thấy mình bị cuốn vào việc không muốn.",
+      "Số 1 có thấy bị cuốn vào việc mình không muốn hay không.",
       "Mỗi người chọn một việc chung theo ý mình."
      ],
      [
@@ -1009,7 +1009,7 @@
      [
       "Bạn bè",
       "Số 3 kết nối, số 2 giữ tình bạn bền.",
-      "Số 2 có thấy mình chỉ là khán giả.",
+      "Số 2 có thấy mình chỉ là khán giả không.",
       "Số 3 hỏi chuyện số 2 trước khi kể chuyện mình."
      ],
      [
@@ -1021,13 +1021,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 3 nhiều ý tưởng, nhân viên số 2 tỉ mỉ.",
-      "Ý tưởng đổi nhanh có làm số 2 mệt.",
+      "Ý tưởng đổi nhanh có làm số 2 mệt không.",
       "Nhân viên số 2 tóm lại việc cần làm sau mỗi buổi."
      ],
      [
       "Gia đình",
       "Con số 3 hay kể, mẹ/bố số 2 hay nghe.",
-      "Lời trêu trong nhà có làm ai tổn thương.",
+      "Lời trêu trong nhà có làm ai tổn thương không.",
       "Cả nhà hẹn trêu nhau thì hỏi lại người bị trêu."
      ]
     ]
@@ -1098,13 +1098,13 @@
      [
       "Vợ chồng",
       "Nề nếp vững, tài chính có kế hoạch.",
-      "Cuộc sống có đang lặp lại quá đều.",
+      "Cuộc sống có đang lặp lại quá đều không.",
       "Lên lịch một điều mới mỗi tháng."
      ],
      [
       "Bạn bè",
       "Bạn đúng hẹn, giữ lời.",
-      "Số 2 có ngại nhờ vì sợ phiền.",
+      "Số 2 có ngại nhờ vì sợ phiền không.",
       "Số 2 nhờ số 4 một việc cụ thể."
      ],
      [
@@ -1116,13 +1116,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 4 cần đúng hạn, nhân viên số 2 tận tâm.",
-      "Số 2 có dám hỏi khi yêu cầu chưa rõ.",
+      "Số 2 có dám hỏi khi yêu cầu chưa rõ không.",
       "Gửi lại tóm tắt yêu cầu trước khi bắt đầu."
      ],
      [
       "Gia đình",
       "Bố/mẹ số 4 giữ nếp, con số 2 nhạy cảm.",
-      "Lời nhắc nếp nhà có quá cứng.",
+      "Lời nhắc nếp nhà có quá cứng không.",
       "Kèm một câu khen trước mỗi lời nhắc."
      ]
     ]
@@ -1199,7 +1199,7 @@
      [
       "Bạn bè",
       "Số 5 rủ đi, số 2 giữ liên lạc cả nhóm.",
-      "Số 5 biến mất lâu có làm số 2 hụt hẫng.",
+      "Số 5 biến mất lâu có làm số 2 hụt hẫng không.",
       "Số 5 gọi lại sau mỗi chuyến đi."
      ],
      [
@@ -1211,13 +1211,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 5 năng động, nhân viên số 2 tỉ mỉ.",
-      "Thay đổi liên tục có làm số 2 rối.",
+      "Thay đổi liên tục có làm số 2 rối không.",
       "Mỗi lần đổi hướng, gửi một tin tóm tắt ba dòng."
      ],
      [
       "Gia đình",
       "Người thân số 5 hay đi xa, người số 2 ở nhà chờ.",
-      "Người ở nhà có thấy bị bỏ lại.",
+      "Người ở nhà có thấy bị bỏ lại không.",
       "Người đi xa gọi video cho nhà vào một giờ cố định."
      ]
     ]
@@ -1306,13 +1306,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 6 lo cho nhân viên, nhân viên số 2 tận tụy.",
-      "Số 2 có ngại nói khi quá tải.",
+      "Số 2 có ngại nói khi quá tải không.",
       "Hẹn báo khối lượng việc mỗi thứ Hai."
      ],
      [
       "Gia đình",
       "Mẹ/bố số 6 lo cả nhà, con số 2 hiểu chuyện.",
-      "Con có nhường quá sớm.",
+      "Con có nhường quá sớm không.",
       "Để con nói một điều con muốn mà chưa dám xin."
      ]
     ]
@@ -1320,7 +1320,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 2–6 có dễ mệt mỏi không?",
-     "dap": "Dễ hơn các cặp khác ở chỗ cả hai cùng gánh việc chăm lo. Cái mệt không đến từ nhau mà từ việc cho đi quá nhiều; chia bớt việc và nói nhu cầu sớm thường giúp nhiều."
+     "dap": "Có xu hướng đó, vì cả hai cùng gánh việc chăm lo. Cái mệt không đến từ nhau mà từ việc cho đi quá nhiều; chia bớt việc và nói nhu cầu sớm thường giúp nhiều."
     },
     {
      "hoi": "Số 33 với số 11 thì đọc cặp nào?",
@@ -1389,7 +1389,7 @@
      [
       "Bạn bè",
       "Bạn tâm sự, ít nhưng sâu.",
-      "Số 7 im lâu có làm số 2 lo.",
+      "Số 7 im lâu có làm số 2 lo không.",
       "Số 7 nhắn một câu hỏi thăm mỗi tuần."
      ],
      [
@@ -1401,13 +1401,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 7 cần căn cứ, nhân viên số 2 cẩn thận.",
-      "Số 2 có ngại hỏi lại khi chưa hiểu.",
+      "Số 2 có ngại hỏi lại khi chưa hiểu không.",
       "Viết câu hỏi ra trước khi gặp sếp."
      ],
      [
       "Gia đình",
       "Người thân số 7 trầm tính, người số 2 muốn gần.",
-      "Im lặng có bị hiểu là giận.",
+      "Im lặng có bị hiểu là giận không.",
       "Hỏi thẳng 'im lặng thế là vì mệt hay vì có chuyện?'"
      ]
     ]
@@ -1419,7 +1419,7 @@
     },
     {
      "hoi": "Cặp 2–7 có hợp sống chung lâu dài không?",
-     "dap": "Nhiều cặp 2–7 sống chung rất êm nếu nhà có chỗ cho cả hai: góc riêng cho số 7 và thời gian trò chuyện đều cho số 2."
+     "dap": "Thần số học không chấm điểm cặp số. Cặp 2–7 sống chung êm hơn khi nhà có chỗ cho cả hai: góc riêng cho số 7 và thời gian trò chuyện đều cho số 2."
     }
    ],
    "trich_dan": [
@@ -1447,7 +1447,7 @@
     },
     {
      "tieu_de": "Số 2 và số 8 làm việc chung",
-     "doan": "Số 8 hợp vai điều hành, số 2 hợp vai trợ lý, điều phối, giữ đối tác. Nhiều doanh nghiệp nhỏ thành công nhờ cặp này. Vướng khi số 8 giao việc bằng giọng mệnh lệnh trước mặt người khác, số 2 thấy bị coi nhẹ nhưng không nói."
+     "doan": "Số 8 hợp vai điều hành, số 2 hợp vai trợ lý, điều phối, giữ đối tác. Hai vai này bù cho nhau khá tự nhiên. Vướng khi số 8 giao việc bằng giọng mệnh lệnh trước mặt người khác, số 2 thấy bị coi nhẹ nhưng không nói."
     },
     {
      "tieu_de": "Một tuần thử nghiệm cho cặp 2–8",
@@ -1455,7 +1455,7 @@
       "Trong mọi việc cần quyết tuần này, số 2 nói ý mình trước.",
       "Số 8 nhắc lại ý số 2 bằng lời của mình trước khi trả lời.",
       "Chọn một việc trong nhà để số 2 quyết toàn bộ.",
-      "Cuối tuần, số 8 hỏi: 'Có lúc nào tuần này cậu thấy bị át không?'"
+      "Cuối tuần, số 8 hỏi số 2 xem tuần này có lúc nào thấy mình bị át tiếng không."
      ]
     }
    ],
@@ -1484,7 +1484,7 @@
      [
       "Bạn bè",
       "Số 8 giúp kết nối cơ hội, số 2 giữ tình thân.",
-      "Tình bạn có thành quan hệ một chiều.",
+      "Tình bạn có thành quan hệ một chiều không.",
       "Số 8 hỏi chuyện số 2 trước khi nhờ việc."
      ],
      [
@@ -1496,7 +1496,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 8 đòi hỏi cao, nhân viên số 2 tận tụy.",
-      "Số 2 có báo khi quá tải.",
+      "Số 2 có báo khi quá tải không.",
       "Báo tiến độ kèm mức tải mỗi tuần."
      ],
      [
@@ -1551,7 +1551,7 @@
     },
     {
      "tieu_de": "Số 2 và số 9 làm việc chung",
-     "doan": "Hợp các việc thiện nguyện, giáo dục, công tác xã hội, nghệ thuật. Số 9 nhìn bức tranh lớn, số 2 chăm từng người cụ thể. Vướng ở phần giấy tờ, ngân sách: cần một người thứ ba hoặc một lịch rà soát cố định."
+     "doan": "Hợp các việc thiện nguyện, giáo dục, công tác xã hội, nghệ thuật. Số 9 nhìn bức tranh lớn, số 2 chăm từng người cụ thể. Vướng ở phần giấy tờ, ngân sách: cần thêm một người lo phần này hoặc một lịch rà soát cố định."
     }
    ],
    "bang": {
@@ -1597,7 +1597,7 @@
      [
       "Gia đình",
       "Người thân số 9 lo cả họ, người số 2 lo cả nhà.",
-      "Gánh nặng có được chia đều.",
+      "Gánh nặng có được chia đều không.",
       "Liệt kê việc giúp họ hàng, chia người lo."
      ]
     ]
@@ -1605,7 +1605,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 2–9 có hay gặp chuyện tiền bạc không?",
-     "dap": "Dễ gặp hơn mức trung bình vì cả hai đều rộng lượng và ngại nói chuyện tiền. Một kế hoạch chi tiêu chung, đơn giản, thường đủ để tránh phần lớn khó khăn."
+     "dap": "Có thể, vì cả hai đều rộng lượng và ngại nói chuyện tiền. Một kế hoạch chi tiêu chung, đơn giản, thường đủ để tránh phần lớn khó khăn."
     },
     {
      "hoi": "Số 11 và số 9 thì đọc cặp nào?",
@@ -1715,7 +1715,7 @@
    ],
    "y_chinh": [
     "Hai số 3: hợp chuyện, nhiều ý tưởng",
-    "Thiếu người lo việc thực tế",
+    "Việc thực tế dễ bị bỏ quên",
     "Mỗi buổi họp kết thúc bằng ba việc có tên",
     "Gạch việc trước, nói chuyện vui sau"
    ]
@@ -1756,7 +1756,7 @@
      [
       "Người yêu",
       "Số 3 làm vui, số 4 làm yên.",
-      "Lời hứa nhỏ có được giữ.",
+      "Lời hứa nhỏ có được giữ không.",
       "Số 3 giữ đúng ba lời hứa nhỏ liên tiếp."
      ],
      [
@@ -1786,7 +1786,7 @@
      [
       "Gia đình",
       "Bố/mẹ số 4 giữ nếp, con số 3 hay vui đùa.",
-      "Con có thấy bị chê thiếu nghiêm túc.",
+      "Con có thấy bị chê thiếu nghiêm túc không.",
       "Khen con một câu trước khi nhắc việc."
      ]
     ]
@@ -1881,7 +1881,7 @@
      [
       "Gia đình",
       "Người thân 3 và 5 hay rủ nhau đi chơi.",
-      "Trách nhiệm trong nhà có bị bỏ lại.",
+      "Trách nhiệm trong nhà có bị bỏ lại không.",
       "Làm xong việc nhà rồi mới đi."
      ]
     ]
@@ -1889,7 +1889,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 3–5 có dễ tiêu xài quá tay không?",
-     "dap": "Dễ hơn mức thường gặp vì cả hai đều thích trải nghiệm. Một người giữ ngân sách và luật 'chờ một ngày' cho khoản chi theo hứng thường đủ để cân lại."
+     "dap": "Có xu hướng đó, vì cả hai đều thích trải nghiệm. Một người giữ ngân sách và luật 'chờ một ngày' cho khoản chi theo hứng thường đủ để cân lại."
     },
     {
      "hoi": "Số 3 và số 5 có hợp làm bạn đời không?",
@@ -1945,7 +1945,7 @@
      [
       "Người yêu",
       "Vui và ấm áp.",
-      "Lời nhắc có thành áp lực.",
+      "Lời nhắc có thành áp lực không.",
       "Số 6 chỉ nhắc một lần, số 3 trả lời rõ."
      ],
      [
@@ -1957,25 +1957,25 @@
      [
       "Bạn bè",
       "Số 3 làm vui, số 6 lo chu đáo.",
-      "Số 6 có thấy mình luôn là người chuẩn bị.",
+      "Số 6 có thấy mình luôn là người chuẩn bị không.",
       "Lần này số 3 lo đồ ăn cho buổi gặp."
      ],
      [
       "Đồng nghiệp",
       "Khách thấy vui và được chăm.",
-      "Số 6 có ôm việc của số 3.",
+      "Số 6 có ôm việc của số 3 không.",
       "Chia việc rõ trên bảng, không làm thay."
      ],
      [
       "Sếp – nhân viên",
       "Sếp số 6 lo cho nhân viên, nhân viên số 3 hoạt bát.",
-      "Hạn chót có được giữ.",
+      "Hạn chót có được giữ không.",
       "Nhân viên số 3 báo tiến độ trước khi bị hỏi."
      ],
      [
       "Gia đình",
       "Mẹ/bố số 6 chăm kỹ, con số 3 vui tính.",
-      "Con có thấy bị nhắc quá nhiều.",
+      "Con có thấy bị nhắc quá nhiều không.",
       "Thoả thuận với con ba việc con tự nhớ."
      ]
     ]
@@ -2052,7 +2052,7 @@
      [
       "Bạn bè",
       "Số 3 rủ ra ngoài, số 7 cho lời khuyên sắc.",
-      "Số 7 từ chối có bị coi là chảnh.",
+      "Số 7 từ chối có bị coi là chảnh không.",
       "Rủ số 7 vào nhóm nhỏ thay vì tiệc đông."
      ],
      [
@@ -2064,13 +2064,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 7 cần căn cứ, nhân viên số 3 giỏi nói.",
-      "Lời trình bày có đủ số liệu.",
+      "Lời trình bày có đủ số liệu không.",
       "Mỗi bài trình bày kèm một trang dữ liệu."
      ],
      [
       "Gia đình",
       "Người thân số 3 hay kể, người số 7 hay im.",
-      "Im lặng có bị đọc là lạnh nhạt.",
+      "Im lặng có bị đọc là lạnh nhạt không.",
       "Hẹn một buổi đi dạo hai người mỗi tháng."
      ]
     ]
@@ -2106,7 +2106,7 @@
     },
     {
      "tieu_de": "Số 3 và số 8 khi yêu, khi cưới",
-     "doan": "Khi yêu, số 8 thấy số 3 tươi mới; số 3 thấy số 8 vững vàng, đáng dựa. Sau cưới, số 8 dễ bận việc và coi các ý tưởng vui của số 3 là chuyện phụ. Số 3 mất hứng rồi tìm niềm vui bên ngoài với bạn bè. Một buổi mỗi tuần không bàn tiền, không bàn công việc giúp hai người nhớ vì sao từng chọn nhau."
+     "doan": "Khi yêu, số 8 thấy số 3 tươi mới; số 3 thấy số 8 vững vàng, đáng dựa. Sau cưới, số 8 dễ bận việc và coi các ý tưởng vui của số 3 là chuyện phụ. Số 3 mất hứng rồi dồn niềm vui sang hội bạn bè. Một buổi mỗi tuần không bàn tiền, không bàn công việc giúp hai người nhớ vì sao từng chọn nhau."
     },
     {
      "tieu_de": "Số 3 và số 8 làm việc chung",
@@ -2134,7 +2134,7 @@
      [
       "Người yêu",
       "Tươi mới và vững vàng.",
-      "Niềm vui có bị xếp sau công việc.",
+      "Niềm vui có bị xếp sau công việc không.",
       "Một buổi mỗi tuần không bàn tiền."
      ],
      [
@@ -2146,7 +2146,7 @@
      [
       "Bạn bè",
       "Số 8 giúp cơ hội, số 3 giúp kết nối người.",
-      "Tình bạn có thành chuyện làm ăn.",
+      "Tình bạn có thành chuyện làm ăn không.",
       "Gặp nhau một lần không nhắc chuyện việc."
      ],
      [
@@ -2164,7 +2164,7 @@
      [
       "Gia đình",
       "Người số 8 lo kinh tế, người số 3 làm cả nhà vui.",
-      "Vai trò của số 3 có được coi trọng.",
+      "Vai trò của số 3 có được coi trọng không.",
       "Số 8 cảm ơn số 3 vì giữ không khí nhà."
      ]
     ]
@@ -2271,7 +2271,7 @@
     },
     {
      "hoi": "Số 3 và số 9 có hợp làm nghệ thuật cùng nhau không?",
-     "dap": "Thần số học không chấm điểm cặp số. Khi làm chung, số 9 thường mang ý nghĩa, số 3 mang cách diễn đạt. Nên có người thứ ba giữ ngân sách và lịch."
+     "dap": "Thần số học không chấm điểm cặp số. Khi làm chung, số 9 thường mang ý nghĩa, số 3 mang cách diễn đạt. Nên có thêm một người giữ ngân sách và lịch."
     }
    ],
    "trich_dan": [
@@ -2295,7 +2295,7 @@
     },
     {
      "tieu_de": "Số 4 và số 4 khi cưới",
-     "doan": "Sau cưới, cặp 4–4 thường có sổ chi tiêu, lịch dọn nhà, kế hoạch năm năm. Hiệu ứng soi gương ở đây là sự cố chấp: khi hai người khác ý về cách gấp quần áo hay cách xếp chén, cả hai đều có lý lẽ và không ai muốn nhường. Một câu hỏi giúp gỡ: 'việc này có thật sự cần chỉ một cách không?'"
+     "doan": "Sau cưới, cặp 4–4 thường có sổ chi tiêu, lịch dọn nhà, kế hoạch năm năm. Hai người giống nhau nên cùng một nết hiện ra gấp đôi, ở đây là sự cố chấp: khi hai người khác ý về cách gấp quần áo hay cách xếp chén, cả hai đều có lý lẽ và không ai muốn nhường. Một câu hỏi giúp gỡ: 'việc này có thật sự cần chỉ một cách không?'"
     },
     {
      "tieu_de": "Số 4 và số 4 hay vướng ở đâu, nói chuyện thế nào?",
@@ -2340,7 +2340,7 @@
      [
       "Bạn bè",
       "Bạn đúng hẹn, đáng tin.",
-      "Tình bạn có lặp lại một kiểu gặp.",
+      "Tình bạn có lặp lại một kiểu gặp không.",
       "Thử một kiểu gặp mới: leo núi, học nấu ăn."
      ],
      [
@@ -2440,7 +2440,7 @@
      [
       "Đồng nghiệp",
       "Hệ thống ổn định và thử nghiệm mới.",
-      "Thay đổi cách làm có được báo.",
+      "Đổi cách làm có được báo trước không.",
       "Ghi mọi thay đổi vào một chỗ chung."
      ],
      [
@@ -2452,7 +2452,7 @@
      [
       "Gia đình",
       "Bố/mẹ số 4 giữ nếp, con số 5 thích thử.",
-      "Con có bị gò quá chặt.",
+      "Con có bị gò quá chặt không.",
       "Cho con chọn một hoạt động mới mỗi quý."
      ]
     ]
@@ -2523,7 +2523,7 @@
      [
       "Vợ chồng",
       "Nền nhà vững, nếp nhà rõ.",
-      "Bổn phận có đang lấn hết niềm vui.",
+      "Bổn phận có đang lấn hết niềm vui không.",
       "Một buổi tối không bổn phận mỗi tuần."
      ],
      [
@@ -2541,7 +2541,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 6 quan tâm, nhân viên số 4 cẩn thận.",
-      "Số 4 có ngại nói khi việc quá nhiều.",
+      "Số 4 có ngại nói khi việc quá nhiều không.",
       "Báo cáo tuần kèm một dòng 'mức tải'."
      ],
      [
@@ -2570,7 +2570,7 @@
    ],
    "y_chinh": [
     "Cùng trách nhiệm, xây nền vững",
-    "Nhiều bổn phận, ít vui chơi",
+    "Bổn phận dễ lấn chỗ vui chơi",
     "Một buổi tối không bổn phận mỗi tuần",
     "Hẹn hò ghi vào lịch như việc quan trọng"
    ]
@@ -2611,7 +2611,7 @@
      [
       "Người yêu",
       "Chân thành, chậm mà chắc.",
-      "Cảm xúc có được nói ra.",
+      "Cảm xúc có được nói ra không.",
       "Mỗi tuần nói một câu cảm xúc bằng lời."
      ],
      [
@@ -2635,7 +2635,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 7 cần lập luận, nhân viên số 4 cẩn thận.",
-      "Số 4 có đủ thông tin về lý do việc.",
+      "Số 4 có biết đủ lý do của việc được giao không.",
       "Hỏi sếp mục đích của việc trước khi làm."
      ],
      [
@@ -2706,7 +2706,7 @@
      [
       "Người yêu",
       "Vững vàng, cùng chí hướng.",
-      "Hẹn hò có bị công việc chen vào.",
+      "Hẹn hò có bị công việc chen vào không.",
       "Một buổi hẹn không điện thoại mỗi tuần."
      ],
      [
@@ -2718,7 +2718,7 @@
      [
       "Bạn bè",
       "Bạn giúp nhau cơ hội làm ăn.",
-      "Tình bạn có chỉ còn chuyện làm ăn.",
+      "Tình bạn có chỉ còn chuyện làm ăn không.",
       "Gặp nhau một lần chỉ để thư giãn."
      ],
      [
@@ -2736,7 +2736,7 @@
      [
       "Gia đình",
       "Người số 8 lo kinh tế, người số 4 lo nề nếp.",
-      "Con cái có thấy bố mẹ quá bận.",
+      "Con cái có thấy bố mẹ quá bận không.",
       "Một bữa cơm cả nhà mỗi ngày không điện thoại."
      ]
     ]
@@ -2800,7 +2800,7 @@
      [
       "Người yêu",
       "Rộng lòng và đáng tin.",
-      "Ước mơ chung có được lập kế hoạch.",
+      "Ước mơ chung có được lập kế hoạch không.",
       "Chọn một ước mơ chung và viết ba bước đầu."
      ],
      [
@@ -2812,7 +2812,7 @@
      [
       "Bạn bè",
       "Số 9 rộng lượng, số 4 đáng tin.",
-      "Số 4 có thấy bị cuốn vào việc của số 9.",
+      "Số 4 có thấy bị cuốn vào việc của số 9 không.",
       "Số 4 chọn việc mình muốn góp sức."
      ],
      [
@@ -2824,7 +2824,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 9 tầm nhìn, nhân viên số 4 thực thi.",
-      "Tầm nhìn có đủ chi tiết.",
+      "Tầm nhìn có đủ chi tiết không.",
       "Nhân viên số 4 hỏi kết quả cụ thể mong muốn."
      ],
      [
@@ -2930,7 +2930,7 @@
      [
       "Gia đình",
       "Người thân 5 và 5 hay đi xa.",
-      "Dịp quan trọng có ai ở nhà.",
+      "Dịp quan trọng có ai ở nhà không.",
       "Đánh dấu lịch Tết, giỗ từ đầu năm."
      ]
     ]
@@ -2938,7 +2938,7 @@
    "hoi_dap": [
     {
      "hoi": "Hai số 5 có khó cam kết không?",
-     "dap": "Thường khó hơn các cặp khác vì cả hai đều quý tự do. Cam kết không cần lớn; vài thói quen cố định là đủ làm điểm neo."
+     "dap": "Có xu hướng đó, vì cả hai đều quý tự do. Cam kết không cần lớn; vài thói quen cố định là đủ làm điểm neo."
     },
     {
      "hoi": "Cặp 5–5 nên chú ý gì về tiền?",
@@ -2966,7 +2966,7 @@
     },
     {
      "tieu_de": "Số 5 và số 6 khi cưới",
-     "doan": "Sau cưới, số 6 dồn sức vào gia đình và mong số 5 cũng vậy. Số 5 thương nhà nhưng cần khoảng thở; nếu bị giữ chặt, họ đi xa hơn. Một thoả thuận rõ — số 5 báo trước kế hoạch, số 6 tôn trọng khoảng tự do đã thống nhất — làm cả hai bớt nghi ngờ nhau."
+     "doan": "Sau cưới, số 6 dồn sức vào gia đình và mong số 5 cũng vậy. Số 5 thương nhà nhưng cần khoảng thở; nếu bị giữ chặt, họ càng muốn ra ngoài. Một thoả thuận rõ — số 5 báo trước kế hoạch, số 6 tôn trọng khoảng tự do đã thống nhất — làm cả hai bớt lo và bớt hiểu lầm nhau."
     },
     {
      "tieu_de": "Số 5 và số 6 làm việc chung",
@@ -3000,13 +3000,13 @@
      [
       "Vợ chồng",
       "Một người giữ nhà, một người mang chuyện mới.",
-      "Đi xa, về muộn có báo.",
+      "Đi xa, về muộn có báo trước không.",
       "Một tin nhắn báo giờ về mỗi khi đi."
      ],
      [
       "Bạn bè",
       "Số 5 rủ đi, số 6 chăm cả nhóm.",
-      "Số 6 có thấy bị bỏ lại.",
+      "Số 6 có thấy bị bỏ lại không.",
       "Số 5 rủ số 6 cùng đi một chuyến."
      ],
      [
@@ -3018,13 +3018,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 6 lo cho người, nhân viên số 5 linh hoạt.",
-      "Số 5 có thấy bị quản quá.",
+      "Số 5 có thấy bị quản quá không.",
       "Thống nhất kết quả, để số 5 tự chọn cách."
      ],
      [
       "Gia đình",
       "Mẹ/bố số 6 muốn con ở gần, con số 5 muốn đi xa.",
-      "Con đi xa có phải là xa nhà.",
+      "Con đi xa có phải là xa cách gia đình không.",
       "Gọi video cho nhà một giờ cố định mỗi tuần."
      ]
     ]
@@ -3089,7 +3089,7 @@
      [
       "Người yêu",
       "Thú vị và sâu sắc, ít ghen tuông.",
-      "Thời gian chung có bị co lại.",
+      "Thời gian chung có bị co lại không.",
       "Một chuyến đi văn hoá mỗi quý."
      ],
      [
@@ -3113,13 +3113,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 7 cần căn cứ, nhân viên số 5 nhanh nhạy.",
-      "Số 5 có đủ dữ liệu khi đề xuất.",
+      "Số 5 có đủ dữ liệu khi đề xuất không.",
       "Mỗi đề xuất kèm nguồn thông tin."
      ],
      [
       "Gia đình",
       "Người thân số 5 hay đi, người số 7 hay ở nhà.",
-      "Hai người có còn chuyện chung.",
+      "Hai người có còn chuyện chung không.",
       "Kể cho nhau một điều mới học mỗi tuần."
      ]
     ]
@@ -3130,8 +3130,8 @@
      "dap": "Thần số học không chấm điểm cặp số. Sống chung êm khi hai người tôn trọng nhịp của nhau. Cả hai đều không thích bị giữ chặt; điều cần là giữ một ít thời gian chung cố định."
     },
     {
-     "hoi": "Cặp 5–7 hay vướng chuyện gì?",
-     "dap": "Hay vướng chuyện cuối tuần: số 5 muốn ra ngoài, số 7 muốn ở nhà. Xen kẽ hai kiểu cuối tuần là cách đơn giản nhiều cặp dùng."
+     "hoi": "Số 7 có thấy số 5 thiếu chiều sâu không?",
+     "dap": "Có lúc, khi số 5 đổi chủ đề hay đổi kế hoạch nhanh. Khi số 5 kể lại điều mình học được sau mỗi chuyến đi, số 7 thường thấy hứng thú và gần hơn."
     }
    ],
    "trich_dan": [
@@ -3155,7 +3155,7 @@
     },
     {
      "tieu_de": "Số 5 và số 8 khi cưới",
-     "doan": "Sau cưới, cặp 5–8 thường có cuộc sống nhiều biến động: đổi nhà, đổi việc, mở dự án mới. Số 8 muốn kiểm soát kết quả, số 5 muốn tự do cách làm, nên dễ va khi bàn tiền. Một luật nhiều cặp dùng: mọi khoản tiền lớn cần chờ một ngày và hỏi ý một người thứ ba trước khi chốt."
+     "doan": "Sau cưới, cặp 5–8 thường có cuộc sống nhiều biến động: đổi nhà, đổi việc, mở dự án mới. Số 8 muốn kiểm soát kết quả, số 5 muốn tự do cách làm, nên dễ va khi bàn tiền. Một luật nhiều cặp dùng: mọi khoản tiền lớn cần chờ một ngày và hỏi ý thêm một người ngoài (bạn tin cậy, người tư vấn) trước khi chốt."
     },
     {
      "tieu_de": "Số 5 và số 8 làm việc chung",
@@ -3183,19 +3183,19 @@
      [
       "Người yêu",
       "Cuốn hút, mạnh mẽ.",
-      "Quyết định lớn có quá nhanh.",
+      "Quyết định lớn có quá nhanh không.",
       "Luật chờ một ngày cho việc lớn."
      ],
      [
       "Vợ chồng",
       "Nhà nhiều cơ hội, nhiều đổi mới.",
       "Tiền lớn ai được quyết.",
-      "Khoản lớn cần cả hai và một người thứ ba góp ý."
+      "Khoản lớn cần cả hai đồng ý và hỏi thêm một người ngoài."
      ],
      [
       "Bạn bè",
       "Bạn rủ nhau làm ăn.",
-      "Tình bạn có lẫn chuyện tiền.",
+      "Tình bạn có lẫn chuyện tiền không.",
       "Ghi giấy rõ ràng khi góp vốn với bạn."
      ],
      [
@@ -3213,7 +3213,7 @@
      [
       "Gia đình",
       "Người thân 5 và 8 cùng thích làm ăn.",
-      "Tài sản chung của nhà có bị đưa vào rủi ro.",
+      "Tài sản chung của nhà có bị đưa vào rủi ro không.",
       "Tách tài sản gia đình khỏi tiền đầu tư."
      ]
     ]
@@ -3221,7 +3221,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 5–8 có hợp kinh doanh không?",
-     "dap": "Thần số học không chấm điểm cặp số. Cả hai đều nhanh và dám làm, nên việc chung chạy nhanh. Điều kiện là có cơ chế phanh: chờ một ngày, hỏi người thứ ba, tách tài sản gia đình khỏi tiền đầu tư."
+     "dap": "Thần số học không chấm điểm cặp số. Cả hai đều nhanh và dám làm, nên việc chung chạy nhanh. Điều kiện là có cơ chế phanh: chờ một ngày, hỏi ý thêm một người ngoài, tách tài sản gia đình khỏi tiền đầu tư."
     },
     {
      "hoi": "Số 8 có kiểm soát số 5 không?",
@@ -3237,7 +3237,7 @@
    "y_chinh": [
     "Năng động, dám làm, hợp làm ăn",
     "Cùng liều, dễ quyết nhanh sai lớn",
-    "Việc tiền lớn: chờ một ngày, hỏi người thứ ba",
+    "Việc tiền lớn: chờ một ngày, hỏi thêm một người ngoài",
     "Tách tài sản gia đình khỏi tiền đầu tư"
    ]
   },
@@ -3302,13 +3302,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 9 nhân văn, nhân viên số 5 linh hoạt.",
-      "Việc lặp lại có được làm đủ.",
+      "Việc lặp lại có được làm đủ không.",
       "Lịch việc lặp lại theo tuần."
      ],
      [
       "Gia đình",
       "Người thân 5 và 9 hay đi xa, giúp người.",
-      "Gia đình có thấy thiếu người.",
+      "Gia đình có thấy thiếu người không.",
       "Hẹn về nhà dịp lễ từ đầu năm."
      ]
     ]
@@ -3316,7 +3316,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 5–9 có khó tích luỹ không?",
-     "dap": "Thường khó hơn vì cả hai đều thích trải nghiệm và rộng tay. Tiết kiệm tự động và một mục tiêu chung cụ thể giúp nhiều hơn là cố gắng nhớ."
+     "dap": "Có xu hướng đó, vì cả hai đều thích trải nghiệm và rộng tay. Tiết kiệm tự động và một mục tiêu chung cụ thể giúp nhiều hơn là cố gắng nhớ."
     },
     {
      "hoi": "Số 5 và số 9 có hợp đi du lịch cùng nhau không?",
@@ -3331,7 +3331,7 @@
    ],
    "y_chinh": [
     "Cùng rộng mở, thích đi xa",
-    "Ít tích luỹ, thiếu nơi 'về'",
+    "Nên chú ý tích luỹ và một nơi 'về'",
     "Tiết kiệm tự động khoản nhỏ mỗi tháng",
     "Hỏi nhau: năm năm nữa sống ở đâu?"
    ]
@@ -3407,7 +3407,7 @@
      [
       "Gia đình",
       "Hai người thân số 6 cùng lo cả họ.",
-      "Gánh nặng có chia đều.",
+      "Gánh nặng có chia đều không.",
       "Lập danh sách việc họ hàng, chia lượt."
      ]
     ]
@@ -3483,7 +3483,7 @@
      [
       "Bạn bè",
       "Số 6 chu đáo, số 7 cho lời khuyên sắc.",
-      "Số 7 biến mất có làm số 6 buồn.",
+      "Số 7 biến mất có làm số 6 buồn không.",
       "Số 7 nhắn hỏi thăm số 6 mỗi tuần."
      ],
      [
@@ -3495,13 +3495,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 6 quan tâm, nhân viên số 7 độc lập.",
-      "Quan tâm có thành theo dõi.",
+      "Quan tâm có thành theo dõi không.",
       "Sếp hỏi số 7 muốn được hỗ trợ kiểu nào."
      ],
      [
       "Gia đình",
       "Mẹ/bố số 6 lo nhiều, con số 7 trầm tính.",
-      "Con im lặng có bị coi là có chuyện.",
+      "Con im lặng có bị coi là có chuyện không.",
       "Cho con một góc riêng trong nhà."
      ]
     ]
@@ -3578,7 +3578,7 @@
      [
       "Bạn bè",
       "Số 8 giúp cơ hội, số 6 giúp hỏi han.",
-      "Tình bạn có lệch về một phía.",
+      "Tình bạn có lệch về một phía không.",
       "Số 8 hỏi chuyện số 6 trước khi kể việc mình."
      ],
      [
@@ -3590,7 +3590,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 8 đòi kết quả, nhân viên số 6 tận tâm.",
-      "Số 6 có bị đẩy thêm việc.",
+      "Số 6 có bị đẩy thêm việc không.",
       "Số 6 nói rõ giới hạn việc nhận thêm."
      ],
      [
@@ -3619,7 +3619,7 @@
    ],
    "y_chinh": [
     "Số 8 lo vật chất, số 6 lo tinh thần",
-    "Số 8 vắng mặt, số 6 cô đơn trong trách nhiệm",
+    "Số 8 dễ vắng nhà, số 6 dễ thấy gánh một mình",
     "Dịp gia đình ghi lịch như cam kết công việc",
     "Ba bữa tối chung mỗi tuần"
    ]
@@ -3684,13 +3684,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 9 tầm nhìn, nhân viên số 6 tận tụy.",
-      "Số 6 có kiệt sức.",
+      "Số 6 có kiệt sức không.",
       "Báo mức tải mỗi tuần."
      ],
      [
       "Gia đình",
       "Người thân 6 và 9 cùng lo cho cả họ.",
-      "Gia đình nhỏ có bị bỏ quên.",
+      "Gia đình nhỏ có bị bỏ quên không.",
       "Đặt lịch riêng cho gia đình nhỏ trước."
      ]
     ]
@@ -3698,7 +3698,7 @@
    "hoi_dap": [
     {
      "hoi": "Cặp 6–9 có dễ kiệt sức không?",
-     "dap": "Dễ hơn các cặp khác vì cả hai đều khó từ chối người cần giúp. Đặt giới hạn rõ và giữ thời gian riêng là cách cặp này giữ sức."
+     "dap": "Có xu hướng đó, vì cả hai đều khó từ chối người cần giúp. Đặt giới hạn rõ và giữ thời gian riêng là cách cặp này giữ sức."
     },
     {
      "hoi": "Số 33 và số 9 thì đọc cặp nào?",
@@ -3713,7 +3713,7 @@
    ],
    "y_chinh": [
     "Cùng giàu lòng thương, thích giúp người",
-    "Lo cho người ngoài, quên nhau",
+    "Dễ lo cho người ngoài mà quên nhau",
     "Một buổi mỗi tuần chỉ hai người",
     "Tập nói 'lần này mình chưa giúp được'"
    ]
@@ -3759,13 +3759,13 @@
      [
       "Người yêu",
       "Hiểu nhau, tôn trọng khoảng riêng.",
-      "Cảm xúc có được chia sẻ.",
+      "Cảm xúc có được chia sẻ không.",
       "Một buổi 'báo cáo trong lòng' mỗi tuần."
      ],
      [
       "Vợ chồng",
       "Nhà yên tĩnh, đầy sách.",
-      "Hai người có xa nhau dần.",
+      "Hai người có xa nhau dần không.",
       "Một dự án trí tuệ chung mỗi năm."
      ],
      [
@@ -3777,13 +3777,13 @@
      [
       "Đồng nghiệp",
       "Chuyên môn sâu, làm độc lập.",
-      "Kết quả có được chia sẻ cho nhóm.",
+      "Kết quả có được chia sẻ cho nhóm không.",
       "Viết tóm tắt một trang sau mỗi phân tích."
      ],
      [
       "Sếp – nhân viên",
       "Sếp số 7 và nhân viên số 7 cùng cần lập luận.",
-      "Phản hồi có quá ít.",
+      "Phản hồi có quá ít không.",
       "Hẹn mười lăm phút trao đổi mỗi tuần."
      ],
      [
@@ -3853,7 +3853,7 @@
      [
       "Người yêu",
       "Sâu sắc và mạnh mẽ.",
-      "Hai người có sống song song.",
+      "Hai người có sống song song không.",
       "Một buổi trò chuyện có chủ đề mỗi tuần."
      ],
      [
@@ -3865,7 +3865,7 @@
      [
       "Bạn bè",
       "Số 8 giúp cơ hội, số 7 giúp lời khuyên.",
-      "Số 7 có thấy bị kéo vào việc làm ăn.",
+      "Số 7 có thấy bị kéo vào việc làm ăn không.",
       "Gặp nhau một lần không bàn việc."
      ],
      [
@@ -3972,7 +3972,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 9 có tầm nhìn, nhân viên số 7 kỹ lưỡng.",
-      "Tầm nhìn có đủ dữ kiện.",
+      "Tầm nhìn có đủ dữ kiện không.",
       "Số 7 gửi sếp bản phân tích một trang."
      ],
      [
@@ -4072,7 +4072,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 8 và nhân viên số 8 cùng đòi hỏi cao.",
-      "Nhân viên có thách thức quyền sếp.",
+      "Nhân viên có thách thức quyền sếp không.",
       "Đề xuất riêng trước, bàn công khai sau."
      ],
      [
@@ -4154,7 +4154,7 @@
      [
       "Bạn bè",
       "Số 8 giúp cơ hội, số 9 giúp tấm lòng.",
-      "Số 9 có thấy tình bạn thành chuyện làm ăn.",
+      "Số 9 có thấy tình bạn thành chuyện làm ăn không.",
       "Cùng làm một việc tốt không liên quan tiền."
      ],
      [
@@ -4166,7 +4166,7 @@
      [
       "Sếp – nhân viên",
       "Sếp số 8 đòi kết quả, nhân viên số 9 cần ý nghĩa.",
-      "Ý nghĩa của công việc có được nói ra.",
+      "Ý nghĩa của công việc có được nói ra không.",
       "Sếp nói rõ việc này giúp ai."
      ],
      [
@@ -4265,13 +4265,13 @@
      [
       "Sếp – nhân viên",
       "Sếp số 9 và nhân viên số 9 cùng tầm nhìn.",
-      "Việc cụ thể có được giao rõ.",
+      "Việc cụ thể có được giao rõ không.",
       "Kết thúc họp bằng danh sách việc có hạn."
      ],
      [
       "Gia đình",
       "Người thân 9 và 9 cùng lo cho cả họ.",
-      "Gia đình nhỏ có bị quên.",
+      "Gia đình nhỏ có bị quên không.",
       "Đặt lịch riêng cho gia đình nhỏ trước."
      ]
     ]
@@ -4283,7 +4283,7 @@
     },
     {
      "hoi": "Hai số 9 có dễ quên chăm cho nhau không?",
-     "dap": "Dễ hơn các cặp khác vì cả hai đều quen đặt người khác lên trước. Giữ một buổi riêng mỗi tuần là cách đơn giản để nhớ đến nhau."
+     "dap": "Có xu hướng đó, vì cả hai đều quen đặt người khác lên trước. Giữ một buổi riêng mỗi tuần là cách đơn giản để nhớ đến nhau."
     }
    ],
    "trich_dan": [

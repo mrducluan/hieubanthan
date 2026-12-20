@@ -1,0 +1,179 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "phongthuy_hoi",
+"cau": {
+"chuong/ban_hop_huong/cau_hoi": [
+0,
+0,
+0
+],
+"chuong/nam_nay/cau_hoi": [
+0,
+0,
+0
+],
+"chuong/nam_nay/tieu_de": [
+0,
+0,
+0
+],
+"chuong/ngoi_nha_voi_ban/cau_hoi": [
+0,
+0,
+0
+],
+"chuong/tung_phong/cau_hoi": [
+0,
+0,
+0
+],
+"chuong/viec_nen_lam/cau_hoi": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Diên Niên/dung": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Diên Niên/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Hoạ Hại/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Lục Sát/dung": [
+360,
+0,
+0
+],
+"du_nien_doi_thuong/Lục Sát/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Ngũ Quỷ/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Phục Vị/dung": [
+417,
+0,
+0
+],
+"du_nien_doi_thuong/Phục Vị/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Sinh Khí/dung": [
+417,
+0,
+0
+],
+"du_nien_doi_thuong/Sinh Khí/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Thiên Y/dung": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Thiên Y/mot_cau": [
+0,
+0,
+0
+],
+"du_nien_doi_thuong/Tuyệt Mệnh/mot_cau": [
+0,
+0,
+0
+],
+"mau/ban_cong": [
+0,
+0,
+0
+],
+"mau/can_bo_cuc": [
+0,
+0,
+0
+],
+"mau/can_huong": [
+0,
+0,
+0
+],
+"mau/can_nam_xay": [
+0,
+0,
+0
+],
+"mau/can_sinh": [
+0,
+0,
+0
+],
+"mau/cung_nhom": [
+0,
+0,
+0
+],
+"mau/hinh_the_truoc": [
+0,
+0,
+0
+],
+"mau/ket": [
+0,
+0,
+0
+],
+"mau/khac_nhom": [
+0,
+0,
+0
+],
+"mau/khong_vat_pham": [
+0,
+0,
+0
+],
+"nhom/Tây tứ mệnh": [
+0,
+0,
+0
+],
+"nhom/Đông tứ mệnh": [
+0,
+0,
+0
+],
+"thang_sao/y/can_bang": [
+0,
+0,
+0
+],
+"thang_sao/y/can_chu_dong": [
+0,
+0,
+0
+],
+"thang_sao/y/thuan": [
+0,
+0,
+0
+]
+},
+"ngan": 16,
+"so_la": 944,
+"so_tre": 0
+}

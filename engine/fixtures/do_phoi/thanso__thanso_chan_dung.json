@@ -1,0 +1,1534 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso",
+"cau": {
+"so/1/bien_co/bai_hoc": [
+93,
+17,
+0
+],
+"so/1/bien_co/cach_di_qua": [
+93,
+17,
+0
+],
+"so/1/bien_co/kieu_bien_co": [
+93,
+17,
+0
+],
+"so/1/cong_viec/cai_bay": [
+93,
+17,
+0
+],
+"so/1/cong_viec/moi_truong": [
+93,
+17,
+0
+],
+"so/1/cong_viec/nghe/2": [
+93,
+17,
+0
+],
+"so/1/cong_viec/nghe/3": [
+93,
+17,
+0
+],
+"so/1/cong_viec/the_manh": [
+166,
+27,
+0
+],
+"so/1/cong_viec/tien_bac": [
+93,
+17,
+0
+],
+"so/1/cong_viec/vai_tro": [
+174,
+28,
+0
+],
+"so/1/tinh_cam/cach_yeu": [
+76,
+0,
+0
+],
+"so/1/tinh_cam/can_duoc": [
+76,
+0,
+0
+],
+"so/1/tinh_cam/dau_hieu_lech": [
+76,
+0,
+0
+],
+"so/1/tinh_cam/diem_mu": [
+76,
+0,
+0
+],
+"so/1/tinh_cam/hon_nhan": [
+76,
+0,
+0
+],
+"so/1/tinh_cam/hop_kieu_nguoi": [
+76,
+0,
+0
+],
+"so/1/tong_quan/chan_dung": [
+93,
+17,
+0
+],
+"so/1/tong_quan/diem_manh/0": [
+298,
+48,
+0
+],
+"so/1/tong_quan/diem_manh/1": [
+298,
+48,
+0
+],
+"so/1/tong_quan/diem_manh/2": [
+298,
+48,
+0
+],
+"so/1/tong_quan/diem_mu/0": [
+298,
+48,
+0
+],
+"so/1/tong_quan/diem_mu/1": [
+298,
+48,
+0
+],
+"so/1/tong_quan/diem_mu/2": [
+298,
+48,
+0
+],
+"so/1/tong_quan/dong_luc": [
+93,
+17,
+0
+],
+"so/1/tong_quan/huong_lon": [
+298,
+48,
+0
+],
+"so/1/tong_quan/khi_cang_thang": [
+298,
+48,
+0
+],
+"so/11/bien_co/bai_hoc": [
+83,
+9,
+0
+],
+"so/11/bien_co/cach_di_qua": [
+83,
+9,
+0
+],
+"so/11/bien_co/kieu_bien_co": [
+83,
+9,
+0
+],
+"so/11/cong_viec/cai_bay": [
+83,
+9,
+0
+],
+"so/11/cong_viec/moi_truong": [
+83,
+9,
+0
+],
+"so/11/cong_viec/nghe/0": [
+83,
+9,
+0
+],
+"so/11/cong_viec/nghe/1": [
+83,
+9,
+0
+],
+"so/11/cong_viec/the_manh": [
+154,
+20,
+0
+],
+"so/11/cong_viec/tien_bac": [
+83,
+9,
+0
+],
+"so/11/cong_viec/vai_tro": [
+173,
+20,
+0
+],
+"so/11/tinh_cam/cach_yeu": [
+81,
+3,
+0
+],
+"so/11/tinh_cam/can_duoc": [
+74,
+0,
+0
+],
+"so/11/tinh_cam/dau_hieu_lech": [
+74,
+0,
+0
+],
+"so/11/tinh_cam/diem_mu": [
+74,
+0,
+0
+],
+"so/11/tinh_cam/hon_nhan": [
+74,
+0,
+0
+],
+"so/11/tinh_cam/hop_kieu_nguoi": [
+74,
+0,
+0
+],
+"so/11/tong_quan/chan_dung": [
+87,
+9,
+0
+],
+"so/11/tong_quan/diem_manh/0": [
+263,
+34,
+0
+],
+"so/11/tong_quan/diem_manh/1": [
+263,
+34,
+0
+],
+"so/11/tong_quan/diem_manh/2": [
+263,
+34,
+0
+],
+"so/11/tong_quan/diem_mu/0": [
+263,
+34,
+0
+],
+"so/11/tong_quan/diem_mu/1": [
+263,
+34,
+0
+],
+"so/11/tong_quan/diem_mu/2": [
+263,
+34,
+0
+],
+"so/11/tong_quan/dong_luc": [
+83,
+9,
+0
+],
+"so/11/tong_quan/huong_lon": [
+263,
+34,
+0
+],
+"so/11/tong_quan/khi_cang_thang": [
+263,
+34,
+0
+],
+"so/2/bien_co/bai_hoc": [
+33,
+8,
+0
+],
+"so/2/bien_co/cach_di_qua": [
+33,
+8,
+0
+],
+"so/2/bien_co/kieu_bien_co": [
+33,
+8,
+0
+],
+"so/2/cong_viec/cai_bay": [
+33,
+8,
+0
+],
+"so/2/cong_viec/moi_truong": [
+33,
+8,
+0
+],
+"so/2/cong_viec/nghe/0": [
+33,
+8,
+0
+],
+"so/2/cong_viec/nghe/4": [
+33,
+8,
+0
+],
+"so/2/cong_viec/the_manh": [
+36,
+9,
+0
+],
+"so/2/cong_viec/tien_bac": [
+33,
+8,
+0
+],
+"so/2/cong_viec/vai_tro": [
+33,
+8,
+0
+],
+"so/2/tinh_cam/cach_yeu": [
+30,
+5,
+0
+],
+"so/2/tinh_cam/can_duoc": [
+25,
+0,
+0
+],
+"so/2/tinh_cam/dau_hieu_lech": [
+25,
+0,
+0
+],
+"so/2/tinh_cam/diem_mu": [
+25,
+0,
+0
+],
+"so/2/tinh_cam/hon_nhan": [
+25,
+0,
+0
+],
+"so/2/tinh_cam/hop_kieu_nguoi": [
+25,
+0,
+0
+],
+"so/2/tong_quan/chan_dung": [
+33,
+8,
+0
+],
+"so/2/tong_quan/diem_manh/0": [
+115,
+21,
+0
+],
+"so/2/tong_quan/diem_manh/1": [
+115,
+21,
+0
+],
+"so/2/tong_quan/diem_manh/2": [
+115,
+21,
+0
+],
+"so/2/tong_quan/diem_mu/0": [
+115,
+21,
+0
+],
+"so/2/tong_quan/diem_mu/1": [
+115,
+21,
+0
+],
+"so/2/tong_quan/diem_mu/2": [
+115,
+21,
+0
+],
+"so/2/tong_quan/dong_luc": [
+33,
+8,
+0
+],
+"so/2/tong_quan/huong_lon": [
+115,
+21,
+0
+],
+"so/2/tong_quan/khi_cang_thang": [
+115,
+21,
+0
+],
+"so/22/bien_co/bai_hoc": [
+20,
+7,
+0
+],
+"so/22/bien_co/cach_di_qua": [
+20,
+7,
+0
+],
+"so/22/bien_co/kieu_bien_co": [
+20,
+7,
+0
+],
+"so/22/cong_viec/cai_bay": [
+20,
+7,
+0
+],
+"so/22/cong_viec/moi_truong": [
+20,
+7,
+0
+],
+"so/22/cong_viec/nghe/0": [
+20,
+7,
+0
+],
+"so/22/cong_viec/the_manh": [
+26,
+8,
+0
+],
+"so/22/cong_viec/tien_bac": [
+20,
+7,
+0
+],
+"so/22/cong_viec/vai_tro": [
+20,
+7,
+0
+],
+"so/22/tinh_cam/cach_yeu": [
+19,
+3,
+0
+],
+"so/22/tinh_cam/can_duoc": [
+13,
+0,
+0
+],
+"so/22/tinh_cam/dau_hieu_lech": [
+13,
+0,
+0
+],
+"so/22/tinh_cam/diem_mu": [
+13,
+0,
+0
+],
+"so/22/tinh_cam/hon_nhan": [
+13,
+0,
+0
+],
+"so/22/tinh_cam/hop_kieu_nguoi": [
+13,
+0,
+0
+],
+"so/22/tong_quan/chan_dung": [
+23,
+8,
+0
+],
+"so/22/tong_quan/diem_manh/0": [
+63,
+14,
+0
+],
+"so/22/tong_quan/diem_manh/1": [
+63,
+14,
+0
+],
+"so/22/tong_quan/diem_manh/2": [
+63,
+14,
+0
+],
+"so/22/tong_quan/diem_mu/0": [
+63,
+14,
+0
+],
+"so/22/tong_quan/diem_mu/2": [
+63,
+14,
+0
+],
+"so/22/tong_quan/dong_luc": [
+20,
+7,
+0
+],
+"so/22/tong_quan/huong_lon": [
+63,
+14,
+0
+],
+"so/22/tong_quan/khi_cang_thang": [
+63,
+14,
+0
+],
+"so/3/bien_co/bai_hoc": [
+105,
+17,
+0
+],
+"so/3/bien_co/cach_di_qua": [
+105,
+17,
+0
+],
+"so/3/bien_co/kieu_bien_co": [
+105,
+17,
+0
+],
+"so/3/cong_viec/cai_bay": [
+105,
+17,
+0
+],
+"so/3/cong_viec/moi_truong": [
+105,
+17,
+0
+],
+"so/3/cong_viec/nghe/0": [
+105,
+17,
+0
+],
+"so/3/cong_viec/nghe/3": [
+221,
+31,
+0
+],
+"so/3/cong_viec/the_manh": [
+182,
+35,
+0
+],
+"so/3/cong_viec/tien_bac": [
+105,
+17,
+0
+],
+"so/3/cong_viec/vai_tro": [
+198,
+39,
+0
+],
+"so/3/tinh_cam/cach_yeu": [
+95,
+7,
+0
+],
+"so/3/tinh_cam/can_duoc": [
+88,
+0,
+0
+],
+"so/3/tinh_cam/dau_hieu_lech": [
+88,
+0,
+0
+],
+"so/3/tinh_cam/diem_mu": [
+88,
+0,
+0
+],
+"so/3/tinh_cam/hon_nhan": [
+88,
+0,
+0
+],
+"so/3/tinh_cam/hop_kieu_nguoi": [
+88,
+0,
+0
+],
+"so/3/tong_quan/chan_dung": [
+105,
+17,
+0
+],
+"so/3/tong_quan/diem_manh/0": [
+388,
+55,
+0
+],
+"so/3/tong_quan/diem_mu/0": [
+388,
+55,
+0
+],
+"so/3/tong_quan/diem_mu/1": [
+388,
+55,
+0
+],
+"so/3/tong_quan/diem_mu/2": [
+388,
+55,
+0
+],
+"so/3/tong_quan/dong_luc": [
+105,
+17,
+0
+],
+"so/3/tong_quan/huong_lon": [
+388,
+55,
+0
+],
+"so/3/tong_quan/khi_cang_thang": [
+388,
+55,
+0
+],
+"so/33/bien_co/bai_hoc": [
+25,
+0,
+0
+],
+"so/33/bien_co/cach_di_qua": [
+25,
+0,
+0
+],
+"so/33/bien_co/kieu_bien_co": [
+25,
+0,
+0
+],
+"so/33/cong_viec/cai_bay": [
+25,
+0,
+0
+],
+"so/33/cong_viec/moi_truong": [
+25,
+0,
+0
+],
+"so/33/cong_viec/nghe/1": [
+25,
+0,
+0
+],
+"so/33/cong_viec/nghe/2": [
+25,
+0,
+0
+],
+"so/33/cong_viec/nghe/3": [
+25,
+0,
+0
+],
+"so/33/cong_viec/the_manh": [
+36,
+0,
+0
+],
+"so/33/cong_viec/tien_bac": [
+25,
+0,
+0
+],
+"so/33/cong_viec/vai_tro": [
+25,
+0,
+0
+],
+"so/33/tinh_cam/cach_yeu": [
+34,
+0,
+0
+],
+"so/33/tinh_cam/can_duoc": [
+25,
+0,
+0
+],
+"so/33/tinh_cam/dau_hieu_lech": [
+25,
+0,
+0
+],
+"so/33/tinh_cam/diem_mu": [
+25,
+0,
+0
+],
+"so/33/tinh_cam/hon_nhan": [
+25,
+0,
+0
+],
+"so/33/tinh_cam/hop_kieu_nguoi": [
+25,
+0,
+0
+],
+"so/33/tong_quan/chan_dung": [
+25,
+0,
+0
+],
+"so/33/tong_quan/diem_manh/1": [
+71,
+4,
+0
+],
+"so/33/tong_quan/diem_manh/2": [
+71,
+4,
+0
+],
+"so/33/tong_quan/diem_mu/0": [
+71,
+4,
+0
+],
+"so/33/tong_quan/diem_mu/1": [
+71,
+4,
+0
+],
+"so/33/tong_quan/diem_mu/2": [
+71,
+4,
+0
+],
+"so/33/tong_quan/dong_luc": [
+25,
+0,
+0
+],
+"so/33/tong_quan/huong_lon": [
+71,
+4,
+0
+],
+"so/33/tong_quan/khi_cang_thang": [
+71,
+4,
+0
+],
+"so/4/bien_co/bai_hoc": [
+89,
+11,
+0
+],
+"so/4/bien_co/cach_di_qua": [
+89,
+11,
+0
+],
+"so/4/bien_co/kieu_bien_co": [
+89,
+11,
+0
+],
+"so/4/cong_viec/cai_bay": [
+89,
+11,
+0
+],
+"so/4/cong_viec/moi_truong": [
+89,
+11,
+0
+],
+"so/4/cong_viec/nghe/0": [
+89,
+11,
+0
+],
+"so/4/cong_viec/nghe/2": [
+89,
+11,
+0
+],
+"so/4/cong_viec/nghe/3": [
+89,
+11,
+0
+],
+"so/4/cong_viec/the_manh": [
+232,
+29,
+0
+],
+"so/4/cong_viec/tien_bac": [
+89,
+11,
+0
+],
+"so/4/cong_viec/vai_tro": [
+232,
+31,
+0
+],
+"so/4/tinh_cam/cach_yeu": [
+84,
+6,
+0
+],
+"so/4/tinh_cam/can_duoc": [
+78,
+0,
+0
+],
+"so/4/tinh_cam/dau_hieu_lech": [
+78,
+0,
+0
+],
+"so/4/tinh_cam/diem_mu": [
+78,
+0,
+0
+],
+"so/4/tinh_cam/hon_nhan": [
+78,
+0,
+0
+],
+"so/4/tinh_cam/hop_kieu_nguoi": [
+78,
+0,
+0
+],
+"so/4/tong_quan/chan_dung": [
+89,
+11,
+0
+],
+"so/4/tong_quan/diem_manh/0": [
+349,
+52,
+0
+],
+"so/4/tong_quan/diem_manh/1": [
+349,
+52,
+0
+],
+"so/4/tong_quan/diem_manh/2": [
+349,
+52,
+0
+],
+"so/4/tong_quan/diem_mu/0": [
+349,
+52,
+0
+],
+"so/4/tong_quan/diem_mu/1": [
+349,
+52,
+0
+],
+"so/4/tong_quan/diem_mu/2": [
+349,
+52,
+0
+],
+"so/4/tong_quan/dong_luc": [
+89,
+11,
+0
+],
+"so/4/tong_quan/huong_lon": [
+349,
+52,
+0
+],
+"so/4/tong_quan/khi_cang_thang": [
+349,
+52,
+0
+],
+"so/5/bien_co/bai_hoc": [
+116,
+14,
+0
+],
+"so/5/bien_co/cach_di_qua": [
+116,
+14,
+0
+],
+"so/5/bien_co/kieu_bien_co": [
+116,
+14,
+0
+],
+"so/5/cong_viec/cai_bay": [
+116,
+14,
+0
+],
+"so/5/cong_viec/moi_truong": [
+116,
+14,
+0
+],
+"so/5/cong_viec/nghe/0": [
+116,
+14,
+0
+],
+"so/5/cong_viec/nghe/1": [
+116,
+14,
+0
+],
+"so/5/cong_viec/nghe/4": [
+116,
+14,
+0
+],
+"so/5/cong_viec/the_manh": [
+254,
+37,
+0
+],
+"so/5/cong_viec/tien_bac": [
+116,
+14,
+0
+],
+"so/5/cong_viec/vai_tro": [
+274,
+39,
+0
+],
+"so/5/tinh_cam/cach_yeu": [
+106,
+4,
+0
+],
+"so/5/tinh_cam/can_duoc": [
+102,
+0,
+0
+],
+"so/5/tinh_cam/dau_hieu_lech": [
+102,
+0,
+0
+],
+"so/5/tinh_cam/diem_mu": [
+102,
+0,
+0
+],
+"so/5/tinh_cam/hon_nhan": [
+102,
+0,
+0
+],
+"so/5/tinh_cam/hop_kieu_nguoi": [
+102,
+0,
+0
+],
+"so/5/tong_quan/chan_dung": [
+116,
+14,
+0
+],
+"so/5/tong_quan/diem_manh/0": [
+432,
+57,
+0
+],
+"so/5/tong_quan/diem_manh/1": [
+432,
+57,
+0
+],
+"so/5/tong_quan/diem_mu/2": [
+432,
+57,
+0
+],
+"so/5/tong_quan/dong_luc": [
+116,
+14,
+0
+],
+"so/5/tong_quan/huong_lon": [
+432,
+57,
+0
+],
+"so/5/tong_quan/khi_cang_thang": [
+432,
+57,
+0
+],
+"so/6/bien_co/bai_hoc": [
+86,
+16,
+0
+],
+"so/6/bien_co/cach_di_qua": [
+86,
+16,
+0
+],
+"so/6/bien_co/kieu_bien_co": [
+86,
+16,
+0
+],
+"so/6/cong_viec/cai_bay": [
+86,
+16,
+0
+],
+"so/6/cong_viec/moi_truong": [
+86,
+16,
+0
+],
+"so/6/cong_viec/nghe/1": [
+86,
+16,
+0
+],
+"so/6/cong_viec/nghe/2": [
+86,
+16,
+0
+],
+"so/6/cong_viec/nghe/3": [
+86,
+16,
+0
+],
+"so/6/cong_viec/the_manh": [
+137,
+24,
+0
+],
+"so/6/cong_viec/tien_bac": [
+86,
+16,
+0
+],
+"so/6/cong_viec/vai_tro": [
+162,
+29,
+0
+],
+"so/6/tinh_cam/cach_yeu": [
+77,
+7,
+0
+],
+"so/6/tinh_cam/can_duoc": [
+70,
+0,
+0
+],
+"so/6/tinh_cam/dau_hieu_lech": [
+70,
+0,
+0
+],
+"so/6/tinh_cam/diem_mu": [
+70,
+0,
+0
+],
+"so/6/tinh_cam/hon_nhan": [
+70,
+0,
+0
+],
+"so/6/tinh_cam/hop_kieu_nguoi": [
+70,
+0,
+0
+],
+"so/6/tong_quan/chan_dung": [
+86,
+16,
+0
+],
+"so/6/tong_quan/diem_manh/2": [
+270,
+43,
+0
+],
+"so/6/tong_quan/diem_mu/0": [
+270,
+43,
+0
+],
+"so/6/tong_quan/diem_mu/1": [
+270,
+43,
+0
+],
+"so/6/tong_quan/diem_mu/2": [
+270,
+43,
+0
+],
+"so/6/tong_quan/dong_luc": [
+86,
+16,
+0
+],
+"so/6/tong_quan/huong_lon": [
+270,
+43,
+0
+],
+"so/6/tong_quan/khi_cang_thang": [
+270,
+43,
+0
+],
+"so/7/bien_co/bai_hoc": [
+117,
+17,
+0
+],
+"so/7/bien_co/cach_di_qua": [
+117,
+17,
+0
+],
+"so/7/bien_co/kieu_bien_co": [
+117,
+17,
+0
+],
+"so/7/cong_viec/cai_bay": [
+117,
+17,
+0
+],
+"so/7/cong_viec/moi_truong": [
+117,
+17,
+0
+],
+"so/7/cong_viec/nghe/0": [
+117,
+17,
+0
+],
+"so/7/cong_viec/nghe/1": [
+117,
+17,
+0
+],
+"so/7/cong_viec/nghe/2": [
+117,
+17,
+0
+],
+"so/7/cong_viec/the_manh": [
+206,
+34,
+0
+],
+"so/7/cong_viec/tien_bac": [
+117,
+17,
+0
+],
+"so/7/cong_viec/vai_tro": [
+206,
+34,
+0
+],
+"so/7/tinh_cam/cach_yeu": [
+107,
+7,
+0
+],
+"so/7/tinh_cam/can_duoc": [
+100,
+0,
+0
+],
+"so/7/tinh_cam/dau_hieu_lech": [
+100,
+0,
+0
+],
+"so/7/tinh_cam/diem_mu": [
+100,
+0,
+0
+],
+"so/7/tinh_cam/hon_nhan": [
+100,
+0,
+0
+],
+"so/7/tinh_cam/hop_kieu_nguoi": [
+100,
+0,
+0
+],
+"so/7/tong_quan/chan_dung": [
+117,
+17,
+0
+],
+"so/7/tong_quan/diem_manh/0": [
+393,
+64,
+0
+],
+"so/7/tong_quan/diem_manh/1": [
+393,
+64,
+0
+],
+"so/7/tong_quan/diem_manh/2": [
+393,
+64,
+0
+],
+"so/7/tong_quan/diem_mu/0": [
+393,
+64,
+0
+],
+"so/7/tong_quan/diem_mu/2": [
+393,
+64,
+0
+],
+"so/7/tong_quan/dong_luc": [
+117,
+17,
+0
+],
+"so/7/tong_quan/huong_lon": [
+393,
+64,
+0
+],
+"so/7/tong_quan/khi_cang_thang": [
+393,
+64,
+0
+],
+"so/8/bien_co/bai_hoc": [
+122,
+19,
+0
+],
+"so/8/bien_co/cach_di_qua": [
+122,
+19,
+0
+],
+"so/8/bien_co/kieu_bien_co": [
+122,
+19,
+0
+],
+"so/8/cong_viec/cai_bay": [
+122,
+19,
+0
+],
+"so/8/cong_viec/moi_truong": [
+122,
+19,
+0
+],
+"so/8/cong_viec/nghe/1": [
+122,
+19,
+0
+],
+"so/8/cong_viec/the_manh": [
+226,
+33,
+0
+],
+"so/8/cong_viec/tien_bac": [
+122,
+19,
+0
+],
+"so/8/cong_viec/vai_tro": [
+240,
+36,
+0
+],
+"so/8/tinh_cam/cach_yeu": [
+109,
+6,
+0
+],
+"so/8/tinh_cam/can_duoc": [
+103,
+0,
+0
+],
+"so/8/tinh_cam/dau_hieu_lech": [
+103,
+0,
+0
+],
+"so/8/tinh_cam/diem_mu": [
+103,
+0,
+0
+],
+"so/8/tinh_cam/hon_nhan": [
+103,
+0,
+0
+],
+"so/8/tinh_cam/hop_kieu_nguoi": [
+103,
+0,
+0
+],
+"so/8/tong_quan/chan_dung": [
+122,
+19,
+0
+],
+"so/8/tong_quan/diem_manh/0": [
+406,
+65,
+0
+],
+"so/8/tong_quan/diem_manh/1": [
+406,
+65,
+0
+],
+"so/8/tong_quan/diem_manh/2": [
+406,
+65,
+0
+],
+"so/8/tong_quan/diem_mu/0": [
+406,
+65,
+0
+],
+"so/8/tong_quan/diem_mu/1": [
+406,
+65,
+0
+],
+"so/8/tong_quan/diem_mu/2": [
+406,
+65,
+0
+],
+"so/8/tong_quan/dong_luc": [
+122,
+19,
+0
+],
+"so/8/tong_quan/huong_lon": [
+406,
+65,
+0
+],
+"so/8/tong_quan/khi_cang_thang": [
+406,
+65,
+0
+],
+"so/9/bien_co/bai_hoc": [
+111,
+15,
+0
+],
+"so/9/bien_co/cach_di_qua": [
+111,
+15,
+0
+],
+"so/9/bien_co/kieu_bien_co": [
+111,
+15,
+0
+],
+"so/9/cong_viec/cai_bay": [
+111,
+15,
+0
+],
+"so/9/cong_viec/moi_truong": [
+111,
+15,
+0
+],
+"so/9/cong_viec/nghe/1": [
+111,
+15,
+0
+],
+"so/9/cong_viec/nghe/2": [
+111,
+15,
+0
+],
+"so/9/cong_viec/nghe/4": [
+111,
+15,
+0
+],
+"so/9/cong_viec/the_manh": [
+166,
+19,
+0
+],
+"so/9/cong_viec/tien_bac": [
+111,
+15,
+0
+],
+"so/9/cong_viec/vai_tro": [
+183,
+21,
+0
+],
+"so/9/tinh_cam/cach_yeu": [
+102,
+6,
+0
+],
+"so/9/tinh_cam/can_duoc": [
+96,
+0,
+0
+],
+"so/9/tinh_cam/dau_hieu_lech": [
+96,
+0,
+0
+],
+"so/9/tinh_cam/diem_mu": [
+96,
+0,
+0
+],
+"so/9/tinh_cam/hon_nhan": [
+96,
+0,
+0
+],
+"so/9/tinh_cam/hop_kieu_nguoi": [
+96,
+0,
+0
+],
+"so/9/tong_quan/chan_dung": [
+111,
+15,
+0
+],
+"so/9/tong_quan/diem_manh/1": [
+380,
+60,
+0
+],
+"so/9/tong_quan/diem_manh/2": [
+380,
+60,
+0
+],
+"so/9/tong_quan/diem_mu/0": [
+380,
+60,
+0
+],
+"so/9/tong_quan/diem_mu/1": [
+380,
+60,
+0
+],
+"so/9/tong_quan/diem_mu/2": [
+380,
+60,
+0
+],
+"so/9/tong_quan/dong_luc": [
+111,
+15,
+0
+],
+"so/9/tong_quan/huong_lon": [
+380,
+60,
+0
+],
+"so/9/tong_quan/khi_cang_thang": [
+380,
+60,
+0
+]
+},
+"ngan": 47,
+"so_la": 1000,
+"so_tre": 150
+}

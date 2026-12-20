@@ -1,0 +1,529 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_trang",
+"cau": {
+"dinh_cao/1/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/1/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/1/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/1/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/11/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/11/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/11/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/11/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/2/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/2/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/2/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/2/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/22/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/22/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/22/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/22/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/3/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/3/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/3/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/3/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/4/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/4/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/4/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/4/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/5/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/5/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/5/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/5/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/6/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/6/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/6/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/6/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/7/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/7/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/7/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/7/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/8/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/8/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/8/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/8/y_nghia": [
+1,
+0,
+0
+],
+"dinh_cao/9/bong_toi": [
+1,
+0,
+0
+],
+"dinh_cao/9/chu_de": [
+1,
+0,
+0
+],
+"dinh_cao/9/phan_chung": [
+1,
+0,
+0
+],
+"dinh_cao/9/y_nghia": [
+1,
+0,
+0
+],
+"nam_ca_nhan/1/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/1/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/1/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/1/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/2/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/2/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/2/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/2/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/3/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/3/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/3/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/3/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/4/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/4/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/4/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/4/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/5/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/5/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/5/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/5/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/6/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/6/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/6/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/6/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/7/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/7/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/7/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/7/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/8/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/8/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/8/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/8/y_nghia": [
+2,
+0,
+0
+],
+"nam_ca_nhan/9/hay_gap": [
+1,
+0,
+0
+],
+"nam_ca_nhan/9/nen": [
+2,
+0,
+0
+],
+"nam_ca_nhan/9/tranh": [
+2,
+0,
+0
+],
+"nam_ca_nhan/9/y_nghia": [
+2,
+0,
+0
+],
+"thu_thach/0/cach_vuot": [
+0,
+0,
+0
+],
+"thu_thach/0/mo_ta": [
+0,
+0,
+0
+],
+"thu_thach/0/y_nghia": [
+0,
+0,
+0
+],
+"thu_thach/1/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/1/mo_ta": [
+1,
+0,
+0
+],
+"thu_thach/1/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/2/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/2/mo_ta": [
+1,
+0,
+0
+],
+"thu_thach/2/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/3/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/3/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/4/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/4/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/5/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/5/mo_ta": [
+2,
+0,
+0
+],
+"thu_thach/5/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/6/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/6/mo_ta": [
+1,
+0,
+0
+],
+"thu_thach/6/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/7/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/7/y_nghia": [
+1,
+0,
+0
+],
+"thu_thach/8/cach_vuot": [
+1,
+0,
+0
+],
+"thu_thach/8/mo_ta": [
+1,
+0,
+0
+],
+"thu_thach/8/y_nghia": [
+1,
+0,
+0
+]
+},
+"ngan": 12,
+"so_la": 137,
+"so_tre": 0
+}

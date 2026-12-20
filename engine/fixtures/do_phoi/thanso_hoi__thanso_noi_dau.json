@@ -1,0 +1,309 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thanso_hoi",
+"cau": {
+"cau_hoi/0/bien_the/1": [
+0,
+0,
+0
+],
+"cau_hoi/0/cau": [
+539,
+0,
+0
+],
+"cau_hoi/0/noi_dau": [
+539,
+0,
+0
+],
+"cau_hoi/1/cau": [
+332,
+0,
+0
+],
+"cau_hoi/1/noi_dau": [
+332,
+0,
+0
+],
+"cau_hoi/10/cau": [
+113,
+0,
+0
+],
+"cau_hoi/10/noi_dau": [
+113,
+0,
+0
+],
+"cau_hoi/11/cau": [
+444,
+0,
+0
+],
+"cau_hoi/11/noi_dau": [
+444,
+0,
+0
+],
+"cau_hoi/12/cau": [
+143,
+0,
+0
+],
+"cau_hoi/12/noi_dau": [
+143,
+0,
+0
+],
+"cau_hoi/13/bien_the/1": [
+0,
+0,
+0
+],
+"cau_hoi/13/cau": [
+203,
+0,
+0
+],
+"cau_hoi/13/noi_dau": [
+203,
+0,
+0
+],
+"cau_hoi/14/cau": [
+136,
+0,
+0
+],
+"cau_hoi/14/noi_dau": [
+136,
+0,
+0
+],
+"cau_hoi/15/cau": [
+348,
+0,
+0
+],
+"cau_hoi/15/noi_dau": [
+348,
+0,
+0
+],
+"cau_hoi/16/cau": [
+243,
+0,
+0
+],
+"cau_hoi/16/noi_dau": [
+243,
+0,
+0
+],
+"cau_hoi/17/cau": [
+138,
+0,
+0
+],
+"cau_hoi/17/noi_dau": [
+138,
+0,
+0
+],
+"cau_hoi/18/cau": [
+73,
+0,
+0
+],
+"cau_hoi/18/noi_dau": [
+73,
+0,
+0
+],
+"cau_hoi/19/cau": [
+174,
+0,
+0
+],
+"cau_hoi/19/noi_dau": [
+174,
+0,
+0
+],
+"cau_hoi/2/cau": [
+438,
+0,
+0
+],
+"cau_hoi/2/noi_dau": [
+438,
+0,
+0
+],
+"cau_hoi/20/bien_the/1": [
+0,
+0,
+0
+],
+"cau_hoi/20/cau": [
+115,
+0,
+0
+],
+"cau_hoi/20/noi_dau": [
+115,
+0,
+0
+],
+"cau_hoi/21/cau": [
+113,
+0,
+0
+],
+"cau_hoi/21/noi_dau": [
+113,
+0,
+0
+],
+"cau_hoi/22/cau": [
+145,
+0,
+0
+],
+"cau_hoi/22/noi_dau": [
+145,
+0,
+0
+],
+"cau_hoi/23/cau": [
+454,
+0,
+0
+],
+"cau_hoi/23/noi_dau": [
+454,
+0,
+0
+],
+"cau_hoi/24/cau": [
+135,
+0,
+0
+],
+"cau_hoi/24/noi_dau": [
+135,
+0,
+0
+],
+"cau_hoi/3/cau": [
+242,
+0,
+0
+],
+"cau_hoi/3/noi_dau": [
+242,
+0,
+0
+],
+"cau_hoi/4/cau": [
+265,
+0,
+0
+],
+"cau_hoi/4/noi_dau": [
+265,
+0,
+0
+],
+"cau_hoi/5/bien_the/0": [
+0,
+0,
+0
+],
+"cau_hoi/5/cau": [
+383,
+0,
+0
+],
+"cau_hoi/5/noi_dau": [
+383,
+0,
+0
+],
+"cau_hoi/6/cau": [
+407,
+0,
+0
+],
+"cau_hoi/6/noi_dau": [
+407,
+0,
+0
+],
+"cau_hoi/7/cau": [
+262,
+0,
+0
+],
+"cau_hoi/7/noi_dau": [
+262,
+0,
+0
+],
+"cau_hoi/8/cau": [
+346,
+0,
+0
+],
+"cau_hoi/8/noi_dau": [
+346,
+0,
+0
+],
+"cau_hoi/9/cau": [
+347,
+0,
+0
+],
+"cau_hoi/9/noi_dau": [
+347,
+0,
+0
+],
+"chi_so/bai_hoc_nghiep": [
+0,
+0,
+0
+],
+"tru/bai_hoc_y_nghia/mo_ta": [
+0,
+0,
+0
+],
+"tru/ban_than_tam_ly/mo_ta": [
+0,
+0,
+0
+],
+"tru/su_nghiep_tien_bac/mo_ta": [
+0,
+0,
+0
+],
+"tru/thoi_diem_chu_ky/mo_ta": [
+0,
+0,
+0
+],
+"tru/tinh_cam_gia_dinh/mo_ta": [
+0,
+0,
+0
+]
+},
+"ngan": 202,
+"so_la": 2626,
+"so_tre": 0
+}

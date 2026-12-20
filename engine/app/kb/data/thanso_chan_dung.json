@@ -57,7 +57,7 @@
       },
       "tinh_cam": {
         "cach_yeu": "Yêu bằng sự chú tâm: nhớ chi tiết nhỏ, chăm lo cảm xúc, ở bên lặng lẽ.",
-        "can_duoc": "Được chắc chắn rằng mình được yêu — qua lời nói, sự có mặt, sự nhất quán.",
+        "can_duoc": "Được thấy rõ mình được yêu — qua lời nói, sự có mặt, sự nhất quán.",
         "diem_mu": "Dễ hoà tan vào người kia, quên mình muốn gì; giận mà không nói, rồi tổn thương âm ỉ.",
         "hop_kieu_nguoi": "Người ấm áp, nói rõ ràng, chủ động hỏi han mà không cần được đoán ý.",
         "dau_hieu_lech": "Khi số 2 bắt đầu 'thôi kệ' và không còn kể chuyện của mình — khoảng cách đang lớn dần.",
@@ -73,13 +73,13 @@
       },
       "bien_co": {
         "kieu_bien_co": "Bước ngoặt hay đến qua quan hệ: một cuộc chia tay, một lần bị phụ lòng, hoặc một người xuất hiện đúng lúc làm thay đổi hướng đi.",
-        "bai_hoc": "Nhạy cảm là món quà khi đi kèm ranh giới.",
+        "bai_hoc": "Nhạy cảm là điểm mạnh khi đi kèm ranh giới.",
         "cach_di_qua": "Khi mối quan hệ chao đảo, hãy hỏi 'mình cần gì?' trước khi hỏi 'người kia nghĩ gì?'."
       }
     },
     "3": {
       "tong_quan": {
-        "chan_dung": "Số 3 thường được mô tả là người mang niềm vui và ngôn từ: kể chuyện cuốn, nghĩ ra ý tưởng nhanh, làm không khí sáng lên. Bên dưới vẻ vô tư thường là một tâm hồn nhạy và dễ tự hoài nghi.",
+        "chan_dung": "Số 3 thường được mô tả là người mang niềm vui và ngôn từ: kể chuyện cuốn, nghĩ ra ý tưởng nhanh, làm không khí sáng lên. Bên dưới vẻ vô tư, họ thường nhạy cảm và dễ tự nghi ngờ mình.",
         "dong_luc": "Được thể hiện bản thân và được người khác đón nhận điều mình tạo ra.",
         "diem_manh": ["Diễn đạt, thuyết phục, truyền cảm hứng", "Sáng tạo, nhiều ý tưởng", "Lạc quan, dễ kết nối"],
         "diem_mu": ["Bắt đầu nhiều, hoàn thành ít khi hết hứng", "Dùng câu đùa để né chuyện nghiêm túc", "Phân tán năng lượng vào quá nhiều thứ"],
@@ -110,7 +110,7 @@
     },
     "4": {
       "tong_quan": {
-        "chan_dung": "Số 4 thường được mô tả là người xây nền: kỷ luật, đáng tin, làm từng bước chắc chắn. Họ không ồn ào, nhưng khi họ nói 'được' thì việc sẽ xong.",
+        "chan_dung": "Số 4 thường được mô tả là người xây nền: kỷ luật, đáng tin, làm chắc từng bước. Họ không ồn ào, nhưng khi họ nói 'được' thì việc sẽ xong.",
         "dong_luc": "Sự ổn định, trật tự và cảm giác mình đang xây một thứ bền lâu.",
         "diem_manh": ["Chăm chỉ, kiên trì, giữ lời", "Có hệ thống, làm việc chi tiết", "Thực tế, biết lường rủi ro"],
         "diem_mu": ["Cứng nhắc khi kế hoạch thay đổi", "Khó chấp nhận cách làm khác cách mình", "Làm việc quá sức vì nghĩ nghỉ ngơi là lười"],
@@ -227,9 +227,9 @@
         "tien_bac": "Thận trọng, đầu tư khi đã hiểu kỹ; đôi khi xem nhẹ tiền bạc vì thấy nó không quan trọng bằng tri thức."
       },
       "bien_co": {
-        "kieu_bien_co": "Bước ngoặt thường đến từ bên trong: một khủng hoảng niềm tin, một lần mất đi điều tưởng chắc chắn, buộc họ tìm lại ý nghĩa sống.",
+        "kieu_bien_co": "Bước ngoặt thường đến từ bên trong: một khủng hoảng niềm tin, một lần mất đi điều tưởng không bao giờ lung lay, buộc họ tìm lại ý nghĩa sống.",
         "bai_hoc": "Có những câu hỏi không có lời giải, chỉ có cách sống cùng.",
-        "cach_di_qua": "Khi mọi thứ đổ vỡ, cho mình thời gian lặng — nhưng đặt hạn để quay lại kết nối với người khác."
+        "cach_di_qua": "Khi mọi thứ chao đảo, cho mình thời gian lặng — nhưng đặt hạn để quay lại kết nối với người khác."
       }
     },
     "8": {
@@ -242,7 +242,7 @@
         "huong_lon": "Từ 'quyền lực để có' sang 'quyền lực để cho' — thành công bền khi nâng được người khác."
       },
       "tinh_cam": {
-        "cach_yeu": "Yêu bằng sự bảo bọc và cung cấp: lo đời sống vật chất, xây tương lai chắc chắn.",
+        "cach_yeu": "Yêu bằng sự bảo bọc và cung cấp: lo đời sống vật chất, xây tương lai ổn định.",
         "can_duoc": "Được tôn trọng, được tin vào năng lực, có người cùng chí hướng với tham vọng ấy.",
         "diem_mu": "Dễ coi tiền và quà là đủ thay lời yêu thương; khó nói 'anh/em cần em/anh'.",
         "hop_kieu_nguoi": "Người tự tin, có sự nghiệp riêng, không bị lấn át bởi cá tính mạnh.",
@@ -282,7 +282,7 @@
       },
       "cong_viec": {
         "the_manh": "Truyền cảm hứng, giảng dạy, nghệ thuật, hoạt động xã hội, nhìn bức tranh lớn.",
-        "moi_truong": "Có sứ mệnh rõ, tác động tới nhiều người, được làm điều mình tin.",
+        "moi_truong": "Có mục đích rõ, tác động tới nhiều người, được làm điều mình tin.",
         "vai_tro": "Người truyền lửa, người cố vấn, người đại diện cho giá trị chung.",
         "nghe": ["Giáo dục, đào tạo", "Tổ chức phi lợi nhuận, công tác xã hội", "Nghệ thuật, văn chương, điện ảnh", "Y tế, chữa lành", "Ngoại giao, quan hệ quốc tế"],
         "cai_bay": "Làm việc vì lý tưởng mà quên điều kiện sống; dễ kiệt sức hoặc vỡ mộng.",
@@ -297,14 +297,14 @@
     "11": {
       "tong_quan": {
         "chan_dung": "Số 11 là số cái, thường được mô tả như số 2 tăng cường: trực giác rất nhạy, có khả năng truyền cảm hứng, nhưng cũng mang căng thẳng thần kinh cao. Họ thấy những điều người khác chưa thấy, và đời buộc họ học cách sống với độ nhạy đó.",
-        "dong_luc": "Mang lại ánh sáng, ý nghĩa hoặc niềm tin cho người khác.",
+        "dong_luc": "Giúp người khác thấy ý nghĩa hoặc có thêm niềm tin.",
         "diem_manh": ["Trực giác, cảm nhận sâu sắc", "Truyền cảm hứng, có sức hút tinh thần", "Óc sáng tạo và tầm nhìn"],
         "diem_mu": ["Lo âu, căng thẳng, dễ quá tải cảm xúc", "Kỳ vọng rất cao vào bản thân rồi tự dằn vặt", "Khó đưa ý tưởng xuống đời thực"],
         "khi_cang_thang": "Bồn chồn, mất ngủ, dễ xúc động mạnh; có lúc nghi ngờ hoàn toàn chính mình.",
         "huong_lon": "Từ 'cảm nhận mọi thứ' sang 'chọn điều để cảm nhận' — độ nhạy cần được chăm như một nhạc cụ quý."
       },
       "tinh_cam": {
-        "cach_yeu": "Yêu sâu, gắn kết bằng tâm hồn; mong một mối quan hệ có ý nghĩa vượt trên đời thường.",
+        "cach_yeu": "Yêu sâu, cần hiểu nhau từ bên trong; mong một mối quan hệ có ý nghĩa vượt trên đời thường.",
         "can_duoc": "Được hiểu mà không bị coi là 'nhạy cảm quá', được an toàn cảm xúc.",
         "diem_mu": "Lý tưởng hoá người yêu; dễ tổn thương bởi chi tiết nhỏ và đọc ý quá mức.",
         "hop_kieu_nguoi": "Người điềm tĩnh, vững vàng, giúp họ 'tiếp đất' mà không dập tắt lý tưởng.",
@@ -315,19 +315,19 @@
         "the_manh": "Truyền cảm hứng, tư vấn, sáng tạo, làm việc cần trực giác và tầm nhìn.",
         "moi_truong": "Giàu ý nghĩa, ít xung đột gay gắt, tôn trọng sự sáng tạo.",
         "vai_tro": "Người định hướng tinh thần, người sáng tạo, người chữa lành.",
-        "nghe": ["Tư vấn, trị liệu tâm lý", "Nghệ thuật, âm nhạc, thiết kế", "Giảng dạy, diễn giả", "Truyền thông có sứ mệnh", "Nghiên cứu sáng tạo"],
+        "nghe": ["Tư vấn, trị liệu tâm lý", "Nghệ thuật, âm nhạc, thiết kế", "Giảng dạy, diễn giả", "Truyền thông vì cộng đồng", "Nghiên cứu sáng tạo"],
         "cai_bay": "Nhiều tầm nhìn nhưng khó triển khai; dễ kiệt sức trong môi trường cạnh tranh gắt.",
         "tien_bac": "Không giỏi chi tiết tiền bạc; cần một người hoặc công cụ quản lý đều đặn."
       },
       "bien_co": {
         "kieu_bien_co": "Bước ngoặt thường là những lần 'thức tỉnh': một trải nghiệm làm đổi hẳn cách nhìn đời, thường đi sau một giai đoạn căng thẳng lớn.",
-        "bai_hoc": "Độ nhạy là món quà khi có nền vững để đứng.",
+        "bai_hoc": "Độ nhạy là điểm mạnh khi có nền vững để đứng.",
         "cach_di_qua": "Trong giai đoạn chao đảo, giữ những thói quen thân thể đơn giản (ngủ, đi bộ, ăn đúng bữa) như mỏ neo."
       }
     },
     "22": {
       "tong_quan": {
-        "chan_dung": "Số 22 là số cái, thường được gọi là 'người kiến tạo lớn' — như số 4 mang tầm nhìn của số 11: muốn biến ý tưởng lớn thành công trình thật. Áp lực với chính mình thường rất cao.",
+        "chan_dung": "Số 22 là số cái, thường được gọi là 'người xây dựng lớn' — như số 4 mang tầm nhìn của số 11: muốn biến ý tưởng lớn thành công trình thật. Áp lực với chính mình thường rất cao.",
         "dong_luc": "Xây được điều có giá trị lâu dài cho nhiều người.",
         "diem_manh": ["Tầm nhìn lớn đi cùng óc thực tế", "Tổ chức, quản lý dự án quy mô", "Kiên định, chịu được áp lực dài hạn"],
         "diem_mu": ["Áp lực phải làm 'điều lớn' khiến khó bắt đầu", "Kiểm soát, ôm đồm", "Hy sinh đời sống cá nhân cho công việc"],
