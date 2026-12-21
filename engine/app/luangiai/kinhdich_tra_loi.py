@@ -240,7 +240,7 @@ def nguoi_kia(pt: dict | None, hc: dict, dt: dict) -> dict | None:
         # vế thứ hai không nhắc lại tên người kia khi vế đầu đã nói ("…phía người bạn đó đỡ bạn; phía ấy đang có thay đổi")
         mau_tt = kb.trang_thai_nguoi_kia(tt) or ""
         if nguoi.lower() in phan[0].lower():
-            mau_tt = mau_tt.replace(L("kd.tl.nk.mau_phia", "phía {nguoi}"), L("kd.tl.nk.phia_ay", "phía ấy")) \
+            mau_tt = mau_tt.replace(L("kd.tl.nk.mau_phia", "phía {nguoi}", nguoi="{nguoi}"), L("kd.tl.nk.phia_ay", "phía ấy")) \
                 .replace("{nguoi}", L("kd.tl.nk.ho", "họ"))
         phan.append(mau_tt.format(nguoi=nguoi))
     loi = "; ".join(p for p in phan if p)

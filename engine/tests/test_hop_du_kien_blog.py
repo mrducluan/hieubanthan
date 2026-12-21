@@ -36,7 +36,11 @@ def test_so_lieu_dot_2_phuong_tay():
     c = {x["ma"]: x for x in h.hop_cung_giap_ranh()["cung"]}
     assert [(n["thang"], n["ngay"]) for n in c["xu_nu"]["ngay_vao"]] == [(8, 22), (8, 23), (8, 24)]
     t = h.hop_tarot_nguoc()
-    assert t["tong_la"] == 78 and t["nghieng_nguoc"]["tien"] == 4 and len(t["nang_ma_nguoc_nhe_hon"]) == t["sac_thai_xuoi"]["nang"]
+    assert t["tong_la"] == 78 and t["nghieng_nguoc"]["tien"] == 3 and t["sac_thai_xuoi"]["nang"] == 15
+    # Waite 1910: 5 Gậy, 8 Kiếm ngược vẫn nặng → 13 / 15 lá nặng nhẹ đi khi ngược (bài blog nêu đúng hai lá này)
+    assert len(t["nang_ma_nguoc_nhe_hon"]) == 13
+    nhe = {x["id"] for x in t["nang_ma_nguoc_nhe_hon"]}
+    assert "gay_5" not in nhe and "kiem_8" not in nhe
     ln = h.hop_luu_nien()
     assert ln["so_vi_tri"] == 100 and sum(v["so_tuoi"] for v in ln["vung"]) == 100
     assert len(h.hop_tay_trai_phai()["trich"]) == 6                   # mọi câu trích là chuỗi con kho nguồn (script assert)

@@ -238,7 +238,7 @@
         "cong_viec": "Hợp việc nghiên cứu, tư vấn, đi lại, giao thương.",
         "gia_dao": "Nhà có người hay đi xa, hay học; tình cảm dễ bay bổng — giữ nếp gặp nhau mỗi tuần.",
         "suc_khoe": "Người ở nhìn chung ổn; sao sơn 1 sách xưa gắn với thận và tai — giữ nhịp sinh hoạt đều và khám định kỳ là đủ; lời này không thay lời bác sĩ.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng làm việc, phòng học, góc đọc sách",
       "luu_y": "Giữ ấm, đủ sáng; tránh ẩm thấp.",
@@ -259,11 +259,11 @@
     },
     "1-2": {
       "ten": "Nhất Nhị",
-      "y": "Thổ ép Thuỷ: chuyện trong nhà dễ nặng nề, trì trệ; người con giữa và người phụ nữ lớn trong nhà dễ mệt. Sơn tinh 1 (Nhất Bạch) nói về người ở: người ở sáng ý, hay đi lại, dễ có duyên; nhiều Thuỷ quá thì lạnh lẽo, trôi nổi; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Thổ ép Thuỷ: chuyện trong nhà dễ nặng nề, trì trệ; người con giữa và người phụ nữ lớn trong nhà dễ mệt. Sơn tinh 1 (Nhất Bạch) nói về người ở: người ở sáng ý, hay đi lại, dễ có duyên; nhiều Thuỷ quá thì lạnh lẽo, trôi nổi; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "huong_khac_son",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Người mẹ, người vợ dễ gánh nhiều việc mà ít ai thấy; chia việc nhà rõ ràng.",
         "suc_khoe": "Sơn tinh 1 sách xưa gắn với thận và tai: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -570,7 +570,7 @@
     },
     "2-2": {
       "ten": "Nhị Hắc trùng",
-      "y": "Hai sao Thổ nặng: cung ì, dễ mệt mỏi, uể oải; sách xưa khuyên giữ yên. Sơn tinh 2 (Nhị Hắc) nói về người ở: người lớn tuổi và phụ nữ trong nhà dễ mệt, uể oải; không khí nhà nặng nề; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Hai sao Thổ nặng: cung ì, dễ mệt mỏi, uể oải; sách xưa khuyên giữ yên. Sơn tinh 2 (Nhị Hắc) nói về người ở: người lớn tuổi và phụ nữ trong nhà dễ mệt, uể oải; không khí nhà nặng nề; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "ty_hoa",
       "linh_vuc": {
@@ -578,7 +578,7 @@
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người lớn tuổi và phụ nữ trong nhà dễ mệt, uể oải; không khí nhà nặng nề.",
         "suc_khoe": "Sơn tinh 2 sách xưa gắn với vùng bụng và tiêu hoá: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho, nhà vệ sinh",
       "luu_y": "Không nằm ngủ, không nấu ăn ở đây; thoáng khí, đủ sáng.",
@@ -685,7 +685,7 @@
         "cong_viec": "Không hợp mở việc mới ở phía này; giữ việc đang có cho gọn.",
         "gia_dao": "Người lớn tuổi trong nhà dễ mệt kéo dài; để các cụ ở phòng phía khác.",
         "suc_khoe": "Sơn tinh 2 sách xưa gắn với vùng bụng và tiêu hoá: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho, nhà vệ sinh, nơi không ở",
       "luu_y": "Không đặt cửa chính, bếp, giường; không động thổ ở cung này; giữ sạch và yên.",
@@ -803,7 +803,7 @@
         "cong_viec": "Hợp bất động sản, tài chính, việc tích luỹ dài hơi.",
         "gia_dao": "Trong nhà: người lớn tuổi và phụ nữ trong nhà dễ mệt, uể oải; không khí nhà nặng nề.",
         "suc_khoe": "Sơn tinh 2 sách xưa gắn với vùng bụng và tiêu hoá: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho của, phòng làm việc tài chính",
       "luu_y": "Giữ gọn, sạch. Giữ đủ sáng và thoáng.",
@@ -904,11 +904,11 @@
     },
     "3-2": {
       "ten": "Đấu ngưu sát",
-      "y": "Mộc chạm Thổ, sách gọi 'đấu ngưu': dễ cãi vã, bất hoà giữa người lớn với người trẻ, kiện tụng. Sơn tinh 3 (Tam Bích) nói về người ở: người ở hoạt bát, nói thẳng; dễ lời qua tiếng lại, nóng vội; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Mộc chạm Thổ, sách gọi 'đấu ngưu': dễ cãi vã, bất hoà giữa người lớn với người trẻ, kiện tụng. Sơn tinh 3 (Tam Bích) nói về người ở: người ở hoạt bát, nói thẳng; dễ lời qua tiếng lại, nóng vội; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "son_khac_huong",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Mẹ với con trai lớn, người già với người trẻ dễ lệch ý; nói chuyện ở phòng khác.",
         "suc_khoe": "Sơn tinh 3 sách xưa gắn với gan và chân: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -953,7 +953,7 @@
         "cong_viec": "Hợp khởi sự, việc cần sức bật; tránh việc nhiều tranh chấp.",
         "gia_dao": "Trong nhà: người ở hoạt bát, nói thẳng; dễ lời qua tiếng lại, nóng vội.",
         "suc_khoe": "Sơn tinh 3 sách xưa gắn với gan và chân: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng làm việc, phòng tập",
       "luu_y": "Khoá cửa cẩn thận; nói năng chừng mực.",
@@ -982,7 +982,7 @@
         "cong_viec": "Hợp dạy học, viết lách, ngoại giao, thương hiệu cá nhân.",
         "gia_dao": "Trong nhà: người ở hoạt bát, nói thẳng; dễ lời qua tiếng lại, nóng vội.",
         "suc_khoe": "Sơn tinh 3 sách xưa gắn với gan và chân: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng làm việc",
       "luu_y": "Giữ chuyện riêng kín đáo.",
@@ -1232,11 +1232,11 @@
     },
     "4-2": {
       "ten": "Nhị Tứ",
-      "y": "Mộc chạm Thổ: người phụ nữ lớn và người trẻ trong nhà dễ lệch ý; việc nhà lục đục nhẹ. Sơn tinh 4 (Tứ Lục) nói về người ở: người ở ham học, khéo giao thiệp; dễ bay bổng, sa đà chuyện tình cảm; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Mộc chạm Thổ: người phụ nữ lớn và người trẻ trong nhà dễ lệch ý; việc nhà lục đục nhẹ. Sơn tinh 4 (Tứ Lục) nói về người ở: người ở ham học, khéo giao thiệp; dễ bay bổng, sa đà chuyện tình cảm; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_bang",
       "quan_he": "son_khac_huong",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người ở ham học, khéo giao thiệp; dễ bay bổng, sa đà chuyện tình cảm.",
         "suc_khoe": "Sơn tinh 4 sách xưa gắn với hông, đùi và đường thở: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -1277,7 +1277,7 @@
         "cong_viec": "Hợp khởi sự, việc cần sức bật; tránh việc nhiều tranh chấp.",
         "gia_dao": "Trong nhà: người ở ham học, khéo giao thiệp; dễ bay bổng, sa đà chuyện tình cảm.",
         "suc_khoe": "Sơn tinh 4 sách xưa gắn với hông, đùi và đường thở: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng làm việc",
       "luu_y": "Giữ chuyện riêng kín đáo.",
@@ -1317,7 +1317,7 @@
         "cong_viec": "Hợp dạy học, viết lách, ngoại giao, thương hiệu cá nhân.",
         "gia_dao": "Trong nhà: người ở ham học, khéo giao thiệp; dễ bay bổng, sa đà chuyện tình cảm.",
         "suc_khoe": "Sơn tinh 4 sách xưa gắn với hông, đùi và đường thở: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng học, phòng làm việc",
       "luu_y": "Giữ ngăn nắp; chốt việc bằng văn bản.",
@@ -1567,7 +1567,7 @@
     },
     "5-2": {
       "ten": "Nhị Ngũ giao gia",
-      "y": "Hai Thổ nặng gặp nhau — cặp sách xưa coi là nặng nhất về sức khoẻ và hao tổn; cần tránh dùng làm chỗ ở chính. Sơn tinh 5 (Ngũ Hoàng) nói về người ở: người ở dễ mệt kéo dài, việc hay kẹt; cung này nên giữ yên, ít dùng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Hai Thổ nặng gặp nhau — cặp sách xưa coi là nặng nhất về sức khoẻ và hao tổn; cần tránh dùng làm chỗ ở chính. Sơn tinh 5 (Ngũ Hoàng) nói về người ở: người ở dễ mệt kéo dài, việc hay kẹt; cung này nên giữ yên, ít dùng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "ty_hoa",
       "linh_vuc": {
@@ -1575,7 +1575,7 @@
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Người lớn tuổi trong nhà dễ mệt kéo dài; để các cụ ở phòng phía khác.",
         "suc_khoe": "Sơn tinh 5 sách xưa gắn với sức bền chung của cả nhà: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho, nhà vệ sinh, nơi không ở",
       "luu_y": "Không đặt cửa chính, bếp, giường; không động thổ ở cung này; giữ sạch và yên.",
@@ -1680,7 +1680,7 @@
         "cong_viec": "Không hợp mở việc mới ở phía này; giữ việc đang có cho gọn.",
         "gia_dao": "Trong nhà: người ở dễ mệt kéo dài, việc hay kẹt; cung này nên giữ yên, ít dùng.",
         "suc_khoe": "Sơn tinh 5 sách xưa gắn với sức bền chung của cả nhà: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "nơi không ở, kho",
       "luu_y": "Không động thổ, không đặt cửa, bếp, giường; dọn sạch, để yên.",
@@ -1763,7 +1763,7 @@
         "cong_viec": "Hợp bất động sản, tài chính, việc tích luỹ dài hơi.",
         "gia_dao": "Trong nhà: người ở dễ mệt kéo dài, việc hay kẹt; cung này nên giữ yên, ít dùng.",
         "suc_khoe": "Sơn tinh 5 sách xưa gắn với sức bền chung của cả nhà: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho, phòng phụ",
       "luu_y": "Không động thổ lớn.",
@@ -1860,11 +1860,11 @@
     },
     "6-2": {
       "ten": "Nhị Lục",
-      "y": "Thổ sinh Kim: hợp người lớn tuổi, việc bất động sản, tích góp; khi suy thì đơn độc, bảo thủ. Sơn tinh 6 (Lục Bạch) nói về người ở: người trụ cột, người cha có uy; khi sao suy thì cứng nhắc, cô độc; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Thổ sinh Kim: hợp người lớn tuổi, việc bất động sản, tích góp; khi suy thì đơn độc, bảo thủ. Sơn tinh 6 (Lục Bạch) nói về người ở: người trụ cột, người cha có uy; khi sao suy thì cứng nhắc, cô độc; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_bang",
       "quan_he": "huong_sinh_son",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người trụ cột, người cha có uy; khi sao suy thì cứng nhắc, cô độc.",
         "suc_khoe": "Sơn tinh 6 sách xưa gắn với đầu, phổi và xương: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -2008,7 +2008,7 @@
         "cong_viec": "Hợp quản lý, pháp lý, việc cần uy tín; tránh ôm việc một mình.",
         "gia_dao": "Trong nhà: người trụ cột, người cha có uy; khi sao suy thì cứng nhắc, cô độc.",
         "suc_khoe": "Sơn tinh 6 sách xưa gắn với đầu, phổi và xương: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng người trụ cột, phòng làm việc",
       "luu_y": "Thêm mềm mại, màu ấm.",
@@ -2037,7 +2037,7 @@
         "cong_viec": "Hợp bán hàng, dịch vụ, giải trí; cẩn thận hợp đồng miệng.",
         "gia_dao": "Hai người cứng tính trong nhà dễ va nhau; đừng để cả hai cùng ngồi lâu ở phía này.",
         "suc_khoe": "Sơn tinh 6 sách xưa gắn với đầu, phổi và xương: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng ít dùng",
       "luu_y": "Giảm kim loại, vật nhọn; không đặt giường.",
@@ -2187,11 +2187,11 @@
     },
     "7-2": {
       "ten": "Nhị Thất đồng đạo",
-      "y": "Thổ sinh Kim nhưng 2 và 7 là 'số lửa tiên thiên': nóng nảy, miệng tiếng, cẩn thận bếp lửa, điện. Sơn tinh 7 (Thất Xích) nói về người ở: người ở hoạt ngôn, vui vẻ; dễ thị phi, miệng tiếng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Thổ sinh Kim nhưng 2 và 7 là 'số lửa tiên thiên': nóng nảy, miệng tiếng, cẩn thận bếp lửa, điện. Sơn tinh 7 (Thất Xích) nói về người ở: người ở hoạt ngôn, vui vẻ; dễ thị phi, miệng tiếng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "huong_sinh_son",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người ở hoạt ngôn, vui vẻ; dễ thị phi, miệng tiếng.",
         "suc_khoe": "Sơn tinh 7 sách xưa gắn với miệng, răng và họng: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -2344,7 +2344,7 @@
         "cong_viec": "Hợp quản lý, pháp lý, việc cần uy tín; tránh ôm việc một mình.",
         "gia_dao": "Hai người cứng tính trong nhà dễ va nhau; đừng để cả hai cùng ngồi lâu ở phía này.",
         "suc_khoe": "Sơn tinh 7 sách xưa gắn với miệng, răng và họng: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng ít dùng",
       "luu_y": "Giảm kim loại, vật nhọn; không đặt giường.",
@@ -2386,7 +2386,7 @@
         "cong_viec": "Hợp bán hàng, dịch vụ, giải trí; cẩn thận hợp đồng miệng.",
         "gia_dao": "Trong nhà: người ở hoạt ngôn, vui vẻ; dễ thị phi, miệng tiếng.",
         "suc_khoe": "Sơn tinh 7 sách xưa gắn với miệng, răng và họng: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng khách, phòng ăn",
       "luu_y": "Giữ lời, giữ tiền.",
@@ -2516,7 +2516,7 @@
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người ở điềm đạm, ổn định; con cái, người trẻ trong nhà được lợi.",
         "suc_khoe": "Sơn tinh 8 sách xưa gắn với tay, lưng và khớp: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho của, phòng làm việc tài chính",
       "luu_y": "Giữ gọn, sạch, đủ sáng và thoáng.",
@@ -2624,7 +2624,7 @@
         "cong_viec": "Không hợp mở việc mới ở phía này; giữ việc đang có cho gọn.",
         "gia_dao": "Trong nhà: người ở điềm đạm, ổn định; con cái, người trẻ trong nhà được lợi.",
         "suc_khoe": "Sơn tinh 8 sách xưa gắn với tay, lưng và khớp: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "kho, phòng phụ",
       "luu_y": "Không động thổ lớn.",
@@ -2719,7 +2719,7 @@
         "cong_viec": "Hợp bất động sản, tài chính, việc tích luỹ dài hơi.",
         "gia_dao": "Trong nhà: người ở điềm đạm, ổn định; con cái, người trẻ trong nhà được lợi.",
         "suc_khoe": "Người ở nhìn chung ổn; sao sơn 8 sách xưa gắn với tay, lưng và khớp — giữ nhịp sinh hoạt đều và khám định kỳ là đủ; lời này không thay lời bác sĩ.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng khách, phòng làm việc, phòng ngủ",
       "luu_y": "Giữ gọn, sáng, đủ thoáng.",
@@ -2808,11 +2808,11 @@
     },
     "9-2": {
       "ten": "Nhị Cửu",
-      "y": "Hoả nuôi Thổ nặng: cung nóng mà nặng, dễ bướng bỉnh, mệt mỏi kéo dài. Sơn tinh 9 (Cửu Tử) nói về người ở: người ở nổi bật, nhiệt tình; dễ nóng, vội, căng thẳng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+      "y": "Hoả nuôi Thổ nặng: cung nóng mà nặng, dễ bướng bỉnh, mệt mỏi kéo dài. Sơn tinh 9 (Cửu Tử) nói về người ở: người ở nổi bật, nhiệt tình; dễ nóng, vội, căng thẳng; hướng tinh 2 (Nhị Hắc) nói về tiền bạc, công việc: vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
       "nhom": "can_chu_dong",
       "quan_he": "son_sinh_huong",
       "linh_vuc": {
-        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn gọi sao 2 là sao bệnh nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
+        "tien_bac": "Vận 9 sao 2 là sinh khí nên tiền từ nhà đất, tích góp còn đà; sách xưa vẫn xếp sao 2 vào nhóm cần giữ sức nên mở rộng từng bước, để dành một khoản cho sức khoẻ.",
         "cong_viec": "Hợp việc chậm mà chắc: hậu cần, quản lý tài sản; tránh việc cần bứt tốc.",
         "gia_dao": "Trong nhà: người ở nổi bật, nhiệt tình; dễ nóng, vội, căng thẳng.",
         "suc_khoe": "Sơn tinh 9 sách xưa gắn với tim và mắt: nên chăm sóc phòng ngừa, nghỉ đủ và khám định kỳ — lời này không thay lời bác sĩ, không phải dự báo ốm đau.",
@@ -3087,7 +3087,7 @@
         "cong_viec": "Hợp việc cần nổi bật: truyền thông, công nghệ, sáng tạo, làm đẹp.",
         "gia_dao": "Trong nhà: người ở nổi bật, nhiệt tình; dễ nóng, vội, căng thẳng.",
         "suc_khoe": "Người ở nhìn chung ổn; sao sơn 9 sách xưa gắn với tim và mắt — giữ nhịp sinh hoạt đều và khám định kỳ là đủ; lời này không thay lời bác sĩ.",
-        "tam_ly": "Hai sao cùng hành nên nét của phía này dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
+        "tam_ly": "Phía này có hai nét giống nhau chồng lên nên dễ quá đà — vui thì vui quá, nặng thì nặng thêm; biết dừng là đủ."
       },
       "hop_cho": "phòng khách, phòng làm việc, cửa chính",
       "luu_y": "Đủ thoáng, tránh bí nóng.",

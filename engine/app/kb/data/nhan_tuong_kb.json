@@ -4839,10 +4839,10 @@
    "viec": "Mua hoặc giữ một chỗ ở lâu dài thay vì đổi liên tục.",
    "uu_tien": 1,
    "sach": {
-    "trich": "Địa Các phương đình vạn khoảnh điền.",
-    "nguon": "nhan_luan",
-    "y": "{\"trich\": \"Hài viên phong mãn, thị lập thành quần.\", \"nguon\": \"than_tuong_toan_bien\", \"y\": \"Cằm tròn, đầy đặn thì người giúp việc đứng hầu thành đàn (Thần Tướng Toàn Biên, cung Nô Bộc).\", \"han\": \"頦圓豐滿侍立成群\"}",
-    "han": "地閣方停萬頃田"
+    "trich": "Hài viên phong mãn, thị lập thành quần.",
+    "nguon": "than_tuong_toan_bien",
+    "y": "Cằm tròn, đầy đặn thì người giúp việc đứng hầu thành đàn (Thần Tướng Toàn Biên, cung Nô Bộc).",
+    "han": "頦圓豐滿侍立成群"
    }
   },
   "cam_nhon_lem": {

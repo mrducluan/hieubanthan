@@ -243,9 +243,9 @@ def _doan_an_toan(ch: dict) -> list[str]:
     """Lưu ý an toàn của cặp sao (lửa điện, nước, vật nhọn…) + luật nước vận 9 — lời nhắc chăm nhà, không dự báo."""
     ra = []                       # lời an toàn đã có hộp riêng (`_hop_an_toan`) → đoạn chỉ nói luật nước vận 9
     if ch.get("khong_dat_nuoc"):
-        ra.append(L("pt.ds.khong_nuoc", "Phía này không hợp đặt bể cá, thác nước hay đèn đỏ rực: sách xưa vận 9 chỉ đặt nước ở phía có hướng tinh 9, còn phía có sơn tinh 9 hay sao 5, sao 2 thì giữ yên và sạch."))
+        ra.append(L("pt.ds.khong_nuoc", "Phía này không hợp đặt bể cá, thác nước hay đèn đỏ rực: theo sách xưa, giai đoạn 2024–2043 chỉ phía đón được sao 9 về tiền bạc mới hợp đặt nước, còn phía này nên giữ yên và sạch."))
     elif ch.get("hop_dat_nuoc"):
-        ra.append(L("pt.ds.hop_nuoc", "Nếu bạn vốn thích bể cá nhỏ thì phía này là chỗ hợp theo sách xưa (hướng tinh 9 vận 9) — vẫn phải chăm nước sạch, không mua chỉ vì phong thuỷ."))
+        ra.append(L("pt.ds.hop_nuoc", "Nếu bạn vốn thích bể cá nhỏ thì phía này là chỗ hợp theo sách xưa (phía đón sao 9 về tiền bạc, giai đoạn 2024–2043) — vẫn phải chăm nước sạch, không mua chỉ vì phong thuỷ."))
     return ra
 
 

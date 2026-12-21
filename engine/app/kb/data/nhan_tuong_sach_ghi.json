@@ -8,14 +8,14 @@
   "tam_dinh_tran_ngan": [
    {
     "ten": "Phần trán ngắn, hẹp",
-    "han": "上停尖狹缺陷者主多刑厄之災妨剋父母",
-    "am": "Thượng đình tiêm hiệp khuyết hãm giả, chủ đa hình ách chi tai, phương khắc phụ mẫu",
-    "y": "{\"ten\": \"Phần trán ngắn, hẹp\", \"han\": \"如上停短削少年不利\", \"am\": \"Như thượng đình đoản tước, thiếu niên bất lợi\", \"y\": \"Sách ghi: phần trán ngắn và vạt thì thời trẻ không được thuận.\", \"nhom\": \"B\", \"chu_de\": \"cong_viec\", \"nguon\": \"lieu_trang_tuong_phap\", \"ham_y\": \"Nên chú ý đi chậm mà chắc ở những năm đầu, học thêm nghề cho vững.\", \"viec\": \"Chọn một kỹ năng cho việc hiện tại và học đều 20 phút mỗi ngày trong tháng này.\", \"sat\": true}",
-    "nhom": "C",
-    "chu_de": "gia_dinh",
-    "nguon": "than_tuong_toan_bien",
-    "ham_y": "Nên chú ý tự chăm mối dây với gia đình khi đã lớn, đừng để khoảng cách cũ kéo dài.",
-    "viec": "Tuần này gọi cho cha mẹ hoặc người đã nuôi mình một cuộc, không vì việc gì.",
+    "han": "如上停短削少年不利",
+    "am": "Như thượng đình đoản tước, thiếu niên bất lợi",
+    "y": "Sách ghi: phần trán ngắn và vạt thì thời trẻ không được thuận.",
+    "nhom": "B",
+    "chu_de": "cong_viec",
+    "nguon": "lieu_trang_tuong_phap",
+    "ham_y": "Nên chú ý đi chậm mà chắc ở những năm đầu, học thêm nghề cho vững.",
+    "viec": "Chọn một kỹ năng cho việc hiện tại và học đều 20 phút mỗi ngày trong tháng này.",
     "sat": true
    }
   ],
@@ -209,14 +209,14 @@
   "song_mui_thap": [
    {
     "ten": "Sống mũi thấp",
-    "han": "鼻梁無骨必夭壽沒",
-    "am": "Tị lương vô cốt tất yểu thọ một",
-    "y": "{\"ten\": \"Sống mũi thấp\", \"han\": \"鼻梁低小早年常有啾唧之災\", \"am\": \"Tị lương đê tiểu, tảo niên thường hữu thu tức chi tai\", \"y\": \"Sách ghi: sống mũi thấp, nhỏ thì thời trẻ hay gặp chuyện phiền nhỏ, lời ra tiếng vào.\", \"nhom\": \"B\", \"chu_de\": \"tinh_net\", \"nguon\": \"than_tuong_toan_bien\", \"ham_y\": \"Nên chú ý nói rõ, ghi lại các thoả thuận nhỏ để bớt chuyện lời qua tiếng lại.\", \"viec\": \"Tuần này, việc gì hứa với người khác thì nhắn lại một dòng cho rõ.\", \"sat\": true}",
-    "nhom": "C",
-    "chu_de": "suc_ben",
+    "han": "鼻梁低小早年常有啾唧之災",
+    "am": "Tị lương đê tiểu, tảo niên thường hữu thu tức chi tai",
+    "y": "Sách ghi: sống mũi thấp, nhỏ thì thời trẻ hay gặp chuyện phiền nhỏ, lời ra tiếng vào.",
+    "nhom": "B",
+    "chu_de": "tinh_net",
     "nguon": "than_tuong_toan_bien",
-    "ham_y": "Nên chú ý nếp ăn ngủ đều và đi khám định kỳ, nhất là đường hô hấp.",
-    "viec": "Tập thở sâu năm phút mỗi sáng trong một tuần.",
+    "ham_y": "Nên chú ý nói rõ, ghi lại các thoả thuận nhỏ để bớt chuyện lời qua tiếng lại.",
+    "viec": "Tuần này, việc gì hứa với người khác thì nhắn lại một dòng cho rõ.",
     "sat": true
    }
   ],

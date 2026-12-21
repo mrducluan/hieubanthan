@@ -2,9 +2,9 @@
  "_ghi_chu": "SEO-L4 — ngày đăng / sửa thật của từng trang kiến thức. KHÔNG sửa tay: chạy `python scripts/ngay_cap_nhat.py` sau khi sửa KB hoặc mã dựng trang.",
  "trang": {
   "bo_vi/an-duong": {
-   "bam": "22f55adf1d136cdf",
+   "bam": "1ded2046281eb967",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/chuan-dau": {
    "bam": "11f8fc35dd9a469e",
@@ -12,9 +12,9 @@
    "sua": "2026-11-24"
   },
   "bo_vi/dia-cac": {
-   "bam": "1ac675c15e86e7cf",
+   "bam": "aae620d9c5d622d8",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/dien-trach": {
    "bam": "c18a2bfcdd3a5a32",
@@ -22,9 +22,9 @@
    "sua": "2026-11-13"
   },
   "bo_vi/khuon-mat-tong-the": {
-   "bam": "1a4a20055c774a12",
+   "bam": "0507d3db4afd6255",
    "dang": "2026-11-06",
-   "sua": "2026-11-15"
+   "sua": "2026-12-21"
   },
   "bo_vi/lan-dai": {
    "bam": "6e373f682cf949c5",
@@ -32,14 +32,14 @@
    "sua": "2026-11-24"
   },
   "bo_vi/le-duong": {
-   "bam": "52de615c56e1d454",
+   "bam": "3dbaa27fe028479e",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/long-may": {
-   "bam": "0579e80bcc96c511",
+   "bam": "7f9aba6f27d1fbbf",
    "dang": "2026-11-06",
-   "sua": "2026-12-16"
+   "sua": "2026-12-21"
   },
   "bo_vi/luong-quyen": {
    "bam": "e15184b8a81fdf56",
@@ -47,14 +47,14 @@
    "sua": "2026-11-15"
   },
   "bo_vi/mat": {
-   "bam": "3e609fe4bba6ece8",
+   "bam": "3fb7eab4f23c97b4",
    "dang": "2026-11-06",
-   "sua": "2026-12-16"
+   "sua": "2026-12-21"
   },
   "bo_vi/mieng": {
-   "bam": "f93ee0fd6b1d0a20",
+   "bam": "831417afd5a1911c",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/ngu-vi": {
    "bam": "6174cc685aeaaea1",
@@ -62,9 +62,9 @@
    "sua": "2026-11-14"
   },
   "bo_vi/nhan-trung": {
-   "bam": "d08ec9c19e8d922d",
+   "bam": "3c05f73945da7ab9",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/nhat-giac": {
    "bam": "61e25bc037e265d4",
@@ -77,9 +77,9 @@
    "sua": "2026-12-16"
   },
   "bo_vi/no-boc": {
-   "bam": "72cdbffe789b63db",
+   "bam": "e223f19532b380b0",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/phap-lenh": {
    "bam": "8239d77977c94cf6",
@@ -87,19 +87,19 @@
    "sua": "2026-11-24"
   },
   "bo_vi/son-can": {
-   "bam": "366c38865e4456c6",
+   "bam": "8d735c138fb4c430",
    "dang": "2026-11-06",
-   "sua": "2026-12-16"
+   "sua": "2026-12-21"
   },
   "bo_vi/tai": {
-   "bam": "797139585952a23e",
+   "bam": "c22a26772d885428",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/thien-dinh": {
-   "bam": "25818adc7aca2e57",
+   "bam": "a8b3ace04fd21dfc",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-21"
   },
   "bo_vi/thien-thuong": {
    "bam": "4e20d8c102c533ce",
@@ -487,14 +487,14 @@
    "sua": "2026-11-16"
   },
   "dau_hieu/bep-doi-dien-cua-chinh": {
-   "bam": "df342d54a98f3a3b",
+   "bam": "b97aa1942aded8ae",
    "dang": "2026-10-26",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "dau_hieu/cau-thang-doi-dien-cua-chinh": {
-   "bam": "0e1fc143272a1e12",
+   "bam": "7682c6cf2e8552cd",
    "dang": "2026-10-26",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "dau_hieu/cau-thang-o-giua-nha": {
    "bam": "8afa358c6394f05d",
@@ -527,14 +527,14 @@
    "sua": "2026-11-16"
   },
   "dau_hieu/dieu-hoa-quat-tran-thoi-thang-vao-ban-tho": {
-   "bam": "7ca12905a4bf2cc1",
+   "bam": "a08670e00634ccce",
    "dang": "2026-10-26",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "dau_hieu/duong-dam-thang-vao-nha": {
-   "bam": "7e6c8de39acf13f4",
+   "bam": "f08809ef70441048",
    "dang": "2026-10-26",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "dau_hieu/giuong-ban-duoi-xa-ngang": {
    "bam": "98fc2254bb82dae4",
@@ -577,9 +577,9 @@
    "sua": "2026-11-16"
   },
   "dau_hieu/nha-ve-sinh-o-giua-nha": {
-   "bam": "e56d00e281cff0d8",
+   "bam": "cdb14fed89ecc8e2",
    "dang": "2026-10-26",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "dau_hieu/phong-ngu-tren-bep": {
    "bam": "808aaa2197c32e21",
@@ -592,9 +592,9 @@
    "sua": "2026-11-16"
   },
   "en_la_bai/ace-of-cups": {
-   "bam": "8bb74427d54f425e",
+   "bam": "642121dd6cdcdec4",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/ace-of-pentacles": {
    "bam": "d9818fec179e6995",
@@ -602,14 +602,14 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/ace-of-swords": {
-   "bam": "797006f1e0ae4261",
+   "bam": "2edcef5ddafb23a4",
    "dang": "2026-11-09",
-   "sua": "2026-12-09"
+   "sua": "2026-12-21"
   },
   "en_la_bai/ace-of-wands": {
-   "bam": "b48677fa544cd7f3",
+   "bam": "95d1115ec3b0aa8e",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/death": {
    "bam": "1dad4eb8fdea837b",
@@ -617,9 +617,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/eight-of-cups": {
-   "bam": "eae479dd1cdb059d",
+   "bam": "be1d888136127d0c",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/eight-of-pentacles": {
    "bam": "4c0e74e22e96b803",
@@ -627,9 +627,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/eight-of-swords": {
-   "bam": "9651f10c5212eabf",
+   "bam": "61288d908ee146be",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/eight-of-wands": {
    "bam": "cdbc86fb80082b32",
@@ -642,19 +642,19 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/five-of-pentacles": {
-   "bam": "656361326f989584",
+   "bam": "def56f8fb46adddd",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/five-of-swords": {
-   "bam": "df060902ee462df8",
+   "bam": "95cb678a04dd8b20",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/five-of-wands": {
-   "bam": "e7ab8c7ca2069af4",
+   "bam": "3f6cecce133aa3ab",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/four-of-cups": {
    "bam": "8c82763b37ae501b",
@@ -667,9 +667,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/four-of-swords": {
-   "bam": "23250e6bfa7e89e9",
+   "bam": "ffb6d5a0d0a1a835",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/four-of-wands": {
    "bam": "e021009d72f8a7d8",
@@ -677,9 +677,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/judgement": {
-   "bam": "e70db86d65d80a74",
+   "bam": "d52b28aaf052b92d",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/justice": {
    "bam": "f25845aa8fb7f6c8",
@@ -687,14 +687,14 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/king-of-cups": {
-   "bam": "9b672c1c021bbda7",
+   "bam": "44b646990c532bab",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/king-of-pentacles": {
-   "bam": "fbdcd4ec5d743731",
+   "bam": "18e71a6629308acb",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/king-of-swords": {
    "bam": "eb7b6bdbb64f3752",
@@ -702,14 +702,14 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/king-of-wands": {
-   "bam": "c789aa45926f8800",
+   "bam": "902ee0dbab22a9d1",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/knight-of-cups": {
-   "bam": "e81152def153534a",
+   "bam": "afebeb6eabe4433c",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/knight-of-pentacles": {
    "bam": "21c7af1b52471069",
@@ -717,39 +717,39 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/knight-of-swords": {
-   "bam": "f8f4fcaadc387b82",
+   "bam": "8ff42b38a8c47b61",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/knight-of-wands": {
-   "bam": "0e34cf2bd66c66bb",
+   "bam": "573d2fb05856fd3d",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/nine-of-cups": {
-   "bam": "94d5d179528e2262",
+   "bam": "9d7e621c935c9e7c",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/nine-of-pentacles": {
-   "bam": "17a4ce0c87ccff26",
+   "bam": "bfb9d7c3511a5e0b",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/nine-of-swords": {
-   "bam": "88e694a002c7f98c",
+   "bam": "01df9a4b71f48324",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/nine-of-wands": {
-   "bam": "a173b497a6e3cfaf",
+   "bam": "01fa7bfc85bd86ba",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/page-of-cups": {
-   "bam": "431cd01f2b4f5fd7",
+   "bam": "f77278dcecf51c30",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/page-of-pentacles": {
    "bam": "b17388b1025028f6",
@@ -757,9 +757,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/page-of-swords": {
-   "bam": "912988942c29d861",
+   "bam": "c54ef7a5499442f3",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/page-of-wands": {
    "bam": "88875d9df8ed3756",
@@ -767,24 +767,24 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/queen-of-cups": {
-   "bam": "9ae0706e078aabe2",
+   "bam": "be8d9b08b0002b50",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/queen-of-pentacles": {
-   "bam": "5d715dd7a7e8d7b5",
+   "bam": "99eb663a3a6be447",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/queen-of-swords": {
-   "bam": "b3f27eb0beae98a4",
+   "bam": "fef6f15598a97c62",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/queen-of-wands": {
-   "bam": "14453ce093241ade",
+   "bam": "4b8a31b44d69d169",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/seven-of-cups": {
    "bam": "7bac472fb07eb55a",
@@ -797,9 +797,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/seven-of-swords": {
-   "bam": "30e5466add1475b8",
+   "bam": "097c99c6e7ae255a",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/seven-of-wands": {
    "bam": "199e963f0da990ce",
@@ -807,29 +807,29 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/six-of-cups": {
-   "bam": "14b4d630b35b88b2",
+   "bam": "59339b0aad96e305",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/six-of-pentacles": {
-   "bam": "882c2fb38c870026",
+   "bam": "d8ad7c77b1fbe843",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/six-of-swords": {
-   "bam": "206264dfe87d89d8",
+   "bam": "0e0e499250fd1ec4",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/six-of-wands": {
-   "bam": "c58db634eec547e1",
+   "bam": "924aee0a308d8e5c",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/strength": {
-   "bam": "0cc562b10728bc9a",
+   "bam": "b46d393a8f53ae3b",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/temperance": {
    "bam": "ecbb5c0934226c22",
@@ -847,24 +847,24 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/ten-of-swords": {
-   "bam": "27bff3a7ad397ce2",
+   "bam": "61529d2cd972e7c9",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/ten-of-wands": {
-   "bam": "bb40613d19281f8b",
+   "bam": "0822a2ffcd0640a0",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-chariot": {
-   "bam": "1bad76680c492810",
+   "bam": "dc97e8b118e3af6d",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-devil": {
-   "bam": "b29578cfd5ce1847",
+   "bam": "4e798ae1e50a38a8",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-emperor": {
    "bam": "f1dcbf647c1dfcc4",
@@ -882,9 +882,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/the-hanged-man": {
-   "bam": "c7b6be2226cac053",
+   "bam": "7c1bb5a4c45839e3",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-hermit": {
    "bam": "b04e2f806c2a0e28",
@@ -892,14 +892,14 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/the-hierophant": {
-   "bam": "e5bd5ee477da998f",
+   "bam": "89598326cb03f429",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-high-priestess": {
-   "bam": "0aae70356c023961",
+   "bam": "2d0b1e71e37ed1c0",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-lovers": {
    "bam": "a867a1276d672847",
@@ -917,29 +917,29 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/the-star": {
-   "bam": "7d74ecac03756de0",
+   "bam": "b8c6fd0e5925c1ea",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-sun": {
-   "bam": "4783e4a5969b3e45",
+   "bam": "d8928fe774a1db6d",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-tower": {
-   "bam": "8f95cf3ae872ad22",
+   "bam": "e0c6789f1fc5d31f",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/the-world": {
-   "bam": "187feeb65e74667f",
+   "bam": "9a321e44009d34a1",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/three-of-cups": {
-   "bam": "711f5fa0d753ebe0",
+   "bam": "f5c04d9f53593a7f",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/three-of-pentacles": {
    "bam": "b9ea5392988c42be",
@@ -947,14 +947,14 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/three-of-swords": {
-   "bam": "87ed156a4ddb6eb4",
+   "bam": "383684b59a2c6152",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/three-of-wands": {
-   "bam": "5cf3b82e8c035565",
+   "bam": "6e6d05f7e41fa1b9",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/two-of-cups": {
    "bam": "1af8e252301ee5b6",
@@ -967,9 +967,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/two-of-swords": {
-   "bam": "ad01bcc61599505e",
+   "bam": "65ee7560c602de49",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_la_bai/two-of-wands": {
    "bam": "da38642d047f05f8",
@@ -977,9 +977,9 @@
    "sua": "2026-12-08"
   },
   "en_la_bai/wheel-of-fortune": {
-   "bam": "2fdfd304cc7994d2",
+   "bam": "75662d02189652e8",
    "dang": "2026-11-09",
-   "sua": "2026-12-08"
+   "sua": "2026-12-21"
   },
   "en_so/1": {
    "bam": "c9c93f76d7fd0402",
@@ -1287,19 +1287,19 @@
    "sua": "2026-11-16"
   },
   "la_bai/10-gay": {
-   "bam": "18f5d298d027fee6",
+   "bam": "75729769392eec76",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/10-kiem": {
-   "bam": "6083c970e81c365e",
+   "bam": "ccce219c09ab3f24",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/10-tien": {
-   "bam": "4044044792290f2a",
+   "bam": "dbe83a471c5dd090",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/2-coc": {
    "bam": "7bd374e5cade58b0",
@@ -1312,9 +1312,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/2-kiem": {
-   "bam": "fa49a30315a65c6f",
+   "bam": "dd45015483b7f3b9",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/2-tien": {
    "bam": "67eb37a652bd6c23",
@@ -1322,19 +1322,19 @@
    "sua": "2026-11-16"
   },
   "la_bai/3-coc": {
-   "bam": "fb990e01b51ce359",
+   "bam": "2899ee175fb7d0ff",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/3-gay": {
-   "bam": "6309a46e12dd58b7",
+   "bam": "e521bdad6b92c1f8",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/3-kiem": {
-   "bam": "923cceca4ac22fcb",
+   "bam": "f369660fb99002b9",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/3-tien": {
    "bam": "cb1ea43813c81f0f",
@@ -1352,9 +1352,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/4-kiem": {
-   "bam": "8b5a08d0387d084a",
+   "bam": "1e38af9f0ac01a6a",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/4-tien": {
    "bam": "98115aff828788d1",
@@ -1362,69 +1362,69 @@
    "sua": "2026-11-16"
   },
   "la_bai/5-coc": {
-   "bam": "4970552e90df8477",
+   "bam": "ee7520e2ec5fa057",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/5-gay": {
-   "bam": "0e27891fc79e9df7",
+   "bam": "a35526adb95673c4",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/5-kiem": {
-   "bam": "3582ba817e4629be",
+   "bam": "7e6ed3fd2ecb42b9",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/5-tien": {
-   "bam": "2cdd1c0dedb6b5dc",
+   "bam": "a166e65987393d4e",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/6-coc": {
-   "bam": "81750902ede0849d",
+   "bam": "f8ec7b79626fc369",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/6-gay": {
-   "bam": "a219ee88396b6b81",
+   "bam": "69eb87f22ea2e83a",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/6-kiem": {
-   "bam": "8013fc51ee09d912",
+   "bam": "06eb06eb0062ebe5",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/6-tien": {
-   "bam": "e4adfec42cd5f7a4",
+   "bam": "5de896c07159378e",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/7-coc": {
-   "bam": "1cdc1b00d93ea58f",
+   "bam": "a7e9f0b48a9676d2",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/7-gay": {
-   "bam": "c4ab9fd7caa836d4",
+   "bam": "dc6f2bca53c558cf",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/7-kiem": {
-   "bam": "5a4b1c44953cfbb4",
+   "bam": "a8c681d2bf72d89e",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/7-tien": {
-   "bam": "a79e26c06c525930",
+   "bam": "12c4622535df0f38",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/8-coc": {
-   "bam": "e89baebf2eca8600",
+   "bam": "a63eb033109e9203",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/8-gay": {
    "bam": "d49ed2950d9d8d5c",
@@ -1432,9 +1432,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/8-kiem": {
-   "bam": "1c12580fd2acc3dc",
+   "bam": "3c355f4344d3436f",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/8-tien": {
    "bam": "f6722b0512bb2843",
@@ -1442,29 +1442,29 @@
    "sua": "2026-11-16"
   },
   "la_bai/9-coc": {
-   "bam": "2dbdc91005828ae8",
+   "bam": "c152615cd16e6fdf",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/9-gay": {
-   "bam": "d25ea82bf2349a08",
+   "bam": "178ed14ee182bded",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/9-kiem": {
-   "bam": "2fa711c8911dba8c",
+   "bam": "f8d125a27361f39c",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/9-tien": {
-   "bam": "932d7c661a5b56bd",
+   "bam": "c3e151ceb93a40f5",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/ac-quy": {
-   "bam": "2442e48ff6c4e562",
+   "bam": "230aec272a4cda85",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/an-si": {
    "bam": "5bb0b89d692facfc",
@@ -1472,29 +1472,29 @@
    "sua": "2026-11-16"
   },
   "la_bai/at-coc": {
-   "bam": "75bf5f34410caf63",
+   "bam": "94aef458e9c79c2f",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/at-gay": {
-   "bam": "599e90eb2b0a6789",
+   "bam": "bc772dd176e22838",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/at-kiem": {
-   "bam": "15c1196694043f51",
+   "bam": "9e87b1575b7eabda",
    "dang": "2026-11-07",
-   "sua": "2026-12-09"
+   "sua": "2026-12-21"
   },
   "la_bai/at-tien": {
-   "bam": "d10650235db27af9",
+   "bam": "8a0edcd03824b3cb",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/banh-xe-van-menh": {
-   "bam": "6112fb39ad4efba8",
+   "bam": "65d88c5929a360ee",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/chang-kho": {
    "bam": "d121cdc1c725a82e",
@@ -1502,9 +1502,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/co-xe": {
-   "bam": "a97b5cc92e967f63",
+   "bam": "3115e58b06529e27",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/cong-ly": {
    "bam": "87fda8bd0a6da89a",
@@ -1512,89 +1512,89 @@
    "sua": "2026-11-16"
   },
   "la_bai/giao-hoang": {
-   "bam": "4b8472a65d579adc",
+   "bam": "559bdb2a0747748e",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hiep-si-coc": {
-   "bam": "8d6bbb9258630ed0",
+   "bam": "ccf3046983534377",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hiep-si-gay": {
-   "bam": "74c6714ccaf2df32",
+   "bam": "69843ca74fedb2be",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hiep-si-kiem": {
-   "bam": "56fda3e0ad374eaf",
+   "bam": "706318981c9319b1",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hiep-si-tien": {
-   "bam": "8809f3383f18d606",
+   "bam": "207f53c1916119ca",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-de": {
-   "bam": "5bc96391dee8aadb",
+   "bam": "4ca8c92b7cd9e413",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-hau": {
-   "bam": "1e9b4b8ab027cad4",
+   "bam": "e8645414c33be9f2",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-hau-coc": {
-   "bam": "2c544e8c8b8b5788",
+   "bam": "af92f88edc81ccb0",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-hau-gay": {
-   "bam": "cdaaee4e6499b648",
+   "bam": "09506de5572a479a",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-hau-kiem": {
-   "bam": "5159717d571ea2bf",
+   "bam": "713d2a945370e379",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/hoang-hau-tien": {
-   "bam": "590c42dd735271c4",
+   "bam": "4911614a4c9461d2",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/mat-trang": {
-   "bam": "79c155695c558131",
+   "bam": "0714f6dded1712da",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/mat-troi": {
-   "bam": "df2f3593fed6828f",
+   "bam": "2b4d1ef91bb52ddd",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/ngoi-sao": {
-   "bam": "db104a79b0f53488",
+   "bam": "33376f3cfe966a64",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/nguoi-treo-nguoc": {
-   "bam": "2e1b4dbec03d6694",
+   "bam": "a561ab02b5fdb817",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/nu-tu-te": {
-   "bam": "206895725499179a",
+   "bam": "04a867fcabf8b774",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/phan-xet": {
-   "bam": "e0187a68da93de0f",
+   "bam": "97b3030dedb054e6",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/phap-su": {
    "bam": "6dc4b56ba2ecf646",
@@ -1602,19 +1602,19 @@
    "sua": "2026-11-16"
   },
   "la_bai/suc-manh": {
-   "bam": "734aa4de87f6c557",
+   "bam": "46915dd62fcf102d",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/thap": {
-   "bam": "275e279a78f79e24",
+   "bam": "e4d7891e69eeec75",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/the-gioi": {
-   "bam": "6a7f37cd30bc442c",
+   "bam": "1791c4f4c7248d5e",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/tiet-do": {
    "bam": "8877c01967442882",
@@ -1622,9 +1622,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/tieu-dong-coc": {
-   "bam": "a570ca043d8493f6",
+   "bam": "872b218cceb58de9",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/tieu-dong-gay": {
    "bam": "c444fc1e61f319b0",
@@ -1632,9 +1632,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/tieu-dong-kiem": {
-   "bam": "9cc4df827f775cba",
+   "bam": "4792c9d0cf5491b9",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/tieu-dong-tien": {
    "bam": "38d96753eda663a8",
@@ -1652,14 +1652,14 @@
    "sua": "2026-11-16"
   },
   "la_bai/vua-coc": {
-   "bam": "2790dba3ce8b793f",
+   "bam": "eadf8155efac9811",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/vua-gay": {
-   "bam": "56aa9f35ab263b60",
+   "bam": "98399c44b241a8a1",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "la_bai/vua-kiem": {
    "bam": "edcb90a45394a4a7",
@@ -1667,9 +1667,9 @@
    "sua": "2026-11-16"
   },
   "la_bai/vua-tien": {
-   "bam": "c193780b84877b3e",
+   "bam": "f0e49a0008f6b235",
    "dang": "2026-11-07",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "menh_nam/sinh-nam-1950-menh-gi": {
    "bam": "af72d09e7489ae2d",
@@ -2242,24 +2242,24 @@
    "sua": "2026-11-16"
   },
   "que/que-10-ly": {
-   "bam": "e378a3ba3f4561bd",
+   "bam": "e903594d669a33b0",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-11-thai": {
-   "bam": "3cdf5d231c5c7f70",
+   "bam": "e4eba5ccf4a5cab4",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-12-bi": {
-   "bam": "210009385b827314",
+   "bam": "982d5182cebf1775",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-13-dong-nhan": {
-   "bam": "29a8983fc0599d5e",
+   "bam": "3a89d84291390226",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-14-dai-huu": {
    "bam": "fc9e08a88d76da7e",
@@ -2267,19 +2267,19 @@
    "sua": "2026-11-16"
   },
   "que/que-15-khiem": {
-   "bam": "fa83a639d5f387ae",
+   "bam": "295f2f854da056e3",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-16-du": {
-   "bam": "f39e27408de6394d",
+   "bam": "d5b2eae57e3df257",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-17-tuy": {
-   "bam": "b13047cdfc76fce1",
+   "bam": "3a8a8e2d0aff8fb3",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-18-co": {
    "bam": "e4c8fa9edd07be05",
@@ -2287,14 +2287,14 @@
    "sua": "2026-11-16"
   },
   "que/que-19-lam": {
-   "bam": "77189a31217ed2a5",
+   "bam": "2937aa9a8db6df74",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-2-khon": {
-   "bam": "4045e5431247b9d0",
+   "bam": "d6f16e47e1080b04",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-20-quan": {
    "bam": "7cb3fc6813a4ab78",
@@ -2312,14 +2312,14 @@
    "sua": "2026-11-16"
   },
   "que/que-23-bac": {
-   "bam": "beecf18215428d12",
+   "bam": "e883d33865b9ef1b",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-24-phuc": {
-   "bam": "16ae01b0c5592263",
+   "bam": "82633682ef479631",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-25-vo-vong": {
    "bam": "33152b1d9269ae8b",
@@ -2327,9 +2327,9 @@
    "sua": "2026-11-16"
   },
   "que/que-26-dai-suc": {
-   "bam": "0799933bd423549c",
+   "bam": "f20e03d428ba4ec2",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-27-di": {
    "bam": "6e517bbf2af1c4fd",
@@ -2347,9 +2347,9 @@
    "sua": "2026-11-16"
   },
   "que/que-3-truan": {
-   "bam": "fa97cf5c26bd06c4",
+   "bam": "dd400f39181aeb85",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-30-ly": {
    "bam": "cc9918ef4ebfb3b6",
@@ -2357,9 +2357,9 @@
    "sua": "2026-11-16"
   },
   "que/que-31-ham": {
-   "bam": "6f586dd1b317ff9a",
+   "bam": "e6f140cf75d8f9be",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-32-hang": {
    "bam": "455b7db2779c7e4b",
@@ -2372,19 +2372,19 @@
    "sua": "2026-11-16"
   },
   "que/que-34-dai-trang": {
-   "bam": "f45b41be144cdd9a",
+   "bam": "7eac277dbcec6569",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-35-tan": {
-   "bam": "f767020f15107df8",
+   "bam": "24807a962771920e",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-36-minh-di": {
-   "bam": "9d588cfa6d65cc27",
+   "bam": "a8fdb0627574063c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-37-gia-nhan": {
    "bam": "72b759f3b691420f",
@@ -2412,29 +2412,29 @@
    "sua": "2026-11-16"
   },
   "que/que-41-ton": {
-   "bam": "d6c5ac194bcdb11d",
+   "bam": "755ae5063d26aeb1",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-42-ich": {
-   "bam": "f3ee5caa72214b4c",
+   "bam": "7ab0dbc494c799b3",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-43-quai": {
-   "bam": "2fbfe335e0906023",
+   "bam": "f237cf8111718fe5",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-44-cau": {
-   "bam": "3af6bbbf70e51bff",
+   "bam": "e852240001848fc3",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-45-tuy": {
-   "bam": "e2f378f9bd12e9c8",
+   "bam": "ea4890b0445d0392",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-46-thang": {
    "bam": "1605a7c040ed7fc8",
@@ -2442,9 +2442,9 @@
    "sua": "2026-11-16"
   },
   "que/que-47-khon": {
-   "bam": "bcf42aa2b6be1e6c",
+   "bam": "aa51e74956d102b6",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-48-tinh": {
    "bam": "981555e93be8ac40",
@@ -2452,14 +2452,14 @@
    "sua": "2026-11-16"
   },
   "que/que-49-cach": {
-   "bam": "cab961fe579bfe2f",
+   "bam": "d2cd3c9d6a070f04",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-5-nhu": {
-   "bam": "92c1d2cb5db34a5c",
+   "bam": "c86e1ae9e1290718",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-50-dinh": {
    "bam": "7372ecc381c27825",
@@ -2477,9 +2477,9 @@
    "sua": "2026-11-16"
   },
   "que/que-53-tiem": {
-   "bam": "0690cc0e9d3078ae",
+   "bam": "16120ffe98d32056",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-54-quy-muoi": {
    "bam": "9f60b77a536e9f66",
@@ -2492,29 +2492,29 @@
    "sua": "2026-11-16"
   },
   "que/que-56-lu": {
-   "bam": "d71afa564734edd7",
+   "bam": "7921c92a24d2e970",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-57-ton": {
-   "bam": "1741279937ecb714",
+   "bam": "a958f9e65f0afebd",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-58-doai": {
-   "bam": "9f750aa51ddc8a76",
+   "bam": "2c2ef0b7cc940bd9",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-59-hoan": {
-   "bam": "dc9da5fa0303fb66",
+   "bam": "f3ef5a3c1774d3fb",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-6-tung": {
-   "bam": "2b00547b99cce82f",
+   "bam": "3f5ea3e2d584739a",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-60-tiet": {
    "bam": "c9fe056552c330ab",
@@ -2522,19 +2522,19 @@
    "sua": "2026-11-16"
   },
   "que/que-61-trung-phu": {
-   "bam": "75524bcfd2eb678f",
+   "bam": "739c577c8d449973",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-62-tieu-qua": {
-   "bam": "07110f859b19284f",
+   "bam": "a74d0f36576ae7dd",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-63-ky-te": {
-   "bam": "a5ad39b4592076a7",
+   "bam": "712e4319fa7fd05c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-64-vi-te": {
    "bam": "cdc615de380c40f3",
@@ -2542,9 +2542,9 @@
    "sua": "2026-11-16"
   },
   "que/que-7-su": {
-   "bam": "ccf208d8420e9748",
+   "bam": "5c4e26f4f50277fe",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-21"
   },
   "que/que-8-ty": {
    "bam": "5008bee2d5ec6ef1",
