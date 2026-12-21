@@ -205,7 +205,7 @@
  "thanso.vi_tri.linh_hon": "Soul Urge",
  "thanso.vi_tri.nhan_cach": "Personality",
  "thanso.kc.cau_hoi": "Which of these traits do you see in yourself? Tick the ones that are true for you.",
- "thanso.kc.khop": "Number {so} fits you fairly well. The big direction of this number: {huong}",
+ "thanso.kc.khop": "Number {so} fits you fairly well — the traits you just ticked are this number's main ones.",
  "thanso.kc.mot_phan_khac": "Partly true. Another of your numbers may be stronger on this side — read {khac} as well.",
  "thanso.kc.mot_phan": "Partly true — this number's traits are present but are not your main ones.",
  "thanso.kc.chua_khop": "Not quite you—and that is completely fine; a number is a mirror, not a mold. If people usually call you by another name, try adding it to your profile.",

@@ -309,7 +309,7 @@ def _kiem_chung(vi_tri: str, so: int, chinh: dict) -> dict | None:
         "net": [{"loai": "manh", "chu": x} for x in cd["diem_manh"][:3]] + [{"loai": "mu", "chu": x} for x in cd["diem_mu"][:3]],
         "nguong": {"khop": 4, "mot_phan": 2},
         "ket_qua": {
-            "khop": L("thanso.kc.khop", "Số {so} khá đúng với bạn. Hướng lớn của số này: {huong}", so=so, huong=cd['huong_lon']),
+            "khop": L("thanso.kc.khop", "Số {so} khá đúng với bạn — những nét bạn vừa tích là nét chính của số này.", so=so),
             "mot_phan": (L("thanso.kc.mot_phan_khac", "Đúng một phần. Có thể một con số khác của bạn đang trội hơn ở mặt này — đọc thêm {khac}.", khac=khac)
                          if khac else L("thanso.kc.mot_phan", "Đúng một phần — nét của số này có mặt nhưng chưa phải nét chính của bạn.")),
             "chua_khop": L("thanso.kc.chua_khop", "Chưa giống bạn. Không sao, con số không phải khuôn. Nếu bạn hay được gọi bằng tên khác, thử thêm "
