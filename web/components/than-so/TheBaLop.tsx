@@ -13,12 +13,15 @@ import { useChuThanSo } from "./chu-than-so";
 import { useDuong } from "@/components/khung/NgonNgu";
 
 // Thẻ một con số: Diễn giải + Kiểm chứng hiện sẵn; Cách tính (vết cộng từng chữ số) thu gọn, bấm mới mở.
-export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
+// trungVoi: tên vị trí ĐỨNG TRƯỚC có cùng con số (vd Đường đời = Sứ mệnh) — thẻ này chỉ còn một dòng trỏ về thẻ đó,
+// không in lại hướng lớn, mặt tối, câu sách, phần tự soi (đã có ở thẻ trên).
+export function TheBaLop({ vt, trungVoi }: { vt: ViTriLuanGiai; trungVoi?: ViTriLuanGiai }) {
   const [mo, setMo] = useState(false);
   const ct = vt.cach_tinh;
   const { c, en } = useChuThanSo();
   const d = useDuong();
-  const ten = en ? (TEN_VI_TRI[vt.vi_tri] ? c(`vi_tri.${vt.vi_tri}`) : vt.ten) : TEN_VI_TRI[vt.vi_tri] ?? vt.ten;
+  const tenCua = (v: ViTriLuanGiai) => en ? (TEN_VI_TRI[v.vi_tri] ? c(`vi_tri.${v.vi_tri}`) : v.ten) : TEN_VI_TRI[v.vi_tri] ?? v.ten;
+  const ten = tenCua(vt);
   return (
     <article className="glass-read rounded-2xl p-5" data-testid={`the-${vt.vi_tri}`} aria-label={c("the.aria", { ten, so: String(vt.gia_tri) })}>
       <header className="flex items-start gap-4">
@@ -30,7 +33,12 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
         </div>
       </header>
 
-      {vt.nghia && (
+      {vt.nghia && trungVoi && (
+        <KhoiLop loai="giai" className="mt-4">
+          <p data-testid="the-trung">{c("the.trung", { so: String(vt.gia_tri), truoc: tenCua(trungVoi) })}</p>
+        </KhoiLop>
+      )}
+      {vt.nghia && !trungVoi && (
         <KhoiLop loai="giai" className="mt-4">
           {/* Hướng lớn của số (kho chân dung) thay câu lặp lại tiêu đề. */}
           {vt.kiem_chung?.huong_lon && <p>{vt.kiem_chung.huong_lon}</p>}
@@ -43,7 +51,7 @@ export function TheBaLop({ vt }: { vt: ViTriLuanGiai }) {
           <Link href={en ? d("/than-so/y-nghia-so", `/${vt.gia_tri}`) : `/than-so/y-nghia-so/so-${vt.gia_tri}`} className="mt-2 inline-block text-xs text-gold hover:underline">{c("the.doc_them", { so: String(vt.gia_tri) })}</Link>
         </KhoiLop>
       )}
-      {vt.kiem_chung && <KiemChung key={`${vt.vi_tri}-${vt.gia_tri}`} kc={vt.kiem_chung} so={vt.gia_tri} viTri={vt.vi_tri} />}
+      {vt.kiem_chung && !trungVoi && <KiemChung key={`${vt.vi_tri}-${vt.gia_tri}`} kc={vt.kiem_chung} so={vt.gia_tri} viTri={vt.vi_tri} />}
 
       {/* Cách tính thu gọn mặc định — ai cần kiểm tra phép cộng thì bấm mở. */}
       <button type="button" onClick={() => setMo((v) => !v)} aria-expanded={mo} aria-controls={mo ? `cach-tinh-${vt.vi_tri}` : undefined}

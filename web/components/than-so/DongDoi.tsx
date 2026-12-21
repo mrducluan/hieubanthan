@@ -118,14 +118,15 @@ export function DongDoi({ dd, ngaySinh }: { dd: DongDoiT; ngaySinh: { ngay: numb
               <h3 className="text-lg">{g.nghia?.chu_de ?? c("dd.giai_doan", { so: String(g.dinh) })}</h3>
               <span className="shrink-0 text-xs text-gold">{g.tu_nam}–{g.den_nam ?? "…"} · {c("dd.so", { so: String(g.so) })}</span>
             </div>
-            {g.nghia && <p className="mt-1 text-sm">{g.nghia.y_nghia}</p>}
             {g.nghia_thu_thach && (
-              <p className="mt-2 text-sm"><span className="text-cinnabar">{c("dd.thu_thach_mo_ta", { so: String(g.thu_thach), mo_ta: g.nghia_thu_thach.mo_ta })}</span>{" "}
-                <span className="text-fg-muted">{g.nghia_thu_thach.cach_vuot}</span></p>
+              <p className="mt-1 text-sm text-cinnabar">{c("dd.thu_thach_mo_ta", { so: String(g.thu_thach), mo_ta: g.nghia_thu_thach.mo_ta })}</p>
             )}
           </article>
         ))}
       </div>
+
+      {/* Ý nghĩa giai đoạn + cách vượt thử thách ở mục Dải đời — không in hai lần. */}
+      <p className="text-xs text-fg-faint">{c("dd.y_nghia_o_dai_doi")}</p>
 
       <DoiChieu ngaySinh={ngaySinh} onDanhDau={setDanhDau} />
     </div>
