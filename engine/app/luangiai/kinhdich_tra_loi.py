@@ -120,6 +120,29 @@ def dung_than(hc: dict) -> dict:
 
 
 # ----------------------------------------------------------------------------- 3. nghiêng
+def chu_loi(que: dict) -> dict | None:
+    """Lời làm chủ theo quy tắc Chu Hy: {loai: hao | que_tu | dung, que, vi_tri, chu} — MỘT nguồn cho lý do, nhịp thời gian,
+    ghi chú lời hào (không suy từ hào động cuối)."""
+    from app.hoidap.kinhdich import chon_loi_doc  # noqa: PLC0415
+    ban, bien = que["quai_ban"]["so_king_wen"], (que.get("quai_bien") or {}).get("so_king_wen")
+    return next((x for x in chon_loi_doc(ban, bien, que["hao_dong"]) if x["chu"]), None)
+
+
+_TEN_QUE_DAU = re.compile(r"^([^:]{1,40}):\s*")
+
+
+def loi_que_tu(so: int) -> str | None:
+    """Câu quái từ (bản dịch) của quẻ `so`, bỏ phần tên quẻ ở đầu ("Cách (đổi mới): …" / "Revolution. …") — không phải
+    câu Đại tượng."""
+    dich = (((kbq.que_van(so) or {}).get("que_tu") or {}).get("dich") or "").strip()
+    if _nn.la_viet():
+        return _TEN_QUE_DAU.sub("", dich, count=1).strip() or None
+    m = re.search(r"\(([^)]+)\)", _tn.ten("que_ten", (kbq.que(so) or {}).get("ten", "")))
+    if m and dich.lower().startswith(m.group(1).lower()) and dich[len(m.group(1)):len(m.group(1)) + 1] in ".:":
+        dich = dich[len(m.group(1)) + 1:].strip()
+    return dich or None
+
+
 def tag_hao_chu(que: dict, goi: dict) -> tuple[str, str | None]:
     """(xu hướng của lời làm chủ, nguồn) — hào chủ theo quy tắc Chu Hy; lời là quái từ / Dụng → xu hướng rút từ mức chữ đoán."""
     from app.hoidap.kinhdich import chon_loi_doc  # noqa: PLC0415
@@ -214,7 +237,12 @@ def nguoi_kia(pt: dict | None, hc: dict, dt: dict) -> dict | None:
     tt = "tuan_khong" if h.get("tuan_khong") else "nguyet_pha" if h.get("nguyet_pha") else "dong" if h.get("dong") \
         else "vuong" if h.get("tong") == "vượng" else "suy" if h.get("tong") == "suy" else None
     if tt:
-        phan.append((kb.trang_thai_nguoi_kia(tt) or "").format(nguoi=nguoi))
+        # vế thứ hai không nhắc lại tên người kia khi vế đầu đã nói ("…phía người bạn đó đỡ bạn; phía ấy đang có thay đổi")
+        mau_tt = kb.trang_thai_nguoi_kia(tt) or ""
+        if nguoi.lower() in phan[0].lower():
+            mau_tt = mau_tt.replace(L("kd.tl.nk.mau_phia", "phía {nguoi}"), L("kd.tl.nk.phia_ay", "phía ấy")) \
+                .replace("{nguoi}", L("kd.tl.nk.ho", "họ"))
+        phan.append(mau_tt.format(nguoi=nguoi))
     loi = "; ".join(p for p in phan if p)
     return {"quan_he": qh, "trang_thai": tt, "loi": loi[0].upper() + loi[1:], "ma": f"{qh}.{tt or 'binh'}",
             "hao": h["vi_tri"], "nguoi": nguoi}
@@ -239,7 +267,13 @@ def can_go(que: dict, pt: dict | None, dt: dict, gn: dict, tag: str) -> list[dic
         for ma in ("tuan_khong", "nguyet_pha", "nhap_mo"):
             if h.get(ma):
                 them(ma)
-        if h.get("dong") and h.get("hoa") and h["hoa"]["loai"] in ("hồi đầu khắc", "thoái thần", "hoá tiết", "phản ngâm"):
+        if h.get("dong") and h.get("hoa") and h["hoa"]["loai"] == "hoá tiết":
+            # hoá tiết = hào biến ra hào nó phải sinh cho → sức bị rút dần (không phải bị khắc ngược như hồi đầu khắc)
+            if all(x["ma"] != "hoa_xau" for x in ra):
+                s = L("kd.tl.can_go.hoa_tiet", "{ten} đang động nhưng biến ra thế hao sức (hoá tiết) — sức của việc bị rút dần; "
+                      "giữ sức, làm gọn từng phần, đừng dàn trải", ten=ten)
+                ra.append({"ma": "hoa_xau", "loi": s[0].upper() + s[1:]})
+        elif h.get("dong") and h.get("hoa") and h["hoa"]["loai"] in ("hồi đầu khắc", "thoái thần", "phản ngâm"):
             them("hoa_xau", loai=_tn.ten("hoa_hao", h["hoa"]["loai"]))
     dong = que.get("hao_dong") or []
     if dong and dong[-1] == 3:
@@ -279,20 +313,23 @@ def _ly_do(chinh: str, que: dict, goi: dict, gn: dict, pt: dict | None, dt: dict
         mh = gn["mai_hoa"]
         qh = mh["quan_he"][0]["quan_he"] if isinstance(mh.get("quan_he"), list) and mh["quan_he"] else None
         return L("kd.tl.theo_the_dung", "theo thể–dụng, {y}", y=quan_he_ten(qh or "", mh.get("tom_tat") or "")).rstrip(", ")
+    c = chu_loi(que)
+    nhu = L("kd.tl.nhu", "như ")
+    if c and c["loai"] == "que_tu":
+        # Lời làm chủ là QUÁI TỪ (0 / 3 / 6 hào động): nói là lời QUẺ, lấy câu quái từ — không lấy câu Đại tượng, không gọi
+        # là "lời hào". Hai bản cùng dùng câu quái từ (câu "Hiểu đơn giản" của quẻ đã nằm ở đoạn đầu và hộp, không lặp).
+        ten_q = _tn.ten("que_ten", (kbq.que(c["que"]) or {}).get("ten", ""))
+        s = (loi_que_tu(c["que"]) or "").strip().rstrip(".")
+        if s:
+            s = s[0].lower() + s[1:]
+            return (L("kd.tl.loi_que_vi", "lời quẻ {que} làm chủ ví ", que=ten_q) + s) if s.startswith(nhu) \
+                else (L("kd.tl.loi_que_chu", "lời quẻ {que} làm chủ: ", que=ten_q) + s)
+        return kb.xu_huong(tag).get("y") or ""
     lk = next((m for m in goi.get("muc", []) if m.get("loai") == "loi_kinh" and m.get("chu")), None)
-    if lk and not _nn.la_viet() and not lk.get("nom_na") and lk.get("han"):
-        # Bản Anh: lời làm chủ là QUÁI TỪ (0 / 3 / 6 hào động) không có "nói nôm na" → mượn câu nôm na của chính quẻ đó thay
-        # câu Đại tượng dịch sát ("the noble person discusses criminal cases…"). Bản Việt giữ nguyên.
-        for qq in (que.get("quai_ban"), que.get("quai_bien")):
-            qv = kbq.que_van(qq["so_king_wen"]) if qq else None
-            if qv and (qv.get("que_tu") or {}).get("han") == lk["han"] and qv.get("nom_na"):
-                lk = {**lk, "nom_na": qv["nom_na"]}
-                break
     if lk and (lk.get("nom_na") or lk.get("y")):
         s = (lk.get("nom_na") or lk.get("y") or "").strip().rstrip(".")
         s = s.split(L("kd.hdg_dau", "Hiểu đơn giản:"), 1)[-1].strip()
         s = s[0].lower() + s[1:]
-        nhu = L("kd.tl.nhu", "như ")
         return (L("kd.tl.loi_vi", "lời hào làm chủ ví ") + s) if s.startswith(nhu) else (L("kd.tl.loi_chu", "lời hào làm chủ: ") + s)
     return kb.xu_huong(tag).get("y") or ""
 
@@ -328,10 +365,19 @@ def tra_loi(que: dict, pl: dict, goi: dict, gn: dict, muc: str, *, pt: dict | No
     cau_dau = re.sub(r"\s+", " ", cau_dau).strip()
     if cau_dau and cau_dau[-1] not in ".!?":
         cau_dau += "."
+    # Câu ngắn cho hộp "cốt lõi": cùng nghiêng nhưng KHÔNG lặp lý do (lý do đã ở câu kết luận ngay trên hộp)
+    m_n = mau.get(n) or ""
+    if "{ly_do}" in m_n:
+        cau_ngan = re.sub(r"\s*:\s*\{ly_do\}", "", m_n).replace("{ly_do}", "").format(viec=hc["nhan_viec"], nen=xh.get("nen", ""))
+        cau_ngan = re.sub(r"\s+", " ", cau_ngan).strip()
+    else:
+        cau_ngan = kb.nghieng(n)["nhan"]
+    if cau_ngan and cau_ngan[-1] not in ".!?":
+        cau_ngan += "."
     go = can_go(que, pt, dt, gn, tag)
     return {"kieu": kieu, "vai": hc["vai"], "viec": hc["viec"], "nhan_viec": hc["nhan_viec"], "dung_than": dt,
             "tag": tag, "nguon_tag": nguon_tag, "nhan_tag": xh.get("nhan"), "nghieng": n, "nhan_nghieng": kb.nghieng(n)["nhan"],
-            "nghieng_phai": ng, "khac_chieu": khac, "ly_do": ly_do, "cau_dau": cau_dau, "nguoi_kia": nk, "can_go": go,
+            "nghieng_phai": ng, "khac_chieu": khac, "ly_do": ly_do, "cau_dau": cau_dau, "cau_ngan": cau_ngan, "nguoi_kia": nk, "can_go": go,
             "vap": xh.get("vap"), "nen": xh.get("nen"), **kb.meta()}
 
 

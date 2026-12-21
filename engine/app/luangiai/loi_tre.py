@@ -41,6 +41,40 @@ def con_nguoi_lon(s: str | None) -> bool:
     return bool(s) and rx is not None and bool(rx.search(s))
 
 
+# Câu sách xưa (Nhân tướng, Chỉ tay) theo chủ đề người lớn — bài của người chưa đủ 16 tuổi không nhận (mã chủ đề của
+# khuôn SX-C: tiền bạc, việc làm, tình duyên, con cái, nhà đất, giấy tờ – kiện tụng).
+CHU_DE_NGUOI_LON = frozenset({"tien_bac", "cong_viec", "tinh_duyen", "con_cai", "nha_cua", "giay_to"})
+# Cụm người lớn riêng của lời sách (chưa có trong `gap` chung — không thêm vào `gap` để khỏi đổi bài các mảng khác).
+_GAP_SACH = re.compile(r"(?<![\w])(con cháu|vợ|chồng|bạn đời|của cải|có của|làm giàu|giàu có|quan chức|làm quan|"
+                       r"spouse|husband|wife|children|wealth|career|salary)(?![\w])", re.I)
+
+
+def muc_nguoi_lon(m: dict) -> bool:
+    """Một câu sách xưa (mục khuôn SX-C, KB hay đã dựng) nói chuyện người lớn: theo `chu_de`, hoặc lời còn cụm người lớn."""
+    if m.get("chu_de") in CHU_DE_NGUOI_LON:
+        return True
+    for k in ("y", "ham_y", "viec", "loi"):
+        v = m.get(k)
+        if isinstance(v, str) and (con_nguoi_lon(thay(v)) or _GAP_SACH.search(v)):
+            return True
+    return False
+
+
+def loc_khoi_sach(khoi: dict | None) -> dict | None:
+    """Khối "Sách xưa nói gì" (`sach_ghi_mon.khoi`) cho bài trẻ: bỏ mục chuyện người lớn, bỏ nhóm rỗng; không còn gì → None."""
+    if not khoi:
+        return khoi
+    nhom = []
+    for i, n in enumerate(khoi.get("nhom") or []):
+        # bỏ / giữ theo bản Việt (bản Anh cùng cấu trúc khối, quyết theo vị trí) — số mục hai bản như nhau
+        muc = [m for j, m in enumerate(n.get("muc") or []) if not _q(("sach", i, j), muc_nguoi_lon(m))]
+        if muc:
+            nhom.append({**n, "muc": muc})
+    if not any(n.get("ma") != "dan" for n in nhom):
+        return None
+    return {**khoi, "nhom": nhom, "so_muc": sum(len(n["muc"]) for n in nhom)}
+
+
 def _q(khoa: tuple, gia_tri):
     """Quyết định theo bản Việt (EN-ALL "bản Việt quyết"): bản Anh lấy đúng các quyết định gập / bỏ của bản Việt."""
     from app.luangiai import doi_song_khuon as kh  # noqa: PLC0415

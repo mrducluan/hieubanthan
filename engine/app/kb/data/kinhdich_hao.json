@@ -216,7 +216,7 @@
      "ten_han": "九五",
      "han": "屯其膏，小貞吉，大貞凶。",
      "dich": "Khó ban phát ơn trạch; việc nhỏ giữ chính thì tốt, việc lớn cố giữ thì xấu.",
-     "y": "Nguồn lực còn hạn: làm từng việc nhỏ chắc chắn, đừng ôm việc lớn.",
+     "y": "Nguồn lực còn hạn: làm từng việc nhỏ cho chắc, đừng ôm việc lớn.",
      "nom_na": "Như vốn còn ít: làm từng đơn hàng nhỏ cho chắc, đừng vội nhận dự án to."
     },
     {
@@ -473,7 +473,7 @@
      "ten_han": "九二",
      "han": "在師中吉，无咎，王三錫命。",
      "dich": "Ở giữa quân thì tốt, không lỗi; vua ba lần ban mệnh.",
-     "y": "Người dẫn dắt được tin cậy, ở đúng vị trí — được trao quyền.",
+     "y": "Người dẫn dắt được tin cậy, ở đúng chỗ — được cấp trên giao trọng trách.",
      "nom_na": "Như trưởng nhóm được tin cậy, sát anh em: cấp trên giao thêm quyền."
     },
     {
@@ -722,7 +722,7 @@
      "ten_han": "上九",
      "han": "視履考祥，其旋元吉。",
      "dich": "Nhìn lại bước đã đi, xét điềm lành; quay về được thì rất tốt.",
-     "y": "Nhìn lại cả hành trình để tự rút ra bài học — đó là phúc.",
+     "y": "Nhìn lại cả chặng đường đã đi để tự rút ra bài học — đó là phúc.",
      "nom_na": "Như cuối năm nhìn lại chặng đường đã đi, rút ra bài học: đó là phúc."
     }
    ]
@@ -801,7 +801,7 @@
   "12": {
    "que_tu": {
     "han": "否：否之匪人，不利君子貞，大往小來。",
-    "dich": "Bĩ (bế tắc): bế tắc không phải do người; không lợi cho sự bền chính của quân tử; cái lớn đi, cái nhỏ đến."
+    "dich": "Bĩ (bế tắc): bế tắc là lúc trời đất không giao, trái đạo người; không lợi cho sự bền chính của quân tử; cái lớn đi, cái nhỏ đến."
    },
    "dai_tuong": {
     "han": "天地不交，否；君子以儉德辟難，不可榮以祿。",
@@ -1059,7 +1059,7 @@
      "ten_han": "六四",
      "han": "无不利，撝謙。",
      "dich": "Không gì không lợi, phát huy sự khiêm.",
-     "y": "Ở giữa người trên kẻ dưới — khiêm hành động chứ không chỉ lời.",
+     "y": "Ở giữa người trên kẻ dưới — khiêm bằng việc làm, không dừng ở lời nói.",
      "nom_na": "Như đứng giữa sếp và nhân viên: khiêm bằng việc làm, chứ không bằng lời suông."
     },
     {
@@ -1130,7 +1130,7 @@
      "ten_han": "九四",
      "han": "由豫，大有得。勿疑。朋盍簪。",
      "dich": "Niềm vui do mình mà có, được lớn. Chớ ngờ, bạn bè tụ về.",
-     "y": "Là nguồn cảm hứng cho người khác — chân thành thì người tụ lại.",
+     "y": "Là người khơi niềm vui cho cả nhóm — chân thành thì người tụ lại.",
      "nom_na": "Như người truyền cảm hứng cho cả nhóm: thật lòng thì mọi người tự tụ về."
     },
     {
@@ -1138,7 +1138,7 @@
      "ten": "Lục Ngũ",
      "ten_han": "六五",
      "han": "貞疾，恆不死。",
-     "dich": "Giữ chính mà như mang bệnh lâu, nhưng không chết.",
+     "dich": "Giữ chính mà như mang bệnh lâu, nhưng vẫn trụ được.",
      "y": "Ở thế bị kìm, luôn có áp lực đè nặng; nhờ áp lực ấy mà không buông thả.",
      "nom_na": "Như đang bị áp lực đè nặng lâu ngày: khó chịu, nhưng nhờ thế mà không buông thả."
     },
@@ -1210,7 +1210,7 @@
      "ten_han": "九五",
      "han": "孚于嘉，吉。",
      "dich": "Tin vào điều tốt đẹp, tốt.",
-     "y": "Đặt niềm tin vào cái thiện, cái đúng là chắc chắn lành.",
+     "y": "Đặt niềm tin vào cái thiện, cái đúng thì lành.",
      "nom_na": "Như đặt niềm tin vào điều tốt, người tốt: không phí."
     },
     {
@@ -1298,7 +1298,7 @@
   "19": {
    "que_tu": {
     "han": "臨：元，亨，利，貞。至于八月有凶。",
-    "dich": "Lâm (đến gần, lớn dần): đầu mối lớn, hanh thông, lợi, chính bền. Đến tháng tám thì có hung."
+    "dich": "Lâm (đến gần, lớn dần): đầu mối lớn, hanh thông, lợi, chính bền. Đến tháng tám thì có điều xấu."
    },
    "dai_tuong": {
     "han": "澤上有地，臨；君子以教思无窮，容保民无疆。",
@@ -1307,7 +1307,7 @@
    "nom_na": "Hình ảnh: đất ở trên đầm, bờ đất bao lấy nước — người trên đến gần, chăm lo người dưới. Hiểu đơn giản: như mùa làm ăn đang lên, ảnh hưởng mình đang lớn: tận dụng mà nhớ thời thuận không kéo dài mãi.",
    "thoan": {
     "han": "臨，剛浸而長。說而順，剛中而應，大亨以正，天之道也。至于八月有凶，消不久也。",
-    "dich": "Lâm: cái cứng thấm dần mà lớn lên. Vui mà thuận, cứng ở giữa mà được ứng, rất hanh thông nhờ giữ chính — đó là đạo của trời. Đến tháng tám thì có hung — vì thời thịnh sẽ tiêu chẳng bao lâu."
+    "dich": "Lâm: cái cứng thấm dần mà lớn lên. Vui mà thuận, cứng ở giữa mà được ứng, rất hanh thông nhờ giữ chính — đó là đạo của trời. Đến tháng tám thì có điều xấu — vì thời thịnh sẽ tiêu chẳng bao lâu."
    },
    "hao": [
     {
@@ -1582,7 +1582,7 @@
   "23": {
    "que_tu": {
     "han": "剝：不利有攸往。",
-    "dich": "Bác (bóc lột, suy sụp): không lợi có chỗ đi."
+    "dich": "Bác (bào mòn, suy sụp): không lợi có chỗ đi."
    },
    "dai_tuong": {
     "han": "山附於地，剝；上以厚下，安宅。",
@@ -1715,7 +1715,7 @@
      "ten": "Thượng Lục",
      "ten_han": "上六",
      "han": "迷復，凶，有災眚。用行師，終有大敗，以其國君，凶；至于十年，不克征。",
-     "dich": "Mê muội không trở lại, xấu, có tai hoạ. Dùng quân thì cuối cùng đại bại, vạ đến vua; đến mười năm không đi đánh được.",
+     "dich": "Mê muội không trở lại, xấu, có tai vạ. Dùng quân thì cuối cùng đại bại, vạ đến vua; đến mười năm không đi đánh được.",
      "y": "Lạc đường mà không chịu quay lại thì hậu quả kéo dài rất lâu.",
      "nom_na": "Như lạc đường mà nhất định không chịu quay lại: hậu quả kéo dài rất lâu."
     }
@@ -1822,7 +1822,7 @@
      "ten_han": "九二",
      "han": "輿說輹。",
      "dich": "Xe tuột trục.",
-     "y": "Tự tháo bánh xe, chủ động không tiến lúc này.",
+     "y": "Tự tháo trục xe, chủ động không tiến lúc này.",
      "nom_na": "Như tự tháo bánh xe ra, chủ động không đi lúc này."
     },
     {
@@ -2380,7 +2380,7 @@
      "ten": "Sơ Cửu",
      "ten_han": "初九",
      "han": "壯于趾，征凶，有孚。",
-     "dich": "Mạnh ở ngón chân, đi thì xấu, chắc chắn như vậy.",
+     "dich": "Mạnh ở ngón chân, đi thì xấu, điều ấy là thật.",
      "y": "Hăng hái quá sớm, nền chưa vững — tiến là hỏng.",
      "nom_na": "Như hăng hái quá sớm khi nền chưa vững: tiến là hỏng."
     },
@@ -2541,7 +2541,7 @@
      "ten_han": "九三",
      "han": "明夷于南狩，得其大首，不可疾貞。",
      "dich": "Ánh sáng bị thương khi đi săn phương nam, bắt được kẻ đầu sỏ; không thể vội giữ chính.",
-     "y": "Có cơ hội trừ gốc tai hoạ, nhưng làm từ từ, đừng nóng.",
+     "y": "Có cơ hội trừ gốc rễ điều hại, nhưng làm từ từ, đừng nóng.",
      "nom_na": "Như có cơ hội loại bỏ gốc rễ của chuyện xấu: làm từ từ, đừng nóng."
     },
     {
@@ -2966,7 +2966,7 @@
      "ten": "Lục Tam",
      "ten_han": "六三",
      "han": "益之用凶事，无咎。有孚中行，告公用圭。",
-     "dich": "Làm lợi bằng việc hung (gian nan), không lỗi. Có lòng tin, đi đường giữa, cầm ngọc khuê báo với bậc công.",
+     "dich": "Làm lợi trong lúc gặp hoạn nạn, không lỗi. Có lòng tin, đi đường giữa, cầm ngọc khuê báo với bậc công.",
      "y": "Khó khăn lại là dịp được giúp — chỉ cần chân thành, minh bạch.",
      "nom_na": "Như gặp khó lại hoá ra được giúp: chỉ cần thật thà, minh bạch."
     },
@@ -3747,7 +3747,7 @@
      "ten": "Cửu Tam",
      "ten_han": "九三",
      "han": "鴻漸于陸，夫征不復，婦孕不育，凶；利禦寇。",
-     "dich": "Chim hồng tiến dần đến đất bằng; chồng đi không về, vợ có thai không nuôi được, xấu; lợi chống giặc.",
+     "dich": "Chim hồng tiến dần đến đất bằng; chồng đi không về, việc nhà dở dang (lời xưa nhắc người mang thai phải giữ gìn), xấu; lợi chống giặc.",
      "y": "Tiến vội vượt quá, bỏ gốc — hỏng; nên lo phòng thủ (ý biểu tượng).",
      "nom_na": "Như tiến vội quá xa, bỏ mất nền tảng: hỏng — nên lo phòng thủ."
     },
@@ -4022,7 +4022,7 @@
      "ten": "Cửu Nhị",
      "ten_han": "九二",
      "han": "巽在床下，用史巫紛若，吉，无咎。",
-     "dich": "Thuận nhún ở dưới giường, dùng nhiều thầy sử thầy cúng, tốt, không lỗi.",
+     "dich": "Thuận nhún ở dưới giường, dùng nhiều thầy sử, thầy vu (người lo việc tế lễ), tốt, không lỗi.",
      "y": "Khiêm nhường mà thành tâm, nhờ người hiểu biết giúp thông.",
      "nom_na": "Như khiêm nhường, thành tâm nhờ người hiểu biết giúp: thông."
     },
@@ -4120,7 +4120,7 @@
      "ten": "Cửu Ngũ",
      "ten_han": "九五",
      "han": "孚于剝，有厲。",
-     "dich": "Tin vào kẻ bóc lột, có nguy.",
+     "dich": "Tin vào kẻ bào mòn mình, có nguy.",
      "y": "Tin vào lời ngọt của kẻ xấu thì bị hại.",
      "nom_na": "Như tin lời ngon ngọt của kẻ lợi dụng mình: nguy."
     },
@@ -4138,7 +4138,7 @@
   "59": {
    "que_tu": {
     "han": "渙：亨。王假有廟，利涉大川，利貞。",
-    "dich": "Hoán (tan, lan toả): hanh thông. Vua đến nhà miếu, lợi vượt sông lớn, lợi giữ chính."
+    "dich": "Hoán (tan, toả ra): hanh thông. Vua đến nhà miếu, lợi vượt sông lớn, lợi giữ chính."
    },
    "dai_tuong": {
     "han": "風行水上，渙；先王以享于帝立廟。",
@@ -4200,8 +4200,8 @@
      "ten": "Thượng Cửu",
      "ten_han": "上九",
      "han": "渙其血，去逖出，无咎。",
-     "dich": "Làm tan máu (tai hoạ), đi xa thoát ra, không lỗi.",
-     "y": "Tránh xa nguồn tai hoạ là khôn.",
+     "dich": "Làm tan máu (nạn), đi xa thoát ra, không lỗi.",
+     "y": "Tránh xa nguồn gây hại là khôn.",
      "nom_na": "Như tránh xa nguồn gây hoạ: khôn."
     }
    ]
@@ -4284,7 +4284,7 @@
    },
    "dai_tuong": {
     "han": "澤上有風，中孚；君子以議獄緩死。",
-    "dich": "Trên đầm có gió là Trung Phu; người quân tử bàn xét việc ngục, hoãn án chết."
+    "dich": "Trên đầm có gió là Trung Phu; người quân tử bàn xét việc ngục, hoãn án tử hình."
    },
    "nom_na": "Hình ảnh: gió thổi trên đầm, mặt nước lay động theo — lòng thành cảm được cả vật. Hiểu đơn giản: như sức mạnh của sự chân thành: thật lòng thì ngay cả người khó tính cũng cảm được; làm được việc lớn nhờ chữ tín.",
    "thoan": {
@@ -4413,7 +4413,7 @@
      "ten": "Thượng Lục",
      "ten_han": "上六",
      "han": "弗遇過之，飛鳥離之，凶，是謂災眚。",
-     "dich": "Không gặp mà vượt quá, chim bay xa mất, xấu, gọi là tai hoạ.",
+     "dich": "Không gặp mà vượt quá, chim bay xa mất, xấu, gọi là tai vạ.",
      "y": "Vượt quá giới hạn rõ ràng — tự chuốc hoạ.",
      "nom_na": "Như vượt quá giới hạn rõ ràng: tự chuốc hoạ."
     }
@@ -4426,7 +4426,7 @@
    },
    "dai_tuong": {
     "han": "水在火上，既濟；君子以思患而豫防之。",
-    "dich": "Nước ở trên lửa là Ký Tế; người quân tử nghĩ đến tai hoạ mà phòng trước."
+    "dich": "Nước ở trên lửa là Ký Tế; người quân tử nghĩ đến hoạn nạn mà phòng trước."
    },
    "nom_na": "Hình ảnh: nước ở trên lửa, nồi đã sôi — việc đã xong, mọi thứ đúng chỗ. Hiểu đơn giản: như vừa hoàn thành một việc lớn: ban đầu tốt, nhưng xong rồi là lúc dễ lơ là nhất — phòng trước chuyện hư hỏng.",
    "thoan": {

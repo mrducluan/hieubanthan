@@ -354,7 +354,7 @@
   },
   "tu_linh": {
    "tieu_de": "Tả Thanh Long, hữu Bạch Hổ",
-   "noi_dung": "Mô hình tứ linh: sau có Huyền Vũ (tựa), trước có Chu Tước (thoáng), trái (Thanh Long) nên cao hơn phải (Bạch Hổ). Với nhà phố: nhà bên trái cao hơn hoặc bằng là thuận.",
+   "noi_dung": "Mô hình tứ linh: sau có Huyền Vũ (tựa), trước có Chu Tước (thoáng), hai bên Thanh Long (trái) và Bạch Hổ (phải) — trái phải tính khi đứng trong nhà nhìn ra. Thầy thời nay hay chuộng bên trái cao hơn hoặc bằng bên phải; Dương Trạch Thập Thư lại ghi nhà ở trái thấp phải cao mới tốt — hai cách khác nhau, hệ thống không chọn thay.",
    "goi_y": "Không đổi được nhà hàng xóm — ưu tiên phía sau có chỗ tựa (tường đặc), trước thoáng.",
    "nguon": "co_thu",
    "tu_khoa": [
@@ -419,7 +419,7 @@
     },
     {
      "chi_phi": "it_tien",
-     "lam": "Quạt hút công suất đủ, chạy hẹn giờ; nắp bồn cầu đóng khi xả; tinh dầu hoặc than hoạt tính hút ẩm."
+     "lam": "Quạt hút công suất đủ, chạy hẹn giờ; nắp bồn cầu đóng khi xả; than hoạt tính khử mùi, gói hút ẩm cho góc kín."
     },
     {
      "chi_phi": "sua_chua",
@@ -726,7 +726,7 @@
   },
   "cua_hang": {
    "tieu_de": "Cửa hàng, văn phòng",
-   "noi_dung": "Dương trạch áp dụng cho nơi kinh doanh: cửa (khẩu khí) thoáng, sáng, dễ nhận biết; quầy thu ngân vững, có tựa, nhìn được cửa.",
+   "noi_dung": "Dương trạch áp dụng cho nơi kinh doanh: cửa (khí khẩu, chỗ đón khí) thoáng, sáng, dễ nhận biết; quầy thu ngân vững, có tựa, nhìn được cửa.",
    "goi_y": "Ưu tiên vị trí dễ thấy, lối vào không bị chắn; hướng ngồi của chủ theo hướng tốt nếu được.",
    "nguon": "co_thu",
    "tu_khoa": [
@@ -753,7 +753,7 @@
   "hoa_giai": {
    "tieu_de": "Hoá giải hướng xấu",
    "noi_dung": "Bát trạch gợi ý: đổi hướng cửa phụ, hướng ngồi, hướng đầu giường, miệng bếp sang hướng tốt của gia chủ ('toạ hung hướng cát').",
-   "goi_y": "Điều chỉnh bố trí trước; không cần mua vật phẩm đắt tiền. Hệ thống không giới thiệu vật phẩm.",
+   "goi_y": "Điều chỉnh bố trí trước; không cần mua vật phẩm nào. Hệ thống không giới thiệu vật phẩm.",
    "nguon": "co_thu",
    "tu_khoa": [
     "hoa giai",
@@ -885,7 +885,7 @@
   },
   "ban_tho_gio_thoi": {
    "tieu_de": "Điều hoà, quạt trần thổi thẳng vào bàn thờ",
-   "noi_dung": "Nhà chung cư hay đặt bàn thờ ở phòng khách ngay dưới quạt trần hoặc trước dàn lạnh. Dân gian gọi là 'phong xuy tán khí': gió thổi tạt nhang đèn, bay tàn.",
+   "noi_dung": "Nhà chung cư hay đặt bàn thờ ở phòng khách ngay dưới quạt trần hoặc trước dàn lạnh. Người xem phong thuỷ ví với câu Táng Thư 'khí gặp gió thì tan': gió thổi tạt nhang đèn, bay tàn.",
    "goi_y": "Chỉnh cánh gió hoặc dời bàn thờ lệch khỏi luồng gió; lắp tấm chắn gió cho dàn lạnh.",
    "nguon": "dan_gian",
    "tu_khoa": [
@@ -1261,7 +1261,7 @@
   },
   "nen_thap": {
    "tieu_de": "Nền nhà thấp hơn mặt đường",
-   "noi_dung": "Sách xưa coi nền nhà trũng hơn đường trước mặt là 'nước dồn vào nhà', khí không tụ. Thực tế rõ nhất là mưa to nước tràn vào, nhà ẩm, đồ đạc chân tường mau hỏng.",
+   "noi_dung": "Thầy phong thuỷ hay coi nền nhà trũng hơn đường trước mặt là 'nước dồn vào nhà', khí không tụ. Thực tế rõ nhất là mưa to nước tràn vào, nhà ẩm, đồ đạc chân tường mau hỏng.",
    "goi_y": "Ưu tiên chống nước trước: ngưỡng cửa cao, rãnh thoát nước trước cửa, đồ điện và đồ quý kê cao; khi có điều kiện thì nâng nền.",
    "nguon": "co_thu",
    "tu_khoa": [
@@ -1458,7 +1458,7 @@
   },
   "duong_lon_on": {
    "tieu_de": "Nhà sát đường lớn, cao tốc, ồn ào",
-   "noi_dung": "Sách xưa nói nhà sát đường lớn, dòng xe chạy nhanh là 'khí đi gấp', khó giữ yên. Thực tế: ồn, bụi và rung là chuyện lớn nhất, nhất là phòng ngủ quay ra đường.",
+   "noi_dung": "Thầy phong thuỷ hay nói nhà sát đường lớn, dòng xe chạy nhanh là 'khí đi gấp', khó giữ yên. Thực tế: ồn, bụi và rung là chuyện lớn nhất, nhất là phòng ngủ quay ra đường.",
    "goi_y": "Phòng ngủ, phòng học đặt phía sau, xa mặt đường; mặt tiền dùng cửa kính hai lớp, rèm dày, hàng cây giảm bụi.",
    "nguon": "co_thu",
    "tu_khoa": [
@@ -1648,7 +1648,7 @@
   },
   "huyen_khong": {
    "tieu_de": "Huyền không phi tinh",
-   "noi_dung": "Trường phái xét 9 sao bay theo vận 20 năm và theo năm; ở đây hệ thống chỉ tính sao năm (Ngũ Hoàng) để tham khảo, chưa làm tinh bàn nhà theo vận.",
+   "noi_dung": "Trường phái xét 9 sao bay theo vận 20 năm và theo năm; hệ thống lập tinh bàn nhà theo năm xây và hướng nhà, kèm sao năm, sao tháng để tham khảo.",
    "tu_khoa": [
     "huyen khong",
     "phi tinh",
@@ -2081,7 +2081,7 @@
    "mang": "loan_dau",
    "nguyen_van": "葬者乘生氣也",
    "phien_am": "Táng giả, thừa sinh khí dã.",
-   "nghia": "Chôn cất là nương theo sinh khí. Đây là câu mở đầu Táng Thư — cả môn phong thuỷ xoay quanh việc tìm nơi khí tụ lại.",
+   "nghia": "Chôn cất là nương theo sinh khí. Đây là câu mở đầu Táng Thư, sách về mộ phần; phong thuỷ nhà ở mượn cùng ý: tìm nơi khí tụ lại.",
    "doi_song": "Với nhà ở, 'sinh khí' có thể hiểu là nơi có nắng, gió nhẹ, cây cỏ tươi tốt, người ở thấy dễ chịu."
   },
   "phong_thuy": {
@@ -2144,7 +2144,7 @@
    "mang": "duong_trach",
    "nguyen_van": "故宅者人之本人以宅為家居若安即家代昌吉若不安即門族衰微",
    "phien_am": "Cố trạch giả, nhân chi bản. Nhân dĩ trạch vi gia, cư nhược an tức gia đại xương cát, nhược bất an tức môn tộc suy vi.",
-   "nghia": "Nhà là gốc của người. Người lấy nhà làm tổ ấm: ở yên thì nhà nhiều đời thịnh, ở không yên thì dòng họ sa sút.",
+   "nghia": "Nhà là gốc của người. Người lấy nhà làm tổ ấm: ở yên thì nhà nhiều đời thịnh, ở không yên thì dòng họ suy dần.",
    "doi_song": "Thước đo của Trạch Kinh là 'ở có yên không' — ngủ ngon, ít cãi vã, ra vào thuận tiện — trước cả hướng hay tuổi."
   },
   "ngu_hu_ngu_thuc": {

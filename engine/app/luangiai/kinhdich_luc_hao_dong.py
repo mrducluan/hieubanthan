@@ -64,16 +64,53 @@ def chon_nguyen_tac(pt: dict, que: dict | None = None) -> tuple[str | None, str]
     return None, ""
 
 
-def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None) -> None:
+# Vế "thuận lợi" / "nên chú ý" của mỗi lục thân chỉ đúng với một số chủ đề (lời KB tự nêu: "Hỏi công danh…", "Nên chú ý
+# khi hỏi sức khoẻ…") → chỉ gắn vế khớp chủ đề đang hỏi; chủ đề không nằm trong bảng → không gắn vế đó. Mã chủ đề theo
+# `kinhdich_doi_song.chu_de` (biến thể _nam / _nu theo người ấy). Quyết định theo MÃ nên bản Việt và bản Anh giống nhau.
+_NAM = ("tinh_cam_nam", "hon_nhan_nam", "hon_nhan_tt_nam")
+_NU = ("tinh_cam_nu", "hon_nhan_nu", "hon_nhan_tt_nu")
+_TIEN = ("kinh_doanh", "tien_no", "ban_nha", "mat_do")
+VE_THEO_CHU_DE: dict[str, dict[str, frozenset]] = {
+    "Quan Quỷ": {"mat_tich_cuc": frozenset(("chuyen_viec", "thang_tien", *_NAM)),
+                 "mat_tieu_cuc_can_chu_y": frozenset(("suc_khoe", "tranh_chap"))},
+    "Thê Tài": {"mat_tich_cuc": frozenset((*_TIEN, *_NU)), "mat_tieu_cuc_can_chu_y": frozenset(("thi_cu", "giay_to"))},
+    "Phụ Mẫu": {"mat_tich_cuc": frozenset(("thi_cu", "giay_to", "mua_nha", "xe_co", "gia_dinh")),
+                "mat_tieu_cuc_can_chu_y": frozenset(("kinh_doanh",))},
+    "Tử Tôn": {"mat_tich_cuc": frozenset(("kinh_doanh", "con_cai", "suc_khoe")),
+               "mat_tieu_cuc_can_chu_y": frozenset(("thang_tien", *_NAM))},
+    "Huynh Đệ": {"mat_tich_cuc": frozenset(("ban_be", "hop_tac")), "mat_tieu_cuc_can_chu_y": frozenset((*_TIEN, *_NU))},
+}
+
+
+def _loc_ve(lt: dict, ten_lt: str, chu_de: str | None) -> dict:
+    """Bỏ vế không khớp chủ đề; hỏi sức khoẻ thì vế còn lại luôn kèm câu không thay lời bác sĩ (SK-1)."""
+    if not chu_de:
+        return lt
+    bang = VE_THEO_CHU_DE.get(ten_lt)
+    if not bang:
+        return lt
+    ra = {k: v for k, v in lt.items() if k not in bang or chu_de in bang[k]}
+    if chu_de == "suc_khoe":
+        from app.kb import suc_khoe_kb  # noqa: PLC0415
+        mt = suc_khoe_kb.mien_tru()
+        for k in bang:
+            v = ra.get(k)
+            if v and "bác sĩ" not in v and "doctor" not in v.lower():
+                ra[k] = f"{v.rstrip()} {mt}".strip()
+    return ra
+
+
+def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None, chu_de: str | None = None) -> None:
     """Gắn khung có cấu trúc `thuc_chien_luu_y` (cả bản Việt lẫn bản Anh — lời qua bản phủ `en/`). Không thêm dòng
-    `can_cu`: web đã vẽ khung này (dấu hiệu · nghĩa · hai mặt · ứng kỳ · nguồn), dòng chữ chỉ lặp lại nó."""
+    `can_cu`: web đã vẽ khung này (dấu hiệu · nghĩa · hai mặt · ứng kỳ · nguồn), dòng chữ chỉ lặp lại nó.
+    `chu_de` (mã chủ đề đang hỏi) → chỉ giữ vế lục thân hợp chủ đề (`VE_THEO_CHU_DE`); None → giữ đủ như cũ."""
     d = pt.get("dung_than") or {}
     tc_kb = kinhdich_kb.luc_hao_thuc_chien()
     ma_nt, dau_hieu = chon_nguyen_tac(pt, que=que)
     tc: dict = {}
     lt = (tc_kb.get("luc_than_thuc_chien") or {}).get(d.get("ten") or "")
     if lt:
-        tc["dung_than"] = lt
+        tc["dung_than"] = _loc_ve(lt, d.get("ten") or "", chu_de)
     nt = (tc_kb.get("nguyen_tac") or {}).get(ma_nt) if ma_nt else None
     if nt and nt.get("theo_loai") and que:
         # Một mã cho hai loại quẻ (Lục Xung / Lục Hợp) nhưng lời phải đúng loại của CHÍNH quẻ này — không giảng Lục Xung

@@ -31,7 +31,7 @@
   "nhom_hanh_dong": {
     "thuan": "Việc nên làm ngay",
     "can_bang": "Việc nên làm để rõ hơn",
-    "can_chu_dong": "Việc nên tránh hoặc lùi lại"
+    "can_chu_dong": "Khi còn vướng: chậm lại, làm những việc này"
   },
   "chu_de": {
     "chuyen_viec": {
@@ -281,7 +281,7 @@
       },
       "cau_tiep": [
         "Tôi cần kiểm tra giấy tờ gì trước khi đặt cọc?",
-        "Hướng nhà này có hợp tuổi tôi không?"
+        "Tôi nên thương lượng giá thế nào?"
       ]
     },
     "ban_nha": {
@@ -1102,7 +1102,7 @@
     },
     "phục ngâm": {
       "muc": -1,
-      "doi_thuong": "dậm chân tại chỗ, rên mà không bước"
+      "doi_thuong": "dậm chân tại chỗ, buồn bực mà chưa bước được"
     },
     "phản ngâm": {
       "muc": -1,

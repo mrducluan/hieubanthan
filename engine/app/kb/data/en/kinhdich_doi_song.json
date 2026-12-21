@@ -29,7 +29,7 @@
  "nhom_hanh_dong": {
   "thuan": "Do now",
   "can_bang": "Do to see more clearly",
-  "can_chu_dong": "Avoid or hold back"
+  "can_chu_dong": "If things are stuck: slow down and do these first"
  },
  "chu_de": {
   "chuyen_viec": {
@@ -173,7 +173,7 @@
    },
    "cau_tiep": [
     "What papers should I check before paying a deposit?",
-    "Does this house's facing suit my birth year?"
+    "How should I negotiate the price?"
    ]
   },
   "ban_nha": {
@@ -730,7 +730,7 @@
    "doi_thuong": "it changes but stays the same in nature"
   },
   "phục ngâm": {
-   "doi_thuong": "marking time, groaning but not moving"
+   "doi_thuong": "marking time, restless but not yet able to move"
   },
   "phản ngâm": {
    "doi_thuong": "flipping back and forth, changing your mind again and again"

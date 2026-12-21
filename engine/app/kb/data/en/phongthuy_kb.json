@@ -191,7 +191,7 @@
   },
   "tu_linh": {
    "tieu_de": "Green Dragon on the left, White Tiger on the right",
-   "noi_dung": "The four-animal model: the Black Tortoise behind (support), the Red Phoenix in front (open), and the left (Green Dragon) a little higher than the right (White Tiger). For a townhouse: a neighbor on the left that is taller or level is the easier case.",
+   "noi_dung": "The four-animal model: the Black Tortoise behind (support), the Red Phoenix in front (open), with the Green Dragon on the left and the White Tiger on the right — left and right as you stand inside looking out. Practitioners today usually prefer the left to be as high as or higher than the right; the Ten Books on Dwellings says the opposite for houses, that lower left and higher right is good. The two readings differ, and the system doesn't choose between them.",
    "goi_y": "You can't change your neighbors' houses — focus on solid support behind (a full wall) and openness in front."
   },
   "bep_doi_cua": {
@@ -221,7 +221,7 @@
      "lam": "Keep the door shut, wipe the floor dry after showers, don't dry laundry in there."
     },
     {
-     "lam": "An exhaust fan with enough power on a timer; close the toilet lid when flushing; essential oils or activated charcoal to absorb moisture."
+     "lam": "An exhaust fan with enough power on a timer; close the toilet lid when flushing; activated charcoal for odors and moisture absorbers for closed corners."
     },
     {
      "lam": "Separate the wet and dry zones, change which way the door opens (or use a concealed door); in an apartment the service shafts can't move, so don't knock walls down to relocate the room."
@@ -416,7 +416,7 @@
   "hoa_giai": {
    "tieu_de": "Making up for an unfavorable direction",
    "noi_dung": "Eight Mansions suggests turning a side door, your seat, the head of the bed and the stove's control side toward the occupant's good directions ('sit on the weak, face the good').",
-   "goi_y": "Adjust the layout first; there is no need to buy expensive objects. We do not recommend any objects."
+   "goi_y": "Adjust the layout first; there is no need to buy any objects. We do not recommend any objects."
   },
   "cau_thang_giua_nha": {
    "tieu_de": "Stairs in the middle of the house",
@@ -488,7 +488,7 @@
   },
   "ban_tho_gio_thoi": {
    "tieu_de": "Air conditioning or a ceiling fan blowing straight at the family altar",
-   "noi_dung": "Apartments often put the altar in the living room right under a ceiling fan or in front of the air-conditioning unit. Folk tradition calls this 'wind scattering qi': the draught blows the incense and candle flames and scatters ash.",
+   "noi_dung": "Apartments often put the altar in the living room right under a ceiling fan or in front of the air-conditioning unit. Feng shui practitioners compare this to the Book of Burial's line 'qi scatters when it meets wind': the draught blows the incense and candle flames and scatters ash.",
    "goi_y": "Adjust the vanes or move the altar out of the airflow; fit a deflector to the air-conditioning unit.",
    "giai_thich_hien_dai": "Air from the air conditioning or ceiling fan blowing straight at the incense bowl scatters ash and makes the flame flicker — messy, and a risk of catching curtains or paper.",
    "viec": [
@@ -726,7 +726,7 @@
   },
   "nen_thap": {
    "tieu_de": "A floor lower than the street",
-   "noi_dung": "The old books see a floor sunk below the road in front as 'water pouring into the house', where qi can't gather. In practice, the clearest problem is heavy rain flooding in, a damp house and furniture at the foot of the walls wearing out fast.",
+   "noi_dung": "Feng shui practitioners often call a floor sunk below the road in front 'water pouring into the house', where qi can't gather. In practice, the clearest problem is heavy rain flooding in, a damp house and furniture at the foot of the walls wearing out fast.",
    "goi_y": "Deal with water first: a raised threshold, a drain in front of the door, electrical items and valuables kept up high; raise the floor when you can.",
    "giai_thich_hien_dai": "A house below the street takes rainwater and mud straight in; long-term damp makes walls mouldy and the air heavy — the discomfort is real, no need to talk about qi.",
    "viec": [
@@ -845,7 +845,7 @@
   },
   "duong_lon_on": {
    "tieu_de": "A house right by a main road or motorway, with constant noise",
-   "noi_dung": "The old books say a house by a busy road with fast traffic has 'hurried qi' and struggles to stay calm. In practice: noise, dust and vibration are the biggest issues, especially for bedrooms facing the road.",
+   "noi_dung": "Feng shui practitioners often say a house by a busy road with fast traffic has 'hurried qi' and struggles to stay calm. In practice: noise, dust and vibration are the biggest issues, especially for bedrooms facing the road.",
    "goi_y": "Put bedrooms and the study at the back, away from the road; use double glazing, heavy curtains and a row of plants to cut dust on the street side.",
    "giai_thich_hien_dai": "Constant noise makes sleep lighter and people more irritable even once they are used to it; road dust settles in the house fast. Cutting noise in the bedroom is the most worthwhile investment.",
    "viec": [
@@ -886,7 +886,7 @@
   },
   "huyen_khong": {
    "tieu_de": "Flying Stars (Xuan Kong)",
-   "noi_dung": "A school that tracks 9 stars moving through 20-year periods and through each year; here we only calculate the annual star (5 Yellow) for reference and do not yet chart a house's period star chart."
+   "noi_dung": "A school that tracks 9 stars moving through 20-year periods and through each year; we chart a house's star chart from its build year and facing, plus the annual and monthly stars, for reference."
   },
   "cung_phi_menh": {
    "tieu_de": "Kua number is not the same as your element",

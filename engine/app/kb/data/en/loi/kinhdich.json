@@ -140,5 +140,14 @@
  "trang_kd.legge_tieu_de": "Translation: James Legge (1882)",
  "trang_kd.legge_doan": "The classic English translation by James Legge, The Yî King (Sacred Books of the East, vol. XVI, 1882), in the public domain. Words in parentheses are Legge's own additions; hexagram names follow his romanization.",
  "trang_kd.legge_quai_tu": "Judgment — {dich}",
- "trang_kd.legge_hao": "{ten} — {dich}"
+ "trang_kd.legge_hao": "{ten} — {dich}",
+ "kd.tl.loi_que_vi": "the main text of {que} pictures it ",
+ "kd.tl.loi_que_chu": "the main text of {que} says: ",
+ "kd.tl.nk.mau_phia": "{nguoi}'s side",
+ "kd.tl.nk.phia_ay": "that side",
+ "kd.tl.nk.ho": "that side",
+ "kd.tl.can_go.hoa_tiet": "{ten} is moving but turns into a draining pattern (it drains itself) — the matter's strength is being used up bit by bit; save your energy, finish one part at a time, do not spread yourself thin",
+ "kd.td.hao_chu_bien": "The leading line sits in the resulting hexagram: {vt}.",
+ "kd.td.dung": "All six lines are changing — the whole matter is turning over; look at the overall direction rather than a single moment.",
+ "kd.td.loi_que": "The leading text is the text of the whole hexagram, not of a single line — look at the overall direction of the matter rather than a single moment."
 }

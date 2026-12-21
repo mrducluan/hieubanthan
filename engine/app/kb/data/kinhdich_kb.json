@@ -9,10 +9,10 @@
  "can_doi_chieu": true,
  "luu_y": {
   "nghia_ly": "Quẻ ở đây dùng như một tấm gương để bạn soi lại lựa chọn, không phải lời phán. Quyết định cuối cùng dựa trên thông tin thật của bạn.",
-  "du_doan": "Lục Hào đọc xu hướng thành bại theo cấu trúc quẻ; đây là tham khảo văn hoá, không phải kết quả chắc chắn. Hãy chốt trước điều gì xảy ra thì lời đoán này sai.",
+  "du_doan": "Lục Hào đọc xu hướng thành bại theo cấu trúc quẻ; đây là tham khảo văn hoá, không phải kết quả đã định. Trước khi xem, hãy tự đặt ra: điều gì xảy ra thì coi như lời đọc không khớp.",
   "mai_hoa": "Mai Hoa đọc nhanh thế của việc trước mắt qua thể–dụng; chỉ nên dùng cho việc ngắn hạn, cụ thể.",
-  "hao_tu": "Lời hào trích nguyên văn Chu Dịch; phần dịch nghĩa và ý luận là bản nháp đang chờ chuyên gia đối chiếu.",
-  "vuong_suy": "Vượng suy tính theo bản rút gọn (nguyệt lệnh theo tiết khí, nhật thần, tuần không); chưa xét ám động, nhật phá, hồi đầu sinh khắc và ứng kỳ — kết luận thành bại vẫn thô."
+  "hao_tu": "Lời quẻ, lời hào trích nguyên văn Chu Dịch; phần dịch nghĩa và ý luận là bản nháp đang chờ chuyên gia đối chiếu.",
+  "vuong_suy": "Vượng suy tính theo tháng, ngày gieo và tuần không, có xét thêm ám động, nhật phá, hồi đầu sinh khắc và ứng kỳ; đây là xu hướng để tham khảo, không phải kết quả chốt."
  },
  "que": {
   "1": {
@@ -342,7 +342,7 @@
   "19": {
    "ten": "Lâm",
    "ten_han": "臨",
-   "y_chinh": "Tiến đến, lớn mạnh, giám sát; tốt lành, nhưng 'đến tháng tám có hung' — thịnh không mãi.",
+   "y_chinh": "Tiến đến, lớn mạnh, giám sát; tốt lành, nhưng 'đến tháng tám có điều xấu' — thịnh không mãi.",
    "loi_khuyen": "Tận dụng đà tăng trưởng, gần gũi người dưới, nhớ thời có hạn.",
    "mat_toi": "Chủ quan khi đang lên.",
    "cau_tu_soi": "Nếu đà tốt này dừng sau vài tháng, bạn đã chuẩn bị gì?",
@@ -558,7 +558,7 @@
   "31": {
    "ten": "Hàm",
    "ten_han": "咸",
-   "y_chinh": "Cảm ứng: tình cảm nam nữ, lấy người con gái thì tốt; lấy lòng trống (hư tâm) để tiếp người.",
+   "y_chinh": "Cảm ứng: tình cảm nam nữ, lấy vợ thì tốt; để lòng mở, không định kiến (hư tâm) mà đón người.",
    "loi_khuyen": "Mở lòng, đón nhận chân thành, đừng áp đặt.",
    "mat_toi": "Rung động nhất thời, cảm xúc bề mặt.",
    "cau_tu_soi": "Bạn đang thật sự lắng nghe, hay chỉ chờ tới lượt mình nói?",
@@ -614,7 +614,7 @@
    "ten_han": "大壯",
    "y_chinh": "Mạnh lớn: dương đang thịnh; lợi giữ chính; quân tử không theo điều trái lễ.",
    "loi_khuyen": "Dùng sức mạnh có kiềm chế, đúng lễ.",
-   "mat_toi": "Hung hăng, húc càn như dê húc rào.",
+   "mat_toi": "Lấn lướt, húc càn như dê húc rào.",
    "cau_tu_soi": "Sức mạnh hiện có của bạn đang phục vụ điều đúng chứ?",
    "linh_vuc": {
     "cong_viec": "Đang có đà; tránh lấn át người khác.",
@@ -636,7 +636,7 @@
    "cau_tu_soi": "Thăng tiến này có làm bạn tốt hơn hay chỉ cao hơn?",
    "linh_vuc": {
     "cong_viec": "Thăng chức, được ghi nhận.",
-    "tinh_cam": "Quan hệ tiến triển tích cực.",
+    "tinh_cam": "Thời thuận để quan hệ tiến thêm; chủ động bày tỏ.",
     "gia_dinh": "Gia đình thuận.",
     "tien_bac": "Thu nhập tăng.",
     "hoc_hanh": "Tiến bộ rõ."
@@ -792,7 +792,7 @@
   "44": {
    "ten": "Cấu",
    "ten_han": "姤",
-   "y_chinh": "Gặp gỡ: một âm gặp năm dương; chớ cưới người con gái ấy (ảnh hưởng nhỏ mà lớn dần).",
+   "y_chinh": "Gặp gỡ: một âm gặp năm dương; lời quẻ dặn chớ vội cưới khi một bên quá lấn át — điều nhỏ len vào có thể lớn dần.",
    "loi_khuyen": "Cảnh giác với ảnh hưởng nhỏ đang len vào; gặp mà giữ mình.",
    "mat_toi": "Để cám dỗ nhỏ lớn dần.",
    "cau_tu_soi": "Có ảnh hưởng nhỏ nào bạn đang để lọt vào mà biết là không nên?",
@@ -1253,7 +1253,7 @@
      "sấm",
      "rồng",
      "màu xanh đen pha vàng",
-     "sự lan toả",
+     "sự nở rộ",
      "đường lớn",
      "con trai trưởng",
      "sự quyết liệt, nóng vội",
@@ -1603,7 +1603,7 @@
   },
   "the_ung": {
    "tieu_de": "Thế và Ứng",
-   "noi_dung": "Hào Thế đại diện người hỏi, hào Ứng đại diện đối phương/sự việc. Vị trí thế ứng do quẻ thuộc cung nào quyết định.",
+   "noi_dung": "Hào Thế đại diện người hỏi, hào Ứng đại diện đối phương/sự việc. Thế nằm ở hào nào là do quẻ đứng thứ mấy trong cung của nó (quẻ thuần ở hào 6, du hồn ở hào 4, quy hồn ở hào 3); Ứng luôn cách Thế ba hào.",
    "tu_khoa": [
     "the va ung",
     "the ung la gi"
@@ -1623,7 +1623,7 @@
   },
   "dong_xu_co_thi": {
    "tieu_de": "Đồng xu và cỏ thi",
-   "noi_dung": "Cỏ thi (thệ pháp) cho xác suất hào già khác đồng xu: âm già 1/16, dương già 3/16 (thệ) so với 1/8 mỗi loại (tiền). Hệ thống dùng ngẫu nhiên mật mã học cho cả hai.",
+   "noi_dung": "Cỏ thi (thệ pháp) cho xác suất hào già khác đồng xu: âm già 1/16, dương già 3/16 (thệ) so với 1/8 mỗi loại (tiền). Hệ thống tạo số ngẫu nhiên an toàn, không ai đoán trước được, cho cả hai cách.",
    "tu_khoa": [
     "dong xu va co thi",
     "co thi dong xu"
@@ -1652,7 +1652,7 @@
   },
   "tuan_khong": {
    "tieu_de": "Tuần không, nguyệt phá",
-   "noi_dung": "Trong Lục Hào: hào gặp địa chi 'không vong' của tuần ngày gieo là tuần không; hào bị địa chi tháng xung là nguyệt phá — đều là dấu hiệu yếu. (Hệ thống sẽ tính ở giai đoạn có tiết khí.)",
+   "noi_dung": "Trong Lục Hào: hào gặp địa chi 'không vong' của tuần ngày gieo là tuần không; hào bị địa chi tháng xung là nguyệt phá — đều là dấu hiệu yếu.",
    "tu_khoa": [
     "tuan khong",
     "nguyet pha"

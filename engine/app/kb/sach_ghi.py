@@ -288,6 +288,7 @@ def ket_trich() -> str:
 
 def _loi_en(m: dict) -> str:
     """KM-EN: bản Anh của khuôn SX-C. Không phiên âm Hán Việt (chữ Việt); nghĩa `y` / `ham_y` từ bản phủ KB tiếng Anh."""
+    m = _bo_lap(m, _TIEN_TO_Y_EN)
     y = m.get("y", "")
     ham_y = m.get("ham_y", "")
     han = m.get("han", "")
@@ -302,10 +303,31 @@ def _loi_en(m: dict) -> str:
     return _L("sach.c", "", han=han, y=y, ham_y=ham_y).strip()
 
 
+_TIEN_TO_Y = re.compile(r"^\s*Sách (?:xưa )?ghi\s*[:：]\s*")
+_TIEN_TO_Y_EN = re.compile(r"^\s*The (?:old )?(?:book|classic) (?:says|notes|records)\s*:\s*")
+
+
+def _bo_lap(m: dict, rx: re.Pattern = _TIEN_TO_Y) -> dict:
+    """Khuôn câu đã có "Sách xưa ghi «…» — …" nên `y` mở bằng "Sách ghi:" thì bỏ tiền tố (khỏi "nghĩa là: Sách ghi: …");
+    lời dặn `ham_y` đã nằm nguyên trong `y` thì không nhắc lại."""
+    y = m.get("y") or ""
+    y2 = rx.sub("", y)
+    ham = m.get("ham_y") or ""
+    if ham and " ".join(ham.split()).rstrip(".") in " ".join(y2.split()):
+        ham = ""
+    if y2 == y and ham == (m.get("ham_y") or ""):
+        return m
+    return {**m, "y": y2, "ham_y": ham}
+
+
 def loi(m: dict, co_am: bool = True) -> str:
     """Câu hiển thị của một mục theo nhóm. Câu kết (`CAU_KET…`) do nơi gọi thêm MỘT lần cho cả khối."""
     if _en():
         return _loi_en(m)
+    return " ".join(_loi_vi(_bo_lap(m), co_am).split())
+
+
+def _loi_vi(m: dict, co_am: bool) -> str:
     if m.get("tom_y"):
         ten = TEN_SACH_TOM_Y.get(m["nguon"], "sách xưa")
         if m["nhom"] == "A":
