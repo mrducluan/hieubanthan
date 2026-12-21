@@ -39,7 +39,7 @@ test("landing → nhập 2 trường → hé lộ số đường đời và hồ
   const kc = dd.getByTestId("kiem-chung-duong_doi").getByRole("checkbox");
   await expect(kc).toHaveCount(6);
   for (const i of [0, 1, 2, 3]) await kc.nth(i).click();
-  await expect(dd.getByTestId("ket-qua-kiem-chung-duong_doi")).toContainText("Khớp 4/6. Số 6 khá đúng với bạn.");
+  await expect(dd.getByTestId("ket-qua-kiem-chung-duong_doi")).toContainText("Khớp 4/6. Số 6 khá đúng với bạn — những nét bạn vừa tích là nét chính của số này.");
 
   await expect(page.getByTestId("chan-dung")).toBeVisible();
   // Trang của tôi: danh tính gọn + nhịp + tóm tắt bản đồ, KHÔNG lặp bốn thẻ số của bài đọc.
