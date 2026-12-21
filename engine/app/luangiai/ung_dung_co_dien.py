@@ -289,7 +289,7 @@ def tu_bao_cao_phongthuy(bc: dict, bc_luan: dict | None = None, mq: dict | None 
         else config.hom_nay_vn().year
     )
     ln_map = hk.luu_nien(nam_xem)["cung"]
-    van = int(b_hk.get("van") or 9)
+    van = int(b_hk.get("van_nay") or b_hk.get("van") or 9)       # GHÉP-LỜI: trạng thái sao theo vận đang đi
     cung_theo_phuong = {c["phuong"]: c for c in b_hk["cung"] if c.get("phuong") and c.get("cung") != "Trung cung"}
     cung_theo_quai = {c["cung"]: c for c in b_hk["cung"]}
 

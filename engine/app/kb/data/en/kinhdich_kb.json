@@ -495,7 +495,7 @@
    "cau_tu_soi": "Will this promotion make you better, or only higher?",
    "linh_vuc": {
     "cong_viec": "Promotion, recognition.",
-    "tinh_cam": "The relationship is moving forward positively.",
+    "tinh_cam": "A good time for the relationship to move forward; take the first step.",
     "gia_dinh": "Harmony at home.",
     "tien_bac": "Income is rising.",
     "hoc_hanh": "Clear progress."
@@ -615,7 +615,7 @@
    "trich_dan": "Zhou Yi (Book of Changes), hexagram 43 Guai (Breakthrough) 夬 (judgment, Tuan commentary, Great Image)"
   },
   "44": {
-   "y_chinh": "Coming to meet: one yin meets five yang; do not marry that woman (a small influence that keeps growing).",
+   "y_chinh": "Coming to meet: one yin meets five yang; the text warns against rushing into marriage when one side is overbearing — a small influence that slips in can keep growing.",
    "loi_khuyen": "Be alert to small influences slipping in; meet people, but keep yourself.",
    "mat_toi": "Letting a small temptation grow.",
    "cau_tu_soi": "Is there a small influence you are letting in that you know you should not?",
@@ -945,8 +945,8 @@
   "nghia_ly": "Treat the hexagram as a mirror for examining your choices rather than a fixed verdict. Base your final decision on the real facts in front of you.",
   "du_doan": "Six Lines divination reads the momentum of a situation from the hexagram's structure; it is a traditional cultural lens, not a guaranteed outcome. Decide in advance what real-world evidence would show the reading does not fit.",
   "mai_hoa": "Plum Blossom numerology offers a quick read of immediate dynamics through the Body–Function (Ti–Yong) balance; it is best reserved for concrete, short-term questions.",
-  "hao_tu": "Line texts draw from the classic Zhouyi; plain-English commentary and interpretive notes are editorial adaptations.",
-  "vuong_suy": "Line strength here uses a streamlined model (seasonal month branch, day branch, and ten-day void); it does not yet factor in hidden movement, day-clash breaks, turning-back support/control, or exact timing windows, so treat outcome signals as broad guidance."
+  "hao_tu": "Hexagram and line texts draw from the classic Zhouyi; plain-English commentary and interpretive notes are editorial adaptations.",
+  "vuong_suy": "Line strength is read from the month, the casting day and the ten-day void, and also checks hidden movement, day-clash breaks, turning-back support or control, and timing windows; treat it as a trend to consider, not a fixed outcome."
  },
  "bat_quai": {
   "Càn": {
@@ -1231,7 +1231,7 @@
   },
   "the_ung": {
    "tieu_de": "Self (Shi) and Response (Ying) lines",
-   "noi_dung": "The Self line (Shi) represents you, the questioner; the Response line (Ying) represents the other party or the matter itself. Their positions are determined by the hexagram's palace."
+   "noi_dung": "The Self line (Shi) represents you, the questioner; the Response line (Ying) represents the other party or the matter itself. Which line holds the Self depends on the hexagram's place within its palace (a pure hexagram at line 6, the wandering soul at line 4, the returning soul at line 3); the Response is always three lines from the Self."
   },
   "khong_gieo_lai": {
    "tieu_de": "Why shouldn't I cast again for the same question?",

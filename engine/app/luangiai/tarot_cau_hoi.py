@@ -279,7 +279,9 @@ def hieu_cau(cau: str | None, chu_de: str | None = None) -> dict:
     cd = kb.chu_de()
     if chu_de == "ban_than" and lv is None:
         lv = linh_vuc(t)
-    if chu_de in cd and not (chu_de == "ban_than" and lv):
+    # "Bản thân" không có lĩnh vực riêng trong KB (bảng chủ đề ghi tạm công việc): chỉ theo lĩnh vực câu nêu rõ, không có
+    # thì đọc nghĩa chung của lá (y / y_nguoc) — không gán lời "trong chuyện công việc" cho câu hỏi về chính mình.
+    if chu_de in cd and chu_de != "ban_than":
         lv_cd = cd[chu_de]["linh_vuc"]
         # chủ đề người dùng bấm thắng lĩnh vực đoán từ chữ; việc chỉ giữ khi cùng lĩnh vực
         if lv and lv != lv_cd:

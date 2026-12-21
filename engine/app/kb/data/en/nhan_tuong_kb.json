@@ -1587,8 +1587,8 @@
   "tam_dinh_tran_ngan": {
    "ten": "The forehead section is short",
    "tieu_de": "The forehead section is short",
-   "noi_dung": "A short upper zone: you had to look after yourself a lot when young, with little help; in return you met the world early and became practical. The old books do not call this bad — only that the first stage is one you build on your own.",
-   "viec": "Write down three things you managed by yourself before 25 — that is real capital."
+   "noi_dung": "A short upper zone: you had to look after yourself a lot when young, with little help; in return you met the world early and became practical. The old books see the early years of such a face as less smooth — what you build is mostly your own doing.",
+   "viec": "Write down three things you managed by yourself — that is real capital."
   },
   "tam_dinh_cam_ngan": {
    "ten": "The chin section is short",
@@ -1650,7 +1650,7 @@
   "sac_sang": {
    "ten": "Bright, healthy complexion",
    "tieu_de": "Bright, healthy complexion",
-   "noi_dung": "Skin that is bright, with a glow from within — the old books say a face without lustre makes even jade look like gravel. It is a sign you are sleeping enough and eating well; things you start now tend to flow.",
+   "noi_dung": "Skin that is bright, with a glow from within — the old books say a face without lustre makes even jade look like gravel. Keep regular sleep and meals to hold on to it.",
    "viec": "Keep your current rhythm for another month and note what keeps you well.",
    "sach": {
     "y": "Without lustre, even fine jade is like gravel (Bing Jian, on complexion)."
@@ -1665,7 +1665,7 @@
   "sac_trang_bech": {
    "ten": "Pale, washed-out complexion",
    "tieu_de": "Pale, washed-out complexion",
-   "noi_dung": "Pale skin and pale lips are a sign of low energy and shallow breathing. The Inner Classic links white with the lungs and with qi and blood.",
+   "noi_dung": "Very pale skin and pale lips: the complexion books read this as a colour lacking freshness. The Inner Classic links white with the lungs and with qi and blood.",
    "viec": "Practice deep breathing for 5 minutes in the morning and get some early sun; have your breathing, lungs and blood checked regularly."
   },
   "sac_toi_sam": {
@@ -1683,7 +1683,7 @@
   "cot_nhuc_can": {
    "ten": "Bone and flesh in balance",
    "tieu_de": "Bone and flesh in balance",
-   "noi_dung": "Firm, springy flesh with bones that do not jut — the old books say plump without being heavy, lean without looking pinched: good stamina, able to take pressure while staying gentle with people.",
+   "noi_dung": "Firm, springy flesh with bones that do not jut — the old books say plump without being heavy, lean without looking pinched: able to take pressure while staying gentle with people.",
    "viec": "Keep moving regularly to keep your face and body muscles toned.",
    "sach": {
     "y": "Plump but not heavy like a bear, lean but not hunched like a magpie in the cold (Bing Jian, on appearance)."
@@ -1725,7 +1725,7 @@
   "cham_cot_noi": {
    "ten": "Rounded bone at the back of the head",
    "tieu_de": "Rounded bone at the back of the head",
-   "noi_dung": "A full, rounded occipital bone: the bone-reading school sees someone who can carry responsibility and grows steadier under pressure; it also marks a strong neck.",
+   "noi_dung": "A full, rounded occipital bone: the bone-reading school sees someone who can carry responsibility and grows steadier under pressure.",
    "viec": "Stretch your neck and shoulders for 2 minutes for every hour you sit.",
    "sach": {
     "y": "A round, full back of the head is called a 'jade pillow' (Tai Qing Shen Jian)."
@@ -1776,8 +1776,8 @@
   "tran_lom": {
    "ten": "Forehead sunken or flat in the middle",
    "tieu_de": "Forehead sunken or flat in the middle",
-   "noi_dung": "A forehead flat in the middle: early career may change direction a few times. The old books do not call this bad — they only advise against locking in a whole life at 25.",
-   "viec": "Allow yourself to try up to three lines of work before 30, then pick one."
+   "noi_dung": "A forehead flat in the middle: early career may change direction a few times. The old books favour a full forehead with no hollow, and link the middle of the forehead with the years around 25 — around then, do not rush to lock in one path.",
+   "viec": "Allow yourself to try a few directions before settling on one."
   },
   "nep_tran_lien": {
    "ten": "A few long, unbroken forehead lines",
@@ -1812,7 +1812,7 @@
   "may_thanh_dai": {
    "ten": "Smooth eyebrows that run past the eyes",
    "tieu_de": "Smooth eyebrows that run past the eyes",
-   "noi_dung": "Eyebrows longer than the eyes: the old books tie them to someone wise who keeps their word, so friends find it easy to trust you. Smooth brow hair is also a sign of even qi and blood.",
+   "noi_dung": "Eyebrows longer than the eyes: the old books tie them to someone wise who keeps their word, so friends find it easy to trust you.",
    "viec": "Message a friend you have not seen in a while.",
    "sach": {
     "y": "Brows longer than the eyes mark someone wise who keeps faith (commentary on the Ren Lun Da Tong Fu)."
@@ -1827,7 +1827,7 @@
   "may_thua": {
    "ten": "Sparse, faint eyebrows",
    "tieu_de": "Sparse, faint eyebrows",
-   "noi_dung": "Sparse brows: the old books say siblings can lean on each other less, so you stand on your own; it is also a sign the liver's qi and blood are a little low, and you tire easily.",
+   "noi_dung": "Sparse brows: the old books say siblings can lean on each other less, so you stand on your own.",
    "viec": "Get to bed before 11 p.m.; find 'siblings' among your friends if family is far away."
   },
   "may_roi": {
@@ -1839,8 +1839,8 @@
   "may_giao": {
    "ten": "Eyebrows that almost meet",
    "tieu_de": "Eyebrows that almost meet",
-   "noi_dung": "Brows that meet and cover the space between them: someone who overthinks, is hard on themselves, and sees things as heavier than they are. The old books suggest trimming so the space is clear.",
-   "viec": "Trim the gap between your brows to about a finger's width.",
+   "noi_dung": "Brows that meet and cover the space between them: someone who overthinks, is hard on themselves, and sees things as heavier than they are. The old books favour a wide, smooth space between the brows, with the brows set apart.",
+   "viec": "When you notice yourself going in circles, write it down and leave the decision until the next day.",
    "sach": {
     "y": "The space between the brows should be full, wide and flat, with the brows set apart (Shen Xiang Quan Bian, chapter on Yin Tang)."
    }
@@ -1893,7 +1893,7 @@
   "an_duong_do": {
    "ten": "Reddish space between the brows",
    "tieu_de": "Reddish space between the brows",
-   "noi_dung": "A dry, red Yin Tang: heat inside, quick to anger, quick to raise your voice. The complexion books call it 'red dry qi' — arguments come easily over the next week or two.",
+   "noi_dung": "A dry, red space between the brows: quick to anger, quick to raise your voice. The complexion books read redness as a sign of arguments — in those days, mind what you say.",
    "viec": "Avoid arguing by text this week; check your blood pressure if the redness comes with headaches."
   },
   "than_dinh_an_duong_sang": {
@@ -1992,7 +1992,7 @@
   "le_duong_day": {
    "ten": "Full, fresh area under the eyes",
    "tieu_de": "Full, fresh area under the eyes",
-   "noi_dung": "Full, fresh 'silkworm' pads: the Children palace is favorable — good at nurturing, good with children and younger people; also a sign of enough sleep.",
+   "noi_dung": "Full, fresh 'silkworm' pads: the Children palace is favorable — good at nurturing, good with children and younger people.",
    "viec": "Spend one session a week with someone younger in your family.",
    "sach": {
     "y": "Silkworm pads under the eyes mean good children and grandchildren (Yu Guan Zhao Shen Ju)."
@@ -2037,8 +2037,8 @@
   "son_can_cao": {
    "ten": "High nose root, continuous with the forehead",
    "tieu_de": "High nose root, continuous with the forehead",
-   "noi_dung": "A high nose root that flows into the forehead: good stamina, the age-41 stretch passes smoothly, and mid-life work keeps its rhythm.",
-   "viec": "Keep up one sport or form of exercise from now until 45.",
+   "noi_dung": "A high nose root that flows into the forehead: the old books read the mid-life stretch (around 41) as passing smoothly, with work keeping its rhythm.",
+   "viec": "Keep up one sport or form of exercise regularly.",
    "sach": {
     "y": "The nose root unbroken, the bridge not crooked (Yue Bo Dong Zhong Ji)."
    }
@@ -2046,8 +2046,8 @@
   "son_can_thap": {
    "ten": "Low, dipped nose root",
    "tieu_de": "Low, dipped nose root",
-   "noi_dung": "A low nose root: the old books mention a turning point around 41 — work, home or energy changes rhythm. In everyday terms: prepare your finances and health for the years 38 to 43.",
-   "viec": "Get a full checkup at 40 and keep an emergency fund of 6 months' spending.",
+   "noi_dung": "A low nose root: the old books link the nose root with the years around 41, often a time when work, home or energy changes rhythm. In everyday terms: around then, keep some savings in reserve and a steady rest routine.",
+   "viec": "Get regular full checkups and keep an emergency fund of 6 months' spending.",
    "sach": {
     "y": "The nose root should be high, not low or dipped (Shen Xiang Quan Bian, chapter on Shan Gen)."
    }
@@ -2056,7 +2056,7 @@
    "ten": "Horizontal line across the nose root",
    "tieu_de": "Horizontal line across the nose root",
    "noi_dung": "A horizontal line across the nose root: the Inner Classic links this area with the heart and circulation — common in people who carry a lot alone under long stress. This is a nudge to take care, not a prediction.",
-   "viec": "Gently warm both sides of the nose root 30 times each morning; have regular heart checkups around 40.",
+   "viec": "Gently warm both sides of the nose root 30 times each morning; have regular heart checkups.",
    "sach": {
     "y": "The lower point (the nose root between the eyes) corresponds to the heart (Ling Shu, Five Colors)."
    }
@@ -2152,7 +2152,7 @@
    "ten": "Balanced face, full nose, closed wings",
    "tieu_de": "Balanced face, full nose, closed wings",
    "noi_dung": "Three balanced zones, a rounded nose tip and closed nose wings: the old books see the structure of a practical money manager who stays steady through each stage. You value what is real over what is for show.",
-   "viec": "Share your resources with the right people so money keeps circulating."
+   "viec": "Track your spending each month and set aside an emergency fund."
   },
   "quyen_co_thit": {
    "ten": "Prominent cheekbones covered with flesh",
@@ -2286,7 +2286,7 @@
   "moi_hong": {
    "ten": "Pink, smooth lips",
    "tieu_de": "Pink, smooth lips",
-   "noi_dung": "Pink, smooth lips are a sign of enough qi and blood and good digestion.",
+   "noi_dung": "Pink, smooth lips: the old books favour lips that are pink rather than dark; the Inner Classic links the lips with the spleen and stomach.",
    "viec": "Keep your meals regular.",
    "sach": {
     "y": "Lips should be pink, not dark (Yu Guan Zhao Shen Ju)."
@@ -2295,7 +2295,7 @@
   "moi_nhat": {
    "ten": "Pale, dry lips",
    "tieu_de": "Pale, dry lips",
-   "noi_dung": "Pale, dry lips: not enough water, mild anaemia or not eating enough; the Inner Classic links the lips with the spleen and stomach.",
+   "noi_dung": "Pale, dry lips: often seen with too little water, skipped meals or long tiredness; if it lasts, get checked. The Inner Classic links the lips with the spleen and stomach.",
    "viec": "Drink enough water and eat proper meals; have your blood checked regularly."
   },
   "moi_tham": {
@@ -2310,10 +2310,10 @@
   "cam_tron_day": {
    "ten": "Round, full chin, slightly forward",
    "tieu_de": "Round, full chin, slightly forward",
-   "noi_dung": "A square, full chin area: a settled later life, trusted by those who work for you, a stable home in old age. This person gets there by persistence rather than speed.",
+   "noi_dung": "A round, full chin: a settled later life, trusted by those who work for you, a stable home in old age. This person gets there by persistence rather than speed.",
    "viec": "Buy or keep a long-term home rather than moving all the time.",
    "sach": {
-    "y": "A square, balanced chin marks someone with house and land (commentary on the Ren Lun Da Tong Fu)."
+    "y": "A round, full chin brings many helpers standing in attendance (Complete Collection of Divine Physiognomy, Servants palace)."
    }
   },
   "cam_nhon_lem": {
@@ -2340,7 +2340,7 @@
   "ham_day": {
    "ten": "Full, solid jaw",
    "tieu_de": "Full, solid jaw",
-   "noi_dung": "A full, solid jaw: those who work under you and with you are reliable; good endurance, steady at ages 72 to 75.",
+   "noi_dung": "A full, solid jaw: those who work under you and with you are reliable; the old books read ages 72 to 75 as steady.",
    "viec": "This week, tell someone who helps you that you appreciate them.",
    "sach": {
     "y": "A full chin and jaw — the books count it as a fine trait (Yu Guan Zhao Shen Ju)."
@@ -2355,14 +2355,14 @@
   "ham_banh": {
    "ten": "Broad, flared jaw",
    "tieu_de": "Broad, flared jaw",
-   "noi_dung": "A jaw that flares and shows from behind: very high stamina and endurance, strong will; the old books warn this person not to rely on strength and forget to listen.",
+   "noi_dung": "A jaw that flares and still shows from behind: strong will, tough, hard to sway; take care not to lean on your strength and stop listening to others.",
    "viec": "Ask others' views before deciding on shared matters."
   },
   "tai_cao_day": {
    "ten": "High ears, clear rims, thick lobes",
    "tieu_de": "High ears, clear rims, thick lobes",
-   "noi_dung": "Ears level with the brows, clear rims, thick lobes: good natural stamina, well looked after as a child, a lasting memory. The Inner Classic links the ears with the kidneys.",
-   "viec": "Keep your sleep rhythm — good natural capital still needs looking after.",
+   "noi_dung": "Ears level with the brows, clear rims, thick lobes: the old books read a well-cared-for childhood, a quick mind and a lasting memory. The Inner Classic links the ears with the kidneys.",
+   "viec": "Keep a steady sleep rhythm to keep your energy over the long run.",
    "sach": {
     "y": "Ears should not point forward or sit lower than the brows (Yue Bo Dong Zhong Ji)."
    }
@@ -2370,13 +2370,13 @@
   "tai_mong_lat": {
    "ten": "Thin ears, rims turned out",
    "tieu_de": "Thin ears, rims turned out",
-   "noi_dung": "Thin ears with rims turned out: had to look after themselves a lot as a child, independent, likes to do things their own way; the old books do not call this bad, only advise conserving energy.",
+   "noi_dung": "Thin ears with rims turned out: had to look after themselves a lot as a child, independent, likes to do things their own way; the old books see these ears as finding it hard to hold on to wealth, so take care to keep your assets safe.",
    "viec": "Sleep enough; do not take on more when you are already tired."
   },
   "tai_nho_thap": {
    "ten": "Small, low ears",
    "tieu_de": "Small, low ears",
-   "noi_dung": "Small, low ears: practical, no illusions, does better with age. Ages 1 to 14 may have been bumpy, but that does not carry over.",
+   "noi_dung": "Small, low ears: practical, no illusions. With ears, the old books care more about whether the rims are clearly formed than about size — check your ear rims in the mirror.",
    "viec": "Look at the last three years to see that you are on the way up.",
    "sach": {
     "y": "Ears matter not by size, only by clearly formed rims (Shen Xiang Quan Bian, chapter on the ten officers)."
@@ -2496,7 +2496,7 @@
   "mat_vua": {
    "ten": "Medium-length eyes, corners nearly level",
    "tieu_de": "Medium-length eyes, corners nearly level",
-   "noi_dung": "Eyes about one fifth of the face's width, corners neither lifting nor drooping — right on the 'five eyes' rule. The old books read the eyes mainly by their spirit (a calm or restless gaze), which a photo cannot measure.",
+   "noi_dung": "Eyes about one fifth of the face's width, corners neither lifting nor drooping — right on the 'five eyes' rule. The old books read the eyes mainly by their spirit (a calm or restless gaze); check that part yourself in the mirror.",
    "viec": "Answer the 'your gaze' question in the Survey: look straight into the mirror for 5 seconds, then choose.",
    "sach": {
     "y": "Looking at the eyes is about seeing whether the spirit is clear or cloudy (Shen Xiang Quan Bian, chapter on the eyes)."
@@ -2523,7 +2523,7 @@
   "nhan_trung_vua": {
    "ten": "Medium-length philtrum",
    "tieu_de": "Medium-length philtrum",
-   "noi_dung": "The groove from the base of your nose to your upper lip is about a third of the lower face — the usual measure. The old books also look at whether it is deep or shallow, straight or crooked; a straight-on photo cannot show depth, so check it yourself with light from the side.",
+   "noi_dung": "The groove from the base of your nose to your upper lip is about a third of the lower face — the usual measure. The old books also look at whether it is deep or shallow, straight or crooked; check it yourself with light from the side to see the depth.",
    "viec": "Keep your sleep regular this week — the old books tie this area to stamina.",
    "sach": {
     "y": "The philtrum should be long, not pinched; deep in the middle, wider at the edges; straight, not crooked (Shen Xiang Quan Bian, chapter on the philtrum)."
@@ -2541,7 +2541,7 @@
  },
  "mau": {
   "mo_dau": "This reading is built from what YOU observed in the mirror ({so} traits), matched with how the old face-reading books read them. It speaks about tendencies and habits, not about what will happen; whether it fits is for you to judge.",
-  "thieu": "You have not answered any question about {ten} yet — a photo cannot measure this part (fullness of flesh, color, lines, height in profile). Open the mirror Survey to add it and this chapter will fill out.",
+  "thieu": "You have not answered any question about {ten} yet — this is a part a photo struggles to measure (fullness of flesh, color, lines, height in profile). Open the mirror Survey to add it and this chapter will fill out.",
   "khong_dau_hieu": "The traits you chose in this area are all neutral — the old books have nothing special to say, and that is usually a good sign.",
   "muc_chuong": {
    "thuan": "Many traits in this area are favorable.",

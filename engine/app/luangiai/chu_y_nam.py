@@ -309,7 +309,9 @@ def hop_chuong(theo_mang: dict[str, list[dict]], ma_mau: str, hop_fn, trong: flo
     co = [(m, ds[:TOI_DA_NAM]) for m, ds in theo_mang.items() if ds]
     if not co:
         return None
-    nd = noi_dung_hop([(m, ds) for m, ds in co])
+    # GHÉP-LỜI: câu trong hộp xếp theo NĂM đầu của từng mảng (trước theo thứ tự mảng → "2028 … 2032 … 2030"); tiêu đề
+    # và `chu_y` giữ thứ tự mảng.
+    nd = noi_dung_hop(sorted(co, key=lambda x: min(y["nam"] for y in x[1])))
     # căn cứ theo năm CÓ CẤU TRÚC ({mảng: [{nam, can_cu}]}) — Thời gian tới / hỏi đáp lọc theo năm, không dò chuỗi
     theo_nam = {m: [{"nam": x["nam"], "can_cu": list(dict.fromkeys(x["can_cu"]))} for x in ds] for m, ds in co}
     cu = list(dict.fromkeys(c for v in theo_nam.values() for y in v for c in y["can_cu"]))

@@ -128,8 +128,8 @@
      ],
      [
       "Lục Tứ",
-      "Nên tiến",
-      "Nghiêng về có"
+      "Giữ nguyên, bền lòng",
+      "Có, với điều kiện"
      ],
      [
       "Lục Ngũ",
@@ -150,7 +150,7 @@
     },
     {
      "hoi": "Gieo quẻ Khôn mà động hào nào thì thuận nhất?",
-     "dap": "Trong quẻ Khôn, lời hào nghiêng về có khi động Lục Nhị, Lục Tứ, Lục Ngũ. Nghiêng về chưa nên lúc này khi động Thượng Lục. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
+     "dap": "Trong quẻ Khôn, lời hào nghiêng về có khi động Lục Nhị, Lục Ngũ. Nghiêng về chưa nên lúc này khi động Thượng Lục. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
     }
    ],
    "trich_dan": [
@@ -331,7 +331,7 @@
    "muc": [
     {
      "tieu_de": "Gieo được quẻ Nhu khi hỏi một việc: đọc thế nào?",
-     "doan": "Gieo được Nhu khi hỏi một việc nghĩa là phải chờ, nhưng chờ có niềm tin và có chuẩn bị. Hình ảnh là mây đã lên trời mà mưa chưa xuống. Lời quẻ khuyên ăn uống, giữ sức trong lúc chờ, không lao qua chỗ hiểm khi thời chưa tới."
+     "doan": "Gieo được Nhu khi hỏi một việc nghĩa là phải chờ, nhưng chờ có niềm tin và có chuẩn bị. Hình ảnh là mây đã lên trời mà mưa chưa xuống. Đại tượng khuyên ăn uống, giữ sức trong lúc chờ, không lao qua chỗ hiểm khi thời chưa tới."
     },
     {
      "tieu_de": "Ví dụ đọc quẻ Nhu trong đời thường",
@@ -411,7 +411,7 @@
    "muc": [
     {
      "tieu_de": "Gieo được quẻ Tụng khi hỏi một việc: đọc thế nào?",
-     "doan": "Gieo được Tụng khi hỏi một việc nghĩa là đang có tranh chấp, và cách đi tốt nhất là dừng giữa chừng thay vì theo tới cùng. Lời quẻ nói có lý mà bị nghẹn; dừng ở giữa thì tốt, kéo tới cuối thì xấu. Nên tìm người phân xử công bằng."
+     "doan": "Gieo được Tụng khi hỏi một việc nghĩa là đang có tranh chấp, và cách đi tốt nhất là biết dừng ở mức vừa phải thay vì theo tới cùng. Lời quẻ nói có lý mà bị nghẹn; giữ mức vừa phải thì tốt, kéo tới cuối thì xấu. Nên tìm người phân xử công bằng."
     },
     {
      "tieu_de": "Ví dụ đọc quẻ Tụng trong đời thường",
@@ -866,7 +866,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Thái là quẻ tốt hay xấu?",
-     "dap": "Thái là một trong các quẻ tốt nhất về thời. Hào trên cùng nhắc thành đổ xuống hào, tức thịnh cực thì chuyển, nên đừng tưởng thuận mãi."
+     "dap": "Thái là một trong các quẻ tốt nhất về thời. Hào trên cùng nhắc tường thành đổ xuống hào nước quanh thành, tức thịnh cực thì chuyển, nên đừng tưởng thuận mãi."
     },
     {
      "hoi": "Gieo quẻ Thái mà động hào nào thì thuận nhất?",
@@ -891,7 +891,7 @@
    "muc": [
     {
      "tieu_de": "Gieo được quẻ Bĩ khi hỏi một việc: đọc thế nào?",
-     "doan": "Gieo được Bĩ khi hỏi một việc nghĩa là đường thông đang tắc, người trên kẻ dưới chưa hiểu nhau. Lời quẻ khuyên kiệm đức, tránh nạn, không mưu danh lợi lúc này. Giữ mình, làm chắc từng việc nhỏ, chờ thời đổi."
+     "doan": "Gieo được Bĩ khi hỏi một việc nghĩa là đường thông đang tắc, người trên kẻ dưới chưa hiểu nhau. Đại tượng khuyên sống kiệm ước, tránh chỗ có nạn, chưa mưu danh lợi lúc này. Giữ mình, làm chắc từng việc nhỏ, chờ thời đổi."
     },
     {
      "tieu_de": "Ví dụ đọc quẻ Bĩ trong đời thường",
@@ -923,7 +923,7 @@
      ],
      [
       "Lục Tam",
-      "Chưa tới lúc",
+      "Cẩn thận, dễ vấp",
       "Chưa nên vội"
      ],
      [
@@ -1018,8 +1018,8 @@
      ],
      [
       "Thượng Cửu",
-      "Cẩn thận, dễ vấp",
-      "Chưa nên vội"
+      "Giữ nguyên, bền lòng",
+      "Có, với điều kiện"
      ]
     ]
    },
@@ -1186,7 +1186,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Khiêm là quẻ tốt hay xấu?",
-     "dap": "Khiêm là quẻ duy nhất mà sáu hào đều không có chữ xấu. Các hào đều tốt hoặc không lỗi. Đây là quẻ cho thấy thái độ quyết định kết quả."
+     "dap": "Khiêm được người xưa nhắc là quẻ có cả sáu hào đều tốt hoặc thuận lợi, không hào nào phải dè chừng. Đây là quẻ cho thấy thái độ quyết định kết quả."
     },
     {
      "hoi": "Gieo quẻ Khiêm mà động hào nào thì thuận nhất?",
@@ -1218,7 +1218,7 @@
      "danh_sach": [
       "Hỏi có nên ra mắt sản phẩm trong đợt sự kiện: Dự nghiêng về có, chuẩn bị kỹ khâu sau bán hàng.",
       "Hỏi về tổ chức tiệc cưới, tân gia: thời vui, nên làm, nhưng giữ ngân sách.",
-      "Hỏi chuyện mải vui bỏ việc: hào đầu và hào ba nhắc vui khoe ra hoặc ngó lên trông chờ thì có hối."
+      "Hỏi chuyện mải vui bỏ việc: hào đầu nói vui khoe ra thì xấu, hào ba nói ngó trông chờ người thì có hối; xếp việc chính trước giờ vui."
      ]
     }
    ],
@@ -1253,8 +1253,8 @@
      ],
      [
       "Lục Ngũ",
-      "Giữ nguyên, bền lòng",
-      "Có, với điều kiện"
+      "Cẩn thận, dễ vấp",
+      "Chưa nên vội"
      ],
      [
       "Thượng Lục",
@@ -1451,7 +1451,7 @@
    "muc": [
     {
      "tieu_de": "Gieo được quẻ Lâm khi hỏi một việc: đọc thế nào?",
-     "doan": "Gieo được Lâm khi hỏi một việc nghĩa là việc đang lớn dần, bạn có cơ hội tiến tới và đứng ra lo liệu. Lời quẻ nói rất hanh thông, nhưng đến tháng tám có hung. Tức thịnh đang lên thì làm, và tính trước lúc chu kỳ đi xuống."
+     "doan": "Gieo được Lâm khi hỏi một việc nghĩa là việc đang lớn dần, bạn có cơ hội tiến tới và đứng ra lo liệu. Lời quẻ nói rất hanh thông, nhưng đến tháng tám có điều xấu. Tức thịnh đang lên thì làm, và tính trước lúc chu kỳ đi xuống."
     },
     {
      "tieu_de": "Ví dụ đọc quẻ Lâm trong đời thường",
@@ -2651,7 +2651,7 @@
    "muc": [
     {
      "tieu_de": "Gieo được quẻ Đại Tráng khi hỏi một việc: đọc thế nào?",
-     "doan": "Gieo được Đại Tráng khi hỏi một việc nghĩa là bạn đang có sức mạnh, nhưng chính lúc mạnh dễ dùng sức sai chỗ. Lời quẻ chỉ có bốn chữ: lợi giữ chính. Dùng sức đúng lễ, không húc đầu vào rào như con dê đực."
+     "doan": "Gieo được Đại Tráng khi hỏi một việc nghĩa là bạn đang có sức mạnh, nhưng chính lúc mạnh dễ dùng sức sai chỗ. Lời quẻ chỉ có hai chữ lợi trinh, tức lợi giữ chính. Dùng sức đúng lễ, không húc đầu vào rào như con dê đực."
     },
     {
      "tieu_de": "Ví dụ đọc quẻ Đại Tráng trong đời thường",
@@ -3266,7 +3266,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Tổn là quẻ tốt hay xấu?",
-     "dap": "Tổn là quẻ tốt dù tên là bớt. Hào trên cùng nói không bớt mà thêm, không lỗi, tức có lúc chính việc bớt của mình lại làm lợi cho cả nhà, cả nhóm."
+     "dap": "Tổn là quẻ tốt dù tên là bớt. Hào trên cùng nói không phải bớt của ai mà vẫn làm lợi cho người, không lỗi, tức khi đã đủ đầy thì giúp người mà mình không bị hao."
     },
     {
      "hoi": "Gieo quẻ Tổn mà động hào nào thì thuận nhất?",
@@ -3426,7 +3426,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Quải là quẻ tốt hay xấu?",
-     "dap": "Quải là quẻ dứt khoát. Hào thứ ba nói mạnh ở gò má, một mình đi gặp mưa, tức quyết mà nóng nảy, đi một mình thì bị hiểu lầm. Quyết cần có người đồng tình."
+     "dap": "Quải là quẻ dứt khoát. Hào thứ ba nói mạnh ở gò má, một mình đi gặp mưa: lộ giận ra mặt thì xấu, còn vướng mối riêng thì bị người khác nghi; người quân tử dứt khoát cắt mối riêng thì cuối cùng không lỗi. Quyết thì nên công khai và giữ bình tĩnh."
     },
     {
      "hoi": "Gieo quẻ Quải mà động hào nào thì thuận nhất?",
@@ -3444,7 +3444,7 @@
    "y_chinh": [
     "Quải: quyết dứt khoát việc tồn đọng",
     "Hỏi việc: công khai, rõ ràng, không đối đầu",
-    "Quyết cần có người đồng tình"
+    "Quyết thì công khai, dứt khoát, không vướng tình riêng"
    ]
   },
   "que-44-cau": {
@@ -3586,7 +3586,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Tụy là quẻ tốt hay xấu?",
-     "dap": "Tụy là quẻ tốt về tập hợp. Hào đầu nói có lòng thành mà không đến cùng thì lúc loạn lúc tụ, tức tụ họp cần cam kết. Hào trên cùng than thở mà không lỗi, tức có lúc rời nhóm cũng là bình thường."
+     "dap": "Tụy là quẻ tốt về tập hợp. Hào đầu nói có lòng thành mà không đến cùng thì lúc loạn lúc tụ, tức tụ họp cần cam kết. Hào trên cùng nói muốn gắn với nhóm mà chưa được, than thở rơi nước mắt, biết lo như thế thì không lỗi; tức nên xét lại chỗ đứng của mình trong nhóm."
     },
     {
      "hoi": "Gieo quẻ Tụy mà động hào nào thì thuận nhất?",
@@ -3738,8 +3738,8 @@
      ],
      [
       "Thượng Lục",
-      "Nên tiến",
-      "Nghiêng về có"
+      "Làm được, nhưng phải giữ đúng",
+      "Có, với điều kiện"
      ]
     ]
    },
@@ -3750,7 +3750,7 @@
     },
     {
      "hoi": "Gieo quẻ Khốn mà động hào nào thì thuận nhất?",
-     "dap": "Trong quẻ Khốn, lời hào nghiêng về có khi động Thượng Lục. Nghiêng về chưa nên lúc này khi động Lục Tam. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
+     "dap": "Trong quẻ Khốn, không hào nào nghiêng hẳn về có; các hào thuận nhất vẫn kèm điều kiện phải giữ đúng. Nghiêng về chưa nên lúc này khi động Lục Tam. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
     }
    ],
    "trich_dan": [
@@ -3883,7 +3883,7 @@
      ],
      [
       "Cửu Tam",
-      "Chưa tới lúc",
+      "Cẩn thận, dễ vấp",
       "Chưa nên vội"
      ],
      [
@@ -4226,7 +4226,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Tiệm là quẻ tốt hay xấu?",
-     "dap": "Tiệm là quẻ tốt cho việc lâu dài. Hào thứ ba nói chim hồng lên gò đất, chồng đi không về, vợ mang thai mà không nuôi, xấu, tức nóng vội vượt bậc thì đổ vỡ."
+     "dap": "Tiệm là quẻ tốt cho việc lâu dài. Hào thứ ba nói chim hồng lên đất bằng, chỗ không hợp với nó, chồng đi không về, việc nhà dở dang, xấu; tức nóng vội vượt bậc thì hỏng việc."
     },
     {
      "hoi": "Gieo quẻ Tiệm mà động hào nào thì thuận nhất?",
@@ -4244,7 +4244,7 @@
    "y_chinh": [
     "Tiệm: tiến dần từng chặng như chim hồng",
     "Hỏi việc: đi đúng trình tự, có lễ có thời",
-    "Vượt bậc vì nóng vội thì đổ vỡ"
+    "Vượt bậc vì nóng vội thì dễ hỏng việc"
    ]
   },
   "que-54-quy-muoi": {
@@ -4466,7 +4466,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Lữ là quẻ tốt hay xấu?",
-     "dap": "Lữ là quẻ hanh thông nhỏ. Hào thứ ba nói đốt quán trọ, mất người hầu, tức ở nơi lạ mà ngạo mạn thì mất chỗ dựa. Hào trên cùng nói chim đốt tổ, người đi đường trước cười sau khóc."
+     "dap": "Lữ là quẻ hanh thông nhỏ. Hào thứ ba nói chỗ trọ bị cháy, mất người hầu, tức ở nơi lạ mà ngạo mạn thì mất chỗ dựa. Hào trên cùng nói tổ chim bị cháy, người đi đường trước cười sau khóc."
     },
     {
      "hoi": "Gieo quẻ Lữ mà động hào nào thì thuận nhất?",
@@ -4848,8 +4848,8 @@
      ],
      [
       "Lục Tứ",
-      "Nên tiến",
-      "Nghiêng về có"
+      "Giữ nguyên, bền lòng",
+      "Có, với điều kiện"
      ],
      [
       "Cửu Ngũ",
@@ -4870,7 +4870,7 @@
     },
     {
      "hoi": "Gieo quẻ Trung Phu mà động hào nào thì thuận nhất?",
-     "dap": "Trong quẻ Trung Phu, lời hào nghiêng về có khi động Cửu Nhị, Lục Tứ, Cửu Ngũ. Nghiêng về chưa nên lúc này khi động Thượng Cửu. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
+     "dap": "Trong quẻ Trung Phu, lời hào nghiêng về có khi động Cửu Nhị, Cửu Ngũ. Nghiêng về chưa nên lúc này khi động Thượng Cửu. Đây là xu hướng rút từ chữ đoán trong lời hào; đọc cả quẻ và quẻ biến mới đủ."
     }
    ],
    "trich_dan": [
@@ -4928,7 +4928,7 @@
      ],
      [
       "Cửu Tứ",
-      "Chưa tới lúc",
+      "Cẩn thận, dễ vấp",
       "Chưa nên vội"
      ],
      [
@@ -5026,7 +5026,7 @@
    "hoi_dap": [
     {
      "hoi": "Quẻ Ký Tế là quẻ tốt hay xấu?",
-     "dap": "Ký Tế là quẻ xong việc, tốt ở đầu. Hào trên cùng nói ướt đầu, nguy, tức qua sông rồi còn ngoái lại lặn xuống thì hỏng. Thành công rồi càng cần cẩn thận."
+     "dap": "Ký Tế là quẻ xong việc, tốt ở đầu. Hào trên cùng nói ướt đầu, nguy — như con cáo lội sông tới cuối lại để nước ngập đầu. Thành công rồi càng cần cẩn thận."
     },
     {
      "hoi": "Gieo quẻ Ký Tế mà động hào nào thì thuận nhất?",

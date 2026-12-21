@@ -280,16 +280,16 @@ mức nào là "đã thẩm định" của chuyên gia.
 |---|---|---|---|---|---|---|
 | Bát tự | 6 |  |  |  | 8 |  |
 | Tử vi | 13 |  |  |  | 9 |  |
-| Kinh Dịch |  |  | 1 |  | 5 | 3 |
-| Phong thuỷ |  | 1 |  |  | 10 |  |
-| Nhân tướng | 1 |  |  |  | 10 |  |
-| Tarot | 1 |  |  |  | 2 |  |
+| Kinh Dịch | 5 |  | 1 |  |  | 3 |
+| Phong thuỷ | 10 | 1 |  |  |  |  |
+| Nhân tướng | 11 |  |  |  |  |  |
+| Tarot | 3 |  |  |  |  |  |
 | Kỳ Môn |  |  |  |  | 2 |  |
 | Chiêm tinh | 12 |  |  |  |  |  |
 | Thần số | 3 |  |  |  | 24 |  |
 | Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
 | Liên mảng · kỹ thuật | 11 |  |  |  | 9 | 7 |
-| **Tổng** | 50 | 1 | 1 | 0 | 85 | 10 |
+| **Tổng** | 77 | 1 | 1 | 0 | 58 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -329,40 +329,40 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_trung_chau_cung.json` | Chủ dự án đọc duyệt | 2026-11-30 | CD-C2: 660 mục Trung Châu theo cung |
 | Tử vi | `tuvi_tu_van_thai_tue.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_y_bo_sung.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
-| Kinh Dịch | `bo_sung_que.json` | Chưa duyệt |  |  |
+| Kinh Dịch | `bo_sung_que.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
 | Kinh Dịch | `kinhdich_dich_lam.json` | Không xét |  | nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt |
-| Kinh Dịch | `kinhdich_doi_song.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_hao.json` · **gốc** | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Kinh Dịch | `kinhdich_doi_song.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `kinhdich_hao.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
-| Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chưa duyệt |  |  |
-| Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `kinhdich_kb.json`, `kinhdich_hao.json`, `tu_dien.json` |
+| Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `tu_dien.json` |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
-| Phong thuỷ | `bo_sung_dau_hieu.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `bo_sung_dau_hieu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
-| Phong thuỷ | `phongthuy_cung_menh.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_do_thi.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_doi_song.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_huyen_khong.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_kb.json` · **gốc** | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_tam_yeu.json` | Chưa duyệt |  |  |
-| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chưa duyệt |  |  |
-| Nhân tướng | `chi_tay_kb.json` | Chưa duyệt |  |  |
-| Nhân tướng | `chi_tay_tay_kb.json` | Chưa duyệt |  |  |
-| Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_do_hinh.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_kb.json` · **gốc** | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_lieu_trang.json` | Chưa duyệt |  |  |
-| Nhân tướng | `nhan_tuong_sach_ghi.json` · **gốc** | Chưa duyệt |  |  |
-| Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chưa duyệt |  |  |
-| Nhân tướng | `tuong_do_anh_kb.json` | Chưa duyệt |  |  |
+| Phong thuỷ | `phongthuy_cung_menh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_do_thi.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_doi_song.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_tam_yeu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `chi_tay_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `chi_tay_tay_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhan_tuong_do_hinh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhan_tuong_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhan_tuong_lieu_trang.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Nhân tướng | `tuong_do_anh_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
 | Nhân tướng | `tuong_menh_doi_chieu_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Tarot | `tarot_an_phu_nguoc_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Tarot | `tarot_greer_nguoc.json` | Chưa duyệt |  |  |
-| Tarot | `tarot_kb.json` · **gốc** | Chưa duyệt |  |  |
+| Tarot | `tarot_greer_nguoc.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu |
+| Tarot | `tarot_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
 | Kỳ Môn | `ky_mon_bi_kip_cuu_don.json` | Chưa duyệt |  |  |
 | Kỳ Môn | `ky_mon_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Chiêm tinh | `chiem_tinh_cap_goc_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
@@ -456,13 +456,13 @@ trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của n
 | Tử vi | `tuvi_sach_ghi.json` | Chủ dự án đọc duyệt |
 | Bát tự | `battu_kb.json` | Chủ dự án đọc duyệt |
 | Bát tự | `battu_sach_ghi.json` | Chủ dự án đọc duyệt |
-| Kinh Dịch | `kinhdich_kb.json` | Chưa duyệt |
-| Kinh Dịch | `kinhdich_hao.json` | Chưa duyệt |
-| Phong thuỷ | `phongthuy_kb.json` | Chưa duyệt |
-| Phong thuỷ | `phongthuy_sach_ghi.json` | Chưa duyệt |
-| Nhân tướng | `nhan_tuong_kb.json` | Chưa duyệt |
-| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chưa duyệt |
-| Tarot | `tarot_kb.json` | Chưa duyệt |
+| Kinh Dịch | `kinhdich_kb.json` | Chủ dự án đọc duyệt |
+| Kinh Dịch | `kinhdich_hao.json` | Chủ dự án đọc duyệt |
+| Phong thuỷ | `phongthuy_kb.json` | Chủ dự án đọc duyệt |
+| Phong thuỷ | `phongthuy_sach_ghi.json` | Chủ dự án đọc duyệt |
+| Nhân tướng | `nhan_tuong_kb.json` | Chủ dự án đọc duyệt |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chủ dự án đọc duyệt |
+| Tarot | `tarot_kb.json` | Chủ dự án đọc duyệt |
 | Thần số | `thanso_meanings.json` | Chưa duyệt |
 | Thần số | `thanso_chan_dung.json` | Chưa duyệt |
 | Kỳ Môn | `ky_mon_kb.json` | Chưa duyệt |

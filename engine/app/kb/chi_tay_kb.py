@@ -13,6 +13,7 @@ from app import ngon_ngu
 from app.kb import nap
 from app.kb import sach_ghi
 from app.kb.loi import L
+from app.luangiai import doi_song_khuon as _kh
 
 TEP = "chi_tay_kb.json"
 NGUON_HIEN_THI_VI = "Thần Tướng Toàn Biên, quyển 10, bản khắc đời Minh"   # BM-1: kiểu sách, không nơi lấy ảnh
@@ -90,11 +91,19 @@ def do_hinh() -> dict | None:
 
 
 def _loc_c(chon: list[dict], tuoi: int | None) -> tuple[list[dict], int]:
-    """Không biết tuổi / chưa đủ 18 → bỏ nhóm C; sắp A → B → C (giữ thứ tự gốc trong cùng nhóm)."""
+    """Không biết tuổi / chưa đủ 16 → bỏ nhóm C; biết là chưa đủ 16 tuổi (TUOI-16, CUA-TRE) → bỏ cả câu nhóm A / B nói
+    chuyện người lớn (con cháu, vợ chồng, tiền bạc, việc làm — `loi_tre.muc_nguoi_lon`). Số trả về chỉ đếm câu nhóm C bị
+    bỏ (`bo_nhom_c` — web báo "lời sách dành cho người từ 16 tuổi"); câu A / B bỏ vì chuyện người lớn bỏ lặng lẽ.
+    Sắp A → B → C (giữ thứ tự gốc trong cùng nhóm)."""
     co_c = tuoi is not None and tuoi >= TUOI_NHOM_C
     giu = [m for m in chon if m["nhom"] != "C" or co_c]
+    bo_c = len(chon) - len(giu)
+    if tuoi is not None and tuoi < TUOI_NHOM_C:
+        from app.luangiai import loi_tre  # noqa: PLC0415
+        # bản Việt quyết (EN-ALL): lời tiếng Anh khác chữ nên bản Anh lấy đúng quyết định bỏ / giữ của bản Việt theo mã câu
+        giu = [m for m in giu if not _kh.quyet(("chi_tay.nguoi_lon", m.get("ma")), loi_tre.muc_nguoi_lon(m))]
     giu.sort(key=lambda m: "ABC".index(m["nhom"]))
-    return giu, len(chon) - len(giu)
+    return giu, bo_c
 
 
 def _sach(m: dict) -> dict:
@@ -123,6 +132,7 @@ def sach_theo_nhan(ma_nhan: str) -> list[dict]:
     return (_d().get("sach_do_tay") or {}).get(ma_nhan) or []
 
 
+@_kh.vi_quyet_dinh
 def ket_qua_do_tay(kq: dict, tay: str, tuoi: int | None) -> dict:
     """Ghép kết quả CALC `chi_tay_do.do_tay` với chữ KB: nhãn, câu sách theo số đo (SX-C), tám cung kèm lựa chọn tự soi.
     Ảnh không dùng được → `loi_nhac` (lời nhắc chụp lại). Không trả ngưỡng / trọng số / `han_kho`."""
@@ -170,9 +180,10 @@ def lua_chon_hop_le(cung: dict[str, str]) -> list[str]:
     return loi
 
 
+@_kh.vi_quyet_dinh
 def doc(ds_ma: list[str], tuoi: int | None, cung: dict[str, str] | None = None, duong: dict[str, str] | None = None) -> dict:
-    """Lời sách xưa cho các vân và lựa chọn từng cung NGƯỜI DÙNG TỰ CHỌN (thứ tự: A → B → C). Không biết tuổi / chưa đủ 18
-    → bỏ nhóm C. `muc` = vân (thư viện), `muc_cung` = câu theo cung (thêm `cung`, `lua_chon` để web gắn vào cung)."""
+    """Lời sách xưa cho các vân và lựa chọn từng cung NGƯỜI DÙNG TỰ CHỌN (thứ tự: A → B → C). Không biết tuổi / chưa đủ 16
+    → bỏ nhóm C; chưa đủ 16 → bỏ cả câu chuyện người lớn. `muc` = vân (thư viện), `muc_cung` = câu theo cung (thêm `cung`, `lua_chon` để web gắn vào cung)."""
     chon = [m for ma in dict.fromkeys(ds_ma) if (m := lay(ma))]
     giu, bo_c = _loc_c(chon, tuoi)
     ct = cung_tay()

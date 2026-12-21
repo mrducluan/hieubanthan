@@ -16,7 +16,7 @@ import { anhCu, DAU_BV2, docBaiTru, LO_TRU, thanMoi, type BaiTru } from "./blog-
 export { DAU_BV2 } from "./blog-vi-tru-thuan";
 
 /** Bản nháp mới hơn bản đang xuất bản và khác nội dung = Chủ biên đang sửa dở → không đè. */
-async function coNhapDangSua(payload: Payload, id: number | string, xuatBan: Record<string, unknown>): Promise<boolean> {
+export async function coNhapDangSua(payload: Payload, id: number | string, xuatBan: Record<string, unknown>): Promise<boolean> {
   const v = await payload.findVersions({ collection: "bai-viet", where: { parent: { equals: id } }, sort: "-updatedAt", limit: 1,
     depth: 0, overrideAccess: true });
   const moi = (v.docs[0] as unknown as { version?: Record<string, unknown> } | undefined)?.version;

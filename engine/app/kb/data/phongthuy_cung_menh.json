@@ -7,7 +7,7 @@
  "vo_chong_khac_nhom": {
   "han": "大抵夫婦福德不同則當以夫為主耳",
   "am": "Đại để phu phụ phúc đức bất đồng tắc đương dĩ phu vi chủ nhĩ.",
-  "y": "Vợ chồng khác nhóm mệnh thì sách xưa lấy người chồng làm chính để chọn nhà, rồi xếp gian ở cho người kia về phía hợp với họ. Ngày nay có thể hiểu là lấy người ở nhà nhiều nhất làm chính.",
+  "y": "Vợ chồng khác nhóm mệnh thì sách xưa lấy người chồng làm chính để chọn nhà, rồi xếp gian ở cho người kia về phía hợp với họ. Ngày nay thường hiểu là lấy người trụ cột trong nhà làm chính.",
   "nhom": "A",
   "chu_de": "nha_cua",
   "nguon": "duong_trach_thap_thu"
@@ -603,7 +603,7 @@
     "ten": "Phòng ở",
     "han": "福元宜居西房西樓上上吉次居北房西間福德吉北房東間天乙吉南房西間延年亦可居",
     "am": "Phúc nguyên nghi cư tây phòng tây lâu thượng thượng cát thứ cư bắc phòng tây gian phúc đức cát bắc phòng đông gian thiên ất cát nam phòng tây gian diên niên diệc khả cư.",
-    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây của dãy Bắc hay dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
+    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); kế đến gian phía Tây hoặc phía Đông của dãy Bắc, gian phía Tây của dãy Nam cũng ở được.",
     "nhom": "A",
     "chu_de": "nha_cua",
     "nguon": "duong_trach_thap_thu"
@@ -754,7 +754,7 @@
     "ten": "Phòng ở",
     "han": "福元宜居西房西樓南間北間俱上上吉北房西間東間南房西間亦吉但房之中間未善耳北房中一間謂之絕命南房中一間謂之六煞",
     "am": "Phúc nguyên nghi cư tây phòng tây lâu nam gian bắc gian câu thượng thượng cát bắc phòng tây gian đông gian nam phòng tây gian diệc cát đãn phòng chi trung gian mùi thiện nhĩ bắc phòng trung nhất gian vị chi tuyệt mệnh nam phòng trung nhất gian vị chi lục sát.",
-    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây của dãy Bắc hay dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
+    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây hoặc phía Đông của dãy Bắc, gian phía Tây của dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
     "nhom": "A",
     "chu_de": "nha_cua",
     "nguon": "duong_trach_thap_thu"
@@ -901,7 +901,7 @@
     "ten": "Phòng ở",
     "han": "福元宜居西房西樓俱上上吉北房西間東間亦吉南房西間亦可居但房之中間未善耳北房中一間謂之五鬼南房中一間謂之六煞",
     "am": "Phúc nguyên nghi cư tây phòng tây lâu câu thượng thượng cát bắc phòng tây gian đông gian diệc cát nam phòng tây gian diệc khả cư đãn phòng chi trung gian mùi thiện nhĩ bắc phòng trung nhất gian vị chi ngũ quỷ nam phòng trung nhất gian vị chi lục sát.",
-    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây của dãy Bắc hay dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
+    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây hoặc phía Đông của dãy Bắc, gian phía Tây của dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
     "nhom": "A",
     "chu_de": "nha_cua",
     "nguon": "duong_trach_thap_thu"
@@ -1046,7 +1046,7 @@
     "ten": "Phòng ở",
     "han": "福元宜居西房西樓上吉次居北房西間生氣貪狼南房西間天乙巨門北房東間延年武曲亦吉但房之中間未善耳北房中間禍害南房中間五鬼",
     "am": "Phúc nguyên nghi cư tây phòng tây lâu thượng cát thứ cư bắc phòng tây gian sinh khí tham lang nam phòng tây gian thiên ất cự môn bắc phòng đông gian diên niên vũ khúc diệc cát đãn phòng chi trung gian mùi thiện nhĩ bắc phòng trung gian hoạ hại nam phòng trung gian ngũ quỷ.",
-    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây của dãy Bắc hay dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
+    "y": "Trong nhà nhiều dãy, nên ở dãy nhà phía Tây (hoặc tầng trên phía Tây); gian phía Tây hoặc phía Đông của dãy Bắc, gian phía Tây của dãy Nam cũng được. Sách dặn tránh gian chính giữa của dãy Bắc và dãy Nam.",
     "nhom": "A",
     "chu_de": "nha_cua",
     "nguon": "duong_trach_thap_thu"

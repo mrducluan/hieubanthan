@@ -2498,8 +2498,8 @@
     "tong_quan"
    ],
    "tieu_de": "Phần trán ngắn",
-   "noi_dung": "Thượng đình ngắn: tuổi trẻ phải tự lo nhiều, ít được đỡ; bù lại sớm va chạm nên thực tế. Sách xưa không xem đây là xấu, chỉ là giai đoạn đầu phải tự gây dựng.",
-   "viec": "Ghi lại ba điều bạn đã tự làm được trước 25 tuổi — đó là vốn thật.",
+   "noi_dung": "Thượng đình ngắn: tuổi trẻ phải tự lo nhiều, ít được đỡ; bù lại sớm va chạm nên thực tế. Sách xưa xem giai đoạn đầu đời của người này kém thuận, phần tự gây dựng là chính.",
+   "viec": "Ghi lại ba điều bạn đã tự làm được — đó là vốn thật.",
    "uu_tien": 1,
    "sach": {
     "trich": null,
@@ -2688,7 +2688,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Sắc mặt sáng nhuận",
-   "noi_dung": "Da sáng, có ánh từ bên trong — sách xưa ví mặt không có ánh thì ngọc cũng như sỏi. Đây là dấu bạn đang ngủ đủ, ăn đúng; việc gì làm lúc này cũng dễ trôi.",
+   "noi_dung": "Da sáng, có ánh từ bên trong — sách xưa ví mặt không có ánh thì ngọc cũng như sỏi. Giữ nếp ngủ và ăn uống đều để giữ sắc này.",
    "viec": "Giữ nhịp hiện tại thêm một tháng, ghi lại xem điều gì làm bạn khoẻ.",
    "uu_tien": 1,
    "sach": {
@@ -2736,7 +2736,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Sắc mặt trắng bệch",
-   "noi_dung": "Trắng bệch, môi nhạt là dấu thiếu sức, thở nông. Nội Kinh gắn sắc trắng với phổi và khí huyết.",
+   "noi_dung": "Da trắng bệch, môi nhạt: sách khí sắc xem là sắc kém tươi. Nội Kinh gắn sắc trắng với phổi và khí huyết.",
    "viec": "Tập thở sâu 5 phút buổi sáng, ra nắng sớm; khám hô hấp, phổi và kiểm tra máu định kỳ.",
    "uu_tien": 1,
    "sach": {
@@ -2809,7 +2809,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Xương thịt cân nhau",
-   "noi_dung": "Thịt săn, có đàn hồi, xương không trơ — sách xưa nói béo không nặng nề, gầy không co ro: sức bền tốt, chịu được áp lực mà vẫn mềm trong đối xử.",
+   "noi_dung": "Thịt săn, có đàn hồi, xương không trơ — sách xưa nói béo không nặng nề, gầy không co ro: chịu được áp lực mà vẫn mềm trong đối xử.",
    "viec": "Vận động đều để giữ độ săn của cơ mặt và cơ người.",
    "uu_tien": 1,
    "sach": {
@@ -2930,7 +2930,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Xương sau gáy nổi tròn",
-   "noi_dung": "Chẩm cốt nổi đầy: sách cốt pháp xem là tướng chịu được trách nhiệm, càng áp lực càng vững; cũng là dấu cổ gáy chắc.",
+   "noi_dung": "Chẩm cốt nổi đầy: sách cốt pháp xem là tướng chịu được trách nhiệm, càng áp lực càng vững.",
    "viec": "Giãn cơ cổ vai gáy 2 phút mỗi giờ ngồi lâu.",
    "uu_tien": 1,
    "sach": {
@@ -3079,8 +3079,8 @@
     "cong_viec_tien"
    ],
    "tieu_de": "Trán lõm hoặc dẹt ở giữa",
-   "noi_dung": "Trán dẹt giữa: giai đoạn đầu sự nghiệp dễ đổi hướng vài lần. Sách xưa không xem là xấu — chỉ dặn đừng vội chốt một đời ở tuổi 25.",
-   "viec": "Cho phép mình thử tối đa ba nghề trước 30, rồi chọn một.",
+   "noi_dung": "Trán dẹt giữa: giai đoạn đầu sự nghiệp dễ đổi hướng vài lần. Sách xưa chuộng trán đầy, không lõm, và xem giữa trán ứng với quãng tuổi 25 — quãng ấy đừng vội chốt một hướng đi.",
+   "viec": "Cho phép mình thử vài hướng trước khi chọn hẳn một.",
    "uu_tien": 1,
    "sach": {
     "trich": null,
@@ -3198,7 +3198,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Lông mày mượt, dài qua mắt",
-   "noi_dung": "Mày dài quá mắt: sách xưa gắn với người có trí và giữ lời, nên bạn bè dễ tin cậy. Sợi mày mượt cũng là dấu khí huyết đều.",
+   "noi_dung": "Mày dài quá mắt: sách xưa gắn với người có trí và giữ lời, nên bạn bè dễ tin cậy.",
    "viec": "Nhắn cho một người bạn lâu không gặp.",
    "uu_tien": 1,
    "sach": {
@@ -3246,7 +3246,7 @@
     "tinh_cam_gia_dinh"
    ],
    "tieu_de": "Lông mày thưa, nhạt",
-   "noi_dung": "Mày thưa: sách xưa nói anh em ít dựa được nhau, phải tự lập; cũng là dấu khí huyết gan hơi yếu, hay mệt.",
+   "noi_dung": "Mày thưa: sách xưa nói anh em ít dựa được nhau, phải tự lập.",
    "viec": "Ngủ trước 23 giờ; tìm 'anh em' trong bạn bè nếu ruột thịt xa.",
    "uu_tien": 1,
    "sach": {
@@ -3293,8 +3293,8 @@
     "con_nguoi"
    ],
    "tieu_de": "Hai đầu mày gần chạm nhau",
-   "noi_dung": "Mày giao nhau che Ấn Đường: người hay nghĩ nhiều, dễ tự dằn vặt, nhìn việc nặng hơn thực. Sách xưa khuyên tỉa cho Ấn Đường thoáng.",
-   "viec": "Tỉa khoảng giữa hai mày cho rộng bằng một ngón tay.",
+   "noi_dung": "Mày giao nhau che Ấn Đường: người hay nghĩ nhiều, dễ tự dằn vặt, nhìn việc nặng hơn thực. Sách xưa chuộng Ấn Đường rộng, phẳng, hai mày giãn ra.",
+   "viec": "Khi thấy mình nghĩ quẩn, ghi việc ra giấy và để sang hôm sau mới quyết.",
    "uu_tien": 1,
    "sach": {
     "trich": "Yếu phong khoát bình chính, lưỡng mi thư triển.",
@@ -3477,7 +3477,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Ấn Đường ửng đỏ",
-   "noi_dung": "Ấn Đường đỏ khô: nóng trong, dễ nổi cáu, dễ to tiếng. Sách khí sắc gọi là 'xích táo khí' — chuyện lời qua tiếng lại dễ xảy ra trong 1–2 tuần.",
+   "noi_dung": "Ấn Đường đỏ khô: dễ nổi cáu, dễ to tiếng. Sách khí sắc xem sắc đỏ là dễ có chuyện lời qua tiếng lại — mấy hôm ấy nên chú ý lời ăn tiếng nói.",
    "viec": "Tuần này tránh tranh luận qua tin nhắn; đo huyết áp nếu đỏ kèm đau đầu.",
    "uu_tien": 1,
    "sach": {
@@ -3787,7 +3787,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Dưới mắt đầy, sắc tươi",
-   "noi_dung": "Ngoạ tằm đầy, tươi: cung Tử Tức thuận — sức nuôi dưỡng tốt, có duyên với trẻ nhỏ và người ít tuổi hơn; cũng là dấu ngủ đủ.",
+   "noi_dung": "Ngoạ tằm đầy, tươi: cung Tử Tức thuận — sức nuôi dưỡng tốt, có duyên với trẻ nhỏ và người ít tuổi hơn.",
    "viec": "Dành một buổi trong tuần cho người nhỏ tuổi hơn trong nhà.",
    "uu_tien": 1,
    "sach": {
@@ -3933,8 +3933,8 @@
     "cong_viec_tien"
    ],
    "tieu_de": "Sơn Căn cao, liền trán",
-   "noi_dung": "Gốc mũi cao nối liền trán: sức bền tốt, giai đoạn 41 tuổi đi qua êm, việc giữa đời không bị gãy nhịp.",
-   "viec": "Duy trì một môn vận động từ giờ tới 45 tuổi.",
+   "noi_dung": "Gốc mũi cao nối liền trán: sách xưa xem quãng giữa đời (quanh 41 tuổi) đi qua êm, việc không bị gãy nhịp.",
+   "viec": "Duy trì một môn vận động đều đặn.",
    "uu_tien": 1,
    "sach": {
     "trich": "Sơn Căn bất chiết, tỵ lương bất khúc.",
@@ -3958,8 +3958,8 @@
     "suc_khoe"
    ],
    "tieu_de": "Sơn Căn thấp, gãy",
-   "noi_dung": "Gốc mũi thấp: sách xưa nói khoảng 41 tuổi có một đoạn chuyển — việc, chỗ ở hay sức đổi nhịp. Đời thường: chuẩn bị tài chính và sức khoẻ cho giai đoạn 38–43.",
-   "viec": "Khám tổng quát ở tuổi 40 và để một khoản dự phòng 6 tháng chi tiêu.",
+   "noi_dung": "Gốc mũi thấp: sách xưa xem gốc mũi ứng với quãng 41 tuổi, hay là một đoạn đổi nhịp — việc, chỗ ở hay sức. Đời thường: quãng ấy nên dư ra một khoản dự phòng và giữ nếp nghỉ ngơi.",
+   "viec": "Khám tổng quát định kỳ và để một khoản dự phòng 6 tháng chi tiêu.",
    "uu_tien": 1,
    "sach": {
     "trich": "Nghi cao bất nghi đê chiết.",
@@ -3983,7 +3983,7 @@
    ],
    "tieu_de": "Nếp ngang ở gốc mũi",
    "noi_dung": "Nếp ngang cắt Sơn Căn: Nội Kinh gắn vùng này với tim mạch — hay gặp ở người tự gánh nhiều, căng thẳng kéo dài. Lời nhắc là chăm, không phải lời đoán.",
-   "viec": "Vuốt ấm hai bên gốc mũi 30 lần mỗi sáng; khám tim mạch định kỳ quanh tuổi 40.",
+   "viec": "Vuốt ấm hai bên gốc mũi 30 lần mỗi sáng; khám tim mạch định kỳ.",
    "uu_tien": 1,
    "sach": {
     "trich": "Hạ cực giả, tâm dã.",
@@ -4304,7 +4304,7 @@
    ],
    "tieu_de": "Mặt cân, mũi đầy, cánh kín",
    "noi_dung": "Ba phần mặt cân, đầu mũi tròn, cánh mũi kín: sách xưa gọi đây là cấu trúc của người quản lý tiền bạc thực tế, vững qua từng giai đoạn. Bạn coi trọng cái thật hơn cái phô.",
-   "viec": "Chia sẻ nguồn lực đúng người để dòng tiền luôn lưu thông.",
+   "viec": "Ghi chi tiêu mỗi tháng và để riêng một khoản dự phòng.",
    "uu_tien": 3,
    "sach": {
     "trich": null,
@@ -4761,7 +4761,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Môi hồng, mịn",
-   "noi_dung": "Môi hồng mịn là dấu khí huyết đủ, tiêu hoá tốt.",
+   "noi_dung": "Môi hồng mịn: sách xưa chuộng môi hồng, không thâm; Nội Kinh gắn môi với tỳ vị.",
    "viec": "Giữ bữa ăn đều.",
    "uu_tien": 1,
    "sach": {
@@ -4785,7 +4785,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Môi nhạt, khô",
-   "noi_dung": "Môi nhạt khô: thiếu nước, thiếu máu nhẹ hoặc ăn thiếu; Nội Kinh gắn môi với tỳ vị.",
+   "noi_dung": "Môi nhạt khô: hay gặp khi uống ít nước, ăn thiếu bữa hoặc mệt lâu ngày; kéo dài thì nên đi khám. Nội Kinh gắn môi với tỳ vị.",
    "viec": "Uống đủ nước, ăn đủ bữa; kiểm tra máu định kỳ.",
    "uu_tien": 1,
    "sach": {
@@ -4835,14 +4835,14 @@
     "cong_viec_tien"
    ],
    "tieu_de": "Cằm tròn, đầy, hơi đưa ra",
-   "noi_dung": "Địa Các vuông vức, đầy đặn: hậu vận an, có người dưới tin cậy, về già có chỗ ở ổn. Người này được việc nhờ bền hơn nhờ nhanh.",
+   "noi_dung": "Cằm tròn, đầy đặn: hậu vận an, có người dưới tin cậy, về già có chỗ ở ổn. Người này được việc nhờ bền hơn nhờ nhanh.",
    "viec": "Mua hoặc giữ một chỗ ở lâu dài thay vì đổi liên tục.",
    "uu_tien": 1,
    "sach": {
-    "trich": "Địa Các phương đình vạn khoảnh điền.",
-    "nguon": "nhan_luan",
-    "y": "Cằm vuông vức, cân đối là tướng có nhà đất (lời chú Nhân Luân Đại Thống Phú).",
-    "han": "地閣方停萬頃田"
+    "trich": "Hài viên phong mãn, thị lập thành quần.",
+    "nguon": "than_tuong_toan_bien",
+    "y": "Cằm tròn, đầy đặn thì người giúp việc đứng hầu thành đàn (Thần Tướng Toàn Biên, cung Nô Bộc).",
+    "han": "頦圓豐滿侍立成群"
    }
   },
   "cam_nhon_lem": {
@@ -4932,7 +4932,7 @@
     "cong_viec_tien"
    ],
    "tieu_de": "Quai hàm đầy, vững",
-   "noi_dung": "Nô Bộc đầy vững: người dưới, cộng sự tin cậy; sức chịu đựng tốt, tuổi 72–75 vững.",
+   "noi_dung": "Nô Bộc đầy vững: người dưới, cộng sự tin cậy; sách xưa xem quãng tuổi 72–75 vững.",
    "viec": "Nói lời ghi nhận với người giúp việc cho bạn trong tuần này.",
    "uu_tien": 1,
    "sach": {
@@ -4979,7 +4979,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Quai hàm bành rộng",
-   "noi_dung": "'Tai cốt' nổi nhìn sau thấy: sức bền và sức chịu đựng rất cao, ý chí mạnh; sách xưa dặn người này đừng cậy sức mà quên nghe.",
+   "noi_dung": "'Tai cốt' nổi, nhìn từ sau vẫn thấy: ý chí mạnh, cứng cỏi, khó lay; nên chú ý đừng cậy thế mạnh mà quên nghe người khác.",
    "viec": "Hỏi ý người khác trước khi quyết việc chung.",
    "uu_tien": 1,
    "sach": {
@@ -5003,8 +5003,8 @@
     "suc_khoe"
    ],
    "tieu_de": "Tai cao, vành rõ, dái tai dày",
-   "noi_dung": "Tai cao ngang mày, vành rõ, dái tai dày: sức bền bẩm sinh tốt, tuổi thơ được chăm, trí nhớ bền. Nội Kinh gắn tai với thận.",
-   "viec": "Giữ nhịp ngủ — vốn bẩm sinh tốt vẫn cần giữ.",
+   "noi_dung": "Tai cao ngang mày, vành rõ, dái tai dày: sách xưa xem là tuổi thơ được chăm, sáng dạ, nhớ lâu. Nội Kinh gắn tai với thận.",
+   "viec": "Giữ nhịp ngủ đều để giữ sức lâu dài.",
    "uu_tien": 1,
    "sach": {
     "trich": "Nhĩ bất dục hướng tiền, bất dục đê ư mi.",
@@ -5027,7 +5027,7 @@
     "tong_quan"
    ],
    "tieu_de": "Tai mỏng, vành lật",
-   "noi_dung": "Tai mỏng vành lật: tuổi thơ phải tự lo nhiều, tính độc lập, ưa làm theo ý mình; sách xưa không xem là xấu, chỉ dặn giữ sức.",
+   "noi_dung": "Tai mỏng vành lật: tuổi thơ phải tự lo nhiều, tính độc lập, ưa làm theo ý mình; sách xưa xem tai này khó giữ của, nên chú ý giữ tài sản cẩn thận.",
    "viec": "Ngủ đủ; không nhận thêm việc khi đang mệt.",
    "uu_tien": 1,
    "sach": {
@@ -5050,7 +5050,7 @@
     "tong_quan"
    ],
    "tieu_de": "Tai nhỏ, thấp",
-   "noi_dung": "Tai nhỏ thấp: thực tế, không ảo tưởng, càng lớn tuổi càng khá. Giai đoạn 1–14 có thể lận đận nhưng không ảnh hưởng về sau.",
+   "noi_dung": "Tai nhỏ thấp: thực tế, không ảo tưởng. Với tai, sách xưa xem vành tai có rõ nét hay không hơn là to nhỏ — bạn soi gương xem thêm vành tai.",
    "viec": "Nhìn vào ba năm gần nhất để thấy mình đang đi lên.",
    "uu_tien": 1,
    "sach": {
@@ -5419,7 +5419,7 @@
     "con_nguoi"
    ],
    "tieu_de": "Mắt dài vừa, đuôi gần ngang",
-   "noi_dung": "Mắt dài khoảng một phần năm bề ngang mặt, đuôi không chếch lên cũng không cụp xuống — đúng phép \"ngũ nhãn\". Sách xưa xem mắt chủ yếu ở thần (ánh nhìn yên hay đảo), phần đó ảnh không đo được.",
+   "noi_dung": "Mắt dài khoảng một phần năm bề ngang mặt, đuôi không chếch lên cũng không cụp xuống — đúng phép \"ngũ nhãn\". Sách xưa xem mắt chủ yếu ở thần (ánh nhìn yên hay đảo); phần đó bạn tự soi gương thêm.",
    "viec": "Trả lời câu \"ánh mắt\" ở phần Khảo sát: nhìn thẳng vào gương 5 giây rồi chọn.",
    "uu_tien": 2,
    "sach": {
@@ -5493,7 +5493,7 @@
     "suc_khoe"
    ],
    "tieu_de": "Nhân Trung dài vừa",
-   "noi_dung": "Rãnh từ chân mũi tới môi trên dài khoảng một phần ba phần dưới của mặt — mức thường. Sách xưa còn xem rãnh sâu hay nông, thẳng hay lệch; ảnh thẳng không thấy độ sâu nên bạn tự soi thêm dưới ánh sáng chiếu nghiêng.",
+   "noi_dung": "Rãnh từ chân mũi tới môi trên dài khoảng một phần ba phần dưới của mặt — mức thường. Sách xưa còn xem rãnh sâu hay nông, thẳng hay lệch; bạn tự soi thêm dưới ánh sáng chiếu nghiêng để thấy độ sâu.",
    "viec": "Giữ nhịp ngủ đều trong tuần này — sách xưa gắn vùng này với sức bền.",
    "uu_tien": 2,
    "sach": {
@@ -5583,7 +5583,7 @@
  ],
  "mau": {
   "mo_dau": "Bài đọc này dựng từ điều BẠN tự quan sát trong gương ({so} nét), ghép với cách đọc của sách tướng xưa. Nó nói về xu hướng và thói quen, không nói trước điều gì sẽ xảy ra; đúng hay chưa, bạn là người chấm.",
-  "thieu": "Bạn chưa trả lời câu nào về {ten} — phần này ảnh chưa đo được (độ đầy thịt, sắc, nếp, độ cao nhìn nghiêng), mở phần Khảo sát tự soi gương để bổ sung, chương này sẽ đầy hơn.",
+  "thieu": "Bạn chưa trả lời câu nào về {ten} — đây là phần ảnh khó đo (độ đầy thịt, sắc, nếp, độ cao nhìn nghiêng). Mở phần Khảo sát tự soi gương để bổ sung, chương này sẽ đầy hơn.",
   "khong_dau_hieu": "Những nét bạn chọn ở vùng này đều ở mức trung tính — sách xưa không có gì đặc biệt để nói, và đó thường là dấu hiệu tốt.",
   "muc_chuong": {
    "thuan": "Nhiều nét ở vùng này thuận.",

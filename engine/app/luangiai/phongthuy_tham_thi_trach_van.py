@@ -95,6 +95,7 @@ def phat_hien_ngoi_nha(b: dict | None, do: float | None) -> tuple[str | None, di
             _muc("hop_thap_tam_ban_quai", su, ("tich_cuc",), None, kem_nghia=True)
 
     if toa_son and van and cuc != "vuong_son_vuong_huong":
+        van = b.get("van_nay") or van         # GHÉP-LỜI (như CN-BV): Thành Môn lấy sao đương vận → đọc theo vận đang đi
         tm = hk.thanh_mon(van, toa_son)
         ok = [p for p in (tm.get("chinh"), tm.get("phu")) if p and p.get("dung_duoc")]
         if ok:
@@ -118,7 +119,8 @@ def diem_hoc_thuat_huyen_khong(b: dict | None, huong: str | None, do: float | No
     noi_dung = ccs.chuoi(m)
     nt = (kbp.huyen_khong().get("nguyen_tac_tham_thi_1933") or {}).get(ma_1933 or "")
     if nt and ngon_ngu.la_viet() and nt.get("y_doi_thuong"):
-        noi_dung += " " + L("ccs.pt.ban_1933", "Bản 1933 ghi: {y}", y=nt["y_doi_thuong"])
+        # GHÉP-LỜI: `y_doi_thuong` là lời diễn giải hiện đại của ban biên tập, không phải nguyên văn — nhãn nói rõ "tóm ý".
+        noi_dung += " " + L("ccs.pt.ban_1933", "Theo nguyên tắc của bản 1933, tóm ý: {y}", y=nt["y_doi_thuong"])
     return [{"nhan": m["nguon"], "noi_dung": noi_dung}]
 
 

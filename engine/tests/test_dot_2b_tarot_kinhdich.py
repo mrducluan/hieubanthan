@@ -55,7 +55,11 @@ def test_tarot_bao_cao_la_nguoc_tich_hop_greer():
     ])
     tung_la = next(c for c in bc["chuong"] if c["ma"] == "tung_la")
     hop0 = tung_la["hop"][0]
-    assert "Nên chú ý" in hop0["noi_dung"]
+    # DUYET-9 (ghép lời): thân hộp chỉ mang MỘT câu Greer (hướng chuyển hoá) — câu "Nên chú ý…" lặp ý nghĩa ngược
+    # ngay trước nên nằm ở trường riêng `greer_nguoc`
+    gr = hop0["greer_nguoc"]
+    assert gr["mat_tieu_cuc_can_chu_y"].startswith("Nên chú ý") and gr["mat_tieu_cuc_can_chu_y"] not in hop0["noi_dung"]
+    assert gr["huong_chuyen_hoa"] in hop0["noi_dung"]
     assert any("Mary K. Greer" in cc for cc in hop0["can_cu"])
 
 
@@ -81,7 +85,10 @@ def test_kinhdich_goc_nhin_luc_hao_noi_song_thuc_chien():
                      thoi_diem=dt.datetime(2026, 5, 10, 10, 0))
     gn = ((out.get("doc_que") or {}).get("goc_nhin") or {}).get("luc_hao")
     assert gn and gn.get("thuc_chien_luu_y"), "Phải nối sống được thuc_chien_luu_y vào _goc_nhin_luc_hao"
-    assert gn["thuc_chien_luu_y"]["dung_than"]["mat_tieu_cuc_can_chu_y"]
+    # Hỏi đòi nợ (dụng thần Thê Tài): vế "thuận" của Thê Tài nói về tiền bạc → có; vế "nên chú ý" nói về thi cử / giấy tờ →
+    # không gắn (chỉ vế hợp chủ đề — `kinhdich_luc_hao_dong.VE_THEO_CHU_DE`).
+    assert gn["thuc_chien_luu_y"]["dung_than"]["mat_tich_cuc"]
+    assert "mat_tieu_cuc_can_chu_y" not in gn["thuc_chien_luu_y"]["dung_than"]
     assert gn["thuc_chien_luu_y"]["nguyen_tac"]["sach_ghi"]["nguon"]
     assert "han" not in gn["thuc_chien_luu_y"]["nguyen_tac"]["sach_ghi"]
 

@@ -13,9 +13,9 @@
     "tien": 47
   },
   "nghieng_nguoc": {
-    "cho": 30,
-    "dieu_kien": 44,
-    "tien": 4
+    "cho": 34,
+    "dieu_kien": 41,
+    "tien": 3
   },
   "sac_thai_xuoi": {
     "nang": 15,
@@ -23,9 +23,9 @@
     "trung": 24
   },
   "sac_thai_nguoc": {
-    "nang": 24,
-    "sang": 9,
-    "trung": 45
+    "nang": 25,
+    "sang": 7,
+    "trung": 46
   },
   "nang_ma_nguoc_nhe_hon": [
     {
@@ -47,11 +47,6 @@
       "id": "dai_18",
       "ten": "Mặt Trăng",
       "en": "The Moon"
-    },
-    {
-      "id": "gay_5",
-      "ten": "5 Gậy",
-      "en": "Five of Wands"
     },
     {
       "id": "gay_10",
@@ -84,11 +79,6 @@
       "en": "Seven of Swords"
     },
     {
-      "id": "kiem_8",
-      "ten": "8 Kiếm",
-      "en": "Eight of Swords"
-    },
-    {
       "id": "kiem_9",
       "ten": "9 Kiếm",
       "en": "Nine of Swords"
@@ -119,11 +109,6 @@
       "id": "coc_7",
       "ten": "7 Cốc",
       "en": "Seven of Cups"
-    },
-    {
-      "id": "kiem_8",
-      "ten": "8 Kiếm",
-      "en": "Eight of Swords"
     }
   ],
   "trai_bai": [

@@ -164,8 +164,13 @@ def test_viec_72_gio_lay_dung_linh_vuc_va_chieu_la():
     c = _ch(_bc(), "viec_nen_lam")
     noi = [h["noi_dung"] for h in c["hop"]]
     mong = {v["id"]: kb.la()[v["id"]]["viec_lv"]["n" if v["nguoc"] else "x"]["cong_viec"] for v in LA_ANH}
-    assert noi and all(x in mong.values() for x in noi)
-    assert all(h["ma_mau"].endswith(".cong_viec") for h in c["hop"])
+    chung = {kb.la()[v["id"]]["viec"] for v in LA_ANH}
+    assert noi and any(x in mong.values() for x in noi)
+    # DUYET-9: câu việc theo lĩnh vực đã nói ở chương Câu chuyện / Câu trả lời thì không lặp — trải bài ít lá bù bằng câu
+    # việc chung của lá (mã không mang lĩnh vực)
+    for h in c["hop"]:
+        assert (h["noi_dung"] in mong.values() and h["ma_mau"].endswith(".cong_viec")) or \
+            (h["noi_dung"] in chung and not h["ma_mau"].endswith(".cong_viec")), h
 
 
 def test_viec_72_gio_khong_cau_hoi_giu_viec_chung():

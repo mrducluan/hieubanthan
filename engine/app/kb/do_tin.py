@@ -411,6 +411,32 @@ DUYET: dict[str, dict] = {
     "loi_tre_kb.json": {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-cua-tre.md",
                         "ghi_chu": "CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc "
                                    "(«tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học"},
+    # DUYET-10 (2026-12-21): Lucas giao «làm tiếp các KB và duyệt cho anh» (2026-12-20) rồi «làm cho anh KB kinh dịch,
+    # phong thủy, nhân tướng và tarot» — cùng lối DUYET-6 (giao duyệt khi giao việc). Vòng 1 người xem + chuyên gia, vòng 2
+    # phản biện + tìm bằng chứng, vòng 3 các ô còn sót; bảng câu đổi (máy đo đổi nghĩa / sửa chữ) ở từng báo cáo.
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-kinhdich.md",
+           "doi_chieu_voi": ["chu_dich_truyen_nghia.json", "tang_san_boc_dich.json", "hoang_kim_sach.json"],
+           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+       for f in ("kinhdich_kb.json", "kinhdich_hao.json", "kinhdich_doi_song.json", "kinhdich_luc_hao_thuc_chien.json",
+                 "bo_sung_que.json")},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-phongthuy.md",
+           "doi_chieu_voi": ["phongthuy_co_thu.json", "duong_trach_thap_thu.json", "duong_trach_tam_yeu.json",
+                             "phongthuy_huyen_khong_co_thu.json"],
+           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+       for f in ("phongthuy_kb.json", "phongthuy_sach_ghi.json", "phongthuy_huyen_khong.json", "phongthuy_cung_menh.json",
+                 "phongthuy_tam_yeu.json", "phongthuy_tham_thi_trach_van.json", "phongthuy_do_thi.json",
+                 "phongthuy_doi_song.json", "phongthuy_hoi_gi_kb.json", "bo_sung_dau_hieu.json")},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-nhantuong.md",
+           "doi_chieu_voi": ["than_tuong_toan_bien.json", "nhan_tuong_co_thu.json", "lieu_trang_tuong_phap.json"],
+           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+       for f in ("nhan_tuong_kb.json", "nhan_tuong_sach_ghi.json", "nhan_tuong_kieu_hinh.json", "nhan_tuong_lieu_trang.json",
+                 "nhan_tuong_do_hinh.json", "nhantuong_ngu_hanh_va_co_thu.json", "tuong_do_anh_kb.json",
+                 "chi_tay_kb.json", "chi_tay_tay_kb.json", "chitay_phuong_tay_kinh_dien.json")},
+    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-tarot.md",
+           "doi_chieu_voi": ["tarot_waite_1910.json", "tarot_mathers_1888.json", "tarot_book_t.json"],
+           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo" + g}
+       for f, g in (("tarot_kb.json", ""),
+                    ("tarot_greer_nguoc.json", "; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu"))},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),

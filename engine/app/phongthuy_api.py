@@ -483,19 +483,23 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         b["the_quai_y"] = phongthuy_kb.huyen_khong()["the_quai"]
     kb = phongthuy_kb.huyen_khong()
     nam_xem = inp.nam_xem or hk.nam_theo_lap_xuan(_bay_gio_utc())
+    # GHÉP-LỜI (như CN-BV): bàn lập theo vận xây, còn trạng thái sao (vượng / sinh / suy / tử) của cặp sao và Thành Môn đọc
+    # theo vận ĐANG ĐI — lời KB `to_hop_81` viết theo vận hiện tại.
+    van_nay = hk.van_cua_nam(nam_xem)
     cung_chi_tiet = [
         {
             **c,
             "y_cap": {
                 k: v
-                for k, v in hk.to_hop_cung(c["son"], c["huong"], b["van"], cung=c["cung"], nam=nam_xem).items()
+                for k, v in hk.to_hop_cung(c["son"], c["huong"], van_nay, cung=c["cung"], nam=nam_xem).items()
                 # Route tra bàn công khai không nhận tuổi người xem -> ẩn câu nhóm C theo quy tắc SX-C3 / TUOI-16.
                 if not (k == "sach_ghi" and isinstance(v, dict) and v.get("nhom") == "C")
             },
         }
         for c in b["cung"]
     ]
-    tm = hk.thanh_mon(b["van"], toa)
+    tm = hk.thanh_mon(b["van"], toa)                 # Thành Môn theo vận xây (web ghi "dùng được trong vận {van}")
+    tm_nay = hk.thanh_mon(van_nay, toa) if van_nay != b["van"] else None
     if inp.van_xay is not None:                       # chỉ biết khoảng năm → không trả một năm cụ thể như thể đã biết
         tu, den = hk.khoang_van(inp.van_xay)
         b["nam_xay"] = None
@@ -504,6 +508,7 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         b["do_toa"] = do_toa
     if ngon_ngu.la_viet():
         tm_ra = {**tm, **({"y": kb["thanh_mon"]} if kb.get("thanh_mon") else {})}
+        tm_nay_ra = tm_nay
     else:
         _h_en = {"Bắc": "North", "Đông Bắc": "Northeast", "Đông": "East", "Đông Nam": "Southeast",
                  "Nam": "South", "Tây Nam": "Southwest", "Tây": "West", "Tây Bắc": "Northwest"}
@@ -516,12 +521,12 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         def _en_slot(x: dict) -> dict:
             # `cung` là MÃ để web so với ô của bàn (giữ chữ gốc như ban.cung[].cung; kb/ten.KHOA_MA gắn tên hiển thị).
             return {**x, "phuong": _h_en.get(x["phuong"], x["phuong"]), "son": _m_en.get(x["son"], x["son"])}
+        def _en_tm(x: dict) -> dict:
+            return {**x, "toa": _m_en.get(x["toa"], x["toa"]), "huong": _m_en.get(x["huong"], x["huong"]),
+                    "chinh": _en_slot(x["chinh"]), "phu": _en_slot(x["phu"])}
+        tm_nay_ra = _en_tm(tm_nay) if tm_nay else None
         tm_ra = {
-            **tm,
-            "toa": _m_en.get(tm["toa"], tm["toa"]),
-            "huong": _m_en.get(tm["huong"], tm["huong"]),
-            "chinh": _en_slot(tm["chinh"]),
-            "phu": _en_slot(tm["phu"]),
+            **_en_tm(tm),
             "y": {
                 "ten": "Castle Gate (Cheng Men)",
                 "y": "The two palaces flanking the Facing sector (primary follows He Tu pairs 1-6/2-7/3-8/4-9; secondary is the other flank). When the ruling period star flies into a Castle Gate sector, it acts as a supportive secondary intake of Qi.",
@@ -537,6 +542,8 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         "cuc_y": kb["cuc"][b["cuc"]],
         "to_hop": [{**t, **kb["to_hop"][t["ma"]]} for t in b["to_hop"]],
         "thanh_mon": tm_ra,
+        **({"thanh_mon_hien_tai": tm_nay_ra} if tm_nay_ra else {}),
+        "van_nay": van_nay,
         "sao_y": kb["sao"],
         "luu_nien": hk.luu_nien(nam_xem),
         "luu_y": kb["luu_y"], "nguon": kb["_nguon"], "trang_thai": kb["trang_thai"],

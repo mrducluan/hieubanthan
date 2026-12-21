@@ -3,7 +3,6 @@
  "nt.ten_bao_cao": "Your face",
  "nt.sach_trich": "Book: {han}({ten}){y}",
  "nt.sach_y": "Book ({ten}): {y}",
- "nt.sach_hop": "Book: {y} ({ten})",
  "nt.nguon": "Source: {ten}",
  "nt.tu_quan_sat": "{ten} — what you observed: {qs}",
  "nt.dang_mat": "Face shape: {ten}",
@@ -94,5 +93,9 @@
  "ntd.tai.ngang_cao": "level with or above",
  "ntd.tai.thap": "below",
  "ntd.tai.ngang_thap": "level with or below",
- "ntd.tai.cao": "above"
+ "ntd.tai.cao": "above",
+ "nt.cach_doc_hop": "Reading per {ten}: {y}",
+ "nt.da_noi": "The features you picked for this part are covered in the chapters above.",
+ "nt.nam_toi_gop": "{nam1}–{nam2} (ages {t1}–{t2}): {ten} — {vung}.",
+ "nt.nam_toi_gop_mot": "{nam1}–{nam2} (ages {t1}–{t2}): {vung}."
 }

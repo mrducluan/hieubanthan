@@ -21,9 +21,9 @@
       "nghia_doi_thuong": "Muốn biết việc mình hỏi thành hay chưa, hãy nhìn thẳng vào cốt lõi sự việc, người/nguồn lực hỗ trợ và yếu tố đang cản đường thay vì ôm đồm chi tiết phụ."
     },
     "tuan_khong": {
-      "ten": "Tuần Không (Chân Không vs Giả Không)",
+      "ten": "Tuần Không (Chân Không và Giả Không)",
       "mat_tich_cuc": "Nếu Dụng Thần vượng tướng, có nhật nguyệt hoặc hào động sinh phù dù gặp Tuần Không cũng chỉ là tạm trống trong tuần; đến ngày xuất không hoặc xung thực việc vẫn thành.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý nếu Hào Thế gặp Không Vong: chính bạn đang do dự, chưa quyết tâm hoặc dễ sơ suất giữa chừng. Nếu Thế và Ứng cùng Không Vong, giao dịch hoặc hợp tác rất dễ bỏ dở giữa đường, kể cả đã ký giấy tờ vẫn có nguy cơ hủy.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý nếu Hào Thế gặp Không Vong: chính bạn đang do dự, chưa quyết tâm hoặc dễ sơ suất giữa chừng. Nếu Thế và Ứng cùng Không Vong, giao dịch hoặc hợp tác dễ chững lại giữa đường; nên chốt mọi cam kết bằng giấy tờ và hẹn mốc kiểm lại.",
       "ung_ky": "Giả Không ứng vào ngày xuất Tuần Không hoặc ngày địa chi xung trực tiếp hào Không; Chân Không (hưu tù lại bị khắc) thì khó thành.",
       "sach_ghi": {
         "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 11) & Lục Hào Phân Loại Dự Đoán Ngữ (Phần 2)",
@@ -45,7 +45,7 @@
     "nguyet_pha": {
       "ten": "Nguyệt Phá (Tháng Xung Hào)",
       "mat_tich_cuc": "Hào bị Nguyệt Phá nếu được Nhật Thần lâm hoặc hợp lại, hoặc chờ sang tháng sau xuất phá / đến ngày điền thực vẫn có cửa cứu với việc dài hạn.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý với việc gấp trong tháng: hào Nguyệt Phá gặp sinh cũng khó gượng dậy ngay, còn nếu gặp thêm hào động khắc thì hung tượng càng nặng, dễ hỏng việc hoặc hao tổn.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý với việc gấp trong tháng: hào Nguyệt Phá gặp sinh cũng khó gượng dậy ngay, còn nếu gặp thêm hào động khắc thì càng nặng, dễ hỏng việc hoặc hao tổn.",
       "ung_ky": "Ứng vào ngày/tháng xuất phá, ngày điền thực hoặc ngày gặp hợp.",
       "sach_ghi": {
         "nguon": "Chu Dịch Dự Đoán Học (Thượng, Phần 3 & Phần 10)",
@@ -56,7 +56,7 @@
     "hoi_dau_khac": {
       "ten": "Hào Động Hóa Hồi Đầu Khắc",
       "mat_tich_cuc": "Chỉ khi Kỵ Thần phát động hóa Hồi Đầu Khắc mới là cát tượng: kẻ cản trở tự triệt tiêu lực hại của chính nó.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý rất cao khi Hào Thế hoặc Dụng Thần phát động lại hóa ra hào biến quay ngược khắc mình: đây là tượng tự mình quyết định sai dẫn đến thiệt hại trực tiếp cho bản thân hoặc việc đang theo đuổi.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý khi Hào Thế hoặc Dụng Thần động mà hoá ra hào quay lại khắc chính nó: việc đang theo đuổi dễ bị chính bước đi của mình làm vướng. Nên chậm lại, chừa đường lui trước khi cam kết.",
       "ung_ky": "Việc dễ vướng rõ nhất vào tháng / ngày hào biến ra đang vượng; nên rà lại điều khoản trước mốc ấy.",
       "sach_ghi": {
         "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 10)",
@@ -67,7 +67,7 @@
     "tien_than_thoai_than": {
       "ten": "Hóa Tiến Thần · Hóa Thoái Thần",
       "mat_tich_cuc": "Dụng Thần hóa Tiến Thần (như Hợi hóa Tý, Dần hóa Mão, Thìn hóa Mùi, Thân hóa Dậu...) báo hiệu thế đi lên mạnh mẽ, càng về sau càng thuận và mở rộng quy mô.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý khi Dụng Thần hóa Thoái Thần (như Mão hóa Dần, Dậu hóa Thân...): đà phát triển đang giảm dần, nhiệt huyết hoặc lợi ích thu hẹp, không nên rót thêm vốn lớn lúc này.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý khi Dụng Thần hóa Thoái Thần (như Mão hóa Dần, Dậu hóa Thân...): đà phát triển đang giảm dần, nhiệt huyết hoặc lợi ích thu hẹp, không nên dồn thêm sức hay vốn lớn lúc này.",
       "ung_ky": "Hóa Tiến Thần ứng vào ngày/tháng lâm Tiến Thần hoặc gặp hợp; Hóa Thoái Thần kỵ ngày lâm hoặc bị xung.",
       "sach_ghi": {
         "nguon": "Chu Dịch Dự Đoán Học (Thượng, Phần 8)",
@@ -91,7 +91,7 @@
           "nghia_doi_thuong": "Quẻ nghiêng về thay đổi nhanh: hợp việc cần tháo gỡ dứt điểm, không hợp việc cần giữ nguyên lâu dài.",
           "mat_tich_cuc": "Quẻ Lục Xung lợi cho việc cần chấm dứt nhanh: thoát rắc rối, bỏ thói quen xấu, dứt một chuyện đã kéo dài.",
           "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi chuyện cần bền lâu (hôn nhân, hợp tác dài hạn, mua bán ổn định) mà gặp quẻ Lục Xung: dễ biến động mạnh, khó giữ nguyên trạng.",
-          "ung_ky": "Quẻ Lục Xung ứng khi gặp ngày hợp trụ."
+          "ung_ky": "Quẻ Lục Xung hay ứng vào ngày hợp, khi thế đang tan được giữ lại."
         },
         "luc_hop": {
           "ten": "Quẻ Lục Hợp",
@@ -103,7 +103,7 @@
       }
     },
     "tu_ton_quan_quy_tri_the": {
-      "ten": "Tử Tôn Trì Thế vs Quan Quỷ Trì Thế",
+      "ten": "Tử Tôn hay Quan Quỷ trì Thế",
       "mat_tich_cuc": "Khi hỏi bình an, đi xa, phòng rủi ro hay giải lo mà được Tử Tôn Trì Thế vượng tướng là tượng rất yên ổn, ít gặp biến cố bất ngờ.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi phòng họa mà gặp Quan Quỷ Trì Thế: trong lòng còn nhiều lo âu, việc ẩn chứa rủi ro khó lường, cần đề phòng kỹ hoặc cân nhắc tạm dừng. Riêng hỏi công danh, thăng chức thì Quan Quỷ Trì Thế vượng lại là tượng tốt.",
       "ung_ky": "Xét thêm vượng suy tại Nguyệt Kiến và Nhật Thần để định mức độ nặng nhẹ.",
@@ -139,7 +139,7 @@
   "luc_than_thuc_chien": {
     "Quan Quỷ": {
       "mat_tich_cuc": "Hỏi công danh, xin việc, thăng chức hoặc nữ hỏi chồng: Quan Quỷ vượng tướng sinh hợp Hào Thế là tượng có vị thế, được cấp trên trọng dụng hoặc mối quan hệ có trách nhiệm.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi sức khỏe, bình an, kiện tụng: Quan Quỷ là tượng bệnh tật, áp lực và rắc rối pháp lý. Dụng Thần hưu tù lại động hóa Quan Quỷ là dấu hiệu cảnh báo cần kiểm tra sức khỏe hoặc rà soát rủi ro ngay.",
+      "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi sức khoẻ, bình an, kiện tụng: Quan Quỷ là tượng áp lực, bệnh tật và rắc rối pháp lý. Nếu Dụng Thần yếu lại động hoá Quan Quỷ, nên rà lại rủi ro; hỏi sức khoẻ thì sắp xếp đi khám — lời này không thay lời bác sĩ.",
       "sach_ghi": {
         "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 7) & Lục Hào Phân Loại Dự Đoán Ngữ (Phần 5)",
         "tom_y": true
@@ -156,7 +156,7 @@
       "nghia_doi_thuong": "Đại diện cho tiền bạc, doanh thu, khoản nợ cần thu hoặc người vợ/bạn gái trong câu hỏi tình cảm."
     },
     "Phụ Mẫu": {
-      "mat_tich_cuc": "Hỏi thi cử, hợp đồng, giấy tờ, nhà cửa, xe cộ hoặc cha mẹ: Phụ Mẫu vượng tướng, không Không không Phá là tượng hồ sơ thông suốt, có người bề trên che chở.",
+      "mat_tich_cuc": "Hỏi thi cử, hợp đồng, giấy tờ, nhà cửa, xe cộ hoặc cha mẹ: Phụ Mẫu vượng tướng, không gặp Tuần Không hay Nguyệt Phá là tượng hồ sơ thông suốt, có người bề trên che chở.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi đầu tư ngắn hạn hay tìm niềm vui: Phụ Mẫu quá vượng sẽ khắc Tử Tôn (nguồn sinh tài), báo hiệu thủ tục rườm rà, vất vả lao lực mà lợi nhuận về chậm.",
       "sach_ghi": {
         "nguon": "Lục Hào Phân Loại Dự Đoán Ngữ (Phần 4)",

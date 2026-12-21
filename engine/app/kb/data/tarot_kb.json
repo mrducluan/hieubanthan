@@ -1075,13 +1075,13 @@
     "chờ"
    ],
    "tu_khoa_nguoc": [
-    "bí mật bị giấu",
-    "không nghe mình",
-    "bề mặt"
+    "hiểu bề mặt",
+    "tự phụ",
+    "gạt đi cảm giác"
    ],
    "hinh_anh": "Người phụ nữ ngồi giữa hai cột đen trắng, trước tấm màn thêu quả lựu, tay cầm cuộn sách; dưới chân là trăng lưỡi liềm.",
    "y_xuoi": "Có điều bạn đã biết mà chưa nói ra, kể cả với mình. Lá này bảo: chưa phải lúc hành động — lúc này là lúc lắng nghe và chờ tấm màn hé.",
-   "y_nguoc": "Lá ngược: bạn đang bỏ qua điều mình cảm thấy, hoặc có chuyện bị giấu quanh bạn. Hỏi mình: tôi đang không muốn biết điều gì?",
+   "y_nguoc": "Lá ngược: bạn đang quyết theo bề mặt — biết vài điều rồi tưởng đã hiểu hết, hoặc gạt đi điều mình cảm thấy. Hỏi mình: tôi đã đọc kỹ chưa, hay mới nghe qua?",
    "linh_vuc": {
     "tinh_cam": "Một mối quan hệ nhiều điều chưa nói; sức hút từ sự kín đáo — nhưng kín quá thì người kia không vào được.",
     "cong_viec": "Chưa đủ thông tin để quyết; có chuyện phía sau cần hỏi kỹ; hợp với việc nghiên cứu, viết, giữ bí mật nghề.",
@@ -1090,7 +1090,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: bà ngồi giữa hai cột B và J, giữ 'luật bí mật'; nghĩa bói: bí mật, điều chưa lộ, người phụ nữ hiểu chuyện."
+     "loi": "Waite: bà ngồi giữa hai cột B và J, giữ 'luật bí mật'; nghĩa bói: bí mật, điều huyền nhiệm, điều chưa lộ; im lặng, bền lòng."
     },
     "thoth": {
      "ten": "The Priestess",
@@ -1142,14 +1142,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Có chuyện chưa nói, hoặc bạn đang lờ đi cảm giác của mình; chọn lúc yên, hỏi thẳng một câu và nghe cho hết.",
-    "cong_viec": "Đang quyết theo bề mặt, có dữ kiện bị khuất; xin đủ tài liệu rồi đọc lại một lượt trước khi trả lời.",
-    "tien_bac": "Có điều khoản hoặc khoản phí bị giấu kỹ; đọc phần chữ nhỏ và hỏi lại bằng văn bản trước khi ký.",
+    "tinh_cam": "Dễ theo cơn nồng nhiệt, hoặc lờ đi cảm giác của mình; chọn lúc yên, hỏi thẳng một câu và nghe cho hết.",
+    "cong_viec": "Đang quyết theo bề mặt, biết vài điều đã tưởng đủ; xin đủ tài liệu rồi đọc lại một lượt trước khi trả lời.",
+    "tien_bac": "Dễ ký khi mới đọc lướt; đọc phần chữ nhỏ và hỏi lại bằng văn bản trước khi ký.",
     "suc_khoe": "Bạn đang lờ đi tín hiệu nhỏ của cơ thể như mệt kéo dài, ngủ chập chờn; ghi lại vài ngày và đi khám định kỳ."
    },
    "tra_loi": {
     "x": "Có thể, khi bạn đã biết đủ: lá này bảo còn điều chưa lộ. Hỏi thêm, chờ vài ngày, và để ý cảm giác đầu tiên của chính mình.",
-    "n": "Chưa nên vội: có chuyện đang bị giấu, hoặc bạn đang không muốn biết. Tìm cho ra điều mình né trước khi gật đầu."
+    "n": "Chưa nên vội: bạn có thể đang quyết theo bề mặt, hoặc gạt đi điều mình cảm thấy. Đọc kỹ điều còn mù mờ trước khi gật đầu."
    },
    "nghieng": {
     "x": "dieu_kien",
@@ -1207,7 +1207,7 @@
    "linh_vuc": {
     "tinh_cam": "Tình cảm ấm, có thể tính chuyện lâu dài hoặc thêm thành viên; cẩn thận bao bọc tới mức người kia hết chỗ thở.",
     "cong_viec": "Dự án đang ra quả; hợp với việc sáng tạo, chăm khách, làm đẹp; đừng nhận thêm việc chỉ vì không nỡ.",
-    "tien_bac": "Tiền vào đều từ việc đã gieo; hợp đầu tư dài hơi, nhà đất, cây trái; tránh tiêu để lấp cảm giác thiếu.",
+    "tien_bac": "Tiền vào đều từ việc đã gieo; hợp kế hoạch dài hơi, tích luỹ đều; tránh tiêu để lấp cảm giác thiếu.",
     "suc_khoe": "Cơ thể cần được chăm như một khu vườn: ăn đủ, ngủ đủ, ra nắng; ai đang mang thai hoặc có ý định thì theo lịch khám của bác sĩ."
    },
    "truong_phai": {
@@ -1338,7 +1338,7 @@
     },
     "thoth": {
      "ten": "The Emperor",
-     "loi": "Bạch Dương, chữ Heh (cửa sổ) — lửa dựng khung; mặt tối là bạo quyền và sợ hãi dưới bộ giáp."
+     "loi": "Bạch Dương, chữ Heh (cửa sổ) theo Golden Dawn; Crowley trong Thoth đổi sang Tzaddi — lửa dựng khung; mặt tối là bạo quyền và sợ hãi dưới bộ giáp."
     },
     "tdm": {
      "ten": "L'Empereur",
@@ -1441,17 +1441,17 @@
     "lễ nghi"
    ],
    "tu_khoa_nguoc": [
-    "giáo điều",
-    "làm trái lệ",
-    "tự học"
+    "hoà hợp",
+    "tốt bụng quá",
+    "rộng tay sai chỗ"
    ],
    "hinh_anh": "Vị giáo sĩ ngồi giữa hai cột, một tay ban phước, tay kia cầm gậy ba tầng; hai người quỳ dưới chân, hai chiếc chìa chéo nhau.",
    "y_xuoi": "Việc này có lệ, có người đi trước, có cách đã được thử. Lá này bảo: hỏi người có kinh nghiệm, làm theo quy ước trước khi sáng tạo — và biết lệ nào đáng giữ.",
-   "y_nguoc": "Lá ngược: lệ đang bó bạn, hoặc bạn đang phá lệ chỉ để phá. Hỏi mình: tôi làm trái vì đã hiểu, hay vì chưa chịu học?",
+   "y_nguoc": "Lá ngược: hoà hợp, dễ đồng thuận — nhưng tốt bụng quá thành yếu, rộng tay không đúng chỗ. Hỏi mình: tôi đang chiều lòng ai mà quên điều mình cần?",
    "linh_vuc": {
     "tinh_cam": "Mối quan hệ đi tới chỗ công khai, ra mắt, cưới hỏi; cần nói rõ điều mỗi người coi là 'lẽ phải' trong nhà.",
     "cong_viec": "Hợp với tổ chức có quy củ, học nghề, bằng cấp, cố vấn; làm theo quy trình trước khi đề xuất đổi.",
-    "tien_bac": "Tiền đi theo kênh truyền thống: ngân hàng, bảo hiểm, hợp đồng rõ; tránh kênh 'nghe nói'.",
+    "tien_bac": "Tiền nên đi qua kênh minh bạch, có hợp đồng và giấy tờ rõ; tránh kênh 'nghe nói'.",
     "suc_khoe": "Nhịp sống theo nề nếp; đi khám định kỳ đúng lịch; ăn uống theo thói quen gia đình là tốt nếu thói quen ấy lành."
    },
    "truong_phai": {
@@ -1508,14 +1508,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Lệ gia đình hoặc kỳ vọng của người ngoài đang đè lên hai người; nói riêng với nhau điều mình thật sự muốn trước khi hỏi ý ai.",
-    "cong_viec": "Quy định cũ không còn hợp, hoặc bạn muốn làm khác khi chưa hiểu lệ; học kỹ cách cũ rồi đề xuất đổi bằng văn bản.",
-    "tien_bac": "Dễ nghe theo lời khuyên về tiền chỉ vì người nói có chức danh; đọc kỹ giấy tờ và hỏi thêm một nơi độc lập.",
-    "suc_khoe": "Nề nếp ăn ngủ đang lệch, hoặc giữ thói quen chỉ vì quen; đổi một thói quen nhỏ chưa lành và giữ lịch đi khám định kỳ."
+    "tinh_cam": "Hai người dễ hoà, nhưng có người nhường mãi tới quên mình; nói riêng với nhau điều mình thật sự cần.",
+    "cong_viec": "Nhóm dễ đồng thuận, nhưng bạn gật đầu nhận quá nhiều; trước khi nhận thêm, ghi rõ phần mình làm được.",
+    "tien_bac": "Rộng tay không đúng chỗ: cho mượn, bao người khác quá sức; đặt mức cho mỗi lần giúp và ghi lại.",
+    "suc_khoe": "Chiều người khác tới bỏ giờ nghỉ của mình; giữ một khung giờ nghỉ cố định và lịch khám định kỳ."
    },
    "tra_loi": {
     "x": "Nghiêng về có, theo lối quen: lá này hợp với cách làm đã được nhiều người kiểm chứng. Hỏi ý một người có kinh nghiệm và làm đủ thủ tục.",
-    "n": "Có thể, khi bạn đã hiểu vì sao muốn làm khác lệ. Nếu chỉ để chống ai đó thì dừng lại nghĩ thêm; nếu đã hiểu, chuẩn bị lý lẽ rõ."
+    "n": "Có thể, nếu bạn không gật chỉ để giữ hoà khí: lá ngược là dễ đồng thuận, tốt bụng quá thành yếu. Nói rõ điều mình cần trước khi nhận lời."
    },
    "nghieng": {
     "x": "tien",
@@ -1529,10 +1529,10 @@
      "suc_khoe": "Xem lại ngày khám định kỳ gần nhất và đặt lịch nếu đã quá một năm chưa đi."
     },
     "n": {
-     "tinh_cam": "Nói riêng với người ấy điều hai bạn thật sự muốn trước khi hỏi ý kiến gia đình hai bên.",
-     "cong_viec": "Tìm hiểu lý do của quy định cũ, rồi viết đề xuất đổi một trang gửi người phụ trách.",
-     "tien_bac": "Hỏi thêm một nơi độc lập về lời khuyên tiền bạc vừa nghe, đối chiếu trên giấy trước khi làm.",
-     "suc_khoe": "Chọn một thói quen ăn ngủ chỉ giữ vì quen, đổi nó trong ba ngày và ghi lại cảm giác."
+     "tinh_cam": "Nói với người ấy một điều bạn cần mà lâu nay vẫn nhường cho qua.",
+     "cong_viec": "Từ chối nhẹ một việc nhờ vượt sức tuần này, nói rõ phần việc bạn nhận được.",
+     "tien_bac": "Đặt mức tối đa cho mỗi lần cho mượn hay bao người khác trong tháng này và ghi lại.",
+     "suc_khoe": "Giữ một khung giờ nghỉ mỗi ngày trong tuần, không nhận lời nhờ vào giờ đó."
     }
    }
   },
@@ -1691,11 +1691,11 @@
    ],
    "hinh_anh": "Chiến binh đứng trong cỗ xe đá dưới tán sao, hai con nhân sư đen trắng nằm trước xe, không dây cương; thành phố phía sau.",
    "y_xuoi": "Bạn đang tiến và đang thắng — bằng cách giữ hai lực ngược chiều cùng đi một hướng. Lá này nói về ý chí cầm cương: không ép, nhưng không buông.",
-   "y_nguoc": "Lá ngược: hai con nhân sư kéo hai phía — việc mất lái, hoặc bạn cố quá tới mức thua người ngồi cạnh. Hỏi mình: tôi đang chạy về đâu?",
+   "y_nguoc": "Lá ngược: hai con nhân sư kéo hai phía — việc mất lái, dễ cãi nhau, hoặc vấp ở chặng cuối vì cố quá. Hỏi mình: tôi đang chạy về đâu?",
    "linh_vuc": {
     "tinh_cam": "Bạn đang chủ động trong quan hệ; tốt nếu cùng hướng, mệt nếu người kia chỉ được ngồi sau.",
     "cong_viec": "Dự án đang chạy, hợp đi lại, chuyển chỗ, chốt thương vụ; giữ tốc độ vừa — nhanh quá thì rơi đồ.",
-    "tien_bac": "Tiền từ sự quyết đoán; hợp mua xe, đi xa; không nên chạy hai mục tiêu tiền cùng lúc.",
+    "tien_bac": "Tiền đến từ sự quyết đoán; khoản chi lớn như xe cộ, đi xa thì tính kỹ trước; không nên chạy hai mục tiêu tiền cùng lúc.",
     "suc_khoe": "Nhịp sống đang tăng tốc; để ý lưng, cổ, giấc ngủ khi đi nhiều; lái xe thì chậm lại một nấc."
    },
    "truong_phai": {
@@ -1818,7 +1818,7 @@
     "tinh_cam": "Tình cảm cần lòng kiên nhẫn và sự dịu dàng; đừng dùng sức ép; ai đang nóng thì chờ nguội rồi nói.",
     "cong_viec": "Việc cần bền, cần thuần một thứ khó (khách khó, việc khó); thắng bằng kiên trì, không bằng lệnh.",
     "tien_bac": "Tiền cần kỷ luật mềm: giảm thèm mua hơn là cấm; sức bền hơn cú đánh lớn.",
-    "suc_khoe": "Cơ thể có sức bền tốt; hợp tập đều hơn tập nặng; để ý tim mạch theo lịch khám định kỳ, giữ nhịp thở khi nóng giận."
+    "suc_khoe": "Nhịp sống hợp với sức bền: tập đều hơn tập nặng; để ý tim mạch theo lịch khám định kỳ, giữ nhịp thở khi nóng giận."
    },
    "truong_phai": {
     "rws": {
@@ -2061,7 +2061,7 @@
    "linh_vuc": {
     "tinh_cam": "Tình cảm có thể đổi nhịp: gặp bất ngờ, quay lại, hoặc sang trang; không ai đáng trách — là nhịp.",
     "cong_viec": "Cơ hội tới từ bên ngoài, may mắn trong việc; nắm nhanh, nhưng biết nó cũng sẽ qua.",
-    "tien_bac": "Tiền lên xuống theo thị trường và may rủi; nên có khoản dự phòng để không phải bán lúc xuống.",
+    "tien_bac": "Tiền lên xuống theo thời và may rủi; giữ một khoản dự phòng để không bị động lúc thu vào ít.",
     "suc_khoe": "Nhịp cơ thể theo mùa; lúc thấy nhịp đổi (ngủ, ăn) thì ghi lại và theo dõi; không tự chữa."
    },
    "truong_phai": {
@@ -2306,7 +2306,7 @@
     "tinh_cam": "Tình cảm đang treo: một bên chờ, một bên chưa quyết; đừng ép, nhưng đặt hạn cho mình.",
     "cong_viec": "Dự án hoãn, chờ duyệt, chờ người; thời gian này hợp để nhìn việc từ góc khác, không đổ sức ép.",
     "tien_bac": "Tiền đang bị giữ (chậm trả, đọng vốn); thời điểm không hợp mở khoản mới; chấp nhận một khoản bỏ để được đi tiếp.",
-    "suc_khoe": "Cơ thể cần nghỉ thật — nằm, giãn, treo người (yoga); để ý tuần hoàn chân và huyết áp theo lịch khám."
+    "suc_khoe": "Lá nói về lúc dừng lại: nằm nghỉ, giãn cơ nhẹ, kê chân cao một lúc; giữ đúng lịch khám định kỳ."
    },
    "truong_phai": {
     "rws": {
@@ -2653,7 +2653,7 @@
    "tdm_ten": "Le Diable",
    "huong_nhin": 0,
    "sac_thai": "nang",
-   "sac_thai_nguoc": "sang",
+   "sac_thai_nguoc": "trung",
    "tu_khoa": [
     "ràng buộc",
     "nghiện",
@@ -2661,13 +2661,13 @@
     "sợ"
    ],
    "tu_khoa_nguoc": [
-    "thoát ra",
-    "nhìn thấy xích",
-    "lấy lại quyền"
+    "nới xích",
+    "yếu lòng",
+    "nhắm mắt cho qua"
    ],
    "hinh_anh": "Con quỷ đầu dê ngồi trên bệ đen, hai người bị xích lỏng ở cổ đứng dưới — xích đủ rộng để tự cởi; ngọn đuốc chúc xuống.",
    "y_xuoi": "Có một sợi xích bạn tự đeo: một thói quen, một người, một nỗi sợ, một kiểu kiếm tiền. Lá này chỉ vào chỗ xích lỏng — bạn cởi được, chỉ chưa muốn nhìn.",
-   "y_nguoc": "Lá ngược: bạn bắt đầu thấy sợi xích và nới nó ra. Hỏi mình: điều gì tôi 'không bỏ được' đã dạy tôi gì về mình?",
+   "y_nguoc": "Lá ngược: bạn có thể bắt đầu thấy sợi xích và nới ra — nhưng sách cũ đọc là yếu lòng, nhỏ nhen, nhắm mắt cho qua. Hỏi mình: tôi đang thật sự nới ra, hay chỉ tạm quên?",
    "linh_vuc": {
     "tinh_cam": "Mối quan hệ nhiều ham muốn hoặc nhiều lệ thuộc; hút nhau nhưng mệt; nên nói rõ ranh giới trước khi mất chính mình.",
     "cong_viec": "Việc đang trói bằng tiền, bằng sợ mất ghế; môi trường có cám dỗ (lợi nhỏ, nói dối nhỏ); xem lại vì sao bạn còn ở đó.",
@@ -2728,10 +2728,10 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Bạn bắt đầu thấy chỗ mình bị lệ thuộc trong quan hệ; giữ một ranh giới nhỏ đã nói ra và làm đúng như vậy.",
-    "cong_viec": "Đã thấy điều trói mình ở chỗ làm; ghi ra lựa chọn khác và chuẩn bị từng bước, chưa cần nghỉ ngang.",
-    "tien_bac": "Đang thoát dần khỏi nợ hoặc thói chi theo cảm xúc; lập lịch trả từng khoản và đừng vay thêm.",
-    "suc_khoe": "Một thói quen hao sức đang nới ra; giữ đà bằng việc nhỏ hằng ngày, cần hỗ trợ thì gặp bác sĩ."
+    "tinh_cam": "Bạn bắt đầu thấy chỗ mình lệ thuộc trong quan hệ, nhưng dễ nhắm mắt cho qua; giữ một ranh giới nhỏ đã nói ra và làm đúng như vậy.",
+    "cong_viec": "Đã thấy điều trói mình ở chỗ làm mà dễ cho qua; ghi ra lựa chọn khác và chuẩn bị từng bước, chưa cần nghỉ ngang.",
+    "tien_bac": "Có thể bắt đầu thoát khỏi nợ hoặc thói chi theo cảm xúc, nhưng dễ quay lại; lập lịch trả từng khoản và đừng vay thêm.",
+    "suc_khoe": "Một thói quen hao sức có thể nới ra, nhưng dễ trở lại; giữ đà bằng việc nhỏ hằng ngày, cần hỗ trợ thì gặp bác sĩ."
    },
    "tra_loi": {
     "x": "Chưa nên vội: kiểm xem bạn muốn việc này thật, hay đang bị cám dỗ, sợ hãi hoặc thói quen kéo đi. Nếu thấy khó dừng lại, đó là lúc nên chậm.",
@@ -2783,7 +2783,7 @@
     "giật mình"
    ],
    "tu_khoa_nguoc": [
-    "đổ vỡ được báo trước",
+    "biến động nhẹ hơn",
     "trì hoãn cái phải đổ",
     "sợ thay đổi"
    ],
@@ -2793,7 +2793,7 @@
    "linh_vuc": {
     "tinh_cam": "Một sự thật trong quan hệ lộ ra; đau nhưng rõ; cãi nhau lớn có thể là cách mối quan hệ bỏ vỏ cũ — hoặc kết thúc.",
     "cong_viec": "Thay đổi đột ngột ở nơi làm (cắt giảm, đổi sếp, dự án đổ); giữ hồ sơ, đừng ký gì trong cơn sốc.",
-    "tien_bac": "Rủi ro mất tiền đột ngột, kế hoạch tài chính vỡ; lúc này là lúc kiểm lại bảo hiểm và dự phòng, không phải lúc liều.",
+    "tien_bac": "Nên chú ý khoản dễ mất đột ngột, hoặc kế hoạch tiền đang có chỗ nứt; lúc này là lúc kiểm lại bảo hiểm và quỹ dự phòng, không phải lúc liều.",
     "suc_khoe": "Cơ thể có thể đang báo bằng một cú sốc nhỏ (mất ngủ, hồi hộp); triệu chứng đột ngột thì đi khám ngay, không chờ xem bài."
    },
    "truong_phai": {
@@ -2825,7 +2825,7 @@
      "sach": "mathers_1888",
      "nguyen_van": "The Lightning-struck Tower.--Ruin, Disruption, Over-throw, Loss, Bankruptcy",
      "nguyen_van_nguoc": "These in a more or less partial degree",
-     "nghia": "Mathers: đổ nát, đứt gãy, lật nhào, mất, phá sản; ngược: những điều ấy ở mức nhẹ hơn.",
+     "nghia": "Mathers: đổ nát, đứt gãy, lật nhào, mất mát, hao tán cơ nghiệp; ngược: những điều ấy ở mức nhẹ hơn.",
      "bieu_tuong": "It shows Ruin, Disruption."
     },
     {
@@ -2916,7 +2916,7 @@
     "tinh_cam": "Tình cảm đang lành lại; lòng tin quay về từng chút; hợp cho người vừa qua một đoạn khó; đừng hứa quá sớm.",
     "cong_viec": "Công việc có hướng rõ ở xa, hợp làm từ thiện, nghiên cứu, việc có ý nghĩa; tiến chậm nhưng nhẹ.",
     "tien_bac": "Tiền chưa nhiều nhưng đủ và yên; thời điểm tốt để trả nợ dần và lập mục tiêu dài.",
-    "suc_khoe": "Cơ thể đang hồi phục: uống đủ nước, ngủ đủ, ra ngoài trời đêm; giữ nhịp nhẹ, không tăng tải vội."
+    "suc_khoe": "Nhịp sống hợp với hồi phục: uống đủ nước, ngủ đủ, ra ngoài trời buổi tối; giữ nhịp nhẹ, không tăng tải vội."
    },
    "truong_phai": {
     "rws": {
@@ -3031,7 +3031,7 @@
     "bớt sợ",
     "ảo giác qua"
    ],
-   "hinh_anh": "Mặt trăng nhìn xuống con đường chạy giữa hai tháp; chó và sói tru; con cua bò lên từ hồ nước.",
+   "hinh_anh": "Mặt trăng nhìn xuống con đường chạy giữa hai tháp; chó và sói tru; con tôm càng bò lên từ hồ nước.",
    "y_xuoi": "Chuyện đang mờ: bạn thấy nhiều, hiểu ít, và nỗi sợ đang vẽ thêm hình. Lá này bảo: đừng quyết trong sương; đi chậm theo con đường, chờ sáng, và tin vào cảm giác đúng của mình hơn là vào ảo ảnh.",
    "y_nguoc": "Lá ngược: sương đang tan, nỗi sợ bớt, điều giấu lộ dần. Hỏi mình: nỗi sợ nào vừa qua tôi mới thấy nó không có thật?",
    "linh_vuc": {
@@ -3157,10 +3157,10 @@
    "y_xuoi": "Rõ, ấm, vui: việc đang được thấy đúng như nó là, và nó tốt. Lá này nói về thành công thật thà, sức sống, niềm vui của trẻ con — không cần giấu gì.",
    "y_nguoc": "Lá ngược: vui bề ngoài, kiêu, hoặc nắng gắt làm mệt (làm quá, khoe quá). Hỏi mình: tôi vui thật hay đang diễn vui?",
    "linh_vuc": {
-    "tinh_cam": "Tình cảm sáng, rõ, có thể công khai; con cái, gia đình ấm; nếu đang tìm thì tin vui gần.",
+    "tinh_cam": "Tình cảm sáng, rõ, có thể công khai; con cái, gia đình ấm; nếu đang tìm, hợp để mở lòng gặp người mới.",
     "cong_viec": "Thành công, được công nhận, dự án sáng rõ; hợp ra mắt, trình bày, ký kết; nhớ chia công.",
-    "tien_bac": "Tiền vào sáng rõ, thu nhập tăng; hợp đầu tư minh bạch; cẩn thận tiêu hào phóng quá đà.",
-    "suc_khoe": "Sức sống tốt; ra nắng sáng, vận động ngoài trời; để ý da và mắt khi nắng gắt; giữ nhịp ngủ sớm."
+    "tien_bac": "Tiền vào sáng rõ, công sức dễ được trả xứng; ghi rõ khoản vào khoản ra; cẩn thận tiêu hào phóng quá đà.",
+    "suc_khoe": "Nhịp sống hợp với nắng sáng và vận động ngoài trời; để ý da và mắt khi nắng gắt; giữ nhịp ngủ sớm."
    },
    "truong_phai": {
     "rws": {
@@ -3281,12 +3281,12 @@
    "linh_vuc": {
     "tinh_cam": "Tình cảm có lúc nhìn lại: tha thứ, làm lành, hoặc quyết dứt điểm sau khi đã rõ; quyết theo điều mình đã học.",
     "cong_viec": "Thời điểm tổng kết, đánh giá, đổi hướng nghề theo tiếng gọi thật; kết quả cũ được xét lại.",
-    "tien_bac": "Khoản cũ được giải quyết (nợ, kiện, bảo hiểm); tổng kết sổ sách; quyết định tài chính theo giá trị mới.",
-    "suc_khoe": "Cơ thể 'gọi' bằng dấu hiệu đã lặp lâu — lá này nhắc đi khám tổng quát để biết số thật, rồi đổi nếp."
+    "tien_bac": "Hợp để giải quyết dứt khoản cũ (nợ, giấy tờ, bảo hiểm); tổng kết sổ sách; quyết định tài chính theo giá trị mới.",
+    "suc_khoe": "Nếu có dấu hiệu nào lặp lại lâu nay, lá này nhắc đi khám tổng quát để biết số thật, rồi đổi nếp."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: 'tiếng kèn gọi dậy từ bên trong'; nghĩa bói: đổi vị trí, đổi mới, kết quả; ngược: yếu, hèn, chần chừ, quyết định bị hoãn."
+     "loi": "Waite: 'tiếng kèn gọi dậy từ bên trong'; nghĩa bói: đổi vị trí, đổi mới, kết quả; ngược: yếu, nhút nhát, ngây ngô; cũng là cân nhắc, quyết định, phán quyết."
     },
     "thoth": {
      "ten": "The Aeon",
@@ -3403,12 +3403,12 @@
    "linh_vuc": {
     "tinh_cam": "Mối quan hệ chín, trọn, có thể bước sang giai đoạn mới (sống chung, đi xa cùng nhau); đã đủ, đừng đòi thêm.",
     "cong_viec": "Hoàn thành dự án lớn, đi nước ngoài, ra thị trường rộng; chốt, bàn giao, rồi nghỉ một nhịp.",
-    "tien_bac": "Tiền từ việc đã hoàn thành, khoản lớn về; hợp mở rộng ra nước ngoài, nhưng chốt sổ cũ trước.",
-    "suc_khoe": "Cơ thể cân bằng; hợp đi xa, đổi khí hậu; duy trì lịch khám định kỳ hằng năm như một việc 'khép vòng'."
+    "tien_bac": "Tiền gắn với việc đã hoàn thành: nghiệm thu, thanh toán cuối; chốt sổ cũ trước khi tính chuyện mở rộng.",
+    "suc_khoe": "Hợp đi xa, đổi không khí; giữ lịch khám định kỳ hằng năm như một việc 'khép vòng'."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: 'trạng thái của người đã về nhà'; nghĩa bói: thành công chắc, chuyến đi, di cư, sự trọn vẹn; ngược: trì trệ, cố định."
+     "loi": "Waite: 'sự trọn vẹn và điểm khép của cả thế giới'; nghĩa bói: thành công chắc, phần thưởng, chuyến đi, di cư, đổi chỗ; ngược: trì trệ, cố định, đứng yên."
     },
     "thoth": {
      "ten": "The Universe",
@@ -3519,8 +3519,8 @@
    "linh_vuc": {
     "tinh_cam": "Một rung động mới, hoặc hứng mới trong mối quan hệ cũ; nói ra ý muốn gặp.",
     "cong_viec": "Dự án mới, ý tưởng mới, hợp bắt đầu ngay khi còn hứng.",
-    "tien_bac": "Khoản đầu tư nhỏ cho một việc mới; chưa phải lúc dồn hết.",
-    "suc_khoe": "Sức đang lên; hợp bắt đầu tập; đừng tập quá sức ngày đầu."
+    "tien_bac": "Khoản chi nhỏ để thử một việc mới; chưa phải lúc dồn hết.",
+    "suc_khoe": "Nhịp của lá là bắt đầu: hợp bắt đầu tập; đừng tập quá sức ngày đầu."
    },
    "truong_phai": {
     "rws": {
@@ -3723,17 +3723,17 @@
     "hợp tác xa"
    ],
    "tu_khoa_nguoc": [
-    "chậm trễ",
-    "tàu không về",
-    "thiếu tầm nhìn"
+    "khó khăn dừng lại",
+    "qua chặng vất vả",
+    "nghỉ lấy sức"
    ],
    "hinh_anh": "Người đứng trên đồi nhìn ba con tàu ngoài biển, ba cây gậy cắm quanh.",
    "y_xuoi": "Việc đã gửi đi và đang về — buôn bán, hợp tác, tin từ xa. Lá này nói về tầm nhìn đã thành đường: giữ chỗ đứng, chờ đúng chỗ, và tính bước sau.",
-   "y_nguoc": "Lá ngược: tàu chậm, kế hoạch không như tính; tầm nhìn bị che. Hỏi mình: tôi đã gửi gì đi mà chưa nhận về?",
+   "y_nguoc": "Lá ngược: một chặng vất vả đang khép lại — khó khăn, nhọc nhằn, thất vọng dần dừng. Hỏi mình: tôi đã nghỉ lấy sức và rút bài học chưa?",
    "linh_vuc": {
     "tinh_cam": "Tình cảm xa (yêu xa, chờ tin); hợp cho người đang mở rộng vòng quen.",
     "cong_viec": "Mở rộng thị trường, xuất nhập, hợp tác với bên ngoài; chờ kết quả đã gieo.",
-    "tien_bac": "Tiền đang trên đường về; đầu tư đã đặt bắt đầu sinh; chưa rút sớm.",
+    "tien_bac": "Tiền bạc theo nhịp chờ: việc đã làm cần thêm thời gian mới thấy kết quả; chưa vội rút.",
     "suc_khoe": "Nhịp sống cần nhìn xa: đặt lịch khám, lịch tập theo quý; đi bộ nhìn xa đỡ mỏi mắt."
    },
    "truong_phai": {
@@ -3786,18 +3786,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Chờ tin lâu, hoặc chuyện yêu xa lệch kế hoạch; hỏi thẳng một lần thay vì đoán, rồi tự lo nhịp sống của mình.",
-    "cong_viec": "Kết quả đã gửi đi về chậm, đối tác trễ hẹn; nhắc lại bằng văn bản và chuẩn bị phương án thứ hai.",
-    "tien_bac": "Khoản tiền chờ về đang chậm; đừng chi trước số chưa nhận, kiểm lại giấy tờ, hạn thanh toán.",
-    "suc_khoe": "Kế hoạch dài hạn bị bỏ lửng; đặt lại một lịch khám, lịch tập cụ thể cho quý này."
+    "tinh_cam": "Một giai đoạn căng, chờ đợi đang dịu đi; nói với nhau điều đã học được, rồi cho nhau một khoảng nghỉ nhẹ.",
+    "cong_viec": "Chặng việc vất vả đang khép lại, khó khăn bớt dần; ghi lại bài học, nghỉ lấy sức trước khi nhận việc mới.",
+    "tien_bac": "Áp lực tiền bạc của chặng trước đang bớt; giữ phần dư làm quỹ dự phòng, chưa vội chi cho kế hoạch mới.",
+    "suc_khoe": "Sau chặng nhọc, đây là lúc lấy lại sức; ngủ bù có lịch, ăn đều, giữ lịch khám định kỳ."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá cho thấy việc đã gieo đang trên đường sinh kết quả. Điều cần xem: bạn có kiên nhẫn chờ đủ lâu, không rút sớm.",
-    "n": "Chưa nên vội: kết quả đang chậm, tầm nhìn bị che. Kiểm lại những gì đã gửi đi trước khi đặt thêm việc mới."
+    "n": "Có thể, sau khi nghỉ lấy sức: lá ngược là một chặng vất vả đang khép lại. Rút bài học từ chặng vừa qua rồi hãy bắt đầu việc mới."
    },
    "nghieng": {
     "x": "tien",
-    "n": "cho"
+    "n": "dieu_kien"
    },
    "viec_lv": {
     "x": {
@@ -3807,9 +3807,9 @@
      "suc_khoe": "Lên lịch khám định kỳ cho quý này và đi bộ ngoài trời, nhìn ra xa 10 phút mỗi chiều."
     },
     "n": {
-     "tinh_cam": "Hỏi thẳng người ấy một lần về kế hoạch gặp nhau, rồi lo nhịp sống của mình trong lúc chờ.",
-     "cong_viec": "Nhắc lại đối tác bằng email có hạn trả lời rõ và soạn sẵn một phương án thứ hai.",
-     "tien_bac": "Gạch khỏi kế hoạch chi mọi số chưa nhận, kiểm lại hạn thanh toán trên giấy tờ.",
+     "tinh_cam": "Hẹn một buổi thong thả với người ấy, nói với nhau một điều hai bạn rút ra từ thời gian vừa qua.",
+     "cong_viec": "Ghi ba bài học của chặng việc vừa xong và cho mình một ngày nghỉ trước khi nhận việc mới.",
+     "tien_bac": "Chuyển phần tiền dư sau chặng vừa qua vào quỹ dự phòng trước khi lập kế hoạch chi mới.",
      "suc_khoe": "Ghi một lịch khám và một lịch tập cụ thể cho quý này lên điện thoại ngay hôm nay."
     }
    }
@@ -3939,7 +3939,7 @@
    "tdm_ten": "Cinq de Bâton",
    "huong_nhin": null,
    "sac_thai": "nang",
-   "sac_thai_nguoc": "trung",
+   "sac_thai_nguoc": "nang",
    "tu_khoa": [
     "va chạm",
     "tranh nhau",
@@ -3947,13 +3947,13 @@
     "lộn xộn"
    ],
    "tu_khoa_nguoc": [
-    "tránh va",
-    "hoà",
-    "mệt vì cãi"
+    "tranh chấp",
+    "cãi lý",
+    "mánh khoé"
    ],
    "hinh_anh": "Năm thanh niên vung gậy chéo nhau, không ai bị thương, không ai thắng.",
    "y_xuoi": "Nhiều người, nhiều ý, không ai nghe ai — va chạm nhưng chưa phải hại nhau. Lá này nói về cạnh tranh và tiếng ồn: cần một luật chơi, không cần kẻ thắng.",
-   "y_nguoc": "Lá ngược: tránh va chạm, hoà được, hoặc mệt vì tranh cãi kéo dài. Hỏi mình: tôi đang tranh để thắng hay để được nghe?",
+   "y_nguoc": "Lá ngược: ganh đua thành tranh chấp — cãi lý, nói ngược nhau, có khi có mánh khoé. Hỏi mình: thoả thuận nào tôi cần ghi ra giấy ngay?",
    "linh_vuc": {
     "tinh_cam": "Cãi vặt, ghen tuông, nhiều người xen vào; đặt luật nói chuyện trước khi bàn việc.",
     "cong_viec": "Cạnh tranh trong đội, nhiều ý kiến; hợp thi đấu, đấu thầu; cần người điều phối.",
@@ -4010,18 +4010,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Cãi vặt bắt đầu dịu, hoặc hai người tránh nói để khỏi va; chọn lúc bình tĩnh nói một chuyện, không gộp nhiều chuyện.",
-    "cong_viec": "Tranh cãi trong đội lắng xuống, hoặc mọi người mệt nên im; mời người điều phối chốt việc thay vì kéo dài.",
-    "tien_bac": "Chuyện chia tiền, thương lượng giá đã bớt căng; ghi lại điều đã thống nhất bằng văn bản.",
-    "suc_khoe": "Mệt vì căng thẳng kéo dài; giảm việc gây ồn, đi bộ thư giãn, giữ giờ ngủ."
+    "tinh_cam": "Cãi vặt dễ thành cãi lý, nói ngược nhau; chọn lúc bình tĩnh nói một chuyện, không gộp nhiều chuyện.",
+    "cong_viec": "Tranh cãi trong đội thành tranh chấp, có người dùng mánh; ghi rõ ai làm gì bằng văn bản, mời người điều phối chốt việc.",
+    "tien_bac": "Chuyện chia tiền, giá cả dễ thành tranh chấp; ghi lại điều đã thống nhất, giữ giấy tờ, tin nhắn liên quan.",
+    "suc_khoe": "Căng vì tranh cãi kéo dài dễ hao sức; đi bộ thư giãn, giữ giờ ngủ, bớt tranh luận buổi tối."
    },
    "tra_loi": {
     "x": "Có, nếu bạn chịu được cạnh tranh: lá cho thấy nhiều người cùng tranh. Điều cần xem: có luật chơi rõ và có người phân xử không.",
-    "n": "Có thể, khi va chạm đã dịu. Điều cần xem: bạn hoà vì đã nói xong, hay chỉ vì mệt mà nhịn."
+    "n": "Chưa nên vội: lá ngược là ganh đua thành tranh chấp, có khi có mánh khoé. Ghi mọi thoả thuận ra giấy, nói bằng sự việc rồi mới quyết."
    },
    "nghieng": {
     "x": "dieu_kien",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -4069,8 +4069,8 @@
    "linh_vuc": {
     "tinh_cam": "Tin vui trong tình cảm, được chọn, được công khai; nhớ chia niềm vui với người kia.",
     "cong_viec": "Thăng chức, thắng thầu, công nhận; hợp xin việc, trình bày.",
-    "tien_bac": "Khoản thưởng, lãi về; hợp nhận, chưa hợp tiêu hết.",
-    "suc_khoe": "Sức tốt, tinh thần lên; cẩn thận tự tin quá mà bỏ bữa, bỏ ngủ."
+    "tien_bac": "Công sức được ghi nhận, có khi kèm khoản thưởng; hợp nhận, chưa hợp tiêu hết.",
+    "suc_khoe": "Lá nói về lúc tinh thần lên; cẩn thận tự tin quá mà bỏ bữa, bỏ ngủ."
    },
    "truong_phai": {
     "rws": {
@@ -4194,7 +4194,7 @@
     },
     "tdm": {
      "ten": "Sept de Bâton",
-     "loi": "Sept de Bâton: sáu gậy chéo, một gậy đứng giữa — Mathers đọc là phần thắng, có lời; Papus: việc sẽ thành; việc: dồn sức vào việc đang chạy tốt nhất cho tới khi xong."
+     "loi": "Sept de Bâton: sáu gậy chéo, một gậy đứng giữa — Mathers đọc là phần thắng, có lời; Papus đọc là thế thắng của việc đang làm; việc: dồn sức vào việc đang chạy tốt nhất cho tới khi xong."
     },
     "bota": {
      "loi": "Can đảm là chọn, không phải chống — nếp nghĩ cần luyện: đặt câu 'cái này có đáng không' trước khi đứng lên."
@@ -4406,7 +4406,7 @@
     "tinh_cam": "Tổn thương cũ làm bạn phòng thủ; mối quan hệ cần bạn hạ hàng rào từng nấc.",
     "cong_viec": "Giai đoạn cuối dự án, cần bền; đừng nghi đồng đội; nghỉ ngắn rồi về đích.",
     "tien_bac": "Giữ tiền dự phòng; sắp xong kế hoạch tài chính, không bỏ giữa chừng.",
-    "suc_khoe": "Sức sắp cạn; đặt lịch nghỉ; để ý vết thương cũ tái phát — đi khám nếu kéo dài."
+    "suc_khoe": "Lá nói về lúc gồng đã lâu: đặt lịch nghỉ; chỗ đau cũ kéo dài thì đi khám."
    },
    "truong_phai": {
     "rws": {
@@ -4461,7 +4461,7 @@
     "tinh_cam": "Phòng thủ tới mức thấy ai cũng đáng ngờ; kể cho một người tin được nỗi lo của bạn, thay vì giữ hết.",
     "cong_viec": "Cạn sức ở đoạn cuối, nghi cả đồng đội; xin hỗ trợ một phần việc, nghỉ ngắn rồi làm tiếp.",
     "tien_bac": "Giữ tiền chặt vì lo, hoặc mệt nên muốn buông kế hoạch; giữ quỹ dự phòng, hoãn khoản chi lớn.",
-    "suc_khoe": "Sức gần cạn; ngủ trước khi cố thêm, giảm việc trong tuần, đi khám định kỳ nếu mệt kéo dài."
+    "suc_khoe": "Lá ngược nhắc chuyện gồng quá lâu: ngủ trước khi cố thêm, giảm việc trong tuần, đi khám nếu mệt kéo dài."
    },
    "tra_loi": {
     "x": "Có, nếu còn sức đi nốt: lá cho thấy bạn đã gần về đích. Điều cần xem: bạn có đủ nghỉ để làm tiếp mà không quá tải.",
@@ -4518,7 +4518,7 @@
     "tinh_cam": "Một người gánh cả quan hệ; cần chia: nói rõ bạn mệt ở đâu.",
     "cong_viec": "Quá tải, ôm việc, không uỷ quyền; giao bớt hai việc trong tuần.",
     "tien_bac": "Nợ, trách nhiệm tài chính cho nhiều người; sắp xếp lại ưu tiên trả.",
-    "suc_khoe": "Kiệt sức, đau lưng vai do gánh; nghỉ thật, đi khám nếu đau kéo dài; không tự 'cố thêm'."
+    "suc_khoe": "Lá nói về gánh quá nhiều một lúc: nghỉ thật, chia bớt việc; đau lưng, vai kéo dài thì đi khám, không tự 'cố thêm'."
    },
    "truong_phai": {
     "rws": {
@@ -4739,7 +4739,7 @@
     "tinh_cam": "Người đến nhanh, nhiệt, hay đi; tình cảm nhiều hứng, ít ở lại; nói rõ mong muốn.",
     "cong_viec": "Đi công tác, đổi chỗ làm, dự án gấp; hợp người cần đẩy; cần người giữ nhịp.",
     "tien_bac": "Tiền chi cho đi lại, mạo hiểm; cẩn thận mua theo hứng.",
-    "suc_khoe": "Sức mạnh nhưng hay quá tải; để ý chấn thương khi vội; chậm lại khi lái xe."
+    "suc_khoe": "Nhịp của lá là nhanh và vội; để ý va chạm khi làm gấp; chậm lại khi lái xe."
    },
    "truong_phai": {
     "rws": {
@@ -4852,7 +4852,7 @@
     "tinh_cam": "Người ấm và có sức hút; mối quan hệ cần tự tin, không ghen; chủ động hẹn.",
     "cong_viec": "Người lãnh đạo thân thiện; hợp chăm khách, dẫn đội; đừng ôm việc mọi người.",
     "tien_bac": "Tự tin với tiền, biết chi cho cái đẹp; cẩn thận hào phóng quá.",
-    "suc_khoe": "Sức tốt, năng động; để ý đường ruột khi ăn uống vì giao tiếp; giữ nhịp ngủ."
+    "suc_khoe": "Nhịp của lá là năng động, gặp gỡ nhiều; ăn uống có chừng ở các buổi gặp; giữ nhịp ngủ."
    },
    "truong_phai": {
     "rws": {
@@ -4965,7 +4965,7 @@
     "tinh_cam": "Người mạnh mẽ, quyết; mối quan hệ cần bạn nhường quyền nói; đừng biến nhà thành công ty.",
     "cong_viec": "Giám đốc, chủ doanh nghiệp, người dẫn dự án; hợp quyết lớn; nhớ nghe trước khi quyết.",
     "tien_bac": "Tiền từ kinh doanh, chủ động; cẩn thận quyết liều vì tự tin.",
-    "suc_khoe": "Sức mạnh; để ý huyết áp và nóng giận; ngủ đủ dù bận."
+    "suc_khoe": "Nhịp của lá là nóng và bận; để ý cơn nóng giận, giữ lịch khám định kỳ; ngủ đủ dù bận."
    },
    "truong_phai": {
     "rws": {
@@ -5067,18 +5067,18 @@
     "đầy"
    ],
    "tu_khoa_nguoc": [
-    "cạn",
-    "khép lòng",
-    "cảm xúc dồn nén"
+    "lòng chưa thật",
+    "đổi thay",
+    "chao đảo"
    ],
    "hinh_anh": "Bàn tay từ mây nâng chiếc cốc tràn nước, chim bồ câu ngậm bánh thánh bay xuống, hoa sen dưới hồ.",
    "y_xuoi": "Trái tim đang mở: một tình cảm mới, một cảm giác được yêu, hoặc trực giác lên tiếng. Lá này là hạt nước: để nó tràn, đừng đậy nắp.",
-   "y_nguoc": "Lá ngược: cốc cạn hoặc úp — cảm xúc bị nén, khó mở lòng. Hỏi mình: tôi đang giữ cảm giác gì cho riêng mình?",
+   "y_nguoc": "Lá ngược: lòng chưa thật, tình cảm đổi thay, chao đảo. Hỏi mình: điều tôi cảm là thật, hay là điều tôi nghĩ mình nên cảm?",
    "linh_vuc": {
     "tinh_cam": "Khởi đầu tình cảm, cảm giác được yêu; hợp nói lời yêu, làm lành.",
     "cong_viec": "Việc hợp với tim: sáng tạo, chăm sóc, nghệ thuật; đội nhóm ấm.",
     "tien_bac": "Tiền từ việc mình thích; cho đi một chút cũng là cách nhận.",
-    "suc_khoe": "Cảm xúc ổn giúp cơ thể ổn; uống đủ nước, ngủ đủ; để ý thận và nước trong người."
+    "suc_khoe": "Cảm xúc ổn giúp cơ thể ổn; uống đủ nước, ngủ đủ."
    },
    "truong_phai": {
     "rws": {
@@ -5120,14 +5120,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Khó mở lòng, cảm xúc bị nén; viết ra điều bạn muốn nói, rồi chọn một câu để nói thật.",
-    "cong_viec": "Làm mà không thấy vui, cạn hứng; tìm lại một phần việc bạn từng thích, làm nó trước.",
-    "tien_bac": "Chi để lấp cảm giác trống; ghi lại khoản chi khi buồn, hoãn mua tới hôm sau.",
-    "suc_khoe": "Cảm xúc dồn nén làm mệt người; ngủ đủ, uống đủ nước, nói chuyện với người bạn tin."
+    "tinh_cam": "Tình cảm đổi thay, lòng chưa thật hẳn; đợi vài tuần xem lòng mình có giữ được không, rồi mới hứa điều lớn.",
+    "cong_viec": "Hứng làm lúc lên lúc xuống, dễ đổi ý giữa chừng; chọn một việc, giữ đủ hai tuần rồi mới đánh giá.",
+    "tien_bac": "Chi theo cảm xúc lúc lên lúc xuống; ghi lại khoản chi khi tâm trạng đổi, hoãn mua tới hôm sau.",
+    "suc_khoe": "Tâm trạng thất thường làm nhịp sinh hoạt lệch; ngủ đủ, uống đủ nước, nói chuyện với người bạn tin."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của khởi đầu từ trái tim. Điều cần xem: bạn có thật lòng muốn việc này hay chỉ vì người khác.",
-    "n": "Chưa nên vội: lòng bạn đang khép hoặc cạn. Để cảm xúc lắng, gọi tên điều mình muốn rồi mới quyết."
+    "n": "Chưa nên vội: lòng bạn đang chao đảo, tình cảm dễ đổi. Để cảm xúc lắng, gọi tên điều mình thật lòng muốn rồi mới quyết."
    },
    "nghieng": {
     "x": "tien",
@@ -5142,7 +5142,7 @@
     },
     "n": {
      "tinh_cam": "Viết ra điều bạn muốn nói với người ấy, chọn một câu thật nhất và nói nó trong tuần.",
-     "cong_viec": "Tìm lại một phần việc bạn từng thích và làm phần đó đầu tiên mỗi sáng tuần này.",
+     "cong_viec": "Chọn một việc đang làm dở và giữ nó đủ hai tuần trước khi đổi hướng.",
      "tien_bac": "Hoãn mọi món mua lúc đang buồn tới hôm sau, rồi xem mình còn muốn mua không.",
      "suc_khoe": "Gọi trò chuyện với một người bạn tin tối nay, uống đủ nước và ngủ sớm."
     }
@@ -5282,14 +5282,14 @@
    ],
    "tu_khoa_nguoc": [
     "tiệc quá",
-    "người thứ ba",
-    "lạc lõng trong đám đông"
+    "việc xong nhanh",
+    "khép lại"
    ],
    "hinh_anh": "Ba người phụ nữ nâng cốc nhảy múa giữa vườn quả.",
    "y_xuoi": "Niềm vui chung: bạn bè, nhóm, lễ, tin mừng được chia. Lá này nói về sức của cộng đồng nhỏ — bạn không đi một mình.",
-   "y_nguoc": "Lá ngược: tiệc quá đà, mất mình trong đám đông, hoặc có người thứ ba. Hỏi mình: tôi vui cùng ai, hay chỉ ở cạnh?",
+   "y_nguoc": "Lá ngược: việc xong nhanh, khép lại; cũng dễ quá đà trong ăn uống, vui chơi. Hỏi mình: tôi vui cùng ai, hay chỉ ở cạnh?",
    "linh_vuc": {
-    "tinh_cam": "Niềm vui có bạn bè, lễ, gặp gỡ; cẩn thận người thứ ba (lá ngược).",
+    "tinh_cam": "Niềm vui có bạn bè, lễ, gặp gỡ; hợp cùng nhau đi chơi, chia vui.",
     "cong_viec": "Thành quả chung của đội; tiệc, ra mắt; hợp làm việc nhóm.",
     "tien_bac": "Tiền chi cho tụ họp; hợp vừa phải; góp chung thì rõ ràng.",
     "suc_khoe": "Vui giúp khoẻ; để ý ăn uống trong tiệc tùng; giữ nhịp ngủ sau lễ."
@@ -5344,14 +5344,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Vui đông người mà thấy lạc, hoặc có người thứ ba xen vào; dành thời gian riêng hai người, nói rõ ranh giới.",
-    "cong_viec": "Tụ tập nhiều mà việc chậm, hoặc thấy mình lạc trong đội; chọn một người hợp ý để làm cặp.",
+    "tinh_cam": "Chuyện có thể đi nhanh tới một kết, hoặc vui quá đà; giữ chừng mực, nói rõ hai người đang ở đâu.",
+    "cong_viec": "Việc được đẩy nhanh, đi tới đích; chốt gọn phần cuối, ăn mừng vừa phải rồi mới nhận việc mới.",
     "tien_bac": "Chi tiệc tùng quá tay; đặt hạn mức cho các buổi gặp, góp chung thì ghi lại.",
     "suc_khoe": "Tiệc nhiều làm lệch nhịp ngủ, ăn; bớt một buổi, ngủ sớm, uống nước nhiều hơn."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của niềm vui chung, có bạn bè ủng hộ. Điều cần xem: những người quanh bạn có cùng mong việc này không.",
-    "n": "Có, nếu bớt đám đông: lá ngược cho thấy vui quá đà hoặc bị kéo theo. Hỏi ý mình riêng, ngoài lời người khác."
+    "n": "Có, nếu giữ chừng mực: lá ngược là việc xong nhanh, đi tới kết, nhưng cũng dễ quá đà trong vui chơi. Chốt việc gọn rồi mới ăn mừng."
    },
    "nghieng": {
     "x": "tien",
@@ -5365,8 +5365,8 @@
      "suc_khoe": "Uống nước xen giữa các món trong tiệc và đi ngủ trước nửa đêm sau buổi vui."
     },
     "n": {
-     "tinh_cam": "Dành một buổi riêng hai người trong tuần và nói rõ ranh giới với người thứ ba.",
-     "cong_viec": "Chọn một người hợp ý trong đội để làm cặp cho việc đang chậm, hẹn lịch làm cùng.",
+     "tinh_cam": "Dành một buổi riêng hai người trong tuần, bớt một cuộc vui đông người.",
+     "cong_viec": "Liệt kê phần cuối của việc đang làm và chốt xong trong tuần, rồi mới ăn mừng cùng đội.",
      "tien_bac": "Đặt trần chi cho các buổi gặp tháng này và ghi lại từng lần góp tiền.",
      "suc_khoe": "Bỏ bớt một buổi tiệc trong tuần, ngủ sớm và uống thêm nước ngày hôm sau."
     }
@@ -5515,7 +5515,7 @@
    "linh_vuc": {
     "tinh_cam": "Tiếc một mối quan hệ, hối hận; cho phép buồn, rồi nhìn hai cốc còn.",
     "cong_viec": "Dự án thất bại, mất cơ hội; học bài, giữ hai thứ còn.",
-    "tien_bac": "Mất tiền, đầu tư lỗ; ghi lại bài học, không gỡ bằng liều.",
+    "tien_bac": "Mất một khoản, nhưng vẫn còn phần giữ được; ghi lại bài học, không gỡ bằng liều.",
     "suc_khoe": "Buồn làm mệt người; ăn ngủ đủ dù không muốn; buồn kéo dài nhiều tuần thì gặp bác sĩ."
    },
    "truong_phai": {
@@ -5528,7 +5528,7 @@
     },
     "tdm": {
      "ten": "Cinq de Coupe",
-     "loi": "Cinq de Coupe: bốn cốc, một cốc xen giữa — Mathers đọc là sự kết hợp, gắn bó, của thừa hưởng; Papus: thắng trở ngại sau một phen giằng co; việc: nói thẳng với người trong cuộc điều đang vướng rồi cùng gỡ."
+     "loi": "Cinq de Coupe: bốn cốc, một cốc xen giữa — Mathers đọc là sự kết hợp, gắn bó, hôn nhân, tài sản thừa kế; Papus: thắng trở ngại sau một phen giằng co; việc: nói thẳng với người trong cuộc điều đang vướng rồi cùng gỡ."
     },
     "bota": {
      "loi": "Tiếc là tình thương chưa có chỗ đi — nếp nghĩ cần luyện: đặt tên cái mất, rồi đếm cái còn."
@@ -5617,13 +5617,13 @@
     "quê nhà"
    ],
    "tu_khoa_nguoc": [
-    "sống trong quá khứ",
-    "ngây thơ quá",
-    "người cũ"
+    "hướng tới",
+    "đổi mới",
+    "sắp tới"
    ],
    "hinh_anh": "Đứa trẻ lớn trao cốc đầy hoa cho đứa bé hơn trong sân nhà cũ.",
    "y_xuoi": "Kỷ niệm, lòng tốt đơn giản, chuyện về quê, người cũ. Lá này nói về điều ngọt của quá khứ — tốt để lấy sức, không tốt để ở lại.",
-   "y_nguoc": "Lá ngược: kẹt trong hoài niệm, ngây thơ, người cũ quay lại không đúng lúc. Hỏi mình: tôi nhớ chuyện cũ hay nhớ mình hồi đó?",
+   "y_nguoc": "Lá ngược: hướng về phía trước — đổi mới, điều sắp tới gần. Hỏi mình: tôi đã dọn chỗ cho việc sắp tới chưa?",
    "linh_vuc": {
     "tinh_cam": "Người cũ, tình đầu, chuyện ấm từ xưa; làm lành qua kỷ niệm; cẩn thận tô hồng.",
     "cong_viec": "Quay về nơi cũ, đồng nghiệp cũ giúp; hợp làm việc với trẻ em, giáo dục.",
@@ -5680,18 +5680,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Kẹt trong chuyện cũ, người cũ quay lại không đúng lúc; so người trước mặt với hiện tại, không với hồi xưa.",
-    "cong_viec": "Cứ nhắc cách làm cũ; giữ phần còn đúng, thử một cách làm mới trong tuần.",
+    "tinh_cam": "Lá hướng về phía trước: hợp khép chuyện cũ để có chỗ cho điều mới; nhìn người trước mặt như họ bây giờ, không như hồi xưa.",
+    "cong_viec": "Lá hướng về phía trước: hợp đổi mới cách làm; giữ phần cách cũ còn đúng, thử một cách làm mới trong tuần.",
     "tien_bac": "Chi theo kỷ niệm, hoặc trông vào khoản gia đình cho; lập ngân sách theo thu nhập hiện tại.",
     "suc_khoe": "Giữ nếp cũ không còn hợp; đổi một thói quen ngủ hoặc ăn cho hợp tuổi bây giờ."
    },
    "tra_loi": {
     "x": "Có, nếu việc này hợp với bạn hôm nay chứ không vì nhớ: lá của kỷ niệm ấm. Điều cần xem: bạn có đang tô hồng chuyện cũ không.",
-    "n": "Chưa nên vội: bạn đang nhìn bằng mắt của ngày xưa. Xem việc này ở hiện tại, với con người bạn bây giờ, rồi hãy quyết."
+    "n": "Có thể, nếu bạn thôi đo việc này bằng chuyện cũ. Lá ngược hướng về điều sắp tới; chuẩn bị cho bước mới rồi hãy quyết."
    },
    "nghieng": {
     "x": "dieu_kien",
-    "n": "cho"
+    "n": "dieu_kien"
    },
    "viec_lv": {
     "x": {
@@ -5744,7 +5744,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: bảy cốc trên mây — 'tưởng tượng, điều thấy trong gương, thành công giả'."
+     "loi": "Waite: bảy cốc trên mây — 'tưởng tượng, điều thấy trong gương; có chút đạt được, nhưng không gì bền vững'."
     },
     "thoth": {
      "ten": "Illusionary Success",
@@ -5841,13 +5841,13 @@
     "chán cái đủ"
    ],
    "tu_khoa_nguoc": [
-    "quay lại",
-    "sợ bỏ",
-    "trốn"
+    "niềm vui lớn",
+    "tiệc vui",
+    "sum họp"
    ],
    "hinh_anh": "Người chống gậy đi lên núi dưới trăng, để lại tám cốc xếp ngay ngắn.",
    "y_xuoi": "Bạn đang rời một thứ đã đủ nhưng không còn nuôi mình. Lá này nói về việc bỏ đi có ý: không giận ai, chỉ đi tìm điều sâu hơn.",
-   "y_nguoc": "Lá ngược: sợ bỏ, hoặc bỏ đi để trốn chứ không để tìm. Hỏi mình: tôi đi tìm, hay đi trốn?",
+   "y_nguoc": "Lá ngược: niềm vui lớn, sum họp, tiệc vui. Hỏi mình: niềm vui này có đang giữ mình lại ở chỗ mình đã muốn đi khỏi không?",
    "linh_vuc": {
     "tinh_cam": "Rời một mối quan hệ đã cạn dù không ai sai; hoặc tạm lùi để nhìn lại.",
     "cong_viec": "Rời công việc ổn mà vô nghĩa; chuyển hướng sâu hơn; chuẩn bị trước khi đi.",
@@ -5856,7 +5856,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: người rời tám cốc — 'bỏ việc, từ bỏ thành công, lùi lại'."
+     "loi": "Waite: người rời tám cốc — 'việc suy dần, hoặc điều tưởng quan trọng hoá ra nhỏ'."
     },
     "thoth": {
      "ten": "Abandoned Success",
@@ -5904,18 +5904,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Sợ rời dù đã cạn, hoặc đi để khỏi nói chuyện; hỏi mình đang tìm gì, nói thật trước khi lùi.",
-    "cong_viec": "Muốn bỏ việc để trốn áp lực, hoặc sợ đi nên ở mãi; viết ra điều bạn tìm ở chỗ mới.",
-    "tien_bac": "Ở lại vì sợ mất lương, hoặc đi mà chưa có dự phòng; tính đủ ba tháng chi tiêu trước.",
-    "suc_khoe": "Chạy khỏi mệt bằng cách bận thêm; nghỉ ngắn tại chỗ, ngủ đủ rồi mới tính đi xa."
+    "tinh_cam": "Niềm vui, sum họp, buổi vui bên nhau; tận hưởng trọn, rồi nói thật điều mình còn muốn tìm.",
+    "cong_viec": "Có tin vui hay buổi mừng ở chỗ làm; vui trọn, rồi xem việc này còn đúng điều bạn tìm không.",
+    "tien_bac": "Có khoản chi cho tiệc tùng, mừng lễ; vui mà vẫn giữ đủ ba tháng chi tiêu.",
+    "suc_khoe": "Vui, ăn uống nhiều; tận hưởng mà giữ chừng mực, ngủ đủ sau những buổi vui."
    },
    "tra_loi": {
     "x": "Có, nếu là rời cái đã cạn để tìm cái sâu hơn: lá nghiêng về bước đi. Điều cần xem: bạn đã chuẩn bị đủ, không đi tay trắng.",
-    "n": "Chưa nên vội: bạn đang sợ bỏ, hoặc muốn đi để trốn. Gọi tên điều mình tìm; chưa gọi được thì chưa nên quyết."
+    "n": "Có thể, nếu bạn đón niềm vui mà vẫn nhớ điều mình tìm. Lá ngược là niềm vui, tiệc vui; vui xong rồi hãy quyết việc lớn."
    },
    "nghieng": {
     "x": "dieu_kien",
-    "n": "cho"
+    "n": "dieu_kien"
    },
    "viec_lv": {
     "x": {
@@ -5925,10 +5925,10 @@
      "suc_khoe": "Đi đổi gió một ngày cuối tuần và ngủ đủ giấc trước chuyến đi."
     },
     "n": {
-     "tinh_cam": "Tự hỏi bạn đang tìm gì, viết câu trả lời rồi nói thật với người ấy trước khi lùi.",
-     "cong_viec": "Viết ra điều bạn tìm ở chỗ làm mới, so xem là để đến hay chỉ để chạy khỏi áp lực.",
-     "tien_bac": "Tính đủ ba tháng chi tiêu trên giấy trước khi quyết ở lại hay rời nguồn thu.",
-     "suc_khoe": "Nghỉ ngắn ngay tại chỗ bằng một buổi chiều không lịch, ngủ đủ rồi mới tính đi xa."
+     "tinh_cam": "Dành một buổi vui trọn với người ấy, rồi nói thật một điều bạn còn muốn tìm.",
+     "cong_viec": "Mừng một việc vừa xong cùng đồng nghiệp, rồi viết ra điều bạn còn muốn tìm ở chỗ làm.",
+     "tien_bac": "Đặt mức chi cho buổi mừng sắp tới và giữ nguyên khoản đủ ba tháng chi tiêu.",
+     "suc_khoe": "Sau buổi vui, uống đủ nước, ngủ sớm và ăn nhẹ hôm sau."
     }
    }
   },
@@ -5953,18 +5953,18 @@
     "tự hào"
    ],
    "tu_khoa_nguoc": [
-    "no mà rỗng",
-    "tự mãn",
-    "tham"
+    "sự thật",
+    "sai sót",
+    "chưa trọn"
    ],
    "hinh_anh": "Người đàn ông ngồi khoanh tay cười hài lòng, chín cốc xếp cong phía sau.",
    "y_xuoi": "Điều ước đã thành ở mức đời thường: no, đủ, được khen. Lá này nói về sự mãn nguyện — và hỏi nhẹ: đủ rồi, bạn có chia không?",
-   "y_nguoc": "Lá ngược: no mà rỗng, tự mãn, tham thêm. Hỏi mình: tôi đủ rồi, sao vẫn thấy thiếu?",
+   "y_nguoc": "Lá ngược: sự thật, lòng trung thành, tự do; có cách đọc khác là sai sót, chưa trọn. Hỏi mình: chỗ nào chưa ổn tôi đang cho qua vì thấy đã đủ?",
    "linh_vuc": {
     "tinh_cam": "Hạnh phúc, điều ước tình cảm thành; cẩn thận tự mãn mà quên chăm.",
     "cong_viec": "Thành quả, hài lòng với vị trí; đừng ngồi yên quá lâu.",
     "tien_bac": "Tiền đủ, thưởng về; hợp tận hưởng vừa phải và để dành.",
-    "suc_khoe": "Khoẻ, ăn ngon; để ý ăn uống quá đà, cân nặng; tập nhẹ đều."
+    "suc_khoe": "Ăn ngon, vui; để ý ăn uống quá đà, cân nặng; tập nhẹ đều."
    },
    "truong_phai": {
     "rws": {
@@ -6016,14 +6016,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Có đủ mà vẫn thấy thiếu, hoặc tự mãn quên chăm; làm một việc nhỏ cho người kia trong tuần.",
-    "cong_viec": "Hài lòng quá nên chững, hoặc muốn thêm mãi; đặt một mục tiêu vừa sức cho quý tới.",
-    "tien_bac": "Muốn chi thêm dù đã đủ; hoãn khoản mua lớn một tuần, để dành phần thưởng vừa về.",
-    "suc_khoe": "Ăn uống quá đà khi vui; giảm một bữa nhậu, tập nhẹ đều, giữ giờ ngủ."
+    "tinh_cam": "Lời thật được đặt lên bàn, có khi lộ chỗ chưa trọn; nói thẳng một điều, sửa một lỗi nhỏ của mình trong tuần.",
+    "cong_viec": "Việc tưởng đã xong còn sai sót, chỗ chưa trọn; kiểm lại một lượt, sửa trước khi giao.",
+    "tien_bac": "Sổ sách dễ có sai sót nhỏ; đối chiếu lại từng khoản, sửa chỗ lệch trước khi chi thêm.",
+    "suc_khoe": "Dễ cho qua một thói quen chưa ổn; chọn một nếp ngủ hoặc ăn để sửa, giữ đều trong tuần."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của điều ước thành, hài lòng. Điều cần xem: việc này cho bạn thứ bạn cần, hay chỉ thêm cái đã có.",
-    "n": "Có thể, nếu không phải vì tham thêm: lá ngược là no mà rỗng. Xem mình muốn việc này vì thiếu thật hay vì chưa thấy đủ."
+    "n": "Có thể, nếu bạn nhìn thẳng chỗ còn sai sót: lá ngược nói về sự thật và cả những chỗ chưa trọn. Sửa chỗ hở trước rồi hãy quyết."
    },
    "nghieng": {
     "x": "tien",
@@ -6037,10 +6037,10 @@
      "suc_khoe": "Ăn vừa no, tập nhẹ đều ba buổi tuần này và giữ giờ ngủ."
     },
     "n": {
-     "tinh_cam": "Đếm ba điều bạn đã có trong tình cảm trước khi đòi thêm, rồi cảm ơn người ấy một điều.",
-     "cong_viec": "Ghi một mục tiêu vừa sức cho quý tới, đủ để không chững mà cũng không đòi thêm mãi.",
-     "tien_bac": "Hoãn khoản mua lớn một tuần và để dành phần thưởng vừa về ngay hôm nay.",
-     "suc_khoe": "Bớt một bữa nhậu trong tuần, tập nhẹ đều và giữ giờ ngủ cố định."
+     "tinh_cam": "Nói thẳng với người ấy một điều bạn còn giữ trong lòng, và sửa một lỗi nhỏ bạn biết mình mắc.",
+     "cong_viec": "Kiểm lại một việc bạn cho là đã xong, tìm và sửa một chỗ còn sót trước khi giao.",
+     "tien_bac": "Đối chiếu sổ chi tháng này với tài khoản và sửa mọi khoản ghi lệch ngay hôm nay.",
+     "suc_khoe": "Chọn một thói quen ngủ hoặc ăn bạn biết là chưa ổn và sửa nó suốt tuần này."
     }
    }
   },
@@ -6177,13 +6177,13 @@
     "lời mời"
    ],
    "tu_khoa_nguoc": [
-    "mơ quá",
-    "nhạy cảm quá",
-    "tin đến muộn"
+    "gắn bó",
+    "lời ngọt",
+    "giả tạo"
    ],
    "hinh_anh": "Người trẻ cầm cốc có con cá nhô lên, đứng bên bờ biển, áo hoa.",
    "y_xuoi": "Một tin về tình cảm, một ý thơ, một trực giác chợt lên — như con cá nhô khỏi cốc. Lá này là nước đang học: nhạy, mơ, dễ xúc động.",
-   "y_nguoc": "Lá ngược: mơ quá, nhạy quá, tin muộn. Hỏi mình: tôi đang cảm thấy hay đang tưởng tượng mình cảm thấy?",
+   "y_nguoc": "Lá ngược: sở thích, gắn bó, sức quyến rũ — nhưng cũng là lời ngọt, giả tạo. Hỏi mình: lời ngọt nào tôi đang nghe mà chưa thấy việc làm đi kèm?",
    "linh_vuc": {
     "tinh_cam": "Tin nhắn ngọt, lời mời, tình cảm mới non; hợp bày tỏ nhẹ.",
     "cong_viec": "Ý sáng tạo, việc cần trực giác; học nghề liên quan nghệ thuật, chăm sóc.",
@@ -6237,14 +6237,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Mơ về người kia nhiều hơn biết thật; gặp nói chuyện vài lần trước khi gửi hy vọng lớn.",
-    "cong_viec": "Ý sáng tạo nhiều mà chưa ra sản phẩm; làm một bản nháp nhỏ, gửi một người góp ý.",
-    "tien_bac": "Tin tiền đến muộn, hoặc mua vì cảm xúc; chờ tiền về mới chi, ghi khoản chi khi buồn.",
-    "suc_khoe": "Nhạy cảm, mệt theo tâm trạng; ghi nhật ký vài dòng, uống đủ nước, ngủ sớm."
+    "tinh_cam": "Bị cuốn bởi lời ngọt, sức quyến rũ; gặp nói chuyện vài lần, xem lời có đi cùng việc không rồi mới đặt hy vọng.",
+    "cong_viec": "Lời khen, lời hứa dễ nghe từ người mới; hỏi rõ việc cụ thể và hạn chót trước khi nhận.",
+    "tien_bac": "Dễ mua vì thích, vì lời mời chào ngọt; chờ một ngày rồi mới chi, ghi lại khoản đã chi.",
+    "suc_khoe": "Chiều theo sở thích ăn uống, giờ giấc; giữ một nếp đều, uống đủ nước, ngủ sớm."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của lời mời nhẹ, tin vui nhỏ. Điều cần xem: bạn có kiểm cảm giác này bằng việc thật không.",
-    "n": "Chưa nên vội: lá ngược cho thấy bạn đang tưởng tượng nhiều hơn biết. Đợi thêm tin, kiểm thực tế trước khi bước."
+    "n": "Chưa nên vội: lá ngược là lời ngọt, sức quyến rũ, có khi giả tạo. Hỏi rõ việc cụ thể, khi nào làm, rồi mới gật."
    },
    "nghieng": {
     "x": "tien",
@@ -6259,8 +6259,8 @@
     },
     "n": {
      "tinh_cam": "Gặp nói chuyện với người ấy vài lần nữa trước khi đặt hy vọng lớn.",
-     "cong_viec": "Làm một bản nháp nhỏ từ ý tưởng đang có và gửi một người góp ý.",
-     "tien_bac": "Chờ tiền về tài khoản rồi mới chi, ghi lại khoản chi lúc tâm trạng xuống.",
+     "cong_viec": "Hỏi lại người vừa hứa: việc cụ thể là gì, hạn chót khi nào, rồi ghi vào lịch.",
+     "tien_bac": "Chờ một ngày với món định mua vì thích, rồi xem mình còn muốn mua không.",
      "suc_khoe": "Ghi nhật ký ba dòng mỗi tối, uống đủ nước và ngủ sớm ba đêm."
     }
    }
@@ -6286,13 +6286,13 @@
     "đề nghị"
    ],
    "tu_khoa_nguoc": [
-    "mơ hão",
-    "hứa suông",
-    "lãng mạn giả"
+    "mánh khoé",
+    "hai mặt",
+    "gian dối"
    ],
    "hinh_anh": "Kỵ sĩ áo cá cầm cốc trên ngựa trắng đi chậm qua sông.",
    "y_xuoi": "Một lời đề nghị bằng tim: cầu hôn, lời mời, ý tưởng lãng mạn. Lá này nói về việc đi theo cảm xúc — chậm, đẹp, cần thêm chân thật.",
-   "y_nguoc": "Lá ngược: hứa suông, lãng mạn để lấy lòng, mơ không làm. Hỏi mình: lời đẹp này có việc đi kèm không?",
+   "y_nguoc": "Lá ngược: mánh khoé, lắt léo, hai mặt, gian dối. Hỏi mình: tôi đã kiểm chứng trước khi giao tiền hay đặt lòng tin chưa?",
    "linh_vuc": {
     "tinh_cam": "Lời tỏ tình, cầu hôn, người lãng mạn tới; hợp bày tỏ.",
     "cong_viec": "Đề nghị hợp tác dựa trên cảm tình; nghệ thuật; kiểm điều khoản sau lời đẹp.",
@@ -6305,7 +6305,7 @@
     },
     "thoth": {
      "ten": "Lord of the Waves and the Waters; King of the Hosts of the Sea",
-     "loi": "Lord of the Waves and the Waters — Lửa của Nước: tình có sức; mặt tối là lạnh và thao túng."
+     "loi": "Lord of the Waves and the Waters — Lửa của Nước: tình có sức; mặt tối là ham hưởng thụ, lười, nói không thật."
     },
     "tdm": {
      "ten": "Cavalier de Coupe",
@@ -6353,11 +6353,11 @@
     "tinh_cam": "Lời đẹp mà chưa có việc đi kèm; xem người kia giữ hẹn thế nào trong vài tuần.",
     "cong_viec": "Đề nghị hấp dẫn mà điều khoản mờ; đòi văn bản rõ trước khi nhận lời.",
     "tien_bac": "Lời hứa tiền từ quan hệ; chưa có giấy thì chưa tính, không cho vay vì cảm tình.",
-    "suc_khoe": "Sống theo hứng, ăn ngủ lệch; giữ nếp đơn giản, đi bộ gần nước, ngủ đúng giờ."
+    "suc_khoe": "Dễ tin lời mời chào nghe quá hay về sức khoẻ; hỏi người có chuyên môn trước khi làm theo, giữ nếp ăn ngủ đơn giản."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của lời mời, đề nghị đến gần. Điều cần xem: lời mời có điều kiện cụ thể chứ đừng chỉ có lời đẹp.",
-    "n": "Chưa nên vội: lá ngược hay đi cùng lời hứa suông. Xin văn bản hoặc chờ việc làm thật trước khi đồng ý."
+    "n": "Chưa nên vội: lá ngược là mánh khoé, hai mặt. Xin văn bản, kiểm chứng qua kênh khác trước khi đồng ý."
    },
    "nghieng": {
     "x": "tien",
@@ -6374,7 +6374,7 @@
      "tinh_cam": "Ghi lại người ấy giữ hẹn ra sao trong vài tuần, xem việc làm có theo lời nói không.",
      "cong_viec": "Đòi văn bản rõ các điều khoản trước khi nhận lời đề nghị đang hấp dẫn.",
      "tien_bac": "Từ chối cho vay chỉ vì cảm tình và chưa tính khoản hứa hẹn nào tới khi có giấy.",
-     "suc_khoe": "Chọn một nếp sinh hoạt đơn giản cho tuần này, đi dạo gần nước và ngủ đúng giờ."
+     "suc_khoe": "Trước khi làm theo một lời mời chào về sức khoẻ, hỏi lại người có chuyên môn; tuần này giữ giờ ngủ cố định."
     }
    }
   },
@@ -6399,13 +6399,13 @@
     "dịu"
    ],
    "tu_khoa_nguoc": [
-    "lệ thuộc",
-    "lo quá",
-    "mất ranh giới"
+    "khó đoán",
+    "chưa nên tin hẳn",
+    "xen vào việc người"
    ],
    "hinh_anh": "Hoàng hậu ngồi ngai bên bờ nước nhìn chiếc cốc có nắp chạm hai thiên thần.",
    "y_xuoi": "Người hiểu cảm xúc của người khác mà không mất mình — có thể là bạn, có thể là người đang giúp bạn. Lá này nói về trực giác chín và sự chăm sóc có ranh giới.",
-   "y_nguoc": "Lá ngược: lo quá, lệ thuộc, ngập trong cảm xúc người khác. Hỏi mình: tôi đang chăm, hay đang gánh?",
+   "y_nguoc": "Lá ngược: sách đọc nhiều cách — người tốt, hoặc người có vị thế mà chưa nên tin hẳn. Hỏi mình: tôi đang tin ai theo vẻ ngoài hơn là theo việc làm?",
    "linh_vuc": {
     "tinh_cam": "Người thấu cảm, dịu; mối quan hệ cần bạn giữ mình trong khi lo cho người kia.",
     "cong_viec": "Việc chăm sóc, tư vấn, nghệ thuật; dẫn đội bằng lắng nghe.",
@@ -6463,14 +6463,14 @@
     "do": 20
    },
    "linh_vuc_nguoc": {
-    "tinh_cam": "Lo cho người kia tới quên mình; đặt một ranh giới nhỏ, giữ một buổi mỗi tuần cho riêng bạn.",
-    "cong_viec": "Gánh cảm xúc của cả đội; lắng nghe có giới hạn, chuyển việc khó cho đúng người.",
-    "tien_bac": "Chi cho người thân quá tay; tách một phần tiền cho mình trước, phần còn lại mới cho.",
-    "suc_khoe": "Ngập trong chuyện người khác nên mệt; ngủ đủ, bớt nghe tin buồn, đi dạo một mình."
+    "tinh_cam": "Người kia có thể tốt, có thể chưa thật lòng; tin theo việc người ấy làm qua vài tuần, đừng theo lời hay vẻ ngoài.",
+    "cong_viec": "Người có vị thế xen vào việc của bạn, hoặc việc thành mà kèm phiền; giao việc nhỏ trước, ghi rõ ai làm gì.",
+    "tien_bac": "Đừng giao tiền theo lời người có vị thế khi chưa thấy giấy tờ rõ; khoản chung thì ghi lại.",
+    "suc_khoe": "Dễ nghe theo lời khuyên sức khoẻ của người có tiếng mà không hỏi lại; hỏi người có chuyên môn, ngủ đủ, đi dạo một mình."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của người thấu cảm, biết lắng nghe. Điều cần xem: việc này có giữ được sức của bạn mà vẫn lo được cho người khác.",
-    "n": "Có, nếu giữ được ranh giới: lá ngược cho thấy bạn đang gánh thay chăm. Xem việc này là của mình hay của người khác trước."
+    "n": "Có, nếu bạn tin theo việc làm: lá ngược là người có vị thế mà chưa nên tin hẳn, hoặc việc thành mà kèm phiền. Thử bằng việc nhỏ trước khi giao việc lớn."
    },
    "nghieng": {
     "x": "tien",
@@ -6484,9 +6484,9 @@
      "suc_khoe": "Tìm một chỗ yên 20 phút mỗi ngày, uống đủ nước và ghi tâm trạng vào lịch."
     },
     "n": {
-     "tinh_cam": "Giữ một buổi mỗi tuần chỉ cho riêng bạn và báo trước cho người ấy biết.",
-     "cong_viec": "Đặt giới hạn giờ nghe chuyện của đồng nghiệp và chuyển việc khó cho đúng người.",
-     "tien_bac": "Tách phần tiền của mình trước, phần còn lại mới dùng để cho người thân.",
+     "tinh_cam": "Ghi lại vài việc người ấy đã làm thật, rồi mới quyết tin thêm.",
+     "cong_viec": "Với người mới cùng làm, giao một việc nhỏ trước và ghi rõ ai làm gì trước khi giao việc lớn.",
+     "tien_bac": "Chưa chuyển tiền theo lời ai khi chưa có giấy tờ rõ, khoản chung thì ghi lại.",
      "suc_khoe": "Bớt nghe tin buồn trước giờ ngủ và đi dạo một mình 20 phút mỗi chiều."
     }
    }
@@ -6512,18 +6512,18 @@
     "người cố vấn"
    ],
    "tu_khoa_nguoc": [
-    "đè nén",
-    "thao túng cảm xúc",
-    "lạnh"
+    "hai mặt",
+    "làm ăn không ngay",
+    "hao tiền"
    ],
    "hinh_anh": "Vua ngồi ngai giữa biển, cầm cốc và quyền trượng, tàu và cá heo phía sau.",
    "y_xuoi": "Giữ được bình tĩnh giữa sóng — người điềm tĩnh, khoan dung, biết cảm xúc mà không bị nó cuốn. Lá này nói về sự chín của tim.",
-   "y_nguoc": "Lá ngược: đè nén cảm xúc, lạnh, hoặc dùng cảm xúc để điều khiển. Hỏi mình: tôi bình tĩnh thật hay đang nén?",
+   "y_nguoc": "Lá ngược: người hai mặt, làm ăn không ngay, chuyện bất công, có thể hao tiền lớn. Hỏi mình: giao dịch lớn nào tôi chưa soát kỹ người đứng sau?",
    "linh_vuc": {
     "tinh_cam": "Người chín chắn, bao dung; mối quan hệ cần bạn nói ra điều nén.",
     "cong_viec": "Người quản lý điềm đạm; tư vấn, hoà giải; cẩn thận giữ mọi thứ trong lòng.",
     "tien_bac": "Tiền ổn, cho vay vì tình — cần giấy; khoan dung nhưng rõ.",
-    "suc_khoe": "Giữ nhịp đều; để ý gan và tiêu hoá khi nén cảm xúc bằng ăn uống; đi khám định kỳ."
+    "suc_khoe": "Giữ nhịp đều; để ý khi nén cảm xúc bằng ăn uống; đi khám định kỳ."
    },
    "truong_phai": {
     "rws": {
@@ -6531,7 +6531,7 @@
     },
     "thoth": {
      "ten": "Prince of the Chariot of the Waters",
-     "loi": "Prince of the Chariot of the Waters — Khí của Nước: tình có lời; mặt tối là giả dối ngọt."
+     "loi": "Prince of the Chariot of the Waters — Khí của Nước: tình có lời; mặt tối là mưu sâu, dữ dằn sau vẻ điềm tĩnh, không khoan nhượng."
     },
     "tdm": {
      "ten": "Roi de Coupe",
@@ -6576,14 +6576,14 @@
     "do": 20
    },
    "linh_vuc_nguoc": {
-    "tinh_cam": "Nén cảm xúc hoặc dùng im lặng để giữ thế; nói ra một điều đang giữ trong lòng, bằng giọng bình thường.",
-    "cong_viec": "Giữ mặt bình tĩnh mà trong căng; ghi lại việc khiến bạn khó chịu và bàn với người liên quan.",
+    "tinh_cam": "Người nói một đằng làm một nẻo; nhìn việc người ấy làm, nói rõ điều bạn thấy chưa ngay.",
+    "cong_viec": "Đối tác có vị thế mà làm ăn không ngay; soát điều khoản, nhờ người hiểu việc đọc lại trước khi ký.",
     "tien_bac": "Cho vay vì nể, hoặc giấu chuyện tiền; đưa mọi khoản vay cho mượn ra giấy tờ rõ.",
-    "suc_khoe": "Nén cảm xúc bằng ăn uống, thức khuya; tìm cách xả lành như đi bộ, viết, đi khám định kỳ."
+    "suc_khoe": "Lo chuyện tiền bạc, giấy tờ dễ làm mất ngủ; ngủ trước 11 giờ, đi bộ, giữ lịch khám định kỳ."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá của người điềm tĩnh, cân nhắc kỹ. Điều cần xem: bạn quyết bằng lý lẫn lòng, không nén điều chưa ổn.",
-    "n": "Chưa nên vội: lá ngược cho thấy cảm xúc đang bị nén hoặc bị dùng để ép. Nói ra điều còn vướng trước khi quyết."
+    "n": "Chưa nên vội: lá ngược là người hai mặt, làm ăn không ngay, dễ hao tiền. Soát kỹ điều khoản và người đứng sau trước khi quyết."
    },
    "nghieng": {
     "x": "tien",
@@ -6597,8 +6597,8 @@
      "suc_khoe": "Ăn vừa phải khi đang căng, đi bộ sau bữa tối và giữ lịch khám định kỳ."
     },
     "n": {
-     "tinh_cam": "Nói ra một điều bạn đang dùng im lặng để giữ, thay vì để người ấy tự đoán.",
-     "cong_viec": "Hẹn người liên quan bàn về việc đang khiến bạn căng, mang theo ghi chép cụ thể.",
+     "tinh_cam": "Ghi lại chỗ việc người ấy làm khác lời đã nói, rồi nói thẳng với người ấy một lần.",
+     "cong_viec": "Nhờ một người hiểu việc đọc lại hợp đồng hoặc khoản chi lớn trước khi ký.",
      "tien_bac": "Đưa mọi khoản cho vay, cho mượn ra giấy tờ rõ và nói thật chuyện tiền với người nhà.",
      "suc_khoe": "Thay ăn đêm bằng đi bộ hoặc viết vài dòng, ngủ trước 11 giờ và đi khám định kỳ."
     }
@@ -6636,7 +6636,7 @@
     "tinh_cam": "Nói thật một điều; sự rõ ràng trong quan hệ; cẩn thận lời sắc.",
     "cong_viec": "Ý tưởng mới, quyết định rõ, thắng lý; hợp lập luận, viết.",
     "tien_bac": "Quyết định tiền rõ ràng; cắt một khoản; đọc kỹ điều khoản.",
-    "suc_khoe": "Đầu óc tỉnh; để ý hơi thở, phổi; đừng để lo nghĩ chiếm giấc ngủ."
+    "suc_khoe": "Đầu óc tỉnh; giữ hơi thở đều khi căng; đừng để lo nghĩ chiếm giấc ngủ."
    },
    "truong_phai": {
     "rws": {
@@ -6727,18 +6727,18 @@
     "đình chiến"
    ],
    "tu_khoa_nguoc": [
-    "mở mắt",
-    "buộc phải chọn",
-    "nói ra"
+    "giả dối",
+    "hai lòng",
+    "không trung thành"
    ],
    "hinh_anh": "Người bịt mắt ngồi khoanh hai kiếm trước ngực, biển và trăng lưỡi liềm phía sau.",
    "y_xuoi": "Bạn đang giữ hai thanh kiếm cân nhau và bịt mắt để khỏi phải chọn. Lá này nói về đình chiến: cần cho một lúc, nhưng tay sẽ mỏi.",
-   "y_nguoc": "Lá ngược: buộc phải mở mắt, quyết định tới, điều giấu lộ. Hỏi mình: tôi không chọn vì chưa đủ, hay vì sợ?",
+   "y_nguoc": "Lá ngược: giả dối, hai lòng, không trung thành. Hỏi mình: điều tôi đang nghe đã được đối chiếu bằng giấy tờ, tin nhắn chưa?",
    "linh_vuc": {
     "tinh_cam": "Đứng giữa, tránh nói chuyện; mối quan hệ chờ bạn mở mắt.",
     "cong_viec": "Hoãn quyết định, giữ hoà; thu thêm thông tin có hạn — đặt ngày chọn.",
     "tien_bac": "Giữ nguyên, không mở không đóng; đặt hạn cho quyết định.",
-    "suc_khoe": "Căng vai, nín thở; tập thở, bỏ khăn bịt mắt — đi khám mắt nếu lâu không kiểm."
+    "suc_khoe": "Căng vai, nín thở; tập thở chậm, thả lỏng vai vài lần mỗi giờ."
    },
    "truong_phai": {
     "rws": {
@@ -6790,31 +6790,31 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Chuyện né lâu nay buộc phải nói ra. Chọn một lúc bình tĩnh, nói điều mình thấy bằng câu ngắn, không đổ lỗi.",
-    "cong_viec": "Hết đường hoãn: quyết định phải đưa ra, điều giấu dễ lộ. Gom thông tin còn thiếu trong vài ngày rồi chọn.",
-    "tien_bac": "Khoản tiền để treo lâu giờ cần xử lý. Kê hai phương án với số thật, chọn cái ít rủi ro hơn, đừng vay thêm để kéo dài.",
-    "suc_khoe": "Căng cứng vì nén lâu bắt đầu đòi xả. Nói ra một nỗi lo với người tin, ngủ đúng giờ vài hôm liền."
+    "tinh_cam": "Lời và việc của người kia có thể không khớp; đối chiếu bằng việc cụ thể, nói thẳng điều mình thấy bằng câu ngắn.",
+    "cong_viec": "Có người hai mặt, thông tin có thể sai; kiểm lại với một nguồn thứ hai và ghi thoả thuận ra văn bản.",
+    "tien_bac": "Lời hứa về tiền có thể không thật; chưa giao tiền khi chưa có giấy tờ, gọi xác nhận qua kênh khác.",
+    "suc_khoe": "Dễ tin lời đồn về sức khoẻ không rõ nguồn; hỏi người có chuyên môn, ngủ đúng giờ vài hôm liền."
    },
    "tra_loi": {
     "x": "Chưa nên quyết ngay: bạn đang bịt mắt, tránh nhìn một phía của chuyện. Gỡ khăn trước — thu thông tin còn thiếu và tự đặt một ngày chọn.",
-    "n": "Có thể làm, với điều kiện bạn nhìn thẳng điều mình sợ. Lá ngược đẩy bạn tới chỗ phải chọn; chọn bằng thông tin, không phải vì bị dồn."
+    "n": "Chưa nên vội: lá ngược là giả dối, hai lòng. Đối chiếu điều bạn được nghe với giấy tờ, tin nhắn và một nguồn thứ hai rồi mới quyết."
    },
    "nghieng": {
     "x": "cho",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
      "tinh_cam": "Mở lời với người ấy về chuyện hai bạn đang né, hẹn trước một ngày cụ thể để nói.",
      "cong_viec": "Ghi một ngày chốt quyết định lên lịch và gom đủ thông tin cần có trước ngày đó.",
      "tien_bac": "Đặt hạn cuối cho quyết định tiền đang treo, ghi hai phương án kèm số thật.",
-     "suc_khoe": "Thả lỏng vai và thở ra dài vài lần mỗi giờ; lâu chưa kiểm mắt thì đặt lịch khám."
+     "suc_khoe": "Thả lỏng vai và thở ra dài vài lần mỗi giờ; tập thở chậm trước giờ ngủ."
     },
     "n": {
-     "tinh_cam": "Tìm một lúc bình tĩnh, kể điều bạn thấy bằng câu ngắn, không kèm lời đổ lỗi.",
-     "cong_viec": "Gom thông tin còn thiếu trong ba ngày và chọn một hướng, báo người liên quan.",
-     "tien_bac": "Kê hai phương án với số thật cho khoản đang treo, chọn cái ít rủi ro hơn trong tuần.",
-     "suc_khoe": "Kể một nỗi lo với người bạn tin và ngủ đúng giờ ba hôm liền."
+     "tinh_cam": "Ghi lại vài lần lời người ấy nói và việc người ấy làm, rồi nói thẳng một chỗ chưa khớp.",
+     "cong_viec": "Đối chiếu một thông tin quan trọng với nguồn thứ hai và ghi thoả thuận ra email gửi các bên.",
+     "tien_bac": "Trước khi chuyển tiền cho ai, gọi xác nhận qua một kênh khác và giữ lại giấy tờ.",
+     "suc_khoe": "Hỏi người có chuyên môn trước khi làm theo lời khuyên sức khoẻ vừa nghe."
     }
    }
   },
@@ -6839,22 +6839,22 @@
     "tan"
    ],
    "tu_khoa_nguoc": [
-    "bắt đầu lành",
-    "tha",
-    "nhìn vết thương"
+    "rối trí",
+    "nhầm lẫn",
+    "lộn xộn"
    ],
    "hinh_anh": "Trái tim đỏ bị ba thanh kiếm xuyên, mưa và mây xám phía sau.",
    "y_xuoi": "Đau — thường vì lời nói hoặc sự thật rõ. Lá này không giảm nhẹ nó; nó nói: nhìn thẳng vết thương là bước đầu để lành.",
-   "y_nguoc": "Lá ngược: bắt đầu lành, tha thứ, hoặc giữ vết thương quá lâu. Hỏi mình: tôi đã nói nỗi đau này với ai chưa?",
+   "y_nguoc": "Lá ngược: đầu óc rối, nhầm lẫn, mất mát, lơ đễnh. Hỏi mình: điều gì đang làm tôi rối nhất lúc này?",
    "linh_vuc": {
-    "tinh_cam": "Tổn thương, chia tay, người thứ ba; cho phép đau; đừng tự trách thêm.",
+    "tinh_cam": "Tổn thương, xa cách, rạn nứt; cho phép đau; đừng tự trách thêm.",
     "cong_viec": "Lời phê bình nặng, mất việc; nhìn phần đúng, bỏ phần sai.",
     "tien_bac": "Mất tiền do người; đau nhưng rõ; không gỡ lại bằng liều.",
-    "suc_khoe": "Đau tim theo nghĩa cảm xúc ảnh hưởng ngực, ngủ; nói với người tin; nếu nặng kéo dài, gặp bác sĩ."
+    "suc_khoe": "Buồn đè nặng ngực, khó ngủ; nói với người tin; buồn kéo dài thì gặp bác sĩ."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: ba kiếm xuyên tim — 'chia cắt, trì hoãn, mất, vắng mặt'."
+     "loi": "Waite: ba kiếm xuyên tim — 'rời xa, vắng mặt, trì hoãn, chia cắt, rạn vỡ'."
     },
     "thoth": {
      "ten": "Sorrow",
@@ -6902,18 +6902,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Vết đau trong quan hệ bắt đầu dịu, hoặc đang bị giữ quá lâu. Nói ra điều từng làm mình đau, với người kia hoặc bạn thân.",
-    "cong_viec": "Sau lời phê bình hay mất mát, bạn đang gượng dậy. Lấy phần đúng làm bài học, bỏ phần làm mình nhỏ đi, rồi làm tiếp.",
-    "tien_bac": "Khoản mất trước đây còn làm bạn chùn tay. Kê lại số thật, khép sổ cũ, giữ quỹ dự phòng trước khi tính khoản mới.",
-    "suc_khoe": "Nỗi buồn lắng xuống, nhịp ngủ dần về. Cho mình đi bộ, ăn đúng bữa; buồn kéo dài thì tìm người chuyên môn để nói chuyện."
+    "tinh_cam": "Rối trong lòng, dễ hiểu lầm nhau; chưa nói chuyện lớn lúc rối, kể với bạn thân trước.",
+    "cong_viec": "Việc lộn xộn, dễ nhầm, sót việc; xếp lại danh sách việc, làm từng việc một.",
+    "tien_bac": "Sổ sách rối, dễ nhầm số; đối chiếu lại từng khoản trước khi chi tiếp.",
+    "suc_khoe": "Lá nói về lúc đầu óc rối, khó tập trung; bớt việc, giữ giờ ngủ đều; rối kéo dài thì gặp người có chuyên môn."
    },
    "tra_loi": {
     "x": "Chưa nên vội: lúc này lòng đang đau, quyết định dễ là phản ứng với vết thương. Đợi qua cơn, nói chuyện với người tin rồi hẵng chọn.",
-    "n": "Có thể, nếu bạn đã nhìn thẳng vết thương cũ. Lá ngược cho thấy đang lành; tiến được khi bạn không mang cơn đau vào quyết định mới."
+    "n": "Chưa nên vội: đầu óc đang rối, dễ nhầm. Giảm việc, ngủ đủ, kiểm lại thông tin rồi mới quyết."
    },
    "nghieng": {
     "x": "cho",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -6923,10 +6923,10 @@
      "suc_khoe": "Kể với một người tin nỗi buồn đang đè nặng; nặng và kéo dài thì hẹn gặp bác sĩ."
     },
     "n": {
-     "tinh_cam": "Kể ra điều từng làm bạn đau với người ấy hoặc bạn thân, trong một cuộc nói chuyện yên.",
-     "cong_viec": "Lấy một ý đúng từ lời phê bình làm bài học và quay lại làm phần việc tiếp theo.",
+     "tinh_cam": "Kể điều đang làm bạn rối với một người bạn thân trước khi nói chuyện lớn với người ấy.",
+     "cong_viec": "Viết lại danh sách việc, gạch việc trùng và làm từng việc một trong hôm nay.",
      "tien_bac": "Khép sổ khoản mất cũ với con số thật, giữ quỹ dự phòng trước khi tính khoản mới.",
-     "suc_khoe": "Vận động 20 phút và ăn đúng bữa mỗi ngày; buồn kéo dài thì tìm người chuyên môn nói chuyện."
+     "suc_khoe": "Bớt một việc trong ngày, ngủ đủ giờ; rối kéo dài thì tìm người chuyên môn để nói chuyện."
     }
    }
   },
@@ -6951,13 +6951,13 @@
     "rút lui"
    ],
    "tu_khoa_nguoc": [
-    "nghỉ xong",
-    "trở lại",
-    "không chịu nghỉ"
+    "thận trọng",
+    "tiết kiệm",
+    "lo giấy tờ phòng xa"
    ],
    "hinh_anh": "Hiệp sĩ nằm trên mộ đá chắp tay, ba kiếm treo tường, một kiếm dưới thân; cửa sổ kính màu.",
    "y_xuoi": "Nghỉ thật — không phải bỏ cuộc. Lá này bảo: rút khỏi tiếng ồn, nằm xuống, để đầu nguội trước khi cầm kiếm lại.",
-   "y_nguoc": "Lá ngược: nghỉ xong rồi, trở lại; hoặc không chịu nghỉ tới kiệt. Hỏi mình: tôi cần nghỉ hay đang trốn?",
+   "y_nguoc": "Lá ngược: quản lý khéo, thận trọng, tiết kiệm, có khi tới bủn xỉn; lo giấy tờ phòng xa. Hỏi mình: tôi đang cẩn thận, hay đang bó mình quá chặt?",
    "linh_vuc": {
     "tinh_cam": "Tạm lùi để bình tĩnh; không nói chuyện lớn khi mệt.",
     "cong_viec": "Nghỉ phép, tạm dừng dự án; hồi phục rồi mới quyết.",
@@ -6966,7 +6966,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: hiệp sĩ nằm — 'cảnh giác, rút lui, cô độc, nghỉ ngơi, hồi phục'."
+     "loi": "Waite: hiệp sĩ nằm — 'cảnh giác, rút lui, cô độc, nghỉ như ẩn sĩ'."
     },
     "thoth": {
      "ten": "Rest from Strife",
@@ -7014,14 +7014,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Đã đủ bình tĩnh để nói lại chuyện cũ, hoặc đang cố gồng không chịu lùi. Hẹn một buổi nói chuyện lúc cả hai không mệt.",
-    "cong_viec": "Nghỉ xong, quay lại việc; hoặc làm liền không nghỉ tới cạn sức. Lên lịch quay lại từ việc nhỏ, giữ một ngày nghỉ trong tuần.",
-    "tien_bac": "Thời gian để tiền yên đã đủ, có thể xem lại kế hoạch. Đi từ khoản nhỏ, đừng dồn mọi thứ vào một lần.",
-    "suc_khoe": "Cơ thể đòi nghỉ mà bạn chưa cho. Ngủ bù có giờ giấc, bớt việc buổi tối; mệt kéo dài nhiều tuần thì đi khám."
+    "tinh_cam": "Thận trọng, giữ gìn trong quan hệ, có khi dè dặt quá; nói rõ điều mình lo, đừng để sự cẩn thận thành xa cách.",
+    "cong_viec": "Hợp quản lý khéo, sắp lại giấy tờ, kiểm chi phí; làm kỹ nhưng đừng ôm hết vì sợ sai.",
+    "tien_bac": "Hợp tiết kiệm, kiểm lại khoản chi, xếp giấy tờ quan trọng; giữ chặt vừa đủ, đừng bủn xỉn với việc cần.",
+    "suc_khoe": "Cẩn thận, phòng xa với sức mình; xếp lại hồ sơ khám, giữ lịch khám định kỳ, ngủ có giờ giấc."
    },
    "tra_loi": {
     "x": "Chưa nên vội: lá này bảo nghỉ trước, quyết sau. Cho mình vài ngày yên rồi xem lại; quyết lúc kiệt sức dễ chọn sai.",
-    "n": "Có, nếu bạn đã nghỉ đủ. Lá ngược là lúc quay lại; kiểm xem mình hồi sức thật, hay đang làm tiếp để khỏi phải dừng."
+    "n": "Có, nếu bạn tính kỹ mà không bó mình quá chặt: lá ngược là quản lý khéo, thận trọng, tiết kiệm. Sắp giấy tờ, tính chi phí rồi hãy quyết."
    },
    "nghieng": {
     "x": "cho",
@@ -7035,10 +7035,10 @@
      "suc_khoe": "Ngủ trưa 20 phút và nằm giãn người buổi tối; mệt nhiều tuần thì đi khám thay vì cố."
     },
     "n": {
-     "tinh_cam": "Hẹn một buổi nói lại chuyện cũ vào lúc cả hai không mệt, như sáng cuối tuần.",
-     "cong_viec": "Lên lịch quay lại việc từ phần nhỏ nhất và giữ một ngày nghỉ trọn trong tuần.",
-     "tien_bac": "Mở lại kế hoạch tiền, bắt đầu từ một khoản nhỏ thay vì dồn mọi thứ một lần.",
-     "suc_khoe": "Bớt việc buổi tối, ngủ bù theo giờ cố định; mệt kéo dài nhiều tuần thì đi khám."
+     "tinh_cam": "Nói với người ấy một điều bạn đang dè chừng, rồi cùng tính cách giữ an toàn mà không xa cách.",
+     "cong_viec": "Xếp giấy tờ và bảng chi phí của việc đang làm vào một chỗ, rà một lượt trong tuần.",
+     "tien_bac": "Kiểm lại các khoản chi tháng này, cắt một khoản thừa nhưng giữ khoản cho việc cần.",
+     "suc_khoe": "Gom hồ sơ khám, bảo hiểm vào một chỗ và đặt lịch khám định kỳ nếu đã tới hạn."
     }
    }
   },
@@ -7063,13 +7063,13 @@
     "rút lui"
    ],
    "tu_khoa_nguoc": [
-    "buông tranh",
-    "tha",
-    "làm lành"
+    "thua thiệt",
+    "khép lại",
+    "buông điều đã qua"
    ],
    "hinh_anh": "Người cười nhặt kiếm bỏ lại, hai người quay lưng bỏ đi; trời rách.",
    "y_xuoi": "Có người thắng, nhưng mọi người đều mất — một cuộc tranh làm xấu cả hai bên. Lá này bảo: rút khỏi trận không đáng, kể cả khi bạn đang cầm kiếm.",
-   "y_nguoc": "Lá ngược: buông tranh cãi, làm lành, nhận phần mình. Hỏi mình: tôi thắng cuộc này để được gì?",
+   "y_nguoc": "Lá ngược vẫn nghĩa như lá xuôi: thua thiệt sau một cuộc hơn thua, một chuyện khép lại. Hỏi mình: tôi tranh tiếp để được gì?",
    "linh_vuc": {
     "tinh_cam": "Cãi nhau nặng lời, thắng lý mất tình; xin lỗi trước nếu đáng.",
     "cong_viec": "Chính trị văn phòng, thắng không công bằng; rời cuộc chơi xấu.",
@@ -7078,7 +7078,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: người nhặt kiếm cười — 'phá hoại, mất, nhục, thất bại dù có thắng'."
+     "loi": "Waite: người nhặt kiếm cười — 'hạ thấp, phá hoại, huỷ bỏ, mất danh dự, mất mát'."
     },
     "thoth": {
      "ten": "Defeat",
@@ -7126,18 +7126,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Cuộc cãi bắt đầu hạ nhiệt, có chỗ để làm lành. Nhận phần lỗi của mình trước, nói một câu xin lỗi không kèm chữ 'nhưng'.",
+    "tinh_cam": "Cãi nhau để lại thiệt cho cả hai; khép chuyện cũ, nói một câu xin lỗi không kèm chữ 'nhưng'.",
     "cong_viec": "Bạn có thể rút khỏi cuộc tranh hơn thua ở chỗ làm. Nói thẳng điều mình cần, bỏ những trận không đáng.",
     "tien_bac": "Khoản tranh chấp có thể khép lại nếu chịu nhường một ít. Ghi rõ thoả thuận bằng giấy, đừng đòi cho bằng được.",
-    "suc_khoe": "Căng thẳng vì va chạm dịu dần. Xả bằng vận động nhẹ, ngủ đủ, tránh lướt lại các tin nhắn gây bực."
+    "suc_khoe": "Căng thẳng sau va chạm còn đọng lại. Xả bằng vận động nhẹ, ngủ đủ, tránh lướt lại các tin nhắn gây bực."
    },
    "tra_loi": {
     "x": "Chưa nên làm: thắng việc này có thể khiến bạn mất người hoặc mất uy tín. Hỏi mình được gì nếu thắng; nếu chỉ là thắng thua, dừng lại.",
-    "n": "Có thể, nếu bạn buông được chuyện hơn thua. Lá ngược mở đường làm lành; tiến khi đã nói rõ với người liên quan và không còn để bụng."
+    "n": "Chưa nên làm: lá ngược vẫn là thua thiệt sau hơn thua. Buông điều đã qua, đừng tranh tiếp chỉ để gỡ."
    },
    "nghieng": {
     "x": "cho",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -7167,7 +7167,7 @@
    "tdm_ten": "Six de Épée",
    "huong_nhin": null,
    "sac_thai": "trung",
-   "sac_thai_nguoc": "nang",
+   "sac_thai_nguoc": "trung",
    "tu_khoa": [
     "đi qua",
     "rời khó",
@@ -7175,13 +7175,13 @@
     "nước lặng dần"
    ],
    "tu_khoa_nguoc": [
-    "không đi được",
-    "mang theo gánh",
-    "quay lại"
+    "nói ra",
+    "thú nhận",
+    "công khai"
    ],
    "hinh_anh": "Người lái đò chở người phụ nữ và đứa trẻ, sáu kiếm cắm trước mũi, nước bên kia lặng.",
    "y_xuoi": "Đang rời chỗ khó sang chỗ yên hơn — chậm, có người chở, mang theo mấy thanh kiếm. Lá này nói về chuyển đổi: chưa vui, nhưng đúng hướng.",
-   "y_nguoc": "Lá ngược: không đi được, hoặc mang theo cả gánh cũ sang chỗ mới. Hỏi mình: tôi đang mang theo thanh kiếm nào?",
+   "y_nguoc": "Lá ngược: điều giấu được nói ra — tuyên bố, thú nhận, công khai, có khi là lời tỏ tình. Hỏi mình: tôi muốn nói điều gì, và nói lúc nào?",
    "linh_vuc": {
     "tinh_cam": "Rời một đoạn khó; cần người chở (bạn bè); chưa yêu mới ngay.",
     "cong_viec": "Chuyển việc, chuyển chỗ sau giai đoạn căng; đi chậm, có kế hoạch.",
@@ -7238,14 +7238,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Muốn rời chuyện cũ nhưng vẫn mang nó theo. Viết ra điều mình chưa buông, nói với bạn thân trước khi bắt đầu mối mới.",
-    "cong_viec": "Chuyển việc chưa xong, hoặc chỗ mới vẫn mang thói quen cũ. Liệt kê điều không muốn lặp lại, xem chỗ mới có khác không.",
-    "tien_bac": "Chuyển tiền chưa thông, phí phát sinh hơn dự tính. Kiểm lại từng khoản, giữ quỹ dự phòng trước khi đổi chỗ.",
-    "suc_khoe": "Đổi chỗ mà chưa đổi nếp, mệt vẫn đi theo. Giữ giờ ngủ cố định khi chuyển, cho mình vài ngày làm quen."
+    "tinh_cam": "Lời thật lòng hay lời tỏ tình được nói ra; chọn lúc yên để nói và cho người kia thời gian đáp.",
+    "cong_viec": "Điều cần nói được nói ra: thông báo, công bố, nhận lỗi; chuẩn bị nội dung rõ, chọn đúng lúc để nói.",
+    "tien_bac": "Chuyện tiền được nói rõ, công khai; kê từng khoản và nói thẳng với người liên quan.",
+    "suc_khoe": "Nói ra điều đè nặng giúp nhẹ người; kể với người tin, giữ giờ ngủ cố định."
    },
    "tra_loi": {
     "x": "Nghiêng về có: lá này nói chuyện rời một đoạn khó sang chỗ êm hơn. Đi chậm, có kế hoạch, và nhờ người đáng tin đi cùng một đoạn.",
-    "n": "Có thể đi, nhưng đặt gánh cũ xuống trước. Kiểm xem điều khiến bạn muốn rời có theo bạn sang chỗ mới không; nếu có, đổi cách làm trước."
+    "n": "Có thể, nếu bạn nói rõ trước. Lá ngược là lúc điều giấu được nói ra; chọn lúc và cách nói để sự thật được đón nhận."
    },
    "nghieng": {
     "x": "tien",
@@ -7259,10 +7259,10 @@
      "suc_khoe": "Đổi gió một buổi ngoài trời và ghi tâm trạng mỗi tối trong tuần chuyển chỗ ở."
     },
     "n": {
-     "tinh_cam": "Kể với bạn thân điều bạn chưa buông, trước khi bắt đầu một mối quan hệ mới.",
-     "cong_viec": "Liệt kê điều bạn không muốn lặp lại ở chỗ làm mới và kiểm xem chỗ ấy có khác không.",
-     "tien_bac": "Kiểm lại từng khoản phí phát sinh khi chuyển tiền, giữ quỹ dự phòng trước khi đổi chỗ.",
-     "suc_khoe": "Giữ giờ ngủ cố định trong tuần chuyển chỗ và cho mình vài ngày làm quen."
+     "tinh_cam": "Chọn một lúc yên để nói với người ấy điều bạn đã giữ lâu, nói ngắn và rõ.",
+     "cong_viec": "Soạn trước điều bạn cần thông báo với nhóm, chọn đúng buổi họp để nói rõ.",
+     "tien_bac": "Kê rõ từng khoản tiền đang treo và nói thẳng với người liên quan trong tuần.",
+     "suc_khoe": "Kể điều đang đè nặng với một người bạn tin và giữ giờ ngủ cố định trong tuần."
     }
    }
   },
@@ -7287,13 +7287,13 @@
     "trốn đối diện"
    ],
    "tu_khoa_nguoc": [
-    "bị lộ",
-    "thú nhận",
-    "thôi mưu mẹo"
+    "lời khuyên tốt",
+    "chỉ dẫn",
+    "lời đồn"
    ],
    "hinh_anh": "Người ôm năm kiếm rón rén rời trại, để lại hai kiếm, trại lính phía sau.",
    "y_xuoi": "Có chuyện làm lén — của bạn hoặc của ai đó quanh bạn. Lá này nói về mưu mẹo và trốn đối diện: khéo thì được việc, nhưng mang không hết và để lại dấu.",
-   "y_nguoc": "Lá ngược: bị lộ, thú thật, thôi lén. Hỏi mình: tôi đang tránh ai để khỏi phải nói thẳng?",
+   "y_nguoc": "Lá ngược: lời khuyên tốt, sự chỉ dẫn — nhưng cũng là lời đồn, nói nhiều. Hỏi mình: góp ý nào từ người hiểu việc tôi chưa chịu nghe?",
    "linh_vuc": {
     "tinh_cam": "Giấu giếm, nói dối nhỏ, nhìn trộm điện thoại; chuyện lén làm quan hệ mỏng.",
     "cong_viec": "Mưu tính trong công ty, lấy ý tưởng người khác; cẩn thận bị lộ; làm thẳng.",
@@ -7302,7 +7302,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: người ôm kiếm trốn — 'thiết kế, nỗ lực, mưu, hy vọng, lời khuyên'."
+     "loi": "Waite: người ôm kiếm trốn — 'dự định, nỗ lực, mong muốn, hy vọng, kế hoạch dễ hỏng'."
     },
     "thoth": {
      "ten": "Unstable Effort",
@@ -7350,14 +7350,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Chuyện giấu dễ bị lộ, hoặc bạn muốn nói thật. Nói thẳng điều mình đang né, trước khi người kia tự phát hiện.",
-    "cong_viec": "Mẹo lách ở chỗ làm không còn hiệu quả. Ghi công rõ ràng, trao đổi thẳng với người liên quan thay vì làm lén.",
-    "tien_bac": "Khoản tiền không minh bạch dễ lộ ra. Đối chiếu sổ sách, khai đủ, rút khỏi giao dịch nào phải giấu người khác.",
-    "suc_khoe": "Thói quen giấu giếm với cơ thể bị lộ dần. Thôi né việc chăm mình, đặt lịch đi khám định kỳ đã hoãn."
+    "tinh_cam": "Có lời khuyên đáng nghe, cũng có lời ra tiếng vào; nghe người hiểu hai bạn, đừng để chuyện kể bên ngoài quyết thay.",
+    "cong_viec": "Có góp ý tốt từ người đi trước, cũng có lời đồn ở chỗ làm; hỏi người hiểu việc, giữ miệng với chuyện chưa rõ.",
+    "tien_bac": "Có lời khuyên hữu ích, cũng có tin đồn về tiền; hỏi người hiểu việc, kiểm lại trên giấy trước khi làm.",
+    "suc_khoe": "Có lời khuyên sức khoẻ đáng nghe lẫn tin đồn; hỏi người có chuyên môn, giữ lịch khám định kỳ."
    },
    "tra_loi": {
     "x": "Chưa nên làm: lá này nói tới cách làm lén, đi tắt. Nếu việc phải giấu ai đó mới thành, xem lại; làm khi bạn nói được công khai.",
-    "n": "Có thể, nếu bạn đặt mọi thứ lên bàn trước. Lá ngược là lúc thôi mưu mẹo; tiến được khi người liên quan đã biết rõ."
+    "n": "Có thể, nếu bạn hỏi ý người hiểu việc trước: lá ngược là lời khuyên tốt, nhưng cũng là lời đồn. Nghe góp ý có căn cứ, bỏ qua chuyện kể chưa rõ rồi hãy quyết."
    },
    "nghieng": {
     "x": "cho",
@@ -7371,10 +7371,10 @@
      "suc_khoe": "Đặt lại lịch khám định kỳ đã né và thôi giấu thói quen hao sức với người thân."
     },
     "n": {
-     "tinh_cam": "Kể thẳng điều bạn đang né với người ấy, trước khi họ tự phát hiện ra.",
-     "cong_viec": "Trao đổi trực tiếp với người liên quan thay vì làm lén, ghi công rõ cho từng người.",
-     "tien_bac": "Đối chiếu sổ sách, khai đủ và rút khỏi giao dịch nào phải giấu người khác.",
-     "suc_khoe": "Gọi đặt lịch khám định kỳ đã hoãn và kể thật với người thân về thói quen của mình."
+     "tinh_cam": "Hỏi ý một người bạn tin, hiểu cả hai bên, trước khi quyết điều đang băn khoăn với người ấy.",
+     "cong_viec": "Hỏi ý một người có kinh nghiệm về việc đang tính và không truyền lại chuyện chưa rõ trong nhóm.",
+     "tien_bac": "Hỏi một người hiểu việc về khoản tiền đang tính và kiểm lại con số trên giấy trước khi làm.",
+     "suc_khoe": "Hỏi người có chuyên môn về lời khuyên sức khoẻ vừa nghe trước khi làm theo."
     }
    }
   },
@@ -7391,7 +7391,7 @@
    "tdm_ten": "Huit de Épée",
    "huong_nhin": null,
    "sac_thai": "nang",
-   "sac_thai_nguoc": "sang",
+   "sac_thai_nguoc": "nang",
    "tu_khoa": [
     "tự trói",
     "sợ",
@@ -7399,13 +7399,13 @@
     "nghĩ mình không thoát được"
    ],
    "tu_khoa_nguoc": [
-    "thấy đường",
-    "cởi trói",
-    "bước ra"
+    "bất an",
+    "bị cản",
+    "chuyện bất ngờ"
    ],
    "hinh_anh": "Người phụ nữ bịt mắt bị trói lỏng, đứng giữa tám kiếm cắm quanh, lâu đài xa.",
    "y_xuoi": "Bạn thấy mình bị kẹt — nhưng dây trói lỏng, kiếm không chạm, chân không bị buộc. Lá này nói về cái kẹt do suy nghĩ: nó thật trong đầu, nhưng không thật trên đất.",
-   "y_nguoc": "Lá ngược: thấy đường, cởi trói, bước ra. Hỏi mình: điều gì tôi 'không thể' mà chưa thử?",
+   "y_nguoc": "Lá ngược: bất an, khó khăn, bị cản, chuyện bất ngờ ngoài dự tính. Hỏi mình: tôi đã có phương án dự phòng chưa?",
    "linh_vuc": {
     "tinh_cam": "Thấy mình kẹt trong quan hệ; thường là sợ đổi; thử một bước nhỏ.",
     "cong_viec": "Bị bó bởi việc, sếp, lịch; nhìn kỹ dây trói — nhiều dây là tự buộc.",
@@ -7414,7 +7414,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: người bị trói giữa kiếm — 'tin xấu, chỉ trích, kẹt' (chữ Waite)."
+     "loi": "Waite: người bị trói giữa kiếm — 'tin xấu, khủng hoảng, bị chỉ trích, quyền bị trói'."
     },
     "thoth": {
      "ten": "Shortened Force",
@@ -7462,18 +7462,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Bắt đầu thấy mình không kẹt như đã tưởng. Thử một bước nhỏ: nói một nhu cầu thật, xem chuyện gì đổi.",
-    "cong_viec": "Dây trói ở chỗ làm lỏng ra, bạn thấy lối ra. Gửi một đề xuất, hỏi một cơ hội, đừng chờ ai cởi giúp.",
-    "tien_bac": "Bảng nợ không đáng sợ như trong đầu. Kê từng khoản, gọi hỏi điều chỉnh lịch trả, đừng vay thêm để che.",
-    "suc_khoe": "Cảm giác nghẹt dịu đi khi bạn cử động. Đi bộ mỗi ngày, tập thở chậm; lo vẫn kéo dài thì gặp người chuyên môn."
+    "tinh_cam": "Bất an, khó nói với nhau; nói một nhu cầu thật vào lúc yên, đừng đoán ý người kia.",
+    "cong_viec": "Gặp cản trở, việc ngoài dự tính; chuẩn bị phương án dự phòng, ghi rõ ai làm gì.",
+    "tien_bac": "Khoản chi bất ngờ dễ tới; kê từng khoản, giữ quỹ dự phòng, đừng vay thêm để che.",
+    "suc_khoe": "Bất an, căng người khi lo; tập thở chậm, đi bộ mỗi ngày, cẩn thận khi đi lại; lo kéo dài thì gặp người chuyên môn."
    },
    "tra_loi": {
     "x": "Chưa nên quyết lúc này: bạn đang thấy mình bị trói, mà nhiều dây là do sợ. Thử một bước nhỏ trước để xem đường thật có hẹp như nghĩ không.",
-    "n": "Nghiêng về có: lá ngược là lúc cởi trói, bước ra. Điều kiện duy nhất là bạn làm bước đầu thật, đừng dừng ở nghĩ."
+    "n": "Chưa nên vội: lá ngược là bất an, bị cản, chuyện ngoài dự tính. Chuẩn bị phương án dự phòng, đợi rõ hơn rồi quyết."
    },
    "nghieng": {
     "x": "cho",
-    "n": "tien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -7483,8 +7483,8 @@
      "suc_khoe": "Đi bộ 15 phút khi thấy nghẹt, thở chậm; lo kéo dài thì gặp bác sĩ, không tự chịu."
     },
     "n": {
-     "tinh_cam": "Thử nói một nhu cầu thật với người ấy hôm nay và xem điều gì thay đổi.",
-     "cong_viec": "Gửi một đề xuất hoặc hỏi một cơ hội mới ở chỗ làm, đừng chờ ai mở đường giúp.",
+     "tinh_cam": "Nói một nhu cầu thật với người ấy vào lúc yên, thay vì đoán ý nhau.",
+     "cong_viec": "Viết một phương án dự phòng cho việc đang làm và ghi rõ ai lo phần nào.",
      "tien_bac": "Kê từng khoản nợ, gọi hỏi điều chỉnh lịch trả và không vay thêm để che.",
      "suc_khoe": "Tập thở chậm và đi bộ mỗi ngày; lo vẫn kéo dài thì gặp người chuyên môn."
     }
@@ -7511,13 +7511,13 @@
     "đêm dài"
    ],
    "tu_khoa_nguoc": [
-    "bớt lo",
-    "sáng ra",
-    "chia sẻ"
+    "nghi ngờ",
+    "sợ có lý",
+    "xấu hổ"
    ],
    "hinh_anh": "Người ngồi dậy trên giường ôm mặt trong đêm, chín kiếm treo ngang tường, chăn thêu hoa hồng và hoàng đạo.",
    "y_xuoi": "Đêm dài của lo nghĩ: hối, sợ, tự trách — chín kiếm trên tường chứ không trên người. Lá này nói về nỗi lo lớn hơn sự thật; nó nhắc: trời sẽ sáng, và chăn dưới bạn có hoa.",
-   "y_nguoc": "Lá ngược: bớt lo, nói ra được, sáng ra. Hỏi mình: nỗi lo này có bằng chứng, hay chỉ có đêm?",
+   "y_nguoc": "Lá ngược: thấy bị bó, nghi ngờ, một nỗi sợ có lý, và xấu hổ. Hỏi mình: nỗi sợ nào có căn cứ, nỗi sợ nào chỉ lớn lên ban đêm?",
    "linh_vuc": {
     "tinh_cam": "Lo về quan hệ, ghen, hối; nói với người kia hoặc với bạn thân; đừng quyết lúc nửa đêm.",
     "cong_viec": "Lo mất việc, sợ sai; kê việc ra giấy sáng mai; chia việc.",
@@ -7526,7 +7526,7 @@
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: 'nỗi tuyệt vọng của người thức giấc' — thất bại, nghi ngờ (chữ Waite) — ở đây đọc là lo đêm."
+     "loi": "Waite: người ngồi khóc trên giường — 'thất bại, lừa dối, thất vọng, tuyệt vọng'; ở đây đọc là lo đêm."
     },
     "thoth": {
      "ten": "Despair and Cruelty",
@@ -7574,18 +7574,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Nỗi lo về quan hệ bớt nặng khi nói ra. Hỏi thẳng điều mình sợ, vào ban ngày, thay vì đoán một mình lúc khuya.",
-    "cong_viec": "Sợ hãi về công việc lớn hơn thực tế. Kê việc ra giấy buổi sáng, đánh dấu cái nào có bằng chứng, cái nào chỉ là lo.",
-    "tien_bac": "Lo tiền dịu đi khi nhìn số thật. Kê thu chi một tháng, hỏi người biết; chia khoản lớn thành bước nhỏ.",
-    "suc_khoe": "Giấc ngủ dần về khi đầu nhẹ hơn. Giữ giờ ngủ cố định, bớt màn hình buổi tối; lo kéo dài thì gặp người chuyên môn."
+    "tinh_cam": "Nghi ngờ trong quan hệ, có thể có lý; hỏi thẳng điều mình sợ vào ban ngày, đừng đoán một mình lúc khuya.",
+    "cong_viec": "Nỗi sợ về công việc có phần có lý; kê việc ra giấy buổi sáng, đánh dấu cái có bằng chứng, cái chỉ là lo.",
+    "tien_bac": "Nỗi lo về tiền có phần có lý; kê thu chi một tháng bằng số thật, hỏi người biết, chia khoản lớn thành bước nhỏ.",
+    "suc_khoe": "Lo nghĩ, nghi ngờ dễ làm mất giấc; giữ giờ ngủ cố định, bớt màn hình buổi tối; lo kéo dài thì gặp người chuyên môn."
    },
    "tra_loi": {
     "x": "Chưa nên quyết khi đang lo nặng: nỗi sợ làm mọi lựa chọn trông tệ hơn. Đợi sáng ra, kê bằng chứng thật, hỏi một người tỉnh táo.",
-    "n": "Có thể, khi nỗi lo đã lắng. Lá ngược cho thấy bạn đang sáng ra; tiến được nếu quyết dựa trên số liệu, không dựa trên cơn lo đêm."
+    "n": "Chưa nên vội: lá ngược là nghi ngờ, một nỗi sợ có lý. Kiểm điều mình ngờ bằng giấy tờ, số liệu rồi mới quyết."
    },
    "nghieng": {
     "x": "cho",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -7623,13 +7623,13 @@
     "hết rồi"
    ],
    "tu_khoa_nguoc": [
-    "sống sót",
-    "đứng dậy",
-    "điều tệ nhất đã qua"
+    "lợi thế",
+    "được ưu ái",
+    "không bền"
    ],
    "hinh_anh": "Người nằm sấp với mười kiếm trên lưng, trời đen nhưng chân trời đã hửng vàng.",
    "y_xuoi": "Chạm đáy: một chuyện kết thúc đau, có thể do người thân cận. Lá này nặng, nhưng nó cũng là lá cuối của bộ Kiếm: không còn kiếm nào để cắm nữa, và chân trời đã hửng.",
-   "y_nguoc": "Lá ngược: sống sót, đứng dậy, điều tệ nhất đã qua. Hỏi mình: nếu đây là đáy, bước lên đầu tiên là gì?",
+   "y_nguoc": "Lá ngược: có lợi thế, có lời, được ưu ái, có quyền — nhưng không bền. Hỏi mình: tôi dùng lúc thuận này để củng cố điều gì?",
    "linh_vuc": {
     "tinh_cam": "Kết thúc đau, phản bội; cho phép buồn; nhìn chân trời hửng; không quay lại ngay.",
     "cong_viec": "Thất bại lớn, bị gạt; học bài, nghỉ, rồi làm lại khác.",
@@ -7686,14 +7686,14 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Đoạn đau nhất đã qua, bạn đang đứng dậy. Đừng quay lại vội; chăm mình trước, rồi mới nghĩ tới chuyện mới.",
-    "cong_viec": "Sau cú ngã, bạn có thể làm lại theo cách khác. Ghi ba bài học, bắt đầu từ một việc nhỏ chắc tay.",
-    "tien_bac": "Đáy tiền bạc đã chạm, giờ là lúc dựng lại. Lập kế hoạch trả từng khoản, giữ quỹ dự phòng nhỏ, không gỡ bằng liều.",
-    "suc_khoe": "Sức đang hồi lại sau giai đoạn kiệt. Nghỉ có lịch, ăn ngủ đều; còn mệt nhiều thì đi khám định kỳ."
+    "tinh_cam": "Bạn đang ở thế thuận trong quan hệ, được nghe, được chiều; dùng lúc này nói rõ điều quan trọng, đừng cậy thế.",
+    "cong_viec": "Có lợi thế, được ưu ái, có tiếng nói; dùng nó để chốt việc lâu dài, đừng tưởng thế thuận là mãi mãi.",
+    "tien_bac": "Có khoản lời, có lợi thế nhưng không bền; để riêng một phần làm quỹ dự phòng, đừng tính như thu nhập đều.",
+    "suc_khoe": "Lúc thuận dễ làm quá sức mà quên nghỉ; giữ giờ ngủ đều, nghỉ có lịch, giữ lịch khám định kỳ."
    },
    "tra_loi": {
     "x": "Chưa nên làm: lá này nói tới một đoạn kết, không phải lúc mở đầu. Để việc cũ khép hẳn, nghỉ lấy sức rồi mới tính bước mới.",
-    "n": "Có thể bắt đầu lại, nếu bạn đi từ bước nhỏ. Lá ngược là điều tệ nhất đã qua; tiến được khi bạn không lặp lại đúng cách cũ."
+    "n": "Có thể, nếu bạn dùng lúc thuận này để củng cố nền: lá ngược là có lợi thế, được ưu ái, nhưng không bền. Làm phần chắc trước, đừng tính như thế thuận kéo dài mãi."
    },
    "nghieng": {
     "x": "cho",
@@ -7707,9 +7707,9 @@
      "suc_khoe": "Huỷ bớt lịch tuần này để nghỉ dài; có dấu hiệu cơ thể nặng thì đi khám ngay."
     },
     "n": {
-     "tinh_cam": "Chăm mình trước bằng ngủ đủ, ăn đủ một tuần rồi mới nghĩ tới chuyện mới.",
-     "cong_viec": "Bắt đầu lại từ một việc nhỏ chắc tay trong tuần, ghi ba bài học dán cạnh bàn.",
-     "tien_bac": "Lập kế hoạch trả từng khoản và để riêng một quỹ dự phòng nhỏ, dù chỉ vài trăm nghìn.",
+     "tinh_cam": "Dùng lúc người ấy đang lắng nghe để nói rõ một điều quan trọng, nói nhẹ, không cậy thế.",
+     "cong_viec": "Dùng lợi thế đang có để chốt bằng văn bản một việc dài hạn trong tuần này.",
+     "tien_bac": "Để riêng một phần khoản lời vừa có làm quỹ dự phòng, dù chỉ vài trăm nghìn.",
      "suc_khoe": "Nghỉ có lịch, ăn ngủ đều; còn mệt nhiều thì đặt lịch khám định kỳ."
     }
    }
@@ -7735,18 +7735,18 @@
     "lời sắc"
    ],
    "tu_khoa_nguoc": [
-    "nói xấu",
-    "soi mói",
-    "tin vịt"
+    "chưa sẵn sàng",
+    "chuyện không lường",
+    "soi mói"
    ],
    "hinh_anh": "Người trẻ cầm kiếm giơ cao đứng trên đồi gió, mây bay, chim xa.",
    "y_xuoi": "Đầu óc nhanh, tò mò, cảnh giác — một tin tức, một người trẻ sắc sảo, hoặc chính bạn đang quan sát. Lá này nói về trí đang học: nhiều câu hỏi, ít kiên nhẫn.",
-   "y_nguoc": "Lá ngược: soi mói, nói xấu, tin vịt, nói trước nghĩ sau. Hỏi mình: tôi hỏi để hiểu, hay để bắt lỗi?",
+   "y_nguoc": "Lá ngược: mặt kém của sự tinh ý — gặp chuyện không lường khi chưa sẵn sàng. Hỏi mình: việc nào tuần này tôi chưa chuẩn bị đủ?",
    "linh_vuc": {
     "tinh_cam": "Tin nhắn dò xét, ghen nhẹ, lời sắc; hỏi thẳng thay vì dò.",
     "cong_viec": "Người mới nhanh nhạy, tin tức công ty; kiểm nguồn trước khi lan.",
     "tien_bac": "Tin tiền chưa chắc; kiểm nguồn.",
-    "suc_khoe": "Nghĩ nhiều, ngủ ít; thở sâu; để ý hô hấp khi căng."
+    "suc_khoe": "Nghĩ nhiều, ngủ ít; khi căng thì dừng lại, thở sâu và chậm."
    },
    "truong_phai": {
     "rws": {
@@ -7796,13 +7796,13 @@
    ],
    "linh_vuc_nguoc": {
     "tinh_cam": "Dò xét, soi tin nhắn hay nghe chuyện qua người khác làm quan hệ mỏng đi. Hỏi thẳng một câu, rồi tin vào câu trả lời bạn nghe.",
-    "cong_viec": "Tin đồn ở chỗ làm, lời nói trước nghĩ sau. Kiểm nguồn trước khi chuyển tiếp, giữ câu chuyện riêng cho riêng mình.",
+    "cong_viec": "Dễ bị bất ngờ khi chưa chuẩn bị, hoặc nói trước nghĩ sau; chuẩn bị sẵn tài liệu, kiểm nguồn trước khi chuyển tiếp.",
     "tien_bac": "Tin tiền nghe qua người khác chưa có nguồn. Đừng xuống tiền theo lời truyền tai; tự kiểm, hỏi nơi chính thức.",
-    "suc_khoe": "Nghĩ nhiều, ngủ ít, đầu luôn bật. Tắt thông báo buổi tối, tập thở chậm vài phút trước giờ ngủ."
+    "suc_khoe": "Dễ mệt bất ngờ khi làm dồn; ngủ đủ, chuẩn bị việc từ tối hôm trước, thấy mệt kéo dài thì đi khám."
    },
    "tra_loi": {
     "x": "Có thể, nhưng hỏi thêm trước đã: lá này là người tò mò, nhanh nhạy, thông tin còn mỏng. Kiểm nguồn, hỏi người trong cuộc rồi mới quyết.",
-    "n": "Chưa nên quyết: thông tin đang lẫn tin vịt, lời đồn. Tìm nguồn chính thức; nếu chỉ dựa vào chuyện nghe kể, chờ thêm."
+    "n": "Chưa nên quyết: lá ngược là gặp chuyện không lường khi mình chưa sẵn sàng. Chuẩn bị đủ, kiểm nguồn tin, có phương án dự phòng rồi mới quyết."
    },
    "nghieng": {
     "x": "dieu_kien",
@@ -7855,7 +7855,7 @@
     "tinh_cam": "Người nói thẳng tới gắt; cãi nhanh; chậm lại trước khi nói điều không rút được.",
     "cong_viec": "Đẩy dự án bằng lập luận; thắng tranh luận; nhớ người thua cũng ở trong đội.",
     "tien_bac": "Quyết nhanh về tiền; kiểm lại một lần trước khi ký.",
-    "suc_khoe": "Căng, nhanh; để ý huyết áp, giấc ngủ; đi chậm khi lái xe."
+    "suc_khoe": "Căng, nhanh; ngủ đủ, nghỉ giữa giờ; đi chậm khi lái xe."
    },
    "truong_phai": {
     "rws": {
@@ -7968,11 +7968,11 @@
     "tinh_cam": "Người độc lập, rõ ràng; quan hệ cần bạn mềm ở chỗ không cần đúng.",
     "cong_viec": "Quản lý thẳng thắn, cố vấn, pháp lý; hợp quyết định không cảm tính.",
     "tien_bac": "Quyết định tiền rõ, cắt khoản thừa; tư vấn tài chính.",
-    "suc_khoe": "Nhịp sống kỷ luật; để ý khô, lạnh, giấc ngủ; nói ra cảm xúc thay vì giữ."
+    "suc_khoe": "Nhịp sống kỷ luật; giữ giờ ngủ đều; nói ra cảm xúc thay vì giữ."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: hoàng hậu giơ kiếm — 'goá, buồn, thiếu thốn, chia cách' (chữ Waite) — ở đây đọc là người từng trải."
+     "loi": "Waite: hoàng hậu giơ kiếm — 'goá, buồn, thiếu thốn, chia cách' — ở đây đọc là người từng trải."
     },
     "thoth": {
      "ten": "Queen of the Thrones of Air",
@@ -8193,7 +8193,7 @@
    "linh_vuc": {
     "tinh_cam": "Nền chắc cho một mối quan hệ lâu; cử chỉ thật hơn lời.",
     "cong_viec": "Cơ hội việc, hợp đồng mới; nhận và làm từ bước nhỏ.",
-    "tien_bac": "Tiền mới, khoản đầu tư có nền; gieo đều, không vội thu.",
+    "tien_bac": "Tiền mới, hoặc một nguồn có nền thật; gom đều, không vội tiêu hết.",
     "suc_khoe": "Cơ thể như đất: ăn ngủ đều là gieo; bắt đầu một thói quen sức khoẻ."
    },
    "truong_phai": {
@@ -8621,22 +8621,22 @@
     "bị bỏ"
    ],
    "tu_khoa_nguoc": [
-    "được giúp",
-    "qua khó",
-    "vào trong"
+    "rối loạn",
+    "bất hoà",
+    "tiêu xài buông thả"
    ],
    "hinh_anh": "Hai người rách rưới đi trong tuyết ngang cửa sổ nhà thờ sáng đèn.",
    "y_xuoi": "Thiếu thốn — tiền, sức, hoặc cảm giác bị bỏ ngoài — trong khi ánh sáng ở ngay bên cạnh. Lá này bảo: xin giúp không phải xấu, cửa đang mở.",
-   "y_nguoc": "Lá ngược: được giúp, qua đoạn khó, bước vào trong. Hỏi mình: tôi đã gõ cửa chưa?",
+   "y_nguoc": "Lá ngược: rối loạn, lộn xộn, bất hoà, tiêu xài buông thả. Hỏi mình: khoản chi nào tôi đang làm để khoả lấp một cảm giác?",
    "linh_vuc": {
     "tinh_cam": "Cảm giác bị bỏ rơi, cô đơn trong đôi; nói ra cần gì.",
     "cong_viec": "Mất việc, thiếu việc; hỏi người quen; chấp nhận việc tạm.",
     "tien_bac": "Thiếu tiền, nợ; kê thật, hỏi hỗ trợ, sắp xếp trả; không giấu.",
-    "suc_khoe": "Sức yếu, bỏ bê; đi khám khi có thẻ bảo hiểm; ăn đủ trước khi lo xa."
+    "suc_khoe": "Lá nói về lúc bỏ bê bản thân; thấy cơ thể có gì lạ thì đi khám sớm, đừng chờ; ăn đủ trước khi lo xa."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: hai người ngoài tuyết — 'khó khăn vật chất, nghèo'; chữ Waite."
+     "loi": "Waite: hai người đi trong tuyết, ngang qua ô cửa sáng — 'khó khăn vật chất, túng thiếu'."
     },
     "thoth": {
      "ten": "Material Trouble",
@@ -8644,7 +8644,7 @@
     },
     "tdm": {
      "ten": "Cinq de Denier",
-     "loi": "Cinq de Denier: bốn đồng và một đồng giữa — Mathers đọc là người thương, tình cảm ngọt ngào; Papus: một thành công sắp tới bù cho chỗ đã hao; việc: nói một lời dịu với người mình thương."
+     "loi": "Cinq de Denier: bốn đồng và một đồng giữa — Mathers đọc là người thương, tình cảm ngọt ngào; Papus đọc là có phần bù lại cho chỗ đã hao; việc: nói một lời dịu với người mình thương."
     },
     "bota": {
      "loi": "Thiếu là tạm — nếp nghĩ cần luyện: nhìn cửa sáng thay vì tuyết."
@@ -8684,18 +8684,18 @@
     }
    ],
    "linh_vuc_nguoc": {
-    "tinh_cam": "Giai đoạn thấy mình lẻ loi đang qua dần. Nói rõ điều mình cần, và nhận khi có người đưa tay.",
-    "cong_viec": "Có người sẵn lòng giúp nếu bạn mở lời. Gửi lời nhờ giới thiệu việc, nhận việc tạm trong lúc tìm.",
-    "tien_bac": "Đoạn túng đang lùi nếu bạn chịu hỏi hỗ trợ. Kê nợ thật, nói chuyện lịch trả với chủ nợ, đừng vay thêm để che.",
-    "suc_khoe": "Sức đang hồi khi bạn chăm mình trở lại. Ăn đủ bữa, ngủ đủ giấc, đi khám định kỳ đã hoãn."
+    "tinh_cam": "Dễ bất hoà, hoặc tình cảm buông theo cảm hứng thiếu cân nhắc; nói rõ điều mình cần, giữ chừng mực trước khi đi tiếp.",
+    "cong_viec": "Việc rối, lộn xộn, dễ bất hoà trong nhóm; xếp lại danh sách việc, chốt ai làm gì trước khi nhận thêm.",
+    "tien_bac": "Chi tiêu buông thả, sổ sách rối; dừng khoản chi tuỳ hứng, kê nợ thật, nói chuyện lịch trả với chủ nợ, đừng vay thêm để che.",
+    "suc_khoe": "Lá ngược nói về lúc nếp sống rối, ăn ngủ và chi tiêu buông thả; sắp lại bữa ăn, giờ ngủ, đi lần khám định kỳ đã hoãn."
    },
    "tra_loi": {
     "x": "Chưa nên làm lúc này: lá này là đoạn thiếu thốn, sức đang mỏng. Lo phần nền trước — tiền ăn, chỗ ở, người giúp — rồi mới tính việc mới.",
-    "n": "Có thể, nếu bạn chịu gõ cửa. Lá ngược là được giúp, qua đoạn khó; tiến khi đã nhờ đúng người và có chỗ dựa tối thiểu."
+    "n": "Chưa nên vội: lá ngược là rối loạn, chi tiêu buông thả. Sắp lại nền tiền bạc, giờ giấc trước rồi mới tính việc mới."
    },
    "nghieng": {
     "x": "cho",
-    "n": "dieu_kien"
+    "n": "cho"
    },
    "viec_lv": {
     "x": {
@@ -8705,8 +8705,8 @@
      "suc_khoe": "Ăn đủ bữa trước đã, rồi đặt lịch khám bằng thẻ bảo hiểm y tế bạn đang có."
     },
     "n": {
-     "tinh_cam": "Nhận lời khi có người đưa tay giúp tuần này và nói rõ điều bạn cần.",
-     "cong_viec": "Gửi lời nhờ giới thiệu việc tới hai người quen trong hôm nay.",
+     "tinh_cam": "Nói rõ với người ấy một điều bạn cần, rồi tạm dừng một quyết định tình cảm đang vội.",
+     "cong_viec": "Viết lại danh sách việc đang rối và chốt với nhóm ai làm phần nào trong hôm nay.",
      "tien_bac": "Gọi nói chuyện lịch trả với chủ nợ, không vay thêm để che khoản cũ.",
      "suc_khoe": "Ăn đủ ba bữa, ngủ đủ giấc và gọi đặt lại lịch khám định kỳ đã hoãn."
     }
@@ -8743,7 +8743,7 @@
    "linh_vuc": {
     "tinh_cam": "Cho – nhận trong quan hệ; người cho nhiều hơn cần được thấy.",
     "cong_viec": "Thưởng, tăng lương, hỗ trợ; người sếp công bằng; chia công rõ.",
-    "tien_bac": "Tiền vào từ hỗ trợ, trả nợ, từ thiện; cho đi đúng mức.",
+    "tien_bac": "Tiền đi lại giữa cho và nhận: được hỗ trợ, trả nợ, làm từ thiện; cho đi đúng mức.",
     "suc_khoe": "Nhận giúp đỡ sức khoẻ (bác sĩ, người tập cùng); cho mình phần đủ."
    },
    "truong_phai": {
@@ -8855,12 +8855,12 @@
    "linh_vuc": {
     "tinh_cam": "Mối quan hệ đang chín chậm; đánh giá: nuôi tiếp hay không; không ép.",
     "cong_viec": "Dự án dài, chờ kết quả; xem lại chỉ số; kiên nhẫn có hạn.",
-    "tien_bac": "Đầu tư dài hạn chưa về; xem lại, không rút sớm, cũng không đổ thêm mù.",
+    "tien_bac": "Việc đã bỏ công, bỏ tiền lâu dài mà chưa thấy kết quả; xem lại, không vội bỏ, cũng không đổ thêm khi chưa rõ.",
     "suc_khoe": "Thói quen sức khoẻ cần thời gian; đánh giá sau 3 tháng; đi khám để có số."
    },
    "truong_phai": {
     "rws": {
-     "loi": "Waite: người nhìn cây tiền — 'tiền, buôn bán, cãi vã về tiền' (chữ Waite) — ở đây đọc là chờ thu."
+     "loi": "Waite: người nhìn cây tiền — 'tiền, buôn bán, đổi chác; có cách đọc là cãi vã'; ở đây đọc là chờ thu."
     },
     "thoth": {
      "ten": "Success Unfulfilled",
@@ -8904,7 +8904,7 @@
     {
      "sach": "papus_1892",
      "nguyen_van": "Success assured. A large fortune.",
-     "nghia": "Papus: thành công được bảo đảm; một gia tài lớn."
+     "nghia": "Papus ghi lá này là thành công vững, một gia tài lớn."
     }
    ],
    "linh_vuc_nguoc": {
@@ -9079,8 +9079,8 @@
    "linh_vuc": {
     "tinh_cam": "Yêu mà không cần; hợp người độc lập; mời người khác vào vườn.",
     "cong_viec": "Thành quả cá nhân, làm tự do; tận hưởng; chia sẻ kinh nghiệm.",
-    "tien_bac": "Tiền đủ, tài sản riêng; hợp tận hưởng có chừng; đầu tư an toàn.",
-    "suc_khoe": "Khoẻ, chăm chút bản thân; giữ nếp; để ý ăn uống tinh tế quá mức."
+    "tien_bac": "Tiền đủ, tài sản riêng; hợp tận hưởng có chừng; giữ phần đã có ở chỗ an toàn.",
+    "suc_khoe": "Lá nói về nếp chăm chút bản thân; giữ nếp ấy; đừng kén ăn quá mức."
    },
    "truong_phai": {
     "rws": {
@@ -9190,7 +9190,7 @@
    "y_nguoc": "Lá ngược: tranh của trong nhà, gánh truyền thống, giàu mà rỗng. Hỏi mình: tôi nhận gì từ nhà, và để lại gì?",
    "linh_vuc": {
     "tinh_cam": "Ổn định gia đình, cưới hỏi có nền, nhiều thế hệ; xem lại kỳ vọng dòng họ.",
-    "cong_viec": "Công ty gia đình, nghề truyền đời, ổn định dài; hợp đầu tư lâu.",
+    "cong_viec": "Công ty gia đình, nghề truyền đời, ổn định dài; hợp những việc cần bền lâu.",
     "tien_bac": "Tài sản lớn, thừa kế, nhà đất; cần giấy tờ rõ giữa anh em.",
     "suc_khoe": "Để ý sức khoẻ theo nếp gia đình (thói quen ăn, bệnh người lớn tuổi) — đi khám định kỳ cả nhà."
    },
@@ -9412,7 +9412,7 @@
    "linh_vuc": {
     "tinh_cam": "Người chung thuỷ, chậm; tình cảm cần thêm chút bất ngờ.",
     "cong_viec": "Người làm việc đều, đáng tin; hợp vận hành; thêm sáng tạo.",
-    "tien_bac": "Tiền tích luỹ đều; đầu tư bền; tránh 'giữ' quá mức.",
+    "tien_bac": "Tiền tích luỹ đều; chọn cách chậm mà chắc; tránh 'giữ' quá mức.",
     "suc_khoe": "Nếp đều; để ý ít vận động, ngồi lâu; đứng dậy mỗi giờ."
    },
    "truong_phai": {
@@ -9525,7 +9525,7 @@
    "linh_vuc": {
     "tinh_cam": "Người thực tế, chăm, ấm; tình cảm bằng việc; nhớ nói lời.",
     "cong_viec": "Quản lý vận hành, kinh doanh gia đình; tạo môi trường ổn.",
-    "tien_bac": "Quản tiền khéo, hợp nhà đất, nông nghiệp; để một phần cho mình.",
+    "tien_bac": "Quản tiền khéo, chăm lo được nhà cửa, vườn tược; để một phần cho mình.",
     "suc_khoe": "Chăm cơ thể như chăm vườn; để ý quá tải việc nhà; nghỉ có lịch."
    },
    "truong_phai": {
@@ -9637,9 +9637,9 @@
    "y_nguoc": "Lá ngược: tham, cứng, dùng tiền để giữ người. Hỏi mình: của tôi đang nuôi ai, hay đang trói ai?",
    "linh_vuc": {
     "tinh_cam": "Người ổn định, chở che; tình cảm cần chút lãng mạn bên cạnh an toàn.",
-    "cong_viec": "Chủ doanh nghiệp, người bảo trợ; hợp quyết đầu tư dài; nghe người trẻ.",
-    "tien_bac": "Tài sản lớn, đầu tư vững; hợp bất động sản; chia một phần.",
-    "suc_khoe": "Khoẻ nhưng dễ dư; để ý cân nặng, đi lại; khám định kỳ."
+    "cong_viec": "Chủ doanh nghiệp, người bảo trợ; hợp các quyết định dài hạn; nghe người trẻ.",
+    "tien_bac": "Tài sản lớn, nền vững; chia một phần cho người cần.",
+    "suc_khoe": "Lá nói về sự đủ đầy, dễ thành dư; ăn uống, đi lại cho đều; giữ lịch khám định kỳ."
    },
    "truong_phai": {
     "rws": {
@@ -10377,7 +10377,7 @@
     {
      "ma": "dau_hieu",
      "ten": "Dấu hiệu đã tới lúc",
-     "hoi": "Điều bạn sẽ thấy khi thời điểm chín",
+     "hoi": "Điều cho thấy thời điểm đã chín",
      "x": 0.5,
      "y": 0.5
     },
@@ -10644,7 +10644,7 @@
   },
   "huong_nhin": {
    "toi": "Nhân vật trên lá {ten} nhìn sang {den} — bạn đang hướng về {y}.",
-   "ve": "Nhân vật trên lá {ten} quay về {den} — bạn đang còn nhìn về {y}; chuyện sắp tới sẽ tới từ phía bạn không nhìn.",
+   "ve": "Nhân vật trên lá {ten} quay về {den} — bạn đang còn nhìn về {y}; điều sắp tới dễ đến từ phía bạn chưa để ý.",
    "thang": "Nhân vật trên lá {ten} nhìn thẳng — bạn đang đối diện chuyện này, không né.",
    "ngoai": "Nhân vật trên lá {ten} nhìn ra ngoài trải bài — có điều ngoài câu hỏi đang kéo bạn.",
    "doi_dau": "Lá {a} và lá {b} nhìn vào nhau — hai lực đang gặp nhau ở đây, cần một cuộc nói chuyện thẳng.",
