@@ -834,6 +834,8 @@ export const CHU_PHONG_THUY_UI = {
   "hk.toa": m(HK, " · Toạ ", " · back of the house points "),
   "hk.huong": m(HK, " — hướng ", " — front faces "),
   "hk.cuc": m(HK, " · cục ", " · pattern "),
+  "hk.van_nay": m(HK, "Bàn lập theo vận {van} (lúc xây nhà). Nay đang là vận {van_nay}, nên sao nào đang mạnh, sao nào đã lui và lời từng ô dưới đây đều đọc theo vận {van_nay}.", "The chart is set up from Period {van} (when the home was built). We are now in Period {van_nay}, so which stars are strong or fading, and the reading for each sector below, follow Period {van_nay}."),
+  "hk.tm_luc_xay": m(HK, "Lúc xây (vận {van}): {o}.", "When built (Period {van}): {o}."),
   "hk.luu_nien": m(HK, " · lưu niên {nam} (tính từ Lập xuân): {sao} nhập trung", " · year {nam} (from the Start of Spring): {sao} in the center"),
   "hk.the_quai_td": m(HK, "Thế quái 替卦 · chưa có nguồn đối chiếu độc lập", "Replacement stars (Ti Gua 替卦, for off-center facings) · no independent source checked yet"),
   "hk.son_tinh_nhap": m(HK, "Sơn tinh nhập trung {goc} → ", "Mountain star in the center {goc} → "),

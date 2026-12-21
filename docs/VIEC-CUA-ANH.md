@@ -3,11 +3,19 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-16 (việc mới nhất ở ngay dưới — DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-21 (việc mới nhất ở ngay dưới — DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## DUYET-11 — sổ duyệt mức "uỷ quyền" + Phong thuỷ theo vận hiện tại trên web (2026-12-21)
+
+- [x] Quyết Phong thuỷ: giữ cách mới (sao + Thành Môn theo vận đang đi).
+- [x] Quyết sổ duyệt: thêm mức `uy_quyen`, máy tự ghi khi tệp đạt yêu cầu; duyệt luôn 24 tệp Thần số của #539.
+- [ ] (Tuỳ chọn) Muốn nâng một mảng lên "anh đã đọc duyệt": nhắn em dựng trang mẫu ~40 câu của mảng đó để anh đọc 15 phút.
+- [ ] Còn chờ anh quyết: bản Anh lời hào Kinh Dịch (viết lại theo Legge 1882 ở PR riêng).
+- [x] Không cần deploy theo thứ tự; không migration (web chỉ đọc thêm hai trường engine đã trả từ #541).
 
 ## DUYET-7 — soát `tuvi_sao_luu_kb` + `sao_han_kb` (2026-12-16)
 

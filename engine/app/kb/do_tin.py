@@ -328,17 +328,23 @@ SO: dict[str, dict] = {
 # - `may_soat_luat`      — DUYET-2: tệp KHÔNG có nguồn nào để đối chiếu nội dung (câu khung, lời ban biên tập tự viết): máy
 #                          chỉ soát được luật dự án, giọng văn, trùng lời, câu chết — KHÔNG nói được lời đúng hay sai về
 #                          học thuật. Cùng yêu cầu ngày + tỉ lệ mẫu + báo cáo. Hai kiểu này KHÔNG phải đọc trọn.
+# - `uy_quyen`           — DUYET-11 (chủ dự án quyết 2026-12-21): chủ dự án UỶ QUYỀN cho máy duyệt thay ("em tự duyệt cho
+#                          anh khi đạt yêu cầu"), không đọc từng câu. Chỉ ghi được khi tệp ĐẠT mọi yêu cầu máy kiểm ở
+#                          `scripts/do_tin_kb.yeu_cau_uy_quyen()` (test khoá): lời uỷ quyền + ngày, báo cáo soát có thật và nêu tên tệp, ≥ 2
+#                          vòng soát (đọc → phản biện / tìm bằng chứng), tệp không còn ở mức nháp AI, sổ nợ Tầng 2 ở bài người
+#                          lớn bằng 0. Chủ dự án đọc trang mẫu của mảng → nâng lên `chu_du_an`.
 # - `chua`               — nháp AI / nháp ban biên tập chưa ai duyệt (mặc định của tệp không ghi trong sổ).
 # - `khong_xet`          — tệp kỹ thuật, hoặc chỉ có nguyên văn / bản dịch cổ (không có lời AI viết).
 #
 # Không mức nào ở đây là "đã thẩm định" (EEAT-1: thẩm định là việc của chuyên gia, sổ `tham_dinh.json`).
-KIEU_DUYET = ("chu_du_an", "chu_du_an_mot_phan", "may_soat_noi_dung", "may_soat_luat", "chua", "khong_xet")
+KIEU_DUYET = ("chu_du_an", "chu_du_an_mot_phan", "uy_quyen", "may_soat_noi_dung", "may_soat_luat", "chua", "khong_xet")
 KIEU_MAY = ("may_soat_noi_dung", "may_soat_luat")
 TEN_DUYET = {
     "chu_du_an": "Chủ dự án đọc duyệt",
     "chu_du_an_mot_phan": "Chủ dự án duyệt một phần",
     "may_soat_noi_dung": "Máy soát nội dung, chủ dự án duyệt mẫu",
     "may_soat_luat": "Máy soát luật, chủ dự án duyệt mẫu",
+    "uy_quyen": "Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu",
     "chua": "Chưa duyệt",
     "khong_xet": "Không xét",
 }
@@ -346,6 +352,22 @@ TEN_DUYET = {
 
 def _cd(ngay: str, ghi_chu: str = "") -> dict:
     return {"kieu": "chu_du_an", "ngay": ngay, "ghi_chu": ghi_chu}
+
+
+# Lời uỷ quyền của chủ dự án (nguyên văn trong cuộc trò chuyện) — một nguồn cho mọi dòng `uy_quyen`.
+UY_QUYEN = {
+    "duyet6": ("2026-12-16", "làm tiếp tuvi_phi_hoa_kb (248 câu), chu_y_kb (35) và suc_khoe_kb (27) đi em, nhớ review QC kỹ "
+                             "cho anh và duyệt luôn cho anh"),
+    "cua_tre": ("2026-12-16", "làm theo hướng có lợi cho users, … tùy em quyết định nhé, làm xong xanh thì merge cho anh"),
+    "duyet10": ("2026-12-21", "Làm tiếp các KB và duyệt cho anh"),
+    "duyet11": ("2026-12-21", "Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt "
+                              "yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)"),
+}
+
+
+def _uq(ngay: str, bao_cao: str, uy: str, ghi_chu: str, vong: int = 2) -> dict:
+    """Dòng `uy_quyen`: ngày ghi duyệt, báo cáo soát, khoá lời uỷ quyền, số vòng soát."""
+    return {"kieu": "uy_quyen", "ngay": ngay, "bao_cao": bao_cao, "uy_quyen": uy, "vong": vong, "ghi_chu": ghi_chu}
 
 
 DUYET: dict[str, dict] = {
@@ -389,11 +411,9 @@ DUYET: dict[str, dict] = {
        for f in ("tuvi_luan_hoi_kb.json", "battu_luan_hoi_kb.json", "tuvi_y_bo_sung.json", "tuvi_phi_hoa_luong_672.json",
                  "tuvi_trung_chau_60_tinh_he.json", "tuvi_tu_van_thai_tue.json", "battu_trich_thien_tuy_bo_chu.json",
                  "battu_thien_ly_menh_cao.json")},
-    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16",
-           "bao_cao": "docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md",
+    **{f: {**_uq("2026-12-16", "docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md", "duyet6", ""),
            "ghi_chu": "DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, "
-                      "thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 "
-                      "(bảng câu đổi ở báo cáo)"}
+                      "thêm lời riêng cho người chưa đủ 16 tuổi; bảng câu đổi ở báo cáo"}
        for f in ("tuvi_phi_hoa_kb.json", "chu_y_kb.json", "suc_khoe_kb.json")},
     "doanh_chu_mat_bang_kb.json": {"kieu": "chu_du_an_mot_phan", "ngay": "2026-12-03",
                                    "ghi_chu": "CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt"},
@@ -408,35 +428,43 @@ DUYET: dict[str, dict] = {
     **{f: {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-sao-luu-sao-han.md",
            "ghi_chu": "DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết"}
        for f in ("tuvi_sao_luu_kb.json", "sao_han_kb.json")},
-    "loi_tre_kb.json": {"kieu": "chu_du_an", "ngay": "2026-12-16", "bao_cao": "docs/soat/2026-12-cua-tre.md",
-                        "ghi_chu": "CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc "
-                                   "(«tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học"},
-    # DUYET-10 (2026-12-21): Lucas giao «làm tiếp các KB và duyệt cho anh» (2026-12-20) rồi «làm cho anh KB kinh dịch,
+    "loi_tre_kb.json": _uq("2026-12-16", "docs/soat/2026-12-cua-tre.md", "cua_tre",
+                           "CUA-TRE: Claude quyết theo cách chuyên gia dùng; lời chỉ nói lại cụm người lớn sang tuổi đi học"),
+    # DUYET-10 (2026-12-21): chủ dự án giao «làm tiếp các KB và duyệt cho anh» (2026-12-20) rồi «làm cho anh KB kinh dịch,
     # phong thủy, nhân tướng và tarot» — cùng lối DUYET-6 (giao duyệt khi giao việc). Vòng 1 người xem + chuyên gia, vòng 2
     # phản biện + tìm bằng chứng, vòng 3 các ô còn sót; bảng câu đổi (máy đo đổi nghĩa / sửa chữ) ở từng báo cáo.
-    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-kinhdich.md",
+    **{f: {**_uq("2026-12-21", "docs/soat/2026-12-kinhdich.md", "duyet10", ""), "vong": 3,
            "doi_chieu_voi": ["chu_dich_truyen_nghia.json", "tang_san_boc_dich.json", "hoang_kim_sach.json"],
-           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+           "ghi_chu": "DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo"}
        for f in ("kinhdich_kb.json", "kinhdich_hao.json", "kinhdich_doi_song.json", "kinhdich_luc_hao_thuc_chien.json",
                  "bo_sung_que.json")},
-    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-phongthuy.md",
+    **{f: {**_uq("2026-12-21", "docs/soat/2026-12-phongthuy.md", "duyet10", ""), "vong": 3,
            "doi_chieu_voi": ["phongthuy_co_thu.json", "duong_trach_thap_thu.json", "duong_trach_tam_yeu.json",
                              "phongthuy_huyen_khong_co_thu.json"],
-           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+           "ghi_chu": "DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo"}
        for f in ("phongthuy_kb.json", "phongthuy_sach_ghi.json", "phongthuy_huyen_khong.json", "phongthuy_cung_menh.json",
                  "phongthuy_tam_yeu.json", "phongthuy_tham_thi_trach_van.json", "phongthuy_do_thi.json",
                  "phongthuy_doi_song.json", "phongthuy_hoi_gi_kb.json", "bo_sung_dau_hieu.json")},
-    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-nhantuong.md",
+    **{f: {**_uq("2026-12-21", "docs/soat/2026-12-nhantuong.md", "duyet10", ""), "vong": 3,
            "doi_chieu_voi": ["than_tuong_toan_bien.json", "nhan_tuong_co_thu.json", "lieu_trang_tuong_phap.json"],
-           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo"}
+           "ghi_chu": "DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo"}
        for f in ("nhan_tuong_kb.json", "nhan_tuong_sach_ghi.json", "nhan_tuong_kieu_hinh.json", "nhan_tuong_lieu_trang.json",
                  "nhan_tuong_do_hinh.json", "nhantuong_ngu_hanh_va_co_thu.json", "tuong_do_anh_kb.json",
                  "chi_tay_kb.json", "chi_tay_tay_kb.json", "chitay_phuong_tay_kinh_dien.json")},
-    **{f: {"kieu": "chu_du_an", "ngay": "2026-12-21", "bao_cao": "docs/soat/2026-12-tarot.md",
+    **{f: {**_uq("2026-12-21", "docs/soat/2026-12-tarot.md", "duyet10", ""), "vong": 3,
            "doi_chieu_voi": ["tarot_waite_1910.json", "tarot_mathers_1888.json", "tarot_book_t.json"],
-           "ghi_chu": "DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo" + g}
+           "ghi_chu": "DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo" + g}
        for f, g in (("tarot_kb.json", ""),
                     ("tarot_greer_nguoc.json", "; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu"))},
+    # DUYET-8 (#539) Thần số: vòng 1 sáu lượt hai vai, vòng 2 phản biện + tìm bằng chứng (báo cáo 2026-12-thanso.md); ba tệp
+    # không có câu đổi (thanso_chi_so_phu, thanso_noi_dau, thanso_do_thi) Claude đọc lại toàn bộ chuỗi hiện ở DUYET-11.
+    **{f: _uq("2026-12-21", "docs/soat/2026-12-thanso.md", "duyet11", "DUYET-8: soát hai vai (người xem + chuyên gia)")
+       for f in ("thanso_meanings.json", "thanso_depth.json", "thanso_chaldean.json", "thanso_cap_so.json",
+                 "thanso_chi_so_phu.json", "thanso_bieu_do.json", "thanso_chan_dung.json", "thanso_linh_vuc.json",
+                 "thanso_quan_he.json", "thanso_giai_thich.json", "thanso_doi_chieu.json", "thanso_ban_do.json",
+                 "thanso_hom_nay.json", "thanso_noi_dau.json", "thanso_xu_ly.json", "thanso_do_thi.json",
+                 "thanso_phillips_kb.json", "bo_sung_so.json", "bo_sung_so_kep.json", "bo_sung_cap_so.json",
+                 "bo_sung_nghe.json", "bo_sung_tinh_yeu.json", "bo_sung_nam_ca_nhan.json", "bo_sung_no_nghiep.json")},
     **{f: {"kieu": "khong_xet", "ghi_chu": g} for f, g in (
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),

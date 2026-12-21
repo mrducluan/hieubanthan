@@ -276,20 +276,20 @@
 Sổ duyệt tách khỏi mức ở trên: mức nói lời truy được về đâu, sổ duyệt nói lời AI viết đã có người đọc chưa. Không
 mức nào là "đã thẩm định" của chuyên gia.
 
-| Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
-|---|---|---|---|---|---|---|
-| Bát tự | 6 |  |  |  | 8 |  |
-| Tử vi | 13 |  |  |  | 9 |  |
-| Kinh Dịch | 5 |  | 1 |  |  | 3 |
-| Phong thuỷ | 10 | 1 |  |  |  |  |
-| Nhân tướng | 11 |  |  |  |  |  |
-| Tarot | 3 |  |  |  |  |  |
-| Kỳ Môn |  |  |  |  | 2 |  |
-| Chiêm tinh | 12 |  |  |  |  |  |
-| Thần số | 3 |  |  |  | 24 |  |
-| Lịch · tuổi · tập quán | 3 |  |  |  | 6 |  |
-| Liên mảng · kỹ thuật | 11 |  |  |  | 9 | 7 |
-| **Tổng** | 77 | 1 | 1 | 0 | 58 | 10 |
+| Mảng | Chủ dự án đọc duyệt | Chủ dự án duyệt một phần | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | Máy soát nội dung, chủ dự án duyệt mẫu | Máy soát luật, chủ dự án duyệt mẫu | Chưa duyệt | Không xét |
+|---|---|---|---|---|---|---|---|
+| Bát tự | 6 |  |  |  |  | 8 |  |
+| Tử vi | 12 |  | 1 |  |  | 9 |  |
+| Kinh Dịch |  |  | 5 | 1 |  |  | 3 |
+| Phong thuỷ |  | 1 | 10 |  |  |  |  |
+| Nhân tướng | 1 |  | 10 |  |  |  |  |
+| Tarot | 1 |  | 2 |  |  |  |  |
+| Kỳ Môn |  |  |  |  |  | 2 |  |
+| Chiêm tinh | 12 |  |  |  |  |  |  |
+| Thần số | 3 |  | 24 |  |  |  |  |
+| Lịch · tuổi · tập quán | 3 |  |  |  |  | 6 |  |
+| Liên mảng · kỹ thuật | 8 |  | 3 |  |  | 9 | 7 |
+| **Tổng** | 46 | 1 | 55 | 1 | 0 | 34 | 10 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -319,7 +319,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_hai_nguoi_kb.json` | Chưa duyệt |  |  |
 | Tử vi | `tuvi_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
 | Tử vi | `tuvi_luan_hoi_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
-| Tử vi | `tuvi_phi_hoa_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
+| Tử vi | `tuvi_phi_hoa_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-16: «làm tiếp tuvi_phi_hoa_kb (248 câu), chu_y_kb (35) và suc_khoe_kb (27) đi em, nhớ review QC kỹ cho anh và duyệt luôn cho anh»; 2 vòng soát; báo cáo `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` |
 | Tử vi | `tuvi_phi_hoa_luong_672.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-15 | DUYET-3: sáu lượt soát vòng 1 + một lượt phản biện vòng 2; chủ dự án đọc bảng 79 câu đổi, rồi báo đã đọc trọn ~6.100 chuỗi của ba tệp gốc và duyệt 2026-12-15 |
 | Tử vi | `tuvi_sao_luu_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-7: máy soát nội dung (đối chiếu Toàn Thư) + vòng 2; chủ dự án đọc bảng câu đổi và duyệt hết |
@@ -329,40 +329,40 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Tử vi | `tuvi_trung_chau_cung.json` | Chủ dự án đọc duyệt | 2026-11-30 | CD-C2: 660 mục Trung Châu theo cung |
 | Tử vi | `tuvi_tu_van_thai_tue.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
 | Tử vi | `tuvi_y_bo_sung.json` | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-5: soát câu hiện trong chương trả Sao — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; chủ dự án đọc bảng câu đổi và duyệt 2026-12-16 (giữ hai câu Trung Châu, giữ luật chấm nhãn) |
-| Kinh Dịch | `bo_sung_que.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `bo_sung_que.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-kinhdich.md` |
 | Kinh Dịch | `kinhdich_dich_lam.json` | Không xét |  | nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt |
-| Kinh Dịch | `kinhdich_doi_song.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Kinh Dịch | `kinhdich_hao.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `kinhdich_doi_song.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-kinhdich.md` |
+| Kinh Dịch | `kinhdich_hao.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-kinhdich.md` |
+| Kinh Dịch | `kinhdich_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-kinhdich.md` |
 | Kinh Dịch | `kinhdich_legge.json` | Không xét |  | nguyên văn Legge 1882 |
-| Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Kinh Dịch | `kinhdich_luc_hao_thuc_chien.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-kinhdich.md` |
 | Kinh Dịch | `kinhdich_tra_loi.json` | Máy soát nội dung, chủ dự án duyệt mẫu (mẫu 3%) | 2026-12-15 | ĐO-7: 52 câu sach_cau_truc chủ dự án đọc; phần còn lại (384 nhãn hào, khuôn câu, Thế–Ứng, dụng thần theo việc, sách xưa theo việc) hai agent soát theo chữ đoán / kho nguồn, Claude sửa 8 nhãn + 15 câu, chủ dự án duyệt trước 2026-12-15 («làm tiếp đi em, anh duyệt nhé»); bản Anh en/ chủ dự án duyệt 2026-12-15; báo cáo `docs/soat/2026-12-kinhdich_tra_loi.md`; gốc chưa soát: `tu_dien.json` |
 | Kinh Dịch | `kinhdich_truyen_nghia.json` | Không xét |  | bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI |
-| Phong thuỷ | `bo_sung_dau_hieu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `bo_sung_dau_hieu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
 | Phong thuỷ | `doanh_chu_mat_bang_kb.json` | Chủ dự án duyệt một phần | 2026-12-03 | CN-BV: chỉ các khoá thêm ở đợt Cẩm nang bản vẽ; phần MB-1 chưa duyệt |
-| Phong thuỷ | `phongthuy_cung_menh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_do_thi.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_doi_song.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_huyen_khong.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_tam_yeu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `chi_tay_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `chi_tay_tay_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhan_tuong_do_hinh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhan_tuong_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhan_tuong_lieu_trang.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhan_tuong_sach_ghi.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
-| Nhân tướng | `tuong_do_anh_kb.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Phong thuỷ | `phongthuy_cung_menh.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_do_thi.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_doi_song.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_hoi_gi_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_huyen_khong.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_sach_ghi.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_tam_yeu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Phong thuỷ | `phongthuy_tham_thi_trach_van.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-phongthuy.md` |
+| Nhân tướng | `chi_tay_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `chi_tay_tay_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `chitay_phuong_tay_kinh_dien.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhan_tuong_do_hinh.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhan_tuong_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhan_tuong_kieu_hinh.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhan_tuong_lieu_trang.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `nhantuong_ngu_hanh_va_co_thu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
+| Nhân tướng | `tuong_do_anh_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-nhantuong.md` |
 | Nhân tướng | `tuong_menh_doi_chieu_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
 | Tarot | `tarot_an_phu_nguoc_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Tarot | `tarot_greer_nguoc.json` | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu |
-| Tarot | `tarot_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-21 | DUYET-10: chủ dự án giao duyệt khi giao việc; bảng câu đổi ở báo cáo |
+| Tarot | `tarot_greer_nguoc.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-tarot.md` |
+| Tarot | `tarot_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-10: ba vòng soát hai vai; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-21: «Làm tiếp các KB và duyệt cho anh»; 3 vòng soát; báo cáo `docs/soat/2026-12-tarot.md` |
 | Kỳ Môn | `ky_mon_bi_kip_cuu_don.json` | Chưa duyệt |  |  |
 | Kỳ Môn | `ky_mon_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Chiêm tinh | `chiem_tinh_cap_goc_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
@@ -377,33 +377,33 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | `chiem_tinh_noi_bat_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
 | Chiêm tinh | `chiem_tinh_transit_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | CT-DB · CT-NB · CT-NT |
 | Chiêm tinh | `chiem_tinh_van_han_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Thần số | `bo_sung_cap_so.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_nam_ca_nhan.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_nghe.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_no_nghiep.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_so.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_so_kep.json` | Chưa duyệt |  |  |
-| Thần số | `bo_sung_tinh_yeu.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_ban_do.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_bieu_do.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_cap_so.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_chaldean.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_chan_dung.json` · **gốc** | Chưa duyệt |  |  |
-| Thần số | `thanso_chi_so_phu.json` | Chưa duyệt |  |  |
+| Thần số | `bo_sung_cap_so.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_nam_ca_nhan.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_nghe.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_no_nghiep.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_so.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_so_kep.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `bo_sung_tinh_yeu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_ban_do.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_bieu_do.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_cap_so.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_chaldean.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_chan_dung.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_chi_so_phu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
 | Thần số | `thanso_chi_so_ten.json` | Chủ dự án đọc duyệt | 2026-12-05 | TS-TEN |
 | Thần số | `thanso_da_phai_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Thần số | `thanso_depth.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_do_thi.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_doi_chieu.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_giai_thich.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_hom_nay.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_linh_vuc.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_meanings.json` · **gốc** | Chưa duyệt |  |  |
-| Thần số | `thanso_noi_dau.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_phillips_kb.json` | Chưa duyệt |  |  |
-| Thần số | `thanso_quan_he.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_depth.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_do_thi.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_doi_chieu.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_giai_thich.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_hom_nay.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_linh_vuc.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_meanings.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_noi_dau.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_phillips_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
+| Thần số | `thanso_quan_he.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
 | Thần số | `thanso_sach_co_dien.json` | Chủ dự án đọc duyệt | 2026-12-15 | ĐO-7: chủ dự án giao soát lời Việt và duyệt luôn (không để nháp AI); bản Anh do agent đọc như người bản xứ soát, chủ dự án duyệt 2026-12-15 |
-| Thần số | `thanso_xu_ly.json` | Chưa duyệt |  |  |
+| Thần số | `thanso_xu_ly.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-21 | DUYET-8: soát hai vai (người xem + chuyên gia); uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-thanso.md` |
 | Lịch · tuổi · tập quán | `gia_dinh_kb.json` | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Lịch · tuổi · tập quán | `ke_hoach_thang_kb.json` | Chưa duyệt |  |  |
@@ -415,7 +415,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` · **gốc** | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` | Chưa duyệt |  |  |
-| Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-16: «làm tiếp tuvi_phi_hoa_kb (248 câu), chu_y_kb (35) và suc_khoe_kb (27) đi em, nhớ review QC kỹ cho anh và duyệt luôn cho anh»; 2 vòng soát; báo cáo `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `co_van_tam_tai_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
 | Liên mảng · kỹ thuật | `doanh_chu_cam_nang_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |
@@ -425,14 +425,14 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `goc_nhin.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `goi_y_cheo_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `hoan_canh_kb.json` | Chủ dự án đọc duyệt | 2026-12-03 | EN-2 mục 5 + HC-2 / 2b / 2c |
-| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chủ dự án đọc duyệt | 2026-12-16 | CUA-TRE: chủ dự án giao Claude quyết theo cách chuyên gia dùng và duyệt khi giao việc («tùy em quyết định … xanh thì merge»); lời chỉ nói lại cụm người lớn sang tuổi đi học |
+| Liên mảng · kỹ thuật | `loi_tre_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-16 | CUA-TRE: Claude quyết theo cách chuyên gia dùng; lời chỉ nói lại cụm người lớn sang tuổi đi học; uỷ quyền 2026-12-16: «làm theo hướng có lợi cho users, … tùy em quyết định nhé, làm xong xanh thì merge cho anh»; 2 vòng soát; báo cáo `docs/soat/2026-12-cua-tre.md` |
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |
-| Liên mảng · kỹ thuật | `suc_khoe_kb.json` · **gốc** | Chủ dự án đọc duyệt | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; chủ dự án giao duyệt luôn khi giao việc 2026-12-16 (bảng câu đổi ở báo cáo) |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` · **gốc** | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-16: «làm tiếp tuvi_phi_hoa_kb (248 câu), chu_y_kb (35) và suc_khoe_kb (27) đi em, nhớ review QC kỹ cho anh và duyệt luôn cho anh»; 2 vòng soát; báo cáo `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` |
 | Liên mảng · kỹ thuật | `ten_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `tham_dinh.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `thuat_ngu_en.json` | Không xét |  |  |
@@ -448,23 +448,23 @@ trước. Tệp dẫn xuất đã soát mà gốc chưa soát thì dòng của n
 
 | Nhóm | Tệp gốc | Duyệt |
 |---|---|---|
-| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chủ dự án đọc duyệt |
-| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chủ dự án đọc duyệt |
+| Liên mảng · kỹ thuật | `suc_khoe_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Liên mảng · kỹ thuật | `chu_y_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
 | Liên mảng · kỹ thuật | `tu_dien.json` | Chưa duyệt |
 | Tử vi | `tuvi_kb.json` | Chủ dự án đọc duyệt |
 | Tử vi | `tuvi_cach_cuc.json` | Chủ dự án đọc duyệt |
 | Tử vi | `tuvi_sach_ghi.json` | Chủ dự án đọc duyệt |
 | Bát tự | `battu_kb.json` | Chủ dự án đọc duyệt |
 | Bát tự | `battu_sach_ghi.json` | Chủ dự án đọc duyệt |
-| Kinh Dịch | `kinhdich_kb.json` | Chủ dự án đọc duyệt |
-| Kinh Dịch | `kinhdich_hao.json` | Chủ dự án đọc duyệt |
-| Phong thuỷ | `phongthuy_kb.json` | Chủ dự án đọc duyệt |
-| Phong thuỷ | `phongthuy_sach_ghi.json` | Chủ dự án đọc duyệt |
-| Nhân tướng | `nhan_tuong_kb.json` | Chủ dự án đọc duyệt |
-| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chủ dự án đọc duyệt |
-| Tarot | `tarot_kb.json` | Chủ dự án đọc duyệt |
-| Thần số | `thanso_meanings.json` | Chưa duyệt |
-| Thần số | `thanso_chan_dung.json` | Chưa duyệt |
+| Kinh Dịch | `kinhdich_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Kinh Dịch | `kinhdich_hao.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Phong thuỷ | `phongthuy_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Phong thuỷ | `phongthuy_sach_ghi.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Nhân tướng | `nhan_tuong_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Nhân tướng | `nhan_tuong_sach_ghi.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Tarot | `tarot_kb.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Thần số | `thanso_meanings.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
+| Thần số | `thanso_chan_dung.json` | Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu |
 | Kỳ Môn | `ky_mon_kb.json` | Chưa duyệt |
 | Lịch · tuổi · tập quán | `hoang_lich_kb.json` | Chưa duyệt |
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` | Chưa duyệt |

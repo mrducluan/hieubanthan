@@ -117,7 +117,7 @@ def test_so_duyet_hop_le():
     for tep, x in do_tin.DUYET.items():
         assert tep in do_tin.SO, f"{tep}: sổ duyệt ghi tệp không có trong sổ độ tin"
         assert x["kieu"] in do_tin.KIEU_DUYET, tep
-        if x["kieu"] in ("chu_du_an", "chu_du_an_mot_phan", *do_tin.KIEU_MAY):
+        if x["kieu"] in ("chu_du_an", "chu_du_an_mot_phan", "uy_quyen", *do_tin.KIEU_MAY):
             assert re.fullmatch(r"20\d\d-\d\d-\d\d", x.get("ngay") or ""), f"{tep}: duyệt phải có ngày"
         if x["kieu"] == "chu_du_an_mot_phan":
             assert x.get("ghi_chu"), f"{tep}: duyệt một phần phải ghi phần nào"
@@ -133,7 +133,7 @@ def test_so_duyet_hop_le():
 
 def test_tep_ky_thuat_khong_xet_tep_khac_mac_dinh_chua_duyet():
     assert do_tin.duyet("ngay_cap_nhat.json")["kieu"] == "khong_xet"
-    assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", *do_tin.KIEU_MAY, "chu_du_an")
+    assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", *do_tin.KIEU_MAY, "chu_du_an", "uy_quyen")
     assert do_tin.duyet("hoan_canh_kb.json") == {"kieu": "chu_du_an", "ngay": "2026-12-03", "ghi_chu": "EN-2 mục 5 + HC-2 / 2b / 2c"}
     # tệp he_thong không được ghi là đã duyệt lời (không có lời để duyệt)
     for tep, x in do_tin.DUYET.items():
@@ -150,3 +150,38 @@ def test_kho_goc_co_trong_so_va_bao_cao_ghi_goc_chua_soat():
     assert "tuvi_kb.json" not in do_tin.goc_chua_soat("tuvi_kb.json")          # không tự kể mình
     for g in do_tin.goc_chua_soat("tuvi_doi_song_kb.json"):
         assert do_tin.duyet(g)["kieu"] == "chua"
+
+
+# ---- DUYET-11: chủ dự án uỷ quyền máy duyệt — chỉ ghi được khi tệp ĐẠT mọi yêu cầu máy kiểm
+
+from scripts import do_tin_kb  # noqa: E402
+
+def test_uy_quyen_moi_dong_dat_yeu_cau():
+    dong = [t for t, x in do_tin.DUYET.items() if x["kieu"] == "uy_quyen"]
+    assert dong, "chưa có dòng uỷ quyền nào"
+    loi = {t: do_tin_kb.yeu_cau_uy_quyen(t) for t in dong}
+    assert not {t: v for t, v in loi.items() if v}, loi
+
+
+def test_uy_quyen_bat_duoc_dong_thieu():
+    goc = dict(do_tin.DUYET)
+    try:
+        do_tin.DUYET["_thu.json"] = {"kieu": "uy_quyen", "ngay": "2026-12-01", "uy_quyen": "duyet11", "vong": 1,
+                                     "bao_cao": "docs/soat/2026-12-thanso.md"}
+        loi = do_tin_kb.yeu_cau_uy_quyen("_thu.json")
+        assert "chưa đủ hai vòng soát" in loi
+        assert "ghi duyệt trước ngày được uỷ quyền" in loi
+        assert "báo cáo soát không nêu tên tệp" in loi
+        do_tin.DUYET["_thu.json"] = {"kieu": "uy_quyen", "ngay": "2026-12-21", "uy_quyen": "khong_co", "vong": 2,
+                                     "bao_cao": "docs/soat/khong-co.md"}
+        loi = do_tin_kb.yeu_cau_uy_quyen("_thu.json")
+        assert "thiếu lời uỷ quyền của chủ dự án" in loi and "không thấy báo cáo soát" in loi
+    finally:
+        do_tin.DUYET.clear()
+        do_tin.DUYET.update(goc)
+
+
+def test_uy_quyen_khong_che_dong_chu_du_an_that():
+    """Tệp chủ dự án tự đọc vẫn là `chu_du_an` — uỷ quyền không ghi đè lời 'anh đã đọc'."""
+    for t in ("tuvi_doi_song_kb.json", "tuvi_kb.json", "battu_kb.json", "tuvi_sao_luu_kb.json", "hoan_canh_kb.json"):
+        assert do_tin.duyet(t)["kieu"] == "chu_du_an", t
