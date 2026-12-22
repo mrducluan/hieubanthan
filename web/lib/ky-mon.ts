@@ -65,7 +65,9 @@ export interface GioNgayKM {
 export interface NgayKM {
   ngay: string; gio: GioNgayKM[]; cach_dung: string; ten_hien?: TenHien; hop_menh?: { gio: string[]; loi: string };
   viec?: { ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; loi?: string;
-    gio_tot: { chi: string; khung: string; luc: string; phuong: string; cua: string; noi_bat: boolean; ban_dem: boolean; loi: string }[] };
+    gio_tot: { chi: string; khung: string; luc: string; phuong: string; cua: string; noi_bat: boolean; ban_dem: boolean; loi: string }[];
+    /** Giờ có cửa mức vừa mà sách ghi đúng việc (Đỗ, Cảnh) — engine cũ chưa có. */
+    gio_vua?: { chi: string; khung: string; luc: string; phuong: string; cua: string; loi: string }[]; loi_vua?: string };
 }
 export interface MucDanhMucKM { ma: string; ten: string; han?: string; hanh?: string; loai?: string; tom?: string; loi: string; nen?: string; tranh?: string; dieu_kien?: string; ten_khac?: string; sach: string | null }
 export interface DanhMucKM {

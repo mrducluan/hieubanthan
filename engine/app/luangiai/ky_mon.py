@@ -214,6 +214,14 @@ def _chon_huong(doc: dict, viec: str) -> dict | None:
     return min(ung, key=lambda h: (_XEP[h["muc"]], not h["noi_bat"], uu_tien.index(h["cua"]["ma"])))
 
 
+def _huong_vua(doc: dict, viec: str) -> dict | None:
+    """Hướng có cửa mức vừa (Đỗ / Cảnh) mà sách ghi đúng việc này. Không lấy khi hướng vướng hoặc cả giờ ở thế nên chậm."""
+    if any(c["ma"] in GIO_CHAM for c in doc["cach_gio"]):
+        return None
+    uu_tien = kb.phan("viec")[viec]["cua"]
+    return next((h for h in doc["huong"] if h["cua"]["ma"] in uu_tien and h["cua"]["loai"] == "binh" and h["muc"] == "binh"), None)
+
+
 def _chuyen_nghia(v: dict) -> dict:
     """Lời sách xưa của việc đọc cho ngày nay (kho chuyển nghĩa dùng chung): khái niệm cổ → việc đời nay của lĩnh vực."""
     lv = v.get("linh_vuc")
@@ -254,7 +262,7 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
              huong_hop: list[str] | None = None) -> dict:
     """Mười ba khung giờ của một ngày: mức của giờ, hướng thuận, thế hiếm; có `viec` thì thêm các giờ hợp việc ấy."""
     hop = _kiem_huong_hop(huong_hop)
-    gio, tot = [], []
+    gio, tot, vua = [], [], []
     for t, khung in moc_gio(ngay):
         ban = km.lap_ban(t, utc=utc, phep=phep, gio_ty=gio_ty)
         d = doc_gio(ban)
@@ -268,6 +276,10 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
             if h is not None and h["muc"] == "thuan":
                 muc["viec"] = {"phuong": h["phuong"], "cua": h["cua"]["ten"], "noi_bat": h["noi_bat"], "ky": h["ky"]}
                 tot.append(muc)
+            elif "05" <= muc["luc"][:2] < "23" and (hv := _huong_vua(d, viec)):
+                vua.append({"chi": muc["chi"], "khung": khung, "luc": muc["luc"], "phuong": hv["phuong"], "cua": hv["cua"]["ten"],
+                            "loi": kb.mau("viec_gio").format(gio=_g(muc["chi"]), khung=khung, phuong=_h(hv["phuong"]),
+                                                             cua=hv["cua"]["ten"], kem="")})
         if huong_hop is not None:
             muc["hop_menh"] = [p for p in d["huong_thuan"] if p in hop]
         gio.append(muc)
@@ -286,6 +298,10 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
                                        gio=_g(m["chi"]), khung=m["khung"], phuong=_h(m["viec"]["phuong"]), cua=m["viec"]["cua"],
                                        kem=kb.mau("kem_ky").format(ky=_ds_can(m["viec"]["ky"])) if m["viec"]["noi_bat"] and m["viec"]["ky"] else "")}
                                   for m in tot[:4]]}
+        # Danh sách RIÊNG (không trộn vào `gio_tot`): Cẩm nang khai trương, Cố vấn, thông báo chỉ lấy giờ thật thuận.
+        kq["viec"]["gio_vua"] = vua[:2]
+        if vua:
+            kq["viec"]["loi_vua"] = kb.mau("viec_gio_vua").format(cua=vua[0]["cua"])
         if not tot:
             kq["viec"]["loi"] = kb.mau("viec_ngay_khong")
     return kq

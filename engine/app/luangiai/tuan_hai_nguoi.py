@@ -71,7 +71,7 @@ def _lop_ngay(n: dict, c: dict, tt: dict, qh: dict | None, t_tuoi: dict | None, 
     kl = k["lich"]
     # "Chậm" chỉ khi sách lịch khuyên hoãn MỌI việc (诸事不宜). Ngày kiêng dân gian / chỉ làm việc ở mục Nên là ngày BÌNH
     # THƯỜNG có lời nhắc — nếu gọi cả nhóm này là "chậm" thì ~40 % số ngày mang nhãn chậm, nhãn mất nghĩa và thành doạ.
-    if "诸事不宜" in c["ky"]:
+    if hl.hoan_het(c):
         lich_muc, lich_cau = "cham", kl["hoan"]
     elif n["kieng"]:
         lich_muc, lich_cau = "binh", kl["kieng"].format(ky=", ".join(lh.ds("ky_dan_gian", tt["ky_dan_gian"])))
@@ -143,7 +143,7 @@ def tuan(ngay: int, thang: int, nam: int, ngay_xem: dt.date, gioi_tinh: str | No
                    "tuoi_ten": qh["ten"] if qh else None, "tuoi_nghia": qh["nghia"] if qh else None,
                    "kieng": bool(tt["ky_dan_gian"]), "vuong": (qh["ma"] if qh else None) in VUONG_TUOI,
                    # Sách lịch khuyên hoãn mọi việc / chỉ làm việc ghi ở mục Nên → không gợi ý làm việc gì vào ngày này.
-                   "hoan": "诸事不宜" in c["ky"] or "馀事勿取" in c["nghi"], "co_viec_tot": "tot" in lon,
+                   "hoan": hl.hoan_het(c) or "馀事勿取" in c["nghi"], "co_viec_tot": "tot" in lon,
                    "da_qua": d < ngay_xem, "hom_nay": d == ngay_xem})
     k = _kb()["tuan"]
     t_tuoi = hl.tuoi(nam, thang, ngay)

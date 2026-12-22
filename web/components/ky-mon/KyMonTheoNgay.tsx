@@ -81,6 +81,12 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
           </ul>
         ) : <p className="mt-3 text-sm text-fg-muted">{n.viec.loi}</p>
       )}
+      {n?.viec && dungViec && (n.viec.gio_vua?.length ?? 0) > 0 && (
+        <div className="mt-3 text-sm text-fg-muted" data-testid="km-gio-vua">
+          <p>{n.viec.loi_vua}</p>
+          <ul className="mt-1.5 space-y-1.5">{n.viec.gio_vua!.map((g) => <li key={g.luc}>{g.loi}</li>)}</ul>
+        </div>
+      )}
       {n?.viec?.ranh_gioi && <p className="mt-2 text-xs text-fg-faint">{n.viec.ranh_gioi}</p>}
       <p className="mt-3 text-xs text-fg-faint">{n?.cach_dung} {t.hn_nhip}{" "}
         <Link href={duong("/ky-mon")} className="text-gold hover:underline">{t.tn_la_ban}</Link></p>

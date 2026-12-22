@@ -59,9 +59,15 @@ def nghi_ky_hien(c: dict) -> tuple[list[str], list[str]]:
     return nghi, ky
 
 
+def hoan_het(c: dict) -> bool:
+    """Sách ghi «mọi việc không nên» — bảng gốc có ngày để lời này ở cột Nên (vd ngày Bính Tý tháng Thìn: 20 mục Nên lẫn lời
+    hoãn). Hai lời trái nhau trong cùng một ngày thì theo lời dè dặt: không gọi ngày ấy là tốt cho việc nào."""
+    return HOAN_HET in c["nghi"] or HOAN_HET in c["ky"]
+
+
 def chi_lam_muc_nen(c: dict) -> bool:
     """Sách chỉ khuyên làm các việc ghi ở mục Nên (để câu trả lời nhanh nói thành câu riêng)."""
-    return HOAN_KHAC in c["nghi"] and HOAN_HET not in [*c["nghi"], *c["ky"]] and bool(nghi_ky_hien(c)[0])
+    return HOAN_KHAC in c["nghi"] and not hoan_het(c) and bool(nghi_ky_hien(c)[0])
 
 
 def _phuong(ma: str) -> str:
@@ -120,7 +126,7 @@ def _danh_gia_viec(c: dict, viec: dict) -> str:
     if ma & set(c["ky"]) or c["truc"] in viec["tranh_truc"] or set(c["ky_dan_gian"]) & set(viec["tranh_dan_gian"]):
         return "tranh"
     # 诸事不宜: sách khuyên hoãn mọi việc lớn · 馀事勿取: chỉ làm việc ghi ở mục Nên, việc khác để ngày khác.
-    if "诸事不宜" in c["ky"] or ("馀事勿取" in c["nghi"] and not (ma & set(c["nghi"]))):
+    if hoan_het(c) or ("馀事勿取" in c["nghi"] and not (ma & set(c["nghi"]))):
         return "tranh"
     if ma & set(c["nghi"]):
         return "tot"
@@ -204,7 +210,7 @@ def _tom_tat(d: dt.date, c: dict) -> dict:
             "nhan_tap_quan": [KB["nhan_tap_quan"][k]["ten"] for k in c.get("nhan_tap_quan", [])],
             # "Ngày đẹp" chung (RULES ở engine, web chỉ hiển thị): hoàng đạo + trực tốt + không rơi ngày kỵ dân gian.
             "dep": bool(c["hoang_dao"] and c["truc"] in TRUC_TOT and not c["ky_dan_gian"]
-                        and "馀事勿取" not in c["nghi"] and "诸事不宜" not in c["ky"])}
+                        and "馀事勿取" not in c["nghi"] and not hoan_het(c))}
 
 
 def ngay_tot_gan(d: dt.date, viec: str | None = None, t: dict | None = None, so_ngay: int = 30) -> dict | None:
@@ -219,7 +225,7 @@ def ngay_tot_gan(d: dt.date, viec: str | None = None, t: dict | None = None, so_
             if can_hoang_dao and not c["hoang_dao"]:
                 continue
             ok = _danh_gia_viec(c, v) == "tot" if v else (c["truc"] in TRUC_TOT and not c["ky_dan_gian"]
-                                                         and "馀事勿取" not in c["nghi"] and "诸事不宜" not in c["ky"])
+                                                         and "馀事勿取" not in c["nghi"] and not hoan_het(c))
             if ok:
                 return {**tom_tat(x), "con_ngay": i, **({"viec": v["ten"]} if v else {})}
         if not v:
@@ -242,7 +248,7 @@ def _ly_do(c: dict, v: dict) -> list[str]:
         ra.append(f"trực {KB['truc'][c['truc']]['ten']} — sách lịch khuyên tránh việc này")
     for k in (k for k in c["ky_dan_gian"] if k in v["tranh_dan_gian"]):    # theo thứ tự của ngày — không lặp qua set
         ra.append(f"ngày {KB['ky_dan_gian'][k]['ten']} — dân gian thường tránh")
-    if "诸事不宜" in c["ky"]:
+    if hoan_het(c):
         ra.append("sách lịch khuyên hoãn mọi việc lớn trong ngày này")
     elif "馀事勿取" in c["nghi"] and not (ma & set(c["nghi"])):
         ra.append("sách lịch khuyên chỉ làm các việc ghi ở mục Nên, việc này nên hoãn sang ngày khác")
@@ -275,7 +281,7 @@ def _viec_lon(c: dict) -> list[dict]:
             if c["truc"] in v["tranh_truc"]:
                 ly.append(f"trực {KB['truc'][c['truc']]['ten']} sách khuyên tránh việc này")
             ly += [f"ngày {KB['ky_dan_gian'][k]['ten']}" for k in c["ky_dan_gian"] if k in v["tranh_dan_gian"]]
-            if "诸事不宜" in c["ky"]:
+            if hoan_het(c):
                 ly.append("sách khuyên hoãn mọi việc lớn")
             elif not ly and "馀事勿取" in c["nghi"]:
                 ly.append("sách chỉ khuyên làm các việc ghi ở mục Nên")

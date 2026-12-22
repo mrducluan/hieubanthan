@@ -278,6 +278,20 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 </>
               )}
               {ngay.viec?.loi && <p className="mt-3 text-sm text-fg-muted">{ngay.viec.loi}</p>}
+              {(ngay.viec?.gio_vua?.length ?? 0) > 0 && (
+                <div className="mt-3 text-sm text-fg-muted" data-testid="km-gio-vua">
+                  <p>{ngay.viec!.loi_vua}</p>
+                  <ul className="mt-1.5 space-y-1">
+                    {ngay.viec!.gio_vua!.map((g) => (
+                      <li key={g.luc}>
+                        <button type="button" className="text-left underline decoration-line underline-offset-4 hover:text-gold"
+                          onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_vua" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
+                          {g.loi}</button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {((d.viec.chuyen_nghia?.length ?? 0) > 0 || d.viec.sach) && (
                 <details className="mt-3 rounded-xl border border-line/60 bg-bg/40 p-3 text-sm" data-testid="km-chuyen-nghia">
                   <summary className="cursor-pointer text-fg">{t.sach_viec_hoi}</summary>
