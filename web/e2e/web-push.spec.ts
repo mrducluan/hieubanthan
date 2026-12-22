@@ -247,7 +247,7 @@ test("GĐ2: Hôm nay — ý định hôm qua (trên máy) được hỏi lại m
   await page.route("/api/kiem-chung", async (r) => { gui = r.request().postDataJSON(); await r.fulfill({ json: { ok: true, da_luu: true } }); });
   await page.reload();
   const k = page.getByTestId("hoi-hom-qua");
-  await expect(k).toContainText("gặp gỡ: nhịp thuận");
+  await expect(k).toContainText("“gặp gỡ”: nhịp thuận");
   await k.getByRole("button", { name: "Đúng với mình" }).click();
   await expect(k).toContainText("Cảm ơn bạn");
   await expect.poll(() => gui).toEqual({ loai: "doi_song", mau: "ds.hn.gap_go.thuan.n6", phai: "pitago", ket_qua: "dung" });
