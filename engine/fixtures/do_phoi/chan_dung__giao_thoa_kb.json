@@ -1,0 +1,204 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "chan_dung",
+"cau": {
+"mau/can_cu": [
+939,
+149,
+0
+],
+"mau/cau_tu_soi": [
+1000,
+150,
+0
+],
+"mau/cung_mang/can_bang/huong_xu_ly": [
+5,
+1,
+0
+],
+"mau/cung_mang/can_bang/noi_dung": [
+5,
+1,
+0
+],
+"mau/cung_mang/can_bang/tieu_de": [
+5,
+1,
+0
+],
+"mau/cung_mang/can_chu_dong/huong_xu_ly": [
+1,
+1,
+0
+],
+"mau/cung_mang/can_chu_dong/noi_dung": [
+163,
+25,
+0
+],
+"mau/cung_mang/can_chu_dong/tieu_de": [
+11,
+3,
+0
+],
+"mau/cung_mang/hon_hop/huong_xu_ly": [
+46,
+9,
+0
+],
+"mau/cung_mang/hon_hop/noi_dung": [
+58,
+9,
+0
+],
+"mau/cung_mang/hon_hop/tieu_de": [
+46,
+9,
+0
+],
+"mau/cung_mang/khong_ro/huong_xu_ly": [
+523,
+121,
+0
+],
+"mau/cung_mang/khong_ro/noi_dung": [
+523,
+121,
+0
+],
+"mau/cung_mang/thuan/huong_xu_ly": [
+10,
+2,
+0
+],
+"mau/cung_mang/thuan/noi_dung": [
+10,
+2,
+0
+],
+"mau/cung_mang/thuan/tieu_de": [
+10,
+2,
+0
+],
+"mau/cung_mon/can_chu_dong/huong_xu_ly": [
+1,
+1,
+0
+],
+"mau/cung_mon/can_chu_dong/noi_dung": [
+1,
+1,
+0
+],
+"mau/cung_mon/can_chu_dong/tieu_de": [
+1,
+1,
+0
+],
+"mau/cung_mon/thuan/huong_xu_ly": [
+15,
+0,
+0
+],
+"mau/cung_mon/thuan/noi_dung": [
+15,
+0,
+0
+],
+"mau/cung_mon/thuan/tieu_de": [
+15,
+0,
+0
+],
+"mau/khong_du": [
+2,
+1,
+0
+],
+"mau/lech/huong_xu_ly": [
+804,
+131,
+0
+],
+"mau/lech/noi_dung": [
+804,
+131,
+0
+],
+"mau/lech/noi_dung_cung_mon": [
+804,
+131,
+0
+],
+"mau/tieu_de_dien_dat": [
+0,
+0,
+0
+],
+"mau/tom_tat": [
+1000,
+150,
+0
+],
+"mau/tom_tat_cung_mon": [
+11,
+0,
+0
+],
+"mau/tom_tat_khong_gap": [
+426,
+24,
+0
+],
+"mon/battu/mat": [
+969,
+127,
+0
+],
+"mon/chan_dung/mat": [
+0,
+0,
+0
+],
+"mon/kinhdich/mat": [
+0,
+0,
+0
+],
+"mon/nhantuong/mat": [
+398,
+0,
+0
+],
+"mon/phongthuy/mat": [
+0,
+0,
+0
+],
+"mon/tarot/mat": [
+0,
+0,
+0
+],
+"mon/tgt/mat": [
+0,
+0,
+0
+],
+"mon/thanso/mat": [
+0,
+0,
+0
+],
+"mon/tuvi/mat": [
+969,
+127,
+0
+]
+},
+"ngan": 39,
+"so_la": 1000,
+"so_tre": 150
+}

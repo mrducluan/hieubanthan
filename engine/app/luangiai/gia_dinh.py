@@ -22,11 +22,13 @@ from app.config import CALENDAR_MERIDIAN_TZ as TZ
 from app.kb import nap
 
 TOI_DA = 8
+HOC_NGHE = (12, 30)          # DUYET-13: mảng "Học hành, nghề nghiệp" chỉ khi người con ở tuổi chọn trường, chọn nghề
 VAI = ("ban_than", "vo_chong", "con", "bo", "me", "anh_chi", "em", "ong_ba", "chau", "bo_me_ben_kia", "con_dau_re",
        "nguoi_cung_nha")
 # Thế hệ nhìn từ người dùng: để suy nhóm quan hệ của một cặp bất kỳ.
 _DOI = {"ong_ba": 2, "bo": 1, "me": 1, "bo_me_ben_kia": 1, "ban_than": 0, "vo_chong": 0, "anh_chi": 0, "em": 0,
         "con": -1, "con_dau_re": -1, "chau": -2}
+_ANH_EM = {"ban_than", "anh_chi", "em"}
 _THUAN = ("tam_hop", "luc_hop", "trung")
 _CAN_Y = ("xung", "hai", "hinh")
 _THU_TU_CAP = {"xung": 0, "tam_hop": 1, "luc_hop": 2, "hai": 3, "hinh": 4, "trung": 5}
@@ -49,13 +51,19 @@ def nhom_cap(va: str, vb: str) -> str:
     if "nguoi_cung_nha" in (va, vb):
         return "gia_dinh"
     da, db = _DOI[va], _DOI[vb]
-    if {va, vb} == {"ban_than", "vo_chong"}:
+    cap = {va, vb}
+    if cap in ({"ban_than", "vo_chong"}, {"bo", "me"}):
         return "vo_chong"
+    # DUYET-13: cùng hàng / lệch một hàng chưa chắc là anh em / cha mẹ – con (cô chú – cháu, con – dâu rể, hai bên thông gia)
+    if da == db:
+        return "anh_em" if cap <= _ANH_EM or cap in ({"con"}, {"chau"}) else "gia_dinh"
+    if (cap & {"anh_chi", "em"} and cap & {"con", "con_dau_re", "bo_me_ben_kia"}) or cap == {"ong_ba", "bo_me_ben_kia"}:
+        return "gia_dinh"
     if abs(da - db) == 1:
         return "cha_me_con"
-    if abs(da - db) == 2:
+    if abs(da - db) == 2 and "con_dau_re" not in cap:
         return "ong_chau"
-    return "anh_em" if da == db else "gia_dinh"
+    return "gia_dinh"
 
 
 _LON = __import__("app.config", fromlist=["x"]).TUOI_NGUOI_LON   # TUOI-16
@@ -197,11 +205,27 @@ def _cap(ds: list[dict]) -> list[dict]:
         # con giáp vẫn là lớp người đọc quen nhất: xung / hại / hình luôn được nhắc, tam hợp / lục hợp là điểm sáng
         if qh in _CAN_Y and nhip == "thuan":
             nhip, loai = "hai_mat", "hai_mat"
-        nk = k["nhip_cap"]["thuan_1" if nhip == "thuan" and dy else nhip]
+        nk = k["nhip_cap"]["thuan_1" if nhip == "thuan" and dy else "mot_trai" if nhip == "hai_mat" and not th else nhip]
         viec_lop = next((x["nen"] for x in lop if x["muc"] == "de_y"), None) or next((x["nen"] for x in lop if x["muc"] == "thuan"), None)
         # QC: cặp có trẻ dưới 18 không nhận lời "làm ăn chung"; hai trẻ với nhau thì việc nên làm là lời cho cha mẹ.
         co_tre, hai_tre = a["duoi_18"] or b["duoi_18"], a["duoi_18"] and b["duoi_18"]
         mang = [m for m in k["mang_cap"][nhom].get(nhip, []) if not (co_tre and m["mang"] == "Làm ăn chung")]
+        tuoi_duoi = min(a["tuoi_mu"], b["tuoi_mu"]) - 1          # tuổi người ít tuổi hơn trong cặp
+        if nhom == "cha_me_con":
+            if not HOC_NGHE[0] <= tuoi_duoi <= HOC_NGHE[1]:
+                mang = [m for m in mang if m["mang"] != "Học hành, nghề nghiệp"]
+            if tuoi_duoi < HOC_NGHE[0]:                          # con còn nhỏ: lời cho cha mẹ
+                nho = [x for x in lop if x["ma"] in ("chi", "menh")]   # lời hai lớp này hợp cả tuổi mẫu giáo; lớp khác bàn lý do, góc riêng
+                viec_lop = (next((x["nen"] for x in nho if x["muc"] == "de_y"), None) or next((x["nen"] for x in nho if x["muc"] == "thuan"), None)
+                            or k["viec"]["con_nho"]["nen_de_y" if nhip in ("de_y", "hai_mat") else "diem_sang"])
+                mang = k["mang_cap"]["con_nho"].get(nhip, mang)
+        elif nhom == "ong_chau":
+            if co_tre:                                           # cháu nhỏ: không mượn câu "họp mặt gia đình…" của người lớn
+                viec_lop = k["viec"]["ong_chau"]["nen_de_y" if nhip in ("de_y", "hai_mat") else "diem_sang"]
+            elif nhip != "thuan":                                # cháu đã lớn: không nói giờ ăn, giờ ngủ, màn hình
+                mang = k["mang_cap"]["gia_dinh"].get(nhip, [])
+        elif nhom == "vo_chong" and not co_ban:                  # cặp bố – mẹ: người đọc là con
+            mang = [{**m, "chu": m["chu"].replace("Hai bạn", "Hai người").replace("hai bạn", "hai người")} for m in mang]
         if hai_tre:
             viec_lop = k["viec"]["hai_tre"]["nen_de_y" if nhip in ("de_y", "hai_mat") else "diem_sang"]
             mang = []

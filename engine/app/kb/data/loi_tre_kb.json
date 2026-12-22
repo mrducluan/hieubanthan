@@ -5,6 +5,138 @@
  "school_id": "chung",
  "thay": [
   [
+   "Hợp xử lý tài chính, công việc, đàm phán",
+   "Hợp tập tự lo việc của mình, nhận việc ở lớp"
+  ],
+  [
+   "Hợp với việc hợp tác, lắng nghe",
+   "Hợp với việc học nhóm, lắng nghe"
+  ],
+  [
+   "Kỷ luật, danh dự, trật tự, chức vụ",
+   "Kỷ luật, danh dự, trật tự, việc được giao"
+  ],
+  [
+   "Sự nghiệp, tài chính, quyền lực. Nếu đã gieo đúng",
+   "Thành tích học, việc tự lo, vai trò ở lớp. Nếu đã học đều"
+  ],
+  [
+   "đẩy mạnh sự nghiệp, quản lý nguồn lực",
+   "dồn sức học, tập tự lo việc của mình"
+  ],
+  [
+   "để tiền/quyền lấn át giá trị, làm quá sức",
+   "mải hơn thua với bạn, học quá sức"
+  ],
+  [
+   "Gia đình, cam kết, chăm lo. Trọng tâm dời về tổ ấm và bổn phận",
+   "Gia đình, giữ lời hứa, chăm lo. Trọng tâm dời về nếp nhà và việc được giao"
+  ],
+  [
+   "cam kết, chăm sóc, ổn định quan hệ",
+   "giữ lời hứa, chăm người nhà, hoà với bạn"
+  ],
+  [
+   "khởi sự lớn mới, níu giữ",
+   "bắt đầu việc lớn mới, níu giữ"
+  ],
+  [
+   "sáng sủa cho công việc, dễ được để ý",
+   "sáng sủa cho việc học, dễ được thầy cô để ý"
+  ],
+  [
+   "Bắt đầu việc mới, đổi việc, chuyển nơi ở, quyết định tự lập, một mối quan hệ mới",
+   "Bắt đầu việc mới, đổi lớp, chuyển nơi ở, tập tự lập, có bạn mới"
+  ],
+  [
+   "đi xa, đổi hướng nghề, quen nhiều người mới",
+   "đi xa, đổi môn yêu thích, quen nhiều bạn mới"
+  ],
+  [
+   "mua sắm tài sản lớn, sửa chữa nhà",
+   "sửa chữa nhà"
+  ],
+  [
+   "Khép lại: kết thúc công việc, mối quan hệ hay giai đoạn",
+   "Khép lại: kết thúc một cấp học, một môn hay một giai đoạn"
+  ],
+  [
+   "bất đồng với người cùng làm hoặc người nhà",
+   "bất đồng với bạn học hoặc người nhà"
+  ],
+  [
+   "Khoản chi lớn chờ ba ngày rồi mới quyết.",
+   "Món đồ muốn mua thì chờ ba ngày rồi mới quyết."
+  ],
+  [
+   "Cho mượn tiền thì có giấy, kể cả với người quen",
+   "Cho bạn mượn đồ thì ghi lại, kể cả bạn thân"
+  ],
+  [
+   "Hợp rủ thêm người làm chung, nhận lời hợp tác",
+   "Hợp rủ thêm bạn học cùng, chơi theo nhóm"
+  ],
+  [
+   "Ngày đẹp để khởi sự trong tháng, không xung tuổi bạn",
+   "Ngày đẹp để bắt đầu một việc mới của con, không xung tuổi con"
+  ],
+  [
+   "đủ điều kiện khởi sự hợp tuổi bạn",
+   "hợp tuổi con để bắt đầu một việc mới"
+  ],
+  [
+   "đọc kỹ giấy tờ, chưa vội ký, hẹn thêm một ngày suy nghĩ",
+   "chuẩn bị sớm, để dư thời gian, hỏi thêm thầy cô"
+  ],
+  [
+   "chuẩn bị kỹ giấy tờ và nhờ sẵn người hỗ trợ",
+   "chuẩn bị sớm và nhờ người lớn giúp"
+  ],
+  [
+   "chuẩn bị giấy tờ, người hỗ trợ và thời gian dư",
+   "chuẩn bị sớm, nhờ người lớn giúp và để dư thời gian"
+  ],
+  [
+   "tìm người cùng làm",
+   "tìm bạn cùng học"
+  ],
+  [
+   "hợp tác, nuôi dưỡng những gì đã gieo",
+   "học cùng bạn, nuôi dưỡng những gì đã gieo"
+  ],
+  [
+   "Tháng hợp khởi sự hoặc lo chuyện tiền",
+   "Tháng hợp bắt đầu việc mới hoặc tập giữ tiền tiêu vặt"
+  ],
+  [
+   "đặt bàn làm việc, giường ngủ hoặc góc học",
+   "đặt bàn học, giường ngủ của con"
+  ],
+  [
+   "đặt bàn làm việc, chỗ ngồi đọc",
+   "đặt bàn học, chỗ ngồi đọc"
+  ],
+  [
+   "tiền bạc, nhà đất giữ được ổn định",
+   "nếp nhà, đồ đạc giữ được ổn định"
+  ],
+  [
+   "bàn việc, tiền bạc, quyết định thực tế",
+   "tập tính toán, tự quyết một việc nhỏ"
+  ],
+  [
+   "Tiền biến động, cơ hội, của nổi",
+   "Cơ hội bất ngờ, đồ tới tay rồi đi nhanh"
+  ],
+  [
+   "Tiền ổn định, công sức, sự tích luỹ",
+   "Công sức bỏ ra đều, sự tích luỹ từng chút"
+  ],
+  [
+   "bạn bè, cộng sự, người chia phần",
+   "bạn bè, người chơi chung, người chia phần"
+  ],
+  [
    "khám mắt, tim mạch",
    "khám mắt và khám sức khoẻ"
   ],
@@ -73,16 +205,8 @@
    "bạn bè, bạn cùng lớp"
   ],
   [
-   "Bạn bè, đồng nghiệp ngang hàng",
-   "Bạn bè, bạn cùng lớp"
-  ],
-  [
    "bạn bè, đồng nghiệp",
    "bạn bè, bạn cùng lớp"
-  ],
-  [
-   "Bạn bè, đồng nghiệp",
-   "Bạn bè, bạn cùng lớp"
   ],
   [
    "Gia đình: cha mẹ, anh em, con cái",
@@ -137,8 +261,8 @@
    "Mỗi tuần cảm ơn riêng một người bạn"
   ],
   [
-   "Chuyện đôi lứa và người thân: ba cách",
-   "Chuyện người thân: ba cách"
+   "Chuyện đôi lứa và người thân: các cách xem",
+   "Chuyện người thân: các cách xem"
   ],
   [
    "Tình cảm và gia đình",
@@ -209,7 +333,7 @@
    "Cho bạn mượn đồ hay tiền thì nói rõ khi nào trả"
   ]
  ],
- "gap": "(?<![\\w])(sếp|đồng nghiệp|cấp trên|cấp dưới|chỗ làm|tiền lương|ngoài lương|tăng lương|lên chức|thăng chức|nghỉ việc|nhảy việc|thư mời nhận việc|đầu tư|vay|trả góp|hợp đồng|hùn vốn|góp vốn|góp tiền chung|làm ăn|kinh doanh|khách hàng|mở hàng|khởi công|cưới hỏi|kết hôn|hôn nhân|vợ chồng|người yêu|bạn đời|đôi lứa|con cái|cà phê|rượu|bia|huyết áp|gan thận|thu nhập|việc chính|giờ làm)(?![\\w])",
+ "gap": "(?<![\\w])(sếp|đồng nghiệp|cấp trên|cấp dưới|chỗ làm|tiền lương|ngoài lương|tăng lương|lên chức|thăng chức|nghỉ việc|nhảy việc|thư mời nhận việc|đầu tư|vay|trả góp|hợp đồng|hùn vốn|góp vốn|góp tiền chung|làm ăn|kinh doanh|khách hàng|mở hàng|khởi công|ký kết|cưới hỏi|kết hôn|hôn nhân|vợ chồng|người yêu|bạn đời|đôi lứa|con cái|cà phê|rượu|bia|huyết áp|gan thận|thu nhập|việc chính|giờ làm)(?![\\w])",
  "y_tre": "Năm {nam}: cha mẹ để ý nhịp học, nhịp chơi và sức khoẻ của con.",
  "hoi_chu_de": "(tình duyên|tình cảm|tình yêu|người yêu|người ấy|lấy chồng|lấy vợ|kết hôn|cưới|ly hôn|vợ|chồng|hôn nhân|con cái|sinh con|đầu tư|\\bvay\\b|lương|sếp|kinh doanh|làm ăn|công việc|sự nghiệp|làm giàu|tiền bạc|thăng tiến)",
  "hoi_tra_loi": "Người được xem chưa đủ {tuoi} tuổi, nên bài này viết cho cha mẹ đọc hộ và chưa đọc chuyện {chu_de} của người lớn — những mảng ấy để dành tới khi con đủ lớn. Cha mẹ có thể hỏi về việc học, sức khoẻ, tính cách, bạn bè hay cách giúp con trong năm nay.",

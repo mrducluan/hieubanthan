@@ -217,7 +217,7 @@
     "Life Master",
     "Ming Zhu star"
    ],
-   "de_hieu": "The star that 'stands for' your basic self, set by the Earthly Branch of your birth year — a minor reference point."
+   "de_hieu": "The star that 'stands for' your basic self, set by the Earthly Branch of your Life Palace — a minor reference point."
   },
   {
    "ma": "than_chu",
@@ -337,7 +337,7 @@
     "Zhongzhou school",
     "Chinese school"
    ],
-   "de_hieu": "A Chinese school of Zi Wei. The star placement the site uses follows this school; the site marks clearly where it differs from Vietnamese books and lets you choose."
+   "de_hieu": "A Chinese school of Zi Wei. It differs from Vietnamese books in a few places, such as the star brightness table and how the Huo Xing and Ling Xing stars are placed; the site marks the differences and lets you choose."
   },
   {
    "ma": "tu_hoa",
@@ -398,7 +398,7 @@
     "Xun Void",
     "Xun"
    ],
-   "de_hieu": "A 'gap' mark placed between two palaces according to your birth year. It weakens the stars inside at first, and they only show clearly later. Difficult stars that meet the Xun Void become less harsh."
+   "de_hieu": "A 'gap' mark placed between two palaces according to your birth year. Matters in those two palaces slow down, as if on hold: not cut off, but drawn out, with the effect growing stronger later in life. Difficult stars that meet the Xun Void become less harsh."
   },
   {
    "ma": "triet",
@@ -466,7 +466,7 @@
     "ten-year period"
    ],
    "de_hieu": "A 10-year stage of life, each stage tied to one palace. When you read the timing of a chart, always look at the Major Period first.",
-   "vi_du": "A Major Period from 25–34 in the Career Palace: for these ten years, work is the center of attention."
+   "vi_du": "A Major Period from 45–54 in the Career Palace: for these ten years, work is the center of attention."
   },
   {
    "ma": "tieu_han",
@@ -488,7 +488,7 @@
     "year chart",
     "annual chart"
    ],
-   "de_hieu": "The influence of one particular solar or lunar year (by the year's Earthly Branch), laid on top of your birth chart to see which areas stand out that year."
+   "de_hieu": "The influence of one particular lunar year (starting at Lunar New Year and read by that year's Earthly Branch), laid on top of your birth chart to see which areas stand out that year."
   },
   {
    "ma": "tuoi_mu",
@@ -517,7 +517,7 @@
     "leap month",
     "intercalary month"
    ],
-   "de_hieu": "A lunar month 'slotted in' so the calendar stays in step with the seasons. For people born in the second half of a leap month there are two ways to set up the chart — the site shows you both."
+   "de_hieu": "A lunar month 'slotted in' so the calendar stays in step with the seasons. Books disagree on which month a leap-month birth counts as — by default the site counts the second half as the following month, and you can switch to another way."
   },
   {
    "ma": "tu_vi",
@@ -948,7 +948,7 @@
     "Grand Duke",
     "Tai Sui cycle"
    ],
-   "de_hieu": "A cycle of 12 stars set by the Earthly Branch of your birth year, about your attitude to life and your social relationships."
+   "de_hieu": "A cycle of 12 stars set by the Earthly Branch of your birth year, about your attitude to life and your social relationships. In yearly readings, 'Tai Sui' also means the palace that carries that year's Earthly Branch."
   },
   {
    "ma": "bac_sy",
@@ -1005,8 +1005,8 @@
     "Four Pillars",
     "Eight Characters"
    ],
-   "de_hieu": "Eight characters that record the hour, day, month and year of birth. Each one is a pair of a Heavenly Stem and an Earthly Branch, called a 'pillar'. Four pillars = eight characters.",
-   "vi_du": "Geng Wu · Xin Si · Ren Wu · Bing Wu"
+   "de_hieu": "Eight characters that record the year, month, day and hour of birth. Each one is a pair of a Heavenly Stem and an Earthly Branch, called a 'pillar'. Four pillars = eight characters.",
+   "vi_du": "Born at noon on May 17, 1990: year Geng Wu · month Xin Si · day Ren Wu · hour Bing Wu"
   },
   {
    "ma": "tru",
@@ -1236,7 +1236,7 @@
     "favorable element",
     "Yong Shen"
    ],
-   "de_hieu": "The element 'you need' to balance the chart. The site sets out two ways of finding it (the support-and-restrain method and the climate-adjusting method) and does not choose for you."
+   "de_hieu": "The element 'you need' to balance the chart. The site sets out two ways of finding it — by strength (support what is weak, drain what is strong, allowing for the heat or cold of the birth season) and by the birth month's chart pattern — and does not choose for you."
   },
   {
    "ma": "phu_uc",
@@ -1823,7 +1823,7 @@
     "Liu Sha",
     "Six Killings direction"
    ],
-   "de_hieu": "A bad direction: trouble in love, lawsuits, small problems."
+   "de_hieu": "A bad direction: muddle, discord, messy feelings."
   },
   {
    "ma": "hoa_hai",
@@ -1869,9 +1869,11 @@
    "bien_the": [
     "Xuan Kong",
     "Flying Stars",
-    "Flying Star school"
+    "Flying Star school",
+    "Xuan Kong Flying Stars",
+    "Flying Star Feng Shui"
    ],
-   "de_hieu": "A Feng Shui school that looks at 'flying stars' over time: every 20 years (one Period), the numbers 1–9 move through the 9 squares of the house."
+   "de_hieu": "A Feng Shui school that looks at nine 'stars' (the numbers 1–9) over time. It sets up the star chart of a house from its facing and the 20-year Period it was built in, then adds the stars of each year and month. The site uses it mostly to choose when to renovate or break ground, and which side to leave undisturbed."
   },
   {
    "ma": "van",
@@ -1929,7 +1931,7 @@
     "standard chart",
     "Xia Gua chart"
    ],
-   "de_hieu": "The usual way of setting up a Xuan Kong chart, when the house sits exactly in the center of one mountain."
+   "de_hieu": "The usual way of setting up a Xuan Kong chart, when the house's facing is close to the middle of one of the 24 compass sectors ('mountains'), no more than 3° off."
   },
   {
    "ma": "the_quai",
@@ -2023,7 +2025,7 @@
     "Life Path number"
    ],
    "de_hieu": "The most important number, added up from your day, month and year of birth. It is about your path and the main lessons of your life.",
-   "vi_du": "17/05/1990 → 1+7+5+1+9+9+0 = 32 → 3+2 = 5."
+   "vi_du": "May 17, 1990: adding every digit, 1+7+5+1+9+9+0 = 32 → 3+2 = 5; reducing each part first (8 + 5 + 1 = 14) also gives 5. On some dates the two ways differ, such as October 24, 1988: 33 and 6."
   },
   {
    "ma": "so_su_menh",
@@ -2060,7 +2062,7 @@
     "Master Number",
     "master numbers"
    ],
-   "de_hieu": "The numbers 11, 22 and 33, which are not reduced any further — they carry strong energy and greater pressure."
+   "de_hieu": "The numbers 11, 22 and 33, which are not reduced any further. Tradition treats them as 'high-intensity' versions of 2, 4 and 6; having one does not make you 'chosen'. The Phillips method keeps only 11 and 22 and reduces 33 to 6."
   },
   {
    "ma": "nam_ca_nhan",
@@ -2146,7 +2148,7 @@
     "Chaldean",
     "Chaldean system"
    ],
-   "de_hieu": "An older way of working out numerology. It gives letters the numbers 1 to 8 by how they sound (there is no 9), puts weight on the name you are usually called, and uses compound numbers from 10 to 52.",
+   "de_hieu": "A way of working out numerology that tradition traces back to ancient Babylon. It gives letters the numbers 1 to 8 by how they sound (there is no 9), puts weight on the name you are usually called, and uses compound numbers from 10 to 52.",
    "vi_du": "The same name can give two different numbers in the Pythagorean and Chaldean systems — two viewpoints, not one right and one wrong."
   },
   {
@@ -2200,7 +2202,7 @@
     "luck start age",
     "Qi Yun"
    ],
-   "de_hieu": "The age at which you enter your first Luck Pillar, counted from your birthday to the nearest solar term (three days count as one year). Before that age, the chart is read through the Month Pillar."
+   "de_hieu": "The age at which you enter your first Luck Pillar, counted from your birthday to the nearest solar term (three days count as one year). Before that age there is no Luck Pillar yet: the site reads year by year, with a small yearly pillar that starts from the Hour Pillar."
   },
   {
    "ma": "luu_nien_bt",
@@ -2212,15 +2214,6 @@
    ],
    "de_hieu": "The stem and branch of each year (counted from the Start of Spring), set beside the four pillars to see how that year affects the Day Master: if it adds strength to the element you need, things go smoothly; if it presses on your weak spot, slow down.",
    "vi_du": "The year 2027 is Ding Wei: the stem Ding (Fire), the branch Wei (Earth)."
-  },
-  {
-   "ma": "huyen_khong_pt",
-   "ten": "Xuan Kong Flying Stars",
-   "bien_the": [
-    "Xuan Kong Flying Stars",
-    "Flying Star Feng Shui"
-   ],
-   "de_hieu": "A school that looks at the nine flying stars over time (20-year Periods, years, months) laid over the facing of the house. It is used mostly to choose when to renovate or break ground, and which side to leave undisturbed."
   },
   {
    "ma": "nap_giap",
@@ -2262,6 +2255,40 @@
     "Eight Palace system"
    ],
    "de_hieu": "A way of sorting the 64 hexagrams into 8 groups headed by the 8 pure hexagrams (Qian, Kan, Gen, Zhen, Xun, Li, Kun, Dui). The element of each palace is used to work out the Six Relations of each line, and each hexagram has one Self line and one Response line."
+  },
+  {
+   "ma": "cach_cuc_bt",
+   "ten": "chart pattern (BaZi)",
+   "bien_the": [
+    "chart pattern",
+    "chart patterns",
+    "Ge Ju"
+   ],
+   "de_hieu": "The main pattern of a BaZi chart, taken from the Ten God of the birth month (a hidden stem of the month branch that also shows among the stems comes first). The pattern is named after that Ten God, such as the Direct Officer or Eating God pattern. The birth-month way of finding the Useful God is based on it.",
+   "vi_du": "Born at noon on May 17, 1990: the month branch Si hides the stem Bing, which shows in the Hour Pillar and is Indirect Wealth to the Ren Day Master — an Indirect Wealth pattern."
+  },
+  {
+   "ma": "phillips",
+   "ten": "Phillips numerology",
+   "bien_the": [
+    "Phillips",
+    "Phillips method",
+    "David A. Phillips"
+   ],
+   "de_hieu": "David A. Phillips's way of reading numerology. It adds every digit of the birth date straight across to get a Ruling Number (2 through 11, plus 22/4; there is no 1, and 33 is reduced to 6), then divides life into four stages called the Four Pyramid Peaks.",
+   "vi_du": "The digits of October 24, 1988 add up to 33: Phillips reduces it to 6, while the Pythagorean method that adds every digit keeps 33."
+  },
+  {
+   "ma": "dinh_kim_tu_thap",
+   "ten": "Pyramid Peak",
+   "bien_the": [
+    "Pyramid Peak",
+    "Pyramid Peaks",
+    "Four Pyramid Peaks",
+    "Four Pyramids"
+   ],
+   "de_hieu": "Four markers of maturity in the Phillips method, worked out from the month, day and year of birth; each peak has its own theme number. The first falls somewhere between ages 27 and 35, depending on the Ruling Number, and the next three follow exactly nine years apart.",
+   "vi_du": "Born October 24, 1988, Ruling Number 6: the four markers fall at ages 30, 39, 48 and 57."
   }
  ]
 }

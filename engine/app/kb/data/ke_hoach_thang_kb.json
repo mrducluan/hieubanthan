@@ -15,23 +15,25 @@
   "dau": {
     "thanso": "tháng cá nhân {so} hợp {hop}",
     "con_giap": "tháng {chi_thang} hợp tuổi {chi_tuoi}",
-    "tuvi": "Tử vi tháng thuận",
-    "battu": "Bát tự tháng thuận"
+    "tuvi": "Tử vi thuận",
+    "battu": "Bát tự thuận"
   },
   "cham": {
     "con_giap": "tháng {chi_thang} xung tuổi {chi_tuoi}",
-    "tuvi": "Tử vi tháng cần lưu ý",
-    "battu": "Bát tự tháng cần lưu ý",
-    "khong_ngay": "sách lịch không có ngày hợp việc này"
+    "tuvi": "Tử vi cần lưu ý",
+    "battu": "Bát tự cần lưu ý",
+    "khong_ngay": "sách lịch không có ngày hợp việc này",
+    "khong_con": "từ nay tới hết tháng sách lịch không còn ngày hợp việc này"
   },
   "cau": {
     "tra_loi": "{viec} trong 12 tháng tới: tháng hợp nhất là {thang}.",
-    "tra_loi_duoc": "{viec} trong 12 tháng tới: chưa có tháng nào hội đủ hai điểm thuận; các tháng được là {thang}.",
+    "tra_loi_duoc": "{viec} trong 12 tháng tới: chưa có tháng nào vừa đủ hai điểm thuận vừa không có điểm nhắc chậm; các tháng được là {thang}.",
     "tra_loi_khong": "{viec} trong 12 tháng tới: không tháng nào nổi hẳn lên — cứ chọn tháng thuận tiện cho bạn và đặt việc chính vào ngày sách lịch ghi hợp.",
     "ngay": "Ngày nên đặt việc chính trong {thang}: {ds}.",
     "lui": "Nếu được, lùi việc chính khỏi {thang} ({ly_do}).",
     "cach_xep": "Mỗi tháng đếm các cách xem cùng nói thuận hay cùng nhắc chậm — không cộng điểm. Hợp nhất: từ hai điểm thuận trở lên và không điểm nhắc chậm. Nên đi chậm: có điểm nhắc chậm và không điểm thuận.",
     "thieu_gio": "Đang xem theo ngày sinh (thần số, con giáp, sách lịch). Thêm giờ sinh, giới tính, nơi sinh để mỗi tháng có thêm Tử vi và Bát tự.",
+    "tre": "Việc này để dành tới khi con đủ lớn. Lúc này cha mẹ có thể xem tháng nào hợp cho con học, thi hoặc đi xa.",
     "ket": "Đây là nhịp gợi ý để bạn tự sắp việc. Quyết định vẫn dựa trên điều kiện thực tế của bạn."
   },
   "viec": {
@@ -111,7 +113,7 @@
     }
   },
   "nam": {
-    "kim_lau_nu": "Năm âm {nam} bạn {tuoi} tuổi mụ, phạm Kim lâu — dân gian thường tránh cưới năm này, nhiều nhà mượn tuổi hoặc dời sang năm sau.",
+    "kim_lau_nu": "Năm âm {nam} bạn {tuoi} tuổi mụ, phạm Kim lâu — dân gian thường tránh cưới năm này, nhiều nhà dời sang năm âm lịch sau hoặc làm lễ xin dâu trước.",
     "kim_lau_nu_khong": "Năm âm {nam} bạn {tuoi} tuổi mụ, không phạm Kim lâu.",
     "kim_lau_nam": "Dân gian xét Kim lâu khi cưới theo tuổi cô dâu; với chú rể không xét.",
     "kim_lau_thieu": "Dân gian xét Kim lâu khi cưới theo tuổi mụ của cô dâu — chọn giới tính trong hồ sơ để xem.",

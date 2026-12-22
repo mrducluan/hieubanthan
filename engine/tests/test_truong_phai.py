@@ -85,7 +85,7 @@ def test_mac_dinh_khong_doi_va_ngu_canh():
     d1, d8 = dt.date(2025, 8, 23), dt.date(2025, 8, 30)            # mùng 1 và mùng 8 tháng 7 âm 2025
     assert L.tom_tat(d8)["ky_dan_gian"] and not L.tom_tat(d1)["ky_dan_gian"]
     with tp.dung(duong_cong="hiep_ky"):
-        assert L.tom_tat(d1)["ky_dan_gian"] == ["Dương Công kỵ nhật"]
+        assert L.tom_tat(d1)["ky_dan_gian"] == ["Dương Công kỵ"]
         assert not L.tom_tat(d8)["ky_dan_gian"]
         assert tnhk.phan_tich_ngay_hiep_ky(d1, duong_cong="hiep_ky")["duong_cong_ky"]
     # sau khối: bộ nhớ đệm không rò
@@ -93,9 +93,9 @@ def test_mac_dinh_khong_doi_va_ngu_canh():
     # tháng nhuận 2025 (tháng 6 nhuận): 3/6 nhuận = 27/07/2025
     nhuan = dt.date(2025, 7, 27)
     assert lunar.solar_to_lunar(27, 7, 2025, 7)[3] == 1
-    assert "Dương Công kỵ nhật" in L.tom_tat(nhuan)["ky_dan_gian"]
+    assert "Dương Công kỵ" in L.tom_tat(nhuan)["ky_dan_gian"]
     with tp.dung(duong_cong="hiep_ky"):
-        assert "Dương Công kỵ nhật" not in L.tom_tat(nhuan)["ky_dan_gian"]
+        assert "Dương Công kỵ" not in L.tom_tat(nhuan)["ky_dan_gian"]
 
 
 def test_api_duong_cong_query_header_va_422():

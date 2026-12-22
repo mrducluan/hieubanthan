@@ -20,6 +20,8 @@
  "lich.qh.binh.nghia": "a day that neither clashes nor harmonizes with your zodiac sign",
  "lich.ly_do.nen": "the almanac lists this activity under Favorable",
  "lich.ly_do.kieng": "the almanac lists this activity under Avoid",
+ "lich.ly_do.nen_xe": "the almanac lists this day as favorable for buying property or major assets (it has no separate entry for buying a vehicle)",
+ "lich.ly_do.kieng_xe": "the almanac puts this day under Avoid for buying property or major assets (it has no separate entry for buying a vehicle)",
  "lich.ly_do.hoan": "the almanac advises postponing all major matters on this day",
  "lich.ly_do.chi_nen": "the almanac advises doing only what is listed under Favorable; this one is better moved to another day",
  "lich.ly_do.khong_ghi": "the almanac does not mention this activity today",

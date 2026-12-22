@@ -215,7 +215,7 @@ function CacLopDs({ lop }: { lop: HangLop[] }) {
               {r.tieu && <span className="font-medium normal-case tracking-normal text-fg-muted">· {r.tieu}</span>}
               {r.muc && <span data-muc={r.muc} className="chip-muc rounded-full px-1.5 py-0 text-[0.65rem] normal-case tracking-normal">{nhanMuc[r.muc]}</span>}
             </dt>
-            <dd className="mt-1 text-sm leading-relaxed text-fg-muted">{r.loi}</dd>
+            {r.loi && <dd className="mt-1 text-sm leading-relaxed text-fg-muted">{r.loi}</dd>}
           </div>
         );
       })}

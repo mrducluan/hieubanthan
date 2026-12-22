@@ -408,15 +408,14 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
       {h.cuu_don && h.cuu_don.length > 0 && h.cuu_don.map((cd) => (
         <div key={cd.ma} className="mt-3 rounded-xl border border-gold/40 bg-gold/5 p-3 text-sm" data-testid="km-cuu-don">
           <p className="font-medium text-gold">Cửu Độn · {cd.ten}</p>
-          {cd.nghia_doi_thuong && <p className="mt-1 text-sm leading-relaxed text-fg">{cd.nghia_doi_thuong}</p>}
+          {/* `nghia_doi_thuong` và `mat_tich_cuc` cùng một ý → chỉ in một; hướng đang vướng thì engine thay bằng câu nói rõ vướng gì. */}
+          {cd.nghia_doi_thuong ? <p className="mt-1 text-sm leading-relaxed text-fg">{cd.nghia_doi_thuong}</p>
+            : cd.mat_tich_cuc && <p className="mt-1 text-sm leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">Hợp:</b> {cd.mat_tich_cuc}</p>}
           <p className="mt-1 text-xs text-fg-muted">{cd.dieu_kien}</p>
-          <div className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
-            <p className="the-tot rounded-lg border p-2 leading-relaxed"><b className="font-semibold text-[rgb(var(--tot-chu))]">Đắc dụng:</b> {cd.mat_tich_cuc}</p>
-            <p className="the-chuy rounded-lg border p-2 leading-relaxed"><b className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý:</b> {cd.mat_tieu_cuc_can_chu_y}</p>
-          </div>
+          <p className="the-chuy mt-2 rounded-lg border p-2 text-xs leading-relaxed"><b className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý:</b> {cd.mat_tieu_cuc_can_chu_y}</p>
           {cd.sach_ghi?.han && (
             <p className="mt-2 border-l-2 border-gold/40 pl-2 text-xs text-fg-faint">
-              {cd.sach_ghi.loi && <span className="block text-fg-muted">Sách xưa ghi: {cd.sach_ghi.loi}</span>}
+              {cd.sach_ghi.loi && <span className="block text-fg-muted">{cd.sach_ghi.loi}</span>}
               <ChuHan>{cd.sach_ghi.han}</ChuHan> {cd.sach_ghi.nguon ? `— ${cd.sach_ghi.nguon}` : ""}
             </p>
           )}

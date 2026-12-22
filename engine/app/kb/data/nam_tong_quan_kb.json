@@ -37,7 +37,7 @@
       "loi": "Không có quan hệ đặc biệt với năm theo địa chi. Việc lớn cứ theo điều kiện thực tế của gia đình."
     }
   },
-  "tam_tai_loi": "Năm thứ {nam_thu} trong ba năm Tam tai. Dân gian khuyên cân nhắc thêm với việc lớn như làm nhà, cưới hỏi, mở việc lớn; nhiều nhà vẫn làm và mượn tuổi người thân đứng tên.",
+  "tam_tai_loi": "Năm thứ {nam_thu} trong ba năm Tam tai. Dân gian khuyên cân nhắc thêm với việc lớn như làm nhà, cưới hỏi, khai trương; nhiều nhà vẫn làm và mượn tuổi người thân đứng tên.",
   "luu_y_chung": "Đây là tập quán dân gian để tham khảo khi lên kế hoạch, không phải lời tiên đoán. Quyết định lớn nên dựa trên điều kiện thực tế của gia đình.",
   "sinh_con": {
     "chi": {
@@ -97,13 +97,14 @@
       "bị khắc": "Mệnh bạn khắc mệnh của năm — năm bạn làm chủ được nhịp, nhưng dễ mệt vì tự gánh; chia việc sớm.",
       "bình hoà": "Mệnh bạn cùng hành với mệnh của năm — năm quen nhịp, hợp làm đều tay."
     },
-    "ten_can": {
-      "ngu_hop": "ngũ hợp",
-      "sinh": "sinh",
-      "bi_sinh": "được bạn sinh",
-      "khac": "khắc",
-      "bi_khac": "bị bạn khắc",
-      "binh_hoa": "cùng hành"
+    "cau_can": {
+      "trung": "can năm và can tuổi cùng là {s}",
+      "ngu_hop": "can năm {n} và can tuổi {s} là một cặp ngũ hợp",
+      "sinh": "can năm {n} sinh can tuổi {s}",
+      "bi_sinh": "can tuổi {s} sinh can năm {n}",
+      "khac": "can năm {n} khắc can tuổi {s}",
+      "bi_khac": "can tuổi {s} khắc can năm {n}",
+      "binh_hoa": "can năm {n} cùng hành với can tuổi {s}"
     },
     "tu_hoa": "Bốn sao hoá của năm {can_chi} là chung cho mọi người; với riêng bạn, phải xem Lộc, Kỵ rơi vào cung nào trên lá số — cần ngày giờ sinh để xem.",
     "ranh_gioi": "Đây là phần đọc chung theo năm sinh — mọi người cùng năm sinh đều giống nhau. Lá số Tử vi, Bát tự tính từ ngày giờ sinh của riêng bạn sát hơn; khi hai bên nói khác nhau, hãy tin phần đọc từ lá số."

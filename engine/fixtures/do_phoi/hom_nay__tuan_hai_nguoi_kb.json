@@ -1,0 +1,304 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "hom_nay",
+"cau": {
+"hai_nguoi/kieu/cung_ra/cau": [
+133,
+20,
+0
+],
+"hai_nguoi/kieu/cung_ra/cau_tu_soi": [
+133,
+20,
+0
+],
+"hai_nguoi/kieu/cung_ra/tieu_de": [
+133,
+20,
+0
+],
+"hai_nguoi/kieu/cung_ra/viec_cung": [
+133,
+20,
+0
+],
+"hai_nguoi/kieu/cung_so/cau": [
+117,
+22,
+0
+],
+"hai_nguoi/kieu/cung_so/cau_tu_soi": [
+117,
+22,
+0
+],
+"hai_nguoi/kieu/cung_so/tieu_de": [
+117,
+22,
+0
+],
+"hai_nguoi/kieu/cung_so/viec_cung": [
+117,
+22,
+0
+],
+"hai_nguoi/kieu/cung_vao/cau": [
+238,
+36,
+0
+],
+"hai_nguoi/kieu/cung_vao/cau_tu_soi": [
+238,
+36,
+0
+],
+"hai_nguoi/kieu/cung_vao/tieu_de": [
+238,
+36,
+0
+],
+"hai_nguoi/kieu/cung_vao/viec_cung": [
+238,
+36,
+0
+],
+"hai_nguoi/kieu/lech/cau": [
+512,
+72,
+0
+],
+"hai_nguoi/kieu/lech/cau_tu_soi": [
+512,
+72,
+0
+],
+"hai_nguoi/kieu/lech/tieu_de": [
+512,
+72,
+0
+],
+"hai_nguoi/kieu/lech/viec_cung": [
+512,
+72,
+0
+],
+"hai_nguoi/luu_y": [
+1000,
+150,
+0
+],
+"tuan/hop/luc_hop": [
+581,
+88,
+0
+],
+"tuan/hop/tam_hop": [
+911,
+141,
+0
+],
+"tuan/lop/lich/binh_tre": [
+145,
+145,
+0
+],
+"tuan/lop/lich/dep": [
+518,
+3,
+0
+],
+"tuan/lop/lich/dep_tre": [
+90,
+90,
+0
+],
+"tuan/lop/lich/hoan": [
+176,
+33,
+0
+],
+"tuan/lop/lich/kieng": [
+1000,
+150,
+0
+],
+"tuan/lop/lich/nen": [
+658,
+95,
+0
+],
+"tuan/lop/tuoi/binh_cau": [
+1000,
+150,
+0
+],
+"tuan/lop/tuoi/binh_nhan": [
+1000,
+150,
+0
+],
+"tuan/lop/tuoi/cau": [
+1000,
+150,
+0
+],
+"tuan/luu_y": [
+1000,
+150,
+0
+],
+"tuan/moc/giao_tiet_cau": [
+224,
+41,
+0
+],
+"tuan/moc/lap_xuan_cau": [
+16,
+3,
+0
+],
+"tuan/moc/mung_1": [
+0,
+0,
+0
+],
+"tuan/moc/thang_ca_nhan": [
+0,
+0,
+0
+],
+"tuan/nhan/ghi_chu": [
+1000,
+150,
+0
+],
+"tuan/nhan/gioi_thieu": [
+1000,
+150,
+0
+],
+"tuan/noi_bat/cham/cau": [
+332,
+47,
+0
+],
+"tuan/noi_bat/cham/tieu_de": [
+609,
+98,
+0
+],
+"tuan/noi_bat/hop_tuoi/cau": [
+89,
+12,
+0
+],
+"tuan/noi_bat/hop_tuoi/tieu_de": [
+147,
+20,
+0
+],
+"tuan/noi_bat/khep/cau": [
+347,
+54,
+0
+],
+"tuan/noi_bat/mo_dau/cau": [
+121,
+17,
+0
+],
+"tuan/noi_bat/thuan/cau": [
+319,
+49,
+0
+],
+"tuan/noi_bat/thuan/tieu_de": [
+476,
+70,
+0
+],
+"tuan/push/co_ngay": [
+899,
+133,
+0
+],
+"tuan/push/khong_ngay": [
+101,
+17,
+0
+],
+"tuan/tom/binh": [
+651,
+123,
+0
+],
+"tuan/tom/cham": [
+609,
+98,
+0
+],
+"tuan/tom/kha": [
+384,
+84,
+0
+],
+"tuan/tom/kha_viec": [
+1000,
+150,
+0
+],
+"tuan/tom/kieng": [
+1000,
+150,
+0
+],
+"tuan/tom/lech": [
+120,
+26,
+0
+],
+"tuan/tom/thuan": [
+9,
+9,
+0
+],
+"tuan/tom/thuan_viec": [
+178,
+13,
+0
+],
+"tuan/tom/vuong": [
+601,
+78,
+0
+],
+"tuan/tom_tat/co_dep": [
+1000,
+150,
+0
+],
+"tuan/tom_tat/khong_dep": [
+681,
+101,
+0
+],
+"tuan/viec_kieng": [
+235,
+33,
+0
+],
+"tuan/viec_tuan/luu_y": [
+1000,
+150,
+0
+],
+"tuan/viec_xung": [
+274,
+27,
+0
+]
+},
+"ngan": 29,
+"so_la": 1000,
+"so_tre": 150
+}

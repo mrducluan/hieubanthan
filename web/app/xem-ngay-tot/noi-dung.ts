@@ -6,7 +6,7 @@ export const ND_XEM_NGAY: NoiDungCongCu = {
   moTa: "Xem ngày tốt hôm nay theo lịch Việt: ngày hoàng đạo hay hắc đạo, trực, giờ hoàng đạo, việc nên làm và nên kiêng, tuổi xung, hướng xuất hành, tìm ngày đẹp cho cưới hỏi, khai trương, về nhà mới.",
   doan: [
     "Mỗi ngày có một vị thần trực theo vòng mười hai thần: sáu thần hoàng đạo (Thanh Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh) và sáu thần hắc đạo. Trực (Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế) tính theo chi của ngày và tháng tiết khí.",
-    "Danh sách việc nên làm và nên kiêng lấy theo bảng của sách Hiệp kỷ biện phương thư — sách chọn ngày được các bộ lịch vạn niên dùng phổ biến. Trang ghi thêm các ngày dân gian Việt hay kiêng: Tam nương, Nguyệt kỵ, Dương công kỵ nhật.",
+    "Danh sách việc nên làm và nên kiêng lấy theo bảng của sách Hiệp kỷ biện phương thư — sách chọn ngày được các bộ lịch vạn niên dùng phổ biến. Trang ghi thêm các ngày dân gian Việt hay kiêng: Tam nương, Nguyệt kỵ, Dương Công kỵ.",
     "Nếu bạn có hồ sơ ngày sinh trên máy, trang cho biết ngày đang xem xung, hợp hay bình thường với tuổi bạn (tuổi tính theo năm âm lịch Việt Nam), và khi tìm ngày đẹp sẽ tự bỏ những ngày xung tuổi. Ngày sinh chỉ dùng để tính, không được lưu.",
     "Hoàng lịch là tri thức văn hoá để tham khảo, không phải lời tiên đoán — việc quan trọng vẫn nên dựa trên chuẩn bị thực tế.",
   ],

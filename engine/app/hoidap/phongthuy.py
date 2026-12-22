@@ -564,7 +564,7 @@ def _doan_nha(m: dict) -> str:
             cau.append(L("hoi.pt.nha.chua_khai", "Hồ sơ nhà chưa ghi “{td}” — nếu nhà bạn có, tích ở Khảo sát nhà để bài đọc xếp việc cho đúng.",
                          td=d["tieu_de"].lower()))
     for q in m["quy_tac"]:
-        cau.append(f"{q['tieu_de']}: {q['noi_dung']}")
+        cau.append(f"{q['tieu_de']}{'' if q['tieu_de'].endswith('?') else ':'} {q['noi_dung']}")
     return " ".join(cau)
 
 
@@ -641,7 +641,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
         return L("hoi.pt.bo_tri", "{td}{nhan}: {nd}{them} Gợi ý thực tế: {gy}{viec}", td=m["tieu_de"], nhan=nhan,
                  nd=m["noi_dung"], them=them, gy=m["goi_y"], viec=viec) + _cau_sach(m), None
     if l == "am_trach":
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "sao_nam":
         return (L("hoi.pt.sao_nam", "Năm {nam} ({chi}): Ngũ Hoàng ở {nh}; Thái Tuế ở {tt}, "
                   "Tuế Phá ở {tp}; Tam Sát ở {ts}. Truyền thống kiêng động thổ lớn ở các phương này.", nam=m["nam"],
@@ -680,7 +680,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
                 + " ".join(f"{k}: {v}" for k, v in y.items())
                 + L("hoi.pt.hk.cuoi", " Muốn biết đúng sơn và đủ 9 cung, đo độ la bàn rồi lập trạch bàn ở mục Phong thuỷ."), None)
     if l == "giai_thich":
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "nha_rieng":
         return _doan_nha(m), None
     if l == "ghi_chu":

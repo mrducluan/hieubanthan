@@ -1,0 +1,184 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thoi_gian",
+"cau": {
+"con_giap/binh/loi": [
+1000,
+150,
+0
+],
+"con_giap/binh/nhan": [
+0,
+0,
+0
+],
+"con_giap/hai/loi": [
+1000,
+150,
+0
+],
+"con_giap/hai/nhan": [
+0,
+0,
+0
+],
+"con_giap/hinh/loi": [
+402,
+52,
+0
+],
+"con_giap/hinh/nhan": [
+0,
+0,
+0
+],
+"con_giap/luc_hop/loi": [
+1000,
+150,
+0
+],
+"con_giap/luc_hop/nhan": [
+1000,
+150,
+0
+],
+"con_giap/tam_hop/loi": [
+1000,
+150,
+0
+],
+"con_giap/tam_hop/nhan": [
+1000,
+150,
+0
+],
+"con_giap/trung/loi": [
+1000,
+150,
+0
+],
+"con_giap/trung/nhan": [
+0,
+0,
+0
+],
+"con_giap/xung/loi": [
+1000,
+150,
+0
+],
+"con_giap/xung/nhan": [
+0,
+0,
+0
+],
+"ngay_dep/can_cu": [
+1000,
+150,
+0
+],
+"ngay_dep/khong_co": [
+70,
+0,
+0
+],
+"ngay_dep/khong_con": [
+70,
+0,
+0
+],
+"ngay_dep/loi": [
+850,
+0,
+0
+],
+"noi_bat/can_cu": [
+879,
+131,
+0
+],
+"noi_bat/di_cham_loi": [
+378,
+53,
+0
+],
+"noi_bat/di_cham_tieu_de": [
+378,
+53,
+0
+],
+"noi_bat/loi": [
+841,
+125,
+0
+],
+"noi_bat/tieu_de": [
+841,
+125,
+0
+],
+"phong_thuy/goc_hop": [
+1000,
+150,
+0
+],
+"phong_thuy/goc_hop_ngan": [
+1000,
+150,
+0
+],
+"phong_thuy/goc_tot": [
+1000,
+150,
+0
+],
+"phong_thuy/goc_tot_ngan": [
+439,
+63,
+0
+],
+"phong_thuy/goc_yen": [
+1000,
+150,
+0
+],
+"phong_thuy/goc_yen_hai": [
+1000,
+150,
+0
+],
+"phong_thuy/nam_can_cu": [
+1000,
+150,
+0
+],
+"phong_thuy/nam_goc_hop": [
+1000,
+150,
+0
+],
+"phong_thuy/nam_goc_tot": [
+1000,
+150,
+0
+],
+"phong_thuy/sao_tot/8": [
+376,
+0,
+0
+],
+"phong_thuy/sao_tot/9": [
+1000,
+150,
+0
+],
+"phong_thuy/thieu_gioi": [
+0,
+0,
+0
+]
+},
+"ngan": 14,
+"so_la": 1000,
+"so_tre": 150
+}

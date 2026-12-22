@@ -20,23 +20,25 @@
   "dau": {
     "thanso": "personal month {so} suits {hop}",
     "con_giap": "the {chi_thang} month is in harmony with your {chi_tuoi} birth year",
-    "tuvi": "Zi Wei: favorable month",
-    "battu": "BaZi: favorable month"
+    "tuvi": "Zi Wei favorable",
+    "battu": "BaZi favorable"
   },
   "cham": {
     "con_giap": "the {chi_thang} month clashes with your {chi_tuoi} birth year",
-    "tuvi": "Zi Wei: month that needs care",
-    "battu": "BaZi: month that needs care",
-    "khong_ngay": "the almanac has no good day for this activity"
+    "tuvi": "Zi Wei needs care",
+    "battu": "BaZi needs care",
+    "khong_ngay": "the almanac has no good day for this activity",
+    "khong_con": "the almanac has no good day left this month for this activity"
   },
   "cau": {
     "tra_loi": "{viec} in the next 12 months: the best-fit months are {thang}.",
-    "tra_loi_duoc": "{viec} in the next 12 months: no month has two favorable signs yet; the workable months are {thang}.",
+    "tra_loi_duoc": "{viec} in the next 12 months: no month has two favorable signs with nothing calling for caution; the workable months are {thang}.",
     "tra_loi_khong": "{viec} in the next 12 months: no month clearly stands out. Pick the month that's convenient for you and put the main step on a day the almanac marks as good for it.",
     "ngay": "Good days for the main step in {thang}: {ds}.",
     "lui": "If you can, move the main step out of {thang} ({ly_do}).",
     "cach_xep": "For each month, we count how many methods agree it's favorable or agree it calls for slowing down. No points are added up. Best fit: two or more favorable signs and no slow-down signs. Better to slow down: at least one slow-down sign and no favorable signs.",
     "thieu_gio": "This view uses your birth date only (numerology, Chinese zodiac, almanac). Add your birth time, gender, and birthplace to add Zi Wei and BaZi to each month.",
+    "tre": "This one can wait until your child is older. For now, parents can check which months suit studying and exams, or a long trip.",
     "ket": "This is a suggested rhythm to help you plan. Your decision still rests on your real-life circumstances."
   },
   "viec": {
@@ -178,7 +180,7 @@
     }
   },
   "nam": {
-    "kim_lau_nu": "In lunar year {nam} you are {tuoi} by traditional (East Asian) age, which falls on Kim Lau. Folk custom usually avoids marrying in this year; many families borrow a relative's age or move the wedding to the next year.",
+    "kim_lau_nu": "In lunar year {nam} you are {tuoi} by traditional (East Asian) age, which falls on Kim Lau. Folk custom usually avoids marrying in this year; many families move the wedding to the next lunar year or hold the bride-request ceremony ahead of time.",
     "kim_lau_nu_khong": "In lunar year {nam} you are {tuoi} by traditional (East Asian) age, which does not fall on Kim Lau.",
     "kim_lau_nam": "Folk custom checks Kim Lau for a wedding by the bride's age; it isn't checked for the groom.",
     "kim_lau_thieu": "Folk custom checks Kim Lau for a wedding by the bride's traditional (East Asian) age. Choose a gender in your profile to see it.",

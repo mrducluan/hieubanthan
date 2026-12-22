@@ -169,6 +169,8 @@ def tom_tat_ngay(t: dict | None) -> dict | None:
 _LY_DO_CO_DINH = {
     "sách lịch ghi việc này trong mục Nên": "lich.ly_do.nen",
     "sách lịch ghi việc này trong mục Kiêng": "lich.ly_do.kieng",
+    "sách lịch ghi ngày này nên mua nhà đất, tài sản lớn (bảng ngày không có mục riêng cho mua xe)": "lich.ly_do.nen_xe",
+    "sách lịch ghi ngày này kiêng mua nhà đất, tài sản lớn (bảng ngày không có mục riêng cho mua xe)": "lich.ly_do.kieng_xe",
     "sách lịch khuyên hoãn mọi việc lớn trong ngày này": "lich.ly_do.hoan",
     "sách lịch khuyên chỉ làm các việc ghi ở mục Nên, việc này nên hoãn sang ngày khác": "lich.ly_do.chi_nen",
     "sách lịch không ghi riêng việc này hôm nay": "lich.ly_do.khong_ghi",

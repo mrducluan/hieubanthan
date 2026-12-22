@@ -44,46 +44,70 @@
   "cung": {
     "thuan": {
       "tieu_de": "{mang}: {so} readings agree it is favorable",
-      "noi_dung": "{noi} — each looking at a different side — point the same way: {ngan} is where you already have strength. The trap in a favorable area is complacency and coasting on momentum.",
-      "huong_xu_ly": "Pick one meaningful {ngan} step you have been weighing for a while and move on it this month, while keeping your footing steady."
+      "noi_dung": "{noi} — each looking at a different side — rate {ngan} as favorable. The usual trap in a favorable area is getting complacent or overdoing it."
     },
     "can_bang": {
       "tieu_de": "{mang}: {so} readings agree on a steady pace",
-      "noi_dung": "{noi} all see {ngan} with no big push and no big stumble. Results depend more on your steady effort than on timing.",
-      "huong_xu_ly": "Set one simple quarterly check-in for {ngan}, and test any new shift on a small scale before going all in."
+      "noi_dung": "{noi} see {ngan} with no big push and no big stumble. Results depend more on your steady effort than on timing."
     },
     "can_chu_dong": {
       "tieu_de": "{mang}: {so} readings agree on going slowly",
-      "noi_dung": "{noi} all see {ngan} as needing more initiative than usual. This is a reminder to plan carefully, not an omen — when several readings agree, it is worth more attention than one alone.",
-      "huong_xu_ly": "Break big {ngan} decisions into smaller steps with a backup plan, and double-check key details before committing."
+      "noi_dung": "{noi} see {ngan} as needing more care than usual. This is a reminder to plan things carefully, not an omen."
     }
   },
   "khac": {
     "tieu_de": "{mang}: the readings see different sides",
-    "noi_dung": "{mat}. The readings do not contradict one another—each examines a different angle of the same area, so their outlooks can differ. Use the most cautious reading as your safety guardrail and lean on the favorable reading for well-prepared moves.",
-    "da_so": "Two of the three readings see {muc_da_so}; {mon_le} sees {muc_le} — it {mat_le}.",
-    "hiem_trung": "Across sample charts, Zi Wei and BaZi rarely land on the same outlook for {ngan} ({ti_le}% agreement, close to chance)—treat each as an independent angle rather than conflicting verdicts.",
-    "can_cu_thong_ke": "Cross-method agreement across {n} sample charts: Zi Wei and BaZi share the same outlook in this area {ti_le}% of the time (chance baseline {ngau_nhien}%, kappa {kappa}).",
-    "huong_xu_ly": {
-      "can_chu_dong": "Use the more cautious reading as your guardrail for {ngan}: move step by step with a backup plan, and lean into the favorable side only where your preparation is solid.",
-      "can_bang": "Keep a steady rhythm as your baseline for {ngan}, and channel the favorable side into one well-prepared priority rather than spreading yourself thin.",
-      "thuan": "None of the readings flags a major snag in {ngan} — pick your top priority here and move on it early."
+    "noi_dung": "{mat}. Each one looks at a different side of the same area, so their ratings can differ.",
+    "da_so": "Two of the three readings say {muc_da_so}; {mon_le} says {muc_le}.",
+    "hiem_trung": "Across sample charts, Zi Wei and BaZi land on the same rating for {ngan} about {ti_le}% of the time, no more than chance — differing is normal.",
+    "can_cu_thong_ke": "Across {n} sample charts, Zi Wei and BaZi gave the same rating in this area {ti_le}% of the time (chance alone would give about {ngau_nhien}%)."
+  },
+  "viec": {
+    "cong_viec": {
+      "thuan": {"lam": "Pick something you have been preparing for a while and take it on or propose it this month.", "buoc_dau": "Write down one thing you would like to take on and tell the person who can approve it this week"},
+      "can_bang": {"lam": "Set one work goal for this quarter and review it on the date you chose.", "buoc_dau": "Each morning, choose one thing that has to be finished that day and do it first; keep this up for 21 days"},
+      "can_chu_dong": {"lam": "Split big jobs into parts, and ask about scope and deadline before you say yes.", "buoc_dau": "List everything on your plate and choose one item to postpone or share with someone"}
+    },
+    "tien_bac": {
+      "thuan": {"lam": "Raise what you set aside while things are going well, then think about the big purchase.", "buoc_dau": "When money comes in, move your savings out first, then spend on the rest"},
+      "can_bang": {"lam": "Set aside a fixed amount every month, even a small one.", "buoc_dau": "Write down everything you spend for 21 days, then see what you could trim"},
+      "can_chu_dong": {"lam": "Wait a few days before deciding on a large sum, and read paperwork twice before you sign.", "buoc_dau": "List what you owe and what others owe you, with a due date next to each one"}
+    },
+    "tinh_cam": {
+      "thuan": {"lam": "Keep one evening a week just for the person you love; if you are single, use it to meet someone new.", "buoc_dau": "Plan a meal or an outing with someone you would like to be closer to"},
+      "can_bang": {"lam": "Say what you need instead of waiting for the other person to guess.", "buoc_dau": "Once a week, call someone you care about just to ask how they are"},
+      "can_chu_dong": {"lam": "Save hard conversations for when you are both calm, and take one topic at a time.", "buoc_dau": "When you feel your temper rising, ask to pause and pick a time the next day to continue"}
+    },
+    "gia_dinh": {
+      "thuan": {"lam": "Get the whole family to do something together that you have been meaning to do for a while.", "buoc_dau": "Set a date for something the family can do together and tell everyone this week"},
+      "can_bang": {"lam": "Keep one regular family meal every week.", "buoc_dau": "Share out the chores so each person takes one, then check in after 21 days"},
+      "can_chu_dong": {"lam": "Talk about touchy subjects with each person separately first, and hold off on deciding.", "buoc_dau": "Pick someone in the family you have not talked to much lately and spend 15 minutes just listening"}
+    },
+    "suc_khoe": {
+      "thuan": {"lam": "Keep your current habits of sleep, food and exercise, and still go for regular checkups.", "buoc_dau": "Look up when your last checkup was and put the next one on your calendar"},
+      "can_bang": {"lam": "Choose one small habit, such as walking or a fixed bedtime, and keep it for three months; still go for regular checkups.", "buoc_dau": "Walk 20 minutes a day or turn off screens 30 minutes before bed: choose one and keep it for 21 days"},
+      "can_chu_dong": {"lam": "Lighten your week, get enough sleep and arrange a general checkup soon; if you have symptoms, see a doctor right away.", "buoc_dau": "Book a general checkup this week, and note the times you feel worn out so you can tell the doctor"}
+    },
+    "nam_nay": {
+      "thuan": {"buoc_dau": "Write down the most important thing for this year and take the first step this week"},
+      "can_bang": {"buoc_dau": "Choose one main goal for the next three months and put it where you will see it every day"},
+      "can_chu_dong": {"buoc_dau": "List the big things left for this year, and move anything that is not urgent to when you are ready"}
     }
   },
   "tong_quan": {
     "mo_dau": "Three independent lenses—your Zi Wei chart (the environment around you), your BaZi chart (your personal stamina and elemental balance), and your face-reading observations (where you stand today)—set side by side across each area of life. In {so_cung} areas they point to the same outlook; in {so_khac} they highlight different angles.",
     "mo_dau_hai_mon": "Two independent charts—Zi Wei (the environment around you) and BaZi (your personal stamina and elemental balance)—set side by side across each area of life. In {so_cung} areas both point to the same outlook; in {so_khac} they highlight different angles. Add the face survey for a third perspective.",
-    "cach_doc": "Where several readings agree, that carries more weight than one alone; where they differ, neither is wrong — each is shining a light on a different side. No reading gives you a score.",
-    "ket": "This portrait brings together readings you already have, with no new data added. If something does not ring true, tap “Not quite” on that card — your feedback goes back to the reading that generated it."
+    "cach_doc": "Start with the areas where several readings agree, but agreement does not prove anything — check it against your own life. Where they differ, neither is wrong; each is looking at a different side. No reading gives you a score.",
+    "ket": "This portrait brings together readings you already have, with no new data added. If something does not ring true, tap “Not quite” on that card — your feedback goes back to the reading that said it."
   },
   "chuong": {
     "tong_quan": {
-      "tieu_de": "Three ways of looking, one person",
-      "cau_hoi": "Do three independent readings see the same thing in you, and where do they differ?"
+      "tieu_de": "Several ways of looking, one person",
+      "cau_hoi": "Do the readings see the same thing in you, and where do they differ?"
     },
     "con_nguoi": {
-      "tieu_de": "Who you are, through three readings",
-      "cau_hoi": "Which traits does each reading describe — and which do all three mention?"
+      "tieu_de": "Who you are, through each reading",
+      "cau_hoi": "Which traits does each reading describe — and which one feels most like you?"
     },
     "cong_viec_tien": {
       "tieu_de": "Work and money",
@@ -91,51 +115,51 @@
     },
     "tinh_cam_gia_dinh": {
       "tieu_de": "Love and family",
-      "cau_hoi": "Your relationship and your family: do the three readings point to the same thing worth watching?"
+      "cau_hoi": "Your relationship and your family: do the readings point to the same thing worth watching?"
     },
     "suc_khoe": {
       "tieu_de": "Health and daily rhythm",
-      "cau_hoi": "Which body systems do the readings suggest caring for proactively, and in which years is an earlier checkup worthwhile?"
+      "cau_hoi": "Which part of your body should you look after first, and which habits are worth keeping?"
     },
     "nang_luong": {
       "tieu_de": "The element your chart needs and your face shape",
-      "cau_hoi": "Which element does your chart benefit from adding, which element does your face shape carry—and do they reinforce or balance each other?"
+      "cau_hoi": "Which element does your chart need, which element does your face shape carry — and do they support each other or pull apart?"
     },
     "nam_nay": {
-      "tieu_de": "This year through three readings",
-      "cau_hoi": "What do the two charts both see this year, and which area of your face do the books say to look at?"
+      "tieu_de": "This year through each reading",
+      "cau_hoi": "What do the two charts both see this year, and where do they differ?"
     },
     "da_xac_nhan": {
       "tieu_de": "What you have confirmed — where the readings meet",
       "cau_hoi": "Across the insights you marked \"Resonates with me\", where in your life do two or more readings point to the same theme?"
     },
     "loi_khuyen": {
-      "tieu_de": "Things to do, gathered from three readings",
-      "cau_hoi": "If you only did three things in the next 90 days, what do the readings agree on?"
+      "tieu_de": "Things to do, gathered from the readings",
+      "cau_hoi": "If you chose just one thing to do over the next 21 days, which area would you start with?"
     }
   },
   "mau": {
-    "con_nguoi_mo": "Each reading describes you in its own language: Zi Wei through the stars in the Life palace, BaZi through the Day Master and the strongest element, face reading through the traits you saw yourself. Below is the most prominent trait from each — a trait that repeats in two or more readings is likely one the people close to you mention.",
+    "con_nguoi_mo": "Each reading describes you in its own way: Zi Wei through the Life palace, BaZi through your birth day and month, face reading through the traits you noticed yourself. Below is the most prominent trait from each; if one shows up in two or more readings, look at it first.",
     "mang_mo": "Each area below shows the outlook from each reading, one combined summary, and the original cards underneath so you can compare and mark “Resonates with me” on the reading that rings true.",
-    "suc_khoe_mo": "Health here means preventive reminders: the body systems classical traditions link with stars, elements, and facial zones—plus years when an earlier checkup is worthwhile. Never a diagnosis or medical advice.",
-    "suc_khoe_mien_tru": "These are care reminders from three readings, not a diagnosis and not medical advice. If you have symptoms, see a doctor rather than waiting on a chart or a mirror.",
-    "nang_luong_mo": "BaZi shows which element your chart benefits from adding (both classical methods shown side by side); face reading groups your facial structure by the Five Elements. When they align, energy flows easily; when they diverge, steady daily habits bridge the gap.",
+    "suc_khoe_mo": "Health here means preventive reminders: the parts of the body people of old linked with stars, elements and areas of the face — and habits worth keeping. This is not a diagnosis and does not replace medical advice.",
+    "suc_khoe_mien_tru": "These are care reminders from the readings, not a diagnosis and not medical advice. If you have symptoms, see a doctor rather than waiting on a chart or a mirror.",
+    "nang_luong_mo": "BaZi shows which element your chart needs (there are two methods, and both are always shown); face reading groups face shapes by the five elements. When the two agree, things feel lighter; when they pull apart, make up for it with habits, not by changing your face.",
     "nang_luong_thieu": "No face survey yet — this chapter needs to know which element your face shape carries. For now there is only the element your chart needs by BaZi's two methods.",
-    "nam_nay_mo": "This year through three readings: Zi Wei reads the year's four transformations across the palaces, BaZi reads the year's element against your strength, and face reading points to the area of the face the yearly-position book reads at your age.",
+    "nam_nay_mo": "This year through each reading: Zi Wei shows which areas of your life the year touches, BaZi shows whether the year supports or tests your strength, and face reading points to the area of the face the old books look at for your age.",
     "da_xac_nhan_mo": "This chapter gathers the insights you marked \"Resonates with me\" across your readings (Zi Wei, BaZi, Face Reading, Numerology, Feng Shui…) while signed in—comparing the life areas and outlooks those cards already carried without altering any rating. The more you read and mark, the more tailored this chapter becomes.",
-    "da_xac_nhan_khong_du": "You have not marked \"Resonates with me\" on two insights yet (or you were not signed in, so your feedback was not saved). Open any reading and tap an insight that rings true — next time, this chapter will highlight where your readings converge.",
-    "da_xac_nhan_co_chua_dung": "You also marked {so} insights as not quite right — the system leaves those traits out, and your feedback helps our editorial team refine the phrasing.",
-    "loi_khuyen_mo": "Practical steps gathered across all three readings, starting with areas where multiple readings advise slowing down, followed by favorable areas you can lean into. Pick one habit and practice it for 21 days.",
+    "da_xac_nhan_khong_du": "You have not marked \"Resonates with me\" on two insights yet (or you were not signed in, so your feedback was not saved). Open any reading and tap an insight that rings true — next time, this chapter will show where your readings meet.",
+    "da_xac_nhan_co_chua_dung": "You also marked {so} insights as not quite right — those cards are moved to the end, and noted so our editors can review the wording.",
+    "loi_khuyen_mo": "Steps gathered from the cards above: areas where the readings all advise going slowly come first, then areas where they differ, and last the steady and favorable ones. Pick one thing and do it for 21 days.",
     "thieu_nhan_tuong": "No face survey yet — take the Survey on the Face reading page (5 minutes, no photo needed) to add a third way of looking.",
     "muon_hop": "From {mon}"
   },
   "cau_tu_soi": {
-    "tong_quan": "In the areas where all three readings agree — does it feel true to you?",
-    "con_nguoi": "Of the traits that repeat in two or more readings — would the person closest to you nod?",
-    "cong_viec_tien": "Over the past three months, work or money — which did you put more effort into, and did the results match what the readings say?",
-    "tinh_cam_gia_dinh": "Who in your family do the readings all suggest you spend more time with?",
+    "tong_quan": "In the areas where the readings agree — does it feel true to you?",
+    "con_nguoi": "Of the traits that show up in two or more readings — would the person closest to you nod?",
+    "cong_viec_tien": "Over the past three months, work or money — which did you put more effort into, and did the results match what you read above?",
+    "tinh_cam_gia_dinh": "Who at home would you like to spend more time with this month?",
     "suc_khoe": "Which habit from the past 30 days do you know is wearing you down?",
-    "nang_luong": "Which of your habits is making up for the element your chart says is missing?",
+    "nang_luong": "Which of your habits is already making up for the element your chart says you need?",
     "nam_nay": "Which area does your biggest task this year fall into — and how do the readings see that area?",
     "da_xac_nhan": "Of the things you agreed with, which did you know long ago — and which could you only admit once someone else said it?",
     "loi_khuyen": "Of the actions above, which could you do this very week?"

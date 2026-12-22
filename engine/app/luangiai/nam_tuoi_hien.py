@@ -279,9 +279,6 @@ def lam_nha_nam(d: dict) -> dict:
 # ------------------------------------------------------------------ xông đất
 _RE_LD_NAM = re.compile(r"^tuổi (\S+) (.+) với năm$")
 _RE_LD_CHU = re.compile(r"^(.+) với tuổi gia chủ$")
-_RE_NT_NAM = re.compile(r"^Tuổi (.+) \(xung năm (\S+)\)$")
-_RE_NT_CHU = re.compile(r"^Tuổi (.+) \(xung tuổi gia chủ (\S+)\)$")
-_RE_NT_TT = re.compile(r"^Tuổi (.+) \(đang trong Tam tai năm (\S+)\)$")
 _RE_GIO0 = re.compile(r"giờ hoàng đạo đầu tiên là ([^\s()]+) \(([^()]+)\)")
 
 
@@ -308,21 +305,16 @@ def _ly_do(s: str) -> str:
     return (kb.get("can_voi_chu") or {}).get(ma, s) if ma else s
 
 
-def _ds_chi(s: str) -> list[str]:
-    return [c.strip() for c in s.split(",")]
-
-
-def _nen_tranh(s: str) -> str:
-    m = _RE_NT_NAM.match(s)
-    if m:
-        return L("nt.xd.tranh_nam", "Tuổi {ds} (xung năm {chi})", ds=_cons(_ds_chi(m.group(1))), chi=_con(m.group(2)))
-    m = _RE_NT_CHU.match(s)
-    if m:
-        return L("nt.xd.tranh_chu", "Tuổi {ds} (xung tuổi gia chủ {chi})", ds=_cons(_ds_chi(m.group(1))), chi=_con(m.group(2)))
-    m = _RE_NT_TT.match(s)
-    if m:
-        return L("nt.xd.tranh_tt", "Tuổi {ds} (đang trong Tam tai năm {chi})", ds=_cons(_ds_chi(m.group(1))), chi=_con(m.group(2)))
-    return s
+def _nhom_tranh(chi_nam: str, chi_chu: str | None = None) -> tuple[list[str], list[str], list[str]]:
+    """(danh sách nên tránh, các tuổi xung, các tuổi Tam tai còn lại) — cùng nhóm `tuoi_dan_gian.nhom_tranh` của bản Việt."""
+    from app.luangiai import tuoi_dan_gian as tdg  # noqa: PLC0415
+    nhom = tdg.nhom_tranh(chi_nam, chi_chu)
+    loi = {"xung_nam": L("nt.xd.ly_xung_nam", "xung năm {chi}", chi=_con(chi_nam)),
+           "xung_chu": L("nt.xd.ly_xung_chu", "xung tuổi gia chủ {chi}", chi=_con(chi_chu)) if chi_chu else "",
+           "tam_tai": L("nt.xd.ly_tam_tai", "đang trong Tam tai năm {chi}", chi=_con(chi_nam))}
+    return ([L("nt.xd.tranh", "Tuổi {ds} ({ly})", ds=_cons(g["chi"]), ly="; ".join(loi[m] for m in g["ma"])) for g in nhom],
+            [c for g in nhom if g["ma"] != ["tam_tai"] for c in g["chi"]],
+            [c for g in nhom if g["ma"] == ["tam_tai"] for c in g["chi"]])
 
 
 def _mung_mot(m: dict) -> dict:
@@ -349,16 +341,14 @@ def xong_dat(d: dict) -> dict:
     for h in x["tuoi_hop"]:
         h["can_chi"] = _cc(h["can_chi"])
         h["ly_do"] = [_ly_do(s) for s in h["ly_do"]]
-    x["nen_tranh"] = [_nen_tranh(s) for s in d["nen_tranh"]]
-    m_nt = [_RE_NT_NAM.match(d["nen_tranh"][0]), _RE_NT_CHU.match(d["nen_tranh"][1]), _RE_NT_TT.match(d["nen_tranh"][2])]
+    x["nen_tranh"], xung, tam_tai = _nhom_tranh(d["nam"]["can_chi"].split()[1], d["chu"]["can_chi"].split()[1])
     m1 = d["mung_mot"]
     tet = dt.date.fromisoformat(m1["ngay"])
     hop = x["tuoi_hop"]
     tl = L("nt.xd.tl_dau", "Gia chủ sinh năm {ns} ({cc_c}) đón Tết {cc_n} ", ns=d["chu"]["nam_sinh"], cc_c=cc_c, cc_n=cc_n)
     tl += (L("nt.xd.tl_hop", "có thể nhờ người tuổi {ds} xông đất.", ds=", ".join(f"{h['nam_sinh']} ({h['can_chi']})" for h in hop[:3]))
            if hop else L("nt.xd.tl_khong", "chưa thấy tuổi nào hợp đủ điều kiện trong khoảng 1960–2008, nên chọn người thân thuận hoà."))
-    tl += L("nt.xd.tl_tranh", " Nên tránh tuổi {xn}, tuổi {xc} và các tuổi {tt} đang Tam tai.",
-            xn=_cons(_ds_chi(m_nt[0].group(1))), xc=_cons(_ds_chi(m_nt[1].group(1))), tt=_cons(_ds_chi(m_nt[2].group(1))))
+    tl += L("nt.xd.tl_tranh", " Nên tránh tuổi {xung} và các tuổi {tt} đang Tam tai.", xung=_cons(xung), tt=_cons(tam_tai))
     # Giờ hoàng đạo đầu tiên: bản trang SEO bỏ danh sách giờ khỏi `mung_mot` → đọc lại từ câu bản Việt (cùng lượt tính).
     g = _RE_GIO0.search(d["tra_loi_nhanh"])
     if g:
@@ -385,9 +375,9 @@ def xong_dat_nam(d: dict) -> dict:
         y["can_chi"] = _cc(y["can_chi"])
         for h in y["tuoi_hop"]:
             h["can_chi"] = _cc(h["can_chi"])
-    x["nen_tranh"] = [_nen_tranh(s) for s in d["nen_tranh"]]
-    mn, mt = _RE_NT_NAM.match(d["nen_tranh"][0]), _RE_NT_TT.match(d["nen_tranh"][1])
-    xn, chi_n, tt = _cons(_ds_chi(mn.group(1))), _con(mn.group(2)), _cons(_ds_chi(mt.group(1)))
+    chi_vi = d["nam"]["can_chi"].split()[1]
+    x["nen_tranh"], xung, tam_tai = _nhom_tranh(chi_vi)
+    xn, chi_n, tt = _cons(xung), _con(chi_vi), _cons(tam_tai)
     m1 = d["mung_mot"]
     tet = _ngay(m1["ngay"])
     tl = L("nt.xdn.tra_loi", "Tết {cc} rơi vào ngày {ngay}. Người xông đất nên tránh tuổi {xn} (xung năm {chi}) và các tuổi {tt} "
@@ -609,6 +599,13 @@ def _qh_chi(ma: str | None) -> str:
     return L(f"nt.qh.{ma or 'binh'}", _TEN_CHI.get(ma or "", "không hợp không xung"))
 
 
+def _cau_can(d: dict) -> str:
+    """Quan hệ thiên can thành một câu đủ chủ – vị (dùng cho tiêu đề và hỏi đáp)."""
+    can_n, can_s = d["can_chi_nam"].split()[0], d["nguoi"]["can_chi"].split()[0]
+    cau = (_kb(_NAM)["theo_tuoi"]["cau_can"])["trung" if can_n == can_s else d["quan_he"]["can"]]
+    return cau.format(n=_ten.ten("can", can_n), s=_ten.ten("can", can_s))
+
+
 def _diem_nhan(x: dict, d: dict) -> None:
     from app.calc import can_chi as cc_calc  # noqa: PLC0415 — tra bảng nạp âm (cùng hàm bản Việt), không tính mới
     k = _kb(_NAM).get("theo_tuoi") or {}
@@ -627,8 +624,7 @@ def _diem_nhan(x: dict, d: dict) -> None:
         elif cu.startswith("Thiên can"):
             from app.calc import tuoi_dan_gian as t  # noqa: PLC0415
             o["tieu_de"] = (L("nt.tt.can_trung", td, can=_ten.ten("can", can_n)) if can_n == can_s else
-                            L("nt.tt.can", td, can_n=_ten.ten("can", can_n), can_s=_ten.ten("can", can_s),
-                              rel=(k.get("ten_can") or {}).get(q["can"], q["can"])))
+                            hoa_dau(_cau_can(d)))
             o["noi_dung"] = (k.get("can") or {}).get(q["can"], g["noi_dung"])
             o["can_cu"] = L("nt.tt.cu_can", cu, can_n=_ten.ten("can", can_n), h_n=_hanh(t.HANH_CAN[can_n]),
                             can_s=_ten.ten("can", can_s), h_s=_hanh(t.HANH_CAN[can_s]))
@@ -690,13 +686,17 @@ def theo_tuoi(d: dict) -> dict:
     luu_y = [o["tieu_de"] for o in x["diem_nhan"] if o["loai"] == "luu_y"]
     thuong = lambda s: s[:1].lower() + s[1:]  # noqa: E731
     tron = d.get("tuoi_tron", nam - ns)
-    phan = [L("nt.tt.tl_dau2", "Năm {nam}, người sinh năm {ns} (tuổi {cc_s}) bước sang {tron} tuổi, tuổi mụ {tuoi}. Năm {cc_n} "
-              "với tuổi này (mệnh {na}):", nam=nam, cc_n=cc_n, cc_s=cc_s, ns=ns, na=_na(d["nguoi"]["nap_am"]), tuoi=tuoi,
-              tron=tron)]
+    phan = [L("nt.tt.tl_dau2", "Năm {nam}, người sinh năm {ns} (tuổi {cc_s}) bước sang {tron} tuổi, tuổi mụ {tuoi}.",
+              nam=nam, cc_s=cc_s, ns=ns, tuoi=tuoi, tron=tron)]
+    na, ds_y = _na(d["nguoi"]["nap_am"]), "; ".join(thuong(v) for v in luu_y[:3])
     if thuan:
-        phan.append(L("nt.tt.tl_thuan", "Điểm thuận: {x}.", x=thuong(thuan[0])))
-    if luu_y:
-        phan.append(L("nt.tt.tl_luu_y", "Điều nên để ý: {x}.", x="; ".join(thuong(v) for v in luu_y[:3])))
+        phan.append(L("nt.tt.tl_thuan", "Với năm {cc_n}, tuổi này (mệnh {na}) có điểm thuận là {x}.", cc_n=cc_n, na=na, x=thuong(thuan[0])))
+        if luu_y:
+            phan.append(L("nt.tt.tl_luu_y", "Điểm cần để ý: {x}.", x=ds_y))
+    elif luu_y:
+        phan.append(L("nt.tt.tl_chi_luu_y", "Với năm {cc_n}, tuổi này (mệnh {na}) có điểm cần để ý: {x}.", cc_n=cc_n, na=na, x=ds_y))
+    else:
+        phan.append(L("nt.tt.tl_binh", "Với năm {cc_n}, tuổi này (mệnh {na}) không có điểm hợp hay xung nào nổi bật.", cc_n=cc_n, na=na))
     if sao["nam"]:
         phan.append(L("nt.tt.tl_sao", "Sao theo tục: nam {nam}, nữ {nu}.", nam=sao["nam"]["ten"], nu=sao["nu"]["ten"]))
     x["tra_loi_nhanh"] = " ".join(phan)
@@ -720,11 +720,10 @@ def theo_tuoi(d: dict) -> dict:
                    L("nt.tt.hd2_ln_xau", "Làm nhà năm {nam}: dân gian thường cân nhắc ({ds}).", nam=nam,
                      ds=", ".join(xau(v) for v in lam["xau"])))},
         {"hoi": L("nt.tt.hd3", "Tuổi {cc_s} hợp, kỵ gì với năm {cc_n}?", cc_s=cc_s, cc_n=cc_n),
-         "dap": L("nt.tt.hd3_dap", "Địa chi: tuổi {s} – năm {n}: {chi}. Thiên can {can_n}–{can_s}: {can}. Nạp âm {na_n} – {na_s}: {na}. "
+         "dap": L("nt.tt.hd3_dap", "Địa chi: tuổi {s} – năm {n}: {chi}. Thiên can: {can}. Nạp âm {na_n} – {na_s}: {na}. "
                   "Đây là quan niệm dân gian, không định sẵn chuyện tốt xấu.", s=_con(chi_s), n=_con(d["can_chi_nam"].split()[1]),
                   chi=_qh_chi(d["quan_he"]["chi"] if d["quan_he"]["chi"] != "binh" else None),
-                  can_n=_ten.ten("can", can_n), can_s=_ten.ten("can", d["nguoi"]["can_chi"].split()[0]),
-                  can=(k.get("ten_can") or {}).get(d["quan_he"]["can"], d["quan_he"]["can"]),
+                  can=_cau_can(d),
                   na_n=_na(d["nap_am_nam"]), na_s=_na(d["nguoi"]["nap_am"]),
                   na=L(f"nt.tt.na_rel.{_nap_am_ma(d['quan_he']['nap_am'])}", d["quan_he"]["nap_am"]))},
         {"hoi": L("nt.tt.hd4", "Phần đọc theo tuổi khác gì lá số riêng?"), "dap": x["ranh_gioi"]},

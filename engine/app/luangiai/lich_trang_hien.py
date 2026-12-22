@@ -163,6 +163,8 @@ def thai_than(s: str) -> str:
                 break
         else:
             i += 1
+    if huong == "房内中":
+        return ", ".join(cho) + " · " + L("lich.thai.giua_buong", "ở giữa buồng")
     for tien, ma, vi_chu in _VI_TRI:
         if huong.startswith(tien):
             p = huong[len(tien):]
@@ -211,7 +213,7 @@ def _cau_viec_lon(ds: list[dict]) -> str:
     tr = [L("lich.vl.tr_muc", "{ten} ({chu})", ten=_thuong(x["ten"]), chu=x["chu"]) for x in ds if x["danh_gia"] == "tranh"]
     if not tot and not tr:
         return ""
-    return (L("lich.vl.mo", " Theo cách chọn ngày của trang (việc có trong mục Nên, không vướng mục Kiêng, trực và ngày "
+    return (L("lich.vl.mo", " Xét riêng ngày này, theo cách chọn ngày của trang (việc có trong mục Nên, không vướng mục Kiêng, trực và ngày "
                             "kiêng dân gian): ")
             + (L("lich.vl.hop", "hợp {ds}", ds=_noi(tot)) if tot else L("lich.vl.chua_co", "chưa có việc lớn nào đủ điều kiện"))
             + (L("lich.vl.chua_xep", "; chưa xếp vào ngày tốt {ds}", ds="; ".join(tr)) if tr else "") + ".")
@@ -225,7 +227,7 @@ def ngay_xem(kq: dict) -> dict:
     c = hl._calc(d)  # noqa: SLF001 — cùng bộ tính (có nhớ)
     kb = _kb()
     truc_vi = kq["truc"]["ten"]
-    for k in ("ten", "y", "hop", "tranh"):
+    for k in ("ten", "y", "hop"):
         kq["truc"][k] = lh.truc(truc_vi, k)
     kq["thu"] = lh.thu(d.weekday())
     kq["am"]["chu"] = am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"]), co_tien_to=True)
@@ -275,11 +277,12 @@ def ngay_xem(kq: dict) -> dict:
     ky_dg = [x["ten"] for x in kq["ky_dan_gian"]]
     gio_hd = [L("lich.tl.gio_muc", "{chi} ({khung})", chi=con_giap(g["chi"]), khung=g["khung"]) for g in kq["gio_hoang_dao"]]
     kq["tra_loi_nhanh"] = (
-        L("lich.tl.mo", "{thu}, {ngay} (âm lịch {am}, ngày {gz}) là ngày {hd} ({than}), trực {truc} — hợp {hop}.",
+        L("lich.tl.mo", "{thu}, {ngay} (âm lịch {am}, ngày {gz}) là ngày {hd} ({than}), trực {truc}. Trực này nói chung hợp {hop}.",
           thu=kq["thu"], ngay=ngay_dai(d), am=am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"])),
           gz=kq["can_chi"]["ngay"], hd=_hoang_dao(c["hoang_dao"]),
           than=kq["than"]["ten"], truc=kq["truc"]["ten"], hop=kq["truc"]["hop"])
         + (L("lich.tl.nghi", " Sách lịch ghi nên: {ds}.", ds=_noi(nghi3)) if nghi3 else "")
+        + (L("lich.tl.chi_nen", " Sách khuyên chỉ làm các việc ở mục Nên, việc khác để ngày khác.") if hl.chi_lam_muc_nen(c) else "")
         + _cau_viec_lon(kq["viec_lon"])
         + (L("lich.tl.ky_dg", " Dân gian thường tránh việc lớn vì là ngày {ds}.", ds=danh_sach(ky_dg)) if ky_dg else "")
         + L("lich.tl.xung", " Xung tuổi {xung}.", xung=kq["xung_tuoi"]["ten"])

@@ -24,7 +24,7 @@ export interface NgayTot {
   can_chi: { nam: string; thang: string; ngay: string };
   hoang_dao: boolean;
   than: { ten: string; loai: string };
-  truc: { ten: string; y: string; hop: string; tranh: string };
+  truc: { ten: string; y: string; hop: string };
   tu: { ten: string; tot: boolean };
   nghi: MucNghiKy[]; ky: MucNghiKy[]; cat_than: ThanSat[]; hung_sat: ThanSat[];
   xung_tuoi: { ten: string; chi: string };

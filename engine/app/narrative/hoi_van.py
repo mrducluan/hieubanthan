@@ -102,7 +102,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
     if l in ("khong_no_nghiep", "bai_hoc_nghiep", "ngay_sinh", "truong_thanh", "thai_do", "chi_so_ten"):
         return m["noi_dung"], None
     if l == "giai_thich":
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "chaldea":
         g, k = m.get("nghia_goc") or {}, m.get("nghia_kep") or {}
         dau = f"{m['ten']} theo phái Chaldea: "

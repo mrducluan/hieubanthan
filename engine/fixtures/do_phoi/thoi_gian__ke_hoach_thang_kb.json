@@ -1,0 +1,344 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thoi_gian",
+"cau": {
+"cau/cach_xep": [
+1000,
+150,
+0
+],
+"cau/ket": [
+1000,
+150,
+0
+],
+"cau/lui": [
+838,
+36,
+0
+],
+"cau/ngay": [
+862,
+38,
+0
+],
+"cau/thieu_gio": [
+223,
+16,
+0
+],
+"cau/tra_loi": [
+584,
+19,
+0
+],
+"cau/tra_loi_duoc": [
+278,
+19,
+0
+],
+"cau/tra_loi_khong": [
+26,
+0,
+0
+],
+"cau/tre": [
+112,
+112,
+0
+],
+"cham/con_giap": [
+0,
+0,
+0
+],
+"cham/khong_con": [
+99,
+0,
+0
+],
+"cham/khong_ngay": [
+206,
+23,
+0
+],
+"dau/con_giap": [
+0,
+0,
+0
+],
+"dau/thanso": [
+0,
+0,
+0
+],
+"nam/kim_lau_nam": [
+50,
+0,
+0
+],
+"nam/kim_lau_nu": [
+46,
+0,
+0
+],
+"nam/kim_lau_nu_khong": [
+77,
+0,
+0
+],
+"nam/kim_lau_thieu": [
+0,
+0,
+0
+],
+"nam/lam_nha_tot": [
+25,
+0,
+0
+],
+"nam/lam_nha_xau": [
+94,
+0,
+0
+],
+"nam/tap_quan": [
+199,
+0,
+0
+],
+"viec/cuoi_hoi/viec_lam/0": [
+102,
+0,
+0
+],
+"viec/cuoi_hoi/viec_lam/1": [
+102,
+0,
+0
+],
+"viec/cuoi_hoi/viec_lam/2": [
+102,
+0,
+0
+],
+"viec/di_xa/cau_hoi": [
+111,
+15,
+0
+],
+"viec/di_xa/ten": [
+111,
+15,
+0
+],
+"viec/di_xa/viec_lam/0": [
+111,
+15,
+0
+],
+"viec/di_xa/viec_lam/1": [
+111,
+15,
+0
+],
+"viec/di_xa/viec_lam/2": [
+111,
+15,
+0
+],
+"viec/doi_viec/cau_hoi": [
+112,
+27,
+0
+],
+"viec/doi_viec/viec_lam/0": [
+85,
+0,
+0
+],
+"viec/doi_viec/viec_lam/1": [
+85,
+0,
+0
+],
+"viec/doi_viec/viec_lam/2": [
+85,
+0,
+0
+],
+"viec/hoc_thi/cau_hoi": [
+111,
+23,
+0
+],
+"viec/hoc_thi/ranh_gioi": [
+111,
+23,
+0
+],
+"viec/hoc_thi/ten": [
+111,
+23,
+0
+],
+"viec/hoc_thi/viec_lam/0": [
+111,
+23,
+0
+],
+"viec/hoc_thi/viec_lam/1": [
+111,
+23,
+0
+],
+"viec/hoc_thi/viec_lam/2": [
+111,
+23,
+0
+],
+"viec/khoi_su/cau_hoi": [
+111,
+13,
+0
+],
+"viec/khoi_su/ranh_gioi": [
+461,
+0,
+0
+],
+"viec/khoi_su/viec_lam/0": [
+98,
+0,
+0
+],
+"viec/khoi_su/viec_lam/1": [
+98,
+0,
+0
+],
+"viec/khoi_su/viec_lam/2": [
+98,
+0,
+0
+],
+"viec/ky_ket/cau_hoi": [
+111,
+15,
+0
+],
+"viec/ky_ket/ranh_gioi": [
+96,
+0,
+0
+],
+"viec/ky_ket/so_hop/8": [
+96,
+0,
+0
+],
+"viec/ky_ket/ten": [
+111,
+15,
+0
+],
+"viec/ky_ket/viec_lam/0": [
+96,
+0,
+0
+],
+"viec/ky_ket/viec_lam/1": [
+96,
+0,
+0
+],
+"viec/ky_ket/viec_lam/2": [
+96,
+0,
+0
+],
+"viec/mua_nha/cau_hoi": [
+111,
+14,
+0
+],
+"viec/mua_nha/ranh_gioi": [
+97,
+0,
+0
+],
+"viec/mua_nha/viec_lam/0": [
+97,
+0,
+0
+],
+"viec/mua_nha/viec_lam/1": [
+97,
+0,
+0
+],
+"viec/mua_nha/viec_lam/2": [
+97,
+0,
+0
+],
+"viec/mua_xe/cau_hoi": [
+222,
+34,
+0
+],
+"viec/mua_xe/ranh_gioi": [
+461,
+0,
+0
+],
+"viec/mua_xe/viec_lam/0": [
+91,
+0,
+0
+],
+"viec/mua_xe/viec_lam/1": [
+91,
+0,
+0
+],
+"viec/mua_xe/viec_lam/2": [
+91,
+0,
+0
+],
+"viec/xay_nha/cau_hoi": [
+111,
+14,
+0
+],
+"viec/xay_nha/ranh_gioi": [
+97,
+0,
+0
+],
+"viec/xay_nha/so_hop/4": [
+850,
+0,
+0
+],
+"viec/xay_nha/viec_lam/0": [
+97,
+0,
+0
+],
+"viec/xay_nha/viec_lam/1": [
+97,
+0,
+0
+],
+"viec/xay_nha/viec_lam/2": [
+97,
+0,
+0
+]
+},
+"ngan": 42,
+"so_la": 1000,
+"so_tre": 150
+}

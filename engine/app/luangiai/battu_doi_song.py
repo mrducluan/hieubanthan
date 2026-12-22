@@ -249,6 +249,11 @@ def _hop_kb(chuong: str, o: dict, ma: str, can_cu: list[str], trong: float, mac_
     return _hop(loai, tieu, f"{y} {lk}".strip(), can_cu, _mm(chuong, ma, duoi), trong, loi_khuyen=lk or None)
 
 
+def _so_viet(x: float) -> str:
+    """Số thập phân kiểu Việt cho căn cứ: 0.4 → "0,4" (bản tiếng Anh dùng tham số riêng, giữ dấu chấm)."""
+    return f"{x:g}".replace(".", ",")
+
+
 def _la_so(sinh: dict) -> dict:
     """Tứ trụ đã tính (CALC) + giới tính (chỉ để chọn sao phối ngẫu / con cái, không tính lại gì)."""
     return {**bt_calc.la_so(sinh["lich"], sinh["gioi_tinh"], sinh.get("gio_ty", "da_ty"),
@@ -593,7 +598,7 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
     if than == "can_bang":
         m.cong(1, L("bt_ds.cm.than_trung_hoa", "Thân trung hoà"))
     elif ti < THAN_LECH_DUOI or ti > THAN_LECH_TREN:
-        m.cong(-1, L("bt_ds.cm.than_lech", f"Thân rất lệch: tỉ lệ trợ lực {ti:g} (ngoài {THAN_LECH_DUOI:g}–{THAN_LECH_TREN:g}) −1",
+        m.cong(-1, L("bt_ds.cm.than_lech", f"Thân rất lệch: tỉ lệ trợ lực {_so_viet(ti)} (ngoài {_so_viet(THAN_LECH_DUOI)}–{_so_viet(THAN_LECH_TREN)}) −1",
                      ti=f"{ti:g}", duoi=f"{THAN_LECH_DUOI:g}", tren=f"{THAN_LECH_TREN:g}"))
     for c in CACH:
         hy = pt[c]["hanh"]
@@ -927,7 +932,7 @@ def _chuong_tong_quan(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict
     n = kb.nhat_chu(nc["can"]) or {}
     nn = n.get(pt["than"]) or {}
     cu_nc = L("bt_ds.tq.cu_nc", (f"Nhật chủ {nc['can']} ({nc['am_duong']} {nc['ngu_hanh']}), thân {ls['than']['ket_luan']}: "
-                                 f"tỉ lệ trợ lực {ls['than']['ti_le']:g} (thang điểm hệ thống)"),
+                                 f"tỉ lệ trợ lực {_so_viet(ls['than']['ti_le'])} (thang điểm hệ thống)"),
               can=_ten.ten("can", nc["can"]), am_duong=_ten.ten("am_duong", nc["am_duong"]), hanh=_hanh(nc["ngu_hanh"]),
               than=_than_t(ls["than"]["ket_luan"]), ti=f"{ls['than']['ti_le']:g}")
     cand = []
@@ -1048,7 +1053,7 @@ def _chuong_ngu_hanh(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict:
     lon = max(THU_TU_HANH, key=lambda h: (tl[h], -THU_TU_HANH.index(h)))
     cand = []
     k = kb.hanh(lon)
-    cu_diem = L("bt_ds.nh.cu_diem", "Điểm ngũ hành (thang điểm hệ thống): " + " · ".join(f"{h} {pt['diem'][h]:g}" for h in THU_TU_HANH),
+    cu_diem = L("bt_ds.nh.cu_diem", "Điểm ngũ hành (thang điểm hệ thống): " + " · ".join(f"{h} {_so_viet(pt['diem'][h])}" for h in THU_TU_HANH),
                 ds=" · ".join(f"{_hanh(h)} {pt['diem'][h]:g}" for h in THU_TU_HANH))
     if tl[lon] >= NGUONG_DAM and k.get("thua"):
         cand.append(_hop("luu_y", k.get("tieu_de_thua") or L("bt_ds.nh.du_td", f"Phần đang dư: {lon}", hanh=_hanh(lon)), k["thua"],
@@ -1125,7 +1130,7 @@ def _chuong_ngu_hanh(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict:
     hai_cach = {"cach_1": {"ten": L("bt_ds.nh.ten_cach_1", "Cân sức mạnh của bạn"), "hanh": h1},
                 "cach_2": {"ten": L("bt_ds.nh.ten_cach_2", "Theo tháng sinh"), "hanh": h2, "ma": pt["cach_2"]["ma"]},
                 "chon": None}
-    can_cu = [cu_diem, L("bt_ds.nh.cu_than", f"Thân {ls['than']['ket_luan']}: tỉ lệ trợ lực {ls['than']['ti_le']:g} — {THANG_DIEM['mo_ta']}",
+    can_cu = [cu_diem, L("bt_ds.nh.cu_than", f"Thân {ls['than']['ket_luan']}: tỉ lệ trợ lực {_so_viet(ls['than']['ti_le'])} — {THANG_DIEM['mo_ta']}",
                          than=_hoa_dau(_than_t(ls["than"]["ket_luan"])), ti=f"{ls['than']['ti_le']:g}",
                          mo_ta=L("battu.thang_diem", THANG_DIEM["mo_ta"])),
               *cu1, *cu2, *x["can_cu"],
@@ -1137,6 +1142,7 @@ def _chuong_ngu_hanh(pt: dict, cm: dict, hoc: tuple, da_dung: set[str]) -> dict:
 
 # ---- chương 3: các giai đoạn cuộc đời
 TRANG_THAI_VAN = ("dang_di", "chua_khoi", "da_qua_van_cuoi")
+_TEN_TRANG_THAI = {"dang_di": "đang đi", "chua_khoi": "chưa khởi", "da_qua_van_cuoi": "đã qua vận cuối"}     # chữ ở "Vì sao nói vậy"
 _VAN_TC_MAC_DINH = {
     "dang_di": {"cuoc_doi_tom": "Bạn đang ở giai đoạn {tu_tuoi}–{den_tuoi} tuổi, xoay quanh {chu_de}.",
                 "cuoc_doi_dau": "Giai đoạn bạn đang đi", "cuoc_doi_sau": "Giai đoạn kế tiếp",
@@ -1298,8 +1304,8 @@ def _chuong_cuoc_doi(tgb: list[dict], nam_xem: int, hoc: tuple, vt: dict, pt: di
                 tu_tuoi=g["tu_tuoi"], den_tuoi=g["den_tuoi"], cung=g["cung"], tt=_tt(g["thap_than"])) for g in tgb]
     can_cu += [L("bt_ds.cd.tuoi", "Tuổi tính theo năm khởi vận (tuổi tròn); mỗi đại vận mười năm"),
                L("bt_ds.cd.muc_van", "Mức mỗi đại vận: can 1 điểm, chi 2 điểm theo hành cần thêm / nên bớt của từng cách"), *xem_lai]
-    can_cu.append(L("bt_ds.cd.van_tc", f"Đại vận tham chiếu lúc xem: {g0['cung']} ({vt['trang_thai']})", cung=g0["cung"],
-                    tt=L(f"bt_ds.vt.{vt['trang_thai']}", vt["trang_thai"])))
+    can_cu.append(L("bt_ds.cd.van_tc", f"Đại vận tham chiếu lúc xem: {g0['cung']} ({_TEN_TRANG_THAI[vt['trang_thai']]})", cung=g0["cung"],
+                    tt=L(f"bt_ds.vt.{vt['trang_thai']}", _TEN_TRANG_THAI[vt["trang_thai"]])))
     return _chuong("cuoc_doi", muc, tom, hop, doan, can_cu, kb.cau_tu_soi("cuoc_doi"), van_tham_chieu=dict(vt))
 
 
@@ -1368,7 +1374,7 @@ def _chuong_suc_khoe(pt: dict, cm: dict, hoc: tuple, dong: list[dict] | None = N
     cand.append(_hop("loi_khuyen", L("bt_ds.sk.nhip_td", "Nhịp sức của riêng bạn"),
                      f"{o.get('y') or L('bt_ds.sk.nhip_nghi', 'Bạn nên để ý nhịp nghỉ của mình.')} "
                      f"{o.get('loi_khuyen') or L('bt_ds.sk_mac_dinh', _SK_MAC_DINH)}",
-                     [L("bt_ds.sk.than_cu", f"Thân {pt['ls']['than']['ket_luan']} (tỉ lệ trợ lực {pt['ls']['than']['ti_le']:g})",
+                     [L("bt_ds.sk.than_cu", f"Thân {pt['ls']['than']['ket_luan']} (tỉ lệ trợ lực {_so_viet(pt['ls']['than']['ti_le'])})",
                         than=_hoa_dau(_than_t(pt["ls"]["than"]["ket_luan"])), ti=f"{pt['ls']['than']['ti_le']:g}")],
                      _mm("suc_khoe", "than", pt["than"], "khuyen"), 1.5))
     if len(cand) < 2:
@@ -1412,8 +1418,8 @@ def _chuong_nam_nay(pt: dict, tgb: list[dict], ngay_xem: dt.date, hoc: tuple, vt
     if sap_doi:
         nd += f" {sap_doi}"
     tieu = _cau_van(vt, "nam_nay_tieu_de", g, **bien)
-    can_cu.append(L("bt_ds.nn.cu_van", f"Đại vận {g['cung']} ({g['thap_than']}), {_khoang_ngay(g)} — {tt_van}", cung=g["cung"],
-                    tt=_tt(g["thap_than"]), khoang=_khoang_ngay(g), trang_thai=L(f"bt_ds.vt.{tt_van}", tt_van)))
+    can_cu.append(L("bt_ds.nn.cu_van", f"Đại vận {g['cung']} ({g['thap_than']}), {_khoang_ngay(g)} — {_TEN_TRANG_THAI[tt_van]}", cung=g["cung"],
+                    tt=_tt(g["thap_than"]), khoang=_khoang_ngay(g), trang_thai=L(f"bt_ds.vt.{tt_van}", _TEN_TRANG_THAI[tt_van])))
     ma_van = (_mm("nam_nay", "van", slug(g["thap_than"]), "da_qua") if tt_van == "da_qua_van_cuoi" else
               _mm("nam_nay", "van", slug(g["thap_than"]), g["muc"]))
     cand.append(_hop("thoi_diem", tieu if len(tieu) <= 60 else L(f"bt_ds.van_tc.{tt_van}.cuoc_doi_dau",

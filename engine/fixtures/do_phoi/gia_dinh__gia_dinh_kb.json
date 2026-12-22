@@ -1,0 +1,574 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "gia_dinh",
+"cau": {
+"cap/hai/noi_dung": [
+0,
+0,
+0
+],
+"cap/hai/tieu_de": [
+128,
+15,
+0
+],
+"cap/hinh/noi_dung": [
+0,
+0,
+0
+],
+"cap/hinh/tieu_de": [
+53,
+7,
+0
+],
+"cap/luc_hop/noi_dung": [
+0,
+0,
+0
+],
+"cap/luc_hop/tieu_de": [
+213,
+27,
+0
+],
+"cap/tam_hop/noi_dung": [
+0,
+0,
+0
+],
+"cap/tam_hop/tieu_de": [
+336,
+57,
+0
+],
+"cap/trung/noi_dung": [
+0,
+0,
+0
+],
+"cap/trung/tieu_de": [
+147,
+25,
+0
+],
+"cap/xung/noi_dung": [
+0,
+0,
+0
+],
+"cap/xung/tieu_de": [
+172,
+26,
+0
+],
+"huong/chung": [
+237,
+33,
+0
+],
+"huong/hai_nhom": [
+763,
+117,
+0
+],
+"huong/thieu": [
+0,
+0,
+0
+],
+"la_so/dan": [
+334,
+56,
+0
+],
+"la_so/nguoi_nha": [
+334,
+56,
+0
+],
+"la_so/thieu_gio": [
+666,
+94,
+0
+],
+"lich_nha/deu": [
+290,
+34,
+0
+],
+"lich_nha/ghi_chu": [
+1000,
+150,
+0
+],
+"lich_nha/nhe": [
+710,
+116,
+0
+],
+"lop/ten/can": [
+1000,
+150,
+0
+],
+"lop/ten/menh": [
+1000,
+150,
+0
+],
+"lop/ten/tru_ngay": [
+744,
+112,
+0
+],
+"lop/than_so/cung_ra/nen": [
+146,
+25,
+0
+],
+"lop/than_so/cung_ra/y": [
+146,
+25,
+0
+],
+"lop/than_so/cung_so/nen": [
+120,
+20,
+0
+],
+"lop/than_so/cung_so/y": [
+120,
+20,
+0
+],
+"lop/than_so/cung_vao/nen": [
+258,
+43,
+0
+],
+"lop/than_so/cung_vao/y": [
+258,
+43,
+0
+],
+"lop/than_so/lech/nen": [
+434,
+62,
+0
+],
+"lop/than_so/lech/y": [
+434,
+62,
+0
+],
+"lop/tru_ngay/binh/nen": [
+464,
+71,
+0
+],
+"lop/tru_ngay/binh/y": [
+464,
+71,
+0
+],
+"lop/tru_ngay/de_y/nen": [
+201,
+29,
+0
+],
+"lop/tru_ngay/de_y/y": [
+201,
+29,
+0
+],
+"lop/tru_ngay/ghi_chu": [
+744,
+112,
+0
+],
+"lop/tru_ngay/hai_mat/nen": [
+31,
+6,
+0
+],
+"lop/tru_ngay/hai_mat/y": [
+31,
+6,
+0
+],
+"lop/tru_ngay/thuan/nen": [
+307,
+48,
+0
+],
+"lop/tru_ngay/thuan/y": [
+307,
+48,
+0
+],
+"luu_y": [
+1000,
+150,
+0
+],
+"mang_cap/anh_em/de_y/0/chu": [
+74,
+1,
+0
+],
+"mang_cap/anh_em/de_y/1/chu": [
+101,
+11,
+0
+],
+"mang_cap/anh_em/hai_mat/0/chu": [
+140,
+5,
+0
+],
+"mang_cap/anh_em/hai_mat/1/chu": [
+194,
+23,
+0
+],
+"mang_cap/anh_em/thuan/0/chu": [
+115,
+3,
+0
+],
+"mang_cap/anh_em/thuan/1/chu": [
+154,
+27,
+0
+],
+"mang_cap/cha_me_con/de_y/0/chu": [
+232,
+30,
+0
+],
+"mang_cap/cha_me_con/de_y/1/chu": [
+77,
+13,
+0
+],
+"mang_cap/cha_me_con/hai_mat/0/chu": [
+380,
+42,
+0
+],
+"mang_cap/cha_me_con/hai_mat/1/chu": [
+173,
+29,
+0
+],
+"mang_cap/cha_me_con/thuan/0/chu": [
+360,
+44,
+0
+],
+"mang_cap/cha_me_con/thuan/1/chu": [
+155,
+29,
+0
+],
+"mang_cap/con_nho/hai_mat/0/chu": [
+97,
+36,
+0
+],
+"mang_cap/con_nho/thuan/0/chu": [
+93,
+39,
+0
+],
+"mang_cap/gia_dinh/de_y/0/chu": [
+274,
+47,
+0
+],
+"mang_cap/gia_dinh/hai_mat/0/chu": [
+478,
+72,
+0
+],
+"mang_cap/gia_dinh/thuan/0/chu": [
+354,
+51,
+0
+],
+"mang_cap/ong_chau/de_y/0/chu": [
+36,
+12,
+0
+],
+"mang_cap/ong_chau/hai_mat/0/chu": [
+91,
+37,
+0
+],
+"mang_cap/ong_chau/thuan/0/chu": [
+210,
+25,
+0
+],
+"mang_cap/vo_chong/de_y/0/chu": [
+94,
+13,
+0
+],
+"mang_cap/vo_chong/de_y/1/chu": [
+94,
+13,
+0
+],
+"mang_cap/vo_chong/de_y/2/chu": [
+69,
+1,
+0
+],
+"mang_cap/vo_chong/hai_mat/0/chu": [
+234,
+29,
+0
+],
+"mang_cap/vo_chong/hai_mat/1/chu": [
+234,
+29,
+0
+],
+"mang_cap/vo_chong/hai_mat/2/chu": [
+170,
+5,
+0
+],
+"mang_cap/vo_chong/thuan/0/chu": [
+181,
+20,
+0
+],
+"mang_cap/vo_chong/thuan/1/chu": [
+181,
+20,
+0
+],
+"mang_cap/vo_chong/thuan/2/chu": [
+137,
+1,
+0
+],
+"nguoi/binh/nguoi_lon": [
+749,
+103,
+0
+],
+"nguoi/binh/tre_em": [
+253,
+84,
+0
+],
+"nguoi/hai/nguoi_lon": [
+191,
+16,
+0
+],
+"nguoi/hai/tre_em": [
+17,
+6,
+0
+],
+"nguoi/hinh/nguoi_lon": [
+223,
+30,
+0
+],
+"nguoi/hinh/tre_em": [
+26,
+10,
+0
+],
+"nguoi/hop/nguoi_lon": [
+247,
+22,
+0
+],
+"nguoi/hop/tre_em": [
+25,
+11,
+0
+],
+"nguoi/tam_tai/nguoi_lon": [
+567,
+64,
+0
+],
+"nguoi/tam_tai/ten": [
+620,
+92,
+0
+],
+"nguoi/tam_tai/tre_em": [
+105,
+45,
+0
+],
+"nguoi/trung/nguoi_lon": [
+0,
+0,
+0
+],
+"nguoi/trung/tre_em": [
+0,
+0,
+0
+],
+"nguoi/xung/nguoi_lon": [
+229,
+23,
+0
+],
+"nguoi/xung/tre_em": [
+66,
+22,
+0
+],
+"nhip_cap/binh/noi_dung": [
+20,
+2,
+0
+],
+"nhip_cap/de_y/noi_dung": [
+547,
+84,
+0
+],
+"nhip_cap/de_y/tieu_de": [
+385,
+68,
+0
+],
+"nhip_cap/hai_mat/noi_dung": [
+786,
+120,
+0
+],
+"nhip_cap/mot_trai/noi_dung": [
+123,
+29,
+0
+],
+"nhip_cap/thuan/noi_dung": [
+486,
+81,
+0
+],
+"nhip_cap/thuan_1/noi_dung": [
+597,
+91,
+0
+],
+"tom_tat/hop": [
+606,
+82,
+0
+],
+"tom_tat/tam_tai": [
+620,
+92,
+0
+],
+"tom_tat/xung": [
+279,
+41,
+0
+],
+"viec/anh_em/diem_sang": [
+2,
+0,
+0
+],
+"viec/anh_em/nen_de_y": [
+0,
+0,
+0
+],
+"viec/cha_me_con/diem_sang": [
+8,
+0,
+0
+],
+"viec/cha_me_con/nen_de_y": [
+0,
+0,
+0
+],
+"viec/con_nho/diem_sang": [
+8,
+5,
+0
+],
+"viec/con_nho/nen_de_y": [
+26,
+14,
+0
+],
+"viec/gia_dinh/diem_sang": [
+2,
+0,
+0
+],
+"viec/gia_dinh/nen_de_y": [
+0,
+0,
+0
+],
+"viec/hai_tre/diem_sang": [
+34,
+15,
+0
+],
+"viec/hai_tre/nen_de_y": [
+59,
+31,
+0
+],
+"viec/ong_chau/diem_sang": [
+81,
+20,
+0
+],
+"viec/ong_chau/nen_de_y": [
+115,
+45,
+0
+],
+"viec/vo_chong/diem_sang": [
+2,
+0,
+0
+],
+"viec/vo_chong/nen_de_y": [
+0,
+0,
+0
+],
+"viec_chung/chon_ngay/mo_ta": [
+1000,
+150,
+0
+],
+"viec_chung/lam_nha/mo_ta": [
+993,
+143,
+0
+],
+"viec_chung/xong_dat/mo_ta": [
+852,
+2,
+0
+]
+},
+"ngan": 50,
+"so_la": 1000,
+"so_tre": 150
+}

@@ -88,6 +88,7 @@
  "tvds.cu.sao_muon": "{sao} (brightness: {ds}) borrowed from the {tu}, shining across into the {cung} (a palace with no main star)",
  "tvds.cu.hoa_cung": "{hoa} ({sao}) in the {cung}",
  "tvds.cu.nhom_cat": "{ds} in the {cung} (the six helpful stars)",
+ "tvds.cu.nhom_cat_loc": "{ds} in the {cung} (helpful stars)",
  "tvds.cu.nhom_sat": "{ds} in the {cung} (the six harsh stars)",
  "tvds.cu.tuan_triet": "{tt} in the {cung}: things come slowly and need patience",
  "tvds.cu.dao_hoa": "{ds} in the {cung} (the romance stars)",

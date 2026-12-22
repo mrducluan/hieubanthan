@@ -34,6 +34,11 @@ def _kb() -> dict:
     return KB if ngon_ngu.la_viet() else nap.doc("ke_hoach_thang_kb.json")
 
 
+# DUYET-13 (TUOI-16): người chưa đủ 16 tuổi tròn chỉ xem hai việc này; việc khác trả một câu cho cha mẹ (cùng khuôn phản hồi,
+# danh sách tháng rỗng — không lỗi 422, web cũ không vỡ).
+VIEC_TRE = ("di_xa", "hoc_thi")
+
+
 def danh_muc() -> list[dict]:
     return [{"ma": k, "ten": v["ten"], "cau_hoi": v["cau_hoi"]} for k, v in _kb()["viec"].items()]
 
@@ -132,6 +137,14 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
         raise ValueError("Việc không có trong danh mục" if ngon_ngu.la_viet() else "Plan category not found.")
     vi = ngon_ngu.la_viet()
     v, kd, kc = kb["viec"][ke_hoach], kb["dau"], kb["cham"]
+    from app import config  # noqa: PLC0415
+    from app.luangiai.hoan_canh import tuoi_tron  # noqa: PLC0415
+    tre = tuoi_tron(ngay_sinh, hom_nay) < config.TUOI_NGUOI_LON
+    if tre and ke_hoach not in VIEC_TRE:
+        return {"ke_hoach": {"ma": ke_hoach, "ten": v["ten"], "cau_hoi": v["cau_hoi"]}, "tu": hom_nay.isoformat(), "thang": [],
+                "tot_nhat": [], "nen_lui": [], "tra_loi": kb["cau"]["tre"], "viec_lam": [], "ranh_gioi": "", "nam_luu_y": [],
+                "tap_quan": "", "cach_xep": kb["cau"]["cach_xep"], "thieu": [], "thieu_loi": "", "ket": "", "chi_viec": list(VIEC_TRE),
+                "nguon": kb["nguon"], "trang_thai": kb["trang_thai"]}
     van = kbts.ban_do()
     tv, bt = _hai_la_so(tv_sinh, bt_sinh, hom_nay)
     lh = dcn = None
@@ -164,7 +177,7 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
             elif mc == "can_chu_dong":
                 cham.append(kc[ma])
         if not ngay:
-            cham.append(kc["khong_ngay"])
+            cham.append(kc["khong_con" if o["dang_di"] else "khong_ngay"])
         nh = _nhip(dau, cham)
         ngay_hien = sorted(
             (
@@ -196,7 +209,7 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
         cau.append(c["ngay"].format(thang=f"tháng {dau_tot['thang']}" if vi else _thang_en(dau_tot["thang"]),
                                     ds=", ".join(_dm(n["ngay"]) for n in dau_tot["ngay"])))
     if lui:
-        ly = sorted({d for x in lui for d in x["cham"]})
+        ly = sorted({d for x in lui[:4] for d in x["cham"]})      # lý do chỉ của các tháng được kê
         cau.append(c["lui"].format(thang=", ".join(f"tháng {x['thang']}" if vi else _thang_en(x["thang"]) for x in lui[:4]),
                                    ly_do="; ".join(ly)))
     return {"ke_hoach": {"ma": ke_hoach, "ten": v["ten"], "cau_hoi": v["cau_hoi"]},
@@ -208,4 +221,5 @@ def lap(ke_hoach: str, ngay_sinh: dt.date, hom_nay: dt.date, gioi_tinh: str | No
             "cach_xep": c["cach_xep"], "thieu": [] if (tv and bt) else ["gio_sinh"],
             "thieu_loi": "" if (tv and bt) else c["thieu_gio"], "ket": c["ket"],
             "nguon": kb["nguon"],
+            **({"chi_viec": list(VIEC_TRE)} if tre else {}),
             "trang_thai": kb["trang_thai"]}

@@ -164,7 +164,7 @@ export interface SangNayNgay {
   so_ngay: number; tieu_de: string; noi_dung: string;
   thang_moi: { so: number; tieu_de: string; noi_dung: string } | null;
 }
-export interface HoiHomQua { cau: string; nhip: Record<string, string>; dung: string; chua_dung: string }
+export interface HoiHomQua { cau: string; /** DUYET-13: mẫu không gọi tên ý định riêng tư (sw.js dùng cho màn hình khoá). */ cau_rieng?: string; nhip: Record<string, string>; dung: string; chua_dung: string }
 export interface GoiSangNay { moc_lich: MocLich[]; theo_ngay_sinh: Record<string, SangNayNgay>; hoi_hom_qua?: HoiHomQua }
 /** Y3: dòng "tháng tiết mới phía cửa nhà bạn" (engine soạn từ hướng nhà) — chỉ ngày giao tiết, người đã lưu nhà vào tài khoản. */
 export interface NhaTiet { noi_dung: string; duong: string }

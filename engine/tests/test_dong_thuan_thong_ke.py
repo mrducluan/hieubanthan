@@ -83,11 +83,11 @@ def test_chan_dung_them_cau_hiem_trung_theo_kappa(monkeypatch):
     goc = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
     monkeypatch.setattr(dtk, "cua_mang", lambda m: {"n": 1000, "ti_le_cung": 0.33, "ngau_nhien": 0.34, "kappa": -0.01})
     h = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
-    assert "hiếm khi trùng" in h["noi_dung"] and any("kappa" in c for c in h["can_cu"])
+    assert "ngang với trùng ngẫu nhiên" in h["noi_dung"] and any("lá số mẫu" in c for c in h["can_cu"])
     assert h["ma_mau"] == goc["ma_mau"] and h.get("muc") == goc.get("muc") and h["huong_xu_ly"] == goc["huong_xu_ly"]
     monkeypatch.setattr(dtk, "cua_mang", lambda m: {"n": 1000, "ti_le_cung": 0.6, "ngau_nhien": 0.34, "kappa": 0.4})
     h2 = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
-    assert "hiếm khi trùng" not in h2["noi_dung"] and any("kappa" in c for c in h2["can_cu"])
+    assert "ngang với trùng ngẫu nhiên" not in h2["noi_dung"] and any("lá số mẫu" in c for c in h2["can_cu"])
     # cùng mức → không đụng gì
     monkeypatch.setattr(dtk, "cua_mang", lambda m: pytest.fail("không được gọi khi cùng mức"))
     cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "thuan", "nhantuong": None})

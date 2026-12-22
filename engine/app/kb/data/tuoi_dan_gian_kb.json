@@ -59,7 +59,7 @@
  },
  "tam_tai": {
   "ten": "Tam tai",
-  "nghia": "ba năm liên tiếp dân gian khuyên thận trọng với việc lớn (làm nhà, cưới hỏi, mở việc lớn)"
+  "nghia": "ba năm liên tiếp dân gian khuyên thận trọng với việc lớn (làm nhà, cưới hỏi, khai trương)"
  },
  "cach_dan_gian": "Khi năm định làm rơi vào tuổi dân gian hay tránh, nhiều gia đình chọn năm khác, hoặc nhờ người thân hợp tuổi đứng ra làm lễ động thổ (\"mượn tuổi\"). Đây là tập quán để tham khảo; quyết định nên dựa trên điều kiện thực tế của gia đình.",
  "han_nam": {
@@ -73,7 +73,7 @@
   },
   "tam_sat": {
    "ten": "Tam Sát",
-   "nghia": "ba sơn đối tam hợp của năm — truyền thống khuyên không quay lưng ghế làm việc về phía này, tránh động thổ"
+   "nghia": "phía đối diện với phía mạnh nhất của năm theo tam hợp — truyền thống khuyên không ngồi làm việc quay lưng về phía này, tránh động thổ"
   },
   "ngu_hoang": {
    "ten": "Ngũ Hoàng",
@@ -94,14 +94,14 @@
  },
  "can_voi_chu": {
   "ngu_hop": "can ngũ hợp với gia chủ",
-  "sinh_chu": "can sinh can gia chủ",
+  "sinh_chu": "can người này sinh can gia chủ",
   "chu_sinh": "can gia chủ sinh can khách",
   "khac_chu": "can khắc can gia chủ",
   "chu_khac": "can gia chủ khắc can khách",
   "binh": "can bình hoà"
  },
  "nap_am": {
-  "sinh": "mệnh sinh mệnh gia chủ",
+  "sinh": "mệnh người này sinh mệnh gia chủ",
   "bình hoà": "cùng hành với gia chủ",
   "bị sinh": "mệnh gia chủ sinh mệnh khách",
   "khắc": "mệnh khắc mệnh gia chủ",

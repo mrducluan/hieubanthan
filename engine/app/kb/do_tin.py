@@ -77,7 +77,7 @@ SO: dict[str, dict] = {
         "viec": {"muc": "tom_y_co_thu",
                  "ghi_chu": "Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"}}},
     "ky_mon_bi_kip_cuu_don.json": {"mang": "kymon", "muc": "tom_y_co_thu",
-                                   "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21; câu sách đi kèm "
+                                   "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21 (kho chưa có sách này để kiểm; riêng Thần Độn theo Diễn Nghĩa q.2); câu sách đi kèm "
                                               "(`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json "
                                               "qua tests/test_sx_c_sach_ghi.py::test_moi_muc_qua_bo_kiem (PR #320, 2026-11-20)"},
     # ---- Liên mảng — kho chuyển nghĩa (2026-11-18): khái niệm cổ → nghĩa đời nay theo lĩnh vực
@@ -458,6 +458,13 @@ DUYET: dict[str, dict] = {
                     ("tarot_greer_nguoc.json", "; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu"))},
     # DUYET-8 (#539) Thần số: vòng 1 sáu lượt hai vai, vòng 2 phản biện + tìm bằng chứng (báo cáo 2026-12-thanso.md); ba tệp
     # không có câu đổi (thanso_chi_so_phu, thanso_noi_dau, thanso_do_thi) Claude đọc lại toàn bộ chuỗi hiện ở DUYET-11.
+    # DUYET-13: 17 tệp cuối (Kỳ Môn, lịch – tuổi – tập quán, dùng chung nhiều mảng).
+    **{f: _uq("2026-12-22", "docs/soat/2026-12-17-tep-cuoi.md", "duyet11", "DUYET-13: soát hai vai, phản biện, tìm bằng chứng")
+       for f in (
+        "ky_mon_kb.json", "ky_mon_bi_kip_cuu_don.json", "chuyen_nghia_kb.json", "hoang_lich_kb.json", "tuoi_dan_gian_kb.json",
+        "nam_tong_quan_kb.json", "gia_dinh_kb.json", "thoi_gian_lop_kb.json", "ke_hoach_thang_kb.json", "nhat_quan_kb.json",
+        "tuan_hai_nguoi_kb.json", "chan_dung_kb.json", "giao_thoa_kb.json", "goi_y_cheo_kb.json", "push_sang_nay.json",
+        "y_dinh_chung.json", "tu_dien.json")},
     **{f: _uq("2026-12-22", "docs/soat/2026-12-tuvi-battu-con-lai.md", "duyet11", "DUYET-12: soát hai vai, phản biện, tìm bằng chứng")
        for f in (
         "battu_ngay_gio.json", "battu_dieu_hau.json", "battu_ban_do_kb.json", "bo_sung_nhat_chu.json",

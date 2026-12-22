@@ -27,25 +27,31 @@
     "giao_tiet_tieu_de": "Solar term transition today: {ten}",
     "giao_tiet_noi_dung": "Entering the {chi} solar-term month — see what suits your home this month.",
     "giao_tiet_duong": "/hom-nay#thang-nay-nha",
-    "nha_tiet": "For a {huong}-facing home, the {chi} month at the front door reads as {nhan}: {viec}.",
+    "nha_tiet": "For a {huong}-facing home, the {chi} month at the front door reads as {nhan}. {viec}.",
     "lap_xuan_tieu_de": "Today is Start of Spring (Li Chun)",
-    "lap_xuan_noi_dung": "The solar-term year begins today — check which directions to keep quiet this year and your home's Yin month.",
+    "lap_xuan_noi_dung": "The solar-term year begins today — see which directions to leave undisturbed this year.",
     "lap_xuan_duong": "/phong-thuy/huong-xau-nam",
     "tet_tieu_de": "Happy {can_chi} Lunar New Year",
-    "tet_noi_dung": "Check compatible first-footer signs and your personal year rhythm for the new year.",
+    "tet_noi_dung": "See which birth signs make a good first visitor to your home this New Year.",
     "tet_duong": "/tuoi-xong-dat",
     "thang_hai_cung_tieu_de": "{thang}: Zi Wei and BaZi agree — {nhan}",
-    "thang_hai_cung_noi_dung": "Both independent charts point to the same tone ({nhan}). {tom}. One thing to focus on: {viec}.",
+    "thang_hai_cung_noi_dung": "{tom}. {viec}.",
+    "thang_hai_cung_tom": {
+      "thuan": "A good month to start what you have prepared",
+      "can_bang": "A steady month, with no big push and no big stumble",
+      "can_chu_dong": "A month to go a little slower and leave extra time"
+    },
     "thang_hai_khac_tieu_de": "{thang}: two charts, two angles",
-    "thang_hai_khac_noi_dung": "Zi Wei ({mat_tv}) reads this month as {tv}; BaZi ({mat_bt}) reads it as {bt}. They do not contradict each other — each looks at a different angle. What to focus on: {viec}.",
+    "thang_hai_khac_noi_dung": "Zi Wei says {tv}, BaZi says {bt} — each looks at one side. {viec}.",
     "thang_hai_viec_mac_dinh": {
-      "can_chu_dong": "Break big tasks into smaller steps with a backup plan; save your energy for what is well prepared",
+      "can_chu_dong": "Take big tasks step by step and read paperwork carefully before signing; go ahead with what is ready",
       "can_bang": "Keep a steady baseline routine; add only one new priority that is already prepared",
       "thuan": "Pick the month's most important priority and start early"
     }
   },
   "hoi_hom_qua": {
-    "cau": "Yesterday's note for {ten}: {nhip}. Did that feel true for you?",
+    "cau": "Yesterday's note for “{ten}”: {nhip}. Did that feel true for you?",
+    "cau_rieng": "Yesterday's note for what you chose: {nhip}. Did that feel true for you?",
     "nhip": {
       "thuan": "favorable rhythm",
       "trung_tinh": "steady rhythm",

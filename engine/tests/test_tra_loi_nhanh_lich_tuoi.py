@@ -25,7 +25,7 @@ def test_ngay_xem_tra_loi_nhanh():
 
 
 def test_ngay_xem_ky_dan_gian_neu_co():
-    # 2026-12-01: Nguyệt Kỵ + Dương Công kỵ nhật (bảng tháng) → câu trả lời phải nêu.
+    # 2026-12-01: Nguyệt Kỵ + Dương Công kỵ (bảng tháng) → câu trả lời phải nêu.
     d = HL.ngay_xem(dt.date(2026, 12, 1))
     assert d["ky_dan_gian"]
     for k in d["ky_dan_gian"]:

@@ -52,14 +52,15 @@ def test_khop_dung_hop_thang_cua_thoi_gian_toi_12_thang():
         if r["cung"]:
             so_cung += 1
             assert "Tử vi và Bát tự cùng thấy" in r["tieu_de"] and kh.NHAN_MUC[r["muc"]].lower() in r["tieu_de"]
-            # việc nên làm = đúng việc của hộp tháng
-            assert chuan.get("huong_xu_ly", "") in r["noi_dung"]
+            # việc nên làm = đúng việc của hộp tháng; mức cần lưu ý dùng việc của chính mức ấy (DUYET-13)
+            if r["muc"] == "can_bang":
+                assert chuan.get("huong_xu_ly", "").rstrip(".") in r["noi_dung"]
         else:
             assert "hai mặt" in r["tieu_de"]
             assert "Tử vi" in r["noi_dung"] and "Bát tự" in r["noi_dung"]
         s = json.dumps(r, ensure_ascii=False).lower()
         assert not any(c in s for c in CAM), [c for c in CAM if c in s]
-        assert len(r["tieu_de"]) <= 80 and 40 <= len(r["noi_dung"]) <= 320
+        assert len(r["tieu_de"]) <= 80 and 40 <= len(r["noi_dung"]) <= 200
         d = dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1)
     # 12 tháng không thể toàn một nhánh với lá số này (mức ba bậc, hai lá độc lập) — bảo đảm cả hai lời đều được kiểm
     assert 0 < so_cung < 12

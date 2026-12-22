@@ -34,7 +34,7 @@
       "loi": "No special tie with the year's sign. Plan big things around your family's real circumstances."
     }
   },
-  "tam_tai_loi": "Year {nam_thu} of the three Tam Tai years (Three Calamities). Folk custom advises extra thought before big undertakings such as building a house, a wedding or a large new venture; many families go ahead and let a relative of a suitable age stand in.",
+  "tam_tai_loi": "Year {nam_thu} of the three Tam Tai years (Three Calamities). Folk custom advises extra thought before big undertakings such as building a house, a wedding or opening a business; many families go ahead and let a relative of a suitable age stand in.",
   "luu_y_chung": "This is a folk custom to consult when planning, not a prediction. Big decisions should rest on your family's real circumstances.",
   "sinh_con": {
     "chi": {
@@ -94,13 +94,14 @@
       "bị khắc": "Your element checks the year's — you can set your own pace, but you may tire from carrying it alone; share the load early.",
       "bình hoà": "Your element is the same as the year's — a familiar rhythm, good for steady, even work."
     },
-    "ten_can": {
-      "ngu_hop": "combines with",
-      "sinh": "nourishes",
-      "bi_sinh": "is nourished by",
-      "khac": "checks",
-      "bi_khac": "is checked by",
-      "binh_hoa": "shares the element of"
+    "cau_can": {
+      "trung": "the year's stem and yours are both {s}",
+      "ngu_hop": "the year's stem {n} combines with your stem {s}",
+      "sinh": "the year's stem {n} nourishes your stem {s}",
+      "bi_sinh": "your stem {s} nourishes the year's stem {n}",
+      "khac": "the year's stem {n} checks your stem {s}",
+      "bi_khac": "your stem {s} checks the year's stem {n}",
+      "binh_hoa": "the year's stem {n} shares the element of your stem {s}"
     },
     "tu_hoa": "The four transformation stars of the {can_chi} year are the same for everyone; for you personally, what matters is which palaces Hua Lu and Hua Ji fall into on your own chart — that needs your birth date and time.",
     "ranh_gioi": "This is a general reading by birth year — everyone born in the same year gets the same text. A Zi Wei or BaZi chart worked out from your own birth date and time is closer to you; when the two disagree, trust the reading from your chart."

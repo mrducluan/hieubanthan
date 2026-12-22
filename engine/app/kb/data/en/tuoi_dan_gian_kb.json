@@ -18,13 +18,13 @@
  "source": {"ten": "Vietnamese folk customs for choosing ages · Xuan Kong annual flying stars"},
  "cach_dan_gian": "When a planned year falls on an age folk custom tends to avoid, many families choose a different year or invite a relative of a favorable age to stand in for the groundbreaking ceremony (the custom of 'borrowing an age', or muon tuoi). Treat this as cultural guidance rather than a hard rule; let your family's practical readiness guide the decision.",
  "quan_he_chi": {"tam_hop": "a triad ally", "luc_hop": "a paired ally", "trung": "the same sign", "xung": "a clash", "hai": "in harm (Hai)", "hinh": "in friction (Xing)"},
- "can_voi_chu": {"ngu_hop": "stem combines with the host's stem", "sinh_chu": "stem nourishes the host's stem", "chu_sinh": "host's stem nourishes the visitor's", "khac_chu": "stem checks the host's stem", "chu_khac": "host's stem checks the visitor's", "binh": "stem is neutral"},
- "nap_am": {"sinh": "element nourishes the host's", "bình hoà": "same element as the host", "bị sinh": "host's element nourishes the visitor's", "khắc": "element checks the host's", "bị khắc": "host's element checks the visitor's"},
- "tam_tai": {"ten": "Three Calamities", "nghia": "three years in a row when folk tradition advises care with big undertakings (building a house, a wedding, a big new venture)"},
+ "can_voi_chu": {"ngu_hop": "stem combines with the host's stem", "sinh_chu": "this person's stem nourishes the host's stem", "chu_sinh": "host's stem nourishes the visitor's", "khac_chu": "stem checks the host's stem", "chu_khac": "host's stem checks the visitor's", "binh": "stem is neutral"},
+ "nap_am": {"sinh": "this person's element nourishes the host's", "bình hoà": "same element as the host", "bị sinh": "host's element nourishes the visitor's", "khắc": "element checks the host's", "bị khắc": "host's element checks the visitor's"},
+ "tam_tai": {"ten": "Three Calamities", "nghia": "three years in a row when folk tradition advises care with big undertakings (building a house, a wedding, opening a business)"},
  "han_nam": {
   "thai_tue": {"ten": "Grand Duke (Tai Sui)", "nghia": "the direction of the year — tradition advises against breaking ground or digging big foundations on this side"},
   "tue_pha": {"ten": "Year Breaker (Sui Po)", "nghia": "the direction opposite the Grand Duke — tradition advises avoiding major repairs on this side"},
-  "tam_sat": {"ten": "Three Killings (San Sha)", "nghia": "the three mountains opposite the year's triad — tradition advises not sitting with your back to this side and avoiding ground-breaking"},
+  "tam_sat": {"ten": "Three Killings (San Sha)", "nghia": "the side facing the year's strongest direction, worked out from its zodiac triad — tradition advises not sitting to work with your back to this side and avoiding ground-breaking"},
   "ngu_hoang": {"ten": "Five Yellow", "nghia": "where star 5 flies to — tradition advises keeping this side quiet, no knocking through"},
   "nhi_hac": {"ten": "Two Black", "nghia": "where star 2 flies to — tradition advises keeping this side tidy and quiet"}
  }

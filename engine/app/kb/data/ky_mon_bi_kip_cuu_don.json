@@ -12,7 +12,7 @@
       "ten": "Thiên Độn",
       "dieu_kien": "Thiên bàn Bính Kỳ + Sinh Môn + Địa bàn Đinh Kỳ (không phạm Kỳ Mộ, Môn Bách)",
       "mat_tich_cuc": "Rất thuận cho dâng kế sách, gặp cấp trên, cầu chức vị, xuất hành giao dịch, mở đầu dự án lớn cần sự ủng hộ từ cấp cao.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý kiểm tra xem Bính Kỳ có nhập mộ hoặc Sinh Môn bị Môn Bách hay không: nếu phạm thì thế thuận giảm mạnh, không nên hành động vội.",
+      "mat_tieu_cuc_can_chu_y": "Kiểm tra xem Bính Kỳ có nhập mộ hoặc Sinh Môn bị Môn Bách hay không: nếu phạm thì thế thuận giảm mạnh, không nên hành động vội.",
       "sach_ghi": {
         "han": "生門六丙合六丁此為天遁自分明",
         "am": "Sinh môn lục Bính hợp lục Đinh, thử vi Thiên độn tự phân minh",
@@ -28,8 +28,8 @@
     "dia_don": {
       "ten": "Địa Độn",
       "dieu_kien": "Thiên bàn Ất Kỳ + Khai Môn + Địa bàn Lục Kỷ (không phạm Kỳ Mộ, Môn Bách)",
-      "mat_tich_cuc": "Rất tốt cho xây dựng nền tảng, tích lũy tài sản, ký kết kín đáo, bảo vệ bí mật kinh doanh và an cư lập nghiệp.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: Địa Độn hợp giữ thế kín và làm chắc gốc hơn là phô trương rầm rộ; nếu lộ sớm kế hoạch dễ giảm lợi thế che chở.",
+      "mat_tich_cuc": "Rất tốt cho xây dựng nền tảng, tích luỹ tài sản, ký kết kín đáo, bảo vệ bí mật kinh doanh và an cư lập nghiệp.",
+      "mat_tieu_cuc_can_chu_y": "Địa Độn hợp giữ thế kín và làm chắc gốc hơn là phô trương rầm rộ; nếu lộ sớm kế hoạch dễ giảm lợi thế che chở.",
       "sach_ghi": {
         "han": "開門六乙合六己地遁如斯而已矣",
         "am": "Khai môn lục Ất hợp lục Kỷ, Địa độn như tư nhi dĩ hĩ",
@@ -39,14 +39,14 @@
         "nguon": "don_giap_dien_nghia",
         "chuong": "quyển 2"
       },
-      "nghia_doi_thuong": "Rất hợp để âm thầm xây nền móng, chốt thỏa thuận kín đáo, cất giữ nguồn lực và chuẩn bị kỹ lưỡng trước khi công bố rộng rãi.",
+      "nghia_doi_thuong": "Rất hợp để âm thầm xây nền móng, chốt thoả thuận kín đáo, cất giữ nguồn lực và chuẩn bị kỹ lưỡng trước khi công bố rộng rãi.",
       "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)"
     },
     "nhan_don": {
       "ten": "Nhân Độn",
       "dieu_kien": "Thiên bàn Đinh Kỳ + Hưu Môn + Thần Thái Âm",
-      "mat_tich_cuc": "Rất thuận cho hòa giải, đàm phán nhân sự, kết giao quý nhân, thương lượng hợp tác đôi bên cùng có lợi và cầu sự êm thấm.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: Nhân Độn thiên về mưu lược mềm và kiên nhẫn lắng nghe; nếu dùng thái độ cứng rắn đối đầu sẽ phá mất khí hòa của cách cục.",
+      "mat_tich_cuc": "Rất thuận cho hoà giải, đàm phán nhân sự, kết giao quý nhân, thương lượng hợp tác đôi bên cùng có lợi và cầu sự êm thấm.",
+      "mat_tieu_cuc_can_chu_y": "Nhân Độn thiên về mưu lược mềm và kiên nhẫn lắng nghe; nếu dùng thái độ cứng rắn đối đầu sẽ phá mất khí hoà của cách cục.",
       "sach_ghi": {
         "han": "休門六丁共太隂欲求人遁無過此",
         "am": "Hưu môn lục Đinh cộng Thái Âm, dục cầu Nhân độn vô quá thử",
@@ -56,14 +56,14 @@
         "nguon": "don_giap_dien_nghia",
         "chuong": "quyển 2"
       },
-      "nghia_doi_thuong": "Thuận lợi cho việc nói chuyện mềm mỏng, hòa giải khúc mắc, đàm phán nhân sự và tìm người cộng sự đáng tin cậy.",
+      "nghia_doi_thuong": "Thuận lợi cho việc nói chuyện mềm mỏng, hoà giải khúc mắc, đàm phán nhân sự và tìm người cộng sự đáng tin cậy.",
       "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)"
     },
     "than_don": {
       "ten": "Thần Độn",
       "dieu_kien": "Thiên bàn Bính Kỳ + Sinh Môn + Thần Cửu Thiên",
-      "mat_tich_cuc": "Lợi cho ra mắt sản phẩm, mở rộng tầm ảnh hưởng, thực hiện chiến dịch truyền thông lớn và tạo thanh thế dẫn dắt thị trường.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: khí Cửu Thiên rất mạnh và bay cao nên cần gắn với kế hoạch thực thi cụ thể, tránh chỉ dừng ở khẩu hiệu lớn mà hụt lực hậu cần.",
+      "mat_tich_cuc": "Lợi cho việc đặt nền, khởi dựng, làm việc cần sự trang trọng; kế hoạch đã chuẩn bị kín thì đây là lúc đưa ra và nói rõ điều mình muốn.",
+      "mat_tieu_cuc_can_chu_y": "Khí Cửu Thiên rất mạnh và bay cao nên cần gắn với kế hoạch thực thi cụ thể, tránh chỉ dừng ở khẩu hiệu lớn mà hụt lực hậu cần.",
       "sach_ghi": {
         "han": "丙竒與生門下臨九天之位得神靈所蔽",
         "am": "Bính kỳ dữ Sinh môn hạ lâm Cửu Thiên chi vị, đắc thần linh sở tế",
@@ -73,14 +73,14 @@
         "nguon": "don_giap_dien_nghia",
         "chuong": "quyển 2"
       },
-      "nghia_doi_thuong": "Thời điểm tốt để tạo tiếng vang, ra mắt sản phẩm hoặc dẫn dắt đội nhóm theo một tầm nhìn lớn — nhớ đi kèm kế hoạch thực thi sát đất.",
-      "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)"
+      "nghia_doi_thuong": "Hợp để đặt nền cho việc mới, hoặc đưa ra điều đã chuẩn bị kín — nhớ đi kèm kế hoạch thực thi sát đất.",
+      "dien_giai_theo": "Độn Giáp Diễn Nghĩa, quyển 2 (ban biên tập tóm ý)"
     },
     "quy_don": {
       "ten": "Quỷ Độn",
-      "dieu_kien": "Thiên bàn Đinh Kỳ + Hưu Môn (hoặc Đỗ/Khai Môn) + Thần Cửu Địa",
+      "dieu_kien": "Thiên bàn Đinh Kỳ + Hưu Môn (hoặc Khai Môn) + Thần Cửu Địa; hoặc Thiên bàn Ất Kỳ + Đỗ Môn + Thần Cửu Địa — theo bài ca chính",
       "mat_tich_cuc": "Thích hợp cho khảo sát thị trường kín đáo, nghiên cứu đối thủ hợp pháp, củng cố nội bộ và chuẩn bị phương án dự phòng trong im lặng.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: tránh biến sự kín đáo thành mập mờ thiếu minh bạch trong nội bộ đội ngũ; mọi quyết định quan trọng vẫn cần văn bản rõ ràng.",
+      "mat_tieu_cuc_can_chu_y": "Tránh biến sự kín đáo thành mập mờ thiếu minh bạch trong nội bộ đội ngũ; mọi quyết định quan trọng vẫn cần văn bản rõ ràng.",
       "sach_ghi": {
         "han": "鬼遁取丁竒與休門相合下臨九地之位",
         "am": "Quỷ độn thủ Đinh kỳ dữ Hưu môn tương hợp hạ lâm Cửu Địa chi vị",
@@ -91,13 +91,19 @@
         "chuong": "quyển 2"
       },
       "nghia_doi_thuong": "Hợp cho việc quan sát thị trường âm thầm, chuẩn bị phương án dự phòng và củng cố nội bộ trong yên lặng.",
-      "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)"
+      "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)",
+      "sach_ghi_khac": {
+        "han": "天上六乙合九地臨於杜門",
+        "y": "Bài ca cùng quyển còn ghi: Ất cùng cửa Đỗ, gặp thần Cửu Địa, cũng là Quỷ Độn.",
+        "nguon": "don_giap_dien_nghia",
+        "chuong": "quyển 2"
+      }
     },
     "phong_don": {
       "ten": "Phong Độn",
       "dieu_kien": "Ất Kỳ (thiên bàn) + một trong ba cửa Khai / Hưu / Sinh tại cung Tốn — theo bài ca chính",
-      "mat_tich_cuc": "Rất hợp cho truyền thông lan tỏa nhanh, nắm bắt xu hướng mới, di chuyển linh hoạt và mở rộng mạng lưới phân phối.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thế gió đổi chiều nhanh; khi đã thuận gió cần chốt mục tiêu rõ ràng kẻo bị cuốn theo trào lưu ngắn hạn.",
+      "mat_tich_cuc": "Rất hợp cho việc truyền tin nhanh, nắm bắt xu hướng mới, di chuyển linh hoạt và mở rộng mạng lưới phân phối.",
+      "mat_tieu_cuc_can_chu_y": "Thế gió đổi chiều nhanh; khi đã thuận gió cần chốt mục tiêu rõ ràng kẻo bị cuốn theo trào lưu ngắn hạn.",
       "sach_ghi": {
         "han": "天上六乙合三門下臨巽宫風遁矣",
         "am": "Thiên thượng lục Ất hợp tam môn, hạ lâm Tốn cung, Phong độn hĩ",
@@ -107,7 +113,7 @@
         "nguon": "don_giap_dien_nghia",
         "chuong": "quyển 2"
       },
-      "nghia_doi_thuong": "Thế gió thuận giúp truyền thông lan tỏa nhanh, di chuyển linh hoạt và mở rộng kênh tiếp cận khách hàng mới.",
+      "nghia_doi_thuong": "Thế gió thuận giúp tin tức đi nhanh, di chuyển linh hoạt và mở rộng kênh tiếp cận khách hàng mới.",
       "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)",
       "sach_ghi_khac": {
         "han": "丙竒與開門相合下臨巽宫不犯墓迫得靈竒順風爽㠶之蔽",
@@ -120,7 +126,7 @@
       "ten": "Vân Độn",
       "dieu_kien": "Ất Kỳ (thiên bàn) + Lục Tân (địa bàn) + một trong ba cửa Khai / Hưu / Sinh — theo bài ca chính",
       "mat_tich_cuc": "Thuận cho xây dựng nền tảng hỗ trợ, chăm sóc khách hàng, hợp tác nông nghiệp/bất động sản và các kế hoạch cần sự che chở bền bỉ.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: Vân Độn mang sắc thái chậm chắc; nếu quá nóng ruột đòi kết quả tức thì sẽ dễ bỏ dở ngay trước lúc thành công.",
+      "mat_tieu_cuc_can_chu_y": "Vân Độn mang sắc thái chậm chắc; nếu quá nóng ruột đòi kết quả tức thì sẽ dễ bỏ dở ngay trước lúc thành công.",
       "sach_ghi": {
         "han": "天上六乙合六辛臨三吉門雲遁取",
         "am": "Thiên thượng lục Ất hợp lục Tân, lâm tam cát môn, Vân độn thủ",
@@ -130,7 +136,7 @@
         "nguon": "don_giap_dien_nghia",
         "chuong": "quyển 2"
       },
-      "nghia_doi_thuong": "Hợp với những việc cần sự che chở bền bỉ, chăm sóc khách hàng cũ và tích lũy từng bước vững vàng.",
+      "nghia_doi_thuong": "Hợp với những việc cần sự che chở bền bỉ, chăm sóc khách hàng cũ và tích luỹ từng bước vững vàng.",
       "dien_giai_theo": "Kỳ Môn Độn Giáp Bí Kíp Đại Toàn, quyển 21 (ban biên tập tóm ý)",
       "sach_ghi_khac": {
         "han": "凡乙竒與開門合下臨坤宫不犯墓迫得雲之蔽",
@@ -142,8 +148,8 @@
     "long_don": {
       "ten": "Long Độn",
       "dieu_kien": "Ất Kỳ (thiên bàn) + Hưu Môn tại cung Khảm — theo bài ca chính",
-      "mat_tich_cuc": "Rất tốt cho vận tải đường thủy, logistics, giao thương xa, nghiên cứu chiến lược và xử lý các tình huống cần sự linh hoạt sâu sắc.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: cung Khảm thuộc Thủy có độ biến động cao; cần kiểm tra kỹ điều khoản hợp đồng và dòng tiền trước khi xuất vốn lớn.",
+      "mat_tich_cuc": "Rất tốt cho vận tải đường thuỷ, logistics, giao thương xa, nghiên cứu chiến lược và xử lý các tình huống cần sự linh hoạt sâu sắc.",
+      "mat_tieu_cuc_can_chu_y": "Cung Khảm thuộc Thuỷ có độ biến động cao; cần kiểm tra kỹ điều khoản hợp đồng và dòng tiền trước khi xuất vốn lớn.",
       "sach_ghi": {
         "han": "日竒合休於坎宫此為龍遁",
         "am": "Nhật kỳ hợp Hưu ư Khảm cung, thử vi Long độn",
@@ -166,7 +172,7 @@
       "ten": "Hổ Độn",
       "dieu_kien": "Ất Kỳ (thiên bàn) + Lục Tân (địa bàn) + Hưu Môn tại cung Cấn — theo bài ca chính",
       "mat_tich_cuc": "Mạnh về phòng thủ vững chắc, bảo vệ thành quả, lập quy chế kỷ luật, đàm phán vị thế cứng và giữ vững địa bàn kinh doanh.",
-      "mat_tieu_cuc_can_chu_y": "Nên chú ý: thế Hổ mạnh về uy lực và phòng thủ; tránh dùng thái độ quá áp đặt trong môi trường cần sự mềm dẻo sáng tạo.",
+      "mat_tieu_cuc_can_chu_y": "Thế Hổ mạnh về uy lực và phòng thủ; tránh dùng thái độ quá áp đặt trong môi trường cần sự mềm dẻo sáng tạo.",
       "sach_ghi": {
         "han": "天上六乙合六辛臨休到艮虎遁門",
         "am": "Thiên thượng lục Ất hợp lục Tân, lâm Hưu đáo Cấn, Hổ độn môn",

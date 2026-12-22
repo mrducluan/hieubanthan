@@ -68,7 +68,7 @@ def _luu_y_nam(viec: str, p: dict, nam_am: int, dich: dict | None = None) -> lis
         if kl:
             ra = [(f"Kim lâu {ten} (năm âm {nam_am})",
                    f"Năm âm {nam_am} {ten} {tuoi} tuổi mụ, phạm {tdg.KB['kim_lau'][kl]['ten']} — dân gian thường tránh "
-                   "cưới, nhiều nhà mượn tuổi hoặc dời sang năm sau.")]
+                   "cưới, nhiều nhà dời sang năm âm lịch sau hoặc làm lễ xin dâu trước.")]
             if dich is not None:
                 dich[ra[0][0]] = _L("lich.cn.kl.nhan", ra[0][0], vai=_vai(p), n=nam_am)
                 dich[ra[0][1]] = _L("lich.cn.kl.loi", ra[0][1], vai=_vai(p), n=nam_am, tuoi=tuoi, kl=_L(f"lich.cn.kl_ten.{kl}", tdg.KB["kim_lau"][kl]["ten"]))

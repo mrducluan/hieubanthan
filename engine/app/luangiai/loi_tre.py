@@ -30,9 +30,11 @@ def _rx() -> re.Pattern | None:
 
 
 def thay(s: str) -> str:
+    """Cặp viết thường chữ đầu trong KB cũng khớp khi cụm ấy đứng đầu câu ("dồn sức…" ↔ "Dồn sức…")."""
     for a, b in _kb().get("thay") or []:
-        if a in s:
-            s = s.replace(a, b)
+        for x, y in ((a, b), (a[:1].upper() + a[1:], b[:1].upper() + b[1:])):
+            if x in s:
+                s = s.replace(x, y)
     return s
 
 
@@ -104,6 +106,8 @@ def _chuoi(o):
 
 def _hop(h: dict, khoa: tuple) -> dict:
     h = _chuoi(h)
+    if isinstance(h.get("lop"), list):       # hộp tháng của Thời gian tới: hàng cách xem còn chuyện người lớn thì bỏ hàng ấy
+        h["lop"] = [x for i, x in enumerate(h["lop"]) if not _q(khoa + ("lop", i), con_nguoi_lon(x.get("loi")) or con_nguoi_lon(x.get("tieu")))]
     if _q(khoa, any(con_nguoi_lon(h.get(k)) for k in _TRUONG_HOP if isinstance(h.get(k), str))):
         h["it_lien_quan"] = True
     return h
@@ -115,6 +119,11 @@ def _cau(s: str) -> str:
         return s
     cau = re.split(r"(?<=[.!?])\s+", s)
     return " ".join(c for c in cau if not con_nguoi_lon(c))
+
+
+def cau(s: str) -> str:
+    """Một câu / đoạn rời cho người chưa đủ 16 tuổi: nói lại, rồi bỏ câu còn chuyện người lớn."""
+    return _cau(thay(s))
 
 
 def _sap(ds: list[dict]) -> list[dict]:

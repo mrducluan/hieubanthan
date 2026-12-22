@@ -10,7 +10,7 @@
 // Web Push KHÔNG cho chọn tiếng riêng: âm thanh của thông báo là tiếng mặc định của hệ điều hành (silent: false).
 // EN-1C (2026-12-08): gói mang `lang: "en"` (thiết bị bật nhắc ở trang /en, cột push_dang_ky.ngon_ngu) → `lang` của thông báo
 // + nhãn nút "Open"; chữ title / body do máy chủ gửi sẵn đúng ngôn ngữ. Gói không có `lang` → y như trước (tiếng Việt).
-const PHIEN_BAN_SW = "2026-12-08.1";
+const PHIEN_BAN_SW = "2026-12-22.1";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("message", (e) => {
   if (e.data && e.data.loai === "phien_ban_sw" && e.source) e.source.postMessage({ loai: "phien_ban_sw", ban: PHIEN_BAN_SW });
@@ -80,8 +80,11 @@ const homNayVn = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0,
 const homQuaVn = () => new Date(Date.now() + 7 * 3600000 - 86400000).toISOString().slice(0, 10);
 const MA = /^[a-z_]{2,30}$/, NHIP = /^(thuan|trung_tinh|can_nhac)$/;
 
+// Ý định riêng tư: thông báo có thể hiện trên màn hình khoá → không gọi tên, chỉ nói "việc bạn chọn" (tên đầy đủ hiện trong trang).
+const Y_DINH_RIENG = ["tinh_cam", "chi_tieu", "gia_dinh"];
+
 /** Ý định hôm qua còn chưa hỏi → { cau, ma_phieu } và đánh dấu đã hỏi (mỗi ý định chỉ hỏi một lần). */
-async function hoiHomQua(hoi) {
+async function hoiHomQua(hoi, lang) {
   if (!hoi || typeof hoi.cau !== "string") return null;
   const y = await kv("readonly", (s) => s.get("y_dinh"));
   if (!y || y.ngay !== homQuaVn() || y.da_hoi || y.da_tra_loi || !Array.isArray(y.ds) || !y.ds.length) return null;
@@ -89,7 +92,9 @@ async function hoiHomQua(hoi) {
   if (!MA.test(dau.ma) || !NHIP.test(dau.nhip) || !Number.isInteger(y.so_ngay)) return null;
   await kv("readwrite", (s) => s.put({ ...y, da_hoi: true }, "y_dinh"));
   const nhip = (hoi.nhip && hoi.nhip[dau.nhip]) || "";
-  return { cau: hoi.cau.replace("{ten}", String(dau.ten || "").toLowerCase()).replace("{nhip}", nhip).slice(0, 160),
+  const rieng = Y_DINH_RIENG.includes(dau.ma);
+  const mau = rieng ? (typeof hoi.cau_rieng === "string" ? hoi.cau_rieng : lang === "en" ? "Yesterday's note for what you chose: {nhip}. Did that feel true for you?" : "Hôm qua gợi ý cho việc bạn chọn: {nhip}. Với bạn có đúng vậy không?") : hoi.cau;
+  return { cau: mau.replace("{ten}", String(dau.ten || "").toLowerCase()).replace("{nhip}", nhip).slice(0, 160),
     mau: `ds.hn.${dau.ma}.${dau.nhip}.n${y.so_ngay}`, dung: String(hoi.dung || "Đúng").slice(0, 30), chua: String(hoi.chua_dung || "Chưa đúng").slice(0, 30) };
 }
 
@@ -160,7 +165,7 @@ self.addEventListener("push", (e) => {
   try { d = e.data ? e.data.json() : {}; } catch { d = {}; }
   const title = typeof d.title === "string" && d.title ? d.title.slice(0, 120) : "Hiểu Bản Thân";
   e.waitUntil((async () => {
-    const h = await hoiHomQua(d.hoi).catch(() => null);
+    const h = await hoiHomQua(d.hoi, d.lang).catch(() => null);
     const body0 = typeof d.body === "string" ? d.body.slice(0, 240) : "Mốc bạn đã đánh dấu cho hôm nay.";
     const veHomNay = /^\/hom-nay(#|$)/.test(trongSite(d.url));
     // Không có câu hỏi lại hôm qua → thử câu hỏi lại 30 ngày (một thông báo chỉ một câu hỏi). Chỉ khi thông báo trỏ Hôm nay
