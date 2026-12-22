@@ -44,6 +44,9 @@ interface Ban {
   toa: { son: string; quai: string; phuong: string }; huong: { son: string; quai: string; phuong: string };
   cung: Cung[]; to_hop: { ma: string; ten: string; nhom: string; y: string; cung?: string[] }[];
   thanh_mon?: ThanhMon;
+  /** Engine từ DUYET-10: Thành Môn theo vận ĐANG ĐI (chỉ có khi khác vận xây) + số vận đang đi. */
+  thanh_mon_hien_tai?: ThanhMon;
+  van_nay?: number;
   trang_thai_sao: { sao: number; ten: string; trang_thai: string }[];
   sao_y: Record<string, { hanh: string; y_vuong: string; y_suy: string }>;
   luu_nien: { nam: number; tam: number; sao_tam: string; cung: Record<string, number> };
@@ -135,14 +138,17 @@ export function HuyenKhong() {
 
   const chonToa = (s: string) => { try { luuHoSoNha({ toa: s }); } catch { /* bỏ qua */ } };
 
+  // Sao vượng / suy và Thành Môn đọc theo vận ĐANG ĐI (engine DUYET-10); bàn vẫn lập theo vận xây.
+  const tmNay = ban ? (ban.thanh_mon_hien_tai ?? ban.thanh_mon) : undefined;
+  const doiVan = !!ban?.van_nay && ban.van_nay !== ban.van;
   const duLieuMap: LaBanHuyenKhongMap | null = ban ? {
     van: ban.van,
     toa_quai: ban.toa.quai,
     huong_quai: ban.huong.quai,
     cung: ban.cung.map((c) => ({ cung: c.cung, son: c.son, huong: c.huong, muc: c.y_cap?.muc })),
     thanh_mon: [
-      ...(ban.thanh_mon?.chinh.dung_duoc ? [ban.thanh_mon.chinh.cung] : []),
-      ...(ban.thanh_mon?.phu.dung_duoc ? [ban.thanh_mon.phu.cung] : []),
+      ...(tmNay?.chinh.dung_duoc ? [tmNay.chinh.cung] : []),
+      ...(tmNay?.phu.dung_duoc ? [tmNay.phu.cung] : []),
     ],
   } : null;
 
@@ -213,6 +219,11 @@ export function HuyenKhong() {
             Vận <b className="text-gold">{ban.van}</b> · Toạ <b className="text-fg">{ban.toa.son}</b> ({ban.toa.phuong}) — hướng <b className="text-fg">{ban.huong.son}</b> ({ban.huong.phuong}) ·
             cục <b className="text-gold">{ban.cuc_ten}</b> · lưu niên {ban.luu_nien.nam} (tính từ Lập xuân): {ban.luu_nien.sao_tam} nhập trung
           </p>
+          )}
+          {doiVan && (
+            <p className="rounded-xl border border-moon/40 bg-moon/[0.06] px-4 py-2.5 text-sm text-fg" data-testid="hk-van-nay">
+              {t("hk.van_nay", { van: String(ban.van), van_nay: String(ban.van_nay) })}
+            </p>
           )}
           {ban.canh_bao.map((c) => <p key={c.loai} className="rounded-xl bg-cinnabar/10 px-4 py-2 text-sm text-cinnabar">{c.chi_tiet}</p>)}
           {ban.phep === "the_quai" && ban.the_tinh && (
@@ -362,24 +373,36 @@ export function HuyenKhong() {
             </div>
           </div>
 
-          {ban.thanh_mon && !en && (
+          {tmNay && !en && (
             <div className="rounded-xl border border-line/70 bg-bg/40 p-4 text-sm" data-testid="hk-thanh-mon">
               <p className="eyebrow">Thành Môn Quyết (城門訣)</p>
-              <p className="mt-1.5 text-fg">
-                {ban.thanh_mon.chinh.dung_duoc ? (
-                  <>Chính Thành Môn tại <b className="text-jade">{ban.thanh_mon.chinh.cung} ({ban.thanh_mon.chinh.phuong}, sơn {ban.thanh_mon.chinh.son})</b> dùng được trong vận {ban.van}.</>
-                ) : ban.thanh_mon.phu.dung_duoc ? (
-                  <>Phó Thành Môn tại <b className="text-jade">{ban.thanh_mon.phu.cung} ({ban.thanh_mon.phu.phuong}, sơn {ban.thanh_mon.phu.son})</b> dùng được trong vận {ban.van}.</>
-                ) : (
-                  <>{ban.thanh_mon.y?.khong_dung ?? "Chưa có cung Thành Môn đương vận."}</>
-                )}
-              </p>
-              {ban.thanh_mon.y?.luu_y && <p className="mt-1.5 text-xs text-fg-muted">{ban.thanh_mon.y.luu_y}</p>}
+              <p className="mt-1.5 text-fg">{caThanhMon(tmNay, ban.thanh_mon?.y?.khong_dung)}</p>
+              {doiVan && ban.thanh_mon && ban.thanh_mon_hien_tai && (
+                <p className="mt-1.5 text-xs text-fg-muted" data-testid="hk-thanh-mon-luc-xay">
+                  {t("hk.tm_luc_xay", { van: String(ban.van), o: chuThanhMon(ban.thanh_mon) })}
+                </p>
+              )}
+              {ban.thanh_mon?.y?.luu_y && <p className="mt-1.5 text-xs text-fg-muted">{ban.thanh_mon.y.luu_y}</p>}
             </div>
           )}
           <p className="text-xs text-fg-faint">{ban.luu_y}</p>
         </div>
       )}
     </section>
+  );
+}
+
+/** Thành Môn dùng được trong vận `tm.van` (chính trước, phó sau) — dạng chữ để so lúc xây với hiện tại. */
+function chuThanhMon(tm: ThanhMon): string {
+  const o = tm.chinh.dung_duoc ? tm.chinh : tm.phu.dung_duoc ? tm.phu : null;
+  if (!o) return "chưa có cung Thành Môn dùng được";
+  return `${o === tm.chinh ? "Chính" : "Phó"} Thành Môn tại ${o.cung} (${o.phuong}, sơn ${o.son})`;
+}
+
+function caThanhMon(tm: ThanhMon, khongDung?: string) {
+  const o = tm.chinh.dung_duoc ? tm.chinh : tm.phu.dung_duoc ? tm.phu : null;
+  if (!o) return <>{khongDung ?? "Chưa có cung Thành Môn đương vận."}</>;
+  return (
+    <>{o === tm.chinh ? "Chính" : "Phó"} Thành Môn tại <b className="text-jade">{o.cung} ({o.phuong}, sơn {o.son})</b> dùng được trong vận {tm.van}.</>
   );
 }

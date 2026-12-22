@@ -33,6 +33,16 @@ người quyết được. Chạy thử trên `tuvi_doi_song_kb.json`: `docs/soa
 Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và báo cáo soát là tệp trong `docs/soat/`. Không cái nào là "đã thẩm định"
 (EEAT-1).
 
+## Con dấu thứ ba: uỷ quyền (DUYET-11, 2026-12-21)
+
+- `uy_quyen` — chủ dự án uỷ quyền cho máy duyệt thay, không đọc từng câu ("em tự duyệt cho anh khi đạt yêu cầu"). Chỉ ghi
+  được khi tệp qua `do_tin.yeu_cau_uy_quyen()` (test `test_uy_quyen_moi_dong_dat_yeu_cau`): lời uỷ quyền nguyên văn + ngày
+  (`do_tin.UY_QUYEN`), báo cáo soát có thật và nêu tên tệp, ≥ 2 vòng soát, tệp không ở mức nháp AI, sổ nợ Tầng 2 ở bài người
+  lớn bằng 0. Cửa trùng lời, câu không hiện, sách ngược, bài trẻ khoá "chỉ giảm" cho cả kho (`test_cua_kb.py`).
+- Tệp chủ dự án tự đọc vẫn ghi `chu_du_an`; uỷ quyền không ghi đè. Các dòng trước đây ghi `chu_du_an` nhưng thực ra là
+  "giao duyệt khi giao việc" (DUYET-6, CUA-TRE, DUYET-10) chuyển sang `uy_quyen` cho sổ nói đúng sự thật.
+- Muốn nâng một mảng lên `chu_du_an`: chủ dự án đọc trang mẫu (`scripts/soat_kb.py mau`) rồi báo duyệt.
+
 ## Thứ tự cho phần còn lại (chủ dự án đồng ý 2026-12-15)
 
 | Đợt | Việc | Vì sao trước |

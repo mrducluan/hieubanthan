@@ -54,8 +54,10 @@ thức Phong thuỷ (`engine/scripts/do_phoi_kb.py`).
 
 ## Chưa làm / cần anh quyết
 
-- Xác nhận đổi mức 5 chương (sao theo vận hiện tại) — nếu anh muốn giữ theo vận xây thì em trả lại.
-- Web `HuyenKhong.tsx` chưa đọc `thanh_mon_hien_tai` / `van_nay` (PR web riêng).
+- ~~Xác nhận đổi mức 5 chương~~ — **chủ dự án quyết giữ cách mới 2026-12-21** (bàn lập theo vận xây, sao vượng / suy và Thành
+  Môn đọc theo vận đang đi — đúng cách các thầy Huyền Không làm, khớp Cẩm nang mặt bằng CN-BV).
+- ~~Web chưa đọc `thanh_mon_hien_tai` / `van_nay`~~ — DUYET-11: trang Huyền Không hiện dòng "Bàn lập theo vận {xây}. Nay
+  đang là vận {nay}…", Thành Môn theo vận đang đi, kèm "Lúc xây (vận …): …" khi khác; lá bàn sáng cổng đang dùng được.
 - Còn để ngỏ, chưa đủ bằng chứng: 2-8 "người trẻ nhất vất vả hơn" (câu sách nói vị trí cung Cấn); 4-7 / 7-4 gia đạo có "người
   thứ ba" ngoài hộp có căn cứ.
 - Bài cho trẻ dưới 16 tuổi chưa đổi.

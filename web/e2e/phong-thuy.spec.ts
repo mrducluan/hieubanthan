@@ -92,6 +92,11 @@ test("Huyền Không: năm 2008, toạ Tý → Song tinh đáo hướng, Thất 
   await expect(ban).toContainText("Song tinh đáo hướng");
   await expect(ban).toContainText("Thất tinh chân đả kiếp");
   await expect(ban.getByRole("cell", { name: /^Ly Nam: sơn tinh 8, hướng tinh 8, vận tinh 3/ })).toBeVisible();
+  // DUYET-10b: bàn lập theo vận xây (8), sao + Thành Môn đọc theo vận đang đi (9). Nhà 2008 toạ Tý: lúc xây có Chính
+  // Thành Môn ở Tốn, sang vận 9 không còn cung dùng được — web nói cả hai, không để người đọc tưởng cổng Tốn còn dùng.
+  await expect(ban.getByTestId("hk-van-nay")).toContainText("Nay đang là vận 9");
+  await expect(ban.getByTestId("hk-thanh-mon")).not.toContainText("dùng được trong vận 8");
+  await expect(ban.getByTestId("hk-thanh-mon-luc-xay")).toContainText("Lúc xây (vận 8): Chính Thành Môn tại Tốn");
 });
 
 test("Huyền Không: hướng nhà 170° (toạ 350°, sát ranh giới) → cảnh báo kiêm hướng; năm sai → báo rõ, không gửi", async ({ page }) => {
