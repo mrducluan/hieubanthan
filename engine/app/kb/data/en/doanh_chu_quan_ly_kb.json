@@ -65,13 +65,13 @@
     },
     "bu_khuyet": {
       "tieu_de": "Hand the work you tend to miss to {ten}",
-      "viec": "You are light on {hanh}; this person is strong exactly there. Give them a whole stream of that work and agree on a results check every two weeks.",
-      "vi_sao": "Their leading element fills the element you lack."
+      "viec": "You could use more {hanh}, and whoever you assign here is strong in exactly that. Give each person one whole piece of work that plays to their strengths, and agree on a results check every two weeks.",
+      "vi_sao": "Their leading element is one you could use more of."
     },
     "ghep_cap": {
       "tieu_de": "Pair {ten} on a small project",
       "viec": "These two are strong on different axes. Give them one 4-week project, each owning a clear half.",
-      "vi_sao": "The two axes complement each other: one opens work, one keeps it going."
+      "vi_sao": "Each of them tends to notice what the other overlooks."
     },
     "mot_mot": {
       "tieu_de": "A 15-minute one-to-one with each person",
@@ -82,7 +82,7 @@
       "vi_sao": "The team's lightest element is {hanh}, the axis of {vai_tro}."
     },
     "troi_truc": {
-      "vi_sao": "The whole team leans toward {hanh}, strong in {vai_tro}, so the opposite side is easy to miss."
+      "vi_sao": "The largest element across the whole team is {hanh}, strong in {vai_tro}, so the opposite side is easy to miss."
     }
   },
   "tuan": {
@@ -94,7 +94,7 @@
   "tinh_huong": {
     "phan_bien_cang": {
       "van_de": "A strong specialist who pushes back hard and is hard to give feedback to",
-      "goc_nhin": "{ten} is used to deciding alone and needs to see clear standards before taking on work. Given orders without reasons, this kind of person tends to argue back.",
+      "goc_nhin": "{ten} is used to deciding alone and needs to see clear standards before taking on work. Given orders without reasons, they tend to keep asking why.",
       "mo_loi": "\"I need your critical view on this. Let's agree the output standard first; how you get there is your call.\"",
       "viec": "Set the goal and the standard, let them choose the method, and give feedback in private, not in front of the team."
     },
@@ -131,7 +131,7 @@
     },
     "doi_nhip": {
       "van_de": "A key person suddenly slows down",
-      "goc_nhin": "This year {ten} is in a {pha} phase in numerology, a stretch when people often want to change how they work or learn something new. Slowing down is not the same as getting worse.",
+      "goc_nhin": "This year {ten} is in a {pha} phase in numerology, a stretch when people often want to change how they work or learn something new. If they seem to be slowing down, that does not mean they are getting worse.",
       "mo_loi": "\"What would you like to learn or try next quarter? Let's see if the team can give you that.\"",
       "viec": "Ask before drawing conclusions; give them a new piece of work or have them train someone on the team."
     },

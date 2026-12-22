@@ -50,7 +50,7 @@ def _cat(s: str, n: int = 158) -> str:
     s = " ".join(s.split())
     if len(s) <= n:
         return s
-    return s[: s.rfind(" ", 0, n - 1)].rstrip(",;:—-") + "…"
+    return s[: s.rfind(" ", 0, n - 1)].rstrip(".,;:—-") + "…"
 
 
 @nap.nho
@@ -428,8 +428,9 @@ def _trang_thap_than(ten: str, slug: str) -> dict:
     tt = _tn.ten("thap_than", ten)
     pin = (_tn.muc("thap_than", ten) or {}).get("pinyin", "")
     nhom = _tn.ten("nhom_thap_than", t["nhom"])
-    tra_loi = L("trang_bt.tt.tra_loi", "{ten} (nhóm {nhom}) trong Bát tự: {y} Tính cách thường gặp: {tc}.",
-                ten=tt, pin=pin, nhom=nhom, y=t["y_nghia"], tc=t["tinh_cach"])
+    tra_loi = L("trang_bt.tt.tra_loi", "{ten} trong Bát tự thuộc nhóm {nhom}, nói về {y_thuong} Tính cách thường gặp: {tc}.",
+                ten=tt, pin=pin, nhom=nhom, y=t["y_nghia"], y_thuong=t["y_nghia"][:1].lower() + t["y_nghia"][1:].replace(":", ","),
+                tc=t["tinh_cach"])
     muc = [{"tieu_de": L("trang_bt.tt.tinh_cach", "Tính cách"), "doan": _hoa1(t["tinh_cach"])},
            {"tieu_de": L("trang_bt.tt.khi_nhieu", "Khi {ten} quá nhiều", ten=tt), "doan": _hoa1(t["khi_nhieu"])},
            {"tieu_de": L("trang_bt.tt.khi_thieu", "Khi thiếu {ten}", ten=tt), "doan": _hoa1(t["khi_thieu"])},
@@ -441,7 +442,8 @@ def _trang_thap_than(ten: str, slug: str) -> dict:
         muc.insert(-1, {"tieu_de": L("trang_bt.tt.co_van", "Uyên Hải Tử Bình nói gì về {ten}", ten=tt), "doan": cv["y"],
                         "danh_sach": [L("trang_bt.tt.co_van_van", "Nguyên văn: 「{han}」", han=h) for h in cv["han"]]})
     hoi_dap = [{"hoi": L("trang_bt.tt.hoi_la_gi", "{ten} trong Bát tự là gì?", ten=tt, pin=pin), "dap": tra_loi},
-               {"hoi": L("trang_bt.tt.hoi_nhieu", "Lá số nhiều {ten} thì sao?", ten=tt), "dap": _hoa1(t["khi_nhieu"])}]
+               {"hoi": L("trang_bt.tt.hoi_nhieu", "Lá số nhiều {ten} thì sao?", ten=tt), "dap": L("trang_bt.tt.dap_nhieu", "Khi {ten} quá nhiều, người ấy dễ {x}.", ten=tt, x=t["khi_nhieu"].removeprefix("dễ "),
+                                                                    X=_hoa1(t["khi_nhieu"]))}]
     ds = _ds_thap_than()
     i = [x for _, x in ds].index(slug)
     return {
@@ -475,7 +477,9 @@ def _trang_nhat_chu(can: str, slug: str) -> dict:
     muc = [{"tieu_de": L("trang_bt.nc.diem_manh", "Điểm mạnh"), "doan": _hoa1(n["diem_manh"])},
            {"tieu_de": L("trang_bt.nc.mat_toi", "Mặt tối"), "doan": _hoa1(n["mat_toi"])},
            {"tieu_de": L("trang_bt.nc.theo_mua", "Theo mùa sinh"),
-            "danh_sach": [f"{L(f'trang_bt.nc.mua.{k}', _MUA[k])}: {v}" for k, v in n["mua"].items() if k in _MUA]}]
+            # Câu KB tiếng Việt đã mở bằng "Mùa xuân …" → không thêm nhãn "Sinh mùa xuân:" (DUYET-12)
+            "danh_sach": [v if v.startswith("Mùa ") else f"{L(f'trang_bt.nc.mua.{k}', _MUA[k])}: {v}"
+                          for k, v in n["mua"].items() if k in _MUA]}]
     if nh:
         muc.append({"tieu_de": L("trang_bt.nc.hanh", "Hành {hanh}", hanh=h), "danh_sach": [
             L("trang_bt.nc.hanh_tinh_chat", "Tính chất: {x}.", x=nh["tinh_chat"]), _hoa1(nh["khi_thieu"]),
@@ -556,7 +560,7 @@ def _ten_ngan(loai: str, slug: str) -> str:
 # thể của trang, để Google / AI trích riêng một mục vẫn biết mục nói về sao, quẻ, số nào. Chỉ bản Việt (bản Anh có mẫu
 # câu riêng). {s} = chủ thể viết thường đầu (giữa câu), {S} = viết hoa đầu (đầu câu).
 _H2_CHUNG = {
-    "Sách xưa nói gì": "Sách xưa nói gì về {s}", "Câu hỏi tự soi": "Câu hỏi tự soi {ve} {s}",
+    "Sách xưa nói gì": "Sách xưa nói gì về {s}", "Cách đọc truyền thống": "Cách đọc truyền thống về {s}", "Câu hỏi tự soi": "Câu hỏi tự soi {ve} {s}",
     "Mặt tối": "Mặt tối của {s}", "Mặt tối cần để ý": "Mặt tối cần để ý của {s}", "Điểm mạnh": "Điểm mạnh của {s}",
     "Lời khuyên": "Lời khuyên của {s}", "Trích dẫn": "Trích dẫn về {s}", "Theo từng lĩnh vực": "Ý nghĩa {s} theo từng lĩnh vực",
     "Hiểu đơn giản": "Hiểu {s} đơn giản", "Sáu hào (hào từ)": "Sáu hào của {s} (hào từ)",

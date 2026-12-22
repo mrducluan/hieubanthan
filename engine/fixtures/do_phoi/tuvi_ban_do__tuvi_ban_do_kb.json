@@ -1,0 +1,369 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi_ban_do",
+"cau": {
+"can_gio": [
+0,
+0,
+0
+],
+"cung/dien_trach/y": [
+850,
+0,
+0
+],
+"cung/dien_trach/y_tre": [
+150,
+150,
+0
+],
+"cung/huynh_de/y": [
+850,
+0,
+0
+],
+"cung/huynh_de/y_tre": [
+150,
+150,
+0
+],
+"cung/menh/y": [
+850,
+0,
+0
+],
+"cung/menh/y_tre": [
+150,
+150,
+0
+],
+"cung/no_boc/y": [
+850,
+0,
+0
+],
+"cung/no_boc/y_tre": [
+150,
+150,
+0
+],
+"cung/phu_mau/y": [
+850,
+0,
+0
+],
+"cung/phu_mau/y_tre": [
+150,
+150,
+0
+],
+"cung/phu_the/y": [
+850,
+0,
+0
+],
+"cung/phu_the/y_tre": [
+150,
+150,
+0
+],
+"cung/phuc_duc/y": [
+850,
+0,
+0
+],
+"cung/phuc_duc/y_tre": [
+150,
+150,
+0
+],
+"cung/quan_loc/y": [
+850,
+0,
+0
+],
+"cung/quan_loc/y_tre": [
+150,
+150,
+0
+],
+"cung/tai_bach/y": [
+850,
+0,
+0
+],
+"cung/tai_bach/y_tre": [
+150,
+150,
+0
+],
+"cung/tat_ach/y": [
+850,
+0,
+0
+],
+"cung/tat_ach/y_tre": [
+150,
+150,
+0
+],
+"cung/thien_di/y": [
+850,
+0,
+0
+],
+"cung/thien_di/y_tre": [
+150,
+150,
+0
+],
+"cung/tu_nu/y": [
+850,
+0,
+0
+],
+"cung/tu_nu/y_tre": [
+150,
+150,
+0
+],
+"mau/bay_cung/den": [
+0,
+0,
+0
+],
+"mau/bay_cung/di": [
+0,
+0,
+0
+],
+"mau/bay_cung/tu_hoa": [
+150,
+150,
+0
+],
+"mau/la_gi/cat": [
+997,
+149,
+0
+],
+"mau/la_gi/cung_menh": [
+1000,
+150,
+0
+],
+"mau/la_gi/cung_mo": [
+1000,
+150,
+0
+],
+"mau/la_gi/hoa_sinh": [
+1000,
+150,
+0
+],
+"mau/la_gi/lai_nhan": [
+1000,
+150,
+0
+],
+"mau/la_gi/sat": [
+964,
+143,
+0
+],
+"mau/la_gi/sat_tat_ach": [
+267,
+39,
+0
+],
+"mau/la_gi/suc_khoe_mien_tru": [
+1000,
+150,
+0
+],
+"mau/la_gi/than_cu": [
+1000,
+150,
+0
+],
+"mau/la_gi/tuan_triet": [
+1000,
+150,
+0
+],
+"mau/la_gi/vo_chinh_dieu": [
+819,
+125,
+0
+],
+"mau/nam/cham": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/khoa_nam": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/ky_nam": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/ky_xung": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/loc_nam": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/luu_nien": [
+1000,
+150,
+0
+],
+"mau/nam/ly_do/quyen_nam": [
+1000,
+150,
+0
+],
+"mau/noi_bat/chuoi_dau": [
+850,
+0,
+0
+],
+"mau/noi_bat/lai_nhan": [
+150,
+150,
+0
+],
+"mau/noi_bat/menh_than_khac": [
+844,
+123,
+0
+],
+"mau/noi_bat/menh_than_trung": [
+156,
+27,
+0
+],
+"mau/tam_phuong/mo": [
+1000,
+150,
+0
+],
+"mau/tam_phuong/muc": [
+1000,
+150,
+0
+],
+"mau/thoi_gian/dai_van": [
+0,
+0,
+0
+],
+"mau/thoi_gian/hoi_dan": [
+1000,
+150,
+0
+],
+"mau/thoi_gian/nam": [
+1000,
+150,
+0
+],
+"mau/thoi_gian/nam_cham": [
+1000,
+150,
+0
+],
+"mau/thoi_gian/nam_toi": [
+1000,
+150,
+0
+],
+"mau/vai_doc_cha_me": [
+150,
+150,
+0
+],
+"mau/vi_sao/cung": [
+0,
+0,
+0
+],
+"mau/vi_sao/hoa_goc": [
+1000,
+150,
+0
+],
+"mau/vi_sao/muon": [
+819,
+125,
+0
+],
+"mau/vi_sao/tam_phuong": [
+1000,
+150,
+0
+],
+"mau/vi_sao/tuan_triet": [
+0,
+0,
+0
+],
+"menh_cuc/binh_hoa": [
+224,
+38,
+0
+],
+"menh_cuc/cuc_khac_menh": [
+187,
+28,
+0
+],
+"menh_cuc/cuc_sinh_menh": [
+206,
+28,
+0
+],
+"menh_cuc/menh_khac_cuc": [
+194,
+28,
+0
+],
+"menh_cuc/menh_sinh_cuc": [
+189,
+28,
+0
+],
+"y_hoa/Khoa": [
+891,
+150,
+0
+],
+"y_hoa/Kỵ": [
+866,
+150,
+0
+],
+"y_hoa/Lộc": [
+1000,
+150,
+0
+],
+"y_hoa/Quyền": [
+934,
+150,
+0
+]
+},
+"ngan": 62,
+"so_la": 1000,
+"so_tre": 150
+}

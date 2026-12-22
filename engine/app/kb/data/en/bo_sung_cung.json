@@ -10,7 +10,7 @@
    "muc": [
     {
      "tieu_de": "How is the Life Palace different from the Body Palace?",
-     "doan": "The Life Palace is the root of your temperament, while the Body Palace is often read as the second half of life, once you have experience. Both are on the chart and often sit together or side by side. Look at the Life Palace for your natural reactions. Look at the Body Palace for what you lean toward with plenty of experience. When the two are alike, your character is fairly consistent; when they differ, you can see clear change with age."
+     "doan": "The Life Palace is the root of your temperament, while the Body Palace is often read as the second half of life, once you have experience. The Body Palace always falls in one of six palaces: Life, Spouse, Wealth, Travel, Career or Fortune; it never sits in a palace right next to the Life Palace. Look at the Life Palace for your natural reactions. Look at the Body Palace for what you lean toward with plenty of experience. When the two are alike, your character is fairly consistent; when they differ, you can see clear change with age."
     },
     {
      "tieu_de": "An example reading of the Life Palace on a made-up chart",
@@ -52,7 +52,7 @@
      [
       "Neighboring palaces",
       "Parents Palace and Siblings Palace",
-      "With the Parents Palace: The people who raised you stand right before your temperament; see how you take in guidance. With the Siblings Palace: Who you are goes hand in hand with relationships between equals; see how you cooperate with friends and siblings."
+      "With the Parents Palace: The people who raised you and your temperament; see how you take in guidance. With the Siblings Palace: Who you are goes hand in hand with relationships between equals; see how you cooperate with friends and siblings."
      ]
     ]
    },
@@ -69,7 +69,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "When reading a chart, the book looks at the Life Palace first: whether its stars are bright or dim, and whether it holds a helpful transformation or Hua Ji. Next comes the Body Palace, and only then the Travel, Wealth and Career Palaces."
     }
    ],
    "y_chinh": [
@@ -110,7 +110,7 @@
      [
       "Opposite palace",
       "Friends Palace",
-      "The Siblings Palace is close, long-standing friends and family, the Friends Palace your wider social network; compare the two to see which group your close friends come from."
+      "The Siblings Palace is close, long-standing friends and family, the Friends Palace your wider social network; compare the two to see which group you lean toward more."
      ],
      [
       "Trine palace",
@@ -142,7 +142,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads this palace for how well siblings get along. In a year when Dou Jun (the marker used to count the months of a year) passes here with good stars, siblings are at peace all year; with difficult stars, arguments come easily, so give way to each other a little more."
     }
    ],
    "y_chinh": [
@@ -156,7 +156,7 @@
    "muc": [
     {
      "tieu_de": "Is the Spouse Palace about dating, marriage or both?",
-     "doan": "The Spouse Palace is about romantic relationships in general, both partners and spouses. It shows what you hope for in a partner and where friction comes easily. The palace does not say whether the other person is good or bad, nor does it rule on how many times you will marry. To see how two people fit, you also need the other person's chart."
+     "doan": "The Spouse Palace is about romantic relationships in general, both partners and spouses. It shows what you hope for in a partner and where friction comes easily. The palace does not say whether the other person is good or bad; the chart only describes a tendency in love, with conditions attached, not something already decided. To see how two people fit, you also need the other person's chart."
     },
     {
      "tieu_de": "An example reading of the Spouse Palace on a made-up chart",
@@ -205,7 +205,7 @@
    "hoi_dap": [
     {
      "hoi": "Can the Spouse Palace predict how many times you will marry?",
-     "dap": "No. The Spouse Palace only shows the kind of relationship you tend to have and where friction comes easily. How many times someone marries depends heavily on choices and circumstances, so such predictions are not reliable."
+     "dap": "It cannot count the number of times. The Spouse Palace shows the kind of relationship you tend to have, where friction comes easily, and whether the tendency in love is lasting or full of ups and downs. That is a tendency with conditions attached, not something already decided; whether it lasts also depends on how the two of you treat each other."
     },
     {
      "hoi": "If you are single, what is the Spouse Palace for?",
@@ -215,14 +215,14 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads this palace through both the birth chart and the stars of each year. When Dou Jun (the marker used to count the months of a year) passes with good stars, the couple is at peace; with difficult stars, go back to the birth chart before saying how heavy or light it is."
     }
    ],
    "y_chinh": [
     "Spouse Palace: expectations and behavior in a relationship",
     "Read with the Career (opposite), Travel and Fortune palaces",
     "Shows where friction comes easily, without judging good or bad",
-    "Does not predict how many times you marry"
+    "Shows a tendency in love, not a settled outcome"
    ]
   },
   "cung-tu-nu": {
@@ -288,7 +288,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book advises reading matters of children in order: first the stars in the palace, then the opposite palace, then the trine palaces. If the palace has no main star, read it by the stars in the opposite palace."
     }
    ],
    "y_chinh": [
@@ -361,7 +361,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads the Wealth Palace together with the Career and Travel Palaces, then also looks at the Fortune Palace because it sits opposite. In a month with good stars, money comes in more easily; with difficult stars, money slips away and words are exchanged more easily."
     }
    ],
    "y_chinh": [
@@ -375,7 +375,7 @@
    "muc": [
     {
      "tieu_de": "Does the Health Palace tell what illness you will have?",
-     "doan": "No. The Health Palace only shows the rhythm of body and mind and where you tend to store stress. It does not name illnesses or foretell what will happen. Real health needs a doctor's examination and tests; this article is not a substitute for a doctor's advice. Use this palace as a reminder to sleep enough, rest on time and have regular checkups."
+     "doan": "No. The Health Palace only shows the rhythm of body and mind and where you tend to store stress. It does not diagnose illness or foretell what will happen. Real health needs a doctor's examination and tests; this article is not a substitute for a doctor's advice. Use this palace as a reminder to sleep enough, rest on time and have regular checkups."
     },
     {
      "tieu_de": "An example reading of the Health Palace on a made-up chart",
@@ -434,14 +434,14 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book advises looking at the stars in the Life Palace first, and only then at whether the stars in the Health Palace are bright or dim, never at one palace alone. This is how people of old read a chart; it is not a substitute for a doctor's advice."
     }
    ],
    "y_chinh": [
     "Health Palace: rhythm of body and mind, where stress builds up",
     "Read with the Parents (opposite), Siblings and Property palaces",
     "A reminder to rest on time and have regular checkups",
-    "Names no illness, not a substitute for a doctor"
+    "Not a diagnosis, not a substitute for a doctor"
    ]
   },
   "cung-thien-di": {
@@ -507,7 +507,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads the Travel Palace right after the Life and Body Palaces, in the same group as the Wealth and Career Palaces. In a year with good stars, travel and change go smoothly; with difficult stars, being out and about brings arguments more easily."
     }
    ],
    "y_chinh": [
@@ -548,7 +548,7 @@
      [
       "Opposite palace",
       "Siblings Palace",
-      "The Siblings Palace is close, long-standing friends and family, the Friends Palace your wider social network; compare the two to see which group your close friends come from."
+      "The Siblings Palace is close, long-standing friends and family, the Friends Palace your wider social network; compare the two to see which group you lean toward more."
      ],
      [
       "Trine palace",
@@ -580,7 +580,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "In the past this palace was about servants and household helpers; today it is read more broadly as friends and colleagues. The book says that in a year with good stars those under you are of one mind, and with difficult stars gossip and disputes come easily."
     }
    ],
    "y_chinh": [
@@ -653,7 +653,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads the Career Palace in the same group as the Wealth and Travel Palaces, right after the Life and Body Palaces. With good stars, work and money improve together; with difficult stars, there is more toil and running around."
     }
    ],
    "y_chinh": [
@@ -667,7 +667,7 @@
    "muc": [
     {
      "tieu_de": "Can the Property Palace tell which year to buy a home?",
-     "doan": "No. The Property Palace shows your need for a settled home and how you build up fixed assets. It does not pick the year to buy or a particular house, since that depends on finances, legal matters and the market. For buying or selling decisions, ask professionals and check the papers carefully."
+     "doan": "No. The Property Palace shows your need for a settled home and how you build up fixed assets. The system only suggests years and months to pay attention to housing matters; it does not settle on a year to buy or pick a particular house, since that depends on finances, legal matters and the market. For buying or selling decisions, ask professionals and check the papers carefully."
     },
     {
      "tieu_de": "An example reading of the Property Palace on a made-up chart",
@@ -726,14 +726,14 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads this palace for whether family property is kept, grows or shrinks. In a year when Dou Jun (the marker used to count the months of a year) passes with good stars, property grows; with difficult stars, losses come more easily."
     }
    ],
    "y_chinh": [
     "Property Palace: home, where you live, fixed assets",
     "Read with the Children (opposite), Siblings and Health palaces",
     "Unlike the Wealth Palace: Property is assets, not cash flow",
-    "Does not pick the year to buy a home; ask a professional"
+    "Flags years to watch; the home decision is yours"
    ]
   },
   "cung-phuc-duc": {
@@ -799,7 +799,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book reads the Fortune Palace right after the group of Life, Body, Travel, Wealth and Career, because it sits opposite the Wealth Palace. One rhapsody in the book even advises looking at the Fortune Palace first of all."
     }
    ],
    "y_chinh": [
@@ -855,7 +855,7 @@
      [
       "Neighboring palaces",
       "Fortune Palace and Life Palace",
-      "With the Fortune Palace: Inner peace and the family you grew up in; see how early home life nourished your inner world. With the Life Palace: The people who raised you stand right before your temperament; see how you take in guidance."
+      "With the Fortune Palace: Inner peace and the family you grew up in; see how early home life nourished your inner world. With the Life Palace: The people who raised you and your temperament; see how you take in guidance."
      ]
     ]
    },
@@ -872,7 +872,7 @@
    "trich_dan": [
     {
      "sach": "Zi Wei Dou Shu Quan Shu",
-     "nghia": "The book divides the chart into twelve palaces, each tied to an area of life, and advises reading a palace together with its opposite palace and its two trine palaces."
+     "nghia": "The book takes Tai Yang to stand for the father and Tai Yin for the mother, checks whether those two stars are bright or dim, then reads them together with the stars in the Parents Palace."
     }
    ],
    "y_chinh": [

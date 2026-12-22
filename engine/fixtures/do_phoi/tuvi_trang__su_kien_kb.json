@@ -1,0 +1,84 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi_trang",
+"cau": {
+"ghi_chu": [
+0,
+0,
+0
+],
+"que_cau_truc/chu_giai/0": [
+0,
+0,
+0
+],
+"que_cau_truc/chu_giai/1": [
+0,
+0,
+0
+],
+"que_cau_truc/chu_giai/2": [
+0,
+0,
+0
+],
+"que_cau_truc/chu_giai/3": [
+0,
+0,
+0
+],
+"que_cau_truc/doan": [
+0,
+0,
+0
+],
+"que_cau_truc/tra_loi": [
+0,
+0,
+0
+],
+"sao_cung_menh/dong_vcd": [
+68,
+0,
+0
+],
+"sao_cung_menh/khong_co": [
+68,
+0,
+0
+],
+"sao_cung_menh/luon_co": [
+86,
+0,
+0
+],
+"sao_cung_menh/tieu_de": [
+154,
+0,
+0
+],
+"sao_cung_menh/vo_chinh_dieu": [
+68,
+0,
+0
+],
+"sao_toa_menh/cot/2": [
+14,
+0,
+0
+],
+"sao_toa_menh/doan": [
+14,
+0,
+0
+],
+"sao_toa_menh/tieu_de": [
+14,
+0,
+0
+]
+},
+"ngan": 30,
+"so_la": 243,
+"so_tre": 0
+}

@@ -31,8 +31,8 @@
     "menh": {
       "y": "tính cách nền, cách bạn nghĩ và phản ứng trước mọi việc",
       "y_tre": "tính nết tự nhiên và cách bạn tiếp nhận điều mới quanh mình",
-      "ngan": "chính bạn",
-      "ngan_tre": "chính bạn",
+      "ngan": "bản thân",
+      "ngan_tre": "bản thân",
       "chu_de_han": "Bản thân",
       "chu_de_han_tre": "Bản thân"
     },
@@ -45,7 +45,7 @@
       "chu_de_han_tre": "Cha mẹ, học tập"
     },
     "phuc_duc": {
-      "y": "đời sống tinh thần, độ bình tâm và nền nếp họ hàng",
+      "y": "độ bình tâm, sở thích và nền nếp họ hàng",
       "y_tre": "sự yên tâm, giấc ngủ và nếp ấm trong nhà",
       "ngan": "đời sống tinh thần",
       "ngan_tre": "đời sống tinh thần",
@@ -85,8 +85,8 @@
       "chu_de_han_tre": "Ra ngoài"
     },
     "tat_ach": {
-      "y": "sức bền cơ thể, nhịp nghỉ ngơi và cách cơ thể báo hiệu khi quá tải",
-      "y_tre": "sức đề kháng, giấc ngủ và nếp ăn uống vận động hằng ngày",
+      "y": "cách giữ sức, giấc ngủ và việc nghe cơ thể khi quá tải",
+      "y_tre": "giấc ngủ, bữa ăn và nếp vận động hằng ngày",
       "ngan": "sức khoẻ, nhịp nghỉ",
       "ngan_tre": "sức khoẻ, nếp sinh hoạt",
       "chu_de_han": "Giữ nhịp sức khoẻ",
@@ -112,7 +112,7 @@
       "y": "cách chọn người đồng điệu, giữ cam kết và chia sẻ việc chung",
       "y_tre": "cách giữ lời hứa, lắng nghe và gắn bó lành mạnh khi trưởng thành",
       "ngan": "quan hệ gắn bó",
-      "ngan_tre": "chuyện gắn bó về sau",
+      "ngan_tre": "gắn bó về sau",
       "chu_de_han": "Tình cảm, cam kết",
       "chu_de_han_tre": "Ứng xử, gắn bó"
     },
@@ -141,17 +141,18 @@
     "la_gi": {
       "cung_mo": "Mảng {ngan} ({y}) trên lá số của bạn đang ở mức {muc_thuong}.",
       "cung_menh": "Đây là cung gốc nói về {y}; tổng thể ở mức {muc_thuong}.",
-      "than_cu": "Cung Thân đặt tại đây: từ trung vận trở đi, chuyện {ngan} càng chi phối rõ các lựa chọn lớn của bạn.",
+      "than_cu": "Cung Thân đặt tại đây: càng về nửa sau cuộc đời, chuyện {ngan} càng chi phối rõ các lựa chọn lớn của bạn.",
       "lai_nhan": "Đây là điểm khởi nguồn theo năm sinh của bạn: nhiều thay đổi đáng kể thường bắt đầu từ chuyện {ngan}.",
       "vo_chinh_dieu": "Mảng này linh hoạt theo hoàn cảnh, thường mượn nhịp dẫn dắt từ phía {ngan_xung} đối diện.",
-      "hoa_sinh": "Từ gốc năm sinh, chuyện {ngan} có sẵn nét {y_hoa}.",
+      "hoa_sinh": "Từ gốc năm sinh, chuyện {ngan} có {y_hoa}.",
       "cat": "Ở mảng {ngan}, bạn dễ gặp người hỗ trợ hoặc có sẵn điểm tựa khi cần xoay xở.",
       "sat": "Chuyện {ngan} đôi lúc có việc gấp chen ngang: chừa khoảng dự phòng giúp bạn giữ nhịp ổn định.",
+      "sat_tat_ach": "Việc gấp dễ chen vào giờ nghỉ của bạn: nên giữ giờ ngủ đều và đi khám định kỳ.",
       "tuan_triet": "Nhịp ở mảng {ngan} thường chậm bước đầu: càng chuẩn bị kỹ và kiên nhẫn càng bền về sau.",
       "suc_khoe_mien_tru": "Đây là lời nhắc phòng ngừa, không thay lời bác sĩ; có dấu hiệu bất thường thì nên đi khám."
     },
     "tam_phuong": {
-      "mo": "Mảng {ngan} luôn nối trực tiếp với phía đối diện ({ngan_xung}) và hai phía hợp lực ({ngan_th1}, {ngan_th2}).",
+      "mo": "Mảng {ngan} luôn nối trực tiếp với phía đối diện ({ngan_xung}) và hai phía hợp lực ({ngan_th1}; {ngan_th2}).",
       "muc": "Mức của ba cung ấy trong báo cáo: {ds}."
     },
     "bay_cung": {
@@ -167,21 +168,21 @@
         "quyen_nam": "tăng việc cần bạn đứng ra quyết ở chuyện {ngan}",
         "khoa_nam": "dễ làm rõ giấy tờ, lời nói hoặc uy tín quanh chuyện {ngan}",
         "ky_nam": "dễ phát sinh việc cần rà kỹ ở chuyện {ngan}",
-        "ky_xung": "nhịp đối diện dội sang nhắc bạn đi chậm ở chuyện {ngan}"
+        "ky_xung": "phía đối diện có việc cần rà kỹ, nên đi chậm ở chuyện {ngan}"
       }
     },
     "noi_bat": {
       "menh_than_trung": "Cung Mệnh và cung Thân đồng cung tại {chi}: tính cách gốc và hướng chọn lựa nửa sau cuộc đời đi chung một trục ({muc}).",
       "menh_than_khac": "Trục bản thân nối sang {ngan_than} (nơi Thân cư): càng trưởng thành bạn càng dồn tâm sức cho mảng {ngan_than}.",
       "lai_nhan": "Điểm khởi nguồn năm sinh đặt ở mảng {ngan}: cách bạn vun đắp chuyện {ngan} mở nhịp cho nhiều chặng lớn.",
-      "chuoi_dau": "Mạch hai chặng đáng lưu tâm nối từ {ngan_tu} qua {ngan_qua} về chuyện {ngan_den}."
+      "chuoi_dau": "Điều đáng để ý: {tieu_de}."
     },
     "thoi_gian": {
       "nam": "Năm {nam} ({cc}, {tuoi} tuổi mụ): nhịp lưu niên đi qua mảng {ngan_ln}.",
       "nam_cham": " Chạm {n} cung trên bản đồ.",
       "dai_van": "Giai đoạn {tu_tuoi}–{den_tuoi} tuổi ({tu_nam}–{den_nam}): trọng tâm ở {chu_de} — mức {muc}.",
       "hoi_dan": "Kéo kim vàng trên vành ngoài hoặc thanh năm để xem từng năm chạm vào những cung nào.",
-      "nam_toi": "Mười năm tới dùng chung một nguồn tính với chương Vận hạn trong bài đọc."
+      "nam_toi": "Muốn biết từng năm nên làm gì, nên tránh gì: xem chương \"Mười năm tới & điều nên tránh\" trong bài đọc."
     },
     "vi_sao": {
       "cung": "Cung {cung} tại {can} {chi} (hành {hanh}) — mức chấm cung: {muc}",
@@ -194,6 +195,6 @@
       "tuan_triet": "Án ngữ bởi {ds} (lối Nam phái)",
       "tam_phuong": "Tam phương tứ chính: xung chiếu {xung}, tam hợp {th1} và {th2}"
     },
-    "vai_doc_cha_me": "Bản đồ này của một bạn dưới 16 tuổi: lời viết để cha mẹ, người lớn đọc hộ; các mảng chuyện người lớn (công việc, hôn nhân) được để trống."
+    "vai_doc_cha_me": "Bản đồ này của một bạn dưới 16 tuổi: lời viết để cha mẹ, người lớn đọc hộ; các mảng chuyện người lớn (công việc, hôn nhân) được nói theo việc học và cách ứng xử."
   }
 }

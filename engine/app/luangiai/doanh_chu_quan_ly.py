@@ -84,7 +84,9 @@ def ke_hoach_30_ngay(kq: dict) -> list[dict]:
     bu_khuyet = [n["ten"] for n in ds if n["chi_so"].get("bu_khuyet_ngu_hanh")]
     if bu_khuyet:
         m = kh["bu_khuyet"]
-        hanh_bu = _hanh(kq["ong_chu"]["hanh_can_bu"])
+        # hành MẠNH của đúng những người được giao (hành bạn cần thêm hoặc đang mỏng nhất) — không lấy riêng hành mỏng nhất
+        hanh_bu = _noi(list(dict.fromkeys(_hanh(n["chi_so"]["hanh_manh"]) for n in ds if n["ten"] in bu_khuyet[:2]
+                                          and n["chi_so"].get("bu_khuyet_ngu_hanh"))))
         ra.append({"tuan": tuan["2"], "ma": "bu_khuyet", "tieu_de": _dien(m["tieu_de"], ten=_noi(bu_khuyet[:2])),
                    "viec": _dien(m["viec"], hanh=hanh_bu), "vi_sao": m["vi_sao"], "ai": bu_khuyet[:2]})
     elif kq.get("goi_y_ghep_cap"):

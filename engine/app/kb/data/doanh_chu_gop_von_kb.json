@@ -39,8 +39,8 @@
    "tom_tat": "Mỗi khâu chính đều có người hợp sức; việc còn lại là ghi rõ ai quyết việc gì ngay từ đầu."
   },
   "thieu": {
-   "nhan": "Nhóm đang nghiêng về một phía",
-   "tom_tat": "Các thành viên mạnh ở những khâu giống nhau nên lúc đầu dễ ăn ý; khâu {khau} chưa ai nghiêng hẳn, nên lo trước."
+   "nhan": "Còn khâu chưa ai nghiêng hẳn",
+   "tom_tat": "Phần mạnh của các thành viên chưa phủ hết ba khâu; khâu {khau} chưa ai nghiêng hẳn, nên lo trước."
   }
  },
  "dieu_le": [
@@ -52,7 +52,7 @@
   {
    "ma": "luong_va_loi_nhuan",
    "tieu_de": "Tách lương người làm và lợi nhuận theo vốn góp",
-   "noi_dung": "Người làm toàn thời gian nhận lương theo việc trước; lợi nhuận sau quỹ dự phòng mới chia theo tỉ lệ góp, để người làm nhiều và người chỉ góp vốn không thiệt thòi lẫn nhau."
+   "noi_dung": "Người làm toàn thời gian nhận lương theo việc trước; lợi nhuận sau quỹ dự phòng mới chia theo tỉ lệ góp, để người làm nhiều và người chỉ góp vốn đều thấy công bằng."
   },
   {
    "ma": "rut_von",

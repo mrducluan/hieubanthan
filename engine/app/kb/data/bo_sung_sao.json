@@ -171,11 +171,11 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách xếp Thiên Cơ vào nhóm sao mưu tính, hay biến đổi, nên sách dặn xem Thiên Cơ ở cung nào để biết sự linh hoạt dùng vào việc gì."
+     "nghia": "Sách gọi Thiên Cơ là thiện tinh thuộc Mộc, tả người có sao này lanh lợi, biết ứng biến và làm việc có phương pháp."
     }
    ],
    "y_chinh": [
-    "Thiên Cơ: mưu tinh, hành Mộc, nhóm Cơ Nguyệt Đồng Lương",
+    "Thiên Cơ: thiện tinh, hành Mộc, nhóm Cơ Nguyệt Đồng Lương",
     "Hợp việc dùng đầu óc: kế hoạch, phân tích, tư vấn",
     "Dễ nghĩ nhiều làm ít, lo xa, đổi ý",
     "Khác Thiên Lương: Cơ tính toán, Lương che chở"
@@ -200,7 +200,7 @@
      "danh_sach": [
       "Từ chối một lời nhờ không quan trọng bằng một câu lịch sự.",
       "Giữ một buổi tối trống chỉ cho bản thân.",
-      "Ghi lại một việc tốt bạn đã làm và nhờ người khác biết đến, đừng chỉ giữ trong lòng."
+      "Ghi lại một việc tốt bạn đã làm và kể cho một người thân nghe, đừng chỉ giữ trong lòng."
      ]
     }
    ],
@@ -221,7 +221,7 @@
      [
       "Văn Xương, Văn Khúc",
       "Thêm danh tiếng và tài ăn nói; hợp diễn thuyết, dạy học.",
-      "Nhận vai trò đứng trước đám đông có chuẩn bị."
+      "Chuẩn bị kỹ trước khi nhận vai trò đứng trước đám đông."
      ],
      [
       "Thiên Khôi, Thiên Việt",
@@ -258,7 +258,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách coi Thái Dương là sao quý, chủ về danh tiếng và lòng rộng rãi, đồng thời dặn xét độ sáng theo giờ sinh vì ban ngày và ban đêm khác nhau."
+     "nghia": "Sách coi Thái Dương là sao quý, chủ về danh tiếng và lòng rộng rãi, đồng thời dặn xét sao đứng ở cung nào (từ Dần tới Ngọ thì sáng, từ Tuất tới Tý thì mất sáng) và người sinh ban ngày hay ban đêm."
     }
    ],
    "y_chinh": [
@@ -404,7 +404,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Nhẹ nhàng gặp va chạm; dễ bực khi bị ép tiến độ.",
+      "Đang êm thì hay có người hối; dễ bực khi bị ép tiến độ.",
       "Đặt hạn chót sớm và chia thành các bước nhỏ."
      ],
      [
@@ -454,7 +454,7 @@
     },
     {
      "tieu_de": "Sao Liêm Trinh trong tình cảm và gia đình thường ra sao?",
-     "doan": "Trong tình cảm, Liêm Trinh sâu sắc và cảm xúc mạnh, đã tin ai thì rất trung thành. Khi thất vọng, họ dễ phản ứng gay gắt. Với gia đình, họ giữ nếp rõ, nhưng đôi khi cứng. Cách tốt là kể điều khiến mình tổn thương sớm, không chờ dồn lại."
+     "doan": "Trong tình cảm, Liêm Trinh sâu sắc và cảm xúc mạnh, đã thương ai thì dồn hết tâm sức. Khi thất vọng, họ dễ phản ứng gay gắt. Với gia đình, họ giữ nếp rõ, nhưng đôi khi cứng. Cách tốt là kể điều khiến mình tổn thương sớm, không chờ dồn lại."
     },
     {
      "tieu_de": "Tuần này làm gì để dùng tốt sao Liêm Trinh?",
@@ -519,7 +519,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách xếp Liêm Trinh là sao thuộc Hoả, chủ nguyên tắc và cảm xúc, đồng thời nhắc đến nét đào hoa theo nghĩa sức hút và đam mê."
+     "nghia": "Sách xếp Liêm Trinh thuộc Hoả, hoá khí là «tù»: ở Quan Lộc thì có uy quyền, ở Mệnh, Thân thì là sao đào hoa thứ hai. Sách cũng chê tính sao này nóng và ngang khi không gặp sao tốt."
     }
    ],
    "y_chinh": [
@@ -578,7 +578,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Kho gặp va chạm; dễ bảo thủ hoặc chậm với thay đổi.",
+      "Thiên Phủ làm hai sao này bớt gắt; mặt khó là dễ bảo thủ hoặc chậm với thay đổi.",
       "Đặt một mốc xem xét lại các thói quen cũ."
      ],
      [
@@ -595,7 +595,7 @@
     },
     {
      "hoi": "Người có Thiên Phủ có hay bảo thủ không?",
-     "dap": "Nhiều người dễ dè dặt trước thay đổi. Thử đặt một khoản nhỏ cho điều mới mỗi quý giúp cân bằng giữa giữ và thử."
+     "dap": "Có nét ấy: thường dè dặt trước thay đổi. Thử đặt một khoản nhỏ cho điều mới mỗi quý giúp cân bằng giữa giữ và thử."
     },
     {
      "hoi": "Năm nào sao Thiên Phủ được hoá Lộc, Quyền, Khoa, Kỵ?",
@@ -665,7 +665,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Cảm xúc gặp va chạm; dễ buồn vô cớ hoặc đa nghi.",
+      "Cảm xúc dễ bị khuấy động; có lúc buồn vô cớ hoặc đa nghi.",
       "Ngủ đủ và đi bộ ngoài trời, bài này không thay lời bác sĩ."
      ],
      [
@@ -693,7 +693,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách coi Thái Âm là phú tinh thuộc Thuỷ, chủ sự tinh tế và tích luỹ, dặn xét độ sáng của sao theo giờ sinh ngày hay đêm."
+     "nghia": "Sách coi Thái Âm là phú tinh thuộc Thuỷ, tính thông minh, nhã nhặn, dặn xét sao đứng ở cung nào: từ Dậu tới Sửu thì sáng, từ Mão tới Ngọ thì kém sáng."
     }
    ],
    "y_chinh": [
@@ -752,7 +752,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Ham muốn gặp va chạm; dễ sa đà hoặc nhiều mối quan hệ rối.",
+      "Muốn nhiều mà hay bị chặn lại; dễ sa đà hoặc nhiều mối quan hệ rối.",
       "Đặt giới hạn thời gian, tiền cho thú vui."
      ],
      [
@@ -780,7 +780,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách xếp Tham Lang là đào hoa tinh trong nhóm Sát Phá Tham, chủ sự đa tài và ham muốn, nên bàn nhiều về giới hạn của mong muốn."
+     "nghia": "Sách gọi Tham Lang là sao đào hoa, đưa tới phúc hay khó tuỳ sao đi cùng, và nhắc nhiều tới rượu, cờ bạc, chuyện tình cảm khi sao này gặp sao xấu."
     }
    ],
    "y_chinh": [
@@ -926,7 +926,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Lễ nghĩa gặp va chạm; dễ bị kẹt giữa hai bên.",
+      "Muốn giữ phép lịch sự mà bên nào cũng ép; dễ bị kẹt giữa hai bên.",
       "Nói rõ vai trò và giới hạn từ đầu."
      ],
      [
@@ -998,7 +998,7 @@
     "dong": [
      [
       "Tả Phù, Hữu Bật",
-      "Có người cùng che chở; việc giúp người đỡ một mình.",
+      "Có người cùng che chở; việc giúp người đỡ phải gánh một mình.",
       "Nhờ đồng nghiệp chia việc hỗ trợ."
      ],
      [
@@ -1013,7 +1013,7 @@
      ],
      [
       "Kình Dương, Đà La",
-      "Che chở gặp va chạm; dễ bị chê dạy đời hoặc cô độc.",
+      "Muốn giúp mà người ta chưa muốn nghe; dễ bị chê dạy đời hoặc cô độc.",
       "Giúp khi được nhờ, đừng giúp trước."
      ],
      [
@@ -1026,7 +1026,7 @@
    "hoi_dap": [
     {
      "hoi": "Thiên Lương là sao gì, có phải sao cứu giải không?",
-     "dap": "Sách hay gọi Thiên Lương là sao ấm, có khuynh hướng che chở và gặp khó thường có người hay cách đỡ. Đó là nét tính cách và may mắn, không phải bảo đảm tránh được mọi khó khăn."
+     "dap": "Sách gọi Thiên Lương là ấm tinh, \"ấm\" nghĩa là bóng che, nên có khuynh hướng che chở, gặp khó thường có người hay cách đỡ. Đó là nét tính cách và may mắn, không phải bảo đảm tránh được mọi khó khăn."
     },
     {
      "hoi": "Người có Thiên Lương làm sao bớt dạy đời?",
@@ -1128,7 +1128,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách gọi Thất Sát là tướng tinh thuộc Kim, chủ quyết đoán và xông pha, thường bàn cùng Phá Quân, Tham Lang trong thế Sát Phá Tham."
+     "nghia": "Sách gọi Thất Sát là tướng tinh thuộc Hoả và Kim, chủ quyết đoán và xông pha, thường bàn cùng Phá Quân, Tham Lang trong thế Sát Phá Tham."
     }
    ],
    "y_chinh": [
@@ -1215,7 +1215,7 @@
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
      "chuong": "Chư tinh vấn đáp luận",
-     "nghia": "Sách gọi Phá Quân là hao tinh thuộc Thuỷ, chủ phá cũ lập mới, nên hay được nhắc khi bàn về thay đổi và khởi nghiệp."
+     "nghia": "Sách gọi Phá Quân là hao tinh thuộc Thuỷ, tính mạnh, ít hợp người và khó giữ sản nghiệp cũ; ở Tý, Ngọ thì sách khen, nhất là với người tuổi Giáp, Quý."
     }
    ],
    "y_chinh": [

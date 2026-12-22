@@ -1,0 +1,39 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi_la_so",
+"cau": {
+"can_cu": [
+1000,
+150,
+0
+],
+"mo_ta/hai": [
+0,
+0,
+0
+],
+"mo_ta/muon": [
+144,
+27,
+0
+],
+"muc/it_gap/loi": [
+532,
+82,
+0
+],
+"muc/pho_bien/loi": [
+468,
+68,
+0
+],
+"nhan_ngan": [
+1000,
+150,
+0
+]
+},
+"ngan": 3,
+"so_la": 1000,
+"so_tre": 150
+}

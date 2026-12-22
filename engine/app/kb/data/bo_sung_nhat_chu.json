@@ -11,7 +11,7 @@
    "muc": [
     {
      "tieu_de": "Cách tự biết mình là nhật chủ Giáp",
-     "doan": "Nhật chủ là can của trụ ngày sinh, nên người sinh vào ngày Giáp Tý, Giáp Dần, Giáp Thìn, Giáp Ngọ, Giáp Thân hoặc Giáp Tuất là nhật chủ Giáp. Can ngày đổi mỗi ngày theo vòng sáu mươi, không theo năm sinh, nên hai anh em sinh cùng năm vẫn có thể khác nhật chủ. Cách nhanh nhất là lập lá Bát tự bằng ngày giờ sinh dương lịch rồi nhìn can ở cột ngày."
+     "doan": "Nhật chủ là can của trụ ngày sinh, nên người sinh vào ngày Giáp Tý, Giáp Dần, Giáp Thìn, Giáp Ngọ, Giáp Thân hoặc Giáp Tuất là nhật chủ Giáp. Can ngày đổi mỗi ngày theo vòng sáu mươi, không theo năm sinh, nên hai người cùng tuổi vẫn có thể khác nhật chủ. Cách nhanh nhất là lập lá Bát tự bằng ngày giờ sinh dương lịch rồi nhìn can ở cột ngày."
     },
     {
      "tieu_de": "Nhật chủ Giáp hợp nghề gì?",
@@ -29,7 +29,7 @@
      "tieu_de": "Ngày Giáp Tý, Giáp Dần… khác nhau thế nào?",
      "danh_sach": [
       "Với Giáp, chi ngày như phần rễ nằm dưới đất: sách xưa gọi đó là cung vợ chồng, và các can ẩn trong chi cho biết quan hệ gần mang màu gì.",
-      "Giáp Tý: chi ngày giữ Quý làm khí chính, là Chính Ấn của Giáp — nhà là chỗ dựa, được chăm sóc; Tý chỉ tàng một can nên khí rất thuần.",
+      "Giáp Tý: chi ngày giữ Quý làm khí chính, là Chính Ấn của Giáp — nhà là chỗ dựa, được chăm sóc; Tý chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Giáp Dần: chi ngày giữ Giáp làm khí chính, là Tỷ Kiên của Giáp — ngồi trên gốc của chính mình, tự lực cao; trong Dần còn Bính (Thực Thần) và Mậu (Thiên Tài), thêm nét thư thả, biết hưởng.",
       "Giáp Thìn: chi ngày giữ Mậu làm khí chính, là Thiên Tài của Giáp — người bên cạnh nhạy chuyện làm ăn, giao thiệp; trong Thìn còn Ất (Kiếp Tài) và Quý (Chính Ấn), thêm nét ganh đua, chia phần.",
       "Giáp Ngọ: chi ngày giữ Đinh làm khí chính, là Thương Quan của Giáp — trong nhà hay nói thẳng, góp ý nhiều; trong Ngọ còn Kỷ (Chính Tài), thêm nét chắc tay chuyện tiền.",
@@ -155,7 +155,7 @@
    "y_chinh": [
     "Nhật chủ = can của trụ ngày, không phải năm sinh",
     "Giáp hợp việc dựng khung, vun lâu năm",
-    "Tình cảm: che chở, giữ lời, ít nói mệt",
+    "Tình cảm: che chở, giữ lời, hay giấu lúc mệt",
     "Giáp mạnh cần Hoả xả; Giáp yếu cần Thuỷ nuôi"
    ]
   },
@@ -182,10 +182,10 @@
      "danh_sach": [
       "Dây leo Ất bám vào chi ngày như bám giàn; sách xưa xem chỗ này là cung phối ngẫu, can chính trong chi tô màu đậm nhất.",
       "Ất Sửu: chi ngày giữ Kỷ làm khí chính, là Thiên Tài của Ất — người bên cạnh nhạy chuyện làm ăn, giao thiệp; trong Sửu còn Quý (Thiên Ấn) và Tân (Thất Sát), thêm nhu cầu khoảng riêng.",
-      "Ất Mão: chi ngày giữ Ất làm khí chính, là Tỷ Kiên của Ất — ngồi trên gốc của chính mình, tự lực cao; Mão chỉ tàng một can nên khí rất thuần.",
+      "Ất Mão: chi ngày giữ Ất làm khí chính, là Tỷ Kiên của Ất — ngồi trên gốc của chính mình, tự lực cao; Mão chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Ất Tỵ: chi ngày giữ Bính làm khí chính, là Thương Quan của Ất — trong nhà hay nói thẳng, góp ý nhiều; trong Tỵ còn Canh (Chính Quan) và Mậu (Chính Tài), thêm nét nề nếp.",
       "Ất Mùi: chi ngày giữ Kỷ làm khí chính, là Thiên Tài của Ất — người bên cạnh nhạy chuyện làm ăn, giao thiệp; trong Mùi còn Đinh (Thực Thần) và Ất (Tỷ Kiên), thêm nét thư thả, biết hưởng.",
-      "Ất Dậu: chi ngày giữ Tân làm khí chính, là Thất Sát của Ất — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; Dậu chỉ tàng một can nên khí rất thuần.",
+      "Ất Dậu: chi ngày giữ Tân làm khí chính, là Thất Sát của Ất — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; Dậu chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Ất Hợi: chi ngày giữ Nhâm làm khí chính, là Chính Ấn của Ất — nhà là chỗ dựa, được chăm sóc; trong Hợi còn Giáp (Kiếp Tài), thêm nét ganh đua, chia phần."
      ]
     }
@@ -298,8 +298,8 @@
     },
     {
      "sach": "Tử Bình Chân Thuyên",
-     "chuong": "Luận thập can phối hợp tính tình",
-     "nghia": "Sách nhắc tính tình không đọc từ riêng can ngày, mà từ cách can ngày phối với các can khác — một Ất hợp Canh khác hẳn một Ất không gặp Canh."
+     "chuong": "Luận thập can hợp nhi bất hợp",
+     "nghia": "Sách phân biệt: ngày Ất gặp Canh là mình tự hợp với Chính Quan của mình, nên Quan ấy không mất tác dụng; chỉ khi một chữ Ất khác ở trụ tháng hợp Canh trước thì mới kể là mất."
     }
    ],
    "y_chinh": [
@@ -331,7 +331,7 @@
      "tieu_de": "Ngày Bính Tý, Bính Dần… khác nhau thế nào?",
      "danh_sach": [
       "Mặt trời Bính chiếu xuống chi ngày ngay dưới chân; lối Tử Bình lấy chi này làm cung vợ chồng, đọc khí chính trước rồi tới can ẩn.",
-      "Bính Tý: chi ngày giữ Quý làm khí chính, là Chính Quan của Bính — coi trọng nề nếp, lễ độ trong nhà; Tý chỉ tàng một can nên khí rất thuần.",
+      "Bính Tý: chi ngày giữ Quý làm khí chính, là Chính Quan của Bính — coi trọng nề nếp, lễ độ trong nhà; Tý chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Bính Dần: chi ngày giữ Giáp làm khí chính, là Thiên Ấn của Bính — cần khoảng riêng ngay trong quan hệ gần; trong Dần còn Bính (Tỷ Kiên) và Mậu (Thực Thần), thêm nét tự lập.",
       "Bính Thìn: chi ngày giữ Mậu làm khí chính, là Thực Thần của Bính — nhà là chỗ thư giãn, thích cùng hưởng thụ; trong Thìn còn Ất (Chính Ấn) và Quý (Chính Quan), thêm sự che chở.",
       "Bính Ngọ: chi ngày giữ Đinh làm khí chính, là Kiếp Tài của Bính — người gần dễ cùng chia việc, chia phần; trong Ngọ còn Kỷ (Thương Quan), thêm nét thẳng tính, hay góp ý.",
@@ -342,7 +342,7 @@
    ],
    "bang": {
     "tieu_de": "Nhật chủ Bính sinh tháng nào thì được lệnh?",
-    "chu_thich": "Bính được lệnh ở tháng Hoả và tháng Mộc. Tháng Hợi, Tý Thuỷ vượng: khí chính là Thất Sát và Chính Quan của Bính, lửa mặt trời yếu nhất trong năm.",
+    "chu_thich": "Bính được lệnh ở tháng Hoả và tháng Mộc. Tháng Hợi, Tý Thuỷ vượng: khí chính là Thất Sát và Chính Quan của Bính, lửa mặt trời yếu nhất vào trước Đông chí, sau đó sáng lại dần.",
     "cot": [
      "Tháng sinh (theo tiết)",
      "Hành của tháng",
@@ -454,7 +454,7 @@
    "y_chinh": [
     "Bính: mặt trời — sáng rộng, thích công khai",
     "Hợp việc trước đám đông, truyền cảm hứng",
-    "Mùa hè cần Thuỷ; mùa đông cần Mộc nhóm lửa",
+    "Mùa hè cần Thuỷ; mùa đông mà yếu thì cần Mộc nhóm lửa",
     "Ngũ hợp: Bính – Tân"
    ]
   },
@@ -481,10 +481,10 @@
      "danh_sach": [
       "Ngọn đèn Đinh đặt trên chi ngày nào thì cháy theo kiểu đó; chi ngày cũng là cung phối ngẫu trong lối đọc Tử Bình.",
       "Đinh Sửu: chi ngày giữ Kỷ làm khí chính, là Thực Thần của Đinh — nhà là chỗ thư giãn, thích cùng hưởng thụ; trong Sửu còn Quý (Thất Sát) và Tân (Thiên Tài), thêm sức ép, cần ranh giới.",
-      "Đinh Mão: chi ngày giữ Ất làm khí chính, là Thiên Ấn của Đinh — cần khoảng riêng ngay trong quan hệ gần; Mão chỉ tàng một can nên khí rất thuần.",
+      "Đinh Mão: chi ngày giữ Ất làm khí chính, là Thiên Ấn của Đinh — cần khoảng riêng ngay trong quan hệ gần; Mão chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Đinh Tỵ: chi ngày giữ Bính làm khí chính, là Kiếp Tài của Đinh — người gần dễ cùng chia việc, chia phần; trong Tỵ còn Canh (Chính Tài) và Mậu (Thương Quan), thêm nét chắc tay chuyện tiền.",
       "Đinh Mùi: chi ngày giữ Kỷ làm khí chính, là Thực Thần của Đinh — nhà là chỗ thư giãn, thích cùng hưởng thụ; trong Mùi còn Đinh (Tỷ Kiên) và Ất (Thiên Ấn), thêm nét tự lập.",
-      "Đinh Dậu: chi ngày giữ Tân làm khí chính, là Thiên Tài của Đinh — người bên cạnh nhạy chuyện làm ăn, giao thiệp; Dậu chỉ tàng một can nên khí rất thuần.",
+      "Đinh Dậu: chi ngày giữ Tân làm khí chính, là Thiên Tài của Đinh — người bên cạnh nhạy chuyện làm ăn, giao thiệp; Dậu chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Đinh Hợi: chi ngày giữ Nhâm làm khí chính, là Chính Quan của Đinh — coi trọng nề nếp, lễ độ trong nhà; trong Hợi còn Giáp (Chính Ấn), thêm sự che chở."
      ]
     }
@@ -630,7 +630,7 @@
      "tieu_de": "Ngày Mậu Tý, Mậu Dần… khác nhau thế nào?",
      "danh_sach": [
       "Núi Mậu ngồi trên chi ngày như ngồi trên nền đất; nền ấy, theo sách xưa, là cung vợ chồng, khí chính của nó nói nhiều nhất.",
-      "Mậu Tý: chi ngày giữ Quý làm khí chính, là Chính Tài của Mậu — coi trọng sự chu toàn, vun vén trong nhà; Tý chỉ tàng một can nên khí rất thuần.",
+      "Mậu Tý: chi ngày giữ Quý làm khí chính, là Chính Tài của Mậu — coi trọng sự chu toàn, vun vén trong nhà; Tý chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Mậu Dần: chi ngày giữ Giáp làm khí chính, là Thất Sát của Mậu — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; trong Dần còn Bính (Thiên Ấn) và Mậu (Tỷ Kiên), thêm nhu cầu khoảng riêng.",
       "Mậu Thìn: chi ngày giữ Mậu làm khí chính, là Tỷ Kiên của Mậu — ngồi trên gốc của chính mình, tự lực cao; trong Thìn còn Ất (Chính Quan) và Quý (Chính Tài), thêm nét nề nếp.",
       "Mậu Ngọ: chi ngày giữ Đinh làm khí chính, là Chính Ấn của Mậu — nhà là chỗ dựa, được chăm sóc; trong Ngọ còn Kỷ (Kiếp Tài), thêm nét ganh đua, chia phần.",
@@ -747,7 +747,7 @@
     },
     {
      "sach": "Cùng Thông Bảo Giám",
-     "nghia": "Sách điều hậu đời Thanh xét mười can ngày theo từng tháng sinh; với Mậu, tháng sinh quyết định Thổ khô hay ẩm, nặng hay nhẹ trước khi xét các thần khác."
+     "nghia": "Sách xét Mậu theo tháng sinh. Với ba tháng xuân, sách ghi: không có Bính sưởi ấm thì Mậu không sinh, không có Giáp khơi đất thì Mậu không linh, không có Quý tưới nhuần thì muôn vật không lớn."
     }
    ],
    "y_chinh": [
@@ -780,10 +780,10 @@
      "danh_sach": [
       "Ruộng Kỷ nằm trên chi ngày: chi này vừa là gốc của bản thân, vừa là cung phối ngẫu theo lối đọc Tử Bình.",
       "Kỷ Sửu: chi ngày giữ Kỷ làm khí chính, là Tỷ Kiên của Kỷ — ngồi trên gốc của chính mình, tự lực cao; trong Sửu còn Quý (Thiên Tài) và Tân (Thực Thần), thêm nét xoay xở, giao thiệp.",
-      "Kỷ Mão: chi ngày giữ Ất làm khí chính, là Thất Sát của Kỷ — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; Mão chỉ tàng một can nên khí rất thuần.",
+      "Kỷ Mão: chi ngày giữ Ất làm khí chính, là Thất Sát của Kỷ — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; Mão chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Kỷ Tỵ: chi ngày giữ Bính làm khí chính, là Chính Ấn của Kỷ — nhà là chỗ dựa, được chăm sóc; trong Tỵ còn Canh (Thương Quan) và Mậu (Kiếp Tài), thêm nét thẳng tính, hay góp ý.",
       "Kỷ Mùi: chi ngày giữ Kỷ làm khí chính, là Tỷ Kiên của Kỷ — ngồi trên gốc của chính mình, tự lực cao; trong Mùi còn Đinh (Thiên Ấn) và Ất (Thất Sát), thêm nhu cầu khoảng riêng.",
-      "Kỷ Dậu: chi ngày giữ Tân làm khí chính, là Thực Thần của Kỷ — nhà là chỗ thư giãn, thích cùng hưởng thụ; Dậu chỉ tàng một can nên khí rất thuần.",
+      "Kỷ Dậu: chi ngày giữ Tân làm khí chính, là Thực Thần của Kỷ — nhà là chỗ thư giãn, thích cùng hưởng thụ; Dậu chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Kỷ Hợi: chi ngày giữ Nhâm làm khí chính, là Chính Tài của Kỷ — coi trọng sự chu toàn, vun vén trong nhà; trong Hợi còn Giáp (Chính Quan), thêm nét nề nếp."
      ]
     }
@@ -875,7 +875,7 @@
    "hoi_dap": [
     {
      "hoi": "Nhật chủ Kỷ sinh tháng Mão thì sao?",
-     "dap": "Tháng Mão Mộc vượng, Ất là Thất Sát của Kỷ đứng ở lệnh tháng. Theo Tử Bình, đây là Thất Sát cách, cần Thực Thần chế hoặc Ấn hoá; người Kỷ ở đây thường chịu áp lực công việc sớm."
+     "dap": "Tháng Mão Mộc vượng, Ất là Thất Sát của Kỷ đứng ở lệnh tháng. Theo Tử Bình, đây là Thất Sát cách, cần Thực Thần chế hoặc Ấn hoá; người Kỷ ở đây thường được đọc là sớm quen với sức ép công việc."
     },
     {
      "hoi": "Nhật chủ Kỷ hợp với nhật chủ nào?",
@@ -896,8 +896,8 @@
     },
     {
      "sach": "Tử Bình Chân Thuyên",
-     "chuong": "Luận thập can phối hợp tính tình",
-     "nghia": "Sách cho rằng cùng một can ngày, gặp can khác phối vào thì tính tình đổi sắc; Kỷ hợp Giáp khác hẳn Kỷ đứng một mình."
+     "chuong": "Luận thập can hợp nhi bất hợp",
+     "nghia": "Sách phân biệt: can khác hợp nhau thì dễ mất tác dụng, còn chính can ngày hợp thì không; ngày Kỷ gặp Giáp là mình hợp với Chính Quan của mình, Quan ấy vẫn dùng được."
     }
    ],
    "y_chinh": [
@@ -929,7 +929,7 @@
      "tieu_de": "Ngày Canh Tý, Canh Dần… khác nhau thế nào?",
      "danh_sach": [
       "Kim Canh đứng trên chi ngày như lưỡi rìu trên đe; sách xưa đọc chi này là cung vợ chồng, xét khí chính trước, can ẩn sau.",
-      "Canh Tý: chi ngày giữ Quý làm khí chính, là Thương Quan của Canh — trong nhà hay nói thẳng, góp ý nhiều; Tý chỉ tàng một can nên khí rất thuần.",
+      "Canh Tý: chi ngày giữ Quý làm khí chính, là Thương Quan của Canh — trong nhà hay nói thẳng, góp ý nhiều; Tý chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Canh Dần: chi ngày giữ Giáp làm khí chính, là Thiên Tài của Canh — người bên cạnh nhạy chuyện làm ăn, giao thiệp; trong Dần còn Bính (Thất Sát) và Mậu (Thiên Ấn), thêm sức ép, cần ranh giới.",
       "Canh Thìn: chi ngày giữ Mậu làm khí chính, là Thiên Ấn của Canh — cần khoảng riêng ngay trong quan hệ gần; trong Thìn còn Ất (Chính Tài) và Quý (Thương Quan), thêm nét chắc tay chuyện tiền.",
       "Canh Ngọ: chi ngày giữ Đinh làm khí chính, là Chính Quan của Canh — coi trọng nề nếp, lễ độ trong nhà; trong Ngọ còn Kỷ (Chính Ấn), thêm sự che chở.",
@@ -1025,7 +1025,7 @@
    "hoi_dap": [
     {
      "hoi": "Nhật chủ Canh sinh tháng Ngọ thì sao?",
-     "dap": "Tháng Ngọ Hoả mạnh, Đinh là Chính Quan của Canh đứng ở lệnh tháng, và Ngọ còn giấu Kỷ là Chính Ấn. Sách gọi là Quan Ấn cùng có mặt; đời thường hay thấy người chịu khuôn phép sớm nhưng có người dạy dỗ."
+     "dap": "Tháng Ngọ Hoả mạnh, Đinh là Chính Quan của Canh đứng ở lệnh tháng, và Ngọ còn giấu Kỷ là Chính Ấn. Sách gọi là Quan Ấn cùng có mặt; thường được đọc là sớm vào khuôn phép nhưng có người dạy dỗ."
     },
     {
      "hoi": "Canh và Tân khác nhau thế nào?",
@@ -1080,17 +1080,17 @@
      "danh_sach": [
       "Viên ngọc Tân đặt trên nền chi ngày nào thì ánh lên theo nền đó; chi ngày cũng là cung phối ngẫu trong Bát tự.",
       "Tân Sửu: chi ngày giữ Kỷ làm khí chính, là Thiên Ấn của Tân — cần khoảng riêng ngay trong quan hệ gần; trong Sửu còn Quý (Thực Thần) và Tân (Tỷ Kiên), thêm nét thư thả, biết hưởng.",
-      "Tân Mão: chi ngày giữ Ất làm khí chính, là Thiên Tài của Tân — người bên cạnh nhạy chuyện làm ăn, giao thiệp; Mão chỉ tàng một can nên khí rất thuần.",
+      "Tân Mão: chi ngày giữ Ất làm khí chính, là Thiên Tài của Tân — người bên cạnh nhạy chuyện làm ăn, giao thiệp; Mão chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Tân Tỵ: chi ngày giữ Bính làm khí chính, là Chính Quan của Tân — coi trọng nề nếp, lễ độ trong nhà; trong Tỵ còn Canh (Kiếp Tài) và Mậu (Chính Ấn), thêm nét ganh đua, chia phần.",
       "Tân Mùi: chi ngày giữ Kỷ làm khí chính, là Thiên Ấn của Tân — cần khoảng riêng ngay trong quan hệ gần; trong Mùi còn Đinh (Thất Sát) và Ất (Thiên Tài), thêm sức ép, cần ranh giới.",
-      "Tân Dậu: chi ngày giữ Tân làm khí chính, là Tỷ Kiên của Tân — ngồi trên gốc của chính mình, tự lực cao; Dậu chỉ tàng một can nên khí rất thuần.",
+      "Tân Dậu: chi ngày giữ Tân làm khí chính, là Tỷ Kiên của Tân — ngồi trên gốc của chính mình, tự lực cao; Dậu chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Tân Hợi: chi ngày giữ Nhâm làm khí chính, là Thương Quan của Tân — trong nhà hay nói thẳng, góp ý nhiều; trong Hợi còn Giáp (Chính Tài), thêm nét chắc tay chuyện tiền."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Nhật chủ Tân sinh tháng nào thì được lệnh?",
-    "chu_thich": "Tân được lệnh ở tháng Kim và tháng Thổ. Riêng tháng Tý, Hợi Thuỷ vượng: khí chính là Thực Thần, Thương Quan của Tân — Thuỷ rửa cho vàng sáng.",
+    "chu_thich": "Tân được lệnh ở tháng Kim và tháng Thổ. Riêng tháng Tý, Hợi Thuỷ vượng: khí chính là Thực Thần, Thương Quan của Tân — nước rửa được vàng nhưng trời đã lạnh, sách vẫn cần Bính Hoả sưởi.",
     "cot": [
      "Tháng sinh (theo tiết)",
      "Hành của tháng",
@@ -1196,7 +1196,7 @@
     },
     {
      "sach": "Uyên Hải Tử Bình",
-     "nghia": "Sách lấy can ngày làm chủ để gọi tên mười thần; với Tân, gặp Nhâm là Thương Quan, gặp Bính là Chính Quan — cùng một chữ Thuỷ, Hoả nhưng mang vai khác nhau theo chủ."
+     "nghia": "Sách lấy can ngày làm chủ rồi mới gọi tên mười thần: với Tân, Nhâm là Thương Quan, Bính là Chính Quan; đổi can ngày thì cùng chữ Nhâm, chữ Bính ấy mang tên khác."
     }
    ],
    "y_chinh": [
@@ -1228,7 +1228,7 @@
      "tieu_de": "Ngày Nhâm Tý, Nhâm Dần… khác nhau thế nào?",
      "danh_sach": [
       "Sông Nhâm chảy trên chi ngày như chảy trên lòng sông; lòng sông ấy được xem là cung vợ chồng, khí chính tô màu rõ nhất.",
-      "Nhâm Tý: chi ngày giữ Quý làm khí chính, là Kiếp Tài của Nhâm — người gần dễ cùng chia việc, chia phần; Tý chỉ tàng một can nên khí rất thuần.",
+      "Nhâm Tý: chi ngày giữ Quý làm khí chính, là Kiếp Tài của Nhâm — người gần dễ cùng chia việc, chia phần; Tý chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Nhâm Dần: chi ngày giữ Giáp làm khí chính, là Thực Thần của Nhâm — nhà là chỗ thư giãn, thích cùng hưởng thụ; trong Dần còn Bính (Thiên Tài) và Mậu (Thất Sát), thêm nét xoay xở, giao thiệp.",
       "Nhâm Thìn: chi ngày giữ Mậu làm khí chính, là Thất Sát của Nhâm — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; trong Thìn còn Ất (Thương Quan) và Quý (Kiếp Tài), thêm nét thẳng tính, hay góp ý.",
       "Nhâm Ngọ: chi ngày giữ Đinh làm khí chính, là Chính Tài của Nhâm — coi trọng sự chu toàn, vun vén trong nhà; trong Ngọ còn Kỷ (Chính Quan), thêm nét nề nếp.",
@@ -1345,7 +1345,7 @@
     },
     {
      "sach": "Cùng Thông Bảo Giám",
-     "nghia": "Sách điều hậu đời Thanh xét can ngày theo từng tháng sinh; Nhâm sinh mùa thu, đông được tả như nước lớn cần Thổ làm bờ, sinh mùa hạ như sông cạn cần nguồn."
+     "nghia": "Sách điều hậu đời Thanh xét can ngày theo từng tháng sinh; Nhâm sinh tháng Thân, Hợi, Tý là nước lớn cần Mậu Thổ làm bờ, tháng Dậu lại ngại Thổ mà lấy Giáp Mộc; sinh mùa hạ là nước yếu cần nguồn."
     }
    ],
    "y_chinh": [
@@ -1378,10 +1378,10 @@
      "danh_sach": [
       "Giọt mưa Quý rơi xuống chi ngày nào thì thấm theo đất đó; lối Tử Bình xem chi ngày là cung phối ngẫu, đọc cả khí chính lẫn can ẩn.",
       "Quý Sửu: chi ngày giữ Kỷ làm khí chính, là Thất Sát của Quý — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; trong Sửu còn Quý (Tỷ Kiên) và Tân (Thiên Ấn), thêm nét tự lập.",
-      "Quý Mão: chi ngày giữ Ất làm khí chính, là Thực Thần của Quý — nhà là chỗ thư giãn, thích cùng hưởng thụ; Mão chỉ tàng một can nên khí rất thuần.",
+      "Quý Mão: chi ngày giữ Ất làm khí chính, là Thực Thần của Quý — nhà là chỗ thư giãn, thích cùng hưởng thụ; Mão chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Quý Tỵ: chi ngày giữ Bính làm khí chính, là Chính Tài của Quý — coi trọng sự chu toàn, vun vén trong nhà; trong Tỵ còn Canh (Chính Ấn) và Mậu (Chính Quan), thêm sự che chở.",
       "Quý Mùi: chi ngày giữ Kỷ làm khí chính, là Thất Sát của Quý — quan hệ gần nhiều sức ép, cần nói rõ ranh giới; trong Mùi còn Đinh (Thiên Tài) và Ất (Thực Thần), thêm nét xoay xở, giao thiệp.",
-      "Quý Dậu: chi ngày giữ Tân làm khí chính, là Thiên Ấn của Quý — cần khoảng riêng ngay trong quan hệ gần; Dậu chỉ tàng một can nên khí rất thuần.",
+      "Quý Dậu: chi ngày giữ Tân làm khí chính, là Thiên Ấn của Quý — cần khoảng riêng ngay trong quan hệ gần; Dậu chỉ giấu một can nên nét này rõ, không pha nét khác.",
       "Quý Hợi: chi ngày giữ Nhâm làm khí chính, là Kiếp Tài của Quý — người gần dễ cùng chia việc, chia phần; trong Hợi còn Giáp (Thương Quan), thêm nét thẳng tính, hay góp ý."
      ]
     }
@@ -1494,8 +1494,8 @@
     },
     {
      "sach": "Tử Bình Chân Thuyên",
-     "chuong": "Luận thập can phối hợp tính tình",
-     "nghia": "Sách nhắc các can hợp nhau làm tính tình đổi sắc; Quý hợp Mậu là ví dụ: Thuỷ mềm gặp Thổ cứng, người kín đáo có thêm điểm tựa."
+     "chuong": "Luận thập can hợp nhi bất hợp",
+     "nghia": "Sách phân biệt: chính can ngày hợp thì không kể là hợp mất; ngày Quý gặp Mậu là mình hợp với Chính Quan của mình, trừ khi có chữ Quý khác đứng gần hơn hợp trước."
     }
    ],
    "y_chinh": [

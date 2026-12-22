@@ -73,6 +73,8 @@ def cau_lien_quan(sao: str | None = None, cung: str | None = None, hoa: str | No
             continue
         if hoa and hoa not in c["hoa"]:
             continue
+        if hoa and cung and cung not in c.get("cung_hoa", c["cung"]):     # câu nhắc hoá ở cung này, sao khác ở cung kia
+            continue
         if so_cau_nguyen_van(c["nguyen_van"]) > 2:
             continue
         ra.append(c)
@@ -112,7 +114,7 @@ def _link_phan(cau: list[dict]) -> list[dict]:
             ra += ([{"loai": "sao_cung", "slug": f"{t._slug(s)}-cung-{t._slug(g)}"} for g in c["cung"]]
                    or [{"loai": "sao", "slug": f"sao-{t._slug(s)}"}])
         for h in c["hoa"]:
-            ra += [{"loai": "hoa_cung", "slug": f"hoa-{t._slug(h)}-cung-{t._slug(g)}"} for g in c["cung"]]
+            ra += [{"loai": "hoa_cung", "slug": f"hoa-{t._slug(h)}-cung-{t._slug(g)}"} for g in c.get("cung_hoa", c["cung"])]
     gon = list({(x["loai"], x["slug"]): x for x in ra}.values())
     return gon[:_TOI_DA_LINK_PHAN]
 

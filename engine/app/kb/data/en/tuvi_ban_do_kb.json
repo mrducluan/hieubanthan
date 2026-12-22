@@ -27,8 +27,8 @@
     "menh": {
       "y": "your core temperament, outlook and natural way of responding",
       "y_tre": "your natural temperament and how you take in new things around you",
-      "ngan": "yourself",
-      "ngan_tre": "yourself",
+      "ngan": "your core self",
+      "ngan_tre": "your core self",
       "chu_de_han": "Self",
       "chu_de_han_tre": "Self"
     },
@@ -41,7 +41,7 @@
       "chu_de_han_tre": "Parents & study"
     },
     "phuc_duc": {
-      "y": "inner peace, mental recharge and family roots",
+      "y": "inner peace, personal interests and family roots",
       "y_tre": "calmness, rest and warmth at home",
       "ngan": "inner wellbeing",
       "ngan_tre": "inner wellbeing",
@@ -81,8 +81,8 @@
       "chu_de_han_tre": "Stepping out"
     },
     "tat_ach": {
-      "y": "stamina, rest rhythm and how your body signals overload",
-      "y_tre": "daily energy, sleep and steady eating and movement habits",
+      "y": "how you pace your energy, your sleep and how well you listen to your body when overloaded",
+      "y_tre": "sleep, meals and daily movement habits",
       "ngan": "stamina and rest",
       "ngan_tre": "energy and daily habits",
       "chu_de_han": "Health & pace",
@@ -137,17 +137,18 @@
     "la_gi": {
       "cung_mo": "The area of {ngan} ({y}) sits at a {muc_thuong} level in your chart.",
       "cung_menh": "This core palace reflects {y}; overall it is {muc_thuong}.",
-      "than_cu": "Your Body Palace sits here: from midlife onward, matters of {ngan} weigh more heavily in your major choices.",
+      "than_cu": "Your Body Palace sits here: the further you go into the second half of life, the more matters of {ngan} weigh in your major choices.",
       "lai_nhan": "This is your birth-stem origin palace: many turning points start from {ngan}.",
       "vo_chinh_dieu": "With no main star of its own, this area adapts to context and draws guidance from the opposite side ({ngan_xung}).",
       "hoa_sinh": "From your birth year, matters of {ngan} carry {y_hoa}.",
       "cat": "Around {ngan}, helpful people and steady backing tend to show up when needed.",
       "sat": "Sudden tasks can cut across {ngan}: leaving buffer time keeps your rhythm steady.",
       "tuan_triet": "Progress around {ngan} often starts slowly: patient preparation pays off later.",
-      "suc_khoe_mien_tru": "This is a preventive reminder, not medical advice; see a doctor if anything feels unusual."
+      "suc_khoe_mien_tru": "This is a preventive reminder, not medical advice; see a doctor if anything feels unusual.",
+      "sat_tat_ach": "Urgent things tend to cut into your rest: keep regular sleep hours and go for routine check-ups."
     },
     "tam_phuong": {
-      "mo": "Matters of {ngan} stay linked with the opposite palace ({ngan_xung}) and two triad partners ({ngan_th1}, {ngan_th2}).",
+      "mo": "Matters of {ngan} stay linked with the opposite palace ({ngan_xung}) and two triad partners ({ngan_th1}; {ngan_th2}).",
       "muc": "Levels of those three palaces in your report: {ds}."
     },
     "bay_cung": {
@@ -163,21 +164,21 @@
         "quyen_nam": "decisions you need to lead gather around {ngan}",
         "khoa_nam": "paperwork, clarity or standing comes into focus around {ngan}",
         "ky_nam": "matters around {ngan} call for a slower, closer check",
-        "ky_xung": "pressure from the opposite axis reminds you to pace {ngan}"
+        "ky_xung": "something on the opposite side needs a close check, so take {ngan} slowly"
       }
     },
     "noi_bat": {
       "menh_than_trung": "Your Life and Body Palaces share {chi}: your core nature and your later-life direction run on the same track ({muc}).",
       "menh_than_khac": "Your core self connects to {ngan_than} (your Body Palace): as years pass, {ngan_than} shapes more of your choices.",
       "lai_nhan": "Your birth-stem origin sits in {ngan}: how you tend {ngan} sets the tone for major chapters.",
-      "chuoi_dau": "A notable two-step chain links {ngan_tu} through {ngan_qua} into {ngan_den}."
+      "chuoi_dau": "Worth noticing: {tieu_de}."
     },
     "thoi_gian": {
       "nam": "Year {nam} ({cc}, lunar age {tuoi}): the annual focus moves through {ngan_ln}.",
       "nam_cham": " Touches {n} palaces on your map.",
       "dai_van": "Ages {tu_tuoi}–{den_tuoi} ({tu_nam}–{den_nam}): centered on {chu_de} — {muc}.",
       "hoi_dan": "Drag the gold hand on the outer ring or slide the bar to see which palaces each year touches.",
-      "nam_toi": "The next ten years share the exact same calculation as the Timing chapter in your full reading."
+      "nam_toi": "For what to do and what to avoid in each year, see the chapter \"The next ten years & what to avoid\" in your full reading."
     },
     "vi_sao": {
       "cung": "{cung} at {can} {chi} ({hanh} element) — palace rating: {muc}",
@@ -190,6 +191,6 @@
       "tuan_triet": "Blocked by {ds} (Vietnamese Southern school)",
       "tam_phuong": "Triad and opposite axis: opposite {xung}, triad {th1} and {th2}"
     },
-    "vai_doc_cha_me": "This map belongs to someone under 16: it is written for a parent or guardian to read, and adult topics (career, marriage) are left out."
+    "vai_doc_cha_me": "This map belongs to someone under 16: it is written for a parent or guardian to read, and adult topics (career, marriage) are put in terms of schoolwork and getting along with others."
   }
 }

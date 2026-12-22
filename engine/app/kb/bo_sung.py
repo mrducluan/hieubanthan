@@ -74,6 +74,9 @@ def ap(t: dict) -> dict:
         # Nguồn chỉ là tập quán truyền khẩu (dấu hiệu nhà) → bản dịch gọi đúng "tập quán" (chữ Việt mặc định giữ nguyên).
         truyen_khau = all(any(k in (x.get("sach") or "") for k in ("truyền khẩu", "oral tradition")) for x in bs["trich_dan"])
         tieu = L("trang.sach_xua.dan_gian" if truyen_khau else "trang.sach_xua", "Sách xưa nói gì")
+        # DUYET-12: nguồn chỉ là "cách đọc truyền thống" (48 trang tứ hoá, không có câu nguyên văn) → không gọi là lời sách.
+        if all(any(k in (x.get("sach") or "") for k in ("cách đọc truyền thống", "the traditional reading")) for x in bs["trich_dan"]):
+            tieu = L("trang.sach_xua.cach_doc", "Cách đọc truyền thống")
         # SEO-P: trang gốc đã có mục cùng tên (dấu hiệu nhà, lá Tarot) → không lặp H2.
         if any(m["tieu_de"] == tieu for m in t["muc"]):
             tieu = L("trang.sach_xua.dan_gian.them" if truyen_khau else "trang.sach_xua.them", "Sách xưa còn ghi gì")

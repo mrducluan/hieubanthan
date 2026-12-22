@@ -284,7 +284,7 @@ def _dong_tu_vi(can: str, ai: str, cua: str, tac: list[tuple[dict, float]]) -> l
 
 def _mang_opt(cung: str | None) -> str | None:
     """MANG.get(cung) theo ngôn ngữ (None khi không phải cung)."""
-    return mang(cung) if cung in MANG else None
+    return mang(cung).split(",")[0] if cung in MANG else None      # vế đầu: "mảng con cái của bạn"
 
 
 def _tu_vi(quan_he: str, can_b: str, can_k: str, vao_ban: list[dict], ban_vao: list[dict] | None) -> dict:
@@ -311,7 +311,7 @@ def _tu_vi(quan_he: str, can_b: str, can_k: str, vao_ban: list[dict], ban_vao: l
         cung_xau = xau[0].get("den_cung") if xau[0].get("den_cung") in trong else xau[0].get("xung_cung")
     return {"loai": _ket_luan(ty), "ty": ty, "can_cu": can_cu,
             "tot": _mang_opt(tot[0].get("den_cung")) if tot and tot[1] > 0 else None,
-            "vuong": _mang_opt(cung_xau)}
+            "vuong": _mang_opt(cung_xau), "ty_ve": ty1 if ban_vao else None}
 
 
 # ------------------------------------------------------------------ ghép
@@ -374,10 +374,17 @@ def cham_diem(ban: dict, kia: dict, quan_he: str, vao_ban: list[dict], ban_vao: 
         y, nen = _loi(ma, ket, quan_he)
         chi_tiet = []
         if ma == "tu_vi":
-            for loai_ct in ("tot", "vuong"):
+            # DUYET-12: mảng thuận nhất cũng là mảng cần để ý → một câu "vừa … vừa …", không in hai câu trái nhau
+            ca_hai = kb.tu_vi_chi_tiet("ca_hai") if p.get("tot") and p["tot"] == p.get("vuong") and ket != "hop" else None
+            if ca_hai:
+                chi_tiet.append(ca_hai.replace("{mang}", p["tot"]))
+            for loai_ct in () if ca_hai else ("tot", "vuong"):
                 mau = kb.tu_vi_chi_tiet(loai_ct)
                 if p.get(loai_ct) and mau and (loai_ct == "tot" or ket != "hop"):
                     chi_tiet.append(mau.replace("{mang}", p[loai_ct]))
+            # Đủ lá hai người: mức là trung bình hai chiều, còn lời kể chiều người ấy → bạn; hai mức khác nhau thì nói rõ
+            if p.get("ty_ve") is not None and _ket_luan(p["ty_ve"]) != ket:
+                chi_tiet.append(kb.tu_vi_chi_tiet("chieu_ve") or "")
         giai = " ".join(s for s in (y, *chi_tiet, nen) if s)
         muc = {"ma": ma, "ten": ten, "mo_ta": meta.get("mo_ta"), "tinh": True, "diem": _diem(p["ty"], thang[ma]),
                "toi_da": thang[ma], "ty_le": p["ty"] / 10000, "loai": p["loai"], "ket_luan": ket,

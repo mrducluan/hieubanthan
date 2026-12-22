@@ -682,6 +682,13 @@ def ds_hoa_cung() -> list[tuple[tuple[str, str], str]]:
             for h in _HOA for cung in kb["cung"] if cung in kb["tu_hoa_cung"].get(h, {})]
 
 
+def _cung_y(a: str, b: str) -> bool:
+    """Hai kho (`tuvi_kb.tu_hoa_cung`, `hoa_linh_vuc`) nói gần như cùng chữ → trả lời nhanh chỉ dùng một câu (DUYET-12)."""
+    import re  # noqa: PLC0415
+    x, y = (set(re.findall(r"\w+", s.lower())) for s in (a, b))
+    return bool(y) and len(x & y) >= 0.6 * min(len(x), len(y))
+
+
 def trang_hoa_cung(k: tuple[str, str], slug: str) -> dict:
     t, kb = _t(), _kb()
     h, cung = k
@@ -693,10 +700,11 @@ def trang_hoa_cung(k: tuple[str, str], slug: str) -> dict:
     theo_can = [(can, ds[i_h]) for can, ds in TU_HOA.items()]          # mỗi thiên can đúng một sao mang hoá này
     o = _ds_doi_song()["hoa_linh_vuc"].get(h, {}).get(cung) or {}
     lv = _ds_doi_song()["linh_vuc"].get(cung, {})
+    y_them = "" if _cung_y(nd, o.get("y", "")) else o.get("y", "")
     tra_loi = L("trang_tv.hc.tra_loi",
                 "Hoá {h} ở cung {cung}: {nd} {y} "
                 "Hoá {h} đi theo một sao cụ thể, do thiên can năm sinh quyết định — xem bảng bên dưới.",
-                h=H, cung=C, nd=t._cau(nd), y=o.get("y", "")).replace("  ", " ")
+                h=H, cung=C, nd=t._cau(nd), y=y_them).replace("  ", " ")
     mo_ta_lv = (L("trang_tv.sc.lv_mo_ta", ": {x}", x=t._cau(lv["mo_ta"][:1].lower() + lv["mo_ta"][1:])) if lv.get("mo_ta")
                 else ".")
     muc = [
@@ -728,7 +736,7 @@ def trang_hoa_cung(k: tuple[str, str], slug: str) -> dict:
         muc.append(ct)
     hoi_dap = [
         {"hoi": L("trang_tv.hc.hoi_nghia", "Hoá {h} ở cung {cung} nghĩa là gì?", h=H, cung=C),
-         "dap": f"{t._cau(nd)} {o.get('y', '')}".strip()},
+         "dap": f"{t._cau(nd)} {y_them}".strip()},
         {"hoi": L("trang_tv.hc.hoi_nam_sinh", "Năm sinh nào có Hoá {h}?", h=H),
          "dap": _hoa_dau("; ".join(L("trang_tv.hc.nam_sao", "năm {can}: {sao}", can=can_hien(can), sao=ts(sao))
                                    for can, sao in theo_can)) + "."},

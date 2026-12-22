@@ -88,9 +88,9 @@ _DD_PROFILE = {
         "Deep analytical thinker who spots structural gaps early; excels in technical or audit roles.",
         "Dislikes superficial meetings; communicate concisely using concrete facts."),
     8: ("Nhạy bén với con số, mục tiêu doanh thu và quản trị nguồn lực; có tố chất dẫn dắt bộ phận kinh doanh hoặc tài chính.",
-        "Cái tôi nghề nghiệp mạnh, dễ va chạm quyền lực nếu ranh giới thẩm quyền mập mờ; cần KPI minh bạch và cơ chế thưởng xứng đáng.",
+        "Coi trọng quyền quyết trong phần việc của mình; nên ghi rõ ai quyết việc gì, mục tiêu đo được và cách ghi nhận kết quả.",
         "Commercially sharp with strong executive drive for revenue and resource management.",
-        "Strong professional ego; define authority boundaries and transparent performance incentives."),
+        "Cares about having the final say in their own area; write down who decides what, measurable goals and how results are recognized."),
     9: ("Tầm nhìn rộng, nhân văn, giỏi kết nối cộng đồng, thương hiệu và dẫn dắt các dự án có giá trị dài hạn.",
         "Đôi khi đặt lý tưởng cao hơn tính thực tế ngắn hạn; nên gắn mục tiêu ý nghĩa với các chỉ số đo lường cụ thể.",
         "Broad vision and empathy; strong in brand purpose, community, and long-horizon initiatives.",
@@ -104,9 +104,9 @@ _DD_PROFILE = {
          "Capable of architecting large-scale systems and turning long-term vision into reality.",
          "Sets intense expectations; break multi-year goals into sustainable phases."),
     33: ("Khả năng nâng đỡ, đào tạo đội ngũ và tạo uy tín bền vững với khách hàng lẫn đối tác.",
-         "Dễ đặt lợi ích người khác lên trên kỷ luật công việc; cần giữ tiêu chuẩn đánh giá công bằng và rõ ràng.",
+         "Hay lo cho người khác trước phần việc của mình; nên thống nhất từ đầu chuẩn chất lượng và hạn giao việc.",
          "Natural mentor who elevates team capability and builds lasting stakeholder trust.",
-         "May soften standards out of empathy; maintain fair, objective accountability."),
+         "Often looks after others before their own tasks; agree on quality standards and deadlines up front."),
 }
 
 _NHIP_NAM = {
@@ -214,7 +214,7 @@ def phan_tich_nhan_su(ong_chu: dict, nhan_su: dict, nam_xem: int) -> dict:
 
     if vi:
         bu_khuyet_giai_thich = (
-            f"Ông chủ đang cần bổ sung hành {ceo['hanh_yeu']}; nhân sự mạnh hành {ns['hanh_manh']} nên tạo hiệu ứng bù khuyết rất tốt cho điểm yếu vận hành của lãnh đạo."
+            f"Ông chủ đang cần thêm hành {ns['hanh_manh']}, đúng hành mạnh của người này: hai người dễ bù cho nhau trong việc hằng ngày."
             if bu_hanh
             else f"Nhân sự nổi trội hành {ns['hanh_manh']} (trong khi ông chủ cần bù hành {ceo['hanh_yeu']}); thiên về bổ trợ chuyên môn theo vai trò riêng hơn là bù trực tiếp điểm thiếu."
         )
@@ -241,7 +241,7 @@ def phan_tich_nhan_su(ong_chu: dict, nhan_su: dict, nam_xem: int) -> dict:
         ]
     else:
         bu_khuyet_giai_thich = (
-            f"Leader benefits from {_HANH_EN[ceo['hanh_yeu']]} balance; this member brings strong {_HANH_EN[ns['hanh_manh']]} traits that directly complement leadership gaps."
+            f"The leader's chart could use more {_HANH_EN[ns['hanh_manh']]}, which is this member's strongest element: the two can balance each other day to day."
             if bu_hanh
             else f"Member leads with {_HANH_EN[ns['hanh_manh']]} energy; best positioned in a dedicated functional lane."
         )

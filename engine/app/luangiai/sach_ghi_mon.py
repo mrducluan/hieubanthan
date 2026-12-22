@@ -236,14 +236,14 @@ def battu(ls: dict, mo_rong: dict, tuoi: int | None = None, gioi: str | None = N
     """Thần sát có trong lá số (mỗi sao tối đa 2 câu) · bốn thập thần sách bàn riêng (khi lộ ở hàng can) · nét của hành
     ngày sinh · phần cơ thể sách gắn với hành ấy (+ câu "gặp hành khắc đang mạnh" khi hành khắc ngày sinh đúng là hành
     nhiều điểm nhất). `gioi` = "nam" / "nu" để chọn câu sách nói riêng một giới."""
-    ng = battu_ngay_gio(ls)
+    ng = battu_ngay_gio(ls, gioi)
     return khoi(([("ngay_gio", "Ngày và giờ sinh", ng)] if ng else []) + battu_nhom(ls, mo_rong, gioi), tuoi)
 
 
 _CAN_HAN, _CHI_HAN_BT = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
 
 
-def battu_ngay_gio(ls: dict) -> list[tuple[dict, str]]:
+def battu_ngay_gio(ls: dict, gioi: str | None = None) -> list[tuple[dict, str]]:
     """TK-2 việc 3: bài ca chung của Tam Mệnh Thông Hội quyển 8–9 cho đúng can ngày × chi giờ của lá số (KB
     `battu_ngay_gio.json`). Sách chia mục theo TRỤ giờ (Ngũ Thử Độn từ can ngày) → chỉ chọn khi trụ giờ của lá số đúng trụ
     giờ sách ghi; sinh dạ Tý (trụ giờ lấy can của ngày sau) thường lệch → không chọn. Chỉ khối lá số, không vào hỏi đáp."""
@@ -255,6 +255,8 @@ def battu_ngay_gio(ls: dict) -> list[tuple[dict, str]]:
         return []
     m = (_kb("battu_ngay_gio.json").get("muc") or {}).get(f"{ngay['can']}|{gio['chi']}")
     if not m or m.get("bo") or m.get("tru_gio") != tru:
+        return []
+    if gioi == "nu" and "妻" in (m.get("han") or ""):     # bài ca nói về «妻» (vợ) là lời cho nam mệnh — như `_khi_bt`
         return []
     return [(m, f"Sinh ngày {ngay['can']} giờ {gio['chi']}")]
 
