@@ -88,7 +88,7 @@ def _doi_nam(o, nam: int):
     """Chương "Năm nay" chạy cho năm TỚI: đổi chữ "năm nay" → "năm {năm}", "ba tháng tới" → "ba tháng đầu năm"."""
     if isinstance(o, str):
         if not ngon_ngu.la_viet():      # EN-ALL GĐ 8: cùng phép đổi chữ trên lời tiếng Anh
-            o = re.sub(rf"\b[Tt]his year, {nam}, (\w)", rf"In {nam}, \1", o)
+            o = re.sub(r"\b[Tt]his year, (\d{4}), (?=\w)", lambda m: f"In {nam}, " if m.group(1) == str(nam) else m.group(0), o)
             o = re.sub(r"\bif you have not had a checkup yet this year, (?:it is worth arranging|arrange) (an? [^,;.]*?) soon\b",
                        r"plan \1 early in the year", o)
             o = re.sub(r"\b[Tt]his year's\b", f"{nam}'s", o)
