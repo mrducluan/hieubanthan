@@ -81,6 +81,17 @@ def _q(khoa: tuple, gia_tri):
     return kh.quyet(("loi_tre",) + khoa, gia_tri)
 
 
+def nam_nay(x: dict) -> dict:
+    """DUYET-12: ô "năm nay" của hai bản đồ lá số (`mang`, `y`, `nen_tranh`, `nen_lam`) cho người chưa đủ 16 tuổi: nói lại; câu
+    còn chuyện người lớn thì bỏ câu ấy."""
+    for k in ("mang", "y", "nen_tranh", "nen_lam"):
+        if isinstance(x.get(k), str):
+            x[k] = _cau(thay(x[k])) or ("" if k == "mang" else None)
+            if x[k] is None:
+                x.pop(k)
+    return x
+
+
 def _chuoi(o):
     if isinstance(o, str):
         return thay(o)

@@ -1,0 +1,124 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "doanh_chu",
+"cau": {
+"dieu_le/0/noi_dung": [
+832,
+0,
+0
+],
+"dieu_le/0/tieu_de": [
+832,
+0,
+0
+],
+"dieu_le/1/noi_dung": [
+832,
+0,
+0
+],
+"dieu_le/1/tieu_de": [
+832,
+0,
+0
+],
+"dieu_le/2/noi_dung": [
+832,
+0,
+0
+],
+"dieu_le/2/tieu_de": [
+832,
+0,
+0
+],
+"dieu_le_them/thieu_tai_chinh/noi_dung": [
+252,
+0,
+0
+],
+"dieu_le_them/ty_le_50_50/noi_dung": [
+0,
+0,
+0
+],
+"dieu_le_them/ty_le_50_50/tieu_de": [
+0,
+0,
+0
+],
+"khau_con_trong/kiem_soat_tai_chinh": [
+252,
+0,
+0
+],
+"khau_con_trong/mo_thi_truong": [
+15,
+0,
+0
+],
+"khau_con_trong/van_hanh": [
+164,
+0,
+0
+],
+"lam/kiem_soat_tai_chinh/nen_de_y": [
+474,
+0,
+0
+],
+"lam/kiem_soat_tai_chinh/ten": [
+832,
+0,
+0
+],
+"lam/mo_thi_truong/nen_de_y": [
+768,
+0,
+0
+],
+"lam/mo_thi_truong/ten": [
+832,
+0,
+0
+],
+"lam/van_hanh/nen_de_y": [
+531,
+0,
+0
+],
+"lam/van_hanh/ten": [
+832,
+0,
+0
+],
+"ranh_gioi": [
+832,
+0,
+0
+],
+"tong_quan/du/nhan": [
+443,
+0,
+0
+],
+"tong_quan/du/tom_tat": [
+443,
+0,
+0
+],
+"tong_quan/thieu/nhan": [
+389,
+0,
+0
+],
+"tong_quan/thieu/tom_tat": [
+389,
+0,
+0
+]
+},
+"ngan": 6,
+"so_la": 832,
+"so_tre": 0
+}

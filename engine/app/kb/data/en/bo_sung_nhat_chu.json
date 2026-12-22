@@ -10,7 +10,7 @@
    "muc": [
     {
      "tieu_de": "How to tell if you are a Jia Day Master",
-     "doan": "The Day Master is the stem of your birth-day pillar, so people born on a Jia Zi, Jia Yin, Jia Chen, Jia Wu, Jia Shen or Jia Xu day are Jia Day Masters. The day stem changes every day in a sixty-day cycle, not with the birth year, so two siblings born in the same year can have different Day Masters. The quickest way is to draw up a BaZi chart from your Gregorian birth date and time and look at the stem in the day column."
+     "doan": "The Day Master is the stem of your birth-day pillar, so people born on a Jia Zi, Jia Yin, Jia Chen, Jia Wu, Jia Shen or Jia Xu day are Jia Day Masters. The day stem changes every day in a sixty-day cycle, not with the birth year, so two people born in the same year can have different Day Masters. The quickest way is to draw up a BaZi chart from your Gregorian birth date and time and look at the stem in the day column."
     },
     {
      "tieu_de": "Which jobs suit a Jia Day Master?",
@@ -28,7 +28,7 @@
      "tieu_de": "How do Jia Zi, Jia Yin and the other Jia days differ?",
      "danh_sach": [
       "For Jia, the day branch is like the roots underground: the old books call it the spouse palace, and the stems hidden in the branch show the color of close relationships.",
-      "Jia Zi: the day branch holds Gui as its main qi, which is Direct Resource for Jia — home is a source of support and care; Zi hides only one stem, so its energy is very pure.",
+      "Jia Zi: the day branch holds Gui as its main qi, which is Direct Resource for Jia — home is a source of support and care; Zi hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Jia Yin: the day branch holds Jia as its main qi, which is Friend for Jia — sitting on your own root, very self-reliant; Yin also holds Bing (Eating God) and Wu (Indirect Wealth), adding ease and an eye for enjoyment.",
       "Jia Chen: the day branch holds Wu as its main qi, which is Indirect Wealth for Jia — the person beside you has a knack for business and socializing; Chen also holds Yi (Rob Wealth) and Gui (Direct Resource), adding rivalry and sharing out.",
       "Jia Wu: the day branch holds Ding as its main qi, which is Hurting Officer for Jia — plain talk and plenty of feedback at home; Wu also holds Ji (Direct Wealth), adding a steady hand with money.",
@@ -179,10 +179,10 @@
      "danh_sach": [
       "The Yi vine holds on to the day branch like a trellis; the old books see this place as the spouse palace, and the main stem in the branch gives the strongest color.",
       "Yi Chou: the day branch holds Ji as its main qi, which is Indirect Wealth for Yi — the person beside you has a knack for business and socializing; Chou also holds Gui (Indirect Resource) and Xin (Seven Killings), adding a need for private space.",
-      "Yi Mao: the day branch holds Yi as its main qi, which is Friend for Yi — sitting on your own root, very self-reliant; Mao hides only one stem, so its energy is very pure.",
+      "Yi Mao: the day branch holds Yi as its main qi, which is Friend for Yi — sitting on your own root, very self-reliant; Mao hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Yi Si: the day branch holds Bing as its main qi, which is Hurting Officer for Yi — plain talk and plenty of feedback at home; Si also holds Geng (Direct Officer) and Wu (Direct Wealth), adding a sense of order.",
       "Yi Wei: the day branch holds Ji as its main qi, which is Indirect Wealth for Yi — the person beside you has a knack for business and socializing; Wei also holds Ding (Eating God) and Yi (Friend), adding ease and an eye for enjoyment.",
-      "Yi You: the day branch holds Xin as its main qi, which is Seven Killings for Yi — close ties carry pressure, so boundaries need saying out loud; You hides only one stem, so its energy is very pure.",
+      "Yi You: the day branch holds Xin as its main qi, which is Seven Killings for Yi — close ties carry pressure, so boundaries need saying out loud; You hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Yi Hai: the day branch holds Ren as its main qi, which is Direct Resource for Yi — home is a source of support and care; Hai also holds Jia (Rob Wealth), adding rivalry and sharing out."
      ]
     }
@@ -294,8 +294,8 @@
     },
     {
      "sach": "Zi Ping Zhen Quan",
-     "chuong": "On how the ten stems combine to shape temperament",
-     "nghia": "The book reminds readers that temperament is not read from the day stem alone but from how it pairs with other stems: a Yi that combines with Geng is quite different from a Yi that never meets Geng."
+     "chuong": "On ten-stem combinations that do not count as combined",
+     "nghia": "The book draws a distinction: when a Yi day meets Geng, the self is combining with its own Direct Officer, so that Officer keeps its use; only when another Yi in the month pillar combines with Geng first does it count as lost."
     }
    ],
    "y_chinh": [
@@ -327,7 +327,7 @@
      "tieu_de": "How do Bing Zi, Bing Yin and the other Bing days differ?",
      "danh_sach": [
       "The Bing sun shines down on the day branch right beneath it; the Zi Ping approach takes this branch as the spouse palace, reading the main qi first and then the hidden stems.",
-      "Bing Zi: the day branch holds Gui as its main qi, which is Direct Officer for Bing — order and good manners at home matter; Zi hides only one stem, so its energy is very pure.",
+      "Bing Zi: the day branch holds Gui as its main qi, which is Direct Officer for Bing — order and good manners at home matter; Zi hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Bing Yin: the day branch holds Jia as its main qi, which is Indirect Resource for Bing — a need for private space even in close ties; Yin also holds Bing (Friend) and Wu (Eating God), adding independence.",
       "Bing Chen: the day branch holds Wu as its main qi, which is Eating God for Bing — home is a place to relax and enjoy things together; Chen also holds Yi (Direct Resource) and Gui (Direct Officer), adding protection.",
       "Bing Wu: the day branch holds Ding as its main qi, which is Rob Wealth for Bing — people close to you share tasks and share portions; Wu also holds Ji (Hurting Officer), adding bluntness and frequent feedback.",
@@ -338,7 +338,7 @@
    ],
    "bang": {
     "tieu_de": "In which months is a Bing Day Master in season?",
-    "chu_thich": "Bing is in season in the Fire and Wood months. In the Hai and Zi months Water is strong: the main qi is Bing's Seven Killings and Direct Officer, when the sun's fire is weakest in the year.",
+    "chu_thich": "Bing is in season in the Fire and Wood months. In the Hai and Zi months Water is strong: the main qi is Bing's Seven Killings and Direct Officer, and the sun's fire is weakest just before the winter solstice, then slowly brightens again.",
     "cot": [
      "Birth month (by solar term)",
      "Element of the month",
@@ -449,7 +449,7 @@
    "y_chinh": [
     "Bing: the sun — bright, wide, likes openness",
     "Suits work in front of a crowd, inspiring others",
-    "Summer needs Water; winter needs Wood for the fire",
+    "Summer needs Water; if weak in winter, add Wood",
     "Five Combinations: Bing – Xin"
    ]
   },
@@ -476,10 +476,10 @@
      "danh_sach": [
       "The Ding lamp burns in the manner of whichever day branch it stands on; the day branch is also the spouse palace in the Zi Ping reading.",
       "Ding Chou: the day branch holds Ji as its main qi, which is Eating God for Ding — home is a place to relax and enjoy things together; Chou also holds Gui (Seven Killings) and Xin (Indirect Wealth), adding pressure, so boundaries are needed.",
-      "Ding Mao: the day branch holds Yi as its main qi, which is Indirect Resource for Ding — a need for private space even in close ties; Mao hides only one stem, so its energy is very pure.",
+      "Ding Mao: the day branch holds Yi as its main qi, which is Indirect Resource for Ding — a need for private space even in close ties; Mao hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Ding Si: the day branch holds Bing as its main qi, which is Rob Wealth for Ding — people close to you share tasks and share portions; Si also holds Geng (Direct Wealth) and Wu (Hurting Officer), adding a steady hand with money.",
       "Ding Wei: the day branch holds Ji as its main qi, which is Eating God for Ding — home is a place to relax and enjoy things together; Wei also holds Ding (Friend) and Yi (Indirect Resource), adding independence.",
-      "Ding You: the day branch holds Xin as its main qi, which is Indirect Wealth for Ding — the person beside you has a knack for business and socializing; You hides only one stem, so its energy is very pure.",
+      "Ding You: the day branch holds Xin as its main qi, which is Indirect Wealth for Ding — the person beside you has a knack for business and socializing; You hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Ding Hai: the day branch holds Ren as its main qi, which is Direct Officer for Ding — order and good manners at home matter; Hai also holds Jia (Direct Resource), adding protection."
      ]
     }
@@ -624,7 +624,7 @@
      "tieu_de": "How do Wu Zi, Wu Yin and the other Wu days differ?",
      "danh_sach": [
       "The Wu mountain sits on the day branch as on its ground; that ground, in the old books, is the spouse palace, and its main qi says the most.",
-      "Wu Zi: the day branch holds Gui as its main qi, which is Direct Wealth for Wu — care and housekeeping at home matter; Zi hides only one stem, so its energy is very pure.",
+      "Wu Zi: the day branch holds Gui as its main qi, which is Direct Wealth for Wu — care and housekeeping at home matter; Zi hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Wu Yin: the day branch holds Jia as its main qi, which is Seven Killings for Wu — close ties carry pressure, so boundaries need saying out loud; Yin also holds Bing (Indirect Resource) and Wu (Friend), adding a need for private space.",
       "Wu Chen: the day branch holds Wu as its main qi, which is Friend for Wu — sitting on your own root, very self-reliant; Chen also holds Yi (Direct Officer) and Gui (Direct Wealth), adding a sense of order.",
       "Wu Wu: the day branch holds Ding as its main qi, which is Direct Resource for Wu — home is a source of support and care; Wu also holds Ji (Rob Wealth), adding rivalry and sharing out.",
@@ -740,7 +740,7 @@
     },
     {
      "sach": "Qiong Tong Bao Jian",
-     "nghia": "This Qing-dynasty book on climate balance reads the ten day stems month by month; for Wu, the birth month decides whether the Earth is dry or moist, heavy or light, before the other gods are weighed."
+     "nghia": "The book reads Wu by birth month. For the three spring months it says: without Bing to warm it, Wu does not come alive; without Jia to loosen the soil, Wu does not respond; without Gui to moisten it, nothing grows."
     }
    ],
    "y_chinh": [
@@ -773,10 +773,10 @@
      "danh_sach": [
       "The Ji field lies on the day branch: this branch is both the root of the self and, in the Zi Ping reading, the spouse palace.",
       "Ji Chou: the day branch holds Ji as its main qi, which is Friend for Ji — sitting on your own root, very self-reliant; Chou also holds Gui (Indirect Wealth) and Xin (Eating God), adding resourcefulness and networking.",
-      "Ji Mao: the day branch holds Yi as its main qi, which is Seven Killings for Ji — close ties carry pressure, so boundaries need saying out loud; Mao hides only one stem, so its energy is very pure.",
+      "Ji Mao: the day branch holds Yi as its main qi, which is Seven Killings for Ji — close ties carry pressure, so boundaries need saying out loud; Mao hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Ji Si: the day branch holds Bing as its main qi, which is Direct Resource for Ji — home is a source of support and care; Si also holds Geng (Hurting Officer) and Wu (Rob Wealth), adding bluntness and frequent feedback.",
       "Ji Wei: the day branch holds Ji as its main qi, which is Friend for Ji — sitting on your own root, very self-reliant; Wei also holds Ding (Indirect Resource) and Yi (Seven Killings), adding a need for private space.",
-      "Ji You: the day branch holds Xin as its main qi, which is Eating God for Ji — home is a place to relax and enjoy things together; You hides only one stem, so its energy is very pure.",
+      "Ji You: the day branch holds Xin as its main qi, which is Eating God for Ji — home is a place to relax and enjoy things together; You hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Ji Hai: the day branch holds Ren as its main qi, which is Direct Wealth for Ji — care and housekeeping at home matter; Hai also holds Jia (Direct Officer), adding a sense of order."
      ]
     }
@@ -868,7 +868,7 @@
    "hoi_dap": [
     {
      "hoi": "What about a Ji Day Master born in the Mao month?",
-     "dap": "In the Mao month Wood is strong and Yi, Ji's Seven Killings, sits in the month commander. In Zi Ping terms this is a Seven Killings structure, needing Eating God to control it or Resource to transform it; Ji people here often feel work pressure early."
+     "dap": "In the Mao month Wood is strong and Yi, Ji's Seven Killings, sits in the month commander. In Zi Ping terms this is a Seven Killings structure, needing Eating God to control it or Resource to transform it; Ji people here are often read as getting used to work pressure early."
     },
     {
      "hoi": "Which Day Master does Ji combine with?",
@@ -888,8 +888,8 @@
     },
     {
      "sach": "Zi Ping Zhen Quan",
-     "chuong": "On how the ten stems combine to shape temperament",
-     "nghia": "The book holds that the same day stem changes color when another stem pairs with it; a Ji that combines with Jia is quite different from a Ji standing alone."
+     "chuong": "On ten-stem combinations that do not count as combined",
+     "nghia": "The book draws a distinction: when other stems combine with each other they tend to lose their use, but not when the day stem itself combines. A Ji day meeting Jia is the self combining with its own Direct Officer, and that Officer can still be used."
     }
    ],
    "y_chinh": [
@@ -921,7 +921,7 @@
      "tieu_de": "How do Geng Zi, Geng Yin and the other Geng days differ?",
      "danh_sach": [
       "Geng metal stands on the day branch like an axe on an anvil; the old books read this branch as the spouse palace, the main qi first and the hidden stems after.",
-      "Geng Zi: the day branch holds Gui as its main qi, which is Hurting Officer for Geng — plain talk and plenty of feedback at home; Zi hides only one stem, so its energy is very pure.",
+      "Geng Zi: the day branch holds Gui as its main qi, which is Hurting Officer for Geng — plain talk and plenty of feedback at home; Zi hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Geng Yin: the day branch holds Jia as its main qi, which is Indirect Wealth for Geng — the person beside you has a knack for business and socializing; Yin also holds Bing (Seven Killings) and Wu (Indirect Resource), adding pressure, so boundaries are needed.",
       "Geng Chen: the day branch holds Wu as its main qi, which is Indirect Resource for Geng — a need for private space even in close ties; Chen also holds Yi (Direct Wealth) and Gui (Hurting Officer), adding a steady hand with money.",
       "Geng Wu: the day branch holds Ding as its main qi, which is Direct Officer for Geng — order and good manners at home matter; Wu also holds Ji (Direct Resource), adding protection.",
@@ -1017,7 +1017,7 @@
    "hoi_dap": [
     {
      "hoi": "What about a Geng Day Master born in the Wu month?",
-     "dap": "In the Wu month Fire is strong; Ding, Geng's Direct Officer, sits in the month commander, and Wu also hides Ji, the Direct Resource. The books call this Officer and Resource together; in daily life it often means meeting rules early but having someone to teach you."
+     "dap": "In the Wu month Fire is strong; Ding, Geng's Direct Officer, sits in the month commander, and Wu also hides Ji, the Direct Resource. The books call this Officer and Resource together; it is usually read as coming under rules early but having someone to teach you."
     },
     {
      "hoi": "How are Geng and Xin different?",
@@ -1071,17 +1071,17 @@
      "danh_sach": [
       "The Xin jewel glows according to the setting of its day branch; the day branch is also the spouse palace in BaZi.",
       "Xin Chou: the day branch holds Ji as its main qi, which is Indirect Resource for Xin — a need for private space even in close ties; Chou also holds Gui (Eating God) and Xin (Friend), adding ease and an eye for enjoyment.",
-      "Xin Mao: the day branch holds Yi as its main qi, which is Indirect Wealth for Xin — the person beside you has a knack for business and socializing; Mao hides only one stem, so its energy is very pure.",
+      "Xin Mao: the day branch holds Yi as its main qi, which is Indirect Wealth for Xin — the person beside you has a knack for business and socializing; Mao hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Xin Si: the day branch holds Bing as its main qi, which is Direct Officer for Xin — order and good manners at home matter; Si also holds Geng (Rob Wealth) and Wu (Direct Resource), adding rivalry and sharing out.",
       "Xin Wei: the day branch holds Ji as its main qi, which is Indirect Resource for Xin — a need for private space even in close ties; Wei also holds Ding (Seven Killings) and Yi (Indirect Wealth), adding pressure, so boundaries are needed.",
-      "Xin You: the day branch holds Xin as its main qi, which is Friend for Xin — sitting on your own root, very self-reliant; You hides only one stem, so its energy is very pure.",
+      "Xin You: the day branch holds Xin as its main qi, which is Friend for Xin — sitting on your own root, very self-reliant; You hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Xin Hai: the day branch holds Ren as its main qi, which is Hurting Officer for Xin — plain talk and plenty of feedback at home; Hai also holds Jia (Direct Wealth), adding a steady hand with money."
      ]
     }
    ],
    "bang": {
     "tieu_de": "In which months is a Xin Day Master in season?",
-    "chu_thich": "Xin is in season in the Metal and Earth months. In the Zi and Hai months Water is strong: the main qi is Xin's Eating God and Hurting Officer, Water washing the gold to make it shine.",
+    "chu_thich": "Xin is in season in the Metal and Earth months. In the Zi and Hai months Water is strong: the main qi is Xin's Eating God and Hurting Officer. Water can rinse the gold, but the weather has turned cold, so the book still calls for Bing Fire to warm it.",
     "cot": [
      "Birth month (by solar term)",
      "Element of the month",
@@ -1186,7 +1186,7 @@
     },
     {
      "sach": "Yuan Hai Zi Ping",
-     "nghia": "The book takes the day stem as the self to name the ten gods; for Xin, Ren is Hurting Officer and Bing is Direct Officer: the same Water or Fire plays a different role depending on the self."
+     "nghia": "The book first takes the day stem as the self and only then names the ten gods: for Xin, Ren is Hurting Officer and Bing is Direct Officer; change the day stem and the same Ren and Bing carry different names."
     }
    ],
    "y_chinh": [
@@ -1218,7 +1218,7 @@
      "tieu_de": "How do Ren Zi, Ren Yin and the other Ren days differ?",
      "danh_sach": [
       "The Ren river flows over the day branch as over a riverbed; that riverbed is seen as the spouse palace, and the main qi gives the clearest color.",
-      "Ren Zi: the day branch holds Gui as its main qi, which is Rob Wealth for Ren — people close to you share tasks and share portions; Zi hides only one stem, so its energy is very pure.",
+      "Ren Zi: the day branch holds Gui as its main qi, which is Rob Wealth for Ren — people close to you share tasks and share portions; Zi hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Ren Yin: the day branch holds Jia as its main qi, which is Eating God for Ren — home is a place to relax and enjoy things together; Yin also holds Bing (Indirect Wealth) and Wu (Seven Killings), adding resourcefulness and networking.",
       "Ren Chen: the day branch holds Wu as its main qi, which is Seven Killings for Ren — close ties carry pressure, so boundaries need saying out loud; Chen also holds Yi (Hurting Officer) and Gui (Rob Wealth), adding bluntness and frequent feedback.",
       "Ren Wu: the day branch holds Ding as its main qi, which is Direct Wealth for Ren — care and housekeeping at home matter; Wu also holds Ji (Direct Officer), adding a sense of order.",
@@ -1334,7 +1334,7 @@
     },
     {
      "sach": "Qiong Tong Bao Jian",
-     "nghia": "This Qing-dynasty book on climate balance reads the day stem month by month; Ren born in autumn or winter is described as a great flood needing Earth for banks, and born in summer as a dry river needing a source."
+     "nghia": "This Qing-dynasty book on climate balance reads the day stem month by month; Ren born in the Shen, Hai or Zi month is a great flood needing Wu Earth for banks, while in the You month it avoids Earth and takes Jia Wood; born in summer it is weak water needing a source."
     }
    ],
    "y_chinh": [
@@ -1367,10 +1367,10 @@
      "danh_sach": [
       "The Gui raindrop soaks into whichever day branch it falls on; the Zi Ping reading sees the day branch as the spouse palace and reads both the main qi and the hidden stems.",
       "Gui Chou: the day branch holds Ji as its main qi, which is Seven Killings for Gui — close ties carry pressure, so boundaries need saying out loud; Chou also holds Gui (Friend) and Xin (Indirect Resource), adding independence.",
-      "Gui Mao: the day branch holds Yi as its main qi, which is Eating God for Gui — home is a place to relax and enjoy things together; Mao hides only one stem, so its energy is very pure.",
+      "Gui Mao: the day branch holds Yi as its main qi, which is Eating God for Gui — home is a place to relax and enjoy things together; Mao hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Gui Si: the day branch holds Bing as its main qi, which is Direct Wealth for Gui — care and housekeeping at home matter; Si also holds Geng (Direct Resource) and Wu (Direct Officer), adding protection.",
       "Gui Wei: the day branch holds Ji as its main qi, which is Seven Killings for Gui — close ties carry pressure, so boundaries need saying out loud; Wei also holds Ding (Indirect Wealth) and Yi (Eating God), adding resourcefulness and networking.",
-      "Gui You: the day branch holds Xin as its main qi, which is Indirect Resource for Gui — a need for private space even in close ties; You hides only one stem, so its energy is very pure.",
+      "Gui You: the day branch holds Xin as its main qi, which is Indirect Resource for Gui — a need for private space even in close ties; You hides only one stem, so this trait is clear, with nothing else mixed in.",
       "Gui Hai: the day branch holds Ren as its main qi, which is Rob Wealth for Gui — people close to you share tasks and share portions; Hai also holds Jia (Hurting Officer), adding bluntness and frequent feedback."
      ]
     }
@@ -1482,8 +1482,8 @@
     },
     {
      "sach": "Zi Ping Zhen Quan",
-     "chuong": "On how the ten stems combine to shape temperament",
-     "nghia": "The book notes that stems which combine change each other's temperament; Gui with Wu is an example: soft Water meets hard Earth, and a reserved person gains something to lean on."
+     "chuong": "On ten-stem combinations that do not count as combined",
+     "nghia": "The book draws a distinction: when the day stem itself combines, it does not count as combined away. A Gui day meeting Wu is the self combining with its own Direct Officer, unless another Gui stands closer and combines first."
     }
    ],
    "y_chinh": [

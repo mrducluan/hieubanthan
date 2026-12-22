@@ -62,9 +62,9 @@
   "lop_thanso": "Numerology",
   "lop_battu": "BaZi",
   "bt_muc": {
-    "thuan": "BaZi: month {cc} is favorable under both useful-element methods.",
-    "can_bang": "BaZi: month {cc} is balanced (the two methods do not lean the same way strongly).",
-    "can_chu_dong": "BaZi: month {cc} needs care under both useful-element methods."
+    "thuan": "Month {cc} is favorable under both useful-element methods.",
+    "can_bang": "Month {cc} is balanced: the two useful-element methods do not both call it favorable, nor both call it one to watch.",
+    "can_chu_dong": "Month {cc} needs care under both useful-element methods."
   },
   "tong_quan": "12 months from {tu} for {muc_tieu}: months to push — {dm}; months to slow down and protect cash — {pt}.",
   "khong_co_dm": "no month where the readings all agree",

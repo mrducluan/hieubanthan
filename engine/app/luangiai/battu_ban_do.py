@@ -35,7 +35,7 @@ from app.kb import ten as _ten
 from app.kb.loi import danh_sach, hoa_dau
 from app.luangiai import battu_doi_chieu as dc
 from app.luangiai import battu_doi_song as bt
-from app.luangiai import battu_hien, hoan_canh
+from app.luangiai import battu_hien, hoan_canh, loi_tre
 from app.luangiai import doi_song_chung as dsc
 
 PHIEN_BAN = "ban_do_1"
@@ -92,8 +92,8 @@ def _nhom(tt: str) -> str:
     return bt.TT_NHOM.get(tt, "Tỷ Kiếp")
 
 
-def _nhom_y(g: str) -> str:
-    return _k("nhom", g, "y") or g
+def _nhom_y(g: str, lon: bool = True) -> str:
+    return (None if lon else _k("nhom", g, "y_tre")) or _k("nhom", g, "y") or g
 
 
 def _tru_kb(i: int) -> dict:
@@ -108,9 +108,7 @@ def _ngan(i: int, hang: str, lon: bool) -> str:
     t = _tru_kb(i)
     if i == 2 and hang == "chi":
         return t.get("ngan_duoi" if lon else "ngan_duoi_tre") or t.get("ngan", "")
-    if i == 3 and not lon:
-        return t.get("ngan_tre") or t.get("ngan", "")
-    return t.get("ngan", "")
+    return (None if lon else t.get("ngan_tre")) or t.get("ngan", "")
 
 
 def _nguoi(tt: str | None, g: str | None, gioi: str, lon: bool) -> str | None:
@@ -173,10 +171,12 @@ def _quan_he_o(mr: dict) -> dict[str, list[tuple[str, str, dict]]]:
     return ra
 
 
-def _cau_cap(g: str, a: int, b: int, q: dict) -> str:
+def _cau_cap(g: str, a: int, b: int, q: dict, lon: bool = True) -> str:
     if q["loai"] == "tự hình":
         return _k("cap", "tu_hinh") or ""
     i, j = sorted((a, b))
+    if not lon:                 # DUYET-12: lời theo cặp trụ nói chuyện làm ăn, con cái → trẻ có mẫu câu riêng
+        return (_k("cap_tre", g) or "").format(a=_ngan(i, "can", False), b=_ngan(j, "can", False))
     return _k("cap", g, f"{i}{j}") or ""
 
 
@@ -242,7 +242,8 @@ def _lap_o(pt: dict, o: dict, ds_o: list[dict], qh_o: dict, ln10: list[dict], tu
                                           ket=_t("than_vuong", ls["than"]["ket_luan"]), pct=pct))
     else:
         k = battu_kb.thap_than(tt) or {}
-        la_gi.append(_m("la_tt").format(chu=chu, nhom_y=_nhom_y(g), tinh_cach=_thuong(k.get("tinh_cach") or _nhom_y(g))))
+        nhom_y = _nhom_y(g, lon)
+        la_gi.append(_m("la_tt").format(chu=chu, nhom_y=nhom_y, tinh_cach=_thuong(k.get("tinh_cach") or nhom_y)))
         nguoi = _nguoi(tt, g, gioi, lon)
         if nguoi:
             la_gi.append(_m("nguoi").format(chu=chu, nguoi=nguoi))
@@ -253,14 +254,18 @@ def _lap_o(pt: dict, o: dict, ds_o: list[dict], qh_o: dict, ln10: list[dict], tu
         tang = ls["tang_can"][i]
         tts = ls["thap_than_chi"][i]
         if len(tang) > 1:
-            ds = [_m("tang_mot").format(can=_t("can", c), nhom_y=_nhom_y(_nhom(tts[k]))) for k, c in enumerate(tang)]
-            la_gi.append(_m("tang_can").format(chi=chu, ds=danh_sach(ds)))
+            ds = [_m("tang_mot").format(can=_t("can", c), nhom_y=_nhom_y(_nhom(tts[k]), lon)) for k, c in enumerate(tang)]
+            la_gi.append(_m("tang_can").format(chi=chu, ds="; ".join(ds)))     # nghĩa nhóm đã có dấu phẩy
         vi_sao.append(_m("vs_tang").format(chi=chu, ds=", ".join(f"{_t('can', c)} ({_t('thap_than', tts[k])})" for k, c in enumerate(tang))))
         vi_sao.append(_m("vs_ts").format(chi=chu, ts=_t("truong_sinh", mr["truong_sinh"][i])))
         ts = _ts_o(mr, i)
         for ten in ts:                       # một nét thần sát đời thường (cát trước) — đủ chỗ cho các lớp khác
             x = kb_ds.than_sat(ten)
             if x and x.get("tieu_de") and x.get("y"):
+                if not lon:
+                    x = {k2: loi_tre.thay(x[k2]) for k2 in ("tieu_de", "y")}
+                    if any(loi_tre.con_nguoi_lon(v) for v in x.values()):
+                        continue
                 la_gi.append(_m("ts").format(chu=chu, tieu_de=_thuong(x["tieu_de"]), y=_thuong(x["y"]) + "."))
                 break
         if ts:
@@ -279,20 +284,23 @@ def _lap_o(pt: dict, o: dict, ds_o: list[dict], qh_o: dict, ln10: list[dict], tu
     y_tru = (tk.get("y") if lon else tk.get("y_tre") or tk.get("y")) or ""
     o_dau = [_m("o_dau").format(chu=chu, tru=_ten_tru(i), tang=tk.get("tang", "").lower(), y=y_tru),
              _cau_tuoi(i, tuoi_tru[i])]
-    if o["ma"] == "z2" and lon:
-        o_dau.append(_m("duoi_ngay").format(chu=chu))
     vi_sao.append(_m("vs_nap").format(tru=_ten_tru(i), nap=_t("nap_am", mr["nap_am"][i]["ten"])))
     vi_sao.append(_m("vs_tru"))
 
     # lớp 3 — đang nối với ô nào (bỏ cặp trùng: một ô kia một nhóm)
-    noi, da = [], set()
+    # Cùng một chữ kia có thể vừa hợp vừa hình / hại / phá: mỗi mặt nói MỘT câu, câu thứ hai mở bằng "mặt khác" (DUYET-12)
+    noi, da, mat = [], set(), collections.defaultdict(set)
     for ma2, gl, q in sorted(qh_o.get(o["ma"], []), key=lambda x: (UU_TIEN_LOAI.index(x[1]), x[0])):
         if (ma2, gl) in da:
             continue
         da.add((ma2, gl))
         o2 = next(x for x in ds_o if x["ma"] == ma2)
-        y = _cau_cap(gl, i, o2["tru"], q)
-        noi.append({"o": ma2, "loai": gl, "cau": _m("noi").format(chu_kia=_chu(o2), tru_kia=_ten_tru(o2["tru"]), y=y)})
+        phia = "hop" if gl == "hop" else "siet"
+        if phia not in mat[ma2]:
+            mau = "noi_mat_khac" if mat[ma2] else "noi"
+            noi.append({"o": ma2, "loai": gl, "cau": _m(mau).format(chu_kia=_chu(o2), tru_kia=_ten_tru(o2["tru"]),
+                                                                    y=_cau_cap(gl, i, o2["tru"], q, lon))})
+            mat[ma2].add(phia)
         vi_sao.append(q["mo_ta"] if ngon_ngu.la_viet() else battu_hien.mo_ta_quan_he(q))
 
     # lớp 4 — năm chạm tới (10 năm tới). Lời chỉ nói chữ này bị chạm vào chuyện gì; tốt / cần lưu ý là MỨC của chương
@@ -337,14 +345,14 @@ def _noi_bat(pt: dict, ds_o: list[dict], lon: bool) -> list[dict]:
                 k = "chi_lap" if hang == "chi" else "can_lap"
                 mau = _k("noi_bat", k, str(min(n, 4 if hang == "chi" else 3))) or ""
                 ung.append((10 if n >= 3 else 6, {"ma": k, "o": [o["ma"] for o in os_],
-                                                  "cau": mau.format(chi=_t("chi", x), can=_t("can", x), nhom_y=_nhom_y(g))}))
+                                                  "cau": mau.format(chi=_t("chi", x), can=_t("can", x), nhom_y=_nhom_y(g, lon))}))
     for q in pt["mr"]["quan_he"]:
         if q["loai"] in ("tam hợp", "tam hội") and len(q["tru"]) == 3:
             h = q["mo_ta"].rsplit("(", 1)[-1].split()[0]
             g = pt["mr"]["vai_tro_hanh"].get(h, "")
             ung.append((9, {"ma": "cuc", "o": [f"z{i}" for i in q["tru"]],
                             "cau": _k("noi_bat", "cuc").format(ds=danh_sach([_t("chi", ls["tru"][i]["chi"]) for i in q["tru"]]),
-                                                              hanh=_t("hanh", h), nhom_y=_nhom_y(g))}))
+                                                              hanh=_t("hanh", h), nhom_y=_nhom_y(g, lon))}))
     ti = ls["than"]["ti_le"]
     if ti < 0.4 or ti > 0.62:
         k = "than_yeu" if ti < 0.4 else "than_manh"
@@ -356,7 +364,7 @@ def _noi_bat(pt: dict, ds_o: list[dict], lon: bool) -> list[dict]:
         g = pt["mr"]["vai_tro_hanh"][h_nhieu]
         ung.append((7, {"ma": "hanh_nhieu", "o": [o["ma"] for o in ds_o if o["hanh"] == h_nhieu],
                         "cau": _k("noi_bat", "hanh_nhieu").format(hanh=_t("hanh", h_nhieu), pct=round(r * 100),
-                                                                  nc_hanh=_t("hanh", nc["ngu_hanh"]), nhom_y=_nhom_y(g))}))
+                                                                  nc_hanh=_t("hanh", nc["ngu_hanh"]), nhom_y=_nhom_y(g, lon))}))
     if ls["ngu_hanh"]["thieu"]:
         ung.append((5, {"ma": "thieu", "o": [], "cau": _k("noi_bat", "thieu").format(
             ds=danh_sach([_t("hanh", h) for h in ls["ngu_hanh"]["thieu"]]))}))
@@ -365,7 +373,7 @@ def _noi_bat(pt: dict, ds_o: list[dict], lon: bool) -> list[dict]:
         g = _nhom(tt)
         if g in ("Tài", "Quan Sát"):
             ung.append((4, {"ma": "lo_can", "o": [f"c{i}"], "cau": _k("noi_bat", "lo_can").format(
-                can=_t("can", ls["tru"][i]["can"]), nhom_y=_nhom_y(g), tru=_ten_tru(i), tang=_tru_kb(i).get("tang", "").lower())}))
+                can=_t("can", ls["tru"][i]["can"]), nhom_y=_nhom_y(g, lon), tru=_ten_tru(i), tang=_tru_kb(i).get("tang", "").lower())}))
             break
     ung.sort(key=lambda x: -x[0])
     ra, da = [], set()
@@ -456,6 +464,8 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
             x.update({"muc": g["muc"], "nhan_muc": g["nhan_muc"], "mang": g.get("mang") or ""})
             if n == nam0:   # cách a (chủ dự án chốt): chỉ năm nay mở "nên tránh / nên làm"; năm sau mời mở chương
                 x.update({k: g[k] for k in ("y", "nen_tranh", "nen_lam") if g.get(k)})
+                if not lon:
+                    loi_tre.nam_nay(x)
             else:
                 x["khoa"] = True
         if n < nam0 and tuoi >= dc.TUOI_NHO_NHAT:
@@ -490,7 +500,7 @@ def _cau_dung_hanh(pt: dict, ma: str | None, hanh: str) -> str | None:
 VONG_HANH = ("Mộc", "Hỏa", "Thổ", "Kim", "Thủy")   # thứ tự tương sinh — web vẽ ngôi sao năm hành theo đúng thứ tự này
 
 
-def _ngu_hanh(pt: dict, ds_o: list[dict]) -> list[dict]:
+def _ngu_hanh(pt: dict, ds_o: list[dict], lon: bool = True) -> list[dict]:
     """Năm hành của lá số cho hình "Năm hành": tỉ lệ (điểm engine), số chữ, hai cách nói gì, nghĩa với người này."""
     ls = pt["ls"]
     nc = ls["nhat_chu"]["ngu_hanh"]
@@ -500,7 +510,7 @@ def _ngu_hanh(pt: dict, ds_o: list[dict]) -> list[dict]:
         ra.append({"hanh": h, "phan_tram": round(pt["ty_le_hanh"][h] * 100), "so_chu": sum(o["hanh"] == h for o in ds_o),
                    "dung": _dung(pt, h), "nhat_chu": h == nc, "nhieu": h == ls["ngu_hanh"]["nhieu_nhat"],
                    "thieu": h in ls["ngu_hanh"]["thieu"], "nhom": g,
-                   "y": _m("hanh_y").format(nc_hanh=_t("hanh", nc), hanh=_t("hanh", h), nhom_y=_nhom_y(g)),
+                   "y": _m("hanh_y").format(nc_hanh=_t("hanh", nc), hanh=_t("hanh", h), nhom_y=_nhom_y(g, lon)),
                    "cau_dung": _cau_dung_hanh(pt, _dung(pt, h), h)})
     return ra
 
@@ -528,7 +538,7 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None) -> dict:
     # `trich`: câu Tam Mệnh Thông Hội làm căn cứ bốn trụ (web hiện ở mục gập) — câu "ngày là … người vợ" chỉ cho người lớn
     # (TUOI-16), như mọi lời về người bạn đời của bản đồ.
     return {"phien_ban": PHIEN_BAN, "tuoi": tuoi, "nguoi_lon": lon, "tru": tru, "o": o,
-            "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o),
+            "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o, lon),
             "noi_bat": _noi_bat(pt, ds_o, lon), "trich": [t for t in _k("trich") or [] if lon or "妻" not in t["han"]], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
             "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}
 

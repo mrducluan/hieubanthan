@@ -11,7 +11,7 @@
    "muc": [
     {
      "tieu_de": "Cung Mệnh khác cung Thân ở điểm nào?",
-     "doan": "Cung Mệnh là gốc khí chất, còn cung Thân thường được đọc như nửa sau cuộc đời, khi đã trải việc. Cả hai cùng nằm trong lá số và hay đứng chung hoặc kề nhau. Xem Mệnh để biết phản ứng tự nhiên của bạn. Xem Thân để biết điều bạn nghiêng về khi đã có nhiều kinh nghiệm. Hai cung giống nhau thì nét tính cách khá đồng nhất, khác nhau thì thấy rõ sự đổi thay theo tuổi."
+     "doan": "Cung Mệnh là gốc khí chất, còn cung Thân thường được đọc như nửa sau cuộc đời, khi đã trải việc. Cung Thân luôn trùng một trong sáu cung: Mệnh, Phu Thê, Tài Bạch, Thiên Di, Quan Lộc, Phúc Đức; không bao giờ nằm ở cung kề Mệnh. Xem Mệnh để biết phản ứng tự nhiên của bạn. Xem Thân để biết điều bạn nghiêng về khi đã có nhiều kinh nghiệm. Hai cung giống nhau thì nét tính cách khá đồng nhất, khác nhau thì thấy rõ sự đổi thay theo tuổi."
     },
     {
      "tieu_de": "Ví dụ đọc cung Mệnh của một lá số giả định",
@@ -43,17 +43,17 @@
      [
       "Cung tam hợp",
       "Tài Bạch",
-      "Khí chất đối với cách kiếm tiền; người điềm tĩnh và người nóng tính thường kiếm và giữ tiền theo kiểu khác nhau."
+      "Khí chất và cách kiếm tiền; người điềm tĩnh và người nóng tính thường kiếm và giữ tiền theo kiểu khác nhau."
      ],
      [
       "Cung tam hợp",
       "Quan Lộc",
-      "Khí chất đối với cách làm việc; cho thấy vai trò và môi trường hợp với bạn."
+      "Khí chất và cách làm việc; cho thấy vai trò và môi trường hợp với bạn."
      ],
      [
       "Hai cung kề (giáp)",
       "Phụ Mẫu và Huynh Đệ",
-      "Với Phụ Mẫu: Người đi trước nuôi dạy đứng ngay trước khí chất của bạn; xem cách bạn tiếp nhận lời dạy. Với Huynh Đệ: Con người bạn đi liền quan hệ ngang hàng; xem bạn hợp tác với bạn bè, anh em thế nào."
+      "Với Phụ Mẫu: Người nuôi dạy và khí chất của bạn; xem cách bạn tiếp nhận lời dạy. Với Huynh Đệ: Con người bạn đi liền quan hệ ngang hàng; xem bạn hợp tác với bạn bè, anh em thế nào."
      ]
     ]
    },
@@ -70,7 +70,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Khi xem một lá số, sách xét cung Mệnh trước hết: sao ở đó sáng hay mờ, có Hoá tốt hay Hoá Kỵ. Kế đến là cung Thân, rồi mới tới Thiên Di, Tài Bạch và Quan Lộc."
     }
    ],
    "y_chinh": [
@@ -111,17 +111,17 @@
      [
       "Cung đối diện (xung chiếu)",
       "Nô Bộc",
-      "Huynh Đệ là bạn bè anh em gần gũi lâu năm, Nô Bộc là mạng lưới xã giao; so hai cung để biết bạn thân thiên về nhóm nào."
+      "Huynh Đệ là bạn bè anh em gần gũi lâu năm, Nô Bộc là mạng lưới xã giao; so hai cung để biết bạn nghiêng về nhóm nào hơn."
      ],
      [
       "Cung tam hợp",
       "Tật Ách",
-      "Quan hệ ngang hàng đối với nhịp nghỉ ngơi; bạn bè có giúp bạn nghỉ đúng lúc hay kéo bạn thức khuya."
+      "Quan hệ ngang hàng và nhịp nghỉ ngơi; bạn bè có giúp bạn nghỉ đúng lúc hay kéo bạn thức khuya."
      ],
      [
       "Cung tam hợp",
       "Điền Trạch",
-      "Anh em bạn thân đối với nhà cửa; ai hay ghé nhà, ai cùng chia chỗ ở hoặc tài sản chung."
+      "Anh em bạn thân và nhà cửa; ai hay ghé nhà, ai cùng chia chỗ ở hoặc tài sản chung."
      ],
      [
       "Hai cung kề (giáp)",
@@ -143,7 +143,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem cung này để biết anh em hoà hợp tới đâu. Năm nào Đẩu Quân (mốc tính tháng của năm) đi qua mà gặp sao tốt thì anh em hoà thuận cả năm; gặp sao khó thì dễ tranh cãi, nên nhường nhau hơn."
     }
    ],
    "y_chinh": [
@@ -157,7 +157,7 @@
    "muc": [
     {
      "tieu_de": "Cung Phu Thê xem người yêu, hôn nhân hay cả hai?",
-     "doan": "Cung Phu Thê nói về quan hệ đôi lứa nói chung, gồm người yêu và vợ chồng. Nó cho thấy bạn mong gì ở người bạn đời và dễ va chạm ở điểm nào. Cung không nói người kia tốt hay xấu, cũng không phán số lần kết hôn. Muốn xem hai người hợp nhau thế nào, cần thêm lá số của người kia."
+     "doan": "Cung Phu Thê nói về quan hệ đôi lứa nói chung, gồm người yêu và vợ chồng. Nó cho thấy bạn mong gì ở người bạn đời và dễ va chạm ở điểm nào. Cung không nói người kia tốt hay xấu; lá số chỉ nêu thế của mảng tình cảm kèm điều kiện, không phải việc đã định. Muốn xem hai người hợp nhau thế nào, cần thêm lá số của người kia."
     },
     {
      "tieu_de": "Ví dụ đọc cung Phu Thê của một lá số giả định",
@@ -189,12 +189,12 @@
      [
       "Cung tam hợp",
       "Thiên Di",
-      "Đôi lứa đối với việc đi xa; hai người hợp đi cùng nhau hay mỗi người hợp một môi trường."
+      "Đôi lứa và việc đi xa; hai người hợp đi cùng nhau hay mỗi người hợp một môi trường."
      ],
      [
       "Cung tam hợp",
       "Phúc Đức",
-      "Quan hệ đôi lứa đối với đời sống tinh thần; người bạn đời có làm bạn nhẹ lòng không."
+      "Quan hệ đôi lứa và đời sống tinh thần; người bạn đời có làm bạn nhẹ lòng không."
      ],
      [
       "Hai cung kề (giáp)",
@@ -206,7 +206,7 @@
    "hoi_dap": [
     {
      "hoi": "Cung Phu Thê có đoán được kết hôn mấy lần không?",
-     "dap": "Không. Cung Phu Thê chỉ cho thấy kiểu quan hệ bạn dễ có và điểm dễ va chạm. Số lần kết hôn phụ thuộc nhiều vào lựa chọn và hoàn cảnh, nên đoán là không đáng tin."
+     "dap": "Không đếm được số lần. Cung Phu Thê cho thấy kiểu quan hệ bạn dễ có, điểm dễ va chạm và thế của mảng tình cảm là bền lâu hay nhiều trắc trở. Đó là thế kèm điều kiện, không phải việc đã định; bền hay không còn do cách hai người đối xử với nhau."
     },
     {
      "hoi": "Chưa có người yêu thì xem cung Phu Thê làm gì?",
@@ -216,14 +216,14 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem cả cung này ở lá số gốc lẫn sao của từng năm. Đẩu Quân (mốc tính tháng của năm) đi qua gặp sao tốt thì vợ chồng yên ấm; gặp sao khó thì phải xem lại lá số gốc rồi mới nói nặng hay nhẹ."
     }
    ],
    "y_chinh": [
     "Cung Phu Thê: kỳ vọng và cách hành xử trong quan hệ đôi lứa",
     "Đọc cùng Quan Lộc (xung chiếu), Thiên Di, Phúc Đức",
     "Cho thấy điểm dễ va chạm, không phán tốt xấu",
-    "Không đoán số lần kết hôn"
+    "Nêu thế của mảng tình cảm, không phải việc đã định"
    ]
   },
   "cung-tu-nu": {
@@ -262,12 +262,12 @@
      [
       "Cung tam hợp",
       "Nô Bộc",
-      "Con cái, học trò đối với mạng lưới quanh bạn; cách bạn dìu dắt người trẻ trong nhóm của mình."
+      "Con cái, học trò và mạng lưới quanh bạn; cách bạn dìu dắt người trẻ trong nhóm của mình."
      ],
      [
       "Cung tam hợp",
       "Phụ Mẫu",
-      "Con cái đối với cha mẹ; cách bạn làm cha mẹ đang theo hay khác cách bạn được nuôi dạy."
+      "Con cái và cha mẹ; cách bạn làm cha mẹ đang theo hay khác cách bạn được nuôi dạy."
      ],
      [
       "Hai cung kề (giáp)",
@@ -289,7 +289,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách dặn xem chuyện con cái theo thứ tự: trước hết là sao trong cung, rồi cung đối diện, sau đó tới các cung tam hợp. Cung không có chính tinh thì đọc theo sao ở cung đối diện."
     }
    ],
    "y_chinh": [
@@ -335,12 +335,12 @@
      [
       "Cung tam hợp",
       "Quan Lộc",
-      "Công việc đối với thu nhập; nghề bạn đang làm có dẫn tới nguồn tiền hợp mong muốn hay không."
+      "Công việc và thu nhập; nghề bạn đang làm có dẫn tới nguồn tiền hợp mong muốn hay không."
      ],
      [
       "Cung tam hợp",
       "Mệnh",
-      "Khí chất đối với cách kiếm tiền; người điềm tĩnh và người nóng tính thường kiếm và giữ tiền theo kiểu khác nhau."
+      "Khí chất và cách kiếm tiền; người điềm tĩnh và người nóng tính thường kiếm và giữ tiền theo kiểu khác nhau."
      ],
      [
       "Hai cung kề (giáp)",
@@ -362,7 +362,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem Tài Bạch cùng lúc với Quan Lộc và Thiên Di, rồi nhìn thêm Phúc Đức vì hai cung đối nhau. Tháng nào gặp sao tốt thì tiền vào khá hơn; gặp sao khó thì dễ hao tiền và có lời qua tiếng lại."
     }
    ],
    "y_chinh": [
@@ -376,7 +376,7 @@
    "muc": [
     {
      "tieu_de": "Cung Tật Ách có cho biết mắc bệnh gì không?",
-     "doan": "Không. Cung Tật Ách chỉ cho thấy nhịp thân tâm và nơi bạn dễ tích căng thẳng. Cung này không nêu tên bệnh và không báo trước chuyện sẽ xảy ra. Sức khoẻ thật cần bác sĩ khám và xét nghiệm, bài này không thay lời bác sĩ. Hãy dùng cung này như lời nhắc ngủ đủ, nghỉ đúng lúc và đi khám định kỳ."
+     "doan": "Không. Cung Tật Ách chỉ cho thấy nhịp thân tâm và nơi bạn dễ tích căng thẳng. Cung này không nói bạn có bệnh gì và không báo trước chuyện sẽ xảy ra. Sức khoẻ thật cần bác sĩ khám và xét nghiệm, bài này không thay lời bác sĩ. Hãy dùng cung này như lời nhắc ngủ đủ, nghỉ đúng lúc và đi khám định kỳ."
     },
     {
      "tieu_de": "Ví dụ đọc cung Tật Ách của một lá số giả định",
@@ -408,12 +408,12 @@
      [
       "Cung tam hợp",
       "Điền Trạch",
-      "Nhịp sinh hoạt đối với nơi ở; không gian nhà có giúp bạn nghỉ ngơi và hồi sức không."
+      "Nhịp sinh hoạt và nơi ở; không gian nhà có giúp bạn nghỉ ngơi và hồi sức không."
      ],
      [
       "Cung tam hợp",
       "Huynh Đệ",
-      "Quan hệ ngang hàng đối với nhịp nghỉ ngơi; bạn bè có giúp bạn nghỉ đúng lúc hay kéo bạn thức khuya."
+      "Quan hệ ngang hàng và nhịp nghỉ ngơi; bạn bè có giúp bạn nghỉ đúng lúc hay kéo bạn thức khuya."
      ],
      [
       "Hai cung kề (giáp)",
@@ -435,14 +435,14 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách dặn xem sao ở cung Mệnh trước, sau đó mới xem sao ở cung Tật Ách sáng hay mờ, không đọc riêng một cung. Đây là cách xem của người xưa, không thay lời bác sĩ."
     }
    ],
    "y_chinh": [
     "Cung Tật Ách: nhịp thân tâm, nơi dễ tích căng thẳng",
     "Đọc cùng Phụ Mẫu (xung chiếu), Huynh Đệ, Điền Trạch",
     "Là lời nhắc nghỉ đúng lúc, đi khám định kỳ",
-    "Không nêu tên bệnh, không thay lời bác sĩ"
+    "Không nói bạn có bệnh gì, không thay lời bác sĩ"
    ]
   },
   "cung-thien-di": {
@@ -481,12 +481,12 @@
      [
       "Cung tam hợp",
       "Phúc Đức",
-      "Đi ra ngoài đối với bình an trong lòng; môi trường mới giúp bạn thư thả hay làm bạn xáo trộn."
+      "Đi ra ngoài và bình an trong lòng; môi trường mới giúp bạn thư thả hay làm bạn xáo trộn."
      ],
      [
       "Cung tam hợp",
       "Phu Thê",
-      "Đôi lứa đối với việc đi xa; hai người hợp đi cùng nhau hay mỗi người hợp một môi trường."
+      "Đôi lứa và việc đi xa; hai người hợp đi cùng nhau hay mỗi người hợp một môi trường."
      ],
      [
       "Hai cung kề (giáp)",
@@ -508,7 +508,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem Thiên Di ngay sau cung Mệnh và cung Thân, cùng nhóm với Tài Bạch và Quan Lộc. Năm gặp sao tốt thì đi lại, thay đổi được thuận; gặp sao khó thì ra ngoài dễ có lời qua tiếng lại."
     }
    ],
    "y_chinh": [
@@ -549,17 +549,17 @@
      [
       "Cung đối diện (xung chiếu)",
       "Huynh Đệ",
-      "Huynh Đệ là bạn bè anh em gần gũi lâu năm, Nô Bộc là mạng lưới xã giao; so hai cung để biết bạn thân thiên về nhóm nào."
+      "Huynh Đệ là bạn bè anh em gần gũi lâu năm, Nô Bộc là mạng lưới xã giao; so hai cung để biết bạn nghiêng về nhóm nào hơn."
      ],
      [
       "Cung tam hợp",
       "Phụ Mẫu",
-      "Mạng lưới đối với người đi trước; quanh bạn có người lớn tuổi hay cấp trên dẫn dắt không."
+      "Mạng lưới và người đi trước; quanh bạn có người lớn tuổi hay cấp trên dẫn dắt không."
      ],
      [
       "Cung tam hợp",
       "Tử Nữ",
-      "Con cái, học trò đối với mạng lưới quanh bạn; cách bạn dìu dắt người trẻ trong nhóm của mình."
+      "Con cái, học trò và mạng lưới quanh bạn; cách bạn dìu dắt người trẻ trong nhóm của mình."
      ],
      [
       "Hai cung kề (giáp)",
@@ -581,7 +581,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Thời xưa cung này nói về người làm, người giúp việc trong nhà; ngày nay đọc rộng ra bạn bè, đồng nghiệp. Sách ghi năm gặp sao tốt thì người dưới một lòng, gặp sao khó thì dễ sinh thị phi."
     }
    ],
    "y_chinh": [
@@ -627,12 +627,12 @@
      [
       "Cung tam hợp",
       "Mệnh",
-      "Khí chất đối với cách làm việc; cho thấy vai trò và môi trường hợp với bạn."
+      "Khí chất và cách làm việc; cho thấy vai trò và môi trường hợp với bạn."
      ],
      [
       "Cung tam hợp",
       "Tài Bạch",
-      "Công việc đối với thu nhập; nghề bạn đang làm có dẫn tới nguồn tiền hợp mong muốn hay không."
+      "Công việc và thu nhập; nghề bạn đang làm có dẫn tới nguồn tiền hợp mong muốn hay không."
      ],
      [
       "Hai cung kề (giáp)",
@@ -654,7 +654,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem Quan Lộc cùng nhóm với Tài Bạch và Thiên Di, ngay sau cung Mệnh và cung Thân. Lúc gặp sao tốt thì công việc và tiền cùng khá lên; gặp sao khó thì vất vả, chạy vạy nhiều hơn."
     }
    ],
    "y_chinh": [
@@ -668,7 +668,7 @@
    "muc": [
     {
      "tieu_de": "Cung Điền Trạch có xem được năm mua nhà không?",
-     "doan": "Không. Điền Trạch cho thấy nhu cầu về nơi an cư và cách bạn tích luỹ tài sản cố định. Cung này không chọn giúp năm mua nhà hay căn nhà cụ thể, vì còn tuỳ tài chính, pháp lý và thị trường. Với quyết định mua hay bán, nên hỏi chuyên gia và xem giấy tờ kỹ."
+     "doan": "Không. Điền Trạch cho thấy nhu cầu về nơi an cư và cách bạn tích luỹ tài sản cố định. Hệ thống chỉ gợi ý năm, tháng nên chú ý chuyện nhà cửa; không chốt năm mua, không chọn căn nhà cụ thể, vì còn tuỳ tài chính, pháp lý và thị trường. Với quyết định mua hay bán, nên hỏi chuyên gia và xem giấy tờ kỹ."
     },
     {
      "tieu_de": "Ví dụ đọc cung Điền Trạch của một lá số giả định",
@@ -700,12 +700,12 @@
      [
       "Cung tam hợp",
       "Huynh Đệ",
-      "Anh em bạn thân đối với nhà cửa; ai hay ghé nhà, ai cùng chia chỗ ở hoặc tài sản chung."
+      "Anh em bạn thân và nhà cửa; ai hay ghé nhà, ai cùng chia chỗ ở hoặc tài sản chung."
      ],
      [
       "Cung tam hợp",
       "Tật Ách",
-      "Nhịp sinh hoạt đối với nơi ở; không gian nhà có giúp bạn nghỉ ngơi và hồi sức không."
+      "Nhịp sinh hoạt và nơi ở; không gian nhà có giúp bạn nghỉ ngơi và hồi sức không."
      ],
      [
       "Hai cung kề (giáp)",
@@ -727,14 +727,14 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem cung này để biết sản nghiệp giữ được, thêm ra hay hao đi. Năm Đẩu Quân (mốc tính tháng của năm) đi qua gặp sao tốt thì nhà đất thêm ra; gặp sao khó thì dễ hao hụt."
     }
    ],
    "y_chinh": [
     "Cung Điền Trạch: nhà cửa, nơi ở, tài sản cố định",
     "Đọc cùng Tử Nữ (xung chiếu), Huynh Đệ, Tật Ách",
     "Khác Tài Bạch: Điền Trạch là tài sản, không phải dòng tiền",
-    "Không chọn năm mua nhà, cần hỏi chuyên gia"
+    "Chỉ gợi ý năm nên chú ý, không quyết thay chuyện mua nhà"
    ]
   },
   "cung-phuc-duc": {
@@ -773,12 +773,12 @@
      [
       "Cung tam hợp",
       "Phu Thê",
-      "Quan hệ đôi lứa đối với đời sống tinh thần; người bạn đời có làm bạn nhẹ lòng không."
+      "Quan hệ đôi lứa và đời sống tinh thần; người bạn đời có làm bạn nhẹ lòng không."
      ],
      [
       "Cung tam hợp",
       "Thiên Di",
-      "Đi ra ngoài đối với bình an trong lòng; môi trường mới giúp bạn thư thả hay làm bạn xáo trộn."
+      "Đi ra ngoài và bình an trong lòng; môi trường mới giúp bạn thư thả hay làm bạn xáo trộn."
      ],
      [
       "Hai cung kề (giáp)",
@@ -800,7 +800,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách xem Phúc Đức ngay sau nhóm Mệnh, Thân, Thiên Di, Tài Bạch, Quan Lộc, vì cung này đối diện Tài Bạch. Một bài phú trong sách còn dặn xem Phúc Đức trước tiên."
     }
    ],
    "y_chinh": [
@@ -846,17 +846,17 @@
      [
       "Cung tam hợp",
       "Tử Nữ",
-      "Con cái đối với cha mẹ; cách bạn làm cha mẹ đang theo hay khác cách bạn được nuôi dạy."
+      "Con cái và cha mẹ; cách bạn làm cha mẹ đang theo hay khác cách bạn được nuôi dạy."
      ],
      [
       "Cung tam hợp",
       "Nô Bộc",
-      "Mạng lưới đối với người đi trước; quanh bạn có người lớn tuổi hay cấp trên dẫn dắt không."
+      "Mạng lưới và người đi trước; quanh bạn có người lớn tuổi hay cấp trên dẫn dắt không."
      ],
      [
       "Hai cung kề (giáp)",
       "Phúc Đức và Mệnh",
-      "Với Phúc Đức: Bình an trong lòng và gia đình gốc; xem nếp nhà đầu đời nuôi nội tâm bạn ra sao. Với Mệnh: Người đi trước nuôi dạy đứng ngay trước khí chất của bạn; xem cách bạn tiếp nhận lời dạy."
+      "Với Phúc Đức: Bình an trong lòng và gia đình gốc; xem nếp nhà đầu đời nuôi nội tâm bạn ra sao. Với Mệnh: Người nuôi dạy và khí chất của bạn; xem cách bạn tiếp nhận lời dạy."
      ]
     ]
    },
@@ -873,7 +873,7 @@
    "trich_dan": [
     {
      "sach": "Tử Vi Đẩu Số Toàn Thư",
-     "nghia": "Sách chia lá số thành mười hai cung, mỗi cung ứng với một lĩnh vực đời sống, và dặn xem cung chính cùng cung đối diện và hai cung tam hợp."
+     "nghia": "Sách lấy sao Thái Dương chỉ cha, sao Thái Âm chỉ mẹ, xem hai sao ấy sáng hay mờ, rồi xem cùng các sao đóng trong cung Phụ Mẫu."
     }
    ],
    "y_chinh": [

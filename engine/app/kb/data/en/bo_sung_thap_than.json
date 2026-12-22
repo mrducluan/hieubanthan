@@ -119,7 +119,7 @@
     },
     {
      "hoi": "Is it a problem if no Friend is revealed in my chart?",
-     "dap": "It does not mean being alone. Check whether a branch hides a stem of the same kind and whether the Day Master is strong or weak; a strong Day Master without Friend is often easier to balance."
+     "dap": "Not showing on the surface does not mean it is missing. Check whether a branch hides a stem of the same kind and whether the Day Master is strong or weak; a strong Day Master without Friend is often easier to balance."
     },
     {
      "hoi": "What tends to happen in a year with a Friend stem?",
@@ -253,7 +253,7 @@
     },
     {
      "hoi": "Should I put money into a joint venture in a Rob Wealth year?",
-     "dap": "The books describe a Rob Wealth year as one with many offers to team up. There is no answer for every chart; look at whether the Day Master is strong or weak, and put the agreement in writing before investing."
+     "dap": "The old books are cautious about a Rob Wealth year because disputes over shares come up easily. There is no answer for every chart; look at whether the Day Master is strong or weak, and put the agreement in writing before investing."
     },
     {
      "hoi": "Is Rob Wealth a bad god?",
@@ -556,7 +556,7 @@
    "muc": [
     {
      "tieu_de": "What is Indirect Wealth, and where is it in a chart?",
-     "doan": "Indirect Wealth is the element the Day Master controls, with the same yin-yang; for example a Ren Day Master meeting Bing. Among the branches, Ren's Indirect Wealth sits in Si and hides in Yin. The books call it 'side wealth': money that is not regular, arriving through opportunities, deals and connections."
+     "doan": "Indirect Wealth is the element the Day Master controls, with the same yin-yang; for example a Ren Day Master meeting Bing. Among the branches, Ren's Indirect Wealth sits in Si and hides in Yin. The old books call it wealth shared by everyone; today it is usually read as money that is not regular, arriving through opportunities, deals and connections."
     },
     {
      "tieu_de": "How do people with Indirect Wealth tend to earn?",
@@ -676,7 +676,7 @@
     },
     {
      "sach": "San Ming Tong Hui",
-     "nghia": "This Ming-dynasty compendium separates direct wealth from side wealth: one is earned by effort, the other comes from outside and rises and falls unevenly."
+     "nghia": "This Ming-dynasty compendium draws a distinction: Direct Wealth is likened to property a wife brings into the marriage, while Indirect Wealth belongs to everyone, so what the book worries about most is siblings taking a share of it."
     }
    ],
    "y_chinh": [
@@ -795,11 +795,11 @@
    "hoi_dap": [
     {
      "hoi": "What does Direct Wealth mean in a woman's chart?",
-     "dap": "The old books do not take Direct Wealth as a woman's husband star. For women, Direct Wealth leans toward steady income and how money is managed."
+     "dap": "The old books read a woman's husband through Direct Officer, not Direct Wealth. So in a woman's chart, Direct Wealth is read first of all as how she earns and keeps her own money."
     },
     {
      "hoi": "Does lacking Direct Wealth mean being poor?",
-     "dap": "No. When no Direct Wealth is revealed, it only suggests that little income comes from a regular salary; many such people earn through projects or skills. Look at the hidden stems and the luck pillars."
+     "dap": "No. When no Direct Wealth is revealed, it only suggests that little income comes from a regular salary; money may come from projects or skills instead. Look at the hidden stems and the luck pillars."
     },
     {
      "hoi": "What is a Direct Wealth year usually like?",
@@ -934,7 +934,7 @@
     },
     {
      "hoi": "What about a weak chart with heavy Seven Killings?",
-     "dap": "The books describe it as a heavy load on a small frame: easily tense and worn out by work. The strength-balancing approach looks for Resource and Companions to support the self; the birth-month approach checks for Eating God to control it or Resource to transform it."
+     "dap": "San Ming Tong Hui compares it to a master with little strength who struggles to direct a powerful servant: easily tense and worn out by work. The strength-balancing approach looks for Resource and Companions to support the self; the birth-month approach checks for Eating God to control it or Resource to transform it."
     },
     {
      "hoi": "What to do in a Seven Killings year?",
@@ -1088,7 +1088,7 @@
     },
     {
      "sach": "Yuan Hai Zi Ping",
-     "nghia": "The book gathers Song-dynasty rhymed formulas for reading charts; Direct Officer is discussed as the god of rank and reputation, which should be kept clear and not mixed with Seven Killings."
+     "nghia": "The book discusses Direct Officer as the god of rank and reputation, which should be kept clear and not mixed with Seven Killings."
     }
    ],
    "y_chinh": [
@@ -1218,7 +1218,7 @@
     {
      "sach": "Zi Ping Zhen Quan",
      "chuong": "On Resource (Yin Shou)",
-     "nghia": "The book groups direct and indirect Resource together, both valued because they produce the self; when using Indirect Resource, look closely at how it presses on Eating God."
+     "nghia": "The book groups direct and indirect Resource together, both valued because they produce the self; when the self is already strong and Resource is heavy too, the book turns to Eating God and Hurting Officer to give the extra strength an outlet."
     },
     {
      "sach": "Yuan Hai Zi Ping",

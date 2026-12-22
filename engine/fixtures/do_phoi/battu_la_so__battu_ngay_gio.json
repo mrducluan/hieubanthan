@@ -1,0 +1,1229 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "battu_la_so",
+"cau": {
+"muc/Bính|Dần/y": [
+12,
+2,
+0
+],
+"muc/Bính|Dậu/ham_y": [
+3,
+0,
+0
+],
+"muc/Bính|Dậu/viec": [
+3,
+0,
+0
+],
+"muc/Bính|Dậu/y": [
+3,
+0,
+0
+],
+"muc/Bính|Hợi/ham_y": [
+13,
+2,
+0
+],
+"muc/Bính|Hợi/viec": [
+13,
+2,
+0
+],
+"muc/Bính|Hợi/y": [
+13,
+2,
+0
+],
+"muc/Bính|Mão/ham_y": [
+2,
+0,
+0
+],
+"muc/Bính|Mão/viec": [
+2,
+0,
+0
+],
+"muc/Bính|Mão/y": [
+2,
+0,
+0
+],
+"muc/Bính|Mùi/y": [
+12,
+3,
+0
+],
+"muc/Bính|Ngọ/ham_y": [
+11,
+4,
+0
+],
+"muc/Bính|Ngọ/viec": [
+11,
+4,
+0
+],
+"muc/Bính|Ngọ/y": [
+11,
+4,
+0
+],
+"muc/Bính|Sửu/ham_y": [
+9,
+0,
+0
+],
+"muc/Bính|Sửu/viec": [
+9,
+0,
+0
+],
+"muc/Bính|Sửu/y": [
+9,
+0,
+0
+],
+"muc/Bính|Thân/ham_y": [
+7,
+2,
+0
+],
+"muc/Bính|Thân/viec": [
+7,
+2,
+0
+],
+"muc/Bính|Thân/y": [
+7,
+2,
+0
+],
+"muc/Bính|Thìn/ham_y": [
+8,
+0,
+0
+],
+"muc/Bính|Thìn/viec": [
+8,
+0,
+0
+],
+"muc/Bính|Thìn/y": [
+8,
+0,
+0
+],
+"muc/Bính|Tuất/y": [
+12,
+2,
+0
+],
+"muc/Bính|Tý/y": [
+12,
+2,
+0
+],
+"muc/Bính|Tỵ/y": [
+10,
+0,
+0
+],
+"muc/Canh|Dần/ham_y": [
+8,
+2,
+0
+],
+"muc/Canh|Dần/viec": [
+8,
+2,
+0
+],
+"muc/Canh|Dần/y": [
+8,
+2,
+0
+],
+"muc/Canh|Dậu/y": [
+12,
+3,
+0
+],
+"muc/Canh|Hợi/ham_y": [
+4,
+0,
+0
+],
+"muc/Canh|Hợi/viec": [
+4,
+0,
+0
+],
+"muc/Canh|Hợi/y": [
+4,
+0,
+0
+],
+"muc/Canh|Mão/y": [
+2,
+1,
+0
+],
+"muc/Canh|Mùi/y": [
+9,
+1,
+0
+],
+"muc/Canh|Ngọ/y": [
+7,
+2,
+0
+],
+"muc/Canh|Sửu/ham_y": [
+8,
+1,
+0
+],
+"muc/Canh|Sửu/viec": [
+8,
+1,
+0
+],
+"muc/Canh|Sửu/y": [
+8,
+1,
+0
+],
+"muc/Canh|Thân/y": [
+5,
+0,
+0
+],
+"muc/Canh|Thìn/y": [
+8,
+0,
+0
+],
+"muc/Canh|Tuất/ham_y": [
+7,
+3,
+0
+],
+"muc/Canh|Tuất/viec": [
+7,
+3,
+0
+],
+"muc/Canh|Tuất/y": [
+7,
+3,
+0
+],
+"muc/Canh|Tý/ham_y": [
+5,
+0,
+0
+],
+"muc/Canh|Tý/viec": [
+5,
+0,
+0
+],
+"muc/Canh|Tý/y": [
+5,
+0,
+0
+],
+"muc/Canh|Tỵ/ham_y": [
+5,
+0,
+0
+],
+"muc/Canh|Tỵ/viec": [
+5,
+0,
+0
+],
+"muc/Canh|Tỵ/y": [
+5,
+0,
+0
+],
+"muc/Giáp|Dần/y": [
+11,
+1,
+0
+],
+"muc/Giáp|Dậu/y": [
+6,
+0,
+0
+],
+"muc/Giáp|Hợi/ham_y": [
+10,
+3,
+0
+],
+"muc/Giáp|Hợi/viec": [
+10,
+3,
+0
+],
+"muc/Giáp|Hợi/y": [
+10,
+3,
+0
+],
+"muc/Giáp|Mão/ham_y": [
+3,
+1,
+0
+],
+"muc/Giáp|Mão/viec": [
+3,
+1,
+0
+],
+"muc/Giáp|Mão/y": [
+3,
+1,
+0
+],
+"muc/Giáp|Mùi/y": [
+9,
+0,
+0
+],
+"muc/Giáp|Ngọ/ham_y": [
+3,
+0,
+0
+],
+"muc/Giáp|Ngọ/viec": [
+3,
+0,
+0
+],
+"muc/Giáp|Ngọ/y": [
+3,
+0,
+0
+],
+"muc/Giáp|Sửu/ham_y": [
+4,
+1,
+0
+],
+"muc/Giáp|Sửu/viec": [
+4,
+1,
+0
+],
+"muc/Giáp|Sửu/y": [
+4,
+1,
+0
+],
+"muc/Giáp|Thân/ham_y": [
+9,
+1,
+0
+],
+"muc/Giáp|Thân/viec": [
+9,
+1,
+0
+],
+"muc/Giáp|Thân/y": [
+9,
+1,
+0
+],
+"muc/Giáp|Thìn/y": [
+8,
+1,
+0
+],
+"muc/Giáp|Tuất/ham_y": [
+2,
+0,
+0
+],
+"muc/Giáp|Tuất/viec": [
+2,
+0,
+0
+],
+"muc/Giáp|Tuất/y": [
+2,
+0,
+0
+],
+"muc/Giáp|Tý/ham_y": [
+8,
+1,
+0
+],
+"muc/Giáp|Tý/viec": [
+8,
+1,
+0
+],
+"muc/Giáp|Tý/y": [
+8,
+1,
+0
+],
+"muc/Giáp|Tỵ/ham_y": [
+11,
+2,
+0
+],
+"muc/Giáp|Tỵ/viec": [
+11,
+2,
+0
+],
+"muc/Giáp|Tỵ/y": [
+11,
+2,
+0
+],
+"muc/Kỷ|Dần/y": [
+6,
+1,
+0
+],
+"muc/Kỷ|Dậu/ham_y": [
+10,
+0,
+0
+],
+"muc/Kỷ|Dậu/viec": [
+10,
+0,
+0
+],
+"muc/Kỷ|Dậu/y": [
+10,
+0,
+0
+],
+"muc/Kỷ|Hợi/ham_y": [
+2,
+1,
+0
+],
+"muc/Kỷ|Hợi/viec": [
+2,
+1,
+0
+],
+"muc/Kỷ|Hợi/y": [
+2,
+1,
+0
+],
+"muc/Kỷ|Mão/ham_y": [
+11,
+0,
+0
+],
+"muc/Kỷ|Mão/viec": [
+11,
+0,
+0
+],
+"muc/Kỷ|Mão/y": [
+11,
+0,
+0
+],
+"muc/Kỷ|Mùi/y": [
+5,
+0,
+0
+],
+"muc/Kỷ|Ngọ/y": [
+8,
+0,
+0
+],
+"muc/Kỷ|Sửu/y": [
+6,
+1,
+0
+],
+"muc/Kỷ|Thân/ham_y": [
+7,
+0,
+0
+],
+"muc/Kỷ|Thân/viec": [
+7,
+0,
+0
+],
+"muc/Kỷ|Thân/y": [
+7,
+0,
+0
+],
+"muc/Kỷ|Thìn/y": [
+9,
+2,
+0
+],
+"muc/Kỷ|Tuất/y": [
+4,
+1,
+0
+],
+"muc/Kỷ|Tý/y": [
+11,
+3,
+0
+],
+"muc/Kỷ|Tỵ/y": [
+10,
+1,
+0
+],
+"muc/Mậu|Dần/ham_y": [
+14,
+0,
+0
+],
+"muc/Mậu|Dần/viec": [
+14,
+0,
+0
+],
+"muc/Mậu|Dần/y": [
+14,
+0,
+0
+],
+"muc/Mậu|Dậu/ham_y": [
+4,
+0,
+0
+],
+"muc/Mậu|Dậu/viec": [
+4,
+0,
+0
+],
+"muc/Mậu|Dậu/y": [
+4,
+0,
+0
+],
+"muc/Mậu|Hợi/y": [
+10,
+1,
+0
+],
+"muc/Mậu|Mão/y": [
+10,
+0,
+0
+],
+"muc/Mậu|Mùi/ham_y": [
+6,
+0,
+0
+],
+"muc/Mậu|Mùi/viec": [
+6,
+0,
+0
+],
+"muc/Mậu|Mùi/y": [
+6,
+0,
+0
+],
+"muc/Mậu|Ngọ/ham_y": [
+6,
+2,
+0
+],
+"muc/Mậu|Ngọ/viec": [
+6,
+2,
+0
+],
+"muc/Mậu|Ngọ/y": [
+6,
+2,
+0
+],
+"muc/Mậu|Sửu/ham_y": [
+5,
+2,
+0
+],
+"muc/Mậu|Sửu/viec": [
+5,
+2,
+0
+],
+"muc/Mậu|Sửu/y": [
+5,
+2,
+0
+],
+"muc/Mậu|Thân/y": [
+10,
+3,
+0
+],
+"muc/Mậu|Thìn/y": [
+9,
+1,
+0
+],
+"muc/Mậu|Tuất/y": [
+11,
+2,
+0
+],
+"muc/Mậu|Tý/ham_y": [
+8,
+0,
+0
+],
+"muc/Mậu|Tý/viec": [
+8,
+0,
+0
+],
+"muc/Mậu|Tý/y": [
+8,
+0,
+0
+],
+"muc/Mậu|Tỵ/y": [
+8,
+0,
+0
+],
+"muc/Nhâm|Dần/y": [
+9,
+0,
+0
+],
+"muc/Nhâm|Dậu/ham_y": [
+13,
+2,
+0
+],
+"muc/Nhâm|Dậu/viec": [
+13,
+2,
+0
+],
+"muc/Nhâm|Dậu/y": [
+13,
+2,
+0
+],
+"muc/Nhâm|Hợi/y": [
+7,
+2,
+0
+],
+"muc/Nhâm|Mão/ham_y": [
+9,
+0,
+0
+],
+"muc/Nhâm|Mão/viec": [
+9,
+0,
+0
+],
+"muc/Nhâm|Mão/y": [
+9,
+0,
+0
+],
+"muc/Nhâm|Mùi/y": [
+5,
+1,
+0
+],
+"muc/Nhâm|Ngọ/y": [
+9,
+2,
+0
+],
+"muc/Nhâm|Sửu/y": [
+8,
+3,
+0
+],
+"muc/Nhâm|Thân/ham_y": [
+8,
+0,
+0
+],
+"muc/Nhâm|Thân/viec": [
+8,
+0,
+0
+],
+"muc/Nhâm|Thân/y": [
+8,
+0,
+0
+],
+"muc/Nhâm|Thìn/y": [
+6,
+3,
+0
+],
+"muc/Nhâm|Tuất/ham_y": [
+6,
+0,
+0
+],
+"muc/Nhâm|Tuất/viec": [
+6,
+0,
+0
+],
+"muc/Nhâm|Tuất/y": [
+6,
+0,
+0
+],
+"muc/Nhâm|Tý/ham_y": [
+7,
+0,
+0
+],
+"muc/Nhâm|Tý/viec": [
+7,
+0,
+0
+],
+"muc/Nhâm|Tý/y": [
+7,
+0,
+0
+],
+"muc/Nhâm|Tỵ/ham_y": [
+14,
+2,
+0
+],
+"muc/Nhâm|Tỵ/viec": [
+14,
+2,
+0
+],
+"muc/Nhâm|Tỵ/y": [
+14,
+2,
+0
+],
+"muc/Quý|Dần/ham_y": [
+11,
+1,
+0
+],
+"muc/Quý|Dần/viec": [
+11,
+1,
+0
+],
+"muc/Quý|Dần/y": [
+11,
+1,
+0
+],
+"muc/Quý|Dậu/ham_y": [
+10,
+1,
+0
+],
+"muc/Quý|Dậu/viec": [
+10,
+1,
+0
+],
+"muc/Quý|Dậu/y": [
+10,
+1,
+0
+],
+"muc/Quý|Hợi/y": [
+10,
+1,
+0
+],
+"muc/Quý|Mão/y": [
+8,
+1,
+0
+],
+"muc/Quý|Mùi/ham_y": [
+13,
+2,
+0
+],
+"muc/Quý|Mùi/viec": [
+7,
+2,
+0
+],
+"muc/Quý|Mùi/y": [
+7,
+2,
+0
+],
+"muc/Quý|Ngọ/y": [
+5,
+1,
+0
+],
+"muc/Quý|Sửu/ham_y": [
+6,
+0,
+0
+],
+"muc/Quý|Sửu/viec": [
+6,
+0,
+0
+],
+"muc/Quý|Sửu/y": [
+6,
+0,
+0
+],
+"muc/Quý|Thân/y": [
+7,
+0,
+0
+],
+"muc/Quý|Thìn/y": [
+8,
+2,
+0
+],
+"muc/Quý|Tuất/ham_y": [
+9,
+4,
+0
+],
+"muc/Quý|Tuất/viec": [
+9,
+4,
+0
+],
+"muc/Quý|Tuất/y": [
+9,
+4,
+0
+],
+"muc/Quý|Tý/y": [
+5,
+0,
+0
+],
+"muc/Quý|Tỵ/ham_y": [
+10,
+0,
+0
+],
+"muc/Quý|Tỵ/viec": [
+10,
+0,
+0
+],
+"muc/Quý|Tỵ/y": [
+10,
+0,
+0
+],
+"muc/Tân|Dần/y": [
+4,
+2,
+0
+],
+"muc/Tân|Dậu/ham_y": [
+9,
+2,
+0
+],
+"muc/Tân|Dậu/viec": [
+9,
+2,
+0
+],
+"muc/Tân|Dậu/y": [
+9,
+2,
+0
+],
+"muc/Tân|Hợi/ham_y": [
+6,
+1,
+0
+],
+"muc/Tân|Hợi/viec": [
+6,
+1,
+0
+],
+"muc/Tân|Hợi/y": [
+6,
+1,
+0
+],
+"muc/Tân|Mão/ham_y": [
+4,
+0,
+0
+],
+"muc/Tân|Mão/viec": [
+4,
+0,
+0
+],
+"muc/Tân|Mão/y": [
+4,
+0,
+0
+],
+"muc/Tân|Mùi/y": [
+14,
+2,
+0
+],
+"muc/Tân|Ngọ/ham_y": [
+10,
+2,
+0
+],
+"muc/Tân|Ngọ/viec": [
+10,
+2,
+0
+],
+"muc/Tân|Ngọ/y": [
+10,
+2,
+0
+],
+"muc/Tân|Sửu/ham_y": [
+10,
+1,
+0
+],
+"muc/Tân|Sửu/viec": [
+10,
+1,
+0
+],
+"muc/Tân|Sửu/y": [
+10,
+1,
+0
+],
+"muc/Tân|Thân/y": [
+9,
+0,
+0
+],
+"muc/Tân|Thìn/ham_y": [
+7,
+1,
+0
+],
+"muc/Tân|Thìn/viec": [
+7,
+1,
+0
+],
+"muc/Tân|Thìn/y": [
+7,
+1,
+0
+],
+"muc/Tân|Tuất/y": [
+11,
+2,
+0
+],
+"muc/Tân|Tý/y": [
+3,
+1,
+0
+],
+"muc/Tân|Tỵ/y": [
+11,
+4,
+0
+],
+"muc/Đinh|Dần/y": [
+12,
+3,
+0
+],
+"muc/Đinh|Dậu/y": [
+2,
+1,
+0
+],
+"muc/Đinh|Hợi/y": [
+6,
+0,
+0
+],
+"muc/Đinh|Mão/ham_y": [
+6,
+1,
+0
+],
+"muc/Đinh|Mão/viec": [
+6,
+1,
+0
+],
+"muc/Đinh|Mão/y": [
+6,
+1,
+0
+],
+"muc/Đinh|Mùi/y": [
+9,
+1,
+0
+],
+"muc/Đinh|Ngọ/y": [
+7,
+2,
+0
+],
+"muc/Đinh|Sửu/y": [
+3,
+0,
+0
+],
+"muc/Đinh|Thân/ham_y": [
+7,
+1,
+0
+],
+"muc/Đinh|Thân/viec": [
+7,
+1,
+0
+],
+"muc/Đinh|Thân/y": [
+7,
+1,
+0
+],
+"muc/Đinh|Thìn/y": [
+2,
+0,
+0
+],
+"muc/Đinh|Tuất/ham_y": [
+6,
+0,
+0
+],
+"muc/Đinh|Tuất/viec": [
+6,
+0,
+0
+],
+"muc/Đinh|Tuất/y": [
+6,
+0,
+0
+],
+"muc/Đinh|Tý/ham_y": [
+9,
+0,
+0
+],
+"muc/Đinh|Tý/viec": [
+9,
+0,
+0
+],
+"muc/Đinh|Tý/y": [
+9,
+0,
+0
+],
+"muc/Đinh|Tỵ/ham_y": [
+5,
+1,
+0
+],
+"muc/Đinh|Tỵ/viec": [
+5,
+1,
+0
+],
+"muc/Đinh|Tỵ/y": [
+5,
+1,
+0
+],
+"muc/Ất|Dần/ham_y": [
+12,
+2,
+0
+],
+"muc/Ất|Dần/viec": [
+12,
+2,
+0
+],
+"muc/Ất|Dần/y": [
+12,
+2,
+0
+],
+"muc/Ất|Dậu/ham_y": [
+7,
+0,
+0
+],
+"muc/Ất|Dậu/viec": [
+7,
+0,
+0
+],
+"muc/Ất|Dậu/y": [
+7,
+0,
+0
+],
+"muc/Ất|Hợi/ham_y": [
+2,
+0,
+0
+],
+"muc/Ất|Hợi/viec": [
+2,
+0,
+0
+],
+"muc/Ất|Hợi/y": [
+2,
+0,
+0
+],
+"muc/Ất|Mão/y": [
+10,
+2,
+0
+],
+"muc/Ất|Mùi/ham_y": [
+13,
+1,
+0
+],
+"muc/Ất|Mùi/viec": [
+13,
+1,
+0
+],
+"muc/Ất|Mùi/y": [
+13,
+1,
+0
+],
+"muc/Ất|Ngọ/y": [
+10,
+0,
+0
+],
+"muc/Ất|Sửu/y": [
+7,
+1,
+0
+],
+"muc/Ất|Thân/y": [
+5,
+0,
+0
+],
+"muc/Ất|Thìn/ham_y": [
+10,
+0,
+0
+],
+"muc/Ất|Thìn/viec": [
+10,
+0,
+0
+],
+"muc/Ất|Thìn/y": [
+10,
+0,
+0
+],
+"muc/Ất|Tuất/ham_y": [
+12,
+0,
+0
+],
+"muc/Ất|Tuất/viec": [
+12,
+0,
+0
+],
+"muc/Ất|Tuất/y": [
+12,
+0,
+0
+],
+"muc/Ất|Tý/ham_y": [
+9,
+2,
+0
+],
+"muc/Ất|Tý/viec": [
+9,
+2,
+0
+],
+"muc/Ất|Tý/y": [
+9,
+2,
+0
+],
+"muc/Ất|Tỵ/ham_y": [
+9,
+2,
+0
+],
+"muc/Ất|Tỵ/viec": [
+9,
+2,
+0
+],
+"muc/Ất|Tỵ/y": [
+9,
+2,
+0
+]
+},
+"ngan": 360,
+"so_la": 1000,
+"so_tre": 150
+}

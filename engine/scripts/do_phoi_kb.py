@@ -45,10 +45,19 @@ BO_CHAY = {
              "sao_han_kb.json", "tuvi_trung_chau_cung.json", "tuvi_trung_chau_60_tinh_he.json",
              "tuvi_phi_hoa_luong_672.json", "tuvi_tu_van_thai_tue.json", *GOC_TUVI],
     "battu": ["battu_doi_song_kb.json", "battu_luan_hoi_kb.json", "battu_trich_thien_tuy_bo_chu.json",
-              "battu_thien_ly_menh_cao.json"],
+              "battu_thien_ly_menh_cao.json", "battu_dieu_hau.json"],
     # Kho gốc Tử vi còn hiện ở hai nơi khác bài luận: lá số (nghĩa sao, cách cục, câu sách) và trang kiến thức.
-    "tuvi_la_so": list(GOC_TUVI),
-    "tuvi_trang": list(GOC_TUVI),
+    "tuvi_la_so": [*GOC_TUVI, "tuvi_cung_sao_menh_kb.json"],
+    "tuvi_trang": [*GOC_TUVI, "bo_sung_sao.json", "bo_sung_cung.json", "bo_sung_hoa_cung.json", "tuvi_co_thu.json",
+                   "su_kien_kb.json"],
+    # DUYET-12: nơi hiện riêng của phần còn lại hai mảng Tử vi, Bát tự — bản đồ tương tác, lá số hai người, lá số Bát tự,
+    # trang kiến thức Bát tự, công cụ cho chủ doanh nghiệp (người mẫu + giờ sinh của bộ lá chuẩn, ghép có hạt giống).
+    "tuvi_ban_do": ["tuvi_ban_do_kb.json"],
+    "tuvi_hai_nguoi": ["tuvi_hai_nguoi_kb.json"],
+    "battu_la_so": ["battu_ngay_gio.json", "battu_dieu_hau.json"],
+    "battu_ban_do": ["battu_ban_do_kb.json"],
+    "battu_trang": ["bo_sung_nhat_chu.json", "bo_sung_thap_than.json"],
+    "doanh_chu": ["doanh_chu_lich_kb.json", "doanh_chu_quan_ly_kb.json", "doanh_chu_gop_von_kb.json"],
     # DUYET-3b: hỏi đáp — chạy lại đúng các lượt hỏi đáp của golden đầu ra (`tests/_dau_ra.py`: mọi câu có nhãn trong kho
     # câu hỏi, hồ sơ xoay vòng), mỗi câu trả lời là một "bài".
     "tuvi_hoi": [*GOC_TUVI, "tuvi_sach_ghi.json", "tuvi_luan_hoi_kb.json", "tuvi_doi_song_kb.json", "chu_y_kb.json",
@@ -80,7 +89,11 @@ for _m, _ten in MANG_MOI.items():
 
 TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự", "tuvi_la_so": "Lá số Tử vi (an sao)",
           "tuvi_trang": "Trang kiến thức Tử vi (mỗi trang là một bài)",
-          "tuvi_hoi": "Hỏi đáp Tử vi (mỗi câu trả lời là một bài)", "battu_hoi": "Hỏi đáp Bát tự (mỗi câu trả lời là một bài)"}
+          "tuvi_hoi": "Hỏi đáp Tử vi (mỗi câu trả lời là một bài)", "battu_hoi": "Hỏi đáp Bát tự (mỗi câu trả lời là một bài)",
+          "tuvi_ban_do": "Bản đồ 12 cung Tử vi", "tuvi_hai_nguoi": "Xem lá số 2 người (người kia ghép có hạt giống)",
+          "battu_la_so": "Lá số Bát tự", "battu_ban_do": "Bản đồ lá số Bát tự",
+          "battu_trang": "Trang kiến thức Bát tự (mỗi trang là một bài)",
+          "doanh_chu": "Công cụ chủ doanh nghiệp (đội ngũ, bản cá nhân, lịch 12 tháng, góp vốn)"}
 for _m, _ten in MANG_MOI.items():
     TEN_BO[_m] = {"thanso": "Thần số — bài xem của một người (luận giải, tổng hợp, bản đồ con số, Chaldea, Phillips, nỗi đau, "
                             "hôm nay, tuần, chu kỳ)",
@@ -92,6 +105,7 @@ for _m, _ten in MANG_MOI.items():
     if _m in HOI_MANG:
         TEN_BO[f"{_m}_hoi"] = f"Hỏi đáp {_ten} (mỗi câu trả lời là một bài)"
 # Loại trang kiến thức dựng từ kho gốc Tử vi.
+LOAI_TRANG_BATTU = ("nhat_chu", "thap_than")
 LOAI_TRANG_TUVI = ("sao", "cung", "sao_cung", "hoa_cung", "co_thu")
 
 
@@ -302,15 +316,70 @@ def nguon_moi(bo: str, la: list[tuple[dt.date, int, str]]):
                     _goi(client, "/v1/chi-tay/doc", ct)]), tuoi(d) < 16
 
 
+QUAN_HE_HAI = ("nguoi_yeu", "vo_chong", "ban_be", "dong_nghiep", "doi_tac", "sep", "cha_me_con", "gia_dinh")
+
+
+def nguon_api(bo: str, la: list[tuple[dt.date, int, str]]):
+    """DUYET-12: bản đồ, lá số hai người, lá số Bát tự, công cụ chủ doanh nghiệp — gọi qua API như web."""
+    import random  # noqa: PLC0415
+    dr, client = _khach()
+    xem = NGAY_XEM.isoformat()
+
+    def gio(ti: int) -> str:
+        return "00:30" if ti == 0 else "23:30" if ti == 12 else f"{2 * ti:02d}:00"
+
+    def ls(d, ti, gt):
+        return {"birth_date": d.isoformat(), "birth_time": gio(ti), "gender": gt, "vung": "north"}
+
+    def nguoi(d, ti, gt, **k):
+        return {"ngay": d.day, "thang": d.month, "nam": d.year, "gioi_tinh": gt, **({"gio": gio(ti)} if ti % 2 else {}), **k}
+
+    with dr.dong_bang():
+        if bo == "doanh_chu":
+            la = [x for x in la if tuoi(x[0]) >= 18 and x[0].year >= 1930]      # người đi làm; API nhận từ 1930
+        for i, (d, ti, gt) in enumerate(la):
+            rd = random.Random(f"{bo}:{i}")
+            if bo in ("tuvi_ban_do", "battu_ban_do"):
+                duong = f"/v1/{bo.split('_')[0]}/ban-do"
+                yield f"{d} {gt}", (lambda x=ls(d, ti, gt), duong=duong: _goi(client, duong, {"la_so": x, "ngay_xem": xem})), \
+                    tuoi(d) < 16
+            elif bo == "battu_la_so":
+                yield f"{d} {gt}", (lambda x=ls(d, ti, gt): _goi(client, "/v1/battu/la-so", x)), tuoi(d) < 16
+            elif bo == "tuvi_hai_nguoi":
+                d2, ti2, gt2 = rd.choice(la)
+                kia = {"birth_date": d2.isoformat(), "gender": gt2,
+                       **({"birth_time": gio(ti2), "noi_sinh": "ha-noi", "vung": "north"} if i % 2 else {})}
+                yield f"{d}+{d2}", (lambda x=ls(d, ti, gt), kia=kia, q=QUAN_HE_HAI[i % 8]: _goi(
+                    client, "/v1/tuvi/hop-tham", {"la_so": x, "nguoi_kia": kia, "quan_he": q})), tuoi(d) < 16
+            else:
+                ban = [rd.choice(la) for _ in range(rd.randint(1, 6))]
+                than = {"ong_chu": nguoi(d, ti, gt, ten="Chủ", dong_y_tu_nguyen=True), "nam_xem": NGAY_XEM.year,
+                        "doi_ngu": [nguoi(*x, ten=f"Bạn {j}", dong_y_tu_nguyen=True) for j, x in enumerate(ban)],
+                        "cam_ket_thoa_thuan": True}
+                mt = ("tang_truong", "ky_ket", "giu_tien", "ra_mat")[i % 4]
+                gv = [{k: v for k, v in nguoi(*x, dong_y_tu_nguyen=True).items() if k != "gio"} for x in [(d, ti, gt), *ban[:3]]]
+                gv += [gv[0]] if len(gv) < 2 else []
+                yield f"{d} {gt}", (lambda than=than, me=nguoi(d, ti, gt), mt=mt, gv=gv: [
+                    _goi(client, "/v1/doanh-chu/doi-ngu", than),
+                    _goi(client, "/v1/doanh-chu/ca-nhan", {**me, "nam_xem": NGAY_XEM.year}),
+                    _goi(client, "/v1/doanh-chu/lich-12-thang", {**me, "muc_tieu": mt}),
+                    _goi(client, "/v1/doanh-chu/gop-von", {"sang_lap": gv, "cam_ket_thoa_thuan": True,
+                                                          "nam_xem": NGAY_XEM.year}),
+                    *([_goi(client, "/v1/doanh-chu/tinh-huong")] if i == 0 else [])]), False
+
+
 def nguon(bo: str, la: list[tuple[dt.date, int, str]]):
     """→ (nhãn để báo lỗi, hàm dựng đầu ra, có phải bài cho trẻ) cho từng "bài" của bộ chạy."""
     if bo.partition("_")[0] in MANG_MOI:
         yield from nguon_moi(bo, la)
         return
-    if bo == "tuvi_trang":
+    if bo in ("tuvi_ban_do", "tuvi_hai_nguoi", "battu_la_so", "battu_ban_do", "doanh_chu"):
+        yield from nguon_api(bo, la)
+        return
+    if bo in ("tuvi_trang", "battu_trang"):
         from app.kb import trang
         for t in trang.danh_sach():
-            if t["loai"] in LOAI_TRANG_TUVI:
+            if t["loai"] in (LOAI_TRANG_TUVI if bo == "tuvi_trang" else LOAI_TRANG_BATTU):
                 yield f"{t['loai']}/{t['slug']}", (lambda t=t: trang.lay(t["loai"], t["slug"])), False
         return
     if bo in ("tuvi_hoi", "battu_hoi"):

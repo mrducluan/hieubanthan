@@ -1,0 +1,169 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "doanh_chu",
+"cau": {
+"bt_muc/can_bang": [
+428,
+0,
+0
+],
+"bt_muc/can_chu_dong": [
+269,
+0,
+0
+],
+"bt_muc/thuan": [
+370,
+0,
+0
+],
+"canh_bao_chung": [
+832,
+0,
+0
+],
+"cap/giam_doc": [
+0,
+0,
+0
+],
+"cap/truong_nhom": [
+0,
+0,
+0
+],
+"chu_y/can_bang": [
+832,
+0,
+0
+],
+"chu_y/day_manh": [
+721,
+0,
+0
+],
+"chu_y/phong_thu": [
+35,
+0,
+0
+],
+"khong_co_dm": [
+111,
+0,
+0
+],
+"khong_co_pt": [
+797,
+0,
+0
+],
+"muc_tieu/giu_tien/mo_ta": [
+208,
+0,
+0
+],
+"muc_tieu/ky_ket/mo_ta": [
+208,
+0,
+0
+],
+"muc_tieu/ra_mat/mo_ta": [
+208,
+0,
+0
+],
+"muc_tieu/ra_mat/ten": [
+208,
+0,
+0
+],
+"muc_tieu/tang_truong/mo_ta": [
+208,
+0,
+0
+],
+"nen_lam/day_manh/giu_tien": [
+186,
+0,
+0
+],
+"nen_lam/day_manh/ky_ket": [
+181,
+0,
+0
+],
+"nen_lam/day_manh/ra_mat": [
+176,
+0,
+0
+],
+"nen_lam/day_manh/tang_truong": [
+178,
+0,
+0
+],
+"ranh_gioi": [
+832,
+0,
+0
+],
+"thang_ca_nhan/1": [
+832,
+0,
+0
+],
+"thang_ca_nhan/2": [
+832,
+0,
+0
+],
+"thang_ca_nhan/3": [
+832,
+0,
+0
+],
+"thang_ca_nhan/4": [
+832,
+0,
+0
+],
+"thang_ca_nhan/5": [
+832,
+0,
+0
+],
+"thang_ca_nhan/6": [
+832,
+0,
+0
+],
+"thang_ca_nhan/7": [
+832,
+0,
+0
+],
+"thang_ca_nhan/8": [
+832,
+0,
+0
+],
+"thang_ca_nhan/9": [
+832,
+0,
+0
+],
+"thieu_gio": [
+404,
+0,
+0
+],
+"tong_quan": [
+832,
+0,
+0
+]
+},
+"ngan": 8,
+"so_la": 832,
+"so_tre": 0
+}

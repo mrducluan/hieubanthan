@@ -40,6 +40,7 @@ xem là KB thừa hay engine thiếu nhánh.
 | `battu_luan_hoi_kb.json` | 104 | 100 | 4 | 0 | 0 | 55 câu | 51 | 104 |
 | `battu_trich_thien_tuy_bo_chu.json` | 113 | 19 | 26 | 0 | 68 | 24 câu | 169 | 38 |
 | `battu_thien_ly_menh_cao.json` | 41 | 21 | 7 | 4 | 9 | 16 câu | 11 | 28 |
+| `battu_dieu_hau.json` | 170 | 0 | 159 | 11 | 0 | 116 câu | 367 | 170 |
 
 ### Hộp bị bộ lọc Tầng 2 bỏ lúc chạy — bài người lớn: 0 lượt, 0 loại hộp
 
@@ -51,6 +52,7 @@ xem là KB thừa hay engine thiếu nhánh.
 |---|---|---|---|---|---|---|---|---|
 | `tuvi_kb.json` | 618 | 340 | 0 | 0 | 278 | 102 câu | 290 | — |
 | `tuvi_cach_cuc.json` | 375 | 115 | 230 | 19 | 11 | 126 câu | 277 | — |
+| `tuvi_cung_sao_menh_kb.json` | 6 | 5 | 0 | 0 | 1 | 3 câu | 3 | — |
 
 ## Trang kiến thức Tử vi (mỗi trang là một bài) — 243 bài (0 bài cho trẻ chưa đủ 16 tuổi)
 
@@ -58,6 +60,51 @@ xem là KB thừa hay engine thiếu nhánh.
 |---|---|---|---|---|---|---|---|---|
 | `tuvi_kb.json` | 618 | 28 | 223 | 113 | 254 | 196 câu | 290 | — |
 | `tuvi_cach_cuc.json` | 375 | 1 | 25 | 64 | 285 | 39 câu | 277 | — |
+| `bo_sung_sao.json` | 476 | 56 | 25 | 395 | 0 | 28 câu | 126 | — |
+| `bo_sung_cung.json` | 288 | 12 | 61 | 215 | 0 | 12 câu | 132 | — |
+| `bo_sung_hoa_cung.json` | 2106 | 716 | 110 | 1280 | 0 | 546 câu | 1062 | — |
+| `tuvi_co_thu.json` | 373 | 1 | 68 | 215 | 89 | 170 câu | 551 | — |
+| `su_kien_kb.json` | 15 | 8 | 0 | 0 | 7 | 5 câu | 30 | — |
+
+## Bản đồ 12 cung Tử vi — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `tuvi_ban_do_kb.json` | 72 | 66 | 0 | 0 | 6 | 38 câu | 62 | — |
+
+## Xem lá số 2 người (người kia ghép có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `tuvi_hai_nguoi_kb.json` | 299 | 135 | 154 | 4 | 6 | 126 câu | 15 | — |
+
+## Lá số Bát tự — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `battu_ngay_gio.json` | 244 | 0 | 204 | 40 | 0 | 158 câu | 360 | — |
+| `battu_dieu_hau.json` | 170 | 0 | 48 | 2 | 120 | 35 câu | 366 | — |
+
+## Bản đồ lá số Bát tự — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `battu_ban_do_kb.json` | 129 | 107 | 7 | 0 | 15 | 51 câu | 61 | — |
+
+## Trang kiến thức Bát tự (mỗi trang là một bài) — 20 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `bo_sung_nhat_chu.json` | 434 | 434 | 0 | 0 | 0 | 139 câu | 444 | — |
+| `bo_sung_thap_than.json` | 245 | 245 | 0 | 0 | 0 | 149 câu | 569 | — |
+
+## Công cụ chủ doanh nghiệp (đội ngũ, bản cá nhân, lịch 12 tháng, góp vốn) — 832 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `doanh_chu_lich_kb.json` | 32 | 29 | 1 | 0 | 2 | 16 câu | 8 | — |
+| `doanh_chu_quan_ly_kb.json` | 154 | 134 | 14 | 6 | 0 | 71 câu | 22 | — |
+| `doanh_chu_gop_von_kb.json` | 23 | 20 | 1 | 0 | 2 | 13 câu | 6 | — |
 
 ## Hỏi đáp Tử vi (mỗi câu trả lời là một bài) — 1556 bài (0 bài cho trẻ chưa đủ 16 tuổi)
 

@@ -458,6 +458,13 @@ DUYET: dict[str, dict] = {
                     ("tarot_greer_nguoc.json", "; nhãn da_doi_chieu_sach_goc trong tệp chưa có ghi nhận ai / ngày đối chiếu"))},
     # DUYET-8 (#539) Thần số: vòng 1 sáu lượt hai vai, vòng 2 phản biện + tìm bằng chứng (báo cáo 2026-12-thanso.md); ba tệp
     # không có câu đổi (thanso_chi_so_phu, thanso_noi_dau, thanso_do_thi) Claude đọc lại toàn bộ chuỗi hiện ở DUYET-11.
+    **{f: _uq("2026-12-22", "docs/soat/2026-12-tuvi-battu-con-lai.md", "duyet11", "DUYET-12: soát hai vai, phản biện, tìm bằng chứng")
+       for f in (
+        "battu_ngay_gio.json", "battu_dieu_hau.json", "battu_ban_do_kb.json", "bo_sung_nhat_chu.json",
+        "bo_sung_thap_than.json", "doanh_chu_lich_kb.json", "doanh_chu_quan_ly_kb.json", "doanh_chu_gop_von_kb.json",
+        "tuvi_co_thu.json", "tuvi_tan_bien_nam_phai.json", "tuvi_ban_do_kb.json", "tuvi_hai_nguoi_kb.json",
+        "tuvi_cung_sao_menh_kb.json", "su_kien_kb.json", "bo_sung_sao.json", "bo_sung_cung.json",
+        "bo_sung_hoa_cung.json")},
     **{f: _uq("2026-12-21", "docs/soat/2026-12-thanso.md", "duyet11", "DUYET-8: soát hai vai (người xem + chuyên gia)")
        for f in ("thanso_meanings.json", "thanso_depth.json", "thanso_chaldean.json", "thanso_cap_so.json",
                  "thanso_chi_so_phu.json", "thanso_bieu_do.json", "thanso_chan_dung.json", "thanso_linh_vuc.json",

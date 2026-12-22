@@ -13,7 +13,6 @@ from app import ngon_ngu
 from app.calc import doanh_chu as dc
 from app.kb import nap
 from app.kb import ten as ten_kb
-from app.kb.loi import danh_sach
 
 _TEP = "doanh_chu_gop_von_kb.json"
 THU_TU_LAM = ("mo_thi_truong", "kiem_soat_tai_chinh", "van_hanh")
@@ -67,10 +66,9 @@ def phan_tich(sang_lap: list[dict], nam_xem: int) -> dict:
     return {
         "nam_xem": nam_xem,
         "tong_quan": {"nhan": tq["nhan"], "tom_tat": tq["tom_tat"].format(
-            khau=danh_sach([x["ten"].lower() for x in khau]) if khau else "")},
+            khau="; ".join(x["ten"].lower() for x in khau))},      # tên khâu đã có dấu phẩy
         "phan_vai": phan_vai,
         "khau_con_trong": khau,
         "dieu_le_goi_y": dieu_le,
         "ranh_gioi_phap_ly": k["ranh_gioi"],
-        "nguon": k.get("_nguon", "") if vi else "",
     }

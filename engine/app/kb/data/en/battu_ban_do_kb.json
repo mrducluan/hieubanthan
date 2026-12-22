@@ -4,14 +4,16 @@
     "0": {
       "ten": "year pillar",
       "tang": "Root",
-      "y": "your roots: grandparents, parents, the household you grew up in",
+      "y": "grandparents, parents, the household you grew up in",
       "ngan": "your roots"
     },
     "1": {
       "ten": "month pillar",
       "tang": "Sprout",
       "y": "parents, siblings, peers; where you grew up, then studied and worked",
-      "ngan": "parents, siblings and work"
+      "ngan": "parents, siblings and work",
+      "y_tre": "parents, siblings and classmates; where you grow up and go to school",
+      "ngan_tre": "parents, siblings and school"
     },
     "2": {
       "ten": "day pillar",
@@ -58,27 +60,32 @@
     "Tỷ Kiếp": {
       "y": "independence and peers",
       "nguoi_tre": "siblings and friends",
-      "ngan": "Peers, independence"
+      "ngan": "Peers, independence",
+      "y_tre": "independence and friends your own age"
     },
     "Ấn": {
       "y": "support, learning and protectors",
       "nguoi_tre": "mother and teachers",
-      "ngan": "Learning, support"
+      "ngan": "Learning, support",
+      "y_tre": "learning and the people who look after you"
     },
     "Thực Thương": {
       "y": "expression, output and creativity",
-      "nguoi_tre": "talents and things you make yourself",
-      "ngan": "Creating, expressing"
+      "nguoi_tre": "younger siblings and younger children",
+      "ngan": "Creating, expressing",
+      "y_tre": "speaking up, making things, creativity"
     },
     "Tài": {
       "y": "money and earning",
-      "nguoi_tre": "father and spending money",
-      "ngan": "Money"
+      "nguoi_tre": "father",
+      "ngan": "Money",
+      "y_tre": "how you look after your things and pocket money"
     },
     "Quan Sát": {
       "y": "rules, pressure and authority",
-      "nguoi_tre": "teachers and routines",
-      "ngan": "Work, standing"
+      "nguoi_tre": "teachers and the people who keep order",
+      "ngan": "Work, standing",
+      "y_tre": "rules, discipline and what teachers expect"
     }
   },
   "nguoi": {
@@ -133,7 +140,7 @@
     "tang_can": "Inside {chi} there is also {ds}.",
     "tang_mot": "{can} ({nhom_y})",
     "lap": "{chu} appears {n} times in the chart, so what it carries is a strong trait of yours.",
-    "ts": "{chu} also carries the note \"{tieu_de}\": {y}",
+    "ts": "{chu} also adds another trait: {y}",
     "dung": {
       "them": "Both readings see you needing more {hanh}: {chu} is a source of support for you.",
       "mot_them": "The {cach} reading sees you needing more {hanh}, so {chu} helps you; the other reading does not say so.",
@@ -151,7 +158,6 @@
     "dang_o": " You are in this span now.",
     "da_qua": " This span is behind you.",
     "chua_toi": " This span is still ahead.",
-    "duoi_ngay": "{chu} is the bottom character of the day pillar: the place of your partner.",
     "sao_phoi": "For a {gioi}, {chu} also plays the role of the partner: it shows the kind of person you tend to meet and how the two of you bond.",
     "gioi": {
       "nam": "man",
@@ -168,11 +174,11 @@
       "trung": "repeats"
     },
     "nam_ve": {
-      "hop": "matters of {ngan} are drawn closer",
+      "hop": "matters of {ngan} gain a closer bond",
       "xung": "matters of {ngan} shift and change",
       "hinh": "matters of {ngan} need more patience",
       "hai": "matters of {ngan} can miss expectations unless spelled out",
-      "pha": "matters of {ngan} may pause midway",
+      "pha": "matters of {ngan} may get interrupted",
       "trung": "matters of {ngan} come up again and get clearer"
     },
     "ts_tru": "Symbolic stars in the {tru}: {ds}",
@@ -196,7 +202,8 @@
       "mot_bot": "The {cach} reading says {hanh} is already heavy for you; the other doesn't.",
       "nguoc": "The two readings disagree about {hanh}: check it against what you have lived through."
     },
-    "nam_muc": " Overall level that year: {muc}."
+    "nam_muc": " Overall level that year: {muc}.",
+    "noi_mat_khac": "With the same {chu_kia} in {tru_kia}, there is another side: {y}"
   },
   "cap": {
     "hop": {
@@ -216,7 +223,7 @@
       "23": "you and those after you often move at different paces. Make time to listen to each other and avoid imposing your way."
     },
     "hinh": {
-      "01": "your roots and the place you grew up rub quietly; some things at home were never said. Untangle small things one at a time instead of letting them pile up.",
+      "01": "your roots and the place you grew up rub quietly; some things at home may have gone unsaid. Untangle small things one at a time instead of letting them pile up.",
       "02": "you tend to be hard on yourself by your family's standards. Set your own standard, one that fits you.",
       "03": "expectations from your roots can weigh on those who come after you. Put expectations into words and listen to the reply.",
       "12": "work and home rub lightly but for a long time. Keep work hours and home hours clearly apart.",
@@ -274,5 +281,12 @@
     "2": "two",
     "3": "three",
     "4": "four"
+  },
+  "cap_tre": {
+    "hop": "{a} and {b} support each other, so you tend to feel settled.",
+    "xung": "{a} and {b} often pull two ways. Tell an adult at home early when it is hard to choose.",
+    "hinh": "{a} and {b} rub a little at times. Say small things out loud instead of keeping them in.",
+    "hai": "{a} and {b} can misread each other. Ask again before feeling upset.",
+    "pha": "{a} and {b} can get interrupted. Split things into short steps and finish the one you started."
   }
 }

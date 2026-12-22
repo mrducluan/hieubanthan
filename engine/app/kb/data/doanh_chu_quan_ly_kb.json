@@ -64,17 +64,17 @@
     "quy_che": {
       "tieu_de": "Đặt quy ước trao đổi với {ten}",
       "viec": "Hai bên dễ đối chọi thẳng khi bàn việc. Chốt trước: ai quyết phần nào, việc lớn trao đổi bằng văn bản 3 gạch đầu dòng, không tranh luận trước cả nhóm.",
-      "vi_sao": "Con giáp xung / hình nhau hoặc cả hai cùng quen làm người quyết."
+      "vi_sao": "Con giáp xung nhau hoặc cả hai cùng quen làm người quyết."
     },
     "bu_khuyet": {
       "tieu_de": "Giao phần việc bạn hay bỏ sót cho {ten}",
-      "viec": "Bạn đang thiếu hành {hanh}; người này mạnh đúng chỗ đó. Giao trọn một đầu việc thuộc trục ấy, hẹn báo kết quả hai tuần một lần.",
-      "vi_sao": "Hành nổi trội của họ bù đúng hành bạn đang thiếu."
+      "viec": "Bạn đang cần thêm hành {hanh}; người được giao mạnh đúng hành ấy. Giao trọn cho mỗi người một đầu việc đúng sở trường, hẹn báo kết quả hai tuần một lần.",
+      "vi_sao": "Hành nổi trội của họ là hành bạn cần thêm."
     },
     "ghep_cap": {
       "tieu_de": "Ghép cặp {ten} chạy một dự án nhỏ",
       "viec": "Hai người mạnh hai trục khác nhau. Giao chung một dự án ngắn 4 tuần, mỗi người giữ một nửa rõ ràng.",
-      "vi_sao": "Hai trục bổ cho nhau: một người mở việc, một người giữ việc."
+      "vi_sao": "Mỗi người dễ nhìn ra phần người kia hay bỏ sót."
     },
     "mot_mot": {
       "tieu_de": "Nói chuyện riêng 15 phút với từng người",
@@ -85,7 +85,7 @@
       "vi_sao": "Hành mỏng nhất của cả nhóm là {hanh} — trục {vai_tro}."
     },
     "troi_truc": {
-      "vi_sao": "Cả nhóm dồn về hành {hanh} — mạnh ở {vai_tro}, nên dễ thiếu phía ngược lại."
+      "vi_sao": "Hành nhiều nhất của cả nhóm là {hanh} — mạnh ở {vai_tro}, nên phía ngược lại dễ thiếu."
     }
   },
   "tuan": {
@@ -97,7 +97,7 @@
   "tinh_huong": {
     "phan_bien_cang": {
       "van_de": "Người giỏi chuyên môn nhưng phản biện căng, khó góp ý",
-      "goc_nhin": "{ten} quen tự quyết và cần thấy tiêu chuẩn rõ trước khi nhận việc. Khi chỉ nhận lệnh mà không thấy lý do, người kiểu này dễ cãi lại.",
+      "goc_nhin": "{ten} quen tự quyết và cần thấy tiêu chuẩn rõ trước khi nhận việc. Khi chỉ nhận lệnh mà không thấy lý do, người ấy dễ hỏi lại tới cùng.",
       "mo_loi": "“Anh / chị cần góc nhìn phản biện của em ở mục này. Mình chốt tiêu chuẩn đầu ra trước, cách làm em tự chọn.”",
       "viec": "Giao mục tiêu và tiêu chuẩn, để người ấy tự chọn cách làm; góp ý riêng, không góp ý trước cả nhóm."
     },
@@ -116,14 +116,14 @@
     },
     "nguoi_om_viec": {
       "van_de": "Người tận tâm nhất lại hay ôm việc tới quá tải",
-      "goc_nhin": "{ten} có thói quen gánh thay người khác và ngại nói không.",
+      "goc_nhin": "{ten} dễ gánh thay người khác và ngại nói không.",
       "mo_loi": "“Tuần này em liệt kê giúp anh / chị những việc em đang làm thay người khác. Mình trả bớt về đúng người.”",
       "viec": "Mỗi tháng xem lại danh sách việc của người ấy, trả việc không thuộc phần họ về đúng chỗ."
     },
     "y_tuong_nhieu": {
       "van_de": "Ý tưởng nhiều nhưng việc nào cũng dở dang",
       "goc_nhin": "{ten} mạnh khâu nghĩ và mở việc, trong khi cả nhóm đang mỏng {hanh_thieu} — trục giữ việc tới cuối.",
-      "mo_loi": "“Mỗi lần mở việc mới, em chọn giúp một người giữ phần hoàn thiện cuối cùng em.”",
+      "mo_loi": "“Mỗi lần mở việc mới, em chọn giúp một người cùng em giữ phần hoàn thiện cuối.”",
       "viec": "Mỗi người chỉ giữ tối đa hai việc đang mở; việc thứ ba phải chờ một việc xong."
     },
     "it_noi_trong_hop": {
@@ -134,7 +134,7 @@
     },
     "doi_nhip": {
       "van_de": "Một người trụ cột bỗng chững lại",
-      "goc_nhin": "Năm nay {ten} ở pha {pha} theo thần số — quãng người ta hay muốn đổi cách làm hoặc học thêm. Chững lại chưa hẳn là kém đi.",
+      "goc_nhin": "Năm nay {ten} ở pha {pha} theo thần số — quãng người ta hay muốn đổi cách làm hoặc học thêm. Nếu bạn thấy người ấy chững lại, chưa hẳn là kém đi.",
       "mo_loi": "“Quý tới em muốn học thêm hoặc thử việc gì? Mình xem có giao được trong nhóm không.”",
       "viec": "Hỏi trước khi kết luận; giao một phần việc mới hoặc việc đào tạo người khác trong nhóm."
     },

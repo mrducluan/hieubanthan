@@ -375,7 +375,7 @@
       ],
       "hoa": [],
       "cach_cuc": [],
-      "khi": "Liêm Trinh cùng Thất Sát, hoặc Thiên Lương cùng Thái Âm, hội về cung Mệnh",
+      "khi": "Liêm Trinh cùng Thất Sát hội về cung Mệnh và đều ở chỗ sáng, hoặc Thiên Lương ở Dậu gặp Thái Âm ở Tỵ",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 12 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -455,7 +455,11 @@
       "khi": "Hoá Quyền, Hoá Lộc ở cung Tài Bạch hoặc Quan Lộc; hay Địa Không, Địa Kiếp ở cung Tài Bạch hoặc Phúc Đức",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
-      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 15 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
+      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 15 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)",
+      "cung_hoa": [
+        "Tài Bạch",
+        "Quan Lộc"
+      ]
     },
     {
       "id": "ctp_16",
@@ -524,7 +528,7 @@
         "Lộc"
       ],
       "cach_cuc": [],
-      "khi": "Hoá Khoa gặp sát tinh, hoặc sao Lộc đứng ở cung hãm địa",
+      "khi": "Hoá Khoa ở cung hãm hoặc gặp sát tinh, hoặc sao Lộc đứng ở cung hãm địa",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 18 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT); sửa chữ: 兇→凶 (giữ chữ 凶 như bản giản thể và cách viết đời Minh)"
@@ -617,7 +621,7 @@
       "thu_tu": 22,
       "nguyen_van": "科明祿暗位列三臺，日月同臨官居侯伯。",
       "phien_am": "Khoa minh Lộc ám vị liệt tam thai, Nhật Nguyệt đồng lâm quan cư hầu bá.",
-      "nghia": "Hoá Khoa ở cung Mệnh, Lộc ở cung lục hợp ngầm hỗ trợ thì sách khen ngồi hàng tam thai, tức hàng quan cao; Thái Dương, Thái Âm cùng ở Mệnh thì địa vị như hầu, bá. Đây là lời khen theo thước đo quan trường xưa.",
+      "nghia": "Hoá Khoa ở cung Mệnh, Lộc ở cung lục hợp ngầm hỗ trợ thì sách khen ngồi hàng tam thai, tức hàng quan cao; Thái Dương, Thái Âm cùng ở một cung, tại Mệnh hay từ cung đối diện soi về Mệnh, thì địa vị như hầu, bá. Đây là lời khen theo thước đo quan trường xưa.",
       "sao": [
         "Thái Dương",
         "Thái Âm"
@@ -633,7 +637,7 @@
         "khoa_minh_loc_am",
         "nhat_nguyet_dong_lam"
       ],
-      "khi": "Hoá Khoa ở Mệnh và Lộc ở cung lục hợp với Mệnh, hoặc Thái Dương cùng Thái Âm toạ Mệnh ở Sửu, Mùi",
+      "khi": "Hoá Khoa ở Mệnh và Lộc ở cung lục hợp với Mệnh, hoặc Thái Dương cùng Thái Âm ở Sửu, Mùi, thủ Mệnh hay chiếu Mệnh từ cung đối diện",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 22 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -845,7 +849,7 @@
       "thu_tu": 30,
       "nguyen_van": "紫府日月居旺地斷定公侯器，日月科祿丑宮中定是方伯公。",
       "phien_am": "Tử Phủ Nhật Nguyệt cư vượng địa đoán định công hầu khí, Nhật Nguyệt Khoa Lộc Sửu cung trung định thị phương bá công.",
-      "nghia": "Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đều ở chỗ vượng thì sách cho là người có tầm vóc lớn; Thái Dương, Thái Âm gặp Hoá Khoa, Hoá Lộc ở cung Sửu thì như người đứng đầu một vùng.",
+      "nghia": "Tử Vi, Thiên Phủ, Thái Dương hay Thái Âm ở chỗ vượng thì sách cho là người có tầm vóc lớn; Thái Dương, Thái Âm gặp Hoá Khoa, Hoá Lộc ở cung Sửu thì như người đứng đầu một vùng.",
       "sao": [
         "Tử Vi",
         "Thiên Phủ",
@@ -862,7 +866,7 @@
       "cach_cuc": [
         "nhat_nguyet_dong_lam"
       ],
-      "khi": "Tử Vi, Thiên Phủ, Thái Dương, Thái Âm ở chỗ vượng hội về Mệnh, hoặc Thái Dương, Thái Âm cùng ở cung Sửu có Hoá Khoa, Hoá Lộc",
+      "khi": "Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm toạ Mệnh ở chỗ vượng, hoặc Thái Dương, Thái Âm cùng ở cung Sửu có Hoá Khoa, Hoá Lộc",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 30 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -1168,7 +1172,7 @@
       "thu_tu": 43,
       "nguyen_van": "限至天羅地網屈原溺水而身亡，運遇地劫天空阮籍有貧窮之苦。",
       "phien_am": "Hạn chí Thiên La Địa Võng Khuất Nguyên nịch thuỷ nhi thân vong, vận ngộ Địa Kiếp Thiên Không Nguyễn Tịch hữu bần cùng chi khổ.",
-      "nghia": "Sách lấy Khuất Nguyên nước Sở làm ví dụ cho hạn đi vào Thiên La, Địa Võng (cung Thìn, Tuất), và Nguyễn Tịch đời Tấn túng thiếu khi vận gặp Địa Kiếp, Thiên Không (lá số lối Việt ghi là Địa Không). Đọc ngày nay: hạn ở hai cung này thường là lúc thấy bị bó buộc, nên tránh quyết định lớn khi đang buồn bực và giữ chi tiêu dè dặt.",
+      "nghia": "Sách lấy Khuất Nguyên nước Sở làm ví dụ cho hạn đi vào Thiên La, Địa Võng (cung Thìn, Tuất), và Nguyễn Tịch thời Tam Quốc túng thiếu khi vận gặp Địa Kiếp, Thiên Không (lá số lối Việt ghi là Địa Không). Đọc ngày nay: hạn ở hai cung này thường là lúc thấy bị bó buộc, nên tránh quyết định lớn khi đang buồn bực và giữ chi tiêu dè dặt.",
       "sao": [
         "Địa Kiếp",
         "Địa Không"
@@ -1214,7 +1218,7 @@
       "thu_tu": 45,
       "nguyen_van": "生逢天空猶如半天折翅，命中遇劫恰如浪裏行船。",
       "phien_am": "Sinh phùng Thiên Không do như bán thiên chiết sí, mệnh trung ngộ Kiếp kháp như lãng lý hành thuyền.",
-      "nghia": "Mệnh gặp Thiên Không như chim gãy cánh giữa trời, dự định hay dang dở; Mệnh gặp Địa Kiếp như thuyền đi trong sóng, nhiều xáo trộn. Hai hình ảnh này gợi cách sống: làm việc có kế hoạch dự phòng, không dồn hết vốn liếng vào một chỗ.",
+      "nghia": "Mệnh gặp Thiên Không (lá số lối Việt ghi là Địa Không) như chim gãy cánh giữa trời, dự định hay dang dở; Mệnh gặp Địa Kiếp như thuyền đi trong sóng, nhiều xáo trộn. Hai hình ảnh này gợi cách sống: làm việc có kế hoạch dự phòng, không dồn hết vốn liếng vào một chỗ.",
       "sao": [
         "Địa Không",
         "Địa Kiếp"
@@ -1239,7 +1243,7 @@
       "thu_tu": 46,
       "nguyen_van": "項羽英雄限至天空而喪國，石崇豪富限行劫地以亡家。",
       "phien_am": "Hạng Vũ anh hùng hạn chí Thiên Không nhi táng quốc, Thạch Sùng hào phú hạn hành Kiếp địa dĩ vong gia.",
-      "nghia": "Hai ví dụ cổ nhân: Hạng Vũ anh hùng mà mất nước khi hạn tới Thiên Không; Thạch Sùng giàu có mà tan nhà khi hạn đi vào Địa Kiếp. Ý của sách: lúc hạn có Không, Kiếp, người mạnh hay giàu cũng nên thận trọng, không dựa mãi vào thế đang có.",
+      "nghia": "Hai ví dụ cổ nhân: Hạng Vũ anh hùng mà mất nước khi hạn tới Thiên Không (lá số lối Việt ghi là Địa Không); Thạch Sùng giàu có mà tan nhà khi hạn đi vào Địa Kiếp. Ý của sách: lúc hạn có Không, Kiếp, người mạnh hay giàu cũng nên thận trọng, không dựa mãi vào thế đang có.",
       "sao": [
         "Địa Không",
         "Địa Kiếp"
@@ -1330,7 +1334,7 @@
       "cach_cuc": [
         "dao_hoa_pham_chu"
       ],
-      "khi": "Tử Vi toạ Mệnh ở Mão, Dậu, hoặc Liêm Trinh toạ Mệnh ở Mão, Dậu",
+      "khi": "Tử Vi hoặc Liêm Trinh toạ Mệnh ở Mão, Dậu, nhất là khi có thêm Địa Không, Địa Kiếp hoặc sát tinh",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 49 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -1343,7 +1347,7 @@
       "thu_tu": 50,
       "nguyen_van": "左府同宮尊居萬乘，廉貞七殺流蕩天涯。",
       "phien_am": "Tả Phủ đồng cung tôn cư vạn thặng, Liêm Trinh Thất Sát lưu đãng thiên nhai.",
-      "nghia": "Tả Phù đứng cùng Thiên Phủ thì sách khen ngôi cao; Liêm Trinh với Thất Sát thì hay đi xa, rày đây mai đó. Trong bài phú, Liêm Sát vừa được khen biết làm giàu (phần ba) vừa bị nói là phiêu bạt, cho thấy phải xem thêm sao đi cùng và độ sáng.",
+      "nghia": "Tả Phù đứng cùng Thiên Phủ thì sách khen ngôi cao; Liêm Trinh với Thất Sát thì hay đi xa, rày đây mai đó. Trong bài phú, Liêm Sát vừa được khen biết làm giàu (phần ba) vừa bị nói là phiêu bạt, vì sách xét theo chỗ đứng: khen khi ở chỗ sáng, còn hay phiêu bạt là khi ở cung Tỵ, Hợi.",
       "sao": [
         "Tả Phù",
         "Thiên Phủ",
@@ -1355,7 +1359,7 @@
       ],
       "hoa": [],
       "cach_cuc": [],
-      "khi": "Tả Phù cùng Thiên Phủ ở cung Mệnh, hoặc Liêm Trinh cùng Thất Sát toạ Mệnh",
+      "khi": "Tả Phù cùng Thiên Phủ ở cung Mệnh, hoặc Liêm Trinh hay Thất Sát toạ Mệnh ở Tỵ, Hợi",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 50 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -1577,7 +1581,8 @@
       "khi": "Cự Môn, Thiên Lương, Liêm Trinh hội về Mệnh, có Lộc Tồn và Hoá Lộc gặp nhau",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
-      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 58 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
+      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 58 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)",
+      "chu_thich": "Theo phép an sao, Liêm Trinh không bao giờ hội về cùng một cung với Cự Môn hay Thiên Lương trên lá số gốc; câu phú gộp ba sao mà sách không giải thích thêm."
     },
     {
       "id": "ctp_59",
@@ -1647,7 +1652,8 @@
       "khi": "Vũ Khúc ở cung Tuất hoặc Hợi gặp Thái Âm, Tham Lang",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
-      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 61 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT); sửa chữ: 幹→乾 (phương Càn)"
+      "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 61 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT); sửa chữ: 幹→乾 (phương Càn)",
+      "chu_thich": "Theo phép an sao, Vũ Khúc ở Tuất hay Hợi luôn có Tham Lang hội về, còn Thái Âm không hội về được trên lá số gốc; sách không giải thích thêm chỗ này."
     },
     {
       "id": "ctp_62",
@@ -1728,7 +1734,7 @@
       "thu_tu": 65,
       "nguyen_van": "昌曲破軍逢刑克多勞碌，貪武墓中居三十才發福。",
       "phien_am": "Xương Khúc Phá Quân phùng hình khắc đa lao lục, Tham Vũ mộ trung cư tam thập tài phát phúc.",
-      "nghia": "Văn Xương, Văn Khúc gặp Phá Quân lại thêm sao hình thì nhiều vất vả; Tham Lang, Vũ Khúc ở cung mộ (Sửu, Mùi) thì khoảng sau ba mươi tuổi mới khá lên — đi đường dài, đừng nản sớm.",
+      "nghia": "Văn Xương, Văn Khúc gặp Phá Quân lại thêm sao hình thì nhiều vất vả; Tham Lang, Vũ Khúc ở cung mộ (đối nhau ở Thìn, Tuất hoặc cùng cung ở Sửu, Mùi) thì khoảng sau ba mươi tuổi mới khá lên — đi đường dài, đừng nản sớm.",
       "sao": [
         "Văn Xương",
         "Văn Khúc",
@@ -1743,7 +1749,7 @@
       "cach_cuc": [
         "tham_vu_dong_hanh"
       ],
-      "khi": "Văn Xương, Văn Khúc gặp Phá Quân ở cung Mệnh, hoặc Tham Lang cùng Vũ Khúc toạ Mệnh ở Sửu, Mùi",
+      "khi": "Văn Xương, Văn Khúc gặp Phá Quân ở cung Mệnh, hoặc Tham Lang, Vũ Khúc thủ Mệnh ở Thìn, Tuất (hai sao đối nhau) hay Sửu, Mùi (cùng cung)",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 65 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"
@@ -1841,7 +1847,7 @@
       ],
       "hoa": [],
       "cach_cuc": [],
-      "khi": "Thái Dương hoặc Thái Âm ở cung hãm của Mệnh hay Thân",
+      "khi": "Thái Dương hoặc Thái Âm ở cung Mệnh hay cung Thân mà đứng chỗ tối",
       "trang_thai": "nhap",
       "can_doi_chieu": true,
       "ban_doi_chieu": "Wikisource zh 紫微斗數全書/全覽 oldid 850734, mục 斗数骨髓赋, dòng 69 (giản thể); phồn thể theo iztro-docs zh_TW/learn/ancientBook-1.md (MIT)"

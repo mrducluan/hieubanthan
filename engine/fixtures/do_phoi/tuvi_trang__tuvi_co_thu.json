@@ -1,0 +1,1874 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "tuvi_trang",
+"cau": {
+"ban_doi_chieu/ban_chinh": [
+0,
+0,
+0
+],
+"ban_doi_chieu/ban_phu": [
+0,
+0,
+0
+],
+"ban_doi_chieu/chua_doi_chieu": [
+0,
+0,
+0
+],
+"ban_doi_chieu/nghi_van/0": [
+0,
+0,
+0
+],
+"ban_doi_chieu/nghi_van/1": [
+0,
+0,
+0
+],
+"cau/0/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/0/nghia": [
+2,
+0,
+0
+],
+"cau/0/nguyen_van": [
+2,
+0,
+0
+],
+"cau/0/phien_am": [
+2,
+0,
+0
+],
+"cau/1/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/1/nghia": [
+1,
+0,
+0
+],
+"cau/1/phien_am": [
+1,
+0,
+0
+],
+"cau/10/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/10/khi": [
+1,
+0,
+0
+],
+"cau/10/nghia": [
+1,
+0,
+0
+],
+"cau/10/phien_am": [
+1,
+0,
+0
+],
+"cau/11/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/11/khi": [
+9,
+0,
+0
+],
+"cau/11/nghia": [
+9,
+0,
+0
+],
+"cau/11/phien_am": [
+9,
+0,
+0
+],
+"cau/12/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/12/khi": [
+3,
+0,
+0
+],
+"cau/12/nghia": [
+3,
+0,
+0
+],
+"cau/12/phien_am": [
+3,
+0,
+0
+],
+"cau/13/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/13/khi": [
+5,
+0,
+0
+],
+"cau/13/nghia": [
+5,
+0,
+0
+],
+"cau/13/phien_am": [
+5,
+0,
+0
+],
+"cau/14/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/14/khi": [
+5,
+0,
+0
+],
+"cau/14/nghia": [
+5,
+0,
+0
+],
+"cau/14/phien_am": [
+5,
+0,
+0
+],
+"cau/15/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/15/khi": [
+3,
+0,
+0
+],
+"cau/15/nghia": [
+3,
+0,
+0
+],
+"cau/15/phien_am": [
+3,
+0,
+0
+],
+"cau/16/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/16/khi": [
+7,
+0,
+0
+],
+"cau/16/nghia": [
+7,
+0,
+0
+],
+"cau/16/phien_am": [
+7,
+0,
+0
+],
+"cau/17/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/17/khi": [
+3,
+0,
+0
+],
+"cau/17/nghia": [
+3,
+0,
+0
+],
+"cau/17/phien_am": [
+3,
+0,
+0
+],
+"cau/18/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/18/khi": [
+7,
+0,
+0
+],
+"cau/18/nghia": [
+7,
+0,
+0
+],
+"cau/18/phien_am": [
+7,
+0,
+0
+],
+"cau/19/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/19/khi": [
+2,
+0,
+0
+],
+"cau/19/nghia": [
+2,
+0,
+0
+],
+"cau/19/phien_am": [
+2,
+0,
+0
+],
+"cau/2/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/2/nghia": [
+1,
+0,
+0
+],
+"cau/2/nguyen_van": [
+1,
+0,
+0
+],
+"cau/2/phien_am": [
+1,
+0,
+0
+],
+"cau/20/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/20/khi": [
+2,
+0,
+0
+],
+"cau/20/nghia": [
+2,
+0,
+0
+],
+"cau/20/phien_am": [
+2,
+0,
+0
+],
+"cau/21/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/21/khi": [
+3,
+0,
+0
+],
+"cau/21/nghia": [
+3,
+0,
+0
+],
+"cau/21/phien_am": [
+3,
+0,
+0
+],
+"cau/22/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/22/khi": [
+7,
+0,
+0
+],
+"cau/22/nghia": [
+7,
+0,
+0
+],
+"cau/22/phien_am": [
+7,
+0,
+0
+],
+"cau/23/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/23/khi": [
+1,
+0,
+0
+],
+"cau/23/nghia": [
+1,
+0,
+0
+],
+"cau/23/phien_am": [
+1,
+0,
+0
+],
+"cau/24/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/24/khi": [
+1,
+0,
+0
+],
+"cau/24/nghia": [
+1,
+0,
+0
+],
+"cau/24/phien_am": [
+1,
+0,
+0
+],
+"cau/25/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/25/khi": [
+3,
+0,
+0
+],
+"cau/25/nghia": [
+3,
+0,
+0
+],
+"cau/25/phien_am": [
+3,
+0,
+0
+],
+"cau/26/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/26/chu_thich": [
+1,
+0,
+0
+],
+"cau/26/khi": [
+1,
+0,
+0
+],
+"cau/26/nghia": [
+1,
+0,
+0
+],
+"cau/26/phien_am": [
+1,
+0,
+0
+],
+"cau/27/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/27/khi": [
+3,
+0,
+0
+],
+"cau/27/nghia": [
+3,
+0,
+0
+],
+"cau/27/phien_am": [
+3,
+0,
+0
+],
+"cau/28/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/28/khi": [
+9,
+0,
+0
+],
+"cau/28/nghia": [
+9,
+0,
+0
+],
+"cau/28/phien_am": [
+9,
+0,
+0
+],
+"cau/29/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/29/khi": [
+1,
+0,
+0
+],
+"cau/29/nghia": [
+1,
+0,
+0
+],
+"cau/29/phien_am": [
+1,
+0,
+0
+],
+"cau/3/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/3/nghia": [
+1,
+0,
+0
+],
+"cau/3/phien_am": [
+1,
+0,
+0
+],
+"cau/30/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/30/khi": [
+1,
+0,
+0
+],
+"cau/30/nghia": [
+1,
+0,
+0
+],
+"cau/30/phien_am": [
+1,
+0,
+0
+],
+"cau/31/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/31/khi": [
+1,
+0,
+0
+],
+"cau/31/nghia": [
+1,
+0,
+0
+],
+"cau/31/phien_am": [
+1,
+0,
+0
+],
+"cau/32/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/32/khi": [
+1,
+0,
+0
+],
+"cau/32/nghia": [
+1,
+0,
+0
+],
+"cau/32/phien_am": [
+1,
+0,
+0
+],
+"cau/33/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/33/khi": [
+1,
+0,
+0
+],
+"cau/33/nghia": [
+1,
+0,
+0
+],
+"cau/33/phien_am": [
+1,
+0,
+0
+],
+"cau/34/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/34/khi": [
+1,
+0,
+0
+],
+"cau/34/nghia": [
+1,
+0,
+0
+],
+"cau/34/phien_am": [
+1,
+0,
+0
+],
+"cau/35/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/35/khi": [
+1,
+0,
+0
+],
+"cau/35/nghia": [
+1,
+0,
+0
+],
+"cau/35/phien_am": [
+1,
+0,
+0
+],
+"cau/36/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/36/khi": [
+1,
+0,
+0
+],
+"cau/36/nghia": [
+1,
+0,
+0
+],
+"cau/36/phien_am": [
+1,
+0,
+0
+],
+"cau/37/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/37/khi": [
+3,
+0,
+0
+],
+"cau/37/nghia": [
+3,
+0,
+0
+],
+"cau/37/phien_am": [
+3,
+0,
+0
+],
+"cau/38/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/38/khi": [
+1,
+0,
+0
+],
+"cau/38/nghia": [
+1,
+0,
+0
+],
+"cau/38/phien_am": [
+1,
+0,
+0
+],
+"cau/39/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/39/khi": [
+1,
+0,
+0
+],
+"cau/39/nghia": [
+1,
+0,
+0
+],
+"cau/39/phien_am": [
+1,
+0,
+0
+],
+"cau/4/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/4/nghia": [
+1,
+0,
+0
+],
+"cau/4/phien_am": [
+1,
+0,
+0
+],
+"cau/40/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/40/nghia": [
+1,
+0,
+0
+],
+"cau/40/phien_am": [
+1,
+0,
+0
+],
+"cau/41/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/41/khi": [
+1,
+0,
+0
+],
+"cau/41/nghia": [
+1,
+0,
+0
+],
+"cau/41/phien_am": [
+1,
+0,
+0
+],
+"cau/42/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/42/khi": [
+1,
+0,
+0
+],
+"cau/42/nghia": [
+1,
+0,
+0
+],
+"cau/42/phien_am": [
+1,
+0,
+0
+],
+"cau/43/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/43/khi": [
+1,
+0,
+0
+],
+"cau/43/nghia": [
+1,
+0,
+0
+],
+"cau/43/phien_am": [
+1,
+0,
+0
+],
+"cau/44/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/44/khi": [
+2,
+0,
+0
+],
+"cau/44/nghia": [
+1,
+0,
+0
+],
+"cau/44/phien_am": [
+1,
+0,
+0
+],
+"cau/45/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/45/khi": [
+1,
+0,
+0
+],
+"cau/45/nghia": [
+1,
+0,
+0
+],
+"cau/45/phien_am": [
+1,
+0,
+0
+],
+"cau/46/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/46/khi": [
+1,
+0,
+0
+],
+"cau/46/nghia": [
+1,
+0,
+0
+],
+"cau/46/phien_am": [
+1,
+0,
+0
+],
+"cau/47/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/47/khi": [
+1,
+0,
+0
+],
+"cau/47/nghia": [
+1,
+0,
+0
+],
+"cau/47/phien_am": [
+1,
+0,
+0
+],
+"cau/48/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/48/khi": [
+3,
+0,
+0
+],
+"cau/48/nghia": [
+3,
+0,
+0
+],
+"cau/48/phien_am": [
+3,
+0,
+0
+],
+"cau/49/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/49/khi": [
+1,
+0,
+0
+],
+"cau/49/nghia": [
+1,
+0,
+0
+],
+"cau/49/phien_am": [
+1,
+0,
+0
+],
+"cau/5/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/5/khi": [
+70,
+0,
+0
+],
+"cau/5/nghia": [
+1,
+0,
+0
+],
+"cau/5/phien_am": [
+1,
+0,
+0
+],
+"cau/50/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/50/khi": [
+1,
+0,
+0
+],
+"cau/50/nghia": [
+1,
+0,
+0
+],
+"cau/50/phien_am": [
+1,
+0,
+0
+],
+"cau/51/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/51/chu_thich": [
+1,
+0,
+0
+],
+"cau/51/khi": [
+1,
+0,
+0
+],
+"cau/51/nghia": [
+1,
+0,
+0
+],
+"cau/51/phien_am": [
+1,
+0,
+0
+],
+"cau/52/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/52/khi": [
+1,
+0,
+0
+],
+"cau/52/nghia": [
+1,
+0,
+0
+],
+"cau/52/phien_am": [
+1,
+0,
+0
+],
+"cau/53/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/53/khi": [
+1,
+0,
+0
+],
+"cau/53/nghia": [
+1,
+0,
+0
+],
+"cau/53/phien_am": [
+1,
+0,
+0
+],
+"cau/54/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/54/khi": [
+1,
+0,
+0
+],
+"cau/54/nghia": [
+1,
+0,
+0
+],
+"cau/54/phien_am": [
+1,
+0,
+0
+],
+"cau/55/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/55/khi": [
+1,
+0,
+0
+],
+"cau/55/nghia": [
+1,
+0,
+0
+],
+"cau/55/phien_am": [
+1,
+0,
+0
+],
+"cau/56/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/56/khi": [
+5,
+0,
+0
+],
+"cau/56/nghia": [
+5,
+0,
+0
+],
+"cau/56/phien_am": [
+5,
+0,
+0
+],
+"cau/57/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/57/chu_thich": [
+1,
+0,
+0
+],
+"cau/57/khi": [
+1,
+0,
+0
+],
+"cau/57/nghia": [
+1,
+0,
+0
+],
+"cau/57/phien_am": [
+1,
+0,
+0
+],
+"cau/58/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/58/khi": [
+1,
+0,
+0
+],
+"cau/58/nghia": [
+1,
+0,
+0
+],
+"cau/58/phien_am": [
+1,
+0,
+0
+],
+"cau/59/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/59/khi": [
+1,
+0,
+0
+],
+"cau/59/nghia": [
+1,
+0,
+0
+],
+"cau/59/phien_am": [
+1,
+0,
+0
+],
+"cau/6/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/6/nghia": [
+1,
+0,
+0
+],
+"cau/6/phien_am": [
+1,
+0,
+0
+],
+"cau/60/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/60/chu_thich": [
+1,
+0,
+0
+],
+"cau/60/khi": [
+1,
+0,
+0
+],
+"cau/60/nghia": [
+1,
+0,
+0
+],
+"cau/60/phien_am": [
+1,
+0,
+0
+],
+"cau/61/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/61/khi": [
+1,
+0,
+0
+],
+"cau/61/nghia": [
+1,
+0,
+0
+],
+"cau/61/phien_am": [
+1,
+0,
+0
+],
+"cau/62/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/62/khi": [
+1,
+0,
+0
+],
+"cau/62/nghia": [
+1,
+0,
+0
+],
+"cau/62/phien_am": [
+1,
+0,
+0
+],
+"cau/63/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/63/khi": [
+1,
+0,
+0
+],
+"cau/63/nghia": [
+1,
+0,
+0
+],
+"cau/63/phien_am": [
+1,
+0,
+0
+],
+"cau/64/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/64/khi": [
+1,
+0,
+0
+],
+"cau/64/nghia": [
+1,
+0,
+0
+],
+"cau/64/phien_am": [
+1,
+0,
+0
+],
+"cau/65/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/65/khi": [
+1,
+0,
+0
+],
+"cau/65/nghia": [
+1,
+0,
+0
+],
+"cau/65/phien_am": [
+1,
+0,
+0
+],
+"cau/66/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/66/khi": [
+1,
+0,
+0
+],
+"cau/66/nghia": [
+1,
+0,
+0
+],
+"cau/66/phien_am": [
+1,
+0,
+0
+],
+"cau/67/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/67/khi": [
+1,
+0,
+0
+],
+"cau/67/nghia": [
+1,
+0,
+0
+],
+"cau/67/phien_am": [
+1,
+0,
+0
+],
+"cau/68/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/68/khi": [
+1,
+0,
+0
+],
+"cau/68/nghia": [
+1,
+0,
+0
+],
+"cau/68/phien_am": [
+1,
+0,
+0
+],
+"cau/69/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/69/nghia": [
+1,
+0,
+0
+],
+"cau/69/phien_am": [
+1,
+0,
+0
+],
+"cau/7/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/7/khi": [
+1,
+0,
+0
+],
+"cau/7/nghia": [
+1,
+0,
+0
+],
+"cau/7/phien_am": [
+1,
+0,
+0
+],
+"cau/70/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/70/chu_thich": [
+1,
+0,
+0
+],
+"cau/70/khi": [
+1,
+0,
+0
+],
+"cau/70/nghia": [
+1,
+0,
+0
+],
+"cau/70/phien_am": [
+1,
+0,
+0
+],
+"cau/71/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/71/khi": [
+1,
+0,
+0
+],
+"cau/71/nghia": [
+1,
+0,
+0
+],
+"cau/71/phien_am": [
+1,
+0,
+0
+],
+"cau/72/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/72/khi": [
+1,
+0,
+0
+],
+"cau/72/nghia": [
+1,
+0,
+0
+],
+"cau/72/phien_am": [
+1,
+0,
+0
+],
+"cau/73/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/73/khi": [
+1,
+0,
+0
+],
+"cau/73/nghia": [
+1,
+0,
+0
+],
+"cau/73/phien_am": [
+1,
+0,
+0
+],
+"cau/74/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/74/khi": [
+1,
+0,
+0
+],
+"cau/74/nghia": [
+1,
+0,
+0
+],
+"cau/74/phien_am": [
+1,
+0,
+0
+],
+"cau/75/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/75/nghia": [
+1,
+0,
+0
+],
+"cau/75/phien_am": [
+1,
+0,
+0
+],
+"cau/76/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/76/khi": [
+1,
+0,
+0
+],
+"cau/76/nghia": [
+1,
+0,
+0
+],
+"cau/76/phien_am": [
+1,
+0,
+0
+],
+"cau/77/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/77/khi": [
+2,
+0,
+0
+],
+"cau/77/nghia": [
+2,
+0,
+0
+],
+"cau/77/phien_am": [
+2,
+0,
+0
+],
+"cau/78/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/78/khi": [
+1,
+0,
+0
+],
+"cau/78/nghia": [
+1,
+0,
+0
+],
+"cau/78/phien_am": [
+1,
+0,
+0
+],
+"cau/79/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/79/khi": [
+1,
+0,
+0
+],
+"cau/79/nghia": [
+1,
+0,
+0
+],
+"cau/79/phien_am": [
+1,
+0,
+0
+],
+"cau/8/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/8/khi": [
+4,
+0,
+0
+],
+"cau/8/nghia": [
+4,
+0,
+0
+],
+"cau/8/phien_am": [
+4,
+0,
+0
+],
+"cau/80/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/80/khi": [
+1,
+0,
+0
+],
+"cau/80/nghia": [
+1,
+0,
+0
+],
+"cau/80/phien_am": [
+1,
+0,
+0
+],
+"cau/81/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/81/nghia": [
+1,
+0,
+0
+],
+"cau/81/phien_am": [
+1,
+0,
+0
+],
+"cau/82/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/82/nghia": [
+1,
+0,
+0
+],
+"cau/82/phien_am": [
+1,
+0,
+0
+],
+"cau/83/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/83/nghia": [
+1,
+0,
+0
+],
+"cau/83/phien_am": [
+1,
+0,
+0
+],
+"cau/9/ban_doi_chieu": [
+0,
+0,
+0
+],
+"cau/9/khi": [
+5,
+0,
+0
+],
+"cau/9/nghia": [
+5,
+0,
+0
+],
+"cau/9/phien_am": [
+5,
+0,
+0
+],
+"chuong/0/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/0/ten": [
+1,
+0,
+0
+],
+"chuong/1/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/1/ten": [
+2,
+0,
+0
+],
+"chuong/10/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/10/ten": [
+1,
+0,
+0
+],
+"chuong/11/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/11/ten": [
+1,
+0,
+0
+],
+"chuong/2/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/2/ten": [
+1,
+0,
+0
+],
+"chuong/3/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/3/ten": [
+1,
+0,
+0
+],
+"chuong/4/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/4/ten": [
+1,
+0,
+0
+],
+"chuong/5/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/5/ten": [
+1,
+0,
+0
+],
+"chuong/6/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/6/ten": [
+1,
+0,
+0
+],
+"chuong/7/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/7/ten": [
+1,
+0,
+0
+],
+"chuong/8/gioi_thieu": [
+1,
+0,
+0
+],
+"chuong/9/gioi_thieu": [
+1,
+0,
+0
+],
+"trang/cach_doc": [
+1,
+0,
+0
+],
+"trang/gioi_thieu": [
+1,
+0,
+0
+],
+"trang/hoi_dap/0/dap": [
+1,
+0,
+0
+],
+"trang/hoi_dap/0/hoi": [
+1,
+0,
+0
+],
+"trang/hoi_dap/1/dap": [
+1,
+0,
+0
+],
+"trang/hoi_dap/1/hoi": [
+1,
+0,
+0
+],
+"trang/hoi_dap/2/dap": [
+1,
+0,
+0
+],
+"trang/hoi_dap/2/hoi": [
+1,
+0,
+0
+],
+"trang/hoi_dap/3/dap": [
+1,
+0,
+0
+],
+"trang/hoi_dap/3/hoi": [
+1,
+0,
+0
+],
+"trang/hoi_dap/4/dap": [
+1,
+0,
+0
+],
+"trang/hoi_dap/4/hoi": [
+1,
+0,
+0
+],
+"trang/mo_ta": [
+1,
+0,
+0
+],
+"trang/tieu_de": [
+1,
+0,
+0
+],
+"trang/tra_loi_nhanh": [
+1,
+0,
+0
+]
+},
+"ngan": 551,
+"so_la": 243,
+"so_tre": 0
+}

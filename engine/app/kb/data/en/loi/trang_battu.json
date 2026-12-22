@@ -17,6 +17,7 @@
  "trang_bt.tt.nu": "For women it often points to: {x}.",
  "trang_bt.tt.hoi_la_gi": "What is {ten} ({pin}) in BaZi?",
  "trang_bt.tt.hoi_nhieu": "What does a lot of {ten} in a chart mean?",
+ "trang_bt.tt.dap_nhieu": "{X}",
  "trang_bt.tt.tieu_de": "{ten} ({pin}) in BaZi: meaning, excess and lack",
  "trang_bt.tt.mo_ta": "{ten} ({pin}) in BaZi: {y} Traits, too much, too little.",
  "trang_bt.nc.tra_loi": "A {can} Day Master ({loai}) is pictured as {ht}: {tc}. Strengths: {dm}. Blind spots: {mt}.",
@@ -113,6 +114,7 @@
  "trang_bt.mn.nguon_lich": "Na Yin of the sixty-year cycle; year stem and branch by the Vietnamese lunar calendar; Start of Spring by solar term, Vietnam time.",
  "trang_bt.mn.nguon_y": "Na Yin images and folk uses of the Five Elements: a summary of common folk views.",
  "trang.sach_xua.dan_gian": "What tradition says",
+ "trang.sach_xua.cach_doc": "The traditional reading",
  "trang.sach_xua.them": "More from the classics",
  "trang.sach_xua.dan_gian.them": "More from tradition"
 }

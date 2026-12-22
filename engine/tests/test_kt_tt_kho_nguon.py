@@ -74,10 +74,12 @@ def test_dieu_hau_khop_nguyen_van_tung_o():
             cau = kb["trich"][can][chi]
             assert _c(cau) == _c(o["trich"]) and len(cau) >= 8
             assert ds[:len(o["can_trong_cau"])] == o["can_trong_cau"], (can, chi)      # thứ tự theo đúng câu sách
-            assert any(CAN[c] in cau for c in o["can_trong_cau"]), (can, chi)            # câu trích nêu can ấy (5 ô câu trích chỉ nêu can đầu)
+            # câu trích nêu can ấy (5 ô câu trích chỉ nêu can đầu) — trừ ô có `ghi_chu`: bản gõ chép lẫn câu ô khác (DUYET-12)
+            assert o.get("ghi_chu") or any(CAN[c] in cau for c in o["can_trong_cau"]), (can, chi)
             assert len(ds) == len(set(ds)) and 1 <= len(ds) <= 5
             n += 1
     assert n == 120
+    assert [f"{c}/{z}" for c in fx for z in fx[c] if fx[c][z].get("ghi_chu")] == ["Nhâm/Sửu"]
     assert battu_kb.dieu_hau("Giáp", "Mùi")["can"][:2] == ["Đinh", "Canh"]               # «先丁后庚»
 
 

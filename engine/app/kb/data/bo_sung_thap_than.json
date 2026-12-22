@@ -120,7 +120,7 @@
     },
     {
      "hoi": "Lá số không có Tỷ Kiên lộ ra có sao không?",
-     "dap": "Không có nghĩa là cô độc. Cần xem chi có giấu can cùng loại không và thân đang mạnh hay yếu; thân mạnh mà vắng Tỷ Kiên lại thường dễ cân hơn."
+     "dap": "Không lộ ra chưa hẳn là thiếu. Cần xem chi có giấu can cùng loại không và thân đang mạnh hay yếu; thân mạnh mà vắng Tỷ Kiên lại thường dễ cân hơn."
     },
     {
      "hoi": "Năm gặp can Tỷ Kiên thường có gì?",
@@ -254,7 +254,7 @@
     },
     {
      "hoi": "Năm gặp Kiếp Tài có nên góp vốn không?",
-     "dap": "Sách tả năm Kiếp Tài là năm nhiều lời rủ làm chung. Không có câu trả lời cho mọi lá; nên xem thân mạnh hay yếu và thoả thuận giấy trắng mực đen trước khi góp."
+     "dap": "Sách xưa dè dặt với năm Kiếp Tài vì dễ có chuyện tranh phần. Không có câu trả lời cho mọi lá; nên xem thân mạnh hay yếu và thoả thuận giấy trắng mực đen trước khi góp."
     },
     {
      "hoi": "Kiếp Tài có phải thần xấu không?",
@@ -558,7 +558,7 @@
    "muc": [
     {
      "tieu_de": "Thiên Tài là gì, nằm ở đâu trong lá số?",
-     "doan": "Thiên Tài là hành can ngày chế ngự, cùng âm dương với can ngày; ví dụ nhật chủ Nhâm gặp Bính. Dưới địa chi, Thiên Tài của Nhâm ở Tỵ, ẩn trong Dần. Sách gọi đây là tài lệch: tiền không đều đặn, đến theo cơ hội, theo vụ việc, theo các mối quan hệ."
+     "doan": "Thiên Tài là hành can ngày chế ngự, cùng âm dương với can ngày; ví dụ nhật chủ Nhâm gặp Bính. Dưới địa chi, Thiên Tài của Nhâm ở Tỵ, ẩn trong Dần. Sách xưa gọi đây là tiền của chung mọi người; ngày nay thường đọc là tiền không đều đặn, đến theo cơ hội, theo vụ việc, theo các mối quan hệ."
     },
     {
      "tieu_de": "Người có Thiên Tài kiếm tiền theo cách nào?",
@@ -678,7 +678,7 @@
     },
     {
      "sach": "Tam Mệnh Thông Hội",
-     "nghia": "Bộ sách tổng hợp đời Minh phân biệt tài chính với tài lệch: một bên là của theo công sức, một bên là của đến từ bên ngoài, lên xuống thất thường."
+     "nghia": "Bộ sách tổng hợp đời Minh phân biệt: Chính Tài ví như của vợ mang về, Thiên Tài là của chung mọi người, nên sách ngại nhất là anh chị em cùng chia phần."
     }
    ],
    "y_chinh": [
@@ -797,11 +797,11 @@
    "hoi_dap": [
     {
      "hoi": "Chính Tài trong lá số nữ có ý nghĩa gì?",
-     "dap": "Sách xưa không lấy Chính Tài làm sao chồng của nữ. Với nữ, Chính Tài nghiêng về thu nhập đều và cách quản lý tiền."
+     "dap": "Sách xưa xem chồng của nữ qua Chính Quan, không qua Chính Tài. Vì thế ở lá số nữ, Chính Tài được đọc trước hết là cách làm ra tiền và giữ tiền của chính mình."
     },
     {
      "hoi": "Thiếu Chính Tài có phải nghèo không?",
-     "dap": "Không. Thiếu Chính Tài lộ ra chỉ gợi rằng thu nhập ít đến từ lương đều; nhiều người như vậy kiếm bằng dự án hay tay nghề. Cần xem tàng can và đại vận."
+     "dap": "Không. Thiếu Chính Tài lộ ra chỉ gợi rằng thu nhập ít đến từ lương đều; tiền có thể đến từ dự án hay tay nghề. Cần xem tàng can và đại vận."
     },
     {
      "hoi": "Năm gặp Chính Tài thường thế nào?",
@@ -936,7 +936,7 @@
     },
     {
      "hoi": "Thân yếu gặp Thất Sát nặng thì sao?",
-     "dap": "Sách tả như gánh nặng đè người nhỏ: dễ căng, dễ mệt vì việc. Lối cân sức tìm Ấn và Tỷ Kiếp trợ thân; lối xét tháng sinh xem có Thực Thần chế hay Ấn hoá không."
+     "dap": "Tam Mệnh Thông Hội ví như người chủ yếu sức, khó sai bảo được người làm khoẻ: dễ căng, dễ mệt vì việc. Lối cân sức tìm Ấn và Tỷ Kiếp trợ thân; lối xét tháng sinh xem có Thực Thần chế hay Ấn hoá không."
     },
     {
      "hoi": "Năm gặp Thất Sát nên làm gì?",
@@ -1090,7 +1090,7 @@
     },
     {
      "sach": "Uyên Hải Tử Bình",
-     "nghia": "Sách gom các phú quyết luận mệnh đời Tống; Chính Quan được bàn như thần chủ về danh phận, cần giữ cho thanh, không lẫn Thất Sát."
+     "nghia": "Sách bàn Chính Quan như thần chủ về danh phận, cần giữ cho thanh, không lẫn Thất Sát."
     }
    ],
    "y_chinh": [
@@ -1220,7 +1220,7 @@
     {
      "sach": "Tử Bình Chân Thuyên",
      "chuong": "Luận Ấn thụ",
-     "nghia": "Sách gộp Ấn chính và Ấn lệch vào một nhóm, đều quý ở chỗ sinh thân; khi dùng Thiên Ấn thì phải soi kỹ thế nó đè Thực Thần."
+     "nghia": "Sách gộp Ấn chính và Ấn lệch vào một nhóm, đều quý ở chỗ sinh thân; thân đã mạnh mà Ấn cũng dày thì sách lấy Thực Thương để sức thừa có chỗ ra."
     },
     {
      "sach": "Uyên Hải Tử Bình",

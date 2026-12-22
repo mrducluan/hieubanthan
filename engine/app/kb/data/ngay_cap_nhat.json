@@ -352,69 +352,69 @@
    "sua": "2026-12-19"
   },
   "co_thu/cot-tuy-phu": {
-   "bam": "32928c526acc7845",
+   "bam": "7ed5ec6bba3d0e94",
    "dang": "2026-11-04",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "cung/cung-dien-trach": {
-   "bam": "dbe0a7ecbe7a2df7",
+   "bam": "f043ae77ae2d6bec",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-huynh-de": {
-   "bam": "5c3630dff3686071",
+   "bam": "25e825f1b3f32597",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-menh": {
-   "bam": "e36b2597583c4f56",
+   "bam": "3cbbaf9ef7ad49a8",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-no-boc": {
-   "bam": "8f68d2e59e5ee4ff",
+   "bam": "c7343d06a8b09fd6",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-phu-mau": {
-   "bam": "5218d1113eca9a65",
+   "bam": "058e07c87e5cc93c",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-phu-the": {
-   "bam": "a9d8af7058ec9543",
+   "bam": "d988abfad8256b7c",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "cung/cung-phuc-duc": {
-   "bam": "faec7d3394b7a2e4",
+   "bam": "1e5febf5e421fffe",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-quan-loc": {
-   "bam": "07bdee81c0e75ea0",
+   "bam": "fd87c27799f37908",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-tai-bach": {
-   "bam": "1d0ca1db9995529e",
+   "bam": "698ce3daadd7fe80",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "cung/cung-tat-ach": {
-   "bam": "aabdfafb3f6cc38a",
+   "bam": "7cb8aa0a20447bac",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "cung/cung-thien-di": {
-   "bam": "b2d0c307cde2a7f3",
+   "bam": "1d20061d32bb17c7",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "cung/cung-tu-nu": {
-   "bam": "a98dcc202d1b61bd",
+   "bam": "3ee76498bae6e60d",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "cung_hd/bach-duong": {
    "bam": "1b177895e94a0f69",
@@ -1042,244 +1042,244 @@
    "sua": "2026-12-19"
   },
   "hoa_cung/hoa-khoa-cung-dien-trach": {
-   "bam": "f3bb10c2045d7d2d",
+   "bam": "1b7c0278c52e7078",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-huynh-de": {
-   "bam": "9770bbcecaf8479a",
+   "bam": "285b125dd853a8e6",
    "dang": "2026-10-09",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-menh": {
-   "bam": "4daa7c107b2aef4c",
+   "bam": "a82264f40e89d3d6",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-no-boc": {
-   "bam": "7da0b314cf1a26b1",
+   "bam": "015cfc13cc460c0a",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-phu-mau": {
-   "bam": "55210b87283b188c",
+   "bam": "7fa9972b5c7cec87",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-phu-the": {
-   "bam": "04c9997cbdb37183",
+   "bam": "35ed0625cc515196",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-phuc-duc": {
-   "bam": "37f9f90723e89417",
+   "bam": "4d3fa3f86e4355c5",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-quan-loc": {
-   "bam": "e36fb636bb2af82b",
+   "bam": "b48dd86898b8c77e",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-tai-bach": {
-   "bam": "bc4faddfa27bf3f0",
+   "bam": "4ac47eb8b4c68b86",
    "dang": "2026-10-09",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-tat-ach": {
-   "bam": "7c7fe645da546244",
+   "bam": "a27cf10096ff78d2",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-thien-di": {
-   "bam": "56eb400481bfe23b",
+   "bam": "e120d399f795dac5",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-khoa-cung-tu-nu": {
-   "bam": "cababb7db34b34cc",
+   "bam": "7c375c14bfbb9a80",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-dien-trach": {
-   "bam": "674896196b025238",
+   "bam": "1431eb5609bd1a3f",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-huynh-de": {
-   "bam": "c771f174fa84377d",
+   "bam": "65437341ae44e9eb",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-menh": {
-   "bam": "bcc90141b3e58690",
+   "bam": "22448ee077e1d4c0",
    "dang": "2026-10-09",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-no-boc": {
-   "bam": "5ffcdc2b610d223b",
+   "bam": "58ff4ecd1b4922f0",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-phu-mau": {
-   "bam": "cbe70aed721cdb09",
+   "bam": "7e3e41b1e193d7b5",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-phu-the": {
-   "bam": "ff78f66488b648b2",
+   "bam": "c547813379c7c5c1",
    "dang": "2026-10-09",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-phuc-duc": {
-   "bam": "9f97b51bf56b8f22",
+   "bam": "a093c990d149d4cf",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-quan-loc": {
-   "bam": "f84c73dc300fd2ca",
+   "bam": "90245d4f656455a5",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-tai-bach": {
-   "bam": "ac9c1687466113d9",
+   "bam": "00e11938015710c7",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-tat-ach": {
-   "bam": "c216f1eeab5cc716",
+   "bam": "89d9712989919e59",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-thien-di": {
-   "bam": "11abdb8e0e951c33",
+   "bam": "ff5b3e0f327bbedf",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-ky-cung-tu-nu": {
-   "bam": "da6e599b5fe6189c",
+   "bam": "963888dc5dc8317e",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-dien-trach": {
-   "bam": "7eefeda08f468ab8",
+   "bam": "03ba1fcd44979511",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-huynh-de": {
-   "bam": "d200aa5503452bc0",
+   "bam": "6047fb1b53090f8e",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-menh": {
-   "bam": "28c3d842e14cd1fa",
+   "bam": "ee36f032c6eecb1d",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-no-boc": {
-   "bam": "77a66b06717cb838",
+   "bam": "c5cc6157f9ef37ba",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-phu-mau": {
-   "bam": "774442ac092d06a3",
+   "bam": "2f6048dd8fd4125b",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-phu-the": {
-   "bam": "576fed8622f8691e",
+   "bam": "6044570785381c86",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-phuc-duc": {
-   "bam": "ca2e04803f662b02",
+   "bam": "443478fc92a8da24",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-quan-loc": {
-   "bam": "16ed93c88d470116",
+   "bam": "cd5ac393b950ec08",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-tai-bach": {
-   "bam": "f00d6b7d777d67f4",
+   "bam": "f5f561ea594051ba",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-tat-ach": {
-   "bam": "1151b68028ea55f0",
+   "bam": "40ac3b54ae52456d",
    "dang": "2026-10-09",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-thien-di": {
-   "bam": "8e2d06f8c0cf4371",
+   "bam": "1d27c090c06887bc",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-loc-cung-tu-nu": {
-   "bam": "a1a0a14ee598fada",
+   "bam": "c2ba420793b77da1",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-dien-trach": {
-   "bam": "e9263f68deed25e5",
+   "bam": "3fd87071e788e9a6",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-huynh-de": {
-   "bam": "02e9a5c4c2336f6c",
+   "bam": "0a48fa416ebbd09c",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-menh": {
-   "bam": "04c7773460149d21",
+   "bam": "00cd9b2a187dd5ca",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-no-boc": {
-   "bam": "990a4b85b961619e",
+   "bam": "bc35d5e374dbf093",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-phu-mau": {
-   "bam": "fa2c8a9fb19d1530",
+   "bam": "3945fb8abf063e57",
    "dang": "2026-10-09",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-phu-the": {
-   "bam": "89387bc5e86cfb14",
+   "bam": "b09657ab8c6215d7",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-phuc-duc": {
-   "bam": "62bc32d4f6c29f38",
+   "bam": "ddb710460b487492",
    "dang": "2026-10-09",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-quan-loc": {
-   "bam": "b430b610ef92b5ed",
+   "bam": "e34159628be6f95e",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-tai-bach": {
-   "bam": "8d85979bdd46735d",
+   "bam": "ebc501c5f2eabfe8",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-tat-ach": {
-   "bam": "0d874b89493f0fdc",
+   "bam": "cbc300216e13d94a",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-thien-di": {
-   "bam": "a8eb6865fa3ddc18",
+   "bam": "c83943de4c6b436a",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "hoa_cung/hoa-quyen-cung-tu-nu": {
-   "bam": "d386f6e8cb82dda9",
+   "bam": "15630aee8aff3876",
    "dang": "2026-10-09",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "la_bai/10-coc": {
    "bam": "dd5eb57c09d8a206",
@@ -2167,54 +2167,54 @@
    "sua": "2026-12-19"
   },
   "nhat_chu/nhat-chu-at": {
-   "bam": "d7cd426f129a933b",
+   "bam": "191cf31df7fdd66f",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-binh": {
-   "bam": "d22fa03ce6b9893c",
+   "bam": "8225cd6cd7ceb145",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-canh": {
-   "bam": "71f6ff80f4e4a9e9",
+   "bam": "b8f6ca89e9158207",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-dinh": {
-   "bam": "16effa853f1e04db",
+   "bam": "b5638bda1f14f256",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-giap": {
-   "bam": "9ba002affae21144",
+   "bam": "589f86bab303fed5",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-ky": {
-   "bam": "e4c295861587368a",
+   "bam": "462608470ba256da",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-mau": {
-   "bam": "7310d52d92a60a96",
+   "bam": "12cbe34b67465190",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-nham": {
-   "bam": "154432d9d550a1cb",
+   "bam": "f3e0225aab98fba9",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-quy": {
-   "bam": "b79a7e65aeace481",
+   "bam": "43ffa63c1e8ca23a",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "nhat_chu/nhat-chu-tan": {
-   "bam": "a6d43bbccee18082",
+   "bam": "cb96c45ad542c541",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "no_nghiep/no-nghiep-13": {
    "bam": "79ba9575c7aedcad",
@@ -2562,59 +2562,59 @@
    "sua": "2026-11-16"
   },
   "sao/sao-liem-trinh": {
-   "bam": "57f4a2ef98f53642",
+   "bam": "87bd9a78c5ad900f",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "sao/sao-pha-quan": {
-   "bam": "656856a0a91af02b",
+   "bam": "7275663c6b8cee93",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-thai-am": {
-   "bam": "dbfb73fbbd08e2a5",
+   "bam": "82be27b4b2f39d3e",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "sao/sao-thai-duong": {
-   "bam": "1ba220612b7c25eb",
+   "bam": "cc7eb5945e07e9c7",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "sao/sao-tham-lang": {
-   "bam": "60559427b8c3bf44",
+   "bam": "d32d56e245328f46",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-that-sat": {
-   "bam": "dfd3e406c455d0a1",
+   "bam": "efc12a6e32a5492d",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-thien-co": {
-   "bam": "ced2ecdedc261c2b",
+   "bam": "24739752fef8a1d6",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "sao/sao-thien-dong": {
-   "bam": "10c8214d7be3a550",
+   "bam": "9e90f1942db03872",
    "dang": "2026-10-08",
-   "sua": "2026-12-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-thien-luong": {
-   "bam": "eca4d8fc1790956a",
+   "bam": "1a203e96414e0b38",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-thien-phu": {
-   "bam": "47700e2445b7b779",
+   "bam": "383c5f6c1258eded",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-thien-tuong": {
-   "bam": "c47a5edfa182a5b3",
+   "bam": "e5dfa4aa62c6baa4",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao/sao-tu-vi": {
    "bam": "9bd1bfed18c93ed2",
@@ -2697,9 +2697,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/liem-trinh-cung-menh": {
-   "bam": "93a7239864e32635",
+   "bam": "1ae2dc4fcd238503",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao_cung/liem-trinh-cung-no-boc": {
    "bam": "895d5ffdcf367ffd",
@@ -2757,9 +2757,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/pha-quan-cung-menh": {
-   "bam": "1fbbb99b13fe68ad",
+   "bam": "028ab42ebd22a0eb",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao_cung/pha-quan-cung-no-boc": {
    "bam": "807d7b4771c90f08",
@@ -2817,9 +2817,9 @@
    "sua": "2026-12-15"
   },
   "sao_cung/thai-am-cung-menh": {
-   "bam": "64a00119c2fa6803",
+   "bam": "7102f7b583b580e8",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao_cung/thai-am-cung-no-boc": {
    "bam": "1d74ff823c590e32",
@@ -2877,9 +2877,9 @@
    "sua": "2026-11-16"
   },
   "sao_cung/thai-duong-cung-menh": {
-   "bam": "2f148f90eb289cad",
+   "bam": "8103de87bd8ad322",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao_cung/thai-duong-cung-no-boc": {
    "bam": "0276cdea2f8974dd",
@@ -2997,9 +2997,9 @@
    "sua": "2026-12-15"
   },
   "sao_cung/that-sat-cung-menh": {
-   "bam": "a604e04d6a1b5140",
+   "bam": "eba1e4a75672d153",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "sao_cung/that-sat-cung-no-boc": {
    "bam": "cf62bc9185d0b1ac",
@@ -3177,9 +3177,9 @@
    "sua": "2026-12-15"
   },
   "sao_cung/thien-luong-cung-menh": {
-   "bam": "e803139f95446938",
+   "bam": "1f091f4c58bf4541",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "sao_cung/thien-luong-cung-no-boc": {
    "bam": "e5594c2a42da5f51",
@@ -3742,54 +3742,54 @@
    "sua": "2026-11-17"
   },
   "thap_than/chinh-an": {
-   "bam": "610082b15b5ec763",
+   "bam": "2130252bea58bdf6",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/chinh-quan": {
-   "bam": "0d9f26a6cfceb6cb",
+   "bam": "d20aeadbae74b08c",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/chinh-tai": {
-   "bam": "23c36e84a519175d",
+   "bam": "9faced802758ad6f",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "thap_than/kiep-tai": {
-   "bam": "cbe78eafa05493da",
+   "bam": "8a6e763a4a51b09e",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/that-sat": {
-   "bam": "5a2889a1257c08ce",
+   "bam": "63aacc7bfea7e16b",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/thien-an": {
-   "bam": "1ff72fefa5033356",
+   "bam": "f936b6a12cf08aab",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "thap_than/thien-tai": {
-   "bam": "7396bd3ecb7db261",
+   "bam": "df6474995bed5467",
    "dang": "2026-10-08",
-   "sua": "2026-12-15"
+   "sua": "2026-12-22"
   },
   "thap_than/thuc-than": {
-   "bam": "ba025ac6bf0abd55",
+   "bam": "b024d04515c8f201",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/thuong-quan": {
-   "bam": "8c1d2324f403e74e",
+   "bam": "13ecf9a8a046bece",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "thap_than/ty-kien": {
-   "bam": "6e257df681945a02",
+   "bam": "5f62c0a41d820e90",
    "dang": "2026-10-08",
-   "sua": "2026-11-16"
+   "sua": "2026-12-22"
   },
   "tinh_yeu/so-1-trong-tinh-yeu": {
    "bam": "4284112348c4733a",

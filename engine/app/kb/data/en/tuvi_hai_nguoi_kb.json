@@ -97,7 +97,7 @@
           "nen": "When you are both tense, agree that whoever says \"pause\" first gets ten quiet minutes from the other."
         },
         "vo_chong": {
-          "y": "As a couple you are alike at heart, so housework causes little disagreement, but you may both overlook the same thing.",
+          "y": "As a couple you are alike at heart and understand each other easily, but you may both overlook the same household task.",
           "nen": "Every quarter, go over the things you both tend to forget, like paperwork, insurance and repairs."
         },
         "ban_be": {
@@ -105,15 +105,15 @@
           "nen": "Now and then, plan something neither of you has ever done, so the friendship has new stories."
         },
         "dong_nghiep": {
-          "y": "You work the same way, so coordination is smooth, but you may both miss the same angle.",
+          "y": "You have similar temperaments and read each other easily, but you may both miss the same angle.",
           "nen": "Before handing in shared work, ask a third person to read it over."
         },
         "doi_tac": {
-          "y": "You run business the same way, so you agree easily but lack someone to argue the other side.",
+          "y": "You have similar temperaments and understand each other easily, but lack someone to argue the other side.",
           "nen": "Bring in an outside advisor or independent accountant to review big decisions."
         },
         "sep": {
-          "y": "You and your manager think alike, so you rarely clash, but they may assume you already understand everything.",
+          "y": "You and your manager have similar temperaments, so you rarely clash, but they may assume you already understand everything.",
           "nen": "Ask about the finish criteria right when you take on a task; do not guess from your own view."
         },
         "cha_me_con": {
@@ -143,11 +143,11 @@
           "nen": "Agree deadlines for each part from the start so nobody has to chase anybody."
         },
         "doi_tac": {
-          "y": "You have different appetites for risk: one side wants to expand, the other wants to hold steady.",
-          "nen": "Agree in advance the most each side is willing to lose on a project, and write it into the contract."
+          "y": "You differ under pressure: one side wants to act right away, the other wants to wait a little longer.",
+          "nen": "Agree from the start: when something urgent comes up, who handles it, and how soon the other side must be told."
         },
         "sep": {
-          "y": "You and your manager work differently, so their feedback can sound like criticism.",
+          "y": "You and your manager move at different paces: when things are urgent, their feedback can sound like criticism.",
           "nen": "Ask them to give feedback with concrete examples, and write it down so you get it right next time."
         },
         "cha_me_con": {
@@ -167,7 +167,7 @@
           "nen": "Make the most of being in sync to plan the next six months together."
         },
         "vo_chong": {
-          "y": "As a couple you reach joint decisions quickly and rarely need to bring in a third person.",
+          "y": "As a couple you reach joint decisions quickly and rarely need an outsider to settle things.",
           "nen": "Write down the big decisions you have made so you do not remember them differently later."
         },
         "ban_be": {
@@ -379,19 +379,19 @@
           "nen": "Look up the directions that suit your birth years to choose desk and bed directions for both of you."
         },
         "ban_be": {
-          "y": "Sharing a room or a workplace feels comfortable for you both.",
-          "nen": "If you are thinking of renting together, you are an easy pair to live with."
+          "y": "You tend to like the same kind of home, workspace and way of arranging things.",
+          "nen": "If you are thinking of renting together, you can easily find a place you both like."
         },
         "dong_nghiep": {
-          "y": "Sitting in the same work area helps you both focus.",
-          "nen": "Ask to sit near each other when the team rearranges desks."
+          "y": "You easily agree on how to set up a shared workspace.",
+          "nen": "When the team rearranges desks, put forward one plan together."
         },
         "doi_tac": {
           "y": "The two sides easily agree on where to put an office or shop.",
           "nen": "When choosing premises, both go and view before signing."
         },
         "sep": {
-          "y": "You and your manager feel comfortable working in the same room.",
+          "y": "You and your manager easily agree on how to arrange the workspace.",
           "nen": "Take on in-person working sessions with them rather than only online."
         },
         "cha_me_con": {
@@ -399,7 +399,7 @@
           "nen": "Let your child arrange their study corner their own way; parents only suggest which way to face."
         },
         "gia_dinh": {
-          "y": "These relatives get along living nearby or together, with few disagreements about the house.",
+          "y": "These relatives easily agree about the house, from repairs to how things are arranged.",
           "nen": "When renovating a shared house, these two should plan the layout together."
         }
       },
@@ -417,7 +417,7 @@
           "nen": "Now and then try a new meeting spot so it does not get stale."
         },
         "dong_nghiep": {
-          "y": "You both like the same kind of seat, so you are easy to place side by side.",
+          "y": "You both like the same kind of seat, so setting up a shared space takes little discussion.",
           "nen": "Agree clearly on shared desks and supplies so nothing gets mixed up."
         },
         "doi_tac": {
@@ -429,7 +429,7 @@
           "nen": "Offer ideas on the layout when the team moves office; your view is likely to be heard."
         },
         "cha_me_con": {
-          "y": "Parent and child choose places in a similar way, so living together is easy.",
+          "y": "Parent and child choose places in a similar way, so arranging the home takes little discussion.",
           "nen": "Keep a private corner for your child even in a small home, so they have a place of their own."
         },
         "gia_dinh": {
@@ -447,19 +447,19 @@
           "nen": "Favor the direction that suits whoever holds the title, and set up each private study to suit the person who uses it."
         },
         "ban_be": {
-          "y": "Living together for long, you may get annoyed by how the other arranges things.",
-          "nen": "Traveling together is fine; if you rent together, give each person their own room."
+          "y": "You have different tastes in living space and how things are arranged.",
+          "nen": "If you rent together, give each person their own room to arrange as they like."
         },
         "dong_nghiep": {
-          "y": "Sitting right next to each other can feel cramped and make it hard to focus.",
-          "nen": "If possible, sit one desk apart or face different directions."
+          "y": "You see the workspace differently: one likes it bright and open, the other likes a quiet corner.",
+          "nen": "If possible, let each person choose their own desk setup and the direction they face."
         },
         "doi_tac": {
           "y": "The two sides find it hard to agree on where to put an office or shop.",
           "nen": "Let whoever runs day-to-day operations choose the place, and let the other give input once."
         },
         "sep": {
-          "y": "Working in the same room as your manager may feel confining.",
+          "y": "You and your manager see the workspace differently: what looks tidy to them may feel confining to you.",
           "nen": "Ask for a workspace of your own or some remote days if the company allows it."
         },
         "cha_me_con": {
@@ -509,7 +509,7 @@
       },
       "binh_hoa": {
         "nguoi_yeu": {
-          "y": "The other person's birth year touches your chart lightly, leaning neither toward ease nor snags in love.",
+          "y": "Taken as a whole, the other person's birth year does not lean clearly toward ease or snags with your chart.",
           "nen": "Keep one evening a week just for the two of you — this relationship grows from things you do together."
         },
         "vo_chong": {
@@ -525,7 +525,7 @@
           "nen": "After each shared project, take fifteen minutes to name what went well and what to change."
         },
         "doi_tac": {
-          "y": "The chart shows no clear ease or snag around money and business with this person.",
+          "y": "Taken as a whole, the chart does not lean clearly toward ease or snags in doing business with this person.",
           "nen": "Judge by real results after the first three months before putting in more capital."
         },
         "sep": {
@@ -578,7 +578,9 @@
     }
   },
   "tu_vi_chi_tiet": {
-    "tot": "It shows most clearly in {mang}.",
+    "ca_hai": "In {mang}, this person both helps you and calls for plain talk between you.",
+    "chieu_ve": "This describes how they affect you; the level above also counts how you affect them.",
+    "tot": "The easiest side shows most clearly in {mang}.",
     "vuong": "The place to watch is {mang}."
   },
   "chua_tinh_cung_phi": "Not scored yet because one person's gender is missing — add it to get all five criteria. The total has been rescaled over the remaining four.",
@@ -604,32 +606,32 @@
     "nguoi_yeu": [
       "One phone-free date every week.",
       "Say one specific thank-you every day.",
-      "When upset, say \"I need ten minutes\", then come back and keep talking."
+      "Ask before changing plans you have made together."
     ],
     "vo_chong": [
       "A fifteen-minute family meeting each week: money, children, chores.",
-      "Give each person their own decision areas.",
+      "Check with each other before agreeing to help relatives or friends.",
       "Keep one date night just for the two of you each month."
     ],
     "ban_be": [
       "Meet regularly, even when there is nothing special to talk about.",
-      "Keep money clear when you go out together.",
+      "When you go out together, split the costs the same day.",
       "Remember each other's important dates."
     ],
     "dong_nghiep": [
       "Settle who does which part at the hand-over meeting.",
-      "Give clear credit in joint reports.",
+      "Speak up early when your part of the work is running late.",
       "Give feedback in private and praise in front of the team."
     ],
     "doi_tac": [
       "Put every agreement in writing.",
       "Hold a monthly meeting to reconcile the figures.",
-      "Write down in advance how to handle disagreements."
+      "Set a date in advance to review together what each side puts in and takes out."
     ],
     "sep": [
-      "Confirm requests by message after taking on a task.",
+      "Raise problems early, along with the fix you suggest.",
       "Report progress before being asked.",
-      "Ask for feedback regularly, note it down and act on it."
+      "Ask what they expect of you in the coming quarter."
     ],
     "cha_me_con": [
       "Ask before advising.",
@@ -637,7 +639,7 @@
       "Parents say \"we trust you\" more often than giving instructions."
     ],
     "gia_dinh": [
-      "When shared matters involve money, put it on paper.",
+      "Tell each other in advance about shared family contributions.",
       "Meet at holidays and keep the topics light.",
       "Help each other with concrete actions rather than advice."
     ]

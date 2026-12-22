@@ -65,9 +65,9 @@
   "lop_thanso": "Thần số",
   "lop_battu": "Bát tự",
   "bt_muc": {
-    "thuan": "Bát tự: tháng {cc} thuận theo cả hai cách lấy dụng thần.",
-    "can_bang": "Bát tự: tháng {cc} cân bằng (hai cách đọc không cùng chiều mạnh).",
-    "can_chu_dong": "Bát tự: tháng {cc} cần lưu ý theo cả hai cách lấy dụng thần."
+    "thuan": "Tháng {cc} thuận theo cả hai cách lấy dụng thần.",
+    "can_bang": "Tháng {cc} cân bằng: hai cách lấy dụng thần không cùng gọi là thuận hay cần lưu ý.",
+    "can_chu_dong": "Tháng {cc} cần lưu ý theo cả hai cách lấy dụng thần."
   },
   "tong_quan": "12 tháng từ {tu} theo mục tiêu {muc_tieu}: tháng hợp đẩy mạnh — {dm}; tháng nên giữ nhịp, giữ tiền — {pt}.",
   "khong_co_dm": "chưa có tháng nào hội đủ các cách xem cùng thuận",

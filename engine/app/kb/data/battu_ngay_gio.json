@@ -34,7 +34,7 @@
   "Giáp|Dần": {
    "han": "六甲日生時丙寅時居日禄坐食神旺壬不見無刑破福壽康寧富貴人",
    "am": "Lục Giáp nhật sinh thời Bính Dần, thời cư nhật lộc toạ thực thần, vượng nhâm bất kiến vô hình phá, phúc thọ khang ninh phú quý nhân.",
-   "y": "Sách khen giờ này: giờ sinh đứng đúng chỗ lộc của ngày, có sao hưởng thụ đi kèm; lá số không có thứ phá ngang thì là người có phúc, khoẻ, sống đủ đầy.",
+   "y": "Sách khen giờ này: giờ sinh đứng đúng chỗ lộc của ngày, có sao hưởng thụ đi kèm; lá số không có thứ phá ngang thì là người có phúc bền lâu, sống yên ổn, đủ đầy.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "a_phu_dinh": true,
@@ -117,7 +117,7 @@
   "Giáp|Dậu": {
    "han": "六甲日生時癸酉暗官明印未希竒柱中有火無刑破元命胎生貴可知",
    "am": "Lục Giáp nhật sinh thời Quý Dậu, ám quan minh ấn vị hy kỳ, trụ trung hữu hoả vô hình phá, nguyên mệnh thai sinh quý khả tri.",
-   "y": "Sách nói giờ này có sao quan ẩn, sao che chở hiện; lá số có lửa mà không bị phá ngang thì là người quý.",
+   "y": "Sách nói giờ này có sao quan ẩn, sao che chở hiện, riêng vậy thì chưa có gì lạ; lá số có lửa mà không bị phá ngang thì là người quý.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "a_phu_dinh": true,
@@ -154,7 +154,7 @@
   "Ất|Tý": {
    "han": "六乙日生時丙子傷官坐貴福不全柱中不見官刑破方是平生貴禄縁",
    "am": "Lục Ất nhật sinh thời Bính Tý, thương quan toạ quý phúc bất toàn, trụ trung bất kiến quan hình phá, phương thị bình sinh quý lộc duyên.",
-   "y": "Sách ghi: ngày Ất sinh giờ Bính Tý, Thương Quan ngồi trên quý nhân nhưng phúc không trọn; trong trụ không thấy Quan bị hình, phá thì mới có duyên quý lộc cả đời.",
+   "y": "Sách ghi: ngày Ất sinh giờ Bính Tý, Thương Quan ngồi trên quý nhân nhưng phúc không trọn; trong trụ không thấy sao Quan, không hình, không phá thì mới có duyên quý lộc cả đời.",
    "nhom": "B",
    "chu_de": "cong_viec",
    "ham_y": "Nên chú ý cách mình nói với cấp trên và người có chức.",
@@ -200,7 +200,7 @@
   "Ất|Thìn": {
    "han": "六乙日生時庚辰水白金清化象真壬從辛酉通官貴却防目疾減精神",
    "am": "Lục Ất nhật sinh thời Canh Thìn, thuỷ bạch kim thanh hoá tượng chân, nhâm tòng Tân Dậu thông quan quý, khước phòng mục tật giảm tinh thần.",
-   "y": "Sách ghi: ngày Ất sinh giờ Canh Thìn, Thuỷ trắng Kim trong, hoá tượng thật; theo Tân Dậu thì thông đường quan quý, nhưng phải phòng bệnh mắt, tinh thần sút kém — nên đi khám mắt định kỳ.",
+   "y": "Sách ghi: ngày Ất sinh giờ Canh Thìn, Thuỷ trắng Kim trong, hoá tượng thật; Nhâm theo Tân Dậu thì thông đường quan quý, nhưng phải phòng bệnh mắt, tinh thần sút kém — nên đi khám mắt định kỳ.",
    "nhom": "C",
    "chu_de": "suc_khoe",
    "ham_y": "Nên chú ý cho mắt nghỉ khi làm việc lâu với màn hình, ngủ đủ giấc.",
@@ -309,7 +309,7 @@
   "Bính|Sửu": {
    "han": "六丙日生時己丑官鬼相傷禄不成若見申庚併乙旺不求財禄過平生",
    "am": "Lục Bính nhật sinh thời Kỷ Sửu, quan quỷ tương thương lộc bất thành, nhược kiến Thân canh tính ất vượng, bất cầu tài lộc quá bình sinh.",
-   "y": "Sách ghi: ngày Bính sinh giờ Kỷ Sửu, Quan và Sát làm tổn nhau nên lộc không thành; nếu thấy Thân, Canh cùng Ất vượng thì không cầu tài lộc mà sống qua một đời bình thường.",
+   "y": "Sách ghi: ngày Bính sinh giờ Kỷ Sửu, Quan và Sát làm tổn nhau nên lộc không thành; nếu thấy Thân, Canh cùng Ất vượng thì chẳng cần cầu, tài lộc vẫn theo suốt đời.",
    "nhom": "B",
    "chu_de": "cong_viec",
    "ham_y": "Nên chú ý đừng lấy chức danh làm thước đo mình.",
@@ -357,8 +357,8 @@
   },
   "Bính|Tỵ": {
    "han": "六丙日生時癸巳日禄歸時又遇官不見己寅壬癸月功名唾手得何難",
-   "am": "Lục Bính nhật sinh thời Quý Tỵ, nhật lộc quy thời hựu ngộ quan, bất kiến Kỷ Dần Nhâm Quý nguyệt, công danh thoá thủ đắc hà nan.",
-   "y": "Sách khen giờ này lộc về đúng giờ lại gặp sao quan; tháng sinh không phạm thì công danh đến dễ như trở bàn tay.",
+   "am": "Lục Bính nhật sinh thời Quý Tỵ, nhật lộc quy thời hựu ngộ quan, bất kiến Tỵ Dần Nhâm Quý nguyệt, công danh thoá thủ đắc hà nan.",
+   "y": "Sách khen giờ này lộc về đúng giờ lại gặp sao quan; tháng sinh không rơi vào Tỵ, Dần, Nhâm, Quý thì công danh đến dễ như trở bàn tay.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "tru_gio": "癸巳",
@@ -417,7 +417,7 @@
   "Bính|Tuất": {
    "han": "六丙日生時戊戌火局之中遇食神月氣火通為福壽不通逢吉亦常人",
    "am": "Lục Bính nhật sinh thời Mậu Tuất, hoả cục chi trung ngộ thực thần, nguyệt khí hoả thông vi phúc thọ, bất thông phùng cát diệc thường nhân.",
-   "y": "Sách tả giờ này có sao hưởng thụ trong khối lửa; tháng sinh có lửa thì có phúc, sống lâu khoẻ; không thì vẫn là người bình thường gặp điều lành.",
+   "y": "Sách tả giờ này có sao hưởng thụ trong khối lửa; tháng sinh có lửa thì phúc bền lâu; không thì dù gặp điều lành cũng chỉ là người bình thường.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "tru_gio": "戊戌",
@@ -555,7 +555,7 @@
   "Đinh|Tuất": {
    "han": "六丁日生時庚戌墓中逢敗難成福若無救助鬼來傷財帛不聚傷其目",
    "am": "Lục Đinh nhật sinh thời Canh Tuất, mộ trung phùng bại nan thành phúc, nhược vô cứu trợ quỷ lai thương, tài bạch bất tụ thương kỳ mục.",
-   "y": "Sách ghi: ngày Đinh sinh giờ Canh Tuất, trong mộ gặp bại nên phúc khó thành; không có cứu thì Sát tới làm tổn, tiền của không tụ, hại đến mắt — nên đi khám mắt định kỳ.",
+   "y": "Sách ghi: ngày Đinh sinh giờ Canh Tuất, trong mộ gặp bại nên phúc khó thành; không có cứu thì Sát tới làm tổn, tiền của khó tụ, và sách nhắc phải giữ gìn đôi mắt — nên đi khám mắt định kỳ.",
    "nhom": "C",
    "chu_de": "suc_khoe",
    "ham_y": "Nên chú ý giữ mắt và giữ tiền: chi tiêu có kế hoạch.",
@@ -638,7 +638,7 @@
   "Mậu|Tỵ": {
    "han": "六戊日生時丁巳印生日禄喜歸時",
    "am": "Lục Mậu nhật sinh thời Đinh Tỵ, ấn sinh nhật lộc hỷ quy thời.",
-   "y": "Sách khen giờ này có người che chở, lộc về đúng giờ; sách nói thêm lá số không vướng va chạm thì sớm gặp thời.",
+   "y": "Sách khen giờ này có người che chở, lộc về đúng giờ; sách nói thêm lá số không gặp sao tiền, sao quan, không va chạm thì sớm gặp thời.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "tru_gio": "丁巳",
@@ -707,7 +707,7 @@
   "Mậu|Hợi": {
    "han": "六戊日生時癸亥化火無戌戰水鄉若見乙庚丁丑無反為官命不尋常",
    "am": "Lục Mậu nhật sinh thời Quý Hợi, hoá hoả vô tuất chiến thuỷ hương, nhược kiến Ất Canh Đinh Sửu vô, phản vi quan mệnh bất tầm thường.",
-   "y": "Sách nói giờ này sức lửa bị nước làm khó; lá số có những can chi đỡ thì lại thành người làm quan khác thường.",
+   "y": "Sách nói giờ này sức lửa bị nước làm khó; lá số có Ất, Canh, Đinh mà không có Sửu thì lại thành người làm quan khác thường.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "tru_gio": "癸亥",
@@ -851,7 +851,7 @@
   "Canh|Tý": {
    "han": "六庚日生時丙子身鬼俱衰退神强有托榮華無托賤鬼逢生旺壽難長",
    "am": "Lục Canh nhật sinh thời Bính Tý, thân quỷ câu suy thoái thần cường, hữu thác vinh hoa vô thác tiện, quỷ phùng sinh vượng thọ nan trường.",
-   "y": "Sách ghi: ngày Canh sinh giờ Bính Tý, thân và Sát đều suy, thần lùi mạnh; có chỗ dựa thì vinh hoa, không có thì dễ bị người coi nhẹ; Sát gặp đất sinh vượng thì sách dặn nên khám sức khoẻ thường xuyên, giữ nếp sống điều độ.",
+   "y": "Sách ghi: ngày Canh sinh giờ Bính Tý, thân và Sát đều suy, Thoái Thần lại mạnh; có chỗ dựa thì vinh hoa, không có thì dễ bị người coi nhẹ; Sát gặp đất sinh vượng thì sách dặn nên khám sức khoẻ thường xuyên, giữ nếp sống điều độ.",
    "nhom": "C",
    "chu_de": "suc_ben",
    "ham_y": "Nên chú ý dựng chỗ dựa vững và giữ sức.",
@@ -877,7 +877,7 @@
   "Canh|Dần": {
    "han": "六庚日生時庚寅火生金絶福虧人月通從革或秋降却作皇家柱石臣",
    "am": "Lục Canh nhật sinh thời Canh Dần, hoả sinh kim tuyệt phúc khuy nhân, nguyệt thông tòng cách hoặc thu giáng, khước tác hoàng gia trụ thạch thần.",
-   "y": "Sách ghi: ngày Canh sinh giờ Canh Dần, Hoả sinh mà Kim tuyệt, phúc khuyết; tháng thông cách Tòng Cách hoặc sinh mùa thu thì lại thành bề tôi trụ cột của nhà vua.",
+   "y": "Sách ghi: ngày Canh sinh giờ Dần, Hoả sinh mà Kim tuyệt, phúc khuyết; tháng thông cách Tòng Cách hoặc sinh mùa thu thì lại thành bề tôi trụ cột của nhà vua.",
    "nhom": "B",
    "chu_de": "cong_viec",
    "ham_y": "Nên chú ý chọn môi trường hợp sức mình.",
@@ -890,7 +890,7 @@
   "Canh|Mão": {
    "han": "六庚日生時己夘胎生元命發因妻柱中有托逢庚旺財祿豐盈福壽齊",
    "am": "Lục Canh nhật sinh thời Kỷ Mão, thai sinh nguyên mệnh phát nhân thê, trụ trung hữu thác phùng canh vượng, tài lộc phong doanh phúc thọ tề.",
-   "y": "Sách khen giờ này phát lên nhờ bạn đời; lá số có chỗ dựa, Kim vững thì tiền lộc dồi dào, phúc đức và sức khoẻ đủ cả.",
+   "y": "Sách khen giờ này phát lên nhờ bạn đời; lá số có chỗ dựa, Kim vững thì tiền lộc dồi dào, phúc bền lâu.",
    "nhom": "A",
    "chu_de": "tien_bac",
    "tru_gio": "己卯",
@@ -942,8 +942,8 @@
   },
   "Canh|Thân": {
    "han": "六庚日生時甲申歸祿帶財格最純己丙與寅柱不見功名富貴自然臻",
-   "am": "Lục Canh nhật sinh thời Giáp Thân, quy lộc đới tài cách tối thuần, Kỷ Bính dữ dần trụ bất kiến, công danh phú quý tự nhiên trăn.",
-   "y": "Sách khen giờ này lộc về, kèm tiền, thế rất thuần; lá số không có Kỷ, Bính, Dần thì công danh giàu sang tự đến.",
+   "am": "Lục Canh nhật sinh thời Giáp Thân, quy lộc đới tài cách tối thuần, Tỵ Bính dữ Dần trụ bất kiến, công danh phú quý tự nhiên trăn.",
+   "y": "Sách khen giờ này lộc về, kèm tiền, thế rất thuần; lá số không có Tỵ, Bính, Dần thì công danh giàu sang tự đến.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "tru_gio": "甲申",
@@ -1022,7 +1022,7 @@
   "Tân|Mão": {
    "han": "六辛日生時辛夘妻子難為遇比肩秋産冬生貧下格丙臨寅馬却當權",
    "am": "Lục Tân nhật sinh thời Tân Mão, thê tử nan vi ngộ tỷ kiên, thu sản đông sinh bần hạ cách, bính lâm dần mã khước đương quyền.",
-   "y": "Sách ghi: ngày Tân sinh giờ Tân Mão, gặp Tỷ Kiên nên khó bề vợ con; sinh mùa thu đông là cách nghèo, thấp kém; có Bính lâm Dần (Mã) thì lại nắm quyền.",
+   "y": "Sách ghi: ngày Tân sinh giờ Tân Mão, gặp Tỷ Kiên nên khó bề vợ con; sinh mùa thu đông là cách nghèo, thấp kém; có Bính gặp Dần, Ngọ thì lại nắm quyền.",
    "nhom": "C",
    "chu_de": "gia_dinh",
    "ham_y": "Nên chú ý thời gian dành cho bạn đời và con.",
@@ -1059,7 +1059,7 @@
   "Tân|Ngọ": {
    "han": "六辛日逢甲午時暗鬼梟神真可畏若無倚托反勞生莫道六辛逢馬貴",
    "am": "Lục Tân nhật phùng Giáp Ngọ thời, ám quỷ kiêu thần chân khả uý, nhược vô ỷ thác phản lao sinh, mạc đạo lục Tân phùng mã quý.",
-   "y": "Sách ghi: ngày Tân gặp giờ Giáp Ngọ, Sát ngầm và Kiêu thần thật đáng sợ; không có nơi dựa thì sống vất vả, đừng nói ngày Tân gặp Mã là quý.",
+   "y": "Sách ghi: ngày Tân gặp giờ Giáp Ngọ, Sát ngầm và Kiêu thần thật đáng sợ; không có nơi dựa thì sống vất vả, đừng vội nói ngày Tân gặp Ngọ là quý.",
    "nhom": "B",
    "chu_de": "cong_viec",
    "ham_y": "Nên chú ý dựng chỗ dựa trước khi nhận việc lớn.",
@@ -1072,7 +1072,7 @@
   "Tân|Mùi": {
    "han": "六辛日生時乙未火木相成金不畏月通金氣與春榮財旺生官身自貴",
    "am": "Lục Tân nhật sinh thời Ất Mùi, hoả mộc tương thành kim bất uý, nguyệt thông kim khí dữ xuân vinh, tài vượng sinh quan thân tự quý.",
-   "y": "Sách khen giờ này Mộc và Hỏa nâng nhau mà Kim không ngại; tháng sinh có Kim hay mùa xuân thì vinh, tiền vượng sinh quan, thân tự quý.",
+   "y": "Sách khen giờ này Mộc và Hoả nâng nhau mà Kim không ngại; tháng sinh có Kim hay mùa xuân thì vinh, tiền vượng sinh quan, thân tự quý.",
    "nhom": "A",
    "chu_de": "tien_bac",
    "tru_gio": "乙未",
@@ -1082,7 +1082,7 @@
   "Tân|Thân": {
    "han": "辛日生時遇丙申月通金火轉精神化成金水逢金地聚福能為富貴人",
    "am": "Tân nhật sinh thời ngộ Bính Thân, nguyệt thông kim hoả chuyển tinh thần, hoá thành kim thuỷ phùng kim địa, tụ phúc năng vi phú quý nhân.",
-   "y": "Sách khen giờ này tháng sinh có Kim, Hỏa thì tinh thần sáng; hoá thành Kim Thủy gặp đất Kim thì tụ phúc, giàu sang.",
+   "y": "Sách khen giờ này tháng sinh có Kim, Hoả thì tinh thần sáng; hoá thành Kim Thuỷ gặp đất Kim thì tụ phúc, giàu sang.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "tru_gio": "丙申",
@@ -1151,7 +1151,7 @@
   "Nhâm|Dần": {
    "han": "六壬日生時壬寅水火相逢既濟論水木月通財祿貴不通無救是常人",
    "am": "Lục Nhâm nhật sinh thời Nhâm Dần, thuỷ hoả tương phùng ký tế luận, thuỷ mộc nguyệt thông tài lộc quý, bất thông vô cứu thị thường nhân.",
-   "y": "Sách tả giờ này nước lửa gặp nhau mà giúp nhau; tháng sinh có Thủy, Mộc thì tiền lộc quý, không thì bình thường.",
+   "y": "Sách tả giờ này nước lửa gặp nhau mà giúp nhau; tháng sinh có Thuỷ, Mộc thì tiền lộc quý, không thì bình thường.",
    "nhom": "A",
    "chu_de": "tien_bac",
    "tru_gio": "壬寅",
@@ -1198,7 +1198,7 @@
   "Nhâm|Ngọ": {
    "han": "六壬日生時丙午聚財之地坐胞胎月逢金水須富貴棄命從來是就財",
    "am": "Lục Nhâm nhật sinh thời Bính Ngọ, tụ tài chi địa toạ bào thai, nguyệt phùng kim thuỷ tu phú quý, khí mệnh tòng lai thị tựu tài.",
-   "y": "Sách khen giờ này ngồi chỗ tụ tiền; tháng sinh có Kim, Thủy thì giàu sang; người giờ này lên nhờ đi theo tiền.",
+   "y": "Sách khen giờ này ngồi chỗ tụ tiền; tháng sinh có Kim, Thuỷ thì giàu sang; người giờ này lên nhờ đi theo tiền.",
    "nhom": "A",
    "chu_de": "tien_bac",
    "tru_gio": "丙午",
@@ -1208,7 +1208,7 @@
   "Nhâm|Mùi": {
    "han": "六壬日生時丁未夫化妻從格局奇若是局中通水木發財發福兩相宜",
    "am": "Lục Nhâm nhật sinh thời Đinh Mùi, phu hoá thê tòng cách cục kỳ, nhược thị cục trung thông thuỷ mộc, phát tài phát phúc lưỡng tương nghi.",
-   "y": "Sách khen giờ này vợ chồng theo nhau thành thế lạ; lá số có Thủy, Mộc thì cả tiền lẫn phúc đều lên.",
+   "y": "Sách khen giờ này vợ chồng theo nhau thành thế lạ; lá số có Thuỷ, Mộc thì cả tiền lẫn phúc đều lên.",
    "nhom": "A",
    "chu_de": "gia_dinh",
    "tru_gio": "丁未",
@@ -1268,7 +1268,7 @@
   "Quý|Tý": {
    "han": "六癸日生時壬子青雲得路最為奇",
    "am": "Lục Quý nhật sinh thời Nhâm Tý, thanh vân đắc lộ tối vi kỳ.",
-   "y": "Sách khen giờ này như gặp đường mây xanh, rất hay.",
+   "y": "Sách khen giờ này như gặp đường mây xanh, rất hay, với điều kiện lá số không có Kỷ và không bị xung phá.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "tru_gio": "壬子",
@@ -1303,8 +1303,8 @@
   },
   "Quý|Mão": {
    "han": "六癸日生乙夘時長生之地遇食神若無午酉兼辛巳福壽雙全祿位人",
-   "am": "Lục Quý nhật sinh Ất Mão thời, trường sinh chi địa ngộ thực thần, nhược vô Ngọ Dậu kiêm Tân Tỵ, phúc thọ song toàn lộc vị nhân.",
-   "y": "Sách khen giờ này ở chỗ sinh sôi, có sao hưởng thụ; lá số không gặp Ngọ, Dậu, Tân, Kỷ thì phúc và sức khoẻ đủ cả, có lộc có chức.",
+   "am": "Lục Quý nhật sinh Ất Mão thời, trường sinh chi địa ngộ thực thần, nhược vô Ngọ Dậu kiêm Tân Kỷ, phúc thọ song toàn lộc vị nhân.",
+   "y": "Sách khen giờ này ở chỗ sinh sôi, có sao hưởng thụ; lá số không gặp Ngọ, Dậu, Tân, Kỷ thì phúc bền lâu, có lộc có chức.",
    "nhom": "A",
    "chu_de": "tong_quan",
    "tru_gio": "乙卯",
@@ -1347,7 +1347,7 @@
   "Quý|Mùi": {
    "han": "六癸日生時癸未鬼旺身衰福不齊月氣不通無救助平常衣祿有相虧",
    "am": "Lục Quý nhật sinh thời Quý Mùi, quỷ vượng thân suy phúc bất tề, nguyệt khí bất thông vô cứu trợ, bình thường y lộc hữu tương khuy.",
-   "y": "Sách ghi: ngày Quý sinh giờ Quý Mùi, Sát vượng thân suy, phúc không đều; khí tháng không thông, không ai cứu giúp thì cơm áo bình thường, có lúc thiếu hụt.",
+   "y": "Sách ghi: ngày Quý sinh giờ Mùi, Sát vượng thân suy, phúc không đều; khí tháng không thông, không ai cứu giúp thì cơm áo bình thường, có lúc thiếu hụt.",
    "nhom": "B",
    "chu_de": "tien_bac",
    "ham_y": "Nên chú ý giữ một khoản dự phòng.",
@@ -1360,7 +1360,7 @@
   "Quý|Thân": {
    "han": "六癸日生時庚申官星印旺在其支柱中無巳丙寅巳自有榮華富貴時",
    "am": "Lục Quý nhật sinh thời Canh Thân, quan tinh ấn vượng tại kỳ chi, trụ trung vô kỷ Bính Dần Tỵ, tự hữu vinh hoa phú quý thời.",
-   "y": "Sách khen giờ này quan và sao che chở đều mạnh; lá số không có Kỷ, Bính, Dần thì có lúc vinh hiển giàu sang.",
+   "y": "Sách khen giờ này quan và sao che chở đều mạnh; lá số không có Kỷ, Bính, Dần, Tỵ thì có lúc vinh hiển giàu sang.",
    "nhom": "A",
    "chu_de": "cong_viec",
    "tru_gio": "庚申",

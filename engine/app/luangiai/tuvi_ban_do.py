@@ -25,8 +25,7 @@ from app.hoidap.tuvi import tom_tat
 from app.kb import nap
 from app.kb import ten as _ten
 from app.kb import tuvi_doi_song_kb as kb_ds
-from app.kb.loi import danh_sach
-from app.luangiai import hoan_canh
+from app.luangiai import hoan_canh, loi_tre
 from app.luangiai import tuvi_doi_song as tvds
 from app.luangiai import tuvi_phi_hoa as phl
 
@@ -207,6 +206,15 @@ def _chuoi_tu_phi_hoa(phi: dict) -> list[dict]:
     return ra
 
 
+def _bay_tre(d: dict, chieu: str) -> str:
+    """DUYET-12: lời một đường bay trên bản đồ của người chưa đủ 16 tuổi — mẫu câu của bản đồ + nhãn mảng cho trẻ. Lời chung
+    của `tuvi_phi_hoa` viết cho người lớn (khách hàng, tài sản, chuyện hai người) nên không dùng cho đường nào."""
+    tu, den = _ngan(MA_CUNG[d["tu_cung"]], False), _ngan(MA_CUNG[d["den_cung"]], False)
+    ngan, kia = (den, tu) if chieu == "den" else (tu, den)
+    return _m("bay_cung", "tu_hoa" if d["tu_hoa"] else chieu).format(
+        ngan=ngan, ngan_kia=kia, y_hoa=_y_hoa(d["hoa"]), y_hoa_ngan=_y_hoa_ngan(d["hoa"]))
+
+
 def _bay_cua_cung(ten: str, ma: str, duong_all: list[dict], lon: bool) -> list[dict]:
     ung: list[tuple[int, int, dict]] = []
     for idx, d in enumerate(duong_all):
@@ -217,7 +225,7 @@ def _bay_cua_cung(ten: str, ma: str, duong_all: list[dict], lon: bool) -> list[d
         hoa = d["hoa"]
         if not lon and ({tu_ma, den_ma} & {"phu_the", "tu_nu"}):
             continue
-        cau = d.get("nghia") or ""
+        cau = (d.get("nghia") or "") if lon else _bay_tre(d, "den" if den_ma == ma and tu_ma != ma else "di")
         if d["tu_hoa"] and tu_ma == ma:
             ung.append((10 + _HOA_TRONG.get(hoa, 1), -idx, {
                 "chieu": "tu_hoa", "cung_kia": ma, "hoa": hoa, "sao": d["sao"], "cau": cau,
@@ -294,7 +302,8 @@ def _lap_o(
     if cc_o["cat"] and muc != "can_chu_dong":
         la_gi.append(_m("la_gi", "cat").format(ngan=ngan))
     if cc_o["sat"] and muc != "thuan":
-        la_gi.append(_m("la_gi", "sat").format(ngan=ngan))
+        # cung Tật Ách có câu riêng: "sức khoẻ có việc gấp chen ngang" đọc thành báo trước ốm đau (SK-1)
+        la_gi.append(_m("la_gi", "sat_tat_ach" if ma == "tat_ach" else "sat").format(ngan=ngan))
     if cc_o["tuan_triet"]:
         la_gi.append(_m("la_gi", "tuan_triet").format(ngan=ngan))
     if ma == "tat_ach":
@@ -307,9 +316,9 @@ def _lap_o(
         ngan_th1=_ngan(th1_ma, lon),
         ngan_th2=_ngan(th2_ma, lon),
     )]
-    tp_cau.append(_m("tam_phuong", "muc").format(ds=danh_sach([
+    tp_cau.append(_m("tam_phuong", "muc").format(ds="; ".join(      # nhãn mảng đã có dấu phẩy → ngăn bằng chấm phẩy
         f"{_ngan(MA_CUNG[k], lon)} ({_nhan_muc(cc[k]['muc']).lower()})" for k in (xung_ten, th1_ten, th2_ten)
-    ])))
+    )))
 
     # Lớp 3 — `bay_cung`: đường bay tứ hoá đi / đến cung này
     bay_cung = _bay_cua_cung(ten, ma, duong_all, lon)
@@ -446,11 +455,7 @@ def _noi_bat_la_so(
         ra.append({
             "ma": "chuoi_dau",
             "o": list(dict.fromkeys([c0["tu"], c0["qua"], c0["den"]])),
-            "cau": _m("noi_bat", "chuoi_dau").format(
-                ngan_tu=_ngan(c0["tu"], lon),
-                ngan_qua=_ngan(c0["qua"], lon),
-                ngan_den=_ngan(c0["den"], lon),
-            ),
+            "cau": _m("noi_bat", "chuoi_dau").format(tieu_de=c0["tieu_de"]),
         })
     elif lai_nhan_ma:
         ra.append({
@@ -484,15 +489,9 @@ def _duong_bay_view(ls: dict, can_phi: str, nam_am_xem: int, lon: bool) -> tuple
         tieu_de = n["tieu_de"]
         nghia = n["nghia"]
         viec = n.get("viec_nen_lam")
-        if not lon and ({tu_ma, den_ma, xung_ma} & {"phu_the", "tu_nu"}):
-            tieu_de = f"{_hoa_dau(_ngan(tu_ma, False))} -> {_ngan(den_ma, False)}"
-            nghia = _m("bay_cung", "tu_hoa" if d["tu_hoa"] else "di").format(
-                ngan=_ngan(tu_ma, False),
-                y_hoa=_y_hoa(d["hoa"]),
-                y_hoa_ngan=_y_hoa_ngan(d["hoa"]),
-                ngan_kia=_ngan(den_ma, False),
-            )
-            viec = None
+        if not lon:
+            tieu_de = f"{_hoa_dau(_ngan(tu_ma, False))} → {_ngan(den_ma, False)}"
+            nghia, viec = _bay_tre(d, "di"), None
         noi_bat.append({
             "ma": _ma_phi_hoa(n["loai"], d),
             "loai": n["loai"],
@@ -515,16 +514,7 @@ def _duong_bay_view(ls: dict, can_phi: str, nam_am_xem: int, lon: bool) -> tuple
             "hoa": d["hoa"],
             "sao": d["sao"],
             "tu_hoa": bool(d["tu_hoa"]),
-            "nghia": (
-                _m("bay_cung", "tu_hoa" if d["tu_hoa"] else "den").format(
-                    ngan=_ngan("menh", False),
-                    y_hoa=_y_hoa(d["hoa"]),
-                    y_hoa_ngan=_y_hoa_ngan(d["hoa"]),
-                    ngan_kia=_ngan(MA_CUNG[d["tu_cung"]], False),
-                )
-                if not lon and MA_CUNG[d["tu_cung"]] in ("phu_the", "tu_nu")
-                else d["nghia"]
-            ),
+            "nghia": d["nghia"] if lon else _bay_tre(d, "den"),
             "can_cu": [phl.can_cu_duong(d)],
         }
         for d in phi["vao_menh"] if d.get("den_cung") in MA_CUNG
@@ -535,14 +525,7 @@ def _duong_bay_view(ls: dict, can_phi: str, nam_am_xem: int, lon: bool) -> tuple
             "tu": MA_CUNG[d["tu_cung"]],
             "hoa": d["hoa"],
             "sao": d["sao"],
-            "nghia": (
-                _m("bay_cung", "tu_hoa").format(
-                    ngan=_ngan(MA_CUNG[d["tu_cung"]], False),
-                    y_hoa_ngan=_y_hoa_ngan(d["hoa"]),
-                )
-                if not lon and MA_CUNG[d["tu_cung"]] in ("phu_the", "tu_nu")
-                else d["nghia"]
-            ),
+            "nghia": d["nghia"] if lon else _bay_tre(d, "di"),
             "can_cu": [phl.can_cu_duong(d)],
         }
         for d in phi["tu_hoa"]
@@ -649,6 +632,8 @@ def _thoi_gian(
                 x["mang"] = g.get("mang") or ""
                 # Cách a (SAO-2): CHỈ năm hiện tại có lời giải & nên tránh / nên làm
                 x.update({k: g[k] for k in ("y", "nen_tranh", "nen_lam") if g.get(k)})
+                if not lon:
+                    loi_tre.nam_nay(x)
             else:
                 # Năm tương lai (`n > nam_am_xem`): CẤM gán y / nen_tranh / nen_lam vào JSON
                 x["khoa"] = True
