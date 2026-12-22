@@ -106,6 +106,60 @@ xem là KB thừa hay engine thiếu nhánh.
 | `doanh_chu_quan_ly_kb.json` | 154 | 134 | 14 | 6 | 0 | 71 câu | 22 | — |
 | `doanh_chu_gop_von_kb.json` | 23 | 20 | 1 | 0 | 2 | 13 câu | 6 | — |
 
+## Kỳ Môn — một lượt xem bàn (thời điểm, việc ngẫu nhiên có hạt giống) + danh mục trang — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `ky_mon_kb.json` | 287 | 212 | 23 | 10 | 42 | 77 câu | 331 | — |
+| `ky_mon_bi_kip_cuu_don.json` | 60 | 13 | 17 | 2 | 28 | 15 câu | 42 | — |
+| `chuyen_nghia_kb.json` | 132 | 88 | 0 | 43 | 1 | 49 câu | 144 | — |
+
+## Xem ngày, tuổi, năm — các trang một người xem (ngày, việc, năm ngẫu nhiên có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `hoang_lich_kb.json` | 189 | 126 | 28 | 2 | 33 | 59 câu | 709 | — |
+| `tuoi_dan_gian_kb.json` | 22 | 18 | 0 | 0 | 4 | 11 câu | 28 | — |
+| `nam_tong_quan_kb.json` | 47 | 6 | 20 | 17 | 4 | 9 câu | 17 | — |
+
+## Nhà Tôi — một nhà 2–5 người ghép có hạt giống — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `gia_dinh_kb.json` | 113 | 86 | 11 | 3 | 13 | 45 câu | 50 | — |
+
+## Thời gian tới + Việc bạn định làm của một người — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `thoi_gian_lop_kb.json` | 35 | 29 | 0 | 0 | 6 | 19 câu | 14 | — |
+| `ke_hoach_thang_kb.json` | 67 | 60 | 3 | 0 | 4 | 35 câu | 42 | — |
+| `nhat_quan_kb.json` | 17 | 14 | 0 | 0 | 3 | 7 câu | 0 | — |
+
+## Chân dung tổng hợp + Điểm giao thoa + thông báo đầu tháng của một người — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `chan_dung_kb.json` | 88 | 84 | 3 | 0 | 1 | 48 câu | 18 | — |
+| `giao_thoa_kb.json` | 39 | 14 | 13 | 5 | 7 | 9 câu | 39 | — |
+| `nhat_quan_kb.json` | 17 | 14 | 0 | 0 | 3 | 8 câu | 0 | — |
+| `push_sang_nay.json` | 19 | 6 | 1 | 1 | 11 | 4 câu | 36 | — |
+
+## Hôm nay, Tuần này, Hôm nay của hai người, Đọc tiếp về bạn, thông báo buổi sáng — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `goi_y_cheo_kb.json` | 92 | 79 | 3 | 0 | 10 | 50 câu | 54 | — |
+| `tuan_hai_nguoi_kb.json` | 59 | 55 | 2 | 0 | 2 | 27 câu | 29 | — |
+| `push_sang_nay.json` | 19 | 3 | 3 | 1 | 12 | 3 câu | 36 | — |
+
+## Từ điển + từ điển ý định (mỗi lượt gọi của golden đầu ra là một bài) — 62 bài (0 bài cho trẻ chưa đủ 16 tuổi)
+
+| Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
+|---|---|---|---|---|---|---|---|---|
+| `tu_dien.json` | 259 | 0 | 259 | 0 | 0 | 208 câu | 801 | — |
+| `y_dinh_chung.json` | 84 | 55 | 12 | 0 | 17 | 49 câu | 278 | — |
+
 ## Hỏi đáp Tử vi (mỗi câu trả lời là một bài) — 1556 bài (0 bài cho trẻ chưa đủ 16 tuổi)
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |

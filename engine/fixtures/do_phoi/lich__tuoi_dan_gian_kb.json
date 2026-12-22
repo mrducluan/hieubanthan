@@ -1,0 +1,119 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "lich",
+"cau": {
+"cach_dan_gian": [
+777,
+119,
+0
+],
+"can_voi_chu/chu_khac": [
+0,
+0,
+0
+],
+"can_voi_chu/chu_sinh": [
+0,
+0,
+0
+],
+"can_voi_chu/ngu_hop": [
+796,
+112,
+0
+],
+"can_voi_chu/sinh_chu": [
+932,
+150,
+0
+],
+"han_nam/ngu_hoang/nghia": [
+1000,
+150,
+0
+],
+"han_nam/nhi_hac/nghia": [
+1000,
+150,
+0
+],
+"han_nam/tam_sat/nghia": [
+1000,
+150,
+0
+],
+"han_nam/thai_tue/nghia": [
+1000,
+150,
+0
+],
+"han_nam/tue_pha/nghia": [
+1000,
+150,
+0
+],
+"hoang_oc/luc_hoang_oc/nghia": [
+777,
+119,
+0
+],
+"hoang_oc/ngu_tho_tu/nghia": [
+777,
+119,
+0
+],
+"hoang_oc/nhi_nghi/nghia": [
+156,
+21,
+0
+],
+"hoang_oc/tam_dia_sat/nghia": [
+777,
+119,
+0
+],
+"kim_lau/luc_suc/nghia": [
+103,
+16,
+0
+],
+"kim_lau/than/nghia": [
+104,
+12,
+0
+],
+"kim_lau/the/nghia": [
+449,
+72,
+0
+],
+"kim_lau/tu/nghia": [
+449,
+72,
+0
+],
+"nap_am/bị khắc": [
+0,
+0,
+0
+],
+"nap_am/bị sinh": [
+0,
+0,
+0
+],
+"nap_am/sinh": [
+1000,
+150,
+0
+],
+"tam_tai/nghia": [
+253,
+35,
+0
+]
+},
+"ngan": 28,
+"so_la": 1000,
+"so_tre": 150
+}

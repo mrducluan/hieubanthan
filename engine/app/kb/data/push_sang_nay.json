@@ -27,25 +27,31 @@
     "giao_tiet_tieu_de": "Hôm nay giao tiết {ten}",
     "giao_tiet_noi_dung": "Sang tháng {chi} theo tiết khí — xem tháng này nhà bạn hợp làm gì.",
     "giao_tiet_duong": "/hom-nay#thang-nay-nha",
-    "nha_tiet": "Nhà hướng {huong}, tháng {chi} phía cửa {nhan}: {viec}.",
+    "nha_tiet": "Nhà hướng {huong}, tháng {chi} phía cửa {nhan}. {viec}.",
     "lap_xuan_tieu_de": "Hôm nay Lập xuân",
-    "lap_xuan_noi_dung": "Năm mới theo tiết khí bắt đầu từ hôm nay — xem hướng nên giữ yên của năm và tháng Dần nhà bạn.",
+    "lap_xuan_noi_dung": "Năm mới theo tiết khí bắt đầu từ hôm nay — xem hướng nào nên giữ yên trong năm.",
     "lap_xuan_duong": "/phong-thuy/huong-xau-nam",
     "tet_tieu_de": "Năm mới {can_chi} — chúc bạn an vui",
-    "tet_noi_dung": "Xem tuổi hợp xông đất và nhịp năm cá nhân của bạn trong năm mới.",
+    "tet_noi_dung": "Xem tuổi nào hợp xông đất đầu năm cho nhà bạn.",
     "tet_duong": "/tuoi-xong-dat",
     "thang_hai_cung_tieu_de": "Tháng {thang}: Tử vi và Bát tự cùng thấy {nhan}",
-    "thang_hai_cung_noi_dung": "Hai lá số độc lập cùng thấy tháng này {nhan}. {tom}. Một việc nên làm: {viec}.",
+    "thang_hai_cung_noi_dung": "{tom}. {viec}.",
+    "thang_hai_cung_tom": {
+      "thuan": "Tháng hợp để bắt đầu việc bạn đã chuẩn bị",
+      "can_bang": "Tháng đều nhịp, không cú hích cũng không chỗ vấp lớn",
+      "can_chu_dong": "Tháng nên đi chậm một nhịp, để dư thời gian"
+    },
     "thang_hai_khac_tieu_de": "Tháng {thang}: hai lá số nhìn hai mặt",
-    "thang_hai_khac_noi_dung": "Tử vi ({mat_tv}) thấy tháng này {tv}; Bát tự ({mat_bt}) thấy {bt}. Hai cách không cãi nhau — mỗi cách nhìn một mặt. Việc nên làm: {viec}.",
+    "thang_hai_khac_noi_dung": "Tử vi thấy tháng này {tv}, Bát tự thấy {bt} — mỗi cách nhìn một mặt. {viec}.",
     "thang_hai_viec_mac_dinh": {
-      "can_chu_dong": "Việc lớn trong tháng chia nhỏ, có dự phòng; phần thuận dành cho việc đã chuẩn bị kỹ",
+      "can_chu_dong": "Việc lớn chia thành từng bước, đọc kỹ giấy tờ trước khi ký; việc đã chuẩn bị xong thì cứ làm",
       "can_bang": "Giữ nhịp đều làm nền; chỉ thêm một việc mới đã chuẩn bị sẵn",
       "thuan": "Chọn việc quan trọng nhất của tháng và làm sớm"
     }
   },
   "hoi_hom_qua": {
-    "cau": "Hôm qua gợi ý cho việc {ten}: {nhip}. Với bạn có đúng vậy không?",
+    "cau": "Hôm qua gợi ý cho mục “{ten}”: {nhip}. Với bạn có đúng vậy không?",
+    "cau_rieng": "Hôm qua gợi ý cho việc bạn chọn: {nhip}. Với bạn có đúng vậy không?",
     "nhip": {"thuan": "nhịp thuận", "trung_tinh": "nhịp bình thường", "can_nhac": "nên làm cách khác"},
     "dung": "Đúng với mình",
     "chua_dung": "Chưa đúng"

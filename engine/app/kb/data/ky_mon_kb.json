@@ -252,7 +252,7 @@
    "sach": {
     "han": "天輔之時宜設禮",
     "am": "Thiên Phụ chi thời nghi thiết lễ",
-    "y": "Giờ có sao Thiên Phụ hợp bày lễ, làm việc trang trọng.",
+    "y": "Giờ do sao Thiên Phụ làm chủ thì hợp bày lễ, làm việc trang trọng.",
     "nhom": "A",
     "chu_de": "cong_viec",
     "nguon": "ky_mon_co_kim_do_thu"
@@ -323,7 +323,7 @@
    "sach": {
     "han": "天任之時宜慶賀",
     "am": "Thiên Nhậm chi thời nghi khánh hạ",
-    "y": "Giờ có sao Thiên Nhậm hợp việc chúc mừng.",
+    "y": "Giờ do sao Thiên Nhậm làm chủ thì hợp việc chúc mừng.",
     "nhom": "A",
     "chu_de": "tong_quan",
     "nguon": "ky_mon_co_kim_do_thu"
@@ -384,7 +384,7 @@
    "sach": {
     "han": "凡太陰六合九地宮助奇者全備用之有十分之利",
     "am": "Phàm Thái Âm, Lục Hợp, Cửu Địa cung trợ kỳ giả, toàn bị dụng chi hữu thập phần chi lợi",
-    "y": "Thái Âm, Lục Hợp, Cửu Địa là ba thần trợ lực; đủ cả thì việc được trọn phần lợi.",
+    "y": "Thái Âm, Lục Hợp, Cửu Địa là ba thần trợ sức cho «kỳ»; hướng có đủ cửa tốt, kỳ và một trong ba thần ấy thì được trọn mười phần lợi.",
     "nhom": "A",
     "chu_de": "tong_quan",
     "nguon": "ky_mon_co_kim_do_thu"
@@ -398,7 +398,7 @@
    "sach": {
     "han": "凡太陰六合九地宮助奇者全備用之有十分之利",
     "am": "Phàm Thái Âm, Lục Hợp, Cửu Địa cung trợ kỳ giả, toàn bị dụng chi hữu thập phần chi lợi",
-    "y": "Thái Âm, Lục Hợp, Cửu Địa là ba thần trợ lực; đủ cả thì việc được trọn phần lợi.",
+    "y": "Thái Âm, Lục Hợp, Cửu Địa là ba thần trợ sức cho «kỳ»; hướng có đủ cửa tốt, kỳ và một trong ba thần ấy thì được trọn mười phần lợi.",
     "nhom": "A",
     "chu_de": "tong_quan",
     "nguon": "ky_mon_co_kim_do_thu"
@@ -494,7 +494,7 @@
    "han": "奇門會合",
    "dieu_kien": "Một trong ba cửa Khai, Hưu, Sinh có một «kỳ» (Ất, Bính hoặc Đinh) đi cùng.",
    "loi": "Hướng vừa có cửa tốt vừa có «kỳ»: người xưa coi là đủ cả hai điều kiện để dùng việc.",
-   "nen": "Việc quan trọng nhất trong giờ nên hướng về phía này.",
+   "nen": "Nếu hướng này không vướng thế nào khác thì nên dành cho việc quan trọng nhất trong giờ.",
    "sach": {
     "han": "如得門不得奇亦可用得奇不得門終非吉",
     "am": "Như đắc môn bất đắc kỳ diệc khả dụng, đắc kỳ bất đắc môn chung phi cát",
@@ -725,11 +725,11 @@
    "han": "門迫",
    "dieu_kien": "Hành của cửa khắc hành của cung nó tới.",
    "loi": "Cửa bị đặt sai chỗ: cửa tốt thì giảm phần tốt, cửa kém thì thêm phần vướng.",
-   "nen": "Nếu có hướng khác cùng cửa tốt thì ưu tiên hướng ấy.",
+   "nen": "Nếu hướng khác cũng có cửa tốt mà không bị thế này thì ưu tiên hướng ấy.",
    "sach": {
     "han": "若吉門被迫則吉事不成凶門被迫則災尤甚",
     "am": "Nhược cát môn bị bách tắc cát sự bất thành, hung môn bị bách tắc tai vưu thậm",
-    "y": "cửa tốt bị cung ép thì việc tốt không thành; cửa xấu bị cung ép thì tai hoạ càng nặng thêm.",
+    "y": "cửa tốt vướng thế ép cung thì việc tốt không thành; cửa xấu vướng thế ép cung thì tai hoạ càng nặng thêm.",
     "nhom": "B",
     "chu_de": "tong_quan",
     "nguon": "ky_mon_co_kim_do_thu",
@@ -868,7 +868,7 @@
    "sach": {
     "han": "風遁休開生臨乙奇地盤巽四宮",
     "am": "Phong Độn: Hưu Khai Sinh lâm Ất kỳ, địa bàn Tốn tứ cung",
-    "y": "Phong Độn hình thành khi ba cửa tốt gặp Ất kỳ tại cung Tốn (Đông Nam).",
+    "y": "Phong Độn hình thành khi một trong ba cửa tốt gặp Ất kỳ tại cung Tốn (Đông Nam).",
     "nhom": "A",
     "chu_de": "cong_viec",
     "nguon": "ky_mon_phu_ung_tong_tong"
@@ -900,7 +900,7 @@
    "loai": "hung",
    "pham_vi": "cung",
    "dieu_kien": "Trực Phù rơi lên cung có Canh ở địa bàn.",
-   "loi": "Thế dễ thay đổi kế hoạch đột ngột — chuyện tưởng đã chốt vẫn có thể đổi hướng vào phút chót.",
+   "loi": "Thế hai bên đều bất lợi — sách dặn giữ chắc chỗ mình; vội ra tay ở phía này dễ rơi vào thế yếu.",
    "nen": "Chuẩn bị sẵn phương án dự phòng và xác nhận lại lịch hẹn trước khi di chuyển.",
    "sach": {
     "han": "直符加六庚是也此時主客皆不利",
@@ -920,7 +920,7 @@
    "loai": "hung",
    "pham_vi": "cung",
    "dieu_kien": "Canh thiên bàn rơi lên cung có can ngày ở địa bàn.",
-   "loi": "Thế vướng ngay từ bên trong — việc định làm dễ gặp trục trặc về người phụ trách hoặc tài liệu chuẩn bị.",
+   "loi": "Thế trở ngại đè lên phía mình — người ở thế giữ, thế chờ dễ bị động; việc định làm nên soát lại trước.",
    "nen": "Kiểm tra kỹ khâu nội bộ trước khi đưa ra ngoài làm việc với khách hay đối tác.",
    "sach": {
     "han": "庚臨日干伏幹格",
@@ -985,7 +985,7 @@
    "sach": {
     "han": "六庚加六己是也謂天上六庚加地下六己此時用兵主車破馬傷中道而止",
     "am": "Lục Canh gia Lục Kỷ thị dã, vị thiên thượng Lục Canh gia địa hạ Lục Kỷ, thử thời dụng binh chủ xa phá mã thương trung đạo nhi chỉ",
-    "y": "Canh trên gặp Kỷ dưới (Canh thiên bàn rơi lên Kỷ địa bàn) là Hình Cách; giờ ấy dụng binh thì xe vỡ, ngựa hư, nửa đường phải dừng; sách dặn nhớ cẩn thận khi đi lại.",
+    "y": "Canh trên gặp Kỷ dưới (Canh thiên bàn rơi lên Kỷ địa bàn) là Hình Cách; giờ ấy dụng binh thì xe vỡ, ngựa hư, nửa đường phải dừng.",
     "nhom": "B",
     "chu_de": "di_lai",
     "nguon": "ky_mon_phu_ung_tong_tong",
@@ -1000,7 +1000,7 @@
    "loai": "hung",
    "pham_vi": "cung",
    "dieu_kien": "Canh thiên bàn rơi lên Nhâm địa bàn.",
-   "loi": "Thế chậm trễ nhỏ — lịch trình hoặc phản hồi từ người khác dễ bị lùi lại so với dự tính.",
+   "loi": "Thế chưa thông — sách dặn lúc này chưa nên ra quân; việc cần tiến tới ở phía này dễ bị lùi lại so với dự tính.",
    "nen": "Chủ động nhắn nhắc nhẹ và chuẩn bị sẵn việc xen kẽ trong lúc chờ.",
    "sach": {
     "han": "六庚加己爲刑格加癸爲大格加壬爲上格又爲小格",
@@ -1192,9 +1192,16 @@
   "cach_dung": "Hướng tính từ chỗ bạn đang đứng (nhà, chỗ làm). «Về phía» nghĩa là đi về hướng ấy, hẹn ở chỗ nằm về hướng ấy, hoặc ngồi quay mặt về hướng ấy khi làm việc.",
   "ranh_gioi": "Đây là nhịp gợi ý theo sách Kỳ Môn xưa — một cách chọn giờ và hướng, không phải dự báo việc sẽ xảy ra. Quyết định vẫn là của bạn.",
   "huong_thuan": "{phuong}: cửa {cua} — {tom}.",
-  "gio_cham": "Giờ {gio} có thế «{cach}»: {loi}",
+  "gio_cham": "Giờ {gio} có thế «{cach}». {loi}",
   "viec_co": "Muốn {dong_tu} trong giờ {gio} ({khung}) thì hướng {phuong} là hợp nhất: cửa {cua}{kem}.",
   "viec_binh": "Giờ {gio} ({khung}) có cửa {cua} ở hướng {phuong}, nhưng phía ấy đang vướng «{vuong}» — dùng được cho việc nhỏ.",
+  "viec_binh_gio": "Giờ {gio} ({khung}) có cửa {cua} ở hướng {phuong}, nhưng cả giờ đang ở thế «{vuong}» — dùng được cho việc nhỏ.",
+  "viec_vua": "Giờ {gio} ({khung}) có cửa {cua} ở hướng {phuong}, hợp với việc này ở mức vừa phải.",
+  "the_tot_vuong": "Phía này có một thế tốt nhưng đang vướng «{vuong}», nên phần tốt giảm đi nhiều.",
+  "the_tot_gio": "Phía này có một thế tốt, nhưng cả giờ đang ở thế «{vuong}» nên phần tốt giảm đi nhiều.",
+  "the_tot_nen": "Chỉ nên dùng cho việc nhỏ; việc quan trọng chọn giờ hoặc hướng khác.",
+  "the_tot_cua": "Phía này có một thế tốt, nhưng đi cùng cửa {cua} nên chưa thành hướng thuận.",
+  "the_tot_nen_cua": "Việc nhỏ thì dùng được; việc quan trọng nên chọn hướng khác.",
   "viec_khong": "Giờ {gio} ({khung}) chưa có hướng thuận cho việc này.",
   "viec_gio_khac": "Trong hôm nay, giờ {gio} ({khung}) thuận hơn: hướng {phuong}, cửa {cua}{kem}.",
   "kem_ky": " có thêm «kỳ» {ky}",

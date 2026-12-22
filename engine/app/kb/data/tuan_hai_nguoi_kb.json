@@ -54,6 +54,8 @@
         "nhan_hac": "Ngày hắc đạo · trực {truc}",
         "dep": "Lịch ghi ngày đẹp — hợp {hop}.",
         "binh": "Trực {truc} hợp {hop}.",
+        "dep_tre": "Lịch ghi đây là ngày đẹp — hợp bắt đầu một môn mới hoặc đi chơi cùng nhà.",
+        "binh_tre": "Trực {truc}: việc học, việc chơi cứ như mọi hôm.",
         "hoan": "Sách lịch khuyên để việc lớn sang ngày khác; việc thường ngày cứ làm như mọi hôm.",
         "kieng": "Dân gian thường tránh việc lớn vì là ngày {ky}; việc thường ngày cứ làm như mọi hôm.",
         "nen": "Trực {truc}: sách lịch chỉ khuyên làm các việc ghi ở mục Nên của ngày; việc lớn khác để ngày khác."
@@ -83,7 +85,7 @@
       "lech": "Lịch và tuổi nói hai chiều — việc nhỏ cứ làm, việc lớn chọn ngày khác.",
       "cham": "Ngày nên đi chậm: việc lớn dời được thì dời, việc thường ngày cứ làm như mọi hôm.",
       "kieng": "Dân gian thường tránh việc lớn vào ngày {ky}; việc thường ngày cứ làm như mọi hôm.",
-      "vuong": "Ngày {ten} với tuổi bạn — việc thường ngày cứ làm, chuyện cần hoà khí thì nhẹ lời."
+      "vuong": "Với bạn, đây là ngày {ten} — việc thường ngày cứ làm, chuyện cần hoà khí thì nhẹ lời."
     },
     "moc": {
       "mung_1": "Mùng 1 tháng {thang} âm lịch",

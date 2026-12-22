@@ -120,7 +120,7 @@ export default async function Trang() {
                         <dfn className="not-italic">{m.ten}</dfn>{m.han && <span className="ml-2 text-base text-fg-faint" style={{ fontFamily: "serif" }}>{m.han}</span>}
                       </dt>
                       <dd className="mt-1 text-sm leading-relaxed text-fg-muted">{m.de_hieu}</dd>
-                      {m.vi_du && <dd className="mt-1 text-sm text-fg-faint">{en ? "Example: " : "Ví dụ: "}{m.vi_du}</dd>}
+                      {m.vi_du && <dd className="mt-1 text-sm text-fg-faint">{en ? "Example: " : m.vi_du.startsWith("Giống ") ? "" : "Ví dụ: "}{m.vi_du}</dd>}
                       {m.bien_the.length > 0 && <dd className="mt-1 text-xs text-fg-faint">{en ? "Also called: " : "Còn gọi: "}{m.bien_the.join(", ")}</dd>}
                       {!en && chu(m.ma) && (
                         <dd className="mt-2 text-sm">

@@ -242,7 +242,9 @@ def theo_tuoi(nam: int, nam_sinh: int) -> dict:
         td = f"Năm {chi_n} là năm tuổi của bạn" if q_chi == "trung" else f"Tuổi {chi_s} {_TEN_CHI[q_chi]} với năm {chi_n}"
         dn.append({"loai": "luu_y", "tieu_de": td, "noi_dung": k["chi"][q_chi], "can_cu": cu_chi})
     loai_can = "thuan" if q_can in ("ngu_hop", "sinh") else "luu_y" if q_can == "khac" else "trung"
-    td_can = f"Năm {can_n} trùng can tuổi bạn" if can_n == can_s else f"Can {can_n} {k['ten_can'][q_can]} can {can_s}"
+    # Một câu đủ chủ – vị cho cả tiêu đề lẫn hỏi đáp: ai sinh / khắc ai nói rõ (can năm {n} ↔ can tuổi {s}).
+    cau_can = k["cau_can"]["trung" if can_n == can_s else q_can].format(n=can_n, s=can_s)
+    td_can = f"Năm {can_n} trùng can tuổi bạn" if can_n == can_s else cau_can[:1].upper() + cau_can[1:]
     dn.append({"loai": loai_can, "tieu_de": td_can, "noi_dung": k["can"][q_can],
                "can_cu": f"Thiên can: năm {can_n} ({t.HANH_CAN[can_n]}) – tuổi {can_s} ({t.HANH_CAN[can_s]})"})
     loai_na = "thuan" if q_na == "sinh" else "luu_y" if q_na == "khắc" else "trung"
@@ -258,7 +260,7 @@ def theo_tuoi(nam: int, nam_sinh: int) -> dict:
     con = [x for x in d_lam["xau"] if not x.startswith("Tam tai")]
     if con:
         co_kl = bool(kl)
-        dn.append({"loai": "luu_y", "tieu_de": "Làm nhà, cưới hỏi năm này: nên cân nhắc" if co_kl else "Làm nhà năm này: dân gian thường cân nhắc",
+        dn.append({"loai": "luu_y", "tieu_de": "Nên cân nhắc khi làm nhà, cưới hỏi năm này" if co_kl else "Dân gian thường cân nhắc việc làm nhà năm này",
                    "noi_dung": f"Tuổi mụ {tuoi} rơi vào {', '.join(con)} — dân gian thường lùi năm hoặc mượn tuổi người thân đứng tên; việc khác vẫn làm như thường."
                                + (" Với cưới hỏi, Kim lâu chỉ xét tuổi cô dâu." if co_kl else " Hoang ốc chỉ xét khi làm nhà, không xét cưới hỏi."),
                    "can_cu": f"Tuổi mụ {tuoi}: Kim lâu chia 9 dư 1, 3, 6, 8; Hoang ốc đếm theo hàng chục"})
@@ -268,7 +270,7 @@ def theo_tuoi(nam: int, nam_sinh: int) -> dict:
                    "can_cu": f"Cửu Diệu theo tuổi mụ {tuoi}"})
     thu_tu = {"thuan": 0, "luu_y": 1, "trung": 2}
     # Trong "Nên để ý": năm tuổi / xung (địa chi) và Tam tai đứng trước — người đọc hay tìm hai điều này nhất.
-    uu = {"Năm thứ": 1, "Làm nhà": 2, "Can ": 3, "Năm ": 3, "Mệnh": 4}
+    uu = {"Năm thứ": 1, "Nên cân nhắc": 2, "Dân gian": 2, "Can ": 3, "Năm ": 3, "Mệnh": 4}
     def _k(x):
         u = 0 if x["can_cu"].startswith("Địa chi") else next((v for kk, v in uu.items() if x["tieu_de"].startswith(kk)), 5)
         return (thu_tu[x["loai"]], u)
@@ -282,9 +284,10 @@ def theo_tuoi(nam: int, nam_sinh: int) -> dict:
     # tuổi mụ theo năm âm lịch).
     tuoi_tron = nam - nam_sinh
     tra_loi = (f"Năm {nam}, người sinh năm {nam_sinh} (tuổi {can_s} {chi_s}) bước sang {tuoi_tron} tuổi, tuổi mụ {tuoi}. "
-               f"Năm {can_n} {chi_n} với tuổi này (mệnh {na_s['ten']}): "
-               + (f"Điểm thuận: {thuan[0][:1].lower()}{thuan[0][1:]}. " if thuan else "")
-               + (f"Điều nên để ý: {'; '.join(x[:1].lower() + x[1:] for x in luu_y[:3])}. " if luu_y else "")
+               f"Với năm {can_n} {chi_n}, tuổi này (mệnh {na_s['ten']}) "
+               + (f"có điểm thuận là {thuan[0][:1].lower()}{thuan[0][1:]}. " + ("Điểm cần để ý: " if luu_y else "") if thuan else
+                  "có điểm cần để ý: " if luu_y else "không có điểm hợp hay xung nào nổi bật. ")
+               + (f"{'; '.join(x[:1].lower() + x[1:] for x in luu_y[:3])}. " if luu_y else "")
                + (f"Sao theo tục: nam {sao['nam']['ten']}, nữ {sao['nu']['ten']}." if sao["nam"] else ""))
     na_loi = {"sinh": "mệnh năm nâng đỡ mệnh bạn", "khắc": "mệnh năm khắc mệnh bạn", "bị sinh": "mệnh bạn nuôi mệnh năm",
               "bị khắc": "mệnh bạn chế ngự mệnh năm", "bình hoà": "cùng hành"}[q_na]
@@ -301,7 +304,7 @@ def theo_tuoi(nam: int, nam_sinh: int) -> dict:
                  f"{'phạm ' + tdg.KB['kim_lau'][kl]['ten'] if kl else 'không phạm Kim lâu'} (tuổi mụ {tuoi}). "
                  f"Làm nhà năm {nam}: {'thuận theo tập quán' if not d_lam['xau'] else 'dân gian thường cân nhắc (' + ', '.join(d_lam['xau']) + ')'}.")},
         {"hoi": f"Tuổi {can_s} {chi_s} hợp, kỵ gì với năm {can_n} {chi_n}?",
-         "dap": f"{cu_chi}: {_TEN_CHI.get(q_chi, 'không hợp không xung')}. Thiên can {can_n}–{can_s}: {k['ten_can'][q_can]}. "
+         "dap": f"{cu_chi}: {_TEN_CHI.get(q_chi, 'không hợp không xung')}. Thiên can: {cau_can}. "
                 f"Nạp âm {na_n['ten']} – {na_s['ten']}: {na_loi}. Đây là quan niệm dân gian, không định sẵn chuyện tốt xấu."},
         {"hoi": "Phần đọc theo tuổi khác gì lá số riêng?", "dap": k["ranh_gioi"]},
         {"hoi": f"Tuổi {can_s} {chi_s} {nam_sinh} năm {nam} tuổi mụ bao nhiêu?",

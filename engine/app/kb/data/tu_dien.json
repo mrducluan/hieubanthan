@@ -29,7 +29,7 @@
    "han": "好命盤",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Không có lá số đẹp hay xấu tuyệt đối. Sách xưa thường khen lá số có chính tinh sáng (miếu, vượng) ở cung Mệnh, tam phương tứ chính có sao tốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Hoá Lộc), ít sao khó (Không Kiếp, Kình Đà) và có cách cục được sách ghi. Nhưng mỗi lá số đều có mảng thuận và mảng cần chú ý; lá số chỉ cho biết xu hướng, cách sống và lựa chọn của bạn mới quyết định.",
+   "de_hieu": "Không có lá số đẹp hay xấu tuyệt đối. Sách xưa thường khen lá số có chính tinh sáng (miếu, vượng) ở cung Mệnh, tam phương tứ chính có sao tốt (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Hoá Lộc), ít sao khó (Địa Không, Địa Kiếp, Kình Dương, Đà La) và có cách cục được sách ghi. Nhưng mỗi lá số đều có mảng thuận và mảng cần chú ý; lá số chỉ cho biết xu hướng, cách sống và lựa chọn của bạn mới quyết định.",
    "vi_du": "Giống mảnh đất: đất màu mỡ vẫn cần người chăm, đất cằn biết cách trồng vẫn ra quả.",
    "tu_dong": true
   },
@@ -297,7 +297,7 @@
    "han": "命主",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Sao 'đại diện' cho bản mệnh theo chi năm sinh — một điểm tham khảo phụ.",
+   "de_hieu": "Sao 'đại diện' cho bản mệnh, lấy theo chi của cung Mệnh — một điểm tham khảo phụ.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -322,7 +322,7 @@
    "han": "納音",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Hành 'thơ' gắn với cặp can chi năm sinh, như 'Lộ Bàng Thổ' (đất ven đường). Dân gian hay gọi là 'mệnh' khi nói 'tuổi này mệnh Kim'.",
+   "de_hieu": "Hành (Kim, Mộc, Thuỷ, Hoả, Thổ) gắn với can chi của năm sinh, kèm một tên gợi hình như 'Lộ Bàng Thổ' (đất ven đường). Dân gian hay gọi là 'mệnh' khi nói 'tuổi này mệnh Kim'.",
    "vi_du": "Canh Ngọ (1990) là Lộ Bàng Thổ.",
    "tu_dong": true
   },
@@ -440,7 +440,7 @@
    "han": "南派",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Cách luận Tử vi của sách Việt Nam (Thái Thứ Lang, Nguyễn Phát Lộc…), khác phái Trung Hoa ở vài bảng tra như độ sáng sao, cách an Hoả Linh.",
+   "de_hieu": "Cách luận Tử vi của sách Việt Nam (Thái Thứ Lang, Nguyễn Phát Lộc…), khác phái Trung Hoa ở vài bảng tra như độ sáng sao, cách đặt sao Hoả Tinh, Linh Tinh.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -454,7 +454,7 @@
    "han": "中州派",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Một trường phái Tử vi của Trung Hoa; thư viện an sao hệ thống dùng theo phái này. Hệ thống ghi rõ chỗ khác với sách Việt và cho bạn chọn.",
+   "de_hieu": "Một trường phái Tử vi của Trung Hoa. Phái này khác sách Việt ở vài chỗ, như bảng độ sáng sao và cách đặt sao Hoả Tinh, Linh Tinh; hệ thống ghi rõ chỗ khác và cho bạn chọn.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -537,7 +537,7 @@
    "han": "旬空",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Dấu 'khoảng trống' đặt giữa hai cung theo năm sinh: làm sao trong đó yếu đi lúc đầu, về sau mới rõ. Sao xấu gặp Tuần lại bớt xấu.",
+   "de_hieu": "Dấu 'khoảng trống' đặt giữa hai cung theo năm sinh: việc ở hai cung ấy chậm lại như bị treo, không cắt hẳn mà kéo dài; ảnh hưởng rõ dần về nửa sau của đời. Sao xấu gặp Tuần lại bớt xấu.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -573,7 +573,7 @@
    "han": "破格",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Khi một cách cục tốt gặp sao xấu (Kình, Đà, Hoả, Linh, Không, Kiếp, Kỵ) làm giảm ý nghĩa tốt của nó.",
+   "de_hieu": "Khi một cách cục tốt gặp sao xấu (Kình Dương, Đà La, Hoả Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hoá Kỵ) làm giảm ý nghĩa tốt của nó.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -581,8 +581,7 @@
    "ma": "luc_sat",
    "ten": "Lục sát",
    "bien_the": [
-    "sát tinh",
-    "tứ sát"
+    "sát tinh"
    ],
    "han": "六煞",
    "mo_dun": "tuvi",
@@ -614,7 +613,7 @@
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
    "de_hieu": "Giai đoạn 10 năm của đời, mỗi giai đoạn ứng với một cung. Đọc hạn luôn xét đại hạn trước.",
-   "vi_du": "Đại hạn 25–34 ở cung Quan Lộc: mười năm này việc làm là trọng tâm.",
+   "vi_du": "Đại hạn 45–54 ở cung Quan Lộc: mười năm này việc làm là trọng tâm.",
    "tu_dong": true
   },
   {
@@ -632,13 +631,12 @@
    "ma": "luu_nien",
    "ten": "Lưu niên",
    "bien_the": [
-    "năm xem",
-    "Thái Tuế"
+    "năm xem"
    ],
    "han": "流年",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Hạn của riêng một năm dương/âm lịch (theo chi năm), đặt lên trên lá số gốc để xem năm đó nổi bật mảng nào.",
+   "de_hieu": "Hạn của riêng một năm âm lịch (đổi từ Tết, theo chi của năm), đặt lên trên lá số gốc để xem năm đó nổi bật mảng nào.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -678,7 +676,7 @@
    "han": "閏月",
    "mo_dun": "tuvi",
    "nhom": "khai_niem",
-   "de_hieu": "Tháng âm lịch được 'chèn thêm' để lịch khớp với mùa. Người sinh nửa sau tháng nhuận có hai cách lập lá số — hệ thống cho bạn xem cả hai.",
+   "de_hieu": "Tháng âm lịch được 'chèn thêm' để lịch khớp với mùa. Các sách không thống nhất người sinh tháng nhuận tính theo tháng nào — hệ thống mặc định tính nửa sau của tháng ấy là tháng sau và cho bạn đổi sang cách khác.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -1204,7 +1202,7 @@
    "han": "太歲",
    "mo_dun": "tuvi",
    "nhom": "phu_tinh",
-   "de_hieu": "Vòng 12 sao theo chi năm sinh, nói về thái độ sống và quan hệ xã hội.",
+   "de_hieu": "Vòng 12 sao theo chi năm sinh, nói về thái độ sống và quan hệ xã hội. Khi xem hạn năm, 'Thái Tuế' còn chỉ cung mang địa chi của năm ấy.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -1212,8 +1210,7 @@
    "ma": "bac_sy",
    "ten": "Bác Sỹ",
    "bien_the": [
-    "vòng Bác Sĩ",
-    "Bác Sĩ"
+    "vòng Bác Sĩ"
    ],
    "han": "博士",
    "mo_dun": "tuvi",
@@ -1278,8 +1275,8 @@
    "han": "八字",
    "mo_dun": "battu",
    "nhom": null,
-   "de_hieu": "Tám chữ ghi giờ, ngày, tháng, năm sinh: mỗi mốc là một cặp Thiên can + Địa chi, gọi là một 'trụ'. Bốn trụ = tám chữ.",
-   "vi_du": "Canh Ngọ · Tân Tỵ · Nhâm Ngọ · Bính Ngọ",
+   "de_hieu": "Tám chữ ghi năm, tháng, ngày, giờ sinh: mỗi mốc là một cặp Thiên can + Địa chi, gọi là một 'trụ'. Bốn trụ = tám chữ.",
+   "vi_du": "Sinh trưa 17/5/1990: năm Canh Ngọ · tháng Tân Tỵ · ngày Nhâm Ngọ · giờ Bính Ngọ",
    "tu_dong": true
   },
   {
@@ -1579,7 +1576,7 @@
    "han": "用神",
    "mo_dun": "battu",
    "nhom": null,
-   "de_hieu": "Hành 'bạn cần' để cân bằng lá số. Hệ thống trình bày hai cách tìm (phù ức, điều hậu) và không tự chọn thay bạn.",
+   "de_hieu": "Hành 'bạn cần' để cân bằng lá số. Hệ thống trình bày hai cách tìm — cân sức (yếu thì bồi, mạnh thì tiết, có xét mùa sinh nóng hay lạnh) và theo tháng sinh — và không tự chọn thay bạn.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2347,7 +2344,7 @@
    "han": "六煞",
    "mo_dun": "phongthuy",
    "nhom": null,
-   "de_hieu": "Hướng xấu: chuyện tình cảm, kiện tụng, rắc rối nhỏ.",
+   "de_hieu": "Hướng xấu: rối ren, bất hoà, tình cảm dễ lộn xộn.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2414,7 +2411,7 @@
    "han": "玄空飛星",
    "mo_dun": "phongthuy",
    "nhom": null,
-   "de_hieu": "Trường phái phong thuỷ xét 'sao bay' theo thời gian: mỗi 20 năm (một vận) các con số 1–9 di chuyển qua 9 ô của ngôi nhà.",
+   "de_hieu": "Trường phái phong thuỷ xét chín 'sao' (các con số 1–9) theo thời gian: lập bảng sao của ngôi nhà theo vận 20 năm lúc xây và hướng nhà, rồi xem thêm sao của từng năm, từng tháng. Hệ thống dùng chủ yếu để chọn lúc sửa chữa, động thổ và phía nên giữ yên.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2496,7 +2493,7 @@
    "han": "下卦盤",
    "mo_dun": "phongthuy",
    "nhom": null,
-   "de_hieu": "Cách lập bàn Huyền Không thông thường, khi nhà đúng tâm một sơn.",
+   "de_hieu": "Cách lập bàn Huyền Không thông thường, khi hướng nhà nằm gần giữa một sơn (lệch tâm không quá 3°).",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2612,13 +2609,14 @@
    "ten": "Số đường đời",
    "bien_the": [
     "đường đời",
-    "Life Path"
+    "Life Path",
+    "số chủ đạo"
    ],
    "han": null,
    "mo_dun": "thanso",
    "nhom": null,
-   "de_hieu": "Con số quan trọng nhất, cộng từ ngày tháng năm sinh — nói về con đường và bài học chính của bạn.",
-   "vi_du": "17/05/1990 → 1+7+5+1+9+9+0 = 32 → 3+2 = 5.",
+   "de_hieu": "Con số quan trọng nhất, còn gọi là số chủ đạo, cộng từ ngày tháng năm sinh — nói về con đường và bài học chính của bạn.",
+   "vi_du": "17/5/1990: cộng hết các chữ số 1+7+5+1+9+9+0 = 32 → 3+2 = 5; rút gọn từng phần trước (8 + 5 + 1 = 14) cũng ra 5. Có ngày hai cách ra số khác, như 24/10/1988: 33 và 6.",
    "tu_dong": true
   },
   {
@@ -2665,17 +2663,14 @@
   },
   {
    "ma": "so_chu_dao",
-   "ten": "Số chủ đạo",
+   "ten": "Số cái",
    "bien_the": [
-    "số Master",
-    "11",
-    "22",
-    "33"
+    "số Master"
    ],
    "han": null,
    "mo_dun": "thanso",
    "nhom": null,
-   "de_hieu": "Các số 11, 22, 33 không rút gọn tiếp — mang năng lượng mạnh và áp lực lớn hơn.",
+   "de_hieu": "Các số 11, 22, 33 không rút gọn tiếp. Truyền thống coi chúng là phiên bản 'cường độ cao' của 2, 4, 6, không phải dấu hiệu của 'người được chọn'. Phái Phillips chỉ giữ 11 và 22, còn 33 rút về 6.",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2795,7 +2790,7 @@
    "han": null,
    "mo_dun": "thanso",
    "nhom": "khai_niem",
-   "de_hieu": "Cách tính thần số cổ hơn, gán số 1 đến 8 cho chữ cái theo âm đọc (không có số 9), coi trọng tên thường gọi và các số kép từ 10 đến 52.",
+   "de_hieu": "Cách tính thần số mà truyền thống cho là bắt nguồn từ vùng Babylon cổ, gán số 1 đến 8 cho chữ cái theo âm đọc (không có số 9), coi trọng tên thường gọi và các số kép từ 10 đến 52.",
    "vi_du": "Cùng một tên, Pitago và Chaldea có thể ra hai con số khác nhau — hai góc nhìn, không phải một đúng một sai.",
    "tu_dong": true
   },
@@ -2829,7 +2824,7 @@
    "mo_dun": "battu",
    "nhom": "khai_niem",
    "de_hieu": "Tên chung của Chính Quan và Thất Sát — hành khắc nhật chủ. Nói về kỷ luật, cấp trên, công việc có khuôn phép; với nữ giới còn gắn với người chồng.",
-   "vi_du": "Nhật chủ Thủy thì Quan tinh là Thổ (Thổ khắc Thủy).",
+   "vi_du": "Nhật chủ Thuỷ thì Quan tinh là Thổ (Thổ khắc Thuỷ).",
    "tu_dong": true
   },
   {
@@ -2840,7 +2835,7 @@
    "mo_dun": "battu",
    "nhom": "khai_niem",
    "de_hieu": "Tên chung của Chính Ấn và Thiên Ấn — hành sinh ra nhật chủ. Nói về học hành, sự che chở, người nâng đỡ và giấy tờ.",
-   "vi_du": "Nhật chủ Hỏa thì Ấn tinh là Mộc (Mộc sinh Hỏa).",
+   "vi_du": "Nhật chủ Hoả thì Ấn tinh là Mộc (Mộc sinh Hoả).",
    "tu_dong": true
   },
   {
@@ -2850,7 +2845,7 @@
    "han": "起運",
    "mo_dun": "battu",
    "nhom": "khai_niem",
-   "de_hieu": "Tuổi bắt đầu bước vào đại vận đầu tiên, tính từ ngày sinh tới tiết khí gần nhất (ba ngày tính là một năm). Trước tuổi này, lá số đọc theo trụ tháng.",
+   "de_hieu": "Tuổi bắt đầu bước vào đại vận đầu tiên, tính từ ngày sinh tới tiết khí gần nhất (ba ngày tính là một năm). Trước tuổi này chưa có đại vận: hệ thống đọc theo từng năm, kèm tiểu vận (một trụ nhỏ đi từng năm, bắt đầu từ trụ giờ).",
    "vi_du": null,
    "tu_dong": true
   },
@@ -2862,20 +2857,7 @@
    "mo_dun": "battu",
    "nhom": "khai_niem",
    "de_hieu": "Can chi của từng năm (tính từ Lập xuân) đặt cạnh tứ trụ để xem năm đó tác động thế nào tới nhật chủ: hợp sức với hành cần thêm thì thuận, đè lên chỗ yếu thì nên chậm lại.",
-   "vi_du": "Năm 2027 Đinh Mùi: can Đinh (Hỏa), chi Mùi (Thổ).",
-   "tu_dong": true
-  },
-  {
-   "ma": "huyen_khong_pt",
-   "ten": "Huyền Không phi tinh",
-   "bien_the": [
-    "Huyền Không"
-   ],
-   "han": "玄空飛星",
-   "mo_dun": "phongthuy",
-   "nhom": "khai_niem",
-   "de_hieu": "Trường phái xét chín sao bay theo thời gian (vận 20 năm, năm, tháng) chồng lên hướng nhà — dùng chủ yếu để chọn lúc sửa chữa, động thổ và phía nên giữ yên.",
-   "vi_du": null,
+   "vi_du": "Năm 2027 Đinh Mùi: can Đinh (Hoả), chi Mùi (Thổ).",
    "tu_dong": true
   },
   {
@@ -2917,7 +2899,7 @@
    "mo_dun": "kinhdich",
    "nhom": null,
    "de_hieu": "Quẻ có được khi lật ngược sáu hào (hào 6 thành hào 1) — cùng việc nhìn từ phía người kia.",
-   "vi_du": "Tổng quái của Thủy Lôi Truân là Sơn Thủy Mông.",
+   "vi_du": "Tổng quái của Thuỷ Lôi Truân là Sơn Thuỷ Mông.",
    "tu_dong": false
   },
   {
@@ -2933,6 +2915,46 @@
    "de_hieu": "Cách xếp 64 quẻ thành 8 nhóm theo 8 quẻ thuần (Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài); hành của cung dùng để xét lục thân của từng hào, và mỗi quẻ có một hào Thế, một hào Ứng.",
    "vi_du": null,
    "tu_dong": false
+  },
+  {
+   "ma": "cach_cuc_bt",
+   "ten": "Cách cục",
+   "bien_the": [],
+   "han": "格局",
+   "mo_dun": "battu",
+   "nhom": "khai_niem",
+   "de_hieu": "Khuôn chính của lá số Bát tự, lấy từ thập thần của tháng sinh (ưu tiên can ẩn trong chi tháng mà lộ ra ở hàng can). Tên cách gọi theo thập thần ấy, như cách Chính Quan hay cách Thực Thần. Cách tìm dụng thần theo tháng sinh dựa vào khuôn này.",
+   "vi_du": "Sinh trưa 17/5/1990: tháng Tỵ có can ẩn Bính, Bính lộ ở trụ giờ và là Thiên Tài của nhật chủ Nhâm — cách Thiên Tài.",
+   "tu_dong": true
+  },
+  {
+   "ma": "phillips",
+   "ten": "Phillips",
+   "bien_the": [
+    "phái Phillips",
+    "David A. Phillips"
+   ],
+   "han": null,
+   "mo_dun": "thanso",
+   "nhom": "khai_niem",
+   "de_hieu": "Cách xem thần số của David A. Phillips: cộng ngang mọi chữ số ngày sinh để ra Số Chủ Đạo (từ 2 đến 11 và 22/4; không có số 1, còn 33 rút về 6), rồi chia đời thành bốn chặng gọi là 4 Đỉnh Kim Tự Tháp.",
+   "vi_du": "24/10/1988 cộng các chữ số được 33: phái Phillips rút tiếp về 6, phái Pitago cộng hết thì giữ 33.",
+   "tu_dong": true
+  },
+  {
+   "ma": "dinh_kim_tu_thap",
+   "ten": "Đỉnh Kim Tự Tháp",
+   "bien_the": [
+    "4 Đỉnh Kim Tự Tháp",
+    "4 Kim Tự Tháp",
+    "Kim Tự Tháp"
+   ],
+   "han": null,
+   "mo_dun": "thanso",
+   "nhom": "khai_niem",
+   "de_hieu": "Bốn mốc trưởng thành trong phái Phillips, tính từ tháng, ngày và năm sinh; mỗi đỉnh có một con số chủ đề. Mốc đầu rơi vào khoảng 27–35 tuổi tuỳ Số Chủ Đạo, ba mốc sau cách nhau đúng 9 năm.",
+   "vi_du": "Sinh 24/10/1988, Số Chủ Đạo 6: bốn mốc ở tuổi 30, 39, 48 và 57.",
+   "tu_dong": true
   }
  ]
 }

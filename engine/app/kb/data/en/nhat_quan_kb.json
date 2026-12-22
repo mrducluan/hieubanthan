@@ -5,7 +5,7 @@
       "thuan": {
         "tieu_de": "{nam}: {noi} both see a favorable year",
         "noi_dung": "Two independent readings point the same way: {nam} is a year to be bolder with what you have already prepared.",
-        "huong_xu_ly": "Pick the single biggest task of the year and start early, in the first half of the year."
+        "huong_xu_ly": "Pick the single biggest task of the year and start early; do not leave it all until the end of the year."
       },
       "can_bang": {
         "tieu_de": "{nam}: {noi} both see a steady year",
@@ -22,7 +22,7 @@
       "tieu_de": "{nam}: the two charts see different sides",
       "noi_dung": "{mat}. The two methods do not contradict each other — each looks at a different side of the same year, so the level can differ.",
       "huong_xu_ly": {
-        "can_chu_dong": "Use the side that needs care as your safety frame: break big tasks into steps and keep a backup; use the favorable side for work you have prepared well.",
+        "can_chu_dong": "Use the side that needs care as your safety frame: break big tasks into steps and keep a backup; use the other side for work you have prepared well.",
         "can_bang": "Keep a steady rhythm as your baseline, and channel the favorable side into one well-prepared priority rather than taking on too much at once.",
         "thuan": "Neither method sees a major stumble — choose the most important task and start it early."
       }

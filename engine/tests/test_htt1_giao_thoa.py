@@ -45,7 +45,7 @@ def test_luat_a_cung_mang_hai_mon_cung_muc():
     h = kq["hop"][0]
     assert h["ma_mau"] == "ds.giao_thoa.cong_viec.mon.thuan.2" and h["loai"] == "diem_manh" and h["muc"] == "thuan"
     assert "Tử vi và Bát tự" in h["tieu_de"] and "Công việc" in h["tieu_de"] and h["phai"] == "giao_thoa_1"
-    assert "ds.su_nghiep.thien_co.sang.thuan" in h["can_cu"][0]
+    assert "Tử vi: Công việc — thấy thuận lợi" in h["can_cu"][0]
     assert "Công việc" in kq["tom_tat"] and kq["mang"][0]["mon"] == ["tuvi", "battu"]
 
 
@@ -53,7 +53,7 @@ def test_luat_a_khac_muc_la_moi_cach_mot_mat():
     kq = giao_thoa.lap([D("ds.tien_bac.vu_khuc.thuan"), D("ds.bt.tien_bac.chinh_tai.can_chu_dong.hien_tai")])
     h = kq["hop"][0]
     assert h["ma_mau"] == "ds.giao_thoa.tien_bac.mon.hon_hop.2" and "mỗi cách một mặt" in h["tieu_de"] and "muc" not in h
-    assert "Tử vi thuận" in h["noi_dung"] and "Bát tự cần chủ động" in h["noi_dung"]
+    assert "Tử vi thấy thuận lợi" in h["noi_dung"] and "Bát tự thấy cần lưu ý" in h["noi_dung"]
 
 
 def test_luat_a_khong_ro_muc():
@@ -66,7 +66,7 @@ def test_luat_b_cung_mon_nhieu_mang_cung_muc():
     ma = {h["ma_mau"] for h in kq["hop"]}
     assert "ds.giao_thoa.tuvi.mang.thuan.2" in ma and len(ma) == 1          # cần chủ động chỉ một mảng → không có hộp
     h = kq["hop"][0]
-    assert "việc và tiền" in h["noi_dung"] and h["loai"] == "diem_manh"
+    assert "công việc và tiền bạc" in h["noi_dung"] and h["loai"] == "diem_manh"
     assert "trong cùng một cách xem chúng nghiêng về một hướng" in kq["tom_tat"]      # tóm tắt riêng cho luật B
     kq2 = giao_thoa.lap([D("ds.su_nghiep.a.thuan"), D("ds.gia_dinh.c.can_chu_dong")])
     assert kq2["hop"] == [] and "chưa có mảng nào được hai cách xem cùng nói" in kq2["tom_tat"]

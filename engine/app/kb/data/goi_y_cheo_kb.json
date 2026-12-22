@@ -11,15 +11,15 @@
       "source_id": "nhap_ai_2026",
       "school_id": "pythagoras_vn",
       "nhan": "Đường đời {so}",
-      "cta": "Xem 4 con số của bạn",
+      "cta": "Xem thần số học của bạn",
       "mo_dau": [
         "Ngày sinh của bạn cộng lại ra số {so} — {tu_khoa}. Một nét người số này hay có: {net}.",
         "Bạn mang con số đường đời {so}. Sách thần số hay tả người số này: {net}.",
-        "Số {so} là con số bạn mang từ ngày sinh. Người quen để ý thấy ở bạn trước tiên: {net}."
+        "Số {so} là con số bạn mang từ ngày sinh. Một điểm mạnh hay được nhắc của số này: {net}."
       ],
       "cau_hoi": [
         "Nhưng số {so} còn một nét hay giấu kỹ — bạn có đoán ra không?",
-        "Ba con số còn lại trong tên bạn đang kéo về cùng hướng, hay ngược lại?",
+        "Những con số trong tên bạn kéo cùng hướng với số ngày sinh, hay ngược lại?",
         "Năm nay bạn đang ở năm số mấy trong vòng 9 năm của mình?"
       ],
       "chung": {
@@ -39,7 +39,7 @@
       "cta": "Xem lá số Tử vi",
       "mo_dau": [
         "Lá số theo giờ sinh của bạn nhắc đúng một nét: {net}",
-        "Đọc lá số của bạn, điều hiện ra đầu tiên là cách bạn đứng giữa mọi người: {net}",
+        "Đọc lá số của bạn, điều hiện ra đầu tiên là tính cách: {net}",
         "Giờ sinh của bạn vẽ ra một nét khá riêng: {net}"
       ],
       "cau_hoi": [
@@ -58,7 +58,7 @@
         "cta": "Thêm giờ sinh"
       },
       "thieu_noi_sinh": {
-        "cau": "Người sinh trước giữa năm 1975 cần nơi sinh, vì hai miền khi đó để đồng hồ khác giờ — lệch một giờ có thể đổi cả lá số.",
+        "cau": "Người sinh trước giữa năm 1975 cần nơi sinh, vì có những năm hai miền để đồng hồ khác giờ — lệch một giờ có thể đổi cả lá số.",
         "cau_hoi": "Bạn sinh ở tỉnh nào?",
         "cta": "Thêm nơi sinh"
       }
@@ -82,6 +82,7 @@
         "trung hoà": "Sức tự thân của bạn ở mức vừa: tự làm được, nhờ người cũng không ngại."
       },
       "thieu_gio_than": "Thêm giờ sinh để biết sức tự thân của bạn dày hay mỏng.",
+      "thieu_noi_sinh_than": "Thêm nơi sinh để biết sức tự thân của bạn dày hay mỏng.",
       "cau_hoi": [
         "Hành nào bạn đang thiếu, và thêm bằng thói quen nào thì vừa?",
         "Mười năm này của bạn hợp tiến hay hợp giữ?",
@@ -112,12 +113,12 @@
         "Bếp nhà bạn đang nằm ở phía nào của ngôi nhà?"
       ],
       "chung": {
-        "cau": "Mỗi người hợp bốn hướng nhà khác nhau, tính từ năm sinh và giới tính — đặt bàn, giường, cửa theo đó là cách dễ làm nhất.",
+        "cau": "Mỗi người hợp bốn trong tám hướng, tính từ năm sinh và giới tính — kê bàn, đặt đầu giường theo đó là cách dễ làm nhất.",
         "cau_hoi": "Bốn hướng hợp với bạn là hướng nào?",
         "cta": "Nhập năm sinh để xem"
       },
       "thieu_gioi_tinh": {
-        "cau": "Hướng hợp tính theo năm sinh và giới tính — cùng năm, nam và nữ hợp hướng khác nhau.",
+        "cau": "Hướng hợp tính theo năm sinh và giới tính — cùng năm sinh, nam và nữ có thể hợp hướng khác nhau.",
         "cau_hoi": "Thêm giới tính để biết hướng nào hợp bạn nhất?",
         "cta": "Thêm giới tính"
       }
@@ -163,7 +164,7 @@
       ],
       "cau_hoi": [
         "Còn Mặt Trăng ngày hôm ấy nằm ở đâu và nói gì về nhịp cảm xúc riêng tư của bạn?",
-        "Khi thêm giờ và nơi sinh, góc bầu trời lúc mở mắt chào đời thêm nét gì cho bức tranh này?",
+        "Khi có thêm giờ và nơi sinh, bản đồ sao của bạn cho biết thêm điều gì?",
         "Đặt bản đồ sao phương Tây cạnh lá số phương Đông, hai bên gặp nhau ở điểm nào?"
       ],
       "chung": {
@@ -187,17 +188,17 @@
       "cta": "Xem hợp với ai",
       "mo_dau": [
         "Người số {so} khi thương ai: {net}",
-        "Số {so} như bạn thường hợp với {net_nho}",
+        "Người số {so} thường hợp với {net_nho}",
         "Điều người số {so} cần ở người bên cạnh: {net_nho}"
       ],
       "cau_hoi": [
         "Người bạn đang nghĩ tới mang số mấy — hai con số ấy gặp nhau ở đâu?",
-        "Gửi link để người ấy tự nhập — hai bạn hợp ở mảnh nào?",
+        "Gửi link để người ấy tự nhập — hai bạn hợp nhau ở điểm nào?",
         "Bạn với người thân nhất có cùng nhịp năm không?"
       ],
       "chung": {
         "cau": "Hai ngày sinh đặt cạnh nhau cho thấy hai người dễ hiểu nhau ở đâu và hay lệch nhau ở đâu — không chấm đậu rớt.",
-        "cau_hoi": "Bạn với người ấy hợp ở mảnh nào?",
+        "cau_hoi": "Bạn với người ấy hợp nhau ở điểm nào?",
         "cta": "Xem hai người"
       }
     },
@@ -235,7 +236,7 @@
       "cta": "Tìm ngày đẹp",
       "mo_dau": [
         "Hôm nay có {so_gio} giờ đẹp. Giờ đẹp đầu tiên tính từ sáng là {khung} — hợp để bắt đầu việc cần suôn.",
-        "Cần hẹn việc quan trọng hôm nay? Khung {khung} là giờ đẹp sớm nhất trong ngày.",
+        "Cần hẹn việc quan trọng hôm nay? Tính từ sáng, khung {khung} là giờ đẹp đầu tiên.",
         "Theo sách lịch, sáng nay khung {khung} là giờ đẹp; cả ngày có {so_gio} khung như vậy."
       ],
       "cau_hoi": [

@@ -690,7 +690,7 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
             m = _VIET.search(s)
             if m:
                 ra.append(f"{duong}: chữ Việt «{s[max(0, m.start() - 25):m.start() + 35]}»")
-            elif _SLOT.search(s) and not (cha == "hoi_hom_qua" and khoa == "cau"):
+            elif _SLOT.search(s) and not (cha == "hoi_hom_qua" and khoa in ("cau", "cau_rieng")):
                 ra.append(f"{duong}: slot chưa thay «{_SLOT.search(s).group(0)}»")
             elif khoa not in ("ma", "ma_mau", "slug", "duong", "id", "url") and len(s) > 20 and (r := _RAC.search(s)):
                 ra.append(f"{duong}: rác ghép chuỗi «{s[max(0, r.start() - 20):r.start() + 20]}»")

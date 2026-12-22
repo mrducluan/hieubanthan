@@ -48,10 +48,21 @@ def _phan(s) -> str:
 VUONG_TUOI = ("hai", "trung")      # vướng nhẹ với tuổi: không phải "chậm" nhưng cũng không được gọi là ngày thuận
 
 
-def _lop_ngay(n: dict, c: dict, tt: dict, qh: dict | None, t_tuoi: dict | None, ngay: int, thang: int, nam: int) -> tuple[list[dict], str]:
+VIEC_TRE = frozenset({"xuat_hanh"})      # DUYET-13 (TUOI-16): tuần của người chưa đủ 16 tuổi chỉ nêu việc này trong sáu việc lớn
+
+
+def _loi_tre(s: str | None) -> str | None:
+    """Câu của một lớp cho người chưa đủ 16 tuổi: nói lại theo cửa trẻ, câu còn chuyện người lớn thì bỏ câu ấy."""
+    from app.luangiai import loi_tre  # noqa: PLC0415
+    return loi_tre.cau(s) if s else s
+
+
+def _lop_ngay(n: dict, c: dict, tt: dict, qh: dict | None, t_tuoi: dict | None, ngay: int, thang: int, nam: int,
+              tre: bool = False) -> tuple[list[dict], str]:
     """TUAN-V2 — mỗi môn MỘT dòng cho một ngày, chỉ ghép hàm có sẵn (một nguồn với Hôm nay và trang ngày):
     thần số · lịch cổ truyền · tuổi · Bát tự lưu nhật · quẻ đầu ngày. `muc` chỉ có ở hai lớp lịch + tuổi (thuận / bình /
-    chậm — không điểm số); ba lớp còn lại là CHỦ ĐỀ của ngày, không tốt không xấu. Trả (lớp, nhịp chung của ngày)."""
+    chậm — không điểm số); ba lớp còn lại là CHỦ ĐỀ của ngày, không tốt không xấu. Trả (lớp, nhịp chung của ngày).
+    `tre` (người chưa đủ 16 tuổi tròn): mức và nhịp như nhau, chỉ đổi lời (không nêu khai trương, cưới hỏi…)."""
     from app.luangiai import hom_nay  # noqa: PLC0415 — tránh vòng import lúc nạp module
 
     d = dt.date.fromisoformat(n["ngay"])
@@ -68,9 +79,9 @@ def _lop_ngay(n: dict, c: dict, tt: dict, qh: dict | None, t_tuoi: dict | None, 
         lich_muc, lich_cau = "binh", kl["nen"].format(truc=lh.ten("truc", truc["ten"]))
     elif n["dep"] and n["co_viec_tot"]:
         # "Thuận" của lịch = lịch ghi đẹp VÀ trang ngày có ít nhất một việc lớn tốt — MỘT định nghĩa cho nhịp, dòng nổi bật, câu tuần.
-        lich_muc, lich_cau = "thuan", kl["dep"].format(hop=lh.truc(truc["ten"], "hop"))
+        lich_muc, lich_cau = "thuan", kl["dep_tre" if tre else "dep"].format(hop=lh.truc(truc["ten"], "hop"))
     else:
-        lich_muc, lich_cau = "binh", kl["binh"].format(truc=lh.ten("truc", truc["ten"]), hop=lh.truc(truc["ten"], "hop"))
+        lich_muc, lich_cau = "binh", kl["binh_tre" if tre else "binh"].format(truc=lh.ten("truc", truc["ten"]), hop=lh.truc(truc["ten"], "hop"))
     kt = k["tuoi"]
     cc = lh.can_chi(t_tuoi["can_chi"]) if t_tuoi else ""
     vuong = n["tuoi"] in VUONG_TUOI
@@ -90,6 +101,9 @@ def _lop_ngay(n: dict, c: dict, tt: dict, qh: dict | None, t_tuoi: dict | None, 
         {"mon": "kinh_dich", "ten": k["kinh_dich"]["ten"], "nhan": k["kinh_dich"]["nhan"].format(ten=_tn.ten("que_ten", q["ten"])),
          "cau": q.get("y_chinh") or "", "muc": None, "duong": q.get("duong")},
     ]
+    if tre:
+        for x in lop:
+            x["cau"] = _loi_tre(x["cau"])
     if "cham" in (lich_muc, tuoi_muc):
         nhip = "lech" if "thuan" in (lich_muc, tuoi_muc) else "cham"
     elif vuong:
@@ -108,6 +122,11 @@ def tuan(ngay: int, thang: int, nam: int, ngay_xem: dt.date, gioi_tinh: str | No
     ngày thuận nhất (lịch ghi đẹp, không xung tuổi; ưu tiên hợp tuổi — tuần không có thì ngày hợp tuổi) · ngày nên đi chậm (xung tuổi) · ngày mở đầu
     (ngày cá nhân 1) hoặc khép lại (9). Ngày xung tuổi không bao giờ là ngày thuận."""
     dau = ngay_xem - dt.timedelta(days=ngay_xem.weekday())
+    from app import config  # noqa: PLC0415
+    from app.luangiai.hoan_canh import tuoi_tron  # noqa: PLC0415
+    tre = tuoi_tron(dt.date(nam, thang, ngay), ngay_xem) < config.TUOI_NGUOI_LON
+    viec_seo = [v for v in hl.VIEC_SEO if not tre or v["ma"] in VIEC_TRE]
+    ten_viec = {v["ten"] for v in viec_seo}
     ds = []
     tho: list[tuple] = []
     for i in range(7):
@@ -129,10 +148,10 @@ def tuan(ngay: int, thang: int, nam: int, ngay_xem: dt.date, gioi_tinh: str | No
     k = _kb()["tuan"]
     t_tuoi = hl.tuoi(nam, thang, ngay)
     for n, (c, tt, qh, vl) in zip(ds, tho):
-        n["chu_de"] = _nghia(n["so"])
+        n["chu_de"] = _loi_tre(_nghia(n["so"])) if tre else _nghia(n["so"])
         # TUAN-V2: các lớp theo môn + việc hợp + giờ tốt + một câu tóm của ngày
-        n["lop"], n["nhip"] = _lop_ngay(n, c, tt, qh, t_tuoi, ngay, thang, nam)
-        n["viec_tot"] = [v["ten"] for v in vl if v["danh_gia"] == "tot"]
+        n["lop"], n["nhip"] = _lop_ngay(n, c, tt, qh, t_tuoi, ngay, thang, nam, tre)
+        n["viec_tot"] = [v["ten"] for v in vl if v["danh_gia"] == "tot" and v["ten"] in ten_viec]
         n["gio_tot"] = [{"chi": hl._CHI[g["chi"]], "khung": hl._KHUNG[i]} for i, g in enumerate(c["gio"]) if g["hoang_dao"]]  # noqa: SLF001
         n["am"] = tt["am"]
         ky = ", ".join(lh.ds("ky_dan_gian", tt["ky_dan_gian"]))
@@ -153,7 +172,7 @@ def tuan(ngay: int, thang: int, nam: int, ngay_xem: dt.date, gioi_tinh: str | No
     # Theo việc: ngày CÒN LẠI trong tuần sách lịch ghi tốt cho từng việc lớn (đúng luật trang ngày), bỏ ngày xung tuổi và
     # ngày dân gian thường kiêng (để khối này không nói ngược lớp lịch của chính ngày đó).
     viec_tuan = []
-    for sv in hl.VIEC_SEO:
+    for sv in viec_seo:
         ngay_hop = [n["ngay"] for n in ds if not n["da_qua"] and sv["ten"] in n["viec_tot"] and n["tuoi"] != "xung" and not n["kieng"]]
         if ngay_hop:
             viec_tuan.append({"ma": sv["ma"], "ten": lh.ten("viec", sv["ten"]), "slug": sv["slug"], "ngay": ngay_hop})
@@ -182,14 +201,14 @@ def tuan(ngay: int, thang: int, nam: int, ngay_xem: dt.date, gioi_tinh: str | No
         if d.day == 1:
             so_t = mr.thang_ca_nhan(ngay, thang, d.year, d.month)
             moc.append({"loai": "thang_ca_nhan", "ngay": n["ngay"], "thu": n["thu"], "nhan": k["moc"]["thang_ca_nhan"].format(so=so_t),
-                        "cau": _phan(thanso_v2.nghia_phu("thang_ca_nhan", so_t))})
+                        "cau": (_loi_tre if tre else str)(_phan(thanso_v2.nghia_phu("thang_ca_nhan", so_t)))})
     # Phong thuỷ: sao tháng (Huyền Không) × hướng hợp mệnh quái — đúng hàm lớp phong thuỷ của "Thời gian tới"; tính ở ngày xem.
     from app.luangiai import thoi_gian_lop  # noqa: PLC0415
     quai = phongthuy.menh_quai(nam, gioi_tinh, dt.date(nam, thang, ngay))["quai"] if gioi_tinh in ("nam", "nu") else None
     pt = thoi_gian_lop.phong_thuy_thang(ngay_xem, quai)
     if not lh.la_viet():
         pt = _phong_thuy_hien(pt, quai, ngay_xem)
-    phong_thuy = {"ten": k["phong_thuy"]["ten"], "loi": pt["loi"], "can_cu": pt["can_cu"], "thieu_gioi_tinh": quai is None,
+    phong_thuy = {"ten": k["phong_thuy"]["ten"], "loi": _loi_tre(pt["loi"]) if tre else pt["loi"], "can_cu": pt["can_cu"], "thieu_gioi_tinh": quai is None,
                   "duong": "/phong-thuy"}
     con = [n for n in ds if not n["da_qua"]]
 

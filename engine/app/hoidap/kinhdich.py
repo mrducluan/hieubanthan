@@ -528,7 +528,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
                        for v in m["vi_tri"])
         return L("hoi.kd.doan.dung_than", "Lục Hào — dụng thần {dt}: {ds}. {ghi}", dt=ten_dt, ds=ds, ghi=m["ghi_chu"]), None
     if l == "giai_thich":
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "ghi_chu":
         return m["noi_dung"], None
     return "", None

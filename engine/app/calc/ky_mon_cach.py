@@ -115,7 +115,8 @@ def nhan_dien(ban: dict, can_ngay: str | None = None) -> list[dict]:
         if can_ngay is not None and can_ngay != "Giáp":
             if "Canh" in tren and duoi == can_ngay:
                 kq.append(_mot("phuc_can_cach", k))
-            if can_ngay in tren and duoi == "Canh":
+            # ngày Canh: Canh trên Canh khớp cả hai cách → chỉ giữ Phục Can, một cặp can không thành hai thế
+            if can_ngay in tren and duoi == "Canh" and can_ngay != "Canh":
                 kq.append(_mot("phi_can_cach", k))
         for tr in tren:
             if (tr, duoi) in _CAN_GIA:

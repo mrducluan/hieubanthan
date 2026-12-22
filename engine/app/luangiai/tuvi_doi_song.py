@@ -315,7 +315,10 @@ def _hop_cung(ch: str, ten: str, cc: dict, ghep: bool) -> list[dict]:
         ve = list(dict.fromkeys(v for v in (kb.nhom_sao_chi_tiet(x) for x in sao) if v))[:2]
         if ve:
             y = f"{y.rstrip('. ')}; {', '.join(ve)}."
-        cu = L(f"tvds.cu.nhom_{nhom}", f"{', '.join(sao)} ở cung {ten} ({'lục cát' if nhom == 'cat' else 'lục sát'})",
+        # Lộc Tồn chấm cùng nhóm nhưng không thuộc "lục cát" (từ điển kể đúng sáu sao) → gọi chung "sao tốt".
+        loc = nhom == "cat" and "Lộc Tồn" in sao
+        cu = L("tvds.cu.nhom_cat_loc" if loc else f"tvds.cu.nhom_{nhom}",
+               f"{', '.join(sao)} ở cung {ten} ({'sao tốt' if loc else 'lục cát' if nhom == 'cat' else 'lục sát'})",
                ds=_cac_sao(sao), cung=_tc(ten))
         goc = nhom + hau
         # Có vế chi tiết theo sao (KB `nhom_sao_chi_tiet`) → tiêu đề riêng, thân giữ trọn câu (cắt ở ";" sẽ tách vế chi

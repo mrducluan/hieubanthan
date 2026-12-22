@@ -187,6 +187,7 @@ export default async function Page() {
             ))}
           </ul>
           <p className="mt-3 text-xs text-fg-faint">{c.canh_tranh}</p>
+          {dm.ranh_gioi_suc_khoe && <p className="mt-1 text-xs text-fg-faint" data-testid="km-ranh-gioi-suc-khoe">{dm.linh_vuc?.suc_khoe ? `${dm.linh_vuc.suc_khoe}: ` : ""}{dm.ranh_gioi_suc_khoe}</p>}
         </section>
       )}
 

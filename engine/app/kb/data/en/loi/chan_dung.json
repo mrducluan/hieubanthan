@@ -1,6 +1,9 @@
 {
  "_ghi": "EN-ALL GĐ 8 — mẫu câu tiếng Anh của Chân dung tổng hợp (luangiai/chan_dung_tong_hop.py).",
  "cd.can_cu_mon": "{mon}: {mang} — {muc}",
+ "cd.can_cu_chung": "{mon}: one shared rating for {mang} — {muc}",
+ "cd.chung.cong_viec_tien": "work and money",
+ "cd.chung.tinh_cam_gia_dinh": "love and family",
  "cd.mat": "{mon} ({mat}) sees it as {muc}",
  "cd.chua_co": "not yet",
  "cd.thieu.khao_sat": "No face survey yet.",

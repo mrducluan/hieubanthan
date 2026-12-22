@@ -156,10 +156,41 @@ def nguoi_thu_hai(t: str) -> dict | None:
     return None
 
 
+# Mọi cụm ký tự lạ đều có trần và `ten` phải mở / đóng bằng chữ: các `\\W*` liền nhau từng làm câu toàn dấu gạch chạy hàng chục
+# giây (ReDoS). Hai đầu câu được cắt sẵn trong `dung_thuat_ngu`.
+_LA_GI = re.compile(r"^(?:(?:thuật ngữ|thuat ngu|từ|chữ|khái niệm|khai niem)\W{1,3})?(?P<ten>\w(?:[^?.,!]{0,38}?\w)?)\W{1,3}"
+                    r"(?:(?:trong|ở)\s(?:tử vi|bát tự|kinh dịch|phong thu[ỷy]|phong thủy|thần số(?: học)?)\s)?"
+                    r"(?:có )?(?:nghĩa là|nghia la|là|la)\s(?:cái )?(?:gì|gi|sao|như thế nào|thế nào)$", re.IGNORECASE)
+_NGOAI_CHU = re.compile(r"^[\W_]+|[\W_]+$")
+
+
+def dung_thuat_ngu(cau_hoi: str, mo_dun: str) -> dict | None:
+    """DUYET-13: câu CHỈ hỏi nghĩa một thuật ngữ ("Hào là gì?", "Trụ nghĩa là gì") → đúng mục từ điển mang tên ấy, kể cả mục
+    không tự gạch chân (`tu_dong` chỉ chi phối gạch chân trong bài đọc). Gõ không dấu thì so không dấu; có dấu so có dấu."""
+    from app.kb import tu_dien  # noqa: PLC0415
+    from app.luangiai.hoi import chuan_hoa  # noqa: PLC0415
+    cau = (cau_hoi or "").strip()
+    if len(cau) > 90:                                                     # câu hỏi nghĩa một thuật ngữ luôn ngắn
+        return None
+    k = _LA_GI.match(_NGOAI_CHU.sub("", tu_dien._chuan(cau)))
+    if not k:
+        return None
+    ten = k.group("ten").strip().lower()
+    khong_dau = chuan_hoa(ten) == ten
+    for lay in (lambda m: [m["ten"]], lambda m: m["bien_the"]):          # tên chính trước biến thể
+        for m in tu_dien.tat_ca(mo_dun):
+            ds = [tu_dien._chuan(f).lower() for f in lay(m)]
+            if ten in ds or (khong_dau and ten in [chuan_hoa(f) for f in ds]):
+                return m
+    return None
+
+
 def tu_dien_khop(cau_hoi: str, mo_dun: str, toi_da: int = 2) -> list[dict]:
     """Thuật ngữ của mảng có trong câu (từ điển KB `tu_dien.json`) — dùng trả lời câu kiến thức khi kho giải thích của
     mảng không có mục."""
     from app.kb import tu_dien  # noqa: PLC0415
+    if m := dung_thuat_ngu(cau_hoi, mo_dun):
+        return [m]
     return tu_dien.nhan_dien(cau_hoi or "", mo_dun)[:toi_da]
 
 
@@ -171,7 +202,9 @@ def muc_tu_dien(ma: list[str]) -> list[dict]:
     for m in (theo_ma[x] for x in ma if x in theo_ma):
         nd = (m.get("de_hieu") or "").strip()
         if m.get("vi_du"):
-            nd += L("hoi.td.vi_du", " Ví dụ: {vd}", vd=m["vi_du"].strip())
+            vd = m["vi_du"].strip()
+            # "Giống mảnh đất…" tự là một câu so sánh, không phải ví dụ
+            nd += f" {vd}" if vd.startswith("Giống ") else L("hoi.td.vi_du", " Ví dụ: {vd}", vd=vd)
         if nd:
             ra.append({"loai": "giai_thich", "ma": f"tu_dien.{m['ma']}", "tieu_de": L("hoi.td.la_gi", "{ten} là gì?", ten=m["ten"]),
                        "noi_dung": nd})
@@ -180,7 +213,7 @@ def muc_tu_dien(ma: list[str]) -> list[dict]:
 
 def la_kien_thuc_tu_dien(t: str, cau_hoi: str, mo_dun: str) -> list[dict]:
     """Câu kiến thức thuần (không "của tôi") có thuật ngữ trong từ điển → các thuật ngữ đó; không thì []."""
-    return tu_dien_khop(cau_hoi, mo_dun) if kieu(t) == "kien_thuc" else []
+    return tu_dien_khop(cau_hoi, mo_dun) if kieu(t) == "kien_thuc" or dung_thuat_ngu(cau_hoi, mo_dun) else []
 
 
 

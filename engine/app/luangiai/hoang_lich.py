@@ -43,6 +43,27 @@ def _ts(ma: str) -> dict:
     return {"ma": ma, "ten": m["ten"], **({"nghia": m["nghia"]} if "nghia" in m else {})}
 
 
+HOAN_KHAC, HOAN_HET = "馀事勿取", "诸事不宜"     # «việc khác nên hoãn» · «mọi việc nên hoãn» — lời dặn, không phải một việc
+
+
+def nghi_ky_hien(c: dict) -> tuple[list[str], list[str]]:
+    """Mã việc để HIỂN THỊ (nghi, ky): hai lời dặn hoãn nằm ở mục Kiêng (chỉ một, lời rộng hơn thắng), không bao giờ ở mục
+    Nên. Luật chọn ngày vẫn đọc `c["nghi"]` / `c["ky"]` gốc của sách."""
+    nghi = [x for x in c["nghi"] if x not in (HOAN_KHAC, HOAN_HET)]
+    ky = [x for x in c["ky"] if x not in (HOAN_KHAC, HOAN_HET)]
+    ca = c["nghi"] + c["ky"]
+    if HOAN_HET in ca or (HOAN_KHAC in ca and not nghi):
+        ky.append(HOAN_HET)
+    elif HOAN_KHAC in ca:
+        ky.append(HOAN_KHAC)
+    return nghi, ky
+
+
+def chi_lam_muc_nen(c: dict) -> bool:
+    """Sách chỉ khuyên làm các việc ghi ở mục Nên (để câu trả lời nhanh nói thành câu riêng)."""
+    return HOAN_KHAC in c["nghi"] and HOAN_HET not in [*c["nghi"], *c["ky"]] and bool(nghi_ky_hien(c)[0])
+
+
 def _phuong(ma: str) -> str:
     return KB["phuong"].get(ma, ma)
 
@@ -62,6 +83,8 @@ def _thai(s: str) -> str:
                 break
         else:
             i += 1
+    if huong == "房内中":                                    # giữa buồng — không phải một phương
+        return ", ".join(cho) + " · ở giữa buồng"
     for tien, chu in (("房内", "trong buồng, phía"), ("外", "phía ngoài"), ("内", "trong nhà, phía")):
         if huong.startswith(tien):
             p = huong[len(tien):]
@@ -207,10 +230,14 @@ def ngay_tot_gan(d: dt.date, viec: str | None = None, t: dict | None = None, so_
 def _ly_do(c: dict, v: dict) -> list[str]:
     ma = set(v["nghi"])
     ra = []
+    # Mua xe: bảng ngày chỉ có mục mua nhà đất, tài sản lớn (置产) — nói đúng điều sách ghi.
+    rieng = v.get("ma") == "mua_xe"
     if ma & set(c["nghi"]):
-        ra.append("sách lịch ghi việc này trong mục Nên")
+        ra.append("sách lịch ghi ngày này nên mua nhà đất, tài sản lớn (bảng ngày không có mục riêng cho mua xe)" if rieng else
+                  "sách lịch ghi việc này trong mục Nên")
     if ma & set(c["ky"]):
-        ra.append("sách lịch ghi việc này trong mục Kiêng")
+        ra.append("sách lịch ghi ngày này kiêng mua nhà đất, tài sản lớn (bảng ngày không có mục riêng cho mua xe)" if rieng else
+                  "sách lịch ghi việc này trong mục Kiêng")
     if c["truc"] in v["tranh_truc"]:
         ra.append(f"trực {KB['truc'][c['truc']]['ten']} — sách lịch khuyên tránh việc này")
     for k in (k for k in c["ky_dan_gian"] if k in v["tranh_dan_gian"]):    # theo thứ tự của ngày — không lặp qua set
@@ -263,7 +290,7 @@ def _cau_viec_lon(ds: list[dict]) -> str:
     tr = [f"{th(x)} ({x['chu']})" for x in ds if x["danh_gia"] == "tranh"]
     if not tot and not tr:
         return ""
-    return (" Theo cách chọn ngày của trang (việc có trong mục Nên, không vướng mục Kiêng, trực và ngày kiêng dân gian): "
+    return (" Xét riêng ngày này, theo cách chọn ngày của trang (việc có trong mục Nên, không vướng mục Kiêng, trực và ngày kiêng dân gian): "
             + (f"hợp {', '.join(tot)}" if tot else "chưa có việc lớn nào đủ điều kiện")
             + (f"; chưa xếp vào ngày tốt {'; '.join(tr)}" if tr else "") + ".")
 
@@ -289,7 +316,8 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
     thu = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"][d.weekday()]
     am_chu = f"{c['am']['ngay']}/{c['am']['thang']}{' nhuận' if c['am']['nhuan'] else ''}"
     # SEO-M: trả lời trước — chỉ ghép trường đã tính ở trên.
-    nghi3 = [KB["nghi_ky"][x]["ten"].lower() for x in c["nghi"] if x in KB["nghi_ky"]][:3]
+    nghi_hien, ky_hien = nghi_ky_hien(c)
+    nghi3 = [KB["nghi_ky"][x]["ten"].lower() for x in nghi_hien if x in KB["nghi_ky"]][:3]
     ky_dg = [KB["ky_dan_gian"][k]["ten"] for k in c["ky_dan_gian"]]
     gio_hd = [_CHI[g["chi"]] for g in c["gio"] if g["hoang_dao"]]
     viec_lon = _viec_lon(c)
@@ -300,8 +328,10 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
         kb_q = KB["quan_he_tuoi"][q] if q else {"ten": "Bình thường", "nghia": "ngày không xung không hợp với tuổi bạn"}
         con_giap.append({"chi": ten_chi, "ma": q, "ten": kb_q["ten"], "nghia": kb_q["nghia"]})
     tra_loi = (f"{thu}, {d.day}/{d.month}/{d.year} (âm lịch {am_chu}, ngày {_gz(c['ngay_gz'])}) là ngày "
-               f"{'hoàng đạo' if c['hoang_dao'] else 'hắc đạo'} ({KB['than'][c['than']]['ten']}), trực {truc['ten']} — "
-               f"hợp {truc['hop']}." + (f" Sách lịch ghi nên: {', '.join(nghi3)}." if nghi3 else "")
+               f"{'hoàng đạo' if c['hoang_dao'] else 'hắc đạo'} ({KB['than'][c['than']]['ten']}), trực {truc['ten']}. "
+               f"Trực này nói chung hợp {truc['hop']}."
+               + (f" Sách lịch ghi nên: {', '.join(nghi3)}." if nghi3 else "")
+               + (" Sách khuyên chỉ làm các việc ở mục Nên, việc khác để ngày khác." if chi_lam_muc_nen(c) else "")
                + _cau_viec_lon(viec_lon)
                + (f" Dân gian thường tránh việc lớn vì là ngày {', '.join(ky_dg)}." if ky_dg else "")
                + f" Xung tuổi {_CAN[xc['can']]} {_CHI[xc['chi']]}.")
@@ -315,9 +345,9 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
         "can_chi": {"nam": _gz(c["nam_gz"]), "thang": _gz(c["thang_gz"]), "ngay": _gz(c["ngay_gz"])},
         "hoang_dao": c["hoang_dao"],
         "than": {"han": c["than"], **KB["than"][c["than"]]},
-        "truc": {"han": c["truc"], "ten": truc["ten"], "y": truc["y"], "hop": truc["hop"], "tranh": truc["tranh"]},
+        "truc": {"han": c["truc"], "ten": truc["ten"], "y": truc["y"], "hop": truc["hop"]},
         "tu": {"han": c["tu"], "ten": KB["tu"][c["tu"]], "tot": c["tu_cat"]},
-        "nghi": [_nk(x) for x in c["nghi"]], "ky": [_nk(x) for x in c["ky"]],
+        "nghi": [_nk(x) for x in nghi_hien], "ky": [_nk(x) for x in ky_hien],
         "cat_than": [_ts(x) for x in c["cat_than"]], "hung_sat": [_ts(x) for x in c["hung_sat"]],
         "xung_tuoi": {"ten": f"{_CAN[xc['can']]} {_CHI[xc['chi']]}", "chi": _CHI[xc["chi"]]},
         "con_giap": con_giap,

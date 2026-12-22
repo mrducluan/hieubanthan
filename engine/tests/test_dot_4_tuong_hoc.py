@@ -83,10 +83,11 @@ def test_kymon_bi_kip_cuu_don_va_nhan_dien():
     assert any(x["ma"] == "dia_don" for x in dd)
     nd = d4.tra_cuu_don_cung("Đinh", "Mậu", "Hưu", "Thái Âm", 1)
     assert any(x["ma"] == "nhan_don" for x in nd)
-    # Hiển thị: câu Hán (khớp kho nguồn) + lời Việt + nơi dẫn sách, quyển; lời đời thường ghi rõ tóm ý theo Bí Kíp.
+    # Hiển thị: câu Hán (khớp kho nguồn) + lời Việt + nơi dẫn sách, quyển; lời đời thường ghi rõ tóm ý theo sách nào
+    # (Thần Độn theo Diễn Nghĩa, các độn khác theo Bí Kíp).
     for x in td:
         assert x["sach_ghi"]["han"] and x["sach_ghi"]["loi"] and "quyển" in x["sach_ghi"]["nguon"]
-        assert "Bí Kíp" in x["dien_giai_theo"]
+        assert ("Diễn Nghĩa" if x["ma"] == "than_don" else "Bí Kíp") in x["dien_giai_theo"] and "tóm ý" in x["dien_giai_theo"]
 
 
 def test_tuvi_tu_van_thai_tue():

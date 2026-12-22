@@ -52,4 +52,5 @@ Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và bá
 | 3 | `tuvi_luan_hoi_kb`, `tuvi_y_bo_sung`, `tuvi_phi_hoa_kb` | Cùng bộ chạy, đã có số đo |
 | 4 | Viết bộ chạy cho Thần số, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot rồi lặp lại — **bộ chạy đã có** (DUYET-8: bài xem 1.000 lượt + hỏi đáp + trang kiến thức mỗi mảng); **Thần số đã soát** (`docs/soat/2026-12-thanso.md`), chờ chủ dự án đọc bảng câu đổi; tiếp: Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot | Chưa đo thì chưa biết soát câu nào |
 | 5 | 17 tệp còn lại của Tử vi + Bát tự — **đã soát, ghi uỷ quyền** (DUYET-12, `docs/soat/2026-12-tuvi-battu-con-lai.md`) | Hai mảng có báo cáo trả Sao |
+| 6 | 17 tệp cuối: Kỳ Môn, lịch – tuổi, dùng chung — **đã soát, ghi uỷ quyền** (DUYET-13, `docs/soat/2026-12-17-tep-cuoi.md`) | Tệp dùng chung hiện ở nhiều mảng |
 | Song song | Quyết hướng cho bài của trẻ chưa đủ 16 tuổi | Nợ lớn nhất cửa máy tìm ra, đụng mọi tệp đời sống |

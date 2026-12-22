@@ -29,7 +29,7 @@ _XUNG_GAN = "戊己庚辛壬癸甲乙丙丁"
 LY_THUAN_PHONG = ("dai_an", "luu_lien", "toc_hy", "xich_khau", "tieu_cat", "khong_vong")
 LTP_TOT = {"dai_an", "toc_hy", "tieu_cat"}
 
-# Ngày kỵ dân gian Việt (âm lịch): Tam nương, Nguyệt kỵ, Dương công kỵ nhật (13 ngày cố định theo tháng).
+# Ngày kỵ dân gian Việt (âm lịch): Tam nương, Nguyệt kỵ, Dương Công kỵ (13 ngày cố định theo tháng).
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
 DUONG_CONG = {(13, 1), (11, 2), (9, 3), (7, 4), (5, 5), (3, 6), (8, 7), (29, 7), (27, 8), (25, 9), (23, 10),

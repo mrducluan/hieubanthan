@@ -57,7 +57,7 @@
     },
     "tri_binh": {
       "ten_co": "Zhi bing xi ye — reorganizing the troops, practicing the craft",
-      "nghia": "People of old used quiet hours to gather the troops, reorder the ranks and train. Today it is the time to sort things out inside: your team, your processes, your skills.",
+      "nghia": "People of old used the side of this gate to gather the troops, reorder the ranks and train. Today it is the time to sort things out inside: your team, your processes, your skills.",
       "sach": {
         "am": null,
         "y": "The Rest Gate suits gathering tasks together, reorganizing the team and practicing the craft."
@@ -87,7 +87,7 @@
     },
     "kien_quy": {
       "ten_co": "Jian gui ren, ying zao — meeting people in high places, starting to build",
-      "nghia": "People of old chose this hour to meet those with power and means, and to begin building houses and works. Today it is the time to meet people who can help you and to start something built to last.",
+      "nghia": "People of old chose the side of this gate to meet those with power and means, and to begin building houses and works. Today it is the time to meet people who can help you and to start something built to last.",
       "sach": {
         "am": null,
         "y": "The Life Gate suits meeting people, starting to build, and seeking wealth."
@@ -117,7 +117,7 @@
     },
     "ngu_liep": {
       "ten_co": "Yu lie bu tao — hunting and giving chase",
-      "nghia": "People of old kept this hour for hunting, fishing and chasing those who ran off. Today it is about pushing for a short-term goal and collecting what is owed to you.",
+      "nghia": "People of old kept the side of this gate for hunting, fishing and chasing those who ran off. Today it is about pushing for a short-term goal and collecting what is owed to you.",
       "sach": {
         "am": null,
         "y": "The book says: the Harm Gate suits fishing, hunting, pursuit and putting down unrest; those who travel may meet thieves and robbers.",
@@ -144,7 +144,7 @@
     },
     "an_phuc": {
       "ten_co": "Yao zhe yin fu — blocking the road, lying in wait",
-      "nghia": "People of old used this hour to hide their troops and block the other side's road. Today it is the time to keep things private, prepare quietly and hold your ground.",
+      "nghia": "People of old used the side of this gate to hide their troops and block the other side's road. Today it is the time to keep things private, prepare quietly and hold your ground.",
       "sach": {
         "am": null,
         "y": "The book says: the Closed Gate suits blocking roads, lying in ambush, hiding, and punishing rebels.",
@@ -170,11 +170,11 @@
     },
     "thuong_thu": {
       "ten_co": "Shang shu, tu zhen po wei — presenting petitions, breaking a siege",
-      "nghia": "People of old used this hour to send letters to those above, dispatch envoys and break through a siege. Today it is the time to speak up, present your case, put your product before the public and find a way out when you are stuck.",
+      "nghia": "People of old used the side of this gate to send letters to those above, dispatch envoys and break through a siege. Today it is the time to speak up, present your case, put your product before the public and find a way out when you are stuck.",
       "sach": {
         "am": null,
         "y": "The book says: the View Gate suits presenting petitions, sending envoys, charging into battle and breaking a siege.",
-        "ham_y": "People of old said speaking up takes preparation; get your numbers and answers ready before you go public.",
+        "ham_y": "Get your numbers and answers ready before you go public.",
         "viec": "Write the three points you want listeners to remember, and read them aloud once before sending."
       },
       "ung_dung": {
@@ -202,7 +202,7 @@
     },
     "dau_tung": {
       "ten_co": "Yan bu dou song — surprise moves, disputes, open conflict",
-      "nghia": "People of old kept this hour for surprise raids and arguing before officials. Today it is the time of head-on friction: tough competition, disputes, handling something that stirs people up.",
+      "nghia": "People of old kept the side of this gate for surprise raids and arguing before officials. Today it is the time of head-on friction: tough competition, disputes, handling something that stirs people up.",
       "sach": {
         "am": null,
         "y": "The book says: the Shock Gate suits surprise arrests, lawsuits, attacks and striking fear into the enemy.",
@@ -232,7 +232,7 @@
       "nghia": "People of old had hours for camping the troops, holding their ground and hiding their tracks. Today it is the time to play defense: keep existing customers, protect cash flow, hold off on expanding.",
       "sach": {
         "am": null,
-        "y": "An hour with the Pillar star suits camping the troops, holding your ground firmly and hiding your tracks."
+        "y": "An hour led by the Pillar star suits camping the troops, holding your ground firmly and hiding your tracks."
       },
       "ung_dung": {
         "kinh_doanh": "Look after existing customers, keep quality steady, cut costs you do not need yet, save capital while the market is weak.",
@@ -254,10 +254,10 @@
     },
     "gianh_lai": {
       "ten_co": "Chu bao chou — marching out to win back what was lost",
-      "nghia": "People of old had an hour for marching out to recover what was lost. Today it is the time to redo what failed, or win back customers or work you lost, by doing better, not by targeting anyone.",
+      "nghia": "People of old had an hour for marching out to settle an old score. Today it is the time to redo what failed, or win back customers or work you lost, by doing better, not by targeting anyone.",
       "sach": {
         "am": null,
-        "y": "An hour with the Charge star suits marching out to recover what was lost."
+        "y": "An hour led by the Charge star suits marching out to settle an old score."
       },
       "ung_dung": {
         "kinh_doanh": "Reach out again to customers who left, and fix exactly what made them unhappy.",
@@ -276,11 +276,11 @@
     },
     "ket_thuc": {
       "ten_co": "Xing xing, diao song — punishment and farewells",
-      "nghia": "People of old kept this hour for punishments and for seeing off the dead. Today it is the time to close things: end what has run its course, wind down, and say goodbye properly.",
+      "nghia": "People of old kept the side of this gate for punishments and for seeing off the dead. Today it is the time to close things: end what has run its course, wind down, and say goodbye properly.",
       "sach": {
         "am": null,
         "y": "The book says: the Death Gate suits carrying out punishment, dealing with wrongdoers, paying respects to the dead and holding funerals.",
-        "ham_y": "Note that this is an hour for closing things, not for starting something new.",
+        "ham_y": "Note that this is the side for closing things, not for starting something new.",
         "viec": "Write down one thing you need to wrap up neatly this week."
       },
       "ung_dung": {
@@ -302,7 +302,7 @@
     },
     "van_don": {
       "ten_co": "Yun dun — hidden in the clouds, moving softly",
-      "nghia": "People of old chose the Cloud Escape pattern to move discreetly, with outside help and no show. Today it is the time to work gently, find a sponsor, or negotiate in private.",
+      "nghia": "The old books call Cloud Escape the pattern sheltered by clouds, used when praying for rain for the crops, pitching camp and forging weapons. Today it is the time to work quietly and gently, find someone to back you, or negotiate in private.",
       "sach": {
         "am": null,
         "y": "Cloud Escape forms when one of the three good gates meets the Yi wonder above Xin on the earth plate."
@@ -323,10 +323,10 @@
     },
     "phong_don": {
       "ten_co": "Feng dun — going with the wind",
-      "nghia": "People of old chose the Wind Escape pattern to spread news fast and ride a favorable current. Today it is the time to push your message out, release content, or reach out to make connections.",
+      "nghia": "The old books call Wind Escape the pattern sheltered by a fair wind, used when raising banners, listening for signals and waiting for the wind. Today it is the time to push your message out, release content, or reach out to make connections.",
       "sach": {
         "am": null,
-        "y": "Wind Escape forms when the three good gates meet the Yi wonder in the Xun palace (Southeast)."
+        "y": "Wind Escape forms when one of the three good gates meets the Yi wonder in the Xun palace (Southeast)."
       },
       "ung_dung": {
         "kinh_doanh": "Kick off a media campaign, send a newsletter, widen your partner network.",
@@ -343,8 +343,8 @@
       ]
     },
     "phi_cung": {
-      "ten_co": "Tian yi fei gong — shifting position to avoid a deadlock",
-      "nghia": "When people of old met the Flying Palace pattern, they did not meet it head-on; they changed course. Today it is the time to check your backup plan when schedules or partners may change their minds.",
+      "ten_co": "Tian yi fei gong — hold firm, do not march out yet",
+      "nghia": "When people of old met the Flying Palace pattern, they held their ground and did not march out, because it favored neither side. Today it is the time to keep what you have and get a backup plan ready before you move on.",
       "sach": {
         "am": null,
         "y": "The book says: when the Chief Envoy sits on Geng (the Flying Palace pattern), that hour favors neither host nor guest.",
@@ -391,7 +391,7 @@
       "nghia": "When people of old met the Punishment Barrier, they warned of carts and horses breaking down on the road. Today it is a reminder to check your vehicle, your shipping, and that your paperwork is complete.",
       "sach": {
         "am": null,
-        "y": "The book says: Geng above meeting Ji below (Geng on the heaven plate falling on Ji on the earth plate) is the Punishment Barrier; moving troops at that hour means broken carts, hurt horses and a stop halfway; the book asks for care when traveling.",
+        "y": "The book says: Geng above meeting Ji below (Geng on the heaven plate falling on Ji on the earth plate) is the Punishment Barrier; moving troops at that hour means broken carts, hurt horses and a stop halfway.",
         "ham_y": "Pay attention to vehicle safety and check that your papers are complete before setting out.",
         "viec": "Check the tires, fuel or condition of your vehicle, and allow an extra 15 to 20 minutes for the trip."
       },

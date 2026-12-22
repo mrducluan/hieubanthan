@@ -67,8 +67,8 @@
    "ten_goc": "Tạ thổ"
   },
   "出火": {
-   "ten": "Dời bếp, bàn thờ",
-   "nghia": "chuyển bếp hoặc bàn thờ sang chỗ tạm"
+   "ten": "Dời bàn thờ",
+   "nghia": "rước bát hương, bàn thờ sang chỗ tạm trước khi sửa hoặc dời nhà"
   },
   "雕刻": {
    "ten": "Chạm khắc",
@@ -675,7 +675,7 @@
   },
   "三合": {
    "ten": "Tam Hợp",
-   "nghia": "hợp lực, hợp hợp tác"
+   "nghia": "hợp sức, thuận việc làm chung"
   },
   "除神": {
    "ten": "Trừ Thần"
@@ -1152,7 +1152,7 @@
   "满": {
    "ten": "Mãn",
    "y": "đầy đủ, viên mãn",
-   "hop": "cầu tài, cúng tế, mở kho",
+   "hop": "cầu tài, cúng lễ, mở kho",
    "tranh": "kiện tụng, nhận chức mới"
   },
   "平": {
@@ -1170,7 +1170,7 @@
   "执": {
    "ten": "Chấp",
    "y": "nắm giữ",
-   "hop": "xây sửa, trồng trọt, bắt đầu theo đuổi",
+   "hop": "xây sửa, trồng trọt, bắt chuột, diệt côn trùng",
    "tranh": "chuyển nhà, xuất hành"
   },
   "破": {
@@ -1182,7 +1182,7 @@
   "危": {
    "ten": "Nguy",
    "y": "chênh vênh",
-   "hop": "cúng tế, việc nhỏ, việc cần cẩn trọng",
+   "hop": "cúng lễ, việc nhỏ, việc cần cẩn trọng",
    "tranh": "leo cao, đi tàu thuyền, việc mạo hiểm"
   },
   "成": {
@@ -1365,8 +1365,8 @@
   "北": "Bắc",
   "仓库": "kho",
   "厨灶": "bếp",
-  "房床": "giường buồng",
-  "碓磨": "cối xay giã",
+  "房床": "buồng, giường",
+  "碓磨": "cối giã, cối xay",
   "门房": "cửa buồng",
   "床仓": "giường, kho"
  },
@@ -1412,7 +1412,7 @@
    "nghia": "ngày 5, 14, 23 âm lịch — dân gian thường tránh đi xa, khởi sự lớn"
   },
   "duong_cong": {
-   "ten": "Dương Công kỵ nhật",
+   "ten": "Dương Công kỵ",
    "nghia": "13 ngày cố định trong năm theo sách cổ — dân gian thường tránh việc trọng đại"
   }
  },
@@ -1707,7 +1707,7 @@
   },
   "210": {
    "ten": "Sương giáng",
-   "nghia": "sương mù xuống, trời trở lạnh",
+   "nghia": "sương muối bắt đầu xuống, trời trở lạnh",
    "loai": "trung_khi"
   },
   "225": {

@@ -43,7 +43,8 @@ def tra_cuu_don_cung(can_thien: str, can_dia: str, cua: str, than: str, cung_so:
         khop.append("nhan_don")
     if can_thien == "Bính" and cua == "Sinh" and than == "Cửu Thiên":
         khop.append("than_don")
-    if can_thien == "Đinh" and cua in ("Hưu", "Đỗ", "Khai") and than == "Cửu Địa":
+    # Quỷ Độn: bài ca chính «六乙合九地臨於杜門» (Ất + Đỗ), cùng quyển «丁竒與休門相合» (Đinh + Hưu), Thống Tông thêm Đinh + Khai.
+    if than == "Cửu Địa" and ((can_thien == "Đinh" and cua in ("Hưu", "Khai")) or (can_thien == "Ất" and cua == "Đỗ")):
         khop.append("quy_don")
     # Vân / Phong / Long / Hổ Độn theo BÀI CA CHÍNH («歌曰») của Độn Giáp Diễn Nghĩa quyển 2 — cùng điều kiện với
     # calc/ky_mon_cach (van_don, phong_don) để hai khối không nói ngược nhau. Các câu «又曰 / 一云» chỉ ghi ở `sach_ghi_khac`.

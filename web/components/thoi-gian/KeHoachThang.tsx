@@ -7,9 +7,12 @@ import { CalendarCheck2, ChevronDown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
+import { duTuoiKhai } from "@/components/luan-giai/KhaiHoanCanh";
 import { CHIP_KE_HOACH, MA_KE_HOACH, type KetQuaKeHoach, type MaKeHoach, type ThangKeHoach } from "@/lib/ke-hoach";
 
 const KHOA = "hbt.ke_hoach.v1";
+/** DUYET-13 (TUOI-16): chưa đủ 16 tuổi chỉ bày hai việc này — engine tự xét lại tuổi, việc khác chỉ trả một câu cho cha mẹ. */
+const VIEC_TRE: readonly MaKeHoach[] = ["di_xa", "hoc_thi"];
 const MUC: Record<ThangKeHoach["nhip"], string | undefined> = { thuan: "thuan", duoc: "thuan", binh: undefined, can_nhac: "can_chu_dong", cham: "can_chu_dong" };
 
 function ngayHien(iso: string): string {
@@ -26,6 +29,8 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
   const [loi, setLoi] = useState<string | null>(null);
   const luot = useRef(0);
   const khoaThan = JSON.stringify(than);
+  const [ns, ts, ds] = String(than.ngay_sinh ?? "").split("-").map(Number);
+  const dsViec = ns && ts && ds && !duTuoiKhai({ nam: ns, thang: ts, ngay: ds }) ? VIEC_TRE : MA_KE_HOACH;
 
   const tai = async (m: MaKeHoach, bam: boolean) => {
     const so = ++luot.current;
@@ -48,7 +53,7 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
     let cu: string | null = null;
     try { cu = localStorage.getItem(KHOA); } catch { /* bỏ qua */ }
     const m = (ma ?? cu) as MaKeHoach | null;
-    if (m && (MA_KE_HOACH as readonly string[]).includes(m)) void tai(m, false);
+    if (m && (dsViec as readonly string[]).includes(m)) void tai(m, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ theo hồ sơ gửi đi
   }, [khoaThan]);
 
@@ -61,7 +66,7 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
         <p className="mt-1 text-sm text-fg-muted">Chọn một việc — xem tháng nào hợp nhất, tháng nào nên lùi, và ngày nên đặt việc chính.</p>
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Việc bạn định làm">
-        {MA_KE_HOACH.map((m) => (
+        {dsViec.map((m) => (
           <button key={m} type="button" aria-pressed={ma === m} onClick={() => void tai(m, true)} data-testid={`kh-chip-${m}`}
             className={cn("min-h-10 rounded-full border px-3.5 text-sm font-medium transition-colors",
               ma === m ? "btn-primary-v2 border-transparent" : "border-line bg-surface/75 text-fg-muted hover:border-jade/50 hover:text-fg")}>
@@ -117,15 +122,17 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
               {th.ngay.length > 0
                 ? <p className="mt-2"><span className="text-fg-muted">Ngày sách lịch ghi hợp việc này ({th.so_ngay} ngày, không xung tuổi bạn):</span>{" "}
                   {th.ngay.map((n, i) => <span key={n.ngay}>{i > 0 && " · "}<b className="font-medium text-fg">{ngayHien(n.ngay)}</b> <span className="text-fg-faint">(âm {n.am})</span></span>)}</p>
-                : <p className="mt-2 text-fg-muted">Sách lịch không có ngày hợp việc này trong tháng.</p>}
+                : <p className="mt-2 text-fg-muted">{th === kq.thang[0] ? "Từ nay tới hết tháng sách lịch không còn ngày hợp việc này." : "Sách lịch không có ngày hợp việc này trong tháng."}</p>}
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <p className="text-sm font-medium text-fg">Nên làm trước</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-fg-muted">{kq.viec_lam.map((v) => <li key={v}>{v}</li>)}</ul>
-            </div>
+            {kq.viec_lam.length > 0 && (
+              <div>
+                <p className="text-sm font-medium text-fg">Nên làm trước</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-fg-muted">{kq.viec_lam.map((v) => <li key={v}>{v}</li>)}</ul>
+              </div>
+            )}
             {kq.nam_luu_y.length > 0 && (
               <div data-testid="kh-nam">
                 <p className="text-sm font-medium text-fg">Tập quán theo năm</p>

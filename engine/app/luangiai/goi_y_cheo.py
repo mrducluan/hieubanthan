@@ -280,7 +280,7 @@ def _the_bat_tu(h: HoSo, v: int) -> dict:
         return _chung("bat_tu")
     md, ch = _mau(m, v)
     cau = md.format(hinh_tuong=nc["hinh_tuong"], tinh_chat=_bo_cham(tc))
-    cau += " " + (m["than"].get(b["than"] or "", "") if b["than"] else m["thieu_gio_than"])
+    cau += " " + (m["than"].get(b["than"], "") if b["than"] else m["thieu_noi_sinh_than" if b["thieu"] == "noi_sinh" else "thieu_gio_than"])
     return _the("bat_tu", m["nhan"].format(can=_tn.ten("can", b["can"]), hanh=_tn.ten("hanh", b["hanh"])), cau, ch, m["cta"], True,
                 b["thieu"] if not b["than"] else None)
 

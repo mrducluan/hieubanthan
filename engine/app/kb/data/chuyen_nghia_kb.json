@@ -60,7 +60,7 @@
     },
     "tri_binh": {
       "ten_co": "Trị binh tập nghiệp — chỉnh đốn quân, luyện nghề",
-      "nghia": "Người xưa dùng giờ yên để gom quân, sắp lại hàng ngũ, tập luyện. Ngày nay là lúc sắp xếp lại bên trong: đội ngũ, quy trình, kỹ năng.",
+      "nghia": "Người xưa dùng phía cửa này để gom quân, sắp lại hàng ngũ, tập luyện. Ngày nay là lúc sắp xếp lại bên trong: đội ngũ, quy trình, kỹ năng.",
       "sach": {
         "han": "休門宜集萬事治兵習業",
         "am": "Hưu môn nghi tập vạn sự trị binh tập nghiệp",
@@ -91,7 +91,7 @@
     },
     "kien_quy": {
       "ten_co": "Kiến quý nhân, doanh tạo — gặp người trên, khởi dựng",
-      "nghia": "Người xưa chọn giờ này để gặp người có quyền, có của và bắt đầu dựng nhà cửa, công trình. Ngày nay là lúc gặp người có thể giúp mình và bắt đầu xây một việc lâu dài.",
+      "nghia": "Người xưa chọn phía cửa này để gặp người có quyền, có của và bắt đầu dựng nhà cửa, công trình. Ngày nay là lúc gặp người có thể giúp mình và bắt đầu xây một việc lâu dài.",
       "sach": {
         "han": "生門宜見人營造求財獲寶",
         "am": "Sinh môn nghi kiến nhân doanh tạo cầu tài hoạch bảo",
@@ -123,7 +123,7 @@
     },
     "ngu_liep": {
       "ten_co": "Ngư liệp bổ thảo — săn bắt, đuổi theo",
-      "nghia": "Người xưa dành giờ này cho việc săn, đánh bắt, đuổi theo kẻ bỏ trốn. Ngày nay là việc chạy theo một mục tiêu ngắn ngày và thu về phần của mình.",
+      "nghia": "Người xưa dành phía cửa này cho việc săn, đánh bắt, đuổi theo kẻ bỏ trốn. Ngày nay là việc chạy theo một mục tiêu ngắn ngày và thu về phần của mình.",
       "sach": {
         "han": "傷門宜漁獵捕討行逢盜賊",
         "am": "Thương môn nghi ngư liệp bổ thảo, hành phùng đạo tặc",
@@ -139,7 +139,7 @@
         "kinh_doanh": "Thu hồi công nợ, chạy doanh số ngắn ngày, chốt nốt các đơn còn treo.",
         "tien_bac": "Nhắc khoản người khác còn nợ, rà lại các khoản chi bị rò.",
         "ca_nhan": "Dọn các việc tồn đọng, làm dứt điểm một việc đã hẹn lâu.",
-        "suc_khoe": "Tập luyện cường độ cao vừa sức, khởi động kỹ trước khi tập."
+        "suc_khoe": "Tập môn vận động mạnh trong sức của mình, khởi động kỹ trước khi tập."
       },
       "tu_hien_dai": [
         "đòi nợ",
@@ -153,7 +153,7 @@
     },
     "an_phuc": {
       "ten_co": "Yêu già ẩn phục — chặn đường, mai phục",
-      "nghia": "Người xưa dùng giờ này để giấu quân, chặn đường đối phương. Ngày nay là lúc giữ kín, chuẩn bị trong im lặng và giữ chỗ đứng của mình.",
+      "nghia": "Người xưa dùng phía cửa này để giấu quân, chặn đường đối phương. Ngày nay là lúc giữ kín, chuẩn bị trong im lặng và giữ chỗ đứng của mình.",
       "sach": {
         "han": "杜門宜邀遮隱伏誅伐凶逆",
         "am": "Đỗ môn nghi yêu già ẩn phục, tru phạt hung nghịch",
@@ -182,7 +182,7 @@
     },
     "thuong_thu": {
       "ten_co": "Thượng thư, đột trận phá vây — dâng thư, phá vòng vây",
-      "nghia": "Người xưa dùng giờ này để dâng thư lên trên, cử sứ giả đi, và đánh thủng vòng vây. Ngày nay là lúc lên tiếng, trình bày, đưa sản phẩm ra công chúng và tìm lối thoát khi đang bế tắc.",
+      "nghia": "Người xưa dùng phía cửa này để dâng thư lên trên, cử sứ giả đi, và đánh thủng vòng vây. Ngày nay là lúc lên tiếng, trình bày, đưa sản phẩm ra công chúng và tìm lối thoát khi đang bế tắc.",
       "sach": {
         "han": "景門宜上書遣使突陣破圍",
         "am": "Cảnh môn nghi thượng thư khiển sứ, đột trận phá vi",
@@ -190,7 +190,7 @@
         "nhom": "B",
         "chu_de": "giay_to",
         "nguon": "ky_mon_co_kim_do_thu",
-        "ham_y": "Người xưa dặn việc lên tiếng phải có chuẩn bị; nên chú ý chuẩn bị số liệu và câu trả lời trước khi công bố.",
+        "ham_y": "Nên chú ý chuẩn bị số liệu và câu trả lời trước khi công bố.",
         "viec": "Viết ba ý chính muốn người nghe nhớ, đọc to một lần trước khi gửi.",
         "sat": true
       },
@@ -217,7 +217,7 @@
     },
     "dau_tung": {
       "ten_co": "Yểm bổ đấu tụng — bất ngờ, tranh tụng, tấn công",
-      "nghia": "Người xưa dành giờ này cho việc đánh úp, tranh cãi ở cửa quan. Ngày nay là lúc va chạm trực diện: cạnh tranh gay gắt, tranh chấp, xử lý việc gây xôn xao.",
+      "nghia": "Người xưa dành phía cửa này cho việc đánh úp, tranh cãi ở cửa quan. Ngày nay là lúc va chạm trực diện: cạnh tranh gay gắt, tranh chấp, xử lý việc gây xôn xao.",
       "sach": {
         "han": "驚門宜掩捕鬥訟攻擊驚恐",
         "am": "Kinh môn nghi yểm bổ đấu tụng công kích kinh khủng",
@@ -251,7 +251,7 @@
       "sach": {
         "han": "天柱宜屯兵自固隱跡埋形",
         "am": "Thiên Trụ nghi đồn binh tự cố, ẩn tích mai hình",
-        "y": "Giờ gặp sao Thiên Trụ hợp đóng quân giữ chắc chỗ mình, ẩn dấu vết.",
+        "y": "Giờ do sao Thiên Trụ làm chủ thì hợp đóng quân giữ chắc chỗ mình, ẩn dấu vết.",
         "nhom": "A",
         "chu_de": "tien_bac",
         "nguon": "ky_mon_co_kim_do_thu"
@@ -274,11 +274,11 @@
     },
     "gianh_lai": {
       "ten_co": "Xuất báo cừu — ra quân đòi lại",
-      "nghia": "Người xưa có giờ để ra quân lấy lại điều đã mất. Ngày nay là lúc làm lại việc từng hỏng, giành lại khách hay phần việc đã để mất — bằng việc làm tốt hơn, không nhắm vào người.",
+      "nghia": "Người xưa có giờ để ra quân tính lại mối thù cũ. Ngày nay là lúc làm lại việc từng hỏng, giành lại khách hay phần việc đã để mất — bằng việc làm tốt hơn, không nhắm vào người.",
       "sach": {
         "han": "天衝宜出報仇",
         "am": "Thiên Xung nghi xuất báo cừu",
-        "y": "Giờ gặp sao Thiên Xung hợp ra quân lấy lại điều đã mất.",
+        "y": "Giờ do sao Thiên Xung làm chủ thì hợp ra quân «báo cừu» — tính lại mối thù cũ.",
         "nhom": "A",
         "chu_de": "cong_viec",
         "nguon": "ky_mon_co_kim_do_thu"
@@ -299,7 +299,7 @@
     },
     "ket_thuc": {
       "ten_co": "Hành hình, điếu tống — xử phạt, tiễn đưa",
-      "nghia": "Người xưa dành giờ này cho việc xử phạt và việc tiễn đưa người đã khuất. Ngày nay là lúc khép lại: kết thúc việc đã hết đường, thanh lý, nói lời chia tay cho đàng hoàng.",
+      "nghia": "Người xưa dành phía cửa này cho việc xử phạt và việc tiễn đưa người đã khuất. Ngày nay là lúc khép lại: kết thúc việc đã hết đường, thanh lý, nói lời chia tay cho đàng hoàng.",
       "sach": {
         "han": "死門宜行刑誅戮弔死送葬",
         "am": "Tử môn nghi hành hình tru lục, điếu tử tống táng",
@@ -307,7 +307,7 @@
         "nhom": "B",
         "chu_de": "cong_viec",
         "nguon": "ky_mon_co_kim_do_thu",
-        "ham_y": "Nên chú ý đây là giờ của việc khép lại, không phải giờ để bắt đầu việc mới.",
+        "ham_y": "Nên chú ý đây là phía của việc khép lại, không phải phía để bắt đầu việc mới.",
         "viec": "Viết ra một việc cần khép lại cho gọn trong tuần này.",
         "sat": true
       },
@@ -327,7 +327,7 @@
     },
     "van_don": {
       "ten_co": "Vân Độn — ẩn trong mây, nhờ thế mềm",
-      "nghia": "Người xưa chọn thế Vân Độn để di chuyển kín đáo, nhờ ngoại lực hỗ trợ mà không phô trương. Ngày nay là lúc làm việc mềm mỏng, tìm người đỡ đầu hoặc thương lượng riêng.",
+      "nghia": "Sách xưa gọi Vân Độn là thế được mây che, dùng khi cầu mưa giúp mùa màng, dựng trại, rèn binh khí. Ngày nay là lúc làm việc kín tiếng, mềm mỏng, tìm người đỡ đằng sau hoặc thương lượng riêng.",
       "sach": {
         "han": "雲遁休開生與乙奇合奇地盤六辛",
         "am": "Vân Độn: Hưu Khai Sinh dữ Ất kỳ hợp kỳ, địa bàn lục Tân",
@@ -351,11 +351,11 @@
     },
     "phong_don": {
       "ten_co": "Phong Độn — thuận chiều gió mà đi",
-      "nghia": "Người xưa chọn thế Phong Độn để truyền tin nhanh và mở thế thuận đà. Ngày nay là lúc đẩy truyền thông, ra mắt nội dung hoặc mở lời kết nối.",
+      "nghia": "Sách xưa gọi Phong Độn là thế được gió thuận che, dùng khi dựng cờ, nghe hiệu lệnh và đợi gió. Ngày nay là lúc đẩy truyền thông, ra mắt nội dung hoặc mở lời kết nối.",
       "sach": {
         "han": "風遁休開生臨乙奇地盤巽四宮",
         "am": "Phong Độn: Hưu Khai Sinh lâm Ất kỳ, địa bàn Tốn tứ cung",
-        "y": "Phong Độn hình thành khi ba cửa tốt gặp Ất kỳ tại cung Tốn (Đông Nam).",
+        "y": "Phong Độn hình thành khi một trong ba cửa tốt gặp Ất kỳ tại cung Tốn (Đông Nam).",
         "nhom": "A",
         "chu_de": "cong_viec",
         "nguon": "ky_mon_phu_ung_tong_tong"
@@ -374,8 +374,8 @@
       ]
     },
     "phi_cung": {
-      "ten_co": "Thiên Ất Phi Cung — đổi thế tránh kẹt",
-      "nghia": "Người xưa gặp thế Phi Cung thì không đối đầu trực diện mà đổi phương án. Ngày nay là lúc kiểm tra lại kế hoạch dự phòng khi lịch trình hoặc đối tác dễ đổi ý.",
+      "ten_co": "Thiên Ất Phi Cung — giữ chắc, chưa ra quân",
+      "nghia": "Người xưa gặp thế Phi Cung thì giữ chắc chỗ mình, chưa ra quân, vì hai bên đều bất lợi. Ngày nay là lúc giữ điều đang có và chuẩn bị phương án dự phòng rồi mới đi tiếp.",
       "sach": {
         "han": "直符加六庚是也此時主客皆不利",
         "am": "Trực Phù gia Lục Canh thị dã, thử thời chủ khách giai bất lợi",
@@ -431,7 +431,7 @@
       "sach": {
         "han": "六庚加六己是也謂天上六庚加地下六己此時用兵主車破馬傷中道而止",
         "am": "Lục Canh gia Lục Kỷ thị dã, vị thiên thượng Lục Canh gia địa hạ Lục Kỷ, thử thời dụng binh chủ xa phá mã thương trung đạo nhi chỉ",
-        "y": "Sách ghi: Canh trên gặp Kỷ dưới (Canh thiên bàn rơi lên Kỷ địa bàn) là Hình Cách; giờ ấy dụng binh thì xe vỡ, ngựa hư, nửa đường phải dừng; sách dặn nhớ cẩn thận khi đi lại.",
+        "y": "Sách ghi: Canh trên gặp Kỷ dưới (Canh thiên bàn rơi lên Kỷ địa bàn) là Hình Cách; giờ ấy dụng binh thì xe vỡ, ngựa hư, nửa đường phải dừng.",
         "nhom": "B",
         "chu_de": "di_lai",
         "nguon": "ky_mon_phu_ung_tong_tong",

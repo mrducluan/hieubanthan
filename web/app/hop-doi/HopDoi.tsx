@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/khung/Lien";
 import { HeartHandshake, Send } from "lucide-react";
@@ -51,6 +51,13 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
   const dauCms = useDauCms(), c = useChu();
   const thangRef = useRef<HTMLInputElement>(null);
   const namRef = useRef<HTMLInputElement>(null);
+
+  // Link gợi mở mang sẵn quan hệ (vd /hop-doi?quan_he=dong_nghiep) → chọn đúng ô; mã lạ thì giữ mặc định.
+  useEffect(() => {
+    const ma = new URLSearchParams(window.location.search).get("quan_he");
+    const q = QUAN_HE.find((x) => x.ma === ma);
+    if (q) setQuanHe(q.ma);
+  }, []);
 
   // Lúc chờ hồ sơ vẫn có <h1> trong HTML phía máy chủ (SEO).
   if (hoSo === undefined) return <div className="mx-auto max-w-lg"><TieuDeTrang nho={c("dau.nhan_tren")} lon={c("dau.dang_tai")} /><KhungTai /></div>;

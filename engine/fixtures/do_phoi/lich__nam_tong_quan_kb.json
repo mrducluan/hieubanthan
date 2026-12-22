@@ -1,0 +1,244 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "lich",
+"cau": {
+"cuoi_hoi/cach_tinh": [
+3,
+0,
+0
+],
+"cuoi_hoi/muon_tuoi": [
+3,
+0,
+0
+],
+"cuoi_hoi/ranh_gioi": [
+3,
+0,
+0
+],
+"luu_y_chung": [
+1000,
+150,
+0
+],
+"quan_he_nam/binh/loi": [
+3,
+0,
+0
+],
+"quan_he_nam/hai/loi": [
+3,
+0,
+0
+],
+"quan_he_nam/hinh/loi": [
+2,
+0,
+0
+],
+"quan_he_nam/luc_hop/loi": [
+3,
+0,
+0
+],
+"quan_he_nam/tam_hop/loi": [
+36,
+0,
+0
+],
+"quan_he_nam/trung/loi": [
+14,
+0,
+0
+],
+"quan_he_nam/xung/loi": [
+33,
+0,
+0
+],
+"sinh_con/loi_nhom/binh": [
+3,
+0,
+0
+],
+"sinh_con/loi_nhom/hop": [
+3,
+0,
+0
+],
+"sinh_con/loi_nhom/luu_y": [
+3,
+0,
+0
+],
+"sinh_con/nap_am/bị khắc": [
+3,
+0,
+0
+],
+"sinh_con/nap_am/bị sinh": [
+3,
+0,
+0
+],
+"sinh_con/nap_am/khắc": [
+3,
+0,
+0
+],
+"sinh_con/nap_am/sinh": [
+3,
+0,
+0
+],
+"sinh_con/nhom/luu_y": [
+3,
+0,
+0
+],
+"sinh_con/ranh_gioi": [
+3,
+0,
+0
+],
+"tam_tai_loi": [
+28,
+0,
+0
+],
+"theo_tuoi/can/bi_khac": [
+35,
+11,
+0
+],
+"theo_tuoi/can/bi_sinh": [
+49,
+22,
+0
+],
+"theo_tuoi/can/binh_hoa": [
+14,
+0,
+0
+],
+"theo_tuoi/can/khac": [
+55,
+0,
+0
+],
+"theo_tuoi/can/ngu_hop": [
+9,
+0,
+0
+],
+"theo_tuoi/can/sinh": [
+38,
+0,
+0
+],
+"theo_tuoi/cau_can/bi_khac": [
+0,
+0,
+0
+],
+"theo_tuoi/cau_can/bi_sinh": [
+0,
+0,
+0
+],
+"theo_tuoi/cau_can/binh_hoa": [
+14,
+0,
+0
+],
+"theo_tuoi/cau_can/khac": [
+0,
+0,
+0
+],
+"theo_tuoi/cau_can/ngu_hop": [
+9,
+0,
+0
+],
+"theo_tuoi/cau_can/sinh": [
+0,
+0,
+0
+],
+"theo_tuoi/cau_can/trung": [
+7,
+0,
+0
+],
+"theo_tuoi/chi/hai": [
+25,
+0,
+0
+],
+"theo_tuoi/chi/hinh": [
+2,
+0,
+0
+],
+"theo_tuoi/chi/luc_hop": [
+8,
+0,
+0
+],
+"theo_tuoi/chi/tam_hop": [
+34,
+0,
+0
+],
+"theo_tuoi/chi/trung": [
+14,
+0,
+0
+],
+"theo_tuoi/chi/xung": [
+33,
+0,
+0
+],
+"theo_tuoi/nap_am/bình hoà": [
+73,
+22,
+0
+],
+"theo_tuoi/nap_am/bị khắc": [
+57,
+0,
+0
+],
+"theo_tuoi/nap_am/bị sinh": [
+19,
+0,
+0
+],
+"theo_tuoi/nap_am/khắc": [
+29,
+11,
+0
+],
+"theo_tuoi/nap_am/sinh": [
+22,
+0,
+0
+],
+"theo_tuoi/ranh_gioi": [
+200,
+33,
+0
+],
+"theo_tuoi/tu_hoa": [
+200,
+33,
+0
+]
+},
+"ngan": 17,
+"so_la": 1000,
+"so_tre": 150
+}

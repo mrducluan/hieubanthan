@@ -68,6 +68,21 @@ def _cach_ra(c: dict) -> dict:
             **({"ky": c["ky"]} if c.get("ky") else {}), "sach": kb.loi_sach(m.get("sach")), "han": m.get("han")}
 
 
+def _vuong(cach: list[dict], cach_gio: list[dict]) -> tuple[str, str] | None:
+    """Vì sao một hướng bị hạ mức: ("vuong", tên) = thế vướng của chính hướng ấy; ("gio", tên) = thế của cả giờ; None = không vướng."""
+    for pham_vi, ds in (("vuong", [c for c in cach if c["loai"] == "hung"]), ("gio", [c for c in cach_gio if c["ma"] in GIO_CHAM])):
+        if ds:
+            return pham_vi, kb.phan("cach")[ds[0]["ma"]]["ten"]
+    return None
+
+
+def _ha_loi_khen(vuong: tuple[str, str] | None, cua: str) -> dict:
+    """Lời của một thế tốt nằm ở hướng KHÔNG thuận: nói đúng nguyên nhân, không giữ câu khen / việc nên làm của thế."""
+    if vuong:
+        return {"loi": kb.mau(f"the_tot_{vuong[0]}").format(vuong=vuong[1]), "nen": kb.mau("the_tot_nen")}
+    return {"loi": kb.mau("the_tot_cua").format(cua=cua), "nen": kb.mau("the_tot_nen_cua")}
+
+
 PHUONG = tuple(km.QUE[k][1] for k in THU_TU_HUONG)
 
 
@@ -104,6 +119,10 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         if tran and muc == "thuan":
             muc = "binh"
         noi_bat = muc == "thuan" and bool(cat)
+        vuong = _vuong(tai, cach_gio)
+        # cửa không phải cửa tốt thì chính cửa giữ hướng ở mức thấp — chỉ nói tới thế của cả giờ khi cửa tốt
+        vi = vuong if vuong and (vuong[0] == "vuong" or cua["loai"] == "cat") else None
+        ha = {} if muc == "thuan" else _ha_loi_khen(vi, cua["ten"])
         can_cu = [L("ky_mon.can_cu_cua", "Cửa {cua} ({cua_han}, hành {hanh}) · sao {sao} ({sao_han}) · thần {than} ({than_han})",
                     cua=cua["ten"], cua_han=cua["han"], hanh=tn.ten("hanh", cua["hanh"]), sao=sao["ten"], sao_han=sao["han"],
                     than=than["ten"], than_han=than["han"]),
@@ -120,7 +139,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
                     "kem_cam": bool(o.get("kem_cam")), "sach": kb.loi_sach(sao.get("sach"))},
             "than": {"ma": o["than_ma"], "ten": than["ten"], "tom": than["tom"], "loi": than["loi"], "sach": kb.loi_sach(than.get("sach"))},
             "ky": [x for x in (o["thien_ban"], o.get("thien_ban_ky")) if x in kc.KY],
-            "cach": [_cach_ra(c) for c in cat + hung],
+            "cach": [_cach_ra(c) | ha for c in cat] + [_cach_ra(c) for c in hung],
             "hop_viec": [] if muc == "cham" else [ma for ma, v in kb.phan("viec").items() if ma_cua in v["cua"]],
             "tom": kb.mau("huong_thuan").format(phuong=_h(o["phuong"]), cua=cua["ten"], tom=cua["tom"].lower()),
             "can_cu": can_cu,
@@ -134,6 +153,9 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
             # Vân / Phong Độn đã nằm trong danh sách cách của hướng (calc/ky_mon_cach, cùng điều kiện) → không hiện hai lần.
             da_co = {c["ma"] for c in muc_huong["cach"]}
             cd = [x for x in cd if x["ma"] not in da_co]
+            if vuong:         # cửa đã nằm trong điều kiện của từng độn → chỉ hạ lời khi hướng hoặc cả giờ đang vướng
+                thay = " ".join(_ha_loi_khen(vuong, cua["ten"]).values())
+                cd = [{**x, "nghia_doi_thuong": thay, "mat_tich_cuc": thay} for x in cd]    # web cũ còn in mat_tich_cuc
             if cd:
                 muc_huong["cuu_don"] = cd
         huong.append(muc_huong)
@@ -214,9 +236,10 @@ def _doc_viec(doc: dict, viec: str) -> dict:
         loi = kb.mau("viec_co").format(dong_tu=v["dong_tu"], gio=_g(g["chi"]), khung=g["khung"], phuong=_h(h["phuong"]),
                                        cua=h["cua"]["ten"], kem=kem)
     else:
-        vuong = next((c["ten"] for c in h["cach"] if c["loai"] == "hung"), None) \
-            or next((c["ten"] for c in doc["cach_gio"]), L("ky_mon.gio_cham_ten", "giờ chậm"))
-        loi = kb.mau("viec_binh").format(gio=_g(g["chi"]), khung=g["khung"], cua=h["cua"]["ten"], phuong=_h(h["phuong"]), vuong=vuong)
+        vuong = _vuong(h["cach"], doc["cach_gio"])
+        mau = {"vuong": "viec_binh", "gio": "viec_binh_gio"}[vuong[0]] if vuong else "viec_vua"
+        loi = kb.mau(mau).format(gio=_g(g["chi"]), khung=g["khung"], cua=h["cua"]["ten"], phuong=_h(h["phuong"]),
+                                 vuong=vuong[1] if vuong else "")
     return {**ra, "co": h["muc"] == "thuan", "phuong": h["phuong"], "cung": h["cung"], "muc": h["muc"], "loi": loi}
 
 
@@ -280,6 +303,7 @@ def danh_muc() -> dict:
         "viec": [{"ma": ma, "ten": v["ten"], "mo_ta": v["mo_ta"], "linh_vuc": v.get("linh_vuc")} for ma, v in kb.phan("viec").items()],
         # Lời sách xưa (ra quân, giữ thành, săn bắt, dâng thư…) đọc cho đời sống ngày nay — trang giải nghĩa dựng ở máy chủ.
         "chuyen_nghia": [cn.doc(ma) for ma in cn.khai_niem()], "linh_vuc": cn.linh_vuc(),
+        "ranh_gioi_suc_khoe": cn.ranh_gioi("suc_khoe"),          # SK-1: danh mục có dòng "Sức khoẻ: …"
         "sao_chung": kb.loi_sach(kb.phan("sao_chung")), "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi"),
         "cau_ket": kb.cau_ket([m.get("sach") for n in ("cua", "sao", "than", "cach") for m in kb.phan(n).values()]
                               + [kb.phan("sao_chung")] + [m.get("sach") for m in cn.khai_niem().values()]),

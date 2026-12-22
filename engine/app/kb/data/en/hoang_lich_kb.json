@@ -61,8 +61,8 @@
    "ten_goc": "Xietu (thanking the earth)"
   },
   "出火": {
-   "ten": "Moving the stove or altar",
-   "nghia": "moving the stove or the altar to a temporary place"
+   "ten": "Moving the altar",
+   "nghia": "carrying the incense bowl and the altar to a temporary place before repairs or a move"
   },
   "雕刻": {
    "ten": "Carving",
@@ -676,7 +676,7 @@
   "执": {
    "ten": "Zhi (Initiate)",
    "y": "holding on",
-   "hop": "building and repairs, planting, starting to pursue a goal",
+   "hop": "building and repairs, planting, pest control",
    "tranh": "moving, traveling"
   },
   "破": {
@@ -1457,7 +1457,7 @@
   "北": "North",
   "仓库": "storeroom",
   "厨灶": "kitchen",
-  "房床": "bed in the bedroom",
+  "房床": "bedroom, bed",
   "碓磨": "mortar and mill",
   "门房": "bedroom door",
   "床仓": "bed, storeroom"

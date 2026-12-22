@@ -16,7 +16,7 @@
     },
     "xung": {
       "nhan": "The {chi_thang} month clashes with your {chi_tuoi} sign",
-      "loi": "Folk tradition advises slowing down a beat on big matters this month: read paperwork carefully, do not rush to sign, keep the peace at home."
+      "loi": "Folk tradition advises slowing down a beat on big matters this month: leave extra time, ask one more person you trust, keep the peace at home."
     },
     "hinh": {
       "nhan": "The {chi_thang} month is in punishment with your {chi_tuoi} sign",
@@ -28,7 +28,7 @@
     },
     "binh": {
       "nhan": "The {chi_thang} month and your {chi_tuoi} sign: neutral",
-      "loi": "Neither a match nor a clash by the zodiac. Follow your own plan for the month."
+      "loi": "By the zodiac, this month neither matches nor clashes with your sign, so there is nothing special to watch for."
     }
   },
   "phong_thuy": {
@@ -39,23 +39,26 @@
     },
     "goc_hop": "The {phuong} corner of your home is both a direction that suits you and the spot this month's good star visits ({y}). It is a good place for your desk, a reading chair or anything that needs focus.",
     "goc_tot": "This month's good star ({y}) visits the {phuong} corner. Keeping that corner bright, airy and tidy is enough.",
+    "goc_hop_ngan": "This month's corner for you: {phuong}.",
+    "goc_tot_ngan": "This month's good star is in the {phuong} corner.",
     "goc_yen": "Keep the {phuong} corner quiet this month: no drilling, no piling up heavy things, keep it tidy.",
     "goc_yen_hai": "Keep the {a} and {b} corners quiet this month: no drilling, no piling up heavy things, keep them tidy.",
     "thieu_gioi": "Add your gender to your profile to see which corner of your home suits you each month.",
-    "nam_goc_hop": "In {nam}, the {phuong} corner of your home is both a direction that suits you and the spot the year's good star visits ({y}). It is the place worth putting your desk, bed or study corner for the whole year.",
+    "nam_goc_hop": "In {nam}, the {phuong} corner of your home is both a direction that suits you and the spot the year's good star visits ({y}). It is the place worth putting your desk, bed or study corner for the whole year; in months when that corner should stay quiet, just avoid drilling or adding heavy furniture there.",
     "nam_goc_tot": "In {nam}, the year's good star ({y}) visits the {phuong} corner. Keep that corner bright, airy and tidy all year.",
     "nam_can_cu": "Yearly stars for {nam} by Xuan Kong ({tam} in the center){chi_tiet}; Kua {quai} from your birth year and gender (Eight Mansions)."
   },
   "ngay_dep": {
     "loi": "Good days to start things this month that do not clash with your sign: {ds}.",
     "khong_co": "No day this month fully suits starting something for your sign — move big plans to next month or check the Good Days page carefully.",
+    "khong_con": "No remaining day this month fully suits starting something for your sign — move big plans to next month or check the Good Days page carefully.",
     "can_cu": "Almanac: days with \"opening a business\" in the Good-for list and not in the Avoid list, a favorable day officer, no clash with your sign, and no folk taboo day."
   },
   "noi_bat": {
     "tieu_de": "Months where the most readings agree it is favorable: {ds}",
-    "loi": "Over the next 12 months, these are the months where several readings agree it is favorable ({ly_do}). Good to keep for something you want to start or close.",
+    "loi": "Over the next 12 months, this is when several readings agree it is favorable ({ly_do}). Good to keep for something you want to start or close.",
     "di_cham_tieu_de": "Months to slow down a beat: {ds}",
-    "di_cham_loi": "In these months several readings agree on caution ({ly_do}). Prepare big plans more carefully and leave extra time.",
+    "di_cham_loi": "This is when several readings agree on caution ({ly_do}). Prepare big plans more carefully and leave extra time.",
     "can_cu": "Counted from each layer already worked out: zodiac match with your sign, the month's good star in a corner that suits you, and the month's Zi Wei / BaZi level. Not a score."
   },
   "ten_lop": {

@@ -52,6 +52,8 @@
     "nhan_hac": "Inauspicious day · Day Officer {truc}",
     "dep": "The almanac marks a good day — suited to {hop}.",
     "binh": "Day Officer {truc} suits {hop}.",
+    "dep_tre": "The almanac marks a good day — a nice one to start a new activity or go out with the family.",
+    "binh_tre": "Day Officer {truc}: schoolwork and play go ahead as usual.",
     "hoan": "The almanac advises moving big matters to another day; everyday tasks can go ahead as usual.",
     "kieng": "Folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
     "nen": "Day Officer {truc}: the almanac only recommends what is listed under Favorable for this day; other big matters can wait for another day."
@@ -81,7 +83,7 @@
    "lech": "Calendar and zodiac sign point in different directions — small tasks are fine, pick another day for big ones.",
    "cham": "A day to take it slowly: move big matters if you can, everyday tasks can go ahead as usual.",
    "kieng": "Folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
-   "vuong": "Today's relation with your zodiac sign is {ten} — everyday tasks are fine; where harmony matters, keep your words gentle."
+   "vuong": "For your zodiac sign, this day is marked “{ten}” — everyday tasks are fine; where harmony matters, keep your words gentle."
   },
   "moc": {
    "mung_1": "Lunar month {thang}, day 1",

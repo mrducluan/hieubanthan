@@ -1,0 +1,469 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "hom_nay",
+"cau": {
+"mang/bat_tu/cau_hoi/0": [
+276,
+32,
+0
+],
+"mang/bat_tu/cau_hoi/1": [
+283,
+50,
+0
+],
+"mang/bat_tu/cau_hoi/2": [
+290,
+37,
+0
+],
+"mang/bat_tu/chung/cau": [
+88,
+18,
+0
+],
+"mang/bat_tu/chung/cau_hoi": [
+88,
+18,
+0
+],
+"mang/bat_tu/mo_dau/0": [
+269,
+47,
+0
+],
+"mang/bat_tu/mo_dau/1": [
+391,
+60,
+0
+],
+"mang/bat_tu/mo_dau/2": [
+277,
+30,
+0
+],
+"mang/bat_tu/than/nhược": [
+286,
+35,
+0
+],
+"mang/bat_tu/than/trung hoà": [
+132,
+17,
+0
+],
+"mang/bat_tu/than/vượng": [
+148,
+25,
+0
+],
+"mang/bat_tu/thieu_gio_than": [
+283,
+42,
+0
+],
+"mang/bat_tu/thieu_noi_sinh_than": [
+283,
+42,
+0
+],
+"mang/chiem_tinh/cau_hoi/0": [
+314,
+39,
+0
+],
+"mang/chiem_tinh/cau_hoi/1": [
+349,
+56,
+0
+],
+"mang/chiem_tinh/cau_hoi/2": [
+177,
+22,
+0
+],
+"mang/chiem_tinh/chung/cau": [
+87,
+19,
+0
+],
+"mang/chiem_tinh/chung/cau_hoi": [
+87,
+19,
+0
+],
+"mang/chiem_tinh/cta": [
+840,
+117,
+0
+],
+"mang/chiem_tinh/mo_dau/0": [
+254,
+38,
+0
+],
+"mang/chiem_tinh/mo_dau/1": [
+243,
+29,
+0
+],
+"mang/chiem_tinh/mo_dau/2": [
+173,
+28,
+0
+],
+"mang/chiem_tinh/mo_dau/3": [
+170,
+22,
+0
+],
+"mang/chiem_tinh/thieu_gio/cau": [
+11,
+3,
+0
+],
+"mang/chiem_tinh/thieu_gio/cau_hoi": [
+11,
+3,
+0
+],
+"mang/chiem_tinh/thieu_gio/cta": [
+11,
+3,
+0
+],
+"mang/hom_nay/cau_hoi/0": [
+285,
+24,
+0
+],
+"mang/hom_nay/cau_hoi/1": [
+278,
+50,
+0
+],
+"mang/hom_nay/cau_hoi/2": [
+286,
+46,
+0
+],
+"mang/hom_nay/chung/cau": [
+88,
+17,
+0
+],
+"mang/hom_nay/chung/cau_hoi": [
+88,
+17,
+0
+],
+"mang/hom_nay/mo_dau/0": [
+263,
+34,
+0
+],
+"mang/hom_nay/mo_dau/1": [
+306,
+55,
+0
+],
+"mang/hom_nay/mo_dau/2": [
+280,
+31,
+0
+],
+"mang/hop_doi/cau_hoi/0": [
+283,
+28,
+0
+],
+"mang/hop_doi/cau_hoi/1": [
+285,
+56,
+0
+],
+"mang/hop_doi/cau_hoi/2": [
+269,
+37,
+0
+],
+"mang/hop_doi/chung/cau": [
+100,
+21,
+0
+],
+"mang/hop_doi/chung/cau_hoi": [
+100,
+21,
+0
+],
+"mang/hop_doi/mo_dau/0": [
+0,
+0,
+0
+],
+"mang/hop_doi/mo_dau/1": [
+0,
+0,
+0
+],
+"mang/hop_doi/mo_dau/2": [
+271,
+24,
+0
+],
+"mang/hop_doi/nhan": [
+0,
+0,
+0
+],
+"mang/kinh_dich/cau_hoi/0": [
+311,
+37,
+0
+],
+"mang/kinh_dich/cau_hoi/1": [
+306,
+50,
+0
+],
+"mang/kinh_dich/cau_hoi/2": [
+320,
+50,
+0
+],
+"mang/kinh_dich/chung/cau": [
+0,
+0,
+0
+],
+"mang/kinh_dich/chung/cau_hoi": [
+0,
+0,
+0
+],
+"mang/kinh_dich/cta": [
+937,
+137,
+0
+],
+"mang/kinh_dich/mo_dau/0": [
+304,
+46,
+0
+],
+"mang/kinh_dich/mo_dau/1": [
+321,
+52,
+0
+],
+"mang/kinh_dich/mo_dau/2": [
+312,
+39,
+0
+],
+"mang/phong_thuy/cau_hoi/0": [
+280,
+34,
+0
+],
+"mang/phong_thuy/cau_hoi/1": [
+270,
+50,
+0
+],
+"mang/phong_thuy/cau_hoi/2": [
+287,
+41,
+0
+],
+"mang/phong_thuy/chung/cau": [
+100,
+21,
+0
+],
+"mang/phong_thuy/chung/cau_hoi": [
+100,
+21,
+0
+],
+"mang/phong_thuy/mo_dau/0": [
+267,
+47,
+0
+],
+"mang/phong_thuy/mo_dau/1": [
+300,
+48,
+0
+],
+"mang/phong_thuy/mo_dau/2": [
+270,
+30,
+0
+],
+"mang/phong_thuy/nhan": [
+0,
+0,
+0
+],
+"mang/phong_thuy/thieu_gioi_tinh/cau": [
+0,
+0,
+0
+],
+"mang/phong_thuy/thieu_gioi_tinh/cau_hoi": [
+0,
+0,
+0
+],
+"mang/than_so/cau_hoi/0": [
+267,
+35,
+0
+],
+"mang/than_so/cau_hoi/1": [
+278,
+49,
+0
+],
+"mang/than_so/cau_hoi/2": [
+305,
+38,
+0
+],
+"mang/than_so/chung/cau": [
+87,
+19,
+0
+],
+"mang/than_so/chung/cau_hoi": [
+87,
+19,
+0
+],
+"mang/than_so/cta": [
+850,
+122,
+0
+],
+"mang/than_so/mo_dau/0": [
+292,
+58,
+0
+],
+"mang/than_so/mo_dau/1": [
+297,
+38,
+0
+],
+"mang/than_so/mo_dau/2": [
+261,
+26,
+0
+],
+"mang/tu_vi/cau_hoi/0": [
+181,
+23,
+0
+],
+"mang/tu_vi/cau_hoi/1": [
+190,
+37,
+0
+],
+"mang/tu_vi/cau_hoi/2": [
+187,
+21,
+0
+],
+"mang/tu_vi/chung/cau": [
+100,
+21,
+0
+],
+"mang/tu_vi/chung/cau_hoi": [
+100,
+21,
+0
+],
+"mang/tu_vi/chung/cta": [
+100,
+21,
+0
+],
+"mang/tu_vi/mo_dau/0": [
+185,
+35,
+0
+],
+"mang/tu_vi/mo_dau/1": [
+191,
+26,
+0
+],
+"mang/tu_vi/mo_dau/2": [
+182,
+20,
+0
+],
+"mang/tu_vi/thieu_gio/cau": [
+279,
+44,
+0
+],
+"mang/tu_vi/thieu_gio/cau_hoi": [
+279,
+44,
+0
+],
+"mang/tu_vi/thieu_noi_sinh/cau": [
+0,
+0,
+0
+],
+"mang/xem_ngay/cau_hoi/0": [
+321,
+37,
+0
+],
+"mang/xem_ngay/cau_hoi/1": [
+305,
+57,
+0
+],
+"mang/xem_ngay/cau_hoi/2": [
+311,
+45,
+0
+],
+"mang/xem_ngay/chung/cau": [
+0,
+0,
+0
+],
+"mang/xem_ngay/mo_dau/0": [
+288,
+37,
+0
+],
+"mang/xem_ngay/mo_dau/1": [
+330,
+60,
+0
+],
+"mang/xem_ngay/mo_dau/2": [
+319,
+42,
+0
+],
+"mang/xem_ngay/nhan": [
+937,
+139,
+0
+]
+},
+"ngan": 54,
+"so_la": 1000,
+"so_tre": 150
+}

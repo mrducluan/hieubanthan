@@ -5,15 +5,15 @@
   "than_so": {
    "ten": "Numerology",
    "nhan": "Life Path {so}",
-   "cta": "See your 4 numbers",
+   "cta": "See your numerology reading",
    "mo_dau": [
     "Your birth date adds up to {so} — {tu_khoa}. One trait people with this number often have: {net}.",
     "Your Life Path number is {so}. Numerology books often describe people with this number like this: {net}.",
-    "{so} is the number you carry from your birth date. What people who know you notice first: {net}."
+    "{so} is the number you carry from your birth date. A strength often linked with it: {net}."
    ],
    "cau_hoi": [
     "But {so} also has a trait it keeps well hidden — can you guess what it is?",
-    "Are the other three numbers in your name pulling the same way, or the opposite?",
+    "Do the numbers in your name pull the same way as your birth date number, or against it?",
     "Which year of your 9-year cycle are you in this year?"
    ],
    "chung": {
@@ -29,7 +29,7 @@
    "cta": "See your Zi Wei chart",
    "mo_dau": [
     "The chart drawn from your birth time points to one trait in particular: {net}",
-    "Reading your chart, the first thing that stands out is how you stand among other people: {net}",
+    "Reading your chart, the first thing that stands out is your character: {net}",
     "Your birth time sketches out a rather distinctive trait: {net}"
    ],
    "cau_hoi": [
@@ -48,7 +48,7 @@
     "cta": "Add your birth time"
    },
    "thieu_noi_sinh": {
-    "cau": "People born before mid-1975 need a place of birth, because North and South Vietnam set their clocks differently then — one hour can change the whole chart.",
+    "cau": "People born before mid-1975 need a place of birth, because for some years North and South Vietnam set their clocks differently — one hour can change the whole chart.",
     "cau_hoi": "Which province were you born in?",
     "cta": "Add your place of birth"
    }
@@ -68,6 +68,7 @@
     "trung hoà": "Your own strength is moderate: you can manage alone, and you don't mind asking for help either."
    },
    "thieu_gio_than": "Add your birth time to see whether your own strength runs deep or thin.",
+   "thieu_noi_sinh_than": "Add your place of birth to see whether your own strength runs deep or thin.",
    "cau_hoi": [
     "Which element are you short of, and which habit would add just enough of it?",
     "Is this ten-year period better for pushing ahead or for holding steady?",
@@ -94,12 +95,12 @@
     "Which side of the house is your kitchen on?"
    ],
    "chung": {
-    "cau": "Each person suits four different house directions, worked out from birth year and gender — placing your desk, bed and door by them is the easiest place to start.",
+    "cau": "Each person suits four of the eight directions, worked out from birth year and gender — turning your desk and the head of your bed that way is the easiest place to start.",
     "cau_hoi": "Which four directions suit you?",
     "cta": "Enter your birth year to see"
    },
    "thieu_gioi_tinh": {
-    "cau": "Favorable directions depend on birth year and gender — in the same year, men and women suit different directions.",
+    "cau": "Favorable directions depend on birth year and gender — men and women born in the same year may suit different directions.",
     "cau_hoi": "Add your gender to see which direction suits you best?",
     "cta": "Add your gender"
    }
@@ -137,7 +138,7 @@
    ],
    "cau_hoi": [
     "Where was the Moon that day, and what does it say about your private emotional rhythm?",
-    "With your birth time and place added, how does your rising horizon color the picture?",
+    "With your birth time and place added, what more would your birth chart tell you?",
     "Placed beside your Eastern chart, where do the two portraits echo each other?"
    ],
    "chung": {
@@ -157,7 +158,7 @@
    "cta": "See who you match with",
    "mo_dau": [
     "A Life Path {so} in love: {net}",
-    "A {so} like you usually gets on well with {net_nho}",
+    "People with Life Path {so} usually get on well with {net_nho}",
     "What a Life Path {so} needs from the person beside them: {net_nho}"
    ],
    "cau_hoi": [
@@ -197,7 +198,7 @@
    "cta": "Find a good day",
    "mo_dau": [
     "Today has {so_gio} good hours. The first good hour from the morning is {khung} — a good time to start something you want to go smoothly.",
-    "Need to schedule something important today? {khung} is the earliest good hour of the day.",
+    "Need to schedule something important today? Counting from the morning, {khung} is the first good hour.",
     "By the almanac, {khung} this morning is a good hour; the whole day has {so_gio} slots like it."
    ],
    "cau_hoi": [

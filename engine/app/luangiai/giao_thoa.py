@@ -4,7 +4,9 @@
 Ý lấy từ Tier 2 của tài liệu Drive (Hybrid Two-Tier: người dùng bấm "Đúng với mình" ≥ 2 hộp → hệ thống dệt "điểm giao thoa"),
 làm TẤT ĐỊNH thay vì LLM + Apache AGE: đầu vào CHỈ là MÃ hộp đã bấm (`ds.*`, do engine sinh) và kết quả đúng / chưa đúng.
 Từ mã suy môn · chương · mảng đời · mức (mã mang sẵn `thuan / can_bang / can_chu_dong`), rồi ghép theo ba luật:
-  A. cùng MẢNG đời, ≥ 2 MÔN cùng được xác nhận → hộp "cùng nói trúng" (mức chung nếu trùng, "mỗi cách một mặt" nếu khác);
+  A. cùng MẢNG đời, ≥ 2 MÔN ĐỘC LẬP cùng được xác nhận → hộp "cùng nói trúng" (mức chung chỉ khi MỌI môn đều mang đúng
+     một mức ấy; "mỗi cách một mặt" chỉ khi ≥ 2 môn mang mức khác nhau; còn lại không nói mức). Chân dung tổng hợp và Thời
+     gian tới ghép từ chính Tử vi / Bát tự / Nhân tướng nên không đếm là một cách xem riêng;
   B. cùng MÔN, ≥ 2 mảng cùng mức thuận / cần chủ động được xác nhận → hộp "nhịp chung";
   C. một mảng vừa có Đúng vừa có Chưa đúng → một hộp "chỗ chưa khớp" — không lặp nét đã phủ nhận.
 Không điểm số, không câu chữ người dùng, không lưu; lời ở KB `giao_thoa_kb.json` (+ bản phủ `en/`). Không đổi mức môn nào.
@@ -37,6 +39,7 @@ _CHUONG_MANG = {
     "tra_loi": "cau_hoi", "cau_chuyen": "cau_hoi", "tung_la": "cau_hoi", "dong_chay": "cau_hoi", "ben_trong": "cau_hoi",
     "viec": "cau_hoi", "thoi_diem": "cau_hoi",
 }
+_MON_GHEP = {"chan_dung", "tgt"}          # bài ghép từ các môn khác — không phải một cách nhìn độc lập (luật A không đếm)
 _MANG_CA_MON = {"kinhdich": "cau_hoi", "tarot": "cau_hoi", "tgt": "nam_nay"}
 _LOAI = {"thuan": "diem_manh", "can_chu_dong": "luu_y", "can_bang": "loi_khuyen", "hon_hop": "loi_khuyen", "khong_ro": "loi_khuyen"}
 
@@ -82,6 +85,14 @@ def _hop_dem(mon: str, n: int) -> str:
     return _dien(kb()["mau"]["hop_dem"], mon=_ten_mon(mon), n=n)
 
 
+def _can_cu(ds: list[dict]) -> str:
+    """Căn cứ đọc được: "{môn}: {mảng} — {mức}" từng hộp (bỏ dòng trùng), không in mã nội bộ."""
+    k = kb()["mau"]
+    dong = [_dien(k["can_cu_hop"] if x["muc"] else k["can_cu_hop_khong_muc"], mon=_ten_mon(x["mon"]), mang=_mang(x["mang"])["ten"],
+                  muc=kb()["muc"].get(x["muc"], "")) for x in ds]
+    return _dien(k["can_cu"], ds="; ".join(dict.fromkeys(dong)))
+
+
 def lap(phieu: list[dict], *, ca_nhan: dict | None = None, trong_so: dict | None = None) -> dict:
     """`phieu` = [{ma, ket_qua: dung|chua_dung}] của phiên đang đọc; `ca_nhan` = phiếu đã lưu của chính người xem (web gửi khi
     đăng nhập) — phiên thắng khi trùng mã. Trả gói đọc khuôn `doi_song_1` một chương-không-tên: hop + tom_tat + cau_tu_soi."""
@@ -114,26 +125,26 @@ def lap(phieu: list[dict], *, ca_nhan: dict | None = None, trong_so: dict | None
 
     # ---- A. cùng mảng, nhiều môn
     for mang in sorted(theo_mang, key=lambda k: list(kb()["mang"]).index(k) if k in kb()["mang"] else 99):
-        ds = theo_mang[mang]
+        ds = [x for x in theo_mang[mang] if x["mon"] not in _MON_GHEP]
         mons = sorted({x["mon"] for x in ds}, key=lambda m: list(kb()["mon"]).index(m) if m in kb()["mon"] else 99)
         if len(mons) < 2:
             continue
-        mucs = sorted({x["muc"] for x in ds if x["muc"]}, key=MUC.index)
-        if len(mucs) == 1:
-            khoa, muc_hop = mucs[0], mucs[0]
-        elif len(mucs) > 1:
+        muc_mon = {m: sorted({x["muc"] for x in ds if x["mon"] == m and x["muc"]}, key=MUC.index) for m in mons}
+        co_muc = [v for v in muc_mon.values() if v]
+        if len(co_muc) == len(mons) and all(v == co_muc[0] and len(v) == 1 for v in co_muc):
+            khoa = muc_hop = co_muc[0][0]
+        elif len(co_muc) >= 2 and any(v != co_muc[0] for v in co_muc):
             khoa, muc_hop = "hon_hop", None
         else:
             khoa, muc_hop = "khong_ro", None
         mau = kbm["cung_mang"][khoa]
         mg = _mang(mang)
         ten_mon = [_ten_mon(m) for m in mons]
-        ds_muc = danh_sach([f"{_ten_mon(m)} {kb()['muc'][x]}" for m in mons
-                            for x in sorted({y['muc'] for y in ds if y['mon'] == m and y['muc']}, key=MUC.index)])
+        ds_muc = "; ".join(f"{_ten_mon(m)} {danh_sach([kb()['muc'][x] for x in v])}" for m, v in muc_mon.items() if v)
         slot = {"mang": mg["ten"], "ngan": mg["ngan"], "noi": danh_sach(ten_mon), "so": len(mons), "ds": ds_muc}
         h = kh.hop(_LOAI[khoa], _dien(mau["tieu_de"], **slot), _dien(mau["noi_dung"], **slot), huong_xu_ly=_dien(mau["huong_xu_ly"], **slot),
                    ma=kh.ma_mau(MO_DUN, mang, "mon", khoa, str(len(mons))), muc=muc_hop,
-                   can_cu=[_dien(kbm["can_cu"], ds="; ".join(x["ma"] for x in ds))], phai=PHAI)
+                   can_cu=[_can_cu(ds)], phai=PHAI)
         hop.append(h)
         mang_gap.append(mg["ten"])
         ra["mang"].append({"ma": mang, "ten": mg["ten"], "mon": mons, "muc": muc_hop or khoa})
@@ -150,7 +161,7 @@ def lap(phieu: list[dict], *, ca_nhan: dict | None = None, trong_so: dict | None
         slot = {"mon": _ten_mon(mon), "ds": danh_sach([_mang(m)["ngan"] for m in mangs]), "muc": kb()["muc"][muc]}
         hop.append(kh.hop(_LOAI[muc], _dien(mau["tieu_de"], **slot), _dien(mau["noi_dung"], **slot), huong_xu_ly=_dien(mau["huong_xu_ly"], **slot),
                           ma=kh.ma_mau(MO_DUN, mon, "mang", muc, str(len(mangs))), muc=muc,
-                          can_cu=[_dien(kbm["can_cu"], ds="; ".join(x["ma"] for x in mangs.values()))], phai=PHAI))
+                          can_cu=[_can_cu(list(mangs.values()))], phai=PHAI))
 
     # ---- C. mảng vừa đúng vừa chưa đúng → một câu, không lặp nét đã phủ nhận
     for mang in sorted(set(theo_mang) & set(chua_theo_mang)):
@@ -162,11 +173,13 @@ def lap(phieu: list[dict], *, ca_nhan: dict | None = None, trong_so: dict | None
         for x in chua_theo_mang[mang]:
             dem_c[x["mon"]] += 1
         mau = kbm["lech"]
+        cung_mon = len(set(dem_d) | set(dem_c)) == 1          # một môn vừa đúng vừa chưa: không gọi tên nó ở cả hai vế
         slot = {"mang": mg["ten"], "ngan": mg["ngan"], "noi_dung_dung": danh_sach([_hop_dem(m, n) for m, n in sorted(dem_d.items())]),
-                "noi_dung_sai": danh_sach([_hop_dem(m, n) for m, n in sorted(dem_c.items())])}
-        hop.append(kh.hop("loi_khuyen", _dien(mau["tieu_de"], **slot), _dien(mau["noi_dung"], **slot), huong_xu_ly=_dien(mau["huong_xu_ly"], **slot),
+                "noi_dung_sai": danh_sach([_hop_dem(m, n) for m, n in sorted(dem_c.items())]),
+                "mon": _ten_mon(next(iter(dem_d))), "so_dung": sum(dem_d.values()), "so_sai": sum(dem_c.values())}
+        hop.append(kh.hop("loi_khuyen", _dien(mau["tieu_de"], **slot), _dien(mau["noi_dung_cung_mon" if cung_mon else "noi_dung"], **slot), huong_xu_ly=_dien(mau["huong_xu_ly"], **slot),
                           ma=kh.ma_mau(MO_DUN, mang, "lech"), phai=PHAI,
-                          can_cu=[_dien(kbm["can_cu"], ds="; ".join(x["ma"] for x in theo_mang[mang] + chua_theo_mang[mang]))]))
+                          can_cu=[_can_cu(theo_mang[mang] + chua_theo_mang[mang])]))
 
     ra["hop"] = hop
     ds_mon = danh_sach([_ten_mon(m) for m in sorted({x["mon"] for x in dung}, key=lambda m: list(kb()["mon"]).index(m) if m in kb()["mon"] else 99)])

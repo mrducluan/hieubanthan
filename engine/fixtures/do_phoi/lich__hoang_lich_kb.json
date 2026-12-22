@@ -1,0 +1,954 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "lich",
+"cau": {
+"banh_to/酉": [
+72,
+18,
+0
+],
+"ky_dan_gian/duong_cong/nghia": [
+41,
+8,
+0
+],
+"ky_dan_gian/nguyet_ky/nghia": [
+99,
+22,
+0
+],
+"ky_dan_gian/tam_nuong/nghia": [
+204,
+28,
+0
+],
+"ly_thuan_phong/dai_an/nghia": [
+1000,
+150,
+0
+],
+"ly_thuan_phong/khong_vong/nghia": [
+1000,
+150,
+0
+],
+"ly_thuan_phong/luu_lien/nghia": [
+1000,
+150,
+0
+],
+"ly_thuan_phong/tieu_cat/nghia": [
+1000,
+150,
+0
+],
+"ly_thuan_phong/toc_hy/nghia": [
+1000,
+150,
+0
+],
+"ly_thuan_phong/xich_khau/nghia": [
+1000,
+150,
+0
+],
+"nghi_ky/上梁/nghia": [
+278,
+39,
+0
+],
+"nghi_ky/乘船/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/习艺/nghia": [
+13,
+1,
+0
+],
+"nghi_ky/伐木/nghia": [
+178,
+24,
+0
+],
+"nghi_ky/伐木做梁/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/伐木做梁/ten_goc": [
+0,
+0,
+0
+],
+"nghi_ky/作厕/nghia": [
+36,
+5,
+0
+],
+"nghi_ky/作陂放水/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/作陂放水/ten_goc": [
+0,
+0,
+0
+],
+"nghi_ky/修坟/nghia": [
+85,
+7,
+0
+],
+"nghi_ky/修造/nghia": [
+324,
+46,
+0
+],
+"nghi_ky/修饰垣墙/nghia": [
+52,
+8,
+0
+],
+"nghi_ky/入学/nghia": [
+59,
+10,
+0
+],
+"nghi_ky/入宅/nghia": [
+641,
+94,
+0
+],
+"nghi_ky/入殓/nghia": [
+242,
+40,
+0
+],
+"nghi_ky/冠笄/nghia": [
+158,
+22,
+0
+],
+"nghi_ky/出火/nghia": [
+281,
+40,
+0
+],
+"nghi_ky/出行/nghia": [
+485,
+71,
+0
+],
+"nghi_ky/出货财/nghia": [
+58,
+7,
+0
+],
+"nghi_ky/剃头/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/动土/nghia": [
+575,
+83,
+0
+],
+"nghi_ky/取渔/nghia": [
+30,
+3,
+0
+],
+"nghi_ky/合寿木/nghia": [
+46,
+4,
+0
+],
+"nghi_ky/合帐/nghia": [
+24,
+6,
+0
+],
+"nghi_ky/塑绘/nghia": [
+52,
+8,
+0
+],
+"nghi_ky/塞穴/nghia": [
+101,
+18,
+0
+],
+"nghi_ky/嫁娶/nghia": [
+768,
+118,
+0
+],
+"nghi_ky/安床/nghia": [
+434,
+66,
+0
+],
+"nghi_ky/安机/nghia": [
+104,
+11,
+0
+],
+"nghi_ky/安机械/nghia": [
+104,
+11,
+0
+],
+"nghi_ky/安碓磑/nghia": [
+32,
+4,
+0
+],
+"nghi_ky/定磉/nghia": [
+68,
+8,
+0
+],
+"nghi_ky/平治道涂/nghia": [
+71,
+6,
+0
+],
+"nghi_ky/平治道涂/ten_goc": [
+71,
+6,
+0
+],
+"nghi_ky/开井开池/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/开仓/nghia": [
+80,
+12,
+0
+],
+"nghi_ky/开光/nghia": [
+399,
+68,
+0
+],
+"nghi_ky/开厕/nghia": [
+36,
+5,
+0
+],
+"nghi_ky/开容/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/开市/nghia": [
+564,
+88,
+0
+],
+"nghi_ky/开柱眼/nghia": [
+24,
+3,
+0
+],
+"nghi_ky/开柱眼/ten_goc": [
+24,
+3,
+0
+],
+"nghi_ky/开池/nghia": [
+93,
+10,
+0
+],
+"nghi_ky/开渠/nghia": [
+42,
+9,
+0
+],
+"nghi_ky/开生坟/nghia": [
+53,
+11,
+0
+],
+"nghi_ky/开生坟/ten_goc": [
+53,
+11,
+0
+],
+"nghi_ky/归宁/nghia": [
+4,
+0,
+0
+],
+"nghi_ky/归岫/nghia": [
+13,
+2,
+0
+],
+"nghi_ky/扫舍/nghia": [
+125,
+22,
+0
+],
+"nghi_ky/挂匾/nghia": [
+99,
+12,
+0
+],
+"nghi_ky/挽面/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/捕捉/nghia": [
+93,
+14,
+0
+],
+"nghi_ky/捕捉/ten_goc": [
+93,
+14,
+0
+],
+"nghi_ky/探病/nghia": [
+57,
+5,
+0
+],
+"nghi_ky/放水/nghia": [
+42,
+5,
+0
+],
+"nghi_ky/教牛马/nghia": [
+48,
+8,
+0
+],
+"nghi_ky/教牛马/ten_goc": [
+48,
+8,
+0
+],
+"nghi_ky/整手足甲/nghia": [
+40,
+11,
+0
+],
+"nghi_ky/斋醮/nghia": [
+175,
+30,
+0
+],
+"nghi_ky/断蚁/nghia": [
+19,
+3,
+0
+],
+"nghi_ky/普渡/nghia": [
+19,
+5,
+0
+],
+"nghi_ky/架马/nghia": [
+37,
+6,
+0
+],
+"nghi_ky/栽种/nghia": [
+287,
+42,
+0
+],
+"nghi_ky/求医/luu_y": [
+154,
+23,
+0
+],
+"nghi_ky/求医/nghia": [
+71,
+13,
+0
+],
+"nghi_ky/求医/ten_goc": [
+71,
+13,
+0
+],
+"nghi_ky/求医疗病/luu_y": [
+154,
+23,
+0
+],
+"nghi_ky/求医疗病/nghia": [
+71,
+13,
+0
+],
+"nghi_ky/求嗣/nghia": [
+207,
+30,
+0
+],
+"nghi_ky/求财/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/沐浴/nghia": [
+186,
+29,
+0
+],
+"nghi_ky/治病/luu_y": [
+154,
+23,
+0
+],
+"nghi_ky/治病/nghia": [
+128,
+18,
+0
+],
+"nghi_ky/牧养/nghia": [
+157,
+19,
+0
+],
+"nghi_ky/畋猎/nghia": [
+88,
+12,
+0
+],
+"nghi_ky/盖屋合脊/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/破土/nghia": [
+529,
+80,
+0
+],
+"nghi_ky/破土/ten_goc": [
+529,
+80,
+0
+],
+"nghi_ky/破屋/nghia": [
+76,
+15,
+0
+],
+"nghi_ky/祈福/nghia": [
+431,
+61,
+0
+],
+"nghi_ky/祭祀/nghia": [
+708,
+107,
+0
+],
+"nghi_ky/移徙/nghia": [
+445,
+72,
+0
+],
+"nghi_ky/穿屏扇架/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/立券/nghia": [
+260,
+42,
+0
+],
+"nghi_ky/立券交易/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/筑堤/nghia": [
+12,
+1,
+0
+],
+"nghi_ky/纳婿/nghia": [
+2,
+0,
+0
+],
+"nghi_ky/纳畜/nghia": [
+225,
+26,
+0
+],
+"nghi_ky/纳财/nghia": [
+172,
+27,
+0
+],
+"nghi_ky/纳采/nghia": [
+335,
+38,
+0
+],
+"nghi_ky/经络/nghia": [
+68,
+8,
+0
+],
+"nghi_ky/经络/ten_goc": [
+68,
+8,
+0
+],
+"nghi_ky/结网/nghia": [
+95,
+10,
+0
+],
+"nghi_ky/置产/nghia": [
+106,
+18,
+0
+],
+"nghi_ky/补垣/nghia": [
+54,
+12,
+0
+],
+"nghi_ky/裁衣/nghia": [
+87,
+16,
+0
+],
+"nghi_ky/见贵/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/解除/nghia": [
+293,
+47,
+0
+],
+"nghi_ky/订盟/nghia": [
+254,
+26,
+0
+],
+"nghi_ky/词讼/luu_y": [
+34,
+6,
+0
+],
+"nghi_ky/词讼/nghia": [
+34,
+6,
+0
+],
+"nghi_ky/诸事不宜/nghia": [
+55,
+10,
+0
+],
+"nghi_ky/谢土/nghia": [
+122,
+17,
+0
+],
+"nghi_ky/赴任/nghia": [
+22,
+7,
+0
+],
+"nghi_ky/起基/nghia": [
+203,
+32,
+0
+],
+"nghi_ky/进人口/nghia": [
+160,
+26,
+0
+],
+"nghi_ky/造庙/nghia": [
+69,
+10,
+0
+],
+"nghi_ky/造畜稠/nghia": [
+105,
+15,
+0
+],
+"nghi_ky/造车器/nghia": [
+54,
+6,
+0
+],
+"nghi_ky/造车器/ten_goc": [
+54,
+6,
+0
+],
+"nghi_ky/酝酿/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/酝酿/ten_goc": [
+0,
+0,
+0
+],
+"nghi_ky/酬神/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/针灸/luu_y": [
+154,
+23,
+0
+],
+"nghi_ky/问名/nghia": [
+16,
+2,
+0
+],
+"nghi_ky/雕刻/nghia": [
+22,
+3,
+0
+],
+"nghi_ky/馀事勿取/nghia": [
+222,
+31,
+0
+],
+"nghi_ky/鼓铸/nghia": [
+0,
+0,
+0
+],
+"nghi_ky/齐醮/nghia": [
+175,
+30,
+0
+],
+"nhan_tap_quan/thu_tu/luu_y": [
+162,
+20,
+0
+],
+"nhan_tap_quan/thu_tu/nghia": [
+85,
+13,
+0
+],
+"nhan_tap_quan/tue_pha/luu_y": [
+162,
+20,
+0
+],
+"nhan_tap_quan/tue_pha/nghia": [
+85,
+10,
+0
+],
+"quan_he_tuoi/hai/nghia": [
+1000,
+150,
+0
+],
+"quan_he_tuoi/luc_hop/nghia": [
+1000,
+150,
+0
+],
+"quan_he_tuoi/tam_hop/nghia": [
+1000,
+150,
+0
+],
+"quan_he_tuoi/trung/nghia": [
+1000,
+150,
+0
+],
+"quan_he_tuoi/xung/nghia": [
+1000,
+150,
+0
+],
+"than_sat/三合/nghia": [
+173,
+23,
+0
+],
+"than_sat/劫煞/nghia": [
+78,
+13,
+0
+],
+"than_sat/四废/nghia": [
+38,
+8,
+0
+],
+"than_sat/四离/nghia": [
+6,
+1,
+0
+],
+"than_sat/大耗/nghia": [
+81,
+15,
+0
+],
+"than_sat/天刑/nghia": [
+73,
+11,
+0
+],
+"than_sat/天医/nghia": [
+99,
+6,
+0
+],
+"than_sat/天喜/nghia": [
+99,
+6,
+0
+],
+"than_sat/天德/nghia": [
+59,
+10,
+0
+],
+"than_sat/天恩/nghia": [
+240,
+28,
+0
+],
+"than_sat/天火/nghia": [
+90,
+12,
+0
+],
+"than_sat/天赦/nghia": [
+17,
+3,
+0
+],
+"than_sat/小耗/nghia": [
+81,
+18,
+0
+],
+"than_sat/归忌/nghia": [
+88,
+16,
+0
+],
+"than_sat/往亡/nghia": [
+76,
+18,
+0
+],
+"than_sat/月德/nghia": [
+118,
+12,
+0
+],
+"than_sat/月恩/nghia": [
+79,
+8,
+0
+],
+"than_sat/月煞/nghia": [
+145,
+24,
+0
+],
+"than_sat/月破/nghia": [
+81,
+15,
+0
+],
+"than_sat/朱雀/nghia": [
+78,
+11,
+0
+],
+"than_sat/母仓/nghia": [
+225,
+27,
+0
+],
+"than_sat/灾煞/nghia": [
+90,
+12,
+0
+],
+"than_sat/生气/nghia": [
+78,
+11,
+0
+],
+"than_sat/白虎/nghia": [
+96,
+15,
+0
+],
+"than_sat/血忌/nghia": [
+78,
+11,
+0
+],
+"than_sat/驿马/nghia": [
+84,
+17,
+0
+],
+"tiet_khi/0/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/15/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/165/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/180/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/210/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/240/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/255/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/270/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/30/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/345/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/60/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/75/nghia": [
+0,
+0,
+0
+],
+"tiet_khi/90/nghia": [
+0,
+0,
+0
+],
+"truc/危/hop": [
+79,
+11,
+0
+],
+"truc/危/tranh": [
+0,
+0,
+0
+],
+"truc/定/hop": [
+74,
+17,
+0
+],
+"truc/建/hop": [
+86,
+13,
+0
+],
+"truc/开/hop": [
+76,
+10,
+0
+],
+"truc/成/hop": [
+99,
+6,
+0
+],
+"truc/执/hop": [
+81,
+18,
+0
+],
+"truc/收/hop": [
+90,
+11,
+0
+],
+"truc/满/hop": [
+98,
+11,
+0
+],
+"truc/闭/hop": [
+62,
+14,
+0
+],
+"truc/闭/tranh": [
+0,
+0,
+0
+],
+"truc/除/hop": [
+91,
+17,
+0
+]
+},
+"ngan": 709,
+"so_la": 1000,
+"so_tre": 150
+}

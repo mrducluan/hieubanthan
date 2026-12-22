@@ -50,7 +50,9 @@ VIET_TAT = {
 # khoản / số tiền" (chuyển khoản).
 # Chữ trùng với một từ CÓ DẤU khác nghĩa ("ế", "túi") → chỉ mở khi người dùng gõ đúng chữ không dấu (so trên câu gốc).
 VIET_TAT_GOC = {"e": "em", "tui": "toi"}
-TU_DIEN_PHUONG_PHAP = {"pitago", "chaldea", "so_kep"}
+TU_DIEN_PHUONG_PHAP = {"pitago", "chaldea", "so_kep", "phillips", "dinh_kim_tu_thap",
+                       "so_su_menh", "so_linh_hon", "so_nhan_cach"}       # DUYET-13: "Số nhân cách là gì?" từng đọc số chủ đạo
+_TU_DIEN_DUNG_TEN = {"so_su_menh", "so_linh_hon", "so_nhan_cach"}         # chỉ khi câu hỏi ĐÚNG nghĩa của chính tên ấy
 _VT_GOC_RX = re.compile(r"(?<![\w/-])(?<!vitamin )(?<!Vitamin )(" + "|".join(VIET_TAT_GOC) + r")(?![\w/-])",
                         re.IGNORECASE)
 # "e" gõ không dấu cũng có thể là "ế" ("toi e lau", "het e", "bi e mai") → không mở khi đứng sau / trước các từ này.
@@ -413,6 +415,7 @@ def phan_loai(cau_hoi: str) -> dict:
     # đáp riêng sâu hơn ở nhánh lĩnh vực (vòng đo thanso-tu-cai-thien: 14 câu "Nợ nghiệp X là gì" bị giành nếu mở rộng).
     if not gt and (td := [m for m in hieu_cau.la_kien_thuc_tu_dien(t, cau_hoi, "thanso")
                           if m["ma"] in TU_DIEN_PHUONG_PHAP
+                          and (m["ma"] not in _TU_DIEN_DUNG_TEN or hieu_cau.dung_thuat_ngu(cau_hoi, "thanso"))
                           or re.search(r"cach tinh|(duoc )?tinh (sao|the nao|nhu the nao|ra sao|bang cach nao|tu dau)"
                                        # EN-3c: "được tính từ họ tên như thế nào", "X khác Y ở điểm nào"
                                        r"|tinh .{0,25}(the nao|nhu the nao|ra sao)"

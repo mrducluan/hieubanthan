@@ -26,7 +26,7 @@
     "xung": {
       "loai": "luu_y",
       "nhan": "Tháng {chi_thang} xung tuổi {chi_tuoi}",
-      "loi": "Dân gian nhắc đi chậm một nhịp với việc lớn trong tháng: đọc kỹ giấy tờ, chưa vội ký, giữ hoà khí trong nhà."
+      "loi": "Dân gian nhắc đi chậm một nhịp với việc lớn trong tháng: để dư thời gian, hỏi thêm một người tin cậy, giữ hoà khí trong nhà."
     },
     "hinh": {
       "loai": "luu_y",
@@ -41,7 +41,7 @@
     "binh": {
       "loai": "trung",
       "nhan": "Tháng {chi_thang} với tuổi {chi_tuoi}: bình thường",
-      "loi": "Không hợp, không xung theo con giáp. Việc trong tháng cứ theo kế hoạch của bạn."
+      "loi": "Theo con giáp, tháng này không hợp cũng không xung với tuổi bạn, không có gì cần nhắc riêng."
     }
   },
   "phong_thuy": {
@@ -52,23 +52,26 @@
     },
     "goc_hop": "Góc {phuong} trong nhà vừa là hướng hợp bạn, vừa đón sao tốt của tháng ({y}). Hợp đặt bàn làm việc, chỗ ngồi đọc hoặc việc cần tập trung ở góc ấy.",
     "goc_tot": "Sao tốt của tháng ({y}) bay tới góc {phuong}. Góc ấy giữ sáng, thoáng, gọn là đủ.",
+    "goc_hop_ngan": "Góc hợp bạn tháng này: {phuong}.",
+    "goc_tot_ngan": "Góc đón sao tốt tháng này: {phuong}.",
     "goc_yen": "Góc {phuong} tháng này nên giữ yên: không khoan đục, không dồn đồ nặng, giữ gọn.",
     "goc_yen_hai": "Góc {a} và góc {b} tháng này nên giữ yên: không khoan đục, không dồn đồ nặng, giữ gọn.",
     "thieu_gioi": "Thêm giới tính trong hồ sơ để biết góc nào trong nhà hợp riêng bạn mỗi tháng.",
-    "nam_goc_hop": "Năm {nam}, góc {phuong} trong nhà vừa là hướng hợp bạn, vừa đón sao tốt của năm ({y}). Đó là chỗ đáng đặt bàn làm việc, giường ngủ hoặc góc học cả năm.",
+    "nam_goc_hop": "Năm {nam}, góc {phuong} trong nhà vừa là hướng hợp bạn, vừa đón sao tốt của năm ({y}). Đó là chỗ đáng đặt bàn làm việc, giường ngủ hoặc góc học cả năm; tháng nào nhắc giữ yên góc này thì chỉ tránh khoan đục, kê thêm đồ nặng.",
     "nam_goc_tot": "Năm {nam}, sao tốt của năm ({y}) bay tới góc {phuong}. Góc ấy giữ sáng, thoáng, gọn quanh năm.",
     "nam_can_cu": "Sao năm {nam} theo Huyền Không (trung cung {tam}){chi_tiet}; mệnh quái {quai} theo năm sinh và giới tính (Bát trạch)."
   },
   "ngay_dep": {
     "loi": "Ngày đẹp để khởi sự trong tháng, không xung tuổi bạn: {ds}.",
     "khong_co": "Tháng này không có ngày nào đủ điều kiện khởi sự hợp tuổi bạn — việc lớn nên để sang tháng sau hoặc xem kỹ ở Xem ngày tốt.",
+    "khong_con": "Từ nay tới hết tháng không còn ngày nào đủ điều kiện khởi sự hợp tuổi bạn — việc lớn nên để sang tháng sau hoặc xem kỹ ở Xem ngày tốt.",
     "can_cu": "Hoàng lịch: ngày có \"khai trương\" trong mục Nên, không trong mục Kiêng, trực tốt, không xung tuổi, tránh ngày kiêng dân gian."
   },
   "noi_bat": {
     "tieu_de": "Tháng hội nhiều cách thuận nhất: {ds}",
-    "loi": "Trong 12 tháng tới, đây là những tháng có nhiều cách xem cùng nói thuận ({ly_do}). Hợp để dành cho việc bạn muốn bắt đầu hoặc chốt.",
+    "loi": "Trong 12 tháng tới, đây là lúc nhiều cách xem cùng nói thuận ({ly_do}). Hợp để dành cho việc bạn muốn bắt đầu hoặc chốt.",
     "di_cham_tieu_de": "Tháng nên đi chậm một nhịp: {ds}",
-    "di_cham_loi": "Những tháng này nhiều cách xem cùng nhắc thận trọng ({ly_do}). Việc lớn nên chuẩn bị kỹ hơn và để dư thời gian.",
+    "di_cham_loi": "Đây là lúc nhiều cách xem cùng nhắc thận trọng ({ly_do}). Việc lớn nên chuẩn bị kỹ hơn và để dư thời gian.",
     "can_cu": "Đếm theo từng lớp đã tính: con giáp hợp tuổi, sao tốt của tháng vào góc hợp mệnh, mức Tử vi / Bát tự của tháng. Không phải điểm số."
   },
   "ten_lop": {

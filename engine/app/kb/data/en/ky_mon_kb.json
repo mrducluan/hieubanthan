@@ -151,7 +151,7 @@
    "loi": "The star of learning and good manners. Good for study, teaching, asking for advice, and occasions that call for formality.",
    "sach": {
     "am": null,
-    "y": "An hour with the Tianfu star suits setting up a ceremony and formal occasions."
+    "y": "An hour led by the Tianfu star suits setting up a ceremony and formal occasions."
    }
   },
   "cam": {
@@ -189,7 +189,7 @@
    "loi": "A steady, enduring star. Good for long-term work, happy occasions, and taking on responsibility.",
    "sach": {
     "am": null,
-    "y": "An hour with the Tianren star suits celebrations."
+    "y": "An hour led by the Tianren star suits celebrations."
    }
   },
   "anh": {
@@ -227,7 +227,7 @@
    "loi": "This side suits work done quietly, with someone backing you without showing their face.",
    "sach": {
     "am": null,
-    "y": "Moon, Harmony and Earth are the three helping deities; with all three present, the work gains its full benefit."
+    "y": "Moon, Harmony and Earth are the three deities that help the \"wonder\"; a direction with a good gate, a wonder and one of these three gains the full benefit."
    }
   },
   "hop": {
@@ -236,7 +236,7 @@
    "loi": "This side suits meetings, matchmaking, partnerships, and anything that needs a go-between.",
    "sach": {
     "am": null,
-    "y": "Moon, Harmony and Earth are the three helping deities; with all three present, the work gains its full benefit."
+    "y": "Moon, Harmony and Earth are the three deities that help the \"wonder\"; a direction with a good gate, a wonder and one of these three gains the full benefit."
    }
   },
   "tran": {
@@ -307,7 +307,7 @@
    "ten": "Wonder meets a good gate",
    "dieu_kien": "One of the three gates Open, Rest or Life comes with a \"wonder\" (Yi, Bing or Ding).",
    "loi": "This direction has both a good gate and a \"wonder\": the old masters saw this as meeting both conditions for action.",
-   "nen": "Point the most important task of the hour toward this side.",
+   "nen": "If nothing else is holding this direction back, save it for the most important task of the hour.",
    "sach": {
     "am": null,
     "y": "Having the gate without the wonder is still usable; having the wonder without the gate is not good in the end."
@@ -461,7 +461,7 @@
    "ten": "Gate Under Pressure",
    "dieu_kien": "The gate's element overcomes the element of the palace it lands in.",
    "loi": "The gate sits in the wrong place: a good gate loses some of its good, a weak gate adds more snags.",
-   "nen": "If another direction has the same good gate, prefer that one.",
+   "nen": "If another direction also has a good gate and is free of this pattern, prefer that one.",
    "sach": {
     "am": null,
     "y": "When a good gate is pressed by its palace, good work does not come through; when a harsh gate is pressed, trouble grows heavier.",
@@ -554,7 +554,7 @@
    "nen": "Post an introduction, send a proposal, reach out to many people.",
    "sach": {
     "am": null,
-    "y": "Wind Escape forms when the three good gates meet the Yi wonder in the Xun palace (Southeast)."
+    "y": "Wind Escape forms when one of the three good gates meets the Yi wonder in the Xun palace (Southeast)."
    }
   },
   "thien_at_phuc_cung": {
@@ -572,7 +572,7 @@
   "thien_at_phi_cung": {
    "ten": "Tianyi Flying Palace",
    "dieu_kien": "The Chief lands in the palace with Geng on the earth plate.",
-   "loi": "Plans tend to change suddenly: things you thought were settled may still shift at the last minute.",
+   "loi": "Neither side has the advantage: the book says to hold your own ground, and rushing to act on this side can leave you in the weaker position.",
    "nen": "Have a backup plan ready and reconfirm appointments before you set off.",
    "sach": {
     "am": null,
@@ -584,7 +584,7 @@
   "phuc_can_cach": {
    "ten": "Hidden Stem Pattern",
    "dieu_kien": "Geng on the heaven plate lands on the palace with the day stem on the earth plate.",
-   "loi": "Snags from the inside: what you plan to do may hit problems with the person in charge or the materials you prepared.",
+   "loi": "The obstacle presses on your side: whoever is holding or waiting tends to be on the back foot, so look over your plan once more first.",
    "nen": "Check your internal side carefully before taking it out to clients or partners.",
    "sach": {
     "am": null,
@@ -624,7 +624,7 @@
    "nen": "Check vehicles and paperwork well in advance; do not rush on the road.",
    "sach": {
     "am": null,
-    "y": "Geng above meeting Ji below (Geng on the heaven plate over Ji on the earth plate) is the Punishment Block; military action in that hour means broken carts, injured horses, and a halt halfway; the book reminds you to be careful on the road.",
+    "y": "Geng above meeting Ji below (Geng on the heaven plate over Ji on the earth plate) is the Punishment Block; military action in that hour means broken carts, injured horses, and a halt halfway.",
     "ham_y": "Take care with vehicle safety and check that your papers are complete before setting off.",
     "viec": "Check tires, fuel or the state of your vehicle, and allow an extra 15 to 20 minutes for the trip."
    }
@@ -632,7 +632,7 @@
   "tieu_cach": {
    "ten": "Small Block",
    "dieu_kien": "Geng on the heaven plate lands over Ren on the earth plate.",
-   "loi": "Small delays: schedules or replies from others tend to come later than expected.",
+   "loi": "The way is not open yet: the book says this is not the time to march out, and what you want to move forward on this side may slip later than planned.",
    "nen": "Send a gentle reminder and have side tasks ready while you wait.",
    "sach": {
     "am": null,
@@ -717,9 +717,16 @@
   "cach_dung": "Directions are counted from where you are standing (home, work). \"Toward\" means heading that way, meeting somewhere in that direction, or sitting facing that way while you work.",
   "ranh_gioi": "This is a suggested rhythm from the old Qi Men books, one way to choose hours and directions, not a forecast of what will happen. The decision is still yours.",
   "huong_thuan": "{phuong}: {cua} Gate — {tom}.",
-  "gio_cham": "The {gio} hour has the \"{cach}\" pattern: {loi}",
+  "gio_cham": "The {gio} hour has the \"{cach}\" pattern. {loi}",
   "viec_co": "To {dong_tu} during the {gio} hour ({khung}), head {phuong}: {cua} Gate{kem}.",
   "viec_binh": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but that side is caught in \"{vuong}\", so use it only for small things.",
+  "viec_binh_gio": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but the whole hour is in the \"{vuong}\" pattern, so use it only for small things.",
+  "viec_vua": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, a moderately good fit for this.",
+  "the_tot_vuong": "There is a good pattern on this side, but it is caught in \"{vuong}\", so much of the benefit is lost.",
+  "the_tot_gio": "There is a good pattern on this side, but the whole hour is in the \"{vuong}\" pattern, so much of the benefit is lost.",
+  "the_tot_nen": "Use it only for small things; for something important, pick another hour or direction.",
+  "the_tot_cua": "There is a good pattern on this side, but it comes with the {cua} Gate, so the direction is not yet favorable.",
+  "the_tot_nen_cua": "Fine for small things; for something important, pick another direction.",
   "viec_khong": "The {gio} hour ({khung}) has no favorable direction for this yet.",
   "viec_gio_khac": "Today, the {gio} hour ({khung}) is better: head {phuong}, {cua} Gate{kem}.",
   "kem_ky": " plus the \"wonder\" {ky}",

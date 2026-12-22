@@ -1,0 +1,94 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "thoi_gian",
+"cau": {
+"nam/cung/can_bang/huong_xu_ly": [
+101,
+16,
+0
+],
+"nam/cung/can_bang/noi_dung": [
+101,
+16,
+0
+],
+"nam/cung/can_bang/tieu_de": [
+101,
+16,
+0
+],
+"nam/cung/can_chu_dong/huong_xu_ly": [
+84,
+12,
+0
+],
+"nam/cung/can_chu_dong/noi_dung": [
+84,
+12,
+0
+],
+"nam/cung/can_chu_dong/tieu_de": [
+443,
+59,
+0
+],
+"nam/cung/thuan/huong_xu_ly": [
+63,
+11,
+0
+],
+"nam/cung/thuan/noi_dung": [
+63,
+11,
+0
+],
+"nam/cung/thuan/tieu_de": [
+0,
+0,
+0
+],
+"nam/khac/huong_xu_ly/can_bang": [
+177,
+25,
+0
+],
+"nam/khac/huong_xu_ly/can_chu_dong": [
+325,
+43,
+0
+],
+"nam/khac/huong_xu_ly/thuan": [
+0,
+0,
+0
+],
+"nam/khac/noi_dung": [
+502,
+68,
+0
+],
+"nam/khac/tieu_de": [
+502,
+68,
+0
+],
+"nam/mat/battu": [
+502,
+68,
+0
+],
+"nam/mat/thanso": [
+0,
+0,
+0
+],
+"nam/mat/tuvi": [
+502,
+68,
+0
+]
+},
+"ngan": 0,
+"so_la": 1000,
+"so_tre": 150
+}

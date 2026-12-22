@@ -18,7 +18,7 @@ export type GioLapKM = "dong_ho" | "mat_troi";
 
 export interface CachKM { ma: string; ten: string; loai: "cat" | "hung"; dieu_kien: string; loi: string; nen: string; ky?: string; sach: string | null; han?: string }
 export interface CuuDonKM {
-  ma: string; ten: string; dieu_kien: string; nghia_doi_thuong?: string; mat_tich_cuc: string; mat_tieu_cuc_can_chu_y: string;
+  ma: string; ten: string; dieu_kien: string; nghia_doi_thuong?: string; mat_tich_cuc?: string; mat_tieu_cuc_can_chu_y: string;
   sach_ghi?: { han?: string; am?: string; loi?: string; nguon?: string };
   sach_ghi_khac?: { han?: string; loi?: string; nguon?: string };
   dien_giai_theo?: string;
@@ -74,6 +74,8 @@ export interface DanhMucKM {
   /** SX-C3: câu kết trích dẫn MỘT lần cho cả trang (engine cũ không có → không hiện). */
   cau_ket?: string;
   chuyen_nghia?: ChuyenNghiaKM[]; linh_vuc?: Record<string, string>;
+  /** SK-1: câu không thay lời bác sĩ cho các dòng "Sức khoẻ: …" (engine cũ không có → không hiện). */
+  ranh_gioi_suc_khoe?: string;
   meta: { nguon: string }; ten_hien?: TenHien;
 }
 

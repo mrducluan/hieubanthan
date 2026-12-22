@@ -58,6 +58,14 @@ BO_CHAY = {
     "battu_ban_do": ["battu_ban_do_kb.json"],
     "battu_trang": ["bo_sung_nhat_chu.json", "bo_sung_thap_than.json"],
     "doanh_chu": ["doanh_chu_lich_kb.json", "doanh_chu_quan_ly_kb.json", "doanh_chu_gop_von_kb.json"],
+    # DUYET-13: Kỳ Môn, lịch – tuổi – tập quán và các tệp dùng chung nhiều mảng — gọi API như web, người mẫu của bộ lá chuẩn.
+    "ky_mon": ["ky_mon_kb.json", "ky_mon_bi_kip_cuu_don.json", "chuyen_nghia_kb.json"],
+    "lich": ["hoang_lich_kb.json", "tuoi_dan_gian_kb.json", "nam_tong_quan_kb.json"],
+    "gia_dinh": ["gia_dinh_kb.json"],
+    "thoi_gian": ["thoi_gian_lop_kb.json", "ke_hoach_thang_kb.json", "nhat_quan_kb.json"],
+    "chan_dung": ["chan_dung_kb.json", "giao_thoa_kb.json", "nhat_quan_kb.json", "push_sang_nay.json"],
+    "hom_nay": ["goi_y_cheo_kb.json", "tuan_hai_nguoi_kb.json", "push_sang_nay.json"],
+    "tra_cuu": ["tu_dien.json", "y_dinh_chung.json"],
     # DUYET-3b: hỏi đáp — chạy lại đúng các lượt hỏi đáp của golden đầu ra (`tests/_dau_ra.py`: mọi câu có nhãn trong kho
     # câu hỏi, hồ sơ xoay vòng), mỗi câu trả lời là một "bài".
     "tuvi_hoi": [*GOC_TUVI, "tuvi_sach_ghi.json", "tuvi_luan_hoi_kb.json", "tuvi_doi_song_kb.json", "chu_y_kb.json",
@@ -93,7 +101,15 @@ TEN_BO = {"tuvi": "Luận giải Tử vi", "battu": "Luận giải Bát tự", "
           "tuvi_ban_do": "Bản đồ 12 cung Tử vi", "tuvi_hai_nguoi": "Xem lá số 2 người (người kia ghép có hạt giống)",
           "battu_la_so": "Lá số Bát tự", "battu_ban_do": "Bản đồ lá số Bát tự",
           "battu_trang": "Trang kiến thức Bát tự (mỗi trang là một bài)",
-          "doanh_chu": "Công cụ chủ doanh nghiệp (đội ngũ, bản cá nhân, lịch 12 tháng, góp vốn)"}
+          "doanh_chu": "Công cụ chủ doanh nghiệp (đội ngũ, bản cá nhân, lịch 12 tháng, góp vốn)",
+          "ky_mon": "Kỳ Môn — một lượt xem bàn (thời điểm, việc ngẫu nhiên có hạt giống) + danh mục trang",
+          "lich": "Xem ngày, tuổi, năm — các trang một người xem (ngày, việc, năm ngẫu nhiên có hạt giống)",
+          "gia_dinh": "Nhà Tôi — một nhà 2–5 người ghép có hạt giống",
+          "thoi_gian": "Thời gian tới + Việc bạn định làm của một người",
+          "chan_dung": "Chân dung tổng hợp + Điểm giao thoa + thông báo đầu tháng của một người",
+          "hom_nay": "Hôm nay, Tuần này, Hôm nay của hai người, Đọc tiếp về bạn, thông báo buổi sáng",
+          "tra_cuu": "Từ điển + từ điển ý định (mỗi lượt gọi của golden đầu ra là một bài)"}
+BO_CHUNG = ("ky_mon", "lich", "gia_dinh", "thoi_gian", "chan_dung", "hom_nay", "tra_cuu")
 for _m, _ten in MANG_MOI.items():
     TEN_BO[_m] = {"thanso": "Thần số — bài xem của một người (luận giải, tổng hợp, bản đồ con số, Chaldea, Phillips, nỗi đau, "
                             "hôm nay, tuần, chu kỳ)",
@@ -368,10 +384,99 @@ def nguon_api(bo: str, la: list[tuple[dt.date, int, str]]):
                     *([_goi(client, "/v1/doanh-chu/tinh-huong")] if i == 0 else [])]), False
 
 
+def nguon_chung(bo: str, la: list[tuple[dt.date, int, str]]):
+    """DUYET-13: Kỳ Môn, lịch – tuổi, Nhà Tôi, Thời gian tới, Chân dung, Hôm nay, từ điển — gọi qua API như web."""
+    import random  # noqa: PLC0415
+    from typing import get_args  # noqa: PLC0415
+    from app.luangiai import chon_ngay_nhieu as cn, gia_dinh as gd, goi_y_cheo as gy, hoang_lich as hl  # noqa: PLC0415
+    from app.luangiai import ke_hoach_thang as kh  # noqa: PLC0415
+    from app.ky_mon_api import Viec  # noqa: PLC0415
+    dr, client = _khach()
+    xem = NGAY_XEM.isoformat()
+
+    def goi(duong, than=None):
+        return _goi(client, duong, than)
+
+    def ls(d, ti, gt):
+        gio = "00:30" if ti == 0 else "23:30" if ti == 12 else f"{2 * ti:02d}:00"
+        return {"birth_date": d.isoformat(), "birth_time": gio, "gender": gt, "vung": "north"}
+
+    def mot(i, d, ti, gt):
+        rd = random.Random(f"{bo}:{i}")
+        ngay = NGAY_XEM + dt.timedelta(days=rd.randint(0, 400))
+        sinh = {"nam_sinh": d.year, "thang_sinh": d.month, "ngay_sinh": d.day}
+        ns = {"ngay": d.day, "thang": d.month, "nam": d.year}
+        if bo == "ky_mon":
+            viec = rd.choice([None, *get_args(Viec)])
+            v = {"viec": viec} if viec else {}
+            return [goi("/v1/ky-mon/ban", {"thoi_diem": f"{ngay}T{rd.randint(0, 23):02d}:30:00", **v}),
+                    *([goi("/v1/ky-mon/ngay", {"ngay": str(ngay), **v})] if i % 4 == 0 else []),
+                    *([goi("/v1/ky-mon/danh-muc")] if i == 0 else [])]
+        if bo == "lich":
+            nam = rd.choice((2026, 2027, 2028))
+            viec = rd.choice([v["ma"] for v in hl.KB["viec"]])
+            vai = rd.sample(sorted(cn.VAI), 3)
+            ra = [goi("/v1/lich/ngay-tot", {**sinh, "ngay": str(ngay), "viec": viec}),
+                  goi("/v1/tuoi/lam-nha", {**sinh, "nam_xay": nam}), goi("/v1/tuoi/xong-dat", {**sinh, "nam": nam})]
+            if i % 5 == 0:
+                ra.append(goi("/v1/lich/chon-ngay", {**sinh, "viec": viec, "tu": str(ngay), "den": str(ngay + dt.timedelta(60))}))
+                ra.append(goi(f"/v1/nam/{nam}/tuoi/{min(max(d.year, 1960), 2005)}"))
+            if i % 20 == 0:
+                ra.append(goi("/v1/lich/chon-ngay-nhieu", {"viec": viec, "tu": f"{nam}-01-01", "den": f"{nam}-12-31", "nguoi": [
+                    {"vai": v, "nam_sinh": rd.randint(1950, 2004)} for v in vai]}))
+            if i < 3:
+                n = 2026 + i
+                ra += [goi(x) for x in (f"/v1/nam/{n}", f"/v1/nam/{n}/sinh-con", f"/v1/nam/{n}/cuoi-hoi", f"/v1/tuoi/han-nam/{n}",
+                                        f"/v1/lich/nam/{n}", "/v1/lich/viec", f"/v1/tuoi/lam-nha-nam/{n}",
+                                        f"/v1/tuoi/xong-dat-nam/{n}")]
+            return ra
+        if bo == "gia_dinh":
+            nha = [{"id": "toi", "vai": "ban_than", "nam_sinh": d.year, "gioi_tinh": gt, "ngay_sinh": str(d)}]
+            vai = [v for v in gd.VAI if v not in ("ban_than", "vo_chong")]
+            for j in range(rd.randint(1, 4)):
+                d2, _t, gt2 = rd.choice(la)
+                nha.append({"id": f"n{j}", "vai": "vo_chong" if j == 0 and i % 2 else rd.choice(vai), "nam_sinh": d2.year,
+                            "gioi_tinh": gt2, **({"ngay_sinh": str(d2)} if j % 2 else {})})
+            return goi("/v1/gia-dinh", {"nam": 2027, "nguoi": nha, "ngay_xem": xem, **({"la_so": ls(d, ti, gt)} if i % 3 == 0 else {})})
+        if bo == "thoi_gian":
+            p = {"ngay_sinh": str(d), "gioi_tinh": gt, "ngay_xem": xem, **({"la_so": ls(d, ti, gt)} if i % 4 else {})}
+            viec = [v["ma"] for v in kh.danh_muc()]
+            return [goi("/v1/thoi-gian-toi", {**p, "nam": 2027}), goi("/v1/thoi-gian-toi/ke-hoach", {**p, "ke_hoach": viec[i % len(viec)]})]
+        if bo == "chan_dung":
+            bc = goi("/v1/chan-dung", {"la_so": ls(d, ti, gt), "tra_loi": dr.TL_DAY if i % 2 == 0 else {}, "ngay_xem": xem})
+            ma = sorted({h["ma_mau"] for c in bc.get("chuong", []) for h in c.get("hop", []) if h.get("ma_mau")})
+            phieu = [{"ma": m, "ket_qua": rd.choice(("dung", "dung", "chua_dung"))} for m in rd.sample(ma, min(len(ma), 10))]
+            return [bc, goi("/v1/giao-thoa", {"phieu": phieu}),
+                    goi("/v1/push/thang-hai-la-so", {"ngay_xem": "2026-12-01", "nguoi": [{"la_so": ls(d, ti, gt)}]})]
+        d2, _t, _g = rd.choice(la)
+        hs = {**ns, "gioi_tinh": gt, **({"gio": ls(d, ti, gt)["birth_time"], "noi_sinh": "ha-noi"} if i % 3 else {})}
+        trang = (*gy.MANG_TRANG, *gy.MANG_TRANG_PHU, gy.TRANG_BAN_THAN)
+        return [goi("/v1/thanso/tuan", {**ns, "ngay_xem": str(ngay), "gioi_tinh": gt}),
+                goi("/v1/thanso/hom-nay", {**ns, "ngay_xem": str(ngay)}),
+                goi("/v1/thanso/hom-nay-hai", {"ngay": d.day, "thang": d.month, "kia_ngay": d2.day, "kia_thang": d2.month,
+                                               "ngay_xem": str(ngay)}),
+                goi("/v1/goi-y-cheo", {**(hs if i % 10 else {}), "mang_hien_tai": trang[i % len(trang)], "ngay_xem": str(ngay)}),
+                goi("/v1/push/sang-nay", {"ngay_xem": str(ngay), "ngay_sinh": [f"{d.day:02d}-{d.month:02d}"],
+                                          "nha": [{"huong_do": rd.randint(0, 359)}]}),
+                goi("/v1/push/tuan", {"ngay_xem": str(ngay - dt.timedelta(ngay.weekday())), "nguoi": [{"ngay_sinh": str(d)}]})]
+
+    with dr.dong_bang():
+        if bo == "tra_cuu":
+            for luot in dr.luot_goi(client):
+                if luot[0].startswith(("tu_dien", "y_dinh")):
+                    yield luot[0], (lambda luot=luot: json.loads(dr.goi(client, luot)[1])), False
+            return
+        for i, (d, ti, gt) in enumerate(la):
+            yield f"{i} {d} {gt}", (lambda i=i, d=d, ti=ti, gt=gt: mot(i, d, ti, gt)), tuoi(d) < 16
+
+
 def nguon(bo: str, la: list[tuple[dt.date, int, str]]):
     """→ (nhãn để báo lỗi, hàm dựng đầu ra, có phải bài cho trẻ) cho từng "bài" của bộ chạy."""
     if bo.partition("_")[0] in MANG_MOI:
         yield from nguon_moi(bo, la)
+        return
+    if bo in BO_CHUNG:
+        yield from nguon_chung(bo, la)
         return
     if bo in ("tuvi_ban_do", "tuvi_hai_nguoi", "battu_la_so", "battu_ban_do", "doanh_chu"):
         yield from nguon_api(bo, la)

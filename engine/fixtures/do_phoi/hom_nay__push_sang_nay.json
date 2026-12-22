@@ -1,0 +1,104 @@
+{
+"_ghi_chu": "Dựng bằng scripts/do_phoi_kb.py — [số bài hiện, trong đó bài cho trẻ < 16, số bài hiện trong chương trả Sao].",
+"bo": "hom_nay",
+"cau": {
+"hoi_hom_qua/cau": [
+1000,
+150,
+0
+],
+"hoi_hom_qua/cau_rieng": [
+1000,
+150,
+0
+],
+"mau/giao_tiet_noi_dung": [
+35,
+6,
+0
+],
+"mau/lap_xuan_noi_dung": [
+2,
+0,
+0
+],
+"mau/nha_tiet": [
+0,
+0,
+0
+],
+"mau/sang_nay_du_phong": [
+0,
+0,
+0
+],
+"mau/sang_nay_tieu_de": [
+1000,
+150,
+0
+],
+"mau/tet_noi_dung": [
+6,
+2,
+0
+],
+"mau/tet_tieu_de": [
+6,
+2,
+0
+],
+"mau/thang_hai_cung_tieu_de": [
+0,
+0,
+0
+],
+"mau/thang_hai_cung_tom/can_bang": [
+0,
+0,
+0
+],
+"mau/thang_hai_cung_tom/can_chu_dong": [
+0,
+0,
+0
+],
+"mau/thang_hai_cung_tom/thuan": [
+0,
+0,
+0
+],
+"mau/thang_hai_khac_noi_dung": [
+0,
+0,
+0
+],
+"mau/thang_hai_khac_tieu_de": [
+0,
+0,
+0
+],
+"mau/thang_hai_viec_mac_dinh/can_bang": [
+0,
+0,
+0
+],
+"mau/thang_hai_viec_mac_dinh/can_chu_dong": [
+0,
+0,
+0
+],
+"mau/thang_hai_viec_mac_dinh/thuan": [
+0,
+0,
+0
+],
+"mau/thang_moi_tieu_de": [
+0,
+0,
+0
+]
+},
+"ngan": 36,
+"so_la": 1000,
+"so_tre": 150
+}

@@ -847,9 +847,7 @@
    "tu_khoa": [
     "menh than",
     "cung than",
-    "than cu",
-    "menh chu",
-    "than chu"
+    "than cu"
    ],
    "source_id": "tuvi_vn",
    "school_id": "nam_phai"
@@ -869,7 +867,7 @@
    "tieu_de": "Ngũ hành cục",
    "noi_dung": "Cục (Thuỷ nhị, Mộc tam, Kim tứ, Thổ ngũ, Hoả lục) quyết định tuổi khởi đại hạn đầu tiên.",
    "tu_khoa": [
-    "cuc la gi",
+    "(?<!cach )cuc la gi",
     "ngu hanh cuc",
     "thuy nhi cuc",
     "tho ngu cuc",

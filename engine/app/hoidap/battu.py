@@ -763,7 +763,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
         return (L("hoi.bt.cdv", "Các đại vận: {ds}. Hành phù ức gợi ý: {hanh} — hệ thống không chọn 'năm tốt' thay bạn.",
                   ds=ds, hanh=_ds_hanh(m["dung_than_phu_uc"]) or L("hoi.bt.khong_ro", "không rõ")), None)
     if l in ("giai_thich",):
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "ghi_chu":
         return m["noi_dung"], None
     return "", None

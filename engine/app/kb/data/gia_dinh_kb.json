@@ -50,6 +50,10 @@
    "diem_sang": "Những việc cần phối hợp trong nhà nên giao cho hai người này cùng làm.",
    "nen_de_y": "Việc chung trong nhà nên chia rõ người làm và hạn xong, tránh để mỗi người tự hiểu một kiểu."
   },
+  "con_nho": {
+   "diem_sang": "Mỗi ngày dành cho con mười phút chơi trò con chọn, không cầm điện thoại; con dễ kể chuyện ở trường vào lúc ấy.",
+   "nen_de_y": "Khi con mè nheo, gọi tên điều con đang thấy trước (mệt, buồn ngủ, muốn chơi tiếp) rồi mới nói việc cần làm."
+  },
   "hai_tre": {
    "diem_sang": "Hai bé dễ chơi với nhau. Bố mẹ giao cho hai bé một việc nhỏ làm chung mỗi tuần, như tưới cây hay dọn đồ chơi.",
    "nen_de_y": "Hai bé dễ tranh nhau. Bố mẹ đặt luật chung rõ ràng (lần lượt, đồ của ai người nấy giữ) và khen khi hai bé tự dàn xếp được."
@@ -83,7 +87,7 @@
   },
   "hop": {
    "ten": "Tuổi hợp với năm",
-   "nguoi_lon": "Dân gian xếp tuổi này hợp với năm nay. Việc nên làm: năm hợp để bắt đầu một việc đã định lâu (học thêm, đổi nếp sống, mở việc nhỏ).",
+   "nguoi_lon": "Dân gian xếp tuổi này hợp với năm nay. Việc nên làm: bắt đầu một việc đã định lâu (học thêm, đổi nếp sống, mở việc nhỏ).",
    "tre_em": "Dân gian xếp tuổi con hợp với năm nay. Việc nên làm: cho con thử một môn mới hoặc một nhóm bạn mới."
   },
   "binh": {
@@ -93,7 +97,7 @@
   }
  },
  "huong": {
-  "chung": "Cả nhà có chung các hướng tốt: {ds}. Bàn ăn, phòng sinh hoạt chung nên kê quay về một trong các hướng này.",
+  "chung": "Cả nhà có chung các hướng tốt: {ds}. Bàn ăn, bàn ghế phòng sinh hoạt chung nên kê quay về một trong các hướng này.",
   "hai_nhom": "Nhà có người nhóm Đông tứ mệnh và người nhóm Tây tứ mệnh, nên không có hướng tốt chung cho cả nhà. Phòng chung kê theo người ở đó nhiều nhất; đầu giường, bàn làm việc mỗi người theo hướng riêng.",
   "thieu": "Thêm giới tính cho từng người để xem hướng tốt chung của cả nhà."
  },
@@ -144,7 +148,7 @@
     "y": "Ngày sinh của hai người thuộc cặp trái nhịp: thói quen hằng ngày dễ làm phiền nhau dù không ai cố ý.",
     "nen": "Nói rõ với nhau hai thói quen mình mong người kia nhường, đổi lại nhường hai thói quen của họ."
    },
-   "ghi_chu": "Người học Tử Bình hay đặt hai trụ ngày cạnh nhau (can ngày ngũ hợp, chi ngày hợp hay xung). Sách xưa không có bảng riêng cho việc này, nên đây là nét phụ."
+   "ghi_chu": "Người học Tử Bình hay đặt hai trụ ngày cạnh nhau (can ngày ngũ hợp, chi ngày hợp hay xung). Sách xưa không có bảng riêng cho việc này, nên chỉ coi đây là một trong các cách xem, không quyết thay những cách kia."
   },
   "than_so": {
    "cung_so": {
@@ -182,6 +186,10 @@
    "tieu_de": "Không thuận, không vướng",
    "noi_dung": "Các cách xem đều ở mức bình thường: quan hệ của hai người do cách đối xử hằng ngày quyết định."
   },
+  "mot_trai": {
+   "tieu_de": "Có chỗ cần nhường",
+   "noi_dung": "Trong {n} cách xem chỉ {d} cách báo trái nhịp, các cách còn lại bình thường: thoả thuận rõ chỗ ấy là đủ."
+  },
   "thuan_1": {
    "tieu_de": "Dễ đồng lòng",
    "noi_dung": "{t} trên {n} cách xem cho thấy hai người thuận nhau, chỉ {d} cách cần nhường nhau một chút."
@@ -206,7 +214,7 @@
    "hai_mat": [
     {
      "mang": "Tình cảm",
-     "chu": "Hai bạn hợp ở nhiều mặt nhưng có một mặt hay lệch. Gọi tên mặt đó ra và thống nhất cách xử lý khi nó xảy ra."
+     "chu": "Hai bạn có mặt hợp, có mặt hay lệch. Gọi tên mặt hay lệch ra và thống nhất cách xử lý khi nó xảy ra."
     },
     {
      "mang": "Tiền bạc",
@@ -228,7 +236,7 @@
     },
     {
      "mang": "Làm ăn chung",
-     "chu": "Nếu làm ăn chung, viết thoả thuận rõ phần vốn, phần việc, cách chia; nên có người thứ ba giữ sổ."
+     "chu": "Nếu làm ăn chung, viết thoả thuận rõ phần vốn, phần việc, cách chia; nên nhờ một người ngoài giữ sổ."
     }
    ]
   },
@@ -261,6 +269,20 @@
     {
      "mang": "Học hành, nghề nghiệp",
      "chu": "Việc lớn của con (trường, nghề, nơi ở) nên để con trình bày kế hoạch; cha mẹ hỏi rủi ro, không quyết thay."
+    }
+   ]
+  },
+  "con_nho": {
+   "thuan": [
+    {
+     "mang": "Chuyện trò",
+     "chu": "Con dễ nghe lời. Đọc sách trước giờ ngủ hay dạy con một việc nhà nhỏ là lúc hai người gần nhau nhất."
+    }
+   ],
+   "hai_mat": [
+    {
+     "mang": "Chuyện trò",
+     "chu": "Con quý bố mẹ nhưng có lúc không chịu nghe. Nói ngắn, mỗi lần một việc, và báo trước năm phút khi sắp phải dừng chơi."
     }
    ]
   },
@@ -298,7 +320,7 @@
    "hai_mat": [
     {
      "mang": "Làm ăn chung",
-     "chu": "Làm chung được ở việc ngắn, rõ đầu rõ cuối. Việc dài hạn nên có giấy tờ và người thứ ba làm chứng."
+     "chu": "Làm chung được ở việc ngắn, rõ đầu rõ cuối. Việc dài hạn nên có giấy tờ và một người ngoài làm chứng."
     },
     {
      "mang": "Việc nhà chung",

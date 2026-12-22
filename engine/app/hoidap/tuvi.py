@@ -439,9 +439,9 @@ def _phan_loai(cau_hoi: str, che_do: str = "tham_khao", y_dinh_goi_y: str | None
         kq["loai"], kq["sao_luu"] = "han", True
     elif not kq["ca_nhan"] and (cc := _cach_nhac(t_chinh)):
         kq["loai"], kq["cach_nhac"] = "cach_cuc_chung", cc
-    elif chung.co(t_chinh, HOI_CACH):
+    elif chung.co(t_chinh, HOI_CACH) and not hieu_cau.dung_thuat_ngu(cau_hoi, "tuvi"):
         kq["loai"] = "cach_cuc_la_so"
-    elif chung.co(t_chinh, HOI_SAT) and not chung.co(t_chinh, HAN):
+    elif chung.co(t_chinh, HOI_SAT) and not chung.co(t_chinh, HAN) and not hieu_cau.dung_thuat_ngu(cau_hoi, "tuvi"):
         kq["loai"] = "sat_tinh_la_so"
     elif chung.co(t_chinh, VI_TRI) and _sao_nhac(t_chinh) and not chung.co(t_chinh, HAN):
         kq["loai"], kq["sao_tim"] = "vi_tri_sao", _sao_nhac(t_chinh)[:3]
@@ -1602,7 +1602,7 @@ def _doan(m: dict, da_co_sao: set[str] = frozenset()) -> tuple[str, str | None]:
     if l == "khai_niem_phi_hoa":
         return f"{m['ten']}: {m['giai_thich']}", None
     if l == "giai_thich":
-        return f"{m['tieu_de']}: {m['noi_dung']}", None
+        return f"{m['tieu_de']}{'' if m['tieu_de'].endswith('?') else ':'} {m['noi_dung']}", None
     if l == "cua_so":
         return chung.doan_cua_so(m), None
     if l == "so_nam":

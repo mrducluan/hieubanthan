@@ -146,6 +146,30 @@ def _ly_do(x: dict) -> list[str]:
     return ra
 
 
+def nhom_tranh(chi_nam: str, chi_chu: str | None = None) -> list[dict]:
+    """Các tuổi nên tránh khi xông đất, MỖI TUỔI MỘT LẦN: [{chi: [...], ma: [lý do]}] — tuổi xung năm, tuổi xung gia chủ (gộp
+    khi là một), rồi các tuổi Tam tai còn lại. Tuổi xung cũng đang Tam tai thì mang cả hai lý do."""
+    doi = lambda c: t.CHI[(t.CHI.index(c) + 6) % 12]  # noqa: E731
+    tam_tai = [c for c in t.CHI if t.pham_tam_tai(c, chi_nam)]
+    ly: dict[str, list[str]] = {doi(chi_nam): ["xung_nam"]}
+    if chi_chu:
+        ly.setdefault(doi(chi_chu), []).append("xung_chu")
+    ra = [{"chi": [c], "ma": m + (["tam_tai"] if c in tam_tai else [])} for c, m in ly.items()]
+    con = [c for c in tam_tai if c not in ly]
+    return ra + ([{"chi": con, "ma": ["tam_tai"]}] if con else [])
+
+
+def _nen_tranh(chi_nam: str, chi_chu: str | None = None) -> list[str]:
+    loi = {"xung_nam": f"xung năm {chi_nam}", "xung_chu": f"xung tuổi gia chủ {chi_chu}", "tam_tai": f"đang trong Tam tai năm {chi_nam}"}
+    return [f"Tuổi {', '.join(g['chi'])} ({', '.join(loi[m] for m in g['ma'])})" for g in nhom_tranh(chi_nam, chi_chu)]
+
+
+def _tam_tai_con(nhom: list[dict]) -> str:
+    """"các tuổi Ngọ, Tuất" / "tuổi Ngọ" — nhóm Tam tai chưa nêu ở phần xung."""
+    ds = next((g["chi"] for g in nhom if g["ma"] == ["tam_tai"]), [])
+    return ("các tuổi " if len(ds) > 1 else "tuổi ") + ", ".join(ds)
+
+
 def xong_dat_luan(nam: int, nam_sinh_chu: int, thang_sinh: int | None = None, ngay_sinh: int | None = None,
                   tu: int = 1960, den: int = 2008) -> dict:
     nsa = nam_am_sinh(nam_sinh_chu, thang_sinh, ngay_sinh)
@@ -154,16 +178,15 @@ def xong_dat_luan(nam: int, nam_sinh_chu: int, thang_sinh: int | None = None, ng
            for x in ds if x["diem"] >= 2 and not x["tam_tai"] and _ly_do(x)][:8]
     can_n, chi_n = t.can_chi_nam(nam)
     can_c, chi_c = t.can_chi_nam(nsa)
-    xung_nam = t.CHI[(t.CHI.index(chi_n) + 6) % 12]
-    xung_chu = t.CHI[(t.CHI.index(chi_c) + 6) % 12]
-    tam_tai_nam = [c for c in t.CHI if t.pham_tam_tai(c, chi_n)]
+    nhom = nhom_tranh(chi_n, chi_c)
+    xung = ", ".join(f"tuổi {g['chi'][0]}" for g in nhom if g["ma"] != ["tam_tai"])
     tet = dt.date(*reversed(lunar.lunar_to_solar(1, 1, nam, 0, CALENDAR_MERIDIAN_TZ)))
     m1 = hl.ngay_xem(tet)
     # SEO-M: trả lời trước — 3 tuổi hợp đầu + tuổi nên tránh + giờ đẹp mùng 1 (đều đã tính).
     tra_loi = (f"Gia chủ sinh năm {nam_sinh_chu} ({can_c} {chi_c}) đón Tết {can_n} {chi_n} "
                + ("có thể nhờ người tuổi " + ", ".join(f"{x['nam_sinh']} ({x['can_chi']})" for x in hop[:3]) + " xông đất."
                   if hop else "chưa thấy tuổi nào hợp đủ điều kiện trong khoảng 1960–2008, nên chọn người thân thuận hoà.")
-               + f" Nên tránh tuổi {xung_nam}, tuổi {xung_chu} và các tuổi {', '.join(tam_tai_nam)} đang Tam tai. "
+               + f" Nên tránh {xung} và {_tam_tai_con(nhom)} đang Tam tai. "
                f"Mùng 1 Tết ({tet.day}/{tet.month}/{tet.year}) giờ hoàng đạo đầu tiên là "
                f"{m1['gio_hoang_dao'][0]['chi']} ({m1['gio_hoang_dao'][0]['khung']}).")
     return {
@@ -171,8 +194,7 @@ def xong_dat_luan(nam: int, nam_sinh_chu: int, thang_sinh: int | None = None, ng
         "nam": {"nam": nam, "can_chi": f"{can_n} {chi_n}"}, "chu": {"nam_sinh": nam_sinh_chu, "can_chi": f"{can_c} {chi_c}"},
         "uoc_luong_nam_sinh": not (thang_sinh and ngay_sinh),
         "tuoi_hop": hop,
-        "nen_tranh": [f"Tuổi {xung_nam} (xung năm {chi_n})", f"Tuổi {xung_chu} (xung tuổi gia chủ {chi_c})",
-                      f"Tuổi {', '.join(tam_tai_nam)} (đang trong Tam tai năm {chi_n})"],
+        "nen_tranh": _nen_tranh(chi_n, chi_c),
         "mung_mot": {"ngay": tet.isoformat(), "can_chi": m1["can_chi"]["ngay"],
                      "gio_hoang_dao": [{"chi": g["chi"], "khung": g["khung"]} for g in m1["gio_hoang_dao"]],
                      "huong": m1["huong"], "hoang_dao": m1["hoang_dao"], "than": m1["than"]["ten"]},
@@ -227,8 +249,8 @@ def xong_dat_nam(nam: int) -> dict:
     can_n, chi_n = t.can_chi_nam(nam)
     tet = dt.date(*reversed(lunar.lunar_to_solar(1, 1, nam, 0, CALENDAR_MERIDIAN_TZ)))
     m1 = hl.ngay_xem(tet)
-    xung_nam = t.CHI[(t.CHI.index(chi_n) + 6) % 12]
-    tam_tai_nam = [c for c in t.CHI if t.pham_tam_tai(c, chi_n)]
+    nhom = nhom_tranh(chi_n)
+    xung_nam = nhom[0]["chi"][0]
     ds = []
     for ns in NAM_SINH_SEO:
         xs = t.xong_dat(nam, ns, range(1960, 2009))
@@ -236,7 +258,7 @@ def xong_dat_nam(nam: int) -> dict:
                for x in xs if x["diem"] >= 2 and not x["tam_tai"] and _ly_do(x)][:3]
         ds.append({"nam_sinh": ns, "can_chi": " ".join(t.can_chi_nam(ns)), "tuoi_hop": hop})
     tra_loi = (f"Tết {can_n} {chi_n} rơi vào ngày {tet.day}/{tet.month}/{tet.year}. Người xông đất nên tránh tuổi {xung_nam} "
-               f"(xung năm {chi_n}) và các tuổi {', '.join(tam_tai_nam)} (đang Tam tai). Tuổi hợp còn tuỳ tuổi gia chủ — "
+               f"(xung năm {chi_n}) và {_tam_tai_con(nhom)} (đang Tam tai). Tuổi hợp còn tuỳ tuổi gia chủ — "
                f"bảng dưới ghi 3 tuổi hợp nhất cho từng năm sinh gia chủ 1960–2005.")
     hd = [
         {"hoi": f"Tết {nam} nên chọn tuổi nào xông đất?", "dap": tra_loi},
@@ -244,10 +266,10 @@ def xong_dat_nam(nam: int) -> dict:
          "dap": (f"Mùng 1 Tết {can_n} {chi_n} là {tet.day}/{tet.month}/{tet.year}, ngày {m1['can_chi']['ngay']}. Giờ hoàng đạo: "
                  + ", ".join(f"{g['chi']} ({g['khung']})" for g in m1["gio_hoang_dao"]) + ".")},
         {"hoi": f"Tết {nam} tránh tuổi nào xông đất?",
-         "dap": f"Tuổi {xung_nam} (xung năm {chi_n}); các tuổi {', '.join(tam_tai_nam)} đang Tam tai; tuổi xung với gia chủ."},
+         "dap": f"Tuổi {xung_nam} (xung năm {chi_n}); {_tam_tai_con(nhom)} đang Tam tai; tuổi xung với gia chủ."},
     ]
     return {"nam": {"nam": nam, "can_chi": f"{can_n} {chi_n}"}, "ds": ds, "tra_loi_nhanh": tra_loi, "hoi_dap": hd,
-            "nen_tranh": [f"Tuổi {xung_nam} (xung năm {chi_n})", f"Tuổi {', '.join(tam_tai_nam)} (đang trong Tam tai năm {chi_n})"],
+            "nen_tranh": _nen_tranh(chi_n),
             "mung_mot": {"ngay": tet.isoformat(), "can_chi": m1["can_chi"]["ngay"],
                          "gio_hoang_dao": [{"chi": g["chi"], "khung": g["khung"]} for g in m1["gio_hoang_dao"]],
                          "huong": m1["huong"]},
