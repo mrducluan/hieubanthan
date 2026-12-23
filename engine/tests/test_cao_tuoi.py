@@ -159,3 +159,35 @@ def test_ban_do_chi_noi_lai_khong_bo_o():
         assert len(t["o"]) == 12 and len(b["o"]) == 8
         assert not [g for g in t["thoi_gian"]["dai_van"] if g["tu_tuoi"] >= 60 and lc.con_viec(g["chu_de"])]
         assert not [g for g in b["thoi_gian"]["dai_van"] if g["tu_tuoi"] >= 60 and lc.con_viec(g["cau"])]
+
+
+def test_khai_mot_minh_va_khong_co_con():
+    """Người 60+ tự khai goá / chưa có con: không hỏi chuyện con cháu, không mở chương bằng "hai người đi cùng nhau"."""
+    for x in NGUOI[:4]:
+        tv, bt = _sinh(x)
+        kh = {"tinh_trang": "goa", "con_cai": "chua_co"}
+        for b in (toan_bo.tuvi({**tv, **kh}, ngay_xem=X), toan_bo.battu({**bt, **kh}, ngay_xem=X)):
+            ch = {c["ma"]: c for c in b["chuong"]}
+            hoi = {t["ma"] for c in b["chuong"] for t in (c.get("luan_hoi") or {}).get("tra_loi") or []}
+            assert not hoi & {"o_voi_con", "cac_chau", "de_lai", "con_cai"}
+            assert "con" not in [n["ma"] for n in b.get("nguoi_quanh") or []]
+            assert ch["tinh_cam"]["tieu_de"] == "Chuyện tình cảm" and "nếu bạn muốn" not in ch["gia_dinh"]["khung_khai"]
+
+
+def test_vui_o_nha_khong_hen_nam_di_xa():
+    """Hộp nói đi xa dễ mệt thì câu trả lời năm vui không bảo năm ấy hợp đi xa."""
+    for x in NGUOI:
+        c = next(c for c in toan_bo.tuvi(dict(_sinh(x)[0]), ngay_xem=X)["chuong"] if c["ma"] == "an_nhan")
+        if any("an_nhan.di.can_chu_dong" in h["ma_mau"] for h in c["hop"]):
+            assert "Hợp đi xa" not in next(t for t in c["luan_hoi"]["tra_loi"] if t["ma"] == "nam_vui")["tra_loi"]
+
+
+def test_cap_noi_lai_khong_bi_cap_ngan_chan():
+    """Cặp dài phải đứng trước cặp ngắn nằm trong nó; lời nói lại không được dính bộ lọc việc làm."""
+    cap = lc._cap()
+    for j, (a, b) in enumerate(cap):
+        assert not lc.con_viec(b), (a, b)
+        t = a
+        for x, y in cap[:j]:
+            t = t.replace(x, y)
+        assert t == a or lc.thay(a) == lc.thay(b), (a, t, b)

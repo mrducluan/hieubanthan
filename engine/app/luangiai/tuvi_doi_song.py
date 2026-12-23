@@ -1660,7 +1660,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
                   **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "tuoi_mu": vh["tuoi_mu"], "ngay_xem": ngay_xem.isoformat(),
                   **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem)), **kb.meta()}), khai, hc.tuoi_tron(sinh["ngay"], ngay_xem))
-    return loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv") if gon_tre else bc
+    return loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv", khai) if gon_tre else bc
 
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:

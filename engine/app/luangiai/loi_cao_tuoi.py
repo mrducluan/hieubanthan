@@ -169,6 +169,9 @@ def _luan_hoi(lh: dict, khoa: tuple) -> None:
     if "tra_loi" in lh:
         lh["tra_loi"] = giu
         lh["tra_loi"].sort(key=lambda t: t["ma"] == "cha_me")        # con cháu, anh em trước; cha mẹ sau
+    for x in lh.get("dong_mang") or []:
+        if isinstance(x.get("y"), str):
+            x["y"] = thay(x["y"])
     if "nguoi" in lh:
         lh["nguoi"] = [n for n in lh["nguoi"] if n.get("ma") not in NGUOI_BO]
         for n in lh["nguoi"]:
@@ -243,13 +246,35 @@ def _them_loi(bc: dict, ns: str) -> None:
         tc["khung_khai"] = them["mot_minh"]
 
 
-def ap(bc: dict, tuoi: int | None, ns: str) -> dict:
+_MOT_MINH = frozenset({"goa", "ly_hon", "tung_ket_hon", "doc_than"})
+_HOI_CON = frozenset({"o_voi_con", "cac_chau", "de_lai", "con_cai"})
+
+
+def _theo_khai(bc: dict, khai: dict | None, ten: dict) -> dict:
+    """Điều người đọc TỰ KHAI (HC-2): chưa có con thì không hỏi chuyện con cháu; đang một mình thì chương tình cảm mang tên khác.
+    → bảng tên chương để dùng. Không đổi mức, không mang giá trị khai ra đầu ra."""
+    if (khai or {}).get("con_cai") == "chua_co":
+        for c in bc.get("chuong") or []:
+            lh = c.get("luan_hoi")
+            if isinstance(lh, dict) and lh.get("tra_loi"):
+                lh["tra_loi"] = [t for t in lh["tra_loi"] if t["ma"] not in _HOI_CON]
+            if isinstance(lh, dict) and lh.get("nguoi"):
+                lh["nguoi"] = [n for n in lh["nguoi"] if n.get("ma") != "con"]
+            if c.get("ma") == "gia_dinh":
+                c["khung_khai"] = _kb()["them"]["khong_con"]
+        if isinstance(bc.get("nguoi_quanh"), list):
+            bc["nguoi_quanh"] = [n for n in bc["nguoi_quanh"] if n.get("ma") != "con"]
+        ten = {**ten, "gia_dinh": ten["gia_dinh_khong_con"]}
+    return {**ten, "tinh_cam": ten["tinh_cam_mot_minh"]} if (khai or {}).get("tinh_trang") in _MOT_MINH else ten
+
+
+def ap(bc: dict, tuoi: int | None, ns: str, khai: dict | None = None) -> dict:
     """Bước cuối của bài Luận giải toàn bộ: tên chương, thứ tự chương, mọi câu còn sót."""
     if not cao(tuoi):
         return bc
     nam_vui(bc, "ds.bt" if ns == "bt" else "ds")
-    ten = _kb()["chuong"]
     _them_loi(bc, ns)
+    ten = _theo_khai(bc, khai, _kb()["chuong"])
     for c in bc.get("chuong") or []:
         km = (ns, c.get("ma"))
         t = (ten.get(c["ma"]) or {}) if ns in ("tv", "bt") else {}
@@ -302,7 +327,8 @@ def ap(bc: dict, tuoi: int | None, ns: str) -> dict:
         for k in ("goc_nhin_khac", "cach_doc"):        # thẻ phụ: bỏ thẻ nói chuyện việc làm
             o, ds_k = c.get(k), "y" if k == "goc_nhin_khac" else "the"
             if isinstance(o, dict) and isinstance(o.get(ds_k), list):
-                giu = [t for i, t in enumerate(o[ds_k])
+                giu = [{**t, **{x: thay(t[x]) for x in ("tieu_de", "loi", "viec", "noi_dung") if isinstance(t.get(x), str)}} if k == "goc_nhin_khac" else t
+                       for i, t in enumerate(o[ds_k])
                        if not _q(km + (k, i), any(con_viec(t.get(x)) for x in ("tieu_de", "loi", "viec", "y", "noi_dung")))]
                 o[ds_k] = giu
                 if not giu:
@@ -384,7 +410,9 @@ def nam_vui(bc: dict, tien: str) -> None:
                 and not (het and str(x["nam"]) == str(bc.get("ngay_xem"))[:4])][:3]
 
     o, nha, xa = _kb()["an_nhan"]["hoi"]["nam_vui"], nam("gia_dinh"), nam("quan_he")
-    tl = " ".join(o[k].format(ds=danh_sach([str(n) for n in ds])) for k, ds in (("nha", nha), ("xa", xa)) if ds)
+    # hộp ngay trên đã nói "vui ở nhà hơn đi xa" thì năm hợp là năm gặp bạn, đi gần
+    k_xa = "xa_gan" if any((h.get("ma_mau") or "").endswith(".an_nhan.di.can_chu_dong") for h in c.get("hop") or []) else "xa"
+    tl = " ".join(o[k].format(ds=danh_sach([str(n) for n in ds])) for k, ds in (("nha", nha), (k_xa, xa)) if ds)
     cu = [L("cao.an.cu_nam", "Năm thuận của chương Gia đình và chương Bạn bè, ra ngoài")]
     x = _hoi("nam_vui", "co", o["cau"], tl, o["gt"], cu, tien) if tl else _hoi("nam_vui", "khong", o["cau"], *o["khong"], cu, tien, "can_bang")
     c["luan_hoi"]["tra_loi"].append(x)

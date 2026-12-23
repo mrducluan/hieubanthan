@@ -303,9 +303,9 @@
 0
 ],
 "cach_cuc_doi_thuong/tam_ky_gia_hoi": [
-5,
+4,
 1,
-1
+0
 ],
 "cach_cuc_doi_thuong/thach_trung_an_ngoc": [
 2,
@@ -1378,7 +1378,7 @@
 0
 ],
 "luu_y_mang/con_cai/thuan/luu_y": [
-342,
+323,
 0,
 0
 ],
@@ -3603,9 +3603,9 @@
 31
 ],
 "sao_linh_vuc/Thiên Cơ/Phụ Mẫu/sang/loi_khuyen": [
-31,
+21,
 13,
-31
+21
 ],
 "sao_linh_vuc/Thiên Cơ/Phụ Mẫu/sang/manh": [
 68,
@@ -5028,9 +5028,9 @@
 55
 ],
 "sao_linh_vuc/Thiên Đồng/Phụ Mẫu/ham/loi_khuyen": [
-55,
+35,
 10,
-55
+35
 ],
 "sao_linh_vuc/Thiên Đồng/Phụ Mẫu/ham/manh": [
 2,
@@ -6213,9 +6213,9 @@
 24
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/sang/loi_khuyen": [
-39,
+24,
 0,
-39
+24
 ],
 "sao_linh_vuc/Thất Sát/Tài Bạch/sang/manh": [
 25,
@@ -7158,9 +7158,9 @@
 106
 ],
 "sat_loi_khuyen/Tài Bạch/khong_kiep": [
-123,
+59,
 0,
-123
+59
 ],
 "sat_loi_khuyen/Tài Bạch/kinh_da": [
 111,
@@ -7753,9 +7753,9 @@
 26
 ],
 "tuan_triet/Tử Nữ/triet": [
-26,
+17,
 0,
-26
+17
 ],
 "tuan_triet/Tử Nữ/tuan": [
 20,

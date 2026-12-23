@@ -2047,7 +2047,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     bc = hc.thay_toan_bai(_sach({"phien_ban": PHIEN_BAN, "phai": "tu_binh", **dsc.vai_doc(tuoi), "cot_loi": cot_loi, "thoi_gian_bieu": tgb_ra, "chuong": ds,
                   "luu_y_mang": luu_y_mang, **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "ngay_xem": ngay_xem.isoformat(), **kb.meta()}), khai, hc.tuoi_tron(sinh["lich"].date(), ngay_xem))
-    return loi_cao_tuoi.ap(bc, tuoi, "bt") if gon_tre else bc
+    return loi_cao_tuoi.ap(bc, tuoi, "bt", khai) if gon_tre else bc
 
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:

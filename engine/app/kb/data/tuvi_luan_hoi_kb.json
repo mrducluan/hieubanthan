@@ -1567,7 +1567,7 @@
         "chu_hay_cong": ["chuyen_mon", "to_chuc"]
       },
       "tl": "Gốc là tay nghề; tiền lên nhanh khi bạn bán tay nghề ấy cho nhiều mối, không phải khi đi buôn.",
-      "gt": "Tiền của bạn đến theo đợt, từ quan hệ và cơ hội, nên cần một quỹ dự phòng cho những tháng trống."
+      "gt": "Phần tay nghề cho khoản đều; quan hệ và cơ hội mang thêm từng đợt. Khoản đều để sống, khoản từng đợt để dành cho tháng trống."
     },
     {
       "cau": "giu_tien",
@@ -1584,7 +1584,7 @@
       "tu_khoa": ["tiền dễ ra vì bạn bè", "dễ hao vì việc bất ngờ", "tiền vào ra thất thường", "tiền đến nhanh, đi cũng nhanh"],
       "chuong": ["tien_bac", "duong_bay"],
       "tl": "Giữ được, trừ những khoản chi gấp và khoản chi vì nể người thân, bạn bè.",
-      "gt": "Phần của riêng mình bạn giữ khá chắc. Hãy định sẵn mỗi năm một mức cho việc cho vay, góp chung, giúp đỡ; hết mức ấy thì thôi."
+      "gt": "Phần của riêng mình bạn giữ khá chắc. Hãy định sẵn mỗi năm một mức cho vay, góp chung, giúp đỡ; hết mức ấy thì thôi."
     },
     {
       "cau": "chu_hay_cong",
@@ -1605,7 +1605,7 @@
       "nhan": ["to_chuc"],
       "tu_khoa": ["tự làm chủ hơn là leo bậc", "sống bằng tay nghề riêng", "thích việc khó và làm độc lập"],
       "tl": "Bạn hợp ở trong một tổ chức nhưng làm phần việc chuyên môn độc lập, ít phải xin ý kiến.",
-      "gt": "Có lương và quy trình phía sau thì tay nghề của bạn phát huy; tự gánh cả rủi ro lẫn quản lý thì mệt hơn được."
+      "gt": "Có lương và quy trình phía sau thì tay nghề của bạn phát huy; tự gánh cả rủi ro lẫn quản lý thì phần mệt nhiều hơn phần được."
     },
     {
       "cau": "kinh_doanh",
@@ -1733,18 +1733,28 @@
     },
     {
       "cau": "nguoi_thu_ba",
-      "nhan": ["phia_ban", "ca_hai"],
+      "nhan": ["phia_ban"],
       "giu_nhan": true,
       "tu_khoa": ["chung thuỷ", "gắn bó lâu", "giữ được tình cảm lâu"],
       "loai": ["diem_manh"],
       "chuong": ["tinh_cam"],
       "tl": "Có, và nghiêng về phía bạn: bạn coi trọng gia đình thật, nhưng có duyên với người khác giới và hay mềm lòng.",
       "gt": "Lòng chung thuỷ là phần bạn chọn, duyên bên ngoài là phần tự tới; nói rõ ranh giới sớm thì hai điều ấy không chạm nhau. Đây là thế của lá số, không phải việc đã định."
+    },
+    {
+      "cau": "nguoi_thu_ba",
+      "nhan": ["ca_hai"],
+      "giu_nhan": true,
+      "tu_khoa": ["chung thuỷ", "gắn bó lâu", "giữ được tình cảm lâu"],
+      "loai": ["diem_manh"],
+      "chuong": ["tinh_cam"],
+      "tl": "Có, ở cả hai phía: hai người đều coi trọng gia đình thật, nhưng ai cũng có duyên với người ngoài.",
+      "gt": "Gắn bó lâu được là nhờ hai người chọn như vậy; duyên bên ngoài là phần tự tới. Hẹn trước với nhau vài điều không làm thì yên hơn. Đây là thế của lá số, không phải việc đã định."
     }
   ],
   "sao_kiem_tien": {
-    "Tử Vi": "quản lý, đứng tên, nơi vị trí và uy tín của bạn đổi được ra tiền",
-    "Thiên Cơ": "tính toán, lên kế hoạch, đứng giữa kết nối các bên; tiền sinh ra khi xoay vòng hơn là nằm yên",
+    "Tử Vi": "quản lý, đứng đầu phần việc của mình, nơi vị trí và uy tín của bạn đổi được ra tiền",
+    "Thiên Cơ": "tính toán, lên kế hoạch, đứng giữa kết nối các bên; tiền đến từ đầu óc và mối quen hơn là từ một chỗ ngồi lâu",
     "Thái Dương": "việc đứng trước nhiều người: dạy, nói, làm việc chung; tiếng tăm tới trước, tiền theo sau",
     "Vũ Khúc": "tài chính, kỹ thuật, buôn bán có kỷ luật; tiền của bạn là tiền làm ra bằng sức và con số",
     "Thiên Đồng": "dịch vụ, ăn uống, giải trí, chăm sóc; tiền đến đều và nhẹ, không hợp chỗ giành giật",

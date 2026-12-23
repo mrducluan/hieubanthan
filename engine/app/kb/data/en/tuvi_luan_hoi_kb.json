@@ -1227,7 +1227,7 @@
     },
     {
       "tl": "Your skill is the root; money grows fast when you sell that skill to many clients, not when you turn to trading.",
-      "gt": "Your money comes in bursts, through contacts and opportunities, so keep a reserve for the empty months."
+      "gt": "Your skill brings the steady part; contacts and opportunities add to it in bursts. Live on the steady part and save the bursts for the empty months."
     },
     {
       "tl": "You keep money when there's a plan, but one large sum can slip away out of kindness or haste.",
@@ -1308,11 +1308,15 @@
     {
       "tl": "Yes, and it leans to your side: you truly value the family, but you attract people and soften easily.",
       "gt": "Loyalty is what you choose; attention from others comes on its own. State your boundaries early and the two never collide. This is a pattern in the chart, not something settled."
+    },
+    {
+      "tl": "Yes, on both sides: you both truly value the family, yet each of you attracts people.",
+      "gt": "Lasting together is what the two of you choose; attention from others comes on its own. Agree early on a few things neither of you will do. This is a pattern in the chart, not something settled."
     }
   ],
   "sao_kiem_tien": {
-    "Tử Vi": "managing, being the name on the door, anywhere your standing can be turned into income",
-    "Thiên Cơ": "planning, working things out and linking different sides; your money grows by moving, not by sitting still",
+    "Tử Vi": "managing, leading your own area, anywhere your standing can be turned into income",
+    "Thiên Cơ": "planning, working things out and linking different sides; money comes from your head and your contacts more than from one long-held seat",
     "Thái Dương": "work in front of people: teaching, speaking, public service; reputation comes first and money follows",
     "Vũ Khúc": "finance, technical work, disciplined trade; you earn through effort and exact numbers",
     "Thiên Đồng": "services, food, leisure and care; money comes steadily and gently, and cut-throat places don't suit you",

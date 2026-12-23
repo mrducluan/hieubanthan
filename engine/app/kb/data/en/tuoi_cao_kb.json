@@ -26,6 +26,16 @@
       "cau_hoi": "How can I live lightly and enjoy these years?",
       "tu_soi": "What made you happiest this past week, with no one there to praise it?",
       "moi": "Which hobbies suit your chart, and which years suit trips and gatherings?"
+    },
+    "tinh_cam_mot_minh": {
+      "tieu_de": "Love and companionship",
+      "cau_hoi": "Looking back on love, what should I keep?",
+      "moi": "How does your love life look in hindsight, and who can keep you company now?"
+    },
+    "gia_dinh_khong_con": {
+      "tieu_de": "Family & relatives",
+      "cau_hoi": "How close am I to my family?",
+      "moi": "Who in the family is closest to you, and how can you bring relatives nearer?"
     }
   },
   "dai_han": {
@@ -39,7 +49,7 @@
     },
     "Huynh Đệ": {
       "chu_de": "siblings and old friends",
-      "nen_lam": "See your siblings regularly while you can all still travel.",
+      "nen_lam": "See your siblings regularly; don't wait for a big occasion.",
       "de_vap": "Old stories or shared land may cause hard feelings.",
       "thuan": "A good time to reconnect with siblings and old friends.",
       "can_bang": "Call each other on a schedule and write down any money matters.",
@@ -47,7 +57,7 @@
     },
     "Phu Thê": {
       "chu_de": "your partner and life together",
-      "nen_lam": "Do one thing together every day: a walk, a cup of tea, a meal.",
+      "nen_lam": "Do one thing together every day: a walk, a cup of tea, a meal; if you live alone, keep a regular date with a friend.",
       "de_vap": "Being together all day, you may get annoyed over small things.",
       "thuan": "A good time to go somewhere together and do what you once promised each other.",
       "can_bang": "Keep a corner of your own each, and share your meals.",
@@ -154,7 +164,7 @@
         "mang": "you and your partner",
         "y": "The two of you may get annoyed over small things or disagree about the children.",
         "tranh": "bringing up the past while angry, hiding money or health matters from each other",
-        "lam": "do one light thing together every day and go to check-ups together"
+        "lam": "do one light thing together every day; if you live alone, see old friends and family more often"
       },
       "Điền Trạch": {
         "nhan": "go slowly with house matters",
@@ -174,7 +184,7 @@
       "Tài Bạch": {
         "nhan": "money feels easier",
         "mang": "money for later life",
-        "y": "Money loosens up: a sum arrives in time, or your children help.",
+        "y": "Money loosens up: a sum may arrive in time, or your children help.",
         "lam": "set part aside for health and part for the trip you want"
       },
       "Quan Lộc": {
@@ -187,7 +197,7 @@
         "nhan": "good for the two of you",
         "mang": "you and your partner",
         "y": "Home feels warmer; talking and indulging each other comes easily.",
-        "lam": "go away together for a few days, or invite old friends over"
+        "lam": "go away together for a few days; if you live alone, invite old friends over"
       },
       "Điền Trạch": {
         "nhan": "good for home and gatherings",
@@ -276,7 +286,7 @@
     },
     "Thiên Tài": {
       "chu_de": "outings, company, an unexpected sum",
-      "nen_thuan": "Good for travel, meeting people, a little extra money.",
+      "nen_thuan": "Good for travel, meeting people, perhaps a little extra money.",
       "de_vap": "You may spend freely or believe high-return offers.",
       "nen_chu_dong": "Leave your retirement money alone and spend only what's extra.",
       "thang": "good for outings and friends; spend within a limit",
@@ -321,7 +331,7 @@
       "mang": "health and surprises",
       "can": {
         "nhan": "your strength comes first",
-        "y": "Surprises may come one after another and tire you quickly.",
+        "y": "Surprises may come one after another, so save your strength.",
         "tranh": "heavy lifting, travelling far alone, rushing when angry",
         "lam": "have a check-up early in the year and keep a relative's number at hand"
       },
@@ -401,7 +411,7 @@
       ],
       "Thái Dương": [
         "You're happiest with people around",
-        "Mornings in the park, group activities and volunteering suit you; early sun does you good."
+        "Mornings in the park, group activities and volunteering suit you; early sun is pleasant."
       ],
       "Vũ Khúc": [
         "You enjoy hands-on tasks with visible results",
@@ -465,7 +475,7 @@
     "di": {
       "thuan": [
         "Made for going places",
-        "You meet good people when you go out and come home refreshed. Plan one or two trips a year: old friends, your hometown, a pilgrimage."
+        "You meet good people when you go out and come home cheerful. Plan one or two trips a year: old friends, your hometown, a pilgrimage."
       ],
       "can_bang": [
         "Short trips are fun, long ones need planning",
@@ -473,7 +483,7 @@
       ],
       "can_chu_dong": [
         "Happier at home than far away",
-        "Long trips tire you quickly. Day trips suit you, or invite friends and family over; if you must go far, always take a companion."
+        "Long trips are tiring. Day trips suit you, or invite friends and family over; if you must go far, always take a companion."
       ]
     },
     "thuc_thuong": {
@@ -540,7 +550,7 @@
         ],
         "can_chu_dong": [
           "Better to have your own place, ideally near your children. Living together for long may tire you all.",
-          "This isn't about love; when each keeps their own rhythm, meeting is a joy. If you need care one day, talk it over with the whole family first."
+          "This isn't about love; when each keeps their own rhythm, meeting is a joy. Talk early with the whole family about who would help if you ever need care."
         ]
       },
       "nam_vui": {
@@ -551,7 +561,8 @@
         "khong": [
           "The next ten years run fairly evenly, so there's no need to wait for a special year: go when you feel well.",
           "One occasion a year with the whole family is already precious."
-        ]
+        ],
+        "xa_gan": "Good for seeing old friends and short outings: {ds}."
       }
     }
   },
@@ -618,7 +629,7 @@
       "y_nghia": "Good for arranging savings, property papers and what you'll leave to your children.",
       "nen": "Talk with all your children, write down your wishes, ask a legal expert.",
       "tranh": "Believing high-return offers or signing for others.",
-      "hay_gap": "A sum coming in, a property matter to settle."
+      "hay_gap": "Possibly a sum coming in, a property matter to settle."
     },
     "9": {
       "chu_de": "A year of a lighter heart",
@@ -641,7 +652,7 @@
       "nhan": "Closeness",
       "hop_de": [
         "seeing old friends and siblings",
-        "talking with your partner",
+        "longer talks with the person closest to you",
         "making up over an old matter"
       ]
     },
@@ -722,6 +733,10 @@
       "can_chu_dong": [
         "You weren't destined to live close to your parents: you left early, or lived near and often disagreed.",
         "What you had to manage alone when young has become your steadiness now; don't leave your own children guessing how you feel."
+      ],
+      "hai_mat": [
+        "Your parents truly loved and supported you, but living close brought disagreement.",
+        "Keep the love and pass those stories on; the old disagreements can rest now."
       ]
     }
   },
@@ -729,7 +744,7 @@
     "tre": "childhood and early youth",
     "lon": "the years of building your life"
   },
-  "thay_chu": "friends, coworkers => friends, neighbours\nfriends and coworkers => friends and neighbours\nfriends' and colleagues' => friends' and neighbours'\nfriends or colleagues => friends or neighbours\nAble to earn and manage money => Good at looking after money\nfriends and colleagues => friends and neighbours\nfriends or colleagues => friends or neighbours\nfriends, colleagues => friends, neighbours\nparents or boss => elders in the family\nparents and bosses => elders in the family\na colleague => a friend\nyour boss => an elder\non payday => on the day your pension arrives\npayday => pension day\nparents or boss => elders in the family\nYou're quick to spot chances to earn extra => You're quick to spot a good chance\nbuilding, marrying or opening a business => building or marrying\nmoving, changing jobs, traveling far => moving house, traveling far\nyour working hours don't line up => your daily rhythms don't line up\nanything that needs words goes well: studying, writing, paperwork, speaking clearly => anything that needs words goes well: reading, writing, paperwork, speaking clearly\nif you keep your current income => if you keep your present sources of income\nare good at turning your work into real value => are good at making the most of what you have\nTrack income and spending monthly; set aside part of any money earned away from home => Track income and spending monthly; set part of it aside\nhome is a big project => home takes a lot of attention\nto take on big projects with => to share big matters with\nyour children and your work => your children and your daily affairs\nReport on your work to the person directly in charge of you every month => When someone invites you along, try one session first\nclassmates, colleagues, neighbors => old friends, neighbors\nturning your work into real value => making the most of what you have",
+  "thay_chu": "When your parents or boss ask you to do something, ask one question => When someone in the family asks you to do something, ask one question\nNext time you disagree with an elder => Next time you disagree with someone at home\nEach week, meet someone outside of work for a drink => Each week, meet a friend for a drink\nEach week, send your parents a photo => Each week, send your family a photo\nFor each investment, put in at most a third of the money you have, keeping the rest as an emergency fund => Keep your money somewhere safe that you can draw on; ask someone close before following any offer of high returns\nbefore investing any more => before any large expense\nbefore investing more => before any large expense\nCall your parents regularly => Call your family regularly\nThe early years of raising children can be unsettled, like sending them away or changing schools often; it calms down as they grow => When your children were small the home was often unsettled; it calmed down as they grew\nSplit your money three ways: spending, reserve and investing => Split your money three ways: spending, medical costs and reserve\ngood for visiting parents and sorting papers => good for visiting relatives and sorting papers\nPut your big money and property moves into these periods => Settle your money matters and property papers in these periods\n, later in life. => .\nfriends, coworkers => friends, neighbours\nfriends and coworkers => friends and neighbours\nfriends' and colleagues' => friends' and neighbours'\nfriends or colleagues => friends or neighbours\nAble to earn and manage money => Good at looking after money\nfriends and colleagues => friends and neighbours\nfriends or colleagues => friends or neighbours\nfriends, colleagues => friends, neighbours\nparents or boss => the family\nparents and bosses => the family\na colleague => a friend\nyour boss => someone in the family\non payday => on the day your pension arrives\npayday => pension day\nparents or boss => the family\nYou're quick to spot chances to earn extra => You're quick to spot a good chance\nbuilding, marrying or opening a business => building or marrying\nmoving, changing jobs, traveling far => moving house, traveling far\nyour working hours don't line up => your daily rhythms don't line up\nanything that needs words goes well: studying, writing, paperwork, speaking clearly => anything that needs words goes well: reading, writing, paperwork, speaking clearly\nif you keep your current income => if you keep your present sources of income\nare good at turning your work into real value => are good at making the most of what you have\nTrack income and spending monthly; set aside part of any money earned away from home => Track income and spending monthly; set part of it aside\nhome is a big project => home takes a lot of attention\nto take on big projects with => to share big matters with\nyour children and your work => your children and your daily affairs\nReport on your work to the person directly in charge of you every month => When someone invites you along, try one session first\nclassmates, colleagues, neighbors => old friends, neighbors\nturning your work into real value => making the most of what you have",
   "thang_chung": {
     "thuan": "An easy month: good for short outings, a family meal, seeing old friends.",
     "can_bang": "A steady month: keep regular meals and sleep, and get outside a little every day.",
@@ -771,7 +786,8 @@
       "Blood pressure and blood sugar, eyes and ears, bones and joints, sleep, memory: ask about each of them once a year. Keep the home well lit, the floors dry and a grab bar in the bathroom. This is a general reminder for this age, not something read from your chart, and not medical advice."
     ],
     "yen_long": "At this age, a slower year is mostly a reminder to look after your energy and savings; outings and family time go on as usual.",
-    "mot_minh": "If you live on your own now, read this chapter as a look back; the parts to use are the ones about family and old friends."
+    "mot_minh": "If you live on your own now, read this chapter as a look back; the advice for today is in the chapters on family and on friends.",
+    "khong_con": "Where this reading mentions children and grandchildren, read it as nieces, nephews and young people close to you."
   },
   "ban_do_thay": null
 }

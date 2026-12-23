@@ -1061,7 +1061,7 @@
      },
      "muon_thi_ben": {
       "tl": "Duyên của bạn là duyên muộn: mối thời trẻ hay dở dang, mối đến sau mới là mối ở lại.",
-      "gt": "Nếu đang một mình thì bây giờ chưa phải là trễ; nếu đã có gia đình thì càng về sau càng êm."
+      "gt": "Nếu đang một mình thì bây giờ chưa phải là trễ; nếu đã có gia đình thì thường êm hơn về sau."
      },
      "lan_dan": {
       "tl": "Đường tình của bạn nhiều khúc quanh, thường qua vài mối mới yên.",
@@ -1770,23 +1770,23 @@
    "toan_bai": [
     [
      "cha mẹ hay sếp",
-     "người trên"
+     "người nhà"
     ],
     [
      "cha mẹ hay cấp trên",
-     "người trên"
+     "người nhà"
     ],
     [
      "Cha mẹ hay sếp",
-     "Người trên"
+     "Người nhà"
     ],
     [
      "Cha mẹ hay cấp trên",
-     "Người trên"
+     "Người nhà"
     ],
     [
      "cha mẹ hoặc sếp",
-     "người trên"
+     "người nhà"
     ],
     [
      "cha mẹ, thầy cô hay sếp",
@@ -1822,7 +1822,7 @@
     ],
     [
      "cẩn thận lời nói với cấp trên",
-     "cẩn thận lời nói với người trên"
+     "cẩn thận lời nói với người nhà"
     ],
     [
      "ngày nhận lương hưu",
@@ -1854,7 +1854,7 @@
     ],
     [
      "ở chỗ làm bạn cũng khó tập trung",
-     "việc đang làm bạn cũng khó tập trung"
+     "làm việc gì bạn cũng khó tập trung"
     ],
     [
      "đừng trông vào tình thân ở chỗ làm",

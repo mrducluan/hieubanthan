@@ -29,6 +29,16 @@
       "cau_hoi": "Tuổi này tôi sống sao cho vui, cho nhẹ người?",
       "tu_soi": "Tuần vừa rồi, việc gì làm bạn vui nhất mà không cần ai khen?",
       "moi": "Thú vui nào hợp với lá số của bạn, và năm nào hợp đi xa, sum họp?"
+    },
+    "tinh_cam_mot_minh": {
+      "tieu_de": "Chuyện tình cảm",
+      "cau_hoi": "Nhìn lại chuyện tình cảm, tôi nên giữ điều gì?",
+      "moi": "Chuyện tình cảm của bạn nhìn lại thế nào, và ai có thể bầu bạn với bạn lúc này?"
+    },
+    "gia_dinh_khong_con": {
+      "tieu_de": "Gia đình & họ hàng",
+      "cau_hoi": "Tôi và người nhà gần nhau thế nào?",
+      "moi": "Ai trong nhà gần bạn nhất, và làm sao để họ hàng gần mình hơn?"
     }
   },
   "thu_tu": [
@@ -58,7 +68,7 @@
     },
     "Huynh Đệ": {
       "chu_de": "anh chị em và bạn già",
-      "nen_lam": "Hẹn anh chị em gặp nhau đều, lúc còn đi lại được.",
+      "nen_lam": "Hẹn anh chị em gặp nhau đều, đừng đợi tới dịp lớn.",
       "de_vap": "Dễ giận nhau vì chuyện cũ hoặc phần đất chung.",
       "thuan": "Hợp nối lại với anh chị em, bạn cũ lâu ngày chưa gặp.",
       "can_bang": "Gọi điện hỏi thăm nhau theo lịch, chuyện tiền thì ghi rõ.",
@@ -66,7 +76,7 @@
     },
     "Phu Thê": {
       "chu_de": "vợ chồng, người bạn đời",
-      "nen_lam": "Dành cho nhau một việc làm chung mỗi ngày: đi bộ, uống trà, nấu bữa cơm.",
+      "nen_lam": "Dành cho nhau một việc làm chung mỗi ngày: đi bộ, uống trà, nấu bữa cơm; sống một mình thì giữ hẹn đều với một người bạn.",
       "de_vap": "Ở cạnh nhau cả ngày nên dễ bực vì chuyện nhỏ.",
       "thuan": "Hợp đi đâu đó cùng nhau, làm nốt điều hai người từng hẹn.",
       "can_bang": "Mỗi người giữ một góc riêng, còn bữa cơm thì ăn chung.",
@@ -173,7 +183,7 @@
         "mang": "vợ chồng, bạn đời",
         "y": "Hai người dễ bực vì chuyện nhỏ hoặc vì khác ý về con cháu.",
         "tranh": "nhắc lại chuyện cũ lúc đang giận, giấu nhau chuyện tiền, chuyện sức khoẻ",
-        "lam": "mỗi ngày làm chung một việc nhẹ, đi khám thì đi cùng nhau"
+        "lam": "mỗi ngày làm chung một việc nhẹ; sống một mình thì hẹn gặp bạn cũ, người nhà đều hơn"
       },
       "Điền Trạch": {
         "nhan": "chuyện nhà cửa nên chậm",
@@ -193,7 +203,7 @@
       "Tài Bạch": {
         "nhan": "tiền nong dễ thở",
         "mang": "tiền dưỡng già",
-        "y": "Tiền dễ thở hơn, có khoản về đúng lúc hoặc con cháu biếu.",
+        "y": "Tiền dễ thở hơn, có thể có khoản về đúng lúc hoặc con cháu biếu.",
         "lam": "để riêng một phần cho sức khoẻ, một phần cho chuyến đi bạn muốn"
       },
       "Quan Lộc": {
@@ -206,7 +216,7 @@
         "nhan": "hợp vun vén hai người",
         "mang": "vợ chồng, bạn đời",
         "y": "Trong nhà ấm hơn; hai người dễ nói chuyện, dễ chiều nhau.",
-        "lam": "đi đâu đó cùng nhau vài ngày, hoặc mời bạn cũ của hai người tới chơi"
+        "lam": "đi đâu đó cùng nhau vài ngày; sống một mình thì mời bạn cũ tới chơi"
       },
       "Điền Trạch": {
         "nhan": "hợp chăm chỗ ở, sum họp",
@@ -295,7 +305,7 @@
     },
     "Thiên Tài": {
       "chu_de": "giao du, đi đây đi đó, khoản tiền bất ngờ",
-      "nen_thuan": "Hợp đi chơi xa, gặp nhiều người, có khoản tiền thêm.",
+      "nen_thuan": "Hợp đi chơi xa, gặp nhiều người, có thể thêm một khoản nhỏ.",
       "de_vap": "Dễ tiêu rộng tay hoặc tin lời mời lãi cao.",
       "nen_chu_dong": "Nên giữ nguyên khoản dưỡng già, chỉ tiêu phần dư.",
       "thang": "hợp đi chơi, gặp bạn; tiền thì chi có mức",
@@ -340,7 +350,7 @@
       "mang": "sức khoẻ, việc bất ngờ",
       "can": {
         "nhan": "giữ sức là chính",
-        "y": "Việc bất ngờ dễ tới dồn dập, bạn mau mệt.",
+        "y": "Việc bất ngờ dễ tới dồn dập, nên giữ sức.",
         "tranh": "làm việc nặng, đi xa một mình, giận quá hoá vội",
         "lam": "khám sức khoẻ đầu năm, để sẵn số người thân gọi được ngay"
       },
@@ -420,7 +430,7 @@
       ],
       "Thái Dương": [
         "Bạn vui khi có người quanh mình",
-        "Hợp ra công viên buổi sáng, sinh hoạt hội nhóm, việc thiện; nắng sớm làm bạn khoẻ người."
+        "Hợp ra công viên buổi sáng, sinh hoạt hội nhóm, việc thiện; nắng sớm cũng dễ chịu."
       ],
       "Vũ Khúc": [
         "Bạn vui với việc tay chân ra kết quả thấy được",
@@ -484,7 +494,7 @@
     "di": {
       "thuan": [
         "Hợp đi đây đi đó",
-        "Ra ngoài bạn dễ gặp người tốt, đi về thấy khoẻ người. Mỗi năm nên có một hai chuyến: thăm bạn cũ, về quê, hành hương."
+        "Ra ngoài bạn dễ gặp người tốt, đi về thấy vui. Mỗi năm nên có một hai chuyến: thăm bạn cũ, về quê, hành hương."
       ],
       "can_bang": [
         "Đi gần thì vui, đi xa cần chuẩn bị",
@@ -492,7 +502,7 @@
       ],
       "can_chu_dong": [
         "Vui ở nhà hơn đi xa",
-        "Đi xa bạn mau mệt. Hợp chuyến trong ngày, hoặc mời bạn bè, con cháu tới nhà; cần đi xa thì nhất định có người đi cùng."
+        "Đi xa dễ mệt. Hợp chuyến trong ngày, hoặc mời bạn bè, con cháu tới nhà; cần đi xa thì nhất định có người đi cùng."
       ]
     },
     "thuc_thuong": {
@@ -559,7 +569,7 @@
         ],
         "can_chu_dong": [
           "Nên có chỗ ở riêng, gần nhà con càng tốt. Ở chung lâu bạn và con cháu dễ mệt vì nhau.",
-          "Đây không phải chuyện thương hay không; mỗi người một nếp thì gặp nhau lại vui. Khi sức yếu cần người chăm thì bàn trước với cả nhà."
+          "Đây không phải chuyện thương hay không; mỗi người một nếp thì gặp nhau lại vui. Chuyện ai chăm khi sức yếu thì nên bàn sớm với cả nhà."
         ]
       },
       "nam_vui": {
@@ -570,11 +580,172 @@
         "khong": [
           "Mười năm tới nhịp khá đều, không cần đợi năm đẹp: khoẻ lúc nào đi lúc ấy.",
           "Mỗi năm giữ một dịp cả nhà về đông đủ là quý rồi."
-        ]
+        ],
+        "xa_gan": "Hợp gặp lại bạn cũ, đi chơi gần: năm {ds}."
       }
     }
   },
   "thay": [
+    [
+      "con cái, học trò, việc làm chung",
+      "con cháu"
+    ],
+    [
+      "Thu nhập của bạn dễ lên xuống theo từng giai đoạn, tháng dư tháng hụt nếu không có khoản đều đặn",
+      "Tiền của bạn dễ tháng dư tháng hụt nếu không chia sẵn từ đầu tháng"
+    ],
+    [
+      "Bạn nhạy với các cơ hội kiếm thêm và không ngại thử những cách làm ra tiền mới",
+      "Bạn nhạy chuyện tiền nong, xoay xở khéo trong nhà"
+    ],
+    [
+      "Bạn có cơ hội cả về tiền, vị trí lẫn tiếng tốt",
+      "Bạn có của ăn của để, có tiếng tốt với xóm giềng"
+    ],
+    [
+      "dạy dỗ, dẫn dắt người dưới tốt: đàn em, học trò, cấp dưới là nơi tài của bạn có chỗ dùng",
+      "chỉ bảo người trẻ rất khéo: con cháu, học trò cũ là nơi điều bạn biết có chỗ dùng"
+    ],
+    [
+      "chuyện cũ với cha mẹ, anh em hoặc chỗ làm quay lại",
+      "chuyện cũ với anh em, họ hàng quay lại"
+    ],
+    [
+      "Bạn dễ dồn hết tiền vào một cơ hội vì tin mình làm được, không chừa đường lùi",
+      "Bạn dễ dồn hết tiền vào một chỗ vì tin là chắc, không chừa phần dự phòng"
+    ],
+    [
+      "Mỗi khoản đầu tư, chỉ bỏ vào tối đa một phần ba số tiền đang có, phần còn lại giữ làm quỹ dự phòng",
+      "Giữ tiền ở chỗ an toàn, rút được khi cần; ai rủ gửi lãi cao thì hỏi một người thân trước"
+    ],
+    [
+      "Chia tiền làm ba phần: chi tiêu, dự phòng, đầu tư",
+      "Chia tiền làm ba phần: chi tiêu, khám bệnh, dự phòng"
+    ],
+    [
+      "trước khi đầu tư thêm",
+      "trước khi tính khoản lớn"
+    ],
+    [
+      "Gọi cho cha mẹ đều đặn",
+      "Gọi cho người nhà đều đặn"
+    ],
+    [
+      "Mỗi tuần gửi cha mẹ một tấm ảnh",
+      "Mỗi tuần gửi người nhà một tấm ảnh"
+    ],
+    [
+      "hợp thăm hỏi cha mẹ",
+      "hợp thăm hỏi họ hàng"
+    ],
+    [
+      "Thăm hỏi cha mẹ, sắp lại giấy tờ",
+      "Thăm hỏi họ hàng, sắp lại giấy tờ"
+    ],
+    [
+      "Gọi về nhà, sắp lại hồ sơ",
+      "Gọi hỏi thăm họ hàng, sắp lại hồ sơ"
+    ],
+    [
+      "Ở chung với cha mẹ lâu dài dễ sinh trái ý: ở gần mà riêng nhà thường êm hơn.",
+      "Chuyện trái ý với cha mẹ ngày trước, nay nhẹ lòng được rồi."
+    ],
+    [
+      "Điều gì từ cha mẹ bạn muốn giữ, điều gì bạn muốn làm khác đi?",
+      "Chuyện nào về cha mẹ bạn muốn kể lại cho người trong nhà?"
+    ],
+    [
+      "Con ít hợp ở gần cha mẹ, dân gian có lệ nhận cha mẹ nuôi, hoặc cho con gọi cha mẹ bằng cậu mợ, chú thím.",
+      ""
+    ],
+    [
+      "Có nơi giữ tục làm lễ cưới hai lần với cùng một người, một lễ nhỏ trước và lễ chính sau, để ứng vào chữ hai lần đò.",
+      ""
+    ],
+    [
+      "Những năm đầu nuôi con dễ xáo trộn như gửi con xa, đổi trường nhiều lần; con lớn thì yên dần",
+      "Thời con còn nhỏ, trong nhà hay xáo trộn; con lớn thì yên dần"
+    ],
+    [
+      "Những năm đầu nuôi con dễ xáo trộn như gửi con xa",
+      "Thời con còn nhỏ, trong nhà hay xáo trộn"
+    ],
+    [
+      "là điều hai người bàn sớm và ảnh hưởng nhiều tới quyết định cưới",
+      "là điều hai người hay bàn nhiều"
+    ],
+    [
+      "việc lớn như cưới, về chung nhà nên đi chậm và bàn kỹ trước",
+      "việc lớn của hai người nên bàn kỹ trước"
+    ],
+    [
+      "Con cái là động lực lớn",
+      "Con cái là niềm vui lớn"
+    ],
+    [
+      "dễ có chuyện vui về tình cảm, cưới hỏi; nhiều người thấy mình sẵn sàng hơn để tiến tới",
+      "dễ có chuyện vui trong nhà, trong họ"
+    ],
+    [
+      "Bạn bè dễ là người đẩy bạn đến quyết định cưới, hoặc",
+      "Bạn bè dễ góp lời vào chuyện hai người, hoặc"
+    ],
+    [
+      "có duyên gặp gỡ, cưới hỏi",
+      "ấm chuyện hai người, dễ có thêm bạn"
+    ],
+    [
+      "năm sao vợ chồng tới: chưa có đôi dễ có duyên gặp, đã có đôi hợp vun đắp",
+      "năm sao vợ chồng tới: hợp vun đắp chuyện hai người; sống một mình thì dễ có bạn trò chuyện"
+    ],
+    [
+      "có trường phái cho rằng quyết định cưới sau khi giai đoạn này qua đi thì bền hơn",
+      "việc lớn của hai người trong giai đoạn này nên bàn chậm"
+    ],
+    [
+      "Chuyện cưới hỏi của bạn dễ chịu ảnh hưởng của cha mẹ: được giới thiệu hoặc được cha mẹ thúc",
+      "Chuyện cưới hỏi của bạn ngày trước dễ có bàn tay cha mẹ: được giới thiệu hoặc được thúc"
+    ],
+    [
+      "Chuyện cưới hỏi của bạn dễ chịu ảnh hưởng của cha mẹ",
+      "Chuyện cưới hỏi của bạn ngày trước dễ có bàn tay cha mẹ"
+    ],
+    [
+      "Lần tới không đồng ý với người lớn, nói nhẹ \"con muốn thử cách này\" và nêu một lý do",
+      "Lần tới không đồng ý với ai trong nhà, nói nhẹ \"để tôi thử cách này\" và nêu một lý do"
+    ],
+    [
+      "Khi cha mẹ hay sếp nhờ việc, hỏi lại một câu \"bố mẹ muốn kết quả thế nào ạ?\" hoặc \"anh chị muốn kết quả thế nào ạ?\" trước khi làm",
+      "Khi người nhà nhờ việc, hỏi lại một câu cho rõ ý họ trước khi làm"
+    ],
+    [
+      "Việc lớn về tiền bạc, tài sản nên dồn vào quãng này",
+      "Việc sắp xếp tiền nong, giấy tờ nhà đất nên làm xong trong quãng này"
+    ],
+    [
+      ", lúc tuổi đã lớn",
+      ""
+    ],
+    [
+      "với đồng nghiệp, bạn bè",
+      "với bạn bè, hàng xóm"
+    ],
+    [
+      "đi công tác hay đi xa",
+      "đi xa"
+    ],
+    [
+      "đi công tác xa",
+      "đi xa"
+    ],
+    [
+      "người dưới quyền",
+      "người trẻ quanh bạn"
+    ],
+    [
+      "người dưới tay",
+      "người trẻ quanh bạn"
+    ],
     [
       "Hợp mở rộng quen biết, đi xa, vào một nhóm sinh hoạt mới",
       "Hợp đi xa, gặp bạn cũ, vào một nhóm sinh hoạt mới"
@@ -588,7 +759,7 @@
       "nhanh ý và biết giữ những gì mình có"
     ],
     [
-      "có đôi thì hẹn một buổi nói chuyện thẳng thắn về điều cả hai đang mong, chưa có đôi thì nghĩ kỹ mình mong gì",
+      "có đôi thì hẹn một buổi nói chuyện thẳng thắn về điều cả hai đang mong, chưa có đôi thì nghĩ rõ mình mong gì",
       "hẹn một buổi nói chuyện thẳng thắn với người bên cạnh về điều cả hai đang mong"
     ],
     [
@@ -601,7 +772,7 @@
     ],
     [
       "Cho mối quan hệ đi qua ít nhất một năm, gồm cả lúc khó, trước khi cưới",
-      "Mỗi tuần giữ một việc hai người làm cùng nhau"
+      "Mỗi tuần giữ một việc cả hai cùng làm"
     ],
     [
       "với bạn bè: góp vốn, cho mượn",
@@ -729,7 +900,7 @@
     ],
     [
       "Nên nhìn cách người ấy giữ lời trong việc nhỏ trước khi tin vào lời hứa lớn",
-      "Nên nói một câu cảm ơn về những điều người ấy đã giữ lời bao năm nay"
+      "Nên nói lời cảm ơn khi người nhà giữ lời với bạn, dù là việc nhỏ"
     ],
     [
       "Nên giữ chừng mực và nói rõ ranh giới khi đã có người thương",
@@ -757,7 +928,7 @@
     ],
     [
       "Nếu định cưới trong giai đoạn này, dành thêm thời gian chuẩn bị và một phương án dời ngày",
-      "Việc vui của con cháu trong giai đoạn này nên chuẩn bị sớm, có sẵn ngày thay"
+      "Việc vui trong nhà ở giai đoạn này nên chuẩn bị sớm, có sẵn ngày thay"
     ],
     [
       "người chưa có đôi dễ gặp người hợp",
@@ -769,7 +940,7 @@
     ],
     [
       "Cưới đúng người, đúng lúc thì đây là chỗ dựa thật; cưới vội hoặc cưới quá sớm mới là chỗ dễ dang dở",
-      "Ở với nhau tới giờ thì đây là chỗ dựa thật"
+      "Hai người hiểu nhau thì đây là chỗ dựa thật"
     ],
     [
       "cưới rồi dễ khá lên, người ấy đem lộc về",
@@ -785,7 +956,7 @@
     ],
     [
       "Từ tuổi hiện tại không còn giai đoạn mười năm nào nổi hẳn lên: muốn khá hơn thì nhờ tích từng bậc, không nhờ một đợt thời vận",
-      "Từ nay tiền bạc đi đều, không có đợt nào lên hẳn hay xuống hẳn"
+      "Từ nay tiền bạc không có đợt nào nổi hẳn lên; giữ đều và chắc là chính"
     ],
     [
       "Với nhịp đều như vậy, tích luỹ kỷ luật quan trọng hơn chờ thời",
@@ -816,10 +987,6 @@
       "Giữ một khoản đủ ba đến sáu tháng chi tiêu, chỉ dùng khi ốm hoặc việc gấp"
     ],
     [
-      "Thu nhập của bạn dễ lên xuống theo từng giai đoạn, tháng dư tháng hụt nếu không có khoản đều đặn",
-      "Tiền của bạn dễ tháng dư tháng hụt nếu không chia sẵn từ đầu tháng"
-    ],
-    [
       "Giữ một quỹ dự phòng sáu tháng chi tiêu ở tài khoản riêng, và chỉ dùng tiền ngoài quỹ cho việc mới",
       "Giữ khoản đủ sáu tháng chi tiêu ở tài khoản riêng, không đụng tới khi chưa thật cần"
     ],
@@ -828,20 +995,12 @@
       "Bạn dễ xuôi theo lời mời lãi nhanh mà thiếu minh bạch"
     ],
     [
-      "Bạn dễ dồn hết tiền vào một cơ hội vì tin mình làm được, không chừa đường lùi",
-      "Bạn dễ dồn hết tiền vào một chỗ vì tin là chắc, không chừa phần dự phòng"
-    ],
-    [
-      "Bạn nhạy với các cơ hội kiếm thêm và không ngại thử những cách làm ra tiền mới",
-      "Bạn nhạy chuyện tiền nong, xoay xở khéo trong nhà"
-    ],
-    [
       "Nên đặt mục tiêu tài sản theo năm và theo dõi bằng một bảng đơn giản",
       "Nên ghi tài sản, giấy tờ vào một cuốn sổ và cho một người tin cậy biết"
     ],
     [
       "Đặt cho mình một mục tiêu tài chính độc lập với gia đình",
-      "Giữ một khoản riêng của mình, không phải ngửa tay xin con"
+      "Giữ một khoản riêng của mình để tự chủ khi cần"
     ],
     [
       "Không cho mượn hay góp vốn bằng lời nói; khoản nào",
@@ -969,7 +1128,7 @@
     ],
     [
       "phải qua vài lần thử mới được người khác nhận ra",
-      "công sức của bạn được người ta hiểu ra chậm"
+      "phải lâu người ta mới nhận ra"
     ],
     [
       "Mỗi tuần nhận lời một cơ hội nhỏ người khác đưa tới, thay vì từ chối theo thói quen",
@@ -978,10 +1137,6 @@
     [
       "Viết ra một mục tiêu cho ba tháng tới, dán ở chỗ hay nhìn, mỗi tuần làm một bước nhỏ",
       "Chọn một việc vui cho ba tháng tới, mỗi tuần làm một chút"
-    ],
-    [
-      "Bạn có cơ hội cả về tiền, vị trí lẫn tiếng tốt",
-      "Bạn có của ăn của để, có tiếng tốt với xóm giềng"
     ],
     [
       "Tiền đến với bạn từ cả công sức đều đặn lẫn cơ hội bất ngờ",
@@ -1064,7 +1219,7 @@
       "hay gặp người khó tính hoặc đổi ý giữa chừng; chuyện tiền với người ngoài nên có giấy tờ"
     ],
     [
-      "Chủ động kể với người trên trong họ một kế hoạch cụ thể bạn đang làm, kèm thời hạn, để họ yên tâm",
+      "Chủ động kể với người nhà một kế hoạch cụ thể bạn đang làm, kèm thời hạn, để họ yên tâm",
       "Kể cho người nhà nghe bạn đang vui với việc gì, để họ yên tâm"
     ],
     [
@@ -1196,12 +1351,12 @@
       "Bạn kiên nhẫn trả lời những câu hỏi \"tại sao\" của các cháu"
     ],
     [
-      "Bạn chơi với con như một người bạn lớn, dạy con bằng trò chơi",
+      "Bạn chơi với con như một người bạn lớn, dạy con bằng trò chơi và cho con thử nhiều thứ",
       "Bạn chơi với các cháu như một người bạn lớn"
     ],
     [
       "Thống nhất với con ba quy tắc rõ ràng, dán lên tủ lạnh, và giữ đúng kể cả hôm bạn đang vui",
-      "Hỏi bố mẹ cháu nhà mình cho phép gì, rồi giữ đúng như thế"
+      "Hỏi bố mẹ cháu xem cháu được làm gì, rồi giữ đúng như thế"
     ],
     [
       "Bạn có thể chiều con theo hứng, hôm dễ hôm khó, khiến con không biết đâu là giới hạn",
@@ -1216,7 +1371,7 @@
       "Lúc mệt mà con cháu không nghe, bạn dễ to tiếng"
     ],
     [
-      "Bạn dễ phản ứng mạnh khi người trên trong họ áp đặt, nói một câu là hai bên lạnh nhau nhiều ngày",
+      "Bạn dễ phản ứng mạnh khi người nhà áp đặt, nói một câu là hai bên lạnh nhau nhiều ngày",
       "Bạn dễ giận khi bị người khác áp đặt, nói một câu là hai bên lạnh nhau nhiều ngày"
     ],
     [
@@ -1297,31 +1452,31 @@
     ],
     [
       "cha mẹ hoặc sếp",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ hay sếp",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ hay cấp trên",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ và cấp trên",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ, cấp trên",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ, sếp hay thầy cô",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ, thầy cô hay sếp",
-      "người trên trong họ"
+      "người nhà"
     ],
     [
       "cha mẹ hoặc thầy cô",
@@ -1346,14 +1501,6 @@
     [
       "từ cha mẹ, và nhờ đó vững tay nghề",
       "từ cha mẹ"
-    ],
-    [
-      "hỏi người có chuyên môn",
-      "hỏi người rành việc"
-    ],
-    [
-      "nên hỏi người có chuyên môn",
-      "nên hỏi người rành việc"
     ],
     [
       "đổi chỗ, đổi việc, đi xa",
@@ -1404,16 +1551,8 @@
       "thói quen dọn góc ngồi cho gọn, lập danh sách việc trong ngày, tập thở sâu buổi sáng"
     ],
     [
-      "dạy dỗ, dẫn dắt người dưới tốt: đàn em, học trò, cấp dưới là nơi tài của bạn có chỗ dùng",
-      "chỉ bảo người trẻ rất khéo: con cháu, học trò cũ là nơi điều bạn biết có chỗ dùng"
-    ],
-    [
       "cha mẹ, anh em, chỗ làm dễ đứng về phía bạn",
       "anh em, xóm giềng dễ đứng về phía bạn"
-    ],
-    [
-      "chuyện cũ với cha mẹ, anh em hoặc chỗ làm quay lại",
-      "chuyện cũ với anh em, họ hàng quay lại"
     ],
     [
       "dễ đổi chỗ làm, chỗ học hoặc dọn ra ở riêng",
@@ -1456,12 +1595,8 @@
       "nghĩ nhiều, ngồi lâu, ít vận động"
     ],
     [
-      "con cái, học trò, việc làm chung",
-      "con cháu"
-    ],
-    [
-      "ngoài công việc, uống một cốc nước",
-      "uống một cốc nước"
+      "một người ngoài công việc, uống một cốc nước",
+      "một người bạn, uống một cốc nước"
     ],
     [
       "mỗi tuần gặp một người ngoài công việc",
@@ -1622,13 +1757,9 @@
     [
       "hợp để dành cho việc bạn muốn bắt đầu hoặc chốt.",
       "hợp để dành cho chuyến đi, buổi sum họp hoặc điều bạn muốn làm."
-    ],
-    [
-      "người có chuyên môn",
-      "người rành việc"
     ]
   ],
-  "bo": "(?<!\\w)(sếp|người phụ trách|người cùng làm|bỏ ngang|dạy việc|chỉ việc|giao việc|chuyến công tác|buổi họp|người khác giới|mở rộng quá nhanh|vươn xa|chưa chín chắn|làm dưới tay|người làm cùng|cấp trên|cấp dưới|đồng nghiệp|công việc(?! nhà)|sự nghiệp|nghề|thăng tiến|thăng chức|lên chức|tăng lương|chỗ làm(?! (?:bạn|dịu|mình|cho))|đi làm|việc làm(?! (?:cho vui|chung|bằng|được|tháng|mỗi|nhỏ))|làm việc(?! (?:nặng|tay chân|tốt|nhà|họ|nhẹ|thiện|vặt))|xin việc|đổi việc|nhảy việc|nghỉ việc|bỏ việc|dự án|khách hàng|đối tác|khởi nghiệp|kinh doanh|buôn bán|làm ăn|mở việc|kiếm tiền|tăng thu nhập|nguồn thu|nguồn phụ|thị trường|thương hiệu|hạn chót|được giao|cất nhắc|vị trí cao|chức vụ|chức danh|lập nghiệp|học hành|việc học|thi cử|thi chứng chỉ|bằng cấp|chứng chỉ|đi học|học thêm|môn học|chuyên môn|kỹ năng|ở trường|màn hình lâu|(?<!thiên )lương(?! hưu| thiện| tâm| thực))(?!\\w)",
+  "bo": "(?<!\\w)(sếp|người phụ trách|người cùng làm|bỏ ngang|dạy việc|chỉ việc|giao việc|chuyến công tác|buổi họp|người khác giới|mở rộng quá nhanh|vươn xa|chưa chín chắn|làm dưới tay|người làm cùng|cấp trên|cấp dưới|đồng nghiệp|công việc(?! nhà)|sự nghiệp|nghề|thăng tiến|thăng chức|lên chức|tăng lương|chỗ làm(?! (?:bạn|dịu|mình|cho))|đi làm|việc làm(?! (?:cho vui|chung|bằng|được|tháng|mỗi|nhỏ))|làm việc(?! (?:nặng|tay chân|tốt|nhà|họ|nhẹ|thiện|vặt))|xin việc|đổi việc|nhảy việc|nghỉ việc|bỏ việc|dự án|khách hàng|đối tác|khởi nghiệp|kinh doanh|buôn bán|làm ăn|mở việc|kiếm tiền|tăng thu nhập|nguồn thu|nguồn phụ|thị trường|thương hiệu|hạn chót|được giao|cất nhắc|vị trí cao|chức vụ|chức danh|lập nghiệp|học hành|việc học|thi cử|thi chứng chỉ|bằng cấp|chứng chỉ|đi học|học thêm|môn học|(?<!người có )chuyên môn|kỹ năng|ở trường|màn hình lâu|(?<!thiên )lương(?! hưu| thiện| tâm| thực))(?!\\w)",
   "tu_soi_chung": "Điều gì làm bạn thấy dễ chịu nhất trong tuần này?",
   "tom_chung": {
     "thuan": "Mảng này là chỗ bạn dựa được.",
@@ -1659,6 +1790,10 @@
       "can_chu_dong": [
         "Bạn ít duyên ở gần cha mẹ: dễ xa nhà sớm, hoặc ở gần thì hay trái ý nhau.",
         "Nhiều điều hồi trẻ phải tự lo đã thành cái vững của bạn bây giờ; đừng để con cháu phải đoán lòng mình như thế."
+      ],
+      "hai_mat": [
+        "Cha mẹ thương và đỡ bạn thật, nhưng ở gần thì hay trái ý.",
+        "Giữ lại phần thương để kể cho người trong nhà; chuyện trái ý cũ nay nhẹ lòng được rồi."
       ]
     }
   },
@@ -1721,7 +1856,7 @@
       "y_nghia": "Hợp sắp lại tiền dưỡng già, giấy tờ nhà đất, chuyện để lại cho con.",
       "nen": "Bàn đủ mặt con cái, viết rõ ý mình, hỏi người rành pháp lý.",
       "tranh": "Tin lời mời lãi cao, đứng tên hộ.",
-      "hay_gap": "Có khoản tiền về, có chuyện nhà đất cần quyết."
+      "hay_gap": "Có thể có khoản tiền về, có chuyện nhà đất cần quyết."
     },
     "9": {
       "chu_de": "Năm nhẹ lòng",
@@ -1744,7 +1879,7 @@
       "nhan": "Gần gũi",
       "hop_de": [
         "hẹn bạn cũ, anh chị em",
-        "trò chuyện với người bạn đời",
+        "trò chuyện lâu hơn với người thân nhất",
         "làm hoà một chuyện cũ"
       ]
     },
@@ -1853,7 +1988,8 @@
       "Huyết áp và đường trong máu, mắt và tai, xương khớp, giấc ngủ, trí nhớ: mỗi năm hỏi bác sĩ một lượt. Trong nhà nên đủ sáng, sàn khô, nhà tắm có chỗ vịn để khỏi trượt chân. Đây là lời nhắc chung cho tuổi này, không lấy từ lá số và không thay lời bác sĩ."
     ],
     "yen_long": "Ở tuổi này, năm đi chậm phần lớn là lời nhắc giữ sức, giữ tiền; vui chơi, sum họp vẫn như thường.",
-    "mot_minh": "Nếu bây giờ bạn sống một mình, hãy đọc chương này như lời nhìn lại; phần để dùng là chỗ nói về con cháu và bạn cũ."
+    "mot_minh": "Nếu bây giờ bạn sống một mình, hãy đọc chương này như lời nhìn lại; lời cho hôm nay nằm ở chương Gia đình và chương Bạn bè.",
+    "khong_con": "Chỗ nào bài nói con cháu, bạn đọc là các cháu trong họ, người trẻ thân với bạn."
   },
   "ban_do_thay": [
     [
@@ -1894,7 +2030,7 @@
     ],
     [
       "chuyện với cha mẹ, cấp trên",
-      "chuyện với người trên trong họ"
+      "chuyện với người nhà"
     ],
     [
       "chuyện với cấp trên",

@@ -11,7 +11,7 @@
 
 ## RIÊNG-1 — bài luận riêng hơn + lời cho người từ 60 tuổi (2026-12-23)
 
-- [ ] Đọc lời mới còn là nháp: `engine/app/kb/data/tuoi_cao_kb.json` (chương Nghỉ ngơi & hưởng thụ, các cháu, để lại cho con) và danh sách ở `docs/soat/2026-12-rieng-1.md`; đạt thì nhắn em ghi sổ duyệt.
+- [x] Lời mới: anh giao em đọc và duyệt thay 2026-12-23 → sổ duyệt mức `uy_quyen`, bảng câu sửa ở `docs/soat/2026-12-rieng-1.md`.
 - [ ] Deploy engine trước web. Không migration.
 
 ## DUYET-13 — soát 17 tệp cuối: Kỳ Môn, lịch – tuổi, dùng chung (2026-12-22)

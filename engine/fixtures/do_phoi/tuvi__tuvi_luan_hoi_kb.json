@@ -258,9 +258,9 @@
 28
 ],
 "canh_bao/it_duyen_gan": [
-171,
+99,
 0,
-171
+99
 ],
 "canh_bao/muon_moi_ben": [
 30,
@@ -518,9 +518,9 @@
 118
 ],
 "dan_gian/gia_dinh/2/loi": [
-171,
+99,
 0,
-171
+99
 ],
 "dan_gian/quan_he/0/loi": [
 850,
@@ -573,9 +573,9 @@
 153
 ],
 "dan_gian/tinh_cam/2/loi": [
-137,
+75,
 0,
-137
+75
 ],
 "dan_gian/tinh_cam/3/loi": [
 28,
@@ -593,9 +593,9 @@
 832
 ],
 "dong_mang/hy": [
-779,
+430,
 0,
-779
+430
 ],
 "dong_mang/khoa": [
 822,
@@ -767,6 +767,16 @@
 0,
 0
 ],
+"hai_mat/22/gt": [
+0,
+0,
+0
+],
+"hai_mat/22/tl": [
+0,
+0,
+0
+],
 "hai_mat/3/gt": [
 138,
 0,
@@ -908,9 +918,9 @@
 14
 ],
 "mac_dinh/can_sua_chieu/tinh_cam": [
-8,
+1,
 0,
-8
+1
 ],
 "mac_dinh/phat_huy/gia_dinh": [
 6,
@@ -2513,9 +2523,9 @@
 219
 ],
 "tra_loi/giai_doan_kha/co/gt": [
-362,
+326,
 0,
-362
+326
 ],
 "tra_loi/giai_doan_kha/co/tl": [
 362,
@@ -2938,7 +2948,7 @@
 362
 ]
 },
-"ngan": 413,
+"ngan": 416,
 "so_la": 1000,
 "so_tre": 150
 }
