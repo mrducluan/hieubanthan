@@ -736,6 +736,7 @@
   "viec_gio": "{gio} hour ({khung}): head {phuong}, {cua} Gate{kem}.",
   "push_gio": "Good hours today (Qi Men): {ds}.",
   "push_muc": "{gio} {khung} toward {phuong}",
+  "viec_gio_vua": "The old books name the {cua} Gate for exactly this kind of task, but it is only a moderate gate. Use it when a favorable hour does not work for you:",
   "viec_ngay_khong": "Today has no truly favorable hour for this on the Qi Men chart. If you can move it, check the next day.",
   "hop_co": "In the {gio} hour, these directions suit your personal element and are favorable right now: {ds}. Give them priority.",
   "hop_khong": "The {gio} hour has no direction that both suits you personally and is favorable. If you need to pick a direction, check another time slot today.",

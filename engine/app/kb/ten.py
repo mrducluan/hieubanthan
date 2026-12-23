@@ -242,6 +242,7 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "huong.que": "quai_km", "huong.ky": "can", "cach.ky": "can", "huong_thuan": "huong", "hiem.phuong": "huong",
     "hop_menh.chung": "huong", "hop_menh.gio": "chi", "gio.huong_thuan": "huong", "gio.noi_bat": "huong",
     "gio.hop_menh": "huong", "viec.ky": "can", "viec.phuong": "huong", "gio_tot.chi": "chi", "gio_tot.phuong": "huong",
+    "gio_vua.chi": "chi", "gio_vua.phuong": "huong",
     "gio_tot.ky": "can",       # la bàn nghề (luan_hoi): MÃ hành nổi bật — web so với hanh[].hanh
 }
 

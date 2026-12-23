@@ -199,7 +199,7 @@ def viec_lon(c: dict) -> list[dict]:
                 ly.append(L("lich.vl.truc", "trực {truc} sách khuyên tránh việc này", truc=lh.ten("truc", hl.KB["truc"][c["truc"]]["ten"])))
             ly += [L("lich.vl.dan_gian", "ngày {ten}", ten=lh.ten("ky_dan_gian", hl.KB["ky_dan_gian"][k]["ten"]))
                    for k in c["ky_dan_gian"] if k in v["tranh_dan_gian"]]
-            if "诸事不宜" in c["ky"]:
+            if hl.hoan_het(c):
                 ly.append(L("lich.vl.hoan", "sách khuyên hoãn mọi việc lớn"))
             elif not ly and "馀事勿取" in c["nghi"]:
                 ly.append(L("lich.vl.chi_nen", "sách chỉ khuyên làm các việc ghi ở mục Nên"))

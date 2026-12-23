@@ -11,8 +11,8 @@
 
 ## DUYET-13 — soát 17 tệp cuối: Kỳ Môn, lịch – tuổi, dùng chung (2026-12-22)
 
-- [ ] Quyết Kỳ Môn: việc hợp cửa Đỗ / Cảnh (giấy tờ, ra mắt, làm việc sâu) có được gợi giờ theo đúng cửa của nó không? Nay chỉ gợi cửa thuận.
-- [ ] Quyết Xem ngày tốt: ngày 2/5/2026 và 27/4/2027 sách ghi "mọi việc không nên" mà trang vẫn chấm tốt cho động thổ — bỏ khỏi danh sách tốt không?
+- [x] Kỳ Môn: anh giao em quyết 2026-12-22 → gợi thêm tối đa hai giờ cửa Đỗ / Cảnh ở danh sách riêng "mức vừa" (LUAT-2).
+- [x] Xem ngày tốt: anh giao em quyết 2026-12-22 → bỏ, áp cho mọi ngày sách ghi "mọi việc không nên" và mọi việc (LUAT-2).
 - [ ] (Tuỳ chọn) Có sách Kỳ Môn Độn Giáp Bí Kíp Đại Toàn (quyển 21) thì gửi em để kiểm lời Cửu Độn.
 - [ ] Deploy engine trước web. Không migration.
 
