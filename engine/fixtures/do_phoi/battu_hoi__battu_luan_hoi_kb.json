@@ -113,17 +113,17 @@
 0
 ],
 "chan_dung_mau/con_dam": [
-1,
+0,
 0,
 0
 ],
 "chan_dung_mau/con_mong": [
-1,
+0,
 0,
 0
 ],
 "chan_dung_mau/con_ro": [
-6,
+0,
 0,
 0
 ],
@@ -143,7 +143,7 @@
 0
 ],
 "chan_dung_mau/mong": [
-1,
+0,
 0,
 0
 ],
@@ -158,7 +158,27 @@
 0
 ],
 "chan_dung_mau/ro": [
-1,
+0,
+0,
+0
+],
+"chan_dung_mau/ro_anh_em": [
+0,
+0,
+0
+],
+"chan_dung_mau/ro_cha_me": [
+0,
+0,
+0
+],
+"chan_dung_mau/ro_nguoi_ngoai": [
+0,
+0,
+0
+],
+"chan_dung_mau/ro_sep": [
+0,
 0,
 0
 ],
@@ -194,6 +214,31 @@
 ],
 "nghe_mau/tl": [
 22,
+0,
+0
+],
+"quy_nhan_tu/0": [
+2,
+0,
+0
+],
+"quy_nhan_tu/1": [
+2,
+0,
+0
+],
+"quy_nhan_tu/2": [
+1,
+0,
+0
+],
+"quy_nhan_tu/3": [
+0,
+0,
+0
+],
+"quy_nhan_tu/mau": [
+2,
 0,
 0
 ],
@@ -521,8 +566,29 @@
 2,
 0,
 0
+],
+"vi_sao_muon/co_qua": [
+2,
+0,
+0
+],
+"vi_sao_muon/hinh": [
+3,
+0,
+0
+],
+"vi_sao_muon/vang": [
+1,
+0,
+0
+],
+"vi_sao_muon/xung": [
+1,
+0,
+0
 ]
 },
+"ngan": 51,
 "so_la": 811,
 "so_tre": 0
 }

@@ -153,7 +153,7 @@
  "tvds.ly.sat1": "unexpected things often cut in",
  "tvds.ly.sat2": "many unexpected things cut in",
  "tvds.ly.cham": "things tend to arrive later than you hope",
- "tvds.ly.muon": "no trait of your own stands out strongly; you tend to follow the habits of the people around you",
+ "tvds.ly.muon": "this area doesn't follow one fixed pattern; each stage of life looks different",
  "tvds.ly.suc_chinh_ban": "your own strength",
  "tvds.ly.chuyen": "{t}",
  "tvds.ly.lan": " and ",
@@ -394,5 +394,8 @@
  "tvds.mt.thien_tuong": "tendency to be easily swayed",
  "tvds.mt.thien_luong": "habit of lecturing",
  "tvds.mt.that_sat": "haste",
- "tvds.mt.pha_quan": "wastefulness"
+ "tvds.mt.pha_quan": "wastefulness",
+ "tvds.nn.lech": " The ten-year background is {a}, but this year on its own is {b}.",
+ "tvds.lk.tom_cung": "Your strongest trait and the thing to work on both sit in {manh}: in measure it serves you, in excess it wears you out.",
+ "tvds.td.nguoi_giup_menh": "Help tends to come your way"
 }

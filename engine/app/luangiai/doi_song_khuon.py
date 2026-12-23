@@ -652,9 +652,9 @@ def tom_tu_hop(c: dict) -> str | None:
     d = _cum(dm["tieu_de"]) if dm else ""
     v = _cum(ly["tieu_de"]) if ly else ""
     if muc == "thuan":
-        return (L("khuon.tom.thuan_hai", f"Đây là mảng thuận của bạn: {d}. Chỉ cần giữ một điều: {v}.", d=d, v=v) if d and v
+        return (L("khuon.tom.thuan_hai", f"Đây là mảng thuận của bạn: {d}. Chỗ cần để ý: {v}.", d=d, v=v) if d and v
                 else L("khuon.tom.thuan", f"Đây là mảng thuận của bạn: {d}.", d=d) if d
-                else L("khuon.tom.thuan_vap", f"Mảng này thuận, chỉ cần giữ một điều: {v}.", v=v))
+                else L("khuon.tom.thuan_vap", f"Mảng này thuận; chỗ cần để ý: {v}.", v=v))
     if muc == "can_bang":
         return (L("khuon.tom.bang_hai", f"Hai mặt rõ: {d}; còn chỗ dễ vấp là {v}.", d=d, v=v) if d and v
                 else L("khuon.tom.bang_manh", f"Điểm tựa rõ nhất ở mảng này: {d}.", d=d) if d

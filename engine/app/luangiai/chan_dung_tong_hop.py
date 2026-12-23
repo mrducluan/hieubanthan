@@ -270,10 +270,11 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     # không mảng công việc, tiền bạc, tình cảm; hai bài gốc mượn chương cũng ở chế độ gọn cho trẻ.
     tuoi = hc.tuoi_tron(bt_sinh["lich"].date(), ngay_xem)
     tre = tuoi < config.TUOI_NGUOI_LON
-    tv = tds.lap(tv_sinh, ngay_xem, gon_tre=tre)
+    cao = tuoi >= config.TUOI_CAO             # RIÊNG-1: từ 60 tuổi — không mảng công việc; bài gốc ở chế độ gọn
+    tv = tds.lap(tv_sinh, ngay_xem, gon_tre=tre or cao)
     ls_bt = bds._la_so(bt_sinh)
     pt = bds.phan_tich(ls_bt)
-    bt = bds.lap(bt_sinh, ngay_xem, ls=ls_bt, gon_tre=tre)
+    bt = bds.lap(bt_sinh, ngay_xem, ls=ls_bt, gon_tre=tre or cao)
     tl = calc_nt.tra_loi_sach(tra_loi)
     n = None
     if tl:
@@ -288,7 +289,7 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     muc_viec: dict[str, str] = {}          # mảng → mức để chọn việc nên làm
     da_noi_hiem = False                    # câu "ngang với trùng ngẫu nhiên" chỉ nói ở hộp khác nhau đầu tiên của bài
     for mang in MANG_CO_MUC:
-        if tre and mang in MANG_BO_TRE:
+        if (tre and mang in MANG_BO_TRE) or (cao and mang == "cong_viec"):
             continue
         muc = {m: _muc_mon(bao[m], m, mang) for m in MON}
         h = dong_thuan(mang, muc, noi_hiem=not da_noi_hiem)
@@ -411,6 +412,12 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         for c in chuong:
             c["hop"] = hc.gap_hop(c.get("hop") or [], k_hc, tuoi)
             _hoan_canh(c, bao, k_hc)
+    if cao:
+        from app.luangiai import loi_cao_tuoi as lc  # noqa: PLC0415
+        lc.truoc(chuong, tuoi, "cd")
+        for c in chuong:
+            if c["ma"] == "cong_viec_tien":
+                c["tieu_de"], c["cau_hoi"] = lc.ten_chuong("tien_bac")
     for c in chuong:
         c["moi_xem"] = _moi_xem(c)
     cot_loi = [{**h, "tu_chuong": "tong_quan", "loai_goc": h["loai"], "loai": "cot_loi"}
@@ -420,5 +427,5 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
           **dsc.vai_doc(tuoi), "so_mang_cung": so_cung, "so_mang_khac": so_khac, "thieu": thieu, "cot_loi": cot_loi, "chuong": chuong,
           "ket": str(k["tong_quan"]["ket"]), "trang_thai": k["_meta"]["trang_thai"], "dien_dat": "mau",
           "nguon": L("cd.nguon", "Tử vi Nam phái · Bát tự Tử Bình · Nhân tướng (Ma Y, Thần Tướng Toàn Biên) — ghép, không thêm dữ kiện")}
-    from app.luangiai import loi_tre  # noqa: PLC0415
-    return loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi)     # CUA-TRE: lời KB của chính Chân dung cũng qua một cửa
+    from app.luangiai import loi_cao_tuoi, loi_tre  # noqa: PLC0415
+    return loi_cao_tuoi.ap(loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi), tuoi, "cd")     # CUA-TRE: lời KB của chính Chân dung cũng qua một cửa

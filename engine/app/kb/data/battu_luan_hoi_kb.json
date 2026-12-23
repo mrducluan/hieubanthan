@@ -87,6 +87,10 @@
   "chan_dung_mau": {
     "phoi_ngau": "{vai} thường là {kieu}.",
     "ro": "Trong lá số, {goi} có mặt rõ: đây là mối quan hệ có ảnh hưởng thật tới đời bạn.",
+    "ro_cha_me": "Dấu hiệu về cha mẹ trong lá số ở mức vừa: đủ để nhờ lúc cần, không đến mức quyết thay bạn.",
+    "ro_anh_em": "Dấu hiệu về anh chị em, bạn bè ở mức vừa: có nhau lúc cần, còn việc của ai nấy lo.",
+    "ro_sep": "Dấu hiệu về bề trên ở mức vừa: có người giao việc và đánh giá bạn, nhưng không kèm sát.",
+    "ro_nguoi_ngoai": "Dấu hiệu về người dưới ở mức vừa: có người để bạn chỉ việc, nhưng không đông.",
     "dam": "Trong lá số, {goi} chiếm phần rất lớn: họ ảnh hưởng mạnh tới các quyết định của bạn.",
     "mong": "Trong lá số, {goi} có mặt mờ: tình cảm vẫn có nhưng mỗi người thường tự lo phần mình.",
     "mong_sep": "Trong lá số, {goi} có mặt mờ: bạn ít khi được cấp trên kèm sát, việc phần lớn tự mình lo liệu và tự lên tiếng.",
@@ -278,5 +282,18 @@
   "dong_mang": {
     "hy": "năm sao vợ chồng tới: chưa có đôi dễ có duyên gặp, đã có đôi hợp vun đắp",
     "thuan": "ít nhất một cách đọc thấy năm này đỡ cho mảng này, không cách nào thấy cần lưu ý"
+  },
+  "vi_sao_muon": {
+    "vang": "lá số ít dấu hiệu về người bạn đời, nên duyên thường đến sau khi bạn đã yên một việc khác",
+    "xung": "chỗ của người bạn đời hay có thay đổi, dễ đổi nơi ở hoặc đổi kế hoạch chung",
+    "hinh": "hai người dễ để bụng chuyện nhỏ mà không nói ra",
+    "co_qua": "bạn quen tự lo một mình nên ngại mở lòng"
+  },
+  "quy_nhan_tu": {
+    "mau": "Theo chỗ các sao ấy đứng, người giúp bạn hay là {ds}.",
+    "0": "người lớn tuổi, họ hàng hoặc người quen của gia đình",
+    "1": "cha mẹ, thầy cô hoặc người ở chỗ học, chỗ làm",
+    "2": "chính người bạn đời hoặc người rất gần bạn",
+    "3": "con cháu, người trẻ hơn hoặc người gặp về sau"
   }
 }

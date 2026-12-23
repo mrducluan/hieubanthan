@@ -156,6 +156,40 @@
       "pha": "làm ngắt quãng",
       "trung": "lặp lại"
     },
+    "nam_ve_tru": {
+      "0": {
+        "hop": "dễ gần lại với họ hàng, quê nhà; có việc nhờ được người lớn trong họ",
+        "xung": "dễ xa quê, đổi nếp cũ hoặc có việc lớn trong họ phải lo",
+        "hinh": "chuyện cũ trong họ dễ bị khơi lại, nên nhường một bước",
+        "hai": "họ hàng dễ hiểu lầm vì tin truyền miệng, nên hỏi thẳng người trong cuộc",
+        "pha": "việc họ, việc quê hay bị hoãn hoặc xen ngang",
+        "trung": "việc của họ hàng, quê nhà lại đến tay bạn một lần nữa"
+      },
+      "1": {
+        "hop": "cha mẹ, anh em, chỗ làm dễ đứng về phía bạn",
+        "xung": "dễ đổi chỗ làm, chỗ học hoặc dọn ra ở riêng",
+        "hinh": "dễ bực mà không nói ra với cha mẹ, anh em hoặc đồng nghiệp",
+        "hai": "người nhà và người cùng làm dễ mong ở bạn nhiều hơn điều họ nói",
+        "pha": "kế hoạch ở nhà hoặc chỗ làm hay bị ngắt giữa chừng",
+        "trung": "chuyện cũ với cha mẹ, anh em hoặc chỗ làm quay lại, là dịp làm cho xong"
+      },
+      "2": {
+        "hop": "hai vợ chồng dễ đồng lòng; người chưa có đôi dễ gặp người hợp",
+        "xung": "dễ đổi chỗ ở hoặc đổi nếp sống của hai người",
+        "hinh": "hai người dễ để bụng chuyện nhỏ, nên nói ra trong ngày",
+        "hai": "hai người dễ mong khác nhau về tiền, về con hoặc chỗ ở; nên hỏi cho rõ",
+        "pha": "kế hoạch chung của hai người hay phải lùi lại",
+        "trung": "điều hai người từng bỏ dở lại đặt lên bàn"
+      },
+      "3": {
+        "hop": "gần con cháu, người trẻ hơn; việc ấp ủ dễ có người góp sức",
+        "xung": "kế hoạch dài hạn dễ đổi hướng; nhà có con thì con dễ đi xa hoặc ra riêng",
+        "hinh": "dễ sốt ruột vì con cái hoặc việc làm mãi chưa thấy kết quả",
+        "hai": "bạn và người trẻ dễ mong hai điều khác nhau, nên nghe trước khi khuyên",
+        "pha": "việc dài hạn hay bị việc gấp chen ngang",
+        "trung": "việc ấp ủ từ lâu có dịp làm lại"
+      }
+    },
     "nam_ve": {
       "hop": "chuyện {ngan} có thêm sự gắn kết",
       "xung": "chuyện {ngan} có dịch chuyển, thay đổi",

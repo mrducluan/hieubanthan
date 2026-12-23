@@ -35,7 +35,7 @@ from app.kb import ten as _ten
 from app.kb.loi import danh_sach, hoa_dau
 from app.luangiai import battu_doi_chieu as dc
 from app.luangiai import battu_doi_song as bt
-from app.luangiai import battu_hien, hoan_canh, loi_tre
+from app.luangiai import battu_hien, hoan_canh, loi_cao_tuoi, loi_tre
 from app.luangiai import doi_song_chung as dsc
 
 PHIEN_BAN = "ban_do_1"
@@ -420,11 +420,19 @@ def _cau_cham(ch: list[dict], ds_o: dict, lon: bool, hai: bool = False) -> list:
     for x in ch:   # gộp theo MÃ chữ (bản Anh "Mậu" và "Ngọ" cùng viết "Wu" — không gộp theo chữ hiển thị)
         o = ds_o[x["o"]]
         nhom.setdefault((x["loai"], o["hang"], o.get("can") or o.get("chi") or ""), []).append(o)
-    ra = []
+    ra, da_tru = [], set()
     for (loai, _hang, _ma), ds in nhom.items():
+        # `hai` (thân hộp): mỗi phần đời MỘT câu — cùng một trụ vừa "gắn kết" vừa "đổi khác" thì người đọc thấy nói ngược
+        if hai and lon:
+            ds = [o for o in ds if o["tru"] not in da_tru]
+            if not ds:
+                continue
+            da_tru.update(o["tru"] for o in ds)
         chu = _chu(ds[0])
         ngan = danh_sach([_ngan(o["tru"], o["hang"], lon) for o in ds])
-        ve = _m("nam_ve", loai).format(ngan=ngan)
+        # người lớn: lời cụ thể theo trụ × kiểu chạm (KB `nam_ve_tru`); người nhỏ tuổi giữ lời chung
+        ve = ("; ".join(dict.fromkeys(_m("nam_ve_tru", str(o["tru"]), loai) for o in ds[:2])) if lon else "") \
+            or _m("nam_ve", loai).format(ngan=ngan)
         if len(ds) == 1:
             kt = (_k("thoi_gian", "cham").format(loai_y=hoa_dau(_m("nam_y", loai)), chu=chu, tru=_ten_tru(ds[0]["tru"]), ve=ve))
         else:
@@ -452,7 +460,7 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
         tuoi_g = dsc.tuoi_giong_nam(sinh["lich"], n, nam0, ngay_xem)
         ch = _cham_nam(ln["can"], ln["chi"], ls, ln["quan_he"], 4)
         idx = next((k for k, d in enumerate(dv) if d["tu_nam"] <= n <= d["den_nam"]), None)
-        cd = kb_ds.van(ln["thap_than"], tuoi_g < config.TUOI_NGUOI_LON) or {}   # TUOI-16: giọng theo tuổi tròn bảo thủ
+        cd = loi_cao_tuoi.van(ln["thap_than"]) if loi_cao_tuoi.cao(tuoi_g) else kb_ds.van(ln["thap_than"], tuoi_g < config.TUOI_NGUOI_LON) or {}   # TUOI-16: giọng theo tuổi tròn bảo thủ
         cau = tg["nam"].format(nam=n, cc=f"{_t('can', ln['can'])} {_t('chi', ln['chi'])}", tuoi=tuoi,
                                chu_de=cd.get("chu_de") or _t("thap_than", ln["thap_than"]))
         cau += tg["nam_cham"].format(n=len(ch)) if ch else tg["nam_khong"]
@@ -478,7 +486,7 @@ def _thoi_gian(pt: dict, sinh: dict, nam0: int, ngay_xem: dt.date, ds_o: list[di
         q = mr_calc.quan_he([*ls["tru"], {"can": d["can"], "chi": d["chi"]}], [*mr_calc.TEN_TRU, "đại vận"])
         ch = _cham_nam(d["can"], d["chi"], ls, q, 4)
         tt = bt_calc.thap_than(ls["nhat_chu"]["can"], d["can"])
-        cd = kb_ds.van(tt, d["tu_tuoi_thuc"] < config.TUOI_NGUOI_LON) or {}
+        cd = loi_cao_tuoi.van(tt) if loi_cao_tuoi.cao(d["tu_tuoi_thuc"]) else kb_ds.van(tt, d["tu_tuoi_thuc"] < config.TUOI_NGUOI_LON) or {}
         van.append({"i": k, "can": d["can"], "chi": d["chi"], "thap_than": tt, "tu_nam": d["tu_nam"], "den_nam": d["den_nam"],
                     "nhan": _k("nhom", bt.TT_NHOM.get(tt, ""), "ngan") or "",
                     "tu_tuoi": d["tu_tuoi_thuc"], "hien_tai": bool(tgb[k]["hien_tai"]) if k < len(tgb) else False,
@@ -537,10 +545,10 @@ def lap(sinh: dict, ngay_xem: dt.date | None = None) -> dict:
     tru = [{"i": i, "ten": _ten_tru(i), "tang": _tru_kb(i).get("tang", ""), **tuoi_tru[i]} for i in range(4)]
     # `trich`: câu Tam Mệnh Thông Hội làm căn cứ bốn trụ (web hiện ở mục gập) — câu "ngày là … người vợ" chỉ cho người lớn
     # (TUOI-16), như mọi lời về người bạn đời của bản đồ.
-    return {"phien_ban": PHIEN_BAN, "tuoi": tuoi, "nguoi_lon": lon, "tru": tru, "o": o,
+    return loi_cao_tuoi.ban_do({"phien_ban": PHIEN_BAN, "tuoi": tuoi, "nguoi_lon": lon, "tru": tru, "o": o,
             "suc": round(ls["than"]["ti_le"] * 100), "ngu_hanh": _ngu_hanh(pt, ds_o, lon),
             "noi_bat": _noi_bat(pt, ds_o, lon), "trich": [t for t in _k("trich") or [] if lon or "妻" not in t["han"]], "tuoi_ghi_chu": _k("tuoi", "ghi_chu") or "",
-            "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}
+            "thoi_gian": _thoi_gian(pt, sinh, nam0, ngay_xem, ds_o, lon, dong), "ngay_xem": ngay_xem.isoformat(), **meta()}, tuoi)
 
 
 def cau_cham_nam(ls: dict, nam: int, lon: bool, toi_da: int = 2, hai: bool = False) -> list:

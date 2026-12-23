@@ -62,7 +62,8 @@ def test_khong_doi_muc_khong_mat_ma_khong_doi_cot_loi(cap):
     for co, khong in cap:
         assert [c["muc"] for c in co["chuong"]] == [c["muc"] for c in khong["chuong"]]
         assert [g["muc"] for g in co["thoi_gian_bieu"]] == [g["muc"] for g in khong["thoi_gian_bieu"]]
-        assert {m for m in _ma(khong) if ".chu_y." not in m} <= _ma(co), sorted(_ma(khong) - _ma(co))[:5]
+        # RIÊNG-1: câu trả lời đối chiếu với hộp trong bài (`hai_mat`) nên có thêm hộp ý bổ sung thì nhãn có thể thành hai mặt
+        assert {m for m in _ma(khong) if ".chu_y." not in m and ".hoi." not in m} <= _ma(co), sorted(_ma(khong) - _ma(co))[:5]
         assert [h["ma_mau"] for h in co["cot_loi"]] == [h["ma_mau"] for h in khong["cot_loi"]]
         assert not any(".yb." in h["ma_mau"] for h in co["cot_loi"])
         # hộp cũ: lời + mã giữ nguyên (ý bổ sung nằm ở trường riêng `y_bo_sung`)

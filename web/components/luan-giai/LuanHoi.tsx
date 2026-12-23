@@ -376,6 +376,8 @@ function CotHoaGiai({ nhan, Icon, ds, loai }: { nhan: string; Icon: LucideIcon; 
 function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
   const { c: chu } = useChuBaoCao();
   const dg = useDuong();
+  // RIÊNG-1: chương Nghỉ ngơi & hưởng thụ (từ 60 tuổi) không có lớp hoá giải → không vẽ tiêu đề trống
+  if (!hg.phat_huy.length && !hg.can_sua.length && !hg.canh_bao.length && !hg.dan_gian.length) return null;
   return (
     <div className="mt-5" data-testid="lh-hoa-giai">
       <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{chu("lh.hoa_giai_td")}</h4>

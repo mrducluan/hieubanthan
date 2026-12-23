@@ -107,6 +107,7 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
     ai = {d["tep"] for d in do_tin.bang() if not d["phan"] and d["muc"] == "nhap_ai_cho_duyet"}
     # Thêm / bớt tệp = quyết định có chủ đích (12 tệp Chặng 3–4 chủ dự án duyệt 2026-12-09; CT-DB + CT-NT duyệt 2026-12-10;
     # CT-NB đợt 1 + 2 + kho transit đợt 3 duyệt 2026-12-10).
+    # RIÊNG-1: tuoi_cao_kb duyệt theo uỷ quyền 2026-12-23 → bien_tap.
     assert ai == set(), ai
     assert not ai & set(_tep_luat_tom_y())
 
@@ -134,7 +135,7 @@ def test_so_duyet_hop_le():
 def test_tep_ky_thuat_khong_xet_tep_khac_mac_dinh_chua_duyet():
     assert do_tin.duyet("ngay_cap_nhat.json")["kieu"] == "khong_xet"
     assert do_tin.duyet("tuvi_doi_song_kb.json")["kieu"] in ("chua", *do_tin.KIEU_MAY, "chu_du_an", "uy_quyen")
-    assert do_tin.duyet("hoan_canh_kb.json") == {"kieu": "chu_du_an", "ngay": "2026-12-03", "ghi_chu": "EN-2 mục 5 + HC-2 / 2b / 2c"}
+    assert do_tin.duyet("hoan_canh_kb.json")["kieu"] == "uy_quyen"      # RIÊNG-1: thêm luật theo tuổi, duyệt theo uỷ quyền
     # tệp he_thong không được ghi là đã duyệt lời (không có lời để duyệt)
     for tep, x in do_tin.DUYET.items():
         if do_tin.SO[tep]["muc"] == "he_thong":
@@ -183,5 +184,5 @@ def test_uy_quyen_bat_duoc_dong_thieu():
 
 def test_uy_quyen_khong_che_dong_chu_du_an_that():
     """Tệp chủ dự án tự đọc vẫn là `chu_du_an` — uỷ quyền không ghi đè lời 'anh đã đọc'."""
-    for t in ("tuvi_doi_song_kb.json", "tuvi_kb.json", "battu_kb.json", "tuvi_sao_luu_kb.json", "hoan_canh_kb.json"):
+    for t in ("tuvi_doi_song_kb.json", "tuvi_kb.json", "battu_kb.json", "tuvi_sao_luu_kb.json"):
         assert do_tin.duyet(t)["kieu"] == "chu_du_an", t

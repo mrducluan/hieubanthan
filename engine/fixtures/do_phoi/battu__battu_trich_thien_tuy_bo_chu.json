@@ -303,24 +303,24 @@
 0
 ],
 "quy_tac_bo_chu/kim_thuy_thuong_quan_dieu_hau_thanh/mat_tich_cuc": [
-11,
+8,
 0,
-11
+8
 ],
 "quy_tac_bo_chu/kim_thuy_thuong_quan_dieu_hau_thanh/mat_tieu_cuc_can_chu_y": [
-9,
+6,
 0,
-9
+6
 ],
 "quy_tac_bo_chu/kim_thuy_thuong_quan_dieu_hau_thanh/nghia_doi_thuong": [
-20,
+14,
 0,
-20
+14
 ],
 "quy_tac_bo_chu/kim_thuy_thuong_quan_dieu_hau_thanh/ten": [
-21,
+14,
 0,
-21
+14
 ],
 "quy_tac_bo_chu/kim_thuy_thuong_quan_dieu_hau_thanh/ten_en": [
 0,
@@ -403,9 +403,9 @@
 0
 ],
 "quy_tac_bo_chu/thong_quan_tai_an_giao_tranh/mat_tich_cuc": [
-70,
+41,
 0,
-70
+41
 ],
 "quy_tac_bo_chu/thong_quan_tai_an_giao_tranh/mat_tieu_cuc_can_chu_y": [
 0,
@@ -413,14 +413,14 @@
 0
 ],
 "quy_tac_bo_chu/thong_quan_tai_an_giao_tranh/nghia_doi_thuong": [
-70,
+41,
 0,
-70
+41
 ],
 "quy_tac_bo_chu/thong_quan_tai_an_giao_tranh/ten": [
-73,
+43,
 0,
-73
+43
 ],
 "quy_tac_bo_chu/thong_quan_tai_an_giao_tranh/ten_en": [
 0,
@@ -563,9 +563,9 @@
 0
 ],
 "ten_sach/day_du": [
-559,
+541,
 76,
-489
+468
 ]
 },
 "ngan": 169,

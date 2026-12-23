@@ -25,7 +25,7 @@ from app.hoidap.tuvi import tom_tat
 from app.kb import nap
 from app.kb import ten as _ten
 from app.kb import tuvi_doi_song_kb as kb_ds
-from app.luangiai import hoan_canh, loi_tre
+from app.luangiai import hoan_canh, loi_cao_tuoi, loi_tre
 from app.luangiai import tuvi_doi_song as tvds
 from app.luangiai import tuvi_phi_hoa as phl
 
@@ -559,7 +559,7 @@ def _thoi_gian(
     for k, g in enumerate(tgb):
         ma_c = MA_CUNG[g["cung"]]
         lon_han = lon and g["den_tuoi"] >= config.TUOI_NGUOI_LON
-        chu_de = _chu_de_han(ma_c, lon_han)
+        chu_de = (loi_cao_tuoi.dai_han(g["cung"]).get("chu_de") if loi_cao_tuoi.cao(g["tu_tuoi"]) else None) or _chu_de_han(ma_c, lon_han)
         muc = g["muc"]
         dai_van.append({
             "i": k,
@@ -720,7 +720,7 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
         "triet_chi": triet_chi,
     }
 
-    return {
+    return loi_cao_tuoi.ban_do({
         "phien_ban": PHIEN_BAN,
         "tuoi": tuoi,
         "tuoi_mu": tuoi_mu,
@@ -735,4 +735,4 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
         "thoi_gian": thoi_gian,
         "ngay_xem": ngay_xem.isoformat(),
         **meta(),
-    }
+    }, tuoi)

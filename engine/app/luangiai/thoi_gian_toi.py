@@ -30,6 +30,7 @@ from app.calc import tuvi_luu_nguyet as ln_calc
 from app.kb import store
 from app.kb import thanso_v2 as kbts
 from app.luangiai import doi_song_khuon as kh
+from app.luangiai import loi_cao_tuoi
 from app.luangiai import thoi_gian_lop as L
 from app.luangiai import tuoi_dan_gian as tdg
 from app import ngon_ngu
@@ -159,12 +160,12 @@ def _chon_cot_loi_c1(c1_hop: list[dict], toi_da: int = 3) -> list[dict]:
 
 
 # ------------------------------------------------------------------ thần số
-def _thang_ts(ngay: int, thang: int, tu: dt.date, so: int) -> list[dict]:
+def _thang_ts(ngay: int, thang: int, tu: dt.date, so: int, cao: bool = False) -> list[dict]:
     van = kbts.ban_do()
     ra, m, y = [], tu.month, tu.year
     for _ in range(so):
         s = mr.thang_ca_nhan(ngay, thang, y, m)
-        o = van["thang_hop"][str(s)]
+        o = loi_cao_tuoi.thang_ca_nhan(s) if cao else van["thang_hop"][str(s)]
         ra.append(_gan(kh.hop("thoi_diem", Lo("tgt.ts.thang", "Tháng {m}/{y}: {nhan}", m=_ten_thang(m, y), y=y, nhan=o['nhan'].lower()),
                               Lo("tgt.ts.hop", "Hợp {ds}.", ds=', '.join(o['hop_de'])),
                               can_cu=[Lo("tgt.ts.can_cu", "Tháng cá nhân {s} (thần số, tháng dương lịch {m}/{y})", s=s, m=m, y=y)],
@@ -283,9 +284,9 @@ def _bt_thang(bt_sinh: dict, tu: dt.date, so: int, ls: dict | None = None) -> li
     d0 = bt_sinh["lich"]
     ra = []
     for i, th in enumerate(bt.ba_thang_tiet(pt, tu, so=so), 1):
-        nho = bt._nho(dsc.tuoi_tron(d0, th["tu"]))   # TUOI-16: tính tuổi tròn theo từng tháng tiết
         a, b, m = bt.muc_thang(pt, th["can"], th["chi"])
-        goi = bt.kb.thang(th["thap_than"], nho) or Lo("tgt.bt.goi", "hợp làm việc chính, giữ nhịp đều")
+        # TUOI-16 / RIÊNG-1: tính tuổi tròn theo từng tháng tiết
+        goi = bt._thang_kb(th["thap_than"], dsc.tuoi_tron(d0, th["tu"])) or Lo("tgt.bt.goi", "hợp làm việc chính, giữ nhịp đều")
         ten = Lo("tgt.bt.ten", "Tháng {chi} ({tu}–{den})", chi=_tn.ten("chi", th['chi']), tu=_ngay_ngan(th['tu']), den=_ngay_ngan(th['den']))
         ra.append(_gan(kh.hop("thoi_diem", ten, f"{bt._hoa_dau(goi)}.{bt._cau_hai_cach(a, b, Lo('tgt.bt.thang_nay', 'tháng này'))}",
                               loi=bt._hoa_dau(goi),
@@ -416,10 +417,10 @@ def _doi_thuong(x: dict) -> tuple[str, str]:
     return Lo("tgt.theo_tuoi", "Theo tuổi: ") + dau.rstrip("."), sau.strip()
 
 
-def _lop_12(ngay_sinh: dt.date, tu: dt.date, quai: str | None) -> dict[str, dict]:
+def _lop_12(ngay_sinh: dt.date, tu: dt.date, quai: str | None, cao: bool = False) -> dict[str, dict]:
     ra, m, y = {}, tu.month, tu.year
     for _ in range(12):
-        ra[f"{m}/{y}"] = L.lop_thang(m, y, ngay_sinh, quai, tu_ngay=tu)
+        ra[f"{m}/{y}"] = L.lop_thang(m, y, ngay_sinh, quai, tu_ngay=tu, cao=cao)
         m, y = (1, y + 1) if m == 12 else (m + 1, y)
     return ra
 
@@ -482,6 +483,10 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
     thieu = ([] if tv_sinh and bt_sinh else ["gio_sinh"]) + ([] if gioi_tinh else ["gioi_tinh"])
 
     so_nam, ng = _nam_ts(d, m, nam)
+    from app.luangiai import hoan_canh as _hc  # noqa: PLC0415
+    cao = loi_cao_tuoi.cao(_hc.tuoi_tron(ngay_sinh, hom_nay))       # RIÊNG-1: từ 60 tuổi
+    if cao:
+        ng = {**ng, **loi_cao_tuoi.nam_ca_nhan(so_nam)}
     tz_sinh = (tv_sinh or {}).get("tz_lich")              # EN-1 B9: lịch miền Nam 1960–1975 khi biết nơi sinh
     tq = tap_quan(ngay_sinh, nam, gioi_tinh, tz_sinh)
 
@@ -529,10 +534,10 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
     from app.luangiai import nam_tong_quan as ntq
     from app.luangiai import nam_tuoi_hien as _nth  # noqa: PLC0415
     quai = P.menh_quai(ngay_sinh.year, gioi_tinh, ngay_sinh)["quai"] if gioi_tinh else None
-    ts12 = _thang_ts(d, m, hom_nay, 12)
+    ts12 = _thang_ts(d, m, hom_nay, 12, cao)
     tv12 = _tv_thang(tv_sinh, hom_nay, 4, ls)[:14] if tv_sinh else []
     bt12 = _bt_thang(bt_sinh, hom_nay, 12) if bt_sinh else []
-    lop12 = _lop_12(ngay_sinh, hom_nay, quai)
+    lop12 = _lop_12(ngay_sinh, hom_nay, quai, cao)
     thang12 = gop_thang(ts12, tv12, bt12, lop12)
     xep = _hop_xep(lop12, tv12, bt12)
     nsa = tdg.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_sinh)
@@ -677,6 +682,7 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
     from app.luangiai import doi_song_chung as dsc, hoan_canh as hc, loi_tre  # noqa: PLC0415
     k_hc = hc.khai(khai, hc.tuoi_tron(ngay_sinh, hom_nay))
     ds = []
+    loi_cao_tuoi.truoc([c1, c2, c3, c4], hc.tuoi_tron(ngay_sinh, hom_nay), "tgt")
     loi_tre.gap_truoc([c1], hc.tuoi_tron(ngay_sinh, hom_nay))     # bài trẻ: cốt lõi không chép hộp chuyện người lớn
     for c in (c1, c2, c3, c4):
         if k_hc:
@@ -693,4 +699,4 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
           "ket": Lo("tgt.ket", "Đây là nhịp gợi ý để bạn tự sắp việc. Quyết định lớn vẫn dựa trên điều kiện thực tế của bạn.")}
     tuoi = hc.tuoi_tron(ngay_sinh, hom_nay)
     bc.update(dsc.vai_doc(tuoi))
-    return loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi)     # CUA-TRE: bài trẻ qua một cửa
+    return loi_cao_tuoi.ap(loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi), tuoi, "tgt")     # CUA-TRE: bài trẻ qua một cửa

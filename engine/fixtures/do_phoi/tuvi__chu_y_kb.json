@@ -53,9 +53,9 @@
 0
 ],
 "mang/ban_be/ranh_gioi": [
-46,
+28,
 0,
-46
+28
 ],
 "mang/ban_be/sang_chung": [
 0,
@@ -73,14 +73,14 @@
 0
 ],
 "mang/ban_be/viec": [
-34,
+20,
 0,
-34
+20
 ],
 "mang/ban_be/viec_nay": [
-12,
+8,
 0,
-12
+8
 ],
 "mang/ban_be/viec_ngan": [
 21,
@@ -268,9 +268,9 @@
 0
 ],
 "mang/cong_viec/ranh_gioi": [
-414,
+226,
 0,
-414
+226
 ],
 "mang/cong_viec/sang_chung": [
 0,
@@ -288,14 +288,14 @@
 0
 ],
 "mang/cong_viec/viec": [
-357,
+194,
 0,
-357
+194
 ],
 "mang/cong_viec/viec_nay": [
-72,
+40,
 0,
-72
+40
 ],
 "mang/cong_viec/viec_ngan": [
 0,
@@ -438,9 +438,9 @@
 0
 ],
 "mang/gia_dao/ranh_gioi": [
-405,
+409,
 0,
-405
+409
 ],
 "mang/gia_dao/sang_chung": [
 0,
@@ -453,9 +453,9 @@
 0
 ],
 "mang/gia_dao/viec": [
-367,
+371,
 0,
-367
+371
 ],
 "mang/gia_dao/viec_nay": [
 56,
@@ -513,9 +513,9 @@
 4
 ],
 "mang/giay_to/viec_ngan": [
-87,
+80,
 0,
-87
+80
 ],
 "mang/hoc_hanh/battu/ly": [
 0,
@@ -883,14 +883,14 @@
 0
 ],
 "mang/tien_bac/ranh_gioi": [
-407,
+410,
 0,
-407
+410
 ],
 "mang/tien_bac/ranh_gioi_gon": [
 850,
 0,
-850
+733
 ],
 "mang/tien_bac/sang_chung": [
 0,
@@ -908,9 +908,9 @@
 0
 ],
 "mang/tien_bac/viec": [
-338,
+341,
 0,
-338
+341
 ],
 "mang/tien_bac/viec_nay": [
 82,
@@ -1013,14 +1013,14 @@
 0
 ],
 "mang/tinh_cam/viec": [
-321,
+175,
 0,
-321
+175
 ],
 "mang/tinh_cam/viec_nay": [
-61,
+33,
 0,
-61
+33
 ],
 "mang/tinh_cam/viec_ngan": [
 21,
@@ -1153,9 +1153,9 @@
 0
 ],
 "mau/nam_nay": [
-543,
+512,
 35,
-543
+512
 ],
 "mau/nam_tuoi": [
 0,
@@ -1213,9 +1213,9 @@
 0
 ],
 "mau/tieu_de": [
-967,
+968,
 120,
-967
+968
 ],
 "mau/tuyen_dung": [
 0,
@@ -1233,6 +1233,7 @@
 0
 ]
 },
+"ngan": 259,
 "so_la": 1000,
 "so_tre": 150
 }

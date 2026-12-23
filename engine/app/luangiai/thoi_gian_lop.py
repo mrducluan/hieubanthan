@@ -124,14 +124,14 @@ def phong_thuy_nam(nam: int, quai: str | None) -> dict | None:
 
 
 def ngay_dep_thang(nam: int, thang: int, ngay_sinh: dt.date, so: int = 3, tu_ngay: dt.date | None = None,
-                   *, tz_lich: float | None = None) -> list[dict]:
+                   *, tz_lich: float | None = None, viec: str = "khai_truong") -> list[dict]:
     from app.luangiai import hoang_lich as hl  # noqa: PLC0415
 
     tu = max(dt.date(nam, thang, 1), tu_ngay or dt.date.min)          # tháng đang đi: bỏ ngày đã qua
     den = dt.date(nam + (thang == 12), thang % 12 + 1, 1) - dt.timedelta(days=1)
     if tu > den:
         return []
-    kq = hl.chon_ngay("khai_truong", tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich)
+    kq = hl.chon_ngay(viec, tu, den, ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, tz_lich=tz_lich)
     tot = [x for x in kq["ngay"] if not x.get("ky_dan_gian") and x.get("quan_he_tuoi") != "xung"
            and (x.get("hoang_dao") or len(x.get("diem_cong", [])) >= 2)]
     if len(tot) < so:                          # tháng ít ngày hoàng đạo → bổ sung ngày đủ điều kiện còn lại
@@ -148,7 +148,8 @@ def _dm(iso: str) -> str:
 
 
 def lop_thang(thang: int, nam: int, ngay_sinh: dt.date, quai: str | None, tu_ngay: dt.date | None = None,
-              *, tz_lich: float | None = None) -> dict:
+              *, tz_lich: float | None = None, cao: bool = False) -> dict:
+    """`cao` (RIÊNG-1): người từ 60 tuổi — ngày đẹp chọn cho đi xa, họp mặt (xuất hành) thay khai trương."""
     from app.luangiai import tuoi_dan_gian as tdg  # noqa: PLC0415
 
     giua = dt.date(nam, thang, 15)
@@ -156,9 +157,17 @@ def lop_thang(thang: int, nam: int, ngay_sinh: dt.date, quai: str | None, tu_nga
     pt = phong_thuy_thang(giua, quai)
     # DUYET-13: tháng đang đi (đã qua một phần) → hàng "ngày đẹp" nói "từ nay tới hết tháng không còn…", không nói cả tháng.
     dang_di = bool(tu_ngay and tu_ngay > dt.date(nam, thang, 1) and (tu_ngay.year, tu_ngay.month) == (nam, thang))
-    return {"thang": f"{thang}/{nam}", "chi_thang": pt["chi_thang"], "chi_tuoi": chi_tuoi, "dang_di": dang_di,
+    return {"thang": f"{thang}/{nam}", "chi_thang": pt["chi_thang"], "chi_tuoi": chi_tuoi, "dang_di": dang_di, "cao": cao,
             "con_giap": con_giap_thang(chi_tuoi, pt["chi_thang"]), "phong_thuy": pt,
-            "ngay_dep": ngay_dep_thang(nam, thang, ngay_sinh, tu_ngay=tu_ngay, tz_lich=tz_lich)}
+            "ngay_dep": ngay_dep_thang(nam, thang, ngay_sinh, tu_ngay=tu_ngay, tz_lich=tz_lich,
+                                      viec="xuat_hanh" if cao else "khai_truong")}
+
+
+def _kn(o: dict) -> dict:
+    if o.get("cao"):
+        from app.luangiai import loi_cao_tuoi  # noqa: PLC0415
+        return loi_cao_tuoi.ngay_dep()
+    return _kb()["ngay_dep"]
 
 
 def hang_lop(o: dict, truoc: dict | None = None, da_noi: set | None = None) -> list[dict]:
@@ -167,7 +176,7 @@ def hang_lop(o: dict, truoc: dict | None = None, da_noi: set | None = None) -> l
     thiếu giới tính thì lời mời bổ sung chỉ nói ở tháng đầu. DUYET-13: `da_noi` (tập dùng chung cho cả bài) → con giáp "bình
     thường" từ lần hai chỉ giữ nhãn; câu góc hợp chỉ giải thích đủ một lần (khỏi khuyên dời bàn mỗi tháng)."""
     cg, pt, nd = o["con_giap"], o["phong_thuy"], o["ngay_dep"]
-    kn = _kb()["ngay_dep"]
+    kn = _kn(o)
     if ngon_ngu.la_viet():
         ds = ", ".join(L("tgl.ngay_am", "{ngay} (âm {am})", ngay=_dm(x['ngay']), am=x['am']) for x in nd)
     else:
@@ -202,7 +211,7 @@ def hang_lop(o: dict, truoc: dict | None = None, da_noi: set | None = None) -> l
 
 def can_cu_lop(o: dict) -> list[str]:
     return [L("tgl.can_cu_cg", "Con giáp: tháng {chi} (tháng theo tiết chứa ngày 15) – tuổi {tuoi}", chi=_c(o['chi_thang']), tuoi=_c(o['chi_tuoi'])),
-            o["phong_thuy"]["can_cu"], _kb()["ngay_dep"]["can_cu"]]
+            o["phong_thuy"]["can_cu"], _kn(o)["can_cu"]]
 
 
 def tin_hieu(o: dict, muc_tv: str | None, muc_bt: str | None) -> dict:

@@ -206,6 +206,9 @@ TY_EDGE_WINDOW = (23, 1)       # 23:00–00:59
 # lớp "Luận theo câu hỏi", hộp hoàn cảnh, hộp "Năm nên chú ý", câu sách nhóm C (SX-C3). Dưới 16 tuổi: bài đọc mặc định do CHA MẸ
 # hoặc người lớn đọc hộ — engine phân vai `vai_doc = "cha_me"`, lời viết cho người lớn đọc về đứa trẻ. Một hằng duy nhất.
 TUOI_NGUOI_LON = 16
+# RIÊNG-1 (chủ dự án 2026-12-23): từ 60 tuổi tròn, bài luận bỏ lời công việc, học hành; nói về sức khoẻ, gia đình, con cháu,
+# nghỉ ngơi, hưởng thụ (`luangiai/loi_cao_tuoi.py`).
+TUOI_CAO = 60
 
 
 def vai_doc(tuoi: int | None) -> str | None:

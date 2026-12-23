@@ -388,7 +388,7 @@
 0
 ],
 "hanh/Hỏa/thoi_quen": [
-18,
+20,
 0,
 0
 ],
@@ -438,7 +438,7 @@
 0
 ],
 "hanh/Kim/thoi_quen": [
-11,
+14,
 0,
 0
 ],
@@ -488,7 +488,7 @@
 0
 ],
 "hanh/Mộc/thoi_quen": [
-14,
+18,
 0,
 0
 ],
@@ -593,7 +593,7 @@
 0
 ],
 "hanh/Thủy/thoi_quen": [
-11,
+18,
 0,
 0
 ],
@@ -3143,17 +3143,17 @@
 0
 ],
 "van/Chính Quan/chu_de": [
-7,
+2,
 0,
 0
 ],
 "van/Chính Quan/de_vap": [
-1,
+0,
 0,
 0
 ],
 "van/Chính Quan/nen_chu_dong": [
-1,
+0,
 0,
 0
 ],
@@ -3163,7 +3163,7 @@
 0
 ],
 "van/Chính Tài/chu_de": [
-12,
+11,
 0,
 0
 ],
@@ -3183,7 +3183,7 @@
 0
 ],
 "van/Chính Ấn/chu_de": [
-11,
+8,
 0,
 0
 ],
@@ -3198,12 +3198,12 @@
 0
 ],
 "van/Chính Ấn/nen_thuan": [
-3,
+2,
 0,
 0
 ],
 "van/Kiếp Tài/chu_de": [
-15,
+13,
 0,
 0
 ],
@@ -3243,17 +3243,17 @@
 0
 ],
 "van/Thiên Ấn/chu_de": [
-13,
+11,
 0,
 0
 ],
 "van/Thiên Ấn/de_vap": [
-1,
+0,
 0,
 0
 ],
 "van/Thiên Ấn/nen_chu_dong": [
-1,
+0,
 0,
 0
 ],
@@ -3263,7 +3263,7 @@
 0
 ],
 "van/Thương Quan/chu_de": [
-9,
+5,
 0,
 0
 ],
@@ -3278,7 +3278,7 @@
 0
 ],
 "van/Thương Quan/nen_thuan": [
-1,
+0,
 0,
 0
 ],
@@ -3323,7 +3323,7 @@
 0
 ],
 "van/Tỷ Kiên/chu_de": [
-12,
+8,
 0,
 0
 ],
@@ -3793,7 +3793,7 @@
 0
 ],
 "van_han/thap_than/Thiên Tài/can/lon/y": [
-1,
+0,
 0,
 0
 ],
@@ -3813,7 +3813,7 @@
 0
 ],
 "van_han/thap_than/Thiên Tài/mang": [
-6,
+5,
 0,
 0
 ],
@@ -4248,7 +4248,7 @@
 0
 ],
 "van_nho/Tỷ Kiên/chu_de": [
-12,
+8,
 0,
 0
 ],
@@ -4343,6 +4343,7 @@
 0
 ]
 },
+"ngan": 225,
 "so_la": 811,
 "so_tre": 0
 }

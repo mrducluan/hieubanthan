@@ -599,8 +599,8 @@
   },
   "canh_bao": {
     "nen_tu_lam": "Long-term shared capital, co-signing a loan, or putting in money on a spoken promise is where you can lose both the money and the friend: put every joint deal in writing, and ask a lawyer about the legal side.",
-    "nam": "In {nam}, go slow on {mang}; if you can, move big decisions in this area to another year.",
-    "nam_thuan": "In {nam}, the timing favors {mang}; get what needs doing in this area done then.",
+    "nam": "In {nam}, go slow on {mang}. {viec}",
+    "nam_thuan": "In {nam}, the timing favors {mang}. {viec}",
     "hai_lan_do": "Your marriage pattern is prone to falling apart the first time: avoid marrying young, marrying in a hurry, or marrying because of family pressure.",
     "muon_moi_ben": "With this chart, avoid marrying before the two of you have been through one hard time together.",
     "phia_ban": "You attract the opposite sex: times when the two of you are apart or angry with each other are when you're most likely to slip.",
@@ -809,7 +809,7 @@
       "thuan": {
         "tl": "Yes. Your Spouse Palace is on the favorable side: marriage is something you can lean on.",
         "gt": "What keeps it lasting is that you two still do things together and can still talk to each other.",
-        "gt_noi_ben": "A favorable marriage palace says a real source of support tends to take shape; the answer on lasting below says which bond is more likely to hold. The two look at different sides and don't contradict each other."
+        "gt_noi_ben": "With the right person at the right time this is real support; marrying in haste or too young is where it can come undone."
       },
       "can_bang": {
         "tl": "Moderately happy: some stretches are calm, others take real effort. Whether it works comes down to how you two live together.",
@@ -914,7 +914,7 @@
     },
     "tac_dong_nha": {
       "co": {
-        "tl": "Yes.",
+        "tl": "",
         "gt": ""
       },
       "khong": {
@@ -1014,6 +1014,10 @@
       "co": {
         "tl": "Yes. Where you're likely to trip: {y}.",
         "gt": ""
+      },
+      "it_nam": {
+        "tl": "Little trouble; only {ds} calls for going slow.",
+        "gt": "{viec}"
       }
     },
     "giu_tien": {
@@ -1066,6 +1070,14 @@
       "deu": {
         "tl": "From your current age on, there's no ten-year period left that stands out: if you want to be better off, it comes from building step by step, not from a lucky stretch.",
         "gt": "With a steady pace like this, disciplined saving matters more than waiting for the right moment."
+      },
+      "xa": {
+        "tl": "The easiest stage is still far off: {ds}.",
+        "gt": "Until then the main job is steady saving; things you need, like a home or training, can go ahead whenever you can afford them, so don't sit and wait."
+      },
+      "ve_sau": {
+        "tl": "Money weighs lightest on you at {ds}, later in life.",
+        "gt": "So from now on, protect what you have and settle the large expenses before retirement age."
       }
     },
     "ban_be": {
@@ -1140,7 +1152,8 @@
     "hy": "chances to meet someone or marry",
     "quyen": "you get to make the calls",
     "khoa": "a good name, things go clearly",
-    "noi": "this area comes to the fore this year"
+    "noi": "this area comes to the fore this year",
+    "hai_chieu": "this area has some support, yet it is also a year to watch: go ahead, just slowly"
   },
   "net_them": {
     "ky": "Between you and {goi}, some things are hard to say directly, which can lead to misunderstandings.",
@@ -1177,5 +1190,147 @@
       "can_bang": "Out in the world you get things done mostly on your own strength: outsiders don't make it hard for you, but they don't favor you either.",
       "can_chu_dong": "Out in the world you often meet people who are difficult, competitive, or change their minds midway; put dealings with outsiders clearly in writing."
     }
+  },
+  "nam_viec": {
+    "tinh_cam": {
+      "thuan": "If you're single, make a point of meeting people; if you're together, settle the shared plans you've been putting off.",
+      "cham": "Don't decide anything about the two of you while you're angry; big steps for the two of you can wait until the year is over."
+    },
+    "su_nghiep": {
+      "thuan": "A good time to ask for bigger work, sit an exam or start a project of your own.",
+      "cham": "Keep the job you have secure before planning a new one; if you take on more, ask about the deadline and your authority first."
+    },
+    "tien_bac": {
+      "thuan": "A good time for a large expense you've already planned carefully, such as fixing the house, buying something that lasts or adding one more source of income.",
+      "cham": "Don't borrow to buy and don't guarantee anyone's loan; let a large expense wait another quarter."
+    },
+    "gia_dinh": {
+      "thuan": "A good time for things the whole family shares: fixing the house, getting together, talking through something old that still hurts.",
+      "cham": "For land, inheritance or who lives with whom, get everyone in the room and write it down before deciding."
+    },
+    "quan_he": {
+      "thuan": "A good time to widen your circle, travel and say yes to working with someone new.",
+      "cham": "Don't put your name on, sign or vouch for anything on someone else's behalf; let heated words wait until the next day."
+    }
+  },
+  "vi_sao_muon": {
+    "mau": "The reason is in your own chart: {ds}.",
+    "cham": "love tends to come late, often after a wait or one near miss",
+    "co_qua": "you're used to looking after yourself, so opening up comes slowly",
+    "sat": "urgent matters tend to come between the two of you",
+    "cung": "the person who suits you has a strong character, and it takes time to get used to each other"
+  },
+  "hai_mat": [
+    {
+      "tl": "You do best as the expert inside an organisation with clear procedures: the task is set, the method is yours.",
+      "gt": "The organisation's structure helps you finish things; when it comes to the craft, keep the final say."
+    },
+    {
+      "tl": "Your skill is the root; money grows fast when you sell that skill to many clients, not when you turn to trading.",
+      "gt": "Your skill brings the steady part; contacts and opportunities add to it in bursts. Live on the steady part and save the bursts for the empty months."
+    },
+    {
+      "tl": "You keep money when there's a plan, but one large sum can slip away out of kindness or haste.",
+      "gt": "You're good at the sums; the gap opens when someone close asks for a loan or when time is short. For a large amount, promise an answer the next day and have a second person look at it."
+    },
+    {
+      "tl": "You do keep money, except for urgent expenses and money you give because it's hard to say no.",
+      "gt": "What is yours alone you hold on to well. Set a yearly limit for lending, chipping in and helping out, and stop when you reach it."
+    },
+    {
+      "tl": "You do best with the final say over your own work, on a small scale or inside an organisation with clear procedures.",
+      "gt": "Running a large team isn't where you're comfortable. Look for a lead role, an expert role with full authority, or your own business with someone else handling management."
+    },
+    {
+      "tl": "You do best as an expert with authority over the craft; when it comes to managing people, keep the group small.",
+      "gt": "Skill comes first and authority follows. A title that takes away all your time for the work itself will wear you down."
+    },
+    {
+      "tl": "You do well inside an organisation, on specialised work you run yourself with little need to ask permission.",
+      "gt": "With a salary and clear procedures behind you, your skill shows; carrying all the risk and the management yourself costs more than it returns."
+    },
+    {
+      "tl": "Keep a salary or long contract as your base and sell your skill on the side; hold off on putting big capital into a business.",
+      "gt": "You do have a knack for making your own way, but the money base is thin, so putting everything in one place is risky. Wait until the side income reaches half your salary. This is not investment advice."
+    },
+    {
+      "tl": "You grasp ideas quickly, but qualifications don't come by themselves: you need discipline and a fixed exam date.",
+      "gt": "Pick few subjects, learn through real work and book the exam early; one certificate that fits your trade is enough."
+    },
+    {
+      "tl": "You do have help, but in certain areas and not at every turn: most clearly in {mang}.",
+      "gt": "The foundation is still your own work. When you need something, ask in that area and don't wait for people to notice."
+    },
+    {
+      "tl": "Mixed: at times a superior really does back you, but working long under one person tends to bring disagreement.",
+      "gt": "When you choose a job, choose the boss before the salary; give your opinion in private and bring an alternative."
+    },
+    {
+      "tl": "You often meet bosses willing to back you; what can spoil it is how you speak up when you think they're wrong.",
+      "gt": "Give your view in private after the meeting, with an alternative ready; keep that habit and the relationship is a real asset."
+    },
+    {
+      "tl": "You can count on some of them, some of the time; most big things you still handle yourself.",
+      "gt": "Write down any money between you and your siblings, and keep the bond alive by meeting and checking in."
+    },
+    {
+      "tl": "Your parents love and support you, but living close for long tends to bring disagreement.",
+      "gt": "Living apart but nearby is usually smoother; look after them steadily and not all at once."
+    },
+    {
+      "tl": "You can be close to your child, but some things they won't say right away; they open up when you ask first.",
+      "gt": "Ask one question, listen to the end and hold the advice; what a child hides is often what they fear will worry you."
+    },
+    {
+      "tl": "Little from strangers; gossip, when it comes, usually starts with friends or colleagues.",
+      "gt": "Put shared matters in writing and don't discuss people who aren't in the room."
+    },
+    {
+      "tl": "Your workplace has both kinds: people who truly back you and people who drain you.",
+      "gt": "Give important work to someone who has already handled a small task well, and write down who does what."
+    },
+    {
+      "tl": "A few people will stay with you to the end; the rest just work alongside you.",
+      "gt": "Look after those few and say out loud what they contributed; with everyone else, clear tasks and fairness are enough."
+    },
+    {
+      "tl": "Yes, but the start is usually slow: the first months bring strangeness and paperwork, and after that you do better than at home.",
+      "gt": "Have your papers and enough money for the first half year; knowing one person there helps a lot."
+    },
+    {
+      "tl": "Short trips are good and people do help you out there; moving far away for good is harder on you than staying near.",
+      "gt": "Keep one fixed place to come back to. If you must go for long, choose somewhere you know someone and keep a reserve."
+    },
+    {
+      "tl": "You do keep it: you have the habit of setting money aside; the leak is urgent spending or spending out of kindness.",
+      "gt": "Keep the habit. When family asks to borrow, or a big purchase comes up, promise an answer the next day and then decide."
+    },
+    {
+      "tl": "Yes, and it leans to your side: you truly value the family, but you attract people and soften easily.",
+      "gt": "Loyalty is what you choose; attention from others comes on its own. State your boundaries early and the two never collide. This is a pattern in the chart, not something settled."
+    },
+    {
+      "tl": "Yes, on both sides: you both truly value the family, yet each of you attracts people.",
+      "gt": "Lasting together is what the two of you choose; attention from others comes on its own. Agree early on a few things neither of you will do. This is a pattern in the chart, not something settled."
+    }
+  ],
+  "sao_kiem_tien": {
+    "Tử Vi": "managing, leading your own area, anywhere your standing can be turned into income",
+    "Thiên Cơ": "planning, working things out and linking different sides; money comes from your head and your contacts more than from one long-held seat",
+    "Thái Dương": "work in front of people: teaching, speaking, public service; reputation comes first and money follows",
+    "Vũ Khúc": "finance, technical work, disciplined trade; you earn through effort and exact numbers",
+    "Thiên Đồng": "services, food, leisure and care; money comes steadily and gently, and cut-throat places don't suit you",
+    "Liêm Trinh": "work with rules and competition: administration, engineering, design, tenders",
+    "Thiên Phủ": "keeping and running things: accounts, stock, property, operations; your money grows by being kept, not by risk",
+    "Thái Âm": "careful work that builds up slowly: homes, care, beauty, bookkeeping",
+    "Tham Lang": "socialising, sales, entertainment and beauty; one contact leads to the next",
+    "Cự Môn": "your words: advising, teaching, law, sales, media",
+    "Thiên Tướng": "assisting, mediating, paperwork and services; people pay you because they trust you",
+    "Thiên Lương": "long experience: health, education, advising, insurance; slow money, but solid",
+    "Thất Sát": "hard, competitive or travelling work; money arrives in large bursts more than monthly",
+    "Phá Quân": "new ventures, fixing what is old, opening routes, transport; money moves in and out fast",
+    "_mau": "What suits you best is money from {viec}.",
+    "_mau_muon": "How you earn changes with each stage of life; the closest fit is money from {viec}.",
+    "_ham": "While income is uneven, secure one main source before adding another."
   }
 }

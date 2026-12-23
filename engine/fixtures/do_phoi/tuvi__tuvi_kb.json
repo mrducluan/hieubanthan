@@ -250,7 +250,7 @@
 "chinh_tinh/Thiên Tướng/bieu_hien": [
 66,
 11,
-9
+11
 ],
 "chinh_tinh/Thiên Tướng/cau_tu_soi": [
 0,
@@ -713,9 +713,9 @@
 0
 ],
 "cung/Phụ Mẫu/cau_tu_soi": [
-1000,
+613,
 150,
-1000
+613
 ],
 "cung/Phụ Mẫu/khong_tra_loi": [
 0,
@@ -733,9 +733,9 @@
 0
 ],
 "cung/Quan Lộc/cau_tu_soi": [
-850,
+463,
 0,
-850
+463
 ],
 "cung/Quan Lộc/khong_tra_loi": [
 0,
@@ -1968,14 +1968,14 @@
 0
 ],
 "sao_cung/Thiên Phủ/Phụ Mẫu": [
-56,
+32,
 11,
-56
+32
 ],
 "sao_cung/Thiên Phủ/Quan Lộc": [
-66,
+32,
 0,
-66
+32
 ],
 "sao_cung/Thiên Phủ/Thiên Di": [
 0,
@@ -3093,6 +3093,7 @@
 0
 ]
 },
+"ngan": 290,
 "so_la": 1000,
 "so_tre": 150
 }

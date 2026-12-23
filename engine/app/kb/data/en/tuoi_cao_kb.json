@@ -1,0 +1,793 @@
+{
+  "_trang_thai": "nhap_may",
+  "chuong": {
+    "tien_bac": {
+      "tieu_de": "Money & later life",
+      "cau_hoi": "How do I keep my money safe for later life?",
+      "moi": "Where does your retirement money leak, and how can you keep it safe?"
+    },
+    "tinh_cam": {
+      "tieu_de": "You and your partner",
+      "cau_hoi": "How do the two of you go along together at this age?",
+      "moi": "Where should the two of you give way to each other at this age?"
+    },
+    "gia_dinh": {
+      "tieu_de": "Family, children & grandchildren",
+      "cau_hoi": "How close am I to my children, grandchildren and family?",
+      "moi": "Who in the family is closest to you, and how can you stay close?"
+    },
+    "quan_he": {
+      "tieu_de": "Friends, neighbours & groups",
+      "cau_hoi": "Who can I talk to and lean on?",
+      "moi": "Who can you lean on, and which group suits you?"
+    },
+    "an_nhan": {
+      "tieu_de": "Rest & enjoyment",
+      "cau_hoi": "How can I live lightly and enjoy these years?",
+      "tu_soi": "What made you happiest this past week, with no one there to praise it?",
+      "moi": "Which hobbies suit your chart, and which years suit trips and gatherings?"
+    },
+    "tinh_cam_mot_minh": {
+      "tieu_de": "Love and companionship",
+      "cau_hoi": "Looking back on love, what should I keep?",
+      "moi": "How does your love life look in hindsight, and who can keep you company now?"
+    },
+    "gia_dinh_khong_con": {
+      "tieu_de": "Family & relatives",
+      "cau_hoi": "How close am I to my family?",
+      "moi": "Who in the family is closest to you, and how can you bring relatives nearer?"
+    }
+  },
+  "dai_han": {
+    "Mệnh": {
+      "chu_de": "living your own way and keeping your routine",
+      "nen_lam": "Pick two or three things you truly enjoy and do them every week.",
+      "de_vap": "You may take on your children's worries and forget your own share.",
+      "thuan": "A good time for things you once put aside, at your own pace.",
+      "can_bang": "Keep an even daily rhythm: sleep, meals and one outing.",
+      "can_chu_dong": "You may feel empty or tired; have one small thing waiting for you each morning."
+    },
+    "Huynh Đệ": {
+      "chu_de": "siblings and old friends",
+      "nen_lam": "See your siblings regularly; don't wait for a big occasion.",
+      "de_vap": "Old stories or shared land may cause hard feelings.",
+      "thuan": "A good time to reconnect with siblings and old friends.",
+      "can_bang": "Call each other on a schedule and write down any money matters.",
+      "can_chu_dong": "Raise shared matters early, with a second person listening."
+    },
+    "Phu Thê": {
+      "chu_de": "your partner and life together",
+      "nen_lam": "Do one thing together every day: a walk, a cup of tea, a meal; if you live alone, keep a regular date with a friend.",
+      "de_vap": "Being together all day, you may get annoyed over small things.",
+      "thuan": "A good time to go somewhere together and do what you once promised each other.",
+      "can_bang": "Keep a corner of your own each, and share your meals.",
+      "can_chu_dong": "You may argue over the children; agree to talk once you've both cooled down."
+    },
+    "Tử Nữ": {
+      "chu_de": "children and grandchildren",
+      "nen_lam": "Let your children handle their own affairs; your part is to listen and tell stories.",
+      "de_vap": "You may worry so much about them that you forget yourself.",
+      "thuan": "A good time to be near them: gatherings, family stories, teaching a grandchild something good.",
+      "can_bang": "Fix a regular family meal, and look after grandchildren only as your strength allows.",
+      "can_chu_dong": "They may make you sad; ask before advising and say clearly what you need."
+    },
+    "Tài Bạch": {
+      "chu_de": "money for later life",
+      "nen_lam": "Split your money three ways: living, medical care, and gifts for the family.",
+      "de_vap": "High-return offers or loan requests from people you know may tempt you.",
+      "thuan": "A good time to tidy your finances, then spend freely on what you enjoy.",
+      "can_bang": "Spend by the month and keep a medical fund you don't touch.",
+      "can_chu_dong": "Money slips away: don't borrow or sign for others, and have a relative look over any large sum."
+    },
+    "Tật Ách": {
+      "chu_de": "health and sleep",
+      "nen_lam": "Keep your check-ups, walk gently and sleep enough.",
+      "de_vap": "You may be careless because you still feel strong.",
+      "thuan": "A good time to build a light daily habit: walking, tai chi, swimming.",
+      "can_bang": "Keep regular meals and sleep, with two check-ups a year.",
+      "can_chu_dong": "Your energy drains easily: less heavy lifting, bring someone to appointments, and rest as soon as you're tired."
+    },
+    "Thiên Di": {
+      "chu_de": "outings, visits and meeting people",
+      "nen_lam": "Get out for a while each day, with one or two comfortable trips a year.",
+      "de_vap": "You may grow reluctant to leave the house and see fewer people.",
+      "thuan": "A good time for longer trips, pilgrimages, and visits to relatives and old friends.",
+      "can_bang": "Mostly stay close to home, and take a companion on longer trips.",
+      "can_chu_dong": "Travel tires you: choose short trips, bring medicine and documents, and go with someone."
+    },
+    "Nô Bộc": {
+      "chu_de": "friends, neighbours and groups",
+      "nen_lam": "Keep a few friends you see often and join one group that suits you.",
+      "de_vap": "Group matters and gossip may wear you out.",
+      "thuan": "A good time to join something fun: tai chi, gardening, chess, singing, volunteering.",
+      "can_bang": "Fewer friends but true ones, and help others within your strength.",
+      "can_chu_dong": "Choose who you keep close, and decline money requests from friends politely."
+    },
+    "Quan Lộc": {
+      "chu_de": "daily rhythm and small things done for joy",
+      "nen_lam": "Keep one small thing on a schedule: a garden, cooking with a grandchild, a neighbourhood activity.",
+      "de_vap": "Feeling idle may bother you, and then you take on too much.",
+      "thuan": "A good time to be the one relatives and neighbours ask for advice, lightly and gladly.",
+      "can_bang": "Some light tasks, some rest; you don't have to be busy to be useful.",
+      "can_chu_dong": "Step back from the front line and share family and group duties with younger people."
+    },
+    "Điền Trạch": {
+      "chu_de": "home in later life",
+      "nen_lam": "Make the house easy to move around in: good light, no slippery floors, handrails.",
+      "de_vap": "Dividing the house or land may trouble you.",
+      "thuan": "A good time to improve your home, tend the garden and welcome the family back.",
+      "can_bang": "Clear out some things, keep walkways open and repair in small steps.",
+      "can_chu_dong": "Sort out property papers early and decide with all your children present."
+    },
+    "Phúc Đức": {
+      "chu_de": "your own joys and peace of mind",
+      "nen_lam": "Keep some time each day for a hobby of your own.",
+      "de_vap": "You may dwell on the past and then sleep badly.",
+      "thuan": "A good time to live slowly, tend your own joys and visit your hometown.",
+      "can_bang": "Have one hobby that works on rainy days and sunny days alike.",
+      "can_chu_dong": "Your mind gets heavy; talk to someone you trust and read less news at night."
+    },
+    "Phụ Mẫu": {
+      "chu_de": "family traditions, paperwork and relatives",
+      "nen_lam": "Review important papers and tell the family stories to the younger ones.",
+      "de_vap": "Paperwork may get stuck because it was left too long.",
+      "thuan": "A good time to finish pending papers and write down family stories.",
+      "can_bang": "Keep papers in one place and tell one relative where.",
+      "can_chu_dong": "Procedures may be slow: have a child go with you and keep copies."
+    }
+  },
+  "van_han_tv": {
+    "ky": {
+      "Mệnh": {
+        "nhan": "save your strength, keep a light heart",
+        "mang": "your energy and mood",
+        "y": "You may tire more than you expect and keep your worries inside.",
+        "tranh": "carrying your children's problems, putting off check-ups",
+        "lam": "get a check-up early in the year and talk to someone you like every week"
+      },
+      "Tài Bạch": {
+        "nhan": "hold on to your savings",
+        "mang": "money for later life",
+        "y": "Money may get tangled by loan requests or high-return offers.",
+        "tranh": "guaranteeing loans, signing for others, putting money where quick returns are promised",
+        "lam": "set aside a medical fund and have a relative look over any large sum"
+      },
+      "Quan Lộc": {
+        "nhan": "do less and feel lighter",
+        "mang": "your daily rhythm",
+        "y": "You may be pulled into family and group duties beyond your strength.",
+        "tranh": "taking charge of big events, doing heavy tasks to save face",
+        "lam": "keep one thing you enjoy and leave the rest to younger people"
+      },
+      "Phu Thê": {
+        "nhan": "give way to each other at home",
+        "mang": "you and your partner",
+        "y": "The two of you may get annoyed over small things or disagree about the children.",
+        "tranh": "bringing up the past while angry, hiding money or health matters from each other",
+        "lam": "do one light thing together every day; if you live alone, see old friends and family more often"
+      },
+      "Điền Trạch": {
+        "nhan": "go slowly with house matters",
+        "mang": "home and property",
+        "y": "The house may take effort: slow papers, repairs over budget.",
+        "tranh": "rushing to buy or sell, transferring the deed before all the children have talked",
+        "lam": "clear up the papers first and fix slippery spots first"
+      }
+    },
+    "loc": {
+      "Mệnh": {
+        "nhan": "a year to live for yourself",
+        "mang": "your own joys",
+        "y": "You feel lighter, and your family listens to you more easily.",
+        "lam": "pick something you've long wanted and start this very year"
+      },
+      "Tài Bạch": {
+        "nhan": "money feels easier",
+        "mang": "money for later life",
+        "y": "Money loosens up: a sum may arrive in time, or your children help.",
+        "lam": "set part aside for health and part for the trip you want"
+      },
+      "Quan Lộc": {
+        "nhan": "good for joyful, useful things",
+        "mang": "things done for joy",
+        "y": "Relatives and neighbours respect you and ask your opinion.",
+        "lam": "take on something light that you like, such as keeping a family tradition"
+      },
+      "Phu Thê": {
+        "nhan": "good for the two of you",
+        "mang": "you and your partner",
+        "y": "Home feels warmer; talking and indulging each other comes easily.",
+        "lam": "go away together for a few days; if you live alone, invite old friends over"
+      },
+      "Điền Trạch": {
+        "nhan": "good for home and gatherings",
+        "mang": "home and gatherings",
+        "y": "There's good news at home; a time to fix things up and welcome the family.",
+        "lam": "make one spot in the house easier to use and set a day for everyone to come home"
+      }
+    }
+  },
+  "thap_than": {
+    "Tỷ Kiên": {
+      "chu_de": "living your own way, friends of your age",
+      "nen_thuan": "Good for seeing old friends, keeping your routine and managing on your own.",
+      "de_vap": "You may be stubborn and refuse help.",
+      "nen_chu_dong": "Let others lend a hand.",
+      "thang": "good for seeing old friends and doing what you like",
+      "mang": "friends your age, your own routine",
+      "can": {
+        "nhan": "don't tough it out alone",
+        "y": "You may hold to your own view and keep troubles from your children.",
+        "tranh": "doing heavy tasks alone, falling out with old friends over small things",
+        "lam": "say clearly what help you need and see old friends once a month"
+      },
+      "thuan": {
+        "nhan": "good for fun with old friends",
+        "y": "Friends your age keep you company and the days feel shorter.",
+        "lam": "invite a friend to walk or share a hobby with you"
+      }
+    },
+    "Kiếp Tài": {
+      "chu_de": "many friends, money going out for others",
+      "nen_thuan": "Good for group fun and being invited places.",
+      "de_vap": "Money may go because you can't say no to friends and relatives.",
+      "nen_chu_dong": "Set a monthly limit for gifts and help.",
+      "thang": "good for meeting people, but hold on to your wallet",
+      "mang": "money for others",
+      "can": {
+        "nhan": "protect your money from loan requests",
+        "y": "People you know may ask to borrow or to pool money.",
+        "tranh": "lending out of politeness, signing for others, joining group schemes",
+        "lam": "answer a day later and talk it over with a relative"
+      },
+      "thuan": {
+        "nhan": "good for group fun",
+        "y": "Someone keeps inviting you and the days grow livelier.",
+        "lam": "pick a group that suits you and go regularly"
+      }
+    },
+    "Thực Thần": {
+      "chu_de": "good food, good sleep, joy with grandchildren",
+      "nen_thuan": "Good for enjoyment: tasty meals, handmade things, time with grandchildren.",
+      "de_vap": "You may overeat and move too little.",
+      "nen_chu_dong": "Eat on time and walk after meals.",
+      "thang": "good for rest, cooking something nice and playing with grandchildren",
+      "mang": "meals, children and grandchildren",
+      "can": {
+        "nhan": "protect your meals and sleep",
+        "y": "Meals may be irregular, or caring for the family tires you.",
+        "tranh": "days of feasting in a row, babysitting beyond your strength",
+        "lam": "keep regular meals and say how many days you can babysit"
+      },
+      "thuan": {
+        "nhan": "good for enjoyment",
+        "y": "Good food, sound sleep and laughter at home.",
+        "lam": "make something by hand with a grandchild and set a meal for everyone"
+      }
+    },
+    "Thương Quan": {
+      "chu_de": "speaking your heart, artistic hobbies",
+      "nen_thuan": "Good for telling stories, writing down your life, singing, painting, plants.",
+      "de_vap": "Your words may hurt your children's pride.",
+      "nen_chu_dong": "Pause a beat before you comment.",
+      "thang": "good for singing, writing and storytelling; speak gently when you advise",
+      "mang": "words at home",
+      "can": {
+        "nhan": "speak gently with your children",
+        "y": "Your advice may sound like blame.",
+        "tranh": "criticising in-laws in front of others, signing papers no one has checked",
+        "lam": "praise one thing before advising and have a child reread any papers"
+      },
+      "thuan": {
+        "nhan": "good for expressing yourself",
+        "y": "You feel like making something new and people enjoy talking with you.",
+        "lam": "write or record a few family stories for the younger ones"
+      }
+    },
+    "Thiên Tài": {
+      "chu_de": "outings, company, an unexpected sum",
+      "nen_thuan": "Good for travel, meeting people, perhaps a little extra money.",
+      "de_vap": "You may spend freely or believe high-return offers.",
+      "nen_chu_dong": "Leave your retirement money alone and spend only what's extra.",
+      "thang": "good for outings and friends; spend within a limit",
+      "mang": "spending and travel",
+      "can": {
+        "nhan": "don't chase high returns",
+        "y": "Quick-gain offers come easily and sound very sweet.",
+        "tranh": "putting money where high returns are promised, buying land on someone's word",
+        "lam": "hang up on strangers who ask about money and check with your children before any transfer"
+      },
+      "thuan": {
+        "nhan": "good for trips and company",
+        "y": "Money feels easier and there are chances to go places.",
+        "lam": "set aside a small sum for the trip you've long wanted"
+      }
+    },
+    "Chính Tài": {
+      "chu_de": "retirement money and the household",
+      "nen_thuan": "Good for tidying up finances, belongings and your home.",
+      "de_vap": "You may worry about money and not dare to spend on yourself.",
+      "nen_chu_dong": "Split it three ways: living, medical care, joy.",
+      "thang": "good for reviewing your accounts and buying what the house needs",
+      "mang": "retirement money, the household",
+      "can": {
+        "nhan": "protect your savings",
+        "y": "Savings may be drawn down for your children's needs.",
+        "tranh": "handing all your savings to your children, lending with no return date",
+        "lam": "keep one sum untouched and help within a set limit"
+      },
+      "thuan": {
+        "nhan": "good for settling things",
+        "y": "Money is steady, the house is in order and your mind is calm.",
+        "lam": "finish sorting papers and money, then treat yourself"
+      }
+    },
+    "Thất Sát": {
+      "chu_de": "pressure comes fast, so save your strength",
+      "nen_thuan": "Good for regaining discipline: exercise, check-ups, dropping a harmful habit.",
+      "de_vap": "You may overexert yourself or lose your temper.",
+      "nen_chu_dong": "Do less and go out with someone.",
+      "thang": "go slowly, save your strength and leave urgent matters to family",
+      "mang": "health and surprises",
+      "can": {
+        "nhan": "your strength comes first",
+        "y": "Surprises may come one after another, so save your strength.",
+        "tranh": "heavy lifting, travelling far alone, rushing when angry",
+        "lam": "have a check-up early in the year and keep a relative's number at hand"
+      },
+      "thuan": {
+        "nhan": "good for regaining strength",
+        "y": "You have resolve and can keep an exercise habit.",
+        "lam": "choose one light exercise and do it regularly with a friend"
+      }
+    },
+    "Chính Quan": {
+      "chu_de": "order, and your voice in the family",
+      "nen_thuan": "Good for keeping family traditions and being respected.",
+      "de_vap": "You may be strict with your children and with yourself.",
+      "nen_chu_dong": "Let the young do things their own way.",
+      "thang": "good for paperwork and family matters; keep an even routine",
+      "mang": "family order, procedures",
+      "can": {
+        "nhan": "loosen up with the children",
+        "y": "Rules may turn tense; papers and procedures may be slow.",
+        "tranh": "making the children follow your will, leaving papers to the last day",
+        "lam": "say it once and let them decide; do paperwork early"
+      },
+      "thuan": {
+        "nhan": "good for keeping family traditions",
+        "y": "Children and relatives listen to what you say.",
+        "lam": "bring back a family tradition, such as a full family gathering"
+      }
+    },
+    "Thiên Ấn": {
+      "chu_de": "quiet, solitude, the inner life",
+      "nen_thuan": "Good for reading, meditation and exploring what you're curious about.",
+      "de_vap": "You may withdraw, overthink and sleep badly.",
+      "nen_chu_dong": "Have someone you meet every week.",
+      "thang": "good for quiet and reading; don't overthink at night",
+      "mang": "sleep and inner matters",
+      "can": {
+        "nhan": "don't withdraw",
+        "y": "You may think too much and avoid people.",
+        "tranh": "staying indoors all the time, following rumours about medicines and cures",
+        "lam": "go out every day and ask your doctor about any medicine"
+      },
+      "thuan": {
+        "nhan": "good for a quiet life",
+        "y": "Your heart is calm and old matters become clear.",
+        "lam": "keep half an hour of quiet a day: reading, meditation or music"
+      }
+    },
+    "Chính Ấn": {
+      "chu_de": "being cared for, home, papers",
+      "nen_thuan": "Good for rest, being helped and finishing pending papers.",
+      "de_vap": "You may lean on others too much and avoid moving.",
+      "nen_chu_dong": "Do something light by yourself every day.",
+      "thang": "good for rest, paperwork and accepting help",
+      "mang": "home, papers, rest",
+      "can": {
+        "nhan": "go slowly with papers and house",
+        "y": "Property papers may get stuck, or you may have to move.",
+        "tranh": "signing over property before all your children have talked, moving in a hurry",
+        "lam": "review papers with a relative and try a new place for a few weeks first"
+      },
+      "thuan": {
+        "nhan": "good for rest and support",
+        "y": "Someone looks after you; home and paperwork go smoothly.",
+        "lam": "accept your children's help and use that time to rest"
+      }
+    }
+  },
+  "an_nhan": {
+    "thu_vui": {
+      "Tử Vi": [
+        "You're happiest when you set your own pace",
+        "A small garden, a tea table or a cabinet of treasures suits you; when family visits, they follow your rhythm."
+      ],
+      "Thiên Cơ": [
+        "Your mind needs something fun to chew on",
+        "Chess, crosswords, reading or planning the garden suit you; let your mind rest early in the evening."
+      ],
+      "Thái Dương": [
+        "You're happiest with people around",
+        "Mornings in the park, group activities and volunteering suit you; early sun is pleasant."
+      ],
+      "Vũ Khúc": [
+        "You enjoy hands-on tasks with visible results",
+        "Repairs, gardening, woodwork or the household accounts suit you; a little at a time, no pushing."
+      ],
+      "Thiên Đồng": [
+        "You know how to enjoy simple pleasures",
+        "Good meals, music, time with grandchildren and the seaside suit you; this is your gift, so enjoy it."
+      ],
+      "Liêm Trinh": [
+        "You're happiest doing things with style",
+        "Flowers, photography, sewing and decorating suit you; a friend with the same taste doubles the fun."
+      ],
+      "Thiên Phủ": [
+        "You're happy when home is full and tidy",
+        "Cooking, home care, collecting old things and family meals suit you; remember to spend on yourself too."
+      ],
+      "Thái Âm": [
+        "You love quiet beauty",
+        "Flowers, tea, music, moonlight and places by the water suit you; evenings suit you better than early mornings."
+      ],
+      "Tham Lang": [
+        "You're happiest trying something new",
+        "Singing, dancing, new dishes and group trips suit you; enjoy food in moderation."
+      ],
+      "Cự Môn": [
+        "You're happiest with someone to talk to",
+        "Storytelling, talking about books and writing down family stories suit you; checking the news once a day is enough."
+      ],
+      "Thiên Tướng": [
+        "You enjoy looking nice and helping others",
+        "Dressing up to meet friends and light community duties suit you; keep some strength for yourself."
+      ],
+      "Thiên Lương": [
+        "You're happiest guiding and protecting others",
+        "Tai chi, herbs, volunteering and sharing experience with the young suit you; advise when asked."
+      ],
+      "Thất Sát": [
+        "You can't sit still and love to move",
+        "Comfortable long walks, swimming, fishing and short trips suit you; go with someone for peace of mind."
+      ],
+      "Phá Quân": [
+        "You love a change of scene",
+        "Rearranging the house, new places and new hobbies suit you; change a little at a time."
+      ]
+    },
+    "nghi": {
+      "thuan": [
+        "You have a real gift for enjoyment",
+        "Peace and private joys are a favourable area in your chart. Contentment comes easily now; just don't feel guilty about resting."
+      ],
+      "can_bang": [
+        "Happy, as long as there's a routine",
+        "Peace and private joys are moderate in your chart: with light tasks and company you're happy, with empty days you may feel low. Plan two outings a week."
+      ],
+      "can_chu_dong": [
+        "Your body rests but your mind doesn't",
+        "Peace and private joys need attention in your chart: you think about the past and worry about the family even in free time. Do something with your hands every day and share worries with someone you trust."
+      ]
+    },
+    "di": {
+      "thuan": [
+        "Made for going places",
+        "You meet good people when you go out and come home cheerful. Plan one or two trips a year: old friends, your hometown, a pilgrimage."
+      ],
+      "can_bang": [
+        "Short trips are fun, long ones need planning",
+        "Short trips with a companion suit you. For a long one, ask your doctor first and leave rest days afterwards."
+      ],
+      "can_chu_dong": [
+        "Happier at home than far away",
+        "Long trips are tiring. Day trips suit you, or invite friends and family over; if you must go far, always take a companion."
+      ]
+    },
+    "thuc_thuong": {
+      "dam": [
+        "You have a talent for enjoyment",
+        "Good food, fun and handcraft are strong in your chart. Let them lead: cook what you like, make things, play with grandchildren; just eat in moderation."
+      ],
+      "vua": [
+        "You enjoy things in just the right measure",
+        "Good food, fun and handcraft are moderate in your chart. An invitation is all you need; arrange something with friends each week."
+      ],
+      "mong": [
+        "You tend to forget your own fun",
+        "Good food, fun and handcraft are light in your chart: you're used to looking after others. Pick one small hobby and put it in your calendar like a duty."
+      ]
+    },
+    "hanh": {
+      "Mộc": [
+        "Hobbies that suit you: plants and walking",
+        "Your chart benefits from more Wood. Gardening, growing vegetables, walking among trees and reading are both fun and fitting."
+      ],
+      "Hỏa": [
+        "Hobbies that suit you: morning sun and company",
+        "Your chart benefits from more Fire. Morning sun, cooking, singing, dancing and seeing friends are both fun and fitting."
+      ],
+      "Thổ": [
+        "Hobbies that suit you: home and hometown",
+        "Your chart benefits from more Earth. Pottery, home care, visits to your hometown, temples and low hills are both fun and fitting."
+      ],
+      "Kim": [
+        "Hobbies that suit you: music and breathing",
+        "Your chart benefits from more Metal. Breathing exercises, tai chi, an instrument, collecting old things and sorting old photos are both fun and fitting."
+      ],
+      "Thủy": [
+        "Hobbies that suit you: swimming, tea, quiet",
+        "Your chart benefits from more Water. Gentle swimming, fishing, tea, meditation and the seaside are both fun and fitting."
+      ]
+    },
+    "suc": {
+      "manh": [
+        "You rest by moving",
+        "Your own strength is ample in this chart: sitting still too long makes you restless. You rest best by walking and doing light things with your hands."
+      ],
+      "can_bang": [
+        "Half moving, half still",
+        "Your own strength is moderate in this chart. Moving in the morning and resting in the afternoon suits you best."
+      ],
+      "yeu": [
+        "Only real rest restores you",
+        "Your own strength is rather light in this chart: crowds and outings are fun but tire you quickly. After each busy day, take a full day off."
+      ]
+    },
+    "hoi": {
+      "thu_vui": "Which hobbies suit me at this age?",
+      "o_voi_con": {
+        "cau": "Should I live with my children or on my own?",
+        "thuan": [
+          "Living together can work. You and your children are close in this chart, and one house stays peaceful.",
+          "Keep a room and some tasks of your own; however much you love each other, everyone needs space."
+        ],
+        "can_bang": [
+          "Close by but not under one roof is just right: near enough to visit within the day and share meals.",
+          "You love each other but live differently; if you do share a home, agree from the start on hours, kitchen and groceries."
+        ],
+        "can_chu_dong": [
+          "Better to have your own place, ideally near your children. Living together for long may tire you all.",
+          "This isn't about love; when each keeps their own rhythm, meeting is a joy. Talk early with the whole family about who would help if you ever need care."
+        ]
+      },
+      "nam_vui": {
+        "cau": "Which years suit family gatherings and trips?",
+        "nha": "Good for family gatherings: {ds}.",
+        "xa": "Good for trips and seeing old friends: {ds}.",
+        "gt": "Set dates early with family and friends; health is what to prepare first for those occasions.",
+        "khong": [
+          "The next ten years run fairly evenly, so there's no need to wait for a special year: go when you feel well.",
+          "One occasion a year with the whole family is already precious."
+        ],
+        "xa_gan": "Good for seeing old friends and short outings: {ds}."
+      }
+    }
+  },
+  "thay": null,
+  "bo": "\\b(boss(?:es)?|supervisors?|managers?|colleagues?|co-?workers?|subordinates?|careers?|jobs?|promotions?|promoted|salary|salaries|payday|workplace|office|deadlines?|projects?|clients?|customers?|business(?:es)?(?! with)|entrepreneurs?|start-?ups?|employers?|employees?|employed|professions?|qualifications?|certificates?|exams?|studying|studies|at school|degrees?|skills?|income|earn(?:ing|s)?|at work|work(?:ing)? (?:life|hours|style)|your work|industry|industries)\\b",
+  "tu_soi_chung": "What felt most pleasant to you this week?",
+  "tom_chung": {
+    "thuan": "This area is favourable for you, with plenty to lean on.",
+    "can_bang": "This area is balanced for you: some support, and some things to watch.",
+    "can_chu_dong": "This area needs a bit more care; preparing early makes it easier."
+  },
+  "nam_ca_nhan": {
+    "1": {
+      "chu_de": "A year for a new routine",
+      "y_nghia": "Good for replacing an old habit you're tired of and trying something you've long wanted.",
+      "nen": "Start a hobby, a light exercise habit, a trip.",
+      "tranh": "Holding back because you think you're too old.",
+      "hay_gap": "A new routine, a different room, new people."
+    },
+    "2": {
+      "chu_de": "A year of closeness",
+      "y_nghia": "Good for tending to loved ones; everything arrives in its own time.",
+      "nen": "Spend time with your partner, siblings and old friends.",
+      "tranh": "Impatience and quarrels over small things.",
+      "hay_gap": "More care from others, a chance to make up, something to wait for."
+    },
+    "3": {
+      "chu_de": "A year of joy and company",
+      "y_nghia": "Good for festivities, singing, stories and having the family over.",
+      "nen": "Say yes to invitations and make things you enjoy.",
+      "tranh": "Overdoing it and eating irregularly.",
+      "hay_gap": "Good news at home and many gatherings."
+    },
+    "4": {
+      "chu_de": "A year to keep a routine",
+      "y_nghia": "Good for sorting the house and papers and keeping meals and sleep regular.",
+      "nen": "Have a check-up, fix slippery spots, clear some things out.",
+      "tranh": "Heavy tasks and skipped check-ups.",
+      "hay_gap": "Paperwork, repairs, looking after your health."
+    },
+    "5": {
+      "chu_de": "A year for a change of air",
+      "y_nghia": "Good for going places, meeting new people, staying elsewhere for a while.",
+      "nen": "Take comfortable trips and try something you've never done.",
+      "tranh": "Travelling far alone or moving in a hurry.",
+      "hay_gap": "Visiting family far away, a change of routine."
+    },
+    "6": {
+      "chu_de": "A family year",
+      "y_nghia": "Good for gatherings, caring for each other and mending old matters at home.",
+      "nen": "Set a full family meal and say something loving.",
+      "tranh": "Taking over all your children's burdens.",
+      "hay_gap": "A big family event, a new member, someone who needs care."
+    },
+    "7": {
+      "chu_de": "A quiet year",
+      "y_nghia": "Good for living slowly, reading, places of worship and more rest.",
+      "nen": "Give yourself some quiet every day and have a thorough check-up.",
+      "tranh": "Shutting yourself in and dwelling on the past.",
+      "hay_gap": "Enjoying solitude more, paying attention to health and the inner life."
+    },
+    "8": {
+      "chu_de": "A year to put your affairs in order",
+      "y_nghia": "Good for arranging savings, property papers and what you'll leave to your children.",
+      "nen": "Talk with all your children, write down your wishes, ask a legal expert.",
+      "tranh": "Believing high-return offers or signing for others.",
+      "hay_gap": "Possibly a sum coming in, a property matter to settle."
+    },
+    "9": {
+      "chu_de": "A year of a lighter heart",
+      "y_nghia": "Good for closing old matters, forgiving, giving things away and doing good deeds.",
+      "nen": "Tidy the house, write down your story, visit someone you haven't seen for long.",
+      "tranh": "Regret and holding on to what has passed.",
+      "hay_gap": "Letting go of an old habit, meeting an old friend, feeling lighter."
+    }
+  },
+  "thang_ca_nhan": {
+    "1": {
+      "nhan": "Starting",
+      "hop_de": [
+        "starting a light exercise habit",
+        "trying a new hobby",
+        "a regular check-up"
+      ]
+    },
+    "2": {
+      "nhan": "Closeness",
+      "hop_de": [
+        "seeing old friends and siblings",
+        "longer talks with the person closest to you",
+        "making up over an old matter"
+      ]
+    },
+    "3": {
+      "nhan": "Joy",
+      "hop_de": [
+        "gatherings and singing",
+        "making something by hand",
+        "telling stories to grandchildren"
+      ]
+    },
+    "4": {
+      "nhan": "Routine",
+      "hop_de": [
+        "sorting papers and money",
+        "fixing slippery spots at home",
+        "regular meals and sleep"
+      ]
+    },
+    "5": {
+      "nhan": "Change of air",
+      "hop_de": [
+        "a comfortable trip",
+        "meeting new people",
+        "a new dish or a new walking route"
+      ]
+    },
+    "6": {
+      "nhan": "Family",
+      "hop_de": [
+        "a full family meal",
+        "having grandchildren over",
+        "tending the house and garden"
+      ]
+    },
+    "7": {
+      "nhan": "Rest",
+      "hop_de": [
+        "more rest and early nights",
+        "reading and places of worship",
+        "a health check"
+      ]
+    },
+    "8": {
+      "nhan": "Settling things",
+      "hop_de": [
+        "talking about money and property with your children",
+        "treating yourself",
+        "clearing an unpaid bill"
+      ]
+    },
+    "9": {
+      "nhan": "Lightness",
+      "hop_de": [
+        "tidying up and giving things away",
+        "visiting someone you haven't seen for long",
+        "a good deed"
+      ]
+    }
+  },
+  "ngay_dep": {
+    "loi": "Good dates for trips and gatherings this month, with no clash with your sign: {ds}.",
+    "khong_co": "No date this month suits a long trip for your sign; for short outings or gatherings at home, any day you feel well is fine.",
+    "khong_con": "No date left this month suits a long trip for your sign; for gatherings at home, any day you feel well is fine.",
+    "can_cu": "Almanac: days that list \"travel\" as suitable and not as unsuitable, with a good day officer, no clash with your sign, avoiding folk taboo days."
+  },
+  "doi_cau": {
+    "cha_me": {
+      "cau": "Looking back, was I close to my parents?",
+      "thuan": [
+        "Close. Your home habits and way of living carry much of your parents.",
+        "Tell your family stories about them; if they're still with you, visit often."
+      ],
+      "can_bang": [
+        "You loved each other but often disagreed: close in deeds, apart in words.",
+        "Old hurts can rest now; keep the good parts to pass on to the family."
+      ],
+      "can_chu_dong": [
+        "You weren't destined to live close to your parents: you left early, or lived near and often disagreed.",
+        "What you had to manage alone when young has become your steadiness now; don't leave your own children guessing how you feel."
+      ],
+      "hai_mat": [
+        "Your parents truly loved and supported you, but living close brought disagreement.",
+        "Keep the love and pass those stories on; the old disagreements can rest now."
+      ]
+    }
+  },
+  "chang_da_qua": {
+    "tre": "childhood and early youth",
+    "lon": "the years of building your life"
+  },
+  "thay_chu": "When your parents or boss ask you to do something, ask one question => When someone in the family asks you to do something, ask one question\nNext time you disagree with an elder => Next time you disagree with someone at home\nEach week, meet someone outside of work for a drink => Each week, meet a friend for a drink\nEach week, send your parents a photo => Each week, send your family a photo\nFor each investment, put in at most a third of the money you have, keeping the rest as an emergency fund => Keep your money somewhere safe that you can draw on; ask someone close before following any offer of high returns\nbefore investing any more => before any large expense\nbefore investing more => before any large expense\nCall your parents regularly => Call your family regularly\nThe early years of raising children can be unsettled, like sending them away or changing schools often; it calms down as they grow => When your children were small the home was often unsettled; it calmed down as they grew\nSplit your money three ways: spending, reserve and investing => Split your money three ways: spending, medical costs and reserve\ngood for visiting parents and sorting papers => good for visiting relatives and sorting papers\nPut your big money and property moves into these periods => Settle your money matters and property papers in these periods\n, later in life. => .\nfriends, coworkers => friends, neighbours\nfriends and coworkers => friends and neighbours\nfriends' and colleagues' => friends' and neighbours'\nfriends or colleagues => friends or neighbours\nAble to earn and manage money => Good at looking after money\nfriends and colleagues => friends and neighbours\nfriends or colleagues => friends or neighbours\nfriends, colleagues => friends, neighbours\nparents or boss => the family\nparents and bosses => the family\na colleague => a friend\nyour boss => someone in the family\non payday => on the day your pension arrives\npayday => pension day\nparents or boss => the family\nYou're quick to spot chances to earn extra => You're quick to spot a good chance\nbuilding, marrying or opening a business => building or marrying\nmoving, changing jobs, traveling far => moving house, traveling far\nyour working hours don't line up => your daily rhythms don't line up\nanything that needs words goes well: studying, writing, paperwork, speaking clearly => anything that needs words goes well: reading, writing, paperwork, speaking clearly\nif you keep your current income => if you keep your present sources of income\nare good at turning your work into real value => are good at making the most of what you have\nTrack income and spending monthly; set aside part of any money earned away from home => Track income and spending monthly; set part of it aside\nhome is a big project => home takes a lot of attention\nto take on big projects with => to share big matters with\nyour children and your work => your children and your daily affairs\nReport on your work to the person directly in charge of you every month => When someone invites you along, try one session first\nclassmates, colleagues, neighbors => old friends, neighbors\nturning your work into real value => making the most of what you have",
+  "thang_chung": {
+    "thuan": "An easy month: good for short outings, a family meal, seeing old friends.",
+    "can_bang": "A steady month: keep regular meals and sleep, and get outside a little every day.",
+    "can_chu_dong": "A month to slow down: take on less for other people, rest at midday, and let family look over any paperwork with you."
+  },
+  "them": {
+    "cac_chau": {
+      "cau": "How should I be with my grandchildren?",
+      "thuan": [
+        "Your grandchildren take to you easily; being near you settles them.",
+        "Give each child one thing that belongs to the two of you: a story, a dish, a walk. When you babysit, choose the days instead of taking the whole week."
+      ],
+      "can_bang": [
+        "There is real affection, but children have their own rhythm; they stay longer when you offer what they enjoy.",
+        "Ask their parents before giving presents or permission; teach by doing things together more than by reminding."
+      ],
+      "can_chu_dong": [
+        "You love them, yet you may disagree with their parents about how to raise them.",
+        "Leave the rules to the parents; your part is play, stories and a place to come back to. When you're tired, say so."
+      ]
+    },
+    "de_lai": {
+      "cau": "How can I leave things to my children without bad feeling?",
+      "thuan": [
+        "You and your children talk easily, so the best moment is early, while everyone is in good spirits.",
+        "Tell them your wishes once, all together, then put it in writing with a notary or lawyer. Keep enough for your own living and medical costs."
+      ],
+      "can_bang": [
+        "It goes smoothly when everything is said clearly once, with all the children present.",
+        "List the property, the savings and who holds the papers; if something isn't decided, say it isn't decided. Ask a notary or lawyer about the documents."
+      ],
+      "can_chu_dong": [
+        "This is where hurt feelings can start in your family, so use documents rather than spoken promises.",
+        "Don't make separate promises to each child. Have a lawyer or notary draw up the papers, keep your own retirement share in your name, and explain your reasons."
+      ]
+    },
+    "kham": [
+      "A few things to ask your doctor every year",
+      "Blood pressure and blood sugar, eyes and ears, bones and joints, sleep, memory: ask about each of them once a year. Keep the home well lit, the floors dry and a grab bar in the bathroom. This is a general reminder for this age, not something read from your chart, and not medical advice."
+    ],
+    "yen_long": "At this age, a slower year is mostly a reminder to look after your energy and savings; outings and family time go on as usual.",
+    "mot_minh": "If you live on your own now, read this chapter as a look back; the advice for today is in the chapters on family and on friends.",
+    "khong_con": "Where this reading mentions children and grandchildren, read it as nieces, nephews and young people close to you."
+  },
+  "ban_do_thay": null
+}

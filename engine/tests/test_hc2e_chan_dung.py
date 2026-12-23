@@ -68,14 +68,16 @@ def test_khong_muon_hop_da_gap_va_gap_hop_lech():
 
 
 def test_voi_ban_luc_nay_va_khung():
-    a, b = _cd(), _cd({"tinh_trang": "ket_hon", **HUU})
+    # RIÊNG-1: từ 60 tuổi chương này là "Tiền bạc & dưỡng già", không còn câu dẫn về công việc → người mẫu 57 tuổi, đã nghỉ hưu
+    la = {**LA, "birth_date": "1969-05-17"}
+    a, b = _cd(None, la), _cd({"tinh_trang": "ket_hon", **HUU}, la)
     ca = {c["ma"]: c for c in a["chuong"]}
     cb = {c["ma"]: c for c in b["chuong"]}
     assert "loi_hoan_canh" not in ca["tinh_cam_gia_dinh"] and "loi_hoan_canh" not in ca["cong_viec_tien"]
     for ma in ("tinh_cam_gia_dinh", "cong_viec_tien"):
         lhc = cb[ma].get("loi_hoan_canh")
         assert lhc and lhc["tieu_de"] and "ma_mau" not in lhc, ma
-    d = {c["ma"]: c for c in _cd({"tinh_trang": "doc_than", **HUU})["chuong"]}
+    d = {c["ma"]: c for c in _cd({"tinh_trang": "doc_than", **HUU}, la)["chuong"]}
     for ma in ("tinh_cam_gia_dinh", "cong_viec_tien"):          # câu hướng dẫn đọc của mảng (độc thân, nghỉ hưu có câu)
         assert len(d[ma]["doan"]) > len(ca[ma]["doan"]), ma
 
