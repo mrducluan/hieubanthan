@@ -104,7 +104,7 @@ def _y_dinh(so_ngay: int, cac_ma: list[str]) -> list[dict]:
 
 
 # HL-2: ý định trong ngày ↔ việc trong sách lịch (chỉ những cặp khớp nghĩa rõ).
-Y_DINH_VIEC = {"bat_dau": "khai_truong", "di_chuyen": "xuat_hanh"}
+from app.luangiai.nen_lam import Y_DINH_VIEC  # noqa: E402 — một nguồn với khối "Nên làm"
 
 
 def _hoang_lich(ngay_xem: dt.date, ngay: int, thang: int, nam: int, cac_y_dinh: list[str]) -> dict:
@@ -304,7 +304,7 @@ def the_hom_nay(ngay: int, thang: int, nam: int, ngay_xem: dt.date,
     viec_nho = _viec_nho(so_ngay, ngay, thang, nam, ngay_xem)
     cau_hoi_them = _cau_hoi_them(so_ngay, ngay_xem)
     que = _que_ngay(ngay_xem)
-    from app.luangiai import ba_la_ngay  # noqa: PLC0415
+    from app.luangiai import ba_la_ngay, nen_lam  # noqa: PLC0415
     return {
         "tom_lai": tom_lai,
         # BT-UI: "Ba lá của ngày" (Tarot riêng · Con số · Thời khắc) — chỉ ghép dữ liệu đã tính, không đổi theo ý định.
@@ -332,6 +332,9 @@ def the_hom_nay(ngay: int, thang: int, nam: int, ngay_xem: dt.date,
         # Trục 2 UX: nguyên liệu Lá bài đầu ngày — chuỗi KB có sẵn mà trang chưa in (không lặp thẻ phía trên).
         "cau_hoi_them": cau_hoi_them,
         "viec_nho": viec_nho,
+        # HN-NL: "Hôm nay nên làm, nên cân nhắc" — ghép nhịp ý định × ngày cá nhân + việc lớn theo lịch + tuổi.
+        "nen_lam": None if ho_tro else nen_lam.lap(ngay, thang, nam, ngay_xem, so_ngay,
+                                                   [x["ma"] for x in cac_y_dinh]),
         "ngay_pho_quat": {"so": so_pq, "nghia": thanso_v2.ngay_pho_quat(so_pq)},
         "chaldea": thanso_chaldean.ngay_chaldea(ngay, d),
         "hoang_lich": hl,

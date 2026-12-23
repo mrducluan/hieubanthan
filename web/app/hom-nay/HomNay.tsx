@@ -21,6 +21,7 @@ import { MoiCaiApp } from "@/components/khung/MoiCaiApp";
 import { ChuoiNgay } from "@/components/khung/ChuoiNgay";
 import { LaBaiDauNgay } from "@/components/khung/LaBaiDauNgay";
 import { BaLaNgay } from "@/components/khung/BaLaNgay";
+import { NenLam, type KhoiNenLam } from "@/components/hom-nay/NenLam";
 import { MucGap } from "@/components/khung/MucGap";
 import { KyMonHomNay } from "@/components/ky-mon/KyMonHomNay";
 import { TroLucNamNay } from "@/components/huyen-hoc/TroLucNamNay";
@@ -68,6 +69,8 @@ interface TheHomNay {
   tom_lai?: string;
   /** BT-UI: "Ba lá của ngày" (engine mới; engine cũ không có → giữ Lá bài đầu ngày một lá). */
   ba_la?: BaLa;
+  /** HN-NL: engine mới trả; engine cũ / câu khủng hoảng → không có khối. */
+  nen_lam?: KhoiNenLam | null;
   ngay_xem: string;
   am_lich: { ngay: number; thang: number; nam: number; nhuan: boolean; can_chi_ngay: string; can_chi_thang: string; can_chi_nam: string };
   ngay_ca_nhan: NgayCN;
@@ -413,6 +416,8 @@ export function HomNay() {
               <a href="#y-dinh" className="vung-cham inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-gold hover:underline">{`${h("the.y_dinh")} `}<ArrowDown className="size-4" aria-hidden /></a>
             </div>
           </Card>
+
+          {the.nen_lam && <NenLam khoi={the.nen_lam} className={toi ? "order-4" : "order-3"} />}
 
           <section id="y-dinh" aria-labelledby="y-dinh-h" className={cn(toi ? "order-4" : "order-3", "glass scroll-mt-24 space-y-4 rounded-2xl p-5")} data-testid="y-dinh">
             <div>

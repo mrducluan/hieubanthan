@@ -255,3 +255,32 @@ test("CN-BV: hồ sơ cửa hàng + gần Lập xuân → thẻ 'khu giữ yên 
   await expect(the).toContainText("Phía cửa Bắc nằm trong khu giữ yên năm 2027");
 });
 
+
+// HN-NL — khối "Hôm nay nên làm, nên cân nhắc": web chỉ vẽ danh sách engine trả (nhịp ý định × ngày cá nhân + việc lịch).
+test("HN-NL: khối nên làm / nên cân nhắc khớp engine, ba dòng hiện sẵn, phần còn lại gập", async ({ page }) => {
+  await napHoSo(page);
+  const cho = page.waitForResponse((r) => r.url().includes("/api/thanso/hom-nay") && r.request().method() === "POST" && r.ok());
+  await page.goto("/hom-nay");
+  const the = await (await cho).json();
+  const nl = the.nen_lam as { nen: { ten: string; loi: string; nhan_nguon: string }[]; can_nhac: { ten: string }[]; luu_y: string };
+  expect(nl.nen.length + nl.can_nhac.length).toBeGreaterThan(0);
+  const khoi = page.getByTestId("nen-lam");
+  await expect(khoi.getByRole("heading", { name: "Hôm nay nên làm, nên cân nhắc" })).toBeVisible();
+  for (const [loai, ds] of [["nen", nl.nen], ["can_nhac", nl.can_nhac]] as const) {
+    if (!ds.length) continue;
+    const cot = page.getByTestId(`nen-lam-${loai}`);
+    await expect(cot.getByTestId("nen-lam-dong").first()).toContainText(ds[0]!.ten);
+    await expect(cot.locator("> ul").getByTestId("nen-lam-dong")).toHaveCount(Math.min(3, ds.length));
+    if (ds.length > 3) {
+      await expect(cot.getByTestId("nen-lam-dong").nth(3)).toBeHidden();
+      await cot.getByTestId(`nen-lam-them-${loai}`).click();
+      await expect(cot.getByTestId("nen-lam-dong")).toHaveCount(ds.length);
+      await expect(cot.getByTestId("nen-lam-dong").nth(3)).toBeVisible();
+    }
+  }
+  await expect(khoi).toContainText(nl.nen[0]?.loi ?? nl.can_nhac[0]!.ten);
+  await expect(khoi).toContainText(nl.luu_y);
+  // 390px: không tràn ngang.
+  await page.setViewportSize({ width: 390, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});

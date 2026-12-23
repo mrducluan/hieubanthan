@@ -8,7 +8,7 @@ export const NEO_NHIP: Record<Nhip, string> = { hom_nay: "hom-nay", tuan: "tuan-
 
 /** Neo của KHỐI nằm trong từng nhịp — link "/hom-nay#tuan-nay", thông báo đẩy, "/ban-than#huy-hieu" cũ… mở đúng nhịp. */
 const NEO_KHOI: Record<Nhip, string[]> = {
-  hom_nay: ["hom-nay", "the-hom-nay", "ba-la", "y-dinh", "hom-qua", "hoi-sau-30", "nhac-hom-nay", "que-ngay", "gio-hoang-dao", "doc-them", "tong-ket-thang"],
+  hom_nay: ["hom-nay", "the-hom-nay", "ba-la", "y-dinh", "nen-lam", "hom-qua", "hoi-sau-30", "nhac-hom-nay", "que-ngay", "gio-hoang-dao", "doc-them", "tong-ket-thang"],
   tuan: ["tuan-thang", "tuan-nay", "tuan-bang", "thang-nam", "nhip-ca-nhan", "thang-nay-nha", "viec-tuan", "tro-luc-nam"],
   toi: ["ve-toi", "muc-chao", "muc-cach-nhin", "muc-dang-do", "muc-xac-nhan", "muc-ban-do", "huy-hieu", "muc-huy-hieu", "muc-nhiem-vu"],
 };
