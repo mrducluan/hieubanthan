@@ -27,6 +27,8 @@ giờ; phiên nào cần thì hỏi thẳng GitHub (danh sách PR, check run c�
 - **Soát độc lập (đợt 2)**: PR nào cũng được soát theo `.claude/skills/soat-pr/SKILL.md` trước khi merge — người soát
   thử bác từng dòng bảng Bằng chứng và xem ảnh chụp trang (artifact `anh-chup-trang` của job `e2e`). Viết bảng Bằng
   chứng sao cho một người không biết gì về phiên làm việc chạy lại được. Lỗi lọt ghi vào `docs/harness/LOI-LOT.md`.
+- **PR lời phải nhỏ (từ 2026-12-23)**: tối đa 100 câu lời mới / đổi một PR, không trộn với sửa mã engine — cửa
+  `scripts/harness/kiem_co_pr.py` chạy ở mọi PR. Lô lớn thì chia, hoặc ghi `Ngoại lệ cỡ PR: <lý do>` trong mô tả.
 - **Mô tả PR nói đúng phạm vi**: nguồn mới không "giải đáp" một quyết định đang treo nếu sách đó không bàn đúng câu
   hỏi ấy (vd sách phái Tam Hợp về phân kim không phải căn cứ cho ngưỡng kiêm hướng Huyền Không — PT-NG3).
 

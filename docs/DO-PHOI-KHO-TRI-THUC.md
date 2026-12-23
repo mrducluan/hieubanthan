@@ -398,11 +398,11 @@ xem là KB thừa hay engine thiếu nhánh.
 | `chi_tay_kb.json` | 326 | 0 | 0 | 0 | 326 | 0 câu | 604 | — |
 | `chi_tay_tay_kb.json` | 284 | 0 | 0 | 0 | 284 | 0 câu | 145 | — |
 | `chitay_phuong_tay_kinh_dien.json` | 67 | 0 | 0 | 0 | 67 | 0 câu | 5 | — |
-| `nhan_tuong_do_hinh.json` | 307 | 0 | 6 | 0 | 301 | 5 câu | 777 | — |
+| `nhan_tuong_do_hinh.json` | 307 | 1 | 6 | 0 | 300 | 6 câu | 777 | — |
 | `nhan_tuong_kb.json` | 796 | 16 | 532 | 0 | 248 | 420 câu | 1803 | — |
-| `nhan_tuong_kieu_hinh.json` | 363 | 0 | 0 | 0 | 363 | 0 câu | 586 | — |
-| `nhan_tuong_lieu_trang.json` | 442 | 0 | 0 | 0 | 442 | 0 câu | 592 | — |
-| `nhan_tuong_sach_ghi.json` | 214 | 0 | 0 | 0 | 214 | 0 câu | 245 | — |
+| `nhan_tuong_kieu_hinh.json` | 363 | 2 | 177 | 0 | 184 | 143 câu | 586 | — |
+| `nhan_tuong_lieu_trang.json` | 442 | 0 | 25 | 0 | 417 | 20 câu | 592 | — |
+| `nhan_tuong_sach_ghi.json` | 214 | 0 | 1 | 0 | 213 | 1 câu | 245 | — |
 | `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 0 | 0 | 0 | 250 | 0 câu | 330 | — |
 | `tuong_do_anh_kb.json` | 95 | 0 | 0 | 0 | 95 | 0 câu | 24 | — |
 | `tuong_menh_doi_chieu_kb.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 0 | — |

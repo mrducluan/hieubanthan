@@ -30,6 +30,7 @@ hiệu / mục việc, và mô tả hứa "sẽ được xác nhận trên job e
 | Tooltip thuật ngữ | cùng tệp | CI `e2e` | Bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa nằm trọn trong màn hình, không bị khung cha cắt hay nội dung khác che | `tooltip` (có / không: đang nợ thì test được kỳ vọng hỏng; sửa xong mà chưa gỡ nợ → đỏ) |
 | Sổ đăng ký migration | `supabase/kiem_thu/kiem_dang_ky.py` | CI `supabase` | Từ 0044: rollback, test `thu_*NNNN*.sql` được `chay.sh` gọi, dấu hiệu ở `da_chay_chua.sql` + `web/lib/migration-qt.ts` (hoặc `-- dau-hieu: khong <lý do>`), mục ở `docs/VIEC-CUA-ANH.md`; mọi số: có rollback, không trùng, liền mạch | — |
 | Mô tả PR | `scripts/harness/kiem_mo_ta_pr.py` + `.github/workflows/mo-ta-pr.yml` | Mỗi PR mở từ 2026-12-06 | Đủ 5 mục của `.github/pull_request_template.md`; mỗi dòng bảng Bằng chứng trỏ tới tệp trong diff / test có sẵn / «đo: <số>»; không hứa "sẽ được xác nhận" ngoài mục "Chưa kiểm được" | — |
+| Cỡ PR lời | `scripts/harness/kiem_co_pr.py` + `.github/workflows/mo-ta-pr.yml` | Mỗi PR | Quá 100 câu lời tiếng Việt mới / đổi trong `engine/app/kb/data/*.json`; hoặc quá 20 câu lời đi cùng quá 60 dòng mã `engine/app` (tách PR mã và PR lời để golden còn nghĩa). Vượt có lý do: dòng `Ngoại lệ cỡ PR: <lý do>` trong mô tả | — |
 
 Test của chính các cửa: `web/lib/kiem-luat-web.test.mjs`, `web/lib/kiem-ngan-sach.test.mjs`,
 `engine/tests/test_harness_migration.py`, `engine/tests/test_harness_mo_ta_pr.py` — mỗi cửa có ca dựng lại đúng lỗi của PR #449.

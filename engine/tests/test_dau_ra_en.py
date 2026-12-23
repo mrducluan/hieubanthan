@@ -73,7 +73,9 @@ KHUNG_CHUA_XONG: dict[str, int] = {"kb.trang.la_bai": 7, "goi_y_cheo": 7,
                                    "kb.trang.menh_nam": 7,
                                    "kb.trang.que": 6,
                                    # KT-PT1: mục "Nguyên văn sách xưa" của trang dấu hiệu chỉ có bản Việt (lớp sách xưa bản Anh chưa làm).
-                                   "kb.trang.dau_hieu": 7}
+                                   "kb.trang.dau_hieu": 7,
+                                   # SOAT-V2: kiểu hình + câu Liễu Trang của trang bộ vị chỉ có bản Việt (kho chưa có bản phủ en/).
+                                   "kb.trang.bo_vi": 8}
 
 
 @pytest.fixture(scope="module")
