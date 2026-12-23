@@ -589,6 +589,14 @@ def _hoi(cau: str, tra_loi: dict | None = None, *, nam_sinh: dt.date | int | Non
     if db == "an_toan":
         kq.update(cau_tra_loi=chung.mau_an_toan(goc, kinhdich_kb.mau("an_toan") or ""), xu_ly="an_toan")
         return kq
+    # Ý 4: đúng nguyên câu hỏi của sách (bấm từ gợi ý) → câu trả lời của sách. Đứng sau cổng an toàn, trước luật "người khác" vì
+    # sách hỏi chung ("Có người…"), không xem ai cụ thể.
+    from app.luangiai import sach_ghi_mon as _sgm  # noqa: PLC0415
+    if db != "tu_choi_nhe" and (cs := _sgm.nt_cau_hoi_sach(goc, _sgm.tuoi_tu(nam_sinh, ngay_xem or config.hom_nay_vn()))):
+        gy = _sgm.nt_goi_y_hoi(goc)
+        kq.update(cau_tra_loi=cs["loi"], can_cu=[f"Nguồn: {cs['sach']} — phần hỏi đáp của sách."], xu_ly="hoi_dap_sach",
+                  hoi_tiep=[*([gy] if gy else []), _HT_AN_DUONG()])
+        return kq
     # Luật riêng của mảng (đứng trước lời từ chối chung): không chọn người theo tướng, không xem tướng người khác.
     if chung.co(t, [re.escape(k) for k in kb.tu_khoa("tuyen_dung")]):
         kq.update(cau_tra_loi=str(kb.mau("hoi", "tuyen_dung")), xu_ly="tu_choi_nhe")
@@ -652,6 +660,10 @@ def _hoi(cau: str, tra_loi: dict | None = None, *, nam_sinh: dt.date | int | Non
         kq.update(cau_tra_loi=dd_["loi"], can_cu=[f"Nguồn: {dd_['sach']} — phần bàn dáng đi, ngồi, nằm, ăn, nói, cười."],
                   xu_ly="dang_dieu", hoi_tiep=[_HT_AN_DUONG(), _HT_NAM_NAY()])
         return kq
+    if not sua and (tt_ := sach_ghi_mon.nt_than_the(goc, tuoi_)):
+        gy = sach_ghi_mon.nt_goi_y_hoi(goc)
+        kq.update(cau_tra_loi=tt_["loi"], can_cu=[f"Nguồn: {tt_['sach']}."], xu_ly="than_the", hoi_tiep=[*([gy] if gy else []), _HT_AN_DUONG()])
+        return kq
     if not ma_bv:
         kq.update(cau_tra_loi=str(kb.mau("hoi", "khong_hieu")), xu_ly="khong_hieu",
                   hoi_tiep=[_HT_AN_DUONG(), L("nt.hoi.tiep.not_cam", "Nốt ruồi ở cằm?"), L("nt.hoi.tiep.tuoi_35", "Năm nay tuổi 35 xem ở đâu?")])
@@ -685,7 +697,8 @@ def _hoi(cau: str, tra_loi: dict | None = None, *, nam_sinh: dt.date | int | Non
     if (them_ := sach_ghi_mon.nt_bo_vi(ma_bv, ma_cung, tuoi_)):          # SX-C: sách xưa ghi thêm về bộ vị / cung này
         dong.append(L("nt.hoi.sach_them", "Sách xưa ghi thêm về chỗ này (là lời chung của sách, không phải nhận xét về gương mặt bạn):"))
         dong += them_
+    gy = sach_ghi_mon.nt_goi_y_hoi(goc)
     kq.update(cau_tra_loi=" ".join(dong), can_cu=[c for c in can_cu if c] or [L("nt.nguon", "Nguồn: {ten}", ten=kb.ten_nguon(kb.meta()['source_id']))],
               hoi_tiep=[L("nt.hoi.tiep.cung", "Cung {ten} nói về gì?", ten=kb.cung()[bv['cung']]['ten']) if bv.get("cung") in kb.cung() else _HT_AN_DUONG(),
-                        _HT_NAM_NAY()])
+                        _HT_NAM_NAY(), *([gy] if gy else [])])
     return kq

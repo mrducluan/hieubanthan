@@ -69,6 +69,14 @@ def trang_bo_vi(ma: str, slug: str) -> dict:
         ][:3]
         muc.append({"tieu_de": L("nt.trang.cac_net", "Các nét hay gặp ở {ten} và sách xưa đọc ra sao", ten=ten.split(' (')[0]), "danh_sach": dong,
                     **({"trich_dan": trich_dan} if trich_dan else {})})
+    from app.luangiai import sach_ghi_mon as sgm  # noqa: PLC0415 — chỉ đọc kho sách đã qua bộ kiểm SX-C
+    ngan = ten.split(' (')[0]
+    if (kieu := sgm.nt_kieu_trang(ma)):
+        muc.append({"tieu_de": f"{'Mũi' if ma == 'song_mui' else ngan}: {len(kieu)} kiểu sách xưa đặt tên",
+                    "doan": "Thần Tướng Toàn Biên đặt tên từng kiểu theo dáng con vật, đồ vật cho dễ nhớ. Soi gương rồi tự xem mình gần kiểu nào; "
+                            "một nét không nói hết một con người.", "danh_sach": kieu})
+    if (lt := sgm.nt_lieu_trang_trang(ma)):
+        muc.append({"tieu_de": f"{ngan}: Liễu Trang tướng pháp ghi gì", "trich_dan": lt})
     if bv.get("he"):
         from app.kb import suc_khoe_kb  # noqa: PLC0415
         he = (suc_khoe_kb.he_hanh(bv["he"]) or {}).get("he") or bv["he"]
@@ -110,7 +118,7 @@ def trang_bo_vi(ma: str, slug: str) -> dict:
             "tra_loi_nhanh": mo_dau, "muc": muc, "hoi_dap": hoi_dap, "lien_quan": lien_quan,
             "minh_hoa": {"kieu": "bo_vi", "vung": bv.get("vung") or "toan_mat", "ten": ten.split(" (")[0], "cung": cung["ten"] if cung else None},
             "trang_thai": kb.meta()["trang_thai"],
-            "nguon": [kb.ten_nguon(k) for k in ("ma_y", "than_tuong_toan_bien", "noi_kinh")]}
+            "nguon": [kb.ten_nguon(k) for k in ("ma_y", "than_tuong_toan_bien", *(("lieu_trang",) if lt else ()), "noi_kinh")]}
 
 
 TRANG = {"bo_vi": (ds_bo_vi, trang_bo_vi)}

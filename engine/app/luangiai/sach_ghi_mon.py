@@ -485,3 +485,74 @@ def nt_dang_dieu(cau_goc: str, tuoi: int | None = None) -> dict | None:
             if cau:
                 return {"ma": ma, "loi": " ".join(cau), "sach": SACH["lieu_trang_tuong_phap"]}
     return None
+
+
+# ───────────────────────── Nhân tướng: kho Liễu Trang nối ra hỏi đáp và trang (ý 4, 2026-12-23) ─────────────────────────
+
+def _lt() -> dict:
+    return _kb("nhan_tuong_lieu_trang.json")
+
+
+def _chuan_cau(s: str) -> str:
+    return " ".join(_re.findall(r"[^\W_]+", (s or "").lower()))
+
+
+def nt_cau_hoi_sach(cau_goc: str, tuoi: int | None = None) -> dict | None:
+    """Đúng NGUYÊN một câu hỏi của Liễu Trang tướng pháp (người đọc bấm từ gợi ý) → câu trả lời của sách. Không khớp gần đúng."""
+    if not ngon_ngu.la_viet():
+        return None
+    k = _chuan_cau(cau_goc)
+    m = next((m for m in _lt()["hoi_dap"] if _chuan_cau(m["cau_hoi"]) == k), None)
+    cau = _cau([m], tuoi) if m else []
+    return {"ma": m["ma"], "loi": " ".join(cau), "sach": SACH["lieu_trang_tuong_phap"]} if cau else None
+
+
+def nt_goi_y_hoi(cau_goc: str) -> str | None:
+    """Một câu hỏi của sách để đọc tiếp — chỉ nhóm A, xoay theo câu vừa hỏi (tất định), không gợi lại câu vừa hỏi."""
+    import zlib  # noqa: PLC0415
+    if not ngon_ngu.la_viet():
+        return None
+    k = _chuan_cau(cau_goc)
+    ds = [m["cau_hoi"] for m in _lt()["hoi_dap"] if m["nhom"] == "A" and _chuan_cau(m["cau_hoi"]) != k]
+    return ds[zlib.crc32(k.encode("utf-8")) % len(ds)] if ds else None
+
+
+_THAN = (("dau", r"đầu"), ("co", r"cổ"), ("lung", r"lưng"), ("eo", r"eo"), ("bung", r"bụng"), ("toc", r"tóc"), ("tay", r"tay"), ("chan", r"chân"),
+         ("rang", r"răng"), ("luoi", r"lưỡi"), ("xuong", r"xương"), ("giong_noi", r"giọng"), ("rau", r"râu"))
+
+
+def nt_than_the(cau_goc: str, tuoi: int | None = None) -> dict | None:
+    """Khí sắc · tướng tuỳ tâm · dáng người ("tướng lưng", "xem tướng tóc"): câu Liễu Trang của đúng phần được hỏi. So trên câu
+    CÒN DẤU và phải có chữ "tướng" / "khí sắc" — "đau lưng" không phải câu hỏi về tướng."""
+    if not ngon_ngu.la_viet():
+        return None
+    g, kb = " ".join((cau_goc or "").lower().split()), _lt()
+    if _re.search(r"khí sắc|thần sắc|sắc mặt (nói|là|xem|tốt|xấu)", g):
+        ma, cac = "khi_sac", kb["khi_sac"]
+    elif _re.search(r"tướng tu[ỳỷ] tâm|tâm sinh tướng|tướng (có )?(đổi|thay đổi) được|(đổi|cải) tướng", g):
+        ma, cac = "tam_tuong", kb["tam_tuong"]
+    else:
+        ma = next((m for m, t in _THAN if m in kb["than_the"] and _re.search(rf"(?<!\w)(xem )?tướng (của )?(cái |mái )?{t}(?!\w)", g)), None)
+        cac = kb["than_the"].get(ma) or [] if ma else []
+    cau = _cau(cac, tuoi)
+    return {"ma": ma, "loi": " ".join(cau), "sach": SACH["lieu_trang_tuong_phap"]} if cau else None
+
+
+KIEU_THEO_BO_VI = {"long_may": "long_may", "mat": "mat", "song_mui": "mui", "tai": "tai", "mieng": "mieng"}
+
+
+def nt_kieu_trang(ma_bv: str) -> list[str]:
+    """Trang kiến thức bộ vị: các kiểu hình sách xưa đặt tên ở bộ vị này (nhóm C không đưa vào trang công khai — trang không biết
+    tuổi người đọc). Nhóm A nói ý sách, nhóm B chỉ nói lời nên chú ý."""
+    if not ngon_ngu.la_viet():
+        return []
+    ds = _kb("nhan_tuong_kieu_hinh.json")["kieu"].get(KIEU_THEO_BO_VI.get(ma_bv, "")) or []
+    return [f"{m['ten_viet']}: {m['nhan_dang'].rstrip('.')}. {m['y'] if m['nhom'] == 'A' else m['ham_y']}" for m in ds if m["nhom"] in "AB"]
+
+
+def nt_lieu_trang_trang(ma_bv: str) -> list[dict]:
+    """Trang kiến thức bộ vị: tối đa hai câu nhóm A của Liễu Trang về đúng bộ vị ấy."""
+    if not ngon_ngu.la_viet():
+        return []
+    return [{"sach": SACH["lieu_trang_tuong_phap"], "nguyen_van": m["han"], "nghia": m["y"]} for m in _lt()["bo_vi"].get(ma_bv) or []
+            if m["nhom"] == "A"][:2]
