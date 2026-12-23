@@ -209,7 +209,15 @@ test.describe("/en/today", () => {
     await page.goto("/en/today");
     await expect(page.getByTestId("the-hom-nay")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("ba-la")).toBeVisible();
+    // HN-GOP: bản Anh có hai nhịp (Today · Week & month), không có "About me"
+    await expect(page.getByTestId("thanh-nhip").getByRole("tab")).toHaveText(["Today", "Week & month"]);
+    await expect(page.getByTestId("dai-danh-tinh")).toHaveCount(0);
+    await page.getByTestId("nhip-tab-tuan").click();
     await expect(page.getByTestId("tuan-cua-toi")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("thang-nam")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(await chuViet(page)).toEqual([]);
+    await page.getByTestId("nhip-tab-hom_nay").click();
     // không có ở bản Anh
     await expect(page.locator("[data-testid=chia-se-the-hom-nay]")).toHaveCount(1);
     // lật ba lá

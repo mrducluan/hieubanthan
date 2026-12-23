@@ -90,7 +90,7 @@ test("Bản thân: hồ sơ chỉ có tên + ngày sinh → ô Tử vi ghi 'Cầ
   await expect(tv).toHaveAttribute("data-thieu", "gio");
   await tv.click();
   await expect(page.getByRole("dialog")).toContainText("Sửa hồ sơ");
-  await expect(page).toHaveURL(/\/ban-than$/);
+  await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);   // HN-GOP: /ban-than → nhịp "Về tôi"
 });
 
 test("Bản thân: 'Đang dang dở' đọc từ máy (quẻ đã gieo, nhà đã lưu) — không hiện câu hỏi đã gõ; lật lá Tarot rồi thì ô Tarot hiện tên lá", async ({ page, request }) => {

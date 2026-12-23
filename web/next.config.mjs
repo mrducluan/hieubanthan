@@ -13,6 +13,9 @@ function chuyenHuong() {
   );
   for (const [khoa, moi] of Object.entries(CHUYEN.chu_de)) them(`/kien-thuc/${khoa}`, moi);
   for (const [cu, moi] of CHUYEN.trang) them(cu, moi);
+  // HN-GOP (chủ dự án duyệt 2026-12-23): /ban-than gộp vào /hom-nay — nhịp "Về tôi". Chỉ đúng /ban-than (trang con
+  // /ban-than/bai-da-luu giữ nguyên) nên không dùng `them` (mẫu "/:trang" sẽ nuốt trang con).
+  ds.push({ source: "/ban-than", destination: "/hom-nay#ve-toi", permanent: true });
   // SEO-K → AUD-Q2 (chủ dự án duyệt 2026-11-03): trang năm (cả bản một giới tính, cả đường dẫn trước QH-URL
   // /phong-thuy/tuoi-1990-nam) đã gộp theo CUNG PHI → đi THẲNG một bước tới DÒNG năm trên mục lục (#tuoi-1990);
   // bản .md → mục lục .md (bảng năm sinh).

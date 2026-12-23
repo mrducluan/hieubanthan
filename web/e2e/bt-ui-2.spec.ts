@@ -34,7 +34,7 @@ test("lật lá Tarot → nhật ký máy ghi mã|tên lá (chỉ trên máy); t
 
 test("Tuần này của bạn: khu riêng trước \"Đọc thêm\", bảy ngày khớp engine, bấm một ngày → đủ năm môn + việc hợp + giờ tốt; tuần hợp việc gì, phong thuỷ tháng", async ({ page, request }) => {
   await napHoSo(page);
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");   // HN-GOP: tuần ở nhịp Tuần & tháng
   const muc = page.getByTestId("tuan-cua-toi");
   await expect(muc).toBeVisible();
   const ngay = await ngayMay(page);
@@ -43,9 +43,10 @@ test("Tuần này của bạn: khu riêng trước \"Đọc thêm\", bảy ngày
   const api = (await (await request.post("/api/thanso/tuan", { data: { ngay: HO_SO_MAU.ngay, thang: HO_SO_MAU.thang, nam: HO_SO_MAU.nam, ngay_xem: ngay } })).json()) as
     { ngay: Ngay[]; noi_bat: { ngay: string; tieu_de: string }[]; tom_tat: string; viec_tuan: { ten: string; ngay: string[] }[]; phong_thuy: { loi: string } };
   expect(api.ngay).toHaveLength(7);
-  // Khu riêng: KHÔNG nằm trong "Đọc thêm về hôm nay", và đứng trước nó.
+  // Khu riêng ở nhịp Tuần & tháng: KHÔNG nằm trong "Đọc thêm về hôm nay"; nhịp Hôm nay đang ẩn.
   await expect(page.getByTestId("doc-them").getByTestId("tuan-cua-toi")).toHaveCount(0);
-  expect(await muc.evaluate((e) => Boolean(e.compareDocumentPosition(document.querySelector('[data-testid="doc-them"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(page.getByTestId("nhip-tuan").getByTestId("tuan-cua-toi")).toHaveCount(1);
+  await expect(page.getByTestId("doc-them")).toBeHidden();
   await expect(muc.getByRole("heading", { level: 2, name: "Tuần này của bạn" })).toBeVisible();
   await expect(muc).toContainText(api.tom_tat);
   const o = muc.getByTestId("tuan-luoi").getByRole("tab");

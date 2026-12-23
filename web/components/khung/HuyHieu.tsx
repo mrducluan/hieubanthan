@@ -127,7 +127,7 @@ export function TomTatHuyHieu({ taiBanThan = false, className }: { taiBanThan?: 
     </>
   );
   const lop = `glass inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border-gold/40 px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-gold hover:text-fg ${className ?? ""}`;
-  if (!taiBanThan) return <Link href={en ? "/en/me#huy-hieu" : d("/ban-than#huy-hieu")} className={lop} data-testid="huy-hieu-tom-tat">{chu}</Link>;
+  if (!taiBanThan) return <Link href={en ? "/en/me#huy-hieu" : "/hom-nay#huy-hieu"} className={lop} data-testid="huy-hieu-tom-tat">{chu}</Link>;
   return (
     <a href="#huy-hieu" className={lop} data-testid="huy-hieu-tom-tat"
       onClick={(e) => {
