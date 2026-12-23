@@ -3,7 +3,7 @@
 "bo": "chan_dung",
 "cau": {
 "mau/can_cu": [
-939,
+943,
 149,
 0
 ],
@@ -13,72 +13,72 @@
 0
 ],
 "mau/cung_mang/can_bang/huong_xu_ly": [
-5,
+7,
 1,
 0
 ],
 "mau/cung_mang/can_bang/noi_dung": [
-5,
+7,
 1,
 0
 ],
 "mau/cung_mang/can_bang/tieu_de": [
-5,
+7,
 1,
 0
 ],
 "mau/cung_mang/can_chu_dong/huong_xu_ly": [
-1,
+2,
 1,
 0
 ],
 "mau/cung_mang/can_chu_dong/noi_dung": [
-163,
+161,
 25,
 0
 ],
 "mau/cung_mang/can_chu_dong/tieu_de": [
-11,
+13,
 3,
 0
 ],
 "mau/cung_mang/hon_hop/huong_xu_ly": [
-46,
+51,
 9,
 0
 ],
 "mau/cung_mang/hon_hop/noi_dung": [
-58,
+57,
 9,
 0
 ],
 "mau/cung_mang/hon_hop/tieu_de": [
-46,
+51,
 9,
 0
 ],
 "mau/cung_mang/khong_ro/huong_xu_ly": [
-523,
+544,
 121,
 0
 ],
 "mau/cung_mang/khong_ro/noi_dung": [
-523,
+544,
 121,
 0
 ],
 "mau/cung_mang/thuan/huong_xu_ly": [
-10,
+11,
 2,
 0
 ],
 "mau/cung_mang/thuan/noi_dung": [
-10,
+11,
 2,
 0
 ],
 "mau/cung_mang/thuan/tieu_de": [
-10,
+11,
 2,
 0
 ],
@@ -98,17 +98,17 @@
 0
 ],
 "mau/cung_mon/thuan/huong_xu_ly": [
-15,
+8,
 0,
 0
 ],
 "mau/cung_mon/thuan/noi_dung": [
-15,
+8,
 0,
 0
 ],
 "mau/cung_mon/thuan/tieu_de": [
-15,
+8,
 0,
 0
 ],
@@ -118,17 +118,17 @@
 0
 ],
 "mau/lech/huong_xu_ly": [
-804,
+811,
 131,
 0
 ],
 "mau/lech/noi_dung": [
-804,
+811,
 131,
 0
 ],
 "mau/lech/noi_dung_cung_mon": [
-804,
+811,
 131,
 0
 ],
@@ -143,12 +143,12 @@
 0
 ],
 "mau/tom_tat_cung_mon": [
-11,
+5,
 0,
 0
 ],
 "mau/tom_tat_khong_gap": [
-426,
+408,
 24,
 0
 ],
@@ -168,7 +168,7 @@
 0
 ],
 "mon/nhantuong/mat": [
-398,
+390,
 0,
 0
 ],
