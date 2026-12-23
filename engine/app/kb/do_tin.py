@@ -334,7 +334,8 @@ SO: dict[str, dict] = {
 #                          anh khi đạt yêu cầu"), không đọc từng câu. Chỉ ghi được khi tệp ĐẠT mọi yêu cầu máy kiểm ở
 #                          `scripts/do_tin_kb.yeu_cau_uy_quyen()` (test khoá): lời uỷ quyền + ngày, báo cáo soát có thật và nêu tên tệp, ≥ 2
 #                          vòng soát (đọc → phản biện / tìm bằng chứng), tệp không còn ở mức nháp AI, sổ nợ Tầng 2 ở bài người
-#                          lớn bằng 0. Chủ dự án đọc trang mẫu của mảng → nâng lên `chu_du_an`.
+#                          lớn bằng 0. Tên hiển thị nói thẳng "CHƯA có người đọc" (2026-12-23): máy viết, máy soát thì
+#                          dễ mù cùng một chỗ. Phiếu cho người rành nghề: `docs/phieu/`. Chủ dự án đọc trang mẫu của mảng → nâng lên `chu_du_an`.
 # - `chua`               — nháp AI / nháp ban biên tập chưa ai duyệt (mặc định của tệp không ghi trong sổ).
 # - `khong_xet`          — tệp kỹ thuật, hoặc chỉ có nguyên văn / bản dịch cổ (không có lời AI viết).
 #
@@ -346,7 +347,7 @@ TEN_DUYET = {
     "chu_du_an_mot_phan": "Chủ dự án duyệt một phần",
     "may_soat_noi_dung": "Máy soát nội dung, chủ dự án duyệt mẫu",
     "may_soat_luat": "Máy soát luật, chủ dự án duyệt mẫu",
-    "uy_quyen": "Chủ dự án uỷ quyền, máy duyệt đạt yêu cầu",
+    "uy_quyen": "Máy soát theo uỷ quyền, CHƯA có người đọc",
     "chua": "Chưa duyệt",
     "khong_xet": "Không xét",
 }

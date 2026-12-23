@@ -2,14 +2,14 @@
  "_ghi_chu": "SEO-L4 — ngày đăng / sửa thật của từng trang kiến thức. KHÔNG sửa tay: chạy `python scripts/ngay_cap_nhat.py` sau khi sửa KB hoặc mã dựng trang.",
  "trang": {
   "bo_vi/an-duong": {
-   "bam": "1ded2046281eb967",
+   "bam": "8230698d0c42ef8e",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/chuan-dau": {
-   "bam": "11f8fc35dd9a469e",
+   "bam": "248963140548e90e",
    "dang": "2026-11-06",
-   "sua": "2026-11-24"
+   "sua": "2026-12-23"
   },
   "bo_vi/dia-cac": {
    "bam": "aae620d9c5d622d8",
@@ -22,9 +22,9 @@
    "sua": "2026-11-13"
   },
   "bo_vi/khuon-mat-tong-the": {
-   "bam": "0507d3db4afd6255",
+   "bam": "065bcfc28e1368b3",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/lan-dai": {
    "bam": "6e373f682cf949c5",
@@ -32,39 +32,39 @@
    "sua": "2026-11-24"
   },
   "bo_vi/le-duong": {
-   "bam": "3dbaa27fe028479e",
+   "bam": "ceee73c4fe6948c1",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/long-may": {
-   "bam": "7f9aba6f27d1fbbf",
+   "bam": "6cea3127a17f7833",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/luong-quyen": {
-   "bam": "e15184b8a81fdf56",
+   "bam": "2560d9a3a658db74",
    "dang": "2026-11-06",
-   "sua": "2026-11-15"
+   "sua": "2026-12-23"
   },
   "bo_vi/mat": {
-   "bam": "3fb7eab4f23c97b4",
+   "bam": "51ef63473ca639b3",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/mieng": {
-   "bam": "831417afd5a1911c",
+   "bam": "73e4207cdacbb506",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/ngu-vi": {
-   "bam": "6174cc685aeaaea1",
+   "bam": "39bb836d7626ecde",
    "dang": "2026-11-06",
-   "sua": "2026-11-14"
+   "sua": "2026-12-23"
   },
   "bo_vi/nhan-trung": {
-   "bam": "3c05f73945da7ab9",
+   "bam": "da92487187eb699f",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/nhat-giac": {
    "bam": "61e25bc037e265d4",
@@ -72,14 +72,14 @@
    "sua": "2026-11-24"
   },
   "bo_vi/nien-thuong": {
-   "bam": "9ecbc03c1c11e978",
+   "bam": "ab8e9ec76d338ed3",
    "dang": "2026-11-06",
-   "sua": "2026-12-16"
+   "sua": "2026-12-23"
   },
   "bo_vi/no-boc": {
-   "bam": "e223f19532b380b0",
+   "bam": "27f086b463a60ebb",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/phap-lenh": {
    "bam": "8239d77977c94cf6",
@@ -87,19 +87,19 @@
    "sua": "2026-11-24"
   },
   "bo_vi/son-can": {
-   "bam": "8d735c138fb4c430",
+   "bam": "7ddd900c86b17c8c",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/tai": {
-   "bam": "c22a26772d885428",
+   "bam": "aafa0791c21cc887",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/thien-dinh": {
-   "bam": "a8b3ace04fd21dfc",
+   "bam": "87fd653be949b41e",
    "dang": "2026-11-06",
-   "sua": "2026-12-21"
+   "sua": "2026-12-23"
   },
   "bo_vi/thien-thuong": {
    "bam": "4e20d8c102c533ce",

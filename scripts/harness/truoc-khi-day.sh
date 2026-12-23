@@ -19,7 +19,7 @@ chay() { local ten="$1"; shift; echo "▶ $ten"; if "$@"; then echo "  ✓ $ten"
 
 if co '^engine/'; then
   chay "engine: kiem_pr_kb --diff" bash -c "cd engine && PYTHONPATH=. $PYE scripts/kiem_pr_kb.py --diff $BASE"
-  chay "engine: test harness" bash -c "cd engine && $PYE -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_harness_dong_ho.py tests/test_kiem_pr_kb.py"
+  chay "engine: test harness" bash -c "cd engine && $PYE -m pytest -q tests/test_harness_migration.py tests/test_harness_mo_ta_pr.py tests/test_harness_dong_ho.py tests/test_harness_co_pr.py tests/test_kiem_pr_kb.py"
 fi
 if co '^(supabase/|web/lib/migration-qt\.ts|docs/VIEC-CUA-ANH\.md)'; then
   chay "supabase: sổ đăng ký migration" python3 supabase/kiem_thu/kiem_dang_ky.py
@@ -38,6 +38,9 @@ if co '^web/'; then
 fi
 if [ -n "${MO_TA:-}" ]; then
   chay "mô tả PR" env BODY="$(cat "$MO_TA")" python3 scripts/harness/kiem_mo_ta_pr.py
+fi
+if co '^engine/app/kb/data/'; then
+  chay "cỡ PR lời" env BODY="$([ -n "${MO_TA:-}" ] && cat "$MO_TA")" python3 scripts/harness/kiem_co_pr.py "$BASE"
 fi
 
 echo

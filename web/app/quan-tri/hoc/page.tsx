@@ -10,6 +10,7 @@ import { congQuanTri } from "@/lib/quan-tri";
 import { CumGopY } from "./CumGopY";
 import { SoanLaiLech } from "./SoanLaiLech";
 import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
+import { TrongTai } from "./TrongTai";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
 import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, tinhTheoPhaiCachDoc, type DongKiemChung } from "@/lib/kiem-chung";
@@ -331,6 +332,9 @@ function KhungTuvi({ d, ttVec, tt }: { d: HocTuvi | null; ttVec: string; tt: str
           </table>
           {kc.chuaDu > 0 && <p className="mt-2 text-xs text-fg-muted">+ {kc.chuaDu} mã chưa đủ 30 phiếu.</p>}
         </Card>
+      )}
+      {d.kiem_chung.length > 0 && (
+        <TrongTai dong={d.kiem_chung.map(({ loai, mau, dung, chua_dung }) => ({ loai, mau, dung, chua_dung, mang: mangCuaMa(loai, mau), nhan: nhanMau(loai, mau) }))} />
       )}
       <div className="space-y-3">
         <h3 className="text-lg">Kho vectơ ý định câu hỏi</h3>

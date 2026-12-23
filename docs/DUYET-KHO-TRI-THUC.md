@@ -54,3 +54,16 @@ Cả hai bắt buộc ngày, tỉ lệ mẫu chủ dự án đã đọc, và bá
 | 5 | 17 tệp còn lại của Tử vi + Bát tự — **đã soát, ghi uỷ quyền** (DUYET-12, `docs/soat/2026-12-tuvi-battu-con-lai.md`) | Hai mảng có báo cáo trả Sao |
 | 6 | 17 tệp cuối: Kỳ Môn, lịch – tuổi, dùng chung — **đã soát, ghi uỷ quyền** (DUYET-13, `docs/soat/2026-12-17-tep-cuoi.md`) | Tệp dùng chung hiện ở nhiều mảng |
 | Song song | Quyết hướng cho bài của trẻ chưa đủ 16 tuổi | Nợ lớn nhất cửa máy tìm ra, đụng mọi tệp đời sống |
+
+## Sau khi soát: trọng tài, kho chưa nối, người rành nghề (2026-12-23)
+
+Báo cáo tự phê 13 đợt soát chỉ ra: máy viết, máy soát, máy duyệt; đo "số tệp chưa duyệt" chứ không đo người đọc. Bốn thứ bù vào:
+
+1. **Phiếu làm trọng tài** (`/quan-tri/hoc`, khung "Nên viết lại trước"): xếp lời theo cận trên khoảng tin cậy Wilson 95 % của tỉ lệ
+   "Đúng với mình", ít phiếu thì gộp theo chương. Trước khi đưa bản sửa lên, tải **mốc số phiếu**; vài tuần sau mở lại tệp ấy để so
+   trước ↔ sau (chỉ tính phiếu mới, cần 30 phiếu mỗi bên). PR sửa lời nên dẫn con số này thay cho "đã soát".
+2. **Kho chưa nối** (`engine/scripts/loi_chua_noi.py` → `docs/LOI-CHUA-NOI.md`): đo lời engine thật sự đọc, thay con số "10.338 câu
+   chết" của cửa 3 vốn báo thừa. Trước khi xoá hay viết thêm, xem bảng này.
+3. **Người rành nghề** (`engine/scripts/phieu_nguoi_doc.py` → `docs/phieu/50-hop-cho-nguoi-ranh-nghe.md`): 50 hộp nhiều người gặp nhất,
+   kèm căn cứ, đọc trong khoảng một giờ. Mức `uy_quyen` nay hiện là "Máy soát theo uỷ quyền, CHƯA có người đọc".
+4. **PR lời nhỏ**: tối đa 100 câu, tách khỏi PR mã (`scripts/harness/kiem_co_pr.py`).
