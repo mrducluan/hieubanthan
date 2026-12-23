@@ -44,7 +44,7 @@ _Y_HOA = {
 # Lời mặc định khi KB thiếu ô — đời thường, theo đúng hai mảng của đường bay (không tên cung/sao; thuật ngữ ở căn cứ).
 _MAC_DINH = {
     "ky_xung": {
-        "tieu_de": "{A_tu} kéo bận tâm sang {ten_xung}",
+        "tieu_de": "{A_tu} hay làm bạn bận lòng về {ten_den}",
         "nghia": "{Chu_tu} hay dồn bận tâm vào {chu_den}.",
         "viec_nen_lam": "Khi {chu_tu} đang căng, hoãn quyết định lớn về {chu_xung} vài ngày và nói rõ với người liên quan.",
         "cau_tu_soi": "Điều gì ở {chu_tu} đang chiếm nhiều tâm trí của mình nhất lúc này?",

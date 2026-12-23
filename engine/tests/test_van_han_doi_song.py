@@ -82,7 +82,7 @@ def _sach(s: str, tn: re.Pattern, cum: list[str]) -> None:
     assert not kb_tv.tim_cum_cam(s, DOA), (kb_tv.tim_cum_cam(s, DOA), s)
     assert not kb_tv.tim_cum_cam(s, kb_tv.cum_chung_chung()), s
     assert not any(c in s.lower() for c in hoi_van.CAM), s
-    assert not any(b in s.lower() for b in BENH), s
+    assert not any(b in s.lower().replace("khám bệnh", "") for b in BENH), s      # "khám bệnh" là việc nên làm, không phải đoán bệnh
 
 
 @pytest.fixture(scope="module")
@@ -406,7 +406,9 @@ def test_phan_bo_nhan_bat_tu(bt300):
 
 
 def test_phan_bo_nhan_tu_vi(tv60):
-    dem = _phan_bo(tv60)
+    # RIÊNG-1: bài từ 60 tuổi không có chương công việc → đo mức trên bài ĐỦ chương (mức không phụ thuộc tuổi)
+    from app.luangiai import tuvi_doi_song as tvd  # noqa: PLC0415
+    dem = _phan_bo([tvd.lap({"ngay": dt.date.fromisoformat(c["ngay"]), "ti": c["ti"], "gioi_tinh": c["gioi_tinh"]}, XEM) for c in GOLDEN_TV])
     assert "loi_khuyen" not in dem and "van_han" not in dem and "tong_quan" not in dem
     _kiem_phan_bo(dem, {})
     n = sum(dem["~nam_van_han"].values())

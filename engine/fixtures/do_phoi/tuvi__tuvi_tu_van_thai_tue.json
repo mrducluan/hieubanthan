@@ -23,24 +23,24 @@
 301
 ],
 "nguyen_tac_tu_van/giap_cung_va_phan_chieu/mat_tich_cuc": [
-345,
+304,
 21,
-278
+236
 ],
 "nguyen_tac_tu_van/giap_cung_va_phan_chieu/mat_tieu_cuc_can_chu_y": [
-417,
+364,
 40,
-313
+260
 ],
 "nguyen_tac_tu_van/giap_cung_va_phan_chieu/nghia_doi_thuong": [
-607,
+556,
 61,
-500
+432
 ],
 "nguyen_tac_tu_van/giap_cung_va_phan_chieu/ten": [
-607,
+556,
 61,
-500
+432
 ],
 "nguyen_tac_tu_van/phu_the_va_phuc_duc/mat_tich_cuc": [
 0,
@@ -118,6 +118,7 @@
 0
 ]
 },
+"ngan": 3,
 "so_la": 1000,
 "so_tre": 150
 }

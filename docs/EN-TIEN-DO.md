@@ -659,3 +659,4 @@ khi xong GĐ 1; slug từng trang do engine sinh (`slug_en`).
 - **2026-12-10 — CT-EN**: Chỉ tay bản Anh `/en/palmistry` (engine + KB + web), golden bản Việt nhóm `chi_tay` (mục 3m).
 - **2026-12-10 — CTA-EN**: khối "Đọc tiếp về bạn" có bản Anh (mục 3n).
 - **2026-12-10 — EN-PARITY + CN-EN + sổ lệch**: ảnh tóm tắt, khối mời hồ sơ, lịch năm âm, Cẩm nang 5 trụ bản Anh; sổ lệch VI ↔ EN thêm 6 cặp (mục 3o).
+- **2026-12-23 — RIÊNG-1**: lời cho người từ 60 tuổi có bản Anh (`en/tuoi_cao_kb.json`, nháp máy). `thay` và `ban_do_thay` đặt `null` CỐ Ý — là cặp "câu Việt cũ → câu Việt mới"; bản Anh dùng `thay_chu`, chưa dày bằng bản Việt.

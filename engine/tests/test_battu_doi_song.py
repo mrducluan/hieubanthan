@@ -17,6 +17,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app import config
+from app.luangiai import hoan_canh as hc, loi_cao_tuoi as lct  # noqa: F401
 from app.kb import battu_doi_song_kb as kb
 from app.kb import tuvi_doi_song_kb as kb_tv
 from app.luangiai import battu_doi_song as bt
@@ -471,11 +473,16 @@ def test_golden(ca):
     tre = bt._nho(bt.dsc.tuoi_tron(sinh["lich"], nx))
     bo_tre = {"tinh_cam"} | bt.CHUONG_BO_TRE          # TUOI-16 + DUYET-2 phương án a: bài của trẻ chỉ giữ chương hợp tuổi
     thu_tu = [m for m in THU_TU if not (tre and m in bo_tre)]
+    cao = bt.dsc.tuoi_tron(sinh["lich"], nx) >= config.TUOI_CAO       # RIÊNG-1: từ 60 tuổi — thứ tự + chương riêng
+    if cao:
+        thu_tu = [m for m in lct._kb()["thu_tu"] if m in (set(THU_TU) - lct.CHUONG_BO) | {"an_nhan"}]
     assert [c["ma"] for c in b["chuong"]] == thu_tu
     tq = next(c for c in b["chuong"] if c["ma"] == "tong_quan")
     assert tq["than_do"]["muc"] == ca["than"]
     # golden giữ mức chấm của mảng "con người" (dùng chọn hộp); chương "Con người bạn" không hiện mức (Trục 1).
-    muc_ky = {k: v for k, v in ca["muc"].items() if not (tre and k in bo_tre)}
+    muc_ky = {k: v for k, v in ca["muc"].items() if not (tre and k in bo_tre) and not (cao and k in lct.CHUONG_BO)}
+    if cao:
+        muc_ky["an_nhan"] = None
     assert {c["ma"]: c["muc"] for c in b["chuong"]} == {**muc_ky, "tong_quan": None}
     vh = next(c for c in b["chuong"] if c["ma"] == "van_han")
     assert [g["muc"] for g in vh["dong_nam"]] == ca["van_han_nam"]
@@ -490,7 +497,7 @@ def test_golden(ca):
         assert not THUAT_NGU.search(s), s
         assert not kb_tv.tim_cum_cam(s, kb.cum_cam()), s
     for c in b["chuong"]:
-        assert 2 <= len(c["hop"]) <= 6 and c["doan"]
+        assert 1 <= len(c["hop"]) <= 6 and c["doan"]      # RIÊNG-1: không lấp chỗ bằng hộp ai cũng nhận
         for h in c["hop"]:
             if h["loai"] == "luu_y":
                 assert h["huong_xu_ly"] in h["noi_dung"]
@@ -596,6 +603,9 @@ def test_muc_mang_hai_cach_tren_nhieu_la():
         tre = bt._nho(bt.dsc.tuoi_tron(sinh["lich"], XEM))
         for ma in _MANG_HAI_CACH:
             if tre and ma in ({"tinh_cam"} | bt.CHUONG_BO_TRE):
+                assert all(c["ma"] != ma for c in b["chuong"])
+                continue
+            if bt.dsc.tuoi_tron(sinh["lich"], XEM) >= config.TUOI_CAO and ma in lct.CHUONG_BO:      # RIÊNG-1
                 assert all(c["ma"] != ma for c in b["chuong"])
                 continue
             c = _ch(b, ma)

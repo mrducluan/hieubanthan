@@ -1,8 +1,8 @@
 {
  "_nguon": "NL-1 (2026-12-05) — mẫu câu tiếng Anh cho câu tóm tắt chương dựng từ hộp của lá số và khối 'mạnh nhất / cần để tâm nhất' (doi_song_khuon.tom_tu_hop, tuong_phan). Ban biên tập viết; chờ người bản xứ duyệt.",
- "khuon.tom.thuan_hai": "This is a clear area of strength: {d}. Just keep one watch-out in check: {v}.",
+ "khuon.tom.thuan_hai": "This is a clear area of strength: {d}. One thing to watch: {v}.",
  "khuon.tom.thuan": "This is a clear area of strength: {d}.",
- "khuon.tom.thuan_vap": "This area leans strongly in your favor; just keep one watch-out in check: {v}.",
+ "khuon.tom.thuan_vap": "This area leans strongly in your favor; one thing to watch: {v}.",
  "khuon.tom.bang_hai": "Two clear sides here: {d} — balanced by a real tension: {v}.",
  "khuon.tom.bang_manh": "Your clearest support here: {d}.",
  "khuon.tom.bang_vap": "Your main friction point to watch here: {v}.",

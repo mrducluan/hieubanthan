@@ -84,7 +84,11 @@
     "con_dam": "The children star is very strong in your chart: children take up a large share of your heart and energy.",
     "con_ro": "The children star is clearly present in your chart: children are a real bond and weigh heavily in your choices.",
     "con_mong": "The children star is thin in your chart: children may come later than planned, or you and your children need time to understand each other.",
-    "con_vang": "The children star is faint in your chart: children often come late, and this area needs more effort from you than from most people."
+    "con_vang": "The children star is faint in your chart: children often come late, and this area needs more effort from you than from most people.",
+    "ro_cha_me": "Your parents have a moderate place in the chart: enough to turn to when needed, not enough to decide for you.",
+    "ro_anh_em": "Siblings and friends have a moderate place: there for each other when it matters, each handling their own affairs.",
+    "ro_sep": "Superiors have a moderate place: someone assigns and judges your work, but no one stands over you.",
+    "ro_nguoi_ngoai": "Juniors have a moderate place: there are people for you to guide, though not many."
   },
   "tac_dong": {
     "Ấn": {
@@ -257,5 +261,18 @@
   "dong_mang": {
     "hy": "a year when your spouse star arrives: if you're single, a good chance to meet someone; if you're in a relationship, a good time to build on it",
     "thuan": "at least one way of reading the chart sees this year supporting this area, and neither flags it as needing care"
+  },
+  "vi_sao_muon": {
+    "vang": "the chart shows few signs of a spouse, so love often arrives after something else in your life has settled",
+    "xung": "your partner's place in the chart keeps shifting, so homes or shared plans tend to change",
+    "hinh": "the two of you tend to hold on to small hurts without saying so",
+    "co_qua": "you're used to looking after yourself, so opening up comes slowly"
+  },
+  "quy_nhan_tu": {
+    "mau": "Judging by where those stars sit, the people who help you are often {ds}.",
+    "0": "older people, relatives or friends of the family",
+    "1": "parents, teachers or people where you study or work",
+    "2": "your partner or someone very close to you",
+    "3": "children, younger people or people you meet later in life"
   }
 }
