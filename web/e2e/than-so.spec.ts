@@ -79,9 +79,11 @@ test("chiều sâu: dải đời, biểu đồ ngày sinh, hỏi đáp", async (
   await expect(hopDoi.getByRole("link", { name: /Hợp đôi/ })).toBeVisible();
 });
 
-test("chưa có hồ sơ: trang Bản thân mời nhập", async ({ page }) => {
+test("chưa có hồ sơ: /ban-than (nay là nhịp Về tôi của Hôm nay) mời nhập hồ sơ", async ({ page }) => {
   await page.goto("/ban-than");
-  await expect(page.getByText("Bắt đầu bằng tên và ngày sinh")).toBeVisible();
+  await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);
+  await expect(page.getByText("Nhập tên và ngày sinh một lần")).toBeVisible();
+  await expect(page.getByTestId("thanh-nhip")).toHaveCount(0);
 });
 
 test("form hồ sơ chặn ngày sinh tương lai và họ tên không có chữ", async ({ page }) => {

@@ -49,6 +49,13 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { VongGio } from "@/components/hoang-lich/VongGio";
 import type { GioNgay } from "@/lib/hoang-lich";
 import { TieuDeTrang, useChu } from "@/components/cms/DauCms";
+import { ChuThichSo, MatSoNgay, type SoCuaToi } from "@/components/hom-nay/MatSoNgay";
+import { DaiDanhTinh, ThanhNhip } from "@/components/hom-nay/ThanhNhip";
+import { NhipCaNhan } from "@/components/than-so/NhipCaNhan";
+import { useBaiDoc } from "@/lib/bai-doc";
+import dynamic from "next/dynamic";
+import { NEO_NHIP, buoiCuaPhut, nhipTuNeo, soTrenMat, type Nhip } from "@/lib/nhip-trang";
+import { cn } from "@/lib/utils";
 import { duongMoi } from "@/lib/duong-silo";
 import { useChuHomNay } from "@/components/khung/chu-hom-nay";
 import { useDuong } from "@/components/khung/NgonNgu";
@@ -159,6 +166,9 @@ function ngayMay(): string {
   catch { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()); }
 }
 
+// HN-GOP: nhịp "Về tôi" (nội dung /ban-than cũ) chỉ tải mã khi người dùng mở nhịp ấy.
+const BanThan = dynamic(() => import("@/app/ban-than/BanThan").then((m) => m.BanThan), { loading: () => <KhungTai /> });
+
 export function HomNay() {
   const hoSo = useHoSo();
   const c = useChu();
@@ -174,6 +184,47 @@ export function HomNay() {
   const [duDinh, setDuDinh] = useState("");
   const [dangXem, setDangXem] = useState(false);
   const [moGio, setMoGio] = useState(false);
+  // HN-GOP: ba nhịp của trang. Nhịp theo neo trên URL (#ve-toi, #tuan-nay, #huy-hieu…); nhịp chưa mở thì chưa dựng
+  // (không gọi engine thừa), đã mở rồi thì giữ nguyên trạng thái khi đổi qua lại.
+  const [nhip, setNhip] = useState<Nhip>("hom_nay");
+  const [daMo, setDaMo] = useState<Record<Nhip, boolean>>({ hom_nay: true, tuan: false, toi: false });
+  const neoCho = useRef<string | null>(null);
+  const moNhip = (n: Nhip) => { setNhip(n); setDaMo((v) => (v[n] ? v : { ...v, [n]: true })); };
+  const doiNhip = (n: Nhip) => {
+    moNhip(n);
+    try { history.replaceState(null, "", `${location.pathname}${location.search}#${NEO_NHIP[n]}`); } catch { /* bỏ qua */ }
+    ghi("chart_interacted", { kind: "nhip_doi", muc: n });
+  };
+  useEffect(() => {
+    const xet = () => {
+      const n = nhipTuNeo(location.hash);
+      if (!n) return;
+      neoCho.current = location.hash.slice(1);
+      moNhip(n);
+    };
+    xet();
+    window.addEventListener("hashchange", xet);
+    return () => window.removeEventListener("hashchange", xet);
+  }, []);
+  // Neo nằm trong nhịp vừa mở (bấm link "#tuan-nay" khi đang ở nhịp khác): chờ khối dựng xong rồi cuộn tới MỘT lần.
+  useEffect(() => {
+    const id = neoCho.current;
+    if (!id || nhipTuNeo(id) !== nhip) return;
+    let lan = 0, hen = 0;
+    const thu = () => {
+      const el = document.getElementById(id);
+      if (el && el.offsetParent !== null) {
+        neoCho.current = null;
+        if (id !== NEO_NHIP[nhip]) (el.closest("section, [data-neo]") ?? el).scrollIntoView({ block: "start" });
+        return;
+      }
+      if (++lan < 40) hen = window.setTimeout(thu, 100);
+    };
+    thu();
+    return () => window.clearTimeout(hen);
+  }, [nhip, daMo]);
+  // Bốn con số của người xem (bài đọc thần số — engine tính) cho dải danh tính và mặt số.
+  const { kq } = useBaiDoc(hoSo);
   // BT-UI: phút trong ngày theo đồng hồ máy (chỉ đọc ở trình duyệt, cập nhật mỗi phút) → chip "Giờ tốt sắp tới".
   const [phut, setPhut] = useState<number | null>(null);
   const ngayThe = the?.ngay_xem;
@@ -248,8 +299,20 @@ export function HomNay() {
   }, [hoSo]);
 
   useBatDauDoc("hom_nay", Boolean(the));
+  const daMoGio = useRef(false);
+  useEffect(() => {
+    if (buoiCuaPhut(phut) !== "trua" || daMoGio.current) return;
+    daMoGio.current = true;   // giữa ngày: mở sẵn bảng giờ tốt một lần; người dùng đóng lại thì thôi
+    setMoGio(true);
+  }, [phut]);
   const sapToi = the?.ba_la && phut !== null ? gioSapToi(the.ba_la.thoi_khac.gio, phut) : null;
   const tieuDe = <TieuDeTrang nho={c("dau.nhan_tren")} lon={h("lon")} />;
+  const VT = ["duong_doi", "su_menh", "linh_hon", "nhan_cach"];
+  const cacSo: SoCuaToi[] = (kq?.cac_vi_tri ?? []).filter((v) => VT.includes(v.vi_tri) && typeof v.gia_tri === "number")
+    .map((v) => ({ vi_tri: v.vi_tri, gia_tri: v.gia_tri as number, ten: h(`mat.vt.${v.vi_tri}`) }));
+  // Khối hợp buổi lên ngay dưới thẻ ngày: sáng = ba lá (thứ tự sẵn có), trưa = giờ tốt mở sẵn, tối = câu hỏi nhìn lại.
+  const buoi = buoiCuaPhut(phut);
+  const toi = buoi === "toi";
   const ten = tenTheo(the?.ten_hien, en);
   if (hoSo === undefined) return <div className="mx-auto max-w-xl">{tieuDe}<KhungTai /></div>;
   if (hoSo === null) {
@@ -273,7 +336,10 @@ export function HomNay() {
            Tầng 1 "trong 10 giây": dòng ngày + giờ tốt sắp tới → thẻ ngày (câu ghép là câu chính) + Ba lá của ngày.
            Tầng 2 "việc của tôi hôm nay": ý định (cột chính) + nhịp ghé, hỏi lại, nhắc, nhà (cột bên).
            Tầng 3 "đọc thêm": mục gập, mỗi mục hiện sẵn một câu tóm tắt. */
-        <div className="space-y-5" data-testid="hom-nay-luoi">
+        <div className="space-y-5">
+        {!en && <DaiDanhTinh ten={tenGoi(hoSo)} cacSo={cacSo} mo={() => doiNhip("toi")} dangMo={nhip === "toi"} aria={h("dai.aria", { ten: tenGoi(hoSo) })} />}
+        <ThanhNhip ds={en ? ["hom_nay", "tuan"] : ["hom_nay", "tuan", "toi"]} nhip={nhip} doi={doiNhip} ten={(n) => h(`nhip.${n}`)} aria={h("nhip.aria")} />
+        <div id="nhip-hom_nay" role="tabpanel" aria-labelledby="nhip-tab-hom_nay" hidden={nhip !== "hom_nay"} className="space-y-5" data-testid="hom-nay-luoi">
           <div className="space-y-4" data-tang="1">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
             <span className="inline-flex items-center gap-1.5 capitalize"><CalendarDays className="size-4" aria-hidden />{en ? dinhNgay(the.ngay_xem, ma, "day_du") : thu(the.ngay_xem)}</span>
@@ -302,6 +368,7 @@ export function HomNay() {
           )}
           {moGio && the.hoang_lich && (
             <div id="gio-hoang-dao" className="bau-troi grid items-center gap-4 p-4 sm:grid-cols-[11rem_1fr]" data-testid="gio-hoang-dao">
+              {buoi === "trua" && <p className="eyebrow !text-[rgb(var(--tot-chu))] sm:col-span-2" data-testid="nhan-bay-gio">{h("bg.trua")}</p>}
               <VongGio gio={the.hoang_lich.gio} laHomNay tieuDe={the.hoang_lich.than} phuDe={h("vong_phu")} className="mx-auto w-full max-w-[11rem]" tenChi={(x) => ten("chi", x)} />
               <div>
                 <ul className="grid grid-cols-2 gap-2 text-sm lg:grid-cols-3">
@@ -321,18 +388,20 @@ export function HomNay() {
               order → thẻ ngày · ba lá · ý định · nhịp ghé / hỏi lại / nhắc · ngày mai. */}
           <div className="flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:items-start">
           <div className="contents lg:col-span-7 lg:flex lg:flex-col lg:gap-5" data-testid="cot-chinh">
-          <Card id="the-hom-nay" data-neo className="order-1 scroll-mt-24 space-y-4" data-testid="the-hom-nay">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenGoi(hoSo)}, hôm nay là</>}</p>
-                <h2 className="mt-1 text-2xl">{h("the.ngay_cn")}<span className="chu-sao font-semibold" data-testid="so-ngay-ca-nhan">{the.ngay_ca_nhan.so}</span></h2>
-              </div>
-              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-4xl font-semibold" aria-hidden><span className="chu-sao">{the.ngay_ca_nhan.so}</span></span>
-            </div>
-            {/* Câu ghép (ngày cá nhân + tháng + lịch) là câu chính; engine cũ chưa có thì hiện nghĩa ngày như trước. */}
-            {the.tom_lai
-              ? <p className="text-lg leading-relaxed" data-testid="hom-nay-tom-lai">{the.tom_lai}</p>
-              : <p className="text-lg">{boTienTo(the.ngay_ca_nhan.nghia)}</p>}
+          <Card id="the-hom-nay" data-neo className="ktt-san order-1 scroll-mt-24 space-y-4" data-testid="the-hom-nay">
+            <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenGoi(hoSo)}, hôm nay là</>}</p>
+            <h2 className="sr-only">{h("the.ngay_cn")}{the.ngay_ca_nhan.so}</h2>
+            <MatSoNgay so={the.ngay_ca_nhan.so} nhan={h("mat.nhan")} cacSo={cacSo} aria={h("mat.aria", { so: String(the.ngay_ca_nhan.so) })}
+              vien={the.thang_ca_nhan?.so && the.nam_ca_nhan?.so ? h("mat.vien", { thang: String(the.thang_ca_nhan.so), nam: String(the.nam_ca_nhan.so) }) : undefined} />
+            <p className="text-center font-serif text-2xl font-medium leading-snug text-fg" data-testid="hom-nay-nghia">{boTienTo(the.ngay_ca_nhan.nghia).replace(/\.$/, "")}</p>
+            <ChuThichSo cacSo={cacSo} tieuDe={h("mat.so_cua_ban")} />
+            {(() => {
+              const trung = cacSo.find((x) => soTrenMat(x.gia_tri) === the.ngay_ca_nhan.so);
+              return trung ? <p className="rounded-xl border border-[rgb(var(--tot)/0.45)] bg-[rgb(var(--tot)/0.07)] px-4 py-2.5 text-center text-sm font-medium text-fg" data-testid="mat-so-trung">
+                {h("mat.trung", { ten: trung.ten, so: String(trung.gia_tri) })}</p> : null;
+            })()}
+            {/* Câu ghép (ngày cá nhân + tháng + lịch) do engine viết; engine cũ chưa có thì thôi (nghĩa ngày đã ở trên). */}
+            {the.tom_lai && <p className="text-lg leading-relaxed" data-testid="hom-nay-tom-lai">{the.tom_lai}</p>}
             <div className="rounded-xl border border-moon/30 bg-moon/5 p-4">
               <p className="text-xs uppercase tracking-wider text-moon">{h("the.tu_soi")}</p>
               <p className="mt-1">{the.ngay_ca_nhan.tu_soi}</p>
@@ -345,7 +414,7 @@ export function HomNay() {
             </div>
           </Card>
 
-          <section id="y-dinh" aria-labelledby="y-dinh-h" className="order-3 glass scroll-mt-24 space-y-4 rounded-2xl p-5" data-testid="y-dinh">
+          <section id="y-dinh" aria-labelledby="y-dinh-h" className={cn(toi ? "order-4" : "order-3", "glass scroll-mt-24 space-y-4 rounded-2xl p-5")} data-testid="y-dinh">
             <div>
               <h2 id="y-dinh-h" className="text-xl">{c("y_dinh.tieu_de")}</h2>
               <p className="mt-1 text-sm text-fg-muted">{en ? h("yd.dan", { toi_da: String(TOI_DA_Y_DINH), so: String(the.ngay_ca_nhan.so) }) : <>Chọn tối đa {TOI_DA_Y_DINH} việc hoặc gõ ngắn — xem việc đó hợp nhịp ngày {the.ngay_ca_nhan.so} thế nào và nên làm theo cách nào.</>}</p>
@@ -413,7 +482,7 @@ export function HomNay() {
             )}
           </section>
 
-          <Card className="order-5 flex items-start gap-3" data-testid="ngay-mai">
+          <Card className="order-6 flex items-start gap-3" data-testid="ngay-mai">
             <Sunrise className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
             {en ? <p className="text-sm"><span className="text-fg-muted">{h("mai", { so: String(the.ngay_mai.so) })}</span>{" "}
               {boTienTo(the.ngay_mai.nghia)} <span className="text-fg-muted">{h("mai.lat")}</span></p>
@@ -424,14 +493,18 @@ export function HomNay() {
 
           {/* Cột bên: ba lá của ngày, rồi nhịp ghé, hỏi lại, nhắc, nhà — khối nào không có gì để hiện thì tự ẩn. */}
           <div className="contents lg:col-span-5 lg:flex lg:flex-col lg:gap-5" data-testid="cot-ben">
-            <div className="order-2 empty:hidden">
+            {!en && <div className={cn("empty:hidden", toi ? "order-2" : "order-4")} data-testid="khoi-nhin-lai">
+              <HoiHomQua homNay={the.ngay_xem} tieuDe={c("hom_qua.tieu_de")} cau={(b) => c("hom_qua.cau", b)} camOn={c("hom_qua.cam_on")}
+                tren={toi ? <p className="eyebrow !text-[rgb(var(--tot-chu))]" data-testid="nhan-bay-gio">{h("bg.toi")}</p> : undefined} />
+            </div>}
+            <div className={cn("empty:hidden", toi ? "order-3" : "order-2")}>
+              {buoi === "sang" && the.ba_la && <p className="eyebrow mb-2 !text-[rgb(var(--tot-chu))]" data-testid="nhan-bay-gio">{h("bg.sang")}</p>}
               {the.ba_la
                 ? <BaLaNgay baLa={the.ba_la} ngay={the.ngay_xem} hoSo={hoSo} tieuDe={c("ba_la.tieu_de")} tenHien={the.ten_hien} />
                 /* Engine cũ (deploy lệch) chưa trả ba_la → giữ lá bài đầu ngày một lá như trước (bản Anh: không có). */
                 : !en && <LaBaiDauNgay the={the} hoSo={hoSo} tieuDe={c("la_bai.tieu_de")} />}
             </div>
-            {!en && <div className="order-4 flex flex-col gap-5 empty:hidden">
-            <div className="empty:hidden"><HoiHomQua homNay={the.ngay_xem} tieuDe={c("hom_qua.tieu_de")} cau={(b) => c("hom_qua.cau", b)} camOn={c("hom_qua.cam_on")} /></div>
+            {!en && <div className="order-5 flex flex-col gap-5 empty:hidden">
             <div className="empty:hidden"><HoiSau30Ngay homNay={the.ngay_xem} /></div>
             {chuoi !== null && (
               <section aria-label="Nhịp ghé của bạn" className="glass space-y-4 rounded-2xl p-5" data-testid="the-hom-nay-ben">
@@ -450,17 +523,13 @@ export function HomNay() {
             <div className="empty:hidden"><TongKetThang hoSo={hoSo} homNay={the.ngay_xem} noi="hom_nay" thangNay={the.thang_ca_nhan}
               mayChu={ttChuoi === null ? undefined : ttChuoi.tai_khoan && ttChuoi.dang_nhap && ttChuoi.san_sang ? ttChuoi.thang_truoc ?? null : null} /></div>
             <div className="empty:hidden"><NhacHomNay homNay={the.ngay_xem} /></div>
-            <div className="empty:hidden"><ThangNayNha /></div>
-            <div className="empty:hidden"><ThangNayNha cuaHang /></div>
+            {/* Nhắc có hạn (≤ 45 ngày trước Lập xuân) → ở lại nhịp Hôm nay; thẻ nhà / cửa hàng theo tháng, việc tuần ở nhịp Tuần & tháng. */}
             <div className="empty:hidden"><KhuGiuYenSapDoi /></div>
-            <div className="empty:hidden"><ViecTuanNha /></div>
             <div className="empty:hidden"><MoiCaiApp noi="hom_nay" /></div>
             </div>}
           </div>
           </div>
 
-          {/* TUAN-V2 — tuần này: khu riêng, đứng TRƯỚC "Đọc thêm về hôm nay" (không phải chuyện của riêng hôm nay). */}
-          <TuanCuaToi hoSo={hoSo} ngay={the.ngay_xem} />
 
           {/* Tầng 3 — đọc thêm: từng môn nói gì về hôm nay. Gập sẵn, mỗi mục một câu tóm tắt. */}
           <section aria-labelledby="doc-them" className="space-y-3" data-tang="3" data-testid="doc-them">
@@ -472,7 +541,7 @@ export function HomNay() {
             <div className="gap-3 space-y-3 lg:columns-2 [&>*]:break-inside-avoid">
             {!en && <HaiNguoiHomNay hoSo={hoSo} ngay={the.ngay_xem} />}
             <KyMonHomNay ngay={the.ngay_xem} />
-            {!en && <TroLucNamNay hoSo={hoSo} nam={Number(the.ngay_xem.slice(0, 4))} />}
+
             {the.nhip_bat_tu && (en ? (
               <MucGap ma="bat_tu" testId="nhip-bat-tu" tieuDe={h("bt.tieu_de", { thap_than: ten("thap_than", the.nhip_bat_tu.thap_than) })} tomTat={the.nhip_bat_tu.y_nghia}
                 phu={h("bt.phu", { nc: ten("can", the.nhip_bat_tu.nhat_chu), cc: the.nhip_bat_tu.can_chi_ngay })}>
@@ -539,41 +608,7 @@ export function HomNay() {
                   {the.hoang_lich.ngay_tot_gan && <span className="text-fg-muted"> · Ngày đẹp gần nhất: {dmy(the.hoang_lich.ngay_tot_gan.ngay)}</span>}</p>
               </MucGap>
             )}
-            {(the.thang_ca_nhan.chu_de || the.nam_ca_nhan.chu_de) && en && (
-              <MucGap ma="thang_nam" testId="thang-nam" tieuDe={h("tn.tieu_de")}
-                tomTat={<>{the.thang_ca_nhan.chu_de}{the.thang_ca_nhan.chu_de && the.nam_ca_nhan.chu_de ? " · " : ""}{the.nam_ca_nhan.chu_de}</>}>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {[{ nhan: h("tn.thang", { thang: dinhNgay({ nam: the.nam_ca_nhan.nam, thang: the.thang_ca_nhan.thang, ngay: 1 }, ma, "thang_nam") }), ...the.thang_ca_nhan },
-                    { nhan: h("tn.nam", { nam: String(the.nam_ca_nhan.nam) }), ...the.nam_ca_nhan }].map((x) => x.chu_de && (
-                    <article key={x.nhan} className="rounded-xl border border-line/70 bg-bg/40 p-4">
-                      <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
-                        <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">{h("tn.so", { so: String(x.so) })}</span></div>
-                      <h3 className="mt-2 text-lg">{x.chu_de}</h3>
-                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">{h("tn.hop")}</span> {x.nen}</p>}
-                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{h("tn.de_y")}</span> {x.tranh}</p>}
-                    </article>
-                  ))}
-                </div>
-              </MucGap>
-            )}
-            {(the.thang_ca_nhan.chu_de || the.nam_ca_nhan.chu_de) && !en && (
-              <MucGap ma="thang_nam" testId="thang-nam" tieuDe={<>Tháng {the.thang_ca_nhan.thang} và năm {the.nam_ca_nhan.nam} của bạn</>}
-                tomTat={<>{the.thang_ca_nhan.chu_de}{the.thang_ca_nhan.chu_de && the.nam_ca_nhan.chu_de ? " · " : ""}{the.nam_ca_nhan.chu_de}</>}>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {[{ nhan: `Tháng ${the.thang_ca_nhan.thang}`, ...the.thang_ca_nhan }, { nhan: `Năm ${the.nam_ca_nhan.nam}`, ...the.nam_ca_nhan }].map((x) => x.chu_de && (
-                    <article key={x.nhan} className="rounded-xl border border-line/70 bg-bg/40 p-4">
-                      <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
-                        <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">số {x.so}</span></div>
-                      <h3 className="mt-2 text-lg">{x.chu_de}</h3>
-                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">Hợp để:</span> {x.nen}</p>}
-                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Để ý:</span> {x.tranh}</p>}
-                    </article>
-                  ))}
-                </div>
-                <p className="text-xs"><Link href="/thoi-gian-toi" className="text-gold hover:underline">Xem ba tháng tới và cả năm của bạn →</Link></p>
-              </MucGap>
-            )}
-            {!en && hoSo && <BauTroiThangNay hoSo={hoSo} />}
+
             {the.cau_hoi_noi_bat.length > 0 && (
               <MucGap ma="cau_hoi" testId="cau-hoi-noi-bat" tieuDe={c("noi_bat.tieu_de")} tomTat={the.cau_hoi_noi_bat[0]}>
                 <ul className="space-y-2 text-sm">{the.cau_hoi_noi_bat.map((x) => <li key={x} className="border-l-2 border-moon/50 pl-3">{x}</li>)}</ul>
@@ -613,6 +648,63 @@ export function HomNay() {
 
           <CuoiBaiDoc moDun="hom_nay" cauHoi={h("cuoi.hoi")} />
           <p className="text-xs text-fg-faint">{the.luu_y}</p>
+        </div>
+        {daMo.tuan && (
+        <div id="nhip-tuan" role="tabpanel" aria-labelledby="nhip-tab-tuan" hidden={nhip !== "tuan"} className="space-y-5" data-testid="nhip-tuan">
+          {/* TUAN-V2 — tuần này: khu riêng, đứng TRƯỚC "Đọc thêm về hôm nay" (không phải chuyện của riêng hôm nay). */}
+          <TuanCuaToi hoSo={hoSo} ngay={the.ngay_xem} />
+          <section aria-labelledby="thang-nam-td" className="space-y-3" data-testid="thang-nam-khu">
+            <h2 id="thang-nam-td" className="text-xl">{h("tt.tieu_de")}</h2>
+            {(the.thang_ca_nhan.chu_de || the.nam_ca_nhan.chu_de) && en && (
+              <MucGap id="thang-nam" moSan ma="thang_nam" testId="thang-nam" tieuDe={h("tn.tieu_de")}
+                tomTat={<>{the.thang_ca_nhan.chu_de}{the.thang_ca_nhan.chu_de && the.nam_ca_nhan.chu_de ? " · " : ""}{the.nam_ca_nhan.chu_de}</>}>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[{ nhan: h("tn.thang", { thang: dinhNgay({ nam: the.nam_ca_nhan.nam, thang: the.thang_ca_nhan.thang, ngay: 1 }, ma, "thang_nam") }), ...the.thang_ca_nhan },
+                    { nhan: h("tn.nam", { nam: String(the.nam_ca_nhan.nam) }), ...the.nam_ca_nhan }].map((x) => x.chu_de && (
+                    <article key={x.nhan} className="rounded-xl border border-line/70 bg-bg/40 p-4">
+                      <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
+                        <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">{h("tn.so", { so: String(x.so) })}</span></div>
+                      <h3 className="mt-2 text-lg">{x.chu_de}</h3>
+                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">{h("tn.hop")}</span> {x.nen}</p>}
+                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{h("tn.de_y")}</span> {x.tranh}</p>}
+                    </article>
+                  ))}
+                </div>
+              </MucGap>
+            )}
+            {(the.thang_ca_nhan.chu_de || the.nam_ca_nhan.chu_de) && !en && (
+              <MucGap id="thang-nam" moSan ma="thang_nam" testId="thang-nam" tieuDe={<>Tháng {the.thang_ca_nhan.thang} và năm {the.nam_ca_nhan.nam} của bạn</>}
+                tomTat={<>{the.thang_ca_nhan.chu_de}{the.thang_ca_nhan.chu_de && the.nam_ca_nhan.chu_de ? " · " : ""}{the.nam_ca_nhan.chu_de}</>}>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[{ nhan: `Tháng ${the.thang_ca_nhan.thang}`, ...the.thang_ca_nhan }, { nhan: `Năm ${the.nam_ca_nhan.nam}`, ...the.nam_ca_nhan }].map((x) => x.chu_de && (
+                    <article key={x.nhan} className="rounded-xl border border-line/70 bg-bg/40 p-4">
+                      <div className="flex items-center justify-between text-sm text-fg-muted"><span>{x.nhan}</span>
+                        <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-gold">số {x.so}</span></div>
+                      <h3 className="mt-2 text-lg">{x.chu_de}</h3>
+                      {x.nen && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--tot-chu))]">Hợp để:</span> {x.nen}</p>}
+                      {x.tranh && <p className="mt-1 text-sm"><span className="font-semibold text-[rgb(var(--chuy-chu))]">Để ý:</span> {x.tranh}</p>}
+                    </article>
+                  ))}
+                </div>
+                <p className="text-xs"><Link href="/thoi-gian-toi" className="text-gold hover:underline">Xem ba tháng tới và cả năm của bạn →</Link></p>
+              </MucGap>
+            )}
+            {!en && <NhipCaNhan hoSo={hoSo} gon />}
+          </section>
+          {!en && <div className="grid gap-5 lg:grid-cols-2 lg:items-start [&>*:empty]:hidden">
+            <div className="empty:hidden"><ThangNayNha /></div>
+            <div className="empty:hidden"><ThangNayNha cuaHang /></div>
+            <div className="empty:hidden"><ViecTuanNha /></div>
+          </div>}
+          {!en && <div className="gap-3 space-y-3 lg:columns-2 [&>*]:break-inside-avoid">
+            {!en && hoSo && <BauTroiThangNay hoSo={hoSo} />}            {!en && <TroLucNamNay hoSo={hoSo} nam={Number(the.ngay_xem.slice(0, 4))} />}          </div>}
+        </div>
+        )}
+        {!en && daMo.toi && (
+        <div id="nhip-toi" role="tabpanel" aria-labelledby="nhip-tab-toi" hidden={nhip !== "toi"} data-testid="nhip-toi">
+          <BanThan veHomNay={() => doiNhip("hom_nay")} />
+        </div>
+        )}
         </div>
       )}
     </div>

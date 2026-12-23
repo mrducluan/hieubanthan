@@ -9,7 +9,8 @@ import { docYDinh, nenHoi, traLoiHomQua, type YDinhNgay } from "@/lib/hom-qua";
 
 const NHIP: Record<string, string> = { thuan: "nhịp thuận", trung_tinh: "nhịp bình thường", can_nhac: "nên làm cách khác" };
 
-export function HoiHomQua({ homNay, tieuDe, cau, camOn }: { homNay: string; tieuDe: string; cau: (b: Record<string, string>) => string; camOn: string }) {
+export function HoiHomQua({ homNay, tieuDe, cau, camOn, tren }: { homNay: string; tieuDe: string; cau: (b: Record<string, string>) => string; camOn: string;
+  /** HN-GOP: nhãn "Bây giờ · buổi tối" đặt trong khối (khối không hiện thì nhãn cũng không). */ tren?: React.ReactNode }) {
   const [y, setY] = useState<YDinhNgay | null>(null);
   const [xong, setXong] = useState(false);
   // BT-UI: sau 18 giờ, ý định chọn từ sớm của CHÍNH hôm nay được hỏi luôn ("Hôm nay thế nào?") — cùng phiếu, không hỏi lại sáng mai.
@@ -28,6 +29,7 @@ export function HoiHomQua({ homNay, tieuDe, cau, camOn }: { homNay: string; tieu
   };
   return (
     <section aria-labelledby="hom-qua" className="scroll-mt-24 glass space-y-2 rounded-2xl p-5" data-testid="hoi-hom-qua" data-luc={luc}>
+      {tren}
       <h2 id="hom-qua" className="text-xl">{luc === "toi_nay" ? "Hôm nay thế nào?" : tieuDe}</h2>
       {xong ? (
         <p className="flex items-center gap-2 text-sm text-jade" role="status"><CheckCircle2 className="size-4" aria-hidden /> {camOn}</p>

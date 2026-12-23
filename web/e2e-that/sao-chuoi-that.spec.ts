@@ -239,7 +239,7 @@ test("SAO-3 nhiệm vụ: tiến độ thật (hồ sơ, câu hỏi đã đếm,
   expect([v.du - truoc, v.dem("nhiem_vu")]).toEqual([15, 3]);
   // Xong cả ba → tải lại thì hộp tự ẩn.
   await page.reload();
-  await expect(page.getByTestId("lien-ket-hom-nay")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(1_500);
   await expect(hopNv).toHaveCount(0);
 });

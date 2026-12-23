@@ -66,6 +66,6 @@ test("Kỳ Môn: có hồ sơ đủ giới tính → khối giờ thuận cho b�
 
 test("Hôm nay: hồ sơ có nơi sinh → mục 'Bầu trời tháng này của bạn'", async ({ page }) => {
   await napHoSo(page);
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");   // HN-GOP: bầu trời tháng ở nhịp Tuần & tháng
   await expect(page.getByTestId("bau-troi-thang-nay")).toBeVisible({ timeout: 30_000 });
 });

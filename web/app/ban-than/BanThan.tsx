@@ -1,4 +1,6 @@
 "use client";
+// HN-GOP (2026-12-23): /ban-than gộp vào /hom-nay — component này là NHỊP "Về tôi" của trang Hôm nay (danh tính + kho của tôi);
+// phần nhịp tháng / năm và tổng kết tháng dời sang nhịp "Tuần & tháng". /ban-than chuyển hướng 308 về /hom-nay#ve-toi.
 // BT-UI (2026-11-10): thêm "Bảy cách nhìn về bạn" (mỗi môn một câu riêng + còn thiếu gì), "Đang dang dở", "Điều bạn đã xác nhận".
 // QH-BT — /ban-than là TRANG CỦA TÔI để quay lại mỗi ngày (khâu QUAY LẠI + MỜI): danh tính gọn, nhịp hôm nay → năm,
 // tóm tắt Bản đồ con số (chương nào còn khoá), ký ức, nhiệm vụ Sao, lối tắt.
@@ -21,8 +23,6 @@ import { BayCachNhin } from "@/components/ban-than/BayCachNhin";
 import { DangDangDo } from "@/components/ban-than/DangDangDo";
 import { DieuDaXacNhan } from "@/components/ban-than/DieuDaXacNhan";
 import { TheDanhTinh } from "@/components/than-so/TheDanhTinh";
-import { NhipHienTai } from "@/components/than-so/NhipHienTai";
-import { NhipCaNhan } from "@/components/than-so/NhipCaNhan";
 import { BanDoTomTat } from "@/components/than-so/BanDoTomTat";
 import { useBaiDoc } from "@/lib/bai-doc";
 import { tenGoi, useHoSo } from "@/lib/hoso";
@@ -32,7 +32,6 @@ import { useQuyUocDD } from "@/lib/quy-uoc-dd";
 import { ghi } from "@/lib/do-luong";
 import { NhiemVuSao } from "@/components/sao/NhiemVuSao";
 import { HuyHieu, TomTatHuyHieu } from "@/components/khung/HuyHieu";
-import { TongKetThang } from "@/components/khung/TongKetThang";
 import { DongHoiVien } from "@/components/sao/DongHoiVien";
 import { coTaiKhoan } from "@/lib/supabase/trinh-duyet";
 
@@ -50,7 +49,7 @@ function useDoLanGhe(sanSang: boolean) {
   }, [sanSang]);
 }
 
-export function BanThan() {
+export function BanThan({ veHomNay }: { /** Ô "Hôm nay của bạn": đổi sang nhịp Hôm nay ngay tại trang (không tải lại). */ veHomNay?: () => void } = {}) {
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
   const d = useDuong();
@@ -92,8 +91,7 @@ export function BanThan() {
     <div className="space-y-12">
       <section aria-labelledby="muc-chao">
         <p className="eyebrow">{c("bt.eyebrow")}</p>
-        <h1 id="muc-chao" className="mt-2 text-4xl">{c("bt.chao", { ten: tenGoi(hoSo) })}</h1>
-        <p className="mt-2 max-w-2xl text-fg-muted">{c("bt.mo_dau")}</p>
+        <h2 id="muc-chao" className="mt-2 text-3xl">{c("bt.chao", { ten: tenGoi(hoSo) })}</h2>
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-stretch">
           <TheDanhTinh kq={kq} tenHienThi={hoSo.ho_ten} className="h-full"
             chan={<ChiaSeTheHoSo hoSo={hoSo} soDuongDoi={kq.cac_vi_tri[0]?.gia_tri} matSauMo={matSau} onMatSau={() => setMatSau(true)} />} />
@@ -116,7 +114,7 @@ export function BanThan() {
                 { href: d("/hom-nay"), Icon: Sun, ten: c("bt.hom_nay"), mo: c("bt.hom_nay_mo"), the: "hover:border-gold/50", icon: "border-gold/40 bg-gold/10 text-gold" },
                 { href: d("/thoi-gian-toi"), Icon: CalendarRange, ten: c("bt.thoi_gian_toi"), mo: c("bt.thoi_gian_toi_mo"), the: "hover:border-moon/50", icon: "border-moon/40 bg-moon/10 text-moon" },
               ].map(({ href, Icon, ten, mo, the, icon }) => (
-                <Link key={href} href={href}
+                <Link key={href} href={href} onClick={href === d("/hom-nay") && veHomNay ? (e) => { e.preventDefault(); veHomNay(); } : undefined}
                   className={`glass group flex flex-col justify-center rounded-2xl p-4 transition-colors ${the}`}>
                   <span className="flex items-center gap-2.5 font-medium text-fg">
                     <span className={`grid size-9 shrink-0 place-items-center rounded-xl border ${icon}`} aria-hidden><Icon className="size-4" /></span>
@@ -167,23 +165,6 @@ export function BanThan() {
 
       <BayCachNhin hoSo={hoSo} quyUoc={quyUoc} onSua={() => setSuaMo(true)} />
       <DangDangDo />
-
-      <section aria-labelledby="muc-nhip">
-        <TieuDeMuc id="muc-nhip" nho={c("bt.nhip_nho")} lon={c("bt.nhip_lon")} mo_ta={c("bt.nhip_mo")} />
-        <NhipHienTai kq={kq} />
-        <NhipCaNhan hoSo={hoSo} gon className="mt-4" />
-        <Link href={d("/hom-nay")} className="glass mt-3 flex items-center justify-between gap-3 rounded-2xl border-gold/40 px-5 py-4 hover:border-gold"
-          data-testid="lien-ket-hom-nay">
-          <span className="flex items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-gold/40 bg-gold/10 text-gold" aria-hidden><Sun className="size-4" /></span>
-            <span><span className="block font-medium text-fg">{c("bt.hom_nay")}</span>
-              <span className="text-sm text-fg-muted">{c("bt.hom_nay_dai")}</span></span>
-          </span>
-          <ArrowRight className="size-5 shrink-0 text-gold" aria-hidden />
-        </Link>
-      </section>
-
-      <TongKetThang hoSo={hoSo} homNay={new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date())} noi="ban_than" />
 
       <BanDoTomTat hoSo={hoSo} quyUoc={quyUoc} />
 
