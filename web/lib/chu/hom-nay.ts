@@ -51,6 +51,13 @@ export const CHU_HOM_NAY_UI = {
   "bg.sang": m(T, "Bây giờ · buổi sáng", "Now · morning"),
   "bg.trua": m(T, "Bây giờ · giữa ngày", "Now · midday"),
   "bg.toi": m(T, "Bây giờ · buổi tối", "Now · evening"),
+  // HN-NL — khối "Hôm nay nên làm, nên cân nhắc" (components/hom-nay/NenLam.tsx); lời từng dòng do engine trả.
+  "nl.tieu_de": m(T, "Hôm nay nên làm, nên cân nhắc", "Today: go ahead, think twice"),
+  "nl.nen": m(T, "Thuận hôm nay", "Good today"),
+  "nl.can_nhac": m(T, "Nên cân nhắc", "Think twice"),
+  "nl.them": m(T, "Xem thêm {so} điều", "Show {so} more"),
+  "nl.chon": m(T, "Bạn đã chọn", "You picked"),
+  "nl.lich": m(T, "Xem ngày tốt cho việc này", "See good days for this"),
   "tt.tieu_de": m(T, "Tháng và năm của bạn", "Your month and year"),
   "mai": m(T, "Ngày mai — Ngày cá nhân {so}:", "Tomorrow — Personal Day {so}:"),
   "mai.lat": m(T, "Mở lại vào ngày mai để lật ba lá mới.", "Come back tomorrow to flip three new cards."),

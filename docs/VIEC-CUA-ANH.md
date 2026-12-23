@@ -3,11 +3,19 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-23 (việc mới nhất ở ngay dưới — HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-23 (việc mới nhất ở ngay dưới — HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## HN-NL — khối "Hôm nay nên làm, nên cân nhắc" (2026-12-23)
+
+- [ ] **Deploy engine trước, rồi web** (không migration, không env mới). Engine cũ thì web chỉ không hiện khối.
+- [ ] Mở `hieuban.com/hom-nay`: dưới thẻ ngày có khối "Hôm nay nên làm, nên cân nhắc" — mỗi dòng ghi nguồn (Thần số / Lịch), ba dòng đầu hiện sẵn, bấm "Xem thêm" ra phần còn lại.
+- [ ] Đọc thử vài ngày xem lời có hợp không: lời dòng Thần số là câu `cach_lam` sẵn có của kho `thanso_hom_nay` (em không viết câu mới); dòng Lịch là câu của trang ngày.
+- [ ] Sau deploy xem PostHog `chart_interacted{kind=nen_lam_them}`.
+- [ ] Còn chờ anh gật: ô "Hôm nay bạn đang thắc mắc gì?" (cần kho lời mới anh duyệt).
 
 ## HN-GOP — /ban-than gộp vào /hom-nay, ba nhịp (2026-12-23)
 
@@ -17,7 +25,7 @@
 - [ ] Bấm một thông báo nhắc cũ (hoặc mở `/hom-nay#tuan-nay`): phải mở đúng nhịp "Tuần & tháng".
 - [ ] Xem PostHog 30 ngày: `hub_viewed` so với lượt xem `/hom-nay` (em chưa có số), và sau deploy `chart_interacted{kind=nhip_doi}` theo `muc`.
 - [ ] Quyết: có đổi mục menu "Bản thân" (code + CMS, cần migration Payload) sang trỏ thẳng `/hom-nay` không. Hiện vẫn trỏ `/ban-than` và đi qua chuyển hướng.
-- [ ] PR sau (chờ anh gật): khối "Nên làm · nên cân nhắc" + ô "Hôm nay bạn đang thắc mắc gì?" (cần engine + kho lời anh duyệt).
+- [x] Khối "Nên làm · nên cân nhắc": đã làm ở HN-NL (mục trên).
 
 ## SOAT-V2 — trọng tài bằng phiếu, phiếu cho người rành nghề (2026-12-23)
 

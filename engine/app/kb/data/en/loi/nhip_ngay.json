@@ -58,5 +58,11 @@
  "tuan.pt.quai": "; Gua {quai} (Eight Mansions)",
  "goi_y.kd.hieu_don_gian": "In plain terms:",
  "goi_y.va": " and ",
- "goi_y.luu_y": "Suggestions for further reading — each line is built from your calculated numbers and the knowledge base, for self-reflection, not a forecast."
+ "goi_y.luu_y": "Suggestions for further reading — each line is built from your calculated numbers and the knowledge base, for self-reflection, not a forecast.",
+ "nen_lam.nguon.than_so": "Numerology",
+ "nen_lam.nguon.lich": "Almanac",
+ "nen_lam.nguon.lich_tuoi": "Almanac · Your sign",
+ "nen_lam.lich.xung": "The almanac favors this, but today clashes with your birth sign — pick another day for big moves.",
+ "nen_lam.kem_lich": "For {viec} specifically, the almanac suggests another day.",
+ "nen_lam.luu_y": "Suggestions for planning your day, combined from your Personal Day and the almanac — not a prediction of what will happen."
 }
